@@ -99,7 +99,7 @@ theorem lpTruncation_tendsto {ι : Type u} (f : ℓ^1(ι, ℝ)) :
 /-- Restrict an l-one vector to an arbitrary set of coordinates. -/
 noncomputable def lpSetTruncation {ι : Type u} (A : Set ι) (f : ℓ^1(ι, ℝ)) :
     ℓ^1(ι, ℝ) :=
-  ⟨A.indicator f, f.2.mono' fun i => by
+  ⟨A.indicator f, f.memℓp'.mono' fun i => by
     by_cases hi : i ∈ A <;> simp [Set.indicator, hi]⟩
 
 @[simp]

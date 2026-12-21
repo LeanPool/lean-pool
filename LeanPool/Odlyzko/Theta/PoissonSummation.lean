@@ -154,7 +154,7 @@ theorem mFourier_torusQuotientMap
       Complex.exp (2 * Real.pi * Complex.I *
         ∑ i, (n i : ℂ) * (x i : ℂ)) := by
   simp only [UnitAddTorus.mFourier, torusQuotientMap,
-    ContinuousMap.coe_mk, fourier_coe_apply]
+    ContinuousMap.coe_mk, AddCircle.fourier_coe_apply]
   rw [← Complex.exp_sum]
   push_cast
   rw [Finset.mul_sum]
@@ -173,7 +173,7 @@ theorem norm_mFourier_torusQuotientMap
     (n : ι → ℤ) (x : ι → ℝ) :
     ‖UnitAddTorus.mFourier n (torusQuotientMap x)‖ = 1 := by
   simp only [UnitAddTorus.mFourier, torusQuotientMap,
-    ContinuousMap.coe_mk, norm_prod, fourier_coe_apply]
+    ContinuousMap.coe_mk, norm_prod, AddCircle.fourier_coe_apply]
   apply Finset.prod_eq_one
   intro i _
   rw [Complex.norm_exp]
@@ -226,7 +226,7 @@ theorem mem_dualLattice_iff [InnerProductSpace ℝ E]
     y ∈ dualLattice L ↔ ∀ x : L, ∃ n : ℤ, inner ℝ y (x : E) = n := by
   constructor
   · intro hy x
-    obtain ⟨n, hn⟩ := Submodule.mem_one.mp (hy x x.2)
+    obtain ⟨n, hn⟩ := Submodule.mem_one.mp (hy x x.property)
     exact ⟨n, hn.symm⟩
   · intro hy x hx
     obtain ⟨n, hn⟩ := hy ⟨x, hx⟩
@@ -628,7 +628,7 @@ theorem continuous_intPeriodization_coordinateGaussian
         intPeriodization (coordinateGaussian L b a) x := by
     calc
       (∑' n, F n) x = ∑' n, (F n) x :=
-        (ContinuousMap.tsum_apply hF x).symm
+        (tsum_apply hF x).symm
       _ = intPeriodization (coordinateGaussian L b a) x := rfl
   simp_all
 
@@ -886,7 +886,7 @@ theorem summable_integral_norm_coordinateFourierGaussianTranslate
   have hKsum :=
     summable_norm_restrict_coordinateGaussianTranslate L b ha K
   have hmeasure : volume S < (⊤ : ENNReal) :=
-    lt_of_le_of_lt (measure_mono hSK) K.2.measure_lt_top
+    lt_of_le_of_lt (measure_mono hSK) K.isCompact'.measure_lt_top
   have hbound (k : ι → ℤ) :
       ∫ x in S,
           ‖coordinateFourierGaussianTranslate L b a n k x‖ ≤
@@ -1285,7 +1285,7 @@ theorem latticeGaussian_poissonSummation_of_basis
     apply tsum_congr
     intro n
     simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk,
-      Pi.zero_apply, fourier_eval_zero, Finset.prod_const_one,
+      Pi.zero_apply, AddCircle.fourier_eval_zero, Finset.prod_const_one,
       smul_eq_mul, mul_one]
   rw [← gaussianTorusPeriodization_zero L b ha, ← hsum]
   simp_rw [mFourierCoeff_gaussianTorusPeriodization_eq L b ha,

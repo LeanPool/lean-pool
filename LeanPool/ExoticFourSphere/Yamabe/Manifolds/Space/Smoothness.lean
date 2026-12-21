@@ -154,7 +154,7 @@ def Space.induced {Z : Type u} [TopologicalSpace Z] [Space Z] (f : X → Z)
   continuous_parameter := continuous_parameter.comp hf
 
 instance (priority := 10) [Space X] {p : X → Prop} : Space (Subtype p) :=
-  Space.induced _ continuous_subtype_val
+  Space.induced _ continuous_subtypeVal
 
 instance (priority := 10) [Space X] [Unparameterized X] {p : X → Prop} : Unparameterized
     (Subtype p) :=

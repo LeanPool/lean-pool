@@ -32,7 +32,7 @@ abbrev Reflection : Type := {t : W // IsReflection cs t}
 
 /-- The number of times a reflection appears in the left inversion sequence of a word. -/
 def reflectionMemLeftInvSeqCount (l : List B) (t : cs.Reflection) : ℕ :=
-  (cs.leftInvSeq l).count t.1
+  (cs.leftInvSeq l).count t.val
 
 /-- The parity of the number of occurrences of a reflection in a left inversion sequence. -/
 def reflectionMemLeftInvSeqParity (l : List B) (t : cs.Reflection) : ZMod 2 :=
@@ -40,11 +40,11 @@ def reflectionMemLeftInvSeqParity (l : List B) (t : cs.Reflection) : ZMod 2 :=
 
 /-- Conjugate a reflection and keep its reflection witness. -/
 def conjOfReflection (t : cs.Reflection) (w : W) : cs.Reflection :=
-  ⟨w * t.1 * w⁻¹, IsReflection.conj t.2 w⟩
+  ⟨w * t.val * w⁻¹, IsReflection.conj t.property w⟩
 
 /-- The parity contribution of a simple reflection to the permutation action. -/
 def eta (i : B) (t : cs.Reflection) : ZMod 2 :=
-  if (s i = t.1) then 1 else 0
+  if (s i = t.val) then 1 else 0
 
 lemma eta_eq_eta_of_simpleConj (i : B) (t : cs.Reflection) :
     cs.eta i t = cs.eta i (cs.conjOfReflection t (s i)) := by
@@ -120,7 +120,7 @@ lemma nReflectionOccurrences_even_braidWord (t : cs.Reflection) :
   Even (reflectionMemLeftInvSeqCount cs (alternatingWord i j (2 * M i j)) t) := by
   suffices
       reflectionMemLeftInvSeqCount cs (alternatingWord i j (2 * M i j)) t =
-        2 * List.count t.1
+        2 * List.count t.val
           (List.take (M.M i j)
             (cs.leftInvSeq (alternatingWord i j (M.M i j * 2)))) from by
     simp[this]
@@ -271,16 +271,16 @@ lemma permutationMap_ofList_mk_2 (l : List B) :
       Nat.cast_add]
     suffices
         cs.eta i (permutationMapOfList cs l (t, z)).1 =
-          if (cs.wordProd l)⁻¹ * cs.simple i * cs.wordProd l = t.1 then 1 else 0 from by
+          if (cs.wordProd l)⁻¹ * cs.simple i * cs.wordProd l = t.val then 1 else 0 from by
       rw[this]
       simp[add_assoc, List.count_singleton]
     simp only [eta, permutationMap_ofList_mk_1, conjOfReflection]
-    by_cases h' : (cs.wordProd l)⁻¹ * cs.simple i * cs.wordProd l = t.1
-    · have lhs : cs.simple i = cs.wordProd l * t.1 * (cs.wordProd l)⁻¹ := by
+    by_cases h' : (cs.wordProd l)⁻¹ * cs.simple i * cs.wordProd l = t.val
+    · have lhs : cs.simple i = cs.wordProd l * t.val * (cs.wordProd l)⁻¹ := by
         rw [← h']
         simp [mul_assoc]
       rw [ite_eq_left lhs, ite_eq_left h']
-    · have lhs_ne : ¬cs.simple i = cs.wordProd l * t.1 * (cs.wordProd l)⁻¹ := by
+    · have lhs_ne : ¬cs.simple i = cs.wordProd l * t.val * (cs.wordProd l)⁻¹ := by
         intro h''
         apply h'
         rw [h'']
@@ -360,7 +360,7 @@ theorem parityReflectionOccurrences_lift_mk (l : List B) (t : cs.Reflection) :
 
 theorem permutationMap_lift_mk (w : W) (t : cs.Reflection) (z : ZMod 2) :
     permutationMapLift cs w ⟨t,z⟩ =
-      ⟨⟨w * t.1 * w⁻¹, IsReflection.conj t.2 w⟩,
+      ⟨⟨w * t.val * w⁻¹, IsReflection.conj t.property w⟩,
         z + parityReflectionOccurrencesLift cs w⁻¹ t⟩ := by
   obtain ⟨l, _, rfl⟩ := cs.exists_isReduced w
   apply Prod.ext
@@ -392,7 +392,7 @@ lemma gt_one_of_odd (n : ℕ) : Odd n → n > 0 := by
 lemma isInLeftInvSeq_of_parityReflectionOccurrences_eq_one
     (l : List B) (t : cs.Reflection)
     (h : reflectionMemLeftInvSeqParity cs l t = 1) :
-    t.1 ∈ cs.leftInvSeq l := by
+    t.val ∈ cs.leftInvSeq l := by
   rw [reflectionMemLeftInvSeqParity] at h
   rw [← @odd_iff_parity_eq_one (reflectionMemLeftInvSeqCount cs l t)] at h
   apply gt_one_of_odd (reflectionMemLeftInvSeqCount cs l t) at h
@@ -400,7 +400,7 @@ lemma isInLeftInvSeq_of_parityReflectionOccurrences_eq_one
   exact List.count_pos_iff.mp h
 
 lemma isLeftInversion_of_parityReflectionOccurrences_eq_one (l : List B) (t : cs.Reflection) :
-  reflectionMemLeftInvSeqParity cs l t = 1 → cs.IsLeftInversion (cs.wordProd l) t.1 := by
+  reflectionMemLeftInvSeqParity cs l t = 1 → cs.IsLeftInversion (cs.wordProd l) t.val := by
   intro h
   rcases cs.exists_isReduced (π l) with ⟨u, u_reduced, hu⟩
   rw[hu]
@@ -409,27 +409,27 @@ lemma isLeftInversion_of_parityReflectionOccurrences_eq_one (l : List B) (t : cs
   exact isInLeftInvSeq_of_parityReflectionOccurrences_eq_one cs u t h
 
 lemma isLeftInversion_of_parityReflectionOccurrences_lift_eq_one (w : W) (t : cs.Reflection) :
-  parityReflectionOccurrencesLift cs w t = 1 → cs.IsLeftInversion w t.1 := by
+  parityReflectionOccurrencesLift cs w t = 1 → cs.IsLeftInversion w t.val := by
   intro h
   obtain ⟨l, _, rfl⟩ := cs.exists_isReduced w
   rw[parityReflectionOccurrences_lift_mk] at h
   apply isLeftInversion_of_parityReflectionOccurrences_eq_one cs l t h
 
-lemma eraseIdx_of_mul_leftInvSeq (l : List B) (t : cs.Reflection) (h : t.1 ∈ cs.leftInvSeq l) :
-  ∃ (k : Fin l.length), t.1 * π l = π (l.eraseIdx k) := by
-    have : ∃ (k : Fin (cs.leftInvSeq l).length), (cs.leftInvSeq l).get k = t.1 := List.get_of_mem h
+lemma eraseIdx_of_mul_leftInvSeq (l : List B) (t : cs.Reflection) (h : t.val ∈ cs.leftInvSeq l) :
+  ∃ (k : Fin l.length), t.val * π l = π (l.eraseIdx k) := by
+    have : ∃ (k : Fin (cs.leftInvSeq l).length), (cs.leftInvSeq l).get k = t.val := List.get_of_mem h
     rcases this with ⟨k, hk⟩
-    use ⟨k, by rw[← length_leftInvSeq cs l]; exact k.2⟩
+    use ⟨k, by rw[← length_leftInvSeq cs l]; exact k.isLt⟩
     rw[← hk]
     rw[← getD_leftInvSeq_mul_wordProd cs l k]
-    simp [List.getElem?_eq_getElem k.2]
+    simp [List.getElem?_eq_getElem k.isLt]
 
 lemma permutationMap_lift_simple (p : B) :
   permutationMapLift cs (cs.simple p) = cs.permutationMap p := by
   simp[permutationMapLift]
 
 lemma permutationMap_lift_of_reflection (t : cs.Reflection) : ∀ (z : ZMod 2),
-  permutationMapLift cs t.1 (t, z) = ⟨t, z + 1⟩ := by
+  permutationMapLift cs t.val (t, z) = ⟨t, z + 1⟩ := by
   rcases t with ⟨t, t_refl⟩
   rcases t_refl with ⟨w, p, rfl⟩
   obtain ⟨l, _, rfl⟩ := cs.wordProd_surjective w
@@ -500,7 +500,7 @@ lemma permutationMap_lift_of_reflection (t : cs.Reflection) : ∀ (z : ZMod 2),
         simp
 
 lemma isLeftInversion_iff_parityReflectionOccurrences_eq_one (l : List B) (t : cs.Reflection) :
-  cs.IsLeftInversion (cs.wordProd l) t.1 ↔ reflectionMemLeftInvSeqParity cs l t = 1 := by
+  cs.IsLeftInversion (cs.wordProd l) t.val ↔ reflectionMemLeftInvSeqParity cs l t = 1 := by
   constructor
   · intro h
     by_contra h'
@@ -510,25 +510,25 @@ lemma isLeftInversion_iff_parityReflectionOccurrences_eq_one (l : List B) (t : c
       rw[reflectionMemLeftInvSeqParity] at h'
       rw[ZMod.natCast_eq_one_iff_odd] at h'
       exact Nat.not_odd_iff_even.mp h'
-    suffices cs.IsLeftInversion (t.1 * π l) t.1 from by
+    suffices cs.IsLeftInversion (t.val * π l) t.val from by
       rw[IsLeftInversion] at this
       rw[← mul_assoc] at this
       rcases this with ⟨_, ht⟩
-      rw[IsReflection.mul_self t.2] at ht
+      rw[IsReflection.mul_self t.property] at ht
       simp at ht
       simp[IsLeftInversion] at h
       linarith
     suffices
-        permutationMapLift cs (t.1 * π l)⁻¹ ⟨t, 0⟩ =
+        permutationMapLift cs (t.val * π l)⁻¹ ⟨t, 0⟩ =
           ⟨cs.conjOfReflection t (π l)⁻¹, 1⟩ from by
-      apply isLeftInversion_of_parityReflectionOccurrences_lift_eq_one cs (t.1 * π l) t
-      rw[permutationMap_lift_mk cs (t.1 * π l)⁻¹ t 0] at this
+      apply isLeftInversion_of_parityReflectionOccurrences_lift_eq_one cs (t.val * π l) t
+      rw[permutationMap_lift_mk cs (t.val * π l)⁻¹ t 0] at this
       simp at this
       simp[this.2]
     calc
-      permutationMapLift cs (t.1 * π l)⁻¹ ⟨t, 0⟩ =
-          permutationMapLift cs (π l)⁻¹ (permutationMapLift cs t.1 ⟨t, 0⟩) := by
-          simp[IsReflection.inv t.2]
+      permutationMapLift cs (t.val * π l)⁻¹ ⟨t, 0⟩ =
+          permutationMapLift cs (π l)⁻¹ (permutationMapLift cs t.val ⟨t, 0⟩) := by
+          simp[IsReflection.inv t.property]
           rfl
       _ = permutationMapLift cs (π l)⁻¹ ⟨t, 1⟩ := by
           rw[permutationMap_lift_of_reflection cs t 0]
@@ -542,9 +542,9 @@ lemma isLeftInversion_iff_parityReflectionOccurrences_eq_one (l : List B) (t : c
 
 
 theorem strongExchangeProperty (l : List B) (t : cs.Reflection)
-(h' : cs.IsLeftInversion (cs.wordProd l) t.1) :
-  ∃ (k : Fin l.length), t.1 * π l = π (l.eraseIdx k) := by
-  suffices t.1 ∈ cs.leftInvSeq l from eraseIdx_of_mul_leftInvSeq cs l t this
+(h' : cs.IsLeftInversion (cs.wordProd l) t.val) :
+  ∃ (k : Fin l.length), t.val * π l = π (l.eraseIdx k) := by
+  suffices t.val ∈ cs.leftInvSeq l from eraseIdx_of_mul_leftInvSeq cs l t this
   rw [isLeftInversion_iff_parityReflectionOccurrences_eq_one cs l t] at h'
   exact isInLeftInvSeq_of_parityReflectionOccurrences_eq_one cs l t h'
 

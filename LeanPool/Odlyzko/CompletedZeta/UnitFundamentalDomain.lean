@@ -237,7 +237,7 @@ theorem setIntegral_expMapBasis_image
       ∫ x in s,
         (Real.exp (x w₀ * Module.finrank ℚ K) *
           (∏ w : {w : InfinitePlace K // IsComplex w},
-            expMapBasis x w.1)⁻¹ *
+            expMapBasis x w.val)⁻¹ *
           2⁻¹ ^ nrComplexPlaces K * Module.finrank ℚ K * regulator K) •
             f (expMapBasis x) := by
   rw [integral_image_eq_integral_abs_det_fderiv_smul volume hs
@@ -258,7 +258,7 @@ theorem integrableOn_expMapBasis_image_iff
         (fun x ↦
           (Real.exp (x w₀ * Module.finrank ℚ K) *
             (∏ w : {w : InfinitePlace K // IsComplex w},
-              expMapBasis x w.1)⁻¹ *
+              expMapBasis x w.val)⁻¹ *
             2⁻¹ ^ nrComplexPlaces K * Module.finrank ℚ K * regulator K) •
               f (expMapBasis x))
         s := by

@@ -334,7 +334,7 @@ of the same rank have distinct Plücker points. This is what Layer 3.7 turns int
 subspaces. -/
 theorem pluckerPoint_injective (k : ℕ) :
     Function.Injective fun V : {V : Submodule K (ι → K) // finrank K V = k} ↦
-      pluckerPoint V.1 V.2 := by
+      pluckerPoint V.val V.property := by
   rintro ⟨V, hV⟩ ⟨W, hW⟩ h
   set v : Fin k → (ι → K) := fun i ↦ (((finBasisOfFinrankEq K V hV) i : ι → K)) with hvdef
   set w : Fin k → (ι → K) := fun i ↦ (((finBasisOfFinrankEq K W hW) i : ι → K)) with hwdef

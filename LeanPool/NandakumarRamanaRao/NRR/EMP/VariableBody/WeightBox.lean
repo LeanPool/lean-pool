@@ -65,7 +65,7 @@ noncomputable instance instCompactSpace : CompactSpace (WeightBox n M) :=
 
 /-- The coordinate projection of the weight box as a bundled continuous map. -/
 def valContinuous (n : ℕ) (M : ℝ) : C(WeightBox n M, Fin n → ℝ) :=
-  ⟨fun w => (w : Fin n → ℝ), continuous_subtype_val⟩
+  ⟨fun w => (w : Fin n → ℝ), continuous_subtypeVal⟩
 
 @[simp] theorem valContinuous_apply (w : WeightBox n M) :
     valContinuous n M w = (w : Fin n → ℝ) := rfl

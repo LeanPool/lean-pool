@@ -268,7 +268,7 @@ theorem finrank_quotient_pow_idealOfVars {r : ℕ} (hr : 1 ≤ r) :
     have h1 : (f : MvPolynomial (Fin d) K) - g ∈ idealOfVars (Fin d) K ^ r :=
       Ideal.Quotient.eq.mp hfg
     have h2 : (f : MvPolynomial (Fin d) K) - g ∈ restrictTotalDegree (Fin d) K (r - 1) :=
-      Submodule.sub_mem _ f.2 g.2
+      Submodule.sub_mem _ f.property g.property
     rw [mem_pow_idealOfVars_iff] at h1
     rw [mem_restrictTotalDegree_iff_forall_support] at h2
     have h3 : ((f : MvPolynomial (Fin d) K) - g).support = ∅ := by

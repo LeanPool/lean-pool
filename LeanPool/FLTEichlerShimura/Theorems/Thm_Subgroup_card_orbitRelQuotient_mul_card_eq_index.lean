@@ -81,7 +81,7 @@ theorem stabilizer_eq_bot_of_conjTrivial (K H : Subgroup M) (hKH : ConjTrivial K
   | H g =>
     have hmem : (a : M) • (g : M ⧸ H) = (g : M ⧸ H) := ha
     rw [MulAction.Quotient.smul_coe, QuotientGroup.eq, smul_eq_mul, mul_inv_rev] at hmem
-    have hinv : (a : M)⁻¹ = 1 := hKH g ((a : M)⁻¹) (inv_mem a.2) hmem
+    have hinv : (a : M)⁻¹ = 1 := hKH g ((a : M)⁻¹) (inv_mem a.property) hmem
     have : (a : M) = 1 := by rw [← inv_inv (a : M), hinv, inv_one]
     exact Subgroup.mem_bot.mpr (Subtype.ext this)
 
@@ -119,7 +119,7 @@ theorem toOrbitAux_eq_of_mem_orbit {x y : M ⧸ K} (hxy : x ∈ orbit H y) :
   rw [← hη]
   change toOrbitAux H K (((η : M) * g' : M) : M ⧸ K) = toOrbitAux H K ((g' : M) : M ⧸ K)
   rw [toOrbitAux_mk, toOrbitAux_mk]
-  refine mk''_mk_inv_eq H K (η : M) η.2 ?_
+  refine mk''_mk_inv_eq H K (η : M) η.property ?_
   have : g'⁻¹ * (η : M)⁻¹ * ((η : M) * g') = 1 := by group
   rw [this]
   exact K.one_mem
@@ -129,14 +129,14 @@ def orbitQuotientEquiv :
   toFun q := Quotient.liftOn' q (toOrbitAux H K) fun _ _ h => toOrbitAux_eq_of_mem_orbit H K h
   invFun q := Quotient.liftOn' q (toOrbitAux K H) fun _ _ h => toOrbitAux_eq_of_mem_orbit K H h
   left_inv q := by
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | h x =>
       induction x using QuotientGroup.induction_on with
       | H g =>
         change Quotient.mk'' ((g⁻¹⁻¹ : M) : M ⧸ K) = Quotient.mk'' ((g : M) : M ⧸ K)
         rw [inv_inv]
   right_inv q := by
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | h x =>
       induction x using QuotientGroup.induction_on with
       | H g =>

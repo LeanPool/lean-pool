@@ -109,7 +109,7 @@ theorem weakBaxter_of_baxter
       nearestNucleusControl Z R x := by
   classical
   by_cases hZ : Z = 0
-  · have hz0 : z = fun _ => 0 := funext (fun k => le_zero_iff.mp (hZ ▸ hz k))
+  · have hz0 : z = fun _ => 0 := funext (fun k => nonpos_iff_eq_zero.mp (hZ ▸ hz k))
     rw [hz0, attraction_zero]
     exact zero_le
   let t : Fin M → ℝ≥0 := fun k => z k / Z

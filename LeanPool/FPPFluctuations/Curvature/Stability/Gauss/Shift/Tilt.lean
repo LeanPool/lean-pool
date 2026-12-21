@@ -39,7 +39,7 @@ private theorem abs_aeval_le_exp (p : Polynomial ℤ) (x : ℝ) :
   have hx : |x| ≤ Real.exp |x| := (le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp _)
   calc
     |x| ^ i ≤ Real.exp |x| ^ i := pow_le_pow_left₀ (abs_nonneg _) hx _
-    _ = Real.exp (i * |x|) := (Real.exp_nat_mul _ _).symm
+    _ = Real.exp (i * |x|) := (Real.exp_natCast_mul _ _).symm
     _ ≤ _ := Real.exp_le_exp.mpr <| mul_le_mul_of_nonneg_right
       (by exact_mod_cast Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) (abs_nonneg _)
 
@@ -55,7 +55,7 @@ private theorem gaussShift_memLp_exp_abs {Ω : Type*} [MeasurableSpace Ω] {μ :
   refine ((hi (2 * A)).add (hi (-(2 * A)))).mono' (hm.pow 2) (Eventually.of_forall fun ω => ?_)
   change ‖Real.exp (A * |Z ω|) ^ 2‖ ≤
     Real.exp (2 * A * Z ω) + Real.exp (-(2 * A) * Z ω)
-  rw [Real.norm_of_nonneg (sq_nonneg _), ← Real.exp_nat_mul]
+  rw [Real.norm_of_nonneg (sq_nonneg _), ← Real.exp_natCast_mul]
   push_cast
   by_cases h : 0 ≤ Z ω
   · rw [abs_of_nonneg h, ← mul_assoc]

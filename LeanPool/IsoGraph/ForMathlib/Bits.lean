@@ -60,7 +60,7 @@ theorem foldl_or_lt {α : Type} (f : α → ℕ) (p : α → Bool) (m : ℕ) (l 
       · simpa [hp] using hc
 
 theorem exists_testBit {n s : ℕ} (hs : s < 2 ^ n) (h0 : s ≠ 0) :
-    ∃ i : Fin n, s.testBit i.1 = true := by
+    ∃ i : Fin n, s.testBit i.val = true := by
   by_contra h
   simp only [not_exists, Bool.not_eq_true] at h
   exact h0 (eq_of_testBit_lt hs (Nat.two_pow_pos n) fun k hk ↦ by

@@ -120,7 +120,7 @@ divisor, with the right marked chip placed at the common vertex. -/
 def wedgeAddDivisor (G : CFGraph.{u}) (H : CFGraph.{v})
     (x : G.V) (y : H.V) (D : CFDiv G) (E : CFDiv H) :
     CFDiv (vertexWedge G H x y) :=
-  Sum.elim (fun a => D a + if a = x then E y else 0) (fun b => E b.1)
+  Sum.elim (fun a => D a + if a = x then E y else 0) (fun b => E b.val)
 
 /-- Extend a left divisor by zero away from the common vertex. -/
 def wedgeLiftLeftDivisor (G : CFGraph.{u}) (H : CFGraph.{v})
@@ -153,7 +153,7 @@ def wedgeLiftRightDivisor (G : CFGraph.{u}) (H : CFGraph.{v})
 @[simp] theorem wedgeLiftRightDivisor_right
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
     (E : CFDiv H) (b : { b : H.V // b ≠ y }) :
-    wedgeLiftRightDivisor G H x y E (Sum.inr b) = E b.1 := rfl
+    wedgeLiftRightDivisor G H x y E (Sum.inr b) = E b.val := rfl
 
 @[simp] theorem wedgeAddDivisor_left
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
@@ -163,12 +163,12 @@ def wedgeLiftRightDivisor (G : CFGraph.{u}) (H : CFGraph.{v})
 @[simp] theorem wedgeAddDivisor_right
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
     (D : CFDiv G) (E : CFDiv H) (b : { b : H.V // b ≠ y }) :
-    wedgeAddDivisor G H x y D E (Sum.inr b) = E b.1 := rfl
+    wedgeAddDivisor G H x y D E (Sum.inr b) = E b.val := rfl
 
 /-- Splitting a finite sum into the marked vertex and its complement. -/
 theorem sum_unmarked_add_marked
     (H : CFGraph.{v}) (y : H.V) (f : H.V → ℤ) :
-    (∑ b : { b : H.V // b ≠ y }, f b.1) + f y = ∑ b : H.V, f b := by
+    (∑ b : { b : H.V // b ≠ y }, f b.val) + f y = ∑ b : H.V, f b := by
   classical
   have h := Fintype.sum_subtype_add_sum_subtype (fun b : H.V => b = y) f
   have hDefault : ((default : { b : H.V // b = y }) : H.V) = y :=
@@ -179,7 +179,7 @@ theorem sum_unmarked_add_marked
 same as summing over the whole factor. -/
 theorem sum_unmarked_eq_sum_of_marked_zero
     (H : CFGraph.{v}) (y : H.V) (f : H.V → ℤ) (hy : f y = 0) :
-    (∑ b : { b : H.V // b ≠ y }, f b.1) = ∑ b : H.V, f b := by
+    (∑ b : { b : H.V // b ≠ y }, f b.val) = ∑ b : H.V, f b := by
   have h := sum_unmarked_add_marked H y f
   rw [hy] at h
   simpa using h
@@ -235,7 +235,7 @@ theorem effective_wedgeAddDivisor
       · simpa [ha] using hD a
   | inr b =>
       rw [wedgeAddDivisor_right]
-      exact hE b.1
+      exact hE b.val
 
 theorem effective_wedgeLiftLeftDivisor_iff
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V) (D : CFDiv G) :
@@ -263,7 +263,7 @@ vertex. -/
 def wedgeScript (G : CFGraph.{u}) (H : CFGraph.{v})
     (x : G.V) (y : H.V) (σ : firingScript G) (τ : firingScript H)
     (_hxy : σ x = τ y) : firingScript (vertexWedge G H x y) :=
-  Sum.elim σ (fun b => τ b.1)
+  Sum.elim σ (fun b => τ b.val)
 
 @[simp] theorem wedgeScript_left
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
@@ -274,7 +274,7 @@ def wedgeScript (G : CFGraph.{u}) (H : CFGraph.{v})
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
     (σ : firingScript G) (τ : firingScript H) (hxy : σ x = τ y)
     (b : { b : H.V // b ≠ y }) :
-    wedgeScript G H x y σ τ hxy (Sum.inr b) = τ b.1 := rfl
+    wedgeScript G H x y σ τ hxy (Sum.inr b) = τ b.val := rfl
 
 /- The raw edge construction preserves the two input edge multisets.  The
 following cardinality lemma is deliberately stated before the more refined
@@ -359,7 +359,7 @@ unchanged by the wedge. -/
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
     (a b : { z : H.V // z ≠ y }) :
     numEdges (vertexWedge G H x y) (Sum.inr a) (Sum.inr b) =
-      numEdges H a.1 b.1 := by
+      numEdges H a.val b.val := by
   unfold numEdges
   rw [vertexWedge_edges]
   change
@@ -369,7 +369,7 @@ unchanged by the wedge. -/
       (G.edges.map (fun e : G.V × G.V => (Sum.inl e.1, Sum.inl e.2)) +
         H.edges.map (fun e : H.V × H.V =>
           (wedgeRightVertex G H x y e.1, wedgeRightVertex G H x y e.2)))).card =
-      (H.edges.filter (fun e => e = (a.1, b.1) ∨ e = (b.1, a.1))).card
+      (H.edges.filter (fun e => e = (a.val, b.val) ∨ e = (b.val, a.val))).card
   have hLeft :
       (G.edges.map (fun e => (Sum.inl e.1, Sum.inl e.2))).filter
           (fun e => e = (Sum.inr a, Sum.inr b) ∨ e = (Sum.inr b, Sum.inr a)) = 0 := by
@@ -390,8 +390,8 @@ unchanged by the wedge. -/
   apply Multiset.filter_congr
   intro e _he
   rcases e with ⟨c, d⟩
-  have hya : y ≠ a.1 := Ne.symm a.2
-  have hyb : y ≠ b.1 := Ne.symm b.2
+  have hya : y ≠ a.val := Ne.symm a.property
+  have hyb : y ≠ b.val := Ne.symm b.property
   by_cases hc : c = y
   · subst c
     simp [wedgeRightVertex, hya, hyb]
@@ -408,7 +408,7 @@ the edges from the right marked vertex before identification. -/
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
     (b : { z : H.V // z ≠ y }) :
     numEdges (vertexWedge G H x y) (Sum.inl x) (Sum.inr b) =
-      numEdges H y b.1 := by
+      numEdges H y b.val := by
   unfold numEdges
   rw [vertexWedge_edges]
   change
@@ -418,7 +418,7 @@ the edges from the right marked vertex before identification. -/
       (G.edges.map (fun e : G.V × G.V => (Sum.inl e.1, Sum.inl e.2)) +
         H.edges.map (fun e : H.V × H.V =>
           (wedgeRightVertex G H x y e.1, wedgeRightVertex G H x y e.2)))).card =
-      (H.edges.filter (fun e => e = (y, b.1) ∨ e = (b.1, y))).card
+      (H.edges.filter (fun e => e = (y, b.val) ∨ e = (b.val, y))).card
   have hLeft :
       (G.edges.map (fun e => (Sum.inl e.1, Sum.inl e.2))).filter
           (fun e => e = (Sum.inl x, Sum.inr b) ∨ e = (Sum.inr b, Sum.inl x)) = 0 := by
@@ -439,7 +439,7 @@ the edges from the right marked vertex before identification. -/
   apply Multiset.filter_congr
   intro e _he
   rcases e with ⟨c, d⟩
-  have hyb : y ≠ b.1 := Ne.symm b.2
+  have hyb : y ≠ b.val := Ne.symm b.property
   by_cases hc : c = y
   · subst c
     by_cases hd : d = y
@@ -500,7 +500,7 @@ unmarked part of the right factor. -/
     (G : CFGraph.{u}) (H : CFGraph.{v}) (x : G.V) (y : H.V)
     (a : G.V) (b : { z : H.V // z ≠ y }) :
     numEdges (vertexWedge G H x y) (Sum.inl a) (Sum.inr b) =
-      if a = x then numEdges H y b.1 else 0 := by
+      if a = x then numEdges H y b.val else 0 := by
   by_cases hax : a = x
   · subst a
     simp
@@ -583,7 +583,7 @@ theorem prin_wedgeScript
   | inr b =>
       change
         (∑ w : Sum G.V { c : H.V // c ≠ y },
-          (wedgeScript G H x y σ τ hxy w - τ b.1) *
+          (wedgeScript G H x y σ τ hxy w - τ b.val) *
             (numEdges (vertexWedge G H x y) (Sum.inr b) w : ℤ)) =
           wedgeAddDivisor G H x y (prin G σ) (prin H τ) (Sum.inr b)
       rw [Fintype.sum_sum_type]
@@ -591,20 +591,20 @@ theorem prin_wedgeScript
         num_edges_vertexWedge_right, num_edges_symmetric]
       simp_rw [num_edges_vertexWedge_left_right]
       have hLeft :
-          (∑ a : G.V, (σ a - τ b.1) *
-            ((if a = x then numEdges H y b.1 else 0 : ℕ) : ℤ)) =
-            (τ y - τ b.1) * (numEdges H b.1 y : ℤ) := by
+          (∑ a : G.V, (σ a - τ b.val) *
+            ((if a = x then numEdges H y b.val else 0 : ℕ) : ℤ)) =
+            (τ y - τ b.val) * (numEdges H b.val y : ℤ) := by
         simp_rw [Nat.cast_ite, mul_ite]
         simp_rw [Nat.cast_zero, mul_zero]
         rw [Finset.sum_ite_eq' Finset.univ x]
-        rw [hxy, num_edges_symmetric H y b.1]
+        rw [hxy, num_edges_symmetric H y b.val]
         simp
       rw [hLeft]
       have hMarked :
-          (τ y - τ b.1) * (numEdges H b.1 y : ℤ) =
-            (τ y - τ b.1) * (numEdges H b.1 y : ℤ) := rfl
+          (τ y - τ b.val) * (numEdges H b.val y : ℤ) =
+            (τ y - τ b.val) * (numEdges H b.val y : ℤ) := rfl
       have hRight := sum_unmarked_add_marked H y
-        (fun c => (τ c - τ b.1) * (numEdges H b.1 c : ℤ))
+        (fun c => (τ c - τ b.val) * (numEdges H b.val c : ℤ))
       rw [add_comm, hRight]
       rw [wedgeAddDivisor_right]
       rfl
@@ -656,7 +656,7 @@ theorem linear_equiv_wedgeAddDivisor_of_prin
         ring
       · simp [ha]
   | inr b =>
-      change E' b.1 - E b.1 = E' b.1 - E b.1
+      change E' b.val - E b.val = E' b.val - E b.val
       rfl
 
 /-- Linear equivalence on both factors transports to the wedge.  The proof
@@ -770,32 +770,32 @@ theorem rank_vertexWedge_ge_one
       rw [hEq]
       exact hWin
   | inr b =>
-      have hEb : winnable H (E - oneChip b.1) :=
-        (rank_ge_one_iff_winnable_sub_one_chip H E).mp hE b.1
+      have hEb : winnable H (E - oneChip b.val) :=
+        (rank_ge_one_iff_winnable_sub_one_chip H E).mp hE b.val
       have hDw : winnable G D := winnable_of_rank_ge_one G D hD
-      have hWin := winnable_wedgeAddDivisor G H x y D (E - oneChip b.1) hDw hEb
+      have hWin := winnable_wedgeAddDivisor G H x y D (E - oneChip b.val) hDw hEb
       have hEq :
           wedgeAddDivisor G H x y D E - oneChip (Sum.inr b) =
-            wedgeAddDivisor G H x y D (E - oneChip b.1) := by
+            wedgeAddDivisor G H x y D (E - oneChip b.val) := by
         funext w
         cases w with
         | inl v =>
             change wedgeAddDivisor G H x y D E (Sum.inl v) -
               oneChip (G := vertexWedge G H x y) (Sum.inr b) (Sum.inl v) =
-              wedgeAddDivisor G H x y D (E - oneChip b.1) (Sum.inl v)
+              wedgeAddDivisor G H x y D (E - oneChip b.val) (Sum.inl v)
             rw [wedgeAddDivisor_left, wedgeAddDivisor_left]
             change (D v + if v = x then E y else 0) -
               (if (Sum.inl v : Sum G.V { z : H.V // z ≠ y }) = Sum.inr b then 1 else 0) =
-              D v + if v = x then E y - (if y = b.1 then 1 else 0) else 0
-            simp [Ne.symm b.2]
+              D v + if v = x then E y - (if y = b.val then 1 else 0) else 0
+            simp [Ne.symm b.property]
         | inr q =>
             change wedgeAddDivisor G H x y D E (Sum.inr q) -
               oneChip (G := vertexWedge G H x y) (Sum.inr b) (Sum.inr q) =
-              wedgeAddDivisor G H x y D (E - oneChip b.1) (Sum.inr q)
+              wedgeAddDivisor G H x y D (E - oneChip b.val) (Sum.inr q)
             rw [wedgeAddDivisor_right, wedgeAddDivisor_right]
-            change E q.1 -
+            change E q.val -
               (if (Sum.inr q : Sum G.V { z : H.V // z ≠ y }) = Sum.inr b then 1 else 0) =
-              E q.1 - (if q.1 = b.1 then 1 else 0)
+              E q.val - (if q.val = b.val then 1 else 0)
             simp only [Sum.inr.injEq]
             simp [Subtype.ext_iff]
       rw [hEq]
@@ -850,8 +850,8 @@ def restrictRightWedgeScript (G : CFGraph.{u}) (H : CFGraph.{v})
   cases z with
   | inl a => rfl
   | inr b =>
-      change σ (wedgeRightVertex G H x y b.1) = σ (Sum.inr b)
-      rw [wedgeRightVertex_unmarked G H x y b.1 b.2]
+      change σ (wedgeRightVertex G H x y b.val) = σ (Sum.inr b)
+      rw [wedgeRightVertex_unmarked G H x y b.val b.property]
 
 /-- Add a prescribed integral number of chips at a vertex. -/
 def chipShift (G : CFGraph.{u}) (D : CFDiv G) (v : G.V) (t : ℤ) : CFDiv G :=
@@ -891,7 +891,7 @@ theorem wedgeAddDivisor_chipShift_cancel
       · simp [ha]
   | inr b =>
       rw [wedgeAddDivisor_right, wedgeAddDivisor_right]
-      simp [chipShift, b.2]
+      simp [chipShift, b.property]
 
 /-- Exact winnability convolution across a vertex wedge.  The integer `t`
 records how much of the common coefficient is allocated to the left factor. -/
@@ -1002,17 +1002,17 @@ theorem graph_connected_vertexWedge
     cases w with
     | inl b => exact hLeftCross x b hx hw
     | inr b =>
-        have hbw : wedgeRightVertex G H x y b.1 ∉ S := by
-          rw [wedgeRightVertex_unmarked G H x y b.1 b.2]
+        have hbw : wedgeRightVertex G H x y b.val ∉ S := by
+          rw [wedgeRightVertex_unmarked G H x y b.val b.property]
           exact hw
-        exact hRightCross y b.1 (by simpa using hx) hbw
+        exact hRightCross y b.val (by simpa using hx) hbw
   · obtain ⟨z, _w, hz, _hw⟩ := hS
     cases z with
     | inl a => exact hLeftCross a x hz hx
     | inr a =>
-        have hza : wedgeRightVertex G H x y a.1 ∈ S := by
-          rw [wedgeRightVertex_unmarked G H x y a.1 a.2]
+        have hza : wedgeRightVertex G H x y a.val ∈ S := by
+          rw [wedgeRightVertex_unmarked G H x y a.val a.property]
           exact hz
-        exact hRightCross a.1 y hza (by simpa using hx)
+        exact hRightCross a.val y hza (by simpa using hx)
 
 end Utilities

@@ -62,7 +62,7 @@ private lemma hasSum_geometricCountLaw_mean {θ : unitInterval} (hθ : (θ : ℝ
   have hne : (1 - (θ : ℝ)) ≠ 0 := (sub_pos.mpr hθ).ne'
   -- the series for `∑ k, k * θ ^ k`, with `‖θ‖ < 1`
   have hnorm : ‖(θ : ℝ)‖ < 1 := by
-    rw [Real.norm_of_nonneg θ.2.1]
+    rw [Real.norm_of_nonneg θ.property.1]
     exact hθ
   have hbase := (hasSum_coe_mul_geometric_of_norm_lt_one hnorm).mul_left (1 - (θ : ℝ))
   -- the terms agree: `(1 - (1 - θ)) ^ k * (1 - θ) * k = (1 - θ) * (k * θ ^ k)`
@@ -112,7 +112,7 @@ theorem integrable_and_integral_id_geometricCountLaw {θ : unitInterval} (hθ : 
 nonnegative real. -/
 lemma ofReal_unitInterval (q : unitInterval) :
     ENNReal.ofReal (q : ℝ) = (unitInterval.toNNReal q : ENNReal) := by
-  exact (ENNReal.ofReal_eq_coe_nnreal q.2.1).trans rfl
+  exact (ENNReal.ofReal_eq_coe_nnreal q.property.1).trans rfl
 
 /-- A probability measure on the real line that is almost surely `0` or `1` and gives mass `p` to
 `{1}` is the Bernoulli law with mass `p` on `1` and mass `1 - p` on `0`. This is the bridge from

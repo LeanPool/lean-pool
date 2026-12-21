@@ -259,24 +259,24 @@ theorem existsUnique_keplerOp {a b c : ℂ} {y₀ κ : ℝ} (hy : 0 < y₀) (hκ
     ∃! G : ℂ, |G.im| ≤ y₀ ∧ keplerOp a b G = c := by
   have hκ0 : 0 ≤ κ :=
     le_trans (mul_nonneg (add_nonneg (norm_nonneg _) (norm_nonneg _)) (Real.cosh_pos _).le) hcon
-  have hmaps : ∀ G : strip y₀, |(fixMap a b c G.1).im| ≤ y₀ := fun G =>
-    (abs_im_fixMap_le (a := a) (b := b) (c := c) G.2).trans hinv.le
-  let f : strip y₀ → strip y₀ := fun G => ⟨fixMap a b c G.1, hmaps G⟩
+  have hmaps : ∀ G : strip y₀, |(fixMap a b c G.val).im| ≤ y₀ := fun G =>
+    (abs_im_fixMap_le (a := a) (b := b) (c := c) G.property).trans hinv.le
+  let f : strip y₀ → strip y₀ := fun G => ⟨fixMap a b c G.val, hmaps G⟩
   have hf : ContractingWith κ.toNNReal f := by
     refine ⟨?_, LipschitzWith.of_dist_le_mul fun G H => ?_⟩
     · rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hκ0]
       simpa using hκ
     · rw [Real.coe_toNNReal _ hκ0, Subtype.dist_eq, Subtype.dist_eq]
       rw [dist_eq_norm, dist_eq_norm]
-      exact norm_fixMap_sub_le hcon G.2 H.2
+      exact norm_fixMap_sub_le hcon G.property H.property
   have : CompleteSpace (strip y₀) := (isClosed_strip y₀).completeSpace_coe
   have : Nonempty (strip y₀) := ⟨⟨0, by simp [strip, hy.le]⟩⟩
   have hfix := hf.fixedPoint_isFixedPt
   set G₀ := ContractingWith.fixedPoint f hf with hG₀
-  have hfix' : fixMap a b c G₀.1 = G₀.1 := congrArg Subtype.val hfix
-  refine ⟨G₀.1, ⟨G₀.2, (keplerOp_eq_iff a b c G₀.1).2 hfix'⟩, ?_⟩
+  have hfix' : fixMap a b c G₀.val = G₀.val := congrArg Subtype.val hfix
+  refine ⟨G₀.val, ⟨G₀.property, (keplerOp_eq_iff a b c G₀.val).2 hfix'⟩, ?_⟩
   rintro H ⟨hH, hHe⟩
-  exact eq_of_keplerOp_eq hκ hcon hH G₀.2 hHe ((keplerOp_eq_iff a b c G₀.1).2 hfix')
+  exact eq_of_keplerOp_eq hκ hcon hH G₀.property hHe ((keplerOp_eq_iff a b c G₀.val).2 hfix')
 
 end Pointwise
 

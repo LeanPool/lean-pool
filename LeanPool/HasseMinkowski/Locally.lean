@@ -59,7 +59,7 @@ theorem baseChange_weightedSumSquares (w : ι → R) :
       QuadraticForm.baseChange A (weightedSumSquares R w) := by
     apply baseChange_ext
     intro y
-    simp only [QuadraticMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.piScalarRight_apply,
+    simp only [QuadraticMap.comp_apply, LinearEquiv.coe_toLinearMap, TensorProduct.piScalarRight_apply,
       TensorProduct.piScalarRightHom_tmul, weightedSumSquares_apply,
       QuadraticForm.baseChange_tmul, mul_one, map_sum, map_mul, Algebra.smul_def,
       Algebra.algebraMap_self_apply]

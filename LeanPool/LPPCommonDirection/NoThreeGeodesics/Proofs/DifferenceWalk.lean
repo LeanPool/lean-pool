@@ -220,7 +220,7 @@ theorem monotone_integral_abs_differenceWalk (μ : Measure ℝ) [IsProbabilityMe
   | succ n =>
     -- Conditional expectation and its norm contraction give the convexity step.
     have hmart := martingale_differenceWalk_succ μ hμ
-    have heq := (hmart.2 n (n + 1) (Nat.le_succ n)).symm
+    have heq := (hmart.condExp_ae_eq n (n + 1) (Nat.le_succ n)).symm
     have hnorm := integral_norm_condExp_le (μ := environmentLaw μ)
       (m := Filtration.natural (fun n ω => differenceStep ω n)
         (fun n => (measurable_differenceStep n).stronglyMeasurable) n)

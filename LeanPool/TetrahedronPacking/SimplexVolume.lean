@@ -167,7 +167,7 @@ theorem tetrahedron_volume (v : Fin 4 → Fin 3 → ℝ) :
   let f := Matrix.toLin' M
   have hv (i : Fin 4) : v 0 + f (referenceVertex i) = v i := by
     ext r
-    fin_cases i <;> simp [f, M, Matrix.toLin'_apply, referenceVertex]
+    fin_cases i <;> simp [f, M, Matrix.mulVecLin_apply, referenceVertex]
   have hvset : v 0 +ᵥ (f '' range referenceVertex) = range v := by
     change (fun x => v 0 + x) '' (f '' range referenceVertex) = _
     rw [image_image, ← range_comp']
@@ -179,7 +179,7 @@ theorem tetrahedron_volume (v : Fin 4 → Fin 3 → ℝ) :
     simp [M, Matrix.det_fin_three, Fin.succ]
     ring
   rw [← hvset, convexHull_vadd, ← f.image_convexHull, measureReal_def, measure_vadd,
-    addHaar_image_linearMap, LinearMap.det_toLin', hvol, hdet, abs_neg,
+    addHaar_image_linearMap, Matrix.det_mulVecLin, hvol, hdet, abs_neg,
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (abs_nonneg _), ENNReal.toReal_inv]
   norm_num [div_eq_mul_inv]
 

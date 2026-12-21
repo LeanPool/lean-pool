@@ -104,7 +104,7 @@ private theorem exp_neg_small {y : ℝ} {n : ℕ} (h : n ≤ y) :
   calc
     (2 : ℝ) ^ n ≤ (exp 1) ^ n := pow_le_pow_left₀ (by norm_num) (by linarith only
       [Real.exp_one_gt_d9]) n
-    _ = exp (n : ℝ) := by rw [← Real.exp_nat_mul]; norm_num
+    _ = exp (n : ℝ) := by rw [← Real.exp_natCast_mul]; norm_num
     _ ≤ _ := Real.exp_le_exp.2 h
 
 /-- Middle-zero coefficient in line_sum_midH, including both endpoint exponentials. -/

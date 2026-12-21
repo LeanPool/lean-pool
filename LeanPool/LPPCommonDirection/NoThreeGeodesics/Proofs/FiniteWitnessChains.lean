@@ -32,19 +32,19 @@ theorem exists_ordered_witness_chain
     (lower upper : RecoveringCocycle ω)
     (witnesses : List (RecoveringCocycle ω × ι))
     (hComparable : ∀ p ∈ witnesses, ∀ q ∈ witnesses,
-      cocycleSoutheastLE p.1.1 q.1.1 ∨ cocycleSoutheastLE q.1.1 p.1.1)
-    (hLower : ∀ p ∈ witnesses, cocycleSoutheastLE lower.1 p.1.1)
-    (hUpper : ∀ p ∈ witnesses, cocycleSoutheastLE p.1.1 upper.1)
-    (hEndpoints : cocycleSoutheastLE lower.1 upper.1) :
+      cocycleSoutheastLE p.1.val q.1.val ∨ cocycleSoutheastLE q.1.val p.1.val)
+    (hLower : ∀ p ∈ witnesses, cocycleSoutheastLE lower.val p.1.val)
+    (hUpper : ∀ p ∈ witnesses, cocycleSoutheastLE p.1.val upper.val)
+    (hEndpoints : cocycleSoutheastLE lower.val upper.val) :
     ∃ sorted : List (RecoveringCocycle ω × ι),
       witnesses.Perm sorted ∧
-      sorted.Pairwise (fun p q => cocycleSoutheastLE p.1.1 q.1.1) ∧
+      sorted.Pairwise (fun p q => cocycleSoutheastLE p.1.val q.1.val) ∧
       List.Pairwise cocycleSoutheastLE
-        (lower.1 :: sorted.map (fun p => p.1.1) ++ [upper.1]) := by
+        (lower.val :: sorted.map (fun p => p.1.val) ++ [upper.val]) := by
   classical
   let Candidate := {p : RecoveringCocycle ω × ι // p ∈ witnesses}
   let candidateOrder : Candidate → Candidate → Prop := fun p q =>
-    cocycleSoutheastLE p.1.1.1 q.1.1.1
+    cocycleSoutheastLE p.val.1.val q.val.1.val
   let compare : Candidate → Candidate → Bool := fun p q => decide (candidateOrder p q)
   let candidates : List Candidate := witnesses.attach
   let sortedCandidates : List Candidate := candidates.mergeSort compare
@@ -61,7 +61,7 @@ theorem exists_ordered_witness_chain
       (by
         intro p q
         simpa [compare, candidateOrder] using
-          hComparable p.1 p.2 q.1 q.2)
+          hComparable p.val p.property q.val q.property)
     simpa only [sortedCandidates] using h
   have hSortedCandidates : sortedCandidates.Pairwise candidateOrder := by
     apply hSortedBool.imp
@@ -74,41 +74,41 @@ theorem exists_ordered_witness_chain
   have hPerm : witnesses.Perm sorted := by
     simpa only [sorted, candidates, List.attach_map_subtype_val] using
       hSortedPerm.map Subtype.val
-  have hPairwise : sorted.Pairwise (fun p q => cocycleSoutheastLE p.1.1 q.1.1) := by
+  have hPairwise : sorted.Pairwise (fun p q => cocycleSoutheastLE p.1.val q.1.val) := by
     dsimp only [sorted]
     rw [List.pairwise_map]
     simpa only [candidateOrder] using hSortedCandidates
-  let middle : List LatticeField := sorted.map (fun p => p.1.1)
+  let middle : List LatticeField := sorted.map (fun p => p.1.val)
   have hMiddle : middle.Pairwise cocycleSoutheastLE := by
     dsimp only [middle]
     rw [List.pairwise_map]
     exact hPairwise
-  have hLowerMiddle : ∀ c ∈ middle, cocycleSoutheastLE lower.1 c := by
+  have hLowerMiddle : ∀ c ∈ middle, cocycleSoutheastLE lower.val c := by
     intro c hc
     rcases List.mem_map.mp hc with ⟨p, hp, rfl⟩
     rcases List.mem_map.mp hp with ⟨q, hq, rfl⟩
-    exact hLower q.1 q.2
-  have hMiddleUpper : ∀ c ∈ middle, cocycleSoutheastLE c upper.1 := by
+    exact hLower q.val q.property
+  have hMiddleUpper : ∀ c ∈ middle, cocycleSoutheastLE c upper.val := by
     intro c hc
     rcases List.mem_map.mp hc with ⟨p, hp, rfl⟩
     rcases List.mem_map.mp hp with ⟨q, hq, rfl⟩
-    exact hUpper q.1 q.2
-  have hTail : List.Pairwise cocycleSoutheastLE (middle ++ [upper.1]) := by
+    exact hUpper q.val q.property
+  have hTail : List.Pairwise cocycleSoutheastLE (middle ++ [upper.val]) := by
     rw [List.pairwise_append]
     refine ⟨hMiddle, by simp, ?_⟩
     intro a ha b hb
     simp only [List.mem_singleton] at hb
     subst b
     exact hMiddleUpper a ha
-  have hHead : ∀ b ∈ middle ++ [upper.1], cocycleSoutheastLE lower.1 b := by
+  have hHead : ∀ b ∈ middle ++ [upper.val], cocycleSoutheastLE lower.val b := by
     intro b hb
     rcases List.mem_append.mp hb with hb | hb
     · exact hLowerMiddle b hb
-    · have hb' : b = upper.1 := List.mem_singleton.mp hb
+    · have hb' : b = upper.val := List.mem_singleton.mp hb
       subst b
       exact hEndpoints
   have hChain : List.Pairwise cocycleSoutheastLE
-      (lower.1 :: middle ++ [upper.1]) :=
+      (lower.val :: middle ++ [upper.val]) :=
     List.Pairwise.cons hHead hTail
   refine ⟨sorted, hPerm, hPairwise, ?_⟩
   simpa only [middle] using hChain

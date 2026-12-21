@@ -160,7 +160,7 @@ private theorem integral_abs_sin_mul_exp_neg_upto (y : ℝ) (N : ℕ) :
           _ = Real.exp (-Real.pi * y) ^ N *
               ((1 + Real.exp (-Real.pi * y)) / (1 + y ^ 2)) := by
             congr 1
-            rw [← Real.exp_nat_mul]
+            rw [← Real.exp_natCast_mul]
             congr 1
             ring
       rw [hcast, ← intervalIntegral.integral_add_adjacent_intervals hi1 hi2,

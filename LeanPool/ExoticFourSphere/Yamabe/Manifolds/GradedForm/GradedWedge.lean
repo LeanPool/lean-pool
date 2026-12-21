@@ -200,7 +200,7 @@ lemma contract_wedge (x : E) (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U
     contract x (wedge B a b) = wedge B (contract x a) b + wedge B (parity a) (contract x b) := by
   funext n
   ext v
-  rw [contract_eval, Pi.add_apply, ContinuousAlternatingMap.add_apply]
+  rw [contract_eval, Pi.add_apply, add_apply]
   simp only [wedge_eval, wedgeRaw, Fin.cons_zero, Fin.cons_succ]
 
 /-! ### Linearity -/
@@ -208,14 +208,14 @@ lemma contract_wedge (x : E) (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U
 @[simp] lemma wedge_add_left (B : U →L[ℝ] V →L[ℝ] W) (a a' : GradedForm E U) (b : GradedForm E V) :
     wedge B (a + a') b = wedge B a b + wedge B a' b := by
   funext n; ext v
-  rw [Pi.add_apply, ContinuousAlternatingMap.add_apply, wedge_eval, wedge_eval, wedge_eval]
+  rw [Pi.add_apply, add_apply, wedge_eval, wedge_eval, wedge_eval]
   exact raw_add_left ..
 
 @[simp] lemma wedge_smul_left (B : U →L[ℝ] V →L[ℝ] W) (c : ℝ) (a : GradedForm E U) (b
   : GradedForm E V) :
     wedge B (c • a) b = c • wedge B a b := by
   funext n; ext v
-  rw [Pi.smul_apply, ContinuousAlternatingMap.smul_apply, wedge_eval, wedge_eval]
+  rw [Pi.smul_apply, smul_apply, wedge_eval, wedge_eval]
   exact raw_smul_left B a b c v
 
 @[simp] lemma wedge_zero_left (B : U →L[ℝ] V →L[ℝ] W) (b : GradedForm E V) :
@@ -232,14 +232,14 @@ lemma contract_wedge (x : E) (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U
 @[simp] lemma wedge_add_right (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) (b b' : GradedForm E V) :
     wedge B a (b + b') = wedge B a b + wedge B a b' := by
   funext n; ext v
-  rw [Pi.add_apply, ContinuousAlternatingMap.add_apply, wedge_eval, wedge_eval, wedge_eval]
+  rw [Pi.add_apply, add_apply, wedge_eval, wedge_eval, wedge_eval]
   exact raw_add_right ..
 
 @[simp] lemma wedge_smul_right (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) (c : ℝ) (b
   : GradedForm E V) :
     wedge B a (c • b) = c • wedge B a b := by
   funext n; ext v
-  rw [Pi.smul_apply, ContinuousAlternatingMap.smul_apply, wedge_eval, wedge_eval]
+  rw [Pi.smul_apply, smul_apply, wedge_eval, wedge_eval]
   exact raw_smul_right B a b c v
 
 @[simp] lemma wedge_zero_right (B : U →L[ℝ] V →L[ℝ] W) (a : GradedForm E U) :

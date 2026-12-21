@@ -82,7 +82,7 @@ theorem isIntegral_subring_iff (T : Subring K) (y : K) :
   constructor
   · rintro ⟨p, hm, hp⟩
     refine ⟨p.map (algebraMap ↥T K), hm.map _, fun n ↦ ?_, ?_⟩
-    · rw [Polynomial.coeff_map]; exact (p.coeff n).2
+    · rw [Polynomial.coeff_map]; exact (p.coeff n).property
     · rwa [Polynomial.eval_map]
   · rintro ⟨p, hm, hc, hp⟩
     have hl : p ∈ Polynomial.lifts (algebraMap ↥T K) := by
@@ -99,7 +99,7 @@ theorem isIntegral_subalgebra_iff {R₀ : Type*} [CommRing R₀] [Algebra R₀ K
   constructor
   · rintro ⟨p, hm, hp⟩
     refine ⟨p.map (algebraMap ↥T K), hm.map _, fun n ↦ ?_, ?_⟩
-    · rw [Polynomial.coeff_map]; exact (p.coeff n).2
+    · rw [Polynomial.coeff_map]; exact (p.coeff n).property
     · rwa [Polynomial.eval_map]
   · rintro ⟨p, hm, hc, hp⟩
     have hl : p ∈ Polynomial.lifts (algebraMap ↥T K) := by
@@ -124,7 +124,7 @@ theorem range_algebraMap_subfield (F : IntermediateField ℚ ℂ) :
     Set.range (algebraMap ↥F K) = ⇑(algebraMap ℂ K) '' (F : Set ℂ) := by
   ext x
   constructor
-  · rintro ⟨c, rfl⟩; exact ⟨c, c.2, rfl⟩
+  · rintro ⟨c, rfl⟩; exact ⟨c, c.property, rfl⟩
   · rintro ⟨c, hc, rfl⟩; exact ⟨⟨c, hc⟩, rfl⟩
 
 theorem algebraMap_subfield_apply' (F : IntermediateField ℚ ℂ) (E₀ : IntermediateField ↥F ℂ)
@@ -134,7 +134,7 @@ theorem range_algebraMap_subfield' (F : IntermediateField ℚ ℂ) (E₀ : Inter
     Set.range (algebraMap ↥E₀ K) = ⇑(algebraMap ℂ K) '' (E₀ : Set ℂ) := by
   ext x
   constructor
-  · rintro ⟨c, rfl⟩; exact ⟨c, c.2, rfl⟩
+  · rintro ⟨c, rfl⟩; exact ⟨c, c.property, rfl⟩
   · rintro ⟨c, hc, rfl⟩; exact ⟨⟨c, hc⟩, rfl⟩
 
 variable (F : IntermediateField ℚ ℂ) (t : K) (S : Set K)
@@ -324,11 +324,11 @@ theorem range_rfPolyEval_subset_span (htS : t ∈ S) :
       exact mul_comm _ _
     rw [hshape]
     refine Submodule.smul_mem _ _ (Submodule.subset_span ⟨?_, ?_⟩)
-    · exact (mem_KFldT_iff F t S htS _).mp (z : ↥(KFldT F t S)).2
+    · exact (mem_KFldT_iff F t S htS _).mp (z : ↥(KFldT F t S)).property
     · have hzK : ((z : ↥(KFldT F t S)) : K) =
           algebraMap ↥(KFldT F t S) K (z : ↥(KFldT F t S)) := rfl
       rw [hzK]
-      exact (z.2 : IsIntegral ↥(TRng F t) (z : ↥(KFldT F t S))).algebraMap
+      exact (z.property : IsIntegral ↥(TRng F t) (z : ↥(KFldT F t S))).algebraMap
 
 theorem exists_clear_denominator (htS : t ∈ S) {a : K}
     (ha : a ∈ Algebra.adjoin ↥(IntermediateField.adjoin ↥F {c}) ({t} : Set K)) :
@@ -340,7 +340,7 @@ theorem exists_clear_denominator (htS : t ∈ S) {a : K}
     rw [map_one, one_mul, Set.mem_singleton_iff.mp hw]
     exact mem_range_rfPolyEval_of_mem_RSet F t S htS (t_mem_RSet F t S htS)
   | algebraMap z =>
-    obtain ⟨r, s, hz⟩ := (IntermediateField.mem_adjoin_simple_iff ↥F ((z : ℂ))).mp z.2
+    obtain ⟨r, s, hz⟩ := (IntermediateField.mem_adjoin_simple_iff ↥F ((z : ℂ))).mp z.property
     by_cases hs : Polynomial.aeval c s = 0
     · refine ⟨1, one_ne_zero, ?_⟩
       have hz0 : (z : ℂ) = 0 := by rw [hz, hs, div_zero]
@@ -422,8 +422,8 @@ theorem rfPolyEval_closure (htS : t ∈ S)
     have hrng : Set.range ⇑(algebraMap ↥(KFld F S) K) =
         Set.range ⇑(algebraMap ↥(KFldT F t S) K) := by
       ext z
-      exact ⟨fun ⟨w, hw⟩ => ⟨⟨w, (mem_KFldT_iff F t S htS w).mpr w.2⟩, hw⟩,
-        fun ⟨w, hw⟩ => ⟨⟨w, (mem_KFldT_iff F t S htS w).mp w.2⟩, hw⟩⟩
+      exact ⟨fun ⟨w, hw⟩ => ⟨⟨w, (mem_KFldT_iff F t S htS w).mpr w.property⟩, hw⟩,
+        fun ⟨w, hw⟩ => ⟨⟨w, (mem_KFldT_iff F t S htS w).mp w.property⟩, hw⟩⟩
     rw [hrng]
   rw [← IntermediateField.mem_toSubfield, ← heq]
   exact h1

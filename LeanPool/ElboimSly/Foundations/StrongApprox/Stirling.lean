@@ -128,7 +128,7 @@ theorem exp_neg_le_central_binom {k : ℕ} (hk : 1 ≤ k) :
   have h4 : saSt k ^ 2 ≤ π * Real.exp (1 / (6 * k)) := by
     calc saSt k ^ 2 ≤ (√π * Real.exp (1 / (12 * k))) ^ 2 := by gcongr
       _ = π * Real.exp (1 / (6 * k)) := by
-        rw [mul_pow, hsq, ← Real.exp_nat_mul]; congr 2; push_cast; field_simp; ring
+        rw [mul_pow, hsq, ← Real.exp_natCast_mul]; congr 2; push_cast; field_simp; ring
   rw [Real.exp_neg, ← one_div, div_le_div_iff₀ (by positivity) (by positivity)]
   calc 1 * saSt k ^ 2 ≤ π * Real.exp (1 / (6 * k)) := by linarith
     _ = √π * √π * Real.exp (1 / (6 * k)) := by rw [← sq, hsq]

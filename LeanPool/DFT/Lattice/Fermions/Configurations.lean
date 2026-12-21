@@ -36,35 +36,35 @@ lemma conf_nonempty (hN : N ≤ M) : Nonempty (Conf M N) :=
   ⟨⟨Finset.univ.map (Fin.castLEEmb hN), by simp⟩⟩
 
 /-- Sorted position tuple of a configuration. -/
-def τs (s : Conf M N) : Fin N → Fin M := fun k => s.1.orderEmbOfFin s.2 k
+def τs (s : Conf M N) : Fin N → Fin M := fun k => s.val.orderEmbOfFin s.property k
 
-lemma τs_mem (s : Conf M N) (k : Fin N) : τs s k ∈ s.1 := Finset.orderEmbOfFin_mem _ _ _
+lemma τs_mem (s : Conf M N) (k : Fin N) : τs s k ∈ s.val := Finset.orderEmbOfFin_mem _ _ _
 
 lemma τs_injective (s : Conf M N) : Function.Injective (τs s) :=
-  (s.1.orderEmbOfFin s.2).injective
+  (s.val.orderEmbOfFin s.property).injective
 
-lemma τs_surj (s : Conf M N) {x : Fin M} (hx : x ∈ s.1) : ∃ k, τs s k = x := by
-  have : x ∈ Set.range (s.1.orderEmbOfFin s.2) := by rw [Finset.range_orderEmbOfFin]; exact hx
+lemma τs_surj (s : Conf M N) {x : Fin M} (hx : x ∈ s.val) : ∃ k, τs s k = x := by
+  have : x ∈ Set.range (s.val.orderEmbOfFin s.property) := by rw [Finset.range_orderEmbOfFin]; exact hx
   obtain ⟨k, hk⟩ := this; exact ⟨k, hk⟩
 
 /-- Summing over the sorted positions sums over the configuration's sites. -/
 lemma sum_tau_eq_sum {A : Type*} [AddCommMonoid A] (s : Conf M N) (v : Fin M → A) :
-    ∑ k, v (τs s k) = ∑ i ∈ s.1, v i := by
-  conv_rhs => rw [← Finset.map_orderEmbOfFin_univ s.1 s.2]
+    ∑ k, v (τs s k) = ∑ i ∈ s.val, v i := by
+  conv_rhs => rw [← Finset.map_orderEmbOfFin_univ s.val s.property]
   rw [Finset.sum_map]
   rfl
 
 /-- Occupation numbers. -/
-def occF (i : Fin M) (s : Conf M N) : ℝ := if i ∈ s.1 then 1 else 0
+def occF (i : Fin M) (s : Conf M N) : ℝ := if i ∈ s.val then 1 else 0
 
 /-- The occupation indicator restricts a sum to the occupied sites. -/
 lemma sum_mul_occF (s : Conf M N) (v : Fin M → ℝ) :
-    ∑ i, v i * occF i s = ∑ i ∈ s.1, v i := by
+    ∑ i, v i * occF i s = ∑ i ∈ s.val, v i := by
   simp [occF, Finset.sum_ite_mem]
 
 /-- Each configuration has exactly `N` occupied sites. -/
 lemma sum_occF (s : Conf M N) : ∑ i, occF i s = (N : ℝ) := by
-  simp [occF, Finset.sum_ite_mem, s.2]
+  simp [occF, Finset.sum_ite_mem, s.property]
 
 /-- Occupations of `N`-particle configurations are rigid when `0 < N < M`. -/
 theorem rigid_occF (hN0 : 0 < N) (hNM : N < M) : Rigid (occF : Fin M → Conf M N → ℝ) := by

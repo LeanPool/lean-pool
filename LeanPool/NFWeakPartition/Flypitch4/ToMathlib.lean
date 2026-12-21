@@ -144,7 +144,7 @@ development.
 -/
 @[expose]
 protected def nth' {n : ℕ} (xs : DVec α n) (m : Fin n) : α :=
-  xs.nth m.1 m.2
+  xs.nth m.val m.isLt
 
 /-- Flypitch construction `nth''`, retained by the first-order soundness and completeness
 development.
@@ -633,7 +633,7 @@ theorem subset_biInter_iff {α β} {s : Set α} {t : Set β} {u : α → Set β}
 -- Set.subset_sInter_iff
 
 theorem ne_empty_of_subset {α} {s t : Set α} (h : s ⊆ t) (hs : s ≠ ∅) : t ≠ ∅ :=
-  Set.nonempty_iff_ne_empty.mp ((Set.nonempty_iff_ne_empty.mpr hs).mono h)
+  Set.ne_empty_iff_nonempty.mp ((Set.ne_empty_iff_nonempty.mpr hs).mono h)
 
 end Set
 
@@ -679,11 +679,11 @@ theorem or_not_iff_true (p : Prop) : (p ∨ ¬p) ↔ True :=
   ⟨fun _ => trivial, fun _ => Classical.em p⟩
 
 theorem nonempty_of_not_empty {α : Type u} (s : Set α) (h : ¬s = ∅) : Nonempty s :=
-  Set.Nonempty.coe_sort (Set.nonempty_iff_ne_empty.mpr h)
+  Set.Nonempty.coe_sort (Set.ne_empty_iff_nonempty.mpr h)
 
 theorem nonempty_of_not_empty_finset {α : Type u} (s : Finset α) (h : ¬s = ∅) :
     Nonempty (s : Set α) :=
-  Set.Nonempty.coe_sort (Finset.nonempty_iff_ne_empty.mpr h)
+  Set.Nonempty.coe_sort (Finset.ne_empty_iff_nonempty.mpr h)
 
 end Classical
 
@@ -760,7 +760,7 @@ open _root_.Set
 variable {α : Type u} {β : Type v} {γ : Type w}
 
 theorem ne_empty_of_exists_mem {s : Set α} : ∀ (_ : ∃ x, x ∈ s), s ≠ ∅
-  | ⟨x, hx⟩ => Set.nonempty_iff_ne_empty.mp ⟨x, hx⟩
+  | ⟨x, hx⟩ => Set.ne_empty_iff_nonempty.mp ⟨x, hx⟩
 
 theorem inter_sUnion_ne_empty_of_exists_mem {b : Set α} {𝓕 : Set (Set α)}
     (H : ∃ f ∈ 𝓕, b ∩ f ≠ ∅) : b ∩ ⋃₀ 𝓕 ≠ ∅ :=

@@ -830,7 +830,7 @@ def pathInverseValue {R : ℝ} (hR : 0 ≤ R) (c : Fin 6 → ℕ) (f : Path R) :
   ⟨fun ξ i => regularPrimitive (c i) (fun s => extendPath hR f s i) ξ,
     continuous_pi fun i =>
       (regularPrimitive_continuous (c i)
-        ((continuous_apply i).comp (extendPath_continuous hR f))).comp continuous_subtype_val⟩
+        ((continuous_apply i).comp (extendPath_continuous hR f))).comp continuous_subtypeVal⟩
 
 theorem norm_pathInverseValue_le {R : ℝ} (hR : 0 ≤ R)
     (c : Fin 6 → ℕ) (f : Path R) : ‖pathInverseValue hR c f‖ ≤ R * ‖f‖ := by
@@ -843,7 +843,7 @@ theorem norm_pathInverseValue_le {R : ℝ} (hR : 0 ≤ R)
   · intro t ht
     exact (norm_le_pi_norm (extendPath hR f (t * ξ)) i).trans (f.norm_coe_le_norm _)
   · exact mul_le_mul_of_nonneg_right
-      ((abs_of_nonneg ξ.2.1).le.trans ξ.2.2) (norm_nonneg f)
+      ((abs_of_nonneg ξ.property.1).le.trans ξ.property.2) (norm_nonneg f)
 
 /-- The diagonal integral operator is bounded and complex linear on actual paths. -/
 def pathInverse {R : ℝ} (hR : 0 ≤ R) (c : Fin 6 → ℕ) : Path R →L[ℂ] Path R :=
@@ -977,7 +977,7 @@ def rawCoefficient {R : ℝ} (hR : 0 ≤ R) (A : ℂ → CoefficientPath R) :
 theorem rawCoefficient_mulVec {R : ℝ} (hR : 0 ≤ R) (A : ℂ → CoefficientPath R)
     (r : ℝ) (z : ℂ) (v : Vec) :
     (rawCoefficient hR A r z).mulVec v = A z (projIcc 0 R hR r) v := by
-  rw [rawCoefficient, ← Matrix.toLin'_apply, Matrix.toLin'_toMatrix']
+  rw [rawCoefficient, ← Matrix.mulVecLin_apply, LinearMap.mulVecLin_toMatrix']
   rfl
 
 theorem rawField_deriv {R : ℝ} (hR : 0 ≤ R) {F : ℂ → Path R} {z : ℂ}
@@ -1241,8 +1241,8 @@ theorem pathWord_bound {R : ℝ} (hR : 0 ≤ R)
   intro i
   have hb := VolterraAnalyticBounds.norm_word_le hB hM hR hgap hshape hbA₀ hbA₁
     (rawField_bound hR F hbF) (fun v => raw_word_analytic hR hU hA₀ hA₁ hF hDisk v)
-    w ξ.2 hz i
-  rw [rawField_pathWord hR hU hA₀ hA₁ hF w ξ.2
+    w ξ.property hz i
+  rw [rawField_pathWord hR hU hA₀ hA₁ hF w ξ.property
     (hDisk (Metric.closedBall_subset_closedBall hgap.le hz))] at hb
   simpa only [rawField, extendPath, projIcc_val] using hb
 
@@ -1973,15 +1973,15 @@ abbrev SymmetricCoefficientPath (R : ℝ) := SymmetricPath R (Vec →L[ℂ] Vec)
 continuous_subtype_val.subtype_mk _⟩`. -/
 noncomputable def positiveEmbedding {R : ℝ} (hR : 0 ≤ R) :
     C(Icc (0 : ℝ) R, Icc (-R) R) :=
-  ⟨fun x => ⟨x.1, ⟨(neg_nonpos.mpr hR).trans x.2.1, x.2.2⟩⟩,
-    continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, ⟨(neg_nonpos.mpr hR).trans x.property.1, x.property.2⟩⟩,
+    continuous_subtypeVal.subtype_mk _⟩
 
 /-- Negative embedding, given by `⟨fun x => ⟨-x.1, ⟨neg_le_neg x.2.2, (neg_nonpos.mpr
 x.2.1).trans hR⟩⟩, continuous_subtype_val.neg.subtype_mk _⟩`. -/
 noncomputable def negativeEmbedding {R : ℝ} (hR : 0 ≤ R) :
     C(Icc (0 : ℝ) R, Icc (-R) R) :=
-  ⟨fun x => ⟨-x.1, ⟨neg_le_neg x.2.2, (neg_nonpos.mpr x.2.1).trans hR⟩⟩,
-    continuous_subtype_val.neg.subtype_mk _⟩
+  ⟨fun x => ⟨-x.val, ⟨neg_le_neg x.property.2, (neg_nonpos.mpr x.property.1).trans hR⟩⟩,
+    continuous_subtypeVal.neg.subtype_mk _⟩
 
 /-- Side embedding, with branches according to `b`. -/
 noncomputable def sideEmbedding {R : ℝ} (hR : 0 ≤ R) (b : Bool) :
@@ -2029,7 +2029,7 @@ noncomputable def sideData {R : ℝ} {E : Type*}
     sideData hR true F z x = -F z (negativeEmbedding hR x) := by
   simp only [sideData, signedRestriction, ↓reduceIte, sideRestriction, sideEmbedding, neg_smul,
       one_smul, neg_apply, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk,
-      ContinuousMap.neg_apply, ContinuousMap.comp_apply]
+      neg_apply, ContinuousMap.comp_apply]
 
 theorem sideData_holomorphic {R : ℝ} {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] (hR : 0 ≤ R) (b : Bool)
@@ -2100,9 +2100,9 @@ theorem side_shape {R : ℝ} (hR : 0 ≤ R)
     simp only [NilpotentVolterra.rawCoefficient, s, projIcc_val]
   rw [hs]
   cases b with
-  | false => rw [sideRawCoefficient_pos hR A s.2 z]; exact hA s z i j hij
+  | false => rw [sideRawCoefficient_pos hR A s.property z]; exact hA s z i j hij
   | true =>
-      rw [sideRawCoefficient_neg hR A s.2 z]
+      rw [sideRawCoefficient_neg hR A s.property z]
       change -symmetricRawCoefficient hR A (-s) z i j = 0
       rw [hA (-s) z i j hij, neg_zero]
 
@@ -2283,8 +2283,8 @@ theorem sideData_coefficient_parity {R : ℝ} (hR : 0 ≤ R)
     (hA : CoefficientParityOn (Icc 0 R) U (symmetricRawCoefficient hR A))
     {z : ℂ} (hz : z ∈ U) (r : Icc (0 : ℝ) R) (v : Vec) :
     sideData hR true A z r (parityVec v) = parityVec (sideData hR false A z r v) := by
-  have hh := reflected_matrix_parity hA r.2 hz v
-  rw [← sideRawCoefficient_neg hR A r.2 z, ← sideRawCoefficient_pos hR A r.2 z] at hh
+  have hh := reflected_matrix_parity hA r.property hz v
+  rw [← sideRawCoefficient_neg hR A r.property z, ← sideRawCoefficient_pos hR A r.property z] at hh
   simpa only [NilpotentVolterra.rawCoefficient_mulVec, projIcc_val] using hh
 
 theorem sideData_forcing_parity {R : ℝ} (hR : 0 ≤ R)
@@ -2292,8 +2292,8 @@ theorem sideData_forcing_parity {R : ℝ} (hR : 0 ≤ R)
     (hf : ForcingParityOn (Icc 0 R) U (symmetricRawField hR f))
     {z : ℂ} (hz : z ∈ U) (r : Icc (0 : ℝ) R) :
     sideData hR true f z r = parityVec (sideData hR false f z r) := by
-  have hh := reflected_forcing_parity hf r.2 hz
-  rw [← sideRawField_neg hR f r.2 z, ← sideRawField_pos hR f r.2 z] at hh
+  have hh := reflected_forcing_parity hf r.property hz
+  rw [← sideRawField_neg hR f r.property z, ← sideRawField_pos hR f r.property z] at hh
   simpa only [NilpotentVolterra.rawField, NilpotentVolterra.extendPath, projIcc_val] using hh
 
 theorem rhsPath_parity {R : ℝ} (hR : 0 ≤ R)
@@ -2309,7 +2309,7 @@ theorem rhsPath_parity {R : ℝ} (hR : 0 ≤ R)
       (sideData hR false A₁) (sideData hR false f) W z) := by
   unfold NilpotentVolterra.rhsPath
   ext r i
-  simp only [parityPath_deriv hW, ContinuousMap.add_apply,
+  simp only [parityPath_deriv hW, add_apply,
     NilpotentVolterra.coefficientAction_apply, parityPath_apply,
     sideData_forcing_parity hR hf hz r, sideData_coefficient_parity hR hA₀ hz r,
     sideData_coefficient_parity hR hA₁ hz r, map_add]

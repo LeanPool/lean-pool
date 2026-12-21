@@ -63,7 +63,7 @@ lemma powerfulPart_of_powerful {m : ℕ} (hm : m ≠ 0)
 
 lemma isPowerful_sq {k : ℕ} (hk : k ≠ 0) : IsPowerful (k ^ 2) := by
   intro p hp hd
-  rw [Nat.factorization_pow, Finsupp.coe_nsmul, Pi.smul_apply, smul_eq_mul]
+  rw [Nat.factorization_pow, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
   have hmem : k.factorization p ≠ 0 := by
     rw [← Finsupp.mem_support_iff, Nat.support_factorization, Nat.mem_primeFactors]
     exact ⟨hp, hp.dvd_of_dvd_pow hd, hk⟩
@@ -74,21 +74,21 @@ lemma powerfulPart_sq {k : ℕ} (hk : k ≠ 0) : powerfulPart (k ^ 2) = k ^ 2 :=
 
 private lemma eight_factorization_ne_two (p : ℕ) (hp2 : p ≠ 2) :
     (8 : ℕ).factorization p = 0 := by
-  rw [show (8 : ℕ) = 2 ^ 3 from by norm_num, Nat.factorization_pow, Finsupp.coe_nsmul,
+  rw [show (8 : ℕ) = 2 ^ 3 from by norm_num, Nat.factorization_pow, FunLike.coe_smul,
       Pi.smul_apply, smul_eq_mul, Nat.prime_two.factorization, Finsupp.single_apply,
       ite_eq_right (Ne.symm hp2), mul_zero]
 
 lemma isPowerful_eight_mul_sq {y : ℕ} (hy : y ≠ 0) : IsPowerful (8 * y ^ 2) := by
   intro p hp hd
   rw [Nat.factorization_mul (by norm_num) (by positivity : y ^ 2 ≠ 0),
-      Finsupp.coe_add, Pi.add_apply]
+      FunLike.coe_add, Pi.add_apply]
   by_cases hp2 : p = 2
   · subst hp2
     have : (8 : ℕ).factorization 2 = 3 := by
       rw [show (8:ℕ) = 2^3 by norm_num, Nat.Prime.factorization_pow Nat.prime_two]; simp
     rw [this]; omega
   · rw [eight_factorization_ne_two p hp2, zero_add, Nat.factorization_pow,
-        Finsupp.coe_nsmul, Pi.smul_apply, smul_eq_mul]
+        FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
     have hpy : p ∣ y := by
       have hpy2 : p ∣ y ^ 2 := by
         rcases hp.dvd_mul.mp hd with h | h

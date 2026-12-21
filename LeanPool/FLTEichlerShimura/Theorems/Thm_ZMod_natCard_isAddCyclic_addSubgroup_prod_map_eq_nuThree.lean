@@ -177,15 +177,15 @@ theorem card_pTorsion_le {p : ℕ} (hp : p.Prime) :
           show p • (-a) = 0 by rw [smul_neg, ha, neg_zero] }
     have : IsAddCyclic S := AddSubgroup.isAddCyclic S
     have hexp : AddMonoid.exponent S ∣ p :=
-      AddMonoid.exponent_dvd_of_forall_nsmul_eq_zero (fun g => Subtype.ext g.2)
+      AddMonoid.exponent_dvd_of_forall_nsmul_eq_zero (fun g => Subtype.ext g.property)
     calc Nat.card {x : ZMod n // p • x = 0} = Nat.card S := rfl
       _ = AddMonoid.exponent S := IsAddCyclic.exponent_eq_card.symm
       _ ≤ p := Nat.le_of_dvd hp.pos hexp
   have e : {v : (ZMod n × ZMod n) // p • v = 0} ≃ {x : ZMod n // p • x = 0} × {y : ZMod n // p • y =
     0} :=
     by
-    refine ⟨fun v => (⟨v.1.1, (Prod.mk_inj.mp v.2).1⟩, ⟨v.1.2, (Prod.mk_inj.mp v.2).2⟩),
-      fun z => ⟨(z.1.1, z.2.1), Prod.ext z.1.2 z.2.2⟩, ?_, ?_⟩
+    refine ⟨fun v => (⟨v.val.1, (Prod.mk_inj.mp v.property).1⟩, ⟨v.val.2, (Prod.mk_inj.mp v.property).2⟩),
+      fun z => ⟨(z.1.val, z.2.val), Prod.ext z.1.property z.2.property⟩, ?_, ?_⟩
     · intro v; exact Subtype.ext rfl
     · intro z; exact Prod.ext (Subtype.ext rfl) (Subtype.ext rfl)
   rw [Nat.card_congr e, Nat.card_prod, sq]
@@ -223,17 +223,17 @@ theorem isAddCyclic_of_card_pTorsion_le {G : Type*} [AddCommGroup G]
     have hmp : 0 < m / p := Nat.div_pos (Nat.le_of_dvd hm hpm) hp.pos
     have hmpm : m / p < m := Nat.div_lt_self hm hp.one_lt
     let φ : T m →+ T p :=
-      { toFun := fun g => ⟨(m/p) • g.1, by
-          change p • ((m/p) • g.1) = 0
-          rw [← mul_nsmul', Nat.mul_div_cancel' hpm]; exact g.2⟩
+      { toFun := fun g => ⟨(m/p) • g.val, by
+          change p • ((m/p) • g.val) = 0
+          rw [← mul_nsmul', Nat.mul_div_cancel' hpm]; exact g.property⟩
         map_zero' := Subtype.ext (by simp)
         map_add' := fun a b => Subtype.ext (by simp) }
     have hkerφ : Nat.card φ.ker ≤ m / p := by
-      have hψ : ∀ g : φ.ker, (m/p) • (g.1.1 : G) = 0 := fun g =>
-        congrArg Subtype.val (φ.mem_ker.mp g.2)
-      let ψ : φ.ker → T (m/p) := fun g => ⟨g.1.1, hψ g⟩
+      have hψ : ∀ g : φ.ker, (m/p) • (g.val.val : G) = 0 := fun g =>
+        congrArg Subtype.val (φ.mem_ker.mp g.property)
+      let ψ : φ.ker → T (m/p) := fun g => ⟨g.val.val, hψ g⟩
       have hψinj : Function.Injective ψ := fun a b hab => by
-        have hv : (a.1.1 : G) = b.1.1 := congrArg (fun x : T (m/p) => (x : G)) hab
+        have hv : (a.val.val : G) = b.val.val := congrArg (fun x : T (m/p) => (x : G)) hab
         exact Subtype.ext (Subtype.ext hv)
       exact le_trans (Nat.card_le_card_of_injective ψ hψinj) (ih (m/p) hmpm hmp)
     have himφ : Nat.card φ.range ≤ p :=
@@ -267,9 +267,9 @@ theorem card_eig_pTorsion_le (τ : (ZMod n × ZMod n) →+ (ZMod n × ZMod n)) (
         simp only [Set.mem_ofPred_eq] at ha ⊢
         rw [map_neg, ha.1, smul_neg, smul_neg, ha.2, neg_zero]; exact ⟨rfl, rfl⟩ }
   have hKp : Nat.card {g : eig τ k // p • g = 0} = Nat.card Kp := by
-    refine Nat.card_congr ⟨fun g => ⟨g.1.1, g.1.2, ?_⟩, fun v => ⟨⟨v.1, v.2.1⟩, ?_⟩, ?_, ?_⟩
-    · exact congrArg Subtype.val g.2
-    · exact Subtype.ext v.2.2
+    refine Nat.card_congr ⟨fun g => ⟨g.val.val, g.val.property, ?_⟩, fun v => ⟨⟨v.val, v.property.1⟩, ?_⟩, ?_, ?_⟩
+    · exact congrArg Subtype.val g.property
+    · exact Subtype.ext v.property.2
     · intro g; rfl
     · intro v; rfl
   have hdisj : ∀ x, x ∈ Kp → x ∈ Z → x = 0 := by
@@ -285,7 +285,7 @@ theorem card_eig_pTorsion_le (τ : (ZMod n × ZMod n) →+ (ZMod n × ZMod n)) (
     have hv₀x : v₀ ∈ AddSubgroup.zmultiples x := by rw [heq]; exact AddSubgroup.mem_zmultiples v₀
     have hxk : AddSubgroup.zmultiples x ≤ eig τ k := AddSubgroup.zmultiples_le_of_mem hxK.1
     exact hv₀K (hxk hv₀x)
-  let f : Kp × Z → {v : (ZMod n × ZMod n) // p • v = 0} := fun gz => ⟨gz.1.1 + gz.2.1, by
+  let f : Kp × Z → {v : (ZMod n × ZMod n) // p • v = 0} := fun gz => ⟨gz.1.val + gz.2.val, by
     obtain ⟨⟨g, hg⟩, ⟨z, hz⟩⟩ := gz
     obtain ⟨a, rfl⟩ := AddSubgroup.mem_zmultiples_iff.mp hz
     change p • (g + a • v₀) = 0
@@ -329,7 +329,7 @@ theorem eig_cyclic_card_le (k : ZMod n) : IsAddCyclic (eig τ k) ∧ Nat.card (e
         have : (1:ℕ) • (g : (ZMod n × ZMod n)) = 0 := hgord ▸ addOrderOf_nsmul_eq_zero _
         simpa using this
       have hsub : Subsingleton {g : eig τ k // p • g = 0} :=
-        ⟨fun a b => Subtype.ext ((hpn' a.1 a.2).trans (hpn' b.1 b.2).symm)⟩
+        ⟨fun a b => Subtype.ext ((hpn' a.val a.property).trans (hpn' b.val b.property).symm)⟩
       have hc1 : Nat.card {g : eig τ k // p • g = 0} = 1 :=
         Nat.card_of_subsingleton (⟨0, by simp only [nsmul_zero]⟩ : {g : eig τ k // p • g = 0})
       exact hc1 ▸ hp.one_lt.le
@@ -364,21 +364,21 @@ theorem card_stable_eq_card_roots :
       rw [show addOrderOf (g : (ZMod n × ZMod n)) = addOrderOf g from
         addOrderOf_injective H.subtype H.subtype_injective g, hg, hcard]
     refine ⟨g, hgn, ?_⟩
-    exact AddSubgroup.eq_of_le_of_card_ge (AddSubgroup.zmultiples_le_of_mem g.2)
+    exact AddSubgroup.eq_of_le_of_card_ge (AddSubgroup.zmultiples_le_of_mem g.property)
       (by rw [hcard, Nat.card_zmultiples, hgn])
   symm
   refine Nat.card_eq_of_bijective
     (fun k : {k : ZMod n // k * k = s * k - 1} =>
-      (⟨eig τ k.1, (eig_cyclic_card_eq τ s hτ hns k.2).1, (eig_cyclic_card_eq τ s hτ hns k.2).2,
-        map_eig_eq τ s hτ k.1⟩ : {H : AddSubgroup (ZMod n × ZMod n) // IsAddCyclic H ∧ Nat.card H =
+      (⟨eig τ k.val, (eig_cyclic_card_eq τ s hτ hns k.property).1, (eig_cyclic_card_eq τ s hτ hns k.property).2,
+        map_eig_eq τ s hτ k.val⟩ : {H : AddSubgroup (ZMod n × ZMod n) // IsAddCyclic H ∧ Nat.card H =
           n ∧ H.map τ = H}))
     ⟨?_, ?_⟩
   · intro k k' h
-    have h' : eig τ k.1 = eig τ k'.1 := congrArg Subtype.val h
-    obtain ⟨v, hv, hvH⟩ := gen (eig τ k.1) (eig_cyclic_card_eq τ s hτ hns k.2).1
-      (eig_cyclic_card_eq τ s hτ hns k.2).2
-    have hv1 : τ v = k.1 • v := (mem_eig τ k.1 v).mp (hvH ▸ AddSubgroup.mem_zmultiples v)
-    have hv2 : τ v = k'.1 • v := (mem_eig τ k'.1 v).mp (h' ▸ hvH ▸ AddSubgroup.mem_zmultiples v)
+    have h' : eig τ k.val = eig τ k'.val := congrArg Subtype.val h
+    obtain ⟨v, hv, hvH⟩ := gen (eig τ k.val) (eig_cyclic_card_eq τ s hτ hns k.property).1
+      (eig_cyclic_card_eq τ s hτ hns k.property).2
+    have hv1 : τ v = k.val • v := (mem_eig τ k.val v).mp (hvH ▸ AddSubgroup.mem_zmultiples v)
+    have hv2 : τ v = k'.val • v := (mem_eig τ k'.val v).mp (h' ▸ hvH ▸ AddSubgroup.mem_zmultiples v)
     refine Subtype.ext (sub_eq_zero.mp (eq_zero_of_smul_eq_zero hv ?_))
     rw [sub_smul, ← hv1, ← hv2, sub_self]
   · rintro ⟨H, hc, hcard, hst⟩

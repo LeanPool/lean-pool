@@ -651,18 +651,18 @@ theorem height_test_nonneg [Laws P] [Finite ι] (f : V →ₗ[K] (ι → K)) (x 
 open scoped Classical in
 theorem isGauge_repr [Finite ι] (v : P) (b : Basis ι K V) :
     IsGauge v (fun x => sup v (b.repr x)) := by
-  simpa only [LinearEquiv.coe_coe, Basis.equivFun_apply] using
+  simpa only [LinearEquiv.coe_toLinearMap, Basis.equivFun_apply] using
     (isGauge_sup v).comp (f := b.equivFun.toLinearMap) b.equivFun.injective
 
 open scoped Classical in
 theorem good_repr [Laws P] [Finite ι] (b : Basis ι K V) :
     Good (fun v : P => fun x => sup v (b.repr x)) := by
-  simpa only [LinearEquiv.coe_coe, Basis.equivFun_apply] using
+  simpa only [LinearEquiv.coe_toLinearMap, Basis.equivFun_apply] using
     (good_sup (P := P)).comp (f := b.equivFun.toLinearMap) b.equivFun.injective
 
 open scoped Classical in
 theorem sup_repr_self [Finite ι] (v : P) (b : Basis ι K V) (i) :
-    sup v (b.repr (b i)) = 1 := by simp [Finsupp.single_eq_pi_single]
+    sup v (b.repr (b i)) = 1 := by simp [Finsupp.coe_single]
 
 open scoped Classical in
 theorem IsSeminorm.le_of_basis [Finite ι] {g : V → ℝ} (hg : IsSeminorm v g)

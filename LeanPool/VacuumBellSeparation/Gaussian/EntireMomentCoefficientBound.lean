@@ -82,7 +82,7 @@ theorem entire_moment_coefficient_bound {a A : ℝ} (ha : 0 < a) (hA : 0 ≤ A)
   have hexp : Real.exp ((n : ℝ) + 1) = Real.exp 1 * Real.exp 1 ^ n := by
     rw [Real.exp_add, mul_comm]
     congr 1
-    simpa only [mul_one] using Real.exp_nat_mul (1 : ℝ) n
+    simpa only [mul_one] using Real.exp_natCast_mul (1 : ℝ) n
   have heq : ((n : ℝ) + 1) ^ n * (A * Real.exp ((n : ℝ) + 1) * R⁻¹ ^ n) =
       Real.exp 1 * A * (Real.exp 1 * Real.sqrt 3 * a) ^ n := by
     rw [hexp]

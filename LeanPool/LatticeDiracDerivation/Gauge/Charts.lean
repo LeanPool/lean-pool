@@ -44,8 +44,8 @@ def project (q : Total) : Base :=
 
 theorem continuous_project : Continuous project :=
   Continuous.subtype_mk
-    (((continuous_subtype_val.mul continuous_const).mul
-      (continuous_subtype_val.inv₀ (fun q : Total => q.property.ne)))) _
+    (((continuous_subtypeVal.mul continuous_const).mul
+      (continuous_subtypeVal.inv₀ (fun q : Total => q.property.ne)))) _
 
 /-- An unnormalized intertwiner. Seeds 1 and A give complementary charts. -/
 def raw (r : Q) (j : Base) : Q := r - j.val*r*north
@@ -91,7 +91,7 @@ theorem cover (j : Base) : raw 1 j ≠ 0 ∨ raw seedA j ≠ 0 := by
 abbrev domain (r : Q) := {j : Base // raw r j ≠ 0}
 
 theorem raw_continuous (r : Q) : Continuous (raw r) :=
-  continuous_const.sub ((continuous_subtype_val.mul continuous_const).mul continuous_const)
+  continuous_const.sub ((continuous_subtypeVal.mul continuous_const).mul continuous_const)
 
 theorem domain_open (r : Q) : IsOpen {j : Base | raw r j ≠ 0} :=
   isOpen_ne_fun (raw_continuous r) continuous_const
@@ -101,7 +101,7 @@ def liftQ (r : Q) (j : domain r) : Q :=
   ‖raw r j.val‖⁻¹ • raw r j.val
 
 theorem lift_continuous (r : Q) : Continuous (liftQ r) := by
-  have c := (raw_continuous r).comp (continuous_subtype_val (p := fun j => raw r j ≠ 0))
+  have c := (raw_continuous r).comp (continuous_subtypeVal (p := fun j => raw r j ≠ 0))
   exact (c.norm.inv₀ (fun j => norm_ne_zero_iff.mpr j.property)).smul c
 
 theorem lift_unit (r : Q) (j : domain r) : UnitQ (liftQ r j) := by
@@ -158,13 +158,13 @@ def chart (r : Q) : Patch r ≃ₜ (domain r × Fiber) where
       rw [e, inv_mul_cancel_left₀ (lift_unit r v.1).ne]
   continuous_toFun := by
     have c : Continuous (baseOf r) :=
-      (continuous_project.comp continuous_subtype_val).subtype_mk _
+      (continuous_project.comp continuous_subtypeVal).subtype_mk _
     exact c.prodMk ((((lift_continuous r).comp c).inv₀
       (fun q => (lift_unit r (baseOf r q)).ne)).mul
-        (continuous_subtype_val.comp continuous_subtype_val) |>.subtype_mk _)
+        (continuous_subtypeVal.comp continuous_subtypeVal) |>.subtype_mk _)
   continuous_invFun := by
     exact ((((lift_continuous r).comp continuous_fst).mul
-      (continuous_subtype_val.comp continuous_snd)).subtype_mk _).subtype_mk _
+      (continuous_subtypeVal.comp continuous_snd)).subtype_mk _).subtype_mk _
 
 end
 end LeanGauge

@@ -58,7 +58,7 @@ theorem colour_endA (c : G.Coloring (Fin 2)) (e : G.edgeSet) : c (endA c e) = 0 
   (exists_ends c e).choose_spec.choose_spec.2
 
 theorem adj_ends (c : G.Coloring (Fin 2)) (e : G.edgeSet) : G.Adj (endA c e) (endB c e) := by
-  have := e.2
+  have := e.property
   rw [edge_eq_ends c e] at this
   exact this
 

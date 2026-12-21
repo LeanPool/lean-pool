@@ -46,7 +46,7 @@ universe u
 `Σ (-1) ^ (#σ + 1)` of its nonempty finite chains. -/
 noncomputable def chainEulerChar (T : Type u) [Preorder T] : ℤ :=
   ∑ᶠ σ : TauCeti.SetLike.Face (TauCeti.AbstractSimplicialComplex.orderComplex T),
-    (-1 : ℤ) ^ (σ.1.card + 1)
+    (-1 : ℤ) ^ (σ.val.card + 1)
 
 section Toggle
 
@@ -262,7 +262,7 @@ theorem chainEulerChar_subtype [Fintype T] (p : T → Prop) [DecidablePred p] :
   · simp only [Finset.mem_filter, Finset.mem_powerset, IsChainFinset, isChain_coe_iff] at hσ ⊢
     refine ⟨fun x hx => ?_, hσ.2.1.map, fun a ha b hb => ?_⟩
     · obtain ⟨y, -, rfl⟩ := Finset.mem_map.1 hx
-      simpa using y.2
+      simpa using y.property
     · obtain ⟨a', ha', rfl⟩ := Finset.mem_map.1 ha
       obtain ⟨b', hb', rfl⟩ := Finset.mem_map.1 hb
       exact hσ.2.2 a' ha' b' hb'
@@ -273,7 +273,7 @@ theorem chainEulerChar_subtype [Fintype T] (p : T → Prop) [DecidablePred p] :
       exact ⟨⟨x, hp x hx⟩, Finset.mem_subtype.2 hx⟩
     · exact hσ.2.2 a (Finset.mem_subtype.1 ha) b (Finset.mem_subtype.1 hb)
   · ext x
-    simpa [Finset.mem_subtype] using fun _ => x.2
+    simpa [Finset.mem_subtype] using fun _ => x.property
   · simp only [Finset.mem_filter, Finset.mem_powerset] at hσ
     exact Finset.subtype_map_of_mem fun x hx => (Finset.mem_filter.1 (hσ.1 hx)).2
 

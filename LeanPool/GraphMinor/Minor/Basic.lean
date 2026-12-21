@@ -370,7 +370,7 @@ private theorem exists_isMinorModel_of_isIsoMinor_aux {H : Graph α' β'} {G : G
   have hηv_comp : ∀ v (hv : v ∈ V(H)), ∃ x ∈ V(G'), comp G' C x = ηv v := by
     intro v hv
     rw [hηv v hv]
-    exact mem_vertexSet_contract.1 (φ.vertexEquiv ⟨v, hv⟩).2
+    exact mem_vertexSet_contract.1 (φ.vertexEquiv ⟨v, hv⟩).property
   have hηv_comp_of_mem : ∀ v (hv : v ∈ V(H)) {x : α}, x ∈ ηv v → comp G' C x = ηv v := by
     intro v hv x hx
     obtain ⟨a, _, hca⟩ := hηv_comp v hv
@@ -378,7 +378,7 @@ private theorem exists_isMinorModel_of_isIsoMinor_aux {H : Graph α' β'} {G : G
   have hηe_mem : ∀ e (he : e ∈ E(H)), ηe e ∈ E(G') ∧ ηe e ∉ C := by
     intro e he
     rw [hηe e he]
-    exact mem_edgeSet_contract.1 (φ.edgeEquiv ⟨e, he⟩).2
+    exact mem_edgeSet_contract.1 (φ.edgeEquiv ⟨e, he⟩).property
   refine ⟨ηv, ηe, ?_⟩
   refine
     { vertex_nonempty := fun v hv ↦ by
@@ -455,7 +455,7 @@ private theorem exists_isMinorModel_of_isIsoMinor_aux {H : Graph α' β'} {G : G
       connected := fun v hv ↦ by
         have hmem_v : ηv v ∈ V(contract G' C) := by
           rw [hηv v hv]
-          exact (φ.vertexEquiv ⟨v, hv⟩).2
+          exact (φ.vertexEquiv ⟨v, hv⟩).property
         refine ⟨(G'.restrict C).induce (ηv v), ?_, rfl, comp_connected G' C hmem_v⟩
         obtain ⟨x₀, hx₀, hcx₀⟩ := hηv_comp v hv
         have hsub : ηv v ⊆ V(G'.restrict C) := hcx₀ ▸ comp_subset_vertexSet G' C hx₀
@@ -489,7 +489,7 @@ private lemma isIsoMinor_of_edgeSet_eq_empty {H : Graph α'' β''} {G : Graph α
   have hE_H : E(H) = ∅ := by
     rw [eq_empty_iff_forall_notMem]
     intro e he
-    have hmem := mem_edgeSet_contract.1 (φ₁.edgeEquiv ⟨e, he⟩).2
+    have hmem := mem_edgeSet_contract.1 (φ₁.edgeEquiv ⟨e, he⟩).property
     rw [hE_G₁] at hmem
     exact hmem.1
   have hinj₁ : Function.Injective (comp G₁ ∅) := fun x y h ↦ by simpa [comp_empty] using h
@@ -503,15 +503,15 @@ private lemma isIsoMinor_of_edgeSet_eq_empty {H : Graph α'' β''} {G : Graph α
     (Set.inclusion_injective hsub₁).comp eV₁.injective
   have hrep : ∀ x : V(K), ∃ w ∈ V(G₂), w ∈ (φ₂.vertexEquiv x : Set α) := by
     intro x
-    obtain ⟨w, hw, hcw⟩ := mem_vertexSet_contract.1 (φ₂.vertexEquiv x).2
+    obtain ⟨w, hw, hcw⟩ := mem_vertexSet_contract.1 (φ₂.vertexEquiv x).property
     exact ⟨w, hw, hcw ▸ comp_self G₂ C₂ w⟩
   choose rep hrep_mem hrep_in using hrep
   have hrep_inj : Function.Injective rep := by
     intro x y hxy
     have hx := hrep_in x
     have hy := hxy ▸ hrep_in y
-    obtain ⟨a₁, _, hc₁⟩ := mem_vertexSet_contract.1 (φ₂.vertexEquiv x).2
-    obtain ⟨a₂, _, hc₂⟩ := mem_vertexSet_contract.1 (φ₂.vertexEquiv y).2
+    obtain ⟨a₁, _, hc₁⟩ := mem_vertexSet_contract.1 (φ₂.vertexEquiv x).property
+    obtain ⟨a₂, _, hc₂⟩ := mem_vertexSet_contract.1 (φ₂.vertexEquiv y).property
     have heq₁ : (φ₂.vertexEquiv x : Set α) = comp G₂ C₂ (rep x) :=
       hc₁.symm.trans (comp_eq_of_mem G₂ C₂ (hc₁.symm ▸ hx))
     have heq₂ : (φ₂.vertexEquiv y : Set α) = comp G₂ C₂ (rep x) :=
@@ -747,7 +747,7 @@ theorem IsIsoMinor.trans {H : Graph α'' β''} {K : Graph α' β'} {G : Graph α
     have hβ' : Nonempty β' := ⟨eK⟩
     have hβ : Nonempty β := by
       obtain ⟨G₂, _, C₂, _, ⟨φ₂⟩⟩ := hKG
-      exact ⟨(φ₂.edgeEquiv ⟨eK, heK⟩).1⟩
+      exact ⟨(φ₂.edgeEquiv ⟨eK, heK⟩).val⟩
     obtain ⟨ηv, ηe, hm₁⟩ := exists_isMinorModel_of_isIsoMinor_aux (Or.inl hβ') hHK
     obtain ⟨ηv', ηe', hm₂⟩ := exists_isMinorModel_of_isIsoMinor_aux (Or.inl hβ) hKG
     exact isIsoMinor_of_isMinorModel_uncond (isMinorModel_comp hm₁ hm₂)

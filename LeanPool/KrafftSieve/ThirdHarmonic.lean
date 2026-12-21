@@ -153,11 +153,11 @@ lemma plancherel_theorem_custom (n : ℕ) (f g : ZMod (q n) → ℂ) :
               Nat.Prime.ne_zero <| Finset.mem_filter.mp hp |>.2.2
         have hz_pow : ∑ h ∈ Finset.range (q n), z ^ h = 0 := by
           rw [geom_sum_eq] <;> norm_num [hz]
-          rw [← Complex.exp_nat_mul, mul_comm, Complex.exp_eq_one_iff.mpr ⟨-(x.val - y.val), by
+          rw [← Complex.exp_natCast_mul, mul_comm, Complex.exp_eq_one_iff.mpr ⟨-(x.val - y.val), by
             push_cast; ring_nf; norm_num [show q n ≠ 0 from Finset.prod_ne_zero_iff.mpr
               fun p hp => Nat.Prime.ne_zero <| Finset.mem_filter.mp hp |>.2.2]⟩]; norm_num
         exact Eq.trans (Finset.sum_congr rfl fun _ _ => by
-          rw [← Complex.exp_nat_mul]; ring_nf) hz_pow
+          rw [← Complex.exp_natCast_mul]; ring_nf) hz_pow
       convert h_ortho using 1
       refine Finset.sum_bij ( fun h _ => h.val ) ?_ ?_ ?_ ?_ <;> simp +decide only
         [Finset.mem_univ, ZMod.val, Finset.mem_range, forall_const]
@@ -517,7 +517,7 @@ private lemma dirac_comb_zero_geo_series (n : ℕ) (i : Fin (w n)) (h : ZMod (q 
   have h_geo_series : ∑ m ∈ Finset.range M,
       (Complex.exp (-2 * Real.pi * Complex.I * h.val * p n i / q n))^m = 0 := by
     rw [ geom_sum_eq ] <;> norm_num [ h_zeta_ne_one ]
-    · rw [← Complex.exp_nat_mul, mul_comm, Complex.exp_eq_one_iff.mpr ⟨-h.val, ?_⟩]
+    · rw [← Complex.exp_natCast_mul, mul_comm, Complex.exp_eq_one_iff.mpr ⟨-h.val, ?_⟩]
       · ring_nf; aesop
       · rw [Nat.cast_div] <;> norm_num
         · ring_nf; by_cases hq : q n = 0 <;> by_cases hp : p n i = 0 <;> aesop
@@ -530,7 +530,7 @@ private lemma dirac_comb_zero_geo_series (n : ℕ) (i : Fin (w n)) (h : ZMod (q 
           exact p_ne_zero n i
     · simpa [ neg_div, mul_assoc, mul_comm, mul_left_comm ] using h_zeta_ne_one
   exact Eq.trans (Finset.sum_congr rfl fun _ _ => by
-    rw [← Complex.exp_nat_mul]; ring_nf) h_geo_series
+    rw [← Complex.exp_natCast_mul]; ring_nf) h_geo_series
 
 private lemma dirac_comb_zero_split_sum (n : ℕ) (i : Fin (w n)) (h : ZMod (q n)) :
     ∑ x : ZMod (q n),

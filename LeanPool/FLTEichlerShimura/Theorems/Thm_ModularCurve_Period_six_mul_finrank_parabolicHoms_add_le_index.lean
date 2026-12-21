@@ -492,8 +492,8 @@ theorem nX_mk {φ : Additive (Gamma0 N) →+ K} (hφ : IsParabolicHom (Gamma0 N)
   unfold nX
   rw [hγ]
   unfold nSL
-  rw [_root_.mul_inv_rev, mul_assoc, Ppot_mul_left hφ c (inv_mem γ.2), Ppot_mul_left hφ c (inv_mem
-    γ.2)]
+  rw [_root_.mul_inv_rev, mul_assoc, Ppot_mul_left hφ c (inv_mem γ.property), Ppot_mul_left hφ c (inv_mem
+    γ.property)]
   ring
 
 theorem nSL_two_term (φ : Additive (Gamma0 N) →+ K) (c : CuspSpace N → K) (g : SL(2, ℤ)) :
@@ -617,7 +617,7 @@ theorem theta_apply (w : W K N) (x : X N) :
     theta K N w x = nX N (w.1 : Additive (Gamma0 N) →+ K) w.2 x := rfl
 
 theorem theta_mem (w : W K N) : theta K N w ∈ relSpace K (sig2 N) (sig3 N) := by
-  have hφ : IsParabolicHom (Gamma0 N) (w.1 : Additive (Gamma0 N) →+ K) := w.1.2
+  have hφ : IsParabolicHom (Gamma0 N) (w.1 : Additive (Gamma0 N) →+ K) := w.1.property
   rw [mem_relSpace]
   constructor
   · intro x
@@ -675,7 +675,7 @@ theorem thetaPlus_injective : Function.Injective (thetaPlus K N) := by
     rw [mul_one, hconst γ] at e
     linear_combination -e
   have hφ0 : φ = 0 := AddMonoidHom.ext fun a => by
-    have e := hPhi ((Additive.toMul a : Gamma0 N) : SL(2, ℤ)) (Additive.toMul a).2
+    have e := hPhi ((Additive.toMul a : Gamma0 N) : SL(2, ℤ)) (Additive.toMul a).property
     rw [Phi_of_mem] at e
     exact e
   have hcval : ∀ σ : SL(2, ℤ), c (CuspSpace.mk N (mapGL ℚ σ • ∞)) = Ppot N φ c 1 := fun σ => by

@@ -111,17 +111,17 @@ theorem mk_le_two_power_of_injective_set {X Y : Type u} {f : X → Set Y}
 /-- The successor-cofinal supremum at `ω₁`: `⨆_{α<ω₁} ℶ_{α+1} = ℶ_{ω₁}` — the ladder's
 endpoint. -/
 theorem iSup_beth_add_one_omega1 :
-    ⨆ α : Set.Iio (Ordinal.omega 1), Cardinal.beth (α.1 + 1) = Cardinal.beth (Ordinal.omega 1) := by
+    ⨆ α : Set.Iio (Ordinal.omega 1), Cardinal.beth (α.val + 1) = Cardinal.beth (Ordinal.omega 1) := by
   have hlim : Order.IsSuccLimit (Ordinal.omega 1) := Cardinal.isSuccLimit_omega 1
   apply le_antisymm
   · refine ciSup_le' fun α => ?_
-    exact Cardinal.beth_le_beth.mpr (Order.succ_eq_add_one α.1 ▸ (hlim.succ_lt α.2).le)
+    exact Cardinal.beth_le_beth.mpr (Order.succ_eq_add_one α.val ▸ (hlim.succ_lt α.property).le)
   · rw [Cardinal.beth_limit hlim]
     refine ciSup_le' fun β => ?_
     refine le_trans (Cardinal.beth_le_beth.mpr
-      (le_of_lt ((Order.lt_succ β.1).trans_eq (Order.succ_eq_add_one β.1)))) ?_
-    exact le_ciSup (f := fun α : Set.Iio (Ordinal.omega 1) => Cardinal.beth (α.1 + 1))
-      Cardinal.bddAbove_of_small ⟨β.1, β.2⟩
+      (le_of_lt ((Order.lt_succ β.val).trans_eq (Order.succ_eq_add_one β.val)))) ?_
+    exact le_ciSup (f := fun α : Set.Iio (Ordinal.omega 1) => Cardinal.beth (α.val + 1))
+      Cardinal.bddAbove_of_small ⟨β.val, β.property⟩
 
 end HanfLadder
 

@@ -32,7 +32,7 @@ private theorem isClosed_image_energyBall (radius : ℝ) :
     NormedSpace.Dual.toWeakDual_continuous.comp (InnerProductSpace.toDual ℝ H).continuous
   have continuousTransfer : Continuous transfer :=
     WeakDual.continuous_of_continuous_eval fun y =>
-      WeakDual.eval_continuous (ContinuousLinearMap.adjoint S.ι y)
+      WeakDual.continuous_eval (ContinuousLinearMap.adjoint S.ι y)
   let ball : Set (WeakDual ℝ S.K) := WeakDual.toStrongDual ⁻¹' Metric.closedBall 0 radius
   have closedTransfer : IsClosed (transfer '' ball) :=
     ((WeakDual.isCompact_closedBall (0 : StrongDual ℝ S.K) radius).image

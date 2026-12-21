@@ -162,7 +162,7 @@ theorem small_irreducible_factor
       exact_mod_cast Nat.choose_le_two_pow _ _
     refine hc.trans ((mul_le_mul_of_nonneg_right hch (by positivity)).trans ?_)
     have h2 : (2 : ℝ) ^ Q.natDegree * MQ = Real.exp (Q.natDegree * Real.log 2 + Real.log MQ) := by
-      rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log two_pos, Real.exp_log (by positivity)]
+      rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log two_pos, Real.exp_log (by positivity)]
     rw [h2, Real.rpow_def_of_pos hH0, ← Real.exp_add]
     refine Real.exp_le_exp.2 ?_
     rw [show Real.log H * (1 / e) + 2 * n / e = (Real.log H + 2 * n) / e by ring, le_div_iff₀ he',

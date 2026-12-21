@@ -40,20 +40,20 @@ section
 
 /-- The index of the left endpoint of the level-`n` dyadic cell containing `t ∈ [0, 1]`. -/
 def unitDyadicFloorIndex (n : ℕ) (t : Set.Icc (0 : ℝ) 1) : Fin (2 ^ n + 1) :=
-  ⟨⌊(2 ^ n : ℝ) * t.1⌋₊, by
-    have hnonneg : 0 ≤ (2 ^ n : ℝ) * t.1 :=
-      mul_nonneg (by positivity) t.2.1
-    have hfloor_real : (⌊(2 ^ n : ℝ) * t.1⌋₊ : ℝ) ≤ (2 ^ n : ℝ) * t.1 :=
+  ⟨⌊(2 ^ n : ℝ) * t.val⌋₊, by
+    have hnonneg : 0 ≤ (2 ^ n : ℝ) * t.val :=
+      mul_nonneg (by positivity) t.property.1
+    have hfloor_real : (⌊(2 ^ n : ℝ) * t.val⌋₊ : ℝ) ≤ (2 ^ n : ℝ) * t.val :=
       Nat.floor_le hnonneg
-    have hscaled_le : (2 ^ n : ℝ) * t.1 ≤ (2 ^ n : ℝ) := by
-      simpa only [mul_one] using mul_le_mul_of_nonneg_left t.2.2 (by positivity)
-    have hfloor_nat : ⌊(2 ^ n : ℝ) * t.1⌋₊ ≤ 2 ^ n := by
+    have hscaled_le : (2 ^ n : ℝ) * t.val ≤ (2 ^ n : ℝ) := by
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left t.property.2 (by positivity)
+    have hfloor_nat : ⌊(2 ^ n : ℝ) * t.val⌋₊ ≤ 2 ^ n := by
       exact_mod_cast hfloor_real.trans hscaled_le
     omega⟩
 
 @[simp]
 theorem unitDyadicFloorIndex_val (n : ℕ) (t : Set.Icc (0 : ℝ) 1) :
-    (unitDyadicFloorIndex n t).val = ⌊(2 ^ n : ℝ) * t.1⌋₊ :=
+    (unitDyadicFloorIndex n t).val = ⌊(2 ^ n : ℝ) * t.val⌋₊ :=
   rfl
 
 /-- The rational level-`n` left dyadic approximation of `t`. -/
@@ -62,9 +62,9 @@ def unitDyadicFloorValue (n : ℕ) (t : Set.Icc (0 : ℝ) 1) : NNRat :=
 
 /-- The left dyadic approximation does not exceed the represented real time. -/
 theorem unitDyadicFloorValue_le (n : ℕ) (t : Set.Icc (0 : ℝ) 1) :
-    (unitDyadicFloorValue n t : ℝ) ≤ t.1 := by
-  have hnonneg : 0 ≤ (2 ^ n : ℝ) * t.1 :=
-    mul_nonneg (by positivity) t.2.1
+    (unitDyadicFloorValue n t : ℝ) ≤ t.val := by
+  have hnonneg : 0 ≤ (2 ^ n : ℝ) * t.val :=
+    mul_nonneg (by positivity) t.property.1
   have hfloor := Nat.floor_le hnonneg
   unfold unitDyadicFloorValue unitDyadicGrid
   simp only [unitDyadicFloorIndex_val]
@@ -73,8 +73,8 @@ theorem unitDyadicFloorValue_le (n : ℕ) (t : Set.Icc (0 : ℝ) 1) :
 
 /-- The gap from `t` to its level-`n` left approximation is at most one dyadic cell. -/
 theorem sub_unitDyadicFloorValue_le (n : ℕ) (t : Set.Icc (0 : ℝ) 1) :
-    t.1 - (unitDyadicFloorValue n t : ℝ) ≤ ((2 : ℝ) ^ n)⁻¹ := by
-  have hupper := Nat.lt_floor_add_one ((2 ^ n : ℝ) * t.1)
+    t.val - (unitDyadicFloorValue n t : ℝ) ≤ ((2 : ℝ) ^ n)⁻¹ := by
+  have hupper := Nat.lt_floor_add_one ((2 ^ n : ℝ) * t.val)
   unfold unitDyadicFloorValue unitDyadicGrid
   simp only [unitDyadicFloorIndex_val]
   push_cast
@@ -82,10 +82,10 @@ theorem sub_unitDyadicFloorValue_le (n : ℕ) (t : Set.Icc (0 : ℝ) 1) :
   apply le_of_lt
   rw [sub_lt_iff_lt_add, inv_eq_one_div]
   calc
-    t.1 = ((2 : ℝ) ^ n * t.1) / (2 : ℝ) ^ n := by field_simp
-    _ < (⌊(2 ^ n : ℝ) * t.1⌋₊ + 1) / (2 : ℝ) ^ n :=
+    t.val = ((2 : ℝ) ^ n * t.val) / (2 : ℝ) ^ n := by field_simp
+    _ < (⌊(2 ^ n : ℝ) * t.val⌋₊ + 1) / (2 : ℝ) ^ n :=
       (div_lt_div_iff_of_pos_right hpow).2 hupper
-    _ = 1 / (2 : ℝ) ^ n + (⌊(2 ^ n : ℝ) * t.1⌋₊ : ℝ) / (2 : ℝ) ^ n := by
+    _ = 1 / (2 : ℝ) ^ n + (⌊(2 ^ n : ℝ) * t.val⌋₊ : ℝ) / (2 : ℝ) ^ n := by
       rw [add_div]
       ring
 
@@ -95,12 +95,12 @@ theorem unitDyadicParentIndex_floorIndex (n : ℕ) (t : Set.Icc (0 : ℝ) 1) :
       unitDyadicFloorIndex n t := by
   apply Fin.ext
   simp only [unitDyadicParentIndex_val, unitDyadicFloorIndex_val]
-  have harg : (2 ^ (n + 1) : ℝ) * t.1 = ((2 ^ n : ℝ) * t.1) * 2 := by
+  have harg : (2 ^ (n + 1) : ℝ) * t.val = ((2 ^ n : ℝ) * t.val) * 2 := by
     rw [pow_succ]
     ring
   rw [harg]
   exact Nat.mul_cast_floor_div_cancel (R := ℝ) (by norm_num : 2 ≠ 0)
-    ((2 ^ n : ℝ) * t.1)
+    ((2 ^ n : ℝ) * t.val)
 
 /-- At consecutive levels, the fine left index is either the refinement of the coarse index or
 the immediately following fine-grid index. -/
@@ -124,7 +124,7 @@ section
 
 /-- Dyadic floor indices preserve the order of their represented times. -/
 theorem unitDyadicFloorIndex_mono (n : ℕ) {s t : Set.Icc (0 : ℝ) 1}
-    (hst : s.1 ≤ t.1) :
+    (hst : s.val ≤ t.val) :
     (unitDyadicFloorIndex n s).val ≤ (unitDyadicFloorIndex n t).val := by
   simp only [unitDyadicFloorIndex_val]
   exact Nat.floor_mono (mul_le_mul_of_nonneg_left hst (by positivity))
@@ -132,30 +132,30 @@ theorem unitDyadicFloorIndex_mono (n : ℕ) {s t : Set.Icc (0 : ℝ) 1}
 /-- Two ordered times separated by at most one level-`n` cell have floor indices separated by
 at most one. -/
 theorem unitDyadicFloorIndex_sub_le_one_of_sub_le_inv_pow
-    (n : ℕ) {s t : Set.Icc (0 : ℝ) 1} (hst : s.1 ≤ t.1)
-    (hgap : t.1 - s.1 ≤ ((2 : ℝ) ^ n)⁻¹) :
+    (n : ℕ) {s t : Set.Icc (0 : ℝ) 1} (hst : s.val ≤ t.val)
+    (hgap : t.val - s.val ≤ ((2 : ℝ) ^ n)⁻¹) :
     (unitDyadicFloorIndex n t).val - (unitDyadicFloorIndex n s).val ≤ 1 := by
   let c : ℝ := (2 : ℝ) ^ n
   have hc : 0 < c := by
     dsimp only [c]
     positivity
-  have hscaled : c * (t.1 - s.1) ≤ 1 := by
+  have hscaled : c * (t.val - s.val) ≤ 1 := by
     calc
-      c * (t.1 - s.1) ≤ c * c⁻¹ :=
+      c * (t.val - s.val) ≤ c * c⁻¹ :=
         mul_le_mul_of_nonneg_left hgap hc.le
       _ = 1 := mul_inv_cancel₀ hc.ne'
-  have hmul : c * t.1 ≤ c * s.1 + 1 := by
+  have hmul : c * t.val ≤ c * s.val + 1 := by
     calc
-      c * t.1 = c * s.1 + c * (t.1 - s.1) := by ring
-      _ ≤ c * s.1 + 1 := add_le_add_right hscaled _
-  have hfloor : ⌊c * t.1⌋₊ ≤ ⌊c * s.1⌋₊ + 1 := by
+      c * t.val = c * s.val + c * (t.val - s.val) := by ring
+      _ ≤ c * s.val + 1 := add_le_add_right hscaled _
+  have hfloor : ⌊c * t.val⌋₊ ≤ ⌊c * s.val⌋₊ + 1 := by
     calc
-      ⌊c * t.1⌋₊ ≤ ⌊c * s.1 + 1⌋₊ := Nat.floor_mono hmul
-      _ = ⌊c * s.1⌋₊ + 1 := Nat.floor_add_one (mul_nonneg hc.le s.2.1)
-  have hmono : ⌊c * s.1⌋₊ ≤ ⌊c * t.1⌋₊ :=
+      ⌊c * t.val⌋₊ ≤ ⌊c * s.val + 1⌋₊ := Nat.floor_mono hmul
+      _ = ⌊c * s.val⌋₊ + 1 := Nat.floor_add_one (mul_nonneg hc.le s.property.1)
+  have hmono : ⌊c * s.val⌋₊ ≤ ⌊c * t.val⌋₊ :=
     Nat.floor_mono (mul_le_mul_of_nonneg_left hst hc.le)
   simp only [unitDyadicFloorIndex_val]
-  change ⌊c * t.1⌋₊ - ⌊c * s.1⌋₊ ≤ 1
+  change ⌊c * t.val⌋₊ - ⌊c * s.val⌋₊ ≤ 1
   omega
 
 /-- Adjacent-increment control on level `n` controls the process increment between two ordered
@@ -166,8 +166,8 @@ theorem edist_unitDyadicFloorValue_le_of_sub_le_inv_pow_of_adjacent_le
     (hadj : ∀ k : Fin (2 ^ n),
       edist (X (unitDyadicGrid n k.castSucc) ω)
           (X (unitDyadicGrid n k.succ) ω) ≤ ε)
-    {s t : Set.Icc (0 : ℝ) 1} (hst : s.1 ≤ t.1)
-    (hgap : t.1 - s.1 ≤ ((2 : ℝ) ^ n)⁻¹) :
+    {s t : Set.Icc (0 : ℝ) 1} (hst : s.val ≤ t.val)
+    (hgap : t.val - s.val ≤ ((2 : ℝ) ^ n)⁻¹) :
     edist (X (unitDyadicFloorValue n s) ω)
         (X (unitDyadicFloorValue n t) ω) ≤ ε := by
   have hmono := unitDyadicFloorIndex_mono n hst
@@ -195,7 +195,7 @@ theorem IsKolmogorovProcess.ae_eventually_edist_unitDyadicFloorValue_le_threshol
     (hX : IsKolmogorovProcess X P p q M) (hγ : 0 < γ)
     (hγq : γ < (q - 1) / p) :
     ∀ᵐ ω ∂P, ∀ᶠ n in atTop, ∀ s t : Set.Icc (0 : ℝ) 1,
-      s.1 ≤ t.1 → t.1 - s.1 ≤ ((2 : ℝ) ^ n)⁻¹ →
+      s.val ≤ t.val → t.val - s.val ≤ ((2 : ℝ) ^ n)⁻¹ →
         edist (X (unitDyadicFloorValue n s) ω)
             (X (unitDyadicFloorValue n t) ω) ≤ dyadicIncrementThreshold γ n := by
   filter_upwards
@@ -305,7 +305,7 @@ def unitDyadicGridTime (n : ℕ) (i : Fin (2 ^ n + 1)) : Set.Icc (0 : ℝ) 1 :=
 
 @[simp]
 theorem unitDyadicGridTime_val (n : ℕ) (i : Fin (2 ^ n + 1)) :
-    (unitDyadicGridTime n i).1 = (unitDyadicGrid n i : ℝ) :=
+    (unitDyadicGridTime n i).val = (unitDyadicGrid n i : ℝ) :=
   rfl
 
 /-- At every refinement of a dyadic grid, the left floor index of an old grid point is
@@ -494,7 +494,7 @@ theorem IsKolmogorovProcess.ae_eventually_edist_floorSample_limits_le_modulus
     (hX : IsKolmogorovProcess X P p q M) (hγ : 0 < γ)
     (hγq : γ < (q - 1) / p) :
     ∀ᵐ ω ∂P, ∀ᶠ n in atTop, ∀ s t : Set.Icc (0 : ℝ) 1,
-      s.1 ≤ t.1 → t.1 - s.1 ≤ ((2 : ℝ) ^ n)⁻¹ →
+      s.val ≤ t.val → t.val - s.val ≤ ((2 : ℝ) ^ n)⁻¹ →
         ∀ y z : E,
           Tendsto (fun m : ℕ ↦ X (unitDyadicFloorValue m s) ω) atTop (nhds y) →
           Tendsto (fun m : ℕ ↦ X (unitDyadicFloorValue m t) ω) atTop (nhds z) →
@@ -556,7 +556,7 @@ theorem IsKolmogorovProcess.ae_eventually_edist_unitDyadicFloorLimit_le_modulus
     (hX : IsKolmogorovProcess X P p q M) (hγ : 0 < γ)
     (hγq : γ < (q - 1) / p) :
     ∀ᵐ ω ∂P, ∀ᶠ n in atTop, ∀ s t : Set.Icc (0 : ℝ) 1,
-      s.1 ≤ t.1 → t.1 - s.1 ≤ ((2 : ℝ) ^ n)⁻¹ →
+      s.val ≤ t.val → t.val - s.val ≤ ((2 : ℝ) ^ n)⁻¹ →
         edist (unitDyadicFloorLimit X ω s) (unitDyadicFloorLimit X ω t) ≤
           dyadicFloorLimitModulus γ n := by
   filter_upwards
@@ -586,13 +586,13 @@ theorem IsKolmogorovProcess.ae_continuous_unitDyadicFloorLimit
   obtain ⟨n, hn, hmodε⟩ := (hω.and hsmall).exists
   refine ⟨((2 : ℝ) ^ n)⁻¹, by positivity, ?_⟩
   intro s t hst
-  have hgap_abs : |t.1 - s.1| < ((2 : ℝ) ^ n)⁻¹ := by
-    change dist s.1 t.1 < ((2 : ℝ) ^ n)⁻¹ at hst
+  have hgap_abs : |t.val - s.val| < ((2 : ℝ) ^ n)⁻¹ := by
+    change dist s.val t.val < ((2 : ℝ) ^ n)⁻¹ at hst
     simpa only [Real.dist_eq, abs_sub_comm] using hst
   have hedist :
       edist (unitDyadicFloorLimit X ω s) (unitDyadicFloorLimit X ω t) <
         ENNReal.ofReal ε := by
-    rcases le_total s.1 t.1 with hle | hle
+    rcases le_total s.val t.val with hle | hle
     · exact (hn s t hle (le_abs_self _ |>.trans hgap_abs.le)).trans_lt hmodε
     · rw [edist_comm]
       exact (hn t s hle (le_abs_self _ |>.trans (by
@@ -618,7 +618,7 @@ def unitIccOfNNRat (t : NNRat) (ht : t ≤ 1) : Set.Icc (0 : ℝ) 1 :=
 
 @[simp]
 theorem unitIccOfNNRat_val (t : NNRat) (ht : t ≤ 1) :
-    (unitIccOfNNRat t ht).1 = (t : ℝ) :=
+    (unitIccOfNNRat t ht).val = (t : ℝ) :=
   rfl
 
 /-- The dyadic-floor time is within one level-`n` cell of the original nonnegative rational

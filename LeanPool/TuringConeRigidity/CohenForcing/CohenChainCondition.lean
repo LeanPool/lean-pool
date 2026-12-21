@@ -56,7 +56,7 @@ theorem bounded_antichain_finite (n : ℕ) (A : Set (Condition ι))
   | succ n ih =>
     by_cases hempty : A = ∅
     · simp [hempty]
-    obtain ⟨p,hp⟩ := Set.nonempty_iff_ne_empty.mpr hempty
+    obtain ⟨p,hp⟩ := Set.ne_empty_iff_nonempty.mpr hempty
     let slice (i : ι) (b : Bool) : Set (Condition ι) := {q ∈ A | q.val i = some b}
     have hs (i : ι) (b : Bool) : (slice i b).Finite := by
       have he : (erase i '' slice i b).Finite := by

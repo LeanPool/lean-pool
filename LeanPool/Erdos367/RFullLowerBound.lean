@@ -95,7 +95,7 @@ lemma rFullPart_pow (r m : ℕ) (hm : m ≠ 0) (hr : r ≠ 0) :
     · rw [rFullPart_factorization _ _ (pow_ne_zero _ hm)]
       by_cases h : r ≤ r * m.factorization p
       · simp_all
-      · simp only [Nat.factorization_pow, Finsupp.coe_smul, Pi.smul_apply,
+      · simp only [Nat.factorization_pow, FunLike.coe_smul, Pi.smul_apply,
           smul_eq_mul, Finsupp.filter_smul, mul_eq_mul_left_iff,
           Finsupp.filter_apply, h]
         left

@@ -207,7 +207,7 @@ noncomputable def exactOverlapDepthAverage {d : ℕ} (Q : TriadicCube d) (p : �
     (u : Vec d → ℝ) (hu : ExactOverlapIntegrable Q u) (j : ℕ) : ℝ≥0∞ :=
   let D := ScalarOverlap.centersAtDepth Q j
   (D.card : ℝ≥0∞)⁻¹ * D.attach.sum fun S =>
-    (exactOverlapLocalOscillation S.1 (ENNReal.ofReal p) u (hu.overlap j S.1 S.2)) ^ p
+    (exactOverlapLocalOscillation S.val (ENNReal.ofReal p) u (hu.overlap j S.val S.property)) ^ p
 
 /-- The weighted source depth term.  The overlap centers at `j` encode the
 source scale `n = Q.scale - j`. -/
@@ -320,8 +320,8 @@ theorem exactOverlapDepthAverage_congr_ae {d : ℕ} (Q : TriadicCube d) (p : ℝ
   congr 1
   apply Finset.sum_congr rfl
   intro S _
-  rw [exactOverlapLocalOscillation_congr_ae S.1 (ENNReal.ofReal p)
-    (hu.overlap j S.1 S.2) (hv.overlap j S.1 S.2) (huv j S.1 S.2)]
+  rw [exactOverlapLocalOscillation_congr_ae S.val (ENNReal.ofReal p)
+    (hu.overlap j S.val S.property) (hv.overlap j S.val S.property) (huv j S.val S.property)]
 
 /-- A weighted overlap depth term depends only on the a.e. representatives on
 its enlarged overlap cubes. -/
@@ -438,8 +438,8 @@ theorem exactOverlapDepthAverage_eq {d : ℕ} (Q : TriadicCube d) (p : ℝ)
     exactOverlapDepthAverage Q p u hu j =
       ((ScalarOverlap.centersAtDepth Q j).card : ℝ≥0∞)⁻¹ *
         (ScalarOverlap.centersAtDepth Q j).attach.sum fun S =>
-          (exactOverlapLocalOscillation S.1 (ENNReal.ofReal p) u
-            (hu.overlap j S.1 S.2)) ^ p :=
+          (exactOverlapLocalOscillation S.val (ENNReal.ofReal p) u
+            (hu.overlap j S.val S.property)) ^ p :=
   rfl
 
 /-- Evaluation of the source-weighted depth term. -/

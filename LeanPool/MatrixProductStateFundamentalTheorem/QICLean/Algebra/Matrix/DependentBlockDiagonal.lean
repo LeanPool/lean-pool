@@ -250,7 +250,7 @@ theorem sigmaFiberBlockEquiv_symm_apply
     (i : Fin (dim γ)) :
     let k := (Fintype.equivFin {k : Fin r // label k = γ}).symm t
     (sigmaFiberBlockEquiv label dim).symm ⟨γ, (t, i)⟩ =
-      ⟨k.1, Fin.cast (congrArg dim k.2).symm i⟩ := by
+      ⟨k.val, Fin.cast (congrArg dim k.property).symm i⟩ := by
   rfl
 
 private theorem smul_apply_cast_label_eq
@@ -278,13 +278,13 @@ theorem reindex_blockDiagonal'_sigmaFiberBlockEquiv
       Matrix.blockDiagonal' fun γ =>
         Matrix.diagonal (fun t =>
           c (((Fintype.equivFin
-            {k : Fin r // label k = γ}).symm t).1)) ⊗ₖ A γ := by
+            {k : Fin r // label k = γ}).symm t).val)) ⊗ₖ A γ := by
   classical
   ext ⟨γ, t, i⟩ ⟨δ, u, j⟩
   let kt := (Fintype.equivFin {k : Fin r // label k = γ}).symm t
   let ku := (Fintype.equivFin {k : Fin r // label k = δ}).symm u
-  have hkt : label kt.1 = γ := kt.2
-  have hku : label ku.1 = δ := ku.2
+  have hkt : label kt.val = γ := kt.property
+  have hku : label ku.val = δ := ku.property
   simp only [Matrix.reindex_apply, Matrix.submatrix_apply,
     sigmaFiberBlockEquiv_symm_apply]
   by_cases hγδ : γ = δ
@@ -297,8 +297,8 @@ theorem reindex_blockDiagonal'_sigmaFiberBlockEquiv
       rw [Matrix.blockDiagonal'_apply_eq,
         Matrix.blockDiagonal'_apply_eq]
       simp only [Matrix.kroneckerMap_apply, Matrix.diagonal_apply_eq]
-      exact smul_apply_cast_label_eq label dim c A kt.1 γ hkt i j
-    · have hkk : kt.1 ≠ ku.1 := by
+      exact smul_apply_cast_label_eq label dim c A kt.val γ hkt i j
+    · have hkk : kt.val ≠ ku.val := by
         intro h
         apply htu
         have hsub : kt = ku := Subtype.ext h
@@ -310,12 +310,12 @@ theorem reindex_blockDiagonal'_sigmaFiberBlockEquiv
           _ = u := by simp [ku]
       rw [Matrix.blockDiagonal'_apply_ne _ _ _ hkk]
       simp [Matrix.blockDiagonal'_apply_eq, Matrix.kroneckerMap_apply, htu]
-  · have hkk : kt.1 ≠ ku.1 := by
+  · have hkk : kt.val ≠ ku.val := by
       intro h
       apply hγδ
       calc
-        γ = label kt.1 := hkt.symm
-        _ = label ku.1 := congrArg label h
+        γ = label kt.val := hkt.symm
+        _ = label ku.val := congrArg label h
         _ = δ := hku
     rw [Matrix.blockDiagonal'_apply_ne _ _ _ hkk,
       Matrix.blockDiagonal'_apply_ne _ _ _ hγδ]

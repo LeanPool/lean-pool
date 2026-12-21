@@ -429,27 +429,27 @@ theorem iIndepFun_inflatedIndicator_of_sameColor
     (b : Fin d → ZMod 3) (hcolor : ∀ v ∈ s, centerColor v = b) :
     ProbabilityTheory.iIndepFun
       (fun v : {v // v ∈ s} =>
-        (inflatedBadEvent B L v.1).indicator fun _ω => (1 : ℝ)) P := by
+        (inflatedBadEvent B L v.val).indicator fun _ω => (1 : ℝ)) P := by
   let blocks : {v // v ∈ s} → Set (Site d) :=
-    fun v => latticeCubeSites L v.1
+    fun v => latticeCubeSites L v.val
   have hblocks : ∀ i j, i ≠ j → ∀ z ∈ blocks i, ∀ y ∈ blocks j,
       3 ^ L < siteDist z y := by
     intro i j hij z hz y hy
-    have hijv : i.1 ≠ j.1 := by
+    have hijv : i.val ≠ j.val := by
       intro h
       exact hij (Subtype.ext h)
-    have hc : centerColor i.1 = centerColor j.1 := by
-      rw [hcolor i.1 i.2, hcolor j.1 j.2]
+    have hc : centerColor i.val = centerColor j.val := by
+      rw [hcolor i.val i.property, hcolor j.val j.property]
     exact latticeCubeSites_separated_of_sameColor hijv hc hz hy
   have hindSpaces := hsep {v // v ∈ s} L blocks hblocks
   have hindSet : ProbabilityTheory.iIndepSet
-      (fun v : {v // v ∈ s} => inflatedBadEvent B L v.1) P := by
+      (fun v : {v // v ∈ s} => inflatedBadEvent B L v.val) P := by
     rw [ProbabilityTheory.iIndepSet_iff_meas_biInter]
     · intro t
       exact hindSpaces.meas_biInter fun v _hv =>
-        measurableSet_inflatedBadEvent_generated v.1
+        measurableSet_inflatedBadEvent_generated v.val
     · intro v
-      exact measurableSet_inflatedBadEvent hB L v.1
+      exact measurableSet_inflatedBadEvent hB L v.val
   exact hindSet.iIndepFun_indicator
 
 /-- The finite set of canonical scale-`L` cube indices touched by a path. -/

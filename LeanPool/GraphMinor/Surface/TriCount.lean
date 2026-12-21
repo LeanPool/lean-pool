@@ -362,11 +362,11 @@ theorem card_le_rank_add [Finite V] [Finite E] (C : Set E) [Fintype C] [Finite (
   have : Fintype (Quot (T.rel C)) := Fintype.ofFinite _
   have h1 := LinearMap.finrank_range_add_finrank_ker (T.Msub C)ᵀ.mulVecLin
   rw [Module.finrank_fintype_fun_eq_card] at h1
-  have hker : ∀ f : LinearMap.ker (T.Msub C)ᵀ.mulVecLin, ∀ a b, T.rel C a b → f.1 a = f.1 b
+  have hker : ∀ f : LinearMap.ker (T.Msub C)ᵀ.mulVecLin, ∀ a b, T.rel C a b → f.val a = f.val b
     := fun f a b h =>
-    T.rel_eq (LinearMap.mem_ker.mp f.2) h
+    T.rel_eq (LinearMap.mem_ker.mp f.property) h
   let L : LinearMap.ker (T.Msub C)ᵀ.mulVecLin →ₗ[K] (Quot (T.rel C) → K) :=
-    { toFun := fun f => Quot.lift f.1 (hker f)
+    { toFun := fun f => Quot.lift f.val (hker f)
       map_add' := fun f g => by
         funext q
         induction q using Quot.ind
@@ -417,15 +417,15 @@ theorem euler_le (Y : Set E) (VY : Set V) (hY : ∀ e ∈ Y, T.ends e ⊆ VY)
       rw [T.M_mul_N, Matrix.zero_mulVec]
       rfl
     rw [← Matrix.mulVec_mulVec] at h1
-    have h2 : (T.Msub C).mulVecLin (L₀ z) Φ = ∑ e : C, T.M Φ e.1 * T.N.mulVec (ext z) e.1 := rfl
+    have h2 : (T.Msub C).mulVecLin (L₀ z) Φ = ∑ e : C, T.M Φ e.val * T.N.mulVec (ext z) e.val := rfl
     have h6 : (T.M.mulVec (T.N.mulVec (ext z))) Φ = ∑ e, T.M Φ e * T.N.mulVec (ext z) e := rfl
     rw [h6] at h1
     change _ = (0 : K)
     have h7 := Finset.sum_subtype (Finset.univ.filter (· ∈ C)) (p := (· ∈ C)) (F := inferInstanceAs
       (Fintype C)) (by simp)
       (fun e => T.M Φ e * T.N.mulVec (ext z) e)
-    have h8 : (∑ e : C, T.M Φ e.1 * T.N.mulVec (ext z) e.1) = ∑ e : {e // e ∈ C}, T.M Φ e.1 *
-      T.N.mulVec (ext z) e.1 := rfl
+    have h8 : (∑ e : C, T.M Φ e.val * T.N.mulVec (ext z) e.val) = ∑ e : {e // e ∈ C}, T.M Φ e.val *
+      T.N.mulVec (ext z) e.val := rfl
     rw [h2, ← h1, h8, ← h7]
     refine Finset.sum_subset (Finset.filter_subset _ _) fun e _ h3 => ?_
     have h4 : e ∈ Y := by
@@ -443,9 +443,9 @@ theorem euler_le (Y : Set E) (VY : Set V) (hY : ∀ e ∈ Y, T.ends e ⊆ VY)
       · exact congrFun h1 ⟨e, he⟩
     obtain ⟨v₀, hv₀⟩ := hne
     funext v
-    have h3 := T.ker_N_const h2 v.1 v₀
+    have h3 := T.ker_N_const h2 v.val v₀
     rw [hext z v₀ hv₀] at h3
-    have h4 : ext z v.1 = z v := by simp [ext, v.2]
+    have h4 : ext z v.val = z v := by simp [ext, v.property]
     rw [← h4, h3]
     rfl
   have h3 := LinearMap.finrank_le_finrank_of_injective hL

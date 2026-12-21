@@ -30,7 +30,7 @@ namespace Edge
 variable {d : ℕ}
 
 /-- A vertex `w` lies on the edge `e`. -/
-@[expose] def Mem (w : Fin d → ℤ) (e : Edge d) : Prop := w ∈ e.1
+@[expose] def Mem (w : Fin d → ℤ) (e : Edge d) : Prop := w ∈ e.val
 
 end Edge
 

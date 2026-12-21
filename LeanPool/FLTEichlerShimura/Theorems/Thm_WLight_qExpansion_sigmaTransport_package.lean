@@ -158,7 +158,7 @@ private lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   field_simp
 
@@ -528,7 +528,7 @@ private lemma transAt_const [NeZero N] (hφK : ∀ z : ↥K, φ z ∈ K) (c : �
   · intro n
     rw [qExpansion_const_coeff]
     split
-    · exact c.2
+    · exact c.property
     · exact zero_mem _
   · intro n
     rw [qExpansion_const_coeff]

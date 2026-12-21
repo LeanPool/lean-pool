@@ -87,7 +87,7 @@ theorem baer_of_primaryComponent_eq_top (hQ : primaryComponent Q I = ⊤)
     ((LinearMap.ker φ).liftQ g hker ∘ₗ φ.quotKerEquivRange.symm.toLinearMap)
   refine ⟨w ∘ₗ (I ^ (n + k)).mkQ, fun x hx ↦ ?_⟩
   have := hw ⟨φ ⟨x, hx⟩, LinearMap.mem_range_self φ _⟩
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.quotKerEquivRange_symm_apply_image] at this
   exact this
 

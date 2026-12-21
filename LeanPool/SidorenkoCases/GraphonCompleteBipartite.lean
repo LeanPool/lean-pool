@@ -69,14 +69,14 @@ private lemma integrand_eq_prod {A B : Type*} [Fintype A] [Fintype B]
 
 private lemma measurable_val (W : LimitObjects.Graphon) :
     Measurable (fun p : UnitInterval × UnitInterval => (W p : ℝ)) :=
-  measurable_subtype_coe.comp W.measurable
+  measurable_subtypeVal.comp W.measurable
 
 private lemma integrable_W (W : LimitObjects.Graphon) :
     Integrable (fun p : UnitInterval × UnitInterval => (W p : ℝ)) (volume.prod volume) :=
   Integrable.of_bound (measurable_val W).aestronglyMeasurable 1 <|
   Filter.Eventually.of_forall fun p => by
-    rw [Real.norm_eq_abs, abs_of_nonneg (W p).2.1]
-    exact (W p).2.2
+    rw [Real.norm_eq_abs, abs_of_nonneg (W p).property.1]
+    exact (W p).property.2
 
 private lemma integrable_prod_A {A : Type*} [Fintype A] (W : LimitObjects.Graphon) :
     Integrable (fun p : (A → UnitInterval) × UnitInterval => ∏ a : A, (W (p.1 a, p.2) : ℝ))
@@ -86,9 +86,9 @@ private lemma integrable_prod_A {A : Type*} [Fintype A] (W : LimitObjects.Grapho
     Finset.measurable_prod univ fun a _ =>
       (measurable_val W).comp (((measurable_pi_apply a).comp measurable_fst).prodMk measurable_snd)
   refine Integrable.of_bound hm.aestronglyMeasurable 1 <| Filter.Eventually.of_forall fun p => ?_
-  have h0 : 0 ≤ ∏ a : A, (W (p.1 a, p.2) : ℝ) := Finset.prod_nonneg fun a _ => (W _).2.1
+  have h0 : 0 ≤ ∏ a : A, (W (p.1 a, p.2) : ℝ) := Finset.prod_nonneg fun a _ => (W _).property.1
   have h1 : ∏ a : A, (W (p.1 a, p.2) : ℝ) ≤ 1 :=
-    Finset.prod_le_one₀ (fun a _ => (W _).2.1) (fun a _ => (W _).2.2)
+    Finset.prod_le_one₀ (fun a _ => (W _).property.1) (fun a _ => (W _).property.2)
   rw [Real.norm_eq_abs, abs_of_nonneg h0]
   exact h1
 
@@ -108,11 +108,11 @@ private lemma integrable_prod_AB {A B : Type*} [Fintype A] [Fintype B] (W : Limi
             ((measurable_pi_apply b).comp measurable_snd))
   refine Integrable.of_bound hm.aestronglyMeasurable 1 <| Filter.Eventually.of_forall fun p => ?_
   have h0 : 0 ≤ ∏ a : A, ∏ b : B, (W (p.1 a, p.2 b) : ℝ) :=
-    Finset.prod_nonneg fun a _ => Finset.prod_nonneg fun b _ => (W _).2.1
+    Finset.prod_nonneg fun a _ => Finset.prod_nonneg fun b _ => (W _).property.1
   have h1 : ∏ a : A, ∏ b : B, (W (p.1 a, p.2 b) : ℝ) ≤ 1 :=
-    Finset.prod_le_one₀ (fun a _ => Finset.prod_nonneg fun b _ => (W _).2.1)
+    Finset.prod_le_one₀ (fun a _ => Finset.prod_nonneg fun b _ => (W _).property.1)
       (fun a _ => Finset.prod_le_one₀
-        (fun b _ => (W _).2.1) (fun b _ => (W _).2.2))
+        (fun b _ => (W _).property.1) (fun b _ => (W _).property.2))
   rw [Real.norm_eq_abs, abs_of_nonneg h0]
   exact h1
 
@@ -126,18 +126,18 @@ theorem bound {A B : Type*} [Fintype A] [Fintype B]
   let g : (A → UnitInterval) → ℝ := fun x => ∫ t : UnitInterval, ∏ a : A, (W (x a, t) : ℝ)
   let d : UnitInterval → ℝ := fun t => ∫ s : UnitInterval, (W (s, t) : ℝ)
   have hg_nonneg : ∀ x, 0 ≤ g x := fun x =>
-    integral_nonneg fun t => Finset.prod_nonneg fun a _ => (W _).2.1
+    integral_nonneg fun t => Finset.prod_nonneg fun a _ => (W _).property.1
   have hg_le_one : ∀ x, g x ≤ 1 := fun x => by
     have hslice : Integrable (fun t : UnitInterval => ∏ a : A, (W (x a, t) : ℝ)) volume := by
       have hm : Measurable (fun t : UnitInterval => ∏ a : A, (W (x a, t) : ℝ)) :=
         Finset.measurable_prod univ fun a _ =>
           (measurable_val W).comp (measurable_const.prodMk measurable_id)
       exact Integrable.of_bound hm.aestronglyMeasurable 1 <| Filter.Eventually.of_forall fun t => by
-        rw [Real.norm_eq_abs, abs_of_nonneg (Finset.prod_nonneg fun a _ => (W _).2.1)]
-        exact Finset.prod_le_one₀ (fun a _ => (W _).2.1) (fun a _ => (W _).2.2)
+        rw [Real.norm_eq_abs, abs_of_nonneg (Finset.prod_nonneg fun a _ => (W _).property.1)]
+        exact Finset.prod_le_one₀ (fun a _ => (W _).property.1) (fun a _ => (W _).property.2)
     calc g x ≤ ∫ _ : UnitInterval, (1 : ℝ) :=
           integral_mono hslice (integrable_const 1) fun t =>
-            Finset.prod_le_one₀ (fun a _ => (W _).2.1) (fun a _ => (W _).2.2)
+            Finset.prod_le_one₀ (fun a _ => (W _).property.1) (fun a _ => (W _).property.2)
       _ = 1 := by simp
   have hg_meas : StronglyMeasurable g := by
     have hm : StronglyMeasurable
@@ -155,16 +155,16 @@ theorem bound {A B : Type*} [Fintype A] [Fintype B]
       Filter.Eventually.of_forall fun x => by
         rw [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (hg_nonneg x) _)]
         exact pow_le_one₀ (hg_nonneg x) (hg_le_one x)
-  have hd_nonneg : ∀ t, 0 ≤ d t := fun t => integral_nonneg fun s => (W _).2.1
+  have hd_nonneg : ∀ t, 0 ≤ d t := fun t => integral_nonneg fun s => (W _).property.1
   have hd_le_one : ∀ t, d t ≤ 1 := fun t => by
     have hslice : Integrable (fun s : UnitInterval => (W (s, t) : ℝ)) volume :=
       Integrable.of_bound
         ((measurable_val W).comp (measurable_id.prodMk measurable_const)).aestronglyMeasurable 1 <|
           Filter.Eventually.of_forall fun s => by
-            rw [Real.norm_eq_abs, abs_of_nonneg (W _).2.1]
-            exact (W _).2.2
+            rw [Real.norm_eq_abs, abs_of_nonneg (W _).property.1]
+            exact (W _).property.2
     calc d t ≤ ∫ _ : UnitInterval, (1 : ℝ) :=
-          integral_mono hslice (integrable_const 1) fun s => (W _).2.2
+          integral_mono hslice (integrable_const 1) fun s => (W _).property.2
       _ = 1 := by simp
   have hd_meas : StronglyMeasurable d := (measurable_val W).stronglyMeasurable.integral_prod_left
   have hd_int : Integrable d volume :=
@@ -220,7 +220,7 @@ theorem bound {A B : Type*} [Fintype A] [Fintype B]
       (continuous_pow _).continuousOn isClosed_Ici
       (Filter.Eventually.of_forall hg_nonneg) hg_int hg_pow_int
   have hedge_nonneg : 0 ≤ graphonEdgeDensity W :=
-    integral_nonneg fun p => (W p).2.1
+    integral_nonneg fun p => (W p).property.1
   rw [bipartite_edge_card, pow_mul]
   exact (pow_le_pow_left₀ (pow_nonneg hedge_nonneg _) hjensen_A _).trans hjensen_B
 

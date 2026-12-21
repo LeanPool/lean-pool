@@ -87,7 +87,7 @@ theorem IsRealRootedLimit.sub_mul_deriv_deriv {f : ℂ → ℂ} (hf : IsRealRoot
 /-! ### De Bruijn's theorem -/
 
 lemma one_add_pow_le_exp {x : ℝ} (hx : 0 ≤ x) (k : ℕ) : (1 + x) ^ k ≤ Real.exp (k * x) := by
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp x]) k
 
 /-- A real-rooted polynomial approximation at time zero gives real zeros at nonnegative time. -/

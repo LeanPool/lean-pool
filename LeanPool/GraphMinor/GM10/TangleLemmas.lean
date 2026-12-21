@@ -499,7 +499,7 @@ theorem IsTangle.edgeSet_nonempty_of_two_le {α β : Type*} {G : Hypergraph α �
     (hT.axiom1 hsep hord).resolve_right fun hG => hT.axiom3 hG rfl
   have hne := GM10.theorem_2_3_proof hT hθ hbot hbot hbot
   rw [GM10.union_self, GM10.union_self, bot_edgeSet] at hne
-  exact Set.nonempty_iff_ne_empty.mpr hne.symm
+  exact Set.ne_empty_iff_nonempty.mpr hne.symm
 
 /-- **Graph Minors X, (2.4)** (page 156):
 "Let $\theta \ge 1$, and let $e$ be an edge of $G$ with size $\ge \theta$. Let $\mathscr{T}$
@@ -614,7 +614,7 @@ theorem theorem_2_7_proof {G : Hypergraph α β} {θ : ℕ} (hθ : 1 ≤ θ)
       apply hax2 hAB hAB hAB
       simp [union_self, hAG]
     have hEB_ne : B.edgeSet.Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [Set.ne_empty_iff_nonempty]
       intro hEB
       apply hA_ne_G
       have hEA : A.edgeSet = G.edgeSet := by

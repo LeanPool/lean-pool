@@ -98,7 +98,7 @@ theorem tsum_rpow_mul_exp_neg_le {α θ : ℝ} (hα : 0 ≤ α) (hθ0 : 0 < θ) 
     intro n
     have h := rpow_le_rpow_mul_expPowConst_mul_exp_div hα (Nat.cast_nonneg n) hc
     have e : Real.exp (-θ * n) * Real.exp ((n : ℝ) / (2 / θ)) = r ^ n := by
-      rw [hr, ← Real.exp_nat_mul, ← Real.exp_add]
+      rw [hr, ← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       field_simp
       ring

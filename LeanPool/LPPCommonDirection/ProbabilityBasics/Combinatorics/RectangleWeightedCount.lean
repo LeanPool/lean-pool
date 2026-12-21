@@ -95,7 +95,7 @@ theorem weighted_rectangle_weak_count
       exact hRdiff n
     · have hEmpty : R n = ∅ := by
         by_contra hne
-        exact hn (Finset.nonempty_iff_ne_empty.mpr hne)
+        exact hn (Finset.ne_empty_iff_nonempty.mpr hne)
       norm_num [S, hEmpty]
   let E : Finset (ℤ × ℤ) := A.filter Bad
   have hEsubA : E ⊆ A := by

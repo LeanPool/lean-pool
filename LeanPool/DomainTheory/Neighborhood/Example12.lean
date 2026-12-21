@@ -68,8 +68,8 @@ theorem not_mem_empty : ¬mem (∅ : Set Token) := by
   intro h
   rcases (mem_iff (∅ : Set Token)).mp h with h | h | h
   · rw [master] at h; exact Set.empty_ne_univ h
-  · simp only [zero, Fin.isValue, Set.empty_ne_singleton] at h
-  · simp only [one, Fin.isValue, Set.empty_ne_singleton] at h
+  · simp only [zero, Fin.isValue, Set.singleton_nonempty] at h
+  · simp only [one, Fin.isValue, Set.singleton_nonempty] at h
 
 private theorem zero_ne_master : zero ≠ master := by
   intro h

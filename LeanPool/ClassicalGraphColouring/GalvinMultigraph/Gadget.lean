@@ -106,7 +106,7 @@ theorem tagList_symm (P : E → Finset Color) (x y : Option E) :
 /-- The palette of a replacement edge, inherited from its original edge. -/
 noncomputable def lists (a : E → A) (b : E → B) (P : E → Finset Color)
     (e : (graph (k := k) a b).edgeSet) : Finset Color :=
-  Sym2.lift ⟨fun u v => tagList P (tag u) (tag v), fun _ _ => tagList_symm P _ _⟩ e.1
+  Sym2.lift ⟨fun u v => tagList P (tag u) (tag v), fun _ _ => tagList_symm P _ _⟩ e.val
 
 @[simp] theorem lists_aEdge (a : E → A) (b : E → B) (P : E → Finset Color) (e : E) :
     lists a b P (aEdge (k := k) a b e) = P e := rfl

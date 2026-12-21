@@ -606,7 +606,7 @@ theorem exists_live_node_ge [Nonempty C] (hκ : Cardinal.aleph0 ≤ κ)
   have hlower : Order.succ ((2 : Cardinal.{0}) ^ κ) ≤
       Cardinal.mk (Σ b : (Order.succ κ).ord.ToType,
         { h : EHMRNodeAt C (Ordinal.typein (· < ·) b) // ehmrLive cR h }) := by
-    apply ehmr_partitionTree_card_lower (R := fun n => ehmrR cR n.2.1)
+    apply ehmr_partitionTree_card_lower (R := fun n => ehmrR cR n.2.val)
     · -- Coverage: every `y` is the chosen rep of a live node, which (by `hcon`) has
       -- length `< (succ κ).ord`.
       intro y
@@ -631,7 +631,7 @@ theorem exists_live_node_ge [Nonempty C] (hκ : Cardinal.aleph0 ≤ κ)
       exact ⟨⟨b_y, h', hl'⟩, hy'⟩
     · -- Each used-up set is a subsingleton.
       intro n
-      exact ehmrR_subsingleton cR n.2.1
+      exact ehmrR_subsingleton cR n.2.val
   -- The index has size `≤ succ κ * 2 ^ κ = 2 ^ κ`, contradicting the lower bound.
   have hupper : Cardinal.mk (Σ b : (Order.succ κ).ord.ToType,
       { h : EHMRNodeAt C (Ordinal.typein (· < ·) b) // ehmrLive cR h }) ≤

@@ -63,7 +63,7 @@ def BoundedAwayIdeal : Ideal (NonpositiveSeries G K) where
     rintro x y ⟨r, hr, hyr⟩
     refine ⟨r, hr, HahnSeries.support_mul_subset.trans ?_⟩
     rintro _ ⟨i, hi, j, hj, rfl⟩
-    simpa only [Set.mem_Iic, zero_add] using add_le_add (x.2 hi) (hyr hj)
+    simpa only [Set.mem_Iic, zero_add] using add_le_add (x.property hi) (hyr hj)
 
 /-- The germ ring `K((G^{≤ 0}))` modulo series supported away from zero. -/
 abbrev Germ := NonpositiveSeries G K ⧸ BoundedAwayIdeal G K

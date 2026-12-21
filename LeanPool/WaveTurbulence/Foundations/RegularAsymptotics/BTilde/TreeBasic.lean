@@ -69,7 +69,7 @@ def TB.root (l m r : TTree) : TB (.node l m r) := ⟨[], nil_mem_branching_node 
 /-- The embedding of the branching nodes of the `i`-th subtree. -/
 def TB.sub (l m r : TTree) (i : Fin 3) (q : TB (tchild (TTree.node l m r) i)) :
     TB (.node l m r) :=
-  ⟨i :: q.1, (cons_mem_branching_node l m r i q.1).2 q.2⟩
+  ⟨i :: q.val, (cons_mem_branching_node l m r i q.val).2 q.property⟩
 
 /-- The restriction of node times to the `i`-th subtree. -/
 def restrT {l m r : TTree} (i : Fin 3) (τ : TB (.node l m r) → ℝ) :
@@ -91,9 +91,9 @@ def tbNodeEquiv (l m r : TTree) : TB (.node l m r) ≃ Unit ⊕ (TB l ⊕ (TB m 
         subst h2; simpa [tchild] using this⟩))
   invFun x := match x with
     | .inl () => TB.root l m r
-    | .inr (.inl q) => ⟨0 :: q.1, (cons_mem_branching_node l m r 0 q.1).2 (by simp [tchild])⟩
-    | .inr (.inr (.inl q)) => ⟨1 :: q.1, (cons_mem_branching_node l m r 1 q.1).2 (by simp [tchild])⟩
-    | .inr (.inr (.inr q)) => ⟨2 :: q.1, (cons_mem_branching_node l m r 2 q.1).2 (by simp [tchild])⟩
+    | .inr (.inl q) => ⟨0 :: q.val, (cons_mem_branching_node l m r 0 q.val).2 (by simp [tchild])⟩
+    | .inr (.inr (.inl q)) => ⟨1 :: q.val, (cons_mem_branching_node l m r 1 q.val).2 (by simp [tchild])⟩
+    | .inr (.inr (.inr q)) => ⟨2 :: q.val, (cons_mem_branching_node l m r 2 q.val).2 (by simp [tchild])⟩
   left_inv p := by
     rcases p with ⟨_ | ⟨i, q⟩, h⟩
     · rfl

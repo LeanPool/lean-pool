@@ -52,16 +52,16 @@ noncomputable def chooseCharts [CompactSpace M] [ht : ChartedSpace H M] : { ht' 
       exact hx.2
   use { chartAt := by
             intro x
-            exact ht.chartAt (f x).1
+            exact ht.chartAt (f x).val
         , atlas := Set.image ht.chartAt t
         , chart_mem_atlas := by
             intro x
             apply Set.mem_image_of_mem ChartedSpace.chartAt
             refine Finset.mem_coe.mpr ?_
-            exact (f x).2.1
+            exact (f x).property.1
         , mem_chart_source := by
             intro x
-            exact (f x).2.2
+            exact (f x).property.2
   }
   simp only [Set.mem_ofPred_eq, Set.image_subset_iff]
   apply And.intro

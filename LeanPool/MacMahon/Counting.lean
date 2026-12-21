@@ -28,16 +28,16 @@ theorem builds_usable_bound (a : Inventory) (i j : Label) (hij : i ≠ j)
     (hb : Builds a (i, j)) : 8 ≤ usableCount a (i, j) := by
   obtain ⟨f, hf⟩ := hb
   let U := {p : Pair // Usable (i, j) p}
-  let g : Slot → ((p : U) × Fin (a p.1)) := fun k =>
+  let g : Slot → ((p : U) × Fin (a p.val)) := fun k =>
     ⟨⟨(f k).1, ⟨cornerAt i j k, cornerAt_mem i j hij k, hf k⟩⟩, (f k).2⟩
   have hg : Function.Injective g := by
     intro k l h
     apply f.injective
-    exact congrArg (fun z : ((p : U) × Fin (a p.1)) => (⟨z.1.1, z.2⟩ : Stock a)) h
+    exact congrArg (fun z : ((p : U) × Fin (a p.val)) => (⟨z.1.val, z.2⟩ : Stock a)) h
   have hc := Fintype.card_le_of_injective g hg
   simp only [Fintype.card_fin, Fintype.card_sigma] at hc
-  change 8 ≤ ∑ p : U, a p.1 at hc
-  have hs : (∑ p : U, a p.1) = usableCount a (i, j) := by
+  change 8 ≤ ∑ p : U, a p.val at hc
+  have hs : (∑ p : U, a p.val) = usableCount a (i, j) := by
     rw [← Finset.sum_subtype (Finset.univ.filter (Usable (i, j))) (by simp)]
     simp [usableCount, Finset.sum_filter]
   exact hs ▸ hc

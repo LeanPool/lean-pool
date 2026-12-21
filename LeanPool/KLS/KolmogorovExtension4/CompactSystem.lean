@@ -67,17 +67,17 @@ open Classical in
 /-- The smallest `n` such that `i ∈ Js (hs n)`. That is, the first `n` such that `i` belongs to the
 finset defining the cylinder for `s n`. -/
 noncomputable def indexProj (hs : ∀ n, s n ∈ closedCompactCylinders α) (i : allProj hs) : ℕ :=
-  Nat.find (exists_nat_proj hs i i.2)
+  Nat.find (exists_nat_proj hs i i.property)
 
 theorem mem_indexProj (hs : ∀ n, s n ∈ closedCompactCylinders α) (i : allProj hs) :
     (i : ι) ∈ Js (hs (indexProj hs i)) := by
   classical
-  exact Nat.find_spec (exists_nat_proj hs i i.2)
+  exact Nat.find_spec (exists_nat_proj hs i i.property)
 
 theorem indexProj_le (hs : ∀ n, s n ∈ closedCompactCylinders α) (n : ℕ) (i : Js (hs n)) :
-    indexProj hs ⟨i, subset_allProj hs n i.2⟩ ≤ n := by
+    indexProj hs ⟨i, subset_allProj hs n i.property⟩ ≤ n := by
   classical
-  exact Nat.find_le i.2
+  exact Nat.find_le i.property
 
 lemma surjective_proj_allProj [∀ i, Nonempty (α i)] (hs : ∀ n, s n ∈ closedCompactCylinders α) :
     Function.Surjective (fun (f : Π i, α i) (i : allProj hs) ↦ f (i : ι)) := by
@@ -94,11 +94,11 @@ section projCylinder
 the countably many coordinates that appear in all of them. -/
 noncomputable def projCylinder (hs : ∀ n, s n ∈ closedCompactCylinders α) (n : ℕ) :
     Set (Π i : allProj hs, α i) :=
-  (fun (f : Π i : allProj hs, α i) (i : Js (hs n)) ↦ f ⟨i, subset_allProj hs _ i.2⟩) ⁻¹' (As (hs n))
+  (fun (f : Π i : allProj hs, α i) (i : Js (hs n)) ↦ f ⟨i, subset_allProj hs _ i.property⟩) ⁻¹' (As (hs n))
 
 lemma mem_projCylinder (hs : ∀ n, s n ∈ closedCompactCylinders α) (n : ℕ)
     (x : Π i : allProj hs, α i) :
-    x ∈ projCylinder hs n ↔ (fun (i : Js (hs n)) ↦ x ⟨i, subset_allProj hs _ i.2⟩) ∈ As (hs n) := by
+    x ∈ projCylinder hs n ↔ (fun (i : Js (hs n)) ↦ x ⟨i, subset_allProj hs _ i.property⟩) ∈ As (hs n) := by
   simp only [projCylinder, mem_preimage]
 
 theorem preimage_projCylinder (hs : ∀ n, s n ∈ closedCompactCylinders α) (n : ℕ) :
@@ -194,7 +194,7 @@ theorem iInter_subset_piCylinderSet (hs : ∀ n, s n ∈ closedCompactCylinders 
   intro i
   specialize hx (indexProj hs i)
   rw [mem_projCylinder] at hx
-  exact ⟨fun i : Js (hs (indexProj hs i)) ↦ x ⟨i, subset_allProj hs _ i.2⟩, hx, rfl⟩
+  exact ⟨fun i : Js (hs (indexProj hs i)) ↦ x ⟨i, subset_allProj hs _ i.property⟩, hx, rfl⟩
 
 theorem nonempty_iInter_projCylinder_inter_piCylinderSet (hs : ∀ n, s n ∈ closedCompactCylinders α)
     (hs_nonempty : ∀ i, (s i).Nonempty)
@@ -207,9 +207,9 @@ theorem nonempty_iInter_projCylinder_inter_piCylinderSet (hs : ∀ n, s n ∈ cl
   · simp only [mem_iInter, mem_projCylinder]
     intro i hi
     have : (fun j : Js (hs i) ↦
-          ite (indexProj hs ⟨j, subset_allProj hs i j.2⟩ ≤ n) (y ⟨j, subset_allProj hs i j.2⟩)
-            (x ⟨j, subset_allProj hs i j.2⟩)) =
-        fun j : Js (hs i) ↦ y ⟨j, subset_allProj hs i j.2⟩ := by
+          ite (indexProj hs ⟨j, subset_allProj hs i j.property⟩ ≤ n) (y ⟨j, subset_allProj hs i j.property⟩)
+            (x ⟨j, subset_allProj hs i j.property⟩)) =
+        fun j : Js (hs i) ↦ y ⟨j, subset_allProj hs i j.property⟩ := by
       ext j
       rw [ite_eq_left]
       refine le_trans (le_of_eq ?_) ((indexProj_le hs i j).trans hi)
@@ -227,7 +227,7 @@ theorem nonempty_iInter_projCylinder_inter_piCylinderSet (hs : ∀ n, s n ∈ cl
         suffices ⋂ j ≤ n, projCylinder hs j ⊆ projCylinder hs m by exact this hy
         exact dissipate_subset (s := projCylinder hs) hi_le
       rw [mem_projCylinder] at hy'
-      refine ⟨fun j ↦ y ⟨j, subset_allProj hs _ j.2⟩, hy', ?_⟩
+      refine ⟨fun j ↦ y ⟨j, subset_allProj hs _ j.property⟩, hy', ?_⟩
       simp_rw [z, ite_eq_left hi_le]
     · rw [mem_piCylinderSet] at hx
       specialize hx i

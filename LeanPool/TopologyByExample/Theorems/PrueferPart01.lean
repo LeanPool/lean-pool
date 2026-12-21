@@ -72,11 +72,11 @@ def fibreHalfLine : Fibre ≃ₜ Ici (0 : ℝ) where
     ring
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.div (continuous_const.sub continuous_subtype_val)
+    exact continuous_subtypeVal.div (continuous_const.sub continuous_subtypeVal)
       (fun t ↦ ne_of_gt (sub_pos.mpr t.property.2))
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.div (continuous_const.add continuous_subtype_val)
+    exact continuous_subtypeVal.div (continuous_const.add continuous_subtypeVal)
       (fun u ↦ ne_of_gt (by linarith [show (0 : ℝ) ≤ u from u.property]))
 
 /-- The nonnegative half-line parametrizes the complement of the slit plane. -/
@@ -102,7 +102,7 @@ def halfLineSlitComplement : Ici (0 : ℝ) ≃ₜ (Complex.slitPlaneᶜ : Set �
       simpa using hz.2.symm
   continuous_toFun := by fun_prop
   continuous_invFun := continuous_induced_rng.mpr
-    (Complex.continuous_re.comp continuous_subtype_val).neg
+    (Complex.continuous_re.comp continuous_subtypeVal).neg
 
 /-- The explicit parametrization of the deleted real ray. -/
 def fibreSlitComplement : Fibre ≃ₜ (Complex.slitPlaneᶜ : Set ℂ) :=
@@ -182,7 +182,7 @@ theorem dense_slitPlane : Dense Complex.slitPlane := by
 theorem denseRange_old (e : X ≃ₜ Complex.slitPlane) : DenseRange (old e) := by
   have hsub : DenseRange (Subtype.val : Complex.slitPlane → ℂ) := by
     simpa only [DenseRange, Subtype.range_coe] using dense_slitPlane
-  have hchart := hsub.comp e.surjective.denseRange continuous_subtype_val
+  have hchart := hsub.comp e.surjective.denseRange continuous_subtypeVal
   have hwhole := (coordinate e).symm.surjective.denseRange.comp hchart
     (coordinate e).symm.continuous
   convert hwhole using 1
@@ -274,9 +274,9 @@ def planeLogStrip : (ℝ × ℝ) ≃ₜ {z : ℂ | z.im ∈ Ioo (-Real.pi) Real.
     exact Complex.equivRealProdCLM.symm.continuous.comp
       (continuous_fst.prodMk (angle.continuous.comp continuous_snd).subtype_val)
   continuous_invFun := by
-    exact (Complex.continuous_re.comp continuous_subtype_val).prodMk
+    exact (Complex.continuous_re.comp continuous_subtypeVal).prodMk
       (angle.symm.continuous.comp
-        ((Complex.continuous_im.comp continuous_subtype_val).subtype_mk _))
+        ((Complex.continuous_im.comp continuous_subtypeVal).subtype_mk _))
 
 /-- The explicit exponential chart from the real plane onto the slit plane. -/
 def planeSlit : (ℝ × ℝ) ≃ₜ Complex.slitPlane :=

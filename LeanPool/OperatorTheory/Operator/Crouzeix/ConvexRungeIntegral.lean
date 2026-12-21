@@ -106,7 +106,7 @@ theorem exists_cauchyKernel_finset_tendstoUniformlyOn_setIntegral
     ⟨fun z => coeff t * (pole t - (z : ℂ))⁻¹, by
       apply Continuous.mul continuous_const
       apply Continuous.inv₀
-      · exact continuous_const.sub continuous_subtype_val
+      · exact continuous_const.sub continuous_subtypeVal
       · intro z
         rw [sub_ne_zero]
         intro heq
@@ -118,7 +118,7 @@ theorem exists_cauchyKernel_finset_tendstoUniformlyOn_setIntegral
     apply Continuous.mul (hcoeff.comp continuous_fst)
     apply Continuous.inv₀
     · exact (hpole_cont.comp continuous_fst).sub
-        (continuous_subtype_val.comp continuous_snd)
+        (continuous_subtypeVal.comp continuous_snd)
     · intro x
       rw [sub_ne_zero]
       intro heq

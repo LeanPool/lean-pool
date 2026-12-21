@@ -76,7 +76,7 @@ noncomputable def isolatingFormula
     L.BoundedFormulaω Empty n :=
   haveI := hcount.to_subtype
   BoundedFormulaω.ciInf fun q : RealizedInfinitaryTypes (L := L) M n =>
-    if h : q.1 = p then BoundedFormulaω.falsum.imp BoundedFormulaω.falsum
+    if h : q.val = p then BoundedFormulaω.falsum.imp BoundedFormulaω.falsum
     else (private_decl% (exists_separator (M := M) fun he => h he.symm)).choose
 
 /-- **The decisive characterization**: `χ_p` holds at a tuple exactly when its complete type is
@@ -95,7 +95,7 @@ theorem realize_isolatingFormula_iff
     rw [dite_eq_right hne] at hcomp
     exact (exists_separator (M := M) fun he => hne he.symm).choose_spec.2 a rfl hcomp
   · intro htp q
-    by_cases h : q.1 = p
+    by_cases h : q.val = p
     · rw [dite_eq_left h]
       show (BoundedFormulaω.falsum.imp BoundedFormulaω.falsum).Realize Empty.elim a
       rw [BoundedFormulaω.realize_imp]

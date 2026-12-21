@@ -59,7 +59,7 @@ def edgeEquiv : Edge ≃ CurvatureVariance.Edge 1 := gridIso.mapEdgeSet
 
 theorem coe_edgeEquiv (e : Edge) :
     ((edgeEquiv e : CurvatureVariance.Edge 1) : Sym2 (CurvatureVariance.Vertex 1)) =
-      Sym2.map toVertex e.1 := rfl
+      Sym2.map toVertex e.val := rfl
 
 /-- The measurable equivalence of configurations, `ω ↦ ω ∘ edgeEquiv.symm`. -/
 def configEquiv : Config ≃ᵐ CurvatureVariance.Config 1 :=

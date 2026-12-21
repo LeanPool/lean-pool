@@ -77,7 +77,7 @@ variable {P : Ideal R} [P.IsPrime]
 
 theorem finrank_quotient_pow_succ (hP : P ≠ ⊥) (c : ℕ) [Module.Finite K (R ⧸ P ^ (c + 1))] :
     finrank K (R ⧸ P ^ (c + 1)) = finrank K (R ⧸ P ^ c) + finrank K (R ⧸ P) := by
-  obtain ⟨a, ha, ha'⟩ := IsConcreteLE.exists_of_lt (Ideal.pow_succ_lt_pow hP c)
+  obtain ⟨a, ha, ha'⟩ := exists_mem_notMem_of_lt (Ideal.pow_succ_lt_pow hP c)
   let π : (R ⧸ P ^ (c + 1)) →ₐ[K] R ⧸ P ^ c :=
     Ideal.Quotient.factorₐ K (Ideal.pow_le_pow_right c.le_succ)
   have hπ : Function.Surjective π := fun x => by
@@ -152,7 +152,7 @@ theorem finrank_quotient_eq_finsum {I : Ideal R} (hI : I ≠ ⊥) [Module.Finite
     refine hcT v fun h0 => hv ?_
     simp only [h0, pow_zero]
   let e : (R ⧸ I) ≃ₐ[K] ∀ v : T, R ⧸ (v : HeightOneSpectrum R).asIdeal ^ c v :=
-    AlgEquiv.ofRingEquiv (f := HeightOneSpectrum.quotientEquivPiOfProdEq I (fun v : T => v.1) (fun v
+    AlgEquiv.ofCommutes (f := HeightOneSpectrum.quotientEquivPiOfProdEq I (fun v : T => v.1) (fun v
       => c v)
       (fun _ _ h => Subtype.coe_injective.ne h) hprod) (fun _ => rfl)
   have : Module.Finite K (∀ v : T, R ⧸ (v : HeightOneSpectrum R).asIdeal ^ c v) :=
@@ -169,7 +169,7 @@ theorem finrank_quotient_eq_finsum {I : Ideal R} (hI : I ≠ ⊥) [Module.Finite
       = ∑ v : T, finrank K (R ⧸ (v : HeightOneSpectrum R).asIdeal ^ c v) :=
         Module.finrank_pi_fintype K
     _ = ∑ v : T, c v * finrank K (R ⧸ (v : HeightOneSpectrum R).asIdeal) :=
-        Finset.sum_congr rfl fun v _ => finrank_quotient_pow K v.1.ne_bot (c v)
+        Finset.sum_congr rfl fun v _ => finrank_quotient_pow K v.val.ne_bot (c v)
     _ = ∑ v ∈ T, c v * finrank K (R ⧸ v.asIdeal) :=
         Finset.sum_coe_sort T fun v => c v * finrank K (R ⧸ v.asIdeal)
 

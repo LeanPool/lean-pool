@@ -412,7 +412,7 @@ private lemma squareSummable_iff_memL2 (x : ℕ → ℝ) :
     IsSquareSummable x ↔ Memℓp x 2 := by
   constructor
   · intro hx
-    exact (toL2 x hx).2
+    exact (toL2 x hx).memℓp'
   · intro hx
     have hs := hx.summable (by norm_num)
     simpa [IsSquareSummable, Real.norm_eq_abs, sq_abs] using hs
@@ -607,7 +607,7 @@ abbrev Raw : Type := rawSubmodule
 
 /-- The second coordinate of an admissible pair as a Hilbert-space vector. -/
 def secondL2 : Raw →ₗ[ℝ] L2 where
-  toFun p := toL2 p.1.2 p.2.1
+  toFun p := toL2 p.val.2 p.property.1
   map_add' p q := by
     apply Subtype.ext
     rfl
@@ -615,9 +615,9 @@ def secondL2 : Raw →ₗ[ℝ] L2 where
     apply Subtype.ext
     rfl
 
-private lemma secondL2_norm (p : Raw) : ‖secondL2 p‖ = l2Norm p.1.2 := by
+private lemma secondL2_norm (p : Raw) : ‖secondL2 p‖ = l2Norm p.val.2 := by
   symm
-  exact l2Norm_eq_norm_toL2 p.1.2 p.2.1
+  exact l2Norm_eq_norm_toL2 p.val.2 p.property.1
 
 private lemma tsum_sq_eq_l2Norm_sq (x : ℕ → ℝ) :
     ∑' n, x n ^ 2 = l2Norm x ^ 2 := by
@@ -766,15 +766,15 @@ private lemma centralizer_commutator_tsum_bound (x y : ℕ → ℝ)
 
 /-- The coordinate summand in the pairing with a Hilbert-space vector. -/
 def sectionPairingTerm (p : Raw) (y : L2) (n : ℕ) : ℝ :=
-  p.1.1 n * y n - p.1.2 n * centralizer (fun k ↦ y k) n
+  p.val.1 n * y n - p.val.2 n * centralizer (fun k ↦ y k) n
 
 private lemma sectionPairingTerm_summable (p : Raw) (y : L2) :
     Summable (sectionPairingTerm p y) := by
-  let r : ℕ → ℝ := p.1.1 - centralizer p.1.2
-  have hr : IsSquareSummable r := p.2.2
+  let r : ℕ → ℝ := p.val.1 - centralizer p.val.2
+  have hr : IsSquareSummable r := p.property.2
   have hy : IsSquareSummable (fun n ↦ y n) := by
     rw [squareSummable_iff_memL2]
-    exact y.2
+    exact y.memℓp'
   have hinner : Summable (fun n ↦ r n * y n) := by
     have hpq : (2 : ℝ≥0∞).toReal.HolderConjugate (2 : ℝ≥0∞).toReal := by
       rw [Real.holderConjugate_iff]
@@ -783,7 +783,7 @@ private lemma sectionPairingTerm_summable (p : Raw) (y : L2) :
     intro n
     simp only [norm_mul, toL2]
     exact le_rfl
-  have hcomm := centralizer_commutator_summable p.1.2 (fun n ↦ y n) p.2.1 hy
+  have hcomm := centralizer_commutator_summable p.val.2 (fun n ↦ y n) p.property.1 hy
   convert hinner.add hcomm using 1
   funext n
   simp [sectionPairingTerm, commutatorTerm, r]
@@ -795,13 +795,13 @@ def sectionPairing (p : Raw) (y : L2) : ℝ :=
 
 private lemma sectionPairing_decomp (p : Raw) (y : L2) :
     sectionPairing p y =
-      (∑' n, (p.1.1 - centralizer p.1.2) n * y n) +
-        ∑' n, commutatorTerm p.1.2 (fun n ↦ y n) n := by
-  let r : ℕ → ℝ := p.1.1 - centralizer p.1.2
-  have hr : IsSquareSummable r := p.2.2
+      (∑' n, (p.val.1 - centralizer p.val.2) n * y n) +
+        ∑' n, commutatorTerm p.val.2 (fun n ↦ y n) n := by
+  let r : ℕ → ℝ := p.val.1 - centralizer p.val.2
+  have hr : IsSquareSummable r := p.property.2
   have hy : IsSquareSummable (fun n ↦ y n) := by
     rw [squareSummable_iff_memL2]
-    exact y.2
+    exact y.memℓp'
   have hpq : (2 : ℝ≥0∞).toReal.HolderConjugate (2 : ℝ≥0∞).toReal := by
     rw [Real.holderConjugate_iff]
     norm_num
@@ -811,7 +811,7 @@ private lemma sectionPairing_decomp (p : Raw) (y : L2) :
     simp only [norm_mul, toL2]
     exact le_rfl
   rw [sectionPairing, ← hinner.tsum_add
-    (centralizer_commutator_summable p.1.2 (fun n ↦ y n) p.2.1 hy)]
+    (centralizer_commutator_summable p.val.2 (fun n ↦ y n) p.property.1 hy)]
   congr 1
   funext n
   simp only [sectionPairingTerm, commutatorTerm, r, Pi.sub_apply]
@@ -819,14 +819,14 @@ private lemma sectionPairing_decomp (p : Raw) (y : L2) :
 
 private lemma sectionPairing_bound (p : Raw) (y : L2) :
     |sectionPairing p y| ≤
-      (l2Norm (p.1.1 - centralizer p.1.2) + 4 * l2Norm p.1.2) * ‖y‖ := by
-  let r : ℕ → ℝ := p.1.1 - centralizer p.1.2
-  have hr : IsSquareSummable r := p.2.2
+      (l2Norm (p.val.1 - centralizer p.val.2) + 4 * l2Norm p.val.2) * ‖y‖ := by
+  let r : ℕ → ℝ := p.val.1 - centralizer p.val.2
+  have hr : IsSquareSummable r := p.property.2
   have hy : IsSquareSummable (fun n ↦ y n) := by
     rw [squareSummable_iff_memL2]
-    exact y.2
+    exact y.memℓp'
   have hdecomp : sectionPairing p y =
-      (∑' n, r n * y n) + ∑' n, commutatorTerm p.1.2 (fun n ↦ y n) n := by
+      (∑' n, r n * y n) + ∑' n, commutatorTerm p.val.2 (fun n ↦ y n) n := by
     rw [sectionPairing, ← Summable.tsum_add]
     · congr 1
       funext n
@@ -839,7 +839,7 @@ private lemma sectionPairing_bound (p : Raw) (y : L2) :
       intro n
       simp only [norm_mul, toL2]
       exact le_rfl
-    · exact centralizer_commutator_summable p.1.2 (fun n ↦ y n) p.2.1 hy
+    · exact centralizer_commutator_summable p.val.2 (fun n ↦ y n) p.property.1 hy
   have hinner : |∑' n, r n * y n| ≤ l2Norm r * ‖y‖ := by
     have hpq : (2 : ℝ≥0∞).toReal.HolderConjugate (2 : ℝ≥0∞).toReal := by
       rw [Real.holderConjugate_iff]
@@ -858,14 +858,14 @@ private lemma sectionPairing_bound (p : Raw) (y : L2) :
         simp only [norm_mul, toL2]
       _ ≤ ‖toL2 r hr‖ * ‖y‖ := lp.tsum_mul_le_mul_norm' hpq _ _
       _ = l2Norm r * ‖y‖ := by rw [l2Norm_eq_norm_toL2 r hr]
-  have hcomm := centralizer_commutator_tsum_bound p.1.2 (fun n ↦ y n) p.2.1 hy
+  have hcomm := centralizer_commutator_tsum_bound p.val.2 (fun n ↦ y n) p.property.1 hy
   rw [l2Norm_eq_norm_toL2 (fun n ↦ y n) hy] at hcomm
   rw [hdecomp]
   calc
     |_ + _| ≤ |∑' n, r n * y n| +
-        |∑' n, commutatorTerm p.1.2 (fun n ↦ y n) n| := abs_add_le _ _
-    _ ≤ l2Norm r * ‖y‖ + 4 * l2Norm p.1.2 * ‖y‖ := add_le_add hinner hcomm
-    _ = (l2Norm r + 4 * l2Norm p.1.2) * ‖y‖ := by ring
+        |∑' n, commutatorTerm p.val.2 (fun n ↦ y n) n| := abs_add_le _ _
+    _ ≤ l2Norm r * ‖y‖ + 4 * l2Norm p.val.2 * ‖y‖ := add_le_add hinner hcomm
+    _ = (l2Norm r + 4 * l2Norm p.val.2) * ‖y‖ := by ring
 
 /-- The closed unit ball of the real Hilbert sequence space. -/
 abbrev UnitL2 := {y : L2 // ‖y‖ ≤ 1}
@@ -893,23 +893,23 @@ private lemma sectionPairing_smul (a : ℝ) (p : Raw) (y : L2) :
   ring
 
 private lemma feature_mem (p : Raw) :
-    Memℓp (fun y : UnitL2 ↦ sectionPairing p y.1) ⊤ := by
+    Memℓp (fun y : UnitL2 ↦ sectionPairing p y.val) ⊤ := by
   rw [memℓp_infty_iff]
-  let C := l2Norm (p.1.1 - centralizer p.1.2) + 4 * l2Norm p.1.2
+  let C := l2Norm (p.val.1 - centralizer p.val.2) + 4 * l2Norm p.val.2
   have hC : 0 ≤ C :=
     add_nonneg (l2Norm_nonneg _) (mul_nonneg (by norm_num) (l2Norm_nonneg _))
   refine ⟨C, ?_⟩
   rintro z ⟨y, rfl⟩
-  change ‖sectionPairing p y.1‖ ≤ C
+  change ‖sectionPairing p y.val‖ ≤ C
   rw [Real.norm_eq_abs]
   calc
-    |sectionPairing p y.1| ≤ C * ‖y.1‖ := sectionPairing_bound p y.1
-    _ ≤ C * 1 := mul_le_mul_of_nonneg_left y.2 hC
+    |sectionPairing p y.val| ≤ C * ‖y.val‖ := sectionPairing_bound p y.val
+    _ ≤ C * 1 := mul_le_mul_of_nonneg_left y.property hC
     _ = C := mul_one C
 
 /-- Send an admissible pair to its bounded pairing function on the unit ball. -/
 def featureLinear : Raw →ₗ[ℝ] Features where
-  toFun p := ⟨fun y ↦ sectionPairing p y.1, (by exact feature_mem p)⟩
+  toFun p := ⟨fun y ↦ sectionPairing p y.val, (by exact feature_mem p)⟩
   map_add' p q := by
     apply Subtype.ext
     funext y
@@ -921,17 +921,17 @@ def featureLinear : Raw →ₗ[ℝ] Features where
 
 private lemma featureLinear_norm_le (p : Raw) :
     ‖featureLinear p‖ ≤
-      l2Norm (p.1.1 - centralizer p.1.2) + 4 * l2Norm p.1.2 := by
-  let C := l2Norm (p.1.1 - centralizer p.1.2) + 4 * l2Norm p.1.2
+      l2Norm (p.val.1 - centralizer p.val.2) + 4 * l2Norm p.val.2 := by
+  let C := l2Norm (p.val.1 - centralizer p.val.2) + 4 * l2Norm p.val.2
   have hC : 0 ≤ C :=
     add_nonneg (l2Norm_nonneg _) (mul_nonneg (by norm_num) (l2Norm_nonneg _))
   apply lp.norm_le_of_forall_le hC
   intro y
-  change ‖sectionPairing p y.1‖ ≤ C
+  change ‖sectionPairing p y.val‖ ≤ C
   rw [Real.norm_eq_abs]
   calc
-    |sectionPairing p y.1| ≤ C * ‖y.1‖ := sectionPairing_bound p y.1
-    _ ≤ C * 1 := mul_le_mul_of_nonneg_left y.2 hC
+    |sectionPairing p y.val| ≤ C * ‖y.val‖ := sectionPairing_bound p y.val
+    _ ≤ C * 1 := mul_le_mul_of_nonneg_left y.property hC
     _ = C := mul_one C
 
 /-- Embed admissible pairs using their second coordinate and bounded pairing function. -/
@@ -943,10 +943,10 @@ private lemma modelLinear_eq_zero (p : Raw) (hp : modelLinear p = 0) : p = 0 := 
     have h := congrArg Prod.fst hp
     change secondL2 p = 0 at h
     exact h
-  have hs : p.1.2 = 0 := by
+  have hs : p.val.2 = 0 := by
     funext n
     have hn := congrArg (fun z : L2 ↦ z n) hsL2
-    change p.1.2 n = (0 : ℝ) at hn
+    change p.val.2 n = (0 : ℝ) at hn
     exact hn
   have hf : featureLinear p = 0 := by
     have h := congrArg Prod.snd hp
@@ -964,17 +964,17 @@ private lemma modelLinear_eq_zero (p : Raw) (hp : modelLinear p = 0) : p = 0 := 
       have hu := congrArg (fun z : Features ↦ z u) hf
       change sectionPairing p e = (0 : ℝ) at hu
       exact hu
-    have hterm : sectionPairingTerm p e = fun k ↦ p.1.1 k * e k := by
+    have hterm : sectionPairingTerm p e = fun k ↦ p.val.1 k * e k := by
       funext k
       simp only [sectionPairingTerm, hs, Pi.zero_apply, zero_mul, sub_zero]
-    have hsum : (∑' k, p.1.1 k * e k) = p.1.1 n := by
+    have hsum : (∑' k, p.val.1 k * e k) = p.val.1 n := by
       rw [tsum_eq_single n]
       · simp only [e, lp.coeFn_single, Pi.single_eq_same, mul_one]
       · intro k hk
         simp only [e, lp.coeFn_single, Pi.single_eq_of_ne hk, mul_zero]
     rw [sectionPairing, hterm, hsum] at hvalue
     exact hvalue
-  · change p.1.2 = 0
+  · change p.val.2 = 0
     exact hs
 
 private lemma modelLinear_injective : Function.Injective modelLinear := by
@@ -1013,20 +1013,20 @@ local instance rawNormedSpaceInst : NormedSpace ℝ Raw := rawNormedSpace
 private lemma raw_norm_eq_model (p : Raw) : ‖p‖ = ‖modelLinear p‖ := rfl
 
 private lemma model_norm_le_quasiNorm (p : Raw) :
-    ‖p‖ ≤ 4 * kaltonPeckQuasiNorm p.1 := by
+    ‖p‖ ≤ 4 * kaltonPeckQuasiNorm p.val := by
   rw [raw_norm_eq_model, Prod.norm_def]
   apply max_le
-  · change ‖secondL2 p‖ ≤ 4 * kaltonPeckQuasiNorm p.1
+  · change ‖secondL2 p‖ ≤ 4 * kaltonPeckQuasiNorm p.val
     rw [secondL2_norm]
-    change l2Norm p.1.2 ≤
-      4 * (l2Norm (p.1.1 - centralizer p.1.2) + l2Norm p.1.2)
-    nlinarith [l2Norm_nonneg p.1.2, l2Norm_nonneg (p.1.1 - centralizer p.1.2)]
+    change l2Norm p.val.2 ≤
+      4 * (l2Norm (p.val.1 - centralizer p.val.2) + l2Norm p.val.2)
+    nlinarith [l2Norm_nonneg p.val.2, l2Norm_nonneg (p.val.1 - centralizer p.val.2)]
   · apply (featureLinear_norm_le p).trans
-    change l2Norm (p.1.1 - centralizer p.1.2) + 4 * l2Norm p.1.2 ≤
-      4 * (l2Norm (p.1.1 - centralizer p.1.2) + l2Norm p.1.2)
-    nlinarith [l2Norm_nonneg p.1.2, l2Norm_nonneg (p.1.1 - centralizer p.1.2)]
+    change l2Norm (p.val.1 - centralizer p.val.2) + 4 * l2Norm p.val.2 ≤
+      4 * (l2Norm (p.val.1 - centralizer p.val.2) + l2Norm p.val.2)
+    nlinarith [l2Norm_nonneg p.val.2, l2Norm_nonneg (p.val.1 - centralizer p.val.2)]
 
-private lemma second_norm_le_model_norm (p : Raw) : l2Norm p.1.2 ≤ ‖p‖ := by
+private lemma second_norm_le_model_norm (p : Raw) : l2Norm p.val.2 ≤ ‖p‖ := by
   rw [raw_norm_eq_model, ← secondL2_norm p]
   exact norm_fst_le (modelLinear p)
 
@@ -1035,9 +1035,9 @@ private lemma feature_norm_le_model_norm (p : Raw) : ‖featureLinear p‖ ≤ �
   exact norm_snd_le (modelLinear p)
 
 private lemma quasiNorm_le_model_norm (p : Raw) :
-    kaltonPeckQuasiNorm p.1 ≤ 6 * ‖p‖ := by
-  let r : ℕ → ℝ := p.1.1 - centralizer p.1.2
-  have hr : IsSquareSummable r := p.2.2
+    kaltonPeckQuasiNorm p.val ≤ 6 * ‖p‖ := by
+  let r : ℕ → ℝ := p.val.1 - centralizer p.val.2
+  have hr : IsSquareSummable r := p.property.2
   by_cases hr0 : r = 0
   · change l2Norm r + l2Norm p.1.2 ≤ 6 * ‖p‖
     rw [hr0, l2Norm_zero, zero_add]

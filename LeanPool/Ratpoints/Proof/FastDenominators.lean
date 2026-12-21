@@ -88,7 +88,7 @@ theorem ite_mul_jacobiSym_div_two {a n : ℕ} (ha : a % 2 = 0) (hn : n % 2 = 1) 
 of the reciprocity. -/
 theorem ite_mul_jacobiSym_mod {a n : ℕ} (ha : a % 2 = 1) (hn : n % 2 = 1) (s : ℤ) :
     (if (a % 4 == 3 && n % 4 == 3) = true then -s else s) * J((n % a : ℕ) | a) = s * J(a | n) := by
-  rw [← jacobiSym.quadratic_reciprocity_if ha hn, Int.natCast_mod, ← jacobiSym.mod_left]
+  rw [← jacobiSym.quadratic_reciprocity_if ha hn, Int.natCast_emod, ← jacobiSym.mod_left]
   simp only [Bool.and_eq_true, beq_iff_eq]
   split_ifs <;> ring
 
@@ -110,7 +110,7 @@ theorem jacobiNatAux_eq_zero_or_eq (fuel a : ℕ) {n : ℕ} (hn : n % 2 = 1) (s 
 theorem jacobiNat_eq_zero_or_eq (a : ℕ) {n : ℕ} (hn : n % 2 = 1) :
     jacobiNat a n = 0 ∨ jacobiNat a n = J(a | n) := by
   have := jacobiNatAux_eq_zero_or_eq 256 (a % n) hn 1
-  rwa [one_mul, Int.natCast_mod, ← jacobiSym.mod_left] at this
+  rwa [one_mul, Int.natCast_emod, ← jacobiSym.mod_left] at this
 
 theorem jacobiSym_eq_neg_one_of_jacobiNat_eq_neg_one {a n : ℕ} (hn : n % 2 = 1)
     (h : jacobiNat a n = -1) : J(a | n) = -1 :=

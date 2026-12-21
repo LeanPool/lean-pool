@@ -410,16 +410,16 @@ lemma recombination_source_target_ineq
             rfl)
           obtain ⟨g, hg⟩ : ∃ g : Fin S.card ≃ S, True := by
             exact ⟨ Fintype.equivOfCardEq ( by simp +decide ), trivial ⟩;
-          convert h_partition ( fun i => edgePiece edge C threshold hexp hfreq ( g i |>.1.1 ) ( g i
-            |>.1.2 ) ) _ using 1;
+          convert h_partition ( fun i => edgePiece edge C threshold hexp hfreq ( g i |>.val.1 ) ( g i
+            |>.val.2 ) ) _ using 1;
           · rw [ ← Finset.sum_coe_sort ];
             conv_lhs => rw [ ← Equiv.sum_comp g ];
           · congr! 2;
             ext
             simp only [mem_biUnion, Prod.exists, mem_univ, true_and]
             exact ⟨ fun ⟨ a, b, h₁, h₂ ⟩ => ⟨ g.symm ⟨ ( a, b ), h₁ ⟩, by simpa using h₂ ⟩, fun ⟨ a,
-              h₂ ⟩ => ⟨ _, _, g a |>.2, by simpa using h₂ ⟩ ⟩;
-          · exact fun i j hij => hS_disjoint _ _ (g i |>.2) (g j |>.2) (by
+              h₂ ⟩ => ⟨ _, _, g a |>.property, by simpa using h₂ ⟩ ⟩;
+          · exact fun i j hij => hS_disjoint _ _ (g i |>.property) (g j |>.property) (by
               simpa [Fin.ext_iff] using fun h => hij <| g.injective <| Subtype.ext h);
         exact h_target_sum_upper_step;
       convert h_target_sum_upper_step ( Finset.filter ( fun ve => edge ve.1 ve.2 = w ) (

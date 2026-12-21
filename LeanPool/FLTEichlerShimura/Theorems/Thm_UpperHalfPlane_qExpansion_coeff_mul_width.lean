@@ -79,7 +79,7 @@ scoped instance : FunLike FnWrap ℍ ℂ where
 theorem qParam_mul_width_pow {h₀ : ℝ} (hh₀ : 0 < h₀) {m' : ℕ} (hm' : 0 < m') (z : ℂ) :
     Periodic.qParam ((m' : ℝ) * h₀) z ^ m' = Periodic.qParam h₀ z := by
   simp only [Periodic.qParam]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   have h1 : (h₀ : ℂ) ≠ 0 := by exact_mod_cast hh₀.ne'
   have h2 : (m' : ℂ) ≠ 0 := by exact_mod_cast hm'.ne'

@@ -52,7 +52,7 @@ public lemma near_homotopy (f g : C(X, E))
           (norm_ne_zero_iff.mpr hx))
   let h : C(unitInterval × X, E) := ⟨fun p ↦ f p.2 + ((p.1:ℝ) / w p.2) • d p.2,
     (f.continuous.comp continuous_snd).add
-      (((continuous_subtype_val.comp continuous_fst).div (wc.comp continuous_snd)
+      (((continuous_subtypeVal.comp continuous_fst).div (wc.comp continuous_snd)
         (fun _ ↦ (wpos _).ne')).smul (dc.comp continuous_snd))⟩
   refine ⟨h, fun x ↦ by simp [h], fun x hx ↦ ?_, ?_⟩
   · filter_upwards [we x hx] with y hy
@@ -67,9 +67,9 @@ public lemma near_homotopy (f g : C(X, E))
   change f x + ((t:ℝ) / w x) • d x = 0 at h0
   have hz : ‖f x‖ = ‖(t:ℝ) / w x‖ * ‖d x‖ := by
     rw [← norm_smul, eq_neg_of_add_eq_zero_right h0, norm_neg]
-  rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg t.2.1 (wpos _).le),
+  rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg t.property.1 (wpos _).le),
     div_mul_eq_mul_div, eq_div_iff (wpos _).ne'] at hz
-  linarith only [hz, hd, mul_pos p (wpos x), mul_le_mul_of_nonneg_right t.2.2 (norm_nonneg (d x))]
+  linarith only [hz, hd, mul_pos p (wpos x), mul_le_mul_of_nonneg_right t.property.2 (norm_nonneg (d x))]
 
 /-- Given open convex U containing x, and K compact, expand centered at
 x until the image of U covers K; compact sets in U pull back through
@@ -99,10 +99,10 @@ public lemma expanding_homotopy {U : Set E} (ho : IsOpen U)
   have qp (t) : 0 < q t := by
     unfold q
     have : (1 - r)*(t:ℝ) ≤ (1 - r)*1 :=
-      mul_le_mul_of_nonneg_left t.2.2 (sub_nonneg.mpr r1)
+      mul_le_mul_of_nonneg_left t.property.2 (sub_nonneg.mpr r1)
     linarith only [this,rpos]
   have q1 (t) : q t ≤ 1 :=
-    sub_le_self _ (mul_nonneg (sub_nonneg.mpr r1) t.2.1)
+    sub_le_self _ (mul_nonneg (sub_nonneg.mpr r1) t.property.1)
   let h : C(unitInterval × E, E) :=
     ⟨fun p ↦ f ((q p.1)⁻¹, p.2), fc.comp
       (((qc.inv₀ (fun _ ↦ (qp _).ne')).comp continuous_fst).prodMk continuous_snd)⟩

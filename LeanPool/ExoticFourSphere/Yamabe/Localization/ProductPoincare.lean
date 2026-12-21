@@ -544,7 +544,7 @@ theorem globalize [TopologicalSpace P] {T : Set P} (conn : IsConnected T)
   have : Nonempty I := by
     obtain ⟨s, hs⟩ := patch p hp
     exact ⟨⟨s, hs⟩⟩
-  have dir : Directed (· ⊆ ·) (fun i : I => i.1) := by
+  have dir : Directed (· ⊆ ·) (fun i : I => i.val) := by
     rintro ⟨s, os, ps, hs⟩ ⟨t, ot, pt, ht⟩
     exact ⟨⟨s ∪ t, os.union ot, .inl ps,
       hs.union ht (pos _ (os.inter ot) ⟨p, ⟨ps, pt⟩, hp⟩)⟩,
@@ -559,12 +559,12 @@ theorem globalize [TopologicalSpace P] {T : Set P} (conn : IsConnected T)
     · rintro _ y _ _ hy _ ⟨s, os, xs, ys, hs⟩ ⟨t, ot, yt, zt, ht⟩
       exact ⟨s ∪ t, os.union ot, .inl xs, .inr zt,
         hs.union ht (pos _ (os.inter ot) ⟨y, ⟨ys, yt⟩, hy⟩)⟩
-  have cover : T ⊆ ⋃ i : I, i.1 := by
+  have cover : T ⊆ ⋃ i : I, i.val := by
     intro x hx
     obtain ⟨s, os, ps, xs, hs⟩ := pair x hx
     exact mem_iUnion.mpr ⟨⟨s, os, ps, hs⟩, xs⟩
   obtain ⟨⟨s, os, ps, hs⟩, sub⟩ :=
-    compact.elim_directed_cover _ (fun i : I => i.2.1) cover dir
+    compact.elim_directed_cover _ (fun i : I => i.property.1) cover dir
   have ae : ∀ᵐ x ∂μ, x ∈ s := mass.mono (fun _ h => sub h)
   rw [OnPatch, Measure.restrict_eq_self_of_ae_mem ae] at hs
   exact hs

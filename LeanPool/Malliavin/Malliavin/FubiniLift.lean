@@ -89,17 +89,17 @@ namespace LegacyTensor
 
 /-- The simple tensor `(t, ω) ↦ g t · 1_A ω` is square integrable on the product. -/
 theorem memLp_tensor (A : FiniteMeasurableSet μ) (g : Lp ℝ 2 ν) :
-    MemLp (fun p : T × Ω ↦ g p.1 * A.1.indicator (1 : Ω → ℝ) p.2) 2 (legacyProduct ν μ) := by
+    MemLp (fun p : T × Ω ↦ g p.1 * A.val.indicator (1 : Ω → ℝ) p.2) 2 (legacyProduct ν μ) := by
   have hg : MemLp (g : T → ℝ) 2 ν := Lp.memLp g
-  have hA : MemLp (A.1.indicator (1 : Ω → ℝ)) 2 μ :=
-    memLp_indicator_const 2 A.2.1.nullMeasurableSet (1 : ℝ) (Or.inr A.2.2)
+  have hA : MemLp (A.val.indicator (1 : Ω → ℝ)) 2 μ :=
+    memLp_indicator_const 2 A.property.1.nullMeasurableSet (1 : ℝ) (Or.inr A.property.2)
   refine (memLp_two_iff_integrable_sq ((hg.aestronglyMeasurable.comp_quasiMeasurePreserving
     legacyProduct_quasiMeasurePreserving_fst).mul
       (hA.aestronglyMeasurable.comp_quasiMeasurePreserving
         legacyProduct_quasiMeasurePreserving_snd))).mpr ?_
   refine (integrable_mul_legacyProduct hg.integrable_sq hA.integrable_sq).congr ?_
   filter_upwards with p
-  exact (mul_pow (g p.1) (A.1.indicator (1 : Ω → ℝ) p.2) 2).symm
+  exact (mul_pow (g p.1) (A.val.indicator (1 : Ω → ℝ) p.2) 2).symm
 
 /-- The simple tensor `(t, ω) ↦ g t · 1_A ω` as an element of `L²(ν × μ)`. -/
 noncomputable def tensorLp (A : FiniteMeasurableSet μ) (g : Lp ℝ 2 ν) :
@@ -108,7 +108,7 @@ noncomputable def tensorLp (A : FiniteMeasurableSet μ) (g : Lp ℝ 2 ν) :
 
 theorem coeFn_tensorLp (A : FiniteMeasurableSet μ) (g : Lp ℝ 2 ν) :
     (tensorLp A g : T × Ω → ℝ) =ᵐ[legacyProduct ν μ]
-      fun p ↦ g p.1 * A.1.indicator (1 : Ω → ℝ) p.2 :=
+      fun p ↦ g p.1 * A.val.indicator (1 : Ω → ℝ) p.2 :=
   MemLp.coeFn_toLp _
 
 /-- Formal combinations of simple tensors for the upstream arbitrary-measure convention. -/
@@ -125,7 +125,7 @@ end LegacyTensor
 
 /-- The simple tensor `(t, ω) ↦ g t · 1_A ω` is square integrable on the product. -/
 theorem memLp_tensor [SFinite μ] (A : FiniteMeasurableSet μ) (g : Lp ℝ 2 ν) :
-    MemLp (fun p : T × Ω ↦ g p.1 * A.1.indicator (1 : Ω → ℝ) p.2) 2 (ν.prod μ) := by
+    MemLp (fun p : T × Ω ↦ g p.1 * A.val.indicator (1 : Ω → ℝ) p.2) 2 (ν.prod μ) := by
   simpa only [legacyProduct_eq_prod] using LegacyTensor.memLp_tensor A g
 
 /-- The simple tensor `(t, ω) ↦ g t · 1_A ω` as an element of `L²(ν × μ)`. -/
@@ -135,19 +135,19 @@ noncomputable def tensorLp [SFinite μ] (A : FiniteMeasurableSet μ) (g : Lp ℝ
 
 theorem coeFn_tensorLp [SFinite μ] (A : FiniteMeasurableSet μ) (g : Lp ℝ 2 ν) :
     (tensorLp A g : T × Ω → ℝ) =ᵐ[ν.prod μ]
-      fun p ↦ g p.1 * A.1.indicator (1 : Ω → ℝ) p.2 :=
+      fun p ↦ g p.1 * A.val.indicator (1 : Ω → ℝ) p.2 :=
   MemLp.coeFn_toLp _
 
 /-- The `L²(ν)`-valued indicator `1_A • g` in `L²(μ; L²(ν))`. -/
 noncomputable def indicatorLp (A : FiniteMeasurableSet μ) (g : Lp ℝ 2 ν) : Lp (Lp ℝ 2 ν) 2 μ :=
-  indicatorConstLp 2 A.2.1 A.2.2 g
+  indicatorConstLp 2 A.property.1 A.property.2 g
 
 /-- Gram matrix of the `L²(ν)`-valued indicators: `⟪1_A • g, 1_{A'} • g'⟫ = μ (A ∩ A') ⟪g, g'⟫`. -/
 theorem inner_indicatorLp (A A' : FiniteMeasurableSet μ) (g g' : Lp ℝ 2 ν) :
-    ⟪indicatorLp A g, indicatorLp A' g'⟫_ℝ = μ.real (A.1 ∩ A'.1) * ⟪g, g'⟫_ℝ := by
+    ⟪indicatorLp A g, indicatorLp A' g'⟫_ℝ = μ.real (A.val ∩ A'.val) * ⟪g, g'⟫_ℝ := by
   unfold indicatorLp
-  rw [L2.inner_indicatorConstLp_eq_inner_setIntegral ℝ A.2.1 A.2.2 g,
-    setIntegral_indicatorConstLp A.2.1 A'.2.1 A'.2.2, real_inner_smul_right, Set.inter_comm]
+  rw [L2.inner_indicatorConstLp_eq_inner_setIntegral ℝ A.property.1 A.property.2 g,
+    setIntegral_indicatorConstLp A.property.1 A'.property.1 A'.property.2, real_inner_smul_right, Set.inter_comm]
 
 /-! ### The lift on formal combinations of simple tensors -/
 
@@ -190,19 +190,19 @@ variable [SFinite μ] [SFinite ν]
 
 /-- Gram matrix of the simple tensors: `⟪g ⊗ 1_A, g' ⊗ 1_{A'}⟫ = μ (A ∩ A') ⟪g, g'⟫`. -/
 theorem inner_tensorLp (A A' : FiniteMeasurableSet μ) (g g' : Lp ℝ 2 ν) :
-    ⟪tensorLp A g, tensorLp A' g'⟫_ℝ = μ.real (A.1 ∩ A'.1) * ⟪g, g'⟫_ℝ := by
+    ⟪tensorLp A g, tensorLp A' g'⟫_ℝ = μ.real (A.val ∩ A'.val) * ⟪g, g'⟫_ℝ := by
   rw [L2.inner_def]
   calc ∫ p, ⟪(tensorLp A g) p, (tensorLp A' g') p⟫_ℝ ∂(ν.prod μ)
-      = ∫ p, (g p.1 * g' p.1) * ((A.1 ∩ A'.1).indicator (1 : Ω → ℝ) p.2) ∂(ν.prod μ) := by
+      = ∫ p, (g p.1 * g' p.1) * ((A.val ∩ A'.val).indicator (1 : Ω → ℝ) p.2) ∂(ν.prod μ) := by
         apply integral_congr_ae
         filter_upwards [coeFn_tensorLp A g, coeFn_tensorLp A' g'] with p h1 h2
         rw [h1, h2, Set.inter_indicator_one]
         simp only [RCLike.inner_apply, conj_trivial, Pi.mul_apply]
         ring
-    _ = (∫ t, g t * g' t ∂ν) * ∫ ω, (A.1 ∩ A'.1).indicator (1 : Ω → ℝ) ω ∂μ :=
-        integral_prod_mul (fun t ↦ g t * g' t) (fun ω ↦ (A.1 ∩ A'.1).indicator (1 : Ω → ℝ) ω)
-    _ = μ.real (A.1 ∩ A'.1) * ⟪g, g'⟫_ℝ := by
-        rw [integral_indicator_one (A.2.1.inter A'.2.1), L2.inner_def, mul_comm]
+    _ = (∫ t, g t * g' t ∂ν) * ∫ ω, (A.val ∩ A'.val).indicator (1 : Ω → ℝ) ω ∂μ :=
+        integral_prod_mul (fun t ↦ g t * g' t) (fun ω ↦ (A.val ∩ A'.val).indicator (1 : Ω → ℝ) ω)
+    _ = μ.real (A.val ∩ A'.val) * ⟪g, g'⟫_ℝ := by
+        rw [integral_indicator_one (A.property.1.inter A'.property.1), L2.inner_def, mul_comm]
         congr 1
         apply integral_congr_ae
         filter_upwards with t
@@ -260,7 +260,7 @@ theorem fubiniLift_indicatorLp (A : FiniteMeasurableSet μ) (g : Lp ℝ 2 ν) :
 
 theorem coeFn_fubiniLift_indicatorLp (A : FiniteMeasurableSet μ) (g : Lp ℝ 2 ν) :
     (fubiniLift (indicatorLp A g) : T × Ω → ℝ) =ᵐ[ν.prod μ]
-      fun p ↦ g p.1 * A.1.indicator (1 : Ω → ℝ) p.2 := by
+      fun p ↦ g p.1 * A.val.indicator (1 : Ω → ℝ) p.2 := by
   rw [fubiniLift_indicatorLp]
   exact coeFn_tensorLp A g
 
@@ -268,9 +268,9 @@ theorem coeFn_fubiniLift_indicatorLp (A : FiniteMeasurableSet μ) (g : Lp ℝ 2 
 integral over `A` of the `L²(ν)` pairing `⟪g, U ω⟫`. -/
 theorem inner_fubiniLift_tensorLp (U : Lp (Lp ℝ 2 ν) 2 μ) (A : FiniteMeasurableSet μ)
     (g : Lp ℝ 2 ν) :
-    ⟪fubiniLift U, tensorLp A g⟫_ℝ = ∫ ω in A.1, ⟪g, U ω⟫_ℝ ∂μ := by
+    ⟪fubiniLift U, tensorLp A g⟫_ℝ = ∫ ω in A.val, ⟪g, U ω⟫_ℝ ∂μ := by
   rw [← fubiniLift_indicatorLp, LinearIsometry.inner_map_map, real_inner_comm, indicatorLp,
-    L2.inner_indicatorConstLp_eq_setIntegral_inner ℝ U A.2.1 g A.2.2]
+    L2.inner_indicatorConstLp_eq_setIntegral_inner ℝ U A.property.1 g A.property.2]
 
 end Generic
 

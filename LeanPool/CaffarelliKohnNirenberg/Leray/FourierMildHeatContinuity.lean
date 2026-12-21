@@ -51,14 +51,14 @@ continuous for nonnegative elapsed times. -/
 theorem heatMultiplier_smul_continuousAt {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
     (F : ComplexVectorL2) :
     ContinuousAt
-      (fun t : {t : ℝ // 0 ≤ t} => heatMultiplier t.1 t.2 • F)
+      (fun t : {t : ℝ // 0 ≤ t} => heatMultiplier t.val t.property • F)
       ⟨t₀, ht₀⟩ := by
   let q₀ : {t : ℝ // 0 ≤ t} := ⟨t₀, ht₀⟩
   let Φ : {t : ℝ // 0 ≤ t} → L2Vec3 → ComplexVec3 :=
-    fun q => heatSymbolField q.1 F
+    fun q => heatSymbolField q.val F
   let f₀ : L2Vec3 → ComplexVec3 := Φ q₀
   have hMem (q : {t : ℝ // 0 ≤ t}) : MemLp (Φ q) 2 volume :=
-    heatSymbolField_memLp q.1 q.2 F
+    heatSymbolField_memLp q.val q.property F
   have hFpow : Integrable (fun ξ : L2Vec3 => ‖F ξ‖ ^ 2) volume :=
     (Lp.memLp F).integrable_norm_pow (by norm_num)
   have hIntegral : Tendsto
@@ -85,11 +85,11 @@ theorem heatMultiplier_smul_continuousAt {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
       · filter_upwards [] with q
         filter_upwards [] with ξ
         have hFbound (r : {t : ℝ // 0 ≤ t}) : ‖Φ r ξ‖ ≤ ‖F ξ‖ := by
-          change ‖heatSymbol r.1 ξ • F ξ‖ ≤ ‖F ξ‖
+          change ‖heatSymbol r.val ξ • F ξ‖ ≤ ‖F ξ‖
           rw [norm_smul]
           calc
-            ‖heatSymbol r.1 ξ‖ * ‖F ξ‖ ≤ 1 * ‖F ξ‖ :=
-              mul_le_mul_of_nonneg_right (heatSymbol_norm_le_one r.2 ξ)
+            ‖heatSymbol r.val ξ‖ * ‖F ξ‖ ≤ 1 * ‖F ξ‖ :=
+              mul_le_mul_of_nonneg_right (heatSymbol_norm_le_one r.property ξ)
                 (norm_nonneg _)
             _ = ‖F ξ‖ := by simp
         have hq : ‖Φ q ξ‖ ≤ ‖F ξ‖ := hFbound q
@@ -109,7 +109,7 @@ theorem heatMultiplier_smul_continuousAt {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
             fun_prop [heatSymbol]
           simpa [Φ, f₀, heatSymbolField, q₀, Function.comp_def] using
             hcont.continuousAt.tendsto.comp
-              continuous_subtype_val.continuousAt.tendsto
+              continuous_subtypeVal.continuousAt.tendsto
         have hdiff : Tendsto (fun q : {t : ℝ // 0 ≤ t} => Φ q ξ - f₀ ξ)
             (𝓝 q₀) (𝓝 0) := by
           have hconst : Tendsto (fun _ : {t : ℝ // 0 ≤ t} => f₀ ξ)
@@ -146,33 +146,33 @@ theorem heatMultiplier_smul_continuousAt {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
       simpa using ENNReal.tendsto_ofReal hroot
     exact (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' Φ hMem f₀ (hMem q₀)).2 hnorm
   have hformulaToLp (q : {t : ℝ // 0 ≤ t}) :
-      (hMem q).toLp (Φ q) = heatMultiplier q.1 q.2 • F := by
-    let hHeatMem : MemLp (heatSymbol q.1) ∞ volume := by
+      (hMem q).toLp (Φ q) = heatMultiplier q.val q.property • F := by
+    let hHeatMem : MemLp (heatSymbol q.val) ∞ volume := by
       apply memLp_top_of_bound
       · fun_prop [heatSymbol]
       · filter_upwards [] with ξ
-        exact heatSymbol_norm_le_one q.2 ξ
-    have hmul : heatMultiplier q.1 q.2 =ᵐ[volume] heatSymbol q.1 := by
+        exact heatSymbol_norm_le_one q.property ξ
+    have hmul : heatMultiplier q.val q.property =ᵐ[volume] heatSymbol q.val := by
       filter_upwards [hHeatMem.coeFn_toLp] with ξ hξ
-      change hHeatMem.toLp (heatSymbol q.1) ξ = heatSymbol q.1 ξ at hξ
+      change hHeatMem.toLp (heatSymbol q.val) ξ = heatSymbol q.val ξ at hξ
       simpa [heatMultiplier, hHeatMem] using hξ
-    have hsmul : (fun ξ : L2Vec3 => (heatMultiplier q.1 q.2 • F) ξ) =ᵐ[volume]
-        fun ξ => heatMultiplier q.1 q.2 ξ • F ξ :=
-      Lp.coeFn_lpSMul (heatMultiplier q.1 q.2) F
+    have hsmul : (fun ξ : L2Vec3 => (heatMultiplier q.val q.property • F) ξ) =ᵐ[volume]
+        fun ξ => heatMultiplier q.val q.property ξ • F ξ :=
+      Lp.coeFn_lpSMul (heatMultiplier q.val q.property) F
     apply Lp.ext
     filter_upwards [(hMem q).coeFn_toLp, hmul, hsmul] with ξ hto hmul hs
     calc
       (hMem q).toLp (Φ q) ξ = Φ q ξ := hto
-      _ = heatSymbol q.1 ξ • F ξ := by rfl
-      _ = heatMultiplier q.1 q.2 ξ • F ξ := by rw [hmul.symm]
-      _ = (heatMultiplier q.1 q.2 • F) ξ := hs.symm
+      _ = heatSymbol q.val ξ • F ξ := by rfl
+      _ = heatMultiplier q.val q.property ξ • F ξ := by rw [hmul.symm]
+      _ = (heatMultiplier q.val q.property • F) ξ := hs.symm
   have hLpTendsto' : Tendsto
-      (fun q : {t : ℝ // 0 ≤ t} => heatMultiplier q.1 q.2 • F)
+      (fun q : {t : ℝ // 0 ≤ t} => heatMultiplier q.val q.property • F)
       (𝓝 q₀) (𝓝 (heatMultiplier t₀ ht₀ • F)) := by
     have hEnd : (hMem q₀).toLp (Φ q₀) = heatMultiplier t₀ ht₀ • F := by
       simpa [q₀] using hformulaToLp q₀
     have hEq : (fun q : {t : ℝ // 0 ≤ t} => (hMem q).toLp (Φ q)) =
-        fun q => heatMultiplier q.1 q.2 • F := by
+        fun q => heatMultiplier q.val q.property • F := by
       funext q
       exact hformulaToLp q
     rw [← hEq, ← hEnd]
@@ -183,12 +183,12 @@ theorem heatMultiplier_smul_continuousAt {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
 theorem heatSemigroup_continuousAt {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
     (F : ComplexVectorL2) :
     ContinuousAt
-      (fun t : {t : ℝ // 0 ≤ t} => heatSemigroup t.1 t.2 F)
+      (fun t : {t : ℝ // 0 ≤ t} => heatSemigroup t.val t.property F)
       ⟨t₀, ht₀⟩ := by
   let ℱ := MeasureTheory.Lp.fourierTransformₗᵢ L2Vec3 ComplexVec3
   have hmult := heatMultiplier_smul_continuousAt ht₀ (ℱ F)
   change ContinuousAt
-    (fun t : {t : ℝ // 0 ≤ t} => ℱ.symm (heatMultiplier t.1 t.2 • ℱ F))
+    (fun t : {t : ℝ // 0 ≤ t} => ℱ.symm (heatMultiplier t.val t.property • ℱ F))
     ⟨t₀, ht₀⟩
   exact ℱ.symm.continuous.continuousAt.comp hmult
 
@@ -197,12 +197,12 @@ including the initial state required by `lem:reg-local-mild`. -/
 theorem realHeatOperator_continuousAt {t₀ : ℝ} (ht₀ : 0 ≤ t₀)
     (f : RealVectorL2) :
     ContinuousAt
-      (fun t : {t : ℝ // 0 ≤ t} => realHeatOperator t.1 t.2 f)
+      (fun t : {t : ℝ // 0 ≤ t} => realHeatOperator t.val t.property f)
       ⟨t₀, ht₀⟩ := by
   have hcomplex := heatSemigroup_continuousAt ht₀ (complexifyVectorL2 f)
   have hreal : ContinuousAt
       (fun t : {t : ℝ // 0 ≤ t} =>
-        realPartVectorL2 (heatSemigroup t.1 t.2 (complexifyVectorL2 f)))
+        realPartVectorL2 (heatSemigroup t.val t.property (complexifyVectorL2 f)))
       ⟨t₀, ht₀⟩ :=
     realPartVectorL2.continuous.continuousAt.comp hcomplex
   simpa [realHeatOperator] using hreal

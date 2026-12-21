@@ -42,7 +42,7 @@ theorem Algebra.linearMap_mul'_assoc {R A : Type*} [CommSemiring R] [Semiring A]
   refine TensorProduct.ext_threefold ?_
   intro x y z
   simp only [coe_comp, Function.comp_apply, map_tmul, mul'_apply, id_coe, id_eq,
-    LinearEquiv.coe_coe, assoc_tmul, mul_assoc]
+    LinearEquiv.coe_toLinearMap, assoc_tmul, mul_assoc]
 alias Algebra.assoc := Algebra.linearMap_mul'_assoc
 
 theorem Algebra.assoc' {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] :
@@ -59,7 +59,7 @@ theorem Algebra.mul_comp_rTensor_unit {R A : Type*} [CommSemiring R] [Semiring A
   intro r a
   simp_rw [LinearMap.rTensor, LinearMap.comp_apply, map_tmul,
     LinearMap.id_apply, Algebra.linearMap_apply, LinearMap.mul'_apply,
-    LinearEquiv.coe_coe, lid_tmul, algebraMap_eq_smul_one,
+    LinearEquiv.coe_toLinearMap, lid_tmul, algebraMap_eq_smul_one,
     smul_mul_assoc, one_mul]
 theorem Algebra.mul_comp_rTensor_unit_comp_lid_symm
     {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A] :
@@ -76,7 +76,7 @@ theorem Algebra.mul_comp_lTensor_unit {R A : Type*} [CommSemiring R] [Semiring A
   intro r a
   simp_rw [LinearMap.lTensor, LinearMap.comp_apply, map_tmul,
     LinearMap.id_apply, Algebra.linearMap_apply, LinearMap.mul'_apply,
-    LinearEquiv.coe_coe, _root_.TensorProduct.rid_tmul, algebraMap_eq_smul_one,
+    LinearEquiv.coe_toLinearMap, _root_.TensorProduct.rid_tmul, algebraMap_eq_smul_one,
     mul_smul_comm, mul_one]
 
 theorem Algebra.mul_comp_lTensor_unit_comp_rid_symm
@@ -119,7 +119,7 @@ theorem lTensor_counit_comp_comul_unit {R A : Type*} [CommSemiring R] [Semiring 
   ext
   simp_all only [LinearMap.coe_comp, Function.comp_apply,
     Algebra.linearMap_apply, _root_.map_one, lTensor_counit_comul,
-    LinearEquiv.coe_coe, TensorProduct.rid_symm_apply]
+    LinearEquiv.coe_toLinearMap, TensorProduct.rid_symm_apply]
 
 variable {R : Type*} [CommSemiring R]
 
@@ -240,7 +240,7 @@ theorem lTensor_mul_comp_rTensor_comul_of
         rw [rTensor_counit_comp_comul, lTensor]
         congr
         ext
-        simp only [id_coe, id_eq, coe_comp, LinearEquiv.coe_coe, Function.comp_apply, mk_apply,
+        simp only [id_coe, id_eq, coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, mk_apply,
           lid_tmul, one_smul]
     _ = (rT _ (m A))
       ∘ₗ (ϰ _ _ _).symm.toLinearMap
@@ -486,7 +486,7 @@ theorem FrobeniusAlgebra.rTensor_counit_mul_comp_lTensor_comul_unit :
     rTensor_counit_mul_comp_lTensor_comul, LinearMap.comp_assoc, Algebra.mul_comp_lTensor_unit]
   apply TensorProduct.ext'
   intro a b
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.rid_tmul, TensorProduct.lid_symm_apply, TensorProduct.comm_tmul]
   simpa using
     (TensorProduct.smul_tmul (R := R) (R' := R) (M := R) (N := A) b (1 : R) a).symm
@@ -502,7 +502,7 @@ theorem FrobeniusAlgebra.lTensor_counit_mul_comp_rTensor_comul_unit :
     lTensor_counit_mul_comp_rTensor_comul, LinearMap.comp_assoc, Algebra.mul_comp_rTensor_unit]
   apply TensorProduct.ext'
   intro r a
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.lid_tmul, TensorProduct.rid_symm_apply, TensorProduct.comm_tmul]
   simpa only [smul_eq_mul, mul_one] using
     TensorProduct.smul_tmul (R := R) (R' := R) (M := A) (N := R) r a (1 : R)

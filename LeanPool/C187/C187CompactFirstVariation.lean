@@ -53,7 +53,7 @@ theorem ae_eq_compact_first_variation {X : Type*} [TopologicalSpace X] [Measurab
   let k : K := ⟨x, rfl⟩
   have heval : Continuous (fun f : C(K, ℝ) => f k) := continuous_eval_const k
   have hLocal : Tendsto (fun n : ℕ => (γ n)⁻¹ • (rep (γ n) x - rep 0 x)) atTop (𝓝 (drep x)) := by
-    simpa only [Function.comp_def, ContinuousMap.smul_apply, ContinuousMap.sub_apply,
+    simpa only [Function.comp_def, smul_apply, sub_apply,
       hrepK, hdK, k, γ] using
       heval.continuousAt.tendsto.comp hexp.tendsto_difference_quotient_one_div_nat
   have hLocal' := hLocal.comp hs.tendsto_atTop

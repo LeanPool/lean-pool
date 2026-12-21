@@ -35,7 +35,7 @@ lemma not_isSquare_algebraMap_of_squarefree_not_isUnit
   rintro ⟨x, hx⟩
   obtain ⟨a, b, hab, hrepr⟩ := IsFractionRing.exists_reduced_fraction R x
   have hbQ : algebraMap R Q (b : R) ≠ 0 :=
-    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors b.2
+    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors b.property
   have hmap :
       algebraMap R Q (f * (b : R) ^ 2) = algebraMap R Q (a ^ 2) := by
     simp only [map_mul, map_pow]

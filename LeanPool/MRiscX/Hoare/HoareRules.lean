@@ -312,7 +312,7 @@ theorem S_LOOP {α : Type} [Preorder α] [WellFoundedLT α] :
     rw [Set.union_inter_distrib_right]
     simp_all
   have h_nonempty' : ({l} ∪ L_w) ≠ ∅ := by
-    rw [← Set.nonempty_iff_ne_empty, Set.union_nonempty]
+    rw [← Set.ne_empty_iff_nonempty, Set.union_nonempty]
     simp_all
   let P : α → Prop :=
     fun v =>

@@ -119,7 +119,7 @@ private theorem exists_valuationSubring_of_transcendental
       have := congrArg Subtype.val hg
       simpa using this
     obtain ⟨q, hq⟩ : ∃ q : Polynomial k, Polynomial.aeval x q = (g : K) := by
-      have hmem : (g : K) ∈ Algebra.adjoin k ({x} : Set K) := g.2
+      have hmem : (g : K) ∈ Algebra.adjoin k ({x} : Set K) := g.property
       rw [Algebra.adjoin_singleton_eq_range_aeval] at hmem
       exact (AlgHom.mem_range _).1 hmem
     apply hx
@@ -214,7 +214,7 @@ theorem stage2_exists_chart_normalization
   let er : A ≃+* A₀ := RingEquiv.subringCongr hsub
   let : Algebra C₀ A :=
     (er.symm.toRingHom.comp (algebraMap C₀ A₀)).toAlgebra
-  let ea : A₀ ≃ₐ[C₀] A := AlgEquiv.ofRingEquiv (f := er.symm) (fun _ => rfl)
+  let ea : A₀ ≃ₐ[C₀] A := AlgEquiv.ofCommutes (f := er.symm) (fun _ => rfl)
   let : IsScalarTower k C₀ A := IsScalarTower.of_algebraMap_eq fun _ => by
     apply Subtype.ext
     rfl

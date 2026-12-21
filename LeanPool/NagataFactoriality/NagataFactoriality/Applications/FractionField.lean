@@ -111,7 +111,7 @@ private theorem isLocalization_nzdMapC_localization :
   surj := by
     intro z
     obtain ⟨⟨a, s⟩, hz⟩ := _root_.IsLocalization.surj (M := constPrimeSubmonoid R) z
-    exact ⟨⟨a, ⟨s, constPrimeSubmonoid_le_nzdMapC R s.2⟩⟩, hz⟩
+    exact ⟨⟨a, ⟨s, constPrimeSubmonoid_le_nzdMapC R s.property⟩⟩, hz⟩
   exists_of_eq := by
     intro x y hxy
     obtain ⟨⟨c, hc⟩, hcxy⟩ := _root_.IsLocalization.exists_of_eq (M := constPrimeSubmonoid R) hxy

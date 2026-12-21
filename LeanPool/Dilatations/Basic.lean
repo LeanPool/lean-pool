@@ -85,7 +85,7 @@ def inverseInPath (p : CenterSievePair Z) :
 def fractionInPath (p : CenterSievePair Z) :
     ιPaths (CenterMorphismProperty Z) (p.2.1) ⟶
     ιPaths (CenterMorphismProperty Z) (Z.dom p.1) :=
-  Localization.Construction.ψ₁ (CenterMorphismProperty Z) p.2.2.1 ≫
+  Localization.Construction.ψ₁ (CenterMorphismProperty Z) p.2.2.val ≫
     inverseInPath Z p
 
 /-- A permitted fraction evaluated in the ambient localization. -/
@@ -612,8 +612,8 @@ by
       uniqueFactor Z F hfaith hsieve
         hw.p.1
         hw.p.2.1
-        hw.p.2.2.1
-        hw.p.2.2.2
+        hw.p.2.2.val
+        hw.p.2.2.property
   | original hw =>
       exact F.map hw.g
 
@@ -764,7 +764,7 @@ lemma H_map_fraction
             (GeneratorQuiver Z).Hom _ _)) =
       eqToHom (congrArg F.obj (Equiv.symm_apply_apply (objEquiv (CenterMorphismProperty Z))
         p.2.1)) ≫
-        uniqueFactor Z F hfaith hsieve p.1 p.2.1 p.2.2.1 p.2.2.2 ≫
+        uniqueFactor Z F hfaith hsieve p.1 p.2.1 p.2.2.val p.2.2.property ≫
         eqToHom (congrArg F.obj
           (Equiv.symm_apply_apply (objEquiv (CenterMorphismProperty Z)) (Z.dom p.1))).symm := by
   subst hgf
@@ -773,14 +773,14 @@ lemma H_map_fraction
         (Quiver.Hom.toPath
           (⟨fractionInLocalization Z p, GeneratorMorphismData.fraction ⟨p, heq⟩⟩ :
             (GeneratorQuiver Z).Hom _ _)))
-      (uniqueFactor Z F hfaith hsieve p.1 p.2.1 p.2.2.1 p.2.2.2)
+      (uniqueFactor Z F hfaith hsieve p.1 p.2.1 p.2.2.val p.2.2.property)
     rw [Paths.lift_toPath (generatorImage Z F hfaith hsieve)
       (⟨fractionInLocalization Z p, GeneratorMorphismData.fraction ⟨p, heq⟩⟩ :
         (GeneratorQuiver Z).Hom _ _)]
     change HEq (mapGenerator Z F hfaith hsieve
         (⟨fractionInLocalization Z p, GeneratorMorphismData.fraction ⟨p, heq⟩⟩ :
           (GeneratorQuiver Z).Hom _ _))
-      (uniqueFactor Z F hfaith hsieve p.1 p.2.1 p.2.2.1 p.2.2.2)
+      (uniqueFactor Z F hfaith hsieve p.1 p.2.1 p.2.2.val p.2.2.property)
     unfold mapGenerator
     simp
   dsimp only [H, generatorImage, Paths.lift]
@@ -1231,7 +1231,7 @@ lemma Dila_obj_eq_C_obj :
     ∀ (X : Dila Z), ∃ Y : C, (CatToDila Z).obj Y = X := by
   intro X
   obtain ⟨Y, hY⟩ :=
-    localization_obj_eq_Q_obj Z X.1
+    localization_obj_eq_Q_obj Z X.as
   refine ⟨Y, ?_⟩
   cases X
   dsimp [CatToDila]

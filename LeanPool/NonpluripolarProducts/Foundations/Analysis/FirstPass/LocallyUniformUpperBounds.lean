@@ -77,7 +77,7 @@ theorem LocallyUniformlyBoundedAbove.exists_uniform_upper_bound_on_compact
   obtain ⟨t, hcover⟩ := hK.elim_nhdsWithin_subcover'
     (fun x hx => U ⟨x, hx⟩) hUK
   have ht : t.Nonempty := by
-    obtain ⟨x, hx⟩ : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hKempty
+    obtain ⟨x, hx⟩ : K.Nonempty := Set.ne_empty_iff_nonempty.mpr hKempty
     obtain ⟨i, hi, -⟩ := Set.mem_iUnion₂.mp (hcover hx)
     exact ⟨i, hi⟩
   refine ⟨t.sup' ht C, ?_⟩

@@ -66,21 +66,21 @@ noncomputable def split (v : E) (P : E →₀ ℝ) : (E × ℝ) →₀ ℝ :=
 omit [Module ℝ E] in
 @[simp] lemma split_apply_zero (v : E) (P : E →₀ ℝ) (x : E) :
     split v P (x, 0) = 2⁻¹ * max (P (x + v)) (P (x - v)) := by
-  rw [split, Finsupp.add_apply, embDomain_incl_self,
+  rw [split, add_apply, embDomain_incl_self,
     embDomain_incl_of_ne (b := 0) (c := 1) (by norm_num)]
   simp [Finsupp.sup_apply, sub_neg_eq_add]
 
 omit [Module ℝ E] in
 @[simp] lemma split_apply_one (v : E) (P : E →₀ ℝ) (x : E) :
     split v P (x, 1) = 2⁻¹ * min (P (x + v)) (P (x - v)) := by
-  rw [split, Finsupp.add_apply, embDomain_incl_of_ne (b := 1) (c := 0) (by norm_num),
+  rw [split, add_apply, embDomain_incl_of_ne (b := 1) (c := 0) (by norm_num),
     embDomain_incl_self]
   simp [Finsupp.inf_apply, sub_neg_eq_add]
 
 omit [Module ℝ E] in
 lemma split_apply_of_ne (v : E) (P : E →₀ ℝ) {b : ℝ} (h0 : b ≠ 0) (h1 : b ≠ 1) (x : E) :
     split v P (x, b) = 0 := by
-  rw [split, Finsupp.add_apply, embDomain_incl_of_ne h0, embDomain_incl_of_ne h1, add_zero]
+  rw [split, add_apply, embDomain_incl_of_ne h0, embDomain_incl_of_ne h1, add_zero]
 
 omit [Module ℝ E] in
 lemma snd_eq_zero_or_one_of_mem_support_split {v : E} {P : E →₀ ℝ} {y : E × ℝ}

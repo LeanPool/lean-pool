@@ -45,12 +45,12 @@ lemma continuous_sub_div_two : Continuous fun (y : ℝ) ↦ 1 - y / 2 :=
 lemma isClosed_mid (n : ℕ) : IsClosed (mid n) :=
   continuous_iff_isClosed.mp (continuous_uliftDown.subtype_val.norm.prodMap continuous_id)
     {⟨x, y, _⟩ : ℝ × I | x ≤ 1 - y / 2} <| isClosed_le continuous_fst <|
-    continuous_sub_div_two.comp <| continuous_subtype_val.comp continuous_snd
+    continuous_sub_div_two.comp <| continuous_subtypeVal.comp continuous_snd
 
 lemma isClosed_rim (n : ℕ) : IsClosed (rim n) :=
   continuous_iff_isClosed.mp (continuous_uliftDown.subtype_val.norm.prodMap continuous_id)
     {⟨x, y, _⟩ : ℝ × I | x ≥ 1 - y / 2} <| isClosed_le
-    (continuous_sub_div_two.comp <| continuous_subtype_val.comp continuous_snd) continuous_fst
+    (continuous_sub_div_two.comp <| continuous_subtypeVal.comp continuous_snd) continuous_fst
 
 /-- `midProjToFun` -/
 noncomputable def midProjToFun (n : ℕ) : mid.{u} n → disk.{u} n := fun p ↦ ⟨{
@@ -124,10 +124,10 @@ noncomputable def rimProjSndToFun (n : ℕ) : rim.{u} n → I := fun p ↦ {
 lemma continuous_rimProjSndToFun (n : ℕ) : Continuous (rimProjSndToFun.{u} n) := by
   refine Continuous.subtype_mk ?_ _
   exact (continuous_add_const _).comp <| Continuous.div
-    ((continuous_sub_right _).comp <| continuous_subtype_val.comp <|
-      continuous_snd.comp <| continuous_subtype_val)
-    (continuous_norm.comp <| continuous_subtype_val.comp <| continuous_uliftDown.comp <|
-      continuous_fst.comp <| continuous_subtype_val) <| rim_fst_ne_zero n
+    ((continuous_sub_right _).comp <| continuous_subtypeVal.comp <|
+      continuous_snd.comp <| continuous_subtypeVal)
+    (continuous_norm.comp <| continuous_subtypeVal.comp <| continuous_uliftDown.comp <|
+      continuous_fst.comp <| continuous_subtypeVal) <| rim_fst_ne_zero n
 
 /-- `rimProjSnd` -/
 noncomputable def rimProjSnd (n : ℕ) : C(rim.{u} n, I) :=

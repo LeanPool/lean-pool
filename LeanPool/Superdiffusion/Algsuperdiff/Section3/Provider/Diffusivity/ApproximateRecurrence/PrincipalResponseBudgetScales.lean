@@ -114,7 +114,7 @@ theorem quintic_le_exp {u : ℝ} (hu : 0 ≤ u) : u ^ 5 ≤ 3125 * Real.exp u :=
   have h2 : (u / 5) ^ 5 ≤ Real.exp (u / 5) ^ 5 :=
     pow_le_pow_left₀ (by positivity) h1 5
   have h3 : Real.exp (u / 5) ^ 5 = Real.exp u := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   rw [h3] at h2

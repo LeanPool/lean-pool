@@ -90,7 +90,7 @@ theorem corCross_exp_absorb {R b h : ℝ} (hR : 0 ≤ R)
     linarith only [hlog, this]
   rw [← ENNReal.ofReal_pow (Real.exp_nonneg _), ← ENNReal.ofReal_mul (pow_nonneg hX.le _)]
   apply ENNReal.ofReal_le_ofReal
-  rw [← Real.exp_log hX, ← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_log hX, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
   apply Real.exp_le_exp.mpr
   push_cast
   linarith only [hlog, hbh]
@@ -176,7 +176,7 @@ theorem corCross_original_parameters {A Dc C K d₀ c cap : ℝ} (hA : 0 < A) (h
       exact lt_of_le_of_lt (by linarith only [H, hY,
         show 2 / c = 2 * (1 / c) by ring]) ((lt_of_lt_of_le (lt_add_one _) (Real.add_one_le_exp _)))
     have hwin' : Real.exp (-Y) < c * Real.exp (-(d ^ (-A))) ^ 2 := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       calc
         Real.exp (-Y) = Real.exp (-(Y / 2)) * Real.exp (-(Y / 2)) := by
           rw [← Real.exp_add]

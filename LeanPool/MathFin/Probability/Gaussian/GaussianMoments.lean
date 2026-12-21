@@ -180,7 +180,7 @@ lemma hasLaw_increment {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   have hL := hB.hasLaw_sub t s
   have hv : nndist (t : ℝ) (s : ℝ) = (t - s : ℝ≥0) := by
     apply NNReal.coe_injective
-    rw [coe_nndist, Real.dist_eq, NNReal.coe_sub hst,
+    rw [coe_nnDist, Real.dist_eq, NNReal.coe_sub hst,
       abs_of_nonneg (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hst))]
   rw [← hv]; exact hL
 

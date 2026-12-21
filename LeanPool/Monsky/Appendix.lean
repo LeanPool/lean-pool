@@ -425,11 +425,11 @@ lemma sUnion_is_ub : ∀ c ⊆ S, IsChain (· ≤ ·) c → ∃ ub ∈ S, ∀ z 
     let ub : Subring ℝ :=
       { carrier := union_of_sets,
         zero_mem' := by
-          have in_c : ∃(t : Subring ℝ), t ∈ c := Set.nonempty_iff_ne_empty.mpr emp_or_not
+          have in_c : ∃(t : Subring ℝ), t ∈ c := Set.ne_empty_iff_nonempty.mpr emp_or_not
           obtain ⟨t, in_c⟩ := in_c
           exact Set.mem_sUnion.mpr ⟨t.carrier, ⟨t, in_c, by rfl⟩, t.zero_mem'⟩
         one_mem' := by
-          have in_c : ∃(t : Subring ℝ), t ∈ c := Set.nonempty_iff_ne_empty.mpr emp_or_not
+          have in_c : ∃(t : Subring ℝ), t ∈ c := Set.ne_empty_iff_nonempty.mpr emp_or_not
           obtain ⟨t, in_c⟩ := in_c
           exact Set.mem_sUnion.mpr ⟨t.carrier, ⟨t, in_c, by rfl⟩, t.one_mem'⟩
         add_mem' := by

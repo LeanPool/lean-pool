@@ -45,7 +45,7 @@ theorem environment_finite_mask_path_weight_failure_le
     (hgood : ∀ (a : Q → Bool) (j : J) (h : active a j = true)
       (i : Fin ((disps a j).1 + (disps a j).2)),
       a ⟨(q a j).vertex i.castSucc, hmem a j h i⟩ = false) :
-    let mask := fun ω : Environment => fun z : Q => if ω z.1 < -T then true else false
+    let mask := fun ω : Environment => fun z : Q => if ω z.val < -T then true else false
     let E := {ω : Environment | ∃ j : J, active (mask ω) j = true ∧
       pathWeight ω (q (mask ω) j) <
         -2 * (∫ y, max (-y) 0 ∂μ) * ((disps (mask ω) j).1 + (disps (mask ω) j).2) -
@@ -54,7 +54,7 @@ theorem environment_finite_mask_path_weight_failure_le
       N * ((2 * n * (∫ y, (max (-y) 0) ^ p ∂μ) * b ^ (-p)) ^ K +
         Real.exp (-t ^ 2 / (2 * b * (2 * (∫ y, max (-y) 0 ∂μ) * n + t / 3)))) := by
   classical
-  let eval := fun ω : Environment => fun z : Q => ω z.1
+  let eval := fun ω : Environment => fun z : Q => ω z.val
   let mask := fun x : Q → ℝ => fun z => if x z < -T then true else false
   let m := fun (a : Q → Bool) (j : J) => (disps a j).1 + (disps a j).2
   let f := fun (a : Q → Bool) (j : J) (h : active a j = true) (i : Fin (m a j)) =>

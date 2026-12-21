@@ -46,7 +46,7 @@ theorem cosh_div_sinh_half {x : ℝ} (hx : 0 < x) :
   have hu : 1 < Real.exp (x / 2) := Real.one_lt_exp_iff.mpr (by linarith)
   have hu0 : 0 < Real.exp (x / 2) := by linarith
   have he : Real.exp (-x) = (Real.exp (x / 2))⁻¹ ^ 2 := by
-    rw [inv_pow, ← Real.exp_nat_mul, ← Real.exp_neg]
+    rw [inv_pow, ← Real.exp_natCast_mul, ← Real.exp_neg]
     congr 1; push_cast; ring
   have h1 : (Real.exp (x / 2))⁻¹ ^ 2 < 1 := by
     have : (Real.exp (x / 2))⁻¹ < 1 := inv_lt_one_of_one_lt₀ hu
@@ -69,7 +69,7 @@ theorem hasSum_exp_neg_abs_int {x : ℝ} (hx : 0 < x) :
   have hr1 : r < 1 := by rw [hr]; exact Real.exp_lt_one_iff.mpr (by linarith)
   have key : ∀ m : ℤ, Real.exp (-x * |(m : ℝ)|) = r ^ m.natAbs := by
     intro m
-    rw [hr, ← Real.exp_nat_mul, Nat.cast_natAbs, Int.cast_abs]
+    rw [hr, ← Real.exp_natCast_mul, Nat.cast_natAbs, Int.cast_abs]
     congr 1
     ring
   simp_rw [key]
@@ -194,32 +194,32 @@ theorem exp_neg_half_mul_add_pow_le {n : ℕ} (hn : 1 ≤ n) {x : ℝ} (hx : 0 <
 /-- Blueprint `bp:p1:exp-sums`(c) (step `step:p1:es-nonzero`): for `x > 0`,
 `∑_{k ≠ 0} e^{-x |k|₁} ≤ (8 n / x)^n`. -/
 theorem tsum_exp_neg_modeSize_ne_zero_le (n : ℕ) {x : ℝ} (hx : 0 < x) :
-    ∑' k : {k : Fin n → ℤ // k ≠ 0}, Real.exp (-x * modeSize k.1) ≤ (8 * n / x) ^ n := by
+    ∑' k : {k : Fin n → ℤ // k ≠ 0}, Real.exp (-x * modeSize k.val) ≤ (8 * n / x) ^ n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · have : IsEmpty {k : Fin 0 → ℤ // k ≠ 0} :=
-      ⟨fun k => k.2 (Subsingleton.elim _ _)⟩
+      ⟨fun k => k.property (Subsingleton.elim _ _)⟩
     simp
   have hs : ∀ y : ℝ, 0 < y → Summable fun k : Fin n → ℤ => Real.exp (-y * modeSize k) :=
     fun y hy => (hasSum_exp_neg_modeSize n hy).summable
   have hx2 : 0 < x / 2 := by positivity
-  have hsub1 : Summable fun k : {k : Fin n → ℤ // k ≠ 0} => Real.exp (-x * modeSize k.1) := by
+  have hsub1 : Summable fun k : {k : Fin n → ℤ // k ≠ 0} => Real.exp (-x * modeSize k.val) := by
     exact (hs x hx).subtype (fun k : Fin n → ℤ => k ≠ 0)
   have hsub2 : Summable fun k : {k : Fin n → ℤ // k ≠ 0} =>
-      Real.exp (-(x / 2)) * Real.exp (-(x / 2) * modeSize k.1) :=
+      Real.exp (-(x / 2)) * Real.exp (-(x / 2) * modeSize k.val) :=
     ((hs (x / 2) hx2).subtype (fun k : Fin n → ℤ => k ≠ 0)).mul_left _
-  have hpt : ∀ k : {k : Fin n → ℤ // k ≠ 0}, Real.exp (-x * modeSize k.1) ≤
-      Real.exp (-(x / 2)) * Real.exp (-(x / 2) * modeSize k.1) := by
+  have hpt : ∀ k : {k : Fin n → ℤ // k ≠ 0}, Real.exp (-x * modeSize k.val) ≤
+      Real.exp (-(x / 2)) * Real.exp (-(x / 2) * modeSize k.val) := by
     intro k
     rw [← Real.exp_add, Real.exp_le_exp]
-    have := one_le_modeSize k.2
+    have := one_le_modeSize k.property
     nlinarith
-  have h1 : ∑' k : {k : Fin n → ℤ // k ≠ 0}, Real.exp (-x * modeSize k.1) ≤
+  have h1 : ∑' k : {k : Fin n → ℤ // k ≠ 0}, Real.exp (-x * modeSize k.val) ≤
       Real.exp (-(x / 2)) * ∑' k : Fin n → ℤ, Real.exp (-(x / 2) * modeSize k) := by
     calc _ ≤ ∑' k : {k : Fin n → ℤ // k ≠ 0},
-          Real.exp (-(x / 2)) * Real.exp (-(x / 2) * modeSize k.1) :=
+          Real.exp (-(x / 2)) * Real.exp (-(x / 2) * modeSize k.val) :=
         hsub1.tsum_le_tsum hpt hsub2
       _ = Real.exp (-(x / 2)) * ∑' k : {k : Fin n → ℤ // k ≠ 0},
-          Real.exp (-(x / 2) * modeSize k.1) := tsum_mul_left
+          Real.exp (-(x / 2) * modeSize k.val) := tsum_mul_left
       _ ≤ _ := by
         refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
         exact Summable.tsum_subtype_le (fun k : Fin n → ℤ => Real.exp (-(x / 2) * modeSize k))
@@ -263,7 +263,7 @@ theorem exp_sums (n : ℕ) :
         ((Real.cosh (x / 2) / Real.sinh (x / 2)) ^ n) ∧
       Real.cosh (x / 2) / Real.sinh (x / 2) ≤ 1 + 2 / x) ∧
     (∀ x : ℝ, 0 < x →
-      ∑' k : {k : Fin n → ℤ // k ≠ 0}, Real.exp (-x * modeSize k.1) ≤ (8 * n / x) ^ n) :=
+      ∑' k : {k : Fin n → ℤ // k ≠ 0}, Real.exp (-x * modeSize k.val) ≤ (8 * n / x) ^ n) :=
   ⟨fun _ _ _ hy ha hτ => rpow_mul_exp_neg_le hy hτ ha,
     fun _ hx => ⟨hasSum_exp_neg_modeSize n hx, cosh_div_sinh_half_le hx⟩,
     fun _ hx => tsum_exp_neg_modeSize_ne_zero_le n hx⟩

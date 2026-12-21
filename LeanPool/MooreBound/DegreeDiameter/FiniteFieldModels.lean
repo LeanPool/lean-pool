@@ -95,7 +95,7 @@ abbrev PrimePowerIndex := {q : ℕ // IsPrimePow q}
 on `PrimePowerIndex` is precisely "tending to infinity through prime
 powers". -/
 theorem tendsto_primePowerIndex_val :
-    Tendsto (fun q : PrimePowerIndex ↦ q.1) atTop atTop := by
+    Tendsto (fun q : PrimePowerIndex ↦ q.val) atTop atTop := by
   apply Monotone.tendsto_atTop_atTop
   · intro a b hab
     exact hab
@@ -106,12 +106,12 @@ theorem tendsto_primePowerIndex_val :
 /-- A chosen finite field model of order `q`, for each prime power `q`. -/
 noncomputable def finiteFieldModelOfPrimePower (q : PrimePowerIndex) :
     FiniteFieldModel :=
-  Classical.choose (exists_finiteFieldModel_of_isPrimePow q.1 q.2)
+  Classical.choose (exists_finiteFieldModel_of_isPrimePow q.val q.property)
 
 @[simp]
 theorem finiteFieldModelOfPrimePower_card (q : PrimePowerIndex) :
-    (finiteFieldModelOfPrimePower q).card = q.1 :=
-  Classical.choose_spec (exists_finiteFieldModel_of_isPrimePow q.1 q.2)
+    (finiteFieldModelOfPrimePower q).card = q.val :=
+  Classical.choose_spec (exists_finiteFieldModel_of_isPrimePow q.val q.property)
 
 /-- A chosen field of each prime-power cardinality.  The construction is
 noncomputable only because a prime/exponent presentation of `q` is chosen. -/
@@ -129,7 +129,7 @@ noncomputable instance primePowerFieldFinite (q : PrimePowerIndex) :
 /-- The chosen field really has the prime-power cardinality indexing it. -/
 @[simp]
 theorem natCard_primePowerField (q : PrimePowerIndex) :
-    Nat.card (PrimePowerField q) = q.1 := by
+    Nat.card (PrimePowerField q) = q.val := by
   simpa only [FiniteFieldModel.card] using
     finiteFieldModelOfPrimePower_card q
 

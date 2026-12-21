@@ -34,7 +34,7 @@ theorem exp_six_tenths_le : rexp 0.6 ≤ 1.8223 := by
 
 theorem exp_fifteen_six_le : rexp 15.6 ≤ 6e6 := by
   have h1 : rexp 15.6 = rexp 1 ^ 15 * rexp 0.6 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
   have he := Real.exp_one_lt_d9
   have h15 : rexp 1 ^ 15 ≤ 2.7182818286 ^ 15 := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 15
   rw [h1]
@@ -49,7 +49,7 @@ theorem fifteen_six_le_log {T : ℝ} (hT : 6e6 ≤ T) : 15.6 ≤ Real.log T := b
 theorem log_fifteen_six_le : Real.log 15.6 ≤ 2.75 := by
   rw [Real.log_le_iff_le_exp (by norm_num)]
   have h1 : rexp 2.75 = rexp 1 ^ 2 * rexp 0.75 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
   have he := Real.exp_one_gt_d9
   have h2 : (2.7182818283 : ℝ) ^ 2 ≤ rexp 1 ^ 2 := pow_le_pow_left₀ (by norm_num) he.le 2
   have h3 := Real.sum_le_exp_of_nonneg (x := 0.75) (by norm_num) 6
@@ -108,7 +108,7 @@ noncomputable def taylor6 (f : ℝ) : ℝ := 1 + f + f ^ 2 / 2 + f ^ 3 / 6 + f ^
 theorem exp_le_aux (n : ℕ) {f : ℝ} (h0 : 0 ≤ f) (h1 : f ≤ 1) :
     rexp (n + f) ≤ 2.7182818286 ^ n * (taylor6 f + f ^ 7 / 4410) := by
   have h := Real.exp_bound' h0 h1 (n := 7) (by norm_num)
-  have e : rexp (n + f) = rexp 1 ^ n * rexp f := by rw [Real.exp_add, ← Real.exp_nat_mul]; ring_nf
+  have e : rexp (n + f) = rexp 1 ^ n * rexp f := by rw [Real.exp_add, ← Real.exp_natCast_mul]; ring_nf
   have he := Real.exp_one_lt_d9
   have hn : rexp 1 ^ n ≤ 2.7182818286 ^ n := pow_le_pow_left₀ (Real.exp_pos 1).le he.le n
   have hf : rexp f ≤ taylor6 f + f ^ 7 / 4410 := by
@@ -122,7 +122,7 @@ theorem exp_le_aux (n : ℕ) {f : ℝ} (h0 : 0 ≤ f) (h1 : f ≤ 1) :
 theorem exp_ge_aux (n : ℕ) {f : ℝ} (h0 : 0 ≤ f) :
     2.7182818283 ^ n * taylor6 f ≤ rexp (n + f) := by
   have h := Real.sum_le_exp_of_nonneg h0 7
-  have e : rexp (n + f) = rexp 1 ^ n * rexp f := by rw [Real.exp_add, ← Real.exp_nat_mul]; ring_nf
+  have e : rexp (n + f) = rexp 1 ^ n * rexp f := by rw [Real.exp_add, ← Real.exp_natCast_mul]; ring_nf
   have he := Real.exp_one_gt_d9
   have hn : 2.7182818283 ^ n ≤ rexp 1 ^ n := pow_le_pow_left₀ (by norm_num) he.le n
   have hf : taylor6 f ≤ rexp f := by

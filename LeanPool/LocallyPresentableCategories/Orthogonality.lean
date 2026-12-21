@@ -63,13 +63,13 @@ noncomputable def colimitHomToSections (F : T ⥤ Type w)
 lemma bijective_colimitHomToSections (F : T ⥤ Type w) :
     Function.Bijective (colimitHomToSections (K := K) F) := by
   refine ⟨fun g₁ g₂ h ↦ colimit.hom_ext fun j ↦ ?_, fun s ↦ ?_⟩
-  · exact coyonedaEquiv.injective (congr_arg (fun s ↦ s.1 j.unop) h :)
+  · exact coyonedaEquiv.injective (congr_arg (fun s ↦ s.val j.unop) h :)
   · refine ⟨colimit.desc _
       { pt := F
-        ι := { app j := (coyonedaEquiv (X := K.obj j.unop)).symm (s.1 j.unop)
+        ι := { app j := (coyonedaEquiv (X := K.obj j.unop)).symm (s.val j.unop)
                naturality {j j'} u := by
                  dsimp
-                 rw [Category.comp_id, ← s.2 u.unop]
+                 rw [Category.comp_id, ← s.property u.unop]
                  exact (coyonedaEquiv_symm_map (K.map u.unop) _).symm } }, ?_⟩
     ext j
     simp [colimitHomToSections]
@@ -130,7 +130,7 @@ def LimitConeIndex : Type w :=
 /-- The small class of comparison maps `limitComparison c`, for all limit cones `c` of all
 the shapes `S i` in `T`. -/
 noncomputable def limitComparisons : MorphismProperty (T ⥤ Type w) :=
-  MorphismProperty.ofHoms (fun d : LimitConeIndex S T ↦ limitComparison d.2.2.1)
+  MorphismProperty.ofHoms (fun d : LimitConeIndex S T ↦ limitComparison d.2.2.val)
 
 instance : MorphismProperty.IsSmall.{w} (limitComparisons S T) := by
   dsimp [limitComparisons]

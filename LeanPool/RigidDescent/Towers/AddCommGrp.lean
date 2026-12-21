@@ -115,15 +115,15 @@ lemma exists_isCompatible_of_lift (I : ∀ l, Set (G.obj (op l)))
   choose g hg hg' using hI
   let f : ∀ i : ℕ, {w : G.obj (op (m + i)) // w ∈ I (m + i)} := fun i =>
     Nat.rec (motive := fun i => {w : G.obj (op (m + i)) // w ∈ I (m + i)}) ⟨y, hy⟩
-      (fun i w => ⟨g (m + i) w.1 w.2, hg _ _ _⟩) i
-  have hf : ∀ i, Tower.t G (Nat.le_succ (m + i)) (f (i + 1)).1 = (f i).1 := fun i => hg' _ _ _
-  have hfy : ∀ i, Tower.t G (Nat.le_add_right m i) (f i).1 = y := by
+      (fun i w => ⟨g (m + i) w.val w.property, hg _ _ _⟩) i
+  have hf : ∀ i, Tower.t G (Nat.le_succ (m + i)) (f (i + 1)).val = (f i).val := fun i => hg' _ _ _
+  have hfy : ∀ i, Tower.t G (Nat.le_add_right m i) (f i).val = y := by
     intro i
     induction i with
     | zero => exact t_refl_apply _ _
     | succ i ih =>
       rw [← ih, ← hf i, t_t_apply]
-  refine ⟨fun l => Tower.t G (Nat.le_add_left l m) (f l).1, fun l => ?_, hfy m⟩
+  refine ⟨fun l => Tower.t G (Nat.le_add_left l m) (f l).val, fun l => ?_, hfy m⟩
   dsimp only
   rw [t_t_apply, ← hf l, t_t_apply]
 
@@ -266,7 +266,7 @@ noncomputable def sumTower : ℕᵒᵖ ⥤ AddCommGrpCat.{v} where
 variable (G) in
 /-- The projection of `sumTower G` onto the `n`-th copy. -/
 noncomputable def sumTowerEval (n : ℕ) : sumTower G ⟶ G where
-  app m := AddCommGrpCat.ofHom (Finsupp.applyAddHom n)
+  app m := AddCommGrpCat.ofHom (FunLike.evalAddMonoidHom n)
   naturality m m' f := by
     ext x
     rfl

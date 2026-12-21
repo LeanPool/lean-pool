@@ -79,7 +79,7 @@ theorem eq14_product_family_total {X Y I J : Type*}
       apply b.repr.injective
       apply lp.ext
       funext i
-      simp only [map_zero, lp.coeFn_zero, Pi.zero_apply, HilbertBasis.repr_apply_apply]
+      simp only [map_zero, FunLike.coe_zero, Pi.zero_apply, HilbertBasis.repr_apply_apply]
       exact (eq14_inner_product_partial μ ν (b i) (c j) (T (i, j)) w (hT i j)).symm.trans (hW i j)
     rw [hZ] at hP
     exact hP.symm.trans (Lp.coeFn_zero ℂ 2 μ)
@@ -96,7 +96,7 @@ theorem eq14_product_family_total {X Y I J : Type*}
       apply c.repr.injective
       apply lp.ext
       funext j
-      simp only [map_zero, lp.coeFn_zero, Pi.zero_apply, HilbertBasis.repr_apply_apply]
+      simp only [map_zero, FunLike.coe_zero, Pi.zero_apply, HilbertBasis.repr_apply_apply]
       rw [L2.inner_def]
       have hEq : (fun y => inner ℂ (c j y) (wx y)) =ᵐ[ν]
           (fun y => inner ℂ (c j y) (w (x, y))) := by

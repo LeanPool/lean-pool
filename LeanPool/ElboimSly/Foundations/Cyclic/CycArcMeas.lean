@@ -31,12 +31,12 @@ noncomputable def circRep (c : AddCircle β) : ℝ := ((AddCircle.equivIoc β 0 
   β)) : ℝ)
 
 theorem measurable_circRep : Measurable (circRep : AddCircle β → ℝ) :=
-  measurable_subtype_coe.comp (AddCircle.measurableEquivIoc β 0).measurable
+  measurable_subtypeVal.comp (AddCircle.measurableEquivIoc β 0).measurable
 
-theorem circRep_pos (c : AddCircle β) : 0 < circRep c := (AddCircle.equivIoc β 0 c).2.1
+theorem circRep_pos (c : AddCircle β) : 0 < circRep c := (AddCircle.equivIoc β 0 c).property.1
 
 theorem circRep_le (c : AddCircle β) : circRep c ≤ β := by
-  have := (AddCircle.equivIoc β 0 c).2.2
+  have := (AddCircle.equivIoc β 0 c).property.2
   unfold circRep
   simpa using this
 

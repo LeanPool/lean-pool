@@ -89,7 +89,7 @@ lemma finsum_repr_smul_basis {R M ι : Type*} [Semiring R] [Nontrivial R] [IsCan
   rw [map_sum]
   simp only [map_smul, Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one]
   ext i
-  simp only [Finsupp.coe_finsetSum, Finset.sum_apply]
+  simp only [FunLike.coe_sum, Finset.sum_apply]
   rw [Finset.sum_eq_single i]
   · simp
   · simp_all
@@ -145,13 +145,13 @@ lemma repr_finsum_mem_eq_ite {R M ι : Type*} [Semiring R] [Nontrivial R] [IsCan
   let g : (I →₀ R) →ₗ[R] Submodule.span R (B '' I) := {
     toFun cf := ⟨∑ᶠ i, cf i • B i, by convert finsum_mem_span (fun (i : I) ↦ B i) cf; aesop⟩
     map_add' cf₁ cf₂ := by
-      simp only [Finsupp.coe_add, Pi.add_apply, AddMemClass.mk_add_mk, Subtype.mk.injEq]
+      simp only [FunLike.coe_add, Pi.add_apply, AddMemClass.mk_add_mk, Subtype.mk.injEq]
       rw [← finsum_add_distrib]
       · simp [add_smul]
       · exact cf₁.hasFiniteSupport.subset <| smul_support_subset_left ..
       · exact cf₂.hasFiniteSupport.subset <| smul_support_subset_left ..
     map_smul' r cf := by
-      simp only [Finsupp.coe_smul, Pi.smul_apply, smul_assoc, RingHom.id_apply, SetLike.mk_smul_mk,
+      simp only [FunLike.coe_smul, Pi.smul_apply, smul_assoc, RingHom.id_apply, SetLike.mk_smul_mk,
                  Subtype.mk.injEq]
       rw [smul_finsum' r (cf.hasFiniteSupport.subset <| smul_support_subset_left ..)] }
   have fog : f ∘ g = id := by

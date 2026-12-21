@@ -565,7 +565,7 @@ lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   field_simp
 
@@ -706,13 +706,13 @@ open scoped MatrixGroups
 
 noncomputable def polyDiscForm (m : ℕ) (P : Polynomial ℂ) : ModularForm 𝒮ℒ (12 * m) :=
   ∑ i ∈ (Finset.range (m + 1)).attach,
-    P.coeff i.1 • ModularForm.mcast
+    P.coeff i.val • ModularForm.mcast
       (by
-        have hi := Finset.mem_range.mp i.2
-        rw [Nat.cast_sub (by omega : i.1 ≤ m)]
+        have hi := Finset.mem_range.mp i.property
+        rw [Nat.cast_sub (by omega : i.val ≤ m)]
         push_cast
         ring)
-      ((E₄.pow (3 * i.1)).mul (discPowForm (m - i.1)))
+      ((E₄.pow (3 * i.val)).mul (discPowForm (m - i.val)))
 
 lemma polyDiscForm_term_apply {m i : ℕ} (c : ℂ)
     (h : ((3 * i : ℕ) : ℤ) * 4 + 12 * ((m - i : ℕ) : ℤ) = 12 * (m : ℤ)) (τ : ℍ) :
@@ -732,7 +732,7 @@ lemma polyDiscForm_coe {m : ℕ} {P : Polynomial ℂ} (hdeg : P.natDegree ≤ m)
     rw [congrFun CuspForm.coe_discriminant τ]
     exact ModularForm.discriminant_ne_zero τ
   have hsum : (polyDiscForm m P) τ = ∑ i ∈ (Finset.range (m + 1)).attach,
-      P.coeff i.1 * (E₄ τ ^ (3 * i.1) * CuspForm.discriminant τ ^ (m - i.1)) := by
+      P.coeff i.val * (E₄ τ ^ (3 * i.val) * CuspForm.discriminant τ ^ (m - i.val)) := by
     rw [polyDiscForm, ← FunLike.coeAddMonoidHom_apply (F := ModularForm 𝒮ℒ (12 * m)), map_sum]
     rw [Finset.sum_apply]
     exact Finset.sum_congr rfl fun i _ => polyDiscForm_term_apply _ _ τ
@@ -777,8 +777,8 @@ theorem qExpansion_polyDiscForm (m : ℕ) (P : Polynomial ℂ) :
     ModularForm.qExpansion_mcast,
     ModularForm.qExpansion_mul one_pos one_mem_strictPeriods_SL,
     ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL]
-  have hdisc : qExpansion 1 (discPowForm (m - i.1)) =
-      (qExpansion 1 ModularForm.discriminant) ^ (m - i.1) := by
+  have hdisc : qExpansion 1 (discPowForm (m - i.val)) =
+      (qExpansion 1 ModularForm.discriminant) ^ (m - i.val) := by
     rw [discPowForm, ModularForm.qExpansion_mcast,
       ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL]
     have hco : (⇑(CuspForm.toModularFormₗ CuspForm.discriminant) : ℍ → ℂ) =

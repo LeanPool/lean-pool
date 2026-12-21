@@ -42,7 +42,7 @@ theorem maximal_ineq_norm (hM : Martingale M 𝓕 μ) (ε : ℝ) (T : ℝ≥0)
     have hs : S ≠ ∞ := by simpa only [← ofReal_norm, S] using hω.ne
     have hle (i : Iic T) : ‖M i ω‖ ≤ S.toReal := by
       rw [← ENNReal.toReal_ofReal (norm_nonneg (M i ω))]
-      exact ENNReal.toReal_mono hs (le_iSup₂_of_le i i.2 le_rfl)
+      exact ENNReal.toReal_mono hs (le_iSup₂_of_le i i.property le_rfl)
     have hb : BddAbove (range fun i : Iic T ↦ ‖M i ω‖) :=
       ⟨S.toReal, fun _ ⟨i, hi⟩ ↦ hi ▸ hle i⟩
     have hsup : (⨆ i : Iic T, ‖M i ω‖) = S.toReal := by

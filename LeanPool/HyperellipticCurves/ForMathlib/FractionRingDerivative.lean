@@ -71,7 +71,7 @@ theorem deriv_div (p : R) {q : R} (hq : q ≠ 0) :
   set r := (IsLocalization.sec (nonZeroDivisors R) x).1 with hr
   set t := ((IsLocalization.sec (nonZeroDivisors R) x).2 : R) with ht
   have ht0 : t ≠ 0 :=
-    nonZeroDivisors.ne_zero (IsLocalization.sec (nonZeroDivisors R) x).2.2
+    nonZeroDivisors.ne_zero (IsLocalization.sec (nonZeroDivisors R) x).2.property
   have hspec : x * algebraMap R K t = algebraMap R K r :=
     IsLocalization.sec_spec (nonZeroDivisors R) x
   have hqz : algebraMap R K q ≠ 0 := algebraMap_ne_zero hq

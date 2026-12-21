@@ -66,9 +66,9 @@ private lemma card_perm_fiber_eq_card_subtype {d : ℕ} (j : Fin (d + 1)) :
     Finset.univ.filter fun σ => σ (Fin.last d) = j
   let e : (↥s) ≃ {σ : Equiv.Perm (Fin (d + 1)) // σ (Fin.last d) = j} :=
     { toFun := fun σ =>
-        ⟨σ.1, (Finset.mem_filter.mp σ.2).2⟩
+        ⟨σ.val, (Finset.mem_filter.mp σ.property).2⟩
       invFun := fun σ =>
-        ⟨σ.1, Finset.mem_filter.mpr ⟨Finset.mem_univ _, σ.2⟩⟩
+        ⟨σ.val, Finset.mem_filter.mpr ⟨Finset.mem_univ _, σ.property⟩⟩
       left_inv := by
         intro σ
         rfl
@@ -89,11 +89,11 @@ private lemma card_perm_fiber_eq_card_perm_fiber {d : ℕ}
       {σ : Equiv.Perm (Fin (d + 1)) // σ (Fin.last d) = j} ≃
         {σ : Equiv.Perm (Fin (d + 1)) // σ (Fin.last d) = j'} :=
     { toFun := fun σ =>
-        ⟨Equiv.swap j j' * σ.1, by
-          simp [Equiv.Perm.mul_apply, σ.2]⟩
+        ⟨Equiv.swap j j' * σ.val, by
+          simp [Equiv.Perm.mul_apply, σ.property]⟩
       invFun := fun σ =>
-        ⟨Equiv.swap j j' * σ.1, by
-          simp [Equiv.Perm.mul_apply, σ.2]⟩
+        ⟨Equiv.swap j j' * σ.val, by
+          simp [Equiv.Perm.mul_apply, σ.property]⟩
       left_inv := by
         intro σ
         simp [Equiv.swap_mul_self_mul]
@@ -112,7 +112,7 @@ theorem card_filter_perm_apply_last_eq {d : ℕ} (k : Fin (d + 1)) :
     let e :
         Equiv.Perm (Fin (d + 1)) ≃ Σ j : Fin (d + 1), β j :=
       { toFun := fun σ => ⟨σ (Fin.last d), ⟨σ, rfl⟩⟩
-        invFun := fun σ => σ.2.1
+        invFun := fun σ => σ.2.val
         left_inv := by
           intro σ
           rfl

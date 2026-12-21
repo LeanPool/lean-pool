@@ -52,7 +52,7 @@ theorem critical_gamma_norm (t : ℝ) :
     rw [div_le_div_iff₀ hx (exp_pos _)]
     nlinarith only [mul_le_mul_of_nonneg_left hc Real.pi_pos.le]
   have he : Real.exp (-(π * |t| / 2)) ^ 2 = 1 / Real.exp (π * |t|) := by
-    rw [← Real.exp_nat_mul, Nat.cast_ofNat, show (2 : ℝ) * (-(π * |t| / 2)) = -(π * |t|) by ring,
+    rw [← Real.exp_natCast_mul, Nat.cast_ofNat, show (2 : ℝ) * (-(π * |t| / 2)) = -(π * |t|) by ring,
       Real.exp_neg, one_div]
   have hsq : (Real.sqrt (2 * π) * Real.exp (-(π * |t| / 2))) ^ 2 = 2 * π / Real.exp (π * |t|) := by
     rw [mul_pow, Real.sq_sqrt (by positivity), he]; ring

@@ -259,7 +259,7 @@ theorem IsBalancedPair.recenter {K : Set (Fin 2 → ℝ)} {σ : ZMod 6 → ℝ �
     rw [← Matrix.mul_assoc (g t₀), Matrix.mul_nonsing_inv _ hgu, Matrix.one_mul]
   · -- area
     have : (fun v ↦ A *ᵥ v) '' K = Matrix.toLin' A '' K := rfl
-    rw [this, MeasureTheory.Measure.addHaar_image_linearMap, LinearMap.det_toLin', hAdet,
+    rw [this, MeasureTheory.Measure.addHaar_image_linearMap, Matrix.det_mulVecLin, hAdet,
       abs_one, ENNReal.ofReal_one, one_mul]
 
 end SmoothedPolygons

@@ -110,7 +110,7 @@ lemma one_add_inv_pow_le_exp_one {j : ℕ} (hj : 1 ≤ j) :
   have hb0 : (0 : ℝ) ≤ 1 + 1 / (j : ℝ) := by positivity
   calc (1 + 1 / (j : ℝ)) ^ j ≤ Real.exp (1 / (j : ℝ)) ^ j :=
         pow_le_pow_left₀ hb0 hb j
-    _ = Real.exp ((j : ℝ) * (1 / (j : ℝ))) := (Real.exp_nat_mul _ j).symm
+    _ = Real.exp ((j : ℝ) * (1 / (j : ℝ))) := (Real.exp_natCast_mul _ j).symm
     _ = Real.exp 1 := by rw [mul_one_div, div_self (ne_of_gt hjpos)]
 
 /-- **The term-ratio bound**: for `j ≥ ν ≥ 1`,

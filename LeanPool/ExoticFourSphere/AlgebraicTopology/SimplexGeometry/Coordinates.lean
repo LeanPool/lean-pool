@@ -119,7 +119,7 @@ lemma map_comp_apply (f : I → J) (g : J → K) (x : simplexSet I) :
   simp
 
 lemma continuous_map (f : I → J) : Continuous (map f) :=
-  Continuous.subtype_mk ((FunOnFinite.continuous_linearMap ℝ ℝ f).comp continuous_subtype_val) _
+  Continuous.subtype_mk ((FunOnFinite.continuous_linearMap ℝ ℝ f).comp continuous_subtypeVal) _
 
 end simplexSet
 
@@ -133,9 +133,9 @@ def simplexSetHomeomorphUnitInterval : simplexSet (Fin 2) ≃ₜ unitInterval wh
   left_inv x := Subtype.ext <| funext <| Fin.forall_fin_two.2 <| by
     change 1 - x.val 1 = x.val 0 ∧ x.val 1 = x.val 1
     simp [← (show x.val 0 + x.val 1 = 1 by simpa using x.prop.2)]
-  continuous_toFun := .subtype_mk ((continuous_apply 1).comp continuous_subtype_val) _
+  continuous_toFun := .subtype_mk ((continuous_apply 1).comp continuous_subtypeVal) _
   continuous_invFun := .subtype_mk (continuous_pi <| Fin.forall_fin_two.2
-    ⟨continuous_const.sub continuous_subtype_val, continuous_subtype_val⟩) _
+    ⟨continuous_const.sub continuous_subtypeVal, continuous_subtypeVal⟩) _
 
 @[simp] lemma line_zero : simplexSetHomeomorphUnitInterval (simplexSet.vertex 0) = 0 := rfl
 @[simp] lemma line_one : simplexSetHomeomorphUnitInterval (simplexSet.vertex 1) = 1 := rfl

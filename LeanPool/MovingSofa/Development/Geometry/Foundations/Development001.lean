@@ -2378,7 +2378,7 @@ theorem BoundedVariationOn.univ_of_Icc_endpoints {α E : Type*} [LinearOrder α]
   have huniv : Set.Icc (⟨a, le_rfl, hab⟩ : Set.Icc a b) ⟨b, hab, le_rfl⟩ = Set.univ := by
     ext x
     simp only [Set.mem_Icc, Set.mem_univ, iff_true]
-    exact ⟨x.2.1, x.2.2⟩
+    exact ⟨x.property.1, x.property.2⟩
   rwa [huniv] at h
 
 end
@@ -4621,7 +4621,7 @@ private theorem hausdorffMeasure_planarGraph_eq_zero {g : ℝ → ℝ} {s t : Se
     Measure.hausdorffMeasure 1
       ((fun x ↦ !₂[x, g x] : ℝ → EuclideanSpace ℝ (Fin 2)) '' t) = 0 := by
   have hgraph := (lipschitzOnWith_planarGraph hg).mono hts
-  apply le_zero_iff.mp
+  apply nonpos_iff_eq_zero.mp
   calc
     Measure.hausdorffMeasure 1
         ((fun x ↦ !₂[x, g x] : ℝ → EuclideanSpace ℝ (Fin 2)) '' t) ≤
@@ -4702,7 +4702,7 @@ theorem hausdorffMeasure_coordinateGraph_nondifferentiable_eq_zero
     simp only [transform, NNReal.coe_one, one_mul, dist_add_left]
     rw [e.symm.dist_map]
   have hzero := hausdorffMeasure_planarGraph_nondifferentiableOn_Ioo_eq_zero hg
-  apply le_zero_iff.mp
+  apply nonpos_iff_eq_zero.mp
   rw [show (fun x ↦ o + e.symm !₂[x, g x]) ''
       {x | x ∈ Set.Ioo a b ∧ ¬ DifferentiableAt ℝ g x} =
       transform '' (graph '' {x | x ∈ Set.Ioo a b ∧ ¬ DifferentiableAt ℝ g x}) by
@@ -5985,7 +5985,7 @@ theorem MeasureTheory.integral_subtype_preimage {α E : Type*} [MeasurableSpace 
     {s t : Set α} (hs : MeasurableSet s) (ht : MeasurableSet t) (f : α → E) :
     (∫ x in {x : s | (x : α) ∈ t}, f (x : α) ∂μ.comap Subtype.val) =
       ∫ x in t, f x ∂μ.restrict s := by
-  have hpre : MeasurableSet {x : s | (x : α) ∈ t} := ht.preimage measurable_subtype_coe
+  have hpre : MeasurableSet {x : s | (x : α) ∈ t} := ht.preimage measurable_subtypeVal
   rw [← integral_indicator (μ := μ.comap (Subtype.val : s → α))
     (f := fun x : s ↦ f (x : α)) hpre]
   change (∫ x : s, (t.indicator f) (x : α) ∂μ.comap Subtype.val) = _
@@ -6410,12 +6410,12 @@ theorem continuous_concatUnitIntervals {E : Type*} [TopologicalSpace E]
     (hjoin : x ⟨1, by norm_num⟩ = y ⟨0, by norm_num⟩) :
     Continuous (concatUnitIntervals x y) := by
   unfold concatUnitIntervals
-  apply continuous_if_le continuous_subtype_val continuous_const
+  apply continuous_if_le continuous_subtypeVal continuous_const
   · simpa only [Function.comp_def] using
-      (hx.comp (continuous_projIcc.comp continuous_subtype_val)).continuousOn
+      (hx.comp (continuous_projIcc.comp continuous_subtypeVal)).continuousOn
   · simpa only [Function.comp_def, Pi.sub_apply] using
       (hy.comp
-        (continuous_projIcc.comp (continuous_subtype_val.sub continuous_const))).continuousOn
+        (continuous_projIcc.comp (continuous_subtypeVal.sub continuous_const))).continuousOn
   intro t ht
   simpa [ht] using hjoin
 
@@ -6620,7 +6620,7 @@ def Set.Icc.reverse {a b : ℝ} (_hab : a ≤ b) :
 /-- Interval reversal is continuous. -/
 theorem Set.Icc.continuous_reverse {a b : ℝ} (hab : a ≤ b) :
     Continuous (Set.Icc.reverse hab) :=
-  (continuous_const.add continuous_const |>.sub continuous_subtype_val).subtype_mk _
+  (continuous_const.add continuous_const |>.sub continuous_subtypeVal).subtype_mk _
 
 /-- Interval reversal is antitone. -/
 theorem Set.Icc.antitone_reverse {a b : ℝ} (hab : a ≤ b) :
@@ -6764,7 +6764,7 @@ theorem Set.Icc.exists_affine_antitone_surjection {a b c d : ℝ} (hab : a < b) 
   refine ⟨fun t ↦ ⟨c + d - (φ t : ℝ), ?_, ?_⟩, ?_, ?_, ?_, fun t ↦ ?_⟩
   · linarith [(φ t).property.2]
   · linarith [(φ t).property.1]
-  · exact (continuous_const.sub (continuous_subtype_val.comp hφc)).subtype_mk _
+  · exact (continuous_const.sub (continuous_subtypeVal.comp hφc)).subtype_mk _
   · intro s t hst
     exact Subtype.mk_le_mk.mpr (by linarith [show (φ s : ℝ) ≤ (φ t : ℝ) from hφm hst])
   · intro y
@@ -7064,7 +7064,7 @@ theorem BoundedVariationOn.vectorMeasure_map_Icc_inclusion
       (fun _ _ _ _ h ↦ h) (mapsTo_univ ι _))
   let _ : Fact ((l : ℝ) ≤ u) := ⟨hlu⟩
   change hfr.vectorMeasure.map ι = hf.vectorMeasure.restrict (Ioc l u)
-  have hι : Continuous ι := continuous_subtype_val.subtype_mk _
+  have hι : Continuous ι := continuous_subtypeVal.subtype_mk _
   have hright (x : Set.Icc a b) : f.rightLim x = f x :=
     hfc.continuousAt.continuousWithinAt.rightLim_eq
   have hright_comp (x : Set.Icc (l : ℝ) u) : (f ∘ ι).rightLim x = (f ∘ ι) x :=
@@ -9016,7 +9016,7 @@ def angleDomain (Θ : AngleSet) : Set ℝ :=
 
 /-- Polygon caps whose upper normals belong to the specified angle domain. -/
 def PolygonCapSpace (Θ : AngleSet) :=
-  {K : CapSpace Θ.angle // HasHalfPlaneRepresentation (K.1 : Set Point)
+  {K : CapSpace Θ.angle // HasHalfPlaneRepresentation (K.val : Set Point)
     (((fun t : ℝ ↦ (t : Real.Angle)) '' angleDomain Θ) ∪ capLowerNormals Θ.angle)}
 
 /-- The fan above both lower strip boundaries. -/
@@ -9040,11 +9040,11 @@ theorem convex_innerQuadrant (s : Set Point) (t : ℝ) : Convex ℝ (innerQuadra
 
 /-- The niche is the union of inward quadrants clipped by the fan. -/
 def capNiche {ω : ℝ} (K : CapSpace ω) : Set Point :=
-  capFan ω ∩ ⋃ t ∈ Set.Ioo 0 ω, innerQuadrant (K.1 : Set Point) t
+  capFan ω ∩ ⋃ t ∈ Set.Ioo 0 ω, innerQuadrant (K.val : Set Point) t
 
 /-- The finite-angle niche uses the same fan clipping as the continuous niche. -/
 def polygonNiche (Θ : AngleSet) (K : CapSpace Θ.angle) : Set Point :=
-  capFan Θ.angle ∩ ⋃ t ∈ Θ.directions, innerQuadrant (K.1 : Set Point) t
+  capFan Θ.angle ∩ ⋃ t ∈ Θ.directions, innerQuadrant (K.val : Set Point) t
 
 /-- Avoiding an inward quadrant means lying above one of its two inner walls. -/
 theorem notMem_innerQuadrant_iff (S : Set Point) (u : ℝ) (p : Point) :
@@ -9131,7 +9131,7 @@ namespace MovingSofa
 
 /-- Cap area minus niche area, with real Lebesgue area as in the classical interface. -/
 def capAreaFunctional {ω : ℝ} (K : CapSpace ω) : ℝ :=
-  ClassicalResults.area (K.1 : Set Point) - ClassicalResults.area (capNiche K)
+  ClassicalResults.area (K.val : Set Point) - ClassicalResults.area (capNiche K)
 
 /-- The cap space at a right angle. -/
 abbrev RightAngleCapSpace := CapSpace (Real.pi / 2)
@@ -9909,12 +9909,12 @@ private theorem exists_polygonHeightCap_simpleNef (Θ : AngleSet)
   let _ : Fintype S := hSfinite.fintype
   let n := Fintype.card S
   let e : Fin n ≃ S := (Fintype.equivFin S).symm
-  let H : Fin n → PlanarHalfPlaneData := fun i ↦ (e i).1
+  let H : Fin n → PlanarHalfPlaneData := fun i ↦ (e i).val
   have hrange : Set.range H = polygonCapWalls h := by
     ext W
     constructor
     · rintro ⟨i, rfl⟩
-      exact (e i).2
+      exact (e i).property
     · intro hW
       obtain ⟨i, hi⟩ := e.surjective ⟨W, hW⟩
       exact ⟨i, congrArg Subtype.val hi⟩
@@ -9922,7 +9922,7 @@ private theorem exists_polygonHeightCap_simpleNef (Θ : AngleSet)
     intro i j hij
     apply e.injective
     apply Subtype.ext
-    exact boundaryLine_injOn_polygonCapWalls h (e i).2 (e j).2 hij
+    exact boundaryLine_injOn_polygonCapWalls h (e i).property (e j).property hij
   have hupperω : polygonUpperWall h Θ.angle ∈ S := by
     exact Or.inl ⟨Θ.angle, by simp [angleDomain], rfl⟩
   let i₀ : Fin n := e.symm ⟨polygonUpperWall h Θ.angle, hupperω⟩
@@ -9946,7 +9946,7 @@ private theorem exists_polygonHeightCap_simpleNef (Θ : AngleSet)
   constructor
   · intro hall i
     apply decide_eq_true
-    exact hall (H i) (e i).2
+    exact hall (H i) (e i).property
   · intro hall W hW
     obtain ⟨i, hi⟩ := e.surjective ⟨W, hW⟩
     have hi' : H i = W := congrArg Subtype.val hi
@@ -9964,12 +9964,12 @@ private theorem exists_polygonHeightNiche_simpleNef (Θ : AngleSet)
   let _ : Fintype S := hSfinite.fintype
   let n := Fintype.card S
   let e : Fin n ≃ S := (Fintype.equivFin S).symm
-  let H : Fin n → PlanarHalfPlaneData := fun i ↦ (e i).1
+  let H : Fin n → PlanarHalfPlaneData := fun i ↦ (e i).val
   have hrange : Set.range H = polygonNicheWalls h := by
     ext W
     constructor
     · rintro ⟨i, rfl⟩
-      exact (e i).2
+      exact (e i).property
     · intro hW
       obtain ⟨i, hi⟩ := e.surjective ⟨W, hW⟩
       exact ⟨i, congrArg Subtype.val hi⟩
@@ -9977,7 +9977,7 @@ private theorem exists_polygonHeightNiche_simpleNef (Θ : AngleSet)
     intro i j hij
     apply e.injective
     apply Subtype.ext
-    exact boundaryLine_injOn_polygonNicheWalls h (e i).2 (e j).2 hij
+    exact boundaryLine_injOn_polygonNicheWalls h (e i).property (e j).property hij
   have hlowerω : polygonLowerWall h Θ.angle ∈ S := by
     exact Or.inr ⟨Θ.angle, by simp, rfl⟩
   have hlowerT : polygonLowerWall h (Real.pi / 2) ∈ S := by
@@ -11149,14 +11149,14 @@ private theorem exists_affineValue_eqOn_of_finite_selector {I : Set ℝ}
     apply isClosed_eq
     · change Continuous (I.domRestrict f)
       exact continuousOn_iff_continuous_domRestrict.mp hf
-    · exact (continuous_affineValue c₀).comp continuous_subtype_val
+    · exact (continuous_affineValue c₀).comp continuous_subtypeVal
   have hAc : Aᶜ = ⋃ d ∈ L.erase c₀,
       {x : I | f x = affineValue d x} := by
     ext x
     constructor
     · intro hx
       have hxne : f x ≠ affineValue c₀ x := by simpa [A] using hx
-      obtain ⟨d, hdL, hd⟩ := hsel x x.2
+      obtain ⟨d, hdL, hd⟩ := hsel x x.property
       have hdc : d ≠ c₀ := by
         intro h
         subst d
@@ -11166,7 +11166,7 @@ private theorem exists_affineValue_eqOn_of_finite_selector {I : Set ℝ}
       obtain ⟨d, hdL, hd⟩ := Set.mem_iUnion₂.mp hx
       have hdc := (Finset.mem_erase.mp hdL).1
       intro hxc
-      exact hsep d (Finset.mem_of_mem_erase hdL) c₀ hc₀L hdc x x.2 (hd.symm.trans hxc)
+      exact hsep d (Finset.mem_of_mem_erase hdL) c₀ hc₀L hdc x x.property (hd.symm.trans hxc)
   have hAcclosed : IsClosed Aᶜ := by
     rw [hAc]
     apply isClosed_biUnion_finset
@@ -11174,7 +11174,7 @@ private theorem exists_affineValue_eqOn_of_finite_selector {I : Set ℝ}
     apply isClosed_eq
     · change Continuous (I.domRestrict f)
       exact continuousOn_iff_continuous_domRestrict.mp hf
-    · exact (continuous_affineValue d).comp continuous_subtype_val
+    · exact (continuous_affineValue d).comp continuous_subtypeVal
   have hAclopen : IsClopen A := ⟨hAclosed, isClosed_compl_iff.mp hAcclosed⟩
   have hAnonempty : A.Nonempty := ⟨⟨x₀, hx₀⟩, hc₀⟩
   have hAuniv : A = Set.univ := hAclopen.eq_univ hAnonempty

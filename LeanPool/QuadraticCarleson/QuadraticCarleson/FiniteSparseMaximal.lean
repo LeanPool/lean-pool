@@ -120,9 +120,9 @@ def IsSparse (η : ℝ) (S : Set RealInterval) : Prop :=
   0 < η ∧ η < 1 ∧
     ∃ E : {I : RealInterval // I ∈ S} → Set ℝ,
       (∀ I, MeasurableSet (E I)) ∧
-        (∀ I, E I ⊆ I.1.carrier) ∧
+        (∀ I, E I ⊆ I.val.carrier) ∧
           (Pairwise fun I J ↦ Disjoint (E I) (E J)) ∧
-            ∀ I, η * I.1.length ≤ (volume (E I)).toReal
+            ∀ I, η * I.val.length ≤ (volume (E I)).toReal
 
 /-- Every sparse collection of nondegenerate real intervals is countable.
 
@@ -135,7 +135,7 @@ theorem IsSparse.countable {η : ℝ} {S : Set RealInterval} (hS : IsSparse η S
   have hEpos : ∀ I : {I : RealInterval // I ∈ S}, 0 < volume (E I) := by
     intro I
     have hreal : 0 < (volume (E I)).toReal :=
-      lt_of_lt_of_le (mul_pos hη I.1.length_pos) (hEsize I)
+      lt_of_lt_of_le (mul_pos hη I.val.length_pos) (hEsize I)
     exact (ENNReal.toReal_pos_iff.mp hreal).1
   have hcount : Set.Countable
       {I : {I : RealInterval // I ∈ S} | 0 < volume (E I)} :=
@@ -148,7 +148,7 @@ theorem IsSparse.countable {η : ℝ} {S : Set RealInterval} (hS : IsSparse η S
 /-- The sparse `(1,p)` form from Section 2.3 of the paper. -/
 noncomputable def sparseForm (p : ℝ) (f g : ℝ → ℂ) (S : Set RealInterval) : ℝ≥0∞ :=
   ∑' I : {I : RealInterval // I ∈ S},
-    ENNReal.ofReal (I.1.length * localAverage 1 f I.1 * localAverage p g I.1)
+    ENNReal.ofReal (I.val.length * localAverage 1 f I.val * localAverage p g I.val)
 
 theorem localAverage_nonneg (p : ℝ) (f : ℝ → ℂ) (I : RealInterval) :
     0 ≤ localAverage p f I := by
@@ -187,22 +187,22 @@ theorem sparseForm_le_lintegral_intervalMaximalAverage {p η : ℝ}
     intervalMaximalAverage 1 f x * intervalMaximalAverage p g x
   have hterm : ∀ I : {I : RealInterval // I ∈ S},
       ENNReal.ofReal
-          (I.1.length * localAverage 1 f I.1 * localAverage p g I.1) ≤
+          (I.val.length * localAverage 1 f I.val * localAverage p g I.val) ≤
         ENNReal.ofReal η⁻¹ * ∫⁻ x in E I, M x := by
     intro I
-    have hIfinite : volume I.1.carrier ≠ ∞ := by simp
+    have hIfinite : volume I.val.carrier ≠ ∞ := by simp
     have hEfinite : volume (E I) ≠ ∞ :=
       ne_top_of_le_ne_top hIfinite (measure_mono (hEsub I))
-    have hlengthReal : I.1.length ≤ η⁻¹ * (volume (E I)).toReal := by
+    have hlengthReal : I.val.length ≤ η⁻¹ * (volume (E I)).toReal := by
       calc
-        I.1.length = η⁻¹ * (η * I.1.length) := by
+        I.val.length = η⁻¹ * (η * I.val.length) := by
           rw [← mul_assoc, inv_mul_cancel₀ hη.ne', one_mul]
         _ ≤ η⁻¹ * (volume (E I)).toReal :=
           mul_le_mul_of_nonneg_left (hEsize I) (inv_nonneg.mpr hη.le)
-    have hlength : ENNReal.ofReal I.1.length ≤
+    have hlength : ENNReal.ofReal I.val.length ≤
         ENNReal.ofReal η⁻¹ * volume (E I) := by
       calc
-        ENNReal.ofReal I.1.length ≤
+        ENNReal.ofReal I.val.length ≤
             ENNReal.ofReal (η⁻¹ * (volume (E I)).toReal) :=
           ENNReal.ofReal_le_ofReal hlengthReal
         _ = ENNReal.ofReal η⁻¹ * ENNReal.ofReal (volume (E I)).toReal := by
@@ -210,28 +210,28 @@ theorem sparseForm_le_lintegral_intervalMaximalAverage {p η : ℝ}
         _ = ENNReal.ofReal η⁻¹ * volume (E I) := by
           rw [ENNReal.ofReal_toReal hEfinite]
     have hintegral :
-        ENNReal.ofReal (localAverage 1 f I.1) *
-            ENNReal.ofReal (localAverage p g I.1) * volume (E I) ≤
+        ENNReal.ofReal (localAverage 1 f I.val) *
+            ENNReal.ofReal (localAverage p g I.val) * volume (E I) ≤
           ∫⁻ x in E I, M x := by
       rw [← setLIntegral_const]
       apply setLIntegral_mono' (hEmeas I)
       intro x hx
       exact mul_le_mul'
-        (ofReal_localAverage_le_intervalMaximalAverage 1 f I.1 (hEsub I hx))
-        (ofReal_localAverage_le_intervalMaximalAverage p g I.1 (hEsub I hx))
+        (ofReal_localAverage_le_intervalMaximalAverage 1 f I.val (hEsub I hx))
+        (ofReal_localAverage_le_intervalMaximalAverage p g I.val (hEsub I hx))
     rw [ENNReal.ofReal_mul
-      (mul_nonneg I.1.length_pos.le (localAverage_nonneg 1 f I.1)),
-      ENNReal.ofReal_mul I.1.length_pos.le]
+      (mul_nonneg I.val.length_pos.le (localAverage_nonneg 1 f I.val)),
+      ENNReal.ofReal_mul I.val.length_pos.le]
     calc
-      ENNReal.ofReal I.1.length * ENNReal.ofReal (localAverage 1 f I.1) *
-          ENNReal.ofReal (localAverage p g I.1) ≤
+      ENNReal.ofReal I.val.length * ENNReal.ofReal (localAverage 1 f I.val) *
+          ENNReal.ofReal (localAverage p g I.val) ≤
         (ENNReal.ofReal η⁻¹ * volume (E I)) *
-          ENNReal.ofReal (localAverage 1 f I.1) *
-            ENNReal.ofReal (localAverage p g I.1) :=
+          ENNReal.ofReal (localAverage 1 f I.val) *
+            ENNReal.ofReal (localAverage p g I.val) :=
         mul_le_mul' (mul_le_mul' hlength le_rfl) le_rfl
       _ = ENNReal.ofReal η⁻¹ *
-          (ENNReal.ofReal (localAverage 1 f I.1) *
-            ENNReal.ofReal (localAverage p g I.1) * volume (E I)) := by
+          (ENNReal.ofReal (localAverage 1 f I.val) *
+            ENNReal.ofReal (localAverage p g I.val) * volume (E I)) := by
         ac_rfl
       _ ≤ ENNReal.ofReal η⁻¹ * ∫⁻ x in E I, M x :=
         mul_le_mul' le_rfl hintegral
@@ -239,7 +239,7 @@ theorem sparseForm_le_lintegral_intervalMaximalAverage {p η : ℝ}
   calc
     ∑' I : {I : RealInterval // I ∈ S},
         ENNReal.ofReal
-          (I.1.length * localAverage 1 f I.1 * localAverage p g I.1) ≤
+          (I.val.length * localAverage 1 f I.val * localAverage p g I.val) ≤
       ∑' I : {I : RealInterval // I ∈ S},
         ENNReal.ofReal η⁻¹ * ∫⁻ x in E I, M x := tsum_le_tsum hterm
     _ = ENNReal.ofReal η⁻¹ * ∫⁻ x in ⋃ I, E I, M x := by
@@ -610,14 +610,14 @@ theorem exists_pointwiseMaximizer {X : Type*} (n : ℕ) (F : Fin (n + 1) → X �
   classical
   have huniv : (Finset.univ : Finset (Fin (n + 1))).Nonempty := Finset.univ_nonempty
   obtain ⟨j, -, hj⟩ := Finset.exists_mem_eq_sup Finset.univ huniv (fun i ↦ ‖F i x‖₊)
-  have hjle : j.1 ≤ n := Nat.lt_succ_iff.mp (by simpa only [Nat.succ_eq_add_one] using j.2)
-  refine ⟨j.1, hjle, ?_⟩
+  have hjle : j.val ≤ n := Nat.lt_succ_iff.mp (by simpa only [Nat.succ_eq_add_one] using j.isLt)
+  refine ⟨j.val, hjle, ?_⟩
   intro i
   have hi : ‖F i x‖₊ ≤ Finset.univ.sup (fun q : Fin (n + 1) ↦ ‖F q x‖₊) :=
     Finset.le_sup (s := Finset.univ) (f := fun q : Fin (n + 1) ↦ ‖F q x‖₊)
       (Finset.mem_univ i)
-  have hcyclic : cyclicFin n j.1 = j := by
-    exact cyclicFin_eq_of_le n j.1 hjle
+  have hcyclic : cyclicFin n j.val = j := by
+    exact cyclicFin_eq_of_le n j.val hjle
   rw [hj, ← hcyclic] at hi
   exact_mod_cast hi
 
@@ -683,9 +683,9 @@ theorem measurable_measurableMaximizingIndex {X : Type*} [MeasurableSpace X] (n 
     measurable_findGreatest hpred
   apply measurable_to_countable'
   intro j
-  have hj := hnat (measurableSet_singleton j.1)
+  have hj := hnat (measurableSet_singleton j.val)
   rw [show measurableMaximizingIndex n F ⁻¹' {j} =
-      (fun x ↦ Nat.findGreatest (IsPointwiseMaximizer n F x) n) ⁻¹' {j.1} by
+      (fun x ↦ Nat.findGreatest (IsPointwiseMaximizer n F x) n) ⁻¹' {j.val} by
     ext x
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
     change (⟨Nat.findGreatest (IsPointwiseMaximizer n F x) n,

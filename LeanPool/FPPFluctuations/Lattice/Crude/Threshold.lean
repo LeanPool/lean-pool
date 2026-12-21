@@ -36,7 +36,7 @@ private theorem crude_exp_series (B b : ℝ) (hB : 0 < B) (hb : 0 < b) :
     apply NNReal.hasSum_coe.mp
     exact (hasSum_geometric_of_lt_one hp.le hq).mul_left B
   have he (n : ℕ) : ENNReal.ofReal (B * Real.exp (-b * n)) = (a n : ℝ≥0∞) := by
-    rw [mul_comm (-b), Real.exp_nat_mul]
+    rw [mul_comm (-b), Real.exp_natCast_mul]
     change ENNReal.ofReal ((a n : ℝ≥0) : ℝ) = _
     exact ENNReal.ofReal_coe_nnreal
   let l : ℝ≥0 := ⟨B / (1 - q), by positivity⟩
@@ -128,7 +128,7 @@ theorem crude_exists_threshold {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω
           calc
             _ ≤ ((2 / b) * Real.exp (b * Y ω / 2)) ^ 2 := by
               gcongr
-            _ = _ := by rw [mul_pow, ← Real.exp_nat_mul]; push_cast; congr 2; ring
+            _ = _ := by rw [mul_pow, ← Real.exp_natCast_mul]; push_cast; congr 2; ring
         apply le_trans (ENNReal.ofReal_le_ofReal hsq)
         rw [ENNReal.ofReal_mul (by positivity : 0 ≤ A)]
         exact le_add_of_nonneg_of_le zero_le (mul_le_mul_right (hweight ω heq.le hs) _)

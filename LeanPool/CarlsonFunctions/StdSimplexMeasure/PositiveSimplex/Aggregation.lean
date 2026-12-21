@@ -38,7 +38,7 @@ theorem lintegral_posSimplex_split_pred {α : Type*} [Fintype α]
     ext q
     constructor
     · rintro ⟨x, ⟨hx0, hxs⟩, rfl⟩
-      refine ⟨fun i ↦ hx0 i.1, fun i ↦ hx0 i.1, ?_⟩
+      refine ⟨fun i ↦ hx0 i.val, fun i ↦ hx0 i.val, ?_⟩
       have hsum := Fintype.sum_subtype_add_sum_subtype p x
       simpa [e] using (hsum ▸ hxs)
     · intro hq
@@ -51,11 +51,11 @@ theorem lintegral_posSimplex_split_pred {α : Type*} [Fintype α]
         · simpa [e, ha] using hv0 ⟨a, ha⟩
       · have h1 : (fun i : {a : α // p a} ↦ e.symm q i) = q.1 := by
           funext i
-          change (if h : p i.1 then q.1 ⟨i.1, h⟩ else q.2 ⟨i.1, h⟩) = q.1 i
+          change (if h : p i.val then q.1 ⟨i.val, h⟩ else q.2 ⟨i.val, h⟩) = q.1 i
           simp [i.property]
         have h2 : (fun i : {a : α // ¬p a} ↦ e.symm q i) = q.2 := by
           funext i
-          change (if h : p i.1 then q.1 ⟨i.1, h⟩ else q.2 ⟨i.1, h⟩) = q.2 i
+          change (if h : p i.val then q.1 ⟨i.val, h⟩ else q.2 ⟨i.val, h⟩) = q.2 i
           simp [i.property]
         calc
           ∑ a, e.symm q a
@@ -192,7 +192,7 @@ private theorem linearMap_piEquivPiSubtypeProd_eq
       (Finset.univ.filter fun a : {a : α // ¬f a = k} => f a = j) (by simp)]
     apply Fintype.sum_equiv
       { toFun := fun a => ⟨⟨a, fun h => hj (a.property.symm.trans h)⟩, a.property⟩
-        invFun := fun a => ⟨a.1.1, a.property⟩
+        invFun := fun a => ⟨a.val.val, a.property⟩
         left_inv := fun a => by ext; rfl
         right_inv := fun a => by ext; rfl }
     intro a
@@ -231,7 +231,7 @@ private theorem posSimplexAggregateDensity_split
         (⟨f i, i.property⟩ : {j : β // j ≠ k}) = j} :=
     { toFun := fun a => ⟨⟨a, fun h => j.property (a.property.symm.trans h)⟩,
         Subtype.ext a.property⟩
-      invFun := fun a => ⟨a.1.1, congrArg Subtype.val a.property⟩
+      invFun := fun a => ⟨a.val.val, congrArg Subtype.val a.property⟩
       left_inv := fun a => by ext; rfl
       right_inv := fun a => by ext; rfl }
   rw [dite_eq_right j.property]

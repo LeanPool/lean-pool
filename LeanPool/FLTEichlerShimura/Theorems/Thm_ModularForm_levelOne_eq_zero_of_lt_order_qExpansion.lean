@@ -90,7 +90,7 @@ theorem W26.qExpansion_coeff_nat_mul {h : ℝ} (hh : 0 < h) {F : ℍ → ℂ}
   have hsum : ∀ τ : ℍ, HasSum (fun m ↦ c m • Periodic.qParam (M * h) τ ^ m) (F τ) := by
     intro τ
     have hq : Periodic.qParam h τ = Periodic.qParam (M * h) τ ^ M := by
-      simp only [Periodic.qParam, ← Complex.exp_nat_mul]
+      simp only [Periodic.qParam, ← Complex.exp_natCast_mul]
       congr 1
       push_cast
       field_simp

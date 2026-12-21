@@ -108,7 +108,7 @@ theorem dvd_kerDeg_of_det_eq_zero {m n : ℤ}
   rw [LinearMap.mem_ker, frobPencilEnd_eq_zero_iff] at hxker
   have hx0' : (x : (W⁄K).Point) ≠ 0 := fun h0 => hx0 (Subtype.ext h0)
   have hxp : p • (x : (W⁄K).Point) = 0 := by
-    have hx_tors : ((p : ℤ)) • (x : (W⁄K).Point) = 0 := (Submodule.mem_torsionBy_iff _ _).mp x.2
+    have hx_tors : ((p : ℤ)) • (x : (W⁄K).Point) = 0 := (Submodule.mem_torsionBy_iff _ _).mp x.property
     rwa [Nat.cast_smul_eq_nsmul] at hx_tors
   set y : (linePencil (frobEnd W σ) m n).ker := ⟨_, hxker⟩ with hy
   have hyp : p • y = 0 := Subtype.ext hxp

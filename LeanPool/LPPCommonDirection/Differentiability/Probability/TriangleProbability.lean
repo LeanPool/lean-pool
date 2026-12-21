@@ -180,21 +180,21 @@ private theorem environmentLaw_real_forall_mem (ν : Measure ℝ) [IsProbability
     (A : Finset Lattice) (P : Lattice → Set ℝ) (hP : ∀ z, MeasurableSet (P z)) :
     (environmentLaw ν).real {ω : Environment | ∀ s ∈ A, ω s ∈ P s} =
       ∏ s ∈ A, ν.real (P s) := by
-  let coordinates : Environment → A → ℝ := fun ω i => ω i.1
-  let rectangle : Set (A → ℝ) := Set.univ.pi (fun i : A => P i.1)
+  let coordinates : Environment → A → ℝ := fun ω i => ω i.val
+  let rectangle : Set (A → ℝ) := Set.univ.pi (fun i : A => P i.val)
   have hrectangle : MeasurableSet rectangle :=
-    MeasurableSet.univ_pi fun i => hP i.1
+    MeasurableSet.univ_pi fun i => hP i.val
   have hcoordinates : Measurable coordinates :=
-    measurable_finite_environment_coordinates (fun i : A => i.1)
+    measurable_finite_environment_coordinates (fun i : A => i.val)
   have hpre : coordinates ⁻¹' rectangle = {ω : Environment | ∀ s ∈ A, ω s ∈ P s} := by
     ext ω
     simp only [coordinates, rectangle, Set.mem_preimage, Set.mem_pi, Set.mem_univ,
       true_implies, Set.mem_ofPred_eq]
-    exact ⟨fun h s hs => h ⟨s, hs⟩, fun h i => h i.1 i.2⟩
+    exact ⟨fun h s hs => h ⟨s, hs⟩, fun h i => h i.val i.property⟩
   have hlaw : (environmentLaw ν).map coordinates = Measure.pi (fun _ : A => ν) :=
-    environmentLaw_map_finite_coordinates ν (fun i : A => i.1) Subtype.val_injective
-  have hprod : (Measure.pi (fun _ : A => ν)) rectangle = ∏ i : A, ν (P i.1) :=
-    Measure.pi_pi (fun _ : A => ν) (fun i : A => P i.1)
+    environmentLaw_map_finite_coordinates ν (fun i : A => i.val) Subtype.val_injective
+  have hprod : (Measure.pi (fun _ : A => ν)) rectangle = ∏ i : A, ν (P i.val) :=
+    Measure.pi_pi (fun _ : A => ν) (fun i : A => P i.val)
   calc
     (environmentLaw ν).real {ω : Environment | ∀ s ∈ A, ω s ∈ P s} =
         (environmentLaw ν).real (coordinates ⁻¹' rectangle) := by rw [hpre]

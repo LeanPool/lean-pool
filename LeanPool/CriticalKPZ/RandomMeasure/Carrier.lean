@@ -55,7 +55,7 @@ namespace PositiveRadonMeasure
 
 /-- The underlying locally finite positive measure. -/
 abbrev measure {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
-    (μ : PositiveRadonMeasure X) : Measure X := μ.1
+    (μ : PositiveRadonMeasure X) : Measure X := μ.val
 
 
 end PositiveRadonMeasure

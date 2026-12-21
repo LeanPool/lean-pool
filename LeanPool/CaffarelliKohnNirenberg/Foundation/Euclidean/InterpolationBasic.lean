@@ -562,7 +562,7 @@ lemma tail_bound {T : (Vec3 → ℝ) → (Vec3 → ℝ)} {A₁ A₂ : ℝ}
     have hsub2 : {x : Vec3 | ENNReal.ofReal (t / 2) < absE (T (sᶜ.indicator f)) x} ⊆
         {x : Vec3 | (ENNReal.ofReal (t / 2)) ^ 2 ≤ absE (T (sᶜ.indicator f)) x ^ 2} := by
       intro x hx
-      exact ENNReal.pow_le_pow_left hx.le
+      exact pow_le_pow_left hx.le
     have hchain : (ENNReal.ofReal (t / 2)) ^ 2 *
         volume {x : Vec3 | ENNReal.ofReal (t / 2) < absE (T (sᶜ.indicator f)) x} ≤
         ENNReal.ofReal (A₂ ^ 2) * ∫⁻ x in sᶜ, absE f x ^ 2 := by

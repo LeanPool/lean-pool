@@ -79,16 +79,16 @@ private theorem nw_step (hF : IsFront F M) (h0 : [] ∉ F) (S : Set (List ℕ))
         (shrink F' (M' ∘ e) ⊆ S' ∨ Disjoint (shrink F' (M' ∘ e)) S'))
     (T : {B : ℕ → ℕ // StrictMono B ∧ ∀ i, B i ∈ Set.range M}) :
     ∃ T' : {B : ℕ → ℕ // StrictMono B ∧ ∀ i, B i ∈ Set.range M},
-      (∀ i, T'.1 i ∈ Set.range T.1) ∧ (∀ i, T.1 0 < T'.1 i) ∧
+      (∀ i, T'.val i ∈ Set.range T.val) ∧ (∀ i, T.val 0 < T'.val i) ∧
       ∃ col : Bool,
-        (col = true → shrink (ray F (T.1 0)) T'.1 ⊆ ray S (T.1 0)) ∧
-        (col = false → Disjoint (shrink (ray F (T.1 0)) T'.1) (ray S (T.1 0))) := by
+        (col = true → shrink (ray F (T.val 0)) T'.val ⊆ ray S (T.val 0)) ∧
+        (col = false → Disjoint (shrink (ray F (T.val 0)) T'.val) (ray S (T.val 0))) := by
   obtain ⟨B, hBmono, hBsub⟩ := T
   change ∃ T' : {B : ℕ → ℕ // StrictMono B ∧ ∀ i, B i ∈ Set.range M},
-      (∀ i, T'.1 i ∈ Set.range B) ∧ (∀ i, B 0 < T'.1 i) ∧
+      (∀ i, T'.val i ∈ Set.range B) ∧ (∀ i, B 0 < T'.val i) ∧
       ∃ col : Bool,
-        (col = true → shrink (ray F (B 0)) T'.1 ⊆ ray S (B 0)) ∧
-        (col = false → Disjoint (shrink (ray F (B 0)) T'.1) (ray S (B 0)))
+        (col = true → shrink (ray F (B 0)) T'.val ⊆ ray S (B 0)) ∧
+        (col = false → Disjoint (shrink (ray F (B 0)) T'.val) (ray S (B 0)))
   have hnM : B 0 ∈ Set.range M := hBsub 0
   have hRay : IsFront (ray F (B 0)) (rayEnum M (B 0)) := hF.ray_isFront_mem h0 hnM
   have hBtail_mono : StrictMono (fun i => B (i + 1)) := fun a b hab => hBmono (by omega)
@@ -142,17 +142,17 @@ private theorem nw_of_rank : ∀ (α : Ordinal) (M : ℕ → ℕ) (F : Set (List
           (motive := fun _ => {B : ℕ → ℕ // StrictMono B ∧ ∀ i, B i ∈ Set.range M})
           ⟨M, hF.mono, fun i => ⟨i, rfl⟩⟩ (fun _ p => g p) k
       have hstep : ∀ k, st (k + 1) = g (st k) := fun _ => rfl
-      let nn : ℕ → ℕ := fun k => (st k).1 0
+      let nn : ℕ → ℕ := fun k => (st k).val 0
       let cc : ℕ → Bool := fun k => gcol (st k)
       -- `nn` is a strictly increasing sequence of elements of `M`.
       have hnn_mono : StrictMono nn := by
         apply strictMono_nat_of_lt_succ
         intro k; have h := hgt (st k) 0; rw [← hstep k] at h; exact h
-      have hnn_mem : ∀ k, nn k ∈ Set.range M := fun k => (st k).2.2 0
+      have hnn_mem : ∀ k, nn k ∈ Set.range M := fun k => (st k).property.2 0
       -- Nesting of the tails, closed under `≤`.
-      have hnest1 : ∀ k, ∀ i, (st (k + 1)).1 i ∈ Set.range (st k).1 := by
+      have hnest1 : ∀ k, ∀ i, (st (k + 1)).val i ∈ Set.range (st k).val := by
         intro k; rw [hstep k]; exact hnest (st k)
-      have hnest_le : ∀ k l, Set.range (st (k + l)).1 ⊆ Set.range (st k).1 := by
+      have hnest_le : ∀ k l, Set.range (st (k + l)).val ⊆ Set.range (st k).val := by
         intro k l
         induction l with
         | zero => exact subset_rfl
@@ -171,7 +171,7 @@ private theorem nw_of_rank : ∀ (α : Ordinal) (M : ℕ → ℕ) (F : Set (List
       -- Every element of the restricted front splits as `nn (φ j0) :: t` with `t` in the
       -- monochromatic sub-front at step `φ j0`.
       have key : ∀ s ∈ shrink F (M ∘ e), ∃ j0 t, s = nn (φ j0) :: t ∧
-          t ∈ shrink (ray F (nn (φ j0))) (st (φ j0 + 1)).1 := by
+          t ∈ shrink (ray F (nn (φ j0))) (st (φ j0 + 1)).val := by
         rintro s ⟨hsF, hsE⟩
         have hsne : s ≠ [] := fun h => h0 (h ▸ hsF)
         obtain ⟨a, t, rfl⟩ : ∃ a t, s = a :: t := by
@@ -193,7 +193,7 @@ private theorem nw_of_rank : ∀ (α : Ordinal) (M : ℕ → ℕ) (F : Set (List
           have hax : a < x := (List.pairwise_cons.mp (hF.sorted (a :: t) hsF)).1 x hx
           rw [← hj0, ← hj'] at hax
           have hjj : φ j0 < φ j' := hnn_mono.lt_iff_lt.mp hax
-          have hsub2 : Set.range (st (φ j')).1 ⊆ Set.range (st (φ j0 + 1)).1 := by
+          have hsub2 : Set.range (st (φ j')).val ⊆ Set.range (st (φ j0 + 1)).val := by
             obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (hjj : φ j0 + 1 ≤ φ j')
             rw [hd]; exact hnest_le (φ j0 + 1) d
           rw [← hj']; exact hsub2 ⟨0, rfl⟩
@@ -202,7 +202,7 @@ private theorem nw_of_rank : ∀ (α : Ordinal) (M : ℕ → ℕ) (F : Set (List
       | true =>
         refine Or.inl fun s hs => ?_
         obtain ⟨j0, t, hst, ht⟩ := key s hs
-        have hsubset : shrink (ray F (nn (φ j0))) (st (φ j0 + 1)).1 ⊆ ray S (nn (φ j0)) := by
+        have hsubset : shrink (ray F (nn (φ j0))) (st (φ j0 + 1)).val ⊆ ray S (nn (φ j0)) := by
           have h := hcolT (st (φ j0)) (hφcol j0); rwa [← hstep (φ j0)] at h
         rw [hst]; exact hsubset ht
       | false =>
@@ -211,7 +211,7 @@ private theorem nw_of_rank : ∀ (α : Ordinal) (M : ℕ → ℕ) (F : Set (List
         intro s hs hsS
         obtain ⟨j0, t, hst, ht⟩ := key s hs
         have hdisj2 :
-            Disjoint (shrink (ray F (nn (φ j0))) (st (φ j0 + 1)).1) (ray S (nn (φ j0))) := by
+            Disjoint (shrink (ray F (nn (φ j0))) (st (φ j0 + 1)).val) (ray S (nn (φ j0))) := by
           have h := hcolF (st (φ j0)) (hφcol j0); rwa [← hstep (φ j0)] at h
         rw [Set.disjoint_left] at hdisj2
         rw [hst] at hsS; exact hdisj2 ht hsS

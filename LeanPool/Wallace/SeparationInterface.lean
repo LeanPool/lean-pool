@@ -61,7 +61,7 @@ structure SeparationPackage (I : Type u) where
   character_limit :
     ∀ (c : Code) (x : {x : I →₀ ℤ // x ≠ 0}),
       Tendsto
-        (fun n ↦ character x ((codeEquiv c).1 (subsequence c n)))
+        (fun n ↦ character x ((codeEquiv c).val (subsequence c n)))
         (ultrafilter c)
         (nhds (character x (Finsupp.single (codeIndex c) (1 : ℤ))))
 
@@ -109,7 +109,7 @@ theorem initial_t2Space (C : SeparationPackage I) :
 /-- The prepared subsequence converges to its prescribed basis point in the initial topology. -/
 theorem prepared_tendsto_basis (C : SeparationPackage I) (c : C.Code) :
     Tendsto
-      (fun n ↦ (C.codeEquiv c).1 (C.subsequence c n))
+      (fun n ↦ (C.codeEquiv c).val (C.subsequence c n))
       (C.ultrafilter c)
       (@nhds (I →₀ ℤ) C.initialTopology
         (Finsupp.single (C.codeIndex c) (1 : ℤ))) := by
@@ -126,7 +126,7 @@ theorem positiveCone_hasWallaceLimitProperty (C : SeparationPackage I) :
   intro s hs _hscone
   let encoded : InjectiveSequence' (I →₀ ℤ) := ⟨s, hs⟩
   let c : C.Code := C.codeEquiv.symm encoded
-  have hcoded : (C.codeEquiv c).1 = s := by
+  have hcoded : (C.codeEquiv c).val = s := by
     exact congrArg Subtype.val (C.codeEquiv.apply_symm_apply encoded)
   refine ⟨C.subsequence c, Finsupp.single (C.codeIndex c) 1, C.ultrafilter c,
     C.subsequence_strictMono c, single_one_mem_positiveCone I (C.codeIndex c),

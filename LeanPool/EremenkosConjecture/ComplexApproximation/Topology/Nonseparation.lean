@@ -208,7 +208,7 @@ theorem isConnected_compl_image_domain_homeomorph
     IsConnected ((fun z : U => (e z : ℂ)) '' ((↑) ⁻¹' K))ᶜ := by
   let φ : U → ℂ := fun z => (e z : ℂ)
   let L : Set ℂ := φ '' ((↑) ⁻¹' K)
-  have hφ : Continuous φ := continuous_subtype_val.comp e.continuous
+  have hφ : Continuous φ := continuous_subtypeVal.comp e.continuous
   have hφinj : Injective φ := Subtype.val_injective.comp e.injective
   have hLK : IsCompact L :=
     (Topology.IsInducing.subtypeVal.isCompact_preimage' hK

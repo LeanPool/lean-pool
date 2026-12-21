@@ -49,7 +49,7 @@ lemma continuous_transversal : Continuous (transversal : Gates X → _) := by
   refine continuous_finsetProd _ fun i _ => ?_
   have hi : Continuous fun g : Gates X => g i := continuous_apply i
   have hv : Continuous fun g : Gates X => ((g i : Matrix (X i) (X i) ℂ)) :=
-    continuous_subtype_val.comp hi
+    continuous_subtypeVal.comp hi
   exact hv.matrix_elem (x i) (y i)
 
 /-- The **logical** transversal gates of a code: a subgroup of the transversal gates. -/

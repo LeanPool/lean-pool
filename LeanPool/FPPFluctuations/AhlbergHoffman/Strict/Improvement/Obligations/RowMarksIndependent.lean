@@ -58,7 +58,7 @@ theorem row_marks_independent.{v} (l σ d₀ d : ℝ) (hl : 0 ≤ l) (hσ : 0 < 
     ∃ col : ℤ × ℤ → Fin (2 * M),
       ∀ r : Fin (2 * M),
         iIndepSet (fun p : {p : ℤ × ℤ // col p = r} =>
-          {ω | t < |(∑ i ∈ Finset.Ico (p.1.1 * (b : ℤ)) (p.1.1 * (b : ℤ) + (b : ℤ)), W i p.1.2 ω) /
+          {ω | t < |(∑ i ∈ Finset.Ico (p.val.1 * (b : ℤ)) (p.val.1 * (b : ℤ) + (b : ℤ)), W i p.val.2 ω) /
             (b : ℝ) - mbar|}) P := by
   classical
   have hMpos : 0 < M := by
@@ -69,17 +69,17 @@ theorem row_marks_independent.{v} (l σ d₀ d : ℝ) (hl : 0 ≤ l) (hσ : 0 < 
   have hle : ∀ j, m j ≤ ‹MeasurableSpace Ω› := fun j => (hξm j).comap_le
   have hind : iIndep m P := (iIndepFun_iff_iIndep (fun j => inferInstance) ξ P).1 hξ
   let S : {p : ℤ × ℤ // RowMarksIndependentAux.col M hMpos p = r} → Set ι :=
-    fun p => RowMarksIndependentAux.blockRegion loc l σ d b p.1
+    fun p => RowMarksIndependentAux.blockRegion loc l σ d b p.val
   have hS : Pairwise fun p p' => Disjoint (S p) (S p') := fun p p' hpp' =>
     RowMarksIndependentAux.disjoint_blockRegion_of_col_eq loc hσ hd₀ hdd hM hMpos hb
-      (fun h => hpp' (Subtype.ext h)) (p.2.trans p'.2.symm)
+      (fun h => hpp' (Subtype.ext h)) (p.property.trans p'.property.symm)
   have hgroup := WorldLawIndep.iIndep_iSup_of_pairwise_disjoint hle hind S hS
   rw [iIndepSet_iff_iIndep]
   refine iIndep_of_iIndep_of_le hgroup fun p => MeasurableSpace.generateFrom_le ?_
   rintro _ rfl
-  refine RowMarksIndependentAux.measurableSet_mark (m := ⨆ j ∈ S p, m j) (W · p.1.2) _ _ _ mbar t ?_
+  refine RowMarksIndependentAux.measurableSet_mark (m := ⨆ j ∈ S p, m j) (W · p.val.2) _ _ _ mbar t ?_
   intro i hi
-  refine (hW i p.1.2).mono (iSup₂_mono' fun j hj => ⟨j, ?_, le_rfl⟩) le_rfl
+  refine (hW i p.val.2).mono (iSup₂_mono' fun j hj => ⟨j, ?_, le_rfl⟩) le_rfl
   exact mem_iUnion₂.2 ⟨i, hi, hj⟩
 
 end AhlbergHoffman.Strict.Improvement

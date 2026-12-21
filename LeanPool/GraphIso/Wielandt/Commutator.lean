@@ -90,7 +90,7 @@ theorem isThreeCycle_commutatorElement {x y : Perm α} (h1 : #(x.support ∩ y.s
   have hle := card_support_commutatorElement_le x y
   rw [h1] at hle
   have h2 := two_le_card_support_of_ne_one hne
-  rw [← card_support_eq_three_iff]
+  rw [← card_supportFinset_eq_three_iff]
   rcases (show #⁅x, y⁆.support = 2 ∨ #⁅x, y⁆.support = 3 by omega) with h | h
   · have hs := (card_support_eq_two.mp h).sign_eq
     rw [sign_commutatorElement] at hs

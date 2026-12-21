@@ -289,7 +289,7 @@ theorem dissection_additive [FiniteDimensional ℝ E] [Nontrivial E] {A : Type*}
         exact interior_biUnion_empty _ _ (fun k => (hpoly k).isClosed)
           (fun k => (hdich k).resolve_left (hno k))
       obtain ⟨k0, hk0⟩ := hex
-      have hne : (interior (P ∩ C)).Nonempty := Set.nonempty_iff_ne_empty.2 hint
+      have hne : (interior (P ∩ C)).Nonempty := Set.ne_empty_iff_nonempty.2 hint
       have huniq : ∀ k, k ≠ k0 → ¬ C ⊆ p k := by
         intro k hk hCk
         obtain ⟨x, hx⟩ := hne

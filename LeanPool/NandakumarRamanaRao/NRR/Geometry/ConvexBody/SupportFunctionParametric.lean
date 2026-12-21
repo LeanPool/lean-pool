@@ -174,7 +174,7 @@ theorem supportFunction_continuous_family_on_unit_directions
     {K : α → ConvexBody E} (hK : SupportFunctionContinuousFamily K) :
     Continuous fun p : α × (Metric.sphere (0 : E) 1) =>
       supportFunction (K p.1) (p.2 : E) :=
-  hK.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  hK.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
 
 end ConvexBody
 

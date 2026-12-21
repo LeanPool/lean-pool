@@ -55,7 +55,7 @@ lemma continuous_weakToWeakDual : Continuous (weakToWeakDual (𝕜 := 𝕜) (E :
     (g := weakToWeakDual (𝕜 := 𝕜) (E := E)) ?_
   intro y
   have h_eval : Continuous (fun x : WeakSpace 𝕜 E => (InnerProductSpace.toDual 𝕜 E y) x) := by
-    have h := WeakBilin.eval_continuous (B := (topDualPairing 𝕜 E).flip)
+    have h := LinearMap.IsWeak.continuous_eval (B := (topDualPairing 𝕜 E).flip)
       (y := (InnerProductSpace.toDual 𝕜 E y))
     exact h
   have h_conj : Continuous (fun z : 𝕜 => star z) := by
@@ -124,7 +124,7 @@ lemma continuous_weakDualToWeak : Continuous (weakDualToWeak (𝕜 := 𝕜) (E :
   have h_eval :
       Continuous (fun f : WeakDual 𝕜 E => f ((InnerProductSpace.toDual 𝕜 E).symm l)) := by
     simpa using
-      (WeakDual.eval_continuous (𝕜 := 𝕜) (E := E) ((InnerProductSpace.toDual 𝕜 E).symm l))
+      (WeakDual.continuous_eval (𝕜 := 𝕜) (E := E) ((InnerProductSpace.toDual 𝕜 E).symm l))
   have h_conj : Continuous (fun z : 𝕜 => (starRingEnd 𝕜) z) := by
     have h : (fun z : 𝕜 => (starRingEnd 𝕜) z) = fun z : 𝕜 => star z := by
       simp_all

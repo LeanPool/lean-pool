@@ -75,11 +75,11 @@ theorem measurableSet_all_bad_sites
   classical
   have hEvent :
       {ω : Ω | ∀ v ∈ S, ω ∉ G v} =
-        ⋂ v : {u : ℕ × ℕ // u ∈ S}, (G v.1)ᶜ := by
+        ⋂ v : {u : ℕ × ℕ // u ∈ S}, (G v.val)ᶜ := by
     ext ω
     simp
   rw [hEvent]
-  exact MeasurableSet.iInter (fun v => (hG v.1).compl)
+  exact MeasurableSet.iInter (fun v => (hG v.val).compl)
 
 /-- For a finite set of sites, the probability that no event `G v` occurs is at most `ζ` raised to
 the number of sites, when the events of sites at distance greater than `k` are independent.
@@ -92,7 +92,7 @@ theorem measure_all_bad_sites_le_pow
     (hSeparatedIndep : ∀ T : Finset (ℕ × ℕ),
       (∀ u ∈ T, ∀ v ∈ T, u ≠ v →
         k < Nat.dist u.1 v.1 ∨ k < Nat.dist u.2 v.2) →
-      iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.1) P)
+      iIndepSet (fun v : {u : ℕ × ℕ // u ∈ T} => G v.val) P)
     (S : Finset (ℕ × ℕ))
     (hS : ∀ u ∈ S, ∀ v ∈ S, u ≠ v →
       k < Nat.dist u.1 v.1 ∨ k < Nat.dist u.2 v.2) :
@@ -100,23 +100,23 @@ theorem measure_all_bad_sites_le_pow
   classical
   have hEvent :
       {ω : Ω | ∀ v ∈ S, ω ∉ G v} =
-        ⋂ v : {u : ℕ × ℕ // u ∈ S}, (G v.1)ᶜ := by
+        ⋂ v : {u : ℕ × ℕ // u ∈ S}, (G v.val)ᶜ := by
     ext ω
     simp
   have hProduct := measureReal_iInter_compl_eq_prod_of_indep P
-    (fun v : {u : ℕ × ℕ // u ∈ S} => G v.1) (hSeparatedIndep S hS)
+    (fun v : {u : ℕ × ℕ // u ∈ S} => G v.val) (hSeparatedIndep S hS)
   calc
     P.real {ω : Ω | ∀ v ∈ S, ω ∉ G v} =
-        ∏ v : {u : ℕ × ℕ // u ∈ S}, P.real ((G v.1)ᶜ) := by
+        ∏ v : {u : ℕ × ℕ // u ∈ S}, P.real ((G v.val)ᶜ) := by
           rw [hEvent]
           exact hProduct
     _ ≤ ∏ v : {u : ℕ × ℕ // u ∈ S}, ζ := by
       exact Finset.prod_le_prod₀
         (s := Finset.univ)
-        (f := fun v : {u : ℕ × ℕ // u ∈ S} => P.real ((G v.1)ᶜ))
+        (f := fun v : {u : ℕ × ℕ // u ∈ S} => P.real ((G v.val)ᶜ))
         (g := fun _ => ζ)
         (by intro v hv; exact measureReal_nonneg)
-        (by intro v hv; exact hMarginal v.1)
+        (by intro v hv; exact hMarginal v.val)
     _ = ζ ^ S.card := by simp
 
 end LPPDifferentiability

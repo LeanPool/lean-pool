@@ -154,7 +154,7 @@ noncomputable def intValuedBasis : Module.Basis ℕ ℤ intValued :=
   Module.Basis.mk (v := fun n ↦ ⟨Ring.choose X n, choose_X_mem_intValued n⟩)
     linearIndependent_choose_X_intValued
     (fun P _ ↦ by
-      obtain ⟨c, hc⟩ := exists_eq_sum_intCast_smul_choose fun m ↦ P.2 m
+      obtain ⟨c, hc⟩ := exists_eq_sum_intCast_smul_choose fun m ↦ P.property m
       have : P = ∑ k ∈ range ((P : ℚ[X]).natDegree + 1),
           c k • (⟨Ring.choose X k, choose_X_mem_intValued k⟩ : intValued) := by
         refine Subtype.ext (hc.trans ?_)

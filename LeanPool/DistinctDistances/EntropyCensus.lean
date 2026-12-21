@@ -522,7 +522,7 @@ theorem collinear_subset_perpBisector {a b : Point} {s : Set Point}
     Collinear ℝ s := by
   classical
   have : FiniteDimensional ℝ (vectorSpan ℝ s) :=
-    finiteDimensional_vectorSpan_of_finite ℝ (Set.toFinite s)
+    finite_vectorSpan_of_finite ℝ (Set.toFinite s)
   rw [collinear_iff_finrank_le_one]
   have hspan_le : vectorSpan ℝ s ≤ (AffineSubspace.perpBisector a b).direction := by
     rw [← direction_affineSpan]

@@ -41,8 +41,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- Inclusion, bundling `toFun`, `continuous_toFun`. -/
 noncomputable def inclusion (c : ℂ) {ρ σ : ℝ} (h : ρ ≤ σ) : C(Disk c ρ, Disk c σ) where
-  toFun z := ⟨z.1, closedBall_subset_closedBall h z.2⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  toFun z := ⟨z.val, closedBall_subset_closedBall h z.property⟩
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 /-- Restriction linear, bundling `toFun`, `map_add`, `map_smul`. -/
 def restrictionLinear (c : ℂ) {ρ σ : ℝ} (h : ρ ≤ σ) :
@@ -67,7 +67,7 @@ def restrictionCLM (c : ℂ) {ρ σ : ℝ} (h : ρ ≤ σ) :
 
 @[simp] theorem restrictionCLM_apply (c : ℂ) {ρ σ : ℝ} (h : ρ ≤ σ)
     (f : C(Disk c σ, E)) (z : Disk c ρ) :
-    restrictionCLM (E := E) c h f z = f ⟨z.1, closedBall_subset_closedBall h z.2⟩ := rfl
+    restrictionCLM (E := E) c h f z = f ⟨z.val, closedBall_subset_closedBall h z.property⟩ := rfl
 
 theorem restrictionCLM_comp (c : ℂ) {r ρ σ : ℝ} (h₁ : r ≤ ρ) (h₂ : ρ ≤ σ) :
     (restrictionCLM (E := E) c h₁).comp (restrictionCLM (E := E) c h₂) =
@@ -82,21 +82,21 @@ theorem offset_ne_zero {δ : ℝ} (hδ : 0 < δ) (θ : ℝ) : circleMap 0 δ θ 
   exact hδ.ne' hn
 
 theorem translated_mem (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ)
-    (z : Disk c ρ) (θ : ℝ) : z.1 + circleMap 0 (σ - ρ) θ ∈ closedBall c σ := by
-  change dist (z.1 + circleMap 0 (σ - ρ) θ) c ≤ σ
+    (z : Disk c ρ) (θ : ℝ) : z.val + circleMap 0 (σ - ρ) θ ∈ closedBall c σ := by
+  change dist (z.val + circleMap 0 (σ - ρ) θ) c ≤ σ
   calc
-    dist (z.1 + circleMap 0 (σ - ρ) θ) c ≤
-      dist (z.1 + circleMap 0 (σ - ρ) θ) z.1 + dist z.1 c := dist_triangle _ _ _
-    _ = ‖circleMap 0 (σ - ρ) θ‖ + dist z.1 c := by simp only [dist_eq_norm, add_sub_cancel_left,
+    dist (z.val + circleMap 0 (σ - ρ) θ) c ≤
+      dist (z.val + circleMap 0 (σ - ρ) θ) z.val + dist z.val c := dist_triangle _ _ _
+    _ = ‖circleMap 0 (σ - ρ) θ‖ + dist z.val c := by simp only [dist_eq_norm, add_sub_cancel_left,
         norm_circleMap_zero]
-    _ ≤ ‖circleMap 0 (σ - ρ) θ‖ + ρ := add_le_add_right z.2 _
+    _ ≤ ‖circleMap 0 (σ - ρ) θ‖ + ρ := add_le_add_right z.property _
     _ = σ := by rw [norm_circleMap_zero, abs_of_pos (sub_pos.mpr hgap)]; ring
 
 /-- Sample, bundling `toFun`, `continuous_toFun`. -/
 def sample (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ) (θ : ℝ) :
     C(Disk c ρ, Disk c σ) where
-  toFun z := ⟨z.1 + circleMap 0 (σ - ρ) θ, translated_mem c hgap z θ⟩
-  continuous_toFun := (continuous_subtype_val.add continuous_const).subtype_mk _
+  toFun z := ⟨z.val + circleMap 0 (σ - ρ) θ, translated_mem c hgap z θ⟩
+  continuous_toFun := (continuous_subtypeVal.add continuous_const).subtype_mk _
 
 /-- Weight, given by `I / circleMap 0 δ θ`. -/
 def weight (δ θ : ℝ) : ℂ := I / circleMap 0 δ θ
@@ -116,7 +116,7 @@ theorem continuous_integrand (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ)
     (f : C(Disk c σ, E)) : Continuous (integrand c hgap f) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun p : ℝ × Disk c ρ =>
-    weight (σ - ρ) p.1 • f ⟨p.2.1 + circleMap 0 (σ - ρ) p.1,
+    weight (σ - ρ) p.1 • f ⟨p.2.val + circleMap 0 (σ - ρ) p.1,
       translated_mem c hgap p.2 p.1⟩)
   apply ((continuous_weight (sub_pos.mpr hgap)).comp continuous_fst).smul
   exact f.continuous.comp ((continuous_snd.subtype_val.add
@@ -206,7 +206,7 @@ theorem derivativeCLM_apply_integral (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ)
       ∫ θ : ℝ in (0)..(2 * Real.pi),
         weight (σ - ρ) θ • f (sample c hgap θ z) := by
   change cauchyMap c hgap f z = _
-  rw [cauchyMap, ContinuousMap.smul_apply]
+  rw [cauchyMap, smul_apply]
   congr 1
   have hi : IntervalIntegrable (integrand c hgap f) volume 0 (2 * Real.pi) :=
     (continuous_integrand c hgap f).intervalIntegrable _ _
@@ -219,7 +219,7 @@ theorem ball_subset_outer (c : ℂ) {ρ σ : ℝ} (z : Disk c ρ) :
   change dist w c < σ
   calc
     dist w c ≤ dist w (z : ℂ) + dist (z : ℂ) c := dist_triangle _ _ _
-    _ < (σ - ρ) + ρ := add_lt_add_of_lt_of_le hw z.2
+    _ < (σ - ρ) + ρ := add_lt_add_of_lt_of_le hw z.property
     _ = σ := by ring
 
 omit [CompleteSpace E] in

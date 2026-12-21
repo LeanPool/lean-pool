@@ -139,7 +139,7 @@ lemma rank_lt {X Y : C} (h : DirectRel C X Y) : rank X < rank Y :=
 
 /-- The rank of `X` is the supremum of the successors of the ranks of the `Y` with a
 non-identity morphism `Y ⟶ X`. -/
-lemma rank_eq (X : C) : rank X = ⨆ Y : { Y // DirectRel C Y X }, Order.succ (rank Y.1) :=
+lemma rank_eq (X : C) : rank X = ⨆ Y : { Y // DirectRel C Y X }, Order.succ (rank Y.val) :=
   haveI : WellFounded (DirectRel C) := IsDirect.wellFounded
   WellFounded.rank_eq (DirectRel C) X
 
@@ -177,8 +177,8 @@ lemma IsDirect.rank_le_deg [IsDirect C]
   refine WellFounded.induction (C := fun X ↦ IsDirect.rank X ≤ (r.deg X : Ordinal))
     IsDirect.wellFounded X fun X ih ↦ ?_
   rw [IsDirect.rank_eq]
-  refine Ordinal.iSup_le fun Y ↦ Order.succ_le_of_lt ((ih Y.1 Y.2).trans_lt ?_)
-  exact_mod_cast deg_lt_of_directRel r Y.2
+  refine Ordinal.iSup_le fun Y ↦ Order.succ_le_of_lt ((ih Y.val Y.property).trans_lt ?_)
+  exact_mod_cast deg_lt_of_directRel r Y.property
 
 /-- **Layer 7.3.** A category has an `ℕ`-valued direct Reedy structure exactly when it is direct
 with every rank finite. -/

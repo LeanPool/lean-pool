@@ -50,7 +50,7 @@ Hilbert-choice witness for `∃ xₙ, φ`, exactly as in `skolem₁ωStructure` 
 the restricted family. -/
 noncomputable instance localSkolemStructure {M : Type w} [L.Structure M] [Nonempty M]
     (Γ : Set (Σ n, L.BoundedFormulaω Empty n)) : (localSkolem L Γ).Structure M where
-  funMap {_} φ x := Classical.epsilon fun a => φ.1.Realize (Empty.elim : Empty → M) (Fin.snoc x a)
+  funMap {_} φ x := Classical.epsilon fun a => φ.val.Realize (Empty.elim : Empty → M) (Fin.snoc x a)
   RelMap {_} r := r.elim
 
 /-- **Local Skolem axiom schema** (semantic form). If `∃ a, φ(x, a)` holds in `M`, then the
@@ -61,11 +61,11 @@ transport. -/
 theorem localSkolem_funMap_spec {M : Type w} [L.Structure M] [Nonempty M]
     {Γ : Set (Σ n, L.BoundedFormulaω Empty n)} {n : ℕ}
     (φ : (localSkolem L Γ).Functions n) (x : Fin n → M)
-    (h : ∃ a, φ.1.Realize (Empty.elim : Empty → M) (Fin.snoc x a)) :
-    φ.1.Realize (Empty.elim : Empty → M)
+    (h : ∃ a, φ.val.Realize (Empty.elim : Empty → M) (Fin.snoc x a)) :
+    φ.val.Realize (Empty.elim : Empty → M)
       (Fin.snoc x (Structure.funMap (L := localSkolem L Γ) φ x)) := by
-  change φ.1.Realize (Empty.elim : Empty → M)
-    (Fin.snoc x (Classical.epsilon fun a => φ.1.Realize (Empty.elim : Empty → M) (Fin.snoc x a)))
+  change φ.val.Realize (Empty.elim : Empty → M)
+    (Fin.snoc x (Classical.epsilon fun a => φ.val.Realize (Empty.elim : Empty → M) (Fin.snoc x a)))
   exact Classical.epsilon_spec h
 
 /-- The full (all-arity) function-symbol type of `localSkolem L Γ` is countable when `Γ` is. -/
@@ -73,7 +73,7 @@ theorem localSkolem_sigma_functions_countable (Γ : Set (Σ n, L.BoundedFormula�
     (hΓ : Γ.Countable) : Countable (Σ n, (localSkolem L Γ).Functions n) := by
   have : Countable ↥Γ := hΓ.to_subtype
   have hinj : Function.Injective
-      (fun p : (Σ n, (localSkolem L Γ).Functions n) => (⟨⟨p.1 + 1, p.2.1⟩, p.2.2⟩ : ↥Γ)) := by
+      (fun p : (Σ n, (localSkolem L Γ).Functions n) => (⟨⟨p.1 + 1, p.2.val⟩, p.2.property⟩ : ↥Γ)) := by
     rintro ⟨na, φa, ha⟩ ⟨nb, φb, hb⟩ h
     simp only [Subtype.mk.injEq, Sigma.mk.injEq] at h
     obtain ⟨hn, hφ⟩ := h

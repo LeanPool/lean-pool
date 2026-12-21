@@ -492,11 +492,11 @@ theorem smat_contraction_in_simplex
           edist (smatAsOperator P x) (smatAsOperator P y)
         _ = edist (WithLp.toLp 1 (x.val.ofLp ᵥ* P)) (WithLp.toLp 1 (y.val.ofLp ᵥ* P)) := rfl
         _ = ‖WithLp.toLp 1 (x.val.ofLp ᵥ* P - y.val.ofLp ᵥ* P)‖₊ := by
-            rw [edist_nndist]
+            rw [eDist_nnDist]
             simp only [nnDist_eq_nnNorm, ← WithLp.toLp_sub]
         _ ≤ K * ‖x.val - y.val‖₊ := by exact_mod_cast hxynorm
         _ = K * edist x.val y.val := by
-            simp [edist_nndist, nnDist_eq_nnNorm]
+            simp [eDist_nnDist, nnDist_eq_nnNorm]
         _ = K * edist x y := by rfl
       case hKlt1 =>
         unfold K

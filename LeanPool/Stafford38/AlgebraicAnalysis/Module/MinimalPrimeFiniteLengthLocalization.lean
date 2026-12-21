@@ -133,7 +133,7 @@ theorem maximalIdeal_le_radical_map_annihilator
   rintro q ⟨hmap, hqprime⟩
   obtain ⟨hcomapPrime, hcomapLe⟩ :=
     ((IsLocalization.AtPrime.orderIsoOfPrime
-      (Localization P.primeCompl) P) ⟨q, hqprime⟩).2
+      (Localization P.primeCompl) P) ⟨q, hqprime⟩).property
   rw [Ideal.map_le_iff_le_comap] at hmap ⊢
   exact hP.2 ⟨hcomapPrime, hmap⟩ hcomapLe
 

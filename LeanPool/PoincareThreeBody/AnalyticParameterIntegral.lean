@@ -54,7 +54,7 @@ theorem hasFPowerSeriesOnBall_integral_of_uniform
     · intro degree
       exact mul_le_mul_of_nonneg_right
         (norm_integral_le_integral_norm (fun parameter ↦ series parameter degree))
-        (pow_nonneg radius.2 degree)
+        (pow_nonneg radius.val_nonneg degree)
   · intro displacement hdisplacement
     have hnorm : ‖displacement‖ < (radius : ℝ) := by
       simpa [Metric.mem_eball, edist_dist] using hdisplacement

@@ -87,7 +87,7 @@ theorem val_aeval_le_one (hk : ∀ a : k, v (algebraMap k L a) ≤ 1) {T : L} (h
   | add p q hp hq => rw [map_add]; exact (v.map_add _ _).trans (max_le hp hq)
   | monomial n a =>
     rw [aeval_monomial, map_mul, map_pow]
-    exact mul_le_one' (hk a) (pow_le_one' hT n)
+    exact mul_le_one (hk a) (pow_le_one hT n)
 
 theorem val_aeval_eq_one (hk : ∀ a : k, v (algebraMap k L a) ≤ 1)
     (hk1 : ∀ a : k, a ≠ 0 → v (algebraMap k L a) = 1) {T : L} (hT : v T < 1)
@@ -221,7 +221,7 @@ theorem valinf_draft (M : ℕ) [NeZero M]
           exact (_root_.map_ne_zero E).mpr hrz
         have : 1 < Valued.v (E c) := by
           rw [hEc, map_div₀, h1, one_div]
-          exact (one_lt_inv₀ (zero_lt_iff.mpr h3)).mpr h2
+          exact (one_lt_inv₀ (pos_iff_ne_zero.mpr h3)).mpr h2
         exact not_lt_of_ge hpole this
     · exact ⟨p, r, hr0, hc₀⟩
   · exact ⟨p, r, hr, hc₀⟩
@@ -259,7 +259,7 @@ theorem N3Prep.exists_monic_eval_eq_zero_coeff_mem_fixedField
     have h1 : E ((∏ h : H, (X - C ((h : K ≃ₐ[F] K) z))).coeff i) = (Q.map S.subtype).coeff i := by
       rw [← hmapE, Polynomial.coeff_map, RingHom.coe_coe]
     rw [h1, Polynomial.coeff_map]
-    exact (Q.coeff i).2
+    exact (Q.coeff i).property
 
 theorem solution
     (M : ℕ) [NeZero M]

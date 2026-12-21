@@ -42,7 +42,7 @@ variable {K : Type*} [Field K]
 parameter. -/
 def laurentSeriesWronskian {n : ℕ} (f : Fin n → LaurentSeries K) :
     Matrix (Fin n) (Fin n) (LaurentSeries K) :=
-  fun i j ↦ ((LaurentSeries.derivative K)^[i.1]) (f j)
+  fun i j ↦ ((LaurentSeries.derivative K)^[i.val]) (f j)
 
 /-- Apply a constant scalar matrix to the columns of a Laurent-series family. -/
 def laurentSeriesColumnCombination {n : ℕ}

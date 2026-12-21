@@ -52,7 +52,7 @@ theorem trdeg_adjoin_le_one_of_isAlgebraic_adjoin_trdeg_le_one_of_adjoin_singlet
     constructor
     intro y
     refine IsAlgebraic.of_ringHom_of_comp_eq (f := (e : _ →+* _))
-      (g := (B.val : ↥B →+* L)) (halg y y.2) e.surjective Subtype.val_injective ?_
+      (g := (B.val : ↥B →+* L)) (halg y y.property) e.surjective Subtype.val_injective ?_
     ext c
     rfl
   simpa using Algebra.IsAlgebraic.trdeg_le_cardinalMk K ({x'} : Set ↥B)

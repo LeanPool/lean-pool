@@ -440,7 +440,7 @@ private lemma mul_le_lres_of_le_weak_L (α β : AspPerm)
   by_cases hhi₀_empty : lres_hi_error α β a b l₀ = ∅
   · exact hle_of_errors_empty l₀ hlo₀ hhi₀_empty
   · have hhi₀ : 0 < (lres_hi_error α β a b l₀).card :=
-      Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hhi₀_empty)
+      Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mpr hhi₀_empty)
     let H := lres_hi_error α β a b l₀
     let n := H.max' (Finset.card_pos.mp hhi₀)
     have hnH : n ∈ H := Finset.max'_mem H (Finset.card_pos.mp hhi₀)

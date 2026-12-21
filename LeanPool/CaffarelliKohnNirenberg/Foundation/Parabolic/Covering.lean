@@ -181,25 +181,25 @@ private lemma hausdorff_covering_diameter_integral_le_1 :
     diameter_le K n i
   have hε0 : (ε : ℝ≥0∞) ≠ 0 := ENNReal.coe_ne_zero.mpr hε.ne'
   have hεtop : (ε : ℝ≥0∞) ≠ ∞ := ENNReal.coe_ne_top
-  have hmul : (ε : ℝ≥0∞) * ENNReal.ofReal (radius n i.1) ≤
+  have hmul : (ε : ℝ≥0∞) * ENNReal.ofReal (radius n i.val) ≤
       ∫⁻ y in cylinder n i, g y :=
-    (radius_spec n i.1).2.2.2.le
-  have hfactor : (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.1) =
-      K * ((ε : ℝ≥0∞) * ENNReal.ofReal (radius n i.1)) := by
+    (radius_spec n i.val).2.2.2.le
+  have hfactor : (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.val) =
+      K * ((ε : ℝ≥0∞) * ENNReal.ofReal (radius n i.val)) := by
     dsimp [K]
     rw [ENNReal.div_eq_inv_mul]
     calc
-      (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.1) =
-          1 * ((10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.1)) := by simp
+      (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.val) =
+          1 * ((10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.val)) := by simp
       _ = ((ε : ℝ≥0∞)⁻¹ * (ε : ℝ≥0∞)) *
-          ((10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.1)) := by
+          ((10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.val)) := by
         rw [ENNReal.inv_mul_cancel hε0 hεtop]
       _ = ((ε : ℝ≥0∞)⁻¹ * (10 : ℝ≥0∞)) *
-          ((ε : ℝ≥0∞) * ENNReal.ofReal (radius n i.1)) := by ac_rfl
+          ((ε : ℝ≥0∞) * ENNReal.ofReal (radius n i.val)) := by ac_rfl
   calc
-    ediam (enlarged n i) ≤ (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.1) :=
+    ediam (enlarged n i) ≤ (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.val) :=
       diameter_le n i
-    _ = K * ((ε : ℝ≥0∞) * ENNReal.ofReal (radius n i.1)) := hfactor
+    _ = K * ((ε : ℝ≥0∞) * ENNReal.ofReal (radius n i.val)) := hfactor
     _ ≤ K * (∫⁻ y in cylinder n i, g y) :=
       mul_le_mul_of_nonneg_left hmul bot_le
 
@@ -249,12 +249,12 @@ private lemma hausdorff_covering_hausdorff_bound_2 :
         ENNReal.ofReal (1 / ((n + 1 : ℕ) : ℝ)) := by
     filter_upwards [] with n i
     calc
-      ediam (enlarged n i) ≤ (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.1) :=
+      ediam (enlarged n i) ≤ (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.val) :=
         diameter_le n i
       _ ≤ (10 : ℝ≥0∞) * ENNReal.ofReal
           (1 / ((n + 1 : ℕ) : ℝ)) := by
         exact mul_le_mul_of_nonneg_left (ENNReal.ofReal_le_ofReal
-          (radius_spec n i.1).2.1.le) bot_le
+          (radius_spec n i.val).2.1.le) bot_le
   have hcover : ∀ᶠ (n : ℕ) in atTop, S ⊆ ⋃ i : index n, enlarged n i := by
     filter_upwards [] with n
     intro z hz
@@ -288,16 +288,16 @@ theorem parabolicHausdorffMeasure_one_le_integral_of_small_cylinders
     Classical.choose (hsmall z z.property n)
   have radius_spec (n : ℕ) (z : S) :
       0 < radius n z ∧ radius n z < 1 / ((n + 1 : ℕ) : ℝ) ∧
-        parabolicCylinder z.1.1 z.1.2 (radius n z) ⊆ U ∧
+        parabolicCylinder z.val.1 z.val.2 (radius n z) ⊆ U ∧
           (ε : ℝ≥0∞) * ENNReal.ofReal (radius n z) <
-            ∫⁻ y in parabolicCylinder z.1.1 z.1.2 (radius n z), g y := by
+            ∫⁻ y in parabolicCylinder z.val.1 z.val.2 (radius n z), g y := by
     exact Classical.choose_spec (hsmall z z.property n)
   let center : ℕ → S → ParabolicPoint := fun n z =>
-    (z.1.1, z.1.2 - (radius n z) ^ 2 / 2)
+    (z.val.1, z.val.2 - (radius n z) ^ 2 / 2)
   let ball : ℕ → S → Set ParabolicPoint := fun n z =>
     coveringParabolicMetricBall (center n z) (radius n z)
-  have ball_mem (n : ℕ) (z : S) : z.1 ∈ ball n z := by
-    have hzc : z.1 ∈ parabolicCylinder z.1.1 z.1.2 (radius n z) := by
+  have ball_mem (n : ℕ) (z : S) : z.val ∈ ball n z := by
+    have hzc : z.val ∈ parabolicCylinder z.val.1 z.val.2 (radius n z) := by
       rcases z with ⟨⟨x, t⟩, hz⟩
       change vec3EuclideanNorm (x - x) < radius n ⟨(x, t), hz⟩ ∧
         t - (radius n ⟨(x, t), hz⟩) ^ 2 < t ∧ t ≤ t
@@ -308,7 +308,7 @@ theorem parabolicHausdorffMeasure_one_le_integral_of_small_cylinders
     simpa [ball, center] using
       (parabolicCylinder_subset_metricBall (radius_spec n z).1 hzc)
   have ball_nonempty (n : ℕ) (z : S) : (ball n z).Nonempty :=
-    ⟨z.1, ball_mem n z⟩
+    ⟨z.val, ball_mem n z⟩
   have radius_le_one (n : ℕ) (z : S) : radius n z ≤ 1 := by
     have hden : 0 < ((n + 1 : ℕ) : ℝ) := by positivity
     have hfrac : 1 / ((n + 1 : ℕ) : ℝ) ≤ 1 := by
@@ -344,16 +344,16 @@ theorem parabolicHausdorffMeasure_one_le_integral_of_small_cylinders
     · intro z hz
       simpa [ball] using ball_nonempty n z
   let cylinder : ∀ n, index n → Set ParabolicPoint := fun n i =>
-    parabolicCylinder i.1.1.1 i.1.1.2 (radius n i.1)
+    parabolicCylinder i.val.val.1 i.val.val.2 (radius n i.val)
   let enlarged : ∀ n, index n → Set ParabolicPoint := fun n i =>
-    coveringParabolicMetricBall (center n i.1) (5 * radius n i.1)
+    coveringParabolicMetricBall (center n i.val) (5 * radius n i.val)
   have cylinder_measurable (n : ℕ) (i : index n) :
       MeasurableSet (cylinder n i) := by
     exact measurableSet_parabolicCylinder _ _ _
   have cylinder_subset_ball (n : ℕ) (i : index n) :
-      cylinder n i ⊆ ball n i.1 := by
+      cylinder n i ⊆ ball n i.val := by
     simpa [cylinder, ball, center] using
-      (parabolicCylinder_subset_metricBall (radius_spec n i.1).1)
+      (parabolicCylinder_subset_metricBall (radius_spec n i.val).1)
   have cylinder_disjoint (n : ℕ) {i j : index n} (hij : i ≠ j) :
       Disjoint (cylinder n i) (cylinder n j) := by
     apply Set.disjoint_of_subset (cylinder_subset_ball n i) (cylinder_subset_ball n j)
@@ -363,7 +363,7 @@ theorem parabolicHausdorffMeasure_one_le_integral_of_small_cylinders
     exact Subtype.ext hij'
   have cylinder_subset_U (n : ℕ) (i : index n) :
       cylinder n i ⊆ U := by
-    exact (radius_spec n i.1).2.2.1
+    exact (radius_spec n i.val).2.2.1
   have sum_integral_le (n : ℕ) :
       (∑' i : index n, ∫⁻ y in cylinder n i, g y) ≤ ∫⁻ y in U, g y := by
     calc
@@ -380,19 +380,19 @@ theorem parabolicHausdorffMeasure_one_le_integral_of_small_cylinders
         rcases mem_iUnion.mp hy with ⟨i, hi⟩
         exact cylinder_subset_U n i hi
   have diameter_le (n : ℕ) (i : index n) :
-      ediam (enlarged n i) ≤ (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.1) := by
+      ediam (enlarged n i) ≤ (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.val) := by
     calc
-      ediam (enlarged n i) ≤ ENNReal.ofReal (2 * (5 * radius n i.1)) := by
-        exact parabolicMetricBall_ediam_le (center n i.1) (5 * radius n i.1)
-      _ = (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.1) := by
-        rw [show 2 * (5 * radius n i.1) = 10 * radius n i.1 by ring]
+      ediam (enlarged n i) ≤ ENNReal.ofReal (2 * (5 * radius n i.val)) := by
+        exact parabolicMetricBall_ediam_le (center n i.val) (5 * radius n i.val)
+      _ = (10 : ℝ≥0∞) * ENNReal.ofReal (radius n i.val) := by
+        rw [show 2 * (5 * radius n i.val) = 10 * radius n i.val by ring]
         rw [ENNReal.ofReal_mul (by norm_num)]
         norm_num
   let K : ℝ≥0∞ := (10 : ℝ≥0∞) / (ε : ℝ≥0∞)
   have diameter_integral_le (n : ℕ) (i : index n) := @hausdorff_covering_diameter_integral_le_1 g
     U S ε hε radius radius_spec center vitali diameter_le n i
   have enlarged_contains (n : ℕ) (a : S) :
-      a.1 ∈ ⋃ i : index n, enlarged n i := by
+      a.val ∈ ⋃ i : index n, enlarged n i := by
     obtain ⟨b, hb, hab, hrad⟩ := (selected_spec n).2 a
     have hdist : @dist ParabolicPoint
         (PseudoMetricSpace.toDist (self := parabolicPseudoMetricSpace)) (center n a)

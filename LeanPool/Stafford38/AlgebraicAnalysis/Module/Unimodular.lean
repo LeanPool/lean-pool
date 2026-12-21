@@ -61,7 +61,7 @@ def unimodularSplitMap (φ : N →ₗ[R] R) (x : N) (hx : φ x = 1) :
 /-- The inverse map to `unimodularSplitMap`. -/
 def unimodularSplitMapInv (φ : N →ₗ[R] R) (x : N) :
     LinearMap.ker φ × R →ₗ[R] N :=
-  { toFun := fun y ↦ y.1.1 + y.2 • x
+  { toFun := fun y ↦ y.1.val + y.2 • x
     map_add' := by
       intro y z
       simp only [Prod.fst_add, Prod.snd_add, Submodule.coe_add, add_smul]
@@ -93,12 +93,12 @@ theorem unimodularSplitMap_right_inverse
     unimodularKernelProjection]
   apply Prod.ext
   · apply Subtype.ext
-    change y.1 + r • x - φ (y.1 + r • x) • x = y.1
-    rw [φ.map_add, φ.map_smul, LinearMap.mem_ker.mp y.2]
+    change y.val + r • x - φ (y.val + r • x) • x = y.val
+    rw [φ.map_add, φ.map_smul, LinearMap.mem_ker.mp y.property]
     simp [hx, smul_eq_mul]
   · simp only [  LinearMap.prod_apply]
-    change φ (y.1 + r • x) = r
-    rw [φ.map_add, φ.map_smul, LinearMap.mem_ker.mp y.2, hx]
+    change φ (y.val + r • x) = r
+    rw [φ.map_add, φ.map_smul, LinearMap.mem_ker.mp y.property, hx]
     simp [smul_eq_mul]
 
 /-- A unimodular element splits off a free rank-one factor. -/
@@ -145,8 +145,8 @@ theorem projective_ker_of_unimodular
   intro y
   apply Subtype.ext
   dsimp [unimodularKernelProjection]
-  change y.1 - φ y.1 • x = y.1
-  rw [LinearMap.mem_ker.mp y.2, zero_smul, sub_zero]
+  change y.val - φ y.val • x = y.val
+  rw [LinearMap.mem_ker.mp y.property, zero_smul, sub_zero]
 
 
 end AlgebraicAnalysis.Unimodular

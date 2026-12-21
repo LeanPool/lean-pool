@@ -138,7 +138,7 @@ theorem p11_prod_range_dist (q i : ℕ) (hi : i ≤ q) :
 theorem p11_prod_erase_nat (q : ℕ) (i : Fin (q + 1)) :
     ∏ j ∈ Finset.univ.erase i, |((i : ℕ) : ℝ) - ((j : ℕ) : ℝ)| =
       ((i : ℕ).factorial : ℝ) * ((q - (i : ℕ)).factorial : ℝ) := by
-  have hi : (i : ℕ) ≤ q := Nat.lt_succ_iff.1 i.2
+  have hi : (i : ℕ) ≤ q := Nat.lt_succ_iff.1 i.isLt
   set h : ℕ → ℕ := fun j => if j = (i : ℕ) then 1 else (if j < (i : ℕ) then (i : ℕ) - j else j - i)
     with hh
   have h1 : ∏ j ∈ Finset.univ.erase i, |((i : ℕ) : ℝ) - ((j : ℕ) : ℝ)| =
@@ -293,7 +293,7 @@ theorem scalar_sublevel {q : ℕ} (hq : 1 ≤ q) {a b beta eps : ℝ}
     · obtain ⟨t, ht, h0⟩ := p11_exists_node_zero hEc hne
       exact ⟨t, ht, by rw [h0, hi]; simp⟩
     · have hipos : (0 : ℝ) < (i : ℕ) := by exact_mod_cast Nat.pos_of_ne_zero hi
-      have hiq : ((i : ℕ) : ℝ) ≤ q := by exact_mod_cast Nat.lt_succ_iff.1 i.2
+      have hiq : ((i : ℕ) : ℝ) ≤ q := by exact_mod_cast Nat.lt_succ_iff.1 i.isLt
       refine p11_exists_node hEc hEab (by positivity) ?_
       rw [div_le_iff₀ hqpos]; nlinarith
   choose t htE htφ using hnode

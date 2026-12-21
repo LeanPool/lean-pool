@@ -74,7 +74,7 @@ theorem volume_nearestEven_fiber {r : ℝ} (hr : 0 < r) (a b : ℤ) :
     ext x
     rw [mem_ofPred_eq, nearestEven_eq_iff]
     simp only [mem_preimage, B, mem_pi, mem_univ, forall_const, round_eq_iff,
-      Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     constructor
     · rintro ⟨ha, hb⟩ i
       fin_cases i

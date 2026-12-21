@@ -64,27 +64,27 @@ private theorem isCompact_unitCoefficientSet : IsCompact (unitCoefficientSet H) 
 
 private def coefficientSesq (c : unitCoefficientSet H) : H →ₗ⋆[ℂ] H →ₗ[ℂ] ℂ where
   toFun x :=
-    { toFun := fun y => c.1 (x, y)
-      map_add' := fun y z => c.2.2.2.1 x y z
+    { toFun := fun y => c.val (x, y)
+      map_add' := fun y z => c.property.2.2.1 x y z
       map_smul' := fun a y => by
-        simpa only [smul_eq_mul, RingHom.id_apply] using c.2.2.2.2.1 a x y }
+        simpa only [smul_eq_mul, RingHom.id_apply] using c.property.2.2.2.1 a x y }
   map_add' x z := by
     ext y
-    exact c.2.1 x z y
+    exact c.property.1 x z y
   map_smul' a x := by
     ext y
-    exact c.2.2.1 a x y
+    exact c.property.2.1 a x y
 
 private def coefficientSesqContinuous (c : unitCoefficientSet H) : H →L⋆[ℂ] H →L[ℂ] ℂ :=
   (coefficientSesq c).mkContinuous₂ 1 (fun x y => by
-    change ‖c.1 (x, y)‖ ≤ 1 * ‖x‖ * ‖y‖
-    simpa only [one_mul] using c.2.2.2.2.2 x y)
+    change ‖c.val (x, y)‖ ≤ 1 * ‖x‖ * ‖y‖
+    simpa only [one_mul] using c.property.2.2.2.2 x y)
 
 private def coefficientOperator (c : unitCoefficientSet H) : H →L[ℂ] H :=
   InnerProductSpace.continuousLinearMapOfBilin (coefficientSesqContinuous c)
 
 private theorem coefficientOperator_inner (c : unitCoefficientSet H) (x y : H) :
-    inner ℂ (coefficientOperator c x) y = c.1 (x, y) := by
+    inner ℂ (coefficientOperator c x) y = c.val (x, y) := by
   exact InnerProductSpace.continuousLinearMapOfBilin_apply _ x y
 
 private theorem coefficientOperator_norm_le (c : unitCoefficientSet H) :
@@ -102,13 +102,13 @@ private theorem continuous_coefficientOperator :
   apply ContinuousLinearMapWOT.continuous_iff.mpr
   intro x y
   have he : (fun c : unitCoefficientSet H => inner ℂ y (coefficientOperator c x)) =
-      (fun c : unitCoefficientSet H => star (c.1 (x, y))) := by
+      (fun c : unitCoefficientSet H => star (c.val (x, y))) := by
     funext c
     simpa only [coefficientOperator_inner, starRingEnd_apply] using
       (inner_conj_symm (𝕜 := ℂ) y (coefficientOperator c x)).symm
   change Continuous (fun c : unitCoefficientSet H => inner ℂ y (coefficientOperator c x))
   rw [he]
-  exact ((continuous_apply (x, y)).comp continuous_subtype_val).star
+  exact ((continuous_apply (x, y)).comp continuous_subtypeVal).star
 
 omit [CompleteSpace H] in
 private theorem operator_coefficients_mem (T : H →L[ℂ] H) (hT : ‖T‖ ≤ 1) :

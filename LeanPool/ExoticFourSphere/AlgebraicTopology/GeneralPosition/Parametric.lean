@@ -84,12 +84,12 @@ omit [BorelSpace Θ] [μ.IsAddHaarMeasure] in
 lemma measure_of_projection_of_local {B : Set (J × Θ)}
     (h : ∀ z ∈ B, ∃ U ∈ 𝓝 z, μ (Prod.snd '' (U ∩ B)) = 0) :
     μ (Prod.snd '' B) = 0 := by
-  choose U v w using fun x : B => h x x.2
+  choose U v w using fun x : B => h x x.property
   obtain ⟨S, c, m⟩ := countable_cover_nhds (fun x : B =>
-    show Subtype.val ⁻¹' (U x) ∈ 𝓝 x from continuous_subtype_val.continuousAt (v x))
+    show Subtype.val ⁻¹' (U x) ∈ 𝓝 x from continuous_subtypeVal.continuousAt (v x))
   have := c.to_subtype
-  refine measure_mono_null (t := ⋃ x : S, Prod.snd '' (U x.1 ∩ B)) ?_
-    (measure_iUnion_null fun x : S => w x.1)
+  refine measure_mono_null (t := ⋃ x : S, Prod.snd '' (U x.val ∩ B)) ?_
+    (measure_iUnion_null fun x : S => w x.val)
   rintro _ ⟨z, g, rfl⟩
   obtain ⟨x, s, u⟩ := mem_iUnion₂.mp (show (⟨z, g⟩ : B) ∈ _ from
     Eq.mpr (congrArg ((⟨z, g⟩ : B) ∈ ·) m) trivial)

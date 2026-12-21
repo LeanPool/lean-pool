@@ -29,7 +29,7 @@ theorem modform_tendto_ndhs_zero {k : ℤ} (n : ℕ) [ModularFormClass F Γ(n) k
     (𝓝 (cuspFunction n f 0)) := by
   simp only [comp_apply]
   have hi : IsCusp OnePoint.infty Γ(n) :=
-    Γ(n).isCusp_of_mem_strictPeriods (h := n) (by have h := inst.1; positivity) (by simp)
+    Γ(n).isCusp_of_mem_strictPeriods (h := n) (by have h := inst.out; positivity) (by simp)
   have h1 := Function.Periodic.boundedAtFilter_cuspFunction (h := n)
     (by simp only [Nat.cast_pos]; exact Nat.pos_of_neZero n)
     ((OnePoint.isBoundedAt_infty_iff.mp (ModularFormClass.bdd_at_cusps f hi)).comp_tendsto
@@ -64,7 +64,7 @@ theorem derivWithin_mul2 (f g : ℂ → ℂ) (s : Set ℂ) (hf : DifferentiableO
       s.domRestrict (derivWithin f s * g + f * derivWithin g s) := by
   ext y
   simp only [domRestrict_apply, Pi.add_apply, Pi.mul_apply]
-  rw [derivWithin_fun_mul (hf y y.2) (hd y y.2)]
+  rw [derivWithin_fun_mul (hf y y.property) (hd y y.property)]
 
 lemma iteratedDerivWithin_mul' (f g : ℂ → ℂ) (s : Set ℂ) (hs : IsOpen s)
     (x : ℂ) (hx : x ∈ s) (m : ℕ)

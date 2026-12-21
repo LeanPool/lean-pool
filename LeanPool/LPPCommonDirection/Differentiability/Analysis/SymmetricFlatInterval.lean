@@ -66,7 +66,7 @@ theorem symmetric_flat_interval
       simp at htE
     exact lt_of_le_of_ne (hupper t ht) hnot
   · right
-    have hEnonempty : E.Nonempty := Set.nonempty_iff_ne_empty.mpr hEempty
+    have hEnonempty : E.Nonempty := Set.ne_empty_iff_nonempty.mpr hEempty
     obtain ⟨b, hbE, hbMax⟩ := hEcompact.exists_isMaxOn hEnonempty continuousOn_id
     have hbMax' (t : ℝ) (ht : t ∈ E) : t ≤ b := by
       simpa using hbMax ht

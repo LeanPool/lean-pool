@@ -88,7 +88,7 @@ theorem readPulse {P : Block} {i : ℤ} {T : ℂ} {p v : ℝ}
       rw [beta,Complex.ofReal_mul,Complex.normSq_eq_conj_mul_self,Complex.star_def]
       ring
     change (star (beatTag P i) * beatTag (step P) i).arg = _
-    rw [cp,Complex.arg_real_mul _ (mul_pos bp (constants hp).1),
+    rw [cp,Complex.arg_ofReal_mul _ (mul_pos bp (constants hp).1),
       phaseSlope _ (by simpa using (constants hp).2.1)]
     simp [clk]
   · have cp : star (tailZ T v) * Z T =
@@ -97,7 +97,7 @@ theorem readPulse {P : Block} {i : ℤ} {T : ℂ} {p v : ℝ}
         Complex.conj_I,Complex.conj_ofReal,Complex.normSq_eq_conj_mul_self]
       ring
     change (star (lineTag (step P) i) * lineTag P i).arg = _
-    rw [z,w,cp,Complex.arg_real_mul _ (by rw [nz]; norm_num),
+    rw [z,w,cp,Complex.arg_ofReal_mul _ (by rw [nz]; norm_num),
       phaseSlope _ (by simp; linarith)]
     simp [phase]
   · have c : ∃ m : ℂ, P.1.z i = m*Z T ∧ m.re ≤ 0 := by
@@ -272,7 +272,7 @@ theorem phaseGap {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (n k : ℕ) (hk : k ≤ 4
     rw [show (k : ℝ)*(Real.pi/4) = -(2*(n*phi))+2*((↑(n+k) : ℝ)*phi) by
       unfold phi; push_cast; ring,tAdd]
     ring
-  rw [delta,e,Complex.arg_real_mul _ (mul_pos ha hb),turn,Complex.exp_mul_I]
+  rw [delta,e,Complex.arg_ofReal_mul _ (mul_pos ha hb),turn,Complex.exp_mul_I]
   apply Complex.arg_cos_add_sin_mul_I
   have h : (k : ℝ) ≤ 4 := by exact_mod_cast hk
   constructor

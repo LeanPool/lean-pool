@@ -62,9 +62,9 @@ theorem continuous_preservesDirectedSup {f : D → D'}
   have hf' :
       @Continuous (WithScott D) (WithScott D') _ _ (WithScott.toScott ∘ f ∘ WithScott.ofScott) := by
     exact hf
-  have hsc : ScottContinuous (WithScott.toScott ∘ f ∘ WithScott.ofScott) :=
-    scottContinuousOn_univ.1 <|
-      (Topology.IsScott.scottContinuousOn_iff_continuous (α := WithScott D) (D := univ)
+  have hsc : UpperScottContinuous (WithScott.toScott ∘ f ∘ WithScott.ofScott) :=
+    upperScottContinuousOn_univ.1 <|
+      (Topology.IsScott.upperScottContinuousOn_iff_continuous (α := WithScott D) (D := univ)
         (fun _ _ _ => trivial)).2 hf'
   intro S hS hSdir
   have h : IsLUB (f '' S) (f (sSup S)) := hsc hS hSdir (isLUB_sSup S)
@@ -177,7 +177,7 @@ theorem proposition_2_7_sup :
       p.1 ⊔ p.2) :=
   continuous_of_preservesDirectedSup <| by
     intro S hS hSdir
-    simpa only using (ScottContinuous.sup₂ (β := D) (d := S) hS hSdir (isLUB_sSup S)).sSup_eq.symm
+    simpa only using (UpperScottContinuous.sup (β := D) (d := S) hS hSdir (isLUB_sSup S)).sSup_eq.symm
 
 theorem meet_preservesDirectedSup (x : D) (hD : IsContinuousLattice D) :
     PreservesDirectedSup (fun z => x ⊓ z) := by

@@ -41,7 +41,7 @@ theorem torusDomain_spec (Γ : Submodule ℤ ℂ) [DiscreteTopology Γ] [IsZLatt
   intro γ x
   change f ((γ : ℂ) + x) = f x
   rw [add_comm]
-  exact hf γ γ.2 x
+  exact hf γ γ.property x
 
 end SandierSerfaty.Proofs
 

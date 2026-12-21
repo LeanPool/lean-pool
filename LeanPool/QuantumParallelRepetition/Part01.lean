@@ -7088,7 +7088,7 @@ theorem exists_proofSchmidtDecomposition
     ((EuclideanSpace.basisFun (Fin d) ℂ) a)).ofLp b) = _ at hcoord
   rw [Matrix.ofLp_toLpLin] at hcoord
   rw [EuclideanSpace.basisFun_apply, PiLp.ofLp_single] at hcoord
-  rw [Matrix.toLin'_apply] at hcoord
+  rw [Matrix.mulVecLin_apply] at hcoord
   rw [Matrix.mulVec_single_one, Matrix.col_apply] at hcoord
   simpa [C, EuclideanSpace.basisFun_apply,
     EuclideanSpace.inner_single_right,

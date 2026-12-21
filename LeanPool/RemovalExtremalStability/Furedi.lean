@@ -57,7 +57,7 @@ lemma key_ineq (p : ℕ) : ∀ S : Finset W, (∀ t ⊆ S, ¬ G.IsNClique (p + 1
     intro S hS
     have hSe : S = ∅ := by
       by_contra h
-      obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.mpr h
+      obtain ⟨a, ha⟩ := Finset.ne_empty_iff_nonempty.mpr h
       exact hS {a} (by simpa using ha) (isNClique_one.mpr ⟨a, rfl⟩)
     subst hSe
     exact ⟨fun _ => 0, by simp, by simp [lhsCount, rhsCount]⟩

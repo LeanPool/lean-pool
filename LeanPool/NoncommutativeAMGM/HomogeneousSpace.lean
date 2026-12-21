@@ -108,7 +108,7 @@ theorem homogeneousPolynomial_add {n r : ℕ} (c d : HomogeneousSpace n r) :
   classical
   apply MonoidAlgebra.ext
   ext T
-  simp only [MonoidAlgebra.coeff_add, Finsupp.add_apply, homogeneousPolynomial_coeff]
+  simp only [MonoidAlgebra.coeff_add, add_apply, homogeneousPolynomial_coeff]
   by_cases hT : T.toFinset.card = r <;>
     simp [homogeneousCoefficient, PiLp.add_apply, hT]
 
@@ -117,7 +117,7 @@ theorem homogeneousPolynomial_smul {n r : ℕ} (a : ℝ) (c : HomogeneousSpace n
   classical
   apply MonoidAlgebra.ext
   ext T
-  simp only [MonoidAlgebra.coeff_smul, Finsupp.smul_apply, homogeneousPolynomial_coeff]
+  simp only [MonoidAlgebra.coeff_smul, smul_apply, homogeneousPolynomial_coeff]
   simp [homogeneousCoefficient, PiLp.smul_apply]
 
 theorem homogeneousPolynomial_degree {n r : ℕ} (c : HomogeneousSpace n r) :

@@ -191,7 +191,7 @@ Proved from `Real.exp_one_gt_d9` and an 8-term Taylor lower bound for `exp 0.852
 lemma exp_neg_bound : Real.exp (-7.852) < 0.000389 := by
   have h1 : (2.7182818283 : ℝ) < Real.exp 1 := Real.exp_one_gt_d9
   have h7 : (2.7182818283 : ℝ) ^ 7 < Real.exp 7 := by
-    have he : Real.exp 7 = Real.exp 1 ^ 7 := by rw [← Real.exp_nat_mul]; norm_num
+    have he : Real.exp 7 = Real.exp 1 ^ 7 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [he]; exact pow_lt_pow_left₀ h1 (by norm_num) (by norm_num)
   have h852 : (2.344323 : ℝ) ≤ Real.exp 0.852 := by
     have hs := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 0.852) 8

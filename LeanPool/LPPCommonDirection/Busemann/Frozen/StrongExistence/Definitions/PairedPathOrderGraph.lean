@@ -22,6 +22,6 @@ namespace LPP.Busemann
 /-- The ordered-pair graph of a path in its compact carrier. -/
 def pairedPathOrderGraph (S : Set ℝ) (J : Type*)
     (f : PairedSkorokhodPath S J) : Set (SqueezedState J × SqueezedState J) :=
-  pairedOrderGraph S f.1
+  pairedOrderGraph S f.val
 
 end LPP.Busemann

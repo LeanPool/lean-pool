@@ -1025,7 +1025,7 @@ noncomputable abbrev PositiveKernelSum :=
   lp (fun n : ℕ ↦ SimplexKernel (n + 1)) 2
 
 private def orderedBoxLeft {n : ℕ} (i : Fin (n + 1)) : ℝ≥0 :=
-  2 * (i.1 : ℝ≥0)
+  2 * (i.val : ℝ≥0)
 
 private def orderedUnitBox (n : ℕ) : Set (Fin (n + 1) → ℝ≥0) :=
   Set.univ.pi fun i ↦ Set.Ioc (orderedBoxLeft i) (orderedBoxLeft i + 1)
@@ -1041,14 +1041,14 @@ private theorem orderedUnitBox_subset_simplex (n : ℕ) :
   intro i j hij
   have hit := (Set.mem_pi.mp ht) i (Set.mem_univ i)
   have hjt := (Set.mem_pi.mp ht) j (Set.mem_univ j)
-  have hij' : i.1 + 1 ≤ j.1 := by omega
-  have hij'' : (i.1 : ℝ≥0) + 1 ≤ (j.1 : ℝ≥0) := by exact_mod_cast hij'
+  have hij' : i.val + 1 ≤ j.val := by omega
+  have hij'' : (i.val : ℝ≥0) + 1 ≤ (j.val : ℝ≥0) := by exact_mod_cast hij'
   have hsep : orderedBoxLeft i + 1 < orderedBoxLeft j := by
     dsimp only [orderedBoxLeft]
     calc
-      2 * (i.1 : ℝ≥0) + 1 < 2 * (i.1 : ℝ≥0) + 2 := by norm_num
-      _ = 2 * ((i.1 : ℝ≥0) + 1) := by ring
-      _ ≤ 2 * (j.1 : ℝ≥0) := by gcongr
+      2 * (i.val : ℝ≥0) + 1 < 2 * (i.val : ℝ≥0) + 2 := by norm_num
+      _ = 2 * ((i.val : ℝ≥0) + 1) := by ring
+      _ ≤ 2 * (j.val : ℝ≥0) := by gcongr
   exact lt_of_le_of_lt hit.2 (hsep.trans hjt.1)
 
 private theorem measure_orderedUnitBox (n : ℕ) :

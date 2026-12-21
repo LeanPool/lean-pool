@@ -49,14 +49,14 @@ theorem MonoidDivides.trans {M N P : Type*} [Monoid M] [Monoid N] [Monoid P]
   obtain ⟨T, ψ, hψ⟩ := h2
   -- `U := ψ⁻¹(S) ≤ T`; `ψ'` corestricts `ψ|U` to `S`.
   let U : Submonoid T := S.comap ψ
-  let ψ' : U →* S := (ψ.comp U.subtype).codRestrict S (fun x => x.2)
+  let ψ' : U →* S := (ψ.comp U.subtype).codRestrict S (fun x => x.property)
   have hψ'_surj : Function.Surjective ψ' := by
     intro s
     obtain ⟨t, ht⟩ := hψ s
     refine ⟨⟨t, ?_⟩, Subtype.ext ht⟩
     change ψ t ∈ S
     rw [ht]
-    exact s.2
+    exact s.property
   -- Transport `U` to a submonoid `V ≤ P` via the injective inclusion `T ↪ P`.
   let V : Submonoid P := U.map T.subtype
   let eUV : U ≃* V := Submonoid.equivMapOfInjective U T.subtype Subtype.val_injective
@@ -85,12 +85,12 @@ namespace LocalDivisor
 variable {M : Type*} [Monoid M] {c : M}
 
 /-- The underlying element of `M` of a local-divisor element. -/
-def val (x : LocalDivisor M c) : M := x.1
+def val (x : LocalDivisor M c) : M := x.val
 
 @[ext] theorem ext {x y : LocalDivisor M c} (h : x.val = y.val) : x = y := Subtype.ext h
 
-theorem mem_left (x : LocalDivisor M c) : ∃ a : M, x.val = c * a := x.2.1
-theorem mem_right (x : LocalDivisor M c) : ∃ b : M, x.val = b * c := x.2.2
+theorem mem_left (x : LocalDivisor M c) : ∃ a : M, x.val = c * a := x.property.1
+theorem mem_right (x : LocalDivisor M c) : ∃ b : M, x.val = b * c := x.property.2
 
 /-- The **twisted product** `x ∘ y = x · y₀` where `y = c · y₀` (the value is independent of the
 choice of `y₀`, by `x ∈ Mc`). Implemented via `Classical.choose` of the left-membership of `y`. -/
@@ -174,10 +174,10 @@ theorem localDivides : MonoidDivides (LocalDivisor M c) M := by
         refine ⟨b * b', ?_⟩
         rw [← mul_assoc, hb, mul_assoc, hb', ← mul_assoc, mul_assoc] }
   -- The map t ↦ c*t lands in LocalDivisor M c.
-  have hmem : ∀ t : S, (∃ a : M, c * t.1 = c * a) ∧ (∃ b : M, c * t.1 = b * c) :=
-    fun t => ⟨⟨t.1, rfl⟩, t.2⟩
-  let γ : S → LocalDivisor M c := fun t => ⟨c * t.1, hmem t⟩
-  have hγval : ∀ t : S, (γ t).val = c * t.1 := fun _ => rfl
+  have hmem : ∀ t : S, (∃ a : M, c * t.val = c * a) ∧ (∃ b : M, c * t.val = b * c) :=
+    fun t => ⟨⟨t.val, rfl⟩, t.property⟩
+  let γ : S → LocalDivisor M c := fun t => ⟨c * t.val, hmem t⟩
+  have hγval : ∀ t : S, (γ t).val = c * t.val := fun _ => rfl
   refine ⟨S, ?_, ?_⟩
   · refine { toFun := γ, map_one' := ?_, map_mul' := ?_ }
     · apply LocalDivisor.ext
@@ -185,8 +185,8 @@ theorem localDivides : MonoidDivides (LocalDivisor M c) M := by
     · intro t t'
       apply LocalDivisor.ext
       -- γ(t*t').val = c*(t.1*t'.1); (γt * γt').val = (γt).val * t'.1 (since (γt').val = c*t'.1)
-      have h1 : (γ (t * t')).val = c * (t.1 * t'.1) := hγval (t * t')
-      have h2 : (γ t * γ t').val = c * t.1 * t'.1 := by
+      have h1 : (γ (t * t')).val = c * (t.val * t'.val) := hγval (t * t')
+      have h2 : (γ t * γ t').val = c * t.val * t'.val := by
         rw [mul_val_of_eq (γ t) (γ t') (hγval t'), hγval t]
       rw [h1, h2, mul_assoc]
   · -- surjectivity: x ∈ cM∩Mc, x = c*a (witness of mem_left); a ∈ S and γ(a)=x.

@@ -99,7 +99,7 @@ theorem algebraMap_mem_pow_of_mem_under_pow
         Ideal.map (algebraMap A B) ((q.under A).asIdeal ^ n) :=
     Ideal.mem_map_of_mem (algebraMap A B) hc
   rw [Ideal.map_pow] at hmap
-  exact (pow_le_pow_left'
+  exact (pow_le_pow_left
     (Ideal.map_le_iff_le_comap.mpr (show
       (q.under A).asIdeal ≤ q.asIdeal.comap (algebraMap A B) from le_rfl)) n) hmap
 

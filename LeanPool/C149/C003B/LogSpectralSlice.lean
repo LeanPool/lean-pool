@@ -93,7 +93,7 @@ def diagonalCFCHom (p : n → ℝ) :
 
 lemma diagonalCFCHom_continuous (p : n → ℝ) : Continuous (diagonalCFCHom p) := by
   have : FiniteDimensional ℝ C(spectrum ℝ (realDiagonal p), ℝ) :=
-    FiniteDimensional.of_injective (ContinuousMap.coeFnLinearMap ℝ (M := ℝ))
+    FiniteDimensional.of_injective (FunLike.coeLinearMap ℝ (M := ℝ))
       DFunLike.coe_injective
   exact (diagonalCFCHom p).toLinearMap.continuous_of_finiteDimensional
 

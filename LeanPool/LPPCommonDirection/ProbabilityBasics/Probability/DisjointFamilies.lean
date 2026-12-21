@@ -57,11 +57,11 @@ theorem indepFun_restrict_of_iIndepFun
           (inferInstance : MeasurableSpace (∀ i : S, β i)) =
         ⨆ i ∈ S, m i := by
     rw [MeasurableSpace.comap_process_pi
-      (fun i : S => fun ω : Ω => f i.1 ω)]
-    change (⨆ i : S, m i.1) = ⨆ i ∈ S, m i
+      (fun i : S => fun ω : Ω => f i.val ω)]
+    change (⨆ i : S, m i.val) = ⨆ i ∈ S, m i
     apply le_antisymm
     · refine iSup_le fun i => ?_
-      exact le_iSup_of_le i.1 (le_iSup_of_le i.2 le_rfl)
+      exact le_iSup_of_le i.val (le_iSup_of_le i.property le_rfl)
     · refine iSup_le fun i => iSup_le fun hi => ?_
       exact le_iSup_of_le ⟨i, hi⟩ le_rfl
   have h_right_space :
@@ -69,11 +69,11 @@ theorem indepFun_restrict_of_iIndepFun
           (inferInstance : MeasurableSpace (∀ i : T, β i)) =
         ⨆ i ∈ T, m i := by
     rw [MeasurableSpace.comap_process_pi
-      (fun i : T => fun ω : Ω => f i.1 ω)]
-    change (⨆ i : T, m i.1) = ⨆ i ∈ T, m i
+      (fun i : T => fun ω : Ω => f i.val ω)]
+    change (⨆ i : T, m i.val) = ⨆ i ∈ T, m i
     apply le_antisymm
     · refine iSup_le fun i => ?_
-      exact le_iSup_of_le i.1 (le_iSup_of_le i.2 le_rfl)
+      exact le_iSup_of_le i.val (le_iSup_of_le i.property le_rfl)
     · refine iSup_le fun i => iSup_le fun hi => ?_
       exact le_iSup_of_le ⟨i, hi⟩ le_rfl
   -- Independence of the generated sigma-algebras is independence of the arrays.

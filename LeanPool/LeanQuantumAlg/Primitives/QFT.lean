@@ -74,7 +74,7 @@ def omega (n : ℕ) : ℂ :=
 
 /-- `ω_n ^ (2^n) = 1`: the root has exact period `2^n`. -/
 theorem omega_pow_eq_one (n : ℕ) : omega n ^ (2 ^ n) = 1 := by
-  rw [omega, ← Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+  rw [omega, ← Complex.exp_natCast_mul, Complex.exp_eq_one_iff]
   refine ⟨1, ?_⟩
   push_cast
   have h : (2 : ℝ) ^ n ≠ 0 := ne_of_gt (pow_pos two_pos n)

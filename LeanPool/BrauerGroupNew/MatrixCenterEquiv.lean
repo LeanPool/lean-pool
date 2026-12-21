@@ -49,11 +49,11 @@ lemma Matrix.mem_center_iff (R : Type*) [Ring R] (n : ℕ) (M) :
 base ring. -/
 def Matrix.centerEquivBase (n : ℕ) (hn : 0 < n) (R : Type*) [Ring R] :
     Subring.center (M[Fin n, R]) ≃+* (Subring.center R) where
-  toFun A := ⟨(A.1 ⟨0, by omega⟩ ⟨0, by omega⟩), by
-    obtain ⟨a, ha⟩ := (Matrix.mem_center_iff R n A.1).1 A.2
+  toFun A := ⟨(A.val ⟨0, by omega⟩ ⟨0, by omega⟩), by
+    obtain ⟨a, ha⟩ := (Matrix.mem_center_iff R n A.val).1 A.property
     rw [ha, Matrix.smul_apply, one_apply_eq]
     change (a : R) * (1 : R) ∈ Subring.center R
-    exact Subring.mul_mem _ a.2 (Subring.one_mem _)⟩
+    exact Subring.mul_mem _ a.property (Subring.one_mem _)⟩
   invFun a := ⟨a • 1, Subring.mem_center_iff.2 fun A ↦ Matrix.ext <| by simp⟩
   left_inv := by
     if hn : n = 0

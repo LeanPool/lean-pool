@@ -164,7 +164,7 @@ theorem lipschitzOnWith_of_locallyLipschitz_of_isCompact {f : E → ℝ} (hf : L
     calc dist (f x) (f y) ≤ K i * dist x y := hKi.dist_le_mul x hxi y hyi
       _ ≤ K' * dist x y := by
           gcongr
-          exact_mod_cast Finset.le_sup (f := K) i.2
+          exact_mod_cast Finset.le_sup (f := K) i.property
       _ ≤ max (K' : ℝ) (2 * C' / δ) * dist x y := by gcongr; exact le_max_left _ _
   · push Not at hxy
     have hCx : ‖f x‖ ≤ C' := (hC x hx).trans (le_max_left _ _)

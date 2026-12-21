@@ -52,7 +52,7 @@ lemma hfun_le_one (t : ℝ≥0) {r : ℝ} (hr : r ≤ 1) : hfun t r ≤ 1 := by
   · exact le_rfl
   · apply Real.exp_le_one_iff.mpr
     have : 1 ≤ r⁻¹ := (one_le_inv₀ h2).mpr hr
-    have ht : 0 ≤ (t : ℝ) := t.2
+    have ht : 0 ≤ (t : ℝ) := t.val_nonneg
     nlinarith
   · exact zero_le_one
 
@@ -61,7 +61,7 @@ lemma hfun_add (s t : ℝ≥0) (r : ℝ) : hfun (s + t) r = hfun s r * hfun t r 
   · simp [hs, hfun_zero]
   by_cases ht : t = 0
   · simp [ht, hfun_zero]
-  have hst : s + t ≠ 0 := ne_of_gt (lt_of_lt_of_le (pos_of_ne_zero hs) (le_add_of_nonneg_right t.2))
+  have hst : s + t ≠ 0 := ne_of_gt (lt_of_lt_of_le (pos_of_ne_zero hs) (le_add_of_nonneg_right t.val_nonneg))
   by_cases hr : 0 < r
   · rw [hfun_of_pos hs hr, hfun_of_pos ht hr, hfun_of_pos hst hr, ← Real.exp_add]
     congr 1

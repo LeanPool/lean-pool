@@ -88,7 +88,7 @@ def init : Config M := ⟨M.start, fun _ => 0, []⟩
 
 /-- One transition on the input tuple `x`, `none` when the table is undefined. -/
 def next (x : Fin ℓ → ℕ → Fin b) (c : Config M) : Option (Config M) :=
-  (M.step c.state (fun i => x i.1 (c.pos i.1))).map fun r =>
+  (M.step c.state (fun i => x i.val (c.pos i.val))).map fun r =>
     ⟨r.1, fun j => if j ∈ M.mask c.state then c.pos j + 1 else c.pos j, c.out ++ r.2⟩
 
 /-- The configuration after `t` steps, `none` once a transition is undefined. -/

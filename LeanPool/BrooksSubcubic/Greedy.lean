@@ -56,17 +56,17 @@ theorem greedy_coloring_zero (G : SimpleGraph V) [DecidableRel G.Adj]
   let c : V → Fin k := hwf.fix f
   have hc_eq : ∀ v, c v = f v (fun w _ => c w) := fun v => WellFounded.fix_eq hwf f v
   have hnotused : ∀ v, c v ∉ ((G.neighborFinset v).filter fun w => rank w < rank v).attach.image
-      (fun p => c p.1) := by
+      (fun p => c p.val) := by
     intro v hmem
     rw [hc_eq v] at hmem
     have hmin := Finset.min'_mem
       (Finset.univ \ (((G.neighborFinset v).filter fun w => rank w < rank v).attach.image
-        (fun p => c p.1)))
+        (fun p => c p.val)))
       (by
         rw [Finset.sdiff_nonempty]; intro hsub
         have hcard_le := Finset.card_le_card hsub
         have h1 : (((G.neighborFinset v).filter fun w => rank w < rank v).attach.image
-            (fun p => c p.1)).card ≤ ((G.neighborFinset v).filter fun w => rank w < rank v).card :=
+            (fun p => c p.val)).card ≤ ((G.neighborFinset v).filter fun w => rank w < rank v).card :=
           (Finset.card_image_le).trans (by rw [Finset.card_attach])
         have h2 := h v
         rw [Finset.card_univ, Fintype.card_fin] at hcard_le
@@ -95,12 +95,12 @@ theorem greedy_coloring_zero (G : SimpleGraph V) [DecidableRel G.Adj]
     have hempty : ((G.neighborFinset v).filter fun w => rank w < rank v) = ∅ :=
       Finset.card_eq_zero.mp hv0
     have himg : (((G.neighborFinset v).filter fun w => rank w < rank v).attach.image
-        (fun p => c p.1)) = ∅ := by rw [hempty]; simp
+        (fun p => c p.val)) = ∅ := by rw [hempty]; simp
     rw [hc_eq v]
     change (Finset.univ \ (((G.neighborFinset v).filter fun w => rank w < rank v).attach.image
-        (fun p => c p.1))).min' _ = ⟨0, hk⟩
+        (fun p => c p.val))).min' _ = ⟨0, hk⟩
     have hmem0 : (⟨0, hk⟩ : Fin k) ∈ Finset.univ \ (((G.neighborFinset v).filter
-        fun w => rank w < rank v).attach.image (fun p => c p.1)) :=
+        fun w => rank w < rank v).attach.image (fun p => c p.val)) :=
       Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, by rw [himg]; simp⟩
     apply le_antisymm
     · exact Finset.min'_le _ _ hmem0

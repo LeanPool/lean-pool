@@ -72,7 +72,7 @@ private theorem exists_chart_nhds (γ : Path x y) (τ : ↥unitInterval) :
   have hUopen : IsOpen U := eτ.isOpen_inter_preimage isOpen_ball
   set V : Set ↥unitInterval := (fun u : ↥unitInterval => γ.extend (u : ℝ)) ⁻¹' U with hV_def
   have hVopen : IsOpen V :=
-    (γ.continuous_extend.comp continuous_subtype_val).isOpen_preimage U hUopen
+    (γ.continuous_extend.comp continuous_subtypeVal).isOpen_preimage U hUopen
   have hτV : τ ∈ V := ⟨mem_chart_source ℂ (γ.extend (τ : ℝ)), mem_ball_self hrτ⟩
   exact ⟨V, hVopen, hτV, eτ, eτ (γ.extend (τ : ℝ)), rτ, chart_mem_maximalAtlas _, hrτ, hballτ,
     fun u hu => hu⟩
@@ -91,7 +91,7 @@ theorem exists_chartChain (γ : Path x y) : Nonempty (ChartChain γ) := by
   · intro k u hu
     have hu' : (t k : ℝ) ≤ u ∧ u ≤ (t (k + 1) : ℝ) := hu
     have hu01 : u ∈ (unitInterval : Set ℝ) :=
-      ⟨(t k).2.1.trans hu'.1, hu'.2.trans (t (k + 1)).2.2⟩
+      ⟨(t k).property.1.trans hu'.1, hu'.2.trans (t (k + 1)).property.2⟩
     have hmem : (⟨u, hu01⟩ : ↥unitInterval) ∈ Icc (t k) (t (k + 1)) := hu'
     exact hmaps (iOf k) _ (hiOf k hmem)
 

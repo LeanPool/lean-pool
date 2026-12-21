@@ -733,12 +733,12 @@ instance : IsProbabilityMeasure torusMeasure := by
 
 /-- Torus mode, bundling `toFun`, `continuous_toFun`. -/
 def torusMode (k : Frequency) : C(Torus, ℂ) where
-  toFun z := fourier k.1 z.1 * fourier k.2 z.2
-  continuous_toFun := ((fourier k.1).continuous.comp continuous_fst).mul
-    ((fourier k.2).continuous.comp continuous_snd)
+  toFun z := AddCircle.fourier k.1 z.1 * AddCircle.fourier k.2 z.2
+  continuous_toFun := ((AddCircle.fourier k.1).continuous.comp continuous_fst).mul
+    ((AddCircle.fourier k.2).continuous.comp continuous_snd)
 
 theorem norm_torusMode (k : Frequency) (z : Torus) : ‖torusMode k z‖ = 1 := by
-  simp only [torusMode, fourier_apply, ContinuousMap.coe_mk, Complex.norm_mul, Circle.norm_coe,
+  simp only [torusMode, AddCircle.fourier_apply, ContinuousMap.coe_mk, Complex.norm_mul, Circle.norm_coe,
       mul_one]
 
 /-- Torus series, given by `∑' k, a k * torusMode k z`. -/
@@ -747,8 +747,8 @@ def torusSeries (a : Frequency → ℂ) (z : Torus) : ℂ := ∑' k, a k * torus
 theorem mode_eq_torusMode (k : Frequency) (x : Plane) :
     mode k x = torusMode k ((x.1 : UnitAddCircle), (x.2 : UnitAddCircle)) := by
   change Complex.exp (phase k x) =
-    fourier k.1 (x.1 : UnitAddCircle) * fourier k.2 (x.2 : UnitAddCircle)
-  rw [phase_formula, fourier_coe_apply, fourier_coe_apply, ← Complex.exp_add]
+    AddCircle.fourier k.1 (x.1 : UnitAddCircle) * AddCircle.fourier k.2 (x.2 : UnitAddCircle)
+  rw [phase_formula, AddCircle.fourier_coe_apply, fourier_coe_apply, ← Complex.exp_add]
   congr 1
   simp only [Complex.ofReal_one, div_one, omega]
   ring
@@ -775,16 +775,16 @@ theorem continuous_torusSeries {a : Frequency → ℂ} (ha : Rapid a) :
   simp only [norm_mul, norm_torusMode, mul_one, le_refl]
 
 theorem integral_fourier (n : ℤ) :
-    (∫ z : UnitAddCircle, fourier n z ∂AddCircle.haarAddCircle) =
+    (∫ z : UnitAddCircle, AddCircle.fourier n z ∂AddCircle.haarAddCircle) =
       if n = 0 then 1 else 0 := by
-  have h := (orthonormal_iff_ite.mp (orthonormal_fourier (T := (1 : ℝ)))) 0 n
+  have h := (orthonormal_iff_ite.mp (AddCircle.orthonormal_fourier (T := (1 : ℝ)))) 0 n
   rw [ContinuousMap.inner_toLp] at h
-  simpa only [fourier_apply, eq_comm, zero_smul, AddCircle.toCircle_zero, Circle.coe_one, map_one,
+  simpa only [AddCircle.fourier_apply, eq_comm, zero_smul, AddCircle.toCircle_zero, Circle.coe_one, map_one,
       mul_one] using h
 
 theorem integral_torusMode (k : Frequency) :
     (∫ z, torusMode k z ∂torusMeasure) = if k = 0 then 1 else 0 := by
-  change (∫ z : Torus, fourier k.1 z.1 * fourier k.2 z.2
+  change (∫ z : Torus, AddCircle.fourier k.1 z.1 * AddCircle.fourier k.2 z.2
     ∂(AddCircle.haarAddCircle : Measure UnitAddCircle).prod AddCircle.haarAddCircle) = _
   rw [integral_prod_mul, integral_fourier, integral_fourier]
   by_cases h₁ : k.1 = 0 <;> by_cases h₂ : k.2 = 0 <;>
@@ -1018,35 +1018,35 @@ local instance instSmoothFourierData1 : Fact ((0 : ℝ) < 1) := ⟨by norm_num�
 
 /-- The actual unit-period Fourier coefficient of a function on the line. -/
 def unitCoeff (f : ℝ → ℂ) (n : ℤ) : ℂ :=
-  fourierCoeffOn (show (0 : ℝ) < 1 by norm_num) f n
+  AddCircle.fourierCoeffOn (show (0 : ℝ) < 1 by norm_num) f n
 
 theorem unitCoeff_eq_integral (f : ℝ → ℂ) (n : ℤ) :
-    unitCoeff f n = ∫ x in (0 : ℝ)..1, fourier (-n) (x : UnitAddCircle) * f x := by
-  have h := fourierCoeffOn_eq_integral f n (show (0 : ℝ) < 1 by norm_num)
-  simpa only [unitCoeff, fourier_apply, neg_smul, fourier_neg', fourier_coe_apply',
+    unitCoeff f n = ∫ x in (0 : ℝ)..1, AddCircle.fourier (-n) (x : UnitAddCircle) * f x := by
+  have h := AddCircle.fourierCoeffOn_eq_integral f n (show (0 : ℝ) < 1 by norm_num)
+  simpa only [unitCoeff, AddCircle.fourier_apply, neg_smul, AddCircle.fourier_neg', AddCircle.fourier_coe_apply',
       Complex.ofReal_one, div_one, sub_zero, ne_eq, one_ne_zero, not_false_eq_true, div_self,
       smul_eq_mul, one_smul] using h
 
 theorem unitCoeff_const_mul (f : ℝ → ℂ) (c : ℂ) (n : ℤ) :
     unitCoeff (fun x => c * f x) n = c * unitCoeff f n :=
-  fourierCoeffOn.const_mul f c n (show (0 : ℝ) < 1 by norm_num)
+  AddCircle.fourierCoeffOn_const_mul f c n (show (0 : ℝ) < 1 by norm_num)
 
 theorem unitCoeff_norm_le {f : ℝ → ℂ} {C : ℝ} (n : ℤ)
     (hb : ∀ x ∈ Icc (0 : ℝ) 1, ‖f x‖ ≤ C) : ‖unitCoeff f n‖ ≤ C := by
   rw [unitCoeff_eq_integral]
   have h := intervalIntegral.norm_integral_le_of_norm_le_const
-    (a := (0 : ℝ)) (b := 1) (C := C) (f := fun x => fourier (-n) (x : UnitAddCircle) * f x)
+    (a := (0 : ℝ)) (b := 1) (C := C) (f := fun x => AddCircle.fourier (-n) (x : UnitAddCircle) * f x)
     (fun x hx => by
       have hx' : x ∈ Icc (0 : ℝ) 1 := by
         simpa only [uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)] using uIoc_subset_uIcc hx
-      simpa only [norm_mul, fourier_apply, Circle.norm_coe, one_mul] using hb x hx')
+      simpa only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, one_mul] using hb x hx')
   simpa only [sub_zero, abs_one, mul_one] using h
 
 /-- The boundary term cancels because the actual endpoint values agree. -/
 theorem unitCoeff_of_hasDerivAt {f f' : ℝ → ℂ} {n : ℤ} (hn : n ≠ 0)
     (hd : ∀ x, HasDerivAt f (f' x) x) (hc : Continuous f') (hp : f 1 = f 0) :
     unitCoeff f n = (omega * (n : ℂ))⁻¹ * unitCoeff f' n := by
-  have h := fourierCoeffOn_of_hasDerivAt (show (0 : ℝ) < 1 by norm_num) hn
+  have h := AddCircle.fourierCoeffOn_of_hasDerivAt (show (0 : ℝ) < 1 by norm_num) hn
     (fun x _ => hd x) (hc.intervalIntegrable 0 1)
   have hden : -2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) = -(omega * (n : ℂ)) := by
     unfold omega
@@ -1145,11 +1145,11 @@ theorem coefficient_decay_first {f : Plane → ℂ} (hf : ContDiff ℝ ∞ f)
 
 /-- The negative Fourier character on the unit square. -/
 def kernel (k : Frequency) (z : Plane) : ℂ :=
-  fourier (-k.1) (z.1 : UnitAddCircle) * fourier (-k.2) (z.2 : UnitAddCircle)
+  AddCircle.fourier (-k.1) (z.1 : UnitAddCircle) * AddCircle.fourier (-k.2) (z.2 : UnitAddCircle)
 
 theorem kernel_continuous (k : Frequency) : Continuous (kernel k) :=
-  (((fourier (-k.1)).continuous.comp (AddCircle.continuous_mk' 1)).comp continuous_fst).mul
-    (((fourier (-k.2)).continuous.comp (AddCircle.continuous_mk' 1)).comp continuous_snd)
+  (((AddCircle.fourier (-k.1)).continuous.comp (AddCircle.continuous_mk' 1)).comp continuous_fst).mul
+    (((AddCircle.fourier (-k.2)).continuous.comp (AddCircle.continuous_mk' 1)).comp continuous_snd)
 
 theorem coefficient_eq_doubleIntegral (f : Plane → ℂ) (k : Frequency) :
     coefficient f k = ∫ y in (0 : ℝ)..1, ∫ x in (0 : ℝ)..1, kernel k (x, y) * f (x, y) := by
@@ -1401,8 +1401,8 @@ def torusCoefficient (f : Torus → ℂ) (k : Frequency) : ℂ :=
   ∫ z, torusMode (-k) z * f z ∂torusMeasure
 
 theorem unitCoeff_torusLift (f : UnitAddCircle → ℂ) (n : ℤ) :
-    unitCoeff (fun x : ℝ => f (x : UnitAddCircle)) n = fourierCoeff f n := by
-  rw [unitCoeff_eq_integral, fourierCoeff_eq_intervalIntegral f n 0]
+    unitCoeff (fun x : ℝ => f (x : UnitAddCircle)) n = AddCircle.fourierCoeff f n := by
+  rw [unitCoeff_eq_integral, AddCircle.fourierCoeff_eq_intervalIntegral f n 0]
   simp only [one_div_one, zero_add, one_smul, smul_eq_mul]
 
 theorem torusCoefficient_integrable (f : C(Torus, ℂ)) (k : Frequency) :
@@ -1418,11 +1418,11 @@ theorem coefficient_lift_eq_torus (f : C(Torus, ℂ)) (k : Frequency) :
     (fun x => f ((x : UnitAddCircle), (y : UnitAddCircle))) k.1) k.2 = _
   have hinner : (fun y : ℝ => unitCoeff
       (fun x => f ((x : UnitAddCircle), (y : UnitAddCircle))) k.1) =
-      (fun y : ℝ => fourierCoeff (fun x : UnitAddCircle => f (x, (y : UnitAddCircle))) k.1) := by
+      (fun y : ℝ => AddCircle.fourierCoeff (fun x : UnitAddCircle => f (x, (y : UnitAddCircle))) k.1) := by
     funext y
     exact unitCoeff_torusLift (fun x : UnitAddCircle => f (x, (y : UnitAddCircle))) k.1
   rw [hinner, unitCoeff_torusLift
-    (fun y : UnitAddCircle => fourierCoeff (fun x : UnitAddCircle => f (x, y)) k.1) k.2]
+    (fun y : UnitAddCircle => AddCircle.fourierCoeff (fun x : UnitAddCircle => f (x, y)) k.1) k.2]
   unfold fourierCoeff torusCoefficient
   rw [show torusMeasure = (AddCircle.haarAddCircle : Measure UnitAddCircle).prod
     AddCircle.haarAddCircle from rfl,
@@ -1443,7 +1443,7 @@ noncomputable def nativeFunction (f : C(Torus, ℂ)) : C(UnitAddTorus (Fin 2), �
 
 theorem native_mode_eq (k : Fin 2 → ℤ) (z : UnitAddTorus (Fin 2)) :
     UnitAddTorus.mFourier k z = torusMode (k 0, k 1) (z 0, z 1) := by
-  simp only [UnitAddTorus.mFourier, fourier_apply, Fin.prod_univ_two, Fin.isValue,
+  simp only [UnitAddTorus.mFourier, AddCircle.fourier_apply, Fin.prod_univ_two, Fin.isValue,
       ContinuousMap.coe_mk, torusMode]
 
 theorem native_coefficient_eq (f : C(Torus, ℂ)) (k : Fin 2 → ℤ) :
@@ -1491,7 +1491,7 @@ theorem series_coefficient_lift (f : C(Torus, ℂ))
 theorem coefficient_zero_eq_mean (f : C(Torus, ℂ)) :
     coefficient (torusLift f) 0 = ∫ z, f z ∂torusMeasure := by
   rw [coefficient_lift_eq_torus]
-  simp only [torusCoefficient, torusMode, neg_zero, Prod.fst_zero, fourier_apply, zero_smul,
+  simp only [torusCoefficient, torusMode, neg_zero, Prod.fst_zero, AddCircle.fourier_apply, zero_smul,
       AddCircle.toCircle_zero, Circle.coe_one, Prod.snd_zero, mul_one, ContinuousMap.coe_mk,
       one_mul]
 
@@ -1525,7 +1525,7 @@ noncomputable def firstLift (f : Plane → ℂ) (hp : UnitPeriodic f)
 theorem firstLift_periodic (f : Plane → ℂ) (hp : UnitPeriodic f) (z : UnitAddCircle) :
     Periodic (firstLift f hp z) 1 := by
   intro y
-  refine Quotient.inductionOn' z (fun x => ?_)
+  refine Quotient.inductionOn z (fun x => ?_)
   change f (x, y + 1) = f (x, y)
   exact unitPeriodic_second hp x y
 
@@ -1563,7 +1563,7 @@ theorem series_coefficient {f : Plane → ℂ} (hf : ContDiff ℝ ∞ f)
 theorem coefficient_zero_eq_integral (f : Plane → ℂ) :
     coefficient f 0 = ∫ y in (0 : ℝ)..1, ∫ x in (0 : ℝ)..1, f (x, y) := by
   rw [coefficient_eq_doubleIntegral]
-  simp only [kernel, Prod.fst_zero, neg_zero, fourier_apply, zero_smul, AddCircle.toCircle_zero,
+  simp only [kernel, Prod.fst_zero, neg_zero, AddCircle.fourier_apply, zero_smul, AddCircle.toCircle_zero,
       Circle.coe_one, Prod.snd_zero, mul_one, one_mul]
 
 /-- The final coefficient bridge to the existing inverse construction. -/

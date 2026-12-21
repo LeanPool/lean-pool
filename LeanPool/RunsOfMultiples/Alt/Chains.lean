@@ -44,14 +44,14 @@ noncomputable def pChain : ChainSys ℕ where
   key_elt b u h := by
     have hfac : (b * p ^ u).factorization p = u := by
       rw [Nat.factorization_mul h.1.ne' (pow_ne_zero _ hp.ne_zero), Nat.factorization_pow,
-        Finsupp.add_apply, Finsupp.smul_apply, Nat.factorization_eq_zero_of_not_dvd h.2,
+        add_apply, smul_apply, Nat.factorization_eq_zero_of_not_dvd h.2,
         hp.factorization_self]
       simp
     change b * p ^ u / p ^ (b * p ^ u).factorization p = b
     rw [hfac, Nat.mul_div_cancel _ (pow_pos hp.pos u)]
   pos_elt b u h := by
     rw [Nat.factorization_mul h.1.ne' (pow_ne_zero _ hp.ne_zero), Nat.factorization_pow,
-      Finsupp.add_apply, Finsupp.smul_apply, Nat.factorization_eq_zero_of_not_dvd h.2,
+      add_apply, smul_apply, Nat.factorization_eq_zero_of_not_dvd h.2,
       hp.factorization_self]
     simp
   elt_pos b u h := Nat.mul_pos h.1 (pow_pos hp.pos u)
@@ -151,7 +151,7 @@ lemma pq_factorization {b D u : ℕ} (hb : 0 < b) (hbp : ¬ p ∣ b) (hbq : ¬ q
   rw [Nat.factorization_mul h1 (pow_ne_zero _ hq.ne_zero),
     Nat.factorization_mul hb.ne' (pow_ne_zero _ hp.ne_zero), Nat.factorization_pow,
     Nat.factorization_pow]
-  simp only [Finsupp.add_apply, Finsupp.smul_apply,
+  simp only [add_apply, smul_apply,
     Nat.factorization_eq_zero_of_not_dvd hbp, Nat.factorization_eq_zero_of_not_dvd hbq,
     hp.factorization, hq.factorization, Finsupp.single_apply, smul_eq_mul]
   refine ⟨?_, ?_⟩
@@ -191,7 +191,7 @@ noncomputable def pqChain : ChainSys (ℕ × ℕ) where
         Nat.factorization_pow, Nat.factorization_pow] at this
       have hpv := DFunLike.congr_fun this p
       have hqv := DFunLike.congr_fun this q
-      simp only [Finsupp.add_apply, Finsupp.smul_apply, hp.factorization, hq.factorization,
+      simp only [add_apply, smul_apply, hp.factorization, hq.factorization,
         Finsupp.single_apply, smul_eq_mul] at hpv hqv
       simp only [hpq.ne, hpq.ne.symm, ite_true, ite_false] at hpv hqv
       constructor <;> omega

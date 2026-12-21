@@ -134,24 +134,24 @@ lemma exists_isLUB_pos_set_of_pos_net
   let ι : Type u := {F : Finset X // F.Nonempty ∧ ↑F ⊆ S}
   let : Preorder ι := inferInstance
   let : IsDirected ι (· ≤ ·) := ⟨fun F G =>
-    ⟨⟨F.1 ∪ G.1, Finset.Nonempty.mono Finset.subset_union_left F.2.1, by
-      rw [Finset.coe_union]; exact Set.union_subset F.2.2 G.2.2⟩,
+    ⟨⟨F.val ∪ G.val, Finset.Nonempty.mono Finset.subset_union_left F.property.1, by
+      rw [Finset.coe_union]; exact Set.union_subset F.property.2 G.property.2⟩,
       Finset.subset_union_left, Finset.subset_union_right⟩⟩
   let : Nonempty ι := by
     obtain ⟨s₀, hs₀⟩ := hne
     exact ⟨⟨{s₀}, Finset.singleton_nonempty _, by simpa using hs₀⟩⟩
-  let u : ι → X := fun F => F.1.sup' F.2.1 id
+  let u : ι → X := fun F => F.val.sup' F.property.1 id
   have hmono : Monotone u := fun F G h =>
-    Finset.sup'_mono id h F.2.1
+    Finset.sup'_mono id h F.property.1
   have hu_pos : ∀ F, 0 ≤ u F := fun F => by
-    obtain ⟨x, hx⟩ := F.2.1
-    calc (0 : X) ≤ x := hpos (F.2.2 hx)
+    obtain ⟨x, hx⟩ := F.property.1
+    calc (0 : X) ≤ x := hpos (F.property.2 hx)
       _ ≤ u F := Finset.le_sup' id hx
   have hu_bdd : BddAbove (range u) := by
     obtain ⟨c, hc⟩ := hbdd
     refine ⟨c, ?_⟩
     rintro _ ⟨F, rfl⟩
-    refine Finset.sup'_le F.2.1 id fun i hi => hc (F.2.2 ?_)
+    refine Finset.sup'_le F.property.1 id fun i hi => hc (F.property.2 ?_)
     exact Finset.mem_coe.mpr hi
   obtain ⟨w, hw⟩ := H hmono hu_pos hu_bdd
   refine ⟨w, ?_, ?_⟩
@@ -163,7 +163,7 @@ lemma exists_isLUB_pos_set_of_pos_net
   · intro c hc
     apply hw.2
     rintro _ ⟨F, rfl⟩
-    refine Finset.sup'_le F.2.1 id fun i hi => hc (F.2.2 ?_)
+    refine Finset.sup'_le F.property.1 id fun i hi => hc (F.property.2 ?_)
     exact Finset.mem_coe.mpr hi
 
 /-! ### Characterisations of `ConditionallyCompleteLattice` -/

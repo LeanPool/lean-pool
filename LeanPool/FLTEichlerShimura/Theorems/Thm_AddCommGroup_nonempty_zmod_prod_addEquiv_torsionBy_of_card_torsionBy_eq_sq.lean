@@ -102,12 +102,12 @@ private lemma pSmulHom_apply (M : Type*) [AddCommGroup M] (p : ℕ) (t : M) :
 private def pSmulHomKerEquivTorsionBy (M : Type*) [AddCommGroup M] (p : ℕ) :
     (pSmulHom M p).ker ≃ Submodule.torsionBy ℤ M (p : ℤ) where
   toFun T := ⟨(T : M), by
-    have hT := T.2
+    have hT := T.property
     rw [AddMonoidHom.mem_ker, pSmulHom_apply] at hT
     rw [Submodule.mem_torsionBy_iff, Nat.cast_smul_eq_nsmul ℤ p ((T : M))]
     exact hT⟩
   invFun T := ⟨(T : M), by
-    have hT := T.2
+    have hT := T.property
     rw [Submodule.mem_torsionBy_iff, Nat.cast_smul_eq_nsmul ℤ p ((T : M))] at hT
     rw [AddMonoidHom.mem_ker, pSmulHom_apply]
     exact hT⟩
@@ -252,14 +252,14 @@ def torsionByPowPTorsionEquiv (p k : ℕ) (hk : k ≠ 0) :
     (Submodule.torsionBy ℤ (Submodule.torsionBy ℤ A ((p ^ k : ℕ) : ℤ)) (p : ℤ)) ≃
       (Submodule.torsionBy ℤ A (p : ℤ)) where
   toFun T := ⟨((T : Submodule.torsionBy ℤ A ((p ^ k : ℕ) : ℤ)) : A), by
-    have hT := T.2
+    have hT := T.property
     rw [Submodule.mem_torsionBy_iff] at hT
     rw [Submodule.mem_torsionBy_iff]
     exact congrArg Subtype.val hT⟩
   invFun T := ⟨⟨(T : A), by
       rw [Submodule.mem_torsionBy_iff]
       have hT : (p : ℤ) • (T : A) = 0 := by
-        have := T.2
+        have := T.property
         rwa [Submodule.mem_torsionBy_iff] at this
       have hkk : ((p ^ k : ℕ) : ℤ) = ((p ^ (k - 1) : ℕ) : ℤ) * (p : ℤ) := by
         push_cast
@@ -270,7 +270,7 @@ def torsionByPowPTorsionEquiv (p k : ℕ) (hk : k ≠ 0) :
     rw [Submodule.mem_torsionBy_iff]
     apply Subtype.ext
     have hT : (p : ℤ) • (T : A) = 0 := by
-      have := T.2
+      have := T.property
       rwa [Submodule.mem_torsionBy_iff] at this
     exact hT⟩
   left_inv _ := Subtype.ext (Subtype.ext rfl)
@@ -301,24 +301,24 @@ def torsionByMulCoprimeSplitAddEquiv (M N : ℕ) (a b : ℤ)
   toFun t :=
     (⟨((N : ℤ) * b) • (t : A), by
         have ht : ((M * N : ℕ) : ℤ) • (t : A) = 0 := by
-          have h2 := t.2
+          have h2 := t.property
           rwa [Submodule.mem_torsionBy_iff] at h2
         rw [Submodule.mem_torsionBy_iff, smul_smul,
           show (M : ℤ) * ((N : ℤ) * b) = b * ((M * N : ℕ) : ℤ) by push_cast; ring,
           ← smul_smul, ht, smul_zero]⟩,
      ⟨((M : ℤ) * a) • (t : A), by
         have ht : ((M * N : ℕ) : ℤ) • (t : A) = 0 := by
-          have h2 := t.2
+          have h2 := t.property
           rwa [Submodule.mem_torsionBy_iff] at h2
         rw [Submodule.mem_torsionBy_iff, smul_smul,
           show (N : ℤ) * ((M : ℤ) * a) = a * ((M * N : ℕ) : ℤ) by push_cast; ring,
           ← smul_smul, ht, smul_zero]⟩)
   invFun uv := ⟨(uv.1 : A) + (uv.2 : A), by
     have hu : (M : ℤ) • (uv.1 : A) = 0 := by
-      have h2 := uv.1.2
+      have h2 := uv.1.property
       rwa [Submodule.mem_torsionBy_iff] at h2
     have hv : (N : ℤ) • (uv.2 : A) = 0 := by
-      have h2 := uv.2.2
+      have h2 := uv.2.property
       rwa [Submodule.mem_torsionBy_iff] at h2
     rw [Submodule.mem_torsionBy_iff, smul_add,
       show ((M * N : ℕ) : ℤ) • (uv.1 : A) = 0 by
@@ -334,10 +334,10 @@ def torsionByMulCoprimeSplitAddEquiv (M N : ℕ) (a b : ℤ)
     rw [← add_smul, show (N : ℤ) * b + (M : ℤ) * a = 1 by linarith [hab], one_smul]
   right_inv uv := by
     have hu : (M : ℤ) • (uv.1 : A) = 0 := by
-      have h2 := uv.1.2
+      have h2 := uv.1.property
       rwa [Submodule.mem_torsionBy_iff] at h2
     have hv : (N : ℤ) • (uv.2 : A) = 0 := by
-      have h2 := uv.2.2
+      have h2 := uv.2.property
       rwa [Submodule.mem_torsionBy_iff] at h2
     apply Prod.ext
     · apply Subtype.ext
@@ -399,7 +399,7 @@ theorem nonempty_zmodSqAddEquiv_torsionBy_one {A : Type*} [AddCommGroup A] :
     Nonempty ((ZMod 1 × ZMod 1) ≃+ Submodule.torsionBy ℤ A ((1 : ℕ) : ℤ)) := by
   have : Subsingleton (Submodule.torsionBy ℤ A ((1 : ℕ) : ℤ)) := by
     refine ⟨fun x y => Subtype.ext ?_⟩
-    have hx := x.2; have hy := y.2
+    have hx := x.property; have hy := y.property
     rw [Submodule.mem_torsionBy_iff] at hx hy
     simp only [Nat.cast_one, one_smul] at hx hy
     rw [hx, hy]

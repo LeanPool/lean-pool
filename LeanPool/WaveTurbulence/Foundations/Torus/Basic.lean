@@ -269,11 +269,11 @@ theorem continuous_torusLift [TopologicalSpace E] (hL : L ≠ 0) {f : (Fin d →
 theorem torusLift_torusChar (hL : L ≠ 0) (n : Fin d → ℤ) :
     torusLift L (torusChar L n) = UnitAddTorus.mFourier n := by
   funext y
-  have hf : ∀ i, fourier (n i) (y i) = exp (2 * Real.pi * I * (n i) * (torusRep y i) /
+  have hf : ∀ i, AddCircle.fourier (n i) (y i) = exp (2 * Real.pi * I * (n i) * (torusRep y i) /
     (1 : ℝ)) := by
     intro i
     conv_lhs => rw [← coe_torusRep y i]
-    exact fourier_coe_apply
+    exact AddCircle.fourier_coe_apply
   simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, hf, ← Complex.exp_sum, torusLift,
     torusChar]
   congr 1

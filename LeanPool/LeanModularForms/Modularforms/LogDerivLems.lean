@@ -45,12 +45,12 @@ theorem logDeriv_tprod_eq_tsum2 {s : Set ℂ} (hs : IsOpen s) (x : s) (f : ℕ �
       exact this.differentiableWithinAt.congr (fun w hw => (Finset.prod_apply ..).symm)
         (Finset.prod_apply ..).symm
     have HT := logDeriv_tendsto (f := fun (n : ℕ) z ↦ ∏ i ∈ Finset.range n, f i z) (g := g)
-      (s := s) hs (x.2) (p := atTop) h_tlu h_diff hnez
+      (s := s) hs (x.property) (p := atTop) h_tlu h_diff hnez
     conv =>
       enter [1]
       ext n
       rw [← logDeriv_fun_prod (by intro i hi; apply hf i)
-        (by intro i hi; apply (hd i x x.2).differentiableAt; exact IsOpen.mem_nhds hs x.2)]
+        (by intro i hi; apply (hd i x x.property).differentiableAt; exact IsOpen.mem_nhds hs x.property)]
     exact HT
 
 
@@ -64,12 +64,12 @@ theorem logDeriv_tprod_eq_tsumold {s : Set ℂ} (hs : IsOpen s) (x : s) (f : ℕ
     rw [← Summable.hasSum_iff hm, Summable.hasSum_iff_tendsto_nat hm]
     let g := (∏' i : ℕ, f i ·)
     have HT := logDeriv_tendsto (f := fun n ↦ ∏ i ∈ Finset.range n, (f i)) (g := g)
-      (s := s) hs (x.2) (p := atTop) ?_ ?_ ?_
+      (s := s) hs (x.property) (p := atTop) ?_ ?_ ?_
     · conv =>
         enter [1]
         ext n
         rw [← logDeriv_prod (by intro i hi; apply hf i)
-          (by intro i hi; apply (hd i x x.2).differentiableAt; exact IsOpen.mem_nhds hs x.2)]
+          (by intro i hi; apply (hd i x x.property).differentiableAt; exact IsOpen.mem_nhds hs x.property)]
       apply HT.congr
       intro m
       congr

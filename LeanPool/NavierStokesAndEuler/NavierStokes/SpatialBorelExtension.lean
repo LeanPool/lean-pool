@@ -425,7 +425,7 @@ theorem time_iteratedDeriv {f : (ℝ × X) → V} (hf : ContDiff ℝ ∞ f)
 theorem extension_time_jets (k : ℕ) (x : X) :
     iteratedDeriv k (fun t : ℝ => extension a ha (t, x)) 0 = a k x := by
   rw [time_iteratedDeriv (extension_contDiff a ha), extension_iteratedFDeriv,
-    ContinuousMultilinearMap.tsum_eval (derivatives_summable a ha k (0, x))]
+    tsum_apply (derivatives_summable a ha k (0, x))]
   have hterm (j : ℕ) :
       iteratedFDeriv ℝ k (term (scale a ha j) j (a j)) (0, x)
         (fun _ : Fin k => (1, (0 : X))) = if k = j then a j x else 0 := by

@@ -3925,7 +3925,7 @@ theorem separation_radius_exists_of_summable_inv_norm_sq
         exact le_trans this hfar
       have : ‖z‖ ≥ (1 / 2 : ℝ) := by simpa [pole, hzρ] using hz_ge
       exact (not_lt_of_ge this) hz_norm
-  · have hbad_nonempty : bad.Nonempty := Finset.nonempty_iff_ne_empty.mpr hbad_empty
+  · have hbad_nonempty : bad.Nonempty := Finset.ne_empty_iff_nonempty.mpr hbad_empty
     let vals : Finset ℝ := bad.image (fun ρ : NontrivialZero => ‖pole ρ‖)
     have hvals_nonempty : vals.Nonempty := by
       simpa [vals, Finset.image_nonempty] using hbad_nonempty

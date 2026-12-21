@@ -280,9 +280,9 @@ theorem idempotent_trace_rank (R : Matrix m m ℂ) (hid : R * R = R) :
   classical
   have he : IsIdempotentElem R.toLin' := by
     change R.toLin' ∘ₗ R.toLin' = R.toLin'
-    rw [← Matrix.toLin'_mul, hid]
+    rw [← Matrix.mulVecLin_mul, hid]
   have h := (LinearMap.IsIdempotentElem.isProj_range R.toLin' he).trace
-  rw [Matrix.trace_toLin'_eq, Matrix.toLin'_apply'] at h
+  rw [Matrix.trace_mulVecLin_eq, Matrix.toLin'_apply'] at h
   simpa [rTr, Matrix.rank] using congrArg Complex.re h
 
 /-- Rank-r formulation of diagonal projection leakage. -/

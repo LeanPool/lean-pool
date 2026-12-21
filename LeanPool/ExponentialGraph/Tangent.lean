@@ -51,9 +51,9 @@ private theorem coeff_X_mul_pderiv {R : Type*} [CommRing R] {σ : Type*}
   classical
   induction P using MvPolynomial.induction_on' with
   | add p q hp hq =>
-    simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+    simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq]
   | monomial d r =>
-    rw [X_mul_pderiv_monomial, MvPolynomial.coeff_smul, nsmul_eq_mul]
+    rw [X_mul_pderiv_monomial, AddMonoidAlgebra.coeff_smul, nsmul_eq_mul]
     by_cases h : d = e
     · subst d
       rfl
@@ -65,7 +65,7 @@ theorem coeff_tangent {R : Type*} [CommRing R] {n : ℕ} (i : Fin n)
     (tangent i P).coeff e =
       P.coeff (e + Finsupp.single (Sum.inl i) 1) * (e (Sum.inl i) + 1 : R) +
       (e (Sum.inr i) : R) * P.coeff e := by
-  simp only [tangent, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_pderiv,
+  simp only [tangent, AddMonoidAlgebra.coeff_add, add_apply, coeff_pderiv,
     coeff_X_mul_pderiv]
 
 end ExponentialGraph

@@ -55,7 +55,7 @@ private theorem scales {t : ℝ} (ht : 0 < t) (ht' : t < 1) (B : ℕ) :
           Real.norm_of_nonneg (Real.exp_nonneg _)] using hx
       _ ≤ Real.exp (s * Real.log 2) := Real.exp_le_exp.mpr (by
         linarith [mul_le_mul_of_nonneg_left htwo (by positivity : 0 ≤ Real.log 2)])
-      _ = _ := by rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+      _ = _ := by rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
     exact_mod_cast h
 
 private theorem local_width {s w A : ℕ} {t : ℝ}

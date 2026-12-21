@@ -274,7 +274,7 @@ theorem rado {ι : Type*} [Fintype ι] (A : ι → Finset α)
   by_cases hs : ∀ i, (A i).card ≤ 1
   · have hne : ∀ i, (A i).Nonempty := by
       intro i
-      rw [Finset.nonempty_iff_ne_empty]
+      rw [Finset.ne_empty_iff_nonempty]
       intro he
       have := hall {i}
       rw [Finset.singleton_biUnion, he, ρ.empty, Finset.card_singleton] at this

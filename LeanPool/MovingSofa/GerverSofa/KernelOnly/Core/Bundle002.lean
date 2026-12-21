@@ -837,13 +837,13 @@ theorem isClosed_capFan : IsClosed capFan := by
 theorem Romik.K0_eq_inter_iInter (p : Romik.Params) :
     Romik.K0 p = capFan ∩
       ⋂ t : {t : ℝ // t ∈ Set.Icc (0 : ℝ) (Real.pi / 2)},
-        (supportHalfU p t.1 ∩ supportHalfV p t.1) := by
+        (supportHalfU p t.val ∩ supportHalfV p t.val) := by
   ext q
   constructor
   · rintro ⟨hbase, hall⟩
     refine ⟨hbase, Set.mem_iInter.mpr ?_⟩
     intro t
-    exact hall t.1 t.2
+    exact hall t.val t.property
   · rintro ⟨hbase, hall⟩
     refine ⟨hbase, ?_⟩
     intro t ht
@@ -854,7 +854,7 @@ theorem Romik.isClosed_K0 (p : Romik.Params) : IsClosed (Romik.K0 p) := by
   rw [Romik.K0_eq_inter_iInter]
   exact isClosed_capFan.inter <|
     isClosed_iInter fun t =>
-      (isClosed_supportHalfU p t.1).inter (isClosed_supportHalfV p t.1)
+      (isClosed_supportHalfU p t.val).inter (isClosed_supportHalfV p t.val)
 
 /-- Every instantaneous inner quadrant is open. -/
 theorem Romik.isOpen_innerQuadrantAt (p : Romik.Params) (t : ℝ) :
@@ -876,16 +876,16 @@ theorem Romik.isOpen_innerUnion (p : Romik.Params) :
     IsOpen (Romik.innerUnion p) := by
   have hrepr : Romik.innerUnion p =
       ⋃ t : {t : ℝ // t ∈ Set.Ioo (0 : ℝ) (Real.pi / 2)},
-        Romik.innerQuadrantAt p t.1 := by
+        Romik.innerQuadrantAt p t.val := by
     ext q
     constructor
     · rintro ⟨t, ht, hq⟩
       exact Set.mem_iUnion.mpr ⟨⟨t, ht⟩, hq⟩
     · intro hq
       rcases Set.mem_iUnion.mp hq with ⟨t, hq⟩
-      exact ⟨t.1, t.2, hq⟩
+      exact ⟨t.val, t.property, hq⟩
   rw [hrepr]
-  exact isOpen_iUnion fun t => Romik.isOpen_innerQuadrantAt p t.1
+  exact isOpen_iUnion fun t => Romik.isOpen_innerQuadrantAt p t.val
 
 /-- The cap lies in its fan by definition. -/
 theorem Romik.K0_subset_capFan (p : Romik.Params) : Romik.K0 p ⊆ capFan := by
@@ -1942,7 +1942,7 @@ open RatInterval
 /-- A rational interval list encloses a finite real vector coordinatewise. -/
 def EnclosesVec {n : Nat} (box : List RatInterval) (x : Vec n) : Prop :=
   box.length = n ∧
-    ∀ i : Fin n, Contains (box.getD i.1 (point 0)) (x i)
+    ∀ i : Fin n, Contains (box.getD i.val (point 0)) (x i)
 
 /-- A one-dimensional real derivative certificate in the classical
 difference-quotient form.  This is the exact real specialization of the
@@ -2573,7 +2573,7 @@ structure DSoundOn {n : Nat} (X : Set (Vec n))
   value_sound : ∀ x ∈ X, Contains d.val (f.value x)
   derivative_length : d.der.length = n
   derivative_sound : ∀ x ∈ X, ∀ j : Fin n,
-    Contains (d.der.getD j.1 ExactReplay.zeroI) (f.gradient x j)
+    Contains (d.der.getD j.val ExactReplay.zeroI) (f.gradient x j)
 
 /-! ## List access lemmas used by the AD constructors -/
 
@@ -2625,26 +2625,26 @@ theorem DSoundOn.pointConst {n : Nat} {X : Set (Vec n)} (q : ℚ) :
 theorem DSoundOn.varD {n : Nat} {X : Set (Vec n)}
     (input : RatInterval) (k : Fin n)
     (hinput : ∀ x ∈ X, Contains input (x k)) :
-    DSoundOn X (ExactReplay.D.varD input k.1 n) (ScalarModel.var n k) := by
+    DSoundOn X (ExactReplay.D.varD input k.val n) (ScalarModel.var n k) := by
   refine ⟨hinput, ?_, ?_⟩
   · simp [ExactReplay.D.varD]
   · intro x hx j
-    have hj : j.1 < (List.range n).length := by simp
+    have hj : j.val < (List.range n).length := by simp
     change Contains
       (((List.range n).map
-        (fun m => RatInterval.point (if m = k.1 then 1 else 0))).getD
-          j.1 ExactReplay.zeroI)
+        (fun m => RatInterval.point (if m = k.val then 1 else 0))).getD
+          j.val ExactReplay.zeroI)
       (if j = k then 1 else 0)
-    rw [getD_map_of_lt (fun m => RatInterval.point (if m = k.1 then 1 else 0))
-      (List.range n) j.1 hj 0 ExactReplay.zeroI]
-    have hjrange : (List.range n).getD j.1 0 = j.1 := by
+    rw [getD_map_of_lt (fun m => RatInterval.point (if m = k.val then 1 else 0))
+      (List.range n) j.val hj 0 ExactReplay.zeroI]
+    have hjrange : (List.range n).getD j.val 0 = j.val := by
       rw [List.getD_eq_getElem (List.range n) 0 hj]
       simp
     rw [hjrange]
     by_cases hjk : j = k
     · subst k
       simp [RatInterval.Contains, RatInterval.point]
-    · have hval : j.1 ≠ k.1 := by
+    · have hval : j.val ≠ k.val := by
         intro hval
         exact hjk (Fin.ext hval)
       simp [hjk, hval, RatInterval.Contains, RatInterval.point]
@@ -2659,12 +2659,12 @@ theorem DSoundOn.add {n : Nat} {X : Set (Vec n)}
     exact RatInterval.contains_add (hx.value_sound x hX) (hy.value_sound x hX)
   · simp [ExactReplay.D.addD, hx.derivative_length, hy.derivative_length]
   · intro x hX j
-    have hjx : j.1 < dx.der.length := by simp [hx.derivative_length]
-    have hjy : j.1 < dy.der.length := by simp [hy.derivative_length]
+    have hjx : j.val < dx.der.length := by simp [hx.derivative_length]
+    have hjy : j.val < dy.der.length := by simp [hy.derivative_length]
     change Contains
-      ((List.zipWith RatInterval.add dx.der dy.der).getD j.1 ExactReplay.zeroI)
+      ((List.zipWith RatInterval.add dx.der dy.der).getD j.val ExactReplay.zeroI)
       (f.gradient x j + g.gradient x j)
-    rw [getD_zipWith_of_lt RatInterval.add dx.der dy.der j.1 hjx hjy
+    rw [getD_zipWith_of_lt RatInterval.add dx.der dy.der j.val hjx hjy
       ExactReplay.zeroI ExactReplay.zeroI ExactReplay.zeroI]
     exact RatInterval.contains_add
       (hx.derivative_sound x hX j) (hy.derivative_sound x hX j)
@@ -2679,11 +2679,11 @@ theorem DSoundOn.neg {n : Nat} {X : Set (Vec n)}
     exact RatInterval.contains_neg (h.value_sound x hX)
   · simp [ExactReplay.D.negD, h.derivative_length]
   · intro x hX j
-    have hj : j.1 < d.der.length := by simp [h.derivative_length]
+    have hj : j.val < d.der.length := by simp [h.derivative_length]
     change Contains
-      ((d.der.map RatInterval.neg).getD j.1 ExactReplay.zeroI)
+      ((d.der.map RatInterval.neg).getD j.val ExactReplay.zeroI)
       (-f.gradient x j)
-    rw [getD_map_of_lt RatInterval.neg d.der j.1 hj
+    rw [getD_map_of_lt RatInterval.neg d.der j.val hj
       ExactReplay.zeroI ExactReplay.zeroI]
     exact RatInterval.contains_neg (h.derivative_sound x hX j)
 
@@ -2704,18 +2704,18 @@ theorem DSoundOn.mul {n : Nat} {X : Set (Vec n)}
     exact RatInterval.contains_mul (hx.value_sound x hX) (hy.value_sound x hX)
   · simp [ExactReplay.D.mulD, hx.derivative_length, hy.derivative_length]
   · intro x hX j
-    have hjx : j.1 < dx.der.length := by simp [hx.derivative_length]
-    have hjy : j.1 < dy.der.length := by simp [hy.derivative_length]
+    have hjx : j.val < dx.der.length := by simp [hx.derivative_length]
+    have hjy : j.val < dy.der.length := by simp [hy.derivative_length]
     change Contains
       ((List.zipWith
         (fun ddx ddy => RatInterval.add (RatInterval.mul ddx dy.val)
           (RatInterval.mul dx.val ddy))
-        dx.der dy.der).getD j.1 ExactReplay.zeroI)
+        dx.der dy.der).getD j.val ExactReplay.zeroI)
       (f.gradient x j * g.value x + f.value x * g.gradient x j)
     rw [getD_zipWith_of_lt
       (fun ddx ddy => RatInterval.add (RatInterval.mul ddx dy.val)
         (RatInterval.mul dx.val ddy))
-      dx.der dy.der j.1 hjx hjy ExactReplay.zeroI ExactReplay.zeroI ExactReplay.zeroI]
+      dx.der dy.der j.val hjx hjy ExactReplay.zeroI ExactReplay.zeroI ExactReplay.zeroI]
     exact RatInterval.contains_add
       (RatInterval.contains_mul (hx.derivative_sound x hX j)
         (hy.value_sound x hX))
@@ -2732,11 +2732,11 @@ theorem DSoundOn.scale {n : Nat} {X : Set (Vec n)}
     exact RatInterval.contains_scale (h.value_sound x hX)
   · simp [ExactReplay.D.scaleD, h.derivative_length]
   · intro x hX j
-    have hj : j.1 < d.der.length := by simp [h.derivative_length]
+    have hj : j.val < d.der.length := by simp [h.derivative_length]
     change Contains
-      ((d.der.map (ExactReplay.scale a)).getD j.1 ExactReplay.zeroI)
+      ((d.der.map (ExactReplay.scale a)).getD j.val ExactReplay.zeroI)
       ((a : ℝ) * f.gradient x j)
-    rw [getD_map_of_lt (ExactReplay.scale a) d.der j.1 hj
+    rw [getD_map_of_lt (ExactReplay.scale a) d.der j.val hj
       ExactReplay.zeroI ExactReplay.zeroI]
     exact RatInterval.contains_scale (h.derivative_sound x hX j)
 
@@ -2752,13 +2752,13 @@ theorem DSoundOn.sin {n : Nat} {X : Set (Vec n)}
       (hphysical x hX).1 (hphysical x hX).2
   · simp [ExactReplay.D.sinD, h.derivative_length]
   · intro x hX j
-    have hj : j.1 < d.der.length := by simp [h.derivative_length]
+    have hj : j.val < d.der.length := by simp [h.derivative_length]
     change Contains
       ((d.der.map (RatInterval.mul (ExactReplay.cosI d.val))).getD
-        j.1 ExactReplay.zeroI)
+        j.val ExactReplay.zeroI)
       (Real.cos (f.value x) * f.gradient x j)
     rw [getD_map_of_lt (RatInterval.mul (ExactReplay.cosI d.val)) d.der
-      j.1 hj ExactReplay.zeroI ExactReplay.zeroI]
+      j.val hj ExactReplay.zeroI ExactReplay.zeroI]
     exact RatInterval.contains_mul
       (ExactReplay.cosI_contains (h.value_sound x hX)
         (hphysical x hX).1 (hphysical x hX).2)
@@ -2776,15 +2776,15 @@ theorem DSoundOn.cos {n : Nat} {X : Set (Vec n)}
       (hphysical x hX).1 (hphysical x hX).2
   · simp [ExactReplay.D.cosD, h.derivative_length]
   · intro x hX j
-    have hj : j.1 < d.der.length := by simp [h.derivative_length]
+    have hj : j.val < d.der.length := by simp [h.derivative_length]
     change Contains
       ((d.der.map (fun z => RatInterval.neg
         (RatInterval.mul (ExactReplay.sinI d.val) z))).getD
-        j.1 ExactReplay.zeroI)
+        j.val ExactReplay.zeroI)
       (-Real.sin (f.value x) * f.gradient x j)
     rw [getD_map_of_lt (fun z => RatInterval.neg
       (RatInterval.mul (ExactReplay.sinI d.val) z)) d.der
-      j.1 hj ExactReplay.zeroI ExactReplay.zeroI]
+      j.val hj ExactReplay.zeroI ExactReplay.zeroI]
     simpa only [neg_mul] using
       RatInterval.contains_neg (RatInterval.contains_mul
         (ExactReplay.sinI_contains (h.value_sound x hX)
@@ -3175,7 +3175,7 @@ def pointConst (q : ℚ) : SoundDual n X :=
 /-- A coordinate projection with its certified input interval. -/
 def var (input : RatInterval) (k : Fin n)
     (h : ∀ x ∈ X, Contains input (x k)) : SoundDual n X :=
-  ⟨ExactReplay.D.varD input k.1 n, ScalarModel.var n k,
+  ⟨ExactReplay.D.varD input k.val n, ScalarModel.var n k,
     DSoundOn.varD input k h⟩
 
 /-- Addition with certified interval value and gradient enclosures. -/
@@ -3332,7 +3332,7 @@ structure FullVars (X : Set (Vec 22)) where
 
 /-- The 22 coordinate variables equipped with their input-enclosure proofs. -/
 def inputDual (i : Fin 22) : SoundDual 22 vectorBox :=
-  SoundDual.var (ExactReplay.getI ExactReplay.fullInputBox i.1) i (by
+  SoundDual.var (ExactReplay.getI ExactReplay.fullInputBox i.val) i (by
     intro x hx
     exact ((inputBox_exact x).1 hx).2 i)
 
@@ -3752,7 +3752,7 @@ private theorem fullDualOutput_model_eq_21 (x : Vec 22) :
 functions in finite-vector coordinates. -/
 theorem fullDualOutput_model_eq (x : Vec 22) :
     (fun i : Fin 22 =>
-      ((fullDualOutput.getD i.1
+      ((fullDualOutput.getD i.val
         (SoundDual.pointConst 0)).model.value x)) = vectorSystem x := by
   funext i
   fin_cases i

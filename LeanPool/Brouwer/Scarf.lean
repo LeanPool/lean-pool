@@ -1591,13 +1591,13 @@ lemma fiber_size_internal_door (c : T → I) (i : I) (y : Finset T × Finset I)
     constructor
     · simp_all
     · intro h_outside
-      exact (Finset.nonempty_iff_ne_empty.mp hy_internal.2) h_outside.2
+      exact (Finset.ne_empty_iff_nonempty.mp hy_internal.2) h_outside.2
   have elem2_in_s : elem2 ∈ s := by
     simp only [elem2, s, mem_filter]
     constructor
     · simp_all
     · intro h_outside
-      exact (Finset.nonempty_iff_ne_empty.mp hy_internal.2) h_outside.2
+      exact (Finset.ne_empty_iff_nonempty.mp hy_internal.2) h_outside.2
   have elems_distinct : elem1 ≠ elem2 := by
     intro h_eq
     injection h_eq with _ h_pair_eq

@@ -216,7 +216,7 @@ theorem compPoly_eq_zero (hσ : ∀ x : k, σ x = x ^ Fintype.card F) {r : ℕ} 
   let : Fintype Tor := Fintype.ofFinite Tor
   have hcardF : Fintype.card Tor = r ^ 2 := by rw [← Nat.card_eq_fintype_card, hcard]
   have hmemT : ∀ T : Tor, (r : ℤ) • (T : (W⁄k).Point) = 0 := fun T =>
-    (Submodule.mem_torsionBy_iff _ _).mp T.2
+    (Submodule.mem_torsionBy_iff _ _).mp T.property
   let s : Finset Tor := Finset.univ.erase 0
   have hs : s.card = r ^ 2 - 1 := by
     rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, hcardF]
@@ -285,7 +285,7 @@ theorem charEq_of_compPoly_eq_zero (hσ : ∀ x : k, σ x = x ^ Fintype.card F)
   let : Fintype Tor := Fintype.ofFinite Tor
   have hcardF : Fintype.card Tor = r ^ 2 := by rw [← Nat.card_eq_fintype_card, hcard]
   have hmemT : ∀ T : Tor, (r : ℤ) • (T : (W⁄k).Point) = 0 := fun T =>
-    (Submodule.mem_torsionBy_iff _ _).mp T.2
+    (Submodule.mem_torsionBy_iff _ _).mp T.property
   have hmem_sub : ∀ T T' : Tor, (r : ℤ) • ((T : (W⁄k).Point) - T') = 0 := fun T T' => by
     rw [smul_sub, hmemT, hmemT, sub_zero]
   let B₁ : Tor → Prop := fun T => P + T = 0

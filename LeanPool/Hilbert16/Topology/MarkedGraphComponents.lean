@@ -400,7 +400,7 @@ theorem markedGraphComponents (a b c : ℝ) (r : ℝ → ℝ) (hab : a < b)
         by_contra hn
         exact p.property.2 (hend ⟨hp, hn⟩)
     rw [heq]
-    exact isClosed_closure.preimage continuous_subtype_val
+    exact isClosed_closure.preimage continuous_subtypeVal
   have hBclosed : IsClosed {p : D | p.val ∈ B} := by
     apply hclosed
     rw [hBend]

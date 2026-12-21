@@ -115,15 +115,15 @@ variable {Q : Type u} (A : Set Q) (e : Q ≃ Q)
 /-- The equivalence between points whose image remains in a subset and their image within that
 subset. -/
 def restrictedEquiv :
-    {x : A // e x.1 ∈ A} ≃
-      {y : A // ∃ x : A, e x.1 ∈ A ∧ e x.1 = y.1} where
-  toFun x := ⟨⟨e x.1, x.2⟩, ⟨x.1, x.2, rfl⟩⟩
-  invFun y := ⟨⟨e.symm y.1, by
-    rcases y.2 with ⟨x, hx, hxy⟩
+    {x : A // e x.val ∈ A} ≃
+      {y : A // ∃ x : A, e x.val ∈ A ∧ e x.val = y.val} where
+  toFun x := ⟨⟨e x.val, x.property⟩, ⟨x.val, x.property, rfl⟩⟩
+  invFun y := ⟨⟨e.symm y.val, by
+    rcases y.property with ⟨x, hx, hxy⟩
     rw [← hxy, e.symm_apply_apply]
-    exact x.2⟩, by
+    exact x.property⟩, by
       rw [e.apply_symm_apply]
-      exact y.1.2⟩
+      exact y.val.property⟩
   left_inv x := by
     apply Subtype.ext
     apply Subtype.ext
@@ -134,9 +134,9 @@ def restrictedEquiv :
     simp
 
 @[simp]
-theorem restrictedEquiv_apply (x : {x : A // e x.1 ∈ A}) :
+theorem restrictedEquiv_apply (x : {x : A // e x.val ∈ A}) :
     restrictedEquiv A e x =
-      ⟨⟨e x.1, x.2⟩, ⟨x.1, x.2, rfl⟩⟩ := rfl
+      ⟨⟨e x.val, x.property⟩, ⟨x.val, x.property, rfl⟩⟩ := rfl
 
 end Restricted
 

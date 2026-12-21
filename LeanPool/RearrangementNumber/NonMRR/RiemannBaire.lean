@@ -32,7 +32,7 @@ theorem continuous_partialSum_on_injections (a : ℕ → ℝ) (M : ℕ) :
   apply continuous_finsetSum
   intro i _hi
   exact (continuous_of_discreteTopology : Continuous a).comp
-    ((continuous_apply i).comp continuous_subtype_val)
+    ((continuous_apply i).comp continuous_subtypeVal)
 
 /-- Every real sequence which is not absolutely summable has a permutation
 with unbounded absolute partial sums. -/
@@ -55,7 +55,7 @@ theorem exists_perm_unbounded_partialSum (a : ℕ → ℝ)
       apply isOpen_iUnion
       intro j
       have hpre : IsOpen ((fun f : InjectionSpace => f.val j) ⁻¹' ({k} : Set ℕ)) :=
-        (isOpen_discrete _).preimage ((continuous_apply j).comp continuous_subtype_val)
+        (isOpen_discrete _).preimage ((continuous_apply j).comp continuous_subtypeVal)
       convert hpre using 1
       rfl
     exact hpartial.inter hrange

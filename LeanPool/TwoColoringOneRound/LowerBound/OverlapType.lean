@@ -46,7 +46,7 @@ def rowHas (m : Mask) (i j : Nat) : Bool :=
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def decodePartialPerm (m : Mask) : Fin 3 → Option (Fin 3) :=
   fun i =>
-    let r := i.1
+    let r := i.val
     if rowHas m r 0 then some ⟨0, by decide⟩
     else if rowHas m r 1 then some ⟨1, by decide⟩
     else if rowHas m r 2 then some ⟨2, by decide⟩
@@ -54,7 +54,7 @@ def decodePartialPerm (m : Mask) : Fin 3 → Option (Fin 3) :=
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def IsPartialPermMask (m : Mask) : Prop :=
-  (∀ i : Fin 3, (Finset.filter (fun j : Fin 3 => m.testBit (i.1 * 3 + j.1)) Finset.univ).card ≤ 1) ∧
-  (∀ j : Fin 3, (Finset.filter (fun i : Fin 3 => m.testBit (i.1 * 3 + j.1)) Finset.univ).card ≤ 1)
+  (∀ i : Fin 3, (Finset.filter (fun j : Fin 3 => m.testBit (i.val * 3 + j.val)) Finset.univ).card ≤ 1) ∧
+  (∀ j : Fin 3, (Finset.filter (fun i : Fin 3 => m.testBit (i.val * 3 + j.val)) Finset.univ).card ≤ 1)
 
 end Distributed2Coloring.LowerBound

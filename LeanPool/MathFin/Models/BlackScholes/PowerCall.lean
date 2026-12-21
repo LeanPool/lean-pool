@@ -93,7 +93,7 @@ theorem bsPowerTerminal_eq_bsTerminal_effective
     bsPowerTerminal S_0 r σ T a z =
       bsTerminal (bsPowerEffectiveSpot S_0 r σ T a) r ((a : ℝ) * σ) T z := by
   unfold bsPowerTerminal bsTerminal bsPowerEffectiveSpot
-  rw [mul_pow, ← Real.exp_nat_mul]
+  rw [mul_pow, ← Real.exp_natCast_mul]
   rw [mul_assoc (S_0 ^ a), ← Real.exp_add]
   congr 1
   congr 1

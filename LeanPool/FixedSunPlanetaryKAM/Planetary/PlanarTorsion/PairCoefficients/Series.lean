@@ -59,7 +59,7 @@ theorem P11cGood.hasFPowerSeriesOnBall {w : ℕ → ℝ} (hw : P11cGood w) :
   · refine ENNReal.le_of_forall_nnreal_lt fun r hr => ?_
     refine FormalMultilinearSeries.le_radius_of_summable_norm _ ?_
     have hr1 : (r : ℝ) < 1 := by exact_mod_cast hr
-    refine (hw r r.2 hr1).congr fun q => ?_
+    refine (hw r r.val_nonneg hr1).congr fun q => ?_
     simp
   · rw [Metric.mem_eball, edist_dist, ENNReal.ofReal_lt_one] at hy
     have hy' : |y| < 1 := by simpa using hy

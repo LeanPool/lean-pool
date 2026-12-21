@@ -71,7 +71,7 @@ theorem sumOfLinearSquares_polar_basis (L : Matrix (Fin r) (Fin d) ℤ)
     QuadraticMap.polar (sumOfLinearSquares L w) (Pi.single a 1) (Pi.single b 1) =
       2 * ∑ j : Fin r, (w j : ℤ) * L j a * L j b := by
   rw [sumOfLinearSquares_polar]
-  simp only [Matrix.toLin'_apply, Matrix.mulVec_single_one, Matrix.col_apply]
+  simp only [Matrix.mulVecLin_apply, Matrix.mulVec_single_one, Matrix.col_apply]
 
 /-- Basis polarization of any integer coefficient matrix, without division by two. -/
 theorem integerMatrix_polar_basis (A : Matrix (Fin d) (Fin d) ℤ) (a b : Fin d) :

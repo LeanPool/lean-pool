@@ -73,7 +73,7 @@ theorem solution {K F F' : Type*} [CommRing K] [CommRing F] [CommRing F'] [Algeb
     exact Algebra.subset_adjoin rfl
   have hmem : ∀ a : ↥(Algebra.adjoin K {j}),
       (φ.comp (Algebra.adjoin K {j}).val) a ∈ Algebra.adjoin K {φ j} :=
-    fun a => hle (Subalgebra.mem_map.mpr ⟨(a : F), a.2, rfl⟩)
+    fun a => hle (Subalgebra.mem_map.mpr ⟨(a : F), a.property, rfl⟩)
   have key := IsIntegral.map_of_comp_eq
     ((φ.comp (Algebra.adjoin K {j}).val).codRestrict (Algebra.adjoin K {φ j}) hmem).toRingHom
     φ.toRingHom (by ext a; rfl) hx

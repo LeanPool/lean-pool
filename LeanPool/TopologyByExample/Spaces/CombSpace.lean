@@ -207,12 +207,12 @@ inside the open set of points above height `1 / 2`. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace CombSpace := by
   intro h
   have hU : {p : CombSpace | 1 / 2 < (p : ℝ × ℝ).2} ∈ 𝓝 top :=
-    (isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).mem_nhds
+    (isOpen_lt continuous_const (continuous_snd.comp continuous_subtypeVal)).mem_nhds
       (by norm_num [top])
   obtain ⟨V, hV, hVc, hVU⟩ := locallyConnectedSpace_iff_connected_subsets.1 h top _ hU
   have hq : Tendsto tip atTop (𝓝 top) := tendsto_subtype_rng.2 tendsto_tips
   obtain ⟨n, hn⟩ := (hq.eventually hV).exists
-  have := fst_eq_of_isPreconnected (hVc.image _ continuous_subtype_val.continuousOn)
+  have := fst_eq_of_isPreconnected (hVc.image _ continuous_subtypeVal.continuousOn)
     (image_subset_iff.2 fun p _ ↦ p.property)
     (by rintro _ ⟨p, hp, rfl⟩; exact (one_half_pos).trans (hVU hp))
     (mem_image_of_mem _ hn) (mem_image_of_mem _ (mem_of_mem_nhds hV))
@@ -273,8 +273,8 @@ instance instContractibleSpace : ContractibleSpace CombSpace := by
                      continuous_toFun := ?_
                      map_zero_left := ?_
                      map_one_left := ?_ }⟩⟩
-  · exact (continuous_deform.comp ((continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+  · exact (continuous_deform.comp ((continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd))).subtype_mk _
   · intro p
     ext <;> norm_num [deform]
   · intro p
@@ -335,7 +335,7 @@ the path stays above height `1 / 2`, where a connected set cannot leave the vert
 theorem not_joined_top_origin : ¬Joined top origin := by
   rintro ⟨γ⟩
   set g : ℝ → ℝ × ℝ := fun t ↦ (γ.extend t : ℝ × ℝ) with hg_def
-  have hg : Continuous g := continuous_subtype_val.comp γ.continuous_extend
+  have hg : Continuous g := continuous_subtypeVal.comp γ.continuous_extend
   have hclosed : IsClosed {t | g t = (0, 1)} := isClosed_eq hg continuous_const
   have hopen : IsOpen {t | g t = (0, 1)} := by
     rw [Metric.isOpen_iff]

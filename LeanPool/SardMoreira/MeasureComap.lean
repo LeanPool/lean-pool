@@ -69,7 +69,7 @@ protected theorem _root_.MeasureTheory.SigmaFinite.comap
 
 instance {α : Type*} {_ : MeasurableSpace α} {p : α → Prop} {μ : Measure α} [SigmaFinite μ] :
     SigmaFinite (μ.comap (↑) : Measure (Subtype p)) :=
-  .comap μ measurable_subtype_coe
+  .comap μ measurable_subtypeVal
 
 instance {α β : Type*} {_ : MeasurableSpace α} {_ : MeasurableSpace β} (μ : Measure β) [SFinite μ]
     (f : α → β) : SFinite (μ.comap f) := by

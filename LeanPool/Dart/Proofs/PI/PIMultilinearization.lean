@@ -57,7 +57,7 @@ variable {m n d : ℕ}
 /-- Coefficient extraction at a fixed word, packaged as an additive homomorphism so that
 `map_sum` / `map_finsuppSum` / `map_zsmul` apply. -/
 noncomputable def coeffHom (u : FreeMonoid (Fin m)) : FreeIntAlgebra m →+ ℤ :=
-  (Finsupp.applyAddHom u).comp (MonoidAlgebra.coeffAddEquiv (R := ℤ)
+  (FunLike.evalAddMonoidHom u).comp (MonoidAlgebra.coeffAddEquiv (R := ℤ)
     (M := FreeMonoid (Fin m))).toAddMonoidHom
 
 @[simp] theorem coeffHom_apply (u : FreeMonoid (Fin m)) (P : FreeIntAlgebra m) :

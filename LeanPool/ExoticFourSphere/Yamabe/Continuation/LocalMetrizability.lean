@@ -81,7 +81,7 @@ private theorem met_of_many {ι : Type*} {E : ι → Type*}
   refine IsEmbedding.metrizableSpace ((cover.isEmbedding_iff_restrictPreimage hc).mpr ?_)
   intro b
   refine IsEmbedding.of_comp hc.restrictPreimage
-    ((lp.evalCLM ℝ E ∞ (i b)).continuous.comp continuous_subtype_val.snd) ?_
+    ((lp.evalCLM ℝ E ∞ (i b)).continuous.comp continuous_subtypeVal.snd) ?_
   change IsEmbedding (fun x : ↥(p ⁻¹' ↑(V b)) => F x.val (i b))
   simp only [eF]
   exact hi b

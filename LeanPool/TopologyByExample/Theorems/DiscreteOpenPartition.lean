@@ -47,7 +47,7 @@ def homeomorphOfOpenPartition (P : ι → Set X) (ho : ∀ i, IsOpen (P i))
       obtain ⟨i, hi⟩ := mem_iUnion.1 (hc.symm ▸ mem_univ x)
       exact ⟨⟨i, x, hi⟩, rfl⟩
   exact (Equiv.ofBijective f hf).toHomeomorphOfContinuousOpen
-    (continuous_sigma fun _ ↦ continuous_subtype_val)
+    (continuous_sigma fun _ ↦ continuous_subtypeVal)
     (isOpenMap_sigma.2 fun i ↦ (ho i).isOpenMap_subtype_val)
 
 /-- The complement of a discrete union of clopen sets is open. -/

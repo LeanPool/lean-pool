@@ -71,9 +71,9 @@ private theorem int_ae_finite_of_positive_interval_miss {Ω : Type*} [Measurable
   have hcounts (k : ℕ) : ∀ᶠ n in atTop, (k : ℝ≥0∞) ≤ F n ω := by
     let x : Fin k ↪ ℝ := ⟨fun i => (e i : ℝ), fun _ _ h =>
       Fin.ext (e.injective (Subtype.ext h))⟩
-    filter_upwards [int_eventually_grid_cells_injective hab x (fun i => (e i).2.2)] with n hn
+    filter_upwards [int_eventually_grid_cells_injective hab x (fun i => (e i).property.2)] with n hn
     obtain ⟨f, hcell⟩ := hn
-    have hh (i : Fin k) : ω ∈ A n (f i) := ⟨x i, (e i).2.1, hcell i⟩
+    have hh (i : Fin k) : ω ∈ A n (f i) := ⟨x i, (e i).property.1, hcell i⟩
     let X (j : Fin (n + 1)) := (A n j).indicator (fun _ => (1 : ℝ)) ω
     have hsum : (∑ i : Fin k, X (f i)) = (k : ℝ) := by
       calc
@@ -109,7 +109,7 @@ theorem int_zero_projection_locally_finite {Ω : Type*} [MeasurableSpace Ω]
     exact mem_iUnion.mpr ⟨⟨(a, b), ha.trans hb, hmiss⟩, ha, hb⟩
   have hfinite (j : J) : ∀ᵐ ω ∂P, (Z ω ∩ K j).Finite :=
     int_ae_finite_of_positive_interval_miss P Z hmeas
-      (fun _ _ _ _ => int_interval_hit_inter_eq_mul_of_le P Z hnoatom hind) j.2.1 j.2.2
+      (fun _ _ _ _ => int_interval_hit_inter_eq_mul_of_le P Z hnoatom hind) j.property.1 j.property.2
   filter_upwards [ae_all_iff.2 hfinite] with ω hω
   intro I hI
   obtain ⟨s, hs⟩ := hI.elim_finite_subcover U (fun _ => isOpen_Ioo) (fun x _ => hcover x)

@@ -61,7 +61,7 @@ private theorem roundedTime_dist_le (n : ℕ) (t : ℝ≥0) :
     Nat.lt_floor_add_one _
   have hle : (gridIndex n t : ℝ) / s ≤ (t : ℝ) :=
     (div_le_iff₀ hs).2 hfloor
-  rw [coe_nndist, Real.dist_eq]
+  rw [coe_nnDist, Real.dist_eq]
   change |(gridIndex n t : ℝ) / s - (t : ℝ)| ≤ (1 / 32 : ℝ) ^ n
   rw [abs_of_nonpos (sub_nonpos.mpr hle), neg_sub, div_pow, one_pow]
   apply (le_div_iff₀ hs).2
@@ -107,7 +107,7 @@ private theorem measure_badApproximation_le (t : ℝ≥0) (n : ℕ) :
       ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right (roundedTime_dist_le n t) (sq_nonneg _))
     _ = ENNReal.ofReal (1 / 8 : ℝ) ^ n := by
       rw [cutoffRatio, ENNReal.ofReal_pow (by norm_num)]
-    _ ≤ _ := pow_le_pow_left' unitGaussianTailBase _
+    _ ≤ _ := pow_le_pow_left unitGaussianTailBase _
 
 private theorem ae_tendsto_roundedCoordinate (t : ℝ≥0) :
     ∀ᵐ ω ∂brownianCylinderMeasure,

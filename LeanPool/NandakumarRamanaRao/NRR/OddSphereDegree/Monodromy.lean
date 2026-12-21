@@ -337,16 +337,16 @@ the fibre over the descended image `inducedOnRP f hf q`. This is the bundled
 form of `inducedOnRP_mapsTo_fiber`. -/
 def inducedOnRPFiberMap (n : ℕ) (f : C(Sphere n, Sphere n)) (hf : IsOddMap f)
     {q : RP n} (e : proj n ⁻¹' {q}) : proj n ⁻¹' {inducedOnRP f hf q} :=
-  ⟨f e.1, by
-    have he : proj n e.1 = q := e.2
-    change proj n (f e.1) = inducedOnRP f hf q
-    rw [← inducedOnRP_comm f hf e.1, he]⟩
+  ⟨f e.val, by
+    have he : proj n e.val = q := e.property
+    change proj n (f e.val) = inducedOnRP f hf q
+    rw [← inducedOnRP_comm f hf e.val, he]⟩
 
 /-- The underlying point of `inducedOnRPFiberMap` is `f` applied to the
 underlying point. -/
 @[simp] theorem inducedOnRPFiberMap_coe (n : ℕ) (f : C(Sphere n, Sphere n))
     (hf : IsOddMap f) {q : RP n} (e : proj n ⁻¹' {q}) :
-    (inducedOnRPFiberMap n f hf e : Sphere n) = f e.1 := rfl
+    (inducedOnRPFiberMap n f hf e : Sphere n) = f e.val := rfl
 
 /-
 **Monodromy naturality of the descended odd map.** The fibrewise map

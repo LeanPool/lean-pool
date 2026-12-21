@@ -474,24 +474,24 @@ def axSep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 1))) : ZFCLanguage.Sente
     ∀' (∃' (∀' ((memF z0 z1) ⇔
       (memF z0 z2 ⊓
         substVars (fun i : Fin (n + 1) =>
-          if h : i.1 < n then ⟨i.1, by omega⟩ else ⟨n + 2, by omega⟩) φ))))
+          if h : i.val < n then ⟨i.val, by omega⟩ else ⟨n + 2, by omega⟩) φ))))
 
 /-- Axiom Schema of Replacement for a formula `φ` with `n` parameters and 2 variables `(x, y)`. -/
 def axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) : ZFCLanguage.Sentence :=
   let φ_xy : ZFCLanguage.BoundedFormula Empty (n + 4) :=
     substVars (fun i : Fin (n + 2) =>
-      if h : i.1 < n then ⟨i.1, by omega⟩
-      else if h2 : i.1 = n then ⟨n + 1, by omega⟩
+      if h : i.val < n then ⟨i.val, by omega⟩
+      else if h2 : i.val = n then ⟨n + 1, by omega⟩
       else ⟨n + 2, by omega⟩) φ
   let φ_xz : ZFCLanguage.BoundedFormula Empty (n + 4) :=
     substVars (fun i : Fin (n + 2) =>
-      if h : i.1 < n then ⟨i.1, by omega⟩
-      else if h2 : i.1 = n then ⟨n + 1, by omega⟩
+      if h : i.val < n then ⟨i.val, by omega⟩
+      else if h2 : i.val = n then ⟨n + 1, by omega⟩
       else ⟨n + 3, by omega⟩) φ
   let φ_xy_in_B : ZFCLanguage.BoundedFormula Empty (n + 4) :=
     substVars (fun i : Fin (n + 2) =>
-      if h : i.1 < n then ⟨i.1, by omega⟩
-      else if h2 : i.1 = n then ⟨n + 3, by omega⟩
+      if h : i.val < n then ⟨i.val, by omega⟩
+      else if h2 : i.val = n then ⟨n + 3, by omega⟩
       else ⟨n + 2, by omega⟩) φ
   BoundedFormula.alls (n := n) <|
     ∀' (
@@ -613,10 +613,10 @@ lemma infinite_of_models_ZFC (M : Type*) [ZFCLanguage.Structure M] [hM : M ⊨ Z
   have hstep : ∀ x : M, x ∈ₘ I → ∃ s : M, (∀ z : M, z ∈ₘ s ↔ z ∈ₘ x ∨ z = x) ∧ s ∈ₘ I :=
     fun x hx => hI_succ x hx
   let seq : ℕ → {x : M // x ∈ₘ I} := Nat.rec ⟨e, heI⟩ fun _ prev =>
-    ⟨Classical.choose (hstep prev.1 prev.2), (Classical.choose_spec (hstep prev.1 prev.2)).2⟩
-  have hseq_succ : ∀ n (z : M), z ∈ₘ (seq (n + 1)).1 ↔ z ∈ₘ (seq n).1 ∨ z = (seq n).1 :=
-    fun n z => (Classical.choose_spec (hstep (seq n).1 (seq n).2)).1 z
-  have hmem_lt : ∀ {m n : ℕ}, m < n → (seq m).1 ∈ₘ (seq n).1 := by
+    ⟨Classical.choose (hstep prev.val prev.property), (Classical.choose_spec (hstep prev.val prev.property)).2⟩
+  have hseq_succ : ∀ n (z : M), z ∈ₘ (seq (n + 1)).val ↔ z ∈ₘ (seq n).val ∨ z = (seq n).val :=
+    fun n z => (Classical.choose_spec (hstep (seq n).val (seq n).property)).1 z
+  have hmem_lt : ∀ {m n : ℕ}, m < n → (seq m).val ∈ₘ (seq n).val := by
     intro m n hmn
     induction n with
     | zero => omega
@@ -641,15 +641,15 @@ lemma infinite_of_models_ZFC (M : Type*) [ZFCLanguage.Structure M] [hM : M ⊨ Z
       rcases (hs y).mp hys with rfl | rfl <;> rfl
     subst hyx
     exact hy_disj y hxx hys
-  apply Infinite.of_injective (fun n => (seq n).1)
+  apply Infinite.of_injective (fun n => (seq n).val)
   intro m n heq
   dsimp only at heq
   by_contra hne
   rcases lt_or_gt_of_ne hne with hlt | hgt
-  · have hmem : (seq m).1 ∈ₘ (seq n).1 := hmem_lt hlt
+  · have hmem : (seq m).val ∈ₘ (seq n).val := hmem_lt hlt
     rw [heq] at hmem
     exact hirrefl _ hmem
-  · have hmem : (seq n).1 ∈ₘ (seq m).1 := hmem_lt hgt
+  · have hmem : (seq n).val ∈ₘ (seq m).val := hmem_lt hgt
     rw [heq] at hmem
     exact hirrefl _ hmem
 

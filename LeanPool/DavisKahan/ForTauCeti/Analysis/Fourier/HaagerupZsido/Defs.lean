@@ -60,7 +60,7 @@ theorem weight_eq_exp_quotient (y : ℝ) :
         (1 + Real.exp (-(Real.pi * y))) := by
   let z : ℝ := Real.pi * y / 2
   have htwo : Real.exp (-(Real.pi * y)) = Real.exp (-z) ^ 2 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     dsimp only [z]
     ring

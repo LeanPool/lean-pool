@@ -239,7 +239,7 @@ abbrev VandermondePair (n : ℕ) := {ik : Fin n × Fin n // ik.1 < ik.2}
 pairs. -/
 theorem vandermonde_eq_prod_pair {n : ℕ} (z : Configuration n) :
     vandermonde z =
-      ∏ ik : VandermondePair n, vandermondeFactor ik.1.1 ik.1.2 z := by
+      ∏ ik : VandermondePair n, vandermondeFactor ik.val.1 ik.val.2 z := by
   rw [vandermonde_eq_product]
   rw [← Finset.prod_subtype
     (Finset.univ.filter (fun ik : Fin n × Fin n => ik.1 < ik.2)) (by simp)
@@ -284,46 +284,46 @@ theorem fderiv_vandermonde_apply_coordinateDirection_eq_pairSum {n : ℕ}
     (z : Configuration n) (hz : CollisionFree z) (j : Fin n) (w : ℂ) :
     fderiv ℝ vandermonde z (coordinateDirection j w) = vandermonde z *
       ∑ ik : VandermondePair n,
-        (if j = ik.1.2 then w else if j = ik.1.1 then -w else 0) /
-          (z ik.1.2 - z ik.1.1) := by
+        (if j = ik.val.2 then w else if j = ik.val.1 then -w else 0) /
+          (z ik.val.2 - z ik.val.1) := by
   rw [show vandermonde = fun y =>
-      ∏ ik : VandermondePair n, vandermondeFactor ik.1.1 ik.1.2 y by
+      ∏ ik : VandermondePair n, vandermondeFactor ik.val.1 ik.val.2 y by
     funext y
     exact vandermonde_eq_prod_pair y]
   rw [fderiv_finsetProd_apply_eq_prod_mul_sum_div Finset.univ
-    (fun ik : VandermondePair n => vandermondeFactor ik.1.1 ik.1.2)
+    (fun ik : VandermondePair n => vandermondeFactor ik.val.1 ik.val.2)
     z (coordinateDirection j w)]
   · congr 1
     apply Finset.sum_congr rfl
     intro ik hik
     rw [fderiv_vandermondeFactor_apply_coordinateDirection _ _ _
-      (ne_of_lt ik.2) w z]
+      (ne_of_lt ik.property) w z]
     rfl
   · intro ik hik
     let L : Configuration n →L[ℝ] ℂ :=
-      (ContinuousLinearMap.proj ik.1.2 : Configuration n →L[ℝ] ℂ) -
-        (ContinuousLinearMap.proj ik.1.1 : Configuration n →L[ℝ] ℂ)
+      (ContinuousLinearMap.proj ik.val.2 : Configuration n →L[ℝ] ℂ) -
+        (ContinuousLinearMap.proj ik.val.1 : Configuration n →L[ℝ] ℂ)
     exact L.differentiable.differentiableAt
   · intro ik hik
-    exact vandermondeFactor_ne_zero_of_collisionFree hz ik.2
+    exact vandermondeFactor_ne_zero_of_collisionFree hz ik.property
 
 /-- Ordered pairs incident to a fixed particle. -/
 abbrev IncidentVandermondePair {n : ℕ} (j : Fin n) :=
-  {ik : VandermondePair n // j = ik.1.1 ∨ j = ik.1.2}
+  {ik : VandermondePair n // j = ik.val.1 ∨ j = ik.val.2}
 
 /-- The unique ordered pair associated with a particle distinct from `j`. -/
 def incidentPair {n : ℕ} (j : Fin n) (k : {k : Fin n // k ≠ j}) :
     IncidentVandermondePair j := by
   classical
-  by_cases h : k.1 < j
-  · exact ⟨⟨(k.1, j), h⟩, Or.inr rfl⟩
-  · have hjk : j < k.1 := lt_of_le_of_ne (le_of_not_gt h) (Ne.symm k.2)
-    exact ⟨⟨(j, k.1), hjk⟩, Or.inl rfl⟩
+  by_cases h : k.val < j
+  · exact ⟨⟨(k.val, j), h⟩, Or.inr rfl⟩
+  · have hjk : j < k.val := lt_of_le_of_ne (le_of_not_gt h) (Ne.symm k.property)
+    exact ⟨⟨(j, k.val), hjk⟩, Or.inl rfl⟩
 
 @[simp] theorem incidentPair_fst_snd {n : ℕ} (j : Fin n)
     (k : {k : Fin n // k ≠ j}) :
-    ((incidentPair j k).1.1.1 = k.1 ∧ (incidentPair j k).1.1.2 = j) ∨
-      ((incidentPair j k).1.1.1 = j ∧ (incidentPair j k).1.1.2 = k.1) := by
+    ((incidentPair j k).val.val.1 = k.val ∧ (incidentPair j k).val.val.2 = j) ∨
+      ((incidentPair j k).val.val.1 = j ∧ (incidentPair j k).val.val.2 = k.val) := by
   classical
   unfold incidentPair
   split_ifs <;> simp
@@ -339,11 +339,11 @@ theorem incidentPair_injective {n : ℕ} (j : Fin n) :
 theorem incidentPair_surjective {n : ℕ} (j : Fin n) :
     Function.Surjective (incidentPair j) := by
   intro ik
-  rcases ik.2 with hjfst | hjsnd
+  rcases ik.property with hjfst | hjsnd
   · let k : {k : Fin n // k ≠ j} :=
-      ⟨ik.1.1.2, by
+      ⟨ik.val.val.2, by
         intro h
-        exact (ne_of_gt ik.1.2) (h.trans hjfst)⟩
+        exact (ne_of_gt ik.val.property) (h.trans hjfst)⟩
     refine ⟨k, ?_⟩
     apply Subtype.ext
     apply Subtype.ext
@@ -351,18 +351,18 @@ theorem incidentPair_surjective {n : ℕ} (j : Fin n) :
     dsimp only [k]
     rw [dite_eq_right (by
       intro h
-      exact (not_lt_of_ge (le_of_lt ik.1.2)) (lt_of_lt_of_eq h hjfst))]
+      exact (not_lt_of_ge (le_of_lt ik.val.property)) (lt_of_lt_of_eq h hjfst))]
     simp [hjfst]
   · let k : {k : Fin n // k ≠ j} :=
-      ⟨ik.1.1.1, by
+      ⟨ik.val.val.1, by
         intro h
-        exact (ne_of_gt ik.1.2) (h.trans hjsnd).symm⟩
+        exact (ne_of_gt ik.val.property) (h.trans hjsnd).symm⟩
     refine ⟨k, ?_⟩
     apply Subtype.ext
     apply Subtype.ext
     unfold incidentPair
     dsimp only [k]
-    rw [dite_eq_left (by simpa [hjsnd] using ik.1.2)]
+    rw [dite_eq_left (by simpa [hjsnd] using ik.val.property)]
     simp [hjsnd]
 
 /-- The explicit incident-pair parametrization is an equivalence. -/
@@ -376,23 +376,23 @@ has a uniform expression independent of which endpoint is smaller. -/
 theorem incidentPair_logDerivative_summand {n : ℕ}
     (z : Configuration n) (hz : CollisionFree z) (j : Fin n)
     (k : {k : Fin n // k ≠ j}) (w : ℂ) :
-    (if j = (incidentPair j k).1.1.2 then w
-      else if j = (incidentPair j k).1.1.1 then -w else 0) /
-        (z (incidentPair j k).1.1.2 - z (incidentPair j k).1.1.1) =
-      w / (z j - z k.1) := by
+    (if j = (incidentPair j k).val.val.2 then w
+      else if j = (incidentPair j k).val.val.1 then -w else 0) /
+        (z (incidentPair j k).val.val.2 - z (incidentPair j k).val.val.1) =
+      w / (z j - z k.val) := by
   classical
   unfold incidentPair
-  by_cases h : k.1 < j
+  by_cases h : k.val < j
   · rw [dite_eq_left h]
     simp
   · rw [dite_eq_right h]
     dsimp only
-    have hjk : j < k.1 := lt_of_le_of_ne (le_of_not_gt h) (Ne.symm k.2)
-    have hne : z j - z k.1 ≠ 0 :=
-      sub_ne_zero.mpr (fun heq => k.2 (hz heq).symm)
-    have hjkne : j ≠ k.1 := ne_of_lt hjk
+    have hjk : j < k.val := lt_of_le_of_ne (le_of_not_gt h) (Ne.symm k.property)
+    have hne : z j - z k.val ≠ 0 :=
+      sub_ne_zero.mpr (fun heq => k.property (hz heq).symm)
+    have hjkne : j ≠ k.val := ne_of_lt hjk
     rw [ite_eq_right hjkne, ite_eq_left rfl]
-    rw [show z k.1 - z j = -(z j - z k.1) by ring]
+    rw [show z k.val - z j = -(z j - z k.val) by ring]
     field_simp
 
 /-- Reindexing the logarithmic-derivative sum over incident pairs by their
@@ -400,9 +400,9 @@ other endpoint. -/
 theorem sum_incidentPair_logDerivative {n : ℕ}
     (z : Configuration n) (hz : CollisionFree z) (j : Fin n) (w : ℂ) :
     (∑ ik : IncidentVandermondePair j,
-      (if j = ik.1.1.2 then w else if j = ik.1.1.1 then -w else 0) /
-        (z ik.1.1.2 - z ik.1.1.1)) =
-      ∑ k : {k : Fin n // k ≠ j}, w / (z j - z k.1) := by
+      (if j = ik.val.val.2 then w else if j = ik.val.val.1 then -w else 0) /
+        (z ik.val.val.2 - z ik.val.val.1)) =
+      ∑ k : {k : Fin n // k ≠ j}, w / (z j - z k.val) := by
   rw [← (incidentPairEquiv j).sum_comp]
   apply Finset.sum_congr rfl
   intro k hk
@@ -413,29 +413,29 @@ is the sum over particles distinct from `j`. -/
 theorem sum_vandermondePair_logDerivative {n : ℕ}
     (z : Configuration n) (hz : CollisionFree z) (j : Fin n) (w : ℂ) :
     (∑ ik : VandermondePair n,
-      (if j = ik.1.2 then w else if j = ik.1.1 then -w else 0) /
-        (z ik.1.2 - z ik.1.1)) =
-      ∑ k : {k : Fin n // k ≠ j}, w / (z j - z k.1) := by
+      (if j = ik.val.2 then w else if j = ik.val.1 then -w else 0) /
+        (z ik.val.2 - z ik.val.1)) =
+      ∑ k : {k : Fin n // k ≠ j}, w / (z j - z k.val) := by
   calc
     _ = ∑ ik : IncidentVandermondePair j,
-        (if j = ik.1.1.2 then w else if j = ik.1.1.1 then -w else 0) /
-          (z ik.1.1.2 - z ik.1.1.1) := by
+        (if j = ik.val.val.2 then w else if j = ik.val.val.1 then -w else 0) /
+          (z ik.val.val.2 - z ik.val.val.1) := by
       have hsub :
           (∑ ik ∈ Finset.univ.filter (fun ik : VandermondePair n =>
-              j = ik.1.1 ∨ j = ik.1.2),
-            (if j = ik.1.2 then w else if j = ik.1.1 then -w else 0) /
-              (z ik.1.2 - z ik.1.1)) =
+              j = ik.val.1 ∨ j = ik.val.2),
+            (if j = ik.val.2 then w else if j = ik.val.1 then -w else 0) /
+              (z ik.val.2 - z ik.val.1)) =
           ∑ ik : IncidentVandermondePair j,
-            (if j = ik.1.1.2 then w else if j = ik.1.1.1 then -w else 0) /
-              (z ik.1.1.2 - z ik.1.1.1) :=
+            (if j = ik.val.val.2 then w else if j = ik.val.val.1 then -w else 0) /
+              (z ik.val.val.2 - z ik.val.val.1) :=
         Finset.sum_subtype _ (by simp) _
       rw [← hsub]
       rw [Finset.sum_filter]
       apply Finset.sum_congr rfl
       intro ik hik
-      by_cases hfirst : j = ik.1.1
+      by_cases hfirst : j = ik.val.1
       · simp [hfirst]
-      · by_cases hsecond : j = ik.1.2 <;> simp [hfirst, hsecond]
+      · by_cases hsecond : j = ik.val.2 <;> simp [hfirst, hsecond]
     _ = _ := sum_incidentPair_logDerivative z hz j w
 
 /-- Collision-free logarithmic derivative of the Vandermonde, indexed by

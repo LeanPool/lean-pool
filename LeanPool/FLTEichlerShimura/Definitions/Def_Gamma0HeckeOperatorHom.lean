@@ -171,8 +171,8 @@ def heckeUpperSL (ℓ : ℕ) : Subgroup SL(2, ℤ) where
   mul_mem' := by
     intro a b ha hb
     simp only [Set.mem_ofPred_eq] at *
-    have h : (ℓ : ℤ) ∣ (a.1 * b.1) 0 1 := by
-      rw [(Matrix.two_mul_expl a.1 b.1).2.1]
+    have h : (ℓ : ℤ) ∣ (a.val * b.val) 0 1 := by
+      rw [(Matrix.two_mul_expl a.val b.val).2.1]
       exact dvd_add (hb.mul_left _) (ha.mul_right _)
     exact h
   inv_mem' := by
@@ -217,8 +217,8 @@ variable [NeZero ℓ]
 /-- The special linear matrix obtained by diagonal conjugation of a matrix in `heckeUpperSL`. -/
 def heckeConjSL (γ : heckeUpper N ℓ) : SL(2, ℤ) :=
   ⟨heckeConjMat ℓ ((γ : Gamma0 N) : SL(2, ℤ)), by
-    rw [det_heckeConjMat (Int.natCast_ne_zero.mpr (NeZero.ne ℓ)) ((mem_heckeUpper N ℓ).mp γ.2)]
-    exact ((γ : Gamma0 N) : SL(2, ℤ)).2⟩
+    rw [det_heckeConjMat (Int.natCast_ne_zero.mpr (NeZero.ne ℓ)) ((mem_heckeUpper N ℓ).mp γ.property)]
+    exact ((γ : Gamma0 N) : SL(2, ℤ)).property⟩
 
 @[simp]
 theorem coe_heckeConjSL (γ : heckeUpper N ℓ) :
@@ -231,7 +231,7 @@ theorem heckeConjSL_mem_Gamma0 (γ : heckeUpper N ℓ) : heckeConjSL N ℓ γ �
   change (((heckeConjMat ℓ ((γ : Gamma0 N) : SL(2, ℤ))) 1 0 : ℤ) : ZMod N) = 0
   rw [heckeConjMat_apply_one_zero, Int.cast_mul]
   have hc : ((((γ : Gamma0 N) : SL(2, ℤ)) 1 0 : ℤ) : ZMod N) = 0 :=
-    Gamma0_mem.mp (γ : Gamma0 N).2
+    Gamma0_mem.mp (γ : Gamma0 N).property
   rw [hc, zero_mul]
 
 /-- The diagonal-conjugation homomorphism from `heckeUpper` to `Γ₀(N)`. -/
@@ -249,7 +249,7 @@ def heckeConj : heckeUpper N ℓ →* Gamma0 N where
       heckeConjMat ℓ (((γ : Gamma0 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) *
         heckeConjMat ℓ (((δ : Gamma0 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)
     exact heckeConjMat_mul (Int.natCast_ne_zero.mpr (NeZero.ne ℓ))
-      ((mem_heckeUpper N ℓ).mp γ.2) ((mem_heckeUpper N ℓ).mp δ.2)
+      ((mem_heckeUpper N ℓ).mp γ.property) ((mem_heckeUpper N ℓ).mp δ.property)
 
 @[simp]
 theorem coe_heckeConj (γ : heckeUpper N ℓ) :
@@ -262,8 +262,8 @@ theorem heckeConj_injective : Function.Injective (heckeConj N ℓ) := by
       heckeConjMat ℓ (((δ : Gamma0 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) :=
     congrArg (fun x : Gamma0 N => ((x : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) h
   exact Subtype.ext (Subtype.ext (Subtype.ext (heckeConjMat_injective
-    (Int.natCast_ne_zero.mpr (NeZero.ne ℓ)) ((mem_heckeUpper N ℓ).mp γ.2)
-    ((mem_heckeUpper N ℓ).mp δ.2) hmat)))
+    (Int.natCast_ne_zero.mpr (NeZero.ne ℓ)) ((mem_heckeUpper N ℓ).mp γ.property)
+    ((mem_heckeUpper N ℓ).mp δ.property) hmat)))
 
 end HeckeSubgroup
 

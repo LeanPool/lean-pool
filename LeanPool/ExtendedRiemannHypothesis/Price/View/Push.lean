@@ -64,13 +64,13 @@ theorem push_hom {K' : Type} [AddCommMonoid K'] [Finite X]
 theorem push_injective (f : X → Y) (hf : Function.Injective f) (T : X → K) (x : X) :
     push f T (f x) = T x :=
   finsum_eq_single (fun z : {z // f z = f x} => T z) ⟨x, rfl⟩ fun z h => (h (Subtype.ext (hf
-    z.2))).elim
+    z.property))).elim
 
 theorem push_apply_ne_zero {f : X → Y} {T : X → K} {y : Y} (h : push f T y ≠ 0) :
     ∃ x, f x = y ∧ T x ≠ 0 := by
   by_contra! h'
   apply h
-  simp [push, fun x : {x // f x = y} => h' x x.2]
+  simp [push, fun x : {x // f x = y} => h' x x.property]
 
 theorem push_of_notMem (f : X → Y) (T : X → K) {y : Y} (h : y ∉ Set.range f) :
     push f T y = 0 := by

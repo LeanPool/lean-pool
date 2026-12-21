@@ -54,7 +54,7 @@ private theorem quartic_exponents_eq_iff (i j k l : ι) :
     have hki : k = i := by
       by_contra h
       have he := DFunLike.congr_fun heq i
-      simp only [Finsupp.add_apply, Finsupp.single_eq_of_ne' h, Finsupp.single_eq_same,
+      simp only [add_apply, Finsupp.single_eq_of_ne' h, Finsupp.single_eq_same,
         zero_add] at he
       have hl : (Finsupp.single l 1 : ι →₀ ℕ) i ≤ 1 := by
         rw [Finsupp.single_apply]

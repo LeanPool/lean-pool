@@ -83,7 +83,7 @@ def toPi (z : UnitAddTorus ι) : ι → ℝ := ((measurableEquivPiIoc (0 : ι �
 
 omit [Fintype ι] in
 theorem measurable_toPi : Measurable (toPi : UnitAddTorus ι → ι → ℝ) :=
-  measurable_subtype_coe.comp (measurableEquivPiIoc (0 : ι → ℝ)).measurable
+  measurable_subtypeVal.comp (measurableEquivPiIoc (0 : ι → ℝ)).measurable
 
 omit [Fintype ι] in
 theorem ofPi_toPi (z : UnitAddTorus ι) : ofPi (toPi z) = z := by
@@ -153,7 +153,7 @@ theorem integral_cube_comp_add {E : Type*} [NormedAddCommGroup E] [NormedSpace �
 
 theorem mFourier_ofPi (n : ι → ℤ) (x : ι → ℝ) :
     mFourier n (ofPi x) = Complex.exp (2 * π * I * ∑ i, (n i : ℂ) * (x i : ℂ)) := by
-  simp only [mFourier, ContinuousMap.coe_mk, ofPi, fourier_coe_apply, ← Complex.exp_sum]
+  simp only [mFourier, ContinuousMap.coe_mk, ofPi, AddCircle.fourier_coe_apply, ← Complex.exp_sum]
   congr 1
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -162,7 +162,7 @@ theorem mFourier_ofPi (n : ι → ℤ) (x : ι → ℝ) :
 
 /-- `|e_n| = 1` on `𝕋^ι`. -/
 theorem norm_mFourier_apply_eq_one (n : ι → ℤ) (z : UnitAddTorus ι) : ‖mFourier n z‖ = 1 := by
-  simp [mFourier, fourier_apply, norm_prod, Circle.norm_coe]
+  simp [mFourier, AddCircle.fourier_apply, norm_prod, Circle.norm_coe]
 
 theorem norm_mFourier_ofPi (n : ι → ℤ) (x : ι → ℝ) : ‖mFourier n (ofPi x)‖ = 1 :=
   norm_mFourier_apply_eq_one n (ofPi x)
@@ -200,7 +200,7 @@ theorem integral_cube_mFourier (m : ι → ℤ) :
   rw [integral_cube_ofPi (fun z => mFourier m z)]
   have h := (orthonormal_iff_ite.mp (orthonormal_mFourier (d := ι))) 0 m
   rw [ContinuousMap.inner_toLp] at h
-  simp only [mFourier_zero, ContinuousMap.one_apply, map_one, mul_one] at h
+  simp only [mFourier_zero, one_apply, map_one, mul_one] at h
   rw [h]
   by_cases hm : m = 0 <;> simp [hm, eq_comm]
 
@@ -319,11 +319,11 @@ private theorem exists_section_ofComplex : ∃ g : UnitAddTorus (Fin 2) → ℂ,
     (∀ z, ofComplex (g z) = z) ∧ (∀ z, g z ∈ centredCell) ∧
     ∀ y ∈ centredCell, g (ofComplex y) = y := by
   let e := measurableEquivPiIoc (fun _ : Fin 2 => (-2⁻¹ : ℝ))
-  refine ⟨fun z => measurableEquivPi.symm (e z).1, ?_, fun z => ?_, fun z => ?_, fun y hy => ?_⟩
-  · exact measurableEquivPi.symm.measurable.comp (measurable_subtype_coe.comp e.measurable)
+  refine ⟨fun z => measurableEquivPi.symm (e z).val, ?_, fun z => ?_, fun z => ?_, fun y hy => ?_⟩
+  · exact measurableEquivPi.symm.measurable.comp (measurable_subtypeVal.comp e.measurable)
   · funext i
     fin_cases i <;> simp [ofComplex, ofPi, e]
-  · have h := (e z).2
+  · have h := (e z).property
     simp only [Fin.forall_fin_two] at h
     norm_num at h
     simpa [centredCell] using h

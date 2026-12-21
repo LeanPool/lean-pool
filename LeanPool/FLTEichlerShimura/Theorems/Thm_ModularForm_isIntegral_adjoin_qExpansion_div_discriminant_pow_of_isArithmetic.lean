@@ -161,7 +161,7 @@ lemma quotientFunc_sub_smul [𝒢.HasDetOne] (c : ℂ) {w : ℤ} (g₁ h₁ : Mo
     quotientFunc (g₁ - c • h₁) q τ = quotientFunc g₁ q τ - quotientFunc h₁ q τ * c := by
   induction q using Quotient.inductionOn with
   | h r =>
-    have hA : (r.val)⁻¹ ∈ 𝒮ℒ := inv_mem r.2
+    have hA : (r.val)⁻¹ ∈ 𝒮ℒ := inv_mem r.property
     rw [quotientFunc_mk, quotientFunc_mk, quotientFunc_mk, FunLike.coe_sub,
       FunLike.coe_smul, sub_eq_add_neg, SlashAction.add_slash,
       SlashAction.neg_slash, ModularForm.smul_slash, sigma_eq_id hA]
@@ -245,7 +245,7 @@ noncomputable def Tform {K : ℕ} [𝒢.IsArithmetic] [𝒢.HasDetOne]
     (g₁ h₁ : ModularForm 𝒢 (12 * (K : ℤ)))
     (r : Fin (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) + 1)) :
     ModularForm (𝒢 ⊓ 𝒮ℒ) (24 * (K : ℤ) * (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) : ℤ)) :=
-  ModularForm.mcast (by rw [Nat.cast_sub (Nat.lt_succ_iff.mp r.2)]; ring)
+  ModularForm.mcast (by rw [Nat.cast_sub (Nat.lt_succ_iff.mp r.isLt)]; ring)
     (((restrict inf_le_right (Aform g₁ h₁ (r : ℕ))).mul
         ((restrict inf_le_left g₁).pow (r : ℕ))).mul
       ((restrict inf_le_left h₁).pow (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ) - (r : ℕ))))
@@ -453,7 +453,7 @@ theorem solution {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic]
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun r _ => ?_
     rw [hP (r : ℕ)]
-    have hr : (r : ℕ) ≤ Nat.card (𝒮ℒ ⧸ (𝒢 ⊓ 𝒮ℒ).subgroupOf 𝒮ℒ) := Nat.lt_succ_iff.mp r.2
+    have hr : (r : ℕ) ≤ Nat.card (𝒮ℒ ⧸ (𝒢 ⊓ 𝒮ℒ).subgroupOf 𝒮ℒ) := Nat.lt_succ_iff.mp r.isLt
     have hexp : (qExpansion 1 g' : LaurentSeries ℂ) ^ (r : ℕ)
         * (qExpansion 1 D' : LaurentSeries ℂ)
             ^ (Nat.card (𝒮ℒ ⧸ (𝒢 ⊓ 𝒮ℒ).subgroupOf 𝒮ℒ) - (r : ℕ))
@@ -509,7 +509,7 @@ theorem solution {𝒢 : Subgroup (GL (Fin 2) ℝ)} [𝒢.IsArithmetic]
     intro q τ
     induction q using Quotient.inductionOn with
     | h r =>
-      rw [quotientFunc_mk, hD'def, PenA.ALG.coe_restrict, slash_action_eqn Dsl _ (inv_mem r.2)]
+      rw [quotientFunc_mk, hD'def, PenA.ALG.coe_restrict, slash_action_eqn Dsl _ (inv_mem r.property)]
   have hnormD : ModularForm.norm 𝒮ℒ D' = ModularForm.mcast (by ring)
       (Dsl.pow (Nat.card (𝒮ℒ ⧸ (𝒢 ⊓ 𝒮ℒ).subgroupOf 𝒮ℒ))) := by
     ext τ

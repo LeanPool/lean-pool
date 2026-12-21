@@ -50,7 +50,7 @@ theorem exists_cubeFaceMap_of_coordinate_eq {i : ι} {b : ℝ} {v : ι → ℝ}
     (hv : v ∈ Set.Icc (fun _ => (0 : ℝ)) (fun _ => 1)) (hi : v i = b) :
     ∃ u : Fin (Fintype.card ι - 1) → ℝ,
       u ∈ Set.Icc (fun _ => (0 : ℝ)) (fun _ => 1) ∧ cubeFaceMap i b u = v := by
-  let u := fun k : Fin (Fintype.card ι - 1) => v ((coordinateFaceParameterEquiv i).symm k).1
+  let u := fun k : Fin (Fintype.card ι - 1) => v ((coordinateFaceParameterEquiv i).symm k).val
   refine ⟨u, ⟨fun k => hv.1 _, fun k => hv.2 _⟩, ?_⟩
   ext j
   by_cases hj : j = i

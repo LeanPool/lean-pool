@@ -79,7 +79,7 @@ theorem coeff_sPoly (v : FreeMonoid (Fin N)) :
       = ∑ σ : Equiv.Perm (Fin N), if permWord σ = v then ((Equiv.Perm.sign σ : ℤ)) else 0 := by
   classical
   rw [sPoly, MonoidAlgebra.coeff_sum]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   exact Finset.sum_congr rfl fun σ _ => by
     rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
 

@@ -489,7 +489,7 @@ theorem sourceCoordinateChartInverseLinearMap_comp {n : ℕ} (i : Fin n) :
   apply congrArg (WithLp.toLp 2)
   apply Prod.ext
   · ext j
-    simp [sourceCoordinateChartPoint_apply_ne j.2]
+    simp [sourceCoordinateChartPoint_apply_ne j.property]
   · simp
 
 theorem sourceCoordinateChartLinearMap_norm {n : ℕ} (i : Fin n)
@@ -514,7 +514,7 @@ theorem sourceCoordinateChartLinearMap_norm {n : ℕ} (i : Fin n)
       congr 1
       · apply Finset.sum_congr rfl
         intro j _hj
-        simp [sourceCoordinateChartLinearMap, sourceCoordinateChartPoint_apply_ne j.2]
+        simp [sourceCoordinateChartLinearMap, sourceCoordinateChartPoint_apply_ne j.property]
       · rw [Fintype.sum_subsingleton
           (fun j : {j : Fin n // ¬ j ≠ i} =>
             (sourceCoordinateChartLinearMap i p).ofLp j ^ 2)
@@ -590,7 +590,7 @@ theorem sourceCoordinateChartPoint_mem_sourceOpenCube_iff {n : ℕ} {i : Fin n}
   · intro hx
     refine ⟨?_, ?_⟩
     · intro j
-      simpa [sourceCoordinateChartPoint_apply_ne j.2] using hx j
+      simpa [sourceCoordinateChartPoint_apply_ne j.property] using hx j
     · simpa using hx i
   · rintro ⟨ha, hs⟩
     exact sourceCoordinateChartPoint_mem_sourceOpenCube ha hs

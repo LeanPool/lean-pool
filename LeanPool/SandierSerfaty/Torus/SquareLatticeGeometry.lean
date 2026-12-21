@@ -122,8 +122,8 @@ theorem exists_distinct (hn : 1 ≤ n) :
     field_simp at hre
     nlinarith [hre]
   have h3 : ((i : ℕ) : ℤ) - (j : ℕ) = p * n := by exact_mod_cast h2
-  have hi := i.2
-  have hj := j.2
+  have hi := i.isLt
+  have hj := j.isLt
   have hp : p = 0 := by
     by_contra hp
     have hn' : (0 : ℤ) < n := by exact_mod_cast hn

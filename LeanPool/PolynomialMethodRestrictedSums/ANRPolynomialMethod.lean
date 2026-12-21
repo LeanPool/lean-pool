@@ -168,7 +168,7 @@ lemma totalDegree_prod_sumX_sub_C_eq_card (E : Multiset (ZMod p)) :
       obtain ⟨a, a_mem, rid⟩ := rid
       have := congr($(rid).coeff (fun₀ | 0 => 1))
       simp only [coeff_sub, coeff_sum, coeff_single_X, true_and, Finset.sum_ite_eq',
-        Finset.mem_univ, ↓reduceIte, coeff_C, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+        Finset.mem_univ, ↓reduceIte, coeff_C, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
         Pi.zero_apply] at this
       rw [ite_eq_right] at this
       · norm_num at this
@@ -215,7 +215,7 @@ lemma coeff_prod_sumX_minus_C_eq_coeff_sumX_pow_of_degree_eq
   | cons a E ih =>
   intro x hx
   rw [Multiset.card_cons, pow_succ', Multiset.map_cons, Multiset.prod_cons]
-  simp only [sub_mul, MvPolynomial.coeff_mul, MvPolynomial.coeff_sub]
+  simp only [sub_mul, MvPolynomial.coeff_mul, AddMonoidAlgebra.coeff_sub]
   rw [← Finset.sum_sub_distrib, Finset.sum_congr rfl]
   rintro ⟨fst, snd⟩ hx_mem
   simp only [Finset.mem_antidiagonal] at hx_mem
@@ -223,14 +223,14 @@ lemma coeff_prod_sumX_minus_C_eq_coeff_sumX_pow_of_degree_eq
   subst hx_mem
   rw [Multiset.card_cons] at hx
   have hx_sum : ∑ x, (fst x + snd x) = E.card + 1 := by
-    simpa [Finsupp.add_apply, Finset.sum_add_distrib] using hx
+    simpa [add_apply, Finset.sum_add_distrib] using hx
   by_cases h : 0 = fst
   · -- in the pos branch, coeff (C a) 0 = a
     subst h
     simp only [MvPolynomial.coeff_C, ↓reduceIte]
     -- carry hx in the simplified form (snd = E.card + 1) for the legacy bullet
     have hx_snd : ∑ x, snd x = E.card + 1 := by
-      simpa [Finsupp.zero_apply, zero_add] using hx_sum
+      simpa [zero_apply, zero_add] using hx_sum
     clear hx_sum
     -- legacy bullet 1 body
     rw [MvPolynomial.coeff_sum]
@@ -379,7 +379,7 @@ lemma constructionPolynomial_coeff_target_generalized
                   MvPolynomial.mem_support_iff.mpr h_coeff_fst
                 have h_sum_eq : (∑ i, fst i) + (∑ i, snd i) = ∑ i, c i := by
                   have hh := congr_arg (fun x => ∑ i, x i) hmem
-                  simp only [Finsupp.coe_add, Pi.add_apply, equivFunOnFinite_symm_apply_apply,
+                  simp only [FunLike.coe_add, Pi.add_apply, equivFunOnFinite_symm_apply_apply,
                     Finset.sum_add_distrib] at hh
                   exact hh
                 have h_deg_le : ∑ i, fst i ≤ h.totalDegree := by
@@ -504,7 +504,7 @@ private lemma elimination_polynomial_degreeOf_eq
       obtain ⟨left, right⟩ := a_4
       subst left
       ext j; replace a_3 := congr_arg (fun f => f j) a_3
-      simp_all only [Finsupp.coe_add, Pi.add_apply]
+      simp_all only [FunLike.coe_add, Pi.add_apply]
       rw [add_comm] at a_3
       simp_all only [Nat.add_right_cancel_iff]
     · simp +decide [add_comm]
@@ -563,7 +563,7 @@ private lemma elimination_polynomial_coeff_top_eq_one
               simp only [ite_true, and_self, ite_eq_right h, sub_zero, one_mul, ih]
             · simp only [ite_true, ite_eq_right h, sub_zero]
               rw [Finsupp.ext_iff] at hxy;
-              simp_all only [Finsupp.coe_add, Pi.add_apply]
+              simp_all only [FunLike.coe_add, Pi.add_apply]
               contrapose! h_1; ext j; specialize hxy j; by_cases hj : j = i
               · subst hj
                 simp_all only [ne_eq, single_eq_same]
@@ -704,7 +704,7 @@ private lemma elimination_polynomial_sub_top_totalDegree_lt
         have h_deg_j_zero :
             MvPolynomial.degreeOf j (MvPolynomial.X i - MvPolynomial.C a) = 0 := by
           refine Nat.eq_zero_of_le_zero (MvPolynomial.degreeOf_le_iff.mpr fun m hm => ?_)
-          rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_sub, MvPolynomial.coeff_X,
+          rw [MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sub, MvPolynomial.coeff_X,
             MvPolynomial.coeff_C] at hm
           by_cases h1 : Finsupp.single i 1 = m
           · subst h1
@@ -717,7 +717,7 @@ private lemma elimination_polynomial_sub_top_totalDegree_lt
           (le_trans (MvPolynomial.degreeOf_mul_le _ _ _)
             (by simp_all only [add_zero, le_refl])) (Nat.zero_le _)
     refine MvPolynomial.degreeOf_le_iff.mpr fun m hm => ?_
-    rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_sub, MvPolynomial.coeff_X_pow] at hm
+    rw [MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sub, MvPolynomial.coeff_X_pow] at hm
     by_cases h : Finsupp.single i #(A i) = m
     · subst h
       simp [Finsupp.single_eq_of_ne hj_ne_i]
@@ -798,7 +798,7 @@ lemma monomial_reduction_step (m : Fin (k + 1) →₀ ℕ) (i : Fin (k + 1))
                   intro j
                   by_cases hji : j = i
                   · subst hji
-                    simp only [single_add, Finsupp.coe_add, Pi.add_apply, single_eq_same,
+                    simp only [single_add, FunLike.coe_add, Pi.add_apply, single_eq_same,
                       Order.add_one_le_iff]
                     exact hi
                   · simp [Ne.symm hji]
@@ -932,7 +932,7 @@ lemma exists_remainder (Q : MvPolynomial (Fin (k + 1)) (ZMod p))
           exact Finset.sum_congr rfl fun m hm => by rw [hR₂ m hm x hx]; simp only [eval_monomial,
             prod_pow, one_mul]
         · rw [MvPolynomial.coeff_sum]
-          rw [Finset.sum_congr rfl fun m hm => by rw [MvPolynomial.coeff_smul, hR₃ m hm]]
+          rw [Finset.sum_congr rfl fun m hm => by rw [AddMonoidAlgebra.coeff_smul, hR₃ m hm]]
           simp only [coeff_monomial, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
             MvPolynomial.mem_support_iff, ne_eq, ite_not, ite_eq_right_iff]
           exact fun h => h.symm
@@ -1027,7 +1027,7 @@ lemma degree_product_minus_pow_lt {p : ℕ} [Fact (Nat.Prime p)] {k : ℕ}
             intro P hP x hx
             rw [MvPolynomial.coeff_eq_zero_of_totalDegree_lt]
             exact lt_of_le_of_lt hP hx
-          rw [MvPolynomial.coeff_sub, h_support _ _ _ (lt_of_le_of_ne hx (Ne.symm hx_eq)),
+          rw [AddMonoidAlgebra.coeff_sub, h_support _ _ _ (lt_of_le_of_ne hx (Ne.symm hx_eq)),
               h_support _ _ _ (lt_of_le_of_ne hx (Ne.symm hx_eq)), sub_self]
           · exact totalDegree_sumX_pow_le E.card
           · convert totalDegree_prod_sumX_sub_C_eq_card E |> le_of_eq

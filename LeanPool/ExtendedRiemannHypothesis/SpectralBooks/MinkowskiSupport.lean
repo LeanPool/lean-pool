@@ -46,7 +46,7 @@ open scoped Classical in
 def sphereSupport (S : Finset E) (hS : S.Nonempty) : C(sphere (0 : E) 1, ℝ) where
   toFun u := support S hS u
   continuous_toFun := Continuous.finset_sup'_apply hS (fun _ _ ↦
-    continuous_subtype_val.inner continuous_const)
+    continuous_subtypeVal.inner continuous_const)
 
 open scoped Classical in
 /-- The continuous functions generating the triangle approximation space. -/

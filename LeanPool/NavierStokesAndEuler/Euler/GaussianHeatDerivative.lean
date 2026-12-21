@@ -194,7 +194,7 @@ theorem lineHeat_continuous (a : LiftTangent) (f : LiftL2 period) :
   · apply Filter.Eventually.of_forall
     intro x
     exact (lineOrbit_continuous period a f).comp
-      ((Real.continuous_sqrt.comp continuous_subtype_val).mul_const x)
+      ((Real.continuous_sqrt.comp continuous_subtypeVal).mul_const x)
 
 end EulerGaussianCylinderHeat
 

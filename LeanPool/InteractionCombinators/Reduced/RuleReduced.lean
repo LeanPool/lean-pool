@@ -237,16 +237,16 @@ theorem exists_reduced_of_isReduced
   -- the internal wires of `M`, numbered
   let W : Finset ℕ := M.vars.toFinset.filter fun x => M.vars.count x = 2
   let eW : W ≃ Fin W.card := W.equivFin
-  let β : Fin a ⊕ Fin b ⊕ Fin W.card → ℕ := Sum.elim xs (Sum.elim ys fun w => (eW.symm w).1)
+  let β : Fin a ⊕ Fin b ⊕ Fin W.card → ℕ := Sum.elim xs (Sum.elim ys fun w => (eW.symm w).val)
   have hfree : ∀ p, M.vars.count p = 1 → (∃ i, p = xs i) ∨ ∃ j, p = ys j := fun p hp =>
     port_of_count_inst_eq_one hrl ((hNM.free_iff p).2 hp)
   have hxs1 : ∀ i, M.vars.count (xs i) = 1 := fun i =>
     (hNM.free_iff _).1 (count_inst_xs hrl hx hy hxy hl (Or.inl ⟨i, rfl⟩))
   have hys1 : ∀ j, M.vars.count (ys j) = 1 := fun j =>
     (hNM.free_iff _).1 (count_inst_xs hrl hx hy hxy hl (Or.inr ⟨j, rfl⟩))
-  have hW2 : ∀ w, M.vars.count (eW.symm w).1 = 2 := fun w =>
-    (Finset.mem_filter.1 (eW.symm w).2).2
-  have hWinj : Function.Injective fun w => (eW.symm w).1 := fun w w' e =>
+  have hW2 : ∀ w, M.vars.count (eW.symm w).val = 2 := fun w =>
+    (Finset.mem_filter.1 (eW.symm w).property).2
+  have hWinj : Function.Injective fun w => (eW.symm w).val := fun w w' e =>
     eW.symm.injective (Subtype.ext e)
   have hβ : Function.Injective β := by
     rintro (i | j | w) (i' | j' | w') e <;> simp only [β, Sum.elim_inl, Sum.elim_inr] at e
@@ -272,7 +272,7 @@ theorem exists_reduced_of_isReduced
   obtain ⟨M', hM'⟩ := Net.exists_bind_var_eq_of_range β M hcov
   let r' : Rule S a b := ⟨W.card, M'⟩
   have hinst :
-      r'.inst (fun i => var (xs i)) (fun j => var (ys j)) (fun w => (eW.symm w).1) = M := by
+      r'.inst (fun i => var (xs i)) (fun j => var (ys j)) (fun w => (eW.symm w).val) = M := by
     rw [← hM']
     unfold Rule.inst
     congr 1
@@ -280,7 +280,7 @@ theorem exists_reduced_of_isReduced
     rcases v with i | j | w <;> rfl
   have hcount : ∀ v, M'.vars.count v = M.vars.count (β v) := fun v => by
     rw [← hM', Net.count_vars_bind_var β hβ]
-  refine ⟨r', fun w => (eW.symm w).1, ⟨fun i => ?_, fun j => ?_, fun w => ?_⟩, ?_, hWinj,
+  refine ⟨r', fun w => (eW.symm w).val, ⟨fun i => ?_, fun j => ?_, fun w => ?_⟩, ?_, hWinj,
     hNM.trans (Equiv.of_eq hinst.symm)⟩
   · exact (hcount (.inl i)).trans (hxs1 i)
   · exact (hcount (.inr (.inl j))).trans (hys1 j)
@@ -299,7 +299,7 @@ theorem exists_reduced_of_isReduced
         obtain ⟨p, rfl, hp⟩ := Term.exists_var_of_bind_eq_var hu
         refine ⟨p, u', he', ?_⟩
         rintro w rfl
-        have hxw : (eW.symm w).1 = x := by injection hp
+        have hxw : (eW.symm w).val = x := by injection hp
         have := hW2 w
         rw [hxw, hx1] at this
         omega

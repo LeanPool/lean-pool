@@ -64,7 +64,7 @@ theorem mantel {Q : Finset V} (hQ : TriFree B Q) : 4 * e B Q ≤ Q.card ^ 2 := b
     rw [SimpleGraph.is3Clique_iff] at ht
     obtain ⟨a, b, c, hab, hac, hbc, -⟩ := ht
     simp only [SimpleGraph.comap_adj, Function.Embedding.coe_subtype, G, inducedOn] at hab hac hbc
-    exact hQ a a.2 b b.2 c c.2 hab.1 hbc.1 hac.1
+    exact hQ a a.property b b.property c c.property hab.1 hbc.1 hac.1
   have h := hcf.card_edgeFinset_le
   have hQc : Fintype.card (Q : Set V) = Q.card := by simp
   rw [SimpleGraph.turanNumber_two, hcard, hQc] at h

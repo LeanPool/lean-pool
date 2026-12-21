@@ -132,10 +132,10 @@ instance (n : ℕ) (d : PermData) : Decidable (Valid n d) :=
 
 /-- The permutation of `Fin n` described by valid data. -/
 def toPerm {n : ℕ} (d : PermData) (h : Valid n d) : Perm (Fin n) where
-  toFun i := ⟨get d.1 i, h.fwd_lt i i.2⟩
-  invFun i := ⟨get d.2 i, h.inv_lt i i.2⟩
-  left_inv i := Fin.ext (h.inv_fwd i i.2)
-  right_inv i := Fin.ext (h.fwd_inv i i.2)
+  toFun i := ⟨get d.1 i, h.fwd_lt i i.isLt⟩
+  invFun i := ⟨get d.2 i, h.inv_lt i i.isLt⟩
+  left_inv i := Fin.ext (h.inv_fwd i i.isLt)
+  right_inv i := Fin.ext (h.fwd_inv i i.isLt)
 
 /-- Total interpretation of permutation data: `toPerm` on valid data, the identity otherwise. -/
 def denote (n : ℕ) (d : PermData) : Perm (Fin n) :=
@@ -155,7 +155,7 @@ theorem val_denote_inv_apply {n : ℕ} {d : PermData} (h : Valid n d) (i : Fin n
   rfl
 
 theorem denote_apply {n : ℕ} {d : PermData} (h : Valid n d) (i : Fin n) :
-    denote n d i = ⟨get d.1 i, h.fwd_lt i i.2⟩ :=
+    denote n d i = ⟨get d.1 i, h.fwd_lt i i.isLt⟩ :=
   Fin.ext (val_denote_apply h i)
 
 /-- Forward arrays of valid data agree with the interpreted permutation. -/
@@ -181,9 +181,9 @@ theorem valid_ofPerm {n : ℕ} (π : Perm (Fin n)) : Valid n (ofPerm π) := by
   refine ⟨by simp [ofPerm], by simp [ofPerm], fun i hi => ?_, fun i hi => ?_, fun i hi => ?_,
     fun i hi => ?_⟩
   · rw [ofPerm, get_ofFn _ ⟨i, hi⟩]
-    exact (π _).2
+    exact (π _).isLt
   · rw [ofPerm, get_ofFn _ ⟨i, hi⟩]
-    exact (π⁻¹ _).2
+    exact (π⁻¹ _).isLt
   · simp only [ofPerm]
     rw [get_ofFn _ ⟨i, hi⟩, get_ofFn _ (π ⟨i, hi⟩)]
     simp
@@ -214,7 +214,7 @@ theorem valid_one (n : ℕ) : Valid n (one n) := by
 
 @[simp] theorem denote_one (n : ℕ) : denote n (one n) = 1 := by
   ext i
-  rw [val_denote_apply (valid_one n), one, get_range i.2]
+  rw [val_denote_apply (valid_one n), one, get_range i.isLt]
   rfl
 
 /-! ### Inverse -/
@@ -258,7 +258,7 @@ theorem denote_mul {n : ℕ} {g h : PermData} (hg : Valid n g) (hh : Valid n h) 
     denote n (g.mul h) = denote n g * denote n h := by
   ext i
   rw [val_denote_apply (hg.mul hh), Perm.mul_apply, val_denote_apply hg, val_denote_apply hh,
-    PermData.mul, get_amap (by rw [hh.size_fwd]; exact i.2)]
+    PermData.mul, get_amap (by rw [hh.size_fwd]; exact i.isLt)]
 
 /-! ### Equality test -/
 

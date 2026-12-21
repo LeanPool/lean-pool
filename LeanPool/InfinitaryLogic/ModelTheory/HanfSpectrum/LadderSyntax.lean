@@ -70,7 +70,7 @@ noncomputable instance (α : Ordinal.{0}) : OrderTop (Index α) where
     rw [← ToType.mk.symm.le_iff_le, OrderIso.symm_apply_apply]
     change ((ToType.mk.symm x : Set.Iio (α + 2)) : Ordinal) ≤ α + 1
     have hx : ((ToType.mk.symm x : Set.Iio (α + 2)) : Ordinal) < α + 2 :=
-      (ToType.mk.symm x).2
+      (ToType.mk.symm x).property
     have heq : (α + 2 : Ordinal) = Order.succ (α + 1) := by
       rw [Order.succ_eq_add_one, add_assoc, one_add_one_eq_two]
     exact Order.lt_succ_iff.mp (lt_of_lt_of_eq hx heq)
@@ -127,21 +127,21 @@ noncomputable def topC : (ladderLang α).Sentenceω :=
 /-- Nesting: `U_i ⊆ U_j` for `i < j`. -/
 noncomputable def nestedC : (ladderLang α).Sentenceω :=
   BoundedFormulaω.ciInf fun p : {p : Index α × Index α // p.1 < p.2} =>
-    BoundedFormulaω.all ((levelAtom p.1.1 (bvar 0)).imp (levelAtom p.1.2 (bvar 0)))
+    BoundedFormulaω.all ((levelAtom p.val.1 (bvar 0)).imp (levelAtom p.val.2 (bvar 0)))
 
 /-- Limit covering: at an order-limit level `j`, `U_j x → ⋁_{i<j} U_i x`. -/
 noncomputable def limitC : (ladderLang α).Sentenceω :=
   BoundedFormulaω.ciInf fun j : {j : Index α // Order.IsSuccLimit j} =>
-    BoundedFormulaω.all ((levelAtom j.1 (bvar 0)).imp
-      (BoundedFormulaω.ciSup fun i : {i : Index α // i < j.1} => levelAtom i.1 (bvar 0)))
+    BoundedFormulaω.all ((levelAtom j.val (bvar 0)).imp
+      (BoundedFormulaω.ciSup fun i : {i : Index α // i < j.val} => levelAtom i.val (bvar 0)))
 
 /-- Predecessor descent: for adjacent `i ⋖ j`, `U_j x → E y x → U_i y`
 (`x` = bound variable `0`, `y` = bound variable `1`). -/
 noncomputable def predC : (ladderLang α).Sentenceω :=
   BoundedFormulaω.ciInf fun p : {p : Index α × Index α // p.1 ⋖ p.2} =>
     BoundedFormulaω.all (BoundedFormulaω.all
-      ((levelAtom p.1.2 (bvar 0)).imp
-        ((eAtom (bvar 1) (bvar 0)).imp (levelAtom p.1.1 (bvar 1)))))
+      ((levelAtom p.val.2 (bvar 0)).imp
+        ((eAtom (bvar 1) (bvar 0)).imp (levelAtom p.val.1 (bvar 1)))))
 
 /-- Extensionality, curried: `(∀x, E x y → E x z) → (∀x, E x z → E x y) → y = z`
 (`y` = bound variable `0`, `z` = bound variable `1`, `x` = bound variable `2`). -/
@@ -293,7 +293,7 @@ theorem realize_ladderSentence_iff :
       intro x
       rw [BoundedFormulaω.realize_imp, realize_levelAtom, realize_levelAtom,
         realize_bvar1 x]
-      exact h p.2 x
+      exact h p.property x
   have hlimit : Sentenceω.Realize (limitC α) M ↔
       ∀ {j : Index α}, Order.IsSuccLimit j → ∀ x : M,
         Level α j x → ∃ i < j, Level α i x := by
@@ -308,14 +308,14 @@ theorem realize_ladderSentence_iff :
       obtain ⟨i, hi⟩ := hx hlev
       rw [realize_levelAtom,
         realize_bvar1 x] at hi
-      exact ⟨i.1, i.2, hi⟩
+      exact ⟨i.val, i.property, hi⟩
     · intro h j
       rw [BoundedFormulaω.realize_all]
       intro x
       rw [BoundedFormulaω.realize_imp, realize_levelAtom, BoundedFormulaω.realize_ciSup,
         realize_bvar1 x]
       intro hlev
-      obtain ⟨i, hi, hlevi⟩ := h j.2 x hlev
+      obtain ⟨i, hi, hlevi⟩ := h j.property x hlev
       refine ⟨⟨i, hi⟩, ?_⟩
       rw [realize_levelAtom,
         realize_bvar1 x]
@@ -342,11 +342,11 @@ theorem realize_ladderSentence_iff :
     rw [predC, BoundedFormulaω.realize_ciInf]
     have hstep : ∀ (p : {p : Index α × Index α // p.1 ⋖ p.2}),
         (BoundedFormulaω.all (BoundedFormulaω.all
-          ((levelAtom p.1.2 (bvar 0)).imp
-            ((eAtom (bvar 1) (bvar 0)).imp (levelAtom p.1.1 (bvar 1))))) :
+          ((levelAtom p.val.2 (bvar 0)).imp
+            ((eAtom (bvar 1) (bvar 0)).imp (levelAtom p.val.1 (bvar 1))))) :
           (ladderLang α).Sentenceω).Realize
           (Empty.elim : Empty → M) Fin.elim0 ↔
-        ∀ x y : M, Level α p.1.2 x → Edge α y x → Level α p.1.1 y := by
+        ∀ x y : M, Level α p.val.2 x → Edge α y x → Level α p.val.1 y := by
       intro p
       rw [BoundedFormulaω.realize_all]
       refine forall_congr' fun x => ?_
@@ -359,7 +359,7 @@ theorem realize_ladderSentence_iff :
     · intro h i j hij
       exact (hstep ⟨(i, j), hij⟩).mp (h ⟨(i, j), hij⟩)
     · intro h p
-      exact (hstep p).mpr (h p.2)
+      exact (hstep p).mpr (h p.property)
   have hext : Sentenceω.Realize (extC α) M ↔
       ∀ y z : M, (∀ x : M, Edge α x y ↔ Edge α x z) → y = z := by
     change BoundedFormulaω.Realize _ (Empty.elim : Empty → M) Fin.elim0 ↔ _

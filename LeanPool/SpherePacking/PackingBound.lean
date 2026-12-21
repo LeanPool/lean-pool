@@ -721,7 +721,7 @@ private noncomputable def coordinateIndexEquiv (Λ : Submodule ℤ (EuclideanSpa
     change (∃ y, y ∈ Λ ∧ e y = x) ↔
       ∃ y, y ∈ Λ ∧ c.toLinearEquiv.toLinearMap y = x
     simp only [LinearEquiv.restrictScalars_apply, ContinuousLinearEquiv.coe_toLinearEquiv,
-      LinearEquiv.coe_coe, e]
+      LinearEquiv.coe_toLinearMap, e]
   letI : IsZLattice ℝ L := ⟨by
     calc
       Submodule.span ℝ (L : Set (Fin d → ℝ)) =
@@ -865,16 +865,16 @@ private noncomputable def PeriodicSpherePacking.centerOrbitEquivFundamentalRegio
         (g : EuclideanSpace ℝ (Fin d)) + x := by
     rfl
   let f : ↑(S.centers ∩ D) → Quotient S.latticeCenterTranslationAction.orbitRel :=
-    fun x => Quotient.mk _ (⟨x.1, x.2.1⟩ : S.centers)
+    fun x => Quotient.mk _ (⟨x.val, x.property.1⟩ : S.centers)
   refine (Equiv.ofBijective f ⟨?_, ?_⟩).symm
   · intro x y hxy
     obtain ⟨g, hg⟩ := Quotient.exact hxy
-    have hco : (g : EuclideanSpace ℝ (Fin d)) + y.1 = x.1 := by
+    have hco : (g : EuclideanSpace ℝ (Fin d)) + y.val = x.val := by
       simpa only [h_vadd] using congrArg Subtype.val hg
-    have hgD : (g : EuclideanSpace ℝ (Fin d)) + y.1 ∈ D :=
-      hco.symm ▸ x.2.2
+    have hgD : (g : EuclideanSpace ℝ (Fin d)) + y.val ∈ D :=
+      hco.symm ▸ x.property.2
     have hgzero : g = 0 :=
-      (hD_unique_covers y.1).unique hgD (by simpa only [zero_vadd] using y.2.2)
+      (hD_unique_covers y.val).unique hgD (by simpa only [zero_vadd] using y.property.2)
     apply Subtype.ext
     simpa only [hgzero, ZeroMemClass.coe_zero, zero_add] using hco.symm
   · intro q
@@ -2814,8 +2814,8 @@ private theorem fourier_character_coordinate_projection (n : ℕ) (k : Fin n →
       Complex.exp
         (2 * π * Complex.I *
           (∑ i : Fin n, (k i : ℝ) * x i)) := by
-  simpa only [UnitAddTorus.mFourier, fourier_apply, ContinuousMap.coe_mk, coordinateTorusProjection,
-    fourier_coe_apply', mul_comm, mul_left_comm, Complex.ofReal_one, div_one,
+  simpa only [UnitAddTorus.mFourier, AddCircle.fourier_apply, ContinuousMap.coe_mk, coordinateTorusProjection,
+    AddCircle.fourier_coe_apply', mul_comm, mul_left_comm, Complex.ofReal_one, div_one,
       Complex.ofReal_sum, Complex.ofReal_mul,
     Complex.ofReal_intCast, Finset.mul_sum, mul_assoc] using!
     (Complex.exp_sum (s := (Finset.univ : Finset (Fin n)))
@@ -2876,7 +2876,7 @@ private theorem fourier_precompose_linear_equivalence (A : V ≃ₗ[ℝ] V) (f :
         (((A.symm : V ≃ₗ[ℝ] V).toLinearMap).adjoint w) =
           @inner ℝ V _ x w := by
     rw [LinearMap.adjoint_inner_right]
-    simp only [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   have hchange :
       (∫ x : V, g x) =
         |LinearMap.det (A : V →ₗ[ℝ] V)| • ∫ x : V, g (A x) := by
@@ -3271,7 +3271,7 @@ private noncomputable instance instMeasurableReferenceLatticeTranslation :
       vadd_eq_add] using! (continuous_const.add continuous_id).measurable
   · intro x
     simpa only [Submodule.vadd_def, vadd_eq_add] using!
-      (continuous_subtype_val.add continuous_const).measurable
+      (continuous_subtypeVal.add continuous_const).measurable
 
 private noncomputable instance instReferenceLatticeTranslationInvariantVolume :
     MeasureTheory.VAddInvariantMeasure (SchwartzMap.referenceIntegerLattice d) (EuclideanSpace ℝ
@@ -3309,7 +3309,7 @@ private lemma lattice_periodized_map_apply (x : (EuclideanSpace ℝ (Fin d))) :
       f (x + (ℓ : (EuclideanSpace ℝ (Fin d)))) := by
   have hsum := ContinuousMap.summable_of_locally_summable_norm
     (summable_restricted_lattice_translate_norms (d := d) f)
-  simpa only [latticePeriodizedMap] using! (ContinuousMap.tsum_apply hsum x).symm
+  simpa only [latticePeriodizedMap] using! (tsum_apply hsum x).symm
 
 @[simp] private lemma lattice_periodization_translation_invariant (x : (EuclideanSpace ℝ (Fin
   d))) (ℓ₀ : (SchwartzMap.referenceIntegerLattice d)) :
@@ -3835,7 +3835,7 @@ private lemma coordinate_transport_maps_reference_lattice (L : Submodule ℤ (Eu
         Submodule.span ℤ ((fun a : (EuclideanSpace ℝ (Fin d)) => (latticeCoordinateEquiv (d :=
           d) L) a) '' Set.range (referenceEuclideanBasis (d := d))) := by
           simp only [referenceIntegerLattice, OrthonormalBasis.coe_toBasis, Submodule.map_span,
-            LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, referenceEuclideanBasis]
+            LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, referenceEuclideanBasis]
     _ = Submodule.span ℤ (Set.range (realLatticeCoordinateBasis (d := d) L)) := by simp only
       [himage]
     _ = L := by simp only [hspan]
@@ -4007,12 +4007,12 @@ private lemma dual_coordinate_transport_maps_reference_lattice :
     have hinter :
         inner ℝ ((dualCoordinateTransport (d := d) L) y) ((latticeCoordinateTransport (d := d)
           (L := L)) w) = inner ℝ y w := by
-      simpa only [dualCoordinateTransport, latticeCoordinateTransport, LinearEquiv.coe_coe,
+      simpa only [dualCoordinateTransport, latticeCoordinateTransport, LinearEquiv.coe_toLinearMap,
         LinearEquiv.symm_apply_apply] using!
         (LinearMap.adjoint_inner_left ((latticeCoordinateTransport (d := d) (L :=
           L)).symm.toLinearMap)
           ((latticeCoordinateTransport (d := d) (L := L)) w) y)
-    simpa only [LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, innerₗ_apply_apply, hinter,
+    simpa only [LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, innerₗ_apply_apply, hinter,
       Submodule.mem_one,
       algebraMap_int_eq, eq_intCast] using! hydual w hw
   · intro hx
@@ -4033,7 +4033,7 @@ private lemma dual_coordinate_transport_maps_reference_lattice :
             inner ℝ ((latticeCoordinateAdjoint (d := d) L) x) w = inner ℝ x
               ((latticeCoordinateTransport (d := d) (L := L)) w) := by
           simpa only [latticeCoordinateAdjoint, latticeCoordinateTransport,
-            LinearEquiv.coe_coe] using!
+            LinearEquiv.coe_toLinearMap] using!
             (LinearMap.adjoint_inner_left ((latticeCoordinateTransport (d := d) (L :=
               L)).toLinearMap) w x)
         simpa only [innerₗ_apply_apply, hinner, Submodule.mem_one, algebraMap_int_eq,
@@ -4141,7 +4141,7 @@ private theorem integer_lattice_poisson_identity (f : SchwartzMap (EuclideanSpac
           Complex.exp (2 * π * Complex.I * ⟪v, (dualCoordinateTransport (d := d) L) w⟫_[ℝ]) := by
       have hinner : ⟪A.symm v, w⟫_[ℝ] = ⟪v, (dualCoordinateTransport (d := d) L) w⟫_[ℝ] := by
         have : inner ℝ (A.symm v) w = inner ℝ v ((dualCoordinateTransport (d := d) L) w) := by
-          simpa only [dualCoordinateTransport, LinearEquiv.coe_coe] using!
+          simpa only [dualCoordinateTransport, LinearEquiv.coe_toLinearMap] using!
             (LinearMap.adjoint_inner_right ((A.symm : (EuclideanSpace ℝ (Fin d)) ≃ₗ[ℝ]
               (EuclideanSpace ℝ (Fin d))).toLinearMap) v w).symm
         simpa only [RCLike.inner_eq_wInner_one] using! this
@@ -5313,7 +5313,7 @@ private theorem LinearProgrammingBound' (hd : 0 < d) :
       let e := SchwartzMap.latticeCoordinateEquiv P.lattice
       have hcomp : e.toLinearMap * e.symm.toLinearMap = 1 := by
         ext x
-        simp only [mul_apply_eq_comp, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+        simp only [mul_apply_eq_comp, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
           one_apply_eq_self]
       have hdetcomp := congrArg
         (LinearMap.det :

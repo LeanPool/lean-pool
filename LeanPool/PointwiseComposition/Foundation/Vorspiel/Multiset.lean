@@ -171,7 +171,7 @@ lemma ofList_toList {s : Multiset α} (t : Traversal s) : (ofList t.toList).cast
 def equiv {s : Multiset α} : Traversal s ≃ { l : List α // (l : Multiset α) = s }
     where
   toFun t := ⟨t.toList, by simp⟩
-  invFun l := ofList l.1 |>.cast (by simp [l.2])
+  invFun l := ofList l.val |>.cast (by simp [l.property])
   left_inv t := ofList_toList t
   right_inv
     s := by
@@ -214,10 +214,10 @@ def getPreimage [DecidableEq β] {f : α → β} {s : Multiset α} (t : Traversa
     obtain ⟨a, ha, hab⟩ := mem_map.mp h'
     exact ⟨a, ha, hab⟩
   let w : { a : α // a ∈ t.toList ∧ f a = b } := List.chooseX (fun a ↦ f a = b) t.toList hex
-  have hs : w.1 ∈ s := by
+  have hs : w.val ∈ s := by
     have hc := t.coe_toList
-    exact Eq.mp (congrArg (fun m : Multiset α => w.1 ∈ m) hc) w.2.1
-  exact ⟨w.1, hs, w.2.2⟩
+    exact Eq.mp (congrArg (fun m : Multiset α => w.val ∈ m) hc) w.property.1
+  exact ⟨w.val, hs, w.property.2⟩
 
 noncomputable instance inhabited {s : Multiset α} : Inhabited (Traversal s) :=
   ⟨ofList (s.toList) |>.cast (by simp)⟩

@@ -78,7 +78,7 @@ theorem exists_uniform_legendre_lower (μ : Measure E) [IsFiniteMeasure μ]
         φ x ≤ ((C * (∫⁻ y, (φ y).toENNReal ∂μ).toReal : ℝ) : EReal) := by
     intro x
     exact FunctionalInequalities.Probability.exists_pos_le_mul_lintegral_toReal_of_convex_epigraph
-      μ x (hsK x.2)
+      μ x (hsK x.property)
   choose Cs hCs hpoint using hp
   let C : ℝ := ∑ x ∈ s.attach, Cs x
   have hCle (x : {x : E // x ∈ s}) : Cs x ≤ C :=

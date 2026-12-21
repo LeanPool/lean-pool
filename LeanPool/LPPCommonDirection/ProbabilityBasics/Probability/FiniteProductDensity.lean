@@ -124,6 +124,6 @@ theorem integral_sq_prod_factors_le_exp (μ : ι → Measure ℝ)
       exact Finset.prod_le_prod₀ (fun i _ => integral_nonneg (fun x => sq_nonneg (f i x)))
         (fun i _ => hcost i)
     _ = Real.exp (3 * δ ^ 2 * Fintype.card ι) := by
-      rw [Finset.prod_const, Finset.card_univ, ← Real.exp_nat_mul, mul_comm]
+      rw [Finset.prod_const, Finset.card_univ, ← Real.exp_natCast_mul, mul_comm]
 
 end LPPDifferentiability

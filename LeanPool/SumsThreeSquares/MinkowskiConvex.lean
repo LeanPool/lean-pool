@@ -85,7 +85,7 @@ theorem classical_exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure
           · intros; positivity
           · simp
         linarith
-    rw [eq]; exact IsOpen.preimage continuous_subtype_val Metric.isOpen_ball
+    rw [eq]; exact IsOpen.preimage continuous_subtypeVal Metric.isOpen_ball
   have fund : IsAddFundamentalDomain L F volume := by
     apply IsAddFundamentalDomain.mk'
     · exact euclideanSpace_F_measurableSet.nullMeasurableSet

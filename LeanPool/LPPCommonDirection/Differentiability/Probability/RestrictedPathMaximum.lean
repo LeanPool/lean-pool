@@ -95,7 +95,7 @@ private theorem restrictedPathCountMaximum_core (u : Lattice) (d : ℕ × ℕ)
       (fun z => if hz : z ∈ R then x ⟨z, hz⟩ = true else False)
     let B := p.val.collectedSites.filter
       (fun z => if hz : z ∈ R then Function.update x i b ⟨z, hz⟩ = true else False)
-    have hsubset : B ⊆ A ∪ ({i.1} : Finset Lattice) := by
+    have hsubset : B ⊆ A ∪ ({i.val} : Finset Lattice) := by
       intro z hz
       obtain ⟨hzcol, hyfilter⟩ := Finset.mem_filter.mp hz
       have hzR := hcollected_mem p hzcol
@@ -114,10 +114,10 @@ private theorem restrictedPathCountMaximum_core (u : Lattice) (d : ℕ × ℕ)
         simpa [hzR] using hx
     have hcard : B.card ≤ A.card + 1 := by
       calc
-        B.card ≤ (A ∪ ({i.1} : Finset Lattice)).card :=
+        B.card ≤ (A ∪ ({i.val} : Finset Lattice)).card :=
           Finset.card_le_card hsubset
-        _ ≤ A.card + ({i.1} : Finset Lattice).card :=
-          Finset.card_union_le A ({i.1} : Finset Lattice)
+        _ ≤ A.card + ({i.val} : Finset Lattice).card :=
+          Finset.card_union_le A ({i.val} : Finset Lattice)
         _ = A.card + 1 := by simp
     simpa [A, B, count, PathInRegion.countMarkedSites] using hcard
   have hupdate_back (x : I → Bool) (i : I) (b : Bool) :

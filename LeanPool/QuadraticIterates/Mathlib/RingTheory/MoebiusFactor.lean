@@ -122,7 +122,7 @@ lemma factorization_prod {ι : Type*} {s : Finset ι} {f : ι → R} (hf : ∀ i
   | empty => simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, factorization_mul (hf a (by simp))
-        (Finset.prod_ne_zero_iff.mpr fun i hi ↦ hf i (by simp [hi])), Finsupp.add_apply,
+        (Finset.prod_ne_zero_iff.mpr fun i hi ↦ hf i (by simp [hi])), add_apply,
       Finset.sum_insert ha, ih fun i hi ↦ hf i (by simp [hi])]
 
 /-- The valuation gap `v_p(numProd) - v_p(denProd)` is the Möbius transform of `v_p ∘ c`. -/
@@ -293,7 +293,7 @@ theorem factorization_moebiusFactorR {c : ℕ → R} (hc : ∀ d ≥ 1, c d ≠ 
       (Nat.right_ne_zero_of_mem_divisorsAntidiagonal (Finset.mem_of_mem_filter x hx)))
   have hkey : factorization (moebiusFactorR c n) p + factorization (denProd c n) p
       = factorization (numProd c n) p := by
-    rw [← Finsupp.add_apply, ← factorization_mul (moebiusFactorR_ne_zero hc hsd n hn) hden,
+    rw [← add_apply, ← factorization_mul (moebiusFactorR_ne_zero hc hsd n hn) hden,
       hβden]
   have := factorization_numProd_sub_denProd hc n p
   omega

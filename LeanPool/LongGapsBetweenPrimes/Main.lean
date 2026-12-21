@@ -352,7 +352,7 @@ lemma pow_le_mul_exp {A B t : ℝ} (hA : 1 ≤ A) (hB : 0 ≤ B)
       mul_le_mul_of_nonneg_left he (by linarith : 0 ≤ A)]
   calc
     B ^ k ≤ (A * Real.exp t) ^ k := pow_le_pow_left₀ hB hbase k
-    _ = A ^ k * Real.exp ((k : ℝ) * t) := by rw [mul_pow, Real.exp_nat_mul]
+    _ = A ^ k * Real.exp ((k : ℝ) * t) := by rw [mul_pow, Real.exp_natCast_mul]
 
 /-- Bound powers of a tilted coefficient moment relative to the zero moment. -/
 lemma coefficientMoment_pow_le {P : ℕ} (hP : 1 < P) {C γ : ℝ}
@@ -715,7 +715,7 @@ theorem assignment_row_bound {α : Type*} [Fintype α]
           _ ≤ Real.exp ((k : ℝ) / (z - 1)) := by
             simpa [add_comm] using Real.add_one_le_exp ((k : ℝ) / (z - 1))
     _ = Real.exp (((assignmentSupport σ).card : ℝ) * ((k : ℝ) / (z - 1))) := by
-      simp [Real.exp_nat_mul]
+      simp [Real.exp_natCast_mul]
     _ ≤ _ := by
       apply Real.exp_le_exp.mpr
       have hcount := (le_div_iff₀ (Real.log_pos hz)).mpr hlog
@@ -1721,7 +1721,7 @@ lemma sieve_normalizer_lower_of_bounds {x : ℝ} (hx : 0 < x)
     calc
       x ^ 6 = Real.exp (6 * Real.log x) := by
         simpa only [Nat.cast_ofNat, Real.exp_log hx] using
-          (Real.exp_nat_mul (Real.log x) 6).symm
+          (Real.exp_natCast_mul (Real.log x) 6).symm
       _ ≤ Real.exp (sieveUpperLog x) := Real.exp_le_exp.mpr (by
         nlinarith [mul_le_mul_of_nonneg_right hexp hlxpos.le])
   refine ⟨hZY, ?_⟩
@@ -3326,7 +3326,7 @@ def sieveT (x : ℝ) : ℕ := ⌊Real.exp x⌋₊
 /-- Rewrite `exp (-n * log x)` as `1 / x ^ n`. -/
 lemma exp_neg_nat_mul_log {x : ℝ} (hx : 0 < x) (n : ℕ) :
     Real.exp (-(n : ℝ) * Real.log x) = 1 / x ^ n := by
-  rw [neg_mul, Real.exp_neg, Real.exp_nat_mul, Real.exp_log hx, one_div]
+  rw [neg_mul, Real.exp_neg, Real.exp_natCast_mul, Real.exp_log hx, one_div]
 
 /-- The truncation tail is at most `1 / x ^ 3` under the sieve size bounds. -/
 lemma truncated_exponential_le {n : ℕ} {x β C : ℝ} (hx : 0 < x) (hβ : 0 ≤ β)
@@ -3428,7 +3428,7 @@ lemma intervalError_le_simple {x : ℝ} (hx : 2 ≤ x) (hlog : 12 * Real.log x �
       gcongr
       exact sieveT_lower hx
     _ = 32 * Real.exp (-x / 4) := by
-      rw [sieveD, ← Real.exp_nat_mul]
+      rw [sieveD, ← Real.exp_natCast_mul]
       norm_num only [Nat.cast_ofNat]
       calc
         _ = 32 * (Real.exp (6 * (x / 8)) / Real.exp x) := by ring
@@ -3938,7 +3938,7 @@ lemma coverW_le_coverZ {x : ℝ} (hx : 1 < x)
   apply Nat.floor_mono
   calc
     (Real.log x) ^ 4 = Real.exp ((4 : ℕ) * Real.log (Real.log x)) := by
-      rw [Real.exp_nat_mul, Real.exp_log (Real.log_pos hx)]
+      rw [Real.exp_natCast_mul, Real.exp_log (Real.log_pos hx)]
     _ ≤ Real.exp (coverLogZ x) := Real.exp_le_exp.mpr hz
 
 /-- The smoothness cutoff is at most the integer part of `x`. -/
@@ -3982,7 +3982,7 @@ lemma eventually_smooth_count : ∀ᶠ x : ℝ in Filter.atTop,
       _ = Real.exp (6 + 2 * Real.log (Real.log x)) := by
         rw [Real.exp_add, show Real.exp (2 * Real.log (Real.log x)) =
           Real.log x ^ 2 by
-            simpa [Real.exp_log hl0] using Real.exp_nat_mul (Real.log (Real.log x)) 2]
+            simpa [Real.exp_log hl0] using Real.exp_natCast_mul (Real.log (Real.log x)) 2]
       _ ≤ _ := Real.exp_le_exp.mpr (by linarith)
   have hEuler : eulerProduct (coverZ x) (1 - coverTilt x) ≤
       Real.exp ((smoothScaleConstant - 3) * Real.log (Real.log x)) := by
@@ -4033,7 +4033,7 @@ lemma eventually_smooth_count : ∀ᶠ x : ℝ in Filter.atTop,
           (smoothScaleConstant - 3) * Real.log (Real.log x) =
           -(3 * Real.log (Real.log x)) by ring,
         Real.exp_neg, show Real.exp (3 * Real.log (Real.log x)) = Real.log x ^ 3 by
-          simpa [Real.exp_log hl0] using Real.exp_nat_mul (Real.log (Real.log x)) 3,
+          simpa [Real.exp_log hl0] using Real.exp_natCast_mul (Real.log (Real.log x)) 3,
         div_eq_mul_inv]
 
 /-- A logarithmic upper bound for the product of greedy survival factors. -/
@@ -4421,7 +4421,7 @@ theorem eventually_prime_gaps_in_x : ∀ᶠ x : ℝ in Filter.atTop,
       _ ≤ Real.exp 3 ^ ⌊x⌋₊ := by
         gcongr
         linarith [Real.add_one_le_exp (3 : ℝ)]
-      _ = Real.exp (3 * (⌊x⌋₊ : ℝ)) := by rw [← Real.exp_nat_mul, mul_comm]
+      _ = Real.exp (3 * (⌊x⌋₊ : ℝ)) := by rw [← Real.exp_natCast_mul, mul_comm]
       _ ≤ Real.exp (3 * x) := by gcongr; exact Nat.floor_le hx0
   have hNbound : (N : ℝ) ≤ 2 * Real.exp (4 * x) := by
     calc

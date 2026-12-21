@@ -544,9 +544,9 @@ scoped notation : max m"/."ν => frac ν m
 lemma frac_add_frac (v w : M^ℕ) (m : M.LargeIdeal ^ v) (n : M.LargeIdeal ^ w) :
     (m/.v) + (n/.w) =
     (⟨(m : A') * M.elem ^ w + (n : A') * M.elem ^ v, Ideal.add_mem _
-      (Ideal.mem_familyPow_add m.2 (Ideal.mem_familyPow_of_mem fun i _ ↦ elem_mem_LargeIdeal M i))
+      (Ideal.mem_familyPow_add m.property (Ideal.mem_familyPow_of_mem fun i _ ↦ elem_mem_LargeIdeal M i))
       (add_comm v w ▸
-        Ideal.mem_familyPow_add n.2 (Ideal.mem_familyPow_of_mem fun i _ ↦ elem_mem_LargeIdeal
+        Ideal.mem_familyPow_add n.property (Ideal.mem_familyPow_of_mem fun i _ ↦ elem_mem_LargeIdeal
           M i))⟩) /. (v + w) := by
   simp only [frac, mk_add_mk, mk_eq_mk]
   use 0
@@ -555,7 +555,7 @@ lemma frac_add_frac (v w : M^ℕ) (m : M.LargeIdeal ^ v) (n : M.LargeIdeal ^ w) 
 
 lemma frac_mul_frac (v w : M^ℕ) (m : M.LargeIdeal ^ v) (n : M.LargeIdeal ^ w) :
     (m/.v) * (n/.w) =
-    (⟨m * n, Ideal.mem_familyPow_add m.2 n.2⟩)/.(v + w) := by
+    (⟨m * n, Ideal.mem_familyPow_add m.property n.property⟩)/.(v + w) := by
   simp only [frac, mk_mul_mk, mk_eq_mk]
   use 0
   simp
@@ -830,7 +830,7 @@ lemma lemma_exists_in_image [Algebra A' B']
       intro v m
       have mem : (algebraMap A' B') m ∈  (M.LargeIdeal ^ v).map (algebraMap A' B') := by
           apply Ideal.mem_map_of_mem
-          exact m.2
+          exact m.property
       rw [← cond_univ_implies_large_cond M gen] at mem
       rw [Ideal.mem_span_singleton'] at mem
       rcases mem with ⟨bm, eq_bm⟩
@@ -894,7 +894,7 @@ def desc [Algebra A' B']
       · intro x y hx
         simp only at hx
         rwa [mul_cancel_left_mem_nonZeroDivisors] at hx
-        simp only [familyPow_def, Finsupp.prod, Finsupp.coe_add,
+        simp only [familyPow_def, Finsupp.prod, FunLike.coe_add,
           Pi.add_apply, map_prod, map_pow]
         apply prod_mem
         intro i hi

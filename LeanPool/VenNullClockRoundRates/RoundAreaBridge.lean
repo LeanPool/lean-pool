@@ -39,9 +39,9 @@ instance : BorelSpace VenMask.UnitSphere := by
 
 /-- Map the Euclidean sphere to the Cartesian sphere of the observation model. -/
 def fromMetricSphere (q : MetricUnitSphere) : VenMask.UnitSphere :=
-  ⟨(q.1 0, q.1 1, q.1 2), by
-    have h := mem_sphere_zero_iff_norm.mp q.2
-    have hsq : ‖q.1‖ ^ 2 = 1 := by rw [h]; norm_num
+  ⟨(q.val 0, q.val 1, q.val 2), by
+    have h := mem_sphere_zero_iff_norm.mp q.property
+    have hsq : ‖q.val‖ ^ 2 = 1 := by rw [h]; norm_num
     rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three] at hsq
     exact hsq⟩
 
@@ -70,8 +70,8 @@ def metricSphereHomeomorph : MetricUnitSphere ≃ₜ VenMask.UnitSphere where
     rfl
   continuous_toFun := by
     apply continuous_induced_rng.2
-    have h (i : Fin 3) : Continuous (fun q : MetricUnitSphere ↦ q.1 i) :=
-      (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) i).comp continuous_subtype_val
+    have h (i : Fin 3) : Continuous (fun q : MetricUnitSphere ↦ q.val i) :=
+      (PiLp.continuous_apply 2 (fun _ : Fin 3 ↦ ℝ) i).comp continuous_subtypeVal
     exact (h 0).prodMk ((h 1).prodMk (h 2))
   continuous_invFun := by
     apply continuous_induced_rng.2
@@ -79,9 +79,9 @@ def metricSphereHomeomorph : MetricUnitSphere ≃ₜ VenMask.UnitSphere where
     rw [continuous_pi_iff]
     intro i
     fin_cases i
-    · exact continuous_fst.comp continuous_subtype_val
-    · exact continuous_fst.comp (continuous_snd.comp continuous_subtype_val)
-    · exact continuous_snd.comp (continuous_snd.comp continuous_subtype_val)
+    · exact continuous_fst.comp continuous_subtypeVal
+    · exact continuous_fst.comp (continuous_snd.comp continuous_subtypeVal)
+    · exact continuous_snd.comp (continuous_snd.comp continuous_subtypeVal)
 
 /-- Euclidean area of the unit sphere, transported by the coordinate identification.
 The Mathlib cone construction assigns each measurable patch three times the volume of

@@ -45,7 +45,7 @@ namespace RS
 `IsAlgClosed.exists_pow_nat_eq`, whose instance would drag in the FTA import). -/
 theorem exists_pow_eq {k : ℕ} (hk : k ≠ 0) {w : ℂ} (hw : w ≠ 0) : ∃ α : ℂ, α ^ k = w := by
   refine ⟨Complex.exp (Complex.log w / k), ?_⟩
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   have h : (k : ℂ) * (Complex.log w / k) = Complex.log w := by
     rw [mul_div_assoc']
     exact mul_div_cancel_left₀ _ (Nat.cast_ne_zero.mpr hk)

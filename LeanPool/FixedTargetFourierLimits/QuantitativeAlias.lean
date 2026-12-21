@@ -103,7 +103,7 @@ noncomputable def node (m j : ℕ) : ℂ :=
 noncomputable def noisyShift (D k : ℝ) : ℝ := 2 * D * (Real.cos k - 1)
 
 theorem node_pow (m j : ℕ) (hm : m ≠ 0) : node m j ^ m = 1 := by
-  rw [node, ← Complex.exp_nat_mul]
+  rw [node, ← Complex.exp_natCast_mul]
   have hmC : (m : ℂ) ≠ 0 := by exact_mod_cast hm
   have hangle : (m : ℂ) * ((nodeAngle m j : ℂ) * Complex.I) =
       (j : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := by

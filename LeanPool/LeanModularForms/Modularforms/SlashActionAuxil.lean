@@ -101,11 +101,11 @@ variable (f : ℍ → ℂ) (k : ℤ) (z : ℍ)
 
 open ModularForm
 
-theorem modular_negI_smul : negI.1 • z = z := by
+theorem modular_negI_smul : negI.val • z = z := by
   rw [specialLinearGroup_apply]
   simp [negI, negIMatrix]
 
-theorem modular_slash_negI_of_even (hk : Even k) : f ∣[k] negI.1 = f := by
+theorem modular_slash_negI_of_even (hk : Even k) : f ∣[k] negI.val = f := by
   ext x
   rw [slash_action_eq'_iff, modular_negI_smul]
   simp only [negI, negIMatrix, Int.reduceNeg, Fin.isValue, of_apply, cons_val', cons_val_zero,
@@ -159,7 +159,7 @@ private theorem β_zpow_val (k : ℤ) : (β ^ k : SL(2, ℤ)).val = !![1, 0; 2 *
       Matrix.adjugate_fin_two, ih]
     ext i j; fin_cases i <;> fin_cases j <;> simp [β, βMatrix, Matrix.mul_apply]; ring
 
-lemma Γ2_c_eq_zero (A : Γ 2) (h : A.1 1 0 = 0) : A ∈ Subgroup.closure {α, β, negI} := by
+lemma Γ2_c_eq_zero (A : Γ 2) (h : A.val 1 0 = 0) : A ∈ Subgroup.closure {α, β, negI} := by
   by_cases ha : (A.val.val 0 0) = 1 ∨ (A.val.val 0 0) = -1
   · obtain ⟨val, property⟩ := A
     simp_all only [Fin.isValue, Int.reduceNeg]
@@ -169,14 +169,14 @@ lemma Γ2_c_eq_zero (A : Γ 2) (h : A.1 1 0 = 0) : A ∈ Subgroup.closure {α, �
       exact property.2.1
     cases ha with
     | inl h_1 =>
-      have h11 : val.val 1 1 = 1 := by have := val.2; rw [Matrix.det_fin_two] at this; simp_all
+      have h11 : val.val 1 1 = 1 := by have := val.property; rw [Matrix.det_fin_two] at this; simp_all
       have h_alpha_k : val = α ^ k := by
         refine Subtype.ext ?_
         rw [α_zpow_val]
         ext i j; fin_cases i <;> fin_cases j <;> simp_all
       exact h_alpha_k.symm ▸ Subgroup.zpow_mem _ (Subgroup.subset_closure (Set.mem_insert _ _)) _
     | inr h_2 =>
-      have h11 : val.val 1 1 = -1 := by have := val.2; rw [Matrix.det_fin_two] at this; grind
+      have h11 : val.val 1 1 = -1 := by have := val.property; rw [Matrix.det_fin_two] at this; grind
       have h_val : val = negI * α^(-k) := by
         refine Subtype.ext ?_
         simp only [SpecialLinearGroup.coe_mul, _root_.zpow_neg, SpecialLinearGroup.coe_inv]
@@ -190,7 +190,7 @@ lemma Γ2_c_eq_zero (A : Γ 2) (h : A.1 1 0 = 0) : A ∈ Subgroup.closure {α, �
       convert Subgroup.mul_mem _ hnegI_mem (Subgroup.inv_mem _ (Subgroup.zpow_mem _ hα_mem k))
       simp only [_root_.zpow_neg, Subgroup.coe_mul, Subgroup.coe_inv, SubgroupClass.coe_zpow, h_val]
   · have h_det : (A.val.val 0 0) * (A.val.val 1 1) = 1 := by
-      have := A.1.2; rw [Matrix.det_fin_two] at this
+      have := A.val.property; rw [Matrix.det_fin_two] at this
       simp_all only [Fin.isValue, Int.reduceNeg, not_or, mul_zero, sub_zero]
     simp_all only [Fin.isValue, Int.reduceNeg, not_or, Int.mul_eq_one_iff_eq_one_or_neg_one,
       false_and, or_self]
@@ -228,16 +228,16 @@ lemma Γ2_reduce_col (a c : ℤ) (ha : Odd a) (hc : Even c) (ha0 : a ≠ 0) :
 
 /-- The `(0, 0)` entry of any element of `Γ(2)` is odd. -/
 private lemma Γ2_odd_00 (A : Γ 2) : Odd (A.val.val 0 0) := by
-  have := A.2; simp only [Gamma_mem] at this
+  have := A.property; simp only [Gamma_mem] at this
   exact ZMod.intCast_eq_one_iff_odd.mp this.1
 
 /-- The `(1, 0)` entry of any element of `Γ(2)` is even. -/
 private lemma Γ2_even_10 (A : Γ 2) : Even (A.val.val 1 0) := by
-  have := A.2; simp only [Gamma_mem] at this
+  have := A.property; simp only [Gamma_mem] at this
   exact even_iff_two_dvd.mpr (by erw [← ZMod.intCast_zmod_eq_zero_iff_dvd]; exact this.2.2.1)
 
-lemma Γ2_descent (A : Γ 2) (h : A.1 1 0 ≠ 0) :
-    ∃ (M : Γ 2), M ∈ Subgroup.closure {α, β, negI} ∧ |(M * A).1 1 0| < |A.1 1 0| := by
+lemma Γ2_descent (A : Γ 2) (h : A.val 1 0 ≠ 0) :
+    ∃ (M : Γ 2), M ∈ Subgroup.closure {α, β, negI} ∧ |(M * A).val 1 0| < |A.val 1 0| := by
   have h_odd := Γ2_odd_00 A
   have h_even := Γ2_even_10 A
   obtain ⟨k, hk⟩ : ∃ k, A.val.val 1 0 = 2 * k := by obtain ⟨k, hk⟩ := h_even; exact ⟨k, by omega⟩
@@ -292,7 +292,7 @@ uniquely determined by the slash action by elements in s. See `slashaction_gener
 version where `s` is a set of elements in `G`. -/
 theorem slashaction_generators
     (f : ℍ → ℂ) (G : Subgroup SL(2, ℤ)) (s : Set SL(2, ℤ)) (hG : G = Subgroup.closure s) (k : ℤ) :
-    (∀ γ : G, f ∣[k] γ.1 = f) ↔ (∀ γ ∈ s, f ∣[k] γ = f) := by
+    (∀ γ : G, f ∣[k] γ.val = f) ↔ (∀ γ ∈ s, f ∣[k] γ = f) := by
   subst hG
   constructor <;> intro h
   · intro γ hγ
@@ -312,12 +312,12 @@ uniquely determined by the slash action by elements in s. See `slashaction_gener
 version where `s` is a set of elements in SL(2, ℤ). -/
 theorem slashaction_generators'
     (f : ℍ → ℂ) {G : Subgroup SL(2, ℤ)} (s : Set G) (hG : ⊤ = Subgroup.closure s) (k : ℤ) :
-    (∀ γ : G, f ∣[k] γ.1 = f) ↔ (∀ γ ∈ s, f ∣[k] γ.1 = f) := by
+    (∀ γ : G, f ∣[k] γ.val = f) ↔ (∀ γ ∈ s, f ∣[k] γ.val = f) := by
   constructor <;> intro h
   · simp_all
   · intro ⟨γ, hγ⟩
     -- key idea: this lemma allows induction on the "words" of the group
-    apply Subgroup.closure_induction (G := G) (p := fun γ _ ↦ f ∣[k] γ.1 = f) (k := s) ?_ ?_
+    apply Subgroup.closure_induction (G := G) (p := fun γ _ ↦ f ∣[k] γ.val = f) (k := s) ?_ ?_
     · intro _ _ _ _ hf₁ hf₂
       rw [@Subgroup.coe_mul, SlashAction.slash_mul, hf₁, hf₂]
     · intro x _ hf
@@ -349,7 +349,7 @@ theorem slashaction_generators_GL2R
     forall_eq_or_imp, implies_true, and_self]
 
 theorem slashaction_generators_Γ2
-    (f : ℍ → ℂ) (k : ℤ) (hα : f ∣[k] α.1 = f) (hβ : f ∣[k] β.1 = f) (hnegI : f ∣[k] negI.1 = f) :
+    (f : ℍ → ℂ) (k : ℤ) (hα : f ∣[k] α.val = f) (hβ : f ∣[k] β.val = f) (hnegI : f ∣[k] negI.val = f) :
     (∀ γ ∈ Subgroup.map (SpecialLinearGroup.mapGL ℝ) (Γ 2), f ∣[k] γ = f) := by
   intro γ hγ
   simp only [Subgroup.mem_map] at hγ

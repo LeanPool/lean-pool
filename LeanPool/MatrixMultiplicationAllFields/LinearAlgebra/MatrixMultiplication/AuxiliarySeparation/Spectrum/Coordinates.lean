@@ -54,7 +54,7 @@ theorem linearCombination_finiteCoordinateState {S : Type*}
   classical
   induction v using Finsupp.induction with
   | zero =>
-    simp only [map_zero, Finsupp.zero_apply, Int.cast_zero]
+    simp only [map_zero, zero_apply, Int.cast_zero]
     exact (L.map_zero).symm
   | single_add x n v _ _ ih =>
     rw [map_add, Finsupp.linearCombination_single, ih]

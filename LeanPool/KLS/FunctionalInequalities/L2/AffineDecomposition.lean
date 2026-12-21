@@ -49,7 +49,7 @@ theorem norm_apply_le_sqrt_two_mul {H F : Type*} [NormedAddCommGroup H] [InnerPr
     let q := f - P f
     have hP : P f ∈ U := by
       change (U.orthogonalProjectionOnto f : H) ∈ U
-      exact (U.orthogonalProjectionOnto f).2
+      exact (U.orthogonalProjectionOnto f).property
     have hq : q ∈ Uᗮ := by
       dsimp [q, P]
       exact U.sub_starProjection_mem_orthogonal f

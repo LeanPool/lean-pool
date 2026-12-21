@@ -81,7 +81,7 @@ theorem apply_le_add {g a b : X → ℝ} {x : X} {r₀ : ℝ} (hr₀ : 0 < r₀)
               ENNReal.ofReal (dist (b y) (b x) / dist y x)) y hy)
   rw [apply_eq_iInf_secantSup a, apply_eq_iInf_secantSup b, ENNReal.iInf_add_iInf]
   · refine le_iInf fun r ↦ ?_
-    have hmin : 0 < min (r : ℝ) r₀ := lt_min r.2 hr₀
+    have hmin : 0 < min (r : ℝ) r₀ := lt_min r.property hr₀
     calc apply g x ≤ secantSup g x (min (r : ℝ) r₀) := by
           rw [apply_eq_iInf_secantSup]
           exact iInf_le (fun r : {r : ℝ // 0 < r} ↦ secantSup g x r) ⟨_, hmin⟩
@@ -91,7 +91,7 @@ theorem apply_le_add {g a b : X → ℝ} {x : X} {r₀ : ℝ} (hr₀ : 0 < r₀)
           add_le_add (secantSup_mono a x (min_le_left _ _))
             (secantSup_mono b x (min_le_left _ _))
   · intro i j
-    refine ⟨⟨min (i : ℝ) j, lt_min i.2 j.2⟩, add_le_add ?_ ?_⟩
+    refine ⟨⟨min (i : ℝ) j, lt_min i.property j.property⟩, add_le_add ?_ ?_⟩
     · exact secantSup_mono a x (min_le_left _ _)
     · exact secantSup_mono b x (min_le_right _ _)
 
@@ -110,7 +110,7 @@ theorem apply_le_of_lipschitzWith {f : X → ℝ} {K : NNReal} (hf : LipschitzWi
   refine ENNReal.ofReal_le_ofReal ?_
   rcases (dist_nonneg (x := y) (y := x)).eq_or_lt with h0 | hpos
   · rw [← h0, div_zero]
-    exact K.2
+    exact K.val_nonneg
   · rw [div_le_iff₀ hpos]
     exact hf.dist_le_mul y x
 

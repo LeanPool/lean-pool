@@ -32,7 +32,7 @@ abbrev BoundedBorelSets (d : ℕ) :=
 
 /-- Bounded Borel evaluations of a measure. -/
 def boundedEvaluations {d : ℕ} (ν : Measure (E d)) : BoundedBorelSets d → ℝ≥0∞ :=
-  fun B => ν B.1
+  fun B => ν B.val
 
 /-- A measure on any Borel set is the supremum of its bounded closed-ball truncations. -/
 theorem measure_eq_iSup_inter_closedBall {d : ℕ} (ν : Measure (E d)) (B : Set (E d)) :
@@ -47,7 +47,7 @@ theorem giry_eq_comap_boundedEvaluations {d : ℕ} :
     (inferInstance : MeasurableSpace (Measure (E d))) =
       MeasurableSpace.comap boundedEvaluations inferInstance := by
   have hcan : Measurable (boundedEvaluations : Measure (E d) → BoundedBorelSets d → ℝ≥0∞) :=
-    Measurable.of_eval fun B => Measure.measurable_coe B.2.1
+    Measurable.of_eval fun B => Measure.measurable_coe B.property.1
   let m : MeasurableSpace (Measure (E d)) :=
     MeasurableSpace.comap boundedEvaluations inferInstance
   have hbound (B : Set (E d)) (hB : MeasurableSet B) (hb : Bornology.IsBounded B) :
@@ -83,7 +83,7 @@ theorem map_eq_of_joint_bounded_counts {d : ℕ} {Ω Ω' : Type*}
         Q.map (fun ω => I.restrict (boundedEvaluations (ξ ω)))) :
     P.map η = Q.map ξ := by
   have heval : Measurable (boundedEvaluations : Measure (E d) → BoundedBorelSets d → ℝ≥0∞) :=
-    Measurable.of_eval fun B => Measure.measurable_coe B.2.1
+    Measurable.of_eval fun B => Measure.measurable_coe B.property.1
   have hηeval : Measurable (fun ω => boundedEvaluations (η ω)) := heval.comp hη
   have hξeval : Measurable (fun ω => boundedEvaluations (ξ ω)) := heval.comp hξ
   have heq : P.map (fun ω => boundedEvaluations (η ω)) = Q.map (fun ω => boundedEvaluations (ξ ω))

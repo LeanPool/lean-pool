@@ -165,7 +165,7 @@ theorem eLpNorm_energy_le_of_moments {B V X : Omega → ℝ}
   have hstep : ((1 : ℝ≥0) : ℝ≥0∞) * eLpNorm B 8 mu * eLpNorm V 4 mu ^ (2 : ℕ) ≤
       ENNReal.ofReal Cb * ENNReal.ofReal Cv ^ (2 : ℕ) := by
     rw [ENNReal.coe_one, one_mul]
-    exact mul_le_mul' hBn (pow_le_pow_left' hVn 2)
+    exact mul_le_mul' hBn (pow_le_pow_left hVn 2)
   refine le_trans hstep (le_of_eq ?_)
   rw [← ENNReal.ofReal_pow hCv0, ← ENNReal.ofReal_mul hCb0]
 

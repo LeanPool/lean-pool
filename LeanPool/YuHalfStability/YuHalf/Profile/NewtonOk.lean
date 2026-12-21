@@ -40,7 +40,7 @@ theorem exp_neg_ge_of_le_37_10 {u : ℝ} (hu : u ≤ 37 / 10) :
   have hpow : (283 / 320 : ℝ) ^ 32 ≤ (Real.exp (-u / 32)) ^ 32 :=
     pow_le_pow_left₀ (by norm_num) (hbase.trans h1) 32
   have hexp : (Real.exp (-u / 32)) ^ 32 = Real.exp (-u) := by
-    rw [← Real.exp_nat_mul]; congr 1; ring
+    rw [← Real.exp_natCast_mul]; congr 1; ring
   have hnum : (1 / 64 : ℝ) ≤ (283 / 320 : ℝ) ^ 32 := by norm_num
   exact hnum.trans (hpow.trans_eq hexp)
 
@@ -1774,7 +1774,7 @@ theorem exactNewton_poly_left {eStar x W D : ℝ}
       have hpow := pow_le_pow_left₀ hbase_nn hbase_le 4
       have hexp4 : (Real.exp (-((x + u) ^ 2 - x ^ 2) / 4)) ^ 4 = Real.exp (x ^ 2 - (x + u) ^ 2) :=
         by
-        rw [← Real.exp_nat_mul]; congr 1; ring
+        rw [← Real.exp_natCast_mul]; congr 1; ring
       linarith [hpow.trans_eq hexp4]⟩)
   have hmono := le_of_hasDerivAt_nonneg_off_finset ∅ hd
     (fun u _ => (hasDerivAt_polyQPrim (W / 2) u).continuousAt.continuousWithinAt)
@@ -1861,7 +1861,7 @@ private theorem expDerivativeRoundBounds {n dLoop : ℕ} {x w Wx : ℝ}
     have hpow := pow_le_pow_left₀ (by norm_num)
       ((by linarith : (283 / 320 : ℝ) ≤ 1 - x ^ 2 / 32).trans h1) 32
     have hexp : (Real.exp (-(x ^ 2) / 32)) ^ 32 = Real.exp (-(x ^ 2)) := by
-      rw [← Real.exp_nat_mul]; congr 1; ring
+      rw [← Real.exp_natCast_mul]; congr 1; ring
     exact (by norm_num : (196 / 10000 : ℝ) ≤ (283 / 320 : ℝ) ^ 32).trans (hpow.trans_eq hexp)
   have hd_err_raw : |(dLoop : ℝ) / 2 ^ 60 - Real.exp (-(x ^ 2))| ≤
       (Wx ^ 2) ^ (n + 1) / ((n + 1).factorial : ℝ) + 152 / 2 ^ 60 := by
@@ -2500,7 +2500,7 @@ theorem newtonErfGuess96_acc {tB : B} {eStar : ℝ}
       have hpow := pow_le_pow_left₀ (by norm_num) ((by linarith : (4 / 5 : ℝ) ≤ 1 - x0 ^ 2 /
         4).trans h1) 4
       have hexp : (Real.exp (-(x0 ^ 2) / 4)) ^ 4 = Real.exp (-(x0 ^ 2)) := by
-        rw [← Real.exp_nat_mul]; congr 1; ring
+        rw [← Real.exp_natCast_mul]; congr 1; ring
       exact (by norm_num : (2 / 5 : ℝ) ≤ (4 / 5 : ℝ) ^ 4).trans (hpow.trans_eq hexp)
     have hex_ub : exactNewton eStar x0 ≤ 283 / 200 := by
       unfold exactNewton
@@ -2642,7 +2642,7 @@ private theorem erfInt_diff_ge_div_52 {a b : ℝ}
       have hpow := pow_le_pow_left₀ (by norm_num)
         ((by linarith : (283 / 320 : ℝ) ≤ 1 - s ^ 2 / 32).trans h1) 32
       have hexp : (Real.exp (-(s ^ 2) / 32)) ^ 32 = Real.exp (-(s ^ 2)) := by
-        rw [← Real.exp_nat_mul]; congr 1; ring
+        rw [← Real.exp_natCast_mul]; congr 1; ring
       have hlb := (by norm_num : (1 / 52 : ℝ) ≤ (283 / 320 : ℝ) ^ 32).trans (hpow.trans_eq hexp)
       linarith⟩)
   dsimp only [g] at hle

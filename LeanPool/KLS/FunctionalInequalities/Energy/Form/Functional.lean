@@ -81,13 +81,13 @@ The domain witness excludes `⊤`, so this does not use the fallback-to-zero beh
 `ENNReal.toNNReal` on an infinite value.
 -/
 def finiteValue (energy : Functional X) (x : energy.domain) : NNReal :=
-  (energy x.1).toNNReal
+  (energy x.val).toNNReal
 
 /-- Coercing a finite energy back to `ENNReal` recovers the original value. -/
 @[simp]
 theorem coe_finiteValue (energy : Functional X) (x : energy.domain) :
-    (energy.finiteValue x : ENNReal) = energy x.1 :=
-  ENNReal.coe_toNNReal x.2
+    (energy.finiteValue x : ENNReal) = energy x.val :=
+  ENNReal.coe_toNNReal x.property
 
 /-- The zero functional assigns zero energy to every test. -/
 instance : Zero (Functional X) where

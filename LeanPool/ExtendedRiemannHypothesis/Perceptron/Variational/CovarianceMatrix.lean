@@ -69,7 +69,7 @@ lemma gaussianCovarianceLaw_continuous {ι : Type*} [Fintype ι] [DecidableEq ι
     have he (i j : ι) : Continuous (fun q : EuclideanSpace ℝ ι × CovarianceMatrix ι => q.2.val i
       j) :=
       (show Continuous (fun q : EuclideanSpace ℝ ι × CovarianceMatrix ι => q.2.val) from
-        continuous_subtype_val.comp continuous_snd).matrix_elem i j
+        continuous_subtypeVal.comp continuous_snd).matrix_elem i j
     have hi : Continuous (fun q : EuclideanSpace ℝ ι × CovarianceMatrix ι => inner ℝ t q.1) :=
       continuous_const.inner continuous_fst
     exact ((Complex.continuous_ofReal.comp hi).mul continuous_const |>.sub
@@ -341,7 +341,7 @@ lemma integral_continuous_tendsto_of_moments {a b : ℝ}
     Tendsto (fun n => ∫ x, f x ∂μ n) atTop (𝓝 (∫ x, f x ∂ν)) := by
   have hi (ρ : Measure (Icc a b)) [IsFiniteMeasure ρ] (p : ℝ[X]) :
       Integrable (fun x : Icc a b => p.eval x.val) ρ :=
-    (p.continuous.comp continuous_subtype_val).integrable_of_hasCompactSupport
+    (p.continuous.comp continuous_subtypeVal).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hp (p : ℝ[X]) : Tendsto (fun n => ∫ x, p.eval x.val ∂μ n) atTop
       (𝓝 (∫ x, p.eval x.val ∂ν)) := by
@@ -362,7 +362,7 @@ lemma integral_continuous_tendsto_of_moments {a b : ℝ}
     · calc
         |∫ x, p.eval x.val - f x ∂ρ| ≤ ‖p.toContinuousMapOn (Icc a b)-f‖ := by
           simpa only [Measure.real,measure_univ,ENNReal.toReal_one,mul_one,Real.norm_eq_abs,
-            ContinuousMap.sub_apply, Polynomial.toContinuousMapOn_apply,
+            sub_apply, Polynomial.toContinuousMapOn_apply,
             Polynomial.toContinuousMap_apply] using
             (norm_integral_le_of_norm_le_const (μ := ρ)
               (Filter.Eventually.of_forall fun x => ContinuousMap.norm_coe_le_norm

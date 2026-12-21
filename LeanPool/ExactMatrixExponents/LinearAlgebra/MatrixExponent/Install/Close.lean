@@ -111,7 +111,7 @@ private theorem choose_bound (n r : ℕ) (hr : 0 < r) :
     (n.choose r : ℝ) ≤ (3 * n / r : ℝ) ^ r := by
   have h : (r : ℝ) ^ r / r.factorial ≤ (3 : ℝ) ^ r := calc
     _ ≤ Real.exp (r : ℝ) := Real.pow_div_factorial_le_exp _ (by positivity) _
-    _ = (Real.exp 1) ^ r := by rw [← Real.exp_nat_mul, mul_one]
+    _ = (Real.exp 1) ^ r := by rw [← Real.exp_natCast_mul, mul_one]
     _ ≤ 3 ^ r := pow_le_pow_left₀ (Real.exp_nonneg _) Real.exp_one_lt_three.le _
   calc
     _ ≤ (n : ℝ) ^ r / r.factorial := Nat.choose_le_pow_div r n

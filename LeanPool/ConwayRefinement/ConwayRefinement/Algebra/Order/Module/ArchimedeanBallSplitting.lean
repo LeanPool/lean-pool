@@ -74,8 +74,8 @@ private theorem pos_add_of_mem {s b : M} (hs : s ∈ u.stratum c) (hspos : 0 < s
 private def strataAdd : ((u.stratum c) ×ₗ (ball K c)) →+ (closedBall K c) where
   toFun p :=
     ⟨((ofLex p).1 : M) + ((ofLex p).2 : M),
-      add_mem (stratum_le_closedBall u c (ofLex p).1.2)
-        (ball_le_closedBall c (ofLex p).2.2)⟩
+      add_mem (stratum_le_closedBall u c (ofLex p).1.property)
+        (ball_le_closedBall c (ofLex p).2.property)⟩
   map_zero' := by ext; simp
   map_add' p q := by
     apply Subtype.ext
@@ -93,8 +93,8 @@ private theorem strataAdd_injective : Function.Injective (strataAdd u c) := by
   have hzero : ((ofLex p).1 : M) - (ofLex q).1 = 0 := by
     apply Submodule.disjoint_def.mp (u.disjoint_ball_stratum c)
     · rw [hdiff]
-      exact sub_mem (ofLex q).2.2 (ofLex p).2.2
-    · exact sub_mem (ofLex p).1.2 (ofLex q).1.2
+      exact sub_mem (ofLex q).2.property (ofLex p).2.property
+    · exact sub_mem (ofLex p).1.property (ofLex q).1.property
   apply ofLex.injective
   apply Prod.ext
   · apply Subtype.ext
@@ -109,7 +109,7 @@ private theorem strataAdd_surjective : Function.Surjective (strataAdd u c) := by
   intro x
   have hx : (x : M) ∈ ball K c ⊔ u.stratum c := by
     rw [u.ball_sup_stratum_eq c]
-    exact x.2
+    exact x.property
   obtain ⟨b, hb, s, hs, hbs⟩ := Submodule.mem_sup.mp hx
   refine ⟨toLex (⟨s, hs⟩, ⟨b, hb⟩), ?_⟩
   apply Subtype.ext
@@ -126,9 +126,9 @@ private theorem strataAdd_strictMono : StrictMono (strataAdd u c) := by
         (((ofLex p).1 : M) + (ofLex p).2) =
         ((ofLex q).1 - (ofLex p).1 : M) + ((ofLex q).2 - (ofLex p).2) by abel]
     apply pos_add_of_mem u c
-    · exact sub_mem (ofLex q).1.2 (ofLex p).1.2
+    · exact sub_mem (ofLex q).1.property (ofLex p).1.property
     · exact sub_pos.mpr hs
-    · exact sub_mem (ofLex q).2.2 (ofLex p).2.2
+    · exact sub_mem (ofLex q).2.property (ofLex p).2.property
   · change ((ofLex p).1 : M) + (ofLex p).2 < (ofLex q).1 + (ofLex q).2
     rw [hs]
     have hb' : ((ofLex p).2 : M) < (ofLex q).2 := hb

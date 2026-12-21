@@ -33,14 +33,14 @@ namespace SidorenkoCases
 
 private lemma measurable_val (W : LimitObjects.Graphon) :
     Measurable (fun p : UnitInterval × UnitInterval => (W p : ℝ)) :=
-  measurable_subtype_coe.comp W.measurable
+  measurable_subtypeVal.comp W.measurable
 
 private lemma integrable_W (W : LimitObjects.Graphon) :
     Integrable (fun p : UnitInterval × UnitInterval => (W p : ℝ)) (volume.prod volume) :=
   Integrable.of_bound (measurable_val W).aestronglyMeasurable 1 <|
   Filter.Eventually.of_forall fun p => by
-    rw [Real.norm_eq_abs, abs_of_nonneg (W p).2.1]
-    exact (W p).2.2
+    rw [Real.norm_eq_abs, abs_of_nonneg (W p).property.1]
+    exact (W p).property.2
 
 private lemma measurable_evalEdge {V : Type*} (W : LimitObjects.Graphon) (e : Sym2 V) :
     Measurable (fun x : V → UnitInterval => W.evalEdge x e) := by
@@ -51,12 +51,12 @@ private lemma measurable_evalEdge {V : Type*} (W : LimitObjects.Graphon) (e : Sy
 private lemma evalEdge_nonneg {V : Type*} (W : LimitObjects.Graphon)
     (x : V → UnitInterval) (e : Sym2 V) : 0 ≤ W.evalEdge x e := by
   induction e using Sym2.ind with
-  | _ u v => exact (W (x u, x v)).2.1
+  | _ u v => exact (W (x u, x v)).property.1
 
 private lemma evalEdge_le_one {V : Type*} (W : LimitObjects.Graphon)
     (x : V → UnitInterval) (e : Sym2 V) : W.evalEdge x e ≤ 1 := by
   induction e using Sym2.ind with
-  | _ u v => exact (W (x u, x v)).2.2
+  | _ u v => exact (W (x u, x v)).property.2
 
 private lemma integrable_homIntegrand {V : Type*} [Fintype V]
     (H : SimpleGraph V) [DecidableRel H.Adj] (W : LimitObjects.Graphon) :
@@ -149,10 +149,10 @@ private lemma measurePreserving_pair_eval {V : Type*} [Fintype V]
 
 private lemma graphonEdgeDensity_mem_unit (W : LimitObjects.Graphon) :
     0 ≤ graphonEdgeDensity W ∧ graphonEdgeDensity W ≤ 1 := by
-  refine ⟨integral_nonneg fun p => (W p).2.1, ?_⟩
+  refine ⟨integral_nonneg fun p => (W p).property.1, ?_⟩
   calc graphonEdgeDensity W
       ≤ ∫ _ : UnitInterval × UnitInterval, (1 : ℝ) ∂(volume.prod volume) :=
-        integral_mono (integrable_W W) (integrable_const 1) fun p => (W p).2.2
+        integral_mono (integrable_W W) (integrable_const 1) fun p => (W p).property.2
     _ = 1 := by simp
 
 private lemma graphonEdgeDensity_abs_sub_le (W₁ W₂ : LimitObjects.Graphon) :
@@ -258,8 +258,8 @@ private lemma exists_continuous_symm_approx (W : LimitObjects.Graphon) {ε : ℝ
     have hsym : (W p.swap : ℝ) = (W p : ℝ) := by
       rcases p with ⟨x, y⟩
       exact congrArg Subtype.val (W.symmetric y x)
-    have h1 := abs_sub_clamp_le (W p).2.1 (W p).2.2 (r := f p)
-    have h2 := abs_sub_clamp_le (W p.swap).2.1 (W p.swap).2.2 (r := f p.swap)
+    have h1 := abs_sub_clamp_le (W p).property.1 (W p).property.2 (r := f p)
+    have h2 := abs_sub_clamp_le (W p.swap).property.1 (W p.swap).property.2 (r := f p.swap)
     calc |(W p : ℝ) - (g p : ℝ)|
         = |((W p : ℝ) - clamp (f p)) / 2 + ((W p.swap : ℝ) - clamp (f p.swap)) / 2| := by
           dsimp [g, gR]; rw [hsym]; ring_nf
@@ -309,11 +309,11 @@ private lemma dist_binPt_binIdx_le (N : ℕ) (hN : 0 < N) (x : UnitInterval) :
   change |(x : ℝ) - ((min ⌊(N : ℝ) * (x : ℝ)⌋₊ (N - 1) : ℕ) : ℝ) / N| ≤ 1 / N
   by_cases hx1 : (x : ℝ) < 1
   · have hlt : (N : ℝ) * (x : ℝ) < (N : ℝ) := by nlinarith
-    have hfl : ⌊(N : ℝ) * (x : ℝ)⌋₊ < N := (Nat.floor_lt (mul_nonneg hNpos.le x.2.1)).mpr hlt
+    have hfl : ⌊(N : ℝ) * (x : ℝ)⌋₊ < N := (Nat.floor_lt (mul_nonneg hNpos.le x.property.1)).mpr hlt
     have hmin : min ⌊(N : ℝ) * (x : ℝ)⌋₊ (N - 1) = ⌊(N : ℝ) * (x : ℝ)⌋₊ := min_eq_left (by omega)
     rw [hmin]
     have hlo : (⌊(N : ℝ) * (x : ℝ)⌋₊ : ℝ) ≤ (N : ℝ) * (x : ℝ) :=
-      Nat.floor_le (mul_nonneg hNpos.le x.2.1)
+      Nat.floor_le (mul_nonneg hNpos.le x.property.1)
     have hhi : (N : ℝ) * (x : ℝ) < (⌊(N : ℝ) * (x : ℝ)⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one _
     have hsub0 : 0 ≤ (x : ℝ) - (⌊(N : ℝ) * (x : ℝ)⌋₊ : ℝ) / N := by
       rw [sub_nonneg, div_le_iff₀ hNpos]; linarith
@@ -321,7 +321,7 @@ private lemma dist_binPt_binIdx_le (N : ℕ) (hN : 0 < N) (x : UnitInterval) :
       rw [sub_le_iff_le_add, ← add_div, le_div_iff₀ hNpos]; linarith
     rw [abs_of_nonneg hsub0]
     exact hsub1
-  · have hx_eq : (x : ℝ) = 1 := le_antisymm x.2.2 (not_lt.mp hx1)
+  · have hx_eq : (x : ℝ) = 1 := le_antisymm x.property.2 (not_lt.mp hx1)
     rw [hx_eq, mul_one, Nat.floor_natCast, min_eq_right (by omega : N - 1 ≤ N)]
     have hcast : ((N - 1 : ℕ) : ℝ) = (N : ℝ) - 1 := by
       rw [Nat.cast_sub (Nat.succ_le_of_lt hN), Nat.cast_one]
@@ -346,7 +346,7 @@ private lemma binIdx_preimage_and_vol (N : ℕ) (hN : 0 < N) (i : Fin N) :
         (i.val : ℝ) / N ≤ (x : ℝ) ∧ (x : ℝ) < ((i.val + 1 : ℕ) : ℝ) / N
       have hmin_iff : min ⌊(N : ℝ) * (x : ℝ)⌋₊ (N - 1) = i.val ↔
           ⌊(N : ℝ) * (x : ℝ)⌋₊ = i.val := by omega
-      rw [hmin_iff, Nat.floor_eq_iff (mul_nonneg hNpos.le x.2.1), div_le_iff₀ hNpos,
+      rw [hmin_iff, Nat.floor_eq_iff (mul_nonneg hNpos.le x.property.1), div_le_iff₀ hNpos,
         lt_div_iff₀ hNpos]
       push_cast
       constructor <;> intro ⟨h1, h2⟩ <;> constructor <;> linarith
@@ -368,7 +368,7 @@ private lemma binIdx_preimage_and_vol (N : ℕ) (hN : 0 < N) (i : Fin N) :
       rw [hi_eq]
       have hmin_iff : min ⌊(N : ℝ) * (x : ℝ)⌋₊ (N - 1) = N - 1 ↔
           N - 1 ≤ ⌊(N : ℝ) * (x : ℝ)⌋₊ := by omega
-      rw [hmin_iff, Nat.le_floor_iff (mul_nonneg hNpos.le x.2.1), div_le_iff₀ hNpos]
+      rw [hmin_iff, Nat.le_floor_iff (mul_nonneg hNpos.le x.property.1), div_le_iff₀ hNpos]
       constructor <;> intro h <;> linarith
     rw [hset]
     refine ⟨measurableSet_Ici, ?_⟩
@@ -439,8 +439,8 @@ private lemma graphonEdgeDensity_stepGraphon (N : ℕ) (hN : 0 < N)
   have hf_meas : Measurable f := measurable_of_finite f
   have hf_int : Integrable f (μN.prod μN) :=
     Integrable.of_bound hf_meas.aestronglyMeasurable 1 <| Filter.Eventually.of_forall fun q => by
-      rw [Real.norm_eq_abs, abs_of_nonneg (g _).2.1]
-      exact (g _).2.2
+      rw [Real.norm_eq_abs, abs_of_nonneg (g _).property.1]
+      exact (g _).property.2
   have : DiscreteMeasurableSpace (Fin N × Fin N) := discreteMeasurableSpace_of_finite
   calc graphonEdgeDensity (stepGraphon N hN g hg_sym)
       = ∫ p : UnitInterval × UnitInterval,
@@ -486,10 +486,10 @@ private lemma graphonHomDensity_stepGraphon {V : Type*} [Fintype V] [DecidableEq
     refine Integrable.of_bound hF_meas.aestronglyMeasurable 1 <|
       Filter.Eventually.of_forall fun φ => ?_
     have h0 : 0 ≤ F φ := Finset.prod_nonneg fun e _ => by
-      induction e using Sym2.ind with | _ u v => exact (g _).2.1
+      induction e using Sym2.ind with | _ u v => exact (g _).property.1
     have h1 : F φ ≤ 1 := Finset.prod_le_one₀
-      (fun e _ => by induction e using Sym2.ind with | _ u v => exact (g _).2.1)
-      (fun e _ => by induction e using Sym2.ind with | _ u v => exact (g _).2.2)
+      (fun e _ => by induction e using Sym2.ind with | _ u v => exact (g _).property.1)
+      (fun e _ => by induction e using Sym2.ind with | _ u v => exact (g _).property.2)
     rw [Real.norm_eq_abs, abs_of_nonneg h0]
     exact h1
   have hcomp : ∀ x : V → UnitInterval,
@@ -533,7 +533,7 @@ theorem graphon_of_weighted_matrix
   have hε : 0 < ε := div_pos hη (by positivity)
   obtain ⟨g, hg_cont, hg_sym, hg_dist⟩ := exists_continuous_symm_approx W hε
   have hg_uc : UniformContinuous (fun p : UnitInterval × UnitInterval => (g p : ℝ)) :=
-    CompactSpace.uniformContinuous_of_continuous (continuous_subtype_val.comp hg_cont)
+    CompactSpace.uniformContinuous_of_continuous (continuous_subtypeVal.comp hg_cont)
   obtain ⟨δ, hδ, huc⟩ := Metric.uniformContinuous_iff.mp hg_uc ε hε
   obtain ⟨N0, hN0⟩ := exists_nat_one_div_lt hδ
   let N : ℕ := N0 + 1
@@ -557,7 +557,7 @@ theorem graphon_of_weighted_matrix
         (volume.prod volume) := ((integrable_W W).sub (integrable_W stepW)).abs
     have h2 : Integrable (fun p : UnitInterval × UnitInterval => |(W p : ℝ) - (g p : ℝ)|)
         (volume.prod volume) :=
-      ((integrable_W W).sub ((continuous_subtype_val.comp hg_cont).integrable_of_hasCompactSupport
+      ((integrable_W W).sub ((continuous_subtypeVal.comp hg_cont).integrable_of_hasCompactSupport
         (HasCompactSupport.of_compactSpace _))).abs
     calc ∫ p, |(W p : ℝ) - (stepW p : ℝ)| ∂(volume.prod volume)
         ≤ ∫ p, (|(W p : ℝ) - (g p : ℝ)| + ε) ∂(volume.prod volume) := by
@@ -574,7 +574,7 @@ theorem graphon_of_weighted_matrix
   have hstep_ineq : (graphonEdgeDensity stepW) ^ m ≤ graphonHomDensity H stepW := by
     rw [graphonEdgeDensity_stepGraphon, graphonHomDensity_stepGraphon]
     exact hmat N hN (fun i j => (g (binPt N hN i, binPt N hN j) : ℝ))
-      (fun i j => (g _).2.1) (fun i j => (g _).2.2) (fun i j => congrArg Subtype.val (hg_sym _ _))
+      (fun i j => (g _).property.1) (fun i j => (g _).property.2) (fun i j => congrArg Subtype.val (hg_sym _ _))
   have h1 : |(graphonEdgeDensity W) ^ m - (graphonEdgeDensity stepW) ^ m| ≤ 2 * (m : ℝ) * ε := by
     have hb1 := graphonEdgeDensity_mem_unit W
     have hb2 := graphonEdgeDensity_mem_unit stepW

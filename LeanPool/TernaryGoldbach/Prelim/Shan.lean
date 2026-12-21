@@ -409,7 +409,7 @@ theorem one_side (hf : Good f) (S : Finset ℝ) {l : ℝ} (hl : l ∈ S) (δ : �
     have hi : (⟨min (i : ℕ) (N - 1), by omega⟩ : Fin N) = i := by
       ext; simp only; omega
     simp only [pos, hi]
-    rw [hlam i i.2]
+    rw [hlam i i.isLt]
     simp only [pos, hi]
   rw [hsum]
   refine le_trans ?_ (FN_le_tsum hf ha_pos ha0 N)

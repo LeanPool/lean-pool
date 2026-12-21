@@ -81,7 +81,7 @@ theorem derivation_ext_of_compAlgebraMap_eq
         simp only [e,
           KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale_apply,
           KaehlerDifferential.mapBaseChange_tmul,
-          LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.map_smul]
+          LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.map_smul]
         exact congrArg (a • ·) (LinearMap.congr_fun hbase x)
   apply Derivation.ext
   intro x

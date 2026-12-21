@@ -109,7 +109,7 @@ private lemma arg_approach_i_right (hδ : 0 < δ) (hδ_small : δ < 1) :
       mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) h_sin_pos) hw_im_pos
   rw [g_i_factor_right hδ hδ_small, Complex.real_smul, ofReal_neg, neg_mul,
     Complex.arg_neg_eq_arg_sub_pi_of_im_pos hrw_im_pos,
-    Complex.arg_real_mul w (mul_pos (by norm_num : (0 : ℝ) < 2) h_sin_pos), hw_arg]
+    Complex.arg_ofReal_mul w (mul_pos (by norm_num : (0 : ℝ) < 2) h_sin_pos), hw_arg]
 
 private lemma g_i_norm_left {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
     ‖fdBoundaryH H (2 - δ) - I‖ = 2 * Real.sin (δ * Real.pi / 12) := by

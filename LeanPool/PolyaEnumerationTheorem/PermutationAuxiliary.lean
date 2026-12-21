@@ -133,39 +133,39 @@ lemma lt_of_lt_succ_of_neq {m : ℕ} (h1 : m < n + 1) (h2 : m ≠ n) : m < n := 
   omega
 
 /-- Embed `i : Fin n` into `Fin (n + 1)` by keeping the same underlying value. -/
-def liftFin (i : Fin n) : Fin (n + 1) := ⟨i.1, Nat.lt_succ_of_lt i.2⟩
+def liftFin (i : Fin n) : Fin (n + 1) := ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩
 
-@[simp] private lemma liftFin_val (i : Fin n) : (liftFin i).1 = i.1 := rfl
+@[simp] private lemma liftFin_val (i : Fin n) : (liftFin i).val = i.val := rfl
 
-private lemma liftFin_of_lt {a : Fin (n + 1)} (ha : a.1 < n) :
-    liftFin (⟨a.1, ha⟩ : Fin n) = a := Fin.ext rfl
+private lemma liftFin_of_lt {a : Fin (n + 1)} (ha : a.val < n) :
+    liftFin (⟨a.val, ha⟩ : Fin n) = a := Fin.ext rfl
 
 /-- For any permutation `f` of `Fin (n + 1)`, if `f i = n` for some `i < n`, then `f (f i) < n`. -/
 lemma perm_perm_val_lt_of_perm_val_eq {f : Equiv.Perm (Fin (n + 1))} {i : Fin n}
-    (h : (f (liftFin i)).1 = n) : (f (f (liftFin i))).1 < n := by
+    (h : (f (liftFin i)).val = n) : (f (f (liftFin i))).val < n := by
   by_contra hcontra
-  have heq : (f (f (liftFin i))).1 = n :=
-    Nat.eq_of_lt_succ_of_not_lt (f (f (liftFin i))).2 hcontra
+  have heq : (f (f (liftFin i))).val = n :=
+    Nat.eq_of_lt_succ_of_not_lt (f (f (liftFin i))).isLt hcontra
   have h1 : f (f (liftFin i)) = f (liftFin i) := Fin.ext (heq.trans h.symm)
   have h2 : f (liftFin i) = liftFin i := f.injective h1
-  have h3 : (f (liftFin i)).1 = (liftFin i).1 := by rw [h2]
+  have h3 : (f (liftFin i)).val = (liftFin i).val := by rw [h2]
   rw [h, liftFin_val] at h3
   omega
 
 /-- The forward direction of `permContract`. -/
 def contractFwd (f : Equiv.Perm (Fin (n + 1))) (i : Fin n) : Fin n :=
-  if h : (f (liftFin i)).1 = n
-  then ⟨(f (f (liftFin i))).1, perm_perm_val_lt_of_perm_val_eq h⟩
-  else ⟨(f (liftFin i)).1, lt_of_lt_succ_of_neq (f (liftFin i)).2 h⟩
+  if h : (f (liftFin i)).val = n
+  then ⟨(f (f (liftFin i))).val, perm_perm_val_lt_of_perm_val_eq h⟩
+  else ⟨(f (liftFin i)).val, lt_of_lt_succ_of_neq (f (liftFin i)).isLt h⟩
 
 private lemma contractFwd_pos (f : Equiv.Perm (Fin (n + 1))) (i : Fin n)
-    (h : (f (liftFin i)).1 = n) :
-    contractFwd f i = ⟨(f (f (liftFin i))).1, perm_perm_val_lt_of_perm_val_eq h⟩ :=
+    (h : (f (liftFin i)).val = n) :
+    contractFwd f i = ⟨(f (f (liftFin i))).val, perm_perm_val_lt_of_perm_val_eq h⟩ :=
   dite_eq_left h
 
 private lemma contractFwd_neg (f : Equiv.Perm (Fin (n + 1))) (i : Fin n)
-    (h : (f (liftFin i)).1 ≠ n) :
-    contractFwd f i = ⟨(f (liftFin i)).1, lt_of_lt_succ_of_neq (f (liftFin i)).2 h⟩ :=
+    (h : (f (liftFin i)).val ≠ n) :
+    contractFwd f i = ⟨(f (liftFin i)).val, lt_of_lt_succ_of_neq (f (liftFin i)).isLt h⟩ :=
   dite_eq_right h
 
 private lemma f_inv_apply_self (f : Equiv.Perm (Fin (n + 1))) (y : Fin (n + 1)) :
@@ -183,21 +183,21 @@ def permContract (f : Equiv.Perm (Fin (n + 1))) : Equiv.Perm (Fin n) where
   left_inv := by
     intro i
     apply Fin.ext
-    by_cases h1 : (f (liftFin i)).1 = n
+    by_cases h1 : (f (liftFin i)).val = n
     · rw [contractFwd_pos f i h1]
-      have hl : liftFin (⟨(f (f (liftFin i))).1, perm_perm_val_lt_of_perm_val_eq h1⟩ : Fin n)
+      have hl : liftFin (⟨(f (f (liftFin i))).val, perm_perm_val_lt_of_perm_val_eq h1⟩ : Fin n)
           = f (f (liftFin i)) := liftFin_of_lt _
-      have h2 : (f⁻¹ (liftFin (⟨(f (f (liftFin i))).1,
-          perm_perm_val_lt_of_perm_val_eq h1⟩ : Fin n))).1 = n := by
+      have h2 : (f⁻¹ (liftFin (⟨(f (f (liftFin i))).val,
+          perm_perm_val_lt_of_perm_val_eq h1⟩ : Fin n))).val = n := by
         rw [hl, f_inv_apply_self]; exact h1
       rw [contractFwd_pos f⁻¹ _ h2]
       simp_all
     · rw [contractFwd_neg f i h1]
-      have hl : liftFin (⟨(f (liftFin i)).1,
-          lt_of_lt_succ_of_neq (f (liftFin i)).2 h1⟩ : Fin n) = f (liftFin i) :=
+      have hl : liftFin (⟨(f (liftFin i)).val,
+          lt_of_lt_succ_of_neq (f (liftFin i)).isLt h1⟩ : Fin n) = f (liftFin i) :=
         liftFin_of_lt _
-      have h2 : (f⁻¹ (liftFin (⟨(f (liftFin i)).1,
-          lt_of_lt_succ_of_neq (f (liftFin i)).2 h1⟩ : Fin n))).1 ≠ n := by
+      have h2 : (f⁻¹ (liftFin (⟨(f (liftFin i)).val,
+          lt_of_lt_succ_of_neq (f (liftFin i)).isLt h1⟩ : Fin n))).val ≠ n := by
         rw [hl, f_inv_apply_self, liftFin_val]
         omega
       rw [contractFwd_neg f⁻¹ _ h2]
@@ -205,22 +205,22 @@ def permContract (f : Equiv.Perm (Fin (n + 1))) : Equiv.Perm (Fin n) where
   right_inv := by
     intro i
     apply Fin.ext
-    by_cases h1 : (f⁻¹ (liftFin i)).1 = n
+    by_cases h1 : (f⁻¹ (liftFin i)).val = n
     · rw [contractFwd_pos f⁻¹ i h1]
-      have hl : liftFin (⟨(f⁻¹ (f⁻¹ (liftFin i))).1,
+      have hl : liftFin (⟨(f⁻¹ (f⁻¹ (liftFin i))).val,
           perm_perm_val_lt_of_perm_val_eq (f := f⁻¹) h1⟩ : Fin n) = f⁻¹ (f⁻¹ (liftFin i)) :=
         liftFin_of_lt _
-      have h2 : (f (liftFin (⟨(f⁻¹ (f⁻¹ (liftFin i))).1,
-          perm_perm_val_lt_of_perm_val_eq (f := f⁻¹) h1⟩ : Fin n))).1 = n := by
+      have h2 : (f (liftFin (⟨(f⁻¹ (f⁻¹ (liftFin i))).val,
+          perm_perm_val_lt_of_perm_val_eq (f := f⁻¹) h1⟩ : Fin n))).val = n := by
         rw [hl, f_apply_inv_self]; exact h1
       rw [contractFwd_pos f _ h2]
       simp_all
     · rw [contractFwd_neg f⁻¹ i h1]
-      have hl : liftFin (⟨(f⁻¹ (liftFin i)).1,
-          lt_of_lt_succ_of_neq (f⁻¹ (liftFin i)).2 h1⟩ : Fin n) = f⁻¹ (liftFin i) :=
+      have hl : liftFin (⟨(f⁻¹ (liftFin i)).val,
+          lt_of_lt_succ_of_neq (f⁻¹ (liftFin i)).isLt h1⟩ : Fin n) = f⁻¹ (liftFin i) :=
         liftFin_of_lt _
-      have h2 : (f (liftFin (⟨(f⁻¹ (liftFin i)).1,
-          lt_of_lt_succ_of_neq (f⁻¹ (liftFin i)).2 h1⟩ : Fin n))).1 ≠ n := by
+      have h2 : (f (liftFin (⟨(f⁻¹ (liftFin i)).val,
+          lt_of_lt_succ_of_neq (f⁻¹ (liftFin i)).isLt h1⟩ : Fin n))).val ≠ n := by
         rw [hl, f_apply_inv_self, liftFin_val]
         omega
       rw [contractFwd_neg f _ h2]
@@ -228,16 +228,16 @@ def permContract (f : Equiv.Perm (Fin (n + 1))) : Equiv.Perm (Fin n) where
 
 /-- The forward direction of `permExpand`. -/
 def expandFwd (f : Equiv.Perm (Fin n)) (i : Fin (n + 1)) : Fin (n + 1) :=
-  if h : i.1 = n
+  if h : i.val = n
   then ⟨n, Nat.lt_succ_self n⟩
-  else liftFin (f ⟨i.1, lt_of_lt_succ_of_neq i.2 h⟩)
+  else liftFin (f ⟨i.val, lt_of_lt_succ_of_neq i.isLt h⟩)
 
-private lemma expandFwd_pos (f : Equiv.Perm (Fin n)) (i : Fin (n + 1)) (h : i.1 = n) :
+private lemma expandFwd_pos (f : Equiv.Perm (Fin n)) (i : Fin (n + 1)) (h : i.val = n) :
     expandFwd f i = ⟨n, Nat.lt_succ_self n⟩ :=
   dite_eq_left h
 
-private lemma expandFwd_neg (f : Equiv.Perm (Fin n)) (i : Fin (n + 1)) (h : i.1 ≠ n) :
-    expandFwd f i = liftFin (f ⟨i.1, lt_of_lt_succ_of_neq i.2 h⟩) :=
+private lemma expandFwd_neg (f : Equiv.Perm (Fin n)) (i : Fin (n + 1)) (h : i.val ≠ n) :
+    expandFwd f i = liftFin (f ⟨i.val, lt_of_lt_succ_of_neq i.isLt h⟩) :=
   dite_eq_right h
 
 private lemma f_inv_apply_self' (f : Equiv.Perm (Fin n)) (y : Fin n) : f⁻¹ (f y) = y := by simp
@@ -252,23 +252,23 @@ def permExpand (f : Equiv.Perm (Fin n)) : Equiv.Perm (Fin (n + 1)) where
   left_inv := by
     intro x
     apply Fin.ext
-    by_cases h1 : x.1 = n
+    by_cases h1 : x.val = n
     · rw [expandFwd_pos f x h1, expandFwd_pos f⁻¹ _ rfl]
       exact h1.symm
     · rw [expandFwd_neg f x h1]
-      have h2 : (liftFin (f ⟨x.1, lt_of_lt_succ_of_neq x.2 h1⟩)).1 ≠ n := by
-        rw [liftFin_val]; exact Nat.ne_of_lt (f _).2
+      have h2 : (liftFin (f ⟨x.val, lt_of_lt_succ_of_neq x.isLt h1⟩)).val ≠ n := by
+        rw [liftFin_val]; exact Nat.ne_of_lt (f _).isLt
       rw [expandFwd_neg f⁻¹ _ h2, liftFin_val]
       simp_all
   right_inv := by
     intro x
     apply Fin.ext
-    by_cases h1 : x.1 = n
+    by_cases h1 : x.val = n
     · rw [expandFwd_pos f⁻¹ x h1, expandFwd_pos f _ rfl]
       exact h1.symm
     · rw [expandFwd_neg f⁻¹ x h1]
-      have h2 : (liftFin (f⁻¹ ⟨x.1, lt_of_lt_succ_of_neq x.2 h1⟩)).1 ≠ n := by
-        rw [liftFin_val]; exact Nat.ne_of_lt (f⁻¹ _).2
+      have h2 : (liftFin (f⁻¹ ⟨x.val, lt_of_lt_succ_of_neq x.isLt h1⟩)).val ≠ n := by
+        rw [liftFin_val]; exact Nat.ne_of_lt (f⁻¹ _).isLt
       rw [expandFwd_neg f _ h2, liftFin_val]
       simp_all
 

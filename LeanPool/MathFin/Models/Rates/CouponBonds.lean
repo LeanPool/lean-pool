@@ -75,7 +75,7 @@ lemma annuityValue_closed_form (n : ℕ) (c r Δt : ℝ)
         c * Real.exp (-(r * Δt)) * Real.exp (-(r * Δt)) ^ i := by
     intro i _
     rw [show -(r * ((↑i + 1) * Δt)) = -(r * Δt) + ↑i * (-(r * Δt)) from by ring]
-    rw [Real.exp_add, Real.exp_nat_mul]
+    rw [Real.exp_add, Real.exp_natCast_mul]
     ring
   rw [Finset.sum_congr rfl h_term]
   rw [← Finset.mul_sum]

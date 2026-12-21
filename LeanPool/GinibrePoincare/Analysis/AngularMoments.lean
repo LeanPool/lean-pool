@@ -90,7 +90,7 @@ theorem integral_angularMode_Ioc (a b : ℕ) :
       rw [show c * Real.pi = (k : ℂ) * ((Real.pi : ℂ) * Complex.I) by
         simp only [c]
         ring]
-      rw [Complex.exp_int_mul, Complex.exp_pi_mul_I]
+      rw [Complex.exp_intCast_mul, Complex.exp_pi_mul_I]
     have hminus : Complex.exp (c * ((-Real.pi : ℝ) : ℂ)) =
         ((-1 : ℂ) ^ k) := by
       rw [show c * ((-Real.pi : ℝ) : ℂ) =
@@ -98,7 +98,7 @@ theorem integral_angularMode_Ioc (a b : ℕ) :
         simp only [c]
         push_cast
         ring]
-      rw [Complex.exp_int_mul, Complex.exp_neg, Complex.exp_pi_mul_I]
+      rw [Complex.exp_intCast_mul, Complex.exp_neg, Complex.exp_pi_mul_I]
       simp
     rw [hplus, hminus, sub_self, zero_div]
 

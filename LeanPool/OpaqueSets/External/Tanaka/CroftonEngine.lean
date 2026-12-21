@@ -168,7 +168,7 @@ lemma Seg.subseg_angle {s : Seg} {t₁ t₂ : ℝ} (h : t₁ < t₂) :
   have hz : (⟨s.pt t₂ 0 - s.pt t₁ 0, s.pt t₂ 1 - s.pt t₁ 1⟩ : ℂ) =
       ((t₂ - t₁ : ℝ) : ℂ) * (⟨s.b 0 - s.a 0, s.b 1 - s.a 1⟩ : ℂ) := by
     apply Complex.ext <;> simp [h0, h1]
-  rw [hz, Complex.arg_real_mul _ (sub_pos.mpr h)]
+  rw [hz, Complex.arg_ofReal_mul _ (sub_pos.mpr h)]
 
 lemma Seg.subseg_toSet_subset {s : Seg} {t₁ t₂ : ℝ}
     (h0 : 0 ≤ t₁) (h12 : t₁ ≤ t₂) (h2 : t₂ ≤ 1) :

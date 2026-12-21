@@ -258,7 +258,7 @@ lemma term_j_one_den_dvd (k : ℕ) (hk : 2 ≤ k) :
   have hden : ((↑(2 * k + 1) : ℚ) * (-1 / 2)).den ∣ 2 := by
     have h := Rat.mul_den_dvd (↑(2 * k + 1) : ℚ) (-1 / 2)
     simpa only [Rat.den_natCast, one_mul, show ((-1 : ℚ) / 2).den = 2 from by
-      norm_num [Rat.den_neg_eq_den]] using h
+      norm_num [Rat.neg_den]] using h
   exact hden.trans (Nat.factorial_dvd_factorial (by omega : 2 ≤ 2 * k))
 
 lemma term_even_den_dvd (k m : ℕ) (_hk : 2 ≤ k) (_hm_ge : 1 ≤ m) (hm_lt : m < k)
@@ -296,7 +296,7 @@ lemma den_mul_factor_bernoulli_dvd_factorial (k : ℕ) (hk : 2 ≤ k)
         (2 * k).factorial :=
     den_sum_dvd_of_each_den_dvd (Nat.factorial_pos _) (each_term_den_dvd_factorial k hk ih)
   rw [sum_bernoulli_eq_neg_mul k hk] at hsum_den
-  simpa only [neg_mul, Rat.den_neg_eq_den] using hsum_den
+  simpa only [neg_mul, Rat.neg_den] using hsum_den
 
 lemma bernoulli_den_dvd_factorial_step (k : ℕ) (hk : 2 ≤ k)
     (ih : ∀ m : ℕ, 1 ≤ m → m < k → (bernoulli (2 * m)).den ∣ (2 * m + 1).factorial) :

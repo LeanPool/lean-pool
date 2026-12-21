@@ -100,7 +100,7 @@ theorem integrable_fourier_of_compact (hg : ContDiff ℝ ∞ g) (hc : HasCompact
     Integrable (𝓕 g) := by
   have hcont : Continuous (𝓕 g) := by
     refine (contDiff_fourier (N := 0) fun n hn => ?_).continuous
-    have : n = 0 := by exact_mod_cast le_zero_iff.mp hn
+    have : n = 0 := by exact_mod_cast nonpos_iff_eq_zero.mp hn
     subst this
     simpa using (hg.continuous.integrable_of_hasCompactSupport hc).norm
   set C := 8 * ((∫ w, ‖g w‖) + ∫ w, ‖iteratedDeriv 3 g w‖)

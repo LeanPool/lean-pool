@@ -48,12 +48,12 @@ theorem e_intCast (n : ℤ) : e n = 1 := by
 
 /-- Fourier coefficients of `x ↦ e(sx)` on `[0, 1]`. -/
 theorem fourierCoeffOn_e_mul {s : ℝ} (n : ℤ) (hs : s ≠ n) :
-    fourierCoeffOn zero_lt_one (fun x => e (s * x)) n = (e s - 1) / (2 * π * I * (s - n)) := by
+    AddCircle.fourierCoeffOn zero_lt_one (fun x => e (s * x)) n = (e s - 1) / (2 * π * I * (s - n)) := by
   have hc : (2 * π * I * ((s : ℂ) - n)) ≠ 0 := by
     have : ((s : ℂ) - n) ≠ 0 := by
       rw [sub_ne_zero]; exact_mod_cast hs
     simp [Real.pi_ne_zero, I_ne_zero, this]
-  rw [fourierCoeffOn_eq_integral]
+  rw [AddCircle.fourierCoeffOn_eq_integral]
   have : ∀ x : ℝ, fourier (-n) (x : AddCircle ((1 : ℝ) - 0)) • e (s * x) =
       cexp (2 * π * I * (s - n) * x) := by
     intro x
@@ -78,10 +78,10 @@ theorem hasSum_inv_sq_sub {s : ℝ} (hs : Real.sin (π * s) ≠ 0) :
   have hL2 : MemLp (fun x : ℝ => e (s * x)) 2 (volume.restrict (Set.Ioc 0 1)) :=
     MemLp.of_bound ((continuous_e.comp (continuous_const.mul continuous_id)).aestronglyMeasurable)
       1 (ae_of_all _ fun x => by simp [norm_e])
-  have h := hasSum_sq_fourierCoeffOn zero_lt_one hL2
+  have h := AddCircle.hasSum_sq_fourierCoeffOn zero_lt_one hL2
   simp only [norm_e, one_pow, intervalIntegral.integral_const, sub_zero, inv_one,
     smul_eq_mul, mul_one] at h
-  have hterm : ∀ n : ℤ, ‖fourierCoeffOn zero_lt_one (fun x => e (s * x)) n‖ ^ 2 =
+  have hterm : ∀ n : ℤ, ‖AddCircle.fourierCoeffOn zero_lt_one (fun x => e (s * x)) n‖ ^ 2 =
       Real.sin (π * s) ^ 2 / π ^ 2 * (1 / ((n : ℝ) - s) ^ 2) := by
     intro n
     have hne : (s : ℝ) - n ≠ 0 := sub_ne_zero.2 (hsn n)
@@ -252,7 +252,7 @@ theorem norm_tsum_le_of_fourier_bound {f : ℝ → ℂ} (hf : Continuous f) (hfs
   -- Poisson summation at `x = 0`.
   have hP := Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable hg one_lt_two
     (isBigO_of_hasCompactSupport hgs 2) hsumm.of_norm 0
-  simp only [zero_add, QuotientAddGroup.mk_zero, fourier_eval_zero, mul_one] at hP
+  simp only [zero_add, QuotientAddGroup.mk_zero, AddCircle.fourier_eval_zero, mul_one] at hP
   change ‖∑' n : ℤ, g n‖ ≤ _
   rw [hP]
   calc ‖∑' n : ℤ, 𝓕 g n‖ ≤ ∑' n : ℤ, ‖𝓕 g n‖ := norm_tsum_le_tsum_norm hsumm

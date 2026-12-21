@@ -390,7 +390,7 @@ theorem exists_triangle_packing_clique (U : Finset V) :
     let e : {x // x ∈ U} ≃ ZMod n := Fintype.equivOfCardEq hcard
     let psi : V → ZMod n := fun x => if h : x ∈ U then e ⟨x, h⟩ else 0
     let rho : ZMod n → V := fun z => (e.symm z : V)
-    have hrhoU : ∀ z, rho z ∈ U := fun z => (e.symm z).2
+    have hrhoU : ∀ z, rho z ∈ U := fun z => (e.symm z).property
     have hpsi : ∀ (x : V) (h : x ∈ U), psi x = e ⟨x, h⟩ := by
       intro x h; simp [psi, h]
     have hrho : ∀ z, psi (rho z) = z := by

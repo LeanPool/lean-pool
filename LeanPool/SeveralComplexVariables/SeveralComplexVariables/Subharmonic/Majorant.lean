@@ -51,7 +51,7 @@ namespace SeveralComplexVariables
 /-- Every trigonometric polynomial is the sum of a polynomial and a conjugated polynomial in the
 circle variable. -/
 theorem exists_polynomial_of_mem_span_fourier (ψ : C(AddCircle (2 * π), ℂ))
-    (hψ : ψ ∈ Submodule.span ℂ (Set.range (fourier (T := 2 * π)))) :
+    (hψ : ψ ∈ Submodule.span ℂ (Set.range (AddCircle.fourier (T := 2 * π)))) :
     ∃ Q₁ Q₂ : Polynomial ℂ, ∀ x : AddCircle (2 * π),
       ψ x = Q₁.eval ((AddCircle.toCircle x : Circle) : ℂ) +
         (starRingEnd ℂ) (Q₂.eval ((AddCircle.toCircle x : Circle) : ℂ)) := by
@@ -60,12 +60,12 @@ theorem exists_polynomial_of_mem_span_fourier (ψ : C(AddCircle (2 * π), ℂ))
     obtain ⟨n, rfl⟩ := hψ
     rcases le_or_gt 0 n with hn | hn
     · refine ⟨Polynomial.X ^ n.toNat, 0, fun x => ?_⟩
-      simp only [fourier_apply, AddCircle.toCircle_zsmul, Circle.coe_zpow, Polynomial.eval_pow,
+      simp only [AddCircle.fourier_apply, AddCircle.toCircle_zsmul, Circle.coe_zpow, Polynomial.eval_pow,
         Polynomial.eval_X, Polynomial.eval_zero, map_zero, add_zero]
       rw [← zpow_natCast, Int.toNat_of_nonneg hn]
     · set m := (-n).toNat with hmdef
       refine ⟨0, Polynomial.X ^ m, fun x => ?_⟩
-      simp only [fourier_apply, AddCircle.toCircle_zsmul, Polynomial.eval_pow, Polynomial.eval_X,
+      simp only [AddCircle.fourier_apply, AddCircle.toCircle_zsmul, Polynomial.eval_pow, Polynomial.eval_X,
         Polynomial.eval_zero, zero_add]
       have hm : (n : ℤ) = -(m : ℤ) := by
         rw [hmdef, Int.toNat_of_nonneg (neg_nonneg.mpr hn.le), neg_neg]
@@ -75,12 +75,12 @@ theorem exists_polynomial_of_mem_span_fourier (ψ : C(AddCircle (2 * π), ℂ))
     obtain ⟨Q₁, Q₂, h₁⟩ := ih₁
     obtain ⟨Q₃, Q₄, h₂⟩ := ih₂
     refine ⟨Q₁ + Q₃, Q₂ + Q₄, fun x => ?_⟩
-    simp only [ContinuousMap.add_apply, h₁, h₂, Polynomial.eval_add, map_add]
+    simp only [add_apply, h₁, h₂, Polynomial.eval_add, map_add]
     ring
   | smul c ψ _ ih =>
     obtain ⟨Q₁, Q₂, h⟩ := ih
     refine ⟨Polynomial.C c * Q₁, Polynomial.C ((starRingEnd ℂ) c) * Q₂, fun x => ?_⟩
-    simp only [ContinuousMap.smul_apply, smul_eq_mul, h, Polynomial.eval_mul, Polynomial.eval_C,
+    simp only [smul_apply, smul_eq_mul, h, Polynomial.eval_mul, Polynomial.eval_C,
       map_mul, Complex.conj_conj]
     ring
 
@@ -93,14 +93,14 @@ theorem exists_polynomial_re_approx {v : ℂ → ℝ} {a : ℂ} {r : ℝ} (hr : 
   have : Fact (0 < 2 * π) := ⟨hpos⟩
   let e : AddCircle (2 * π) → ℂ := fun x => a + r * (AddCircle.toCircle x : ℂ)
   have he_cont : Continuous e := by
-    have := continuous_subtype_val.comp (AddCircle.continuous_toCircle (T := 2 * π))
+    have := continuous_subtypeVal.comp (AddCircle.continuous_toCircle (T := 2 * π))
     fun_prop
   have he_mem : ∀ x, e x ∈ sphere a r := fun x => by
     simp [e, abs_of_pos hr]
   let φ : C(AddCircle (2 * π), ℂ) :=
     ⟨fun x => (v (e x) : ℂ), Complex.continuous_ofReal.comp (hv.comp_continuous he_cont he_mem)⟩
-  have hφ : φ ∈ closure ((Submodule.span ℂ (Set.range (fourier (T := 2 * π)))) : Set _) := by
-    rw [← Submodule.topologicalClosure_coe, span_fourier_closure_eq_top]
+  have hφ : φ ∈ closure ((Submodule.span ℂ (Set.range (AddCircle.fourier (T := 2 * π)))) : Set _) := by
+    rw [← Submodule.topologicalClosure_coe, AddCircle.span_fourier_closure_eq_top]
     trivial
   obtain ⟨ψ, hψ, hdist⟩ := Metric.mem_closure_iff.mp hφ ε hε
   obtain ⟨Q₁, Q₂, hQ⟩ := exists_polynomial_of_mem_span_fourier ψ hψ

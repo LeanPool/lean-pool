@@ -145,7 +145,7 @@ lemma measure_levelMax_gt {ξ : Idx d → Ω → ℝ}
     obtain ⟨k, _, hk⟩ := hω
     exact Set.mem_iUnion.2 ⟨k, hk⟩
   have hexp : Real.exp (-(a ^ 2 / 2)) ≤ Real.exp (-2) * Real.exp (-2) ^ n := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     apply Real.exp_le_exp.2
     have : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
     rw [ha]; nlinarith

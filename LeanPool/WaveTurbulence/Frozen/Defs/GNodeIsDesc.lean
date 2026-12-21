@@ -32,7 +32,7 @@ variable {w : ℕ} (tree : Fin w → TTree)
 variable {tree}
 
 /-- `IsDesc a a'`: the node `a'` is a descendant of `a` (`a' = a` allowed, T L627). -/
-def GNode.IsDesc (a a' : GNode tree) : Prop := a.1.1 = a'.1.1 ∧ a.1.2 <+: a'.1.2
+def GNode.IsDesc (a a' : GNode tree) : Prop := a.val.1 = a'.val.1 ∧ a.val.2 <+: a'.val.2
 
 end Forest
 end WaveTurbulence

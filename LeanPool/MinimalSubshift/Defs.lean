@@ -27,7 +27,7 @@ def shiftLeft {G A : Type*} [Group G] (g : G) (x : G → A) : G → A :=
 /-- For a finite support `F : Finset G` and an `F`-pattern `p : F → A`, the cylinder set
 `C_p = {x ∈ A^G : x|_F = p}` (`arXiv:2507.05474v2`, §2.2, equation (2.5), PDF p. 8). -/
 def cylinder {G A : Type*} (F : Finset G) (p : F → A) : Set (G → A) :=
-  {x : G → A | ∀ f : F, x f.1 = p f}
+  {x : G → A | ∀ f : F, x f.val = p f}
 
 /-- A subshift `X ∈ 𝒮(A^G)` is a non-empty, closed, `G`-shift-invariant subset of `A^G`
 equipped with the product topology (`arXiv:2507.05474v2`, Definition 2.1 on PDF p. 6

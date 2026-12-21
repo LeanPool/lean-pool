@@ -52,7 +52,7 @@ theorem positiveFloorRoot_mul (d : ℕ+) {m n : ℕ+}
     Nat.factorization_mul m.ne_zero n.ne_zero,
     Nat.factorization_mul (Nat.floorRoot_ne_zero.mpr ⟨d.ne_zero, m.ne_zero⟩)
       (Nat.floorRoot_ne_zero.mpr ⟨d.ne_zero, n.ne_zero⟩),
-    Finsupp.floorDiv_apply, Finsupp.add_apply]
+    Finsupp.floorDiv_apply, add_apply]
   by_cases hp : (m : ℕ).factorization p = 0
   · simp [hp]
   · have hn : (n : ℕ).factorization p = 0 := by

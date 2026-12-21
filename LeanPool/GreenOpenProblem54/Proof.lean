@@ -809,7 +809,7 @@ theorem half_le_T
   have hAn_anti : Antitone An := by
     intro n m hnm x hx
     obtain ⟨y, hyT, hy⟩ := hx
-    exact ⟨y, hyT, fun i => hy ⟨i, lt_of_lt_of_le i.2 hnm⟩⟩
+    exact ⟨y, hyT, fun i => hy ⟨i, lt_of_lt_of_le i.isLt hnm⟩⟩
   have hlim := tendsto_measure_iInter_atTop (μ := ν) (fun n => (hAn_meas n).nullMeasurableSet)
     hAn_anti ⟨0, measure_ne_top ν _⟩
   have hinter : ⋂ n, An n = T := iInter_cylinder_eq hTc.isClosed
@@ -938,7 +938,7 @@ theorem green54_of_landing
     have hν1 : IsProbabilityMeasure ν :=
       inferInstance
     have hνQ : ν Qᶜ = 0 := by
-      rw [hνdef, Measure.map_apply measurable_subtype_coe hQc.measurableSet.compl]
+      rw [hνdef, Measure.map_apply measurable_subtypeVal hQc.measurableSet.compl]
       have : (Subtype.val : Q → (ℕ → ℝ)) ⁻¹' Qᶜ = ∅ := by
         ext x
         simp
@@ -947,8 +947,8 @@ theorem green54_of_landing
         Integrable f Green54.gaussianMeasureInf → ∫ x, f x ∂Green54.gaussianMeasureInf ≤ 1 →
         ∫ x, f x ∂ν ≤ 3 := by
       intro f hfc hfconv hf0 hfz hfi hf1
-      rw [hνdef, integral_map measurable_subtype_coe.aemeasurable hfc.aestronglyMeasurable]
-      exact hμQ ⟨fun x => f x, hfc.comp continuous_subtype_val⟩
+      rw [hνdef, integral_map measurable_subtypeVal.aemeasurable hfc.aestronglyMeasurable]
+      exact hμQ ⟨fun x => f x, hfc.comp continuous_subtypeVal⟩
         ⟨f, hfc, hfconv, hf0, hfz, hfi, hf1, fun _ => rfl⟩
     have hhalf := half_le_T hL hK hKb hKm ν hQc hνQ hν
     have hTQ : T ⊆ Qᶜ := fun x hx hxQ => hxQ.2 (hTU hx)
@@ -2311,21 +2311,21 @@ theorem exists_discretization {n : ℕ} (μ : Measure (Fin n → ℝ)) [IsProbab
       intro y hy hyS
       have hy1 : c y = k := hy
       exact hkJ (hy1 ▸ hcS y hyS)
-  have hpos : ∀ i : I, 0 < μ.real (cell i.1) := by
+  have hpos : ∀ i : I, 0 < μ.real (cell i.val) := by
     intro i
-    have h1 := (Finset.mem_filter.mp i.2).2
+    have h1 := (Finset.mem_filter.mp i.property).2
     exact ENNReal.toReal_pos h1 (measure_ne_top μ _)
-  have hdisj : Pairwise (Function.onFun Disjoint (fun i : I => cell i.1)) := by
+  have hdisj : Pairwise (Function.onFun Disjoint (fun i : I => cell i.val)) := by
     intro i j hij
-    change Disjoint (cell i.1) (cell j.1)
+    change Disjoint (cell i.val) (cell j.val)
     rw [Set.disjoint_left]
     intro y hy1 hy2
-    have e1 : c y = i.1 := hy1
-    have e2 : c y = j.1 := hy2
+    have e1 : c y = i.val := hy1
+    have e2 : c y = j.val := hy2
     exact hij (Subtype.ext (e1.symm.trans e2))
-  have hcover : ∀ᵐ y ∂μ, y ∈ ⋃ i : I, cell i.1 := by
+  have hcover : ∀ᵐ y ∂μ, y ∈ ⋃ i : I, cell i.val := by
     rw [ae_iff]
-    have hsub : {y | y ∉ ⋃ i : I, cell i.1} ⊆ ⋃ k ∈ {k : Fin n → ℤ | k ∉ I}, cell k := by
+    have hsub : {y | y ∉ ⋃ i : I, cell i.val} ⊆ ⋃ k ∈ {k : Fin n → ℤ | k ∉ I}, cell k := by
       intro y hy
       simp only [mem_iUnion, not_exists] at hy
       have hk : c y ∉ I := fun hmem => hy ⟨c y, hmem⟩ rfl
@@ -2334,16 +2334,16 @@ theorem exists_discretization {n : ℕ} (μ : Measure (Fin n → ℝ)) [IsProbab
     rw [measure_biUnion_null_iff (Set.to_countable _)]
     intro k hk
     exact hnull k hk
-  have hrestr : μ.restrict (⋃ i : I, cell i.1) = μ := Measure.restrict_eq_self_of_ae_mem hcover
+  have hrestr : μ.restrict (⋃ i : I, cell i.val) = μ := Measure.restrict_eq_self_of_ae_mem hcover
   -- integrals split along the cells
   have hsplit : ∀ f : (Fin n → ℝ) → ℝ, Integrable f μ →
-      ∫ y, f y ∂μ = ∑ i : I, ∫ y in cell i.1, f y ∂μ := by
+      ∫ y, f y ∂μ = ∑ i : I, ∫ y in cell i.val, f y ∂μ := by
     intro f hf
-    have h1 := integral_iUnion_fintype (μ := μ) (f := f) (s := fun i : I => cell i.1)
-      (fun i => hcellm i.1) hdisj (fun i => hf.integrableOn)
+    have h1 := integral_iUnion_fintype (μ := μ) (f := f) (s := fun i : I => cell i.val)
+      (fun i => hcellm i.val) hdisj (fun i => hf.integrableOn)
     rw [hrestr] at h1
     exact h1
-  have hsum1 : ∑ i : I, μ.real (cell i.1) = 1 := by
+  have hsum1 : ∑ i : I, μ.real (cell i.val) = 1 := by
     have h1 := hsplit (fun _ => (1 : ℝ)) (integrable_const _)
     simp only [integral_const, probReal_univ, smul_eq_mul, mul_one, measureReal_restrict_apply,
       MeasurableSet.univ, univ_inter] at h1
@@ -2354,24 +2354,24 @@ theorem exists_discretization {n : ℕ} (μ : Measure (Fin n → ℝ)) [IsProbab
     rw [Finset.sum_of_isEmpty] at hsum1
     exact zero_ne_one hsum1
   -- barycentres
-  set x : I → Fin n → ℝ := fun i => ⨍ y in cell i.1, y ∂μ with hx
-  have hcellne : ∀ i : I, μ (cell i.1) ≠ 0 := fun i => (Finset.mem_filter.mp i.2).2
-  have hclose : ∀ i : I, ∀ y ∈ cell i.1, dist y (x i) ≤ δ := by
+  set x : I → Fin n → ℝ := fun i => ⨍ y in cell i.val, y ∂μ with hx
+  have hcellne : ∀ i : I, μ (cell i.val) ≠ 0 := fun i => (Finset.mem_filter.mp i.property).2
+  have hclose : ∀ i : I, ∀ y ∈ cell i.val, dist y (x i) ≤ δ := by
     intro i y hy
     have hmem : x i ∈ Metric.closedBall y δ := by
       apply Convex.set_average_mem (convex_closedBall y δ) Metric.isClosed_closedBall
         (hcellne i) (measure_ne_top μ _) _ hidint.integrableOn
-      rw [ae_restrict_iff' (hcellm i.1)]
+      rw [ae_restrict_iff' (hcellm i.val)]
       exact Eventually.of_forall fun y' hy' => by
         rw [Metric.mem_closedBall, dist_comm]
-        exact hdiam i.1 y hy y' hy'
+        exact hdiam i.val y hy y' hy'
     rw [Metric.mem_closedBall] at hmem
     rw [dist_comm]
     exact hmem
   have hnorm : ∀ i : I, ‖x i‖ ≤ R + δ := by
     intro i
     -- the cell meets `S`
-    have hmeet : ∃ y, y ∈ cell i.1 ∧ y ∈ S := by
+    have hmeet : ∃ y, y ∈ cell i.val ∧ y ∈ S := by
       by_contra hcon
       apply hcellne i
       apply measure_mono_null _ hμS
@@ -2385,22 +2385,22 @@ theorem exists_discretization {n : ℕ} (μ : Measure (Fin n → ℝ)) [IsProbab
       calc ‖x i‖ = ‖y - (y - x i)‖ := by rw [← this]
         _ ≤ ‖y‖ + ‖y - x i‖ := norm_sub_le _ _
     linarith [hR y hyS]
-  refine ⟨I, inferInstance, hne, fun i => μ.real (cell i.1), x, fun i => cell i.1, hpos, hsum1,
-    fun i => hcellm i.1, fun i j hij => hdisj hij, fun _ => rfl, hclose, hnorm, ?_⟩
+  refine ⟨I, inferInstance, hne, fun i => μ.real (cell i.val), x, fun i => cell i.val, hpos, hsum1,
+    fun i => hcellm i.val, fun i j hij => hdisj hij, fun _ => rfl, hclose, hnorm, ?_⟩
   intro f hfconv hfint
   have hfc : Continuous f := hfconv.locallyLipschitz.continuous
   have hfμ : Integrable f μ := integrable_of_compact_support μ hS hμS hfc.continuousOn
-  have hjensen : ∀ i : I, μ.real (cell i.1) * f (x i) ≤ ∫ y in cell i.1, f y ∂μ := by
+  have hjensen : ∀ i : I, μ.real (cell i.val) * f (x i) ≤ ∫ y in cell i.val, f y ∂μ := by
     intro i
-    have h1 := hfconv.map_set_average_le (μ := μ) (t := cell i.1) (f := fun y => y)
+    have h1 := hfconv.map_set_average_le (μ := μ) (t := cell i.val) (f := fun y => y)
       hfc.continuousOn isClosed_univ (hcellne i) (measure_ne_top μ _)
       (Eventually.of_forall fun _ => mem_univ _) hidint.integrableOn hfμ.integrableOn
-    rw [setAverage_eq μ (fun y => f y) (cell i.1), smul_eq_mul] at h1
+    rw [setAverage_eq μ (fun y => f y) (cell i.val), smul_eq_mul] at h1
     have h2 := hpos i
     rw [inv_mul_eq_div, le_div_iff₀ h2] at h1
     rw [mul_comm]
     exact h1
-  calc ∑ i : I, μ.real (cell i.1) * f (x i) ≤ ∑ i : I, ∫ y in cell i.1, f y ∂μ :=
+  calc ∑ i : I, μ.real (cell i.val) * f (x i) ≤ ∑ i : I, ∫ y in cell i.val, f y ∂μ :=
         Finset.sum_le_sum fun i _ => hjensen i
     _ = ∫ y, f y ∂μ := (hsplit f hfμ).symm
     _ ≤ ∫ y, f y ∂γ := hdom f hfconv hfint
@@ -3634,7 +3634,7 @@ theorem gaussianIncrements_scale (n : ℕ) (s : ℝ≥0) :
     · fun_prop
     · rw [gaussianReal_map_const_mul]
       simp only [mul_zero, mul_one]
-      congr 1; exact Subtype.ext (Real.sq_sqrt s.2)
+      congr 1; exact Subtype.ext (Real.sq_sqrt s.val_nonneg)
   exact (measurePreserving_pi (ι := Fin n) _ _ (fun _ => h)).map_eq
 
 theorem heatStep_map_standard (n : ℕ) (s : ℝ≥0) (x : Fin n → ℝ) :
@@ -4147,7 +4147,7 @@ theorem tendsto_gridError (C : ℝ) :
     simp [gridStep, Nat.ne_zero_of_lt hN]
   let r : ℝ := gridStep N
   let u := Real.sqrt r
-  have hu : u ^ 2 = r := Real.sq_sqrt (show 0 ≤ r from (gridStep N).2)
+  have hu : u ^ 2 = r := Real.sq_sqrt (show 0 ≤ r from (gridStep N).val_nonneg)
   change C * u = (N : ℝ) * (C * u ^ 3)
   calc
     C * u = C * u * ((N : ℝ) * r) := by rw [show (N : ℝ) * r = 1 from h, mul_one]
@@ -5255,7 +5255,7 @@ theorem gaussian_sum_of_walk_bounds {n : ℕ} (m : Fin n → ℝ) (μ : Probabil
     filter_upwards [eventually_gt_atTop 0, ht.eventually_le_const (by norm_num : (0 : ℝ) < 2)]
       with N hN hle
     have hnonneg : 0 ≤ (gridStep N : ℝ) * ‖v‖ ^ 2 :=
-      mul_nonneg (gridStep N).2 (sq_nonneg ‖v‖)
+      mul_nonneg (gridStep N).val_nonneg (sq_nonneg ‖v‖)
     have hv : |1 - ((gridStep N : ℝ) * ‖v‖ ^ 2) / 2| ≤ 1 := by
       apply abs_le.mpr
       exact ⟨by linarith only [hle], by linarith only [hnonneg]⟩

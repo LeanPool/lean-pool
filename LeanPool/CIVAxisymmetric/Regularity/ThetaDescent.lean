@@ -72,7 +72,7 @@ theorem theta_descent_uniform {C₂₇ C₂₈ : ℝ} (hC₂₇ : 0 < C₂₇) (
   · subst hS_empty
     refine ⟨0, fun s hs => ?_⟩
     exfalso; exact hs
-  · have hS_nonempty : S.Nonempty := Set.nonempty_iff_ne_empty.mpr hS_empty
+  · have hS_nonempty : S.Nonempty := Set.ne_empty_iff_nonempty.mpr hS_empty
     set M := max Tbar 0
     have hM_nonneg : 0 ≤ M := le_max_right _ _
     by_cases hM_zero : M = 0

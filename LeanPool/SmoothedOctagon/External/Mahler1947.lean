@@ -365,7 +365,7 @@ private theorem mah_vol_affine (a b c d p q : ℝ) (h : a * d - b * c ≠ 0) (s 
       (fun z => z + ![p, q]) ∘ (Matrix.toLin' !![a, b; c, d]) := by
     funext y; apply mah_ext <;> simp [dotProduct, Fin.sum_univ_two]
   have hdet : LinearMap.det (Matrix.toLin' !![a, b; c, d]) = a * d - b * c := by
-    rw [LinearMap.det_toLin', Matrix.det_fin_two_of]
+    rw [Matrix.det_mulVecLin, Matrix.det_fin_two_of]
   rw [hfun, Set.preimage_comp, Measure.addHaar_preimage_linearMap _ (by rw [hdet]; exact h),
     measure_preimage_add_right, hdet]
 

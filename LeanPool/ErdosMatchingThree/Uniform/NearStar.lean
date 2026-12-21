@@ -381,7 +381,7 @@ lemma log_25 : Real.log 25 < 161 / 50 := by
   rw [Real.log_lt_iff_lt_exp (by norm_num)]
   have h1 := Real.exp_one_gt_d9
   have e1 : Real.exp (161 / 50) = Real.exp 1 ^ 3 * Real.exp (11 / 50) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     norm_num
   have h2 : (1.2459 : ℝ) ≤ Real.exp (11 / 50) := by
     have := Real.sum_le_exp_of_nonneg (x := 11 / 50) (by norm_num) 4
@@ -930,12 +930,12 @@ theorem card_dPart_lt {r : ℕ} (hr : 2 ≤ r) (hn : 3 * r + 1 ≤ n) {F : Finse
   have fwd : ∀ X : Finset {x // p x}, σ (X.map (Function.Embedding.subtype p)) = X := by
     intro X
     ext x
-    simpa [σ] using fun _ => x.2
+    simpa [σ] using fun _ => x.property
   have av : ∀ X : Finset {x // p x}, u ∉ X.map (Function.Embedding.subtype p) ∧ v ∉ X.map
     (Function.Embedding.subtype p) := by
     intro X
     constructor <;> intro h' <;> obtain ⟨y, _, hy⟩ := mem_map.mp h' <;>
-      have hy' := y.2 <;> simp only [p] at hy' <;> simp_all
+      have hy' := y.property <;> simp only [p] at hy' <;> simp_all
   have i1 := injσ (dPart F u v) fun S hS => (mem_dPart.mp hS).2
   have i2 := injσ (missing F r u v) fun S hS => (mem_missing.mp hS).1
   have i3 := injσ (missing F r v u) fun S hS => (mem_missing.mp hS).1.symm

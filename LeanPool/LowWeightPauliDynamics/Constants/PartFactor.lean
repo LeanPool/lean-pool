@@ -135,7 +135,7 @@ lemma exp_four_thirds_le : Real.exp (4 / 3 : ℝ) ≤ 4.03 := by
     norm_num at h ⊢
     linarith
   have hmul : Real.exp (((16 : ℕ) : ℝ) * (1 / 12 : ℝ)) = Real.exp (1 / 12 : ℝ) ^ (16 : ℕ) :=
-    Real.exp_nat_mul _ 16
+    Real.exp_natCast_mul _ 16
   have harg : ((16 : ℕ) : ℝ) * (1 / 12 : ℝ) = 4 / 3 := by norm_num
   rw [harg] at hmul
   rw [hmul]
@@ -171,7 +171,7 @@ lemma diagFactor_ratio {j : ℕ} (hj : 2 ≤ j) : diagFactor (j + 1) ≤ 9 / 4 *
     have hpow : ((2 * (j : ℝ) + 1) / (2 * (j : ℝ) - 1)) ^ j
         ≤ Real.exp (2 / (2 * (j : ℝ) - 1)) ^ j := pow_le_pow_left₀ hb0 hbase j
     have hexp : Real.exp (2 / (2 * (j : ℝ) - 1)) ^ j
-        = Real.exp ((j : ℝ) * (2 / (2 * (j : ℝ) - 1))) := (Real.exp_nat_mul _ j).symm
+        = Real.exp ((j : ℝ) * (2 / (2 * (j : ℝ) - 1))) := (Real.exp_natCast_mul _ j).symm
     have harg : (j : ℝ) * (2 / (2 * (j : ℝ) - 1)) ≤ 4 / 3 := by
       have hre : (j : ℝ) * (2 / (2 * (j : ℝ) - 1)) = 2 * (j : ℝ) / (2 * (j : ℝ) - 1) := by ring
       rw [hre, div_le_iff₀ hpos]

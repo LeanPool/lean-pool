@@ -204,20 +204,20 @@ theorem field_ae_elliptic_iff_exists_pointwise_representative
 theorem carrier_exists_pointwise_elliptic_measurable_representative
     {d : ℕ} {Θ : ℝ} (hΘ : 1 ≤ Θ) (a : Carrier d Θ) :
     ∃ f : Vec d → Mat d, Measurable f ∧
-      (∀ x, IsEllipticMatrix 1 Θ (f x)) ∧ a.1 =ᵐ[volume] f :=
-  (field_ae_elliptic_iff_exists_pointwise_representative hΘ a.1).mp a.2
+      (∀ x, IsEllipticMatrix 1 Θ (f x)) ∧ a.val =ᵐ[volume] f :=
+  (field_ae_elliptic_iff_exists_pointwise_representative hΘ a.val).mp a.property
 
 /-- The integral over `U` of the matrix pairing `e'·a e` against the scalar probe `φ`. -/
 @[expose]
 def rawGenerator {d : ℕ} (U : BorelRegion d) (e e' : Vec d)
     (φ : Vec d → ℝ) (a : Vec d → Mat d) : ℝ :=
-  ∫ x in U.1, vecDot e' (matVecMul (a x) e) * φ x
+  ∫ x in U.val, vecDot e' (matVecMul (a x) e) * φ x
 
 /-- The integral coefficient pairing on `U` evaluated on an elliptic field class. -/
 @[expose]
 def generator {d : ℕ} {Θ : ℝ} (U : BorelRegion d) (e e' : Vec d)
     (φ : Vec d → ℝ) (a : Carrier d Θ) : ℝ :=
-  rawGenerator U e e' φ a.1
+  rawGenerator U e e' φ a.val
 
 theorem generator_mk_eq_raw {d : ℕ} {Θ : ℝ}
     (U : BorelRegion d) (e e' : Vec d) (φ : Vec d → ℝ)
@@ -257,7 +257,7 @@ def IsSourceLocal {d : ℕ} {Θ : ℝ} {E : Type*}
 /-- The pointwise scalar coefficient pairing `e'·a e` of a field representative. -/
 @[expose]
 public def density {d : ℕ} (e e' : Vec d) (a : Carrier d Θ) : Vec d → ℝ :=
-  fun x => vecDot e' (matVecMul (a.1 x) e)
+  fun x => vecDot e' (matVecMul (a.val x) e)
 
 /-- The sum `∑ i j, |e' i| * max Θ 0 * |e j|`, used to bound the coefficient pairing. -/
 @[expose]
@@ -267,25 +267,25 @@ public def densityBound {d : ℕ} (Θ : ℝ) (e e' : Vec d) : ℝ :=
 private theorem ae_abs_density_le_densityBound {d : ℕ} {Θ : ℝ}
     (e e' : Vec d) (a : Carrier d Θ) :
     ∀ᵐ x ∂volume, |density e e' a x| ≤ densityBound Θ e e' := by
-  filter_upwards [a.2] with x hx
+  filter_upwards [a.property] with x hx
   simp only [density, densityBound, vecDot, matVecMul]
   calc
-    |∑ i, e' i * ∑ j, a.1 x i j * e j| ≤
-        ∑ i, |e' i * ∑ j, a.1 x i j * e j| := Finset.abs_sum_le_sum_abs _ _
-    _ = ∑ i, |e' i| * |∑ j, a.1 x i j * e j| := by
+    |∑ i, e' i * ∑ j, a.val x i j * e j| ≤
+        ∑ i, |e' i * ∑ j, a.val x i j * e j| := Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ i, |e' i| * |∑ j, a.val x i j * e j| := by
       simp only [abs_mul]
-    _ ≤ ∑ i, |e' i| * ∑ j, |a.1 x i j * e j| := by
+    _ ≤ ∑ i, |e' i| * ∑ j, |a.val x i j * e j| := by
       apply Finset.sum_le_sum
       intro i hi
       exact mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _) (abs_nonneg _)
-    _ = ∑ i, ∑ j, |e' i| * |a.1 x i j| * |e j| := by
+    _ = ∑ i, ∑ j, |e' i| * |a.val x i j| * |e j| := by
       simp only [abs_mul, Finset.mul_sum, mul_assoc]
     _ ≤ ∑ i, ∑ j, |e' i| * max Θ 0 * |e j| := by
       apply Finset.sum_le_sum
       intro i hi
       apply Finset.sum_le_sum
       intro j hj
-      have hentry : |a.1 x i j| ≤ max Θ 0 :=
+      have hentry : |a.val x i j| ≤ max Θ 0 :=
         (abs_apply_le_of_isEllipticMatrix hx i j).trans (le_max_left _ _)
       simpa [mul_assoc] using mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_right hentry (abs_nonneg (e j))) (abs_nonneg (e' i))
@@ -294,18 +294,18 @@ private theorem aestronglyMeasurable_density {d : ℕ} {Θ : ℝ}
     (e e' : Vec d) (a : Carrier d Θ) :
     AEStronglyMeasurable (density e e' a) volume := by
   unfold density
-  rw [show (fun x => vecDot e' (matVecMul (a.1 x) e)) =
-      ∑ i : Fin d, ∑ j : Fin d, fun x => e' i * (a.1 x i j * e j) by
+  rw [show (fun x => vecDot e' (matVecMul (a.val x) e)) =
+      ∑ i : Fin d, ∑ j : Fin d, fun x => e' i * (a.val x i j * e j) by
         funext x
         simp only [vecDot, matVecMul, Finset.mul_sum, Finset.sum_apply]]
   apply Finset.aestronglyMeasurable_sum
   intro i hi
   apply Finset.aestronglyMeasurable_sum
   intro j hj
-  have hentry : AEStronglyMeasurable (fun x => a.1 x i j) volume := by
+  have hentry : AEStronglyMeasurable (fun x => a.val x i j) volume := by
     have hcont : Continuous (fun M : Mat d => M i j) := continuous_apply_apply i j
     simpa [Function.comp_def] using!
-      (hcont.measurable.comp a.1.measurable).aestronglyMeasurable
+      (hcont.measurable.comp a.val.measurable).aestronglyMeasurable
   exact (hentry.mul_const (e j)).const_mul (e' i)
 
 private theorem memLp_top_density {d : ℕ} {Θ : ℝ}
@@ -374,16 +374,16 @@ private theorem integrable_density_mul {d : ℕ} {Θ : ℝ}
   simpa [Pi.mul_apply] using! (memLp_top_density e e' a).mul (r := 1) hf
 
 private theorem integral_density_indicator_eq {d : ℕ} {Θ : ℝ}
-    {U V : BorelRegion d} (hUV : U.1 ⊆ V.1)
+    {U V : BorelRegion d} (hUV : U.val ⊆ V.val)
     (e e' : Vec d) (φ : Vec d → ℝ) (a : Carrier d Θ) :
-    ∫ x in V.1, density e e' a x * U.1.indicator φ x =
+    ∫ x in V.val, density e e' a x * U.val.indicator φ x =
       generator U e e' φ a := by
   let F : Vec d → ℝ := fun x => density e e' a x * φ x
-  have hindicator : (fun x => density e e' a x * U.1.indicator φ x) = U.1.indicator F := by
+  have hindicator : (fun x => density e e' a x * U.val.indicator φ x) = U.val.indicator F := by
     funext x
-    by_cases hx : x ∈ U.1 <;> simp [F, hx]
-  rw [hindicator, ← integral_indicator V.2, Set.indicator_indicator,
-    Set.inter_eq_right.mpr hUV, integral_indicator U.2]
+    by_cases hx : x ∈ U.val <;> simp [F, hx]
+  rw [hindicator, ← integral_indicator V.property, Set.indicator_indicator,
+    Set.inter_eq_right.mpr hUV, integral_indicator U.property]
   rfl
 
 private theorem measurable_generator_localSigma {d : ℕ} {Θ : ℝ}
@@ -395,13 +395,13 @@ private theorem measurable_generator_localSigma {d : ℕ} {Θ : ℝ}
     ⟨e, e', ψ, hψ, hψcompact, t, ht, rfl⟩
 
 private theorem measurable_generator_of_subset {d : ℕ} {Θ : ℝ}
-    {U V : BorelRegion d} (hUV : U.1 ⊆ V.1)
+    {U V : BorelRegion d} (hUV : U.val ⊆ V.val)
     (e e' : Vec d) (φ : Vec d → ℝ)
     (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφcompact : HasCompactSupport φ) :
     @Measurable (Carrier d Θ) ℝ (localSigma V) _ (generator U e e' φ) := by
-  let f : Vec d → ℝ := U.1.indicator φ
+  let f : Vec d → ℝ := U.val.indicator φ
   have hfint : Integrable f volume := by
-    exact (hφ.continuous.integrable_of_hasCompactSupport hφcompact).indicator U.2
+    exact (hφ.continuous.integrable_of_hasCompactSupport hφcompact).indicator U.property
   have hf : MemLp f 1 volume := memLp_one_iff_integrable.mpr hfint
   obtain ⟨ψ, hψcompact, hψsmooth, hψtend⟩ :=
     exists_smoothCompactSupport_L1_sequence f hf
@@ -433,14 +433,14 @@ private theorem measurable_generator_of_subset {d : ℕ} {Θ : ℝ}
       simp only [Pi.sub_apply]
       ring
     have hint := tendsto_setIntegral_of_L1' (fun x => density e e' a x * f x)
-      (Filter.Eventually.of_forall hseqint) hL1 V.1
-    have htarget_eq : (∫ x in V.1, density e e' a x * f x) =
+      (Filter.Eventually.of_forall hseqint) hL1 V.val
+    have htarget_eq : (∫ x in V.val, density e e' a x * f x) =
         generator U e e' φ a := by
       simpa [f] using integral_density_indicator_eq hUV e e' φ a
     rw [htarget_eq] at hint
     simpa [generator, rawGenerator, density] using hint
 
-theorem localSigma_mono {d : ℕ} {Θ : ℝ} {U V : BorelRegion d} (hUV : U.1 ⊆ V.1) :
+theorem localSigma_mono {d : ℕ} {Θ : ℝ} {U V : BorelRegion d} (hUV : U.val ⊆ V.val) :
     localSigma (Θ := Θ) U ≤ localSigma (Θ := Θ) V := by
   unfold localSigma
   apply MeasurableSpace.generateFrom_le
@@ -468,11 +468,11 @@ theorem translateField_ae {d : ℕ} (z : Fin d → ℤ) (a : Field d) :
 @[expose]
 def translate {d : ℕ} {Θ : ℝ} (z : Fin d → ℤ) :
     Carrier d Θ → Carrier d Θ :=
-  fun a => ⟨translateField z a.1, by
-    filter_upwards [translateField_ae z a.1,
+  fun a => ⟨translateField z a.val, by
+    filter_upwards [translateField_ae z a.val,
       (measurePreserving_add_right
         (volume : Measure (Vec d)) (intTranslation z)).quasiMeasurePreserving.tendsto_ae
-          a.2] with x hfield hell
+          a.property] with x hfield hell
     rw [hfield]
     exact hell⟩
 
@@ -487,11 +487,11 @@ private theorem generator_translate_global {d : ℕ} {Θ : ℝ}
   have hcomp := (measurePreserving_add_right
       (volume : Measure (Vec d)) (intTranslation z)).integral_comp
       (Homeomorph.addRight (intTranslation z)).measurableEmbedding
-      (fun y => vecDot e' (matVecMul (a.1 y) e) * φ (y - intTranslation z))
+      (fun y => vecDot e' (matVecMul (a.val y) e) * φ (y - intTranslation z))
   rw [← hcomp]
   refine integral_congr_ae ?_
-  filter_upwards [translateField_ae z a.1] with x hx
-  change vecDot e' (matVecMul (translateField z a.1 x) e) * φ x = _
+  filter_upwards [translateField_ae z a.val] with x hx
+  change vecDot e' (matVecMul (translateField z a.val x) e) * φ x = _
   rw [hx]
   congr 2
   abel

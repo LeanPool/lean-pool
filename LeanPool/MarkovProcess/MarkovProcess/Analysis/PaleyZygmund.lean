@@ -117,7 +117,7 @@ theorem lintegral_sq_mul_measure_ge_le (mu : Measure Omega) [IsProbabilityMeasur
   calc
     ((1 : ℝ≥0∞) - rho) ^ 2 * m ^ 2 = (((1 : ℝ≥0∞) - rho) * m) ^ 2 := (mul_pow _ _ 2).symm
     _ ≤ ((∫⁻ omega, Z omega ^ 2 ∂mu) ^ (1 / 2 : ℝ) * (mu A) ^ (1 / 2 : ℝ)) ^ 2 :=
-      pow_le_pow_left' hkey 2
+      pow_le_pow_left hkey 2
     _ = (∫⁻ omega, Z omega ^ 2 ∂mu) * mu A := by
       rw [mul_pow, ← ENNReal.rpow_natCast ((∫⁻ omega, Z omega ^ 2 ∂mu) ^ (1 / 2 : ℝ)) 2,
         ← ENNReal.rpow_natCast ((mu A) ^ (1 / 2 : ℝ)) 2, ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]

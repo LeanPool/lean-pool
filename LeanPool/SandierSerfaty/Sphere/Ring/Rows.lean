@@ -65,7 +65,7 @@ theorem norm_mercator_sub_eq (s t s' t' : ℝ) :
       Real.exp (-(t + t') / 2) / Real.sqrt (Real.cosh t * Real.cosh t') := by
     have e : Real.exp (-t) / Real.cosh t * (Real.exp (-t') / Real.cosh t') =
         Real.exp (-(t + t') / 2) ^ 2 / (Real.cosh t * Real.cosh t') := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       push_cast
       rw [show (2 : ℝ) * (-(t + t') / 2) = -t + -t' by ring, Real.exp_add]
       field_simp
@@ -223,7 +223,7 @@ theorem exp_zeta_sub_self (k a b : ℕ) (hN : 0 < R.N k) :
     Complex.exp (R.zeta k b - R.zeta k a) =
       Complex.exp (2 * Real.pi * I / R.N k) ^ b * (Complex.exp (2 * Real.pi * I / R.N k) ^ a)⁻¹ :=
         by
-  rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_neg, ← Complex.exp_add]
+  rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_neg, ← Complex.exp_add]
   congr 1
   have : (R.N k : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
   simp only [zeta, angle]
@@ -323,7 +323,7 @@ theorem sum_sum_neg_log_norm_one_sub_exp (k l : ℕ) (hk : 0 < R.N k) (hl : 0 < 
   have hγ0' : (γ : ℂ) ≠ 0 := by exact_mod_cast hγ0.ne'
   have hfac : ∀ a b : ℕ, Complex.exp (R.zeta l b - R.zeta k a) = ω ^ a * z b := by
     intro a b
-    rw [hωdef, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [hωdef, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     simp only [zeta, angle, ← hNk, ← hNl]
     push_cast
@@ -333,7 +333,7 @@ theorem sum_sum_neg_log_norm_one_sub_exp (k l : ℕ) (hk : 0 < R.N k) (hl : 0 < 
     intro b
     rw [hzdef, hξdef, hcdef]
     simp only
-    rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     have hNlc : (Nl : ℂ) = γ * M := by exact_mod_cast hNlM
     have hNkc : (Nk : ℂ) = γ * P := by exact_mod_cast hNkP
@@ -367,7 +367,7 @@ theorem sum_sum_neg_log_norm_one_sub_exp (k l : ℕ) (hk : 0 < R.N k) (hl : 0 < 
     rw [← hNk, ← hNl, ← hγ, hL]
     have hc : c ^ M = Complex.exp ((-((Nk * M : ℕ) * |R.t k - R.t l|) : ℝ) : ℂ) *
         Complex.exp ((((Nk * M : ℕ) * (R.φ l - R.φ k) : ℝ) : ℂ) * I) := by
-      rw [hcdef, ← Complex.exp_nat_mul, ← Complex.exp_add, abs_of_pos (by linarith)]
+      rw [hcdef, ← Complex.exp_natCast_mul, ← Complex.exp_add, abs_of_pos (by linarith)]
       congr 1
       simp only [zeta, angle]
       push_cast

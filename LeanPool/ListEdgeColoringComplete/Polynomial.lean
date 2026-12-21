@@ -143,7 +143,7 @@ theorem graphPoly_eq [Fintype V] (f : V ≃ Fin n) :
 
 theorem expo_inr [Fintype V] (f : V ≃ Fin n) (P : V → Equiv.Perm (Fin n)) (u : V) :
     expo f P (Sum.inr u) = P u (f u) := by
-  simp only [expo, Finsupp.finsetSum_apply, Finsupp.single_apply, starMember_eq_inr]
+  simp only [expo, sum_apply, Finsupp.single_apply, starMember_eq_inr]
   rw [Fintype.sum_eq_single u, Fintype.sum_eq_single (f u)]
   · simp
   · intro k hk
@@ -155,7 +155,7 @@ theorem expo_inl [Fintype V] (f : V ≃ Fin n) (P : V → Equiv.Perm (Fin n)) (a
     (hab : s(a, b) ∈ (⊤ : SimpleGraph V).edgeSet) :
     expo f P (Sum.inl ⟨s(a, b), hab⟩) = P a (f b) + P b (f a) := by
   have hne : a ≠ b := by simpa using hab
-  simp only [expo, Finsupp.finsetSum_apply, Finsupp.single_apply, starMember_eq_inl]
+  simp only [expo, sum_apply, Finsupp.single_apply, starMember_eq_inl]
   rw [Fintype.sum_eq_add a b hne, Fintype.sum_eq_single (f b), Fintype.sum_eq_single (f a)]
   · simp [hne, Ne.symm hne]
   · intro k hk

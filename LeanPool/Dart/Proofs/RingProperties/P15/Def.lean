@@ -61,7 +61,7 @@ theorem semifir_split_ker {M N : Type*} [AddCommGroup M] [Module R M]
   obtain ⟨e, he, -⟩ := hexact.splitSurjectiveEquiv (Submodule.injective_subtype _) ⟨s, hs⟩
   refine ⟨e, fun x hx => ?_⟩
   have h1 := LinearMap.congr_fun he ⟨x, hx⟩
-  simp only [Submodule.subtype_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  simp only [Submodule.subtype_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     Function.comp_apply, LinearMap.inl_apply] at h1
   have h2 := congrArg (⇑e) h1
   rwa [LinearEquiv.apply_symm_apply] at h2
@@ -178,7 +178,7 @@ private theorem semifir_reduce_generators
     fun j => (gK.coord j).comp ((LinearMap.fst R _ _).comp e.toLinearMap) with hℓdef
   have hℓb : ∀ j, ℓ j b = c j := by
     intro j
-    simp only [hℓdef, LinearMap.comp_apply, LinearMap.fst_apply, LinearEquiv.coe_coe]
+    simp only [hℓdef, LinearMap.comp_apply, LinearMap.fst_apply, LinearEquiv.coe_toLinearMap]
     rw [he b hbker]
     simp [Module.Basis.coord_apply, hcdef, hbKdef]
   set d : Fin n → Fin m → R := fun i j => ℓ j (fun k => if i = k then 1 else 0) with hddef

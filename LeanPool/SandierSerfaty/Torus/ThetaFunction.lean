@@ -64,7 +64,7 @@ theorem eF_eq_one_iff {w : ℂ} : eF w = 1 ↔ ∃ k : ℤ, w = k := by
     exact ⟨k, by ring⟩
 
 theorem eF_nat_mul (n : ℕ) (w : ℂ) : eF (n * w) = eF w ^ n := by
-  simp only [eF, ← Complex.exp_nat_mul]
+  simp only [eF, ← Complex.exp_natCast_mul]
   congr 1; ring
 
 theorem norm_eF (w : ℂ) : ‖eF w‖ = Real.exp (-(2 * Real.pi * w.im)) := by

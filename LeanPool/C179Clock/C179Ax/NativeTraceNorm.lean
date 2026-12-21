@@ -51,7 +51,7 @@ private theorem d_repr_matrix (z : E) :
       leftMulMatrix b z*conn D b - conn D b*leftMulMatrix b z := by
   apply Matrix.ext; intro i j
   have h := d_coord d D hExt b (z*b j) i
-  rw [D.leibniz,smul_eq_mul,smul_eq_mul,map_add,Finsupp.add_apply] at h
+  rw [D.leibniz,smul_eq_mul,smul_eq_mul,map_add,add_apply] at h
   have hz := congrFun (leftMulMatrix_mulVec_repr b z (D (b j))) i
   change (∑ s, leftMulMatrix b z i s * conn D b s j)=b.repr (z*D (b j)) i at hz
   simp only [Matrix.map_apply,Matrix.sub_apply,Matrix.add_apply,Matrix.mul_apply,

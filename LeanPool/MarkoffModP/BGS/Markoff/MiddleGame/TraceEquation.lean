@@ -102,11 +102,11 @@ theorem traceEquationLeftFiber_card_le_two
   let f := twistedTracePolynomial sigma (twistedUnitTrace 1 h₂)
   have hf : f ≠ 0 := (twistedTracePolynomial_monic sigma _).ne_zero
   let rootEmbedding : ↥(traceEquationLeftFiber sigma H₁ h₂) ↪ ↥f.roots.toFinset :=
-    { toFun := fun h₁ => ⟨((h₁.1 : Eˣ) : E), by
+    { toFun := fun h₁ => ⟨((h₁.val : Eˣ) : E), by
         rw [Multiset.mem_toFinset, Polynomial.mem_roots hf]
-        apply (eval_twistedTracePolynomial_eq_zero_iff sigma _ h₁.1).2
+        apply (eval_twistedTracePolynomial_eq_zero_iff sigma _ h₁.val).2
         simpa only [traceEquationLeftFiber, Finset.mem_filter, Finset.mem_univ, true_and]
-          using h₁.2⟩
+          using h₁.property⟩
       inj' := by
         intro x y hxy
         apply Subtype.ext

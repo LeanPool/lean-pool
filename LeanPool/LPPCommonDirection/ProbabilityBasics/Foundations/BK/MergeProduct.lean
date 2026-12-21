@@ -68,7 +68,7 @@ theorem mergeOn_of_notMem {F : Finset ι} {x : ∀ i : F, E i} {ω : ∀ i, E i}
 /-- Restricting `mergeOn F x ω` to `F` gives back `x`. -/
 theorem restrict_mergeOn (F : Finset ι) (x : ∀ i : F, E i) (ω : ∀ i, E i) :
     F.restrict (mergeOn F x ω) = x :=
-  funext fun i => mergeOn_of_mem i.2
+  funext fun i => mergeOn_of_mem i.property
 
 /-- Merging the restriction of `ω` to `F` into `ω` changes nothing. -/
 theorem mergeOn_restrict (F : Finset ι) (ω : ∀ i, E i) : mergeOn F (F.restrict ω) ω = ω := by
@@ -135,7 +135,7 @@ theorem map_mergeOn_infinitePi (F : Finset ι) :
       refine ⟨fun i _ => ?_, fun i hi => ?_⟩
       · by_cases hs : (i : ι) ∈ s
         · have hi : mergeOn F x ω i ∈ t i := h i hs
-          rw [mergeOn_of_mem i.2] at hi
+          rw [mergeOn_of_mem i.property] at hi
           change x i ∈ if (i : ι) ∈ s then t i else Set.univ
           simp only [hs, ↓reduceIte]
           exact hi

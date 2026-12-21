@@ -82,14 +82,14 @@ private theorem select_cut {d} (S Z : Set (Coord d)) :
   intro L
   obtain ⟨T,hTc,hTL,he⟩ := TopologicalSpace.isOpen_sUnion_countable L (fun V hV => hV.1)
   let : Countable T := hTc.to_subtype
-  have h := covered_iUnion (fun V : T => ((V.val ∩ Z) ∩ S)) (fun V => (hTL V.2).2)
+  have h := covered_iUnion (fun V : T => ((V.val ∩ Z) ∩ S)) (fun V => (hTL V.property).2)
   have hEq : (⋃ V : T, (V.val ∩ Z) ∩ S) = (⋃₀ L ∩ Z) ∩ S := by
     rw [← he]
     ext x
     constructor
     · intro hx
       obtain ⟨V,hV⟩ := mem_iUnion.mp hx
-      exact ⟨⟨⟨V.val,V.2,hV.1.1⟩,hV.1.2⟩,hV.2⟩
+      exact ⟨⟨⟨V.val,V.property,hV.1.1⟩,hV.1.2⟩,hV.2⟩
     · rintro ⟨⟨⟨V,hV,hxV⟩,hxZ⟩,hxS⟩
       exact mem_iUnion.mpr ⟨⟨V,hV⟩,⟨hxV,hxZ⟩,hxS⟩
   exact hEq ▸ h

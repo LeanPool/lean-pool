@@ -172,9 +172,9 @@ theorem isInducing_algebraMap : IsInducing (algebraMap O (FractionRing O)) := by
       rw [h, map_pow, hπ, ← WithZero.exp_nsmul]
       congr 1
       simp
-    have hemb : embedding γ.1 = WithZero.exp (-(n : ℤ)) := by
+    have hemb : embedding γ.val = WithZero.exp (-(n : ℤ)) := by
       rw [hγ, Units.val_mk0, embedding_restrict₀]; exact hval
-    refine ⟨{x | v.restrict x < γ.1}, ?_, ?_⟩
+    refine ⟨{x | v.restrict x < γ.val}, ?_, ?_⟩
     · rw [Valued.mem_nhds_zero]
       exact ⟨γ, subset_rfl⟩
     · intro r hr

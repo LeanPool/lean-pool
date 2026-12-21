@@ -33,13 +33,13 @@ namespace LPP.NoThreeGeodesics
 `eq:chain`. -/
 def chainPhi {ω : WeightEnvironment} {m : ℕ}
     (B : Fin (m + 1) → RecoveringCocycle ω) (i : Fin m) : Lattice → ℝ :=
-  phiPotential (B i.castSucc).1 (B i.succ).1
+  phiPotential (B i.castSucc).val (B i.succ).val
 
 /-- The potential difference from a chain member to its terminal field, as defined after
 `eq:chain`. -/
 def chainPsi {ω : WeightEnvironment} {m : ℕ}
     (B : Fin (m + 1) → RecoveringCocycle ω) (i : Fin m) : Lattice → ℝ :=
-  psiPotential (B i.castSucc).1 (B (Fin.last m)).1
+  psiPotential (B i.castSucc).val (B (Fin.last m)).val
 
 /-- A chain-potential increment is the corresponding difference of field increments,
 as used to prove `eq:count-face`. -/
@@ -48,10 +48,10 @@ theorem chainPhi_sub_eq_field
     (B : Fin (m + 1) → RecoveringCocycle ω) (i : Fin m)
     (x y : Lattice) :
     chainPhi B i y - chainPhi B i x =
-      (B i.castSucc).1 x y - (B i.succ).1 x y := by
+      (B i.castSucc).val x y - (B i.succ).val x y := by
   -- The two potential increments subtract to the adjacent field difference.
-  exact phiPotential_sub_eq_field (B i.castSucc).1 (B i.succ).1
-    (B i.castSucc).2.1 (B i.succ).2.1 x y
+  exact phiPotential_sub_eq_field (B i.castSucc).val (B i.succ).val
+    (B i.castSucc).property.1 (B i.succ).property.1 x y
 
 /-- A terminal chain-potential increment is a difference of field increments,
 as used to prove `eq:count-face`. -/
@@ -60,9 +60,9 @@ theorem chainPsi_sub_eq_field
     (B : Fin (m + 1) → RecoveringCocycle ω) (i : Fin m)
     (x y : Lattice) :
     chainPsi B i y - chainPsi B i x =
-      (B i.castSucc).1 x y - (B (Fin.last m)).1 x y := by
+      (B i.castSucc).val x y - (B (Fin.last m)).val x y := by
   -- The terminal field stays fixed while the first chain index varies.
-  exact psiPotential_sub_eq_field (B i.castSucc).1 (B (Fin.last m)).1
-    (B i.castSucc).2.1 (B (Fin.last m)).2.1 x y
+  exact psiPotential_sub_eq_field (B i.castSucc).val (B (Fin.last m)).val
+    (B i.castSucc).property.1 (B (Fin.last m)).property.1 x y
 
 end LPP.NoThreeGeodesics

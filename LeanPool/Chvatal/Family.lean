@@ -108,7 +108,7 @@ theorem IsIntersecting.empty_not_mem {B : Family ι} (hB : B.IsIntersecting) : �
 including when the two members in the definition coincide. -/
 theorem IsIntersecting.nonempty {B : Family ι} (hB : B.IsIntersecting)
     {S : Finset ι} (hS : S ∈ B) : S.Nonempty :=
-  Finset.nonempty_iff_ne_empty.mpr (hB.ne_bot hS)
+  Finset.ne_empty_iff_nonempty.mpr (hB.ne_bot hS)
 
 /-- An intersecting subfamily remains intersecting; this is used when restricting
 a maximal intersecting family to a hereditary family in Section 4. -/

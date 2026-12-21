@@ -52,8 +52,8 @@ noncomputable instance instFintype (p q : ℕ) : Fintype (Shuffle p q) := by
 /-- The **number of inversions** of a shuffle. -/
 def invCount {p q : ℕ} (μ : Shuffle p q) : ℕ :=
   ∑ r : Fin (p + q),
-    if ((μ.1 (Fin.castSucc r)).1 < (μ.1 (Fin.succ r)).1) then
-      ((μ.1 (Fin.castSucc r)).2).1
+    if ((μ.val (Fin.castSucc r)).1 < (μ.val (Fin.succ r)).1) then
+      ((μ.val (Fin.castSucc r)).2).val
     else 0
 
 /-- The sign of a shuffle: `(-1)^k` where `k` is the number of inversions. -/
@@ -67,15 +67,15 @@ def swap {p q : ℕ} (μ : Shuffle p q) : Shuffle q p := by
     Fin.castOrderIso (by simp [Nat.add_comm, Nat.add_assoc])
   refine ⟨?_, ?_⟩
   · refine
-      { toFun := fun x => (μ.1 (e x)).swap
+      { toFun := fun x => (μ.val (e x)).swap
         monotone' := ?_ }
     intro a b hab
-    have h := μ.1.monotone (e.monotone hab)
+    have h := μ.val.monotone (e.monotone hab)
     rcases h with ⟨h₁, h₂⟩
     exact ⟨h₂, h₁⟩
   · intro a b hab
-    have hab' : μ.1 (e a) = μ.1 (e b) := Prod.swap_injective hab
-    have : e a = e b := μ.2 hab'
+    have hab' : μ.val (e a) = μ.val (e b) := Prod.swap_injective hab
+    have : e a = e b := μ.property hab'
     exact e.injective this
 
 @[grind =, simp]
@@ -97,9 +97,9 @@ def swapEquiv (p q : ℕ) : Shuffle p q ≃ Shuffle q p where
 /-- The coordinate sum `fst + snd` is strictly monotone along a shuffle path. -/
 private lemma coordSum_lt {p q : ℕ} (u : Shuffle p q)
     {i j : Fin (p + q + 1)} (hij : i < j) :
-    (u.1 i).1.val + (u.1 i).2.val < (u.1 j).1.val + (u.1 j).2.val := by
-  have hmono := u.1.monotone (le_of_lt hij)
-  have hinj : u.1 i ≠ u.1 j := fun h => (ne_of_lt hij) (u.2 h)
+    (u.val i).1.val + (u.val i).2.val < (u.val j).1.val + (u.val j).2.val := by
+  have hmono := u.val.monotone (le_of_lt hij)
+  have hinj : u.val i ≠ u.val j := fun h => (ne_of_lt hij) (u.property h)
   obtain ⟨h1, h2⟩ := hmono
   -- Extract val-level inequalities for omega
   rcases Nat.lt_or_eq_of_le h1 with h1' | h1'
@@ -111,15 +111,15 @@ private lemma coordSum_lt {p q : ℕ} (u : Shuffle p q)
 /-- At every position `r`, the coordinate sum equals `r.val`. -/
 @[grind =]
 lemma coordSum_eq {p q : ℕ} (u : Shuffle p q) (r : Fin (p + q + 1)) :
-    (u.1 r).1.val + (u.1 r).2.val = r.val := by
+    (u.val r).1.val + (u.val r).2.val = r.val := by
   have castSucc_lt_succ : ∀ i : Fin (p + q), i.castSucc < i.succ := by
     intro i; simp [Fin.lt_def]
   apply le_antisymm
   · -- Upper bound by reverse induction: g(last) ≤ p + q, g(r) < g(r+1) ≤ r+1
     induction r using Fin.reverseInduction with
     | last =>
-      have := (u.1 (Fin.last (p + q))).1.isLt
-      have := (u.1 (Fin.last (p + q))).2.isLt
+      have := (u.val (Fin.last (p + q))).1.isLt
+      have := (u.val (Fin.last (p + q))).2.isLt
       simp [Fin.val_last]; omega
     | cast i ih =>
       have hlt := coordSum_lt u (castSucc_lt_succ i)
@@ -133,14 +133,14 @@ lemma coordSum_eq {p q : ℕ} (u : Shuffle p q) (r : Fin (p + q + 1)) :
 
 /-- At each step of a shuffle, exactly one coordinate increases by 1. -/
 private lemma shuffle_step {p q : ℕ} (u : Shuffle p q) (r : Fin (p + q)) :
-    ((u.1 r.castSucc).1.val + 1 = (u.1 r.succ).1.val ∧
-     (u.1 r.castSucc).2.val = (u.1 r.succ).2.val) ∨
-    ((u.1 r.castSucc).1.val = (u.1 r.succ).1.val ∧
-     (u.1 r.castSucc).2.val + 1 = (u.1 r.succ).2.val) := by
-  have hmono := u.1.monotone (show r.castSucc ≤ r.succ from by simp [Fin.le_def])
+    ((u.val r.castSucc).1.val + 1 = (u.val r.succ).1.val ∧
+     (u.val r.castSucc).2.val = (u.val r.succ).2.val) ∨
+    ((u.val r.castSucc).1.val = (u.val r.succ).1.val ∧
+     (u.val r.castSucc).2.val + 1 = (u.val r.succ).2.val) := by
+  have hmono := u.val.monotone (show r.castSucc ≤ r.succ from by simp [Fin.le_def])
   obtain ⟨h1, h2⟩ := hmono
-  have h1v : (u.1 r.castSucc).1.val ≤ (u.1 r.succ).1.val := h1
-  have h2v : (u.1 r.castSucc).2.val ≤ (u.1 r.succ).2.val := h2
+  have h1v : (u.val r.castSucc).1.val ≤ (u.val r.succ).1.val := h1
+  have h2v : (u.val r.castSucc).2.val ≤ (u.val r.succ).2.val := h2
   have hsum1 := coordSum_eq u r.castSucc
   have hsum2 := coordSum_eq u r.succ
   simp only [Fin.val_succ, Fin.val_castSucc] at hsum1 hsum2
@@ -148,8 +148,8 @@ private lemma shuffle_step {p q : ℕ} (u : Shuffle p q) (r : Fin (p + q)) :
 
 /-- First coordinate increases iff second doesn't at each step. -/
 private lemma shuffle_fst_lt_iff_not_snd_lt {p q : ℕ} (u : Shuffle p q) (r : Fin (p + q)) :
-    (u.1 r.castSucc).1.val < (u.1 r.succ).1.val ↔
-    ¬ ((u.1 r.castSucc).2.val < (u.1 r.succ).2.val) := by
+    (u.val r.castSucc).1.val < (u.val r.succ).1.val ↔
+    ¬ ((u.val r.castSucc).2.val < (u.val r.succ).2.val) := by
   rcases shuffle_step u r with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
 
 
@@ -158,20 +158,20 @@ that is a **`q`-step at level `i`** — the second coordinate goes `i → i + 1`
 coordinate is fixed. This is the degeneracy analog of the face-insertion step lemmas, and is what
 lets the Eilenberg–Zilber map carry a one-direction degeneracy to a diagonal one. -/
 lemma exists_snd_step {p q : ℕ} (μ : Shuffle p q) (i : ℕ) (hi : i + 1 ≤ q) :
-    ∃ a : Fin (p + q), (μ.1 a.castSucc).2.val = i ∧ (μ.1 a.succ).2.val = i + 1 ∧
-      (μ.1 a.castSucc).1 = (μ.1 a.succ).1 := by
+    ∃ a : Fin (p + q), (μ.val a.castSucc).2.val = i ∧ (μ.val a.succ).2.val = i + 1 ∧
+      (μ.val a.castSucc).1 = (μ.val a.succ).1 := by
   classical
-  let S : Finset (Fin (p + q + 1)) := Finset.univ.filter (fun r => i + 1 ≤ (μ.1 r).2.val)
+  let S : Finset (Fin (p + q + 1)) := Finset.univ.filter (fun r => i + 1 ≤ (μ.val r).2.val)
   have hlast : Fin.last (p + q) ∈ S := by
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]
     have hsum := coordSum_eq μ (Fin.last (p + q))
-    have h1 := (μ.1 (Fin.last (p + q))).1.isLt
-    have h2 := (μ.1 (Fin.last (p + q))).2.isLt
+    have h1 := (μ.val (Fin.last (p + q))).1.isLt
+    have h2 := (μ.val (Fin.last (p + q))).2.isLt
     simp only [Fin.val_last] at hsum
     omega
   have hSne : S.Nonempty := ⟨_, hlast⟩
   set a0 := S.min' hSne with ha0_def
-  have ha0 : i + 1 ≤ (μ.1 a0).2.val := by
+  have ha0 : i + 1 ≤ (μ.val a0).2.val := by
     grind [Finset.min'_mem]
   have ha0pos : 0 < a0.val := by
     refine Or.resolve_left (Nat.eq_zero_or_pos a0.val) ?_
@@ -182,11 +182,11 @@ lemma exists_snd_step {p q : ℕ} (μ : Shuffle p q) (i : ℕ) (hi : i + 1 ≤ q
   have hcast_lt : a.castSucc < a0 := by
     rw [Fin.lt_def, Fin.val_castSucc, ha_val]; omega
   have hcast_notin : a.castSucc ∉ S := fun h => absurd (S.min'_le _ h) (not_le.mpr hcast_lt)
-  have hcast_le : (μ.1 a.castSucc).2.val ≤ i := by
+  have hcast_le : (μ.val a.castSucc).2.val ≤ i := by
     by_contra h
     exact hcast_notin
       (by simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]; omega)
-  have hsucc_ge : i + 1 ≤ (μ.1 a.succ).2.val := by rw [hsucc]; grind [Finset.min'_mem]
+  have hsucc_ge : i + 1 ≤ (μ.val a.succ).2.val := by rw [hsucc]; grind [Finset.min'_mem]
   rcases shuffle_step μ a with ⟨hf, hs⟩ | ⟨hf, hs⟩
   · exact absurd hs (by omega)
   · exact ⟨a, by omega, by omega, Fin.ext hf⟩
@@ -195,21 +195,21 @@ lemma exists_snd_step {p q : ℕ} (μ : Shuffle p q) (i : ℕ) (hi : i + 1 ≤ q
 level `i`** — the first coordinate goes `i → i + 1` while the second coordinate is fixed. Used for
 the outer (horizontal) Eilenberg–Zilber degeneracy kill. -/
 lemma exists_fst_step {p q : ℕ} (μ : Shuffle p q) (i : ℕ) (hi : i + 1 ≤ p) :
-    ∃ a : Fin (p + q), (μ.1 a.castSucc).1.val = i ∧ (μ.1 a.succ).1.val = i + 1 ∧
-      (μ.1 a.castSucc).2 = (μ.1 a.succ).2 := by
+    ∃ a : Fin (p + q), (μ.val a.castSucc).1.val = i ∧ (μ.val a.succ).1.val = i + 1 ∧
+      (μ.val a.castSucc).2 = (μ.val a.succ).2 := by
   classical
-  let S : Finset (Fin (p + q + 1)) := Finset.univ.filter (fun r => i + 1 ≤ (μ.1 r).1.val)
+  let S : Finset (Fin (p + q + 1)) := Finset.univ.filter (fun r => i + 1 ≤ (μ.val r).1.val)
   have hlast : Fin.last (p + q) ∈ S := by
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]
     have hsum := coordSum_eq μ (Fin.last (p + q))
-    have h1 := (μ.1 (Fin.last (p + q))).1.isLt
-    have h2 := (μ.1 (Fin.last (p + q))).2.isLt
+    have h1 := (μ.val (Fin.last (p + q))).1.isLt
+    have h2 := (μ.val (Fin.last (p + q))).2.isLt
     simp only [Fin.val_last] at hsum
     omega
   have hSne : S.Nonempty := ⟨_, hlast⟩
   set a0 := S.min' hSne with ha0_def
   have ha0S : a0 ∈ S := S.min'_mem hSne
-  have ha0 : i + 1 ≤ (μ.1 a0).1.val := by
+  have ha0 : i + 1 ≤ (μ.val a0).1.val := by
     have h := ha0S; simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at h; exact h
   have ha0pos : 0 < a0.val := by
     rcases Nat.eq_zero_or_pos a0.val with h | h
@@ -224,37 +224,37 @@ lemma exists_fst_step {p q : ℕ} (μ : Shuffle p q) (i : ℕ) (hi : i + 1 ≤ p
   have hcast_lt : a.castSucc < a0 := by
     rw [Fin.lt_def, Fin.val_castSucc, ha_val]; omega
   have hcast_notin : a.castSucc ∉ S := fun h => absurd (S.min'_le _ h) (not_le.mpr hcast_lt)
-  have hcast_le : (μ.1 a.castSucc).1.val ≤ i := by
+  have hcast_le : (μ.val a.castSucc).1.val ≤ i := by
     by_contra h
     exact hcast_notin
       (by simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]; omega)
-  have hsucc_ge : i + 1 ≤ (μ.1 a.succ).1.val := by rw [hsucc]; exact ha0
+  have hsucc_ge : i + 1 ≤ (μ.val a.succ).1.val := by rw [hsucc]; exact ha0
   rcases shuffle_step μ a with ⟨hf, hs⟩ | ⟨hf, hs⟩
   · exact ⟨a, by omega, by omega, Fin.ext hs⟩
   · exact absurd hf (by omega)
 
 /-- The swap of a shuffle at position x gives the swapped coordinates of u at the same position. -/
 private lemma swap_apply_fst {p q : ℕ} (u : Shuffle p q) (x : Fin (q + p + 1)) :
-    ((u.swap).1 x).1.val = (u.1 (x.cast (by omega))).2.val := by
+    ((u.swap).val x).1.val = (u.val (x.cast (by omega))).2.val := by
   simp [swap, Fin.castOrderIso, Prod.swap]
 
 private lemma swap_apply_snd {p q : ℕ} (u : Shuffle p q) (x : Fin (q + p + 1)) :
-    ((u.swap).1 x).2.val = (u.1 (x.cast (by omega))).1.val := by
+    ((u.swap).val x).2.val = (u.val (x.cast (by omega))).1.val := by
   simp [swap, Fin.castOrderIso, Prod.swap]
 
 /-- Reindex swap's invCount to a sum over `Fin (p + q)` in terms of u's coordinates. -/
 private lemma invCount_swap_eq {p q : ℕ} (u : Shuffle p q) :
     (u.swap).invCount = ∑ s : Fin (p + q),
-      if (u.1 (Fin.castSucc s)).2 < (u.1 (Fin.succ s)).2
-      then (u.1 (Fin.castSucc s)).1.val
+      if (u.val (Fin.castSucc s)).2 < (u.val (Fin.succ s)).2
+      then (u.val (Fin.castSucc s)).1.val
       else 0 := by
   simp only [invCount]
   -- Establish Fin-level equalities for swap's coordinates
   have hswap1 : ∀ x : Fin (q + p + 1),
-      ((u.swap).1 x).1 = (u.1 (x.cast (by omega))).2 :=
+      ((u.swap).val x).1 = (u.val (x.cast (by omega))).2 :=
     fun x => Fin.ext (swap_apply_fst u x)
   have hswap2 : ∀ x : Fin (q + p + 1),
-      ((u.swap).1 x).2 = (u.1 (x.cast (by omega))).1 :=
+      ((u.swap).val x).2 = (u.val (x.cast (by omega))).1 :=
     fun x => Fin.ext (swap_apply_snd u x)
   simp_rw [hswap1, hswap2]
   -- Reindex from Fin(q+p) to Fin(p+q) via finCongr
@@ -273,18 +273,18 @@ section
 /-
 A shuffle path starts at (0,0).
 -/
-lemma apply_zero {p q : ℕ} (u : Shuffle p q) : u.1 0 = (0, 0) := by
+lemma apply_zero {p q : ℕ} (u : Shuffle p q) : u.val 0 = (0, 0) := by
   have h := Nat.add_eq_zero_iff.mp (coordSum_eq u 0)
   exact Prod.ext (Fin.ext h.1) (Fin.ext h.2)
 
 /-
 A shuffle path ends at (p,q).
 -/
-lemma apply_last {p q : ℕ} (u : Shuffle p q) : u.1 (Fin.last (p + q)) = (Fin.last p,
+lemma apply_last {p q : ℕ} (u : Shuffle p q) : u.val (Fin.last (p + q)) = (Fin.last p,
     Fin.last q) := by
   have hsum := coordSum_eq u (Fin.last (p + q))
-  have h1 := (u.1 (Fin.last (p + q))).1.isLt
-  have h2 := (u.1 (Fin.last (p + q))).2.isLt
+  have h1 := (u.val (Fin.last (p + q))).1.isLt
+  have h2 := (u.val (Fin.last (p + q))).2.isLt
   exact Prod.ext (Fin.ext (by simp only [Fin.val_last] at hsum ⊢; omega))
     (Fin.ext (by simp only [Fin.val_last] at hsum ⊢; omega))
 
@@ -292,7 +292,7 @@ lemma apply_last {p q : ℕ} (u : Shuffle p q) : u.1 (Fin.last (p + q)) = (Fin.l
 Express invCount as a sum of y * dx.
 -/
 lemma invCount_eq_sum_mul_diff {p q : ℕ} (u : Shuffle p q) :
-    u.invCount = ∑ r : Fin (p + q), (u.1 r.castSucc).2.val * ((u.1 r.succ).1.val - (u.1
+    u.invCount = ∑ r : Fin (p + q), (u.val r.castSucc).2.val * ((u.val r.succ).1.val - (u.val
         r.castSucc).1.val) := by
       refine Finset.sum_congr rfl fun i hi => ?_
       have := shuffle_step u i;
@@ -302,7 +302,7 @@ lemma invCount_eq_sum_mul_diff {p q : ℕ} (u : Shuffle p q) :
 Express swap.invCount as a sum of x * dy.
 -/
 lemma swap_invCount_eq_sum_mul_diff {p q : ℕ} (u : Shuffle p q) :
-    (u.swap).invCount = ∑ r : Fin (p + q), (u.1 r.castSucc).1.val * ((u.1 r.succ).2.val - (u.1
+    (u.swap).invCount = ∑ r : Fin (p + q), (u.val r.castSucc).1.val * ((u.val r.succ).2.val - (u.val
         r.castSucc).2.val) := by
       rw [ invCount_swap_eq, Finset.sum_congr rfl ];
       intro x hx; split_ifs <;> simp_all +decide [] ;
@@ -313,9 +313,9 @@ lemma swap_invCount_eq_sum_mul_diff {p q : ℕ} (u : Shuffle p q) :
 The change in the product of coordinates equals y*dx + x*dy.
 -/
 lemma xy_diff_eq_sum_mixed {p q : ℕ} (u : Shuffle p q) (r : Fin (p + q)) :
-    (u.1 r.succ).1.val * (u.1 r.succ).2.val - (u.1 r.castSucc).1.val * (u.1 r.castSucc).2.val =
-    (u.1 r.castSucc).2.val * ((u.1 r.succ).1.val - (u.1 r.castSucc).1.val) +
-    (u.1 r.castSucc).1.val * ((u.1 r.succ).2.val - (u.1 r.castSucc).2.val) := by
+    (u.val r.succ).1.val * (u.val r.succ).2.val - (u.val r.castSucc).1.val * (u.val r.castSucc).2.val =
+    (u.val r.castSucc).2.val * ((u.val r.succ).1.val - (u.val r.castSucc).1.val) +
+    (u.val r.castSucc).1.val * ((u.val r.succ).2.val - (u.val r.castSucc).2.val) := by
   rcases shuffle_step u r with ⟨hf, hs⟩ | ⟨hf, hs⟩
   · rw [← hf, ← hs]
     simp only [Nat.add_mul, one_mul, Nat.add_sub_cancel_left, Nat.sub_self,
@@ -330,9 +330,9 @@ lemma invCount_add_invCount_swap {p q : ℕ} (u : Shuffle p q) :
     u.invCount + (u.swap).invCount = p * q := by
   -- The sum of the differences in the product of coordinates is a telescoping sum, so most terms
   -- cancel out.
-  have h_telescope : ∑ r : Fin (p + q), ((u.1 (Fin.succ r)).1.val * (u.1 (Fin.succ r)).2.val - (u.1
-      (Fin.castSucc r)).1.val * (u.1 (Fin.castSucc r)).2.val) = (u.1 (Fin.last (p +
-      q))).1.val * (u.1 (Fin.last (p + q))).2.val - (u.1 0).1.val * (u.1 0).2.val := by
+  have h_telescope : ∑ r : Fin (p + q), ((u.val (Fin.succ r)).1.val * (u.val (Fin.succ r)).2.val - (u.val
+      (Fin.castSucc r)).1.val * (u.val (Fin.castSucc r)).2.val) = (u.val (Fin.last (p +
+      q))).1.val * (u.val (Fin.last (p + q))).2.val - (u.val 0).1.val * (u.val 0).2.val := by
     have h_telescope_int : ∀ (n : ℕ) (f : Fin (n + 1) → ℤ),
         ∑ i : Fin n, (f i.succ - f i.castSucc) = f (Fin.last n) - f 0 := by
       intro n f
@@ -352,8 +352,8 @@ lemma invCount_add_invCount_swap {p q : ℕ} (u : Shuffle p q) :
       rw [Nat.cast_sub (hmono (Fin.zero_le _)), Nat.cast_sum]
       simp_rw [Nat.cast_sub (hf _)]
       exact h_telescope_int n (fun i => (f i : ℤ))
-    convert h_telescope ( p + q ) ( fun i => ( u.1 i ).1.val * ( u.1 i ).2.val ) _ using 1;
-    exact fun i => mul_le_mul' ( u.1.monotone ( Nat.le_succ _ ) |>.1 ) ( u.1.monotone ( Nat.le_succ
+    convert h_telescope ( p + q ) ( fun i => ( u.val i ).1.val * ( u.val i ).2.val ) _ using 1;
+    exact fun i => mul_le_mul' ( u.val.monotone ( Nat.le_succ _ ) |>.1 ) ( u.1.monotone ( Nat.le_succ
         _ ) |>.2 );
   convert h_telescope using 1;
   · rw [ Shuffle.invCount_eq_sum_mul_diff, Shuffle.swap_invCount_eq_sum_mul_diff,

@@ -35,7 +35,7 @@ theorem timeFourier_integral_mixture {r : ℕ} {U W : Type*} [MeasurableSpace U]
   let P : (Fin r → ℝ) → ℂ := fun t => Real.fourierChar (-Fourier.timePairing r t ξ)
   have hc : Continuous P := by
     unfold P
-    apply continuous_subtype_val.comp
+    apply continuous_subtypeVal.comp
     apply Real.continuous_fourierChar.comp
     change Continuous (fun t : Fin r → ℝ => -(∑ j, t j * ξ j))
     fun_prop

@@ -111,7 +111,7 @@ theorem rename_val_mem_supported (q : MvPolynomial {y // y ≠ x} R) :
   rw [mem_supported]
   intro y hy
   obtain ⟨z, -, rfl⟩ := Finset.mem_image.mp (vars_rename _ _ hy)
-  exact z.2
+  exact z.property
 
 theorem exists_rename_val_eq_of_mem_supported {a : MvPolynomial σ R} (ha : a ∈ supported R {x}ᶜ) :
     ∃ q : MvPolynomial {y // y ≠ x} R, rename Subtype.val q = a := by
@@ -129,7 +129,7 @@ theorem expandEquiv_rename_val (q : MvPolynomial {y // y ≠ x} R) :
     expandEquiv x (rename Subtype.val q) = Polynomial.C q := by
   rw [expandEquiv, AlgEquiv.trans_apply, renameEquiv_apply, rename_rename]
   have : (Equiv.optionSubtypeNe x).symm ∘ Subtype.val = some :=
-    funext fun y ↦ Equiv.optionSubtypeNe_symm_of_ne y.2
+    funext fun y ↦ Equiv.optionSubtypeNe_symm_of_ne y.property
   rw [this]
   induction q using MvPolynomial.induction_on with
   | C r => rw [rename_C, optionEquivLeft_C]
@@ -180,14 +180,14 @@ theorem coeff_xCoeff (k : ℕ) (p : MvPolynomial σ R) (m : σ →₀ ℕ) :
     congr 2
     ext (_ | y)
     · rw [Finsupp.mapDomain_equiv_apply, Finsupp.optionElim_apply_none, Equiv.symm_symm,
-        Equiv.optionSubtypeNe_none, Finsupp.add_apply, Finsupp.single_eq_same, hm, zero_add]
+        Equiv.optionSubtypeNe_none, add_apply, Finsupp.single_eq_same, hm, zero_add]
     · rw [Finsupp.mapDomain_equiv_apply, Equiv.symm_symm, Equiv.optionSubtypeNe_some,
-        Finsupp.optionElim_apply_some, Finsupp.add_apply, Finsupp.single_eq_of_ne y.2,
+        Finsupp.optionElim_apply_some, add_apply, Finsupp.single_eq_of_ne y.property,
         add_zero, Finsupp.comapDomain_apply]
   · refine coeff_rename_eq_zero _ _ _ fun u hu ↦ (hm ?_).elim
     rw [← hu, Finsupp.mapDomain_of_notMem_range]
     rintro ⟨y, hy⟩
-    exact y.2 hy
+    exact y.property hy
 
 /-- The coefficient of `X x ^ k` in `a * X x ^ d`, for `a` not involving `x`. -/
 theorem xCoeff_mul_X_pow {a : MvPolynomial σ R} (ha : a ∈ supported R {x}ᶜ) (k d : ℕ) :
@@ -230,7 +230,7 @@ theorem vars_xCoeff_subset (k : ℕ) (p : MvPolynomial σ R) : (xCoeff x k p).va
   rw [coeff_xCoeff] at hc
   split_ifs at hc with hmx
   · refine (mem_vars_iff_mem_support i).mpr ⟨m + Finsupp.single x k, mem_support_iff.mpr hc, ?_⟩
-    rw [Finsupp.mem_support_iff, Finsupp.add_apply]
+    rw [Finsupp.mem_support_iff, add_apply]
     have := Finsupp.mem_support_iff.mp hmi
     omega
   · exact absurd rfl hc

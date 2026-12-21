@@ -181,7 +181,7 @@ theorem P75.baer_of_simple {R : Type v} [Ring R]
     with hψ
   refine ⟨ψ ∘ₗ φ, fun x hx => ?_⟩
   have hx' : φ x = φI ⟨x, hx⟩ := rfl
-  rw [LinearMap.comp_apply, hx', hψ, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, hx', hψ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
 
 /-- **Every module over a V-ring has zero radical, in every universe.** If every module in `R`'s
@@ -229,7 +229,7 @@ theorem P75.sInf_coatoms_eq_bot_of_small {R : Type v} [Ring R]
       ext
       rw [LinearMap.quotKerEquivRange_apply_mk]
       simp [hφ]
-    rw [hg, LinearMap.comp_apply, LinearEquiv.coe_coe, he, Ne, Submodule.mkQ_apply,
+    rw [hg, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, he, Ne, Submodule.mkQ_apply,
       Submodule.Quotient.mk_eq_zero]
     exact h1L'
   have hG0 : G ≠ 0 := fun h0 => hgx (by rw [← hGx, h0]; rfl)

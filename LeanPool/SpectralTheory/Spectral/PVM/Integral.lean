@@ -508,7 +508,7 @@ theorem PVM.simpleIntegral_piecewise_const (E_pvm : PVM E)
           exact SimpleFunc.piecewise_same _ hS
         rw [hzero, E_pvm.simpleIntegral_zero, zero_smul]
       · rw [PVM.simpleIntegral,
-          SimpleFunc.range_indicator hS (Set.nonempty_iff_ne_empty.mpr hS_empty) hS_univ z 0]
+          SimpleFunc.range_indicator hS (Set.ne_empty_iff_nonempty.mpr hS_empty) hS_univ z 0]
         rw [Finset.sum_insert (by
           intro hzmem
           exact hz (Finset.mem_singleton.mp hzmem)), Finset.sum_singleton]

@@ -197,12 +197,12 @@ theorem hasFourFactorRefinement_iff (S : Subring R) :
     obtain ⟨e, f, g, h, hA, hB, hC, hD⟩ :=
       hS.refine (a := ⟨a, ha⟩) (b := ⟨b, hb⟩) (c := ⟨c, hc⟩) (d := ⟨d, hd⟩)
         (Subtype.ext habcd)
-    exact ⟨e, f, g, h, e.2, f.2, g.2, h.2,
+    exact ⟨e, f, g, h, e.property, f.property, g.property, h.property,
       congrArg Subtype.val hA, congrArg Subtype.val hB,
       congrArg Subtype.val hC, congrArg Subtype.val hD⟩
   · intro hS a b c d habcd
     obtain ⟨e, f, g, h, he, hf, hg, hh, hA, hB, hC, hD⟩ :=
-      hS a b c d a.2 b.2 c.2 d.2 (congrArg Subtype.val habcd)
+      hS a b c d a.property b.property c.property d.property (congrArg Subtype.val habcd)
     exact ⟨⟨e, he⟩, ⟨f, hf⟩, ⟨g, hg⟩, ⟨h, hh⟩,
       Subtype.ext hA, Subtype.ext hB, Subtype.ext hC, Subtype.ext hD⟩
 

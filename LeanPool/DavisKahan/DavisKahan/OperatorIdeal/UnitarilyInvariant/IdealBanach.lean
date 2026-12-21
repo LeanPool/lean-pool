@@ -80,12 +80,12 @@ instance instModule : Module 𝕜 (IdealOperator (E := E) (F := F) N) :=
 
 /-- Forget the ideal membership witness. -/
 def toOp (A : IdealOperator (E := E) (F := F) N) : E →L[𝕜] F :=
-  (A : ↥(idealSubmodule (E := E) (F := F) N)).1
+  (A : ↥(idealSubmodule (E := E) (F := F) N)).val
 
 omit [N.IsComplete] in
 /-- The underlying operator belongs to the ideal. -/
 theorem mem (A : IdealOperator (E := E) (F := F) N) : N.Mem A.toOp :=
-  (A : ↥(idealSubmodule (E := E) (F := F) N)).2
+  (A : ↥(idealSubmodule (E := E) (F := F) N)).property
 
 /-- Bundle a member of the ideal. -/
 def ofMem (A : E →L[𝕜] F) (hA : N.Mem A) :

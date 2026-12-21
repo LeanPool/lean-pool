@@ -24,8 +24,8 @@ open MeasureTheory ProbabilityTheory LPPDifferentiability
 
 private theorem indep_restrictions {ι : Type*} (μ : Measure ℝ)
     [IsProbabilityMeasure μ] (S : Set ι) :
-    IndepFun (fun ω : ι → ℝ => fun x : S => ω x.1)
-      (fun ω : ι → ℝ => fun x : (Sᶜ : Set ι) => ω x.1)
+    IndepFun (fun ω : ι → ℝ => fun x : S => ω x.val)
+      (fun ω : ι → ℝ => fun x : (Sᶜ : Set ι) => ω x.val)
       (Measure.infinitePi (fun _ : ι => μ)) := by
   let m : ι → MeasurableSpace (ι → ℝ) :=
     fun i => MeasurableSpace.comap (fun ω => ω i) inferInstance
@@ -38,19 +38,19 @@ private theorem indep_restrictions {ι : Type*} (μ : Measure ℝ)
     exact (measurable_pi_apply i).comap_le
   have hg := indep_iSup_of_disjoint hle hi (S := S) (T := Sᶜ) disjoint_compl_right
   have hf : @Measurable (ι → ℝ) (S → ℝ) (⨆ i ∈ S, m i) inferInstance
-      (fun ω x => ω x.1) := by
+      (fun ω x => ω x.val) := by
     let : MeasurableSpace (ι → ℝ) := ⨆ i ∈ S, m i
     apply measurable_pi_iff.mpr
     intro x
     apply measurable_iff_comap_le.mpr
-    exact le_iSup_of_le x.1 (le_iSup (fun _ : x.1 ∈ S => m x.1) x.2)
+    exact le_iSup_of_le x.val (le_iSup (fun _ : x.val ∈ S => m x.val) x.property)
   have ht : @Measurable (ι → ℝ) ((Sᶜ : Set ι) → ℝ) (⨆ i ∈ Sᶜ, m i) inferInstance
-      (fun ω x => ω x.1) := by
+      (fun ω x => ω x.val) := by
     let : MeasurableSpace (ι → ℝ) := ⨆ i ∈ Sᶜ, m i
     apply measurable_pi_iff.mpr
     intro x
     apply measurable_iff_comap_le.mpr
-    exact le_iSup_of_le x.1 (le_iSup (fun _ : x.1 ∈ Sᶜ => m x.1) x.2)
+    exact le_iSup_of_le x.val (le_iSup (fun _ : x.val ∈ Sᶜ => m x.val) x.property)
   apply indepFun_iff_measure_inter_preimage_eq_mul.mpr
   intro a b ha hb
   exact ((Indep_iff _ _ _).mp hg) _ _ (hf ha) (ht hb)
@@ -98,18 +98,18 @@ theorem finiteBusemann_raw_future_indep_past (μ : Measure ℝ) [IsProbabilityMe
     let U : Environment × Fin (n + 1) →
         (Sum {x : Lattice // x ∈ I} (ℕ × {x : Lattice // x ∈ J} × Fin 2) → ℝ) :=
       fun p s => match s with
-        | .inl x => p.1 x.1
-        | .inr (j, x, i) => finiteBusemannEdge p.1 (h j) x.1 ((p.2.val + 1 : ℕ) : ℤ) i
+        | .inl x => p.1 x.val
+        | .inr (j, x, i) => finiteBusemannEdge p.1 (h j) x.val ((p.2.val + 1 : ℕ) : ℤ) i
     let V : Environment × Fin (n + 1) →
-        ({x : Lattice // ∀ z ∈ I, ¬ z ≤ x} → ℝ) := fun p x => p.1 x.1
+        ({x : Lattice // ∀ z ∈ I, ¬ z ≤ x} → ℝ) := fun p x => p.1 x.val
     IndepFun U V (finiteBusemannSharedHorizonLaw μ n) := by
   classical
   let J : Set Lattice := {y | ∃ x ∈ I, x ≤ y}
-  let R : Environment → (J → ℝ) := fun ω x => ω x.1
-  let T : Environment → ((Jᶜ : Set Lattice) → ℝ) := fun ω x => ω x.1
+  let R : Environment → (J → ℝ) := fun ω x => ω x.val
+  let T : Environment → ((Jᶜ : Set Lattice) → ℝ) := fun ω x => ω x.val
   let fill : (J → ℝ) → Environment := fun r x => if hx : x ∈ J then r ⟨x, hx⟩ else 0
-  have hR : Measurable R := measurable_pi_iff.mpr fun x => measurable_pi_apply x.1
-  have hT : Measurable T := measurable_pi_iff.mpr fun x => measurable_pi_apply x.1
+  have hR : Measurable R := measurable_pi_iff.mpr fun x => measurable_pi_apply x.val
+  have hT : Measurable T := measurable_pi_iff.mpr fun x => measurable_pi_apply x.val
   have hfill : Measurable fill := by
     apply measurable_pi_iff.mpr
     intro x
@@ -120,20 +120,20 @@ theorem finiteBusemann_raw_future_indep_past (μ : Measure ℝ) [IsProbabilityMe
   let F : (J → ℝ) × Fin (n + 1) →
       (Sum {x : Lattice // x ∈ I} (ℕ × {x : Lattice // x ∈ J} × Fin 2) → ℝ) :=
     fun p s => match s with
-      | .inl x => fill p.1 x.1
-      | .inr (j, x, i) => finiteBusemannEdge (fill p.1) (h j) x.1 ((p.2.val + 1 : ℕ) : ℤ) i
+      | .inl x => fill p.1 x.val
+      | .inr (j, x, i) => finiteBusemannEdge (fill p.1) (h j) x.val ((p.2.val + 1 : ℕ) : ℤ) i
   have hF : Measurable F := by
     apply measurable_pi_iff.mpr
     intro s
     cases s with
-    | inl x => exact (measurable_pi_apply x.1).comp (hfill.comp measurable_fst)
+    | inl x => exact (measurable_pi_apply x.val).comp (hfill.comp measurable_fst)
     | inr q =>
       rcases q with ⟨j, x, i⟩
       apply measurable_from_prod_countable_left
       intro u
-      exact (measurable_finiteBusemannEdge (h j) x.1 ((u.val + 1 : ℕ) : ℤ) i).comp hfill
+      exact (measurable_finiteBusemannEdge (h j) x.val ((u.val + 1 : ℕ) : ℤ) i).comp hfill
   let G : ((Jᶜ : Set Lattice) → ℝ) → ({x : Lattice // ∀ z ∈ I, ¬ z ≤ x} → ℝ) :=
-    fun r x => r ⟨x.1, by simpa [J] using x.2⟩
+    fun r x => r ⟨x.val, by simpa [J] using x.property⟩
   have hG : Measurable G := measurable_pi_iff.mpr fun x => measurable_pi_apply _
   have hind := indep_pair_with_fresh (environmentLaw μ) (uniformOriginLaw n) hR hT
     (indep_restrictions μ J)
@@ -143,14 +143,14 @@ theorem finiteBusemann_raw_future_indep_past (μ : Measure ℝ) [IsProbabilityMe
   · funext p s
     cases s with
     | inl x =>
-      have hx : x.1 ∈ J := ⟨x.1, x.2, le_rfl⟩
+      have hx : x.val ∈ J := ⟨x.val, x.property, le_rfl⟩
       simp [F, fill, R, hx]
     | inr q =>
       rcases q with ⟨j, x, i⟩
       apply (finiteBusemannEdge_eq_of_eqOn_Ici _ _ _ _ _ _ ?_).symm
       intro y hy
       have hyJ : y ∈ J := by
-        obtain ⟨z, hz, hzx⟩ := x.2
+        obtain ⟨z, hz, hzx⟩ := x.property
         exact ⟨z, hz, le_trans hzx hy⟩
       simp [fill, R, hyJ]
   · rfl

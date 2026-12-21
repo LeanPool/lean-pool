@@ -145,7 +145,7 @@ def GammaDelta (N : ℕ) (Δ : Subgroup (ZMod N)ˣ) : Subgroup SL(2, ℤ) where
     refine ⟨Subgroup.inv_mem _ h0, u⁻¹, Subgroup.inv_mem _ hu, ?_⟩
     have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := CongruenceSubgroup.Gamma0_mem.1 h0
     have hdet : ((γ 0 0 : ℤ) : ZMod N) * ((γ 1 1 : ℤ) : ZMod N) = 1 := by
-      have h := congrArg (fun x : ℤ => (x : ZMod N)) γ.2
+      have h := congrArg (fun x : ℤ => (x : ZMod N)) γ.property
       simp only [Matrix.det_fin_two, Int.cast_sub, Int.cast_mul, Int.cast_one] at h
       rw [hc, mul_zero, sub_zero] at h
       exact h

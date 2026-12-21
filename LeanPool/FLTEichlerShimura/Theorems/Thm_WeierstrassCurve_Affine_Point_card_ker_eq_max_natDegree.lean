@@ -68,9 +68,9 @@ namespace M4cP4T3C
 
 def fiberEquivKer {A A' : Type*} [AddCommGroup A] [AddCommGroup A'] (f : A →+ A') {y : A'}
     {x₀ : A} (hx₀ : f x₀ = y) : {x : A // f x = y} ≃ f.ker where
-  toFun P := ⟨P.1 - x₀, show f (P.1 - x₀) = 0 by rw [map_sub, P.2, hx₀, sub_self]⟩
-  invFun z := ⟨z.1 + x₀, by
-    have hz : f z.1 = 0 := z.2
+  toFun P := ⟨P.val - x₀, show f (P.val - x₀) = 0 by rw [map_sub, P.property, hx₀, sub_self]⟩
+  invFun z := ⟨z.val + x₀, by
+    have hz : f z.val = 0 := z.property
     rw [map_add, hz, hx₀, zero_add]⟩
   left_inv P := Subtype.ext (show (P : A) - x₀ + x₀ = (P : A) by abel)
   right_inv z := Subtype.ext (show (z : A) + x₀ - x₀ = (z : A) by abel)
@@ -250,7 +250,7 @@ theorem card_ker_eq_max_natDegree {k : Type*} [Field k] [DecidableEq k] [IsAlgCl
         rw [hPQ, hQ₀, xc_some]
       rw [xc_some, eval_sub, eval_mul, eval_C, ← hxa, hxeq, sub_self]
   have hbij : Function.Bijective (fun P : {P : W.toAffine.Point // ψ P = Q₀} =>
-      (⟨xc P.1, hmem P.1 P.2⟩ : {x : k // (g - C a * h).eval x = 0})) := by
+      (⟨xc P.val, hmem P.val P.property⟩ : {x : k // (g - C a * h).eval x = 0})) := by
     constructor
     · rintro ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩ h12
       simp only [Subtype.mk.injEq] at h12
@@ -307,7 +307,7 @@ theorem card_ker_eq_max_natDegree {k : Type*} [Field k] [DecidableEq k] [IsAlgCl
   obtain ⟨P₀, -⟩ := hbij.2 ⟨x₀, hx₀⟩
   calc Nat.card ψ.ker
       = Nat.card {P : W.toAffine.Point // ψ P = Q₀} :=
-        (Nat.card_congr (fiberEquivKer ψ P₀.2)).symm
+        (Nat.card_congr (fiberEquivKer ψ P₀.property)).symm
     _ = Nat.card {x : k // (g - C a * h).eval x = 0} := Nat.card_eq_of_bijective _ hbij
     _ = Nat.card ((g - C a * h).roots.toFinset : Finset k) :=
         Nat.card_congr ((Equiv.refl k).subtypeEquiv fun x => by

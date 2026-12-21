@@ -89,7 +89,7 @@ theorem h1_eventually_exp (d : ℕ) :
           gcongr
           have := Real.add_one_le_exp (1 : ℝ)
           linarith
-      _ = Real.exp n := by rw [← Real.exp_nat_mul]; simp
+      _ = Real.exp n := by rw [← Real.exp_natCast_mul]; simp
   have hlhs : (4 * d * ⌈(4 : ℝ) ^ (n + 1) / (36 / 10 : ℝ) ^ n⌉₊ : ℝ) ≤
       Real.exp n * Real.exp n := by
     have hd0 : (0 : ℝ) ≤ d := Nat.cast_nonneg d

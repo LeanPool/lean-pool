@@ -197,7 +197,7 @@ theorem cv_lipschitz_smul {E F : Type*} [PseudoMetricSpace E] [SeminormedAddComm
       calc |θ y - θ z| * ‖g y‖ ≤ (Lθ * dist y z) * B :=
             mul_le_mul hθd (hgS y hy) (norm_nonneg _) (by positivity)
         _ ≤ (Lg + Lθ * B) * dist y z := by
-            have h1 : (0 : ℝ) ≤ Lg * dist y z := mul_nonneg Lg.2 dist_nonneg
+            have h1 : (0 : ℝ) ≤ Lg * dist y z := mul_nonneg Lg.val_nonneg dist_nonneg
             nlinarith
     · rw [hθS y hy, hθS z hz, zero_smul, zero_smul, sub_zero, norm_zero]
       exact mul_nonneg (by positivity) dist_nonneg

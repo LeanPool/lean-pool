@@ -197,7 +197,7 @@ theorem measurableSet_disjointOccurrenceOn [Finite ι] {J : Type*} (s : Finset J
   classical
   let := Fintype.ofFinite ι
   have hfam := measurableSet_witnessFamily (ι := ι) (J := ↥s) (A := fun j : s => A j)
-    (fun j => hAm j j.2) (fun j => hA j j.2)
+    (fun j => hAm j j.property) (fun j => hA j j.property)
     (fun K => ∀ j l : s, j ≠ l → Disjoint (K j) (K l))
   have hset : disjointOccurrenceOn s A = {ω | ∃ K : s → Finset ι,
       (∀ j l : s, j ≠ l → Disjoint (K j) (K l)) ∧
@@ -206,8 +206,8 @@ theorem measurableSet_disjointOccurrenceOn [Finite ι] {J : Type*} (s : Finset J
     constructor
     · -- Restrict the family to `s`.
       rintro ⟨K, hK, hW⟩
-      exact ⟨fun j => K j, fun j l hjl => hK (j : J) j.2 (l : J) l.2 (fun h => hjl (Subtype.ext h)),
-        fun j => hW (j : J) j.2⟩
+      exact ⟨fun j => K j, fun j l hjl => hK (j : J) j.property (l : J) l.property (fun h => hjl (Subtype.ext h)),
+        fun j => hW (j : J) j.property⟩
     · -- Extend the family by the empty set off `s`.
       rintro ⟨K, hK, hW⟩
       have hext : ∀ j (hj : j ∈ s), (if h : j ∈ s then K ⟨j, h⟩ else ∅) = K ⟨j, hj⟩ :=

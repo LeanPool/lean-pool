@@ -417,10 +417,10 @@ theorem ray_chaudhuri_wilson {P B : Type*} [DecidableEq P] [Fintype B] (V : Fins
       have hb := congrFun hx b
       rw [← sum_coe_sort 𝒮]
       refine Eq.trans (sum_congr rfl fun S _ => ?_) hb
-      simp [y, S.2]
+      simp [y, S.property]
     funext S
-    have := hkey y hy S S.2
-    simpa [y, S.2] using this
+    have := hkey y hy S S.property
+    simpa [y, S.property] using this
   have := LinearMap.finrank_le_finrank_of_injective hinj
   simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_coe, h𝒮,
     card_powersetCard] at this

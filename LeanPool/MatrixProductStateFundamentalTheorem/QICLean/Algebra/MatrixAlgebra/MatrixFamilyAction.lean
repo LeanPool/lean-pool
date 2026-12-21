@@ -204,7 +204,7 @@ theorem burnside_matrix [NeZero D]
       -- Unfolding `Module.toModuleEnd` turns the left-hand side into the `R`-action on `V`.
       simpa [g, Module.toModuleEnd_apply, DistribSMul.toLinearMap_apply,
         Subalgebra.smul_def, Module.End.smul_def] using hv
-    simpa [hrf] using r.2
+    simpa [hrf] using r.property
   -- Transport back along `Matrix.toLinAlgEquiv'`.
   have hcomap : Subalgebra.comap φ R = algSpan A := by
     simpa [R] using

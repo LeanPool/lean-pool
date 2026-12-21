@@ -510,9 +510,9 @@ theorem nondivOp_add_smul {U : Set (EuclideanSpace ℝ (Fin d))} (hU : IsOpen U)
 theorem frontier_nonempty_of_isBounded (hd : 0 < d) {U : Set (EuclideanSpace ℝ (Fin d))}
     (hUb : Bornology.IsBounded U) (hUne : U.Nonempty) : (frontier U).Nonempty := by
   obtain ⟨x₁, hx₁⟩ := hUne
-  rw [Set.nonempty_iff_ne_empty, Ne, frontier_eq_empty_iff]
+  rw [Set.ne_empty_iff_nonempty, Ne, frontier_eq_empty_iff]
   rintro (h | h)
-  · exact (Set.nonempty_iff_ne_empty.mp ⟨x₁, hx₁⟩) h
+  · exact (Set.ne_empty_iff_nonempty.mp ⟨x₁, hx₁⟩) h
   · obtain ⟨R, hR⟩ := hUb.subset_closedBall (0 : EuclideanSpace ℝ (Fin d))
     have hR0 : 0 ≤ R := (norm_nonneg x₁).trans (by simpa using hR hx₁)
     have hmem : (R + 1) • e (⟨0, hd⟩ : Fin d) ∈ U := by rw [h]; exact Set.mem_univ _

@@ -62,7 +62,7 @@ namespace P2MW.S_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
 
 theorem solution (p : Nat.Primes) :
     ∃ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime (p : ℕ) := by
-  have hq : (p : ℕ).Prime := p.2
+  have hq : (p : ℕ).Prime := p.property
   set R : Subring (AlgebraicClosure ℚ) := ⊥ with hR
   have hqR : ¬IsUnit (((p : ℕ) : ℕ) : R) := by
     rw [isUnit_iff_exists_inv]
@@ -70,7 +70,7 @@ theorem solution (p : Nat.Primes) :
     have hy' : ((p : ℕ) : AlgebraicClosure ℚ) * (y : AlgebraicClosure ℚ) = 1 := by
       have := congrArg (R.subtype) hy
       simpa using this
-    obtain ⟨n, hn⟩ := Subring.mem_bot.mp y.2
+    obtain ⟨n, hn⟩ := Subring.mem_bot.mp y.property
     rw [← hn] at hy'
     have hqn : ((p : ℕ) : ℤ) * n = 1 := by
       have : ((((p : ℕ) : ℤ) * n : ℤ) : AlgebraicClosure ℚ) = ((1 : ℤ) : AlgebraicClosure ℚ) := by

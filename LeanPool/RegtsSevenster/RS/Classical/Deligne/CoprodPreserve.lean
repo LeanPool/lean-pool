@@ -79,7 +79,7 @@ noncomputable def liftToFinsetComparison
   change ((Sigma.desc fun y : S =>
       Sigma.ι (fun x : T =>
           (Discrete.functor fun z => G.obj (f z)).obj x)
-        ⟨y.1, h.down.down y.2⟩ :
+        ⟨y.val, h.down.down y.property⟩ :
       (∐ fun x : S =>
         (Discrete.functor fun z => G.obj (f z)).obj x) ⟶
       ∐ fun x : T =>
@@ -88,7 +88,7 @@ noncomputable def liftToFinsetComparison
     sigmaComparison G (fun x : S => (Discrete.functor f).obj x) ≫
       G.map ((Sigma.desc fun y : S =>
         Sigma.ι (fun x : T => (Discrete.functor f).obj x)
-          ⟨y.1, h.down.down y.2⟩ :
+          ⟨y.val, h.down.down y.property⟩ :
         (∐ fun x : S => (Discrete.functor f).obj x) ⟶
         ∐ fun x : T => (Discrete.functor f).obj x))
   apply Sigma.hom_ext
@@ -126,13 +126,13 @@ theorem preservesCoproduct_of_finite_and_filtered
       w := by
         intro S
         change ((Sigma.desc fun s : S =>
-            Sigma.ι (fun y => G.obj (f y)) s.1.as :
+            Sigma.ι (fun y => G.obj (f y)) s.val.as :
             (∐ fun x : S =>
               (Discrete.functor fun z => G.obj (f z)).obj x) ⟶
             ∐ fun y => G.obj (f y))) ≫ sigmaComparison G f =
           sigmaComparison G
               (fun x : S => (Discrete.functor f).obj x) ≫
-            G.map ((Sigma.desc fun s : S => Sigma.ι f s.1.as :
+            G.map ((Sigma.desc fun s : S => Sigma.ι f s.val.as :
               (∐ fun x : S => (Discrete.functor f).obj x) ⟶
                 ∐ f))
         apply Sigma.hom_ext

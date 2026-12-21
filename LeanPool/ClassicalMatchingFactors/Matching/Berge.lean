@@ -129,8 +129,8 @@ private lemma oddCount_aug_augSet (G : SimpleGraph V) (U : Set V) (d : ℕ) :
     oddCount (aug G d) (augSet U d) = oddCount G U := by
   let f : ((⊤ : G.Subgraph).deleteVerts U).verts →
       ((⊤ : (aug G d).Subgraph).deleteVerts (augSet U d)).verts :=
-    fun a => ⟨Sum.inl a.1, by
-      have := a.2
+    fun a => ⟨Sum.inl a.val, by
+      have := a.property
       simp only [Subgraph.deleteVerts_verts, Subgraph.verts_top, Set.mem_sdiff, Set.mem_univ,
         true_and, augSet, Set.mem_union, Set.mem_image, Sum.inl.injEq, exists_eq_right,
         Set.mem_range, reduceCtorEq, exists_false, or_false] at this ⊢

@@ -36,22 +36,22 @@ theorem IsCompact.secondCountableTopology {Z : Type*} [TopologicalSpace Z] {K : 
     (hK : IsCompact K)
     (hloc : ∀ z ∈ K, ∃ U : Set Z, z ∈ U ∧ IsOpen U ∧ SecondCountableTopology U) :
     SecondCountableTopology K := by
-  choose U hzU hUo hUsc using fun z : K ↦ hloc z z.2
+  choose U hzU hUo hUsc using fun z : K ↦ hloc z z.property
   obtain ⟨t, ht⟩ := hK.elim_finite_subcover U hUo fun x hx ↦
     mem_iUnion.2 ⟨⟨x, hx⟩, hzU ⟨x, hx⟩⟩
   -- cover the subtype `↥K` by the preimages of the finitely many `U i`, `i ∈ t`
   have : ∀ i : t, SecondCountableTopology
-      (Subtype.val ⁻¹' U i.1 : Set K) := by
+      (Subtype.val ⁻¹' U i.val : Set K) := by
     intro i
-    have := hUsc i.1
+    have := hUsc i.val
     exact (Topology.IsEmbedding.subtypeVal.restrictPreimage
-      (U i.1)).secondCountableTopology
+      (U i.val)).secondCountableTopology
   refine TopologicalSpace.secondCountableTopology_of_countable_cover
-    (U := fun i : t ↦ (Subtype.val ⁻¹' U i.1 : Set K))
-    (fun i ↦ (hUo i.1).preimage continuous_subtype_val) ?_
+    (U := fun i : t ↦ (Subtype.val ⁻¹' U i.val : Set K))
+    (fun i ↦ (hUo i.val).preimage continuous_subtypeVal) ?_
   ext x
   simp only [mem_iUnion, mem_preimage, mem_univ, iff_true]
-  obtain ⟨i, hit, hxi⟩ := mem_iUnion₂.1 (ht x.2)
+  obtain ⟨i, hit, hxi⟩ := mem_iUnion₂.1 (ht x.property)
   exact ⟨⟨i, hit⟩, hxi⟩
 
 /-- A countable family of second-countable open sets covering `Z` makes `Z`
@@ -61,11 +61,11 @@ theorem secondCountableTopology_of_countable_setCover {Z : Type*} [TopologicalSp
     (hsc : ∀ U ∈ 𝒰, SecondCountableTopology U) (hcov : ⋃₀ 𝒰 = univ) :
     SecondCountableTopology Z := by
   have : Countable ↥𝒰 := hct.to_subtype
-  have : ∀ U : ↥𝒰, SecondCountableTopology U.1 := fun U ↦ hsc U.1 U.2
+  have : ∀ U : ↥𝒰, SecondCountableTopology U.val := fun U ↦ hsc U.val U.property
   have hcov' : ⋃ U : ↥𝒰, (U : Set Z) = univ := by
     rw [← sUnion_eq_iUnion, hcov]
   exact TopologicalSpace.secondCountableTopology_of_countable_cover
-    (U := fun U : ↥𝒰 ↦ U.1) (fun U ↦ ho U.1 U.2) hcov'
+    (U := fun U : ↥𝒰 ↦ U.val) (fun U ↦ ho U.val U.property) hcov'
 
 /-- ccc: in a second-countable space, every pairwise-disjoint family of nonempty
 open sets is countable. -/

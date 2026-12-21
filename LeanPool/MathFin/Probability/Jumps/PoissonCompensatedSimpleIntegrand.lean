@@ -119,7 +119,7 @@ def levySimpleModule (N : PoissonRandomMeasure P ν) :
   add_mem' := by
     intro V W hV hW
     refine ⟨fun b hb => ?_, fun b hb => ?_, fun b hb => ?_, ?_⟩
-    · rw [Finsupp.add_apply]; exact (hV.measurable_coe b).add (hW.measurable_coe b)
+    · rw [add_apply]; exact (hV.measurable_coe b).add (hW.measurable_coe b)
     · rcases Finset.mem_union.mp (Finsupp.support_add hb) with h | h
       · exact hV.markMeasurable b h
       · exact hW.markMeasurable b h
@@ -129,18 +129,18 @@ def levySimpleModule (N : PoissonRandomMeasure P ν) :
     · obtain ⟨Cv, _, hCv⟩ := hV.bound_coe
       obtain ⟨Cw, _, hCw⟩ := hW.bound_coe
       refine ⟨Cv + Cw, fun b _ ω => ?_⟩
-      rw [Finsupp.add_apply, Pi.add_apply, abs_le]
+      rw [add_apply, Pi.add_apply, abs_le]
       have hx := abs_le.mp (hCv b ω); have hy := abs_le.mp (hCw b ω)
       constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]
   smul_mem' := by
     intro c V hV
     refine ⟨fun b hb => ?_, fun b hb => ?_, fun b hb => ?_, ?_⟩
-    · rw [Finsupp.smul_apply]; exact (hV.measurable_coe b).const_smul c
+    · rw [smul_apply]; exact (hV.measurable_coe b).const_smul c
     · exact hV.markMeasurable b (Finsupp.support_smul hb)
     · exact hV.markFinite b (Finsupp.support_smul hb)
     · obtain ⟨C, _, hC⟩ := hV.bound_coe
       refine ⟨|c| * C, fun b _ ω => ?_⟩
-      rw [Finsupp.smul_apply, Pi.smul_apply, smul_eq_mul, abs_mul]
+      rw [smul_apply, Pi.smul_apply, smul_eq_mul, abs_mul]
       exact mul_le_mul_of_nonneg_left (hC b ω) (abs_nonneg c)
 
 @[simp] lemma mem_levySimpleModule {N : PoissonRandomMeasure P ν}

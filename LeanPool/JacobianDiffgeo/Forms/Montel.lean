@@ -106,7 +106,7 @@ theorem isCompact_closure_montelFamily {Ω K : Set ℂ} (hΩ : IsOpen Ω) (hK : 
     · -- pointwise range containment
       rintro f x ⟨f₀, ⟨g, -, hbd, hfg⟩, rfl⟩
       rw [mem_closedBall_zero_iff, hEapp, hfg x]
-      exact hbd x (hKΩ x.2)
+      exact hbd x (hKΩ x.property)
     · -- equicontinuity from the interior Lipschitz estimate
       intro x₀
       rw [Metric.equicontinuousAt_iff]
@@ -118,7 +118,7 @@ theorem isCompact_closure_montelFamily {Ω K : Set ℂ} (hΩ : IsOpen Ω) (hK : 
       have hdist : dist (x : ℂ) (x₀ : ℂ) ≤ δ / 2 := by
         rw [← Subtype.dist_eq]
         exact ((lt_min_iff.mp hx).1).le
-      have hlip := norm_sub_le_of_bounded_of_cthickening_subset hΩ hδ hsub hg hbd x₀.2 hdist
+      have hlip := norm_sub_le_of_bounded_of_cthickening_subset hΩ hδ hsub hg hbd x₀.property hdist
       have hstep : dist (g (x : ℂ)) (g (x₀ : ℂ)) ≤ L * dist x x₀ := by
         rw [dist_eq_norm, Subtype.dist_eq, dist_eq_norm]
         exact hlip

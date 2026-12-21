@@ -178,8 +178,8 @@ theorem associatedFormProdDomain_relation_apply
     (j : V →L[Complex] X)
     (a : V →L[Complex] ComplexAntiDual V)
     (u : AssociatedFormProdDomain j a) (phi : V) :
-    a u.1.1 phi = inner Complex (j phi) u.1.2 :=
-  (mem_associatedFormProdDomain_iff_forall j a u.1).mp u.2 phi
+    a u.val.1 phi = inner Complex (j phi) u.val.2 :=
+  (mem_associatedFormProdDomain_iff_forall j a u.val).mp u.property phi
 
 /-- The physical embedding `(b,f) ↦ j b` from the ordinary-product graph. -/
 def associatedFormProdEmbedding
@@ -205,12 +205,12 @@ theorem associatedFormProdEmbedding_injective
     (a : V →L[Complex] ComplexAntiDual V) :
     Function.Injective (associatedFormProdEmbedding j a) := by
   intro u v huv
-  have hb : u.1.1 = v.1.1 := by
+  have hb : u.val.1 = v.val.1 := by
     apply hj
     simpa [associatedFormProdEmbedding] using huv
-  have hu := (mem_associatedFormProdDomain_iff_forall j a u.1).mp u.2
-  have hv := (mem_associatedFormProdDomain_iff_forall j a v.1).mp v.2
-  have hf : u.1.2 = v.1.2 := by
+  have hu := (mem_associatedFormProdDomain_iff_forall j a u.val).mp u.property
+  have hv := (mem_associatedFormProdDomain_iff_forall j a v.val).mp v.property
+  have hf : u.val.2 = v.val.2 := by
     apply associatedFormPivot_injective j hdense
     ext phi
     rw [associatedFormPivot_apply, associatedFormPivot_apply,
@@ -236,7 +236,7 @@ def associatedFormProdOperator
     (a : V →L[Complex] ComplexAntiDual V)
     (u : AssociatedFormProdDomain j a) :
     (associatedFormProdOperator j hj hdense a).embedding u =
-      j u.1.1 := by
+      j u.val.1 := by
   rfl
 
 /-- The action of the ordinary-product-norm associated operator is `u ↦ -u.1.2`. -/
@@ -245,7 +245,7 @@ def associatedFormProdOperator
     (hdense : DenseRange j)
     (a : V →L[Complex] ComplexAntiDual V)
     (u : AssociatedFormProdDomain j a) :
-    (associatedFormProdOperator j hj hdense a).op u = -u.1.2 := by
+    (associatedFormProdOperator j hj hdense a).op u = -u.val.2 := by
   rfl
 
 end ProdGraph

@@ -43,7 +43,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 omit [DecidableEq V] in
 /-- Counting the elements of a subtype with a property. -/
 theorem card_filter_subtype {q : V → Prop} [DecidablePred q] (p : V → Prop) [DecidablePred p] :
-    (univ.filter fun b : {w // q w} => p b.1).card = (univ.filter fun w => q w ∧ p w).card := by
+    (univ.filter fun b : {w // q w} => p b.val).card = (univ.filter fun w => q w ∧ p w).card := by
   rw [← card_map (Function.Embedding.subtype q)]
   congr 1
   ext w
@@ -66,32 +66,32 @@ theorem eq_of_large_clique {c : V → V → ℕ} (hc : IsCoherent2 c) {κ : ℕ}
   have hdiag : ∀ y z, c z y = az → c z z = c x x := fun y z h => (hc.config h).2.2.1
   -- the design: points `C`, blocks the class of `x`
   let A : {b // c b b = c x x} → Finset {w // c w w = κ} :=
-    fun b => univ.filter fun y => c b.1 y.1 = az
+    fun b => univ.filter fun y => c b.val y.val = az
   set R := (univ.filter fun z => c z u = az).card
   set L := (univ.filter fun z => c z u = az ∧ c z v = az).card
   have hr : ∀ y : {w // c w w = κ}, (univ.filter fun b => y ∈ A b).card = R := by
     intro y
     have e1 : (univ.filter fun b : {b // c b b = c x x} => y ∈ A b).card =
-        (univ.filter fun z => c z y.1 = az).card := by
+        (univ.filter fun z => c z y.val = az).card := by
       simp only [A, mem_filter, mem_univ, true_and]
-      rw [card_filter_subtype (q := fun b => c b b = c x x) (fun z => c z y.1 = az)]
+      rw [card_filter_subtype (q := fun b => c b b = c x x) (fun z => c z y.val = az)]
       congr 1
       ext z
       simp only [mem_filter, mem_univ, true_and]
       exact ⟨fun h => h.2, fun h => ⟨hdiag _ _ h, h⟩⟩
     rw [e1]
-    have := hc.card_filter_pred (x := y.1) (y := y.1) (x' := u) (y' := u) (by rw [y.2, hu])
+    have := hc.card_filter_pred (x := y.val) (y := y.val) (x' := u) (y' := u) (by rw [y.property, hu])
       (fun _ b => b = az)
     simpa using this
   have hl : ∀ y y' : {w // c w w = κ}, y ≠ y' →
       (univ.filter fun b => y ∈ A b ∧ y' ∈ A b).card = L := by
     intro y y' hyy
-    have hne' : y.1 ≠ y'.1 := fun h => hyy (Subtype.ext h)
+    have hne' : y.val ≠ y'.val := fun h => hyy (Subtype.ext h)
     have e1 : (univ.filter fun b : {b // c b b = c x x} => y ∈ A b ∧ y' ∈ A b).card =
-        (univ.filter fun z => c y.1 z = c u x ∧ c z y'.1 = az).card := by
+        (univ.filter fun z => c y.val z = c u x ∧ c z y'.val = az).card := by
       simp only [A, mem_filter, mem_univ, true_and]
       rw [card_filter_subtype (q := fun b => c b b = c x x)
-        (fun z => c z y.1 = az ∧ c z y'.1 = az)]
+        (fun z => c z y.val = az ∧ c z y'.val = az)]
       congr 1
       ext z
       simp only [mem_filter, mem_univ, true_and]
@@ -104,8 +104,8 @@ theorem eq_of_large_clique {c : V → V → ℕ} (hc : IsCoherent2 c) {κ : ℕ}
       simp only [mem_filter, mem_univ, true_and]
       rw [← htr]
     rw [e1, e2]
-    have hcol : c y.1 y'.1 = c u v :=
-      hcl _ (by simpa using y.2) _ (by simpa using y'.2) _ (by simpa using hu) _
+    have hcol : c y.val y'.val = c u v :=
+      hcl _ (by simpa using y.property) _ (by simpa using y'.property) _ (by simpa using hu) _
         (by simpa using hv) hne' huv
     exact hc.card_filter_pred hcol (fun a b => a = c u x ∧ b = az)
   have hlr : L < R := by

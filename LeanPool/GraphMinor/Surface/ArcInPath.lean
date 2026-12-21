@@ -78,7 +78,7 @@ private theorem isAdmissible_sInter [T2Space X] {γ : 𝕀 → X} (hγ : Continu
     by_contra hall
     push Not at hall
     have hcomp : IsCompact (Icc p q) := isCompact_Icc
-    have hnon := hcomp.inter_iInter_nonempty (fun T : c => T.1) (fun T => (hc T.1 T.2).1) ?_
+    have hnon := hcomp.inter_iInter_nonempty (fun T : c => T.val) (fun T => (hc T.val T.property).1) ?_
     · obtain ⟨z, hz1, hz2⟩ := hnon
       have hz : z ∈ ⋂₀ c := mem_sInter.mpr fun T hT => mem_iInter.mp hz2 ⟨T, hT⟩
       have hzgap : z ∈ Ioo a b := ⟨lt_of_lt_of_le hp.1 hz1.1, lt_of_le_of_lt hz1.2 hq.2⟩
@@ -95,23 +95,23 @@ private theorem isAdmissible_sInter [T2Space X] {γ : 𝕀 → X} (hγ : Continu
         obtain ⟨z, hz1, hz2⟩ := ih
         by_cases hs : s = ∅
         · subst hs
-          obtain ⟨z', hz'⟩ := hall T.1 T.2
+          obtain ⟨z', hz'⟩ := hall T.val T.property
           exact ⟨z', hz'.1, by simpa using hz'.2⟩
         · -- The smallest set in `s ∪ {T}` lies in all of them.
-          have hmin : ∃ T' ∈ c, (T' ⊆ T.1) ∧ ∀ W ∈ s, T' ⊆ W.1 := by
-            have : ∀ s : Finset c, ∃ T' ∈ c, (T' ⊆ T.1) ∧ ∀ W ∈ s, T' ⊆ W.1 := by
+          have hmin : ∃ T' ∈ c, (T' ⊆ T.val) ∧ ∀ W ∈ s, T' ⊆ W.val := by
+            have : ∀ s : Finset c, ∃ T' ∈ c, (T' ⊆ T.val) ∧ ∀ W ∈ s, T' ⊆ W.val := by
               intro s
               induction s using Finset.induction_on with
-              | empty => exact ⟨T.1, T.2, Subset.rfl, by simp⟩
+              | empty => exact ⟨T.val, T.property, Subset.rfl, by simp⟩
               | insert W s _ ih =>
                 obtain ⟨T', hT', h1, h2⟩ := ih
-                rcases hchain.total hT' W.2 with h | h
+                rcases hchain.total hT' W.property with h | h
                 · refine ⟨T', hT', h1, ?_⟩
                   intro W' hW'
                   rcases Finset.mem_insert.mp hW' with rfl | hW'
                   · exact h
                   · exact h2 W' hW'
-                · refine ⟨W.1, W.2, h.trans h1, ?_⟩
+                · refine ⟨W.val, W.property, h.trans h1, ?_⟩
                   intro W' hW'
                   rcases Finset.mem_insert.mp hW' with rfl | hW'
                   · exact Subset.rfl
@@ -184,9 +184,9 @@ private theorem exists_monotone_interval_collapse (Z : Set 𝕀) (hne : Z.Nonemp
   -- Between two points of `Z` lies a point of `S`.
   have hbetween : ∀ y y' : Z, y < y' → ∃ d ∈ S, y < d ∧ d < y' := by
     intro y y' hyy
-    obtain ⟨z, hz, h1, h2⟩ := hdense y.1 y.2 y'.1 y'.2 hyy
+    obtain ⟨z, hz, h1, h2⟩ := hdense y.val y.property y'.val y'.property hyy
     have hopen : IsOpen {w : Z | y < w ∧ w < y'} :=
-      isOpen_Ioo.preimage continuous_subtype_val
+      isOpen_Ioo.preimage continuous_subtypeVal
     obtain ⟨d, hd1, hd2⟩ := hSdense.inter_open_nonempty _ hopen ⟨⟨z, hz⟩, h1, h2⟩
     exact ⟨d, hd2, hd1.1, hd1.2⟩
   let D := S
@@ -197,37 +197,37 @@ private theorem exists_monotone_interval_collapse (Z : Set 𝕀) (hne : Z.Nonemp
     obtain ⟨d, hd, -⟩ := hbetween ⟨y, hy⟩ ⟨z, hz⟩ hyz
     exact ⟨⟨d, hd⟩⟩
   have : DenselyOrdered D := ⟨fun a b hab => by
-    obtain ⟨d, hd, h1, h2⟩ := hbetween a.1 b.1 hab
+    obtain ⟨d, hd, h1, h2⟩ := hbetween a.val b.val hab
     exact ⟨⟨d, hd⟩, h1, h2⟩⟩
   have : NoMaxOrder D := ⟨fun a => by
-    obtain ⟨z, hz, h⟩ := hmax a.1.1 a.1.2
-    obtain ⟨d, hd, h1, -⟩ := hbetween a.1 ⟨z, hz⟩ h
+    obtain ⟨z, hz, h⟩ := hmax a.val.val a.val.property
+    obtain ⟨d, hd, h1, -⟩ := hbetween a.val ⟨z, hz⟩ h
     exact ⟨⟨d, hd⟩, h1⟩⟩
   have : NoMinOrder D := ⟨fun a => by
-    obtain ⟨z, hz, h⟩ := hmin a.1.1 a.1.2
-    obtain ⟨d, hd, -, h2⟩ := hbetween ⟨z, hz⟩ a.1 h
+    obtain ⟨z, hz, h⟩ := hmin a.val.val a.val.property
+    obtain ⟨d, hd, -, h2⟩ := hbetween ⟨z, hz⟩ a.val h
     exact ⟨⟨d, hd⟩, h2⟩⟩
   let E := Ioo (0 : ℚ) 1
   have : Countable E := Subtype.countable
   have hEne : Nonempty E := ⟨⟨1 / 2, by norm_num, by norm_num⟩⟩
   have : DenselyOrdered E := ⟨fun a b hab => by
     obtain ⟨q, h1, h2⟩ := exists_between (show (a : ℚ) < b from hab)
-    exact ⟨⟨q, a.2.1.trans h1, h2.trans b.2.2⟩, h1, h2⟩⟩
+    exact ⟨⟨q, a.property.1.trans h1, h2.trans b.property.2⟩, h1, h2⟩⟩
   have : NoMaxOrder E := ⟨fun a => by
-    obtain ⟨q, h1, h2⟩ := exists_between a.2.2
-    exact ⟨⟨q, a.2.1.trans h1, h2⟩, h1⟩⟩
+    obtain ⟨q, h1, h2⟩ := exists_between a.property.2
+    exact ⟨⟨q, a.property.1.trans h1, h2⟩, h1⟩⟩
   have : NoMinOrder E := ⟨fun a => by
-    obtain ⟨q, h1, h2⟩ := exists_between a.2.1
-    exact ⟨⟨q, h1, h2.trans a.2.2⟩, h2⟩⟩
+    obtain ⟨q, h1, h2⟩ := exists_between a.property.1
+    exact ⟨⟨q, h1, h2.trans a.property.2⟩, h2⟩⟩
   obtain ⟨e⟩ : Nonempty (D ≃o E) := Order.iso_of_countable_dense D E
   -- The real value attached to a point of `D`.
   let v : D → ℝ := fun d => ((e d : ℚ) : ℝ)
   have hv0 : ∀ d, 0 ≤ v d := fun d => by
-    have := (e d).2.1
+    have := (e d).property.1
     simp only [v]
     exact_mod_cast this.le
   have hv1 : ∀ d, v d ≤ 1 := fun d => by
-    have := (e d).2.2
+    have := (e d).property.2
     simp only [v]
     exact_mod_cast this.le
   have hvmono : ∀ {a b : D}, a ≤ b → v a ≤ v b := fun {a b} h => by
@@ -267,13 +267,13 @@ private theorem exists_monotone_interval_collapse (Z : Set 𝕀) (hne : Z.Nonemp
   have hdenseimg : Dense (c '' Z) := by
     refine dense_of_exists_between fun a b hab => ?_
     obtain ⟨q, h1, h2⟩ := exists_rat_btwn (show (a : ℝ) < b from hab)
-    have hq0 : (0 : ℝ) < q := lt_of_le_of_lt a.2.1 h1
-    have hq1 : (q : ℝ) < 1 := lt_of_lt_of_le h2 b.2.2
+    have hq0 : (0 : ℝ) < q := lt_of_le_of_lt a.property.1 h1
+    have hq1 : (q : ℝ) < 1 := lt_of_lt_of_le h2 b.property.2
     have hq0' : (0 : ℚ) < q := by exact_mod_cast hq0
     have hq1' : q < (1 : ℚ) := by exact_mod_cast hq1
     let d : D := e.symm ⟨q, hq0', hq1'⟩
     have hdv : v d = q := by simp [v, d]
-    refine ⟨c ((d : Z) : 𝕀), ⟨_, (d : Z).2, rfl⟩, ?_, ?_⟩
+    refine ⟨c ((d : Z) : 𝕀), ⟨_, (d : Z).property, rfl⟩, ?_, ?_⟩
     · change (a : ℝ) < r _
       rw [hcD, hdv]
       exact h1
@@ -316,7 +316,7 @@ private theorem exists_monotone_interval_collapse (Z : Set 𝕀) (hne : Z.Nonemp
       · exact fun h => le_trans h hst.le
       · intro h
         by_contra hd
-        have hm : ((d : Z) : 𝕀) ∈ Ioc s t ∩ Z := ⟨⟨not_le.mp hd, h⟩, (d : Z).2⟩
+        have hm : ((d : Z) : 𝕀) ∈ Ioc s t ∩ Z := ⟨⟨not_le.mp hd, h⟩, (d : Z).property⟩
         rw [hgap] at hm
         exact hm
     rw [this]
@@ -568,21 +568,21 @@ theorem exists_arc_of_path [T2Space X] {γ : 𝕀 → X} (hγ : Continuous γ) (
     · by_contra hne
       exact absurd h (hlt t ht s hs hst (Ne.symm hne)).ne'
   let cT : T → 𝕀 := fun t => c t
-  have hcTc : Continuous cT := hcc.comp continuous_subtype_val
+  have hcTc : Continuous cT := hcc.comp continuous_subtypeVal
   have hcTs : Function.Surjective cT := fun r => by
     have : r ∈ c '' T := hcT ▸ mem_univ r
     obtain ⟨t, ht, rfl⟩ := this
     exact ⟨⟨t, ht⟩, rfl⟩
   have : CompactSpace T := isCompact_iff_compactSpace.mp hTcl.isCompact
   have hq : IsQuotientMap cT := hcTc.isClosedMap.isQuotientMap hcTc hcTs
-  let e : 𝕀 → X := fun r => γ (Classical.choose (hcTs r)).1
+  let e : 𝕀 → X := fun r => γ (Classical.choose (hcTs r)).val
   have hee : ∀ t : T, e (cT t) = γ t := fun t =>
-    hfib _ (Classical.choose (hcTs (cT t))).2 _ t.2 (Classical.choose_spec (hcTs (cT t)))
+    hfib _ (Classical.choose (hcTs (cT t))).property _ t.property (Classical.choose_spec (hcTs (cT t)))
   have hecont : Continuous e := by
     rw [hq.continuous_iff]
     have : e ∘ cT = fun t : T => γ t := funext hee
     rw [this]
-    exact hγ.comp continuous_subtype_val
+    exact hγ.comp continuous_subtypeVal
   refine ⟨e, hecont, ?_, ?_, ?_, ?_⟩
   · intro r r' h
     obtain ⟨s, rfl⟩ := hcTs r
@@ -599,10 +599,10 @@ theorem exists_arc_of_path [T2Space X] {γ : 𝕀 → X} (hγ : Continuous γ) (
       · have : z ∈ Ioo s t ∩ T := ⟨⟨hz1.1, hl⟩, hz2.1⟩
         rw [hgap] at this
         exact this
-    rcases lt_trichotomy s.1 t.1 with hst | hst | hst
-    · exact key _ _ s.2 t.2 hst h
+    rcases lt_trichotomy s.val t.val with hst | hst | hst
+    · exact key _ _ s.property t.property hst h
     · exact congrArg cT (Subtype.ext hst)
-    · exact (key _ _ t.2 s.2 hst h.symm).symm
+    · exact (key _ _ t.property s.property hst h.symm).symm
   · have := hee ⟨0, h0T⟩
     simpa [cT, hc0] using this
   · have := hee ⟨1, h1T⟩

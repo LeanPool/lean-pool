@@ -94,7 +94,7 @@ theorem exists_div_rep_or_inv_div_rep_of_ne_bot (P : Ideal (𝓞 F)) [P.IsPrime]
     ValuationRing.cond (algebraMap (𝓞 F) (Localization.AtPrime P) n)
       (algebraMap (𝓞 F) (Localization.AtPrime P) d)
   · obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective P.primeCompl c
-    have hsP : (s : 𝓞 F) ∉ P := s.2
+    have hsP : (s : 𝓞 F) ∉ P := s.property
     have hsF : algebraMap (𝓞 F) F (s : 𝓞 F) ≠ 0 := fun h0 =>
       hsP (by rw [show (s : 𝓞 F) = 0 from hφ (by rw [h0, map_zero])]; exact P.zero_mem)
     have key : algebraMap (𝓞 F) (Localization.AtPrime P) (n * a)
@@ -104,7 +104,7 @@ theorem exists_div_rep_or_inv_div_rep_of_ne_bot (P : Ideal (𝓞 F)) [P.IsPrime]
     obtain ⟨t, ht⟩ :=
       (IsLocalization.eq_iff_exists P.primeCompl (Localization.AtPrime P)).mp key
     have ht0 : (t : 𝓞 F) ≠ 0 :=
-      nonZeroDivisors.ne_zero (P.primeCompl_le_nonZeroDivisors t.2)
+      nonZeroDivisors.ne_zero (P.primeCompl_le_nonZeroDivisors t.property)
     have hEq : n * a = d * (s : 𝓞 F) := mul_left_cancel₀ ht0 ht
     have hF : algebraMap (𝓞 F) F n * algebraMap (𝓞 F) F a
         = algebraMap (𝓞 F) F d * algebraMap (𝓞 F) F (s : 𝓞 F) := by
@@ -117,7 +117,7 @@ theorem exists_div_rep_or_inv_div_rep_of_ne_bot (P : Ideal (𝓞 F)) [P.IsPrime]
     · refine Or.inl ⟨(s : 𝓞 F), a, haP, ?_⟩
       rw [← inv_inv x, hxinv, inv_div]
   · obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective P.primeCompl c
-    have hsP : (s : 𝓞 F) ∉ P := s.2
+    have hsP : (s : 𝓞 F) ∉ P := s.property
     have hsF : algebraMap (𝓞 F) F (s : 𝓞 F) ≠ 0 := fun h0 =>
       hsP (by rw [show (s : 𝓞 F) = 0 from hφ (by rw [h0, map_zero])]; exact P.zero_mem)
     have key : algebraMap (𝓞 F) (Localization.AtPrime P) (d * a)
@@ -127,7 +127,7 @@ theorem exists_div_rep_or_inv_div_rep_of_ne_bot (P : Ideal (𝓞 F)) [P.IsPrime]
     obtain ⟨t, ht⟩ :=
       (IsLocalization.eq_iff_exists P.primeCompl (Localization.AtPrime P)).mp key
     have ht0 : (t : 𝓞 F) ≠ 0 :=
-      nonZeroDivisors.ne_zero (P.primeCompl_le_nonZeroDivisors t.2)
+      nonZeroDivisors.ne_zero (P.primeCompl_le_nonZeroDivisors t.property)
     have hEq : d * a = n * (s : 𝓞 F) := mul_left_cancel₀ ht0 ht
     have hF : algebraMap (𝓞 F) F d * algebraMap (𝓞 F) F a
         = algebraMap (𝓞 F) F n * algebraMap (𝓞 F) F (s : 𝓞 F) := by
@@ -160,7 +160,7 @@ theorem M3dS12D0.d0 (A : ValuationSubring (AlgebraicClosure ℚ)) {q : ℕ} (hq 
     obtain ⟨y, hy⟩ :=
       (IsIntegrallyClosed.isIntegral_iff (R := A) (K := AlgebraicClosure ℚ)).mp hbA
     rw [← hy]
-    exact y.2
+    exact y.property
   by_cases ha0 : a = 0
   · refine ⟨0, 1, ?_, by simp [ha0]⟩
     rw [OneMemClass.coe_one, ValuationSubring.mem_nonunits_iff, map_one]
@@ -251,7 +251,7 @@ theorem solution (𝔔 : Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) [�
   obtain ⟨A, hOA, h𝔔A⟩ := Ideal.image_subset_nonunits_valuationSubring
     (A := (integralClosure ℤ (AlgebraicClosure ℚ)).toSubring) 𝔔 (Ideal.IsMaximal.ne_top ‹_›)
   have hmemA : ∀ b : integralClosure ℤ (AlgebraicClosure ℚ), (b : AlgebraicClosure ℚ) ∈ A :=
-    fun b => hOA b.2
+    fun b => hOA b.property
   have h𝔔nu : ∀ c ∈ 𝔔, (c : AlgebraicClosure ℚ) ∈ A.nonunits := fun c hc =>
     h𝔔A ⟨c, hc, rfl⟩
   have hA : A.LiesOverPrime q := by
@@ -323,7 +323,7 @@ theorem solution (𝔔 : Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) [�
   have hσinv : ∀ b : integralClosure ℤ (AlgebraicClosure ℚ),
       ∃ c ∈ 𝔔, (c : AlgebraicClosure ℚ) = σ⁻¹ b - b := by
     intro b
-    have hb' : IsIntegral ℤ (σ⁻¹ (b : AlgebraicClosure ℚ)) := map_isIntegral_int _ b.2
+    have hb' : IsIntegral ℤ (σ⁻¹ (b : AlgebraicClosure ℚ)) := map_isIntegral_int _ b.property
     obtain ⟨c, hc, hcb⟩ := hσ ⟨_, hb'⟩
     refine ⟨-c, 𝔔.neg_mem hc, ?_⟩
     rw [NegMemClass.coe_neg, hcb]
@@ -350,7 +350,7 @@ theorem solution (𝔔 : Ideal (integralClosure ℤ (AlgebraicClosure ℚ))) [�
     IsLocalRing.residue_def]
   apply Ideal.Quotient.eq.mpr
   rw [← ValuationSubring.coe_mem_nonunits_iff]
-  exact (key σ hσ a a.2).2
+  exact (key σ hσ a a.property).2
 
 end S_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
 end P2MW

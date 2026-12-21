@@ -148,7 +148,7 @@ theorem exists_inter_or_adj {B B' : Finset V} (hB : B ∈ 𝔅.members)
       (show b ∈ B from hb) (fun h => hdisj b' h hb')
   refine ⟨(↑x : V), hx, (↑y : V), ?_, hadj⟩
   have hyU : (↑y : V) ∈ B ∪ B' := by
-    have hy2 := y.2
+    have hy2 := y.property
     simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe] at hy2
     exact Finset.mem_union.mpr hy2
   rcases Finset.mem_union.mp hyU with h | h

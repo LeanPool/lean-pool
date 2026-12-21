@@ -99,7 +99,7 @@ lemma _root_.Subalgebra.centralizer_range_includeLeft_eq_center_tensorProduct [M
     | tmul b c =>
       simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.includeLeft_apply,
         Algebra.TensorProduct.map_tmul, coe_val, AlgHom.coe_id, id_eq,
-        Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one, Subalgebra.mem_center_iff.1 b.2 x]
+        Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one, Subalgebra.mem_center_iff.1 b.property x]
     | add y z hy hz => rw [map_add, mul_add, hy, hz, add_mul]
 
 /--

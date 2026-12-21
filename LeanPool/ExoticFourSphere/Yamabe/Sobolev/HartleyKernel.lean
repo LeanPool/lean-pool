@@ -34,7 +34,7 @@ lemma continuous_cas (n : ι → ℤ) : Continuous (cas n) :=
 lemma mFourier_twrap (n : ι → ℤ) (x : ι → ℝ) :
     mFourier n (torusQuotient x) =
       Complex.exp ((2 * π * ∑ i, (n i : ℝ) * x i : ℝ) * Complex.I) := by
-  simp only [mFourier, ContinuousMap.coe_mk, torusQuotient_apply, fourier_coe_apply]
+  simp only [mFourier, ContinuousMap.coe_mk, torusQuotient_apply, AddCircle.fourier_coe_apply]
   rw [← Complex.exp_sum]
   congr 1
   push_cast

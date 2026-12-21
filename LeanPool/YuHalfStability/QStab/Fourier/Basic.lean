@@ -397,7 +397,7 @@ theorem T_sgn (ρ : ℝ) (i : ι) (x : ι → Bool) : T ρ (fun y => sgn (y i)) 
 theorem E_sgn (i : ι) : E (fun x : ι → Bool => sgn (x i)) = 0 := by
   have h := E_chi_mul_chi ({i} : Finset ι) ∅
   simp only [chi_singleton, chi_empty, mul_one] at h
-  rw [h, ite_eq_right (Finset.singleton_ne_empty i)]
+  rw [h, ite_eq_right (Finset.singleton_nonempty i)]
 
 /-- Dictators are Boolean and balanced. -/
 theorem IsDictator.isBoolean_and_balanced {f : (ι → Bool) → ℝ} (hf : IsDictator f) :

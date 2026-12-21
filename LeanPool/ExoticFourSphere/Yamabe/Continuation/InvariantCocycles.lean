@@ -461,7 +461,7 @@ public theorem one_injective {E X : Type*} [TopologicalSpace E] [Group E] [IsTop
     map_zero])] at hz
   obtain ⟨b, hb⟩ := hz
   have fiber (x y : E) (h : q x = q y) : cochainComplex.point b x = cochainComplex.point b y := by
-    let u : C(q.ker, E) := ⟨fun k => x * k, continuous_const.mul continuous_subtype_val⟩
+    let u : C(q.ker, E) := ⟨fun k => x * k, continuous_const.mul continuous_subtypeVal⟩
     let v : C(q.ker, E) := .const _ x
     have eq : Q.comp u = Q.comp v := by
       ext k

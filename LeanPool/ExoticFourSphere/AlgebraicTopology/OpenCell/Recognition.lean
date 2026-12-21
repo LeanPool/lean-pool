@@ -73,17 +73,17 @@ theorem homeomorphic_of_compact_engulfing [SigmaCompactSpace X]
   let S := {p : (E → X) × ℝ // IsOpenEmbedding p.1 ∧ 0 < p.2}
   have rel (n : ℕ) (p : S) : ∃ q : S, p.val.2 < q.val.2 ∧ (n + 1 : ℕ) < q.val.2 ∧
       EqOn p.val.1 q.val.1 (ball 0 p.val.2) ∧ compactCovering X n ⊆ q.val.1 '' ball 0 q.val.2 := by
-    obtain ⟨g, r, hg, hr, hnr, hstable, hcover⟩ := step h p.2.1 p.2.2 ((n + 1 : ℕ) : ℝ)
+    obtain ⟨g, r, hg, hr, hnr, hstable, hcover⟩ := step h p.property.1 p.property.2 ((n + 1 : ℕ) : ℝ)
       (isCompact_compactCovering X n)
-    exact ⟨⟨(g, r), hg, p.2.2.trans hr⟩, hr, hnr, hstable.mono ball_subset_closedBall, hcover⟩
+    exact ⟨⟨(g, r), hg, p.property.2.trans hr⟩, hr, hnr, hstable.mono ball_subset_closedBall, hcover⟩
   choose Q Qlt Qbound Qstable Qcover using rel
   let U : ℕ → S := Nat.rec ⟨(f, 1), hf, zero_lt_one⟩ Q
-  refine Engulfing.homeoOfSeries (fun n => (U n).val.1) (fun n => (U n).2.1) (fun n => (U n).val.2)
+  refine Engulfing.homeoOfSeries (fun n => (U n).val.1) (fun n => (U n).property.1) (fun n => (U n).val.2)
     (monotone_nat_of_le_succ (fun n => (Qlt n (U n)).le)) ?_ (fun n => Qstable n (U n)) ?_
   · refine tendsto_atTop_mono (f := fun n : ℕ => (n : ℝ)) ?_ tendsto_natCast_atTop_atTop
     intro n
     cases n with
-    | zero => simpa using (U 0).2.2.le
+    | zero => simpa using (U 0).property.2.le
     | succ n => exact (Qbound n (U n)).le
   · apply iUnion_eq_univ_iff.mpr
     intro x

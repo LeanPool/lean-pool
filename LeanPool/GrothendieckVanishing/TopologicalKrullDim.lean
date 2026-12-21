@@ -141,7 +141,7 @@ theorem height_add_one_le_topologicalKrullDim_of_isClosed_of_ne_univ
   let T : IrreducibleCloseds X :=
     ⟨Set.univ, IrreducibleSpace.isIrreducible_univ X, isClosed_univ⟩
   set f : IrreducibleCloseds Y → IrreducibleCloseds X :=
-    IrreducibleCloseds.map (Subtype.val : Y → X) continuous_subtype_val
+    IrreducibleCloseds.map (Subtype.val : Y → X) continuous_subtypeVal
   have h_height_le : S.height ≤ (f S).height :=
     height_le_height_map_of_isInducing Topology.IsInducing.subtypeVal S
   have h_lt_top : f S < T := by
@@ -234,7 +234,7 @@ private theorem topologicalKrullDim_lt_of_add_one_le_of_lt_top {X Y : Type u}
           (((ydim : ℕ∞) : WithBot ℕ∞) < (((ydim + 1 : ℕ∞) : WithBot ℕ∞))) := by
         exact_mod_cast hy_lt
       have h' : (((ydim + 1 : ℕ∞) : WithBot ℕ∞) ≤ ((xdim : ℕ∞) : WithBot ℕ∞)) := by
-        simpa [WithBot.some_eq_coe] using h
+        simpa [WithBot.optionSome_eq_some] using h
       exact lt_of_lt_of_le hy_lt' h'
 
 /-- On an irreducible space, a proper closed subset with finite Krull dimension has

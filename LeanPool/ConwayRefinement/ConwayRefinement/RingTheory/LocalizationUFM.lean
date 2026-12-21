@@ -42,7 +42,7 @@ theorem exists_dvd_mul_of_dvd_algebraMap {p a : A}
   have hmap : algebraMap A B (a * v) = algebraMap A B (p * c₁) := by
     rw [map_mul, map_mul, hc, mul_assoc, hv]
   obtain ⟨w, hw⟩ := IsLocalization.exists_of_eq (M := S) hmap
-  refine ⟨(v : A) * (w : A), mul_mem v.2 w.2, ⟨c₁ * (w : A), ?_⟩⟩
+  refine ⟨(v : A) * (w : A), mul_mem v.property w.property, ⟨c₁ * (w : A), ?_⟩⟩
   calc a * ((v : A) * (w : A)) = (w : A) * (a * (v : A)) := by ac_rfl
     _ = (w : A) * (p * c₁) := hw
     _ = p * (c₁ * (w : A)) := by ac_rfl

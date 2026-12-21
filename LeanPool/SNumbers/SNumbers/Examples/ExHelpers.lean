@@ -84,7 +84,7 @@ lemma exists_mem_ker_coords {V : Submodule 𝕜 (Fin m → 𝕜)}
     LinearMap.ker_ne_bot_of_finrank_lt
       (by rwa [Module.finrank_pi, Fintype.card_coe])
   obtain ⟨z, hzmem, hz0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
-  refine ⟨(z : Fin m → 𝕜), z.2, fun h => hz0 (Submodule.coe_eq_zero.mp h), fun i hi => ?_⟩
+  refine ⟨(z : Fin m → 𝕜), z.property, fun h => hz0 (Submodule.coe_eq_zero.mp h), fun i hi => ?_⟩
   have hz : r z = 0 := LinearMap.mem_ker.mp hzmem
   have hzi := congrFun hz ⟨i, hi⟩
   simpa [hr, LinearMap.pi_apply, LinearMap.comp_apply, LinearMap.proj_apply,

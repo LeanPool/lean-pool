@@ -197,7 +197,7 @@ theorem theta_eq_zero_of_lt_criticalProb_holds : thetaEqZeroOfLtCriticalProb (V 
   by_contra hne
   have hpos : 0 < theta G x p := lt_of_le_of_ne measureReal_nonneg (Ne.symm hne)
   have hle : criticalProb G x ≤ p := by
-    refine csInf_le ⟨0, ?_⟩ (Or.inl ⟨p.2, by simpa using hpos⟩)
+    refine csInf_le ⟨0, ?_⟩ (Or.inl ⟨p.property, by simpa using hpos⟩)
     rintro q (⟨hq, -⟩ | hq)
     · exact hq.1
     · rw [Set.mem_singleton_iff] at hq

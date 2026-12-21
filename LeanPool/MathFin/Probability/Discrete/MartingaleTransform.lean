@@ -110,7 +110,7 @@ theorem condExp_inner_sub_eq_zero (hN : Martingale N 𝓖 μ) (hst : s ≤ t)
   have hcond0 : μ[fun ω ↦ N t ω - N s ω | 𝓖 s] =ᵐ[μ] 0 := by
     have hsub : μ[fun ω ↦ N t ω - N s ω | 𝓖 s] =ᵐ[μ] μ[N t | 𝓖 s] - μ[N s | 𝓖 s] :=
       condExp_sub (hN.integrable t) (hN.integrable s) _
-    have h1 : μ[N t | 𝓖 s] =ᵐ[μ] N s := hN.2 s t hst
+    have h1 : μ[N t | 𝓖 s] =ᵐ[μ] N s := hN.condExp_ae_eq s t hst
     have h2 : μ[N s | 𝓖 s] = N s :=
       condExp_of_stronglyMeasurable (𝓖.le s) (hN.1 s) (hN.integrable s)
     filter_upwards [hsub, h1] with ω hω h1ω

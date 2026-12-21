@@ -116,12 +116,12 @@ prefix:max "⇓" => toZFSet
 instance : ToV ZFSet.{0} := ⟨fun x => ⟨x⟩⟩
 
 instance structureZFSet {A : ZFSet.{0}} : 𝓛ZF.Structure A where
-  RelMap | .mem => fun x => (x 0).1 ∈ (x 1).1
+  RelMap | .mem => fun x => (x 0).val ∈ (x 1).val
 
-lemma mem_inside_ZFSet {A : ZFSet} {x y : A} : x ∈ y ↔ x.1 ∈ y.1 := Iff.rfl
+lemma mem_inside_ZFSet {A : ZFSet} {x y : A} : x ∈ y ↔ x.val ∈ y.val := Iff.rfl
 
 instance structureV : 𝓛ZF.Structure V where
-  RelMap | .mem => fun x => (x 0).1 ∈ (x 1).1
+  RelMap | .mem => fun x => (x 0).val ∈ (x 1).val
 
 /-- The `IsVonNeumann` type. -/
 @[class] inductive IsVonNeumann (α) [s : ZFStructure α]
@@ -171,7 +171,7 @@ instance : IsVonNeumannWithOmega V := .V rfl
 instance : ToV M where
   toV x := by
     split_vonNeumann hM
-    · exact ⟨x.1⟩
+    · exact ⟨x.val⟩
     · exact x
 
 namespace ToV
@@ -191,7 +191,7 @@ namespace ToV
   split_vonNeumann hM
   · exact ⟨
       fun h _ hy => h _ hy,
-      fun h y hy => h ⟨⇓y, isTransitive_vonNeumann _ _ x.2 hy⟩ hy
+      fun h y hy => h ⟨⇓y, isTransitive_vonNeumann _ _ x.property hy⟩ hy
     ⟩
   · exact Iff.rfl
 
@@ -205,7 +205,7 @@ namespace ToV
   split_vonNeumann hM
   · refine ⟨
       fun h y => ⟨fun hy => (h _).mp hy, fun hy => (h _).mpr hy⟩,
-      fun h y => ⟨fun hy => (h ⟨⇓y, isTransitive_vonNeumann _ _ x.2 hy⟩).mp hy, fun hy => ?_⟩
+      fun h y => ⟨fun hy => (h ⟨⇓y, isTransitive_vonNeumann _ _ x.property hy⟩).mp hy, fun hy => ?_⟩
     ⟩
     obtain ⟨z, hz⟩ := hp _ hy
     exact hz ▸ (h z).mpr (hz ▸ hy)
@@ -222,11 +222,11 @@ end ToV
 namespace ToZFSet
 
 @[toZFSet_simps high] lemma toZFSet_toV {x : M} : ⇓↓x = ⇓x := rfl
-@[toZFSet_simps] lemma toV_vonNeumann {μ} [Fact (IsSuccLimit μ)] {x : V_ μ} : ↓x = ⟨x.1⟩ := rfl
-@[toZFSet_simps] lemma toV_V {x : V} : ↓x = ⟨x.1⟩ := rfl
+@[toZFSet_simps] lemma toV_vonNeumann {μ} [Fact (IsSuccLimit μ)] {x : V_ μ} : ↓x = ⟨x.val⟩ := rfl
+@[toZFSet_simps] lemma toV_V {x : V} : ↓x = ⟨x.val⟩ := rfl
 @[toZFSet_simps] lemma toV_ZFSet {x : ZFSet} : ↓x = ⟨x⟩ := rfl
-@[toZFSet_simps] lemma toZFSet_vonNeumann {μ} [Fact (IsSuccLimit μ)] {x : V_ μ} : ⇓x = x.1 := rfl
-@[toZFSet_simps] lemma toZFSet_V {x : V} : ⇓x = x.1 := rfl
+@[toZFSet_simps] lemma toZFSet_vonNeumann {μ} [Fact (IsSuccLimit μ)] {x : V_ μ} : ⇓x = x.val := rfl
+@[toZFSet_simps] lemma toZFSet_V {x : V} : ⇓x = x.val := rfl
 @[toZFSet_simps] lemma «forall» {p : V → Prop} : (∀ x, p x) ↔ ∀ x : ZFSet, p ↓x := by aesop
 @[toZFSet_simps] lemma «exists» {p : V → Prop} : (∃ x, p x) ↔ ∃ x : ZFSet, p ↓x := by aesop
 
@@ -254,7 +254,7 @@ instance : Std.Refl (α := M) (· ⊆ ·) := by constructor; simp [Subset]
     convert_to ∀ z : V, z ∈ ↓x ↔ z ∈ ↓y
     · simp only [toZFSet_simps]
     · rwa [ToV.forall_mem_toV_iff]
-      exact fun z hz => ⟨⟨⇓z, isTransitive_vonNeumann _ _ y.2 hz⟩, rfl⟩
+      exact fun z hz => ⟨⟨⇓z, isTransitive_vonNeumann _ _ y.property hz⟩, rfl⟩
   · revert x y eq
     simpa only [toZFSet_simps] using fun _ _ => ZFSet.ext
 
@@ -276,7 +276,7 @@ lemma le_iff {x y : M} : x ≤ y ↔ ∀ ⦃z : M⦄, z ∈ x → z ∈ y := Iff
 lemma mem_of_le {x y z : M} (hsub : x ≤ y) (hz : z ∈ x) : z ∈ y := hsub hz
 lemma mem_coe {x y : M} : x ∈ (y : Set M) ↔ x ∈ y := SetLike.mem_coe
 lemma lt_iff_le_and_exists {x y : M} : x < y ↔ x ≤ y ∧ ∃ z ∈ y, z ∉ x :=
-  IsConcreteLE.lt_iff_le_and_exists
+  lt_iff_le_and_exists_mem_notMem
 
 @[toZFSet_simps] lemma ToZFSet.le (x y : M) : x ≤ y ↔ ⇓x ≤ ⇓y := by
   change x ⊆ y ↔ ⇓x ⊆ ⇓y
@@ -304,8 +304,8 @@ open Classical in
 lemma exists_separate (x : M) (p : M → Prop) : IsSet {y | y ∈ x ∧ p y} := by
   rw [isSet_iff_exists_set]
   split_vonNeumann hM
-  · refine ⟨⟨x.1.sep fun y => if hy : y ∈ V_ μ then p ⟨y, hy⟩ else True, ?_⟩, ?_⟩
-    · exact mem_vonNeumann_of_subset sep_subset x.2
+  · refine ⟨⟨x.val.sep fun y => if hy : y ∈ V_ μ then p ⟨y, hy⟩ else True, ?_⟩, ?_⟩
+    · exact mem_vonNeumann_of_subset sep_subset x.property
     · simp [toZFSet_simps]
   · revert x p
     simpa only [toZFSet_simps] using fun x p =>
@@ -363,7 +363,7 @@ lemma mem_vonNeumann_union {μ} {x y : ZFSet} (hx : x ∈ V_ μ) (hy : y ∈ V_ 
 @[realize] lemma powerset.eu (x : M) : IsSet {y | y ⊆ x} := by
   rw [isSet_iff]
   split_vonNeumann hM
-  · exact ⟨⟨powerset x, mem_vonNeumann_powerset hμ x.2⟩, by simp [toZFSet_simps]⟩
+  · exact ⟨⟨powerset x, mem_vonNeumann_powerset hμ x.property⟩, by simp [toZFSet_simps]⟩
   · revert x
     simpa only [toZFSet_simps] using fun x => ⟨x.powerset, by simp⟩
 
@@ -379,13 +379,13 @@ prefix:max "𝓟 " => powerset
   · intro z hz
     split_vonNeumann hM
     · simp only [toZFSet_simps] at hz
-      exact ⟨⟨_, mem_vonNeumann_of_subset hz x.2⟩, rfl⟩
+      exact ⟨⟨_, mem_vonNeumann_of_subset hz x.property⟩, rfl⟩
     · exact ⟨z, rfl⟩
 
 @[realize] lemma singleton.eu (x : M) : IsSet {y | y = x} := by
   rw [isSet_iff]
   split_vonNeumann hM
-  · refine ⟨⟨{x.1}, mem_vonNeumann_singleton hμ x.2⟩, ?_⟩
+  · refine ⟨⟨{x.val}, mem_vonNeumann_singleton hμ x.property⟩, ?_⟩
     simp only [toZFSet_simps]
     simp
   · revert x
@@ -394,7 +394,7 @@ prefix:max "𝓟 " => powerset
 @[realize] lemma insert.eu (x y : M) : IsSet {z | z = x ∨ z ∈ y} := by
   rw [isSet_iff]
   split_vonNeumann hM
-  · refine ⟨⟨{x.1} ∪ y.1, mem_vonNeumann_union (mem_vonNeumann_singleton hμ x.2) y.2⟩, ?_⟩
+  · refine ⟨⟨{x.val} ∪ y.val, mem_vonNeumann_union (mem_vonNeumann_singleton hμ x.property) y.property⟩, ?_⟩
     simp only [toZFSet_simps]
     simp
   · revert x y
@@ -464,7 +464,7 @@ lemma singleton_subset_iff (x y : M) : {x} ⊆ y ↔ x ∈ y := by simp [Subset]
 
 lemma exists_toZFSet_of_mem {x : M} {y : ZFSet} (hy : y ∈ ⇓x) : ∃ z : M, ⇓z = y := by
   split_vonNeumann hM
-  · exact ⟨⟨_, isTransitive_vonNeumann _ _ x.2 hy⟩, rfl⟩
+  · exact ⟨⟨_, isTransitive_vonNeumann _ _ x.property hy⟩, rfl⟩
   · exact ⟨↓y, rfl⟩
 
 lemma exists_toV_of_mem {x : M} {y : V} (hy : y ∈ ↓x) : ∃ z : M, ↓z = y := by
@@ -543,14 +543,14 @@ lemma exists_minimal {p : M → Prop} : (∃! x, IsGLB {x | p x} x) ↔ ∃ x : 
 /-- The `enoughTransitive` declaration. -/
 def enoughTransitive (x : M) : {y : M // IsTransitive y ∧ x ⊆ y} := by
   split_vonNeumann hM
-  · refine ⟨⟨V_ x.1.rank, vonNeumann_mem_of_lt (mem_vonNeumann.mp x.2)⟩, ?_⟩
+  · refine ⟨⟨V_ x.val.rank, vonNeumann_mem_of_lt (mem_vonNeumann.mp x.property)⟩, ?_⟩
     simpa only [IsTransitive.toZFSet, toZFSet_simps]
       using ⟨isTransitive_vonNeumann _, subset_vonNeumann.mpr le_rfl⟩
-  · refine ⟨⟨V_ x.1.rank⟩, ?_⟩
+  · refine ⟨⟨V_ x.val.rank⟩, ?_⟩
     simpa only [IsTransitive.toZFSet, toZFSet_simps]
       using ⟨isTransitive_vonNeumann _, subset_vonNeumann.mpr le_rfl⟩
 
-lemma toZFSet_enoughTransitive {x : M} : ⇓(enoughTransitive x).1 = V_ (⇓x).rank := by
+lemma toZFSet_enoughTransitive {x : M} : ⇓(enoughTransitive x).val = V_ (⇓x).rank := by
   unfold enoughTransitive
   split_vonNeumann hM <;> rfl
 
@@ -763,7 +763,7 @@ lemma func_sub_pairs {A B f : M} (hf : IsFunc f ∧ Dom f = A ∧ Ran f ⊆ B) :
 
 /-- The `funcToSet` declaration. -/
 def funcToSet {A B : M} (f : A → B) : M :=
-  separate (Pairs A B) fun x => ∃ hx : fst x ∈ A, (f ⟨fst x, hx⟩).1 = snd x
+  separate (Pairs A B) fun x => ∃ hx : fst x ∈ A, (f ⟨fst x, hx⟩).val = snd x
 
 @[simp] lemma isFunc_funcToSet {A B : M} {f : A → B} : IsFunc (funcToSet f) := by
   simpa only [
@@ -776,24 +776,24 @@ def funcToSet {A B : M} (f : A → B) : M :=
 
 @[simp] lemma dom_funcToSet {A B : M} {f : A → B} : Dom (funcToSet f) = A := by
   simp only [Dom.eq_iff]
-  refine fun x => ⟨fun hx => ⟨(f ⟨x, hx⟩).1, ?_⟩, fun | ⟨y, hy⟩ => ?_⟩
+  refine fun x => ⟨fun hx => ⟨(f ⟨x, hx⟩).val, ?_⟩, fun | ⟨y, hy⟩ => ?_⟩
   · simp only [funcToSet, mem_separate_iff, Pairs.spec, fst_pair, snd_pair]
-    exact ⟨⟨isPair_pair, hx, (f ⟨x, hx⟩).2⟩, hx, trivial⟩
+    exact ⟨⟨isPair_pair, hx, (f ⟨x, hx⟩).property⟩, hx, trivial⟩
   · simp only [funcToSet, mem_separate_iff, Pairs.spec, fst_pair, snd_pair] at hy
     exact hy.2.1
 
 lemma mem_Ran_funcToSet_iff {A B : M} {f : A → B} :
-    ∀ y, y ∈ Ran (funcToSet f) ↔ ∃ x, ∃ hx : x ∈ A, (f ⟨x, hx⟩).1 = y := by
+    ∀ y, y ∈ Ran (funcToSet f) ↔ ∃ x, ∃ hx : x ∈ A, (f ⟨x, hx⟩).val = y := by
   simp only [funcToSet, Ran.spec, mem_separate_iff, Pairs.spec, fst_pair, snd_pair]
   intro y
   congr! 2 with x
   exact and_iff_right_iff_imp.mpr
-    fun | ⟨hx, eq⟩ => ⟨isPair_pair, hx, eq ▸ (f ⟨x, hx⟩).2⟩
+    fun | ⟨hx, eq⟩ => ⟨isPair_pair, hx, eq ▸ (f ⟨x, hx⟩).property⟩
 
 lemma ran_funcToSet_sub {A B : M} {f : A → B} : Ran (funcToSet f) ⊆ B := by
   simp only [Subset, mem_Ran_funcToSet_iff]
   rintro _ ⟨x, hx, ⟨_⟩⟩
-  exact (f ⟨x, hx⟩).2
+  exact (f ⟨x, hx⟩).property
 
 lemma funcToSet_mem_Func {A B : M} (f : A → B) : funcToSet f ∈ Func A B := by
   simpa only [Func.spec] using ⟨isFunc_funcToSet, dom_funcToSet, ran_funcToSet_sub⟩
@@ -803,30 +803,30 @@ lemma apply_mem_Ran {f x : M} (hf : IsFunc f) (hx : x ∈ Dom f) : apply f x ∈
 
 /-- The `setToFunc` declaration. -/
 def setToFunc {A B : M} (f : (Func A B : M)) : A → B := by
-  have hf := f.2
+  have hf := f.property
   erw [Func.spec] at hf
   exact fun | ⟨x, hx⟩ => ⟨apply f x, hf.2.2 (apply_mem_Ran hf.1 (hf.2.1.symm ▸ hx))⟩
 
 lemma apply_funcToSet {A B : M} (f : A → B) {x : M} (hx : x ∈ A) :
-    apply (funcToSet f) x = (f ⟨x, hx⟩).1 := by
+    apply (funcToSet f) x = (f ⟨x, hx⟩).val := by
   rw [funcToSet, apply.eq_iff]
   · simp only [mem_separate_iff, Pairs.spec, fst_pair, snd_pair]
-    exact ⟨⟨isPair_pair, hx, (f ⟨x, hx⟩).2⟩, hx, trivial⟩
+    exact ⟨⟨isPair_pair, hx, (f ⟨x, hx⟩).property⟩, hx, trivial⟩
   · exact isFunc_funcToSet
-  · simpa [Dom.spec, hx] using ⟨_, (f ⟨x, hx⟩).2, rfl⟩
+  · simpa [Dom.spec, hx] using ⟨_, (f ⟨x, hx⟩).property, rfl⟩
 
 lemma apply_funcToSet_rev {A B : M} (f : A → B) {x : A} :
-    (f x).1 = apply (funcToSet f) x.1 := by
+    (f x).val = apply (funcToSet f) x.val := by
   rw [apply_funcToSet]
 
 lemma setToFunc_funcToSet {A B : M} {f : A → B} :
     setToFunc ⟨funcToSet f, funcToSet_mem_Func f⟩ = f := by
   ext1 x
-  simp only [setToFunc, apply_funcToSet f x.2]
+  simp only [setToFunc, apply_funcToSet f x.property]
 
-lemma funcToSet_setToFunc {A B : M} (f : (Func A B : M)) : funcToSet (setToFunc f) = f.1 := by
+lemma funcToSet_setToFunc {A B : M} (f : (Func A B : M)) : funcToSet (setToFunc f) = f.val := by
   ext x
-  have hf := f.2
+  have hf := f.property
   erw [Func.spec] at hf
   simp only [funcToSet, setToFunc, mem_separate_iff] at ⊢
   refine ⟨fun | ⟨hx, hfst, hsnd⟩ => ?_, fun hx => ?_⟩
@@ -834,7 +834,7 @@ lemma funcToSet_setToFunc {A B : M} (f : (Func A B : M)) : funcToSet (setToFunc 
     rwa [apply.eq_iff _ _ hf.1 (hf.2.1.symm ▸ hfst), pair_eta hx.1] at hsnd
   · simp only [func_sub_pairs hf hx, exists_prop]
     have eta := pair_eta (hf.1.1 hx)
-    have fst_mem_dom : fst x ∈ Dom f.1 := by
+    have fst_mem_dom : fst x ∈ Dom f.val := by
         simpa only [Dom.spec] using ⟨snd x, eta.symm ▸ hx⟩
     have fst_mem_A := hf.2.1 ▸ fst_mem_dom
     simp only [fst_mem_A, apply.eq_iff _ _ hf.1 fst_mem_dom, eta, hx, and_true]
@@ -903,7 +903,7 @@ lemma nonempty_iff (x : M) : Nonempty x ↔ x ≠ ∅ := by
 
 lemma cardLE_iff (x y : M) : cardLE x y ↔ #x ≤ #y := by
   simpa only [cardLE, exists_func, isInjective_funcToSet, le_def]
-    using ⟨fun | ⟨f, hf⟩ => ⟨⟨f, hf⟩⟩, fun | ⟨f⟩ => ⟨f.1, f.2⟩⟩
+    using ⟨fun | ⟨f, hf⟩ => ⟨⟨f, hf⟩⟩, fun | ⟨f⟩ => ⟨f.toFun, f.inj'⟩⟩
 
 lemma ran_funcToSet_eq {A B : M} {f : A → B} : Ran (funcToSet f) = B ↔ Surjective f := by
   rw [SetTheory.ext_iff]
@@ -914,13 +914,13 @@ lemma ran_funcToSet_eq {A B : M} {f : A → B} : Ran (funcToSet f) = B ↔ Surje
   · subst eq
     exact Subtype.property _
   · obtain ⟨x, hx⟩ := h ⟨y, hy⟩
-    exact ⟨x.1, x.2, by rw [hx]⟩
+    exact ⟨x.val, x.property, by rw [hx]⟩
 
 lemma cardEq_iff (x y : M) : cardEq x y ↔ #x = #y := by
   simpa only [cardEq, exists_func, isInjective_funcToSet, ran_funcToSet_eq, Cardinal.eq]
     using ⟨
       fun | ⟨f, hf₁, hf₂⟩ => ⟨Equiv.ofBijective f ⟨hf₁, hf₂⟩⟩,
-      fun | ⟨f⟩ => ⟨f.1, f.injective, f.surjective⟩
+      fun | ⟨f⟩ => ⟨f.toFun, f.injective, f.surjective⟩
     ⟩
 
 lemma cardLT_iff (x y : M) : cardLT x y ↔ #x < #y := by
@@ -943,7 +943,7 @@ lemma mem_sSup_iff {C : Set M} {x : M} (hC : BddAbove C) : x ∈ sSup C ↔ ∃ 
     rw [this]
   · simp [C_cmp_empty, sSup_empty]
 
-lemma iUnion_funcToSet {A B : M} {f : A → B} : iUnion (funcToSet f) = ⨆ x : A, (f x).1 := by
+lemma iUnion_funcToSet {A B : M} {f : A → B} : iUnion (funcToSet f) = ⨆ x : A, (f x).val := by
   rw [iUnion.eq_iff]
   intro x
   erw [mem_sSup_iff]

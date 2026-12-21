@@ -63,7 +63,7 @@ include hf self in
 theorem approx {e : ℝ} (ep : 0 < e) : ∃ x : Box ι, dist (f x - x.val) 0 < e := by
   classical
   let g : Box ι → ι → ℝ := fun x => f x - x.val
-  have cg : Continuous g := hf.sub continuous_subtype_val
+  have cg : Continuous g := hf.sub continuous_subtypeVal
   obtain ⟨δ, dp, h⟩ := Metric.uniformContinuous_iff.mp
     (CompactSpace.uniformContinuous_of_continuous cg) e ep
   obtain ⟨m, hm⟩ := exists_nat_one_div_lt dp
@@ -109,7 +109,7 @@ theorem fixed [Finite ι] : ∃ x : Box ι, f x = x.val := by
   classical
   let _ : Fintype ι := Fintype.ofFinite _
   let g : Box ι → ℝ := fun x => dist (f x - x.val) 0
-  have cg : Continuous g := (hf.sub continuous_subtype_val).dist continuous_const
+  have cg : Continuous g := (hf.sub continuous_subtypeVal).dist continuous_const
   have z : (Set.univ : Set (Box ι)).Nonempty :=
     ⟨⟨0, le_refl _, fun _ => zero_le_one⟩, Set.mem_univ _⟩
   obtain ⟨x, _, best⟩ := isCompact_univ.exists_isMinOn z cg.continuousOn

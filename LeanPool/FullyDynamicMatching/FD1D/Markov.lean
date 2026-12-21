@@ -648,17 +648,17 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 omit [DecidableEq ι] in
 @[ext]
 theorem ext {m : ℕ} {x y : InventoryState ι m}
-    (h : ∀ i, x.1 i = y.1 i) : x = y :=
+    (h : ∀ i, x.val i = y.val i) : x = y :=
   Subtype.ext (funext h)
 
 instance (m : ℕ) : Fintype (InventoryState ι m) := by
   let encode : InventoryState ι m → (ι → Fin (m + 1)) := fun x i =>
-    ⟨x.1 i, by
+    ⟨x.val i, by
       rw [Nat.lt_succ_iff]
       calc
-        x.1 i ≤ ∑ j, x.1 j :=
+        x.val i ≤ ∑ j, x.val j :=
           Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
-        _ = m := x.2⟩
+        _ = m := x.property⟩
   exact Fintype.ofInjective encode fun x y h => by
     apply ext
     intro i
@@ -670,14 +670,14 @@ instance (m : ℕ) : DecidableEq (InventoryState ι m) :=
 /-- The count vector after deleting at `d` and arriving at `a`.
 If `d` is empty, this is defined to be the original state. -/
 def move {m : ℕ} (x : InventoryState ι m) (d a : ι) : InventoryState ι m :=
-  if hd : 0 < x.1 d then
-    let removed := Function.update x.1 d (x.1 d - 1)
+  if hd : 0 < x.val d then
+    let removed := Function.update x.val d (x.val d - 1)
     ⟨Function.update removed a (removed a + 1), by
       have hremoved : ∑ i, removed i = m - 1 := by
         rw [Finset.sum_update_of_mem (Finset.mem_univ d)]
         have hx :=
-          Finset.sum_erase_add Finset.univ x.1 (Finset.mem_univ d)
-        rw [x.2] at hx
+          Finset.sum_erase_add Finset.univ x.val (Finset.mem_univ d)
+        rw [x.property] at hx
         simp only [Finset.sdiff_singleton_eq_erase]
         omega
       rw [Finset.sum_update_of_mem (Finset.mem_univ a)]
@@ -687,22 +687,22 @@ def move {m : ℕ} (x : InventoryState ι m) (d a : ι) : InventoryState ι m :=
       simp only [Finset.sdiff_singleton_eq_erase]
       have hmpos : 0 < m := by
         calc
-          0 < x.1 d := hd
-          _ ≤ ∑ i, x.1 i :=
+          0 < x.val d := hd
+          _ ≤ ∑ i, x.val i :=
             Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ d)
-          _ = m := x.2
+          _ = m := x.property
       omega⟩
   else x
 
 @[simp]
 theorem move_empty {m : ℕ} (x : InventoryState ι m) {d a : ι}
-    (hd : x.1 d = 0) : move x d a = x := by
+    (hd : x.val d = 0) : move x d a = x := by
   simp [move, hd]
 
 @[simp]
 theorem move_self {m : ℕ} (x : InventoryState ι m) (d : ι) :
     move x d d = x := by
-  by_cases hd : 0 < x.1 d
+  by_cases hd : 0 < x.val d
   · rw [move, dite_eq_left hd]
     apply ext
     intro i
@@ -714,9 +714,9 @@ theorem move_self {m : ℕ} (x : InventoryState ι m) (d : ι) :
   · simp [move, hd]
 
 theorem move_apply_of_pos {m : ℕ} (x : InventoryState ι m) {d a i : ι}
-    (hd : 0 < x.1 d) :
-    (move x d a).1 i =
-      x.1 i + (if i = a then 1 else 0) - (if i = d then 1 else 0) := by
+    (hd : 0 < x.val d) :
+    (move x d a).val i =
+      x.val i + (if i = a then 1 else 0) - (if i = d then 1 else 0) := by
   rw [move, dite_eq_left hd]
   by_cases hia : i = a
   · subst i
@@ -740,8 +740,8 @@ structure DeletionRule (ι : Type*) [Fintype ι] (m : ℕ) where
   /-- Probability of deleting an item from each occupied inventory coordinate. -/
   prob : InventoryState ι m → ι → ℝ
   nonneg : ∀ x i, 0 ≤ prob x i
-  empty : ∀ x i, x.1 i = 0 → prob x i = 0
-  occupied_pos : ∀ x i, 0 < x.1 i → 0 < prob x i
+  empty : ∀ x i, x.val i = 0 → prob x i = 0
+  occupied_pos : ∀ x i, 0 < x.val i → 0 < prob x i
   sum_prob : ∀ x, ∑ i, prob x i = 1
 
 namespace DeletionRule
@@ -796,7 +796,7 @@ theorem kernel_apply (R : DeletionRule ι m) (x y : InventoryState ι m) :
 
 /-- Every legal delete/arrive move has positive one-step probability. -/
 theorem kernel_move_pos (R : DeletionRule ι m)
-    (x : InventoryState ι m) {d a : ι} (hd : 0 < x.1 d) :
+    (x : InventoryState ι m) {d a : ι} (hd : 0 < x.val d) :
     0 < R.kernel x (InventoryState.move x d a) := by
   classical
   let c : ℝ := 1 / Fintype.card ι

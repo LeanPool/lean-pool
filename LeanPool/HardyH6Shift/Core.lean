@@ -154,7 +154,7 @@ lemma norm_sq_le_circleAverage_poissonKernel_mul_norm_sq {R : ℝ} {w : ℂ} {h 
     rw [poissonKernel_eq_re_herglotzRieszKernel, ← abs_of_pos hR]
     exact Complex.continuous_re.comp_continuousOn (continuousOn_herglotzRieszKernel_sphere hnot)
   have hh_cont : ContinuousOn h (Metric.sphere 0 R) :=
-    hh.2.mono (sphere_subset_closedBall.trans_eq (closure_ball 0 hR.ne').symm)
+    hh.continuousOn.mono (sphere_subset_closedBall.trans_eq (closure_ball 0 hR.ne').symm)
   have hnonneg : 0 ≤ Real.circleAverage (fun z => poissonKernel 0 w z * ‖h z - h w‖ ^ 2) 0 R := by
     refine Real.circleAverage_nonneg_of_nonneg fun z hz => ?_
     rw [abs_of_pos hR] at hz
@@ -314,14 +314,14 @@ theorem circleAverage_norm_sq_mono {R r : ℝ} {h : ℂ → ℂ}
         exact pow_ne_zero 2 (norm_ne_zero_iff.mpr hne)
     have hh_circ : Continuous (fun φ : ℝ => h (circleMap 0 R φ)) := by
       have hsub : ContinuousOn h (Metric.sphere 0 R) :=
-        hh.2.mono (sphere_subset_closedBall.trans_eq (closure_ball 0 hR.ne').symm)
+        hh.continuousOn.mono (sphere_subset_closedBall.trans_eq (closure_ball 0 hR.ne').symm)
       exact hsub.comp_continuous (continuous_circleMap 0 R) (fun φ => by
         simp [abs_of_pos hR])
     exact hP_cont.mul ((hh_circ.comp continuous_snd).norm.pow 2)
   have h2pi_pos : (0 : ℝ) < 2 * π := by positivity
   have hLHS_int : IntervalIntegrable (fun θ => ‖h (circleMap 0 r θ)‖ ^ 2) volume 0 (2 * π) := by
     have hsub : ContinuousOn h (Metric.sphere 0 r) :=
-      hh.2.mono ((sphere_subset_closedBall.trans (closedBall_subset_closedBall hrR)).trans_eq
+      hh.continuousOn.mono ((sphere_subset_closedBall.trans (closedBall_subset_closedBall hrR)).trans_eq
         (closure_ball 0 hR.ne').symm)
     have hc : Continuous (fun θ : ℝ => ‖h (circleMap 0 r θ)‖ ^ 2) :=
       (hsub.comp_continuous (continuous_circleMap 0 r) (fun θ => by
@@ -400,7 +400,7 @@ theorem hardyNormPow_even_eq_circleMeanPow_one {f : ℂ → ℂ} (m : ℕ)
     (hf : DiffContOnCl ℂ f (Metric.ball 0 1)) :
     MemHardyP (2 * m) f ∧ hardyNormPow (2 * m) f = circleMeanPow f (2 * m) 1 := by
   have hfm : DiffContOnCl ℂ (fun z => f z ^ m) (Metric.ball 0 1) :=
-    ⟨hf.1.pow m, hf.2.pow m⟩
+    ⟨hf.differentiableOn.pow m, hf.continuousOn.pow m⟩
   have hpow : (fun z => ‖f z ^ m‖ ^ 2) = fun z => ‖f z‖ ^ (2 * m) := by
     ext z; rw [norm_pow, ← pow_mul, mul_comm]
   have hle : ∀ r ∈ Set.Ico (0 : ℝ) 1, circleMeanPow f (2 * m) r ≤ circleMeanPow f (2 * m) 1 := by
@@ -412,13 +412,13 @@ theorem hardyNormPow_even_eq_circleMeanPow_one {f : ℂ → ℂ} (m : ℕ)
     refine ⟨circleMeanPow f (2 * m) 1, ?_⟩
     rintro y ⟨r, hr, rfl⟩
     exact hle r hr
-  refine ⟨⟨hf.1, hbdd⟩, le_antisymm ?_ ?_⟩
+  refine ⟨⟨hf.differentiableOn, hbdd⟩, le_antisymm ?_ ?_⟩
   · refine csSup_le ⟨circleMeanPow f (2 * m) 0, ⟨0, by simp, rfl⟩⟩ ?_
     rintro y ⟨r, hr, rfl⟩
     exact hle r hr
   · have hcont_cl : ContinuousOn (fun z => ‖f z‖ ^ (2 * m)) (closedBall 0 1) := by
       have h2 : ContinuousOn f (closedBall 0 1) := by
-        simpa [closure_ball (0 : ℂ) one_ne_zero] using hf.2
+        simpa [closure_ball (0 : ℂ) one_ne_zero] using hf.continuousOn
       exact h2.norm.pow (2 * m)
     have hcont_r : ContinuousOn (circleMeanPow f (2 * m)) (Set.Icc (0 : ℝ) 1) := by
       change ContinuousOn (Real.circleAverage (fun z => ‖f z‖ ^ (2 * m)) 0) (Set.Icc (0 : ℝ) 1)

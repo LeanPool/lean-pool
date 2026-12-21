@@ -1408,7 +1408,7 @@ private theorem gaussianMellin_div_cpow
       rw [Complex.ofReal_inv]
       rfl
     _ = (p : ℂ) ^ b * (((a⁻¹ : ℝ) : ℂ)) ^ b :=
-      Complex.mul_cpow_ofReal_nonneg hp.le
+      Complex.ofReal_mul_cpow hp.le
         (inv_nonneg.mpr ha.le) b
     _ = (p : ℂ) ^ b * (a : ℂ) ^ (-b) := by
       rw [hinv]

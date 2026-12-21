@@ -192,9 +192,9 @@ theorem exists_good_refinement [CompactSpace X] (𝒰 : FinCover (⊤ : Opens X)
   choose i hi using fun x : X => 𝒰.covers x trivial
   choose V hVgood hVmem hVsub using
     fun x : X => exists_chartDisk_basis (x := x) (W := (𝒰.U (i x) : Set X))
-      ((𝒰.U (i x)).2.mem_nhds (hi x))
+      ((𝒰.U (i x)).is_open'.mem_nhds (hi x))
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
-    (fun x : X => (V x : Set X)) (fun x => (V x).2) (by
+    (fun x : X => (V x : Set X)) (fun x => (V x).is_open') (by
       intro x _
       exact mem_iUnion.2 ⟨x, hVmem x⟩)
   classical
@@ -214,9 +214,9 @@ theorem exists_good_refinement_closure [CompactSpace X] [T2Space X]
   choose i hi using fun x : X => 𝒰.covers x trivial
   choose V hVgood hVmem hVclosure hVcompact using
     fun x : X => exists_chartDisk_closure_basis (x := x) (W := (𝒰.U (i x) : Set X))
-      ((𝒰.U (i x)).2.mem_nhds (hi x))
+      ((𝒰.U (i x)).is_open'.mem_nhds (hi x))
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
-    (fun x : X => (V x : Set X)) (fun x => (V x).2) (by
+    (fun x : X => (V x : Set X)) (fun x => (V x).is_open') (by
       intro x _
       exact mem_iUnion.2 ⟨x, hVmem x⟩)
   classical
@@ -256,23 +256,23 @@ theorem exists_adapted_refinement [T1Space X] (𝒰 : FinCover Ω) (S : Finset X
   classical
   choose i hi using fun (p : X) (hp : p ∈ S) => 𝒰.covers p (hS p hp)
   set A : (↥(S : Finset X)) → Opens X :=
-    fun q => O (q : X) ⊓ 𝒰.U (i (q : X) q.2) ⊓ compOpens (S.erase (q : X)) with hA_def
+    fun q => O (q : X) ⊓ 𝒰.U (i (q : X) q.property) ⊓ compOpens (S.erase (q : X)) with hA_def
   set B : Fin 𝒰.n → Opens X := fun j => 𝒰.U j ⊓ compOpens S with hB_def
   set idxEquiv : Fin 𝒰.n ⊕ (↥(S : Finset X)) ≃ Fin (𝒰.n + S.card) :=
     (Equiv.sumCongr (Equiv.refl _) S.equivFin).trans finSumFinEquiv with hidx_def
   set Ucov : Fin (𝒰.n + S.card) → Opens X := fun k => Sum.elim B A (idxEquiv.symm k) with hU_def
   set τfun : Fin (𝒰.n + S.card) → Fin 𝒰.n :=
-    fun k => Sum.elim id (fun (q : ↥(S : Finset X)) => i (q : X) q.2) (idxEquiv.symm k)
+    fun k => Sum.elim id (fun (q : ↥(S : Finset X)) => i (q : X) q.property) (idxEquiv.symm k)
     with hτ_def
-  have hAle : ∀ q : ↥(S : Finset X), A q ≤ 𝒰.U (i (q : X) q.2) :=
+  have hAle : ∀ q : ↥(S : Finset X), A q ≤ 𝒰.U (i (q : X) q.property) :=
     fun q => le_trans inf_le_left inf_le_right
   have hBle : ∀ j : Fin 𝒰.n, B j ≤ 𝒰.U j := fun j => inf_le_left
   have hAleO : ∀ q : ↥(S : Finset X), A q ≤ O (q : X) := fun q => le_trans inf_le_left inf_le_left
   -- membership characterizations
   have hmemA : ∀ (q : ↥(S : Finset X)) (x : X), x ∈ A q ↔
-      x ∈ O (q : X) ∧ x ∈ 𝒰.U (i (q : X) q.2) ∧ x ∉ S.erase (q : X) := by
+      x ∈ O (q : X) ∧ x ∈ 𝒰.U (i (q : X) q.property) ∧ x ∉ S.erase (q : X) := by
     intro q x
-    change (x ∈ O (q:X) ∧ x ∈ 𝒰.U (i (q:X) q.2)) ∧ x ∈ compOpens (S.erase (q:X)) ↔ _
+    change (x ∈ O (q:X) ∧ x ∈ 𝒰.U (i (q:X) q.property)) ∧ x ∈ compOpens (S.erase (q:X)) ↔ _
     rw [mem_compOpens]
     tauto
   have hmemB : ∀ (j : Fin 𝒰.n) (x : X), x ∈ B j ↔ x ∈ 𝒰.U j ∧ x ∉ S := by

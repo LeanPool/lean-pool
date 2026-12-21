@@ -68,7 +68,7 @@ theorem exp_sq_le (ℓ : ℕ) (hℓ : 1 ≤ ℓ) :
   have h2 : Real.exp (-(((ℓ : ℝ) - 1) ^ 2)) ≤ Real.exp (-((ℓ : ℝ) - 1)) :=
     Real.exp_le_exp.2 (by linarith)
   have h3 : Real.exp (-((ℓ : ℝ) - 1)) = Real.exp 1 * (Real.exp (-1)) ^ ℓ := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; ring
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; ring
   have he1 : Real.exp (-1) ≤ qSeries := by
     unfold qSeries
     have : Real.exp (-1) ≤ (1 / 2 : ℝ) ^ (1 / 15 : ℝ) := by

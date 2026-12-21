@@ -203,7 +203,7 @@ theorem load_singleton (G : Map V) (n : V → I) (hn : Function.Injective n) (Q 
   have vol1 : vol n i ≤ 1 := by
     rw [vol_card]
     have : Subsingleton {v // n v = i} :=
-      ⟨fun x y => Subtype.ext (hn (x.2.trans y.2.symm))⟩
+      ⟨fun x y => Subtype.ext (hn (x.property.trans y.property.symm))⟩
     exact (Nat.card_eq_fintype_card (α := {v // n v = i})).le.trans
       (Fintype.card_le_one_iff_subsingleton.mpr inferInstance)
   have deg := degree_le G n i

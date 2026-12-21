@@ -127,10 +127,10 @@ subtype of a tournament, `Adj` is trichotomous, transitive and irreflexive, i.e.
 `IsStrictTotalOrder`. This makes precise the "`S` can be linearly ordered so all arrows point the
 same way" reading of `IsTransitiveOn`. -/
 theorem isStrictTotalOrder_subtype {G : Digraph V} {S : Set V} (hT : G.IsTournament)
-    (h : G.IsTransitiveOn S) : IsStrictTotalOrder S (fun a b : S => G.Adj a.1 b.1) where
+    (h : G.IsTransitiveOn S) : IsStrictTotalOrder S (fun a b : S => G.Adj a.val b.val) where
   trichotomous _ _ hab hba := Subtype.ext (by_contra fun hne => (hT.total_of_ne hne).elim hab hba)
-  trans a b c hab hbc := h a.2 b.2 c.2 hab hbc
-  irrefl a := hT.irrefl a.1
+  trans a b c hab hbc := h a.property b.property c.property hab hbc
+  irrefl a := hT.irrefl a.val
 
 /-! ### Out-set and in-set -/
 

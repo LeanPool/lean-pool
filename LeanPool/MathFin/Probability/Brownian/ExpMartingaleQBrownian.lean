@@ -418,8 +418,8 @@ theorem hasIndepIncrements_of_expMartingale (h : IsExpQMartingale Q 𝓕 Y T) :
   refine HasIndepIncrements.of_nat fun τ hτ _ ↦ iIndepFun_iff_finset.2 fun S ↦ ?_
   obtain ⟨N, hN⟩ := S.exists_nat_subset_range
   exact (increments_iIndepFun_of_expMartingale h (t := fun k ↦ (τ k : ℝ≥0))
-      (fun i j hij ↦ Subtype.coe_le_coe.mpr (hτ hij)) (fun k ↦ Set.mem_Iic.mp (τ k).2) N).precomp
-    (g := fun k : S ↦ (⟨k, Finset.mem_range.mp (hN k.2)⟩ : Fin N))
+      (fun i j hij ↦ Subtype.coe_le_coe.mpr (hτ hij)) (fun k ↦ Set.mem_Iic.mp (τ k).property) N).precomp
+    (g := fun k : S ↦ (⟨k, Finset.mem_range.mp (hN k.property)⟩ : Fin N))
     fun a b hab ↦ Subtype.ext (congrArg Fin.val hab)
 
 /-- **`Y` has the finite-dimensional laws of a Brownian motion on `[0,T]` under `Q`**: zero start,
@@ -449,7 +449,7 @@ theorem IsBrownianOn.congr_modification {Q : Measure Ω} {T : ℝ≥0} {X Y : �
   · rw [← hlaw hst htT]
     exact Measure.map_congr ((h t htT).sub (h s (hst.trans htT))).symm
   · exact iIndepFun.congr
-      (fun i ↦ (h (t i.succ) (t i.succ).2).sub (h (t i.castSucc) (t i.castSucc).2))
+      (fun i ↦ (h (t i.succ) (t i.succ).property).sub (h (t i.castSucc) (t i.castSucc).property))
       (hind n t ht)
 
 /-- **Brownian increment laws from an exponential martingale.** From the exponential-martingale

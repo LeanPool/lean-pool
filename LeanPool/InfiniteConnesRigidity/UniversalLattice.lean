@@ -5468,9 +5468,9 @@ private theorem suslinPolynomialSpecialLinearMap_comp
       suslinPolynomialSpecialLinearMap (g.comp f) x := by
   apply Matrix.SpecialLinearGroup.ext
   intro i j
-  change Polynomial.map g (Polynomial.map f (x.1 i j)) =
-    Polynomial.map (g.comp f) (x.1 i j)
-  exact Polynomial.map_map f g (x.1 i j)
+  change Polynomial.map g (Polynomial.map f (x.val i j)) =
+    Polynomial.map (g.comp f) (x.val i j)
+  exact Polynomial.map_map f g (x.val i j)
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 public

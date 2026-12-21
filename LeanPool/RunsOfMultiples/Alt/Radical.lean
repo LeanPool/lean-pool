@@ -84,7 +84,7 @@ lemma prod_card_primesUpTo_le {T : Finset ℕ} (hdiv : DivClosed T) (hshift : Sh
       T.card * b.primeFactors.card ^ b.primeFactors.card := by
   classical
   set P := b.primeFactors with hP
-  let G : Finset (P → ℕ) := Fintype.piFinset (fun p : P => primesUpTo p.1)
+  let G : Finset (P → ℕ) := Fintype.piFinset (fun p : P => primesUpTo p.val)
   let Φ : (P → ℕ) → ℕ := fun g => ∏ p : P, g p
   have hG : G.card = ∏ p ∈ P, (primesUpTo p).card := by
     simp only [G, Fintype.card_piFinset]
@@ -100,7 +100,7 @@ lemma prod_card_primesUpTo_le {T : Finset ℕ} (hdiv : DivClosed T) (hshift : Sh
     have hΦ : Φ g = 1 * ∏ p ∈ P, g' p := by
       rw [one_mul, ← prod_coe_sort P g']
       refine prod_congr rfl fun p _ => ?_
-      simp [g', p.2]
+      simp [g', p.property]
     rw [hΦ]
     refine box_mem hshift g' P (fun p hp => ?_) 1
       (by rw [one_mul]; exact prod_primeFactors_mem hdiv hb subset_rfl)

@@ -197,17 +197,17 @@ def IsLine {S : Type u} [TopologicalSpace S] (L : Set S) : Prop :=
 $f \colon [0, 1] \simeq_t L$ mapping $0$ to $u$ and $1$ to $v$.
 Graph Minors VII, Section 2 (page 214); Graph Minors XI, Section 3 (page 74). -/
 def IsLineWithEnds {S : Type u} [TopologicalSpace S] (L : Set S) (u v : S) : Prop :=
-  ∃ f : unitInterval ≃ₜ L, (f 0).1 = u ∧ (f 1).1 = v
+  ∃ f : unitInterval ≃ₜ L, (f 0).val = u ∧ (f 1).val = v
 
 /-- A line with specified ends is preconnected. -/
 theorem IsLineWithEnds.isPreconnected {S : Type*} [TopologicalSpace S] {L : Set S} {a b : S}
     (h : IsLineWithEnds L a b) : IsPreconnected L := by
   obtain ⟨f, -, -⟩ := h
-  have hL : range (fun t => (f t).1) = L :=
-    subset_antisymm (by rintro _ ⟨t, rfl⟩; exact (f t).2)
+  have hL : range (fun t => (f t).val) = L :=
+    subset_antisymm (by rintro _ ⟨t, rfl⟩; exact (f t).property)
       (fun x hx => ⟨f.symm ⟨x, hx⟩, by simp⟩)
   rw [← hL]
-  exact isPreconnected_range (continuous_subtype_val.comp f.continuous)
+  exact isPreconnected_range (continuous_subtypeVal.comp f.continuous)
 
 /-- The circle has a representative in each half-open interval of length one full turn. -/
 theorem exists_circleExp_mem_Ico (a : ℝ) (z : Circle) :
@@ -221,16 +221,16 @@ theorem IsLineWithEnds.image_under_injOn {S T : Type*} [TopologicalSpace S] [Top
     [T2Space T] {L : Set S} {u v : S} (hl : IsLineWithEnds L u v) {g : S → T}
     (hc : ContinuousOn g L) (hi : InjOn g L) : IsLineWithEnds (g '' L) (g u) (g v) := by
   obtain ⟨f, h0, h1⟩ := hl
-  let e : unitInterval → T := fun t => g (f t).1
+  let e : unitInterval → T := fun t => g (f t).val
   have hec : Continuous e :=
-    hc.comp_continuous (continuous_subtype_val.comp f.continuous) fun t => (f t).2
+    hc.comp_continuous (continuous_subtypeVal.comp f.continuous) fun t => (f t).property
   have hei : Function.Injective e := fun x y he =>
-    f.injective (Subtype.ext (hi (f x).2 (f y).2 he))
+    f.injective (Subtype.ext (hi (f x).property (f y).property he))
   have hr : range e = g '' L := by
     ext y
     constructor
     · rintro ⟨t, rfl⟩
-      exact ⟨_, (f t).2, rfl⟩
+      exact ⟨_, (f t).property, rfl⟩
     · rintro ⟨z, hz, rfl⟩
       exact ⟨f.symm ⟨z, hz⟩, by simp [e]⟩
   have hem := hec.isClosedEmbedding hei
@@ -242,9 +242,9 @@ theorem IsLineWithEnds.image_under_injOn {S T : Type*} [TopologicalSpace S] [Top
 
 /-- The points of a line other than its two endpoints are parameterized by `(0, 1)`. -/
 theorem line_interior_eq_image {S : Type u} [TopologicalSpace S] {L : Set S} {a b : S}
-    (f : unitInterval ≃ₜ L) (ha : (f 0).1 = a) (hb : (f 1).1 = b) :
-    L \ {a, b} = (fun t : ℝ ↦ (f (projIcc 0 1 zero_le_one t)).1) '' Ioo (0 : ℝ) 1 := by
-  let g : ℝ → S := fun t => (f (projIcc 0 1 zero_le_one t)).1
+    (f : unitInterval ≃ₜ L) (ha : (f 0).val = a) (hb : (f 1).val = b) :
+    L \ {a, b} = (fun t : ℝ ↦ (f (projIcc 0 1 zero_le_one t)).val) '' Ioo (0 : ℝ) 1 := by
+  let g : ℝ → S := fun t => (f (projIcc 0 1 zero_le_one t)).val
   change L \ {a, b} = g '' Ioo (0 : ℝ) 1
   ext x
   constructor
@@ -262,13 +262,13 @@ theorem line_interior_eq_image {S : Type u} [TopologicalSpace S] {L : Set S} {a 
       have := congrArg Subtype.val ht
       simp only [hb] at this
       simp [← this]
-    have h0 : (0 : ℝ) < t.1 := lt_of_le_of_ne t.2.1 fun h => ht0 (Subtype.ext h.symm)
-    have h1 : t.1 < 1 := lt_of_le_of_ne t.2.2 fun h => ht1 (Subtype.ext h)
-    refine ⟨t.1, ⟨h0, h1⟩, ?_⟩
-    have : projIcc (0 : ℝ) 1 zero_le_one t.1 = t := projIcc_val zero_le_one t
+    have h0 : (0 : ℝ) < t.val := lt_of_le_of_ne t.property.1 fun h => ht0 (Subtype.ext h.symm)
+    have h1 : t.val < 1 := lt_of_le_of_ne t.property.2 fun h => ht1 (Subtype.ext h)
+    refine ⟨t.val, ⟨h0, h1⟩, ?_⟩
+    have : projIcc (0 : ℝ) 1 zero_le_one t.val = t := projIcc_val zero_le_one t
     simp only [g, this, ht]
   · rintro ⟨t, ⟨h0, h1⟩, rfl⟩
-    have hmem : (f (projIcc 0 1 zero_le_one t)).1 ∈ L := (f _).2
+    have hmem : (f (projIcc 0 1 zero_le_one t)).val ∈ L := (f _).property
     refine ⟨hmem, ?_⟩
     have hp : projIcc (0 : ℝ) 1 zero_le_one t = ⟨t, h0.le, h1.le⟩ :=
       projIcc_of_mem zero_le_one ⟨h0.le, h1.le⟩
@@ -294,21 +294,21 @@ theorem IsLineWithEnds.isPathConnected_interior {S : Type u} [TopologicalSpace S
   obtain ⟨f, ha, hb⟩ := h
   rw [line_interior_eq_image f ha hb]
   exact ((convex_Ioo (0 : ℝ) 1).isPathConnected ⟨1 / 2, by norm_num, by norm_num⟩).image
-    (continuous_subtype_val.comp (f.continuous.comp continuous_projIcc))
+    (continuous_subtypeVal.comp (f.continuous.comp continuous_projIcc))
 
 /-- Each point of a line lies in the closure of its interior. -/
 theorem IsLineWithEnds.subset_closure_interior {S : Type u} [TopologicalSpace S]
     {L : Set S} {a b : S} (h : IsLineWithEnds L a b) : L ⊆ closure (L \ {a, b}) := by
   obtain ⟨f, ha, hb⟩ := h
-  let g : ℝ → S := fun t => (f (projIcc 0 1 zero_le_one t)).1
-  have hg : Continuous g := continuous_subtype_val.comp (f.continuous.comp continuous_projIcc)
+  let g : ℝ → S := fun t => (f (projIcc 0 1 zero_le_one t)).val
+  have hg : Continuous g := continuous_subtypeVal.comp (f.continuous.comp continuous_projIcc)
   rw [line_interior_eq_image f ha hb]
   change L ⊆ closure (g '' Ioo (0 : ℝ) 1)
   apply Subset.trans ?_ (image_closure_subset_closure_image hg)
   rw [closure_Ioo zero_ne_one]
   intro x hx
   obtain ⟨t, ht⟩ := f.surjective ⟨x, hx⟩
-  exact ⟨t.1, t.2, by simp only [g, projIcc_val, ht]⟩
+  exact ⟨t.val, t.property, by simp only [g, projIcc_val, ht]⟩
 
 /-- In a Hausdorff space a line is closed, and its endpoints lie in the closure of any set
 that covers its interior. -/
@@ -320,11 +320,11 @@ theorem IsLineWithEnds.isClosed_union_and_endpoints_mem_closure {X : Type u} [To
   have hclosure := hline.subset_closure_interior.trans (closure_mono hsub)
   refine ⟨?_, hclosure (Or.inr (Or.inl rfl)), hclosure (Or.inr (Or.inr rfl))⟩
   obtain ⟨f, _, _⟩ := hline
-  have hrange : range (fun u : unitInterval => (f u).1) = B ∪ {s, t} := by
+  have hrange : range (fun u : unitInterval => (f u).val) = B ∪ {s, t} := by
     ext x
-    exact ⟨fun ⟨u, hu⟩ => hu ▸ (f u).2, fun hx => ⟨f.symm ⟨x, hx⟩, by simp⟩⟩
+    exact ⟨fun ⟨u, hu⟩ => hu ▸ (f u).property, fun hx => ⟨f.symm ⟨x, hx⟩, by simp⟩⟩
   rw [← hrange]
-  exact (isCompact_range (continuous_subtype_val.comp f.continuous)).isClosed
+  exact (isCompact_range (continuous_subtypeVal.comp f.continuous)).isClosed
 
 /-- The set of ends of a line $L \subseteq \Sigma$.
 Graph Minors XI, Section 3 (page 74); Graph Minors XIX, Section 15 (page 381). -/
@@ -341,11 +341,11 @@ def IsOArc {S : Type u} [TopologicalSpace S] (F : Set S) : Prop :=
 theorem IsOArc.isPreconnected {S : Type*} [TopologicalSpace S] {F : Set S}
     (h : IsOArc F) : IsPreconnected F := by
   obtain ⟨f⟩ := h
-  have hF : range (fun t => (f t).1) = F :=
-    subset_antisymm (by rintro _ ⟨t, rfl⟩; exact (f t).2)
+  have hF : range (fun t => (f t).val) = F :=
+    subset_antisymm (by rintro _ ⟨t, rfl⟩; exact (f t).property)
       (fun x hx => ⟨f.symm ⟨x, hx⟩, by simp⟩)
   rw [← hF]
-  exact isPreconnected_range (continuous_subtype_val.comp f.continuous)
+  exact isPreconnected_range (continuous_subtypeVal.comp f.continuous)
 
 /-- An *$I$-arc* in $\Sigma$ is a subset $F \subseteq \Sigma$ homeomorphic to $[0, 1]$ with both
 ends in $\operatorname{bd}(\Sigma)$.
@@ -393,7 +393,7 @@ def Curve.support {S : Type u} [TopologicalSpace S] (f : Curve S) : Set S :=
 /-- The *interior* $f((0, 1))$ of a curve $f$ (paraphrasing Graph Minors VI, Section 4, page 123,
 and Graph Minors VII, Section 2, page 214). -/
 def Curve.interiorSupport {S : Type u} [TopologicalSpace S] (f : Curve S) : Set S :=
-  f '' {t : unitInterval | (0 : ℝ) < t.1 ∧ t.1 < 1}
+  f '' {t : unitInterval | (0 : ℝ) < t.val ∧ t.val < 1}
 
 /-- A curve $f$ is *internal* if its interior $f((0, 1))$ is disjoint from
 $\operatorname{bd}(\Sigma)$
@@ -475,7 +475,7 @@ theorem ClosedCurvesHomotopicIn.trans {S : Type u} [TopologicalSpace S]
       map_zero_left := fun x => Subtype.ext (h₂0 x)
       map_one_left := fun x => Subtype.ext (h₂1 x) }
   let H := H₁.trans H₂
-  refine ⟨⟨fun p => (H (p.2, p.1)).1, by fun_prop⟩, fun p => (H (p.2, p.1)).2, fun x => ?_,
+  refine ⟨⟨fun p => (H (p.2, p.1)).val, by fun_prop⟩, fun p => (H (p.2, p.1)).property, fun x => ?_,
     fun x => ?_⟩
   · have := H.map_zero_left x
     exact congrArg Subtype.val this
@@ -495,7 +495,7 @@ null-homotopic in $Z$.
 Graph Minors VII, Section 2 (page 214); Graph Minors XI, Section 3 (page 76). -/
 def IsNullHomotopicOArcIn {S : Type u} [TopologicalSpace S] (Z : Set S) (F : Set S) : Prop :=
   ∃ φ : Circle ≃ₜ F,
-    ClosedCurveIsNullHomotopicIn Z ⟨fun x => (φ x).1, continuous_subtype_val.comp φ.continuous⟩
+    ClosedCurveIsNullHomotopicIn Z ⟨fun x => (φ x).val, continuous_subtypeVal.comp φ.continuous⟩
 
 /-- An $O$-arc $F \subseteq \Sigma$ is *null-homotopic* in $\Sigma$ if it is null-homotopic in
 `Set.univ`.
@@ -813,10 +813,10 @@ inductive CurveTracesWalk {S : Type u} [TopologicalSpace S] (Γ : Drawing S) :
       (hlink : Γ.toGraph.IsLink e u v) (φ₁ φ₂ φ : Curve S)
       (hφ₁ : φ₁ 0 = u ∧ φ₁ 1 = v ∧ Set.range φ₁ ⊆ closure e)
       (hφ₂ : CurveTracesWalk Γ φ₂ W)
-      (hconcat : ∃ t₀ : unitInterval, (0 : ℝ) < t₀.1 ∧ t₀.1 < 1 ∧
+      (hconcat : ∃ t₀ : unitInterval, (0 : ℝ) < t₀.val ∧ t₀.val < 1 ∧
         φ 0 = u ∧ φ t₀ = v ∧ φ 1 = w ∧
-        (∀ x : unitInterval, x.1 ≤ t₀.1 → φ x ∈ closure e) ∧
-        (∀ x : unitInterval, t₀.1 ≤ x.1 → φ x ∈ Set.range φ₂)) :
+        (∀ x : unitInterval, x.val ≤ t₀.val → φ x ∈ closure e) ∧
+        (∀ x : unitInterval, t₀.val ≤ x.val → φ x ∈ Set.range φ₂)) :
       CurveTracesWalk Γ φ (.cons hlink W)
 
 /-- Two forests $H_1, H_2$ properly drawn on $\Sigma$ are *homotopic* if:

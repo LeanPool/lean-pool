@@ -248,7 +248,7 @@ theorem exists_mul_eq_of_range_le {L L' : Matrix m (Fin r) 𝕜}
     simpa using this
   have := congrArg LinearMap.toMatrix' hcomp
   rwa [← Matrix.toLin'_apply' L, ← Matrix.toLin'_apply' L', LinearMap.toMatrix'_comp,
-    LinearMap.toMatrix'_toLin', LinearMap.toMatrix'_toLin'] at this
+    Matrix.toMatrix'_mulVecLin, Matrix.toMatrix'_mulVecLin] at this
 
 omit [Fintype n] in
 /-- Left cancellation against an injective factor. -/

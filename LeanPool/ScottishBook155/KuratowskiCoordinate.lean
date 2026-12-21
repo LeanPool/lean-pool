@@ -47,7 +47,7 @@ theorem fullKuratowski_dist_le {P : Type u} [MetricSpace P] (base z w : P) :
     dist (fullKuratowski base z) (fullKuratowski base w) ≤ dist z w := by
   rw [dist_eq_norm]
   refine lp.norm_le_of_forall_le dist_nonneg fun u => ?_
-  simp only [lp.coeFn_sub, Pi.sub_apply, fullKuratowski_apply]
+  simp only [FunLike.coe_sub, Pi.sub_apply, fullKuratowski_apply]
   convert! abs_dist_sub_le z w u using 2
   ring
 
@@ -58,7 +58,7 @@ theorem fullKuratowski_isometry {P : Type u} [MetricSpace P] (base : P) :
   rw [dist_eq_norm]
   have heval := lp.norm_apply_le_norm ENNReal.top_ne_zero
     (fullKuratowski base z - fullKuratowski base w) z
-  simp only [lp.coeFn_sub, Pi.sub_apply, fullKuratowski_apply, dist_self,
+  simp only [FunLike.coe_sub, Pi.sub_apply, fullKuratowski_apply, dist_self,
     zero_sub, Real.norm_eq_abs] at heval
   calc
     dist z w = |-dist base z - (dist w z - dist base z)| := by

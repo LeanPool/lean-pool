@@ -116,14 +116,14 @@ private theorem all_bad_measureReal (μ : Measure ℝ) [IsProbabilityMeasure μ]
       (μ.real (Iio (-T))) ^ S.card := by
   classical
   let I := {w : Lattice // w ∈ S}
-  let coords : Environment → I → ℝ := fun ω i => ω i.1
+  let coords : Environment → I → ℝ := fun ω i => ω i.val
   let box : Set (I → ℝ) := Set.univ.pi fun _ => Iio (-T)
   have hcoords : Measurable coords := measurable_finite_environment_coordinates Subtype.val
   have hbox : MeasurableSet box := MeasurableSet.univ_pi fun _ => measurableSet_Iio
   have hpre : coords ⁻¹' box = {ω : Environment | ∀ w ∈ S, ω w < -T} := by
     ext ω
     simp only [coords, box, mem_preimage, mem_pi, mem_univ, true_implies, mem_Iio, mem_ofPred_eq]
-    exact ⟨fun h w hw => h ⟨w, hw⟩, fun h i => h i.1 i.2⟩
+    exact ⟨fun h w hw => h ⟨w, hw⟩, fun h i => h i.val i.property⟩
   rw [← hpre, ← map_measureReal_apply hcoords hbox]
   have hlaw : (environmentLaw μ).map coords = Measure.pi (fun _ : I => μ) :=
     environmentLaw_map_finite_coordinates μ Subtype.val Subtype.val_injective

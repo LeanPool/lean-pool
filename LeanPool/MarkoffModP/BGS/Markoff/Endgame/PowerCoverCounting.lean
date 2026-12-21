@@ -42,18 +42,18 @@ def powerTraceCoverEquivSigmaFibers
     (leftTrace : G → T) (rightTrace : H → T) (d e : ℕ) :
     powerTraceCoverSolutions leftTrace rightTrace d e ≃
       Σ s : powerTraceRangeSolutions leftTrace rightTrace d e,
-        ((powMonoidHom d : G →* G) ⁻¹' {(s.1.1 : G)} : Set G) ×
-          ((powMonoidHom e : H →* H) ⁻¹' {(s.1.2 : H)} : Set H) where
-  toFun z := ⟨⟨⟨⟨z.1.1 ^ d, ⟨z.1.1, by simp⟩⟩,
-      ⟨z.1.2 ^ e, ⟨z.1.2, by simp⟩⟩⟩, z.2⟩,
-    ⟨⟨z.1.1, by simp⟩, ⟨z.1.2, by simp⟩⟩⟩
-  invFun w := ⟨(w.2.1.1, w.2.2.1), by
-    have hx : (powMonoidHom d : G →* G) w.2.1.1 = (w.1.1.1 : G) := w.2.1.2
-    have hy : (powMonoidHom e : H →* H) w.2.2.1 = (w.1.1.2 : H) := w.2.2.2
-    change leftTrace (w.2.1.1 ^ d) = rightTrace (w.2.2.1 ^ e)
-    rw [show w.2.1.1 ^ d = w.1.1.1 by exact hx,
-      show w.2.2.1 ^ e = w.1.1.2 by exact hy]
-    exact w.1.2⟩
+        ((powMonoidHom d : G →* G) ⁻¹' {(s.val.1 : G)} : Set G) ×
+          ((powMonoidHom e : H →* H) ⁻¹' {(s.val.2 : H)} : Set H) where
+  toFun z := ⟨⟨⟨⟨z.val.1 ^ d, ⟨z.val.1, by simp⟩⟩,
+      ⟨z.val.2 ^ e, ⟨z.val.2, by simp⟩⟩⟩, z.property⟩,
+    ⟨⟨z.val.1, by simp⟩, ⟨z.val.2, by simp⟩⟩⟩
+  invFun w := ⟨(w.2.1.val, w.2.2.val), by
+    have hx : (powMonoidHom d : G →* G) w.2.1.val = (w.1.val.1 : G) := w.2.1.property
+    have hy : (powMonoidHom e : H →* H) w.2.2.val = (w.1.val.2 : H) := w.2.2.property
+    change leftTrace (w.2.1.val ^ d) = rightTrace (w.2.2.val ^ e)
+    rw [show w.2.1.val ^ d = w.1.val.1 by exact hx,
+      show w.2.2.val ^ e = w.1.val.2 by exact hy]
+    exact w.1.property⟩
   left_inv z := by rfl
   right_inv w := by
     rcases w with ⟨⟨⟨⟨sx, hsx⟩, ⟨sy, hsy⟩⟩, hs⟩,
@@ -66,11 +66,11 @@ def powerTraceCoverEquivSigmaFibers
 
 theorem natCard_powerMapFiber_eq_ker
     (d : ℕ) (x : (powMonoidHom d : G →* G).range) :
-    Nat.card ((powMonoidHom d : G →* G) ⁻¹' {x.1} : Set G) =
+    Nat.card ((powMonoidHom d : G →* G) ⁻¹' {x.val} : Set G) =
       Nat.card (powMonoidHom d : G →* G).ker := by
-  obtain ⟨a, ha⟩ := x.2
+  obtain ⟨a, ha⟩ := x.property
   have hset :
-      (powMonoidHom d : G →* G) ⁻¹' {x.1} =
+      (powMonoidHom d : G →* G) ⁻¹' {x.val} =
         (powMonoidHom d : G →* G) ⁻¹' {(powMonoidHom d) a} := by
     rw [ha]
   rw [hset]

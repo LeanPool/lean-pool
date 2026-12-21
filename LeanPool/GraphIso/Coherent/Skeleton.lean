@@ -158,10 +158,10 @@ theorem isCoherent2_restrict {c : V → V → ℕ} (hc : IsCoherent2 c) (κ : �
         (univ.filter fun z : {w // c w w = κ} => c a z = r ∧ c z b = s).card =
           (univ.filter fun z : V => c a z = r ∧ c z b = s ∧ c z z = κ).card := by
       intro a b
-      refine card_bij (fun z _ => z.1) ?_ ?_ ?_
+      refine card_bij (fun z _ => z.val) ?_ ?_ ?_
       · intro z hz
         simp only [mem_filter, mem_univ, true_and] at hz ⊢
-        exact ⟨hz.1, hz.2, z.2⟩
+        exact ⟨hz.1, hz.2, z.property⟩
       · intro z₁ _ z₂ _ e
         exact Subtype.ext e
       · intro z hz

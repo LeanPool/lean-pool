@@ -85,8 +85,8 @@ theorem exists_contDiff_eqOn_closure {E : Type*} [NormedAddCommGroup E] [NormedS
     ∃ W : E → ℝ, ContDiff ℝ ∞ W ∧ EqOn W V (closure K) := by
   classical
   choose ε hε hball using
-    (fun x : closure K => Metric.isOpen_iff.mp hU x.1 (hKU x.2))
-  let b : (i : closure K) → ContDiffBump i.1 :=
+    (fun x : closure K => Metric.isOpen_iff.mp hU x.val (hKU x.property))
+  let b : (i : closure K) → ContDiffBump i.val :=
     fun i =>
       { rIn := ε i / 4
         rOut := ε i / 2
@@ -96,12 +96,12 @@ theorem exists_contDiff_eqOn_closure {E : Type*} [NormedAddCommGroup E] [NormedS
           linarith }
   have hb : ∀ i : closure K, ContDiff ℝ ∞ (b i) := fun i => (b i).contDiff
   have hcover : closure K ⊆
-      ⋃ i : closure K, Metric.ball i.1 (ε i / 4) := by
+      ⋃ i : closure K, Metric.ball i.val (ε i / 4) := by
     intro x hx
     refine mem_iUnion.mpr ⟨⟨x, hx⟩, ?_⟩
     exact Metric.mem_ball_self (div_pos (hε ⟨x, hx⟩) (by norm_num))
   obtain ⟨t, ht⟩ := hKb.isCompact_closure.elim_finite_subcover
-    (fun i : closure K => Metric.ball i.1 (ε i / 4))
+    (fun i : closure K => Metric.ball i.val (ε i / 4))
     (fun _ => Metric.isOpen_ball) hcover
   let χ : E → ℝ :=
     fun x => 1 - ∏ i ∈ t, (1 - b i x)
@@ -111,13 +111,13 @@ theorem exists_contDiff_eqOn_closure {E : Type*} [NormedAddCommGroup E] [NormedS
     intro x hx
     have hz : ∀ i : closure K, ∀ᶠ y in 𝓝 x, b i y = 0 := by
       intro i
-      have hxball : x ∉ Metric.closedBall i.1 (ε i / 2) := by
+      have hxball : x ∉ Metric.closedBall i.val (ε i / 2) := by
         intro hm
         apply hx
         apply hball i
         exact lt_of_le_of_lt hm (half_lt_self (hε i))
       have hsupp : Function.support (b i) ⊆
-          Metric.closedBall i.1 (ε i / 2) := by
+          Metric.closedBall i.val (ε i / 2) := by
         rw [(b i).support_eq]
         exact Metric.ball_subset_closedBall
       filter_upwards [Metric.isClosed_closedBall.isOpen_compl.mem_nhds hxball] with y hy

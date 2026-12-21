@@ -99,7 +99,7 @@ lemma weight_insert (S : Finset (FinPlace K)) {v} (hv : v ∉ S) (I) :
     simp only [w.prime.dvd_mul,h,false_or]
   rw [omitWeight, omitWeight]
   simp only [he]; split
-  · simp [weight,Complex.natCast_mul_natCast_cpow]
+  · simp [weight,Complex.natCast_mul_cpow]
   · rw [mul_zero]
 
 open scoped Classical in

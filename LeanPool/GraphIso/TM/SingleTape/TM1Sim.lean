@@ -84,15 +84,15 @@ theorem stepAux_steps (q : TM1.Stmt Γ Λ σ) : ∀ (v : σ) (T : Tape Γ), ∃ 
     exact ⟨n + 1, by omega, by simp only [stmtSize]; omega, StepsIn.head rfl h⟩
   | write a q IH =>
     intro v T
-    obtain ⟨n, -, hn, h⟩ := IH v (T.write (a T.1 v))
+    obtain ⟨n, -, hn, h⟩ := IH v (T.write (a T.head v))
     exact ⟨n + 1, by omega, by simp only [stmtSize]; omega, StepsIn.head rfl h⟩
   | load a q IH =>
     intro v T
-    obtain ⟨n, h1, hn, h⟩ := IH (a T.1 v) T
-    exact ⟨n, h1, hn, stepsIn_of_step_eq (b := ⟨(some q, a T.1 v), T⟩) rfl h h1⟩
+    obtain ⟨n, h1, hn, h⟩ := IH (a T.head v) T
+    exact ⟨n, h1, hn, stepsIn_of_step_eq (b := ⟨(some q, a T.head v), T⟩) rfl h h1⟩
   | branch p q₁ q₂ IH₁ IH₂ =>
     intro v T
-    cases e : p T.1 v
+    cases e : p T.head v
     · obtain ⟨n, h1, hn, h⟩ := IH₂ v T
       refine ⟨n, h1, hn.trans (le_max_right _ _), ?_⟩
       rw [TM1.stepAux, e]
@@ -167,16 +167,16 @@ theorem Reachable.mem {S : Set Λ} (hS : TM0.Supports M S) {q : Λ} (hq : Reacha
 /-- **Finitely many reachable states**, given a finite set of states containing the start state
 and closed under transitions. -/
 theorem finite_reachable {S : Finset Λ} (hS : TM0.Supports M ↑S) : Finite {q // Reachable M q} :=
-  Finite.of_injective (fun q => (⟨q.1, q.2.mem hS⟩ : {q // q ∈ S}))
+  Finite.of_injective (fun q => (⟨q.val, q.property.mem hS⟩ : {q // q ∈ S}))
     fun _ _ h => Subtype.ext (congrArg Subtype.val h :)
 
 variable (M)
 
 /-- **The machine restricted to its reachable states.** -/
 def restrict (q : {q // Reachable M q}) (a : Γ) : Option ({q // Reachable M q} × TM0.Stmt Γ) :=
-  match h : M q.1 a with
+  match h : M q.val a with
   | none => none
-  | some p => some (⟨p.1, q.2.step h⟩, p.2)
+  | some p => some (⟨p.1, q.property.step h⟩, p.2)
 
 /-- The start state of the restriction. -/
 def restrictStart : {q // Reachable M q} :=
@@ -188,13 +188,13 @@ instance : Inhabited {q // Reachable M q} :=
 variable {M}
 
 theorem restrict_eq_some {q : {q // Reachable M q}} {a : Γ} {p : Λ × TM0.Stmt Γ}
-    (h : M q.1 a = some p) : restrict M q a = some (⟨p.1, q.2.step h⟩, p.2) := by
+    (h : M q.val a = some p) : restrict M q a = some (⟨p.1, q.property.step h⟩, p.2) := by
   unfold restrict
   split
   · next h' => rw [h] at h'; cases h'
   · next p' h' => rw [h] at h'; cases h'; rfl
 
-theorem restrict_eq_none {q : {q // Reachable M q}} {a : Γ} (h : M q.1 a = none) :
+theorem restrict_eq_none {q : {q // Reachable M q}} {a : Γ} (h : M q.val a = none) :
     restrict M q a = none := by
   unfold restrict
   split
@@ -206,23 +206,23 @@ variable [Inhabited Γ]
 /-- **The restriction's runs** are the machine's runs. -/
 theorem restrict_steps {n : ℕ} :
     ∀ {q : {q // Reachable M q}} {T : Tape Γ} {c : TM0.Cfg Γ Λ},
-      StepsIn (TM0.step M) n ⟨q.1, T⟩ c →
+      StepsIn (TM0.step M) n ⟨q.val, T⟩ c →
         ∃ hc, StepsIn (TM0.step (restrict M)) n ⟨q, T⟩ ⟨⟨c.q, hc⟩, c.Tape⟩ := by
   induction n with
   | zero =>
     intro q T c h
     obtain rfl := stepsIn_zero.1 h
-    exact ⟨q.2, StepsIn.zero _⟩
+    exact ⟨q.property, StepsIn.zero _⟩
   | succ n ih =>
     intro q T c h
     obtain ⟨b, hb, h⟩ := stepsIn_succ.1 h
     obtain ⟨⟨q', st⟩, hm, rfl⟩ := Option.map_eq_some_iff.1 hb
-    obtain ⟨hc, h⟩ := ih (q := ⟨q', q.2.step hm⟩) h
+    obtain ⟨hc, h⟩ := ih (q := ⟨q', q.property.step hm⟩) h
     refine ⟨hc, StepsIn.head ?_ h⟩
     simp only [TM0.step, restrict_eq_some hm, Option.map_some]
 
 /-- **The restriction halts** where the machine halts. -/
-theorem restrict_halt {q : {q // Reachable M q}} {T : Tape Γ} (h : TM0.step M ⟨q.1, T⟩ = none) :
+theorem restrict_halt {q : {q // Reachable M q}} {T : Tape Γ} (h : TM0.step M ⟨q.val, T⟩ = none) :
     TM0.step (restrict M) ⟨q, T⟩ = none := by
   simp only [TM0.step, Option.map_eq_none_iff] at h ⊢
   exact restrict_eq_none h

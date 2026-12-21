@@ -530,7 +530,7 @@ theorem edge_pow (c x : ℝ) {k : ℕ} (hk : 0 < k) :
   · simp [FlatCutoff.edge_of_nonpos _ hx, hk.ne']
   · have hp := lt_of_not_ge hx
     rw [FlatCutoff.edge_of_pos c hp, FlatCutoff.edge_of_pos ((k : ℝ) * c) hp,
-      ← Real.exp_nat_mul]
+      ← Real.exp_natCast_mul]
     congr 1
     ring
 

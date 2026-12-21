@@ -56,7 +56,7 @@ theorem lattice_flag_coordinate_box_zero
   by_contra hx0
   let S := (c.toBasis.repr x).support
   have hS : S.Nonempty := by
-    apply Finset.nonempty_iff_ne_empty.mpr
+    apply Finset.ne_empty_iff_nonempty.mpr
     intro he
     have hr : c.toBasis.repr x = 0 := Finsupp.support_eq_empty.mp he
     exact hx0 (c.toBasis.repr.injective (by simpa using hr))

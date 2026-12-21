@@ -105,13 +105,13 @@ lemma convolution_add_left (f₁ f₂ g : L1Coeff A) :
     convolution (f₁ + f₂) g = convolution f₁ g + convolution f₂ g := by
   apply lp.ext
   funext n
-  simp only [convolution_apply, lp.coeFn_add, Pi.add_apply, add_mul, Finset.sum_add_distrib]
+  simp only [convolution_apply, FunLike.coe_add, Pi.add_apply, add_mul, Finset.sum_add_distrib]
 
 lemma convolution_smul_left (c : ℂ) (f g : L1Coeff A) :
     convolution (c • f) g = c • convolution f g := by
   apply lp.ext
   funext n
-  simp only [convolution_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, mul_assoc,
+  simp only [convolution_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, mul_assoc,
     Finset.mul_sum]
 
 /-- Right convolution as a linear map. -/
@@ -230,14 +230,14 @@ lemma lowCut_add (d : ℕ) (f g : L1Coeff (A × ℕ)) :
     lowCut d (f + g) = lowCut d f + lowCut d g := by
   apply lp.ext
   funext x
-  simp only [lowCut, lp.coeFn_add, Pi.add_apply]
+  simp only [lowCut, FunLike.coe_add, Pi.add_apply]
   split_ifs <;> simp
 
 lemma lowCut_smul (d : ℕ) (c : ℂ) (f : L1Coeff (A × ℕ)) :
     lowCut d (c • f) = c • lowCut d f := by
   apply lp.ext
   funext x
-  simp only [lowCut, lp.coeFn_smul, Pi.smul_apply]
+  simp only [lowCut, FunLike.coe_smul, Pi.smul_apply]
   split_ifs <;> simp
 
 /-- Low-degree cutoff as a complex-linear map. -/

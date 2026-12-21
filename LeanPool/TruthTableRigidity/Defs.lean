@@ -127,7 +127,7 @@ theorem ttDegree_eq_iff {A B : Oracle} :
 
 theorem ttDegree_surjective : Function.Surjective ttDegree := by
   intro a
-  induction a using Quotient.inductionOn' with
+  induction a using Quotient.inductionOn with
   | h X => exact ⟨X, rfl⟩
 
 /-- The canonical monotone map from tt-degrees to Turing degrees: it is well defined and
@@ -136,9 +136,9 @@ def toTuringDegree : TTDegree →o Degree where
   toFun := Quotient.map' id fun _ _ h => ⟨h.1.reduces, h.2.reduces⟩
   monotone' := by
     intro a b
-    induction a using Quotient.inductionOn' with
+    induction a using Quotient.inductionOn with
     | h A =>
-      induction b using Quotient.inductionOn' with
+      induction b using Quotient.inductionOn with
       | h B => exact fun h => TTReducible.reduces h
 
 theorem toTuringDegree_ttDegree (X : Oracle) :

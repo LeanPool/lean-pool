@@ -273,11 +273,11 @@ theorem sq_mul_eq_sq_mul_C_of_X_card_pow_dvd
   have hrdeg : (r : F[X]).natDegree < d := by
     by_cases hr : (r : F[X]) = 0
     · simp [hr, hd]
-    · exact (natDegree_lt_iff_degree_lt hr).2 (mem_degreeLT.1 r.2)
+    · exact (natDegree_lt_iff_degree_lt hr).2 (mem_degreeLT.1 r.property)
   have hsdeg : (s : F[X]).natDegree < d := by
     by_cases hs : (s : F[X]) = 0
     · simp [hs, hd]
-    · exact (natDegree_lt_iff_degree_lt hs).2 (mem_degreeLT.1 s.2)
+    · exact (natDegree_lt_iff_degree_lt hs).2 (mem_degreeLT.1 s.property)
   have hleft : (((r : F[X]) ^ 2 * f).natDegree) < Fintype.card F := by
     calc
       _ ≤ 2 * (r : F[X]).natDegree + f.natDegree := by
@@ -457,7 +457,7 @@ theorem stepanovQuotient_equation21
     · rw [hg, natDegree_zero]
       exact hd
     · exact (natDegree_lt_iff_degree_lt hg).2
-        (Polynomial.mem_degreeLT.1 g.2)
+        (Polynomial.mem_degreeLT.1 g.property)
   exact (hassePowerQuotient_natDegree f g hf hfdeg hk).trans_lt
     (Nat.add_lt_add_right hgdeg _)
 
@@ -702,11 +702,11 @@ theorem stepanovAuxiliary_natDegree_lt
       have hr : (v.1 j : F[X]).natDegree < d := by
         by_cases hz : (v.1 j : F[X]) = 0
         · simp [hz, hd]
-        · exact (natDegree_lt_iff_degree_lt hz).2 (mem_degreeLT.1 (v.1 j).2)
+        · exact (natDegree_lt_iff_degree_lt hz).2 (mem_degreeLT.1 (v.1 j).property)
       have hs : (v.2 j : F[X]).natDegree < d := by
         by_cases hz : (v.2 j : F[X]) = 0
         · simp [hz, hd]
-        · exact (natDegree_lt_iff_degree_lt hz).2 (mem_degreeLT.1 (v.2 j).2)
+        · exact (natDegree_lt_iff_degree_lt hz).2 (mem_degreeLT.1 (v.2 j).property)
       have hterm : (((v.1 j : F[X]) + (v.2 j : F[X]) * f ^ e) *
           X ^ ((j : ℕ) * q)).natDegree <
           d + e * f.natDegree + J * q := by

@@ -49,7 +49,7 @@ theorem exists_dense_trace_graph_of_nonempty (T H : Set (X × ℝ)) (hT : Dense 
   obtain ⟨g, hg, havoid, hhit⟩ := exists_graph_of_sequences T hT q
     (fun n ↦ hdis.notMem_of_mem_left (hqH n)) U
     (fun n ↦ hBbasis.isOpen (hUB n))
-    (fun n ↦ Set.nonempty_iff_ne_empty.mpr (fun he ↦ hBempty (he ▸ hUB n))) f hε
+    (fun n ↦ Set.ne_empty_iff_nonempty.mpr (fun he ↦ hBempty (he ▸ hUB n))) f hε
   refine ⟨g, hg, ?_, hBbasis.dense_iff.mpr ?_⟩
   · intro p hp
     obtain ⟨n, rfl⟩ := hq ▸ hp

@@ -80,7 +80,7 @@ private theorem memLp_pow_mul_scaledPolynomial_gaussian (ω a : ℝ) (hω : 0 < 
         ((algebraMap ℤ ℝ c) ^ 2 * (a ^ n) ^ 2)
     convert hi using 1
     funext x
-    simp only [aeval_monomial, gaussianEnvelope, mul_pow, ← Real.exp_nat_mul,
+    simp only [aeval_monomial, gaussianEnvelope, mul_pow, ← Real.exp_natCast_mul,
       Real.rpow_natCast, pow_mul, pow_add, Nat.cast_ofNat]
     rw [show (2 : ℝ) * (-ω / 2 * x ^ 2) = -ω * x ^ 2 by ring]
     ring

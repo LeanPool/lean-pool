@@ -71,7 +71,7 @@ theorem edgeMap_injective (u : ℤ × ℤ) (vertical : Bool) : Function.Injectiv
   SimpleGraph.Hom.mapEdgeSet.injective _ (bondMap_injective u vertical)
 
 theorem edgeMap_val (u : ℤ × ℤ) (vertical : Bool) (a b : ℤ × ℤ) (h : grid.Adj a b) :
-    (edgeMap u vertical ⟨s(a, b), h⟩).1 = s(u + bondTurn vertical a, u + bondTurn vertical b) := by
+    (edgeMap u vertical ⟨s(a, b), h⟩).val = s(u + bondTurn vertical a, u + bondTurn vertical b) := by
   simp [edgeMap, bondHom, bondMap]
 
 /-! ### Route costs transport along `edgeMap` -/

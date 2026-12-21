@@ -303,7 +303,7 @@ noncomputable def defaultAxiom [Countable (Σ l, L.Relations l)] : (MidLang L).S
   letI : Encodable {n : ℕ // n ∉ Set.range (queryEmbedding (L := L))} :=
     Encodable.ofCountable _
   BoundedFormulaω.einf fun p : {n : ℕ // n ∉ Set.range (queryEmbedding (L := L))} =>
-    BoundedFormulaω.equal (mF L (mNum L _ p.1)) (mNum L _ 0)
+    BoundedFormulaω.equal (mF L (mNum L _ p.val)) (mNum L _ 0)
 
 theorem realize_defaultAxiom [Countable (Σ l, L.Relations l)]
     {M : Type} [inst : (MidLang L).Structure M] :
@@ -321,7 +321,7 @@ theorem realize_defaultAxiom [Countable (Σ l, L.Relations l)]
     simpa only [realize_mF, realize_mNum] using hp
   · intro h p
     rw [BoundedFormulaω.realize_equal]
-    simpa only [realize_mF, realize_mNum] using h p.1 p.2
+    simpa only [realize_mF, realize_mNum] using h p.val p.property
 
 /-! ## Clause 5: the tree diagram -/
 

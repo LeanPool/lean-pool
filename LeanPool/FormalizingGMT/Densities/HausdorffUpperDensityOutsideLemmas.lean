@@ -249,7 +249,7 @@ lemma tsum_restrict_le_of_disjoint (s : ℝ)
       ∑' x : u, (MeasureTheory.Measure.restrict
         (MeasureTheory.Measure.hausdorffMeasure s) E) (closedBall (x : X) (ρ x)) := by
     rw [ MeasureTheory.measure_iUnion ];
-    · exact fun x y hxy => hρ_disj x.2 y.2 ( Subtype.coe_injective.ne hxy );
+    · exact fun x y hxy => hρ_disj x.property y.property ( Subtype.coe_injective.ne hxy );
     · exact fun x => measurableSet_closedBall;
   calc
     ∑' x : u, (hsOuter s) (E ∩ closedBall (x : X) (ρ x)) =
@@ -271,7 +271,7 @@ lemma tsum_restrict_le_of_disjoint (s : ℝ)
       intro z hz
       refine ⟨hz.2, ?_⟩
       obtain ⟨x, hx⟩ := Set.mem_iUnion.mp hz.1
-      exact hρ_ball x x.2 hx
+      exact hρ_ball x x.property hx
     _ = (hsOuter s) (E \ K) := hausdorff_measure_eq_outer s (E \ K)
 
 omit [LocallyCompactSpace X] in
@@ -319,7 +319,7 @@ lemma vitali_cover_at_scale (s : ℝ) (_hs : 0 ≤ s)
   · -- Factor out 5^s
     have h_factor : ∀ x : u, ENNReal.ofReal ((2 * (5 * ρ ↑x)) ^ s) =
         ENNReal.ofReal ((5 : ℝ) ^ s) * ENNReal.ofReal ((2 * ρ ↑x) ^ s) := by
-      intro x; exact gauge_factor_five s (ρ ↑x) (hρ_range ↑x (hu_sub x.2)).1
+      intro x; exact gauge_factor_five s (ρ ↑x) (hρ_range ↑x (hu_sub x.property)).1
     simp_rw [h_factor]
     rw [ENNReal.tsum_mul_left]
     -- Bound ∑ (2ρ)^s ≤ t⁻¹ · ∑ Hs|_E(B(x,ρ))
@@ -328,7 +328,7 @@ lemma vitali_cover_at_scale (s : ℝ) (_hs : 0 ≤ s)
       rw [← ENNReal.tsum_mul_left]
       exact tsum_le_tsum fun x =>
         density_bound_inv ht ht_top (by
-          have := hρ_dens ↑x (hu_sub x.2)
+          have := hρ_dens ↑x (hu_sub x.property)
           simp only [hsRestrict, OuterMeasure.restrict_apply, Set.inter_comm] at this
           exact this)
     -- Bound ∑ Hs(E ∩ B) ≤ Hs(E\K)
@@ -383,7 +383,7 @@ lemma hausdorffMeasure_le_of_scale_covers {d : ℝ} (hd : 0 ≤ d)
         (by linarith [Metric.mem_closedBall.mp hy, Metric.mem_closedBall.mp hz])
       _ ≤ 2 / ((k : ℝ) + 1) :=
         mul_le_mul_of_nonneg_left
-          (by simpa only [one_div] using (hr₂ k x x.2).2.le) (by norm_num)
+          (by simpa only [one_div] using (hr₂ k x x.property).2.le) (by norm_num)
   have hcover : ∀ᶠ k in atTop, S ⊆ ⋃ x : T k, C k x := by
     exact Filter.Eventually.of_forall fun k => by simpa [C] using hr₁ k
   refine (hausdorffMeasure_le_liminf_tsum d S scale hscale C hdiam hcover).trans ?_
@@ -400,7 +400,7 @@ lemma hausdorffMeasure_le_of_scale_covers {d : ℝ} (hd : 0 ≤ d)
       ediam (C k x) ^ d ≤ ENNReal.ofReal (2 * r k x) ^ d :=
         ENNReal.rpow_le_rpow hed hd
       _ = ENNReal.ofReal ((2 * r k x) ^ d) := by
-        rw [ENNReal.ofReal_rpow_of_pos (mul_pos zero_lt_two (hr₂ k x x.2).1)])
+        rw [ENNReal.ofReal_rpow_of_pos (mul_pos zero_lt_two (hr₂ k x x.property).1)])
     |>.trans (hr₃ k)
 
 /-! ## Step (m): H^s(A_t) = 0 -/

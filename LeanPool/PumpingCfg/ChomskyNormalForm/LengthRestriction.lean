@@ -69,7 +69,7 @@ lemma Wellformed.mem_nonterminal {r : ContextFreeRule T N} (hr : r.Wellformed)
   | terminal => simp at h2
   | nonterminals u _ hu =>
     simp only [Fin.getElem_fin] at i ⊢
-    specialize hu (u[i]'i.2) (u.get_mem i)
+    specialize hu (u[i]'i.isLt) (u.get_mem i)
     aesop
 
 lemma Wellformed.cases {r : ContextFreeRule T N} (hr : r.Wellformed) :

@@ -67,8 +67,8 @@ lemma legendreWeierstrassCurve_discriminant_ne_zero {u v : F}
 def affineCubicSolutionEquivSigma (u v : F) :
     {xy : F × F // xy.2 ^ 2 = xy.1 * (xy.1 - u) * (xy.1 - v)} ≃
       Σ x : F, {y : F // y ^ 2 = x * (x - u) * (x - v)} where
-  toFun xy := ⟨xy.1.1, xy.1.2, xy.2⟩
-  invFun xy := ⟨(xy.1, xy.2.1), xy.2.2⟩
+  toFun xy := ⟨xy.val.1, xy.val.2, xy.property⟩
+  invFun xy := ⟨(xy.1, xy.2.val), xy.2.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -76,8 +76,8 @@ def affineCubicSolutionEquivSigma (u v : F) :
 def legendreAffineEquationEquiv (u v : F) :
     {xy : F × F // (legendreWeierstrassCurve u v).toAffine.Equation xy.1 xy.2} ≃
       {xy : F × F // xy.2 ^ 2 = xy.1 * (xy.1 - u) * (xy.1 - v)} where
-  toFun xy := ⟨xy.1, (legendreWeierstrassCurve_equation_iff u v xy.1.1 xy.1.2).mp xy.2⟩
-  invFun xy := ⟨xy.1, (legendreWeierstrassCurve_equation_iff u v xy.1.1 xy.1.2).mpr xy.2⟩
+  toFun xy := ⟨xy.val, (legendreWeierstrassCurve_equation_iff u v xy.val.1 xy.val.2).mp xy.property⟩
+  invFun xy := ⟨xy.val, (legendreWeierstrassCurve_equation_iff u v xy.val.1 xy.val.2).mpr xy.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

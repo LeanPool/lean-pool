@@ -209,7 +209,7 @@ theorem IsGradedUnipotent.inv [Finite ι] {g : LinearMap.GeneralLinearGroup ℝ 
       have := congrArg Subtype.val hw
       simpa [gr] using this
     rw [← hw', hinv]
-    exact w.2
+    exact w.property
   intro i
   have h : ((g⁻¹ : LinearMap.GeneralLinearGroup ℝ (ι → ℝ)) : (ι → ℝ) →ₗ[ℝ] (ι → ℝ))
       (Pi.single i 1) - Pi.single i 1 =

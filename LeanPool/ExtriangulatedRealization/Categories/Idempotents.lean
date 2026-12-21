@@ -108,7 +108,7 @@ lemma Matrix.exists_factor_of_mul_self {ι : Type*} [Fintype ι]
     ∃ (r : ℕ) (E : Matrix ι (Fin r) k) (I : Matrix (Fin r) ι k), I * E = 1 ∧ E * I = P := by
   classical
   let L := Matrix.toLin' P
-  have hLL : L ∘ₗ L = L := by rw [← Matrix.toLin'_mul, hP]
+  have hLL : L ∘ₗ L = L := by rw [← Matrix.mulVecLin_mul, hP]
   let W := LinearMap.range L
   let b := Module.finBasis k W
   let φE : (Fin (Module.finrank k W) → k) →ₗ[k] (ι → k) :=
@@ -123,7 +123,7 @@ lemma Matrix.exists_factor_of_mul_self {ι : Type*} [Fintype ι]
     intro c
     change b.equivFun (L.rangeRestrict (b.equivFun.symm c : W)) = c
     have : L.rangeRestrict (b.equivFun.symm c : W) = b.equivFun.symm c :=
-      Subtype.ext (hfix _ (b.equivFun.symm c).2)
+      Subtype.ext (hfix _ (b.equivFun.symm c).property)
     rw [this, LinearEquiv.apply_symm_apply]
   have h2 : φE ∘ₗ φI = L := by
     apply LinearMap.ext
@@ -133,7 +133,7 @@ lemma Matrix.exists_factor_of_mul_self {ι : Type*} [Fintype ι]
     rfl
   refine ⟨Module.finrank k W, LinearMap.toMatrix' φE, LinearMap.toMatrix' φI, ?_, ?_⟩
   · rw [← LinearMap.toMatrix'_comp, h1, LinearMap.toMatrix'_id]
-  · rw [← LinearMap.toMatrix'_comp, h2, LinearMap.toMatrix'_toLin']
+  · rw [← LinearMap.toMatrix'_comp, h2, Matrix.toMatrix'_mulVecLin]
 
 end Matrix
 

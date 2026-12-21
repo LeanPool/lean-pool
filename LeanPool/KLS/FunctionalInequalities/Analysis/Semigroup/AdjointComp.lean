@@ -55,7 +55,7 @@ theorem adjointCompDomain_le (T : H₀ →ₗ.[ℝ] H₁) : adjointCompDomain T 
 theorem domRestrict_mem_adjoint_domain (T : H₀ →ₗ.[ℝ] H₁)
     (x : ↥(adjointCompDomain T ⊓ T.domain)) :
     T.domRestrict (adjointCompDomain T) x ∈ T†.domain := by
-  obtain ⟨hx, h⟩ := mem_adjointCompDomain.mp x.2.1
+  obtain ⟨hx, h⟩ := mem_adjointCompDomain.mp x.property.1
   rw [T.domRestrict_apply (y := ⟨x, hx⟩) rfl]
   exact h
 
@@ -75,14 +75,14 @@ theorem adjointComp_domain_eq (T : H₀ →ₗ.[ℝ] H₁) :
 /-- Points of the domain of `T†T` are points of the domain of `T`. -/
 theorem mem_domain_of_mem_adjointComp_domain (T : H₀ →ₗ.[ℝ] H₁) (x : (adjointComp T).domain) :
     (x : H₀) ∈ T.domain :=
-  x.2.2
+  x.property.2
 
 /-- `adjointComp T x = T† (T x)`. -/
 theorem adjointComp_apply (T : H₀ →ₗ.[ℝ] H₁) (x : (adjointComp T).domain) :
     adjointComp T x =
       T†
-        ⟨T ⟨x, x.2.2⟩, by
-          simpa [T.domRestrict_apply (y := ⟨x, x.2.2⟩) rfl] using
+        ⟨T ⟨x, x.property.2⟩, by
+          simpa [T.domRestrict_apply (y := ⟨x, x.property.2⟩) rfl] using
             domRestrict_mem_adjoint_domain T x⟩ := by
   change T† ⟨T.domRestrict (adjointCompDomain T) x, _⟩ = _
   congr 1

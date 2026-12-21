@@ -135,7 +135,7 @@ theorem exists_sum_mul_aeval_eq_one {p : MvPolynomial (Fin n) R} (h : p.valueIde
       ∑ j, c j * aeval (t j) p = 1 := by
   obtain ⟨k, c, g, hg⟩ :=
     Submodule.mem_span_set'.mp (h ▸ Submodule.mem_top (R := R) (x := (1 : R)))
-  choose t ht using fun j ↦ (g j).2
+  choose t ht using fun j ↦ (g j).property
   exact ⟨k, c, t, by simpa only [ht, smul_eq_mul] using hg⟩
 
 /-- Conversely, one such equation forces `p.valueIdeal = ⊤`. -/

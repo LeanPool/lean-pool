@@ -40,7 +40,7 @@ noncomputable def offsetAverage {H L : ℕ}
 private def functionAtEquiv {H L : ℕ} (i : Fin H) :
     (Fin H → Fin L) ≃
       Fin L × ({j : Fin H // j ≠ i} → Fin L) where
-  toFun f := (f i, fun j => f j.1)
+  toFun f := (f i, fun j => f j.val)
   invFun z j := if h : j = i then z.1 else z.2 ⟨j, h⟩
   left_inv f := by
     funext j
@@ -52,7 +52,7 @@ private def functionAtEquiv {H L : ℕ} (i : Fin H) :
     apply Prod.ext
     · simp
     · funext j
-      simp [j.2]
+      simp [j.property]
 
 private theorem offsetAverage_coordinate {H L : ℕ}
     (hL : 0 < L) (i : Fin H) (f : Fin L → ℝ) :

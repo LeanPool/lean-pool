@@ -54,7 +54,7 @@ def T (F₀ F₁ F₂ : ℝ × ℝ → ℂ) : ℂ := limUnder (𝓝[>] 0) (trunc
 
 /-- The partial sums of the Fourier series of a 1-periodic function. -/
 def fourierPartialSum (f : ℝ → ℂ) (N : ℕ) (x : ℝ) : ℂ :=
-  ∑ n ∈ Finset.Icc (-(N : ℤ)) N, fourierCoeffOn zero_lt_one f n * fourier n (x : UnitAddCircle)
+  ∑ n ∈ Finset.Icc (-(N : ℤ)) N, AddCircle.fourierCoeffOn zero_lt_one f n * AddCircle.fourier n (x : UnitAddCircle)
 
 end Triangular
 

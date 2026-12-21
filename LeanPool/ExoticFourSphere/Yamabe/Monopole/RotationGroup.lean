@@ -55,7 +55,7 @@ lemma val_injective : Function.Injective val := Subtype.val_injective
 
 @[simp] lemma val_mk (f : O) (h : 0 < f.toLinearMap.det) : val (mk f h) = f := rfl
 
-lemma det (R : SO4) : (val R).toLinearMap.det = 1 := R.2
+lemma det (R : SO4) : (val R).toLinearMap.det = 1 := R.property
 lemma det_pos (R : SO4) : 0 < (val R).toLinearMap.det := by rw [det]; exact one_pos
 
 @[ext] lemma ext {R S : SO4} (h : val R = val S) : R = S := val_injective h

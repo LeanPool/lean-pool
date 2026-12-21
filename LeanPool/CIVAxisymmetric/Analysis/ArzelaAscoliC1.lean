@@ -70,7 +70,7 @@ theorem exists_subseq_tendstoUniformlyOn_c1 (K : Set (ℝ × ℝ)) (hK : IsCompa
     set Vc : ℕ → C(↥K, ℝ) := fun n =>
       ⟨K.domRestrict (V n), by
         rw [Set.domRestrict_eq]
-        exact (hd1 n).1.continuous.comp continuous_subtype_val⟩ with hVc
+        exact (hd1 n).1.continuous.comp continuous_subtypeVal⟩ with hVc
     set Vb : ℕ → (↥K →ᵇ ℝ) := fun n => mkOfCompact (Vc n) with hVb
     have hVbcoe : ∀ n, (Vb n : ↥K → ℝ) = K.domRestrict (V n) := fun n => rfl
     have hVbLip : ∀ n, LipschitzWith (Real.toNNReal L) (Vb n : ↥K → ℝ) := by
@@ -87,7 +87,7 @@ theorem exists_subseq_tendstoUniformlyOn_c1 (K : Set (ℝ × ℝ)) (hK : IsCompa
         f x ∈ Metric.closedBall (0 : ℝ) L := by
       rintro f x ⟨n, rfl⟩
       rw [Metric.mem_closedBall, Real.dist_eq, sub_zero]
-      exact hV n x x.2
+      exact hV n x x.property
     have hcompact : IsCompact (closure (Set.range Vb)) :=
       arzela_ascoli (Metric.closedBall (0 : ℝ) L) (isCompact_closedBall _ _) (Set.range Vb)
         hin_s hEquiRange
@@ -99,7 +99,7 @@ theorem exists_subseq_tendstoUniformlyOn_c1 (K : Set (ℝ × ℝ)) (hK : IsCompa
     rw [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe]
     intro u hu
     filter_upwards [huniform u hu] with n hn x
-    simpa [hVbcoe, Set.domRestrict_eq, x.2] using hn x
+    simpa [hVbcoe, Set.domRestrict_eq, x.property] using hn x
   -- Step 2: Arzelà–Ascoli for the gradients along the `φ`-subsequence, giving a further
   -- subsequence `ψ` with `fderiv (V (φ (ψ n))) → DVlim` uniformly on `K`.
   obtain ⟨ψ, hψmono, DVlim, hDVunif⟩ :
@@ -115,7 +115,7 @@ theorem exists_subseq_tendstoUniformlyOn_c1 (K : Set (ℝ × ℝ)) (hK : IsCompa
     set DVc : ℕ → C(↥K, (ℝ × ℝ) →L[ℝ] ℝ) := fun n =>
       ⟨K.domRestrict (fderiv ℝ (V (φ n))), by
         rw [Set.domRestrict_eq]
-        exact (hd1 (φ n)).2.continuous.comp continuous_subtype_val⟩ with hDVc
+        exact (hd1 (φ n)).2.continuous.comp continuous_subtypeVal⟩ with hDVc
     set DVb : ℕ → (↥K →ᵇ ((ℝ × ℝ) →L[ℝ] ℝ)) := fun n => mkOfCompact (DVc n) with hDVb
     have hDVbcoe : ∀ n, (DVb n : ↥K → ((ℝ × ℝ) →L[ℝ] ℝ)) = K.domRestrict (fderiv ℝ (V (φ n))) :=
       fun n => rfl
@@ -133,7 +133,7 @@ theorem exists_subseq_tendstoUniformlyOn_c1 (K : Set (ℝ × ℝ)) (hK : IsCompa
         f x ∈ Metric.closedBall (0 : (ℝ × ℝ) →L[ℝ] ℝ) L := by
       rintro f x ⟨n, rfl⟩
       rw [Metric.mem_closedBall, dist_zero_right]
-      exact hDV (φ n) x x.2
+      exact hDV (φ n) x x.property
     have hcompact : IsCompact (closure (Set.range DVb)) :=
       arzela_ascoli (Metric.closedBall (0 : (ℝ × ℝ) →L[ℝ] ℝ) L) (isCompact_closedBall _ _)
         (Set.range DVb) hin_s hEquiRange
@@ -146,7 +146,7 @@ theorem exists_subseq_tendstoUniformlyOn_c1 (K : Set (ℝ × ℝ)) (hK : IsCompa
     rw [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe]
     intro u hu
     filter_upwards [huniform u hu] with n hn x
-    simpa [hDVbcoe, Set.domRestrict_eq, x.2] using hn x
+    simpa [hDVbcoe, Set.domRestrict_eq, x.property] using hn x
   -- Step 3: transfer the `V`-convergence along `ψ`, compose the subsequences, and identify the
   -- gradient limit with the derivative of the limit function.
   have hVunif' : TendstoUniformlyOn (fun n => V (φ (ψ n))) Vlim atTop K := by

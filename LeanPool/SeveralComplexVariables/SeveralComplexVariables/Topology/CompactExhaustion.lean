@@ -34,7 +34,7 @@ theorem IsOpen.exists_compact_exhaustion {E : Type*} [TopologicalSpace E]
   let : LocallyCompactSpace U := hU.locallyCompactSpace
   let B := CompactExhaustion.choice U
   refine ⟨fun k => Subtype.val '' B k,
-    fun k => (B.isCompact k).image continuous_subtype_val,
+    fun k => (B.isCompact k).image continuous_subtypeVal,
     fun k z hz => ?_, fun k => image_mono (B.subset_succ k), fun K hK hKU => ?_⟩
   · obtain ⟨z, _, rfl⟩ := hz
     exact z.property

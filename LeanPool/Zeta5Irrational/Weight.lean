@@ -89,7 +89,7 @@ lemma wS_le {y : ℝ} (hy : 0 < y) :
     have hexp :
       Real.exp (-(2 * Real.pi * ((ℓ : ℝ) + 1) * y)) =
         Real.exp (-(Real.pi * y * ((ℓ : ℝ) + 1))) * (q * q ^ ℓ) :=
-      by rw [hq, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
+      by rw [hq, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
     rw [hexp]
     have hE :
       Real.exp (-(Real.pi * y * ((ℓ : ℝ) + 1))) = 1 / Real.exp (Real.pi * y * ((ℓ : ℝ) + 1)) := by

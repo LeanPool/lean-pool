@@ -54,7 +54,7 @@ paper uses `1, ..., D + 1`; here any infinite field suffices (an algebraically
 closed field is infinite), so the parameters are taken from an embedding of
 `ℕ` into the nonzero elements. -/
 def interpolationNode [IsAlgClosed K] (D : ℕ) (i : Fin (D + 1)) : K :=
-  (@Infinite.natEmbedding _ infinite_nonzero i.val).1
+  (@Infinite.natEmbedding _ infinite_nonzero i.val).val
 
 theorem interpolationNode_injective [IsAlgClosed K] (D : ℕ) :
     Function.Injective (interpolationNode K D) := by
@@ -64,7 +64,7 @@ theorem interpolationNode_injective [IsAlgClosed K] (D : ℕ) :
 
 theorem interpolationNode_ne_zero [IsAlgClosed K] (D : ℕ) (i : Fin (D + 1)) :
     interpolationNode K D i ≠ 0 := by
-  have h := (@Infinite.natEmbedding _ (infinite_nonzero (K := K)) i.val).2
+  have h := (@Infinite.natEmbedding _ (infinite_nonzero (K := K)) i.val).property
   exact Set.mem_compl_singleton_iff.mp h
 
 /-- The constant-coefficient functional expressed in the Lagrange basis. -/

@@ -387,7 +387,7 @@ theorem card_le_five_of_pairwise
   obtain ⟨t, hts, htc⟩ := Finset.exists_subset_card_eq (show 6 ≤ s.card by omega)
   let e := (Finset.equivFinOfCardEq htc).symm
   set w : Fin 6 → EuclideanSpace ℝ (Fin 2) := fun i => (e i : EuclideanSpace ℝ (Fin 2)) with hwdef
-  have hmem : ∀ i, w i ∈ s := fun i => hts (e i).2
+  have hmem : ∀ i, w i ∈ s := fun i => hts (e i).property
   have hinj : Function.Injective w := fun i j hij => e.injective (Subtype.ext hij)
   refine not_six_vectors_pairwise o w (fun i => h0 _ (hmem i)) ?_
   simp_all
@@ -529,7 +529,7 @@ theorem exists_pos_det2 (v0 : EuclideanSpace ℝ (Fin 2)) (w : Fin 4 → Euclide
   set e := (t.equivFinOfCardEq htc).symm with he
   have hnegi : ∀ i : Fin 3, det2 v0 (w (e i : Fin 4)) < 0 := by
     intro i
-    have := hts (e i).2
+    have := hts (e i).property
     simp only [Finset.mem_filter] at this; exact this.2
   exact not_three_same_side v0 (fun i => w (e i : Fin 4)) h0 (fun i => hw _)
     (fun i j => mul_pos_of_neg_of_neg (hnegi i) (hnegi j)) (fun i => hbeta _)
@@ -564,7 +564,7 @@ theorem exists_neg_det2 (v0 : EuclideanSpace ℝ (Fin 2)) (w : Fin 4 → Euclide
   set e := (t.equivFinOfCardEq htc).symm with he
   have hposi : ∀ i : Fin 3, 0 < det2 v0 (w (e i : Fin 4)) := by
     intro i
-    have := hts (e i).2
+    have := hts (e i).property
     simp only [Finset.mem_filter] at this; exact this.2
   exact not_three_same_side v0 (fun i => w (e i : Fin 4)) h0 (fun i => hw _)
     (fun i j => mul_pos (hposi i) (hposi j)) (fun i => hbeta _)

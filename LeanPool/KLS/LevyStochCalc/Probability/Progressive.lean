@@ -106,13 +106,13 @@ theorem isStronglyProgressive (h : ProgressivelyMeasurable ℱ H) :
   intro t
   let : MeasurableSpace Ω := ℱ t
   have he : Measurable fun q : Set.Iic t × Ω => (q.2, (q.1 : ℝ)) :=
-    measurable_snd.prodMk (measurable_subtype_coe.comp measurable_fst)
+    measurable_snd.prodMk (measurable_subtypeVal.comp measurable_fst)
   have := (h t).comp_measurable he
   have heq : (fun q : Set.Iic t × Ω => H q.2 q.1)
       = (fun p : Ω × ℝ => (Set.Iic t).indicator (H p.1) p.2) ∘ fun q : Set.Iic t × Ω =>
         (q.2, (q.1 : ℝ)) := by
     funext q
-    exact (Set.indicator_of_mem q.1.2 _).symm
+    exact (Set.indicator_of_mem q.1.property _).symm
   rw [heq]
   exact this
 

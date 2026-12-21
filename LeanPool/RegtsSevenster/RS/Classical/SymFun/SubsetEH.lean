@@ -39,8 +39,8 @@ the variables. -/
 noncomputable def hSub (A : Finset (Fin k)) (m : ℕ) :
     MvPolynomial (Fin k) ℂ :=
   ∑ w ∈ Finset.univ.filter
-    (fun w : Sym (Fin k) m => ∀ i ∈ w.1, i ∈ A),
-    (w.1.map X).prod
+    (fun w : Sym (Fin k) m => ∀ i ∈ w.val, i ∈ A),
+    (w.val.map X).prod
 
 /-- The empty elementary symmetric polynomial is `1`. -/
 theorem eSub_zero (A : Finset (Fin k)) : eSub A 0 = 1 := by
@@ -52,12 +52,12 @@ theorem eSub_zero (A : Finset (Fin k)) : eSub A 0 = 1 := by
 theorem hSub_zero (A : Finset (Fin k)) : hSub A 0 = 1 := by
   classical
   rw [hSub, Finset.filter_true_of_mem (fun w _ => fun i hi =>
-    absurd ((Multiset.card_eq_zero.mp w.2) ▸ hi)
+    absurd ((Multiset.card_eq_zero.mp w.property) ▸ hi)
       (Multiset.notMem_zero i))]
   let : Unique (Sym (Fin k) 0) :=
     ⟨⟨Sym.nil⟩, fun s => Sym.eq_nil_of_card_zero s⟩
   rw [Fintype.sum_unique]
-  rw [show ((default : Sym (Fin k) 0)).1 = 0 from rfl]
+  rw [show ((default : Sym (Fin k) 0)).val = 0 from rfl]
   rw [Multiset.map_zero, Multiset.prod_zero]
 
 /-- Vanishing of `eSub` beyond the subset size. -/

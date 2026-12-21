@@ -2049,11 +2049,11 @@ theorem continuousOn_family (hα : ∀ k, 0 < α k) {η : ℝ} (hη : 0 < η) (v
     ContinuousOn (fun z => Hd.vertexValue z.2 (sig α z.1) η v term) S := by
   intro S
   have hp : Continuous fun x : S => (x : ℝ × (Fin 3 → ℝ)).2 := continuous_snd.comp
-      continuous_subtype_val
+      continuous_subtypeVal
   have hσ : Continuous fun x : S => sig α (x : ℝ × (Fin 3 → ℝ)).1 :=
-    continuous_pi fun k => continuous_const.mul (continuous_fst.comp continuous_subtype_val)
+    continuous_pi fun k => continuous_const.mul (continuous_fst.comp continuous_subtypeVal)
   have hpos : ∀ (x : S) k, 0 < sig α (x : ℝ × (Fin 3 → ℝ)).1 k := fun x k =>
-    mul_pos (hα k) x.2.1
+    mul_pos (hα k) x.property.1
   simp only [continuousOn_iff_continuous_domRestrict]
   exact Hd.continuous_scalars hp hσ hpos hη v term
 

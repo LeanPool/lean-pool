@@ -150,7 +150,7 @@ theorem binaryFreeProductEquiv_inl {α β : Type u} (x : FreeGroup α) :
   exact congrArg (fun f : FreeGroup α →* FreeGroup (α ⊕ β) => f x) hmap
 
 /-- The image of a free-group element in the free abelian group on its generators. -/
-def abelianizedValue {α : Type u} (x : FreeGroup α) : FreeAbelianGroup α :=
+def abelianizedValue {α : Type u} (x : FreeGroup α) : FreeAddCommGroup α :=
   Additive.ofMul (Group.Abelianization.of x)
 
 @[simp]
@@ -175,7 +175,7 @@ theorem abelianizedValue_inv {α : Type u} (x : FreeGroup α) :
 
 @[simp]
 theorem abelianizedValue_of {α : Type u} (a : α) :
-    abelianizedValue (FreeGroup.of a) = FreeAbelianGroup.of a := rfl
+    abelianizedValue (FreeGroup.of a) = FreeAddCommGroup.of a := rfl
 
 theorem rank_freeGroup_finite (α : Type u) [Fintype α] :
     Group.rank (FreeGroup α) = Fintype.card α := by
@@ -190,8 +190,8 @@ theorem rank_freeGroup_finite (α : Type u) [Fintype α] :
       simp [S₀, Finset.card_image_of_injective _ FreeGroup.of_injective]]
     simp
   obtain ⟨S, hcard, hS⟩ := Group.rank_spec (FreeGroup α)
-  let T : Finset (FreeAbelianGroup α) := S.image abelianizedValue
-  have hspan : Submodule.span ℤ (T : Set (FreeAbelianGroup α)) = ⊤ := by
+  let T : Finset (FreeAddCommGroup α) := S.image abelianizedValue
+  have hspan : Submodule.span ℤ (T : Set (FreeAddCommGroup α)) = ⊤ := by
     apply top_unique
     intro x hx
     clear hx

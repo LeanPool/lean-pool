@@ -125,7 +125,7 @@ theorem isPathConnected_powerSeriesConvergenceDomain (c : MvPowerSeries ι E)
 /-- In logarithmic coordinates the modulus of a monomial is an exponential of a linear form. -/
 theorem prod_norm_exp_pow (x : ι → ℝ) (m : ι →₀ ℕ) :
     (∏ i, ‖(Real.exp (x i) : ℂ)‖ ^ m i) = Real.exp (∑ i, (m i : ℝ) * x i) := by
-  simp [Real.exp_sum, Real.exp_nat_mul]
+  simp [Real.exp_sum, Real.exp_natCast_mul]
 
 /-- Absolute convergence has a convex logarithmic image, by termwise convexity of exp and comparison
 of nonnegative series. -/

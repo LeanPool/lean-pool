@@ -51,7 +51,7 @@ theorem finite_idealNorm_sum_le_prod (T S : Finset (Ideal (𝓞 K)))
     (∑ I ∈ T, (Ideal.absNorm I : ℝ) ^ (-σ)) ≤
       ∏ P ∈ S, (1 - (Ideal.absNorm P : ℝ) ^ (-σ))⁻¹ := by
   classical
-  let e (I : Ideal (𝓞 K)) (P : S) := (normalizedFactors I).count P.1
+  let e (I : Ideal (𝓞 K)) (P : S) := (normalizedFactors I).count P.val
   have he : Set.InjOn e T := by
     intro I hI J hJ h
     rw [ideal_eq_prod_factor_counts (hT I hI) S (hsupport I hI),
@@ -59,15 +59,15 @@ theorem finite_idealNorm_sum_le_prod (T S : Finset (Ideal (𝓞 K)))
     apply prod_congr rfl
     intro P hP
     rw [show (normalizedFactors I).count P = (normalizedFactors J).count P from congrFun h ⟨P, hP⟩]
-  have hw (P : S) : (Ideal.absNorm P.1 : ℝ) ^ (-σ) < 1 :=
+  have hw (P : S) : (Ideal.absNorm P.val : ℝ) ^ (-σ) < 1 :=
     Real.rpow_lt_one_of_one_lt_of_neg (by
-      exact_mod_cast idealNorm_prime_gt_one (hS P.1 P.2)) (by linarith)
+      exact_mod_cast idealNorm_prime_gt_one (hS P.val P.property)) (by linarith)
   have H := finite_sum_geometric_product_le T e he
-    (fun P : S => (Ideal.absNorm P.1 : ℝ) ^ (-σ))
+    (fun P : S => (Ideal.absNorm P.val : ℝ) ^ (-σ))
     (fun P => Real.rpow_nonneg (Nat.cast_nonneg _) _) hw
   have HE (I : Ideal (𝓞 K)) (hI : I ∈ T) :
-      (∏ P : S, ((Ideal.absNorm P.1 : ℝ) ^ (-σ)) ^ e I P) = (Ideal.absNorm I : ℝ) ^ (-σ) := by
-    change (∏ P : S, idealNormWeightHom σ P.1 ^ (normalizedFactors I).count P.1) =
+      (∏ P : S, ((Ideal.absNorm P.val : ℝ) ^ (-σ)) ^ e I P) = (Ideal.absNorm I : ℝ) ^ (-σ) := by
+    change (∏ P : S, idealNormWeightHom σ P.val ^ (normalizedFactors I).count P.val) =
         idealNormWeightHom σ I
     simp only [← map_pow]
     rw [← map_prod]

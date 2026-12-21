@@ -81,7 +81,7 @@ theorem one_add_pow_mul_zcb_log {y : ℝ} (hy : -1 < y) (n : ℕ) :
 theorem one_add_mul_pow_le_inv_zcb {r t : ℝ} (h : -1 ≤ r * t) (n : ℕ) :
     (1 + r * t) ^ n ≤ (zcb r 0 (n * t))⁻¹ := by
   rw [zcb, sub_zero, ← Real.exp_neg, neg_neg, show r * (n * t) = n * (r * t) by ring,
-    Real.exp_nat_mul]
+    Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp (r * t)]) n
 
 /-- **Continuous compounding is the limit of periodic compounding.** Splitting the horizon `T`

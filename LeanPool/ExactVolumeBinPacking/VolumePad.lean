@@ -140,7 +140,7 @@ private def oldFiber (item : (r : Row B) → Fin (lengths r) → α) (a : α) :
     rcases o with ⟨r, i⟩ | ⟨b, s⟩
     · exact ⟨⟨r, i⟩, Sum.inl.inj h⟩
     · cases h
-  invFun o := ⟨.inl o.1, congrArg Sum.inl o.2⟩
+  invFun o := ⟨.inl o.val, congrArg Sum.inl o.property⟩
   left_inv := by
     rintro ⟨o, h⟩
     rcases o with ⟨r, i⟩ | ⟨b, s⟩
@@ -316,7 +316,7 @@ theorem stripPositive [Fintype α] (size : α → ℚ) (item : (r : Row B) → F
     (hsize : ∀ a, (1 : ℚ) / 6 < size a)
     (hfit : ∀ r, ∑ i, size (item r i) ≤ 1)
     (t : ℕ) (place : {j : Job α B // 0 < padSize size item j} → Fin (9 * B + t))
-    (hplace : ∀ b, ∑ a ∈ Finset.univ.filter (fun a => place a = b), padSize size item a.1 ≤ 1) :
+    (hplace : ∀ b, ∑ a ∈ Finset.univ.filter (fun a => place a = b), padSize size item a.val ≤ 1) :
     ∃ oldPlace : α → Fin (B + t),
       ∀ b, ∑ a ∈ Finset.univ.filter (fun a => oldPlace a = b), size a ≤ 1 := by
   classical
@@ -330,12 +330,12 @@ theorem stripPositive [Fintype α] (size : α → ℚ) (item : (r : Row B) → F
     rw [Finset.sum_filter] at hbin ⊢
     have heq :
         (∑ a : {j : Job α B // 0 < padSize size item j},
-          if place a = b then padSize size item a.1 else 0) =
+          if place a = b then padSize size item a.val else 0) =
         ∑ a : {j : Job α B // 0 < padSize size item j},
-          if allPlace a.1 = b then padSize size item a.1 else 0 := by
+          if allPlace a.val = b then padSize size item a.val else 0 := by
       apply Finset.sum_congr rfl
       intro a _
-      simp [allPlace, a.2]
+      simp [allPlace, a.property]
     have hsub := Finset.sum_subtype (p := fun j : Job α B => 0 < padSize size item j)
       (F := inferInstance)
       (Finset.univ.filter (fun j : Job α B => 0 < padSize size item j))

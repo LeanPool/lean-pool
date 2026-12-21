@@ -36,7 +36,7 @@ theorem lintegral_mul_sq_le {Y : Type*} [MeasurableSpace Y] (ν : Measure Y)
   have h := ENNReal.lintegral_mul_le_Lp_mul_Lq (ν.withDensity k)
     Real.HolderConjugate.two_two measurable_const.aemeasurable hf.aemeasurable
     (f := fun _ => 1)
-  have hs := pow_le_pow_left' h 2
+  have hs := pow_le_pow_left h 2
   simp only [Pi.mul_apply, one_mul, ENNReal.one_rpow, lintegral_const, mul_pow,
     ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul] at hs
   norm_num at hs
@@ -62,7 +62,7 @@ theorem lintegral_kernel_sq_dominate {X Y : Type*} [MeasurableSpace X] [Measurab
       ≤ ∫⁻ x, C ^ 2 * (∫⁻ y, L x y * f y ∂ν) ^ 2 ∂μ := by
         apply lintegral_mono
         intro x
-        simpa only [mul_pow] using pow_le_pow_left' (hx x) 2
+        simpa only [mul_pow] using pow_le_pow_left (hx x) 2
     _ = C ^ 2 * ∫⁻ x, (∫⁻ y, L x y * f y ∂ν) ^ 2 ∂μ :=
       lintegral_const_mul' _ _ (by finiteness)
     _ ≤ C ^ 2 * (D * ∫⁻ y, f y ^ 2 ∂ν) := mul_le_mul' le_rfl hL

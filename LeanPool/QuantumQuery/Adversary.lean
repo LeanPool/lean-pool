@@ -10160,7 +10160,7 @@ lemma finsetSup_eq_maxFun {α : Type} {A : Type} [LinearOrder A]
       (some ⟨i, hi⟩)
   · cases c with
     | none => exact bot_le
-    | some i => exact Finset.le_sup i.2
+    | some i => exact Finset.le_sup i.property
 
 omit [DecidableEq ι] [Fintype σ] in
 /-- **The supremum of a finite family of equally expensive subproblems.**
@@ -10187,7 +10187,7 @@ theorem HasDual.finsetSup {α A : Type} [DecidableEq A]
     cases c with
     | none => exact (hasDual_const (f := fun _ : ι → σ => (⊥ : A))
         fun _ _ => rfl).mono hc₀
-    | some i => exact hg (i : α) i.2
+    | some i => exact hg (i : α) i.property
   rw [hcard] at hmax
   exact hmax.ofEq fun x => (finsetSup_eq_maxFun S fun i => g i x).symm
 

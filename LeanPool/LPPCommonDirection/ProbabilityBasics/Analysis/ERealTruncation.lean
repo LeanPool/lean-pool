@@ -80,7 +80,7 @@ theorem continuous_trunc (r : NNReal) : Continuous (fun u : Nonnegative => trunc
   apply continuous_iff_continuousAt.mpr
   intro u
   exact (EReal.tendsto_toReal (min_ne_top u r) (min_ne_bot u r)).comp
-    ((continuous_subtype_val.min continuous_const).continuousAt)
+    ((continuous_subtypeVal.min continuous_const).continuousAt)
 
 theorem measurable_trunc (r : NNReal) : Measurable (fun u : Nonnegative => trunc u r) :=
   (continuous_trunc r).measurable

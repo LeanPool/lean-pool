@@ -26,7 +26,7 @@ def bilateralNonnegativeCoordinate (t : ℤ) : Set BilateralJoint :=
 
 /-- The closed event that increments majorize one proper array interval. -/
 def bilateralIntervalMajorant (v : BilateralInterval) : Set BilateralJoint :=
-  {p | p.1 v ≤ ∑ t ∈ Finset.Ico v.1.1 v.1.2, p.2 t}
+  {p | p.1 v ≤ ∑ t ∈ Finset.Ico v.val.1 v.val.2, p.2 t}
 
 theorem isClosed_bilateralNonnegativeCoordinate (t : ℤ) :
     IsClosed (bilateralNonnegativeCoordinate t) :=
@@ -43,7 +43,7 @@ theorem uniformOriginLaw_lt_le (N K : ℕ) :
   classical
   rw [uniformOriginLaw_apply]
   have hc : Fintype.card {u : Fin (N + 1) // u.val < K} ≤ K := by
-    let f : {u : Fin (N + 1) // u.val < K} → Fin K := fun u => ⟨u.1.val, u.2⟩
+    let f : {u : Fin (N + 1) // u.val < K} → Fin K := fun u => ⟨u.val.val, u.property⟩
     have hf : Function.Injective f := by
       intro u v h
       apply Subtype.ext
@@ -83,11 +83,11 @@ theorem uniformBilateralJointLaw_majorant_compl_le
     (N : ℕ) (v : BilateralInterval) :
     (uniformBilateralJointLaw ρ N : Measure BilateralJoint)
       (bilateralIntervalMajorant v)ᶜ ≤
-        ((-v.1.1).toNat : ℝ≥0∞) / (N + 1 : ℕ) := by
+        ((-v.val.1).toNat : ℝ≥0∞) / (N + 1 : ℕ) := by
   rw [uniformBilateralJointLaw_toMeasure,
     Measure.map_apply (measurable_uniformBilateralJointSampler N)
       (isClosed_bilateralIntervalMajorant v).measurableSet.compl]
-  let B : Set (Fin (N + 1)) := {u | u.val < (-v.1.1).toNat}
+  let B : Set (Fin (N + 1)) := {u | u.val < (-v.val.1).toNat}
   calc
     _ ≤ uniformOriginProduct (ρ : Measure BilateralArray) N (Prod.snd ⁻¹' B) := by
       apply measure_mono_ae
@@ -96,17 +96,17 @@ theorem uniformBilateralJointLaw_majorant_compl_le
         with p hp
       intro hbad
       by_contra hroot
-      have hr : bilateralIncrementRoot p.2.val < v.1.1 := by
+      have hr : bilateralIncrementRoot p.2.val < v.val.1 := by
         dsimp [B] at hroot
         simp only [not_lt] at hroot
         dsimp [bilateralIncrementRoot]
         omega
       exact hbad (interval_le_sum_Ico_bilateralArrayIncrements_of_superadditive
-        p.1 hp p.2.val v.1.1 v.1.2 v.2 hr)
+        p.1 hp p.2.val v.val.1 v.val.2 v.property hr)
     _ = uniformOriginLaw N B :=
       (uniformOriginProduct_snd (ρ : Measure BilateralArray) N).measure_preimage
         (Set.toFinite B).measurableSet.nullMeasurableSet
-    _ ≤ _ := uniformOriginLaw_lt_le N (-v.1.1).toNat
+    _ ≤ _ := uniformOriginLaw_lt_le N (-v.val.1).toNat
 
 /-- Closed events whose complement has a fixed finite-root bound retain full
 mass under any weak subsequential limit. -/
@@ -149,7 +149,7 @@ theorem ae_weakLimit_uniformBilateralJointLaw_support
     (hlim : Tendsto (fun i => uniformBilateralJointLaw ρ (r i)) atTop (𝓝 ν)) :
     ∀ᵐ p ∂(ν : Measure BilateralJoint),
       (∀ t, 0 ≤ p.2 t) ∧
-      ∀ v : BilateralInterval, p.1 v ≤ ∑ t ∈ Finset.Ico v.1.1 v.1.2, p.2 t := by
+      ∀ v : BilateralInterval, p.1 v ≤ ∑ t ∈ Finset.Ico v.val.1 v.val.2, p.2 t := by
   have hn : ∀ᵐ p ∂(ν : Measure BilateralJoint), ∀ t, 0 ≤ p.2 t := by
     apply ae_all_iff.2
     intro t
@@ -165,12 +165,12 @@ theorem ae_weakLimit_uniformBilateralJointLaw_support
     simp only [tsub_self]
     exact zero_le
   have hi : ∀ᵐ p ∂(ν : Measure BilateralJoint),
-      ∀ v : BilateralInterval, p.1 v ≤ ∑ t ∈ Finset.Ico v.1.1 v.1.2, p.2 t := by
+      ∀ v : BilateralInterval, p.1 v ≤ ∑ t ∈ Finset.Ico v.val.1 v.val.2, p.2 t := by
     apply ae_all_iff.2
     intro v
     apply (mem_ae_iff_prob_eq_one (isClosed_bilateralIntervalMajorant v).measurableSet).2
     exact prob_closed_eq_one_of_compl_le_uniformRoot hr hlim
-      (isClosed_bilateralIntervalMajorant v) (-v.1.1).toNat
+      (isClosed_bilateralIntervalMajorant v) (-v.val.1).toNat
       (fun N => uniformBilateralJointLaw_majorant_compl_le ρ (hρ.mono fun _ hx => hx.2) N v)
   exact hn.and hi
 

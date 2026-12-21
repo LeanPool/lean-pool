@@ -39,7 +39,7 @@ theorem bounded_coordinate_map_val (μ : Measure ℝ) (L : ℝ) (hL : 0 ≤ L)
     (hbound : ∀ᵐ x ∂μ, |x| ≤ L) :
     (μ.map (Set.projIcc (-L) L (neg_le_self hL))).map
         (Subtype.val : Set.Icc (-L) L → ℝ) = μ := by
-  rw [Measure.map_map measurable_subtype_coe (measurable_bounded_coordinate L hL)]
+  rw [Measure.map_map measurable_subtypeVal (measurable_bounded_coordinate L hL)]
   calc
     _ = μ.map (id : ℝ → ℝ) := by
       apply Measure.map_congr

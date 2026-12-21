@@ -225,7 +225,7 @@ theorem exists_compactTensorProduct_uniform_approx {n : ℕ} (hn : 0 < n)
           using hg q hqR
       have hgaq : g q = ∑ b, ∏ i, a b i (q i) := by
         have h := congrArg (fun f : C((Fin n → Plane × Plane), ℝ) => f q) hga
-        simpa only [ContinuousMap.sum_apply, piContinuousTensorTest, ContinuousMap.coe_mk] using h
+        simpa only [sum_apply, piContinuousTensorTest, ContinuousMap.coe_mk] using h
       rw [← hgaq]
       exact happroxG
     have hrewrite :

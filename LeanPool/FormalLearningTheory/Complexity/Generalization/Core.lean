@@ -1709,7 +1709,7 @@ theorem pac_lower_bound_core (X : Type u) [MeasurableSpace X] [MeasurableSinglet
     exact not_le.mpr hfail (hpac17 D hDprob c hcC)
   classical
   have hTne : T.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; intro h; simp [h] at hTcard; omega
+    rw [Finset.ne_empty_iff_nonempty]; intro h; simp [h] at hTcard; omega
   set d' := T.card with hd'_def
   have hd'_eq_d : d' = d := hTcard
   have h2m_lt_d : 2 * m < d' := by
@@ -1903,7 +1903,7 @@ theorem compression_imp_vcdim_finite (X : Type u)
       rw [Finset.mem_product]
       constructor
       · have : p.1 = pts i := (congr_arg Prod.fst hi).symm
-        rw [this]; exact (eqv i).2
+        rw [this]; exact (eqv i).property
       · exact Finset.mem_univ _
     · have := cs.compress_small (mkSample f); omega
   -- Source cardinality: 2^n
@@ -2077,7 +2077,7 @@ theorem pac_lower_bound_member (X : Type u) [MeasurableSpace X] [MeasurableSingl
   obtain ⟨L, hL⟩ := hm
   -- Step 3: T is nonempty (|T| = d ≥ 1)
   have hTne : T.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; intro h; simp [h] at hTcard; omega
+    rw [Finset.ne_empty_iff_nonempty]; intro h; simp [h] at hTcard; omega
   -- Count successful sample–labeling pairs and use the uniform distribution
   -- on T to turn the counting bound into a probability of at most 1 / 2.
   suffices ∃ (D : MeasureTheory.Measure X), MeasureTheory.IsProbabilityMeasure D ∧

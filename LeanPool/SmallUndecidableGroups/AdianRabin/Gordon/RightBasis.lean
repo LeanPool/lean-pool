@@ -39,7 +39,7 @@ def rightU (r : ℕ) : RightFactor :=
 def rightBasis {n : ℕ} : BasisIndex n → RightFactor
   | .conjugateA => rightB ^ 2
   | .conjugateAlpha => rightB * rightBeta * rightB⁻¹
-  | .old i => rightU (i.1 + 1)
+  | .old i => rightU (i.val + 1)
   | .commutator => rightU (n + 1)
 
 /-- The homomorphism freely extending Gordon’s right-hand amalgamating basis. -/

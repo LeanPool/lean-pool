@@ -218,7 +218,7 @@ def edgeChainHom : Additive H →+ (CoprodI G ⧸ H →₀ ℤ) where
   map_add' h₁ h₂ := by
     change projChain H (edgeChain ((Additive.toMul h₁ * Additive.toMul h₂ : H) : CoprodI G)) = _
     rw [Subgroup.coe_mul, edgeChain_mul, map_add,
-      projChain_lTransl_of_mem H _ (Additive.toMul h₁).2]
+      projChain_lTransl_of_mem H _ (Additive.toMul h₁).property]
 
 theorem edgeChainHom_apply (h : H) :
     edgeChainHom H (Additive.ofMul h) = projChain H (edgeChain (h : CoprodI G)) := rfl
@@ -473,7 +473,7 @@ theorem edgeChainHom_genAt_apply [DecidableEq (Cu H)] (g : Gp) (e : X H) :
         - (if cusp H e = cusp H (g : X H) then 1 else 0) := by
   classical
   rw [edgeChainHom_genAt_raw]
-  simp only [Finsupp.coe_sub, Finsupp.finsetSum_apply, Pi.sub_apply,
+  simp only [FunLike.coe_sub, sum_apply, Pi.sub_apply,
     Finsupp.single_apply, Finset.sum_sub_distrib]
   rw [sum_enum_succ H g (fun x => if x = e then (1 : ℤ) else 0), sum_ite_enum_eq]
   congr 1
@@ -489,7 +489,7 @@ theorem edgeChainHom_genAt_apply [DecidableEq (Cu H)] (g : Gp) (e : X H) :
 def cuspDiffAt [DecidableEq (Cu H)] (e : X H) : Cu H → ℤ :=
   Pi.single (cusp H (flip H e)) 1 - Pi.single (cusp H e) 1
 
-def edgeChar (e : X H) : Additive H →+ ℤ := (Finsupp.applyAddHom e).comp (edgeChainHom H)
+def edgeChar (e : X H) : Additive H →+ ℤ := (FunLike.evalAddMonoidHom e).comp (edgeChainHom H)
 
 theorem edgeChar_genAt [DecidableEq (Cu H)] (e : X H) (g : Gp) :
     edgeChar H e (Additive.ofMul (genAt H g)) = cuspDiffAt H e (cusp H (g : X H)) := by

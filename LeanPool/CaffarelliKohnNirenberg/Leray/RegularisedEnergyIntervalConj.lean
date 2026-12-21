@@ -161,7 +161,7 @@ theorem conjReflectLp_conjReflectLp (σ : F ≃ₗᵢ[ℝ] F) (hσσ : ∀ x, σ
 @[expose]
 def conjReflectEquiv (σ : F ≃ₗᵢ[ℝ] F) (hσσ : ∀ x, σ (σ x) = x) :
     Lp (α := L2Vec3) F 2 ≃L[ℝ] Lp (α := L2Vec3) F 2 :=
-  ContinuousLinearEquiv.equivOfInverse (conjReflectLp σ) (conjReflectLp σ)
+  ContinuousLinearEquiv.ofContinuousLinearMap (conjReflectLp σ) (conjReflectLp σ)
     (conjReflectLp_conjReflectLp σ hσσ) (conjReflectLp_conjReflectLp σ hσσ)
 
 theorem conjReflectEquiv_apply (σ : F ≃ₗᵢ[ℝ] F) (hσσ : ∀ x, σ (σ x) = x)

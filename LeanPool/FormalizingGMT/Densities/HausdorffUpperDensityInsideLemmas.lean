@@ -658,7 +658,7 @@ lemma exists_cover_le {s : ℝ} (hs : 0 ≤ s) {E : Set X}
     rw [hnu, Measure.restrict_apply Metric.isClosed_closedBall.measurableSet, hf, Set.inter_comm]
   have hdisj' : Pairwise (Function.onFun Disjoint
       fun b : ↥u => Metric.closedBall (b : X × ℝ).1 (b : X × ℝ).2) :=
-    fun b₁ b₂ hne => hudisj b₁.2 b₂.2 (fun h => hne (Subtype.ext h))
+    fun b₁ b₂ hne => hudisj b₁.property b₂.property (fun h => hne (Subtype.ext h))
   -- **(i)** the total mass of the selected balls is finite, so a finite subfamily carries all
   -- but `ε` of it
   have htsum_le : ∑' b : ↥u, f ↑b ≤ μH[s] E := by
@@ -685,7 +685,7 @@ lemma exists_cover_le {s : ℝ} (hs : 0 ≤ s) {E : Set X}
     intro a ha
     rw [hw, Finset.coe_image] at ha
     obtain ⟨b, -, rfl⟩ := ha
-    exact b.2
+    exact b.property
   have hwT : (w : Set (X × ℝ)) ⊆ T := hwu.trans hut
   -- the cover: the balls of the finite subfamily, and the `5`-fold enlargements of the others
   set C : X × ℝ → Set X := fun b =>
@@ -723,7 +723,7 @@ lemma exists_cover_le {s : ℝ} (hs : 0 ≤ s) {E : Set X}
         (if (↑b : X × ℝ) ∈ w then t⁻¹ * f ↑b
           else ENNReal.ofReal (5 ^ s) * (t⁻¹ * f ↑b)) := by
       intro b
-      have hbT : (↑b : X × ℝ) ∈ T := hut b.2
+      have hbT : (↑b : X × ℝ) ∈ T := hut b.property
       have hb2 : 0 < (↑b : X × ℝ).2 := hbT.2.1
       have hkey : ENNReal.ofReal ((2 * (↑b : X × ℝ).2) ^ s) ≤ t⁻¹ * f ↑b := by
         calc ENNReal.ofReal ((2 * (↑b : X × ℝ).2) ^ s)
@@ -767,7 +767,7 @@ lemma exists_cover_le {s : ℝ} (hs : 0 ≤ s) {E : Set X}
       rw [h2]
       have h3 : nu (⋃ b ∈ W, Metric.closedBall (b : X × ℝ).1 (b : X × ℝ).2) ≤ μH[s] (U ∩ E) := by
         have hsub : (⋃ b ∈ W, Metric.closedBall (b : X × ℝ).1 (b : X × ℝ).2) ⊆ U :=
-          Set.iUnion₂_subset fun b _ => hballU _ b.2
+          Set.iUnion₂_subset fun b _ => hballU _ b.property
         calc nu (⋃ b ∈ W, Metric.closedBall (b : X × ℝ).1 (b : X × ℝ).2)
             ≤ nu U := measure_mono hsub
           _ = μH[s] (U ∩ E) := by rw [hnu, Measure.restrict_apply hUopen.measurableSet]
@@ -781,7 +781,7 @@ lemma exists_cover_le {s : ℝ} (hs : 0 ≤ s) {E : Set X}
             else ENNReal.ofReal (5 ^ s) * (t⁻¹ * f ↑(b : ↥u)))
           = ENNReal.ofReal (5 ^ s) * t⁻¹ * f ↑(b : ↥u) := by
         intro b
-        have hb : ((b : ↥u) : X × ℝ) ∉ w := fun h => b.2 ((hmemw _).mp h)
+        have hb : ((b : ↥u) : X × ℝ) ∉ w := fun h => b.property ((hmemw _).mp h)
         rw [ite_eq_right hb, mul_assoc]
       rw [tsum_congr h1, ENNReal.tsum_mul_left]
       gcongr
@@ -826,7 +826,7 @@ theorem superlevelSet_null {s : ℝ} (hs : 0 ≤ s) {E : Set X}
     have hle := MeasureTheory.Measure.hausdorffMeasure_le_liminf_tsum (X := X) s A
       (fun n : ℕ => ENNReal.ofReal (10 * (1 / (n + 1 : ℝ)))) htend
       (fun n (i : ↥(u n)) => C n ↑i)
-      (Eventually.of_forall (fun n i => hdiam n ↑i i.2))
+      (Eventually.of_forall (fun n i => hdiam n ↑i i.property))
       (Eventually.of_forall (fun n => by
         have h := hcov n
         rwa [Set.biUnion_eq_iUnion] at h))

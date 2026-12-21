@@ -81,7 +81,7 @@ def NonEllOrbit := {q : Orbit // q ≠ oi ∧ q ≠ orho}
 
 /-- Every orbit has a representative in the fundamental domain `𝒟`. -/
 theorem orbit_has_fd_rep (q : Orbit) : ∃ p : ℍ, orb p = q ∧ p ∈ 𝒟 := by
-  induction q using Quotient.inductionOn' with
+  induction q using Quotient.inductionOn with
   | h z =>
     obtain ⟨g, hg⟩ := ModularGroup.exists_smul_mem_fd z
     refine ⟨g • z, ?_, hg⟩

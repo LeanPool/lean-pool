@@ -870,7 +870,7 @@ theorem norm_integral_correlation_le {F G K : ℝ → ℂ} (hF1 : Integrable F)
     exact this
   -- Fubini in `(s, ξ)`
   have hch : Continuous (fun z : ℝ × ℝ => (Real.fourierChar (z.1 * z.2) : ℂ)) :=
-    (continuous_subtype_val.comp Real.continuous_fourierChar).comp
+    (continuous_subtypeVal.comp Real.continuous_fourierChar).comp
       (continuous_fst.mul continuous_snd)
   have hΨ : Integrable (Function.uncurry fun (s ξ : ℝ) =>
       K s * (h ξ * (Real.fourierChar (s * ξ) : ℂ))) (volume.prod volume) := by
@@ -1073,7 +1073,7 @@ theorem periodic_fourier_expansion {d m : ℕ} {A B : ℝ} (hm : d + 1 < m)
     summable_norm_mFourierCoeff hm F hF hsm hbd,
     fun v hv => norm_mFourierCoeff_le_derivative_bound F hF v hv m hsm hbd, fun v => ?_⟩
   · have hev := (ContinuousMap.evalCLM ℂ (torusProjection (d + 1) x)).hasSum hsum
-    simp only [ContinuousMap.evalCLM_apply, ContinuousMap.smul_apply, smul_eq_mul,
+    simp only [ContinuousMap.evalCLM_apply, smul_apply, smul_eq_mul,
       mFourier_torusProjection] at hev
     change HasSum _ (F (torusProjection (d + 1) x)) at hev
     rwa [hFx] at hev

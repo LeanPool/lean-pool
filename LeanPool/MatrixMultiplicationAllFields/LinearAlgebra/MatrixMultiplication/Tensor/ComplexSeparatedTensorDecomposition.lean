@@ -93,13 +93,13 @@ variable {X Y Z S U : Type*} [DecidableEq S] [DecidableEq U]
 /-- Restrict the first two tensor legs to fibers with a specified common label. -/
 def labelFiberTensor (lx : X → S) (ly : Y → S) (T : Tensor ℂ X Y Z) (s : S) :
     Tensor ℂ {x // lx x = s} {y // ly y = s} Z :=
-  fun x y z => T x.1 y.1 z
+  fun x y z => T x.val y.val z
 
 /-- Identify labelled fiber coordinates with the original coordinates and an auxiliary
 factor. -/
 def fiberCoordinateEquiv (lx : X → S) :
     (Σ s, {x // lx x = s} × U) ≃ X × U where
-  toFun x := (x.2.1.1, x.2.2)
+  toFun x := (x.2.1.val, x.2.2)
   invFun x := ⟨lx x.1, (⟨x.1, rfl⟩, x.2)⟩
   left_inv := by
     rintro ⟨s, ⟨⟨x, hx⟩, u⟩⟩
@@ -144,9 +144,9 @@ theorem separatedTensor_eq_fiber_directSum
         x.property, mul_ite]
     · simp [Tensor.pullback, fiberCoordinateEquiv, tagCoordinateEquiv,
         separatedTensor, Tensor.dependentDirectSum, x.property, hw, Ne.symm hw]
-  · have hzero : T x.1 y.1 z = 0 := by
+  · have hzero : T x.val y.val z = 0 := by
       by_contra hzero
-      have hxy := hlabels x.1 y.1 z hzero
+      have hxy := hlabels x.val y.val z hzero
       exact ht (y.property.symm.trans (hxy.symm.trans x.property))
     simp [Tensor.pullback, fiberCoordinateEquiv, tagCoordinateEquiv,
       separatedTensor, Tensor.dependentDirectSum, ht, hzero]

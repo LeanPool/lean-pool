@@ -174,7 +174,7 @@ theorem anti_four_normal_form {m : ℕ} (hm : 3 ≤ m) {ζ : ℂ}
       simp [coeff_monomial, h01, h02, h03, h12, h13, h23,
         Ne.symm h01, Ne.symm h02, Ne.symm h03, Ne.symm h12, Ne.symm h13, Ne.symm h23]
   · have hc : P.coeff s = 0 := notMem_support_iff.mp hs
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.coe_add, Pi.add_apply, coeff_monomial]
+    simp only [AddMonoidAlgebra.coeff_add, FunLike.coe_add, Pi.add_apply, coeff_monomial]
     split_ifs <;> simp_all
 
 lemma monomial_exponent (a b : ℕ) (c : ℂ) :

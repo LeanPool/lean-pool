@@ -911,22 +911,22 @@ private abbrev SymplecticLine :=
       ∀ u ∈ L, ∀ v ∈ L, standardSymplecticForm K u v = 0}
 
 private abbrev SymplecticPointOrthogonal (p : SymplecticPoint K) :=
-  (standardSymplecticBilin K).orthogonal p.1
+  (standardSymplecticBilin K).orthogonal p.val
 
 private lemma symplecticPoint_le_orthogonal (p : SymplecticPoint K) :
-    p.1 ≤ SymplecticPointOrthogonal K p := by
+    p.val ≤ SymplecticPointOrthogonal K p := by
   intro x hx
-  change ∀ y ∈ p.1, standardSymplecticForm K y x = 0
+  change ∀ y ∈ p.val, standardSymplecticForm K y x = 0
   intro y hy
   by_cases hx0 : x = 0
   · simp only [standardSymplecticForm, Fin.isValue, hx0, Pi.zero_apply, mul_zero, sub_self,
       add_zero]
-  · have hxsub : (⟨x, hx⟩ : p.1) ≠ 0 := by
+  · have hxsub : (⟨x, hx⟩ : p.val) ≠ 0 := by
       intro h
       apply hx0
       simpa only [ZeroMemClass.coe_zero] using congrArg Subtype.val h
     obtain ⟨a, ha⟩ := exists_smul_eq_of_finrank_eq_one
-      p.2 hxsub (⟨y, hy⟩ : p.1)
+      p.property hxsub (⟨y, hy⟩ : p.val)
     have hav : a • x = y := congrArg Subtype.val ha
     rw [← hav, standardSymplecticForm_smul_left,
       standardSymplecticForm_self, mul_zero]
@@ -935,21 +935,21 @@ private lemma symplecticPointOrthogonal_finrank
     (p : SymplecticPoint K) :
     Module.finrank K (SymplecticPointOrthogonal K p) = 3 := by
   change Module.finrank K
-    ((standardSymplecticBilin K).orthogonal p.1) = 3
+    ((standardSymplecticBilin K).orthogonal p.val) = 3
   rw [LinearMap.BilinForm.finrank_orthogonal
-    (standardSymplecticBilin_nondegenerate K), p.2]
+    (standardSymplecticBilin_nondegenerate K), p.property]
   simp only [SymplecticVector, Module.finrank_fintype_fun_eq_card, Fintype.card_fin,
       Nat.add_one_sub_one]
 
 private abbrev SymplecticPointRadical (p : SymplecticPoint K) :
     Submodule K (SymplecticPointOrthogonal K p) :=
-  Submodule.comap (SymplecticPointOrthogonal K p).subtype p.1
+  Submodule.comap (SymplecticPointOrthogonal K p).subtype p.val
 
 private lemma symplecticPointRadical_finrank
     (p : SymplecticPoint K) :
     Module.finrank K (SymplecticPointRadical K p) = 1 := by
   exact (Submodule.comapSubtypeEquivOfLe
-    (symplecticPoint_le_orthogonal K p)).finrank_eq.trans p.2
+    (symplecticPoint_le_orthogonal K p)).finrank_eq.trans p.property
 
 private abbrev SymplecticPointQuotient (p : SymplecticPoint K) :=
   (SymplecticPointOrthogonal K p) ⧸ (SymplecticPointRadical K p)
@@ -981,30 +981,30 @@ private lemma quotient_map_finrank
 
 private lemma symplecticLine_le_pointOrthogonal
     {p : SymplecticPoint K} {L : SymplecticLine K}
-    (hpL : p.1 ≤ L.1) : L.1 ≤ SymplecticPointOrthogonal K p := by
+    (hpL : p.val ≤ L.val) : L.val ≤ SymplecticPointOrthogonal K p := by
   intro x hx
-  change ∀ y ∈ p.1, standardSymplecticForm K y x = 0
+  change ∀ y ∈ p.val, standardSymplecticForm K y x = 0
   intro y hy
-  exact L.2.2 y (hpL hy) x hx
+  exact L.property.2 y (hpL hy) x hx
 
 private lemma symplectic_two_plane_isotropic
     {p : SymplecticPoint K}
     {S : Submodule K (SymplecticVector K)}
     (hdim : Module.finrank K S = 2)
-    (hpS : p.1 ≤ S)
+    (hpS : p.val ≤ S)
     (hSorth : S ≤ SymplecticPointOrthogonal K p) :
     ∀ u ∈ S, ∀ v ∈ S, standardSymplecticForm K u v = 0 := by
   intro u hu v hv
-  by_cases huP : u ∈ p.1
+  by_cases huP : u ∈ p.val
   · exact hSorth hv u huP
-  · have hle : p.1 ⊔ K ∙ u ≤ S := by
+  · have hle : p.val ⊔ K ∙ u ≤ S := by
       apply sup_le hpS
       exact (Submodule.span_le).mpr (by simpa only [Set.singleton_subset_iff,
           SetLike.mem_coe] using hu)
-    have hspan : p.1 ⊔ K ∙ u = S :=
+    have hspan : p.val ⊔ K ∙ u = S :=
       Submodule.eq_of_le_of_finrank_eq hle (by
-        rw [Submodule.finrank_sup_span_singleton huP, p.2, hdim])
-    have hvspan : v ∈ p.1 ⊔ K ∙ u := hspan.symm ▸ hv
+        rw [Submodule.finrank_sup_span_singleton huP, p.property, hdim])
+    have hvspan : v ∈ p.val ⊔ K ∙ u := hspan.symm ▸ hv
     obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hvspan
     obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hb
     have horth : standardSymplecticForm K a u = 0 :=
@@ -1017,23 +1017,23 @@ private lemma symplectic_two_plane_isotropic
       hreverse, mul_zero, add_zero]
 
 private abbrev SymplecticLinesOnPoint (p : SymplecticPoint K) :=
-  {L : SymplecticLine K // p.1 ≤ L.1}
+  {L : SymplecticLine K // p.val ≤ L.val}
 
 private abbrev SymplecticLineInPointOrthogonal
     (p : SymplecticPoint K) (L : SymplecticLine K) :
     Submodule K (SymplecticPointOrthogonal K p) :=
-  Submodule.comap (SymplecticPointOrthogonal K p).subtype L.1
+  Submodule.comap (SymplecticPointOrthogonal K p).subtype L.val
 
 private lemma symplecticLineInPointOrthogonal_finrank
     {p : SymplecticPoint K} {L : SymplecticLine K}
-    (hpL : p.1 ≤ L.1) :
+    (hpL : p.val ≤ L.val) :
     Module.finrank K (SymplecticLineInPointOrthogonal K p L) = 2 := by
   exact (Submodule.comapSubtypeEquivOfLe
-    (symplecticLine_le_pointOrthogonal K hpL)).finrank_eq.trans L.2.1
+    (symplecticLine_le_pointOrthogonal K hpL)).finrank_eq.trans L.property.1
 
 private lemma symplecticPointRadical_le_lineInPointOrthogonal
     {p : SymplecticPoint K} {L : SymplecticLine K}
-    (hpL : p.1 ≤ L.1) :
+    (hpL : p.val ≤ L.val) :
     SymplecticPointRadical K p ≤
       SymplecticLineInPointOrthogonal K p L :=
   Submodule.comap_mono hpL
@@ -1045,31 +1045,31 @@ private noncomputable def symplecticLinesOnPointEquivSubmodule
         Module.finrank K S = 1} where
   toFun L :=
     ⟨Submodule.map (SymplecticPointRadical K p).mkQ
-       (SymplecticLineInPointOrthogonal K p L.1), by
+       (SymplecticLineInPointOrthogonal K p L.val), by
        change Module.finrank K
          (Submodule.map (SymplecticPointRadical K p).mkQ
-           (SymplecticLineInPointOrthogonal K p L.1)) = 1
+           (SymplecticLineInPointOrthogonal K p L.val)) = 1
        have h := quotient_map_finrank K
          (SymplecticPointRadical K p)
-         (SymplecticLineInPointOrthogonal K p L.1)
-         (symplecticPointRadical_le_lineInPointOrthogonal K L.2)
+         (SymplecticLineInPointOrthogonal K p L.val)
+         (symplecticPointRadical_le_lineInPointOrthogonal K L.property)
        rw [symplecticPointRadical_finrank K p,
-         symplecticLineInPointOrthogonal_finrank K L.2] at h
+         symplecticLineInPointOrthogonal_finrank K L.property] at h
        omega⟩
   invFun Q := by
     let T : Submodule K (SymplecticPointOrthogonal K p) :=
-      Submodule.comap (SymplecticPointRadical K p).mkQ Q.1
+      Submodule.comap (SymplecticPointRadical K p).mkQ Q.val
     have hrad : SymplecticPointRadical K p ≤ T :=
-      Submodule.le_comap_mkQ (SymplecticPointRadical K p) Q.1
+      Submodule.le_comap_mkQ (SymplecticPointRadical K p) Q.val
     have hmap :
-        Submodule.map (SymplecticPointRadical K p).mkQ T = Q.1 := by
+        Submodule.map (SymplecticPointRadical K p).mkQ T = Q.val := by
       apply Submodule.map_comap_eq_self
       rw [Submodule.range_mkQ]
       exact le_top
     have hdimT : Module.finrank K T = 2 := by
       have h := quotient_map_finrank K
         (SymplecticPointRadical K p) T hrad
-      rw [hmap, Q.2, symplecticPointRadical_finrank K p] at h
+      rw [hmap, Q.property, symplecticPointRadical_finrank K p] at h
       omega
     let S : Submodule K (SymplecticVector K) :=
       Submodule.map (SymplecticPointOrthogonal K p).subtype T
@@ -1079,8 +1079,8 @@ private noncomputable def symplecticLinesOnPointEquivSubmodule
     have hSorth : S ≤ SymplecticPointOrthogonal K p := by
       intro x hx
       rcases hx with ⟨y, _, rfl⟩
-      exact y.2
-    have hpS : p.1 ≤ S := by
+      exact y.property
+    have hpS : p.val ≤ S := by
       intro x hx
       have hxorth : x ∈ SymplecticPointOrthogonal K p :=
         symplecticPoint_le_orthogonal K p hx
@@ -1096,23 +1096,23 @@ private noncomputable def symplecticLinesOnPointEquivSubmodule
     change Submodule.map (SymplecticPointOrthogonal K p).subtype
       (Submodule.comap (SymplecticPointRadical K p).mkQ
         (Submodule.map (SymplecticPointRadical K p).mkQ
-          (SymplecticLineInPointOrthogonal K p L.1))) = L.1.1
+          (SymplecticLineInPointOrthogonal K p L.val))) = L.val.val
     rw [Submodule.comap_map_mkQ,
       sup_eq_right.mpr
-        (symplecticPointRadical_le_lineInPointOrthogonal K L.2)]
+        (symplecticPointRadical_le_lineInPointOrthogonal K L.property)]
     change Submodule.map (SymplecticPointOrthogonal K p).subtype
       (Submodule.comap (SymplecticPointOrthogonal K p).subtype
-        L.1.1) = L.1.1
+        L.val.val) = L.val.val
     rw [Submodule.map_comap_subtype]
     exact inf_eq_right.mpr
-      (symplecticLine_le_pointOrthogonal K L.2)
+      (symplecticLine_le_pointOrthogonal K L.property)
   right_inv Q := by
     apply Subtype.ext
     change Submodule.map (SymplecticPointRadical K p).mkQ
       (Submodule.comap (SymplecticPointOrthogonal K p).subtype
         (Submodule.map (SymplecticPointOrthogonal K p).subtype
           (Submodule.comap (SymplecticPointRadical K p).mkQ
-            Q.1))) = Q.1
+            Q.val))) = Q.val
     rw [Submodule.comap_map_eq,
       LinearMap.ker_eq_bot.mpr
         (SymplecticPointOrthogonal K p).subtype_injective,
@@ -1138,64 +1138,64 @@ private lemma symplecticLinesOnPoint_card [Finite K]
     (symplecticPointQuotient_finrank K p)
 
 private abbrev SymplecticPointsOnLine (L : SymplecticLine K) :=
-  {p : SymplecticPoint K // p.1 ≤ L.1}
+  {p : SymplecticPoint K // p.val ≤ L.val}
 
 private noncomputable def symplecticPointsOnLineEquivSubmodule
     (L : SymplecticLine K) :
     SymplecticPointsOnLine K L ≃
-      {S : Submodule K L.1 // Module.finrank K S = 1} where
+      {S : Submodule K L.val // Module.finrank K S = 1} where
   toFun p :=
-    ⟨Submodule.comap L.1.subtype p.1.1,
-      (Submodule.comapSubtypeEquivOfLe p.2).finrank_eq.trans p.1.2⟩
+    ⟨Submodule.comap L.val.subtype p.val.val,
+      (Submodule.comapSubtypeEquivOfLe p.property).finrank_eq.trans p.val.property⟩
   invFun S :=
-    ⟨⟨Submodule.map L.1.subtype S.1,
-       (Submodule.finrank_map_subtype_eq L.1 S.1).trans S.2⟩,
+    ⟨⟨Submodule.map L.val.subtype S.val,
+       (Submodule.finrank_map_subtype_eq L.val S.val).trans S.property⟩,
       by
         intro x hx
         rcases hx with ⟨y, _, rfl⟩
-        exact y.2⟩
+        exact y.property⟩
   left_inv p := by
     apply Subtype.ext
     apply Subtype.ext
-    change Submodule.map L.1.subtype
-      (Submodule.comap L.1.subtype p.1.1) = p.1.1
+    change Submodule.map L.val.subtype
+      (Submodule.comap L.val.subtype p.val.val) = p.val.val
     rw [Submodule.map_comap_subtype]
-    exact inf_eq_right.mpr p.2
+    exact inf_eq_right.mpr p.property
   right_inv S := by
     apply Subtype.ext
-    change Submodule.comap L.1.subtype
-      (Submodule.map L.1.subtype S.1) = S.1
+    change Submodule.comap L.val.subtype
+      (Submodule.map L.val.subtype S.val) = S.val
     rw [Submodule.comap_map_eq,
-      LinearMap.ker_eq_bot.mpr L.1.subtype_injective, sup_bot_eq]
+      LinearMap.ker_eq_bot.mpr L.val.subtype_injective, sup_bot_eq]
 
 private noncomputable def symplecticPointsOnLineEquiv
     (L : SymplecticLine K) :
-    SymplecticPointsOnLine K L ≃ Projectivization K L.1 :=
+    SymplecticPointsOnLine K L ≃ Projectivization K L.val :=
   (symplecticPointsOnLineEquivSubmodule K L).trans
-    (Projectivization.equivSubmodule K L.1).symm
+    (Projectivization.equivSubmodule K L.val).symm
 
 private lemma symplecticPointsOnLine_card [Finite K]
     (L : SymplecticLine K) :
     Nat.card (SymplecticPointsOnLine K L) = Nat.card K + 1 := by
   rw [Nat.card_congr (symplecticPointsOnLineEquiv K L)]
-  exact Projectivization.card_of_finrank_two K L.1 L.2.1
+  exact Projectivization.card_of_finrank_two K L.val L.property.1
 
 private lemma symplecticPoint_sup_finrank
     {p q : SymplecticPoint K} (hpq : p ≠ q) :
     Module.finrank K
-      (p.1 ⊔ q.1 : Submodule K (SymplecticVector K)) = 2 := by
-  have hne : p.1 ≠ q.1 := fun h => hpq (Subtype.ext h)
-  have hd : Disjoint p.1 q.1 :=
-    (Submodule.isAtom_iff_finrank_eq_one.mpr p.2).disjoint_of_ne
-      (Submodule.isAtom_iff_finrank_eq_one.mpr q.2) hne
-  have hrank := Submodule.finrank_sup_add_finrank_inf_eq p.1 q.1
-  rw [hd.eq_bot, finrank_bot, p.2, q.2] at hrank
+      (p.val ⊔ q.val : Submodule K (SymplecticVector K)) = 2 := by
+  have hne : p.val ≠ q.val := fun h => hpq (Subtype.ext h)
+  have hd : Disjoint p.val q.val :=
+    (Submodule.isAtom_iff_finrank_eq_one.mpr p.property).disjoint_of_ne
+      (Submodule.isAtom_iff_finrank_eq_one.mpr q.property) hne
+  have hrank := Submodule.finrank_sup_add_finrank_inf_eq p.val q.val
+  rw [hd.eq_bot, finrank_bot, p.property, q.property] at hrank
   omega
 
 private lemma symplecticLine_eq_of_points
     {p q : SymplecticPoint K} (hpq : p ≠ q)
     {L M : SymplecticLine K}
-    (hpL : p.1 ≤ L.1) (hqL : q.1 ≤ L.1)
+    (hpL : p.val ≤ L.val) (hqL : q.val ≤ L.val)
     (hpM : p.1 ≤ M.1) (hqM : q.1 ≤ M.1) : L = M := by
   have hsupL : p.1 ⊔ q.1 ≤ L.1 := sup_le hpL hqL
   have hsupM : p.1 ⊔ q.1 ≤ M.1 := sup_le hpM hqM

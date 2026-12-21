@@ -175,7 +175,7 @@ theorem quarter_pow_lt {κ : ℝ} {N : ℕ} (hlt : κ < ((N : ℝ) + 1) * (12 * 
       Real.exp_log (by norm_num)]
     norm_num
   have h1 : Real.exp (κ / 6) < 4 ^ (N + 1) := by
-    have := Real.exp_nat_mul (2 * Real.log 2) (N + 1)
+    have := Real.exp_natCast_mul (2 * Real.log 2) (N + 1)
     rw [h4] at this
     rw [← this]
     refine Real.exp_lt_exp.2 ?_

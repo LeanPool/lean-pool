@@ -224,7 +224,7 @@ theorem cubeMean_walsh (S : Finset ι) :
     cubeMean (walsh S) = if S = ∅ then 1 else 0 := by
   by_cases hS : S = ∅
   · subst S; simp [cubeMean, walsh]
-  · simp [hS, cubeMean_walsh_of_nonempty (Finset.nonempty_iff_ne_empty.mpr hS)]
+  · simp [hS, cubeMean_walsh_of_nonempty (Finset.ne_empty_iff_nonempty.mpr hS)]
 
 /-- Orthogonality of the Walsh basis, stated in the paper's normalized inner product. -/
 theorem walsh_orthogonality (S T : Finset ι) :
@@ -380,7 +380,7 @@ theorem covariance_dual_fourier (f : Finset ι → ℝ) :
   apply Finset.sum_congr rfl
   intro S hS
   rw [fourier_dual_of_nonempty f
-    (Finset.nonempty_iff_ne_empty.mpr (Finset.mem_erase.mp hS).1)]
+    (Finset.ne_empty_iff_nonempty.mpr (Finset.mem_erase.mp hS).1)]
   ring
 
 omit [DecidableEq ι] in

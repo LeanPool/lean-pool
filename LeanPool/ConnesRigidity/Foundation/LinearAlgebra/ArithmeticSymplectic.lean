@@ -53,7 +53,7 @@ abbrev IntegralSymplecticGroup := Matrix.symplecticGroup (Fin 2) ℤ
 
 instance : Countable IntegralSymplecticGroup := by
   let f : IntegralSymplecticGroup → SymplecticIndex → SymplecticIndex → ℤ :=
-    fun g i j ↦ g.1 i j
+    fun g i j ↦ g.val i j
   apply (show Function.Injective f by
     intro g h hgh
     apply Subtype.ext
@@ -71,7 +71,7 @@ The `reducedMatrixHom` construction used in the Connes rigidity formalization.
 -/
 def reducedMatrixHom :
     IntegralSymplecticGroup →* Matrix SymplecticIndex SymplecticIndex (ZMod 2) where
-  toFun g := (g.1 : Matrix SymplecticIndex SymplecticIndex ℤ).map
+  toFun g := (g.val : Matrix SymplecticIndex SymplecticIndex ℤ).map
     (Int.castRingHom (ZMod 2))
   map_one' :=
     Matrix.map_one (Int.castRingHom (ZMod 2)) (map_zero _) (map_one _)
@@ -121,7 +121,7 @@ def liftVector (w : ModTwoSpace) : IntegralLattice :=
 theorem reduceVector_smul (g : IntegralSymplecticGroup) (v : IntegralLattice) :
     reduceVector (g • v) = g • reduceVector v := by
   funext i
-  exact RingHom.map_mulVec (Int.castRingHom (ZMod 2)) g.1 v i
+  exact RingHom.map_mulVec (Int.castRingHom (ZMod 2)) g.val v i
 
 /- The mod-two carrier has exponent two. Paper: §2. -/
 theorem modTwoSpace_exponent_two (w : ModTwoSpace) :

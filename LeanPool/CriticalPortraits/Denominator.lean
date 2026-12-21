@@ -50,7 +50,7 @@ instance instFiniteCanonical (d m : ℕ) :
     Finite {S : Finset (ZMod (d * m)) // S.card = d - 1 ∧ LevelCanonical d m S} := by
   rcases Nat.eq_zero_or_pos (d * m) with h0 | hpos
   · have hsub : ∀ S : {S : Finset (ZMod (d * m)) // S.card = d - 1 ∧ LevelCanonical d m S},
-        S.1 = ∅ := by
+        S.val = ∅ := by
       rintro ⟨S, hcard, hLC⟩
       simp only
       apply Finset.card_eq_zero.mp
@@ -579,11 +579,11 @@ open Classical in
 /-- The bijection `Asub ≃ Csub × Fin d`. -/
 noncomputable def equivCanFin (hd : 0 < d) (hm : 0 < m) : Asub d m ≃ Csub d m × Fin d where
   toFun := fun S =>
-    (⟨rhoPow (canIdx hd hm S.1) S.1,
-        ⟨by rw [card_rhoPow]; exact S.2, (canIdx_spec hd hm S.1 S.2).2⟩⟩,
-      ⟨canIdx hd hm S.1, (canIdx_spec hd hm S.1 S.2).1⟩)
+    (⟨rhoPow (canIdx hd hm S.val) S.val,
+        ⟨by rw [card_rhoPow]; exact S.property, (canIdx_spec hd hm S.val S.property).2⟩⟩,
+      ⟨canIdx hd hm S.val, (canIdx_spec hd hm S.val S.property).1⟩)
   invFun := fun p =>
-    ⟨rhoPow ((d - (p.2 : ℕ)) % d) p.1.1, by rw [card_rhoPow]; exact p.1.2.1⟩
+    ⟨rhoPow ((d - (p.2 : ℕ)) % d) p.1.val, by rw [card_rhoPow]; exact p.1.property.1⟩
   left_inv := by
     rintro ⟨S, hS⟩
     apply Subtype.ext

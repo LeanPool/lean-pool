@@ -40,7 +40,7 @@ theorem disjoint_stableSubspace_unstableSubspace (A : E →L[ℝ] E) :
     T.tendsto_norm_pow_of_pointwise_tendsto fun x ↦ by
       rw [tendsto_subtype_rng]
       simp only [hTn, Submodule.coe_zero]
-      exact x.2
+      exact x.property
   -- the backward orbit `w` of `v` lies in the stable subspace, and `Aⁿ (w n) = v`
   obtain ⟨w, h0, hA, ht⟩ := hu
   have hwA := pow_apply_of_backwardOrbit h0 hA

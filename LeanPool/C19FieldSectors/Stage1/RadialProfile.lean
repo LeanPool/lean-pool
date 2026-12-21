@@ -130,13 +130,13 @@ theorem profile : ∃ δ ∈ Ioc (0:ℝ) 1, ∀ N, 0 < N → N ≤ δ →
   have inv (v : Box) (i : Site) : ∃ z : Icc (0:ℝ) (cap i), F i z = rhs v i := by
     have ⟨near,nonneg,bound,_⟩ := bounds N hn.le i
     have low : 0≤rhs v i := add_nonneg (Finset.sum_nonneg fun e _ =>
-      mul_nonneg (by positivity [c19_weight_positive e]) (v _).2.1) (by positivity)
+      mul_nonneg (by positivity [c19_weight_positive e]) (v _).property.1) (by positivity)
     have sumBound : (∑ e : C19Neighbor, 2*c19Weight e*(v (infiniteGeometry.neighbor i e):ℝ)) ≤
         48*(2*cap i) := by
       rw [←sum_weights,Finset.sum_mul]
       apply Finset.sum_le_sum; intro e _
       apply mul_le_mul_of_nonneg_left _ (by positivity [c19_weight_positive e])
-      exact (v _).2.2.trans (by dsimp [cap]; nlinarith [mul_le_mul_of_nonneg_left (near e) hn.le])
+      exact (v _).property.2.trans (by dsimp [cap]; nlinarith [mul_le_mul_of_nonneg_left (near e) hn.le])
     have m := mono (show (0:ℝ)∈Icc 0 δ from ⟨le_rfl,hd.1.le⟩) ⟨cap0 i,capδ i⟩ (cap0 i)
     simp only [restore_zero,mul_zero,sub_zero] at m
     have range : rhs v i ∈ Icc (F i 0) (F i (cap i)) := by
@@ -152,7 +152,7 @@ theorem profile : ∃ δ ∈ Ioc (0:ℝ) 1, ∀ N, 0 < N → N ≤ δ →
     monotone' := by
       intro v w le i
       apply le_of_not_gt; intro h
-      have lt := inc i (inv w i).choose.2 (inv v i).choose.2 h
+      have lt := inc i (inv w i).choose.property (inv v i).choose.property h
       rw [(inv w i).choose_spec,(inv v i).choose_spec] at lt
       apply lt.not_ge
       apply add_le_add_left
@@ -161,7 +161,7 @@ theorem profile : ∃ δ ∈ Ioc (0:ℝ) 1, ∀ N, 0 < N → N ≤ δ →
       exact mul_le_mul_of_nonneg_left (show (v _:ℝ) ≤ (w _:ℝ) from le _)
         (by positivity [c19_weight_positive e]) }
   let u := fun i => (T.lfp i : ℝ)
-  refine ⟨u,fun i => (T.lfp i).2,?_⟩
+  refine ⟨u,fun i => (T.lfp i).property,?_⟩
   intro i
   have eq := (inv T.lfp i).choose_spec
   have fixed : (inv T.lfp i).choose = T.lfp i := congrFun T.map_lfp i

@@ -224,8 +224,8 @@ theorem normalize (w : ℤ → ℤ × ℤ) (F : C(ℝ, ℝ))
     (hw : ∀ i, grid.Adj (w i) (w (i + 1))) (hm : Monotone F)
     (hlo : ∀ b : ℝ, ∃ i : ℤ, F i < b) (hhi : ∀ b : ℝ, ∃ i : ℤ, b < F i) :
     ∃ (p : ParametrizedWalk) (k : ℤ),
-      (∀ i : ℤ, p.1.1 (i + k) = w i) ∧
-      ∀ x : ℝ, p.1.2 (x + (k : ℝ)) = F x := by
+      (∀ i : ℤ, p.val.1 (i + k) = w i) ∧
+      ∀ x : ℝ, p.val.2 (x + (k : ℝ)) = F x := by
   let S : Set ℤ := {i | 0 ≤ F i}
   have hn : S.Nonempty := by
     obtain ⟨i, hi⟩ := hhi 0

@@ -596,7 +596,7 @@ theorem unit_count (s : ℝ) (a b c : Fin m → ℕ)
     ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, Finset.mul_sum, Real.exp_sum]
   apply Finset.prod_congr rfl
   intro i _
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   ring
 

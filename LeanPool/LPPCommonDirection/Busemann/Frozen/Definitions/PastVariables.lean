@@ -23,6 +23,6 @@ namespace LPP.Busemann
 /-- The weights outside every northeast cone rooted in I. -/
 def pastVariables (I : Set Lattice) (s : ProcessSample) :
     {x : Lattice // ∀ z ∈ I, ¬ z ≤ x} → ℝ :=
-  fun x => s.1 x.1
+  fun x => s.1 x.val
 
 end LPP.Busemann

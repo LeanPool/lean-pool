@@ -80,11 +80,11 @@ variable {G : Type u} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G]
 
 /-- The elements lying in the closed ball of every class in `T`. -/
 def tailKernel (T : Set (FiniteArchimedeanClass G)) : AddSubgroup G :=
-  ⨅ c : T, ArchimedeanClass.closedBallAddSubgroup c.1.1
+  ⨅ c : T, ArchimedeanClass.closedBallAddSubgroup c.val.val
 
 /-- Membership in the tail kernel means having class at least every class in `T`. -/
 theorem mem_tailKernel_iff {T : Set (FiniteArchimedeanClass G)} {x : G} :
-    x ∈ tailKernel T ↔ ∀ c : T, c.1.1 ≤ ArchimedeanClass.mk x := by
+    x ∈ tailKernel T ↔ ∀ c : T, c.val.val ≤ ArchimedeanClass.mk x := by
   rw [tailKernel, AddSubgroup.mem_iInf]
   exact forall_congr' fun c ↦ ArchimedeanClass.mem_closedBallAddSubgroup_iff
 
@@ -157,15 +157,15 @@ theorem quotient_noMax_of_forall_exists_gt (T : Set (FiniteArchimedeanClass G))
       rw [mem_tailKernel_iff] at hxH
       push Not at hxH
       obtain ⟨d, hxd⟩ := hxH
-      obtain ⟨e, heT, hde⟩ := hT d.1 d.2
+      obtain ⟨e, heT, hde⟩ := hT d.val d.property
       obtain ⟨f, hfT, hef⟩ := hT e heT
-      let y : G := e.1.out
-      have hyclass : ArchimedeanClass.mk y = e.1 := ArchimedeanClass.mk_out e.1
+      let y : G := e.val.out
+      have hyclass : ArchimedeanClass.mk y = e.val := ArchimedeanClass.mk_out e.val
       have hy0 : y ≠ 0 := ArchimedeanClass.mk_eq_top_iff.not.mp
-        (hyclass.trans_ne e.2)
+        (hyclass.trans_ne e.property)
       have hyH : y ∉ tailKernel T := by
         intro hy
-        have hf_le_y : f.1 ≤ ArchimedeanClass.mk y :=
+        have hf_le_y : f.val ≤ ArchimedeanClass.mk y :=
           mem_tailKernel_iff.mp hy ⟨f, hfT⟩
         rw [hyclass] at hf_le_y
         exact (not_le_of_gt hef) hf_le_y
@@ -183,7 +183,7 @@ theorem quotient_noMax_of_forall_exists_gt (T : Set (FiniteArchimedeanClass G))
         apply ConvexQuotient.mk_lt_mk_iff.mpr
         refine ⟨hxy, ?_⟩
         intro hmem
-        have hdiff : d.1 ≤ ArchimedeanClass.mk (|x| - n • |y|) :=
+        have hdiff : d.val ≤ ArchimedeanClass.mk (|x| - n • |y|) :=
           mem_tailKernel_iff.mp hmem d
         have hdiffclass : ArchimedeanClass.mk (|x| - n • |y|) =
             ArchimedeanClass.mk x := by
@@ -207,7 +207,7 @@ theorem quotient_noMax_of_eq_tailKernel (T : Set (FiniteArchimedeanClass G))
 
 /-- A canonical positive representative of a finite Archimedean class. -/
 def positiveRepresentative (c : FiniteArchimedeanClass G) : G :=
-  |c.1.out|
+  |c.val.out|
 
 /-- The canonical representative of a finite class is positive. -/
 theorem positiveRepresentative_pos (c : FiniteArchimedeanClass G) :
@@ -216,18 +216,18 @@ theorem positiveRepresentative_pos (c : FiniteArchimedeanClass G) :
   intro h
   have := congrArg ArchimedeanClass.mk h
   rw [ArchimedeanClass.mk_out, ArchimedeanClass.mk_zero] at this
-  exact c.2 this
+  exact c.property this
 
 /-- The canonical positive representative represents the requested class. -/
 theorem mk_positiveRepresentative (c : FiniteArchimedeanClass G) :
-    ArchimedeanClass.mk (positiveRepresentative c) = c.1 := by
+    ArchimedeanClass.mk (positiveRepresentative c) = c.val := by
   rw [positiveRepresentative, ArchimedeanClass.mk_abs, ArchimedeanClass.mk_out]
 
 /-- At a limit family, each canonical representative survives the common tail quotient. -/
 theorem positiveRepresentative_not_mem_tailKernel {T : Set (FiniteArchimedeanClass G)}
     (hT : ∀ c ∈ T, ∃ d ∈ T, c < d) (c : T) :
-    positiveRepresentative c.1 ∉ tailKernel T := by
-  obtain ⟨d, hdT, hcd⟩ := hT c.1 c.2
+    positiveRepresentative c.val ∉ tailKernel T := by
+  obtain ⟨d, hdT, hcd⟩ := hT c.val c.property
   intro hmem
   have := mem_tailKernel_iff.mp hmem ⟨d, hdT⟩
   rw [mk_positiveRepresentative] at this
@@ -236,16 +236,16 @@ theorem positiveRepresentative_not_mem_tailKernel {T : Set (FiniteArchimedeanCla
 /-- The image of a canonical representative in its limit quotient is positive. -/
 theorem quotient_positiveRepresentative_pos {T : Set (FiniteArchimedeanClass G)}
     (hT : ∀ c ∈ T, ∃ d ∈ T, c < d) (c : T) :
-    0 < ((positiveRepresentative c.1 : G) : G ⧸ tailKernel T) := by
+    0 < ((positiveRepresentative c.val : G) : G ⧸ tailKernel T) := by
   rw [← QuotientAddGroup.mk_zero]
-  exact ConvexQuotient.mk_lt_mk_iff.mpr ⟨positiveRepresentative_pos c.1,
+  exact ConvexQuotient.mk_lt_mk_iff.mpr ⟨positiveRepresentative_pos c.val,
     by simpa using positiveRepresentative_not_mem_tailKernel hT c⟩
 
 /-- The canonical representatives of a limit family are coinitial among the positive elements of
 the common tail quotient. -/
 theorem exists_quotient_positiveRepresentative_le {T : Set (FiniteArchimedeanClass G)}
     {x : G ⧸ tailKernel T} (hx : 0 < x) :
-    ∃ c : T, ((positiveRepresentative c.1 : G) : G ⧸ tailKernel T) ≤ x := by
+    ∃ c : T, ((positiveRepresentative c.val : G) : G ⧸ tailKernel T) ≤ x := by
   induction x using QuotientAddGroup.induction_on with
   | H x =>
     have hxq : ((0 : G) : G ⧸ tailKernel T) < (x : G ⧸ tailKernel T) := by

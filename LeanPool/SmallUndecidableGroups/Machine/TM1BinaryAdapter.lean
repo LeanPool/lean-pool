@@ -50,12 +50,12 @@ theorem liftState_coe (M : TM0.Machine Gamma Q) (S : Finset Q)
 noncomputable def machine (M : TM0.Machine Gamma Q) (S : Finset Q)
     (hS : TM0.Supports M (S : Set Q)) :
     @TM0.Machine Gamma S (supportedInhabited M S hS) :=
-  fun q a => (M q.1 a).map fun (q', stmt) =>
+  fun q a => (M q.val a).map fun (q', stmt) =>
     (liftState M S hS q', stmt)
 
 /-- The configuration map including supported states into the original state type. -/
 def includeCfg (S : Finset Q) : TM0.Cfg Gamma S → TM0.Cfg Gamma Q
-  | ⟨q, tape⟩ => ⟨q.1, tape⟩
+  | ⟨q, tape⟩ => ⟨q.val, tape⟩
 
 theorem step_map (M : TM0.Machine Gamma Q) (S : Finset Q)
     (hS : TM0.Supports M (S : Set Q)) (c : TM0.Cfg Gamma S) :
@@ -66,11 +66,11 @@ theorem step_map (M : TM0.Machine Gamma Q) (S : Finset Q)
   classical
   rcases c with ⟨q, tape⟩
   simp only [TM0.step, includeCfg]
-  cases h : M q.1 tape.head with
+  cases h : M q.val tape.head with
   | none => simp [machine, h]
   | some cmd =>
       rcases cmd with ⟨q', stmt⟩
-      have hq' : q' ∈ S := hS.2 h q.2
+      have hq' : q' ∈ S := hS.2 h q.property
       cases stmt <;>
         simp [machine, h, includeCfg, liftState_coe M S hS hq']
 

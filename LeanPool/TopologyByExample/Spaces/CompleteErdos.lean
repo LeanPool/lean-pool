@@ -82,7 +82,7 @@ theorem continuous_coordinate (n : ℕ) :
     Continuous (fun x : CompleteErdos ↦ (x.val : Ambient) n) :=
   ((continuous_apply n).comp
       (lp.uniformContinuous_coe (E := fun _ : ℕ ↦ ℝ) (p := 2)).continuous).comp
-    continuous_subtype_val
+    continuous_subtypeVal
 
 /-- Distinct points can be separated by their coordinates. -/
 instance : TotallyDisconnectedSpace CompleteErdos := by
@@ -121,7 +121,7 @@ theorem countable_finiteStage (n : ℕ) : (finiteStage n).Countable := by
 def truncate (x : CompleteErdos) (n : ℕ) : CompleteErdos :=
   ⟨∑ i ∈ Finset.range n, lp.single 2 i (x.val i), by
     intro j
-    simp only [lp.coeFn_sum, lp.coeFn_single, Finset.sum_apply,
+    simp only [FunLike.coe_sum, lp.coeFn_single, Finset.sum_apply,
       Finset.sum_pi_single, Finset.mem_range]
     split_ifs
     · exact x.property j
@@ -132,7 +132,7 @@ theorem truncate_mem_finiteStage (x : CompleteErdos) (n : ℕ) :
     truncate x n ∈ finiteStage n := by
   intro i hi
   change (∑ j ∈ Finset.range n, lp.single 2 j (x.val j) : Ambient) i = 0
-  simp only [lp.coeFn_sum, lp.coeFn_single, Finset.sum_apply, Finset.sum_pi_single,
+  simp only [FunLike.coe_sum, lp.coeFn_single, Finset.sum_apply, Finset.sum_pi_single,
     Finset.mem_range, Nat.not_lt.mpr hi, ite_false]
 
 /-- Finite truncations converge in the norm topology. -/

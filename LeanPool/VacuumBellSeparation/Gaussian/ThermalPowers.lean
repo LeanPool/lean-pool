@@ -58,10 +58,10 @@ theorem cfcHom_apply_eigenvector {A : E →L[ℂ] E} (hA : IsSelfAdjoint A)
     simpa only [map_star, cfcHom_id, hA.star_eq, star_trivial,
       ContinuousMap.restrict_apply, ContinuousMap.id_apply] using hAx
   | add f g hf hg =>
-    simp only [map_add, add_apply, hf, hg, ContinuousMap.add_apply, add_smul]
+    simp only [map_add, add_apply, hf, hg, add_apply, add_smul]
   | mul f g hf hg =>
     simp only [map_mul, mul_apply_eq_comp, hg, map_smul_of_tower, hf,
-      ContinuousMap.mul_apply, smul_smul, mul_comm]
+      mul_apply, smul_smul, mul_comm]
   | frequently f hf =>
     have heval : Continuous (fun g : C(spectrum ℝ A, ℝ) => g ⟨r, hr⟩) :=
       continuous_eval_const (⟨r, hr⟩ : spectrum ℝ A)

@@ -41,7 +41,7 @@ theorem eq_zero_on_verticalClosedStrip_of_bounded_lower_zero (f : ℂ → E)
       (fun v hv => hb v ⟨by rw [hv]; norm_num, by rw [hv]⟩)
     simpa only [Real.zero_rpow (show 1 - w.re ≠ 0 by linarith [hw.2]), zero_mul] using h
   apply norm_le_zero_iff.mp
-  apply le_on_closure hinterior (continuous_norm.comp_continuousOn hd.2) continuousOn_const
+  apply le_on_closure hinterior (continuous_norm.comp_continuousOn hd.continuousOn) continuousOn_const
   simpa only [verticalStrip, verticalClosedStrip, Complex.closure_preimage_re,
     closure_Ioo (zero_ne_one : (0 : ℝ) ≠ 1)] using hz
 

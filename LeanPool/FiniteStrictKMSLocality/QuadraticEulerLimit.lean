@@ -148,7 +148,7 @@ lemma one_add_div_pow_le_exp (C : ℝ) (hC : 0 ≤ C) (n : ℕ) (hn : n ≠ 0) :
     (1 + C / (n : ℝ)) ^ n ≤ Real.exp (C / (n : ℝ)) ^ n :=
       pow_le_pow_left₀ (by positivity) (by linarith [Real.add_one_le_exp (C / (n : ℝ))]) n
     _ = Real.exp C := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       field_simp
 

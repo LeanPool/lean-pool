@@ -870,7 +870,7 @@ theorem integral_inner_mderiv {F : W → ℝ} (hF : IsSmoothBounded F) (h : Spac
         fun h : Space μ ↦ ⟪hF.toLp μ, (h : Lp ℝ 2 μ)⟫_ℝ :=
       funext fun h ↦ integral_mul_coe_eq_inner μ hF h
     rw [e]
-    exact continuous_const.inner continuous_subtype_val
+    exact continuous_const.inner continuous_subtypeVal
   · funext L
     exact integral_inner_mderiv_ofDual μ hF L
 
@@ -937,22 +937,22 @@ theorem inner_mderivLp_smulLp {F G : W → ℝ} (hF : IsSmoothBounded F)
 abbrev SimpleIndex : Type _ := {G : W → ℝ // IsSmoothBounded G} × Space μ
 
 /-- The simple test vector `G • h`. -/
-noncomputable def simpleVec (p : SimpleIndex μ) : Lp (Space μ) 2 μ := p.1.2.smulLp μ p.2
+noncomputable def simpleVec (p : SimpleIndex μ) : Lp (Space μ) 2 μ := p.1.property.smulLp μ p.2
 
 /-- Its divergence `G h - ⟪DG, h⟫`. -/
-noncomputable def simpleDiv (p : SimpleIndex μ) : Lp ℝ 2 μ := p.1.2.divergenceLp μ p.2
+noncomputable def simpleDiv (p : SimpleIndex μ) : Lp ℝ 2 μ := p.1.property.divergenceLp μ p.2
 
 omit [CompleteSpace W] [SecondCountableTopology W] in
 /-- The smooth bounded functionals form a subspace of `L²(μ)`. -/
 noncomputable def smoothBoundedLp : Submodule ℝ (Lp ℝ 2 μ) where
-  carrier := Set.range (fun G : {G : W → ℝ // IsSmoothBounded G} ↦ G.2.toLp μ)
+  carrier := Set.range (fun G : {G : W → ℝ // IsSmoothBounded G} ↦ G.property.toLp μ)
   add_mem' := by
     rintro _ _ ⟨F, rfl⟩ ⟨G, rfl⟩
-    exact ⟨⟨_, F.2.add G.2⟩, IsSmoothBounded.toLp_add μ F.2 G.2⟩
+    exact ⟨⟨_, F.property.add G.property⟩, IsSmoothBounded.toLp_add μ F.property G.property⟩
   zero_mem' := ⟨⟨fun _ ↦ 0, IsSmoothBounded.const 0⟩, MemLp.toLp_zero _⟩
   smul_mem' := by
     rintro c _ ⟨G, rfl⟩
-    exact ⟨⟨_, G.2.smul c⟩, IsSmoothBounded.toLp_smul μ G.2 c⟩
+    exact ⟨⟨_, G.property.smul c⟩, IsSmoothBounded.toLp_smul μ G.property c⟩
 
 /-- **Fourier uniqueness in `L¹(μ)`**: an integrable `g` whose integrals against all the
 characters `cos ∘ L`, `sin ∘ L` (`L` a continuous linear functional) vanish is zero a.e.
@@ -1035,14 +1035,14 @@ theorem ae_eq_zero_of_forall_integral_cos_sin {g : W → ℝ} (hg : Integrable g
 of them is orthogonal to the characters `cos ∘ L`, `sin ∘ L`, hence vanishes by Fourier
 uniqueness (`ae_eq_zero_of_forall_integral_cos_sin`). -/
 theorem denseRange_toLp :
-    DenseRange (fun G : {G : W → ℝ // IsSmoothBounded G} ↦ G.2.toLp μ) := by
+    DenseRange (fun G : {G : W → ℝ // IsSmoothBounded G} ↦ G.property.toLp μ) := by
   change Dense (smoothBoundedLp μ : Set (Lp ℝ 2 μ))
   rw [Submodule.dense_iff_topologicalClosure_eq_top, Submodule.topologicalClosure_eq_top_iff,
     Submodule.eq_bot_iff]
   intro g hg
   rw [Submodule.mem_orthogonal] at hg
-  have key : ∀ G : {G : W → ℝ // IsSmoothBounded G}, ∫ x, G.1 x * g x ∂μ = 0 := fun G ↦ by
-    rw [integral_mul_coe_eq_inner μ G.2 g]
+  have key : ∀ G : {G : W → ℝ // IsSmoothBounded G}, ∫ x, G.val x * g x ∂μ = 0 := fun G ↦ by
+    rw [integral_mul_coe_eq_inner μ G.property g]
     exact hg _ ⟨G, rfl⟩
   exact Lp.eq_zero_iff_ae_eq_zero.mpr
     (ae_eq_zero_of_forall_integral_cos_sin μ ((Lp.memLp g).integrable one_le_two)
@@ -1061,10 +1061,10 @@ theorem ae_inner_eq_zero_of_forall_inner_simpleVec {η : Lp (Space μ) 2 μ}
     rw [L2.inner_def] at hk
     rw [L2.inner_def, ← hk]
     apply integral_congr_ae
-    filter_upwards [MemLp.coeFn_toLp hmem, MemLp.coeFn_toLp (G.2.memLp μ 2),
-      MemLp.coeFn_toLp (G.2.memLp_smul μ h 2)] with x hx hG hs
-    change ⟪(hmem.toLp (fun x ↦ ⟪η x, h⟫_ℝ)) x, ((G.2.memLp μ 2).toLp G.1) x⟫_ℝ =
-      ⟪η x, ((G.2.memLp_smul μ h 2).toLp (fun x ↦ G.1 x • h)) x⟫_ℝ
+    filter_upwards [MemLp.coeFn_toLp hmem, MemLp.coeFn_toLp (G.property.memLp μ 2),
+      MemLp.coeFn_toLp (G.property.memLp_smul μ h 2)] with x hx hG hs
+    change ⟪(hmem.toLp (fun x ↦ ⟪η x, h⟫_ℝ)) x, ((G.property.memLp μ 2).toLp G.val) x⟫_ℝ =
+      ⟪η x, ((G.property.memLp_smul μ h 2).toLp (fun x ↦ G.val x • h)) x⟫_ℝ
     rw [hx, hG, hs]
     conv_rhs => rw [Submodule.coe_inner, Submodule.coe_smul, real_inner_smul_right,
       ← Submodule.coe_inner]
@@ -1093,21 +1093,21 @@ theorem isTotal_simpleVec : IsTotal (simpleVec μ) := by
 `Fₖ → 0` in `L²(μ)` and `DFₖ → η` in `L²(μ; H)`, then `η = 0`.  Consequently `D` extends to
 a closed operator whose domain is the Sobolev space `𝔻₁,₂`. -/
 theorem mderiv_closable (F : ℕ → {F : W → ℝ // IsSmoothBounded F}) {η : Lp (Space μ) 2 μ}
-    (hF : Tendsto (fun k ↦ (F k).2.toLp μ) atTop (𝓝 0))
-    (hD : Tendsto (fun k ↦ (F k).2.mderivLp μ) atTop (𝓝 η)) : η = 0 := by
+    (hF : Tendsto (fun k ↦ (F k).property.toLp μ) atTop (𝓝 0))
+    (hD : Tendsto (fun k ↦ (F k).property.mderivLp μ) atTop (𝓝 η)) : η = 0 := by
   have hδ : ∀ (a : {F : W → ℝ // IsSmoothBounded F}) (k : SimpleIndex μ),
-      ⟪a.2.mderivLp μ, simpleVec μ k⟫_ℝ = ⟪a.2.toLp μ, simpleDiv μ k⟫_ℝ :=
-    fun a k ↦ inner_mderivLp_smulLp μ a.2 k.1.2 k.2
-  exact eq_zero_of_tendsto_of_adjoint (fun F : {F : W → ℝ // IsSmoothBounded F} ↦ F.2.toLp μ)
-    (fun F ↦ F.2.mderivLp μ) (simpleVec μ) (isTotal_simpleVec μ) (simpleDiv μ) hδ hF hD
+      ⟪a.property.mderivLp μ, simpleVec μ k⟫_ℝ = ⟪a.property.toLp μ, simpleDiv μ k⟫_ℝ :=
+    fun a k ↦ inner_mderivLp_smulLp μ a.property k.1.property k.2
+  exact eq_zero_of_tendsto_of_adjoint (fun F : {F : W → ℝ // IsSmoothBounded F} ↦ F.property.toLp μ)
+    (fun F ↦ F.property.mderivLp μ) (simpleVec μ) (isTotal_simpleVec μ) (simpleDiv μ) hδ hF hD
 
 /-! ### The Sobolev space `𝔻₁,₂` and the closed extension of `D` -/
 
 /-- `(F, η)` lies in the closure of the graph of `D` on smooth bounded functionals. -/
 def InGraphClosure (F : Lp ℝ 2 μ) (η : Lp (Space μ) 2 μ) : Prop :=
   ∃ Fk : ℕ → {F : W → ℝ // IsSmoothBounded F},
-    Tendsto (fun k ↦ (Fk k).2.toLp μ) atTop (𝓝 F) ∧
-      Tendsto (fun k ↦ (Fk k).2.mderivLp μ) atTop (𝓝 η)
+    Tendsto (fun k ↦ (Fk k).property.toLp μ) atTop (𝓝 F) ∧
+      Tendsto (fun k ↦ (Fk k).property.mderivLp μ) atTop (𝓝 η)
 
 /-- The Sobolev space `𝔻₁,₂`: the domain of the closure of the Malliavin derivative. -/
 def domD12 : Set (Lp ℝ 2 μ) := {F | ∃ η, InGraphClosure μ F η}
@@ -1125,7 +1125,7 @@ theorem IsSmoothBounded.toLp_mem_domD12 {F : W → ℝ} (hF : IsSmoothBounded F)
 theorem dense_domD12 : Dense (domD12 μ) := by
   apply (denseRange_toLp μ).mono
   rintro _ ⟨F, rfl⟩
-  exact F.2.toLp_mem_domD12 μ
+  exact F.property.toLp_mem_domD12 μ
 
 /-- **The graph closure is a graph**: by closability, the limit derivative is unique. -/
 theorem InGraphClosure.unique {F : Lp ℝ 2 μ} {η η' : Lp (Space μ) 2 μ}
@@ -1133,13 +1133,13 @@ theorem InGraphClosure.unique {F : Lp ℝ 2 μ} {η η' : Lp (Space μ) 2 μ}
   obtain ⟨Fk, hF1, hD1⟩ := h1
   obtain ⟨Gk, hF2, hD2⟩ := h2
   let Hk : ℕ → {F : W → ℝ // IsSmoothBounded F} :=
-    fun k ↦ ⟨fun y ↦ (Fk k).1 y - (Gk k).1 y, (Fk k).2.sub (Gk k).2⟩
-  have hH : Tendsto (fun k ↦ (Hk k).2.toLp μ) atTop (𝓝 0) := by
+    fun k ↦ ⟨fun y ↦ (Fk k).val y - (Gk k).val y, (Fk k).property.sub (Gk k).property⟩
+  have hH : Tendsto (fun k ↦ (Hk k).property.toLp μ) atTop (𝓝 0) := by
     have h := hF1.sub hF2
     rw [sub_self] at h
-    exact Filter.Tendsto.congr (fun k ↦ (IsSmoothBounded.toLp_sub μ (Fk k).2 (Gk k).2).symm) h
-  have hDH : Tendsto (fun k ↦ (Hk k).2.mderivLp μ) atTop (𝓝 (η - η')) :=
-    Filter.Tendsto.congr (fun k ↦ (IsSmoothBounded.mderivLp_sub μ (Fk k).2 (Gk k).2).symm)
+    exact Filter.Tendsto.congr (fun k ↦ (IsSmoothBounded.toLp_sub μ (Fk k).property (Gk k).property).symm) h
+  have hDH : Tendsto (fun k ↦ (Hk k).property.mderivLp μ) atTop (𝓝 (η - η')) :=
+    Filter.Tendsto.congr (fun k ↦ (IsSmoothBounded.mderivLp_sub μ (Fk k).property (Gk k).property).symm)
       (hD1.sub hD2)
   exact sub_eq_zero.mp (mderiv_closable μ Hk hH hDH)
 
@@ -1172,20 +1172,20 @@ theorem InGraphClosure.add {F G : Lp ℝ 2 μ} {η ζ : Lp (Space μ) 2 μ}
     InGraphClosure μ (F + G) (η + ζ) := by
   obtain ⟨Fk, hF1, hD1⟩ := hF
   obtain ⟨Gk, hF2, hD2⟩ := hG
-  refine ⟨fun k ↦ ⟨fun y ↦ (Fk k).1 y + (Gk k).1 y, (Fk k).2.add (Gk k).2⟩, ?_, ?_⟩
+  refine ⟨fun k ↦ ⟨fun y ↦ (Fk k).val y + (Gk k).val y, (Fk k).property.add (Gk k).property⟩, ?_, ?_⟩
   · exact Filter.Tendsto.congr
-      (fun k ↦ (IsSmoothBounded.toLp_add μ (Fk k).2 (Gk k).2).symm) (hF1.add hF2)
+      (fun k ↦ (IsSmoothBounded.toLp_add μ (Fk k).property (Gk k).property).symm) (hF1.add hF2)
   · exact Filter.Tendsto.congr
-      (fun k ↦ (IsSmoothBounded.mderivLp_add μ (Fk k).2 (Gk k).2).symm) (hD1.add hD2)
+      (fun k ↦ (IsSmoothBounded.mderivLp_add μ (Fk k).property (Gk k).property).symm) (hD1.add hD2)
 
 theorem InGraphClosure.smul {F : Lp ℝ 2 μ} {η : Lp (Space μ) 2 μ}
     (hF : InGraphClosure μ F η) (c : ℝ) : InGraphClosure μ (c • F) (c • η) := by
   obtain ⟨Fk, hF1, hD1⟩ := hF
-  refine ⟨fun k ↦ ⟨fun y ↦ c * (Fk k).1 y, (Fk k).2.smul c⟩, ?_, ?_⟩
+  refine ⟨fun k ↦ ⟨fun y ↦ c * (Fk k).val y, (Fk k).property.smul c⟩, ?_, ?_⟩
   · exact Filter.Tendsto.congr
-      (fun k ↦ (IsSmoothBounded.toLp_smul μ (Fk k).2 c).symm) (hF1.const_smul c)
+      (fun k ↦ (IsSmoothBounded.toLp_smul μ (Fk k).property c).symm) (hF1.const_smul c)
   · exact Filter.Tendsto.congr
-      (fun k ↦ (IsSmoothBounded.mderivLp_smul μ (Fk k).2 c).symm) (hD1.const_smul c)
+      (fun k ↦ (IsSmoothBounded.mderivLp_smul μ (Fk k).property c).symm) (hD1.const_smul c)
 
 theorem InGraphClosure.zero : InGraphClosure μ (0 : Lp ℝ 2 μ) 0 := by
   have h := (IsSmoothBounded.const (W := W) 0).inGraphClosure μ
@@ -1218,13 +1218,13 @@ continuity from smooth bounded functionals to the whole Sobolev space. -/
 theorem inner_mderivClosure_simpleVec {F : Lp ℝ 2 μ} (hF : F ∈ domD12 μ) (k : SimpleIndex μ) :
     ⟪mderivClosure μ F, simpleVec μ k⟫_ℝ = ⟪F, simpleDiv μ k⟫_ℝ := by
   obtain ⟨Fk, hF1, hD1⟩ := inGraphClosure_mderivClosure μ hF
-  have h1 : Tendsto (fun n ↦ ⟪(Fk n).2.mderivLp μ, simpleVec μ k⟫_ℝ) atTop
+  have h1 : Tendsto (fun n ↦ ⟪(Fk n).property.mderivLp μ, simpleVec μ k⟫_ℝ) atTop
       (𝓝 ⟪mderivClosure μ F, simpleVec μ k⟫_ℝ) :=
     Filter.Tendsto.inner (𝕜 := ℝ) hD1 (tendsto_const_nhds (x := simpleVec μ k))
-  have e : (fun n ↦ ⟪(Fk n).2.mderivLp μ, simpleVec μ k⟫_ℝ) =
-      fun n ↦ ⟪(Fk n).2.toLp μ, simpleDiv μ k⟫_ℝ :=
-    funext fun n ↦ inner_mderivLp_smulLp μ (Fk n).2 k.1.2 k.2
-  have h2 : Tendsto (fun n ↦ ⟪(Fk n).2.toLp μ, simpleDiv μ k⟫_ℝ) atTop
+  have e : (fun n ↦ ⟪(Fk n).property.mderivLp μ, simpleVec μ k⟫_ℝ) =
+      fun n ↦ ⟪(Fk n).property.toLp μ, simpleDiv μ k⟫_ℝ :=
+    funext fun n ↦ inner_mderivLp_smulLp μ (Fk n).property k.1.property k.2
+  have h2 : Tendsto (fun n ↦ ⟪(Fk n).property.toLp μ, simpleDiv μ k⟫_ℝ) atTop
       (𝓝 ⟪F, simpleDiv μ k⟫_ℝ) :=
     Filter.Tendsto.inner (𝕜 := ℝ) hF1 (tendsto_const_nhds (x := simpleDiv μ k))
   rw [e] at h1
@@ -1268,8 +1268,8 @@ theorem InGraphClosure.of_tendsto {F : ℕ → Lp ℝ 2 μ} {η : ℕ → Lp (Sp
     (hF : Tendsto F atTop (𝓝 F₀)) (hη : Tendsto η atTop (𝓝 η₀)) :
     InGraphClosure μ F₀ η₀ := by
   choose Fk hFk hDk using h
-  have key : ∀ n : ℕ, ∃ k : ℕ, dist ((Fk n k).2.toLp μ) (F n) < 1 / ((n : ℝ) + 1) ∧
-      dist ((Fk n k).2.mderivLp μ) (η n) < 1 / ((n : ℝ) + 1) := by
+  have key : ∀ n : ℕ, ∃ k : ℕ, dist ((Fk n k).property.toLp μ) (F n) < 1 / ((n : ℝ) + 1) ∧
+      dist ((Fk n k).property.mderivLp μ) (η n) < 1 / ((n : ℝ) + 1) := by
     intro n
     have hpos : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
     obtain ⟨N₁, hN₁⟩ := (Metric.tendsto_atTop.mp (hFk n)) _ hpos
@@ -1308,8 +1308,8 @@ theorem isClosed_graph_mderivClosure :
 /-- The closed Malliavin derivative as a linear map on the Sobolev space `𝔻₁,₂`. -/
 noncomputable def mderivD12 : D12 μ →ₗ[ℝ] Lp (Space μ) 2 μ where
   toFun F := mderivClosure μ F
-  map_add' F G := mderivClosure_add μ F.2 G.2
-  map_smul' c F := mderivClosure_smul μ F.2 c
+  map_add' F G := mderivClosure_add μ F.property G.property
+  map_smul' c F := mderivClosure_smul μ F.property c
 
 @[simp]
 theorem mderivD12_apply (F : D12 μ) : mderivD12 μ F = mderivClosure μ F := rfl
@@ -1385,20 +1385,20 @@ noncomputable def mderiv : D12Graph μ →L[ℝ] Lp (Space μ) 2 μ :=
   (ContinuousLinearMap.snd ℝ _ _).comp (D12Graph μ).subtypeL
 
 @[simp]
-theorem toLp_apply (F : D12Graph μ) : toLp μ F = F.1.1 := rfl
+theorem toLp_apply (F : D12Graph μ) : toLp μ F = F.val.1 := rfl
 
 @[simp]
-theorem mderiv_apply (F : D12Graph μ) : mderiv μ F = F.1.2 := rfl
+theorem mderiv_apply (F : D12Graph μ) : mderiv μ F = F.val.2 := rfl
 
 /-- The inherited complete norm is the maximum graph norm. -/
 theorem norm_eq_max (F : D12Graph μ) :
     ‖F‖ = max ‖toLp μ F‖ ‖mderiv μ F‖ := by
-  change ‖F.1‖ = max ‖F.1.1‖ ‖F.1.2‖
-  exact Prod.norm_def F.1
+  change ‖F.val‖ = max ‖F.val.1‖ ‖F.val.2‖
+  exact Prod.norm_def F.val
 
 /-- The value coordinate of a graph element belongs to the Sobolev domain. -/
 theorem toLp_mem (F : D12Graph μ) : toLp μ F ∈ D12 μ :=
-  (mem_mderivPMap_graph_iff μ).mp F.2 |>.1
+  (mem_mderivPMap_graph_iff μ).mp F.property |>.1
 
 /-- Forget the derivative coordinate while retaining membership in `D12 μ`. -/
 noncomputable def toD12 : D12Graph μ →L[ℝ] D12 μ :=
@@ -1412,7 +1412,7 @@ theorem coe_toD12 (F : D12Graph μ) :
 `mderivClosure`. -/
 theorem mderiv_eq (F : D12Graph μ) :
     mderiv μ F = mderivClosure μ (toLp μ F) := by
-  exact (mem_mderivPMap_graph_iff μ).mp F.2 |>.2.symm
+  exact (mem_mderivPMap_graph_iff μ).mp F.property |>.2.symm
 
 /-- The original derivative on `D12 μ` agrees with the continuous graph coordinate after
 forgetting the graph witness. -/

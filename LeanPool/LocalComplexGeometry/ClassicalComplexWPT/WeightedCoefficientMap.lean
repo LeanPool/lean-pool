@@ -462,7 +462,7 @@ theorem norm_weightedLastCoeffs_le {n : ℕ}
         mul_le_mul_of_nonneg_left hv (pow_nonneg r.coe_nonneg k)
       _ = ‖(p.changeOrigin x) k‖ * (r : ℝ) ^ k := mul_comm _ _
   · simpa only [ENNReal.toReal_one, Real.rpow_one, weightedLastCoeffs_apply] using
-      (weightedLastCoeffs p r x hr).2.summable (by norm_num)
+      (weightedLastCoeffs p r x hr).memℓp'.summable (by norm_num)
   · exact (p.changeOrigin x).summable_norm_mul_pow hr
 
 /-- Explicit `ℓ¹` membership and norm control, uniformly on any smaller base

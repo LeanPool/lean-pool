@@ -103,8 +103,8 @@ private theorem isDirected_range_monotone {ι : Type v} [Preorder ι]
     [IsDirected ι (· ≤ ·)] {u : ι → X} (hmono : Monotone u) :
     IsDirected (Set.range u) (· ≤ ·) := by
   refine ⟨fun a b => ?_⟩
-  rcases a.2 with ⟨i, hi⟩
-  rcases b.2 with ⟨j, hj⟩
+  rcases a.property with ⟨i, hi⟩
+  rcases b.property with ⟨j, hj⟩
   obtain ⟨k, hik, hjk⟩ := directed_of (· ≤ ·) i j
   exact ⟨⟨u k, ⟨k, rfl⟩⟩, by
     change (a : X) ≤ u k
@@ -117,8 +117,8 @@ private theorem isDirected_orderDual_range_antitone {ι : Type v} [Preorder ι]
     [IsDirected ι (· ≤ ·)] {u : ι → X} (hanti : Antitone u) :
     IsDirected (OrderDual (Set.range u)) (· ≤ ·) := by
   refine ⟨fun a b => ?_⟩
-  rcases (OrderDual.ofDual a : Set.range u).2 with ⟨i, hi⟩
-  rcases (OrderDual.ofDual b : Set.range u).2 with ⟨j, hj⟩
+  rcases (OrderDual.ofDual a : Set.range u).property with ⟨i, hi⟩
+  rcases (OrderDual.ofDual b : Set.range u).property with ⟨j, hj⟩
   obtain ⟨k, hik, hjk⟩ := directed_of (· ≤ ·) i j
   refine ⟨OrderDual.toDual (⟨u k, ⟨k, rfl⟩⟩ : Set.range u), ?_, ?_⟩
   · change (⟨u k, ⟨k, rfl⟩⟩ : Set.range u) ≤ OrderDual.ofDual a
@@ -137,7 +137,7 @@ theorem orderConvergesTo_of_monotone_isLUB {ι : Type v} [Preorder ι]
     obtain ⟨i⟩ := (inferInstance : Nonempty ι)
     exact ⟨⟨u i, ⟨i, rfl⟩⟩⟩
   refine ⟨Set.range u, inferInstance, isDirected_range_monotone hmono, inferInstance,
-    fun y => x - y.1, ?_, ?_, ?_, ?_⟩
+    fun y => x - y.val, ?_, ?_, ?_, ?_⟩
   · intro a b h
     exact sub_le_sub_left (show (a : X) ≤ (b : X) from h) x
   · rintro ⟨_, i, rfl⟩
@@ -152,7 +152,7 @@ theorem orderConvergesTo_of_monotone_isLUB {ι : Type v} [Preorder ι]
       have h := hlub.2 hlb
       rwa [le_sub_iff_add_le, add_comm, add_le_iff_nonpos_left] at h
   · intro k
-    rcases k.2 with ⟨j, hj⟩
+    rcases k.property with ⟨j, hj⟩
     refine Filter.eventually_atTop.mpr ⟨j, fun i hij => ?_⟩
     have hix : u i ≤ x := hlub.1 ⟨i, rfl⟩
     rw [abs_of_nonpos (sub_nonpos.mpr hix), neg_sub]
@@ -174,10 +174,10 @@ theorem orderConvergesTo_of_antitone_isGLB {ι : Type v} [Preorder ι]
     exact sub_le_sub_right (show ((OrderDual.ofDual b : Set.range u) : X) ≤
       ((OrderDual.ofDual a : Set.range u) : X) from hab) x
   · intro y
-    exact sub_nonneg.mpr (hglb.1 (OrderDual.ofDual y).2)
+    exact sub_nonneg.mpr (hglb.1 (OrderDual.ofDual y).property)
   · refine ⟨?_, ?_⟩
     · rintro _ ⟨y, rfl⟩
-      exact sub_nonneg.mpr (hglb.1 (OrderDual.ofDual y).2)
+      exact sub_nonneg.mpr (hglb.1 (OrderDual.ofDual y).property)
     · intro w hw
       have hlb : ∀ y ∈ Set.range u, w + x ≤ y := by
         rintro _ ⟨i, rfl⟩
@@ -186,7 +186,7 @@ theorem orderConvergesTo_of_antitone_isGLB {ι : Type v} [Preorder ι]
       have h := hglb.2 hlb
       rwa [add_le_iff_nonpos_left] at h
   · intro y
-    rcases (OrderDual.ofDual y : Set.range u).2 with ⟨j, hj⟩
+    rcases (OrderDual.ofDual y : Set.range u).property with ⟨j, hj⟩
     refine Filter.eventually_atTop.mpr ⟨j, fun i hij => ?_⟩
     have hxi : x ≤ u i := hglb.1 ⟨i, rfl⟩
     rw [abs_of_nonneg (sub_nonneg.mpr hxi)]

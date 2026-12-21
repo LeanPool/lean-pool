@@ -288,7 +288,7 @@ theorem latticeSum_eq_e1Chi3_qSeries (hW1 : RepresentationCountAgrees) (z : Uppe
     latticeSum z
       = ∑' n : ℕ, ((PowerSeries.coeff n e1Chi3 : ℤ) : ℂ) *
           Complex.exp (2 * (π : ℂ) * Complex.I * (n : ℂ) * (z : ℂ)) := by
-  rw [latticeSum_eq_tsum_repCount (UpperHalfPlane.coe_im z ▸ z.2)]
+  rw [latticeSum_eq_tsum_repCount (UpperHalfPlane.coe_im z ▸ z.coe_im_pos)]
   refine tsum_congr fun n ↦ ?_
   congr 1
   rw [← hW1 n]
@@ -699,7 +699,7 @@ lemma apply_one_one_ne_zero (g : SL(2, ℤ)) (hc : (g 1 0 : ZMod 3) = 0) :
     (g 1 1 : ZMod 3) ≠ 0 := by
   intro hd
   have hdet : (g 0 0 : ℤ) * g 1 1 - g 0 1 * g 1 0 = 1 := by
-    have h2 := g.2
+    have h2 := g.property
     rw [Matrix.det_fin_two] at h2
     exact h2
   have hcast : (g 0 0 : ZMod 3) * (g 1 1 : ZMod 3)

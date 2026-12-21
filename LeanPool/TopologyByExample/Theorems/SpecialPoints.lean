@@ -85,7 +85,7 @@ theorem isPPoint_of_stronglyOmegaBounded_punctured [CompactSpace X] [T2Space X] 
     exact ⟨⟨x, fun he ↦ hx (he ▸ hpV U)⟩, rfl⟩
   have hcomp := h (⋃ U : S, K U) (isSigmaCompact_iUnion_of_isCompact K hK)
   have hclosed : IsClosed (Subtype.val '' closure (⋃ U : S, K U)) :=
-    (hcomp.image continuous_subtype_val).isClosed
+    (hcomp.image continuous_subtypeVal).isClosed
   have hpnot : p ∉ Subtype.val '' closure (⋃ U : S, K U) := by
     rintro ⟨x, -, hx⟩
     exact x.property hx

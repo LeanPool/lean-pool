@@ -56,7 +56,7 @@ private theorem cor_main_first_le_majorant {θ C h r : ℝ} (hC : 0 < C)
         (Real.exp_le_exp.mpr (by rw [mul_assoc]; linarith)) (Real.exp_nonneg _) (by positivity)
     _ = (64 * C) * Real.exp (8 * v) := by
       have he : Real.exp v ^ 6 * Real.exp (2 * v) = Real.exp (8 * v) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]
         congr 1
         push_cast
         ring
@@ -141,7 +141,7 @@ theorem cor_main_eventually_dyadic_bounds {p θ C D c b₀ : ℝ}
     calc
       h ^ 2 = Real.exp (2 * Real.log h) := by
         rw [show (2 : ℝ) * Real.log h = (2 : ℕ) * Real.log h by norm_num,
-          Real.exp_nat_mul, Real.exp_log (zero_lt_one.trans_le hh)]
+          Real.exp_natCast_mul, Real.exp_log (zero_lt_one.trans_le hh)]
       _ ≤ _ := Real.exp_le_exp.mpr hhlog
   have hbudget : C * (L / b) ^ D ≤ h := by
     have : 0 ≤ C * (L / b) ^ D := by positivity
@@ -178,12 +178,12 @@ theorem cor_main_le_two_of_contract (J W : ℝ → ℝ≥0∞) (h₀ : ℝ)
       J h / W h ≤ K ↔ J h ≤ K * W h :=
     ENNReal.div_le_iff (hW₀ h hh) (hWfin h hh)
   have hQfin : Q ≠ ⊤ := ne_top_of_le_ne_top (by simp [hB] : 1 ⊔ B ≠ ⊤)
-    (sup_le_sup_left (iSup_le fun h : Ici h₀ => (hratio h h.2 B).mpr (hJB h h.2)) 1)
+    (sup_le_sup_left (iSup_le fun h : Ici h₀ => (hratio h h.property B).mpr (hJB h h.property)) 1)
   have hQone : 1 ≤ Q := le_sup_left
   have hbound (h : ℝ) (hh : h₀ ≤ h) : J h ≤ Q * W h :=
     (hratio h hh Q).mp ((le_iSup (fun u : Ici h₀ => J u / W u) ⟨h, hh⟩).trans le_sup_right)
   have hself : Q ≤ 1 + Q / 2 :=
-    sup_le le_self_add (iSup_le fun h => (hratio h h.2 _).mpr (hstep Q hQone hbound h h.2))
+    sup_le le_self_add (iSup_le fun h => (hratio h h.property _).mpr (hstep Q hQone hbound h h.property))
   have hr := (ENNReal.toReal_le_toReal hQfin
     (ENNReal.add_ne_top.mpr ⟨by norm_num, ENNReal.div_ne_top hQfin (by norm_num)⟩)).mpr hself
   rw [ENNReal.toReal_add (by norm_num) (ENNReal.div_ne_top hQfin (by norm_num)),

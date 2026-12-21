@@ -1028,7 +1028,7 @@ def quadraticCoefficientMap : Coeff →ₗ[ℝ] (Coeff →L[ℝ] Coeff →L[ℝ]
     intro d
     ext i
     fin_cases i <;> simp only [quadraticCoefficientsBilin, Fin.isValue, Pi.add_apply,
-      LinearMap.coe_toContinuousLinearMap', LinearMap.coe_comp, LinearEquiv.coe_coe,
+      LinearMap.coe_toContinuousLinearMap', LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
       LinearMap.coe_mk, AddHom.coe_mk, comp_apply, Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, add_apply, add_zero]
     ring
@@ -1039,7 +1039,7 @@ def quadraticCoefficientMap : Coeff →ₗ[ℝ] (Coeff →L[ℝ] Coeff →L[ℝ]
     intro d
     ext i
     fin_cases i <;> simp only [quadraticCoefficientsBilin, Fin.isValue, Pi.smul_apply, smul_eq_mul,
-      LinearMap.coe_toContinuousLinearMap', LinearMap.coe_comp, LinearEquiv.coe_coe,
+      LinearMap.coe_toContinuousLinearMap', LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
       LinearMap.coe_mk, AddHom.coe_mk, comp_apply, Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, RingHom.id_apply, smul_apply, mul_zero]
     ring

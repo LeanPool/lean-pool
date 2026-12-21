@@ -118,7 +118,7 @@ theorem comp_fst_comp_prodShearSwap {g h : P →ₗ[R] X} {B C : P →ₗ[R] P} 
   have hB' : ∀ z, g (B z) = h z := fun z => LinearMap.congr_fun hB z
   have hC' : ∀ z, h (C z) = g z := fun z => LinearMap.congr_fun hC z
   refine LinearMap.ext fun v => ?_
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.prodShearSwap_apply, LinearMap.fst_apply, map_add, hB']
   rw [← hC', ← map_add, add_comm (C (v.1 - v.2)), sub_add_cancel]
 

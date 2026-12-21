@@ -37,7 +37,7 @@ theorem concBinomLE_le_exp {K : ℕ} {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (
     refine Finset.sum_le_sum fun i _ => ?_
     have hw := concBinomWeight_nonneg (K := K) hp0 hp1 i
     have hexp : Real.exp m * Real.exp (-1) ^ i = Real.exp ((m : ℝ) - i) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; ring
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; ring
     have : Real.exp m * (concBinomWeight K p i * Real.exp (-1) ^ i) =
         concBinomWeight K p i * Real.exp ((m : ℝ) - i) := by
       rw [← hexp]; ring
@@ -59,7 +59,7 @@ theorem concBinomLE_le_exp {K : ℕ} {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (
       linarith
   have h4 : Real.exp (-((1 - Real.exp (-1)) * p)) ^ K =
       Real.exp (-((1 - Real.exp (-1)) * K * p)) := by
-    rw [← Real.exp_nat_mul]; congr 1; ring
+    rw [← Real.exp_natCast_mul]; congr 1; ring
   calc concBinomLE K p m ≤ _ := h1
     _ = _ := h2
     _ ≤ Real.exp m * Real.exp (-((1 - Real.exp (-1)) * K * p)) :=

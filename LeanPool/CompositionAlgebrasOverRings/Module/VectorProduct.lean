@@ -588,7 +588,7 @@ theorem orientationAlternating_mul_dualOrientationAlternating
       rw [Finset.eq_univ_of_card t.val (t.prop.trans (Fintype.card_fin 3).symm)]
       simp [s, Set.powersetCard.ofFinEmbEquiv_apply]
     rw [hts, hm, map_smul]
-    simp only [Finsupp.smul_apply, smul_eq_mul]
+    simp only [smul_apply, smul_eq_mul]
     rw [← homega, ← exteriorPower.basis_apply k 3 b s, Module.Basis.repr_self,
       Finsupp.single_eq_same, mul_one]
   calc

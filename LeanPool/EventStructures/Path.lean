@@ -137,7 +137,7 @@ def execListToPath {c₁ c₂ : Conf es} {t : List es.Event} (h : ExecList es c�
 /-- Target configuration from an exec list is the source plus the list's events. -/
 lemma execList_target_eq_union {c₁ c₂ : Conf es} {t : List es.Event}
     (h : ExecList es c₁ t c₂) :
-    c₂.1 = c₁.1 ∪ {e | e ∈ t} := by
+    c₂.val = c₁.val ∪ {e | e ∈ t} := by
   induction h with
   | nil c =>
     simp_all
@@ -148,7 +148,7 @@ lemma execList_target_eq_union {c₁ c₂ : Conf es} {t : List es.Event}
 
 /-- Events executed in an exec list are not already in its source configuration. -/
 lemma execList_not_mem_source {c₁ c₂ : Conf es} {t : List es.Event}
-    (h : ExecList es c₁ t c₂) : ∀ e ∈ t, e ∉ c₁.1 := by
+    (h : ExecList es c₁ t c₂) : ∀ e ∈ t, e ∉ c₁.val := by
   induction h with
   | nil c => simp
   | @cons c c' t e h hnext ih =>
@@ -161,32 +161,32 @@ lemma execList_not_mem_source {c₁ c₂ : Conf es} {t : List es.Event}
     executed events are fresh for the larger configuration and enabling is
     monotone under subset for fresh events. -/
 noncomputable def execListLift {c_small c_large c_target : Conf es} {t : List es.Event}
-    (hsub : c_small.1 ⊆ c_large.1)
+    (hsub : c_small.val ⊆ c_large.val)
     (hmono : ∀ {c₁ c₂ : Conf es} {e : es.Event},
-      c₁.1 ⊆ c₂.1 → e ∉ c₂.1 → c₁.1 ⊢ e → c₂.1 ⊢ e)
-    (hfresh : ∀ e ∈ t, e ∉ c_large.1)
+      c₁.val ⊆ c₂.val → e ∉ c₂.val → c₁.val ⊢ e → c₂.val ⊢ e)
+    (hfresh : ∀ e ∈ t, e ∉ c_large.val)
     (h : ExecList es c_small t c_target) :
     Σ c_target', ExecList es c_large t c_target' := by
   induction h generalizing c_large with
   | nil c =>
     exact ⟨c_large, ExecList.nil _⟩
   | @cons c c' t e h hnext ih =>
-    have he_fresh : e ∉ c_large.1 := hfresh e List.mem_cons_self
-    have h' : c_large.1 ⊢ e := hmono hsub he_fresh h
+    have he_fresh : e ∉ c_large.val := hfresh e List.mem_cons_self
+    have h' : c_large.val ⊢ e := hmono hsub he_fresh h
     let c_large' := nextConf es c_large e h'
-    have hsub_next : (nextConf es c e h).1 ⊆ c_large'.1 := by
+    have hsub_next : (nextConf es c e h).val ⊆ c_large'.val := by
       intro x hx
-      have hx' : x = e ∨ x ∈ c.1 := by
+      have hx' : x = e ∨ x ∈ c.val := by
         simpa [nextConf, Set.mem_union, Set.mem_singleton_iff] using hx
-      have hx'' : x ∈ c_large.1 ∪ {e} := by
+      have hx'' : x ∈ c_large.val ∪ {e} := by
         cases hx' with
         | inl hxe => exact Or.inr hxe
         | inr hxc => exact Or.inl (hsub hxc)
       simpa [c_large', nextConf, Set.mem_union, Set.mem_singleton_iff] using hx''
-    have hfresh_next : ∀ x ∈ t, x ∉ c_large'.1 := by
+    have hfresh_next : ∀ x ∈ t, x ∉ c_large'.val := by
       intro x hx hxmem
-      have hx_src : x ∉ (nextConf es c e h).1 := execList_not_mem_source es hnext x hx
-      have hx' : x = e ∨ x ∈ c_large.1 := by
+      have hx_src : x ∉ (nextConf es c e h).val := execList_not_mem_source es hnext x hx
+      have hx' : x = e ∨ x ∈ c_large.val := by
         simpa [c_large', nextConf, Set.mem_union, Set.mem_singleton_iff] using hxmem
       cases hx' with
       | inl hxe =>
@@ -333,19 +333,19 @@ lemma trace_length_eq_length {c₁ c₂ : Conf es} (p : Path es c₁ c₂) :
   rfl
 
 /-- Paths are monotone: the source configuration is a subset of the target. -/
-lemma path_subset {c₁ c₂ : Conf es} (p : Path es c₁ c₂) : c₁.1 ⊆ c₂.1 := by
+lemma path_subset {c₁ c₂ : Conf es} (p : Path es c₁ c₂) : c₁.val ⊆ c₂.val := by
   induction p with
   | refl => exact Set.Subset.rfl
   | @step c₁ c₂ c₃ hEdge hPath ih =>
-    have h₁₂ : c₁.1 ⊆ c₂.1 := by
+    have h₁₂ : c₁.val ⊆ c₂.val := by
       intro x hx
-      have hx' : x ∈ c₁.1 ∪ {hEdge.event} := Or.inl hx
+      have hx' : x ∈ c₁.val ∪ {hEdge.event} := Or.inl hx
       simpa [hEdge.conf₂_equals] using hx'
     exact Set.Subset.trans h₁₂ ih
 
 /-- Events executed in a path must be added to reach the target configuration. -/
 lemma trace_of_path {c₁ c₂ : Conf es} (p : Path es c₁ c₂) :
-    ∀ e ∈ trace es p, e ∈ c₂.1 := by
+    ∀ e ∈ trace es p, e ∈ c₂.val := by
   induction p with
   | refl => simp [trace]
   | @step c₁ c₂ c₃ hEdge hPath ih =>
@@ -353,7 +353,7 @@ lemma trace_of_path {c₁ c₂ : Conf es} (p : Path es c₁ c₂) :
     simp only [trace, List.mem_cons] at he
     rcases he with rfl | h_in_rest
     · -- Head event is in c₂, and c₂ ⊆ c₃ by path_subset
-      have h_in_c₂ : hEdge.event ∈ c₂.1 := by
+      have h_in_c₂ : hEdge.event ∈ c₂.val := by
         rw [hEdge.conf₂_equals]
         simp
       exact (path_subset (es := es) hPath) h_in_c₂
@@ -363,7 +363,7 @@ lemma trace_of_path {c₁ c₂ : Conf es} (p : Path es c₁ c₂) :
 /-- Events in the trace of a path are not in the source configuration:
     each edge adds a fresh event. -/
 lemma trace_not_mem_source {c₁ c₂ : Conf es} (p : Path es c₁ c₂) :
-    ∀ e ∈ trace es p, e ∉ c₁.1 := by
+    ∀ e ∈ trace es p, e ∉ c₁.val := by
   induction p with
   | refl => simp [trace]
   | @step c₁ c₂ c₃ hEdge hPath ih =>
@@ -372,7 +372,7 @@ lemma trace_not_mem_source {c₁ c₂ : Conf es} (p : Path es c₁ c₂) :
     rcases he with rfl | h_in_rest
     · exact enables_not_mem es hEdge.conf₁_enables
     · intro hec₁
-      have hec₂ : e ∈ c₂.1 := by
+      have hec₂ : e ∈ c₂.val := by
         rw [hEdge.conf₂_equals]
         exact Set.mem_union_left _ hec₁
       exact ih e h_in_rest hec₂

@@ -134,7 +134,7 @@ lemma neg_deriv (hF : (fun x : Ray => F x) ∈ cone) (hd : Differentiable ℂ F)
     have hh0 := (show 0 < h from hh).le
     simp only [Complex.real_smul]
     exact cone_mul (cone_const (by positivity))
-      (difference hF hh0 (fun x => ⟨x + h, lt_add_of_lt_of_nonneg x.2 hh0⟩) (fun _ => rfl))
+      (difference hF hh0 (fun x => ⟨x + h, lt_add_of_lt_of_nonneg x.property hh0⟩) (fun _ => rfl))
 
 lemma alternating (hF : (fun x : Ray => F x) ∈ ringCone) (hd : Differentiable ℂ F) (n : ℕ) :
     (fun x : Ray => (-1)^n * iteratedDeriv n F x) ∈ cone := by

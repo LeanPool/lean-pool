@@ -94,7 +94,7 @@ theorem quadratic_support_quarter
   let offset (u v : W) (c : Fin 2 × Fin 2) : W :=
     (if c.1 = 0 then 0 else u) + (if c.2 = 0 then 0 else v)
   let cover (u v : W) : (support × (Fin 2 × Fin 2)) → W :=
-    fun p => p.1.1 + offset u v p.2
+    fun p => p.1.val + offset u v p.2
   have hcover_card (u v : W)
       (hsurj : Function.Surjective (cover u v)) :
       Fintype.card W ≤ 4 * support.card := by

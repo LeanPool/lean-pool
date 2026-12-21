@@ -55,7 +55,7 @@ noncomputable def specializesHomotopy (f₁ f₂ : C(X, Y)) (h : ∀ x, f₁ x �
           fun hx => specializes_iff_forall_open.1 (h x) V hV hx⟩
       · exact ⟨Or.inr, fun hx => hx.elim (fun hx => absurd hx.1 ht) id⟩
     rw [this]
-    exact ((isOpen_lt continuous_subtype_val continuous_const).prod
+    exact ((isOpen_lt continuous_subtypeVal continuous_const).prod
       (hV.preimage f₁.continuous)).union (isOpen_univ.prod (hV.preimage f₂.continuous))
   map_zero_left x := by simp
   map_one_left x := by simp
@@ -110,7 +110,7 @@ theorem eqvGen_of_homotopic [Finite X] [AlexandrovDiscrete Y] {f g : C(X, Y)}
     Relation.EqvGen (fun f₁ f₂ : C(X, Y) => ∀ x, f₁ x ⤳ f₂ x) f g := by
   obtain ⟨F⟩ := h
   set R := Relation.EqvGen (fun f₁ f₂ : C(X, Y) => ∀ x, f₁ x ⤳ f₂ x)
-  have hR : Equivalence R := Relation.EqvGen.is_equivalence _
+  have hR : Equivalence R := Relation.EqvGen.equivalence _
   let S : Set I := {t | R f (F.curry t)}
   have step : ∀ t, ∀ᶠ s in 𝓝 t, R (F.curry s) (F.curry t) := fun t =>
     (eventually_specializes_homotopy F t).mono fun s hs => Relation.EqvGen.rel _ _ hs

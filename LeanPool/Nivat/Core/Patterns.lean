@@ -69,7 +69,7 @@ def rectangle (m n : ℕ) : Finset Lattice :=
 
 /-- The restriction of `Tᵘc` to `D`, indexed by the sites of `D` (Section 1). -/
 def patternAt {A : Type*} (c : Configuration A) (D : Finset Lattice) (u : Lattice) :
-    D → A := fun z => c (z.1 + u)
+    D → A := fun z => c (z.val + u)
 
 /-- The set `Pat_c(D)` of distinct restrictions over all lattice translations (Section 1). -/
 def patterns {A : Type*} (c : Configuration A) (D : Finset Lattice) : Set (D → A) :=
@@ -94,7 +94,7 @@ theorem patterns_finite {A : Type*} {c : Configuration A} (hc : FiniteRange c)
     (D : Finset Lattice) : (patterns c D).Finite := by
   apply (Set.Finite.pi' (fun _ : D => hc)).subset
   rintro _ ⟨u, rfl⟩ z
-  exact ⟨z.1 + u, rfl⟩
+  exact ⟨z.val + u, rfl⟩
 
 /-- Every finite window has at least one occurring pattern (Section 1.1). -/
 theorem complexity_pos {A : Type*} {c : Configuration A} (hc : FiniteRange c)
@@ -130,7 +130,7 @@ theorem patterns_shift {A : Type*} (c : Configuration A) (D : Finset Lattice)
 
 /-- Restriction of a pattern to a smaller window (Section 1.1). -/
 def restrictPattern {A : Type*} {C D : Finset Lattice} (hCD : C ⊆ D)
-    (p : D → A) : C → A := fun z => p ⟨z.1, hCD z.2⟩
+    (p : D → A) : C → A := fun z => p ⟨z.val, hCD z.property⟩
 
 /-- Restriction maps onto all occurring patterns on the smaller window (Section 1.1). -/
 theorem restrict_patterns {A : Type*} (c : Configuration A) {C D : Finset Lattice}
@@ -192,8 +192,8 @@ theorem patternAt_mem_of_language {A : Type*} {x c : Configuration A}
   obtain ⟨v, hv⟩ := hx E
   refine ⟨u + v, ?_⟩
   funext z
-  have hz : z.1 + u ∈ E := Finset.mem_image.mpr ⟨z.1, z.2, rfl⟩
-  have h := congrFun hv ⟨z.1 + u, hz⟩
+  have hz : z.val + u ∈ E := Finset.mem_image.mpr ⟨z.val, z.property, rfl⟩
+  have h := congrFun hv ⟨z.val + u, hz⟩
   simpa only [patternAt, add_zero, add_assoc] using h
 
 /-- Translating the window preserves its complexity (Section 1.1). -/
@@ -202,12 +202,12 @@ theorem complexity_translate_window {A : Type*} (c : Configuration A)
     complexity c (D.image (fun z => z + u)) = complexity c D := by
   classical
   apply Set.ncard_congr
-    (fun p _ => fun z : D => p ⟨z.1 + u, Finset.mem_image.mpr ⟨z.1, z.2, rfl⟩⟩)
+    (fun p _ => fun z : D => p ⟨z.val + u, Finset.mem_image.mpr ⟨z.val, z.property, rfl⟩⟩)
   · rintro p ⟨v, rfl⟩
     exact ⟨u + v, by funext z; simp only [patternAt, add_assoc]⟩
   · intro p q _ _ hpq
     funext z
-    obtain ⟨w, hw, heq⟩ := Finset.mem_image.mp z.2
+    obtain ⟨w, hw, heq⟩ := Finset.mem_image.mp z.property
     have h := congrFun hpq ⟨w, hw⟩
     convert h using 1 <;> congr 1 <;> exact Subtype.ext heq.symm
   · rintro p ⟨v, rfl⟩

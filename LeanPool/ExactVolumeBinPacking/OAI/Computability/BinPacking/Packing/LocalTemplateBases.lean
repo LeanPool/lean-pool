@@ -306,15 +306,15 @@ def templateCopyEquiv {C : D.Vertex → Type*}
 
 private def templateFiberBoolEquiv {T C : Type*} (e : T ≃ Bool × C) (c : C) :
     {t : T // (e t).2 = c} ≃ Bool where
-  toFun x := (e x.1).1
+  toFun x := (e x.val).1
   invFun b := ⟨e.symm (b, c), by simp only [Equiv.apply_symm_apply]⟩
   left_inv := by
     intro x
     apply Subtype.ext
     apply e.injective
-    change e (e.symm ((e x.1).1, c)) = e x.1
+    change e (e.symm ((e x.val).1, c)) = e x.val
     rw [e.apply_symm_apply]
-    exact Prod.ext rfl x.2.symm
+    exact Prod.ext rfl x.property.symm
   right_inv := by
     intro b
     simp only [Equiv.apply_symm_apply]

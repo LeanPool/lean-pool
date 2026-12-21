@@ -107,8 +107,8 @@ def symbSublang (F : Set (Σ n, L.Functions n)) (R : Set (Σ n, L.Relations n)) 
 /-- The inclusion of the two-sorted generated sublanguage. -/
 def symbSublangIncl (F : Set (Σ n, L.Functions n)) (R : Set (Σ n, L.Relations n)) :
     symbSublang (L := L) F R →ᴸ L where
-  onFunction := fun {_} f => f.1
-  onRelation := fun {_} r => r.1
+  onFunction := fun {_} f => f.val
+  onRelation := fun {_} r => r.val
 
 /-- Function-symbol countability of the two-sorted generated sublanguage. -/
 theorem symbSublang_fun_countable {F : Set (Σ n, L.Functions n)} (hF : F.Countable)
@@ -117,7 +117,7 @@ theorem symbSublang_fun_countable {F : Set (Σ n, L.Functions n)} (hF : F.Counta
   have := hF.to_subtype
   refine Function.Injective.countable
     (f := fun p : Σ n, (symbSublang (L := L) F R).Functions n =>
-      (⟨⟨p.1, p.2.1⟩, p.2.2⟩ : ↥F)) ?_
+      (⟨⟨p.1, p.2.val⟩, p.2.property⟩ : ↥F)) ?_
   rintro ⟨n, f, hf⟩ ⟨n', f', hf'⟩ h
   simp only [Subtype.mk.injEq] at h
   obtain ⟨rfl, h2⟩ := Sigma.mk.inj_iff.mp h
@@ -131,7 +131,7 @@ theorem symbSublang_rel_countable (F : Set (Σ n, L.Functions n))
   have := hR.to_subtype
   refine Function.Injective.countable
     (f := fun p : Σ n, (symbSublang (L := L) F R).Relations n =>
-      (⟨⟨p.1, p.2.1⟩, p.2.2⟩ : ↥R)) ?_
+      (⟨⟨p.1, p.2.val⟩, p.2.property⟩ : ↥R)) ?_
   rintro ⟨n, r, hr⟩ ⟨n', r', hr'⟩ h
   simp only [Subtype.mk.injEq] at h
   obtain ⟨rfl, h2⟩ := Sigma.mk.inj_iff.mp h

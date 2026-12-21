@@ -205,7 +205,7 @@ theorem native_increment_law {P : @Measure Ω mΩ} {K : ι → ι → ℝ} {g h 
   intro i
   have hv : nndist (t : ℝ) (s : ℝ) = t - s := by
     apply NNReal.eq
-    rw [coe_nndist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (show (s : ℝ) ≤ (t : ℝ) from hst)),
+    rw [coe_nnDist, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (show (s : ℝ) ≤ (t : ℝ) from hst)),
       NNReal.coe_sub hst]
   rw [← hv]
   change HasLaw (fun w ↦ path.noise i t w - path.noise i s w)

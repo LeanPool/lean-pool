@@ -38,15 +38,15 @@ theorem heightOneValuation_le_one_of_ringEquiv
     (hideal : q'.asIdeal = q.asIdeal.comap e.symm)
     {x : F} (hx : q.valuation F x ≤ 1) : q'.valuation F x ≤ 1 := by
   obtain ⟨n, d, hnd⟩ := q.exists_primeCompl_mul_eq_of_integer x hx
-  have hd' : e d.1 ∉ q'.asIdeal := by
+  have hd' : e d.val ∉ q'.asIdeal := by
     intro hmem
-    have hd : (d.1 : R) ∉ q.asIdeal := d.2
+    have hd : (d.val : R) ∉ q.asIdeal := d.property
     apply hd
     rw [hideal] at hmem
-    change e.symm (e d.1) ∈ q.asIdeal at hmem
+    change e.symm (e d.val) ∈ q.asIdeal at hmem
     simpa using hmem
   have hnd' :
-      x * algebraMap S F (e d.1) = algebraMap S F (e n) := by
+      x * algebraMap S F (e d.val) = algebraMap S F (e n) := by
     simpa only [halg] using hnd
   have hval := congrArg (q'.valuation F) hnd'
   rw [map_mul, q'.valuation_eq_one_iff_notMem (K := F).2 hd'] at hval

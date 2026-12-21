@@ -44,7 +44,7 @@ private theorem basis_det_continuous {n : ℕ} (b₀ : Basis (Fin n) ℝ V) :
     funext b₀.det_apply
   rw [this]
   exact (continuous_matrix fun i j =>
-    ((Finsupp.lapply i |>.comp b₀.repr.toLinearMap).continuous_of_finiteDimensional).comp
+    ((FunLike.evalLinearMap i |>.comp b₀.repr.toLinearMap).continuous_of_finiteDimensional).comp
       (continuous_apply j)).matrix_det
 
 -- ============================================================================

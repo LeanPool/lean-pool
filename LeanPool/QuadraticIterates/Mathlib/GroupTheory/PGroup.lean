@@ -50,8 +50,8 @@ theorem fixed_points_nontrivial {G : Type*} [Group G] (hG : IsPGroup 2 G)
     Finite.one_lt_card_iff_nontrivial.mp (by lia)
   obtain ⟨x, y, hxy⟩ := hnt
   by_cases hx : (x : M) = 0
-  · exact ⟨(y : M), fun hy0 ↦ hxy (by ext; rw [hx, hy0]), y.2⟩
-  · exact ⟨(x : M), hx, x.2⟩
+  · exact ⟨(y : M), fun hy0 ↦ hxy (by ext; rw [hx, hy0]), y.property⟩
+  · exact ⟨(x : M), hx, x.property⟩
 
 /-- A `ZMod 2`-valued function on a pretransitive `G`-set that is `G`-invariant is constant,
 hence `0` or `1`. -/
@@ -77,7 +77,7 @@ private theorem exists_ne_zero_orbit_const_mem {G : Type*} [Group G] [Finite G] 
     have hkey : (g • v) = (fun i ↦ v ((DomMulAct.mk.symm g)⁻¹⁻¹ • i)) := by
       funext i; rw [DomMulAct.smul_apply]; simp
     exact hkey ▸ hV (DomMulAct.mk.symm g)⁻¹ v hv
-  let smulV : SMul Gᵈᵐᵃ ↥V := ⟨fun g v ↦ ⟨g • (v : ι → ZMod 2), hVinv g v v.2⟩⟩
+  let smulV : SMul Gᵈᵐᵃ ↥V := ⟨fun g v ↦ ⟨g • (v : ι → ZMod 2), hVinv g v v.property⟩⟩
   have hsmulV_coe (g : Gᵈᵐᵃ) (v : ↥V) : ((g • v : ↥V) : ι → ZMod 2) = g • (v : ι → ZMod 2) := rfl
   let mulActV : MulAction Gᵈᵐᵃ ↥V :=
     { smulV with
@@ -96,7 +96,7 @@ private theorem exists_ne_zero_orbit_const_mem {G : Type*} [Group G] [Finite G] 
     obtain ⟨k, hk⟩ := hG.exists_card_dvd_pow
     exact .of_card_dvd_pow (by rwa [Nat.card_congr DomMulAct.mk.symm])
   obtain ⟨w, hwne, hwfix⟩ := fixed_points_nontrivial (G := Gᵈᵐᵃ) hGdma (M := ↥V)
-  exact ⟨(w : ι → ZMod 2), w.2, fun h0 ↦ hwne (Subtype.ext h0),
+  exact ⟨(w : ι → ZMod 2), w.property, fun h0 ↦ hwne (Subtype.ext h0),
     fun g i ↦ congrFun (congrArg (fun x : ↥V ↦ (x : ι → ZMod 2)) (hwfix (DomMulAct.mk g))) i⟩
 
 /-- A nonzero `G`-invariant `𝔽₂`-subspace of `ι → 𝔽₂`, where the finite `2`-group `G` acts

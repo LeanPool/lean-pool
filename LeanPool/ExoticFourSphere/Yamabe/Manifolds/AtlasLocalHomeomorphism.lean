@@ -98,7 +98,7 @@ protected theorem id : LocalHomeomorphismAt id x :=
 
 theorem subtype_val {y : s} (h : s ∈ 𝓝 (y : X)) : LocalHomeomorphismAt ((↑) : s → X) y := by
   rw [iff_isOpenEmbedding_restrict]
-  refine ⟨Subtype.val ⁻¹' interior s, continuous_subtype_val.continuousAt.preimage_mem_nhds
+  refine ⟨Subtype.val ⁻¹' interior s, continuous_subtypeVal.continuousAt.preimage_mem_nhds
     (isOpen_interior.mem_nhds (mem_interior_iff_mem_nhds.mpr h)), ?_⟩
   refine ⟨IsEmbedding.subtypeVal.comp IsEmbedding.subtypeVal, ?_⟩
   suffices range _ = interior s by rw [this]; exact isOpen_interior

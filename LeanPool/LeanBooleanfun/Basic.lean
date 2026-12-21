@@ -473,7 +473,7 @@ theorem covariance_eq_sum_fourier (f g : BooleanFunc n) :
     covariance f g = ∑ S ∈ {S : Finset (Fin n) | S.Nonempty}, 𝓕 f S * 𝓕 g S := by
   unfold covariance
   rw [← inner_eq_expectation, inner_eq_sum_fourier]
-  simp [Finset.nonempty_iff_ne_empty, Finset.filter_ne', expectation_eq_fourier]
+  simp [Finset.ne_empty_iff_nonempty, Finset.filter_ne', expectation_eq_fourier]
 
 theorem variance_eq_sum_fourier (f : BooleanFunc n) :
     variance f = ∑ S ∈ {S : Finset (Fin n) | S.Nonempty}, (𝓕 f S) ^ 2 := by

@@ -68,7 +68,7 @@ theorem weightedMetricPath_apply {A : Type*} [Fintype A] (T : ℝ)
     (w : A → C(Icc (0 : ℝ) T, ℝ)) (K : C(Icc (0 : ℝ) T, H →L[ℝ] H))
     (u : A → C(Icc (0 : ℝ) T, I → H)) (t : Icc (0 : ℝ) T) :
     weightedMetricPath T w K u t = ∑ i, w i t * familyMetricNorm (K t) (u i t) := by
-  simp only [weightedMetricPath, ContinuousMap.sum_apply, ContinuousMap.mul_apply, metricPath,
+  simp only [weightedMetricPath, sum_apply, mul_apply, metricPath,
       ContinuousMap.coe_mk]
 
 /-- Every finite Gevrey metric sum passes uniformly through actual strong field approximations. -/

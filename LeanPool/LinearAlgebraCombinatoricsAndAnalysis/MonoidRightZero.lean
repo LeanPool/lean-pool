@@ -82,10 +82,10 @@ theorem exists_forall_mul_eq_self_of_finite [Finite M]
   have heq : ∀ u : M, (u * ·) '' E = E := fun u ↦
     (Set.eq_of_subset_of_ncard_le (hsub u) (Set.ncard_image_le (Set.toFinite _))
       (Set.toFinite _)).symm
-  let f : M → E → E := fun u x ↦ ⟨u * x, (heq u).subset ⟨x, x.2, rfl⟩⟩
+  let f : M → E → E := fun u x ↦ ⟨u * x, (heq u).subset ⟨x, x.property, rfl⟩⟩
   have hbij : ∀ u : M, Function.Bijective (f u) := fun u ↦
     Finite.surjective_iff_bijective.1 fun y ↦ by
-      obtain ⟨x, hx, e⟩ := (heq u).symm.subset y.2
+      obtain ⟨x, hx, e⟩ := (heq u).symm.subset y.property
       exact ⟨⟨x, hx⟩, Subtype.ext e⟩
   let φ : M →* Equiv.Perm E :=
     { toFun := fun u ↦ Equiv.ofBijective (f u) (hbij u)

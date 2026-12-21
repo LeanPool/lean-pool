@@ -110,14 +110,14 @@ lemma generate_card_mono (F : Finset (Finset α)) (t : ℕ) :
   set N := Fintype.card α
   set Ft := (generate F).filter (fun S => S.card = t)
   set Ft1 := (generate F).filter (fun S => S.card = t + 1)
-  let Src := (A : ↥Ft) × ↥(univ \ A.1)
-  let Tgt := (B : ↥Ft1) × ↥B.1
-  have hx_not_mem : ∀ (A : ↥Ft) (x : ↥(univ \ A.1)), (x : α) ∉ (A : Finset α) := by
+  let Src := (A : ↥Ft) × ↥(univ \ A.val)
+  let Tgt := (B : ↥Ft1) × ↥B.val
+  have hx_not_mem : ∀ (A : ↥Ft) (x : ↥(univ \ A.val)), (x : α) ∉ (A : Finset α) := by
     intro A x
-    exact (mem_sdiff.mp x.2).2
+    exact (mem_sdiff.mp x.property).2
   let f : Src → Tgt := fun ⟨A, x⟩ =>
     ⟨⟨insert (x : α) (A : Finset α), by
-        have hA := A.2
+        have hA := A.property
         have hAgen : (A : Finset α) ∈ generate F := (mem_filter.mp hA).1
         have hAcard : (A : Finset α).card = t := (mem_filter.mp hA).2
         refine mem_filter.mpr ⟨subset_mem_generate (subset_insert _ _) hAgen, ?_⟩
@@ -145,19 +145,19 @@ lemma generate_card_mono (F : Finset (Finset α)) (t : ℕ) :
   have hSrc : Fintype.card Src = #Ft * (N - t) := by
     dsimp [Src]
     rw [Fintype.card_sigma]
-    have hA : ∀ A : ↥Ft, Fintype.card ↥(univ \ A.1) = N - t := by
+    have hA : ∀ A : ↥Ft, Fintype.card ↥(univ \ A.val) = N - t := by
       intro A
       rw [Fintype.card_coe, card_sdiff_of_subset (subset_univ _), card_univ]
-      have : A.1.card = t := (mem_filter.mp A.2).2
+      have : A.val.card = t := (mem_filter.mp A.property).2
       rw [this]
     simp_rw [hA]
     simp [sum_const, Nat.mul_comm]
   have hTgt : Fintype.card Tgt = #Ft1 * (t + 1) := by
     dsimp [Tgt]
     rw [Fintype.card_sigma]
-    have hB : ∀ B : ↥Ft1, Fintype.card ↥B.1 = t + 1 := by
+    have hB : ∀ B : ↥Ft1, Fintype.card ↥B.val = t + 1 := by
       intro B
-      have : B.1.card = t + 1 := (mem_filter.mp B.2).2
+      have : B.val.card = t + 1 := (mem_filter.mp B.property).2
       simpa [Fintype.card_coe] using this
     simp_rw [hB]
     simp [sum_const, Nat.mul_comm]

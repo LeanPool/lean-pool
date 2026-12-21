@@ -100,7 +100,7 @@ private theorem card_leaves_with_prefix_le (w : List Bool) {d : ℕ} (hw : w.len
       obtain ⟨s, _, rfl⟩ := Finset.mem_image.mp hv
       exact ⟨s.toList, rfl⟩
     · rintro ⟨s, hs⟩
-      have hlen : w.length + s.length = d := by rw [← List.length_append, hs]; exact v.2
+      have hlen : w.length + s.length = d := by rw [← List.length_append, hs]; exact v.property
       exact Finset.mem_image.mpr ⟨⟨s, by omega⟩, Finset.mem_univ _, Subtype.ext hs⟩
   have heq : Finset.univ.filter (fun v : List.Vector Bool d => w <+: v.toList) =
       Finset.univ.image appendSuffix := by
@@ -173,7 +173,7 @@ theorem exists_isBinaryPrefixCode_of_kraft_sum_le_one [Fintype S] (ℓ : S → �
       refine ⟨c', ?_, ?_⟩
       · intro x hx
         rcases Finset.mem_insert.mp hx with rfl | hx
-        · rw [atNew]; exact v.2
+        · rw [atNew]; exact v.property
         · rw [atOld hx]; exact lengths x hx
       · intro x hx y hy hp
         rcases Finset.mem_insert.mp hx with rfl | hxOld

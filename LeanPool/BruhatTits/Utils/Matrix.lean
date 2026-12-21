@@ -619,7 +619,7 @@ def _root_.Matrix.GeneralLinearGroup.upperTriangularSubgroup (R : Type*) [CommRi
   mul_mem' {x y} hx hy := hx.mul hy
   one_mem' := Matrix.blockTriangular_one
   inv_mem' {x} hx := by
-    let : Invertible x.val := ⟨x.inv, x.4, x.3⟩
+    let : Invertible x.val := ⟨x.inv, x.inv_val, x.val_inv⟩
     convert Matrix.blockTriangular_inv_of_blockTriangular hx
     simp
 

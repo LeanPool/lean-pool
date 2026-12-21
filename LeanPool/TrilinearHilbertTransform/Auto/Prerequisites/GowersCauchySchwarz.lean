@@ -2142,7 +2142,7 @@ theorem circle_cube_integral_eq_real (g : ℝ → ℂ) (hg : Measurable g)
   let F := fun z : Fin 4 → AddCircle (16 : ℝ) =>
     diagonalCubeIntegrand 3 f (fun i => z i.succ) (z 0)
   have hf : Measurable f :=
-    hg.comp (measurable_subtype_coe.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
+    hg.comp (measurable_subtypeVal.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
   have hfu : ∀ x, ‖f x‖ ≤ 1 := by
     intro x
     exact hunit ((AddCircle.equivIoc (16 : ℝ) (-8) x : Set.Ioc (-8 : ℝ) (-8 + 16)) : ℝ)
@@ -2403,12 +2403,12 @@ theorem bounded_continuous_interior_L1_approximation (g : ℝ → ℂ)
   let : MeasureSpace U := Measure.Subtype.measureSpace
   let : IsFiniteMeasure (volume : Measure U) := ⟨by
     change (volume.comap (Subtype.val : U → ℝ)) Set.univ < ⊤
-    rw [comap_subtype_coe_apply measurableSet_Ioo]
+    rw [comap_subtypeVal_apply measurableSet_Ioo]
     simpa only [Set.image_univ, Subtype.range_coe] using
       (by simp only [U, Real.volume_Ioo]; finiteness : volume U < ⊤)⟩
   let : LocallyCompactSpace U := isOpen_Ioo.locallyCompactSpace
   have hgu : Integrable (fun x : U => g x) volume :=
-    integrable_of_measurable_bounded (hg.comp measurable_subtype_coe) (fun x => hunit x)
+    integrable_of_measurable_bounded (hg.comp measurable_subtypeVal) (fun x => hunit x)
   obtain ⟨f, hfc, herr, hf, hfi⟩ :=
     hgu.exists_hasCompactSupport_integral_sub_le hε
   let p : U → ℂ := fun x => unitDiskProjection (f x)
@@ -2416,9 +2416,9 @@ theorem bounded_continuous_interior_L1_approximation (g : ℝ → ℂ)
   have hpm : Continuous p := continuous_unitDiskProjection.comp hf
   let h : ℝ → ℂ := (Subtype.val : U → ℝ).extend p 0
   have hh : Continuous h := HasCompactSupport.continuous_extend_zero isOpen_Ioo hpm hpc
-  have hhc : HasCompactSupport h := hpc.extend_zero continuous_subtype_val
+  have hhc : HasCompactSupport h := hpc.extend_zero continuous_subtypeVal
   have hhs : tsupport h ⊆ U :=
-    (hpc.tsupport_extend_zero_subset continuous_subtype_val).trans (by
+    (hpc.tsupport_extend_zero_subset continuous_subtypeVal).trans (by
       rintro x ⟨y, _, rfl⟩
       exact y.property)
   have he (x : U) : h x = p x := Subtype.val_injective.extend_apply p 0 x
@@ -2519,10 +2519,10 @@ theorem cyclic_cell_cube_limit_haar_bounded (g : ℝ → ℂ) (hg : Measurable g
   let fg := AddCircle.liftIoc (16 : ℝ) (-8) g
   let fh := AddCircle.liftIoc (16 : ℝ) (-8) h
   have hfg : Measurable fg :=
-    hg.comp (measurable_subtype_coe.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
+    hg.comp (measurable_subtypeVal.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
   have hfh : Measurable fh :=
     hh.measurable.comp
-      (measurable_subtype_coe.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
+      (measurable_subtypeVal.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
   have hfgb : ∀ x, ‖fg x‖ ≤ 1 := fun x => hunit _
   have hfhb : ∀ x, ‖fh x‖ ≤ 1 := fun x => hhu _
   have hcircle : ‖cubeAverage μ 3 (fun _ => fg) - cubeAverage μ 3 (fun _ => fh)‖ ≤

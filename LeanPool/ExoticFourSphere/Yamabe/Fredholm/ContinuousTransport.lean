@@ -137,7 +137,7 @@ theorem Coherent.lim_segmentTransport (hd : D.Coherent)
   have hc (t : I) : Tendsto (Function.uncurry fun i => segmentAt (f i) (g i))
       (l ×ˢ 𝓝 t) (𝓝 (segmentAt x y t)) := by
     have ht : Tendsto (fun p : X × I => (p.2 : ℝ)) (l ×ˢ 𝓝 t) (𝓝 (t : ℝ)) :=
-      (continuous_subtype_val.tendsto t).comp tendsto_snd
+      (continuous_subtypeVal.tendsto t).comp tendsto_snd
     exact ((tendsto_const_nhds.sub ht).smul (hs.tends.comp tendsto_fst)).add
       (ht.smul (hg.comp tendsto_fst))
   have h0 := hs.cast (fun i => (mixI_zero (f i) (g i)).symm) (mixI_zero x y).symm

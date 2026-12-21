@@ -59,12 +59,12 @@ noncomputable section
 /-- Completeness of actual circle Fourier coefficients for continuous scalar functions. -/
 theorem continuous_circle_eq_zero_of_fourierCoeff_zero
     {T : ℝ} [Fact (0 < T)] (f : C(AddCircle T, ℂ))
-    (h : ∀ k : ℤ, fourierCoeff f k = 0) : f = 0 := by
+    (h : ∀ k : ℤ, AddCircle.fourierCoeff f k = 0) : f = 0 := by
   let v := ContinuousMap.toLp (E := ℂ) 2 (@AddCircle.haarAddCircle T _) ℂ f
   have hv : v = 0 := by
-    apply fourierBasis.repr.injective
+    apply AddCircle.fourierBasis.repr.injective
     ext k
-    rw [fourierBasis_repr, fourierCoeff_toLp]
+    rw [AddCircle.fourierBasis_repr, fourierCoeff_toLp]
     simp [h]
   have hae : (fun t => f t) =ᵐ[(@AddCircle.haarAddCircle T _)] (fun _ => (0 : ℂ)) := by
     have he := ContinuousMap.coeFn_toAEEqFun (@AddCircle.haarAddCircle T _) f
@@ -83,19 +83,19 @@ theorem continuous_circle_mem_closed_span_fourierCoeff
     {T : ℝ} [Fact (0 < T)] {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [CompleteSpace E]
     (f : AddCircle T → E) (hf : Continuous f) (t : AddCircle T) :
-    f t ∈ (Submodule.span ℂ (range (fourierCoeff f))).topologicalClosure := by
-  let K := Submodule.span ℂ (range (fourierCoeff f))
+    f t ∈ (Submodule.span ℂ (range (AddCircle.fourierCoeff f))).topologicalClosure := by
+  let K := Submodule.span ℂ (range (AddCircle.fourierCoeff f))
   rw [← K.orthogonal_orthogonal_eq_closure]
   apply (Kᗮ.mem_orthogonal' (f t)).2
   intro w hw
   let g : C(AddCircle T, ℂ) := ⟨fun s => inner ℂ w (f s), continuous_const.inner hf⟩
-  have hg : ∀ k : ℤ, fourierCoeff g k = 0 := by
+  have hg : ∀ k : ℤ, AddCircle.fourierCoeff g k = 0 := by
     intro k
-    have hi : Integrable (fun s : AddCircle T => fourier (-k) s • f s)
+    have hi : Integrable (fun s : AddCircle T => AddCircle.fourier (-k) s • f s)
         (@AddCircle.haarAddCircle T _) := (hf.integrable_of_hasCompactSupport
             (HasCompactSupport.of_compactSpace f)).fourier_smul (-k)
     have he := (innerSL ℂ w).integral_comp_comm hi
-    have hz : inner ℂ w (fourierCoeff f k) = 0 :=
+    have hz : inner ℂ w (AddCircle.fourierCoeff f k) = 0 :=
       K.inner_left_of_mem_orthogonal (Submodule.subset_span (mem_range_self k)) hw
     rw [fourierCoeff] at hz ⊢
     simpa only [g, ContinuousMap.coe_mk, innerSL_apply_apply, inner_smul_right, smul_eq_mul] using

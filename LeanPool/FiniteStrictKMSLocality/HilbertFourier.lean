@@ -154,7 +154,7 @@ lemma hilbert_form_integral (ν : ι → ℤ) (v w : ι → ℂ) :
   classical
   have hx (x : Circle) : saw x * (poly ν w x * conj (poly ν v x)) =
       ∑ i, ∑ j, (conj (v i) * w j) * (fourier (-(ν i - ν j)) x * saw x) := by
-    simp only [poly, ContinuousMap.sum_apply, ContinuousMap.smul_apply, smul_eq_mul,
+    simp only [poly, sum_apply, smul_apply, smul_eq_mul,
       map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi

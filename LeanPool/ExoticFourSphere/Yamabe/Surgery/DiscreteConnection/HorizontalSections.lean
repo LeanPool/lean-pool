@@ -88,7 +88,7 @@ theorem Horizontal.div_eq (h : Horizontal A s p) (hq : Horizontal A s q)
     refine (IsLocallyConstant.iff_eventually_eq _).mpr fun a => ?_
     have ht : Tendsto Subtype.val (𝓝 a) (𝓝[s] a.val) :=
       tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
-        continuous_subtype_val.continuousAt (Eventually.of_forall Subtype.property)
+        continuous_subtypeVal.continuousAt (Eventually.of_forall Subtype.property)
     filter_upwards [ht.eventually (h _ a.property), ht.eventually (hq _ a.property)] with b hp hq
     rw [← hp, ← hq, mul_div_mul_right_eq_div]
   have := isPreconnected_iff_preconnectedSpace.mp hs
@@ -137,7 +137,7 @@ theorem Flat.interval {A : I → I → G} (h : Flat A univ) : ∃ p, Horizontal 
     | zero =>
       rw [a0]
       refine ⟨_, (hp 0).mono fun i hi => ?_⟩
-      have : i = 0 := le_antisymm hi i.2.1
+      have : i = 0 := le_antisymm hi i.property.1
       rw [this]; exact mem_of_mem_nhds (ht 0)
     | succ k ih =>
       obtain ⟨q, hq⟩ := ih
@@ -148,7 +148,7 @@ theorem Flat.interval {A : I → I → G} (h : Flat A univ) : ∃ p, Horizontal 
       rw [show j = a k from le_antisymm hj.1 hj.2.1, he]
   obtain ⟨q,hq⟩ := step n
   rw [hn n le_rfl] at hq
-  exact ⟨_, hq.mono fun i _ => i.2.2⟩
+  exact ⟨_, hq.mono fun i _ => i.property.2⟩
 
 /- For a family of vertical sections, horizontality at a fixed basepoint
 in a time-slice propagates to all times. In a local trivialization, vertical
@@ -221,10 +221,10 @@ theorem Flat.starConvex (h : Flat A s) (hs : StarConvex ℝ x s) :
     ∃ p, Horizontal A s p := by
   apply h.contract (fun z => (z.1 : ℝ) • x + (1 - (z.1 : ℝ)) • z.2) x
   · have h₁ : Continuous (fun z : I × X => (z.1 : ℝ)) :=
-      continuous_subtype_val.comp continuous_fst
+      continuous_subtypeVal.comp continuous_fst
     exact ((h₁.smul continuous_const).add ((continuous_const.sub h₁).smul
       continuous_snd)).continuousOn
-  · exact fun z hz => hs hz.2 z.1.2.1 (sub_nonneg.mpr z.1.2.2) (add_sub_cancel _ _)
+  · exact fun z hz => hs hz.2 z.1.property.1 (sub_nonneg.mpr z.1.property.2) (add_sub_cancel _ _)
   · intro y _; simp
   · intro y _; simp
 

@@ -231,7 +231,7 @@ private theorem simpleWalkExpMoment_eq_cosh (m : ℕ) (t : ℝ) :
           have hexp : Real.exp (t * (2 * (j : ℝ) - m)) =
               Real.exp (2 * t) ^ j * Real.exp (-t * m) := by
             rw [show t * (2 * (j : ℝ) - m) = (2 * t) * j + (-t * m) by ring,
-              Real.exp_add, ← Real.exp_nat_mul]
+              Real.exp_add, ← Real.exp_natCast_mul]
             ring_nf
           rw [hexp]
           ring
@@ -249,7 +249,7 @@ private theorem simpleWalkExpMoment_eq_cosh (m : ℕ) (t : ℝ) :
       _ = _ := by rw [hbin]; ring
   rw [hsum]
   have hexp : Real.exp (-t * m) = Real.exp (-t) ^ m := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   have hprod : Real.exp (-t) * (Real.exp (2 * t) + 1) =
@@ -273,7 +273,7 @@ private theorem simpleWalkExpMoment_le (m : ℕ) (t : ℝ) :
       gcongr
       exact Real.cosh_le_exp_half_sq t
     _ = Real.exp ((m : ℝ) * t ^ 2 / 2) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
 
@@ -491,7 +491,7 @@ theorem hypergeometricExpMoment_le (m : ℕ) (t : ℝ) :
       have hnonneg : 0 ≤ (Real.exp x - 1) ^ 2 * (Real.exp x + 2) :=
         mul_nonneg (sq_nonneg _) (by linarith [Real.exp_pos x])
       have hexp3 : Real.exp (3 * x) = (Real.exp x) ^ 3 := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
       rw [hexp3]
       nlinarith [hfact, hnonneg]

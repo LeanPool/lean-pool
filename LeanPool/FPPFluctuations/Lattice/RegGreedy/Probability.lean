@@ -184,9 +184,9 @@ theorem regGreedyOutput_law (hf : ∀ j, Measurable (fields j)) (hi : iIndepFun 
         classical
         choose f hmf hef using fun i : V =>
           regGreedyOutput_prefix step advance hstep hadvance initial fields (Finset.mem_range.mp
-            (hV i.2))
+            (hV i.property))
         let R : Set (∀ i : Finset.range k, D i) := ⋂ i : V, f i ⁻¹' sets i
-        have hmR : MeasurableSet R := MeasurableSet.iInter fun i => hmf i (hmV i i.2)
+        have hmR : MeasurableSet R := MeasurableSet.iInter fun i => hmf i (hmV i i.property)
         have hpre : (fun ω (i : Finset.range k) => fields i ω) ⁻¹' R =
             ⋂ i ∈ V, out i ⁻¹' sets i := by
           ext ω
@@ -198,7 +198,7 @@ theorem regGreedyOutput_law (hf : ∀ j, Measurable (fields j)) (hi : iIndepFun 
             exact h ⟨i, hi⟩
           · intro h i
             rw [← hef i ω]
-            exact h i i.2
+            exact h i i.property
         have hmul := (hstepLaw k).2.measure_inter_preimage_eq_mul R (sets k) hmR (hmU k hk)
         rw [hpre, ih V hV hmV] at hmul
         have hUeq : insert k V = U := Finset.insert_erase hk

@@ -49,12 +49,12 @@ variable (L : PeriodPair)
 /-- The Weierstrass σ-function of the lattice `L` (paper Def. `defisigma`):
 `σ(z; L) = z·∏_{ω ∈ L, ω ≠ 0} (1 - z/ω)·exp(z/ω + z²/(2ω²))`. -/
 def weierstrassSigma (z : ℂ) : ℂ :=
-  z * ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)
+  z * ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)
 
 /-- The Weierstrass ζ-function of the lattice `L` (paper Def. `defizeta`):
 `ζ(z; L) = 1/z + ∑_{ω ∈ L, ω ≠ 0} (1/(z-ω) + 1/ω + z/ω²)`. -/
 def weierstrassZeta (z : ℂ) : ℂ :=
-  1 / z + ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ)
+  1 / z + ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)
 
 /-! ## Helper lemmas -/
 
@@ -63,7 +63,7 @@ private def negNonzero : {l : L.lattice // l ≠ 0} ≃ {l : L.lattice // l ≠ 
   (Equiv.neg L.lattice).subtypeEquiv fun a ↦ by simp
 
 @[simp] private lemma negNonzero_coe (l : {l : L.lattice // l ≠ 0}) :
-    ((L.negNonzero l).1 : ℂ) = -(l.1 : ℂ) := by
+    ((L.negNonzero l).val : ℂ) = -(l.val : ℂ) := by
   simp only [ne_eq, negNonzero, Equiv.subtypeEquiv, Equiv.neg_apply, Equiv.neg_symm,
     Equiv.coe_fn_mk, NegMemClass.coe_neg]
 
@@ -86,14 +86,14 @@ private lemma weierstrassZetaTerm_eq (z w : ℂ) (hw : w ≠ 0) (hzw : z ≠ w) 
 
 /-- Summability of `‖ω‖⁻³` over the nonzero lattice points. -/
 private lemma summable_norm_rpow_neg_three :
-    Summable (fun l : {l : L.lattice // l ≠ 0} ↦ ‖(l.1 : ℂ)‖ ^ (-3 : ℝ)) := by
+    Summable (fun l : {l : L.lattice // l ≠ 0} ↦ ‖(l.val : ℂ)‖ ^ (-3 : ℝ)) := by
   have h : (-3 : ℝ) < -(Module.finrank ℤ L.lattice : ℝ) := by
     rw [L.finrank_lattice]; norm_num
   exact (ZLattice.summable_norm_rpow L.lattice (-3) h).comp_injective Subtype.val_injective
 
 /-- All but finitely many nonzero lattice points have norm `≥ r`. -/
 private lemma cofinite_norm_ge (r : ℝ) :
-    ∀ᶠ l in (Filter.cofinite : Filter {l : L.lattice // l ≠ 0}), r ≤ ‖(l.1 : ℂ)‖ := by
+    ∀ᶠ l in (Filter.cofinite : Filter {l : L.lattice // l ≠ 0}), r ≤ ‖(l.val : ℂ)‖ := by
   rw [Filter.eventually_cofinite]
   have hfin : (Metric.closedBall (0 : L.lattice) r).Finite :=
     isCompact_iff_finite.mp (isCompact_closedBall _ _)
@@ -221,13 +221,13 @@ private lemma deriv_weierstrassZetaTerm {z w : ℂ} (_hw : w ≠ 0) (hzw : z ≠
 
 /-- Summability of `‖σ-factor − 1‖` over the nonzero lattice points. -/
 private lemma summable_norm_sigma_sub_one (z : ℂ) :
-    Summable (fun l : {l : L.lattice // l ≠ 0} ↦ ‖weierstrassSigmaTerm z (l.1 : ℂ) - 1‖) := by
+    Summable (fun l : {l : L.lattice // l ≠ 0} ↦ ‖weierstrassSigmaTerm z (l.val : ℂ) - 1‖) := by
   refine Summable.of_norm_bounded_eventually
     ((L.summable_norm_rpow_neg_three).mul_left (4 / 3 * ‖z‖ ^ 3)) ?_
   filter_upwards [L.cofinite_norm_ge (2 * ‖z‖)] with l hl
   rw [norm_norm]
-  have hw : (l.1 : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.2
-  exact norm_weierstrassSigmaTerm_sub_one_le z (l.1 : ℂ) hw hl
+  have hw : (l.val : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.property
+  exact norm_weierstrassSigmaTerm_sub_one_le z (l.val : ℂ) hw hl
 
 /-- On a compact set the norm is bounded by a positive constant. -/
 private lemma exists_norm_bound_on_compact {K : Set ℂ} (hK : IsCompact K) :
@@ -244,39 +244,39 @@ private lemma exists_norm_bound_on_compact {K : Set ℂ} (hK : IsCompact K) :
 
 /-- The σ-product converges for every `z`. -/
 theorem multipliable_weierstrassSigmaTerm (z : ℂ) :
-    Multipliable fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm z (l.1 : ℂ) := by
+    Multipliable fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm z (l.val : ℂ) := by
   have hsummable :
-      Summable (fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm z (l.1 : ℂ) - 1) := by
+      Summable (fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm z (l.val : ℂ) - 1) := by
     refine Summable.of_norm_bounded_eventually
       ((L.summable_norm_rpow_neg_three).mul_left (4 / 3 * ‖z‖ ^ 3)) ?_
     filter_upwards [L.cofinite_norm_ge (2 * ‖z‖)] with l hl
-    have hw : (l.1 : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.2
-    exact norm_weierstrassSigmaTerm_sub_one_le z (l.1 : ℂ) hw hl
+    have hw : (l.val : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.property
+    exact norm_weierstrassSigmaTerm_sub_one_le z (l.val : ℂ) hw hl
   exact (Complex.multipliable_one_add_of_summable hsummable).congr fun l ↦ by ring
 
 /-- The σ-product converges locally uniformly on `ℂ`. -/
 theorem hasProdLocallyUniformly_weierstrassSigmaTerm :
     HasProdLocallyUniformly
-      (fun (l : {l : L.lattice // l ≠ 0}) (z : ℂ) ↦ weierstrassSigmaTerm z (l.1 : ℂ))
-      (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)) := by
+      (fun (l : {l : L.lattice // l ≠ 0}) (z : ℂ) ↦ weierstrassSigmaTerm z (l.val : ℂ))
+      (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) := by
   apply hasProdLocallyUniformly_of_forall_compact
   intro K hK
   obtain ⟨r, hr0, hKr⟩ := exists_norm_bound_on_compact hK
   have key := Summable.hasProdUniformlyOn_one_add
-    (f := fun (l : {l : L.lattice // l ≠ 0}) (x : ℂ) ↦ weierstrassSigmaTerm x (l.1 : ℂ) - 1)
-    (K := K) (u := fun l ↦ 4 / 3 * r ^ 3 * ‖(l.1 : ℂ)‖ ^ (-3 : ℝ)) hK
+    (f := fun (l : {l : L.lattice // l ≠ 0}) (x : ℂ) ↦ weierstrassSigmaTerm x (l.val : ℂ) - 1)
+    (K := K) (u := fun l ↦ 4 / 3 * r ^ 3 * ‖(l.val : ℂ)‖ ^ (-3 : ℝ)) hK
     ((L.summable_norm_rpow_neg_three).mul_left (4 / 3 * r ^ 3)) ?_ ?_
   · refine (key.congr ?_).congr_right ?_
     · exact Filter.Eventually.of_forall fun n x _ ↦ Finset.prod_congr rfl fun i _ ↦ by ring
     · exact fun x _ ↦ tprod_congr fun l ↦ by ring
   · filter_upwards [L.cofinite_norm_ge (2 * r)] with l hl x hx
-    have hw : (l.1 : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.2
+    have hw : (l.val : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.property
     have hx' : ‖x‖ ≤ r := hKr x hx
-    have h2 : 2 * ‖x‖ ≤ ‖(l.1 : ℂ)‖ := le_trans (by linarith) hl
-    calc ‖weierstrassSigmaTerm x (l.1 : ℂ) - 1‖
-        ≤ 4 / 3 * ‖x‖ ^ 3 * ‖(l.1 : ℂ)‖ ^ (-3 : ℝ) :=
-          norm_weierstrassSigmaTerm_sub_one_le x (l.1 : ℂ) hw h2
-      _ ≤ 4 / 3 * r ^ 3 * ‖(l.1 : ℂ)‖ ^ (-3 : ℝ) := by gcongr
+    have h2 : 2 * ‖x‖ ≤ ‖(l.val : ℂ)‖ := le_trans (by linarith) hl
+    calc ‖weierstrassSigmaTerm x (l.val : ℂ) - 1‖
+        ≤ 4 / 3 * ‖x‖ ^ 3 * ‖(l.val : ℂ)‖ ^ (-3 : ℝ) :=
+          norm_weierstrassSigmaTerm_sub_one_le x (l.val : ℂ) hw h2
+      _ ≤ 4 / 3 * r ^ 3 * ‖(l.val : ℂ)‖ ^ (-3 : ℝ) := by gcongr
   · intro i
     apply Continuous.continuousOn
     unfold weierstrassSigmaTerm
@@ -284,18 +284,18 @@ theorem hasProdLocallyUniformly_weierstrassSigmaTerm :
 
 /-- The ζ-series converges away from the lattice. -/
 theorem summable_weierstrassZetaTerm (z : ℂ) (_hz : z ∉ L.lattice) :
-    Summable fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassZetaTerm z (l.1 : ℂ) := by
+    Summable fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassZetaTerm z (l.val : ℂ) := by
   refine Summable.of_norm_bounded_eventually
     ((L.summable_norm_rpow_neg_three).mul_left (2 * ‖z‖ ^ 2)) ?_
   filter_upwards [L.cofinite_norm_ge (2 * ‖z‖)] with l hl
-  have hw : (l.1 : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.2
-  exact norm_weierstrassZetaTerm_le z (l.1 : ℂ) hw hl
+  have hw : (l.val : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.property
+  exact norm_weierstrassZetaTerm_le z (l.val : ℂ) hw hl
 
 /-- The ζ-series converges locally uniformly away from the lattice. -/
 theorem hasSumLocallyUniformlyOn_weierstrassZetaTerm :
     HasSumLocallyUniformlyOn
-      (fun (l : {l : L.lattice // l ≠ 0}) (z : ℂ) ↦ weierstrassZetaTerm z (l.1 : ℂ))
-      (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ))
+      (fun (l : {l : L.lattice // l ≠ 0}) (z : ℂ) ↦ weierstrassZetaTerm z (l.val : ℂ))
+      (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ))
       (↑L.lattice)ᶜ := by
   apply hasSumLocallyUniformlyOn_of_forall_compact L.isClosed_lattice.isOpen_compl
   intro K hKsub hK
@@ -304,12 +304,12 @@ theorem hasSumLocallyUniformlyOn_weierstrassZetaTerm :
   apply tendstoUniformlyOn_tsum_of_cofinite_eventually
     ((L.summable_norm_rpow_neg_three).mul_left (2 * r ^ 2))
   filter_upwards [L.cofinite_norm_ge (2 * r)] with l hl x hx
-  have hw : (l.1 : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.2
+  have hw : (l.val : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.property
   have hx' : ‖x‖ ≤ r := hKr x hx
-  have h2 : 2 * ‖x‖ ≤ ‖(l.1 : ℂ)‖ := le_trans (by linarith) hl
-  calc ‖weierstrassZetaTerm x (l.1 : ℂ)‖
-      ≤ 2 * ‖x‖ ^ 2 * ‖(l.1 : ℂ)‖ ^ (-3 : ℝ) := norm_weierstrassZetaTerm_le x (l.1 : ℂ) hw h2
-    _ ≤ 2 * r ^ 2 * ‖(l.1 : ℂ)‖ ^ (-3 : ℝ) := by gcongr
+  have h2 : 2 * ‖x‖ ≤ ‖(l.val : ℂ)‖ := le_trans (by linarith) hl
+  calc ‖weierstrassZetaTerm x (l.val : ℂ)‖
+      ≤ 2 * ‖x‖ ^ 2 * ‖(l.val : ℂ)‖ ^ (-3 : ℝ) := norm_weierstrassZetaTerm_le x (l.val : ℂ) hw h2
+    _ ≤ 2 * r ^ 2 * ‖(l.val : ℂ)‖ ^ (-3 : ℝ) := by gcongr
 
 /-! ## Basic properties -/
 
@@ -321,19 +321,19 @@ private lemma differentiable_weierstrassSigmaTerm (w : ℂ) :
 /-- The σ-product is entire (as a function of `z`). -/
 private lemma differentiable_tprod_weierstrassSigmaTerm :
     Differentiable ℂ
-      (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)) := by
+      (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) := by
   rw [← differentiableOn_univ]
   refine
     (L.hasProdLocallyUniformly_weierstrassSigmaTerm.hasProdLocallyUniformlyOn).differentiableOn
       (.of_forall fun _ ↦ ?_) isOpen_univ
   simpa only [ne_eq, Finset.prod_fn] using
     DifferentiableOn.finsetProd fun i _ ↦
-      (differentiable_weierstrassSigmaTerm (i.1 : ℂ)).differentiableOn
+      (differentiable_weierstrassSigmaTerm (i.val : ℂ)).differentiableOn
 
 /-- `σ` is an entire function. -/
 theorem differentiable_weierstrassSigma : Differentiable ℂ L.weierstrassSigma := by
   change Differentiable ℂ fun z ↦
-    z * ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)
+    z * ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)
   exact fun z ↦ differentiableAt_id.mul (L.differentiable_tprod_weierstrassSigmaTerm z)
 
 /-- `ζ` is holomorphic away from the lattice. -/
@@ -341,15 +341,15 @@ theorem differentiableOn_weierstrassZeta :
     DifferentiableOn ℂ L.weierstrassZeta (↑L.lattice)ᶜ := by
   have hopen : IsOpen ((↑L.lattice : Set ℂ)ᶜ) := L.isClosed_lattice.isOpen_compl
   have hsum : DifferentiableOn ℂ
-      (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ))
+      (fun z ↦ ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ))
       (↑L.lattice)ᶜ := by
     refine
       (L.hasSumLocallyUniformlyOn_weierstrassZetaTerm.summableLocallyUniformlyOn).differentiableOn
         hopen ?_
     intro l r hr
-    have hrne : r ≠ (l.1 : ℂ) := by rintro rfl; exact hr l.1.2
-    have hw : (l.1 : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.2
-    have hrw : r - (l.1 : ℂ) ≠ 0 := sub_ne_zero.mpr hrne
+    have hrne : r ≠ (l.val : ℂ) := by rintro rfl; exact hr l.val.property
+    have hw : (l.val : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using l.property
+    have hrw : r - (l.val : ℂ) ≠ 0 := sub_ne_zero.mpr hrne
     unfold weierstrassZetaTerm
     fun_prop (disch := assumption)
   have hinv : DifferentiableOn ℂ (fun z : ℂ ↦ 1 / z) (↑L.lattice)ᶜ := by
@@ -357,26 +357,26 @@ theorem differentiableOn_weierstrassZeta :
     have hz0 : z ≠ 0 := by rintro rfl; exact hz L.lattice.zero_mem
     exact ((differentiableAt_const (1 : ℂ)).div differentiableAt_id hz0).differentiableWithinAt
   change DifferentiableOn ℂ
-    (fun z ↦ 1 / z + ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ)) _
+    (fun z ↦ 1 / z + ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ)) _
   exact hinv.add hsum
 
 /-- `σ` is an odd function (paper Prop. `sigmaodd`). -/
 theorem weierstrassSigma_neg (z : ℂ) :
     L.weierstrassSigma (-z) = -L.weierstrassSigma z := by
-  have hprod : (∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (-z) (l.1 : ℂ))
-      = ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ) := by
-    rw [← (L.negNonzero).tprod_eq (fun l ↦ weierstrassSigmaTerm z (l.1 : ℂ))]
+  have hprod : (∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (-z) (l.val : ℂ))
+      = ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ) := by
+    rw [← (L.negNonzero).tprod_eq (fun l ↦ weierstrassSigmaTerm z (l.val : ℂ))]
     exact tprod_congr fun l ↦ by
-      rw [L.negNonzero_coe, ← weierstrassSigmaTerm_neg_neg z (-(l.1 : ℂ)), neg_neg]
+      rw [L.negNonzero_coe, ← weierstrassSigmaTerm_neg_neg z (-(l.val : ℂ)), neg_neg]
   simp only [weierstrassSigma, hprod]
   ring
 
 /-- `ζ` is an odd function. -/
 theorem weierstrassZeta_neg (z : ℂ) :
     L.weierstrassZeta (-z) = -L.weierstrassZeta z := by
-  have hsum : (∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm (-z) (l.1 : ℂ))
-      = -∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ) := by
-    rw [← (L.negNonzero).tsum_eq (fun l ↦ weierstrassZetaTerm (-z) (l.1 : ℂ)), ← tsum_neg]
+  have hsum : (∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm (-z) (l.val : ℂ))
+      = -∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ) := by
+    rw [← (L.negNonzero).tsum_eq (fun l ↦ weierstrassZetaTerm (-z) (l.val : ℂ)), ← tsum_neg]
     exact tsum_congr fun l ↦ by rw [L.negNonzero_coe, weierstrassZetaTerm_neg_neg]
   simp only [weierstrassZeta, hsum]
   rw [neg_add]
@@ -396,15 +396,15 @@ theorem weierstrassSigma_eq_zero_iff (z : ℂ) :
     rcases h with h | h
     · exact hz0 h
     · have hfac : ∀ l : {l : L.lattice // l ≠ 0},
-          (1 : ℂ) + (weierstrassSigmaTerm z (l.1 : ℂ) - 1) ≠ 0 := by
+          (1 : ℂ) + (weierstrassSigmaTerm z (l.val : ℂ) - 1) ≠ 0 := by
         intro l
-        rw [show (1 : ℂ) + (weierstrassSigmaTerm z (l.1 : ℂ) - 1)
-          = weierstrassSigmaTerm z (l.1 : ℂ) by ring]
-        refine weierstrassSigmaTerm_ne_zero (by simpa using l.2) ?_
+        rw [show (1 : ℂ) + (weierstrassSigmaTerm z (l.val : ℂ) - 1)
+          = weierstrassSigmaTerm z (l.val : ℂ) by ring]
+        refine weierstrassSigmaTerm_ne_zero (by simpa using l.property) ?_
         rintro rfl
-        exact hz l.1.2
+        exact hz l.val.property
       refine tprod_one_add_ne_zero_of_summable
-        (f := fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm z (l.1 : ℂ) - 1)
+        (f := fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm z (l.val : ℂ) - 1)
         hfac (L.summable_norm_sigma_sub_one z) ?_
       rw [← h]
       exact tprod_congr fun l : {l : L.lattice // l ≠ 0} ↦ by ring
@@ -448,24 +448,24 @@ private lemma differentiable_tprod_family {ι : Type*} (g : ι → ℂ → ℂ)
 out of the product, `σ z = (z · Q z) · (σ-factor at ω)`, where the factor vanishes simply and
 `z · Q z` is nonzero at `ω`. -/
 private lemma deriv_weierstrassSigma_ne_zero_at (i₀ : {l : L.lattice // l ≠ 0}) :
-    deriv L.weierstrassSigma (i₀.1 : ℂ) ≠ 0 := by
+    deriv L.weierstrassSigma (i₀.val : ℂ) ≠ 0 := by
   classical
-  set w : ℂ := (i₀.1 : ℂ) with hw
-  have hwne : w ≠ 0 := by rw [hw]; simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using i₀.2
+  set w : ℂ := (i₀.val : ℂ) with hw
+  have hwne : w ≠ 0 := by rw [hw]; simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using i₀.property
   -- the σ-product with the factor at `i₀` replaced by `1`
   set g : {l : L.lattice // l ≠ 0} → ℂ → ℂ :=
-    fun n z ↦ if n = i₀ then 1 else weierstrassSigmaTerm z (n.1 : ℂ) with hg
+    fun n z ↦ if n = i₀ then 1 else weierstrassSigmaTerm z (n.val : ℂ) with hg
   set Q : ℂ → ℂ := fun z ↦ ∏' n : {l : L.lattice // l ≠ 0}, g n z with hQ
   have hgdiff : ∀ n, Differentiable ℂ (g n) := by
     intro n
     simp only [hg]
     by_cases h : n = i₀
     · simp only [ite_eq_left h]; exact differentiable_const 1
-    · simp only [ite_eq_right h]; exact differentiable_weierstrassSigmaTerm (n.1 : ℂ)
+    · simp only [ite_eq_right h]; exact differentiable_weierstrassSigmaTerm (n.val : ℂ)
   have hQdiff : Differentiable ℂ Q := by
     rw [hQ]
     refine differentiable_tprod_family g hgdiff (fun r hr ↦ ?_)
-    refine ⟨fun n ↦ 4 / 3 * r ^ 3 * ‖(n.1 : ℂ)‖ ^ (-3 : ℝ),
+    refine ⟨fun n ↦ 4 / 3 * r ^ 3 * ‖(n.val : ℂ)‖ ^ (-3 : ℝ),
       (L.summable_norm_rpow_neg_three).mul_left _, ?_⟩
     filter_upwards [L.cofinite_norm_ge (2 * r)] with n hn x hx
     simp only [hg]
@@ -473,14 +473,14 @@ private lemma deriv_weierstrassSigma_ne_zero_at (i₀ : {l : L.lattice // l ≠ 
     · simp only [ite_eq_left h, sub_self, norm_zero]
       positivity
     · simp only [ite_eq_right h]
-      have hwn : (n.1 : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using n.2
-      have h2 : 2 * ‖x‖ ≤ ‖(n.1 : ℂ)‖ := le_trans (by linarith) hn
-      calc ‖weierstrassSigmaTerm x (n.1 : ℂ) - 1‖
-          ≤ 4 / 3 * ‖x‖ ^ 3 * ‖(n.1 : ℂ)‖ ^ (-3 : ℝ) :=
-            norm_weierstrassSigmaTerm_sub_one_le x (n.1 : ℂ) hwn h2
-        _ ≤ 4 / 3 * r ^ 3 * ‖(n.1 : ℂ)‖ ^ (-3 : ℝ) := by gcongr
+      have hwn : (n.val : ℂ) ≠ 0 := by simpa only [ne_eq, ZeroMemClass.coe_eq_zero] using n.property
+      have h2 : 2 * ‖x‖ ≤ ‖(n.val : ℂ)‖ := le_trans (by linarith) hn
+      calc ‖weierstrassSigmaTerm x (n.val : ℂ) - 1‖
+          ≤ 4 / 3 * ‖x‖ ^ 3 * ‖(n.val : ℂ)‖ ^ (-3 : ℝ) :=
+            norm_weierstrassSigmaTerm_sub_one_le x (n.val : ℂ) hwn h2
+        _ ≤ 4 / 3 * r ^ 3 * ‖(n.val : ℂ)‖ ^ (-3 : ℝ) := by gcongr
   have hsplit : ∀ z : ℂ,
-      (∏' n : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (n.1 : ℂ))
+      (∏' n : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (n.val : ℂ))
         = weierstrassSigmaTerm z w * Q z := by
     intro z
     have hsummg : Summable (fun n : {l : L.lattice // l ≠ 0} ↦ g n z - 1) := by
@@ -496,7 +496,7 @@ private lemma deriv_weierstrassSigma_ne_zero_at (i₀ : {l : L.lattice // l ≠ 
     rw [hthis, hw]; ring
   have hQw : Q w ≠ 0 := by
     change (∏' n : {l : L.lattice // l ≠ 0}, g n w) ≠ 0
-    have hle : ∀ n, ‖g n w - 1‖ ≤ ‖weierstrassSigmaTerm w (n.1 : ℂ) - 1‖ := by
+    have hle : ∀ n, ‖g n w - 1‖ ≤ ‖weierstrassSigmaTerm w (n.val : ℂ) - 1‖ := by
       intro n; simp only [hg]
       split_ifs with h
       · simp only [sub_self, norm_zero]; exact norm_nonneg _
@@ -509,7 +509,7 @@ private lemma deriv_weierstrassSigma_ne_zero_at (i₀ : {l : L.lattice // l ≠ 
       · simp only [ite_eq_left h]; exact one_ne_zero
       · simp only [ite_eq_right h]
         refine weierstrassSigmaTerm_ne_zero (by simpa only [ne_eq,
-          ZeroMemClass.coe_eq_zero] using n.2) (fun hcontra ↦ ?_)
+          ZeroMemClass.coe_eq_zero] using n.property) (fun hcontra ↦ ?_)
         exact h (Subtype.ext (Subtype.ext hcontra.symm))
     have hsummable : Summable (fun n ↦ ‖g n w - 1‖) :=
       Summable.of_nonneg_of_le (fun n ↦ norm_nonneg _) hle (L.summable_norm_sigma_sub_one w)
@@ -527,7 +527,7 @@ private lemma deriv_weierstrassSigma_ne_zero_at (i₀ : {l : L.lattice // l ≠ 
     mul_ne_zero (neg_ne_zero.mpr (one_div_ne_zero hwne)) (Complex.exp_ne_zero _)
   have hσeq : L.weierstrassSigma = fun z ↦ (z * Q z) * weierstrassSigmaTerm z w := by
     funext z
-    change z * (∏' n : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (n.1 : ℂ))
+    change z * (∏' n : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (n.val : ℂ))
       = (z * Q z) * weierstrassSigmaTerm z w
     rw [hsplit z]; ring
   rw [hσeq]
@@ -555,11 +555,11 @@ theorem meromorphicOrderAt_weierstrassSigma (l : ℂ) (hl : l ∈ L.lattice) :
     · -- `l = 0`: `σ z = z · P z`, and `P 0 = 1`, so `σ' 0 = 1 ≠ 0`.
       subst hl0
       have hP : Differentiable ℂ
-          (fun z ↦ ∏' n : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (n.1 : ℂ)) :=
+          (fun z ↦ ∏' n : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (n.val : ℂ)) :=
         L.differentiable_tprod_weierstrassSigmaTerm
       have hP0 :
-          (∏' n : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (0 : ℂ) (n.1 : ℂ)) = 1 := by
-        have : (fun n : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm (0 : ℂ) (n.1 : ℂ))
+          (∏' n : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm (0 : ℂ) (n.val : ℂ)) = 1 := by
+        have : (fun n : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm (0 : ℂ) (n.val : ℂ))
             = fun _ ↦ (1 : ℂ) := by
           funext n; simp [weierstrassSigmaTerm]
         rw [this, tprod_one]
@@ -583,28 +583,28 @@ theorem logDeriv_weierstrassSigma (z : ℂ) (hz : z ∉ L.lattice) :
     logDeriv L.weierstrassSigma z = L.weierstrassZeta z := by
   have hz0 : z ≠ 0 := by rintro rfl; exact hz L.lattice.zero_mem
   have hopen : IsOpen ((↑L.lattice : Set ℂ)ᶜ) := L.isClosed_lattice.isOpen_compl
-  have hzne : ∀ l : {l : L.lattice // l ≠ 0}, z ≠ (l.1 : ℂ) := by
-    intro l; rintro rfl; exact hz l.1.2
-  have hwne : ∀ l : {l : L.lattice // l ≠ 0}, (l.1 : ℂ) ≠ 0 := fun l ↦ by simpa only [ne_eq,
-    ZeroMemClass.coe_eq_zero] using l.2
-  have hfacne : ∀ l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ) ≠ 0 :=
+  have hzne : ∀ l : {l : L.lattice // l ≠ 0}, z ≠ (l.val : ℂ) := by
+    intro l; rintro rfl; exact hz l.val.property
+  have hwne : ∀ l : {l : L.lattice // l ≠ 0}, (l.val : ℂ) ≠ 0 := fun l ↦ by simpa only [ne_eq,
+    ZeroMemClass.coe_eq_zero] using l.property
+  have hfacne : ∀ l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ) ≠ 0 :=
     fun l ↦ weierstrassSigmaTerm_ne_zero (hwne l) (hzne l)
   have hlogterm : ∀ l : {l : L.lattice // l ≠ 0},
-      logDeriv (fun z ↦ weierstrassSigmaTerm z (l.1 : ℂ)) z = weierstrassZetaTerm z (l.1 : ℂ) :=
+      logDeriv (fun z ↦ weierstrassSigmaTerm z (l.val : ℂ)) z = weierstrassZetaTerm z (l.val : ℂ) :=
     fun l ↦ logDeriv_weierstrassSigmaTerm (hwne l) (hzne l)
-  have hprodne : (∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)) ≠ 0 := by
+  have hprodne : (∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) ≠ 0 := by
     have h := tprod_one_add_ne_zero_of_summable
-      (f := fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm z (l.1 : ℂ) - 1)
+      (f := fun l : {l : L.lattice // l ≠ 0} ↦ weierstrassSigmaTerm z (l.val : ℂ) - 1)
       (fun l ↦ by
-        rw [show (1 : ℂ) + (weierstrassSigmaTerm z (l.1 : ℂ) - 1)
-          = weierstrassSigmaTerm z (l.1 : ℂ) by ring]
+        rw [show (1 : ℂ) + (weierstrassSigmaTerm z (l.val : ℂ) - 1)
+          = weierstrassSigmaTerm z (l.val : ℂ) by ring]
         exact hfacne l)
       (L.summable_norm_sigma_sub_one z)
     rwa [tprod_congr fun l : {l : L.lattice // l ≠ 0} ↦ (by ring :
-      (1 : ℂ) + (weierstrassSigmaTerm z (l.1 : ℂ) - 1) = weierstrassSigmaTerm z (l.1 : ℂ))] at h
+      (1 : ℂ) + (weierstrassSigmaTerm z (l.val : ℂ) - 1) = weierstrassSigmaTerm z (l.val : ℂ))] at h
   have hlogP :
-      logDeriv (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.1 : ℂ)) z
-        = ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.1 : ℂ) := by
+      logDeriv (fun z ↦ ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z (l.val : ℂ)) z
+        = ∑' l : {l : L.lattice // l ≠ 0}, weierstrassZetaTerm z (l.val : ℂ) := by
     have hkey := logDeriv_tprod_eq_tsum
       (f := fun (l : {l : L.lattice // l ≠ 0}) (z : ℂ) ↦ weierstrassSigmaTerm z (l.1 : ℂ))
       hopen (show z ∈ (↑L.lattice : Set ℂ)ᶜ from hz) hfacne

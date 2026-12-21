@@ -65,11 +65,11 @@ def morreyBallCell (p q : ℝ) (f : ParabolicPoint → ℝ)
 
 /-- The parabolic Morrey seminorm, with homogeneous dimension `Q = 5`. -/
 def morreyNorm (p q : ℝ) (f : ParabolicPoint → ℝ) : ℝ≥0∞ :=
-  ⨆ z : ParabolicPoint, ⨆ r : {r : ℝ // 0 < r}, morreyCell p q f z r.1
+  ⨆ z : ParabolicPoint, ⨆ r : {r : ℝ // 0 < r}, morreyCell p q f z r.val
 
 /-- The metric-ball version of the parabolic Morrey seminorm. -/
 def morreyBallNorm (p q : ℝ) (f : ParabolicPoint → ℝ) : ℝ≥0∞ :=
-  ⨆ z : ParabolicPoint, ⨆ r : {r : ℝ // 0 < r}, morreyBallCell p q f z r.1
+  ⨆ z : ParabolicPoint, ⨆ r : {r : ℝ // 0 < r}, morreyBallCell p q f z r.val
 
 /-- The pointwise truncation used in the monotonicity statements. -/
 def truncate (A : ℝ) (f : ParabolicPoint → ℝ) : ParabolicPoint → ℝ :=
@@ -225,7 +225,7 @@ theorem morreyNorm_le_eLpNorm' {p q : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q)
   unfold morreyNorm
   refine iSup_le fun z => iSup_le fun r => ?_
   rcases hpq.eq_or_lt with rfl | hpq
-  · have hglobal : cylinderPowerIntegral p f z r.1 ≤
+  · have hglobal : cylinderPowerIntegral p f z r.val ≤
         ∫⁻ w, ENNReal.ofReal |f w| ^ p :=
       lintegral_mono' Measure.restrict_le_self le_rfl
     have hroot := ENNReal.rpow_le_rpow hglobal (one_div_nonneg.mpr hp0.le)
@@ -234,11 +234,11 @@ theorem morreyNorm_le_eLpNorm' {p q : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q)
     have hexp : -(Q * (1 - p / p) / p) = 0 := by simp [hp0.ne']
     rw [hexp, ENNReal.rpow_zero, one_mul]
     calc
-      (cylinderPowerIntegral p f z r.1) ^ (1 / p) ≤
+      (cylinderPowerIntegral p f z r.val) ^ (1 / p) ≤
           (∫⁻ w, ENNReal.ofReal |f w| ^ p) ^ (1 / p) := hroot
       _ = eLpNorm' f p volume := by
         simp only [eLpNorm', Real.eNorm_eq_ofReal_abs]
-  · exact morreyCell_le_globalLpNorm hp0 hpq hf z r.2
+  · exact morreyCell_le_globalLpNorm hp0 hpq hf z r.property
 
 private lemma morreyCell_lower_p {p' p q : ℝ} (hp' : 0 < p') (hpp : p' < p)
     {f : ParabolicPoint → ℝ} (hf : AEMeasurable f volume)
@@ -538,28 +538,28 @@ theorem morreyNorm_mul_le {p p₁ p₂ q q₁ q₂ : ℝ}
     exact one_div_pos.mp (hrelp ▸ hsum)
   unfold morreyNorm
   refine iSup_le fun z => iSup_le fun r => ?_
-  have hlocal := cylinderPowerIntegral_mul_holder hp₁0 hp₂0 hrelp hf hg z r.1
+  have hlocal := cylinderPowerIntegral_mul_holder hp₁0 hp₂0 hrelp hf hg z r.val
   have hroot := ENNReal.rpow_le_rpow hlocal (one_div_nonneg.mpr hp0.le)
-  have hcell₁ : morreyCell p₁ q₁ f z r.1 ≤ morreyNorm p₁ q₁ f := by
+  have hcell₁ : morreyCell p₁ q₁ f z r.val ≤ morreyNorm p₁ q₁ f := by
     unfold morreyNorm
     exact le_iSup_of_le z
-      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p₁ q₁ f z s.1) r)
-  have hcell₂ : morreyCell p₂ q₂ g z r.1 ≤ morreyNorm p₂ q₂ g := by
+      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p₁ q₁ f z s.val) r)
+  have hcell₂ : morreyCell p₂ q₂ g z r.val ≤ morreyNorm p₂ q₂ g := by
     unfold morreyNorm
     exact le_iSup_of_le z
-      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p₂ q₂ g z s.1) r)
+      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p₂ q₂ g z s.val) r)
   unfold morreyCell at hcell₁ hcell₂ ⊢
   calc
     (ENNReal.ofReal r) ^ (-(5 * (1 - p / q) / p)) *
-        (cylinderPowerIntegral p (fun w => f w * g w) z r.1) ^ (1 / p) ≤
+        (cylinderPowerIntegral p (fun w => f w * g w) z r.val) ^ (1 / p) ≤
       (ENNReal.ofReal r) ^ (-(5 * (1 - p / q) / p)) *
-        ((cylinderPowerIntegral p₁ f z r.1) ^ (p / p₁) *
-          (cylinderPowerIntegral p₂ g z r.1) ^ (p / p₂)) ^ (1 / p) :=
+        ((cylinderPowerIntegral p₁ f z r.val) ^ (p / p₁) *
+          (cylinderPowerIntegral p₂ g z r.val) ^ (p / p₂)) ^ (1 / p) :=
       mul_le_mul_right hroot _
     _ = ((ENNReal.ofReal r) ^ (-(5 * (1 - p₁ / q₁) / p₁)) *
-          (cylinderPowerIntegral p₁ f z r.1) ^ (1 / p₁)) *
+          (cylinderPowerIntegral p₁ f z r.val) ^ (1 / p₁)) *
         ((ENNReal.ofReal r) ^ (-(5 * (1 - p₂ / q₂) / p₂)) *
-          (cylinderPowerIntegral p₂ g z r.1) ^ (1 / p₂)) := by
+          (cylinderPowerIntegral p₂ g z r.val) ^ (1 / p₂)) := by
       rw [ENNReal.mul_rpow_of_nonneg _ _ (one_div_nonneg.mpr hp0.le),
         ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]
       have hrel : -(5 * (1 - p / q) / p) =
@@ -582,12 +582,12 @@ theorem morreyNorm_mul_le {p p₁ p₂ q q₁ q₂ : ℝ}
         (ENNReal.ofReal r) ^
               (-(5 * (1 - p₁ / q₁) / p₁) -
                 5 * (1 - p₂ / q₂) / p₂) *
-            (cylinderPowerIntegral p₁ f z r.1 ^ (p / p₁ * (1 / p)) *
-              cylinderPowerIntegral p₂ g z r.1 ^ (p / p₂ * (1 / p))) =
+            (cylinderPowerIntegral p₁ f z r.val ^ (p / p₁ * (1 / p)) *
+              cylinderPowerIntegral p₂ g z r.val ^ (p / p₂ * (1 / p))) =
             ((ENNReal.ofReal r) ^ (-(5 * (1 - p₁ / q₁) / p₁)) *
               (ENNReal.ofReal r) ^ (-(5 * (1 - p₂ / q₂) / p₂))) *
-              (cylinderPowerIntegral p₁ f z r.1 ^ (p / p₁ * (1 / p)) *
-              cylinderPowerIntegral p₂ g z r.1 ^ (p / p₂ * (1 / p))) := by
+              (cylinderPowerIntegral p₁ f z r.val ^ (p / p₁ * (1 / p)) *
+              cylinderPowerIntegral p₂ g z r.val ^ (p / p₂ * (1 / p))) := by
                 have hsum :
                     -(5 * (1 - p₁ / q₁) / p₁) -
                         5 * (1 - p₂ / q₂) / p₂ =
@@ -599,15 +599,15 @@ theorem morreyNorm_mul_le {p p₁ p₂ q q₁ q₂ : ℝ}
                       (-(5 * (1 - p₁ / q₁) / p₁)) *
                     (ENNReal.ofReal r) ^
                       (-(5 * (1 - p₂ / q₂) / p₂))) *
-                    (cylinderPowerIntegral p₁ f z r.1 ^ (p / p₁ * (1 / p)) *
-                      cylinderPowerIntegral p₂ g z r.1 ^ (p / p₂ * (1 / p))) := by
-                        rw [ENNReal.rpow_add _ _ (ENNReal.ofReal_pos.mpr r.2).ne'
+                    (cylinderPowerIntegral p₁ f z r.val ^ (p / p₁ * (1 / p)) *
+                      cylinderPowerIntegral p₂ g z r.val ^ (p / p₂ * (1 / p))) := by
+                        rw [ENNReal.rpow_add _ _ (ENNReal.ofReal_pos.mpr r.property).ne'
                           ENNReal.ofReal_ne_top]
                   _ = _ := by ac_rfl
         _ = ((ENNReal.ofReal r) ^ (-(5 * (1 - p₁ / q₁) / p₁)) *
-              cylinderPowerIntegral p₁ f z r.1 ^ (1 / p₁)) *
+              cylinderPowerIntegral p₁ f z r.val ^ (1 / p₁)) *
             ((ENNReal.ofReal r) ^ (-(5 * (1 - p₂ / q₂) / p₂)) *
-              cylinderPowerIntegral p₂ g z r.1 ^ (1 / p₂)) := by
+              cylinderPowerIntegral p₂ g z r.val ^ (1 / p₂)) := by
                 rw [h_exp1, h_exp2]
                 ac_rfl
     _ ≤ morreyNorm p₁ q₁ f * morreyNorm p₂ q₂ g := by
@@ -624,10 +624,10 @@ theorem morreyNorm_lower_p {p' p q : ℝ} (hp' : 1 ≤ p') (hpp : p' ≤ p)
   rcases hpp.eq_or_lt with rfl | hpp
   · simp only [sub_self, ENNReal.rpow_zero, one_mul]
     exact le_iSup_of_le z
-      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p' q f z s.1) r)
-  · exact (morreyCell_lower_p hp'0 hpp hf z r.2).trans
+      (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p' q f z s.val) r)
+  · exact (morreyCell_lower_p hp'0 hpp hf z r.property).trans
       (mul_le_mul_right (le_iSup_of_le z
-        (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q f z s.1) r)) _)
+        (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q f z s.val) r)) _)
 
 theorem cylinderPowerIntegral_mono {p : ℝ} (hp : 0 ≤ p)
     {f g : ParabolicPoint → ℝ} {z : ParabolicPoint} {r : ℝ}
@@ -672,7 +672,7 @@ theorem morreyNorm_mono {p q : ℝ} (hp : 0 ≤ p)
   unfold morreyNorm
   refine iSup_le fun z => iSup_le fun r => ?_
   exact (morreyCell_mono hp fun w _ => hfg w).trans
-    (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q g z s.1) r))
+    (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} => morreyCell p q g z s.val) r))
 
 /-- Pointwise domination passes to the metric-ball Morrey seminorm. -/
 theorem morreyBallNorm_mono {p q : ℝ} (hp : 0 ≤ p)
@@ -682,7 +682,7 @@ theorem morreyBallNorm_mono {p q : ℝ} (hp : 0 ≤ p)
   unfold morreyBallNorm
   refine iSup_le fun z => iSup_le fun r => ?_
   exact (morreyBallCell_mono hp fun w _ => hfg w).trans
-    (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} => morreyBallCell p q g z s.1) r))
+    (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} => morreyBallCell p q g z s.val) r))
 
 /-- Indicator truncation cannot increase a Morrey seminorm. -/
 theorem morreyNorm_indicator_le {p q : ℝ} (hp : 0 ≤ p)
@@ -717,19 +717,19 @@ theorem morreyNorm_le_morreyBallNorm {p q : ℝ} (hp : 0 ≤ p) (_ : p ≤ q)
     morreyNorm p q f ≤ morreyBallNorm p q f := by
   unfold morreyNorm morreyBallNorm
   refine iSup_le fun z => iSup_le fun r => ?_
-  let z' : ParabolicPoint := (z.1, z.2 - r.1 ^ 2 / 2)
-  have hsubset : parabolicCylinder z.1 z.2 r.1 ⊆ Metric.ball z' r.1 := by
-    simpa [z'] using parabolicCylinder_subset_metricBall r.2
+  let z' : ParabolicPoint := (z.1, z.2 - r.val ^ 2 / 2)
+  have hsubset : parabolicCylinder z.1 z.2 r.val ⊆ Metric.ball z' r.val := by
+    simpa [z'] using parabolicCylinder_subset_metricBall r.property
   have hroot :
-      (cylinderPowerIntegral p f z r.1) ^ (1 / p) ≤
-        (ballPowerIntegral p f z' r.1) ^ (1 / p) := by
+      (cylinderPowerIntegral p f z r.val) ^ (1 / p) ≤
+        (ballPowerIntegral p f z' r.val) ^ (1 / p) := by
     apply ENNReal.rpow_le_rpow
     · exact lintegral_mono_set hsubset
     · exact one_div_nonneg.mpr hp
   unfold morreyCell morreyBallCell
   exact (mul_le_mul_right hroot _).trans
     (le_iSup_of_le z' (le_iSup (fun s : {s : ℝ // 0 < s} =>
-      morreyBallCell p q f z' s.1) r))
+      morreyBallCell p q f z' s.val) r))
 
 theorem ballPowerIntegral_le_cylinderPowerIntegral {p : ℝ} (_ : 0 ≤ p)
     {x : Vec3} {t R : ℝ} (hR : 0 < R) (f : ParabolicPoint → ℝ) :

@@ -97,7 +97,7 @@ private theorem exists_bad_seq {Q : Type*} (r : Q → Q → Prop) (f : ℕ → Q
     (key : ∀ m : ℕ, ∃ i, m ≤ i ∧ {j : ℕ | r (f i) (f j)}.Finite) :
     ∃ idx : ℕ → ℕ, StrictMono idx ∧ ∀ m n, m < n → ¬ r (f (idx m)) (f (idx n)) := by
   let S := {p : ℕ × ℕ // ∀ j, r (f p.1) (f j) → j ≤ p.2}
-  have succ_step : ∀ p : S, ∃ q : S, p.1.1 < q.1.1 ∧ p.1.2 < q.1.1 := by
+  have succ_step : ∀ p : S, ∃ q : S, p.val.1 < q.val.1 ∧ p.val.2 < q.val.1 := by
     rintro ⟨⟨i, B⟩, hB⟩
     obtain ⟨i', hi'_ge, hfin'⟩ := key (max (i + 1) (B + 1))
     obtain ⟨B', hB'⟩ := hfin'.bddAbove
@@ -110,20 +110,20 @@ private theorem exists_bad_seq {Q : Type*} (r : Q → Q → Prop) (f : ℕ → Q
   let nextOf : S → S := fun p => (succ_step p).choose
   let seq : ℕ → S := fun k => Nat.rec p0 (fun _ q => nextOf q) k
   have hseq_succ : ∀ k, seq (k + 1) = nextOf (seq k) := fun k => rfl
-  have hstep : ∀ p : S, p.1.1 < (nextOf p).1.1 ∧ p.1.2 < (nextOf p).1.1 :=
+  have hstep : ∀ p : S, p.val.1 < (nextOf p).val.1 ∧ p.val.2 < (nextOf p).val.1 :=
     fun p => (succ_step p).choose_spec
-  set idx : ℕ → ℕ := fun k => (seq k).1.1 with hidx
-  set bd : ℕ → ℕ := fun k => (seq k).1.2 with hbd
+  set idx : ℕ → ℕ := fun k => (seq k).val.1 with hidx
+  set bd : ℕ → ℕ := fun k => (seq k).val.2 with hbd
   have hidx_lt : ∀ k, idx k < idx (k + 1) := fun k => by
-    change (seq k).1.1 < (seq (k + 1)).1.1
+    change (seq k).val.1 < (seq (k + 1)).val.1
     rw [hseq_succ k]; exact (hstep (seq k)).1
   have hbd_lt_idx : ∀ k, bd k < idx (k + 1) := fun k => by
-    change (seq k).1.2 < (seq (k + 1)).1.1
+    change (seq k).val.2 < (seq (k + 1)).val.1
     rw [hseq_succ k]; exact (hstep (seq k)).2
   have hidx_mono : StrictMono idx := strictMono_nat_of_lt_succ hidx_lt
   refine ⟨idx, hidx_mono, ?_⟩
   intro m n hmn hle
-  have hbound := (seq m).2
+  have hbound := (seq m).property
   have h1 : idx n ≤ bd m := hbound (idx n) hle
   have h2 : bd m < idx (m + 1) := hbd_lt_idx m
   have h3 : idx (m + 1) ≤ idx n := hidx_mono.le_iff_le.mpr hmn

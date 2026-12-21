@@ -34,7 +34,7 @@ theorem path_S : PathConnectedSpace S :=
   isPathConnected_iff_pathConnectedSpace.mp
     (isPathConnected_sphere (by rw [rank_eq_four]; norm_num) _ zero_le_one)
 
-theorem norm_S (x : S) : ‖(x : ℍ)‖ = 1 := mem_sphere_zero_iff_norm.mp x.2
+theorem norm_S (x : S) : ‖(x : ℍ)‖ = 1 := mem_sphere_zero_iff_norm.mp x.property
 
 theorem nz_S (x : S) : (x : ℍ) ≠ 0 :=
   norm_ne_zero_iff.mp (by rw [norm_S]; exact one_ne_zero)
@@ -111,9 +111,9 @@ theorem of_close (hf : RadiallyHomotopic f g) (c : Continuous f) (h : C(X, S))
     (hd : ∀ x, dist (f x) (h x : ℍ) < 1) : h.Homotopic g := by
   apply out
   let a : X → ℍ := fun x => h x
-  have ca : Continuous a := continuous_subtype_val.comp h.continuous
+  have ca : Continuous a := continuous_subtypeVal.comp h.continuous
   refine hf.deform (fun p => a p.2 + (p.1 : ℝ) • (f p.2 - a p.2)) ?_ ?_ ?_ ?_
-  · exact (ca.comp continuous_snd).add ((continuous_subtype_val.comp continuous_fst).smul
+  · exact (ca.comp continuous_snd).add ((continuous_subtypeVal.comp continuous_fst).smul
       ((c.sub ca).comp continuous_snd))
   · intro x
     change a x + (0 : ℝ) • _ = a x
@@ -124,8 +124,8 @@ theorem of_close (hf : RadiallyHomotopic f g) (c : Continuous f) (h : C(X, S))
   · rintro ⟨t, x⟩
     apply close (x := h x)
     change dist (a x + (t : ℝ) • (f x - a x)) (a x) < 1
-    rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg t.2.1, ← dist_eq_norm]
-    exact lt_of_le_of_lt (mul_le_of_le_one_left dist_nonneg t.2.2) (hd x)
+    rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg t.property.1, ← dist_eq_norm]
+    exact lt_of_le_of_lt (mul_le_of_le_one_left dist_nonneg t.property.2) (hd x)
 
 end RadiallyHomotopic
 end

@@ -197,8 +197,8 @@ theorem nonempty_autUnitTwoTerm_mulEquiv :
   have hk : ∀ f : 𝟙_ (TwoTerm d) ⟶ 𝟙_ (TwoTerm d), d (TwoTerm.Hom.label f) = 0 := fun f ↦ by
     simpa using TwoTerm.Hom.w f
   let auto (k : d.ker) : 𝟙_ (TwoTerm d) ≅ 𝟙_ (TwoTerm d) :=
-    { hom := (⟨k.1, by simpa using AddMonoidHom.mem_ker.1 k.2⟩ : TwoTerm.Hom _ _)
-      inv := (⟨-k.1, by simpa using AddMonoidHom.mem_ker.1 k.2⟩ : TwoTerm.Hom _ _)
+    { hom := (⟨k.val, by simpa using AddMonoidHom.mem_ker.1 k.property⟩ : TwoTerm.Hom _ _)
+      inv := (⟨-k.val, by simpa using AddMonoidHom.mem_ker.1 k.property⟩ : TwoTerm.Hom _ _)
       hom_inv_id := TwoTerm.Hom.ext (add_neg_cancel _)
       inv_hom_id := TwoTerm.Hom.ext (neg_add_cancel _) }
   exact ⟨

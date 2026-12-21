@@ -68,15 +68,15 @@ theorem summable_lattice_exp_neg_of_pos {c : ℝ} (hc : 0 < c) :
       ring
     rw [heq]
     exact hlinear.add hgeom
-  have hshell (n : ℕ) : ∑' z : shell n, decay z.1 =
+  have hshell (n : ℕ) : ∑' z : shell n, decay z.val =
       ((n + 1 : ℕ) : ℝ) * Real.exp (-c * (n : ℝ)) := by
     let e : shell n ≃ Fin (n + 1) := Finset.Nat.antidiagonalEquivFin n
     calc
-      ∑' z : shell n, decay z.1 =
+      ∑' z : shell n, decay z.val =
           ∑' z : shell n, Real.exp (-c * (n : ℝ)) := by
         apply tsum_congr
         intro z
-        have hz : z.1.1 + z.1.2 = n := Finset.mem_antidiagonal.mp z.2
+        have hz : z.val.1 + z.val.2 = n := Finset.mem_antidiagonal.mp z.property
         simp only [decay, hz]
       _ = ∑' i : Fin (n + 1), Real.exp (-c * (n : ℝ)) := by
         simpa only [Function.comp_apply] using
@@ -84,16 +84,16 @@ theorem summable_lattice_exp_neg_of_pos {c : ℝ} (hc : 0 < c) :
       _ = ((n + 1 : ℕ) : ℝ) * Real.exp (-c * (n : ℝ)) := by
         rw [tsum_fintype]
         simp [nsmul_eq_mul]
-  have hinner : ∀ n : ℕ, Summable (fun z : shell n => decay z.1) := by
+  have hinner : ∀ n : ℕ, Summable (fun z : shell n => decay z.val) := by
     intro n
     let e : shell n ≃ Fin (n + 1) := Finset.Nat.antidiagonalEquivFin n
-    let f : Fin (n + 1) → ℝ := fun i => decay (e.symm i).1
+    let f : Fin (n + 1) → ℝ := fun i => decay (e.symm i).val
     have hf : Summable f := (hasSum_fintype _).summable
-    have h : Summable (fun z : shell n => decay (e.symm (e z)).1) :=
+    have h : Summable (fun z : shell n => decay (e.symm (e z)).val) :=
       e.summable_iff.mpr hf
     simpa only [Equiv.symm_apply_apply] using h
-  have houter : Summable (fun n : ℕ => ∑' z : shell n, decay z.1) := by
-    have heq : (fun n : ℕ => ∑' z : shell n, decay z.1) =
+  have houter : Summable (fun n : ℕ => ∑' z : shell n, decay z.val) := by
+    have heq : (fun n : ℕ => ∑' z : shell n, decay z.val) =
         fun n : ℕ => ((n + 1 : ℕ) : ℝ) * Real.exp (-c * (n : ℝ)) := by
       funext n
       exact hshell n

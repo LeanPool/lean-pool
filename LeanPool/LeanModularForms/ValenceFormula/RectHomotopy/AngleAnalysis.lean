@@ -288,7 +288,7 @@ lemma arg_normalize_eq (z : ℂ) (hz : z ≠ 0) :
     Complex.arg (z / ‖z‖) = Complex.arg z := by
   rw [div_eq_mul_inv, show z * (↑‖z‖)⁻¹ = z * (‖z‖⁻¹ : ℝ) from by
     congr 1; simp only [Complex.ofReal_inv]]
-  exact Complex.arg_mul_real (inv_pos_of_pos (norm_pos_iff.mpr hz)) z
+  exact Complex.arg_mul_ofReal (inv_pos_of_pos (norm_pos_iff.mpr hz)) z
 
 /-- fdPolygonRadialCircleAngle equals arg(fdPolygon t - p). -/
 lemma fdPolygonRadialCircle_angle_eq_arg (p : ℂ) (t : ℝ) (hne : fdPolygon t ≠ p) :

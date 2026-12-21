@@ -43,7 +43,7 @@ theorem exists_positive_radii
   refine ⟨radius, ?_, hradius⟩
   intro v
   have hne : (Q.targets v).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [Finset.ne_empty_iff_nonempty]
     intro hempty
     have := Q.card_targets v
     rw [hempty] at this

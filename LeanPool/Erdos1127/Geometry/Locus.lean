@@ -1123,8 +1123,8 @@ lemma exists_minLocus {n : ℕ} (F : EuclidSubfield) {x : Fin n → ℝ} (hx : �
 noncomputable def stereoVec {d : ℕ} (t : Fin (d - 1) → ℝ) : Fin d → ℝ :=
   let s : ℝ := ∑ i : Fin (d - 1), (t i) ^ 2
   fun j : Fin d =>
-    if hj : j.1 < d - 1 then
-      (2 * t ⟨j.1, hj⟩) / (1 + s)
+    if hj : j.val < d - 1 then
+      (2 * t ⟨j.val, hj⟩) / (1 + s)
     else
       (1 - s) / (1 + s)
 
@@ -1140,11 +1140,11 @@ lemma stereoVec_sum_sq {d : ℕ} (hd : 2 ≤ d) (t : Fin (d - 1) → ℝ) :
     rw [← Equiv.sum_comp e, Fin.sum_univ_castSucc]
     congr 1
     · refine Finset.sum_congr rfl fun i _ => ?_
-      have hi : (e i.castSucc).1 < d - 1 := by simp [e]
+      have hi : (e i.castSucc).val < d - 1 := by simp [e]
       simp only [stereoVec, hi, ↓reduceDIte]
-      have hidx : (⟨(e i.castSucc).1, hi⟩ : Fin (d - 1)) = i := Fin.ext (by simp [e])
+      have hidx : (⟨(e i.castSucc).val, hi⟩ : Fin (d - 1)) = i := Fin.ext (by simp [e])
       rw [hidx]
-    · have hnl : ¬ ((e (Fin.last (d - 1))).1 < d - 1) := by simp [e]
+    · have hnl : ¬ ((e (Fin.last (d - 1))).val < d - 1) := by simp [e]
       simp only [stereoVec, hnl, ↓reduceDIte]
       rfl
   rw [hsplit]
@@ -1177,20 +1177,20 @@ lemma stereoVec_surj {d : ℕ} (hd : 2 ≤ d) {u : Fin d → ℝ}
     ∃ t : Fin (d - 1) → ℝ, stereoVec t = u := by
   let lastIdx : Fin d := ⟨d - 1, by omega⟩
   have hden : 1 + u lastIdx ≠ 0 := fun h0 => hne (by linarith)
-  let t : Fin (d - 1) → ℝ := fun i => u ⟨i.1, by omega⟩ / (1 + u lastIdx)
+  let t : Fin (d - 1) → ℝ := fun i => u ⟨i.val, by omega⟩ / (1 + u lastIdx)
   have hsplit_u : ∑ j : Fin d, (u j) ^ 2 =
-      (∑ i : Fin (d - 1), (u ⟨i.1, by omega⟩) ^ 2) + (u lastIdx) ^ 2 := by
+      (∑ i : Fin (d - 1), (u ⟨i.val, by omega⟩) ^ 2) + (u lastIdx) ^ 2 := by
     have hcard : d = (d - 1) + 1 := by omega
     let e : Fin ((d - 1) + 1) ≃ Fin d := finCongr hcard.symm
     rw [← Equiv.sum_comp e, Fin.sum_univ_castSucc]
     rfl
   have hsum_t : ∑ i : Fin (d - 1), (t i) ^ 2 = (1 - u lastIdx) / (1 + u lastIdx) := by
     have h1 : ∑ i : Fin (d - 1), (t i) ^ 2 =
-        (∑ i : Fin (d - 1), (u ⟨i.1, by omega⟩) ^ 2) / (1 + u lastIdx) ^ 2 := by
+        (∑ i : Fin (d - 1), (u ⟨i.val, by omega⟩) ^ 2) / (1 + u lastIdx) ^ 2 := by
       rw [Finset.sum_div]
       refine Finset.sum_congr rfl fun i _ => by simp [t, div_pow]
     rw [h1]
-    have hnum : ∑ i : Fin (d - 1), (u ⟨i.1, by omega⟩) ^ 2 = 1 - (u lastIdx) ^ 2 := by linarith
+    have hnum : ∑ i : Fin (d - 1), (u ⟨i.val, by omega⟩) ^ 2 = 1 - (u lastIdx) ^ 2 := by linarith
     rw [hnum]
     field_simp [hden]
     ring
@@ -1206,8 +1206,8 @@ lemma stereoVec_surj {d : ℕ} (hd : 2 ≤ d) {u : Fin d → ℝ}
     simp only [t]
     field_simp [hden]
   · have hjeq : j = lastIdx := Fin.ext (by
-      have hj1 : j.1 < d := j.2
-      change j.1 = d - 1
+      have hj1 : j.val < d := j.isLt
+      change j.val = d - 1
       omega)
     subst hjeq
     rw [h1s, hsum_t]
@@ -1377,7 +1377,7 @@ private lemma exists_generic_in_ball_sphere {n : ℕ} {F K : EuclidSubfield} (hF
       linarith
     have hdot_expand : (1 + S) * dot a (Φ t) =
         (1 + S) * dot a L.base +
-        r * ((∑ i : Fin (L.dim - 1), (2 * dot a (L.basis ⟨i.1, by omega⟩)) * t i) +
+        r * ((∑ i : Fin (L.dim - 1), (2 * dot a (L.basis ⟨i.val, by omega⟩)) * t i) +
           dot a (L.basis lastIdx) * (1 - S)) := by
       have hdot1 : dot a (Φ t) = dot a L.base +
           ∑ j : Fin L.dim, (r * stereoVec t j) * dot a (L.basis j) := by
@@ -1388,11 +1388,11 @@ private lemma exists_generic_in_ball_sphere {n : ℕ} {F K : EuclidSubfield} (hF
       congr 1
       have hsplit_j : ∑ j : Fin L.dim, (r * stereoVec t j) * dot a (L.basis j) =
           (∑ i : Fin (L.dim - 1),
-            r * ((2 * t i) / (1 + S)) * dot a (L.basis ⟨i.1, by omega⟩)) +
+            r * ((2 * t i) / (1 + S)) * dot a (L.basis ⟨i.val, by omega⟩)) +
           r * ((1 - S) / (1 + S)) * dot a (L.basis lastIdx) := by
         have hfin : ∀ (f : Fin L.dim → ℝ),
             ∑ j : Fin L.dim, f j =
-              (∑ i : Fin (L.dim - 1), f ⟨i.1, by omega⟩) + f lastIdx := by
+              (∑ i : Fin (L.dim - 1), f ⟨i.val, by omega⟩) + f lastIdx := by
           intro f
           have hcard : L.dim = (L.dim - 1) + 1 := by omega
           let e : Fin ((L.dim - 1) + 1) ≃ Fin L.dim := finCongr hcard.symm
@@ -1401,25 +1401,25 @@ private lemma exists_generic_in_ball_sphere {n : ℕ} {F K : EuclidSubfield} (hF
         rw [hfin]
         congr 1
         · refine Finset.sum_congr rfl fun i _ => ?_
-          have hi : i.1 < L.dim - 1 := i.2
+          have hi : i.val < L.dim - 1 := i.isLt
           simp [stereoVec, S, hi]
         · simp [stereoVec, S, lastIdx]
       rw [hsplit_j, mul_add, Finset.mul_sum]
       have hne : 1 + S ≠ 0 := ne_of_gt h1S_pos
       have hpart1 : ∑ i : Fin (L.dim - 1),
-          (1 + S) * (r * (2 * t i / (1 + S)) * dot a (L.basis ⟨i.1, by omega⟩)) =
-          r * ∑ i : Fin (L.dim - 1), (2 * dot a (L.basis ⟨i.1, by omega⟩)) * t i := by
+          (1 + S) * (r * (2 * t i / (1 + S)) * dot a (L.basis ⟨i.val, by omega⟩)) =
+          r * ∑ i : Fin (L.dim - 1), (2 * dot a (L.basis ⟨i.val, by omega⟩)) * t i := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun i _ => by field_simp [hne]
       have hpart2 : (1 + S) * (r * ((1 - S) / (1 + S)) * dot a (L.basis lastIdx)) =
           r * (dot a (L.basis lastIdx) * (1 - S)) := by field_simp [hne]
       rw [hpart1, hpart2, ← mul_add]
     have h0 : (dot a L.base - r * dot a (L.basis lastIdx) - b) * S +
-        (∑ i : Fin (L.dim - 1), (2 * r * dot a (L.basis ⟨i.1, by omega⟩)) * t i) +
+        (∑ i : Fin (L.dim - 1), (2 * r * dot a (L.basis ⟨i.val, by omega⟩)) * t i) +
         (dot a L.base + r * dot a (L.basis lastIdx) - b) = 0 := by
       have h1 : (1 + S) * dot a (Φ t) = (1 + S) * b := by rw [hap]
-      have hsum2 : ∑ i : Fin (L.dim - 1), (2 * r * dot a (L.basis ⟨i.1, by omega⟩)) * t i =
-          r * ∑ i : Fin (L.dim - 1), (2 * dot a (L.basis ⟨i.1, by omega⟩)) * t i := by
+      have hsum2 : ∑ i : Fin (L.dim - 1), (2 * r * dot a (L.basis ⟨i.val, by omega⟩)) * t i =
+          r * ∑ i : Fin (L.dim - 1), (2 * dot a (L.basis ⟨i.val, by omega⟩)) * t i := by
         rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun i _ => by ring
       rw [hsum2]
       linarith [hdot_expand, h1]
@@ -1429,7 +1429,7 @@ private lemma exists_generic_in_ball_sphere {n : ℕ} {F K : EuclidSubfield} (hF
     have ⟨hA, hBi, hC⟩ := ht_ind
       (dot a L.base - r * dot a (L.basis lastIdx) - b)
       (dot a L.base + r * dot a (L.basis lastIdx) - b)
-      (fun i => 2 * r * dot a (L.basis ⟨i.1, by omega⟩))
+      (fun i => 2 * r * dot a (L.basis ⟨i.val, by omega⟩))
       (K.sub_mem (K.sub_mem ha_base (K.mul_mem hrK ha_last)) hbK)
       (K.sub_mem (K.add_mem ha_base (K.mul_mem hrK ha_last)) hbK)
       (fun i => K.mul_mem (K.mul_mem (by simpa using K.ratCast_mem 2) hrK)
@@ -1440,12 +1440,12 @@ private lemma exists_generic_in_ball_sphere {n : ℕ} {F K : EuclidSubfield} (hF
       have hmul : 2 * r * dot a (L.basis lastIdx) = 0 := by linarith
       exact (mul_eq_zero.mp hmul).resolve_left (mul_ne_zero two_ne_zero (ne_of_gt hr_pos))
     have hall_zero : ∀ j : Fin L.dim, dot a (L.basis j) = 0 := fun j => by
-      by_cases hj : j.1 < L.dim - 1
-      · have h := hBi ⟨j.1, hj⟩
+      by_cases hj : j.val < L.dim - 1
+      · have h := hBi ⟨j.val, hj⟩
         exact (mul_eq_zero.mp h).resolve_left (mul_ne_zero two_ne_zero (ne_of_gt hr_pos))
       · have hjeq : j = lastIdx := Fin.ext (by
-          have hj1 : j.1 < L.dim := j.2
-          change j.1 = L.dim - 1
+          have hj1 : j.val < L.dim := j.isLt
+          change j.val = L.dim - 1
           omega)
         rwa [hjeq]
     simp only [Locus.carrier, hR, Set.mem_ofPred_eq] at hq
@@ -1703,15 +1703,15 @@ private lemma stereoVec_sqDist {d : ℕ} (hd : 2 ≤ d) (t t' : Fin (d - 1) → 
         (4 * ∑ i : Fin (d - 1), t i * t' i) / ((1 + s) * (1 + s')) := by
       rw [Finset.mul_sum, Finset.sum_div]
       refine Finset.sum_congr rfl fun i _ => ?_
-      have hi : (e i.castSucc).1 < d - 1 := by simp [e]
+      have hi : (e i.castSucc).val < d - 1 := by simp [e]
       simp only [stereoVec, hi, ↓reduceDIte]
-      have hidx : (⟨(e i.castSucc).1, hi⟩ : Fin (d - 1)) = i := Fin.ext (by simp [e])
+      have hidx : (⟨(e i.castSucc).val, hi⟩ : Fin (d - 1)) = i := Fin.ext (by simp [e])
       rw [hidx]
       change (2 * t i) / (1 + s) * ((2 * t' i) / (1 + s')) = 4 * (t i * t' i) / ((1 + s) * (1 + s'))
       rw [div_mul_div_comm]; ring
     have hpart2 : stereoVec t (e (Fin.last (d - 1))) * stereoVec t' (e (Fin.last (d - 1))) =
         ((1 - s) * (1 - s')) / ((1 + s) * (1 + s')) := by
-      have hnl : ¬ ((e (Fin.last (d - 1))).1 < d - 1) := by simp [e]
+      have hnl : ¬ ((e (Fin.last (d - 1))).val < d - 1) := by simp [e]
       simp only [stereoVec, hnl, ↓reduceDIte]
       change (1 - s) / (1 + s) * ((1 - s') / (1 + s')) = (1 - s) * (1 - s') / ((1 + s) * (1 + s'))
       rw [div_mul_div_comm]
@@ -1832,7 +1832,7 @@ private lemma exists_non_isosceles_triple_sphere {n : ℕ} {F : EuclidSubfield}
       hsum_F)
       simp only [upd]; split_ifs
       · exact F.ratCast_mem q
-      · exact F.ratCast_mem (sRat ⟨j.1, hj⟩)
+      · exact F.ratCast_mem (sRat ⟨j.val, hj⟩)
     · exact F.div_mem (F.sub_mem F.one_mem hsum_F) (F.add_mem F.one_mem hsum_F)
   have hB_of : ∀ q : ℚ, s0 j0 - δ / 2 < (q : ℝ) ∧ (q : ℝ) < s0 j0 + δ / 2 → ψ q ∈ B.carrier := by
     intro q hq

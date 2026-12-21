@@ -163,7 +163,7 @@ theorem span_eq_span_basis (A : Submodule F (ι → ℂ)) {κ : Type*} (b : Basi
     exact span_le_restrictScalars F ℂ _ h2
   · rw [span_le]
     rintro _ ⟨i, rfl⟩
-    exact subset_span (b i).2
+    exact subset_span (b i).property
 
 omit [DecidableEq ι] [Fintype ι] in
 /-- `dim_ℂ (span_ℂ A) = dim_F A` for an `F`-subspace `A` of `F`-points. -/
@@ -176,7 +176,7 @@ theorem finrank_span_of_le_Fpts [Finite ι] (A : Submodule F (ι → ℂ)) (hA :
   have hind : LinearIndependent F (fun i => (b i : ι → ℂ)) :=
     b.linearIndependent.map' A.subtype (by simp)
   have hindC : LinearIndependent ℂ (fun i => (b i : ι → ℂ)) :=
-    linearIndependent_of_Fpts (fun i => hA (b i).2) hind
+    linearIndependent_of_Fpts (fun i => hA (b i).property) hind
   rw [span_eq_span_basis A b, finrank_span_eq_card hindC, Fintype.card_fin]
 
 omit [DecidableEq ι] [Fintype ι] in
@@ -308,7 +308,7 @@ theorem isRat_ker [Finite ι] [Finite κ] (f : (ι → ℂ) →ₗ[ℂ] (κ → 
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      exact ⟨hy, y.2⟩
+      exact ⟨hy, y.property⟩
     · intro hx
       exact ⟨⟨x, hx.2⟩, hx.1, rfl⟩
   have hrange : LinearMap.range fF = (Fpts F ι).map (f.restrictScalars F) := by

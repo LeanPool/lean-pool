@@ -63,19 +63,19 @@ theorem realJet_mul {c : ℝ} {f g : ℝ → ℝ} (hf : AnalyticAt ℝ f c) (hg 
 /-- A genuine ring map on the actual real-analytic input functions.
 The formal values are complex; no holomorphic extension is selected for guests. -/
 @[expose] def realComplexMap (c : ℝ) : analyticFuncs c →+* PowerSeries ℂ where
-  toFun f := PowerSeries.map Complex.ofRealHom (realJet c f.1)
+  toFun f := PowerSeries.map Complex.ofRealHom (realJet c f.val)
   map_one' := by
     change PowerSeries.map Complex.ofRealHom (realJet c (fun _ => 1))=1
     rw [realJet_const,map_one,map_one]
   map_mul' f g := by
-    change PowerSeries.map Complex.ofRealHom (realJet c (f.1*g.1))=_
-    rw [realJet_mul f.2 g.2,map_mul]
+    change PowerSeries.map Complex.ofRealHom (realJet c (f.val*g.val))=_
+    rw [realJet_mul f.property g.property,map_mul]
   map_zero' := by
     change PowerSeries.map Complex.ofRealHom (realJet c (fun _ => 0))=0
     rw [realJet_const,map_zero,map_zero]
   map_add' f g := by
-    change PowerSeries.map Complex.ofRealHom (realJet c (f.1+g.1))=_
-    rw [realJet_add f.2 g.2,map_add]
+    change PowerSeries.map Complex.ofRealHom (realJet c (f.val+g.val))=_
+    rw [realJet_add f.property g.property,map_add]
 
 private theorem derivative_matches {c : ℝ} {F : ℂ → ℂ} {f : ℝ → ℝ}
     (hF : AnalyticAt ℂ F (c : ℂ)) (hf : AnalyticAt ℝ f c)
@@ -101,11 +101,11 @@ private theorem slices_iterated {c : ℝ} {F : ℂ → ℂ} {f : ℝ → ℝ}
 holomorphic physical logarithm whenever the measured real germ matches it. -/
 theorem physical_holomorphic_equals_real_map {c : ℝ} (f : analyticFuncs c) (F : ℂ → ℂ)
     (hF : AnalyticAt ℂ F (c : ℂ))
-    (he : (fun t : ℝ => F (t:ℂ)) =ᶠ[𝓝 c] (fun t => (f.1 t : ℂ))) :
+    (he : (fun t : ℝ => F (t:ℂ)) =ᶠ[𝓝 c] (fun t => (f.val t : ℂ))) :
     jet (c:ℂ) F = realComplexMap c f := by
   ext n
-  change (jet (c:ℂ) F).coeff n = (PowerSeries.map Complex.ofRealHom (realJet c f.1)).coeff n
-  rw [PowerSeries.coeff_map,coeff_jet,coeff_realJet,slices_iterated hF f.2 he n]
+  change (jet (c:ℂ) F).coeff n = (PowerSeries.map Complex.ofRealHom (realJet c f.val)).coeff n
+  rw [PowerSeries.coeff_map,coeff_jet,coeff_realJet,slices_iterated hF f.property he n]
   simp
 
 end C179Winding.RealMeasuredTaylor

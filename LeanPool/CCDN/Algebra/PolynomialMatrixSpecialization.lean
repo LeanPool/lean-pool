@@ -53,7 +53,7 @@ private theorem polynomial_matrix_scaled_left_inverse {K ι κ : Type*} [Field K
   have hBA : B * M = 1 := by
     have hh := congrArg LinearMap.toMatrix' hT
     simpa only [LinearMap.toMatrix'_comp, ← Matrix.toLin'_apply',
-      LinearMap.toMatrix'_toLin', LinearMap.toMatrix'_id] using hh
+      Matrix.toMatrix'_mulVecLin, LinearMap.toMatrix'_id] using hh
   obtain ⟨q, C, hq, hC⟩ := ratFunc_matrix_common_denominator B
   refine ⟨q, C, hq, ?_⟩
   have hCm : C.map f = f q • B := by ext i j; exact hC i j
