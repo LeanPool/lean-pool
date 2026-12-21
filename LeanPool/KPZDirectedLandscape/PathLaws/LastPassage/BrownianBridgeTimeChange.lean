@@ -27,7 +27,9 @@ noncomputable def bridgeMotionTime {T : ℝ} (hT : 0 < T) : C(ℝ≥0, Set.Icc (
     nlinarith [r.coe_nonneg]⟩, by
     apply Continuous.subtype_mk
     exact (continuous_const.mul continuous_subtype_val).div
-      (continuous_const.add continuous_subtype_val) (by intro r; have := r.property; positivity)⟩
+      (continuous_const.add continuous_subtype_val) (by
+        intro r
+        exact (add_pos_of_pos_of_nonneg zero_lt_one r.property).ne')⟩
 
 /-- The rescaled bridge path in the DOV §2 bridge-to-motion correspondence. -/
 noncomputable def bridgeToMotion {T : ℝ} (hT : 0 < T)
@@ -57,7 +59,7 @@ theorem bridgeToMotion_lt_iff {T : ℝ} (hT : 0 < T)
   exact mul_lt_mul_iff_right₀ (div_pos (show (0 : ℝ) < 1 + (r : ℝ) by positivity) (Real.sqrt_pos.2
     hT))
 
- /-- The inverse time formula and path identity from DOV §2 hold before the
+/-- The inverse time formula and path identity from DOV §2 hold before the
  pinned terminal time. -/
 theorem bridgeToMotion_inverse {T : ℝ} (hT : 0 < T)
     (p : C(Set.Icc (0 : ℝ) T, ℝ)) (s : Set.Icc (0 : ℝ) T)
@@ -81,7 +83,7 @@ theorem bridgeToMotion_inverse {T : ℝ} (hT : 0 < T)
   rw [hr]
   ring
 
- /-- The DOV §2 time change maps the centered bridge law to Brownian path law. -/
+/-- The DOV §2 time change maps the centered bridge law to Brownian path law. -/
 theorem bridgeToMotion_law {T : ℝ} (hT : 0 < T)
     (W : MeasureTheory.Measure C(ℝ≥0, ℝ))
     (hBM : ProbabilityTheory.IsPreBrownianReal (fun u w => w u) W) :
@@ -148,7 +150,7 @@ theorem bridgeToMotion_law {T : ℝ} (hT : 0 < T)
         ring
   simpa only [MeasureTheory.Measure.map_id] using hId.map_eq
 
- /-- In DOV §2, a finite family is strictly ordered throughout the open bridge
+/-- In DOV §2, a finite family is strictly ordered throughout the open bridge
  interval exactly when its transformed family is ordered at positive times. -/
 theorem bridgeToMotion_family_order_iff {T : ℝ} (hT : 0 < T)
     {ι : Type*} [LT ι] (p : ι → C(Set.Icc (0 : ℝ) T, ℝ)) :

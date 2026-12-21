@@ -108,7 +108,8 @@ private theorem sumDistinctPoints_regionTupleTest_eq_count (T : Finset ℝ) (A :
     by_cases h : z ∈ regionTuples T A L n
     · rw [Set.indicator_of_mem h, Set.indicator_of_mem (he.mp h)]
     · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem (he.not.mp h)]
-  · rw [ite_eq_right hz, Set.indicator_of_notMem (fun h => hz h.1)]
+  · have h : z ∉ regionTuples T A L n := fun hmem => hz hmem.1
+    rw [ite_eq_right hz, Set.indicator_of_notMem h]
 
 open Classical in
 /-- At one point, the sum in `SixVertexJams.Airy.sumDistinctPoints` is the region count. -/

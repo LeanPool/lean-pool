@@ -42,6 +42,7 @@ theorem semigroup_label_lintegral {N : ℕ} (hN : 0 < N) (k l : ℕ) (y : Config
       (List.ofFn a).foldl attempt y ∈ A
     rw [semigroup_foldl_split y a]
   have : IsProbabilityMeasure (semigroupLabelMeasure hN l) := by
+    let : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
     unfold semigroupLabelMeasure
     infer_instance
   change _ = semigroupLabelMeasure hN (k + l) B

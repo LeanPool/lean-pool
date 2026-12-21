@@ -239,7 +239,7 @@ private theorem measurable_prefix {T a : ℝ≥0} (ha : a ≤ T) : Measurable (p
   exact ContinuousMap.measurable_eval _
 
 -- [BI-4.3]: test endpoint disintegration on a finite grid and an endpoint event.
-private theorem lintegral_bridge_grid_disintegration_set {ι : Type*} [Fintype ι]
+private theorem lintegral_bridge_grid_disintegration_set {ι : Type*} [Finite ι]
     (W : ProbabilityMeasure 𝓦) (hW : IsBrownianReal (fun u w => w u) (W : Measure 𝓦))
     (v T : ℝ≥0) (hv : 0 < v) (hT : (0 : ℝ) < (T : ℝ)) (x : ℝ)
     (u : ι → Set.Icc (0 : ℝ) (T : ℝ)) (Ψ : (ι → ℝ) → ℝ≥0∞) (mΨ : Measurable Ψ)
@@ -249,6 +249,7 @@ private theorem lintegral_bridge_grid_disintegration_set {ι : Type*} [Fintype �
         ∂(W : Measure 𝓦))) =
     ∫⁻ w, s.indicator (fun _ => Ψ (fun i => x + Real.sqrt (v : ℝ) * w ⟨(u i).1, (u i).2.1⟩))
       (x + Real.sqrt (v : ℝ) * w T) ∂(W : Measure 𝓦) := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   let U := (fun X : 𝓒[T] => X ⟨(T : ℝ), T.coe_nonneg, le_rfl⟩) ⁻¹' s |>.indicator
     (fun X => Ψ (fun i => X (u i)))
@@ -291,7 +292,7 @@ private theorem lintegral_bridge_grid_disintegration_set {ι : Type*} [Fintype �
       rfl
 
 -- [BI-4.3]: multiply the finite-grid transition product by the last transition.
-private theorem lintegral_bridge_grid_endpoint_set {ι : Type*} [Fintype ι]
+private theorem lintegral_bridge_grid_endpoint_set {ι : Type*} [Finite ι]
     (W : ProbabilityMeasure 𝓦) (hW : IsBrownianReal (fun u w => w u) (W : Measure 𝓦))
     (v T a : ℝ≥0) (hv : 0 < v) (hT : (0 : ℝ) < (T : ℝ)) (ha : a < T)
     (x : ℝ) (τ : ι → Set.Icc (0 : ℝ) (a : ℝ)) (φ : BoundedContinuousFunction (ι → ℝ) ℝ≥0)
@@ -302,6 +303,7 @@ private theorem lintegral_bridge_grid_endpoint_set {ι : Type*} [Fintype ι]
     ∫⁻ z in s, ∫⁻ w, ENNReal.ofReal (gaussianPDFReal (x + Real.sqrt (v : ℝ) * w a)
       (v * (T - a)) z * (φ (fun i => x + Real.sqrt (v : ℝ) * w ⟨(τ i).1, (τ i).2.1⟩) : ℝ))
       ∂(W : Measure 𝓦) := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   let σ := fun i => (⟨(τ i).1, (τ i).2.1⟩ : ℝ≥0)
   let ρ := fun i => (⟨(τ i).1, (τ i).2.1, (τ i).2.2.trans ha.le⟩ : Set.Icc (0 : ℝ) (T : ℝ))
@@ -442,8 +444,8 @@ private theorem lintegral_bridge_finite_eval_prefix {ι : Type*} [Fintype ι]
     (mul_ne_zero hv.ne' (NNReal.coe_pos.mp hT).ne')
   have hp0 : ENNReal.ofReal (gaussianPDFReal x (v * T) y) ≠ 0 := (ENNReal.ofReal_pos.mpr hp).ne'
   have hRaw := hSections y
-  simp only [f, g, ENNReal.ofReal_mul (gaussianPDFReal_nonneg _ _ _), ENNReal.ofReal_coe_nnreal] at
-    hRaw
+  simp only [f, g, ENNReal.ofReal_mul (gaussianPDFReal_nonneg _ _ _),
+    ENNReal.ofReal_coe_nnreal] at hRaw
   rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top] at hRaw
   calc
     _ = (ENNReal.ofReal (gaussianPDFReal x (v * T) y))⁻¹ *

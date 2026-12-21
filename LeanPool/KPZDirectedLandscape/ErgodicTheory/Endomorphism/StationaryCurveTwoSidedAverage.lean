@@ -169,7 +169,7 @@ theorem tendsto_cesaro_of_ergodic {Ω : Type*} [MeasurableSpace Ω]
     hcω
   simpa only [hcω, Function.const_apply, hcmean] using hω
 
- private theorem curveTimeShift_iterate (t : ℝ) (k : ℕ) (f : C(ℝ, ℝ)) (s : ℝ) :
+private theorem curveTimeShift_iterate (t : ℝ) (k : ℕ) (f : C(ℝ, ℝ)) (s : ℝ) :
     (curveTimeShift t)^[k] f s = f (s + (k : ℝ) * t) := by
   -- Iteration adds one time shift at each step.
   induction k generalizing s with
@@ -199,7 +199,7 @@ private theorem curve_block_sums (f : C(ℝ, ℝ)) (N : ℕ) :
           (a := fun k : ℕ => (k : ℝ)) (n := N)
           (fun _ _ => f.continuous.intervalIntegrable _ _))
 
- private theorem curve_backward_block_sums (f : C(ℝ, ℝ)) (N : ℕ) :
+private theorem curve_backward_block_sums (f : C(ℝ, ℝ)) (N : ℕ) :
     (∑ k ∈ Finset.range N, (∫ t in (-1 : ℝ)..0, ((curveTimeShift (-1))^[k] f) t)) =
       ∫ t in (-(N : ℝ))..0, f t := by
   -- Reflect the curve to turn backward blocks into forward blocks.

@@ -248,8 +248,8 @@ theorem measure_eq_of_compact_product_tests_provider
   -- Open rectangles form a generating pi-system, including the whole space.
   apply ext_of_generate_finite (Set.pi univ '' Set.pi univ (fun _ : Fin n => {s : Set ℝ | IsOpen
     s}))
-  · exact (generateFrom_eq_pi (fun _ => rfl)
-      (fun _ => ⟨fun _ => univ, fun _ => by exact isOpen_univ,
+  · exact (generateFrom_eq_pi (C := fun _ : Fin n => {s : Set ℝ | IsOpen s}) (fun _ => rfl)
+      (fun _ => ⟨fun _ => univ, fun _ => (isOpen_univ : IsOpen (univ : Set ℝ)),
         by simp only [iUnion_const]⟩)).symm
   · exact IsPiSystem.pi (fun _ => isPiSystem_isOpen)
   · rintro _ ⟨O, hO, rfl⟩

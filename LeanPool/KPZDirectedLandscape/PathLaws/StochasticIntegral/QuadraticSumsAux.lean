@@ -80,6 +80,7 @@ theorem integral_four_gaussianReal (v : ℝ≥0) :
   have he (t : ℝ) : HasDerivAt e ((v : ℝ) * t * e t) t := by
     convert (((hasDerivAt_id t).pow 2).const_mul (v : ℝ) |>.div_const 2).exp using 1
     all_goals simp only [id_eq, Pi.pow_def, e]
+    ring
   have h₁ : deriv e = fun t => (v : ℝ) * t * e t :=
     funext fun t => (he t).deriv
   have h₂ : deriv (fun t => (v : ℝ) * t * e t) =

@@ -261,7 +261,7 @@ theorem close_gap_factorial_moment {a c b δ : ℝ} {K K₁ K₂ K₁₂ : ℝ �
       HasDerivWithinAt (fun t => K₁ u t) (K₁₂ u v) (Icc a c) v)
     (hb₁ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁ u v| ≤ b^2)
     (hb₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₂ u v| ≤ b^2)
-    (hb₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁₂ u v| ≤ b^3) :
+    (hb₁₂ : ∀ u ∈ Icc a c, ∀ v ∈ Icc a c, |K₁₂ u v| ≤ b ^ 3) :
     Integrable (fun s => (((coordinateJammed s.2.1 δ / 3).choose n * n.factorial : ℕ) : ℝ)) μ ∧
       (∫ s, (((coordinateJammed s.2.1 δ / 3).choose n * n.factorial : ℕ) : ℝ) ∂μ) ≤
         (2 * n * b^4 * δ^3 * (c - a)) ^ n := by

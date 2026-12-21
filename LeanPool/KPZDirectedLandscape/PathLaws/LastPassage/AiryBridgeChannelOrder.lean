@@ -69,8 +69,7 @@ theorem strictAnti_of_bridge_channels {n ℓ : ℕ} (r : Fin ℓ) (J : ℕ)
           u * (x i.castSucc r.succ - x i.succ r.succ) := by
         -- The convex weights preserve the strict endpoint gap, including either endpoint weight.
         by_cases hu0 : u = 0
-        · simp [hu0]
-          exact hgap0
+        · simpa [hu0] using hgap0
         · by_cases hu1 : u = 1
           · simp [hu1]
             simpa [hu1] using hgap1

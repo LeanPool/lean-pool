@@ -73,7 +73,8 @@ theorem packedHitTail_exponential_shells {Ω : Type*} [MeasurableSpace Ω] (μ :
         ENNReal.ofReal (Real.exp (-θ * N)) := by
       apply tsum_le_tsum
       intro N
-      change (∫⁻ w, f N w ∂μ) ≤ _
+      change (∫⁻ w, f N w ∂μ) ≤ ENNReal.ofReal (2 * Real.exp θ) * ENNReal.ofReal (Real.exp D) *
+        ENNReal.ofReal (Real.exp (-θ * (N : ℝ)))
       rw [show (∫⁻ w, f N w ∂μ) =
           ENNReal.ofReal (Real.exp (θ * ((N : ℝ) + 1))) * μ (A N) from
         lintegral_indicator_const (hA N) _]

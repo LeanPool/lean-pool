@@ -67,8 +67,9 @@ private lemma hasLaw_eval (hB : IsTwoSidedBrownianReal B P) (x : ℝ) :
 repeated indices; the finite-mesh input in [BI-7.1] and H `thm:ocy`. -/
 theorem has_gaussian_law_finite_family
     {Ω T : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : T → Ω → ℝ}
-    (hX : IsGaussianProcess X P) {ι : Type*} [Fintype ι] (t : ι → T) :
+    (hX : IsGaussianProcess X P) {ι : Type*} [Finite ι] (t : ι → T) :
     HasGaussianLaw (fun ω i => X (t i) ω) P := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   let L : ((Finset.univ.image t) → ℝ) →L[ℝ] (ι → ℝ) :=
     { toFun f i := f ⟨t i, by simp⟩
@@ -77,12 +78,13 @@ theorem has_gaussian_law_finite_family
   exact (hX.hasGaussianLaw _).map L
 
 private lemma gaussian_evals (hB : IsTwoSidedBrownianReal B P)
-    {ι : Type*} [Fintype ι] (x : ι → ℝ) :
+    {ι : Type*} [Finite ι] (x : ι → ℝ) :
     HasGaussianLaw (fun ω i => B ω (x i)) P :=
   GaussianAnalysis.hasGaussianLaw_twoSided_evals P B hB.1 hB.2.1 hB.2.2 x
 
 private lemma integral_eval_zero (hB : IsTwoSidedBrownianReal B P) (x : ℝ) :
     (∫ ω, B ω x ∂P) = 0 := by
+  let : Fintype ι := Fintype.ofFinite ι
   exact (hasLaw_eval hB x).integral_eq.trans (integral_id_gaussianReal (μ := 0))
 
 private lemma covariance_eval (hB : IsTwoSidedBrownianReal B P) (x y : ℝ) :
@@ -96,7 +98,7 @@ two-sided Brownian covariance, including repeated points and both half-lines;
 [BI-2.1] and [BI-7.1]. -/
 theorem IsTwoSidedBrownianReal.finite_dimensional_laws_provider
     (hB : IsTwoSidedBrownianReal B P)
-    {ι : Type*} [Fintype ι] (x : ι → ℝ) :
+    {ι : Type*} [Finite ι] (x : ι → ℝ) :
     HasGaussianLaw (fun ω i => B ω (x i)) P ∧
       (∀ i, Integrable (fun ω => B ω (x i)) P ∧
         (∫ ω, B ω (x i) ∂P) = 0) ∧
@@ -104,6 +106,7 @@ theorem IsTwoSidedBrownianReal.finite_dimensional_laws_provider
         Integrable (fun ω => B ω (x i) * B ω (x j)) P ∧
         (∫ ω, B ω (x i) * B ω (x j) ∂P) =
           twoSidedBrownianCovariance (x i) (x j) := by
+  let : Fintype ι := Fintype.ofFinite ι
   have hg := gaussian_evals hB x
   have := hB.1.isGaussianProcess.isProbabilityMeasure
   refine ⟨hg, fun i => ⟨(hg.eval i).integrable, integral_eval_zero hB _⟩, fun i j => ?_⟩
@@ -195,8 +198,9 @@ theorem isTwoSidedBrownianReal_iff_gaussian_provider :
     exact ⟨hpos, hneg, hi⟩
 
 private lemma finite_map_eq (hB : IsTwoSidedBrownianReal B P)
-    (hB' : IsTwoSidedBrownianReal B' Q) {ι : Type*} [Fintype ι] (x : ι → ℝ) :
+    (hB' : IsTwoSidedBrownianReal B' Q) {ι : Type*} [Finite ι] (x : ι → ℝ) :
     P.map (fun ω i => B ω (x i)) = Q.map (fun ω i => B' ω (x i)) := by
+  let : Fintype ι := Fintype.ofFinite ι
   have hg := gaussian_evals hB x
   have hg' := gaussian_evals hB' x
   have := hB.1.isGaussianProcess.isProbabilityMeasure
@@ -363,7 +367,7 @@ Gaussian, with covariance equal to the Lebesgue inner product of their
 oriented indicators; [BI-2.1], [BI-7.1], and [BI-7.2]. -/
 theorem IsTwoSidedBrownianReal.finite_increment_laws_provider
     (hB : IsTwoSidedBrownianReal B P)
-    {ι : Type*} [Fintype ι] (a b : ι → ℝ) :
+    {ι : Type*} [Finite ι] (a b : ι → ℝ) :
     let X : Ω → ι → ℝ := fun ω i => B ω (b i) - B ω (a i)
     HasGaussianLaw X P ∧
       (∀ i, Integrable (fun ω => X ω i) P ∧ (∫ ω, X ω i ∂P) = 0) ∧
@@ -374,6 +378,7 @@ theorem IsTwoSidedBrownianReal.finite_increment_laws_provider
         (∫ ω, X ω i * X ω j ∂P) =
           ∫ z, orientedIntervalIndicator (a i) (b i) z *
             orientedIntervalIndicator (a j) (b j) z := by
+  let : Fintype ι := Fintype.ofFinite ι
   dsimp only
   -- Reuse the Gaussian interval construction on these same endpoints and paths.
   have h := GaussianAnalysis.finite_brownian_interval_laws_provider P B hB.1 hB.2.1 hB.2.2 a b

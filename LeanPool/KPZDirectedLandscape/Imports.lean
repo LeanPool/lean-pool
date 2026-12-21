@@ -36,7 +36,6 @@ public import LeanPool.KPZDirectedLandscape.Brownian.Extension.ProjectiveLimit
 public import LeanPool.KPZDirectedLandscape.Brownian.Fdd.GridLaw
 public import LeanPool.KPZDirectedLandscape.Brownian.Fdd.Increment
 public import LeanPool.KPZDirectedLandscape.Brownian.Fdd.Symmetry
-public import LeanPool.KPZDirectedLandscape.Brownian.Glue.Halves
 public import LeanPool.KPZDirectedLandscape.Brownian.Glue.Law
 public import LeanPool.KPZDirectedLandscape.Brownian.Grid.Cells
 public import LeanPool.KPZDirectedLandscape.Brownian.Grid.Gaussian

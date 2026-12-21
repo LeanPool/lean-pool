@@ -196,7 +196,7 @@ theorem dau24_bridge_map_add_tent (v : ℝ≥0) (hv : 0 < v) {s t a b : ℝ} (hs
     field_simp
     ring
   rw [dau24_brownianBridgeLaw_scaled_eq_map]
-  show Measure.map _ (W.map Φ) = (W.map Φ).withDensity ρ
+  change Measure.map _ (W.map Φ) = (W.map Φ).withDensity ρ
   have madd : Measurable (fun X : C(Set.Icc s t, ℝ) => X + dau24Tent s t a b c) :=
     (continuous_id.add continuous_const).measurable
   have maddW : Measurable (fun w : C(ℝ≥0, ℝ) => w + dau24CMShift τ α') :=

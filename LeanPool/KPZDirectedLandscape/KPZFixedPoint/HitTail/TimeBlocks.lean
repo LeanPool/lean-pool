@@ -144,7 +144,7 @@ theorem packedHitTail_weighted_envelope {k : ℕ} (h : TASEP.PackedWedge k)
     have hN := Nat.floor_le hS0
     have hN' := Nat.lt_floor_add_one S
     have hw := packedHitTail_block_anchor h ε hδ.le z w N hh hβ hN'
-    refine le_trans ?_ (ENNReal.le_tsum N)
+    refine le_trans ?_ (le_tsum _ N)
     rw [show F N (z, w) = _ from indicator_of_mem (show (z, w) ∈ _ from hw) _,
       ← ENNReal.ofReal_mul (Real.exp_nonneg _)]
     exact ENNReal.ofReal_le_ofReal (packedHitTail_weight_block hb hB hβ hN)

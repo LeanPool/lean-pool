@@ -60,9 +60,7 @@ theorem attempt_preimage_singleton {N : ℕ} (x : Config N) (i : Fin N) :
         (if attemptLeft x i = x then ∅ else {attemptLeft x i}) := by
   classical
   ext z
-  change attempt z i = x ↔ z ∈
-    (if attempt x i = x then {x} else ∅) ∪
-      (if attemptLeft x i = x then ∅ else {attemptLeft x i})
+  simp only [Set.mem_preimage, Set.mem_singleton_iff]
   by_cases h : z = x
   · subst z
     by_cases hleft : attemptLeft x i = x

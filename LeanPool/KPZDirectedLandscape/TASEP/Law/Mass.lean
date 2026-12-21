@@ -38,11 +38,10 @@ open Classical in
 theorem law_isProbabilityMeasure {N : ℕ} (t : ℝ≥0) (y : Config N) :
     IsProbabilityMeasure (law t y) := by
   by_cases hN : 0 < N
-  · refine ⟨?_⟩
+  · let : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+    refine ⟨?_⟩
     rw [law_apply_of_pos hN t y MeasurableSet.univ]
-    simp only [preimage_univ]
-    simp_rw [Measure.pi_univ]
-    simp only [measure_univ, Finset.prod_const_one, mul_one]
+    simp only [preimage_univ, measure_univ, mul_one]
     exact poisson_singletons_tsum_one _
   · rw [law_of_not_pos hN]
     infer_instance
@@ -59,7 +58,8 @@ private theorem poisson_singleton_zero_rate_of_ne_zero {k : ℕ} (hk : k ≠ 0) 
 open Classical in
 theorem law_zero {N : ℕ} (y : Config N) : law 0 y = Measure.dirac y := by
   by_cases hN : 0 < N
-  · ext s hs
+  · let : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+    ext s hs
     rw [law_apply_of_pos hN 0 y hs, mul_zero]
     rw [tsum_eq_single 0 (fun k hk => by rw [poisson_singleton_zero_rate_of_ne_zero hk, zero_mul])]
     simp only [poisson_singleton_zero_rate_zero, one_mul, List.ofFn_zero, List.foldl_nil]

@@ -30,24 +30,24 @@ theorem extendedKernel_resolvent_step {X V : Type*} [Fintype X] [DecidableEq X]
     (last i : ℕ) (hi : i < last)
     (P : ℕ → ℕ → Matrix X X ℝ) (D : ℕ → Matrix X X ℝ)
     (A Y : ℕ → Matrix X V ℝ)
-    (hA : A i = P i (i + 1) * A (i+1))
+    (hA : A i = P i (i + 1) * A (i + 1))
     (hP : ∀ j ∈ Finset.Ioc (i + 1) last, P i j = P i (i + 1) * P (i + 1) j)
     (hYi : Y i = A i - ∑ j ∈ Finset.Ioc i last, P i j * D j * Y j)
     (hYi' : Y (i + 1) = A (i + 1) -
       ∑ j ∈ Finset.Ioc (i + 1) last, P (i + 1) j * D j * Y j) :
-    Y i = P i (i+1) * (1 - D (i+1)) * Y (i+1) := by
+    Y i = P i (i + 1) * (1 - D (i + 1)) * Y (i + 1) := by
   -- Split the sum at the adjacent time and factor its remaining terms.
-  have hsplit : Finset.Ioc i last = insert (i+1) (Finset.Ioc (i+1) last) :=
+  have hsplit : Finset.Ioc i last = insert (i + 1) (Finset.Ioc (i + 1) last) :=
     (Finset.insert_Ioc_succ_left_eq_Ioc hi).symm
-  have hnot : i+1 ∉ Finset.Ioc (i+1) last := by simp
-  have hsum : (∑ j ∈ Finset.Ioc (i+1) last, P i j * D j * Y j) =
-      P i (i+1) * (∑ j ∈ Finset.Ioc (i+1) last, P (i+1) j * D j * Y j) := by
+  have hnot : i+1 ∉ Finset.Ioc (i + 1) last := by simp
+  have hsum : (∑ j ∈ Finset.Ioc (i + 1) last, P i j * D j * Y j) =
+      P i (i + 1) * (∑ j ∈ Finset.Ioc (i + 1) last, P (i + 1) j * D j * Y j) := by
     rw [Matrix.mul_sum]
     refine Finset.sum_congr rfl fun j hj => ?_
     rw [hP j hj]
     simp only [Matrix.mul_assoc]
   rw [hYi, hsplit, Finset.sum_insert hnot, hsum, hA,
-    Matrix.mul_assoc (P i (i+1)) (D (i+1)) (Y (i+1)),
+    Matrix.mul_assoc (P i (i + 1)) (D (i + 1)) (Y (i + 1)),
     ← Matrix.mul_add, ← Matrix.mul_sub, sub_add_eq_sub_sub_swap, ← hYi',
     Matrix.mul_assoc, Matrix.sub_mul, Matrix.one_mul]
 
@@ -248,7 +248,7 @@ def maskedPropagation {X : Type*} [Fintype X] [DecidableEq X]
 product, with factors regrouped by `Matrix.mul_assoc`. -/
 theorem extendedKernel_resolvent_iterate {X V : Type*} [Fintype X] [DecidableEq X]
     (Q D : ℕ → Matrix X X ℝ) (Y : ℕ → Matrix X V ℝ) (last : ℕ)
-    (hstep : ∀ i < last, Y i = Q i * (1 - D (i + 1)) * Y (i+1))
+    (hstep : ∀ i < last, Y i = Q i * (1 - D (i + 1)) * Y (i + 1))
     (i n : ℕ) (hbound : i + n ≤ last) :
     Y i = maskedPropagation Q D i n * Y (i+n) := by
   -- Apply the adjacent recursion and retain the order of its matrix factors.
@@ -269,23 +269,23 @@ ordered masked propagation product by iterating the adjacent equations. -/
 theorem extendedKernel_resolvent_masked {X V : Type*} [Fintype X] [DecidableEq X]
     (last : ℕ) (P : ℕ → ℕ → Matrix X X ℝ) (D : ℕ → Matrix X X ℝ)
     (A Y : ℕ → Matrix X V ℝ) (B : ℕ → Matrix V X ℝ)
-    (hA : ∀ i < last, A i = P i (i + 1) * A (i+1))
+    (hA : ∀ i < last, A i = P i (i + 1) * A (i + 1))
     (hP : ∀ i < last, ∀ j ∈ Finset.Ioc (i + 1) last,
       P i j = P i (i + 1) * P (i + 1) j)
     (hB : ∀ j ∈ Finset.Ioc 0 last, B j = B 0 * P 0 j)
     (hY : ∀ i ≤ last, Y i = A i - ∑ j ∈ Finset.Ioc i last, P i j * D j * Y j) :
     B 0 * A 0 - ∑ j ∈ Finset.Icc 0 last, B j * D j * Y j =
-      B 0 * (1 - D 0) * maskedPropagation (fun i => P i (i+1)) D 0 last * A last := by
+      B 0 * (1 - D 0) * maskedPropagation (fun i => P i (i + 1)) D 0 last * A last := by
   -- Adjacent reduction applies at every nonterminal time.
-  have hstep : ∀ i < last, Y i = P i (i+1) * (1 - D (i+1)) * Y (i+1) := by
+  have hstep : ∀ i < last, Y i = P i (i + 1) * (1 - D (i + 1)) * Y (i + 1) := by
     intro i hi
     exact extendedKernel_resolvent_step last i hi P D A Y (hA i hi) (hP i hi)
-      (hY i (by omega)) (hY (i+1) (by omega))
+      (hY i (by omega)) (hY (i + 1) (by omega))
   -- At the terminal time the upper sum is empty; iterate back to time zero.
   have hlast : Y last = A last := by simpa using hY last le_rfl
-  have hfirst : Y 0 = maskedPropagation (fun i => P i (i+1)) D 0 last * A last := by
+  have hfirst : Y 0 = maskedPropagation (fun i => P i (i + 1)) D 0 last * A last := by
     simpa [hlast] using extendedKernel_resolvent_iterate
-      (fun i => P i (i+1)) D Y last hstep 0 last (by simp)
+      (fun i => P i (i + 1)) D Y last hstep 0 last (by simp)
   -- Contract the first block and insert the masked product.
   rw [extendedKernel_resolvent_contract last P D A Y B hB (hY 0 (Nat.zero_le last)),
     hfirst]
@@ -330,9 +330,9 @@ def adjacentPropagation {X : Type*} [Fintype X] [DecidableEq X]
 This gives the adjacent factorization premise of `extendedKernel_resolvent_step`. -/
 theorem adjacentPropagation_step {X : Type*} [Fintype X] [DecidableEq X]
     (Q : ℕ → Matrix X X ℝ) {i j : ℕ} (h : i < j) :
-    adjacentPropagation Q i (j-i) = Q i * adjacentPropagation Q (i+1) (j-(i+1)) := by
+    adjacentPropagation Q i (j-i) = Q i * adjacentPropagation Q (i + 1) (j-(i + 1)) := by
   -- The distance to j is one plus the remaining distance.
-  have hd : j - i = (j - (i+1)) + 1 := by omega
+  have hd : j - i = (j - (i + 1)) + 1 := by omega
   rw [hd, adjacentPropagation]
 
 end PathLaws
@@ -420,13 +420,13 @@ theorem det_extendedKernel_masked {X V : Type*} [Fintype X] [DecidableEq X]
               simp [W, DD, ii, hjfin, hj', ← hYval j]
       _ = _ := sum_fin_later k i (fun j => P i j * D j * Y j)
   -- Establish the adjacent propagation and factor relations.
-  have hP : ∀ i < k, ∀ j ∈ Finset.Ioc (i+1) k,
-      P i j = P i (i+1) * P (i+1) j := by
+  have hP : ∀ i < k, ∀ j ∈ Finset.Ioc (i + 1) k,
+      P i j = P i (i + 1) * P (i + 1) j := by
     intro i hi j hj
     have hij : i < j := by simp only [Finset.mem_Ioc] at hj; omega
     have hs := adjacentPropagation_step Q hij
     simpa [P, adjacentPropagation] using hs
-  have hA : ∀ i < k, A i = P i (i+1) * A (i+1) := by
+  have hA : ∀ i < k, A i = P i (i + 1) * A (i + 1) := by
     intro i hi
     have hs := adjacentPropagation_step Q hi
     simp only [A, P] at ⊢
@@ -446,7 +446,7 @@ theorem det_extendedKernel_masked {X V : Type*} [Fintype X] [DecidableEq X]
     rw [← hYg, timeDiagonal_mul_timeColumn, timeRow_mul_timeColumn]
     simpa only [BB, DD, Matrix.mul_assoc] using
       (sum_fin_times k (fun j => B j * D j * Y j))
-  have hQ (i : ℕ) : P i (i+1) = Q i := by simp [P, adjacentPropagation]
+  have hQ (i : ℕ) : P i (i + 1) = Q i := by simp [P, adjacentPropagation]
   simp only [hQ] at hc
   have h00 : B 0 * A 0 = B0 * P 0 k * Ak := by
     simp [A, B, P, adjacentPropagation, Matrix.mul_assoc]

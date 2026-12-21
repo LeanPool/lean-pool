@@ -65,3 +65,5 @@ theorem pitmanCanonicalAction_multipath {n k : ℕ} (ℓ : ℤ)
         (pitmanCanonicalAction f j.rev).continuous.comp continuous_real_toNNReal⟩) xy h := by
   -- Specialize the word invariance to the canonical triangular word.
   exact pitmanWordAction_multipath ℓ (pitmanCanonicalWord (k + 1)) f xy h hnonneg
+
+end PathLaws.DL

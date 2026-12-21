@@ -51,7 +51,7 @@ theorem ae_forall_eq_of_continuous
     (ae_ball_iff hD).2 (fun u _ => hIJ u)
   filter_upwards [hI, hJ, hcount] with ω hIc hJc heq
   -- The closed equalizer contains the dense set, hence the whole time space.
-  exact fun u => closure_minimal heq (isClosed_eq hIc hJc) (hDense u)
+  exact fun u => closure_minimal (fun _ hu => heq _ hu) (isClosed_eq hIc hJc) (hDense u)
 
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [DecidableEq ι]
 variable {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} {P : Measure Ω}

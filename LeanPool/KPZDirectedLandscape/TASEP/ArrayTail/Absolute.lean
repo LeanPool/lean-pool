@@ -14,6 +14,8 @@ import LeanPool.KPZDirectedLandscape.TASEP.FDiff.FactorialBound2
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Algebra.BigOperators.Fin
 
+import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
 /-! Polynomially weighted products of terminal entries in the BFPS determinant. -/
 
 public section
@@ -50,7 +52,7 @@ private theorem summable_arrayTail_prod (N : ℕ) (g : Fin N → ℕ → ℝ)
       Fin.cons_zero, Fin.cons_succ] using h
 
 open Classical in
-private theorem arrayTail_one_add_sum_le_prod {ι : Type*} [DecidableEq ι] (s : Finset ι)
+private theorem arrayTail_one_add_sum_le_prod {ι : Type*} (s : Finset ι)
     (a : ι → ℝ) (ha : ∀ j, 0 ≤ a j) :
     1 + ∑ j ∈ s, a j ≤ ∏ j ∈ s, (1 + a j) := by
   induction s using Finset.induction_on with

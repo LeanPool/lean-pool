@@ -99,7 +99,8 @@ theorem stronglyMeasurable_indicator_sections {T Ω E : Type*} [MeasurableSpace 
     intro t
     apply (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' _ (fun n =>
       memLp_indicator_const 2 (hgm n t).nullMeasurableSet c (Or.inr (measure_ne_top P _))) _
-        (memLp_indicator_const 2 (measurable_prodMk_left (x := t) (MeasurableSet.iUnion hfm)).nullMeasurableSet c
+        (memLp_indicator_const 2
+          (measurable_prodMk_left (x := t) (MeasurableSet.iUnion hfm)).nullMeasurableSet c
           (Or.inr (measure_ne_top P _)))).mpr
     apply tendsto_eLpNorm_two_of_eventually_zero _ (fun _ => 2 * ‖c‖)
       (fun n => (stronglyMeasurable_const.indicator (hgm n t)).aestronglyMeasurable.sub
@@ -163,7 +164,7 @@ theorem simple_L2_sections {T Ω E : Type*} [MeasurableSpace T]
     obtain ⟨v, hvm, hv⟩ := hb
     refine ⟨u+v, hum.add hvm, fun t => ⟨(hu t).1.add (hv t).1, ?_⟩⟩
     filter_upwards [Lp.coeFn_add (u t) (v t), (hu t).2, (hv t).2] with s h1 h2 h3
-    simpa only [Pi.add_apply, SimpleFunc.coe_add] using h1.trans (congrArg₂ (·+·) h2 h3)
+    simpa only [Pi.add_apply, FunLike.coe_add] using h1.trans (congrArg₂ (·+·) h2 h3)
 
 
 /-- Jointly measurable functions with almost everywhere `L²` sections admit measurable `L²`
@@ -205,7 +206,7 @@ theorem exists_measurable_L2_sections {T Ω E : Type*} [MeasurableSpace T]
       intro s
       change ‖q n (t,s) - F (t,s)‖ ≤ ‖‖F (t,s)‖‖
       rw [norm_norm]
-      have hn := SimpleFunc.nnnorm_approxOn_le hFm.measurable
+      have hn := SimpleFunc.nnNorm_approxOn_le hFm.measurable
         (show (0 : E) ∈ Set.range F ∪ {0} by simp) (t,s) n
       simpa only [q, sub_zero] using (show ‖q n (t,s) - F (t,s)‖ ≤ ‖F (t,s) - 0‖ from hn)
     · apply Eventually.of_forall
@@ -264,7 +265,10 @@ noncomputable def sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProdu
   add_mem' := by
     intro u v hu hv
     have ht := has_derivative_linear P W hW ![(u.1 : Ω → ℝ), (v.1 : Ω → ℝ)]
-      ![(u.2 : Ω → H), (v.2 : Ω → H)] (fun j => by fin_cases j; exact hu; exact hv)
+      ![(u.2 : Ω → H), (v.2 : Ω → H)] (fun j => by
+        fin_cases j
+        · exact hu
+        · exact hv)
       ((ContinuousLinearMap.proj 0 : (Fin 2 → ℝ) →L[ℝ] ℝ) + ContinuousLinearMap.proj 1)
     have ht' : has_malliavin_derivative P W (fun s => u.1 s + v.1 s)
         (fun s => u.2 s + v.2 s) := by

@@ -9,6 +9,11 @@ module
 /- Modified by Lean Pool contributors when importing this project. -/
 
 public import LeanPool.KPZDirectedLandscape.PathLaws.Polymer.OCY.Ensemble
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! # Toda markov aux -/
 
