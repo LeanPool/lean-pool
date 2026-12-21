@@ -328,7 +328,7 @@ private theorem melonCloseDisjointProbabilityTotal_eq {Ω : Type*} [MeasurableSp
 /-- DOV E:close-not-dj: along the admissible rank tail, the sequence in the
 limsup agrees with the finite probability on the two source intervals. -/
 theorem eventually_melonCloseDisjointProbability_eq
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (x y₁ y₂ ε : ℝ) (hy : y₁ < y₂) (hε : 0 < ε) (hεx : ε < x)
     (B : ∀ k, Fin (k + 2) → Ω → C(ℝ, ℝ)) :
     ∀ᶠ k : ℕ in atTop,

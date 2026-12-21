@@ -275,7 +275,7 @@ last-passage readout has the law of minus the backward readout of the
 rescaled melon, using `ordered_melon_reverse_firstPassage` and
 `finite_brownian_reversed_rows_law`. -/
 theorem rescaledBrownian_melon_reverse_firstPassage_law
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     {n k : ℕ} (hk : k ≤ n) (B : Fin (n + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ)
     (x z : ℝ) (hx : 0 < x)

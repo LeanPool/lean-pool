@@ -154,7 +154,7 @@ theorem sobolev_sub {H Ω : Type*} [NormedAddCommGroup H]
 /-- Exponentiating the centered energy gives the normalized density derivative;
 pinned ZH-E6 (16), with its deterministic loading bound. -/
 theorem normalized_density_sobolev {H Ω : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace Ω]
+    [InnerProductSpace ℝ H] [MeasurableSpace Ω]
     (P : Measure Ω) (W : H → Ω → ℝ) (hW : IsIsonormalProcess P W)
     (β c K : ℝ) (hβ : 0 < β) (k : H)
     {H₀ F₀ : Ω → ℝ} {A : Ω → H}
