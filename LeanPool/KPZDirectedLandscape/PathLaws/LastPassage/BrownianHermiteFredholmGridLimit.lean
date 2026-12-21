@@ -49,8 +49,8 @@ theorem tendsto_adjacent_cell_propagation {X Y : Type*} [MeasurableSpace X]
   intro v Q L C
   -- Each step uses the original integral of the multiplier on the cell.
   have hwInt (i : ℕ) : Integrable (fun x => |w i x|) μ := Integrable.of_bound
-    (continuous_abs.measurable.comp (hw i)).aestronglyMeasurable W (ae_of_all _ fun x => by simpa
-      only [Real.norm_eq_abs, abs_abs] using hwW i x)
+    (continuous_abs.measurable.comp (hw i)).aestronglyMeasurable W (ae_of_all _ fun x => by
+      simpa only [Real.norm_eq_abs, abs_abs] using hwW i x)
   have hv (n i) : ∑ a, |v n i a| ≤ W * μ.real univ := by
     have he := (integral_step_mul_weight μ (p n) (hp n) _ (hwInt i) (fun _ => 1)).2
     simp only [one_mul] at he
@@ -147,11 +147,12 @@ private theorem adjacentPropagation_append {J : Type*} [Fintype J] [DecidableEq 
     rw [adjacentPropagation, ih (i + 1)]
     simp only [adjacentPropagation, hi, Matrix.mul_assoc]
 private theorem reverse_adjacent_cell_propagation {J V : Type*} [Fintype J] [DecidableEq J]
-    [Fintype V] (P E : ℕ → Matrix J J ℝ) (hE : ∀ i, (E i).transpose = E i)
+    [Finite V] (P E : ℕ → Matrix J J ℝ) (hE : ∀ i, (E i).transpose = E i)
     (B₀ : Matrix V J ℝ) (k j : ℕ) (hj : j ≤ k) :
     (adjacentPropagation (fun i => (P (k - (i + 1))).transpose * E (k - (i + 1)))
         (k - j) j * B₀.transpose).transpose =
       B₀ * adjacentPropagation (fun i => E i * P i) 0 j := by
+  let _ := Fintype.ofFinite V
   -- Transpose the Gaussian step and attach the multiplier on the preceding time.
   induction j with
   | zero => simp [adjacentPropagation]
@@ -304,8 +305,9 @@ private theorem det_cell_propagation_overlap {X J V : Type*} [MeasurableSpace X]
     · rw [integral_dirac]
     · apply Integrable.of_bound (hq'.const_sub 1).aestronglyMeasurable (1 + L)
       exact ae_of_all _ fun x => by simpa only [Real.norm_eq_abs] using
-        (abs_sub (1 : ℝ) (q x.1.val x.2)).trans (by rw [abs_one]; exact add_le_add_right (hqL _ _)
-          1)
+        (abs_sub (1 : ℝ) (q x.1.val x.2)).trans (by
+          rw [abs_one]
+          exact add_le_add_right (hqL _ _) 1)
   have hBgrid (j : Fin (k + 1)) : B false j.val =
       if j.val = 0 then U else
         U * Matrix.diagonal v *
@@ -512,8 +514,8 @@ theorem compact_propagation_fredholm_expansion {X : Type*} [MeasurableSpace X]
   let Mn (b : Bool) (n : ℕ) := Bn b n k * En b n k * Vn n
   have hM (b : Bool) (i j : Fin N) := tendsto_sum_cell_convolution μ d p hp (w b k)
     (B b k · i) (V j) (fun n a => Bn b n k i a) (fun n a => Vn n a j)
-    (hw b k) (hBm b k i) (hV j).measurable (c k) C W (by exact mul_nonneg (pow_nonneg (mul_nonneg
-      (mul_nonneg hC hW) ENNReal.toReal_nonneg) _) hC) hW
+    (hw b k) (hBm b k i) (hV j).measurable (c k) C W (by
+      exact mul_nonneg (pow_nonneg (mul_nonneg (mul_nonneg hC hW) ENNReal.toReal_nonneg) _) hC) hW
     (hwW b k)
     (fun n a => hBnb b n k i a le_rfl) (fun _ _ => hVb _ _)
     (fun x => hBlim b k le_rfl x i) (hVl j)

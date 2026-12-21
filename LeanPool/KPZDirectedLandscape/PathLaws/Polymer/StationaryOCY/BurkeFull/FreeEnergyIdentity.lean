@@ -162,7 +162,7 @@ theorem multilevel_free_energy_identity_of_deps
           rw [Real.norm_eq_abs, abs_mul]
           exact mul_le_mul (hb j _) (hK j ε u M) (abs_nonneg _) hC)
       simpa only [probReal_univ, mul_one] using hh
-    apply lipschitzWith_of_nnnorm_deriv_le (fun u => (hderiv ε u).differentiableAt)
+    apply lipschitzWith_of_nnNorm_deriv_le (fun u => (hderiv ε u).differentiableAt)
     intro u
     exact_mod_cast hbound u
   have hA : Continuous A := by

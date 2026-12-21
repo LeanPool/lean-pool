@@ -101,7 +101,7 @@ theorem density_small_set_bound {E : Type*} [MeasurableSpace E]
     exact (memLp_two_iff_integrable_sq hd).2 hd2
   have hsLp : MemLp (s.indicator (fun _ : E => (1 : ℝ)))
       (ENNReal.ofReal (2 : ℝ)) μ :=
-    (memLp_const (1 : ℝ)).indicator hs
+    (memLp_const (1 : ℝ)).indicator hs.nullMeasurableSet
   refine ⟨hdLp.integrable (by norm_num), ?_⟩
   have hh := integral_mul_le_Lp_mul_Lq_of_nonneg Real.HolderConjugate.two_two
     (Eventually.of_forall hd0)

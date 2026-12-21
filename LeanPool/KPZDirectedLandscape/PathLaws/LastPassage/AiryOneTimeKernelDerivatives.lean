@@ -90,8 +90,10 @@ theorem physicalAiryProfile_deriv_exp_bound :
   calc
     _ ≤ (2 * Real.pi)⁻¹ * (Real.exp (1 / 3 - x) * G) :=
       mul_le_mul_of_nonneg_left ((abs_integral_le_integral_abs).trans hInt) hp
-    _ = C * Real.exp (-x) := by dsimp [C]; rw [show (1 / 3 : ℝ) - x = 1 / 3 + -x by ring,
-      Real.exp_add]; ring
+    _ = C * Real.exp (-x) := by
+      dsimp [C]
+      rw [sub_eq_add_neg, Real.exp_add]
+      ring
 
 end
 end PathLaws

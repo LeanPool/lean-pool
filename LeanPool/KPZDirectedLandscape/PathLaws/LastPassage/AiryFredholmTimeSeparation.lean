@@ -81,7 +81,7 @@ theorem physicalAiryProfile_shared_product_bound {c : ℝ} (hc : 0 < c) :
 
 /-- The exponential majorants for the two branches are integrable, with the
 half-line integrals given by `integral_exp_mul_Ioi` and `integral_exp_mul_Iic`. -/
-theorem airy_time_separation_majorants {c δ : ℝ} (hc : 0 < c) (hδ : 2*c < δ) :
+theorem airy_time_separation_majorants {c δ : ℝ} (hc : 0 < c) (hδ : 2 * c < δ) :
     IntegrableOn (fun z : ℝ => Real.exp ((-2*c)*z)) (Ioi 0) ∧
     IntegrableOn (fun z : ℝ => Real.exp ((δ-2*c)*z)) (Iio 0) ∧
     (∫ z in Ioi (0 : ℝ), Real.exp ((-2*c)*z)) = 1/(2*c) ∧
@@ -100,7 +100,7 @@ theorem airy_time_separation_majorants {c δ : ℝ} (hc : 0 < c) (hδ : 2*c < δ
 /-- The physical spectral entry has a common spatial envelope, by
 `physicalAirySpectralKernel_integrability` and `airy_time_separation_majorants`. -/
 theorem physicalAirySpectralKernel_shared_bound {c δ : ℝ} (hc : 0 < c)
-    (hδ : 2*c < δ) :
+    (hδ : 2 * c < δ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ d x y : ℝ, (d ≤ 0 ∨ δ ≤ d) →
       |physicalAirySpectralKernel d x y| ≤ B * Real.exp (-c*x) * Real.exp (-c*y) := by
   -- Use one contour offset and the larger of the two integrated constants.
@@ -307,7 +307,7 @@ theorem tendsto_physicalAiry_fredholm_time_separation {k l : ℕ}
   let c := δ / 4
   have hc : 0 < c := by dsimp [c]; linarith
   obtain ⟨B, hB, hentry⟩ := physicalAirySpectralKernel_shared_bound hc
-    (show 2*c < δ by dsimp [c]; linarith)
+    (show 2 * c < δ by dsimp [c]; linarith)
   let w := fun z : X ⊕ Y => Real.exp (-c * coord z)
   have hwpos (z) : 0 < w z := Real.exp_pos _
   have hwm : Measurable w := Real.measurable_exp.comp (measurable_const.mul hmcoord)

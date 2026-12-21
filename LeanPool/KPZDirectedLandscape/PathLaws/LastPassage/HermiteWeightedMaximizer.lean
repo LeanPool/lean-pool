@@ -20,7 +20,7 @@ open Polynomial
 
 namespace PathLaws
 
- /-- The weighted square is positive somewhere, by the monic Hermite normalization
+/-- The weighted square is positive somewhere, by the monic Hermite normalization
 `physicistsHermite_eq_scaled` and `Polynomial.hermite_monic`. -/
 theorem physicistsHermite_weighted_exists_pos (k : ℕ) :
     ∃ x : ℝ, 0 < physicistsHermite k x ^ 2 * Real.exp (-x ^ 2) := by
@@ -45,7 +45,7 @@ theorem physicistsHermite_weighted_exists_pos (k : ℕ) :
     exact hy
   exact ⟨y / Real.sqrt 2, mul_pos (sq_pos_of_ne_zero hv) (Real.exp_pos _)⟩
 
- /-- The Gaussian-weighted square tends to zero at positive infinity, using
+/-- The Gaussian-weighted square tends to zero at positive infinity, using
 `Polynomial.tendsto_div_exp_atTop` and the normalization of the physicists’ polynomial. -/
 theorem physicistsHermite_weighted_tendsto_atTop (k : ℕ) :
     Filter.Tendsto (fun x : ℝ => physicistsHermite k x ^ 2 * Real.exp (-x ^ 2))
@@ -118,8 +118,8 @@ theorem physicistsHermite_weighted_critical (k : ℕ) (ω : ℝ)
   change HasDerivAt (fun x : ℝ => physicistsHermite k x ^ 2 * Real.exp (-x ^ 2)) _ ω at hd
   have hz := hm.deriv_eq_zero
   rw [hd.deriv] at hz
-  simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one, Pi.pow_apply, Pi.neg_apply, id_eq, mul_one] at
-    hz
+  simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one, Pi.pow_apply, Pi.neg_apply, id_eq,
+    mul_one] at hz
   -- Positivity rules out a zero Hermite value, so both factors cancel.
   have hn : physicistsHermite k ω ≠ 0 := by
     intro h

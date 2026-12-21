@@ -288,8 +288,8 @@ theorem finite_upper_indep_mesh_of_deps {β : PositiveReal} {n : ℕ+}
     exact hl.map_eq
   have hr := hi.comp mR measurable_id
   change IndepFun (fun M => R (U M x k s t ℓ)) (fun M => (X M a, G M (x.val 0) 0)) P at hr
-  rw [show (fun M => R (U M x k s t ℓ)) = (fun M i => upperObservation M x i.val) from funext hR] at
-    hr
+  have he : (fun M => R (U M x k s t ℓ)) = (fun M i => upperObservation M x i.val) := funext hR
+  rw [he] at hr
   exact hr
 
 /-- The lowest horizontal process is independent of its ratio;
@@ -423,8 +423,8 @@ private theorem burke_nat (m : ℕ) :
       (base_upper_independent P x), ?_, ?_, @horizontal_continuous_ae β ⟨1, by omega⟩ P inst hB x⟩
     · intro k
       rcases Fin.eq_zero_or_eq_succ k with rfl | ⟨k, rfl⟩
-      · exact @lowest_horizontal_brownian_of_deps h_corner_product_law β ⟨1, by omega⟩ P inst hB
-        hind x
+      · exact (@lowest_horizontal_brownian_of_deps h_corner_product_law β
+          ⟨1, by omega⟩ P inst hB hind x)
       · have hk : k.succ = Fin.last 1 := Fin.ext (by
           have hb := k.isLt
           change k.val < 1 at hb

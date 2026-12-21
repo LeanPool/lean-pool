@@ -283,8 +283,12 @@ private theorem loading_bulk {n : ℕ} (g : ℝ → Lp ℝ 2 (volume : Measure �
     ∑ j : Fin n, PiLp.single 2 j.castSucc (g (x + jump γ j.succ) - g (x + jump γ j.castSucc)) :
       LocalNoise.Noise n) i.castSucc = _
   rw [PiLp.add_apply, noise_sum_apply,
-    PiLp.single_eq_of_ne 2 (by intro h; have := congrArg Fin.val h; have := i.isLt;
-      simp only [Fin.val_castSucc, Fin.val_last] at *; omega), zero_add]
+    PiLp.single_eq_of_ne 2 (by
+      intro h
+      have he := congrArg Fin.val h
+      have hi := i.isLt
+      simp only [Fin.val_castSucc, Fin.val_last] at he
+      omega), zero_add]
   rw [Finset.sum_eq_single i]
   · simp only [PiLp.single_eq_same]
   · intro j _ hji
@@ -417,8 +421,8 @@ private theorem centered_L2_profile (q : Measure T) [IsProbabilityMeasure q]
     have hj := integrable_bounded_pairing q hf hb (hh t)
     have hd : Integrable (fun z => f t z * h t z) :=
       (hh t).bdd_mul (hf.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
-        (Eventually.of_forall fun z => by simpa only [Real.norm_eq_abs, Function.comp_def,
-          id_eq] using! hb t z)
+        (Eventually.of_forall fun z => by
+          simpa only [Real.norm_eq_abs, Function.comp_def, id_eq] using! hb t z)
     have hm := hj.integral_prod_right
     simp only [integral_mul_const] at hm
     have hmean : inner ℝ (∫ s, E s ∂q) (V t) = ∫ s, inner ℝ (E s) (V t) ∂q := by

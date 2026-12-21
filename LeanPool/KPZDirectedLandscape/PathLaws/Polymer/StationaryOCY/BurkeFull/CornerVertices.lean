@@ -377,7 +377,7 @@ theorem kernel_eq_prefix {β : PositiveReal} {n : ℕ+} {p q m : ℕ}
         _ = (Q M u 0) univ := by
           apply measure_congr
           filter_upwards [ae_Q_closedSimplex M u 0] with γ hγ
-          exact propext (iff_of_true ((sub_neg.mpr hy).trans_le (jump_bounds hγ _).1) (mem_univ _))
+          exact iff_of_true ((sub_neg.mpr hy).trans_le (jump_bounds hγ _).1) (mem_univ _)
         _ = 1 := measure_univ
     simp only [κ, hmass, ENNReal.toReal_one, hy.ne, false_and, ↓reduceIte,
       sub_zero, prefixVertices, Finset.mem_filter, Finset.mem_univ, true_and,

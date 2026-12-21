@@ -79,19 +79,19 @@ theorem hermite_occupied_prefactor_le (N m : ℝ) (hN : 0 < N)
 /-- The edge point at rank `N` expressed in the turning-point coordinate for
 rank `m`, for use with `hermiteMode_outward_bound`. -/
 theorem hermite_occupied_coordinate (N m u : ℝ) (hm : 0 < m) :
-    2 * Real.sqrt N + N^(-(1 : ℝ) / 6) * u =
+    2 * Real.sqrt N + N ^ (-(1 : ℝ) / 6) * u =
       2 * Real.sqrt m + m^(-(1 : ℝ) / 6) *
         (m^((1 : ℝ) / 6) *
-          (2 * Real.sqrt N + N^(-(1 : ℝ) / 6) * u - 2 * Real.sqrt m)) := by
+          (2 * Real.sqrt N + N ^ (-(1 : ℝ) / 6) * u - 2 * Real.sqrt m)) := by
   -- The two powers of the positive rank cancel.
   have hc : m^(-(1 : ℝ) / 6) * m^((1 : ℝ) / 6) = 1 := by
     rw [show -(1 : ℝ) / 6 = -((1 : ℝ) / 6) by ring, Real.rpow_neg hm.le]
     exact inv_mul_cancel₀ (Real.rpow_pos_of_pos hm _).ne'
   calc
-    _ = 2 * Real.sqrt m + (2 * Real.sqrt N + N^(-(1 : ℝ) / 6) * u -
+    _ = 2 * Real.sqrt m + (2 * Real.sqrt N + N ^ (-(1 : ℝ) / 6) * u -
         2 * Real.sqrt m) := by ring
     _ = 2 * Real.sqrt m + (m^(-(1 : ℝ) / 6) * m^((1 : ℝ) / 6)) *
-        (2 * Real.sqrt N + N^(-(1 : ℝ) / 6) * u - 2 * Real.sqrt m) := by rw [hc, one_mul]
+        (2 * Real.sqrt N + N ^ (-(1 : ℝ) / 6) * u - 2 * Real.sqrt m) := by rw [hc, one_mul]
     _ = _ := by ring
 
 /-- The rank-`m` coordinate of an edge point above `-M` is also above `-M`
@@ -100,11 +100,11 @@ of `hermiteMode_outward_bound`. -/
 theorem hermite_occupied_coordinate_lower (N m M u : ℝ) (hN : 0 < N)
     (hm : N / 2 ≤ m) (hmN : m ≤ N) (hM : 0 ≤ M) (hu : -M ≤ u) :
     -M ≤ m^((1 : ℝ) / 6) *
-      (2 * Real.sqrt N + N^(-(1 : ℝ) / 6) * u - 2 * Real.sqrt m) := by
+      (2 * Real.sqrt N + N ^ (-(1 : ℝ) / 6) * u - 2 * Real.sqrt m) := by
   -- The coefficient of the spatial variable is a ratio in [0,1].
   have hmpos : 0 < m := by linarith
   have hratio := hermite_occupied_sixth_root_ratio N m hN hm hmN
-  have hscale : m^((1 : ℝ) / 6) * N^(-(1 : ℝ) / 6) =
+  have hscale : m^((1 : ℝ) / 6) * N ^ (-(1 : ℝ) / 6) =
       (m / N)^((1 : ℝ) / 6) := by
     rw [Real.div_rpow hmpos.le hN.le, div_eq_mul_inv,
       show -(1 : ℝ) / 6 = -((1 : ℝ) / 6) by ring, Real.rpow_neg hN.le]
@@ -118,9 +118,9 @@ theorem hermite_occupied_coordinate_lower (N m M u : ℝ) (hN : 0 < N)
   have hgap : 0 ≤ m^((1 : ℝ) / 6) * (2 * Real.sqrt N - 2 * Real.sqrt m) :=
     mul_nonneg hpos.le (by linarith)
   rw [show m^((1 : ℝ) / 6) *
-      (2 * Real.sqrt N + N^(-(1 : ℝ) / 6) * u - 2 * Real.sqrt m) =
+      (2 * Real.sqrt N + N ^ (-(1 : ℝ) / 6) * u - 2 * Real.sqrt m) =
       m^((1 : ℝ) / 6) * (2 * Real.sqrt N - 2 * Real.sqrt m) +
-        (m^((1 : ℝ) / 6) * N^(-(1 : ℝ) / 6)) * u by ring, hscale]
+        (m^((1 : ℝ) / 6) * N ^ (-(1 : ℝ) / 6)) * u by ring, hscale]
   nlinarith only [hmul, hMmul, hgap]
 
 /-- In the upper occupied ranks the transformed coordinate controls both the
@@ -129,7 +129,7 @@ theorem hermite_occupied_coordinate_bound (N m M u : ℝ) (hN : 0 < N)
     (hm : N / 2 ≤ m) (hmN : m ≤ N) (hM : 0 ≤ M) (hu : -M ≤ u) :
     (N^(-(1 : ℝ) / 3) * (N - m) + u - M) / 2 ≤
       m^((1 : ℝ) / 6) *
-        (2 * Real.sqrt N + N^(-(1 : ℝ) / 6) * u - 2 * Real.sqrt m) := by
+        (2 * Real.sqrt N + N ^ (-(1 : ℝ) / 6) * u - 2 * Real.sqrt m) := by
   -- Separate the transformed spatial coefficient and the turning-point gap.
   have hmpos : 0 < m := by linarith
   have hratio := hermite_occupied_sixth_root_ratio N m hN hm hmN
@@ -137,7 +137,7 @@ theorem hermite_occupied_coordinate_bound (N m M u : ℝ) (hN : 0 < N)
   have hgap := hermite_turning_point_gap N m hN hmpos.le hmN
   have hgap' := mul_le_mul_of_nonneg_left hgap
     (Real.rpow_nonneg hmpos.le ((1 : ℝ) / 6))
-  have hscale : m^((1 : ℝ) / 6) * N^(-(1 : ℝ) / 6) =
+  have hscale : m^((1 : ℝ) / 6) * N ^ (-(1 : ℝ) / 6) =
       (m / N)^((1 : ℝ) / 6) := by
     rw [Real.div_rpow hmpos.le hN.le,
       show -(1 : ℝ) / 6 = -((1 : ℝ) / 6) by ring, Real.rpow_neg hN.le]
@@ -160,9 +160,9 @@ theorem hermite_occupied_coordinate_bound (N m M u : ℝ) (hN : 0 < N)
     ring
   rw [hgrewrite] at hgap'
   rw [show m^((1 : ℝ) / 6) *
-      (2 * Real.sqrt N + N^(-(1 : ℝ) / 6) * u - 2 * Real.sqrt m) =
+      (2 * Real.sqrt N + N ^ (-(1 : ℝ) / 6) * u - 2 * Real.sqrt m) =
       m^((1 : ℝ) / 6) * (2 * (Real.sqrt N - Real.sqrt m)) +
-        (m^((1 : ℝ) / 6) * N^(-(1 : ℝ) / 6)) * u by ring, hscale]
+        (m^((1 : ℝ) / 6) * N ^ (-(1 : ℝ) / 6)) * u by ring, hscale]
   nlinarith only [hgap', hgapbound, hspace, hspaceM]
 
 /-- Uniform upper-half occupied-mode estimate with independent rank and spatial
@@ -248,24 +248,24 @@ is bounded below linearly in the larger rank and shifted height. The negative
 edge shift is at most one quarter of the larger square-root scale. -/
 theorem hermite_occupied_lower_displacement_sq (N m M u : ℝ) (hN : 0 < N)
     (hm : 0 ≤ m) (hmN : m ≤ N / 2) (hu : -M ≤ u)
-    (hshift : N^(-(1 : ℝ) / 6) * M ≤ Real.sqrt N / 4) :
+    (hshift : N ^ (-(1 : ℝ) / 6) * M ≤ Real.sqrt N / 4) :
     N / 16 + N^((1 : ℝ) / 3) * (u + M) / 2 ≤
-      (2 * (Real.sqrt N - Real.sqrt m) + N^(-(1 : ℝ) / 6) * u)^2 := by
+      (2 * (Real.sqrt N - Real.sqrt m) + N ^ (-(1 : ℝ) / 6) * u)^2 := by
   -- Reserve one quarter of the larger square-root scale for the negative shift.
   have hgap := hermite_occupied_lower_rank_gap N m hN.le hm hmN
-  have hb : 0 < N^(-(1 : ℝ) / 6) := Real.rpow_pos_of_pos hN _
+  have hb : 0 < N ^ (-(1 : ℝ) / 6) := Real.rpow_pos_of_pos hN _
   have hs : 0 ≤ u + M := by linarith
   have hroot := Real.sqrt_nonneg N
-  have hlower : Real.sqrt N / 4 + N^(-(1 : ℝ) / 6) * (u + M) ≤
-      2 * (Real.sqrt N - Real.sqrt m) + N^(-(1 : ℝ) / 6) * u := by linarith
-  have hnonneg : 0 ≤ Real.sqrt N / 4 + N^(-(1 : ℝ) / 6) * (u + M) := by positivity
+  have hlower : Real.sqrt N / 4 + N ^ (-(1 : ℝ) / 6) * (u + M) ≤
+      2 * (Real.sqrt N - Real.sqrt m) + N ^ (-(1 : ℝ) / 6) * u := by linarith
+  have hnonneg : 0 ≤ Real.sqrt N / 4 + N ^ (-(1 : ℝ) / 6) * (u + M) := by positivity
   have hsquared := (sq_le_sq₀ hnonneg (hnonneg.trans hlower)).2 hlower
-  have hrootpow : Real.sqrt N * N^(-(1 : ℝ) / 6) = N^((1 : ℝ) / 3) := by
+  have hrootpow : Real.sqrt N * N ^ (-(1 : ℝ) / 6) = N^((1 : ℝ) / 3) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_add hN]
     congr 1; norm_num
   have hrootpow' := congrArg (fun x : ℝ => x * (u + M)) hrootpow
   have hN2 := Real.sq_sqrt hN.le
-  have hspare : 0 ≤ (N^(-(1 : ℝ) / 6) * (u + M))^2 := sq_nonneg _
+  have hspare : 0 ≤ (N ^ (-(1 : ℝ) / 6) * (u + M))^2 := sq_nonneg _
   -- Expand the square and discard its nonnegative final term.
   nlinarith only [hsquared, hN2, hrootpow', hspare]
 

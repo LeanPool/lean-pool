@@ -137,7 +137,10 @@ theorem sobolev_sub {H Ω : Type*} [NormedAddCommGroup H]
     (hg : GaussianSobolev.has_malliavin_derivative P W g Dg) :
     GaussianSobolev.has_malliavin_derivative P W (fun s => f s - g s) (fun s => Df s - Dg s) := by
   have ht := GaussianSobolev.has_derivative_linear P W hW ![f, g] ![Df, Dg]
-    (fun j => by fin_cases j; exact hf; exact hg)
+    (fun j => by
+      fin_cases j
+      · exact hf
+      · exact hg)
     ((ContinuousLinearMap.proj 0 : (Fin 2 → ℝ) →L[ℝ] ℝ) - ContinuousLinearMap.proj 1)
   have ht' : GaussianSobolev.has_malliavin_derivative P W (fun s => f s - g s)
       (fun s => Df s + -Dg s) := by
@@ -390,8 +393,9 @@ theorem compact_loading_bound {n : ℕ} (φ : RealMollifier) (ε : Scale)
   have hsq := (φ.intervalTest_properties_provider ⟨ε.val, ε.property.1⟩).2.2.1
     (u.val + jump γ j)
   have harg : |u.val + jump γ j| ≤ (A : ℝ) + T :=
-    (abs_add_le _ _).trans (by rw [abs_of_nonneg hj.1]; exact add_le_add (abs_le.mpr u.property)
-      (hj.2.trans ht))
+    (abs_add_le _ _).trans (by
+      rw [abs_of_nonneg hj.1]
+      exact add_le_add (abs_le.mpr u.property) (hj.2.trans ht))
   have hn := norm_nonneg (φ.intervalTest ⟨ε.val, ε.property.1⟩ (u.val + jump γ j))
   nlinarith only [hsq, harg, hn, sq_nonneg (‖φ.intervalTest ⟨ε.val, ε.property.1⟩ (u.val + jump γ
     j)‖ - 1),
