@@ -27,7 +27,7 @@ Port of Flyspeck `packing/RVFXZBU.hl`, `packing/HDTFNFZ.hl`, and `packing/YNHYJI
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 /-! ### Tail-fixed permutation kit -/
 
@@ -153,7 +153,7 @@ private theorem seg_dist_eq {a b x y : V3} (h1 : dist a x = dist a y)
 private theorem omegaListN1_swap (V : Set V3) (u0 u1 u2 u3 : V3)
     (hu0 : u0 ∈ V) (hu1 : u1 ∈ V) :
     omegaListN V [u1, u0, u2, u3] 1 = omegaListN V [u0, u1, u2, u3] 1 := by
-  show closestPoint (voronoiList V (truncateSimplex 1 [u1, u0, u2, u3])) u1 =
+  change closestPoint (voronoiList V (truncateSimplex 1 [u1, u0, u2, u3])) u1 =
     closestPoint (voronoiList V (truncateSimplex 1 [u0, u1, u2, u3])) u0
   rw [(TRUNCATE_SIMPLEX_EXPLICIT_1 u1 u0 u2 u3).2.2,
     (TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u3).2.2,
@@ -165,7 +165,7 @@ private theorem omegaListN1_swap (V : Set V3) (u0 u1 u2 u3 : V3)
 private theorem omegaListN2_swap (V : Set V3) (u0 u1 u2 u3 : V3)
     (hu0 : u0 ∈ V) (hu1 : u1 ∈ V) :
     omegaListN V [u1, u0, u2, u3] 2 = omegaListN V [u0, u1, u2, u3] 2 := by
-  show closestPoint (voronoiList V (truncateSimplex 2 [u1, u0, u2, u3]))
+  change closestPoint (voronoiList V (truncateSimplex 2 [u1, u0, u2, u3]))
       (omegaListN V [u1, u0, u2, u3] 1) =
     closestPoint (voronoiList V (truncateSimplex 2 [u0, u1, u2, u3]))
       (omegaListN V [u0, u1, u2, u3] 1)
@@ -177,7 +177,7 @@ private theorem omegaListN2_swap (V : Set V3) (u0 u1 u2 u3 : V3)
 private theorem omegaListN3_swap (V : Set V3) (u0 u1 u2 u3 : V3)
     (hu0 : u0 ∈ V) (hu1 : u1 ∈ V) :
     omegaListN V [u1, u0, u2, u3] 3 = omegaListN V [u0, u1, u2, u3] 3 := by
-  show closestPoint (voronoiList V (truncateSimplex 3 [u1, u0, u2, u3]))
+  change closestPoint (voronoiList V (truncateSimplex 3 [u1, u0, u2, u3]))
       (omegaListN V [u1, u0, u2, u3] 2) =
     closestPoint (voronoiList V (truncateSimplex 3 [u0, u1, u2, u3]))
       (omegaListN V [u0, u1, u2, u3] 2)
@@ -411,7 +411,7 @@ private theorem omega3_eq_of_set {V : Set V3} {wl zl : List V3}
     (hset : (wl.toFinset : Set V3) = (zl.toFinset : Set V3))
     (hω2 : omegaListN V wl 2 = omegaListN V zl 2) :
     omegaListN V wl 3 = omegaListN V zl 3 := by
-  show closestPoint (voronoiList V (truncateSimplex 3 wl)) (omegaListN V wl 2) =
+  change closestPoint (voronoiList V (truncateSimplex 3 wl)) (omegaListN V wl 2) =
     closestPoint (voronoiList V (truncateSimplex 3 zl)) (omegaListN V zl 2)
   rw [TRUNCATE_SIMPLEX_REFL 3 wl hlen, TRUNCATE_SIMPLEX_REFL 3 zl hlen2,
     hω2, voronoiList_eq_of_toFinset hset]
@@ -636,7 +636,7 @@ noncomputable section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Reconstructed radial annotations (defining file absent from export) -/
 
@@ -962,7 +962,9 @@ private theorem p12_closed_orthant_add_line (a b : ℝ) :
         rintro ⟨p, hp, _, hq, hxy⟩
         obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 hq
         have h1 := congrArg Prod.fst hxy; have h2 := congrArg Prod.snd hxy
-        simp at h1 h2; exact ⟨h1 ▸ hp.1, h2 ▸ hp.2⟩
+        have hx : p.1 = x := by simpa using h1
+        have hy : p.2 = y := by simpa using h2
+        exact ⟨hx ▸ hp.1, hy ▸ hp.2⟩
       rw [hset]
       exact (isClosed_Ici.preimage continuous_fst).inter (isClosed_Ici.preimage continuous_snd)
     · have hset : (({q : ℝ × ℝ | 0 ≤ q.1 ∧ 0 ≤ q.2} : Set (ℝ × ℝ)) +
@@ -972,7 +974,8 @@ private theorem p12_closed_orthant_add_line (a b : ℝ) :
           (by rw [div_mul_cancel₀ _ hb, sub_self])⟩
         rintro ⟨p, hp, _, hq, hxy⟩
         obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 hq
-        have h1 := congrArg Prod.fst hxy; simp at h1; exact h1 ▸ hp.1
+        have hx : p.1 = x := by simpa using congrArg Prod.fst hxy
+        exact hx ▸ hp.1
       rw [hset]; exact isClosed_Ici.preimage continuous_fst
   · rcases lt_trichotomy b 0 with hbn | rfl | hbp
     · have hset : (({q : ℝ × ℝ | 0 ≤ q.1 ∧ 0 ≤ q.2} : Set (ℝ × ℝ)) +
@@ -999,7 +1002,8 @@ private theorem p12_closed_orthant_add_line (a b : ℝ) :
           (by rw [div_mul_cancel₀ _ hap.ne', sub_self]) (by simpa)⟩
         rintro ⟨p, hp, _, hq, hxy⟩
         obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 hq
-        have h2 := congrArg Prod.snd hxy; simp at h2; exact h2 ▸ hp.2
+        have hy : p.2 = y := by simpa using congrArg Prod.snd hxy
+        exact hy ▸ hp.2
       rw [hset]; exact isClosed_Ici.preimage continuous_snd
     · have hset : (({q : ℝ × ℝ | 0 ≤ q.1 ∧ 0 ≤ q.2} : Set (ℝ × ℝ)) +
           (Submodule.span ℝ {(a, b)} : Set (ℝ × ℝ))) = Set.univ := by

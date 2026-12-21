@@ -27,7 +27,7 @@ public import Mathlib.Data.Set.Image
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 private theorem pi2_lt_iff_cos_neg {a : ℝ} (h0 : 0 ≤ a) (hp : a ≤ Real.pi) :
     Real.pi / 2 < a ↔ Real.cos a < 0 := by
@@ -376,7 +376,8 @@ theorem XYOFCGX_3_0 (V S : Set V3) (hV : Packing V) (hSV : S ⊆ V)
     (hr : radV S < Real.sqrt 2) (hcard : Nat.card S = 3) :
     ∀ u v, u ∈ S → v ∈ V \ S → dist v 0 > dist u 0 := by
   intro u v hu hv
-  have hfin : S.Finite := (finite_vectorSpan_iff_setFinite ℝ (not_not.mp hind)).mp inferInstance
+  have hfinite : Finite ↥S := (finiteDimensional_iff_finite ℝ (not_not.mp hind)).mp inferInstance
+  have hfin : S.Finite := Set.toFinite S
   have hrad : ∀ z ∈ S, dist z 0 = radV S := fun z hz => by
     have h := OAPVION2 S hind z hz; rw [hc, dist_comm] at h; exact h.symm
   by_contra hcomp; push Not at hcomp
@@ -474,7 +475,8 @@ theorem XYOFCGX_4_0 (V S : Set V3) (hV : Packing V) (hSV : S ⊆ V)
     (hr : radV S < Real.sqrt 2) (hcard : Nat.card S = 4) :
     ∀ u v, u ∈ S → v ∈ V \ S → dist v 0 > dist u 0 := by
   intro u v hu hv
-  have hfin : S.Finite := (finite_vectorSpan_iff_setFinite ℝ (not_not.mp hind)).mp inferInstance
+  have hfinite : Finite ↥S := (finiteDimensional_iff_finite ℝ (not_not.mp hind)).mp inferInstance
+  have hfin : S.Finite := Set.toFinite S
   have hrad : ∀ z ∈ S, dist z 0 = radV S := fun z hz => by
     have h := OAPVION2 S hind z hz; rw [hc, dist_comm] at h; exact h.symm
   by_contra hcomp; push Not at hcomp
@@ -535,7 +537,8 @@ theorem XYOFCGX (V S : Set V3) (p : V3) (hV : Packing V) (hSV : S ⊆ V)
     (hr : radV S < Real.sqrt 2) :
     ∀ u v, u ∈ S → v ∈ V \ S → dist v p > dist u p := by
   intro u v hu hv
-  have hfin : S.Finite := (finite_vectorSpan_iff_setFinite ℝ (not_not.mp hind)).mp inferInstance
+  have hfinite : Finite ↥S := (finiteDimensional_iff_finite ℝ (not_not.mp hind)).mp inferInstance
+  have hfin : S.Finite := Set.toFinite S
   have : Fintype ↥S := hfin.fintype
   have hcardle : Nat.card S ≤ 4 := by
     have h2 := (not_not.mp hind).card_le_finrank_succ (k := ℝ) (V := V3) (P := V3)
@@ -584,7 +587,7 @@ Port of Flyspeck `packing/Rogers.hl` (`BARV_AFFINE_INDEPENDENT` through
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 private theorem p7_truncate_initial {ul : List V3} {i : ℕ} (hlen : i + 1 ≤ ul.length) :
     initialSublist (truncateSimplex i ul) ul :=
@@ -725,8 +728,10 @@ theorem AFFINE_HULL_RADV (s t : Set V3) (hind : ¬ affineDependent s)
   have h1 : radV s = dist (circumcenter s) w₀ := OAPVION2 s hind w₀ (hts hw₀)
   have h2 : radV t = dist (circumcenter t) w₀ := OAPVION2 t hind_t w₀ hw₀
   have h3 : dist (circumcenter s) w₀ ^ 2 = dist (circumcenter t) w₀ ^ 2 + ‖n‖ ^ 2 := by
-    rw [dist_eq_norm, dist_eq_norm, show circumcenter s - w₀ = (circumcenter t - w₀) + n by rw
-      [hdec]; abel,
+    have hs_eq : circumcenter s - w₀ = (circumcenter t - w₀) + n := by
+      rw [hdec]
+      abel
+    rw [dist_eq_norm, dist_eq_norm, hs_eq,
       norm_add_sq_real, inner_eq_dot,
       (ORTHOGONAL_TO_AFFINE_HULL_EQ t n).mp hn _ hct w₀ (mem_affineSpan ℝ hw₀)]
     ring
@@ -809,7 +814,7 @@ private theorem p7_closest_point_unique (K : Set V3) (x p : V3)
         ← inner_sub_left, show (x - y) - (x - p) = p - y by abel]
     have h0 : inner ℝ (p - y) (p - y) = 0 := le_antisymm (by linarith) real_inner_self_nonneg
     exact (sub_eq_zero.mp (inner_self_eq_zero.mp h0)).symm
-  show (Classical.epsilon fun y : V3 => y ∈ K ∧ ∀ z ∈ K, dist x y ≤ dist x z) = p
+  change (Classical.epsilon fun y : V3 => y ∈ K ∧ ∀ z ∈ K, dist x y ≤ dist x z) = p
   rw [show (fun y : V3 => y ∈ K ∧ ∀ z ∈ K, dist x y ≤ dist x z) = (fun y => y = p) from
     funext fun y => propext ⟨fun h => hspec y h.1 h.2, fun h => h ▸ ⟨hpK, hp⟩⟩]
   exact Classical.epsilon_singleton p
@@ -835,7 +840,7 @@ theorem XNHPWAB1 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
     have hset : (ul.toFinset : Set V3) = {hdV ul} := by
       rw [h1]; simp [hdV]
     have hw : omegaList V ul = hdV ul := by
-      show omegaListN V ul (ul.length - 1) = hdV ul
+      change omegaListN V ul (ul.length - 1) = hdV ul
       rw [hb.1]; rfl
     rw [hw, hset, CIRCUMCENTER_1]
   | succ k ih =>
@@ -882,7 +887,7 @@ theorem XNHPWAB1 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
     have htrunc : truncateSimplex (k + 1) ul = ul :=
       ((TRUNCATE_SIMPLEX_INITIAL_SUBLIST (k + 1) ul ul).mpr ⟨⟨[], by simp⟩, hb.1⟩).1
     have hfinal : omegaList V ul = p := by
-      show omegaListN V ul (ul.length - 1) = p
+      change omegaListN V ul (ul.length - 1) = p
       rw [show ul.length - 1 = k + 1 by omega, omegaListN, htrunc,
         ← OMEGA_LIST_LEMMA V ul k (by omega), hihr]
       exact p7_closest_point_unique (voronoiList V ul) _ p (CONVEX_VORONOI_LIST V ul) hpvl
@@ -891,6 +896,7 @@ theorem XNHPWAB1 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
 
 private theorem p7_sum_dot_left {ι : Type*} (s : Finset ι) (f : ι → V3) (c : V3) :
     ((∑ j ∈ s, f j : V3)) ⬝ᵥ c = ∑ j ∈ s, (f j ⬝ᵥ c) := by
+  classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert j s hj ih =>
@@ -952,8 +958,8 @@ theorem XNHPWAB2 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
           rw [hdel] at hxx; exact hxx)
         (Set.singleton_subset_iff.mpr huS)
       exact absurd (by rw [hc, hSu, CIRCUMCENTER_1, convexHull_singleton]; exact rfl) hmem
-    · have hind_t := p7_hind_subset ((ul.toFinset : Set V3)) ((ul.toFinset : Set V3) \ {u}) hind
-      Set.sdiff_subset
+    · have hind_t :=
+        p7_hind_subset ((ul.toFinset : Set V3)) ((ul.toFinset : Set V3) \ {u}) hind Set.sdiff_subset
       obtain ⟨n0, hdec, hn0⟩ := AFFINE_HULL_CIRCUMCENTER_PROJECTION ((ul.toFinset : Set V3))
         ((ul.toFinset : Set V3) \ {u}) hind Set.sdiff_subset hdel
       obtain ⟨v, hvdel⟩ := Set.nonempty_iff_ne_empty.mpr hdel
@@ -1017,8 +1023,8 @@ theorem XNHPWAB4 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
       (lt_of_le_of_lt (HL_DECREASE V ul k i hV hb (by omega)) hl2)
       (hdV (truncateSimplex i ul)) v (HD_IN_SET_OF_LIST _ (by rw [hbi.1]; omega))
       ⟨BARV_SUBSET V j _ hbj hvx, hvy⟩
-    show radV (((truncateSimplex i ul).toFinset : Set V3)) < radV (((truncateSimplex j ul).toFinset
-      : Set V3))
+    change radV ((truncateSimplex i ul).toFinset : Set V3) <
+      radV ((truncateSimplex j ul).toFinset : Set V3)
     rw [OAPVION2_concl _ hiny _ (HD_IN_SET_OF_LIST _ (by rw [hbi.1]; omega)),
       OAPVION2_concl _ hinx _ hvx, ← hcxy, dist_comm _ (hdV _), dist_comm _ v]
     exact hxy
@@ -1027,8 +1033,8 @@ theorem XNHPWAB4 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
     have hpos : 0 < dist (circumcenter (((truncateSimplex i ul).toFinset : Set V3)))
         (circumcenter (((truncateSimplex j ul).toFinset : Set V3))) :=
       lt_of_le_of_ne dist_nonneg (Ne.symm hd0)
-    show radV (((truncateSimplex i ul).toFinset : Set V3)) < radV (((truncateSimplex j ul).toFinset
-      : Set V3))
+    change radV ((truncateSimplex i ul).toFinset : Set V3) <
+      radV ((truncateSimplex j ul).toFinset : Set V3)
     nlinarith
 
 theorem OMEGA_LIST_N_IN_CONVEX_HULL (V : Set V3) (ul : List V3) (k i : ℕ)
@@ -1055,7 +1061,7 @@ theorem WAUFCHE1 (V : Set V3) (ul : List V3) (k : ℕ) (hV : Packing V)
         (le_antisymm
           ((homem _ ⟨v, hv, rfl⟩) _ (BARV_SUBSET V k ul hb hdVmem))
           ((homem _ ⟨hdV ul, hdVmem, rfl⟩) _ (BARV_SUBSET V k ul hb hv))) hp hn⟩
-  show radV ((ul.toFinset : Set V3)) ≤ dist (omegaList V ul) (hdV ul)
+  change radV ((ul.toFinset : Set V3)) ≤ dist (omegaList V ul) (hdV ul)
   rw [OAPVION2_concl ((ul.toFinset : Set V3)) hind (hdV ul) hdVmem, ← hxc]
   exact AFFINE_HULL_PROJECTION_DIST_LE ((ul.toFinset : Set V3)) (omegaList V ul) (hdV ul) x n hdVmem
     hp hx hn
@@ -1204,7 +1210,7 @@ Port of Flyspeck `packing/Rogers.hl` (`YIFVQDV_lemma_aff_dim` and `YIFVQDV_1`).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 /-- HL `YIFVQDV_lemma_aff_dim` (Rogers.hl:8656). -/
 theorem YIFVQDV_lemma_aff_dim (V : Set V3) (vl : List V3) (hV : Packing V)
@@ -1285,7 +1291,7 @@ private theorem p7_bis_mk' (a b : V3) :
       := by
   ext x
   rw [SetLike.mem_coe, AffineSubspace.mem_mk', LinearMap.mem_ker]
-  show inner ℝ (b - a) (x - (2⁻¹ : ℝ) • (a + b)) = 0 ↔ dist x a = dist x b
+  change inner ℝ (b - a) (x - (2⁻¹ : ℝ) • (a + b)) = 0 ↔ dist x a = dist x b
   have hsq : ‖x - a‖ = ‖x - b‖ ↔ ‖x - a‖ ^ 2 = ‖x - b‖ ^ 2 :=
     ⟨fun h => by rw [h], fun h => by nlinarith [norm_nonneg (x - a), norm_nonneg (x - b)]⟩
   rw [inner_sub_right, real_inner_smul_right, dist_eq_norm, dist_eq_norm, hsq,
@@ -1333,7 +1339,7 @@ private theorem p7_affDim_bis2 {u v w : V3} (huv : u ≠ v) (huw : u ≠ w) (hvw
   have d1 := OAPVION2_concl ({u, v, w} : Set V3) hind3 v (by simp)
   have d2 := OAPVION2_concl ({u, v, w} : Set V3) hind3 w (by simp)
   have hc0 : circumcenter ({u, v, w} : Set V3) ∈ bis u v ∩ bis u w :=
-    ⟨by show dist _ u = dist _ v; linarith, by show dist _ u = dist _ w; linarith⟩
+    ⟨by change dist _ u = dist _ v; linarith, by change dist _ u = dist _ w; linarith⟩
   set K1 := AffineSubspace.mk' ((2⁻¹ : ℝ) • (u + v)) (LinearMap.ker (p7_dotR (v - u)))
   set K2 := AffineSubspace.mk' ((2⁻¹ : ℝ) • (u + w)) (LinearMap.ker (p7_dotR (w - u)))
   have hK1 : (K1 : Set V3) = bis u v := p7_bis_mk' u v
@@ -1408,7 +1414,7 @@ theorem YIFVQDV_1 (V : Set V3) (ul : List V3) (k : ℕ) (p : Equiv.Perm ℕ)
     rcases vl' with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, t⟩⟩⟩⟩
     · simp at hpos
     · refine ⟨by norm_num, hsubV, ?_⟩
-      show affDim (voronoiList V [a]) + ((1 : ℕ) : ℤ) = 4
+      change affDim (voronoiList V [a]) + ((1 : ℕ) : ℤ) = 4
       rw [VORONOI_LIST_SING V a, AFF_DIM_VORONOI_CLOSED V a hV]; norm_num
     · have hab : a ≠ b := by
         have h0 := hel 0 (by simp); have h1 := hel 1 (by simp)
@@ -1420,10 +1426,13 @@ theorem YIFVQDV_1 (V : Set V3) (ul : List V3) (k : ℕ) (p : Equiv.Perm ℕ)
       have hinter : (⋂₀ {bis a v | v ∈ ({a, b} : Set V3)}) = bis a b := by
         ext q; simp only [Set.mem_sInter, Set.mem_ofPred_eq, forall_exists_index, and_imp]
         refine ⟨fun h => h _ b (by simp) rfl, fun h _ w hw hEq => ?_⟩
-        subst hEq; rcases hw with rfl | rfl; exact rfl; exact h
-      show affDim (voronoiList V [a, b]) + ((2 : ℕ) : ℤ) = 4
+        subst hEq
+        rcases hw with rfl | rfl
+        · rfl
+        · exact h
+      change affDim (voronoiList V [a, b]) + ((2 : ℕ) : ℤ) = 4
       rw [hdim, show hdV [a, b] = a from rfl, hpair, hinter, p7_affDim_bis_pair hab]; norm_num
-    · have hlt3 : 3 ≤ wl.length := by simp at hle; exact hle
+    · have hlt3 : 3 ≤ wl.length := by simpa only [List.length_cons, List.length_nil] using hle
       have h0 := hel 0 (by simp); have h1 := hel 1 (by simp); have h2 := hel 2 (by simp)
       simp only [elV, List.getD_cons_zero, List.getD_cons_succ] at h0 h1 h2
       have hab : a ≠ b := by rw [h0, h1]; exact hdistw 0 1 (by omega) (by omega) (by omega)
@@ -1436,8 +1445,12 @@ theorem YIFVQDV_1 (V : Set V3) (ul : List V3) (k : ℕ) (p : Equiv.Perm ℕ)
         ext q; simp only [Set.mem_sInter, Set.mem_inter_iff, Set.mem_ofPred_eq, forall_exists_index,
           and_imp]
         refine ⟨fun h => ⟨h _ b (by simp) rfl, h _ c (by simp) rfl⟩, fun ⟨h1, h2⟩ _ w hw hEq => ?_⟩
-        subst hEq; rcases hw with rfl | rfl | rfl; exact rfl; exact h1; exact h2
-      show affDim (voronoiList V [a, b, c]) + ((3 : ℕ) : ℤ) = 4
+        subst hEq
+        rcases hw with rfl | rfl | rfl
+        · rfl
+        · exact h1
+        · exact h2
+      change affDim (voronoiList V [a, b, c]) + ((3 : ℕ) : ℤ) = 4
       rw [hdim, show hdV [a, b, c] = a from rfl, htri, hinter,
         p7_affDim_bis2 hab hac hbc (htri ▸ hind')]; norm_num
     · simp at hle heqlen; omega

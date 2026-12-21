@@ -29,7 +29,7 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 theorem TRUNCATE_SIMPLEX_GENERAL_0 (xl : List V3) (hne : xl ≠ []) :
     truncateSimplex 0 xl = [hdV xl] :=
@@ -137,7 +137,7 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 theorem CLOSEST_POINT_SUBSET_lemma (a x : V3) (S P : Set V3)
     (_ha : a = closestPoint S x) (_haP : a ∈ P) (_hsub : P ⊆ S)
@@ -291,8 +291,15 @@ theorem NJIUTIU (V : Set V3) (ul vl : List V3) (hs : saturated V) (hP : Packing 
   have hd0 : omegaListN V ul 0 = omegaListN V vl 0 := hd_eq_of_rogers_eq V ul vl hs hP hul hvl
     hrogers
   have h1 := hstep 0 (by omega) fun j hj => by interval_cases j; exact hd0
-  have h2 := hstep 1 (by omega) fun j hj => by interval_cases j; exact hd0; exact h1
-  have h3 := hstep 2 (by omega) fun j hj => by interval_cases j; exact hd0; exact h1; exact h2
+  have h2 := hstep 1 (by omega) fun j hj => by
+    interval_cases j
+    · exact hd0
+    · exact h1
+  have h3 := hstep 2 (by omega) fun j hj => by
+    interval_cases j
+    · exact hd0
+    · exact h1
+    · exact h2
   intro i hi; interval_cases i <;> assumption
 
 theorem TEZFFSK (V : Set V3) (ul vl : List V3) (k : ℕ) (hs : saturated V)
@@ -309,8 +316,8 @@ theorem TEZFFSK (V : Set V3) (ul vl : List V3) (k : ℕ) (hs : saturated V)
       hvl hk)
     have hwl := WAUFCHE2 V (truncateSimplex k [u0, u1, u2, u3]) k hP (TRUNCATE_SIMPLEX_BARV V k 3 _
       hul hk) hlt
-    rw [OMEGA_LIST_LEMMA V _ k (by simp; omega), HD_TRUNCATE_SIMPLEX _ k (by simp; omega)] at hle
-      hwl
+    rw [OMEGA_LIST_LEMMA V _ k (by simp; omega),
+      HD_TRUNCATE_SIMPLEX _ k (by simp; omega)] at hle hwl
     rw [← homega k hk, show hdV [v0, v1, v2, v3] = hdV [u0, u1, u2, u3] from hd0.symm, ← hwl] at hle
     linarith
   have hmono : ∀ wl, barV V 3 wl → hl (truncateSimplex k wl) < Real.sqrt 2 →
@@ -423,7 +430,7 @@ Port of Flyspeck `packing/LEPJBDJ.hl` (VU KHAC KY):
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 /-! ## Private supporting chain -/
 
@@ -480,7 +487,7 @@ private theorem k1Case (V : Set V3) (u0 u1 u2 u3 : V3) (hp : Packing V)
   set L := [u0, u1, u2, u3]
   rw [(TRUNCATE_SIMPLEX_EXPLICIT_0 u0 u1 u2 u3).2.2.2]
   have hcond : Real.sqrt 2 ≤ hl L := by
-    by_contra hc; exact hne (by show mcell1 V L = ∅; rw [mcell1, ite_eq_right hc])
+    by_contra hc; exact hne (by change mcell1 V L = ∅; rw [mcell1, ite_eq_right hc])
   have hcell : mcell 1 V L = (rogers V L ∩ Metric.closedBall u0 (Real.sqrt 2)) \
       rconeGt u0 u1 (hl (truncateSimplex 1 L) / Real.sqrt 2) := by
     change mcell1 V L = _; rw [mcell1, ite_eq_left hcond]; rfl
@@ -506,7 +513,7 @@ private theorem k2Case (V : Set V3) (u0 u1 u2 u3 : V3) (hp : Packing V)
   set L := [u0, u1, u2, u3]
   have htr1 : truncateSimplex 1 L = [u0, u1] := (TRUNCATE_SIMPLEX_EXPLICIT_1 u0 u1 u2 u3).2.2
   have hcond : hl (truncateSimplex 1 L) < Real.sqrt 2 ∧ Real.sqrt 2 ≤ hl L := by
-    by_contra hc; exact hne (by show mcell2 V L = ∅; rw [mcell2, ite_eq_right hc])
+    by_contra hc; exact hne (by change mcell2 V L = ∅; rw [mcell2, ite_eq_right hc])
   set a := hl (truncateSimplex 1 L) / Real.sqrt 2
   have hcell : mcell 2 V L = (rconeGe u0 u1 a ∩ rconeGe u1 u0 a) ∩
       affGe {u0, u1} {mxi V L, omegaListN V L 3} := by
@@ -594,7 +601,7 @@ private theorem k3Case (V : Set V3) (u0 u1 u2 u3 : V3) (hp : Packing V)
   set L := [u0, u1, u2, u3]
   have htr2 : truncateSimplex 2 L = [u0, u1, u2] := (TRUNCATE_SIMPLEX_EXPLICIT_2 u0 u1 u2 u3).2
   have hcond : hl (truncateSimplex 2 L) < Real.sqrt 2 ∧ Real.sqrt 2 ≤ hl L := by
-    by_contra hc; exact hne (by show mcell3 V L = ∅; rw [mcell3, ite_eq_right hc])
+    by_contra hc; exact hne (by change mcell3 V L = ∅; rw [mcell3, ite_eq_right hc])
   have hcell : mcell 3 V L = convexHull ℝ (([u0, u1, u2].toFinset : Set V3) ∪ {mxi V L}) := by
     change mcell3 V L = _; rw [mcell3, ite_eq_left hcond, htr2]
   have hVsub := BARV_SUBSET V 3 L hb
@@ -678,7 +685,7 @@ private theorem k4Case (V : Set V3) (u0 u1 u2 u3 : V3)
     V ∩ mcell 4 V [u0, u1, u2, u3] = ([u0, u1, u2, u3].toFinset : Set V3) := by
   set L := [u0, u1, u2, u3]
   have hlt : hl L < Real.sqrt 2 := by
-    by_contra hc; exact hne (by show mcell4 V L = ∅; rw [mcell4, ite_eq_right hc])
+    by_contra hc; exact hne (by change mcell4 V L = ∅; rw [mcell4, ite_eq_right hc])
   have hcell : mcell 4 V L = convexHull ℝ (L.toFinset : Set V3) := by
     change mcell4 V L = _; rw [mcell4, ite_eq_left hlt]
   have hVsub := BARV_SUBSET V 3 L hb
@@ -734,8 +741,9 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
+open Classical in
 noncomputable def betaBump (V : Set V3) (e : Set V3) (X : Set V3) : ℝ :=
   let e' := VX V X \ e
   if X ∈ mcellSet V ∧ ¬nullSet X ∧ e ∈ criticalEdgeX V X ∧
@@ -798,7 +806,7 @@ private theorem barV_elV_ne {V : Set V3} {ul : List V3} (hb : barV V 3 ul)
              List.getElem?_eq_getElem (by omega : j < ul.length)] using heq.symm
     exact hxj ▸ hel ▸ hi_mem
   have hvo : voronoiList V (ul.take j) = voronoiList V (ul.take (j + 1)) := by
-    show voronoiSet V _ = voronoiSet V _; rw [hS]
+    change voronoiSet V _ = voronoiSet V _; rw [hS]
   have e1 := h1.2.2; have e2 := h2.2.2
   rw [hvo, List.length_take] at e1; rw [List.length_take] at e2; omega
 
@@ -920,8 +928,8 @@ theorem MCELL4_EDGE (V : Set V3) (ul : List V3) (u v : V3) (_hp : Packing V)
   have hne : mcell 4 V ul ≠ ∅ := fun hc => _hn (by rw [hc]; exact MeasureTheory.measure_empty)
   have hvx : VX V (mcell 4 V ul) = (ul.toFinset : Set V3) := by
     rw [hdtfnfz _hs _hp _hb rfl _hn, LEPJBDJ V ul 4 _hs _hp _hb (by omega) (by omega) hne,
-        truncateSimplex_eq_take (by have := _hb.1; omega), List.take_of_length_le (by have := _hb.1;
-          omega)]
+      truncateSimplex_eq_take (by have := _hb.1; omega),
+      List.take_of_length_le (by have := _hb.1; omega)]
   exact edgeX_pair_iff hvx
 
 theorem MCELL3_EDGE (V : Set V3) (ul : List V3) (u v : V3) (_hp : Packing V)
@@ -1018,6 +1026,7 @@ theorem BETA_BUMP_INVOLUTION_NEG (V : Set V3) (X : Set V3) (r : Set V3 → Set V
     betaBump V (r e) X = -betaBump V e X := by
   have hinv := BETA_BUMP_INVOLUTION V X r e _hs _hp _hm _he hr
   subst hr
+  change VX V X \ (VX V X \ e) = e at hinv
   have hcond : X ∈ mcellSet V ∧ ¬nullSet X ∧ e ∈ criticalEdgeX V X ∧
       VX V X \ e ∈ criticalEdgeX V X ∧
       ∀ f ∈ edgeX V X, f = e ∨ f = VX V X \ e ∨ f ∈ subcriticalEdgeX V X := by
@@ -1027,7 +1036,9 @@ theorem BETA_BUMP_INVOLUTION_NEG (V : Set V3) (X : Set V3) (r : Set V3 → Set V
       ∀ f ∈ edgeX V X, f = VX V X \ e ∨ f = e ∨ f ∈ subcriticalEdgeX V X :=
     ⟨hcond.1, hcond.2.1, hcond.2.2.2.1, hcond.2.2.1, fun f hf => by
       rcases hcond.2.2.2.2 f hf with h | h | h <;> tauto⟩
-  simp only [betaBump, hinv, ite_eq_left hc2, ite_eq_left hcond]; ring
+  simp only [betaBump]
+  rw [hinv, ite_eq_left hc2, ite_eq_left hcond]
+  ring
 
 theorem SUM_BETA_BUMP_LEMMA (V : Set V3) (X : Set V3) (_hs : saturated V)
     (_hp : Packing V) (_hm : X ∈ mcellSet V) :
@@ -1053,9 +1064,10 @@ theorem SUM_BETA_BUMP_LEMMA (V : Set V3) (X : Set V3) (_hs : saturated V)
   have hneg : ∀ e ∈ F, betaBump V (r e) X = -betaBump V e X := fun e he =>
     BETA_BUMP_INVOLUTION_NEG V X r e _hs _hp _hm (hcrit e he) (hne0 e he) rfl
   have hmaps : ∀ e ∈ F, r e ∈ F := fun e he =>
-    Finset.mem_filter.2 ⟨by simpa using BETA_BUMP_INVOLUTION_CRITICAL V X r e _hs _hp _hm (hcrit e
-      he) (hne0 e he) rfl,
-      fun h0 => hne0 e he (by linarith [hneg e he])⟩
+    Finset.mem_filter.2
+      ⟨by
+        simpa using BETA_BUMP_INVOLUTION_CRITICAL V X r e _hs _hp _hm (hcrit e he) (hne0 e he) rfl,
+        fun h0 => hne0 e he (by linarith [hneg e he])⟩
   have hinv : ∀ e ∈ F, r (r e) = e := fun e he =>
     BETA_BUMP_INVOLUTION V X r e _hs _hp _hm (hcrit e he) rfl
   have hsum_neg : ∑ e ∈ F, betaBump V e X = -∑ e ∈ F, betaBump V e X := by
@@ -1113,7 +1125,7 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 private theorem inter_rcone_ge_le_aux {a b p s : V3} {r : ℝ}
     (hab : ¬(a = b)) (hs : s = midpoint ℝ a b) (hr : 0 < r)
@@ -1273,6 +1285,7 @@ private theorem measurableSet_rconeGt (v w : V3) (a : ℝ) : MeasurableSet (rcon
 
 private theorem measurableSet_affGe_finite {s t : Set V3}
     (hs : s.Finite) (ht : t.Finite) : MeasurableSet (affGe s t) := by
+  classical
   let S : Finset V3 := (hs.union ht).toFinset
   have hS : (S : Set V3) = s ∪ t := by ext; simp [S]
   let φ : (S → ℝ) → V3 := fun g => ∑ w : S, g w • (w : V3)
@@ -1292,9 +1305,9 @@ private theorem measurableSet_affGe_finite {s t : Set V3}
         dsimp only; split_ifs with hwt
         · exact ⟨hpos w hwt, (le_abs_self _).trans hb⟩
         · exact abs_le.mp hb
-      · show ∑ w : S, f w = 1
+      · change ∑ w : S, f w = 1
         rw [Finset.sum_coe_sort_eq_attach, Finset.sum_attach S f, ← hEqS]; exact hsum
-      · show ∑ w : S, f w • (w : V3) = ∑ x ∈ hfin.toFinset, f x • x
+      · change ∑ w : S, f w • (w : V3) = ∑ x ∈ hfin.toFinset, f x • x
         rw [Finset.sum_coe_sort_eq_attach, Finset.sum_attach S (fun x => f x • x), hEqS]
     · rintro ⟨_, ⟨n, rfl⟩, g, ⟨hKn, hsum⟩, rfl⟩
       have hfin : (s ∪ t).Finite := hs.union ht

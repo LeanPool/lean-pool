@@ -29,7 +29,6 @@ Pure-Abstract Soundness of the Open-Hole `azim_tau + y,e,r` Euler Disk Farkas LP
 
 namespace Kepler.Graphs.StaticCert
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -136,8 +135,9 @@ theorem az_τ_le_tgt {L : fgraph ℕ} (W : AzimTauWitness L) {F : List ℕ} (hF 
         simp only [List.map_cons, List.sum_cons]
         rcases List.mem_cons.mp hmem with rfl | hmem'
         · have hgs : 0 ≤ (gs.map W.τ).sum :=
-            List.sum_nonneg fun x hx => by obtain ⟨G, hG, rfl⟩ := List.mem_map.mp hx; exact hnn G
-              (List.mem_cons_of_mem _ hG)
+            List.sum_nonneg fun x hx => by
+              obtain ⟨G, hG, rfl⟩ := List.mem_map.mp hx
+              exact hnn G (List.mem_cons_of_mem _ hG)
           linarith
         · have h1 := ih hmem' (fun G hG => hnn G (List.mem_cons_of_mem _ hG))
           linarith [hnn g List.mem_cons_self]
@@ -339,8 +339,12 @@ private theorem applyContacts_euler_aux (nv0 : ℕ) {C : List ℕ} {cs : List (�
             List.mem_append_left _ (mem_arcSlice_of_range' (by omega) hk_le hk)⟩
       · exact hr8 k hk (by omega) hle
     · intro u hu; apply hr9; exact List.mem_append_left _ (List.mem_append_left _ hu)
-    · intro sh hsh; apply hr10; dsimp only [holesAcc']; split; exact hsh; exact List.mem_append_left
-      _ hsh
+    · intro sh hsh
+      apply hr10
+      dsimp only [holesAcc']
+      split
+      · exact hsh
+      · exact List.mem_append_left _ hsh
     · intro u h1 h2
       by_cases hu : u < nextV + p
       · exact hr9 u (List.mem_append_left _ (List.mem_append_right _ (mem_freshRange_iff.mpr ⟨h1,
@@ -381,11 +385,16 @@ private theorem validPeelSpecsAux_props {maxFace maxVerts : ℕ} {P : PeelState}
           obtain ⟨h1, h2, h3⟩ := ih hsp'
           rw [List.mem_range] at hdci
           refine ⟨?_, ?_, ?_⟩
-          · intro c hc; rcases List.mem_cons.mp hc with rfl | hct; omega; exact h1 c hct
+          · intro c hc
+            rcases List.mem_cons.mp hc with rfl | hct
+            · omega
+            · exact h1 c hct
           · simp only [List.map_cons, List.pairwise_cons, List.mem_map]
             exact ⟨fun a ⟨c, hc, ha⟩ => ha ▸ h3 c hc, h2⟩
-          · intro c hc; rcases List.mem_cons.mp hc with rfl | hct; omega; exact Nat.lt_trans (by
-            omega) (h3 c hct)
+          · intro c hc
+            rcases List.mem_cons.mp hc with rfl | hct
+            · omega
+            · exact Nat.lt_trans (by omega) (h3 c hct)
       · cases hco
 
 private theorem peel_step_euler_cover {maxFace maxVerts : ℕ} {P P' : PeelState}
@@ -407,7 +416,9 @@ private theorem peel_step_euler_cover {maxFace maxVerts : ℕ} {P P' : PeelState
   have hC : rotateList (P.holes.getD 0 []) 0 = h₀ := by
     rw [hph]; simp only [List.getD_cons_zero, rotateList]
     have hne0 : (h₀.length == 0) = false := by
-      cases hb : (h₀.length == 0); rfl; exact absurd (beq_iff_eq.mp hb) (by omega)
+      cases hb : (h₀.length == 0) with
+      | false => rfl
+      | true => exact absurd (beq_iff_eq.mp hb) (by omega)
     simp [hne0]
   rw [hC] at hsp
   obtain ⟨hcs_lt, hcs_inc, hcs_gt⟩ := validPeelSpecsAux_props hsp
@@ -471,8 +482,12 @@ private theorem peel_step_euler_cover {maxFace maxVerts : ℕ} {P P' : PeelState
       · by_cases hkle : k ≤ res.1
         · rcases hcov k hk (by omega) hkle with hf | ⟨sh, hsh, hvsh⟩
           · exact Or.inl (List.mem_append_left _ hf)
-          · right; refine ⟨sh, ?_, hvsh⟩; dsimp only [subHoles]; split; exact hsh; exact
-            List.mem_append_left _ hsh
+          · right
+            refine ⟨sh, ?_, hvsh⟩
+            dsimp only [subHoles]
+            split
+            · exact hsh
+            · exact List.mem_append_left _ hsh
         · have hne_skip : ¬(sp.pClose == 0 && h₀.length == res.1 + 1) = true := by
             simp only [Bool.and_eq_true, beq_iff_eq]; omega
           right; refine ⟨arcSlice h₀ res.1 h₀.length ++ (freshRange res.2.1 sp.pClose).reverse, ?_,
@@ -496,6 +511,190 @@ private theorem list_sum_map_len_flatten {α : Type*} (ls : List (List α)) :
   induction ls with
   | nil => simp
   | cons a rest ih => simp [List.flatten_cons, List.length_append, ih]
+
+private theorem hole_partition_empty {L : fgraph ℕ} {hL : GoodList L}
+    (hUniq : AllUniq L) (hRest : StaticIsRestricted (HL L hL))
+    (P : PeelState) (φ : ℕ → ℕ) (hemb : Embeds P L hL φ) (hnil : P.holes = []) :
+      ∃ (H_faces : List (List (List ℕ))) (H_int : List (List ℕ)),
+        H_faces.length = P.holes.length ∧
+        H_int.length = P.holes.length ∧
+        (unplacedFaces P φ L).Perm H_faces.flatten ∧
+        H_int.flatten.Nodup ∧
+        (∀ x ∈ H_int.flatten, x ∈ vertsF L ∧ ∀ v < P.nv, φ v ≠ x) ∧
+        (∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (hj'' : j < H_int.length),
+          ((H_faces[j]'hj').map (fun F => F.length - 2)).sum =
+            ((P.holes[j]'hj).length - 2) + 2 * (H_int[j]'hj'').length) ∧
+        (∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (v : ℕ), v ∈ P.holes[j]'hj →
+          ∃ F ∈ H_faces[j]'hj', φ v ∈ F) ∧
+        (∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (F : List ℕ), F ∈
+          H_faces[j]'hj' →
+          ∀ v < P.nv, φ v ∈ F → v ∈ P.holes[j]'hj) ∧
+        (∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (hj'' : j < H_int.length)
+          (F : List ℕ), F ∈ H_faces[j]'hj' → ∀ x ∈ F, x ∈ (P.holes[j]'hj).map φ ∨ x ∈ H_int[j]'hj'')
+            := by
+  obtain ⟨_, hunp, _⟩ := holes_nil_all_placed hUniq hRest hemb hnil
+  exact ⟨[], [], by simp [hnil], by simp [hnil], by simp [hunp], by simp,
+    fun _ h => by simp at h,
+    fun j hj => by simp [hnil] at hj,
+    fun j hj => by simp [hnil] at hj,
+    fun j hj => by simp [hnil] at hj,
+    fun j hj => by simp [hnil] at hj⟩
+
+-- Sum the Euler count over the subholes of the expanded hole.
+private theorem sum_subholes_euler {P' : PeelState} {rest subHoles : List (List ℕ)}
+    (hP'_hol : P'.holes = rest ++ subHoles)
+    {H' : List (List (List ℕ))} {I' : List (List ℕ)}
+    (hH'_len : H'.length = P'.holes.length) (hI'_len : I'.length = P'.holes.length)
+    (hI'_eul : ∀ (j : ℕ) (hj : j < P'.holes.length) (hj' : j < H'.length)
+      (hj'' : j < I'.length),
+      ((H'[j]'hj').map (fun F => F.length - 2)).sum =
+        ((P'.holes[j]'hj).length - 2) + 2 * (I'[j]'hj'').length) :
+    let H_sub := H'.drop rest.length
+    let I_sub := I'.drop rest.length
+    (H_sub.map fun l => (l.map fun F => F.length - 2).sum).sum =
+        (subHoles.map fun sh => sh.length - 2).sum + 2 * (I_sub.map List.length).sum := by
+  intro H_sub I_sub
+  have hH_sub_len : H_sub.length = subHoles.length := by
+    rw [List.length_drop, hH'_len, hP'_hol, List.length_append]
+    omega
+  have hI_sub_len : I_sub.length = subHoles.length := by
+    rw [List.length_drop, hI'_len, hP'_hol, List.length_append]
+    omega
+  have hcongr : ∀ (k : ℕ), k ≤ subHoles.length →
+      ((H_sub.take k).map fun l => (l.map fun F => F.length - 2).sum).sum =
+      ((subHoles.take k).map fun sh => sh.length - 2).sum + 2 * ((I_sub.take k).map
+        List.length).sum := by
+    intro k; induction k with
+    | zero => intros; simp
+    | succ k ihk =>
+      intro hks
+      have h1 : H_sub.take (k + 1) = H_sub.take k ++ [H_sub[k]'(by omega)] :=
+        List.take_succ_eq_append_getElem (by omega)
+      have h2 : subHoles.take (k + 1) = subHoles.take k ++ [subHoles[k]'(by omega)] :=
+        List.take_succ_eq_append_getElem (by omega)
+      have h3 : I_sub.take (k + 1) = I_sub.take k ++ [I_sub[k]'(by omega)] :=
+        List.take_succ_eq_append_getElem (by omega)
+      rw [h1, h2, h3]; simp only [List.map_append, List.sum_append, List.map_singleton,
+        List.sum_singleton]
+      have hprev := ihk (by omega)
+      have hcur := hI'_eul (rest.length + k)
+        (by rw [hP'_hol, List.length_append]; omega)
+        (by rw [hH'_len, hP'_hol, List.length_append]; omega)
+        (by rw [hI'_len, hP'_hol, List.length_append]; omega)
+      have hHindex : rest.length + k < H'.length := by
+        rw [hH'_len, hP'_hol, List.length_append]
+        omega
+      have hIindex : rest.length + k < I'.length := by
+        rw [hI'_len, hP'_hol, List.length_append]
+        omega
+      have hgeH : H_sub[k]'(by omega) = H'[rest.length + k]'hHindex :=
+        List.getElem_drop
+      have hgeI : I_sub[k]'(by omega) = I'[rest.length + k]'hIindex :=
+        List.getElem_drop
+      have hgeS : P'.holes[rest.length + k]'(by rw [hP'_hol, List.length_append]; omega)
+        = subHoles[k]'(by omega) := by
+        simp [hP'_hol, List.getElem_append_right (Nat.le_add_right rest.length k)]
+      rw [hgeH, hgeI]; rw [hgeS] at hcur; omega
+  simpa [List.take_of_length_le (Nat.le_of_eq hH_sub_len),
+         List.take_of_length_le (Nat.le_of_eq hI_sub_len)] using hcongr subHoles.length
+           (le_refl _)
+
+-- Reassemble the faces and interior vertices removed from the expanded hole.
+private theorem reassemble_hole_partition {L : fgraph ℕ} {hL : GoodList L}
+    (hUniq : AllUniq L) {P P' : PeelState} {φ φ' : ℕ → ℕ}
+    (hemb : Embeds P L hL φ) (hemb' : Embeds P' L hL φ')
+    (hφ_eq : ∀ v < P.nv, φ' v = φ v) (hnv_le : P.nv ≤ P'.nv)
+    {h₀ newFace : List ℕ} {rest subHoles : List (List ℕ)}
+    (hph : P.holes = h₀ :: rest) (hP'_fin : P'.finals = newFace :: P.finals)
+    (hP'_hol : P'.holes = rest ++ subHoles)
+    {H' : List (List (List ℕ))} {I' : List (List ℕ)}
+    (hH'_len : H'.length = P'.holes.length) (hI'_len : I'.length = P'.holes.length)
+    (hH'_perm : (unplacedFaces P' φ' L).Perm H'.flatten) (hI'_nd : I'.flatten.Nodup)
+    (hI'_disj : ∀ x ∈ I'.flatten, x ∈ vertsF L ∧ ∀ v < P'.nv, φ' v ≠ x) :
+    let F₀ := faceOfFinal P' L φ' newFace
+    let H_rest := H'.take rest.length
+    let H_sub := H'.drop rest.length
+    let I_rest := I'.take rest.length
+    let I_sub := I'.drop rest.length
+    let freshImg := (freshRange P.nv (P'.nv - P.nv)).map φ'
+    let faces := (F₀ :: H_sub.flatten) :: H_rest
+    let interiors := (freshImg ++ I_sub.flatten) :: I_rest
+    faces.length = P.holes.length ∧ interiors.length = P.holes.length ∧
+      (unplacedFaces P φ L).Perm faces.flatten ∧ interiors.flatten.Nodup ∧
+      (∀ x ∈ interiors.flatten, x ∈ vertsF L ∧ ∀ v < P.nv, φ v ≠ x) := by
+  intro F₀ H_rest H_sub I_rest I_sub freshImg faces interiors
+  have hH'_split : H' = H_rest ++ H_sub := (List.take_append_drop rest.length H').symm
+  have hI'_split : I' = I_rest ++ I_sub := (List.take_append_drop rest.length I').symm
+  have hH_rest_len : H_rest.length = rest.length := by
+    rw [List.length_take, hH'_len, hP'_hol, List.length_append]
+    omega
+  have hI_rest_len : I_rest.length = rest.length := by
+    rw [List.length_take, hI'_len, hP'_hol, List.length_append]
+    omega
+  have hunp_perm : (unplacedFaces P φ L).Perm (F₀ :: unplacedFaces P' φ' L) := by
+    have hp1 := perm_L_finals_unplaced hUniq hemb
+    have hp2 := perm_L_finals_unplaced hUniq hemb'
+    have hfin_eq : P'.finals.map (faceOfFinal P' L φ') = F₀ :: P.finals.map (faceOfFinal P L
+      φ) := by
+      rw [hP'_fin, List.map_cons]; congr 1
+      apply List.map_congr_left; intro f hf
+      have hmf : f.map φ' = f.map φ := List.map_congr_left fun u hu => hφ_eq u
+        (hemb.finals_verts f hf u hu)
+      obtain ⟨hFL1, hc1⟩ := faceOfFinal_spec hemb' (by
+        rw [hP'_fin]
+        exact List.mem_cons_of_mem _ hf)
+      obtain ⟨hFL2, hc2⟩ := faceOfFinal_spec hemb hf
+      rw [hmf] at hc1
+      exact cong_eq_of_allUniq hL hUniq hFL1 hFL2 (cong_trans (cong_sym hc1) hc2)
+    rw [hfin_eq, List.cons_append] at hp2
+    exact (List.perm_append_left_iff _).mp (hp1.symm.trans (hp2.trans List.perm_middle.symm))
+  have hfr_nd : freshImg.Nodup := by
+    have hnd_r : (freshRange P.nv (P'.nv - P.nv)).Nodup := by
+      unfold freshRange
+      exact List.Nodup.map (fun a b h => by omega) List.nodup_range
+    exact List.Nodup.map_on (fun a ha b hb hab => by
+      have ha' := freshRange_lt' ha; have hb' := freshRange_lt' hb
+      exact hemb'.inj (show a < P'.nv by omega) (show b < P'.nv by omega) hab) hnd_r
+  have hflat_perm : ((freshImg ++ I_sub.flatten) :: I_rest).flatten.Perm (freshImg ++
+    I'.flatten) := by
+    simp only [List.flatten_cons, List.append_assoc]
+    refine List.Perm.append_left freshImg ?_
+    rw [hI'_split, List.flatten_append]; exact List.perm_append_comm
+  change ((F₀ :: H_sub.flatten) :: H_rest).length = P.holes.length ∧
+    ((freshImg ++ I_sub.flatten) :: I_rest).length = P.holes.length ∧
+      (unplacedFaces P φ L).Perm ((F₀ :: H_sub.flatten) :: H_rest).flatten ∧
+      ((freshImg ++ I_sub.flatten) :: I_rest).flatten.Nodup ∧
+      (∀ x ∈ ((freshImg ++ I_sub.flatten) :: I_rest).flatten,
+        x ∈ vertsF L ∧ ∀ v < P.nv, φ v ≠ x)
+  rw [hph]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · simp [hH_rest_len]
+  · simp [hI_rest_len]
+  · refine hunp_perm.trans ?_
+    simp only [List.flatten_cons, List.cons_append]
+    refine List.Perm.cons F₀ (hH'_perm.trans ?_)
+    rw [hH'_split, List.flatten_append]; exact List.perm_append_comm
+  · refine (List.Perm.nodup_iff hflat_perm).mpr ?_
+    rw [List.nodup_append]
+    refine ⟨hfr_nd, hI'_nd, fun x hxF y hyI hxy => ?_⟩
+    obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hxF
+    exact (hI'_disj y hyI).2 u (by have := freshRange_lt' hu; omega) hxy
+  · intro x hx
+    rcases List.mem_append.mp (hflat_perm.subset hx) with hxF | hxI
+    · obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hxF
+      have hult : u < P'.nv := by have := freshRange_lt' hu; omega
+      have huge : P.nv ≤ u := freshRange_ge' hu
+      refine ⟨mem_vertsF_of_lt_nv hemb' hult, fun v hv hEq => ?_⟩
+      have hEq' : φ' v = φ' u := by rw [hφ_eq v hv]; exact hEq
+      have := hemb'.inj (show v < P'.nv by omega) hult hEq'; omega
+    · obtain ⟨hxv, hxne⟩ := hI'_disj x hxI
+      exact ⟨hxv, fun v hv hEq => hxne v (by omega) (by rw [hφ_eq v hv]; exact hEq)⟩
+
+private theorem placed_darts_length_le {L : fgraph ℕ} {hL : GoodList L}
+    {P : PeelState} {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) :
+    (placedDarts P φ).length ≤ (listOfDarts L).length :=
+  List.Subperm.length_le (List.subperm_of_subset hemb.finals_darts_nodup
+    (fun _ h => placedDarts_subset_listOfDarts hemb h))
 
 private theorem hole_partition_euler_aux
     {maxFace maxVerts : ℕ} {L : fgraph ℕ} {hL : GoodList L}
@@ -523,54 +722,24 @@ private theorem hole_partition_euler_aux
         (∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (hj'' : j < H_int.length)
           (F : List ℕ), F ∈ H_faces[j]'hj' → ∀ x ∈ F, x ∈ (P.holes[j]'hj).map φ ∨ x ∈ H_int[j]'hj'')
             := by
-  have hbase : ∀ (P : PeelState) (φ : ℕ → ℕ), Embeds P L hL φ → P.holes = [] →
-      ∃ (H_faces : List (List (List ℕ))) (H_int : List (List ℕ)),
-        H_faces.length = P.holes.length ∧
-        H_int.length = P.holes.length ∧
-        (unplacedFaces P φ L).Perm H_faces.flatten ∧
-        H_int.flatten.Nodup ∧
-        (∀ x ∈ H_int.flatten, x ∈ vertsF L ∧ ∀ v < P.nv, φ v ≠ x) ∧
-        (∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (hj'' : j < H_int.length),
-          ((H_faces[j]'hj').map (fun F => F.length - 2)).sum =
-            ((P.holes[j]'hj).length - 2) + 2 * (H_int[j]'hj'').length) ∧
-        (∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (v : ℕ), v ∈ P.holes[j]'hj →
-          ∃ F ∈ H_faces[j]'hj', φ v ∈ F) ∧
-        (∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (F : List ℕ), F ∈
-          H_faces[j]'hj' →
-          ∀ v < P.nv, φ v ∈ F → v ∈ P.holes[j]'hj) ∧
-        (∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (hj'' : j < H_int.length)
-          (F : List ℕ), F ∈ H_faces[j]'hj' → ∀ x ∈ F, x ∈ (P.holes[j]'hj).map φ ∨ x ∈ H_int[j]'hj'')
-            := by
-    intro P φ hemb hnil
-    obtain ⟨_, hunp, _⟩ := holes_nil_all_placed hUniq hRest hemb hnil
-    exact ⟨[], [], by simp [hnil], by simp [hnil], by simp [hunp], by simp,
-      fun _ h => by simp at h,
-      fun j hj => by simp [hnil] at hj,
-      fun j hj => by simp [hnil] at hj,
-      fun j hj => by simp [hnil] at hj,
-      fun j hj => by simp [hnil] at hj⟩
   intro rem; induction rem with
   | zero =>
     intro P φ hemb hrem0
     by_cases hnil : P.holes = []
-    · exact hbase P φ hemb hnil
+    · exact hole_partition_empty hUniq hRest P φ hemb hnil
     · exfalso
       have hidx : 0 < P.holes.length := List.length_pos_of_ne_nil hnil
       obtain ⟨P', _, φ', _, hemb', hgt⟩ := staticPeel_step hUniq hGN hRest hemb hmaxF hmaxV hidx 0
-      have hle' : (placedDarts P' φ').length ≤ (listOfDarts L).length :=
-        List.Subperm.length_le (List.subperm_of_subset hemb'.finals_darts_nodup (fun _ h =>
-          placedDarts_subset_listOfDarts hemb' h))
+      have hle' := placed_darts_length_le hemb'
       omega
   | succ rem ih =>
     intro P φ hemb hrem
     by_cases hnil : P.holes = []
-    · exact hbase P φ hemb hnil
+    · exact hole_partition_empty hUniq hRest P φ hemb hnil
     · have hidx : 0 < P.holes.length := List.length_pos_of_ne_nil hnil
       obtain ⟨P', hP'_mem, φ', hφ_eq, hemb', hgt⟩ := staticPeel_step hUniq hGN hRest hemb hmaxF
         hmaxV hidx 0
-      have hle' : (placedDarts P' φ').length ≤ (listOfDarts L).length :=
-        List.Subperm.length_le (List.subperm_of_subset hemb'.finals_darts_nodup (fun _ h =>
-          placedDarts_subset_listOfDarts hemb' h))
+      have hle' := placed_darts_length_le hemb'
       obtain ⟨H', I', hH'_len, hI'_len, hH'_perm, hI'_nd, hI'_disj, hI'_eul, hH'_cov, hH'_own,
         hH'_vert⟩ :=
         ih P' φ' hemb' (by omega)
@@ -592,8 +761,6 @@ private theorem hole_partition_euler_aux
         let I_rest := I'.take rest.length
         let I_sub := I'.drop rest.length
         let freshImg := (freshRange P.nv (P'.nv - P.nv)).map φ'
-        have hH'_split : H' = H_rest ++ H_sub := (List.take_append_drop rest.length H').symm
-        have hI'_split : I' = I_rest ++ I_sub := (List.take_append_drop rest.length I').symm
         have hH_rest_len : H_rest.length = rest.length := by
           rw [List.length_take, hH'_len, hP'_hol, List.length_append]; omega
         have hI_rest_len : I_rest.length = rest.length := by
@@ -602,57 +769,12 @@ private theorem hole_partition_euler_aux
           rw [List.length_drop, hH'_len, hP'_hol, List.length_append]; omega
         have hI_sub_len : I_sub.length = subHoles.length := by
           rw [List.length_drop, hI'_len, hP'_hol, List.length_append]; omega
-        have hunp_perm : (unplacedFaces P φ L).Perm (F₀ :: unplacedFaces P' φ' L) := by
-          have hp1 := perm_L_finals_unplaced hUniq hemb
-          have hp2 := perm_L_finals_unplaced hUniq hemb'
-          have hfin_eq : P'.finals.map (faceOfFinal P' L φ') = F₀ :: P.finals.map (faceOfFinal P L
-            φ) := by
-            rw [hP'_fin, List.map_cons]; congr 1
-            apply List.map_congr_left; intro f hf
-            have hmf : f.map φ' = f.map φ := List.map_congr_left fun u hu => hφ_eq u
-              (hemb.finals_verts f hf u hu)
-            obtain ⟨hFL1, hc1⟩ := faceOfFinal_spec hemb' (by rw [hP'_fin]; exact
-              List.mem_cons_of_mem _ hf)
-            obtain ⟨hFL2, hc2⟩ := faceOfFinal_spec hemb hf
-            rw [hmf] at hc1
-            exact cong_eq_of_allUniq hL hUniq hFL1 hFL2 (cong_trans (cong_sym hc1) hc2)
-          rw [hfin_eq, List.cons_append] at hp2
-          exact (List.perm_append_left_iff _).mp (hp1.symm.trans (hp2.trans List.perm_middle.symm))
-        have hfr_nd : freshImg.Nodup := by
-          have hnd_r : (freshRange P.nv (P'.nv - P.nv)).Nodup := by
-            unfold freshRange
-            exact List.Nodup.map (fun a b h => by omega) List.nodup_range
-          exact List.Nodup.map_on (fun a ha b hb hab => by
-            have ha' := freshRange_lt' ha; have hb' := freshRange_lt' hb
-            exact hemb'.inj (show a < P'.nv by omega) (show b < P'.nv by omega) hab) hnd_r
-        have hflat_perm : ((freshImg ++ I_sub.flatten) :: I_rest).flatten.Perm (freshImg ++
-          I'.flatten) := by
-          simp only [List.flatten_cons, List.append_assoc]
-          refine List.Perm.append_left freshImg ?_
-          rw [hI'_split, List.flatten_append]; exact List.perm_append_comm
+        obtain ⟨hfaces_len, hint_len, hfaces_perm, hint_nd, hint_disj⟩ :=
+          reassemble_hole_partition hUniq hemb hemb' hφ_eq hnv_le hph hP'_fin hP'_hol hH'_len
+            hI'_len hH'_perm hI'_nd hI'_disj
+        rw [hph] at hfaces_len hint_len
         refine ⟨(F₀ :: H_sub.flatten) :: H_rest, (freshImg ++ I_sub.flatten) :: I_rest,
-          ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-        · simp [hH_rest_len]
-        · simp [hI_rest_len]
-        · refine hunp_perm.trans ?_
-          simp only [List.flatten_cons, List.cons_append]
-          refine List.Perm.cons F₀ (hH'_perm.trans ?_)
-          rw [hH'_split, List.flatten_append]; exact List.perm_append_comm
-        · refine (List.Perm.nodup_iff hflat_perm).mpr ?_
-          rw [List.nodup_append]
-          refine ⟨hfr_nd, hI'_nd, fun x hxF y hyI hxy => ?_⟩
-          obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hxF
-          exact (hI'_disj y hyI).2 u (by have := freshRange_lt' hu; omega) hxy
-        · intro x hx
-          rcases List.mem_append.mp (hflat_perm.subset hx) with hxF | hxI
-          · obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hxF
-            have hult : u < P'.nv := by have := freshRange_lt' hu; omega
-            have huge : P.nv ≤ u := freshRange_ge' hu
-            refine ⟨mem_vertsF_of_lt_nv hemb' hult, fun v hv hEq => ?_⟩
-            have hEq' : φ' v = φ' u := by rw [hφ_eq v hv]; exact hEq
-            have := hemb'.inj (show v < P'.nv by omega) hult hEq'; omega
-          · obtain ⟨hxv, hxne⟩ := hI'_disj x hxI
-            exact ⟨hxv, fun v hv hEq => hxne v (by omega) (by rw [hφ_eq v hv]; exact hEq)⟩
+          hfaces_len, hint_len, hfaces_perm, hint_nd, hint_disj, ?_, ?_, ?_, ?_⟩
         · intro j hj hj' hj''
           cases j with
           | zero =>
@@ -660,39 +782,8 @@ private theorem hole_partition_euler_aux
               list_sum_map_sub_flatten, List.length_append, list_sum_map_len_flatten]
             have hfl : freshImg.length = P'.nv - P.nv := by simp [freshImg, freshRange_length]
             have hsum_eq : (H_sub.map fun l => (l.map fun F => F.length - 2).sum).sum =
-                (subHoles.map fun sh => sh.length - 2).sum + 2 * (I_sub.map List.length).sum := by
-              have hcongr : ∀ (k : ℕ), k ≤ subHoles.length →
-                  ((H_sub.take k).map fun l => (l.map fun F => F.length - 2).sum).sum =
-                  ((subHoles.take k).map fun sh => sh.length - 2).sum + 2 * ((I_sub.take k).map
-                    List.length).sum := by
-                intro k; induction k with
-                | zero => intros; simp
-                | succ k ihk =>
-                  intro hks
-                  have h1 : H_sub.take (k + 1) = H_sub.take k ++ [H_sub[k]'(by omega)] :=
-                    List.take_succ_eq_append_getElem (by omega)
-                  have h2 : subHoles.take (k + 1) = subHoles.take k ++ [subHoles[k]'(by omega)] :=
-                    List.take_succ_eq_append_getElem (by omega)
-                  have h3 : I_sub.take (k + 1) = I_sub.take k ++ [I_sub[k]'(by omega)] :=
-                    List.take_succ_eq_append_getElem (by omega)
-                  rw [h1, h2, h3]; simp only [List.map_append, List.sum_append, List.map_singleton,
-                    List.sum_singleton]
-                  have hprev := ihk (by omega)
-                  have hcur := hI'_eul (rest.length + k) (by rw [hP'_hol, List.length_append];
-                    omega)
-                    (by rw [hH'_len, hP'_hol, List.length_append]; omega)
-                    (by rw [hI'_len, hP'_hol, List.length_append]; omega)
-                  have hgeH : H_sub[k]'(by omega) = H'[rest.length + k]'(by rw [hH'_len, hP'_hol,
-                    List.length_append]; omega) := List.getElem_drop
-                  have hgeI : I_sub[k]'(by omega) = I'[rest.length + k]'(by rw [hI'_len, hP'_hol,
-                    List.length_append]; omega) := List.getElem_drop
-                  have hgeS : P'.holes[rest.length + k]'(by rw [hP'_hol, List.length_append]; omega)
-                    = subHoles[k]'(by omega) := by
-                    simp [hP'_hol, List.getElem_append_right (Nat.le_add_right rest.length k)]
-                  rw [hgeH, hgeI]; rw [hgeS] at hcur; omega
-              simpa [List.take_of_length_le (Nat.le_of_eq hH_sub_len),
-                     List.take_of_length_le (Nat.le_of_eq hI_sub_len)] using hcongr subHoles.length
-                       (le_refl _)
+                (subHoles.map fun sh => sh.length - 2).sum + 2 * (I_sub.map List.length).sum :=
+              sum_subholes_euler hP'_hol hH'_len hI'_len hI'_eul
             omega
           | succ j' =>
             simp only [List.getElem_cons_succ]
@@ -708,18 +799,19 @@ private theorem hole_partition_euler_aux
             simp only [List.getElem_cons_zero] at hv ⊢
             rcases hcov0 v hv with hvnf | ⟨sh, hsh, hvsh⟩
             · refine ⟨F₀, List.mem_cons_self, ?_⟩
-              have hv_lt : v < P.nv := hemb.holes_verts h₀ (by rw [hph]; exact List.mem_cons_self) v
-                hv
+              have hv_lt : v < P.nv := hemb.holes_verts h₀
+                (by rw [hph]; exact List.mem_cons_self) v hv
               rw [← hφ_eq v hv_lt]; exact (mem_faceOfFinal_iff hemb' hnf_in (by omega)).mpr hvnf
             · obtain ⟨k, hk, rfl⟩ := List.mem_iff_getElem.mp hsh
-              have hk' : rest.length + k < P'.holes.length := by rw [hP'_hol, List.length_append];
+              have hk' : rest.length + k < P'.holes.length := by
+                rw [hP'_hol, List.length_append]
                 omega
               have hv_sh' : v ∈ P'.holes[rest.length + k]'hk' := by
                 simpa [hP'_hol, List.getElem_append_right (Nat.le_add_right rest.length k)] using
                   hvsh
               obtain ⟨F, hFH', hFv⟩ := hH'_cov (rest.length + k) hk' (by omega) v hv_sh'
-              have hv_lt : v < P.nv := hemb.holes_verts h₀ (by rw [hph]; exact List.mem_cons_self) v
-                hv
+              have hv_lt : v < P.nv := hemb.holes_verts h₀
+                (by rw [hph]; exact List.mem_cons_self) v hv
               rw [hφ_eq v hv_lt] at hFv
               refine ⟨F, List.mem_cons_of_mem _ (List.mem_flatten.mpr ⟨H'[rest.length + k]'(by
                 omega), ?_, hFH'⟩), hFv⟩
@@ -729,11 +821,13 @@ private theorem hole_partition_euler_aux
             simp only [List.getElem_cons_succ] at hv ⊢
             have hj'_rest : j' < rest.length := by simp at hj; omega
             have hj'_P' : j' < P'.holes.length := by rw [hP'_hol, List.length_append]; omega
-            have hv' : v ∈ P'.holes[j']'hj'_P' := by simpa [hP'_hol, List.getElem_append_left
-              hj'_rest] using hv
+            have hv' : v ∈ P'.holes[j']'hj'_P' := by
+              simpa [hP'_hol, List.getElem_append_left hj'_rest] using hv
             obtain ⟨F, hFH', hFv⟩ := hH'_cov j' hj'_P' (by omega) v hv'
-            have hv_lt : v < P.nv := hemb.holes_verts _ (by rw [hph]; exact List.mem_cons_of_mem _
-              (List.getElem_mem hj'_rest)) v hv
+            have hr : rest[j'] ∈ P.holes := by
+              rw [hph]
+              exact List.mem_cons_of_mem _ (List.getElem_mem hj'_rest)
+            have hv_lt : v < P.nv := hemb.holes_verts _ hr v hv
             rw [hφ_eq v hv_lt] at hFv
             exact ⟨F, by simpa [H_rest, List.getElem_take] using hFH', hFv⟩
         · intro j hj hj' F hF v hv hFv
@@ -741,20 +835,25 @@ private theorem hole_partition_euler_aux
           | zero =>
             simp only [List.getElem_cons_zero] at hF ⊢
             rcases List.mem_cons.mp hF with rfl | hFsub
-            · have hvnf : v ∈ newFace := (mem_faceOfFinal_iff hemb' hnf_in (by omega)).mp (by rwa
-              [hφ_eq v hv])
-              rcases hnf_v v hvnf with hvh0 | hge; exact hvh0; omega
+            · have hvnf : v ∈ newFace := (mem_faceOfFinal_iff hemb' hnf_in (by omega)).mp (by
+                rwa [hφ_eq v hv])
+              rcases hnf_v v hvnf with hvh0 | hge
+              · exact hvh0
+              · omega
             · obtain ⟨L_sh, hL_sh, hFL_sh⟩ := List.mem_flatten.mp hFsub
               obtain ⟨k, hk_sub, rfl⟩ := List.mem_iff_getElem.mp hL_sh
-              have hk_P' : rest.length + k < P'.holes.length := by rw [hP'_hol, List.length_append];
+              have hk_P' : rest.length + k < P'.holes.length := by
+                rw [hP'_hol, List.length_append]
                 omega
-              have hF_in' : F ∈ H'[rest.length + k]'(by omega) := by simpa [H_sub,
-                List.getElem_drop] using hFL_sh
-              have hv_sh := hH'_own (rest.length + k) hk_P' (by omega) F hF_in' v (by omega) (by rwa
-                [hφ_eq v hv])
+              have hF_in' : F ∈ H'[rest.length + k]'(by omega) := by
+                simpa [H_sub, List.getElem_drop] using hFL_sh
+              have hv_sh := hH'_own (rest.length + k) hk_P' (by omega) F hF_in' v
+                (by omega) (by rwa [hφ_eq v hv])
               have hsh_mem : P'.holes[rest.length + k]'hk_P' ∈ subHoles := by
                 simp [hP'_hol, List.getElem_append_right (Nat.le_add_right rest.length k)]
-              rcases hsh_v _ hsh_mem v hv_sh with hvh0 | hge; exact hvh0; omega
+              rcases hsh_v _ hsh_mem v hv_sh with hvh0 | hge
+              · exact hvh0
+              · omega
           | succ j' =>
             simp only [List.getElem_cons_succ] at hF ⊢
             have hj'_rest : j' < rest.length := by simp at hj; omega
@@ -773,28 +872,33 @@ private theorem hole_partition_euler_aux
               rw [hrn, List.mem_rotate] at hx
               obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hx
               rcases hnf_v u hu with hvh0 | hge
-              · left; exact List.mem_map.mpr ⟨u, hvh0, (hφ_eq u (hemb.holes_verts h₀ (by rw [hph];
-                exact List.mem_cons_self) u hvh0)).symm⟩
+              · left
+                have hu_old : u < P.nv :=
+                  hemb.holes_verts h₀ (by rw [hph]; exact List.mem_cons_self) u hvh0
+                exact List.mem_map.mpr ⟨u, hvh0, (hφ_eq u hu_old).symm⟩
               · right; apply List.mem_append_left
-                exact List.mem_map.mpr ⟨u, mem_freshRange_iff.mpr ⟨hge, by have :=
-                  hemb'.finals_verts newFace hnf_in u hu; omega⟩, rfl⟩
+                have hu' := hemb'.finals_verts newFace hnf_in u hu
+                exact List.mem_map.mpr ⟨u, mem_freshRange_iff.mpr ⟨hge, by omega⟩, rfl⟩
             · obtain ⟨L_sh, hL_sh, hFL_sh⟩ := List.mem_flatten.mp hFsub
               obtain ⟨k, hk_sub, rfl⟩ := List.mem_iff_getElem.mp hL_sh
-              have hk_P' : rest.length + k < P'.holes.length := by rw [hP'_hol, List.length_append];
+              have hk_P' : rest.length + k < P'.holes.length := by
+                rw [hP'_hol, List.length_append]
                 omega
-              have hF_in' : F ∈ H'[rest.length + k]'(by omega) := by simpa [H_sub,
-                List.getElem_drop] using hFL_sh
+              have hF_in' : F ∈ H'[rest.length + k]'(by omega) := by
+                simpa [H_sub, List.getElem_drop] using hFL_sh
               rcases hH'_vert (rest.length + k) hk_P' (by omega) (by omega) F hF_in' x hx with hmap
                 | hIin
               · obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hmap
                 have hsh_mem : P'.holes[rest.length + k]'hk_P' ∈ subHoles := by
                   simp [hP'_hol, List.getElem_append_right (Nat.le_add_right rest.length k)]
                 rcases hsh_v _ hsh_mem u hu with hvh0 | hge
-                · left; exact List.mem_map.mpr ⟨u, hvh0, (hφ_eq u (hemb.holes_verts h₀ (by rw [hph];
-                  exact List.mem_cons_self) u hvh0)).symm⟩
+                · left
+                  have hu_old : u < P.nv :=
+                    hemb.holes_verts h₀ (by rw [hph]; exact List.mem_cons_self) u hvh0
+                  exact List.mem_map.mpr ⟨u, hvh0, (hφ_eq u hu_old).symm⟩
                 · right; apply List.mem_append_left
-                  exact List.mem_map.mpr ⟨u, mem_freshRange_iff.mpr ⟨hge, by have :=
-                    hemb'.holes_verts _ (List.getElem_mem hk_P') u hu; omega⟩, rfl⟩
+                  have hu' := hemb'.holes_verts _ (List.getElem_mem hk_P') u hu
+                  exact List.mem_map.mpr ⟨u, mem_freshRange_iff.mpr ⟨hge, by omega⟩, rfl⟩
               · right; apply List.mem_append_right
                 refine List.mem_flatten.mpr ⟨I'[rest.length + k]'(by omega), ?_, hIin⟩
                 have hget : I_sub[k]'(by omega) = I'[rest.length + k]'(by omega) :=
@@ -807,10 +911,12 @@ private theorem hole_partition_euler_aux
             have hF_in' : F ∈ H'[j']'(by omega) := by simpa [H_rest, List.getElem_take] using hF
             rcases hH'_vert j' hj'_P' (by omega) (by omega) F hF_in' x hx with hmap | hIin
             · left; obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hmap
-              have hu_r : u ∈ rest[j']'hj'_rest := by simpa [hP'_hol, List.getElem_append_left
-                hj'_rest] using hu
-              have hu_lt : u < P.nv := hemb.holes_verts _ (by rw [hph]; exact List.mem_cons_of_mem _
-                (List.getElem_mem hj'_rest)) u hu_r
+              have hu_r : u ∈ rest[j']'hj'_rest := by
+                simpa [hP'_hol, List.getElem_append_left hj'_rest] using hu
+              have hr : rest[j'] ∈ P.holes := by
+                rw [hph]
+                exact List.mem_cons_of_mem _ (List.getElem_mem hj'_rest)
+              have hu_lt : u < P.nv := hemb.holes_verts _ hr u hu_r
               exact List.mem_map.mpr ⟨u, hu_r, (hφ_eq u hu_lt).symm⟩
             · right; simpa [I_rest, List.getElem_take] using hIin
 
@@ -998,7 +1104,7 @@ theorem azGetOpt_eq_some {α : Type} {l : List α} {i : ℕ} {a : α}
   | nil => cases h
   | cons x xs ih =>
     cases i with
-    | zero => simp [azGetOpt] at h; exact ⟨by simp, h⟩
+    | zero => exact ⟨by simp, Option.some.inj h⟩
     | succ i' =>
       obtain ⟨hi, heq⟩ := ih h
       exact ⟨by simpa using Nat.succ_lt_succ hi, heq⟩
@@ -1053,7 +1159,10 @@ private theorem azAllLt_spec {nv : ℕ} {l : List ℕ} (h : azAllLt nv l = true)
   | nil => intro _ hv; cases hv
   | cons x xs ih =>
     simp only [azAllLt, Bool.and_eq_true, Nat.blt_eq] at h
-    intro v hv; rcases List.mem_cons.mp hv with rfl | hv'; exact h.1; exact ih h.2 v hv'
+    intro v hv
+    rcases List.mem_cons.mp hv with rfl | hv'
+    · exact h.1
+    · exact ih h.2 v hv'
 
 private theorem azNoAdjEq_spec {l : List ℕ} {first : ℕ} (h : azNoAdjEq l first = true) :
     (∀ (j : ℕ) (hj : j + 1 < l.length), l[j]'(by omega) ≠ l[j + 1]'hj) ∧
@@ -1064,8 +1173,11 @@ private theorem azNoAdjEq_spec {l : List ℕ} {first : ℕ} (h : azNoAdjEq l fir
     cases xs with
     | nil =>
       simp only [azNoAdjEq, Bool.not_eq_true'] at h
-      exact ⟨fun j hj => by simp at hj, fun _ he => by simp at he; rw [he, Nat.beq_refl] at h; exact
-        Bool.noConfusion h⟩
+      refine ⟨fun j hj => by simp at hj, ?_⟩
+      intro _ he
+      change x = first at he
+      rw [he, Nat.beq_refl] at h
+      exact Bool.noConfusion h
     | cons y rest =>
       simp only [azNoAdjEq, Bool.and_eq_true, Bool.not_eq_true'] at h
       obtain ⟨h1, h2⟩ := ih h.2
@@ -1142,8 +1254,10 @@ theorem azEIdx_lt {u v nv : ℕ} (hu : u < nv) (hv : v < nv) (hne : u ≠ v) :
   rcases Nat.lt_or_gt_of_ne hne with hlt | hgt
   · simp only [Nat.ble_eq.mpr (le_of_lt hlt), ↓reduceIte]
     exact hle u v hlt hv
-  · have hb : Nat.ble u v = false := by cases h : Nat.ble u v; rfl; exact absurd (Nat.ble_eq.mp h)
-    (by omega)
+  · have hb : Nat.ble u v = false := by
+      cases h : Nat.ble u v with
+      | false => rfl
+      | true => exact absurd (Nat.ble_eq.mp h) (by omega)
     simp only [hb, Bool.false_eq_true, ↓reduceIte]
     exact hle v u hgt hu
 
@@ -1155,8 +1269,8 @@ theorem azAddFaceVertSlot_mono {v off : ℕ} :
   intro us; induction us with
   | nil =>
     intro j mult a t hit cont hlt hrun
-    simp only [azAddFaceVertSlot, List.filter_nil, List.length_nil, Nat.zero_mul, Nat.add_zero] at
-      hrun ⊢
+    simp only [azAddFaceVertSlot, List.filter_nil, List.length_nil, Nat.zero_mul,
+      Nat.add_zero] at hrun ⊢
     exact ⟨hlt a t hit hrun, hlt a t hit hrun⟩
   | cons u us ih =>
     intro j mult a t hit cont hlt hrun
@@ -1172,8 +1286,10 @@ theorem azAddFaceVertSlot_mono {v off : ℕ} :
       have : t + ((us.filter (fun w => Nat.beq w v)).length + 1) * (mult * azSC) =
           t + mult * azSC + (us.filter (fun w => Nat.beq w v)).length * (mult * azSC) := by ring
       exact ⟨by omega, by omega⟩
-    · have hb : Nat.beq u v = false := by cases h : Nat.beq u v; rfl; exact absurd (Nat.beq_eq.mp h)
-      huv
+    · have hb : Nat.beq u v = false := by
+        cases h : Nat.beq u v with
+        | false => rfl
+        | true => exact absurd (Nat.beq_eq.mp h) huv
       simp only [hb, Bool.false_eq_true, ↓reduceIte] at hrun
       have hlen : ((u :: us).filter (fun w => Nat.beq w v)).length =
           (us.filter (fun w => Nat.beq w v)).length := by simp [hb]
@@ -1216,15 +1332,17 @@ theorem azAddFaceVertSlot_spec {N v off : ℕ} {x : ℕ → ℝ} :
       · rw [hd', hd1]
         simp only [List.zipIdx_cons, List.filter_cons, Nat.beq_eq.mpr huv, ↓reduceIte,
           List.map_cons, List.sum_cons]; ring
-      · simp [huv] at hhf ⊢; exact hhf
-    · have hb : Nat.beq u v = false := by cases h : Nat.beq u v; rfl; exact absurd (Nat.beq_eq.mp h)
-      huv
+      · simpa only [List.mem_cons, huv, eq_self, true_or, or_true] using hhf
+    · have hb : Nat.beq u v = false := by
+        cases h : Nat.beq u v with
+        | false => rfl
+        | true => exact absurd (Nat.beq_eq.mp h) huv
       simp only [hb, Bool.false_eq_true, ↓reduceIte] at hrun
       refine ih (j + 1) mult a t hit cont (by simp only [List.length_cons] at hN; omega) hsl hlt
         (fun a' t' hit' hc hsl' hd' hhf => ?_) hrun
       refine hcont a' t' hit' hc hsl' ?_ ?_
       · rw [hd']; simp [List.zipIdx_cons, hb]
-      · simp [Ne.symm huv] at hhf ⊢; exact hhf
+      · simpa only [List.mem_cons, Ne.symm huv, false_or] using hhf
 
 /-! ## §6 Range Accumulation Helpers -/
 
