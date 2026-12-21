@@ -82,7 +82,7 @@ private theorem square_contains_compact (K : Set (ℝ × ℝ)) (hK : IsCompact K
   · exact (hM _ ⟨p, hp, rfl⟩).trans ((le_max_left _ _).trans hm.le)
   · exact (hN _ ⟨p, hp, rfl⟩).trans ((le_max_right _ _).trans hm.le)
 
- /-- Stabilization yields a compact-open limit by
+/-- Stabilization yields a compact-open limit by
  `ContinuousMap.exists_tendsto_compactOpen_iff_forall`. -/
 theorem airySheetCompositionDomain_exists_limit (q : Sheet × Sheet) (hq : q ∈
   airySheetCompositionDomain) :

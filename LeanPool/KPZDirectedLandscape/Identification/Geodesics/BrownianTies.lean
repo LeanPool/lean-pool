@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.Analysis.Real.Cardinality
 public import LeanPool.KPZDirectedLandscape.Brownian.Tilt.Clipped
 public import LeanPool.KPZDirectedLandscape.Identification.DZ.Assembly.Inputs
 

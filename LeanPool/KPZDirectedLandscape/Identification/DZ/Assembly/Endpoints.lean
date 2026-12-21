@@ -85,13 +85,13 @@ theorem measurable_stationaryMap (y : Fin k → ℝ) : Measurable (stationaryMap
 theorem interpVec_zero (y : Fin k → ℝ) (ω : (Fin k → C(ℝ, ℝ)) × Field × Field) :
     (ω.1, interpVec y 0 ω) = stationaryMap y (ω.1, ω.2.2) := by
   refine Prod.ext rfl (funext fun i => ?_)
-  show interpValue (ω.1 i) ω.2.1 ω.2.2 0 (y i) = _
+  change interpValue (ω.1 i) ω.2.1 ω.2.2 0 (y i) = _
   simp [interpValue, stationaryMap]
 
 theorem interpVec_one (y : Fin k → ℝ) (ω : (Fin k → C(ℝ, ℝ)) × Field × Field) :
     (ω.1, interpVec y 1 ω) = stationaryMap y (ω.1, ω.2.1) := by
   refine Prod.ext rfl (funext fun i => ?_)
-  show interpValue (ω.1 i) ω.2.1 ω.2.2 1 (y i) = _
+  change interpValue (ω.1 i) ω.2.1 ω.2.2 1 (y i) = _
   simp [interpValue, stationaryMap]
 
 theorem tripleLaw_map_interpVec_zero (y : Fin k → ℝ) :

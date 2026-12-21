@@ -8,7 +8,9 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.Identification.DZ.Assembly.Interp
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 import Mathlib.MeasureTheory.Integral.Bochner.Set

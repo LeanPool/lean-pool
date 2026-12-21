@@ -134,9 +134,9 @@ theorem brownian_limit_one_point_eventually
         (show 1 ≤ (n : ℝ) + 1 by linarith [Nat.cast_nonneg (α := ℝ) n]) (show (1 : ℝ) ≤ 3 / 2 by
           norm_num)
     nlinarith [Nat.cast_nonneg (α := ℝ) n]
-  have hs : Summable (fun n : ℕ => K * Real.exp (-c * (n : ℝ))) :=
-    by simpa only [mul_comm] using (Real.summable_exp_nat_mul_iff.mpr (neg_neg_of_pos hc)).mul_left
-      K
+  have hs : Summable (fun n : ℕ => K * Real.exp (-c * (n : ℝ))) := by
+    simpa only [mul_comm] using
+      (Real.summable_exp_nat_mul_iff.mpr (neg_neg_of_pos hc)).mul_left K
   have hsum : (∑' n, P.toMeasure (E n)) ≠ ∞ :=
     (lt_of_le_of_lt (tsum_le_tsum ht) hs.tsum_ofReal_lt_top).ne
   -- No independence is needed to discard the infinitely-often event.

@@ -47,20 +47,26 @@ def strictTimeDurationHomeomorph : X ≃ₜ {v : Fin 4 → ℝ // 0 < v 3} where
     apply Continuous.subtype_mk
     apply continuous_pi
     intro i
-    fin_cases i <;> simp
-    · exact (continuous_apply _).comp continuous_subtype_val
-    · exact (continuous_apply _).comp continuous_subtype_val
-    · exact (continuous_apply _).comp continuous_subtype_val
+    fin_cases i
+    · change Continuous (fun p : X => p.1 0)
+      exact (continuous_apply _).comp continuous_subtype_val
+    · change Continuous (fun p : X => p.1 1)
+      exact (continuous_apply _).comp continuous_subtype_val
+    · change Continuous (fun p : X => p.1 2)
+      exact (continuous_apply _).comp continuous_subtype_val
     · exact ((continuous_apply _).comp continuous_subtype_val).sub
         ((continuous_apply _).comp continuous_subtype_val)
   continuous_invFun := by
     apply Continuous.subtype_mk
     apply continuous_pi
     intro i
-    fin_cases i <;> simp
-    · exact (continuous_apply _).comp continuous_subtype_val
-    · exact (continuous_apply _).comp continuous_subtype_val
-    · exact (continuous_apply _).comp continuous_subtype_val
+    fin_cases i
+    · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.1 0)
+      exact (continuous_apply _).comp continuous_subtype_val
+    · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.1 1)
+      exact (continuous_apply _).comp continuous_subtype_val
+    · change Continuous (fun p : {v : Fin 4 → ℝ // 0 < v 3} => p.1 2)
+      exact (continuous_apply _).comp continuous_subtype_val
     · exact ((continuous_apply _).comp continuous_subtype_val).add
         ((continuous_apply _).comp continuous_subtype_val)
 
@@ -105,7 +111,7 @@ local notation "lo[" m "," j "]" => (ite (j = (3 : Fin 4)) (R[m])⁻¹ (-(R[m]))
 /-- The nested closed duration boxes used in the Lean compact uniform continuity
 step for the extension asserted at DOV lines 2680 and 2735.
 The fourth coordinate is duration. -/
-def strictTimeDurationBox (m : ℕ) : Set Y :=
+noncomputable def strictTimeDurationBox (m : ℕ) : Set Y :=
   Subtype.val ⁻¹' Icc (fun j => lo[m, j]) (fun _ => R[m])
 
 theorem strictTimeDurationBox_mono : Monotone strictTimeDurationBox := by

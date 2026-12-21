@@ -158,8 +158,8 @@ theorem preliminaryAirySheet_reflection_limit
     exact preliminaryAirySheet_reflection_law μ B hB hind (φ n)
   let P : ProbabilityMeasure C(ℝ × ℝ, ℝ) := ⟨ν.map V, inferInstance⟩
   have hs' : Tendsto Q atTop (𝓝 (P.map airySheetReflection)) := by
-    change Tendsto (fun n => (Q n).map airySheetReflection) atTop (𝓝 (P.map airySheetReflection)) at
-      hs
+    change Tendsto (fun n => (Q n).map airySheetReflection) atTop
+      (𝓝 (P.map airySheetReflection)) at hs
     simpa only [he] using hs
   have hu := tendsto_nhds_unique hlim.tendsto hs'
   exact congrArg ProbabilityMeasure.toMeasure hu

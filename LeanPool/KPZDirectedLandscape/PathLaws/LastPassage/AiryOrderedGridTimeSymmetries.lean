@@ -154,11 +154,11 @@ private theorem count_fredholm_shift {d r : ℕ} (y : Fin d → ℝ)
 -- furnished by tendsto_rescaledBrownianMelonLaw_finite_cdf.
 private theorem shifted_count_mass_eq {d r : ℕ} (y : Fin d → ℝ)
     (u : Fin d → Fin r → ℝ) (z : ℝ)
-    (p q : (Fin (d*r) → ℕ) → ℝ)
+    (p q : (Fin (d * r) → ℕ) → ℝ)
     (hp : ∀ c, 0 ≤ p c) (hq : ∀ c, 0 ≤ q c)
     (hps : Summable p) (hqs : Summable q)
     (hpm : ∑' c, p c = 1) (hqm : ∑' c, q c = 1)
-    (hpgfp : ∀ s : Fin (d*r) → ℝ, (∀ a, 0 < s a) → (∀ a, s a ≤ 1) →
+    (hpgfp : ∀ s : Fin (d * r) → ℝ, (∀ a, 0 < s a) → (∀ a, s a ≤ 1) →
       (∑' c, p c * ∏ a, s a ^ c a) =
         ∑' m : ℕ, (-1 : ℝ)^m / m.factorial *
           ∫ v : Fin m → Fin d × ℝ,
@@ -169,7 +169,7 @@ private theorem shifted_count_mass_eq {d r : ℕ} (y : Fin d → ℝ)
                 if u (v j).1 a + 2*z*y (v j).1 - z^2 < (v j).2 then
                   s (finProdFinEquiv ((v j).1, a)) else 1)).det
             ∂(Measure.pi fun _ => (Measure.count : Measure (Fin d)).prod volume))
-    (hpgfq : ∀ s : Fin (d*r) → ℝ, (∀ a, 0 < s a) → (∀ a, s a ≤ 1) →
+    (hpgfq : ∀ s : Fin (d * r) → ℝ, (∀ a, 0 < s a) → (∀ a, s a ≤ 1) →
       (∑' c, q c * ∏ a, s a ^ c a) =
         ∑' m : ℕ, (-1 : ℝ)^m / m.factorial *
           ∫ v : Fin m → Fin d × ℝ,
@@ -181,7 +181,7 @@ private theorem shifted_count_mass_eq {d r : ℕ} (y : Fin d → ℝ)
             ∂(Measure.pi fun _ => (Measure.count : Measure (Fin d)).prod volume)) :
     p = q := by
   -- The two PGFs agree at each common positive unit-cube point.
-  apply multicount_eq_of_pgf (d*r) p q hp hq hps hqs hpm.le hqm.le
+  apply multicount_eq_of_pgf (d * r) p q hp hq hps hqs hpm.le hqm.le
   intro s hs hs1
   exact (hpgfp s hs hs1).trans ((count_fredholm_shift y u z s).trans
     (hpgfq s hs hs1).symm)
@@ -192,11 +192,11 @@ private theorem shifted_count_mass_eq {d r : ℕ} (y : Fin d → ℝ)
 private theorem shifted_finite_cdf_common_limit {d r : ℕ}
     (y : Fin d → ℝ) (hy : StrictMono y) (rank : Fin d → Fin r → ℕ)
     (u : Fin d → Fin r → ℝ) (z : ℝ) :
-    let e : Fin d × Fin r ≃ Fin (d*r) := finProdFinEquiv
+    let e : Fin d × Fin r ≃ Fin (d * r) := finProdFinEquiv
     let cdf (t : Fin d → ℝ) (v : Fin d → Fin r → ℝ) (m : ℕ) :=
-      if h : ∀ a : Fin (d*r), rank (e.symm a).1 (e.symm a).2 < m + 1 then
+      if h : ∀ a : Fin (d * r), rank (e.symm a).1 (e.symm a).2 < m + 1 then
         (rescaledBrownianMelonLaw (⟨m + 1, Nat.zero_lt_succ m⟩ : ℕ+)).toMeasure.real
-          {f | ∀ a : Fin (d*r), f ⟨rank (e.symm a).1 (e.symm a).2, h a⟩
+          {f | ∀ a : Fin (d * r), f ⟨rank (e.symm a).1 (e.symm a).2, h a⟩
             (t (e.symm a).1) ≤ v (e.symm a).1 (e.symm a).2}
       else 0
     ∃ p : ℝ, Filter.Tendsto (cdf y u) Filter.atTop (nhds p) ∧
@@ -222,16 +222,16 @@ private theorem shifted_finite_cdf_common_limit {d r : ℕ}
 `tendsto_rescaledBrownianMelonLaw_finite_cdf`. -/
 theorem ordered_rectangle_real_eq_cdf {d r N : ℕ}
     (y : Fin d → ℝ) (rank : Fin d → Fin r → ℕ)
-    (hN : ∀ i j, rank i j < N + 1) (a : Fin (d*r) → ℝ) (m : ℕ) :
-    let e : Fin d × Fin r ≃ Fin (d*r) := finProdFinEquiv
-    let hr : ∀ i : Fin (d*r), rank (e.symm i).1 (e.symm i).2 < (m+N)+1 := by
+    (hN : ∀ i j, rank i j < N + 1) (a : Fin (d * r) → ℝ) (m : ℕ) :
+    let e : Fin d × Fin r ≃ Fin (d * r) := finProdFinEquiv
+    let hr : ∀ i : Fin (d * r), rank (e.symm i).1 (e.symm i).2 < (m+N)+1 := by
       intro i
       have h := hN (e.symm i).1 (e.symm i).2
       omega
     (orderedRectangleLaw y rank hN m).toMeasure.real
       (Set.pi Set.univ (fun i => Set.Iic (a i))) =
     (rescaledBrownianMelonLaw (⟨(m+N)+1, Nat.zero_lt_succ _⟩ : ℕ+)).toMeasure.real
-      {f | ∀ i : Fin (d*r), f ⟨rank (e.symm i).1 (e.symm i).2, hr i⟩
+      {f | ∀ i : Fin (d * r), f ⟨rank (e.symm i).1 (e.symm i).2, hr i⟩
         (y (e.symm i).1) ≤ a i} := by
   classical
   intro e hr
@@ -242,7 +242,7 @@ theorem ordered_rectangle_real_eq_cdf {d r N : ℕ}
     (measurable_orderedRectangleReadout y rank hN m) hs
   have he : (orderedRectangleReadout y rank hN m) ⁻¹'
       (Set.pi Set.univ (fun i => Set.Iic (a i))) =
-      {f | ∀ i : Fin (d*r), f ⟨rank (e.symm i).1 (e.symm i).2, hr i⟩
+      {f | ∀ i : Fin (d * r), f ⟨rank (e.symm i).1 (e.symm i).2, hr i⟩
         (y (e.symm i).1) ≤ a i} := by
     ext f
     simp only [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_pi, Set.mem_univ, true_implies,
@@ -250,9 +250,9 @@ theorem ordered_rectangle_real_eq_cdf {d r N : ℕ}
   change ((μ.map (orderedRectangleReadout y rank hN m)).toMeasure).real _ = _
   have hmeasure : (μ.map (orderedRectangleReadout y rank hN m)).toMeasure
       (Set.pi Set.univ (fun i => Set.Iic (a i))) = μ.toMeasure
-        {f | ∀ i : Fin (d*r), f ⟨rank (e.symm i).1 (e.symm i).2, hr i⟩
+        {f | ∀ i : Fin (d * r), f ⟨rank (e.symm i).1 (e.symm i).2, hr i⟩
           (y (e.symm i).1) ≤ a i} := by
-    exact (congrArg (fun ν : Measure (Fin (d*r) → ℝ) => ν _)
+    exact (congrArg (fun ν : Measure (Fin (d * r) → ℝ) => ν _)
       (ProbabilityMeasure.toMeasure_map μ)).trans (hmap.trans (congrArg μ.toMeasure he))
   exact congrArg ENNReal.toReal hmeasure
 
@@ -261,7 +261,7 @@ theorem ordered_rectangle_real_eq_cdf {d r N : ℕ}
 -- original corner and at the literal preimage corner, respectively.
 private theorem shifted_ordered_rectangles_common_limit {d r N : ℕ}
     (y : Fin d → ℝ) (hy : StrictMono y) (rank : Fin d → Fin r → ℕ)
-    (hN : ∀ i j, rank i j < N + 1) (a : Fin (d*r) → ℝ) (z : ℝ) :
+    (hN : ∀ i j, rank i j < N + 1) (a : Fin (d * r) → ℝ) (z : ℝ) :
     ∃ p : ℝ≥0∞,
       Filter.Tendsto (fun m => (orderedRectangleLaw y rank hN m).toMeasure
         (Set.pi Set.univ (fun i => Set.Iic (a i)))) Filter.atTop (nhds p) ∧
@@ -269,16 +269,16 @@ private theorem shifted_ordered_rectangles_common_limit {d r N : ℕ}
         (Set.pi Set.univ (fun i => Set.Iic
           (a i + 2*z*y (finProdFinEquiv.symm i).1 - z^2)))) Filter.atTop (nhds p) := by
   classical
-  let e : Fin d × Fin r ≃ Fin (d*r) := finProdFinEquiv
+  let e : Fin d × Fin r ≃ Fin (d * r) := finProdFinEquiv
   let u : Fin d → Fin r → ℝ := fun i j => a (e (i,j))
   obtain ⟨p, hp, hp'⟩ := shifted_finite_cdf_common_limit y hy rank u z
-  let b : Fin (d*r) → ℝ := fun i => a i + 2*z*y (e.symm i).1 - z^2
+  let b : Fin (d * r) → ℝ := fun i => a i + 2*z*y (e.symm i).1 - z^2
   have hreal : Filter.Tendsto (fun m => (orderedRectangleLaw y rank hN m).toMeasure.real
       (Set.pi Set.univ (fun i => Set.Iic (a i)))) Filter.atTop (nhds p) := by
     have h := hp.comp (Filter.tendsto_add_atTop_nat N)
     apply h.congr'
     filter_upwards with m
-    have hr : ∀ i : Fin (d*r), rank (e.symm i).1 (e.symm i).2 < (m+N)+1 := by
+    have hr : ∀ i : Fin (d * r), rank (e.symm i).1 (e.symm i).2 < (m+N)+1 := by
       intro i
       have h := hN (e.symm i).1 (e.symm i).2
       omega
@@ -293,7 +293,7 @@ private theorem shifted_ordered_rectangles_common_limit {d r N : ℕ}
     have h := hp'.comp (Filter.tendsto_add_atTop_nat N)
     apply h.congr'
     filter_upwards with m
-    have hr : ∀ i : Fin (d*r), rank (e.symm i).1 (e.symm i).2 < (m+N)+1 := by
+    have hr : ∀ i : Fin (d * r), rank (e.symm i).1 (e.symm i).2 < (m+N)+1 := by
       intro i
       have h := hN (e.symm i).1 (e.symm i).2
       omega
@@ -329,7 +329,7 @@ theorem orderedRectangleLaw_tendsto_shifted_stationarity {d r N : ℕ}
       atTop (𝓝 G) := by
   classical
   intro e
-  let T : (Fin (d*r) → ℝ) → (Fin (d*r) → ℝ) := fun v a =>
+  let T : (Fin (d * r) → ℝ) → (Fin (d * r) → ℝ) := fun v a =>
     v a + (-2*z*y (e.symm a).1 + z^2)
   have hT : Continuous T := continuous_pi fun a => (continuous_apply a).add continuous_const
   have hy' : StrictMono (fun i => y i - z) := fun i j hij => sub_lt_sub_right (hy hij) z
@@ -337,7 +337,7 @@ theorem orderedRectangleLaw_tendsto_shifted_stationarity {d r N : ℕ}
   have hmap : Tendsto (fun m => (orderedRectangleLaw (fun i => y i-z) rank hN m).map T)
       atTop (𝓝 (Q.map T)) :=
     ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ hQ hT
-  have hpre (μ : ProbabilityMeasure (Fin (d*r) → ℝ)) (a : Fin (d*r) → ℝ) :
+  have hpre (μ : ProbabilityMeasure (Fin (d * r) → ℝ)) (a : Fin (d * r) → ℝ) :
       (μ.map T).toMeasure (Set.pi Set.univ (fun i => Set.Iic (a i))) =
       μ.toMeasure (Set.pi Set.univ (fun i => Set.Iic
         (a i + 2*z*y (e.symm i).1 - z^2))) := by

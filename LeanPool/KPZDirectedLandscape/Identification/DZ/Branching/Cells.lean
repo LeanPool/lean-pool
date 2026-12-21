@@ -80,6 +80,11 @@ theorem isOpen_notConstOn (a b : ℝ) : IsOpen (notConstOn a b) := by
     (p.2.2, p.1.2) ∈ nearMaxOn (z - ℓ) z e}
 
 theorem measurableSet_branchCell (z ℓ e : ℝ) : MeasurableSet (branchCell z ℓ e) := by
+  let P := (C(ℝ, ℝ) × C(ℝ, ℝ)) × (C(ℝ, ℝ) × C(ℝ, ℝ))
+  let leftReadout (p : P) := (p.2.1, p.1.1)
+  let rightReadout (p : P) := (p.2.2, p.1.2)
+  change MeasurableSet (leftReadout ⁻¹' nearMaxOn (z - ℓ) z e ∩
+    (Prod.snd ⁻¹' notConstOn (z - ℓ) z ∩ rightReadout ⁻¹' nearMaxOn (z - ℓ) z e))
   refine MeasurableSet.inter ?_ (MeasurableSet.inter ?_ ?_)
   · exact ((measurable_fst.comp measurable_snd).prodMk (measurable_fst.comp measurable_fst))
       (isClosed_nearMaxOn _ _ _).measurableSet

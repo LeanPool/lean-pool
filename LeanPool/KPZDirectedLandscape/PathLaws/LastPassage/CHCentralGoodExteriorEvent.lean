@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.CHCentralAcceptanceFullLaw
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.CHStripBottomLowerTail
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.CHStripBridgeUpperTail
@@ -266,7 +267,10 @@ private theorem physical_cut_tails (n : ℕ) (K : ℝ≥0) (M U : ℝ)
     apply le_trans _ (le_max_right _ _)
     gcongr
   have hu : (cond μ A) {p | H < p (Fin.last n) v} < ENNReal.ofReal d := by
-    refine (measure_mono (fun p hp => hthreshold.trans_lt hp)).trans_lt ?_
+    have hsub : {p : L | H < p (Fin.last n) v} ⊆
+        {p : L | M + (K : ℝ) * T + (((n + 1 : ℕ) : ℝ) + R) * Real.sqrt T < p (Fin.last n) v} :=
+      fun _ hp => hthreshold.trans_lt hp
+    refine (measure_mono hsub).trans_lt ?_
     exact (htop T hT K M R hR f hCM x y hx hy hfx hfy
       ((le_max_left _ _).trans hXY.2.2) ((le_max_right _ _).trans hXY.2.2) v hv').trans
       (ENNReal.ofReal_lt_ofReal_iff hd |>.2 hdecay)

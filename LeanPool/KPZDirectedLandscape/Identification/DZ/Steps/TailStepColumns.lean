@@ -87,8 +87,9 @@ theorem tailStep_colEvent_ae {ρ : FieldLaw} (hρ : metricComposition ρ) {s t :
       (fun K => (fieldColumn t 1 ht y K, fieldSlab s t hst K)) ⁻¹'
         {p | ∀ i, tailStepColCond (pts i) (b i) p} := by
   filter_upwards [hρ] with K hK
-  change (∀ i, _) = ∀ i, _
-  refine propext (forall_congr' fun i => ?_)
+  change (∀ i : Fin m, K.comp (tailStepColPoint (hst.trans ht) ht y) (pts i) ≤ b i) ↔
+    ∀ i : Fin m, tailStepColCond (pts i) (b i) (fieldColumn t 1 ht y K, fieldSlab s t hst K)
+  refine forall_congr' fun i => ?_
   obtain ⟨bo, z⟩ := pts i
   cases bo
   · simp only [tailStepColCond, Bool.false_eq_true, ↓reduceIte]

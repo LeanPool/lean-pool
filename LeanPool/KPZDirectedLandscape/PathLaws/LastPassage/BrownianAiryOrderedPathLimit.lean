@@ -28,16 +28,16 @@ using `orderedRectangleLaw`. -/
 theorem orderedRectangleLaw_eq_padded_map
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-          (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+          (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     {k r N : ℕ} (y : Fin k → ℝ) (rank : Fin k → Fin r → ℕ)
-    (hN : ∀ i j, rank i j < N+1) (m : ℕ) :
+    (hN : ∀ i j, rank i j < N + 1) (m : ℕ) :
     orderedRectangleLaw y rank hN m =
-      (Q (m + N)).map (fun f (a : Fin (k*r)) =>
+      (Q (m + N)).map (fun f (a : Fin (k * r)) =>
         f (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2)
           (y (finProdFinEquiv.symm a).1)) := by
   classical
-  let e := fun (f : ℕ → C(ℝ, ℝ)) (a : Fin (k*r)) =>
+  let e := fun (f : ℕ → C(ℝ, ℝ)) (a : Fin (k * r)) =>
     f (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2)
       (y (finProdFinEquiv.symm a).1)
   let p := fun (f : Fin (m+N+1) → C(ℝ, ℝ)) (i : ℕ) =>
@@ -68,17 +68,17 @@ a limit of the actual grid laws by `orderedRectangleLaw_eq_padded_map`. -/
 theorem orderedRectangleLaw_tendsto_of_padded_limit
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (P : ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hP : Tendsto Q atTop (𝓝 P))
     {k r N : ℕ} (y : Fin k → ℝ) (rank : Fin k → Fin r → ℕ)
-    (hN : ∀ i j, rank i j < N+1) :
+    (hN : ∀ i j, rank i j < N + 1) :
     Tendsto (orderedRectangleLaw y rank hN) atTop
-      (𝓝 (P.map (fun f (a : Fin (k*r)) =>
+      (𝓝 (P.map (fun f (a : Fin (k * r)) =>
         f (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2)
           (y (finProdFinEquiv.symm a).1)))) := by
-  have he : Continuous (fun (f : ℕ → C(ℝ, ℝ)) (a : Fin (k*r)) =>
+  have he : Continuous (fun (f : ℕ → C(ℝ, ℝ)) (a : Fin (k * r)) =>
       f (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2)
         (y (finProdFinEquiv.symm a).1)) :=
     continuous_pi fun a => (continuous_eval_const _).comp (continuous_apply _)
@@ -90,8 +90,8 @@ theorem orderedRectangleLaw_tendsto_of_padded_limit
 private theorem finite_observation_limit
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (A : Finset (ℕ × ℝ)) :
     ∃ ν : ProbabilityMeasure (A → ℝ), Tendsto (fun n =>
       (Q n).map (lineFiniteEval A)) atTop (𝓝 ν) := by
@@ -101,10 +101,10 @@ private theorem finite_observation_limit
   let rank : Fin k → Fin r → ℕ := fun _ j => j.val
   have hN : ∀ i j, rank i j < r+1 := fun _ j => Nat.lt_succ_of_lt j.isLt
   obtain ⟨G, hG, _⟩ := ordered_grid_weak_limit y hy rank hN
-  let e := fun (f : ℕ → C(ℝ, ℝ)) (a : Fin (k*r)) =>
+  let e := fun (f : ℕ → C(ℝ, ℝ)) (a : Fin (k * r)) =>
     f (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2)
       (y (finProdFinEquiv.symm a).1)
-  let p : (Fin (k*r) → ℝ) → A → ℝ := fun v a =>
+  let p : (Fin (k * r) → ℝ) → A → ℝ := fun v a =>
     v (finProdFinEquiv (i a, j a))
   have hp : Continuous p := continuous_pi fun a => continuous_apply _
   have he : Continuous e := continuous_pi fun a =>
@@ -135,15 +135,15 @@ Simultaneous strict order is a separate obligation. -/
 theorem ordered_melon_path_limit_of_tightness
     (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, ℝ)))
     (hQ : ∀ n, (Q n : Measure (ℕ → C(ℝ, ℝ))) =
-      (rescaledBrownianMelonLaw (⟨n+1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
-        (fun f i => if h : i < n+1 then f ⟨i,h⟩ else 0))
+      (rescaledBrownianMelonLaw (⟨n + 1, Nat.succ_pos n⟩ : ℕ+)).toMeasure.map
+        (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
     (hT : IsTightMeasureSet (range fun n => (Q n : Measure (ℕ → C(ℝ, ℝ))))) :
     ∃ P : ProbabilityMeasure (ℕ → C(ℝ, ℝ)),
       Tendsto Q atTop (𝓝 P) ∧
       ∀ (k r N : ℕ) (y : Fin k → ℝ) (_hy : StrictMono y)
         (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N+1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1)))) := by
   classical

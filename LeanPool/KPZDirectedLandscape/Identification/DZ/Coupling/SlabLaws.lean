@@ -54,6 +54,7 @@ variable {A B C A' B₁ B₂ : Type*} [MeasurableSpace A] [MeasurableSpace B] [M
   {ρ : Measure A} {β : Measure B} {μ : Measure C} [IsProbabilityMeasure ρ]
   [IsProbabilityMeasure β] [IsProbabilityMeasure μ]
 
+omit [IsProbabilityMeasure ρ] in
 /-- Rearrangement when the last readout belongs to the third factor. -/
 theorem map_rearrange_third {f : B → A'} {g : C → B₁} {h : C → B₂} (hf : Measurable f)
     (hg : Measurable g) (hh : Measurable h)

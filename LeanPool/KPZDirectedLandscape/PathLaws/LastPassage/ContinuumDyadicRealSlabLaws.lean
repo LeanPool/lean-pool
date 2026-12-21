@@ -37,7 +37,11 @@ theorem continuous_continuumLandscapeSlab_endpoints (g : C(X, ℝ)) :
   apply Continuous.subtype_mk
   apply continuous_pi
   intro j
-  fin_cases j <;> simp <;> fun_prop
+  fin_cases j
+  · exact continuous_fst.comp continuous_snd
+  · exact continuous_snd.comp continuous_snd
+  · exact continuous_fst.comp (continuous_subtype_val.comp continuous_fst)
+  · exact continuous_snd.comp (continuous_subtype_val.comp continuous_fst)
 
 /-- Scaling a fixed spatial sheet varies continuously with positive duration.
 This compact-open continuity argument supplies a detail in the real-time
@@ -126,7 +130,7 @@ product of its limiting marginal laws. This is the product-limit detail used
 to supply the real-time transfer implicit after DOV Definition 10.1; that
 definition states the target and `L:landscape-S` supplies the dyadic laws
 (DOV `D:directed-landscape`). -/
-theorem wholeSheet_independent_of_pointwise_limit {ι : Type} [Fintype ι]
+theorem wholeSheet_independent_of_pointwise_limit {ι : Type} [Finite ι]
     (P : ProbabilityMeasure C(X, ℝ))
     (F : ℕ → C(X, ℝ) → ι → C(ℝ × ℝ, ℝ))
     (G : C(X, ℝ) → ι → C(ℝ × ℝ, ℝ))
@@ -134,6 +138,7 @@ theorem wholeSheet_independent_of_pointwise_limit {ι : Type} [Fintype ι]
     (hlim : ∀ᵐ g ∂P.toMeasure, Tendsto (fun n => F n g) atTop (𝓝 (G g)))
     (hind : ∀ n, iIndepFun (fun i g => F n g i) P.toMeasure) :
     iIndepFun (fun i g => G g i) P.toMeasure := by
+  let _ : Fintype ι := Fintype.ofFinite ι
   have ht : TendstoInDistribution F atTop G (fun _ => P.toMeasure) P.toMeasure :=
     tendstoInDistribution_of_ae_tendsto (fun n => (hF n).aemeasurable)
       hG.aemeasurable hlim

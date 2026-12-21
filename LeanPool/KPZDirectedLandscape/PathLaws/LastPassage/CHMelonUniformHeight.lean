@@ -93,16 +93,18 @@ private theorem top_upper_tail {U V A : ℝ} (hL : U ≤ -A) (hA : 0 < A)
     simp only [E, Set.ofPred_exists]
     refine isOpen_iUnion fun t => ?_
     by_cases ht : t.val ∈ Icc (-A) A
-    · simpa only [ht, true_and, Function.comp_apply] using isOpen_lt continuous_const
-      ((continuous_eval_const t).comp (continuous_apply 0))
+    · simpa only [ht, true_and, Function.comp_apply] using
+        (isOpen_lt continuous_const
+          ((continuous_eval_const t).comp (continuous_apply (0 : Fin (m + 2)))))
     · simp [ht]
   have hF : MeasurableSet F := by
     apply IsOpen.measurableSet
     simp only [F, Set.ofPred_exists]
     refine isOpen_iUnion fun t => ?_
     by_cases ht : t.val ∈ Icc (-A) A
-    · simpa only [ht, true_and, Function.comp_apply] using isOpen_lt continuous_const
-      ((continuous_eval_const t).comp (continuous_apply 0))
+    · simpa only [ht, true_and, Function.comp_apply] using
+        (isOpen_lt continuous_const
+          ((continuous_eval_const t).comp (continuous_apply (0 : Fin (m + 2)))))
     · simp [ht]
   -- Both restrictions evaluate the same raw row at the same real time.
   have hpre : (rescaledMelonNormalizedWindow U V) ⁻¹' E =
