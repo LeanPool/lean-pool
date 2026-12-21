@@ -20,7 +20,7 @@ public import LeanPool.Kepler.Text.Packing.Rogers.VoronoiAffDim
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## The edge-cell family and mechanical chain links -/
 
@@ -86,7 +86,7 @@ theorem p23_measure_setSum_biUnion {ι : Type*} {s : Set ι} {f : ι → Set V3}
   have hm : ∀ b ∈ hs.toFinset, NullMeasurableSet (f b) volume :=
     fun b hb => (hmeas b (hs.mem_toFinset.mp hb)).nullMeasurableSet
   rw [setSum, dite_eq_left hs, Set.sUnion_image, hbU]
-  show ∑ w ∈ hs.toFinset, (volume (f w)).toReal = (volume (⋃ a ∈ hs.toFinset, f a)).toReal
+  change ∑ w ∈ hs.toFinset, (volume (f w)).toReal = (volume (⋃ a ∈ hs.toFinset, f a)).toReal
   rw [MeasureTheory.measure_biUnion_finset₀ hd hm,
     ENNReal.toReal_sum fun i hi => hne i (hs.mem_toFinset.mp hi)]
 
@@ -104,7 +104,7 @@ theorem p23_mem_affineSpan_triple (v0 v1 w z : V3) (c₂ c₃ : ℝ)
 
 theorem p23_coplanar_affineSpan_triple (u v w : V3) :
     Coplanar ℝ ((affineSpan ℝ ({u, v, w} : Set V3) : Set V3)) := by
-  show Module.rank ℝ ↥((affineSpan ℝ ({u, v, w} : Set V3)).direction) ≤ 2
+  change Module.rank ℝ ↥((affineSpan ℝ ({u, v, w} : Set V3)).direction) ≤ 2
   rw [direction_affineSpan]
   exact _root_.coplanar_triple (k := ℝ) u v w
 
@@ -261,7 +261,7 @@ private theorem p23_bisector_unbounded (u0 u1 : V3) (hne : u0 ≠ u1) :
   set t : ℝ := (|K| + 1) / ‖(w : V3)‖
   have htpos : 0 < t := div_pos (by linarith [abs_nonneg K]) hwpos
   have hy : p + t • (w : V3) ∈ p23Bis u0 u1 := by
-    show inner ℝ (p + t • (w : V3) - u0) (u1 - u0) = _
+    change inner ℝ (p + t • (w : V3) - u0) (u1 - u0) = _
     rw [show p + t • (w : V3) - u0 = (p - u0) + t • (w : V3) by abel,
       inner_add_left, real_inner_smul_left, hpm, hwdot, mul_zero, add_zero]
   have hdist : dist p (p + t • (w : V3)) = |K| + 1 := by
@@ -329,7 +329,7 @@ theorem p23_finite_inter_ball (V : Set V3) (hp : Packing V) (v : V3) (r : ℝ) :
   refine ((Packing.finite_inter_ball hp' r).image (v + ·)).subset ?_
   rintro x ⟨hxV, hxb⟩
   exact ⟨x - v, ⟨Set.mem_image_of_mem _ hxV, by simpa [Metric.mem_ball, dist_eq_norm] using hxb⟩,
-    by abel⟩
+    by abel_nf⟩
 
 private theorem p23_region_exists_delta (V : Set V3) (u0 u1 : V3)
     (hs : saturated V) (hp : Packing V) (hu0 : u0 ∈ V) (hu1 : u1 ∈ V)
@@ -444,7 +444,7 @@ theorem p23_region_exists_c (V : Set V3) (u0 u1 : V3)
     set y : V3 := u0 + s • ww
     have hywu : y - u0 = s • ww := by simp only [y]; abel
     have hybis : y ∈ p23Bis u0 u1 := by
-      show inner ℝ (y - u0) (u1 - u0) = _
+      change inner ℝ (y - u0) (u1 - u0) = _
       rw [hywu, real_inner_smul_left]; exact div_mul_cancel₀ _ hqpos.ne'
     have hdy : dist u0 y = s := by
       rw [dist_comm, dist_eq_norm, hywu, norm_smul, Real.norm_of_nonneg hs0.le, hwn, mul_one]
@@ -484,7 +484,7 @@ end
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ### B5 kit: the truncation family is finite -/
 
@@ -973,7 +973,7 @@ end
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Conic-Cap Wedge Arm Kit (HOL `GRUTOTI` Volume Positivity) -/
 
@@ -1096,7 +1096,7 @@ theorem p23_cap_sub_rconeGe2 {u0 u1 : V3} {r d a : ℝ}
   have hpos : 0 < ‖u1 - u0‖ := by linarith
   have hX : ‖x - u0‖ ≤ 1 := (dist_eq_norm x u0).symm.trans_le (hxb'.trans hr1)
   refine ⟨(mul_le_mul_of_nonneg_left hda (mul_nonneg dist_nonneg dist_nonneg)).trans hxc'.le, ?_⟩
-  show dist x u1 * dist u0 u1 * a ≤ (x - u1) ⬝ᵥ (u0 - u1)
+  change dist x u1 * dist u0 u1 * a ≤ (x - u1) ⬝ᵥ (u0 - u1)
   rw [← inner_eq_dot]
   have hxcw : 0 < inner ℝ (x - u0) (u1 - u0) :=
     (mul_nonneg (mul_nonneg dist_nonneg dist_nonneg) hd.le).trans_lt (inner_eq_dot _ _ ▸ hxc')
@@ -1210,8 +1210,8 @@ theorem p23_vol_D_inter_affGe (u0 u1 w1 w2 : V3) (r d : ℝ)
       volumeConicCapWedge u0 u1 w2 w1 r d hd hc2 hc1
     rw [hvol_eq (wedge u0 u1 w2 w1) (fun z => by rw [hw]; exact ⟨p23_affGt_pair_symm,
       p23_affGt_pair_symm⟩),
-      hsame, hθ', show 2 * Real.pi - azim u0 u1 w1 w2 = dihV u0 u1 w1 w2 by linarith
-        [azim_dihv_compl hc1 hc2 hθ]]
+      hsame, hθ', show 2 * Real.pi - azim u0 u1 w1 w2 = dihV u0 u1 w1 w2 by
+        linarith [azim_dihv_compl hc1 hc2 hθ]]
 
 /-! ## GT-3f lane: the k = 2/3/4 arm-closing kit (2026-10-08) -/
 
@@ -1229,7 +1229,8 @@ theorem p23_quartet_nondeg {u0 u1 w1 w2 : V3} {T : Set V3} (hu01 : u0 ≠ u1)
   have hcol_plane : ∀ {a b : V3}, Collinear3 u0 u1 a →
       a ∈ (affineSpan ℝ ({u0, u1, b} : Set V3) : Set V3) := fun {a b} hcl => by
     obtain ⟨c, hc⟩ := (collinear3_iff_smul hu01.symm).mp hcl
-    exact p23_mem_affineSpan_triple u0 u1 b a c 0 (by rw [show a = u0 + (a - u0) by abel, hc];
+    exact p23_mem_affineSpan_triple u0 u1 b a c 0 (by
+      rw [show a = u0 + (a - u0) by abel, hc]
       module)
   have hkill : w2 ∈ (affineSpan ℝ ({u0, u1, w1} : Set V3) : Set V3) → False :=
     fun hmem => hcop (Coplanar.subset (fun z hz => by

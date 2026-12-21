@@ -36,7 +36,7 @@ and `SUM_GAMMAX_LMFUN_ESTIMATE_concl`.
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical ComplexConjugate
+open Kepler.Geom Set ComplexConjugate
 
 noncomputable section
 
@@ -329,6 +329,7 @@ noncomputable def arcLength (a b c : ℝ) : ℝ :=
   Real.pi / 2 +
     atn2 (Real.sqrt (upsX (a * a) (b * b) (c * c))) (c * c - a * a - b * b)
 
+open Classical in
 def selectd {α : Type*} [Nonempty α] (P : α → Prop) (d : α) : α :=
   if ∃ r, P r then Classical.epsilon P else d
 
@@ -357,7 +358,7 @@ Flyspeck source: `packing/YSSKQOY.hl` and `packing/leaf_cell.hl` (generic lemmas
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical ComplexConjugate
+open Kepler.Geom Set ComplexConjugate
 
 noncomputable section
 
@@ -484,7 +485,9 @@ theorem NOT_COLLINEAR_AFF_DIM2 (a b c : V3) (h : ¬Collinear3 a b c) :
   have hle := affDim_triple_le a b c
   have hgt : 1 < Module.finrank ℝ (vectorSpan ℝ {a, b, c}) := by
     by_contra h1; exact h ((collinear_iff_finrank_le_one (s := {a, b, c})).2 (by omega))
-  simp [affDim] at hle ⊢; omega
+  have hne : ({a, b, c} : Set V3).Nonempty := ⟨a, by simp⟩
+  rw [affDim_of_nonempty hne] at hle ⊢
+  omega
 
 /-- HOL `COPLANAR_INSERT` (leaf_cell.hl:227-240). -/
 theorem COPLANAR_INSERT {s : Set V3} (p : V3) (h : affDim s = 2)
@@ -526,6 +529,7 @@ theorem COPLANAR_UNION {P Q : Set V3} {a b : V3} (hP : P ≠ ∅) (hQ : Q ≠ �
 theorem CONNECTED_SEGMENT_NOT_COVERED {A B : Set V3} {a b : V3}
     (hA : IsOpen A) (hB : IsOpen B) (ha : a ∈ A) (hb : b ∈ B) (hd : A ∩ B = ∅) :
     ∃ x, x ∈ segment ℝ a b ∧ x ∉ A ∧ x ∉ B := by
+  classical
   by_contra hcon
   push Not at hcon
   have hsub : segment ℝ a b ⊆ A ∪ B := fun y hy =>
@@ -564,7 +568,7 @@ theorem GBEWYFX {V : Set V3} {ul : List V3} (hp : Packing V) (hs : saturated V)
     · simp at h3
   have hset : ([a, b, c].toFinset : Set V3) = ({a, b, c} : Set V3) := by ext; simp
   rw [hset] at hdim0
-  simp only [affDim, show ({a, b, c} : Set V3) ≠ ∅ by simp, ite_false] at hdim0
+  rw [affDim_of_nonempty (⟨a, by simp⟩ : ({a, b, c} : Set V3).Nonempty)] at hdim0
   intro hcol
   simp only [List.getElem!_eq_getElem?_getD, List.getElem?_cons_zero, List.getElem?_cons_succ,
     Option.getD_some] at hcol
@@ -586,7 +590,7 @@ Flyspeck source: `packing/leaf_cell.hl` (lines 424–1528).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical ComplexConjugate
+open Kepler.Geom Set ComplexConjugate
 
 noncomputable section
 
@@ -594,10 +598,18 @@ private theorem pa18_initSublist_three {a b c : V3} {zl : List V3}
     (hini : initialSublist zl [a, b, c]) (hz : 0 < zl.length) :
     zl = [a, b, c] ∨ zl = [a, b] ∨ zl = [a] := by
   obtain ⟨yl, hyl⟩ := hini
-  rcases zl with _ | ⟨x, _ | ⟨y, _ | ⟨z, _ | _⟩⟩⟩ <;> simp at hz hyl
-  · rcases hyl with ⟨rfl, _⟩; exact Or.inr (Or.inr rfl)
-  · rcases hyl with ⟨rfl, rfl, _⟩; exact Or.inr (Or.inl rfl)
-  · rcases hyl with ⟨rfl, rfl, rfl, _⟩; exact Or.inl rfl
+  have hlen : zl.length + yl.length = 3 := by
+    rw [← List.length_append, ← hyl]
+    rfl
+  have htake : [a, b, c].take zl.length = zl := hyl.symm ▸ List.take_left
+  have hcases : zl.length = 1 ∨ zl.length = 2 ∨ zl.length = 3 := by omega
+  rcases hcases with h | h | h
+  · rw [h] at htake
+    exact Or.inr (Or.inr htake.symm)
+  · rw [h] at htake
+    exact Or.inr (Or.inl htake.symm)
+  · rw [h] at htake
+    exact Or.inl htake.symm
 
 theorem pa18_voronoiNondg_congr {V : Set V3} {a b : List V3}
     (hset : (a.toFinset : Set V3) = (b.toFinset : Set V3)) (hlen : a.length = b.length) :
@@ -621,7 +633,7 @@ theorem ZASUVOR {V : Set V3} {u0 u1 u2 : V3} (hp : Packing V) (hs : saturated V)
     · refine ⟨by norm_num, fun x hx => ?_, ?_⟩
       · rcases List.mem_cons.mp hx with rfl | hx'; · exact hfull.2.1 (by simp)
         · exact absurd hx' (by simp)
-      · show affDim (voronoiList V [u1]) + ((1 : ℕ) : ℤ) = 4
+      · change affDim (voronoiList V [u1]) + ((1 : ℕ) : ℤ) = 4
         rw [VORONOI_LIST_SING V u1, AFF_DIM_VORONOI_CLOSED V u1 hp]; norm_num⟩
   refine ⟨⟨hbar', by unfold hl; rw [hset]; exact hhl⟩, ?_⟩
   unfold stem
@@ -789,7 +801,7 @@ theorem CC_CELL4 {V : Set V3} {ul : List V3} (hp : Packing V)
   rw [h4]
   have hif : hl (ccUh V ul) < Real.sqrt 2 := by
     by_contra hc; simp only [hc, ↓reduceIte] at h4; norm_num at h4
-  show mcell 4 V (ccUh V ul) = _
+  change mcell 4 V (ccUh V ul) = _
   rw [(MCELL_EXPLICIT 4 V _).2.2.2.2 le_rfl, mcell4]
   simp only [hif, ↓reduceIte]
 
@@ -818,7 +830,7 @@ theorem CC_CELL3 {V : Set V3} {ul : List V3} (hp : Packing V)
   have hle : Real.sqrt 2 ≤ hl (ccUh V ul) := le_of_not_gt fun hc => by
     simp only [hc, ↓reduceIte] at h3; norm_num at h3
   have hlt : hl (truncateSimplex 2 (ccUh V ul)) < Real.sqrt 2 := hbar.2.1.symm ▸ hl'.2
-  show mcell 3 V (ccUh V ul) = _
+  change mcell 3 V (ccUh V ul) = _
   rw [(MCELL_EXPLICIT 3 V _).2.2.2.1, mcell3]
   simp only [hlt, hle, and_self, ↓reduceIte]
 

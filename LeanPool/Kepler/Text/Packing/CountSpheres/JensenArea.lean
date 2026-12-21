@@ -24,7 +24,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Public definitions (exact names & bodies exported by `PackingAuto22`) -/
 
@@ -172,8 +172,8 @@ theorem cs_BIEFJHU_explicit (h : ℝ) (k : ℕ) (hpa : packIneqDefAP22)
       rw [h4]; ring
     rw [heq] at h1
     exact le_trans (le_of_lt h1) (le_max_right _ _)
-  · have h2 := hpa.2.2.2 h 1 1 1 1 1 hh.1 hh0 le_rfl le_rfl le_rfl le_rfl le_rfl le_rfl le_rfl
-    le_rfl le_rfl le_rfl
+  · have h2 := hpa.2.2.2 h 1 1 1 1 1 hh.1 hh0
+      le_rfl le_rfl le_rfl le_rfl le_rfl le_rfl le_rfl le_rfl le_rfl le_rfl
     have hkgt : (34 : ℝ) ≤ (k : ℝ) := by exact_mod_cast (show 34 ≤ k by omega)
     have hle0 : 0.591 - 0.0331 * (k : ℝ) + 0.506 * lfun h ≤ 0 := by
       unfold lfunY1 at h2; linarith
@@ -390,10 +390,12 @@ private lemma csYssF_deriv_nonpos {b x : ℝ} (hb : 2 ≤ b) (hb' : b ≤ 2.52)
   set Q : ℝ := x ^ 2 + b ^ 2 - 4 with hQ
   have hS1 : 0 < Real.sqrt (16 - x ^ 2) := Real.sqrt_pos.2 (by nlinarith only [hx, hx'])
   have hrad : 0 < 4 * x ^ 2 * b ^ 2 - Q ^ 2 := by
-    have hfac : 4 * x ^ 2 * b ^ 2 - Q ^ 2 = ((x + b) ^ 2 - 4) * (4 - (x - b) ^ 2) := by rw [hQ];
+    have hfac : 4 * x ^ 2 * b ^ 2 - Q ^ 2 = ((x + b) ^ 2 - 4) * (4 - (x - b) ^ 2) := by
+      rw [hQ]
       ring
-    rw [hfac]; exact mul_pos (by nlinarith only [hx, hb]) (by nlinarith only [hx, hx', hb, hb',
-      sq_nonneg (x - b)])
+    rw [hfac]
+    exact mul_pos (by nlinarith only [hx, hb]) (by
+      nlinarith only [hx, hx', hb, hb', sq_nonneg (x - b)])
   have hS2eq : Real.sqrt (1 - (Q / (2 * x * b)) ^ 2) =
       Real.sqrt (4 * x ^ 2 * b ^ 2 - Q ^ 2) / (2 * x * b) := by
     rw [show 1 - (Q / (2 * x * b)) ^ 2 = (4 * x ^ 2 * b ^ 2 - Q ^ 2) / (2 * x * b) ^ 2 by
@@ -630,7 +632,7 @@ section
 
 namespace Kepler.Text.CountSpheres
 
-open Kepler.Geom Kepler.Text Kepler.Text.Fan.GaussBonnet Set Classical
+open Kepler.Geom Kepler.Text Kepler.Text.Fan.GaussBonnet Set
 open scoped BigOperators
 
 private lemma mul_sqrt_sq (a b : ℝ) (hb : 0 ≤ b) : (a * Real.sqrt b) ^ 2 = a ^ 2 * b := by
@@ -817,8 +819,8 @@ theorem convexOn_wedge_area {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) :
   let f : ℝ → ℝ := fun β => β - 2 * Real.arcsin (c * Real.sin (β / 2))
   let f' : ℝ → ℝ := fun β => 1 - c * Real.cos (β / 2) / Real.sqrt (1 - (c * Real.sin (β / 2)) ^ 2)
   have hd1 : ∀ β : ℝ, HasDerivAt f (f' β) β := fun β => by
-    have hcomp := (deriv_arcsin_c_sin hc0 hc1 (β / 2)).comp β (by simpa using (hasDerivAt_id
-      β).div_const 2)
+    have hcomp := (deriv_arcsin_c_sin hc0 hc1 (β / 2)).comp β (by
+      simpa using (hasDerivAt_id β).div_const 2)
     exact ((hasDerivAt_id β).sub (hcomp.const_mul 2)).congr_deriv (by simp only [f']; ring)
   have hmono' : MonotoneOn (deriv f) (interior (Set.Icc 0 Real.pi)) := by
     intro a ha b hb hab
@@ -1094,7 +1096,8 @@ theorem sol_triangle_ge_symm {u n p1 p2 : V3} {θ : ℝ}
   set m : V3 := c⁻¹ • (u - s • n)
   have hdu : dotV u u = 1 := by rw [dotV_self_eq_norm_sq, hu]; norm_num
   have hdn : dotV n n = 1 := by rw [dotV_self_eq_norm_sq, hn]; norm_num
-  have hmn : dotV m n = 0 := by simp only [m, dotV_smul_left, dotV_sub_left, dotV_comm u n, hdn];
+  have hmn : dotV m n = 0 := by
+    simp only [m, dotV_smul_left, dotV_sub_left, dotV_comm u n, hdn]
     ring
   have hmm : dotV m m = 1 := by
     simp only [m, dotV_smul_left, dotV_smul_right, dotV_sub_left, dotV_sub_right, hdu, hdn,

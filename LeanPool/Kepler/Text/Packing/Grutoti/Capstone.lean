@@ -15,7 +15,7 @@ public import LeanPool.Kepler.Text.Packing.Grutoti.CapWedgeVol
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 private theorem p23_pivot_mid_dist (a b : V3) :
     dist (a + (1 / 2 : ℝ) • (b - a)) a = hl [a, b] := by
@@ -43,7 +43,7 @@ private theorem p23_pivot_mid_dot_rev (a b : V3) :
 
 private theorem p23_pivot_mid_rconeGt (a b : V3) {t : ℝ} (hab : a ≠ b) (ht1 : t < 1) :
     a + (1 / 2 : ℝ) • (b - a) ∈ rconeGt a b t := by
-  show _ < _
+  change _ < _
   have hL : (0 : ℝ) < dist a b := dist_pos.mpr hab
   rw [p23_pivot_mid_dot_fwd, p23_pivot_mid_dist, HL_2, dist_comm b a]
   nlinarith [mul_pos hL hL]
@@ -57,13 +57,14 @@ private theorem p23_pivot_mid_mem_mcell2shape {x y c1 c2 : V3} {t : ℝ} (ht1 : 
     x + (1 / 2 : ℝ) • (y - x) ∈
       (rconeGe x y t ∩ rconeGe y x t ∩ affGe {x, y} {c1, c2} : Set V3) := by
   refine ⟨⟨?_, ?_⟩, CONVEX_HULL_4_SUBSET_AFF_GE_2_2 x y c1 c2
-    (convexHull_mono (by intro z hz; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢;
-      tauto)
-      (p23_pivot_mid_hull2 x y))⟩
-  · show _ ≤ _
+    (convexHull_mono (by
+      intro z hz
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢
+      tauto) (p23_pivot_mid_hull2 x y))⟩
+  · change _ ≤ _
     rw [p23_pivot_mid_dot_fwd, p23_pivot_mid_dist, HL_2, dist_comm y x]
     nlinarith [dist_nonneg (x := x) (y := y)]
-  · show _ ≤ _
+  · change _ ≤ _
     rw [p23_pivot_mid_dot_rev, p23_pivot_mid_dist', HL_2]
     nlinarith [dist_nonneg (x := x) (y := y)]
 
@@ -233,7 +234,8 @@ theorem p23_pivot_cell_nn (V : Set V3) (u0 u1 : V3) (r d : ℝ) (X : Set V3)
       rw [hcpX, hcp4, (MCELL_EXPLICIT 4 V _).2.2.2.2 (Nat.le_refl 4), mcell4]
       by_cases hcond : hl (cellParams V X).2 < Real.sqrt 2
       · simp only [hcond, ↓reduceIte]
-        obtain ⟨⟨tl4, htl4⟩, -⟩ := p23_trunc_init_len 3 (cellParams V X).2 (by have := hcpbar.1;
+        obtain ⟨⟨tl4, htl4⟩, -⟩ := p23_trunc_init_len 3 (cellParams V X).2 (by
+          have := hcpbar.1
           omega)
         refine convexHull_mono (fun z hz => ?_) hmhull
         rcases hz with rfl | rfl
@@ -464,8 +466,8 @@ theorem p23_grutoti_pivot_rev_k34 (V : Set V3) (u0 u1 : V3) (r d : ℝ)
     rw [hk3, (MCELL_EXPLICIT 3 V ulc).2.2.2.1, mcell3] at hcpX
     by_cases hcond : hl (truncateSimplex 2 ulc) < Real.sqrt 2 ∧ Real.sqrt 2 ≤ hl ulc
     · simp only [hcond, and_self, ↓reduceIte] at hcpX
-      have hS3 : ((truncateSimplex 2 ulc).toFinset : Set V3) ∪ {mxi V ulc} ⊆ ({v0, v1, v2, mxi V
-        ulc} : Set V3) := by
+      have hS3 : ((truncateSimplex 2 ulc).toFinset : Set V3) ∪ {mxi V ulc} ⊆
+          ({v0, v1, v2, mxi V ulc} : Set V3) := by
         have htr2 : truncateSimplex 2 ulc = [v0, v1, v2] :=
           hvul ▸ (TRUNCATE_SIMPLEX_EXPLICIT_2 v0 v1 v2 v3).2
         intro z hz; rw [htr2] at hz
@@ -499,7 +501,7 @@ end
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 private theorem p23_grutoti_rconeGt_measurable (v w : V3) (a : ℝ) :
     MeasurableSet (rconeGt v w a) := by
@@ -748,7 +750,7 @@ private theorem grutoti_pivot_pointwise (V : Set V3) (u0 u1 : V3) (e : Set V3) (
             rw [htr] at hinit1
             have hX2 : X = mcell 2 V (cellParams V X).2 := by
               conv_lhs => rw [hcp.2.2]
-              show mcell (cellParams V X).1 V (cellParams V X).2 = mcell 2 V (cellParams V X).2
+              change mcell (cellParams V X).1 V (cellParams V X).2 = mcell 2 V (cellParams V X).2
               rw [hkcp2, (MCELL_EXPLICIT 2 V (cellParams V X).2).2.2.1]
             exact absurd ⟨(2, (cellParams V X).2), by norm_num, hbarcp, hX2, hinit1⟩ hwit
         · rcases hsu1 with hsu1' | hsu1'
@@ -756,7 +758,7 @@ private theorem grutoti_pivot_pointwise (V : Set V3) (u0 u1 : V3) (e : Set V3) (
             have hE1 : w1 = elV (cellParams V X).2 1 := by rw [hwv]; simp [elV]
             have hcp2m : mcell2 V (cellParams V X).2 = X := by
               conv_rhs => rw [hcp.2.2]
-              show mcell2 V (cellParams V X).2 = mcell (cellParams V X).1 V (cellParams V X).2
+              change mcell2 V (cellParams V X).2 = mcell (cellParams V X).1 V (cellParams V X).2
               rw [hkcp2, (MCELL_EXPLICIT 2 V (cellParams V X).2).2.2.1]
             obtain ⟨vl, hv01, hv10, -, -, -, hm2eq, hbarv⟩ :=
               MCELL2_PERMUTE_01 V (cellParams V X).2 hs hp hbarcp (by rw [hcp2m]; exact hnullX)
@@ -770,7 +772,7 @@ private theorem grutoti_pivot_pointwise (V : Set V3) (u0 u1 : V3) (e : Set V3) (
               have hE1v : v1 = elV vl 1 := by rw [hvv]; simp [elV]
               rw [h1, hE0v, hE1v, hvl0, hvl1]
             have hX2v : X = mcell 2 V vl := by
-              show X = mcell2 V vl; rw [← hm2eq]; exact hcp2m.symm
+              change X = mcell2 V vl; rw [← hm2eq]; exact hcp2m.symm
             exact absurd ⟨(2, vl), by norm_num, hbarv, hX2v,
               (p23_pivot_perm_pack hbarv htrv).1⟩ hwit
           · exact absurd (hsu'.trans hsu1'.symm) hne
@@ -837,7 +839,9 @@ theorem GRUTOTI : ∀ (V : Set V3) (u0 u1 : V3) (e : Set V3), saturated V →
   have hcov : volume.real T = volume.real D := by
     have hDT : volume D ≤ volume T := by
       have h1 : D ⊆ T ∪ (D \ T) := fun z hz => by
-        by_cases h : z ∈ T; exact Or.inl h; exact Or.inr ⟨hz, h⟩
+        by_cases h : z ∈ T
+        · exact Or.inl h
+        · exact Or.inr ⟨hz, h⟩
       calc volume D ≤ volume (T ∪ (D \ T)) := measure_mono h1
         _ ≤ volume T + volume (D \ T) := measure_union_le _ _
         _ = volume T := by rw [hcovNull, add_zero]
@@ -859,7 +863,7 @@ end
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-- `truncateSimplex 1 vl = [elV vl 0, elV vl 1]` for `2 ≤ vl.length`. -/
 theorem truncateSimplex1_pair (vl : List V3) (h2 : 2 ≤ vl.length) :
@@ -1135,7 +1139,9 @@ theorem REUHADY_p24 : ∀ (V : Set V3) (u0 u1 : V3) (vl1 vl2 : List V3) (v1 v2 :
   have hT1vol : volume.real T1 = volume.real (D ∩ W1) := by
     have hge : volume (D ∩ W1) ≤ volume T1 := by
       have h1 : D ∩ W1 ⊆ T1 ∪ ((D ∩ W1) \ T1) := fun z hz => by
-        by_cases h : z ∈ T1; exact Or.inl h; exact Or.inr ⟨hz, h⟩
+        by_cases h : z ∈ T1
+        · exact Or.inl h
+        · exact Or.inr ⟨hz, h⟩
       calc volume (D ∩ W1) ≤ volume (T1 ∪ ((D ∩ W1) \ T1)) := measure_mono h1
         _ ≤ volume T1 + volume ((D ∩ W1) \ T1) := measure_union_le _ _
         _ = volume T1 := by rw [hdiffNull, add_zero]

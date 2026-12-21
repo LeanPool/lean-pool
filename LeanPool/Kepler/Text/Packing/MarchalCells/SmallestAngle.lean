@@ -35,7 +35,7 @@ pair lemmas (`FINITE_LIST_KY_LEMMA_2`, `FINITE_SET_PRODUCT_KY_LEMMA`).
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Collinearity, coplanarity, and linear independence -/
 
@@ -62,8 +62,9 @@ private theorem p15_copl_of_coll {u0 u1 a b : V3} (hc : Collinear3 u0 u1 a) :
     · exact mem_affineSpan ℝ (by simp)
     · exact mem_affineSpan ℝ (by simp)
     · obtain ⟨c, hc'⟩ := (collinear3_iff_smul (w := u1) (v := u0) (Ne.symm h01)).mp hc
-      exact p15_span_triple (x := u0) (p := u1) (q := b) (c := 0) (h := c) (by rw [zero_smul,
-        add_zero, ← hc']; abel)
+      exact p15_span_triple (x := u0) (p := u1) (q := b) (c := 0) (h := c) (by
+        rw [zero_smul, add_zero, ← hc']
+        abel)
     · exact mem_affineSpan ℝ (by simp)
 
 private theorem p15_coplML {s : Set V3} (h : Coplanar s) : Coplanar ℝ s := by
@@ -169,7 +170,10 @@ private theorem p15_bisector_exists {v0 v1 w1 w2 : V3}
     rw [hbv, ← inner_eq_dot, inner_add_left, real_inner_smul_left, real_inner_smul_left,
       inner_eq_dot, inner_eq_dot, hon.2.1, hon.2.2.2.1]; ring
   have hzb : zOf f1 f2 (b - v0) = Complex.exp ((ψ + θ / 2 : ℝ) * Complex.I) := by
-    show _ + _ * Complex.I = _; rw [hdot1, hdot2, Complex.exp_mul_I]; push_cast; ring
+    change _ + _ * Complex.I = _
+    rw [hdot1, hdot2, Complex.exp_mul_I]
+    push_cast
+    ring
   have hbnc : ¬ Collinear3 0 (v1 - v0) (b - v0) := by
     rw [← zOf_ne_zero_iff (e1 := f1) (e2 := f2) (e3 := f3) hon (by rwa [sub_zero]) hdne,
       sub_zero, hzb]
@@ -185,14 +189,14 @@ private theorem p15_bisector_exists {v0 v1 w1 w2 : V3}
       have hE : Complex.exp ((ψ : ℝ) * Complex.I) ≠ 0 := Complex.exp_ne_zero _
       field_simp
     rw [hdiv, ← Complex.ofReal_inv, ang_ofReal_mul_of_pos (by positivity),
-      ang_exp_mul_I (by linarith [azim_nonneg v0 v1 w1 w2]) (by linarith [azim_lt_two_pi v0 v1 w1
-        w2])]
+      ang_exp_mul_I (by linarith [azim_nonneg v0 v1 w1 w2])
+        (by linarith [azim_lt_two_pi v0 v1 w1 w2])]
   refine ⟨b, haz, fun hc => hbnc (p15_coll3_zero_sub.mp hc), ?_⟩
   rw [Fintype.linearIndependent_iff]; intro g hg
   have hsum : g 0 • (v1 - v0) + g 1 • (w1 - v0) + g 2 • (b - v0) = 0 := by
     simpa [Fin.sum_univ_three] using hg
   have hzax : zOf f1 f2 (v1 - v0) = 0 := by
-    show (v1 - v0) ⬝ᵥ f1 + (v1 - v0) ⬝ᵥ f2 * Complex.I = 0
+    change (v1 - v0) ⬝ᵥ f1 + (v1 - v0) ⬝ᵥ f2 * Complex.I = 0
     rw [(axis_perp hax hon).1, (axis_perp hax hon).2]; simp
   have hz : (g 1 : ℂ) * (r1 : ℂ) + (g 2 : ℂ) * Complex.exp ((θ / 2 : ℝ) * Complex.I) = 0 := by
     have h0' := congrArg (fun x => Complex.exp (-(ψ : ℂ) * Complex.I) * zOf f1 f2 x) hsum
@@ -328,7 +332,7 @@ private theorem p15_mem_of_good {u0 u1 w1 w2 v : V3} {r a : ℝ}
       exact abs_real_inner_le_norm _ _
     linarith [neg_abs_le ((w - u0) ⬝ᵥ (u1 - u0))]
   have h11 : (u1 - u0) ⬝ᵥ (u1 - u0) = dist u0 u1 * dist u0 u1 := by
-    show (u1 - u0 : V3) ⬝ᵥ (u1 - u0 : V3) = _
+    change (u1 - u0 : V3) ⬝ᵥ (u1 - u0 : V3) = _
     rw [← norm_sq_eq_dot, pow_two, ← dist_eq_norm, dist_comm]
   have hcmb : p15_comboMap u0 u1 w1 w2 v = x • (u1 - u0) + y • (w1 - u0) + z • (w2 - u0) := by
     dsimp only [p15_comboMap, LinearMap.coe_mk, AddHom.coe_mk]; rw [Fin.sum_univ_three]; simp
@@ -342,17 +346,17 @@ private theorem p15_mem_of_good {u0 u1 w1 w2 v : V3} {r a : ℝ}
     := by
     simpa [hcmb, norm_sub_rev, dist_eq_norm] using p15_norm_triple (u1 - u0) (w1 - u0) (w2 - u0) hx0
       hy0 hz0
-  have hδ1ge : -(y * dist u0 w1 * dist u0 u1) ≤ y * ((w1 - u0) ⬝ᵥ (u1 - u0)) := by nlinarith only
-    [hy0, hδlow w1]
-  have hδ2ge : -(z * dist u0 w2 * dist u0 u1) ≤ z * ((w2 - u0) ⬝ᵥ (u1 - u0)) := by nlinarith only
-    [hz0, hδlow w2]
+  have hδ1ge : -(y * dist u0 w1 * dist u0 u1) ≤ y * ((w1 - u0) ⬝ᵥ (u1 - u0)) := by
+    nlinarith only [hy0, hδlow w1]
+  have hδ2ge : -(z * dist u0 w2 * dist u0 u1) ≤ z * ((w2 - u0) ⬝ᵥ (u1 - u0)) := by
+    nlinarith only [hz0, hδlow w2]
   have hconemem : u0 + p15_comboMap u0 u1 w1 w2 v ∈ rconeGt u0 u1 a := by
-    show (u0 + p15_comboMap u0 u1 w1 w2 v - u0) ⬝ᵥ (u1 - u0) >
+    change (u0 + p15_comboMap u0 u1 w1 w2 v - u0) ⬝ᵥ (u1 - u0) >
       dist (u0 + p15_comboMap u0 u1 w1 w2 v) u0 * dist u1 u0 * a
     rw [add_sub_cancel_left, dist_eq_norm, add_sub_cancel_left, dist_comm u1 u0]
     by_cases ha0 : 0 ≤ a
-    · nlinarith only [hdoteq, hδ1ge, hδ2ge, hC2, hD, mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right hnormUB hD.le) ha0]
+    · have hbound := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hnormUB hD.le) ha0
+      nlinarith only [hdoteq, hδ1ge, hδ2ge, hC2, hD, hbound]
     · have hR : ‖p15_comboMap u0 u1 w1 w2 v‖ * dist u0 u1 * a ≤ 0 :=
         mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (norm_nonneg _) hD.le) (le_of_not_ge ha0)
       nlinarith only [hdoteq, hδ1ge, hδ2ge, hR, mul_pos hD (show 0 < x * dist u0 u1 - y * dist u0 w1
@@ -453,8 +457,9 @@ private theorem p15_box_pos {u0 u1 w1 w2 : V3} {r a : ℝ} (hr : 0 < r) (ha : a 
   have hposI : 0 < volume.real ((fun v : V3 => u0 + p15_comboMap u0 u1 w1 w2 v) '' Metric.ball vstar
     ε) := by
     rw [show (fun v : V3 => u0 + p15_comboMap u0 u1 w1 w2 v) '' Metric.ball vstar ε =
-      (fun p : V3 => u0 + p) '' (p15_comboMap u0 u1 w1 w2 '' Metric.ball vstar ε) by rw [←
-        Set.image_comp]; rfl,
+      (fun p : V3 => u0 + p) '' (p15_comboMap u0 u1 w1 w2 '' Metric.ball vstar ε) by
+        rw [← Set.image_comp]
+        rfl,
       volume_real_add_left u0, Measure.real_def, Measure.addHaar_image_linearMap,
         ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (abs_nonneg _), ← Measure.real_def]
@@ -481,10 +486,13 @@ private theorem p15_box_pos {u0 u1 w1 w2 : V3} {r a : ℝ} (hr : 0 < r) (ha : a 
       0 < volume.real T := fun T hT hsub =>
     lt_of_lt_of_le hposI (by rw [Measure.real_def, Measure.real_def]; exact
       (ENNReal.toReal_le_toReal hfinI (hTfin T hT)).mpr (measure_mono hsub))
-  exact ⟨hmono _ (Set.inter_subset_left.trans Set.inter_subset_left) (by rintro _ ⟨v, hv, rfl⟩;
-    exact (hgood v hv).1),
-    hmono _ (Set.inter_subset_left.trans Set.inter_subset_left) (by rintro _ ⟨v, hv, rfl⟩; exact
-      (hgood v hv).2)⟩
+  constructor
+  · apply hmono _ (Set.inter_subset_left.trans Set.inter_subset_left)
+    rintro _ ⟨v, hv, rfl⟩
+    exact (hgood v hv).1
+  · apply hmono _ (Set.inter_subset_left.trans Set.inter_subset_left)
+    rintro _ ⟨v, hv, rfl⟩
+    exact (hgood v hv).2
 
 /-! ## marchal3.hl:2623–3671: conic caps, measurability, pair calculus -/
 
@@ -508,8 +516,9 @@ theorem CONIC_CAP_WEDGE_EQ_0 (v0 v1 : V3) (a r : ℝ) (w1 w2 : V3) (ha : a < 1) 
     · exact mem_affineSpan ℝ (by simp)
     · exact mem_affineSpan ℝ (by simp)
     · exact mem_affineSpan ℝ (by simp)
-    · exact p15_span_triple (x := v0) (p := v1) (q := w1) (c := c) (h := h') (by rw [show p = (p -
-      v0) + v0 by abel, hpeq]; abel)
+    · exact p15_span_triple (x := v0) (p := v1) (q := w1) (c := c) (h := h') (by
+        rw [show p = (p - v0) + v0 by abel, hpeq]
+        abel)
   have hθ0 : 0 < azim v0 v1 w1 w2 := lt_of_le_of_ne (azim_nonneg v0 v1 w1 w2) haz_ne.symm
   obtain ⟨b, hbz, hbnc, hbli⟩ := p15_bisector_exists h1 h2 hθ0
   have hbw : wedge v0 v1 w1 b = affGt ({v0, v1} : Set V3) ({w1, b} : Set V3) :=
@@ -517,10 +526,11 @@ theorem CONIC_CAP_WEDGE_EQ_0 (v0 v1 : V3) (a r : ℝ) (w1 w2 : V3) (ha : a < 1) 
   have hsub : wedge v0 v1 w1 b ⊆ wedge v0 v1 w1 w2 := fun y ⟨hnc, hpos, hlt⟩ => ⟨hnc, hpos, by
     linarith⟩
   have hbox := hbw ▸ (p15_box_pos hr ha hbli).1
+  have hsubset : conicCap v0 v1 r a ∩ wedge v0 v1 w1 w2 ⊆ Metric.ball v0 (r + 1) := by
+    intro p hp
+    exact Metric.mem_ball.mpr (by linarith [Metric.mem_closedBall.mp hp.1.1])
   have hBne : volume (conicCap v0 v1 r a ∩ wedge v0 v1 w1 w2) ≠ ⊤ :=
-    ((measure_mono fun p hp => Metric.mem_ball.mpr (by linarith [Metric.mem_closedBall.mp
-      hp.1.1])).trans_lt
-      (measure_ball_lt_top (x := v0) (r := r + 1))).ne
+    ((measure_mono hsubset).trans_lt measure_ball_lt_top).ne
   have hB0 : volume (conicCap v0 v1 r a ∩ wedge v0 v1 w1 w2) = 0 :=
     by_contra fun hB0' => absurd h (ENNReal.toReal_pos hB0' hBne).ne'
   have hA0 : volume (conicCap v0 v1 r a ∩ wedge v0 v1 w1 b) = 0 :=
@@ -532,7 +542,8 @@ theorem CONIC_CAP_AFF_GT_EQ_0 (v0 v1 : V3) (a r : ℝ) (w1 w2 : V3) (ha : a < 1)
     (h : volume.real (conicCap v0 v1 r a ∩ affGt {v0, v1} {w1, w2}) = 0) :
     Coplanar ℝ ({v0, v1, w1, w2} : Set V3) := by
   by_contra hcop
-  exact absurd (p15_box_pos hr ha (p15_li_of_ncopl fun hc => hcop (p15_coplML hc))).1 (by rw [h];
+  exact absurd (p15_box_pos hr ha (p15_li_of_ncopl fun hc => hcop (p15_coplML hc))).1 (by
+    rw [h]
     exact lt_irrefl 0)
 
 /-- marchal3.hl:2708 `CONIC_CAP_INTER_CONVEX_HULL_4_GT_0`. -/
@@ -595,7 +606,7 @@ cell containment (`MCELL_SUBSET_BALL8`, `FINITE_MCELL_SET_LEMMA_2`).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-- marchal3.hl:1034 `HL_2` (HOL: `hl [u; v] = inv (&2) * dist (u, v)`). -/
 theorem HL_2 (u v : V3) : hl [u, v] = dist u v / 2 := by
@@ -790,15 +801,19 @@ theorem HL_LE_SQRT2_IMP_BARV_1 (V : Set V3) (u0 u1 : V3) (hs : saturated V) (hp 
   rcases vl with _ | ⟨a, _ | ⟨b, _ | ⟨c, tl⟩⟩⟩
   · exact absurd hpos (by simp)
   · obtain ⟨rfl, -⟩ := List.cons.inj hyl
-    refine ⟨by norm_num, fun x hx => by simp at hx; exact hx ▸ hu0, ?_⟩
+    refine ⟨by norm_num, fun x hx => ?_, ?_⟩
+    · simpa only [List.mem_singleton.mp hx] using hu0
     have hsing : voronoiList V [u0] = voronoiClosed V u0 := by
       change voronoiSet V (([u0].toFinset : Set V3)) = _
       rw [show ([u0].toFinset : Set V3) = ({u0} : Set V3) by ext x; simp, VORONOI_SET_SING]
     rw [hsing, AFF_DIM_VORONOI_CLOSED V u0 hp]; norm_num
   · obtain ⟨rfl, h2⟩ := List.cons.inj hyl
     obtain ⟨rfl, -⟩ := List.cons.inj h2
-    refine ⟨by norm_num, fun x hx => by simp at hx; rcases hx with rfl | rfl <;> assumption, ?_⟩
-    rw [p15_affDim_voronoiList2 V u0 u1 hp hu0 hu1 hne h]; norm_num
+    refine ⟨by norm_num, fun x hx => ?_, ?_⟩
+    · simp only [Finset.mem_coe, List.mem_toFinset, List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl <;> assumption
+    · rw [p15_affDim_voronoiList2 V u0 u1 hp hu0 hu1 hne h]
+      norm_num
   · simp at hyl
 
 /-! ## marchal3.hl:1142-1330: cone/boundedness/division kit -/
@@ -821,8 +836,8 @@ theorem SUBSPACE_BOUNDED_EQ_TRIVIAL (s : Submodule ℝ V3) :
     by_contra hall; push Not at hall
     exact hne (Set.ext fun x => ⟨hall x, fun h => h ▸ Submodule.zero_mem s⟩)
   obtain ⟨r, hrb⟩ := (Metric.isBounded_iff_subset_ball 0).mp hb
-  have hrpos : 0 < r := lt_of_le_of_lt (norm_nonneg x) (by simpa [dist_eq_norm] using
-    Metric.mem_ball.mp (hrb hx))
+  have hrpos : 0 < r := lt_of_le_of_lt (norm_nonneg x) (by
+    simpa [dist_eq_norm] using Metric.mem_ball.mp (hrb hx))
   have hlt := Metric.mem_ball.mp (hrb (SetLike.mem_coe.mpr (Submodule.smul_mem s ((r + 1) / ‖x‖)
     hx)))
   rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (div_pos (by linarith)
@@ -1026,8 +1041,8 @@ private theorem p15_mcell_subset_ball4_hd (V : Set V3) (ul : List V3) (hp : Pack
     u1 u2 u3).2
   have hHL2 : hl (truncateSimplex 1 [u0, u1, u2, u3]) = dist u0 u1 / 2 := by rw [htr1, HL_2]
   have hLpos : 0 < dist u0 u1 := by linarith [BARV_IMP_HL_1_POS_LT V [u0, u1, u2, u3] hs hp hb]
-  have hq : Real.sqrt 2 < 2 := by nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2),
-    Real.sqrt_nonneg 2]
+  have hq : Real.sqrt 2 < 2 := by
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), Real.sqrt_nonneg 2]
   intro j hj
   rcases (by omega : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl
   · intro x hx

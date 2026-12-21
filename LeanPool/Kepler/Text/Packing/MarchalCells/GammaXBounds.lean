@@ -42,7 +42,7 @@ public import Mathlib.Order.Filter.Basic
 section
 namespace Kepler.Geom
 
-open MeasureTheory Measure Set Classical
+open MeasureTheory Measure Set
 open scoped Pointwise InnerProductSpace
 
 /-! ## Shared Helpers -/
@@ -60,8 +60,9 @@ private theorem norm_sub_eq_dist (p q : V3) : ‖p - q‖ = dist q p := by
 /--
 `ofLp` AND `Finset.sum` IN EXACT.
 -/
-private theorem ofLp_sum {ι : Type*} [Fintype ι] (s : Finset ι) (g : ι → V3) :
+private theorem ofLp_sum {ι : Type*} (s : Finset ι) (g : ι → V3) :
     (WithLp.ofLp (∑ i ∈ s, g i)) = ∑ i ∈ s, WithLp.ofLp (g i) := by
+  classical
   induction s using Finset.induction with
   | empty => simp
   | insert a s ha ih => simp [ha, ih, WithLp.ofLp_add]
@@ -348,8 +349,9 @@ private theorem pt_facts (u : V3) (hu : u = 0 ∨ u = PiLp.single 2 (0 : Fin 3) 
     u = PiLp.single 2 1 (1 : ℝ) ∨ u = PiLp.single 2 2 (1 : ℝ)) :
     (∀ j, 0 ≤ (WithLp.ofLp u) j) ∧ ∑ j, (WithLp.ofLp u) j ≤ 1 := by
   rcases hu with rfl | rfl | rfl | rfl <;> refine ⟨fun j => ?_, ?_⟩
-  all_goals simp [PiLp.single_apply]
-  all_goals (split_ifs <;> norm_num)
+  all_goals simp only [Fin.isValue, PiLp.single_apply, WithLp.ofLp_zero, Pi.zero_apply]
+  all_goals try split_ifs
+  all_goals norm_num [Finset.sum_ite_eq']
 
 /--
 Standard Quadrons = the image of `piSimplex 3` passing `WithLp.toLp 2`.
@@ -357,7 +359,7 @@ Standard Quadrons = the image of `piSimplex 3` passing `WithLp.toLp 2`.
 theorem stdTetra_eq_image :
     stdTetra = (WithLp.toLp 2 : (Fin 3 → ℝ) → V3) '' (piSimplex 3) := by
   ext x
-  show x ∈ stdTetra ↔ x ∈ (WithLp.toLp 2 : (Fin 3 → ℝ) → V3) '' (piSimplex 3)
+  change x ∈ stdTetra ↔ x ∈ (WithLp.toLp 2 : (Fin 3 → ℝ) → V3) '' (piSimplex 3)
   constructor
   · intro hx
     obtain ⟨ι, _, w, z, hw0, hw1, hz, hxz⟩ := mem_convexHull_iff_exists_fintype.mp hx
@@ -530,7 +532,7 @@ Flyspeck source: `packing/marchal3.hl` (lines 3608–5832).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Pattern-lambda calculus and `dihX` range bounds -/
 
@@ -627,6 +629,7 @@ private theorem p15_leftActionList_getD {α : Type*} [Inhabited α] (p : Equiv.P
   rw [List.getD_eq_getElem (leftActionList p ul) default (by simpa [leftActionList] using hi)]
   simp [leftActionList]
 
+open Classical in
 private theorem p15_leftActionList_of_nodup {α : Type*} [Inhabited α] {ul vl : List α}
     (hul : ul.Nodup) (hlen : vl.length = ul.length)
     (hset : (vl.toFinset : Set α) = (ul.toFinset : Set α)) :
@@ -685,6 +688,7 @@ theorem LEFT_ACTION_LIST_2_EXISTS {α : Type*} [Inhabited α] (u0 u1 u2 d x y z 
     (hcard : Nat.card ({u0, u1, u2, d} : Set α) = 4) (hset : ({x, y, z} : Set α) = {u0, u1, u2}) :
     ∃ p : Equiv.Perm ℕ, permutes p (Set.Iic 2) ∧
       [x, y, z, d] = leftActionList p [u0, u1, u2, d] := by
+  classical
   obtain ⟨h01, h02, _, h12, _, _⟩ := p15_card4_distinct hcard
   have hnodu : ([u0, u1, u2] : List α).Nodup := by simp [h01, h02, h12]
   have hsetL : ([x, y, z].toFinset : Set α) = ([u0, u1, u2].toFinset : Set α) := by
@@ -706,6 +710,7 @@ theorem LEFT_ACTION_LIST_3_EXISTS {α : Type*} [Inhabited α] (u0 u1 u2 u3 x y z
     (hset : ({x, y, z, t} : Set α) = {u0, u1, u2, u3}) :
     ∃ p : Equiv.Perm ℕ, permutes p (Set.Iic 3) ∧
       [x, y, z, t] = leftActionList p [u0, u1, u2, u3] := by
+  classical
   obtain ⟨h01, h02, h03, h12, h13, h23⟩ := p15_card4_distinct hcard
   have hnodu : ([u0, u1, u2, u3] : List α).Nodup := by simp [h01, h02, h03, h12, h13, h23]
   have hsetL : ([x, y, z, t].toFinset : Set α) = ([u0, u1, u2, u3].toFinset : Set α) := by
@@ -996,8 +1001,9 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
+open Classical in
 noncomputable def gammaY (V : Set V3) (X : Set V3) (f : ℝ → ℝ) : Set V3 → ℝ :=
   fun e => if e ∈ edgeX V X then
     dihX V X (pairOf e) * f (hl [(pairOf e).1, (pairOf e).2])
@@ -1292,6 +1298,7 @@ private theorem sol0_bounds : Real.pi / 6 ≤ sol0 ∧ sol0 < Real.pi / 5 := by
 theorem BOUND_GAMMA_X_lmfun :
     ∃ c : ℝ, ∀ (V : Set V3) (X : Set V3), Packing V → saturated V → X ∈ mcellSet V →
       gammaX V X lmfun ≤ c := by
+  classical
   have ⟨hsol_lo, hsol_hi⟩ := sol0_bounds
   have htau : 0 < tau0 := by unfold tau0; linarith [Real.pi_pos]
   have hmm1 : 0 ≤ mm1 := div_nonneg (mul_nonneg (by linarith [Real.pi_pos]) (Real.sqrt_nonneg 8))
@@ -1332,14 +1339,16 @@ theorem BOUND_GAMMA_X_lmfun :
       rw [setSum, dite_eq_left hfinE]
       have hle := Finset.sum_le_card_nsmul hfinE.toFinset gE (Real.pi * (h0 / (h0 - 1))) fun e _ =>
         by
-        dsimp only [gE]; split_ifs
-        · exact mul_le_mul (DIHX_LE_PI V X _ _) (lmfun_bounded (by rw [HL_2]; positivity))
-          (lmfun_pos_le _) Real.pi_pos.le
+        dsimp only [gE]
+        split_ifs
+        · refine mul_le_mul (DIHX_LE_PI V X _ _) (lmfun_bounded ?_) (lmfun_pos_le _) Real.pi_pos.le
+          rw [HL_2]
+          positivity
         · exact mul_nonneg Real.pi_pos.le h1.le
       rw [nsmul_eq_mul, ← Set.ncard_eq_toFinset_card _ hfinE, ← Nat.card_coe_set_eq] at hle
       have h16 : (Nat.card (edgeX V X) : ℝ) ≤ 16 := by exact_mod_cast CARD_EDGEX_LE_16 V X hp hs hm
       exact hle.trans (mul_le_mul_of_nonneg_right h16 (by positivity))
-    show volume.real X - (2 * mm1 / Real.pi) * totalSolid V X + (8 * mm2 / Real.pi) * _ ≤ _
+    change volume.real X - (2 * mm1 / Real.pi) * totalSolid V X + (8 * mm2 / Real.pi) * _ ≤ _
     nlinarith [mul_nonneg hcoef2 hts, mul_le_mul_of_nonneg_left hsum hcoef8]
 
 end Kepler.Text
