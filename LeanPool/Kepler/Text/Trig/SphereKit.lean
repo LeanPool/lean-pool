@@ -197,7 +197,6 @@ needed first, and LocalAuto1 currently owns the unsuffixed name), and
 `rhoNode1`/`ivsRhoNode1`/`interiorAngle1` (unsuffixed names still owned by
 LocalAuto1; bodies are the trivial `Classical.epsilon` forms). -/
 
-open Classical
 
 /-- HOL `EE v S = {w | {v,w} ∈ S}` (localization.hl:38; also
 WRGCVDR.hl:95): the `S`-neighbours of `v`.  Verbatim = `EE_p2`
@@ -215,12 +214,13 @@ tiebreak, `p` itself on the degenerate `W ⊆ {p}`.  Verbatim =
 modulo binder names.  NOT a twin: `azimCycleP13` (LA13:115 — different junk
 value, `≤`-tiebreak, argument order; plan §3 keeps it separate).  HOL
 `projection (w-v) (u-v)` ↔ repo `projection (u - v) (w - v)`. -/
-noncomputable def azimCycle (W : Set V3) (v w p : V3) : V3 :=
-  if W ⊆ {p} then p
-  else
-    Classical.epsilon fun u : V3 => u ≠ p ∧ u ∈ W ∧ ∀ q ∈ W, q ≠ p →
-      azim v w p u < azim v w p q ∨
-        azim v w p u = azim v w p q ∧
-          ‖projection (u - v) (w - v)‖ ≤ ‖projection (q - v) (w - v)‖
+noncomputable def azimCycle (W : Set V3) (v w p : V3) : V3 := by
+  classical
+  exact if W ⊆ {p} then p
+    else
+      Classical.epsilon fun u : V3 => u ≠ p ∧ u ∈ W ∧ ∀ q ∈ W, q ≠ p →
+        azim v w p u < azim v w p q ∨
+          azim v w p u = azim v w p q ∧
+            ‖projection (u - v) (w - v)‖ ≤ ‖projection (q - v) (w - v)‖
 
 end Kepler.Text

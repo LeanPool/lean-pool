@@ -96,8 +96,9 @@ private theorem w5b350_G_nonneg_5d {c1 numA denA : Int}
           ((c1 : ℝ) / 10000) * b - d * e)) * f +
         ((denA : ℝ) * (((c1 : ℝ) / 10000) * d * (-((c1 : ℝ) / 10000) + b + c - d + e) + b * e * ((c1
           : ℝ) / 10000 - b + c + d - e) - b * c * d - ((c1 : ℝ) / 10000) * c * e - 98) -
-         (numA : ℝ) * (deltaX (3969 / 625) b c d 4 4 - 98)) := fun f => by simp only [G, deltaX];
-           ring
+         (numA : ℝ) * (deltaX (3969 / 625) b c d 4 4 - 98)) := fun f => by
+      simp only [G, deltaX]
+      ring
     rw [hq x6]; exact w5b_quad_concave_min (by nlinarith) hx6.1 hx6.2 (by rwa [← hq 4]) (by rwa [←
       hq (3969 / 625)])
   have hstep5 : ∀ b c d f, 4 ≤ b → 0 ≤ G b c d 4 f → 0 ≤ G b c d (3969 / 625) f → 0 ≤ G b c d x5 f
@@ -108,8 +109,9 @@ private theorem w5b350_G_nonneg_5d {c1 numA denA : Int}
           ((c1 : ℝ) / 10000) * c - d * f)) * e +
         ((denA : ℝ) * (((c1 : ℝ) / 10000) * d * (-((c1 : ℝ) / 10000) + b + c - d + f) + c * f * ((c1
           : ℝ) / 10000 + b - c + d - f) - b * c * d - ((c1 : ℝ) / 10000) * b * f - 98) -
-         (numA : ℝ) * (deltaX (3969 / 625) b c d 4 4 - 98)) := fun e => by simp only [G, deltaX];
-           ring
+         (numA : ℝ) * (deltaX (3969 / 625) b c d 4 4 - 98)) := fun e => by
+      simp only [G, deltaX]
+      ring
     rw [hq x5]; exact w5b_quad_concave_min (by nlinarith) hx5.1 hx5.2 (by rwa [← hq 4]) (by rwa [←
       hq (3969 / 625)])
   have hstep4 : ∀ b c e f, 0 ≤ G b c (90601 / 10000) e f → 0 ≤ G b c (7056 / 625) e f → 0 ≤ G b c x4
@@ -124,8 +126,9 @@ private theorem w5b350_G_nonneg_5d {c1 numA denA : Int}
         ((denA : ℝ) * (b * e * ((c1 : ℝ) / 10000 - b + c - e + f) + c * f * ((c1 : ℝ) / 10000 + b -
           c + e - f) - ((c1 : ℝ) / 10000) * c * e - ((c1 : ℝ) / 10000) * b * f - 98) -
          (numA : ℝ) * (b * 4 * (3969 / 625 - b + c - 4 + 4) + c * 4 * (3969 / 625 + b - c + 4 - 4) -
-           (3969 / 625) * c * 4 - (3969 / 625) * b * 4 - 98)) := fun d => by simp only [G, deltaX];
-           ring
+           (3969 / 625) * c * 4 - (3969 / 625) * b * 4 - 98)) := fun d => by
+      simp only [G, deltaX]
+      ring
     rw [hq x4]; exact w5b_quad_concave_min (by linarith) hx4.1 hx4.2 (by rwa [← hq (90601 / 10000)])
       (by rwa [← hq (7056 / 625)])
   have hstep3 : ∀ b d e f, 4 ≤ f → 0 ≤ G b 4 d e f → 0 ≤ G b (3969 / 625) d e f → 0 ≤ G b x3 d e f
@@ -139,8 +142,9 @@ private theorem w5b350_G_nonneg_5d {c1 numA denA : Int}
         ((denA : ℝ) * (((c1 : ℝ) / 10000) * d * (-((c1 : ℝ) / 10000) + b - d + e + f) + b * e * ((c1
           : ℝ) / 10000 - b + d - e + f) - ((c1 : ℝ) / 10000) * b * f - d * e * f - 98) -
          (numA : ℝ) * ((3969 / 625) * d * (-(3969 / 625) + b - d + 4 + 4) + b * 4 * (3969 / 625 - b
-           + d - 4 + 4) - (3969 / 625) * b * 4 - d * 4 * 4 - 98)) := fun c => by simp only [G,
-           deltaX]; ring
+           + d - 4 + 4) - (3969 / 625) * b * 4 - d * 4 * 4 - 98)) := fun c => by
+      simp only [G, deltaX]
+      ring
     rw [hq x3]; exact w5b_quad_concave_min (by nlinarith) hx3.1 hx3.2 (by rwa [← hq 4]) (by rwa [←
       hq (3969 / 625)])
   have hstep2 : ∀ c d e f, 4 ≤ e → 0 ≤ G 4 c d e f → 0 ≤ G (3969 / 625) c d e f → 0 ≤ G x2 c d e f
@@ -154,8 +158,9 @@ private theorem w5b350_G_nonneg_5d {c1 numA denA : Int}
         ((denA : ℝ) * (((c1 : ℝ) / 10000) * d * (-((c1 : ℝ) / 10000) + c - d + e + f) + c * f * ((c1
           : ℝ) / 10000 - c + d + e - f) - ((c1 : ℝ) / 10000) * c * e - d * e * f - 98) -
          (numA : ℝ) * ((3969 / 625) * d * (-(3969 / 625) + c - d + 4 + 4) + c * 4 * (3969 / 625 - c
-           + d + 4 - 4) - (3969 / 625) * c * 4 - d * 4 * 4 - 98)) := fun b => by simp only [G,
-           deltaX]; ring
+           + d + 4 - 4) - (3969 / 625) * c * 4 - d * 4 * 4 - 98)) := fun b => by
+      simp only [G, deltaX]
+      ring
     rw [hq x2]; exact w5b_quad_concave_min (by nlinarith) hx2.1 hx2.2 (by rwa [← hq 4]) (by rwa [←
       hq (3969 / 625)])
   have hcor : ∀ b ∈ ([40000, 63504] : List Int), ∀ c ∈ ([40000, 63504] : List Int),

@@ -23,7 +23,7 @@ HOL provenance: `tame/CKQOWSA_4.hl:2870-4096`, `tame/Inequalities.hl:356-372`.
 
 /-! ### Section: `FourPoints` -/
 section
-open Kepler.Geom Kepler.Text Kepler.Text.ContraFan Set Metric Classical
+open Kepler.Geom Kepler.Text Kepler.Text.ContraFan Set Metric
 
 namespace Kepler.Text.ContraFanDeep
 
@@ -73,11 +73,11 @@ private theorem cf4_separation_plane_4_points {v1 v2 v3 v4 : V3}
     (hcross : (segment ℝ v1 v3 ∩ affGe {0} ({v2, v4} : Set V3)).Nonempty) :
     ∃ n : V3, n ≠ 0 ∧ inner ℝ v2 n = 0 ∧ inner ℝ v4 n = 0 ∧
       inner ℝ v1 n < 0 ∧ 0 < inner ℝ v3 n := by
-  have hcol : ¬ Collinear ℝ (insert (0:V3) ({v2, v4} : Set V3)) :=
+  have hcol : ¬ Collinear ℝ (insert (0 : V3) ({v2, v4} : Set V3)) :=
     estd_non_collinear_lemma hb2 hb4 hd24 hd24l
   obtain ⟨hv20, hv40, hv24ne⟩ := cf4_not_collinear_smul hcol
   have hv24 : v2 ≠ v4 := fun he => hv24ne 1 (by rw [he, one_smul])
-  have hnb : (0:V3) ∉ segment ℝ v1 v3 := cf4_not_between_estd hb1 hb3 hd13l
+  have hnb : (0 : V3) ∉ segment ℝ v1 v3 := cf4_not_between_estd hb1 hb3 hd13l
   obtain ⟨n, hn0, h2n, h4n, h1n0⟩ :
       ∃ n : V3, n ≠ 0 ∧ inner ℝ v2 n = 0 ∧ inner ℝ v4 n = 0 ∧ inner ℝ v1 n ≤ 0 := by
     rcases le_or_gt (inner ℝ v1 (cf4Cross v2 v4)) 0 with hle | hgt
@@ -231,9 +231,10 @@ private theorem cf4_projection_dist_le {d x v w : V3} (hxd : inner ℝ x d = 0)
   linarith
 
 private theorem cf4_mem_convexHull3 {v2 v4 z : V3} (hv2 : v2 ≠ 0) (hv4 : v4 ≠ 0) (h24 : v2 ≠ v4)
-    (hz : z ∈ convexHull ℝ (insert (0:V3) ({v2, v4} : Set V3))) :
+    (hz : z ∈ convexHull ℝ (insert (0 : V3) ({v2, v4} : Set V3))) :
     ∃ t2 t4 : ℝ, 0 ≤ t2 ∧ 0 ≤ t4 ∧ t2 + t4 ≤ 1 ∧ z = t2 • v2 + t4 • v4 := by
-  rw [show (insert (0:V3) ({v2, v4} : Set V3)) = (({0, v2, v4} : Finset V3) : Set V3) by
+  classical
+  rw [show (insert (0 : V3) ({v2, v4} : Set V3)) = (({0, v2, v4} : Finset V3) : Set V3) by
     ext; simp, Finset.mem_convexHull'] at hz
   obtain ⟨w, hw0, hw1, hwx⟩ := hz
   rw [fin_sum_three (g := w) hv2.symm hv4.symm h24] at hw1
@@ -242,7 +243,7 @@ private theorem cf4_mem_convexHull3 {v2 v4 z : V3} (hv2 : v2 ≠ 0) (hv4 : v4 �
     by linarith [hw0 0 (by simp)], hwx.symm⟩
 
 private theorem cf4_collinear_mk_smul {a b : V3} (c : ℝ) (h : b = c • a) :
-    Collinear ℝ (insert (0:V3) ({a, b} : Set V3)) := by
+    Collinear ℝ (insert (0 : V3) ({a, b} : Set V3)) := by
   rw [collinear_iff_exists_forall_eq_smul_vadd]
   refine ⟨0, a, fun z hz => ?_⟩
   rcases hz with rfl | rfl | rfl
@@ -264,7 +265,7 @@ private theorem cf4_proj_decomp {v1 v2 v3 v4 x : V3} {u u' t2 t4 : ℝ}
 private theorem cf4_rotation_2_family {d qv qw pu : V3}
     (hqv : qv ≠ 0) (hqw : qw ≠ 0) (hpu : pu ≠ 0)
     (hqvd : inner ℝ qv d = 0) (hpud : inner ℝ pu d = 0)
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({qv, pu} : Set V3)))
+    (hcol : ¬ Collinear ℝ (insert (0 : V3) ({qv, pu} : Set V3)))
     (hcr : ∃ σ τ : ℝ, 0 ≤ σ ∧ σ ≤ 1 ∧ 0 ≤ τ ∧ (1 - σ) • qv + σ • qw = τ • pu) :
     ∃ g : ℝ → V3, Continuous g ∧ g 0 = qv ∧ g 1 = (‖qv‖ / ‖pu‖) • pu ∧
       (∀ t, ‖g t‖ = ‖qv‖ ∧ inner ℝ (g t) d = 0) ∧
@@ -321,7 +322,7 @@ private theorem cf4_segment_inter_conv {v1 v2 v3 v4 n : V3}
     (h2n : inner ℝ v2 n = 0) (h4n : inner ℝ v4 n = 0)
     (hproj : (segment ℝ (cf4Proj (v4 - v2) (v1 - v2)) (cf4Proj (v4 - v2) (v3 - v2)) ∩
         affGe {0} ({cf4Proj (v4 - v2) (-v2)} : Set V3)).Nonempty) :
-    (segment ℝ v1 v3 ∩ convexHull ℝ (insert (0:V3) ({v2, v4} : Set V3))).Nonempty := by
+    (segment ℝ v1 v3 ∩ convexHull ℝ (insert (0 : V3) ({v2, v4} : Set V3))).Nonempty := by
   have hd : v4 - v2 ≠ 0 := sub_ne_zero.2 h24.symm
   have hdnn : inner ℝ (v4 - v2) n = 0 := by rw [inner_sub_left, h4n, h2n, sub_zero]
   have e1n : inner ℝ (v1 - v2) n = inner ℝ v1 n := by rw [inner_sub_left, h2n, sub_zero]
@@ -361,10 +362,10 @@ private theorem cf4_rotation_2 {v1 v2 v3 v4 : V3}
     (hd13l : dist v1 v3 ≤ 2 * h0) (hd24l : dist v2 v4 ≤ 2 * h0)
     (hd12 : 2 ≤ dist v1 v2) (hd14 : 2 ≤ dist v1 v4)
     (hd23 : 2 ≤ dist v2 v3) (hd34 : 2 ≤ dist v3 v4) (hd24 : 2 ≤ dist v2 v4)
-    (hcross : (segment ℝ v1 v3 ∩ convexHull ℝ (insert (0:V3) ({v2, v4} : Set V3))).Nonempty) :
+    (hcross : (segment ℝ v1 v3 ∩ convexHull ℝ (insert (0 : V3) ({v2, v4} : Set V3))).Nonempty) :
     ∃ v1' : V3, v1' ∈ ballAnnulus ∧ ‖v1'‖ = 2 ∧ dist v1' v3 ≤ 2 * h0 ∧
       dist v1' v2 = dist v1 v2 ∧ dist v1' v4 = dist v1 v4 ∧
-      (segment ℝ v1' v3 ∩ convexHull ℝ (insert (0:V3) ({v2, v4} : Set V3))).Nonempty := by
+      (segment ℝ v1' v3 ∩ convexHull ℝ (insert (0 : V3) ({v2, v4} : Set V3))).Nonempty := by
   have hcol := estd_non_collinear_lemma hb2 hb4 hd24 hd24l
   obtain ⟨hv20, hv40, hv24ne⟩ := cf4_not_collinear_smul hcol
   have hv24 : v2 ≠ v4 := fun he => hv24ne 1 (by rw [he, one_smul])
@@ -397,7 +398,7 @@ private theorem cf4_rotation_2 {v1 v2 v3 v4 : V3}
       have h6 : k⁻¹ • v2 = v4 - v2 := by
         have := congrArg (k⁻¹ • ·) hk; rwa [inv_smul_smul₀ hk0] at this
       rw [add_smul, one_smul, h6]; module
-  have hcolqp : ¬ Collinear ℝ (insert (0:V3)
+  have hcolqp : ¬ Collinear ℝ (insert (0 : V3)
       ({cf4Proj (v4 - v2) (v1 - v2), cf4Proj (v4 - v2) (-v2)} : Set V3)) := fun hcoll => by
     obtain ⟨c, hc⟩ := cf4_collinear_smul hqv0 hcoll
     have h1 := congrArg (inner ℝ · n) hc
@@ -449,7 +450,7 @@ private theorem cf4_rotation_2 {v1 v2 v3 v4 : V3}
     exact (h4 ▸ h3).trans (h5 ▸ hd13l)
   have hba : ∀ t ∈ Icc 0 1, 2 ≤ ‖F t‖ → F t ∈ ballAnnulus := fun t ht h2 =>
     cf4_ballAnnulus_mk ((hnormub t ht).trans (inBallAnnulus hb1).2) h2
-  have hnb : ∀ t ∈ Icc 0 1, 2 ≤ ‖F t‖ → (0:V3) ∉ segment ℝ (F t) v3 := fun t ht h2 =>
+  have hnb : ∀ t ∈ Icc 0 1, 2 ≤ ‖F t‖ → (0 : V3) ∉ segment ℝ (F t) v3 := fun t ht h2 =>
     cf4_not_between_estd (hba t ht h2) hb3 (hdist3 t ht)
   have hstart : (segment ℝ (F 0) v3 ∩ affGe {0} ({v2, v4} : Set V3)).Nonempty :=
     hf0 ▸ ⟨x, hxseg, hxcone⟩
@@ -500,7 +501,7 @@ private theorem cf4_rotation_2_full {v1 v2 v3 v4 : V3}
     (hd13l : dist v1 v3 ≤ 2 * h0) (hd24l : dist v2 v4 ≤ 2 * h0)
     (hd12 : 2 ≤ dist v1 v2) (hd14 : 2 ≤ dist v1 v4)
     (hd23 : 2 ≤ dist v2 v3) (hd34 : 2 ≤ dist v3 v4) (hd24 : 2 ≤ dist v2 v4)
-    (hcross : (segment ℝ v1 v3 ∩ convexHull ℝ (insert (0:V3) ({v2, v4} : Set V3))).Nonempty) :
+    (hcross : (segment ℝ v1 v3 ∩ convexHull ℝ (insert (0 : V3) ({v2, v4} : Set V3))).Nonempty) :
     ∃ v1' v3' : V3, v1' ∈ ballAnnulus ∧ v3' ∈ ballAnnulus ∧ ‖v1'‖ = 2 ∧ ‖v3'‖ = 2 ∧
       dist v1' v3' ≤ 2 * h0 ∧
       dist v1' v2 = dist v1 v2 ∧ dist v1' v4 = dist v1 v4 ∧
@@ -521,7 +522,7 @@ private theorem cf4_rotation_2_full {v1 v2 v3 v4 : V3}
 
 /-! ## `etaY` Box Bound, Circumcenter Identity, and Contradiction -/
 
-private theorem cf4_etaP_1d {b c x : ℝ} (hx : x ∈ Icc (4:ℝ) 6.3504)
+private theorem cf4_etaP_1d {b c x : ℝ} (hx : x ∈ Icc (4 : ℝ) 6.3504)
     (h4 : 0 ≤ (11 / 5) * upsX 4 b c - 4 * b * c)
     (h6 : 0 ≤ (11 / 5) * upsX 6.3504 b c - 6.3504 * b * c) :
     0 ≤ (11 / 5) * upsX x b c - x * b * c := by
@@ -535,8 +536,8 @@ private theorem cf4_etaP_rot {a b c : ℝ} :
     (11 / 5) * upsX a b c - a * b * c = (11 / 5) * upsX b c a - b * c * a := by
   simp only [upsX]; ring
 
-private theorem cf4_etaP_box (a b c : ℝ) (ha : a ∈ Icc (4:ℝ) 6.3504)
-    (hb : b ∈ Icc (4:ℝ) 6.3504) (hc : c ∈ Icc (4:ℝ) 6.3504) :
+private theorem cf4_etaP_box (a b c : ℝ) (ha : a ∈ Icc (4 : ℝ) 6.3504)
+    (hb : b ∈ Icc (4 : ℝ) 6.3504) (hc : c ∈ Icc (4 : ℝ) 6.3504) :
     0 ≤ (11 / 5) * upsX a b c - a * b * c := by
   have h_corners : ∀ {x y z : ℝ}, (x = 4 ∨ x = 6.3504) → (y = 4 ∨ y = 6.3504) →
       (z = 4 ∨ z = 6.3504) → 0 ≤ (11 / 5) * upsX x y z - x * y * z := by
@@ -553,10 +554,10 @@ private theorem cf4_etaP_box (a b c : ℝ) (ha : a ∈ Icc (4:ℝ) 6.3504)
       (by rw [← cf4_etaP_rot]; exact h2 hx (Or.inr rfl))
   exact cf4_etaP_1d ha (h1 (Or.inl rfl)) (h1 (Or.inr rfl))
 
-private theorem cf4_etaY_box (y1 y2 y3 : ℝ) (hy1 : y1 ∈ Icc (2:ℝ) (2 * h0))
-    (hy2 : y2 ∈ Icc (2:ℝ) (2 * h0)) (hy3 : y3 ∈ Icc (2:ℝ) (2 * h0)) :
+private theorem cf4_etaY_box (y1 y2 y3 : ℝ) (hy1 : y1 ∈ Icc (2 : ℝ) (2 * h0))
+    (hy2 : y2 ∈ Icc (2 : ℝ) (2 * h0)) (hy3 : y3 ∈ Icc (2 : ℝ) (2 * h0)) :
     etaY y1 y2 y3 ^ 2 ≤ 11 / 5 := by
-  have sq_mem : ∀ {y : ℝ}, y ∈ Icc (2:ℝ) (2 * h0) → y * y ∈ Icc (4:ℝ) 6.3504 := fun hy => by
+  have sq_mem : ∀ {y : ℝ}, y ∈ Icc (2 : ℝ) (2 * h0) → y * y ∈ Icc (4 : ℝ) 6.3504 := fun hy => by
     rw [two_h0] at hy; exact ⟨by nlinarith [hy.1], by nlinarith [hy.1, hy.2]⟩
   have h1 : 0 < y1 := by linarith [hy1.1]
   have h2 : 0 < y2 := by linarith [hy2.1]
@@ -568,7 +569,7 @@ private theorem cf4_etaY_box (y1 y2 y3 : ℝ) (hy1 : y1 ∈ Icc (2:ℝ) (2 * h0)
   rw [Real.sq_sqrt (div_nonneg hPpos.le hQpos.le), div_le_iff₀ hQpos]; linarith
 
 private theorem cf4_4pts_circumcenter {v1 v2 v3 v4 : V3}
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({v2, v4} : Set V3)))
+    (hcol : ¬ Collinear ℝ (insert (0 : V3) ({v2, v4} : Set V3)))
     (hseg : (segment ℝ v1 v3 ∩ affGe {0} ({v2, v4} : Set V3)).Nonempty)
     (hn1 : ‖v1‖ = 2) (hn3 : ‖v3‖ = 2)
     (hd12 : dist v1 v2 = 2) (hd14 : dist v1 v4 = 2)
@@ -655,7 +656,7 @@ private theorem cf4_4pts_circumcenter {v1 v2 v3 v4 : V3}
     have hdiv : a * b * x3 / upsX a b x3 = ‖m‖ ^ 2 :=
       (div_eq_iff (hups ▸ mul_pos (by norm_num) hgg |>.ne')).2 (by rw [hups, key3])
     rw [hdiv, Real.sqrt_sq (norm_nonneg m)]
-  rw [show v1 + v3 = (2:ℝ) • m by simp only [m]; module, norm_smul, Real.norm_eq_abs,
+  rw [show v1 + v3 = (2 : ℝ) • m by simp only [m]; module, norm_smul, Real.norm_eq_abs,
     abs_of_pos (by norm_num : (0:ℝ) < 2), hetasq]
 
 /-- HOL `lemma_4_points_contradiction` (CKQOWSA_4.hl:4035-4092). -/
@@ -686,7 +687,7 @@ theorem cf4_LEMMA_4_POINTS_FINAL {v1 v2 v3 v4 : V3}
     (hd12 : 2 ≤ dist v1 v2) (hd14 : 2 ≤ dist v1 v4)
     (hd23 : 2 ≤ dist v2 v3) (hd34 : 2 ≤ dist v3 v4)
     (hd13 : 2 ≤ dist v1 v3) (hd24 : 2 ≤ dist v2 v4) :
-    affGe {0} ({v1, v3} : Set V3) ∩ affGe {0} ({v2, v4} : Set V3) = {(0:V3)} := by
+    affGe {0} ({v1, v3} : Set V3) ∩ affGe {0} ({v2, v4} : Set V3) = {(0 : V3)} := by
   have hne0 : ∀ {z : V3}, z ∈ ballAnnulus → z ≠ 0 := fun hb h => by
     have := (inBallAnnulus hb).1; rw [h, norm_zero] at this; linarith
   have h13 : v1 ≠ v3 := fun h => by rw [h, dist_self] at hd13; linarith
@@ -730,7 +731,6 @@ open Kepler.Text.Fan
 open Kepler.Text
 open Kepler
 open Set Metric
-open Classical
 
 namespace Kepler.Text.ContraFan
 
@@ -750,7 +750,7 @@ theorem LEMMA_4_POINTS_FINAL {v1 v2 v3 v4 : V3}
     (hd12 : 2 ≤ dist v1 v2) (hd14 : 2 ≤ dist v1 v4)
     (hd23 : 2 ≤ dist v2 v3) (hd34 : 2 ≤ dist v3 v4)
     (hd13 : 2 ≤ dist v1 v3) (hd24 : 2 ≤ dist v2 v4) :
-    affGe {0} ({v1, v3} : Set V3) ∩ affGe {0} ({v2, v4} : Set V3) = {(0:V3)} := by
+    affGe {0} ({v1, v3} : Set V3) ∩ affGe {0} ({v2, v4} : Set V3) = {(0 : V3)} := by
   exact Kepler.Text.ContraFanDeep.cf4_LEMMA_4_POINTS_FINAL hb1 hb2 hb3 hb4 hd13l hd24l
     hd12 hd14 hd23 hd34 hd13 hd24
 
@@ -828,7 +828,7 @@ theorem fan7_3 (V : Set V3) (hann : V ⊆ ballAnnulus) (hpack : Packing V)
         simpa using hue
     rw [hint]
     have hfinE : (({0} : Set V3) ∪ {v, w} : Set V3).Finite := Set.toFinite _
-    have h0t : (0:V3) ∉ ({v, w} : Set V3) := by
+    have h0t : (0 : V3) ∉ ({v, w} : Set V3) := by
       intro h0
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h0
       rcases h0 with h | h
@@ -910,14 +910,14 @@ proof;backingAuto1 and PackingAuto2 for `Pack2.KIUMVTC` twin
 -/
 theorem ESTD_fan1 (V : Set V3) (hann : V ⊆ ballAnnulus) (hpack : Packing V)
     (hne : V ≠ ∅) : fan1 0 V (ESTD V) := by
-  have hsub : V ⊆ Metric.ball (0:V3) 4 := by
+  have hsub : V ⊆ Metric.ball (0 : V3) 4 := by
     intro v hv
     obtain ⟨-, hup⟩ := inBallAnnulus (hann hv)
     rw [Metric.mem_ball, dist_zero_right]
     have h252 := two_h0
     linarith
-  have hfin0 : (V ∩ Metric.ball (0:V3) 4).Finite := hpack.finite_inter_ball 4
-  have hveq : V ∩ Metric.ball (0:V3) 4 = V := by
+  have hfin0 : (V ∩ Metric.ball (0 : V3) 4).Finite := hpack.finite_inter_ball 4
+  have hveq : V ∩ Metric.ball (0 : V3) 4 = V := by
     ext z
     exact ⟨fun h => h.1, fun h => ⟨h, hsub h⟩⟩
   have hfin : V.Finite := by rw [← hveq]; exact hfin0

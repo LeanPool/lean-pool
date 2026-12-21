@@ -223,12 +223,15 @@ theorem upsX_pos_of_two_step {u v w : V3} (hu : 2 ≤ ‖u‖) (hu' : ‖u‖ �
     · have hd := two_dot_eq_norm_sq_sub_dist_sq u w; change 2 * uw = _ at hd
       nlinarith only [hd, h, hu, hu', hw, hw', huw]
     · have hsum0 : ‖‖w‖ • u + ‖u‖ • w‖ ^ 2 = 0 := by
-        rw [norm_sq_v3]; simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-        linear_combination -(‖w‖ ^ 2 * hsu) - ‖u‖ ^ 2 * hsw - 2 * ‖u‖ * ‖w‖ * hdot +
-          (by rw [show uw = -(‖u‖ * ‖w‖) by linarith]; ring : 2 * ‖u‖ * ‖w‖ * uw + 2 * (‖u‖ ^ 2 *
-            ‖w‖ ^ 2) = 0)
-      have hdotv : ((‖w‖ • u + ‖u‖ • w : V3) : Fin 3 → ℝ) ⬝ᵥ (v : Fin 3 → ℝ) = 0 := by rw
-        [norm_eq_zero.mp (sq_eq_zero_iff.mp hsum0)]; simp
+        have hr : 2 * ‖u‖ * ‖w‖ * uw + 2 * (‖u‖ ^ 2 * ‖w‖ ^ 2) = 0 := by
+          rw [show uw = -(‖u‖ * ‖w‖) by linarith]
+          ring
+        rw [norm_sq_v3]
+        simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+        linear_combination -(‖w‖ ^ 2 * hsu) - ‖u‖ ^ 2 * hsw - 2 * ‖u‖ * ‖w‖ * hdot + hr
+      have hdotv : ((‖w‖ • u + ‖u‖ • w : V3) : Fin 3 → ℝ) ⬝ᵥ (v : Fin 3 → ℝ) = 0 := by
+        rw [norm_eq_zero.mp (sq_eq_zero_iff.mp hsum0)]
+        simp
       have hdot_exp : ((‖w‖ • u + ‖u‖ • w : V3) : Fin 3 → ℝ) ⬝ᵥ (v : Fin 3 → ℝ) =
           ‖w‖ * ((u : Fin 3 → ℝ) ⬝ᵥ (v : Fin 3 → ℝ)) + ‖u‖ * ((w : Fin 3 → ℝ) ⬝ᵥ (v : Fin 3 → ℝ)) :=
             by
@@ -329,7 +332,8 @@ private lemma nonneg_of_hasDerivAt_nonneg {g g' : ℝ → ℝ} {x : ℝ} (hx : 0
     (h0 : g 0 = 0) (hd : ∀ t : ℝ, HasDerivAt g (g' t) t) (hnn : ∀ t : ℝ, 0 ≤ g' t) : 0 ≤ g x := by
   have hmono : MonotoneOn g (Set.Ici 0) := monotoneOn_of_deriv_nonneg (convex_Ici 0)
     (continuous_iff_continuousAt.mpr fun t => (hd t).continuousAt).continuousOn
-    (fun t _ => (hd t).differentiableAt.differentiableWithinAt) (fun t _ => by rw [(hd t).deriv];
+    (fun t _ => (hd t).differentiableAt.differentiableWithinAt) (fun t _ => by
+      rw [(hd t).deriv]
       exact hnn t)
   linarith [hmono Set.self_mem_Ici hx hx]
 
@@ -359,8 +363,10 @@ private lemma dihY_ratio_step {y1 y2 y3 y4 y5 y6 r sgn : ℝ} (hsgn : sgn = 1 �
     y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
   have hspos : 0 < S := Real.sqrt_pos.mpr (by positivity)
   have hrat : r ≤ (sgn * d4) / S := by
-    rw [le_div_iff₀ hspos]; have hss : (r * S) ^ 2 ≤ (sgn * d4) ^ 2 := by rw [mul_pow, Real.sq_sqrt
-      (by positivity), mul_pow]; rcases hsgn with rfl | rfl <;> simpa using hsq
+    rw [le_div_iff₀ hspos]
+    have hss : (r * S) ^ 2 ≤ (sgn * d4) ^ 2 := by
+      rw [mul_pow, Real.sq_sqrt (by positivity), mul_pow]
+      rcases hsgn with rfl | rfl <;> simpa using hsq
     nlinarith only [hss, hsd, _hr, hspos]
   have hd_eq : dihY y1 y2 y3 y4 y5 y6 - Real.pi / 2 = Real.arctan (-d4 / S) := by
     unfold dihY dihXf
@@ -447,9 +453,11 @@ theorem deltaY_ge_20_of_dih2_ge_0322 {y0 y1 y2 d : ℝ} (hy0 : 2.25 ≤ y0) (hy0
         (3.237 ^ 2 - d * d) * upsX (y1 * y1) (2 * 2) (3.01 * 3.01) + (d * d - 3.01 ^ 2) * upsX (y1 *
           y1) (2 * 2) (3.237 * 3.237) +
         (3.237 ^ 2 - 3.01 ^ 2) * (3.237 ^ 2 - d * d) * (d * d - 3.01 ^ 2) := by unfold upsX; ring
-    have he1 : 57.858 + 70 * (y1 - 2) ≤ upsX (y1 * y1) (2 * 2) (3.01 * 3.01) := by unfold upsX;
+    have he1 : 57.858 + 70 * (y1 - 2) ≤ upsX (y1 * y1) (2 * 2) (3.01 * 3.01) := by
+      unfold upsX
       nlinarith only [hlin, hq, hy1, hx1a, hx1b]
-    have he2 : 57.858 + 70 * (y1 - 2) ≤ upsX (y1 * y1) (2 * 2) (3.237 * 3.237) := by unfold upsX;
+    have he2 : 57.858 + 70 * (y1 - 2) ≤ upsX (y1 * y1) (2 * 2) (3.237 * 3.237) := by
+      unfold upsX
       nlinarith only [hlin, hq, hy1, hx1a, hx1b]
     have hpos_p : 0 ≤ (3.237 ^ 2 - 3.01 ^ 2) * (3.237 ^ 2 - d * d) * (d * d - 3.01 ^ 2) :=
       mul_nonneg (mul_nonneg (by norm_num) (by linarith only [hxdb])) (by linarith only [hxda])
@@ -491,8 +499,9 @@ theorem deltaY_ge_20_of_dih2_ge_0322 {y0 y1 y2 d : ℝ} (hy0 : 2.25 ≤ y0) (hy0
   have hrat : 0.3335 ≤ S / D4 := Real.arctan_le_arctan_iff.mp (by linarith [arctan_03335_lt_0322])
   have hS_sq : S ^ 2 = 4 * (y1 * y1) * deltaY y1 y0 y2 2 d 2 := Real.sq_sqrt (by positivity)
   have hcm := four_x1_deltaX_add_deltaX4_sq (y1 * y1) (y0 * y0) (y2 * y2) (2 * 2) (d * d) (2 * 2)
-  have hSD : (0.3335 : ℝ) ^ 2 * D4 ^ 2 ≤ S ^ 2 := by have : 0.3335 * D4 ≤ S := (le_div_iff₀
-    hd4_pos).mp hrat; nlinarith only [this, hd4_pos]
+  have hSD : (0.3335 : ℝ) ^ 2 * D4 ^ 2 ≤ S ^ 2 := by
+    have : 0.3335 * D4 ≤ S := (le_div_iff₀ hd4_pos).mp hrat
+    nlinarith only [this, hd4_pos]
   have hprod : 199.9 * (4 * (y1 * y1)) ≤ upsX (y1 * y1) (y0 * y0) (2 * 2) * upsX (y1 * y1) (y2 * y2)
     (d * d) :=
     le_trans (by nlinarith only [hy1, hy1', hq, hx1a, hx1b])

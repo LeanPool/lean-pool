@@ -245,268 +245,43 @@ theorem corner128 (v1 v2 v3 v4 v5 v6 : ℝ)
   rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> rcases h3 with h3 | h3 <;>
     rcases h4 with h4 | h4 <;> rcases h5 with h5 | h5 <;> rcases h6 with h6 | h6 <;>
     simp only [h1, h2, h3, h4, h5, h6, deltaX] <;> norm_num
-/-- HOL `delta_x_pos` (Inequalities.hl:157): nested corner descent with HOL
-`main_lemma` inlined into the `.trans` chains at the 64 leaves. -/
+private theorem exists_endpoint_le {f : ℝ → ℝ} {x : ℝ}
+    (h : f 4 ≤ f x ∨ f 6.3504 ≤ f x) :
+    ∃ y, (y = 4 ∨ y = 6.3504) ∧ f y ≤ f x := by
+  rcases h with h | h
+  · exact ⟨4, Or.inl rfl, h⟩
+  · exact ⟨6.3504, Or.inr rfl, h⟩
+
+private theorem endpoint_lower_bound {y : ℝ} (hy : y = 4 ∨ y = 6.3504) : 4 ≤ y := by
+  rcases hy with rfl | rfl <;> norm_num
+
+/-- HOL `delta_x_pos` (Inequalities.hl:157): descend one coordinate at a time
+to a corner that gives a lower value of `deltaX`. -/
 theorem deltaX_ge_128 (x1 x2 x3 x4 x5 x6 : ℝ)
     (b1 : (4 : ℝ) ≤ x1) (t1 : x1 ≤ 6.3504) (b2 : (4 : ℝ) ≤ x2) (t2 : x2 ≤ 6.3504)
     (b3 : (4 : ℝ) ≤ x3) (t3 : x3 ≤ 6.3504) (b4 : (4 : ℝ) ≤ x4) (t4 : x4 ≤ 6.3504)
     (b5 : (4 : ℝ) ≤ x5) (t5 : x5 ≤ 6.3504) (b6 : (4 : ℝ) ≤ x6) (t6 : x6 ≤ 6.3504) :
     128 ≤ deltaX x1 x2 x3 x4 x5 x6 := by
-  rcases slot1 x1 x2 x3 x4 x5 x6 b1 t1 b4 with h1 | h1
-  · rcases slot2 4 x2 x3 x4 x5 x6 b2 t2 b5 with h2 | h2
-    · rcases slot3 4 4 x3 x4 x5 x6 b3 t3 b6 with h3 | h3
-      · rcases slot4 4 4 4 x4 x5 x6 b4 t4 (by norm_num) with h4 | h4
-        · rcases slot5 4 4 4 4 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 4 4 4 4 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 4 4 4 4 4 (Or.inl rfl) (Or.inl rfl) (Or.inl rfl) (Or.inl rfl)
-              (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans (h2.trans
-              h1)))))
-            · exact (corner128 4 4 4 4 4 6.3504 (Or.inl rfl) (Or.inl rfl) (Or.inl rfl) (Or.inl rfl)
-              (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans (h2.trans
-              h1)))))
-          · rcases slot6 4 4 4 4 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 4 4 4 6.3504 4 (Or.inl rfl) (Or.inl rfl) (Or.inl rfl) (Or.inl rfl)
-              (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans (h2.trans
-              h1)))))
-            · exact (corner128 4 4 4 4 6.3504 6.3504 (Or.inl rfl) (Or.inl rfl) (Or.inl rfl) (Or.inl
-              rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-        · rcases slot5 4 4 4 6.3504 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 4 4 4 6.3504 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 4 4 6.3504 4 4 (Or.inl rfl) (Or.inl rfl) (Or.inl rfl) (Or.inr rfl)
-              (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans (h2.trans
-              h1)))))
-            · exact (corner128 4 4 4 6.3504 4 6.3504 (Or.inl rfl) (Or.inl rfl) (Or.inl rfl) (Or.inr
-              rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-          · rcases slot6 4 4 4 6.3504 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 4 4 6.3504 6.3504 4 (Or.inl rfl) (Or.inl rfl) (Or.inl rfl) (Or.inr
-              rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 4 4 4 6.3504 6.3504 6.3504 (Or.inl rfl) (Or.inl rfl) (Or.inl rfl)
-              (Or.inr rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-      · rcases slot4 4 4 6.3504 x4 x5 x6 b4 t4 (by norm_num) with h4 | h4
-        · rcases slot5 4 4 6.3504 4 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 4 4 6.3504 4 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 4 6.3504 4 4 4 (Or.inl rfl) (Or.inl rfl) (Or.inr rfl) (Or.inl rfl)
-              (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans (h2.trans
-              h1)))))
-            · exact (corner128 4 4 6.3504 4 4 6.3504 (Or.inl rfl) (Or.inl rfl) (Or.inr rfl) (Or.inl
-              rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-          · rcases slot6 4 4 6.3504 4 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 4 6.3504 4 6.3504 4 (Or.inl rfl) (Or.inl rfl) (Or.inr rfl) (Or.inl
-              rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 4 4 6.3504 4 6.3504 6.3504 (Or.inl rfl) (Or.inl rfl) (Or.inr rfl)
-              (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-        · rcases slot5 4 4 6.3504 6.3504 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 4 4 6.3504 6.3504 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 4 6.3504 6.3504 4 4 (Or.inl rfl) (Or.inl rfl) (Or.inr rfl) (Or.inr
-              rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 4 4 6.3504 6.3504 4 6.3504 (Or.inl rfl) (Or.inl rfl) (Or.inr rfl)
-              (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-          · rcases slot6 4 4 6.3504 6.3504 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 4 6.3504 6.3504 6.3504 4 (Or.inl rfl) (Or.inl rfl) (Or.inr rfl)
-              (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 4 4 6.3504 6.3504 6.3504 6.3504 (Or.inl rfl) (Or.inl rfl) (Or.inr
-              rfl) (Or.inr rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-    · rcases slot3 4 6.3504 x3 x4 x5 x6 b3 t3 b6 with h3 | h3
-      · rcases slot4 4 6.3504 4 x4 x5 x6 b4 t4 (by norm_num) with h4 | h4
-        · rcases slot5 4 6.3504 4 4 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 4 6.3504 4 4 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 6.3504 4 4 4 4 (Or.inl rfl) (Or.inr rfl) (Or.inl rfl) (Or.inl rfl)
-              (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans (h2.trans
-              h1)))))
-            · exact (corner128 4 6.3504 4 4 4 6.3504 (Or.inl rfl) (Or.inr rfl) (Or.inl rfl) (Or.inl
-              rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-          · rcases slot6 4 6.3504 4 4 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 6.3504 4 4 6.3504 4 (Or.inl rfl) (Or.inr rfl) (Or.inl rfl) (Or.inl
-              rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 4 6.3504 4 4 6.3504 6.3504 (Or.inl rfl) (Or.inr rfl) (Or.inl rfl)
-              (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-        · rcases slot5 4 6.3504 4 6.3504 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 4 6.3504 4 6.3504 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 6.3504 4 6.3504 4 4 (Or.inl rfl) (Or.inr rfl) (Or.inl rfl) (Or.inr
-              rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 4 6.3504 4 6.3504 4 6.3504 (Or.inl rfl) (Or.inr rfl) (Or.inl rfl)
-              (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-          · rcases slot6 4 6.3504 4 6.3504 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 6.3504 4 6.3504 6.3504 4 (Or.inl rfl) (Or.inr rfl) (Or.inl rfl)
-              (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 4 6.3504 4 6.3504 6.3504 6.3504 (Or.inl rfl) (Or.inr rfl) (Or.inl
-              rfl) (Or.inr rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-      · rcases slot4 4 6.3504 6.3504 x4 x5 x6 b4 t4 (by norm_num) with h4 | h4
-        · rcases slot5 4 6.3504 6.3504 4 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 4 6.3504 6.3504 4 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 6.3504 6.3504 4 4 4 (Or.inl rfl) (Or.inr rfl) (Or.inr rfl) (Or.inl
-              rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 4 6.3504 6.3504 4 4 6.3504 (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)
-              (Or.inl rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-          · rcases slot6 4 6.3504 6.3504 4 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 6.3504 6.3504 4 6.3504 4 (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)
-              (Or.inl rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 4 6.3504 6.3504 4 6.3504 6.3504 (Or.inl rfl) (Or.inr rfl) (Or.inr
-              rfl) (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-        · rcases slot5 4 6.3504 6.3504 6.3504 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 4 6.3504 6.3504 6.3504 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 6.3504 6.3504 6.3504 4 4 (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)
-              (Or.inr rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 4 6.3504 6.3504 6.3504 4 6.3504 (Or.inl rfl) (Or.inr rfl) (Or.inr
-              rfl) (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-          · rcases slot6 4 6.3504 6.3504 6.3504 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 4 6.3504 6.3504 6.3504 6.3504 4 (Or.inl rfl) (Or.inr rfl) (Or.inr
-              rfl) (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-            · exact (corner128 4 6.3504 6.3504 6.3504 6.3504 6.3504 (Or.inl rfl) (Or.inr rfl)
-              (Or.inr rfl) (Or.inr rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans
-              (h4.trans (h3.trans (h2.trans h1)))))
-  · rcases slot2 6.3504 x2 x3 x4 x5 x6 b2 t2 b5 with h2 | h2
-    · rcases slot3 6.3504 4 x3 x4 x5 x6 b3 t3 b6 with h3 | h3
-      · rcases slot4 6.3504 4 4 x4 x5 x6 b4 t4 (by norm_num) with h4 | h4
-        · rcases slot5 6.3504 4 4 4 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 6.3504 4 4 4 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 4 4 4 4 4 (Or.inr rfl) (Or.inl rfl) (Or.inl rfl) (Or.inl rfl)
-              (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans (h2.trans
-              h1)))))
-            · exact (corner128 6.3504 4 4 4 4 6.3504 (Or.inr rfl) (Or.inl rfl) (Or.inl rfl) (Or.inl
-              rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-          · rcases slot6 6.3504 4 4 4 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 4 4 4 6.3504 4 (Or.inr rfl) (Or.inl rfl) (Or.inl rfl) (Or.inl
-              rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 6.3504 4 4 4 6.3504 6.3504 (Or.inr rfl) (Or.inl rfl) (Or.inl rfl)
-              (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-        · rcases slot5 6.3504 4 4 6.3504 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 6.3504 4 4 6.3504 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 4 4 6.3504 4 4 (Or.inr rfl) (Or.inl rfl) (Or.inl rfl) (Or.inr
-              rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 6.3504 4 4 6.3504 4 6.3504 (Or.inr rfl) (Or.inl rfl) (Or.inl rfl)
-              (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-          · rcases slot6 6.3504 4 4 6.3504 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 4 4 6.3504 6.3504 4 (Or.inr rfl) (Or.inl rfl) (Or.inl rfl)
-              (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 6.3504 4 4 6.3504 6.3504 6.3504 (Or.inr rfl) (Or.inl rfl) (Or.inl
-              rfl) (Or.inr rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-      · rcases slot4 6.3504 4 6.3504 x4 x5 x6 b4 t4 (by norm_num) with h4 | h4
-        · rcases slot5 6.3504 4 6.3504 4 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 6.3504 4 6.3504 4 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 4 6.3504 4 4 4 (Or.inr rfl) (Or.inl rfl) (Or.inr rfl) (Or.inl
-              rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 6.3504 4 6.3504 4 4 6.3504 (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)
-              (Or.inl rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-          · rcases slot6 6.3504 4 6.3504 4 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 4 6.3504 4 6.3504 4 (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)
-              (Or.inl rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 6.3504 4 6.3504 4 6.3504 6.3504 (Or.inr rfl) (Or.inl rfl) (Or.inr
-              rfl) (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-        · rcases slot5 6.3504 4 6.3504 6.3504 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 6.3504 4 6.3504 6.3504 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 4 6.3504 6.3504 4 4 (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)
-              (Or.inr rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 6.3504 4 6.3504 6.3504 4 6.3504 (Or.inr rfl) (Or.inl rfl) (Or.inr
-              rfl) (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-          · rcases slot6 6.3504 4 6.3504 6.3504 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 4 6.3504 6.3504 6.3504 4 (Or.inr rfl) (Or.inl rfl) (Or.inr
-              rfl) (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-            · exact (corner128 6.3504 4 6.3504 6.3504 6.3504 6.3504 (Or.inr rfl) (Or.inl rfl)
-              (Or.inr rfl) (Or.inr rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans
-              (h4.trans (h3.trans (h2.trans h1)))))
-    · rcases slot3 6.3504 6.3504 x3 x4 x5 x6 b3 t3 b6 with h3 | h3
-      · rcases slot4 6.3504 6.3504 4 x4 x5 x6 b4 t4 (by norm_num) with h4 | h4
-        · rcases slot5 6.3504 6.3504 4 4 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 6.3504 6.3504 4 4 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 6.3504 4 4 4 4 (Or.inr rfl) (Or.inr rfl) (Or.inl rfl) (Or.inl
-              rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 6.3504 6.3504 4 4 4 6.3504 (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)
-              (Or.inl rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-          · rcases slot6 6.3504 6.3504 4 4 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 6.3504 4 4 6.3504 4 (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)
-              (Or.inl rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 6.3504 6.3504 4 4 6.3504 6.3504 (Or.inr rfl) (Or.inr rfl) (Or.inl
-              rfl) (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-        · rcases slot5 6.3504 6.3504 4 6.3504 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 6.3504 6.3504 4 6.3504 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 6.3504 4 6.3504 4 4 (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)
-              (Or.inr rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 6.3504 6.3504 4 6.3504 4 6.3504 (Or.inr rfl) (Or.inr rfl) (Or.inl
-              rfl) (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-          · rcases slot6 6.3504 6.3504 4 6.3504 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 6.3504 4 6.3504 6.3504 4 (Or.inr rfl) (Or.inr rfl) (Or.inl
-              rfl) (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-            · exact (corner128 6.3504 6.3504 4 6.3504 6.3504 6.3504 (Or.inr rfl) (Or.inr rfl)
-              (Or.inl rfl) (Or.inr rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans
-              (h4.trans (h3.trans (h2.trans h1)))))
-      · rcases slot4 6.3504 6.3504 6.3504 x4 x5 x6 b4 t4 (by norm_num) with h4 | h4
-        · rcases slot5 6.3504 6.3504 6.3504 4 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 6.3504 6.3504 6.3504 4 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 6.3504 6.3504 4 4 4 (Or.inr rfl) (Or.inr rfl) (Or.inr rfl)
-              (Or.inl rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans (h3.trans
-              (h2.trans h1)))))
-            · exact (corner128 6.3504 6.3504 6.3504 4 4 6.3504 (Or.inr rfl) (Or.inr rfl) (Or.inr
-              rfl) (Or.inl rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-          · rcases slot6 6.3504 6.3504 6.3504 4 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 6.3504 6.3504 4 6.3504 4 (Or.inr rfl) (Or.inr rfl) (Or.inr
-              rfl) (Or.inl rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-            · exact (corner128 6.3504 6.3504 6.3504 4 6.3504 6.3504 (Or.inr rfl) (Or.inr rfl)
-              (Or.inr rfl) (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans
-              (h4.trans (h3.trans (h2.trans h1)))))
-        · rcases slot5 6.3504 6.3504 6.3504 6.3504 x5 x6 b5 t5 (by norm_num) with h5 | h5
-          · rcases slot6 6.3504 6.3504 6.3504 6.3504 4 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 6.3504 6.3504 6.3504 4 4 (Or.inr rfl) (Or.inr rfl) (Or.inr
-              rfl) (Or.inr rfl) (Or.inl rfl) (Or.inl rfl)).trans (h6.trans (h5.trans (h4.trans
-              (h3.trans (h2.trans h1)))))
-            · exact (corner128 6.3504 6.3504 6.3504 6.3504 4 6.3504 (Or.inr rfl) (Or.inr rfl)
-              (Or.inr rfl) (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)).trans (h6.trans (h5.trans
-              (h4.trans (h3.trans (h2.trans h1)))))
-          · rcases slot6 6.3504 6.3504 6.3504 6.3504 6.3504 x6 b6 t6 (by norm_num) with h6 | h6
-            · exact (corner128 6.3504 6.3504 6.3504 6.3504 6.3504 4 (Or.inr rfl) (Or.inr rfl)
-              (Or.inr rfl) (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)).trans (h6.trans (h5.trans
-              (h4.trans (h3.trans (h2.trans h1)))))
-            · exact (corner128 6.3504 6.3504 6.3504 6.3504 6.3504 6.3504 (Or.inr rfl) (Or.inr rfl)
-              (Or.inr rfl) (Or.inr rfl) (Or.inr rfl) (Or.inr rfl)).trans (h6.trans (h5.trans
-              (h4.trans (h3.trans (h2.trans h1)))))
+  obtain ⟨y1, hy1, h1⟩ :=
+    exists_endpoint_le (f := fun y => deltaX y x2 x3 x4 x5 x6)
+      (slot1 x1 x2 x3 x4 x5 x6 b1 t1 b4)
+  obtain ⟨y2, hy2, h2⟩ :=
+    exists_endpoint_le (f := fun y => deltaX y1 y x3 x4 x5 x6)
+      (slot2 y1 x2 x3 x4 x5 x6 b2 t2 b5)
+  obtain ⟨y3, hy3, h3⟩ :=
+    exists_endpoint_le (f := fun y => deltaX y1 y2 y x4 x5 x6)
+      (slot3 y1 y2 x3 x4 x5 x6 b3 t3 b6)
+  obtain ⟨y4, hy4, h4⟩ :=
+    exists_endpoint_le (f := fun y => deltaX y1 y2 y3 y x5 x6)
+      (slot4 y1 y2 y3 x4 x5 x6 b4 t4 (endpoint_lower_bound hy1))
+  obtain ⟨y5, hy5, h5⟩ :=
+    exists_endpoint_le (f := fun y => deltaX y1 y2 y3 y4 y x6)
+      (slot5 y1 y2 y3 y4 x5 x6 b5 t5 (endpoint_lower_bound hy2))
+  obtain ⟨y6, hy6, h6⟩ :=
+    exists_endpoint_le (f := fun y => deltaX y1 y2 y3 y4 y5 y)
+      (slot6 y1 y2 y3 y4 y5 x6 b6 t6 (endpoint_lower_bound hy3))
+  exact (corner128 y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6).trans
+    (h6.trans (h5.trans (h4.trans (h3.trans (h2.trans h1)))))
 
 /-- A3 in the shape the G5 bridge consumes. -/
 theorem deltaX_ge_128_fun (x : Fin 6 → ℝ) (hx : xBoxMem x) :

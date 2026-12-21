@@ -273,22 +273,24 @@ private theorem cqitnpea_certD_pos_cert :
 
 /-- Drop-in replacement for `Kepler.Interval.Cases.CQITNPEAx3725403817.CertD.certD_pos`. -/
 theorem cqitnpea_certD_pos (x1 x2 x3 x4 x5 x6 : ℝ)
-    (hx1l : ((6640827863443062129/1152921504606846976:ℝ)) ≤ x1) (hx1h : x1 ≤
-      ((506330024781651849/72057594037927936:ℝ))) (hx2l : (4:ℝ) ≤ x2) (hx2h : x2 ≤
-      ((7793749374492360049/1152921504606846976:ℝ))) (hx3l : (4:ℝ) ≤ x3) (hx3h : x3 ≤
-      ((7793749374492360049/1152921504606846976:ℝ))) (hx4l : (4:ℝ) ≤ x4) (hx4h : x4 ≤
-      ((5084383838022024561/1152921504606846976:ℝ))) (hx5l : (4:ℝ) ≤ x5) (hx5h : x5 ≤
-      ((7793749374492360049/1152921504606846976:ℝ))) (hx6l : (4:ℝ) ≤ x6) (hx6h : x6 ≤
-      ((7793749374492360049/1152921504606846976:ℝ))) :
-    (0:ℝ) < deltaX x1 x2 x3 x4 x5 x6 := by
+    (hx1l : (6640827863443062129 / 1152921504606846976 : ℝ) ≤ x1) (hx1h : x1 ≤
+      (506330024781651849 / 72057594037927936 : ℝ)) (hx2l : (4 : ℝ) ≤ x2) (hx2h : x2 ≤
+      (7793749374492360049 / 1152921504606846976 : ℝ)) (hx3l : (4 : ℝ) ≤ x3) (hx3h : x3 ≤
+      (7793749374492360049 / 1152921504606846976 : ℝ)) (hx4l : (4 : ℝ) ≤ x4) (hx4h : x4 ≤
+      (5084383838022024561 / 1152921504606846976 : ℝ)) (hx5l : (4 : ℝ) ≤ x5) (hx5h : x5 ≤
+      (7793749374492360049 / 1152921504606846976 : ℝ)) (hx6l : (4 : ℝ) ≤ x6) (hx6h : x6 ≤
+      (7793749374492360049 / 1152921504606846976 : ℝ)) :
+    (0 : ℝ) < deltaX x1 x2 x3 x4 x5 x6 := by
   refine deltaX_pos_of_allCornersDeltaXZ 1 5 8 4 7 4 7 4 5 4 7 4 7
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by
       norm_num)
     cqitnpea_certD_pos_cert
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-      linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-      linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
 
 private theorem cfwgkmbz_certD_pos_cert :
     allCornersDeltaXZ 23 29 16 33 16 33 16 33 16 33 16 33 = true := by
@@ -296,22 +298,24 @@ private theorem cfwgkmbz_certD_pos_cert :
 
 /-- Drop-in replacement for `Kepler.Interval.Cases.CFWGKMBZ.CertD.certD_pos`. -/
 theorem cfwgkmbz_certD_pos (x1 x2 x3 x4 x5 x6 : ℝ)
-    (hx1l : ((6640827863443062129/1152921504606846976:ℝ)) ≤ x1) (hx1h : x1 ≤
-      ((506330024781651849/72057594037927936:ℝ))) (hx2l : (4:ℝ) ≤ x2) (hx2h : x2 ≤
-      ((576460752312515625/72057594037927936:ℝ))) (hx3l : (4:ℝ) ≤ x3) (hx3h : x3 ≤
-      ((576460752312515625/72057594037927936:ℝ))) (hx4l : (4:ℝ) ≤ x4) (hx4h : x4 ≤
-      ((576460752312515625/72057594037927936:ℝ))) (hx5l : (4:ℝ) ≤ x5) (hx5h : x5 ≤
-      ((576460752312515625/72057594037927936:ℝ))) (hx6l : (4:ℝ) ≤ x6) (hx6h : x6 ≤
-      ((576460752312515625/72057594037927936:ℝ))) :
-    (0:ℝ) < deltaX x1 x2 x3 x4 x5 x6 := by
+    (hx1l : (6640827863443062129 / 1152921504606846976 : ℝ) ≤ x1) (hx1h : x1 ≤
+      (506330024781651849 / 72057594037927936 : ℝ)) (hx2l : (4 : ℝ) ≤ x2) (hx2h : x2 ≤
+      (576460752312515625 / 72057594037927936 : ℝ)) (hx3l : (4 : ℝ) ≤ x3) (hx3h : x3 ≤
+      (576460752312515625 / 72057594037927936 : ℝ)) (hx4l : (4 : ℝ) ≤ x4) (hx4h : x4 ≤
+      (576460752312515625 / 72057594037927936 : ℝ)) (hx5l : (4 : ℝ) ≤ x5) (hx5h : x5 ≤
+      (576460752312515625 / 72057594037927936 : ℝ)) (hx6l : (4 : ℝ) ≤ x6) (hx6h : x6 ≤
+      (576460752312515625 / 72057594037927936 : ℝ)) :
+    (0 : ℝ) < deltaX x1 x2 x3 x4 x5 x6 := by
   refine deltaX_pos_of_allCornersDeltaXZ 4 23 29 16 33 16 33 16 33 16 33 16 33
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by
       norm_num)
     cfwgkmbz_certD_pos_cert
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-      linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-      linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
 
 private theorem c2125338128m_certD_pos_cert :
     allCornersDeltaXZ 16 26 16 26 16 26 16 26 16 26 16 37 = true := by
@@ -319,19 +323,27 @@ private theorem c2125338128m_certD_pos_cert :
 
 /-- Drop-in replacement for `Kepler.Interval.Cases.C2125338128M.CertD.certD_pos`. -/
 theorem c2125338128m_certD_pos (x1 x2 x3 x4 x5 x6 : ℝ)
-    (hx1l : (4:ℝ) ≤ x1) (hx1h : x1 ≤ ((213084065/33554432:ℝ))) (hx2l : (4:ℝ) ≤ x2) (hx2h : x2 ≤
-      ((213084065/33554432:ℝ))) (hx3l : (4:ℝ) ≤ x3) (hx3h : x3 ≤ ((213084065/33554432:ℝ))) (hx4l :
-      (4:ℝ) ≤ x4) (hx4h : x4 ≤ ((213084065/33554432:ℝ))) (hx5l : (4:ℝ) ≤ x5) (hx5h : x5 ≤
-      ((213084065/33554432:ℝ))) (hx6l : (4:ℝ) ≤ x6) (hx6h : x6 ≤ ((2432052075/268435456:ℝ))) :
-    (0:ℝ) < deltaX x1 x2 x3 x4 x5 x6 := by
+    (hx1l : (4 : ℝ) ≤ x1)
+    (hx1h : x1 ≤ (213084065 / 33554432 : ℝ))
+    (hx2l : (4 : ℝ) ≤ x2)
+    (hx2h : x2 ≤
+      (213084065 / 33554432 : ℝ))
+    (hx3l : (4 : ℝ) ≤ x3)
+    (hx3h : x3 ≤ (213084065 / 33554432 : ℝ))
+    (hx4l :
+      (4 : ℝ) ≤ x4) (hx4h : x4 ≤ (213084065 / 33554432 : ℝ)) (hx5l : (4 : ℝ) ≤ x5) (hx5h : x5 ≤
+      (213084065 / 33554432 : ℝ)) (hx6l : (4 : ℝ) ≤ x6) (hx6h : x6 ≤ (2432052075 / 268435456 : ℝ)) :
+    (0 : ℝ) < deltaX x1 x2 x3 x4 x5 x6 := by
   refine deltaX_pos_of_allCornersDeltaXZ 4 16 26 16 26 16 26 16 26 16 26 16 37
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by
       norm_num)
     c2125338128m_certD_pos_cert
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-      linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-      linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
 
 private theorem c4717061266_certD_pos_cert :
     allCornersDeltaXZ 4 7 4 7 4 7 4 7 4 7 4 7 = true := by
@@ -339,20 +351,27 @@ private theorem c4717061266_certD_pos_cert :
 
 /-- Drop-in replacement for `Kepler.Interval.Cases.C4717061266.CertD.certD_pos`. -/
 theorem c4717061266_certD_pos (x1 x2 x3 x4 x5 x6 : ℝ)
-    (hx1l : (4:ℝ) ≤ x1) (hx1h : x1 ≤ ((7321512725669383609/1152921504606846976:ℝ))) (hx2l : (4:ℝ) ≤
-      x2) (hx2h : x2 ≤ ((7321512725669383609/1152921504606846976:ℝ))) (hx3l : (4:ℝ) ≤ x3) (hx3h : x3
-      ≤ ((7321512725669383609/1152921504606846976:ℝ))) (hx4l : (4:ℝ) ≤ x4) (hx4h : x4 ≤
-      ((7321512725669383609/1152921504606846976:ℝ))) (hx5l : (4:ℝ) ≤ x5) (hx5h : x5 ≤
-      ((7321512725669383609/1152921504606846976:ℝ))) (hx6l : (4:ℝ) ≤ x6) (hx6h : x6 ≤
-      ((7321512725669383609/1152921504606846976:ℝ))) :
-    (0:ℝ) < deltaX x1 x2 x3 x4 x5 x6 := by
+    (hx1l : (4 : ℝ) ≤ x1)
+    (hx1h : x1 ≤ (7321512725669383609 / 1152921504606846976 : ℝ))
+    (hx2l : (4 : ℝ) ≤
+      x2)
+    (hx2h : x2 ≤ (7321512725669383609 / 1152921504606846976 : ℝ))
+    (hx3l : (4 : ℝ) ≤ x3)
+    (hx3h : x3
+      ≤ (7321512725669383609 / 1152921504606846976 : ℝ)) (hx4l : (4 : ℝ) ≤ x4) (hx4h : x4 ≤
+      (7321512725669383609 / 1152921504606846976 : ℝ)) (hx5l : (4 : ℝ) ≤ x5) (hx5h : x5 ≤
+      (7321512725669383609 / 1152921504606846976 : ℝ)) (hx6l : (4 : ℝ) ≤ x6) (hx6h : x6 ≤
+      (7321512725669383609 / 1152921504606846976 : ℝ)) :
+    (0 : ℝ) < deltaX x1 x2 x3 x4 x5 x6 := by
   refine deltaX_pos_of_allCornersDeltaXZ 1 4 7 4 7 4 7 4 7 4 7 4 7
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by
       norm_num)
     c4717061266_certD_pos_cert
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-      linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩
-    ⟨by push_cast; linarith, by push_cast; linarith⟩ ⟨by push_cast; linarith, by push_cast;
-      linarith⟩ ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
+    ⟨by push_cast; linarith, by push_cast; linarith⟩
 
 end Kepler.Nli.Slim.DeltaXCorners

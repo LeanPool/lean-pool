@@ -128,7 +128,7 @@ example : dihXDivSqrtdeltaPosbranch 4 4 4 4 4 4 =
   have hs2 : Real.sqrt (2 : ℝ) ≠ 0 := Real.sqrt_ne_zero'.mpr (by norm_num)
   unfold dihXDivSqrtdeltaPosbranch
   rw [h128, h16]
-  show Real.sqrt (4 * 4) / 16 * matan (4 * 4 * 128 / 16 ^ 2) = _
+  change Real.sqrt (4 * 4) / 16 * matan (4 * 4 * 128 / 16 ^ 2) = _
   unfold matan
   rw [show (4 : ℝ) * 4 * 128 / 16 ^ 2 = 8 by norm_num,
     ite_eq_right (show ¬(8 : ℝ) = 0 by norm_num),
@@ -805,8 +805,8 @@ from defs.json's `body_ast` (pure arithmetic — no type-annotation truncation
 risk) and cross-validated against the AST at random points; replaces the LA38
 sorry stub `cayleyRP38`. -/
 noncomputable def cayleyR (x12 x13 x14 x15 x23 x24 x25 x34 x35 x45 : ℝ) : ℝ :=
-
-  ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((-(((x14
+  (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((
+    (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((-(((x14
   * x14) * x23) * x23)) + ((((2 * x14) * x15) * x23) * x23)) - (((x15 * x15) * x23) * x23))
   + ((((2 * x13) * x14) * x23) * x24)) - ((((2 * x13) * x15) * x23) * x24)) - ((((2 * x14) *
   x15) * x23) * x24)) + ((((2 * x15) * x15) * x23) * x24)) - (((x13 * x13) * x24) * x24)) +

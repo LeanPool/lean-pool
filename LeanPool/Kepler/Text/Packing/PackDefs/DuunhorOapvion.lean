@@ -26,7 +26,7 @@ dimension kit supporting `DUUNHOR_concl`.
 noncomputable section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ### §4.5 Polytope kit: compact polyhedra are polytopes (`polytope.ml:531`) -/
 
@@ -260,7 +260,10 @@ private theorem p2g_GLTVHUM_lemma1 (V : Set V3) (ul : List V3) (j : ℕ) (hP : P
       rw [h0, Set.singleton_union, Set.insert_eq_of_mem (p2g_CENTER_IN_VORONOI_CELL V y).1,
         (p2g_CONVEX_VORONOI_CLOSED V y).convexHull_eq]
     · have himge : {omegaListN V ul i | i ∈ Finset.Icc j (j - 1)} = ∅ :=
-        Set.ext fun z => by simp; intro x hx1 hx2; omega
+        Set.ext fun z => by
+          simp only [Set.mem_ofPred_eq, Finset.mem_Icc, Set.mem_empty_iff_false, iff_false]
+          rintro ⟨i, ⟨hi1, hi2⟩, -⟩
+          omega
       rw [himge, Set.empty_union, (p2g_CONVEX_VORONOI_LIST V ul).convexHull_eq]
   | succ k hjk ih =>
     have hklt : k < 3 := by omega
@@ -402,8 +405,8 @@ theorem p2g_AFF_DIM_LE_2_IMP_COPLANAR (s : Set V3) (h : affDim s ≤ 2) : Coplan
     exact ⟨⟨j, lt_of_lt_of_le j.isLt (Int.ofNat_le.1 h)⟩, by simp [d, j.isLt]⟩
   refine ⟨p0, p0 + d 0, p0 + d 1, fun x hx => ?_⟩
   have hdir : x -ᵥ p0 ∈ (affineSpan ℝ ({p0, p0 + d 0, p0 + d 1} : Set V3)).direction := by
-    rw [direction_affineSpan, vectorSpan_eq_span_vsub_set_right ℝ (by simp : p0 ∈ ({p0, p0 + d 0, p0
-      + d 1} : Set V3))]
+    have hp : p0 ∈ ({p0, p0 + d 0, p0 + d 1} : Set V3) := by simp
+    rw [direction_affineSpan, vectorSpan_eq_span_vsub_set_right ℝ hp]
     refine (hle (vsub_mem_vectorSpan ℝ hx hp0s)) |> Submodule.span_mono ?_
     rintro _ ⟨i, rfl⟩
     exact ⟨p0 + d i, by fin_cases i <;> simp, by simp [vsub_eq_sub]⟩
@@ -421,7 +424,7 @@ theorem p2g_INTER_VORONOI_SUBSET_BISECTOR (V : Set V3) (u v : V3) (hu : u ∈ V)
   have hdot := (p2g_bis_mem_eq v u x).1 (le_antisymm (h2 u hu) (h1 v hv))
   have hnorm : ∀ w : V3, ‖w‖ ^ 2 = w ⬝ᵥ w := fun w => by
     rw [← inner_eq_dot, real_inner_self_eq_norm_sq]
-  show ((2 : ℝ) • (u - v)) ⬝ᵥ x = ‖u‖ ^ 2 - ‖v‖ ^ 2
+  change ((2 : ℝ) • (u - v)) ⬝ᵥ x = ‖u‖ ^ 2 - ‖v‖ ^ 2
   simpa only [WithLp.ofLp_smul, smul_dotProduct, smul_eq_mul, hnorm] using hdot
 
 /-- Rogers.hl:1256 `VORONOI_CLOSED_EQ_LEMMA`. -/
@@ -586,7 +589,7 @@ affinely independent set (`OAPVION1_concl`, `OAPVION2_concl`, `OAPVION3_concl`).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 private theorem range_union_Ico_image (f : ℕ → V3) {m : ℕ} (hm : m ≤ 4) :
     (Finset.range m).image f ∪ (Finset.Ico m 4).image f = (Finset.range 4).image f := by
@@ -657,6 +660,254 @@ private theorem suffix_ray_mem_voronoi {V : Set V3} {ul : List V3} (hP : Packing
   · rw [← Finset.mul_sum, hsum, inv_mul_cancel₀ (by linarith)]
   · rw [Finset.smul_sum]; exact Finset.sum_congr rfl fun x _ => (smul_smul _ _ _).symm
 
+-- The common Voronoi prefix determines the weights of its vertices.
+private theorem rogers_prefix_weights_eq {V : Set V3} {ul vl : List V3} {k : ℕ}
+    (hP : Packing V) (hs : saturated V) (hul : barV V 3 ul) (hvl : barV V 3 vl)
+    (hk4 : k < 4) :
+    let fu := omegaListN V ul
+    let fv := omegaListN V vl
+    (∀ i < k, fu i = fv i ∧
+      voronoiList V (truncateSimplex i ul) = voronoiList V (truncateSimplex i vl)) →
+    (∀ i < 4, ∀ j < 4, i ≠ j → fu i ≠ fu j) →
+    (∀ i < 4, ∀ j < 4, i ≠ j → fv i ≠ fv j) →
+    ∀ {ss tt : V3 → ℝ} {w : V3},
+      (∀ x ∈ (Finset.range 4).image fu, 0 ≤ ss x) →
+      (∀ x ∈ (Finset.range 4).image fv, 0 ≤ tt x) →
+      (∑ x ∈ (Finset.range 4).image fu, ss x = 1) →
+      (∑ x ∈ (Finset.range 4).image fv, tt x = 1) →
+      (∑ x ∈ (Finset.range 4).image fu, ss x • x = w) →
+      (∑ x ∈ (Finset.range 4).image fv, tt x • x = w) →
+      (∀ i < k, ∑ x ∈ (Finset.range (i + 1)).image fu, ss x ≠ 1) →
+      (∀ i < k, ∑ x ∈ (Finset.range (i + 1)).image fv, tt x ≠ 1) →
+      ∀ i < k, ss (fu i) = tt (fv i) := by
+  classical
+  intro fu fv hpre hinj hinjv ss tt w hss0 htt0 hss1 htt1 hssw httw hcovneg1 hcovneg2
+  have h4u : ul.length = 4 := by simp [hul.1]
+  intro i; induction i using Nat.strongRecOn with
+  | ind n ih =>
+    intro hi
+    have hn4 : n < 4 := by omega
+    have hp0 : fu n = fv n := (hpre n hi).1
+    set Lu := (Finset.range (n + 1)).image fu; set Ru := (Finset.Ico (n + 1) 4).image fu
+    set Lv := (Finset.range (n + 1)).image fv; set Rv := (Finset.Ico (n + 1) 4).image fv
+    have hdisjLu := image_range_Ico_disjoint hinj (m := n + 1) (by omega)
+    have hdisjLv := image_range_Ico_disjoint hinjv (m := n + 1) (by omega)
+    have hu4 := range_union_Ico_image fu (m := n + 1) (by omega)
+    have hv4 := range_union_Ico_image fv (m := n + 1) (by omega)
+    have hsplit : ∑ x ∈ (Finset.range 4).image fu, ss x = ∑ x ∈ Lu, ss x + ∑ x ∈ Ru, ss x :=
+      by
+      rw [← hu4, Finset.sum_union hdisjLu]
+    have hsplit' : ∑ x ∈ (Finset.range 4).image fv, tt x = ∑ x ∈ Lv, tt x + ∑ x ∈ Rv, tt x :=
+      by
+      rw [← hv4, Finset.sum_union hdisjLv]
+    have hlt1 : ∑ x ∈ Lu, ss x < 1 := by
+      have hle : ∑ x ∈ Lu, ss x ≤ 1 := by
+        rw [← hss1]
+        exact Finset.sum_le_sum_of_subset_of_nonneg
+          (Finset.image_subset_image (Finset.range_mono (by omega))) (fun x hx _ => hss0 x hx)
+      exact lt_of_le_of_ne hle (hcovneg1 n hi)
+    have hlt1' : ∑ x ∈ Lv, tt x < 1 := by
+      have hle : ∑ x ∈ Lv, tt x ≤ 1 := by
+        rw [← htt1]
+        exact Finset.sum_le_sum_of_subset_of_nonneg
+          (Finset.image_subset_image (Finset.range_mono (by omega))) (fun x hx _ => htt0 x hx)
+      exact lt_of_le_of_ne hle (hcovneg2 n hi)
+    have hpIn := suffix_ray_mem_voronoi hP hs hul (m := n + 1) (by omega) hss0 hlt1 (by
+      linarith)
+    have hqIn := suffix_ray_mem_voronoi hP hs hvl (m := n + 1) (by omega) htt0 hlt1' (by
+      linarith)
+    obtain ⟨Fu, hFuFac, hFuEq, -⟩ := p2g_OMEGA_LIST_N_IN_FACET V ul 3 n hP hs hul (by omega)
+    obtain ⟨Fv, hFvFac, hFvEq, -⟩ := p2g_OMEGA_LIST_N_IN_FACET V vl 3 n hP hs hvl (by omega)
+    have hPpoly : polyhedron (voronoiList V (truncateSimplex n ul)) :=
+      p2g_POLYHEDRON_VORONOI_LIST V (truncateSimplex n ul) hP hs
+        ((p2g_SET_OF_LIST_TRUNCATE_SIMPLEX_SUBSET ul n (by omega)).trans (p2g_BARV_SUBSET V 3
+          ul hul))
+    have hp0not : fu n ∉ voronoiList V (truncateSimplex (n + 1) ul) ∪
+        voronoiList V (truncateSimplex (n + 1) vl) := by
+      rintro (h | h)
+      · exact hinj (n + 1) (by omega) n hn4 (by omega) (p2g_OMEGA_LIST_N_EQ V ul n h)
+      · rw [hp0] at h
+        exact hinjv (n + 1) (by omega) n hn4 (by omega) (p2g_OMEGA_LIST_N_EQ V vl n h)
+    have hLuEq : Lu = Lv := by
+      ext z; simp only [Lu, Lv, Finset.mem_image, Finset.mem_range]
+      exact ⟨fun ⟨j, hj, h⟩ => ⟨j, hj, (hpre j (by omega)).1.symm.trans h⟩,
+        fun ⟨j, hj, h⟩ => ⟨j, hj, (hpre j (by omega)).1.trans h⟩⟩
+    have hp0Lu : fu n ∈ Lu := Finset.mem_image.2 ⟨n, Finset.mem_range.2 (by omega), rfl⟩
+    have hp0Lv : fv n ∈ Lv := Finset.mem_image.2 ⟨n, Finset.mem_range.2 (by omega), rfl⟩
+    have hEquiv : ∀ x ∈ Lv, x ≠ fv n → ss x = tt x := fun x hx hx0 => by
+      obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hx
+      have hjr := Finset.mem_range.1 hj
+      have hjn : j ≠ n := fun h => hx0 (by rw [h])
+      rw [← (hpre j (by omega)).1, ih j (by omega) (by omega), (hpre j (by omega)).1]
+    have hEraseEq : Lu.erase (fu n) = Lv.erase (fv n) := by rw [hLuEq, hp0]
+    have hDELnum : ∑ x ∈ Lu.erase (fu n), ss x = ∑ x ∈ Lv.erase (fv n), tt x := by
+      rw [hEraseEq]; exact Finset.sum_congr rfl fun x hx =>
+        hEquiv x (Finset.mem_erase.mp hx).2 (Finset.mem_erase.mp hx).1
+    have hDELv' : ∑ x ∈ Lu.erase (fu n), ss x • x = ∑ x ∈ Lv.erase (fv n), tt x • x := by
+      rw [hEraseEq]; exact Finset.sum_congr rfl fun x hx =>
+        congrArg (· • x) (hEquiv x (Finset.mem_erase.mp hx).2 (Finset.mem_erase.mp hx).1)
+    have hSAe := (Finset.sum_erase_add _ (fun x => ss x) hp0Lu).symm
+    have hSBe := (Finset.sum_erase_add _ (fun x => tt x) hp0Lv).symm
+    have hSAw := (Finset.sum_erase_add _ (fun x => ss x • x) hp0Lu).symm
+    have hSBw := (Finset.sum_erase_add _ (fun x => tt x • x) hp0Lv).symm
+    have hcore : ss (fu n) • fu n + ∑ x ∈ Ru, ss x • x =
+        tt (fu n) • fu n + ∑ x ∈ Rv, tt x • x := by
+      have hw : ∑ x ∈ (Finset.range 4).image fu, ss x • x =
+          ∑ x ∈ (Finset.range 4).image fv, tt x • x := hssw.trans httw.symm
+      rw [← hu4, Finset.sum_union hdisjLu, ← hv4, Finset.sum_union hdisjLv,
+        hSAw, hSBw, show tt (fv n) • fv n = tt (fu n) • fu n by rw [hp0]] at hw
+      linear_combination (norm := module) hw - hDELv'
+    have hst := p2g_ODIGPXU (voronoiList V (truncateSimplex n ul))
+      (voronoiList V (truncateSimplex (n + 1) ul))
+      (voronoiList V (truncateSimplex (n + 1) vl)) (fu n)
+      ((1 - ∑ x ∈ Lu, ss x)⁻¹ • ∑ x ∈ Ru, ss x • x)
+      ((1 - ∑ x ∈ Lv, tt x)⁻¹ • ∑ x ∈ Rv, tt x • x)
+      (1 - ∑ x ∈ Lu, ss x) (1 - ∑ x ∈ Lv, tt x)
+      hPpoly (p2g_OMEGA_LIST_N_IN_VORONOI_LIST V ul 3 n hul (by omega)) hp0not
+      (hFuEq.symm ▸ hFuFac) ((hpre n hi).2.symm ▸ hFvEq.symm ▸ hFvFac)
+      hpIn hqIn (by linarith) (by linarith) (by
+        rw [smul_smul, mul_inv_cancel₀ (by linarith), one_smul,
+          smul_smul, mul_inv_cancel₀ (by linarith), one_smul]
+        have h1 : 1 - (1 - ∑ x ∈ Lu, ss x) = ss (fu n) + ∑ x ∈ Lu.erase (fu n), ss x := by
+          linarith
+        have h2 : 1 - (1 - ∑ x ∈ Lv, tt x) = tt (fu n) + ∑ x ∈ Lv.erase (fv n), tt x := by
+          rw [hSBe, hp0]; ring
+        rw [h1, h2, add_smul, add_smul, hDELnum]
+        linear_combination (norm := module) hcore)
+    linarith [hSAe, hSBe, hDELnum]
+
+-- Intersections lie in the hull of the shared vertices and the common Voronoi region.
+private theorem rogers_overlap_in_prefix_hull {V : Set V3} {ul vl : List V3} {k : ℕ}
+    (hP : Packing V) (hs : saturated V) (hul : barV V 3 ul) (hvl : barV V 3 vl)
+    (hdu : affDim (rogers V ul) = 3) (hdv : affDim (rogers V vl) = 3)
+    (hk3 : k ≤ 3)
+    (hpre : ∀ i < k, omegaListN V ul i = omegaListN V vl i ∧
+      voronoiList V (truncateSimplex i ul) = voronoiList V (truncateSimplex i vl)) :
+    ∀ w ∈ rogers V ul, w ∈ rogers V vl →
+      w ∈ convexHull ℝ (↑((Finset.range k).image (omegaListN V ul)) ∪
+        (voronoiList V (truncateSimplex k ul) ∩ voronoiList V (truncateSimplex k vl))) := by
+  classical
+  have h4u : ul.length = 4 := by simp [hul.1]
+  have h4v : vl.length = 4 := by simp [hvl.1]
+  let fu := omegaListN V ul
+  let fv := omegaListN V vl
+  change ∀ i < k, fu i = fv i ∧
+    voronoiList V (truncateSimplex i ul) = voronoiList V (truncateSimplex i vl) at hpre
+  -- §1 Index-image sets and injectivity.
+  have hru : rogers V ul = convexHull ℝ ↑((Finset.range 4).image fu) := by
+    unfold rogers; rw [h4u]; congr 1; ext x; simp [fu]
+  have hrv : rogers V vl = convexHull ℝ ↑((Finset.range 4).image fv) := by
+    unfold rogers; rw [h4v]; congr 1; ext x; simp [fv]
+  have hinj : ∀ i < 4, ∀ j < 4, i ≠ j → fu i ≠ fu j :=
+    fun i hi4 j hj4 hij => p2g_ROGERS_AFF_DIM_FULL V ul hul hdu i j hi4 hj4 hij
+  have hinjv : ∀ i < 4, ∀ j < 4, i ≠ j → fv i ≠ fv j :=
+    fun i hi4 j hj4 hij => p2g_ROGERS_AFF_DIM_FULL V vl hvl hdv i j hi4 hj4 hij
+  intro w hwu hwv
+  rw [hru] at hwu; rw [hrv] at hwv
+  obtain ⟨ss, hss0, hss1, hssw⟩ := p2g_mem_convexHull_finset.1 hwu
+  obtain ⟨tt, htt0, htt1, httw⟩ := p2g_mem_convexHull_finset.1 hwv
+  by_cases hcov : ∃ i < k, (∑ y ∈ (Finset.range (i + 1)).image fu, ss y = 1 ∨
+      ∑ y ∈ (Finset.range (i + 1)).image fv, tt y = 1)
+  · obtain ⟨i, hi, hsum | hsum⟩ := hcov
+    · exact convexHull_mono Set.subset_union_left
+        (early_completion_mem_hull hi hk3 (fun _ _ => rfl) hss0 hss1 hssw hsum)
+    · exact convexHull_mono Set.subset_union_left
+        (early_completion_mem_hull hi hk3 (fun j hj => (hpre j hj).1.symm) htt0 htt1 httw hsum)
+  · have hcovneg1 : ∀ i < k, ∑ y ∈ (Finset.range (i + 1)).image fu, ss y ≠ 1 :=
+      fun i hi h => hcov ⟨i, hi, Or.inl h⟩
+    have hcovneg2 : ∀ i < k, ∑ y ∈ (Finset.range (i + 1)).image fv, tt y ≠ 1 :=
+      fun i hi h => hcov ⟨i, hi, Or.inr h⟩
+    have hss_tt : ∀ i < k, ss (fu i) = tt (fv i) :=
+      rogers_prefix_weights_eq hP hs hul hvl (by omega) hpre hinj hinjv
+        hss0 htt0 hss1 htt1 hssw httw hcovneg1 hcovneg2
+    -- §2' Cover the suffix via normalized `p ∈ voronoiList trunc_k ul ∩ voronoiList trunc_k vl`.
+    set Yu := (Finset.range k).image fu; set Ru := (Finset.Ico k 4).image fu
+    set Yv := (Finset.range k).image fv; set Rv := (Finset.Ico k 4).image fv
+    have hYeq : Yu = Yv := by
+      ext z; simp only [Yu, Yv, Finset.mem_image, Finset.mem_range]
+      exact ⟨fun ⟨j, hj, h⟩ => ⟨j, hj, (hpre j hj).1.symm.trans h⟩,
+        fun ⟨j, hj, h⟩ => ⟨j, hj, (hpre j hj).1.trans h⟩⟩
+    have hptYv : ∀ x ∈ Yv, ss x = tt x := fun x hx => by
+      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hx
+      have hik := Finset.mem_range.1 hi
+      rw [← (hpre i hik).1, hss_tt i hik, (hpre i hik).1]
+    have hdisjU := image_range_Ico_disjoint hinj (m := k) (by omega)
+    have hdisjV := image_range_Ico_disjoint hinjv (m := k) (by omega)
+    have hu4b := range_union_Ico_image fu (m := k) (by omega)
+    have hv4b := range_union_Ico_image fv (m := k) (by omega)
+    have hvw2 : ∑ x ∈ (Finset.range 4).image fv, tt x • x = ∑ x ∈ Yv, tt x • x + ∑ x ∈ Rv, tt x •
+      x := by
+      rw [← hv4b, Finset.sum_union hdisjV]
+    have hvt2 : ∑ x ∈ (Finset.range 4).image fv, tt x = ∑ x ∈ Yv, tt x + ∑ x ∈ Rv, tt x := by
+      rw [← hv4b, Finset.sum_union hdisjV]
+    have hust2 : ∑ x ∈ (Finset.range 4).image fu, ss x = ∑ x ∈ Yu, ss x + ∑ x ∈ Ru, ss x := by
+      rw [← hu4b, Finset.sum_union hdisjU]
+    have hEqGe : ∑ x ∈ Rv, tt x • x = ∑ x ∈ Ru, ss x • x := by
+      have hYsum : ∑ x ∈ Yu, ss x • x = ∑ x ∈ Yv, tt x • x := by
+        rw [hYeq]; exact Finset.sum_congr rfl fun x hx => congrArg (· • x) (hptYv x hx)
+      have hw : ∑ x ∈ Yu, ss x • x + ∑ x ∈ Ru, ss x • x =
+          ∑ x ∈ Yv, tt x • x + ∑ x ∈ Rv, tt x • x := by
+        rw [← Finset.sum_union hdisjU, hu4b, ← Finset.sum_union hdisjV, hv4b]; exact hssw.trans
+          httw.symm
+      rw [hYsum] at hw; linear_combination (norm := module) hw.symm
+    set A := ∑ x ∈ Yv, tt x
+    have hgeRv : 0 ≤ ∑ x ∈ Rv, tt x := Finset.sum_nonneg fun x hx => by
+      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hx
+      exact htt0 _ (Finset.mem_image.2 ⟨i, Finset.mem_range.2 (Finset.mem_Ico.1 hi).2, rfl⟩)
+    have hAne : 1 - A ≠ 0 := by
+      rcases k with _ | m
+      · simp [A, Yv]
+      · intro h; exact hcovneg2 m (by omega) (by linarith)
+    have hAlt1 : A < 1 := lt_of_le_of_ne (by linarith) (fun h => hAne (by linarith))
+    set p := (1 - A)⁻¹ • ∑ x ∈ Rv, tt x • x
+    have hpXv : p ∈ voronoiList V (truncateSimplex k vl) :=
+      suffix_ray_mem_voronoi hP hs hvl hk3 htt0 hAlt1 (by linarith)
+    have hpXu : p ∈ voronoiList V (truncateSimplex k ul) := by
+      change (1 - A)⁻¹ • ∑ x ∈ Rv, tt x • x ∈ _
+      rw [hEqGe]
+      have hYsumS : ∑ x ∈ Yu, ss x = A := by
+        rw [hYeq]; exact Finset.sum_congr rfl fun x hx => hptYv x hx
+      exact suffix_ray_mem_voronoi hP hs hul hk3 hss0 hAlt1 (by linarith)
+    have hpXnotY : p ∉ Yu := by
+      intro hcon; obtain ⟨i, hi, hix⟩ := Finset.mem_image.1 hcon
+      have hik := Finset.mem_range.1 hi
+      have hmem0 : fv i ∈ voronoiList V (truncateSimplex k vl) := by
+        rw [← (hpre i hik).1, hix]; exact hpXv
+      exact hinjv (i + 1) (by omega) i (by omega) (by omega)
+        (p2g_OMEGA_LIST_N_EQ_GEN V vl 3 i k hP hs hvl hik hk3 hmem0)
+    have hsubXX : (↑(Yu ∪ {p}) : Set V3) ⊆ ↑Yu ∪
+        (voronoiList V (truncateSimplex k ul) ∩ voronoiList V (truncateSimplex k vl)) := by
+      rw [Finset.coe_union, Finset.coe_singleton]
+      rintro z (hz | rfl)
+      · exact Or.inl hz
+      · exact Or.inr ⟨hpXu, hpXv⟩
+    refine convexHull_mono hsubXX ((p2g_mem_convexHull_finset (s := Yu ∪ {p}) (x := w)).2
+      ⟨fun y => if y = p then 1 - A else tt y, ?_, ?_, ?_⟩)
+    · intro y hy; dsimp only
+      rcases Finset.mem_union.1 hy with hy | hy
+      · have hyne : y ≠ p := fun h => hpXnotY (h ▸ hy)
+        simp only [hyne, ↓reduceIte]
+        rw [hYeq] at hy
+        obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hy
+        have hi' := Finset.mem_range.1 hi
+        exact htt0 _ (Finset.mem_image.2 ⟨i, Finset.mem_range.2 (by omega), rfl⟩)
+      · rw [Finset.mem_singleton.1 hy]; simp; linarith
+    · have hdisj := (Finset.disjoint_singleton_left.2 hpXnotY).symm
+      rw [Finset.sum_union hdisj, Finset.sum_singleton]
+      simp only [↓reduceIte]
+      have hpt : ∑ x ∈ Yu, (if x = p then 1 - A else tt x) = A := by
+        rw [hYeq]; exact Finset.sum_congr rfl fun x hx => by
+          have hne : x ≠ p := fun h => hpXnotY (hYeq ▸ h ▸ hx); simp [hne]
+      linarith
+    · have hdisj := (Finset.disjoint_singleton_left.2 hpXnotY).symm
+      rw [Finset.sum_union hdisj, Finset.sum_singleton]
+      dsimp only
+      simp only [↓reduceIte]
+      have hpt : ∑ x ∈ Yu, (if x = p then 1 - A else tt x) • x = ∑ x ∈ Yv, tt x • x := by
+        rw [hYeq]; exact Finset.sum_congr rfl fun x hx => by
+          have hne : x ≠ p := fun h => hpXnotY (hYeq ▸ h ▸ hx); simp [hne]
+      rw [hpt, smul_smul, mul_inv_cancel₀ hAne, one_smul, ← hvw2, httw]
+
 /-- HOL `DUUNHOR_concl` (pack_concl.hl:21-23): distinct Rogers simplices
 meet in a coplanar set. -/
 theorem DUUNHOR_concl : ∀ (V : Set V3) (ul vl : List V3), Packing V → saturated V →
@@ -697,218 +948,10 @@ theorem DUUNHOR_concl : ∀ (V : Set V3) (ul vl : List V3), Packing V → satura
       exact p2g_VORONOI_CLOSED_EQ_LEMMA V (hdV ul) (hdV vl) hP
         (p2g_BARV_SUBSET V 3 ul hul (p2g_HD_IN_SET_OF_LIST ul (by omega)))
         (p2g_BARV_SUBSET V 3 vl hvl (p2g_HD_IN_SET_OF_LIST vl (by omega))) hveq
-    · show closestPoint (voronoiList V (truncateSimplex (m + 1) ul)) (fu m) =
+    · change closestPoint (voronoiList V (truncateSimplex (m + 1) ul)) (fu m) =
         closestPoint (voronoiList V (truncateSimplex (m + 1) vl)) (fv m)
       rw [hveq, (hpre m (by omega)).1]
-  -- §1 Index-image sets and injectivity.
-  have hru : rogers V ul = convexHull ℝ ↑((Finset.range 4).image fu) := by
-    unfold rogers; rw [h4u]; congr 1; ext x; simp [fu]
-  have hrv : rogers V vl = convexHull ℝ ↑((Finset.range 4).image fv) := by
-    unfold rogers; rw [h4v]; congr 1; ext x; simp [fv]
-  have hinj : ∀ i < 4, ∀ j < 4, i ≠ j → fu i ≠ fu j :=
-    fun i hi4 j hj4 hij => p2g_ROGERS_AFF_DIM_FULL V ul hul hdu i j hi4 hj4 hij
-  have hinjv : ∀ i < 4, ∀ j < 4, i ≠ j → fv i ≠ fv j :=
-    fun i hi4 j hj4 hij => p2g_ROGERS_AFF_DIM_FULL V vl hvl hdv i j hi4 hj4 hij
-  -- §2 Pointwise covering of `rogers V ul ∩ rogers V vl`.
-  have hcover : ∀ w ∈ rogers V ul, w ∈ rogers V vl →
-      w ∈ convexHull ℝ (↑((Finset.range k).image fu) ∪
-        (voronoiList V (truncateSimplex k ul) ∩ voronoiList V (truncateSimplex k vl))) := by
-    intro w hwu hwv
-    rw [hru] at hwu; rw [hrv] at hwv
-    obtain ⟨ss, hss0, hss1, hssw⟩ := p2g_mem_convexHull_finset.1 hwu
-    obtain ⟨tt, htt0, htt1, httw⟩ := p2g_mem_convexHull_finset.1 hwv
-    by_cases hcov : ∃ i < k, (∑ y ∈ (Finset.range (i + 1)).image fu, ss y = 1 ∨
-        ∑ y ∈ (Finset.range (i + 1)).image fv, tt y = 1)
-    · obtain ⟨i, hi, hsum | hsum⟩ := hcov
-      · exact convexHull_mono Set.subset_union_left
-          (early_completion_mem_hull hi hk3 (fun _ _ => rfl) hss0 hss1 hssw hsum)
-      · exact convexHull_mono Set.subset_union_left
-          (early_completion_mem_hull hi hk3 (fun j hj => (hpre j hj).1.symm) htt0 htt1 httw hsum)
-    · have hcovneg1 : ∀ i < k, ∑ y ∈ (Finset.range (i + 1)).image fu, ss y ≠ 1 :=
-        fun i hi h => hcov ⟨i, hi, Or.inl h⟩
-      have hcovneg2 : ∀ i < k, ∑ y ∈ (Finset.range (i + 1)).image fv, tt y ≠ 1 :=
-        fun i hi h => hcov ⟨i, hi, Or.inr h⟩
-      -- Prefix weights agree (strong induction + `ODIGPXU`).
-      have hss_tt : ∀ i, i < k → ss (fu i) = tt (fv i) := by
-        intro i; induction i using Nat.strongRecOn with
-        | ind n ih =>
-          intro hi
-          have hn4 : n < 4 := by omega
-          have hp0 : fu n = fv n := (hpre n hi).1
-          set Lu := (Finset.range (n + 1)).image fu; set Ru := (Finset.Ico (n + 1) 4).image fu
-          set Lv := (Finset.range (n + 1)).image fv; set Rv := (Finset.Ico (n + 1) 4).image fv
-          have hdisjLu := image_range_Ico_disjoint hinj (m := n + 1) (by omega)
-          have hdisjLv := image_range_Ico_disjoint hinjv (m := n + 1) (by omega)
-          have hu4 := range_union_Ico_image fu (m := n + 1) (by omega)
-          have hv4 := range_union_Ico_image fv (m := n + 1) (by omega)
-          have hsplit : ∑ x ∈ (Finset.range 4).image fu, ss x = ∑ x ∈ Lu, ss x + ∑ x ∈ Ru, ss x :=
-            by
-            rw [← hu4, Finset.sum_union hdisjLu]
-          have hsplit' : ∑ x ∈ (Finset.range 4).image fv, tt x = ∑ x ∈ Lv, tt x + ∑ x ∈ Rv, tt x :=
-            by
-            rw [← hv4, Finset.sum_union hdisjLv]
-          have hlt1 : ∑ x ∈ Lu, ss x < 1 := by
-            have hle : ∑ x ∈ Lu, ss x ≤ 1 := by
-              rw [← hss1]
-              exact Finset.sum_le_sum_of_subset_of_nonneg
-                (Finset.image_subset_image (Finset.range_mono (by omega))) (fun x hx _ => hss0 x hx)
-            exact lt_of_le_of_ne hle (hcovneg1 n hi)
-          have hlt1' : ∑ x ∈ Lv, tt x < 1 := by
-            have hle : ∑ x ∈ Lv, tt x ≤ 1 := by
-              rw [← htt1]
-              exact Finset.sum_le_sum_of_subset_of_nonneg
-                (Finset.image_subset_image (Finset.range_mono (by omega))) (fun x hx _ => htt0 x hx)
-            exact lt_of_le_of_ne hle (hcovneg2 n hi)
-          have hpIn := suffix_ray_mem_voronoi hP hs hul (m := n + 1) (by omega) hss0 hlt1 (by
-            linarith)
-          have hqIn := suffix_ray_mem_voronoi hP hs hvl (m := n + 1) (by omega) htt0 hlt1' (by
-            linarith)
-          obtain ⟨Fu, hFuFac, hFuEq, -⟩ := p2g_OMEGA_LIST_N_IN_FACET V ul 3 n hP hs hul (by omega)
-          obtain ⟨Fv, hFvFac, hFvEq, -⟩ := p2g_OMEGA_LIST_N_IN_FACET V vl 3 n hP hs hvl (by omega)
-          have hPpoly : polyhedron (voronoiList V (truncateSimplex n ul)) :=
-            p2g_POLYHEDRON_VORONOI_LIST V (truncateSimplex n ul) hP hs
-              ((p2g_SET_OF_LIST_TRUNCATE_SIMPLEX_SUBSET ul n (by omega)).trans (p2g_BARV_SUBSET V 3
-                ul hul))
-          have hp0not : fu n ∉ voronoiList V (truncateSimplex (n + 1) ul) ∪
-              voronoiList V (truncateSimplex (n + 1) vl) := by
-            rintro (h | h)
-            · exact hinj (n + 1) (by omega) n hn4 (by omega) (p2g_OMEGA_LIST_N_EQ V ul n h)
-            · rw [hp0] at h
-              exact hinjv (n + 1) (by omega) n hn4 (by omega) (p2g_OMEGA_LIST_N_EQ V vl n h)
-          have hLuEq : Lu = Lv := by
-            ext z; simp only [Lu, Lv, Finset.mem_image, Finset.mem_range]
-            exact ⟨fun ⟨j, hj, h⟩ => ⟨j, hj, (hpre j (by omega)).1.symm.trans h⟩,
-              fun ⟨j, hj, h⟩ => ⟨j, hj, (hpre j (by omega)).1.trans h⟩⟩
-          have hp0Lu : fu n ∈ Lu := Finset.mem_image.2 ⟨n, Finset.mem_range.2 (by omega), rfl⟩
-          have hp0Lv : fv n ∈ Lv := Finset.mem_image.2 ⟨n, Finset.mem_range.2 (by omega), rfl⟩
-          have hEquiv : ∀ x ∈ Lv, x ≠ fv n → ss x = tt x := fun x hx hx0 => by
-            obtain ⟨j, hj, rfl⟩ := Finset.mem_image.1 hx
-            have hjr := Finset.mem_range.1 hj
-            have hjn : j ≠ n := fun h => hx0 (by rw [h])
-            rw [← (hpre j (by omega)).1, ih j (by omega) (by omega), (hpre j (by omega)).1]
-          have hEraseEq : Lu.erase (fu n) = Lv.erase (fv n) := by rw [hLuEq, hp0]
-          have hDELnum : ∑ x ∈ Lu.erase (fu n), ss x = ∑ x ∈ Lv.erase (fv n), tt x := by
-            rw [hEraseEq]; exact Finset.sum_congr rfl fun x hx =>
-              hEquiv x (Finset.mem_erase.mp hx).2 (Finset.mem_erase.mp hx).1
-          have hDELv' : ∑ x ∈ Lu.erase (fu n), ss x • x = ∑ x ∈ Lv.erase (fv n), tt x • x := by
-            rw [hEraseEq]; exact Finset.sum_congr rfl fun x hx =>
-              congrArg (· • x) (hEquiv x (Finset.mem_erase.mp hx).2 (Finset.mem_erase.mp hx).1)
-          have hSAe := (Finset.sum_erase_add _ (fun x => ss x) hp0Lu).symm
-          have hSBe := (Finset.sum_erase_add _ (fun x => tt x) hp0Lv).symm
-          have hSAw := (Finset.sum_erase_add _ (fun x => ss x • x) hp0Lu).symm
-          have hSBw := (Finset.sum_erase_add _ (fun x => tt x • x) hp0Lv).symm
-          have hcore : ss (fu n) • fu n + ∑ x ∈ Ru, ss x • x =
-              tt (fu n) • fu n + ∑ x ∈ Rv, tt x • x := by
-            have hw : ∑ x ∈ (Finset.range 4).image fu, ss x • x =
-                ∑ x ∈ (Finset.range 4).image fv, tt x • x := hssw.trans httw.symm
-            rw [← hu4, Finset.sum_union hdisjLu, ← hv4, Finset.sum_union hdisjLv,
-              hSAw, hSBw, show tt (fv n) • fv n = tt (fu n) • fu n by rw [hp0]] at hw
-            linear_combination (norm := module) hw - hDELv'
-          have hst := p2g_ODIGPXU (voronoiList V (truncateSimplex n ul))
-            (voronoiList V (truncateSimplex (n + 1) ul))
-            (voronoiList V (truncateSimplex (n + 1) vl)) (fu n)
-            ((1 - ∑ x ∈ Lu, ss x)⁻¹ • ∑ x ∈ Ru, ss x • x)
-            ((1 - ∑ x ∈ Lv, tt x)⁻¹ • ∑ x ∈ Rv, tt x • x)
-            (1 - ∑ x ∈ Lu, ss x) (1 - ∑ x ∈ Lv, tt x)
-            hPpoly (p2g_OMEGA_LIST_N_IN_VORONOI_LIST V ul 3 n hul (by omega)) hp0not
-            (hFuEq.symm ▸ hFuFac) ((hpre n hi).2.symm ▸ hFvEq.symm ▸ hFvFac)
-            hpIn hqIn (by linarith) (by linarith) (by
-              rw [smul_smul, mul_inv_cancel₀ (by linarith), one_smul,
-                smul_smul, mul_inv_cancel₀ (by linarith), one_smul]
-              have h1 : 1 - (1 - ∑ x ∈ Lu, ss x) = ss (fu n) + ∑ x ∈ Lu.erase (fu n), ss x := by
-                linarith
-              have h2 : 1 - (1 - ∑ x ∈ Lv, tt x) = tt (fu n) + ∑ x ∈ Lv.erase (fv n), tt x := by
-                rw [hSBe, hp0]; ring
-              rw [h1, h2, add_smul, add_smul, hDELnum]
-              linear_combination (norm := module) hcore)
-          linarith [hSAe, hSBe, hDELnum]
-      -- §2' Cover the suffix via normalized `p ∈ voronoiList trunc_k ul ∩ voronoiList trunc_k vl`.
-      set Yu := (Finset.range k).image fu; set Ru := (Finset.Ico k 4).image fu
-      set Yv := (Finset.range k).image fv; set Rv := (Finset.Ico k 4).image fv
-      have hYeq : Yu = Yv := by
-        ext z; simp only [Yu, Yv, Finset.mem_image, Finset.mem_range]
-        exact ⟨fun ⟨j, hj, h⟩ => ⟨j, hj, (hpre j hj).1.symm.trans h⟩,
-          fun ⟨j, hj, h⟩ => ⟨j, hj, (hpre j hj).1.trans h⟩⟩
-      have hptYv : ∀ x ∈ Yv, ss x = tt x := fun x hx => by
-        obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hx
-        have hik := Finset.mem_range.1 hi
-        rw [← (hpre i hik).1, hss_tt i hik, (hpre i hik).1]
-      have hdisjU := image_range_Ico_disjoint hinj (m := k) (by omega)
-      have hdisjV := image_range_Ico_disjoint hinjv (m := k) (by omega)
-      have hu4b := range_union_Ico_image fu (m := k) (by omega)
-      have hv4b := range_union_Ico_image fv (m := k) (by omega)
-      have hvw2 : ∑ x ∈ (Finset.range 4).image fv, tt x • x = ∑ x ∈ Yv, tt x • x + ∑ x ∈ Rv, tt x •
-        x := by
-        rw [← hv4b, Finset.sum_union hdisjV]
-      have hvt2 : ∑ x ∈ (Finset.range 4).image fv, tt x = ∑ x ∈ Yv, tt x + ∑ x ∈ Rv, tt x := by
-        rw [← hv4b, Finset.sum_union hdisjV]
-      have hust2 : ∑ x ∈ (Finset.range 4).image fu, ss x = ∑ x ∈ Yu, ss x + ∑ x ∈ Ru, ss x := by
-        rw [← hu4b, Finset.sum_union hdisjU]
-      have hEqGe : ∑ x ∈ Rv, tt x • x = ∑ x ∈ Ru, ss x • x := by
-        have hYsum : ∑ x ∈ Yu, ss x • x = ∑ x ∈ Yv, tt x • x := by
-          rw [hYeq]; exact Finset.sum_congr rfl fun x hx => congrArg (· • x) (hptYv x hx)
-        have hw : ∑ x ∈ Yu, ss x • x + ∑ x ∈ Ru, ss x • x =
-            ∑ x ∈ Yv, tt x • x + ∑ x ∈ Rv, tt x • x := by
-          rw [← Finset.sum_union hdisjU, hu4b, ← Finset.sum_union hdisjV, hv4b]; exact hssw.trans
-            httw.symm
-        rw [hYsum] at hw; linear_combination (norm := module) hw.symm
-      set A := ∑ x ∈ Yv, tt x
-      have hgeRv : 0 ≤ ∑ x ∈ Rv, tt x := Finset.sum_nonneg fun x hx => by
-        obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hx
-        exact htt0 _ (Finset.mem_image.2 ⟨i, Finset.mem_range.2 (Finset.mem_Ico.1 hi).2, rfl⟩)
-      have hAne : 1 - A ≠ 0 := by
-        rcases k with _ | m
-        · simp [A, Yv]
-        · intro h; exact hcovneg2 m (by omega) (by linarith)
-      have hAlt1 : A < 1 := lt_of_le_of_ne (by linarith) (fun h => hAne (by linarith))
-      set p := (1 - A)⁻¹ • ∑ x ∈ Rv, tt x • x
-      have hpXv : p ∈ voronoiList V (truncateSimplex k vl) :=
-        suffix_ray_mem_voronoi hP hs hvl hk3 htt0 hAlt1 (by linarith)
-      have hpXu : p ∈ voronoiList V (truncateSimplex k ul) := by
-        change (1 - A)⁻¹ • ∑ x ∈ Rv, tt x • x ∈ _
-        rw [hEqGe]
-        have hYsumS : ∑ x ∈ Yu, ss x = A := by
-          rw [hYeq]; exact Finset.sum_congr rfl fun x hx => hptYv x hx
-        exact suffix_ray_mem_voronoi hP hs hul hk3 hss0 hAlt1 (by linarith)
-      have hpXnotY : p ∉ Yu := by
-        intro hcon; obtain ⟨i, hi, hix⟩ := Finset.mem_image.1 hcon
-        have hik := Finset.mem_range.1 hi
-        have hmem0 : fv i ∈ voronoiList V (truncateSimplex k vl) := by
-          rw [← (hpre i hik).1, hix]; exact hpXv
-        exact hinjv (i + 1) (by omega) i (by omega) (by omega)
-          (p2g_OMEGA_LIST_N_EQ_GEN V vl 3 i k hP hs hvl hik hk3 hmem0)
-      have hsubXX : (↑(Yu ∪ {p}) : Set V3) ⊆ ↑Yu ∪
-          (voronoiList V (truncateSimplex k ul) ∩ voronoiList V (truncateSimplex k vl)) := by
-        rw [Finset.coe_union, Finset.coe_singleton]
-        rintro z (hz | rfl)
-        · exact Or.inl hz
-        · exact Or.inr ⟨hpXu, hpXv⟩
-      refine convexHull_mono hsubXX ((p2g_mem_convexHull_finset (s := Yu ∪ {p}) (x := w)).2
-        ⟨fun y => if y = p then 1 - A else tt y, ?_, ?_, ?_⟩)
-      · intro y hy; dsimp only
-        rcases Finset.mem_union.1 hy with hy | hy
-        · have hyne : y ≠ p := fun h => hpXnotY (h ▸ hy)
-          simp only [hyne, ↓reduceIte]
-          rw [hYeq] at hy
-          obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hy
-          exact htt0 _ (Finset.mem_image.2 ⟨i, Finset.mem_range.2 (by have := Finset.mem_range.1 hi;
-            omega), rfl⟩)
-        · rw [Finset.mem_singleton.1 hy]; simp; linarith
-      · have hdisj := (Finset.disjoint_singleton_left.2 hpXnotY).symm
-        rw [Finset.sum_union hdisj, Finset.sum_singleton]
-        simp only [↓reduceIte]
-        have hpt : ∑ x ∈ Yu, (if x = p then 1 - A else tt x) = A := by
-          rw [hYeq]; exact Finset.sum_congr rfl fun x hx => by
-            have hne : x ≠ p := fun h => hpXnotY (hYeq ▸ h ▸ hx); simp [hne]
-        linarith
-      · have hdisj := (Finset.disjoint_singleton_left.2 hpXnotY).symm
-        rw [Finset.sum_union hdisj, Finset.sum_singleton]
-        dsimp only
-        simp only [↓reduceIte]
-        have hpt : ∑ x ∈ Yu, (if x = p then 1 - A else tt x) • x = ∑ x ∈ Yv, tt x • x := by
-          rw [hYeq]; exact Finset.sum_congr rfl fun x hx => by
-            have hne : x ≠ p := fun h => hpXnotY (hYeq ▸ h ▸ hx); simp [hne]
-        rw [hpt, smul_smul, mul_inv_cancel₀ hAne, one_smul, ← hvw2, httw]
+  have hcover := rogers_overlap_in_prefix_hull hP hs hul hvl hdu hdv hk3 hpre
   -- §3 Dimension finish: `affDim (rogers ul ∩ rogers vl) ≤ 2` implies `Coplanar`.
   rcases Set.eq_empty_or_nonempty (rogers V ul ∩ rogers V vl) with hInt0 | hIntne
   · exact p2g_AFF_DIM_LE_2_IMP_COPLANAR _ (by rw [hInt0, affDim_empty]; norm_num)
@@ -977,7 +1020,7 @@ private theorem circumcenterRadVUnique_p2 (S : Set V3) (hne : S.Nonempty)
         (∃ c : ℝ, ∀ z ∈ S, dist q' z = c) → q' = q) := by
   have : Nonempty ↥S := hne.to_subtype
   have hai : AffineIndependent ℝ (fun x : S => (x : V3)) := not_not.mp hind
-  have : Finite ↥S := (finite_vectorSpan_iff_finite ℝ hai).mp inferInstance
+  have : Finite ↥S := (finiteDimensional_iff_finite ℝ hai).mp inferInstance
   have hrange : Set.range (fun x : S => (x : V3)) = S := Subtype.range_coe
   obtain ⟨cs, ⟨hcmem, hcontains⟩, hcsuniq⟩ := hai.existsUnique_dist_eq
   rw [hrange] at hcmem hcontains
@@ -986,8 +1029,9 @@ private theorem circumcenterRadVUnique_p2 (S : Set V3) (hne : S.Nonempty)
   have huniq : ∀ q' c', q' ∈ (affineSpan ℝ S : Set V3) → (∀ z ∈ S, dist q' z = c') → q' = cs.center
     :=
     fun q' c' hqm hc => congrArg EuclideanGeometry.Sphere.center
-      (hcsuniq ⟨q', c'⟩ ⟨hrange.symm ▸ hqm, by rintro _ ⟨z, rfl⟩; exact (dist_comm (z : V3)
-        q').trans (hc z z.2)⟩)
+      (hcsuniq ⟨q', c'⟩ ⟨hrange.symm ▸ hqm, by
+        rintro _ ⟨z, rfl⟩
+        exact (dist_comm (z : V3) q').trans (hc z z.2)⟩)
   have hccp : circumcenter S = cs.center := by
     obtain ⟨hcpred1, c₀, hc₀⟩ := Classical.epsilon_spec
       (p := fun v : V3 => v ∈ (affineSpan ℝ S : Set V3) ∧ ∃ c : ℝ, ∀ z ∈ S, c = dist v z)

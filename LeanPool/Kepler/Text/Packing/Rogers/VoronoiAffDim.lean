@@ -27,7 +27,7 @@ public import Mathlib.Logic.Equiv.Set
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical EuclideanGeometry
+open Kepler.Geom Set EuclideanGeometry
 
 /-! ## Rogers.hl:35-521 — faces of the bisector halfspace -/
 
@@ -331,7 +331,8 @@ theorem IDBEZAL (V : Set V3) (ul : List V3) (k : ℕ) (F : Set V3) (hs : saturat
         rw [AFF_DIM_VORONOI_LIST V ul k hbar] at h1
         rw [hFext]; simp only [List.length_append, List.length_singleton, hbar.1]; omega
   · rintro ⟨vl, rfl, hbarvl, hts⟩
-    obtain ⟨hinit, -⟩ := (TRUNCATE_SIMPLEX_INITIAL_SUBLIST k ul vl).1 ⟨hts, by have := hbarvl.1;
+    obtain ⟨hinit, -⟩ := (TRUNCATE_SIMPLEX_INITIAL_SUBLIST k ul vl).1 ⟨hts, by
+      have := hbarvl.1
       omega⟩
     refine ⟨KHEJKCI_GEN V k (k + 1) ul vl hs hP hbar hbarvl hinit,
       BARV_IMP_VORONOI_LIST_NOT_EMPTY V vl (k + 1) hbarvl, ?_⟩
@@ -384,7 +385,7 @@ private theorem mem_hull_insert_facet (s : Set V3) (p0 v : V3)
       hwf)) ?_⟩
     rw [convexHull_pair, segment_eq_image']
     refine ⟨1 / T, ⟨div_nonneg zero_le_one (by linarith), (div_le_one (by linarith)).2 hT1⟩, ?_⟩
-    show p0 + (1 / T) • ((p0 + T • (v - p0)) - p0) = v
+    change p0 + (1 / T) • ((p0 + T • (v - p0)) - p0) = v
     rw [add_sub_cancel_left, smul_smul, one_div, inv_mul_cancel₀ (by linarith), one_smul,
       add_sub_cancel]
 
@@ -657,7 +658,7 @@ Port of Flyspeck `packing/Rogers.hl` (lines 1256–4046).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical EuclideanGeometry
+open Kepler.Geom Set EuclideanGeometry
 
 /-! ## Rogers.hl:1256-1681 — Voronoi cells, ODIGPXU, omega/truncate kit -/
 
@@ -1109,7 +1110,7 @@ Port of Flyspeck `packing/Rogers.hl` (lines 4050–5365):
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical EuclideanGeometry
+open Kepler.Geom Set EuclideanGeometry
 
 private noncomputable def p6dot (a : V3) : V3 →ₗ[ℝ] ℝ where
   toFun x := a ⬝ᵥ x
@@ -1120,10 +1121,10 @@ private theorem p6_bis_dot (p q x : V3) :
     x ∈ bis p q ↔ 2 * ((q - p) ⬝ᵥ x) = q ⬝ᵥ q - p ⬝ᵥ p := by
   have hsq : ∀ z : V3, dist x z ^ 2 = x ⬝ᵥ x - 2 * (z ⬝ᵥ x) + z ⬝ᵥ z := fun z => by
     rw [dist_eq_norm, norm_sq_eq_dot]
-    show (x.ofLp - z.ofLp) ⬝ᵥ (x.ofLp - z.ofLp) = _
+    change (x.ofLp - z.ofLp) ⬝ᵥ (x.ofLp - z.ofLp) = _
     rw [sub_dotProduct, dotProduct_sub, dotProduct_sub, dotProduct_comm x.ofLp z.ofLp]; ring
   have hsub : 2 * ((q - p) ⬝ᵥ x) = 2 * (q ⬝ᵥ x) - 2 * (p ⬝ᵥ x) := by
-    show 2 * ((q.ofLp - p.ofLp) ⬝ᵥ x.ofLp) = _; rw [sub_dotProduct]; ring
+    change 2 * ((q.ofLp - p.ofLp) ⬝ᵥ x.ofLp) = _; rw [sub_dotProduct]; ring
   constructor
   · intro h; have h2 : dist x p ^ 2 = dist x q ^ 2 := congrArg (· ^ 2) h
     rw [hsq p, hsq q] at h2; linarith
@@ -1141,14 +1142,14 @@ private theorem p6_bis_affspan (p q : V3) :
     have hcc : c ⬝ᵥ c ≠ 0 := fun h => hcne (by have hz := dotProduct_self_eq_zero.1 h; rwa
       [WithLp.ofLp_eq_zero] at hz)
     have hcxdot : ∀ x : V3, c ⬝ᵥ x = 2 * ((q - p) ⬝ᵥ x) := fun x => by
-      show ((2 : ℝ) • (q - p).ofLp) ⬝ᵥ x.ofLp = _; rw [smul_dotProduct, smul_eq_mul]
+      change ((2 : ℝ) • (q - p).ofLp) ⬝ᵥ x.ofLp = _; rw [smul_dotProduct, smul_eq_mul]
     set x0 : V3 := ((q ⬝ᵥ q - p ⬝ᵥ p) / (c ⬝ᵥ c)) • c
     have hx0 : c ⬝ᵥ x0 = q ⬝ᵥ q - p ⬝ᵥ p := by
-      show c.ofLp ⬝ᵥ (((q ⬝ᵥ q - p ⬝ᵥ p) / (c ⬝ᵥ c)) • c.ofLp) = _
+      change c.ofLp ⬝ᵥ (((q ⬝ᵥ q - p ⬝ᵥ p) / (c ⬝ᵥ c)) • c.ofLp) = _
       rw [dotProduct_smul, smul_eq_mul, div_mul_cancel₀ _ hcc]
     have hW : bis p q = ↑(AffineSubspace.mk' x0 (LinearMap.ker (p6dot c))) := by
       ext x; rw [p6_bis_dot, SetLike.mem_coe, AffineSubspace.mem_mk', LinearMap.mem_ker]
-      show 2 * ((q - p) ⬝ᵥ x) = q ⬝ᵥ q - p ⬝ᵥ p ↔ c ⬝ᵥ (x - x0) = 0
+      change 2 * ((q - p) ⬝ᵥ x) = q ⬝ᵥ q - p ⬝ᵥ p ↔ c ⬝ᵥ (x - x0) = 0
       rw [show c ⬝ᵥ (x - x0) = c ⬝ᵥ x - c ⬝ᵥ x0 from dotProduct_sub c.ofLp x.ofLp x0.ofLp,
         hx0, hcxdot x, sub_eq_zero]
     rw [hW, AffineSubspace.affineSpan_coe]
@@ -1170,7 +1171,7 @@ private theorem p6_affDim_inter_bis (A : Set V3) (p q : V3)
     (hA : (affineSpan ℝ A : Set V3) = A) (hIntNe : (A ∩ bis p q).Nonempty)
     (hnot : ¬ A ⊆ bis p q) : affDim (A ∩ bis p q) = affDim A - 1 :=
   affDim_inter_hyperplane
-    (fun x => by rw [p6_bis_dot]; show _ ↔ ((2 : ℝ) • (q - p).ofLp) ⬝ᵥ x.ofLp = _; rw
+    (fun x => by rw [p6_bis_dot]; change _ ↔ ((2 : ℝ) • (q - p).ofLp) ⬝ᵥ x.ofLp = _; rw
       [smul_dotProduct, smul_eq_mul])
     hA hIntNe hnot
 
@@ -1220,7 +1221,8 @@ theorem MHFTTZN_lemma (V : Set V3) (ul : List V3) (k : ℕ) (hP : Packing V)
   induction k with
   | zero =>
     intro ul hbar
-    have hVh : hdV ul ∈ V := BARV_SUBSET V 0 ul hbar (HD_IN_SET_OF_LIST ul (by have := hbar.1;
+    have hVh : hdV ul ∈ V := BARV_SUBSET V 0 ul hbar (HD_IN_SET_OF_LIST ul (by
+      have := hbar.1
       omega))
     have hball : Metric.ball (hdV ul) 1 ⊆ voronoiClosed V (hdV ul) := fun x hx w hw => by
       rcases eq_or_ne w (hdV ul) with rfl | hne
@@ -1329,10 +1331,10 @@ theorem MHFTTZN_lemma2 (V : Set V3) (ul : List V3) (k : ℕ) (hP : Packing V)
         V3) := fun p hp => by
         have h1 := ihvl.2 p y hp hyin; have h2 := ihvl.2 p HD hp hHDmem
         have h3 : (y - HD) ⬝ᵥ (p - circumcenter (ul.dropLast.toFinset : Set V3)) = 0 := by
-          show (y.ofLp - HD.ofLp) ⬝ᵥ (p.ofLp - (circumcenter (ul.dropLast.toFinset : Set V3)).ofLp)
-            = 0
-          rw [WithLp.ofLp_sub, dotProduct_comm, sub_dotProduct, dotProduct_sub, dotProduct_sub] at
-            h1 h2
+          let center := circumcenter (ul.dropLast.toFinset : Set V3)
+          change (y.ofLp - HD.ofLp) ⬝ᵥ (p.ofLp - center.ofLp) = 0
+          rw [WithLp.ofLp_sub, dotProduct_comm, sub_dotProduct, dotProduct_sub,
+            dotProduct_sub] at h1 h2
           rw [sub_dotProduct, dotProduct_sub, dotProduct_sub]; linarith
         have h4 : (y - HD) ⬝ᵥ (p - circumcenter (ul.dropLast.toFinset : Set V3)) =
             (y - HD) ⬝ᵥ p - (y - HD) ⬝ᵥ circumcenter (ul.dropLast.toFinset : Set V3) :=
@@ -1363,19 +1365,18 @@ theorem MHFTTZN_lemma2 (V : Set V3) (ul : List V3) (k : ℕ) (hP : Packing V)
       have h1 := (p6_bis_dot HD y' u).1 (hu _ ⟨y', hy', rfl⟩)
       have h2 := (p6_bis_dot HD y' qc).1 (show dist qc HD = dist qc y' by
         rw [← OAPVION2 _ hdep HD hHDmem, ← OAPVION2 _ hdep y' hy'])
-      show (u.ofLp - qc.ofLp) ⬝ᵥ (y' - HD).ofLp = 0
+      change (u.ofLp - qc.ofLp) ⬝ᵥ (y' - HD).ofLp = 0
       rw [sub_dotProduct, dotProduct_comm u.ofLp, dotProduct_comm qc.ofLp]; linarith
     have hKle : vectorSpan ℝ (ul.toFinset : Set V3) ≤ LinearMap.ker (p6dot (u - qc)) := by
       rw [vectorSpan_def, Submodule.span_le]
       rintro _ ⟨x, hx, y', hy', rfl⟩
-      show (u - qc) ⬝ᵥ (x - y') = 0
+      change (u - qc) ⬝ᵥ (x - y') = 0
       have hx' := key0 x hx; have hy'' := key0 y' hy'
-      rw [show (u - qc) ⬝ᵥ (x - HD) = (u - qc) ⬝ᵥ x - (u - qc) ⬝ᵥ HD from dotProduct_sub _ _ _] at
-        hx'
-      rw [show (u - qc) ⬝ᵥ (y' - HD) = (u - qc) ⬝ᵥ y' - (u - qc) ⬝ᵥ HD from dotProduct_sub _ _ _] at
-        hy''
-      rw [show (u - qc) ⬝ᵥ (x - y') = (u - qc) ⬝ᵥ x - (u - qc) ⬝ᵥ y' from dotProduct_sub _ _ _];
-        linarith
+      change (u - qc).ofLp ⬝ᵥ (x.ofLp - HD.ofLp) = 0 at hx'
+      change (u - qc).ofLp ⬝ᵥ (y'.ofLp - HD.ofLp) = 0 at hy''
+      change (u - qc).ofLp ⬝ᵥ (x.ofLp - y'.ofLp) = 0
+      rw [dotProduct_sub] at hx' hy'' ⊢
+      linarith
     exact hKle (direction_affineSpan ℝ (ul.toFinset : Set V3) ▸ AffineSubspace.vsub_mem_direction hv
       hqcHull)
 
@@ -1416,8 +1417,8 @@ theorem MHFTTZN3 (V : Set V3) (ul : List V3) (k : ℕ) (hP : Packing V)
   · rintro rfl
     refine ⟨(MHFTTZN2 V ul k hP hbar _).mpr fun u hu => ?_, OAPVION1 _ (Set.nonempty_iff_ne_empty.mp
       hne) hdep⟩
-    show dist (circumcenter (ul.toFinset : Set V3)) (hdV ul) = dist (circumcenter (ul.toFinset : Set
-      V3)) u
+    change dist (circumcenter (ul.toFinset : Set V3)) (hdV ul) =
+      dist (circumcenter (ul.toFinset : Set V3)) u
     rw [← OAPVION2 _ hdep u hu, ← OAPVION2 _ hdep (hdV ul) hhd]
 
 /-- Rogers.hl:4985 `MHFTTZN4`. -/
@@ -1450,8 +1451,8 @@ private theorem p6_vec_pi2_dot (x y : V3) :
       · simp [norm_eq_zero.mp hx]
       · simp [norm_eq_zero.mp hy]
     simp [hx0]
-  · have hpos : 0 < ‖x‖ * ‖y‖ := lt_of_le_of_ne (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-    (Ne.symm hnorm)
+  · have hpos : 0 < ‖x‖ * ‖y‖ := lt_of_le_of_ne
+      (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (Ne.symm hnorm)
     exact div_neg_iff.trans
       ⟨fun h => h.elim (fun h1 => absurd h1.2 (not_lt.mpr hpos.le)) (fun h2 => h2.1),
        fun h => Or.inr ⟨h, hpos⟩⟩
@@ -1466,11 +1467,11 @@ theorem ARCV_GT_PI2 (p u v : V3) :
   have hq : -1 ≤ q ∧ q ≤ 1 := by
     by_cases h0 : dist u p * dist v p = 0
     · simp [q, h0]
-    · have hpos : 0 < dist u p * dist v p := lt_of_le_of_ne (mul_nonneg dist_nonneg dist_nonneg)
-      (Ne.symm h0)
+    · have hpos : 0 < dist u p * dist v p := lt_of_le_of_ne
+        (mul_nonneg dist_nonneg dist_nonneg) (Ne.symm h0)
       rw [le_div_iff₀ hpos, div_le_iff₀ hpos]; constructor <;> linarith [(abs_le.mp hcs).1,
         (abs_le.mp hcs).2]
-  show Real.pi / 2 < Real.arccos q ↔ Real.cos (Real.arccos q) < 0
+  change Real.pi / 2 < Real.arccos q ↔ Real.cos (Real.arccos q) < 0
   rw [Real.cos_arccos hq.1 hq.2]
   have hkey : Real.pi / 2 < Real.arccos q ↔ Real.arccos (-q) < Real.pi / 2 := by
     rw [Real.arccos_neg]; constructor <;> intro h <;> linarith
@@ -1491,10 +1492,12 @@ theorem XYOFCGX_lemma0 (V S : Set V3) (p w : V3) (hV : Packing V) (hSV : S ⊆ V
       rw [inner_eq_dot, show (b - a) - (c - a) = b - c by abel] at h
       simp only [WithLp.ofLp_sub] at h ⊢
       rw [dist_eq_norm, norm_sub_rev a b, dist_eq_norm, norm_sub_rev a c, dist_eq_norm]; linarith
-    have h1 : dist a b ^ 2 < 2 := by nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num),
-      dist_nonneg (x := a) (y := b)]
-    have h3 : dist a c ^ 2 < 2 := by nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num),
-      dist_nonneg (x := a) (y := c)]
+    have h1 : dist a b ^ 2 < 2 := by
+      nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num),
+        dist_nonneg (x := a) (y := b)]
+    have h3 : dist a c ^ 2 < 2 := by
+      nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num),
+        dist_nonneg (x := a) (y := c)]
     have hdot : (b - a) ⬝ᵥ (c - a) < 0 := by nlinarith [dist_nonneg (x := b) (y := c)]
     have hcs : |(b - a) ⬝ᵥ (c - a)| ≤ dist b a * dist c a := by
       simpa [inner_eq_dot, Real.norm_eq_abs, dist_eq_norm] using norm_inner_le_norm (𝕜 := ℝ) (b - a)
@@ -1506,7 +1509,8 @@ theorem XYOFCGX_lemma0 (V S : Set V3) (p w : V3) (hV : Packing V) (hSV : S ⊆ V
     exact div_neg_of_neg_of_pos hdot hden
   have hSne : S.Nonempty := Set.nonempty_iff_ne_empty.mpr fun h => by simp [h] at hcard
   have hp_ne (u : V3) (hu : u ∈ S) : p ≠ u := hp ▸ CIRCUMCENTER_NOT_EQ S hS hcard u hu
-  have hp_dist (u : V3) (hu : u ∈ S) : dist p u < Real.sqrt 2 := by rw [hp, ← OAPVION2 S hS u hu];
+  have hp_dist (u : V3) (hu : u ∈ S) : dist p u < Real.sqrt 2 := by
+    rw [hp, ← OAPVION2 S hS u hu]
     exact hr
   have hpw : p ≠ w := fun hpeq => by
     obtain ⟨u₀, hu₀⟩ := hSne
@@ -1536,7 +1540,8 @@ theorem XYOFCGX_1 (V S : Set V3) (p : V3) (_hV : Packing V) (_hSV : S ⊆ V)
     (hcard : Nat.card S ≤ 1) :
     ∀ u ∈ S, ∀ v ∈ V \ S, dist v p > dist u p := by
   intro u hu v hv
-  have hfin : S.Finite := (finite_vectorSpan_iff_setFinite ℝ (not_not.mp hS)).mp inferInstance
+  have hfinite : Finite ↥S := (finiteDimensional_iff_finite ℝ (not_not.mp hS)).mp inferInstance
+  have hfin : S.Finite := Set.toFinite S
   have hpos : 0 < Nat.card S := Nat.card_pos_iff.mpr ⟨⟨u, hu⟩, hfin⟩
   obtain ⟨x, rfl⟩ := CARD_1_IMP_SING S hfin (by omega)
   have hux : u = x := Set.mem_singleton_iff.mp hu
@@ -1564,6 +1569,7 @@ theorem CIRCUMCENTER_2 (a b : V3) : circumcenter {a, b} = midpoint ℝ a b := by
 /-- Rogers.hl:5243 `CARD_2_IMP_DOUBLE`. -/
 theorem CARD_2_IMP_DOUBLE {α : Type*} (s : Set α) (h1 : s.Finite) (h2 : Nat.card s = 2) :
     ∃ a b : α, s = {a, b} ∧ a ≠ b := by
+  classical
   have := h1.fintype
   have hc : h1.toFinset.card = 2 := by rw [h1.card_toFinset, ← Nat.card_eq_fintype_card]; exact h2
   obtain ⟨x, y, hxy, hcard⟩ := Finset.card_eq_two.mp hc
@@ -1579,7 +1585,8 @@ theorem XYOFCGX_2 (V S : Set V3) (p : V3) (hV : Packing V) (hSV : S ⊆ V)
     rw [dist_comm p v, hp, OAPVION2 S hS u hu, dist_comm (circumcenter S) u, ← hp]
     exact le_of_not_gt hcon
   have h0 := (XYOFCGX_lemma0 V S p v hV hSV hS hp hr hv hdv (by omega)).1
-  have hfin : S.Finite := (finite_vectorSpan_iff_setFinite ℝ (not_not.mp hS)).mp inferInstance
+  have hfinite : Finite ↥S := (finiteDimensional_iff_finite ℝ (not_not.mp hS)).mp inferInstance
+  have hfin : S.Finite := Set.toFinite S
   obtain ⟨a, b, rfl, -⟩ := CARD_2_IMP_DOUBLE S hfin hcard
   have hpa : p = midpoint ℝ a b := hp.trans (CIRCUMCENTER_2 a b)
   have hA := h0 a (by simp); have hB := h0 b (by simp)

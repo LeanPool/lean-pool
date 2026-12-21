@@ -632,7 +632,11 @@ private theorem allDegsOK_get {n : Nat} (ps : List (Poly n)) (degs : List (Fin n
     | cons dg0 dgs =>
       simp only [allDegsOK, Bool.and_eq_true] at h
       cases idx with
-      | zero => simp at hp hd; subst hp; subst hd; exact h.1
+      | zero =>
+        simp only [List.getElem?_cons_zero, Option.some.injEq] at hp hd
+        subst hp
+        subst hd
+        exact h.1
       | succ k => exact ih dgs h.2 k hp hd
 
 private theorem checkBoxTree_aux {n : Nat} (ps : List (Poly n)) (degs : List (Fin n → Nat))

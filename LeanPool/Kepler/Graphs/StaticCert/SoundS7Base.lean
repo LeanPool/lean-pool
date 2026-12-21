@@ -25,7 +25,6 @@ Pure-Additive Soundness of the Pure-Kernel `StaticPeel` S7 Iso-DAG Checker (`max
 
 namespace Kepler.Graphs.StaticCert
 
-open Classical
 open Kepler.Text
 open Kepler.Assembly
 open Kepler.Graphs
@@ -56,7 +55,7 @@ theorem list_perm_filter_partition {α : Type*} (p : α → Bool) (l : List α) 
       exact (ih.cons a).trans List.perm_middle.symm
 
 noncomputable def isPlacedPred (P : PeelState) (φ : ℕ → ℕ) (F : List ℕ) : Bool :=
-  decide (∃ f ∈ P.finals, cong (f.map φ) F)
+  @decide (∃ f ∈ P.finals, cong (f.map φ) F) (Classical.propDecidable _)
 
 private noncomputable def placedFaces (P : PeelState) (φ : ℕ → ℕ) (L : fgraph ℕ) : List (List ℕ) :=
   L.filter (isPlacedPred P φ)
@@ -73,11 +72,14 @@ private theorem perm_placed_unplaced (P : PeelState) (φ : ℕ → ℕ) (L : fgr
     L.Perm (placedFaces P φ L ++ unplacedFaces P φ L) :=
   list_perm_filter_partition (isPlacedPred P φ) L
 
-noncomputable def faceOfFinal (_P : PeelState) (L : fgraph ℕ) (φ : ℕ → ℕ) (f : List ℕ) : List ℕ :=
-  if h : ∃ F ∈ L, cong (f.map φ) F then h.choose else []
+noncomputable def faceOfFinal (_P : PeelState) (L : fgraph ℕ) (φ : ℕ → ℕ)
+    (f : List ℕ) : List ℕ := by
+  classical
+  exact if h : ∃ F ∈ L, cong (f.map φ) F then h.choose else []
 theorem faceOfFinal_spec {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) {f : List ℕ} (hf : f ∈ P.finals) :
     faceOfFinal P L φ f ∈ L ∧ cong (f.map φ) (faceOfFinal P L φ f) := by
+  classical
   have hex : ∃ F ∈ L, cong (f.map φ) F := hemb.finals_in_L f hf
   simpa [faceOfFinal, hex] using hex.choose_spec
 private theorem mem_of_mem_listPairs {F : List ℕ} {d : ℕ × ℕ} (hd : d ∈ listPairs F) :
@@ -101,8 +103,9 @@ private theorem face_eq_of_mem_listPairs {L : fgraph ℕ} (hL : GoodList L)
 theorem cong_eq_of_allUniq {L : fgraph ℕ} (hL : GoodList L) (_hUniq : AllUniq L)
     {F₁ F₂ : List ℕ} (h₁ : F₁ ∈ L) (h₂ : F₂ ∈ L) (hc : cong F₁ F₂) : F₁ = F₂ := by
   have hne : F₁ ≠ [] := hL.2.1 F₁ h₁
-  have hlp_pos : 0 < (listPairs F₁).length := by rw [listPairs_length]; exact
-    List.length_pos_of_ne_nil hne
+  have hlp_pos : 0 < (listPairs F₁).length := by
+    rw [listPairs_length]
+    exact List.length_pos_of_ne_nil hne
   have hd_mem : (listPairs F₁)[0]'hlp_pos ∈ listPairs F₁ := List.getElem_mem hlp_pos
   have hd_in2 : (listPairs F₁)[0]'hlp_pos ∈ listPairs F₂ := ((listPairs_cong_iff hc).1 _).mp hd_mem
   exact face_eq_of_mem_listPairs hL h₁ h₂ hd_mem hd_in2
@@ -212,14 +215,14 @@ private theorem squanderFace_ge_of_len {n k : ℕ} (hge : k ≤ n) (hk : k = 4 �
   unfold squanderFace squanderTarget
   rcases Nat.lt_or_ge n 7 with hlt | hge7
   · rcases hk with rfl | rfl | rfl <;> interval_cases n <;> simp
-  · have h3 : Nat.beq n 3 = false := by cases h : Nat.beq n 3; rfl; exact absurd
-    (Nat.eq_of_beq_eq_true h) (by omega)
-    have h4 : Nat.beq n 4 = false := by cases h : Nat.beq n 4; rfl; exact absurd
-      (Nat.eq_of_beq_eq_true h) (by omega)
-    have h5 : Nat.beq n 5 = false := by cases h : Nat.beq n 5; rfl; exact absurd
-      (Nat.eq_of_beq_eq_true h) (by omega)
-    have h6 : Nat.beq n 6 = false := by cases h : Nat.beq n 6; rfl; exact absurd
-      (Nat.eq_of_beq_eq_true h) (by omega)
+  · have h3 : Nat.beq n 3 = false := by
+      exact Bool.eq_false_iff.mpr fun h => absurd (Nat.eq_of_beq_eq_true h) (by omega)
+    have h4 : Nat.beq n 4 = false := by
+      exact Bool.eq_false_iff.mpr fun h => absurd (Nat.eq_of_beq_eq_true h) (by omega)
+    have h5 : Nat.beq n 5 = false := by
+      exact Bool.eq_false_iff.mpr fun h => absurd (Nat.eq_of_beq_eq_true h) (by omega)
+    have h6 : Nat.beq n 6 = false := by
+      exact Bool.eq_false_iff.mpr fun h => absurd (Nat.eq_of_beq_eq_true h) (by omega)
     rcases hk with rfl | rfl | rfl <;> simp [h3, h4, h5, h6]
 
 /-- Cascading `effSplitMaxFaceS7` upper bound on EVERY unplaced face of `L`! -/
@@ -316,8 +319,9 @@ theorem holes_nil_all_placed {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
   obtain ⟨F₀, hF₀L, hcong₀⟩ := hemb.finals_in_L f₀ hf₀
   have hF₀ne : F₀ ≠ [] := hL.2.1 F₀ hF₀L
   have hlp₀_ne : listPairs (f₀.map φ) ≠ [] :=
-    List.length_pos_iff_ne_nil.mp (by rw [listPairs_length, (listPairs_cong_iff hcong₀).2]; exact
-      List.length_pos_iff_ne_nil.mpr hF₀ne)
+    List.length_pos_iff_ne_nil.mp (by
+      rw [listPairs_length, (listPairs_cong_iff hcong₀).2]
+      exact List.length_pos_iff_ne_nil.mpr hF₀ne)
   obtain ⟨x₀, hx₀p⟩ := List.exists_mem_of_ne_nil _ hlp₀_ne
   have hx₀ : x₀ ∈ placedDarts P φ := List.mem_flatten.mpr ⟨listPairs (f₀.map φ), List.mem_map.mpr
     ⟨f₀, hf₀, rfl⟩, hx₀p⟩
@@ -349,8 +353,9 @@ theorem holes_nil_all_placed {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     refine List.eq_nil_iff_forall_not_mem.mpr fun F hF => ?_
     obtain ⟨hFL, hnot⟩ := mem_unplacedFaces_iff.mp hF
     have hFne : F ≠ [] := hL.2.1 F hFL
-    have hlp_pos : 0 < (listPairs F).length := by rw [listPairs_length]; exact
-      List.length_pos_of_ne_nil hFne
+    have hlp_pos : 0 < (listPairs F).length := by
+      rw [listPairs_length]
+      exact List.length_pos_of_ne_nil hFne
     set d := (listPairs F)[0]'hlp_pos
     have hdF : d ∈ listPairs F := List.getElem_mem hlp_pos
     have hdP : d ∈ placedDarts P φ := hall_darts d (rxMemListDarts.mpr ⟨F, hFL, hdF⟩)
@@ -528,7 +533,7 @@ private theorem peel_step_verts_cover {maxFace maxVerts : ℕ} {P P' : PeelState
   have hC : rotateList (P.holes.getD 0 []) 0 = h₀ := by
     rw [hph]; simp only [List.getD_cons_zero, rotateList]
     have hne0 : (h₀.length == 0) = false := by
-      cases hb : (h₀.length == 0); rfl; exact absurd (beq_iff_eq.mp hb) (by omega)
+      exact Bool.eq_false_iff.mpr fun hb => absurd (beq_iff_eq.mp hb) (by omega)
     simp [hne0]
   rw [hC] at hsp
   have hcs_lt : ∀ c ∈ sp.contacts, c.1 < h₀.length := validPeelSpecsAux_contacts_lt hsp
@@ -659,13 +664,15 @@ theorem hole_partition_of_embeds_aux
           have hp2 := perm_L_finals_unplaced hUniq hemb'
           have hfin_eq : P'.finals.map (faceOfFinal P' L φ') = F₀ :: P.finals.map (faceOfFinal P L
             φ) := by
-            rw [hP'_fin, List.map_cons]; congr 1
+            rw [hP'_fin, List.map_cons]
+            congr 1
             apply List.map_congr_left
             intro f hf
             have hmf : f.map φ' = f.map φ := List.map_congr_left fun u hu => hφ_eq u
               (hemb.finals_verts f hf u hu)
-            obtain ⟨hFL1, hc1⟩ := faceOfFinal_spec hemb' (by rw [hP'_fin]; exact
-              List.mem_cons_of_mem _ hf)
+            obtain ⟨hFL1, hc1⟩ := faceOfFinal_spec hemb' (by
+              rw [hP'_fin]
+              exact List.mem_cons_of_mem _ hf)
             obtain ⟨hFL2, hc2⟩ := faceOfFinal_spec hemb hf
             rw [hmf] at hc1
             exact cong_eq_of_allUniq hL hUniq hFL1 hFL2 (cong_trans (cong_sym hc1) hc2)
@@ -692,7 +699,8 @@ theorem hole_partition_of_embeds_aux
               rw [← hφ_eq v hv_lt]
               exact (mem_faceOfFinal_iff hemb' hnf_in (by omega)).mpr hvnf
             · obtain ⟨k, hk, rfl⟩ := List.mem_iff_getElem.mp hsh
-              have hk' : rest.length + k < P'.holes.length := by rw [hP'_hol, List.length_append];
+              have hk' : rest.length + k < P'.holes.length := by
+                rw [hP'_hol, List.length_append]
                 omega
               have hv_sh' : v ∈ P'.holes[rest.length + k]'hk' := by
                 simpa [hP'_hol, List.getElem_append_right (Nat.le_add_right rest.length k)] using
@@ -703,8 +711,9 @@ theorem hole_partition_of_embeds_aux
               rw [hφ_eq v hv_lt] at hFv
               refine ⟨F, List.mem_cons_of_mem _ (List.mem_flatten.mpr ⟨H'[rest.length + k]'(by
                 omega), ?_, hFH'⟩), hFv⟩
-              have hk_sub : k < H_sub.length := by rw [List.length_drop, hH'_len, hP'_hol,
-                List.length_append]; omega
+              have hk_sub : k < H_sub.length := by
+                rw [List.length_drop, hH'_len, hP'_hol, List.length_append]
+                omega
               have hget : H_sub[k]'hk_sub = H'[rest.length + k]'(by omega) := List.getElem_drop
               rw [← hget]; exact List.getElem_mem hk_sub
           | succ j' =>
@@ -714,8 +723,10 @@ theorem hole_partition_of_embeds_aux
             have hv' : v ∈ P'.holes[j']'hj'_P' := by
               simpa [hP'_hol, List.getElem_append_left hj'_rest] using hv
             obtain ⟨F, hFH', hFv⟩ := hH'_cov j' hj'_P' (by omega) v hv'
-            have hv_lt : v < P.nv := hemb.holes_verts _ (by rw [hph]; exact List.mem_cons_of_mem _
-              (List.getElem_mem hj'_rest)) v hv
+            have hrest : rest[j']'hj'_rest ∈ P.holes := by
+              rw [hph]
+              exact List.mem_cons_of_mem _ (List.getElem_mem hj'_rest)
+            have hv_lt : v < P.nv := hemb.holes_verts _ hrest v hv
             rw [hφ_eq v hv_lt] at hFv
             exact ⟨F, by simpa [H_rest, List.getElem_take] using hFH', hFv⟩
         · intro j hj hj' F hF v hv hFv
@@ -730,8 +741,10 @@ theorem hole_partition_of_embeds_aux
               · omega
             · obtain ⟨L_sh, hL_sh, hFL_sh⟩ := List.mem_flatten.mp hFsub
               obtain ⟨k, hk_sub, rfl⟩ := List.mem_iff_getElem.mp hL_sh
-              have hk_P' : rest.length + k < P'.holes.length := by rw [List.length_drop, hH'_len,
-                hP'_hol, List.length_append] at hk_sub; rw [hP'_hol, List.length_append]; omega
+              have hk_P' : rest.length + k < P'.holes.length := by
+                rw [List.length_drop, hH'_len, hP'_hol, List.length_append] at hk_sub
+                rw [hP'_hol, List.length_append]
+                omega
               have hF_in' : F ∈ H'[rest.length + k]'(by omega) := by
                 simpa [H_sub, List.getElem_drop] using hFL_sh
               have hv_sh := hH'_own (rest.length + k) hk_P' (by omega) F hF_in' v (by omega) (by rwa
@@ -788,8 +801,8 @@ theorem squanderVertexS7Exact_eq (t q r5 r6 : ℕ) :
   · rcases hr0 with ⟨rfl, rfl⟩
     simp only [squanderVertexS7Exact, squanderVertexS7, Nat.add_zero, Nat.beq_eq, ↓reduceIte]
     exact squanderVertexFast_eq t q
-  · have hne : ∀ a b, a ≠ b → Nat.beq a b = false := fun a b h => by cases hh : Nat.beq a b; rfl;
-    exact absurd (Nat.eq_of_beq_eq_true hh) h
+  · have hne : ∀ a b, a ≠ b → Nat.beq a b = false :=
+      fun a b h => Bool.eq_false_iff.mpr fun hh => h (Nat.eq_of_beq_eq_true hh)
     rw [sqvS7_ne_zero_eq t q r5 r6 (by omega)]; unfold squanderVertexS7; dsimp only
     simp only [hne (r5 + r6) 0 (by omega), Bool.false_eq_true, ↓reduceIte, squanderTarget]
     by_cases hdeg : t + q + (r5 + r6) < 3 ∨ 6 < t + q + (r5 + r6)
@@ -797,17 +810,23 @@ theorem squanderVertexS7Exact_eq (t q r5 r6 : ℕ) :
       hdeg with h|h <;> simp [Nat.blt_eq, h]
       simp only [ht, ↓reduceIte]
     · have hf : (Nat.blt (t + q + (r5 + r6)) 3 || Nat.blt 6 (t + q + (r5 + r6))) = false := by
-        cases h : (Nat.blt (t + q + (r5 + r6)) 3 || Nat.blt 6 (t + q + (r5 + r6))); rfl
-        rcases Bool.or_eq_true_iff.mp h with h1|h2 <;> (have := Nat.blt_eq.mp (by assumption);
-          omega)
+        apply Bool.eq_false_iff.mpr
+        intro h
+        rcases Bool.or_eq_true_iff.mp h with h1 | h2
+        · have := Nat.blt_eq.mp h1
+          omega
+        · have := Nat.blt_eq.mp h2
+          omega
       simp only [hf, Bool.false_eq_true, ↓reduceIte]
       by_cases hd6 : t + q + (r5 + r6) = 6
       · simp only [Nat.beq_eq.mpr hd6, Bool.true_and, ↓reduceIte]
         by_cases h1 : t=5∧q=0∧r5=1∧r6=0; · rcases h1 with ⟨rfl,rfl,rfl,rfl⟩; rfl
         by_cases h2 : t=5∧q=0∧r5=0∧r6=1; · rcases h2 with ⟨rfl,rfl,rfl,rfl⟩; rfl
         have hA : (Nat.beq t 5 && Nat.beq q 0 && Nat.beq (r5 + r6) 1) = false := by
-          cases h : (Nat.beq t 5 && Nat.beq q 0 && Nat.beq (r5 + r6) 1); rfl
-          simp only [Bool.and_eq_true, Nat.beq_eq] at h; omega
+          apply Bool.eq_false_iff.mpr
+          intro h
+          simp only [Bool.and_eq_true, Nat.beq_eq] at h
+          omega
         rw [ite_eq_left (by simp [hA])]; split <;> first | rfl | (exfalso; simp_all)
       · simp only [hne _ _ hd6, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
         have hcases :
@@ -825,7 +844,11 @@ theorem squanderVertexS7Exact_eq (t q r5 r6 : ℕ) :
             (t=4∧q=0∧r5=0∧r6=1)∨(t=3∧q=0∧r5=2∧r6=0)∨(t=2∧q=0∧r5=2∧r6=0)∨(t=2∧q=0∧r5=3∧r6=0)∨
             (t=3∧q=0∧r5=1∧r6=1)∨(t=0∧q=3∧r5=1∧r6=0)
         · rcases h18 with
-          ⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+          ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩
+          | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩
+          | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩
+          | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩
+          | ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩
           <;> rfl
         · clear hcases
           have hl : ∀ a b c d,
@@ -845,12 +868,17 @@ theorem squanderVertexS7Exact_eq (t q r5 r6 : ℕ) :
           rw [hl t q r5 r6 h18]; simp only [Bool.and_eq_true, Nat.beq_eq, and_assoc]
           have h10' : ¬(t=1∧q=3∧r5+r6=1) := fun ⟨h1,h2,h3⟩ => h18 (by
             have : (r5=1∧r6=0)∨(r5=0∧r6=1) := by omega
-            rcases this with ⟨h4,h5⟩|⟨h4,h5⟩; exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-              (Or.inr (Or.inr (Or.inr (Or.inl ⟨h1,h2,h4,h5⟩))))))))); exact Or.inr (Or.inr (Or.inr
-              (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl
-              ⟨h1,h2,h4,h5⟩)))))))))))
+            rcases this with ⟨h4,h5⟩ | ⟨h4,h5⟩
+            · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+                (Or.inr (Or.inr (Or.inr (Or.inl ⟨h1,h2,h4,h5⟩)))))))))
+            · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+                (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h1,h2,h4,h5⟩)))))))))))
           have hn4 : ∀ a b c d, (t=a∧q=b∧r5=c∧r6=d) →
-            ((a=2∧b=0∧c=1∧d=0)∨(a=2∧b=0∧c=0∧d=1)∨(a=3∧b=1∧c=1∧d=0)∨(a=3∧b=1∧c=0∧d=1)∨(a=2∧b=2∧c=1∧d=0)∨(a=2∧b=2∧c=0∧d=1)∨(a=2∧b=1∧c=2∧d=0)∨(a=2∧b=1∧c=1∧d=1)∨(a=2∧b=1∧c=0∧d=2)∨(a=1∧b=3∧c=1∧d=0)∨(a=1∧b=3∧c=0∧d=1)∨(a=4∧b=0∧c=1∧d=0)∨(a=4∧b=0∧c=0∧d=1)∨(a=3∧b=0∧c=2∧d=0)∨(a=2∧b=0∧c=2∧d=0)∨(a=2∧b=0∧c=3∧d=0)∨(a=3∧b=0∧c=1∧d=1)∨(a=0∧b=3∧c=1∧d=0))
+            ((a=2∧b=0∧c=1∧d=0) ∨ (a=2∧b=0∧c=0∧d=1) ∨ (a=3∧b=1∧c=1∧d=0) ∨ (a=3∧b=1∧c=0∧d=1) ∨
+              (a=2∧b=2∧c=1∧d=0) ∨ (a=2∧b=2∧c=0∧d=1) ∨ (a=2∧b=1∧c=2∧d=0) ∨ (a=2∧b=1∧c=1∧d=1) ∨
+              (a=2∧b=1∧c=0∧d=2) ∨ (a=1∧b=3∧c=1∧d=0) ∨ (a=1∧b=3∧c=0∧d=1) ∨ (a=4∧b=0∧c=1∧d=0) ∨
+              (a=4∧b=0∧c=0∧d=1) ∨ (a=3∧b=0∧c=2∧d=0) ∨ (a=2∧b=0∧c=2∧d=0) ∨ (a=2∧b=0∧c=3∧d=0) ∨
+              (a=3∧b=0∧c=1∧d=1) ∨ (a=0∧b=3∧c=1∧d=0))
             → False := fun _ _ _ _ ⟨e1,e2,e3,e4⟩ h => by subst e1 e2 e3 e4; exact h18 h
           have hc_eq : ∀ {a b c d : ℕ}, ¬(t=a∧q=b∧r5=c∧r6=d) → ∀ {x y : ℕ}, (if (t=a∧q=b∧r5=c∧r6=d)
             then x else y) = y := fun h => ite_eq_right h
@@ -872,15 +900,15 @@ private theorem natMin_le_left (a b : ℕ) : natMin a b ≤ a := by
   unfold natMin
   by_cases h : a ≤ b
   · rw [ite_eq_left (Nat.ble_eq.mpr h)]
-  · have hb : Nat.ble a b = false := by cases h1 : Nat.ble a b; rfl; exact absurd (Nat.ble_eq.mp h1)
-    h
+  · have hb : Nat.ble a b = false := by
+      exact Bool.eq_false_iff.mpr fun h1 => h (Nat.ble_eq.mp h1)
     rw [ite_eq_right (by rw [hb]; simp)]; omega
 private theorem natMin_le_right (a b : ℕ) : natMin a b ≤ b := by
   unfold natMin
   by_cases h : a ≤ b
   · rw [ite_eq_left (Nat.ble_eq.mpr h)]; exact h
-  · have hb : Nat.ble a b = false := by cases h1 : Nat.ble a b; rfl; exact absurd (Nat.ble_eq.mp h1)
-    h
+  · have hb : Nat.ble a b = false := by
+      exact Bool.eq_false_iff.mpr fun h1 => h (Nat.ble_eq.mp h1)
     rw [ite_eq_right (by rw [hb]; simp)]
 private theorem minVWeightTQ_T_le_s7 (q' minDeg : ℕ) :
     ∀ (fuel t0 best : ℕ) (t' : ℕ),
@@ -1031,7 +1059,7 @@ private theorem minVWeightS7_R5_le (t q r6' minDeg qMax : ℕ) :
         by_cases hm : 7 - (t + q + r5' + r6') ≤ qMax - q
         · rw [ite_eq_left (Nat.ble_eq.mpr hm)]; omega
         · have hb : Nat.ble (7 - (t + q + r5' + r6')) (qMax - q) = false := by
-            cases h1 : Nat.ble _ _; rfl; exact absurd (Nat.ble_eq.mp h1) hm
+            exact Bool.eq_false_iff.mpr fun h1 => absurd (Nat.ble_eq.mp h1) hm
           rw [ite_eq_right (by rw [hb]; simp)]; omega
       exact minVWeightS7_Q_le t r5' r6' minDeg _ q best t' q' ht hq hqfuel h3 h7 hmd
     · exact ih (r50 + 1) _ t' q' r5' ht hq hqM (by omega) (by omega) h3 h7 hmd
@@ -1067,7 +1095,7 @@ private theorem minVWeightS7_R6_le (t q r5 minDeg qMax r5Max : ℕ) :
         by_cases hm : 7 - (t + q + r5 + r6') ≤ r5Max - r5
         · rw [ite_eq_left (Nat.ble_eq.mpr hm)]; omega
         · have hb : Nat.ble (7 - (t + q + r5 + r6')) (r5Max - r5) = false := by
-            cases h1 : Nat.ble _ _; rfl; exact absurd (Nat.ble_eq.mp h1) hm
+            exact Bool.eq_false_iff.mpr fun h1 => absurd (Nat.ble_eq.mp h1) hm
           rw [ite_eq_right (by rw [hb]; simp)]; omega
       exact minVWeightS7_R5_le t q r6' minDeg qMax _ r5 best t' q' r5' ht hq hqM hr5 hr5fuel h3 h7
         hmd
@@ -1222,7 +1250,9 @@ private theorem minVWeightTQ_T_ge (q' minDeg M : ℕ) :
       (∀ t', t0 ≤ t' → t' < t0 + fuel → 3 ≤ t' + q' → t' + q' ≤ 7 → minDeg ≤ t' + q' → M ≤
         squanderVertexFast t' q') →
       M ≤ minVWeightTQ_T q' minDeg fuel t0 best := fun fuel => by
-  induction fuel with | zero => intro _ _ hb _; exact hb | succ k ih =>
+  induction fuel with
+  | zero => intro _ _ hb _; exact hb
+  | succ k ih =>
     intro t0 best hb hall; unfold minVWeightTQ_T
     refine ih _ _ ?_ (fun t' h1 h2 h3 h4 h5 => hall t' (by omega) (by omega) h3 h4 h5)
     split
@@ -1234,18 +1264,23 @@ private theorem minVWeightTQ_Q_ge (t minDeg M : ℕ) :
       (∀ t' q', t ≤ t' → q0 ≤ q' → q' < q0 + fuel → 3 ≤ t' + q' → t' + q' ≤ 7 → minDeg ≤ t' + q' → M
         ≤ squanderVertexFast t' q') →
       M ≤ minVWeightTQ_Q t minDeg fuel q0 best := fun fuel => by
-  induction fuel with | zero => intro _ _ hb _; exact hb | succ k ih =>
+  induction fuel with
+  | zero => intro _ _ hb _; exact hb
+  | succ k ih =>
     intro q0 best hb hall; unfold minVWeightTQ_Q
     refine ih _ _ ?_ (fun t' q' h1 h2 h3 h4 h5 h6 => hall t' q' h1 (by omega) (by omega) h4 h5 h6)
-    split; · exact minVWeightTQ_T_ge q0 minDeg M _ t best hb fun t' h1 h2 h3 h4 h5 => hall t' q0 h1
-      (le_refl _) (by omega) h3 h4 h5
+    split
+    · exact minVWeightTQ_T_ge q0 minDeg M _ t best hb fun t' h1 h2 h3 h4 h5 =>
+        hall t' q0 h1 (le_refl _) (by omega) h3 h4 h5
     · exact hb
 private theorem minVWeightS7_T_ge (q' r5' r6' minDeg M : ℕ) :
     ∀ fuel t0 best, M ≤ best →
       (∀ t', t0 ≤ t' → t' < t0 + fuel → 3 ≤ t' + q' + r5' + r6' → t' + q' + r5' + r6' ≤ 7 → minDeg ≤
         t' + q' + r5' + r6' → M ≤ squanderVertexS7Exact t' q' r5' r6') →
       M ≤ minVWeightS7_T q' r5' r6' minDeg fuel t0 best := fun fuel => by
-  induction fuel with | zero => intro _ _ hb _; exact hb | succ k ih =>
+  induction fuel with
+  | zero => intro _ _ hb _; exact hb
+  | succ k ih =>
     intro t0 best hb hall; unfold minVWeightS7_T
     refine ih _ _ ?_ (fun t' h1 h2 h3 h4 h5 => hall t' (by omega) (by omega) h3 h4 h5)
     split
@@ -1257,11 +1292,14 @@ private theorem minVWeightS7_Q_ge (t r5' r6' minDeg M : ℕ) :
       (∀ t' q', t ≤ t' → q0 ≤ q' → q' < q0 + fuel → 3 ≤ t' + q' + r5' + r6' → t' + q' + r5' + r6' ≤
         7 → minDeg ≤ t' + q' + r5' + r6' → M ≤ squanderVertexS7Exact t' q' r5' r6') →
       M ≤ minVWeightS7_Q t r5' r6' minDeg fuel q0 best := fun fuel => by
-  induction fuel with | zero => intro _ _ hb _; exact hb | succ k ih =>
+  induction fuel with
+  | zero => intro _ _ hb _; exact hb
+  | succ k ih =>
     intro q0 best hb hall; unfold minVWeightS7_Q
     refine ih _ _ ?_ (fun t' q' h1 h2 h3 h4 h5 h6 => hall t' q' h1 (by omega) (by omega) h4 h5 h6)
-    split; · exact minVWeightS7_T_ge q0 r5' r6' minDeg M _ t best hb fun t' h1 h2 h3 h4 h5 => hall
-      t' q0 h1 (le_refl _) (by omega) h3 h4 h5
+    split
+    · exact minVWeightS7_T_ge q0 r5' r6' minDeg M _ t best hb fun t' h1 h2 h3 h4 h5 =>
+        hall t' q0 h1 (le_refl _) (by omega) h3 h4 h5
     · exact hb
 private theorem minVWeightS7_R5_ge (t q r6' minDeg qMax M : ℕ) :
     ∀ fuel r50 best, M ≤ best →
@@ -1269,7 +1307,9 @@ private theorem minVWeightS7_R5_ge (t q r6' minDeg qMax M : ℕ) :
         r6' → t' + q' + r5' + r6' ≤ 7 → minDeg ≤ t' + q' + r5' + r6' → M ≤ squanderVertexS7Exact t'
         q' r5' r6') →
       M ≤ minVWeightS7_R5 t q r6' minDeg qMax fuel r50 best := fun fuel => by
-  induction fuel with | zero => intro _ _ hb _; exact hb | succ k ih =>
+  induction fuel with
+  | zero => intro _ _ hb _; exact hb
+  | succ k ih =>
     intro r50 best hb hall; unfold minVWeightS7_R5
     refine ih _ _ ?_ (fun t' q' r5' h1 h2 h3 h4 h5 h6 h7 h8 => hall t' q' r5' h1 h2 h3 (by omega)
       (by omega) h6 h7 h8)
@@ -1285,7 +1325,9 @@ private theorem minVWeightS7_R6_ge (t q r5 minDeg qMax r5Max M : ℕ) :
         + fuel → 3 ≤ t' + q' + r5' + r6' → t' + q' + r5' + r6' ≤ 7 → minDeg ≤ t' + q' + r5' + r6' →
         M ≤ squanderVertexS7Exact t' q' r5' r6') →
       M ≤ minVWeightS7_R6 t q r5 minDeg qMax r5Max fuel r60 best := fun fuel => by
-  induction fuel with | zero => intro _ _ hb _; exact hb | succ k ih =>
+  induction fuel with
+  | zero => intro _ _ hb _; exact hb
+  | succ k ih =>
     intro r60 best hb hall; unfold minVWeightS7_R6
     refine ih _ _ ?_ (fun t' q' r5' r6' h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 => hall t' q' r5' r6' h1 h2
       h3 h4 h5 (by omega) (by omega) h8 h9 h10)
@@ -1299,30 +1341,91 @@ private theorem minVWeightS7_R6_ge (t q r5 minDeg qMax r5Max M : ℕ) :
 private theorem minVWeightS7Open_le15410 (eff t q r5 r6 d : ℕ) :
     minVWeightS7Open eff t q r5 r6 d ≤ 15410 := by
   have htq : ∀ q' d', minVWeightTQFast q' d' ≤ 15410 := fun q' d' => by
-    match q' with | 0|1|2|3 => simp only [minVWeightTQFast]; repeat (first | omega | split) | _ + 4
-      => simp [minVWeightTQFast]
+    match q' with
+    | 0 | 1 | 2 | 3 =>
+      simp only [minVWeightTQFast]
+      repeat (first | omega | split)
+    | _ + 4 => simp [minVWeightTQFast]
   match r5, r6 with
-  | 0, 0 => simp only [minVWeightS7Open]; split; omega; exact htq q d
-  | 1, 0 | 0, 1 => match q with | 0|1|2|3 => simp only [minVWeightS7Open]; repeat (first | omega |
-    split) | _ + 4 => simp [minVWeightS7Open]
-  | 2, 0 => match q with | 0|1|2 => simp only [minVWeightS7Open]; repeat (first | omega | split) | _
-    + 3 => simp [minVWeightS7Open]
-  | 1, 1 => match q with | 0|1 => simp only [minVWeightS7Open]; repeat (first | omega | split) | _ +
-    2 => simp [minVWeightS7Open]
+  | 0, 0 =>
+    simp only [minVWeightS7Open]
+    split
+    · omega
+    · exact htq q d
+  | 1, 0 | 0, 1 =>
+    match q with
+    | 0 | 1 | 2 | 3 =>
+      simp only [minVWeightS7Open]
+      repeat (first | omega | split)
+    | _ + 4 => simp [minVWeightS7Open]
+  | 2, 0 =>
+    match q with
+    | 0 | 1 | 2 =>
+      simp only [minVWeightS7Open]
+      repeat (first | omega | split)
+    | _ + 3 => simp [minVWeightS7Open]
+  | 1, 1 =>
+    match q with
+    | 0 | 1 =>
+      simp only [minVWeightS7Open]
+      repeat (first | omega | split)
+    | _ + 2 => simp [minVWeightS7Open]
   | 0, 2 | 3, 0 => simp only [minVWeightS7Open]; split <;> omega
-  | 0,_+3|1,_+2|2,_+1|3,_+1|_+4,_ => simp [minVWeightS7Open]
+  | 0, _ + 3 | 1, _ + 2 | 2, _ + 1 | 3, _ + 1 | _ + 4, _ => simp [minVWeightS7Open]
 private theorem sqvS7_lb_d5 (a b c d : ℕ) (hcd : 0 < c + d) (hd3 : 3 ≤ a + b + c + d) (hd5 : a + b +
   c + d ≤ 5) :
     squanderVertexS7Exact a b c d = 15410 ∨ 2058 * b + 4819 * c + 7120 * d ≤ squanderVertexS7Exact a
       b c d := by
   rw [sqvS7_ne_zero_eq a b c d hcd]
   have hbl : (Nat.blt (a + b + (c + d)) 3 || Nat.blt 6 (a + b + (c + d))) = false := by
-    cases h : (Nat.blt (a + b + (c + d)) 3 || Nat.blt 6 (a + b + (c + d))); rfl
-    rcases Bool.or_eq_true_iff.mp h with h1|h2 <;> (have := Nat.blt_eq.mp (by assumption); omega)
+    apply Bool.eq_false_iff.mpr
+    intro h
+    rcases Bool.or_eq_true_iff.mp h with h1 | h2
+    · have := Nat.blt_eq.mp h1
+      omega
+    · have := Nat.blt_eq.mp h2
+      omega
   have h6f : Nat.beq (a + b + (c + d)) 6 = false := by
-    cases h : Nat.beq (a + b + (c + d)) 6; rfl; exact absurd (Nat.eq_of_beq_eq_true h) (by omega)
+    exact Bool.eq_false_iff.mpr fun h => absurd (Nat.eq_of_beq_eq_true h) (by omega)
   simp only [hbl, h6f, Bool.false_eq_true, ↓reduceIte]
   split <;> first | exact Or.inl rfl | exact Or.inr (by omega)
+private def vertexDegreeFiveBounds (t q r5 r6 : ℕ) : Prop :=
+  (q=0∧r5=1∧r6=0∧5915≤squanderVertexS7Exact t q r5 r6) ∨
+  (q=0∧r5=0∧r6=1∧7655≤squanderVertexS7Exact t q r5 r6) ∨
+    (q=1∧r5=1∧r6=0∧8963≤squanderVertexS7Exact t q r5 r6) ∨
+      (q=1∧r5=0∧r6=1∧10284≤squanderVertexS7Exact t q r5 r6) ∨
+    (q=2∧r5=1∧r6=0∧13466≤squanderVertexS7Exact t q r5 r6) ∨
+      (q=2∧r5=0∧r6=1∧14787≤squanderVertexS7Exact t q r5 r6) ∨
+    (q=1∧r5=2∧r6=0∧14392≤squanderVertexS7Exact t q r5 r6) ∨
+      (q=0∧r5=2∧r6=0∧11819≤squanderVertexS7Exact t q r5 r6) ∨
+    (q=0∧r5=1∧r6=1∧12714≤squanderVertexS7Exact t q r5 r6) ∨
+      (q=4∧r5=1∧r6=0∧13051≤squanderVertexS7Exact t q r5 r6) ∨
+    (q=4∧r5=0∧r6=1∧15352≤squanderVertexS7Exact t q r5 r6) ∨
+      (q=2∧r5=2∧r6=0∧13754≤squanderVertexS7Exact t q r5 r6) ∨
+    (q=0∧r5=0∧r6=2∧14240≤squanderVertexS7Exact t q r5 r6) ∨ 15410 ≤
+      squanderVertexS7Exact t q r5 r6
+
+private theorem vertexDegreeFiveBounds_valid (t q r5 r6 : ℕ)
+    (hd : t + q + r5 + r6 = 5) (hq : q ≤ 4) (h5 : r5 ≤ 3) (h6 : r6 ≤ 2)
+    (hpos : 0 < r5 + r6) : vertexDegreeFiveBounds t q r5 r6 := by
+  have check : ∀ (t : Fin 6) (q : Fin 5) (r5 : Fin 4) (r6 : Fin 3),
+      t.val + q.val + r5.val + r6.val = 5 → 0 < r5.val + r6.val →
+      vertexDegreeFiveBounds t.val q.val r5.val r6.val := by
+    unfold vertexDegreeFiveBounds
+    decide +kernel
+  exact check ⟨t, by omega⟩ ⟨q, by omega⟩ ⟨r5, by omega⟩ ⟨r6, by omega⟩ hd hpos
+
+private theorem sqvS7_degrees_of_finite_weight (t q r5 r6 : ℕ)
+    (hpos : 0 < r5 + r6) (hfinite : squanderVertexS7Exact t q r5 r6 ≠ 15410) :
+    (Nat.blt (t + q + (r5 + r6)) 3 || Nat.blt 6 (t + q + (r5 + r6))) = false ∧
+      t + q + r5 + r6 ≤ 6 := by
+  rw [sqvS7_ne_zero_eq t q r5 r6 hpos] at hfinite
+  have hbl : (Nat.blt (t + q + (r5 + r6)) 3 || Nat.blt 6 (t + q + (r5 + r6))) = false :=
+    Bool.eq_false_iff.mpr fun h => by simp [h] at hfinite
+  refine ⟨hbl, ?_⟩
+  by_contra hgt
+  simp [Nat.blt_eq.mpr (show 6 < t + q + (r5 + r6) by omega)] at hbl
+
 private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : ℕ)
     (ht : t ≤ t') (hq : q ≤ q') (hr5 : r5 ≤ r5') (hr6 : r6 ≤ r6') (hr5b : r5' ≤ 3) (hr6b : r6' ≤ 2)
     (hdeg_lt : t + q + r5 + r6 < minDeg)
@@ -1340,51 +1443,49 @@ private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : 
       rw [hr50, hr60] at hdeg_lt ⊢
       have hqt :
         (t'=0∧q'=3)∨(t'=0∧q'=4)∨(t'=1∧q'=2)∨(t'=1∧q'=3)∨(t'=2∧q'=1)∨(t'=2∧q'=2)∨(t'=2∧q'=3)∨
-          (t'=3∧q'=1)∨(t'=3∧q'=2)∨(t'=4∧q'=0)∨(t'=4∧q'=1)∨(t'=5∧q'=0)∨(t'=5∧q'=1)∨(t'=6∧q'=0)∨(t'=7∧q'=0)
+          (t'=3∧q'=1) ∨ (t'=3∧q'=2) ∨ (t'=4∧q'=0) ∨ (t'=4∧q'=1) ∨ (t'=5∧q'=0) ∨ (t'=5∧q'=1) ∨
+            (t'=6∧q'=0) ∨ (t'=7∧q'=0)
             := by
         simp only [squanderVertexS7Exact] at h15; unfold squanderVertexFast at h15; split at h15 <;>
           simp_all
       rcases hqt with
-        ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+        ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ |
+          ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ |
+          ⟨rfl,rfl⟩
       all_goals
         simp only [squanderVertexS7Exact, squanderVertexFast]
         match q with
-        | 0|1|2|3|4 => simp only [minVWeightS7Open, minVWeightTQFast, squanderVertexS7Exact,
-          squanderVertexFast, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq]; repeat (first | omega |
-          split)
+        | 0 | 1 | 2 | 3 | 4 =>
+          simp only [minVWeightS7Open, minVWeightTQFast, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq]
+          repeat (first | omega | split)
         | _ + 5 => simp only [minVWeightS7Open]; omega
-    · rw [sqvS7_ne_zero_eq t' q' r5' r6' (by omega)] at h15 ⊢
-      have hbl : (Nat.blt (t' + q' + (r5' + r6')) 3 || Nat.blt 6 (t' + q' + (r5' + r6'))) = false :=
-        by
-        cases h : (Nat.blt (t' + q' + (r5' + r6')) 3 || Nat.blt 6 (t' + q' + (r5' + r6'))); rfl
-        simp [h] at h15
+    · obtain ⟨hbl, hd'6⟩ := sqvS7_degrees_of_finite_weight t' q' r5' r6' (by omega) h15
+      rw [sqvS7_ne_zero_eq t' q' r5' r6' (by omega)] at h15 ⊢
       simp only [hbl, Bool.false_eq_true, ↓reduceIte] at h15 ⊢
-      have hd'6 : t' + q' + r5' + r6' ≤ 6 := by
-        by_contra hgt; simp [Nat.blt_eq.mpr (show 6 < t' + q' + (r5' + r6') by omega)] at hbl
       by_cases h6 : t' + q' + r5' + r6' = 6
       · simp only [Nat.beq_eq.mpr (show t' + q' + (r5' + r6') = 6 by omega), ↓reduceIte] at h15 ⊢
-        have hc : (t'=5∧q'=0∧r5'=1∧r6'=0) ∨ (t'=5∧q'=0∧r5'=0∧r6'=1) := by split at h15 <;> first |
-          (exact Or.inl ⟨rfl,rfl,rfl,rfl⟩) | (exact Or.inr ⟨rfl,rfl,rfl,rfl⟩) | (exact absurd rfl
-          h15)
+        have hc : (t'=5∧q'=0∧r5'=1∧r6'=0) ∨ (t'=5∧q'=0∧r5'=0∧r6'=1) := by
+          split at h15
+          · exact Or.inl ⟨rfl,rfl,rfl,rfl⟩
+          · exact Or.inr ⟨rfl,rfl,rfl,rfl⟩
+          · exact absurd rfl h15
         rcases hc with ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl,rfl⟩
         · have hq0 : q = 0 := by omega
           have hr60 : r6 = 0 := by omega
           rw [hq0, hr60]
-          rcases (show r5 = 0 ∨ r5 = 1 by omega) with hr|hr <;> (rw [hr]; simp only
-            [minVWeightS7Open, minVWeightTQFast, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq, show (5 ≤
-            4) = False by decide, show (5 ≤ 3) = False by decide, show (5 = 4) = False by decide,
-            show (5 = 6) = False by decide, show (5 = 5) = True by decide, true_and, and_true,
-            false_and, and_false, ↓reduceIte]; repeat (first | omega | split | (exfalso; omega)))
+          rcases (show r5 = 0 ∨ r5 = 1 by omega) with hr | hr <;> rw [hr]
+          all_goals
+            simp only [minVWeightS7Open, minVWeightTQFast, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq]
+            repeat (first | omega | split)
         · have hq0 : q = 0 := by omega
           have hr50 : r5 = 0 := by omega
           rw [hq0, hr50]
-          rcases (show r6 = 0 ∨ r6 = 1 by omega) with hr|hr <;> (rw [hr]; simp only
-            [minVWeightS7Open, minVWeightTQFast, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq, show (5 ≤
-            4) = False by decide, show (5 ≤ 3) = False by decide, show (5 = 4) = False by decide,
-            show (5 = 6) = False by decide, show (5 = 5) = True by decide, true_and, and_true,
-            false_and, and_false, ↓reduceIte]; repeat (first | omega | split | (exfalso; omega)))
-      · have h6f : Nat.beq (t' + q' + (r5' + r6')) 6 = false := by cases h : Nat.beq _ 6; rfl; exact
-        absurd (Nat.eq_of_beq_eq_true h) (by omega)
+          rcases (show r6 = 0 ∨ r6 = 1 by omega) with hr | hr <;> rw [hr]
+          all_goals
+            simp only [minVWeightS7Open, minVWeightTQFast, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq]
+            repeat (first | omega | split)
+      · have h6f : Nat.beq (t' + q' + (r5' + r6')) 6 = false :=
+          Bool.eq_false_iff.mpr fun ht => h6 (by have := Nat.eq_of_beq_eq_true ht; omega)
         simp only [h6f, Bool.false_eq_true, ↓reduceIte] at h15 ⊢
         have hlb : 2058 * q' + 4819 * r5' + 7120 * r6' ≤ squanderVertexS7Exact t' q' r5' r6' := by
           rcases sqvS7_lb_d5 t' q' r5' r6' (by omega) hd3 (by omega) with he | hl
@@ -1404,17 +1505,20 @@ private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : 
           · have hopen_lin : minVWeightS7Open eff t q r5 r6 minDeg ≤ 2058 * q + 4819 * r5 + 7120 *
             r6 + (if r5 = 0 ∧ r6 = 0 then 4819 else 0) := by
               match r5, r6, q with
-              | 0,0,0|0,0,1|0,0,2|0,0,3 => simp only [minVWeightS7Open, minVWeightTQFast,
-                Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq, show (5 ≤ 4) = False by decide, show (5 ≤
-                3) = False by decide, show (5 = 4) = False by decide, show (5 = 6) = False by
-                decide, show (5 = 5) = True by decide, true_and, and_true, false_and, and_false,
-                ↓reduceIte]; repeat (first | omega | split | (exfalso; omega))
+              | 0,0,0 | 0,0,1 | 0,0,2 | 0,0,3 =>
+                norm_num [minVWeightS7Open, minVWeightTQFast]
+                repeat (first | omega | split)
               | 0,0,4|1,0,3|0,1,3|2,0,2 => exfalso; omega
               | 1,0,0|1,0,1|1,0,2|0,1,0|0,1,1|0,1,2|2,0,1|1,1,0|1,1,1|0,2,0|3,0,0 =>
                 simp only [minVWeightS7Open, Nat.ble_eq, Nat.beq_eq, Bool.and_eq_true, true_and,
-                  and_true, false_and, and_false, ↓reduceIte]; repeat (first | omega | split)
-              | 2,0,0 => have h3 : minDeg ≤ 3 := (by by_contra hgt; exact h200 ⟨rfl,rfl,rfl,by
-                omega⟩); simp only [minVWeightS7Open, Nat.ble_eq.mpr h3, ↓reduceIte]; omega
+                  and_true]
+                repeat (first | omega | split)
+              | 2,0,0 =>
+                have h3 : minDeg ≤ 3 := by
+                  by_contra hgt
+                  exact h200 ⟨rfl,rfl,rfl,by omega⟩
+                simp only [minVWeightS7Open, Nat.ble_eq.mpr h3, ↓reduceIte]
+                omega
               | 0,_+3,_ => simp only [minVWeightS7Open]; omega
               | 0,0,_+5|1,0,_+4|0,1,_+4 => exfalso; omega
               | 2,0,_+3|1,1,_+2|0,2,_+1|3,0,_+1|_+4,_,_|2,_+1,_|3,_+1,_|1,_+2,_ =>
@@ -1425,48 +1529,36 @@ private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : 
             exact le_trans hopen_lin (le_trans hgap hlb)
         · have hm5 : minDeg = 5 := (by omega); have hd5 : t' + q' + r5' + r6' = 5 := (by omega);
           subst hm5
-          have hval5 : (q'=0∧r5'=1∧r6'=0∧5915≤squanderVertexS7Exact t' q' r5' r6') ∨
-            (q'=0∧r5'=0∧r6'=1∧7655≤squanderVertexS7Exact t' q' r5' r6') ∨
-              (q'=1∧r5'=1∧r6'=0∧8963≤squanderVertexS7Exact t' q' r5' r6') ∨
-                (q'=1∧r5'=0∧r6'=1∧10284≤squanderVertexS7Exact t' q' r5' r6') ∨
-              (q'=2∧r5'=1∧r6'=0∧13466≤squanderVertexS7Exact t' q' r5' r6') ∨
-                (q'=2∧r5'=0∧r6'=1∧14787≤squanderVertexS7Exact t' q' r5' r6') ∨
-              (q'=1∧r5'=2∧r6'=0∧14392≤squanderVertexS7Exact t' q' r5' r6') ∨
-                (q'=0∧r5'=2∧r6'=0∧11819≤squanderVertexS7Exact t' q' r5' r6') ∨
-              (q'=0∧r5'=1∧r6'=1∧12714≤squanderVertexS7Exact t' q' r5' r6') ∨
-                (q'=4∧r5'=1∧r6'=0∧13051≤squanderVertexS7Exact t' q' r5' r6') ∨
-              (q'=4∧r5'=0∧r6'=1∧15352≤squanderVertexS7Exact t' q' r5' r6') ∨
-                (q'=2∧r5'=2∧r6'=0∧13754≤squanderVertexS7Exact t' q' r5' r6') ∨
-              (q'=0∧r5'=0∧r6'=2∧14240≤squanderVertexS7Exact t' q' r5' r6') ∨ 15410 ≤
-                squanderVertexS7Exact t' q' r5' r6' := by
-            rcases (show q' = 0 ∨ q' = 1 ∨ q' = 2 ∨ q' = 3 ∨ q' = 4 by omega) with hq|hq|hq|hq|hq
-              <;>
-            rcases (show r5' = 0 ∨ r5' = 1 ∨ r5' = 2 ∨ r5' = 3 by omega) with hr5|hr5|hr5|hr5 <;>
-            rcases (show r6' = 0 ∨ r6' = 1 ∨ r6' = 2 by omega) with hr6|hr6|hr6 <;>
-            (rw [hq, hr5, hr6]; first | (exfalso; omega) | (rw [show t' = 5 - (q' + r5' + r6') by
-              omega, hq, hr5, hr6]; simp [squanderVertexS7Exact]))
+          have hval5 := vertexDegreeFiveBounds_valid t' q' r5' r6' hd5 (by omega) (by omega)
+            (by omega) (by omega)
+          unfold vertexDegreeFiveBounds at hval5
           have h_sq := sqvS7_ne_zero_eq t' q' r5' r6' (by omega)
           rw [hbl, h6f] at h_sq
           simp only [Bool.false_eq_true, ↓reduceIte] at h_sq
           rw [← h_sq]
           have hlt15 := minVWeightS7Open_le15410 eff t q r5 r6 5
           rcases hval5 with
-            ⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|⟨rfl,rfl,rfl,hv⟩|hv
+            ⟨rfl,rfl,rfl,hv⟩ | ⟨rfl,rfl,rfl,hv⟩ | ⟨rfl,rfl,rfl,hv⟩ | ⟨rfl,rfl,rfl,hv⟩ |
+              ⟨rfl,rfl,rfl,hv⟩ | ⟨rfl,rfl,rfl,hv⟩ | ⟨rfl,rfl,rfl,hv⟩ | ⟨rfl,rfl,rfl,hv⟩ |
+              ⟨rfl,rfl,rfl,hv⟩ | ⟨rfl,rfl,rfl,hv⟩ | ⟨rfl,rfl,rfl,hv⟩ | ⟨rfl,rfl,rfl,hv⟩ |
+              ⟨rfl,rfl,rfl,hv⟩ | hv
           · rcases (show r5=0∧r6=0∧q=0 ∨ r5=1∧r6=0∧q=0 by omega) with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩
             <;> (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast])
           · rcases (show r5=0∧r6=0∧q=0 ∨ r5=0∧r6=1∧q=0 by omega) with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩
             <;> (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast])
           · rcases (show r5=0∧r6=0∧q=0 ∨ r5=0∧r6=0∧q=1 ∨ r5=1∧r6=0∧q=0 ∨ r5=1∧r6=0∧q=1 by omega)
-            with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;> (refine le_trans ?_ hv;
-            simp [minVWeightS7Open, minVWeightTQFast])
+            with
+            ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+              (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast])
           · rcases (show r5=0∧r6=0∧q=0 ∨ r5=0∧r6=0∧q=1 ∨ r5=0∧r6=1∧q=0 ∨ r5=0∧r6=1∧q=1 by omega)
-            with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;> (refine le_trans ?_ hv;
-            simp [minVWeightS7Open, minVWeightTQFast])
+            with
+            ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+              (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast])
           · rcases (show r5=0∧r6=0∧q=0 ∨ r5=0∧r6=0∧q=1 ∨ r5=0∧r6=0∧q=2 ∨ r5=1∧r6=0∧q=0 ∨
             r5=1∧r6=0∧q=1 ∨ r5=1∧r6=0∧q=2 by omega) with
             ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;>
-            (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast]; try (split <;>
-            omega))
+            (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast])
+            split <;> omega
           · rcases (show r5=0∧r6=0∧q=0 ∨ r5=0∧r6=0∧q=1 ∨ r5=0∧r6=0∧q=2 ∨ r5=0∧r6=1∧q=0 ∨
             r5=0∧r6=1∧q=1 ∨ r5=0∧r6=1∧q=2 by omega) with
             ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;>
@@ -1474,14 +1566,15 @@ private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : 
           · rcases (show r5=0∧r6=0∧q=0 ∨ r5=0∧r6=0∧q=1 ∨ r5=1∧r6=0∧q=0 ∨ r5=1∧r6=0∧q=1 ∨
             r5=2∧r6=0∧q=0 ∨ r5=2∧r6=0∧q=1 by omega) with
             ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;>
-            (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast]; try (split <;>
-            omega))
+            (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast])
+            split <;> omega
           · rcases (show r5=0∧r6=0∧q=0 ∨ r5=1∧r6=0∧q=0 ∨ r5=2∧r6=0∧q=0 by omega) with
-            ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;> (refine le_trans ?_ hv; simp
-            [minVWeightS7Open, minVWeightTQFast])
+            ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+              (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast])
           · rcases (show r5=0∧r6=0∧q=0 ∨ r5=1∧r6=0∧q=0 ∨ r5=0∧r6=1∧q=0 ∨ r5=1∧r6=1∧q=0 by omega)
-            with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;> (refine le_trans ?_ hv;
-            simp [minVWeightS7Open, minVWeightTQFast])
+            with
+            ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+              (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast])
           · have ht0 : t = 0 := by omega
             subst ht0
             have hq4e : q < 4 → 4 ≤ eff := fun hq => by by_contra h; have := hqM (by omega); omega
@@ -1490,12 +1583,13 @@ private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : 
             rcases (show r5=0∧r6=0∧q=0 ∨ r5=0∧r6=0∧q=1 ∨ r5=0∧r6=0∧q=2 ∨ r5=0∧r6=0∧q=3 ∨
               r5=0∧r6=0∧q=4 ∨ r5=1∧r6=0∧q=0 ∨ r5=1∧r6=0∧q=1 ∨ r5=1∧r6=0∧q=2 ∨ r5=1∧r6=0∧q=3 by
               omega) with
-              ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩
+              ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ |
+                ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
             · simp [minVWeightS7Open, minVWeightTQFast]
             · simp [minVWeightS7Open, minVWeightTQFast]
             · simp [minVWeightS7Open, minVWeightTQFast]
             · simp [minVWeightS7Open, minVWeightTQFast]
-            · simp [minVWeightS7Open, minVWeightTQFast, hr5e rfl]
+            · simp [minVWeightS7Open, hr5e rfl]
             · simp [minVWeightS7Open]
             · simp [minVWeightS7Open]
             · simp [minVWeightS7Open, hq4e (by omega)]
@@ -1508,12 +1602,13 @@ private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : 
             rcases (show r5=0∧r6=0∧q=0 ∨ r5=0∧r6=0∧q=1 ∨ r5=0∧r6=0∧q=2 ∨ r5=0∧r6=0∧q=3 ∨
               r5=0∧r6=0∧q=4 ∨ r5=0∧r6=1∧q=0 ∨ r5=0∧r6=1∧q=1 ∨ r5=0∧r6=1∧q=2 ∨ r5=0∧r6=1∧q=3 by
               omega) with
-              ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩
+              ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ |
+                ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
             · simp [minVWeightS7Open, minVWeightTQFast]
             · simp [minVWeightS7Open, minVWeightTQFast]
             · simp [minVWeightS7Open, minVWeightTQFast]
             · simp [minVWeightS7Open, minVWeightTQFast]
-            · simp [minVWeightS7Open, minVWeightTQFast, hr6e rfl]
+            · simp [minVWeightS7Open, hr6e rfl]
             · simp [minVWeightS7Open]
             · simp [minVWeightS7Open]
             · simp [minVWeightS7Open]
@@ -1523,7 +1618,8 @@ private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : 
             rcases (show r5=0∧r6=0∧q=0 ∨ r5=0∧r6=0∧q=1 ∨ r5=0∧r6=0∧q=2 ∨ r5=1∧r6=0∧q=0 ∨
               r5=1∧r6=0∧q=1 ∨ r5=1∧r6=0∧q=2 ∨ r5=2∧r6=0∧q=0 ∨ r5=2∧r6=0∧q=1 ∨ r5=2∧r6=0∧q=2 by
               omega) with
-              ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩
+              ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ |
+                ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
             · simp [minVWeightS7Open, minVWeightTQFast]
             · simp [minVWeightS7Open, minVWeightTQFast]
             · simp [minVWeightS7Open, minVWeightTQFast]
@@ -1534,8 +1630,8 @@ private theorem minVWeightS7Open_le_exact (eff t q r5 r6 minDeg t' q' r5' r6' : 
             · simp [minVWeightS7Open, hq2e (by omega)]
             · simp [minVWeightS7Open]
           · rcases (show r5=0∧r6=0∧q=0 ∨ r5=0∧r6=1∧q=0 ∨ r5=0∧r6=2∧q=0 by omega) with
-            ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;> (refine le_trans ?_ hv; simp
-            [minVWeightS7Open, minVWeightTQFast])
+            ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ <;>
+              (refine le_trans ?_ hv; simp [minVWeightS7Open, minVWeightTQFast])
           · exact le_trans hlt15 hv
 
 local macro "w!" a:term "," b:term "," c:term "," d:term : tactic =>
@@ -1552,57 +1648,146 @@ private theorem minVWeightS7Open_witness (eff t q r5 r6 minDeg : ℕ)
         + r6' ∧
       squanderVertexS7Exact t' q' r5' r6' = minVWeightS7Open eff t q r5 r6 minDeg := by
   have h15 : ¬(minVWeightS7Open eff t q r5 r6 minDeg = 15410) := by omega
-  have hne_f : ∀ a b, a ≠ b → Nat.beq a b = false := fun a b h => by cases hh : Nat.beq a b; rfl;
-    exact absurd (Nat.eq_of_beq_eq_true hh) h
-  have hble_f : ∀ a b, b < a → Nat.ble a b = false := fun a b h => by cases hh : Nat.ble a b; rfl;
-    exact absurd (Nat.ble_eq.mp hh) (by omega)
+  have hne_f : ∀ a b, a ≠ b → Nat.beq a b = false := fun a b h => by
+    exact Bool.eq_false_iff.mpr fun hh => h (Nat.eq_of_beq_eq_true hh)
+  have hble_f : ∀ a b, b < a → Nat.ble a b = false := fun a b h => by
+    exact Bool.eq_false_iff.mpr fun hh => absurd (Nat.ble_eq.mp hh) (by omega)
   match r5, r6, q with
-  | 0,0,0 => by_cases h5 : minDeg ≤ 5; w! 5,0,0,0; by_cases h6 : minDeg = 6; w! 6,0,0,0; w! 7,0,0,0
-  | 0,0,1 => by_cases h4 : minDeg ≤ 4; w! 3,1,0,0; by_cases h5 : minDeg = 5; w! 4,1,0,0; by_cases h6
-    : minDeg = 6; w! 5,1,0,0; simp [minVWeightS7Open, minVWeightTQFast, hble_f minDeg 4 (by omega),
-    hne_f minDeg 5 h5, hne_f minDeg 6 h6] at h15
-  | 0,0,2 => by_cases h4 : minDeg ≤ 4; w! 2,2,0,0; by_cases h5 : minDeg = 5; w! 3,2,0,0; simp
-    [minVWeightS7Open, minVWeightTQFast, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
-  | 0,0,3 => by_cases h4 : minDeg ≤ 4; w! 1,3,0,0; by_cases h5 : minDeg = 5; w! 2,3,0,0; simp
-    [minVWeightS7Open, minVWeightTQFast, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
-  | 0,0,4 => by_cases hc : t = 0 ∧ minDeg = 5 ∧ 5 ≤ eff; (rcases hc with ⟨rfl,rfl,h5⟩; w! 0,4,1,0);
-    (simp only [minVWeightS7Open, minVWeightTQFast, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq] at
-    h15; split at h15 <;> simp_all)
-  | 1,0,0 => by_cases h4 : minDeg ≤ 4; w! 3,0,1,0; by_cases h5 : minDeg = 5; w! 4,0,1,0; have :=
-    hexc (by omega); w! 5,0,1,0
-  | 1,0,1 => by_cases h4 : minDeg ≤ 4; (by_cases h3 : minDeg ≤ 3; w! 1,1,1,0; w! 2,1,1,0); by_cases
-    h5 : minDeg = 5; w! 3,1,1,0; simp [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5
-    h5] at h15
-  | 1,0,2 => by_cases h4 : minDeg ≤ 4; w! 1,2,1,0; by_cases h5 : minDeg = 5; (by_cases hc : t = 0 ∧
-    4 ≤ eff; (rcases hc with ⟨rfl,h4e⟩; w! 0,4,1,0); w! 2,2,1,0); simp [minVWeightS7Open, hble_f
-    minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
-  | 1,0,3 => by_cases hc : minDeg = 5 ∧ 4 ≤ eff; (rcases hc with ⟨rfl,h4e⟩; w! 0,4,1,0); (simp only
-    [minVWeightS7Open, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq] at h15; split at h15 <;> simp_all)
-  | 0,1,0 => by_cases h4 : minDeg ≤ 4; w! 3,0,0,1; by_cases h5 : minDeg = 5; w! 4,0,0,1; have :=
-    hexc (by omega); w! 5,0,0,1
-  | 0,1,1 => by_cases h4 : minDeg ≤ 4; (by_cases h3 : minDeg ≤ 3; w! 1,1,0,1; w! 2,1,0,1); by_cases
-    h5 : minDeg = 5; w! 3,1,0,1; simp [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5
-    h5] at h15
-  | 0,1,2 => by_cases h4 : minDeg ≤ 4; w! 1,2,0,1; by_cases h5 : minDeg = 5; w! 2,2,0,1; simp
-    [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
-  | 0,1,3 => by_cases hc : minDeg = 5 ∧ 4 ≤ eff; (rcases hc with ⟨rfl,h4e⟩; w! 0,4,0,1); (simp only
-    [minVWeightS7Open, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq] at h15; split at h15 <;> simp_all)
-  | 2,0,0 => by_cases h3 : minDeg ≤ 3; w! 1,0,2,0; by_cases h4 : minDeg = 4; w! 2,0,2,0; by_cases h5
-    : minDeg = 5; w! 3,0,2,0; simp [minVWeightS7Open, hble_f minDeg 3 (by omega), hne_f minDeg 4 h4,
-    hne_f minDeg 5 h5] at h15
-  | 2,0,1 => by_cases h4 : minDeg ≤ 4; w! 1,1,2,0; by_cases h5 : minDeg = 5; (by_cases he4 : 4 ≤
-    eff; w! 1,2,2,0; w! 2,1,2,0); simp [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5
-    h5] at h15
-  | 2,0,2 => by_cases h5 : minDeg = 5; w! 1,2,2,0; simp [minVWeightS7Open, hne_f minDeg 5 h5] at h15
-  | 1,1,0 => by_cases h4 : minDeg ≤ 4; (by_cases h3 : minDeg ≤ 3; w! 1,0,1,1; w! 2,0,1,1); by_cases
-    h5 : minDeg = 5; w! 3,0,1,1; simp [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5
-    h5] at h15
-  | 1,1,1 => by_cases h4 : minDeg ≤ 4; w! 1,1,1,1; simp [minVWeightS7Open, hble_f minDeg 4 (by
-    omega)] at h15
-  | 0,2,0 => by_cases h5 : minDeg ≤ 5; (by_cases h3 : minDeg ≤ 3; w! 1,0,0,2; by_cases h4 : minDeg =
-    4; w! 2,0,0,2; w! 3,0,0,2); simp [minVWeightS7Open, hble_f minDeg 5 (by omega)] at h15
-  | 3,0,0 => by_cases h4 : minDeg ≤ 4; w! 1,0,3,0; simp [minVWeightS7Open, hble_f minDeg 4 (by
-    omega)] at h15
+  | 0,0,0 =>
+    by_cases h5 : minDeg ≤ 5
+    · w! 5,0,0,0
+    by_cases h6 : minDeg = 6
+    · w! 6,0,0,0
+    w! 7,0,0,0
+  | 0,0,1 =>
+    by_cases h4 : minDeg ≤ 4
+    · w! 3,1,0,0
+    by_cases h5 : minDeg = 5
+    · w! 4,1,0,0
+    by_cases h6 : minDeg = 6
+    · w! 5,1,0,0
+    simp [minVWeightS7Open, minVWeightTQFast, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5,
+      hne_f minDeg 6 h6] at h15
+  | 0,0,2 =>
+    by_cases h4 : minDeg ≤ 4
+    · w! 2,2,0,0
+    by_cases h5 : minDeg = 5
+    · w! 3,2,0,0
+    simp [minVWeightS7Open, minVWeightTQFast, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
+  | 0,0,3 =>
+    by_cases h4 : minDeg ≤ 4
+    · w! 1,3,0,0
+    by_cases h5 : minDeg = 5
+    · w! 2,3,0,0
+    simp [minVWeightS7Open, minVWeightTQFast, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
+  | 0,0,4 =>
+    by_cases hc : t = 0 ∧ minDeg = 5 ∧ 5 ≤ eff
+    · rcases hc with ⟨rfl,rfl,h5⟩
+      w! 0,4,1,0
+    · simp only [minVWeightS7Open, minVWeightTQFast, Bool.and_eq_true, Nat.beq_eq,
+        Nat.ble_eq] at h15
+      split at h15 <;> simp_all
+  | 1,0,0 =>
+    by_cases h4 : minDeg ≤ 4
+    · w! 3,0,1,0
+    by_cases h5 : minDeg = 5
+    · w! 4,0,1,0
+    have := hexc (by omega)
+    w! 5,0,1,0
+  | 1,0,1 =>
+    by_cases h4 : minDeg ≤ 4
+    · by_cases h3 : minDeg ≤ 3
+      · w! 1,1,1,0
+      w! 2,1,1,0
+    by_cases h5 : minDeg = 5
+    · w! 3,1,1,0
+    simp [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
+  | 1,0,2 =>
+    by_cases h4 : minDeg ≤ 4
+    · w! 1,2,1,0
+    by_cases h5 : minDeg = 5
+    · by_cases hc : t = 0 ∧ 4 ≤ eff
+      · rcases hc with ⟨rfl,h4e⟩
+        w! 0,4,1,0
+      · w! 2,2,1,0
+    simp [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
+  | 1,0,3 =>
+    by_cases hc : minDeg = 5 ∧ 4 ≤ eff
+    · rcases hc with ⟨rfl,h4e⟩
+      w! 0,4,1,0
+    · simp only [minVWeightS7Open, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq] at h15
+      split at h15 <;> simp_all
+  | 0,1,0 =>
+    by_cases h4 : minDeg ≤ 4
+    · w! 3,0,0,1
+    by_cases h5 : minDeg = 5
+    · w! 4,0,0,1
+    have := hexc (by omega)
+    w! 5,0,0,1
+  | 0,1,1 =>
+    by_cases h4 : minDeg ≤ 4
+    · by_cases h3 : minDeg ≤ 3
+      · w! 1,1,0,1
+      w! 2,1,0,1
+    by_cases h5 : minDeg = 5
+    · w! 3,1,0,1
+    simp [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
+  | 0,1,2 =>
+    by_cases h4 : minDeg ≤ 4
+    · w! 1,2,0,1
+    by_cases h5 : minDeg = 5
+    · w! 2,2,0,1
+    simp [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
+  | 0,1,3 =>
+    by_cases hc : minDeg = 5 ∧ 4 ≤ eff
+    · rcases hc with ⟨rfl,h4e⟩
+      w! 0,4,0,1
+    · simp only [minVWeightS7Open, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq] at h15
+      split at h15 <;> simp_all
+  | 2,0,0 =>
+    by_cases h3 : minDeg ≤ 3
+    · w! 1,0,2,0
+    by_cases h4 : minDeg = 4
+    · w! 2,0,2,0
+    by_cases h5 : minDeg = 5
+    · w! 3,0,2,0
+    simp [minVWeightS7Open, hble_f minDeg 3 (by omega), hne_f minDeg 4 h4, hne_f minDeg 5 h5] at h15
+  | 2,0,1 =>
+    by_cases h4 : minDeg ≤ 4
+    · w! 1,1,2,0
+    by_cases h5 : minDeg = 5
+    · by_cases he4 : 4 ≤ eff
+      · w! 1,2,2,0
+      · w! 2,1,2,0
+    simp [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
+  | 2,0,2 =>
+    by_cases h5 : minDeg = 5
+    · w! 1,2,2,0
+    simp [minVWeightS7Open, hne_f minDeg 5 h5] at h15
+  | 1,1,0 =>
+    by_cases h4 : minDeg ≤ 4
+    · by_cases h3 : minDeg ≤ 3
+      · w! 1,0,1,1
+      w! 2,0,1,1
+    by_cases h5 : minDeg = 5
+    · w! 3,0,1,1
+    simp [minVWeightS7Open, hble_f minDeg 4 (by omega), hne_f minDeg 5 h5] at h15
+  | 1,1,1 =>
+    by_cases h4 : minDeg ≤ 4
+    · w! 1,1,1,1
+    simp [minVWeightS7Open, hble_f minDeg 4 (by omega)] at h15
+  | 0,2,0 =>
+    by_cases h5 : minDeg ≤ 5
+    · by_cases h3 : minDeg ≤ 3
+      · w! 1,0,0,2
+      by_cases h4 : minDeg = 4
+      · w! 2,0,0,2
+      w! 3,0,0,2
+    simp [minVWeightS7Open, hble_f minDeg 5 (by omega)] at h15
+  | 3,0,0 =>
+    by_cases h4 : minDeg ≤ 4
+    · w! 1,0,3,0
+    simp [minVWeightS7Open, hble_f minDeg 4 (by omega)] at h15
   | 0,0,_+5|1,0,_+4|0,1,_+4|2,0,_+3|1,1,_+2|0,2,_+1|3,0,_+1|0,_+3,_|1,_+2,_|2,_+1,_|3,_+1,_|_+4,_,_
     => simp [minVWeightS7Open, minVWeightTQFast] at h15
 theorem minVertexWeightS7_eq_loop (eff : ℕ) (c : VCountP) (hOcc : ℕ) :
@@ -1610,8 +1795,8 @@ theorem minVertexWeightS7_eq_loop (eff : ℕ) (c : VCountP) (hOcc : ℕ) :
   rcases c with ⟨t, q, r5, r6⟩; unfold minVertexWeightS7 minVertexWeightS7Loop; dsimp only
   by_cases hgt7 : 7 < t + q + r5 + r6 + hOcc
   · simp only [Nat.blt_eq.mpr hgt7, ↓reduceIte]
-  · have hnb7 : Nat.blt 7 (t + q + r5 + r6 + hOcc) = false := by cases hb : Nat.blt 7 _; rfl; exact
-    absurd (Nat.blt_eq.mp hb) hgt7
+  · have hnb7 : Nat.blt 7 (t + q + r5 + r6 + hOcc) = false :=
+      Bool.eq_false_iff.mpr fun hb => hgt7 (Nat.blt_eq.mp hb)
     simp only [hnb7, Bool.false_eq_true, ↓reduceIte]
     by_cases hexc_b : (Nat.blt 0 (r5 + r6) && Nat.blt 6 (t + q + r5 + r6 + hOcc)) = true
     · simp only [hexc_b, ↓reduceIte]
@@ -1620,49 +1805,52 @@ theorem minVertexWeightS7_eq_loop (eff : ℕ) (c : VCountP) (hOcc : ℕ) :
       simp only [hexcf, Bool.false_eq_true, ↓reduceIte]
       by_cases hh0 : hOcc = 0
       · simp only [Nat.beq_eq.mpr hh0, ↓reduceIte]
-      · have hhb : Nat.beq hOcc 0 = false := by cases hb : Nat.beq hOcc 0; rfl; exact absurd
-        (Nat.eq_of_beq_eq_true hb) hh0
+      · have hhb : Nat.beq hOcc 0 = false := by
+          exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.eq_of_beq_eq_true hb) hh0
         simp only [hhb, Bool.false_eq_true, ↓reduceIte]
         set d := t + q + r5 + r6 + hOcc
-        have hexc : 0 < r5 + r6 → d ≤ 6 := fun hr => by by_contra hgt; exact hexc_b (by simp
-          [Nat.blt_eq, hr]; omega)
+        have hexc : 0 < r5 + r6 → d ≤ 6 := by
+          intro hr
+          by_contra hgt
+          exact hexc_b (by
+            simp [Nat.blt_eq, hr]
+            omega)
         have hopen_tgt : minVWeightS7Open eff t q r5 r6 d ≤ squanderTarget :=
           minVWeightS7Open_le15410 eff t q r5 r6 d
-        have hmon_t : ∀ q' r5' r6' fl a b, minVWeightS7_T q' r5' r6' d fl a b ≤ b := fun q' r5' r6'
-          fl => by
-          induction fl with | zero => intro _ _; exact le_refl _ | succ k ih => intro a b; unfold
-            minVWeightS7_T; refine le_trans (ih _ _) ?_; split; exact le_trans (natMin_le_left _ _)
-            (le_refl _); exact le_refl _
-        have hmon_q : ∀ r5' r6' fl a b, minVWeightS7_Q t r5' r6' d fl a b ≤ b := fun r5' r6' fl =>
-          by
-          induction fl with | zero => intro _ _; exact le_refl _ | succ k ih => intro a b; unfold
-            minVWeightS7_Q; refine le_trans (ih _ _) ?_; split; exact hmon_t _ _ _ _ _ _; exact
-            le_refl _
-        have hmon_tq : ∀ fl a b, minVWeightTQ_Q t d fl a b ≤ b := fun fl => by
-          induction fl with | zero => intro _ _; exact le_refl _ | succ k ih =>
-            intro a b; unfold minVWeightTQ_Q; refine le_trans (ih _ _) ?_; split
-            · have hm : ∀ q1 fl1 a1 b1, minVWeightTQ_T q1 d fl1 a1 b1 ≤ b1 := fun q1 fl1 => by
-                induction fl1 with | zero => intro _ _; exact le_refl _ | succ j ihj => intro a1 b1;
-                  unfold minVWeightTQ_T; refine le_trans (ihj _ _) ?_; split; exact le_trans
-                  (natMin_le_left _ _) (le_refl _); exact le_refl _
+        have hmon_t := fun q' r5' r6' => minVWeightS7_T_mon q' r5' r6' d
+        have hmon_q := fun r5' r6' => minVWeightS7_Q_mon t r5' r6' d
+        have hmon_tq : ∀ fl a b, minVWeightTQ_Q t d fl a b ≤ b := by
+          intro fl
+          induction fl with
+          | zero => intro _ _; exact le_refl _
+          | succ k ih =>
+            intro a b
+            unfold minVWeightTQ_Q
+            refine le_trans (ih _ _) ?_
+            split
+            · have hm : ∀ q1 fl1 a1 b1, minVWeightTQ_T q1 d fl1 a1 b1 ≤ b1 := by
+                intro q1 fl1
+                induction fl1 with
+                | zero => intro _ _; exact le_refl _
+                | succ j ihj =>
+                  intro a1 b1
+                  unfold minVWeightTQ_T
+                  refine le_trans (ihj _ _) ?_
+                  split
+                  · exact natMin_le_left _ _
+                  · exact le_refl _
               exact hm _ _ _ _
             · exact le_refl _
-        have hmon_r5 : ∀ r6' qM fl a b, minVWeightS7_R5 t q r6' d qM fl a b ≤ b := fun r6' qM fl =>
-          by
-          induction fl with | zero => intro _ _; exact le_refl _ | succ k ih => intro a b; unfold
-            minVWeightS7_R5; refine le_trans (ih _ _) ?_; split; exact hmon_q _ _ _ _ _; exact
-            le_refl _
-        have hmon_r6 : ∀ qM r5M fl a b, minVWeightS7_R6 t q r5 d qM r5M fl a b ≤ b := fun qM r5M fl
-          => by
-          induction fl with | zero => intro _ _; exact le_refl _ | succ k ih => intro a b; unfold
-            minVWeightS7_R6; refine le_trans (ih _ _) ?_; split; exact hmon_r5 _ _ _ _ _; exact
-            le_refl _
+        have hmon_r5 := fun r6' qM => minVWeightS7_R5_mon t q r6' d qM
+        have hmon_r6 := fun qM r5M => minVWeightS7_R6_mon t q r5 d qM r5M
         have hge_oob : 3 < r5 ∨ 2 < r6 → minVWeightS7Open eff t q r5 r6 d = squanderTarget := fun h
           => by
           rcases h with h3 | h2
           · obtain ⟨k, hk⟩ : ∃ k, r5 = k + 4 := ⟨r5 - 4, by omega⟩; rw [hk]; rfl
-          · obtain ⟨k, hk⟩ : ∃ k, r6 = k + 3 := ⟨r6 - 3, by omega⟩; rw [hk]; match r5 with | 0 | 1 |
-            2 | 3 | _ + 4 => rfl
+          · obtain ⟨k, hk⟩ : ∃ k, r6 = k + 3 := ⟨r6 - 3, by omega⟩
+            rw [hk]
+            match r5 with
+            | 0 | 1 | 2 | 3 | _ + 4 => rfl
         have hsqv_oob_gen : ∀ a b c d1, 3 < c ∨ 2 < d1 → squanderTarget ≤ squanderVertexS7Exact a b
           c d1 := fun a b c d1 h => by
           unfold squanderTarget; rw [sqvS7_ne_zero_eq a b c d1 (by omega)]
@@ -1695,7 +1883,7 @@ theorem minVertexWeightS7_eq_loop (eff : ℕ) (c : VCountP) (hOcc : ℕ) :
               · rw [ite_eq_right hoob_b]; exact le_antisymm (minVWeightS7_R6_ge t q r5 d 7 _ _ _ _ _
                 (le_refl _) fun t' q' r5' r6' _ _ _ hr5l _ hr6l _ _ _ _ => hsqv_oob_gen t' q' r5'
                 r6' (by omega)) (hmon_r6 _ _ _ _ _)
-        · push_neg at hoob0
+        · push Not at hoob0
           have hw_if := minVWeightS7Open_witness eff t q r5 r6 d (by omega) (by omega) hexc
           by_cases he3 : eff ≤ 3
           · rw [ite_eq_left (Nat.ble_eq.mpr he3)]
@@ -1710,8 +1898,8 @@ theorem minVertexWeightS7_eq_loop (eff : ℕ) (c : VCountP) (hOcc : ℕ) :
               rw [← heq]; exact minVWeightS7_T_le q r5 r6 d _ t squanderTarget t' h1 (by omega) h3
                 h4 h5
             · exact le_trans (hmon_t _ _ _ _ _ _) (by unfold squanderTarget; omega)
-          · have he3f : Nat.ble eff 3 = false := by cases hb : Nat.ble eff 3; rfl; exact absurd
-            (Nat.ble_eq.mp hb) he3
+          · have he3f : Nat.ble eff 3 = false := by
+              exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.ble_eq.mp hb) he3
             rw [ite_eq_right (by rw [he3f]; simp)]
             by_cases he4 : eff ≤ 4
             · rw [ite_eq_left (Nat.ble_eq.mpr he4)]
@@ -1742,36 +1930,57 @@ theorem minVertexWeightS7_eq_loop (eff : ℕ) (c : VCountP) (hOcc : ℕ) :
                   rw [← heq]; exact minVWeightS7_Q_le t r5 r6 d _ q squanderTarget t' q' h1 h2 (by
                     omega) h3 h4 h5
                 · exact le_trans (hmon_q _ _ _ _ _) (by unfold squanderTarget; omega)
-            · have he4f : Nat.ble eff 4 = false := by cases hb : Nat.ble eff 4; rfl; exact absurd
-              (Nat.ble_eq.mp hb) he4
+            · have he4f : Nat.ble eff 4 = false := by
+                exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.ble_eq.mp hb) he4
               rw [ite_eq_right (by rw [he4f]; simp)]
               set r5M := if Nat.ble 5 eff then 3 else r5
               set r6M := if Nat.ble 6 eff then 2 else r6
               have hoobf : (Nat.blt r6M r6 || Nat.blt r5M r5) = false := by
-                cases hb : (Nat.blt r6M r6 || Nat.blt r5M r5); rfl
-                rcases Bool.or_eq_true_iff.mp hb with h1 | h2 <;> (have := Nat.blt_eq.mp (by
-                  assumption); dsimp only [r5M, r6M] at this; split at this <;> omega)
+                apply Bool.eq_false_iff.mpr
+                intro hb
+                rcases Bool.or_eq_true_iff.mp hb with h1 | h2
+                · have hlt := Nat.blt_eq.mp h1
+                  dsimp only [r6M] at hlt
+                  split at hlt <;> omega
+                · have hlt := Nat.blt_eq.mp h2
+                  dsimp only [r5M] at hlt
+                  split at hlt <;> omega
               rw [ite_eq_right (by rw [hoobf]; simp)]
-              refine le_antisymm (minVWeightS7_R6_ge t q r5 d 7 r5M _ _ _ _ hopen_tgt fun t' q' r5'
-                r6' h1 h2 _ h4 h5 h6 h7 h8 h9 h10 =>
-                minVWeightS7Open_le_exact eff t q r5 r6 d t' q' r5' r6' h1 h2 h4 h6 (by dsimp only
-                  [r5M] at h5; split at h5 <;> omega) (by dsimp only [r6M] at h7; simp only [natMin,
-                  Nat.ble_eq] at h7; split at h7 <;> split at h7 <;> omega) (by omega) h8 h9 h10
-                  hexc (by omega) (by omega) (fun he5 => by have h6f : Nat.ble 6 eff = false := (by
-                  cases hb : Nat.ble 6 eff; rfl; exact absurd (Nat.ble_eq.mp hb) (by omega)); dsimp
-                  only [r6M] at h7; rw [ite_eq_right (by rw [h6f]; simp)] at h7; have hnm0 : natMin
-                  (7 - (t + q + r5 + r6)) (r6 - r6) = 0 := (by unfold natMin; simp); rw [hnm0] at
-                  h7; omega)) ?_
+              refine le_antisymm (minVWeightS7_R6_ge t q r5 d 7 r5M _ _ _ _ hopen_tgt ?_) ?_
+              · intro t' q' r5' r6' h1 h2 _ h4 h5 h6 h7 h8 h9 h10
+                have h5b : r5' ≤ 3 := by
+                  dsimp only [r5M] at h5
+                  split at h5 <;> omega
+                have h6b : r6' ≤ 2 := by
+                  dsimp only [r6M] at h7
+                  simp only [natMin, Nat.ble_eq] at h7
+                  split at h7 <;> split at h7 <;> omega
+                have h6eq : eff ≤ 5 → r6' = r6 := by
+                  intro he5
+                  have h6f : Nat.ble 6 eff = false :=
+                    Bool.eq_false_iff.mpr fun hb => by have := Nat.ble_eq.mp hb; omega
+                  dsimp only [r6M] at h7
+                  rw [ite_eq_right (by rw [h6f]; simp)] at h7
+                  have hnm0 : natMin (7 - (t + q + r5 + r6)) (r6 - r6) = 0 := by
+                    unfold natMin
+                    simp
+                  rw [hnm0] at h7
+                  omega
+                have hdlt : t + q + r5 + r6 < d := Nat.lt_add_of_pos_right (Nat.pos_of_ne_zero hh0)
+                exact minVWeightS7Open_le_exact eff t q r5 r6 d t' q' r5' r6' h1 h2 h4 h6
+                  h5b h6b hdlt h8 h9 h10 hexc (by omega) (by omega) h6eq
               by_cases hlt : minVWeightS7Open eff t q r5 r6 d < 15410
               · obtain ⟨t', q', r5', r6', h1, h2, h3, h4, _, _, hr6', hr5b, hr6b, hd3', hd7', hdm',
                 heq⟩ := hw_if hlt
-                have hr5M_ge : r5' ≤ r5M := by dsimp only [r5M]; rw [ite_eq_left (Nat.ble_eq.mpr (by
-                  omega))]; exact hr5b
+                have hr5M_ge : r5' ≤ r5M := by
+                  dsimp only [r5M]
+                  rw [ite_eq_left (Nat.ble_eq.mpr (by omega))]
+                  exact hr5b
                 have hr6M_ge : r6' ≤ r6M := by
                   dsimp only [r6M]; by_cases h6 : 6 ≤ eff
                   · rw [ite_eq_left (Nat.ble_eq.mpr h6)]; exact hr6b
-                  · have h6f : Nat.ble 6 eff = false := by cases hb : Nat.ble 6 eff; rfl; exact
-                    absurd (Nat.ble_eq.mp hb) h6
+                  · have h6f : Nat.ble 6 eff = false :=
+                      Bool.eq_false_iff.mpr fun hb => h6 (Nat.ble_eq.mp hb)
                     rw [ite_eq_right (by rw [h6f]; simp), hr6' (by omega)]
                 have hr6fuel : r6' < r6 + (natMin (7 - (t + q + r5 + r6)) (r6M - r6) + 1) := by
                   unfold natMin; split <;> omega
@@ -1867,7 +2076,7 @@ theorem minVertexWeightS7_le_facesAt
   dsimp only
   have hdeg0_le : c.t + c.q + c.r5 + c.r6 + hOcc ≤ 7 := by omega
   have hnot_gt7 : Nat.blt 7 (c.t + c.q + c.r5 + c.r6 + hOcc) = false := by
-    cases hb : Nat.blt 7 _; rfl; exact absurd (Nat.blt_eq.mp hb) (by omega)
+    exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.blt_eq.mp hb) (by omega)
   rw [ite_eq_right (by rw [hnot_gt7]; simp)]
   -- Also if `c.r5 + c.r6 > 0`, `exceptF L (φ v) ≠ 0`, so `tame12oF` gives `degF L (φ v) ≤ 6`!
   have hnot_exc6 : (Nat.blt 0 (c.r5 + c.r6) && Nat.blt 6 (c.t + c.q + c.r5 + c.r6 + hOcc)) = false
@@ -1888,8 +2097,8 @@ theorem minVertexWeightS7_le_facesAt
     have hr5_eq : pentF L (φ v) = c.r5 := by rw [hpent_eq, hUnil]; simp
     have hr6_eq : hexF L (φ v) = c.r6 := by rw [hhex_eq, hUnil]; simp
     rw [ht_eq, hq_eq, hr5_eq, hr6_eq]
-  · have hhb : Nat.beq hOcc 0 = false := by cases hb : Nat.beq hOcc 0; rfl; exact absurd
-    (Nat.eq_of_beq_eq_true hb) hh0
+  · have hhb : Nat.beq hOcc 0 = false := by
+      exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.eq_of_beq_eq_true hb) hh0
     rw [ite_eq_right (by rw [hhb]; simp)]
     by_cases he3 : effMaxF ≤ 3
     · rw [ite_eq_left (Nat.ble_eq.mpr he3)]
@@ -1900,8 +2109,8 @@ theorem minVertexWeightS7_le_facesAt
       exact minVWeightS7_T_le c.q c.r5 c.r6 (c.t + c.q + c.r5 + c.r6 + hOcc)
         (8 - (c.t + c.q + c.r5 + c.r6)) c.t squanderTarget (triF L (φ v))
         (by omega) (by omega) (by omega) (by omega) (by omega)
-    · have he3f : Nat.ble effMaxF 3 = false := by cases hb : Nat.ble effMaxF 3; rfl; exact absurd
-      (Nat.ble_eq.mp hb) he3
+    · have he3f : Nat.ble effMaxF 3 = false := by
+        exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.ble_eq.mp hb) he3
       rw [ite_eq_right (by rw [he3f]; simp)]
       by_cases he4 : effMaxF ≤ 4
       · rw [ite_eq_left (Nat.ble_eq.mpr he4)]
@@ -1921,8 +2130,8 @@ theorem minVertexWeightS7_le_facesAt
           exact minVWeightS7_Q_le c.t c.r5 c.r6 (c.t + c.q + c.r5 + c.r6 + hOcc)
             (8 - (c.t + c.q + c.r5 + c.r6)) c.q squanderTarget (triF L (φ v)) (quadF L (φ v))
             (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-      · have he4f : Nat.ble effMaxF 4 = false := by cases hb : Nat.ble effMaxF 4; rfl; exact absurd
-        (Nat.ble_eq.mp hb) he4
+      · have he4f : Nat.ble effMaxF 4 = false := by
+          exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.ble_eq.mp hb) he4
         rw [ite_eq_right (by rw [he4f]; simp)]
         have hr5Max_ge : pentF L (φ v) ≤ (if Nat.ble 5 effMaxF then 3 else c.r5) := by
           by_cases h5 : 5 ≤ effMaxF
@@ -1931,8 +2140,8 @@ theorem minVertexWeightS7_le_facesAt
         have hr6Max_ge : hexF L (φ v) ≤ (if Nat.ble 6 effMaxF then 2 else c.r6) := by
           by_cases h6 : 6 ≤ effMaxF
           · rw [ite_eq_left (Nat.ble_eq.mpr h6)]; exact hhex2
-          · have h6f : Nat.ble 6 effMaxF = false := by cases hb : Nat.ble 6 effMaxF; rfl; exact
-            absurd (Nat.ble_eq.mp hb) h6
+          · have h6f : Nat.ble 6 effMaxF = false :=
+              Bool.eq_false_iff.mpr fun hb => h6 (Nat.ble_eq.mp hb)
             rw [ite_eq_right (by rw [h6f]; simp), hhex_eq, hU_nil_gt 6 (by omega)]; simp
         have hnot_oob : (Nat.blt (if Nat.ble 6 effMaxF then 2 else c.r6) c.r6 ||
             Nat.blt (if Nat.ble 5 effMaxF then 3 else c.r5) c.r5) = false := by
@@ -1950,7 +2159,7 @@ theorem minVertexWeightS7_le_facesAt
           · rw [ite_eq_left (Nat.ble_eq.mpr hm)]; omega
           · have hb : Nat.ble (7 - (c.t + c.q + c.r5 + c.r6)) ((if Nat.ble 6 effMaxF then 2 else
             c.r6) - c.r6) = false := by
-              cases h1 : Nat.ble _ _; rfl; exact absurd (Nat.ble_eq.mp h1) hm
+              exact Bool.eq_false_iff.mpr fun h1 => absurd (Nat.ble_eq.mp h1) hm
             rw [ite_eq_right (by rw [hb]; simp)]; omega
         exact minVWeightS7_R6_le c.t c.q c.r5 (c.t + c.q + c.r5 + c.r6 + hOcc) 7
           (if Nat.ble 5 effMaxF then 3 else c.r5) _ c.r6 squanderTarget
@@ -1974,19 +2183,29 @@ private theorem minVWeightS7Open_mono (eff t q r5 r6 d1 d2 : ℕ) (hd_gt : t + q
       by_cases c1 : (((True ∧ t = 0) ∧ d1 = 5) ∧ 5 ≤ eff)
       · by_cases c2 : (((True ∧ t = 0) ∧ d2 = 5) ∧ 5 ≤ eff)
         · rw [ite_eq_left c1, ite_eq_left c2]
-        · rw [ite_eq_left c1, ite_eq_right c2]; simp [minVWeightTQFast]
+        · rw [ite_eq_left c1, ite_eq_right c2]; simp
       · have c2 : ¬(((True ∧ t = 0) ∧ d2 = 5) ∧ 5 ≤ eff) := fun ⟨⟨⟨a,b⟩,c⟩,d⟩ => c1 ⟨⟨⟨a,b⟩,by
         omega⟩,d⟩
         rw [ite_eq_right c1, ite_eq_right c2]
     · simp only [hq4, false_and, ↓reduceIte]; exact htq q d1 d2 h
-  | 1, 0 | 0, 1 => match q with | 0|1|2|3 => simp only [minVWeightS7Open, Bool.and_eq_true,
-    Nat.ble_eq, Nat.beq_eq]; repeat (first | omega | split) | _+4 => simp [minVWeightS7Open]
-  | 2, 0 => match q with | 0|1|2 => simp only [minVWeightS7Open, Nat.ble_eq, Nat.beq_eq, true_and,
-    and_true, false_and, and_false, ↓reduceIte]; repeat (first | omega | split | (exfalso; omega)) |
-    _+3 => simp [minVWeightS7Open]
-  | 1, 1 => match q with | 0|1 => simp only [minVWeightS7Open, Nat.ble_eq, Nat.beq_eq, true_and,
-    and_true, false_and, and_false, ↓reduceIte]; repeat (first | omega | split | (exfalso; omega)) |
-    _+2 => simp [minVWeightS7Open]
+  | 1, 0 | 0, 1 =>
+    match q with
+    | 0 | 1 | 2 | 3 =>
+      simp only [minVWeightS7Open, Bool.and_eq_true, Nat.ble_eq, Nat.beq_eq]
+      repeat (first | omega | split)
+    | _ + 4 => simp [minVWeightS7Open]
+  | 2, 0 =>
+    match q with
+    | 0 | 1 | 2 =>
+      simp only [minVWeightS7Open, Nat.ble_eq, Nat.beq_eq]
+      repeat (first | omega | split)
+    | _ + 3 => simp [minVWeightS7Open]
+  | 1, 1 =>
+    match q with
+    | 0 | 1 =>
+      simp only [minVWeightS7Open, Nat.ble_eq, Nat.beq_eq]
+      repeat (first | omega | split)
+    | _ + 2 => simp [minVWeightS7Open]
   | 0, 2 | 3, 0 => simp only [minVWeightS7Open, Bool.and_eq_true, Nat.ble_eq, Nat.beq_eq]; repeat
     (first | omega | split)
   | 0,_+3|1,_+2|2,_+1|3,_+1|_+4,_ => simp [minVWeightS7Open]
@@ -2000,32 +2219,44 @@ theorem minVertexWeightS7_mono_hOcc (effMaxF : ℕ) (c : VCountP) {h1 h2 : ℕ}
     · rw [ite_eq_right h7]
       by_cases he : (Nat.blt 0 (c.r5 + c.r6) && Nat.blt 6 (c.t + c.q + c.r5 + c.r6 + h1)) = true
       · rw [ite_eq_left he]
-      · rw [ite_eq_right he]; have h0 : Nat.beq h1 0 = false := by cases hb : Nat.beq h1 0; rfl;
-        exact absurd (Nat.eq_of_beq_eq_true hb) (by omega)
+      · rw [ite_eq_right he]
+        have h0 : Nat.beq h1 0 = false := by
+          exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.eq_of_beq_eq_true hb) (by omega)
         rw [ite_eq_right (by simp [h0])]; exact minVWeightS7Open_le15410 _ _ _ _ _ _
   by_cases hgt7 : 7 < c.t + c.q + c.r5 + c.r6 + h2
-  · rw [show minVertexWeightS7 effMaxF c h2 = squanderTarget by unfold minVertexWeightS7; dsimp
-    only; rw [ite_eq_left (Nat.blt_eq.mpr hgt7)]]; exact hle_tgt
+  · have htgt : minVertexWeightS7 effMaxF c h2 = squanderTarget := by
+      unfold minVertexWeightS7
+      dsimp only
+      rw [ite_eq_left (Nat.blt_eq.mpr hgt7)]
+    rwa [htgt]
   · by_cases hexc : 0 < c.r5 + c.r6 ∧ 6 < c.t + c.q + c.r5 + c.r6 + h2
-    · have h7f : Nat.blt 7 (c.t + c.q + c.r5 + c.r6 + h2) = false := by cases hb : Nat.blt 7 _; rfl;
-      exact absurd (Nat.blt_eq.mp hb) hgt7
-      rw [show minVertexWeightS7 effMaxF c h2 = squanderTarget by unfold minVertexWeightS7; dsimp
-        only; rw [ite_eq_right (by simp [h7f]), ite_eq_left (by simp [Nat.blt_eq, hexc.1,
-        hexc.2])]]; exact hle_tgt
-    · have h7_1 : Nat.blt 7 (c.t + c.q + c.r5 + c.r6 + h1) = false := by cases hb : Nat.blt 7 _;
-      rfl; exact absurd (Nat.blt_eq.mp hb) (by omega)
-      have h7_2 : Nat.blt 7 (c.t + c.q + c.r5 + c.r6 + h2) = false := by cases hb : Nat.blt 7 _;
-        rfl; exact absurd (Nat.blt_eq.mp hb) hgt7
-      have he_1 : (Nat.blt 0 (c.r5 + c.r6) && Nat.blt 6 (c.t + c.q + c.r5 + c.r6 + h1)) = false :=
-        by cases hb : (Nat.blt 0 (c.r5 + c.r6) && Nat.blt 6 (c.t + c.q + c.r5 + c.r6 + h1)); rfl;
-        simp only [Bool.and_eq_true, Nat.blt_eq] at hb; exact absurd ⟨hb.1, by omega⟩ hexc
-      have he_2 : (Nat.blt 0 (c.r5 + c.r6) && Nat.blt 6 (c.t + c.q + c.r5 + c.r6 + h2)) = false :=
-        by cases hb : (Nat.blt 0 (c.r5 + c.r6) && Nat.blt 6 (c.t + c.q + c.r5 + c.r6 + h2)); rfl;
-        simp only [Bool.and_eq_true, Nat.blt_eq] at hb; exact absurd hb hexc
-      have hh1 : Nat.beq h1 0 = false := by cases hb : Nat.beq h1 0; rfl; exact absurd
-        (Nat.eq_of_beq_eq_true hb) (by omega)
-      have hh2 : Nat.beq h2 0 = false := by cases hb : Nat.beq h2 0; rfl; exact absurd
-        (Nat.eq_of_beq_eq_true hb) (by omega)
+    · have h7f : Nat.blt 7 (c.t + c.q + c.r5 + c.r6 + h2) = false := by
+        exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.blt_eq.mp hb) hgt7
+      have htgt : minVertexWeightS7 effMaxF c h2 = squanderTarget := by
+        unfold minVertexWeightS7
+        dsimp only
+        rw [ite_eq_right (by simp [h7f]), ite_eq_left (by simp [Nat.blt_eq, hexc.1, hexc.2])]
+      rwa [htgt]
+    · have h7_1 : Nat.blt 7 (c.t + c.q + c.r5 + c.r6 + h1) = false := by
+        exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.blt_eq.mp hb) (by omega)
+      have h7_2 : Nat.blt 7 (c.t + c.q + c.r5 + c.r6 + h2) = false := by
+        exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.blt_eq.mp hb) hgt7
+      have he_1 : (Nat.blt 0 (c.r5 + c.r6) && Nat.blt 6 (c.t + c.q + c.r5 + c.r6 + h1)) =
+          false := by
+        apply Bool.eq_false_iff.mpr
+        intro hb
+        simp only [Bool.and_eq_true, Nat.blt_eq] at hb
+        exact absurd ⟨hb.1, by omega⟩ hexc
+      have he_2 : (Nat.blt 0 (c.r5 + c.r6) && Nat.blt 6 (c.t + c.q + c.r5 + c.r6 + h2)) =
+          false := by
+        apply Bool.eq_false_iff.mpr
+        intro hb
+        simp only [Bool.and_eq_true, Nat.blt_eq] at hb
+        exact hexc hb
+      have hh1 : Nat.beq h1 0 = false := by
+        exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.eq_of_beq_eq_true hb) (by omega)
+      have hh2 : Nat.beq h2 0 = false := by
+        exact Bool.eq_false_iff.mpr fun hb => absurd (Nat.eq_of_beq_eq_true hb) (by omega)
       unfold minVertexWeightS7; dsimp only; simp only [h7_1, h7_2, he_1, he_2, hh1, hh2,
         Bool.false_eq_true, ↓reduceIte]
       exact minVWeightS7Open_mono effMaxF c.t c.q c.r5 c.r6 _ _ (by omega) (by omega)
@@ -2107,6 +2338,7 @@ theorem dualSumOnFaceS7_eq_sum_nodup {f : List ℕ} (hnd : f.Nodup) {flen : ℕ}
       acc + (f.map fun w => if flen = 3 then sumDual3 duals w
                     else if flen = 4 then sumDual4 duals w
                     else sumDualA duals w).sum := by
+  classical
   induction duals generalizing acc with
   | nil =>
     have h3 : ∀ w, sumDual3 [] w = 0 := fun _ => rfl
@@ -2171,8 +2403,11 @@ theorem dualSumOnFaceS7_eq_sum_nodup {f : List ℕ} (hnd : f.Nodup) {flen : ℕ}
           · by_cases hvtl : v ∈ tl
             · have hmem : v ∈ a :: tl := List.mem_cons_of_mem _ hvtl
               simp [hpk, hva, hvtl, hmem]; omega
-            · have hnc : v ∉ a :: tl := fun h => by rcases List.mem_cons.mp h with rfl | h2; exact
-              hva rfl; exact hvtl h2
+            · have hnc : v ∉ a :: tl := by
+                intro h
+                rcases List.mem_cons.mp h with rfl | h2
+                · exact hva rfl
+                · exact hvtl h2
               simp [hpk, hva, hvtl, hnc]
         · simp [hpk]
     have hsplit_cond :
@@ -2189,9 +2424,7 @@ theorem dualSumOnFaceS7_eq_sum_nodup {f : List ℕ} (hnd : f.Nodup) {flen : ℕ}
     · have hcf : ((if Nat.beq kind 0 = true then true else if Nat.beq kind 1 = true then Nat.beq
       flen 3 else Nat.ble flen 4) &&
           natContains v f) = false := by
-        cases hb : ((if Nat.beq kind 0 = true then true else if Nat.beq kind 1 = true then Nat.beq
-          flen 3 else Nat.ble flen 4) &&
-          natContains v f); rfl; exact absurd (hsplit_cond.mp hb) hc
+        exact Bool.eq_false_iff.mpr fun hb => hc (hsplit_cond.mp hb)
       simp only [hcf, Bool.false_eq_true, ↓reduceIte]
       rw [ih, hfn_cons, hmap_add f hnd, ite_eq_right hc]; omega
 theorem unpackMaskDualsS7_bounds (v0 fuel mask : ℕ) :

@@ -409,7 +409,7 @@ private theorem ea3_c1_deriv (x : ℝ) (hx : x ≠ 0) :
 real interval `P` containing `2` on which `x ≠ 0` and `4 - x ≠ 0`, the
 one-variable arctan identity
 `-π/2 - 2·arctan(1 - c/2) + 2·arctan((4 - c)/c) = 0` holds. -/
-theorem ea3_derivative_wrt_c1 (P : Set ℝ) (hP : Convex ℝ P) (h2 : (2:ℝ) ∈ P)
+theorem ea3_derivative_wrt_c1 (P : Set ℝ) (hP : Convex ℝ P) (h2 : (2 : ℝ) ∈ P)
     (hne : ∀ x ∈ P, x ≠ 0 ∧ 4 - x ≠ 0) (c : ℝ) (hc : c ∈ P) :
     -Real.pi / 2 - 2 * Real.arctan (1 - c / 2)
         + 2 * Real.arctan ((4 - c) / c) = 0 := by
@@ -444,7 +444,7 @@ theorem ea3_euler_triangle_convex (b c : ℝ) :
     have hv1 : v = 1 - u := by linarith
     rw [hv1]
     simp only [smul_eq_mul]
-    show 0 < upsX (u * x + (1 - u) * y) b c - (u * x + (1 - u) * y) * b * c
+    change 0 < upsX (u * x + (1 - u) * y) b c - (u * x + (1 - u) * y) * b * c
     have hkey : upsX (u * x + (1 - u) * y) b c - (u * x + (1 - u) * y) * b * c
         = u * (upsX x b c - x * b * c) + (1 - u) * (upsX y b c - y * b * c)
           + u * (1 - u) * (x - y) ^ 2 := by
@@ -629,7 +629,7 @@ private theorem ea4_ups4_unit (x : ℝ) : upsX (1:ℝ) 1 x = x * (4 - x) := by
   simp only [upsX]; ring
 
 /-- From `0 < ups_x 1 1 x` read off `0 < x < 4` (both factors of `x(4-x)`). -/
-private theorem ea4_unit_lt4 {x : ℝ} (h : 0 < upsX (1:ℝ) 1 x) : 0 < x ∧ x < 4 := by
+private theorem ea4_unit_lt4 {x : ℝ} (h : 0 < upsX (1 : ℝ) 1 x) : 0 < x ∧ x < 4 := by
   rw [ea4_ups4_unit x] at h
   rcases lt_trichotomy x 0 with hx | hx | hx
   · exfalso
@@ -811,7 +811,7 @@ i.e. the `x1 = x2 = x3 = 1` box.  Noncollinearity comes from `0 < delta_x`
 theorem ea4_euler_angle_sum_rescal (v0 v1 v2 v3 : V3) (x4 x5 x6 : ℝ)
     (e4 : dist v2 v3 ^ 2 = x4) (e5 : dist v1 v3 ^ 2 = x5) (e6 : dist v1 v2 ^ 2 = x6)
     (h1 : dist v0 v1 = 1) (h2 : dist v0 v2 = 1) (h3 : dist v0 v3 = 1)
-    (hd : 0 < deltaX (1:ℝ) 1 1 x4 x5 x6) :
+    (hd : 0 < deltaX (1 : ℝ) 1 1 x4 x5 x6) :
     dihV v0 v1 v2 v3 + dihV v0 v2 v3 v1 + dihV v0 v3 v1 v2 - Real.pi
       = Real.pi - 2 * atn2 (Real.sqrt (deltaX (1:ℝ) 1 1 x4 x5 x6))
           (2 * ea4_eulerP v0 v1 v2 v3) := by

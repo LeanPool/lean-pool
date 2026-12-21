@@ -39,7 +39,7 @@ private theorem ea1_solEulerXDivSqrtdelta_eq (x1 x2 x3 x4 x5 x6 : ℝ)
     solEulerXDivSqrtdelta x1 x2 x3 x4 x5 x6 =
       matan (deltaX x1 x2 x3 x4 x5 x6 / (4 * ea1_eulerAX x1 x2 x3 x4 x5 x6 ^ 2)) /
         ea1_eulerAX x1 x2 x3 x4 x5 x6 := by
-  show matan (deltaX x1 x2 x3 x4 x5 x6 /
+  change matan (deltaX x1 x2 x3 x4 x5 x6 /
       (4 * (Real.sqrt (x1 * x2 * x3) + Real.sqrt x1 * (x2 + x3 - x4) / 2 +
         Real.sqrt x2 * (x1 + x3 - x5) / 2 + Real.sqrt x3 * (x1 + x2 - x6) / 2) ^ 2)) /
     (Real.sqrt (x1 * x2 * x3) + Real.sqrt x1 * (x2 + x3 - x4) / 2 +
@@ -316,9 +316,10 @@ theorem ea2_upsX_pos_iff (a b c : V3) :
   rw [hups, ea2_collinear3_iff_cross, mul_pos_iff_of_pos_left (by norm_num : (0 : ℝ) < 4),
     show (crossProduct f g) ⬝ᵥ (crossProduct f g) = ‖(WithLp.toLp 2 (crossProduct f g) : V3)‖ ^ 2
       from (norm_sq_eq_dot _).symm, sq_pos_iff, norm_ne_zero_iff]
-  exact ⟨fun h hz => h (by change WithLp.toLp 2 (crossProduct (b - a).ofLp (c - a).ofLp) = 0; rw
-    [hz]; rfl),
-    fun h hz => h (congrArg WithLp.ofLp hz)⟩
+  refine ⟨fun h hz => h ?_, fun h hz => h (congrArg WithLp.ofLp hz)⟩
+  change WithLp.toLp 2 (crossProduct (b - a).ofLp (c - a).ofLp) = 0
+  rw [hz]
+  rfl
 
 /-! ## Private `atn2` branch lemmas and `arccos ↔ atn2` bridge -/
 
@@ -502,18 +503,24 @@ theorem ea2_dihV_dih_x (v0 v1 v2 v3 : V3)
   have e03 : x03 = b2 ⬝ᵥ b2 := ea2_dist_sq v0 v3
   have e12 : x12 = x02 + x01 - 2 * AC := by
     have : dist v1 v2 ^ 2 = ((b1 - b3 : V3) : Fin 3 → ℝ) ⬝ᵥ ((b1 - b3 : V3) : Fin 3 → ℝ) := by
-      rw [ea2_dist_sq]; exact congrArg (fun z : V3 => z ⬝ᵥ z) (show v2 - v1 = b1 - b3 by simp only
-        [b1, b3]; abel)
+      rw [ea2_dist_sq]
+      exact congrArg (fun z : V3 => z ⬝ᵥ z) (show v2 - v1 = b1 - b3 by
+        simp only [b1, b3]
+        abel)
     exact this.trans ((ea2_dmix b1 b3).trans (by rw [e02, e01]))
   have e13 : x13 = x03 + x01 - 2 * BC := by
     have : dist v1 v3 ^ 2 = ((b2 - b3 : V3) : Fin 3 → ℝ) ⬝ᵥ ((b2 - b3 : V3) : Fin 3 → ℝ) := by
-      rw [ea2_dist_sq]; exact congrArg (fun z : V3 => z ⬝ᵥ z) (show v3 - v1 = b2 - b3 by simp only
-        [b2, b3]; abel)
+      rw [ea2_dist_sq]
+      exact congrArg (fun z : V3 => z ⬝ᵥ z) (show v3 - v1 = b2 - b3 by
+        simp only [b2, b3]
+        abel)
     exact this.trans ((ea2_dmix b2 b3).trans (by rw [e03, e01]))
   have e23 : x23 = x02 + x03 - 2 * AB := by
     have : dist v2 v3 ^ 2 = ((b1 - b2 : V3) : Fin 3 → ℝ) ⬝ᵥ ((b1 - b2 : V3) : Fin 3 → ℝ) := by
-      rw [ea2_dist_sq']; exact congrArg (fun z : V3 => z ⬝ᵥ z) (show v2 - v3 = b1 - b2 by simp only
-        [b1, b2]; abel)
+      rw [ea2_dist_sq']
+      exact congrArg (fun z : V3 => z ⬝ᵥ z) (show v2 - v3 = b1 - b2 by
+        simp only [b1, b2]
+        abel)
     exact this.trans ((ea2_dmix b1 b2).trans (by rw [e02, e03]))
   have hu1eq : upsX x01 x02 x12 = 4 * (x01 * x02 - AC * AC) := by rw [e12]; simp only [upsX]; ring
   have hu2eq : upsX x01 x03 x13 = 4 * (x01 * x03 - BC * BC) := by rw [e13]; simp only [upsX]; ring

@@ -50,18 +50,30 @@ lemma dot3_eq_dotProduct (a b : V3) :
 
 lemma dot3_comm (a b : V3) : dot3 a b = dot3 b a := by unfold dot3; ring
 lemma dot3_self (a : V3) : dot3 a a = ‖a‖ ^ 2 := by rw [norm_sq_v3]; unfold dot3; ring
-lemma dot3_smul_left (t : ℝ) (a b : V3) : dot3 (t • a) b = t * dot3 a b := by unfold dot3; simp
-  [PiLp.smul_apply]; ring
-lemma dot3_smul_right (t : ℝ) (a b : V3) : dot3 a (t • b) = t * dot3 a b := by unfold dot3; simp
-  [PiLp.smul_apply]; ring
-lemma dot3_add_left (a₁ a₂ b : V3) : dot3 (a₁ + a₂) b = dot3 a₁ b + dot3 a₂ b := by unfold dot3;
-  simp [PiLp.add_apply]; ring
-lemma dot3_add_right (a b₁ b₂ : V3) : dot3 a (b₁ + b₂) = dot3 a b₁ + dot3 a b₂ := by unfold dot3;
-  simp [PiLp.add_apply]; ring
-lemma dot3_sub_left (a₁ a₂ b : V3) : dot3 (a₁ - a₂) b = dot3 a₁ b - dot3 a₂ b := by unfold dot3;
-  simp [PiLp.sub_apply]; ring
-lemma dot3_sub_right (a b₁ b₂ : V3) : dot3 a (b₁ - b₂) = dot3 a b₁ - dot3 a b₂ := by unfold dot3;
-  simp [PiLp.sub_apply]; ring
+lemma dot3_smul_left (t : ℝ) (a b : V3) : dot3 (t • a) b = t * dot3 a b := by
+  unfold dot3
+  simp only [PiLp.smul_apply]
+  ring
+lemma dot3_smul_right (t : ℝ) (a b : V3) : dot3 a (t • b) = t * dot3 a b := by
+  unfold dot3
+  simp only [PiLp.smul_apply]
+  ring
+lemma dot3_add_left (a₁ a₂ b : V3) : dot3 (a₁ + a₂) b = dot3 a₁ b + dot3 a₂ b := by
+  unfold dot3
+  simp only [PiLp.add_apply]
+  ring
+lemma dot3_add_right (a b₁ b₂ : V3) : dot3 a (b₁ + b₂) = dot3 a b₁ + dot3 a b₂ := by
+  unfold dot3
+  simp only [PiLp.add_apply]
+  ring
+lemma dot3_sub_left (a₁ a₂ b : V3) : dot3 (a₁ - a₂) b = dot3 a₁ b - dot3 a₂ b := by
+  unfold dot3
+  simp only [PiLp.sub_apply]
+  ring
+lemma dot3_sub_right (a b₁ b₂ : V3) : dot3 a (b₁ - b₂) = dot3 a b₁ - dot3 a b₂ := by
+  unfold dot3
+  simp only [PiLp.sub_apply]
+  ring
 
 lemma cross3_zero_apply (a b : V3) : (cross3 a b).ofLp 0 = a.ofLp 1 * b.ofLp 2 - a.ofLp 2 * b.ofLp 1
   := rfl
@@ -75,12 +87,15 @@ lemma cross3_anticomm (a b : V3) : cross3 b a = -(cross3 a b) := by ext i; fin_c
 lemma cross3_self (a : V3) : cross3 a a = 0 := by ext i; fin_cases i <;> simp [cross3] <;> ring
 lemma cross3_smul_left (t : ℝ) (a b : V3) : cross3 (t • a) b = t • cross3 a b := by ext i; fin_cases
   i <;> simp [cross3, PiLp.smul_apply] <;> ring
-lemma cross3_smul_right (t : ℝ) (a b : V3) : cross3 a (t • b) = t • cross3 a b := by ext i;
+lemma cross3_smul_right (t : ℝ) (a b : V3) : cross3 a (t • b) = t • cross3 a b := by
+  ext i
   fin_cases i <;> simp [cross3, PiLp.smul_apply] <;> ring
 lemma dot3_cross3_left (a b : V3) : dot3 a (cross3 a b) = 0 := by unfold dot3; simp [cross3]; ring
 lemma dot3_cross3_right (a b : V3) : dot3 b (cross3 a b) = 0 := by unfold dot3; simp [cross3]; ring
 lemma det3_cyclic (a b c : V3) : det3 a b c = det3 b c a := by unfold det3 dot3; simp [cross3]; ring
-lemma det3_swap (a b c : V3) : det3 a c b = -(det3 a b c) := by unfold det3 dot3; simp [cross3];
+lemma det3_swap (a b c : V3) : det3 a c b = -(det3 a b c) := by
+  unfold det3 dot3
+  simp [cross3]
   ring
 lemma det3_smul_left (t : ℝ) (a b c : V3) : det3 (t • a) b c = t * det3 a b c := dot3_smul_left t a
   (cross3 b c)
@@ -91,7 +106,10 @@ lemma det3_smul_right (t : ℝ) (a b c : V3) : det3 a b (t • c) = t * det3 a b
 lemma det3_add_left (a₁ a₂ b c : V3) : det3 (a₁ + a₂) b c = det3 a₁ b c + det3 a₂ b c :=
   dot3_add_left a₁ a₂ (cross3 b c)
 lemma det3_self_left (a b : V3) : det3 a a b = 0 := dot3_cross3_left a b
-lemma det3_self_right (a b : V3) : det3 a b b = 0 := by unfold det3; rw [cross3_self]; unfold dot3;
+lemma det3_self_right (a b : V3) : det3 a b b = 0 := by
+  unfold det3
+  rw [cross3_self]
+  unfold dot3
   simp
 
 /-- Lagrange's cross-product norm identity: `4 * ‖a × b‖^2 = upsX (‖a‖^2) (‖b‖^2) (dist a b ^ 2)`.
@@ -153,8 +171,9 @@ theorem dihTri_eq_atn2_of_det3_nonneg {a b c : V3} (hdet : 0 ≤ det3 a b c) :
 /-- `atn2` is invariant under scaling both arguments by `t > 0`. -/
 lemma atn2_mul_pos {t x y : ℝ} (ht : 0 < t) : atn2 (t * x) (t * y) = atn2 x y := by
   unfold atn2
-  have h1 : (|t * y| < t * x) ↔ (|y| < x) := by rw [abs_mul, abs_of_pos ht]; exact
-    mul_lt_mul_iff_right₀ ht
+  have h1 : (|t * y| < t * x) ↔ (|y| < x) := by
+    rw [abs_mul, abs_of_pos ht]
+    exact mul_lt_mul_iff_right₀ ht
   have h2 : (0 < t * y) ↔ (0 < y) := mul_pos_iff_of_pos_left ht
   have h3 : (t * y < 0) ↔ (y < 0) := ⟨fun h => by nlinarith, fun h => by nlinarith⟩
   simp only [h1, h2, h3, mul_div_mul_left _ _ ht.ne']
@@ -198,15 +217,16 @@ private lemma dihTri_smul_bc {t : ℝ} (ht : 0 < t) (a b c : V3) :
     · obtain ⟨h1, h2⟩ := h a c b (by rw [det3_swap]; linarith)
       exact ⟨by simpa [dihTri_sym] using h2, by simpa [dihTri_sym] using h1⟩
   intro x y z hdet
-  refine ⟨?_, ?_⟩ <;>
-    rw [dihTri_eq_atn2_of_det3_nonneg (by first | (rw [det3_smul_mid]; positivity) | (rw
-      [det3_smul_right]; positivity)),
-      dihTri_eq_atn2_of_det3_nonneg hdet]
-  · rw [det3_smul_mid, cross3_smul_right, dot3_smul_left,
+  have hmid : 0 ≤ det3 x (t • y) z := by rw [det3_smul_mid]; positivity
+  have hright : 0 ≤ det3 x y (t • z) := by rw [det3_smul_right]; positivity
+  refine ⟨?_, ?_⟩
+  · rw [dihTri_eq_atn2_of_det3_nonneg hmid, dihTri_eq_atn2_of_det3_nonneg hdet,
+      det3_smul_mid, cross3_smul_right, dot3_smul_left,
       show 4 * ‖x‖ * (t * det3 x y z) = t * (4 * ‖x‖ * det3 x y z) by ring,
       show -(4 * (t * dot3 (cross3 x y) (cross3 x z))) = t * (-(4 * dot3 (cross3 x y) (cross3 x z)))
         by ring, atn2_mul_pos ht]
-  · rw [det3_smul_right, cross3_smul_right, dot3_smul_right,
+  · rw [dihTri_eq_atn2_of_det3_nonneg hright, dihTri_eq_atn2_of_det3_nonneg hdet,
+      det3_smul_right, cross3_smul_right, dot3_smul_right,
       show 4 * ‖x‖ * (t * det3 x y z) = t * (4 * ‖x‖ * det3 x y z) by ring,
       show -(4 * (t * dot3 (cross3 x y) (cross3 x z))) = t * (-(4 * dot3 (cross3 x y) (cross3 x z)))
         by ring, atn2_mul_pos ht]
@@ -232,11 +252,12 @@ theorem pi_div_two_add_atn2_eq_arccos {x y : ℝ} (hx : 0 ≤ x) (hpos : 0 < x ^
       have hden : Real.sqrt (1 + (-y / x) ^ 2) = r / x := by
         rw [← Real.sqrt_sq (div_pos hr hxpos).le, div_pow, div_pow, hr2]; congr 1; field_simp
           [hxpos.ne']
-      refine ⟨⟨by linarith [Real.neg_pi_div_two_lt_arctan (-y / x)], by linarith
-        [Real.arctan_lt_pi_div_two (-y / x)]⟩, ?_⟩
-      rw [Real.cos_add, Real.cos_pi_div_two, Real.sin_pi_div_two, zero_mul, one_mul, zero_sub,
-        Real.sin_arctan, hden]
-      field_simp [hxpos.ne', hr.ne']
+      refine ⟨⟨?_, ?_⟩, ?_⟩
+      · linarith [Real.neg_pi_div_two_lt_arctan (-y / x)]
+      · linarith [Real.arctan_lt_pi_div_two (-y / x)]
+      · rw [Real.cos_add, Real.cos_pi_div_two, Real.sin_pi_div_two, zero_mul, one_mul, zero_sub,
+          Real.sin_arctan, hden]
+        field_simp [hxpos.ne', hr.ne']
     · have hyneg : y < 0 := by linarith
       have hden : Real.sqrt (1 + (x / -y) ^ 2) = r / (-y) := by
         rw [← Real.sqrt_sq (div_pos hr h2).le, div_pow, div_pow, hr2]; congr 1
@@ -247,8 +268,9 @@ theorem pi_div_two_add_atn2_eq_arccos {x y : ℝ} (hx : 0 ≤ x) (hpos : 0 < x ^
         by ring,
           Real.cos_pi_sub, Real.cos_arctan, hden]; field_simp [hyneg.ne', hr.ne']
     · have hypos : 0 < y := by linarith
-      have ha1 : Real.arctan (x / -y) ≤ 0 := by rw [← Real.arctan_zero]; exact Real.arctan_mono
-        (div_nonpos_of_nonneg_of_nonpos hx h3.le)
+      have ha1 : Real.arctan (x / -y) ≤ 0 := by
+        rw [← Real.arctan_zero]
+        exact Real.arctan_mono (div_nonpos_of_nonneg_of_nonpos hx h3.le)
       have hden : Real.sqrt (1 + (x / -y) ^ 2) = r / y := by
         rw [← Real.sqrt_sq (div_pos hr hypos).le, div_pow, div_pow, hr2]; congr 1; field_simp
           [hypos.ne']; ring
@@ -287,7 +309,8 @@ theorem dihTri_eq_arccos {a b c : V3}
   · rw [← dihTri_sym a b c, hsym_apply a c b (by rw [det3_swap]; linarith) hac hab,
         dot3_comm, mul_comm ‖cross3 a c‖ ‖cross3 a b‖]
 
-private lemma cos_sin_dihTri_of_det_nn {a b c : V3}
+/-- The cosine and sine of the sector when its scalar triple product is nonnegative. -/
+lemma cos_sin_dihTri_of_det_nn {a b c : V3}
     (hab : 0 < ‖cross3 a b‖) (hac : 0 < ‖cross3 a c‖) (hdet : 0 ≤ det3 a b c) :
     Real.cos (dihTri a b c) = dot3 (cross3 a b) (cross3 a c) / (‖cross3 a b‖ * ‖cross3 a c‖) ∧
     Real.sin (dihTri a b c) = (‖a‖ * det3 a b c) / (‖cross3 a b‖ * ‖cross3 a c‖) := by
@@ -308,8 +331,8 @@ private lemma cos_sin_dihTri_of_det_nn {a b c : V3}
   have hsin2 : Real.sin (dihTri a b c) ^ 2 = ((‖a‖ * det3 a b c) / (‖cross3 a b‖ * ‖cross3 a c‖)) ^
     2 := by
     rw [Real.sin_sq, hc, div_pow, div_pow]; field_simp [hab.ne', hac.ne']; linarith
-  exact ⟨hc, by nlinarith [show 0 ≤ (‖a‖ * det3 a b c) / (‖cross3 a b‖ * ‖cross3 a c‖) by
-    positivity]⟩
+  have hratio : 0 ≤ (‖a‖ * det3 a b c) / (‖cross3 a b‖ * ‖cross3 a c‖) := by positivity
+  exact ⟨hc, by nlinarith [hratio]⟩
 
 theorem dihTri_add_of_det3_nonneg {a b c d : V3}
     (_ha : 0 < ‖a‖) (hab : 0 < ‖cross3 a b‖) (hac : 0 < ‖cross3 a c‖) (had : 0 < ‖cross3 a d‖)
@@ -439,6 +462,13 @@ theorem continuous_cross3 : Continuous (fun p : V3 × V3 => cross3 p.1 p.2) := b
   refine (PiLp.continuous_toLp 2 (fun _ : Fin 3 => ℝ)).comp (continuous_pi_iff.mpr fun i => ?_)
   have hc : ∀ (j : Fin 3), Continuous (fun x : V3 => x.ofLp j) := fun j => (EuclideanSpace.proj
     j).continuous
-  fin_cases i <;> simp <;> fun_prop
+  fin_cases i
+  · simp only [Fin.isValue, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta, Matrix.cons_val_zero]
+    fun_prop
+  · simp only [Fin.isValue, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.mk_one, Matrix.cons_val_one,
+      Matrix.cons_val_zero]
+    fun_prop
+  · simp only [Fin.isValue, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.reduceFinMk, Matrix.cons_val]
+    fun_prop
 
 end Kepler.Text.Local.PentHexDirect

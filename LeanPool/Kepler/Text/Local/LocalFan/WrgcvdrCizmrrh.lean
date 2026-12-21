@@ -22,20 +22,21 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text.Fan Set
 
 noncomputable instance (priority := 0) dartDecEq3 : DecidableEq (V3 × V3) :=
   fun a b => instDecidableEqProd a b
 
 def orbitF_p3 {α : Type*} (f : α → α) (x : α) : Set α := {y | ∃ n : ℕ, f^[n] x = y}
 
-noncomputable def azimCycle_p3 (W : Set V3) (v w p : V3) : V3 :=
-  if W ⊆ {p} then p
-  else
-    Classical.epsilon fun u : V3 => u ≠ p ∧ u ∈ W ∧ ∀ q ∈ W, q ≠ p →
-      azim v w p u < azim v w p q ∨
-        azim v w p u = azim v w p q ∧
-          ‖projection (u - v) (w - v)‖ ≤ ‖projection (q - v) (w - v)‖
+noncomputable def azimCycle_p3 (W : Set V3) (v w p : V3) : V3 := by
+  classical
+  exact if W ⊆ {p} then p
+    else
+      Classical.epsilon fun u : V3 => u ≠ p ∧ u ∈ W ∧ ∀ q ∈ W, q ≠ p →
+        azim v w p u < azim v w p q ∨
+          azim v w p u = azim v w p q ∧
+            ‖projection (u - v) (w - v)‖ ≤ ‖projection (q - v) (w - v)‖
 
 def hasOrders_p3 {α : Type*} (f : α → α) (k : ℕ) : Prop :=
   (∀ i, 0 < i → i < k → ¬(f^[i] = id)) ∧ f^[k] = id
@@ -61,19 +62,25 @@ def dartsOfHyp_p3 {α : Type*} (E : Set (Set α)) (V : Set α) : Set (α × α) 
   ordPairs_p3 E ∪ selfPairs_p3 E V
 
 noncomputable def eeOfHyp_p3 (_x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
-    V3 × V3 :=
-  if d ∈ dartsOfHyp_p3 E V then (d.2, d.1) else d
+    V3 × V3 := by
+  classical
+  exact if d ∈ dartsOfHyp_p3 E V then (d.2, d.1) else d
+
 
 noncomputable def nnOfHyp_p3 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
-    V3 × V3 :=
-  if d ∈ dartsOfHyp_p3 E V then (d.1, azimCycle_p3 (EE_p3 d.1 E) x d.1 d.2) else d
+    V3 × V3 := by
+  classical
+  exact if d ∈ dartsOfHyp_p3 E V then (d.1, azimCycle_p3 (EE_p3 d.1 E) x d.1 d.2) else d
+
 
 noncomputable def ivsAzimCycle_p3 (W : Set V3) (v0 v w : V3) : V3 :=
   if W = ∅ then w else Classical.epsilon fun x => x ∈ W ∧ azimCycle_p3 W v0 v x = w
 
 noncomputable def ffOfHyp_p3 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
-    V3 × V3 :=
-  if d ∈ dartsOfHyp_p3 E V then (d.2, ivsAzimCycle_p3 (EE_p3 d.2 E) x d.2 d.1) else d
+    V3 × V3 := by
+  classical
+  exact if d ∈ dartsOfHyp_p3 E V then (d.2, ivsAzimCycle_p3 (EE_p3 d.2 E) x d.2 d.1) else d
+
 
 noncomputable def HYP_p3 (x : V3) (V : Set V3) (E : Set (Set V3)) :
     Set (V3 × V3) × ((V3 × V3 → V3 × V3) × ((V3 × V3 → V3 × V3) × (V3 × V3 → V3 × V3))) :=
@@ -146,7 +153,7 @@ theorem FST_SND_FORM_OF_4_TUPLE {α β γ δ : Type*} {X : α × β × γ × δ}
     (X.1 = D ∧ X.2.1 = e ∧ X.2.2.1 = n ∧ X.2.2.2 = f) ↔ X = (D, e, n, f) := by
   rcases X with ⟨a, b, c, d⟩; simp
 
-theorem SPEC_HY_ELEMS {α : Type*} [DecidableEq α]
+theorem SPEC_HY_ELEMS {α : Type*}
     (X : Finset α × Equiv.Perm α × Equiv.Perm α × Equiv.Perm α)
     (D : Finset α) (e n f : Equiv.Perm α) :
     (X.1 = D ∧ X.2.1 = e ∧ X.2.2.1 = n ∧ X.2.2.2 = f) ↔ X = (D, e, n, f) :=
@@ -168,7 +175,7 @@ theorem IN_DARTS_HYP_IMP_FST_SND_IN_V {E : Set (Set V3)} {V : Set V3}
 
 theorem V_IN_DARTS_IMP_SWICH_SO_DO {α : Type*} {E : Set (Set α)} {V : Set α}
     {v : α × α} (h : v ∈ dartsOfHyp_p3 E V) : (v.2, v.1) ∈ dartsOfHyp_p3 E V :=
-  h.elim (fun h => Or.inl (by show {v.2, v.1} ∈ E; rwa [Set.pair_comm]))
+  h.elim (fun h => Or.inl (by change {v.2, v.1} ∈ E; rwa [Set.pair_comm]))
     fun h => Or.inr ⟨h.1.symm, h.1 ▸ h.2.1, h.1 ▸ h.2.2⟩
 
 theorem V_IN_DARTS_IFF_SWICH_SO_DO {α : Type*} {E : Set (Set α)} {V : Set α}
@@ -227,8 +234,8 @@ theorem IN_E_IFF_IN_ORD_E {α : Type*} {E : Set (Set α)} (a b : α) :
 
 theorem IN_ORD_E_IFF_SWITCH_TOO {α : Type*} {E : Set (Set α)} (x : α × α) :
     x ∈ ordPairs_p3 E ↔ (x.2, x.1) ∈ ordPairs_p3 E :=
-  ⟨fun h => by show {x.2, x.1} ∈ E; rwa [Set.pair_comm],
-   fun h => by show {x.1, x.2} ∈ E; rwa [Set.pair_comm]⟩
+  ⟨fun h => by change {x.2, x.1} ∈ E; rwa [Set.pair_comm],
+   fun h => by change {x.1, x.2} ∈ E; rwa [Set.pair_comm]⟩
 
 theorem UNI_E_IMP_EE_EQ_SET_OF_EDGE {E : Set (Set V3)} {V : Set V3}
     (h : ⋃₀ E ⊆ V) (v : V3) : EE_p3 v E = setOfEdge v V E :=
@@ -246,8 +253,10 @@ theorem IN_V_OF_FAN_EXISTS_DART {E : Set (Set V3)} {V : Set V3} (hsub : ⋃₀ E
   · obtain ⟨w, hw⟩ := hex; exact ⟨w, hsub ⟨_, hw, by simp⟩, Or.inl hw⟩
   · exact ⟨u, hu, Or.inr ⟨rfl, hu, Set.eq_empty_iff_forall_notMem.mpr fun w hw => hex ⟨w, hw⟩⟩⟩
 
-noncomputable def chooseNdPoint_p3 (u : V3) (E : Set (Set V3)) (V : Set V3) : V3 :=
-  if h : ⋃₀ E ⊆ V ∧ u ∈ V then Classical.choose (IN_V_OF_FAN_EXISTS_DART h.1 h.2) else u
+noncomputable def chooseNdPoint_p3 (u : V3) (E : Set (Set V3)) (V : Set V3) : V3 := by
+  classical
+  exact if h : ⋃₀ E ⊆ V ∧ u ∈ V then Classical.choose (IN_V_OF_FAN_EXISTS_DART h.1 h.2) else u
+
 
 theorem choose_nd_point (u : V3) (E : Set (Set V3)) (V : Set V3) (h1 : ⋃₀ E ⊆ V)
     (h2 : u ∈ V) :
@@ -276,7 +285,7 @@ theorem FINITE_OF_N_FIRST_ELMS {α : Type*} (f : α → α) (k : ℕ) (x : α) :
     {y : α | ∃ n < k, f^[n] x = y}.Finite :=
   FINITENESS_OF_K_FIRST_ELMS (fun n => f^[n] x) k
 
-theorem CARD_INSERT_GE_AND_LE {α : Type*} (s : Finset α) (x : α) :
+theorem CARD_INSERT_GE_AND_LE {α : Type*} [DecidableEq α] (s : Finset α) (x : α) :
     s.card ≤ (insert x s).card ∧ (insert x s).card ≤ s.card + 1 :=
   ⟨Finset.card_le_card (Finset.subset_insert _ _), Finset.card_insert_le x s⟩
 
@@ -295,9 +304,10 @@ theorem HAVING_ORDERS_K_IMP_CARD_ORBIT_LE_K {α : Type*} {f : α → α} {k : �
 theorem CARD_LE_K_OF_SET_K_FIRST_ELMS {α : Type*} (f : ℕ → α) (k : ℕ) :
     Set.ncard (f '' {n : ℕ | n < k}) ≤ k := CARD_K_FIRST_ELMS_LE_K f k
 
-theorem CARD_K_ELMS_EQ_K_IMP_ALL_DISTINCT {α : Type*} [DecidableEq α] (f : ℕ → α)
+theorem CARD_K_ELMS_EQ_K_IMP_ALL_DISTINCT {α : Type*} (f : ℕ → α)
     (k : ℕ) (h : Set.ncard (f '' {n : ℕ | n < k}) = k) :
     ∀ i j, i < k → j < k → i ≠ j → f i ≠ f j := by
+  classical
   have hEq : (f '' {n : ℕ | n < k}) = f '' (Finset.range k : Set ℕ) := by ext; simp
   rw [hEq] at h
   have hinj : Set.InjOn f ((Finset.range k : Finset ℕ) : Set ℕ) :=
@@ -305,7 +315,7 @@ theorem CARD_K_ELMS_EQ_K_IMP_ALL_DISTINCT {α : Type*} [DecidableEq α] (f : ℕ
       Finset.card_range])
   exact fun i j hi hj hij hfe => hij (hinj (by simpa using hi) (by simpa using hj) hfe)
 
-theorem CARD_ITER_K_EK_IMP_DIST {α : Type*} [DecidableEq α] (f : α → α) (x : α) (k : ℕ)
+theorem CARD_ITER_K_EK_IMP_DIST {α : Type*} (f : α → α) (x : α) (k : ℕ)
     (h : Set.ncard ((fun n => f^[n] x) '' {n : ℕ | n < k}) = k) :
     ∀ i j, i < k → j < k → i ≠ j → f^[i] x ≠ f^[j] x :=
   CARD_K_ELMS_EQ_K_IMP_ALL_DISTINCT (fun n => f^[n] x) k h
@@ -330,7 +340,8 @@ theorem HAS_ORDK_IN_ORBIT_IMP_SAME_ORBIT {α : Type*} {f : α → α} {k : ℕ}
 theorem TOW_BIJS_IMP_BIJ_BETWEEN_FIRST {α β γ : Type*} {f : β → α} {g : γ → α}
     {S1 : Set β} {S2 : Set γ} {V : Set α}
     {aa : γ} (hf : Set.BijOn f S1 V) (hg : Set.BijOn g S2 V) (ff : β → γ)
-    (hff : ∀ x, ff x = if h : ∃ a : γ, a ∈ S2 ∧ f x = g a then h.choose else aa) :
+    (hff : ∀ x, ff x = @dite γ (∃ a : γ, a ∈ S2 ∧ f x = g a)
+      (Classical.propDecidable _) (fun h => h.choose) (fun _ => aa)) :
     Set.BijOn ff S1 S2 := by
   have hkey : ∀ x ∈ S1, ff x ∈ S2 ∧ f x = g (ff x) := fun x hx => by
     obtain ⟨a, ha2, hga⟩ := hg.surjOn (hf.mapsTo hx)
@@ -353,19 +364,21 @@ theorem SURJ_IMP_S2_EQ_IMAGE_S1 {α β : Type*} {f : α → β} {S1 : Set α} {S
 theorem ITER_FIXPOINT2 {α : Type*} {f : α → α} {x : α} (h : f x = x) (n : ℕ) :
     f^[n] x = x := Function.iterate_fixed h n
 
-theorem EXISTS_SMALLEST_ELMS {α : Type*} [DecidableEq α] (ll : α → α → Prop)
+theorem EXISTS_SMALLEST_ELMS {α : Type*} (ll : α → α → Prop)
     (W : Set α) (hfin : W.Finite) (hne : W ≠ ∅)
     (hconn : ∀ x y : α, ll x y ∨ ll y x)
     (htrans : ∀ x y z : α, ll x y → ll y z → ll x z) :
     ∃ v ∈ W, ∀ w ∈ W, ll v w := by
+  classical
   have haux : ∀ s : Finset α, s.Nonempty → ∃ v ∈ s, ∀ w ∈ s, ll v w := by
     intro s; induction s using Finset.induction_on with
     | empty => intro h; exact absurd h (by simp)
     | insert a s ha ih =>
       intro _
       rcases s.eq_empty_or_nonempty with rfl | hs
-      · exact ⟨a, by simp, fun w hw => by rw [Finset.mem_singleton.mp hw]; exact (hconn a a).elim id
-        id⟩
+      · refine ⟨a, by simp, fun w hw => ?_⟩
+        have hw' : w = a := by simpa using hw
+        exact hw'.symm ▸ (hconn a a).elim id id
       · obtain ⟨v, hv, hvall⟩ := ih hs
         rcases hconn a v with hav | hva
         · exact ⟨a, by simp, fun w hw => (Finset.mem_insert.mp hw).elim
@@ -373,7 +386,7 @@ theorem EXISTS_SMALLEST_ELMS {α : Type*} [DecidableEq α] (ll : α → α → P
               h))⟩
         · exact ⟨v, Finset.mem_insert_of_mem hv, fun w hw => (Finset.mem_insert.mp hw).elim
             (fun h => h ▸ hva) (hvall w)⟩
-  obtain ⟨v, hv, hvall⟩ := haux hfin.toFinset (by simpa [Set.ne_empty_iff_nonempty] using hne)
+  obtain ⟨v, hv, hvall⟩ := haux hfin.toFinset (by simpa [Set.nonempty_iff_ne_empty] using hne)
   exact ⟨v, by simpa using hv, fun w hw => hvall w (by simpa using hw)⟩
 
 /-! ## `azim_cycle` kit, `ivs_azim_cycle`, and projection lemmas -/
@@ -454,8 +467,12 @@ theorem IDENTIFY_AZIM_CYCLE {W : Set V3} {v w p u : V3}
         (((w - v : V3) : Fin 3 → ℝ) ⬝ᵥ ((w - v : V3) : Fin 3 → ℝ))) • (w - v) :=
       sub_eq_zero.mp (norm_eq_zero.mp hA0)
     rw [mem_affineSpan_pair_iff_exists_lineMap_eq]
-    refine ⟨_, by rw [AffineMap.lineMap_apply]; simp only [vsub_eq_sub, vadd_eq_add]; rw [← huv2];
-      abel⟩
+    refine ⟨(((u - v : V3) : Fin 3 → ℝ) ⬝ᵥ ((w - v : V3) : Fin 3 → ℝ)) /
+      (((w - v : V3) : Fin 3 → ℝ) ⬝ᵥ ((w - v : V3) : Fin 3 → ℝ)), ?_⟩
+    rw [AffineMap.lineMap_apply]
+    simp only [vsub_eq_sub, vadd_eq_add]
+    rw [← huv2]
+    abel_nf
   · rw [sub_eq_zero.mp hc1, one_smul] at hray
     exact (hline u huW _ huu2 h (by
       rw [show u - azimCycle_p3 W v w p = (u - v) - (azimCycle_p3 W v w p - v) by abel, hray];
@@ -561,7 +578,7 @@ Port of the fan-hypermap dart and bijection machinery from Flyspeck `local/WRGCV
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text.Fan Set
 
 /-! ## FAN darts machinery: `nnOfHyp_p3` / `ffOfHyp_p3` vs `nFanPair` / `fFanPair` -/
 
@@ -661,8 +678,8 @@ theorem FAN_IMP_IN_DARTS_IFF_FF_TOO {x : V3} {V : Set V3} {E : Set (Set V3)}
 /-- WRGCVDR.hl:1748 `nn_of_hyp3_alt`. -/
 theorem nn_of_hyp3_alt (x : V3) (V : Set V3) (E : Set (Set V3)) (y : V3 × V3) :
     nnOfHyp_p3 x V E y =
-      if y ∉ dartsOfHyp_p3 E V ∨ y ∈ selfPairs_p3 E V then y
-      else (y.1, azimCycle_p3 (EE_p3 y.1 E) x y.1 y.2) := by
+      @ite (V3 × V3) (y ∉ dartsOfHyp_p3 E V ∨ y ∈ selfPairs_p3 E V)
+        (Classical.propDecidable _) y (y.1, azimCycle_p3 (EE_p3 y.1 E) x y.1 y.2) := by
   by_cases h : y ∈ dartsOfHyp_p3 E V
   · by_cases hs : y ∈ selfPairs_p3 E V
     · simp [nnOfHyp_isolated hs, hs]
@@ -672,8 +689,8 @@ theorem nn_of_hyp3_alt (x : V3) (V : Set V3) (E : Set (Set V3)) (y : V3 × V3) :
 /-- WRGCVDR.hl:1762 `ff_of_hyp3`. -/
 theorem ff_of_hyp3 (x : V3) (V : Set V3) (E : Set (Set V3)) (u : V3 × V3) :
     ffOfHyp_p3 x V E u =
-      if u ∉ dartsOfHyp_p3 E V ∨ u ∈ selfPairs_p3 E V then u
-      else (u.2, ivsAzimCycle_p3 (EE_p3 u.2 E) x u.2 u.1) := by
+      @ite (V3 × V3) (u ∉ dartsOfHyp_p3 E V ∨ u ∈ selfPairs_p3 E V)
+        (Classical.propDecidable _) u (u.2, ivsAzimCycle_p3 (EE_p3 u.2 E) x u.2 u.1) := by
   by_cases h : u ∈ dartsOfHyp_p3 E V
   · by_cases hs : u ∈ selfPairs_p3 E V
     · simp [ffOfHyp_isolated hs, hs]
@@ -788,9 +805,11 @@ theorem FIRST_AAUHTVE {x : V3} {V : Set V3} {E : Set (Set V3)} (_hfan : FAN x V 
   refine ⟨H, hd, he, hn, hf, ?_⟩
   rw [he]; funext d
   by_cases hm : d ∈ dartsOfHyp_p3 E V
-  · have hsw := (EE_OF_HYP_PERMUTES_DARTS x V E).1 d hm
-    simp only [Function.comp_apply, eeOfHyp_p3, hm, ↓reduceIte] at hsw ⊢
-    simp [hsw]
+  · have hsw := V_IN_DARTS_IMP_SWICH_SO_DO hm
+    have hfirst : eeOfHyp_p3 x V E d = (d.2, d.1) := by
+      rw [eeOfHyp_p3, ite_eq_left hm]
+    change eeOfHyp_p3 x V E (eeOfHyp_p3 x V E d) = d
+    rw [hfirst, eeOfHyp_p3, ite_eq_left hsw]
   · simp [eeOfHyp_p3, hm]
 
 /-- WRGCVDR.hl:1966 `HYP_LEMMA` (structure encoding: the tuple is realized
@@ -969,7 +988,8 @@ theorem FAN_IMP_BIJ_V_NODE_OF_HYP {x : V3} {V : Set V3} {E : Set (Set V3)}
       (H.faceMap : V3 × V3 → V3 × V3) = ffOfHyp_p3 x V E ∧
       Set.BijOn
         (fun u : V3 =>
-          if u ∈ V then H.node (u, chooseNdPoint_p3 u E V) else (∅ : Set (V3 × V3)))
+          @ite (Set (V3 × V3)) (u ∈ V) (Classical.propDecidable _)
+            (H.node (u, chooseNdPoint_p3 u E V)) ∅)
         V ((fun y : V3 × V3 => H.node y) '' dartsOfHyp_p3 E V) := by
   obtain ⟨H, hd, he, hn, hf⟩ := p3_exists_hyp_hypermap _hfan
   refine ⟨H, hd, he, hn, hf, ?_, ?_, ?_⟩
@@ -1034,8 +1054,9 @@ theorem LOCAL_FAN_IMP_BIJ_FF_NODES {V : Set V3} {E : Set (Set V3)} {FF : Set (V3
   refine ⟨H, hd, he, hn, hf,
     fun d hdF => ⟨d, LOCAL_FAN_IMP_FF_SUBSET_DARTS hkeep hdF, rfl⟩, ?_, ?_⟩
   · intro d1 hd1 d2 hd2 heq
-    have hnode2 : d2 ∈ H.node d1 := by rw [show H.node d1 = H.node d2 from heq]; exact
-      H.mem_node_self d2
+    have hnode2 : d2 ∈ H.node d1 := by
+      rw [show H.node d1 = H.node d2 from heq]
+      exact H.mem_node_self d2
     have hboth : d2 ∈ H.node d1 ∩ H.face d1 := ⟨hnode2, hface d1 hd1 ▸ hd2⟩
     rw [p3_simple hdih hk d1 (H.face_subset_darts hzd (hFF ▸ hd1))] at hboth
     exact hboth.symm
@@ -1094,7 +1115,7 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Kepler.Text.Fan Set Classical
+open Kepler.Geom Kepler.Text.Fan Set
 
 theorem WRGCVDR {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     (_hlf : localFan_p3 V E FF) (hro : V3 → V3) :
@@ -1111,6 +1132,7 @@ theorem WRGCVDR {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     have hmemF : H.faceMap d ∈ FF := by
       rw [← hfaceEq d hd, p3_faceEqOrbit]; exact ⟨1, by simp⟩
     have hfst : (H.faceMap d).1 = d.2 := by
+      classical
       rw [hf]; change (if d ∈ dartsOfHyp_p3 E V then (d.2, _) else d).1 = d.2
       rw [ite_eq_left (LOCAL_FAN_IMP_FF_SUBSET_DARTS hlf hd)]
     rw [h2 _ hmemF, hfst]
@@ -1265,18 +1287,21 @@ theorem AFF_GE_TO_AFF_GT2_GE1 {x u v : V3} (hu : u ≠ x) (hv : v ≠ x) :
     affGe {x} {u, v} = affGt {x} {u, v} ∪ affGe {x} {u} ∪ affGe {x} {v} := by
   by_cases huv : u = v
   · subst huv; ext z; simp only [Set.pair_eq_singleton, Set.mem_union]
-    exact ⟨fun hz => Or.inr hz, fun h => by rcases h with (h | h) | h; exact affGt_sub_affGe h;
-      exact h; exact h⟩
+    refine ⟨Or.inr, ?_⟩
+    rintro ((h | h) | h)
+    · exact affGt_sub_affGe h
+    · exact h
+    · exact h
   · have hxu := hu.symm; have hxv := hv.symm
     ext z; constructor
     · intro hz
       obtain ⟨a, b, c, habc, hb, hc, hzabc⟩ := affGe_pair_ray hxu hxv huv hz
       rcases lt_or_eq_of_le hb with hb0 | rfl
       · rcases lt_or_eq_of_le hc with hc0 | rfl
-        · exact Or.inl (Or.inl (Affsign.of_triple b c hb0 hc0 (by rw [show 1 - b - c = a by
-          linarith]; exact hzabc) hxu hxv huv))
-        · exact Or.inl (Or.inr ((affGe_single_iff hxu).2 ⟨b, hb, by simp [show 1 - b = a by
-          linarith, hzabc]⟩))
+        · have ha : 1 - b - c = a := by linarith
+          exact Or.inl (Or.inl (Affsign.of_triple b c hb0 hc0 (ha.symm ▸ hzabc) hxu hxv huv))
+        · have ha : 1 - b = a := by linarith
+          exact Or.inl (Or.inr ((affGe_single_iff hxu).2 ⟨b, hb, by simp [ha, hzabc]⟩))
       · exact Or.inr ((affGe_single_iff hxv).2 ⟨c, hc, by simp [show 1 - c = a by linarith, hzabc]⟩)
     · rintro ((h | h) | h)
       · exact affGt_sub_affGe h
@@ -1302,7 +1327,7 @@ theorem AFF_GE_INTER_AFF_LT_IMP_NOT_EQ_COL {u v : V3} (hv : v ≠ 0) (hu : u ≠
   refine ⟨huv, (collinear3_iff_smul hu).2 ⟨s / t, ?_⟩⟩
   simp only [sub_zero]
   apply smul_right_injective V3 ht0
-  show t • v = t • ((s / t) • u)
+  change t • v = t • ((s / t) • u)
   rw [← hzt, smul_smul, mul_div_cancel₀ _ ht0, hzs]
 
 private theorem w3b_lunar_absent {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
@@ -1334,7 +1359,7 @@ private theorem w3b_lunar_absent {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 �
         (affLt_single_iff hq0.symm).2 ⟨-1, by norm_num, by simp⟩
       have hmem : -q ∈ affGe ({0} : Set V3) {p, q'} ∩ affLt ({0} : Set V3) {q} := ⟨hge, hlt⟩
       rwa [hgen p q' q hE hqV] at hmem
-    · simp at ht; exact hq0 ht
+    · exact hq0 (by simpa using ht)
     · have h12 := FAN7_SIMPLE hfan.2.2.2.2.2 p q hpV hqV
       rw [Set.singleton_inter_of_notMem (by simp [hpq]), affGe_empty] at h12
       have hqp : q ∈ affGe {0} {p} := (affGe_single_iff hp0.symm).2 ⟨t, ht0.le, by simp [ht]⟩
@@ -1357,9 +1382,15 @@ theorem CIZMRRH {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
       rwa [hgen a b c he hu] at hmem
     · exact w3b_lunar_absent _hlf hgen hsub hne hcol
   · by_cases hcirc : circular_p3 V E
-    · exact Or.inr (Or.inl ⟨hcirc, fun h => by rcases h with hg | ⟨_, _, hnc, _⟩; exact hgen hg;
-      exact hnc hcirc⟩)
-    · refine Or.inr (Or.inr ⟨?_, fun h => by rcases h with hg | hc; exact hgen hg; exact hcirc hc⟩)
+    · refine Or.inr (Or.inl ⟨hcirc, ?_⟩)
+      rintro (hg | ⟨_, _, hnc, _⟩)
+      · exact hgen hg
+      · exact hnc hcirc
+    · refine Or.inr (Or.inr ⟨?_, ?_⟩)
+      swap
+      · rintro (hg | hc)
+        · exact hgen hg
+        · exact hcirc hc
       have hgen' := hgen; unfold generic_p3 at hgen'; push Not at hgen'
       obtain ⟨v, w, u, he, hu, z, hz1, hz2⟩ := hgen'
       obtain ⟨-, -, -, -, -, hfan, -, -⟩ := _hlf
@@ -1372,9 +1403,12 @@ theorem CIZMRRH {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
         fun a haV ha0 hza => by
           obtain ⟨hne2, hcol⟩ := AFF_GE_INTER_AFF_LT_IMP_NOT_EQ_COL ha0 hu0
             (Set.nonempty_iff_ne_empty.mp ⟨z, hza, hz2⟩)
-          refine ⟨a, u, hcirc, fun y hy => by rcases hy with rfl | rfl; exact haV; exact hu,
-            hne2.symm, ?_⟩
-          show Collinear ℝ ({0, a, u} : Set V3)
+          have hsub : ({a, u} : Set V3) ⊆ V := by
+            rintro y (rfl | rfl)
+            · exact haV
+            · exact hu
+          refine ⟨a, u, hcirc, hsub, hne2.symm, ?_⟩
+          change Collinear ℝ ({0, a, u} : Set V3)
           rwa [show ({0, a, u} : Set V3) = {0, u, a} by ext; simp; tauto]
       rw [AFF_GE_TO_AFF_GT2_GE1 hv0 hw0] at hz1
       rcases hz1 with (hzgt | hzv) | hzw
