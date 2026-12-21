@@ -246,7 +246,7 @@ theorem has_derivative_linear {H Ω : Type*} [NormedAddCommGroup H] [InnerProduc
 /-- The cylindrical Sobolev graph as a linear subspace of the product of the actual `L²` spaces;
 pinned ZH-E6 §7.5, graph-norm integration in (15). -/
 noncomputable def sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+ [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) : Submodule ℝ (Lp ℝ 2 P × Lp H 2 P) where
   carrier := {u | hasMalliavinDerivative P W u.1 u.2}
   zero_mem' := by

@@ -75,7 +75,7 @@ private theorem brownian_osc_le {σ D ℓ e : ℝ} (he : 0 < e) (hℓ : 0 < ℓ)
 
 /-- Column oscillation, from the mixture domination. -/
 private theorem column_osc_le {β : Type} [MeasurableSpace β] {μ : Measure β}
-    [IsProbabilityMeasure μ] {m : β → C(ℝ, ℝ)} {K D ℓ e τ : ℝ} {ρ : Measure ℝ}
+ {m : β → C(ℝ, ℝ)} {K D ℓ e τ : ℝ} {ρ : Measure ℝ}
     [IsProbabilityMeasure ρ] (hK : 0 ≤ K) (hdom : WindowDominated μ m K ρ) (he : 0 < e)
     (hℓ : 0 < ℓ) (hℓ1 : ℓ ≤ 1) (hDℓ : D * ℓ ≤ e / 3) (hτ : ρ.real {σ | D < |σ|} ≤ τ) :
     μ.real {k | m k ∉ smallOsc ℓ e} ≤ K * (4 * Real.exp (-(e ^ 2 / (9 * ℓ))) + τ) := by

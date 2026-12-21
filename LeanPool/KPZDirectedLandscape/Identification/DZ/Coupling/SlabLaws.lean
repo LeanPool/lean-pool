@@ -114,7 +114,7 @@ end Rearrange
 /-- **DZ (25), jointly with the outer data.** For a measurable `F` of the outer data `x`, the law of
 `(x, F(x) ◇ K_{s,t})` does not depend on which `IsDLLaw` law the independent slab has. -/
 theorem map_supE_prod_eq {μ ν : FieldLaw} (hμ : IsDLLaw μ) (hν : IsDLLaw ν) {s t : ℝ} (hst : s < t)
-    {X : Type*} [MeasurableSpace X] {ξ : Measure X} [IsProbabilityMeasure ξ] {F : X → C(ℝ, ℝ)}
+    {X : Type*} [MeasurableSpace X] {ξ : Measure X} {F : X → C(ℝ, ℝ)}
     (hF : Measurable F) :
     (ξ.prod ((μ : Measure Field).map (fieldSlab s t hst))).map
         (fun p => (p.1, fun q : ℚ => supE (F p.1) p.2 q)) =

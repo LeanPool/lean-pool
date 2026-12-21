@@ -263,7 +263,7 @@ theorem brownianTemporalGridRestrictedMap_law [MeasurableSpace Ω]
 
 /-- Restriction preserves the joint moment bound of
 `brownian_temporal_grid_field_law_mixed_moment` on the physical sup metric. -/
-theorem brownianTemporalGridRestrictedMap_moment [MeasurableSpace Ω] [CompactSpace K]
+theorem brownianTemporalGridRestrictedMap_moment [MeasurableSpace Ω]
     (htime : ∀ i : Fin (N+2), |t+(i.val:ℝ)/n| ≤ b)
     (hstime : ∀ j : Fin (M+2), |s+(j.val:ℝ)/n| ≤ b)
     (μ : Measure Ω) [IsProbabilityMeasure μ] (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ)
@@ -295,7 +295,7 @@ theorem brownianTemporalGridRestrictedMap_moment [MeasurableSpace Ω] [CompactSp
 
 /-- Restriction preserves the one-point bound of
 `brownian_temporal_grid_field_point_tail` at every physical coordinate. -/
-theorem brownianTemporalGridRestrictedMap_point_tail [MeasurableSpace Ω] [CompactSpace K]
+theorem brownianTemporalGridRestrictedMap_point_tail [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ)
     (hind : iIndepFun B μ) :
     ∃ C₀ C₁ D c : ℝ, 0 < C₀ ∧ 0 < C₁ ∧ 0 < D ∧ 0 < c ∧
@@ -358,7 +358,7 @@ noncomputable def BrownianPhysicalMesh.field {Ω : Type*} (B : ℤ → Ω → C(
 
 /-- The completed laws of all guarded meshes share the moment constant from
 `brownian_temporal_grid_field_law_mixed_moment` (DOV §11). -/
-theorem brownianPhysicalMesh_uniform_moment {K : Set (Fin 4 → ℝ)} [CompactSpace K]
+theorem brownianPhysicalMesh_uniform_moment {K : Set (Fin 4 → ℝ)}
     (b : ℝ) (hb : 0 < b) (p : ℝ) (hp : 1 ≤ p) :
     ∃ A : ℝ, 0 < A ∧ ∀ (g : BrownianPhysicalMesh K b)
       {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
@@ -397,7 +397,7 @@ theorem brownianPhysicalMesh_uniform_moment {K : Set (Fin 4 → ℝ)} [CompactSp
 
 /-- The completed laws of all guarded meshes share the point-tail constants of
 `brownian_temporal_grid_field_point_tail` (DOV §11). -/
-theorem brownianPhysicalMesh_uniform_point_tail {K : Set (Fin 4 → ℝ)} [CompactSpace K]
+theorem brownianPhysicalMesh_uniform_point_tail {K : Set (Fin 4 → ℝ)}
     (b : ℝ) (hb : 0 < b) :
     ∃ C₀ C₁ D c : ℝ, 0 < C₀ ∧ 0 < C₁ ∧ 0 < D ∧ 0 < c ∧
     ∀ (g : BrownianPhysicalMesh K b) {Ω : Type*} [MeasurableSpace Ω]

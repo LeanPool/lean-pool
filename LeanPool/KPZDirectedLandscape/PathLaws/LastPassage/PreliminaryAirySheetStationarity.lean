@@ -55,7 +55,7 @@ theorem preliminaryAirySheet_diagonalShift {n : ℕ} (f : RowProfiles n) (c : �
 /-- The full preliminary-sheet law is invariant under diagonal shifts, by
 `brownianRows_reanchor_joint_law` and the continuous readout (DOV §8). -/
 theorem preliminaryAirySheet_diagonal_stationary {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ j, IsTwoSidedBrownianReal (B j) μ) (hind : iIndepFun B μ)
     (n : ℕ) (c : ℝ) :
     (μ.map (fun ω => preliminaryAirySheet (fun i : Fin (n + 1) => B (-(i.val : ℤ)) ω))).map

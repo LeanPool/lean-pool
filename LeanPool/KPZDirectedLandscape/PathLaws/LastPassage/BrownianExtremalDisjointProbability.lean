@@ -124,7 +124,7 @@ theorem extremalOptimizers_add_row_constants {k : ℕ} (f g : RowProfiles k)
 by `extremal_adjacentDisjoint_reverse` and `finite_brownian_reversed_rows_law`
 (DOV E:new53 and E:brown-path). -/
 theorem brownian_extremal_disjoint_reflection {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {k : ℕ} {ℓ : ℤ}
+    (μ : Measure Ω) {k : ℕ} {ℓ : ℤ}
     (B : Fin (k + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ)
     (z : ℝ) (xy uv : TimeInterval)
@@ -196,7 +196,7 @@ theorem brownian_extremal_disjoint_reflection {Ω : Type*} [MeasurableSpace Ω]
 probability, by `extremal_adjacentDisjoint_affine` and
 `finite_brownian_affine_rows_law` (DOV E:Lnbd). -/
 theorem brownian_extremal_disjoint_affine {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {k : ℕ} {ℓ : ℤ}
+    (μ : Measure Ω) {k : ℕ} {ℓ : ℤ}
     (B : Fin (k + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ)
     (b a : ℝ) (ha : 0 < a) (xy uv : TimeInterval)

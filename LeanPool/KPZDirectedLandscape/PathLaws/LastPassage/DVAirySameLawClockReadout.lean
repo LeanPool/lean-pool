@@ -44,7 +44,7 @@ theorem actual_padded_singleton_clock_readout
     ∀ (r N : ℕ) (rank : Fin 1 → Fin r → ℕ)
       (hN : ∀ i j, rank i j < N + 1),
       Tendsto (orderedRectangleLaw (fun _ : Fin 1 => s) rank hN) atTop
-        (𝓝 (R.map (fun z (a : Fin (1*r)) =>
+        (𝓝 (R.map (fun z (a : Fin (1 * r)) =>
           z (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2) - s ^ 2))) := by
   dsimp only
   intro r N rank hN
@@ -55,9 +55,9 @@ theorem actual_padded_singleton_clock_readout
     intro a b hab
     exact (Fin.not_lt_zero a (by omega)).elim
   have h := hrect 1 r N (fun _ => s) hy rank hN
-  have heq : (P.map e).map (fun z (a : Fin (1*r)) =>
+  have heq : (P.map e).map (fun z (a : Fin (1 * r)) =>
       z (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2) - s ^ 2) =
-      P.map (fun f (a : Fin (1*r)) =>
+      P.map (fun f (a : Fin (1 * r)) =>
         f (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2) s) := by
     apply ProbabilityMeasure.toMeasure_injective
     rw [ProbabilityMeasure.toMeasure_map, ProbabilityMeasure.toMeasure_map,
@@ -90,7 +90,7 @@ theorem actual_padded_clock_law_eq_characterized
       (∀ (r N : ℕ) (rank : Fin 1 → Fin r → ℕ)
         (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw (fun _ : Fin 1 => s) rank hN) atTop
-          (𝓝 (Q.map (fun z (a : Fin (1*r)) =>
+          (𝓝 (Q.map (fun z (a : Fin (1 * r)) =>
             z (rank (finProdFinEquiv.symm a).1 (finProdFinEquiv.symm a).2) - s ^ 2)))) ∧
       Q = P.map (fun L j => L j s + s ^ 2) := by
   let R : ProbabilityMeasure (ℕ → ℝ) := P.map (fun L j => L j s + s ^ 2)

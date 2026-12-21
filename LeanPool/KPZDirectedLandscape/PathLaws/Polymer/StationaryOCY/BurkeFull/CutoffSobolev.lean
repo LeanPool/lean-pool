@@ -30,7 +30,7 @@ namespace PathLaws.StationaryOCY.BF.LocalSobolev
 /-- Multiplication by a deterministic constant preserves the Gaussian Sobolev
 graph; pinned ZH-E6 §7.5, (15)–(17). -/
 theorem sobolev_const_mul {H Ω : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace Ω]
+    [InnerProductSpace ℝ H] [MeasurableSpace Ω]
     (P : Measure Ω) (W : H → Ω → ℝ) (hW : IsIsonormalProcess P W)
     {f : Ω → ℝ} {D : Ω → H} (hf : GaussianSobolev.hasMalliavinDerivative P W f D) (c : ℝ) :
     GaussianSobolev.hasMalliavinDerivative P W (fun s => c * f s) (fun s => c • D s) := by
@@ -130,7 +130,7 @@ theorem normalized_log_mixture_sobolev {H Ω T : Type*} [NormedAddCommGroup H]
 /-- Subtracting two Gaussian Sobolev functions subtracts their derivatives;
 pinned ZH-E6 (16). -/
 theorem sobolev_sub {H Ω : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace Ω]
+    [InnerProductSpace ℝ H] [MeasurableSpace Ω]
     (P : Measure Ω) (W : H → Ω → ℝ) (hW : IsIsonormalProcess P W)
     {f g : Ω → ℝ} {Df Dg : Ω → H}
     (hf : GaussianSobolev.hasMalliavinDerivative P W f Df)

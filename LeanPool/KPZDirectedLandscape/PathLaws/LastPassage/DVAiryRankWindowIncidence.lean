@@ -36,7 +36,7 @@ theorem actual_centered_path_rank_jammed_readout :
       (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
         ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
           Tendsto (orderedRectangleLaw y rank hN) atTop
-            (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+            (𝓝 (P.map (fun f (i : Fin (k * r)) =>
               f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
                 (y (finProdFinEquiv.symm i).1)))))
       (s : ℝ),
@@ -411,7 +411,7 @@ theorem airy_rank_window_incident_tail (H : ℝ) (hH : 1 ≤ H) :
         (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
           ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
             Tendsto (orderedRectangleLaw y rank hN) atTop
-              (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+              (𝓝 (P.map (fun f (i : Fin (k * r)) =>
                 f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
                   (y (finProdFinEquiv.symm i).1))))) →
         ∀ (k : ℕ), k₀ ≤ k → ∀ (ℓ : ℕ), 1 ≤ ℓ → ∀ (t : ℝ), 0 < t →

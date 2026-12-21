@@ -48,7 +48,7 @@ theorem measurable_scaledRow (s : ℝ) : Measurable (scaledRow s) :=
   ContinuousMap.measurable_iff_eval.2 fun t =>
     ((ContinuousMap.measurable_eval (2 / s ^ 2 * t)).const_mul s).add measurable_const
 
-theorem scaledRow_law {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+theorem scaledRow_law {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {X : Ω → C(ℝ, ℝ)} (hX : IsTwoSidedBrownianReal X μ) {s : ℝ} (hs : 0 < s) :
     AEMeasurable (fun ω => scaledRow s (X ω)) μ ∧
       μ.map (fun ω => scaledRow s (X ω)) = bmLaw 2 (-2 * s ^ 2) := by

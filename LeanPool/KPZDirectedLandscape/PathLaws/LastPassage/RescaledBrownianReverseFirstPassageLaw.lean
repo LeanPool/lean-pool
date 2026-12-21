@@ -91,7 +91,7 @@ theorem backwardFirstPassage_affine {k : ℕ} (f g : RowProfiles k) (b a q : ℝ
 canonical melon preserves its law, by `finite_brownian_reversed_rows_law` and
 `continuous_pitmanCanonicalAction` (DOV E:FnzkW). -/
 theorem brownian_reverse_melon_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {n : ℕ}
+    (μ : Measure Ω) {n : ℕ}
     (B : Fin (n + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ) (z : ℝ) :
     μ.map (fun ω => pitmanCanonicalAction (fun i =>

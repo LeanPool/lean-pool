@@ -131,8 +131,8 @@ theorem singleton_cond_map {X : Type*} [MeasurableSpace X]
 
 -- Project a singleton ordered coupling; reflected crossing is increasing.
 private theorem singleton_crossing_of_coupling
-    (μ ν : Measure C(Icc (0 : ℝ) 1, ℝ)) [IsProbabilityMeasure μ]
-    [IsProbabilityMeasure ν] (E F : Set C(Icc (0 : ℝ) 1, ℝ))
+    (μ ν : Measure C(Icc (0 : ℝ) 1, ℝ))
+ (E F : Set C(Icc (0 : ℝ) 1, ℝ))
     (hE : MeasurableSet E) (hF : MeasurableSet F) (c : ℝ)
     (Q : ProbabilityMeasure ((Fin 1 → C(Icc (0 : ℝ) 1, ℝ)) ×
       (Fin 1 → C(Icc (0 : ℝ) 1, ℝ))))

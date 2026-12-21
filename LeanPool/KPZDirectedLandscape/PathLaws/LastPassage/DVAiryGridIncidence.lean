@@ -172,7 +172,7 @@ private theorem ae_legal_grid_of_rectangle_limit
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1)))))
     (k ℓ : ℕ) (x : ℝ) :
@@ -210,7 +210,7 @@ theorem airy_floor_box_incident_tail (x : ℝ) (hx : 0 < x)
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1))))) :
     ∃ C d : ℝ, 0 < C ∧ 0 < d ∧ ∃ N : ℕ, ∀ n ≥ N,
@@ -309,7 +309,7 @@ theorem airy_floor_box_incident_sum (x : ℝ) (hx : 0 < x)
     (hrect : ∀ (k r N : ℕ) (y : Fin k → ℝ), StrictMono y →
       ∀ (rank : Fin k → Fin r → ℕ) (hN : ∀ i j, rank i j < N + 1),
         Tendsto (orderedRectangleLaw y rank hN) atTop
-          (𝓝 (P.map (fun f (i : Fin (k*r)) =>
+          (𝓝 (P.map (fun f (i : Fin (k * r)) =>
             f (rank (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
               (y (finProdFinEquiv.symm i).1))))) :
     let k (n : ℕ) := n + 2

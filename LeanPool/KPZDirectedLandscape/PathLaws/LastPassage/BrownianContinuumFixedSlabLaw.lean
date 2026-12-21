@@ -112,7 +112,7 @@ theorem brownian_fixed_slab_finite_law {Ω : Type*} [MeasurableSpace Ω]
 `finiteContinuumEvaluation_eventually_guards` and
 `brownian_fixed_slab_rows_eventually_pos` (DOV `D:directed-landscape`). -/
 theorem brownian_fixed_slab_finite_law_eventually {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ j, IsTwoSidedBrownianReal (B j) μ) (hind : iIndepFun B μ)
     {m : ℕ} (x y : Fin m → ℝ) (t s : ℝ) (hts : t < s) :
     ∀ᶠ n : ℕ in Filter.atTop,

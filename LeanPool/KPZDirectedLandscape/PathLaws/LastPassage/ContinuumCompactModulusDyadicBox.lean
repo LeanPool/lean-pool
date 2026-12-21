@@ -159,10 +159,11 @@ theorem compactModulusBox_spatial_duration_bounds
   simp only [compactModulusBox, Set.mem_ofPred_eq] at hmem
   have hL0 := hmem 0
   have hL1 := hmem 1
-  have hL3 := hmem 3
-  simp [compactModulusBoxOrigin, compactModulusBoxMesh, compactModulusBoxWidth] at hL0 hL1 hL3
+  change -B.H ≤ p 0 ∧ p 0 ≤ -B.H + ((2 : ℕ) : ℝ) * B.H at hL0
+  change -B.H ≤ p 1 ∧ p 1 ≤ -B.H + ((2 : ℕ) : ℝ) * B.H at hL1
+  simp only [Nat.cast_ofNat] at hL0 hL1
   exact ⟨abs_le.mpr ⟨by linarith [hL0.1], by linarith [hL0.2]⟩,
-      abs_le.mpr ⟨by linarith [hL1.1], by linarith [hL1.2]⟩, hL3.1⟩
+    abs_le.mpr ⟨by linarith [hL1.1], by linarith [hL1.2]⟩, (hmem 3).1⟩
 
 /-- The target DOV rectangle is contained in the selected box. In the paper's
 notation it is read inside K^ε_{3b}, since its end time may reach 3b
@@ -181,17 +182,20 @@ theorem compactModulusBox_contains_target
   have hwidth3 := ceil_mul_lower (2 * B.b) B.h hmesh
   intro i
   fin_cases i
-  all_goals simp [compactModulusBoxOrigin, compactModulusBoxMesh, compactModulusBoxWidth]
-  · constructor <;> linarith [B.hH.1, hp₀, hp₁]
-  · constructor <;> linarith [B.hH.1, hp₂, hp₃]
-  · constructor
+  · change -B.H ≤ p 0 ∧ p 0 ≤ -B.H + ((2 : ℕ) : ℝ) * B.H
+    simp only [Nat.cast_ofNat]
+    constructor <;> linarith [B.hH.1, hp₀, hp₁]
+  · change -B.H ≤ p 1 ∧ p 1 ≤ -B.H + ((2 : ℕ) : ℝ) * B.H
+    simp only [Nat.cast_ofNat]
+    constructor <;> linarith [B.hH.1, hp₂, hp₃]
+  · change -B.H ≤ p 2 ∧ p 2 ≤ -B.H + (⌈2 * B.H / B.h⌉₊ : ℝ) * B.h
+    constructor
     · linarith [B.hH.1, hp₄]
-    · have hlen : 2 * B.H ≤ (⌈2 * B.H / B.h⌉₊ : ℝ) * B.h := hwidth2
-      nlinarith [B.hH.1, hp₅]
-  · constructor
+    · linarith only [hwidth2, B.hH.1, hp₅]
+  · change B.d₀ ≤ p 3 ∧ p 3 ≤ B.d₀ + (⌈2 * B.b / B.h⌉₊ : ℝ) * B.h
+    constructor
     · exact le_trans B.hd₀.2 hp₆
-    · have hlen : 2 * B.b ≤ (⌈2 * B.b / B.h⌉₊ : ℝ) * B.h := hwidth3
-      nlinarith [hd₀, hp₇]
+    · linarith only [hwidth3, hd₀, hp₇]
 
 /-- The selected duration mesh has the explicit lower bound used to split
 short time-coordinate displacements (DOV `P:mod-land`). -/
@@ -351,7 +355,8 @@ theorem compactModulusBox_cover_multiplier (B : CompactModulusDyadicBox) :
       nlinarith [hp]
     nlinarith [hcR, hratio, hprod, hbase]
   rw [Fin.prod_univ_four]
-  simp [compactModulusBoxWidth]
+  change ((9 * (⌈2 * B.H / B.h⌉₊ + 1) * (⌈2 * B.b / B.h⌉₊ + 1) : ℕ) : ℝ) ≤ _
+  simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat, Nat.cast_one, inv_pow]
   have hwidthH' : (⌈2 * B.H / B.h⌉₊ : ℝ) + 1 ≤ 4097 * B.b ^ 4 * B.ε⁻¹ ^ 3 := hwidthH
   have hwidthb' : (⌈2 * B.b / B.h⌉₊ : ℝ) + 1 ≤ 4097 * B.b ^ 4 * B.ε⁻¹ ^ 3 := hwidthb
   calc

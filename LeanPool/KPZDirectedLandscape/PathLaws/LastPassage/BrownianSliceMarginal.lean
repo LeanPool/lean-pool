@@ -27,12 +27,12 @@ namespace PathLaws.DL
 block law. See `brownian_prefix_block_laws`, `brownian_suffix_block_laws` and
 `runs/DL-PUBLIC-SLICE-447/spec.md`. -/
 theorem brownian_slice_marginal_event {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ)
     (k : ℕ+) (ℓ j extra : ℤ)
     (hp : ∀ i : Fin k.val, extra ≠ ℓ - (i.val : ℤ))
     (hs : ∀ i : Fin k.val, extra ≠ j + (i.val : ℤ)) (A C : ℝ)
-    (P : Measure (StationaryOCY.LastPassageModel k.val)) [IsProbabilityMeasure P]
+    (P : Measure (StationaryOCY.LastPassageModel k.val))
     (hP : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (hPi : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel k.val => M.val i) P)
     (E : Set (Fin (k.val + 1) → C(ℝ≥0, ℝ))) (hE : MeasurableSet E) :

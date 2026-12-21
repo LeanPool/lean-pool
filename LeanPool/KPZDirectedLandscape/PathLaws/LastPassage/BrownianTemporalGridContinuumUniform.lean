@@ -54,7 +54,7 @@ theorem fourIntervalProjection_fixes (l u : Fin 4 → ℝ) (h : ∀ i, l i ≤ u
 
 /-- A 1-Lipschitz continuous precomposition transfers increment moments,
 using `continuousMap_precomp_increment_moment`. -/
-theorem lipschitz_precomp_increment_moment {X Y : Type*} [MetricSpace X] [CompactSpace X]
+theorem lipschitz_precomp_increment_moment {X Y : Type*} [MetricSpace X]
     [MetricSpace Y] (r : C(X, Y)) (hr : LipschitzWith 1 r)
     (μ : Measure C(Y, ℝ)) (A p q : ℝ) (hA : 0 ≤ A) (hp : 0 ≤ p) (hq : 0 ≤ q)
     (hm : ∀ x y : Y, ∫⁻ f, ENNReal.ofReal (dist (f x) (f y) ^ p) ∂μ ≤

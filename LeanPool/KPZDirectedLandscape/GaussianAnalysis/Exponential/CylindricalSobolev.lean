@@ -284,7 +284,7 @@ theorem smooth_bounded_truncations : ∃ a : ℕ → ℝ → ℝ,
       ((tendsto_const_nhds (x := (1 : ℝ))).sub (ht.mul_const (x^2))).div (hdent.pow 2) (by norm_num)
 /-- The product rule under the separate absolute derivative majorant; pinned ZH-E6 §7.5, (17). -/
 theorem product_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+ [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f g : Ω → ℝ) (Df Dg : Ω → H)
     (hf : hasMalliavinDerivative P W f Df) (hg : hasMalliavinDerivative P W g Dg)
     (hp : MemLp (fun s => f s * g s) 2 P)

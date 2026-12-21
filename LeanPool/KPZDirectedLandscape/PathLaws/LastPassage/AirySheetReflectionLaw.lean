@@ -99,7 +99,7 @@ theorem continuous_airySheetReflection : Continuous airySheetReflection := by
 /-- The literal finite Brownian preliminary sheet has the reflected whole-field
 law, by `finite_brownian_reversed_rows_law` and DOV L:airy-facts. -/
 theorem preliminaryAirySheet_reflection_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ j, IsTwoSidedBrownianReal (B j) μ) (hind : iIndepFun B μ)
     (n : ℕ) :
     (μ.map (fun ω => preliminaryAirySheet (fun i : Fin (n + 1) => B (-(i.val : ℤ)) ω))).map

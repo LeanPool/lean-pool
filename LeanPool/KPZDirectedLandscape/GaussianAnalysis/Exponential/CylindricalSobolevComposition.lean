@@ -281,7 +281,7 @@ theorem chain_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace 
     htarget hDg hv hd
 /-- Scalar form of the bounded-gradient chain rule; Z, pinned ZH-E6 §7.5. -/
 theorem scalar_chain {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+ [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f : Ω → ℝ) (D : Ω → H)
     (hf : hasMalliavinDerivative P W f D) (g : ℝ → ℝ) (hg : ContDiff ℝ 1 g)
     (hb : ∃ B : ℝ, ∀ x, ‖deriv g x‖ ≤ B) :

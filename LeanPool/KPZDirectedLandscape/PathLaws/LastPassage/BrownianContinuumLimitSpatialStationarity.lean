@@ -227,7 +227,7 @@ theorem measurable_finiteContinuumEvaluation_rows {m : ℕ} (z : Fin m → X) (n
 /-- A common reanchoring preserves each padded finite vector law on the
 completed source, by `brownianRows_reanchor_joint_law` (DOV §11). -/
 theorem finiteContinuumEvaluation_reanchor_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (W : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (W : ℤ → Ω → C(ℝ, ℝ))
     (hW : ∀ j, IsTwoSidedBrownianReal (W j) μ) (hind : iIndepFun W μ)
     {m : ℕ} (z : Fin m → X) (n : ℕ) (h : ℝ) :
     μ.completion.map (fun ω : NullMeasurableSpace Ω μ =>
