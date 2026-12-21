@@ -104,9 +104,10 @@ theorem rescaledMelonSubwindowRestrictedBridges (N : ℕ) (I : Finset (Fin (N + 
   erw [← hpre, ← MeasurableEquiv.restrict_map]
   congr 1
   -- Map the independent bridges coordinatewise and match their endpoints.
+  have hc : 0 < c := by dsimp [c]; positivity
   unfold F G
   change (Measure.pi _).map (fun z i =>
-    rescaledMelonPathEquiv _ _ (rescaledMelonSubwindowTime A L R c (by dsimp [c]; positivity))
+    rescaledMelonPathEquiv _ _ (rescaledMelonSubwindowTime A L R c hc)
       (rescaledMelonScale n / Real.sqrt 2) (by rw [rescaledMelon_normalized_scale n]; positivity)
       ⟨fun y => u + v * y.1, by fun_prop⟩ (z i)) = _
   erw [Measure.pi_map_pi (hμ := fun i => @IsFiniteMeasure.toSigmaFinite _ _ _
@@ -115,8 +116,7 @@ theorem rescaledMelonSubwindowRestrictedBridges (N : ℕ) (I : Finset (Fin (N + 
       (Polymer.OCY.interiorBlockEndpoints hab hbt o i).2
         standardWienerPathLaw).prop.measure_univ.trans_lt
         ENNReal.one_lt_top⟩ _))
-    (fun _ => (rescaledMelonPathEquiv _ _ (rescaledMelonSubwindowTime A L R c (by dsimp [c];
-      positivity))
+    (fun _ => (rescaledMelonPathEquiv _ _ (rescaledMelonSubwindowTime A L R c hc)
       (rescaledMelonScale n / Real.sqrt 2) (by rw [rescaledMelon_normalized_scale n]; positivity)
       ⟨fun y => u + v * y.1, by fun_prop⟩).measurable.aemeasurable)]
   · congr 1

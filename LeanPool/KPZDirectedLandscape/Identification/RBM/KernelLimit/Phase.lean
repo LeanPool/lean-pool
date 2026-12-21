@@ -16,7 +16,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 /-!
-# The critical phase of NQR's kernels `S_{−t,−n}` and `S̄_{−t,n}`
+# The critical phase of NQR's kernels `S_{−t,−n}` and `bar(S)_{−t,n}`
 
 With `T = t/δ³`, `n ≈ T − 2x/δ²` and `w = T + n + u/δ`, the integrand of the contour formula for
 `e^{w − T/2} ψ_n(T, w)` is `klPhase T n w z = z^n e^{T(z² − 1)/2 − w(z − 1)}`. It has a double

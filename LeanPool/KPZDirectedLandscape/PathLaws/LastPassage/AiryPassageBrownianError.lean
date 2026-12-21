@@ -329,8 +329,8 @@ private theorem summable_quarter_exp (a : ℝ) (ha : 0 < a) :
   filter_upwards [hk.eventually hb] with n hn
   have hnpos : 0 < (n : ℝ) + 1 := by positivity
   have hpow : 0 ≤ ((n : ℝ) + 1) ^ ((1 : ℝ) / 4) := Real.rpow_nonneg hnpos.le _
-  have hlog : 0 ≤ Real.log ((n : ℝ) + 1) := Real.log_nonneg (by have := Nat.cast_nonneg (α := ℝ) n;
-    linarith)
+  have hlog : 0 ≤ Real.log ((n : ℝ) + 1) :=
+    Real.log_nonneg (le_add_of_nonneg_left (Nat.cast_nonneg n))
   rw [Real.norm_of_nonneg hlog, Real.norm_of_nonneg hpow] at hn
   rw [Real.norm_of_nonneg (Real.exp_nonneg _)]
   have he : -a * ((n : ℝ) + 1) ^ ((1 : ℝ) / 4) ≤ -2 * Real.log ((n : ℝ) + 1) := by

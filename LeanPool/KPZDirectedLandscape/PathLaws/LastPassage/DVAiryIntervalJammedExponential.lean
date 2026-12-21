@@ -340,8 +340,11 @@ theorem jammed_exponential_integral_bound {a c δ : ℝ}
         have hh : (1 - 1 / 4 : ENNReal) = (3 / 4 : ENNReal) := by
           have h : (1 - 1 / 4 : NNReal) = 3 / 4 := by
             apply NNReal.eq
-            rw [NNReal.coe_sub (show (1 / 4 : NNReal) ≤ 1 by change ((1 / 4 : NNReal) : ℝ) ≤ 1;
-              norm_num)]; norm_num
+            have hquarter : (1 / 4 : NNReal) ≤ 1 := by
+              change ((1 / 4 : NNReal) : ℝ) ≤ 1
+              norm_num
+            rw [NNReal.coe_sub hquarter]
+            norm_num
           have h := congrArg (fun x : NNReal => (x : ENNReal)) h
           simpa only [ENNReal.coe_sub, ENNReal.coe_div (show (4 : NNReal) ≠ 0 by norm_num),
             ENNReal.coe_one, ENNReal.coe_ofNat] using h

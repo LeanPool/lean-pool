@@ -139,7 +139,7 @@ theorem isAdmissible_nqrLimitKernel {m : ℕ} (h : FiniteWedge) (hh : ∀ y : h.
     exact (measurePreserving_nqrReflectTuple a k).integral_comp'
       (fun z => ‖Fredholm.minor (mqrExtendedKernel h t x hx) z‖)
 
-/-- `nqrFpCdf` is the certified Fredholm determinant `det(I − χ̄_{−a} K^FP χ̄_{−a})`. -/
+/-- `nqrFpCdf` is the certified Fredholm determinant `det(I − bar(χ)_{−a} K^FP bar(χ)_{−a})`. -/
 theorem nqrFpCdf_eq_detOneSub {m : ℕ} (h : FiniteWedge) (hh : ∀ y : h.sites, y.val ≤ 0)
     (t : Ioi (0 : ℝ)) (x : Fin m → ℝ) (hx : StrictMono x) (a : Fin m → ℝ) :
     nqrFpCdf h t x a =

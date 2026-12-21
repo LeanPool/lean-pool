@@ -171,6 +171,6 @@ theorem mcLaw_map_comp {v : ℝ≥0} (hv : 0 < v) :
         rw [hcomp, ← Measure.map_map hsel hrem, h1, h2]
         rfl
 termination_by n => n
-decreasing_by all_goals omega
+decreasing_by omega
 
 end KPZIdentification.StationaryHorizon

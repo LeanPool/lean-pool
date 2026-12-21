@@ -17,9 +17,9 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# Limit and uniform bound of the rescaled `S̄_{−t,n}`
+# Limit and uniform bound of the rescaled `bar(S)_{−t,n}`
 
-`klBar δ t n w = δ^{−1} e^{T/2 − w} ψ̄_n(T, w)`, `T = t/δ³`. If `δ²(n − T) → −2x` and
+`klBar δ t n w = δ^{−1} e^{T/2 − w} bar(ψ)_n(T, w)`, `T = t/δ³`. If `δ²(n − T) → −2x` and
 `δ(w − T − n) → u` then `klBar → S_{−t,−x}(u)` (`tendsto_klBar`); for `tc > x`, eventually
 `|klBar δ t n w| ≤ C e^{−c δ(w − T − n)}` as long as `δ(w − T − n) ≥ −M`
 (`eventually_abs_klBar_le`).
@@ -34,7 +34,7 @@ namespace KPZIdentification.RBM.KernelLimit
 
 open KPZIdentification.RBM.TasepLimit KPZIdentification.RBM.LimitKernel
 
-/-- `δ^{−1} e^{T/2 − w} ψ̄_n(T, w)`, `T = t/δ³`. -/
+/-- `δ^{−1} e^{T/2 − w} bar(ψ)_n(T, w)`, `T = t/δ³`. -/
 @[expose] noncomputable def klBar (δ t : ℝ) (n : ℕ) (w : ℝ) : ℝ :=
   δ⁻¹ * (Real.exp (t / δ ^ 3 / 2 - w) * rbmHermitePsiBar (t / δ ^ 3) n w)
 
@@ -175,7 +175,7 @@ private theorem eventually_norm_klCut_le (ht : 0 < t) (hδ : Tendsto δ l (𝓝[
     linarith
   gcongr
 
-/-- **Uniform bound** for the rescaled `S̄_{−t,n}`. -/
+/-- **Uniform bound** for the rescaled `bar(S)_{−t,n}`. -/
 theorem eventually_abs_klBar_le (ht : 0 < t) (hδ : Tendsto δ l (𝓝[>] 0))
     (hn : Tendsto (fun a => δ a ^ 2 * (n a - t / δ a ^ 3)) l (𝓝 (-2 * x)))
     (hcx : 0 < t * c - x) (M : ℝ) :
@@ -222,7 +222,7 @@ private theorem kl_circle_coord (hδ : Tendsto δ l (𝓝[>] 0)) (s : ℝ) :
   field_simp
   ring
 
-/-- **Pointwise limit** of the rescaled `S̄_{−t,n}`: NQR's `S_{−t,−x}`. -/
+/-- **Pointwise limit** of the rescaled `bar(S)_{−t,n}`: NQR's `S_{−t,−x}`. -/
 theorem tendsto_klBar (t : Ioi (0 : ℝ)) {w : α → ℝ} {u : ℝ} (hδ : Tendsto δ l (𝓝[>] 0))
     [l.IsCountablyGenerated]
     (hn : Tendsto (fun a => δ a ^ 2 * (n a - t.val / δ a ^ 3)) l (𝓝 (-2 * x)))

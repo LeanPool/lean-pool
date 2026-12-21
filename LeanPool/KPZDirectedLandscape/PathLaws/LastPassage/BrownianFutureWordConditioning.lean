@@ -547,7 +547,6 @@ theorem brownian_canonical_forward_cond_strict_survival
   -- The measurable threshold event agrees with the literal all-time survival event.
   have heq : E =ᵐ[P] hV.mk V ⁻¹' S := by
     filter_upwards [hg, hV.ae_eq_mk] with ω hgood hω
-    apply propext
     change (∀ t : ℝ≥0, StrictAnti (fun j => x j + X j ω (t : ℝ))) ↔ hV.mk V ω ∈ S
     rw [← hω]
     have hiff := shifted_strict_chamber_iff_simple_workloads x (fun j => X j ω) hgood

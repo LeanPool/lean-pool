@@ -135,7 +135,6 @@ theorem reversed_spaced_survival_mass_ne_zero
       linearDriftPath (r * (Fin.rev i : ℝ)) +
       ContinuousMap.const ℝ (reversedSpacedStart ε i)) (t : ℝ))} =ᵐ[P] W ⁻¹' S := by
     filter_upwards [hz] with ω hω
-    apply propext
     change (∀ t : ℝ≥0, StrictAnti _) ↔ ∀ t : ℝ≥0, StrictMono _
     simp only [ContinuousMap.add_apply, ContinuousMap.const_apply, linearDriftPath,
       ContinuousMap.coe_mk, reversedSpacedStart, W, forwardIncrementHalfPath_apply,
@@ -293,7 +292,6 @@ private theorem driftedMelon_prefix_test_bound
     ring
   have hES : E =ᵐ[P] W ⁻¹' S := by
     filter_upwards [hZread] with ω hw
-    apply propext
     change (∀ t : ℝ≥0, StrictAnti _) ↔ ∀ t : ℝ≥0, StrictMono _
     constructor
     · intro h t i j hij
@@ -322,7 +320,7 @@ private theorem driftedMelon_prefix_test_bound
     rw [hQ]
     filter_upwards [ae_cond_mem (hS.preimage hWm),
       cond_absolutelyContinuous.ae_le hES] with ω hw he
-    exact he.symm ▸ hw
+    exact he.mpr hw
   have hslope := brownian_forward_word_slopes P X μ hX 0
   have hword := brownian_forward_word_eq_canonical P X μ hX hμ 0
     (pitmanCanonicalWord (n + 1)).reverse (futureWordFinSwaps_canonical_positive _)

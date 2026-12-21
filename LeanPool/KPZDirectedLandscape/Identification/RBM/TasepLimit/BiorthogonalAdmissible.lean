@@ -26,7 +26,7 @@ Volterra part is of polynomial size near the diagonal). Conjugate level `i` by `
   `e^{(n_j − n_i) y}`;
 * finite-rank block: `∑_k (e^{−c_i x} |Ψ_k(x)|)(e^{c_j y} |Φ_k(y)|)`.
 
-So `|K̃(p, q)| ≤ A(p) B(q)` with `A = 1 + ∑_k e^{−c x}|Ψ_k|` and
+So `|tilde(K)(p, q)| ≤ A(p) B(q)` with `A = 1 + ∑_k e^{−c x}|Ψ_k|` and
 `B = ∑_M e^{M y} + ∑_k e^{c y}|Φ_k|`, and `A B` is integrable on `(−∞, a_i]` by
 `ModeIntegrable` and `PolyExp`. The host's Hadamard envelope then certifies the series.
 The proof uses neither the ordering of the data nor the monotonicity of the rows.

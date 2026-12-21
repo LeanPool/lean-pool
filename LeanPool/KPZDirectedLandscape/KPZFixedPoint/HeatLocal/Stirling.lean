@@ -34,7 +34,7 @@ private theorem heatStirling_factorial (n : ℕ) (hn : 0 < n) :
   have hs : Real.sqrt (2 * (n : ℝ)) * ((n : ℝ) / Real.exp 1) ^ n ≠ 0 := by positivity
   rw [div_mul_eq_mul_div, div_mul_eq_mul_div, mul_assoc, mul_div_cancel_right₀ _ hs]
 
-/-- The probability (2^{-m}inom{m-1}{a-1}), divided by the mesh width. -/
+/-- The probability (2^{-m}\binom{m-1}{a-1}), divided by the mesh width. -/
 theorem heatStirling_binomial_eq (d : ℝ) (hd : 0 < d) (a b : ℕ)
     (ha : 0 < a) (hb : 0 < b) :
     let m := a + b

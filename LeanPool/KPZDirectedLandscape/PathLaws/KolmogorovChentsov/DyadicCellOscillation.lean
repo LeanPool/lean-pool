@@ -73,10 +73,12 @@ theorem dyadic_cell_oscillation_tail_with_error (K c L : ℝ)
           |F (((j.val + 1 : ℕ) : ℝ) / 2 ^ k) ω - F ((j.val : ℝ) / 2 ^ k) ω|} := measureReal_mono
             hsub
         _ ≤ K * Real.exp (-c * (r / 2) ^ p) := hinc k j (r / 2) hrhalf
-        _ ≤ K' * Real.exp (-c' * r ^ p) := by rw [he]; exact mul_le_mul_of_nonneg_right (by dsimp
-          [K']; linarith [Real.exp_pos (c' * (2 * L) ^ p)]) (Real.exp_pos _).le
-    · have hp : r ^ p ≤ (2 * L) ^ p := Real.rpow_le_rpow hr (le_of_not_ge hlarge) (by dsimp [p];
-      norm_num)
+        _ ≤ K' * Real.exp (-c' * r ^ p) := by
+          rw [he]
+          have hKK : K ≤ K' := le_add_of_nonneg_right (Real.exp_pos _).le
+          exact mul_le_mul_of_nonneg_right hKK (Real.exp_pos _).le
+    · have hp0 : 0 ≤ p := by norm_num [p]
+      have hp : r ^ p ≤ (2 * L) ^ p := Real.rpow_le_rpow hr (le_of_not_ge hlarge) hp0
       have he : Real.exp (-c' * (2 * L) ^ p) ≤ Real.exp (-c' * r ^ p) := by
         apply Real.exp_le_exp.mpr
         nlinarith

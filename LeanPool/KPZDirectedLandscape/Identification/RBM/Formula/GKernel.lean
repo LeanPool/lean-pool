@@ -20,10 +20,10 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
-# The kernels `∂^{−m}`, `∂̄^{(−m)}` and NQR's `G_{0,n}`
+# The kernels `∂^{−m}`, `bar(∂)^{(−m)}` and NQR's `G_{0,n}`
 
 NQR §5.1: `∂^{−m}(x, y) = (x − y)^{m−1}/(m−1)! 1_{x > y}` is the kernel of `(∂^{−1})^m`,
-`∂^{−1} f(x) = ∫_{−∞}^x f`. NQR (5.9): `∂̄^{(−m)}(x, y) = (x − y)^{m−1}/(m−1)!`.
+`∂^{−1} f(x) = ∫_{−∞}^x f`. NQR (5.9): `bar(∂)^{(−m)}(x, y) = (x − y)^{m−1}/(m−1)!`.
 NQR §5.4: `G_{0,n}(x₁, x₂) = ∑_{k=0}^{n−1} ∂^{−(n−k)} δ_{X₀(n−k)}(x₁) h^n_k(0, x₂)`.
 We prove the recursion of `G_{0,n}` in `n` obtained by peeling off one `∂^{−1}`.
 -/
@@ -39,7 +39,7 @@ namespace KPZIdentification.RBM.Formula
 noncomputable def rbmInvDeriv (m : ℕ) (x y : ℝ) : ℝ :=
   if y < x then (x - y) ^ (m - 1) / ((m - 1).factorial : ℝ) else 0
 
-/-- NQR (5.9): `∂̄^{(−m)}(x, y) = (x − y)^{m−1}/(m−1)!` (meaningful for `m ≥ 1`). -/
+/-- NQR (5.9): `bar(∂)^{(−m)}(x, y) = (x − y)^{m−1}/(m−1)!` (meaningful for `m ≥ 1`). -/
 noncomputable def rbmInvDerivExt (m : ℕ) (x y : ℝ) : ℝ :=
   (x - y) ^ (m - 1) / ((m - 1).factorial : ℝ)
 

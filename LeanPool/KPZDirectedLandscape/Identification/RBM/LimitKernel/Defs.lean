@@ -34,7 +34,7 @@ Conventions (all forced by the source, see the notes):
 * The first term of (3.1) is printed `−e^{(x_j−x_i)∂²} 1_{x_i>x_j}`, a backward heat kernel. The
   proof of Prop. 3.2 derives it as the limit `−e^{(x_i−x_j)∂²}(u_i,u_j)` for `x_i > x_j`; that
   forward heat kernel is used here.
-* `χ̄_{−a}` is multiplication by `1_{u ≤ −a_i}` on `L²({x_1,…,x_m} × ℝ)`; the determinant is the
+* `bar(χ)_{−a}` is multiplication by `1_{u ≤ −a_i}` on `L²({x_1,…,x_m} × ℝ)`; the determinant is the
   Fredholm series on that domain.
 -/
 
@@ -86,19 +86,19 @@ noncomputable def nqrLimitKernel {m : ℕ} (h : FiniteWedge) (t : Ioi (0 : ℝ))
     if hpq : x q.1 < x p.1 then heatKernel ⟨x p.1 - x q.1, sub_pos.mpr hpq⟩ p.2 q.2 else 0
 
 open Classical in
-/-- Counting measure times Lebesgue measure on `{(i,u) | u ≤ −a_i}`: the range of `χ̄_{−a}`. -/
+/-- Counting measure times Lebesgue measure on `{(i,u) | u ≤ −a_i}`: the range of `bar(χ)_{−a}`. -/
 noncomputable def nqrFredholmMeasure {m : ℕ} (a : Fin m → ℝ) : Measure (Fin m × ℝ) :=
   (Measure.count.prod volume).restrict {p | p.2 ≤ -a p.1}
 
 open Classical in
-/-- The Fredholm series of `det(I − χ̄_{−a} K χ̄_{−a})` on `L²({x_1,…,x_m} × ℝ)`. -/
+/-- The Fredholm series of `det(I − bar(χ)_{−a} K bar(χ)_{−a})` on `L²({x_1,…,x_m} × ℝ)`. -/
 noncomputable def nqrFredholmSeries {m : ℕ} (a : Fin m → ℝ)
     (K : Fin m × ℝ → Fin m × ℝ → ℝ) : ℝ :=
   ∑' k : ℕ, (-1 : ℝ) ^ k / (k.factorial : ℝ) *
     ∫ z, Fredholm.minor K z ∂Fredholm.tupleMeasure (nqrFredholmMeasure a) k
 
 open Classical in
-/-- NQR (3.2) for a one-sided finite wedge: `det(I − χ̄_{−a} K^FP_t χ̄_{−a})`. -/
+/-- NQR (3.2) for a one-sided finite wedge: `det(I − bar(χ)_{−a} K^FP_t bar(χ)_{−a})`. -/
 noncomputable def nqrFpCdf {m : ℕ} (h : FiniteWedge) (t : Ioi (0 : ℝ))
     (x a : Fin m → ℝ) : ℝ :=
   nqrFredholmSeries a (nqrLimitKernel h t x)

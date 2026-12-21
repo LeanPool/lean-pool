@@ -236,9 +236,10 @@ theorem tendsto_brownian_time_barrier_zero (n : ℕ+) (m B : ℝ)
       (m + B * (Real.log (1 + k * |Real.log t|)) ^ ((2 : ℝ) / 3)))
       (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
     apply squeeze_zero (fun t => ?_) (fun t => ?_) hmajor
-    · exact mul_nonneg (mul_nonneg (Real.sqrt_nonneg t) hd)
-        (add_nonneg hm (mul_nonneg hB (Real.rpow_nonneg (Real.log_nonneg (by have h := mul_nonneg hk
-          (abs_nonneg (Real.log t)); linarith)) _)))
+    · have hl : 0 ≤ Real.log (1 + k * |Real.log t|) :=
+        Real.log_nonneg (le_add_of_nonneg_right (mul_nonneg hk (abs_nonneg _)))
+      exact mul_nonneg (mul_nonneg (Real.sqrt_nonneg t) hd)
+        (add_nonneg hm (mul_nonneg hB (Real.rpow_nonneg hl _)))
     · have hx : 0 ≤ k * |Real.log t| := mul_nonneg hk (abs_nonneg _)
       have hl : 0 ≤ Real.log (1 + k * |Real.log t|) := Real.log_nonneg (by linarith)
       have hlb : Real.log (1 + k * |Real.log t|) ≤ k * |Real.log t| := by

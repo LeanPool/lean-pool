@@ -463,21 +463,16 @@ theorem brownian_public_two_time_increment_tail (b : ℝ) (hb : 0 < b) :
         (hl₀ : (l₀ : ℝ) = -n * t₀) (hk₀ : (k₀ : ℝ) = -n * s₀)
         (hl₁ : (l₁ : ℝ) = -n * t₁) (hk₁ : (k₁ : ℝ) = -n * s₁)
         (htorder : t₁ ≤ t₀) :
-        let hu₀ : s₀ - t₀ ≤ 2 * b := by have := (abs_le.mp ht₀).1; have := (abs_le.mp hs₀).2;
-          linarith
-        let hu₁ : s₁ - t₁ ≤ 2 * b := by have := (abs_le.mp ht₁).1; have := (abs_le.mp hs₁).2;
-          linarith
+        let hu₀ : s₀ - t₀ ≤ 2 * b := by linarith [(abs_le.mp ht₀).1, (abs_le.mp hs₀).2]
+        let hu₁ : s₁ - t₁ ≤ 2 * b := by linarith [(abs_le.mp ht₁).1, (abs_le.mp hs₁).2]
         let X := brownianPublicGridReadout B b n x y t₀ s₀ l₀ k₀ hb hn hg₀ hu₀ hx hy hscale hl₀ hk₀
         let Y := brownianPublicGridReadout B b n x y t₁ s₁ l₁ k₁ hb hn hg₁ hu₁ hx hy hscale hl₁ hk₁
         μ.real {ω | m * (max |t₀ - t₁| |s₀ - s₁|) ^ ((1 : ℝ) / 6) < |X ω - Y ω|} ≤
           (K₁ + K₂) * Real.exp (-(min c₁ c₂ / (2 : ℝ) ^ ((3 : ℝ) / 4)) * m ^ ((3 : ℝ) / 4)) := by
-      have hu₀ : s₀ - t₀ ≤ 2 * b := by have := (abs_le.mp ht₀).1; have := (abs_le.mp hs₀).2;
-        linarith
-      have hu₁ : s₁ - t₁ ≤ 2 * b := by have := (abs_le.mp ht₁).1; have := (abs_le.mp hs₁).2;
-        linarith
+      have hu₀ : s₀ - t₀ ≤ 2 * b := by linarith [(abs_le.mp ht₀).1, (abs_le.mp hs₀).2]
+      have hu₁ : s₁ - t₁ ≤ 2 * b := by linarith [(abs_le.mp ht₁).1, (abs_le.mp hs₁).2]
       have hgZ : 1 / b ≤ s₀ - t₁ := by linarith
-      have huZ : s₀ - t₁ ≤ 2 * b := by have := (abs_le.mp ht₁).1; have := (abs_le.mp hs₀).2;
-        linarith
+      have huZ : s₀ - t₁ ≤ 2 * b := by linarith [(abs_le.mp ht₁).1, (abs_le.mp hs₀).2]
       let X := brownianPublicGridReadout B b n x y t₀ s₀ l₀ k₀ hb hn hg₀ hu₀ hx hy hscale hl₀ hk₀
       let Y := brownianPublicGridReadout B b n x y t₁ s₁ l₁ k₁ hb hn hg₁ hu₁ hx hy hscale hl₁ hk₁
       let Z := brownianPublicGridReadout B b n x y t₁ s₀ l₁ k₀ hb hn hgZ huZ hx hy hscale hl₁ hk₀

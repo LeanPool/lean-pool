@@ -53,7 +53,8 @@ noncomputable def rbmPosition (W : ℤ → C(ℝ, ℝ)) (X0 : ℕ → ℝ) {t : 
     ℝ :=
   ⨅ i : Fin n, (X0 (i + 1) - rbmLastPassage W ht (i + 1) n)
 
-/-- `L²({n₁, …, n_m} × ℝ)` cut by `χ̄_a`: counting ⊗ Lebesgue measure on `{(i, z) | z ≤ a_i}`. -/
+/-- `L²({n₁, …, n_m} × ℝ)` cut by `bar(χ)_a`: counting ⊗ Lebesgue measure on `{(i, z) | z ≤ a_i}`.
+-/
 noncomputable def rbmGapMeasure {m : ℕ} (a : Fin m → ℝ) : Measure (Fin m × ℝ) :=
   (Measure.count.prod volume).restrict {z | z.2 ≤ a z.1}
 
@@ -65,7 +66,7 @@ instance rbmGapMeasure_sigmaFinite {m : ℕ} (a : Fin m → ℝ) : SigmaFinite (
 noncomputable def rbmHermitePsi (t : ℝ) (n : ℕ) (x : ℝ) : ℝ :=
   (Real.sqrt t)⁻¹ ^ n * rbmHeat t x * aeval (x / Real.sqrt t) (hermite n)
 
-/-- NQR Thm 2.1: `ψ̄_n(t, x) = t^{n/2}/n! · H_n(x/√t)`. -/
+/-- NQR Thm 2.1: `bar(ψ)_n(t, x) = t^{n/2}/n! · H_n(x/√t)`. -/
 noncomputable def rbmHermitePsiBar (t : ℝ) (n : ℕ) (x : ℝ) : ℝ :=
   Real.sqrt t ^ n / (n.factorial : ℝ) * aeval (x / Real.sqrt t) (hermite n)
 
@@ -73,7 +74,7 @@ noncomputable def rbmHermitePsiBar (t : ℝ) (n : ℕ) (x : ℝ) : ℝ :=
 noncomputable def rbmVolterra (p q : ℕ × ℝ) : ℝ :=
   -(if p.1 < q.1 then rbmInvDeriv (q.1 - p.1) p.2 q.2 else 0)
 
-/-- The hitting expectation `E_{B₀ = η}[e^{η − B_τ} ψ̄_{n − τ − 1}(t, B_τ − z) 1_{τ < n}]` of
+/-- The hitting expectation `E_{B₀ = η}[e^{η − B_τ} bar(ψ)_{n − τ − 1}(t, B_τ − z) 1_{τ < n}]` of
 NQR (2.2), `B` the walk with `Exp[1]` steps to the left and `τ = min{k : B_k ≥ X₀(k+1)}`. -/
 noncomputable def rbmHitExpect (X0 : ℕ → ℝ) (t : ℝ) (n : ℕ) (η z : ℝ) : ℝ :=
   ∫ ω, (if rbmHitTime X0 η ω < n then

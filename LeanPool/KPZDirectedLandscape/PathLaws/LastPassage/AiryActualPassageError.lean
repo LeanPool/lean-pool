@@ -297,10 +297,12 @@ private theorem wiener_estimates (x : ℝ) (hx : 0 < x) :
     have hexp : Real.exp (-(Real.log k) ^ 2 / 16) ≤ k ^ (-4 : ℝ) := by
       rw [Real.rpow_def_of_pos hk, Real.exp_le_exp]
       nlinarith [mul_nonneg (sub_nonneg.mpr hn) (show 0 ≤ Real.log k by linarith)]
+    have hkone : 1 ≤ k := by
+      dsimp [k, rows]
+      push_cast
+      linarith [Nat.cast_nonneg (α := ℝ) n]
     have hmesh := (mesh_le x hx n).trans (mul_le_mul_of_nonneg_left
-      (Real.rpow_le_self_of_one_le (by dsimp [k, rows]; push_cast; linarith [Nat.cast_nonneg (α
-        := ℝ) n])
-        (by norm_num : (6 : ℝ) / 7 ≤ 1)) (by positivity))
+      (Real.rpow_le_self_of_one_le hkone (by norm_num : (6 : ℝ) / 7 ≤ 1)) (by positivity))
     calc
       _ ≤ 8 * k * mesh x n * Real.exp (-(Real.log k) ^ 2 / 16) := htail n
       _ ≤ 8 * k * ((x + 1) * k) * k ^ (-4 : ℝ) := by gcongr

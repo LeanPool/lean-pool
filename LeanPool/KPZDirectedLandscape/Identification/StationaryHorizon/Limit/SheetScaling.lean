@@ -16,7 +16,7 @@ import Mathlib.Basic.Real.Pointwise
 /-! # Scaling of the metric composition (memo SH15, deterministic part)
 
 For `κ = d^{1/3}` and `ρ = d^{-2/3}` the sheet of duration `d` is `κ S (ρ x, ρ y)`, and
-`f ◇ (κ S (ρ ·, ρ ·)) = κ (f̃ ◇ S)(ρ ·)` with `f̃ u = κ⁻¹ f (ρ⁻¹ u)`. -/
+`f ◇ (κ S (ρ ·, ρ ·)) = κ (tilde(f) ◇ S)(ρ ·)` with `tilde(f) u = κ⁻¹ f (ρ⁻¹ u)`. -/
 
 public section
 

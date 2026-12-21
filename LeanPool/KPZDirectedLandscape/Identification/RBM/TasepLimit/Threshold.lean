@@ -20,7 +20,8 @@ import LeanPool.KPZDirectedLandscape.Fredholm.Conjugation.Diagonal
 /-!
 # Left-continuity of the biorthogonal determinant in the thresholds
 
-`det(I − χ̄_b K χ̄_b)` for `b = a − 1/(N+1)` converges to `det(I − χ̄_a K χ̄_a)` as `N → ∞`
+`det(I − bar(χ)_b K bar(χ)_b)` for `b = a − 1/(N+1)` converges to `det(I − bar(χ)_a K bar(χ)_a)` as
+`N → ∞`
 (`tendsto_detOneSub_rbmBiorthogonal_threshold`). All determinants are written on the fixed space
 `rbmGapMeasure a` with the kernel cut off outside `{z ≤ b}`; the common envelope of
 `exists_rbmBiorthogonal_envelope` dominates them, and the cut-off kernels converge off the null

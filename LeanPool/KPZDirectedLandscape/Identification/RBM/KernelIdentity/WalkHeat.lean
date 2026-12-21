@@ -21,7 +21,7 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 
 Step (ii) of the assembly of NQR Thm 2.1 from Thm 5.1 (PK4 memo §3.3): for ordered data and
 `η ≠ X₀(1)`,
-`E_{B₀ = η}[e^{η − B_τ} ψ̄_{n−τ−1}(t, B_τ − z) 1_{τ < n}] =
+`E_{B₀ = η}[e^{η − B_τ} bar(ψ)_{n−τ−1}(t, B_τ − z) 1_{τ < n}] =
 ∑_{k < n} ∂^{−(n−k)}(η, X₀(n−k)) Φ^n_k(z)`,
 the right side being `e^{−t∂²/2}` applied to `G_{0,n}(η, ·)`.
 
@@ -117,7 +117,7 @@ private theorem continuous_gPayoff (n : ℕ) (η x₂ : ℝ) (j : ℕ) :
   unfold gPayoff rbmInvDerivExt
   fun_prop
 
-/-- For one sample, `ψ̄_{n−τ−1}` is the node combination of the payoffs of Prop. 5.7. -/
+/-- For one sample, `bar(ψ)_{n−τ−1}` is the node combination of the payoffs of Prop. 5.7. -/
 private theorem hermitePsiBar_eq_sum_nodes {t : ℝ} (ht : 0 < t) {n j : ℕ} (hj : j < n)
     (b z : ℝ) :
     rbmHermitePsiBar t (n - j - 1) (b - z) =

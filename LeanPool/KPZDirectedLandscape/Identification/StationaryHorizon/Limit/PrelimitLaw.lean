@@ -19,10 +19,10 @@ import LeanPool.KPZDirectedLandscape.PathLaws.Brownian.DriftedLawsAux
 /-! # Exact stationarity of the prelimit (memo SH8, SH9)
 
 Let `s = N^{1/6}`, `N = n + 1`. Instead of rescaling DZ's tuple to unit diffusion coefficient we
-rescale the rows: `Ŵ_j (u) = s W_j (2u/s²) - 2 s² u` is a Brownian motion with diffusion
+rescale the rows: `hat(W)_j (u) = s W_j (2u/s²) - 2 s² u` is a Brownian motion with diffusion
 coefficient `2` and drift `-2s²`, and for `x ≤ y + s²/2`
 
-`S_N (x, y) = Ŵ[(x, 0) → (y + s²/2, n)] - s⁴`.
+`S_N (x, y) = hat(W)[(x, 0) → (y + s²/2, n)] - s⁴`.
 
 Hence the recentered prelimit composition of `R_i` is the increment process at `s²/2` of the
 output of `N` queues with input `R_i`, whose law is that of `R` by SH5 and shift-stationarity. -/

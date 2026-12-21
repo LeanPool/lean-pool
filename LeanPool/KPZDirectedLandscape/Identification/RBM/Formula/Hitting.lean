@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 
 Let `(B_k)` be the walk with `Exp[1]` steps to the left started at `x₁` and
 `τ = min{k ≥ 0 : B_k ≥ X₀(k + 1)}`. For ordered initial data,
-`G_{0,n}(x₁, x₂) = E_{B_0 = x₁}[e^{x₁ − B_τ} ∂̄^{(−n+τ)}(B_τ, x₂) 1_{τ < n}]` (NQR (5.10)).
+`G_{0,n}(x₁, x₂) = E_{B_0 = x₁}[e^{x₁ − B_τ} bar(∂)^{(−n+τ)}(B_τ, x₂) 1_{τ < n}]` (NQR (5.10)).
 
 NQR state (5.10) for every `x₁`. At `x₁ = X₀(1)` it fails as stated (the walk hits at time `0`
 under NQR's non-strict `B_k ≥ X₀(k+1)`, while `∂^{−1}(x₁, X₀(1)) = 1_{x₁ > X₀(1)}` vanishes):
@@ -38,7 +38,7 @@ open scoped BigOperators
 
 namespace KPZIdentification.RBM.Formula
 
-/-- The payoff `e^{x₁−b} ∂̄^{(−(n−j))}(b, x₂)` with `b` clamped to `[L, x₁]`. -/
+/-- The payoff `e^{x₁−b} bar(∂)^{(−(n−j))}(b, x₂)` with `b` clamped to `[L, x₁]`. -/
 private noncomputable def rbmClipPayoff (L x₁ x₂ : ℝ) (n j : ℕ) (b : ℝ) : ℝ :=
   Real.exp (x₁ - max L (min b x₁)) * rbmInvDerivExt (n - j) (max L (min b x₁)) x₂
 
@@ -138,7 +138,7 @@ private theorem ae_rbmExpSteps_nonneg (m : ℕ) : ∀ᵐ ω ∂rbmExpSteps m, �
   exact (Measure.tendsto_eval_ae_ae (μ := fun _ : Fin m => expMeasure 1) (i := i)).eventually h
 
 /-- NQR Prop. 5.7 (5.10): for initial data `X₀(1) ≥ X₀(2) ≥ ⋯ ≥ X₀(n)` and `x₁ ≠ X₀(1)`,
-`G_{0,n}(x₁, x₂) = E_{B_0 = x₁}[e^{x₁ − B_τ} ∂̄^{(−n+τ)}(B_τ, x₂) 1_{τ < n}]`, where `B` takes
+`G_{0,n}(x₁, x₂) = E_{B_0 = x₁}[e^{x₁ − B_τ} bar(∂)^{(−n+τ)}(B_τ, x₂) 1_{τ < n}]`, where `B` takes
 `Exp[1]` steps to the left and `τ = min{k ≥ 0 : B_k ≥ X₀(k + 1)}`. -/
 theorem rbmG_eq_integral_hitting (X0 : ℕ → ℝ) (n : ℕ)
     (hX : ∀ i j, 1 ≤ i → i ≤ j → j ≤ n → X0 j ≤ X0 i) (x₁ x₂ : ℝ) (hx₁ : x₁ ≠ X0 1) :

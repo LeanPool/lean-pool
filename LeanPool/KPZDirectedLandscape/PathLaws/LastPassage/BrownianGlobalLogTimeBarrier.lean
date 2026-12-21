@@ -90,8 +90,8 @@ theorem log_allowance_exp_bound (c b m : ℝ) (k : ℕ)
       Real.exp (-(c / 2) * m ^ ((3 : ℝ) / 2)) / (1 + (k : ℝ)) ^ 2 := by
   -- Logarithmic summation: extract an inverse-square cell weight.
   have hk : (0 : ℝ) < 1 + (k : ℝ) := by positivity
-  have hl : 0 ≤ Real.log (1 + (k : ℝ)) := Real.log_nonneg (by have := Nat.cast_nonneg (α := ℝ) k;
-    linarith)
+  have hl : 0 ≤ Real.log (1 + (k : ℝ)) :=
+    Real.log_nonneg (le_add_of_nonneg_right (Nat.cast_nonneg k))
   have hlpow : ((Real.log (1 + (k : ℝ))) ^ ((2 : ℝ) / 3)) ^ ((3 : ℝ) / 2) =
       Real.log (1 + (k : ℝ)) := by
     rw [← Real.rpow_mul hl]
@@ -390,8 +390,9 @@ theorem brownian_global_log_time_barrier :
         _ = _ := by ring
     have hr (k : ℕ) : 0 ≤ r k := by
       dsimp [r]
-      exact add_nonneg hm (mul_nonneg (by linarith) (Real.rpow_nonneg (by have := Nat.cast_nonneg (α
-        := ℝ) k; exact Real.log_nonneg (by linarith)) _))
+      have hlog : 0 ≤ Real.log (1 + (k : ℝ)) :=
+        Real.log_nonneg (le_add_of_nonneg_right (Nat.cast_nonneg k))
+      exact add_nonneg hm (mul_nonneg (by linarith) (Real.rpow_nonneg hlog _))
     have hsub : {g | ∃ u : ℝ,
         m + B * (Real.log (1 + N ^ ((1 : ℝ) / 3) * |u|)) ^ ((2 : ℝ) / 3) < X u g} ⊆
         ⋃ k, (ep k ∪ en k) := by

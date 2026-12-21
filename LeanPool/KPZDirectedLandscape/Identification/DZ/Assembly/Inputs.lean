@@ -127,7 +127,7 @@ derivative in `L^∞`). -/
     {x | (⨆ z, H z + fieldAt M t 1 ht z y) - Real.log r ^ 10 * r ^ ((1 : ℝ) / 3) <
       H x + fieldAt M t 1 ht x y}
 
-/-- DZ §3.3: `D_{i,j}`, the `log¹⁰(r) r^{2/3}`-neighbourhood of the set `D̃_{i,j}` of points
+/-- DZ §3.3: `D_{i,j}`, the `log¹⁰(r) r^{2/3}`-neighbourhood of the set `tilde(D)_{i,j}` of points
 where `H_i - H_j` is not locally constant. -/
 @[expose] noncomputable def branchD (H H' : ℝ → ℝ) (r : ℝ) : Set ℝ :=
   Metric.thickening (Real.log r ^ 10 * r ^ ((2 : ℝ) / 3))

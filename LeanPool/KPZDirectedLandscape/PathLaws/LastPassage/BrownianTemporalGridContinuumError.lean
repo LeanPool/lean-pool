@@ -77,13 +77,23 @@ theorem brownian_temporal_grid_field_eq_vertex {Ω : Type*}
       (hℓ ⟨i, by omega⟩) (hk ⟨j, by omega⟩) ω := by
   -- Both physical fractions are zero at the lower corner.
   have hn0 : 0 < n := by linarith
-  have ht0 : t₀ + (1/n) * i ≤ t := by rw [ht]; simp only [div_eq_mul_inv, one_mul]; ring_nf;
+  have ht0 : t₀ + (1 / n) * i ≤ t := by
+    rw [ht]
+    simp only [div_eq_mul_inv, one_mul]
+    ring_nf
     exact le_rfl
-  have hs0 : s₀ + (1/n) * j ≤ s := by rw [hs]; simp only [div_eq_mul_inv, one_mul]; ring_nf;
+  have hs0 : s₀ + (1 / n) * j ≤ s := by
+    rw [hs]
+    simp only [div_eq_mul_inv, one_mul]
+    ring_nf
     exact le_rfl
-  have ht1 : (t : ℝ) ≤ t₀ + (1/n) * (i+1) := by rw [ht]; simp only [div_eq_mul_inv, one_mul];
+  have ht1 : (t : ℝ) ≤ t₀ + (1 / n) * (i + 1) := by
+    rw [ht]
+    simp only [div_eq_mul_inv, one_mul]
     nlinarith [inv_pos.mpr hn0]
-  have hs1 : (s : ℝ) ≤ s₀ + (1/n) * (j+1) := by rw [hs]; simp only [div_eq_mul_inv, one_mul];
+  have hs1 : (s : ℝ) ≤ s₀ + (1 / n) * (j + 1) := by
+    rw [hs]
+    simp only [div_eq_mul_inv, one_mul]
     nlinarith [inv_pos.mpr hn0]
   rw [brownianTemporalGridContinuousMap_eq_readouts W b n t₀ s₀ ℓ₀ k₀ N M hb hn
     hscale hgap hupper hℓ hk ω z t s i j hi hj ht0 ht1 hs0 hs1]

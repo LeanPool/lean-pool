@@ -22,8 +22,10 @@ For `B` with law `dzInputLaw a` (independent two-sided Brownian motions, diffusi
 * (SH6(b), U6-pair) every subtuple `(R_{φ 0}, …, R_{φ (m-1)})`, `φ` strictly increasing, has the
   law of DZ's construction with slopes `a ∘ φ`.
 
-Proof: by `dzHorizon_eq`, `R = ρ̄ (D⁽ᵏ⁾(ρB))` almost surely, Brownian laws are invariant under the
-reflection `ρ`, so the law of `R` is the image of SS23b's `µ^a` under `ρ̄`; then SS23b Lemma 3.6(ii)
+Proof: by `dzHorizon_eq`, `R = bar(ρ) (D⁽ᵏ⁾(ρB))` almost surely, Brownian laws are invariant under
+the
+reflection `ρ`, so the law of `R` is the image of SS23b's `µ^a` under `bar(ρ)`; then SS23b Lemma
+3.6(ii)
 (`mcLaw_map_comp`) applies. -/
 
 public section

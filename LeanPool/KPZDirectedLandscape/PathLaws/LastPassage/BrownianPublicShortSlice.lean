@@ -221,8 +221,8 @@ private theorem short_slice_lower_raw :
     have hi : (0 : ℤ) ≤ (i.val : ℤ) := Int.natCast_nonneg _
     omega
   -- Pull back the measurable one-point event using an unused suffix row.
-  have htail := (ht p r.toNNReal (by exact_mod_cast (show (0 : ℝ) < (r.toNNReal : ℝ) by rw [htime];
-    exact hrpos)) μ B hB hind
+  have htime_pos : 0 < r.toNNReal := Real.toNNReal_pos.mpr hrpos
+  have htail := (ht p r.toNNReal htime_pos μ B hB hind
     (j - 2) j (j - 1) 0 C P hP hPi a ha).2 hextra
   rw [htime] at htail
   let E : Set Ω := {ω | a * (Real.sqrt r * (p.val : ℝ) ^ (-(1 : ℝ) / 6)) ≤

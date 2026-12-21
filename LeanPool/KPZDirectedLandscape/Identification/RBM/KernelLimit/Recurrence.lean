@@ -16,7 +16,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
-# Three-term recurrences of NQR's `ψ_n` and `ψ̄_n`
+# Three-term recurrences of NQR's `ψ_n` and `bar(ψ)_n`
 
 From `He_{n+2}(z) = z He_{n+1}(z) − (n+1) He_n(z)`.
 -/

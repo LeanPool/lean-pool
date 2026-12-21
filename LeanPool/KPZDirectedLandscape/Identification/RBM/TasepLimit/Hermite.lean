@@ -20,8 +20,8 @@ Two identities of NQR §2 used to pass from the biorthogonal kernel (Thm 5.1) to
 kernel (Thm 2.1) (steps (iii)–(iv) of the PK4 memo §3.3):
 
 * NQR (2.5): `∂_x^n p_t(x − η) = ψ_n(t, η − x)` (`iteratedDeriv_rbmHeat_sub_eq_rbmHermitePsi`);
-* `e^{−t∂²/2}` applied to `y ↦ (b − y)^m / m!` is `ψ̄_m(t, b − ·)` (`eval_rbmHeatPoly_neg_pow`),
-  so `e^{−t∂²/2} ∂̄^{(−m−1)}(b, ·) = ψ̄_m(t, b − ·)` (NQR (2.4)).
+* `e^{−t∂²/2}` applied to `y ↦ (b − y)^m / m!` is `bar(ψ)_m(t, b − ·)` (`eval_rbmHeatPoly_neg_pow`),
+  so `e^{−t∂²/2} bar(∂)^{(−m−1)}(b, ·) = bar(ψ)_m(t, b − ·)` (NQR (2.4)).
 
 Both are proved by induction from `He_{k+1}(z) = z He_k(z) − He_k'(z)` (Mathlib's
 `Polynomial.hermite_succ`, probabilists' Hermite polynomials).
@@ -126,7 +126,7 @@ theorem eval_rbmHeatPoly_neg_pow {t : ℝ} (ht : 0 < t) (b : ℝ) (m : ℕ) (y :
     linear_combination (-(r ^ m) * (rbmHermiteReal m).eval ((b - y) * s) * (b - y) -
       r ^ (m + 1) * (derivative (rbmHermiteReal m)).eval ((b - y) * s)) * hrs
 
-/-- `e^{−t∂²/2} ∂̄^{(−m−1)}(b, ·) = ψ̄_m(t, b − ·)` (NQR (2.4)). -/
+/-- `e^{−t∂²/2} bar(∂)^{(−m−1)}(b, ·) = bar(ψ)_m(t, b − ·)` (NQR (2.4)). -/
 theorem eval_rbmHeatPoly_invDerivExt {t : ℝ} (ht : 0 < t) (b : ℝ) (m : ℕ) (y : ℝ) :
     (rbmHeatPoly (-t) (C ((m.factorial : ℝ)⁻¹) * (C b - X) ^ m)).eval y =
       rbmHermitePsiBar t m (b - y) := by

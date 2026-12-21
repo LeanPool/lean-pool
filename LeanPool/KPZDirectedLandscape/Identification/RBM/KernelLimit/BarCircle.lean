@@ -15,9 +15,10 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 
 /-!
-# NQR's `ψ̄_n` as an integral over a circle
+# NQR's `bar(ψ)_n` as an integral over a circle
 
-`∫_{−π}^{π} (z^n e^{T(z² − 1)/2 − w(z − 1)})^{−1} dθ = 2π e^{T/2 − w} ψ̄_n(T, w)`, `z = ρ e^{iθ}`
+`∫_{−π}^{π} (z^n e^{T(z² − 1)/2 − w(z − 1)})^{−1} dθ = 2π e^{T/2 − w} bar(ψ)_n(T, w)`, `z = ρ
+e^{iθ}`
 (`integral_inv_klPhase_circle`). Both sides satisfy the same three-term recurrence in `n`.
 -/
 
@@ -145,7 +146,7 @@ private theorem klC_eq {T w ρ : ℝ} (hT : 0 < T) (hρ : 0 < ρ) (n : ℕ) :
     push_cast at e ⊢
     linear_combination (-(2 * (π : ℂ) * Complex.I * klEnt T w 0)) * e
 
-/-- NQR's `ψ̄_n` as a circle integral of the inverse critical phase. -/
+/-- NQR's `bar(ψ)_n` as a circle integral of the inverse critical phase. -/
 theorem integral_inv_klPhase_circle {T ρ : ℝ} (hT : 0 < T) (hρ : 0 < ρ) (w : ℝ) (n : ℕ) :
     ∫ θ in (-π)..π, (klPhase T n w (ρ * Complex.exp (θ * Complex.I)))⁻¹ =
       ((2 * π * (Real.exp (T / 2 - w) * rbmHermitePsiBar T n w) : ℝ) : ℂ) := by

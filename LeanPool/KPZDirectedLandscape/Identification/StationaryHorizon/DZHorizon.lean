@@ -25,7 +25,7 @@ when `x ↦ B[i → x] - B[i → 0]` is not continuous.
 Node SH1 (SS23b Lemma 7.1 after the reflection of SS23b Lemma 9.4): if the reflected paths
 `ρf(t) = -f(-t)` have strictly increasing slopes `a_j` at `+∞`, then
 `f[k → x] = -D⁽ᵏ⁾(ρf)(-x) + C` for a constant `C`, the supremum being attained. Hence
-`R_i = ρ̄ (η^i)` with `η = D⁽ᵏ⁾(ρB)` and `ρ̄ g = ρ g - ρ g (0)`. -/
+`R_i = bar(ρ) (η^i)` with `η = D⁽ᵏ⁾(ρB)` and `bar(ρ) g = ρ g - ρ g (0)`. -/
 
 public section
 
@@ -63,7 +63,7 @@ if `R_i` is not continuous). -/
 @[expose] noncomputable def reflectPath (f : C(ℝ, ℝ)) : C(ℝ, ℝ) :=
   ⟨fun t => -f (-t), by fun_prop⟩
 
-/-- The recentered reflection `ρ̄ f (t) = -f (-t) + f 0`. -/
+/-- The recentered reflection `bar(ρ) f (t) = -f (-t) + f 0`. -/
 @[expose] noncomputable def reflectCenter (f : C(ℝ, ℝ)) : C(ℝ, ℝ) :=
   ⟨fun t => -f (-t) + f 0, by fun_prop⟩
 
@@ -148,8 +148,10 @@ theorem isLUB_dzWeights : ∀ {k : ℕ} (f : Fin (k + 1) → C(ℝ, ℝ)) (a : F
     constructor
     · rintro _ ⟨π, ⟨hπa, hπ0⟩, rfl⟩
       rw [← Fin.cons_self_tail π, hπ0]
-      have hcons := (antitone_cons_iff x (Fin.tail π)).1 (by rw [← hπ0, Fin.cons_self_tail];
-        exact hπa)
+      have hπcons : Antitone (Fin.cons x (Fin.tail π)) := by
+        rw [← hπ0, Fin.cons_self_tail]
+        exact hπa
+      have hcons := (antitone_cons_iff x (Fin.tail π)).1 hπcons
       conv_lhs => rw [← Fin.cons_self_tail f]
       rw [dzWeight_cons]
       have hw := (hC (Fin.tail π 0)).1 ⟨Fin.tail π, ⟨hcons.1, rfl⟩, rfl⟩
@@ -183,7 +185,8 @@ theorem dzLPP_eq {k : ℕ} (f : Fin (k + 1) → C(ℝ, ℝ)) (a : Fin (k + 1) �
   refine ⟨C, fun x => (hC x).csSup_eq ?_⟩
   exact ⟨_, fun _ => x, ⟨fun _ _ _ => le_rfl, rfl⟩, rfl⟩
 
-/-- **DZ (16) in queueing form**: `R_i = ρ̄ (D⁽ᵏ⁾(ρB))_i` when the reflected inputs have strictly
+/-- **DZ (16) in queueing form**: `R_i = bar(ρ) (D⁽ᵏ⁾(ρB))_i` when the reflected inputs have
+strictly
 increasing slopes. -/
 theorem dzHorizon_eq {k : ℕ} (B : Fin k → C(ℝ, ℝ)) (a : Fin k → ℝ) (ha : StrictMono a)
     (hB : ∀ j, HasSlope (reflectPath (B j)) (a j)) (i : Fin k) :

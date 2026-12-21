@@ -27,7 +27,8 @@ motions (DOV's `IsTwoSidedBrownianReal`); only the rows `1, …, n` enter `rbmPo
   label `ℓ` is RBM particle `ℓ + 1`. In law, `κ^{−1/2}(P(κs) − κs)` becomes a Brownian motion
   `B`, and the TASEP min-plus formula becomes `min_ℓ (X₀(ℓ) + min_paths Σ B-increments)`, which
   is `rbmPosition` for the rows `W = −B`.
-* **M2b** (NQR Thm 5.1): `P(X_t(n_j) > a_j ∀ j) = det(I − χ̄_a K χ̄_a)` with the biorthogonal
+* **M2b** (NQR Thm 5.1): `P(X_t(n_j) > a_j ∀ j) = det(I − bar(χ)_a K bar(χ)_a)` with the
+biorthogonal
   kernel; the admissibility certificate is part of the statement.
 * **M2** (NQR Thm 2.1): the same with `≥` and the hitting kernel (2.2).
 

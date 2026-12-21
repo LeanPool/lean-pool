@@ -19,7 +19,7 @@ public import LeanPool.KPZDirectedLandscape.Identification.RBM.TasepLimit.OnDoma
 # The M3 statement, repaired (PK5 audit)
 
 `IsNqrFredholmLimit` (PK5) asks for the rank-one envelope `A(p) B(q)` at *all* pairs `p, q`. The
-rescaled RBM kernels admit such a bound only on the domain `{u ≤ −a}` of `χ̄_{−a}` (the Volterra
+rescaled RBM kernels admit such a bound only on the domain `{u ≤ −a}` of `bar(χ)_{−a}` (the Volterra
 term `∂^{−m}(x, y)` grows polynomially in `x − y`, and the conjugations that tame it blow up on
 the other side). `IsNqrFredholmLimitOn` asks for the bound only on pairs in `{u ≤ −a}`;
 `tendsto_nqrFredholmSeries_mqrCdf_of_on` is its consumer (cut-off kernels, then PK5's
@@ -63,7 +63,7 @@ open KPZDirectedLandscape KPZIdentification.RBM.LimitKernel
     (∀ᵐ p ∂nqrFredholmMeasure a, p ∈ s) ∧
     ∀ p ∈ s, ∀ q ∈ s, Tendsto (fun ε => K ε p q) KPZFixedPoint.positiveAtZero (𝓝 (K₀ p q))
 
-/-- The domain `{(i, u) | u ≤ −a_i}` of `χ̄_{−a}`. -/
+/-- The domain `{(i, u) | u ≤ −a_i}` of `bar(χ)_{−a}`. -/
 @[expose] def nqrDomain {m : ℕ} (a : Fin m → ℝ) : Set (Fin m × ℝ) := {p | p.2 ≤ -a p.1}
 
 theorem measurableSet_nqrDomain {m : ℕ} (a : Fin m → ℝ) : MeasurableSet (nqrDomain a) :=
@@ -193,7 +193,8 @@ noncomputable def nqrWedgeRows {m : ℕ} (h : FiniteWedge) (t : Ioi (0 : ℝ)) (
     (ε : TASEP.Positive) (i : Fin m) : ℕ :=
   (⌈ε.val ^ (-(3 / 2) : ℝ) * t.val - 2 * ε.val⁻¹ * x i⌉).toNat + 1 - nqrWedgeFirstRow h ε
 
-/-- NQR (2.3): `K̃^RBM(n_i, z_i; n_j, z_j) = e^{z_j − z_i} K^RBM(n_i, z_i; n_j, z_j)` for the data
+/-- NQR (2.3): `tilde(K)^RBM(n_i, z_i; n_j, z_j) = e^{z_j − z_i} K^RBM(n_i, z_i; n_j, z_j)` for the
+data
 `X₀^{(ε)}` at time `ε^{−3/2} t`, on `ℕ × ℝ`. -/
 noncomputable def nqrWedgeRbmKernel (h : FiniteWedge) (t : Ioi (0 : ℝ)) (ε : TASEP.Positive)
     (p q : ℕ × ℝ) : ℝ :=

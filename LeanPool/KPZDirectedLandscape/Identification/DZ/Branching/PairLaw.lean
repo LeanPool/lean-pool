@@ -18,9 +18,10 @@ import LeanPool.KPZDirectedLandscape.Identification.DZ.Steps.TailStepHorizon
 # The two-type stationary horizon in the window coordinates
 
 * `horizonLaw_map_pair`: the pair `(R_i, R_j)`, `i < j`, of a stationary horizon is the two-type
-  horizon `(B₁ - B₁(0), B̃₂ - B̃₂(0))`, `B̃₂(x) = B₁(x) + sup_{y ≤ x} (B₂(y) - B₁(y))`
+  horizon `(B₁ - B₁(0), tilde(B)₂ - tilde(B)₂(0))`, `tilde(B)₂(x) = B₁(x) + sup_{y ≤ x} (B₂(y) -
+B₁(y))`
   (DZ's "without loss of generality `i = 1`, `j = 2`");
-* `ae_bddAbove_runSup`: the suprema in `B̃₂` are almost surely finite.
+* `ae_bddAbove_runSup`: the suprema in `tilde(B)₂` are almost surely finite.
 -/
 
 public section

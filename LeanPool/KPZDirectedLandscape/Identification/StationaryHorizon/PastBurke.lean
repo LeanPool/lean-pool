@@ -14,7 +14,8 @@ public import LeanPool.KPZDirectedLandscape.Identification.StationaryHorizon.DZL
 
 DZ's one-row queue (past convention, memo §3): `Q_W(h)(x) = sup_{z ≤ x} [h(z) + W(x) - W(z)]`,
 recentered at `0`. It is the reflection of SS23b's departure map (SS23b Lemma 9.4):
-`Q_W(h) - Q_W(h)(0) = ρ̄ (D(ρh, ρW))`; we take this as the definition (`pastQueue`) and prove the
+`Q_W(h) - Q_W(h)(0) = bar(ρ) (D(ρh, ρW))`; we take this as the definition (`pastQueue`) and prove
+the
 supremum formula under the decay condition.
 
 **SH5.** If `R` has the law of DZ's tuple (16) with slopes `a` and diffusion coefficient `v`, and
@@ -81,9 +82,9 @@ theorem mcLaw_map_eval {v : ℝ≥0} (hv : 0 < v) {k : ℕ} {a : Fin k → ℝ} 
 theorem ae_mcLaw_hasSlope {v : ℝ≥0} (hv : 0 < v) {k : ℕ} {a : Fin k → ℝ} (ha : StrictMono a) :
     ∀ᵐ η ∂(mcLaw v a), ∀ i, HasSlope (η i) (a i) := by
   refine ae_all_iff.2 fun i => ?_
-  have hqmp : Measure.QuasiMeasurePreserving (fun η : Fin k → C(ℝ, ℝ) => η i) (mcLaw v a)
+  have hqmp : QuasiMeasurePreserving (fun η : Fin k → C(ℝ, ℝ) => η i) (mcLaw v a)
       (bmLaw v (a i)) :=
-    ⟨measurable_pi_apply i, (mcLaw_map_eval hv ha i).absolutelyContinuous⟩
+    ⟨(measurable_pi_apply i).aemeasurable, (mcLaw_map_eval hv ha i).absolutelyContinuous⟩
   exact hqmp.ae (ae_bmLaw_hasSlope hv)
 
 /-- **Node SH5** (multiclass Brownian Burke, DZ convention; SS23b Theorem 7.11 reflected). -/

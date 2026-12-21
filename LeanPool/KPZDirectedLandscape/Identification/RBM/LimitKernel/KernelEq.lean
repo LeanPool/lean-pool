@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Group.Integral
 
 For a one-sided finite wedge, `K^FP_t(x_i,u;x_j,u') = K^MQR(x_j,−u';x_i,−u)`, where `K^MQR` is the
 host's frozen `mqrExtendedKernel` (MQR (4.5) split at zero). The reflection `u ↦ −u` turns
-NQR's `χ̄_{−a}` into MQR's `χ_a`; the transposition does not change Fredholm minors.
+NQR's `bar(χ)_{−a}` into MQR's `χ_a`; the transposition does not change Fredholm minors.
 -/
 
 public section

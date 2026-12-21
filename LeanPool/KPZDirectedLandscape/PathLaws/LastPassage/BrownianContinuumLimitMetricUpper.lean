@@ -406,8 +406,11 @@ theorem brownian_finite_net_upper_mass {Ω : Type*} [MeasurableSpace Ω]
   let δ := d / 2
   have hδ : 0 < δ := by dsimp [δ]; positivity
   have hsmall : (L₁ + L₂) * δ ^ ((1 : ℝ)/60) < ε / 2 := by
-    have hh := hdsmall (show dist δ 0 < d by rw [Real.dist_eq, sub_zero, abs_of_pos hδ]; dsimp [δ];
-      linarith)
+    have hdδ : dist δ 0 < d := by
+      rw [Real.dist_eq, sub_zero, abs_of_pos hδ]
+      dsimp [δ]
+      linarith
+    have hh := hdsmall hdδ
     simpa only [Real.zero_rpow (by norm_num : (1 : ℝ)/60 ≠ 0), mul_zero,
       Real.dist_eq, sub_zero, abs_of_nonneg (by positivity : 0 ≤ (L₁+L₂)*δ^((1:ℝ)/60))] using hh
   obtain ⟨T, _, hT, hnet⟩ := brownian_compact_seam_finite_net R δ hR hδ

@@ -83,8 +83,10 @@ private theorem polylog_le (r : ℝ) (hr : 0 ≤ r) :
   have hw : 4 ≤ w := by simp only [w]; linarith
   have hL : 0 < Real.log w := Real.log_pos (by linarith)
   have hL' : 0 ≤ Real.log (2 + r) := Real.log_nonneg (by linarith)
-  have hLL' : Real.log (2 + r) ≤ Real.log w := Real.log_le_log (by linarith) (by simp only [w];
-    linarith)
+  have hLL' : Real.log (2 + r) ≤ Real.log w := by
+    apply Real.log_le_log (by linarith)
+    dsimp [w]
+    linarith
   have h1 : Real.log (2 + r) ^ ((2 : ℝ) / 3) ≤ Real.log w ^ ((2 : ℝ) / 3) :=
     Real.rpow_le_rpow hL' hLL' (by norm_num)
   have h2 : Real.log w ^ ((4 : ℝ) / 3) * Real.log w ^ ((2 : ℝ) / 3) = Real.log w ^ 2 := by

@@ -57,7 +57,7 @@ def IsNqrFredholmLimit {m : ℕ} (a : Fin m → ℝ)
     ∀ p ∈ s, ∀ q ∈ s, Tendsto (fun ε => K ε p q) KPZFixedPoint.positiveAtZero (𝓝 (K₀ p q))
 
 /-- NQR's change of variables (§3, before (3.6)): the raw finite-`N` kernel `Kraw ε` (the
-kernel `K̃^RBM` of (2.3) at time `ε^{−3/2} t` for the initial data `X₀^{(ε)}`) at rows
+kernel `tilde(K)^RBM` of (2.3) at time `ε^{−3/2} t` for the initial data `X₀^{(ε)}`) at rows
 `n ε i ≈ ε^{−3/2} t − 2ε^{−1} x_i` and positions `z = −2ε^{−3/2} t + 2ε^{−1} x_i + ε^{−1/2} u`,
 times the Jacobian `ε^{−1/2}`. The row rounding is left to the caller (NQR ignore it). -/
 noncomputable def nqrRescaledKernel {m : ℕ} (Kraw : TASEP.Positive → ℕ × ℝ → ℕ × ℝ → ℝ)
