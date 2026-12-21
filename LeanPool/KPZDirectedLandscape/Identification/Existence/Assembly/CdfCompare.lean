@@ -45,12 +45,10 @@ theorem measureReal_le_of_ae_eventually_mem {X : Type*} [MeasurableSpace X] {ρ 
     (hℓ : Tendsto (fun n => ρ.real (B n)) atTop (𝓝 ℓ)) : ρ.real A ≤ ℓ := by
   let C : ℕ → Set X := fun N => ⋂ n ≥ N, B n
   have hmono : Monotone C := by
-    intro N M hNM
-    apply Set.biInter_mono
-    · intro n hn
-      exact hNM.trans hn
-    · intro n hn
-      exact subset_rfl
+    intro N M hNM x hx
+    change x ∈ (⋂ n ≥ N, B n) at hx
+    change x ∈ ⋂ n ≥ M, B n
+    exact Set.mem_iInter₂.mpr fun n hn => Set.mem_iInter₂.mp hx n (hNM.trans hn)
   have hC : Tendsto (fun N => ρ.real (C N)) atTop (𝓝 (ρ.real (⋃ N, C N))) :=
     (ENNReal.tendsto_toReal (measure_ne_top _ _)).comp (tendsto_measure_iUnion_atTop hmono)
   have hA : ρ.real A ≤ ρ.real (⋃ N, C N) := by
@@ -59,7 +57,9 @@ theorem measureReal_le_of_ae_eventually_mem {X : Type*} [MeasurableSpace X] {ρ 
     obtain ⟨N, hN⟩ := eventually_atTop.mp (hx hxA)
     exact Set.mem_iUnion.mpr ⟨N, Set.mem_iInter₂.mpr hN⟩
   refine hA.trans (le_of_tendsto_of_tendsto' hC hℓ fun N => measureReal_mono ?_)
-  exact Set.biInter_subset_of_mem (Set.mem_ofPred_eq ▸ le_refl N)
+  intro x hx
+  change x ∈ (⋂ n ≥ N, B n) at hx
+  exact Set.mem_iInter₂.mp hx N le_rfl
 
 /-- **Coupling at moving grid points.** One probability space carries versions `V n` of the vectors
 `(L_n(zₙ(j)))_j` (for all large `n`) and a version `Vlim` of `(L(z(j)))_j`, with
