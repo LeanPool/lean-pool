@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: 'Sturmian energy: classification, sharp threshold, and the Sander–Sander conjecture'
+  description: Classifies the minimizers of finite geometric pairwise energy and proves the sharp threshold
+    at p = 2, the Sander–Sander framing and termination conclusions, and applications to circulant Fourier
+    energy, binary digit-sum variance, and Béjian–Faure discrepancy.
+  authors:
+  - Christian Rolando
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05C50
+  - 11A63
+  - 68R15
+  - 11K38
+  - 68V20
+sources:
+- title: Sturmian minimizers of geometric pairwise energy, sharp threshold at p = 2, and proof of a conjecture
+    of Sander and Sander
+  authors:
+  - Christian Rolando
+  id: 10.5281/zenodo.25202768
+  type: preprint
+  relationship: formalizes
+  note: The project imports all nine implementation modules listed in the pinned upstream release.
+  location: Version 1, Theorems 1.1–1.4 and Section 6, Table 1.
+- title: The maximal energy of classes of integral circulant graphs
+  authors:
+  - Jürgen W. Sander
+  - Torsten Sander
+  id: 10.1016/j.dam.2012.04.017
+  type: article
+  relationship: background
+  note: The framing theorem uses the finite geometric-energy statement. The Fourier-energy module gives
+    the prime-power identity and its consequences.
+  location: Conjecture 6.1 (journal p. 2028 and arXiv:1205.4603v1 p. 22).
+- title: Extremal values of semi-regular continuants and codings of interval exchange transformations
+  authors:
+  - Alessandro De Luca
+  - Marcia Edson
+  - Luca Q. Zamboni
+  id: 10.1112/mtk.12185
+  type: article
+  relationship: background
+  location: The definition of singularity and Lemma 3.3.
+  note: The import defines binary singularity with the word order used by Rolando and proves the balancedness
+    argument directly.
+- title: The energy of integral circulant graphs with prime power order
+  authors:
+  - Jürgen W. Sander
+  - Torsten Sander
+  id: https://doiserbia.nb.rs/img/doi/1452-8630/2011/1452-86301100003S.pdf
+  type: article
+  relationship: formalizes
+  location: Theorem 2.1 and equation (9).
+  note: The graph module derives the finite energy identity from explicit Fourier eigenvalues and prime-power
+    Ramanujan sums.
+- title: Discrépance de la suite de Van der Corput
+  authors:
+  - Robert Béjian
+  - Henri Faure
+  id: https://www.numdam.org/item/SDPP_1977-1978__19_1_A10_0/
+  type: article
+  relationship: background
+  location: Exposé 13.
+  note: The discrepancy module starts from the Béjian–Faure series and derives its finite-energy identity
+    and extremizers.
+status:
+  scope: The classification, uniqueness, exact two-hole energy gap, threshold sharpness, framing, and
+    termination are proved. The application modules use the explicit Fourier eigenvalue formula and the
+    Béjian–Faure series as their starting definitions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: SturmianEnergy.theorem_T1
+  - declaration: SturmianEnergy.theorem_T3
+  - declaration: SturmianEnergy.sander_sander_conjecture_6_1
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini family
+    framework: Google DeepMind Antigravity
+  - method: agent
+    models: []
+    framework: OpenAI ChatGPT and Codex
+  notes: The preprint credits Antigravity with Lean formalization assistance and ChatGPT and Codex with
+    research exploration, numerical checks, and manuscript audits.
+fidelity:
+  divergences: The framing result uses geometric energy. The graph application starts from the circulant
+    Fourier eigenvalues, and the discrepancy application starts from the Béjian–Faure series, as described
+    in Section 6 of the preprint.
+review:
+  status: self-assessed
+  reviewers:
+  - Christian Rolando
+  notes: The upstream project reports Lean kernel and Comparator validation of the three comparator targets.
+alignment:
+  namespace: SturmianEnergy
+  statements:
+  - source: Rolando, Theorem 1.1
+    lean: SturmianEnergy.theorem_T1
+    module: LeanPool.SturmianEnergy.Classification
+    status: proved
+  - source: Rolando, Theorem 1.2
+    lean: SturmianEnergy.theorem_T3
+    module: LeanPool.SturmianEnergy.Threshold
+    status: proved
+  - source: Rolando, Theorem 1.3(1)
+    lean: SturmianEnergy.sander_sander_conjecture_6_1
+    module: LeanPool.SturmianEnergy.SanderConjecture
+    status: proved
+  - source: Rolando, Theorem 1.3(2–3)
+    lean: SturmianEnergy.sander_sander_conjecture_6_1_strong
+    module: LeanPool.SturmianEnergy.SanderConjecture
+    status: proved
+  - source: Rolando, Theorem 1.4(1)
+    lean: SturmianEnergy.icgEnergy_maximizers
+    module: LeanPool.SturmianEnergy.GraphEnergy
+    status: proved
+  - source: Rolando, Theorem 1.4(2)
+    lean: SturmianEnergy.arithmetic_variance_maximizers
+    module: LeanPool.SturmianEnergy.Variance
+    status: proved
+  - source: Rolando, Theorem 1.4(3)
+    lean: SturmianEnergy.bejianFaure_maximizers
+    module: LeanPool.SturmianEnergy.Discrepancy
+    status: proved
+acknowledgements: Lean and Mathlib contributors.
