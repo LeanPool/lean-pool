@@ -29,8 +29,8 @@ structure SixPointPacking (configuration : SixPointConfiguration) where
   meets_color : ∀ color, ∃ label, (color, label) ∈ support
   /-- The radius at each retained center. -/
   radius : support → Set.Icc (0 : ℝ) 1
-  same_color_disjoint : ∀ i j : support, i ≠ j → i.1.1 = j.1.1 →
-    (radius i : ℝ) + radius j ≤ dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2)
+  same_color_disjoint : ∀ i j : support, i ≠ j → i.val.1 = j.val.1 →
+    (radius i : ℝ) + radius j ≤ dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2)
 
 namespace SixPointPacking
 
@@ -49,7 +49,7 @@ def totalRadius : ℝ :=
 def virtualDiameter : ℝ :=
   packing.support.attach.sup' packing.support_nonempty.attach fun i ↦
     packing.support.attach.sup' packing.support_nonempty.attach fun j ↦
-      dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+      dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
         packing.radius i + packing.radius j
 
 /-- The packing score at parameter `s`. -/
@@ -58,16 +58,16 @@ def score (s : ℝ) : ℝ :=
 
 /-- Every supported pair contributes at most the virtual diameter. -/
 theorem pair_le_virtualDiameter (i j : packing.support) :
-    dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+    dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
         packing.radius i + packing.radius j ≤ packing.virtualDiameter := by
   unfold virtualDiameter
   calc
     _ ≤ packing.support.attach.sup' packing.support_nonempty.attach (fun j ↦
-        dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+        dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           packing.radius i + packing.radius j) := Finset.le_sup' _ (Finset.mem_attach _ j)
     _ ≤ _ := Finset.le_sup'
       (fun i ↦ packing.support.attach.sup' packing.support_nonempty.attach fun j ↦
-        dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) +
+        dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) +
           packing.radius i + packing.radius j) (Finset.mem_attach _ i)
 
 /-- The virtual diameter is nonnegative. -/
@@ -79,7 +79,7 @@ theorem virtualDiameter_nonneg : 0 ≤ packing.virtualDiameter := by
 
 /-- Every supported center distance is at most the virtual diameter. -/
 theorem dist_le_virtualDiameter (i j : packing.support) :
-    dist (configuration i.1.1 i.1.2) (configuration j.1.1 j.1.2) ≤
+    dist (configuration i.val.1 i.val.2) (configuration j.val.1 j.val.2) ≤
       packing.virtualDiameter := by
   calc
     _ ≤ _ + (packing.radius i : ℝ) := le_add_of_nonneg_right (packing.radius i).property.1

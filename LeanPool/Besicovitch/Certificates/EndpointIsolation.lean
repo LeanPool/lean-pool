@@ -214,7 +214,7 @@ theorem endpointBalanceCleared_eq (s B : ℝ) (hq : 2 * s + 1 ≠ 0) :
   let A2 := (B ^ 2 - 1) / 2
   let C2 := (B ^ 2 + D ^ 2) / 2 - 4 * s ^ 2
   let K := 6 * s * p + (4 * s ^ 2 - 1) * q
-  have hR : 6 * s * (p / q) + 4 * s ^ 2 - 1 = K / q := by
+  have hR : 3 * (2 * s) * (p / q) + 4 * s ^ 2 - 1 = K / q := by
     field_simp [q, hq]
     simp only [K, p]
     ring
@@ -226,10 +226,8 @@ theorem endpointBalanceCleared_eq (s B : ℝ) (hq : 2 * s + 1 ≠ 0) :
     ring
   have hc₀ : (2 * s) ^ 2 = 4 * s ^ 2 := by ring
   rw [endpointBalanceResidual, hb₀, hD₀, hc₀]
-  rw [show 3 * (2 * s) * (p / (2 * s + 1)) + 4 * s ^ 2 - 1 =
-    6 * s * (p / q) + 4 * s ^ 2 - 1 by simp only [q]; ring]
   change endpointBalanceCleared s B = q ^ 4 *
-    (((6 * s * (p / q) + 4 * s ^ 2 - 1) ^ 2 - A2 - C2) ^ 2 - 4 * A2 * C2)
+    (((3 * (2 * s) * (p / q) + 4 * s ^ 2 - 1) ^ 2 - A2 - C2) ^ 2 - 4 * A2 * C2)
   rw [hR, endpointBalanceCleared]
   exact (balance_clear_denominator q K A2 C2 hq).symm
 

@@ -47,8 +47,8 @@ theorem measure_inter_closedBall_le {L : ℝ≥0} {A : Set ℝ}
   -- one of the two sides of `p` misses `A`
   have hside : A ∩ Ioo (p - m) p = ∅ ∨ A ∩ Ico p (p + m) = ∅ := by
     by_contra hcon
-    rw [not_or, ← Ne, ← Ne, ← Set.nonempty_iff_ne_empty,
-      ← Set.nonempty_iff_ne_empty] at hcon
+    rw [not_or, ← Ne, ← Ne, Set.ne_empty_iff_nonempty,
+      Set.ne_empty_iff_nonempty] at hcon
     obtain ⟨⟨y, hy⟩, ⟨z, hz⟩⟩ := hcon
     exact not_both_sides hg hn i hy.1 hz.1 hy.2 hz.2
   rw [abs_lt] at hx
