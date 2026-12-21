@@ -48,7 +48,7 @@ representations in `ℝ³` (`V3`).
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 namespace PolytopeInternal
 end PolytopeInternal
@@ -151,7 +151,7 @@ theorem affDim_segment (v w : V3) : affDim (segment ℝ v w) = 1 ↔ v ≠ w := 
 def PolytopeInternal.dotRight (a : V3) : V3 →ₗ[ℝ] ℝ where
   toFun x := a ⬝ᵥ x
   map_add' x y := dotProduct_add a.ofLp x.ofLp y.ofLp
-  map_smul' r x := by show a.ofLp ⬝ᵥ (r • x.ofLp) = r * (a.ofLp ⬝ᵥ x.ofLp); simp [dotProduct_smul]
+  map_smul' r x := by change a.ofLp ⬝ᵥ (r • x.ofLp) = r * (a.ofLp ⬝ᵥ x.ofLp); simp [dotProduct_smul]
 
 theorem affDim_hyperplane {a : V3} (ha : a ≠ 0) (b : ℝ) :
     affDim {x : V3 | a ⬝ᵥ x = b} = 2 := by
@@ -159,7 +159,7 @@ theorem affDim_hyperplane {a : V3} (ha : a ≠ 0) (b : ℝ) :
   have hc : a.ofLp ⬝ᵥ a.ofLp ≠ 0 := fun h => ha (by simpa using dotProduct_self_eq_zero.1 h)
   have hsolve : ∀ r : ℝ, ∃ x : V3, dotRight a x = r := fun r =>
     ⟨(r / (a.ofLp ⬝ᵥ a.ofLp)) • a, by
-      show a.ofLp ⬝ᵥ ((r / (a.ofLp ⬝ᵥ a.ofLp)) • a.ofLp) = r
+      change a.ofLp ⬝ᵥ ((r / (a.ofLp ⬝ᵥ a.ofLp)) • a.ofLp) = r
       rw [dotProduct_smul, smul_eq_mul]; field_simp⟩
   obtain ⟨p0, hp0⟩ := hsolve b
   have key : vectorSpan ℝ H = LinearMap.ker (dotRight a) := by
@@ -170,7 +170,7 @@ theorem affDim_hyperplane {a : V3} (ha : a ≠ 0) (b : ℝ) :
       rw [vsub_eq_sub, SetLike.mem_coe, LinearMap.mem_ker, LinearMap.map_sub]
       exact sub_eq_zero.2 (hp.trans hq.symm)
     · have hpmz : p0 - z ∈ H := by
-        show dotRight a (p0 - z) = b
+        change dotRight a (p0 - z) = b
         rw [LinearMap.map_sub, hp0, LinearMap.mem_ker.1 hz, sub_zero]
       rw [vectorSpan_def]
       exact Submodule.subset_span (Set.mem_vsub.2 ⟨p0, hp0, p0 - z, hpmz, by simp⟩)
@@ -333,7 +333,7 @@ theorem affDim_inter_hyperplane {A H : Set V3} {c : V3} {d : ℝ}
   have hKkerle : K ≤ LinearMap.ker (dotRight c) := by
     dsimp only [K]; rw [vectorSpan_def, Submodule.span_le]
     rintro _ ⟨x, hx, y, hy, rfl⟩
-    show c ⬝ᵥ (x - y) = 0
+    change c ⬝ᵥ (x - y) = 0
     rw [show c ⬝ᵥ (x - y) = c ⬝ᵥ x - c ⬝ᵥ y from dotProduct_sub c.ofLp x.ofLp y.ofLp,
       (hH x).1 hx.2, (hH y).1 hy.2, sub_self]
   have hKle : K ≤ vectorSpan ℝ A := vectorSpan_mono ℝ Set.inter_subset_left
@@ -341,7 +341,7 @@ theorem affDim_inter_hyperplane {A H : Set V3} {c : V3} {d : ℝ}
     have hmemA : w +ᵥ p0 ∈ A := hA ▸ AffineSubspace.vadd_mem_of_mem_direction
       (direction_affineSpan ℝ A ▸ hwD) (subset_affineSpan ℝ A hp0A)
     have hmemH : c ⬝ᵥ (w +ᵥ p0) = d := by
-      show c.ofLp ⬝ᵥ (w.ofLp + p0.ofLp) = d
+      change c.ofLp ⬝ᵥ (w.ofLp + p0.ofLp) = d
       rw [dotProduct_add, hw0, hp0H', zero_add]
     have h1 : w +ᵥ p0 ∈ A ∩ H := ⟨hmemA, (hH _).2 hmemH⟩
     have h2 : p0 ∈ A ∩ H := ⟨hp0A, hp0H⟩
@@ -352,7 +352,7 @@ theorem affDim_inter_hyperplane {A H : Set V3} {c : V3} {d : ℝ}
     refine Submodule.mem_sup.2 ⟨w - (c ⬝ᵥ w / c ⬝ᵥ u) • u, hkerD _
       (sub_mem hwD (Submodule.smul_mem _ _ huD)) ?_,
       (c ⬝ᵥ w / c ⬝ᵥ u) • u, Submodule.mem_span_singleton.2 ⟨_, rfl⟩, sub_add_cancel _ _⟩
-    show c.ofLp ⬝ᵥ (w.ofLp - (c ⬝ᵥ w / c ⬝ᵥ u) • u.ofLp) = 0
+    change c.ofLp ⬝ᵥ (w.ofLp - (c ⬝ᵥ w / c ⬝ᵥ u) • u.ofLp) = 0
     rw [dotProduct_sub, dotProduct_smul, smul_eq_mul, div_mul_cancel₀ _ hu0, sub_self]
   have hinf : K ⊓ (ℝ ∙ u) = ⊥ := by
     rw [Submodule.eq_bot_iff]; rintro _ ⟨hwK, hwS⟩
@@ -473,7 +473,7 @@ private theorem dot_neg_left (a x : V3) : (-a) ⬝ᵥ x = -(a ⬝ᵥ x) :=
 private theorem convex_halfspace_le (a : V3) (b : ℝ) : Convex ℝ {x : V3 | a ⬝ᵥ x ≤ b} := by
   intro x hx y hy u v hu hv hab
   change a ⬝ᵥ x ≤ b at hx; change a ⬝ᵥ y ≤ b at hy
-  show a ⬝ᵥ (u • x + v • y) ≤ b
+  change a ⬝ᵥ (u • x + v • y) ≤ b
   rw [dot_add, dot_smul, dot_smul]
   calc u * (a ⬝ᵥ x) + v * (a ⬝ᵥ y) ≤ u * b + v * b :=
         add_le_add (mul_le_mul_of_nonneg_left hx hu) (mul_le_mul_of_nonneg_left hy hv)
@@ -524,13 +524,15 @@ theorem POLYHEDRON_INTERS {F : Set (Set V3)} (hF : F.Finite)
 
 theorem POLYHEDRON_IMP_CLOSED {s : Set V3} (hs : polyhedron s) : IsClosed s := by
   obtain ⟨F, _, rfl, hFp⟩ := hs
-  exact isClosed_sInter fun k hk => by obtain ⟨a, b, -, rfl⟩ := hFp k hk; exact
-    isClosed_halfspace_le a b
+  exact isClosed_sInter fun k hk => by
+    obtain ⟨a, b, -, rfl⟩ := hFp k hk
+    exact isClosed_halfspace_le a b
 
 theorem POLYHEDRON_IMP_CONVEX {s : Set V3} (hs : polyhedron s) : Convex ℝ s := by
   obtain ⟨F, _, rfl, hFp⟩ := hs
-  exact convex_sInter fun k hk => by obtain ⟨a, b, -, rfl⟩ := hFp k hk; exact convex_halfspace_le a
-    b
+  exact convex_sInter fun k hk => by
+    obtain ⟨a, b, -, rfl⟩ := hFp k hk
+    exact convex_halfspace_le a b
 
 private theorem inner_eq_dot (v u : V3) : inner ℝ v u = v ⬝ᵥ u := by
   rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm]; simp
@@ -569,7 +571,7 @@ private theorem affineSubspace_polyhedron (A : AffineSubspace ℝ V3) :
           have hsp : Submodule.span ℝ (↑t : Set V3) ≤ LinearMap.ker (dotRight (x - c)) :=
             Submodule.span_le.2 fun v hv => by
               rw [SetLike.mem_coe, LinearMap.mem_ker]
-              show (x - c).ofLp ⬝ᵥ v.ofLp = 0
+              change (x - c).ofLp ⬝ᵥ v.ofLp = 0
               rw [dotProduct_comm]; exact (dot_sub v x c).trans (sub_eq_zero.2 (h v hv))
           have hu0 : (x - c).ofLp ⬝ᵥ u.ofLp = 0 := hsp (hspan.symm ▸ hu)
           rw [inner_eq_dot, dotProduct_comm]; exact hu0
@@ -595,8 +597,9 @@ theorem POLYHEDRON_INTER_AFFINE {s : Set V3} :
   · rintro ⟨F, hF, hs, hFp⟩
     rw [hs]
     exact POLYHEDRON_INTER (POLYHEDRON_AFFINE_HULL s)
-      (POLYHEDRON_INTERS hF fun k hk => by obtain ⟨a, b, ha, rfl⟩ := hFp k hk; exact
-        POLYHEDRON_HALFSPACE_LE ha b)
+      (POLYHEDRON_INTERS hF fun k hk => by
+        obtain ⟨a, b, ha, rfl⟩ := hFp k hk
+        exact POLYHEDRON_HALFSPACE_LE ha b)
 
 theorem POLYHEDRON_INTER_AFFINE_MINIMAL {s : Set V3} :
     polyhedron s ↔ ∃ F : Set (Set V3), F.Finite ∧
@@ -676,7 +679,7 @@ private theorem faceOf_supporting_eq {s : Set V3} (hs : Convex ℝ s) (a : V3) (
   · rintro p ⟨hps, hpP⟩ q ⟨hqs, hqP⟩ u v hu hv hab
     change a ⬝ᵥ p = c at hpP; change a ⬝ᵥ q = c at hqP
     refine ⟨hs hps hqs hu hv hab, ?_⟩
-    show a ⬝ᵥ (u • p + v • q) = c
+    change a ⬝ᵥ (u • p + v • q) = c
     rw [dot_add, dot_smul, dot_smul, hpP, hqP, ← add_mul, hab, one_mul]
   · rintro p q x hps hqs ⟨-, hxe⟩ ⟨u, v, hu0, hv0, huv, hxuv⟩
     have hpx : a ⬝ᵥ (u • p + v • q) = c := by
@@ -684,15 +687,16 @@ private theorem faceOf_supporting_eq {s : Set V3} (hs : Convex ℝ s) (a : V3) (
       rwa [← hxuv] at this
     rw [dot_add, dot_smul, dot_smul] at hpx
     have hsum : u * (c - a ⬝ᵥ p) + v * (c - a ⬝ᵥ q) = 0 := by
-      calc u * (c - a ⬝ᵥ p) + v * (c - a ⬝ᵥ q) = (u + v) * c - (u * (a ⬝ᵥ p) + v * (a ⬝ᵥ q)) := by
-        ring
+      calc
+        u * (c - a ⬝ᵥ p) + v * (c - a ⬝ᵥ q) =
+            (u + v) * c - (u * (a ⬝ᵥ p) + v * (a ⬝ᵥ q)) := by ring
         _ = 0 := by rw [huv, one_mul, hpx, sub_self]
     have hp := hsub p hps; have hq := hsub q hqs
     refine ⟨⟨hps, ?_⟩, ⟨hqs, ?_⟩⟩
-    · show a ⬝ᵥ p = c; by_contra hne
+    · change a ⬝ᵥ p = c; by_contra hne
       linarith [mul_pos hu0 (sub_pos.2 (lt_of_le_of_ne hp hne)), mul_nonneg hv0.le (sub_nonneg.2
         hq)]
-    · show a ⬝ᵥ q = c; by_contra hne
+    · change a ⬝ᵥ q = c; by_contra hne
       linarith [mul_pos hv0 (sub_pos.2 (lt_of_le_of_ne hq hne)), mul_nonneg hu0.le (sub_nonneg.2
         hp)]
 
@@ -742,7 +746,7 @@ section
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical PolytopeInternal
+open Kepler.Geom Set PolytopeInternal
 
 /-! ## #12a Slice kit for the minimal halfspace representation -/
 
@@ -915,7 +919,7 @@ private theorem affDim_slice {s : Set V3} {F : Set (Set V3)}
   have hwW : z - p ∈ vectorSpan ℝ s :=
     direction_affineSpan ℝ s ▸ AffineSubspace.vsub_mem_direction hzs.1 (subset_affineSpan ℝ s hps)
   have hwne : dotRight (a h) (z - p) ≠ 0 := by
-    show a h ⬝ᵥ (z - p) ≠ 0; rw [dot_sub]; linarith
+    change a h ⬝ᵥ (z - p) ≠ 0; rw [dot_sub]; linarith
   have hzp : (z - p : V3) ≠ 0 := fun hc => hwne (by simp [hc])
   have hsup : (vectorSpan ℝ s ⊓ LinearMap.ker (dotRight (a h))) ⊔ (ℝ ∙ (z - p)) =
       vectorSpan ℝ s := by
@@ -1008,7 +1012,7 @@ private theorem affineSpan_subset_hyperplane {t : Set V3} {a : V3} {b : ℝ}
       exact sub_eq_zero.2 ((hsub hq).trans hp.symm)
   intro q hq
   have h1 : a ⬝ᵥ (q - p) = 0 := AffineSubspace.mem_mk'.1 (hT hq)
-  rw [dot_sub] at h1; show a ⬝ᵥ q = b; linarith
+  rw [dot_sub] at h1; change a ⬝ᵥ q = b; linarith
 
 /-- The intersection of a finite nonempty family of faces of `s` is a face. -/
 private theorem faceOf_sInter {s : Set V3} :
@@ -1186,8 +1190,9 @@ private theorem leftEndpoint_extreme (a b : V3) :
     rw [hA'] at hxeq; linear_combination (norm := module) hxeq
   have hB0 : l * m₁ + m * m₂ = 0 :=
     (smul_eq_zero.1 hB).resolve_right (sub_ne_zero.2 (Ne.symm hab))
-  have hm₁0 : m₁ = 0 := (mul_eq_zero.1 (by nlinarith [mul_nonneg hl0.le hm₁, mul_nonneg hm
-    hm₂])).resolve_left hl0.ne'
+  have hmul : l * m₁ = 0 := by
+    nlinarith [mul_nonneg hl0.le hm₁, mul_nonneg hm hm₂]
+  have hm₁0 : m₁ = 0 := (mul_eq_zero.1 hmul).resolve_left hl0.ne'
   left; rw [← hye, hm₁0, zero_smul, add_zero, show l₁ = 1 by linarith, one_smul]
 
 /-- HOL `EXTREME_POINT_OF_SEGMENT` (polytope1.ml:1865). -/

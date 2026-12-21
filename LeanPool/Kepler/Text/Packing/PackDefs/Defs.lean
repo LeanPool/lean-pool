@@ -33,7 +33,7 @@ public import Mathlib.Tactic.NormNum.RealSqrt
 section
 namespace Kepler.Text
 
-open Set Metric MeasureTheory Filter Topology Classical
+open Set Metric MeasureTheory Filter Topology
 
 noncomputable section
 
@@ -110,7 +110,7 @@ private theorem jg_packing_subset_unions_ball (S : Set Space3) (p : Space3) (r :
   linarith
 
 /-- Rewrite of a finite-set-indexed union as a `Finset`-indexed union. -/
-private theorem jg_biUnion_toFinset_eq {α ι : Type*} [DecidableEq ι] {t : Set ι}
+private theorem jg_biUnion_toFinset_eq {α ι : Type*} {t : Set ι}
     (ht : t.Finite) (f : ι → Set α) : (⋃ i ∈ t, f i) = ⋃ i ∈ Set.Finite.toFinset ht, f i := by
   ext x
   simp
@@ -290,7 +290,7 @@ private theorem jg_measure_unions_sum_voronoi (S : Set Space3) (p : Space3) (r :
   have hdisj : Set.PairwiseDisjoint ((hfin.toFinset : Finset Space3) : Set Space3)
       (fun v => jg_voronoi_open S v) := by
     intro v hv w hw hne
-    show Disjoint (jg_voronoi_open S v) (jg_voronoi_open S w)
+    change Disjoint (jg_voronoi_open S v) (jg_voronoi_open S w)
     rw [Set.disjoint_iff_inter_eq_empty, Set.eq_empty_iff_forall_notMem]
     intro x hx
     linarith [hx.1 w (hfin.mem_toFinset.mp hw).1 hne.symm, hx.2 v (hfin.mem_toFinset.mp hv).1 hne]
@@ -510,14 +510,15 @@ critical edge weights, cell clusters, and `TSKAJXY_statement`.
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Support conventions -/
 
 /-- HOL `sum S f` for a set `S` (junk on infinite sets; here `0`, same
 convention as `Kepler.Geom.linCombo`, Kepler/Geom/Aff.lean:28). -/
-def setSum {α : Type*} (s : Set α) (f : α → ℝ) : ℝ :=
-  if h : Set.Finite s then ∑ w ∈ h.toFinset, f w else 0
+def setSum {α : Type*} (s : Set α) (f : α → ℝ) : ℝ := by
+  classical
+  exact if h : Set.Finite s then ∑ w ∈ h.toFinset, f w else 0
 
 /-- HOL `HD` on `real^3` lists (junk on `[]`; here `0`). -/
 def hdV (ul : List V3) : V3 := ul.headD 0
@@ -748,8 +749,9 @@ def cellParams (V : Set V3) (X : Set V3) : ℕ × List V3 :=
 
 /-- HOL `VX` (pack_defs.hl:87-94): the vertices of cell `X` — the first
 `k` points of the parameter list (empty for null cells and `k = 0`). -/
-def VX (V : Set V3) (X : Set V3) : Set V3 :=
-  if nullSet X then ∅
+def VX (V : Set V3) (X : Set V3) : Set V3 := by
+  classical
+  exact if nullSet X then ∅
   else
     let p := cellParams V X
     if p.1 = 0 then ∅ else ((truncateSimplex (p.1 - 1) p.2).toFinset : Set V3)
@@ -784,8 +786,9 @@ def cellParamsD (V : Set V3) (X : Set V3) (vl : List V3) : ℕ × List V3 :=
 /-- HOL `dihX` (pack_defs.hl:119-125): the dihedral angle of cell `X` across
 the oriented edge `(v0, v1)`, read off from `cell_params_d` at `k = 2,3,4`
 (`0` for null cells and `k ≤ 1`). -/
-def dihX (V : Set V3) (X : Set V3) (p : V3 × V3) : ℝ :=
-  if nullSet X then 0
+def dihX (V : Set V3) (X : Set V3) (p : V3 × V3) : ℝ := by
+  classical
+  exact if nullSet X then 0
   else
     let q := cellParamsD V X [p.1, p.2]
     if q.1 = 2 then dihu2 V q.2
@@ -819,8 +822,9 @@ def marchalQuartic (h : ℝ) : ℝ :=
 pattern-lambda `\{u,v}. ...` is rendered by `Classical.epsilon` on the
 unfolding `e = {u,v}` (HOL's own pattern abstraction is a choice; the
 chapter proves the value order-independent). -/
-def gammaX (V : Set V3) (X : Set V3) (f : ℝ → ℝ) : ℝ :=
-  volume.real X - (2 * mm1 / Real.pi) * totalSolid V X +
+def gammaX (V : Set V3) (X : Set V3) (f : ℝ → ℝ) : ℝ := by
+  classical
+  exact volume.real X - (2 * mm1 / Real.pi) * totalSolid V X +
     (8 * mm2 / Real.pi) *
       setSum (edgeX V X) fun e =>
         if e ∈ edgeX V X then
@@ -865,8 +869,9 @@ def bump (h : ℝ) : ℝ :=
 def criticalEdgeY (y : ℝ) : Prop := 2 * hminus ≤ y ∧ y ≤ 2 * hplus
 
 /-- HOL `wtcount3_y` (pack_defs.hl:169-172). -/
-def wtcount3Y (y1 y2 y3 : ℝ) : ℕ :=
-  (if criticalEdgeY y1 then 1 else 0) +
+def wtcount3Y (y1 y2 y3 : ℝ) : ℕ := by
+  classical
+  exact (if criticalEdgeY y1 then 1 else 0) +
     (if criticalEdgeY y2 then 1 else 0) +
     (if criticalEdgeY y3 then 1 else 0)
 
@@ -882,8 +887,9 @@ def cellCluster (V : Set V3) (e : Set V3) : Set (Set V3) :=
 /-- HOL `beta_bump_v1` (pack_defs.hl:180-187): the bump correction
 `bump (radV e) - bump (radV e')` on the critical-edge pair `(e, e')` of a
 cell whose other edges are subcritical. -/
-def betaBumpV1 (V : Set V3) (e : Set V3) (X : Set V3) : ℝ :=
-  let e' := VX V X \ e
+def betaBumpV1 (V : Set V3) (e : Set V3) (X : Set V3) : ℝ := by
+  classical
+  exact let e' := VX V X \ e
   if X ∈ mcellSet V ∧ ¬nullSet X ∧ e ∈ criticalEdgeX V X ∧
       e' ∈ criticalEdgeX V X ∧
       ∀ f ∈ edgeX V X, f = e ∨ f = e' ∨ f ∈ subcriticalEdgeX V X then

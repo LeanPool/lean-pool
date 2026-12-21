@@ -29,7 +29,7 @@ Self-contained Voronoi/bisector/halfspace lemmas (`initialSublist`, `truncateSim
 noncomputable section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-- HOL `bis` (sphere.hl:360). -/
 def bis (u v : V3) : Set V3 := {x | dist x u = dist x v}
@@ -327,12 +327,12 @@ theorem p2g_OMEGA_LIST_N_LEMMA (V : Set V3) (ul : List V3) (k i : ℕ)
     omegaListN V ul k = omegaListN V (truncateSimplex (k + i) ul) k := by
   induction k generalizing i with
   | zero =>
-    show hdV ul = hdV (truncateSimplex (0 + i) ul)
+    change hdV ul = hdV (truncateSimplex (0 + i) ul)
     rw [Nat.zero_add]; exact (p2g_HD_TRUNCATE_SIMPLEX ul i (by omega)).symm
   | succ k ih =>
     have h2 := ih (i + 1) (by omega)
     rw [show k + (i + 1) = k + 1 + i by omega] at h2
-    show closestPoint (voronoiList V (truncateSimplex (k + 1) ul)) (omegaListN V ul k) =
+    change closestPoint (voronoiList V (truncateSimplex (k + 1) ul)) (omegaListN V ul k) =
       closestPoint (voronoiList V (truncateSimplex (k + 1) (truncateSimplex (k + 1 + i) ul)))
         (omegaListN V (truncateSimplex (k + 1 + i) ul) k)
     rw [p2g_TRUNCATE_TRUNCATE_SIMPLEX ul (k + 1) (k + 1 + i) (by omega) (by omega), h2]
@@ -398,8 +398,9 @@ private theorem p2g_KHEJKCI_GEN (V : Set V3) (k r : ℕ) (ul vl : List V3)
     simp only [Finset.mem_coe, List.mem_toFinset, List.mem_cons, List.mem_append] at hu ⊢; tauto
   refine ⟨by rintro x ⟨hx1, hx2⟩; exact ⟨hx1, by rintro _ ⟨u, hu, rfl⟩; exact hx2 _ ⟨u, hsubTT hu,
     rfl⟩⟩,
-    (p2g_CONVEX_VORONOI_CLOSED V _).inter (convex_sInter (by rintro _ ⟨u, -, rfl⟩; exact
-      p2g_CONVEX_BIS _ _)),
+    (p2g_CONVEX_VORONOI_CLOSED V _).inter (convex_sInter (by
+      rintro _ ⟨u, -, rfl⟩
+      exact p2g_CONVEX_BIS _ _)),
     ?_⟩
   rintro a b x ⟨ha1, -⟩ ⟨hb1, -⟩ ⟨-, hx2⟩ hseg
   have hstep : ∀ u ∈ ((h :: (t ++ yl)).toFinset : Set V3), a ∈ bis h u ∧ b ∈ bis h u := fun u hu =>
@@ -563,8 +564,10 @@ private theorem p2g_HALFSPACE_EQ (a : V3) (b : ℝ) (c : V3) (d : ℝ) :
       by_cases hc : c = 0
       · subst hc
         have hz : 0 ≤ b ↔ 0 ≤ d := by simpa [hzdot] using hiff 0
-        exact Or.inr ⟨rfl, rfl, by by_cases hb : 0 ≤ b <;> [exact Or.inl ⟨hb, hz.1 hb⟩; exact Or.inr
-          ⟨lt_of_not_ge hb, lt_of_not_ge (fun hd => hb (hz.2 hd))⟩]⟩
+        refine Or.inr ⟨rfl, rfl, ?_⟩
+        by_cases hb : 0 ≤ b
+        · exact Or.inl ⟨hb, hz.1 hb⟩
+        · exact Or.inr ⟨lt_of_not_ge hb, lt_of_not_ge (fun hd => hb (hz.2 hd))⟩
       · exfalso
         have hcc : c ⬝ᵥ c ≠ 0 := fun h0 => hc (hdotself c h0)
         by_cases hb : 0 ≤ b
@@ -731,8 +734,9 @@ theorem p2g_POLYHEDRON_VORONOI_LIST (V : Set V3) (ul : List V3) (hV : Packing V)
     rw [p2g_VORONOI_LIST_BIS_LE V h t hsub, hWeq]
     exact POLYHEDRON_INTER
       (POLYHEDRON_INTERS (hWfin.image _) (by rintro _ ⟨u, -, rfl⟩; exact p2g_polyhedron_bisLe h u))
-      (POLYHEDRON_INTERS ((Finset.finite_toSet t.toFinset).image _) (by rintro _ ⟨u, -, rfl⟩; exact
-        p2g_polyhedron_bisLe u h))
+      (POLYHEDRON_INTERS ((Finset.finite_toSet t.toFinset).image _) (by
+        rintro _ ⟨u, -, rfl⟩
+        exact p2g_polyhedron_bisLe u h))
 
 end Kepler.Text
 end
@@ -752,7 +756,7 @@ Port of Flyspeck `packing/pack3.hl` and `sphere.hl` support lemmas:
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 
 /-! ## Definitions and Bridges -/
 
@@ -795,15 +799,22 @@ private lemma mem_convexHull_fintype {s : Set V3} [Fintype ↥s] {y : V3}
   have hy' : y ∈ convexHull ℝ (Set.range ((↑) : ↥s → V3)) := by simpa using hy
   rw [convexHull_range_eq_exists_affineCombination] at hy'
   obtain ⟨F, w, hw0, hw1, hwF⟩ := hy'
-  refine ⟨fun i => if i ∈ F then w i else 0, fun i => by dsimp; split_ifs with hi <;> [exact hw0 i
-    hi; rfl],
+  refine ⟨fun i => if i ∈ F then w i else 0, ?_,
     by simpa [Finset.sum_ite_mem] using hw1, ?_⟩
+  · intro i
+    dsimp only
+    split_ifs with hi
+    · exact hw0 i hi
+    · rfl
   rw [← hwF, Finset.affineCombination_eq_linear_combination _ _ _ hw1]
   simp [ite_smul, Finset.sum_ite_mem]
 
-private lemma mem_extremePoints_of_affineIndependent {s : Set V3} [Fintype ↥s]
+private lemma mem_extremePoints_of_affineIndependent {s : Set V3}
     (hs : ¬ affineDependent s) {x : V3} (hx : x ∈ s) :
     x ∈ (convexHull ℝ s).extremePoints ℝ := by
+  classical
+  have hfinite : Finite ↥s := (finiteDimensional_iff_finite ℝ (not_not.mp hs)).mp inferInstance
+  let := Fintype.ofFinite ↥s
   refine ⟨subset_convexHull ℝ s hx, fun a ha b hb ⟨t, u, ht, hu, htu, hcomb⟩ => ?_⟩
   obtain ⟨wa, hwa0, hwa1, hwa⟩ := mem_convexHull_fintype ha
   obtain ⟨wb, hwb0, hwb1, hwb⟩ := mem_convexHull_fintype hb
@@ -835,8 +846,6 @@ private lemma mem_extremePoints_of_affineIndependent {s : Set V3} [Fintype ↥s]
 
 theorem CONVEX_HULL_EQ_EQ_SET_EQ (s t : Set V3) (hs : ¬ affineDependent s)
     (ht : ¬ affineDependent t) : (convexHull ℝ s = convexHull ℝ t ↔ s = t) := by
-  have := ((finite_vectorSpan_iff_setFinite ℝ (not_not.mp hs)).1 inferInstance).fintype
-  have := ((finite_vectorSpan_iff_setFinite ℝ (not_not.mp ht)).1 inferInstance).fintype
   refine ⟨fun hconv => Set.Subset.antisymm ?_ ?_, fun h => by rw [h]⟩
   · exact fun x hx => extremePoints_convexHull_subset (hconv ▸
     mem_extremePoints_of_affineIndependent hs hx)
@@ -1025,7 +1034,9 @@ theorem VORONOI_INTER_BIS_LE (V : Set V3) (v : V3) (hV : Packing V) (hs : satura
       obtain ⟨q, hqx, hqv⟩ := MID_POINT_EXISTS v x 2 (by norm_num) (by rw [dist_comm]; linarith)
       obtain ⟨p, hpV, hpq⟩ := hs q
       have hqv' : dist q v = 2 := by rwa [dist_comm]
-      have hpb : dist p v < 4 := by have := dist_triangle p q v; rw [dist_comm p q] at this;
+      have hpb : dist p v < 4 := by
+        have := dist_triangle p q v
+        rw [dist_comm p q] at this
         linarith
       have hpv : p ≠ v := fun h0 => by rw [h0] at hpq; linarith
       have hB : dist x v ≤ dist x p := hx (bisLe v p) ⟨p, ⟨hpV, Metric.mem_ball.2 hpb, hpv⟩, rfl⟩
@@ -1246,8 +1257,9 @@ theorem LIST_SUBSET (V : Set V3) (ul : List V3) (h : V3) (t : List V3)
     (hsub : (ul.toFinset : Set V3) ⊆ V) (hcons : ul = h :: t) : h ∈ V ∧ (t.toFinset : Set V3) ⊆ V :=
       by
   subst hcons
-  exact ⟨hsub (by simp), fun u hu => hsub (by simp only [Finset.mem_coe, List.mem_toFinset] at hu ⊢;
-    exact List.mem_cons_of_mem h hu)⟩
+  refine ⟨hsub (by simp), fun u hu => hsub ?_⟩
+  simp only [Finset.mem_coe, List.mem_toFinset] at hu ⊢
+  exact List.mem_cons_of_mem h hu
 
 theorem VORONOI_LIST_BIS_LE (V : Set V3) (ul : List V3) (h : V3) (t : List V3)
     (hsub : (ul.toFinset : Set V3) ⊆ V) (hcons : ul = h :: t) :
@@ -1388,7 +1400,9 @@ private lemma polytope_of_compact_polyhedron_aux :
       have := affDim_nonneg_iff.2 (Set.nonempty_iff_ne_empty.2 hf.2.1); have := hf.2.2
       exact ih (d - 1) (by omega) f hfp (Metric.isCompact_of_isClosed_isBounded
         (POLYHEDRON_IMP_CLOSED hfp) (hcomp.isBounded.subset hf.1.1)) (by omega)
-    let Gfam (f : Set V3) : Set V3 := if hf : FacetOf f s then (hfacpoly f hf).choose else ∅
+    let Gfam (f : Set V3) : Set V3 :=
+      @dite (Set V3) (FacetOf f s) (Classical.propDecidable _)
+        (fun hf => (hfacpoly f hf).choose) (fun _ => ∅)
     have hG1 : ∀ f, FacetOf f s → (Gfam f).Finite := fun f hf => by simpa [Gfam, hf] using (hfacpoly
       f hf).choose_spec.1
     have hG2 : ∀ f, FacetOf f s → convexHull ℝ (Gfam f) = f := fun f hf => by simpa [Gfam, hf] using
@@ -1445,19 +1459,19 @@ theorem OMEGA_LIST_N_LEMMA (V : Set V3) (ul : List V3) (k i : ℕ)
     omegaListN V ul k = omegaListN V (truncateSimplex (k + i) ul) k := by
   induction k generalizing i with
   | zero =>
-    show hdV ul = hdV (truncateSimplex (0 + i) ul)
+    change hdV ul = hdV (truncateSimplex (0 + i) ul)
     rw [Nat.zero_add]; exact (HD_TRUNCATE_SIMPLEX ul i (by omega)).symm
   | succ k ih =>
     have h2 := ih (i + 1) (by omega)
     rw [show k + (i + 1) = k + 1 + i by omega] at h2
-    show closestPoint (voronoiList V (truncateSimplex (k + 1) ul)) (omegaListN V ul k) =
+    change closestPoint (voronoiList V (truncateSimplex (k + 1) ul)) (omegaListN V ul k) =
       closestPoint (voronoiList V (truncateSimplex (k + 1) (truncateSimplex (k + 1 + i) ul)))
         (omegaListN V (truncateSimplex (k + 1 + i) ul) k)
     rw [TRUNCATE_TRUNCATE_SIMPLEX ul (k + 1) (k + 1 + i) (by omega) (by omega), h2]
 
 theorem OMEGA_LIST_LEMMA (V : Set V3) (ul : List V3) (k : ℕ) (h : k + 1 ≤ ul.length) :
     omegaList V (truncateSimplex k ul) = omegaListN V ul k := by
-  show omegaListN V (truncateSimplex k ul) ((truncateSimplex k ul).length - 1) = _
+  change omegaListN V (truncateSimplex k ul) ((truncateSimplex k ul).length - 1) = _
   rw [LENGTH_TRUNCATE_SIMPLEX k ul h]; simpa using (OMEGA_LIST_N_LEMMA V ul k 0 (by omega)).symm
 
 theorem BARV_IMP_VORONOI_LIST_NOT_EMPTY (V : Set V3) (ul : List V3) (k : ℕ)

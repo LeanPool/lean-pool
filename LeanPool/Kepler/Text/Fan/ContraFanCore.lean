@@ -29,7 +29,6 @@ open Kepler.Geom
 open Kepler.Text
 open Kepler
 open Set Metric
-open Classical
 
 namespace Kepler.Text.ContraFan
 
@@ -83,7 +82,7 @@ theorem affGe_0_1_char (v y : V3) :
   simp only [affGe, Set.mem_ofPred_eq, Affsign]
   constructor
   · rintro ⟨f, hfin, hsum, hpos, hone⟩
-    by_cases h0v : (0:V3) = v
+    by_cases h0v : (0 : V3) = v
     · subst h0v
       have hS : hfin.toFinset = ({0} : Finset V3) := by
         ext z
@@ -98,7 +97,7 @@ theorem affGe_0_1_char (v y : V3) :
       rw [hsum]
       simp
   · rintro ⟨t, ht, rfl⟩
-    by_cases h0v : (0:V3) = v
+    by_cases h0v : (0 : V3) = v
     · subst h0v
       have hfin0 : (({0} : Set V3) ∪ {0} : Set V3).Finite := Set.toFinite _
       have hS : hfin0.toFinset = ({0} : Finset V3) := by
@@ -143,8 +142,8 @@ theorem affGe_0_2_char {v1 v2 : V3} (h01 : v1 ≠ 0) (h02 : v2 ≠ 0) (h12 : v1 
     simp only [smul_zero, zero_add] at hsum
     exact ⟨f v1, f v2, hpos v1 (by simp), hpos v2 (by simp), by rw [hsum]⟩
   · rintro ⟨t1, t2, ht1, ht2, rfl⟩
-    have hv01 : (0:V3) ≠ v1 := fun h => h01 h.symm
-    have hv02 : (0:V3) ≠ v2 := fun h => h02 h.symm
+    have hv01 : (0 : V3) ≠ v1 := fun h => h01 h.symm
+    have hv02 : (0 : V3) ≠ v2 := fun h => h02 h.symm
     have hfin0 : (({0} : Set V3) ∪ {v1, v2} : Set V3).Finite := Set.toFinite _
     have hS : hfin0.toFinset = ({0, v1, v2} : Finset V3) := by
       ext z
@@ -200,9 +199,10 @@ non-zero;
 `hfin'` is a combination of limited requirements - the express limit of the `Affsign` in this
 warehouse.
 -/
-theorem affGe_0_subset {t t' : Set V3} (hsub : t ⊆ t') (h0t' : (0:V3) ∉ t')
+theorem affGe_0_subset {t t' : Set V3} (hsub : t ⊆ t') (h0t' : (0 : V3) ∉ t')
     (hfin' : (({0} : Set V3) ∪ t').Finite) :
     affGe {0} t ⊆ affGe {0} t' := by
+  classical
   rintro y ⟨f, hfin, hsum, hpos, hone⟩
   set g : V3 → ℝ := fun z => if z ∈ ({0} : Set V3) ∪ t then f z else 0 with hgdef
   have hSsub : hfin.toFinset ⊆ hfin'.toFinset := by
@@ -213,14 +213,14 @@ theorem affGe_0_subset {t t' : Set V3} (hsub : t ⊆ t') (h0t' : (0:V3) ∉ t')
     intro z hz
     have hzt : z ∈ ({0} : Set V3) ∪ t := by
       simpa only [Set.Finite.mem_toFinset] using hz
-    show (if z ∈ ({0} : Set V3) ∪ t then f z else 0) = f z
+    change (if z ∈ ({0} : Set V3) ∪ t then f z else 0) = f z
     simp only [hzt, ↓reduceIte]
   have hside : ∀ z ∈ hfin'.toFinset, z ∉ hfin.toFinset → g z • z = 0 := by
     intro z hz' hz
     have hzn : z ∉ ({0} : Set V3) ∪ t := by
       intro hcontra
       exact hz (by simpa only [Set.Finite.mem_toFinset] using hcontra)
-    show (if z ∈ ({0} : Set V3) ∪ t then f z else 0) • z = 0
+    change (if z ∈ ({0} : Set V3) ∪ t then f z else 0) • z = 0
     simp only [hzn, ↓reduceIte, zero_smul]
   have hvec : ∑ w ∈ hfin.toFinset, g w • w = ∑ w ∈ hfin'.toFinset, g w • w :=
     Finset.sum_subset hSsub hside
@@ -228,7 +228,7 @@ theorem affGe_0_subset {t t' : Set V3} (hsub : t ⊆ t') (h0t' : (0:V3) ∉ t')
     Finset.sum_subset hSsub (fun z hz' hz => by
       have hzn : z ∉ ({0} : Set V3) ∪ t := fun h =>
         hz (by simpa only [Set.Finite.mem_toFinset] using h)
-      show (if z ∈ ({0} : Set V3) ∪ t then f z else 0) = 0
+      change (if z ∈ ({0} : Set V3) ∪ t then f z else 0) = 0
       simp only [hzn, ↓reduceIte])
   refine ⟨g, hfin', ?_, ?_, ?_⟩
   · calc y = ∑ w ∈ hfin.toFinset, f w • w := hsum
@@ -239,7 +239,7 @@ theorem affGe_0_subset {t t' : Set V3} (hsub : t ⊆ t') (h0t' : (0:V3) ∉ t')
     by_cases hzt : z ∈ t
     · have hpz := hpos z hzt
       have hzt' : z ∈ ({0} : Set V3) ∪ t := Set.mem_union_right _ hzt
-      show 0 ≤ (if z ∈ ({0} : Set V3) ∪ t then f z else 0)
+      change 0 ≤ (if z ∈ ({0} : Set V3) ∪ t then f z else 0)
       simp only [hzt', ↓reduceIte]
       exact hpz
     · have hz0 : z ≠ 0 := fun h => h0t' (h ▸ hz)
@@ -247,7 +247,7 @@ theorem affGe_0_subset {t t' : Set V3} (hsub : t ⊆ t') (h0t' : (0:V3) ∉ t')
         rcases Set.mem_union _ _ _ |>.1 h with h1 | h1
         · exact hz0 h1
         · exact hzt h1
-      show 0 ≤ (if z ∈ ({0} : Set V3) ∪ t then f z else 0)
+      change 0 ≤ (if z ∈ ({0} : Set V3) ∪ t then f z else 0)
       simp only [hzn, ↓reduceIte, le_refl]
   · calc ∑ w ∈ hfin'.toFinset, g w = ∑ w ∈ hfin.toFinset, g w := hscal.symm
       _ = ∑ w ∈ hfin.toFinset, f w := Finset.sum_congr rfl fun z hz => h1 z hz
@@ -271,15 +271,15 @@ theorem annulus_ray_absurd {v w : V3} (hv2 : 2 ≤ ‖v‖) (hw2 : 2 ≤ ‖w‖
     rw [hse, norm_smul, Real.norm_eq_abs]
   rcases le_or_gt c 1 with h1 | h1
   · have hab : |c - 1| = 1 - c := by
-      rw [abs_sub_comm, abs_of_nonneg (by linarith : (0:ℝ) ≤ 1 - c)]
+      rw [abs_sub_comm, abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 - c)]
     have hsum : ‖v‖ + dist v w = ‖w‖ := by rw [hn_v, hd_vw, hab]; ring
-    have h4 : (4:ℝ) ≤ ‖v‖ + dist v w := by linarith
-    have h252 : (2:ℝ) * h0 = 2.52 := two_h0
+    have h4 : (4 : ℝ) ≤ ‖v‖ + dist v w := by linarith
+    have h252 : (2 : ℝ) * h0 = 2.52 := two_h0
     linarith
   · have hab : |c - 1| = c - 1 := abs_of_nonneg (by linarith)
     have hsum : ‖w‖ + dist v w = ‖v‖ := by rw [hn_v, hd_vw, hab]; ring
-    have h4 : (4:ℝ) ≤ ‖w‖ + dist v w := by linarith
-    have h252 : (2:ℝ) * h0 = 2.52 := two_h0
+    have h4 : (4 : ℝ) ≤ ‖w‖ + dist v w := by linarith
+    have h252 : (2 : ℝ) * h0 = 2.52 := two_h0
     linarith
 
 /--
@@ -292,15 +292,15 @@ theorem dot_pos_lemma {v w : V3} (hv : v ∈ ballAnnulus) (hw : w ∈ ballAnnulu
   obtain ⟨hw2, -⟩ := inBallAnnulus hw
   by_contra hcon
   push Not at hcon
-  have hsqv : (4:ℝ) ≤ ‖v‖ ^ 2 := by nlinarith [hv2]
-  have hsqw : (4:ℝ) ≤ ‖w‖ ^ 2 := by nlinarith [hw2]
+  have hsqv : (4 : ℝ) ≤ ‖v‖ ^ 2 := by nlinarith [hv2]
+  have hsqw : (4 : ℝ) ≤ ‖w‖ ^ 2 := by nlinarith [hw2]
   have hkey : ‖v - w‖ ^ 2 = ‖v‖ ^ 2 + ‖w‖ ^ 2 - 2 * inner ℝ v w := by
     have h1 : ‖v - w‖ ^ 2 = inner ℝ (v - w) (v - w) := (real_inner_self_eq_norm_sq _).symm
     rw [h1, inner_sub_left, inner_sub_right, inner_sub_right, real_inner_comm v w,
       real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
     ring
   have hdist : dist v w = ‖v - w‖ := dist_eq_norm v w
-  have h1 : (8:ℝ) ≤ ‖v - w‖ ^ 2 := by rw [hkey]; linarith
+  have h1 : (8 : ℝ) ≤ ‖v - w‖ ^ 2 := by rw [hkey]; linarith
   have h2 : dist v w ^ 2 ≤ (2 * h0) ^ 2 := pow_le_pow_left₀ dist_nonneg hd 2
   rw [two_h0] at h2
   rw [← hdist] at h1
@@ -315,13 +315,13 @@ This corresponds to the three branches of the HOL.
 -/
 theorem estd_non_collinear_lemma {v w : V3} (hv : v ∈ ballAnnulus) (hw : w ∈ ballAnnulus)
     (hd1 : 2 ≤ dist v w) (hd2 : dist v w ≤ 2 * h0) :
-    ¬ Collinear ℝ (insert (0:V3) ({v, w} : Set V3)) := by
+    ¬ Collinear ℝ (insert (0 : V3) ({v, w} : Set V3)) := by
   obtain ⟨hv2, hvup⟩ := inBallAnnulus hv
   obtain ⟨hw2, hwup⟩ := inBallAnnulus hw
   intro hcol
   rw [collinear_iff_exists_forall_eq_smul_vadd] at hcol
   obtain ⟨p₀, u, hall⟩ := hcol
-  obtain ⟨r0, hr0⟩ := hall (0:V3) (by simp)
+  obtain ⟨r0, hr0⟩ := hall (0 : V3) (by simp)
   obtain ⟨r1, hr1⟩ := hall v (by simp)
   obtain ⟨r2, hr2⟩ := hall w (by simp)
   simp only [vadd_eq_add] at hr0 hr1 hr2
@@ -358,8 +358,8 @@ theorem estd_non_collinear_lemma {v w : V3} (hv : v ∈ ballAnnulus) (hw : w ∈
     have h2 : |1 - (r2 - r0) * (r1 - r0)⁻¹| = 1 - (r2 - r0) * (r1 - r0)⁻¹ :=
       abs_of_pos (by linarith)
     have hdn : dist v w = ‖v‖ + ‖w‖ := by rw [hd, hn_w, h1, h2]; ring
-    have h4 : (4:ℝ) ≤ ‖v‖ + ‖w‖ := by linarith
-    have h252 : (2:ℝ) * h0 = 2.52 := two_h0
+    have h4 : (4 : ℝ) ≤ ‖v‖ + ‖w‖ := by linarith
+    have h252 : (2 : ℝ) * h0 = 2.52 := two_h0
     linarith
   · -- t = 0:w = 0, in contradiction with annulus lower bounds
     rw [ht, zero_smul] at hwt
@@ -374,16 +374,16 @@ theorem estd_non_collinear_lemma {v w : V3} (hv : v ∈ ballAnnulus) (hw : w ∈
         abs_of_nonneg (by linarith)
       have hwn : ‖w‖ = (r2 - r0) * (r1 - r0)⁻¹ * ‖v‖ := by rw [hn_w, h1]
       have hdn : dist v w = ‖v‖ - ‖w‖ := by rw [hd, h2, hwn]; ring
-      have h252 : (2:ℝ) * h0 = 2.52 := two_h0
+      have h252 : (2 : ℝ) * h0 = 2.52 := two_h0
       linarith
     · -- 1 < t:dist = ‖w‖ - ‖v‖ ≤ 2h0 - 2 < 2
       have h1 : |(r2 - r0) * (r1 - r0)⁻¹| = (r2 - r0) * (r1 - r0)⁻¹ :=
-        abs_of_nonneg (by linarith : (0:ℝ) ≤ (r2 - r0) * (r1 - r0)⁻¹)
+        abs_of_nonneg (by linarith : (0 : ℝ) ≤ (r2 - r0) * (r1 - r0)⁻¹)
       have h2 : |1 - (r2 - r0) * (r1 - r0)⁻¹| = (r2 - r0) * (r1 - r0)⁻¹ - 1 := by
-        rw [abs_sub_comm, abs_of_nonneg (by linarith : (0:ℝ) ≤ (r2 - r0) * (r1 - r0)⁻¹ - 1)]
+        rw [abs_sub_comm, abs_of_nonneg (by linarith : (0 : ℝ) ≤ (r2 - r0) * (r1 - r0)⁻¹ - 1)]
       have hwn : ‖w‖ = (r2 - r0) * (r1 - r0)⁻¹ * ‖v‖ := by rw [hn_w, h1]
       have hdn : dist v w = ‖w‖ - ‖v‖ := by rw [hd, h2, hwn]; ring
-      have h252 : (2:ℝ) * h0 = 2.52 := two_h0
+      have h252 : (2 : ℝ) * h0 = 2.52 := two_h0
       linarith
 
 /-! ## Three-Point Geometric Core (`LEMMA_3_POINTS_FINAL`) -/
@@ -402,24 +402,24 @@ g = x2 + y2 − (5438/3969) xy − (100/63) (x+y) (consistent item 2 ( 63/25) 2 
 ) by x2 <unk> (13/25)x, y2 <unk> (13/25)y, 13/25 < 100/63;
 The equation is obtained at the corner (63/25, 63/25) (i.e. r = 2h0, dist = 2).
 -/
-private theorem quad_corner (a b : ℝ) (ha1 : (2:ℝ) ≤ a) (ha2 : a ≤ 2 * h0)
-    (hb1 : (2:ℝ) ≤ b) (hb2 : b ≤ 2 * h0) :
-    a * a + b * b - (5438:ℝ) / 3969 * a * b ≤ 4 := by
+private theorem quad_corner (a b : ℝ) (ha1 : (2 : ℝ) ≤ a) (ha2 : a ≤ 2 * h0)
+    (hb1 : (2 : ℝ) ≤ b) (hb2 : b ≤ 2 * h0) :
+    a * a + b * b - (5438 : ℝ) / 3969 * a * b ≤ 4 := by
   rw [two_h0] at ha2 hb2
-  have hkey : a * a + b * b - (5438:ℝ) / 3969 * a * b - 4
+  have hkey : a * a + b * b - (5438 : ℝ) / 3969 * a * b - 4
       = (63/25 - a) * (63/25 - a) + (63/25 - b) * (63/25 - b)
-        - (5438:ℝ) / 3969 * (63/25 - a) * (63/25 - b)
-        - (100:ℝ) / 63 * ((63/25 - a) + (63/25 - b)) := by
+        - (5438 : ℝ) / 3969 * (63/25 - a) * (63/25 - b)
+        - (100 : ℝ) / 63 * ((63/25 - a) + (63/25 - b)) := by
     field_simp
     ring
-  have hx1 : (0:ℝ) ≤ 63/25 - a := by linarith
+  have hx1 : (0 : ℝ) ≤ 63/25 - a := by linarith
   have hx2 : 63/25 - a ≤ 13/25 := by linarith
-  have hy1 : (0:ℝ) ≤ 63/25 - b := by linarith
+  have hy1 : (0 : ℝ) ≤ 63/25 - b := by linarith
   have hy2 : 63/25 - b ≤ 13/25 := by linarith
   have hp1 : (63/25 - a) * (63/25 - a) ≤ (13/25) * (63/25 - a) := by nlinarith
   have hp2 : (63/25 - b) * (63/25 - b) ≤ (13/25) * (63/25 - b) := by nlinarith
-  have hp3 : (0:ℝ) ≤ (63/25 - a) * (63/25 - b) := by nlinarith
-  have hp4 : (0:ℝ) ≤ (5438:ℝ) / 3969 * ((63/25 - a) * (63/25 - b)) :=
+  have hp3 : (0 : ℝ) ≤ (63/25 - a) * (63/25 - b) := by nlinarith
+  have hp4 : (0 : ℝ) ≤ (5438 : ℝ) / 3969 * ((63/25 - a) * (63/25 - b)) :=
     mul_nonneg (by norm_num) hp3
   linarith [hkey, hp1, hp2, hp3, hp4]
 
@@ -428,18 +428,18 @@ Bottom of the short corner: dist v w w <unk>2h0 <unk> cos (v, w)<unk> 1031/7938 
 Inner = (<unk>v<unk>2 + <unk>w<unk>2 − dist2)/2 <unk> (8−(2h0)2)/2 and
 <unk>v<unk> <unk>w<unk> (2h0), 2 and (1031/7938) (2h0), 2 = (8− (2h0), 2)/2 (angular equation).
 -/
-private theorem cos_ge_1031 {v w : V3} (hv2 : (2:ℝ) ≤ ‖v‖) (hvup : ‖v‖ ≤ 2 * h0)
-    (hw2 : (2:ℝ) ≤ ‖w‖) (hwup : ‖w‖ ≤ 2 * h0) (hd : dist v w ≤ 2 * h0) :
-    (1031:ℝ) / 7938 ≤ Real.cos (InnerProductGeometry.angle v w) := by
+private theorem cos_ge_1031 {v w : V3} (hv2 : (2 : ℝ) ≤ ‖v‖) (hvup : ‖v‖ ≤ 2 * h0)
+    (hw2 : (2 : ℝ) ≤ ‖w‖) (hwup : ‖w‖ ≤ 2 * h0) (hd : dist v w ≤ 2 * h0) :
+    (1031 : ℝ) / 7938 ≤ Real.cos (InnerProductGeometry.angle v w) := by
   rw [two_h0] at hvup hwup hd
-  have hvpos : (0:ℝ) < ‖v‖ := by linarith
-  have hwpos : (0:ℝ) < ‖w‖ := by linarith
-  have hv4 : (4:ℝ) ≤ ‖v‖ ^ 2 := by nlinarith
-  have hw4 : (4:ℝ) ≤ ‖w‖ ^ 2 := by nlinarith
-  have hsq : (2.52:ℝ) ^ 2 = 6.3504 := by norm_num
-  have e1 : (0:ℝ) ≤ (2.52 - ‖w‖) * ‖v‖ :=
+  have hvpos : (0 : ℝ) < ‖v‖ := by linarith
+  have hwpos : (0 : ℝ) < ‖w‖ := by linarith
+  have hv4 : (4 : ℝ) ≤ ‖v‖ ^ 2 := by nlinarith
+  have hw4 : (4 : ℝ) ≤ ‖w‖ ^ 2 := by nlinarith
+  have hsq : (2.52 : ℝ) ^ 2 = 6.3504 := by norm_num
+  have e1 : (0 : ℝ) ≤ (2.52 - ‖w‖) * ‖v‖ :=
     mul_nonneg (sub_nonneg.2 hwup) hvpos.le
-  have e2 : (0:ℝ) ≤ (2.52 - ‖v‖) * 2.52 :=
+  have e2 : (0 : ℝ) ≤ (2.52 - ‖v‖) * 2.52 :=
     mul_nonneg (sub_nonneg.2 hvup) (by norm_num)
   have hab : ‖v‖ * ‖w‖ ≤ 2.52 * 2.52 := by linarith
   have hd2 : dist v w ^ 2 ≤ 6.3504 := le_trans (pow_le_pow_left₀ dist_nonneg hd 2)
@@ -450,7 +450,7 @@ private theorem cos_ge_1031 {v w : V3} (hv2 : (2:ℝ) ≤ ‖v‖) (hvup : ‖v�
       real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
     ring
   have hdist : dist v w = ‖v - w‖ := dist_eq_norm v w
-  have h2A : (8:ℝ) - 6.3504 ≤ 2 * inner ℝ v w := by
+  have h2A : (8 : ℝ) - 6.3504 ≤ 2 * inner ℝ v w := by
     have h1 : ‖v - w‖ ^ 2 = dist v w ^ 2 := by rw [hdist]
     linarith
   rw [InnerProductGeometry.cos_angle, le_div_iff₀ (mul_pos hvpos hwpos)]
@@ -461,20 +461,20 @@ Top of the long-range angle: 2 <unk>dist v w <unk> cos (v, w) <unk> 2719/3969 of
 By cosine theorem inner (<unk>v<unk>2 +<unk>w<unk>2−4)/2 and `quad_corner`
 <unk>v<unk>2 + <unk>w<unk>2—(5438/3969) <unk>v<unk>w<unk>4 synthesis.
 -/
-private theorem cos_le_2719 {v w : V3} (hv2 : (2:ℝ) ≤ ‖v‖) (hvup : ‖v‖ ≤ 2 * h0)
-    (hw2 : (2:ℝ) ≤ ‖w‖) (hwup : ‖w‖ ≤ 2 * h0) (hd : (2:ℝ) ≤ dist v w) :
-    Real.cos (InnerProductGeometry.angle v w) ≤ (2719:ℝ) / 3969 := by
-  have hvpos : (0:ℝ) < ‖v‖ := by linarith
-  have hwpos : (0:ℝ) < ‖w‖ := by linarith
+private theorem cos_le_2719 {v w : V3} (hv2 : (2 : ℝ) ≤ ‖v‖) (hvup : ‖v‖ ≤ 2 * h0)
+    (hw2 : (2 : ℝ) ≤ ‖w‖) (hwup : ‖w‖ ≤ 2 * h0) (hd : (2 : ℝ) ≤ dist v w) :
+    Real.cos (InnerProductGeometry.angle v w) ≤ (2719 : ℝ) / 3969 := by
+  have hvpos : (0 : ℝ) < ‖v‖ := by linarith
+  have hwpos : (0 : ℝ) < ‖w‖ := by linarith
   have hkey : ‖v - w‖ ^ 2 = ‖v‖ ^ 2 + ‖w‖ ^ 2 - 2 * inner ℝ v w := by
     have h1 : ‖v - w‖ ^ 2 = inner ℝ (v - w) (v - w) := (real_inner_self_eq_norm_sq _).symm
     rw [h1, inner_sub_left, inner_sub_right, inner_sub_right, real_inner_comm v w,
       real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
     ring
   have hdist : dist v w = ‖v - w‖ := dist_eq_norm v w
-  have hd4 : (4:ℝ) ≤ dist v w ^ 2 := by nlinarith
+  have hd4 : (4 : ℝ) ≤ dist v w ^ 2 := by nlinarith
   have hqc := quad_corner ‖v‖ ‖w‖ hv2 hvup hw2 hwup
-  have h2A : 2 * inner ℝ v w ≤ (5438:ℝ) / 3969 * (‖v‖ * ‖w‖) := by
+  have h2A : 2 * inner ℝ v w ≤ (5438 : ℝ) / 3969 * (‖v‖ * ‖w‖) := by
     have h1 : ‖v - w‖ ^ 2 = dist v w ^ 2 := by rw [hdist]
     linarith
   rw [InnerProductGeometry.cos_angle, div_le_iff₀ (mul_pos hvpos hwpos)]
@@ -486,23 +486,23 @@ cos(2·arccos c₁) = 2c₁² − 1 = −967159/15753081 < 0 < 1031/7938,
 And then it's back by `Real.arccos_lt_arccos` and `Real.arccos_cos` (2 arccos c1 <unk> [0, <unk>]).
 -/
 private theorem two_arccos_gt :
-    Real.arccos ((1031:ℝ) / 7938) < 2 * Real.arccos ((2719:ℝ) / 3969) := by
-  have hc1 : (2719:ℝ) / 3969 ≤ 1 := by norm_num
-  have hc1m : -1 ≤ (2719:ℝ) / 3969 := by norm_num
-  have hpos : (0:ℝ) ≤ 2719 / 3969 := by norm_num
-  have hle : 2 * Real.arccos ((2719:ℝ) / 3969) ≤ Real.pi := by
+    Real.arccos ((1031 : ℝ) / 7938) < 2 * Real.arccos ((2719 : ℝ) / 3969) := by
+  have hc1 : (2719 : ℝ) / 3969 ≤ 1 := by norm_num
+  have hc1m : -1 ≤ (2719 : ℝ) / 3969 := by norm_num
+  have hpos : (0 : ℝ) ≤ 2719 / 3969 := by norm_num
+  have hle : 2 * Real.arccos ((2719 : ℝ) / 3969) ≤ Real.pi := by
     have h := Real.arccos_le_pi_div_two.2 hpos
     linarith
-  have hge : (0:ℝ) ≤ 2 * Real.arccos ((2719:ℝ) / 3969) := by
-    have h := Real.arccos_nonneg ((2719:ℝ) / 3969)
+  have hge : (0 : ℝ) ≤ 2 * Real.arccos ((2719 : ℝ) / 3969) := by
+    have h := Real.arccos_nonneg ((2719 : ℝ) / 3969)
     linarith
-  have hcos : Real.cos (2 * Real.arccos ((2719:ℝ) / 3969))
-      = 2 * ((2719:ℝ) / 3969) ^ 2 - 1 := by
+  have hcos : Real.cos (2 * Real.arccos ((2719 : ℝ) / 3969))
+      = 2 * ((2719 : ℝ) / 3969) ^ 2 - 1 := by
     rw [Real.cos_two_mul, Real.cos_arccos hc1m hc1]
-  have hval : 2 * ((2719:ℝ) / 3969) ^ 2 - 1 < (1031:ℝ) / 7938 := by norm_num
-  have hkey := Real.arccos_lt_arccos (x := 2 * ((2719:ℝ) / 3969) ^ 2 - 1)
-    (y := (1031:ℝ) / 7938)
-    (by linarith [sq_nonneg ((2719:ℝ) / 3969)]) hval (by norm_num)
+  have hval : 2 * ((2719 : ℝ) / 3969) ^ 2 - 1 < (1031 : ℝ) / 7938 := by norm_num
+  have hkey := Real.arccos_lt_arccos (x := 2 * ((2719 : ℝ) / 3969) ^ 2 - 1)
+    (y := (1031 : ℝ) / 7938)
+    (by linarith [sq_nonneg ((2719 : ℝ) / 3969)]) hval (by norm_num)
   rwa [← hcos, Real.arccos_cos hge hle] at hkey
 
 /--
@@ -539,14 +539,14 @@ theorem LEMMA_3_POINTS_FINAL {v1 v2 v3 : V3}
     subst hv12
     rw [Set.pair_eq_singleton] at hcone
     obtain ⟨t, ht0, hv3t⟩ := (affGe_0_1_char v1 v3).1 hcone
-    have htp : (0:ℝ) < t := by
+    have htp : (0 : ℝ) < t := by
       rcases lt_or_eq_of_le ht0 with h | h
       · exact h
       · rw [← h, zero_smul] at hv3t
         exact absurd hv3t hv3n
     exact annulus_ray_absurd ha1 ha3 hd13 hau1 hau3 (le_of_lt (inv_pos.2 htp))
       (by rw [hv3t, inv_smul_smul₀ htp.ne'])
-  · -- v1 <unk> v2 <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>
+  · -- Resolve the two coefficients of the cone representation.
     obtain ⟨t1, t2, ht1, ht2, hv3t⟩ := (affGe_0_2_char hv1n hv2n hv12 v3).1 hcone
     rcases lt_or_eq_of_le ht1 with ht1p | ht10
     · rcases lt_or_eq_of_le ht2 with ht2p | ht20
@@ -554,21 +554,21 @@ theorem LEMMA_3_POINTS_FINAL {v1 v2 v3 : V3}
         have hmem : v3 ∈ Submodule.span NNReal ({v1, v2} : Set V3) := by
           rw [Submodule.mem_span_pair]
           refine ⟨⟨t1, ht1p.le⟩, ⟨t2, ht2p.le⟩, ?_⟩
-          show t1 • v1 + t2 • v2 = v3
+          change t1 • v1 + t2 • v2 = v3
           exact hv3t.symm
         have hsplit : InnerProductGeometry.angle v1 v2
             = InnerProductGeometry.angle v1 v3 + InnerProductGeometry.angle v3 v2 :=
           InnerProductGeometry.angle_eq_angle_add_add_angle_add_of_mem_span hv3n hmem
-        have hBge : Real.arccos ((2719:ℝ) / 3969)
+        have hBge : Real.arccos ((2719 : ℝ) / 3969)
             ≤ InnerProductGeometry.angle v1 v3 := by
-          have h1 : Real.arccos ((2719:ℝ) / 3969)
+          have h1 : Real.arccos ((2719 : ℝ) / 3969)
               ≤ Real.arccos (Real.cos (InnerProductGeometry.angle v1 v3)) :=
             Real.antitone_arccos (cos_le_2719 ha1 hau1 ha3 hau3 hd13)
           rwa [Real.arccos_cos (InnerProductGeometry.angle_nonneg v1 v3)
             (InnerProductGeometry.angle_le_pi v1 v3)] at h1
-        have hCge : Real.arccos ((2719:ℝ) / 3969)
+        have hCge : Real.arccos ((2719 : ℝ) / 3969)
             ≤ InnerProductGeometry.angle v3 v2 := by
-          have h1 : Real.arccos ((2719:ℝ) / 3969)
+          have h1 : Real.arccos ((2719 : ℝ) / 3969)
               ≤ Real.arccos (Real.cos (InnerProductGeometry.angle v2 v3)) :=
             Real.antitone_arccos (cos_le_2719 ha2 hau2 ha3 hau3 hd23)
           rw [Real.arccos_cos (InnerProductGeometry.angle_nonneg v2 v3)
@@ -576,13 +576,13 @@ theorem LEMMA_3_POINTS_FINAL {v1 v2 v3 : V3}
             v2 v3] at h1
           exact h1
         have hAge : InnerProductGeometry.angle v1 v2
-            ≤ Real.arccos ((1031:ℝ) / 7938) := by
+            ≤ Real.arccos ((1031 : ℝ) / 7938) := by
           have h1 : Real.arccos (Real.cos (InnerProductGeometry.angle v1 v2))
-              ≤ Real.arccos ((1031:ℝ) / 7938) :=
+              ≤ Real.arccos ((1031 : ℝ) / 7938) :=
             Real.antitone_arccos (cos_ge_1031 ha1 hau1 ha2 hau2 hd)
           rwa [Real.arccos_cos (InnerProductGeometry.angle_nonneg v1 v2)
             (InnerProductGeometry.angle_le_pi v1 v2)] at h1
-        have hsum : 2 * Real.arccos ((2719:ℝ) / 3969)
+        have hsum : 2 * Real.arccos ((2719 : ℝ) / 3969)
             ≤ InnerProductGeometry.angle v1 v3 + InnerProductGeometry.angle v3 v2 := by
           linarith
         linarith [hsum, hsplit, hAge, two_arccos_gt]
@@ -594,7 +594,7 @@ theorem LEMMA_3_POINTS_FINAL {v1 v2 v3 : V3}
     · -- t1 = 0:v3 on ray v2
       have ht10' : t1 = 0 := ht10.symm
       simp only [ht10', zero_smul, zero_add] at hv3t
-      have ht2p : (0:ℝ) < t2 := by
+      have ht2p : (0 : ℝ) < t2 := by
         rcases lt_or_eq_of_le ht2 with h | h
         · exact h
         · rw [← h, zero_smul] at hv3t
@@ -616,7 +616,7 @@ rotation lemmas for `LEMMA_4_POINTS_FINAL`.
 -/
 
 
-open Kepler.Geom Kepler.Text Kepler.Text.ContraFan Set Metric Classical
+open Kepler.Geom Kepler.Text Kepler.Text.ContraFan Set Metric
 
 namespace Kepler.Text.ContraFanDeep
 
@@ -624,8 +624,8 @@ namespace Kepler.Text.ContraFanDeep
 
 theorem cf4_smul_mem_convexHull3 {v2 v4 z : V3} {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hsum : a + b ≤ 1) (hz : a • v2 + b • v4 = z) :
-    z ∈ convexHull ℝ (insert (0:V3) ({v2, v4} : Set V3)) := by
-  have h0 : (0 : V3) ∈ convexHull ℝ (insert (0:V3) ({v2, v4} : Set V3)) :=
+    z ∈ convexHull ℝ (insert (0 : V3) ({v2, v4} : Set V3)) := by
+  have h0 : (0 : V3) ∈ convexHull ℝ (insert (0 : V3) ({v2, v4} : Set V3)) :=
     subset_convexHull _ _ (Set.mem_insert _ _)
   rcases eq_or_lt_of_le (add_nonneg ha hb) with hab0 | habp
   · have ⟨ha0, hb0⟩ := (add_eq_zero_iff_of_nonneg ha hb).mp hab0.symm
@@ -634,7 +634,8 @@ theorem cf4_smul_mem_convexHull3 {v2 v4 z : V3} {a b : ℝ}
     have hy : (s⁻¹ * a) • v2 + (s⁻¹ * b) • v4 ∈ segment ℝ v2 v4 :=
       ⟨s⁻¹ * a, s⁻¹ * b, mul_nonneg (inv_nonneg.2 habp.le) ha,
         mul_nonneg (inv_nonneg.2 habp.le) hb, by rw [← mul_add, inv_mul_cancel₀ habp.ne'], rfl⟩
-    have hyH : (s⁻¹ * a) • v2 + (s⁻¹ * b) • v4 ∈ convexHull ℝ (insert (0:V3) ({v2, v4} : Set V3)) :=
+    have hyH : (s⁻¹ * a) • v2 + (s⁻¹ * b) • v4 ∈
+        convexHull ℝ (insert (0 : V3) ({v2, v4} : Set V3)) :=
       segment_subset_convexHull (by simp) (by simp) hy
     have hzseg : z ∈ segment ℝ (0 : V3) ((s⁻¹ * a) • v2 + (s⁻¹ * b) • v4) :=
       ⟨1 - s, s, by linarith, habp.le, by ring, by
@@ -645,7 +646,7 @@ private theorem cf4_segment_conv_aux {v1 v2 v3 v4 p : V3} (hp : p ≠ 0)
     {t1 t2 t1' t2' : ℝ} (h1 : 0 ≤ t1) (h2 : 0 ≤ t2) (h1' : 0 ≤ t1') (h2' : 0 ≤ t2')
     (he1 : t1 • v1 + t2 • v3 = p) (he2 : t1' • v2 + t2' • v4 = p)
     (hle : t1' + t2' ≤ t1 + t2) :
-    (segment ℝ v1 v3 ∩ convexHull ℝ (insert (0:V3) ({v2, v4} : Set V3))).Nonempty := by
+    (segment ℝ v1 v3 ∩ convexHull ℝ (insert (0 : V3) ({v2, v4} : Set V3))).Nonempty := by
   have hs : 0 < t1 + t2 := lt_of_le_of_ne (add_nonneg h1 h2) fun h => by
     have ⟨h10, h20⟩ := (add_eq_zero_iff_of_nonneg h1 h2).mp h.symm
     exact hp (by simpa [h10, h20] using he1.symm)
@@ -671,7 +672,7 @@ theorem cf4_cone_inter_imp_segment_conv {v1 v2 v3 v4 : V3}
       w1 ∈ ballAnnulus ∧ w2 ∈ ballAnnulus ∧ w3 ∈ ballAnnulus ∧ w4 ∈ ballAnnulus ∧
       dist w1 w3 ≤ 2 * h0 ∧ dist w2 w4 ≤ 2 * h0 ∧
       2 ≤ dist w1 w2 ∧ 2 ≤ dist w1 w4 ∧ 2 ≤ dist w2 w3 ∧ 2 ≤ dist w3 w4 ∧ 2 ≤ dist w2 w4 ∧
-      (segment ℝ w1 w3 ∩ convexHull ℝ (insert (0:V3) ({w2, w4} : Set V3))).Nonempty := by
+      (segment ℝ w1 w3 ∩ convexHull ℝ (insert (0 : V3) ({w2, w4} : Set V3))).Nonempty := by
   have ne0 : ∀ {v : V3}, v ∈ ballAnnulus → v ≠ 0 := fun hv h => by
     have := (inBallAnnulus hv).1; rw [h, norm_zero] at this; norm_num at this
   obtain ⟨p, hpn, hp1, hp2⟩ := hp
@@ -687,7 +688,7 @@ theorem cf4_cone_inter_imp_segment_conv {v1 v2 v3 v4 : V3}
 /-! ## Separation Plane and Axial Rotation Lemmas -/
 
 theorem cf4_not_between_estd {v w : V3} (hv : v ∈ ballAnnulus)
-    (hw : w ∈ ballAnnulus) (hd : dist v w ≤ 2 * h0) : (0:V3) ∉ segment ℝ v w := by
+    (hw : w ∈ ballAnnulus) (hd : dist v w ≤ 2 * h0) : (0 : V3) ∉ segment ℝ v w := by
   obtain ⟨hv2, -⟩ := inBallAnnulus hv
   obtain ⟨hw2, -⟩ := inBallAnnulus hw
   rintro ⟨a, b, ha, hb, hab, hvw⟩
@@ -711,7 +712,7 @@ theorem cf4_not_between_estd {v w : V3} (hv : v ∈ ballAnnulus)
       norm_smul, Real.norm_eq_abs, abs_of_neg (by linarith), neg_neg, add_mul, one_mul]
   linarith [two_h0]
 
-theorem cf4_zero_not_between {v w : V3} (h0 : (0:V3) ∉ segment ℝ v w) :
+theorem cf4_zero_not_between {v w : V3} (h0 : (0 : V3) ∉ segment ℝ v w) :
     v ≠ 0 ∧ w ≠ 0 ∧ ∀ a b : ℝ, a < 0 → 0 < b → a • w ≠ b • v := by
   refine ⟨fun he => h0 ⟨1, 0, by norm_num, by norm_num, by norm_num, by simp [he]⟩,
     fun he => h0 ⟨0, 1, by norm_num, by norm_num, by norm_num, by simp [he]⟩,
@@ -745,7 +746,7 @@ theorem cf4_segment_inter_aff_ge_ends {v1 v2 v w n : V3}
   exact hxv ▸ hxcone
 
 theorem cf4_not_collinear_smul {v w : V3}
-    (h : ¬ Collinear ℝ (insert (0:V3) ({v, w} : Set V3))) :
+    (h : ¬ Collinear ℝ (insert (0 : V3) ({v, w} : Set V3))) :
     v ≠ 0 ∧ w ≠ 0 ∧ ∀ c : ℝ, w ≠ c • v := by
   refine ⟨fun he => h (by
       rw [show insert (0 : V3) ({v, w} : Set V3) = {0, w} by rw [he]; ext; simp]
@@ -762,7 +763,7 @@ theorem cf4_not_collinear_smul {v w : V3}
         · exact ⟨c, by simp [hc]⟩⟩)⟩
 
 theorem cf4_linearIndependent_pair {v w : V3}
-    (h : ¬ Collinear ℝ (insert (0:V3) ({v, w} : Set V3))) : LinearIndependent ℝ ![v, w] := by
+    (h : ¬ Collinear ℝ (insert (0 : V3) ({v, w} : Set V3))) : LinearIndependent ℝ ![v, w] := by
   obtain ⟨hv0, -, hc⟩ := cf4_not_collinear_smul h
   exact (LinearIndependent.pair_iff' hv0).2 fun a ha => hc a ha.symm
 
@@ -784,7 +785,8 @@ theorem cf4_cone_mono {a b v w : V3} (ha : a ≠ 0) (hb : b ≠ 0) (hab : a ≠ 
   intro y hy
   obtain ⟨s1, s2, hs1, hs2, hy'⟩ := (affGe_0_2_char hv0 hw0 hvw y).1 hy
   exact (affGe_0_2_char ha hb hab y).2
-    ⟨s1 * t1 + s2 * t3, s1 * t2 + s2 * t4, by positivity, by positivity, by rw [hy', hv', hw'];
+    ⟨s1 * t1 + s2 * t3, s1 * t2 + s2 * t4, by positivity, by positivity, by
+      rw [hy', hv', hw']
       module⟩
 
 theorem cf4_segment_mem_cone {v w x : V3} (hv : v ≠ 0) (hw : w ≠ 0) (hvw : v ≠ w)
@@ -802,7 +804,7 @@ theorem cf4Cross_dot_right (v w : V3) : inner ℝ w (cf4Cross v w) = 0 := by
   rw [cf4Cross, inner_eq_dot, dot_toLp]; exact dot_cross_self _ _
 
 theorem cf4Cross_ne_zero {v w : V3}
-    (h : ¬ Collinear ℝ (insert (0:V3) ({v, w} : Set V3))) : cf4Cross v w ≠ 0 := by
+    (h : ¬ Collinear ℝ (insert (0 : V3) ({v, w} : Set V3))) : cf4Cross v w ≠ 0 := by
   have hindep : LinearIndependent ℝ ![(v : Fin 3 → ℝ), (w : Fin 3 → ℝ)] := by
     rw [LinearIndependent.pair_iff]
     intro s t hst
@@ -909,11 +911,12 @@ private theorem cf4_aff_ge_eq_smul {v w : V3} (hv : v ≠ 0) (hw : w ≠ 0) (hvw
   ext y
   rw [affGe_0_2_char hv hw hvw y, affGe_0_2_char hv (smul_ne_zero hc.ne' hw) hvcw y]
   exact ⟨fun ⟨t1, t2, ht1, ht2, h⟩ => ⟨t1, t2 * c, ht1, mul_nonneg ht2 hc.le, by rw [h, smul_smul]⟩,
-    fun ⟨t1, t2, ht1, ht2, h⟩ => ⟨t1, t2 / c, ht1, div_nonneg ht2 hc.le, by rw [h, smul_smul];
+    fun ⟨t1, t2, ht1, ht2, h⟩ => ⟨t1, t2 / c, ht1, div_nonneg ht2 hc.le, by
+      rw [h, smul_smul]
       field_simp⟩⟩
 
 theorem cf4_rotation_lemma {v u : V3}
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({v, u} : Set V3))) (hnorm : ‖v‖ = ‖u‖) :
+    (hcol : ¬ Collinear ℝ (insert (0 : V3) ({v, u} : Set V3))) (hnorm : ‖v‖ = ‖u‖) :
     ∃ f : ℝ → V3, f 0 = v ∧ f 1 = u ∧ (∀ t, ‖f t‖ = ‖v‖) ∧
       (∀ t ∈ Set.Icc 0 1, f t ∈ affGe {0} ({v, u} : Set V3)) ∧ Continuous f := by
   obtain ⟨hv0, hu0, hnc⟩ := cf4_not_collinear_smul hcol
@@ -961,7 +964,7 @@ theorem cf4_rotation_lemma {v u : V3}
   module
 
 theorem cf4_collinear_smul {a b : V3} (ha : a ≠ 0)
-    (h : Collinear ℝ (insert (0:V3) ({a, b} : Set V3))) : ∃ c : ℝ, b = c • a := by
+    (h : Collinear ℝ (insert (0 : V3) ({a, b} : Set V3))) : ∃ c : ℝ, b = c • a := by
   rw [collinear_iff_exists_forall_eq_smul_vadd] at h
   obtain ⟨p₀, z, hall⟩ := h
   obtain ⟨r₀, hr₀⟩ := hall 0 (by simp)
@@ -975,7 +978,7 @@ theorem cf4_collinear_smul {a b : V3} (ha : a ≠ 0)
   rw [hr₂, h4, hna, smul_smul, div_mul_cancel₀ _ hz0]; module
 
 private theorem cf4_not_collinear_mk {a b : V3} (ha : a ≠ 0)
-    (hc : ∀ c : ℝ, b ≠ c • a) : ¬ Collinear ℝ (insert (0:V3) ({a, b} : Set V3)) :=
+    (hc : ∀ c : ℝ, b ≠ c • a) : ¬ Collinear ℝ (insert (0 : V3) ({a, b} : Set V3)) :=
   fun h => let ⟨c, hbc⟩ := cf4_collinear_smul ha h; hc c hbc
 
 theorem cf4_rotation_family_special {v w n : V3} (hv : v ≠ 0) (hw : w ≠ 0)
@@ -983,14 +986,14 @@ theorem cf4_rotation_family_special {v w n : V3} (hv : v ≠ 0) (hw : w ≠ 0)
     ∃ f : ℝ → V3, Continuous f ∧ f 0 = v ∧ f 1 = (‖v‖ / ‖w‖) • w ∧
       (∀ t, ‖f t‖ = ‖v‖ ∧ inner ℝ (f t) n = 0) ∧
       (∀ t ∈ Set.Icc 0 1, dist (f t) w ≤ dist v w) ∧
-      (¬ Collinear ℝ (insert (0:V3) ({v, w} : Set V3)) →
+      (¬ Collinear ℝ (insert (0 : V3) ({v, w} : Set V3)) →
         ∀ t ∈ Set.Icc 0 1, f t ∈ affGe {0} ({v, w} : Set V3)) := by
-  by_cases hcol : Collinear ℝ (insert (0:V3) ({v, w} : Set V3))
+  by_cases hcol : Collinear ℝ (insert (0 : V3) ({v, w} : Set V3))
   · obtain ⟨c, hwc⟩ := cf4_collinear_smul hv hcol
     have hc0 : c ≠ 0 := fun h => hw (by simp [hwc, h])
     rcases lt_or_gt_of_ne hc0 with hc | hc
     · obtain ⟨p, hpcol, hpinn⟩ : ∃ p : V3,
-          ¬ Collinear ℝ (insert (0:V3) ({v, p} : Set V3)) ∧ inner ℝ n (cf4Cross v p) = 0 := by
+          ¬ Collinear ℝ (insert (0 : V3) ({v, p} : Set V3)) ∧ inner ℝ n (cf4Cross v p) = 0 := by
         by_cases hn0 : n = 0
         · have hsp : Submodule.span ℝ ({v} : Set V3) ≠ ⊤ := fun htop => by
             have := finrank_span_singleton (K := ℝ) hv
@@ -1039,7 +1042,7 @@ theorem cf4_rotation_family_special {v w n : V3} (hv : v ≠ 0) (hw : w ≠ 0)
   · obtain ⟨-, -, hnc⟩ := cf4_not_collinear_smul hcol
     have hcpos : 0 < ‖v‖ / ‖w‖ := div_pos (norm_pos_iff.2 hv) (norm_pos_iff.2 hw)
     have hvw : v ≠ w := fun he => hnc 1 (by rw [he, one_smul])
-    have hncu : ¬ Collinear ℝ (insert (0:V3) ({v, (‖v‖ / ‖w‖) • w} : Set V3)) :=
+    have hncu : ¬ Collinear ℝ (insert (0 : V3) ({v, (‖v‖ / ‖w‖) • w} : Set V3)) :=
       cf4_not_collinear_mk hv fun k hk => hnc (k / (‖v‖ / ‖w‖)) <| by
         have h2 := congrArg ((‖v‖ / ‖w‖)⁻¹ • ·) hk
         rw [inv_smul_smul₀ hcpos.ne', smul_smul, ← div_eq_inv_mul] at h2; exact h2
@@ -1057,8 +1060,9 @@ theorem cf4_rotation_family_special {v w n : V3} (hv : v ≠ 0) (hw : w ≠ 0)
       have hcl01 : min (max t 0) (1 : ℝ) ∈ Set.Icc 0 1 := ⟨le_min (le_max_right _ _) zero_le_one,
         min_le_right _ _⟩
       obtain ⟨a, b, -, -, hfab⟩ := (affGe_0_2_char hv hw hvw _).1 (hconeeq ▸ hfcone _ hcl01)
-      exact ⟨hfnorm _, by rw [hfab, inner_add_left, real_inner_smul_left, real_inner_smul_left, hvn,
-        hwn]; ring⟩
+      exact ⟨hfnorm _, by
+        rw [hfab, inner_add_left, real_inner_smul_left, real_inner_smul_left, hvn, hwn]
+        ring⟩
     · intro t ht
       dsimp only
       rw [max_eq_left ht.1, min_eq_left ht.2]
@@ -1127,15 +1131,15 @@ hitting lemmas, and `cf4_continuous_lemma_aff_ge`.
 -/
 
 
-open Kepler.Geom Kepler.Text Kepler.Text.ContraFan Set Metric Classical
+open Kepler.Geom Kepler.Text Kepler.Text.ContraFan Set Metric
 
 namespace Kepler.Text.ContraFanDeep
 
 private theorem cf4_affSpan3_char (v1 v2 z : V3) :
-    z ∈ affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3)) ↔
+    z ∈ affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3)) ↔
       ∃ a b : ℝ, z = a • v1 + b • v2 := by
-  have hvs : vectorSpan ℝ (insert (0:V3) ({v1, v2} : Set V3)) = Submodule.span ℝ ({v1, v2} : Set V3)
-    := by
+  have hvs : vectorSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3)) =
+      Submodule.span ℝ ({v1, v2} : Set V3) := by
     rw [vectorSpan_eq_span_vsub_set_right (k := ℝ) (Set.mem_insert (0 : V3) _)]
     refine le_antisymm (Submodule.span_le.2 ?_) (Submodule.span_mono ?_)
     · rintro _ ⟨w, rfl | rfl | rfl, rfl⟩
@@ -1147,19 +1151,20 @@ private theorem cf4_affSpan3_char (v1 v2 z : V3) :
       · exact ⟨w, Or.inr (Or.inr rfl), by simp⟩
   constructor
   · intro hz
-    have hdir : z -ᵥ (0 : V3) ∈ (affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3))).direction :=
+    have hdir : z -ᵥ (0 : V3) ∈ (affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3))).direction :=
       AffineSubspace.vsub_mem_direction hz (mem_affineSpan ℝ (Set.mem_insert _ _))
     rw [direction_affineSpan, hvs, Submodule.mem_span_pair] at hdir
     obtain ⟨a, b, hab⟩ := hdir
     exact ⟨a, b, by simpa using hab.symm⟩
   · rintro ⟨a, b, rfl⟩
-    have hmem : a • v1 + b • v2 ∈ (affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3))).direction := by
+    have hmem : a • v1 + b • v2 ∈
+        (affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3))).direction := by
       rw [direction_affineSpan, hvs]; exact Submodule.mem_span_pair.2 ⟨a, b, rfl⟩
     simpa using AffineSubspace.vadd_mem_of_mem_direction hmem (mem_affineSpan ℝ (Set.mem_insert (0 :
       V3) _))
 
 theorem cf4_aff_ge_inter_segments {v w u p : V3}
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({v, u} : Set V3)))
+    (hcol : ¬ Collinear ℝ (insert (0 : V3) ({v, u} : Set V3)))
     (hp : p ∈ affGe {0} ({v, u} : Set V3))
     (hcross : (segment ℝ v w ∩ affGe {0} ({u} : Set V3)).Nonempty) :
     (segment ℝ p w ∩ affGe {0} ({u} : Set V3)).Nonempty := by
@@ -1186,13 +1191,13 @@ theorem cf4_aff_ge_inter_segments {v w u p : V3}
 
 theorem cf4_continuous_intersection_point {v1 v2 w n : V3} (f : ℝ → V3) (t1 : ℝ)
     (_ht1 : 0 ≤ t1)
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({v1, v2} : Set V3)))
+    (hcol : ¬ Collinear ℝ (insert (0 : V3) ({v1, v2} : Set V3)))
     (hf : ContinuousOn f (Set.Icc 0 t1))
     (h1n : inner ℝ v1 n = 0) (h2n : inner ℝ v2 n = 0) (hwn : 0 < inner ℝ w n)
     (hfn : ∀ t ∈ Set.Icc 0 t1, inner ℝ (f t) n ≤ 0) :
     ∃ α β : ℝ → ℝ, (ContinuousOn α (Set.Icc 0 t1) ∧ ContinuousOn β (Set.Icc 0 t1)) ∧
       ∀ t ∈ Set.Icc 0 t1,
-        segment ℝ (f t) w ∩ affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3))
+        segment ℝ (f t) w ∩ affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3))
           = {α t • v1 + β t • v2} := by
   obtain ⟨hv10, -, hnc⟩ := cf4_not_collinear_smul hcol
   have hindep : LinearIndependent ℝ ![v1, v2] := cf4_linearIndependent_pair hcol
@@ -1263,7 +1268,7 @@ theorem cf4_mem_affSpan3_of_inner_eq {v1 v2 n x : V3}
     (hindep : LinearIndependent ℝ ![v1, v2]) (hn : n ≠ 0)
     (h1n : inner ℝ v1 n = 0) (h2n : inner ℝ v2 n = 0)
     (hxn : inner ℝ x n = 0) :
-    x ∈ affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3)) :=
+    x ∈ affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3)) :=
   (cf4_affSpan3_char v1 v2 x).2 (cf4_plane_repr (v2 := v1) (v4 := v2) hindep hn h1n h2n hxn)
 
 private theorem cf4_ivt_first_hit (g : ℝ → ℝ) (c t1 : ℝ) (ht1 : 0 ≤ t1)
@@ -1292,9 +1297,9 @@ theorem cf4_ivt_first_dec (g : ℝ → ℝ) (c t1 : ℝ) (ht1 : 0 ≤ t1)
   exact ⟨x, hx0, hxt, by linarith, fun t ht => by linarith [hlt t ht]⟩
 
 private theorem cf4_in_aff_ge_cases {v1 v2 v w : V3}
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({v1, v2} : Set V3)))
-    (hnb : (0:V3) ∉ segment ℝ v w)
-    (hv : v ∈ affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3)))
+    (hcol : ¬ Collinear ℝ (insert (0 : V3) ({v1, v2} : Set V3)))
+    (hnb : (0 : V3) ∉ segment ℝ v w)
+    (hv : v ∈ affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3)))
     (hw : w ∈ affGe {0} ({v1, v2} : Set V3)) :
     v ∈ affGe {0} ({v1, v2} : Set V3) ∨
       v1 ∈ affGe {0} ({v, w} : Set V3) ∨
@@ -1346,10 +1351,10 @@ private theorem cf4_in_aff_ge_cases {v1 v2 v w : V3}
     rw [← hinv]; module
 
 theorem cf4_segment_intersects_aff_ge {v1 v2 v w : V3}
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({v1, v2} : Set V3)))
-    (hnb : (0:V3) ∉ segment ℝ v w)
-    (hv : v ∈ affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3)))
-    (_hw : w ∈ affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3)))
+    (hcol : ¬ Collinear ℝ (insert (0 : V3) ({v1, v2} : Set V3)))
+    (hnb : (0 : V3) ∉ segment ℝ v w)
+    (hv : v ∈ affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3)))
+    (_hw : w ∈ affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3)))
     (hcross : (segment ℝ v w ∩ affGe {0} ({v1, v2} : Set V3)).Nonempty) :
     v ∈ affGe {0} ({v1, v2} : Set V3) ∨
       v1 ∈ affGe {0} ({v, w} : Set V3) ∨
@@ -1382,8 +1387,8 @@ theorem cf4_segment_intersects_aff_ge {v1 v2 v w : V3}
 theorem cf4_continuous_lemma_aff_ge {v1 v2 w : V3} (f : ℝ → V3) (h : ℝ) (hh : 0 ≤ h)
     (hf : ContinuousOn f (Set.Icc 0 h))
     (hstart : (segment ℝ (f 0) w ∩ affGe {0} ({v1, v2} : Set V3)).Nonempty)
-    (hnb : ∀ t ∈ Set.Icc 0 h, (0:V3) ∉ segment ℝ (f t) w)
-    (hcol : ¬ Collinear ℝ (insert (0:V3) ({v1, v2} : Set V3))) :
+    (hnb : ∀ t ∈ Set.Icc 0 h, (0 : V3) ∉ segment ℝ (f t) w)
+    (hcol : ¬ Collinear ℝ (insert (0 : V3) ({v1, v2} : Set V3))) :
     (∀ t ∈ Set.Icc 0 h, (segment ℝ (f t) w ∩ affGe {0} ({v1, v2} : Set V3)).Nonempty) ∨
       (∃ x, 0 ≤ x ∧ x ≤ h ∧
         (∀ t ∈ Set.Icc 0 x, (segment ℝ (f t) w ∩ affGe {0} ({v1, v2} : Set V3)).Nonempty) ∧
@@ -1458,18 +1463,18 @@ theorem cf4_continuous_lemma_aff_ge {v1 v2 w : V3} (f : ℝ → V3) (h : ℝ) (h
       (hf.mono (Set.Icc_subset_Icc_right hrh)) hv1n hv2n hwn hrle
     have ha1 : ∀ t ∈ Set.Icc 0 r, α t • v1 + β t • v2 ∈ segment ℝ (f t) w := fun t ht => by
       have hmem : α t • v1 + β t • v2 ∈ segment ℝ (f t) w ∩
-          affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3)) := by
+          affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3)) := by
         rw [habpoint t ht]; exact Set.mem_singleton _
       exact hmem.1
     have ha3 : ∀ t ∈ Set.Icc 0 r, 0 ≤ α t → 0 ≤ β t →
         (segment ℝ (f t) w ∩ affGe {0} ({v1, v2} : Set V3)).Nonempty := fun t ht ha hb =>
       ⟨α t • v1 + β t • v2, ha1 t ht, (affGe_0_2_char hv10 hv20 hv12 _).2 ⟨α t, β t, ha, hb, rfl⟩⟩
     have ha5 : 0 ≤ min (α 0) (β 0) := by
-      have hp0aff : p0 ∈ affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3)) := by
+      have hp0aff : p0 ∈ affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3)) := by
         obtain ⟨s, u, -, -, h⟩ := (affGe_0_2_char hv10 hv20 hv12 p0).1 hp0cone
         exact (cf4_affSpan3_char v1 v2 p0).2 ⟨s, u, h⟩
       have h0 : p0 = α 0 • v1 + β 0 • v2 := by
-        have hm : p0 ∈ segment ℝ (f 0) w ∩ affineSpan ℝ (insert (0:V3) ({v1, v2} : Set V3)) :=
+        have hm : p0 ∈ segment ℝ (f 0) w ∩ affineSpan ℝ (insert (0 : V3) ({v1, v2} : Set V3)) :=
           ⟨⟨u0, u0', hu00, hu00', hu001, hp0eq⟩, hp0aff⟩
         rwa [habpoint 0 ⟨le_rfl, hr0⟩, Set.mem_singleton_iff] at hm
       obtain ⟨s, u, hs, hu, hrepr⟩ := (affGe_0_2_char hv10 hv20 hv12 p0).1 hp0cone

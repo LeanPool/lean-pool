@@ -29,7 +29,7 @@ Measurability, boundedness, and exact Lebesgue volume formulas for conic caps
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 
 /-! ## Definitions and Translation Helpers -/
 
@@ -66,6 +66,7 @@ private lemma ccv_wedge_sub_self (x a b c : V3) :
 
 private lemma ccv_azim_eq_zero_of_collinearY (v0 v1 w y : V3) (h : Collinear3 v0 v1 y) :
     azim v0 v1 w y = 0 := by
+  classical
   unfold azim; exact ite_eq_left_iff.2 fun hn => absurd (Or.inr h) hn
 
 private lemma ccv_wedge_simple (v0 v1 w1 w2 : V3) :
@@ -346,8 +347,12 @@ theorem volumeConicCap (v0 v1 : V3) (r a : ℝ) (ha : 0 < a) :
   · simp [ccv_conicCap_rle0 r a hrneg.le, hrneg, Measure.real_def]
   have ha1 : a < 1 := lt_of_not_ge hage
   have hr0 : 0 ≤ r := not_lt.1 hrneg
-  rw [ite_eq_right_iff.2 fun h => False.elim (by rcases h with h | h | h <;> [exact hne h; exact
-    hage h; exact hrneg h])]
+  have hcase : ¬(v1 = v0 ∨ 1 ≤ a ∨ r < 0) := by
+    rintro (h | h | h)
+    · exact hne h
+    · exact hage h
+    · exact hrneg h
+  rw [ite_eq_right hcase]
   rcases eq_or_lt_of_le hr0 with rfl | hrpos
   · simp [ccv_conicCap_rle0 0 a le_rfl, Measure.real_def]
   · rw [ccv_conicCap_add_left, volume_real_add_left, Measure.real_def,
@@ -473,6 +478,7 @@ private lemma ccv_volume_conicCapWedge_zero {w w1 w2 : V3} (r a : ℝ) (ha : 0 <
 
 private lemma ccv_measSet_wedge (v0 v1 w1 w2 : V3) :
     MeasurableSet (Kepler.Geom.wedge v0 v1 w1 w2) := by
+  classical
   have hempty : ∀ hc : Collinear3 v0 v1 w1, Kepler.Geom.wedge v0 v1 w1 w2 = ∅ := fun hc =>
     Set.eq_empty_of_forall_notMem fun y ⟨_, ha1, _⟩ => by
       have : azim v0 v1 w1 y = 0 := ite_eq_left_iff.2 fun h => absurd (Or.inl hc) h
@@ -528,8 +534,7 @@ theorem volumeConicCapWedgeFormula (v0 v1 w1 w2 : V3) (r a : ℝ) (ha : 0 < a)
   · simp [ccv_conicCap_rle0 r a hrneg.le, hrneg, Measure.real_def]
   have ha1 : a < 1 := lt_of_not_ge hage
   have hr0 : 0 ≤ r := not_lt.1 hrneg
-  rw [ite_eq_right_iff.2 fun h => False.elim (by rcases h with h | h <;> [exact hage h; exact hrneg
-    h])]
+  rw [ite_eq_right (not_or.mpr ⟨hage, hrneg⟩)]
   rcases eq_or_lt_of_le hr0 with rfl | hrpos
   · simp [ccv_conicCap_rle0 0 a le_rfl, Measure.real_def]
   · have hkey : volume.real (ccvConicCap v0 v1 r a ∩ Kepler.Geom.wedge v0 v1 w1 w2) =
@@ -637,7 +642,7 @@ and establishes the main estimate `GRHIDFA_concl` (Flyspeck `OXLZLEZ2`).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical
+open Kepler.Geom Set
 open scoped BigOperators
 
 /-! ## Section 1: Public Definitions (`TARJJUW` / `OXLZLEZ1`) -/
@@ -911,17 +916,23 @@ private lemma cc_isolated_qu (cc : CcV11) (hb : cc_bool_model_v11 cc) (hp : cc_b
   have hchg_sum : ∑ i ∈ Finset.range n, chg i = ∑ i ∈ Finset.range n, cc_gg_v11 cc i := by
     let fA : ℕ → ℝ := fun i => if cc_qy_v11 cc i then cc_gg3a_v11 cc i else 0
     let fB : ℕ → ℝ := fun i => if cc_qy_v11 cc i then cc_gg3b_v11 cc i else 0
-    have hp_fA : periodic fA n := fun i => by simp only [fA, hp_qy i]; split_ifs <;> [exact hr.2.2.1
-      i; rfl]
-    have hp_fB : periodic fB n := fun i => by simp only [fB, hp_qy i]; split_ifs <;> [exact
-      hr.2.2.2.1 i; rfl]
+    have hp_fA : periodic fA n := fun i => by
+      simp only [fA, hp_qy i]
+      split_ifs
+      · exact hr.2.2.1 i
+      · rfl
+    have hp_fB : periodic fB n := fun i => by
+      simp only [fB, hp_qy i]
+      split_ifs
+      · exact hr.2.2.2.1 i
+      · rfl
     have hterm : ∀ i, chg i = cc_gg_v11 cc i + fA (i + 1) - fA i + fB (i + n - 1) - fB i := by
       intro i
       by_cases hy : cc_qy_v11 cc i
       · have hy1 : ¬cc_qy_v11 cc (i + 1) := hp i hy
         have hyp : ¬cc_qy_v11 cc (i + n - 1) := fun h => hp (i + n - 1) h (by
           have : i + n - 1 + 1 = i + n := by omega
-          show cc_qy_v11 cc (i + n - 1 + 1)
+          change cc_qy_v11 cc (i + n - 1 + 1)
           rw [this, hp_qy i]; exact hy)
         simp only [chg, fA, fB, hy, hy1, hyp, ↓reduceIte]; ring
       · simp only [chg, fA, fB, hy, ↓reduceIte]; ring
@@ -977,10 +988,13 @@ private lemma cc_isolated_qu (cc : CcV11) (hb : cc_bool_model_v11 cc) (hp : cc_b
 
 private lemma cc_case_a (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_model_v11 cc)
     (hn : cc_card_v11 cc = 5)
-    (hSy : ((Finset.range (cc_card_v11 cc)).filter (cc_qy_v11 cc)).card = 1)
+    (hSy : (@Finset.filter ℕ (cc_qy_v11 cc) (fun _ => Classical.propDecidable _)
+      (Finset.range (cc_card_v11 cc))).card = 1)
     (hsum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_gg_v11 cc i < 0)
     (haz_sum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_azim_v11 cc i = 2 * Real.pi)
-    (hspine : ∀ (az_qy : ℝ), ∑ i ∈ (Finset.range (cc_card_v11 cc)).filter (cc_qy_v11 cc),
+    (hspine : ∀ az_qy : ℝ,
+      ∑ i ∈ (@Finset.filter ℕ (cc_qy_v11 cc) (fun _ => Classical.propDecidable _)
+        (Finset.range (cc_card_v11 cc))),
       cc_azim_v11 cc i = az_qy →
       4 * a_spine5 + b_spine5 * (2 * Real.pi) + (0.008 - b_spine5) * az_qy < 0) : False := by
   classical
@@ -1063,7 +1077,8 @@ private lemma cc_case_a (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
 
 private lemma cc_case_b (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_model_v11 cc)
     (hn : cc_card_v11 cc = 4)
-    (hSy : ((Finset.range (cc_card_v11 cc)).filter (cc_qy_v11 cc)).card = 1)
+    (hSy : (@Finset.filter ℕ (cc_qy_v11 cc) (fun _ => Classical.propDecidable _)
+      (Finset.range (cc_card_v11 cc))).card = 1)
     (hsum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_gg_v11 cc i < 0)
     (haz_sum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_azim_v11 cc i = 2 * Real.pi) : False := by
   classical
@@ -1139,7 +1154,8 @@ private lemma cc_case_b (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
 
 private lemma cc_case_c (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_model_v11 cc)
     (hn : cc_card_v11 cc = 4)
-    (hSy0 : ((Finset.range (cc_card_v11 cc)).filter (cc_qy_v11 cc)).card = 0)
+    (hSy0 : (@Finset.filter ℕ (cc_qy_v11 cc) (fun _ => Classical.propDecidable _)
+      (Finset.range (cc_card_v11 cc))).card = 0)
     (hsum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_gg_v11 cc i < 0)
     (haz_sum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_azim_v11 cc i = 2 * Real.pi)
     (hsum_icc : ∑ i ∈ Finset.Icc 0 (cc_card_v11 cc - 1), cc_gg_v11 cc i < 0) : False := by
@@ -1229,7 +1245,8 @@ private lemma cc_case_c (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
 
 private lemma cc_case_d (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_model_v11 cc)
     (hn : cc_card_v11 cc = 3)
-    (hSy0 : ((Finset.range (cc_card_v11 cc)).filter (cc_qy_v11 cc)).card = 0)
+    (hSy0 : (@Finset.filter ℕ (cc_qy_v11 cc) (fun _ => Classical.propDecidable _)
+      (Finset.range (cc_card_v11 cc))).card = 0)
     (hsum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_gg_v11 cc i < 0)
     (haz_sum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_azim_v11 cc i = 2 * Real.pi) : False := by
   classical
@@ -1382,8 +1399,8 @@ theorem GRHIDFA_concl (cc : CcV11) (hb : cc_bool_model_v11 cc) (hp : cc_bool_pre
         · simp [hne01, hne02]
       have hqy_of : ∀ k, 2 ≤ k → k ≤ n - 2 → cc_qy_v11 cc (i0 + k) := fun k hk1 hk2 hc => by
         have hmem : (i0 + k) % n ∈ S4 := Finset.mem_filter.mpr
-          ⟨Finset.mem_range.mpr (Nat.mod_lt _ hn_pos), by rw [← periodic_mod hb.2.2.2.2.2.2.1 hn0];
-            exact hc⟩
+          ⟨Finset.mem_range.mpr (Nat.mod_lt _ hn_pos), by
+            rwa [← periodic_mod hb.2.2.2.2.2.2.1 hn0]⟩
         rw [hS4_eq] at hmem; simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
         rcases hmem with h | h | h
         · exact MOD_INJ1_ALT hn0 (by omega : k < n) (by omega) i0 h.symm
