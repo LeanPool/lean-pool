@@ -1,0 +1,42 @@
+slug: matroid-flat-averages
+title: Unbounded average plane size in simple matroids of bounded average line length
+summary: Disproves Conjecture 2.6 of Campbell, Geelen, and Kroeker. For each prime p, the direct sum of the
+  rank-four projective geometry over the field with p elements and a suitable rank-two uniform matroid is simple
+  of rank six, with average line length at most 3 and average plane size at least p + 2. The proof counts flats
+  of the projective geometry and describes the flats of the direct sum through their two components.
+branch: matroid theory
+entry_module: LeanPool.MatroidFlatAverages
+authors:
+- Linh V. H. Le
+source:
+  title: Disproof of a Conjecture of Campbell, Geelen, and Kroeker on Average Line-Length and Plane-Size in
+    Matroids
+  url: https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26/blob/b47ebafb7ab378f8db70698d7203f99eeebcf674/RESEARCH_NOTE.pdf
+  arxiv: 2310.02826v2
+  github_repo: linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26
+  commit: b47ebafb7ab378f8db70698d7203f99eeebcf674
+  announcement_url: https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26/commit/8cfb8f424ef52664c4131705537e196e961da47d
+  announcement_date: '2026-12-11T22:00:44Z'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: The upstream manifest credits language models with most of the Lean formalization.
+main_declarations:
+- CampbellGeelenKroeker2310.counterexample_for_prime
+- CampbellGeelenKroeker2310.not_conjecture_two_six
+main_results:
+- declaration: CampbellGeelenKroeker2310.counterexample_for_prime
+  informal: For each prime p there is a finite simple matroid of rank six with average line length at
+    most 3 and average plane size at least p + 2.
+  source_ref: Le, pinned research note, Section 3, rank-six specialization of the projective direct-sum family.
+- declaration: CampbellGeelenKroeker2310.not_conjecture_two_six
+  informal: A bound on average line length does not imply a uniform bound on average plane size in finite simple
+    matroids of rank at least 6.
+  source_ref: Campbell, Geelen, and Kroeker, Section 2, Conjecture 2.6. See also Le, pinned research note, Theorem 1.
+tags:
+- matroids
+- projective-geometry
+- finite-fields
+msc:
+- 05B35
+- 51E20

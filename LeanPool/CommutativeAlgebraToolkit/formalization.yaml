@@ -27,6 +27,17 @@ project:
     g and h are linear maps with equal ranges from a projective semimodule P with an
     additive commutative group structure to a semimodule with an additive commutative
     monoid structure, four explicit block shears on P × P carry (g, 0) to (h, 0).
+    In an associative ring in which the prime p vanishes, Jacobson's formula expresses
+    (a + b)^p as a^p + b^p plus a sum of Lie polynomials s_i(a, b); for derivations of
+    a commutative algebra of characteristic p, it gives (D + D')^p = D^p + D'^p + Σ s_i(D, D')
+    as derivations. For a connection on a module over a commutative
+    ring of characteristic p, the p-curvature ψ(D) = (∇_D)^p − ∇_(D^p) is linear over the
+    ring, satisfies ψ(f D) = f^p ψ(D) by Hochschild's formula (f D)^p = f^p D^p +
+    (f D)^(p−1)(f) D, and is additive in D when the connection is integrable. For an integrable
+    connection and a finite family of pairwise commuting derivations D_i with D_i^p = 0 and
+    coordinates D_i x_j = δ_ij, the p-curvature vanishes along the chosen derivations exactly
+    when their common horizontal sections span the module. This is the algebraic spanning
+    criterion related to Katz's Theorem 5.1.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -40,6 +51,9 @@ classification:
   - 13A50
   - 20F05
   - 13C10
+  - 17B50
+  - 12H05
+  - 14F10
 sources:
 - title: Commutative algebra toolkit
   id: https://stacks.math.columbia.edu
@@ -82,6 +96,28 @@ related_formalizations:
   note: The declarations comp_fourStep and exists_equiv_of_range_eq adapt the calculation to
     projective modules over commutative rings. The four-shear result here permits semiring
     scalars and an additive commutative monoid codomain.
+- name: GrothendieckArchivesProofs Jacobson formula proof
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d8e27f9833054b5b0081982e9064b2d3ba01b553/Grothendieck/AlgebraicGeometry/Folder93Jacobson.lean
+  relationship: adapts
+  note: Source of Jacobson's formula and its sum formula for derivations, written with AI
+    assistance for the additivity of the p-curvature of a connection (Katz, 5.2).
+- name: GrothendieckArchivesProofs characteristic-p derivation proofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/d8e27f9833054b5b0081982e9064b2d3ba01b553/Grothendieck/AlgebraicGeometry/Folder93.lean#L931-L1048
+  relationship: adapts
+  note: Source of the characteristic-p binomial and Leibniz lemmas and the pDerivation
+    construction adapted to an arbitrary commutative algebra of characteristic p.
+- name: GrothendieckArchivesProofs p-curvature and Hochschild formula proofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/04ecf6d330320a4209fff67a7b16aeac2c27f4aa/Grothendieck/AlgebraicGeometry/Folder93Hochschild.lean
+  relationship: adapts
+  note: Source of Hochschild's formula and of the p-linearity of the p-curvature (Katz, 5.2),
+    written with AI assistance while formalising Grothendieck's folder 93; additivity follows
+    the companion file Folder93Jacobson.lean. Folder-specific examples are left out.
+- name: GrothendieckArchivesProofs Cartier spanning criterion proofs
+  id: https://github.com/Commutator-IO/GrothendieckArchivesProofs/blob/04ecf6d330320a4209fff67a7b16aeac2c27f4aa/Grothendieck/AlgebraicGeometry/Folder93Connections.lean
+  relationship: adapts
+  note: AI-assisted source for connections along a derivation, linearity of the p-curvature,
+    and the spanning criterion. The projector and Taylor formula come from Folder93.lean,
+    lines 1429-1616.
 - name: Tau Ceti same-range stabilization
   id: https://github.com/TauCetiProject/TauCeti/blob/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti/Algebra/Module/Projective/Schanuel.lean#L66-L90
   relationship: builds-on
@@ -111,6 +147,15 @@ status:
   - declaration: Unimodular.map_neg_of_add
   - declaration: LinearMap.exists_comp_fst_comp_prodShearSwap_eq_of_range_eq
   - declaration: LinearMap.comp_fst_comp_prodShearSwap
+  - declaration: JacobsonFormula.add_pow_eq_add_sum_lieTerm
+  - declaration: Derivation.powChar_add
+  - declaration: HochschildFormula.mul_pow_char
+  - declaration: Derivation.powChar_smul
+  - declaration: Connection.pCurvature_apply_smul
+  - declaration: Connection.pCurvature_smul
+  - declaration: Connection.pCurvature_add
+  - declaration: Connection.span_horizontal_eq_top_iff
+  - declaration: Connection.pCurvature_eq_zero_iff_span_horizontal_eq_top
 automation:
   methods:
   - method: other

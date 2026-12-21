@@ -53,6 +53,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/AtiyahSinger              https://github.com/alpha-squared-labs/Lean-Atiyah-Singer
   LeanPool/AutoconvolutionSharpness  https://github.com/VjekoKovac/lean-autoconvolutions
   LeanPool/AxQM                      https://github.com/Axiomatic-AI/AxQMLib
+  LeanPool/BBLWealth                 https://github.com/alexisakira/BBL-lean
   LeanPool/BKARForestFormula         https://github.com/scottnarmstrong/bkarforestformula
   LeanPool/BakerLinearForms          https://github.com/carlok/baker-linear-forms-lean
   LeanPool/BalancedEdgeColourings    https://github.com/jtraverso/balanced-edge-colourings
@@ -69,6 +70,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/BlockSpectralSensitivity  https://github.com/Timeroot/BS_Lam
   LeanPool/BolMoufangDistance        https://github.com/TaifengYi/Bol-loops-are-not-quadratic
   LeanPool/BollobasNikiforov         https://github.com/ShengtongZhang-alt/BN
+  LeanPool/BondGraphs                https://github.com/mycaule/lean-pool
   LeanPool/BooleanIsoperimetry       https://github.com/AlexeyMilovanov/BooleanIsoperimetry
   LeanPool/BornVolume                https://github.com/zblore/born-volume-lean
   LeanPool/BoseHubbardRootIdentification
@@ -138,6 +140,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Cutfast                   https://github.com/djalilchafai/cutoff-fastdiff
   LeanPool/CutoffRigidity            https://github.com/djalilchafai/cutoff-rigidity-diffusions
   LeanPool/CyclicCompressionKMS      https://github.com/VanGogh7777/c126-lean
+  LeanPool/CyclicRainbowFacets       https://github.com/linh-math-proofs/kaiser-stehlik-skrekovski-2301-03420-c52
   LeanPool/DFT                       https://github.com/hyllios/lean_dft
   LeanPool/Dart                      https://github.com/vlad902/dart-lean
   LeanPool/DavisKahan                https://github.com/aiq-kitware/aiq-davis-kahan-1970-rotation-eigenvectgors-perturbation-formalization
@@ -147,6 +150,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/DemazureOperatorsLean     https://github.com/bolito2/DemazureOperatorsLean
   LeanPool/DemazureProduct           https://github.com/npflueger/demazure
   LeanPool/DensityHalesJewett        https://github.com/gdahia/densityhalesjewett
+  LeanPool/DensityLifting            https://github.com/linh-math-proofs/das-ghosh-aziz-2501-13626-q326
   LeanPool/Desargues                 https://github.com/oneofvalts/desargues
   LeanPool/DescriptiveCounting       https://github.com/PierreSenellart/descriptive-complexity
   LeanPool/Dilatations               https://github.com/rndmx/DilCat
@@ -214,6 +218,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Feige                     https://github.com/pengzhang91/Feige
   LeanPool/Fekete                    https://github.com/Egly443/lean-fekete
   LeanPool/FermiWindowDepletion      https://github.com/VanGogh7777/c181-lean
+  LeanPool/FiberPinnedGraphCores     https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores
   LeanPool/FigureEight               https://github.com/ldct/choreography
   LeanPool/Fineqs                    https://github.com/nasqret/fineqs
   LeanPool/FiniteGraphFundamentalGroup
@@ -230,6 +235,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Flean                     https://github.com/josephmckinsey/flean
   LeanPool/FltRegular                https://github.com/leanprover-community/flt-regular
   LeanPool/FoZfc                     https://github.com/ishiut/fo_zfc
+  LeanPool/FonDerFlaass              https://github.com/u5n/fon-der-flaass-conjecture
   LeanPool/ForbiddenDifferences      https://github.com/google-deepmind/formal-papers-2025
   LeanPool/FormalLearningTheory      https://github.com/Zetetic-Dhruv/formal-learning-theory-kernel
   LeanPool/FormalizingGMT            https://github.com/uw-math-ai/FormalizingGMT
@@ -253,6 +259,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/GoodmanSupersaturation    https://github.com/Egly443/lean-goodman-supersaturation
   LeanPool/GranvilleMoore            https://github.com/AxiomMath/GranvilleMoore
   LeanPool/GraphColouringMatching    https://github.com/jtraverso/lean-pool
+  LeanPool/GraphCounting             https://github.com/danil179/GraphCounting
   LeanPool/GraphExtremal             https://github.com/Egly443/lean-graph-extremal
   LeanPool/GraphIso                  https://github.com/troyjlee/graph-iso-lean
   LeanPool/GraphMinor                https://github.com/mahdi-jfri/GraphMinor
@@ -353,6 +360,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
                                      https://github.com/jzuiddam/omega-nine-quarters-all-fields
   LeanPool/MatrixProductStateFundamentalTheorem
                                      https://github.com/LionSR/TNLean
+  LeanPool/MatroidFlatAverages       https://github.com/linh-math-proofs/campbell-geelen-kroeker-2310-02826-c26
   LeanPool/MaxFlowMinCut             https://github.com/jtraverso/erdos-81-chordal-clique-partitions
   LeanPool/MetricCodes               https://github.com/openai/ten-proofs
   LeanPool/MicrowaveNetworks         https://github.com/matteonerini/formalizing-analog-computing
@@ -400,6 +408,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/OrderMaintenance          https://github.com/dfirsov/order_maintenance
   LeanPool/OrderPQ                   https://github.com/wupr/order-p-q
   LeanPool/OrdinaryChowla            https://github.com/Vlado-V/ordinary-chowla
+  LeanPool/OrthogonalitySpaces       https://github.com/Commutator-IO/GrothendieckArchivesProofs
   LeanPool/PDL                       https://github.com/m4lvin/lean4-pdl
   LeanPool/PFR                       https://github.com/teorth/pfr
   LeanPool/PaperIVCliqueTree         https://github.com/jtraverso/erdos-81-chordal-clique-partitions
@@ -433,6 +442,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/PythagoreanPolynomialParametrization
                                      https://github.com/epfl-lara/AutoformalizedProjects
   LeanPool/QECCertificates           https://github.com/QCL-SUAT/QECCertificates
+  LeanPool/QEDMagneticMoment         https://github.com/scottnarmstrong/QED-dev
   LeanPool/QuadraticCarleson         https://github.com/anastasiosfragkosmath/quadratic-carleson-palomar-submission
   LeanPool/QuadraticIterates         https://github.com/MichaelStollBayreuth/QuadraticIterates
   LeanPool/QuantumParallelRepetition https://github.com/openai/ten-proofs
@@ -450,6 +460,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/RearrangementNumber       https://github.com/vo-rodrigues/rr-equals-nonmeager-paper
   LeanPool/RefactorablePairs         https://github.com/hhmm-umr/consecutive-refactorable-numbers
   LeanPool/RegtsSevenster            https://github.com/willwhistler/regts-sevenster
+  LeanPool/RelationalDependencies    https://github.com/Commutator-IO/FunctionalDependency
   LeanPool/RellichKondrachov         https://github.com/abenenson/rellich-kondrachov
   LeanPool/RemovalExtremalStability  https://github.com/jtraverso/turan-stability
   LeanPool/RiemannMappingTheorem     https://github.com/vbeffara/RMT4
@@ -486,6 +497,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/SmoothedOctagon           https://github.com/vltanh/lean4-smoothed-octagon
   LeanPool/SolovayKitaev             https://github.com/zblore/solovay-kitaev-lean
   LeanPool/SophieGermainArchives     https://github.com/mycaule/lean-pool
+  LeanPool/SparseCirculantTwists     https://github.com/tch-netizen/sparse-circulant-twisted-states
   LeanPool/SpectralPositivity        https://github.com/mrdouglasny/spectral-positivity
   LeanPool/SpectralTheory            https://github.com/savarin/lean-spectral-theory
   LeanPool/SpherePacking             https://github.com/openai/ten-proofs
@@ -521,6 +533,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/Turan3                    https://github.com/ro-gut/turan3
   LeanPool/TuringConeRigidity        https://github.com/bjoernkjoshanssen/tt-auto
   LeanPool/TuttePath                 https://github.com/mbaker386/tutte-homotopy-lean
+  LeanPool/TwoHarmonicPrice          https://github.com/VanGogh7777/c201-lean
   LeanPool/UlmsTheorem               https://github.com/elanroth/UlmsTheorem
   LeanPool/UnconditionalSchauderBasis
                                      https://github.com/SmaniaD/UnconditionalSchauderBasis
@@ -574,6 +587,7 @@ MIT permission notice that follows them.
   LeanPool/C19LightDeflection        https://github.com/gpartin/LeanLensingDerivation
   LeanPool/C19Maxwell                https://github.com/gpartin/LeanMaxwellDerivation
   LeanPool/C19Pulse                  https://github.com/gpartin/LeanDarkEnergyDerivation
+  LeanPool/CakeCutting               https://github.com/lollococce/lean-envy-free-cake-cutting
   LeanPool/Chvatal                   https://github.com/boonsuan/chvatal
   LeanPool/CoboundaryK3              https://github.com/dicipler-pixel/coboundary-k3-lean
   LeanPool/Collatz                   https://github.com/visvirial/collatz-conjecture-lean

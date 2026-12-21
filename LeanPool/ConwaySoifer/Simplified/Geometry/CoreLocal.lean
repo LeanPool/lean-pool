@@ -52,6 +52,21 @@ def adaptiveCoreLocalPoint (s : ℝ) : Fin 4 → Point :=
   ![(1, 0), (1, (-1 * s)), ((((-1 / 3) * (s ^ 2)) + ((1 / 3) * s)), (((-1 / 3) * (s ^ 2)) + ((1 / 3)
       * s))), ((1 + (-1 * s)), s)]
 
+private theorem point_zero (s : ℝ) :
+    adaptiveCoreLocalPoint s 0 = (1, 0) := by
+  simp only [adaptiveCoreLocalPoint]
+  rfl
+
+private theorem point_one (s : ℝ) :
+    adaptiveCoreLocalPoint s 1 = (1, (-1 * s)) := rfl
+
+private theorem point_two (s : ℝ) :
+    adaptiveCoreLocalPoint s 2 = ((((-1 / 3) * (s ^ 2)) + ((1 / 3) * s)), (((-1 / 3) * (s ^
+      2)) + ((1 / 3) * s))) := rfl
+
+private theorem point_three (s : ℝ) :
+    adaptiveCoreLocalPoint s 3 = ((1 + (-1 * s)), s) := rfl
+
 private theorem arithmeticBound0 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 4) - s) :
     0 < cross (1, 0) ((1 + ((-4 / 3) * s) + ((1 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((2 / 3) *
@@ -65,16 +80,13 @@ private theorem arithmeticBound1 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 4) - s) :
     len (1, 0) ≤ supportNum (1, 0) (adaptiveCoreLocalPoint s 3) (adaptiveCoreLocalPoint s 2)
         (adaptiveCoreLocalPoint s 0) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg1 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg2 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg1 conditions)
+    (CoreLocalPolynomials.polynomialNonneg2 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound2 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 4) - s) :
@@ -82,16 +94,13 @@ private theorem arithmeticBound2 {s : ℝ}
         supportNum ((1 + ((-4 / 3) * s) + ((1 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((2 / 3) *
         s))) (adaptiveCoreLocalPoint s 3) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg3 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg4 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg3 conditions)
+    (CoreLocalPolynomials.polynomialNonneg4 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound3 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 4) - s) :
@@ -109,16 +118,13 @@ private theorem arithmeticBound4 {s : ℝ}
         supportNum ((1 + ((-4 / 3) * s) + ((1 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((2 / 3) *
         s))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg3 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg4 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg3 conditions)
+    (CoreLocalPolynomials.polynomialNonneg4 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound5 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 4) - s) :
@@ -126,16 +132,13 @@ private theorem arithmeticBound5 {s : ℝ}
         supportNum ((((-1 / 3) * (s ^ 2)) + ((4 / 3) * s)), (1 + ((-5 / 3) * s) + ((2 / 3) * (s ^
         2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg5 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg6 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg5 conditions)
+    (CoreLocalPolynomials.polynomialNonneg6 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound6 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 4) - s) :
@@ -154,16 +157,13 @@ private theorem arithmeticBound7 {s : ℝ}
         supportNum ((((-1 / 3) * (s ^ 2)) + ((4 / 3) * s)), (1 + ((-5 / 3) * s) + ((2 / 3) * (s ^
         2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg5 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg6 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg5 conditions)
+    (CoreLocalPolynomials.polynomialNonneg6 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_one, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound8 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 4) - s) :
@@ -171,16 +171,13 @@ private theorem arithmeticBound8 {s : ℝ}
         supportNum ((-1 + ((-2 / 3) * (s ^ 2)) + ((5 / 3) * s)), (1 + ((-1 / 3) * s) + ((1 / 3) * (s
         ^ 2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s
         0) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg7 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg8 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg7 conditions)
+    (CoreLocalPolynomials.polynomialNonneg8 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_one, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound9 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 4) - s) :
@@ -198,31 +195,25 @@ private theorem arithmeticBound10 {s : ℝ}
         supportNum ((-1 + ((-2 / 3) * (s ^ 2)) + ((5 / 3) * s)), (1 + ((-1 / 3) * s) + ((1 / 3) * (s
         ^ 2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s
         3) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg9 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg10 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg9 conditions)
+    (CoreLocalPolynomials.polynomialNonneg10 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound11 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - 0 ∧ 0 ≤ (1 / 4) - s) :
     len (-1, 1) ≤ supportNum (-1, 1) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1)
         (adaptiveCoreLocalPoint s 3) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg1 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg2 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg1 conditions)
+    (CoreLocalPolynomials.polynomialNonneg2 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound12 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (3 / 8) - s) :
@@ -237,16 +228,13 @@ private theorem arithmeticBound13 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (3 / 8) - s) :
     len (1, 0) ≤ supportNum (1, 0) (adaptiveCoreLocalPoint s 3) (adaptiveCoreLocalPoint s 2)
         (adaptiveCoreLocalPoint s 0) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg11 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg12 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg11 conditions)
+    (CoreLocalPolynomials.polynomialNonneg12 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound14 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (3 / 8) - s) :
@@ -254,16 +242,13 @@ private theorem arithmeticBound14 {s : ℝ}
         supportNum ((1 + ((-4 / 3) * s) + ((1 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((2 / 3) *
         s))) (adaptiveCoreLocalPoint s 3) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg13 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg14 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg13 conditions)
+    (CoreLocalPolynomials.polynomialNonneg14 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound15 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (3 / 8) - s) :
@@ -281,16 +266,13 @@ private theorem arithmeticBound16 {s : ℝ}
         supportNum ((1 + ((-4 / 3) * s) + ((1 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((2 / 3) *
         s))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg13 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg14 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg13 conditions)
+    (CoreLocalPolynomials.polynomialNonneg14 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound17 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (3 / 8) - s) :
@@ -298,16 +280,13 @@ private theorem arithmeticBound17 {s : ℝ}
         supportNum ((((-1 / 3) * (s ^ 2)) + ((4 / 3) * s)), (1 + ((-5 / 3) * s) + ((2 / 3) * (s ^
         2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg15 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg16 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg15 conditions)
+    (CoreLocalPolynomials.polynomialNonneg16 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound18 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (3 / 8) - s) :
@@ -326,16 +305,13 @@ private theorem arithmeticBound19 {s : ℝ}
         supportNum ((((-1 / 3) * (s ^ 2)) + ((4 / 3) * s)), (1 + ((-5 / 3) * s) + ((2 / 3) * (s ^
         2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg15 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg16 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg15 conditions)
+    (CoreLocalPolynomials.polynomialNonneg16 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_one, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound20 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (3 / 8) - s) :
@@ -343,16 +319,13 @@ private theorem arithmeticBound20 {s : ℝ}
         supportNum ((-1 + ((-2 / 3) * (s ^ 2)) + ((5 / 3) * s)), (1 + ((-1 / 3) * s) + ((1 / 3) * (s
         ^ 2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s
         0) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg17 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg18 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg17 conditions)
+    (CoreLocalPolynomials.polynomialNonneg18 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_one, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound21 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (3 / 8) - s) :
@@ -370,31 +343,25 @@ private theorem arithmeticBound22 {s : ℝ}
         supportNum ((-1 + ((-2 / 3) * (s ^ 2)) + ((5 / 3) * s)), (1 + ((-1 / 3) * s) + ((1 / 3) * (s
         ^ 2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s
         3) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg19 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg20 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg19 conditions)
+    (CoreLocalPolynomials.polynomialNonneg20 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound23 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (1 / 4) ∧ 0 ≤ (3 / 8) - s) :
     len (-1, 1) ≤ supportNum (-1, 1) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1)
         (adaptiveCoreLocalPoint s 3) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg11 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg12 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg11 conditions)
+    (CoreLocalPolynomials.polynomialNonneg12 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound24 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 8) ∧ 0 ≤ (7 / 16) - s) :
@@ -409,16 +376,13 @@ private theorem arithmeticBound25 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 8) ∧ 0 ≤ (7 / 16) - s) :
     len (1, 0) ≤ supportNum (1, 0) (adaptiveCoreLocalPoint s 3) (adaptiveCoreLocalPoint s 2)
         (adaptiveCoreLocalPoint s 0) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg21 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg22 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg21 conditions)
+    (CoreLocalPolynomials.polynomialNonneg22 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound26 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 8) ∧ 0 ≤ (7 / 16) - s) :
@@ -426,16 +390,13 @@ private theorem arithmeticBound26 {s : ℝ}
         supportNum ((1 + ((-4 / 3) * s) + ((1 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((2 / 3) *
         s))) (adaptiveCoreLocalPoint s 3) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg23 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg24 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg23 conditions)
+    (CoreLocalPolynomials.polynomialNonneg24 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound27 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 8) ∧ 0 ≤ (7 / 16) - s) :
@@ -453,16 +414,13 @@ private theorem arithmeticBound28 {s : ℝ}
         supportNum ((1 + ((-4 / 3) * s) + ((1 / 3) * (s ^ 2))), (((1 / 3) * (s ^ 2)) + ((2 / 3) *
         s))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg23 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg24 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg23 conditions)
+    (CoreLocalPolynomials.polynomialNonneg24 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound29 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 8) ∧ 0 ≤ (7 / 16) - s) :
@@ -470,16 +428,13 @@ private theorem arithmeticBound29 {s : ℝ}
         supportNum ((((-1 / 3) * (s ^ 2)) + ((4 / 3) * s)), (1 + ((-5 / 3) * s) + ((2 / 3) * (s ^
         2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg25 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg26 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg25 conditions)
+    (CoreLocalPolynomials.polynomialNonneg26 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound30 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 8) ∧ 0 ≤ (7 / 16) - s) :
@@ -498,16 +453,13 @@ private theorem arithmeticBound31 {s : ℝ}
         supportNum ((((-1 / 3) * (s ^ 2)) + ((4 / 3) * s)), (1 + ((-5 / 3) * s) + ((2 / 3) * (s ^
         2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg25 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg26 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg25 conditions)
+    (CoreLocalPolynomials.polynomialNonneg26 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_one, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound32 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 8) ∧ 0 ≤ (7 / 16) - s) :
@@ -515,16 +467,13 @@ private theorem arithmeticBound32 {s : ℝ}
         supportNum ((-1 + ((-2 / 3) * (s ^ 2)) + ((5 / 3) * s)), (1 + ((-1 / 3) * s) + ((1 / 3) * (s
         ^ 2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s
         0) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg27 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg28 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg27 conditions)
+    (CoreLocalPolynomials.polynomialNonneg28 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_one, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound33 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 8) ∧ 0 ≤ (7 / 16) - s) :
@@ -542,31 +491,25 @@ private theorem arithmeticBound34 {s : ℝ}
         supportNum ((-1 + ((-2 / 3) * (s ^ 2)) + ((5 / 3) * s)), (1 + ((-1 / 3) * s) + ((1 / 3) * (s
         ^ 2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s
         3) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg29 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg30 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg29 conditions)
+    (CoreLocalPolynomials.polynomialNonneg30 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound35 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (3 / 8) ∧ 0 ≤ (7 / 16) - s) :
     len (-1, 1) ≤ supportNum (-1, 1) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1)
         (adaptiveCoreLocalPoint s 3) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg21 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg22 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg21 conditions)
+    (CoreLocalPolynomials.polynomialNonneg22 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound36 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 16) ∧ 0 ≤ (1 / 2) - s) :
@@ -581,16 +524,13 @@ private theorem arithmeticBound37 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 16) ∧ 0 ≤ (1 / 2) - s) :
     len (1, 0) ≤ supportNum (1, 0) (adaptiveCoreLocalPoint s 3) (adaptiveCoreLocalPoint s 2)
         (adaptiveCoreLocalPoint s 0) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg31 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg32 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg31 conditions)
+    (CoreLocalPolynomials.polynomialNonneg32 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound38 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 16) ∧ 0 ≤ (1 / 2) - s) :
@@ -598,16 +538,13 @@ private theorem arithmeticBound38 {s : ℝ}
         supportNum ((((-1 / 3) * (s ^ 2)) + ((4 / 3) * s)), (1 + ((-5 / 3) * s) + ((2 / 3) * (s ^
         2)))) (adaptiveCoreLocalPoint s 3) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg33 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg34 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg33 conditions)
+    (CoreLocalPolynomials.polynomialNonneg34 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound39 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 16) ∧ 0 ≤ (1 / 2) - s) :
@@ -625,31 +562,25 @@ private theorem arithmeticBound40 {s : ℝ}
         supportNum ((((-1 / 3) * (s ^ 2)) + ((4 / 3) * s)), (1 + ((-5 / 3) * s) + ((2 / 3) * (s ^
         2)))) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s 0)
         := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg35 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg36 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg35 conditions)
+    (CoreLocalPolynomials.polynomialNonneg36 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_one, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound41 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 16) ∧ 0 ≤ (1 / 2) - s) :
     len ((-1 * s), (2 * s)) ≤ supportNum ((-1 * s), (2 * s)) (adaptiveCoreLocalPoint s 2)
         (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s 0) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg37 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg38 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg37 conditions)
+    (CoreLocalPolynomials.polynomialNonneg38 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_zero, point_one, point_two]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound42 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 16) ∧ 0 ≤ (1 / 2) - s) :
@@ -664,31 +595,25 @@ private theorem arithmeticBound43 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 16) ∧ 0 ≤ (1 / 2) - s) :
     len ((-1 * s), (2 * s)) ≤ supportNum ((-1 * s), (2 * s)) (adaptiveCoreLocalPoint s 2)
         (adaptiveCoreLocalPoint s 1) (adaptiveCoreLocalPoint s 3) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg39 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg40 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg39 conditions)
+    (CoreLocalPolynomials.polynomialNonneg40 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 private theorem arithmeticBound44 {s : ℝ}
     (conditions : 0 < s ∧ 0 ≤ s - (7 / 16) ∧ 0 ≤ (1 / 2) - s) :
     len (-1, 1) ≤ supportNum (-1, 1) (adaptiveCoreLocalPoint s 2) (adaptiveCoreLocalPoint s 1)
         (adaptiveCoreLocalPoint s 3) := by
-  obtain ⟨hs0, hl, hh⟩ := conditions
-  apply support_of_sq
-  · have hp := CoreLocalPolynomials.polynomialNonneg31 ⟨hs0, hl, hh⟩
-    exact le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot]
-      ring)
-  · have hp := CoreLocalPolynomials.polynomialNonneg32 ⟨hs0, hl, hh⟩
-    exact sub_nonneg.mp (le_of_le_of_eq hp (by
-      simp [adaptiveCoreLocalPoint, supportNum, cross, rot, normSq]
-      ring))
+  refine support_of_numerator_and_gap
+    (CoreLocalPolynomials.polynomialNonneg31 conditions)
+    (CoreLocalPolynomials.polynomialNonneg32 conditions) ?_ ?_
+  · simp only [supportNum_coordinates, point_one, point_two, point_three]
+    ring
+  · simp only [normSq]
+    ring
 
 theorem adaptiveCoreLocal_obstruction {Q : EquilateralTriangle} {s : ℝ}
     (hs0 : 0 < s) (hs : s ≤ (1 / 2)) (hq : 0 < Q.side)

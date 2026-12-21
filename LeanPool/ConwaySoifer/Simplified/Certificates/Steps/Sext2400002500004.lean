@@ -5,6 +5,7 @@ Authors: Vladislav Kuznetsov
 -/
 module
 
+import LeanPool.ConwaySoifer.Certificates.CheckpointOwnerProofs
 import LeanPool.ConwaySoifer.Certificates.FanCertificate
 
 public import LeanPool.ConwaySoifer.Simplified.Certificates.Checkpoints.Sext240000250000
@@ -298,7 +299,7 @@ theorem excluded32_2 : ExcludedOn (model32.B 2 ++ [step32.q]) 9000000000000 (mod
 
 theorem excluded32_3 : ExcludedOn (model32.B 3 ++ [step32.q]) 9000000000000 (model32.caps 3)
     (model32.ord 3) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([3525000000000], [225000000000]) (some (4, 1, 3))
+  refine exclude_checkpoint (.witnessedFan (.next ([3525000000000], [225000000000]) (some (4, 1, 3))
       (some (5, 2, 3)) (.next ([4125000000000], [555000000000]) (some (5, 2, 3)) (some (5, 2, 3))
       (.next ([5910000000000, 9000000000000], [930000000000, -9000000000000]) (some (5, 2, 3)) (some
       (5, 2, 3)) (.next ([2160000000000], [375000000000]) (some (5, 2, 3)) (some (5, 2, 3)) (.next
@@ -309,7 +310,7 @@ theorem excluded32_3 : ExcludedOn (model32.B 3 ++ [step32.q]) 9000000000000 (mod
       (.next ([3750000000000], [3090000000000]) (some (5, 6, 3)) (some (5, 6, 3)) (.next
       ([2160000000000, 9000000000000], [2760000000000]) (some (5, 6, 3)) (some (5, 6, 3))
       fan32Owner3Part0)))))))))))) (den := 9000000000000) (fuel := 12)
-      (by decide +kernel) 0 1 100 (by decide +kernel)
+      (by decide +kernel) 0 1 100 (by decide +kernel) ?_
   certify_fan
 
 theorem excluded32_5 : ExcludedOn (model32.B 5 ++ [step32.q]) 9000000000000 (model32.caps 5)
@@ -347,8 +348,8 @@ theorem checked32 : StepValid model32 9000000000000 step32 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded32_0
     · exact excluded32_1
     · exact excluded32_2
@@ -360,8 +361,7 @@ theorem checked32 : StepValid model32 9000000000000 step32 0 1 100 := by
     · exact excluded32_8
     · exact excluded32_9
 theorem next32 : model32.insert step32 = model33 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded33_0 : ExcludedOn (model33.B 0 ++ [step33.q]) 9000000000000 (model33.caps 0)
     (model33.ord 0) 0 1 100 := by
@@ -377,7 +377,7 @@ theorem excluded33_1 : ExcludedOn (model33.B 1 ++ [step33.q]) 9000000000000 (mod
 
 theorem excluded33_3 : ExcludedOn (model33.B 3 ++ [step33.q]) 9000000000000 (model33.caps 3)
     (model33.ord 3) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([4125000000000], [555000000000]) (some (4, 1, 3))
+  refine exclude_checkpoint (.witnessedFan (.next ([4125000000000], [555000000000]) (some (4, 1, 3))
       (some (5, 2, 3)) (.next ([4125000000000], [720000000000]) (some (5, 2, 3)) (some (5, 2, 3))
       (.next ([1365000000000], [555000000000]) (some (5, 2, 3)) (some (5, 2, 3)) (.next
       ([1365000000000], [720000000000]) (some (5, 2, 3)) (some (5, 2, 3)) (.next ([3855000000000],
@@ -385,7 +385,7 @@ theorem excluded33_3 : ExcludedOn (model33.B 3 ++ [step33.q]) 9000000000000 (mod
       (some (5, 2, 3)) (some (5, 2, 3)) (.next ([3375000000000], [3240000000000]) (some (5, 2, 3))
       (some (5, 2, 3)) fan33Owner3Part0)))))))) (den := 9000000000000) (fuel := 12)
       (by decide +kernel) 0
-      1 100 (by decide +kernel)
+      1 100 (by decide +kernel) ?_
   certify_fan
 
 theorem excluded33_4 : ExcludedOn (model33.B 4 ++ [step33.q]) 9000000000000 (model33.caps 4)
@@ -429,8 +429,8 @@ theorem checked33 : StepValid model33 9000000000000 step33 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded33_0
     · exact excluded33_1
     · exact (hj rfl).elim
@@ -442,8 +442,7 @@ theorem checked33 : StepValid model33 9000000000000 step33 0 1 100 := by
     · exact excluded33_8
     · exact excluded33_9
 theorem next33 : model33.insert step33 = model34 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded34_0 : ExcludedOn (model34.B 0 ++ [step34.q]) 9000000000000 (model34.caps 0)
     (model34.ord 0) 0 1 100 := by
@@ -465,7 +464,7 @@ theorem excluded34_2 : ExcludedOn (model34.B 2 ++ [step34.q]) 9000000000000 (mod
 
 theorem excluded34_3 : ExcludedOn (model34.B 3 ++ [step34.q]) 9000000000000 (model34.caps 3)
     (model34.ord 3) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([4635000000000], [240000000000]) (some (4, 1, 3))
+  refine exclude_checkpoint (.witnessedFan (.next ([4635000000000], [240000000000]) (some (4, 1, 3))
       (some (5, 2, 3)) (.next ([4125000000000], [555000000000]) (some (5, 2, 3)) (some (5, 2, 3))
       (.next ([4125000000000], [720000000000]) (some (5, 2, 3)) (some (5, 2, 3)) (.next
       ([1365000000000], [555000000000]) (some (5, 2, 3)) (some (5, 2, 3)) (.next ([1740000000000],
@@ -476,7 +475,7 @@ theorem excluded34_3 : ExcludedOn (model34.B 3 ++ [step34.q]) 9000000000000 (mod
       (some (5, 2, 3)) (.next ([3855000000000], [2760000000000]) (some (5, 2, 3)) (some (5, 6, 3))
       (.next ([2160000000000, 9000000000000], [2760000000000]) (some (5, 6, 3)) (some (5, 6, 3))
       fan34Owner3Part0)))))))))))) (den :=
-      9000000000000) (fuel := 12) (by decide +kernel) 0 1 100 (by decide +kernel)
+      9000000000000) (fuel := 12) (by decide +kernel) 0 1 100 (by decide +kernel) ?_
   certify_fan
 
 theorem excluded34_5 : ExcludedOn (model34.B 5 ++ [step34.q]) 9000000000000 (model34.caps 5)
@@ -514,8 +513,8 @@ theorem checked34 : StepValid model34 9000000000000 step34 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded34_0
     · exact excluded34_1
     · exact excluded34_2
@@ -527,8 +526,7 @@ theorem checked34 : StepValid model34 9000000000000 step34 0 1 100 := by
     · exact excluded34_8
     · exact excluded34_9
 theorem next34 : model34.insert step34 = model35 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded35_0 : ExcludedOn (model35.B 0 ++ [step35.q]) 9000000000000 (model35.caps 0)
     (model35.ord 0) 0 1 100 := by
@@ -544,7 +542,7 @@ theorem excluded35_1 : ExcludedOn (model35.B 1 ++ [step35.q]) 9000000000000 (mod
 
 theorem excluded35_3 : ExcludedOn (model35.B 3 ++ [step35.q]) 9000000000000 (model35.caps 3)
     (model35.ord 3) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([5112000000000], [273000000000]) (some (4, 1, 3))
+  refine exclude_checkpoint (.witnessedFan (.next ([5112000000000], [273000000000]) (some (4, 1, 3))
       (some (5, 2, 3)) (.next ([4125000000000], [555000000000]) (some (5, 2, 3)) (some (5, 2, 3))
       (.next ([2487000000000, 0], [465000000000, -9000000000000]) (some (5, 2, 3)) (some (5, 2, 3))
       (.next ([1365000000000], [555000000000]) (some (5, 2, 3)) (some (5, 2, 3)) (.next
@@ -553,7 +551,7 @@ theorem excluded35_3 : ExcludedOn (model35.B 3 ++ [step35.q]) 9000000000000 (mod
       (some (5, 2, 3)) (some (5, 2, 3)) (.next ([2625000000000], [1503000000000]) (some (5, 2, 3))
       (some (5, 2, 3)) (.next ([3855000000000], [2760000000000]) (some (5, 2, 3)) (some (5, 2, 6))
       fan35Owner3Part0)))))))))) (den := 9000000000000) (fuel := 12) (by decide +kernel)
-      0 1 100 (by decide +kernel)
+      0 1 100 (by decide +kernel) ?_
   certify_fan
 
 theorem excluded35_4 : ExcludedOn (model35.B 4 ++ [step35.q]) 9000000000000 (model35.caps 4)
@@ -597,8 +595,8 @@ theorem checked35 : StepValid model35 9000000000000 step35 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded35_0
     · exact excluded35_1
     · exact (hj rfl).elim
@@ -610,8 +608,7 @@ theorem checked35 : StepValid model35 9000000000000 step35 0 1 100 := by
     · exact excluded35_8
     · exact excluded35_9
 theorem next35 : model35.insert step35 = model36 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded36_0 : ExcludedOn (model36.B 0 ++ [step36.q]) 9000000000000 (model36.caps 0)
     (model36.ord 0) 0 1 100 := by
@@ -627,7 +624,7 @@ theorem excluded36_1 : ExcludedOn (model36.B 1 ++ [step36.q]) 9000000000000 (mod
 
 theorem excluded36_3 : ExcludedOn (model36.B 3 ++ [step36.q]) 9000000000000 (model36.caps 3)
     (model36.ord 3) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([3375000000000, 0], [225000000000,
+  refine exclude_checkpoint (.witnessedFan (.next ([3375000000000, 0], [225000000000,
       -9000000000000]) (some (4, 1, 3)) (some (5, 2, 3)) (.next ([4125000000000], [555000000000])
       (some (5, 2, 3)) (some (5, 2, 3)) (.next ([4125000000000], [720000000000]) (some (5, 2, 3))
       (some (5, 2, 3)) (.next ([5205000000000], [1305000000000]) (some (5, 2, 3)) (some (5, 2, 3))
@@ -638,7 +635,7 @@ theorem excluded36_3 : ExcludedOn (model36.B 3 ++ [step36.q]) 9000000000000 (mod
       (some (5, 2, 6)) (.next ([3855000000000], [2760000000000]) (some (5, 2, 6)) (some (5, 2, 6))
       (.next ([2160000000000, 9000000000000], [2760000000000]) (some (5, 2, 6)) (some (5, 2, 6))
       fan36Owner3Part0)))))))))))) (den :=
-      9000000000000) (fuel := 12) (by decide +kernel) 0 1 100 (by decide +kernel)
+      9000000000000) (fuel := 12) (by decide +kernel) 0 1 100 (by decide +kernel) ?_
   certify_fan
 
 theorem excluded36_4 : ExcludedOn (model36.B 4 ++ [step36.q]) 9000000000000 (model36.caps 4)
@@ -682,8 +679,8 @@ theorem checked36 : StepValid model36 9000000000000 step36 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded36_0
     · exact excluded36_1
     · exact (hj rfl).elim
@@ -695,8 +692,7 @@ theorem checked36 : StepValid model36 9000000000000 step36 0 1 100 := by
     · exact excluded36_8
     · exact excluded36_9
 theorem next36 : model36.insert step36 = model37 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded37_0 : ExcludedOn (model37.B 0 ++ [step37.q]) 9000000000000 (model37.caps 0)
     (model37.ord 0) 0 1 100 := by
@@ -712,7 +708,7 @@ theorem excluded37_1 : ExcludedOn (model37.B 1 ++ [step37.q]) 9000000000000 (mod
 
 theorem excluded37_3 : ExcludedOn (model37.B 3 ++ [step37.q]) 9000000000000 (model37.caps 3)
     (model37.ord 3) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([6405000000000], [165000000000]) (some (4, 1, 6))
+  refine exclude_checkpoint (.witnessedFan (.next ([6405000000000], [165000000000]) (some (4, 1, 6))
       (some (5, 2, 6)) (.next ([4680000000000, 0], [285000000000, -9000000000000]) (some (5, 2, 6))
       (some (5, 2, 6)) (.next ([4125000000000], [555000000000]) (some (5, 2, 6)) (some (5, 2, 6))
       (.next ([4125000000000], [720000000000]) (some (5, 2, 6)) (some (5, 2, 6)) (.next
@@ -722,7 +718,7 @@ theorem excluded37_3 : ExcludedOn (model37.B 3 ++ [step37.q]) 9000000000000 (mod
       (some (5, 2, 6)) (.next ([2160000000000, 9000000000000], [2760000000000]) (some (5, 2, 6))
       (some (5, 2, 6)) fan37Owner3Part0)))))))))) (den := 9000000000000) (fuel := 12)
       (by decide +kernel)
-      0 1 100 (by decide +kernel)
+      0 1 100 (by decide +kernel) ?_
   certify_fan
 
 theorem excluded37_4 : ExcludedOn (model37.B 4 ++ [step37.q]) 9000000000000 (model37.caps 4)
@@ -766,8 +762,8 @@ theorem checked37 : StepValid model37 9000000000000 step37 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded37_0
     · exact excluded37_1
     · exact (hj rfl).elim
@@ -779,8 +775,7 @@ theorem checked37 : StepValid model37 9000000000000 step37 0 1 100 := by
     · exact excluded37_8
     · exact excluded37_9
 theorem next37 : model37.insert step37 = model38 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded38_0 : ExcludedOn (model38.B 0 ++ [step38.q]) 9000000000000 (model38.caps 0)
     (model38.ord 0) 0 1 100 := by
@@ -802,7 +797,7 @@ theorem excluded38_2 : ExcludedOn (model38.B 2 ++ [step38.q]) 9000000000000 (mod
 
 theorem excluded38_4 : ExcludedOn (model38.B 4 ++ [step38.q]) 9000000000000 (model38.caps 4)
     (model38.ord 4) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([5250000000000], [1125000000000]) (some (6, 0,
+  refine exclude_checkpoint (.witnessedFan (.next ([5250000000000], [1125000000000]) (some (6, 0,
       2)) (some (6, 1, 3)) (.next ([4875000000000], [1605000000000]) (some (6, 1, 3)) (some (6, 1,
       3)) (.next ([2010000000000], [1080000000000]) (some (6, 1, 3)) (some (6, 1, 3)) (.next
       ([2880000000000, 9000000000000], [1995000000000, -9000000000000]) (some (6, 1, 3)) (some (6,
@@ -810,7 +805,7 @@ theorem excluded38_4 : ExcludedOn (model38.B 4 ++ [step38.q]) 9000000000000 (mod
       ([2565000000000], [2310000000000]) (some (6, 1, 3)) (some (6, 1, 3)) (.next ([4170000000000],
       [4215000000000]) (some (6, 1, 3)) (some (6, 1, 3)) fan38Owner4Part0)))))))) (den :=
       9000000000000) (fuel := 12)
-      (by decide +kernel) 0 1 100 (by decide +kernel)
+      (by decide +kernel) 0 1 100 (by decide +kernel) ?_
   certify_fan
 
 theorem excluded38_5 : ExcludedOn (model38.B 5 ++ [step38.q]) 9000000000000 (model38.caps 5)
@@ -833,7 +828,7 @@ theorem excluded38_7 : ExcludedOn (model38.B 7 ++ [step38.q]) 9000000000000 (mod
 
 theorem excluded38_8 : ExcludedOn (model38.B 8 ++ [step38.q]) 9000000000000 (model38.caps 8)
     (model38.ord 8) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([3075000000000], [1755000000000]) (some (0, 0,
+  refine exclude_checkpoint (.witnessedFan (.next ([3075000000000], [1755000000000]) (some (0, 0,
       3)) (some (0, 1, 3)) (.next ([4830000000000], [4170000000000]) (some (0, 1, 2)) (some (0, 1,
       2)) (.next ([2475000000000], [4770000000000]) (some (0, 1, 2)) (some (0, 1, 2)) (.next
       ([60000000000], [4170000000000]) (some (0, 1, 2)) (some (0, 1, 2)) (.next ([0],
@@ -842,7 +837,7 @@ theorem excluded38_8 : ExcludedOn (model38.B 8 ++ [step38.q]) 9000000000000 (mod
       (some (0, 3, 2)) (.next ([-4770000000000], [7245000000000]) (some (0, 3, 2)) (some (0, 3, 2))
       (.next ([-4170000000000], [4230000000000]) (some (0, 3, 2)) (some (0, 3, 2)) (.terminal (some
       (0, 3, 2)) (some (0, 3, 0)) (some (0, 3, 2))))))))))))) (den := 9000000000000) (fuel := 12)
-      (by decide +kernel) 0 1 100 (by decide +kernel)
+      (by decide +kernel) 0 1 100 (by decide +kernel) ?_
   certify_fan
 
 theorem excluded38_9 : ExcludedOn (model38.B 9 ++ [step38.q]) 9000000000000 (model38.caps 9)
@@ -856,8 +851,8 @@ theorem checked38 : StepValid model38 9000000000000 step38 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact excluded38_0
     · exact excluded38_1
     · exact excluded38_2
@@ -869,8 +864,7 @@ theorem checked38 : StepValid model38 9000000000000 step38 0 1 100 := by
     · exact excluded38_8
     · exact excluded38_9
 theorem next38 : model38.insert step38 = model39 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 theorem excluded39_1 : ExcludedOn (model39.B 1 ++ [step39.q]) 9000000000000 (model39.caps 1)
     (model39.ord 1) 0 1 100 := by
@@ -886,7 +880,7 @@ theorem excluded39_2 : ExcludedOn (model39.B 2 ++ [step39.q]) 9000000000000 (mod
 
 theorem excluded39_3 : ExcludedOn (model39.B 3 ++ [step39.q]) 9000000000000 (model39.caps 3)
     (model39.ord 3) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([1815000000000], [570000000000]) (some (2, 0, 4))
+  refine exclude_checkpoint (.witnessedFan (.next ([1815000000000], [570000000000]) (some (2, 0, 4))
       (some (3, 0, 4)) (.next ([4170000000000], [3015000000000]) (some (3, 0, 1)) (some (3, 0, 1))
       (.next ([3975000000000, 9000000000000], [5025000000000, -9000000000000]) (some (3, 0, 1))
       (some (3, 4, 1)) (.next ([2160000000000, 9000000000000], [4455000000000, -9000000000000])
@@ -901,12 +895,12 @@ theorem excluded39_3 : ExcludedOn (model39.B 3 ++ [step39.q]) 9000000000000 (mod
       (some (0, 4, 2)) (some (0, 4, 2)) (.next ([-4830000000000], [6615000000000]) (some (0, 4, 2))
       (some (0, 4, 2)) (.next ([-7185000000000], [9000000000000]) (some (0, 4, 2)) (some (0, 4, 2))
       (.terminal (some (0, 4, 2)) (some (0, 4, 2)) (some (0, 4, 2))))))))))))))))))) (den :=
-      9000000000000) (fuel := 12) (by decide +kernel) 0 1 100 (by decide +kernel)
+      9000000000000) (fuel := 12) (by decide +kernel) 0 1 100 (by decide +kernel) ?_
   certify_fan
 
 theorem excluded39_4 : ExcludedOn (model39.B 4 ++ [step39.q]) 9000000000000 (model39.caps 4)
     (model39.ord 4) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([5250000000000], [1125000000000]) (some (5, 0,
+  refine exclude_checkpoint (.witnessedFan (.next ([5250000000000], [1125000000000]) (some (5, 0,
       6)) (some (5, 1, 6)) (.next ([2310000000000], [720000000000]) (some (5, 1, 6)) (some (5, 1,
       6)) (.next ([4875000000000], [1605000000000]) (some (5, 1, 6)) (some (5, 1, 6)) (.next
       ([1605000000000], [705000000000]) (some (5, 1, 6)) (some (5, 1, 6)) (.next ([2880000000000,
@@ -915,15 +909,15 @@ theorem excluded39_4 : ExcludedOn (model39.B 4 ++ [step39.q]) 9000000000000 (mod
       [1935000000000]) (some (5, 1, 6)) (some (5, 1, 6)) (.next ([2970000000000], [4215000000000])
       (some (5, 1, 6)) (some (5, 1, 6)) (.next ([1095000000000], [1785000000000]) (some (5, 1, 6))
       (some (5, 1, 6)) fan39Owner4Part0)))))))))) (den := 9000000000000) (fuel := 12)
-      (by decide +kernel) 0 1 100 (by decide +kernel)
+      (by decide +kernel) 0 1 100 (by decide +kernel) ?_
   certify_fan
 
 theorem excluded39_5 : ExcludedOn (model39.B 5 ++ [step39.q]) 9000000000000 (model39.caps 5)
     (model39.ord 5) 0 1 100 := by
-  apply ExclusionHint.sound (.witnessedFan (.next ([5025000000000], [375000000000]) (some (5, 0, 2))
+  refine exclude_checkpoint (.witnessedFan (.next ([5025000000000], [375000000000]) (some (5, 0, 2))
       (some (5, 1, 2)) fan39Owner5Part0)) (den := 9000000000000) (fuel := 12) (by decide +kernel) 0
       1 100
-      (by decide +kernel)
+      (by decide +kernel) ?_
   certify_fan
 
 theorem excluded39_6 : ExcludedOn (model39.B 6 ++ [step39.q]) 9000000000000 (model39.caps 6)
@@ -955,8 +949,8 @@ theorem checked39 : StepValid model39 9000000000000 step39 0 1 100 := by
   · decide +kernel
   · decide +kernel
   · decide +kernel
-  · intro j hj
-    fin_cases j
+  · apply forall_checkpoint_owners
+    all_goals intro hj
     · exact (hj rfl).elim
     · exact excluded39_1
     · exact excluded39_2
@@ -968,8 +962,7 @@ theorem checked39 : StepValid model39 9000000000000 step39 0 1 100 := by
     · exact excluded39_8
     · exact excluded39_9
 theorem next39 : model39.insert step39 = model40 := by
-  apply Model.ext_fields
-  all_goals intro j; fin_cases j <;> decide +kernel
+  check_checkpoint_fields
 
 end Sext240000250000
 end ConwaySoifer.Simplified.Certificates
