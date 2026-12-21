@@ -38,6 +38,7 @@ variable {ψ : F × ℝ → E → F} {R : F × ℝ → ι → E → F}
 variable (j : ∀ p i z, fderiv ℝ (ψ p) z (coordinateWord U (.leaf i) z) + p.2 ^ n • R p i z =
   p.2 • coordinateWord V (.leaf i) (ψ p z))
 
+/-- The smooth fields obtained by freezing the parameter in the higher-order lift. -/
 def higherFields (V : ι → VectorForm.Field 𝓘(ℝ, F) F)
     (U : ι → VectorForm.Field 𝓘(ℝ, E) E) (n : ℕ) (p : P) (i : ι) :
     VectorForm.Field J (D) :=

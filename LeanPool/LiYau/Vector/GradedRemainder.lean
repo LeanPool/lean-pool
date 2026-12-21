@@ -58,6 +58,7 @@ theorem change_agree (x h k : P) (n : ℕ)
     rw [b.twist_triangular d x i (b.change x h s) (b.change x k s) (fun j p =>
       ih (fun r q => e r (by omega)) j (by omega) s)]
 
+/-- The remainder of the coordinate change after subtracting its identity term. -/
 def rest (b : BasisWords V w) (x h : P) := b.change x h 1 - h
 
 omit d [Fintype ι] in

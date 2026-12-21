@@ -53,6 +53,7 @@ theorem support (d : DegreeOne V (Homeomorph.refl Z) (anisotropic σ))
   exact h ((pow_right_strictMono₀ (by norm_num : (1:ℝ) < 2)).injective
     (mul_right_cancel₀ q g))
 
+/-- The bilinear bracket expression in the chosen word basis. -/
 def twist (b : BasisWords V w) (x y : P) : P :=
   ∑ i, ∑ k, (x i * y k) • b.coeff (.bracket (w k) (w i))
 

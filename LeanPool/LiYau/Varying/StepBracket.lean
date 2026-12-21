@@ -35,6 +35,7 @@ local notation "K" => 𝓘(ℝ,(ι → ℝ) × E)
 
 variable [FiniteDimensional ℝ E]
 
+/-- The derivative of one field applied to the horizontal synthesis at the base point. -/
 def linearPart (V : ι → VectorForm.Field J E) (x : E) (i : ι) : (D) →L[ℝ] E :=
   (fderiv ℝ (coordinateWord V (.leaf i)) x).comp (offset V (x,0))
 

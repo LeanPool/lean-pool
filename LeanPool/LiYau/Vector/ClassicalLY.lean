@@ -31,6 +31,7 @@ variable {D T : Set (ℝ × X)} {m : ℝ}
 variable {K : Set X} {r b C h θ : ℝ}
 variable {φ ψ : X → X} {a δ M : ℝ}
 
+/-- The pointwise logarithmic Li–Yau inequality with inverse-time coefficient `M`. -/
 def LogBound (V : ι → Field I X) (u : ℝ → X → ℝ) (t : ℝ) (x : X) (δ M : ℝ) :=
   horizontalPair V (Real.log ∘ u t) (Real.log ∘ u t) x -
     δ * deriv (fun s => Real.log (u s x)) t ≤ M / t

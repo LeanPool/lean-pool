@@ -26,6 +26,7 @@ variable {E F ι β : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "J" => 𝓘(ℝ,E)
 local notation "P" => 𝓘(ℝ,E × F)
 
+/-- The product lift by the original fields and constant fields in the auxiliary directions. -/
 def liftSystem (V : ι → Field J E) (D : β → F) : ι ⊕ β → Field P (E × F) :=
   Sum.elim (fun i => ⟨fun z => ((V i).val z.1,(0:F)),
     contMDiff_vectorSpace_iff_contDiff.mpr

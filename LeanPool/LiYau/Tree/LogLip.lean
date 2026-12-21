@@ -37,6 +37,7 @@ variable {v : X → ℝ}
 variable (m : h.Intrinsic d) {R K : ℝ} (L : LinearGrowth μ R K) (hK : 0 ≤ K)
 
 
+/-- The coefficient controlling logarithmic oscillation in terms of the linear volume bound. -/
 def logCost (K : ℝ) := 12*K / (π/4)^2
 
 include P L m hK

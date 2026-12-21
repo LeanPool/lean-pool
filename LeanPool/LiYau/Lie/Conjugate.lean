@@ -29,6 +29,7 @@ variable {y z : X} {r s t : ℝ} {γ : ℝ → X} {a : ι → ℝ}
 
 
 
+/-- Conjugation by the group element `x`. -/
 def conjugate (x : X) : X → X := fun y => x*y*x⁻¹
 
 /-- Adjoint action in the model space at the identity. -/

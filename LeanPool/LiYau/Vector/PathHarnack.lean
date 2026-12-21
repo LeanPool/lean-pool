@@ -66,6 +66,8 @@ theorem ControlDistance.harnack (d : ControlDistance V) (j : 0 < δ)
       tendsto_const_nhds) q
 
 
+/-- A local comparison for nonnegative caloric functions, with uniform constants on compact
+sets. -/
 def LocalComparison (V : ι → Field I X) (A : ι → X → ℝ) :=
   ∀ K : Set X, IsCompact K → ∃ r M δ : ℝ, 0 < r ∧ 0 < M ∧ 1 ≤ δ ∧
     ∀ x ∈ K, ∀ R, 0 < R → R ≤ r → ∀ t s, t-R^2 ≤ s → s < t →

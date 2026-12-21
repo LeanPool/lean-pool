@@ -27,7 +27,9 @@ local notation "P" => ModelWithCorners.prod 𝓘(ℝ,ℝ) I
 local notation "S" => 𝓘(ℝ,ℝ)
 namespace Packing
 
+/-- The top time of the cylinder at step `n`. -/
 def topTime (n : ℕ) := (1/4:ℝ)^n
+/-- The open time slab around the top time at step `n`. -/
 def slab (n : ℕ) := Ioo (topTime n / 2) (2*topTime n)
 
 theorem top_pos (n : ℕ) : 0 < topTime n := by unfold topTime; positivity
@@ -47,14 +49,21 @@ theorem within_slab {n : ℕ} (p : 0 < R) (q : R ≤ topTime n / 4)
   have k := top_pos n
   exact ⟨by nlinarith [j.1,top_le n],by linarith [j.2]⟩
 
+/-- A positive caloric function and cylinder witnessing failure of a uniform comparison at
+step `n`. -/
 structure Failure (V : ι → Field I X) (A : ι → X → ℝ) (x : X) (n : ℕ) where
+  /-- The spatial center of the failure cylinder. -/
   y : X
+  /-- The positive radius parameter of the failure cylinder. -/
   R : ℝ
   pos : 0 < R
   small : R ≤ topTime n / 4
+  /-- The earlier time witnessing the failed comparison. -/
   s : ℝ
   window : s ∈ Ioo (topTime n - R^2 / 4) (topTime n - R^2/16)
+  /-- The caloric function witnessing the failure. -/
   u : ℝ → X → ℝ
+  /-- The open space-time domain of the witness. -/
   D : Set (ℝ × X)
   opened : IsOpen D
   contains : travelCylinder V (topTime n) y (2*R) ⊆ D

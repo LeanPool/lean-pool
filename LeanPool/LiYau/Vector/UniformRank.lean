@@ -23,6 +23,7 @@ variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "J" => 𝓘(ℝ,E)
 variable {V : ι → Field 𝓘(ℝ, E) E} {K : Set E}
 
+/-- The coordinate vector of the evaluated bracket word at the point. -/
 def coordinateWord (V : ι → Field J E) (w : Word ι) (x : E) : E := (w.eval V).val x
 
 theorem coordinateWord_continuous (V : ι → Field J E) (w : Word ι) :

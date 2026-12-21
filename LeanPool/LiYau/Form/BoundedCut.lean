@@ -48,6 +48,7 @@ theorem avg_bounded [IsFiniteMeasureOnCompacts μ] (c : Continuous f) (k : HasCo
   rw [abs_mul,abs_of_pos (by positivity : 0 < 1/s)]
   exact (mul_le_mul_of_nonneg_left b (by positivity : 0 ≤ 1/s)).trans_eq (by field_simp)
 
+/-- The intrinsic cutoff heat kernel supplied with a row bound. -/
 def boundedCut (K : h.Kernel p) (d : h.EnergyDominant) (m : h.Intrinsic d)
     (B : RowBound p) : CutKernel X := by
   let G := K.intrinsicCut h d m B

@@ -57,6 +57,7 @@ theorem affine_raise (L : Raise h d R K) (hr : 0 < r) (j : r ≤ R)
     le_div_iff₀ w] at U
   linarith
 
+/-- The oscillation contraction factor at each step of the scale iteration. -/
 def shrink (K : ℝ) := 1-1/(4*K)
 
 omit [MetricSpace X] [MeasurableSpace X] [LocallyCompactSpace X]

@@ -35,6 +35,7 @@ variable (hc : 1 ≤ c) (Dbl : VolumeBound μ R c)
 include hc Dbl hC P
 open ShortTimeKernel
 
+/-- A spectral gap cost assembled from the doubling and Poincaré constants. -/
 def gapCost (c C : ℝ) := 1 + (2+2*c^2)*C*9
 
 omit K m Dbl P hc in

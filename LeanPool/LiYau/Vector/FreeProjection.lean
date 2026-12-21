@@ -26,8 +26,10 @@ local notation "J" => 𝓘(ℝ,Axis ι → ℝ)
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {V : ι → Field 𝓘(ℝ, E) E} {L : ι → E →L[ℝ] E}
 
+/-- Evaluation of a horizontal field at the base point. -/
 def value (V : ι → Field 𝓘(ℝ, E) E) (y : E) (i : ι) : E := (V i).val y
 
+/-- The projection from the free step-two model given by its first- and second-degree terms. -/
 def project (V : ι → Field 𝓘(ℝ, E) E) (L : ι → E →L[ℝ] E) (y : E) (a : ℝ) (x : X) :=
   y + a • first (value V y) x + a^2 • second (fun i j => L j (value V y i)) x
 

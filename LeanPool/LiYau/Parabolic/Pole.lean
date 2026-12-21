@@ -35,12 +35,14 @@ variable [MeasurableSpace X] [BorelSpace X] {ν : Measure X} [ν.IsAddHaarMeasur
 local notation "Λ" => Measure.prod (volume : Measure ℝ) ν
 variable {p : ℝ → X → X → ℝ}
 
+/-- The weak fundamental-solution identity with a point source at time zero. -/
 def Pole (ν : Measure X) (Y : ι → Field J X) (p : ℝ → X → X → ℝ) :=
   ∀ x : X, ∀ K : TopologicalSpace.Compacts (D), ∀ f : 𝓓_{K}(ℝ × X, ℝ),
     (∫ z in K, causal p x z * Localizer.adj temporal (spatial Y) (correction Y) f z
       ∂(Measure.prod (volume : Measure ℝ) ν)) =
       -f (0,x)
 
+/-- Integrability and a total mass bound for the causal kernel over each time slab. -/
 def SlabMass (ν : Measure X) (p : ℝ → X → X → ℝ) :=
   ∀ x, ∀ a b : ℝ, a ≤ b →
     IntegrableOn (causal p x) (Icc a b ×ˢ univ) (Measure.prod (volume : Measure ℝ) ν) ∧

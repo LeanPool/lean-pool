@@ -32,6 +32,7 @@ open VectorField
 local instance : IsManifold I (minSmoothness ℝ 2) X := IsManifold.of_le (n:=∞) (by simp)
 omit [BorelSpace X] [BorelSpace E] [ν.IsAddHaarMeasure]
 
+/-- Compatibility of the fields with the derivative of the chart on its source. -/
 def ChartFields (V : ι → Field I X) (Y : ι → Field J E) (e : OpenPartialHomeomorph X E) :=
   ∀ x ∈ e.source, ∀ i, mfderiv I J e x ((V i).val x) = (Y i).val (e x)
 

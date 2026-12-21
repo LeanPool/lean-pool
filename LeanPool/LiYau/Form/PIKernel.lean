@@ -32,6 +32,7 @@ variable [SigmaFinite μ] [μ.IsOpenPosMeasure]
 namespace Kernel
 
 open Classical in
+/-- The heat kernel of the Dirichlet part form with killing at the boundary of the open set. -/
 def partKernel (U : Set X) : ℝ → X → X → ℝ :=
   if o : IsOpen U then (K.killedRows_exists h o).some.kernel else 0
 
@@ -41,6 +42,7 @@ theorem partKernel_open (o : IsOpen U) :
 
 variable [CompleteSpace X]
 
+/-- The intrinsic heat kernel and its killed kernels for the Poincaré argument. -/
 def intrinsicPI (K : h.Kernel p) (d : h.EnergyDominant) (m : h.Intrinsic d)
     (B : RowBound p) : PIKernel X where
   toCKernel := K.intrinsicC h d m B

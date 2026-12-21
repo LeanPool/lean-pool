@@ -27,6 +27,7 @@ local notation "L" => 𝓘(ℝ,E × ℝ)
 variable [FiniteDimensional ℝ E] {V : ι → VectorForm.Field 𝓘(ℝ, E) E}
   {x : E} {A : ι → E → ℝ} (h : ∀ i, ContDiff ℝ ∞ (A i))
 
+/-- Extension of a family by zero fields indexed by the additional summand. -/
 def pad {β : Type*} (V : ι → VectorForm.Field J E) : ι ⊕ β → VectorForm.Field J E :=
   Sum.elim V (fun _ => ⟨fun _ => (0:E),contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const⟩)
 

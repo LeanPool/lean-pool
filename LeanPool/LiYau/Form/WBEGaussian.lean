@@ -84,6 +84,7 @@ theorem wbe_gaussian_lower {n : ℕ} (hn : 2 ≤ n)
   rw [show G.p t = p t from K.intrinsicHeat_pos_eq h d m h₁]
   exact j t h₁
 
+/-- The Gaussian kernel height bound derived from weak Bakry–Émery and volume doubling. -/
 def wbeHeight (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   max 1 (rowCost hc hC) * c * c * (tail_rate hc hC).choose * exp 1 *
     (1+centerCost c (8*tailScale c))

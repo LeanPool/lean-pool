@@ -35,6 +35,8 @@ local notation "Λ" => Measure.prod (volume : Measure ℝ) ν
 variable {p : ℝ → X → X → ℝ}
 
 
+/-- The smooth, positive, symmetric heat-kernel data and evolution laws for a family of
+fields. -/
 structure Evolution (ν : Measure X) [ν.IsAddHaarMeasure] (Y : ι → VectorForm.Field J X) (p : ℝ
   → X → X → ℝ) : Prop where
   smooth : SmoothKernel J p

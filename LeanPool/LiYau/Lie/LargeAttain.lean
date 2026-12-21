@@ -41,6 +41,8 @@ open Weighted
 variable {N : ℕ} (W : Weights (layers V N))
 variable {F G : ℝ → E → X} {J M K L : ℝ × E → E →L[ℝ] E} {A B : E →L[ℝ] E}
 
+/-- Realizability as a limiting body derivative of a family of words with controlled travel
+cost. -/
 def Attain (W : Weights (layers V N)) (A : E →L[ℝ] E) :=
   ∃ (F : ℝ → E → X) (J M : ℝ × E → E →L[ℝ] E), Family W F J M ∧ J (0,0) = A ∧
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ z : ℝ × E in 𝓝 (0,0), 0 < z.1 →
@@ -117,6 +119,7 @@ theorem Attain.exp (h : Attain W A) (i : ι) (u : ℝ) :
   obtain ⟨s,r,f⟩ := m hr
   exact ⟨_,by rw [abs_mul,abs_of_pos (inv_pos.mpr hr)];linarith,g.conjugate f⟩
 
+/-- The submodule whose rank-one operators are attainable as limiting body derivatives. -/
 def attainable (W : Weights (layers V N)) : Submodule ℝ E where
   carrier := {v | ∀ l : E →L[ℝ] ℝ, Attain W (l.smulRight v)}
   zero_mem' := by

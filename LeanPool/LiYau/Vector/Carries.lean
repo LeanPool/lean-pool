@@ -28,6 +28,8 @@ variable {E H X F G Y ι β : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {U : Set X} {x y : X} {r : ℝ} {e : X → Y}
   [Fintype ι] [Fintype β]
 
+/-- The differential of the map sends the unit horizontal control ball into the target control
+ball. -/
 def Carries (V : ι → Field I X) (W : β → Field J Y) (e : X → Y) (U : Set X) :=
   ∀ x ∈ U, MDifferentiableAt I J e x ∧ ∀ a : ι → ℝ, (∑ i, a i^2) ≤ 1 →
     ∃ b : β → ℝ, (∑ i, b i^2) ≤ 1 ∧

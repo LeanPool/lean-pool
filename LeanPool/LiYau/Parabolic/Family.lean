@@ -28,6 +28,8 @@ local notation "P" => ℝ × (X →L[ℝ] ℝ)
 variable {f g : (ℝ × X) → ℂ} {p : ℝ × (X →L[ℝ] ℝ)} {r : ℝ}
 variable {K : Set (ℝ × X)} {A B : (ℝ × (X →L[ℝ] ℝ)) → (ℝ × X) → ℂ}
 
+/-- Smooth families of test amplitudes with support uniformly contained in the prescribed
+compact set. -/
 def Family (K : Set (ℝ × X)) (A : P → D → ℂ) :=
   ContDiff ℝ ∞ A.uncurry ∧ ∀ p, tsupport (A p) ⊆ K
 

@@ -25,6 +25,7 @@ variable {V : ι → Field 𝓘(ℝ, E) E} {K : Set E}
 
 variable {α β : Type*} {W : α → Field 𝓘(ℝ, E) E} {x : E}
 
+/-- Relabel the leaves of a bracket word and preserve its bracket structure. -/
 def Word.relabel (a : ι → α) : Word ι → Word α
   | .leaf i => .leaf (a i)
   | .bracket u w => .bracket (u.relabel a) (w.relabel a)

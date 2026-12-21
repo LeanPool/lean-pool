@@ -32,6 +32,7 @@ variable [I.Boundaryless] [IsTopologicalGroup X] [FiniteDimensional ℝ E]
 variable {J : Set ℝ} {U W : Set X} {u : ℝ → X → ℝ} {t : ℝ}
 open FormData.IsDirichlet FormData.IsDirichlet.Kernel FormData.IsDirichlet.HorizontalForm
 
+/-- The logarithmic Li–Yau gradient estimate for positive smooth heat solutions on every strip. -/
 def SmoothEstimate (μ : Measure X) [μ.IsHaarMeasure] (V : ι → GroupLieAlgebra I X)
     (a b δ : ℝ) : Prop :=
   ∀ T : ℝ, ∀ u, Solution μ V (Ioo 0 T) univ u →

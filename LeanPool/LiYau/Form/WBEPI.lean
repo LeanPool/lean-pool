@@ -33,10 +33,12 @@ namespace Kernel
 variable (K : h.Kernel p)
 
 
+/-- The constant bounding the generator of the weak-gradient cutoff. -/
 def wbeCutConstant (c C : ℝ) :=
   (2 * Interval.transition_bounds.choose + Interval.transition_bounds.choose_spec.choose * C^2)
     / epsCut c C
 
+/-- The Poincaré constant obtained from weak Bakry–Émery, doubling, and the cutoff estimate. -/
 def wbePIConstant (c C : ℝ) :=
   (8 * (4 * √(PIKernel.κ0 C))) ^ 2 *
     ((c ^ 2 * exp (4 * log c * 3)) *
@@ -50,6 +52,7 @@ variable {c : ℝ} (hc : 1 ≤ c)
     (hC : 0 ≤ C) (W : h.HasWBE d p R C) (hR : 0 < R)
 include hc Dbl hC W hR
 
+/-- The Poisson-estimate kernel data constructed from doubling and weak Bakry–Émery. -/
 def wbePE [Nonempty X] (K : h.Kernel p) (m : h.Intrinsic d)
     (hc : 1 ≤ c) (Dbl : ∀ (x : X) (r : ℝ), 0 < r → r ≤ R →
       μ (ball x (2 * r)) ≤ ENNReal.ofReal c * μ (ball x r))

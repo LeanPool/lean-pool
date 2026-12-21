@@ -34,6 +34,7 @@ variable (hc : 1 ≤ c) (Dbl : VolumeBound μ R c)
 include hc Dbl hC P
 open ShortTimeKernel
 
+/-- A common bound for the Green potential and the Poincaré gap correction. -/
 def correctionCost (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   max (greenCost hc hC) (gapCost c C)
 

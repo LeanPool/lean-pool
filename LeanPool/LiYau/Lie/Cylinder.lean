@@ -71,9 +71,11 @@ theorem local_LY (hc : 1 ≤ c) (Dbl : VolumeBound μ R c) (hr : 0 < R)
   have k : 0 < u t y := n _ (j _ hz)
   exact (contMDiffAt_iff_contDiffAt.mpr (Real.contDiffAt_log.mpr k.ne')).comp y hy
 
+/-- The homogeneous-dimension bound for the inverse-time term of the local Li–Yau estimate. -/
 def dimensionC (Q : ℕ) := reverseCost (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2) (n:=Q))
   (modularCost_pos (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2) (n:=Q))).le
 
+/-- The homogeneous-dimension bound for the time derivative coefficient of the local estimate. -/
 def dimensionDelta (Q : ℕ) := localGroupDelta (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2) (n:=Q))
 
 theorem homogeneous_local_LY {Q : ℕ} {T : X → X}

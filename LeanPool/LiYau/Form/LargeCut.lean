@@ -27,6 +27,7 @@ variable {X F : Type*} [MetricSpace X] [MeasurableSpace X] {μ : Measure X}
 variable [SigmaFinite μ] (d : h.EnergyDominant)
 variable {χ g : X → ℝ} {M r : ℝ} {z : X}
 
+/-- A compactly supported cutoff with a unit plateau and controlled spatial energy. -/
 structure SpatialCut (z : X) (r M : ℝ) (χ g : X → ℝ) : Prop where
   cont : Continuous χ
   range : ∀ x, 0 ≤ χ x ∧ χ x ≤ 1

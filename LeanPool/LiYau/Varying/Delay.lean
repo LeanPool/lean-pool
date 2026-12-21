@@ -35,7 +35,7 @@ variable (k : IsCompact A) (c : ∀ i, ContDiff ℝ ∞ (fun z : P × X => ((Y z
   (e : ∀ l ∈ A, Evolution ν (Y l) (p l))
 include k c b e
 
-theorem delay [Nontrivial X] (u : IsCompact U) (i : U ∈ 𝓝 x)
+theorem delay (u : IsCompact U) (i : U ∈ 𝓝 x)
     (j : 0 < a) (l : 0 < t) :
     ∃ B ∈ 𝓝 x, IsCompact B ∧ B ⊆ U ∧ ∃ C : ℝ, 0 < C ∧
       ∀ α ∈ A, ∀ s ∈ Icc a t, LowerMass ν (Y α) U B C s := by

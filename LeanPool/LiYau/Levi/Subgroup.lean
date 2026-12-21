@@ -27,6 +27,7 @@ variable {X : Type*} [MetricSpace X] [Group X] [IsTopologicalGroup X]
 local notation "Form" => E →L[ℝ] E →L[ℝ] ℝ
 variable (D : X →* E →L[ℝ] E) (P : E →L[ℝ] E →L[ℝ] ℝ)
 
+/-- The subgroup whose induced action preserves the predicate `P`. -/
 def stabilizer : Subgroup X where
   carrier := {x | pull (D x) P = P}
   one_mem' := by rw [mem_ofPred_eq,map_one,pull_one]

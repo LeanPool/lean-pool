@@ -33,6 +33,7 @@ variable (hc : 1 ≤ c) (Dbl : VolumeBound μ R c)
 include hc Dbl hC P
 open ShortTimeKernel
 
+/-- The Green function bound obtained from the Nash and spectral gap constants. -/
 def greenCost (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   √(nashCost hc hC (le_refl 1)*c^2)*gapCost c C + 1
 

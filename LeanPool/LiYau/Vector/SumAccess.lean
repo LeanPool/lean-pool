@@ -27,6 +27,7 @@ variable {V : ι → Field 𝓘(ℝ, E) E} {K : Set E}
 
 variable {β : Type*} [Fintype ι] [Fintype β] {W : ι ⊕ β → Field 𝓘(ℝ, E) E}
 
+/-- The smooth constant fields determined by the given family of vectors. -/
 def constantFrame (D : β → E) (i : β) : Field J E :=
   ⟨fun _ => D i,contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const⟩
 

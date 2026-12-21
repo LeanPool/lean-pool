@@ -35,6 +35,7 @@ variable {β : Type*} (w : β → Word ι)
   (c : ∀ i, ContDiff ℝ ∞ (fun z : (F × ℝ) × (E × F) => ((Y z.1 i).val z.2 : E × F)))
   (e : ContDiff ℝ ∞ Φ.uncurry)
 
+/-- The difference between the rescaled lifted bracket word and the word in the target system. -/
 def nullValue (V : ι → VectorForm.Field 𝓘(ℝ, F) F)
     (Y : F × ℝ → ι → VectorForm.Field J (D)) (Φ : (P) → (D) → F)
     (n : ℕ) (p : P) (j : β) (z : D) : D :=
@@ -49,6 +50,7 @@ theorem null_smooth (V : ι → VectorForm.Field 𝓘(ℝ, F) F) (n : ℕ) (j : 
   exact (((contDiff_snd.comp contDiff_fst).pow _).smul (eval_joint c (w j))).sub
     ((contDiff_const (c:=(0:E))).prodMk (g.comp e))
 
+/-- The lifted family enlarged by the field differences that vanish after projection. -/
 def augment (V : ι → VectorForm.Field 𝓘(ℝ, F) F) (n : ℕ) (p : P) :
     ι ⊕ β → VectorForm.Field J (D) :=
   Sum.elim (Y p) (fun j => ⟨nullValue w V Y Φ n p j,contMDiff_vectorSpace_iff_contDiff.mpr

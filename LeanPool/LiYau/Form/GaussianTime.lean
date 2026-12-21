@@ -67,6 +67,7 @@ variable (hc : 1 ≤ c)
 include hc Dbl hC W hR
 open ShortTimeKernel
 
+/-- The cost of the Gaussian estimate on the time derivative of the heat kernel. -/
 def timeCost (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   2*wbeHeight hc hC + 32*wbeHeight hc hC*(c*c)*(1+centerCost c (32*tailScale c))
 

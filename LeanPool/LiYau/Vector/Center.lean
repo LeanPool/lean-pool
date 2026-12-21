@@ -31,6 +31,7 @@ local notation "S" => 𝓘(ℝ,ℝ)
 variable {D T : Set (ℝ × X)} {m : ℝ}
 variable {K : Set X} {r b C h θ : ℝ}
 
+/-- The pointwise logarithmic Li–Yau inequality with coefficient `M / R²`. -/
 def PointLY (V : ι → Field I X) (u : ℝ → X → ℝ) (t : ℝ) (x : X) (R δ M : ℝ) : Prop :=
   horizontalPair V (Real.log ∘ u t) (Real.log ∘ u t) x -
     δ * deriv (fun s => Real.log (u s x)) t ≤ M / R^2

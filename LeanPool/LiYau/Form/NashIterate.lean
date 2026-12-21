@@ -46,6 +46,7 @@ theorem indicator_sq {E : Set X} (i : MeasurableSet E) (k : μ E < ⊤) :
     funext fun x => by by_cases h : x ∈ E <;> simp [h],integral_indicator i]
   simp [Measure.real]
 
+/-- The indicator of an intrinsic ball as a square-integrable input to the heat flow. -/
 def ballInput (o : X) (s : ℝ) : Lp ℝ 2 μ :=
   indicatorConstLp 2 measurableSet_ball (h.intrinsic_ball_finite d m o s).ne (1:ℝ)
 

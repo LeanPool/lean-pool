@@ -38,8 +38,11 @@ include l
 variable (Y : h.HasCYBound d R C)
 include Y
 
+/-- The initial gradient threshold in the Cheng–Yau iteration. -/
 def cyStart (H C M N r : ℝ) := 3*(M+H*r^2*N)*(C/(r/4))
+/-- The upper threshold after summing the increments in the Cheng–Yau iteration. -/
 def cyEnd (H C M N r : ℝ) := cyStart H C M N r + 96*H*C*N*r
+/-- The radius at the indicated dyadic step of the Cheng–Yau iteration. -/
 def cyScale (r : ℝ) (n : ℕ) := r*(1/2:ℝ)^n
 
 omit K m l Y hc Dbl hC P in

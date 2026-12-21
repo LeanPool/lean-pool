@@ -44,6 +44,7 @@ theorem triangular_derivative (c : ContDiff ℝ ∞ f) (g : Triangular σ f) (y 
     funext fun t => g i _ _ (fun j l => by simp [e j l])
   rw [← (b h).deriv,← (b k).deriv,r]
 
+/-- The time-`t` value obtained by flowing the linear combination of the word fields. -/
 def endpoint (V : ι → Field M Z) (w : β → Word ι) (σ : κ → ℕ) (y : Z) (t : ℝ) (x : P) :=
   solve σ (field V w) x y t
 

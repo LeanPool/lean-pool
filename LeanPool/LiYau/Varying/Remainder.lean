@@ -35,6 +35,7 @@ variable {ψ : F × ℝ → E → F} {R : F × ℝ → ι → E → F}
   (c : ContDiff ℝ ∞ ψ.uncurry)
   (d : ∀ i, ContDiff ℝ ∞ (fun z : (F × ℝ) × E => R z.1 i z.2))
 
+/-- The parameterized map with the scaled auxiliary remainder added to its value. -/
 def corrected (ψ : (P) → E → F) (n : ℕ) (p : P) (z : D) : F :=
   ψ p z.1 + p.2^n • z.2
 
@@ -54,6 +55,7 @@ theorem corrected_derivative (n : ℕ) (p : P) (z v : D) :
   rw [f.fderiv]
   rfl
 
+/-- The lifted field whose second component accounts for the higher-order remainder. -/
 def higher (V : ι → VectorForm.Field 𝓘(ℝ, F) F) (U : ι → VectorForm.Field 𝓘(ℝ, E) E)
     (ψ : (P) → E → F) (R : (P) → ι → E → F) (n : ℕ) (p : P) (i : ι) (z : D) : D :=
   (coordinateWord U (.leaf i) z.1, R p i z.1 + p.2 •

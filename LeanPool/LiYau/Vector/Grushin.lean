@@ -29,6 +29,7 @@ local notation "J₃" => 𝓘(ℝ,Fin 3 → ℝ)
 def grushin (k : ℕ) (i : Fin 2) : Field J₂ R₂ :=
   if i = 0 then axis 0 else Shear.shear 0 0 1 1 k
 
+/-- The dilation weights of the Grushin model, with degree `k + 1` on the second axis. -/
 def grushinWeights (k : ℕ) (i : Fin 2) := if i = 0 then 1 else k+1
 
 theorem grushin_pos (k : ℕ) (i : Fin 2) : 0 < grushinWeights k i := by

@@ -37,8 +37,10 @@ variable (d : DegreeOne V (Homeomorph.refl (κ → ℝ)) (anisotropic σ))
 include d
 
 
+/-- The velocity consisting of a constant input plus the bilinear bracket correction. -/
 def velocity (b : BasisWords V w) (z : P × P) (u : P) := z.2 + b.twist z.1 u
 
+/-- The coordinate change obtained by solving the bracket-corrected flow. -/
 def change (b : BasisWords V w) (x h : P) (t : ℝ) :=
   solve (degrees w) b.velocity (x,h) 0 t
 

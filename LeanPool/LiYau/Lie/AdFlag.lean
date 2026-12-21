@@ -31,6 +31,7 @@ local notation "T" => tangentSpaceCastModel I (1:X)
 
 open Growth
 
+/-- The descending flag of the adjoint representation. -/
 def adFlag (I : ModelWithCorners ℝ E H) (X : Type*) [MetricSpace X]
     [ChartedSpace H X] [Group X] [LieGroup I ∞ X] :=
   flag (adjointHom I X)

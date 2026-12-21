@@ -34,6 +34,8 @@ def FiniteSize (μ : Measure X) (v : ℝ → X → ℝ) :=
   ∀ a t : ℝ, 0 < a → a < t → ∃ B, ∀ r ∈ Icc a t,
     Integrable (v r) μ ∧ (∫ x, v r x ∂μ) ≤ B
 
+/-- Finite space-time energies for the two symbols and the time derivative of the heat
+solution. -/
 def HeatEnergy (Z : DiffusionSymbol I X) (μ : Measure X) (u : ℝ → X → ℝ) :=
   FiniteSize μ (fun r => A.pair (u r) (u r)) ∧
   FiniteSize μ (fun r => Z.pair (u r) (u r)) ∧

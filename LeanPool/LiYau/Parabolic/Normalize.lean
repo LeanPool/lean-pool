@@ -27,11 +27,16 @@ variable {Y : ι → Field 𝓘(ℝ, X) X}
 local notation "P" => ℝ × (X →L[ℝ] ℝ)
 variable {f g : (ℝ × X) → ℂ} {p : ℝ × (X →L[ℝ] ℝ)} {r : ℝ}
 
+/-- The time and space components of a space-time covector. -/
 def split (l : (D) →L[ℝ] ℝ) : P :=
   (l (1,0),l.comp (ContinuousLinearMap.inr ℝ ℝ X))
 
+/-- The parabolic radius with weight two on the time frequency and weight one on spatial
+frequencies. -/
 def radius (l : (D) →L[ℝ] ℝ) : ℝ := √(|(split l).1| + ‖(split l).2‖^2)
 
+/-- The frequency direction obtained by dividing out the parabolic radius with the matching
+weights. -/
 def normalize (l : (D) →L[ℝ] ℝ) : P :=
   ((split l).1 / (radius l)^2,(radius l)⁻¹ • (split l).2)
 

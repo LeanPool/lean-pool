@@ -38,10 +38,12 @@ include hc Dbl hC W hR
 open ShortTimeKernel
 
 
+/-- The time derivative coefficient for the Li–Yau estimate recovered from weak Bakry–Émery. -/
 def reverseDelta (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   max 1 (9 * (8 * (4*interiorCost c C) * max 1 (phiCost hc hC) *
     (1+theta0 3 (max 1 (phiCost hc hC))))^2)
 
+/-- The inverse-time coefficient recovered from the Harnack and interior gradient estimates. -/
 def reverseCost (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   reverseDelta hc hC * (4*theta0 3 (max 1 (phiCost hc hC)) + 16*3^2)
 

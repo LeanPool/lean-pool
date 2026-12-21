@@ -27,17 +27,25 @@ local notation "B" => E × E
 local notation "A" => ℝ → (E × E) → ℝ
 variable {a b : ℝ → (E × E) → ℝ} {n : ℕ} {r : ℝ} {z : E × E}
 
+/-- The diagonal product lift of a field at the indicated parameter. -/
 def shift (V : Fields E) (r : ℝ) := Localizer.shift (V.val r)
+/-- The first-variable product lift of a field at the indicated parameter. -/
 def left (V : Fields E) (r : ℝ) := Localizer.left (V.val r)
+/-- The derivative of the varying kernel in the prescribed field at fixed scale. -/
 def derivK (V : ℝ → (B) → (B)) (a : A) (r : ℝ) (z : B) :=
   fderiv ℝ (a r) z (V r z)
+/-- The derivative of the varying kernel along the diagonal field. -/
 def diag (V : Fields E) (a : A) := derivK (shift V) a
+/-- The rescaled derivative of the varying kernel in the first variable. -/
 def scaled (V : Fields E) (a : A) (r : ℝ) (z : B) := r⁻¹ * derivK (left V) a r z
 
+/-- Uniform near-diagonal control for derivatives up to the indicated order in the varying
+system. -/
 def Jet (K : TopologicalSpace.Compacts E) : ℕ → (A) → Prop
   | 0,a => Uniform K a
   | n+1,a => Uniform K a ∧ ∀ V, Jet K n (diag V a) ∧ Jet K n (scaled V a)
 
+/-- The varying system has near-diagonal derivative estimates at every order. -/
 def Regular (K : TopologicalSpace.Compacts E) (a : A) := ∀ n, Jet K n a
 
 theorem Jet.uniform (h : Jet K n a) : Uniform K a := by

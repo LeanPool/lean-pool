@@ -36,6 +36,7 @@ local notation "P" => F × ℝ
 
 variable {G H : F × ℝ → E → F} {m : ℕ}
 
+/-- The derivative in the spatial input along a horizontal field at fixed parameter. -/
 def horizontal (U : ι → VectorForm.Field 𝓘(ℝ, E) E) (i : ι) (G : (P) → E → F)
     (p : P) (x : E) := fderiv ℝ (G p) x ((U i).val x)
 

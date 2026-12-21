@@ -83,6 +83,8 @@ theorem sublevel_step (hr : 0 < r) (j : r ≤ R) (a : 0 < α) (b : α ≤ 1) (p 
   rw [← level_gap]
   exact (sub_le_sub_left (le_of_lt hy.2) _).trans (le_max_left _ _)
 
+/-- A smallness criterion for the sublevel measure of a supersolution to bound it below inside
+the ball. -/
 def Small (R η : ℝ) : Prop :=
   ∀ {o : X} {r M : ℝ} {f : X → ℝ}, 0 < r → r ≤ R → 0 ≤ M → M*r^2 ≤ 1 →
     Super h d (ball o r) f M → μ.real (sublevel o r 1 f) ≤ η * μ.real (ball o r) →

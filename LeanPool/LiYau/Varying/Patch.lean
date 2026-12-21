@@ -35,6 +35,8 @@ variable (c : ∀ i, ContDiff ℝ ∞ (fun z : P × X => ((Y z.1 i).val z.2 : X)
 local notation "B" => (P × X) × X
 variable {ψ : ((P × X) × X) → X} {s : ℝ}
 
+/-- Local full-rank chart data with an invertible slice derivative and a radius below the
+given bound. -/
 def Patch (Y : P → ι → VectorForm.Field J X) (α : P) (x : X) (r : ℝ) (Q : Submodule ℝ X) :=
   ∃ (s : ℝ) (u : X) (ψ : B → X), s < r ∧ u ∈ Q ∧
     BracketRank (Y α) (ψ ((α,x),u)) ∧

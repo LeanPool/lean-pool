@@ -34,6 +34,7 @@ variable {f : F → F} {y : F}
 variable (h : ScaledMap U fields φ 1) (e : φ 0 = 0)
 local notation "P" => F × ℝ
 
+/-- The truncated signature expansion of the map at the given starting point and scale. -/
 def series (V : ι → VectorForm.Field 𝓘(ℝ, F) F) (φ : E → Axis ι N → ℝ)
     (f : F → F) (m : ℕ) (p : P) (x : E) :=
   ∑ j ∈ Finset.range (m+1), p.2^j • term V φ f j p.1 x

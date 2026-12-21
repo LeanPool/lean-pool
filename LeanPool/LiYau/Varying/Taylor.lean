@@ -36,6 +36,8 @@ variable {ψ : F × ℝ → E → F} {R : F × ℝ → ι → E → F}
   (c : ContDiff ℝ ∞ ψ.uncurry)
   (d : ∀ i, ContDiff ℝ ∞ (fun z : (F × ℝ) × E => R z.1 i z.2))
 
+/-- The discrepancy between the scaled target field and the derivative applied to the source
+field. -/
 def errorTerm (U : ι → VectorForm.Field 𝓘(ℝ, E) E)
     (V : ι → VectorForm.Field 𝓘(ℝ, F) F) (ψ : (P) → E → F)
     (i : ι) (q : F × E) (a : ℝ) :=

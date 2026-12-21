@@ -55,6 +55,8 @@ variable {D₀ : Type*} [NormedAddCommGroup D₀] [NormedSpace ℝ D₀]
 open LiYau.Levi
 
 variable {Z : Subgroup X} {S : Submodule ℝ E}
+/-- Realizability of an operator as the center derivative of a smooth chart valued in the
+subgroup. -/
 def Short (I : ModelWithCorners ℝ E H) {X : Type*} [MetricSpace X] [ChartedSpace H X]
     [Group X] (S : Submodule ℝ E) (Z : Subgroup X) (A : Op) :=
   ∃ (P : E → X) (J : E → (Op)), P 0 = 1 ∧ ContMDiff 𝓘(ℝ,E) I 1 P ∧ Continuous J ∧ J 0 = A ∧

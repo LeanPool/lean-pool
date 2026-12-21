@@ -41,6 +41,7 @@ theorem earlier (hi : IsOpen I) (ht : t ∈ I) : ∃ a ∈ S, a < t := by
   exact ⟨a,e k,l⟩
 
 open scoped Classical in
+/-- The semigroup representative constructed from an earlier good time on the interval. -/
 def version (G : GoodTimes μ p I v S) (hi : IsOpen I) (t : ℝ) (x : X) :=
   if ht : t ∈ I then
     let a := (G.earlier hi ht).choose

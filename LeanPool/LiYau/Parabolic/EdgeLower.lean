@@ -35,6 +35,8 @@ variable {p : ℝ → X → X → ℝ}
 variable {x : X} {t a r R : ℝ} {U : Set X} {f : X → ℝ}
 local notation "A" => euclideanCorrection Y
 
+/-- A lower bound on a nonnegative caloric function in terms of its initial integral on the
+smaller set. -/
 def LowerMass (ν : Measure X) (Y : ι → Field 𝓘(ℝ, X) X) (U B : Set X) (d t : ℝ) :=
   ∀ w : ℝ → X → ℝ, Caloric Y (euclideanCorrection Y) w (Icc 0 t ×ˢ U) →
     (∀ z ∈ Icc 0 t ×ˢ U, 0 ≤ w z.1 z.2) →

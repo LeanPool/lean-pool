@@ -30,11 +30,14 @@ namespace Kernel
 variable (K : h.Kernel p)
 
 
+/-- The initial bound combining volume growth and the square-root gradient coefficient. -/
 def initialCost (A δ : ℝ) :=
   max 1 (max (vg A δ (thetaA A) 2 (2 * √A)) (√(2*A)))
 
 theorem initial_one : 1 ≤ initialCost A δ := le_max_left _ _
 
+/-- A common input cost for volume, Poincaré, and weak gradient bounds in the speed
+comparison. -/
 def inputCost (A δ : ℝ) :=
   let c := initialCost A δ
   have j : 1 ≤ c := initial_one
@@ -60,11 +63,14 @@ theorem speed_of_LY (hA : 0 < A) (hδ : 0 < δ) (hr : 0 < R)
         (sq_nonneg _))) zero_le)
   exact ((K.wbe_cheng_yau h d m j Dbl b W hr).mono h d f).bound h d
 
+/-- The combined doubling and elliptic cost for the output heat space. -/
 def outputCost (hc : 1 ≤ c) := max c (ellipticCost hc (zero_le_one.trans hc))
 
 theorem output_one (hc : 1 ≤ c) : 1 ≤ outputCost hc := hc.trans (le_max_left _ _)
 
+/-- The inverse-time coefficient of the output Li–Yau inequality. -/
 def outputA (hc : 1 ≤ c) := 4 * reverseCost (output_one hc) (zero_le_one.trans (output_one hc))
+/-- The time derivative coefficient of the output Li–Yau inequality. -/
 def outputDelta (hc : 1 ≤ c) := reverseDelta (output_one hc) (zero_le_one.trans (output_one hc))
 
 theorem output_pos (hc : 1 ≤ c) : 0 < outputA hc :=

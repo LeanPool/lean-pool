@@ -31,6 +31,7 @@ variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
 variable [ν.IsAddHaarMeasure] [LocallyCompactSpace X] [SecondCountableTopology X]
 
 
+/-- Full rank of the field family at a point, expressed as spanning the tangent space. -/
 def FullRank (V : ι → Field I X) (x : X) :=
   Submodule.span ℝ (range (fun i => (V i).val x)) = ⊤
 

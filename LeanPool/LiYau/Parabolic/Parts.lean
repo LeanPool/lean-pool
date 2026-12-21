@@ -51,6 +51,7 @@ theorem divergence_time (z : D) : (divergence temporal).val z = 0 := by
   rw [divE_trace (differentiableAt_const _)]
   simp
 
+/-- One corrected second spatial derivative in the weak parabolic operator. -/
 def second (Y : ι → Field J X) (i : ι) (f : F) : F :=
   δ (spatial Y i) (δ (spatial Y i) f) - Subelliptic.mul (correction Y i) (δ (spatial Y i) f)
 

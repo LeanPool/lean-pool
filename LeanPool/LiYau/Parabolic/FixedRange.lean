@@ -35,6 +35,8 @@ variable {p : ℝ → X → X → ℝ}
 variable {x : X} {t a r R : ℝ} {U : Set X} {f : X → ℝ}
 local notation "A" => euclideanCorrection Y
 
+/-- A scale-local bound for the earlier value and horizontal gradient by the later center
+value. -/
 def ScaleBound (Y : ι → Field 𝓘(ℝ, X) X) (x : X) (R C : ℝ) :=
   ∀ t : ℝ, ∀ w, Caloric Y (euclideanCorrection Y) w (travelCylinder Y t x (2*R)) →
     (∀ z ∈ travelCylinder Y t x (2*R), 0 ≤ w z.1 z.2) →

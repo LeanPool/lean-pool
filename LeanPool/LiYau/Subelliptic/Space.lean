@@ -30,6 +30,8 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 local notation "F" => ℝ → 𝓓_{K}(E, ℝ)
 
 
+/-- The set of form-domain elements admitting a lift from an admissible function on the
+compact set. -/
 def space (i : IntegrableOn w K ν) : Set (F) :=
   {u | ∃ a, ∃ h : Admissible K a, u = lift i h}
 

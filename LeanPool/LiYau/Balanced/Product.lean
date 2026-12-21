@@ -21,9 +21,13 @@ variable {X : Type*} [MetricSpace X] [Group X] [IsTopologicalGroup X]
 
 variable [IsIsometricSMul X X] {δ ε : ℝ} {S U : Set X} {Z : Subgroup X}
 
+/-- A factorization of small group elements with one factor in the subgroup and one with
+controlled conjugates. -/
 def Small (S : Set X) (Z : Subgroup X) (U : Set X) (δ : ℝ) : Prop :=
   ∀ x : X, dist x 1 < δ → ∃ y z, x = y*z ∧ z ∈ Z ∧ z ∈ U ∧ ∀ g ∈ Z, g*y*g⁻¹ ∈ S
 
+/-- Uniform bounds on the number of linearly growing balls needed to cover products of
+elements of the set. -/
 def Cover (S : Set X) : Prop :=
   ∀ ε > (0:ℝ), ∃ M : ℕ, ∀ᶠ n : ℕ in atTop, ∃ T : Finset X, T.card ≤ M ∧
     ∀ l : List X, l.length = n+1 → (∀ x ∈ l, x ∈ S) →

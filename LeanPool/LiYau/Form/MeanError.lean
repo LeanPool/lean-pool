@@ -36,6 +36,7 @@ include hc Dbl hC W hR
 open ShortTimeKernel
 
 
+/-- The combined kernel and cutoff-gradient errors in the mean comparison. -/
 def meanError (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   meanFar hc hC * |wbeCutConstant c C| + 2*wbeCutSlope c C * meanSlope hc hC
 

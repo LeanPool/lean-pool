@@ -40,6 +40,7 @@ open ShortTimeKernel
 
 variable {r a b s t : ℝ} {o x : X} {U : Set X} {f : ℝ → F} {v : ℝ → X → ℝ}
 
+/-- The comparison constant for one mean step, combining the row height and cutoff error. -/
 def meanCost (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   wbeHeight hc hC * c / meanLevel hc hC + meanError hc hC / meanLevel hc hC / 2
 

@@ -64,6 +64,7 @@ theorem cast_field (x y : X) (e : x = y) (v : GroupLieAlgebra I X) :
   subst y
   rfl
 
+/-- A curve velocity represented by the image of a vector of norm at most `C` under `L`. -/
 def Speed (I : ModelWithCorners ℝ E H) {X : Type*} [MetricSpace X] [ChartedSpace H X] [Group X]
     (γ : ℝ → X) (s : ℝ) (L : Op) (C : ℝ) : Prop :=
   ∃ v : E, ‖v‖ ≤ C ∧ mfderiv 𝓘(ℝ, ℝ) I γ s (1:ℝ) =
@@ -115,6 +116,7 @@ theorem lift_speed (p : r ≠ 0) (j : ‖A - 1‖ < 1 / 8)
   rw [← y]
   exact mul_le_mul_of_nonneg_left hv (by norm_num)
 
+/-- A chart at the identity whose body derivative is `L` times a factor close to the identity. -/
 structure Chart (I : ModelWithCorners ℝ E H) {X : Type*} [MetricSpace X] [ChartedSpace H X]
     [Group X] (P : E → X) (L : Op) (ρ : ℝ) : Prop where
   center : P 0 = 1

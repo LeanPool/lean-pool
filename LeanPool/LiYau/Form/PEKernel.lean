@@ -31,6 +31,7 @@ variable [SigmaFinite μ] [μ.IsOpenPosMeasure]
 namespace Kernel
 variable [CompleteSpace X] [Nonempty X] {R C : ℝ}
 
+/-- The intrinsic heat kernel equipped with the data for the local Poisson estimate. -/
 def intrinsicPE (K : h.Kernel p) (d : h.EnergyDominant) (m : h.Intrinsic d)
     (B : RowBound p) (hr : 0 < R) (W : h.HasWBE d p R C) : PEKernel X := by
   let : ProperSpace X := h.intrinsic_proper d m

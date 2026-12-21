@@ -27,6 +27,7 @@ instance : γ.IsOpenPosMeasure := by
   intro U o n h
   exact o.measure_ne_zero volume n (gaussianReal_absolutelyContinuous' 0 one_ne_zero h)
 
+/-- The energy-dominant measure witness for the Ornstein–Uhlenbeck form. -/
 abbrev dom : dir.EnergyDominant := dominant adjoints
 
 theorem travel (x : ℝ) {v : ℝ} (p : |v| ≤ 1) {r : ℝ} (j : 0 ≤ r) :

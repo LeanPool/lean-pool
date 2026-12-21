@@ -32,6 +32,7 @@ variable {D T : Set (ℝ × X)} {m : ℝ}
 variable {K : Set X} {r b C h θ : ℝ}
 variable {φ ψ : X → X} {a δ M : ℝ}
 
+/-- Pullback of a solution by the spatial map with the accompanying quadratic time change. -/
 def rescale (φ : X → X) (a : ℝ) (u : ℝ → X → ℝ) (s : ℝ) (y : X) :=
   u (a^2 * s) (φ y)
 

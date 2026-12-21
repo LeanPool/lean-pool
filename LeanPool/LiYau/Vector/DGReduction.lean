@@ -26,6 +26,7 @@ variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "J" => 𝓘(ℝ,E)
 variable {V : ι → Field 𝓘(ℝ, E) E} {K : Set E}
 
+/-- The correction given by the negative Euclidean divergence of the field. -/
 def euclideanCorrection (V : ι → Field J E) (i : ι) (x : E) :=
   -divE (coordinateWord V (.leaf i)) x
 

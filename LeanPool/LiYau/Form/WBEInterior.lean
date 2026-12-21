@@ -34,9 +34,11 @@ variable (hc : 1 ≤ c)
 include hc Dbl hC W hR
 open ShortTimeKernel
 
+/-- The radius fraction used to localize the weak gradient estimate in a cylinder. -/
 def interiorEta (c C : ℝ) :=
   1 / (48 * (C * √(Interval.transition_bounds.choose^2 * C^2 / epsCut c C) + 1))
 
+/-- The interior gradient comparison constant at the chosen radius fraction. -/
 def interiorCost (c C : ℝ) :=
   1 + |6*(C/interiorEta c C + 2*C*interiorEta c C*(1+wbeCutConstant c C))|
 

@@ -82,7 +82,7 @@ theorem Word.product_cost (h : Word V W R Y α F J M) {U : Submodule ℝ E}
   obtain ⟨r,y,g⟩ := t a
   exact ⟨_,by rw [add_mul]; exact add_le_add w y,path_product f g⟩
 
-omit [Fintype ι] in
+omit [Fintype ι] [LieGroup I ∞ X] in
 theorem Carry.frame {a b : E} (h : Carry W I R Y r x a b A)
     (k : ∀ w, scale W r (B w) ∈ Y) :
     Ad I x * (Blow.frame W R r a * B) = Blow.frame W R r b * (A * B) := by

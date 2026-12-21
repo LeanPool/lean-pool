@@ -43,6 +43,7 @@ local notation "φ" => extChartAt I (1:X)
 
 omit [Fintype ι] [I.Boundaryless] [LieGroup I ∞ X]
 
+/-- The scaled pullback of a left-translated vector through the inverse chart. -/
 def pull (W : Weights (adLayer V)) (Q : X → E) (r : ℝ) (x : X) :=
   (W.scale r⁻¹).comp ((mvfderiv I Q x).comp ((mfderiv I I (x * ·) 1).comp
     ((T).symm.toContinuousLinearMap.comp (W.scale r))))

@@ -29,6 +29,8 @@ local notation "S" => 𝓘(ℝ,ℝ)
 
 variable {U : Set E} {A : ι → E → ℝ} {B : ι → F → ℝ}
 
+/-- A unit-scale comparison for an earlier caloric value and horizontal gradient at the
+center. -/
 def Compare (V : ι → VectorForm.Field J E) (A : ι → E → ℝ) (x : E) (D : Set E) (C : ℝ) :=
   ∀ w, Caloric V A w (Icc (-1) 0 ×ˢ D) →
     (∀ z ∈ Icc (-1) 0 ×ˢ D, 0 ≤ w z.1 z.2) →

@@ -29,6 +29,7 @@ local notation "e" => Pi.basisFun ℝ κ
 
 variable {σ : κ → ℕ}
 
+/-- Degree-one homogeneity of the field with respect to the anisotropic dilation. -/
 def law (σ : κ → ℕ) (v : Field M Z) :=
   ∀ a : ℝ, ∀ p : 0 < a, ∀ x, anisotropic σ a p (v.val x) =
     a • (v.val (anisotropic σ a p x) : Z)

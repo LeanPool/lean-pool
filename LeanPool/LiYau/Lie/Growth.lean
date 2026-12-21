@@ -34,6 +34,8 @@ variable {R c : ℝ} (A : ControlDistance V)
 include A
 
 omit A in
+/-- The combined kernel, weak-solution, and smooth-solution Li–Yau estimates for the invariant
+form. -/
 def Estimates (μ : Measure X) [μ.IsHaarMeasure] (V : ι → GroupLieAlgebra I X)
     (a b δ : ℝ) : Prop :=
   KernelEstimate μ V a b δ ∧ WeakEstimate μ V a b δ ∧

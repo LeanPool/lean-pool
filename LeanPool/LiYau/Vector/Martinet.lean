@@ -28,6 +28,7 @@ local notation "J₃" => 𝓘(ℝ,Fin 3 → ℝ)
 def martinet (k : ℕ) (i : Fin 2) : Field J₃ R₃ :=
   if i = 0 then Shear.shear (Pi.basisFun ℝ (Fin 3) 0) 1 2 (1/2) k else axis 1
 
+/-- The dilation weights of the Martinet model, with degree `k + 1` on the third axis. -/
 def martinetWeights (k : ℕ) (i : Fin 3) := if i = 2 then k+1 else 1
 
 theorem martinet_pos (k : ℕ) (i : Fin 3) : 0 < martinetWeights k i := by

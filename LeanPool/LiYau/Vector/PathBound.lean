@@ -27,6 +27,7 @@ variable {E H X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "P" => ModelWithCorners.prod 𝓘(ℝ,ℝ) I
 local notation "S" => 𝓘(ℝ,ℝ)
 
+/-- Joint differentiability and the differential gradient bound at a point. -/
 def DifferentialBound (V : ι → Field I X) (w : ℝ → X → ℝ) (δ C : ℝ)
     (t : ℝ) (x : X) :=
   Joint I w t x ∧ horizontalPair V (w t) (w t) x - δ * dt w t x ≤ C

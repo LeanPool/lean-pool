@@ -34,6 +34,7 @@ variable (hc : 1 ≤ c) (Dbl : VolumeBound μ R c)
 include hc Dbl hC P
 open ShortTimeKernel
 
+/-- The bound on the elliptic gradient obtained from the weak Bakry–Émery estimate. -/
 def ellipticCost (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   36*C*(1+correctionCost hc hC*(nashPair hc hC+1))
 

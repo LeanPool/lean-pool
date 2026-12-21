@@ -36,6 +36,7 @@ include hc Dbl hC W hR
 open ShortTimeKernel
 
 
+/-- The positive lower bound in the mean comparison obtained from the near-diagonal chain. -/
 def meanLevel (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   exp (-|log (chainBase c (nearRadius C) (nearMass c (rowTail_small hc hC).choose))| *
     (2+9/(nearRadius C/2)^2)) / (2*c^2)

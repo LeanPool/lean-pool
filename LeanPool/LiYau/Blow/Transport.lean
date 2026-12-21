@@ -64,6 +64,7 @@ theorem line_inverse (h : Line v γ) (t : ℝ) :
   rwa [mul_assoc,neg_smul,← exp_add_of_commute (Commute.neg_right (Commute.refl _)),
     add_neg_cancel,NormedSpace.exp_zero,mul_one,one_mul,← neg_smul] at z
 
+/-- The exponential of the rescaled lowering action for a fixed direction and time. -/
 def drift (v : E) (t r : ℝ) : Op := exp (t • down W v r)
 
 theorem drift_scale (nil : tower L (N + 1) = ⊥) (v : E) (t : ℝ) (p : r ≠ 0) (w : E) :
@@ -86,19 +87,23 @@ theorem drift_inv (v : E) (t r : ℝ) : drift W v t r * drift W v (-t) r = 1 := 
     add_neg_cancel,NormedSpace.exp_zero]
 
 
+/-- The weighted dilation composed with the exponential of the correction at `a`. -/
 def frame (R : E →L[ℝ] E →L[ℝ] E) (r : ℝ) (a : E) : Op :=
   exp (R a) * scale W r
 
 theorem frame_apply (R : E →L[ℝ] E →L[ℝ] E) (r : ℝ) (a w : E) :
     frame W R r a w = exp (R a) (scale W r w) := rfl
 
-def Carry (I : ModelWithCorners ℝ E H) [LieGroup I ∞ X]
+/-- Adjoint transport between the frames at `a` and `b` with preservation of the specified
+directions. -/
+def Carry (I : ModelWithCorners ℝ E H)
     (R : E →L[ℝ] E →L[ℝ] E) (Y : Submodule ℝ E)
     (r : ℝ) (x : X) (a b : E) (A : Op) : Prop :=
   ∀ w, scale W r w ∈ Y → scale W r (A w) ∈ Y ∧
     Ad I x (frame W R r a w) = frame W R r b (A w)
 
-def Shift (I : ModelWithCorners ℝ E H) [LieGroup I ∞ X]
+/-- Adjoint transport by a fixed translation in the frame parameter for every base point. -/
+def Shift (I : ModelWithCorners ℝ E H)
     (R : E →L[ℝ] E →L[ℝ] E) (U : Submodule ℝ E)
     (r : ℝ) (x : X) (b : E) (A : Op) : Prop :=
   (∀ w, scale W r w ∈ U → scale W r (A w) ∈ U) ∧

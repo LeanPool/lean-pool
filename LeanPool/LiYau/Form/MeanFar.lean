@@ -35,9 +35,11 @@ include hc Dbl hC W hR
 open ShortTimeKernel
 
 
+/-- The far-field Gaussian bound used in the mean comparison. -/
 def meanFar (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   wbeHeight hc hC * c^2 * decayCost c (16*(16*tailScale c))
 
+/-- The cutoff width chosen to make the far-field error small compared with the lower bound. -/
 def meanWidth (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   4 + √(4*meanFar hc hC / meanLevel hc hC)
 

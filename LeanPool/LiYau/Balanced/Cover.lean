@@ -24,6 +24,7 @@ variable {X : Type*} [MetricSpace X] [Group X] [IsTopologicalGroup X]
 
 variable [IsIsometricSMul X X]
 
+/-- Uniform continuity at the identity for the family of all conjugation maps. -/
 def UniformConjugation (X : Type*) [MetricSpace X] [Group X] : Prop :=
   ∀ U ∈ 𝓝 (1:X), ∀ᶠ x in 𝓝 (1:X), ∀ y : X, y*x*y⁻¹ ∈ U
 

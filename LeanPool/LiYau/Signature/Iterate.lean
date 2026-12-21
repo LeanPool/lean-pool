@@ -31,9 +31,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable {f : F → F} {y : F}
 
+/-- The derivative of a map along the field labeled by a single letter. -/
 def along (V : ι → VectorForm.Field 𝓘(ℝ, F) F) (i : ι) (f : F → F) (y : F) :=
   fderiv ℝ f y (coordinateWord V (.leaf i) y)
 
+/-- Iterated differentiation along the fields in a word. -/
 def iterate (V : ι → VectorForm.Field 𝓘(ℝ, F) F) :
     {k : ℕ} → (Fin k → ι) → (F → F) → F → F
   | 0, _, f => f
@@ -53,6 +55,8 @@ theorem smooth_iterate (V : ι → VectorForm.Field 𝓘(ℝ, F) F)
   | zero => exact c
   | succ k ih => exact ih _ (smooth_along V (w 0) c)
 
+/-- The term of a given degree obtained by pairing word derivatives with signature
+coefficients. -/
 def term (V : ι → VectorForm.Field 𝓘(ℝ, F) F) (φ : E → Axis ι N → ℝ)
     (f : F → F) (k : ℕ) (y : F) (x : E) :=
   ∑ w : Fin k → ι, read N w (φ x) • iterate V w f y

@@ -45,6 +45,7 @@ theorem evaluation_continuous : Continuous P.evaluation := by
     linarith [h.graph a,sq_nonneg ‖D.j a‖]) dist_nonneg)
 
 omit [μ.IsOpenPosMeasure] in
+/-- The continuous map lifting the heat of square-integrable data into the form domain. -/
 def lift (ht : 0 < t) : Lp ℝ 2 μ →L[ℝ] F where
   toFun f := h.heatLift f t
   map_add' f g := by
@@ -57,6 +58,7 @@ def lift (ht : 0 < t) : Lp ℝ 2 μ →L[ℝ] F where
     exact map_smul (h.heatMap _) _ _
   cont := h.heatLift_continuous ht
 
+/-- The Riesz representative of evaluation after applying the positive-time heat operator. -/
 def row (t : ℝ) (x : X) : Lp ℝ 2 μ :=
   if ht : 0 < t then (InnerProductSpace.toDual ℝ _).symm
     ((P.evaluation x).comp (lift h ht)) else 0
@@ -66,6 +68,7 @@ theorem row_eval (ht : 0 < t) (v : Lp ℝ 2 μ) (x : X) :
   rw [row,dite_eq_left ht,real_inner_comm,InnerProductSpace.toDual_symm_apply]
   rfl
 
+/-- The continuous evaluation rows for the resistance form heat operator. -/
 def rows : EvaluationRows h where
   row := row h P
   continuous t ht := by

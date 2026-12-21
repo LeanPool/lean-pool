@@ -29,6 +29,7 @@ variable {m : ℕ} {f : (κ → ℝ) → (κ → ℝ)}
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : E → (κ → ℝ) → (κ → ℝ)} {x : E} {t : ℝ} {y : κ → ℝ}
 
+/-- The flow candidate obtained by Picard iteration up to one step beyond the largest weight. -/
 def solve (σ : κ → ℕ) (F : E → Z → Z) (x : E) (y : Z) (t : ℝ) : Z :=
   iteration (F x) (Finset.univ.sup σ + 1) (t,y)
 

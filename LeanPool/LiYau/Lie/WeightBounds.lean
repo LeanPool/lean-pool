@@ -59,6 +59,7 @@ theorem inverse_norm (A B : E →L[ℝ] E) (i : ‖A - 1‖ < 1 / 8) (l : B * A 
   rw [mul_sub,mul_one] at d
   linarith [norm_sub_le_norm_sub_add_norm_sub (B*C) B 1]
 
+/-- A weighted coordinate box with a local inverse and uniform control on its image. -/
 structure Box (W : Weights (adLayer V)) (P : E → X) (Q : X → E)
     (ρ : ℝ) (N : Set X) : Prop where
   chart : InverseChart I P Q

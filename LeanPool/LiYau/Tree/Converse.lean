@@ -31,6 +31,7 @@ variable {F : Type*} [MeasurableSpace X] {μ : Measure X}
   (m : h.Intrinsic d) (p : FourPoint X)
 
 
+/-- A linear upper bound on the mass of metric balls up to twice the specified radius. -/
 def LinearGrowth (μ : Measure X) (R K : ℝ) : Prop :=
   ∀ x : X, ∀ r : ℝ, 0 < r → r ≤ 2*R → μ (ball x r) ≤ ENNReal.ofReal (K*r)
 

@@ -32,6 +32,7 @@ theorem dil_cancel {a b : ℝ} (e : a * b = 1) (x : L) : G.dil a (G.dil b x) = x
       ← mul_pow,e,one_pow,one_smul,LinearMap.id_apply]
   exact DFunLike.congr_fun t x
 
+/-- The linear automorphism of the stratified algebra at a nonzero dilation factor. -/
 def linear (e : r ≠ 0) : L ≃ₗ[ℝ] L :=
   { G.dil r with
     invFun := G.dil r⁻¹

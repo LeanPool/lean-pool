@@ -36,6 +36,7 @@ include hc Dbl hC W hR
 open ShortTimeKernel
 
 
+/-- The bound for the spatial gradient on the outer annulus of the mean estimate. -/
 def meanSlope (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   spatialCost hc hC * c^2 * decayCost c (16*(128*tailScale c))
 

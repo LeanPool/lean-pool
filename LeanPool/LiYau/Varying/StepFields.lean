@@ -35,6 +35,8 @@ local notation "K" => 𝓘(ℝ,(ι → ℝ) × E)
 variable [FiniteDimensional ℝ E]
 
 open scoped Classical in
+/-- The two families of lifted values built from the field secant and its compensating
+direction. -/
 def liftValue (V : ι → VectorForm.Field J E) (p : E × ℝ) (i : ι ⊕ ι) (z : D) : D :=
   Sum.elim (fun j => (Pi.single j 1,secant (coordinateWord V (.leaf j)) p.1 (offset V p z) p.2))
     (fun j => (p.2 • Pi.single j 1,-((V j).val p.1 : E))) i
@@ -57,6 +59,7 @@ theorem freeze {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     {f : E → F → Z} (p : E) (g : ContDiff ℝ ∞ (fun z : E × F => f z.1 z.2)) :
     ContDiff ℝ ∞ (f p) := g.comp (contDiff_const.prodMk contDiff_id)
 
+/-- The smooth lifted fields at fixed base point and scale. -/
 def liftFields (V : ι → VectorForm.Field J E) (p : E × ℝ) (i : ι ⊕ ι) :
     VectorForm.Field K (D) :=
   ⟨liftValue V p i,contMDiff_vectorSpace_iff_contDiff.mpr

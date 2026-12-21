@@ -36,6 +36,7 @@ include hc Dbl hC W hR
 open ShortTimeKernel
 
 
+/-- The energy slope bound for the scaled cutoff built from the weak gradient estimate. -/
 def wbeCutSlope (c C : ℝ) :=
   √(Interval.transition_bounds.choose^2 * C^2 / epsCut c C)
 

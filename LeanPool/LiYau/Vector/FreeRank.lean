@@ -24,6 +24,8 @@ local notation "D" => Axis ι
 local notation "X" => (Axis ι → ℝ)
 local notation "J" => 𝓘(ℝ,Axis ι → ℝ)
 
+/-- The linear part of the free step-two field, taking horizontal coordinates into bracket
+coordinates. -/
 def linearPart (i : ι) : X →L[ℝ] X :=
   ContinuousLinearMap.pi (Sum.elim (fun _ => 0) (fun p : Pair ι =>
     unit i p.val.2 • ContinuousLinearMap.proj (.inl p.val.1) -

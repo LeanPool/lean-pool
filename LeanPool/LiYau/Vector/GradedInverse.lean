@@ -37,10 +37,12 @@ variable (d : DegreeOne V (Homeomorph.refl (κ → ℝ)) (anisotropic σ))
 include d
 
 
+/-- The iterates that invert the linear term plus the higher-degree remainder. -/
 def approx (b : BasisWords V w) (x v : P) : ℕ → P
   | 0 => 0
   | n+1 => v - b.rest x (b.approx x v n)
 
+/-- The inverse obtained after iterating beyond the largest basis degree. -/
 def inverse (b : BasisWords V w) (x v : P) :=
   b.approx x v (Finset.univ.sup (degrees w) + 1)
 

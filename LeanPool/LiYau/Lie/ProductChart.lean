@@ -35,6 +35,7 @@ local notation "φ" => extChartAt I (1:X)
 local notation "o" => (extChartAt I (1:X)) 1
 local notation "ι₁" => tangentSpaceCastModel I (1:X)
 
+/-- Group multiplication written in the extended chart at the identity. -/
 def product (I : ModelWithCorners ℝ E H) (X : Type*) [MetricSpace X]
     [ChartedSpace H X] [Group X] (q : E × E) : E :=
   let e := extChartAt I (1:X)

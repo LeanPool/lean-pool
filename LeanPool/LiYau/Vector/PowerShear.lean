@@ -27,9 +27,11 @@ variable [DecidableEq κ] {V : ι → Field 𝓘(ℝ, κ → ℝ) (κ → ℝ)}
   {i j : κ} {r s : ι} {c : ℝ} {k : ℕ}
 local notation "e" => Pi.basisFun ℝ κ
 
+/-- The constant coordinate vector field along axis `i`. -/
 def axis (i : κ) : Field M Z :=
   ⟨fun _ => e i,contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const⟩
 
+/-- A constant field with a power of coordinate `i` added in direction `j`. -/
 def shear (u : Z) (i j : κ) (c : ℝ) (k : ℕ) : Field M Z :=
   ⟨fun x => u + (c * x i ^ k) • e j,contMDiff_vectorSpace_iff_contDiff.mpr
     (contDiff_const.add ((contDiff_const.mul
@@ -54,6 +56,7 @@ theorem shear_deriv [Finite κ] (i j : κ) (c : ℝ) (k : ℕ) (u x : Z) :
   simp [L,Pi.basisFun_apply]
   ring_nf
 
+/-- The iterated bracket of the word with the fixed generator on the left. -/
 def repeated (r : ι) (w : Word ι) : ℕ → Word ι
   | 0 => w
   | n+1 => .bracket (.leaf r) (repeated r w n)

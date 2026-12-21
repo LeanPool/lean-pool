@@ -30,9 +30,11 @@ variable {f g : (ℝ × X) → ℂ} {p : ℝ × (X →L[ℝ] ℝ)} {r : ℝ}
 
 variable [Fintype ι]
 
+/-- The condition that the field values have trivial common annihilator at the point. -/
 def Spanning (Y : ι → Field J X) (x : X) :=
   ∀ l : X →L[ℝ] ℝ, (∀ i, l ((Y i).val x) = 0) → l = 0
 
+/-- The unit space of parabolically normalized time and spatial covectors. -/
 def directions (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] : Set (ℝ × (X →L[ℝ] ℝ)) :=
   {p | |p.1| + ‖p.2‖^2 = 1}
 

@@ -35,6 +35,7 @@ variable (hc : 1 ≤ c) (Dbl : VolumeBound μ R c)
 include hc Dbl hC P
 open ShortTimeKernel
 
+/-- The covering-number bound obtained by iterating volume doubling. -/
 def netCost (c ε : ℝ) (n : ℕ) := c^n * (c*ε^(-logb 2 c))
 
 omit hC P in

@@ -63,6 +63,8 @@ theorem iterate (L : Raise h d R K) (hr : 0 < r) (j : r ≤ R)
     exact contract h d m L (by positivity) ((div_le_self hr.le
       (one_le_pow₀ (by norm_num))).trans j) p (by positivity) f k i hB
 
+/-- Uniform local essential oscillation control at positive times for the heat of unit-norm
+data. -/
 def Oscillation : Prop :=
   ∀ t : ℝ, 0 < t → ∀ o : X, ∀ ε : ℝ, 0 < ε → ∃ r : ℝ, 0 < r ∧
     ∀ v : Lp ℝ 2 μ, ‖v‖ ≤ 1 → ∃ b : ℝ,

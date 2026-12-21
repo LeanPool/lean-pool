@@ -51,7 +51,7 @@ structure Atlas (W : Weights (layers V N)) (F : ℝ → E → X) (ρ C : ℝ) : 
   cost : ∀ r : ℝ, 0 < r → r < ρ → ∀ u, ‖u‖ < ρ → ∃ t ≤ C*r⁻¹, Travel V 1 (F r u) t
   bound : ∀ r : ℝ, 0 < r → r < ρ → ‖W.normalized N r‖ ≤ C
 
-theorem atlas [IsTopologicalGroup X] (nil : tower V (N + 1) = ⊥) (gen : Generates V) :
+theorem atlas (nil : tower V (N + 1) = ⊥) (gen : Generates V) :
     ∃ F ρ C, Atlas W F ρ C := by
   obtain ⟨F,J,M,h,e,c,q,l⟩ := attainable_identity (W:=W) nil gen
   have b : ∀ᶠ z : ℝ × E in 𝓝 (0,0), ‖J z-1‖ < 1/8 :=

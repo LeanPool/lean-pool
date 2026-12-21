@@ -59,6 +59,7 @@ theorem change_smul (x h : P) (a t : ℝ) :
     simp [b.change_zero d]
   exact congrFun e t
 
+/-- The model field for a generator in the coordinates of the chosen word basis. -/
 def model (b : BasisWords V w) (i : ι) : Field J P :=
   ⟨fun x => b.inverse x (b.coeff (.leaf i)),
     contMDiff_vectorSpace_iff_contDiff.mpr (b.inverse_smooth _)⟩

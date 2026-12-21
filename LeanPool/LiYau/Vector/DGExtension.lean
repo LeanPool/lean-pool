@@ -42,9 +42,12 @@ theorem bounded_derivatives_of_constant_off {f : E → E} (c : ContDiff ℝ ∞ 
   rw [iteratedFDeriv_const_of_ne j]
   simp
 
+/-- Global bounds on every order of coordinate derivative of the generating fields. -/
 def BoundedSystem (V : ι → Field J E) :=
   ∀ i n, ∃ C : ℝ, ∀ x, ‖iteratedFDeriv ℝ n (coordinateWord V (.leaf i)) x‖ ≤ C
 
+/-- A finite list of bracket fields with a uniform lower bound on its squared action on
+covectors. -/
 def UniformRank (V : ι → Field J E) :=
   ∃ (S : Finset (Word ι)) (c : ℝ), 0 < c ∧ ∀ x, ∀ l : E →L[ℝ] ℝ,
     c * ‖l‖^2 ≤ ∑ w ∈ S, (l (coordinateWord V w x))^2

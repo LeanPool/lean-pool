@@ -67,6 +67,7 @@ theorem Travel.nonneg (h : Travel V x y r) : 0 ≤ r := by
   | arc p _ _ => exact p
   | join _ _ a b => exact add_nonneg a b
 
+/-- The infimum of travel times between two points. -/
 def duration (V : ι → GroupLieAlgebra I X) (x y : X) := sInf {r | Travel V x y r}
 
 theorem Travel.lower (h : Travel V x y r) : duration V x y ≤ r :=

@@ -26,8 +26,10 @@ local notation "J" => 𝓘(ℝ,Axis ι → ℝ)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-- The degree-one term defined by the horizontal coordinates and the vectors `v`. -/
 def first (v : ι → E) (x : X) := ∑ i, coord i x • v i
 
+/-- The degree-two term defined by the free moments and the coefficients `w`. -/
 def second (w : ι → ι → E) (x : X) := ∑ i, ∑ j, moment i j x • w i j
 
 theorem smooth_first (v : ι → E) : ContDiff ℝ ∞ (first v) := by

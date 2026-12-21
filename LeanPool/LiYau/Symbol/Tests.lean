@@ -26,6 +26,7 @@ namespace DiffusionSymbol
 variable {f g : X → ℝ} {x : X} (A : DiffusionSymbol I X)
 variable [MeasurableSpace X] {μ : Measure X}
 
+/-- The submodule of smooth compactly supported tests for the diffusion form. -/
 def tests (_A : DiffusionSymbol I X) (_μ : Measure X) : Submodule ℝ (X → ℝ) where
   carrier := {u | CMDiff ∞ u ∧ HasCompactSupport u}
   zero_mem' := ⟨contMDiff_const,HasCompactSupport.zero⟩
@@ -33,10 +34,12 @@ def tests (_A : DiffusionSymbol I X) (_μ : Measure X) : Submodule ℝ (X → �
   smul_mem' := fun _ _ a => ⟨contMDiff_const.mul a.1,a.2.mul_left⟩
 
 variable {A}
+/-- The type of smooth compactly supported tests for the indicated symbol and measure. -/
 def Test (A : DiffusionSymbol I X) (μ : Measure X) := ↥(A.tests μ)
 namespace Test
 instance : AddCommGroup (A.Test μ) := inferInstanceAs (AddCommGroup ↥(A.tests μ))
 instance : Module ℝ (A.Test μ) := inferInstanceAs (Module ℝ ↥(A.tests μ))
+/-- The underlying smooth real-valued function of a diffusion test. -/
 def val (u : A.Test μ) : X → ℝ := Subtype.val (p:=fun f => f ∈ A.tests μ) u
 variable (u v : A.Test μ)
 
@@ -56,6 +59,7 @@ theorem integrable : Integrable (A.pair u.val v.val) μ :=
 theorem mass : MemLp u.val 2 μ :=
   u.smooth.continuous.memLp_of_hasCompactSupport u.compact
 
+/-- The map sending a diffusion test to its square-integrable equivalence class. -/
 def value : A.Test μ →ₗ[ℝ] Lp ℝ 2 μ where
   toFun w := w.mass.toLp w.val
   map_add' a b := by

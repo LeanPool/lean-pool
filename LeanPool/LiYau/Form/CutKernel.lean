@@ -35,6 +35,7 @@ namespace Kernel
 open LiYau.Interval
 variable [CompleteSpace X] [Nonempty X]
 
+/-- The cutoff-kernel data built from the intrinsic heat kernel and its row bound. -/
 def intrinsicCut (K : h.Kernel p) (d : h.EnergyDominant) (m : h.Intrinsic d)
     (B : RowBound p) : CutKernel X := by
   let a := transition_bounds.choose

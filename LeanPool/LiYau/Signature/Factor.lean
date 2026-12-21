@@ -36,6 +36,7 @@ local notation "P" => F × ℝ
 
 variable {G H : F × ℝ → E → F} {m : ℕ}
 
+/-- Smooth divisibility by the specified power of the scale coordinate. -/
 def Factor (m : ℕ) (G : (P) → E → F) :=
   ∃ H : (P) → E → F, ContDiff ℝ ∞ H.uncurry ∧ ∀ p x, G p x = p.2^m • H p x
 

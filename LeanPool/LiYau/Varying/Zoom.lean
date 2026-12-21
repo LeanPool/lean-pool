@@ -30,6 +30,8 @@ local notation "S" => 𝓘(ℝ,ℝ)
 
 variable {U : Set E} {A : ι → E → ℝ} {B : ι → F → ℝ}
 
+/-- A smooth map that sends source fields to uniformly scaled target fields on the given
+region. -/
 structure Zoom (V : ι → VectorForm.Field 𝓘(ℝ, E) E) (W : ι → VectorForm.Field 𝓘(ℝ, F) F)
     (φ : E → F) (a : ℝ) (U : Set E) : Prop where
   smooth : ContMDiff J L ∞ φ

@@ -27,11 +27,14 @@ variable {Y : ι → Field 𝓘(ℝ, X) X}
 local notation "P" => ℝ × (X →L[ℝ] ℝ)
 variable {f g : (ℝ × X) → ℂ} {p : ℝ × (X →L[ℝ] ℝ)} {r : ℝ}
 
+/-- The linear oscillatory phase with quadratic scaling in time and linear scaling in space. -/
 def phase (p : P) (r : ℝ) : D →L[ℝ] ℝ :=
   (r^2 * p.1) • ContinuousLinearMap.fst ℝ ℝ X +
     r • (p.2.comp (ContinuousLinearMap.snd ℝ ℝ X))
 
+/-- The complex exponential with the specified scaled parabolic phase. -/
 def wave (p : P) (r : ℝ) (z : D) : ℂ := Complex.exp (Complex.I * phase p r z)
+/-- The spatial symbol of a field at a point and frequency. -/
 def symbol (v : Field J X) (p : P) (z : D) : ℂ := Complex.I * p.2 (v.val z.2)
 
 theorem wave_smooth (p : P) (r : ℝ) : ContDiff ℝ ∞ (wave p r) :=

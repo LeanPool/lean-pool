@@ -65,6 +65,7 @@ theorem dilation_doubling {Q : ℕ} {T : X → X}
     e,smul_apply,smul_eq_mul,ENNReal.ofReal_pow (by norm_num : (0:ℝ) ≤ 2)]
   norm_num
 
+/-- The group gradient constant for the doubling factor determined by homogeneous dimension. -/
 def homogeneousCost (Q : ℕ) := groupCost (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2) (n:=Q))
 
 omit hc Dbl in

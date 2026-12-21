@@ -30,6 +30,7 @@ variable [Fintype ι] [MeasurableSpace X] [BorelSpace X]
   {ν : Measure X} [ν.IsAddHaarMeasure] {w : ℝ → X → ℝ} {T : ℝ} {U : Set X}
 local notation "Λ" => (Measure.prod (volume : Measure ℝ) ν)
 
+/-- The smooth correction coefficient pulled back from space to space-time. -/
 def correction (Y : ι → Field J X) (j : ι) : Coeff (D) :=
   ⟨fun z => euclideanCorrection Y j z.2,(euclideanCorrection_smooth Y j).comp contDiff_snd⟩
 

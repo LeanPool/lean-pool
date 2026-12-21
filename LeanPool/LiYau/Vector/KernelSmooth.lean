@@ -39,6 +39,7 @@ local notation "P" => ModelWithCorners.prod 𝓘(ℝ,ℝ) I
 local notation "S" => 𝓘(ℝ,ℝ)
 open FormData.IsDirichlet.HorizontalForm (smooth_bump)
 
+/-- Joint smoothness in positive time and both spatial variables of a heat kernel. -/
 def SmoothKernel (I : ModelWithCorners ℝ E H) (p : ℝ → X → X → ℝ) :=
   ∀ t, 0 < t → ∀ x y, ContMDiffAt (ModelWithCorners.prod 𝓘(ℝ, ℝ) (I.prod I)) S ∞
     (fun z : ℝ × X × X => p z.1 z.2.1 z.2.2) (t,x,y)

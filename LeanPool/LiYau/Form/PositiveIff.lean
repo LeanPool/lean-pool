@@ -29,6 +29,8 @@ variable (m : h.Intrinsic d) [CompleteSpace X] [μ.IsOpenPosMeasure]
 namespace Kernel
 variable [Nonempty X] {I : Set ℝ} {T : ℝ}
 
+/-- Measurable heat potentials represented by a nonzero regular measure with finite kernel
+integrals. -/
 def FinitePotentials (μ : Measure X) (p : ℝ → X → X → ℝ) (I : Set ℝ)
     (v : ℝ → X → ℝ) : Prop :=
   Measurable ((I ×ˢ univ).indicator (fun q : ℝ × X => v q.1 q.2)) ∧

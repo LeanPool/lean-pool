@@ -37,6 +37,7 @@ open ShortTimeKernel
 
 variable {n : ℕ} {l ε : ℝ} {φ : X → ℝ} {v : Lp ℝ 2 μ}
 
+/-- A local Nash inequality for the heat of an input with a prescribed integrable mass bound. -/
 def HeatNash (h : D.IsDirichlet) (R c C : ℝ) : Prop :=
   ∀ {ε r M : ℝ}, 0 < ε → ε ≤ 1 → 0 < r → r ≤ R → ∀ (n : ℕ) (o : X) (v : Lp ℝ 2 μ),
     Integrable (h.heat (r^2) v) μ → (∫ y, |h.heat (r^2) v y| ∂μ) ≤ M →

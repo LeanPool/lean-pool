@@ -20,6 +20,7 @@ noncomputable section
 namespace Balanced
 variable {X : Type*} [MetricSpace X] [Group X] [IsTopologicalGroup X]
 
+/-- A local nonnegative cost near the identity with the strict midpoint inequality. -/
 def LocalCost (X : Type*) [MetricSpace X] [Group X] : Prop :=
   ∃ f : X → ℝ, f 1 = 0 ∧ (∀ᶠ x in 𝓝 (1:X), ContinuousAt f x ∧ (x ≠ 1 → 0 < f x)) ∧
     ∀ᶠ p : X × X in 𝓝 (1,1), p.1 ≠ p.2 →

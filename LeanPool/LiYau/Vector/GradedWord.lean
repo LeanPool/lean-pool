@@ -27,6 +27,7 @@ variable {V : ι → Field 𝓘(ℝ, κ → ℝ) (κ → ℝ)} {σ : κ → ℕ}
 namespace Graded
 variable {m : ℕ} {f : (κ → ℝ) → (κ → ℝ)}
 
+/-- The homogeneity law relating a map to the anisotropic dilation at degree `m`. -/
 def Order (σ : κ → ℕ) (f : Z → Z) (m : ℕ) :=
   ∀ a : ℝ, ∀ p : 0 < a, ∀ x, anisotropic σ a p (f x) =
     a^m • f (anisotropic σ a p x)

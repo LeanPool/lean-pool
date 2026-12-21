@@ -39,6 +39,8 @@ variable {G H : F × ℝ → E → F} {m : ℕ}
 local notation "Ψ" => series V φ id N
 variable (b : ∀ x, BracketRank U x)
 
+/-- The discrepancy between evaluating a map on the truncated flow series and expanding the
+map itself. -/
 def defect (V : ι → VectorForm.Field 𝓘(ℝ, F) F) (φ : E → Axis ι N → ℝ)
     (f : F → F) (p : P) (x : E) :=
   f (series V φ id N p x) - series V φ f N p x

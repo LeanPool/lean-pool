@@ -29,6 +29,8 @@ variable {y z : X} {r s t : ℝ} {γ : ℝ → X} {a : ι → ℝ}
 
 variable {w u : E}
 
+/-- Directions belonging to the span of arbitrarily short adjoint translates of the generating
+fields. -/
 def localDirections (V : ι → GroupLieAlgebra I X) : Submodule ℝ E where
   carrier := {w | ∀ r > 0, w ∈ Submodule.span ℝ (directions V r)}
   zero_mem' _ _ := Submodule.zero_mem _

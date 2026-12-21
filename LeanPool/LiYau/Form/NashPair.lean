@@ -35,6 +35,8 @@ variable (hc : 1 ≤ c) (Dbl : VolumeBound μ R c)
 include hc Dbl hC P
 open ShortTimeKernel
 
+/-- The Nash constant for the paired kernel estimate after including volume growth and radial
+decay. -/
 def nashPair (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   nashTime hc hC * (1+growthCost c) * radialCost c
 

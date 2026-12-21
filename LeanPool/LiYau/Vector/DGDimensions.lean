@@ -35,6 +35,7 @@ def DGInput (E α : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     BoundedSystem W → UniformRank W → Accessible W →
       ∀ x, InteriorAt W (euclideanCorrection W) x
 
+/-- The padded index type for the lifted Euclidean field system and its added coordinates. -/
 abbrev paddedFamily (E ι : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   (ι ⊕ Fin (Module.finrank ℝ (ℝ × ℝ))) ⊕ Fin (Module.finrank ℝ (E × (ℝ × ℝ)))
 

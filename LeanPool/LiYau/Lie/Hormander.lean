@@ -34,6 +34,7 @@ variable [FiniteDimensional ℝ E]
 local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 local instance : LieGroup I (minSmoothness ℝ 3) X := LieGroup.of_le (n:=∞) (by simp)
 
+/-- The Lie algebra generation condition for the given family of horizontal generators. -/
 def Hormander (V : ι → GroupLieAlgebra I X) : Prop :=
   LieSubalgebra.lieSpan ℝ (GroupLieAlgebra I X) (range V) = ⊤
 

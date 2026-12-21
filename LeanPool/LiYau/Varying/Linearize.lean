@@ -33,6 +33,7 @@ local notation "H" => (ι → ℝ)
 local notation "D" => (ι → ℝ) × E
 local notation "K" => 𝓘(ℝ,(ι → ℝ) × E)
 
+/-- The linear map combining horizontal field values with prescribed coefficients. -/
 def synthesis (V : ι → VectorForm.Field J E) (x : E) : (ι → ℝ) →L[ℝ] E :=
   ∑ i, (ContinuousLinearMap.proj i).smulRight ((V i).val x : E)
 
@@ -54,6 +55,7 @@ theorem synthesis_smooth (V : ι → VectorForm.Field J E) :
   exact ContDiff.sum fun i _ => ((contDiff_apply ℝ (fun _ : ι => ℝ) i).comp contDiff_snd).smul
     ((contMDiff_vectorSpace_iff_contDiff.mp (V i).property).comp contDiff_fst)
 
+/-- The horizontal synthesis map with an auxiliary direction scaled by the parameter. -/
 def offset (V : ι → VectorForm.Field J E) (p : E × ℝ) : ((ι → ℝ) × E) →L[ℝ] E :=
   (synthesis V p.1).coprod (p.2 • ContinuousLinearMap.id ℝ E)
 
@@ -66,6 +68,7 @@ theorem offset_smooth (V : ι → VectorForm.Field J E) :
     (contDiff_fst.comp contDiff_snd))).add
       ((contDiff_snd.comp contDiff_fst).smul (contDiff_snd.comp contDiff_snd))
 
+/-- The affine map centered at the base point with the parameter-scaled offset. -/
 def plane (V : ι → VectorForm.Field J E) (p : E × ℝ) (z : D) := p.1 + p.2 • offset V p z
 
 theorem plane_smooth (V : ι → VectorForm.Field J E) : ContDiff ℝ ∞ (plane V).uncurry :=

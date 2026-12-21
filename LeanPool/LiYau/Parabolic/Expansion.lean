@@ -46,10 +46,13 @@ theorem wave_second (v : Field J X) (p : P) (r : ℝ) (c : ContDiff ℝ ∞ f) (
   ring
 
 variable [Fintype ι]
+/-- The principal parabolic symbol from the time frequency and the squared horizontal symbols. -/
 def principal (Y : ι → Field J X) (p : P) (z : D) : ℂ :=
   Complex.I * p.1 + ∑ i, symbol (Y i) p z ^ 2
 
 variable [FiniteDimensional ℝ X]
+/-- The first-order amplitude terms after applying the parabolic operator to the oscillatory
+test. -/
 def first (Y : ι → Field J X) (p : P) (f : D → ℂ) (z : D) : ℂ :=
   ∑ i, (along (space (Y i)) (symbol (Y i) p * f) z +
     symbol (Y i) p z * along (space (Y i)) f z -

@@ -55,6 +55,7 @@ theorem wbe_row_laplacian (ht : 0 < t) (j : t ≤ R ^ 2) (x : X) :
   exact (K.wbe_time_gaussian h d m hc Dbl hC W hR ht j x y).trans
     (mul_le_of_le_one_right (by positivity) (exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))))
 
+/-- The cost of the Gaussian estimate for the spatial gradient of a kernel row. -/
 def spatialCost (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   interiorCost c C * ((wbeHeight hc hC + timeCost hc hC)*exp 1)
 
@@ -105,6 +106,7 @@ theorem wbe_spatial_gaussian (ht : 0 < t) (j : t ≤ R ^ 2) (x : X) :
   unfold M V E spatialCost
   ring
 
+/-- A common gradient constant controlling the spatial bound and tail scale. -/
 def gradientCost (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   max (128*tailScale c) (spatialCost hc hC)
 

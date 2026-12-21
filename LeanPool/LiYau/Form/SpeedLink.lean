@@ -43,7 +43,9 @@ variable {Y G : Type*} [MetricSpace Y] [MeasurableSpace Y] {ν : Measure Y}
 
 theorem speed_one (k A δ : ℝ) : 1 ≤ SpeedChange.cost k (inputCost A δ) := le_max_left _ _
 
+/-- The inverse-time Li–Yau coefficient obtained after changing the speed measure. -/
 def speedA (k A δ : ℝ) := outputA (speed_one k A δ)
+/-- The time derivative coefficient obtained after changing the speed measure. -/
 def speedDelta (k A δ : ℝ) := outputDelta (speed_one k A δ)
 
 include harm

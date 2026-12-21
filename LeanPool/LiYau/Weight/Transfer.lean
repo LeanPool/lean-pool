@@ -36,6 +36,7 @@ variable [CompleteSpace X] [μ.IsOpenPosMeasure] {p : ℝ → X → X → ℝ} (
 open FormData.IsDirichlet.Kernel
 variable {R A δ : ℝ} (J : w.TargetKernel H d i q)
 
+/-- The Li–Yau inequality for the changed form in the metric obtained from the new weight. -/
 def TargetLY (q : ℝ → X → X → ℝ) (A Λ δ : ℝ) : Prop :=
   let j := w.changed H d i
   let e := w.changed_dominant H d i

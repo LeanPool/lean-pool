@@ -26,23 +26,33 @@ local notation "A" => ℝ → (E × E) → ℝ
 variable {a b : ℝ → (E × E) → ℝ} {n : ℕ} {r : ℝ} {z : E × E}
 namespace Localizer
 
+/-- The diagonal lift of a vector field to both variables of the kernel. -/
 def shift (V : VF E) (z : B) : B := (V.val z.1,V.val z.2)
+/-- The lift of a vector field to the first kernel variable. -/
 def left (V : VF E) (z : B) : B := (V.val z.1,0)
+/-- The lift of a vector field to the second kernel variable. -/
 def right (V : VF E) (z : B) : B := (0,V.val z.2)
+/-- The derivative of the kernel at fixed scale in the given product-space direction. -/
 def derivK (V : (B) → (B)) (a : A) (r : ℝ) (z : B) := fderiv ℝ (a r) z (V z)
+/-- The kernel derivative in the diagonal direction. -/
 def diag (V : VF E) (a : A) := derivK (shift V) a
+/-- The first-variable kernel derivative divided by the scale. -/
 def scaled (V : VF E) (a : A) (r : ℝ) (z : B) := r⁻¹ * derivK (left V) a r z
 
+/-- Pairs in the compact set whose separation is at most the inverse scale. -/
 def Near (K : TopologicalSpace.Compacts E) (r : ℝ) (z : B) :=
   z.1 ∈ K ∧ z.2 ∈ K ∧ r * ‖z.1 - z.2‖ ≤ 1
 
+/-- Smoothness and a uniform bound on the near-diagonal region for scales at least one. -/
 def Uniform (K : TopologicalSpace.Compacts E) (a : A) :=
   (∀ r, ContDiff ℝ ∞ (a r)) ∧ ∃ M : ℝ, 0 ≤ M ∧ ∀ r ≥ 1, ∀ z, Near K r z → |a r z| ≤ M
 
+/-- The near-diagonal estimates for iterated diagonal and scaled first-variable derivatives. -/
 def Jet (K : TopologicalSpace.Compacts E) : ℕ → (A) → Prop
   | 0,a => Uniform K a
   | n+1,a => Uniform K a ∧ ∀ V, Jet K n (diag V a) ∧ Jet K n (scaled V a)
 
+/-- Uniform near-diagonal derivative control at every order. -/
 def Regular (K : TopologicalSpace.Compacts E) (a : A) := ∀ n, Jet K n a
 
 theorem Jet.uniform (h : Jet K n a) : Uniform K a := by

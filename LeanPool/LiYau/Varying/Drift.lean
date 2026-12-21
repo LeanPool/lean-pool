@@ -27,12 +27,14 @@ local notation "L" => 𝓘(ℝ,E × ℝ)
 variable [FiniteDimensional ℝ E] {V : ι → VectorForm.Field 𝓘(ℝ, E) E}
   {x : E} {A : ι → E → ℝ} (h : ∀ i, ContDiff ℝ ∞ (A i))
 
+/-- The vertical drift obtained by subtracting the specified adjoint correction. -/
 def vertical (V : ι → VectorForm.Field J E) (i : ι) (x : E) := euclideanCorrection V i x - A i x
 
 include h in
 theorem vertical_smooth (V : ι → VectorForm.Field J E) (i : ι) :
     ContDiff ℝ ∞ (vertical (A:=A) V i) := (euclideanCorrection_smooth V i).sub (h i)
 
+/-- The lifted spatial fields and vertical field on the product with the real line. -/
 def drift (V : ι → VectorForm.Field J E) (h : ∀ i, ContDiff ℝ ∞ (A i)) :
     ι ⊕ Unit → VectorForm.Field L (E × ℝ) :=
   Sum.elim (fun i => ⟨fun z => ((V i).val z.1,vertical (A:=A) V i z.1 * z.2),

@@ -20,6 +20,8 @@ noncomputable section
 namespace Balanced
 variable {X : Type*} [MetricSpace X] [Group X] [IsTopologicalGroup X]
 
+/-- Elements whose whole conjugacy class stays in the control set with the specified cost
+budget. -/
 def budget (S : Set X) (f : X → ℝ) (δ : ℝ) : Set (X × ℝ) :=
   {p | p.2 ∈ Icc 0 δ ∧ ∀ g : X, g*p.1*g⁻¹ ∈ S ∧ f (g*p.1*g⁻¹) ≤ p.2}
 

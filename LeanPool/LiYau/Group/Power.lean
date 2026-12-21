@@ -22,6 +22,7 @@ variable {X : Type*} [MetricSpace X] [Group X] [IsTopologicalGroup X]
   [IsIsometricSMul X X] [ProperSpace X] {r R c d : ℝ}
 open Kernel
 
+/-- Two-sided power bounds on ball volumes along the given filter of radii. -/
 def PowerVolume (μ : Measure X) (l : Filter ℝ) (d : ℝ) : Prop :=
   ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ r in l,
     a * r ^ d ≤ μ.real (ball (1 : X) r) ∧ μ.real (ball (1 : X) r) ≤ b * r ^ d

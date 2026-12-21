@@ -26,6 +26,7 @@ variable {M N R C A δ c : ℝ} {p : ℝ → X → X → ℝ}
 variable {r s t : ℝ} {a : F} {o : X}
 
 
+/-- The squared positive excess of the form gradient norm above the threshold. -/
 def gradExcess (a : F) (L : ℝ) (x : X) := max (√(h.formGamma d a x) - L) 0 ^ 2
 
 theorem gradExcess_integrable (a : F) {L : ℝ} (p : 0 ≤ L) :

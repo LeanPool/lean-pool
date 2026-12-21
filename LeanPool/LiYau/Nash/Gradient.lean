@@ -39,6 +39,7 @@ open ShortTimeKernel
 omit K m Dbl J in
 theorem double_growth : 1 ≤ 2*growthRate c := by linarith [growthRate_one hc]
 
+/-- The Nash constant bounding the kernel row norm under volume doubling. -/
 def rowNormCost (hc : 1 ≤ c) := nashCost hc zero_le_one (double_growth hc)
 
 omit K m Dbl J in

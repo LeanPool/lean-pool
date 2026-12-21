@@ -39,6 +39,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (e : E ≃L[ℝ] (ℝ × X))
 local notation "μ" => (volume : Measure E)
 
+/-- The real Fourier covector in the chosen linear coordinates, with the negative frequency
+convention. -/
 def frequency (ξ : E) : (D) →L[ℝ] ℝ :=
   (-2 * Real.pi) • ((innerSL ℝ ξ).comp e.symm.toContinuousLinearMap)
 
@@ -69,6 +71,7 @@ theorem phase_match (ξ : E) (h : 0 < radius (frequency e ξ)) (x : E) :
   simp [frequency,real_inner_comm ξ x,mul_comm]
 
 
+/-- The product of the pulled-back test function and the solution being analyzed. -/
 def data (w : ℝ → X → ℝ) (f : D → ℂ) (x : E) := f (e x) * (w.uncurry (e x) : ℂ)
 
 theorem transfer :

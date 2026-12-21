@@ -29,9 +29,11 @@ variable {m : ℕ} {f : (κ → ℝ) → (κ → ℝ)}
 variable {β : Type*} [Fintype β] {w : β → Word ι}
 local notation "P" => (β → ℝ)
 local notation "J" => 𝓘(ℝ,β → ℝ)
+/-- The degree of an element of the word basis. -/
 def degrees (w : β → Word ι) (i : β) := (w i).length
 
 
+/-- The linear combination of coordinate fields with the prescribed word basis coefficients. -/
 def field (V : ι → Field M Z) (w : β → Word ι) : P →ₗ[ℝ] (Z → Z) :=
   Fintype.linearCombination ℝ (fun i => coordinateWord V (w i))
 
@@ -81,6 +83,7 @@ theorem repr (u : Word ι) : ∃ x : P, field V w x = coordinateWord V u := by
   obtain ⟨x,h⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).mp (b.2 u)
   exact ⟨x,by rw [field,Fintype.linearCombination_apply];exact h⟩
 
+/-- The coordinate vector of a bracket word in the chosen basis. -/
 def coeff (b : BasisWords V w) (u : Word ι) : P := (b.repr u).choose
 
 omit [Fintype ι] in

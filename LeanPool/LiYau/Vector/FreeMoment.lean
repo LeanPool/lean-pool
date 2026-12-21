@@ -24,8 +24,10 @@ local notation "D" => Axis ι
 local notation "X" => (Axis ι → ℝ)
 local notation "J" => 𝓘(ℝ,Axis ι → ℝ)
 
+/-- Projection onto a degree-one coordinate of the free step-two model. -/
 def coord (i : ι) : X →L[ℝ] ℝ := ContinuousLinearMap.proj (.inl i)
 
+/-- The oriented bracket coordinate, with reversed sign under exchange of the indices. -/
 def signed (i j : ι) : X →L[ℝ] ℝ :=
   if h : i < j then ContinuousLinearMap.proj (.inr ⟨(i,j),h⟩)
   else if g : j < i then -ContinuousLinearMap.proj (.inr ⟨(j,i),g⟩) else 0
@@ -38,6 +40,8 @@ theorem signed_frame (i j k : ι) (x : X) :
   · simp [signed]
   simp [signed,h,h.not_gt,frame,area,coord]
 
+/-- The degree-two moment combining a product of first coordinates with the oriented bracket
+coordinate. -/
 def moment (i j : ι) (x : X) := (coord i x * coord j x + signed i j x) / 2
 
 omit [Fintype ι] in

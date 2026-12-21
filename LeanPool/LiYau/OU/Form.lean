@@ -22,6 +22,7 @@ namespace LiYau.OU
 noncomputable section
 open VectorForm
 
+/-- The constant unit field generating the diffusion on the real Gaussian space. -/
 def V : Unit → Field 𝓘(ℝ,ℝ) ℝ := constantFrame (fun _ => 1)
 
 theorem horizontal_eq (f : ℝ → ℝ) : horizontal (V ()) f = deriv f := by
@@ -58,10 +59,13 @@ theorem adjoint : Adjoint γ (V ()) id := by
 
 theorem adjoints : HasAdjoints γ V := fun _ => ⟨id,adjoint⟩
 
+/-- The form domain of the Ornstein–Uhlenbeck diffusion. -/
 abbrev Domain := Space γ V
+/-- The horizontal Dirichlet form for the real Gaussian measure. -/
 abbrev D := form γ V
 theorem dir : D.IsDirichlet := dirichlet γ V adjoints
 
+/-- The weak derivative of an Ornstein–Uhlenbeck form-domain element. -/
 def grad (u : Domain) := read γ V (some ()) u
 
 theorem energy_density (u : Domain) :

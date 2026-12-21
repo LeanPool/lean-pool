@@ -22,8 +22,10 @@ open Kernel
 variable {c C r M α V Y Z : ℝ}
 
 
+/-- The decreasing sequence of level thresholds tending to one half. -/
 def level (n : ℕ) : ℝ := 1/2 + (1/2)^n/2
 
+/-- The level gap used at the indicated dyadic step. -/
 def gap (n : ℕ) : ℝ := (1/2)^n/4
 
 theorem level_gap (n : ℕ) : level n - level (n+1) = gap n := by
@@ -42,8 +44,10 @@ theorem gap_bounds (n : ℕ) : 0 < gap n ∧ gap n ≤ 1 := by
   exact ⟨by rw [level_gap]; unfold gap; positivity,by
     linarith [(level_bounds n).2,(level_bounds (n+1)).1]⟩
 
+/-- The volume-comparison ratio for the oscillation iteration. -/
 def ratio (c : ℝ) := 4 * ((1/4 : ℝ)^(-logb 2 c))
 
+/-- The covering coefficient in the local oscillation estimate. -/
 def coeff (c α : ℝ) := 32 * c^3 * netCost c (α/16) 1
 
 theorem cost_scale (a : 0 < α) (n : ℕ) :

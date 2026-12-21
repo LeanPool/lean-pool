@@ -37,9 +37,11 @@ include hc Dbl hC W hR
 open ShortTimeKernel
 
 
+/-- The number of mean comparison steps determined by the chosen cutoff width. -/
 def meanCount (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   2 * (exists_nat_gt (meanWidth hc hC)).choose^2
 
+/-- The Harnack comparison constant obtained by iterating the mean comparison. -/
 def phiCost (hc : 1 ≤ c) (hC : 0 ≤ C) :=
   meanCost hc hC ^ meanCount hc hC * meanCost hc hC ^ meanCount hc hC
 

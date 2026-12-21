@@ -53,6 +53,7 @@ variable {D₀ : Type*} [NormedAddCommGroup D₀] [NormedSpace ℝ D₀]
 
 open LiYau.Levi
 
+/-- A chart at the identity with a controlled body derivative and transverse coordinate. -/
 structure Leaf (I : ModelWithCorners ℝ E H) {X : Type*} [MetricSpace X] [ChartedSpace H X]
     [Group X] (q : E →L[ℝ] D₀) (j : D₀ →L[ℝ] E) (P : E
       → X) (L : Op) (C : E →L[ℝ] D₀) (ρ D : ℝ) : Prop where
@@ -62,6 +63,7 @@ structure Leaf (I : ModelWithCorners ℝ E H) {X : Type*} [MetricSpace X] [Chart
   bounds : ∀ u, ‖u‖ < ρ → ∃ B A : Op, Body I P u B ∧
     (∀ v, q (B v) = 0) ∧ Good D A ∧ B + j.comp C = L * A
 
+/-- A family of scaled leaf charts with uniform bounds and a rescaled transverse coordinate. -/
 structure Leaves (V : ι → GroupLieAlgebra I X) (W : Weights (layers L N))
     (q : E →L[ℝ] D₀) (j : D₀ →L[ℝ] E) (H₀ : E →L[ℝ] D₀) (F : ℝ → E → X) (ρ D : ℝ) : Prop where
   pos : 0 < ρ

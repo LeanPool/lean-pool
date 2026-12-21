@@ -66,6 +66,7 @@ theorem eq (x y : X) (i : dual V x y = 0) : x = y := by
 
 variable [IsTopologicalGroup X]
 
+/-- The control metric constructed from the dual distance and the grading. -/
 abbrev metric (G : Grading V κ) : MetricSpace X :=
   MetricSpace.ofDistTopology (dual V) h.self h.symm h.triangle (by
     intro S

@@ -43,6 +43,7 @@ theorem nash_parameters (hc : 1 ≤ c) (hC : 0 ≤ C) (hl : 1 ≤ l) :
   unfold A at v
   linarith
 
+/-- The constant balancing exponential weights and the covering bound in the Nash estimate. -/
 def nashBase (c l ε : ℝ) (n : ℕ) := exp (2*l^2) + 2*(exp (2*l*n)*2*netCost c ε n*c^3)
 
 theorem nashBase_pos (hc : 1 ≤ c) (p : 0 < ε) (l : ℝ) (n : ℕ) :

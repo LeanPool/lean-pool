@@ -70,6 +70,7 @@ theorem DensityChart.interior_of_extension {β : Type*} [Fintype β]
 
 variable [PreconnectedSpace X] [Nontrivial E]
 
+/-- The Euclidean model family with an extra index for each chart coordinate. -/
 abbrev chartFamily (E ι : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   paddedFamily E (ι ⊕ Fin (Module.finrank ℝ E))
 

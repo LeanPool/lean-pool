@@ -45,6 +45,7 @@ theorem norm_test (p : 0 ≤ ε) (l : ∀ u : Lp ℝ 2 μ, ‖u‖ ≤ 1 → inn
   rwa [real_inner_smul_right,real_inner_self_eq_norm_sq,sq,← mul_assoc,inv_mul_cancel₀ q.ne',
     one_mul] at E
 
+/-- The mean kernel row over a ball of dyadically decreasing radius. -/
 def approx (t : ℝ) (x : X) (n : ℕ) := meanRow h d m t x ((1/2)^n)
 
 theorem approx_mem (ht : 0 < t)
@@ -86,6 +87,7 @@ theorem approx_cauchy (H : Oscillation h) (ht : 0 < t) (o : X) :
   rw [inner_sub_left]
   linarith [(E i hi).2,(E j hj).1]
 
+/-- The limiting kernel row obtained from the shrinking-ball averages. -/
 def row (t : ℝ) (o : X) := limUnder atTop (approx h d m t o)
 
 theorem row_mem (H : Oscillation h) (ht : 0 < t)

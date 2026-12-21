@@ -49,7 +49,7 @@ theorem initial_derivative (c : ContMDiffAt K I ∞ F (0, x))
   rfl
 
 private theorem inv {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-      [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ A] [FiniteDimensional ℝ B]
+      [NormedAddCommGroup B] [NormedSpace ℝ B] [FiniteDimensional ℝ A]
       (D : A →L[ℝ] B) (h : Function.Bijective D) : D.IsInvertible :=
     ⟨(LinearEquiv.ofBijective D.toLinearMap h).toContinuousLinearEquiv,rfl⟩
 

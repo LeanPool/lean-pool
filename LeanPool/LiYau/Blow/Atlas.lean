@@ -40,6 +40,7 @@ variable {N : ℕ} {L R : E →L[ℝ] E →L[ℝ] E} (W : Weights (layers L N))
 variable {F G : ℝ → E → X} {J M K : ℝ × E → E →L[ℝ] E} {A B : E →L[ℝ] E}
 variable {P : E → X} {Q : X → E} {u : E} {ρ C D : ℝ}
 open Large (Speed)
+/-- A family of scaled identity charts with uniform derivative and travel bounds. -/
 structure Atlas (V : ι → GroupLieAlgebra I X) (W : Weights (layers L N)) (F : ℝ → E → X)
   (ρ C : ℝ) : Prop where
   pos : 0 < ρ
@@ -48,6 +49,7 @@ structure Atlas (V : ι → GroupLieAlgebra I X) (W : Weights (layers L N)) (F :
   cost : ∀ r : ℝ, 0 < r → r < ρ → ∀ u, ‖u‖ < ρ → ∃ t ≤ C*r⁻¹, Travel V 1 (F r u) t
   bound : ∀ r : ℝ, 0 < r → r < ρ → ‖W.normalized N r‖ ≤ C
 
+/-- A speed bound for the scaled chart paths in terms of the generating fields. -/
 def rate (V : ι → GroupLieAlgebra I X) (C : ℝ) := 1+C*(∑ i, ‖T (V i)‖)
 
 variable {W : Weights (layers L N)}

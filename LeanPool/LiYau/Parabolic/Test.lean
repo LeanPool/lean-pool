@@ -26,9 +26,12 @@ local notation "S" => 𝓘(ℝ,ℝ)
 local notation "Q" => ModelWithCorners.prod S J
 variable {Y : ι → Field 𝓘(ℝ, X) X}
 
+/-- The space-time vector with the given field as its spatial component. -/
 def space (v : Field J X) (z : D) : D := (0,v.val z.2)
+/-- The unit vector in the time direction. -/
 def time (_ : D) : D := (1,0)
 
+/-- The Fréchet derivative evaluated in the given vector field direction. -/
 def along {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (V : D → D) (f : D → F) (z : D) : F := fderiv ℝ f z (V z)
 
@@ -67,6 +70,8 @@ theorem along_time {f : D → ℝ} (c : ContDiff ℝ ∞ f) (z : D) :
 
 variable [FiniteDimensional ℝ X] [Fintype ι]
 
+/-- The time derivative plus the corrected sum of spatial second derivatives on test
+functions. -/
 def adj (Y : ι → Field J X) (f : D → ℂ) (z : D) : ℂ :=
   along time f z + ∑ i, (along (space (Y i)) (along (space (Y i)) f) z -
     (euclideanCorrection Y i z.2 : ℂ) * along (space (Y i)) f z)

@@ -29,7 +29,9 @@ local notation "Q" => ModelWithCorners.prod S J
 variable {Y : ι → Field 𝓘(ℝ, X) X} {K : TopologicalSpace.Compacts (ℝ × X)}
   [FiniteDimensional ℝ X]
 
+/-- A spatial field lifted to the space-time product. -/
 def spatial (Y : ι → Field J X) (j : ι) : VF (D) := ⟨space (Y j),space_smooth _⟩
+/-- The constant time-direction field on the space-time product. -/
 def temporal : VF (D) := ⟨time,contDiff_const⟩
 
 theorem spatial_word (Y : ι → Field J X) (w : Word ι) (z : D) :

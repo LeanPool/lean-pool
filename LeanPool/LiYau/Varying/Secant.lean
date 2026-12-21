@@ -29,6 +29,7 @@ local notation "L" => 𝓘(ℝ,E × ℝ)
 variable [FiniteDimensional ℝ E] {V : ι → VectorForm.Field 𝓘(ℝ, E) E}
   {x : E} {A : ι → E → ℝ}
 
+/-- The averaged derivative along the segment from the base point in the given direction. -/
 def secant (f : E → E) (x v : E) (a : ℝ) :=
   ∫ t : ℝ in 0..1, fderiv ℝ f (x + t • a • v) v
 

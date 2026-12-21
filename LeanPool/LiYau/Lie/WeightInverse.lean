@@ -62,6 +62,7 @@ theorem chart_deriv (i : P 0 = 1) (b : Body I P 0 1) :
   rw [show (fun y : X => 1*y) = id by ext; simp,mfderiv_id]
   rfl
 
+/-- A chart and its local inverse with their values and derivative at the identity. -/
 structure InverseChart (I : ModelWithCorners ℝ E H) {X : Type*} [MetricSpace X]
     [ChartedSpace H X] [Group X] (P : E → X) (Q : X → E) : Prop where
   center : P 0 = 1

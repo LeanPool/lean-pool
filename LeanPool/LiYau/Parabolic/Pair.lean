@@ -33,6 +33,7 @@ variable [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X]
   {ν : Measure X} [ν.IsAddHaarMeasure] {w : ℝ → X → ℝ} {T : ℝ} {U : Set X}
 local notation "Λ" => (Measure.prod (volume : Measure ℝ) ν)
 
+/-- The integral pairing of a solution with the parameterized oscillatory test function. -/
 def pair (ν : Measure X) (w : ℝ → X → ℝ) (A : P → D → ℂ) (p : P) (r : ℝ) :=
   ∫ z, wave p r z * A p z * (w.uncurry z : ℂ) ∂(Measure.prod (volume : Measure ℝ) ν)
 

@@ -35,6 +35,7 @@ variable {p : ℝ → X → X → ℝ}
 variable {x : X} {t a r R : ℝ} {U : Set X} {f : X → ℝ}
 local notation "A" => euclideanCorrection Y
 
+/-- The heat average at positive time, extended by the original datum at time zero. -/
 def start (p : ℝ → X → X → ℝ) (ν : Measure X) (f : X → ℝ) (s : ℝ) (z : X) :=
   if 0 < s then ∫ y, p s z y * f y ∂ν else f z
 

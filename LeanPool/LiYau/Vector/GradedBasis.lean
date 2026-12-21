@@ -47,6 +47,7 @@ theorem finite_words [Finite ι] (n : ℕ) : {w : Word ι | w.length ≤ n}.Fini
       have := length_pos w
       exact Or.inr ⟨(u,w),⟨show u.length ≤ n by omega,show w.length ≤ n by omega⟩,rfl⟩
 
+/-- Bracket words whose coordinate fields form a basis of the span of all the word fields. -/
 def BasisWords (V : ι → Field M Z) {β : Type*} (w : β → Word ι) :=
   LinearIndependent ℝ (fun i => coordinateWord V (w i)) ∧
     ∀ a, coordinateWord V a ∈ Submodule.span ℝ (range (fun i => coordinateWord V (w i)))

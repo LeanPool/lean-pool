@@ -46,6 +46,7 @@ theorem level_le (i : κ) : W.level i ≤ N := by
   have j := W.vanishes N (W.B i) (by simp [layers,tower]) i h
   simp at j
 
+/-- The inverse-power normalization of the weight dilation at the indicated scale. -/
 def scale (t : ℝ) : Op := (t^(N+2))⁻¹ • W.scale t
 theorem scale_apply (t : ℝ) (v : E) : scale W t v = (t^(N+2))⁻¹ • W.scale t v := rfl
 
@@ -68,6 +69,7 @@ theorem vector (p : t ≠ 0) (v : E) : scale W t (W.normalized N t v) = t⁻¹ �
     (show v ∈ U N by simp [layers,tower]) p,W.cancel p,smul_smul,
     pow_succ _ (N+1),mul_inv, mul_right_comm,inv_mul_cancel₀ (pow_ne_zero _ p),one_mul]
 
+/-- The normalized bracket action of a generator on the individual weight spaces. -/
 def down (i : ι) (t : ℝ) : Op :=
   ∑ j, (W.B.coord j).toContinuousLinearMap.smulRight
     (W.normalized (W.level j-1) t (bracketOp (V i) (W.B j)))

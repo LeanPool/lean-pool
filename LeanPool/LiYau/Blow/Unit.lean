@@ -63,6 +63,8 @@ variable {v₁ v₂ : E}
 variable (b₀ : ∀ x, q (j x) = x) (stable : ∀ g : X, ∀ w, q w = 0 → q (Ad I g w) = 0)
 variable (h : Leaves V W q j C₀ F ρ C)
 
+/-- Endpoints reachable from the identity in unit time along curves tangent to the
+kernel distribution of `q` with speed at most one. -/
 def steps (I : ModelWithCorners ℝ E H) (X : Type*) [MetricSpace X] [ChartedSpace H X] [Group X]
     (q : E →L[ℝ] D₀) : Set X :=
   {x | ∃ γ : ℝ → X, γ 0 = 1 ∧ γ 1 = x ∧ ContinuousOn γ (Icc 0 1) ∧

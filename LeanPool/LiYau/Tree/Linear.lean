@@ -32,6 +32,7 @@ open FormData.IsDirichlet FormData.IsDirichlet.Kernel
 local instance positive : Measure.IsOpenPosMeasure ℓ := full_support
 variable {R C A δ : ℝ}
 
+/-- The heat kernel constructed from the resistance-form evaluation rows of the tree atlas. -/
 def heatKernel (T : Atlas X) := (T.radial.resistance.rows T.dirichlet).kernel
 
 theorem kernel (T : Atlas X) : T.dirichlet.Kernel T.heatKernel :=

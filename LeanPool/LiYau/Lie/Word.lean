@@ -29,6 +29,8 @@ variable {y z : X} {r s t : ℝ} {γ : ℝ → X} {a : ι → ℝ}
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
+/-- A smooth arc at the identity with travel time uniformly below the prescribed budget near
+zero. -/
 def ArcBudget (V : ι → GroupLieAlgebra I X) (γ : ℝ → X) (r : ℝ) : Prop :=
   γ 0 = 1 ∧ ContMDiffAt 𝓘(ℝ,ℝ) I 1 γ 0 ∧ ∀ᶠ t in 𝓝 0, ∃ s < r, Travel V 1 (γ t) s
 
