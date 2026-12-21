@@ -8,15 +8,14 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.TodaState
 
 /-! # Toda generator value -/
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Set
-open scoped NNReal ContDiff
+open scoped ContDiff
 
 namespace PathLaws.Polymer.OCY
 

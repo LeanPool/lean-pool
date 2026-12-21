@@ -62,7 +62,6 @@ private theorem gridLebesgue_map_eval (a : ℝ) (J : Finset ℝ) (x : J) :
       rw [lintegral_map hf hH]
       exact lintegral_prod_symm' (f ∘ H) (hf.comp hH)
     _ = ν S := ?_
-
   have hinner (w : J → ℝ) : (∫⁻ z, f (H (z, w)) ∂ν) = ν S := by
     have htr := (measurePreserving_add_right ν (gridBrownian a J w x)).lintegral_comp hf
     calc

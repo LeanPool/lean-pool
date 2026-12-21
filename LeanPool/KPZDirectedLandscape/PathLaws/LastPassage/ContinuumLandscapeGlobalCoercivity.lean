@@ -29,7 +29,8 @@ private theorem log_pow_bound (v r : ℝ) (hv : 1 ≤ v) (hr : 0 ≤ r) :
   (convert h using 1; congr 2; ring)
 
 /-- The logarithmic factor in DOV C:infty-blowup has a positive duration power. -/
-theorem continuum_landscape_logarithmic_bound (n d : ℝ) (hn : 1 ≤ n) (hd : 0 < d) (hdn : d ≤ 2 * n) :
+theorem continuum_landscape_logarithmic_bound (n d : ℝ) (hn : 1 ≤ n) (hd : 0 < d)
+    (hdn : d ≤ 2 * n) :
  d ^ ((1 : ℝ)/3) * (Real.log (2*n/d)) ^ ((4 : ℝ)/3) *
    (Real.log n) ^ ((2 : ℝ)/3) ≤
  (8 : ℝ) ^ ((4 : ℝ)/3) * (8 : ℝ) ^ ((2 : ℝ)/3) *

@@ -78,12 +78,13 @@ local notation "𝓒[" T "]" => C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)
 /-- Finite Gaussian vectors with matching coordinate means and covariances have the same law;
 this is the finite-evaluation identification used in [BI-4.3]. -/
 theorem gaussian_map_eq_of_mean_covariance
-    {Ω Ω' ι : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [Fintype ι]
+    {Ω Ω' ι : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [Finite ι]
     {μ : Measure Ω} {ν : Measure Ω'} {X : Ω → ι → ℝ} {Y : Ω' → ι → ℝ}
     (hX : HasGaussianLaw X μ) (hY : HasGaussianLaw Y ν)
     (hm : ∀ i, (∫ w, X w i ∂μ) = ∫ w, Y w i ∂ν)
     (hc : ∀ i j, cov[fun w => X w i, fun w => X w j; μ] =
       cov[fun w => Y w i, fun w => Y w j; ν]) : μ.map X = ν.map Y := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   have := hX.isProbabilityMeasure
   have := hY.isProbabilityMeasure
@@ -124,7 +125,7 @@ private theorem gaussian_add_const {Ω E : Type*} [MeasurableSpace Ω]
 
 /-- The scaled affine bridge has the usual Gaussian mean and covariance;
 this supplies reversal and bridge addition in [BI-4.3]. -/
-theorem bridge_scaled_eval {ι : Type*} [Fintype ι]
+theorem bridge_scaled_eval {ι : Type*} [Finite ι]
     {s t : ℝ} (h : s < t) (x y c : ℝ)
     (P : Measure C(ℝ≥0, ℝ)) (hW : IsPreBrownianReal (fun u w => w u) P)
     (τ : ι → Set.Icc s t) :
@@ -134,6 +135,7 @@ theorem bridge_scaled_eval {ι : Type*} [Fintype ι]
       ∀ i j, cov[fun w => X w i, fun w => X w j; P] =
         c ^ 2 * (min ((τ i).1 - s) ((τ j).1 - s) -
           ((τ i).1 - s) * ((τ j).1 - s) / (t - s)) := by
+  let : Fintype ι := Fintype.ofFinite ι
   dsimp only
   let Z := fun (w : C(ℝ≥0, ℝ)) (i : ι) => brownianBridgePath h 0 0 w (τ i)
   let m := fun i => x + ((τ i).1 - s) / (t - s) * (y - x)
@@ -167,7 +169,7 @@ theorem bridge_scaled_eval {ι : Type*} [Fintype ι]
 /-- Independent finite Gaussian vectors have a jointly Gaussian difference, with means
 subtracted and covariance matrices added, as used in [BI-4.3]. -/
 theorem gaussian_difference_prod {Ω Ω' ι : Type*}
-    [MeasurableSpace Ω] [MeasurableSpace Ω'] [Fintype ι]
+    [MeasurableSpace Ω] [MeasurableSpace Ω'] [Finite ι]
     {μ : Measure Ω} {ν : Measure Ω'} {X : Ω → ι → ℝ} {Y : Ω' → ι → ℝ}
     (hX : HasGaussianLaw X μ) (hY : HasGaussianLaw Y ν) :
     HasGaussianLaw (fun p : Ω × Ω' => Y p.2 - X p.1) (μ.prod ν) ∧
@@ -176,6 +178,7 @@ theorem gaussian_difference_prod {Ω Ω' ι : Type*}
     ∀ i j, cov[fun p => Y p.2 i - X p.1 i, fun p => Y p.2 j - X p.1 j; μ.prod ν] =
       cov[fun w => Y w i, fun w => Y w j; ν] +
         cov[fun w => X w i, fun w => X w j; μ] := by
+  let : Fintype ι := Fintype.ofFinite ι
   have := hX.isProbabilityMeasure
   have := hY.isProbabilityMeasure
   have := hX.isGaussian_map

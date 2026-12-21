@@ -236,7 +236,7 @@ theorem basisSeriesRepresentative_spec_provider
   have hnorm (x : H) : eLpNorm (W x) 2 P = ENNReal.ofReal ‖x‖ := by
     rw [← eLpNorm_congr_ae (hT x), ← Lp.eNorm_def]
     change (‖T x‖₊ : ℝ≥0∞) = _
-    rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm, T.norm_map]
+    rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm, T.norm_map]
   have hdifference (n : ℕ) :
       (fun ω => basisPartialSum b W n h ω - W h ω) =ᵐ[P]
         W ((∑ m ∈ Finset.range n, v m) - h) := by

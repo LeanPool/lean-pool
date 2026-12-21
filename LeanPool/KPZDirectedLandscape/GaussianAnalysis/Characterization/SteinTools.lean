@@ -107,8 +107,9 @@ theorem satisfies_stein_identity_of_compact_tests_provider
           exact ((hc n).2.1 _).2
         exact (norm_add_le _ _).trans (add_le_add
           (by rw [norm_mul]; exact mul_le_mul hdc (hB _).1 (norm_nonneg _) hC.le)
-          (by rw [norm_mul]; exact (mul_le_mul hcb (hB _).2 (norm_nonneg _) (by norm_num)).trans_eq
-            (one_mul B))))
+          (by
+            rw [norm_mul]
+            exact (mul_le_mul hcb (hB _).2 (norm_nonneg _) (by norm_num)).trans_eq (one_mul B))))
     · apply Filter.Eventually.of_forall
       intro ω
       apply tendsto_const_nhds.congr'

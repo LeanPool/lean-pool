@@ -8,7 +8,9 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Probability.Kernel.Basic
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.TodaState
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.TodaGeneratorValue
 
@@ -16,7 +18,7 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.TodaG
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Set
+open MeasureTheory ProbabilityTheory
 open scoped NNReal ContDiff
 
 namespace PathLaws.Polymer.OCY

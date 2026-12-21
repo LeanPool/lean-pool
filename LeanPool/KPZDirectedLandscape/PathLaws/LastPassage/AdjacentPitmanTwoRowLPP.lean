@@ -128,11 +128,18 @@ theorem gap_running_max_identity (f g : NonnegativePath) (x y s q : ℝ≥0)
       by_contra hn
       have hneg : D q - 2 * M q < -M x := lt_of_not_ge hn
       let c : ℝ := (M x + min (M y) (-(D q - 2 * M q))) / 2
-      have hcx : M x < c := by dsimp [c]; have := lt_min hlt (by linarith : M x < -(D q - 2 * M q));
+      have hcx : M x < c := by
+        dsimp [c]
+        have := lt_min hlt (by linarith : M x < -(D q - 2 * M q))
         linarith
-      have hcy : c < M y := by dsimp [c]; have := min_le_left (M y) (-(D q - 2 * M q)); linarith
-      have hcq : c < -(D q - 2 * M q) := by dsimp [c]; have := min_le_right (M y) (-(D q - 2 * M
-        q)); linarith
+      have hcy : c < M y := by
+        dsimp [c]
+        have := min_le_left (M y) (-(D q - 2 * M q))
+        linarith
+      have hcq : c < -(D q - 2 * M q) := by
+        dsimp [c]
+        have := min_le_right (M y) (-(D q - 2 * M q))
+        linarith
       obtain ⟨t, ht, htc⟩ := intermediate_value_Icc hxy hc.continuousOn ⟨le_of_lt hcx, le_of_lt hcy⟩
       obtain ⟨r, hr, hrval, _⟩ := neg_runningGapMinimum_max f g t
       have hrval' : M t = D r := hrval

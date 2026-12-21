@@ -94,7 +94,7 @@ theorem ergodic_of_tendsto_inter_preimage_iterate
     (hm : ∀ A B, MeasurableSet A → MeasurableSet B →
       Tendsto (fun n : ℕ => μ.real (A ∩ (T^[n]) ⁻¹' B)) atTop
         (𝓝 (μ.real A * μ.real B))) : Ergodic T μ := by
-  refine ⟨hT, ⟨?_⟩⟩
+  refine Ergodic.of_preimage_eq hT ?_
   intro A hA hinv
   -- Invariance makes every iterate correlation equal to the event's measure.
   have hit (n : ℕ) : (T^[n]) ⁻¹' A = A := Function.IsFixedPt.preimage_iterate hinv n

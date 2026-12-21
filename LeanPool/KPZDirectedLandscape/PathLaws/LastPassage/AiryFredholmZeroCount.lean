@@ -47,8 +47,9 @@ theorem fredholm_zero_count_of_pgf {X : Type*} [MeasurableSpace X]
   let Kn : ℕ → X → X → ℝ := fun n x y => K x y * A.indicator (fun _ => 1 - z n) y
   let L : X → X → ℝ := fun x y => K x y * A.indicator (fun _ => 1) y
   have hzpos (n : ℕ) : 0 < z n := by dsimp [z]; positivity
-  have hzone (n : ℕ) : z n ≤ 1 := by dsimp [z]; exact (div_le_one₀ (by positivity)).2 (by exact
-    le_add_of_nonneg_left (Nat.cast_nonneg n))
+  have hzone (n : ℕ) : z n ≤ 1 := by
+    dsimp [z]
+    exact (div_le_one₀ (by positivity)).2 (le_add_of_nonneg_left (Nat.cast_nonneg n))
   have hzt : Tendsto z atTop (𝓝 0) := by
     simpa [z] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
   -- The one-sided masks are measurable and retain the original envelope.

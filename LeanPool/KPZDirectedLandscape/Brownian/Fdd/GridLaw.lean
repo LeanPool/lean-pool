@@ -373,7 +373,7 @@ private theorem gridHeights_sub (a m : ℝ) {J : Finset ℝ} (s t : J) (hst : (s
     rw [Finset.sum_filter]
     refine Finset.sum_congr rfl fun x _ => ?_
     unfold signedCell
-    split_ifs with h₁ h₂ h₃ h₄ <;> (try ring) <;> grind
+    split_ifs with h₁ h₂ h₃ h₄ <;> grind
   have h := gridBrownian_sub_eq_sum_gridCells a J w s t hst
   rw [he, ← h]
   unfold gridHeights
@@ -446,11 +446,12 @@ private theorem hasLaw_sum_signedCell (d : ℝ≥0) (a : ℝ) (J : Finset ℝ) (
     exact hl
 
 -- Project onto the disjoint blocks and compare their product law on flattened rectangles.
-private theorem iIndepFun_disjoint_cell_sums {ι : Type*} [Fintype ι]
+private theorem iIndepFun_disjoint_cell_sums {ι : Type*} [Finite ι]
     {J : Finset ℝ} (d : ℝ≥0) (a : ℝ) (S : ι → Finset J)
     (hS : Pairwise fun i j => Disjoint (S i) (S j)) :
     iIndepFun (fun i (w : J → ℝ) => ∑ x ∈ S i, signedCell a w x) (gridGaussian d a J) := by
   classical
+  let : Fintype ι := Fintype.ofFinite ι
   let μ := gridGaussian d a J
   let ρ (x : J) := gaussianReal 0 (gridIncrementVariance d a J x)
   let ν (i : ι) := Measure.pi fun x : S i => ρ x

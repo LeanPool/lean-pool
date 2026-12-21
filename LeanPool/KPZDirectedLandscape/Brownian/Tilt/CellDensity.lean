@@ -84,7 +84,8 @@ private theorem pi_gaussian_cell_density {ι : Type*} [Fintype ι]
     lintegral_indicator (hs i), gaussian_cell_density, withDensity_apply _ (hs i)]
   simp [μ, d]
 
-private def tiltIncrements {n : ℕ} (p : Fin (n + 1) → ℝ)
+/-- Consecutive increments of a continuous path at the specified times. -/
+@[expose] public def tiltIncrements {n : ℕ} (p : Fin (n + 1) → ℝ)
     (f : C(ℝ, ℝ)) (i : Fin n) : ℝ :=
   f (p i.succ) - f (p i.castSucc)
 

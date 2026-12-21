@@ -8,15 +8,17 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.InputPaths
 
 /-! # Brownian input law -/
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Set
-open scoped NNReal ContDiff
+open MeasureTheory
+open scoped NNReal
 
 namespace PathLaws.Polymer.OCY
 

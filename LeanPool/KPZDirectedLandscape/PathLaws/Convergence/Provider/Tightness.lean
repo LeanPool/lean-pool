@@ -96,7 +96,8 @@ theorem isTightMeasureSet_continuousMap_Icc_iff_provider :
       _ ≤ _ := measure_union_le _ _
       _ ≤ q 0 + ∑' n : ℕ, q (n + 1) := add_le_add (hM P hP)
         ((measure_iUnion_le _).trans (tsum_le_tsum fun n => htail n P hP))
-      _ = ∑' n : ℕ, q n := (tsum_eq_zero_add' (CompleteLattice.summable (f := fun n => q (n + 1)))).symm
+      _ = ∑' n : ℕ, q n :=
+        (tsum_eq_zero_add' (CompleteLattice.summable (f := fun n => q (n + 1)))).symm
       _ ≤ ρ := hsum.le
 
 end PathLaws

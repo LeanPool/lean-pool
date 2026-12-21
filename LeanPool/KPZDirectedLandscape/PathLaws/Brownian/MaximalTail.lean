@@ -373,8 +373,9 @@ theorem brownian_endpoint_exp_sum_abs_le {ι : Type*} [Fintype ι] [DecidableEq 
       rw [← mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr Fintype.card_ne_zero), one_mul]
 
 private theorem linearEnvelope_of_eventually
-    {ι : Type*} [Fintype ι] (w : ι → C(ℝ≥0, ℝ)) (a : ℝ)
+    {ι : Type*} [Finite ι] (w : ι → C(ℝ≥0, ℝ)) (a : ℝ)
     (ha : 0 ≤ a) (h : EventuallyLinearBound w a) : HasLinearEnvelope w a := by
+  let : Fintype ι := Fintype.ofFinite ι
   obtain ⟨R, hR⟩ := h
   -- Compactness bounds the initial segment uniformly over the finite family.
   let A := ∑ i, pathAbsMax R (w i)
@@ -392,7 +393,7 @@ private theorem linearEnvelope_of_eventually
 lie below every positive linear slope and admit global linear
 envelopes; the one-sided growth input to BI-2.2. -/
 theorem brownian_ae_linear_growth_provider
-    {ι : Type*} [Fintype ι]
+    {ι : Type*} [Finite ι]
     (μ : Measure Ω) [IsProbabilityMeasure μ]
     (B : ι → Ω → C(ℝ≥0, ℝ))
     (hB : ∀ i, IsBrownianReal (fun u ω => B i ω u) μ) :
@@ -465,7 +466,7 @@ theorem brownian_ae_linear_growth_provider
 and global envelope, simultaneously for a finite family. This is
 the two-sided growth input to BI-2.2; independence is unnecessary. -/
 theorem brownian_two_sided_ae_linear_growth_provider
-    {ι : Type*} [Fintype ι]
+    {ι : Type*} [Finite ι]
     (μ : Measure Ω) [IsProbabilityMeasure μ]
     (B : ι → Ω → C(ℝ, ℝ))
     (hpos : ∀ i,

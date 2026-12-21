@@ -33,8 +33,8 @@ private theorem det_congr_decidableEq {ι : Type*} [Fintype ι]
   rw [Subsingleton.elim d₁ d₂, h]
 
 open Classical in
-private theorem forcedMinor_optional_one_restrict {β γ : Type*} [Fintype β] [Fintype γ]
-    [DecidableEq β] [DecidableEq γ] (L : Matrix (β ⊕ γ) (β ⊕ γ) ℝ) (C : Finset γ) :
+private theorem forcedMinor_optional_one_restrict {β γ : Type*} [Fintype β]
+    [DecidableEq γ] (L : Matrix (β ⊕ γ) (β ⊕ γ) ℝ) (C : Finset γ) :
     forcedMinor (Matrix.fromBlocks 0 0 0 (1 : Matrix γ γ ℝ) + L) C =
       ∑ S ∈ C.powerset, forcedMinor L S := by
   let e : β ⊕ C → β ⊕ γ := Sum.elim Sum.inl (Sum.inr ∘ Subtype.val)

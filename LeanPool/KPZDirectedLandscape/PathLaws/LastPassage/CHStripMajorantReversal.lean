@@ -7,7 +7,14 @@ Authors: Christopher Janjigian
 module
 
 /- Modified by Lean Pool contributors when importing this project. -/
-public import Mathlib
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-! Deterministic time reversal for a least concave majorant on a strip interval. -/
 

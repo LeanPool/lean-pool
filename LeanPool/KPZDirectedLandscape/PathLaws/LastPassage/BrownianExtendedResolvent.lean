@@ -30,11 +30,11 @@ theorem extendedKernel_resolvent_step {X V : Type*} [Fintype X] [DecidableEq X]
     (last i : ℕ) (hi : i < last)
     (P : ℕ → ℕ → Matrix X X ℝ) (D : ℕ → Matrix X X ℝ)
     (A Y : ℕ → Matrix X V ℝ)
-    (hA : A i = P i (i+1) * A (i+1))
-    (hP : ∀ j ∈ Finset.Ioc (i+1) last, P i j = P i (i+1) * P (i+1) j)
+    (hA : A i = P i (i + 1) * A (i+1))
+    (hP : ∀ j ∈ Finset.Ioc (i + 1) last, P i j = P i (i + 1) * P (i + 1) j)
     (hYi : Y i = A i - ∑ j ∈ Finset.Ioc i last, P i j * D j * Y j)
-    (hYi' : Y (i+1) = A (i+1) -
-      ∑ j ∈ Finset.Ioc (i+1) last, P (i+1) j * D j * Y j) :
+    (hYi' : Y (i + 1) = A (i + 1) -
+      ∑ j ∈ Finset.Ioc (i + 1) last, P (i + 1) j * D j * Y j) :
     Y i = P i (i+1) * (1 - D (i+1)) * Y (i+1) := by
   -- Split the sum at the adjacent time and factor its remaining terms.
   have hsplit : Finset.Ioc i last = insert (i+1) (Finset.Ioc (i+1) last) :=
@@ -248,7 +248,7 @@ def maskedPropagation {X : Type*} [Fintype X] [DecidableEq X]
 product, with factors regrouped by `Matrix.mul_assoc`. -/
 theorem extendedKernel_resolvent_iterate {X V : Type*} [Fintype X] [DecidableEq X]
     (Q D : ℕ → Matrix X X ℝ) (Y : ℕ → Matrix X V ℝ) (last : ℕ)
-    (hstep : ∀ i < last, Y i = Q i * (1 - D (i+1)) * Y (i+1))
+    (hstep : ∀ i < last, Y i = Q i * (1 - D (i + 1)) * Y (i+1))
     (i n : ℕ) (hbound : i + n ≤ last) :
     Y i = maskedPropagation Q D i n * Y (i+n) := by
   -- Apply the adjacent recursion and retain the order of its matrix factors.
@@ -269,9 +269,9 @@ ordered masked propagation product by iterating the adjacent equations. -/
 theorem extendedKernel_resolvent_masked {X V : Type*} [Fintype X] [DecidableEq X]
     (last : ℕ) (P : ℕ → ℕ → Matrix X X ℝ) (D : ℕ → Matrix X X ℝ)
     (A Y : ℕ → Matrix X V ℝ) (B : ℕ → Matrix V X ℝ)
-    (hA : ∀ i < last, A i = P i (i+1) * A (i+1))
-    (hP : ∀ i < last, ∀ j ∈ Finset.Ioc (i+1) last,
-      P i j = P i (i+1) * P (i+1) j)
+    (hA : ∀ i < last, A i = P i (i + 1) * A (i+1))
+    (hP : ∀ i < last, ∀ j ∈ Finset.Ioc (i + 1) last,
+      P i j = P i (i + 1) * P (i + 1) j)
     (hB : ∀ j ∈ Finset.Ioc 0 last, B j = B 0 * P 0 j)
     (hY : ∀ i ≤ last, Y i = A i - ∑ j ∈ Finset.Ioc i last, P i j * D j * Y j) :
     B 0 * A 0 - ∑ j ∈ Finset.Icc 0 last, B j * D j * Y j =

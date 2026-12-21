@@ -317,6 +317,7 @@ private theorem domain_bothHitSite_integrable (h : FiniteWedge) (r : TASEP.Posit
   have hF : Integrable F (volume.prod (μ.prod μ)) :=
     ((measurePreserving_prodAssoc volume μ μ).integrable_comp_emb
       MeasurableEquiv.prodAssoc.measurableEmbedding).mp hInt
+  let : SFinite (μ.prod μ) := Measure.prod.instSFinite
   refine hF.integral_prod_left.congr (Eventually.of_forall fun z => ?_)
   change (∫ p, L (z, p.1) * R (z, p.2) ∂μ.prod μ) = _
   have hLz := integrable_mqr_hittingAiryIntegrand h true r x z u i

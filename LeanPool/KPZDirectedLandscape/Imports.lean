@@ -45,7 +45,6 @@ public import LeanPool.KPZDirectedLandscape.Brownian.Hit.Eventual
 public import LeanPool.KPZDirectedLandscape.Brownian.Hit.Finite
 public import LeanPool.KPZDirectedLandscape.Brownian.Hit.LinearBoundary
 public import LeanPool.KPZDirectedLandscape.Brownian.Modification.Glue
-public import LeanPool.KPZDirectedLandscape.Brownian.Reflect.StoppedSymmetry
 public import LeanPool.KPZDirectedLandscape.Brownian.Reflect.Terminal
 public import LeanPool.KPZDirectedLandscape.Brownian.Stop.CappedHit
 public import LeanPool.KPZDirectedLandscape.Brownian.Stop.Deterministic
@@ -57,7 +56,6 @@ public import LeanPool.KPZDirectedLandscape.Brownian.Tilt.CellDensity
 public import LeanPool.KPZDirectedLandscape.Brownian.Tilt.Clipped
 public import LeanPool.KPZDirectedLandscape.Brownian.Tilt.Window
 public import LeanPool.KPZDirectedLandscape.Brownian.Wiener.ContinuousLaw
-public import LeanPool.KPZDirectedLandscape.Brownian.Wiener.GaussianMoment
 public import LeanPool.KPZDirectedLandscape.Brownian.Window.Coordinates
 public import LeanPool.KPZDirectedLandscape.Brownian.Window.Independence
 public import LeanPool.KPZDirectedLandscape.Defs.Fredholm

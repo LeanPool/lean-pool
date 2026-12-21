@@ -8,16 +8,14 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.InputPaths
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KH.SemiDiscreteKernel.Environment
+
+import Mathlib.Tactic.FunProp
 
 /-! # Reversed rows -/
 
 @[expose] public section
-
-open MeasureTheory ProbabilityTheory Set
-open scoped NNReal ContDiff
 
 namespace PathLaws.Polymer.OCY
 

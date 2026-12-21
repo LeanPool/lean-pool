@@ -171,7 +171,7 @@ theorem saddles_barCurve_strip_length (l M : ℝ) (hl : 0 < l) (hsmall : l ≤ 1
       exact saddle_bar_velocity_bound l t hl hsmall (abs_le.mpr (hθ htS)) ht
     _ ≤ ∫ t in Icc (-L) L, G t :=
       setIntegral_mono_set hi (Eventually.of_forall fun _ => by dsimp [G]; positivity)
-        hsub.eventuallyLE
+        (Eventually.of_forall hsub)
     _ = _ := he
 
 end KPZDirectedLandscape.KPZFixedPoint

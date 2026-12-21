@@ -8,11 +8,14 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
 public import LeanPool.KPZDirectedLandscape.PathLaws.KolmogorovChentsov.AnisotropicClippedMeshChaining
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumCompactModulusScalar
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumDyadicCompactEdgeRandomConstant
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumDyadicMeasurableExtension
+
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Tactic
 
 /-! # Headline landscape nearby modulus -/
 

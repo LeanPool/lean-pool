@@ -128,7 +128,7 @@ theorem pi_add_eq_sum_choices {ι X : Type*} [Fintype ι] [DecidableEq ι]
     intro i
     split <;> infer_instance
   -- Evaluate the product measures and expand the finite product of sums.
-  simp only [Measure.finsetSum_apply, Measure.pi_pi, add_apply]
+  simp only [Measure.sum_apply, Measure.pi_pi, add_apply]
   have h := Fintype.prod_sum (fun (i : ι) (b : Bool) => if b then μ (s i) else ν (s i))
   have hi (b : ι → Bool) (i : ι) : (if b i then μ else ν) (s i) =
       (if b i then μ (s i) else ν (s i)) := by

@@ -105,8 +105,9 @@ theorem exists_nested_continuity_labels
             tsum_le_tsum hbad'
           _ = 2 := by
             simp_rw [ENNReal.ofReal_pow (by norm_num : (0 : ℝ) ≤ 1 / 2)]
-            have hhalf : ENNReal.ofReal (1 / 2 : ℝ) = (2⁻¹ : ℝ≥0∞) := by rw [one_div,
-              ENNReal.ofReal_inv_of_pos (by norm_num)]; norm_num
+            have hhalf : ENNReal.ofReal (1 / 2 : ℝ) = (2⁻¹ : ℝ≥0∞) := by
+              rw [one_div, ENNReal.ofReal_inv_of_pos (by norm_num)]
+              norm_num
             rw [hhalf, ENNReal.tsum_geometric_two]
       exact (hle.trans_lt (by norm_num)).ne
     -- Borel–Cantelli excludes the exceptional fiber eventually.

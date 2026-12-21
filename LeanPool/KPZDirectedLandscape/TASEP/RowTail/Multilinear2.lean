@@ -11,6 +11,8 @@ module
 public import LeanPool.KPZDirectedLandscape.TASEP.RowTail.Multilinear
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
 /-! Row-wise integration of a determinant, expanded using its finite
 Leibniz formula. Each permutation term is a product over independent rows. -/
 

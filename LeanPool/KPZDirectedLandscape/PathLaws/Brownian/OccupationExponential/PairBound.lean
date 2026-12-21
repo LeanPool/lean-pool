@@ -23,7 +23,7 @@ open scoped NNReal ENNReal
 /-- Nonnegative integration commutes with the finite sum of pair
 potentials, as used before Hölder in [BI-4.2]. -/
 theorem potentialOccupation_pair_sum
-    {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0}
+    {ι : Type*} {T : ℝ≥0}
     (V : ℝ → ℝ≥0) (hV : Measurable V) (edges : Finset (ι × ι))
     (X : Iic T → ι → ℝ) (hX : Measurable X) :
     potentialOccupation (pairOccupationPotential V edges) X =

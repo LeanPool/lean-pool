@@ -8,7 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
+public import Mathlib.Probability.Kernel.CondDistrib
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.PositiveTime
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.OCYTransform
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.BrownianInputLaw
@@ -21,8 +21,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.Brown
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Set
-open scoped NNReal ContDiff
+open MeasureTheory ProbabilityTheory
+open scoped NNReal
 
 namespace PathLaws.Polymer.OCY
 

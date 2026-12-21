@@ -8,14 +8,11 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
+public import Mathlib.Basic.Real.Basic
 
 /-! # Triangle coordinates -/
 
 @[expose] public section
-
-open MeasureTheory ProbabilityTheory Set
-open scoped NNReal ContDiff
 
 namespace PathLaws.Polymer.OCY
 

@@ -63,8 +63,9 @@ theorem hasGaussianLaw_twoSided_evals
     (hindep : IndepFun
       (fun ω (t : ℝ≥0) => B ω (t : ℝ))
       (fun ω (t : ℝ≥0) => B ω (-(t : ℝ))) P)
-    {ι : Type*} [Fintype ι] (e : ι → ℝ) :
+    {ι : Type*} [Finite ι] (e : ι → ℝ) :
     HasGaussianLaw (fun ω i => B ω (e i)) P := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   -- Restrict each half-line to the finitely many required observations.
   let sp : Finset ℝ≥0 := Finset.univ.image (fun i => (e i).toNNReal)

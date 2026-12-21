@@ -239,7 +239,7 @@ theorem measure_eq_of_compact_product_tests_provider
       intro ρ hρ
       apply measure_congr
       filter_upwards [hρ] with x hx
-      exact propext ⟨fun ho i hi => ⟨ho i hi, hx i⟩, fun ho i hi => (ho i hi).1⟩
+      exact ⟨fun ho i hi => ⟨ho i hi, hx i⟩, fun ho i hi => (ho i hi).1⟩
     rw [hrestrict μ hμ, hrestrict ν hν]
     apply le_antisymm
     · exact hle μ ν htest _ (fun i => (hO i).inter (hU i)) (fun i => inter_subset_right)
@@ -249,7 +249,8 @@ theorem measure_eq_of_compact_product_tests_provider
   apply ext_of_generate_finite (Set.pi univ '' Set.pi univ (fun _ : Fin n => {s : Set ℝ | IsOpen
     s}))
   · exact (generateFrom_eq_pi (fun _ => rfl)
-      (fun _ => ⟨fun _ => univ, fun _ => isOpen_univ, by simp only [iUnion_const]⟩)).symm
+      (fun _ => ⟨fun _ => univ, fun _ => by exact isOpen_univ,
+        by simp only [iUnion_const]⟩)).symm
   · exact IsPiSystem.pi (fun _ => isPiSystem_isOpen)
   · rintro _ ⟨O, hO, rfl⟩
     exact hrect O (fun i => hO i (mem_univ i))
@@ -424,7 +425,6 @@ theorem eq_prod_pi_of_compact_weighted_coordinate_laws_provider
         Measure.restrict_apply_univ, smul_apply, measure_univ, smul_eq_mul, mul_one,
         Measure.map_apply measurable_fst hA]
 
-
   have he := congrArg (fun ρ => ρ B) hs
   rw [Measure.map_apply measurable_snd hB,
     Measure.restrict_apply (measurable_snd hB), smul_apply, smul_eq_mul] at he
@@ -524,7 +524,9 @@ theorem eq_smul_gammaMeasure_iff_stein_provider
   · intro hstein
     -- A fixed nonnegative compact test determines the proportionality constant.
     obtain ⟨χ, hχ, hχpos, hχi, hχnz⟩ := exists_nonneg_compact_c1_integral_ne_zero
-      (gammaMeasure a r) (by intro hz; have hm := congrArg (fun μ : Measure ℝ => μ univ) hz;
+      (gammaMeasure a r) (by
+        intro hz
+        have hm := congrArg (fun μ : Measure ℝ => μ univ) hz
         simp at hm)
       (Ioi 0) isOpen_Ioi (gammaMeasure_ae_pos_provider a r ha hr)
     have hχν : Integrable χ ν := hχ.1.continuous.integrable_of_hasCompactSupport hχ.2.1

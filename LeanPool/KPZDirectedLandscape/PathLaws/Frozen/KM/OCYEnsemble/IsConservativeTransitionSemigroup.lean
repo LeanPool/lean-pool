@@ -8,15 +8,15 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
+public import Mathlib.Probability.Kernel.Composition.Comp
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.TodaState
 
 /-! # Is conservative transition semigroup -/
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Set
-open scoped NNReal ContDiff
+open ProbabilityTheory
+open scoped NNReal
 
 namespace PathLaws.Polymer.OCY
 

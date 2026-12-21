@@ -8,7 +8,6 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
 public import LeanPool.KPZDirectedLandscape.PathLaws.Brownian.IndependentCoordinates
 public import LeanPool.KPZDirectedLandscape.PathLaws.Brownian.MeasureTransport
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.DL.Headline.AirySheetCouplingIdentity
@@ -37,6 +36,8 @@ public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.HeadlineDyadicE
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.HeadlineDyadicExtensionWired
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.HeadlineLandscapeZeroDecayWired
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.HeadlineLandscapeDistantSeam
+
+import Mathlib.Tactic
 
 /-! # Directed landscape exists unique -/
 

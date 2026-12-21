@@ -141,9 +141,9 @@ theorem tendsto_detOneSub_rbmBiorthogonal_threshold (X0 : ℕ → ℝ) {t : ℝ}
         have hmono (M : ℕ) (hM : M ≤ N) : 1 / ((N : ℝ) + 1) ≤ 1 / ((M : ℝ) + 1) :=
           one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.succ_le_succ hM)
         refine ⟨?_, ?_⟩
-        · show p.2 ≤ a p.1 - 1 / ((N : ℝ) + 1)
+        · change p.2 ≤ a p.1 - 1 / ((N : ℝ) + 1)
           linarith [hmono Np (le_of_max_le_left hN)]
-        · show q.2 ≤ a q.1 - 1 / ((N : ℝ) + 1)
+        · change q.2 ≤ a q.1 - 1 / ((N : ℝ) + 1)
           linarith [hmono Nq (le_of_max_le_right hN)]
       exact tendsto_const_nhds.congr' (hev.mono fun N hN => by
         change K' p q = tlCutKernel (D N) K' p q

@@ -37,10 +37,11 @@ open scoped Topology
 
 /-- Independence under a pushforward law equals independence of the composed functions. -/
 theorem indep_iIndepFun_map_iff {Ω Ω' ι : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
-    {μ : Measure Ω} [IsProbabilityMeasure μ] [Fintype ι] {β : ι → Type*}
+    {μ : Measure Ω} [IsProbabilityMeasure μ] [Finite ι] {β : ι → Type*}
     [∀ i, MeasurableSpace (β i)] {F : Ω → Ω'} (hF : Measurable F) {f : ∀ i, Ω' → β i}
     (hf : ∀ i, Measurable (f i)) :
     iIndepFun f (μ.map F) ↔ iIndepFun (fun i ω => f i (F ω)) μ := by
+  let : Fintype ι := Fintype.ofFinite ι
   rw [iIndepFun_iff_map_fun_eq_pi_map (fun i => (hf i).aemeasurable),
     iIndepFun_iff_map_fun_eq_pi_map (f := fun i ω => f i (F ω))
       (fun i => ((hf i).comp hF).aemeasurable),
@@ -51,7 +52,7 @@ theorem indep_iIndepFun_map_iff {Ω Ω' ι : Type*} [MeasurableSpace Ω] [Measur
 /-- Finitely many random variables that are eventually independent along a sequence stay
 independent in an almost-sure limit, for values in second-countable metrizable Borel spaces. -/
 theorem indep_iIndepFun_of_ae_tendsto {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    [IsProbabilityMeasure μ] [Fintype ι] {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
+    [IsProbabilityMeasure μ] [Finite ι] {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
     [∀ i, SecondCountableTopology (X i)] [∀ i, TopologicalSpace.MetrizableSpace (X i)]
     [∀ i, MeasurableSpace (X i)] [∀ i, BorelSpace (X i)]
     {Y : ℕ → ∀ i, Ω → X i} {Z : ∀ i, Ω → X i}

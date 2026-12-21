@@ -113,8 +113,8 @@ theorem airy_passage_summable_error {Ω : Type*} [MeasurableSpace Ω]
           _ ≤ _ := by gcongr; exact MeasureTheory.measure_union_le _ _
   -- Sum the union bound, using the six summable inputs.
   apply lt_of_le_of_lt (tsum_le_tsum hbound)
-  rw [ENNReal.tsum_add, ENNReal.tsum_add, ENNReal.tsum_add,
-    ENNReal.tsum_add, ENNReal.tsum_add]
+  rw [tsum_add, tsum_add, tsum_add,
+    tsum_add, tsum_add]
   exact ENNReal.add_lt_top.mpr ⟨ENNReal.add_lt_top.mpr ⟨ENNReal.add_lt_top.mpr
     ⟨ENNReal.add_lt_top.mpr ⟨ENNReal.add_lt_top.mpr ⟨hH, hR⟩, hRneg⟩, hX⟩, hXneg⟩, hcouple⟩
 

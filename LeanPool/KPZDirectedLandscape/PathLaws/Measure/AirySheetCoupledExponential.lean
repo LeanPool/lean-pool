@@ -28,7 +28,7 @@ theorem tendsto_exp_compactNorm_sub_of_stretched_tail
     (hlim : ∀ᵐ ω ∂μ, Tendsto (fun n => U n ω) atTop (𝓝 (V ω)))
     (K b : ℝ) (hK : 0 < K) (hb : 0 < b)
     (htail : ∀ n t, 0 < t →
-      μ {ω | t < ‖U n ω‖} ≤ ENNReal.ofReal (K * Real.exp (-b*t^((3 : ℝ)/2)))) :
+      μ {ω | t < ‖U n ω‖} ≤ ENNReal.ofReal (K * Real.exp (-b * t^((3 : ℝ) / 2)))) :
     ∃ a : ℝ, 1 < a ∧
       (∀ n, Integrable (fun ω => a ^ (‖U n ω - V ω‖ ^ ((3 : ℝ)/2))) μ) ∧
       Tendsto (fun n => ∫ ω, a ^ (‖U n ω - V ω‖ ^ ((3 : ℝ)/2)) ∂μ) atTop (𝓝 1) := by

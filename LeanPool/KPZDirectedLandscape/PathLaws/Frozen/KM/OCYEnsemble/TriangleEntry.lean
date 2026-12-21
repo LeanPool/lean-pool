@@ -8,16 +8,12 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.TodaState
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.TriangleCoordinates
 
 /-! # Triangle entry -/
 
 @[expose] public section
-
-open MeasureTheory ProbabilityTheory Set
-open scoped NNReal ContDiff
 
 namespace PathLaws.Polymer.OCY
 

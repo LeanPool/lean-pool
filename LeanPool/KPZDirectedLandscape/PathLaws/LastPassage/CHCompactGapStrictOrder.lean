@@ -8,7 +8,11 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import Mathlib.Tactic
 
 /-! Corwin–Hammond Proposition 3.5, equation (6), supplies the compact gap
 input used by Proposition 3.6. Lean derives the limiting strict order by

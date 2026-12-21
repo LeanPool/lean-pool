@@ -68,7 +68,7 @@ theorem paired_close_gap_transformed_entries {n : ℕ} {a c b δ : ℝ}
       HasDerivWithinAt (fun t => K₁ u t) (K₁₂ u v) (Set.Icc a c) v)
     (hb₁ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁ u v| ≤ b^2)
     (hb₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₂ u v| ≤ b^2)
-    (hb₁₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁₂ u v| ≤ b^3) :
+    (hb₁₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁₂ u v| ≤ b ^ 3) :
     ∀ p q, |(Matrix.blockDiagonal (fun _ : Fin n => closeGapTransform b δ) *
       pairedKernelMatrix x y K *
       (Matrix.blockDiagonal (fun _ : Fin n => closeGapTransform b δ))ᵀ) p q| ≤ b := by
@@ -175,7 +175,7 @@ theorem paired_close_gap_kernel_det_bound {n : ℕ} {a c b δ : ℝ}
       HasDerivWithinAt (fun t => K₁ u t) (K₁₂ u v) (Set.Icc a c) v)
     (hb₁ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁ u v| ≤ b^2)
     (hb₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₂ u v| ≤ b^2)
-    (hb₁₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁₂ u v| ≤ b^3) :
+    (hb₁₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁₂ u v| ≤ b ^ 3) :
     |(pairedKernelMatrix x y K).det| ≤
       (b * δ) ^ (2 * n) * (Real.sqrt (2 * n) * b) ^ (2 * n) := by
   -- The mean-value bounds control every entry of the transformed kernel matrix.

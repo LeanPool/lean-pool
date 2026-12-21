@@ -8,16 +8,12 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.EnsemblePaths
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.ElementaryTransform
 
 /-! # Transform steps -/
 
 @[expose] public section
-
-open MeasureTheory ProbabilityTheory Set
-open scoped NNReal ContDiff
 
 namespace PathLaws.Polymer.OCY
 

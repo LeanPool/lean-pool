@@ -246,8 +246,8 @@ private theorem pitman_bottom (f g h : NonnegativePath)
         (adjacentPitmanSecond g h) := by
   -- Reverse and negate the three paths, and apply the top-coordinate identity.
   have htop := pitman_top (-h) (-g) (-f) (by simp [hh]) (by simp [hg]) (by simp [hf])
-  rw [reverse_first, reverse_second, reverse_first, reverse_first, reverse_first, reverse_first] at
-    htop
+  rw [reverse_first, reverse_second, reverse_first, reverse_first, reverse_first,
+    reverse_first] at htop
   exact neg_injective htop.symm
 
 private theorem pitman_middle (f g h : NonnegativePath)

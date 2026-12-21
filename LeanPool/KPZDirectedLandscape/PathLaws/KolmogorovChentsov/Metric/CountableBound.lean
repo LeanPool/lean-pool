@@ -89,8 +89,8 @@ by
     _ ≤ ∫⁻ ω, ⨆ F, f F ω ∂μ := lintegral_mono hpoint
     _ = ⨆ F, ∫⁻ ω, f F ω ∂μ := lintegral_iSup_directed (fun F => (hf F).aemeasurable) hdir
     _ ≤ _ := by
-      refine iSup_le fun F => ?_
-      let J : Finset Θ := F.map (Function.Embedding.subtype D)
+      refine iSup_le fun (F : Finset D) => ?_
+      let J : Finset Θ := F.map (Function.Embedding.subtype (fun x => x ∈ D))
       calc
         _ ≤ ∫⁻ ω, (⨆ (u : ↥J) (v : ↥J) (_ : u ≠ v),
             ENNReal.ofReal (dist (X u ω) (X v ω) ^ ν / dist (u : Θ) v ^ (θ * ν))) ∂μ := by

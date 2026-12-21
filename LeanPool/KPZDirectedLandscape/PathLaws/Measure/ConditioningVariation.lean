@@ -62,17 +62,17 @@ theorem totalVariation_cond_sub_div_two_eq_compl
   have hsG : ‖s G‖ₑ = Q Gᶜ := by
     rw [show s G = (Q[|G] G).toReal - (Q G).toReal by
       simp [s, Measure.toSignedMeasure_sub_apply hG, measureReal_def]]
-    rw [hself, ENNReal.toReal_one, Real.enorm_eq_ofReal_abs]
+    rw [hself, ENNReal.toReal_one, Real.eNorm_eq_ofReal_abs]
     rw [abs_of_nonneg (by linarith [(show 0 ≤ (Q Gᶜ).toReal from ENNReal.toReal_nonneg)])]
     rw [show 1 - (Q G).toReal = (Q Gᶜ).toReal by linarith]
     exact ENNReal.ofReal_toReal (measure_ne_top _ _)
   have hsGc : ‖s Gᶜ‖ₑ = Q Gᶜ := by
     rw [show s Gᶜ = (Q[|G] Gᶜ).toReal - (Q Gᶜ).toReal by
       simp [s, Measure.toSignedMeasure_sub_apply hG.compl, measureReal_def]]
-    simp [hcomp, Real.enorm_eq_ofReal_abs, ENNReal.ofReal_toReal (measure_ne_top _ _)]
+    simp [hcomp, Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_toReal (measure_ne_top _ _)]
   -- Add the variation bounds on the two disjoint pieces of the whole space.
   have hl : 2 * Q Gᶜ ≤ s.variation univ := by
-    have h := add_le_add (s.enorm_measure_le_variation G) (s.enorm_measure_le_variation Gᶜ)
+    have h := add_le_add (s.eNorm_measure_le_variation G) (s.eNorm_measure_le_variation Gᶜ)
     rw [hsG, hsGc, ← measure_union disjoint_compl_right hG.compl, union_compl_self] at h
     simpa [two_mul] using h
   apply le_antisymm hu

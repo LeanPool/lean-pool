@@ -177,7 +177,7 @@ theorem covariance_properties_provider :
     exact zero_ne_one hm
   have hpos : 0 < φ.covariance ε 0 := by
     rw [hzero]
-    exact (hs.continuous.mul hs.continuous).integral_pos_of_hasCompactSupport_nonneg_nonzero
+    exact (hs.continuous.mul hs.continuous).integral_pos_of_hasCompactSupport_nonneg_ne_zero
       (hcs.mul_right) (fun x => mul_self_nonneg _) (mul_ne_zero hx hx)
   exact ⟨hsm, hev, hnn, hts, hint, hmass, hpos⟩
 

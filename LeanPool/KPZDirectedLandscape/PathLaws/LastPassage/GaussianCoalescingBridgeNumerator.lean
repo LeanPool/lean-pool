@@ -408,8 +408,8 @@ theorem gaussian_coalescing_bridge_numerator_l1 {n : ℕ} {s r : ℝ≥0}
   obtain ⟨N, _C, hN, hNpos, hNb, hNr⟩ := exists_bounded_spaced_gaussian_det_majorant (n := n) hr
   -- The product of one integrable majorant and the other bounded majorant is integrable.
   have hMN : Integrable (fun y => M y * N y) := hM.mul_bdd hN.aestronglyMeasurable
-    (Eventually.of_forall (fun y => by simpa only [Real.norm_eq_abs, abs_of_nonneg (hNpos y)] using
-      hNb y))
+    (Eventually.of_forall (fun y => by
+      simpa only [Real.norm_eq_abs, abs_of_nonneg (hNpos y)] using hNb y))
   have hsmall : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ε ∧ ε ≤ 1 := by
     filter_upwards [self_mem_nhdsWithin,
       (show ∀ᶠ ε : ℝ in 𝓝[>] 0, ε < 1 from

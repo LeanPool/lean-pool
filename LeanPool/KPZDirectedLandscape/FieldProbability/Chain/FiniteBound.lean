@@ -135,7 +135,7 @@ private theorem fieldPairSup_le_shell_sum {S Ω : Type*} [MetricSpace S]
   refine iSup_le fun x => iSup_le fun y => iSup_le fun hxy => ?_
   have hd : 0 < nndist x y := NNReal.coe_pos.mp (dist_pos.mpr hxy)
   obtain ⟨j, hj₁, hj₂⟩ := exists_fieldDyadicShell hd (hdiam x y)
-  refine le_trans ?_ (ENNReal.le_tsum j)
+  refine le_trans ?_ (le_tsum _ j)
   have hweight := NNReal.rpow_le_rpow_of_nonpos (fieldDyadicRadius_pos hΔ (j + 1))
     hj₁.le (neg_nonpos.mpr hb)
   rw [fieldPairMoment, div_eq_mul_inv, ← NNReal.rpow_neg, mul_comm, ENNReal.coe_mul]
@@ -161,7 +161,8 @@ private theorem lintegral_fieldPairSup_le_majorant {S Ω : Type*}
       tsum_le_tsum fun j => by
         rw [lintegral_const_mul _ (hFm j)]
         exact hFI j
-    _ = _ := by rw [ENNReal.coe_mul, ENNReal.coe_tsum hG, ← ENNReal.tsum_mul_left];
+    _ = _ := by
+      rw [ENNReal.coe_mul, ENNReal.coe_tsum hG, ← ENNReal.tsum_mul_left]
       simp only [ENNReal.coe_mul]
 
 /-- At each positive ambient diameter, one finite constant works for every finite subset and law. -/

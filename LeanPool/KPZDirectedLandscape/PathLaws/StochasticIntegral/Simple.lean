@@ -229,7 +229,6 @@ private theorem integral_time_cell [IsProbabilityMeasure P]
     simp only [A, Set.indicator_apply, mem_Ioc, max_lt_iff, le_min_iff]
     by_cases h₁ : l < z.1 <;> by_cases h₂ : z.1 ≤ r <;>
       by_cases h₃ : s < z.1 <;> by_cases h₄ : z.1 ≤ t <;> simp [h₁, h₂, h₃, h₄]
-
   rw [heq]
   have hA : Integrable (A.indicator (fun _ => (1 : ℝ)))
       (Measure.map Real.toNNReal (volume.restrict (Icc (0 : ℝ) (u : ℝ)))) :=
@@ -306,8 +305,9 @@ private theorem memLp_time_cell [IsProbabilityMeasure P]
     (volume.restrict (Icc (0 : ℝ) (u : ℝ))))
   change MemLp (fun z : ℝ≥0 × Ω => if l < z.1 ∧ z.1 ≤ r then ξ z.2 else 0) 2
     ((Measure.map Real.toNNReal (volume.restrict (Icc (0 : ℝ) (u : ℝ)))).prod P)
-  convert hc.indicator ((measurableSet_Ioc : MeasurableSet (Ioc l r)).preimage measurable_fst) using
-    1
+  have hIoc : MeasurableSet (Prod.fst ⁻¹' Ioc l r : Set (ℝ≥0 × Ω)) :=
+    measurableSet_Ioc.preimage measurable_fst
+  convert hc.indicator hIoc.nullMeasurableSet using 1
   ext z
   simp only [Set.indicator_apply, mem_preimage, mem_Ioc]
 

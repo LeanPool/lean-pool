@@ -8,14 +8,14 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Instances.NNReal.Lemmas
 
 /-! # Input paths -/
 
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory Set
-open scoped NNReal ContDiff
+open scoped NNReal
 
 namespace PathLaws.Polymer.OCY
 

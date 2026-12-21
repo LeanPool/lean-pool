@@ -92,7 +92,7 @@ private theorem proposalKernel_stochastic {A Q : Type*} [Fintype A] [DecidableEq
     rw [Finset.sum_comm]
     simp [Fintype.card_ne_zero]
 
-private theorem proposalKernel_compatible {A B Q : Type*} [Fintype A] [Fintype B]
+private theorem proposalKernel_compatible {A B Q : Type*} [Fintype A]
     [Fintype Q] [DecidableEq A] [DecidableEq B] (f : A → Q → A)
     (g : B → Q → B) (π : A → B) (h : ∀ x q, π (f x q) = g (π x) q)
     (x : A) (y : B) :

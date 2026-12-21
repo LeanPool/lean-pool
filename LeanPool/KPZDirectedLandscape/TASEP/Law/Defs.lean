@@ -39,7 +39,7 @@ instance (N : ℕ) [Nonempty (Fin N)] : IsProbabilityMeasure (attemptLabelMeasur
   simp only [Set.mem_univ, Finset.filter_true, Finset.card_univ, Fintype.card_fin]
   have hN : 0 < N := by
     simpa only [Fintype.card_fin] using (Fintype.card_pos (α := Fin N))
-  exact ENNReal.div_self (by exact_mod_cast hN.ne') ENNReal.natCast_ne_top
+  exact ENNReal.div_self (by exact_mod_cast hN.ne') (ENNReal.natCast_ne_top N)
 
 open Classical in
 /-- The transition law obtained by superposing the labelled attempt clocks. -/

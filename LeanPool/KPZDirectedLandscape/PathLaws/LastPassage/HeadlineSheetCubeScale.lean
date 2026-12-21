@@ -8,7 +8,9 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
-public import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+import Mathlib.Tactic.Positivity
 
 /-! # Headline sheet cube scale -/
 

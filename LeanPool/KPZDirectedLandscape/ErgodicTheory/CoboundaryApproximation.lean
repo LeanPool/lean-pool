@@ -245,7 +245,7 @@ theorem integral_abs_le_L2_norm [IsProbabilityMeasure μ] (v : Lp ℝ 2 μ) :
     ((Lp.memLp v).mono_exponent (by norm_num))).abs, ?_⟩
   -- Compare exponents one and two before passing to real norms.
   simp_rw [← Real.norm_eq_abs]
-  rw [integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable v),
+  rw [integral_norm_eq_lintegral_eNorm (Lp.aestronglyMeasurable v),
     ← eLpNorm_one_eq_lintegral_eNorm (Lp.aestronglyMeasurable v), Lp.norm_def]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top v)
     (eLpNorm_le_eLpNorm_of_exponent_le (by norm_num : (1 : ℝ≥0∞) ≤ 2))
