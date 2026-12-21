@@ -301,8 +301,7 @@ theorem sweep_stage (hu : 3 ≤ u) (hw : 2 * E.scheme.ℓ ≤ u) (hl : E.sweepTa
   have h := update (m := E.scheme.m) (d := E.scheme.d) (h := E.scheme.h)
     (A := A) (D := A) id E.scheme.scalar hu (by simpa [A, two_mul] using hw) hl
   have keep (X : Format) := Action.of_map (Map.circuit (L := L) hu (Circuit.id F X))
-  have k := (h.par (keep E.extra)).par (keep E.payload)
-  simp only [mul_one] at k
+  have k := (h.par_unweighted_right (keep E.extra)).par_unweighted_right (keep E.payload)
   refine Transforms.of_action (X := E.snapshot) (Y := E.sweep.snapshot) (fun i => i)
     (fun i => Fmt.weight E.scheme.scalar (E.rows i)) _ _ k ?_ ?_ ?_
   · exact fun i a b => (E.presents i).sweep_eval a b
