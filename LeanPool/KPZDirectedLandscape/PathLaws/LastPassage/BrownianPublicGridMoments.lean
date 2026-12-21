@@ -117,7 +117,7 @@ theorem stretched_exponential_eLpNorm_bound
     congr 1
     apply lintegral_congr
     intro ω
-    rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg (hX0 ω),
+    rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg (hX0 ω),
       ENNReal.ofReal_rpow_of_nonneg (hX0 ω) hp.le]
   have hnorm : eLpNorm X (ENNReal.ofReal p) μ ≤
       (∫⁻ a in Ioi (0 : ℝ), ENNReal.ofReal
@@ -186,7 +186,7 @@ theorem stretched_exponential_scaled_eLpNorm_bound
       rw [← hnormX, ← he]
       have hs := eLpNorm_const_smul r Z (ENNReal.ofReal p) μ
       change eLpNorm (fun ω => r * Z ω) (ENNReal.ofReal p) μ = _ at hs
-      rw [hs, Real.enorm_eq_ofReal_abs, abs_of_nonneg hr]
+      rw [hs, Real.eNorm_eq_ofReal_abs, abs_of_nonneg hr]
       simpa only [mul_comm] using mul_le_mul_left hnorm (ENNReal.ofReal r)
     exact ⟨(memLp_norm_iff hX.aestronglyMeasurable).mp (by simpa only [Real.norm_eq_abs] using hm),
       hbound⟩
@@ -204,7 +204,7 @@ theorem memLp_absolute_moment {Ω : Type*} [MeasurableSpace Ω]
       ∫⁻ ω, ‖X ω‖ₑ ^ p ∂μ := by
     apply lintegral_congr
     intro ω
-    rw [Real.enorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) hp.le]
+    rw [Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_rpow_of_nonneg (abs_nonneg _) hp.le]
   -- The seminorm definition identifies the power integral exactly.
   have hn : (∫⁻ ω, ‖X ω‖ₑ ^ p ∂μ) = eLpNorm X (ENNReal.ofReal p) μ ^ p := by
     rw [eLpNorm_eq_eLpNorm' (ne_of_gt (ENNReal.ofReal_pos.mpr hp)) ENNReal.ofReal_ne_top

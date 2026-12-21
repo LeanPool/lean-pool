@@ -78,7 +78,7 @@ theorem point_error_le {n : ℕ} (M : R.Model 1 n) (β : PositiveReal)
     (k : Fin (n + 1)) {J : Set ℝ} {u : ℝ} (hu : u ∈ J) :
     ‖F (R.atTemperature M β) u k - L (R.atZero M) u k‖ₑ ≤
       R.uniformError M β k J := by
-  rw [Real.enorm_eq_ofReal_abs]
+  rw [Real.eNorm_eq_ofReal_abs]
   exact le_iSup_of_le ⟨u, hu⟩ le_rfl
 
 /-- An integrable compact error tending to zero gives pointwise convergence
@@ -174,7 +174,7 @@ theorem continuous_comp_tendstoInMeasure {Ω E D : Type*}
 /-- Finite independent vectors retain their independence in the probability
 limit, by factoring and taking limits of characteristic functions;
 Z, `eq:BLPP-product-transform`. -/
-theorem independent_limit {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
+theorem independent_limit {Ω ι : Type*} [MeasurableSpace Ω] [Finite ι]
     {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)]
     [∀ i, NormedSpace ℝ (E i)] [∀ i, CompleteSpace (E i)]
     [∀ i, MeasurableSpace (E i)] [∀ i, BorelSpace (E i)]
@@ -186,6 +186,7 @@ theorem independent_limit {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
     (hconv : ∀ i, TendstoInMeasure P (fun a => f a i) atTop (g i))
     (hind : ∀ a, iIndepFun (f a) P) : iIndepFun g P := by
   classical
+  let _ := Fintype.ofFinite ι
   -- The whole finite vector and each marginal have convergent transforms.
   have hjoint := pi_tendstoInMeasure P hconv
   apply (iIndepFun_iff_charFunDual_pi hg).2

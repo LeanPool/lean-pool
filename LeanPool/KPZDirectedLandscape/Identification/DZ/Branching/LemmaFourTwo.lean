@@ -100,8 +100,8 @@ theorem windowTwo_le : ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ {β : Type} [MeasurableS
   have hres : Measurable res := (ContinuousMap.continuous_restrict _).measurable
   -- The event as a set of (window, (b₁, b₂)).
   let U : Set (C(Icc (-1 : ℝ) 1, ℝ) × (C(ℝ, ℝ) × C(ℝ, ℝ))) :=
-    {q | res q.2.1 + q.1 ∈ {g : C(Icc (-1 : ℝ) 1, ℝ) | MapsTo g univ (Iio ε)} ∧
-      q.2.2 - q.2.1 ∈ belowOn (-1) 0 ε}
+    {q | res q.2.1 + q.1 ∈ {g : C(Icc (-1 : ℝ) 1, ℝ) | MapsTo g univ (Iio ε)}} ∩
+      {q | q.2.2 - q.2.1 ∈ belowOn (-1) 0 ε}
   have hU : MeasurableSet U := by
     refine MeasurableSet.inter ?_ ?_
     · have hadd : Measurable fun q : C(Icc (-1 : ℝ) 1, ℝ) × C(Icc (-1 : ℝ) 1, ℝ) => q.1 + q.2 :=

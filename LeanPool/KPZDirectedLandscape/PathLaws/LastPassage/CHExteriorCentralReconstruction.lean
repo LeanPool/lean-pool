@@ -111,8 +111,10 @@ theorem rowCells_compatible {n : ℕ} {s t T : ℝ} (hs : 0 < s) (hst : s < t)
   -- Equal cells agree; distinct cells overlap only at a cut.
   rcases x with ⟨x, hx⟩
   fin_cases i <;> fin_cases k <;> norm_num [cells, cellLeft, cellRight] at hi hk
-  all_goals simp only [rowCells] <;> dsimp only [Fin.cases, cellMap, ContinuousMap.comp_apply,
-    ContinuousMap.coe_mk, ContinuousMap.add_apply]
+  all_goals
+    simp only [rowCells]
+    dsimp only [Fin.cases, cellMap, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+      ContinuousMap.add_apply]
   all_goals have hq := q.2 j
   case «0».«1» =>
     have he : x = s := by linarith

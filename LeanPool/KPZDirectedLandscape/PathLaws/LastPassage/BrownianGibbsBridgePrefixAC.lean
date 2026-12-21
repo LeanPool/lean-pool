@@ -81,8 +81,8 @@ theorem map_centerPrefix_scaled_segment (v s : ℝ≥0) (x : ℝ) :
   apply Measure.map_congr
   filter_upwards [hz] with w hw
   ext u
-  simp only [Function.comp_apply]
-  exact hw
+  change x + w ⟨u.1, u.2.1⟩ - (x + w 0) = 0 + w ⟨u.1, u.2.1⟩
+  simp only [hw, add_zero, zero_add, add_sub_cancel_left]
 
 
 /-- The normalized restriction of independent endpoint bridges has centered prefix

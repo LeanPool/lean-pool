@@ -171,14 +171,14 @@ theorem brownian_entrance_density_measure_sqrt_scale (n : ℕ) (t : ℝ≥0) (ht
   change Measure.map f (μ.withDensity (ENNReal.ofReal (a ^ n) •
       ((fun y => ENNReal.ofReal (d t y)) ∘ f))) = _
   rw [withDensity_smul _ (hd.comp hf), Measure.map_smul, map_withDensity_comp μ f hf _ hd]
-  have hm := map_restrict_chamber_positive_pi_scale (n := n) a ha
-  change Measure.map f μ = _ at hm
-  rw [hm, withDensity_smul_measure, smul_smul,
-    ENNReal.ofReal_inv_of_pos (pow_pos ha n), ENNReal.mul_inv_cancel]
-  · simp only [one_smul]
-    rfl
-  · exact ne_of_gt (ENNReal.ofReal_pos.2 (pow_pos ha n))
-  · exact ENNReal.ofReal_ne_top
+  · have hm := map_restrict_chamber_positive_pi_scale (n := n) a ha
+    change Measure.map f μ = _ at hm
+    rw [hm, withDensity_smul_measure, smul_smul,
+      ENNReal.ofReal_inv_of_pos (pow_pos ha n), ENNReal.mul_inv_cancel]
+    · simp only [one_smul]
+      rfl
+    · exact ne_of_gt (ENNReal.ofReal_pos.2 (pow_pos ha n))
+    · exact ENNReal.ofReal_ne_top
   · exact hf.aemeasurable
 
 /-- Scaling by the square root of time sends the unit-time entrance measure

@@ -139,8 +139,8 @@ theorem measurable_snoc_history (n k : ℕ) :
   · simpa only [Fin.snoc_last] using
       (measurable_snd : Measurable (fun p : (Fin k → BrownianChamber n) ×
         BrownianChamber n => p.2))
-  · simpa only [Fin.snoc_castSucc, Function.comp_def] using (measurable_pi_apply j).comp
-    measurable_fst
+  · simp only [Fin.snoc_castSucc]
+    exact (measurable_pi_apply j).comp measurable_fst
 
 /-- The successor law has the iterated integral formula from `Measure.compProd_apply`. -/
 theorem brownianChamberEntranceHistoryLaw_succ_apply (n : ℕ) (t : ℕ → ℝ≥0)

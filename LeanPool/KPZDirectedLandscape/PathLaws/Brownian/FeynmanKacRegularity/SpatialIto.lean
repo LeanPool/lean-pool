@@ -106,7 +106,7 @@ theorem brownian_spatial_ito_expectation {Ω ι : Type*} {mΩ : MeasurableSpace 
     hgen.integral_prod_right
   have htime : Ioc (⟨0, T.2⟩ : Iic T) ⟨T, le_rfl⟩ =ᵐ[occupationTimeMeasure T] univ := by
     filter_upwards [(occupationTimeMeasure T).ae_ne (⟨0, T.2⟩ : Iic T)] with u hu
-    exact propext ⟨fun _ => mem_univ _, fun _ =>
+    exact ⟨fun _ => mem_univ _, fun _ =>
       ⟨lt_of_le_of_ne (show (⟨0, T.2⟩ : Iic T) ≤ u from u.1.2) hu.symm, u.2⟩⟩
   -- Integrate the pathwise identity and remove the stochastic terms.
   have hpath : (fun ω => f (x + B ⟨T, le_rfl⟩ ω) - f x) =ᵐ[P]
@@ -453,7 +453,7 @@ theorem ito_integrating_factor_expectation {Ω ι : Type*} {mΩ : MeasurableSpac
   have hiD : Integrable (fun w => ∫ u, D u w ∂occupationTimeMeasure T) P := hgen.integral_prod_right
   have htime : Ioc (⟨0, T.2⟩ : Iic T) ⟨T, le_rfl⟩ =ᵐ[occupationTimeMeasure T] univ := by
     filter_upwards [(occupationTimeMeasure T).ae_ne (⟨0, T.2⟩ : Iic T)] with u hu
-    exact propext ⟨fun _ => mem_univ _, fun _ =>
+    exact ⟨fun _ => mem_univ _, fun _ =>
       ⟨lt_of_le_of_ne (show (⟨0, T.2⟩ : Iic T) ≤ u from u.1.2) hu.symm, u.2⟩⟩
   have hC0 (w : Ω) : C ⟨0, T.2⟩ w = 0 := by
     have he := (time_integral_restrictHorizon (⟨0, T.2⟩ : Iic T) (V w) (V w).continuous).2.2

@@ -143,8 +143,10 @@ theorem jump_after_first {m : ℕ} (γ : JumpTimes (m + 1)) (j : Fin (m + 1)) :
   · have hz : j = 0 := Fin.ext hj
     rw [hz, jump_zero, add_zero]
   · simp only [jump, hj, ↓reduceDIte]
-    have hi : (⟨j.val - 1, by omega⟩ : Fin m).succ = j := Fin.ext (by simp only [Fin.val_succ];
-      omega)
+    have hi : (⟨j.val - 1, by omega⟩ : Fin m).succ = j := by
+      apply Fin.ext
+      simp only [Fin.val_succ]
+      omega
     rw [hi]
     ring
 

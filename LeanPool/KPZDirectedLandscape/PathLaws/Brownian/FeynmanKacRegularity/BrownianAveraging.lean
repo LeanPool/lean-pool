@@ -139,14 +139,16 @@ identification in [BI-4.5]. -/
 theorem brownianPotentialProjection_apply {ι : Type*} [Fintype ι] (z : EuclideanSpace ℝ (Option ι))
   (i : ι) : brownianPotentialProjection z i = z (some i) := rfl
 private theorem contDiff_exp_eval {ι : Type*} [Fintype ι] (i : ι) :
-    ContDiff ℝ 2 (fun z : EuclideanSpace ℝ ι => Real.exp (z i)) :=
-  Real.contDiff_exp.comp (PiLp.proj 2 (fun _ : ι => ℝ) i).contDiff
+    ContDiff ℝ 2 (fun z : EuclideanSpace ℝ ι => Real.exp (z i)) := by
+  let coordinate : EuclideanSpace ℝ ι →L[ℝ] ℝ := PiLp.proj 2 (fun _ : ι => ℝ) i
+  exact Real.contDiff_exp.comp coordinate.contDiff
 
 /-- Multiply a smooth time-dependent test by the exponential of an extra finite-variation
 coordinate. This is the density test of [BI-4.5]. -/
 noncomputable def C12Function.withPotentialCoordinate {ι : Type*} [Fintype ι] {T : ℝ≥0} (F :
   C12Function ι T) : C12Function (Option ι) T := (F.compLinear brownianPotentialProjection).mul
-    (C12Function.ofSpatial T _ (by exact contDiff_exp_eval (none : Option ι)))
+    (C12Function.ofSpatial T (fun z : EuclideanSpace ℝ (Option ι) => Real.exp (z none)) (by
+      exact contDiff_exp_eval (none : Option ι)))
 /-- The lifted test is the literal potential exponential times the partition test, as used in
 [BI-4.5]. -/
 theorem C12Function.withPotentialCoordinate_apply {ι : Type*} [Fintype ι] {T : ℝ≥0} (F : C12Function
@@ -341,9 +343,10 @@ theorem C12Function.withPotentialCoordinate_gradient_none {ι : Type*} [Fintype 
   simp only [PiLp.single_apply, ite_true, map_zero, mul_zero, add_zero, mul_one,
     C12Function.withPotentialCoordinate_apply]
 
-private theorem hessian_translate {ι : Type*} (f : EuclideanSpace ℝ ι → ℝ) (x z :
+private theorem hessian_translate {ι : Type*} [Finite ι] (f : EuclideanSpace ℝ ι → ℝ) (x z :
   EuclideanSpace ℝ ι) :
     fderiv ℝ (fderiv ℝ (fun y => f (x + y))) z = fderiv ℝ (fderiv ℝ f) (x + z) := by
+  let _ := Fintype.ofFinite ι
   have he : fderiv ℝ (fun y => f (x + y)) = fun y => fderiv ℝ f (x + y) :=
     funext fun y => fderiv_comp_add_left (𝕜 := ℝ) (f := f) (x := y) x
   rw [he]

@@ -318,7 +318,8 @@ theorem tendsto_spaced_doob_endpoint_min {n : ℕ} (s : ℝ≥0) (hs : 0 < s) :
   let μ := brownianChamberEntranceMeasure n s
   let : IsProbabilityMeasure μ := brownianChamberEntranceMeasure_isProbabilityMeasure n s hs
   let : Filter.NeBot (comap (Subtype.val : {ε : ℝ // 0 < ε} → ℝ)
-      (𝓝[>] (0 : ℝ))) := comap_coe_neBot_of_le_principal inf_le_right
+      (𝓝[>] (0 : ℝ))) :=
+    comap_coe_neBot_of_le_principal (s := Set.Ioi (0 : ℝ)) (l := 𝓝[>] (0 : ℝ)) inf_le_right
   -- Each bounded endpoint test is measurable and lies between zero and one.
   have hv : Continuous (fun y : Fin n → ℝ => (Matrix.vandermonde y).det) := by
     apply Continuous.matrix_det

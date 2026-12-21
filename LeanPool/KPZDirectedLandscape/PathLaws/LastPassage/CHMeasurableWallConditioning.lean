@@ -24,7 +24,7 @@ namespace PathLaws.DL
 /-- Compact-time strict row order is measurable: each continuous pairwise gap
 has a positive uniform minimum. Source: Corwin–Hammond Definition 2.3. -/
 theorem measurableSet_compact_strict_row_order {T : ℝ≥0}
-    {ι : Type*} [Fintype ι] [LinearOrder ι] (S : Set (Icc (0 : ℝ) (T : ℝ))) (hS : IsCompact S) :
+    {ι : Type*} [Finite ι] [LinearOrder ι] (S : Set (Icc (0 : ℝ) (T : ℝ))) (hS : IsCompact S) :
     MeasurableSet {p : ι → C(Icc (0 : ℝ) (T : ℝ), ℝ) | ∀ t ∈ S, StrictMono (fun i => p i t)} := by
   classical
   have heq : {p : ι → C(Icc (0 : ℝ) (T : ℝ), ℝ) | ∀ t ∈ S, StrictMono (fun i => p i t)} =
@@ -92,7 +92,7 @@ theorem ch_bridge_product_measurable_wall_conditioning (T : ℝ≥0) (hT : (0 : 
   have hrow := (measurePreserving_eval ν 0).quasiMeasurePreserving.ae hscalar
   have hAB : A =ᵐ[μ] B := by
     filter_upwards [hrow] with p hp
-    exact propext (and_congr_right fun _ => Iff.of_eq hp)
+    exact and_congr_right fun _ => hp
   have hA : NullMeasurableSet A μ := hB.nullMeasurableSet.congr hAB.symm
   -- The whole-interval event above the continuous majorant lies inside A.
   have hpos : 0 < μ A := by

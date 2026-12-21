@@ -569,8 +569,9 @@ theorem martingale_density_component {Ω ι : Type*} {mΩ : MeasurableSpace Ω} 
   have hsum (S : Finset ι) : Martingale (fun u ω => ∑ i ∈ S, (JP i u ω + JQ i u ω))
     (finiteHorizonFiltration ℱ T) P := by
     induction S using Finset.induction_on with
-    | empty => simpa only [Finset.sum_empty] using martingale_const (finiteHorizonFiltration ℱ T) P
-      (0 : ℝ)
+    | empty =>
+      simpa only [Finset.sum_empty] using
+        martingale_const (finiteHorizonFiltration ℱ T) P (0 : ℝ)
     | @insert i S hi hs =>
       simpa only [Finset.sum_insert hi, Pi.add_def] using ((hP i).martingale_provider.1.add (hQ
         i).martingale_provider.1).add hs

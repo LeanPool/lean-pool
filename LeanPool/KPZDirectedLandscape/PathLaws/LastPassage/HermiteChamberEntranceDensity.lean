@@ -76,7 +76,7 @@ theorem hermiteMode_orthonormal (m n : ℕ) :
     nlinarith [hs]
   · simp
 
- /-- The equal-time kernel determinant is the square of the mode determinant,
+/-- The equal-time kernel determinant is the square of the mode determinant,
 by `Matrix.det_mul` and `Matrix.det_transpose`, for the equal-time kernel in
 Adler–van Moerbeke §7. -/
 theorem hermiteKernel_det_eq_sq (n : ℕ) (y : Fin n → ℝ) :
@@ -92,7 +92,7 @@ theorem hermiteKernel_det_eq_sq (n : ℕ) (y : Fin n → ℝ) :
   rw [h, Matrix.det_mul, Matrix.det_transpose, pow_two]
   rfl
 
- /-- The Hermite mode determinant has Vandermonde form, by
+/-- The Hermite mode determinant has Vandermonde form, by
 `Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde` and
 `Polynomial.hermite_monic`. -/
 theorem hermiteMode_det (n : ℕ) (y : Fin n → ℝ) :

@@ -367,7 +367,6 @@ theorem equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
       ENNReal.toReal_ofReal hgap, ENNReal.toReal_ofReal hgapx, smul_eq_mul]
     dsimp [A, G, U]
     ring
-
   -- The density theorem transfers integrability and the integral together.
   refine ⟨hf, ?_, ?_⟩
   · exact ((integrable_withDensity_iff_integrable_smul' hd htop).1 hf').congr hpoint
@@ -415,7 +414,6 @@ theorem brownianChamberDoobPathLaw_test {n : ℕ} (T : ℝ≥0)
     have hy : StrictMono (brownianChamberEndpoint T p) := hp ⟨T, T.2, le_rfl⟩
     rw [ENNReal.toReal_ofReal (div_nonneg (vandermonde_det_pos_of_strictMono _ hy).le
       (vandermonde_det_pos_of_strictMono _ x.2).le), smul_eq_mul, mul_comm]
-
   -- The finite Doob density transfers both integrability and the integral.
   have ht : ∀ᵐ p ∂((brownianChamberPathsKernel n T x.1).restrict (brownianChamberSurvival T)),
       ENNReal.ofReal ((Matrix.vandermonde (brownianChamberEndpoint T p)).det / (Matrix.vandermonde
@@ -550,7 +548,6 @@ theorem tendsto_equispaced_drift_conditioned_prefix_test {n : ℕ} (T : ℝ≥0)
       · filter_upwards [] with p
         exact (tendsto_const_nhds.mul (tendsto_equispaced_drift_terminal_weight T x.2
           (brownianChamberEndpoint T p)))
-
     rw [(brownianChamberDoobPathLaw_test T x f hd).2.2]
     refine hw.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with r hr

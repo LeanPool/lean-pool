@@ -25,7 +25,7 @@ private def shiftTime {a b c d : ℝ} (e : ℝ) (ha : e + a = c) (hb : e + b = d
 private def shiftPath {a b c d : ℝ} (e : ℝ) (ha : e + a = c) (hb : e + b = d)
     (p : C(Icc c d, ℝ)) : C(Icc a b, ℝ) := p.comp (shiftTime e ha hb)
 
-private theorem measurable_shiftPath {a b c d : ℝ} (e : ℝ) (ha : e+a=c) (hb : e+b=d) :
+private theorem measurable_shiftPath {a b c d : ℝ} (e : ℝ) (ha : e + a = c) (hb : e + b = d) :
     Measurable (shiftPath e ha hb) := by
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
@@ -33,7 +33,7 @@ private theorem measurable_shiftPath {a b c d : ℝ} (e : ℝ) (ha : e+a=c) (hb 
 
 -- Unit affine rescaling translates a bridge without changing its endpoint heights.
 private theorem map_shiftPath {a b c d : ℝ} (hab : a < b) (hcd : c < d)
-    (e : ℝ) (ha : e+a=c) (hb : e+b=d) (x y : ℝ) :
+    (e : ℝ) (ha : e + a = c) (hb : e + b = d) (x y : ℝ) :
     (brownianBridgeLaw hcd x y standardWienerPathLaw : Measure C(Icc c d, ℝ)).map
       (shiftPath e ha hb) = brownianBridgeLaw hab x y standardWienerPathLaw := by
   have ha' : e + (1 : NNReal) * a = c := by simpa only [NNReal.coe_one, one_mul] using ha
@@ -66,14 +66,14 @@ theorem ch_physical_central_bridge_headroom (n : ℕ) (K : NNReal) (U d h : ℝ)
       (_hleast : ∀ u : ℝ → ℝ, ConcaveOn ℝ (Icc 0 T) u →
         (∀ t ∈ Icc 0 T, f t ≤ u t) → ∀ t ∈ Icc 0 T, g t ≤ u t)
       (_hLip : LipschitzWith K (fun t : Icc 0 T => g t))
-      (x y : Fin (n+1) → ℝ)
+      (x y : Fin (n + 1) → ℝ)
       (_hx : ∀ i : Fin n, d ≤ x i.succ - x i.castSucc)
       (_hy : ∀ i : Fin n, d ≤ y i.succ - y i.castSucc)
       (_hx0 : f 0 + K + h ≤ x 0) (_hy0 : f T + K + h ≤ y 0),
-      let hcuts : (1 : ℝ) < T-1 := by linarith
+      let hcuts : (1 : ℝ) < T - 1 := by linarith
       c ≤ (Measure.pi fun i => (brownianBridgeLaw hcuts (x i) (y i)
-        standardWienerPathLaw : Measure C(Icc (1 : ℝ) (T-1), ℝ))).real
-        {P | (∀ t, StrictMono (fun i => P i t)) ∧ ∀ t : Icc (1 : ℝ) (T-1), f t < P 0 t} := by
+        standardWienerPathLaw : Measure C(Icc (1 : ℝ) (T - 1), ℝ))).real
+        {P | (∀ t, StrictMono (fun i => P i t)) ∧ ∀ t : Icc (1 : ℝ) (T - 1), f t < P 0 t} := by
   classical
   obtain ⟨c, hc, hb⟩ := ch_central_bridge_headroom n K U d h K.coe_nonneg (by linarith) hd hh
   refine ⟨c, hc, ?_⟩
@@ -85,7 +85,7 @@ theorem ch_physical_central_bridge_headroom (n : ℕ) (K : NNReal) (U d h : ℝ)
   have hDlo : 1 ≤ (D : ℝ) := by rw [hDe]; linarith
   have hDhi : (D : ℝ) ≤ U := by rw [hDe]; linarith
   have ha : (1 : ℝ) + 0 = 1 := by ring
-  have hb' : (1 : ℝ) + (D : ℝ) = T-1 := by rw [hDe]; ring
+  have hb' : (1 : ℝ) + (D : ℝ) = T - 1 := by rw [hDe]; ring
   let s := shiftTime 1 ha hb'
   let F : Icc (0 : ℝ) (D : ℝ) → ℝ := fun t => f (s t)
   have hL : ∀ t, F t ≤ x 0 - h + K * (t : ℝ) := by
@@ -112,21 +112,35 @@ theorem ch_physical_central_bridge_headroom (n : ℕ) (K : NNReal) (U d h : ℝ)
   -- Translate each row by a measurable equivalence, preserving the bridge law.
   let sh := shiftPath 1 ha hb'
   let shInv := shiftPath (-1) (by norm_num : -(1 : ℝ) + 1 = 0)
-    (by rw [hDe]; linarith : -1 + (T-1) = (D : ℝ))
-  let e : (Fin (n+1) → C(Icc (1 : ℝ) (T-1), ℝ)) ≃ᵐ
-      (Fin (n+1) → C(Icc (0 : ℝ) (D : ℝ), ℝ)) :=
+    (by rw [hDe]; linarith : -1 + (T - 1) = (D : ℝ))
+  let e : (Fin (n + 1) → C(Icc (1 : ℝ) (T - 1), ℝ)) ≃ᵐ
+      (Fin (n + 1) → C(Icc (0 : ℝ) (D : ℝ), ℝ)) :=
     { toFun := fun P i => sh (P i)
       invFun := fun P i => shInv (P i)
-      left_inv := by intro P; funext i; ext t; change P i _ = P i _; congr 1; apply Subtype.ext;
-        dsimp [sh, shInv, shiftPath, shiftTime]; ring
-      right_inv := by intro P; funext i; ext t; change P i _ = P i _; congr 1; apply Subtype.ext;
-        dsimp [sh, shInv, shiftPath, shiftTime]; ring
+      left_inv := by
+        intro P
+        funext i
+        ext t
+        change P i _ = P i _
+        congr 1
+        apply Subtype.ext
+        dsimp [sh, shInv, shiftPath, shiftTime]
+        ring
+      right_inv := by
+        intro P
+        funext i
+        ext t
+        change P i _ = P i _
+        congr 1
+        apply Subtype.ext
+        dsimp [sh, shInv, shiftPath, shiftTime]
+        ring
       measurable_toFun := Measurable.of_eval fun i => (measurable_shiftPath 1 ha hb').comp
         (measurable_pi_apply i)
       measurable_invFun := Measurable.of_eval fun i => (measurable_shiftPath _ _ _).comp
         (measurable_pi_apply i) }
   have hmap : (Measure.pi fun i => (brownianBridgeLaw hcuts (x i) (y i) standardWienerPathLaw :
-    Measure C(Icc (1 : ℝ) (T-1), ℝ))).map e =
+    Measure C(Icc (1 : ℝ) (T - 1), ℝ))).map e =
       Measure.pi (fun i => (brownianBridgeLaw hD (x i) (y i) standardWienerPathLaw : Measure C(Icc
         (0 : ℝ) (D : ℝ), ℝ))) := by
     change (Measure.pi _).map (fun P i => sh (P i)) = _
@@ -134,7 +148,7 @@ theorem ch_physical_central_bridge_headroom (n : ℕ) (K : NNReal) (U d h : ℝ)
     congr 1; funext i; exact map_shiftPath hD hcuts 1 ha hb' (x i) (y i)
   -- Both closed endpoints and the literal strict wall event are preserved.
   have hevent : e ⁻¹' {P | (∀ t, StrictMono (fun i => P i t)) ∧ ∀ t, F t < P 0 t} =
-      {P | (∀ t, StrictMono (fun i => P i t)) ∧ ∀ t : Icc (1 : ℝ) (T-1), f t < P 0 t} := by
+      {P | (∀ t, StrictMono (fun i => P i t)) ∧ ∀ t : Icc (1 : ℝ) (T - 1), f t < P 0 t} := by
     ext P
     constructor
     · rintro ⟨ho, hw⟩

@@ -144,7 +144,7 @@ private theorem measureReal_tv_le {E : Type*} [MeasurableSpace E] (A B : Measure
     (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)).1 h
   have he := (B.toSignedMeasure - A.toSignedMeasure).enorm_measure_le_variation S
   rw [← SignedMeasure.totalVariation_eq_variation, Measure.toSignedMeasure_sub_apply hS,
-    Real.enorm_eq_ofReal_abs] at he
+    Real.eNorm_eq_ofReal_abs] at he
   have hh := he.trans ((measure_mono (subset_univ S)).trans ht)
   rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by norm_num, ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ)
     ≤ 2),
