@@ -43,104 +43,32 @@ def partsRootDecisionNodes : Array (Array PartsRootNode) := #[
   partsRootDecisionChunk15,
 ]
 
-private abbrev PartsRootCheckpoint := Option (List PartsAssignment × Nat)
-
-private def partsRootCheckpointChild (checkpoint : PartsRootCheckpoint) (color : Fin 4) :
-    PartsRootCheckpoint := do
-  let (path, index) ← checkpoint
-  let .branch vertex children ← partsRootNodeAt partsRootDecisionNodes index | none
-  let child ← partsRootChild children color
-  return (⟨vertex, color⟩ :: path, child)
-
-private def partsRootCheckpointVerifiesB (fuel : Nat) (checkpoint : PartsRootCheckpoint) : Bool :=
-  match checkpoint with
-  | none => false
-  | some (path, index) => PartsRootVerifiesNodeB partsRootDecisionNodes fuel path index
-
-private def partsRootCheckpointBlocksB (checkpoint : PartsRootCheckpoint) (color : Fin 4) : Bool :=
-  match checkpoint with
-  | some (path, index) =>
-    match partsRootNodeAt partsRootDecisionNodes index with
-    | some (.branch vertex _) => PartsBlocksB path vertex color
-    | _ => false
-  | none => false
-
-private theorem partsRootCheckpointVerifies_split {fuel : Nat} {checkpoint : PartsRootCheckpoint}
-    (blockedZero : partsRootCheckpointBlocksB checkpoint 0 = true)
-    (blockedThree : partsRootCheckpointBlocksB checkpoint 3 = true)
-    (colorOne : partsRootCheckpointVerifiesB fuel (partsRootCheckpointChild checkpoint 1) = true)
-    (colorTwo : partsRootCheckpointVerifiesB fuel (partsRootCheckpointChild checkpoint 2) = true) :
-    partsRootCheckpointVerifiesB (fuel + 1) checkpoint = true := by
-  rcases checkpoint with _ | ⟨path, index⟩
-  · simp [partsRootCheckpointBlocksB] at blockedZero
-  cases node : partsRootNodeAt partsRootDecisionNodes index with
-  | none => simp [partsRootCheckpointBlocksB, node] at blockedZero
-  | some value =>
-    cases value with
-    | leaf => simp [partsRootCheckpointBlocksB, node] at blockedZero
-    | branch vertex children =>
-      have checkChild (color : Fin 4) :
-          partsRootCheckpointVerifiesB fuel
-              (partsRootCheckpointChild (some (path, index)) color) =
-            (match partsRootChild children color with
-            | none => false
-            | some child => PartsRootVerifiesNodeB partsRootDecisionNodes fuel
-                (⟨vertex, color⟩ :: path) child) := by
-        cases child : partsRootChild children color <;>
-          simp [partsRootCheckpointChild, partsRootCheckpointVerifiesB, node, child]
-      simp only [partsRootCheckpointBlocksB, node] at blockedZero blockedThree
-      rw [partsRootCheckpointVerifiesB, PartsRootVerifiesNodeB, node, List.all_eq_true]
-      intro color _
-      fin_cases color
-      · exact Bool.or_eq_true_iff.mpr (.inl blockedZero)
-      · exact Bool.or_eq_true_iff.mpr (.inr ((checkChild 1).symm.trans colorOne))
-      · exact Bool.or_eq_true_iff.mpr (.inr ((checkChild 2).symm.trans colorTwo))
-      · exact Bool.or_eq_true_iff.mpr (.inl blockedThree)
-
-private def partsRootCheckpoint : PartsRootCheckpoint := some (partsNormalizedRootPath, 0)
-
-private abbrev partsRootGrandchild (first second : Fin 4) : PartsRootCheckpoint :=
-  partsRootCheckpointChild (partsRootCheckpointChild partsRootCheckpoint first) second
-
--- The first two branch vertices both have colors 0 and 3 blocked. Check the
--- four resulting subtrees separately so their reduction caches are short-lived.
-private theorem partsRootColorsOneOne_verifies :
-    partsRootCheckpointVerifiesB 1022 (partsRootGrandchild 1 1) = true := by
-  decide +kernel
-
-private theorem partsRootColorsOneTwo_verifies :
-    partsRootCheckpointVerifiesB 1022 (partsRootGrandchild 1 2) = true := by
-  decide +kernel
-
-private theorem partsRootColorsTwoOne_verifies :
-    partsRootCheckpointVerifiesB 1022 (partsRootGrandchild 2 1) = true := by
-  decide +kernel
-
-private theorem partsRootColorsTwoTwo_verifies :
-    partsRootCheckpointVerifiesB 1022 (partsRootGrandchild 2 2) = true := by
-  decide +kernel
-
+-- Check each of the two root subtrees separately so the kernel can release
+-- the reduction cache after each check.
 private theorem partsRootColorOne_verifies :
-    partsRootCheckpointVerifiesB 1023 (partsRootCheckpointChild partsRootCheckpoint 1) = true := by
-  as_aux_lemma =>
-    exact partsRootCheckpointVerifies_split (fuel := 1022)
-      (checkpoint := partsRootCheckpointChild partsRootCheckpoint 1)
-      (by decide) (by decide) partsRootColorsOneOne_verifies partsRootColorsOneTwo_verifies
+    PartsRootVerifiesNodeB partsRootDecisionNodes 1023
+      (⟨210, 1⟩ :: partsNormalizedRootPath) 1 = true := by
+  decide +kernel
 
 private theorem partsRootColorTwo_verifies :
-    partsRootCheckpointVerifiesB 1023 (partsRootCheckpointChild partsRootCheckpoint 2) = true := by
-  as_aux_lemma =>
-    exact partsRootCheckpointVerifies_split (fuel := 1022)
-      (checkpoint := partsRootCheckpointChild partsRootCheckpoint 2)
-      (by decide) (by decide) partsRootColorsTwoOne_verifies partsRootColorsTwoTwo_verifies
+    PartsRootVerifiesNodeB partsRootDecisionNodes 1023
+      (⟨210, 2⟩ :: partsNormalizedRootPath) 512 = true := by
+  decide +kernel
 
 theorem partsRootDecision_verifies :
     PartsRootVerifiesNodeB partsRootDecisionNodes 1024
       partsNormalizedRootPath 0 = true := by
-  change partsRootCheckpointVerifiesB 1024 partsRootCheckpoint = true
   as_aux_lemma =>
-    exact partsRootCheckpointVerifies_split (fuel := 1023) (checkpoint := partsRootCheckpoint)
-      (by decide) (by decide) partsRootColorOne_verifies partsRootColorTwo_verifies
+    have rootNode : partsRootNodeAt partsRootDecisionNodes 0 =
+        some (.branch 210 ![0, 2, 513, 0]) := rfl
+    rw [PartsRootVerifiesNodeB, rootNode, List.all_eq_true]
+    intro color _
+    fin_cases color
+    -- The fixed assignments block colors 0 and 3 at the root.
+    · exact Bool.or_eq_true_iff.mpr (.inl (by decide))
+    · exact Bool.or_eq_true_iff.mpr (.inr partsRootColorOne_verifies)
+    · exact Bool.or_eq_true_iff.mpr (.inr partsRootColorTwo_verifies)
+    · exact Bool.or_eq_true_iff.mpr (.inl (by decide))
 
 /-- No proper coloring of the Parts graph extends the normalized fixed root. -/
 theorem no_parts_coloring_of_normalized_root {coloring : Fin 481 → Fin 4}
