@@ -348,7 +348,7 @@ theorem visit_exec (c : Config) (hJ : VS n m ofs tl rv W o c₀ c) (hd : c.nreg 
     rw [a14]; rfl
   unfold bVisit
   refine spec_seq ?_
-  exec_block
+  exec_known_block
   all_goals try (config_simp; (try simp only [hr1, hr2]); omega)
   config_simp
   rw [hr1] at *
@@ -359,7 +359,7 @@ theorem visit_exec (c : Config) (hJ : VS n m ofs tl rv W o c₀ c) (hd : c.nreg 
   · -- a new vertex
     refine spec_ifLtN_true (by config_simp; omega) ?_
     unfold bNew
-    exec_block
+    exec_known_block
     all_goals try (config_simp; omega)
     refine spec_instr (Exec.addN ‹_› _ _ _ (by config_simp; omega)) fun hw => ?_
     refine ⟨hJ.next_new hN hd hv hw (fun r hr => ?_) ?_ ?_ rfl ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -406,7 +406,7 @@ theorem deq_exec (c : Config) (hI : IS n m ofs tl rv W o c₀ c) (hlt : c.nreg 6
       ofs (qA n m c.nmem (c.nreg 63) + 1) := by
     rw [a2, a1, Nat.add_assoc]; exact hIn.ofs_eq _ (by omega)
   unfold bDeq
-  exec_block
+  exec_known_block
   all_goals try (config_simp; (try simp only [hq, hl]); first | exact hPW _ | omega)
   rw [hq] at *
   rw [hl] at *
@@ -544,7 +544,7 @@ theorem bStart_exec (hn : 1 ≤ n) (c : Config) (hc : WordsBounded W c) (hL : La
   obtain ⟨a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18,
     a19, a20, a21⟩ := hL
   unfold bStart
-  exec_block
+  exec_known_block
   all_goals try (config_simp; omega)
   have hmem : ∀ a, upd (upd (upd (upd c.nmem (c.nreg 114 + c.nreg 100) (c.nreg 101)) (c.nreg 115)
       (c.nreg 100)) (c.nreg 112) (c.nreg 100)) (c.nreg 113) (c.nreg 105) a =

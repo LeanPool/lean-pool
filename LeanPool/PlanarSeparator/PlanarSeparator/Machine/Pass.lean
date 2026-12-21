@@ -159,7 +159,7 @@ theorem childAdd_exec (ht : Tri k A T) (hS : SB k A T Fw W o c₀) (hall : c₀.
   have hmem := hC.mem
   unfold childAdd
   refine spec_seq ?_
-  exec_block
+  exec_known_block
   · rw [h5, hr19]; omega
   config_simp
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hTle with hT | hT
@@ -179,7 +179,7 @@ theorem childAdd_exec (ht : Tri k A T) (hS : SB k A T Fw W o c₀) (hall : c₀.
       have := hdone ic (by omega) (by omega) hic1; rwa [hqc] at this
     have hcv : childVal A T Ival (pd k c₀.nmem F) x = Ival (A x / 3) := by
       simp [childVal, hne, hT]
-    exec_block
+    exec_known_block
     · config_simp; simp only [hr19, hmem, hAm, h3, h10]; omega
     · config_simp; simp only [hr19, hmem, hAm, h3, h10]
       rw [show m (10 * k + A x / 3) = jv k m (A x / 3) from rfl, hJc, ← hcv]
@@ -298,7 +298,7 @@ theorem dpStep_exec (ht : Tri k A T) (hS : SB k A T Fw W o c₀) (hall : c₀.nr
       c c₁ k₁ ∧
       CI (k := k) (A := A) (T := T) (Fw := Fw) (W := W) (o := o) c₀ Ival c.nmem pos 0 c₁ ∧
       k₁ = 8 := by
-    exec_block
+    exec_known_block
     · config_simp; rw [h9]; omega
     · config_simp; rw [hq, h8]; omega
     · config_simp; rw [hq, h6]; omega
@@ -330,7 +330,7 @@ theorem dpStep_exec (ht : Tri k A T) (hS : SB k A T Fw W o c₀) (hall : c₀.nr
   obtain ⟨g0, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10⟩ := hC₄.regs
   obtain ⟨c₅, k₅, e₅, hD₅, h15, hk₅⟩ : ∃ c₅ k₅, Exec P W (block [.addN 20 10 16, .storeN 20 18])
       c₄ c₅ k₅ ∧ DI (k := k) (W := W) (o := o) c₀ Ival c₅ ∧ c₅.nreg 15 = pos ∧ k₅ = 2 := by
-    exec_block
+    exec_known_block
     · rw [g10, hC₄.r16]; omega
     refine ⟨⟨‹_›, cregs_of hC₄.regs fun r hr => ?_, ?_, fun a ha => ?_, ?_, ?_, ?_, ?_⟩, ?_, rfl⟩
     all_goals config_simp
@@ -411,7 +411,7 @@ theorem totW_exec (hW : 11 * k + ∑ f ∈ range k, Fw f + 4 ≤ W) (c₀ : Conf
   obtain ⟨c₁, k₁, e₁, hT₁, h25₁, hk₁⟩ :
       ∃ c₁ k₁, Exec P W (block [.copyN 25 0, .copyN 26 0]) c₀ c₁ k₁ ∧
       TI (k := k) (Fw := Fw) (W := W) c₀ c₁ ∧ c₁.nreg 25 = 0 ∧ k₁ = 2 := by
-    exec_block
+    exec_known_block
     refine ⟨⟨‹_›, fun r a b e f => ?_, rfl, rfl, ?_, ?_⟩, ?_, rfl⟩
     all_goals config_simp
     · simp only [upd_apply, e, f, ↓reduceIte]
@@ -434,7 +434,7 @@ theorem totW_exec (hW : 11 * k + ∑ f ∈ range k, Fw f + 4 ≤ W) (c₀ : Conf
       have hs := hsum_le (c.nreg 25 + 1) (by omega)
       rw [sum_range_succ] at hs
       unfold totStep
-      exec_block
+      exec_known_block
       · rw [g6]; omega
       · config_simp; rw [hfw, hT.r26]; omega
       · config_simp; rw [g1]; omega
