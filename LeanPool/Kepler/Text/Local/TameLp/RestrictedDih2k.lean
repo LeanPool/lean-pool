@@ -22,7 +22,7 @@ Flyspeck `MQMSMAB-compiled.hl`, `lp_ineqs_defs.hl`, `lp_ineqs_proofs-compiled.hl
 section
 namespace Kepler.Text.TameLp
 
-open Kepler.Geom Kepler.Text.Fan Classical
+open Kepler.Geom Kepler.Text.Fan
 
 /-! ## 1. Certified `sol0` Lower Bound and `4π - 20·sol0 < tgt` -/
 
@@ -60,6 +60,7 @@ noncomputable def y9Fan (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
 
 variable {V : Set V3} {E : Set (Set V3)}
 
+open Classical in
 theorem yk_invFunFFanPairExt_apply (hfan : FAN 0 V E) (d : V3 × V3) :
     Function.invFun (fFanPairExt 0 V E) d =
       if d ∈ dart1OfFan V E then (sigmaFan 0 V E d.1 d.2, d.1) else d := by
@@ -304,6 +305,7 @@ theorem yk2_mem_darts_iff (hfan : FAN x V E) (d : V3 × V3) :
       (hypermapOfFan x V E hfan) ↔ d ∈ dart1OfFan V E := by
   rw [← Finset.mem_coe, yk2_darts_coe hfan]
 
+open Classical in
 theorem yk2_apply_nodeMap (hfan : FAN x V E) (d : V3 × V3) :
     (@Hypermap.nodeMap (V3 × V3) (fun a b => instDecidableEqProd a b)
       (hypermapOfFan x V E hfan)) d =
@@ -311,6 +313,7 @@ theorem yk2_apply_nodeMap (hfan : FAN x V E) (d : V3 × V3) :
   simp only [hypermapOfFan, extendPerm, Equiv.ofBijective_apply, Kepler.Text.Fan.res,
     (finite_dart1_fan hfan).coe_toFinset]
 
+open Classical in
 theorem yk2_apply_faceMap (hfan : FAN x V E) (d : V3 × V3) :
     (@Hypermap.faceMap (V3 × V3) (fun a b => instDecidableEqProd a b)
       (hypermapOfFan x V E hfan)) d =
@@ -318,6 +321,7 @@ theorem yk2_apply_faceMap (hfan : FAN x V E) (d : V3 × V3) :
   simp only [hypermapOfFan, extendPerm, Equiv.ofBijective_apply, Kepler.Text.Fan.res,
     (finite_dart1_fan hfan).coe_toFinset]
 
+open Classical in
 theorem yk2_apply_edgeMap (hfan : FAN x V E) (d : V3 × V3) :
     (@Hypermap.edgeMap (V3 × V3) (fun a b => instDecidableEqProd a b)
       (hypermapOfFan x V E hfan)) d =
@@ -428,7 +432,7 @@ theorem yk2_setOfEdge_ePrime_eq (hfan : FAN x V E) (b : V3 × V3)
     · exact ⟨⟨u, v, Set.pair_comm v u, yk2_faceOrbit_subset_dart1 hfan b hb hd, hd⟩,
         yk2_face_fst_mem_vPrime hfan b hb hd⟩
 
-theorem yk2_orbit_subset_of_closed {α : Type*} [DecidableEq α]
+theorem yk2_orbit_subset_of_closed {α : Type*}
     {fc' : Equiv.Perm α} {f : Set α} {b : α} (hb : b ∈ f)
     (hclosed : ∀ d ∈ f, fc' d ∈ f) : ∀ n : ℕ, (fc' ^ n) b ∈ f := by
   intro n; induction n with
@@ -562,7 +566,7 @@ Flyspeck `lp_main_estimate-compiled.hl` and `LVDUCXU.hl`.
 
 namespace Kepler.Text.TameLp
 
-open Kepler.Geom Kepler.Text.Fan Classical
+open Kepler.Geom Kepler.Text.Fan
 
 variable {V : Set V3} {E : Set (Set V3)}
 
@@ -647,6 +651,7 @@ theorem yk6_azimInFan_ePrime_eq (hfan : FAN 0 V E) (hfs : FullySurrounded V E)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
     (hf : f = yk2_faceOrbit 0 V E hfan b) {e : V3 × V3} (he : e ∈ f) :
     azimInFan e (ePrime_p2 E f) = azimInFan e E := by
+  classical
   set H := hypermapOfFan 0 V E hfan
   have he' : e ∈ yk2_faceOrbit 0 V E hfan b := hf ▸ he
   have hd1 : e ∈ dart1OfFan V E := yk2_faceOrbit_subset_dart1 hfan b hb he'
@@ -959,7 +964,6 @@ namespace Kepler.Text.TameLp
 
 open Kepler.Geom
 open Kepler.Text.Fan
-open Classical
 
 variable {V : Set V3} {E : Set (Set V3)} {x : V3}
 
@@ -1345,8 +1349,8 @@ private theorem yk9_dih2k_union (hfan : FAN 0 V E)
     yk2_darts_coe hfan'
   have hd1 := (yk2_mem_darts_iff hfan' d).mp hd
   by_cases hdm : d ∈ f
-  · have horb : orbitMap (rFace hfan') d = f := (orbitMap_eq_of_mem hP (horbb.symm ▸ hdm)).trans
-    horbb
+  · have horb : orbitMap (rFace hfan') d = f :=
+      (orbitMap_eq_of_mem hP (horbb.symm ▸ hdm)).trans horbb
     rw [horb, yk8_nodePrime_image_swap hfan hconf hV b hb f hf hk hfan', hdarts, ← hU]
   · rcases (hU ▸ hd1 : d ∈ f ∪ swapPair '' f) with h2 | ⟨y, hy, rfl⟩
     · exact absurd h2 hdm

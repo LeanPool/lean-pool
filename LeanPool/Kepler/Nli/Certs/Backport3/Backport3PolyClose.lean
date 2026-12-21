@@ -242,8 +242,8 @@ private theorem deltaX_pos_of_corners_int (s a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6
     intro c1 c2 c3 c4 c5 c6
     have hall := hck
     unfold deltaXCornersPosB at hall
-    simp only [List.all_eq_true, List.mem_cons, List.not_mem_nil, or_false, decide_eq_true_eq] at
-      hall
+    simp only [List.all_eq_true, List.mem_cons, List.not_mem_nil, or_false,
+      decide_eq_true_eq] at hall
     have hi : 0 < deltaXInt (pickI c1 a1 b1) (pickI c2 a2 b2) (pickI c3 a3 b3)
         (pickI c4 a4 b4) (pickI c5 a5 b5) (pickI c6 a6 b6) :=
       hall c1 (by cases c1 <;> simp) c2 (by cases c2 <;> simp) c3 (by cases c3 <;> simp)
@@ -276,8 +276,8 @@ private theorem deltaX_pos_of_corners_int (s a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6
   have step1 : ∀ c2 c3 c4 c5 c6,
       0 < deltaX ((s : ℝ) * x1) (pickI c2 a2 b2 : ℝ) (pickI c3 a3 b3 : ℝ)
         (pickI c4 a4 b4 : ℝ) (pickI c5 a5 b5 : ℝ) (pickI c6 a6 b6 : ℝ) := fun c2 c3 c4 c5 c6 =>
-    deltaX_concave_1 (hpick_nn c4 ha4' hb4) h1.1 h1.2 (by simpa [pickI] using hc false c2 c3 c4 c5
-      c6)
+    deltaX_concave_1 (hpick_nn c4 ha4' hb4) h1.1 h1.2
+      (by simpa [pickI] using hc false c2 c3 c4 c5 c6)
       (by simpa [pickI] using hc true c2 c3 c4 c5 c6)
   have step2 : ∀ c3 c4 c5 c6,
       0 < deltaX ((s : ℝ) * x1) ((s : ℝ) * x2) (pickI c3 a3 b3 : ℝ)

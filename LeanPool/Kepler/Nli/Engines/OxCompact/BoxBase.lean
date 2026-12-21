@@ -449,8 +449,8 @@ theorem pqiMem_pGchi0 : pqiMem pGchi0 gchi0R := by
   have hm2pb : mm2 / Real.pi ≤ (632007 / 78125000 : ℝ) := by
     rw [div_le_iff₀ hpi]; nlinarith
   refine pqiMem_of_rat (lo := 126748738239 / 130000000000) (hi := 126748756869 / 130000000000) ?_ ?_
-    (by norm_num [pGchi0, OxI.pS]) (by norm_num [pGchi0, OxI.pS]) <;> (push_cast; unfold gchi0R;
-      linarith)
+    (by norm_num [pGchi0, OxI.pS]) (by norm_num [pGchi0, OxI.pS]) <;>
+    (push_cast; unfold gchi0R; linarith)
 
 theorem pqiMem_pGchi1 : pqiMem pGchi1 gchi1R := by
   obtain ⟨hm2a, hm2b⟩ := mm2_bounds_real
@@ -462,8 +462,8 @@ theorem pqiMem_pGchi1 : pqiMem pGchi1 gchi1R := by
   have hm2pb : mm2 / Real.pi ≤ (632007 / 78125000 : ℝ) := by
     rw [div_le_iff₀ hpi]; nlinarith
   refine pqiMem_of_rat (lo := 80896879 / 650000000) (hi := 632007 / 5078125) ?_ ?_
-    (by norm_num [pGchi1, OxI.pS]) (by norm_num [pGchi1, OxI.pS]) <;> (push_cast; unfold gchi1R;
-      linarith)
+    (by norm_num [pGchi1, OxI.pS]) (by norm_num [pGchi1, OxI.pS]) <;>
+    (push_cast; unfold gchi1R; linarith)
 
 /-! ## 4. Pure-Mathlib alternating-series `arctan` Horner polynomials -/
 

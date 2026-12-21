@@ -766,7 +766,9 @@ theorem matanDD_hasDerivAt_of_pos {t : ℝ} (ht : 0 < t) :
   have h1t : (1 : ℝ) + t ≠ 0 := by linarith
   have hcoef : HasDerivAt (fun u : ℝ => -(3 / (2 * u))) (3 / (2 * t ^ 2)) t :=
     (((hasDerivAt_const t (3 : ℝ)).div ((hasDerivAt_id t).const_mul 2)
-      (by simp only [id_eq]; positivity)).neg).congr_deriv (by simp only [id_eq]; field_simp [ht0];
+      (by simp only [id_eq]; positivity)).neg).congr_deriv (by
+        simp only [id_eq]
+        field_simp [ht0]
         ring)
   have hbase : HasDerivAt (fun u : ℝ => 1 + u) 1 t := by simpa using (hasDerivAt_id t).const_add 1
   have hsq : HasDerivAt (fun u : ℝ => (1 + u) ^ 2) (2 * (1 + t)) t :=

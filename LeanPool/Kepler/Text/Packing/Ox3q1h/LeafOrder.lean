@@ -24,7 +24,7 @@ for Flyspeck `OXLZLEZ`.
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 theorem LEAF_RANKING_LEMMA (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
@@ -93,9 +93,9 @@ theorem S_LEAF_BOUNDED (V : Set V3) (ul : List V3) (hp : Packing V) (hs : satura
   have haff := p25_not_affdep3 (ne₁₂_of_not_collinear hnc) (ne₁₃_of_not_collinear hnc)
     (ne₂₃_of_not_collinear hnc) hnc
   have hradlt : radV ({elV ul 0, elV ul 1, x} : Set V3) < Real.sqrt 2 := by
-    have h2 := hx.1.2; rw [hl, show ([elV ul 0, elV ul 1, x].toFinset : Set V3) = {elV ul 0, elV ul
-      1, x} by ext; simp] at h2
-    exact h2
+    have h2 := hx.1.2
+    rw [hl] at h2
+    simpa using h2
   have d0 := OAPVION2_concl ({elV ul 0, elV ul 1, x} : Set V3) haff (elV ul 0) (by simp)
   have d1 := OAPVION2_concl ({elV ul 0, elV ul 1, x} : Set V3) haff x (by simp)
   have htri := dist_triangle (elV ul 0) (circumcenter ({elV ul 0, elV ul 1, x} : Set V3)) x
@@ -125,10 +125,12 @@ theorem MCELL_AVOID_LEAVES (V : Set V3) (ul : List V3) (X : Set V3) (hp : Packin
     ∃ v, v ∈ X ∧ ∀ u, u ∈ s_leaf V ul → ¬ v ∈ affGe {elV ul 0, elV ul 1} {u} := by
   let _ := hm
   by_contra hcon; push Not at hcon
-  refine hn (measure_mono_null (fun v hv => by obtain ⟨u, hu, hvu⟩ := hcon v hv; exact
-    Set.mem_biUnion hu hvu) ?_)
-  exact (measure_biUnion_null_iff (S_LEAF_FINITE V ul hp hs).countable).mpr
-    fun u _ => NULLSET_AFF_2_1 (elV ul 0) (elV ul 1) u
+  apply hn
+  refine measure_mono_null ?_ ((measure_biUnion_null_iff (S_LEAF_FINITE V ul hp hs).countable).mpr
+    fun u _ => NULLSET_AFF_2_1 (elV ul 0) (elV ul 1) u)
+  intro v hv
+  obtain ⟨u, hu, hvu⟩ := hcon v hv
+  exact Set.mem_biUnion hu hvu
 
 private theorem p25w3_wedge_bounds {x y z p u u' : V3} (hxy : y ≠ x)
     (hz : ¬ Collinear3 x y z) (hp : ¬ Collinear3 x y p) (hu : ¬ Collinear3 x y u)
@@ -159,7 +161,9 @@ private theorem p25w3_wedge_disjoint_aux (x y z : V3) (n : ℕ) (g : ℕ → V3)
   have hmem_j1 : (j + 1 : ℕ) ∈ Finset.Icc 1 n := Finset.mem_Icc.mpr ⟨by omega, by omega⟩
   have hordj := (h4 j (j + 1) hjn hmem_j1 (by omega)).le
   have hA1j : azim x y z (g 1) ≤ azim x y z (g j) := by
-    rcases eq_or_lt_of_le hjn'.1 with rfl | hlt; exact le_rfl; exact (h4 1 j h1I hjn hlt).le
+    rcases eq_or_lt_of_le hjn'.1 with rfl | hlt
+    · exact le_rfl
+    · exact (h4 1 j h1I hjn hlt).le
   have hAn := h4 1 n h1I hnI (by omega)
   have hstepAn := sum4_azim_fan hxy h1 (h2 1 h1I) (h2 n hnI) hAn.le
   have hcomp1 : azim x y (g n) (g 1) = 2 * Real.pi - (azim x y z (g n) - azim x y z (g 1)) := by
@@ -173,15 +177,17 @@ private theorem p25w3_wedge_disjoint_aux (x y z : V3) (n : ℕ) (g : ℕ → V3)
     have ⟨hb21, _⟩ := p25w3_wedge_bounds hxy h1 hp1.1 (h2 k hkn) (h2 (k + 1) hmem_k1) hp2
       (h4 k (k + 1) hkn hmem_k1 (by omega)).le
     have hmid : azim x y z (g (j + 1)) ≤ azim x y z (g k) := by
-      rcases eq_or_lt_of_le (by omega : j + 1 ≤ k) with h | h; rw [h]; exact (h4 _ _ hmem_j1 hkn
-        h).le
+      rcases eq_or_lt_of_le (by omega : j + 1 ≤ k) with h | h
+      · rw [h]
+      · exact (h4 _ _ hmem_j1 hkn h).le
     linarith
   · have hkeq' : k = n := by omega
     rw [hkeq', h3] at hp2
     obtain ⟨-, hlow2, hhigh2⟩ := hp2
     have hmid : azim x y z (g (j + 1)) ≤ azim x y z (g n) := by
-      rcases eq_or_lt_of_le (by omega : j + 1 ≤ n) with h | h; rw [h]; exact (h4 _ _ hmem_j1 hnI
-        h).le
+      rcases eq_or_lt_of_le (by omega : j + 1 ≤ n) with h | h
+      · rw [h]
+      · exact (h4 _ _ hmem_j1 hnI h).le
     have hstepP := sum4_azim_fan hxy h1 hp1.1 (h2 n hnI) (by linarith)
     have hcomp2 := azim_compl hp1.1 (h2 n hnI)
     split_ifs at hcomp2 with h0 <;> linarith
@@ -344,8 +350,9 @@ theorem MCELL_IN_WEDGE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ 
         :=
         not_lt.mp fun hcon => absurd (hm_ub (m + 1) hSUCm hcon) (by omega)
       have h5w : azim (elV ul 0) (elV ul 1) w0 (f 0) ≤ azim (elV ul 0) (elV ul 1) w0 (f m) := by
-        rcases Nat.eq_zero_or_pos m with hm0 | hm0; rw [hm0]; exact (hr.2.2 0 m (by omega) hm_lt
-          hm0).le
+        rcases Nat.eq_zero_or_pos m with hm0 | hm0
+        · rw [hm0]
+        · exact (hr.2.2 0 m (by omega) hm_lt hm0).le
       have hshift2 := AZIM_BASE_SHIFT_LE _ _ w0 (f 0) (f m) (f (m + 1)) hnc (hcol 0) (hcol m) (hcol
         (m + 1))
         h5w (hr.2.2 0 (m + 1) (by omega) hSUCm (by omega)).le
@@ -356,8 +363,9 @@ theorem MCELL_IN_WEDGE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ 
         := fun heq => by
         have h1 := ((azim_eq_azim_iff (hcol 0) (hcol (m + 1)) hncv).trans
           (azim_eq_zero_iff_alt (hcol (m + 1)) hncv).symm).1 heq
-        have h2 : azim (elV ul 0) (elV ul 1) v (f (m + 1)) = 0 := by rw [azim_compl (hcol (m + 1))
-          hncv]; simp [h1]
+        have h2 : azim (elV ul 0) (elV ul 1) v (f (m + 1)) = 0 := by
+          rw [azim_compl (hcol (m + 1)) hncv]
+          simp [h1]
         exact hvavoid (f (m + 1)) (hfleaf (m + 1))
           (p25w5_affGt_le_affGe _ _ ((azim_eq_zero_iff hncv (hcol (m + 1))).1 h2))
       have hshiftO := AZIM_BASE_SHIFT_LE _ _ (f 0) (f m) v (f (m + 1))
@@ -388,8 +396,8 @@ theorem LEAF_RANK_GG_SUM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
         gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {elV ul 0, elV ul 1} X := by
   classical
   let _ := h0; let _ := h1
-  set F : Set V3 → ℝ := fun X => gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {elV ul 0, elV
-    ul 1} X
+  set F : Set V3 → ℝ := fun X =>
+    gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {elV ul 0, elV ul 1} X
   set S : ℕ → Set (Set V3) := fun i =>
     {X | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X ∧
       X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))}
@@ -436,7 +444,7 @@ theorem LEAF_RANK_GG_SUM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
     obtain ⟨i, hi, hWi⟩ := MCELL_IN_WEDGE V ul w0 n f X hn hp hs hsize hnc hr hX.1 (hnotnull X hX.2)
       hX.2
     exact ⟨i, ⟨Nat.zero_le _, by omega⟩, hX.1, hX.2, hWi⟩
-  show ∑ i ∈ Finset.Icc 0 (n - 1), setSum (S i) F = _
+  change ∑ i ∈ Finset.Icc 0 (n - 1), setSum (S i) F = _
   rw [key _ (fun i hi => by rw [Finset.mem_Icc] at hi; omega), hcover]
 
 private theorem p25_dihV_ne_zero_of_not_coplanar (v0 v1 w1 w2 : V3)
@@ -453,8 +461,10 @@ private theorem p25_dihV_ne_zero_of_not_coplanar (v0 v1 w1 w2 : V3)
     · exact mem_affineSpan ℝ (by simp)
     · have hmem := smul_vsub_vadd_mem_affineSpan_pair (k := ℝ) (p₁ := v0) (p₂ := v1) (r := c)
       rw [show (c • (v1 -ᵥ v0) +ᵥ v0 : V3) = p by rw [vadd_eq_add, vsub_eq_sub, ← hc]; abel] at hmem
-      exact affineSpan_mono ℝ (by intro q hq; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-        at hq ⊢; tauto) hmem
+      apply affineSpan_mono ℝ ?_ hmem
+      intro q hq
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq ⊢
+      tauto
     · exact mem_affineSpan ℝ (by simp)
   have h1 : ¬ Collinear3 v0 v1 w1 := fun hc => hnc (copPlane w1 w2 hc)
   have h2 : ¬ Collinear3 v0 v1 w2 := fun hc =>
@@ -510,16 +520,21 @@ private theorem p25_set4_dedup {α : Type*} {a b c d : α}
       Set.ncard_insert_of_notMem (by simp [hall.2.2.2.2.2]), Set.ncard_singleton]
   rcases hdup with rfl | rfl | rfl | rfl | rfl | rfl
   · exact Or.inl fun _ hq => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq ⊢; tauto
-  · exact Or.inr <| Or.inl fun _ hq => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at
-    hq ⊢; tauto
-  · exact Or.inr <| Or.inr <| Or.inl fun _ hq => by simp only [Set.mem_insert_iff,
-    Set.mem_singleton_iff] at hq ⊢; tauto
-  · exact Or.inr <| Or.inl fun _ hq => by simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at
-    hq ⊢; tauto
-  · exact Or.inr <| Or.inr <| Or.inl fun _ hq => by simp only [Set.mem_insert_iff,
-    Set.mem_singleton_iff] at hq ⊢; tauto
-  · exact Or.inr <| Or.inr <| Or.inl fun _ hq => by simp only [Set.mem_insert_iff,
-    Set.mem_singleton_iff] at hq ⊢; tauto
+  · exact Or.inr <| Or.inl fun _ hq => by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq ⊢
+      tauto
+  · exact Or.inr <| Or.inr <| Or.inl fun _ hq => by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq ⊢
+      tauto
+  · exact Or.inr <| Or.inl fun _ hq => by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq ⊢
+      tauto
+  · exact Or.inr <| Or.inr <| Or.inl fun _ hq => by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq ⊢
+      tauto
+  · exact Or.inr <| Or.inr <| Or.inl fun _ hq => by
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hq ⊢
+      tauto
 
 theorem MCELL3_CONVEX_HULL (V : Set V3) (ul : List V3) (hp : Packing V)
     (hs : saturated V) (hb : barV V 3 ul) (hn : ¬ nullSet (mcell3 V ul)) :
@@ -657,8 +672,11 @@ theorem p25m_card4_ne {a b c d : V3} (h : Set.ncard ({a, b, c, d} : Set V3) = 4)
   have ne12 : ∀ p q r s : V3, ({p, q, r, s} : Set V3) = {a, b, c, d} → p ≠ q := fun p q r s heq he
     => by
     rw [← heq, he] at h
-    have hle := Set.ncard_le_ncard (show ({q, q, r, s} : Set V3) ⊆ {q, r, s} by intro x hx; simp
-      only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx ⊢; tauto) (Set.toFinite _)
+    have hsub : ({q, q, r, s} : Set V3) ⊆ {q, r, s} := by
+      intro x hx
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx ⊢
+      tauto
+    have hle := Set.ncard_le_ncard hsub (Set.toFinite _)
     have h3 : ({q, r, s} : Set V3).ncard ≤ 3 :=
       (Set.ncard_insert_le _ _).trans <| Nat.add_le_add_right ((Set.ncard_insert_le _ _).trans (by
         simp)) 1
@@ -692,7 +710,9 @@ theorem MCELL4_LEAF_S_LEAF (V : Set V3) (ul : List V3) (u : V3) (hp : Packing V)
     Set.Nonempty.ne_empty ⟨u,
       (by rw [MCELL4_CONVEX_HULL V ul hp hs hb hn]; exact subset_convexHull ℝ _ (by rcases hu with
         rfl | rfl <;> simp)),
-      (by unfold ccA0; have hU := U2_IN_AFF_GT (V := V) (ul := [elV ul 0, elV ul 1, u]) hp hs hl';
+      (by
+        unfold ccA0
+        have hU := U2_IN_AFF_GT (V := V) (ul := [elV ul 0, elV ul 1, u]) hp hs hl'
         rwa [e0, e1, e2] at hU)⟩
   have ke4_of_eq : ∀ wl : List V3, leaf V wl → mcell4 V ul = ccCell V wl → ccKe V wl = 4 := fun wl
     hlw hEq => by
@@ -704,8 +724,8 @@ theorem MCELL4_LEAF_S_LEAF (V : Set V3) (ul : List V3) (u : V3) (hp : Packing V)
     exact hij.symm
   by_cases hEq : mcell4 V ul = ccCell V [elV ul 0, elV ul 1, u]
   · exact ⟨hl', Or.inl (ke4_of_eq _ hl' hEq)⟩
-  · have hEq0 := CFFONNL (V := V) (ul := [elV ul 0, elV ul 1, u]) (X := mcell4 V ul) hp hs hl' hX
-    hedge hA hEq
+  · have hEq0 :=
+      CFFONNL (V := V) (ul := [elV ul 0, elV ul 1, u]) (X := mcell4 V ul) hp hs hl' hX hedge hA hEq
     rw [e1, e0, e2] at hEq0
     exact ⟨hl', Or.inr (ke4_of_eq _ (ZASUVOR hp hs hl').1 hEq0)⟩
 
@@ -737,7 +757,7 @@ span full consecutive leaf wedges with dihedral angle `< π` (`MCELL4_FULL_WEDGE
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 private theorem p25_el2_ne_el3 {V : Set V3} {ul : List V3} (hp : Packing V) (hs : saturated V)
@@ -754,7 +774,7 @@ private theorem p25_el2_ne_el3 {V : Set V3} {ul : List V3} (hp : Packing V) (hs 
 private theorem p25_elV_mem {ul : List V3} {j : ℕ} (hj : j < ul.length) :
     elV ul j ∈ (ul.toFinset : Set V3) := by
   rw [Finset.mem_coe, List.mem_toFinset]
-  show ul.getD j 0 ∈ ul
+  change ul.getD j 0 ∈ ul
   rw [List.getD_eq_getElem _ _ hj]; exact List.getElem_mem hj
 
 theorem LEAF_RANK_ONTO (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
@@ -852,8 +872,9 @@ theorem MCELL4_FI_EL (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ �
   have hne23 := p25_el2_ne_el3 hp hs hb hnn
   have hmem : ∀ x ∈ ({elV ul 2, elV ul 3} : Set V3), x = f i ∨ x = f (i + 1) := fun x hx => by
     have hxleaf : leaf V [elV ul 0, elV ul 1, x] := by
-      rcases hx with rfl | rfl; exact MCELL4_LEAF2 V ul hp hs hb hnn; exact MCELL4_LEAF3 V ul hp hs
-        hb hnn
+      rcases hx with rfl | rfl
+      · exact MCELL4_LEAF2 V ul hp hs hb hnn
+      · exact MCELL4_LEAF3 V ul hp hs hb hnn
     have hxin : x ∈ mcell4 V ul := hcv ▸ subset_convexHull ℝ _ (by rcases hx with rfl | rfl <;>
       simp)
     exact LEAF_IN_WEDGE_GE V ul x w0 n f i hp hs hr hxleaf hb hnc hn hnn hx (hw hxin)
@@ -870,14 +891,12 @@ theorem MCELL4_FI (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V
     (hnn : ¬ nullSet (mcell4 V ul))
     (hw : mcell4 V ul ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) :
     mcell4 V ul = convexHull ℝ ({elV ul 0, elV ul 1, f i, f (i + 1)} : Set V3) := by
-  rw [MCELL4_CONVEX_HULL V ul hp hs hb hnn,
-    show ({elV ul 0, elV ul 1, elV ul 2, elV ul 3} : Set V3) = {elV ul 0, elV ul 1} ∪ {elV ul 2, elV
-      ul 3} by
-      ext; simp; tauto,
-    MCELL4_FI_EL V ul w0 n f i hp hs hr hb hnc hn hnn hw,
-    show ({elV ul 0, elV ul 1} ∪ {f i, f (i + 1)} : Set V3) = {elV ul 0, elV ul 1, f i, f (i + 1)}
-      by
-      ext; simp; tauto]
+  have hsplit : ({elV ul 0, elV ul 1, elV ul 2, elV ul 3} : Set V3) =
+      {elV ul 0, elV ul 1} ∪ {elV ul 2, elV ul 3} := by ext; simp; tauto
+  have hjoin : ({elV ul 0, elV ul 1} ∪ {f i, f (i + 1)} : Set V3) =
+      {elV ul 0, elV ul 1, f i, f (i + 1)} := by ext; simp; tauto
+  rw [MCELL4_CONVEX_HULL V ul hp hs hb hnn, hsplit,
+    MCELL4_FI_EL V ul w0 n f i hp hs hr hb hnc hn hnn hw, hjoin]
 
 private theorem p25_list4_eq (ul : List V3) (h : ul.length = 4) :
     ul = [ul.getD 0 0, ul.getD 1 0, ul.getD 2 0, ul.getD 3 0] := by
@@ -1090,8 +1109,9 @@ theorem LEAF_RANK_HAS_SIZE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : 
     · exact absurd (hr.2.2 i j hi hj hlt) (by rw [hij]; exact lt_irrefl _)
     · rfl
     · exact absurd (hr.2.2 j i hj hi hgt) (by rw [hij]; exact lt_irrefl _)
-  exact ⟨himg ▸ (Set.finite_Iio n).image f, by rw [← himg, hinj.ncard_image]; exact
-    Set.ncard_Iio_nat n⟩
+  refine ⟨himg ▸ (Set.finite_Iio n).image f, ?_⟩
+  rw [← himg, hinj.ncard_image]
+  exact Set.ncard_Iio_nat n
 
 private theorem p25_sum_le_of_subset {α : Type*} {s t : Set α} (hs : s.Finite)
     (ht : t.Finite) (hsub : s ⊆ t) (f : α → ℝ)
@@ -1103,8 +1123,9 @@ private theorem p25_sum_le_of_subset {α : Type*} {s t : Set α} (hs : s.Finite)
 
 private theorem p25_setSum_pair {α : Type*} {a b : α} (hab : a ≠ b) (f : α → ℝ) :
     setSum {a, b} f = f a + f b := by
+  classical
   have hfin : ({a, b} : Set α).Finite := by simp
-  simp only [setSum, hfin, ↓reduceDIte, show hfin.toFinset = {a, b} by ext; simp]
+  simp only [setSum, hfin, ↓reduceDIte, show hfin.toFinset = ({a, b} : Finset α) by ext; simp]
   rw [Finset.sum_pair hab]
 
 theorem MCELL4_FULL_WEDGE (V : Set V3) (X : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
@@ -1141,10 +1162,13 @@ theorem MCELL4_FULL_WEDGE (V : Set V3) (X : Set V3) (ul : List V3) (w0 : V3) (n 
       ⟨hz.1, hz.2.1⟩
   have hle0 : dihX V X (elV ul 0, elV ul 1) ≤ 0 := by
     have hchain := p25_sum_le_of_subset (Set.toFinite {X, mcell4 V ul}) hAfin
-      (by rintro _ (rfl | rfl); exact ⟨⟨k, ul', hXk, hbul'⟩, he, hX⟩; exact hM4in)
+      (by
+        rintro _ (rfl | rfl)
+        · exact ⟨⟨k, ul', hXk, hbul'⟩, he, hX⟩
+        · exact hM4in)
       (fun Y => dihX V Y (elV ul 0, elV ul 1)) (fun z _ => (DIHX_RANGE V z _ _).1)
-    rw [p25_setSum_pair hne, hreu, MCELL4_DIHX_AZIM V ul w0 n f i hp hs hr hb hnc hn hnn hw] at
-      hchain
+    have hangle := MCELL4_DIHX_AZIM V ul w0 n f i hp hs hr hb hnc hn hnn hw
+    rw [p25_setSum_pair hne, hreu, hangle] at hchain
     linarith
   rcases Nat.lt_or_ge k 3 with hk3 | _
   · have hX2 : X = mcell2 V ul' := by
@@ -1374,7 +1398,8 @@ theorem WEDGE_UNIQUE_CC_CELL (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
       have hbaruh : barV V 3 (ccUh V [u0, u1, f j]) :=
         (Classical.choose_spec (cc_uh_exists V [u0, u1, f j]) hp hs hlf).1
       have hccA : ccCell V [u0, u1, f j] = mcell4 V (ccUh V [u0, u1, f j]) := by
-        show mcell (ccKe V [u0, u1, f j]) V _ = _; simp [hke4, mcell]
+        change mcell (ccKe V [u0, u1, f j]) V _ = _
+        simp [hke4, mcell]
       have hnn : ¬ nullSet (mcell4 V (ccUh V [u0, u1, f j])) :=
         hccA ▸ CC_CELL_NOT_NULLSET hp hs hlf
       have hstemE : ({u0, u1} : Set V3) ∈ edgeX V (mcell4 V (ccUh V [u0, u1, f j])) := by

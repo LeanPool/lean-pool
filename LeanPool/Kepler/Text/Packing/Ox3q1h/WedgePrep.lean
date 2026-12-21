@@ -23,12 +23,14 @@ and proves the boolean model and preparation invariants (`cc_bool_model_data`,
 section
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 private theorem cw_ccCell_eq_mcell4 {V : Set V3} {ul : List V3} (hk : ccKe V ul = 4) :
     ccCell V ul = mcell4 V (ccUh V ul) := by
-  show mcell (ccKe V ul) V (ccUh V ul) = _; rw [hk]; simp [mcell]
+  change mcell (ccKe V ul) V (ccUh V ul) = _
+  rw [hk]
+  simp [mcell]
 
 private theorem cw_bar_uh {V : Set V3} {ul : List V3} (hp : Packing V) (hs : saturated V)
     (hl : leaf V ul) : barV V 3 (ccUh V ul) :=
@@ -334,7 +336,7 @@ theorem CELL_CLUSTER_ESTIMATE_REDUCE (V : Set V3) (_hp : Packing V) (_hs : satur
         gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X) :
     cellClusterInequality V := by
   intro e
-  show 0 ≤ setSum {X : Set V3 | e ∈ criticalEdgeX V X ∧ X ∈ mcellSet V}
+  change 0 ≤ setSum {X : Set V3 | e ∈ criticalEdgeX V X ∧ X ∈ mcellSet V}
     (fun X => gammaX V X lmfun * criticalWeight V X + betaBumpV1 V e X)
   by_cases hempty : {X : Set V3 | e ∈ criticalEdgeX V X ∧ X ∈ mcellSet V} = ∅
   · rw [hempty]; simp [setSum]
@@ -424,12 +426,14 @@ theorem cc_bool_model_data (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (u0
   · have hfar := JSPEVYT_EXPLICIT u0 u1 (f i) hnl hnci hse.le hcey.1 hd0i
     exact ⟨lt_of_le_of_lt hle hfar, hfar⟩
   · have hnci' : ¬ Collinear3 u1 u0 (f i) := fun h => hnci (by
-      show Collinear ℝ ({u0, u1, f i} : Set V3)
+      change Collinear ℝ ({u0, u1, f i} : Set V3)
       rwa [show ({u0, u1, f i} : Set V3) = {u1, u0, f i} by ext z; simp; tauto])
     have hhl' : hl [u1, u0, f i] ≤ 1.34 := by
       have hset : ([u1, u0, f i].toFinset : Set V3) = ([u0, u1, f i].toFinset : Set V3) := by
         ext x; simp; tauto
-      show radV ([u1, u0, f i].toFinset : Set V3) ≤ 1.34; rw [hset]; exact hse.le
+      change radV ([u1, u0, f i].toFinset : Set V3) ≤ 1.34
+      rw [hset]
+      exact hse.le
     have hfar := JSPEVYT_EXPLICIT u1 u0 (f i) hnl hnci' hhl' (dist_comm u0 u1 ▸ hcey.1) hd1i
     exact ⟨hfar, lt_of_le_of_lt hge hfar⟩
 
@@ -563,8 +567,9 @@ theorem NOT_COPLANAR_AFF_3 (s : Set V3) (hnc : ¬ Coplanar s) : affDim s = 3 := 
     · obtain ⟨v, hv⟩ := (finrank_le_one_iff (K := ℝ) (V := ↥(vectorSpan ℝ s))).mp (by omega)
       refine ⟨v, 0, fun w hw => ?_⟩
       obtain ⟨c, hc⟩ := hv ⟨w, hw⟩
-      exact Submodule.mem_span_pair.mpr ⟨c, 0, by rw [zero_smul, add_zero]; exact congrArg
-        Subtype.val hc⟩
+      refine Submodule.mem_span_pair.mpr ⟨c, 0, ?_⟩
+      rw [zero_smul, add_zero]
+      exact congrArg Subtype.val hc
   obtain ⟨p, hp⟩ := Set.nonempty_iff_ne_empty.mpr hsne
   refine hnc ⟨p, p + v1, p + v2, fun q hq => ?_⟩
   have hqp : q -ᵥ p ∈ vectorSpan ℝ s :=
@@ -601,7 +606,7 @@ parameters (`real_periodic_data`).
 
 namespace Kepler.Text
 
-open Kepler.Geom Set Classical MeasureTheory
+open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
 private theorem p25rpi_azim0_of_affGe {v0 v1 w z : V3} (hw : ¬ Collinear3 v0 v1 w)
@@ -704,11 +709,13 @@ private theorem p25rpi_coplanar_combo {u0 u1 w1 w2 : V3}
     have h1 : vectorSpan ℝ U ≤ vectorSpan ℝ ({p, q, r} : Set V3) := by
       simpa only [direction_affineSpan] using AffineSubspace.direction_le (affineSpan_le.mpr hsp)
     exact h1.trans (hsub2 p q r)
-  have hTsubU : T ⊆ U := fun _ hx => by simp only [T, U, Set.mem_insert_iff, Set.mem_singleton_iff]
-    at hx ⊢; tauto
+  have hTsubU : T ⊆ U := fun _ hx => by
+    simp only [T, U, Set.mem_insert_iff, Set.mem_singleton_iff] at hx ⊢
+    tauto
   have hdT : Module.finrank ℝ (vectorSpan ℝ T) = 2 := by
     have hdim := NOT_COLLINEAR_AFF_DIM2 u0 u1 w1 hw1
-    rw [affDim_ne_empty (by simp)] at hdim
+    have hne : T ≠ ∅ := Set.nonempty_iff_ne_empty.mp ⟨u0, Set.mem_insert _ _⟩
+    rw [affDim_ne_empty hne] at hdim
     exact_mod_cast hdim
   have hpair : Module.finrank ℝ (Submodule.span ℝ ({q - p, r - p} : Set V3)) ≤ 2 := by
     have h2 := finrank_span_finset_le_card (R := ℝ) ({q - p, r - p} : Finset V3)
@@ -851,9 +858,12 @@ private theorem p25rpi_barV3_of_ncop (V : Set V3) (hp : Packing V) (u0 u1 w1 w2 
   refine ⟨rfl, fun vl ⟨hinit, hpos⟩ => ?_⟩
   rcases Nat.lt_or_ge vl.length 4 with h4 | h4
   · exact hleaf1.1.2 vl ⟨p25rpi_init_shift hinit (by omega), hpos⟩
-  · have heq : vl = [u0, u1, w1, w2] :=
-      p25rpi_init_self hinit (by have := p25rpi_init_len hinit; change vl.length ≤ 4 at this; change
-        vl.length = 4; omega)
+  · have heq : vl = [u0, u1, w1, w2] := by
+      apply p25rpi_init_self hinit
+      have hh := p25rpi_init_len hinit
+      change vl.length ≤ 4 at hh
+      change vl.length = 4
+      omega
     subst heq
     refine ⟨by simp, hSV, ?_⟩
     have h0 := (p25rpi_vor4_affDim0 V hp u0 u1 w1 w2 (hset ▸ hSV) hncop hrad).2
@@ -936,10 +946,12 @@ private theorem p25w_ratio_le {x1 x2 x3 x4 x4' x5 x6 : ℝ} (hx1 : 0 < x1)
   set d0 := deltaX4 x1 x2 x3 x4 x5 x6; set d1 := deltaX4 x1 x2 x3 x4' x5 x6
   set D0 := deltaX x1 x2 x3 x4 x5 x6; set D1 := deltaX x1 x2 x3 x4' x5 x6
   have hsub : d1 = d0 - 2 * x1 * (x4' - x4) := by simp only [d0, d1, deltaX4]; ring
-  have hmid : 2 * (D1 - D0) = (d0 + d1) * (x4' - x4) := by simp only [d0, d1, D0, D1, deltaX,
-    deltaX4]; ring
-  have hinv : d0 ^ 2 + 4 * x1 * D0 = d1 ^ 2 + 4 * x1 * D1 := by simp only [d0, d1, D0, D1, deltaX,
-    deltaX4]; ring
+  have hmid : 2 * (D1 - D0) = (d0 + d1) * (x4' - x4) := by
+    simp only [d0, d1, D0, D1, deltaX, deltaX4]
+    ring
+  have hinv : d0 ^ 2 + 4 * x1 * D0 = d1 ^ 2 + 4 * x1 * D1 := by
+    simp only [d0, d1, D0, D1, deltaX, deltaX4]
+    ring
   have hdec : d1 ≤ d0 := by nlinarith only [hsub, hx1, h44]
   have hs0lt : 0 < 4 * x1 * D0 := by positivity
   have hs1lt : 0 < 4 * x1 * D1 := by positivity
@@ -1049,8 +1061,8 @@ theorem WEDGE3_Y4 (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (i : ℕ) (u
   have hleafB := LEAF_RANK_LEAF V u0 u1 w0 n f (i + 1) hr
   obtain ⟨hcolA, h2_6, h2_2, h2_1, lt6, lt2, -, -⟩ := LEAF_DOMAIN V [u0, u1, f i] hs hp hleafA
   obtain ⟨hcolB, h2_5, h2_3, -, lt5, lt3, -, -⟩ := LEAF_DOMAIN V [u0, u1, f (i + 1)] hs hp hleafB
-  simp only [elV, List.getD_cons_zero, List.getD_cons_succ] at hcolA hcolB h2_6 h2_2 h2_1 lt6 lt2
-    h2_5 h2_3 lt5 lt3
+  simp only [elV, List.getD_cons_zero, List.getD_cons_succ] at hcolA h2_6 h2_2 h2_1 lt6 lt2
+  simp only [elV, List.getD_cons_zero, List.getD_cons_succ] at hcolB h2_5 h2_3 lt5 lt3
   have hdsuc := DIST_I_SUCI V u0 u1 w0 n f i hnl hn hp hs hnc hr
   have hs8 : Real.sqrt 8 = 2 * Real.sqrt 2 := by
     rw [show (8 : ℝ) = 4 * 2 by norm_num, Real.sqrt_mul (by norm_num)]; norm_num
@@ -1110,11 +1122,12 @@ theorem cc_4_cc_ke4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i :
       have hempt := BumpP4.RIJRIED V ul 4 hc
       rw [BumpP4.MCELL4, hempt] at hedge; exact Set.notMem_empty _ hedge
     have huniq := MCELL4_FULL_WEDGE V (ccCell V [u0, u1, f i]) vl w0 n f (i % n) hp hs
-      (by simp only [elV, ← hv0, ← hv1]; exact hr) hbarV (by simp only [elV, ← hv0, ← hv1]; exact
-        hnc)
+      (by simp only [elV, ← hv0, ← hv1]; exact hr) hbarV
+      (by simp only [elV, ← hv0, ← hv1]; exact hnc)
       hn hnnV (CC_CELL_IN_MCELL_SET hs hp hl')
-      (by simp only [elV, ← hv0, ← hv1, hj.1, hj.2]; exact K3_CC_WI_ALT V [u0, u1] w0 n f i hp hs hr
-        hnc hn h3)
+      (by
+        simp only [elV, ← hv0, ← hv1, hj.1, hj.2]
+        exact K3_CC_WI_ALT V [u0, u1] w0 n f i hp hs hr hnc hn h3)
       (by simp only [elV, ← hv0, ← hv1]; exact hstem)
       (by simp only [elV, ← hv0, ← hv1, hj.1, hj.2, ← hswap]; exact hwedge)
     obtain ⟨hbarUh, -, -⟩ := (Classical.choose_spec (cc_uh_exists V [u0, u1, f i])) hp hs hl'
@@ -1250,6 +1263,7 @@ theorem CC_4_PROPS (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : 
     (hmcc ▸ hnull) (by simp only [hmcc, elV, e0, e1]; exact hw)
   simp only [elV, e0, e1] at hbar; exact hbar.1
 
+open Classical in
 theorem p25w3_betaBumpV1_cc4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
     (hp : Packing V) (hs : saturated V) (hr : leaf_rank V [u0, u1] w0 n f)
     (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc_4 V u0 u1 f i) :
@@ -1264,7 +1278,9 @@ theorem p25w3_betaBumpV1_cc4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ →
   have hnn : ¬ nullSet (mcell4 V [u0, u1, f i, f (i + 1)]) := hcc4 ▸ hnull
   have hmsC : ccCell V [u0, u1, f i] ∈ mcellSet V := hcc4 ▸ ⟨4, _, BumpP4.MCELL4 V _, hbar4⟩
   have h01 : u0 ≠ u1 := fun he => hnc (collinear3_of_eq he.symm)
-  have hne_of_d : ∀ a b : V3, 2 ≤ dist a b → a ≠ b := fun _ _ hd hc => by subst hc; simp at hd;
+  have hne_of_d : ∀ a b : V3, 2 ≤ dist a b → a ≠ b := fun a b hd hc => by
+    subst b
+    rw [dist_self] at hd
     linarith
   have hne02 := hne_of_d _ _ (LEAF_DOMAIN V [u0, u1, f i] hs hp hleafA).2.2.1
   have hne12 := hne_of_d _ _ (LEAF_DOMAIN V [u0, u1, f i] hs hp hleafA).2.1
@@ -1328,8 +1344,8 @@ theorem p25w3_betaBumpV1_cc4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ →
       · rw [p25w3_dist_of_pair hpq']; exact ⟨by linarith [HL_2 p' q'], by linarith [HL_2 p' q']⟩
     · rintro ⟨⟨s1l, s1r⟩, ⟨s2l, s2r⟩, s3, s4, s5, s6⟩
       refine ⟨hmsC, hnull,
-        ⟨u0, u1, rfl, hedge u0 u1 h01 (by simp) (by simp), by linarith [HL_2 u0 u1], by linarith
-            [HL_2 u0 u1]⟩,
+        ⟨u0, u1, rfl, hedge u0 u1 h01 (by simp) (by simp),
+          by linarith [HL_2 u0 u1], by linarith [HL_2 u0 u1]⟩,
         ⟨f i, f (i + 1), heqVXd, heqVXd ▸ hedge (f i) (f (i + 1)) hvne (by simp) (by simp),
           by linarith [HL_2 (f i) (f (i + 1))], by linarith [HL_2 (f i) (f (i + 1))]⟩, ?_⟩
       intro g hg
