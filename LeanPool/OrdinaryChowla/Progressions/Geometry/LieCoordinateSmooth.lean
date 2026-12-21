@@ -33,7 +33,7 @@ theorem lie_coordinate_formula_real (e : Basis ι ℝ L) (a b : L) (k : ι) :
   classical
   conv_lhs => rw [← e.sum_repr a, ← e.sum_repr b]
   simp only [sum_lie, lie_sum, smul_lie, lie_smul, map_sum, map_smul,
-    Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply,
+    FunLike.coe_sum, Finset.sum_apply, smul_apply,
     smul_eq_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl

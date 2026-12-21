@@ -177,7 +177,7 @@ lemma Raw.select [Finite I] [Finite X] [Fintype J] [Nonempty J]
   have sub : Set.range (fun i : s => (i : S)) ⊆ Set.range g := by
     rintro _ ⟨i,rfl⟩
     rw [← e]
-    exact i.2
+    exact i.property
   refine ((Obj.Res.refl _).mul (Raw.label_drop _ sub)).trans ?_
   rw [← Raw.prod_obj, Obj.res_obj, show ∑ j, u j = fun x => ∑ j, u j x by ext; simp]
   exact Layout.res_sum_shared s (hr.trans (le_of_eq e.symm)) (hL.trans (le_of_eq e.symm))

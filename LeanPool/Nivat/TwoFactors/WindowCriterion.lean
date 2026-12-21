@@ -80,8 +80,8 @@ theorem directional_period_of_short_window (c : Configuration ℚ) (hc : FiniteR
         patternAt (shift v c) C (i, 0) := by
       intro i
       funext z
-      exact hagree (z.1 + (i, 0)) (by simpa using (hC z.1 z.2).1)
-        (by simpa using (hC z.1 z.2).2.trans hHW)
+      exact hagree (z.val + (i, 0)) (by simpa using (hC z.val z.property).1)
+        (by simpa using (hC z.val z.property).2.trans hHW)
     have hedge := every_edge_differs c C k e q hke hq hrule u v hinner hper hne
     have hbudget := innerOrbit_budget c hc C e u v hinner hedge
     let r := (innerOrbit (shift u c) C).ncard

@@ -29,9 +29,9 @@ open CurvatureVariance
 /-- Negative log probability of a fast passage at length `n + 1`, normalized by distance. -/
 noncomputable def corRateTerm (P : Measure (Config 1)) (μ : PtNorm 1) (k : ℤ)
     (z : {z : Vertex 1 // z ≠ 0}) (a : ℝ) (n : ℕ) : EReal :=
-  -ENNReal.log (P {ω | (passageTime ω 0 ((n + 1) • z.1) : ℝ) ≤
-    (n + 1 : ℝ) * (μ.1 (point z.1) - a * corRadius k z.1)}) /
-    (((n + 1 : ℝ) * corRadius k z.1 : ℝ) : EReal)
+  -ENNReal.log (P {ω | (passageTime ω 0 ((n + 1) • z.val) : ℝ) ≤
+    (n + 1 : ℝ) * (μ.val (point z.val) - a * corRadius k z.val)}) /
+    (((n + 1 : ℝ) * corRadius k z.val : ℝ) : EReal)
 
 /-- Infimum of the normalized fast-passage costs over the available integer lengths. -/
 noncomputable def corRate (P : Measure (Config 1)) (μ : PtNorm 1) (k : ℤ)

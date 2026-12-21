@@ -38,7 +38,7 @@ lemma mapsTo_extension : MapsTo p.extension U V := fun _ a => p.mem_target (p.gr
 
 lemma run_cont [T2Space X] [T2Space Y] : ContinuousOn p.extension U := by
  rw [continuousOn_iff_continuous_domRestrict]
- exact (continuous_subtype_val.comp p.map.continuous).congr
+ exact (continuous_subtypeVal.comp p.map.continuous).congr
    fun x => p.map_eq (x := x) (p.graph_extension x.prop)
 lemma run_inj : InjOn p.extension U := fun _ a _ b => (p.injective_iff (p.graph_extension a)
   (p.graph_extension b)).mpr

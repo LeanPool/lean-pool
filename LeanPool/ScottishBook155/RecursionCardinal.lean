@@ -96,19 +96,19 @@ theorem initialClosedSegment_mk_le (i : RecursionIndex) :
     change Cardinal.mk (Set.Iio i) < Order.succ stageCardinal at h
     exact Order.lt_succ_iff.mp h
   let e : Set.Iic i ↪ Option (Set.Iio i) :=
-    ⟨fun x => if h : x.1 < i then some ⟨x.1, h⟩ else none, by
+    ⟨fun x => if h : x.val < i then some ⟨x.val, h⟩ else none, by
       intro x y hxy
-      by_cases hx : x.1 < i
-      · by_cases hy : y.1 < i
+      by_cases hx : x.val < i
+      · by_cases hy : y.val < i
         · simp only [hx, hy, ↓reduceDIte, Option.some.injEq] at hxy
           exact Subtype.ext (congrArg (fun z : Set.Iio i => z.val) hxy)
         · simp only [hx, hy, ↓reduceDIte] at hxy
           cases hxy
-      · by_cases hy : y.1 < i
+      · by_cases hy : y.val < i
         · simp only [hx, hy, ↓reduceDIte] at hxy
           cases hxy
-        · have hxi : x.1 = i := le_antisymm x.2 (le_of_not_gt hx)
-          have hyi : y.1 = i := le_antisymm y.2 (le_of_not_gt hy)
+        · have hxi : x.val = i := le_antisymm x.property (le_of_not_gt hx)
+          have hyi : y.val = i := le_antisymm y.property (le_of_not_gt hy)
           exact Subtype.ext (hxi.trans hyi.symm)⟩
   calc
     Cardinal.mk (Set.Iic i) ≤ Cardinal.mk (Option (Set.Iio i)) :=

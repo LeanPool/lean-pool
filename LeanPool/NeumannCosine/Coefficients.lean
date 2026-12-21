@@ -316,13 +316,13 @@ theorem fourierCoeff_evenPeriodic {L : ℝ} (hL : 0 < L) {w w' : ℝ → ℝ}
     refine ContinuousOn.mul (Continuous.continuousOn (by fun_prop)) ?_
     exact continuousOn_evenExt hL h
   rw [AddCircle.fourierCoeff_eq_intervalIntegral _ n (-L), show -L + 2 * L = L by ring]
-  have h1 : ∫ x in (-L)..L, fourier (-n) (x : AddCircle (2 * L)) •
+  have h1 : ∫ x in (-L)..L, AddCircle.fourier (-n) (x : AddCircle (2 * L)) •
       evenPeriodic hL h (x : AddCircle (2 * L)) = ∫ x in (-L)..L, g x := by
     refine intervalIntegral.integral_congr_Ioo_of_le (by linarith) fun x hx => ?_
     have hx' : x ∈ Ico (-L) (-L + 2 * L) := by
       rw [show -L + 2 * L = L by ring]; exact Ioo_subset_Ico_self hx
     simp only [evenPeriodic, ContinuousMap.coe_mk, AddCircle.liftIco_coe_apply hx',
-      fourier_coe_apply, smul_eq_mul, hg]
+      AddCircle.fourier_coe_apply, smul_eq_mul, hg]
   rw [h1]
   have hint : ∀ a b : ℝ, a ∈ Icc (-L) L → b ∈ Icc (-L) L →
       IntervalIntegrable g volume a b := fun a b ha hb =>

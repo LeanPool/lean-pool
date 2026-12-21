@@ -421,44 +421,44 @@ private theorem cappedProposal_order {m : ℕ} (b c g p : Fin (m + 2) → ℤ)
     have ha := proposal_shape b p l r g x t s
     have hv := proposal_shape c p l r g y t s
     change (∀ u, u ≠ t → a.val 0 u = x.val 0 u) ∧
-      (a.val 0 t = x.1 0 t ∨ a.1 0 t = x.1 0 t + increment s) at ha
-    change (∀ u, u ≠ t → v.1 0 u = y.1 0 u) ∧
-      (v.1 0 t = y.1 0 t ∨ v.1 0 t = y.1 0 t + increment s) at hv
+      (a.val 0 t = x.val 0 t ∨ a.val 0 t = x.val 0 t + increment s) at ha
+    change (∀ u, u ≠ t → v.val 0 u = y.val 0 u) ∧
+      (v.val 0 t = y.val 0 t ∨ v.val 0 t = y.val 0 t + increment s) at hv
     -- The underlying one-wall synchronous updates are ordered.
-    have ho : ∀ u, a.1 0 u ≤ v.1 0 u := by
+    have ho : ∀ u, a.val 0 u ≤ v.val 0 u := by
       intro u
-      exact update_preserves_order Set.univ b c l r l r p x.1 y.1 x.2.1 y.2.1
+      exact update_preserves_order Set.univ b c l r l r p x.val y.val x.property.1 y.property.1
         (fun j u => by have hj : j = 0 := Subsingleton.elim _ _; simpa [hj] using hxy u)
         (fun u _ => hbc u) 0 t (increment s) (by cases s <;> simp [increment]) 0 u
     -- Only the selected coordinate can change, so it determines each cap check.
-    have hac : (∀ u, a.1 0 u < g u) ↔ a.1 0 t < g t := by
+    have hac : (∀ u, a.val 0 u < g u) ↔ a.val 0 t < g t := by
       constructor
       · intro h; exact h t
       · intro h u
         by_cases hu : u = t
         · subst u; exact h
-        · rw [ha.1 u hu]; exact x.2.2 u
-    have hvc : (∀ u, v.1 0 u < g u) ↔ v.1 0 t < g t := by
+        · rw [ha.1 u hu]; exact x.property.2 u
+    have hvc : (∀ u, v.val 0 u < g u) ↔ v.val 0 t < g t := by
       constructor
       · intro h; exact h t
       · intro h u
         by_cases hu : u = t
         · subst u; exact h
-        · rw [hv.1 u hu]; exact y.2.2 u
+        · rw [hv.1 u hu]; exact y.property.2 u
     intro u
     rw [cappedProposal_value, cappedProposal_value]
-    change (if ∀ u, a.1 0 u < g u then a.1 0 u else x.1 0 u) ≤
-      (if ∀ u, v.1 0 u < g u then v.1 0 u else y.1 0 u)
+    change (if ∀ u, a.val 0 u < g u then a.val 0 u else x.val 0 u) ≤
+      (if ∀ u, v.val 0 u < g u then v.val 0 u else y.val 0 u)
     simp only [hac, hvc]
     by_cases hu : u = t
     · subst u
       -- In the equal-height upward case, the lower one-wall move's rise forces
       -- the upper one-wall move to rise to that same height by `ho`; hence the
       -- common ceiling accepts both moves or suppresses both together.
-      have hp := x.2.1.2.2.2.1 0 t
-      have hq := y.2.1.2.2.2.1 0 t
-      have hx := x.2.2 t
-      have hy := y.2.2 t
+      have hp := x.property.1.2.2.2.1 0 t
+      have hq := y.property.1.2.2.2.1 0 t
+      have hx := x.property.2 t
+      have hy := y.property.2 t
       have h := hxy t
       have h' := ho t
       have hsx := ha.2
@@ -473,10 +473,10 @@ private theorem finite_capped {m : ℕ} (b g p : Fin (m + 2) → ℤ) (l r : Fin
   let : Finite {x : Heights 1 m // Admissible Set.univ b l r p x} :=
     finite_admissible Set.univ b l r p
   exact Finite.of_injective (fun x : CappedState b g p l r =>
-    (⟨x.1, x.2.1⟩ : {x : Heights 1 m // Admissible Set.univ b l r p x}))
+    (⟨x.val, x.property.1⟩ : {x : Heights 1 m // Admissible Set.univ b l r p x}))
     (fun x y h => by
       apply Subtype.ext
-      exact congrArg (fun z : {x : Heights 1 m // Admissible Set.univ b l r p x} => z.1) h)
+      exact congrArg (fun z : {x : Heights 1 m // Admissible Set.univ b l r p x} => z.val) h)
 
 /-- Finiteness of the literal capped admissible-state subtype, obtained from
 `finite_admissible` by forgetting the cap and using the injective inclusion. -/
@@ -492,11 +492,11 @@ private theorem capped_mass {m : ℕ} (b c g p : Fin (m + 2) → ℤ) (l r : Fin
     letI : Finite B := finite_capped c g p l r
     letI : Fintype A := Fintype.ofFinite A
     letI : Fintype B := Fintype.ofFinite B
-    let T : Set (A × B) := {z | ∀ t, z.1.1 0 t ≤ z.2.1 0 t}
+    let T : Set (A × B) := {z | ∀ t, z.1.val 0 t ≤ z.2.val 0 t}
     letI : Fintype T := Fintype.ofFinite T
     ∃ mass : T → ℝ, (∀ z, 0 ≤ mass z) ∧ (∑ z, mass z = 1) ∧
-      (∀ x : A, ∑ z with z.1.1 = x, mass z = (Fintype.card A : ℝ)⁻¹) ∧
-      (∀ y : B, ∑ z with z.1.2 = y, mass z = (Fintype.card B : ℝ)⁻¹) := by
+      (∀ x : A, ∑ z with z.val.1 = x, mass z = (Fintype.card A : ℝ)⁻¹) ∧
+      (∀ y : B, ∑ z with z.val.2 = y, mass z = (Fintype.card B : ℝ)⁻¹) := by
   classical
   let A := CappedState b g p l r
   let B := CappedState c g p l r
@@ -504,17 +504,17 @@ private theorem capped_mass {m : ℕ} (b c g p : Fin (m + 2) → ℤ) (l r : Fin
   let : Finite B := finite_capped c g p l r
   let : Fintype A := Fintype.ofFinite A
   let : Fintype B := Fintype.ofFinite B
-  let T : Set (A × B) := {z | ∀ t, z.1.1 0 t ≤ z.2.1 0 t}
+  let T : Set (A × B) := {z | ∀ t, z.1.val 0 t ≤ z.2.val 0 t}
   let : Fintype T := Fintype.ofFinite T
   -- The upper feasible state is also feasible for the lower barrier.
   let y : B := Classical.choice hy
-  have hyb : Admissible Set.univ b l r p y.1 := by
-    obtain ⟨hl, hr, hs, hp, hrow, hb⟩ := y.2.1
+  have hyb : Admissible Set.univ b l r p y.val := by
+    obtain ⟨hl, hr, hs, hp, hrow, hb⟩ := y.property.1
     exact ⟨hl, hr, hs, hp, hrow, fun i t ht => lt_of_le_of_lt (hbc t) (hb i t ht)⟩
   -- The least lower state lies below that state and therefore obeys the cap.
-  obtain ⟨z, hz, hleast⟩ := exists_least_admissible ⟨y.1, hyb⟩
-  have hzle : ∀ t, z 0 t ≤ y.1 0 t := fun t => hleast y.1 hyb 0 t
-  let x : A := ⟨z, hz, fun t => lt_of_le_of_lt (hzle t) (y.2.2 t)⟩
+  obtain ⟨z, hz, hleast⟩ := exists_least_admissible ⟨y.val, hyb⟩
+  have hzle : ∀ t, z 0 t ≤ y.val 0 t := fun t => hleast y.val hyb 0 t
+  let x : A := ⟨z, hz, fun t => lt_of_le_of_lt (hzle t) (y.property.2 t)⟩
   let : Nonempty A := ⟨x⟩
   let : Nonempty B := hy
   let : Nonempty T := ⟨⟨(x, y), hzle⟩⟩
@@ -522,7 +522,7 @@ private theorem capped_mass {m : ℕ} (b c g p : Fin (m + 2) → ℤ) (l r : Fin
   let h := cappedProposal c g p l r
   -- Drive both marginals by the same proposal.
   let F : T → Proposal 1 m → T := fun z q =>
-    ⟨(f z.1.1 q, h z.1.2 q), cappedProposal_order b c g p l r hbc z.1.1 z.1.2 z.2 q⟩
+    ⟨(f z.val.1 q, h z.val.2 q), cappedProposal_order b c g p l r hbc z.val.1 z.val.2 z.property q⟩
   obtain ⟨mass, hm, hs, _, hfirst, hsecond⟩ :=
     PathLaws.exists_stationary_coupling T (proposalKernel F) (proposalKernel f)
       (proposalKernel h) (proposalKernel_stochastic F) (proposalKernel_stochastic f)
@@ -532,8 +532,8 @@ private theorem capped_mass {m : ℕ} (b c g p : Fin (m + 2) → ℤ) (l r : Fin
       (proposalKernel_symmetric h reverseProposal reverseProposal_involutive
         (cappedProposal_reverse_of_ne c g p l r))
       (cappedKernel_connected b g p l r) (cappedKernel_connected c g p l r)
-      (proposalKernel_compatible F f (fun z => z.1.1) (fun _ _ => rfl))
-      (proposalKernel_compatible F h (fun z => z.1.2) (fun _ _ => rfl))
+      (proposalKernel_compatible F f (fun z => z.val.1) (fun _ _ => rfl))
+      (proposalKernel_compatible F h (fun z => z.val.2) (fun _ _ => rfl))
   exact ⟨mass, hm, hs, hfirst, hsecond⟩
 
 
@@ -548,11 +548,11 @@ theorem exists_uniform_ordered_capped_mass {m : ℕ}
     ∀ [Finite A] [Finite B],
     letI : Fintype A := Fintype.ofFinite A
     letI : Fintype B := Fintype.ofFinite B
-    let T : Set (A × B) := {z | ∀ t, z.1.1 0 t ≤ z.2.1 0 t}
+    let T : Set (A × B) := {z | ∀ t, z.1.val 0 t ≤ z.2.val 0 t}
     letI : Fintype T := Fintype.ofFinite T
     ∃ mass : T → ℝ, (∀ z, 0 ≤ mass z) ∧ (∑ z, mass z = 1) ∧
-      (∀ x : A, ∑ z with z.1.1 = x, mass z = (Fintype.card A : ℝ)⁻¹) ∧
-      (∀ y : B, ∑ z with z.1.2 = y, mass z = (Fintype.card B : ℝ)⁻¹) := by
+      (∀ x : A, ∑ z with z.val.1 = x, mass z = (Fintype.card A : ℝ)⁻¹) ∧
+      (∀ y : B, ∑ z with z.val.2 = y, mass z = (Fintype.card B : ℝ)⁻¹) := by
   intro _ _
   exact capped_mass b c g p l r hbc hy
 

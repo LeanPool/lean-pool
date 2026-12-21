@@ -1905,7 +1905,7 @@ lemma insertIndex_removeRight {p q : ℕ} {μ : Shuffle p (q + 1)} {r : Fin (p +
       norm_num [ Fin.ext_iff, Fin.val_mk, h_equiv ] at *;
       rw [ show ( μ.removeRight r h |> LeanPool.EilenbergZilber.Shuffle.insertRightIndex ) ( ( μ.val r
           ).2 ) = Finset.card ( Finset.filter ( fun k : Fin ( p + q + 1 ) => ( μ.val ( r.succAbove k )
-          ).2 < ( μ.1 r ).2 ) Finset.univ ) from ?_ ];
+          ).2 < ( μ.val r ).2 ) Finset.univ ) from ?_ ];
       · rw [Finset.card_eq_of_bijective]
         · exact fun i hi => ⟨i, by linarith [Fin.is_lt r]⟩
         · grind;
@@ -1915,7 +1915,7 @@ lemma insertIndex_removeRight {p q : ℕ} {μ : Shuffle p (q + 1)} {r : Fin (p +
         congr! 2
         rename_i x hx
         simp only [removeRight, OrderHom.coe_mk, removeRightFun, Fin.cast_eq_self]
-        have hne : (μ.1 (r.succAbove x)).2 ≠ (μ.1 r).2 :=
+        have hne : (μ.val (r.succAbove x)).2 ≠ (μ.val r).2 :=
           ne_snd_of_isRightVertex h _ (Fin.succAbove_ne r x)
         rw [finRemove_val_lt_iff hne]
 
@@ -1938,8 +1938,8 @@ lemma isRightVertex_swap {p q : ℕ} {μ : Shuffle p q} {r : Fin (p + q + 1)} :
           have hk' : (⟨k.val, by omega⟩ : Fin (p + q)).castSucc = r :=
             Fin.ext (by simpa [Fin.val_castSucc, Fin.val_cast] using congrArg Fin.val hk)
           have hnot : ¬isLeftStep μ ⟨k.val, by omega⟩ := h.2 _ hk'
-          have hsnd : (μ.1 (⟨k.val, by omega⟩ : Fin (p + q)).castSucc).2.val <
-              (μ.1 (⟨k.val, by omega⟩ : Fin (p + q)).succ).2.val := by
+          have hsnd : (μ.val (⟨k.val, by omega⟩ : Fin (p + q)).castSucc).2.val <
+              (μ.val (⟨k.val, by omega⟩ : Fin (p + q)).succ).2.val := by
             have hiff := shuffle_fst_lt_iff_not_snd_lt μ ⟨k.val, by omega⟩
             exact Decidable.not_not.mp (mt hiff.mpr hnot)
           convert hsnd using 1 <;> rfl
@@ -1964,8 +1964,8 @@ lemma isRightVertex_swap {p q : ℕ} {μ : Shuffle p q} {r : Fin (p + q + 1)} :
           convert le_of_not_gt fun h'' => _;
           have := coordSum_eq μ r; have := coordSum_eq μ ⟨ r.val + 1,
               by omega ⟩; simp_all +decide [ Fin.castLE ];
-          linarith [ show ( μ.1 r |>.1 : ℕ ) < ( μ.1 ⟨ r.val + 1, by omega ⟩ |>.1 : ℕ ) from h,
-              show ( μ.1 r |>.2 : ℕ ) < ( μ.1 ⟨ r.val + 1, by omega ⟩ |>.2 : ℕ ) from h'' ]
+          linarith [ show ( μ.val r |>.1 : ℕ ) < ( μ.val ⟨ r.val + 1, by omega ⟩ |>.1 : ℕ ) from h,
+              show ( μ.val r |>.2 : ℕ ) < ( μ.val ⟨ r.val + 1, by omega ⟩ |>.2 : ℕ ) from h'' ]
 
 lemma removeRight_eq_swap_removeLeft {p q : ℕ} (μ : Shuffle p (q + 1)) (r : Fin (p + q + 2))
     (h : isRightVertex μ (r.cast (by omega))) :
@@ -2042,20 +2042,20 @@ lemma nondiag_mem_insertLeft_or_insertRight {p q : ℕ}
     let rFin : Fin (p + (q + 1) + 2) := ⟨r.val, by omega⟩
     have hr_eq : (rFin.cast (by omega) : Index ((p + 1) + (q + 1))) = r := Fin.ext rfl
     have h' : isLeftVertex μ (rFin.cast (by omega)) := hr_eq ▸ h
-    refine ⟨(μ.1 (rFin.cast (by omega))).1, removeLeft μ rFin h',
+    refine ⟨(μ.val (rFin.cast (by omega))).1, removeLeft μ rFin h',
       (insertLeft_removeLeft h').symm, ?_⟩
     simpa [hr_eq] using congrArg Fin.val (insertIndex_removeLeft h')
   · -- Right vertex case
     let rFin : Fin ((p + 1) + q + 2) := ⟨r.val, by omega⟩
     have hr_eq : (rFin.cast (by omega) : Index ((p + 1) + (q + 1))) = r := Fin.ext rfl
     have h' : isRightVertex μ (rFin.cast (by omega)) := hr_eq ▸ h
-    refine ⟨(μ.1 (rFin.cast (by omega))).2, removeRight μ rFin h', ?_, ?_⟩
+    refine ⟨(μ.val (rFin.cast (by omega))).2, removeRight μ rFin h', ?_, ?_⟩
     · have h_swap := removeRight_eq_swap_removeLeft μ rFin h'
       have h_ins := insertRightStep_eq_swap (removeRight μ rFin h')
-        (μ.1 (rFin.cast (by omega))).2
+        (μ.val (rFin.cast (by omega))).2
       apply (swapEquiv (p + 1) (q + 1)).injective
       change μ.swap = ((μ.removeRight rFin h').insertRightStep
-        (μ.1 (rFin.cast (by omega))).2).swap
+        (μ.val (rFin.cast (by omega))).2).swap
       rw [h_ins, h_swap, swap_swap]
       let rFin' : Fin (q + (p + 1) + 2) := rFin.cast (by omega)
       have hL : isLeftVertex μ.swap (rFin'.cast (by omega)) := by
@@ -2108,10 +2108,10 @@ lemma insertRightStep_not_isLeftType {p q : ℕ}
       false_or, inf_eq_left, add_tsub_cancel_right] at h_left_step ⊢;
   split_ifs at h_left_step <;> try linarith [ Fin.is_lt ( ν.insertRightIndex k ) ] ;
   any_goals omega;
-  · have := ν.1.monotone ( show ⟨ Min.min ( ν.insertRightIndex k : ℕ ) ( p + q ),
+  · have := ν.val.monotone ( show ⟨ Min.min ( ν.insertRightIndex k : ℕ ) ( p + q ),
         by omega ⟩ ≤ ⟨ p + q, by omega ⟩ from Nat.min_le_right _ _
         ); simp_all +decide only [lt_self_iff_false, not_false_eq_true];
-    have h_last : ν.1 ⟨p + q, by omega⟩ = (Fin.last (p), Fin.last q) := by
+    have h_last : ν.val ⟨p + q, by omega⟩ = (Fin.last (p), Fin.last q) := by
       exact Shuffle.apply_last ν
     generalize_proofs at *; simp_all +decide only [Nat.add_succ_sub_one, min_lt_iff,
         add_lt_add_iff_left, lt_add_iff_pos_right, or_true];
@@ -2137,7 +2137,7 @@ lemma isDiagonalVertex_bounds {p q : ℕ} {μ : Shuffle p q}
 lemma diagonal_left_fst_pos {p q : ℕ} {μ : Shuffle (p) (q)}
     {r : Index (p + (q))} (hr : isDiagonalVertex μ r)
     (hL : isLeftStep μ ⟨r.val - 1, by have := (isDiagonalVertex_bounds hr).2; omega⟩) :
-    0 < (μ.1 r).1.val := by
+    0 < (μ.val r).1.val := by
   have ⟨h₁, h₂⟩ := isDiagonalVertex_bounds hr
   have hstep := shuffle_step μ ⟨r.val - 1, by omega⟩
   have hcs : (⟨r.val - 1, by omega⟩ : Fin ((p) + (q))).castSucc =
@@ -2156,7 +2156,7 @@ lemma diagonal_left_fst_pos {p q : ℕ} {μ : Shuffle (p) (q)}
 lemma diagonal_right_snd_pos {p q : ℕ} {μ : Shuffle (p) (q)}
     {r : Index (p + (q))} (hr : isDiagonalVertex μ r)
     (hR : ¬isLeftStep μ ⟨r.val - 1, by have := (isDiagonalVertex_bounds hr).2; omega⟩) :
-    0 < (μ.1 r).2.val := by
+    0 < (μ.val r).2.val := by
   have ⟨h₁, h₂⟩ := isDiagonalVertex_bounds hr
   have hstep := shuffle_step μ ⟨r.val - 1, by omega⟩
   have hcs : (⟨r.val - 1, by omega⟩ : Fin ((p) + (q))).castSucc =
@@ -2187,7 +2187,7 @@ def swapDiagonalStepsFun {p q : ℕ} (μ : Shuffle p q)
         have hfst_pos := diagonal_left_fst_pos hr hL
         -- snd < q+1 because step r is right (snd increments at r),
         -- so μ(r+1).2 > μ(r).2 and μ(r+1).2 ≤ q+1
-        have hsnd_lt : (μ.1 r).2.val < q := by
+        have hsnd_lt : (μ.val r).2.val < q := by
           -- Step r is right (not left) in LR diagonal, so snd increments at r
           unfold isDiagonalVertex at hr; simp [h₁, h₂] at hr
           have hnotL : ¬isLeftStep μ ⟨r.val, h₂⟩ := by tauto
@@ -2196,19 +2196,19 @@ def swapDiagonalStepsFun {p q : ℕ} (μ : Shuffle p q)
             Fin.ext (by simp [Fin.castSucc])
           rw [hcs] at hstep
           unfold isLeftStep at hnotL; rw [hcs] at hnotL
-          have hsucc_snd := (μ.1 (⟨r.val, h₂⟩ : Fin ((p) + (q))).succ).2.isLt
+          have hsucc_snd := (μ.val (⟨r.val, h₂⟩ : Fin ((p) + (q))).succ).2.isLt
           rcases hstep with ⟨h1, _⟩ | ⟨_, h2⟩
           · exfalso; exact hnotL (by omega)
           · omega
-        (⟨(μ.1 r).1.val - 1, by omega⟩,
-         ⟨(μ.1 r).2.val + 1, by omega⟩)
+        (⟨(μ.val r).1.val - 1, by omega⟩,
+         ⟨(μ.val r).2.val + 1, by omega⟩)
       else
         -- RL case: fst increments, snd decrements
         -- snd ≥ 1 (step r-1 incremented snd) so snd - 1 is valid
         have hsnd_pos := diagonal_right_snd_pos hr (by exact hL)
         -- fst < p+1 because step r is left (fst increments at r),
         -- so μ(r+1).1 > μ(r).1 and μ(r+1).1 ≤ p+1
-        have hfst_lt : (μ.1 r).1.val < p := by
+        have hfst_lt : (μ.val r).1.val < p := by
           -- Step r is left in RL diagonal, so fst increments at r
           unfold isDiagonalVertex at hr; simp [h₁, h₂] at hr
           have hisL : isLeftStep μ ⟨r.val, h₂⟩ := by tauto
@@ -2217,14 +2217,14 @@ def swapDiagonalStepsFun {p q : ℕ} (μ : Shuffle p q)
             Fin.ext (by simp [Fin.castSucc])
           rw [hcs] at hstep
           unfold isLeftStep at hisL; rw [hcs] at hisL
-          have hsucc_fst := (μ.1 (⟨r.val, h₂⟩ : Fin ((p) + (q))).succ).1.isLt
+          have hsucc_fst := (μ.val (⟨r.val, h₂⟩ : Fin ((p) + (q))).succ).1.isLt
           rcases hstep with ⟨h1, _⟩ | ⟨h1, _⟩
           · omega
-          · exfalso; exact absurd (by omega : (μ.1 r).1.val < _) (by omega)
-        (⟨(μ.1 r).1.val + 1, by omega⟩,
-         ⟨(μ.1 r).2.val - 1, by omega⟩)
+          · exfalso; exact absurd (by omega : (μ.val r).1.val < _) (by omega)
+        (⟨(μ.val r).1.val + 1, by omega⟩,
+         ⟨(μ.val r).2.val - 1, by omega⟩)
     else
-      μ.1 i
+      μ.val i
 
 /-- `swapDiagonalStepsFun` preserves the coordinate sum: fst + snd = i for all i.
 At `i ≠ r` this is `coordSum_eq μ`. At `i = r` the ±1 adjustments cancel. -/
@@ -2256,8 +2256,8 @@ section
 private lemma swapDiagonalStepsFun_local_bounds {p q : ℕ}
     (μ : Shuffle (p) (q)) (r : Index (p + (q)))
     (hr : isDiagonalVertex μ r) :
-    μ.1 ⟨r.val - 1, by have := isDiagonalVertex_bounds hr; omega⟩ ≤ swapDiagonalStepsFun μ r hr r ∧
-    swapDiagonalStepsFun μ r hr r ≤ μ.1 ⟨r.val + 1, by have := isDiagonalVertex_bounds hr;
+    μ.val ⟨r.val - 1, by have := isDiagonalVertex_bounds hr; omega⟩ ≤ swapDiagonalStepsFun μ r hr r ∧
+    swapDiagonalStepsFun μ r hr r ≤ μ.val ⟨r.val + 1, by have := isDiagonalVertex_bounds hr;
                                                          omega⟩ := by
       -- By definition of swapDiagonalStepsFun, we need to consider the two cases for the diagonal
       -- vertex.
@@ -2265,9 +2265,9 @@ private lemma swapDiagonalStepsFun_local_bounds {p q : ℕ}
       all_goals generalize_proofs at *;
       · -- By definition of swapDiagonalStepsFun, when isLeftStep is true, the function returns
         -- (μ(r-1).fst, μ(r-1).snd + 1).
-        have h_swap : μ.swapDiagonalStepsFun r hr r = (⟨(μ.1 r).1.val - 1, by
-          exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.1 r |>.1 ) ]
-                                                                )⟩, ⟨(μ.1 r).2.val + 1, by
+        have h_swap : μ.swapDiagonalStepsFun r hr r = (⟨(μ.val r).1.val - 1, by
+          exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.val r |>.1 ) ]
+                                                                )⟩, ⟨(μ.val r).2.val + 1, by
           simp +zetaDelta only [Order.lt_add_one_iff, tsub_le_iff_right, Fin.is_le',
               Order.add_one_le_iff] at *;
           unfold isDiagonalVertex at hr
@@ -2284,19 +2284,19 @@ private lemma swapDiagonalStepsFun_local_bounds {p q : ℕ}
         generalize_proofs at *;
         -- By definition of swapDiagonalStepsFun, we know that μ(r) is equal to (μ(r-1).fst + 1,
         -- μ(r-1).snd).
-        have h_mu_r : μ.1 r = (⟨(μ.1 ⟨r.val - 1, by
+        have h_mu_r : μ.val r = (⟨(μ.val ⟨r.val - 1, by
           omega⟩).1.val + 1, by
           exact Nat.lt_succ_of_le ( Nat.le_trans ( Nat.succ_le_of_lt hL ) ( Nat.le_of_lt_succ (
               by simp only [Fin.succ_mk,
             Nat.succ_eq_add_one, Fin.is_lt] ) ) ) ⟩,
-            ⟨(μ.1 ⟨r.val - 1, by
+            ⟨(μ.val ⟨r.val - 1, by
           omega⟩).2.val, by
           grind only []⟩) := by
           generalize_proofs at *;
-          have h_step : μ.1 (Fin.succ ⟨r.val - 1, by
-            omega⟩) = (⟨(μ.1 ⟨r.val - 1, by
+          have h_step : μ.val (Fin.succ ⟨r.val - 1, by
+            omega⟩) = (⟨(μ.val ⟨r.val - 1, by
             omega⟩).1.val + 1, by
-            omega⟩, ⟨(μ.1 ⟨r.val - 1, by
+            omega⟩, ⟨(μ.val ⟨r.val - 1, by
             omega⟩).2.val, by
             linarith⟩) := by
             have := shuffle_step μ ⟨r.val - 1, by
@@ -2311,9 +2311,9 @@ private lemma swapDiagonalStepsFun_local_bounds {p q : ℕ}
           exact Eq.symm ( Fin.ext <| Nat.succ_pred_eq_of_pos <| Nat.pos_of_ne_zero <|
               by rintro h; have := isDiagonalVertex_bounds hr; aesop )))
         generalize_proofs at *;
-        have h_mu_r_next : μ.1 ⟨r.val + 1, by
-          omega⟩ = (⟨(μ.1 r).1.val, by
-          exact (μ.1 r).1.isLt⟩, ⟨(μ.1 r).2.val + 1, by
+        have h_mu_r_next : μ.val ⟨r.val + 1, by
+          omega⟩ = (⟨(μ.val r).1.val, by
+          exact (μ.val r).1.isLt⟩, ⟨(μ.val r).2.val + 1, by
           omega⟩) := by
           have h_mu_r_next : ¬isLeftStep μ ⟨r.val, by
             exact Nat.lt_of_succ_lt_succ ‹_›⟩ := by
@@ -2328,12 +2328,12 @@ private lemma swapDiagonalStepsFun_local_bounds {p q : ℕ}
         generalize_proofs at *;
         simp_all +decide [ Prod.le_def, Fin.le_def ];
       · -- Since μ(r-1) is a right step, we have (μ.1 r).2 = (μ.1 r-1).2 + 1.
-        have h_right_step : (μ.1 r).2.val = (μ.1 ⟨r.val - 1, by
+        have h_right_step : (μ.val r).2.val = (μ.val ⟨r.val - 1, by
           omega⟩).2.val + 1 := by
-          have h_right_step : (μ.1 ⟨r.val - 1, by
-            omega⟩).1.val = (μ.1 r).1.val := by
+          have h_right_step : (μ.val ⟨r.val - 1, by
+            omega⟩).1.val = (μ.val r).1.val := by
             rcases r with ⟨ _ | r, hr ⟩ <;> norm_num at *;
-            exact Classical.not_not.1 fun h => hL <| by exact lt_of_le_of_ne ( by exact μ.1.monotone
+            exact Classical.not_not.1 fun h => hL <| by exact lt_of_le_of_ne ( by exact μ.val.monotone
                                                                                    ( Nat.le_succ _ )
                                                                                    |> And.left
                                                                                    ) <| Ne.symm <|
@@ -2354,8 +2354,8 @@ private lemma swapDiagonalStepsFun_local_bounds {p q : ℕ}
             unfold isDiagonalVertex at hr; simp_all +decide ;
           · linarith! [ shuffle_step μ ⟨ r, by linarith ⟩ ]
         generalize_proofs at *;
-        have h_left_step : (μ.1 ⟨r.val + 1, by
-          grind only []⟩).1.val = (μ.1 r).1.val + 1 := by
+        have h_left_step : (μ.val ⟨r.val + 1, by
+          grind only []⟩).1.val = (μ.val r).1.val + 1 := by
           have := shuffle_step μ ⟨ r.val, by
             linarith [ Fin.is_lt r ] ⟩
           generalize_proofs at *;
@@ -2363,20 +2363,20 @@ private lemma swapDiagonalStepsFun_local_bounds {p q : ℕ}
         generalize_proofs at *;
         -- By definition of `swapDiagonalStepsFun`, we need to consider the two cases for the
         -- diagonal vertex. Since `hL` is false, we have `¬isLeftStep μ ⟨r.val - 1, _⟩`.
-        have h_swap : swapDiagonalStepsFun μ r hr r = (⟨(μ.1 r).1.val + 1, by
-          grind only []⟩, ⟨(μ.1 r).2.val - 1, by
+        have h_swap : swapDiagonalStepsFun μ r hr r = (⟨(μ.val r).1.val + 1, by
+          grind only []⟩, ⟨(μ.val r).2.val - 1, by
           grind only []⟩) := by
           -- By definition of swapDiagonalStepsFun, when i = r and hL is false, we have:
           simp [swapDiagonalStepsFun, hL]
         generalize_proofs at *;
         constructor <;> simp_all +decide only [add_tsub_cancel_right, Fin.eta, Prod.le_def,
             Std.le_refl, and_true];
-        · exact Nat.le_succ_of_le ( μ.1.monotone ( Nat.pred_le _ ) |> And.left );
+        · exact Nat.le_succ_of_le ( μ.val.monotone ( Nat.pred_le _ ) |> And.left );
         · constructor
           · simp only [Fin.le_iff_val_le_val]; omega
           -- `by omega` alone fails: omega doesn't reduce `Fin.le` to `val ≤ val`,
           -- so we `simp [Fin.le_def]` first to expose the ℕ comparison.
-          · exact μ.1.monotone (show _ ≤ _ by simp [Fin.le_def]; omega) |>.2
+          · exact μ.val.monotone (show _ ≤ _ by simp [Fin.le_def]; omega) |>.2
 
 end
 
@@ -2388,19 +2388,19 @@ lemma swapDiagonalStepsFun_monotone {p q : ℕ}
   unfold swapDiagonalStepsFun;
   intro i j hij; by_cases hi : i = r <;> by_cases hj : j = r <;> simp +decide only [hi, hj,
       Std.le_refl, ↓reduceIte] at hij ⊢;
-  · have h_swap_diag : swapDiagonalStepsFun μ r hr r ≤ μ.1 j := by
-      have h_swap_diag : swapDiagonalStepsFun μ r hr r ≤ μ.1 ⟨r.val + 1, by
+  · have h_swap_diag : swapDiagonalStepsFun μ r hr r ≤ μ.val j := by
+      have h_swap_diag : swapDiagonalStepsFun μ r hr r ≤ μ.val ⟨r.val + 1, by
         grind⟩ := by
         exact swapDiagonalStepsFun_local_bounds μ r hr |>.2
       generalize_proofs at *;
       refine le_trans h_swap_diag ?_
-      exact μ.1.monotone ( Nat.succ_le_of_lt ( hij.lt_of_ne' hj ) );
+      exact μ.val.monotone ( Nat.succ_le_of_lt ( hij.lt_of_ne' hj ) );
     unfold swapDiagonalStepsFun at h_swap_diag; simp_all +decide [ Fin.ext_iff ] ;
   · have := swapDiagonalStepsFun_local_bounds μ r hr;
     convert this.1.trans' _ using 1;
     · unfold LeanPool.EilenbergZilber.Shuffle.swapDiagonalStepsFun; aesop;
-    · exact μ.1.monotone ( Nat.le_pred_of_lt ( hij.lt_of_ne hi ) );
-  · exact μ.1.monotone hij
+    · exact μ.val.monotone ( Nat.le_pred_of_lt ( hij.lt_of_ne hi ) );
+  · exact μ.val.monotone hij
 
 /-- `swapDiagonalStepsFun` is injective.  Follows from monotonicity +
 coordinate-sum preservation (same argument as for `insertLeftStep`). -/
@@ -2440,7 +2440,7 @@ the same value as the original shuffle `μ`. This follows directly from the defi
 lemma swapDiagonalSteps_apply_ne {p q : ℕ} (μ : Shuffle (p) (q))
     (r : Index (p + (q))) (hr : isDiagonalVertex μ r)
     (i : Index (p + (q))) (hi : i ≠ r) :
-    (swapDiagonalSteps μ r hr).1 i = μ.1 i := by
+    (swapDiagonalSteps μ r hr).val i = μ.val i := by
   exact ite_eq_right hi
 
 /-
@@ -2451,13 +2451,13 @@ the `then` branch of `swapDiagonalStepsFun`.
 lemma swapDiagonalSteps_apply_r_of_left {p q : ℕ} (μ : Shuffle (p) (q))
     (r : Index (p + (q))) (hr : isDiagonalVertex μ r)
     (hL : isLeftStep μ ⟨r.val - 1, by have := (isDiagonalVertex_bounds hr).2; omega⟩) :
-    (swapDiagonalSteps μ r hr).1 r =
-      (⟨(μ.1 r).1.val - 1, by
-        exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.1 r |>.1 ) ]
-                                                              )⟩, ⟨(μ.1 r).2.val + 1, by
+    (swapDiagonalSteps μ r hr).val r =
+      (⟨(μ.val r).1.val - 1, by
+        exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.val r |>.1 ) ]
+                                                              )⟩, ⟨(μ.val r).2.val + 1, by
         -- Since the second component of `μ r` is in `Fin (q)`, its value is between 0 and q.
-        have h_snd_range : (μ.1 r).2.val < q := by
-          have h_snd_lt : (μ.1 r).2.val < q := by
+        have h_snd_range : (μ.val r).2.val < q := by
+          have h_snd_lt : (μ.val r).2.val < q := by
             have h_not_left : ¬isLeftStep μ ⟨r.val, (isDiagonalVertex_bounds hr).2⟩ := by
               unfold isDiagonalVertex at hr; simp [hL] at hr; tauto;
             have h_step := shuffle_step μ ⟨r.val, (isDiagonalVertex_bounds hr).2⟩
@@ -2477,13 +2477,13 @@ If the step entering the diagonal vertex `r` is a Right step (not
 lemma swapDiagonalSteps_apply_r_of_right {p q : ℕ} (μ : Shuffle (p) (q))
     (r : Index (p + (q))) (hr : isDiagonalVertex μ r)
     (hR : ¬ isLeftStep μ ⟨r.val - 1, by have := (isDiagonalVertex_bounds hr).2; omega⟩) :
-    (swapDiagonalSteps μ r hr).1 r =
-      (⟨(μ.1 r).1.val + 1, by
+    (swapDiagonalSteps μ r hr).val r =
+      (⟨(μ.val r).1.val + 1, by
         -- By definition of `isDiagonalVertex`, we know that `isLeftStep μ ⟨r.val, h₂⟩` is false.
         unfold isDiagonalVertex at hr; simp_all +decide [];
         split_ifs at hr; simp_all +decide [ isLeftStep ];
-        grind⟩, ⟨(μ.1 r).2.val - 1, by
-        exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.1 r |>.2 ) ]
+        grind⟩, ⟨(μ.val r).2.val - 1, by
+        exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.val r |>.2 ) ]
                                                               )⟩) := by
         unfold LeanPool.EilenbergZilber.Shuffle.swapDiagonalSteps
         generalize_proofs at *;
@@ -2526,7 +2526,7 @@ lemma swapDiagonalSteps_flip_prev {p q : ℕ} (μ : Shuffle (p) (q))
           · constructor <;> intro h <;> contrapose! h;
             · convert Nat.le_refl _ using 1;
               rotate_left;
-              · exact ( μ.1 ⟨ r + 1, by omega ⟩ |>.1 : ℕ ) - 1
+              · exact ( μ.val ⟨ r + 1, by omega ⟩ |>.1 : ℕ ) - 1
               (generalize_proofs at *; (simp_all +decide only [add_tsub_cancel_right, Fin.le_def,
                   tsub_le_iff_right, Std.le_refl, iff_true] ););
               rw [ swapDiagonalSteps_apply_ne ] <;> norm_num [ h ];
@@ -2539,12 +2539,12 @@ lemma swapDiagonalSteps_flip_prev {p q : ℕ} (μ : Shuffle (p) (q))
           grind +ring;
         · -- Since `hL` states that `isLeftStep μ ⟨r, by omega⟩` is false, we have `(μ.1 ⟨r, by
           -- omega⟩).1 = (μ.1 ⟨r + 1, by omega⟩).1`.
-          have h_eq : (μ.1 ⟨r, by omega⟩).1 = (μ.1 ⟨r + 1, by omega⟩).1 := by
+          have h_eq : (μ.val ⟨r, by omega⟩).1 = (μ.val ⟨r + 1, by omega⟩).1 := by
             -- Since `hL` states that `isLeftStep μ ⟨r, by omega⟩` is false, we have `(μ.1 ⟨r, by
             -- omega⟩).1 = (μ.1 ⟨r + 1, by omega⟩).1` by definition of `isLeftStep`.
             simp only [isLeftStep, Fin.castSucc_mk, Fin.succ_mk, Fin.val_fin_lt, not_lt] at hL ⊢
             generalize_proofs at *; (
-            exact le_antisymm ( by simpa using μ.1.monotone ( show ⟨ r, by omega ⟩ ≤ ⟨ r + 1,
+            exact le_antisymm ( by simpa using μ.val.monotone ( show ⟨ r, by omega ⟩ ≤ ⟨ r + 1,
                                     by omega ⟩ from Nat.le_succ _ ) |> And.left ) hL)
           generalize_proofs at *; (
           rw [ swapDiagonalSteps_apply_ne, swapDiagonalSteps_apply_r_of_right
@@ -2584,8 +2584,8 @@ lemma swapDiagonalSteps_flip_curr {p q : ℕ} (μ : Shuffle (p) (q))
       by_cases h : isLeftStep μ ⟨r.val - 1, by
         exact lt_of_le_of_lt ( Nat.pred_le _ ) ‹_›⟩
       all_goals generalize_proofs at *;
-      · have h_step : (μ.1 (Fin.succ ⟨r.val, by
-          assumption⟩)).1.val = (μ.1 ⟨r.val, by
+      · have h_step : (μ.val (Fin.succ ⟨r.val, by
+          assumption⟩)).1.val = (μ.val ⟨r.val, by
           grind only []⟩).1.val := by
           have := shuffle_step μ ⟨r.val, by
             assumption⟩
@@ -2608,17 +2608,17 @@ lemma swapDiagonalSteps_flip_curr {p q : ℕ} (μ : Shuffle (p) (q))
             not_lt];
         rw [ show ( μ.swapDiagonalSteps r hr : LeanPool.EilenbergZilber.Index ( p + ( q ) ) →o
             LeanPool.EilenbergZilber.Index ( p ) × LeanPool.EilenbergZilber.Index ( q ) ) r =
-            ( ⟨ ( μ.1 r ).1.val + 1, by
+            ( ⟨ ( μ.val r ).1.val + 1, by
               unfold LeanPool.EilenbergZilber.Shuffle.isDiagonalVertex at hr; simp_all +decide [] ;
-              have := μ.1 r |>.1.isLt; have := μ.1 r |>.2.isLt;
+              have := μ.val r |>.1.isLt; have := μ.val r |>.2.isLt;
                   simp_all +arith +decide [ LeanPool.EilenbergZilber.Shuffle.isLeftStep ];
-              grind only [] ⟩, ⟨ ( μ.1 r ).2.val - 1, by
-              exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.1 r |>.2
+              grind only [] ⟩, ⟨ ( μ.val r ).2.val - 1, by
+              exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.val r |>.2
                                                                     ) ] ) ⟩ ) from ?_ ]
         all_goals generalize_proofs at *;
         · rw [ show ( μ.swapDiagonalSteps r hr : LeanPool.EilenbergZilber.Index ( p + ( q ) ) →o
               LeanPool.EilenbergZilber.Index ( p ) × LeanPool.EilenbergZilber.Index ( q ) ) ⟨ r.val
-              + 1, by omega ⟩ = μ.1 ⟨ r.val + 1, by omega ⟩ from ?_ ];
+              + 1, by omega ⟩ = μ.val ⟨ r.val + 1, by omega ⟩ from ?_ ];
           · rw [ Fin.lt_def, Fin.le_iff_val_le_val ]; simp +arith +decide only [Fin.val_fin_le];
             constructor <;> intro <;> simp_all +decide only [Order.lt_add_one_iff,
                 Order.add_one_le_iff, tsub_le_iff_right, Fin.is_le', Nat.succ_le_iff];
@@ -2666,7 +2666,7 @@ The `swapDiagonalSteps` map agrees with the original shuffle at all indices othe
 lemma swapDiagonalSteps_apply_ne_r {p q : ℕ}
     (μ : Shuffle (p) (q)) (r : Index (p + (q)))
     (hr : isDiagonalVertex μ r) (i : Index (p + (q))) (h : i ≠ r) :
-    (swapDiagonalSteps μ r hr).1 i = μ.1 i := by
+    (swapDiagonalSteps μ r hr).val i = μ.val i := by
   exact ite_eq_right h
 
 /-
@@ -2678,10 +2678,10 @@ lemma swapDiagonalSteps_val_r {p q : ℕ}
     (hr : isDiagonalVertex μ r)
     (rm1 : Fin ((p) + (q)))
     (h_rm1 : rm1.val = r.val - 1) :
-    (swapDiagonalSteps μ r hr).1 r =
+    (swapDiagonalSteps μ r hr).val r =
       if h : isLeftStep μ rm1 then
-        (⟨(μ.1 r).1.val - 1, by
-          grind⟩, ⟨(μ.1 r).2.val + 1, by
+        (⟨(μ.val r).1.val - 1, by
+          grind⟩, ⟨(μ.val r).2.val + 1, by
           have h_snd_lt : ¬isLeftStep μ ⟨r.val, by have := (isDiagonalVertex_bounds hr).2;
                                                     omega⟩ := by
             have h_snd_lt : ¬isLeftStep μ ⟨r.val, by have := (isDiagonalVertex_bounds hr).2;
@@ -2702,7 +2702,7 @@ lemma swapDiagonalSteps_val_r {p q : ℕ}
           generalize_proofs at *; (
           unfold isLeftStep at h_snd_lt; simp_all +decide [ Fin.castSucc, Fin.succ ] ; omega;))⟩)
       else
-        (⟨(μ.1 r).1.val + 1, by
+        (⟨(μ.val r).1.val + 1, by
           convert Nat.lt_succ_of_le ( Fin.is_le _ ) using 1;
           on_goal 1 => convert rfl
           convert Fin.val_cast_of_lt _;
@@ -2715,7 +2715,7 @@ lemma swapDiagonalSteps_val_r {p q : ℕ}
             · grind;
             · exact Fin.ext ( by simp +decide [ h_rm1, Nat.sub_add_cancel ( show 1 ≤ ( r : ℕ ) from
                                   Nat.pos_of_ne_zero ( by aesop_cat ) ) ] );
-            · exact Fin.ext h_rm1⟩, ⟨(μ.1 r).2.val - 1, by
+            · exact Fin.ext h_rm1⟩, ⟨(μ.val r).2.val - 1, by
           exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.1 r |>.2 ) ]
                                                                 )⟩) := by
           -- By definition of swapDiagonalSteps, applying it twice returns the original shuffle.

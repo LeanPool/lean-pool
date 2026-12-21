@@ -723,17 +723,17 @@ private theorem not_mem_replacement_of_no_projection {F : ConvexFlag}
   subst k
   have hbTarget : xi.eval b hbEval = xi.eval (p i) hpiEval :=
     xi.eval_congr_point hk.symm hbEval hpiEval
-  have hrTarget : xi.eval r.1 haEval = xi.eval (p i) hpiEval := by
+  have hrTarget : xi.eval r.val haEval = xi.eval (p i) hpiEval := by
     apply le_antisymm
     · exact hrb.trans_eq hbTarget
     · exact hpia
   obtain ⟨lift, hliftHull, hrLiftProjection⟩ :=
-    (mem_weakConvexHull_iff_exists_projection hfiniteRange r.1).1 hrWeak
+    (mem_weakConvexHull_iff_exists_projection hfiniteRange r.val).1 hrWeak
   rcases hliftHull with ⟨n, liftPoint, liftWeight, hliftPoint, hliftComb⟩
   rcases hrLiftProjection with ⟨hliftBase, hliftVal⟩
   let hliftEval : xi.EvaluableAt lift := hliftBase.trans haEval
   have hliftTarget : xi.eval lift hliftEval = xi.eval (p i) hpiEval := by
-    have hprojEval := xi.eval_eq_of_projection r.1 lift hliftBase hliftVal haEval
+    have hprojEval := xi.eval_eq_of_projection r.val lift hliftBase hliftVal haEval
     exact hprojEval.symm.trans hrTarget
   have hactiveEq (t : Fin n) (ht : 0 < liftWeight t) : liftPoint t = p i := by
     by_contra htne
@@ -789,7 +789,7 @@ private theorem not_mem_replacement_of_no_projection {F : ConvexFlag}
     hliftComb.result_eq_of_active_eq hactiveEq
   apply hrProjection
   refine ⟨i, ?_⟩
-  exact Eq.mp (congrArg (fun q : F.Point ↦ r.1.IsProjectionOf q) hliftEq)
+  exact Eq.mp (congrArg (fun q : F.Point ↦ r.val.IsProjectionOf q) hliftEq)
     ⟨hliftBase, hliftVal⟩
 
 /-- The flagged Doignon step used in the proof of Flag Helly. -/
@@ -828,30 +828,30 @@ private theorem flaggedDoignon {F : ConvexFlag} (Ω : F.ProperPointSet)
     exists_integral_point_outside_range Ω p hp hlarge
   let R : Finset {q : F.Point // q.IsIntegral} :=
     Finset.univ.filter fun q ↦
-      q.1 ∈ Ω ∧ q.1 ∈ F.weakConvexHull (Set.range p) ∧ q.1 ∉ Set.range p
+      q.val ∈ Ω ∧ q.val ∈ F.weakConvexHull (Set.range p) ∧ q.val ∉ Set.range p
   have hRnonempty : R.Nonempty := by
     refine ⟨⟨r₀, hr₀int⟩, ?_⟩
     simp only [R, Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨hr₀Ω, hr₀Weak, hr₀notRange⟩
   let deletionCount (q : {q : F.Point // q.IsIntegral}) : ℕ :=
-    (Finset.univ.filter fun i ↦ q.1 ∈ F.weakConvexHull (deletion p i)).card
+    (Finset.univ.filter fun i ↦ q.val ∈ F.weakConvexHull (deletion p i)).card
   obtain ⟨r, hrR, hrmax⟩ := R.exists_max_image deletionCount hRnonempty
-  have hrData : r.1 ∈ Ω ∧ r.1 ∈ F.weakConvexHull (Set.range p) ∧
-      r.1 ∉ Set.range p := by
+  have hrData : r.val ∈ Ω ∧ r.val ∈ F.weakConvexHull (Set.range p) ∧
+      r.val ∉ Set.range p := by
     simpa only [R, Finset.mem_filter, Finset.mem_univ, true_and] using hrR
-  have hrΩ : r.1 ∈ Ω := hrData.1
-  have hrWeak : r.1 ∈ F.weakConvexHull (Set.range p) := hrData.2.1
-  have hrNotRange : r.1 ∉ Set.range p := hrData.2.2
-  by_cases hrProjection : ∃ i, r.1.IsProjectionOf (p i)
+  have hrΩ : r.val ∈ Ω := hrData.1
+  have hrWeak : r.val ∈ F.weakConvexHull (Set.range p) := hrData.2.1
+  have hrNotRange : r.val ∉ Set.range p := hrData.2.2
+  by_cases hrProjection : ∃ i, r.val.IsProjectionOf (p i)
   · obtain ⟨i, hri⟩ := hrProjection
     exact doignon_projection_contradiction Ω p hp (fun hp' => hminimal hp')
       hweakExtreme r hrΩ hrWeak hrNotRange i hri
   · have hreplacementSeparation (i : I) :
-        p i ∉ F.weakConvexHull (Set.insert r.1 (deletion p i)) :=
+        p i ∉ F.weakConvexHull (Set.insert r.val (deletion p i)) :=
       not_mem_replacement_of_no_projection p hweakExtreme r hrWeak hrProjection i
-    obtain ⟨j, hrNotDelete⟩ := hp.2.2.2 r.1 hrΩ r.2
-    let p' : I → F.Point := Function.update p j r.1
-    have hp'j : p' j = r.1 := by simp [p']
+    obtain ⟨j, hrNotDelete⟩ := hp.2.2.2 r.val hrΩ r.property
+    let p' : I → F.Point := Function.update p j r.val
+    have hp'j : p' j = r.val := by simp [p']
     have hp'ne (k : I) (hkj : k ≠ j) : p' k = p k := by simp [p', hkj]
     have hdeleteJ : deletion p' j = deletion p j := by
       ext x
@@ -860,7 +860,7 @@ private theorem flaggedDoignon {F : ConvexFlag} (Ω : F.ProperPointSet)
         exact ⟨k, hkj, (hp'ne k hkj).symm⟩
       · rintro ⟨k, hkj, rfl⟩
         exact ⟨k, hkj, hp'ne k hkj⟩
-    have hrange : Set.range p' = Set.insert r.1 (deletion p j) := by
+    have hrange : Set.range p' = Set.insert r.val (deletion p j) := by
       ext x
       constructor
       · rintro ⟨k, rfl⟩
@@ -875,14 +875,14 @@ private theorem flaggedDoignon {F : ConvexFlag} (Ω : F.ProperPointSet)
         · obtain ⟨k, hkj, hk⟩ := hx
           exact ⟨k, (hp'ne k hkj).trans hk⟩
     have hp'injective : Function.Injective p' :=
-      injective_update_of_not_mem_range p hp.1 r.1 hrNotRange j
+      injective_update_of_not_mem_range p hp.1 r.val hrNotRange j
     have hp'proper (k : I) : p' k ∈ Ω := by
       by_cases hkj : k = j
       · simpa [hkj, hp'j] using hrΩ
       · simpa [hp'ne k hkj] using hp.2.1 k
     have hp'integral (k : I) : (p' k).IsIntegral := by
       by_cases hkj : k = j
-      · simpa [hkj, hp'j] using r.2
+      · simpa [hkj, hp'j] using r.property
       · simpa [hp'ne k hkj] using hp.2.2.1 k
     have hp'WeaklyConvex : ∀ k,
         p' k ∉ F.weakConvexHull (deletion p' k) := by
@@ -892,7 +892,7 @@ private theorem flaggedDoignon {F : ConvexFlag} (Ω : F.ProperPointSet)
         rw [hp'j, hdeleteJ]
         exact hrNotDelete
       · intro hk
-        have hsub : deletion p' k ⊆ Set.insert r.1 (deletion p k) := by
+        have hsub : deletion p' k ⊆ Set.insert r.val (deletion p k) := by
           intro x hx
           obtain ⟨m, hmk, rfl⟩ := hx
           by_cases hmj : m = j
@@ -941,7 +941,7 @@ private theorem flaggedDoignon {F : ConvexFlag} (Ω : F.ProperPointSet)
     have hsDeleteJ : s ∈ F.weakConvexHull (deletion p j) := by
       rw [← hdeleteJ]
       exact hs j
-    have htransfer (k : I) (hrk : r.1 ∈ F.weakConvexHull (deletion p k))
+    have htransfer (k : I) (hrk : r.val ∈ F.weakConvexHull (deletion p k))
         (hkj : k ≠ j) : deletion p' k ⊆ F.weakConvexHull (deletion p k) := by
       intro x hx
       obtain ⟨m, hmk, rfl⟩ := hx
@@ -951,7 +951,7 @@ private theorem flaggedDoignon {F : ConvexFlag} (Ω : F.ProperPointSet)
         exact hrk
       · rw [hp'ne m hmj]
         exact subset_weakConvexHull F _ ⟨m, hmk, rfl⟩
-    have hsTransfer (k : I) (hrk : r.1 ∈ F.weakConvexHull (deletion p k)) :
+    have hsTransfer (k : I) (hrk : r.val ∈ F.weakConvexHull (deletion p k)) :
         s ∈ F.weakConvexHull (deletion p k) := by
       have hkj : k ≠ j := by
         intro h
@@ -973,7 +973,7 @@ private theorem flaggedDoignon {F : ConvexFlag} (Ω : F.ProperPointSet)
       simp only [R, Finset.mem_filter, Finset.mem_univ, true_and, sCode]
       exact ⟨hsΩ, hsWeak, hsNotRange⟩
     let Ir : Finset I := Finset.univ.filter fun k ↦
-      r.1 ∈ F.weakConvexHull (deletion p k)
+      r.val ∈ F.weakConvexHull (deletion p k)
     let Is : Finset I := Finset.univ.filter fun k ↦
       s ∈ F.weakConvexHull (deletion p k)
     have hIrIs : Ir ⊆ Is := by
@@ -1017,19 +1017,19 @@ private theorem flagHelly_finset {F : ConvexFlag} (Ω : F.ProperPointSet)
     obtain ⟨q, hqΩ, hqint⟩ := hnonempty
     exact ⟨q, hqΩ, hqint, by simp⟩
   by_cases hsmall : G.card ≤ hellyConstant Ω
-  · exact hlocal G hG (Finset.nonempty_iff_ne_empty.mpr hGempty) hsmall
+  · exact hlocal G hG (Finset.ne_empty_iff_nonempty.mpr hGempty) hsmall
   have hlarge : hellyConstant Ω < Fintype.card {S // S ∈ G} := by
     simpa using Nat.lt_of_not_ge hsmall
-  have hsmaller (S : {S // S ∈ G}) : G.erase S.1 ⊂ G :=
-    Finset.erase_ssubset S.2
+  have hsmaller (S : {S // S ∈ G}) : G.erase S.val ⊂ G :=
+    Finset.erase_ssubset S.property
   have heraseFamily (S : {S // S ∈ G}) :
-      ((G.erase S.1 : Finset (Set F.Point)) : Set (Set F.Point)) ⊆ ℱ := by
+      ((G.erase S.val : Finset (Set F.Point)) : Set (Set F.Point)) ⊆ ℱ := by
     intro T hT
     exact hG (Finset.mem_of_mem_erase hT)
   have heraseCommon (S : {S // S ∈ G}) :
       HasCommonWeakHullPoint Ω
-        ((G.erase S.1 : Finset (Set F.Point)) : Set (Set F.Point)) :=
-    ih (G.erase S.1) (hsmaller S) (heraseFamily S)
+        ((G.erase S.val : Finset (Set F.Point)) : Set (Set F.Point)) :=
+    ih (G.erase S.val) (hsmaller S) (heraseFamily S)
   choose q hqΩ hqint hq using heraseCommon
   let points : {S // S ∈ G} → F.Point := fun S ↦ q S
   by_cases hinj : Function.Injective points
@@ -1049,8 +1049,8 @@ private theorem flagHelly_finset {F : ConvexFlag} (Ω : F.ProperPointSet)
     have heq' : q i = q j := by simpa only [points] using heq
     refine ⟨points i, hqΩ i, hqint i, ?_⟩
     intro S hS
-    by_cases hSi : S = i.1
-    · have hmem : S ∈ G.erase j.1 := by
+    by_cases hSi : S = i.val
+    · have hmem : S ∈ G.erase j.val := by
         apply Finset.mem_erase.mpr
         exact ⟨fun h ↦ hij (Subtype.ext (hSi.symm.trans h)), hS⟩
       change q i ∈ F.weakConvexHull S
@@ -1079,10 +1079,10 @@ theorem flagHelly {F : ConvexFlag} (Ω : F.ProperPointSet)
     by_contra hq
     push Not at hq
     exact hfail ⟨q, hqΩ, hqint, hq⟩
-  let A := {q : {q : F.Point // q.IsIntegral} // q.1 ∈ Ω}
+  let A := {q : {q : F.Point // q.IsIntegral} // q.val ∈ Ω}
   let : Fintype A := Fintype.ofFinite A
-  have hmissA (q : A) : ∃ S, S ∈ ℱ ∧ q.1.1 ∉ F.weakConvexHull S :=
-    hmiss q.1.1 q.2 q.1.2
+  have hmissA (q : A) : ∃ S, S ∈ ℱ ∧ q.val.val ∉ F.weakConvexHull S :=
+    hmiss q.val.val q.property q.val.property
   choose badSet hbadSetFamily hbadSet using hmissA
   let G : Finset (Set F.Point) := Finset.univ.image badSet
   have hGFamily : (G : Set (Set F.Point)) ⊆ ℱ := by

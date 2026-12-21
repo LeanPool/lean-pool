@@ -144,13 +144,13 @@ theorem boundaryOutside_converges {U : Set CompleteErdos} (hU : IsOpen U)
       lp.single 2 n (1 / (((d n - 1 : ℕ) : ℝ) + 1)) : Ambient) i =
       ((boundaryStates hU hb hzero n).val.val +
         lp.single 2 n (1 / ((d n : ℝ) + 1)) + lp.single 2 n (a n) : Ambient) i
-    simp only [lp.coeFn_add, Pi.add_apply, lp.single_apply, hc]
+    simp only [FunLike.coe_add, Pi.add_apply, lp.single_apply, hc]
     by_cases hi : i = n
     · subst i
       simp [a]
     · simp [Pi.single_eq_of_ne hi]
   apply tendsto_subtype_rng.mpr
-  have hu := (continuous_subtype_val.tendsto x).comp (hx.comp (tendsto_add_atTop_nat 1))
+  have hu := (continuous_subtypeVal.tendsto x).comp (hx.comp (tendsto_add_atTop_nat 1))
   have hv := hu.add (tendsto_single_zero a ha)
   simpa only [Function.comp_apply, ← he, add_zero] using hv
 
@@ -171,7 +171,7 @@ theorem not_zeroDimensionalSpace : ¬ZeroDimensionalSpace CompleteErdos := by
   intro h
   let := h
   have ho : IsOpen {x : CompleteErdos | ‖x.val‖ < 1} :=
-    isOpen_lt continuous_subtype_val.norm continuous_const
+    isOpen_lt continuous_subtypeVal.norm continuous_const
   obtain ⟨U, hU, hzero, hsub⟩ := exists_isClopen_mem_of_isOpen ho
     (show origin ∈ {x : CompleteErdos | ‖x.val‖ < 1} by simp [origin])
   exact no_small_clopen hU hzero (fun x hx ↦ hsub hx)

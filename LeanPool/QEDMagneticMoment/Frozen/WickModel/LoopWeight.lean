@@ -38,7 +38,7 @@ preserves `φ` (X₄), the flavor is constant on a loop and is read off its repr
 `c₀ = 1`. -/
 noncomputable def loopWeight (P : Params) {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
     (C : Contraction nf nA κ) (φ : Flavoring κ) : ℝ :=
-  ∏ q : ClosedLoop C, P.loopCoeff (fermionFlavor φ q.1.out)
+  ∏ q : ClosedLoop C, P.loopCoeff (fermionFlavor φ q.val.out)
 
 end QED.WickModel
 

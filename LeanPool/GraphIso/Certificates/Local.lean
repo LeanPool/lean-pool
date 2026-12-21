@@ -63,7 +63,7 @@ theorem exists_permGroup (H : Subgroup S) (ψ : S →* Perm Λ) :
     constructor
     · rintro ⟨p, hp, rfl⟩
       obtain ⟨h, rfl⟩ := e.surjective p
-      exact ⟨h, ⟨h.2, (hQR h).1 hp⟩, (hρ h).symm⟩
+      exact ⟨h, ⟨h.property, (hQR h).1 hp⟩, (hρ h).symm⟩
     · rintro ⟨s, ⟨hsH, hsR⟩, rfl⟩
       exact ⟨e ⟨s, hsH⟩, (hQR ⟨s, hsH⟩).2 hsR, hρ ⟨s, hsH⟩⟩
   refine ⟨H.map ι, ρ, ?_, fun i => hmap _ _ fun h => Iff.rfl,
@@ -82,7 +82,7 @@ theorem exists_permGroup (H : Subgroup S) (ψ : S →* Perm Λ) :
     constructor
     · rintro ⟨⟨p, hp⟩, rfl⟩
       obtain ⟨h, rfl⟩ := e.surjective p
-      refine ⟨⟨h, h.2, MonoidHom.mem_ker.2 ?_⟩, rfl⟩
+      refine ⟨⟨h, h.property, MonoidHom.mem_ker.2 ?_⟩, rfl⟩
       rw [← hρ]
       exact MonoidHom.mem_ker.1 hp
     · rintro ⟨⟨s, hsH, hsK⟩, rfl⟩

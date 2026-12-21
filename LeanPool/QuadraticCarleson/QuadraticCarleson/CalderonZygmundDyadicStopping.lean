@@ -604,7 +604,7 @@ def stoppingBadUnion (f : ℝ → ℂ) : Set ℝ :=
   ⋃ c : stoppingCell f, c.val.interval (rootLength f)
 
 theorem measurableSet_stoppingCell_interval {f : ℝ → ℂ} (c : stoppingCell f) :
-    MeasurableSet (c.1.interval (rootLength f)) := measurableSet_Ico
+    MeasurableSet (c.val.interval (rootLength f)) := measurableSet_Ico
 
 theorem measurableSet_stoppingBadUnion (f : ℝ → ℂ) :
     MeasurableSet (stoppingBadUnion f) := by
@@ -612,12 +612,12 @@ theorem measurableSet_stoppingBadUnion (f : ℝ → ℂ) :
   exact MeasurableSet.iUnion measurableSet_stoppingCell_interval
 
 theorem volume_stoppingCell_interval {f : ℝ → ℂ} (c : stoppingCell f) :
-    volume (c.1.interval (rootLength f)) =
-      ENNReal.ofReal (dyadicLength (rootLength f) c.1.depth) :=
+    volume (c.val.interval (rootLength f)) =
+      ENNReal.ofReal (dyadicLength (rootLength f) c.val.depth) :=
   volume_dyadicInterval _ _ _
 
 theorem volume_stoppingCell_interval_lt_top {f : ℝ → ℂ} (c : stoppingCell f) :
-    volume (c.1.interval (rootLength f)) < ∞ := by
+    volume (c.val.interval (rootLength f)) < ∞ := by
   rw [volume_stoppingCell_interval]
   exact ENNReal.ofReal_lt_top
 
@@ -625,43 +625,43 @@ theorem volume_stoppingCell_interval_lt_top {f : ℝ → ℂ} (c : stoppingCell 
 `L¹` mass. -/
 theorem tsum_volume_stoppingCell_le_lintegral_norm {f : ℝ → ℂ}
     (hf : Integrable f) :
-    (∑' c : stoppingCell f, volume (c.1.interval (rootLength f))) ≤
+    (∑' c : stoppingCell f, volume (c.val.interval (rootLength f))) ≤
       ∫⁻ x, ENNReal.ofReal ‖f x‖ := by
   let _ := Encodable.ofCountable (stoppingCell f)
   have hlocal : ∀ c : stoppingCell f,
-      volume (c.1.interval (rootLength f)) ≤
-        ∫⁻ x in c.1.interval (rootLength f), ENNReal.ofReal ‖f x‖ := by
+      volume (c.val.interval (rootLength f)) ≤
+        ∫⁻ x in c.val.interval (rootLength f), ENNReal.ofReal ‖f x‖ := by
     intro c
-    have hfin : volume (c.1.interval (rootLength f)) ≠ ∞ :=
+    have hfin : volume (c.val.interval (rootLength f)) ≠ ∞ :=
       (volume_stoppingCell_interval_lt_top c).ne
-    have havg : 1 < ⨍ x in c.1.interval (rootLength f), ‖f x‖ := c.2.2
-    have hmpos : 0 < volume.real (c.1.interval (rootLength f)) := by
+    have havg : 1 < ⨍ x in c.val.interval (rootLength f), ‖f x‖ := c.property.2
+    have hmpos : 0 < volume.real (c.val.interval (rootLength f)) := by
       rw [Measure.real, volume_stoppingCell_interval,
-        ENNReal.toReal_ofReal (dyadicLength_pos rootLength_pos c.1.depth).le]
-      exact dyadicLength_pos rootLength_pos c.1.depth
-    have hreal : volume.real (c.1.interval (rootLength f)) <
-        ∫ x in c.1.interval (rootLength f), ‖f x‖ := by
+        ENNReal.toReal_ofReal (dyadicLength_pos rootLength_pos c.val.depth).le]
+      exact dyadicLength_pos rootLength_pos c.val.depth
+    have hreal : volume.real (c.val.interval (rootLength f)) <
+        ∫ x in c.val.interval (rootLength f), ‖f x‖ := by
       calc
-        volume.real (c.1.interval (rootLength f)) =
-            volume.real (c.1.interval (rootLength f)) * 1 := by ac_rfl
-        _ < volume.real (c.1.interval (rootLength f)) *
-            (⨍ x in c.1.interval (rootLength f), ‖f x‖) :=
+        volume.real (c.val.interval (rootLength f)) =
+            volume.real (c.val.interval (rootLength f)) * 1 := by ac_rfl
+        _ < volume.real (c.val.interval (rootLength f)) *
+            (⨍ x in c.val.interval (rootLength f), ‖f x‖) :=
           mul_lt_mul_of_pos_left havg hmpos
-        _ = ∫ x in c.1.interval (rootLength f), ‖f x‖ := by
+        _ = ∫ x in c.val.interval (rootLength f), ‖f x‖ := by
           exact (measure_smul_setAverage (f := fun x ↦ ‖f x‖) hfin)
     calc
-      volume (c.1.interval (rootLength f)) =
-          ENNReal.ofReal (volume.real (c.1.interval (rootLength f))) := by
+      volume (c.val.interval (rootLength f)) =
+          ENNReal.ofReal (volume.real (c.val.interval (rootLength f))) := by
         rw [Measure.real, ENNReal.ofReal_toReal hfin]
-      _ ≤ ENNReal.ofReal (∫ x in c.1.interval (rootLength f), ‖f x‖) :=
+      _ ≤ ENNReal.ofReal (∫ x in c.val.interval (rootLength f), ‖f x‖) :=
         ENNReal.ofReal_le_ofReal hreal.le
-      _ = ∫⁻ x in c.1.interval (rootLength f), ENNReal.ofReal ‖f x‖ :=
+      _ = ∫⁻ x in c.val.interval (rootLength f), ENNReal.ofReal ‖f x‖ :=
         ofReal_integral_eq_lintegral_ofReal hf.norm.integrableOn
           (Filter.Eventually.of_forall fun x ↦ norm_nonneg (f x))
   calc
-    (∑' c : stoppingCell f, volume (c.1.interval (rootLength f))) ≤
+    (∑' c : stoppingCell f, volume (c.val.interval (rootLength f))) ≤
         ∑' c : stoppingCell f,
-          ∫⁻ x in c.1.interval (rootLength f), ENNReal.ofReal ‖f x‖ :=
+          ∫⁻ x in c.val.interval (rootLength f), ENNReal.ofReal ‖f x‖ :=
       tsum_le_tsum hlocal
     _ = ∫⁻ x in stoppingBadUnion f, ENNReal.ofReal ‖f x‖ := by
       rw [stoppingBadUnion,
@@ -684,7 +684,7 @@ cell containing the same point. The construction takes the least bad depth,
 so no maximality or selection principle is assumed. -/
 theorem exists_stoppingCell_mem_of_exists_badCell {f : ℝ → ℂ} {x : ℝ}
     (hx : ∃ n, HasBadCellAtDepth f x n) :
-    ∃ c : stoppingCell f, x ∈ c.1.interval (rootLength f) := by
+    ∃ c : stoppingCell f, x ∈ c.val.interval (rootLength f) := by
   classical
   let n := Nat.find hx
   have hn : HasBadCellAtDepth f x n := Nat.find_spec hx
@@ -823,15 +823,15 @@ theorem ae_highPoint_mem_stoppingBadUnion {f : ℝ → ℂ} (hf : Integrable f) 
 
 /-- The complex average of `f` over a canonical stopping interval. -/
 def stoppingCellAverage (f : ℝ → ℂ) (c : stoppingCell f) : ℂ :=
-  ⨍ y in c.1.interval (rootLength f), f y
+  ⨍ y in c.val.interval (rootLength f), f y
 
 theorem norm_stoppingCellAverage_le_normAverage {f : ℝ → ℂ}
     (c : stoppingCell f) :
-    ‖stoppingCellAverage f c‖ ≤ c.1.normAverage f (rootLength f) := by
-  have hmpos : 0 < volume.real (c.1.interval (rootLength f)) := by
+    ‖stoppingCellAverage f c‖ ≤ c.val.normAverage f (rootLength f) := by
+  have hmpos : 0 < volume.real (c.val.interval (rootLength f)) := by
     rw [Measure.real, volume_stoppingCell_interval,
-      ENNReal.toReal_ofReal (dyadicLength_pos rootLength_pos c.1.depth).le]
-    exact dyadicLength_pos rootLength_pos c.1.depth
+      ENNReal.toReal_ofReal (dyadicLength_pos rootLength_pos c.val.depth).le]
+    exact dyadicLength_pos rootLength_pos c.val.depth
   rw [stoppingCellAverage, DyadicCell.normAverage, dyadicNormAverage,
     setAverage_eq, setAverage_eq]
   simp only [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hmpos,
@@ -850,40 +850,40 @@ one nonzero term because the cells are pairwise disjoint. -/
 def stoppingGoodPart (f : ℝ → ℂ) (x : ℝ) : ℂ :=
   (stoppingBadUnion f)ᶜ.indicator f x +
     ∑' c : stoppingCell f,
-      (c.1.interval (rootLength f)).indicator
+      (c.val.interval (rootLength f)).indicator
         (fun _ ↦ stoppingCellAverage f c) x
 
 private theorem tsum_stoppingPiece_eq_of_mem {f : ℝ → ℂ}
-    (c : stoppingCell f) {x : ℝ} (hx : x ∈ c.1.interval (rootLength f)) :
+    (c : stoppingCell f) {x : ℝ} (hx : x ∈ c.val.interval (rootLength f)) :
     (∑' d : stoppingCell f,
-      (d.1.interval (rootLength f)).indicator
+      (d.val.interval (rootLength f)).indicator
         (fun _ ↦ stoppingCellAverage f d) x) = stoppingCellAverage f c := by
   classical
   rw [tsum_eq_single c]
   · simp only [hx, indicator_of_mem]
   · intro d hdc
     have hdis := stoppingCell_pairwiseDisjoint (f := f) hdc.symm
-    have hxnot : x ∉ d.1.interval (rootLength f) :=
+    have hxnot : x ∉ d.val.interval (rootLength f) :=
       fun hxd ↦ Set.disjoint_left.1 hdis hx hxd
     simp only [hxnot, not_false_eq_true, indicator_of_notMem]
 
 private theorem tsum_stoppingPiece_eq_zero_of_notMem {f : ℝ → ℂ} {x : ℝ}
     (hx : x ∉ stoppingBadUnion f) :
     (∑' c : stoppingCell f,
-      (c.1.interval (rootLength f)).indicator
+      (c.val.interval (rootLength f)).indicator
         (fun _ ↦ stoppingCellAverage f c) x) = 0 := by
   have hzero : (fun c : stoppingCell f ↦
-      (c.1.interval (rootLength f)).indicator
+      (c.val.interval (rootLength f)).indicator
         (fun _ ↦ stoppingCellAverage f c) x) = 0 := by
     funext c
-    have hxc : x ∉ c.1.interval (rootLength f) := fun hmem ↦
+    have hxc : x ∉ c.val.interval (rootLength f) := fun hmem ↦
       hx (mem_iUnion.2 ⟨c, hmem⟩)
     simp only [hxc, not_false_eq_true, indicator_of_notMem, Pi.zero_apply]
   rw [hzero]
   exact tsum_zero
 
 theorem stoppingGoodPart_eq_average_of_mem {f : ℝ → ℂ}
-    (c : stoppingCell f) {x : ℝ} (hx : x ∈ c.1.interval (rootLength f)) :
+    (c : stoppingCell f) {x : ℝ} (hx : x ∈ c.val.interval (rootLength f)) :
     stoppingGoodPart f x = stoppingCellAverage f c := by
   have hxu : x ∈ stoppingBadUnion f := mem_iUnion.2 ⟨c, hx⟩
   have hxcomp : x ∉ (stoppingBadUnion f)ᶜ := by simpa only [mem_compl_iff, not_not]
@@ -909,7 +909,7 @@ theorem ae_norm_stoppingGoodPart_le_two {f : ℝ → ℂ} (hf : Integrable f) :
 
 theorem volume_stoppingBadUnion_eq_tsum (f : ℝ → ℂ) :
     volume (stoppingBadUnion f) =
-      ∑' c : stoppingCell f, volume (c.1.interval (rootLength f)) := by
+      ∑' c : stoppingCell f, volume (c.val.interval (rootLength f)) := by
   let _ := Encodable.ofCountable (stoppingCell f)
   rw [stoppingBadUnion,
     measure_iUnion stoppingCell_pairwiseDisjoint measurableSet_stoppingCell_interval]

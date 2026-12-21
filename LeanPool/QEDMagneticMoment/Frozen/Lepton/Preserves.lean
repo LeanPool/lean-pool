@@ -23,7 +23,7 @@ namespace QED.Lepton
 propagator `⟨Ψ_f Ψ_bar_g⟩` vanishes unless `f = g`. -/
 def Preserves {F : Type} (Φ : Flavors F) {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
     (C : Contraction nf nA κ) (φ : Flavoring Φ κ) : Prop :=
-  ∀ a, fermionFlavor Φ φ (C.1.1 a) = fermionFlavor Φ φ a
+  ∀ a, fermionFlavor Φ φ (C.val.1 a) = fermionFlavor Φ φ a
 
 end QED.Lepton
 

@@ -53,8 +53,8 @@ private noncomputable def diagonalMinus : ℂ →L[ℝ] ℝ := Complex.reCLM - C
 private def signedSide (b : Bool) (x : ℝ) : Prop := if b then 0 ≤ x else x ≤ 0
 
 private theorem sector_rotation (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (s t : Bool) :
     ∃ R : ℂ ≃ₗᵢ[ℝ] ℂ, latticeComplexNorm μ ∘ R = latticeComplexNorm μ ∧
       ∀ z, signedSide s (diagonalPlus z) → signedSide t (diagonalMinus z) →
@@ -203,8 +203,8 @@ private theorem holder_glue_sectors {F : ℂ → ℂ →L[ℝ] ℝ} {D : Set ℂ
 coordinate) and `g = slopeCost μ` is differentiable on `[-1, 1]` with `α`-Hölder derivative there,
 then `μ|_{S¹} ∈ C^{1,α}`. -/
 theorem isC1HolderOnCircle_of_slopeCost (μ : PtNorm 1) {α : ℝ} (hα : 0 < α) (hα₁ : α ≤ 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (hd : ∀ t ∈ Set.Icc (-1 : ℝ) 1, DifferentiableAt ℝ (slopeCost μ) t)
     (hH : ∃ C : ℝ, ∀ s ∈ Set.Icc (-1 : ℝ) 1, ∀ t ∈ Set.Icc (-1 : ℝ) 1,
       |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ α) :

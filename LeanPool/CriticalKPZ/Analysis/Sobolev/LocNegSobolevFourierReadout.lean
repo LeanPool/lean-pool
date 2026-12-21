@@ -55,9 +55,9 @@ private theorem secondCountable_lp_negSobolevFourierMeasure (a : ℝ) :
 def locNegSobolevFourierReadout (s : ℝ) (T : LocNegSobolevCarrier s) :
     ℕ → Lp ℂ 2 (Critical2DKPZ.negSobolevFourierMeasure s) := fun n =>
   let f : Plane → ℂ := fun ξ =>
-    Critical2DKPZ.localizedFourier T.1.toDistr (localizer n) ξ
+    Critical2DKPZ.localizedFourier T.val.toDistr (localizer n) ξ
   let hf : MemLp f 2 (Critical2DKPZ.negSobolevFourierMeasure s) := by
-    change Critical2DKPZ.localNegSobolevENorm s T.1.toDistr (localizer n) < ⊤
+    change Critical2DKPZ.localNegSobolevENorm s T.val.toDistr (localizer n) < ⊤
     exact (Critical2DKPZ.localNegSobolevENorm_lt_top_iff s T.1.toDistr
       (localizer n)).2 (T.2 (localizer n))
   hf.toLp f
@@ -67,17 +67,17 @@ Sobolev seminorm. -/
 theorem edist_locNegSobolevFourierReadout (s : ℝ) (T U : LocNegSobolevCarrier s)
     (n : ℕ) :
     edist (locNegSobolevFourierReadout s T n) (locNegSobolevFourierReadout s U n) =
-      Critical2DKPZ.localNegSobolevENorm s (T.1.toDistr - U.1.toDistr) (localizer n) := by
+      Critical2DKPZ.localNegSobolevENorm s (T.val.toDistr - U.val.toDistr) (localizer n) := by
   let fT : Plane → ℂ := fun ξ =>
-    Critical2DKPZ.localizedFourier T.1.toDistr (localizer n) ξ
+    Critical2DKPZ.localizedFourier T.val.toDistr (localizer n) ξ
   let fU : Plane → ℂ := fun ξ =>
-    Critical2DKPZ.localizedFourier U.1.toDistr (localizer n) ξ
+    Critical2DKPZ.localizedFourier U.val.toDistr (localizer n) ξ
   have hT : MemLp fT 2 (Critical2DKPZ.negSobolevFourierMeasure s) := by
-    change Critical2DKPZ.localNegSobolevENorm s T.1.toDistr (localizer n) < ⊤
+    change Critical2DKPZ.localNegSobolevENorm s T.val.toDistr (localizer n) < ⊤
     exact (Critical2DKPZ.localNegSobolevENorm_lt_top_iff s T.1.toDistr
       (localizer n)).2 (T.2 (localizer n))
   have hU : MemLp fU 2 (Critical2DKPZ.negSobolevFourierMeasure s) := by
-    change Critical2DKPZ.localNegSobolevENorm s U.1.toDistr (localizer n) < ⊤
+    change Critical2DKPZ.localNegSobolevENorm s U.val.toDistr (localizer n) < ⊤
     exact (Critical2DKPZ.localNegSobolevENorm_lt_top_iff s U.1.toDistr
       (localizer n)).2 (U.2 (localizer n))
   rw [show locNegSobolevFourierReadout s T n = hT.toLp fT by rfl,
@@ -85,7 +85,7 @@ theorem edist_locNegSobolevFourierReadout (s : ℝ) (T U : LocNegSobolevCarrier 
     MeasureTheory.Lp.edist_toLp_toLp]
   change eLpNorm (fT - fU) 2 (Critical2DKPZ.negSobolevFourierMeasure s) = _
   have hdiff : fT - fU = fun ξ =>
-      Critical2DKPZ.localizedFourier (T.1.toDistr - U.1.toDistr) (localizer n) ξ := by
+      Critical2DKPZ.localizedFourier (T.val.toDistr - U.val.toDistr) (localizer n) ξ := by
     funext ξ
     dsimp [fT, fU, Critical2DKPZ.localizedFourier]
     simp only [sub_apply, Complex.ofReal_sub]
@@ -109,18 +109,18 @@ theorem tendsto_locNegSobolevFourierReadout_iff {ι : Type*} {l : Filter ι} {s 
     have hcoord := (tendsto_pi_nhds.mp h) N
     rw [tendsto_iff_edist_tendsto_0] at hcoord
     have hnorm : Tendsto (fun i => Critical2DKPZ.localNegSobolevENorm s
-        ((S i).1.toDistr - T.1.toDistr) (localizer N)) l (𝓝 0) := by
+        ((S i).val.toDistr - T.val.toDistr) (localizer N)) l (𝓝 0) := by
       simpa only [edist_locNegSobolevFourierReadout] using hcoord
     have hsqLocal : Tendsto (fun i => Critical2DKPZ.localNegSobolevSq s
-        ((S i).1.toDistr - T.1.toDistr) (localizer N)) l (𝓝 0) := by
+        ((S i).val.toDistr - T.val.toDistr) (localizer N)) l (𝓝 0) := by
       simpa only [Critical2DKPZ.localNegSobolevENorm_sq, ENNReal.rpow_two,
         ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)] using
         hnorm.ennrpow_const (2 : ℝ)
-    let A : ι → Distr := fun i => (S i).1.toDistr - T.1.toDistr
+    let A : ι → Distr := fun i => (S i).val.toDistr - T.val.toDistr
     have hmemA : ∀ i, Critical2DKPZ.MemLocalNegSobolev s (A i) := by
       intro i
-      change Critical2DKPZ.MemLocalNegSobolev s ((S i).1.toDistr - T.1.toDistr)
-      have hsum := (S i).2.add T.2.neg
+      change Critical2DKPZ.MemLocalNegSobolev s ((S i).val.toDistr - T.val.toDistr)
+      have hsum := (S i).property.add T.property.neg
       convert hsum using 1; abel
     let K : ℝ≥0∞ := ENNReal.ofReal
       ((∫ η : Plane, ‖(𝓕 (testFnSchwartz φ)) η‖ *
@@ -150,12 +150,12 @@ theorem tendsto_locNegSobolevFourierReadout_iff {ι : Type*} {l : Filter ι} {s 
     rw [tendsto_pi_nhds]
     intro n
     rw [tendsto_iff_edist_tendsto_0]
-    have hambient : Tendsto (fun i => (S i).1) l (𝓝 T.1) :=
-      continuous_subtype_val.continuousAt.tendsto.comp h
+    have hambient : Tendsto (fun i => (S i).val) l (𝓝 T.val) :=
+      continuous_subtypeVal.continuousAt.tendsto.comp h
     have hsq := Critical2DKPZ.tendsto_localNegSobolevSq_of_locNegSobolevTop
       hambient (localizer n)
     have hnorm : Tendsto (fun i => Critical2DKPZ.localNegSobolevENorm s
-        ((S i).1.toDistr - T.1.toDistr) (localizer n)) l (𝓝 0) := by
+        ((S i).val.toDistr - T.val.toDistr) (localizer n)) l (𝓝 0) := by
       simpa only [← Critical2DKPZ.localNegSobolevENorm_eq_rpow,
         ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 1 / 2)] using
         hsq.ennrpow_const (1 / 2 : ℝ)

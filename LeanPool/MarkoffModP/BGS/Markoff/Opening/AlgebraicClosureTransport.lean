@@ -58,14 +58,14 @@ theorem normalizedPolynomial_map {R : Type u} {S : Type v} [CommRing R] [CommRin
 /-- A ring homomorphism sends the normalized Markoff surface to the normalized Markoff surface. -/
 def normalizedSurfaceMap {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     (f : R →+* S) (x : NormalizedMarkoffSurface R) : NormalizedMarkoffSurface S :=
-  ⟨x.1.map f, by
-    change normalizedPolynomial (x.1.map f) = 0
+  ⟨x.val.map f, by
+    change normalizedPolynomial (x.val.map f) = 0
     rw [normalizedPolynomial_map, x.property, map_zero]⟩
 
 @[simp]
 theorem coe_normalizedSurfaceMap {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     (f : R →+* S) (x : NormalizedMarkoffSurface R) :
-    (normalizedSurfaceMap f x).1 = x.1.map f :=
+    (normalizedSurfaceMap f x).val = x.val.map f :=
   rfl
 
 theorem normalizedSurfaceMap_injective {R : Type u} {S : Type v}
@@ -80,15 +80,15 @@ theorem normalizedSurfaceMap_injective {R : Type u} {S : Type v}
 
 private def normalizedVieta1Surface {R : Type u} [CommRing R]
     (x : NormalizedMarkoffSurface R) : NormalizedMarkoffSurface R :=
-  ⟨normalizedVieta1 x.1, (isNormalizedMarkoff_vieta1 x.1).2 x.property⟩
+  ⟨normalizedVieta1 x.val, (isNormalizedMarkoff_vieta1 x.val).2 x.property⟩
 
 private def normalizedVieta2Surface {R : Type u} [CommRing R]
     (x : NormalizedMarkoffSurface R) : NormalizedMarkoffSurface R :=
-  ⟨normalizedVieta2 x.1, (isNormalizedMarkoff_vieta2 x.1).2 x.property⟩
+  ⟨normalizedVieta2 x.val, (isNormalizedMarkoff_vieta2 x.val).2 x.property⟩
 
 private def normalizedVieta3Surface {R : Type u} [CommRing R]
     (x : NormalizedMarkoffSurface R) : NormalizedMarkoffSurface R :=
-  ⟨normalizedVieta3 x.1, (isNormalizedMarkoff_vieta3 x.1).2 x.property⟩
+  ⟨normalizedVieta3 x.val, (isNormalizedMarkoff_vieta3 x.val).2 x.property⟩
 
 private theorem gammaVieta1_smul_normalizedSurface
     {R : Type u} [CommRing R] [Invertible (3 : R)] (x : NormalizedMarkoffSurface R) :
@@ -256,10 +256,10 @@ theorem finite_normalizedGammaOrbit_map
 /-- The complex opening theorem descends along any field embedding into `ℂ`. -/
 theorem normalizedGammaOrbit_infinite_of_ne_origin_of_complexEmbedding
     {K : Type u} [Field K] [Invertible (3 : K)] (f : K →+* ℂ)
-    (x : NormalizedMarkoffSurface K) (hx : x.1 ≠ normalizedOrigin) :
+    (x : NormalizedMarkoffSurface K) (hx : x.val ≠ normalizedOrigin) :
     (normalizedGammaOrbit x).Infinite := by
   intro hfinite
-  have hmapNe : (normalizedSurfaceMap f x).1 ≠ normalizedOrigin := by
+  have hmapNe : (normalizedSurfaceMap f x).val ≠ normalizedOrigin := by
     intro hzero
     apply hx
     apply NormalizedPoint.ext
@@ -285,7 +285,7 @@ noncomputable def algebraicClosureRatComplexEmbedding : AlgebraicClosure ℚ →
 canonical algebraic closure of `ℚ` has infinite `Gamma`-orbit. -/
 theorem algebraicClosureRat_normalizedGammaOrbit_infinite_of_ne_origin
     (x : NormalizedMarkoffSurface (AlgebraicClosure ℚ))
-    (hx : x.1 ≠ normalizedOrigin) :
+    (hx : x.val ≠ normalizedOrigin) :
     (normalizedGammaOrbit x).Infinite :=
   normalizedGammaOrbit_infinite_of_ne_origin_of_complexEmbedding
     algebraicClosureRatComplexEmbedding x hx

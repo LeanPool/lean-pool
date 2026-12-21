@@ -193,11 +193,11 @@ theorem eq_copyObs {ι : Γ.Edge → Fin t} {o : GObs Γ t} (h : o ∈ copySet �
   rfl
 
 theorem vertex_injective {S : Finset (GObs Γ t)} (hS : GInjectable S) :
-    Function.Injective (fun o : S => o.1.1) := by
+    Function.Injective (fun o : S => o.val.1) := by
   obtain ⟨ι, hι⟩ := hS
   intro o p hop
   simp only at hop
-  exact Subtype.ext (by rw [eq_copyObs (hι o.2), eq_copyObs (hι p.2), hop])
+  exact Subtype.ext (by rw [eq_copyObs (hι o.property), eq_copyObs (hι p.property), hop])
 
 /-! ## The inflated model -/
 
@@ -212,7 +212,7 @@ abbrev GCfg (M : GModel Γ) (t : ℕ) := (l : GLatent Γ t) → M.L l.1
 abbrev MCfg (M : GModel Γ) := (e : Γ.Edge) → M.L e
 
 /-- The response probability of a copied observation under a copied latent configuration. -/
-def obsResp (o : GObs Γ t) (x : GCfg M t) : ℝ := M.resp o.1 (fun e => x (e.1, o.2 e))
+def obsResp (o : GObs Γ t) (x : GCfg M t) : ℝ := M.resp o.1 (fun e => x (e.val, o.2 e))
 
 /-- The conditional per-observation weights of the inflated model. -/
 def inflCond (x : GCfg M t) : GObs Γ t → Bool → ℝ := fun o b => respMass (obsResp M o x) b
@@ -238,7 +238,7 @@ theorem inflCond_sum (x : GCfg M t) (o : GObs Γ t) : ∑ b, inflCond M x o b = 
 
 theorem inflCond_isLaw (hM : M.Valid) (x : GCfg M t) (o : GObs Γ t) : IsLaw (inflCond M x o) := by
   refine ⟨fun b => ?_, inflCond_sum x o⟩
-  have h := hM.2 o.1 (fun e => x (e.1, o.2 e))
+  have h := hM.2 o.1 (fun e => x (e.val, o.2 e))
   cases b <;> simp [inflCond, respMass, obsResp] <;> linarith [h.1, h.2]
 
 theorem sum_cfgW (hM : M.Valid) : ∑ x : GCfg M t, cfgW M t x = 1 := by
@@ -358,7 +358,7 @@ theorem symmetric_inflLaw (M : GModel Γ) (t : ℕ) : GSymmetric t (inflLaw M t)
 /-- The marginal of the witness on a block of copied observations. -/
 theorem inflLaw_block (S : Finset (GObs Γ t)) (φ : S → Bool) :
     pushforward (inflLaw M t) (gRestrict S) φ
-      = ∑ x : GCfg M t, cfgW M t x * ∏ o : S, respMass (obsResp M o.1 x) (φ o) := by
+      = ∑ x : GCfg M t, cfgW M t x * ∏ o : S, respMass (obsResp M o.val x) (φ o) := by
   rw [pushforward_inflLaw]
   refine Finset.sum_congr rfl fun x _ => ?_
   have h2 : pushforward (prodLaw (inflCond M x)) (gRestrict S)
@@ -370,7 +370,7 @@ theorem inflLaw_block (S : Finset (GObs Γ t)) (φ : S → Bool) :
 
 /-- On a copy of the original scenario the copy indices are those of the copy. -/
 theorem copySet_snd {ι : Γ.Edge → Fin t} {o : GObs Γ t} (h : o ∈ copySet ι) (e : Γ.inc o.1) :
-    o.2 e = ι e.1 := by
+    o.2 e = ι e.val := by
   obtain ⟨v, _, hv⟩ := Finset.mem_image.mp h
   subst hv
   rfl
@@ -382,10 +382,10 @@ theorem inflLaw_injectable (hM : M.Valid) {S : Finset (GObs Γ t)} (hS : GInject
   obtain ⟨ι, hι⟩ := hS
   funext φ
   set F : MCfg M → ℝ :=
-    fun y => ∏ o : S, respMass (M.resp o.1.1 (fun e => y e.1)) (φ o) with hF
+    fun y => ∏ o : S, respMass (M.resp o.val.1 (fun e => y e.val)) (φ o) with hF
   have hresp : ∀ (x : GCfg M t) (o : S),
-      obsResp M o.1 x = M.resp o.1.1 (fun e => x (e.1, ι e.1)) :=
-    fun x o => congrArg (M.resp o.1.1) (funext fun e => by rw [copySet_snd (hι o.2) e])
+      obsResp M o.val x = M.resp o.val.1 (fun e => x (e.val, ι e.val)) :=
+    fun x o => congrArg (M.resp o.val.1) (funext fun e => by rw [copySet_snd (hι o.property) e])
   have hL : pushforward (inflLaw M t) (gRestrict S) φ = ∑ y : MCfg M, mcfgW M y * F y := by
     rw [inflLaw_block S φ, ← latent_marginal hM ι F]
     refine Finset.sum_congr rfl fun x _ => ?_
@@ -393,12 +393,12 @@ theorem inflLaw_injectable (hM : M.Valid) {S : Finset (GObs Γ t)} (hS : GInject
     exact Finset.prod_congr rfl fun o _ => by rw [hresp x o]
   have hR : pushforward M.law (gPartyRead S) φ = ∑ y : MCfg M, mcfgW M y * F y := by
     rw [show M.law = fun w => ∑ y : MCfg M,
-        mcfgW M y * prodLaw (fun v b => respMass (M.resp v (fun e => y e.1)) b) w from rfl,
+        mcfgW M y * prodLaw (fun v b => respMass (M.resp v (fun e => y e.val)) b) w from rfl,
       pushforward_mix]
     refine Finset.sum_congr rfl fun y _ => ?_
-    have h2 : pushforward (prodLaw (fun v b => respMass (M.resp v (fun e => y e.1)) b))
+    have h2 : pushforward (prodLaw (fun v b => respMass (M.resp v (fun e => y e.val)) b))
         (gPartyRead S)
-        = prodLaw (fun k : S => (fun v b => respMass (M.resp v (fun e => y e.1)) b) k.1.1) :=
+        = prodLaw (fun k : S => (fun v b => respMass (M.resp v (fun e => y e.val)) b) k.val.1) :=
       pushforward_prodLaw_sel (ν := fun k : S => (k : GObs Γ t).1)
         (fun v => respMass_sum _) (vertex_injective ⟨ι, hι⟩)
     rw [h2]
@@ -439,7 +439,7 @@ theorem inflLaw_diag (_hM : M.Valid) :
   have h2 : ∀ x : GCfg M t,
       pushforward (prodLaw (inflCond M x))
           (fun (ω : GAssign Γ t) (p : Fin t × Γ.V) => ω (diagObs Γ t p)) (fun p => w p.1 p.2)
-        = ∏ r : Fin t, ∏ v : Γ.V, respMass (M.resp v (fun e => x (e.1, r))) (w r v) := by
+        = ∏ r : Fin t, ∏ v : Γ.V, respMass (M.resp v (fun e => x (e.val, r))) (w r v) := by
     intro x
     rw [pushforward_prodLaw_sel (ν := diagObs Γ t) (fun o => inflCond_sum x o)
       (diagObs_injective Γ t)]
@@ -449,9 +449,9 @@ theorem inflLaw_diag (_hM : M.Valid) :
     { toFun := fun x r e => x (e, r), invFun := fun z l => z l.2 l.1,
       left_inv := fun _ => rfl, right_inv := fun _ => rfl } with hE2
   have h3 : ∑ x : GCfg M t,
-        cfgW M t x * ∏ r : Fin t, ∏ v : Γ.V, respMass (M.resp v (fun e => x (e.1, r))) (w r v)
+        cfgW M t x * ∏ r : Fin t, ∏ v : Γ.V, respMass (M.resp v (fun e => x (e.val, r))) (w r v)
       = ∑ z : Fin t → MCfg M, ∏ r : Fin t,
-          (mcfgW M (z r) * ∏ v : Γ.V, respMass (M.resp v (fun e => z r e.1)) (w r v)) := by
+          (mcfgW M (z r) * ∏ v : Γ.V, respMass (M.resp v (fun e => z r e.val)) (w r v)) := by
     refine Fintype.sum_equiv E2 _ _ fun x => ?_
     rw [Finset.prod_mul_distrib]
     congr 1
@@ -461,7 +461,7 @@ theorem inflLaw_diag (_hM : M.Valid) :
   rw [h1, pushforward_inflLaw]
   simp only [h2]
   rw [h3, sum_pi_prod (fun (r : Fin t) (y : MCfg M) =>
-    mcfgW M y * ∏ v : Γ.V, respMass (M.resp v (fun e => y e.1)) (w r v))]
+    mcfgW M y * ∏ v : Γ.V, respMass (M.resp v (fun e => y e.val)) (w r v))]
   rfl
 
 /-! ## The ancestral-independence prescriptions -/
@@ -481,13 +481,13 @@ theorem sigma_val_injective {n : ℕ} {S : Fin n → Finset (GObs Γ t)}
   simp only at h
   have hmm : m = m' := by
     by_contra hne
-    exact (Finset.disjoint_left.mp (hd m m' hne) o.2) (by rw [h]; exact o'.2)
+    exact (Finset.disjoint_left.mp (hd m m' hne) o.property) (by rw [h]; exact o'.property)
   subst hmm
   simp only [Sigma.mk.injEq, heq_eq_eq, true_and]
   exact Subtype.ext h
 
 theorem mem_gAncestorsOf {S : Finset (GObs Γ t)} {o : GObs Γ t} (ho : o ∈ S) (e : Γ.inc o.1) :
-    (e.1, o.2 e) ∈ gAncestorsOf S :=
+    (e.val, o.2 e) ∈ gAncestorsOf S :=
   Finset.mem_biUnion.mpr ⟨o, ho, Finset.mem_image.mpr ⟨e, Finset.mem_univ _, rfl⟩⟩
 
 /-- The witness satisfies every ancestral-independence prescription: blocks with disjoint
@@ -506,7 +506,7 @@ theorem inflLaw_ai (hM : M.Valid) : GAncestralProducts t (inflLaw M t) M.law := 
       pushforward (prodLaw (inflCond M x))
           (fun (ω : GAssign Γ t) (p : Σ m : Fin n, ↥(S m)) => ω (p.2 : GObs Γ t))
           ((sigCurry S).symm φ)
-        = ∏ m : Fin n, ∏ o : ↥(S m), respMass (obsResp M o.1 x) (φ m o) := by
+        = ∏ m : Fin n, ∏ o : ↥(S m), respMass (obsResp M o.val x) (φ m o) := by
     intro x
     rw [pushforward_prodLaw_sel (ν := fun p : Σ m : Fin n, ↥(S m) => (p.2 : GObs Γ t))
       (fun o => inflCond_sum x o) (sigma_val_injective hdisj)]
@@ -514,16 +514,16 @@ theorem inflLaw_ai (hM : M.Valid) : GAncestralProducts t (inflLaw M t) M.law := 
       (fun p : Σ m : Fin n, ↥(S m) => respMass (obsResp M (p.2 : GObs Γ t) x) (φ p.1 p.2))
   have hdep : ∀ (m : Fin n) (x y : GCfg M t),
       (∀ l ∈ gAncestorsOf (S m), x l = y l) →
-        (∏ o : ↥(S m), respMass (obsResp M o.1 x) (φ m o))
-          = ∏ o : ↥(S m), respMass (obsResp M o.1 y) (φ m o) := by
+        (∏ o : ↥(S m), respMass (obsResp M o.val x) (φ m o))
+          = ∏ o : ↥(S m), respMass (obsResp M o.val y) (φ m o) := by
     intro m x y hxy
     refine Finset.prod_congr rfl fun o _ => ?_
     congr 1
-    exact congrArg (M.resp o.1.1) (funext fun e => hxy (e.1, o.1.2 e) (mem_gAncestorsOf o.2 e))
+    exact congrArg (M.resp o.val.1) (funext fun e => hxy (e.val, o.val.2 e) (mem_gAncestorsOf o.property e))
   have h3 : ∑ x : GCfg M t,
-        cfgW M t x * ∏ m : Fin n, ∏ o : ↥(S m), respMass (obsResp M o.1 x) (φ m o)
+        cfgW M t x * ∏ m : Fin n, ∏ o : ↥(S m), respMass (obsResp M o.val x) (φ m o)
       = ∏ m : Fin n, ∑ x : GCfg M t,
-          cfgW M t x * ∏ o : ↥(S m), respMass (obsResp M o.1 x) (φ m o) :=
+          cfgW M t x * ∏ o : ↥(S m), respMass (obsResp M o.val x) (φ m o) :=
     sum_dprod_prod (fun l => (hM.1 l.1).2) (fun m => gAncestorsOf (S m)) _
       (fun m m' hmm => hai m m' hmm) hdep
   rw [h1, pushforward_inflLaw]
@@ -563,7 +563,7 @@ theorem subRestrict_injective {A B : Finset (GObs Γ t)} (hAB : A ⊆ B) (hBA : 
     Function.Injective (subRestrict hAB) := by
   intro χ χ' h
   funext o
-  have := congrFun h ⟨o.1, hBA o.2⟩
+  have := congrFun h ⟨o.val, hBA o.property⟩
   exact this
 
 /-- A law is recovered from its restriction to a set with the same elements. -/
@@ -578,7 +578,7 @@ theorem pushforward_subRestrict_self {A B : Finset (GObs Γ t)} (hAB : A ⊆ B) 
   · intro h; exact absurd (mem_univ b) h
 
 theorem empty_fun_eq (f g : ↥(∅ : Finset (GObs Γ t)) → Bool) : f = g :=
-  funext fun o => absurd o.2 (Finset.notMem_empty _)
+  funext fun o => absurd o.property (Finset.notMem_empty _)
 
 theorem left_sub (X Y : Finset (GObs Γ t)) : X ⊆ X ∪ Y ∪ ∅ := fun a ha => by simp [ha]
 
@@ -620,19 +620,19 @@ theorem pairSel_bijective {X Y : Finset (GObs Γ t)} (hXY : Disjoint X Y) :
   constructor
   · intro χ χ' h
     funext o
-    have hmem : o.1 ∈ X ∨ o.1 ∈ Y := by simpa using o.2
+    have hmem : o.val ∈ X ∨ o.val ∈ Y := by simpa using o.property
     rcases hmem with hx | hy
-    · exact congrFun (congrArg Prod.fst h) ⟨o.1, hx⟩
-    · exact congrFun (congrArg Prod.snd h) ⟨o.1, hy⟩
+    · exact congrFun (congrArg Prod.fst h) ⟨o.val, hx⟩
+    · exact congrFun (congrArg Prod.snd h) ⟨o.val, hy⟩
   · rintro ⟨a, b⟩
-    refine ⟨fun o => if h : o.1 ∈ X then a ⟨o.1, h⟩ else b ⟨o.1, ?_⟩, ?_⟩
-    · have hm : o.1 ∈ X ∨ o.1 ∈ Y := by simpa using o.2
+    refine ⟨fun o => if h : o.val ∈ X then a ⟨o.val, h⟩ else b ⟨o.val, ?_⟩, ?_⟩
+    · have hm : o.val ∈ X ∨ o.val ∈ Y := by simpa using o.property
       exact hm.resolve_left h
     · refine Prod.ext ?_ ?_
       · funext o
-        exact dite_eq_left o.2
+        exact dite_eq_left o.property
       · funext o
-        exact dite_eq_right (Finset.disjoint_right.mp hXY o.2)
+        exact dite_eq_right (Finset.disjoint_right.mp hXY o.property)
 
 /-- The two halves of a Bool-valued function on a disjoint union determine it. -/
 noncomputable def pairEquiv {X Y : Finset (GObs Γ t)} (hXY : Disjoint X Y) :
@@ -707,11 +707,11 @@ theorem glue_pair (hPsum : ∑ w, P w = 1)
   have hra : subRestrict (sub_left_union X Y ∅) ((pairEquiv hXY).symm (a, b))
       = subRestrict (union_empty_sub X) a := by
     funext o
-    exact congrFun hEa ⟨o.1, union_empty_sub X o.2⟩
+    exact congrFun hEa ⟨o.val, union_empty_sub X o.property⟩
   have hrb : subRestrict (sub_right_union X Y ∅) ((pairEquiv hXY).symm (a, b))
       = subRestrict (union_empty_sub Y) b := by
     funext o
-    exact congrFun hEb ⟨o.1, union_empty_sub Y o.2⟩
+    exact congrFun hEb ⟨o.val, union_empty_sub Y o.property⟩
   have hmz : pushforward (pushforward P (gPartyRead (X ∪ ∅))) (subRestrict (sub_mid_left X ∅))
       (subRestrict (sub_mid_union X Y ∅) ((pairEquiv hXY).symm (a, b))) = 1 := by
     simp only [pushforward]

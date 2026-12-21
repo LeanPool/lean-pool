@@ -24,11 +24,11 @@ namespace GoldbergSeymour
 theorem IncidentCoreMissingColors {V E : Type*} [Finite V] [Fintype E]
     (G : LooplessMultigraph V E) (k : ℕ) (phi : PartialEdgeColoring E k)
     (x : IncidentVertex G) :
-    PresentColors (IncidentCore G) phi x = PresentColors G phi x.1 ∧
-      MissingColors (IncidentCore G) phi x = MissingColors G phi x.1 := by
+    PresentColors (IncidentCore G) phi x = PresentColors G phi x.val ∧
+      MissingColors (IncidentCore G) phi x = MissingColors G phi x.val := by
   classical
   let _ := Fintype.ofFinite V
-  have hp : PresentColors (IncidentCore G) phi x = PresentColors G phi x.1 := by
+  have hp : PresentColors (IncidentCore G) phi x = PresentColors G phi x.val := by
     unfold PresentColors
     ext c
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]

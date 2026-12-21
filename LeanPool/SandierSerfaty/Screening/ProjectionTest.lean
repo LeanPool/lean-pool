@@ -86,7 +86,7 @@ theorem periodize_bump_eq {d : ℝ} (hd : ∀ γ ∈ Γ, γ ≠ 0 → d ≤ ‖�
   · rw [h]; congr 1; push_cast; ring
   · have hne : (γ : ℂ) + y ≠ 0 := by
       intro h0; apply hγ; ext; linear_combination h0
-    have h1 := hd _ (Γ.add_mem γ.2 hy) hne
+    have h1 := hd _ (Γ.add_mem γ.property hy) hne
     have h2 : ‖(γ : ℂ) + y‖ ≤ ‖(γ : ℂ) + z‖ + ‖z - y‖ := by
       have e : (γ : ℂ) + y = ((γ : ℂ) + z) - (z - y) := by ring
       rw [e]; exact norm_sub_le _ _

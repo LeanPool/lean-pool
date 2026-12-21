@@ -911,13 +911,13 @@ theorem graphCoverRealizationProjection_vertexStar_surjective
         · calc
             graphCoverRealizationProjection root (graphEdgePath d t) =
                 graphEdgePath
-                  (⟨d.left.1, d.right.1, d.hom.1⟩ : Quiver.Total V) t := by
+                  (⟨d.left.1, d.right.1, d.hom.val⟩ : Quiver.Total V) t := by
               exact graphRealizationMap_edgePath
                 (graphCoverProjection root) d t
             _ = graphEdgePath e t := by rw [hde]
             _ = y := hzy
-      · obtain ⟨d, hdr, hde⟩ := graphCover_target_lift x.1 e
-          (hz.1.trans x.2.symm)
+      · obtain ⟨d, hdr, hde⟩ := graphCover_target_lift x.val e
+          (hz.1.trans x.property.symm)
         refine ⟨graphEdgePath d t, ?_, ?_⟩
         · refine ⟨Sum.inr ⟨graphDiscreteEdge d, t⟩, ?_, rfl⟩
           simp [graphVertexStarPre, graphEdgeUnderlying, graphDiscreteEdge,
@@ -925,7 +925,7 @@ theorem graphCoverRealizationProjection_vertexStar_surjective
         · calc
             graphCoverRealizationProjection root (graphEdgePath d t) =
                 graphEdgePath
-                  (⟨d.left.1, d.right.1, d.hom.1⟩ : Quiver.Total V) t := by
+                  (⟨d.left.1, d.right.1, d.hom.val⟩ : Quiver.Total V) t := by
               exact graphRealizationMap_edgePath
                 (graphCoverProjection root) d t
             _ = graphEdgePath e t := by rw [hde]
@@ -935,11 +935,11 @@ private theorem graphCoverRealizationProjection_edgeHalf_isOpen
     {V : Type u} [Quiver.{u} V] {root v : V}
     (x : graphCoverVertexOver root v) {W : Set (graphRealization V)}
     (hopen : IsOpen
-      (graphCoverRealizationProjection root ⁻¹' W ∩ graphVertexStar x.1))
+      (graphCoverRealizationProjection root ⁻¹' W ∩ graphVertexStar x.val))
     (e : Quiver.Total V) (endpoint : V) (J : Set I) (hJ : IsOpen J)
     (hlift : endpoint = v → ∃ d : Quiver.Total (graphCoverVertex root),
-      (⟨d.left.1, d.right.1, d.hom.1⟩ : Quiver.Total V) = e ∧
-        ∀ t ∈ J, graphEdgePath d t ∈ graphVertexStar x.1)
+      (⟨d.left.1, d.right.1, d.hom.val⟩ : Quiver.Total V) = e ∧
+        ∀ t ∈ J, graphEdgePath d t ∈ graphVertexStar x.val)
     (hforce : ∀ t ∈ J, graphEdgePath e t ∈ W → endpoint = v) :
     IsOpen {t : I | t ∈ J ∧ graphEdgePath e t ∈ W} := by
   by_cases hev : endpoint = v
@@ -949,13 +949,13 @@ private theorem graphCoverRealizationProjection_edgeHalf_isOpen
       calc
         graphCoverRealizationProjection root (graphEdgePath d t) =
             graphEdgePath
-              (⟨d.left.1, d.right.1, d.hom.1⟩ : Quiver.Total V) t := by
+              (⟨d.left.1, d.right.1, d.hom.val⟩ : Quiver.Total V) t := by
           exact graphRealizationMap_edgePath (graphCoverProjection root) d t
         _ = graphEdgePath e t := by rw [hde]
     have hset :
         {t : I | t ∈ J ∧ graphEdgePath e t ∈ W} =
           (graphEdgePath d) ⁻¹'
-            (graphCoverRealizationProjection root ⁻¹' W ∩ graphVertexStar x.1) ∩ J := by
+            (graphCoverRealizationProjection root ⁻¹' W ∩ graphVertexStar x.val) ∩ J := by
       ext t
       constructor
       · rintro ⟨ht, htW⟩
@@ -981,12 +981,12 @@ theorem graphCoverRealizationProjection_vertexStar_open_iff
     {root v : V} (x : graphCoverVertexOver root v)
     {W : Set (graphRealization V)} (hW : W ⊆ graphVertexStar v) :
     IsOpen W ↔ IsOpen
-      (graphCoverRealizationProjection root ⁻¹' W ∩ graphVertexStar x.1) := by
+      (graphCoverRealizationProjection root ⁻¹' W ∩ graphVertexStar x.val) := by
   constructor
   · intro hopen
     exact (hopen.preimage
       (continuous_graphCoverRealizationProjection root)).inter
-      (graphVertexStar_isOpen x.1)
+      (graphVertexStar_isOpen x.val)
   · intro hopen
     have hbase_pre : IsOpen (graphRealizationQuotient ⁻¹' W) := by
       rw [isOpen_sum_iff]
@@ -1025,13 +1025,13 @@ theorem graphCoverRealizationProjection_vertexStar_open_iff
           apply graphCoverRealizationProjection_edgeHalf_isOpen x hopen e e.left
             {t : I | t < graphHalf} isOpen_Iio
           · intro hev
-            obtain ⟨d, hdl, hde⟩ := graphCover_source_lift x.1 e
-              (x.2.trans hev.symm)
+            obtain ⟨d, hdl, hde⟩ := graphCover_source_lift x.val e
+              (x.property.trans hev.symm)
             refine ⟨d, hde, ?_⟩
             intro t ht
             refine ⟨Sum.inr ⟨graphDiscreteEdge d, t⟩, ?_, rfl⟩
-            change ((d.left = x.1 ∧ t < graphHalf) ∨
-              (d.right = x.1 ∧ graphHalf < t))
+            change ((d.left = x.val ∧ t < graphHalf) ∨
+              (d.right = x.val ∧ graphHalf < t))
             exact Or.inl ⟨hdl, ht⟩
           · intro t ht htW
             have hstar :
@@ -1048,13 +1048,13 @@ theorem graphCoverRealizationProjection_vertexStar_open_iff
           apply graphCoverRealizationProjection_edgeHalf_isOpen x hopen e e.right
             {t : I | graphHalf < t} isOpen_Ioi
           · intro hev
-            obtain ⟨d, hdr, hde⟩ := graphCover_target_lift x.1 e
-              (hev.trans x.2.symm)
+            obtain ⟨d, hdr, hde⟩ := graphCover_target_lift x.val e
+              (hev.trans x.property.symm)
             refine ⟨d, hde, ?_⟩
             intro t ht
             refine ⟨Sum.inr ⟨graphDiscreteEdge d, t⟩, ?_, rfl⟩
-            change ((d.left = x.1 ∧ t < graphHalf) ∨
-              (d.right = x.1 ∧ graphHalf < t))
+            change ((d.left = x.val ∧ t < graphHalf) ∨
+              (d.right = x.val ∧ graphHalf < t))
             exact Or.inr ⟨hdr, ht⟩
           · intro t ht htW
             have hstar :
@@ -1086,13 +1086,13 @@ theorem graphCoverRealizationProjection_vertexStar_open
     {root v : V} (x : graphCoverVertexOver root v)
     {W : Set (graphRealization V)} (hW : W ⊆ graphVertexStar v)
     (hopen : IsOpen W) :
-    IsOpen (graphCoverRealizationProjection root ⁻¹' W ∩ graphVertexStar x.1) :=
+    IsOpen (graphCoverRealizationProjection root ⁻¹' W ∩ graphVertexStar x.val) :=
   (graphCoverRealizationProjection_vertexStar_open_iff x hW).mp hopen
 
 /-- Projects a total edge of the canonical cover to its underlying base edge. -/
 def graphCoverEdgeProjection {V : Type u} [Quiver.{u} V] (root : V)
     (d : Quiver.Total (graphCoverVertex root)) : Quiver.Total V :=
-  ⟨d.left.1, d.right.1, d.hom.1⟩
+  ⟨d.left.1, d.right.1, d.hom.val⟩
 
 /-- The discrete fiber of cover edges over a base edge. -/
 def graphCoverEdgeOver {V : Type u} [Quiver.{u} V] (root : V)
@@ -1139,7 +1139,7 @@ theorem graphCoverEdgeOver_nonempty {V : Type u} [Quiver.{u} V]
     [WeaklyConnected V] {root : V} (e : Quiver.Total V) :
     Nonempty (graphCoverEdgeOver root e) := by
   rcases graphCoverVertexOver_nonempty root e.left with ⟨x⟩
-  obtain ⟨d, _, hd⟩ := graphCover_source_lift x.1 e x.2
+  obtain ⟨d, _, hd⟩ := graphCover_source_lift x.val e x.property
   exact ⟨⟨d, by simpa [graphCoverEdgeProjection] using hd⟩⟩
 
 theorem graphCoverRealizationProjection_edgeInterior_injective
@@ -1187,7 +1187,7 @@ theorem graphCoverRealizationProjection_edgeInterior_surjective
     {root : V} {e : Quiver.Total V}
     (d : graphCoverEdgeOver root e) :
     Set.SurjOn (graphCoverRealizationProjection root)
-      (graphEdgeInterior d.1) (graphEdgeInterior e) := by
+      (graphEdgeInterior d.val) (graphEdgeInterior e) := by
   intro y hy
   rcases hy with ⟨z, hz, hzy⟩
   cases z with
@@ -1197,14 +1197,14 @@ theorem graphCoverRealizationProjection_edgeInterior_surjective
       rcases z with ⟨ze, t⟩
       change ze = graphDiscreteEdge e ∧ t ∈ Ioo (0 : I) 1 at hz
       rcases hz with ⟨rfl, ht⟩
-      refine ⟨graphEdgePath d.1 t, ?_, ?_⟩
-      · exact graphEdgePath_mem_graphEdgeInterior d.1 ht.1 ht.2
+      refine ⟨graphEdgePath d.val t, ?_, ?_⟩
+      · exact graphEdgePath_mem_graphEdgeInterior d.val ht.1 ht.2
       · calc
-          graphCoverRealizationProjection root (graphEdgePath d.1 t) =
-              graphEdgePath (graphCoverEdgeProjection root d.1) t := by
+          graphCoverRealizationProjection root (graphEdgePath d.val t) =
+              graphEdgePath (graphCoverEdgeProjection root d.val) t := by
             exact graphRealizationMap_edgePath
-              (graphCoverProjection root) d.1 t
-          _ = graphEdgePath e t := by rw [d.2]
+              (graphCoverProjection root) d.val t
+          _ = graphEdgePath e t := by rw [d.property]
           _ = y := hzy
 
 theorem graphCoverRealizationProjection_edgeInterior_open_iff
@@ -1214,12 +1214,12 @@ theorem graphCoverRealizationProjection_edgeInterior_open_iff
     {W : Set (graphRealization V)} (hW : W ⊆ graphEdgeInterior e) :
     IsOpen W ↔ IsOpen
       (graphCoverRealizationProjection root ⁻¹' W ∩
-        graphEdgeInterior d.1) := by
+        graphEdgeInterior d.val) := by
   constructor
   · intro hopen
     exact (hopen.preimage
       (continuous_graphCoverRealizationProjection root)).inter
-      (graphEdgeInterior_isOpen d.1)
+      (graphEdgeInterior_isOpen d.val)
   · intro hopen
     have hbase_pre : IsOpen (graphRealizationQuotient ⁻¹' W) := by
       rw [isOpen_sum_iff]
@@ -1248,17 +1248,17 @@ theorem graphCoverRealizationProjection_edgeInterior_open_iff
         let e' : Quiver.Total V := graphEdgeUnderlying eb
         change IsOpen {t : I | graphEdgePath e' t ∈ W}
         by_cases he' : e' = e
-        · have hde : graphCoverEdgeProjection root d.1 = e := d.2
+        · have hde : graphCoverEdgeProjection root d.val = e := d.property
           have hopen_d : IsOpen
-              ((graphEdgePath d.1) ⁻¹'
+              ((graphEdgePath d.val) ⁻¹'
                 (graphCoverRealizationProjection root ⁻¹' W ∩
-                  graphEdgeInterior d.1)) :=
-            hopen.preimage (graphEdgePath d.1).continuous
+                  graphEdgeInterior d.val)) :=
+            hopen.preimage (graphEdgePath d.val).continuous
           have hset :
               {t : I | graphEdgePath e' t ∈ W} =
-                (graphEdgePath d.1) ⁻¹'
+                (graphEdgePath d.val) ⁻¹'
                   (graphCoverRealizationProjection root ⁻¹' W ∩
-                    graphEdgeInterior d.1) := by
+                    graphEdgeInterior d.val) := by
             ext t
             constructor
             · intro htW
@@ -1271,35 +1271,35 @@ theorem graphCoverRealizationProjection_edgeInterior_open_iff
                 simpa [graphEdgeInteriorPre] using hi
               have hmap :
                   graphCoverRealizationProjection root
-                      (graphEdgePath d.1 t) = graphEdgePath e t := by
+                      (graphEdgePath d.val t) = graphEdgePath e t := by
                 calc
                   graphCoverRealizationProjection root
-                      (graphEdgePath d.1 t) =
-                      graphEdgePath (graphCoverEdgeProjection root d.1) t := by
+                      (graphEdgePath d.val t) =
+                      graphEdgePath (graphCoverEdgeProjection root d.val) t := by
                     exact graphRealizationMap_edgePath
-                      (graphCoverProjection root) d.1 t
+                      (graphCoverProjection root) d.val t
                   _ = graphEdgePath e t := by rw [hde]
-              have hmem : graphEdgePath d.1 t ∈ graphEdgeInterior d.1 :=
-                graphEdgePath_mem_graphEdgeInterior d.1 htint.1 htint.2
+              have hmem : graphEdgePath d.val t ∈ graphEdgeInterior d.val :=
+                graphEdgePath_mem_graphEdgeInterior d.val htint.1 htint.2
               have hmapW :
                   graphCoverRealizationProjection root
-                      (graphEdgePath d.1 t) ∈ W :=
+                      (graphEdgePath d.val t) ∈ W :=
                 hmap.symm ▸ (he' ▸ htW)
               exact ⟨hmapW, hmem⟩
             · rintro ⟨htA, _⟩
               have hmap :
                   graphCoverRealizationProjection root
-                      (graphEdgePath d.1 t) = graphEdgePath e t := by
+                      (graphEdgePath d.val t) = graphEdgePath e t := by
                 calc
                   graphCoverRealizationProjection root
-                      (graphEdgePath d.1 t) =
-                      graphEdgePath (graphCoverEdgeProjection root d.1) t := by
+                      (graphEdgePath d.val t) =
+                      graphEdgePath (graphCoverEdgeProjection root d.val) t := by
                     exact graphRealizationMap_edgePath
-                      (graphCoverProjection root) d.1 t
+                      (graphCoverProjection root) d.val t
                   _ = graphEdgePath e t := by rw [hde]
               have htAW :
                   graphCoverRealizationProjection root
-                      (graphEdgePath d.1 t) ∈ W := htA
+                      (graphEdgePath d.val t) ∈ W := htA
               have htW : graphEdgePath e t ∈ W := hmap ▸ htAW
               exact he'.symm ▸ htW
           rw [hset]
@@ -1328,7 +1328,7 @@ private theorem graphCoverRealizationProjection_edgeInterior_preimage_forward
     {V : Type u} [Quiver.{u} V]
     {root : V} (e : Quiver.Total V) {z : graphCoverRealization root}
     (hz : z ∈ graphCoverRealizationProjection root ⁻¹' graphEdgeInterior e) :
-    z ∈ ⋃ d : graphCoverEdgeOver root e, graphEdgeInterior d.1 := by
+    z ∈ ⋃ d : graphCoverEdgeOver root e, graphEdgeInterior d.val := by
   revert hz
   refine Quotient.inductionOn z ?_
   intro z hz
@@ -1361,7 +1361,7 @@ private theorem graphCoverRealizationProjection_edgeInterior_preimage_forward
 private theorem graphCoverRealizationProjection_edgeInterior_preimage_reverse
     {V : Type u} [Quiver.{u} V]
     {root : V} (e : Quiver.Total V) {z : graphCoverRealization root}
-    (hz : z ∈ ⋃ d : graphCoverEdgeOver root e, graphEdgeInterior d.1) :
+    (hz : z ∈ ⋃ d : graphCoverEdgeOver root e, graphEdgeInterior d.val) :
     z ∈ graphCoverRealizationProjection root ⁻¹' graphEdgeInterior e := by
   rcases Set.mem_iUnion.mp hz with ⟨d, hd⟩
   rcases hd with ⟨w, hw, hwz⟩
@@ -1373,18 +1373,18 @@ private theorem graphCoverRealizationProjection_edgeInterior_preimage_reverse
         simp [graphEdgeInteriorPre] at hw
     | inr w =>
         rcases w with ⟨we, t⟩
-        change we = graphDiscreteEdge d.1 ∧ t ∈ Ioo (0 : I) 1 at hw
+        change we = graphDiscreteEdge d.val ∧ t ∈ Ioo (0 : I) 1 at hw
         rcases hw with ⟨rfl, ht⟩
         have hmap :
             graphCoverRealizationProjection root
-                (graphEdgePath d.1 t) = graphEdgePath e t := by
+                (graphEdgePath d.val t) = graphEdgePath e t := by
           calc
-            graphCoverRealizationProjection root (graphEdgePath d.1 t) =
-                graphEdgePath (graphCoverEdgeProjection root d.1) t := by
-              exact graphRealizationMap_edgePath (graphCoverProjection root) d.1 t
-            _ = graphEdgePath e t := by rw [d.2]
+            graphCoverRealizationProjection root (graphEdgePath d.val t) =
+                graphEdgePath (graphCoverEdgeProjection root d.val) t := by
+              exact graphRealizationMap_edgePath (graphCoverProjection root) d.val t
+            _ = graphEdgePath e t := by rw [d.property]
         change graphCoverRealizationProjection root
-            (graphEdgePath d.1 t) ∈ graphEdgeInterior e
+            (graphEdgePath d.val t) ∈ graphEdgeInterior e
         exact hmap.symm ▸ graphEdgePath_mem_graphEdgeInterior e ht.1 ht.2
   change graphCoverRealizationProjection root z ∈ graphEdgeInterior e
   exact (congrArg (graphCoverRealizationProjection root) hwz) ▸ hpw
@@ -1393,7 +1393,7 @@ theorem graphCoverRealizationProjection_edgeInterior_preimage
     {V : Type u} [Quiver.{u} V]
     {root : V} (e : Quiver.Total V) :
     graphCoverRealizationProjection root ⁻¹' graphEdgeInterior e =
-      ⋃ d : graphCoverEdgeOver root e, graphEdgeInterior d.1 := by
+      ⋃ d : graphCoverEdgeOver root e, graphEdgeInterior d.val := by
   ext z
   exact ⟨graphCoverRealizationProjection_edgeInterior_preimage_forward e,
     graphCoverRealizationProjection_edgeInterior_preimage_reverse e⟩
@@ -1413,9 +1413,9 @@ theorem graphCoverRealizationProjection_isCovering
       graphCoverVertexOver_nonempty root v
     have : Nonempty (graphCoverRealization root) := by
       rcases (inferInstance : Nonempty (graphCoverVertexOver root v)) with ⟨x⟩
-      exact ⟨graphVertex x.1⟩
+      exact ⟨graphVertex x.val⟩
     let t := (graphVertexStar_isOpen (v := v)).trivializationDiscrete
-      (fun x : graphCoverVertexOver root v => graphVertexStar x.1)
+      (fun x : graphCoverVertexOver root v => graphVertexStar x.val)
       (graphVertexStar v)
       (fun x {W} hW =>
         graphCoverRealizationProjection_vertexStar_open_iff x hW)
@@ -1423,7 +1423,7 @@ theorem graphCoverRealizationProjection_isCovering
       (fun x => graphCoverRealizationProjection_vertexStar_surjective x)
       (by
         intro x y hxy
-        have hxy' : x.1 ≠ y.1 := by
+        have hxy' : x.val ≠ y.val := by
           intro h
           apply hxy
           exact Subtype.ext h
@@ -1441,17 +1441,17 @@ theorem graphCoverRealizationProjection_isCovering
       graphCoverEdgeOver_nonempty e
     have : Nonempty (graphCoverRealization root) := by
       rcases (inferInstance : Nonempty (graphCoverEdgeOver root e)) with ⟨d⟩
-      exact ⟨graphEdgePath d.1 graphHalf⟩
+      exact ⟨graphEdgePath d.val graphHalf⟩
     let t := (graphEdgeInterior_isOpen e).trivializationDiscrete
-      (fun d : graphCoverEdgeOver root e => graphEdgeInterior d.1)
+      (fun d : graphCoverEdgeOver root e => graphEdgeInterior d.val)
       (graphEdgeInterior e)
       (fun d {W} hW =>
         graphCoverRealizationProjection_edgeInterior_open_iff d hW)
-      (fun d => graphCoverRealizationProjection_edgeInterior_injective d.1)
+      (fun d => graphCoverRealizationProjection_edgeInterior_injective d.val)
       (fun d => graphCoverRealizationProjection_edgeInterior_surjective d)
       (by
         intro d₁ d₂ hd
-        have hval : d₁.1 ≠ d₂.1 := by
+        have hval : d₁.val ≠ d₂.val := by
           intro h
           apply hd
           exact Subtype.ext h
@@ -1516,8 +1516,8 @@ theorem graphCoverRealizationProjection_isCovering
               {graphRealizationQuotient (Sum.inr ⟨ze, (1 : I)⟩)})
           rw [hp]
           exact (hvertex e.right).to_isEvenlyCovered_preimage
-        · have ht0' : 0 < t := lt_of_le_of_ne t.2.1 (Ne.symm ht0)
-          have ht1' : t < 1 := lt_of_le_of_ne t.2.2 ht1
+        · have ht0' : 0 < t := lt_of_le_of_ne t.property.1 (Ne.symm ht0)
+          have ht1' : t < 1 := lt_of_le_of_ne t.property.2 ht1
           have hy : graphRealizationQuotient (Sum.inr ⟨ze, t⟩) ∈
               graphEdgeInterior e := by
             rw [hze]

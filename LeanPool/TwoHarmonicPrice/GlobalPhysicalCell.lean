@@ -46,7 +46,7 @@ private theorem phase_twists (n : ℤ) (L : ℝ) :
     Twists L (CellEnergy.phase n L) (CellEnergy.phase n) := by
   intro x j
   unfold CellEnergy.phase
-  rw [← Complex.exp_int_mul, ← Complex.exp_add]
+  rw [← Complex.exp_intCast_mul, ← Complex.exp_add]
   congr 1
   simp only [zsmul_eq_mul]
   push_cast

@@ -34,7 +34,7 @@ noncomputable def omittedLabelsEquiv (i : Fin 4) : Fin 3 ≃ OmittedLabels i := 
     · intro j k h
       exact Fin.succAbove_right_injective (congrArg Subtype.val h)
     · intro j
-      obtain ⟨k, hk⟩ := Fin.exists_succAbove_eq j.2
+      obtain ⟨k, hk⟩ := Fin.exists_succAbove_eq j.property
       exact ⟨k, Subtype.ext hk⟩
   exact Equiv.ofBijective f hf
 
@@ -42,28 +42,28 @@ noncomputable def omittedLabelsEquiv (i : Fin 4) : Fin 3 ≃ OmittedLabels i := 
 when `i` is an endpoint of `β`. -/
 noncomputable def omittedBetaOtherLabel (i : Fin 4) (β : CollisionPair 4) : OmittedLabels i := by
   classical
-  by_cases h : i = β.1.1
-  · exact ⟨β.1.2, by
+  by_cases h : i = β.val.1
+  · exact ⟨β.val.2, by
       intro heq
-      exact (ne_of_lt β.2) (heq.trans h).symm⟩
-  · exact ⟨β.1.1, fun heq => h heq.symm⟩
+      exact (ne_of_lt β.property) (heq.trans h).symm⟩
+  · exact ⟨β.val.1, fun heq => h heq.symm⟩
 
 /-- The center coordinate of a `β`-fused configuration is indexed by the
 other endpoint after deleting one endpoint of `β`; all other coordinates are
 its spectators. -/
 noncomputable def omittedBetaIndexEquiv (i : Fin 4) (β : CollisionPair 4)
-    (hi : i = β.1.1 ∨ i = β.1.2) : Option (Spectator β) ≃ OmittedLabels i := by
+    (hi : i = β.val.1 ∨ i = β.val.2) : Option (Spectator β) ≃ OmittedLabels i := by
   classical
   let f : Option (Spectator β) → OmittedLabels i := fun o => by
     cases o with
     | none => exact omittedBetaOtherLabel i β
     | some s =>
-        have hsi : s.1 ≠ i := by
+        have hsi : s.val ≠ i := by
           intro h
           rcases hi with hi | hi
-          · exact s.2.1 (h.trans hi)
-          · exact s.2.2 (h.trans hi)
-        exact ⟨s.1, hsi⟩
+          · exact s.property.1 (h.trans hi)
+          · exact s.property.2 (h.trans hi)
+        exact ⟨s.val, hsi⟩
   have hf : Function.Bijective f := by
     constructor
     · intro o o' heq
@@ -74,45 +74,45 @@ noncomputable def omittedBetaIndexEquiv (i : Fin 4) (β : CollisionPair 4)
           | some s =>
               have hval := congrArg Subtype.val heq
               dsimp [f] at hval
-              by_cases h : i = β.1.1
-              · have hs : s.1 ≠ β.1.2 := s.2.2
+              by_cases h : i = β.val.1
+              · have hs : s.val ≠ β.val.2 := s.property.2
                 exact False.elim (hs (hval.symm.trans (by simp [omittedBetaOtherLabel, h])))
-              · have hs : s.1 ≠ β.1.1 := s.2.1
+              · have hs : s.val ≠ β.val.1 := s.property.1
                 exact False.elim (hs (hval.symm.trans (by simp [omittedBetaOtherLabel, h])))
       | some s =>
           cases o' with
           | none =>
               have hval := congrArg Subtype.val heq
               dsimp [f] at hval
-              by_cases h : i = β.1.1
-              · exact False.elim (s.2.2 (hval.trans (by simp [omittedBetaOtherLabel, h])))
-              · exact False.elim (s.2.1 (hval.trans (by simp [omittedBetaOtherLabel, h])))
+              by_cases h : i = β.val.1
+              · exact False.elim (s.property.2 (hval.trans (by simp [omittedBetaOtherLabel, h])))
+              · exact False.elim (s.property.1 (hval.trans (by simp [omittedBetaOtherLabel, h])))
           | some t =>
               have hval := congrArg Subtype.val heq
               exact congrArg some (Subtype.ext hval)
     · intro l
-      by_cases h : l.1 = (omittedBetaOtherLabel i β).1
+      by_cases h : l.val = (omittedBetaOtherLabel i β).val
       · refine ⟨none, ?_⟩
         apply Subtype.ext
         exact h.symm
       · rcases hi with hi | hi
-        · have h₁ : l.1 ≠ β.1.1 := fun heq => l.2 (heq.trans hi.symm)
-          have h₂ : l.1 ≠ β.1.2 := by
+        · have h₁ : l.val ≠ β.val.1 := fun heq => l.property (heq.trans hi.symm)
+          have h₂ : l.val ≠ β.val.2 := by
             intro heq
-            have hother : (omittedBetaOtherLabel i β).1 = β.1.2 := by
+            have hother : (omittedBetaOtherLabel i β).val = β.val.2 := by
               simp [omittedBetaOtherLabel, hi]
             exact h (heq.trans hother.symm)
-          let s : Spectator β := ⟨l.1, h₁, h₂⟩
+          let s : Spectator β := ⟨l.val, h₁, h₂⟩
           refine ⟨some s, ?_⟩
           apply Subtype.ext
           rfl
-        · have h₂ : l.1 ≠ β.1.2 := fun heq => l.2 (heq.trans hi.symm)
-          have h₁ : l.1 ≠ β.1.1 := by
+        · have h₂ : l.val ≠ β.val.2 := fun heq => l.property (heq.trans hi.symm)
+          have h₁ : l.val ≠ β.val.1 := by
             intro heq
-            have hother : (omittedBetaOtherLabel i β).1 = β.1.1 := by
-              simp [omittedBetaOtherLabel, hi, ne_of_gt β.2]
+            have hother : (omittedBetaOtherLabel i β).val = β.val.1 := by
+              simp [omittedBetaOtherLabel, hi, ne_of_gt β.property]
             exact h (heq.trans hother.symm)
-          let s : Spectator β := ⟨l.1, h₁, h₂⟩
+          let s : Spectator β := ⟨l.val, h₁, h₂⟩
           refine ⟨some s, ?_⟩
           apply Subtype.ext
           rfl
@@ -121,14 +121,14 @@ noncomputable def omittedBetaIndexEquiv (i : Fin 4) (β : CollisionPair 4)
 
 /-- A spectator index goes to the same label under `omittedBetaIndexEquiv`. -/
 theorem omittedBetaIndexEquiv_apply_some_val (i : Fin 4) (β : CollisionPair 4)
-    (hi : i = β.1.1 ∨ i = β.1.2) (s : Spectator β) :
-    (omittedBetaIndexEquiv i β hi (some s)).1 = s.1 := by
+    (hi : i = β.val.1 ∨ i = β.val.2) (s : Spectator β) :
+    (omittedBetaIndexEquiv i β hi (some s)).val = s.val := by
   rfl
 
 /-- Delete one endpoint of `β` and identify its fused configuration with
 ordinary coordinates on the remaining three labels. -/
 noncomputable def omittedBetaConfigurationEquiv (i : Fin 4) (β : CollisionPair 4)
-    (hi : i = β.1.1 ∨ i = β.1.2) : FusedConfiguration β ≃ᵐ (OmittedLabels i → Plane) :=
+    (hi : i = β.val.1 ∨ i = β.val.2) : FusedConfiguration β ≃ᵐ (OmittedLabels i → Plane) :=
   MeasurableEquiv.prodComm.trans
     ((MeasurableEquiv.piOptionEquivProd (fun _ : Option (Spectator β) => Plane)).symm.trans
       (MeasurableEquiv.piCongrLeft (fun _ : OmittedLabels i => Plane)
@@ -136,10 +136,10 @@ noncomputable def omittedBetaConfigurationEquiv (i : Fin 4) (β : CollisionPair 
 
 /-- `omittedBetaOtherLabel` is an endpoint of `β` when `i` is one. -/
 theorem omittedBetaOtherLabel_endpoint (i : Fin 4) (β : CollisionPair 4)
-    (_hi : i = β.1.1 ∨ i = β.1.2) :
-    (omittedBetaOtherLabel i β).1 = β.1.1 ∨
-      (omittedBetaOtherLabel i β).1 = β.1.2 := by
-  by_cases h : i = β.1.1
+    (_hi : i = β.val.1 ∨ i = β.val.2) :
+    (omittedBetaOtherLabel i β).val = β.val.1 ∨
+      (omittedBetaOtherLabel i β).val = β.val.2 := by
+  by_cases h : i = β.val.1
   · right
     simp [omittedBetaOtherLabel, h]
   · left
@@ -148,11 +148,11 @@ theorem omittedBetaOtherLabel_endpoint (i : Fin 4) (β : CollisionPair 4)
 /-- On each remaining label, the reindexed fused configuration agrees with
 the original collision embedding. -/
 theorem omittedBetaConfigurationEquiv_apply (i : Fin 4) (β : CollisionPair 4)
-    (hi : i = β.1.1 ∨ i = β.1.2) (w : FusedConfiguration β) (j : OmittedLabels i) :
-    omittedBetaConfigurationEquiv i β hi w j = collisionEmbedding β w j.1 := by
+    (hi : i = β.val.1 ∨ i = β.val.2) (w : FusedConfiguration β) (j : OmittedLabels i) :
+    omittedBetaConfigurationEquiv i β hi w j = collisionEmbedding β w j.val := by
   classical
   let e := omittedBetaIndexEquiv i β hi
-  by_cases h : j.1 = (omittedBetaOtherLabel i β).1
+  by_cases h : j.val = (omittedBetaOtherLabel i β).val
   · have hEq : j = e none := by
       apply Subtype.ext
       exact h
@@ -169,32 +169,32 @@ theorem omittedBetaConfigurationEquiv_apply (i : Fin 4) (β : CollisionPair 4)
       rw [MeasurableEquiv.piCongrLeft_apply_apply, hsymm]
       rfl
     have hend := omittedBetaOtherLabel_endpoint i β hi
-    have hjend : j.1 = β.1.1 ∨ j.1 = β.1.2 := by
+    have hjend : j.val = β.val.1 ∨ j.val = β.val.2 := by
       rcases hend with h1 | h2
       · exact Or.inl (h.trans h1)
       · exact Or.inr (h.trans h2)
     rw [hcenter]
     simp [collisionEmbedding, hjend]
-  · have hα : j.1 ≠ i := j.2
-    have hsProp : j.1 ≠ β.1.1 ∧ j.1 ≠ β.1.2 := by
+  · have hα : j.val ≠ i := j.property
+    have hsProp : j.val ≠ β.val.1 ∧ j.val ≠ β.val.2 := by
       rcases hi with hi | hi
       · constructor
         · intro hj
           exact hα (hj.trans hi.symm)
         · intro hj
           apply h
-          have hother : (omittedBetaOtherLabel i β).1 = β.1.2 := by
+          have hother : (omittedBetaOtherLabel i β).val = β.val.2 := by
             simp [omittedBetaOtherLabel, hi]
           exact hj.trans hother.symm
       · constructor
         · intro hj
           apply h
-          have hother : (omittedBetaOtherLabel i β).1 = β.1.1 := by
-            simp [omittedBetaOtherLabel, hi, ne_of_gt β.2]
+          have hother : (omittedBetaOtherLabel i β).val = β.val.1 := by
+            simp [omittedBetaOtherLabel, hi, ne_of_gt β.property]
           exact hj.trans hother.symm
         · intro hj
           exact hα (hj.trans hi.symm)
-    let hs : Spectator β := ⟨j.1, hsProp.1, hsProp.2⟩
+    let hs : Spectator β := ⟨j.val, hsProp.1, hsProp.2⟩
     have hEq : e (some hs) = j := by
       apply Subtype.ext
       simpa [hs] using (omittedBetaIndexEquiv_apply_some_val i β hi hs)
@@ -210,7 +210,7 @@ theorem omittedBetaConfigurationEquiv_apply (i : Fin 4) (β : CollisionPair 4)
       rw [← e.apply_symm_apply j]
       rw [MeasurableEquiv.piCongrLeft_apply_apply, hsymm]
       rfl
-    have hEmbedding : collisionEmbedding β w j.1 = w.2 hs := by
+    have hEmbedding : collisionEmbedding β w j.val = w.2 hs := by
       unfold collisionEmbedding
       split
       · rename_i hEndpoint
@@ -223,7 +223,7 @@ theorem omittedBetaConfigurationEquiv_apply (i : Fin 4) (β : CollisionPair 4)
 /-- The coordinate reindexing of the fused `β` space preserves product
 Lebesgue measure. -/
 theorem measurePreserving_omittedBetaConfigurationEquiv (i : Fin 4)
-    (β : CollisionPair 4) (hi : i = β.1.1 ∨ i = β.1.2) :
+    (β : CollisionPair 4) (hi : i = β.val.1 ∨ i = β.val.2) :
     MeasurePreserving (omittedBetaConfigurationEquiv i β hi) volume volume := by
   let e := omittedBetaIndexEquiv i β hi
   have hswap0 : MeasurePreserving
@@ -267,17 +267,17 @@ theorem measurePreserving_omittedConfigurationEquiv (i : Fin 4) :
 /-- Transport a collision pair that avoids `i` to the three-label
 configuration obtained by deleting `i`. -/
 noncomputable def omittedCollisionPair (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) : CollisionPair 3 := by
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) : CollisionPair 3 := by
   classical
   let e := omittedLabelsEquiv i
-  let a := e.symm ⟨α.1.1, hi₁⟩
-  let b := e.symm ⟨α.1.2, hi₂⟩
+  let a := e.symm ⟨α.val.1, hi₁⟩
+  let b := e.symm ⟨α.val.2, hi₂⟩
   have hab : a ≠ b := by
     intro heq
-    have hA : e a = ⟨α.1.1, hi₁⟩ := Equiv.apply_symm_apply _ _
-    have hB : e b = ⟨α.1.2, hi₂⟩ := Equiv.apply_symm_apply _ _
+    have hA : e a = ⟨α.val.1, hi₁⟩ := Equiv.apply_symm_apply _ _
+    have hB : e b = ⟨α.val.2, hi₂⟩ := Equiv.apply_symm_apply _ _
     have hval := congrArg Subtype.val (hA.symm.trans ((congrArg e heq).trans hB))
-    exact (ne_of_lt α.2) hval
+    exact (ne_of_lt α.property) hval
   by_cases h : a < b
   · exact ⟨(a, b), h⟩
   · exact ⟨(b, a), lt_of_le_of_ne (le_of_not_gt h) hab.symm⟩
@@ -285,20 +285,20 @@ noncomputable def omittedCollisionPair (i : Fin 4) (α : CollisionPair 4)
 /-- Deleting a label outside `α` preserves its two collision endpoints as an
 unordered pair. -/
 theorem omittedCollisionPair_endpoint_set (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) :
-    ({((omittedLabelsEquiv i) (omittedCollisionPair i α hi₁ hi₂).1.1).1,
-      ((omittedLabelsEquiv i) (omittedCollisionPair i α hi₁ hi₂).1.2).1} : Finset (Fin 4)) =
-      {α.1.1, α.1.2} := by
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) :
+    ({((omittedLabelsEquiv i) (omittedCollisionPair i α hi₁ hi₂).val.1).val,
+      ((omittedLabelsEquiv i) (omittedCollisionPair i α hi₁ hi₂).val.2).val} : Finset (Fin 4)) =
+      {α.val.1, α.val.2} := by
   classical
   let e := omittedLabelsEquiv i
-  let a := e.symm ⟨α.1.1, hi₁⟩
-  let b := e.symm ⟨α.1.2, hi₂⟩
-  have hA : e a = ⟨α.1.1, hi₁⟩ := Equiv.apply_symm_apply _ _
-  have hB : e b = ⟨α.1.2, hi₂⟩ := Equiv.apply_symm_apply _ _
+  let a := e.symm ⟨α.val.1, hi₁⟩
+  let b := e.symm ⟨α.val.2, hi₂⟩
+  have hA : e a = ⟨α.val.1, hi₁⟩ := Equiv.apply_symm_apply _ _
+  have hB : e b = ⟨α.val.2, hi₂⟩ := Equiv.apply_symm_apply _ _
   have hab : a ≠ b := by
     intro heq
     have hval := congrArg Subtype.val (hA.symm.trans ((congrArg e heq).trans hB))
-    exact (ne_of_lt α.2) hval
+    exact (ne_of_lt α.property) hval
   by_cases h : a < b
   · simp [omittedCollisionPair, e, a, b, h, Equiv.apply_symm_apply]
   · simp [omittedCollisionPair, e, a, b, h, Equiv.apply_symm_apply, Finset.pair_comm]
@@ -306,8 +306,8 @@ theorem omittedCollisionPair_endpoint_set (i : Fin 4) (α : CollisionPair 4)
 /-- Endpoint membership in the reduced pair is equivalent to endpoint
 membership in the original pair. -/
 theorem omittedCollisionPair_endpoint_mem_iff (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) (j : Fin 3) :
-    j = (omittedCollisionPair i α hi₁ hi₂).1.1 ∨
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) (j : Fin 3) :
+    j = (omittedCollisionPair i α hi₁ hi₂).val.1 ∨
         j = (omittedCollisionPair i α hi₁ hi₂).1.2 ↔
       ((omittedLabelsEquiv i j).1 = α.1.1 ∨ (omittedLabelsEquiv i j).1 = α.1.2) := by
   classical

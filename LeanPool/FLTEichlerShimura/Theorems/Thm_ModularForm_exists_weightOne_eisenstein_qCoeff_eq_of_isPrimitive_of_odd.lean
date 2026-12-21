@@ -206,7 +206,7 @@ lemma pi_cot_eq_sum (b : ZMod L) (hb : b ≠ 0) :
     rw [show b * (j : ZMod L) = j • b by rw [nsmul_eq_mul, mul_comm], AddChar.map_nsmul_eq_pow,
       hψb]
   have hxL : x ^ L = 1 := by
-    rw [hxdef, ← Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+    rw [hxdef, ← Complex.exp_natCast_mul, Complex.exp_eq_one_iff]
     refine ⟨b.val, ?_⟩
     push_cast
     field_simp

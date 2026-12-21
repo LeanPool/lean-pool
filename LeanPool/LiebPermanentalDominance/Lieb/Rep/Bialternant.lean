@@ -690,8 +690,8 @@ theorem prod_Ioi_sub_bot (d : ℕ) :
 theorem schurPoly_ones_eq_weyl (μ : YoungDiagram) {d : ℕ} (hμ : μ.colLen 0 ≤ d) :
     schurPoly μ (fun _ : Fin d => (1 : ℝ)) =
       (∏ i : Fin d, ∏ j ∈ Ioi i, ((shiftedRowLen μ d i - shiftedRowLen μ d j : ℕ) : ℝ)) /
-        ∏ i : Fin d, ∏ j ∈ Ioi i, ((j.val - i.1 : ℕ) : ℝ) := by
-  have hD : ∏ i : Fin d, ∏ j ∈ Ioi i, ((j.1 - i.1 : ℕ) : ℝ) ≠ 0 :=
+        ∏ i : Fin d, ∏ j ∈ Ioi i, ((j.val - i.val : ℕ) : ℝ) := by
+  have hD : ∏ i : Fin d, ∏ j ∈ Ioi i, ((j.val - i.val : ℕ) : ℝ) ≠ 0 :=
     prod_ne_zero_iff.2 fun i _ => prod_ne_zero_iff.2 fun j hj => by
       have : (i : ℕ) < j := Fin.lt_def.1 (mem_Ioi.1 hj)
       exact Nat.cast_ne_zero.2 (by omega)
@@ -726,7 +726,7 @@ theorem prod_hookLength_row (μ : YoungDiagram) {d : ℕ} (hμ : μ.colLen 0 ≤
         ∏ k ∈ Ioi i, (shiftedRowLen μ d i - shiftedRowLen μ d k) =
       (shiftedRowLen μ d i).factorial := by
   classical
-  have hi := i.2
+  have hi := i.isLt
   have hcol : ∀ j, μ.colLen j ≤ d := fun j => (μ.colLen_anti 0 j (Nat.zero_le _)).trans hμ
   -- facts about a cell `(i, j)` of row `i`
   have hcell : ∀ j ∈ range (μ.rowLen i), j < μ.rowLen i ∧ (i : ℕ) < μ.colLen j := fun j hj => by
@@ -762,7 +762,7 @@ theorem prod_hookLength_row (μ : YoungDiagram) {d : ℕ} (hμ : μ.colLen 0 ≤
     obtain ⟨k, hk, hjk⟩ := mem_image.1 ht2
     have c := hcell j hj
     have hik : (i : ℕ) < k := Fin.lt_def.1 (mem_Ioi.1 hk)
-    have hk2 := k.2
+    have hk2 := k.isLt
     have hrow := μ.rowLen_anti i k hik.le
     simp only [shiftedRowLen, hookLength] at hjk
     by_cases hkj : ((k : ℕ), j) ∈ μ
@@ -826,7 +826,7 @@ theorem prod_content_mul_factorial (μ : YoungDiagram) {d : ℕ} (hμ : μ.colLe
       (fun i => ∏ j ∈ range (μ.rowLen i), ((d : ℝ) + (boxContent (i, j) : ℝ))),
     ← prod_mul_distrib]
   refine prod_congr rfl fun i _ => ?_
-  have hi := i.2
+  have hi := i.isLt
   rw [shiftedRowLen_bot, shiftedRowLen, add_comm (μ.rowLen i),
     ← prod_range_succ_add_mul_factorial (d - 1 - i) (μ.rowLen i)]
   push_cast

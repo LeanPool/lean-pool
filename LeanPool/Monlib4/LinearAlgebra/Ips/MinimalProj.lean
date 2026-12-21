@@ -79,7 +79,7 @@ theorem IsIdempotentElem.comp_idempotent_iff
   {E₂ : Type*} [AddCommGroup E₂] [Module R E₂] (p : E₂ →ₗ[R] E) :
     q.comp p = p ↔ LinearMap.range p ≤ LinearMap.range q := by
   simp_rw [LinearMap.ext_iff, comp_apply, ← IsIdempotentElem.mem_range_iff hq,
-    IsConcreteLE.le_iff, mem_range, forall_exists_index, forall_apply_eq_imp_iff]
+    IsMemLE.le_iff_mem_imp_mem, mem_range, forall_exists_index, forall_apply_eq_imp_iff]
 include hq in
 theorem IsIdempotentElem.comp_idempotent_iff'
   {E₂ : Type*} [AddCommGroup E₂] [Module R E₂] (p : E₂ →ₗ[R] E) :
@@ -180,7 +180,7 @@ class ContinuousLinearMap.IsOrthogonalProjection [InnerProductSpace 𝕜 E]
 lemma ContinuousLinearMap.IsOrthogonalProjection.eq [InnerProductSpace 𝕜 E]
   {T : E →L[𝕜] E} (hT : T.IsOrthogonalProjection) :
     IsIdempotentElem T ∧ T.ker = T.rangeᗮ :=
-⟨hT.1, hT.2⟩
+⟨hT.isIdempotent, hT.kerEqRangeOrtho⟩
 
 theorem IsIdempotentElem.clm_to_lm [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E} :
     IsIdempotentElem T ↔ IsIdempotentElem (T : E →ₗ[𝕜] E) := by
@@ -251,7 +251,7 @@ theorem IsIdempotentElem.isCompl_range_ker {V R : Type _} [Semiring R] [AddCommG
 
 theorem IsCompl.of_orthogonal_projection [InnerProductSpace 𝕜 E] {T : E →L[𝕜] E}
     (h : T.IsOrthogonalProjection) : IsCompl T.ker T.range :=
-IsIdempotentElem.isCompl_range_ker (IsIdempotentElem.clm_to_lm.mp h.1)
+IsIdempotentElem.isCompl_range_ker (IsIdempotentElem.clm_to_lm.mp h.isIdempotent)
 
 theorem orthogonalProjection.ker [InnerProductSpace 𝕜 E]
   {K : Submodule 𝕜 E} [HasOrthogonalProjection K] : (↥P K).ker = Kᗮ := by
@@ -262,7 +262,7 @@ theorem _root_.LinearMap.isIdempotentElem_of_isProj {V R : Type _} [Semiring R] 
     [Module R V] {T : V →ₗ[R] V} {U : Submodule R V}
     (h : LinearMap.IsProj U T) :
   IsIdempotentElem T :=
-by ext; exact h.2 _ (h.1 _)
+by ext; exact h.map_id _ (h.map_mem _)
 
 /-- $P_V P_U = P_U$ if and only if $P_V - P_U$ is an orthogonal projection -/
 theorem sub_of_isOrthogonalProjection [InnerProductSpace ℂ E] [CompleteSpace E]
@@ -387,7 +387,7 @@ theorem IsIdempotentElem.self_adjoint_is_positive_isOrthogonalProjection_tFAE {E
   tfae_have 2 → 1 := by
     intro h
     rw [IsIdempotentElem.isSelfAdjoint_iff_ker_isOrtho_to_range _ hp]
-    exact h.2
+    exact h.kerEqRangeOrtho
   tfae_have 1 → 2 := by
     intro h
     rw [IsIdempotentElem.isSelfAdjoint_iff_ker_isOrtho_to_range _ hp] at h
@@ -702,7 +702,7 @@ theorem orthogonal_projection_iff [InnerProductSpace 𝕜 E] [FiniteDimensional 
       simp_rw [LinearMap.mem_ker, Submodule.mem_orthogonal]
       constructor
       · intro hp'y u hu
-        rw [← hp.2 u hu, ContinuousLinearMap.coe_coe, ← adjoint_inner_right,
+        rw [← hp.map_id u hu, ContinuousLinearMap.coe_coe, ← adjoint_inner_right,
           IsSelfAdjoint.adjoint_eq h1, ← ContinuousLinearMap.coe_coe, ← isProj'_apply hp, ← hp',
             hp'y,
           Submodule.coe_zero, inner_zero_right]
@@ -728,7 +728,7 @@ theorem orthogonal_projection_iff' [InnerProductSpace 𝕜 E] [FiniteDimensional
     rw [← h]
     exact ⟨orthogonalProjection_isSelfAdjoint _, starProjection_isProj U⟩
   · rintro ⟨h, h2⟩
-    have hp : LinearMap.IsProj U (p : E →ₗ[𝕜] E) := ⟨h2.1, h2.2⟩
+    have hp : LinearMap.IsProj U (p : E →ₗ[𝕜] E) := ⟨h2.map_mem, h2.map_id⟩
     have : IsIdempotentElem p := by
       rw [IsIdempotentElem.clm_to_lm]
       exact (LinearMap.isProj_iff_isIdempotentElem (p : E →ₗ[𝕜] E)).mp
@@ -747,7 +747,7 @@ theorem orthogonal_projection_iff' [InnerProductSpace 𝕜 E] [FiniteDimensional
     simp_rw [LinearMap.mem_ker, Submodule.mem_orthogonal]
     constructor
     · intro hp'y u hu
-      rw [← hp.2 u hu, ContinuousLinearMap.coe_coe, ← adjoint_inner_right,
+      rw [← hp.map_id u hu, ContinuousLinearMap.coe_coe, ← adjoint_inner_right,
         IsSelfAdjoint.adjoint_eq h, ← ContinuousLinearMap.coe_coe, ← isProj'_apply hp, ← hp', hp'y,
         Submodule.coe_zero, inner_zero_right]
     · intro h'
@@ -809,7 +809,7 @@ lemma ContinuousLinearMap.isOrthogonalProjection_iff
     {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     (T : E →L[𝕜] E) :
     T.IsOrthogonalProjection ↔ IsIdempotentElem T ∧ T.ker = T.rangeᗮ :=
-  ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+  ⟨fun h => ⟨h.isIdempotent, h.kerEqRangeOrtho⟩, fun h => ⟨h.1, h.2⟩⟩
 
 open scoped FiniteDimensional
 theorem ContinuousLinearMap.isOrthogonalProjection_iff'
@@ -892,7 +892,7 @@ theorem orthogonalProjection'_isProj {R M : Type*} [RCLike R] [NormedAddCommGrou
 theorem LinearMap.isProj_iff {S M F : Type*} [Semiring S] [AddCommMonoid M]
     [Module S M] (m : Submodule S M) [FunLike F M M] (f : F) :
   LinearMap.IsProj m f ↔ (∀ x, f x ∈ m) ∧ (∀ x ∈ m, f x = x) :=
-⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+⟨fun h => ⟨h.map_mem, h.map_id⟩, fun h => ⟨h.1, h.2⟩⟩
 
 theorem LinearMap.isProj_coe {R M : Type*} [RCLike R] [NormedAddCommGroup M]
   [InnerProductSpace R M] (T : M →L[R] M) (U : Submodule R M) :
@@ -950,7 +950,7 @@ theorem LinearMap.IsProj.codRestrict_eq_dim_iff {S M : Type*}
   constructor
   · rintro rfl
     ext
-    simp only [id_coe, id_eq, hf.2 _ Submodule.mem_top]
+    simp only [id_coe, id_eq, hf.map_id _ Submodule.mem_top]
   · rintro rfl
     refine Submodule.eq_top_iff'.mpr ?mpr.a
     intro x

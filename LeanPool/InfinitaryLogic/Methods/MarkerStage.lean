@@ -1268,7 +1268,7 @@ cross-file integration; the abstract machinery here fixes the shape it must feed
 
 /-- Negation on the finite-support universe. -/
 def FSentence.not (τ : FSentence (L'' := L'') (J := J)) : FSentence (L'' := L'') (J := J) :=
-  ⟨τ.1.not, τ.2.not⟩
+  ⟨τ.val.not, τ.property.not⟩
 
 variable (M)
 

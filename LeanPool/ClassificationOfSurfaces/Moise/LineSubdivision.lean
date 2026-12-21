@@ -3999,13 +3999,13 @@ theorem lineRefinementTriangles_inter
       intro hc
       have hT : T.val ∩ U.val = T.val := Finset.eq_of_subset_of_card_le
         Finset.inter_subset_left (by rw [M.card_triangle T.val T.property, hc])
-      have hU : T.val ∩ U.1 = U.1 := Finset.eq_of_subset_of_card_le
-        Finset.inter_subset_right (by rw [M.card_triangle U.1 U.2, hc])
+      have hU : T.val ∩ U.val = U.val := Finset.eq_of_subset_of_card_le
+        Finset.inter_subset_right (by rw [M.card_triangle U.val U.property, hc])
       apply hTU
       apply Subtype.ext
       exact hT.symm.trans hU
-    have hcases : (T.1 ∩ U.1).card = 0 ∨ (T.1 ∩ U.1).card = 1 ∨
-        (T.1 ∩ U.1).card = 2 := by omega
+    have hcases : (T.val ∩ U.val).card = 0 ∨ (T.val ∩ U.val).card = 1 ∨
+        (T.val ∩ U.val).card = 2 := by omega
     rcases hcases with hc | hc | hc
     · exact M.lineRefinementTriangles_inter_of_parent_inter_card_zero f T U hc hsT hqU
     · exact M.lineRefinementTriangles_inter_of_parent_inter_card_one f T U hc hsT hqU
@@ -4037,8 +4037,8 @@ theorem lineRefinementMesh_subdivides :
     obtain ⟨-, u, hu, hsu⟩ :=
       (M.lineRefinementMesh f).mem_faces_iff.mp hs
     obtain ⟨t, hut⟩ := M.mem_lineRefinementTriangles_iff f |>.mp hu
-    refine ⟨t.1, M.mem_faces_iff.mpr ⟨?_, t.1, t.2, subset_rfl⟩, ?_⟩
-    · exact Finset.card_pos.mp (by rw [M.card_triangle t.1 t.2]; omega)
+    refine ⟨t.val, M.mem_faces_iff.mpr ⟨?_, t.val, t.property, subset_rfl⟩, ?_⟩
+    · exact Finset.card_pos.mp (by rw [M.card_triangle t.val t.property]; omega)
     · exact (convexHull_mono (Set.image_mono hsu)).trans
         (M.convexHull_child_subset_parent f t hut)
 
@@ -4052,7 +4052,7 @@ theorem lineRefinementMesh_preserves_monochromatic (g : Plane →ᵃ[ℝ] ℝ)
     (hM : M.IsMonochromatic g) : (M.lineRefinementMesh f).IsMonochromatic g := by
   intro s hs
   obtain ⟨t, hst⟩ := M.mem_lineRefinementTriangles_iff f |>.mp hs
-  rcases hM t.1 t.2 with ht | ht
+  rcases hM t.val t.property with ht | ht
   · left
     intro v hv
     have hvparent := M.child_vertex_mem_parent f t hst hv

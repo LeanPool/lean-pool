@@ -101,6 +101,6 @@ theorem Path.arcJoined_of_arcConnectedSpace_range (p : Path x y)
   let a : Set.range p := ⟨x, ⟨0, p.source⟩⟩
   let b : Set.range p := ⟨y, ⟨1, p.target⟩⟩
   exact (show ArcJoined a b from ArcConnectedSpace.exists_injective_path a b).map
-    continuous_subtype_val Subtype.val_injective
+    continuous_subtypeVal Subtype.val_injective
 
 end TopologyByExample

@@ -1572,7 +1572,7 @@ lemma freiheitssatz_expSum_zero_self {n : ℕ}
     dsimp only [Ψ, fA, MonoidHom.comp_apply, PresentedGroup.of]
     rw [FreeGroup.lift_apply_of, dite_eq_right hsv, FreeGroup.map.of]
   have htoA0_inj : Function.Injective toA0_m := fun s₁ s₂ h => by
-    have := congrArg (fun p : A0 => p.1.1.1) h
+    have := congrArg (fun p : A0 => p.val.val.1) h
     exact this
   have hcomp_inj : Function.Injective
       (Ψ_bar.comp ((PresentedGroup.mk {r}).comp
@@ -2133,16 +2133,16 @@ lemma freiheitssatz_subcase_C {n : ℕ}
   -- Factor ι|_{F(S \ {t})} through F(SStar \ {gy})
   let ι_sub : FreeGroup {s : S // s ≠ t} →* FreeGroup {p : SStar // p ≠ gy} :=
     FreeGroup.lift (fun s =>
-      if hsb : s.1 = b then FreeGroup.of ⟨gx, by intro hc; unfold gx gy at hc; cases hc⟩ ^ β
-      else FreeGroup.of ⟨Sum.inl ⟨s.1, hsb, s.2⟩, by intro hc; unfold gy at hc; cases hc⟩)
+      if hsb : s.val = b then FreeGroup.of ⟨gx, by intro hc; unfold gx gy at hc; cases hc⟩ ^ β
+      else FreeGroup.of ⟨Sum.inl ⟨s.val, hsb, s.property⟩, by intro hc; unfold gy at hc; cases hc⟩)
   have hι_factor : (FreeGroup.map (Subtype.val : {p : SStar // p ≠ gy} → SStar)).comp ι_sub =
       ι.comp (FreeGroup.map (Subtype.val : {s : S // s ≠ t} → S)) := by
     apply FreeGroup.ext_hom
     intro s
     simp only [MonoidHom.comp_apply, FreeGroup.map.of, ι_sub, ι, FreeGroup.lift_apply_of]
-    by_cases hsb : s.1 = b
+    by_cases hsb : s.val = b
     · simp [hsb, map_zpow]
-    · simp [hsb, s.2]
+    · simp [hsb, s.property]
   have hι_sub_inj : Function.Injective ι_sub := by
     let inclusion := FreeGroup.map (Subtype.val : {p : SStar // p ≠ gy} → SStar)
     apply Function.Injective.of_comp (f := inclusion)
@@ -2156,7 +2156,7 @@ lemma freiheitssatz_subcase_C {n : ℕ}
     apply FreeGroup.ext_hom
     intro s
     simp only [MonoidHom.comp_apply, FreeGroup.map.of]
-    change ι_bar (PresentedGroup.of s.1) =
+    change ι_bar (PresentedGroup.of s.val) =
       PresentedGroup.mk {rStar} ((FreeGroup.map Subtype.val).comp ι_sub (FreeGroup.of s))
     rw [hι_factor]
     simp [ι_bar]

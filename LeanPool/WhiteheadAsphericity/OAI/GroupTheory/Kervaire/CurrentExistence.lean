@@ -137,10 +137,10 @@ lemma exists_incidence_of_homotopic_basis
     (j₀ := fun p : unitary (Alg K R) ↦ jacobian b c model 0 (p : Alg K R))
     (j₁ := fun p : unitary (Alg K R) ↦ jacobian b c (timeless F) 0 (p : Alg K R))
     ((contDiff_incidence contDiff_model).continuous.comp (continuous_const.prodMk
-      continuous_subtype_val))
+      continuous_subtypeVal))
     ((contDiff_incidence (contDiff_timeless F)).continuous.comp (continuous_const.prodMk
-      continuous_subtype_val))
-    ((continuous_jacobian b c contDiff_model 0).comp continuous_subtype_val)
+      continuous_subtypeVal))
+    ((continuous_jacobian b c contDiff_model 0).comp continuous_subtypeVal)
     1 ⟨gaugePoint 1 1, model_incidence_gauge 0 1 1⟩
     (model_jacobian_pos_fiber b 0) ?_
   · exact hn
@@ -148,7 +148,7 @@ lemma exists_incidence_of_homotopic_basis
     have hi := current_eq_of_homotopic (μ := μ) bK bR bZ e hbK hbR
       (fun y ↦ φ y • tangentVolume c) (hφ.smul contDiff_const) hF
     have hm : timeless (modelMap (K := K) (R := R)) = (model : ℝ × Mat K → Mat (K ⊕ R)) := rfl
-    simpa only [current, ContinuousAlternatingMap.smul_apply, smul_eq_mul, hm, jacobian, b] using hi
+    simpa only [current, smul_apply, smul_eq_mul, hm, jacobian, b] using hi
 
 omit [DecidableEq K] [Fintype K] in
 lemma skew_finrank_pos [Finite K] [Nonempty K] :

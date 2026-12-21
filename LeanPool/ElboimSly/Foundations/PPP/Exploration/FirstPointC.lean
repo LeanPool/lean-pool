@@ -44,7 +44,7 @@ theorem sum_two_le_aux (hW : IsPPPLaw μ W) (hP : IsProbe μ R h) {L : ℕ} (hL 
         have hfin : μ (gridCell R h L i) < ∞ := lt_of_le_of_lt (hε i hi) ENNReal.coe_lt_top
         refine (hW.measure_two_le_count_le (measurableSet_gridCell hR L i) hfin).trans ?_
         have hx : (μ (gridCell R h L i)).toReal ≤ ε :=
-          ENNReal.toReal_le_of_le_ofReal ε.2 (by
+          ENNReal.toReal_le_of_le_ofReal ε.val_nonneg (by
             simpa [ENNReal.ofReal_coe_nnreal] using hε i hi)
         refine (ofReal_sq_div_two_le ENNReal.toReal_nonneg hx).trans (le_of_eq ?_)
         rw [ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_toReal hfin.ne]
@@ -66,7 +66,7 @@ theorem measure_firstEvent (hW : IsPPPLaw μ W) (hP : IsProbe μ R h) (hh : 0 < 
     · rw [hMh, ← ENNReal.coe_mul]
       refine ENNReal.coe_le_coe.2 ?_
       rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-      nlinarith [M.2]
+      nlinarith [M.val_nonneg]
     · have hi' := Finset.mem_Icc.1 hi
       exact hcell i hi'.1 hi'.2
   apply le_antisymm

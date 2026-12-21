@@ -34,7 +34,7 @@ variable {G : Type u} {H : Type v} [AddCommGroup G] [AddCommGroup H]
 mapped along an additive embedding. -/
 def embeddedCode (C : FullCharacterPackage H) (e : G →+ H)
     (he : Function.Injective e) (s : InjectiveSequence' G) : C.Code :=
-  C.codeEquiv.symm ⟨fun n ↦ e (s.1 n), he.comp s.2⟩
+  C.codeEquiv.symm ⟨fun n ↦ e (s.val n), he.comp s.property⟩
 
 /-- Pull a full character package back along an additive embedding.  The only extra datum needed
 is a preimage, in `G`, of the ambient package's prescribed limit point for every embedded
@@ -68,13 +68,13 @@ def pullback
   character_limit s j := by
     have hambient := C.character_limit (C.embeddedCode e he s) j
     have hcode :
-        (C.codeEquiv (C.embeddedCode e he s)).1 = fun n ↦ e (s.1 n) := by
+        (C.codeEquiv (C.embeddedCode e he s)).val = fun n ↦ e (s.val n) := by
       exact congrArg Subtype.val (C.codeEquiv.apply_symm_apply
-        ⟨fun n ↦ e (s.1 n), he.comp s.2⟩)
+        ⟨fun n ↦ e (s.val n), he.comp s.property⟩)
     rw [hcode] at hambient
     change Tendsto
       (fun n ↦ C.character j
-        (e (s.1 (C.subsequence (C.embeddedCode e he s) n))))
+        (e (s.val (C.subsequence (C.embeddedCode e he s) n))))
       (C.ultrafilter (C.embeddedCode e he s))
       (nhds (C.character j (e (limitPreimage s))))
     rw [map_limitPreimage s]

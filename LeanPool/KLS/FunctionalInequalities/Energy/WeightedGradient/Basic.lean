@@ -377,7 +377,7 @@ theorem relaxation_eq_ofLinearPMap (hac : (ν : Measure V) ≪ m)
       (preEnergy ν) id continuous_id ?_ x
     intro t
     let t' : (operator ν B hac).domain := t
-    obtain ⟨g, h, hg⟩ := (mem_domain_operator_iff ν B hac t').mp t'.2
+    obtain ⟨g, h, hg⟩ := (mem_domain_operator_iff ν B hac t').mp t'.property
     obtain ⟨f, rfl⟩ := (weightedTest_iff_exists_test ν B hB g).mp h
     refine ⟨f, ?_, le_of_eq ?_⟩
     · change f.toL2 = (t' : Lp ℝ 2 (ν : Measure V))
@@ -385,8 +385,8 @@ theorem relaxation_eq_ofLinearPMap (hac : (ν : Measure V) ≪ m)
       rfl
     · apply NNReal.eq
       change (f.energy : ℝ) =
-        ((‖operator ν B hac ⟨(t' : Lp ℝ 2 (ν : Measure V)), t'.2⟩‖₊ ^ 2 : NNReal) : ℝ)
-      rw [Test.coe_energy_eq_norm_sq ν B hB f h, operator_apply ν B hac hfr h t'.2 hg]
+        ((‖operator ν B hac ⟨(t' : Lp ℝ 2 (ν : Measure V)), t'.property⟩‖₊ ^ 2 : NNReal) : ℝ)
+      rw [Test.coe_energy_eq_norm_sq ν B hB f h, operator_apply ν B hac hfr h t'.property hg]
       push_cast
       rfl
   · refine (preEnergy ν).sequentialRelaxation_comp_le

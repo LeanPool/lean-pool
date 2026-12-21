@@ -63,7 +63,7 @@ def rescaleBundleOpenPartialHomeomorph (a : C → ℝ) (ha : Continuous a)
     · simp only [γ, j, rescaleBundleMap, ht, ↓reduceIte, bundleFiberScale, zero_smul, hk]
     · change bundleFiberScale (a p.1) (rescaleBundleMap k (a p.1, p.2)) = k (γ p)
       rw [rescaleBundleMap, ite_eq_right ht]
-      change (⟨(k (γ p)).proj, a p.1 • ((a p.1)⁻¹ • (k (γ p)).2)⟩ : TotalSpace F V) = k (γ p)
+      change (⟨(k (γ p)).proj, a p.1 • ((a p.1)⁻¹ • (k (γ p)).snd)⟩ : TotalSpace F V) = k (γ p)
       rw [smul_inv_smul₀ ht]
   have hRc : ContinuousOn (fun p ↦ rescaleBundleMap e (j p)) (γ ⁻¹' e.source) :=
     hR.comp hj.continuousOn (fun _ hp ↦ hp)
@@ -97,7 +97,7 @@ def rescaleBundleOpenPartialHomeomorph (a : C → ℝ) (ha : Continuous a)
         rw [rescaleBundleMap, ite_eq_right ht]
         change bundleFiberScale (a p.1)⁻¹ (e.symm (γ (p.1, rescaleBundleMap e (j p)))) = p.2
         rw [hscale e hzero p, heleft _ hp]
-        change (⟨p.2.proj, (a p.1)⁻¹ • (a p.1 • p.2.2)⟩ : TotalSpace F V) = p.2
+        change (⟨p.2.proj, (a p.1)⁻¹ • (a p.1 • p.2.snd)⟩ : TotalSpace F V) = p.2
         rw [inv_smul_smul₀ ht]
   · intro p hp
     apply Prod.ext
@@ -108,7 +108,7 @@ def rescaleBundleOpenPartialHomeomorph (a : C → ℝ) (ha : Continuous a)
         rw [rescaleBundleMap, ite_eq_right ht]
         change bundleFiberScale (a p.1)⁻¹ (e (γ (p.1, rescaleBundleMap e.symm (j p)))) = p.2
         rw [hscale e.symm hzeroi p, heright _ hp]
-        change (⟨p.2.proj, (a p.1)⁻¹ • (a p.1 • p.2.2)⟩ : TotalSpace F V) = p.2
+        change (⟨p.2.proj, (a p.1)⁻¹ • (a p.1 • p.2.snd)⟩ : TotalSpace F V) = p.2
         rw [inv_smul_smul₀ ht]
 
 

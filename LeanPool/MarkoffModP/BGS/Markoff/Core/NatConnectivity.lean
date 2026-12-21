@@ -414,13 +414,13 @@ private theorem exists_ordered_sameNatMarkoffComponent (x : SemiringMarkoffSurfa
   · by_cases h23 : x.val.x2 ≤ x.val.x3
     · exact ⟨x, sameNatMarkoffComponent_refl x, h12, h23, rfl⟩
     · have h32 : x.val.x3 < x.val.x2 := Nat.lt_of_not_ge h23
-      by_cases h13 : x.1.x1 ≤ x.1.x3
+      by_cases h13 : x.val.x1 ≤ x.val.x3
       · refine ⟨natSwap23Surface x, sameNatMarkoffComponent_swap23 x, ?_, ?_, ?_⟩
         · exact h13
         · exact h32.le
         · simp [natMarkoffHeight, natSwap23Surface, swap23]
           omega
-      · have h31 : x.1.x3 < x.1.x1 := Nat.lt_of_not_ge h13
+      · have h31 : x.val.x3 < x.val.x1 := Nat.lt_of_not_ge h13
         let y := natSwap12Surface (natSwap23Surface x)
         have hxy : SameNatMarkoffComponent x y :=
           sameNatMarkoffComponent_trans (sameNatMarkoffComponent_swap23 x)
@@ -430,15 +430,15 @@ private theorem exists_ordered_sameNatMarkoffComponent (x : SemiringMarkoffSurfa
         · exact h12
         · simp [y, natMarkoffHeight, natSwap12Surface, natSwap23Surface, swap12, swap23]
           omega
-  · have h21 : x.1.x2 < x.1.x1 := Nat.lt_of_not_ge h12
-    by_cases h13 : x.1.x1 ≤ x.1.x3
+  · have h21 : x.val.x2 < x.val.x1 := Nat.lt_of_not_ge h12
+    by_cases h13 : x.val.x1 ≤ x.val.x3
     · refine ⟨natSwap12Surface x, sameNatMarkoffComponent_swap12 x, ?_, ?_, ?_⟩
       · exact h21.le
       · exact h13
       · simp [natMarkoffHeight, natSwap12Surface, swap12]
         omega
-    · have h31 : x.1.x3 < x.1.x1 := Nat.lt_of_not_ge h13
-      by_cases h23 : x.1.x2 ≤ x.1.x3
+    · have h31 : x.val.x3 < x.val.x1 := Nat.lt_of_not_ge h13
+      by_cases h23 : x.val.x2 ≤ x.val.x3
       · let y := natSwap23Surface (natSwap12Surface x)
         have hxy : SameNatMarkoffComponent x y :=
           sameNatMarkoffComponent_trans (sameNatMarkoffComponent_swap12 x)
@@ -448,7 +448,7 @@ private theorem exists_ordered_sameNatMarkoffComponent (x : SemiringMarkoffSurfa
         · exact h31.le
         · simp [y, natMarkoffHeight, natSwap12Surface, natSwap23Surface, swap12, swap23]
           omega
-      · have h32 : x.1.x3 < x.1.x2 := Nat.lt_of_not_ge h23
+      · have h32 : x.val.x3 < x.val.x2 := Nat.lt_of_not_ge h23
         let y := natSwap12Surface (natSwap23Surface (natSwap12Surface x))
         have hxy : SameNatMarkoffComponent x y :=
           sameNatMarkoffComponent_trans (sameNatMarkoffComponent_swap12 x) <|
@@ -485,10 +485,10 @@ theorem natMarkoff_ne_origin_sameComponent_root :
       by_cases hyRoot : y = semiringSurfaceRoot ℕ
       · exact sameNatMarkoffComponent_symm (hyRoot ▸ hxy)
       · have hnotRootCoords :
-            ¬(y.1.x1 = 1 ∧ y.1.x2 = 1 ∧ y.1.x3 = 1) := by
+            ¬(y.val.x1 = 1 ∧ y.val.x2 = 1 ∧ y.val.x3 = 1) := by
           rintro ⟨hy1, hy2, hy3⟩
           exact hyRoot (natMarkoff_eq_root_of_coordinates_eq_one y hy1 hy2 hy3)
-        have hdesc := ordered_descending_vieta hyPos.1 hy12 hy23 y.2 hnotRootCoords
+        have hdesc := ordered_descending_vieta hyPos.1 hy12 hy23 y.property hnotRootCoords
         let z := natVieta3Surface y
         have hzHeight : natMarkoffHeight z < natMarkoffHeight x := by
           rw [← hyHeight]
@@ -496,10 +496,10 @@ theorem natMarkoff_ne_origin_sameComponent_root :
           omega
         have hz : z ≠ semiringSurfaceOrigin ℕ := by
           intro hzOrigin
-          have hz1 : z.1.x1 = 0 := by
+          have hz1 : z.val.x1 = 0 := by
             rw [hzOrigin]
             rfl
-          change y.1.x1 = 0 at hz1
+          change y.val.x1 = 0 at hz1
           omega
         have hRootZ : SameNatMarkoffComponent (semiringSurfaceRoot ℕ) z :=
           ih z hzHeight hz

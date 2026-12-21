@@ -100,13 +100,13 @@ theorem le_sequentialRelaxation_of_lowerSemicontinuous
     energy x ≤ P.sequentialRelaxation x := by
   rw [P.sequentialRelaxation_apply]
   refine le_iInf fun s ↦ ?_
-  have hlimit : energy x ≤ liminf (fun n ↦ energy (P.toAmbient (s.1 n))) atTop := by
+  have hlimit : energy x ≤ liminf (fun n ↦ energy (P.toAmbient (s.val n))) atTop := by
     refine le_of_forall_lt fun c hc ↦ ?_
     obtain ⟨d, hcd, hd⟩ := exists_between hc
-    have heventually := s.2.eventually (hlsc x d hd)
+    have heventually := s.property.eventually (hlsc x d hd)
     exact hcd.trans_le (le_liminf_of_le (by isBoundedDefault)
       (heventually.mono fun _ hn ↦ hn.le))
-  exact hlimit.trans (liminf_le_liminf (Eventually.of_forall fun n ↦ h (s.1 n)))
+  exact hlimit.trans (liminf_le_liminf (Eventually.of_forall fun n ↦ h (s.val n)))
 
 end Maximality
 

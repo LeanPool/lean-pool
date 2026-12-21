@@ -52,8 +52,8 @@ theorem ScheideReplacementBoundaryUnique {V E : Type*}
       right
       simp only [Finset.mem_biUnion, Finset.mem_univ, true_and]
       rcases hv with rfl | rfl
-      · exact ⟨⟨d.1, d.2⟩, by simp⟩
-      · exact ⟨⟨d.1, d.2⟩, by simp⟩
+      · exact ⟨⟨d.val, d.property⟩, by simp⟩
+      · exact ⟨⟨d.val, d.property⟩, by simp⟩
   intro f hf
   obtain ⟨u, hu, w, hw, hends⟩ : ∃ u ∈ X, ∃ w ∉ X, G.ends f = s(u, w) := by
     simpa [X, BoundaryEdges] using hf.1

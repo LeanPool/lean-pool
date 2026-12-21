@@ -248,7 +248,7 @@ theorem cell_le_aspect_general {n c d : ℝ} (hc : 0 < c) (hcd : c < d) (hdn : d
     have hL2 : L ^ 2 ≤ (N / m) ^ 2 := pow_le_pow_left₀ hL0 hLN 2
     have e : M * (N / m) ^ 2 / 2 = N * (N * Real.exp (6 * L) / (2 * ρ)) := by
       simp only [M, m]
-      rw [show Real.exp (6 * L) = Real.exp (2 * L) ^ 3 by rw [← Real.exp_nat_mul]; ring_nf,
+      rw [show Real.exp (6 * L) = Real.exp (2 * L) ^ 3 by rw [← Real.exp_natCast_mul]; ring_nf,
         Real.exp_neg]
       field_simp
     have h' : M * L ^ 2 / 2 ≤ M * (N / m) ^ 2 / 2 := by
@@ -269,7 +269,7 @@ theorem cell_le_aspect_general {n c d : ℝ} (hc : 0 < c) (hcd : c < d) (hdn : d
     _ = N * (N ^ 2 / ρ) / 12 * Real.exp (22 * L) := by
         simp only [M, B]
         rw [show Real.exp (22 * L) = Real.exp (2 * L) ^ 2 * Real.exp (6 * L) ^ 3 by
-          rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]; ring_nf]
+          rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]; ring_nf]
         field_simp
         ring
 

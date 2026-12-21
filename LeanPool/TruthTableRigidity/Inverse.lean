@@ -90,17 +90,17 @@ theorem remove_parameter {γ : List Bool} {A X : Oracle}
 
 /-- The set of pairs `(G, Z)` with `G ∈ D` and `G + Φ Z ∈ D` for all tt-functionals `Φ`. -/
 def goodPairs (D : Set Oracle) : Set (Oracle × Oracle) :=
-  {p | p.1 ∈ D ∧ ∀ Φ : {Φ : Oracle → Oracle // IsTTFunctional Φ}, zaddO p.1 (Φ.1 p.2) ∈ D}
+  {p | p.1 ∈ D ∧ ∀ Φ : {Φ : Oracle → Oracle // IsTTFunctional Φ}, zaddO p.1 (Φ.val p.2) ∈ D}
 
 theorem goodPairs_eq (D : Set Oracle) : goodPairs D = Prod.fst ⁻¹' D ∩
     ⋂ Φ : {Φ : Oracle → Oracle // IsTTFunctional Φ},
-      (fun p : Oracle × Oracle => zaddO p.1 (Φ.1 p.2)) ⁻¹' D := by
+      (fun p : Oracle × Oracle => zaddO p.1 (Φ.val p.2)) ⁻¹' D := by
   ext p
   simp [goodPairs]
 
 theorem continuous_zaddO_comp (Φ : {Φ : Oracle → Oracle // IsTTFunctional Φ}) :
-    Continuous fun p : Oracle × Oracle => zaddO p.1 (Φ.1 p.2) :=
-  continuous_zaddO.comp (continuous_fst.prodMk (Φ.2.continuous.comp continuous_snd))
+    Continuous fun p : Oracle × Oracle => zaddO p.1 (Φ.val p.2) :=
+  continuous_zaddO.comp (continuous_fst.prodMk (Φ.property.continuous.comp continuous_snd))
 
 theorem isGδ_goodPairs {D : Set Oracle} (hD : IsGδ D) : IsGδ (goodPairs D) := by
   rw [goodPairs_eq]
@@ -113,12 +113,12 @@ theorem goodPairs_mem_residual {D : Set Oracle} (hD : D ∈ residual Oracle) :
   refine Filter.inter_mem (preimage_mem_residual continuous_fst isOpenMap_fst hD)
     (countable_iInter_mem.mpr fun Φ => ?_)
   exact preimage_mem_residual (continuous_zaddO_comp Φ)
-    (isOpenMap_shear_fst Φ.1 Φ.2.continuous) hD
+    (isOpenMap_shear_fst Φ.val Φ.property.continuous) hD
 
 theorem goodPairs_section_mem_residual {D : Set Oracle} (hD : D ∈ residual Oracle)
     (Z : Oracle) : {G | (G, Z) ∈ goodPairs D} ∈ residual Oracle := by
   have : {G | (G, Z) ∈ goodPairs D} = D ∩
-      ⋂ Φ : {Φ : Oracle → Oracle // IsTTFunctional Φ}, (translHomeo (Φ.1 Z)) ⁻¹' D := by
+      ⋂ Φ : {Φ : Oracle → Oracle // IsTTFunctional Φ}, (translHomeo (Φ.val Z)) ⁻¹' D := by
     ext G
     simp [goodPairs, translHomeo]
   rw [this]
@@ -153,10 +153,10 @@ theorem exists_ttFunctional_inducedBy_symm {π : TTDegree ≃o TTDegree} {F : Or
   have hEd : Dense E := dense_of_mem_residual (goodPairs_mem_residual hDres)
   let ι := {Φ : Oracle → Oracle // IsTTFunctional Φ}
   -- the relations `F(G) ⊕ F(G + Φ Z) ≡tt Z ⊕ F(G)`, witnessed by fixed tt-functionals
-  let K : ι → Oracle × Oracle → Oracle := fun Φ p => ojoin (F p.1) (F (zaddO p.1 (Φ.1 p.2)))
+  let K : ι → Oracle × Oracle → Oracle := fun Φ p => ojoin (F p.1) (F (zaddO p.1 (Φ.val p.2)))
   let L : Oracle × Oracle → Oracle := fun p => ojoin p.2 (F p.1)
   let P : ι × ι × ι → Oracle × Oracle → Prop := fun i p =>
-    i.2.1.1 (K i.1 p) = L p ∧ i.2.2.1 (L p) = K i.1 p
+    i.2.1.val (K i.1 p) = L p ∧ i.2.2.val (L p) = K i.1 p
   have c1 : ContinuousOn (fun p : Oracle × Oracle => F p.1) E :=
     hFD.comp continuous_fst.continuousOn fun p hp => hp.1
   have hK : ∀ Φ, ContinuousOn (K Φ) E := fun Φ =>
@@ -166,10 +166,10 @@ theorem exists_ttFunctional_inducedBy_symm {π : TTDegree ≃o TTDegree} {F : Or
     continuous_ojoin.comp_continuousOn (continuous_snd.continuousOn.prodMk c1)
   have hPcl : ∀ i, ∀ y ∈ E, y ∈ closure {x | x ∈ E ∧ P i x} → P i y := by
     intro i y hy hcl
-    refine ⟨eq_of_mem_closure (i.2.1.2.continuous.comp_continuousOn (hK i.1)) hL
-      (fun x => i.2.2.1 (L x) = K i.1 x) hy (closure_mono (fun x hx => ?_) hcl),
-      eq_of_mem_closure (i.2.2.2.continuous.comp_continuousOn hL) (hK i.1)
-      (fun x => i.2.1.1 (K i.1 x) = L x) hy (closure_mono (fun x hx => ?_) hcl)⟩
+    refine ⟨eq_of_mem_closure (i.2.1.property.continuous.comp_continuousOn (hK i.1)) hL
+      (fun x => i.2.2.val (L x) = K i.1 x) hy (closure_mono (fun x hx => ?_) hcl),
+      eq_of_mem_closure (i.2.2.property.continuous.comp_continuousOn hL) (hK i.1)
+      (fun x => i.2.1.val (K i.1 x) = L x) hy (closure_mono (fun x hx => ?_) hcl)⟩
     · exact ⟨hx.1, hx.2.2, hx.2.1⟩
     · exact ⟨hx.1, hx.2.1, hx.2.2⟩
   have hcov : ∀ p ∈ E, ∃ i, P i p := by
@@ -192,32 +192,32 @@ theorem exists_ttFunctional_inducedBy_symm {π : TTDegree ≃o TTDegree} {F : Or
   obtain ⟨i, V, hV, hVne, hVP⟩ := exists_open_of_cover hEG hEd P hPcl hcov
   obtain ⟨γ, σ, hγσ⟩ := exists_box_subset hV hVne
   set Φ := i.1 with hΦ
-  have hmain : ∀ Z ∈ Ncyl σ, ttDegree (Φ.1 Z) = π.symm (ttDegree Z) := by
+  have hmain : ∀ Z ∈ Ncyl σ, ttDegree (Φ.val Z) = π.symm (ttDegree Z) := by
     intro Z hZ
     obtain ⟨A, hA, hAZ, hZA⟩ := hrep Z
     have hgood : ∀ᶠ G in residual Oracle, G ∈ Ncyl γ → P i (G, Z) := by
       filter_upwards [goodPairs_section_mem_residual hDres Z] with G hG hGγ
       exact hVP _ hG (hγσ ⟨hGγ, hZ⟩)
-    have e1 : TTReducible A (Φ.1 Z) := by
+    have e1 : TTReducible A (Φ.val Z) := by
       refine remove_parameter (γ := γ) ?_
       filter_upwards [hgood] with G hG hGγ
       obtain ⟨h1, -⟩ := hG hGγ
       apply hback
       refine (hAZ.trans (ttReducible_ojoin_left Z (F G))).trans ?_
-      refine TTReducible.trans ⟨i.2.1.1, i.2.1.2, h1⟩ ?_
+      refine TTReducible.trans ⟨i.2.1.val, i.2.1.property, h1⟩ ?_
       refine (hjoin' _ _).trans (hP.mono _ _ ?_)
-      exact ojoin_ttReducible (ttReducible_ojoin_right _ _) (red_zaddO_ojoin G (Φ.1 Z))
-    have e2 : TTReducible (Φ.1 Z) A := by
+      exact ojoin_ttReducible (ttReducible_ojoin_right _ _) (red_zaddO_ojoin G (Φ.val Z))
+    have e2 : TTReducible (Φ.val Z) A := by
       refine remove_parameter (γ := γ) ?_
       filter_upwards [hgood] with G hG hGγ
       obtain ⟨-, h2⟩ := hG hGγ
       apply hback
-      refine ((hP.mono _ _ (red_of_zaddO G (Φ.1 Z))).trans (hP.join _ _)).trans ?_
-      refine TTReducible.trans ⟨i.2.2.1, i.2.2.2, h2⟩ ?_
+      refine ((hP.mono _ _ (red_of_zaddO G (Φ.val Z))).trans (hP.join _ _)).trans ?_
+      refine TTReducible.trans ⟨i.2.2.val, i.2.2.property, h2⟩ ?_
       exact (ojoin_mono hZA (TTReducible.refl _)).trans (hjoin' _ _)
     rw [← hA]
     exact ttDegree_eq_iff.mpr ⟨e2, e1⟩
-  refine ⟨fun Z => Φ.1 (prep σ Z), Φ.2.comp (isTTFunctional_prep σ), fun Z => ?_⟩
+  refine ⟨fun Z => Φ.val (prep σ Z), Φ.property.comp (isTTFunctional_prep σ), fun Z => ?_⟩
   rw [hmain _ (prep_mem σ Z)]
   congr 1
   exact ttDegree_eq_iff.mpr (prep_ttEquiv σ Z)

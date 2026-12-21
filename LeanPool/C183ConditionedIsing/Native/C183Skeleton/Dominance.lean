@@ -168,7 +168,7 @@ theorem contour_pressure_bound {k : ℝ} (q1 : (64 : ℝ) * Real.exp (-k) < 1) :
       _ ≤ ((N:ℝ)*64^p)*Real.exp (-k*(p:ℝ)) :=
         mul_le_mul_of_nonneg_right count (Real.exp_pos _).le
       _ = _ := by
-        rw [show -k*(p:ℝ)=(p:ℝ)*(-k) by ring,Real.exp_nat_mul]
+        rw [show -k*(p:ℝ)=(p:ℝ)*(-k) by ring,Real.exp_natCast_mul]
         unfold q
         rw [mul_pow,mul_assoc]
   change (∑ E∈A,f E)≤_

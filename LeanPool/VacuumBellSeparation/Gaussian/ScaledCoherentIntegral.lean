@@ -84,8 +84,8 @@ theorem scaledCoherentGaussianDiagonal_nonneg {m : ℕ}
 theorem multiBargmannPrefactor_torusLabel {m : ℕ} (z : Fin m → ℂ)
     (θ : UnitAddTorus (Fin m)) :
     multiBargmannPrefactor (torusCoherentLabel z θ) = multiBargmannPrefactor z := by
-  have hnorm (j : Fin m) : ‖fourier 1 (θ j)‖ = 1 := by
-    rw [fourier_one]
+  have hnorm (j : Fin m) : ‖AddCircle.fourier 1 (θ j)‖ = 1 := by
+    rw [AddCircle.fourier_one]
     exact Circle.norm_coe _
   simp only [multiBargmannPrefactor, torusCoherentLabel, norm_mul, hnorm, mul_one]
 

@@ -90,15 +90,15 @@ theorem isAddCyclic_comap_and_card_of_le_range (f : A →+ E) (hf : Function.Inj
 def cyclicAddSubgroupMapEquiv (f : A →+ E) (hf : Function.Injective f) :
     {C : AddSubgroup A // IsAddCyclic C ∧ Nat.card C = N} ≃
       {H : AddSubgroup E // IsAddCyclic H ∧ Nat.card H = N ∧ H ≤ f.range} where
-  toFun C := ⟨C.1.map f, isAddCyclic_map_and_card_of_injective N f hf C.2⟩
-  invFun H := ⟨H.1.comap f,
-    isAddCyclic_comap_and_card_of_le_range N f hf H.2.1 H.2.2.1 H.2.2.2⟩
+  toFun C := ⟨C.val.map f, isAddCyclic_map_and_card_of_injective N f hf C.property⟩
+  invFun H := ⟨H.val.comap f,
+    isAddCyclic_comap_and_card_of_le_range N f hf H.property.1 H.property.2.1 H.property.2.2⟩
   left_inv C := Subtype.ext (by
-    change (C.1.map f).comap f = C.1
-    exact AddSubgroup.comap_map_eq_self_of_injective hf C.1)
+    change (C.val.map f).comap f = C.val
+    exact AddSubgroup.comap_map_eq_self_of_injective hf C.val)
   right_inv H := Subtype.ext (by
-    change (H.1.comap f).map f = H.1
-    exact AddSubgroup.map_comap_eq_self H.2.2.2)
+    change (H.val.comap f).map f = H.val
+    exact AddSubgroup.map_comap_eq_self H.property.2.2)
 
 theorem le_of_card_eq_of_nsmul_mem {H T : AddSubgroup E} (hcard : Nat.card H = N)
     (hT : ∀ x : E, N • x = 0 → x ∈ T) : H ≤ T := by

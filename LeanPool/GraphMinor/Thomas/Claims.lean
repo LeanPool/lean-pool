@@ -468,7 +468,7 @@ theorem theorem_3_claim_1_left (hV₀ : V₀.Finite)
     · exact hxX
     · exact hxX
   by_contra hne_C₂
-  obtain ⟨x₀, hx₀⟩ := Set.nonempty_iff_ne_empty.2 hne_C₂
+  obtain ⟨x₀, hx₀⟩ := Set.ne_empty_iff_nonempty.2 hne_C₂
   have ⟨hsep_Z₁, hsep_Vt⟩ :=
     D.theorem_3_claim_1_separates hX hC₂ hcov hdisj hdisj₂ hno_adj hZ₁C hZ₂C hv.subset_right
       (fun x hx ↦ hhome x (hX hx)) (t := t)

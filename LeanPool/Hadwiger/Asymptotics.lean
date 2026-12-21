@@ -70,7 +70,7 @@ theorem explicitCoveringBound_le_asymptotic (d : ℕ) (hd : 1 ≤ d)
     field_simp [hd0.ne', hL0.ne']
   have hp : a ^ d ≤ 2 ^ d * (1 + 4 / L) := calc
     a ^ d ≤ (2 * Real.exp (2 * δ)) ^ d := pow_le_pow_left₀ ha0 ha _
-    _ = 2 ^ d * Real.exp (2 / L) := by rw [mul_pow, ← Real.exp_nat_mul, he]
+    _ = 2 ^ d * Real.exp (2 / L) := by rw [mul_pow, ← Real.exp_natCast_mul, he]
     _ ≤ _ := by
       refine mul_le_mul_of_nonneg_left ?_ (by positivity)
       have hx : 2 / L ≤ 1 / 2 := (div_le_iff₀ hL0).mpr (by linarith)
@@ -122,11 +122,11 @@ theorem worstCaseCoveringNumber_le_explicit {d : ℕ} (hd : 0 < d)
     worstCaseCoveringNumber d ≤ (explicitCoveringBound d δ : ℕ∞) := by
   apply iSup_le
   intro K
-  refine (homotheticCoveringNumber_le K.1 (r := 1 - δ) ⟨?_, ?_⟩).trans ?_
+  refine (homotheticCoveringNumber_le K.val (r := 1 - δ) ⟨?_, ?_⟩).trans ?_
   · linarith [hδ.2]
   · linarith [hδ.1]
   · have hDim : 0 < Module.finrank ℝ (EuclideanSpace ℝ (Fin d)) := by simpa using hd
-    simpa using translativeCoveringNumber_le_explicit K.1 K.2 hDim hδ
+    simpa using translativeCoveringNumber_le_explicit K.val K.property hDim hδ
 
 /-- Theorem 2 with an absolute constant of 23 for the linear remainder. -/
 theorem eventually_worstCaseCoveringNumber_le :

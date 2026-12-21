@@ -32,9 +32,9 @@ def normalizedPuncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders
     Finset ↥(normalizedPuncturedSurface (ZMod p)) := by
   classical
   exact Finset.univ.filter fun x =>
-    rotationOrder x.1.u1 < bound ∧
-      rotationOrder x.1.u2 < bound ∧
-      x.1.u1 ^ 2 ≠ 4 ∧ x.1.u2 ^ 2 ≠ 4
+    rotationOrder x.val.u1 < bound ∧
+      rotationOrder x.val.u2 < bound ∧
+      x.val.u1 ^ 2 ≠ 4 ∧ x.val.u2 ^ 2 ≠ 4
 
 @[simp]
 theorem mem_normalizedPuncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders_iff
@@ -43,9 +43,9 @@ theorem mem_normalizedPuncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotatio
     x ∈
         normalizedPuncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders
           p bound ↔
-      rotationOrder x.1.u1 < bound ∧
-      rotationOrder x.1.u2 < bound ∧
-      x.1.u1 ^ 2 ≠ 4 ∧ x.1.u2 ^ 2 ≠ 4 := by
+      rotationOrder x.val.u1 < bound ∧
+      rotationOrder x.val.u2 < bound ∧
+      x.val.u1 ^ 2 ≠ 4 ∧ x.val.u2 ^ 2 ≠ 4 := by
   classical
   simp
     [normalizedPuncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders]
@@ -65,11 +65,11 @@ theorem normalizedPuncturedSmallNonparabolicOrderValues_subset_traceSet
     mem_normalizedPuncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders_iff
   ] at hy
   exact mem_normalizedMarkoffPointsWithFirstTwoCoordinatesIn_iff.mpr
-    ⟨y.2.1,
+    ⟨y.property.1,
       mem_nonparabolicConcreteLowOrderTraceSet_of_rotationOrder_lt
-        hpTwo y.1.u1 bound hy.2.2.1 hy.1,
+        hpTwo y.val.u1 bound hy.2.2.1 hy.1,
       mem_nonparabolicConcreteLowOrderTraceSet_of_rotationOrder_lt
-        hpTwo y.1.u2 bound hy.2.2.2 hy.2.1⟩
+        hpTwo y.val.u2 bound hy.2.2.2 hy.2.1⟩
 
 /-- Original punctured points transported from the normalized nonparabolic
 small-order set. -/

@@ -28,19 +28,19 @@ noncomputable section
 def augmentedGamma (p : AugmentedTwoPointParams) : ℝ :=
   match p with
   | Sum.inl _ => 0
-  | Sum.inr q => 1 - q.1.1
+  | Sum.inr q => 1 - q.val.1
 
 /-- The upper displacement encoded by an augmented parameter. -/
 def augmentedBeta (p : AugmentedTwoPointParams) : ℝ :=
   match p with
   | Sum.inl _ => 1
-  | Sum.inr q => q.1.2 - 1
+  | Sum.inr q => q.val.2 - 1
 
 /-- The nonnegativity condition on an augmented two-point parameter. -/
 def AugmentedParamNonnegative (p : AugmentedTwoPointParams) : Prop :=
   match p with
   | Sum.inl _ => True
-  | Sum.inr q => 0 ≤ q.1.1 ∧ 1 < q.1.2
+  | Sum.inr q => 0 ≤ q.val.1 ∧ 1 < q.val.2
 
 /-- The condition enjoyed by latent parameters sampled from a
 nonnegative mean-one law: genuine lower support points are nonnegative and
@@ -56,8 +56,8 @@ theorem augmentedGamma_nonneg {n : ℕ}
   cases hpi : p i with
   | inl u => simp [augmentedGamma]
   | inr q =>
-      change 0 ≤ 1 - q.1.1
-      exact sub_nonneg.mpr q.2.1
+      change 0 ≤ 1 - q.val.1
+      exact sub_nonneg.mpr q.property.1
 
 theorem augmentedGamma_le_one {n : ℕ}
     {p : Fin n → AugmentedTwoPointParams}
@@ -69,7 +69,7 @@ theorem augmentedGamma_le_one {n : ℕ}
   | inl u => simp [augmentedGamma]
   | inr q =>
       simp only [hpi] at hp
-      change 1 - q.1.1 ≤ 1
+      change 1 - q.val.1 ≤ 1
       linarith [hp.1]
 
 theorem augmentedBeta_pos {n : ℕ}
@@ -82,7 +82,7 @@ theorem augmentedBeta_pos {n : ℕ}
   | inl u => simp [augmentedBeta]
   | inr q =>
       simp only [hpi] at hp
-      change 0 < q.1.2 - 1
+      change 0 < q.val.2 - 1
       linarith [hp.2]
 
 /-- Both branches of the augmented kernel are exactly the canonical

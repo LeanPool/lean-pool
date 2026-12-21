@@ -164,7 +164,7 @@ theorem corCoverFamily_card_le (k : ℤ) {L η C s : ℝ}
     _ ≤ (C / η) ^ m * (C / η) ^ m * (C / η) ^ m := by gcongr
     _ = Real.exp (3 * m * Real.log (C / η)) := by
       rw [show (3 : ℝ) * m * Real.log (C / η) = (m : ℝ) * (3 * Real.log (C / η)) by ring,
-        Real.exp_nat_mul, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.exp_nat_mul,
+        Real.exp_natCast_mul, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.exp_natCast_mul,
         Real.exp_log hCη, ← pow_mul, Nat.mul_comm, pow_mul]
       ring
     _ ≤ _ := Real.exp_le_exp.mpr

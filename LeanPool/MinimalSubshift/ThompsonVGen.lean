@@ -436,24 +436,24 @@ lemma isCompleteCode_permCombList (n : ℕ) (hn : 1 ≤ n) (σ : Equiv.Perm (Fin
   let i₀ : Fin (permCombList n hn σ).length := ⟨(σ⁻¹ j_fin).val, by simp [permCombList]⟩
   have hB_i₀ : (permCombList n hn σ)[i₀.val]'i₀.isLt = R[j.val]'j.isLt := by
     have h1 : (permCombList n hn σ)[i₀.val]'i₀.isLt =
-        R[(σ (σ⁻¹ j_fin)).val]'(hR_len.symm ▸ (σ (σ⁻¹ j_fin)).2) := by
+        R[(σ (σ⁻¹ j_fin)).val]'(hR_len.symm ▸ (σ (σ⁻¹ j_fin)).isLt) := by
       simp [permCombList, R, i₀]
     rw [h1]
     have h2 := perm_apply_inv_self σ j_fin
-    exact getElem_congr_idx R (by rw [h2]) _ j.2
+    exact getElem_congr_idx R (by rw [h2]) _ j.isLt
   refine ⟨i₀, ?_, ?_⟩
-  · change matchPrefix ((permCombList n hn σ)[i₀.1]'i₀.2) ξ ≠ none
+  · change matchPrefix ((permCombList n hn σ)[i₀.val]'i₀.isLt) ξ ≠ none
     rwa [hB_i₀]
   · intro k hk
-    change matchPrefix ((permCombList n hn σ)[k.1]'k.2) ξ ≠ none at hk
-    have hk_n : k.1 < n := by simpa [permCombList] using k.2
-    have hB_k : (permCombList n hn σ)[k.1]'k.2 =
-        R[(σ ⟨k.1, hk_n⟩).1]'(hR_len.symm ▸ (σ ⟨k.1, hk_n⟩).2) := by
+    change matchPrefix ((permCombList n hn σ)[k.val]'k.isLt) ξ ≠ none at hk
+    have hk_n : k.val < n := by simpa [permCombList] using k.isLt
+    have hB_k : (permCombList n hn σ)[k.val]'k.isLt =
+        R[(σ ⟨k.val, hk_n⟩).val]'(hR_len.symm ▸ (σ ⟨k.val, hk_n⟩).isLt) := by
       simp [permCombList, R]
     rw [hB_k] at hk
-    have heq_j := huniq ⟨(σ ⟨k.1, hk_n⟩).1, hR_len.symm ▸ (σ ⟨k.1, hk_n⟩).2⟩ hk
-    have hσ : σ ⟨k.1, hk_n⟩ = j_fin := Fin.ext (by dsimp only [j_fin]; rw [← heq_j])
-    have hk_eq : (⟨k.1, hk_n⟩ : Fin n) = σ⁻¹ j_fin := by
+    have heq_j := huniq ⟨(σ ⟨k.val, hk_n⟩).val, hR_len.symm ▸ (σ ⟨k.val, hk_n⟩).isLt⟩ hk
+    have hσ : σ ⟨k.val, hk_n⟩ = j_fin := Fin.ext (by dsimp only [j_fin]; rw [← heq_j])
+    have hk_eq : (⟨k.val, hk_n⟩ : Fin n) = σ⁻¹ j_fin := by
       rw [← hσ, perm_inv_apply_self]
     exact Fin.ext (by dsimp only [i₀]; rw [← hk_eq])
 
@@ -465,10 +465,10 @@ noncomputable def permComb (n : ℕ) (hn : 1 ≤ n) (σ : Equiv.Perm (Fin n)) : 
 
 lemma permComb_prepend (n : ℕ) (hn : 1 ≤ n) (σ : Equiv.Perm (Fin n))
     (k : ℕ) (hk : k < n) (η : Cantor) :
-    (permComb n hn σ).1 (prepend ((rightCombTree n).leaves[k]'(by
+    (permComb n hn σ).val (prepend ((rightCombTree n).leaves[k]'(by
       rw [rightCombTree_leaves_length hn]; exact hk)) η) =
-      prepend ((rightCombTree n).leaves[(σ ⟨k, hk⟩).1]'(by
-        rw [rightCombTree_leaves_length hn]; exact (σ ⟨k, hk⟩).2)) η := by
+      prepend ((rightCombTree n).leaves[(σ ⟨k, hk⟩).val]'(by
+        rw [rightCombTree_leaves_length hn]; exact (σ ⟨k, hk⟩).isLt)) η := by
   unfold permComb
   rw [mkV_prepend]
   simp [permCombList]
@@ -480,7 +480,7 @@ lemma permComb_mul (n : ℕ) (hn : 1 ≤ n) (σ₁ σ₂ : Equiv.Perm (Fin n)) :
   have hkn : k < n := by rwa [rightCombTree_leaves_length hn] at hk
   rw [V_mul_apply, permComb_prepend n hn (σ₁ * σ₂) k hkn η,
     permComb_prepend n hn σ₂ k hkn η,
-    permComb_prepend n hn σ₁ (σ₂ ⟨k, hkn⟩).1 (σ₂ ⟨k, hkn⟩).2 η]
+    permComb_prepend n hn σ₁ (σ₂ ⟨k, hkn⟩).val (σ₂ ⟨k, hkn⟩).isLt η]
   rfl
 
 lemma permComb_one (n : ℕ) (hn : 1 ≤ n) : permComb n hn 1 = 1 := by
@@ -512,15 +512,15 @@ lemma permComb_succ_fix_zero {n : ℕ} (hn : 1 ≤ n) (τ' : Equiv.Perm (Fin n))
   rw [permComb_prepend (n + 1) (by omega) σ k hkn1 η]
   by_cases hk0 : k = 0
   · subst hk0
-    have hσ0 : (σ ⟨0, hkn1⟩).1 = 0 := rfl
+    have hσ0 : (σ ⟨0, hkn1⟩).val = 0 := rfl
     have hk' : 0 < (BinTree.node .leaf (rightCombTree n)).leaves.length := by
       simp [BinTree.leaves]
     have hdom : (rightCombTree (n + 1)).leaves[0]'hk = [false] := by
       rw [getElem_congr_coll (congrArg BinTree.leaves hrc) hk hk',
         BinTree.getElem_leaves_node_left .leaf _ (by simp [BinTree.leaves]) hk']
       rfl
-    have hran : (rightCombTree (n + 1)).leaves[(σ ⟨0, hkn1⟩).1]'(by
-        rw [rightCombTree_leaves_length (by omega)]; exact (σ ⟨0, hkn1⟩).2) = [false] := by
+    have hran : (rightCombTree (n + 1)).leaves[(σ ⟨0, hkn1⟩).val]'(by
+        rw [rightCombTree_leaves_length (by omega)]; exact (σ ⟨0, hkn1⟩).isLt) = [false] := by
       rw [getElem_congr_idx _ hσ0 _ hk, hdom]
     rw [hdom, hran, iota1_apply]
     rfl
@@ -538,14 +538,14 @@ lemma permComb_succ_fix_zero {n : ℕ} (hn : 1 ≤ n) (τ' : Equiv.Perm (Fin n))
       rw [getElem_congr_coll (congrArg BinTree.leaves hrc) hk hk',
         BinTree.getElem_leaves_node_right .leaf _ (by simpa [BinTree.leaves] using hk_pos) hk']
       congr 1
-    have hpos2 : (BinTree.leaf.leaves).length ≤ (σ ⟨k, hkn1⟩).1 := by
+    have hpos2 : (BinTree.leaf.leaves).length ≤ (σ ⟨k, hkn1⟩).val := by
       rw [hσk]; simp [BinTree.leaves]
-    have hk_σ' : (σ ⟨k, hkn1⟩).1 < (BinTree.node .leaf (rightCombTree n)).leaves.length := by
-      rw [← hrc, rightCombTree_leaves_length (by omega)]; exact (σ ⟨k, hkn1⟩).2
-    have hran : (rightCombTree (n + 1)).leaves[(σ ⟨k, hkn1⟩).1]'(by
-        rw [rightCombTree_leaves_length (by omega)]; exact (σ ⟨k, hkn1⟩).2) =
-        true :: ((rightCombTree n).leaves[(τ' j).1]'(by
-          rw [rightCombTree_leaves_length hn]; exact (τ' j).2)) := by
+    have hk_σ' : (σ ⟨k, hkn1⟩).val < (BinTree.node .leaf (rightCombTree n)).leaves.length := by
+      rw [← hrc, rightCombTree_leaves_length (by omega)]; exact (σ ⟨k, hkn1⟩).isLt
+    have hran : (rightCombTree (n + 1)).leaves[(σ ⟨k, hkn1⟩).val]'(by
+        rw [rightCombTree_leaves_length (by omega)]; exact (σ ⟨k, hkn1⟩).isLt) =
+        true :: ((rightCombTree n).leaves[(τ' j).val]'(by
+          rw [rightCombTree_leaves_length hn]; exact (τ' j).isLt)) := by
       rw [getElem_congr_coll (congrArg BinTree.leaves hrc) _ hk_σ',
         BinTree.getElem_leaves_node_right .leaf _ hpos2 hk_σ']
       congr 1
@@ -580,20 +580,20 @@ lemma permComb_swap_0_1_eq_t1 {n : ℕ} (hn : 2 ≤ n) :
     congr 1
   by_cases hk0 : k = 0
   · subst hk0
-    have hsw_v : (Equiv.swap (0 : Fin (m + 3)) 1 ⟨0, hkm⟩).1 = 1 :=
+    have hsw_v : (Equiv.swap (0 : Fin (m + 3)) 1 ⟨0, hkm⟩).val = 1 :=
       congrArg Fin.val (Equiv.swap_apply_left (0 : Fin (m + 3)) 1)
     rw [hleaf0, getElem_congr_idx _ hsw_v _ hk_1, hleaf1, t1_apply]
     rfl
   · by_cases hk1 : k = 1
     · subst hk1
-      have hsw_v : (Equiv.swap (0 : Fin (m + 3)) 1 ⟨1, hkm⟩).1 = 0 :=
+      have hsw_v : (Equiv.swap (0 : Fin (m + 3)) 1 ⟨1, hkm⟩).val = 0 :=
         congrArg Fin.val (Equiv.swap_apply_right (0 : Fin (m + 3)) 1)
       rw [hleaf1, getElem_congr_idx _ hsw_v _ hk_0, hleaf0, t1_apply]
       rfl
     · have hk2 : 2 ≤ k := by omega
       have hne0 : (⟨k, hkm⟩ : Fin (m + 3)) ≠ 0 := fun h => hk0 (congrArg Fin.val h)
       have hne1 : (⟨k, hkm⟩ : Fin (m + 3)) ≠ 1 := fun h => hk1 (congrArg Fin.val h)
-      have hsw_v : (Equiv.swap (0 : Fin (m + 3)) 1 ⟨k, hkm⟩).1 = k :=
+      have hsw_v : (Equiv.swap (0 : Fin (m + 3)) 1 ⟨k, hkm⟩).val = k :=
         congrArg Fin.val (Equiv.swap_apply_of_ne_of_ne hne0 hne1)
       rw [getElem_congr_idx _ hsw_v _ hk]
       have hdom : (rightCombTree (m + 3)).leaves[k]'hk =
@@ -619,8 +619,8 @@ lemma permComb_mem_closure_SV (n : ℕ) (hn : 1 ≤ n) (σ : Equiv.Perm (Fin n))
     | zero =>
       have hσ : σ = 1 := by
         ext x
-        have hx := x.2
-        have hσx := (σ x).2
+        have hx := x.isLt
+        have hσx := (σ x).isLt
         omega
       rw [hσ, permComb_one]
       exact one_mem _
@@ -636,16 +636,16 @@ lemma permComb_mem_closure_SV (n : ℕ) (hn : 1 ≤ n) (σ : Equiv.Perm (Fin n))
             · exact congrArg Fin.val h0
             · have hne : σ 1 ≠ σ 0 := σ.injective.ne (by decide)
               rw [h0] at hne
-              have hne_v : (σ 1).1 ≠ 0 := fun h => hne (Fin.ext h)
-              have hlt := (σ 1).2
-              change (σ 1).1 = 1
+              have hne_v : (σ 1).val ≠ 0 := fun h => hne (Fin.ext h)
+              have hlt := (σ 1).isLt
+              change (σ 1).val = 1
               omega
           rw [hσ, permComb_one]; exact one_mem _
         · have h01 : σ 0 = 1 := by
             apply Fin.ext
-            have hne_v : (σ 0).1 ≠ 0 := fun h => h0 (Fin.ext h)
-            have hlt := (σ 0).2
-            change (σ 0).1 = 1
+            have hne_v : (σ 0).val ≠ 0 := fun h => h0 (Fin.ext h)
+            have hlt := (σ 0).isLt
+            change (σ 0).val = 1
             omega
           have hσ : σ = Equiv.swap 0 1 := by
             ext ⟨vx, hvx⟩
@@ -654,9 +654,9 @@ lemma permComb_mem_closure_SV (n : ℕ) (hn : 1 ≤ n) (σ : Equiv.Perm (Fin n))
             · exact congrArg Fin.val h01
             · have hne : σ 1 ≠ σ 0 := σ.injective.ne (by decide)
               rw [h01] at hne
-              have hne_v : (σ 1).1 ≠ 1 := fun h => hne (Fin.ext h)
-              have hlt := (σ 1).2
-              change (σ 1).1 = 0
+              have hne_v : (σ 1).val ≠ 1 := fun h => hne (Fin.ext h)
+              have hlt := (σ 1).isLt
+              change (σ 1).val = 0
               omega
           rw [hσ]
           have htau : permComb 2 (by omega) (Equiv.swap 0 1) = τ := by
@@ -727,27 +727,27 @@ lemma permComb_mem_closure_SV (n : ℕ) (hn : 1 ≤ n) (σ : Equiv.Perm (Fin n))
 lemma equiv_of_completeCode_inj {A B : List (List Bool)}
     (hA : IsCompleteCode A) (hB : IsCompleteCode B)
     (f : Fin A.length → Fin B.length) (hf_inj : Function.Injective f)
-    (hf_eq : ∀ i : Fin A.length, A[i.1]'i.2 = B[(f i).1]'(f i).2) :
-    ∃ e : Fin A.length ≃ Fin B.length, ∀ i : Fin A.length, A[i.1]'i.2 = B[(e i).1]'(e i).2 := by
+    (hf_eq : ∀ i : Fin A.length, A[i.val]'i.isLt = B[(f i).val]'(f i).isLt) :
+    ∃ e : Fin A.length ≃ Fin B.length, ∀ i : Fin A.length, A[i.val]'i.isLt = B[(e i).val]'(e i).isLt := by
   have hf_surj : Function.Surjective f := by
     intro j
-    let ξ := prepend (B[j.1]'j.2) (fun _ => false)
+    let ξ := prepend (B[j.val]'j.isLt) (fun _ => false)
     obtain ⟨i, hi, _⟩ := hA ξ
-    have hmatch_fi : matchPrefix (B[(f i).1]'(f i).2) ξ ≠ none := by
+    have hmatch_fi : matchPrefix (B[(f i).val]'(f i).isLt) ξ ≠ none := by
       rwa [← hf_eq i]
-    have hmatch_j : matchPrefix (B[j.1]'j.2) ξ ≠ none := by simp [ξ]
+    have hmatch_j : matchPrefix (B[j.val]'j.isLt) ξ ≠ none := by simp [ξ]
     exact ⟨i, (hB ξ).unique hmatch_fi hmatch_j⟩
   exact ⟨Equiv.ofBijective f ⟨hf_inj, hf_surj⟩, hf_eq⟩
 
 private lemma exists_binTree_of_nil_mem {B : List (List Bool)} (hB : IsCompleteCode B)
-    (i₀ : Fin B.length) (hi₀ : B[i₀.1]'i₀.2 = []) :
+    (i₀ : Fin B.length) (hi₀ : B[i₀.val]'i₀.isLt = []) :
     ∃ (t : BinTree) (e : Fin B.length ≃ Fin t.leaves.length),
-      ∀ i : Fin B.length, B[i.1]'i.2 = t.leaves[(e i).1]'(e i).2 := by
+      ∀ i : Fin B.length, B[i.val]'i.isLt = t.leaves[(e i).val]'(e i).isLt := by
   have hall_eq : ∀ j : Fin B.length, j = i₀ := by
     intro j
-    let ξ := prepend (B[j.1]'j.2) (fun _ => false)
-    have hm_j : matchPrefix (B[j.1]'j.2) ξ ≠ none := by simp [ξ]
-    have hm_i : matchPrefix (B[i₀.1]'i₀.2) ξ ≠ none := by rw [hi₀]; simp [matchPrefix]
+    let ξ := prepend (B[j.val]'j.isLt) (fun _ => false)
+    have hm_j : matchPrefix (B[j.val]'j.isLt) ξ ≠ none := by simp [ξ]
+    have hm_i : matchPrefix (B[i₀.val]'i₀.isLt) ξ ≠ none := by rw [hi₀]; simp [matchPrefix]
     exact (hB ξ).unique hm_j hm_i
   let f : Fin B.length → Fin BinTree.leaf.leaves.length :=
     fun _ => ⟨0, by simp [BinTree.leaves]⟩
@@ -760,33 +760,33 @@ lemma exists_binTree_of_isCompleteCode :
     ∀ (M : ℕ) (B : List (List Bool)),
       (∀ u ∈ B, u.length ≤ M) → IsCompleteCode B →
       ∃ (t : BinTree) (e : Fin B.length ≃ Fin t.leaves.length),
-        ∀ i : Fin B.length, B[i.1]'i.2 = t.leaves[(e i).1]'(e i).2 := by
+        ∀ i : Fin B.length, B[i.val]'i.isLt = t.leaves[(e i).val]'(e i).isLt := by
   intro M
   induction M with
   | zero =>
     intro B hM hB
     obtain ⟨i, _, _⟩ := hB (fun _ => false)
     exact exists_binTree_of_nil_mem hB i
-      (List.length_eq_zero_iff.mp (Nat.le_zero.mp (hM _ (List.getElem_mem i.2))))
+      (List.length_eq_zero_iff.mp (Nat.le_zero.mp (hM _ (List.getElem_mem i.isLt))))
   | succ m ih =>
     intro B hM hB
-    by_cases h_has_nil : ∃ i₀ : Fin B.length, B[i₀.1]'i₀.2 = []
+    by_cases h_has_nil : ∃ i₀ : Fin B.length, B[i₀.val]'i₀.isLt = []
     · obtain ⟨i, hi⟩ := h_has_nil
       exact exists_binTree_of_nil_mem hB i hi
     · push Not at h_has_nil
-      let P₀ : Fin B.length → Bool := fun i => (B[i.1]'i.2).head? == some false
-      let P₁ : Fin B.length → Bool := fun i => (B[i.1]'i.2).head? == some true
+      let P₀ : Fin B.length → Bool := fun i => (B[i.val]'i.isLt).head? == some false
+      let P₁ : Fin B.length → Bool := fun i => (B[i.val]'i.isLt).head? == some true
       have hP_part : ∀ i : Fin B.length, P₁ i = !P₀ i := by
         intro i
-        rcases hBi : B[i.1]'i.2 with _ | ⟨b, tl⟩
+        rcases hBi : B[i.val]'i.isLt with _ | ⟨b, tl⟩
         · exact False.elim (h_has_nil i hBi)
         · cases b <;> simp [P₀, P₁, hBi]
       let L₀ : List (Fin B.length) := (List.finRange B.length).filter P₀
       let L₁ : List (Fin B.length) := (List.finRange B.length).filter P₁
-      let B₀ : List (List Bool) := L₀.map fun i => (B[i.1]'i.2).tail
-      let B₁ : List (List Bool) := L₁.map fun i => (B[i.1]'i.2).tail
+      let B₀ : List (List Bool) := L₀.map fun i => (B[i.val]'i.isLt).tail
+      let B₁ : List (List Bool) := L₁.map fun i => (B[i.val]'i.isLt).tail
       have hB_cons : ∀ i : Fin B.length,
-          B[i.1]'i.2 = (if P₀ i then false else true) :: (B[i.1]'i.2).tail := by
+          B[i.val]'i.isLt = (if P₀ i then false else true) :: (B[i.val]'i.isLt).tail := by
         intro i
         rcases hBi : B[i.1]'i.2 with _ | ⟨b, tl⟩
         · exact False.elim (h_has_nil i hBi)

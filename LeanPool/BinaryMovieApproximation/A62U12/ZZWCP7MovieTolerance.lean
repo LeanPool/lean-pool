@@ -21,7 +21,7 @@ def uniformFraction : Measure Fraction := volume.comap (Subtype.val : Fraction�
 instance : IsProbabilityMeasure uniformFraction where
   measure_univ := by
     let emb : MeasurableEmbedding (Subtype.val : Fraction → ℝ) :=
-      MeasurableEmbedding.subtype_coe measurableSet_Icc
+      MeasurableEmbedding.subtypeVal measurableSet_Icc
     rw [uniformFraction, emb.comap_apply, Set.image_univ, Subtype.range_coe, Real.volume_Icc,
       sub_zero, ENNReal.ofReal_one]
 variable {C M X : Type*} [Fintype C] [Fintype M] [Fintype X] [DecidableEq C] [DecidableEq M]

@@ -30,12 +30,12 @@ namespace FPPCurvature
 open CurvatureVariance FPPLattice
 
 private theorem upper_slope_even (μ : PtNorm 1)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (t : ℝ) :
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (t : ℝ) :
     slopeCost μ (-t) = slopeCost μ t :=
   (hrefl 1 t).symm
 
 private theorem upper_slope_min (μ : PtNorm 1)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (t : ℝ) :
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (t : ℝ) :
     slopeCost μ 0 ≤ slopeCost μ t := by
   have hmid := (slopeCost_convexOn μ).2 (mem_univ t) (mem_univ (-t))
     (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
@@ -44,7 +44,7 @@ private theorem upper_slope_min (μ : PtNorm 1)
   linarith only [hmid]
 
 private theorem upper_norm_midpoint_le (μ : PtNorm 1) (a b c d : ℝ) :
-    μ.1 (pt2 ((a + c) / 2) ((b + d) / 2)) ≤ (μ.1 (pt2 a b) + μ.1 (pt2 c d)) / 2 := by
+    μ.val (pt2 ((a + c) / 2) ((b + d) / 2)) ≤ (μ.val (pt2 a b) + μ.val (pt2 c d)) / 2 := by
   have hpt : (1 / 2 : ℝ) • pt2 a b + (1 / 2 : ℝ) • pt2 c d =
       pt2 ((a + c) / 2) ((b + d) / 2) := by
     apply WithLp.ofLp_injective
@@ -55,13 +55,13 @@ private theorem upper_norm_midpoint_le (μ : PtNorm 1) (a b c d : ℝ) :
       intro i
       change 1 / 2 * b + 1 / 2 * d = (b + d) / 2
       ring
-  have hmid := μ.1.convexOn.2 (mem_univ (pt2 a b)) (mem_univ (pt2 c d))
+  have hmid := μ.val.convexOn.2 (mem_univ (pt2 a b)) (mem_univ (pt2 c d))
     (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
   rw [hpt, smul_eq_mul, smul_eq_mul] at hmid
   linarith only [hmid]
 
 private theorem upper_support_at_one (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a)) (s : ℝ) :
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a)) (s : ℝ) :
     slopeCost μ 1 + (slopeCost μ 1 / 2) * (s - 1) ≤ slopeCost μ s := by
   -- The midpoint of a point and its swap lies on the diagonal.
   have hmid := upper_norm_midpoint_le μ 1 s s 1
@@ -77,20 +77,20 @@ private theorem upper_support_at_one (μ : PtNorm 1)
       rw [mul_one]
   rw [hpt, map_smul_eq_mul, Real.norm_eq_abs] at hmid
   change |(1 + s) / 2| * slopeCost μ 1 ≤ (slopeCost μ s + slopeCost μ s) / 2 at hmid
-  have h := mul_le_mul_of_nonneg_right (le_abs_self ((1 + s) / 2)) (apply_nonneg μ.1 (pt2 1 1))
+  have h := mul_le_mul_of_nonneg_right (le_abs_self ((1 + s) / 2)) (apply_nonneg μ.val (pt2 1 1))
   change (1 + s) / 2 * slopeCost μ 1 ≤ |(1 + s) / 2| * slopeCost μ 1 at h
   linarith only [hmid, h]
 
 private theorem upper_exists_support_nonneg (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (t : ℝ)
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (t : ℝ)
     (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
     ∃ p₀ : ℝ, (∀ s : ℝ, slopeCost μ t + p₀ * (s - t) ≤ slopeCost μ s) ∧
       |p₀| ≤ slopeCost μ t - t * p₀ := by
   rcases ht₀.eq_or_lt with rfl | ht₀
   · refine ⟨0, fun s => ?_, ?_⟩
     · simpa only [zero_mul, add_zero] using upper_slope_min μ hrefl s
-    · simpa only [abs_zero, mul_zero, sub_zero, slopeCost] using apply_nonneg μ.1 (pt2 1 0)
+    · simpa only [abs_zero, mul_zero, sub_zero, slopeCost] using apply_nonneg μ.val (pt2 1 0)
   rcases ht₁.eq_or_lt with rfl | ht₁
   · refine ⟨slopeCost μ 1 / 2, upper_support_at_one μ hswap, ?_⟩
     have hnonneg : 0 ≤ slopeCost μ 1 := apply_nonneg _ _
@@ -119,16 +119,16 @@ private theorem upper_exists_support_nonneg (μ : PtNorm 1)
   nlinarith only [hcompare]
 
 /-- (u:support) (pl:902–905). -/
-theorem exists_upperSupport (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (t : ℝ) (ht : |t| ≤ 1) :
+theorem exists_upperSupport (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (t : ℝ) (ht : |t| ≤ 1) :
     ∃ p₀ : ℝ, (∀ s : ℝ, slopeCost μ t + p₀ * (s - t) ≤ slopeCost μ s) ∧
-      |p₀| ≤ slopeCost μ t - t * p₀ ∧ μ.1 (pt2 0 1) / 2 ≤ slopeCost μ t - t * p₀ := by
+      |p₀| ≤ slopeCost μ t - t * p₀ ∧ μ.val (pt2 0 1) / 2 ≤ slopeCost μ t - t * p₀ := by
   suffices hex : ∃ p₀ : ℝ, (∀ s : ℝ, slopeCost μ t + p₀ * (s - t) ≤ slopeCost μ s) ∧
       |p₀| ≤ slopeCost μ t - t * p₀ by
     obtain ⟨p₀, hp₀, hbound⟩ := hex
     refine ⟨p₀, hp₀, hbound, ?_⟩
     have hmin := upper_slope_min μ hrefl t
-    change μ.1 (pt2 1 0) ≤ slopeCost μ t at hmin
+    change μ.val (pt2 1 0) ≤ slopeCost μ t at hmin
     rw [hswap 1 0] at hmin
     have hprod : t * p₀ ≤ |p₀| := by
       calc
@@ -153,7 +153,7 @@ theorem exists_upperSupport (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.1 (pt2 a 
 `μ(e₂)`.
 -/
 theorem abs_symmSecant_add_secondDiff_div_le (μ : PtNorm 1) (t u : ℝ) (hu : 0 < u) :
-    |symmSecant μ t u| + secondDiff μ t u / u ≤ μ.1 (pt2 0 1) := by
+    |symmSecant μ t u| + secondDiff μ t u / u ≤ μ.val (pt2 0 1) := by
   have hplus := (abs_le.mp (abs_slopeCost_sub_le μ (t + u) t)).2
   have hminus := (abs_le.mp (abs_slopeCost_sub_le μ (t - u) t)).2
   rw [add_sub_cancel_left, abs_of_pos hu] at hplus
@@ -169,7 +169,7 @@ theorem abs_symmSecant_add_secondDiff_div_le (μ : PtNorm 1) (t u : ℝ) (hu : 0
     linarith only [hplus]
 
 private theorem upper_slope_mono_abs (μ : PtNorm 1)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) {a b : ℝ}
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) {a b : ℝ}
     (hab : |a| ≤ |b|) : slopeCost μ a ≤ slopeCost μ b := by
   have habs (x : ℝ) : slopeCost μ |x| = slopeCost μ x := by
     rcases le_total 0 x with hx | hx
@@ -189,7 +189,7 @@ private theorem upper_slope_mono_abs (μ : PtNorm 1)
   linarith only [h, hmin]
 
 /-- The symmetric secant has the sign of `t` (u:strict, pl:1001). -/
-theorem symmSecant_mul_nonneg (μ : PtNorm 1) (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+theorem symmSecant_mul_nonneg (μ : PtNorm 1) (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (t u : ℝ) (hu : 0 < u) : 0 ≤ t * symmSecant μ t u ∧ (t = 0 → symmSecant μ t u = 0) := by
   have hden : 0 ≤ 2 * u := mul_nonneg (by norm_num) hu.le
   constructor
@@ -220,13 +220,13 @@ private theorem upper_point_corVtx (σ : ℤ) :
 /-- (u:strict), tilted case (pl:998–1001): if `|p| > 7m/8` for the symmetric secant `p`, then `t ≠
 0`
 and in the chart `σ = sign t`, `v = (−σ, 1)`: `|ζ·v| ≤ μ(v) − 5m/8`. -/
-theorem abs_upperForm_tilt_le (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (t u : ℝ) (ht : |t| ≤ 1) (hu : 0 < u)
-    (hp : 7 / 8 * μ.1 (pt2 0 1) < |symmSecant μ t u|) (σ : ℤ) (hσ : (σ : ℝ) = SignType.sign t) :
+theorem abs_upperForm_tilt_le (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (t u : ℝ) (ht : |t| ≤ 1) (hu : 0 < u)
+    (hp : 7 / 8 * μ.val (pt2 0 1) < |symmSecant μ t u|) (σ : ℤ) (hσ : (σ : ℝ) = SignType.sign t) :
     t ≠ 0 ∧ 0 ≤ σ * t ∧
       |upperForm μ t (symmSecant μ t u) (point (corVtx σ 0 1))| ≤
-        corVertical μ σ - 5 / 8 * μ.1 (pt2 0 1) := by
-  let m := μ.1 (pt2 0 1)
+        corVertical μ σ - 5 / 8 * μ.val (pt2 0 1) := by
+  let m := μ.val (pt2 0 1)
   let p := symmSecant μ t u
   let A := slopeCost μ t - t * p
   change 7 / 8 * m < |p| at hp

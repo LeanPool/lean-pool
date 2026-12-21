@@ -114,7 +114,7 @@ theorem card_remainingIntervals_le (S : Finset RealInterval) (n : ℕ) :
     by_cases hnone : remainingIntervals S n = ∅
     · simp [remainingIntervals, hnone, minimalLayer]
     · have hpos := Finset.card_pos.mpr (minimalLayer_nonempty
-        (Finset.nonempty_iff_ne_empty.mpr hnone))
+        (Finset.ne_empty_iff_nonempty.mpr hnone))
       rw [remainingIntervals, Finset.card_sdiff_of_subset (minimalLayer_subset _)]
       omega
 

@@ -22,7 +22,7 @@ namespace GoldbergSeymour
 theorem IncidentCoreNoIsolated {V E : Type*} (G : LooplessMultigraph V E) :
     ∀ x : IncidentVertex G, ∃ e : E, Incident (IncidentCore G) x e := by
   intro x
-  obtain ⟨e, he⟩ := x.2
+  obtain ⟨e, he⟩ := x.property
   exact ⟨e, (IncidentCoreIncidence G x e).2 he⟩
 
 end GoldbergSeymour

@@ -112,11 +112,11 @@ private theorem left_trace_limit
   let pair : {u : ℝ // u ∈ S} → SqueezedState J × SqueezedState J :=
     fun s => (.finite (g s) s.val, .finite (evalMinus f t) t.val)
   have hmem : ∀ᶠ s in nhdsWithin t (Set.Iio t),
-      pair s ∈ pairedOrderGraph S f.1 := by
+      pair s ∈ pairedOrderGraph S f.val := by
     filter_upwards [self_mem_nhdsWithin] with s hs
-    change (SqueezedState.finite (g s) s.val) ∈ pairedTraceGraph S f.1 ∧
-      (SqueezedState.finite (evalMinus f t) t.val) ∈ pairedTraceGraph S f.1 ∧
-      pairedTraceLE S f.1 (.finite (g s) s.val) (.finite (evalMinus f t) t.val)
+    change (SqueezedState.finite (g s) s.val) ∈ pairedTraceGraph S f.val ∧
+      (SqueezedState.finite (evalMinus f t) t.val) ∈ pairedTraceGraph S f.val ∧
+      pairedTraceLE S f.val (.finite (g s) s.val) (.finite (evalMinus f t) t.val)
     refine ⟨?_, ?_, ?_⟩
     · rcases hg s with hm | hp
       · exact Or.inr (Or.inr ⟨s, Or.inl (by rw [hm]; rfl)⟩)
@@ -129,9 +129,9 @@ private theorem left_trace_limit
     hemb.continuous.fst.comp continuous_fst
   have htime : Tendsto (fun s : {u : ℝ // u ∈ S} => compressReal s.val)
       (nhdsWithin t (Set.Iio t)) (nhds (compressReal t.val)) :=
-    ((continuous_compressReal.comp continuous_subtype_val).tendsto t).mono_left
+    ((continuous_compressReal.comp continuous_subtypeVal).tendsto t).mono_left
       nhdsWithin_le_nhds
-  have hunique : ∀ z ∈ pairedOrderGraph S f.1,
+  have hunique : ∀ z ∈ pairedOrderGraph S f.val,
       MapClusterPt z (nhdsWithin t (Set.Iio t)) pair →
         z = (.finite (evalMinus f t) t.val,
           .finite (evalMinus f t) t.val) := by
@@ -143,7 +143,7 @@ private theorem left_trace_limit
         compressReal t.val := by
       apply cluster_image_eq_of_tendsto hcluster hclock
       exact htime
-    have horder : pairedTraceLE S f.1 z.1 z.2 := hz.2.2
+    have horder : pairedTraceLE S f.val z.1 z.2 := hz.2.2
     cases hzstate : z.1 with
     | bottom =>
         have hfalse : (-1 : ℝ) = compressReal t.val := by
@@ -160,16 +160,16 @@ private theorem left_trace_limit
           simpa [hzstate, squeezedStateEmbedding] using hzclock
         have hu : u = t.val := compressReal_injective hcompressed
         rw [hzstate, hzfixed, hu] at horder
-        change pairedTraceLE S f.1 (.finite a t.val)
-          (.finite (f.1.1 t) t.val) at horder
-        have ha := left_equal_time_order f.1 t a horder
+        change pairedTraceLE S f.val (.finite a t.val)
+          (.finite (f.val.1 t) t.val) at horder
+        have ha := left_equal_time_order f.val t a horder
         apply Prod.ext
         · simp [hzstate, hu, ha, evalMinus]
         · exact hzfixed
   have hpair : Tendsto pair (nhdsWithin t (Set.Iio t))
       (nhds (.finite (evalMinus f t) t.val,
         .finite (evalMinus f t) t.val)) :=
-    f.2.tendsto_nhds_of_unique_mapClusterPt hmem hunique
+    f.property.tendsto_nhds_of_unique_mapClusterPt hmem hunique
   have hfinite : Tendsto (fun s : {u : ℝ // u ∈ S} =>
       (SqueezedState.finite (g s) s.val : SqueezedState J))
       (nhdsWithin t (Set.Iio t))
@@ -194,11 +194,11 @@ private theorem right_trace_limit
   let pair : {u : ℝ // u ∈ S} → SqueezedState J × SqueezedState J :=
     fun s => (.finite (evalPlus f t) t.val, .finite (g s) s.val)
   have hmem : ∀ᶠ s in nhdsWithin t (Set.Ioi t),
-      pair s ∈ pairedOrderGraph S f.1 := by
+      pair s ∈ pairedOrderGraph S f.val := by
     filter_upwards [self_mem_nhdsWithin] with s hs
-    change (SqueezedState.finite (evalPlus f t) t.val) ∈ pairedTraceGraph S f.1 ∧
-      (SqueezedState.finite (g s) s.val) ∈ pairedTraceGraph S f.1 ∧
-      pairedTraceLE S f.1 (.finite (evalPlus f t) t.val) (.finite (g s) s.val)
+    change (SqueezedState.finite (evalPlus f t) t.val) ∈ pairedTraceGraph S f.val ∧
+      (SqueezedState.finite (g s) s.val) ∈ pairedTraceGraph S f.val ∧
+      pairedTraceLE S f.val (.finite (evalPlus f t) t.val) (.finite (g s) s.val)
     refine ⟨?_, ?_, ?_⟩
     · exact Or.inr (Or.inr ⟨t, Or.inr rfl⟩)
     · rcases hg s with hm | hp
@@ -211,9 +211,9 @@ private theorem right_trace_limit
     hemb.continuous.fst.comp continuous_snd
   have htime : Tendsto (fun s : {u : ℝ // u ∈ S} => compressReal s.val)
       (nhdsWithin t (Set.Ioi t)) (nhds (compressReal t.val)) :=
-    ((continuous_compressReal.comp continuous_subtype_val).tendsto t).mono_left
+    ((continuous_compressReal.comp continuous_subtypeVal).tendsto t).mono_left
       nhdsWithin_le_nhds
-  have hunique : ∀ z ∈ pairedOrderGraph S f.1,
+  have hunique : ∀ z ∈ pairedOrderGraph S f.val,
       MapClusterPt z (nhdsWithin t (Set.Ioi t)) pair →
         z = (.finite (evalPlus f t) t.val,
           .finite (evalPlus f t) t.val) := by
@@ -225,7 +225,7 @@ private theorem right_trace_limit
         compressReal t.val := by
       apply cluster_image_eq_of_tendsto hcluster hclock
       exact htime
-    have horder : pairedTraceLE S f.1 z.1 z.2 := hz.2.2
+    have horder : pairedTraceLE S f.val z.1 z.2 := hz.2.2
     cases hzstate : z.2 with
     | bottom =>
         have hfalse : (-1 : ℝ) = compressReal t.val := by
@@ -242,14 +242,14 @@ private theorem right_trace_limit
           simpa [hzstate, squeezedStateEmbedding] using hzclock
         have hu : u = t.val := compressReal_injective hcompressed
         rw [hzfixed, hzstate, hu] at horder
-        have ha := right_equal_time_order f.1 t a horder
+        have ha := right_equal_time_order f.val t a horder
         apply Prod.ext
         · exact hzfixed
         · simp [hzstate, hu, ha, evalPlus]
   have hpair : Tendsto pair (nhdsWithin t (Set.Ioi t))
       (nhds (.finite (evalPlus f t) t.val,
         .finite (evalPlus f t) t.val)) :=
-    f.2.tendsto_nhds_of_unique_mapClusterPt hmem hunique
+    f.property.tendsto_nhds_of_unique_mapClusterPt hmem hunique
   have hfinite : Tendsto (fun s : {u : ℝ // u ∈ S} =>
       (SqueezedState.finite (g s) s.val : SqueezedState J))
       (nhdsWithin t (Set.Ioi t))

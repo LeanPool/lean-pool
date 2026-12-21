@@ -112,7 +112,7 @@ theorem minTriangleArea_comp_scale {n : ℕ} (g : Point → Point) (k : ℝ)
   have ht : ∀ x y z, triangleArea (g x) (g y) (g z) = |k| * triangleArea x y z := by
     intro x y z; simp only [triangleArea_eq, hg, abs_mul]; ring
   rcases lt_or_ge n 3 with hn | hn
-  · have : IsEmpty (Triple n) := ⟨fun t => by have := t.1.2.2.2; omega⟩
+  · have : IsEmpty (Triple n) := ⟨fun t => by have := t.val.2.2.isLt; omega⟩
     rw [minTriangleArea_def, minTriangleArea_def, Real.iInf_of_isEmpty, Real.iInf_of_isEmpty,
       mul_zero]
   obtain ⟨i, j, l, hij, hjl, hmin⟩ := exists_minTriangleArea_eq hn P

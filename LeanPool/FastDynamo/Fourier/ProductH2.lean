@@ -113,7 +113,7 @@ theorem inner_scalarAxialLiftL2 (k K : ℤ)
       ∫ x : AxialCircle, starRingEnd ℂ (axialCharacter k x) * axialCharacter K x
         ∂axialMeasure = if k = K then 1 else 0 := by
     have h := (orthonormal_iff_ite.mp
-      (orthonormal_fourier (T := (1 : ℝ)))) k K
+      (AddCircle.orthonormal_fourier (T := (1 : ℝ)))) k K
     simpa [MeasureTheory.ContinuousMap.inner_toLp, axialCharacter, mul_comm] using h
   rw [MeasureTheory.L2.inner_def]
   have hpoint :
@@ -574,7 +574,7 @@ def productH2Embedding : ProductC3H2 →L[ℂ] ProductC3L2 :=
 /-- The product `H²`-to-`L²` embedding is the first projection: it returns the stored physical
 field. -/
 @[simp] theorem productH2Embedding_apply (V : ProductC3H2) :
-    productH2Embedding V = V.1.1 :=
+    productH2Embedding V = V.val.1 :=
   rfl
 
 /-- Read the weighted coefficient certificate from a product `H²` field. -/
@@ -592,13 +592,13 @@ theorem productH2WeightedCoeffs_apply (V : ProductC3H2)
     (productH2WeightedCoeffs V i k) n =
       (productH2Weight n k : ℂ) *
         productCoeffCLM n k i (productH2Embedding V) := by
-  exact (mem_productH2Submodule_iff V.1.1 V.1.2).mp V.2 n k i
+  exact (mem_productH2Submodule_iff V.val.1 V.val.2).mp V.property n k i
 
 /-- The physical product `L²` field uniquely determines its weighted certificate. -/
 theorem productH2Embedding_injective :
     Function.Injective productH2Embedding := by
   intro x y hxy
-  change x.1.1 = y.1.1 at hxy
+  change x.val.1 = y.val.1 at hxy
   apply Subtype.ext
   apply Prod.ext
   · exact hxy
@@ -608,25 +608,25 @@ theorem productH2Embedding_injective :
     funext k
     apply lp.ext
     funext n
-    have hxker : x.1 ∈ (productH2Constraint n k i).ker :=
+    have hxker : x.val ∈ (productH2Constraint n k i).ker :=
       (Submodule.mem_iInf _).mp
         ((Submodule.mem_iInf _).mp
-          ((Submodule.mem_iInf _).mp x.2 n) k) i
-    have hyker : y.1 ∈ (productH2Constraint n k i).ker :=
+          ((Submodule.mem_iInf _).mp x.property n) k) i
+    have hyker : y.val ∈ (productH2Constraint n k i).ker :=
       (Submodule.mem_iInf _).mp
         ((Submodule.mem_iInf _).mp
-          ((Submodule.mem_iInf _).mp y.2 n) k) i
-    change (x.1.2 i k) n -
-      (productH2Weight n k : ℂ) * productCoeffCLM n k i x.1.1 = 0 at hxker
-    change (y.1.2 i k) n -
-      (productH2Weight n k : ℂ) * productCoeffCLM n k i y.1.1 = 0 at hyker
+          ((Submodule.mem_iInf _).mp y.property n) k) i
+    change (x.val.2 i k) n -
+      (productH2Weight n k : ℂ) * productCoeffCLM n k i x.val.1 = 0 at hxker
+    change (y.val.2 i k) n -
+      (productH2Weight n k : ℂ) * productCoeffCLM n k i y.val.1 = 0 at hyker
     calc
-      (x.1.2 i k) n =
-          (productH2Weight n k : ℂ) * productCoeffCLM n k i x.1.1 :=
+      (x.val.2 i k) n =
+          (productH2Weight n k : ℂ) * productCoeffCLM n k i x.val.1 :=
         sub_eq_zero.mp hxker
-      _ = (productH2Weight n k : ℂ) * productCoeffCLM n k i y.1.1 := by
+      _ = (productH2Weight n k : ℂ) * productCoeffCLM n k i y.val.1 := by
         rw [hxy]
-      _ = (y.1.2 i k) n := (sub_eq_zero.mp hyker).symm
+      _ = (y.val.2 i k) n := (sub_eq_zero.mp hyker).symm
 
 /-! ## The fixed-sector lift into product `H²` -/
 
@@ -666,14 +666,14 @@ def axialLiftH2LinearMap (K : ℤ) :
 /-- The physical part of a transverse `H²` element has `L²` norm at most its graph norm. -/
 lemma norm_transverseH2Embedding_le (b : TransverseC3H2) :
     ‖transverseH2Embedding b‖ ≤ ‖b‖ := by
-  change ‖b.1.1‖ ≤ ‖b.1‖
+  change ‖b.val.1‖ ≤ ‖b.val‖
   rw [Prod.norm_def]
   exact le_max_left _ _
 
 /-- The weighted certificate of a transverse `H²` element has norm at most its graph norm. -/
 lemma norm_transverseH2WeightedCoeffs_le (b : TransverseC3H2) :
     ‖transverseH2WeightedCoeffs b‖ ≤ ‖b‖ := by
-  change ‖b.1.2‖ ≤ ‖b.1‖
+  change ‖b.val.2‖ ≤ ‖b.val‖
   rw [Prod.norm_def]
   exact le_max_right _ _
 

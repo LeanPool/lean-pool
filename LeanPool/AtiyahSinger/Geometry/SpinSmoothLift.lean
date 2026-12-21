@@ -165,9 +165,9 @@ theorem euclideanSpin_exists_scalar_of_involute_eq_of_commute (r : ℕ)
       simp only [map_smul, hnb]
     have h := congrArg (fun x ↦ b.repr x s) (hsum.symm.trans hzero)
     simp only [map_sum, map_smul, apply_ite, map_zero, b.repr_self] at h
-    simp only [Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.finsetSum_apply] at h
+    simp only [Finsupp.smul_single, smul_eq_mul, mul_one, sum_apply] at h
     simp only [apply_ite (fun z : (Finset (Fin r)) →₀ ℝ ↦ z s),
-      Finsupp.single_apply, Finsupp.zero_apply] at h
+      Finsupp.single_apply, zero_apply] at h
     have hite (t : Finset (Fin r)) :
         (if i ∈ t then if t = s then b.repr a' t else 0 else 0) =
           if t = s then b.repr a' t else 0 := by
@@ -175,7 +175,7 @@ theorem euclideanSpin_exists_scalar_of_involute_eq_of_commute (r : ℕ)
       · subst t
         simp [hi]
       · simp [hts]
-    simp only [smul_zero, Finsupp.zero_apply] at h
+    simp only [smul_zero, zero_apply] at h
     have h2 : (∑ t : Finset (Fin r),
         if i ∈ t then if t = s then b.repr a' t else 0 else 0) = 0 := h
     simp_rw [hite] at h2
@@ -186,7 +186,7 @@ theorem euclideanSpin_exists_scalar_of_involute_eq_of_commute (r : ℕ)
     by_cases hs : s = ∅
     · subst s
       simp
-    · simp [hcoeff s (Finset.nonempty_iff_ne_empty.mpr hs), hs]
+    · simp [hcoeff s (Finset.ne_empty_iff_nonempty.mpr hs), hs]
   have hbempty : b ∅ = 1 := by
     rw [hb]
     simp [mon, seq]
@@ -418,7 +418,7 @@ theorem contMDiffOn_euclideanSpin_iff_vectorRepresentation (r : ℕ) (U : Set B)
       have hFf : ContMDiffWithinAt I 𝓘(ℝ, C) ∞ (fun y ↦ F (f y).val) U x :=
         L.contMDiffAt.comp_contMDiffWithinAt x hPf
       have hval : ContinuousWithinAt (fun y ↦ (f y).val) U x :=
-        continuous_subtype_val.continuousAt.comp_continuousWithinAt hf
+        continuous_subtypeVal.continuousAt.comp_continuousWithinAt hf
       have heq : ∀ᶠ y in nhdsWithin x U, inv (F (f y).val) = (f y).val := by
         have hval' : Filter.Tendsto (fun y ↦ (f y).val) (nhdsWithin x U) (nhds (1 : C)) := by
           change Filter.Tendsto (fun y ↦ (f y).val) (nhdsWithin x U) (nhds (f x).val) at hval

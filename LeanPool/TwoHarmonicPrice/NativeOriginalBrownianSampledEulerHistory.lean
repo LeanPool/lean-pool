@@ -74,7 +74,7 @@ theorem nativeOriginalBrownianSampledEulerHistory_hasLaw {Ω d I : Type*}
   have hFle (k : ℕ) : F k ≤ mΩ :=
     (hY.prodMk
         (Measurable.of_eval fun i ↦
-          Measurable.of_eval fun r : Set.Iic (S k) ↦ hW r.1 i)).comap_le
+          Measurable.of_eval fun r : Set.Iic (S k) ↦ hW r.val i)).comap_le
   have hWF (k : ℕ) : @Measurable Ω (I → ℝ) (F k) _ (W (T k)) := by
     let : MeasurableSpace Ω := F k
     exact Measurable.of_eval fun i ↦ native_driver_past_eval_measurable Y V i le_rfl

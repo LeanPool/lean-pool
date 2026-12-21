@@ -63,9 +63,9 @@ private theorem compressed_threshold (t x a : ℝ) :
 
 private theorem finite_trace_of_clock {S : Set ℝ} {J : Type*}
     (f : PairedSkorokhodPath S J) (t : {u : ℝ // u ∈ S})
-    (p : SqueezedState J) (hp : p ∈ pairedTraceGraph S f.1)
+    (p : SqueezedState J) (hp : p ∈ pairedTraceGraph S f.val)
     (hc : (squeezedStateEmbedding J p).1 = compressReal t.val) :
-    p = .finite (f.1.1 t) t.val ∨ p = .finite (f.1.2 t) t.val := by
+    p = .finite (f.val.1 t) t.val ∨ p = .finite (f.val.2 t) t.val := by
   rcases hp with hbot | htop | ⟨u, hu⟩
   · rw [hbot] at hc
     simp only [squeezedStateEmbedding] at hc
@@ -96,9 +96,9 @@ private theorem directed_pair_of_offdiagonal {S : Set ℝ} {J : Type*}
     (hclock₁ : (squeezedStateEmbedding J z.1).1 = compressReal t.val)
     (hclock₂ : (squeezedStateEmbedding J z.2).1 = compressReal t.val)
     (hne : z.1 ≠ z.2) :
-    z.1 = .finite (f.1.1 t) t.val ∧
-      z.2 = .finite (f.1.2 t) t.val := by
-  have hord : pairedTraceLE S f.1 z.1 z.2 := hz.2.2
+    z.1 = .finite (f.val.1 t) t.val ∧
+      z.2 = .finite (f.val.2 t) t.val := by
+  have hord : pairedTraceLE S f.val z.1 z.2 := hz.2.2
   rcases hord with heq | hbot | htop | hstrict | hequal
   · exact False.elim (hne heq)
   · rw [hbot] at hclock₁
@@ -126,10 +126,10 @@ private theorem directed_pair_of_offdiagonal {S : Set ℝ} {J : Type*}
 
 private theorem canonical_pair_in_graph {S : Set ℝ} {J : Type*}
     (f : PairedSkorokhodPath S J) (t : {u : ℝ // u ∈ S}) :
-    (SqueezedState.finite (f.1.1 t) t.val,
-      SqueezedState.finite (f.1.2 t) t.val) ∈ pairedPathOrderGraph S J f := by
-  change (SqueezedState.finite (f.1.1 t) t.val,
-    SqueezedState.finite (f.1.2 t) t.val) ∈ pairedOrderGraph S f.1
+    (SqueezedState.finite (f.val.1 t) t.val,
+      SqueezedState.finite (f.val.2 t) t.val) ∈ pairedPathOrderGraph S J f := by
+  change (SqueezedState.finite (f.val.1 t) t.val,
+    SqueezedState.finite (f.val.2 t) t.val) ∈ pairedOrderGraph S f.val
   refine ⟨?_, ?_, ?_⟩
   · exact Or.inr (Or.inr ⟨t, Or.inl rfl⟩)
   · exact Or.inr (Or.inr ⟨t, Or.inr rfl⟩)
@@ -140,7 +140,7 @@ private theorem offdiagonal_hit_iff {S : Set ℝ} {J : Type*}
     (pairedPathOrderGraph S J f ∩
       ({z | (squeezedStateEmbedding J z.1).1 = compressReal t.val ∧
         (squeezedStateEmbedding J z.2).1 = compressReal t.val} ∩
-        {z | z.1 ≠ z.2})).Nonempty ↔ f.1.1 t ≠ f.1.2 t := by
+        {z | z.1 ≠ z.2})).Nonempty ↔ f.val.1 t ≠ f.val.2 t := by
   constructor
   · rintro ⟨z, hz, ⟨⟨hc₁, hc₂⟩, hne⟩⟩
     obtain ⟨hm, hp⟩ := directed_pair_of_offdiagonal f t z hz hc₁ hc₂ hne
@@ -148,8 +148,8 @@ private theorem offdiagonal_hit_iff {S : Set ℝ} {J : Type*}
     apply hne
     simp only [hm, hp, heq]
   · intro hne
-    refine ⟨(SqueezedState.finite (f.1.1 t) t.val,
-      SqueezedState.finite (f.1.2 t) t.val), canonical_pair_in_graph f t,
+    refine ⟨(SqueezedState.finite (f.val.1 t) t.val,
+      SqueezedState.finite (f.val.2 t) t.val), canonical_pair_in_graph f t,
       ?_⟩
     constructor
     · constructor <;> rfl
@@ -165,23 +165,23 @@ private theorem offdiagonal_threshold_iff {S : Set ℝ} {J : Type*}
         {z | z.1 ≠ z.2 ∧
           (squeezedStateEmbedding J (if minus then z.1 else z.2)).2 j <
             squeezeScale t.val * compressReal a})).Nonempty ↔
-      f.1.1 t ≠ f.1.2 t ∧
-        (if minus then f.1.1 t j else f.1.2 t j) < a := by
+      f.val.1 t ≠ f.val.2 t ∧
+        (if minus then f.val.1 t j else f.val.2 t j) < a := by
   constructor
   · rintro ⟨z, hz, ⟨⟨hc₁, hc₂⟩, hne, hlt⟩⟩
     obtain ⟨hm, hp⟩ := directed_pair_of_offdiagonal f t z hz hc₁ hc₂ hne
-    have hdistinct : f.1.1 t ≠ f.1.2 t := by
+    have hdistinct : f.val.1 t ≠ f.val.2 t := by
       intro heq
       apply hne
       simp only [hm, hp, heq]
     refine ⟨hdistinct, ?_⟩
     cases minus <;> simp only [Bool.false_eq_true, ↓reduceIte, hp, hm,
       squeezedStateEmbedding] at hlt ⊢
-    · exact (compressed_threshold t.val (f.1.2 t j) a).mp hlt
-    · exact (compressed_threshold t.val (f.1.1 t j) a).mp hlt
+    · exact (compressed_threshold t.val (f.val.2 t j) a).mp hlt
+    · exact (compressed_threshold t.val (f.val.1 t j) a).mp hlt
   · rintro ⟨hne, hlt⟩
-    refine ⟨(SqueezedState.finite (f.1.1 t) t.val,
-      SqueezedState.finite (f.1.2 t) t.val), canonical_pair_in_graph f t,
+    refine ⟨(SqueezedState.finite (f.val.1 t) t.val,
+      SqueezedState.finite (f.val.2 t) t.val), canonical_pair_in_graph f t,
       ?_⟩
     constructor
     · constructor <;> rfl
@@ -190,19 +190,19 @@ private theorem offdiagonal_threshold_iff {S : Set ℝ} {J : Type*}
         exact hne (SqueezedState.finite.inj hpair).1
       · cases minus <;> simp only [Bool.false_eq_true, ↓reduceIte,
           squeezedStateEmbedding] at hlt ⊢
-        · exact (compressed_threshold t.val (f.1.2 t j) a).mpr hlt
-        · exact (compressed_threshold t.val (f.1.1 t j) a).mpr hlt
+        · exact (compressed_threshold t.val (f.val.2 t j) a).mpr hlt
+        · exact (compressed_threshold t.val (f.val.1 t j) a).mpr hlt
 
 private theorem diagonal_threshold_of_no_jump {S : Set ℝ} {J : Type*}
     (f : PairedSkorokhodPath S J) (t : {u : ℝ // u ∈ S})
-    (j : J) (a : ℝ) (hcollapsed : f.1.1 t = f.1.2 t) :
+    (j : J) (a : ℝ) (hcollapsed : f.val.1 t = f.val.2 t) :
     (pairedPathOrderGraph S J f ∩
       (({z | (squeezedStateEmbedding J z.1).1 = compressReal t.val ∧
         (squeezedStateEmbedding J z.2).1 = compressReal t.val} ∩
         {z | z.1 = z.2}) ∩
         {z | (squeezedStateEmbedding J z.1).2 j <
           squeezeScale t.val * compressReal a})).Nonempty ↔
-      f.1.1 t j < a := by
+      f.val.1 t j < a := by
   constructor
   · rintro ⟨z, hz, ⟨⟨⟨hc₁, _⟩, _⟩, hlt⟩⟩
     have hclass := finite_trace_of_clock f t z.1 hz.1 hc₁
@@ -210,22 +210,22 @@ private theorem diagonal_threshold_of_no_jump {S : Set ℝ} {J : Type*}
     · change (squeezedStateEmbedding J z.1).2 j <
         squeezeScale t.val * compressReal a at hlt
       rw [hm] at hlt
-      exact (compressed_threshold t.val (f.1.1 t j) a).mp hlt
+      exact (compressed_threshold t.val (f.val.1 t j) a).mp hlt
     · change (squeezedStateEmbedding J z.1).2 j <
         squeezeScale t.val * compressReal a at hlt
       rw [hp, ← hcollapsed] at hlt
-      exact (compressed_threshold t.val (f.1.1 t j) a).mp hlt
+      exact (compressed_threshold t.val (f.val.1 t j) a).mp hlt
   · intro hlt
-    refine ⟨(SqueezedState.finite (f.1.1 t) t.val,
-      SqueezedState.finite (f.1.2 t) t.val), canonical_pair_in_graph f t,
+    refine ⟨(SqueezedState.finite (f.val.1 t) t.val,
+      SqueezedState.finite (f.val.2 t) t.val), canonical_pair_in_graph f t,
       ?_⟩
     constructor
     · constructor
       · constructor <;> rfl
-      · change SqueezedState.finite (f.1.1 t) t.val =
-          SqueezedState.finite (f.1.2 t) t.val
+      · change SqueezedState.finite (f.val.1 t) t.val =
+          SqueezedState.finite (f.val.2 t) t.val
         rw [hcollapsed]
-    · exact (compressed_threshold t.val (f.1.1 t j) a).mpr hlt
+    · exact (compressed_threshold t.val (f.val.1 t j) a).mpr hlt
 
 -- The named parameter `hS` is part of the shared theorem interface.
 /-- At a fixed actual time and coordinate, both traces are measurable for the
@@ -292,18 +292,18 @@ theorem measurable_evalMinus_evalPlus
             {f | (pairedPathOrderGraph S J f ∩ ((C ∩ D) ∩ Od a)).Nonempty}) := by
       ext f
       have hjump : (pairedPathOrderGraph S J f ∩ (C ∩ O)).Nonempty ↔
-          f.1.1 t ≠ f.1.2 t := offdiagonal_hit_iff f t
+          f.val.1 t ≠ f.val.2 t := offdiagonal_hit_iff f t
       have hm : (pairedPathOrderGraph S J f ∩ (C ∩ Om a)).Nonempty ↔
-          f.1.1 t ≠ f.1.2 t ∧ f.1.1 t j < a := by
+          f.val.1 t ≠ f.val.2 t ∧ f.val.1 t j < a := by
         simpa [Om, C, e] using offdiagonal_threshold_iff f t j a true
-      by_cases hne : f.1.1 t ≠ f.1.2 t
+      by_cases hne : f.val.1 t ≠ f.val.2 t
       · simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_inter_iff,
           Set.mem_compl_iff]
         rw [hjump, hm]
         simp [evalMinus, hne]
-      · have heq : f.1.1 t = f.1.2 t := not_ne_iff.mp hne
+      · have heq : f.val.1 t = f.val.2 t := not_ne_iff.mp hne
         have hd : (pairedPathOrderGraph S J f ∩ ((C ∩ D) ∩ Od a)).Nonempty ↔
-            f.1.1 t j < a := by
+            f.val.1 t j < a := by
           simpa [C, D, Od, e] using diagonal_threshold_of_no_jump f t j a heq
         simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_inter_iff,
           Set.mem_compl_iff]
@@ -320,18 +320,18 @@ theorem measurable_evalMinus_evalPlus
             {f | (pairedPathOrderGraph S J f ∩ ((C ∩ D) ∩ Od a)).Nonempty}) := by
       ext f
       have hjump : (pairedPathOrderGraph S J f ∩ (C ∩ O)).Nonempty ↔
-          f.1.1 t ≠ f.1.2 t := offdiagonal_hit_iff f t
+          f.val.1 t ≠ f.val.2 t := offdiagonal_hit_iff f t
       have hp : (pairedPathOrderGraph S J f ∩ (C ∩ Op a)).Nonempty ↔
-          f.1.1 t ≠ f.1.2 t ∧ f.1.2 t j < a := by
+          f.val.1 t ≠ f.val.2 t ∧ f.val.2 t j < a := by
         simpa [Op, C, e] using offdiagonal_threshold_iff f t j a false
-      by_cases hne : f.1.1 t ≠ f.1.2 t
+      by_cases hne : f.val.1 t ≠ f.val.2 t
       · simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_inter_iff,
           Set.mem_compl_iff]
         rw [hjump, hp]
         simp [evalPlus, hne]
-      · have heq : f.1.1 t = f.1.2 t := not_ne_iff.mp hne
+      · have heq : f.val.1 t = f.val.2 t := not_ne_iff.mp hne
         have hd : (pairedPathOrderGraph S J f ∩ ((C ∩ D) ∩ Od a)).Nonempty ↔
-            f.1.1 t j < a := by
+            f.val.1 t j < a := by
           simpa [C, D, Od, e] using diagonal_threshold_of_no_jump f t j a heq
         simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_inter_iff,
           Set.mem_compl_iff]

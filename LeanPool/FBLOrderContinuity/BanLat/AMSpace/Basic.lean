@@ -117,7 +117,7 @@ theorem principal_strongOrderUnit [IsVLArchimedean X] {e : X} (he : 0 ≤ e) :
   let : NormedVectorLattice ↥(principal e) := principalNormedVectorLattice e
   refine ⟨he, ?_⟩
   intro x
-  obtain ⟨c, hc, hcx⟩ := mem_principal.mp x.2
+  obtain ⟨c, hc, hcx⟩ := mem_principal.mp x.property
   refine ⟨c, hc, ?_⟩
   change |(x : X)| ≤ c • e
   rwa [abs_of_nonneg he] at hcx
@@ -160,7 +160,7 @@ theorem principal_norm_add_eq_max_of_inf_eq_zero [IsVLArchimedean X]
     have hx_bound : (x : X) ≤ M • e := by
       have hx_abs : |(x : X)| ≤ ‖x‖ • |e| := by
         change |(x : X)| ≤ gaugeNorm e (x : X) • |e|
-        exact abs_le_gaugeNorm_smul_abs e x.2
+        exact abs_le_gaugeNorm_smul_abs e x.property
       calc (x : X) ≤ |(x : X)| := le_abs_self _
         _ ≤ ‖x‖ • |e| := hx_abs
         _ ≤ M • |e| := smul_le_smul_of_nonneg_right (le_max_left _ _) (abs_nonneg e)
@@ -168,7 +168,7 @@ theorem principal_norm_add_eq_max_of_inf_eq_zero [IsVLArchimedean X]
     have hy_bound : (y : X) ≤ M • e := by
       have hy_abs : |(y : X)| ≤ ‖y‖ • |e| := by
         change |(y : X)| ≤ gaugeNorm e (y : X) • |e|
-        exact abs_le_gaugeNorm_smul_abs e y.2
+        exact abs_le_gaugeNorm_smul_abs e y.property
       calc (y : X) ≤ |(y : X)| := le_abs_self _
         _ ≤ ‖y‖ • |e| := hy_abs
         _ ≤ M • |e| := smul_le_smul_of_nonneg_right (le_max_right _ _) (abs_nonneg e)
