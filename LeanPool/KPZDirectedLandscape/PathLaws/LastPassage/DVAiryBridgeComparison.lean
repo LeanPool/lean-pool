@@ -245,7 +245,7 @@ private theorem splice_budget_totalVariation
         (prob_le_one : κ h (G h)ᶜ ≤ 1)))
   have hmean : (∫⁻ h, cost h ∂ν) ≤ a + b := by
     dsimp only [cost]
-    rw [lintegral_piecewise hGood, lintegral_const, lintegral_const,
+    rw [lintegral_piecewise hGood.nullMeasurableSet, lintegral_const, lintegral_const,
       Measure.restrict_apply_univ, Measure.restrict_apply_univ, one_mul, add_comm]
     apply add_le_add hbad
     calc

@@ -8,6 +8,7 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+import Mathlib.MeasureTheory.Order.Group.Lattice
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumCompactModulusDyadicBox
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumDyadicCompactEdgeTails
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumDyadicStationarySymmetries
@@ -126,7 +127,13 @@ theorem compactEdgeVertices_mem (B : CompactModulusDyadicBox) (K : ℤ)
     compactEdgeLowerVertex B K i n e ∈ compactModulusBox B ∧
     compactEdgeUpperVertex B K i n e ∈ compactModulusBox B := by
   have hmesh (j : Fin 4) : 0 < compactModulusBoxMesh B j := by
-    fin_cases j <;> simp [compactModulusBoxMesh, B.hHpow, B.hhpow] <;> positivity
+    have hH : 0 < B.H := by rw [B.hHpow]; positivity
+    have hh : 0 < B.h := by rw [B.hhpow]; positivity
+    fin_cases j
+    · exact hH
+    · exact hH
+    · exact hh
+    · exact hh
   have hstep (j : Fin 4) := compactEdgeMesh_eq_subdivision B K i j n (hK j)
   have hbound (j : Fin 4) : (e.1.2 j : ℕ) ≤ compactEdgeGridWidth B K i n j := by
     exact Nat.lt_succ_iff.mp (e.1.2 j).isLt
@@ -239,14 +246,14 @@ private theorem compactEdge_zpow_dyadic (a : ℤ) :
 
 -- The clock closure operations keep affine dyadic vertex coordinates dyadic.
 private theorem compactEdge_dyadic_add {x y : ℝ}
-    (hx : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * x = z)
-    (hy : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * y = z) :
-    ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * (x + y) = z :=
+    (hx : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * x = z)
+    (hy : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * y = z) :
+    ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * (x + y) = z :=
   (dyadicClockAdd ⟨x, hx⟩ ⟨y, hy⟩).2
 
 private theorem compactEdge_dyadic_nat_mul (q : ℕ) {x : ℝ}
-    (hx : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * x = z) :
-    ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * ((q : ℝ) * x) = z := by
+    (hx : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * x = z) :
+    ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * ((q : ℝ) * x) = z := by
   obtain ⟨k, z, hz⟩ := hx
   refine ⟨k, (q : ℤ) * z, ?_⟩
   push_cast
@@ -254,8 +261,8 @@ private theorem compactEdge_dyadic_nat_mul (q : ℕ) {x : ℝ}
   ring
 
 private theorem compactEdge_dyadic_neg {x : ℝ}
-    (hx : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * x = z) :
-    ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * (-x) = z :=
+    (hx : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * x = z) :
+    ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * (-x) = z :=
   (dyadicClockNeg ⟨x, hx⟩).2
 
 /-- Every coordinate of both physical clipped-edge vertices is dyadic. The
@@ -264,22 +271,22 @@ and the integer-power formula for the clipped mesh are Lean constructions
 for the exact dyadic clipping of DOV `L:levy-est`. -/
 theorem compactEdgeVertices_dyadic (B : CompactModulusDyadicBox) (K : ℤ)
     (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n) (j : Fin 4) :
-    (∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * compactEdgeLowerVertex B K i n e j = z) ∧
-    (∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * compactEdgeUpperVertex B K i n e j = z) := by
+    (∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactEdgeLowerVertex B K i n e j = z) ∧
+    (∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactEdgeUpperVertex B K i n e j = z) := by
   obtain ⟨ho₀, ho₁, ho₂, ho₃, _, _, _, _⟩ := compactModulusBox_origin_mesh_dyadic B
-  have ho : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * compactModulusBoxOrigin B j = z := by
+  have ho : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactModulusBoxOrigin B j = z := by
     fin_cases j
-    · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * compactModulusBoxOrigin B (0 : Fin 4) = z
+    · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactModulusBoxOrigin B (0 : Fin 4) = z
       rw [ho₀]; exact compactEdge_dyadic_neg (compactEdge_zpow_dyadic B.eH)
-    · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * compactModulusBoxOrigin B (1 : Fin 4) = z
+    · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactModulusBoxOrigin B (1 : Fin 4) = z
       rw [ho₁]; exact compactEdge_dyadic_neg (compactEdge_zpow_dyadic B.eH)
-    · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * compactModulusBoxOrigin B (2 : Fin 4) = z
+    · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactModulusBoxOrigin B (2 : Fin 4) = z
       rw [ho₂]; exact compactEdge_dyadic_neg (compactEdge_zpow_dyadic B.eH)
-    · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * compactModulusBoxOrigin B (3 : Fin 4) = z
+    · change ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactModulusBoxOrigin B (3 : Fin 4) = z
       rw [ho₃]; exact compactEdge_zpow_dyadic B.ed
-  have hm : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * compactEdgeMesh B K i j n = z := by
+  have hm : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactEdgeMesh B K i j n = z := by
     exact compactEdge_zpow_dyadic _
-  have hl : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * compactEdgeLowerVertex B K i n e j = z :=
+  have hl : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * compactEdgeLowerVertex B K i n e j = z :=
     compactEdge_dyadic_add ho (compactEdge_dyadic_nat_mul _ hm)
   refine ⟨hl, ?_⟩
   by_cases hj : j = e.1.1
@@ -297,7 +304,7 @@ noncomputable def compactEdgeSlab (B : CompactModulusDyadicBox) (K : ℤ)
   have hp : p ∈ compactModulusBox B := by
     cases upper <;> simp [p, (compactEdgeVertices_mem B K hK i n e).1,
       (compactEdgeVertices_mem B K hK i n e).2]
-  have hdy (j : Fin 4) : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ)^k * p j = z := by
+  have hdy (j : Fin 4) : ∃ k : ℕ, ∃ z : ℤ, (2 : ℝ) ^ k * p j = z := by
     cases upper <;> simp [p, (compactEdgeVertices_dyadic B K i n e j).1,
       (compactEdgeVertices_dyadic B K i n e j).2]
   have hd : 0 < p 3 := by

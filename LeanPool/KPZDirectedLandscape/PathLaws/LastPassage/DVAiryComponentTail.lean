@@ -118,12 +118,12 @@ theorem actual_padded_clock_rank_tail :
     (actual_padded_singleton_clock_readout P hrect s) hu
 
 /-- The characterized actual clock laws give one measurable conull carrier
-for any finite family of clocks. Its restricted measure maps back to the same
+for a countable family of clocks. Its restricted measure maps back to the same
 path law. Source: `actual_padded_clock_law_eq_characterized`. -/
 theorem actual_finite_clock_carrier
     (P : ProbabilityMeasure LineEnsemble)
     (hrect : AiryRectangularLimit(P))
-    {ι : Type*} [Fintype ι] (clock : ι → ℝ) :
+    {ι : Type*} [Countable ι] (clock : ι → ℝ) :
     ∃ G : Set LineEnsemble, MeasurableSet G ∧
       (∀ L ∈ G, ∀ r, StrictAnti (fun j => L j (clock r) + (clock r)^2) ∧
         Tendsto (fun j => L j (clock r) + (clock r)^2) atTop atBot) ∧
@@ -235,7 +235,7 @@ private theorem centered_source_map_eq {Ω : Type*} [MeasurableSpace Ω]
   rw [Measure.map_map hval hmeas, heq, ← Measure.map_map hshift hf, hmap, hν]
 
 private theorem rank_failure_bound {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (P : Measure LineEnsemble)
+    (μ : Measure Ω) (P : Measure LineEnsemble)
     (f : Ω → LineEnsemble) (hf : Measurable f) (hmap : μ.map f = P)
     {n ℓ : ℕ} (clock : Fin (ℓ + 1) → ℝ) {κ b D : ℝ} :
     let e (r : Fin (ℓ + 1)) (L : LineEnsemble) (j : ℕ) := L j (clock r) + (clock r)^2

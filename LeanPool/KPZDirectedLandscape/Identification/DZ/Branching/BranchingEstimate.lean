@@ -96,8 +96,9 @@ private theorem column_good_le {μ : FieldLaw} {cS δS : ℝ}
       {M | ¬ TailStepColGood (T ^ 2) t y (fieldColumn t 1 ht y M)} ≤
         cS * Real.exp (-δS * T ^ 3) := by
     refine ENNReal.toReal_le_of_le_ofReal (by positivity)
-      ((measure_mono fun M hM hgood => ?_).trans h)
-    exact hM (hgood.1 ht)
+      ((measure_mono ?_).trans h)
+    intro M hM
+    exact fun hgood => hM (hgood.1 ht)
   refine h1.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hcS.le)
   have h2 : T ^ 2 ≤ T ^ 3 := pow_le_pow_right₀ hT.le (by norm_num)
   have h3 : c * T ^ 2 ≤ δS * T ^ 3 :=

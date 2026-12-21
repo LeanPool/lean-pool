@@ -301,7 +301,7 @@ theorem finiteContinuumEvaluation_eventually_guards {m : ℕ} (z : Fin m → X) 
 `brownianPublicContinuumReadout_spatialTranslate` and
 `finiteContinuumEvaluation_reanchor_law` (DOV §11). -/
 theorem finiteContinuumEvaluation_eventually_spatial_law {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (W : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (W : ℤ → Ω → C(ℝ, ℝ))
     (hW : ∀ j, IsTwoSidedBrownianReal (W j) μ) (hind : iIndepFun W μ)
     {m : ℕ} (z : Fin m → X) (c : ℝ) :
     ∀ᶠ n : ℕ in atTop,

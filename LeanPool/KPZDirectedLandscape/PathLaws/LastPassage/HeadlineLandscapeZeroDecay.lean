@@ -35,8 +35,8 @@ namespace PathLaws.DL
 /-- DOV `P:zero-decay`, conditional on the one-point tail from
 `DL-PROVE-HL-ONE-POINT` and nearby modulus from `DL-PROVE-HL-NEARBY`. -/
 theorem continuumDyadicExtension_zero_decay_of_deps
-    (h_one : ∀     (L : ProbabilityMeasure LineEnsemble) (_hL : Tendsto paddedLaw atTop (𝓝 L))
-    (σ : ProbabilityMeasure Sheet) (_hσ : IsAirySheetLaw L σ) ,
+    (h_one : ∀ (L : ProbabilityMeasure LineEnsemble) (_hL : Tendsto paddedLaw atTop (𝓝 L))
+    (σ : ProbabilityMeasure Sheet) (_hσ : IsAirySheetLaw L σ),
     ∃ C a : ℝ, 0 < C ∧ 0 < a ∧
       ∀ (d : ℝ) (hd : 0 < d) (x y m : ℝ), 0 < m →
         (σ.toMeasure.map (continuumLandscapeScaleSheet d hd)).real

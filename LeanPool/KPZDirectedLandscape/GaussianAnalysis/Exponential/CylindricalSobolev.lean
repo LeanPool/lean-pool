@@ -30,7 +30,7 @@ namespace GaussianAnalysis.GaussianSobolev
 
 /-- Exponentiation through smooth bounded truncations and graph closure; pinned ZH-E6 §7.5, (16). -/
 theorem exponential_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+    [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f : Ω → ℝ) (D : Ω → H)
     (hf : hasMalliavinDerivative P W f D) (he : MemLp (fun s => Real.exp (f s)) 2 P)
     (hDe : MemLp (fun s => Real.exp (f s) • D s) 2 P) :
@@ -155,7 +155,7 @@ theorem log_regularization (δ : ℝ) (hδ : 0 < δ) :
 /-- The logarithmic derivative on the positive domain, obtained by shifted logarithms and graph
 closure; pinned ZH-E6 §7.5, (15). -/
 theorem logarithm_provider {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+    [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) (f : Ω → ℝ) (D : Ω → H)
     (hf : hasMalliavinDerivative P W f D) (hp : ∀ᵐ s ∂P, 0 < f s)
     (hl : MemLp (fun s => Real.log (f s)) 2 P) (hDl : MemLp (fun s => (f s)⁻¹ • D s) 2 P) :

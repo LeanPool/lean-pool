@@ -41,7 +41,7 @@ local macro "paddedLaw" : term =>
     (fun f i => if h : i < n + 1 then f ⟨i, h⟩ else 0))
 
 private theorem measureReal_exists_le {E ι : Type*} [MeasurableSpace E] [Fintype ι]
-    (μ : Measure E) [IsFiniteMeasure μ] (p : ι → E → Prop) (b : ℝ)
+    (μ : Measure E) (p : ι → E → Prop) (b : ℝ)
     (h : ∀ j, μ.real {z | p j z} ≤ b) :
     μ.real {z | ∃ j, p j z} ≤ (Fintype.card ι : ℝ) * b := by
   rw [Set.ofPred_exists]
@@ -258,11 +258,11 @@ private theorem node_deviation_bound : ∃ β D : ℝ, 0 < β ∧ 0 < D ∧
 private theorem auxiliary_increment_budget {K x b y J rank : ℝ} {l : ℕ}
     (hx : 0 < x) (hkn : 1 ≤ K) (hl : 0 < l) (hb : 0 < b) (hy : 2 ≤ y)
     (hr : 0 < rank)
-    (hlup : (l:ℝ) ≤ (x+1)*J^((5:ℝ)/7))
-    (hℓk : (l:ℝ) ≤ (x+1)*K^((5:ℝ)/7))
-    (hslope : J^((5:ℝ)/7)*rank^(-(1:ℝ)/3) ≤ K^((8:ℝ)/21))
-    (hlogpow : (2*b*(x+1)/x+2*x)*y ≤ K^((1:ℝ)/21))
-    (hmeshpow : 2*(x+1)/x ≤ K^((1:ℝ)/7)) :
+    (hlup : (l : ℝ) ≤ (x + 1) * J ^ ((5 : ℝ) / 7))
+    (hℓk : (l : ℝ) ≤ (x + 1) * K ^ ((5 : ℝ) / 7))
+    (hslope : J ^ ((5 : ℝ) / 7) * rank ^ (-(1 : ℝ) / 3) ≤ K ^ ((8 : ℝ) / 21))
+    (hlogpow : (2 * b * (x + 1) / x + 2 * x) * y ≤ K ^ ((1 : ℝ) / 21))
+    (hmeshpow : 2 * (x + 1) / x ≤ K ^ ((1 : ℝ) / 7)) :
     let H := K^(-(6:ℝ)/7)
     let V := K^(-(3:ℝ)/7)
     H < x/l ∧ (2*(b*y*rank^(-(1:ℝ)/3))/(x/l)+2*x)*H ≤ V := by

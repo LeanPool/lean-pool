@@ -124,7 +124,7 @@ theorem brownian_reverse_melon_law {Ω : Type*} [MeasurableSpace Ω]
 same law as that of the original melon, by `brownian_reverse_melon_law` and
 `continuous_backwardFirstPassage` (DOV E:FnzkW). -/
 theorem brownian_reverse_melon_backwardFirstPassage_law
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     {n k : ℕ} (hk : k ≤ n) (B : Fin (n + 1) → Ω → C(ℝ, ℝ))
     (hB : ∀ i, IsTwoSidedBrownianReal (B i) μ) (hind : iIndepFun B μ)
     (z : ℝ) (xy : TimeInterval) :

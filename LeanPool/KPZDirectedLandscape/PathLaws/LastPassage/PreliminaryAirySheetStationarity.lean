@@ -90,7 +90,7 @@ theorem preliminaryAirySheet_diagonal_stationary {Ω : Type*} [MeasurableSpace �
 /-- Every weak subsequential limit of these same preliminary-sheet laws has
 DOV Definition 8.1(i), by continuous precomposition and uniqueness of limits. -/
 theorem preliminaryAirySheet_limit_diagonal_stationary {Ω : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] (B : ℤ → Ω → C(ℝ, ℝ))
+    (μ : Measure Ω) (B : ℤ → Ω → C(ℝ, ℝ))
     (hB : ∀ j, IsTwoSidedBrownianReal (B j) μ) (hind : iIndepFun B μ)
     (Q : ℕ → ProbabilityMeasure C(ℝ × ℝ, ℝ))
     (hQ : ∀ n, (Q n).toMeasure = μ.map (fun ω =>

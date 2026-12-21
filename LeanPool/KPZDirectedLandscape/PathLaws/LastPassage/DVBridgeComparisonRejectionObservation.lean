@@ -203,10 +203,10 @@ theorem dv_bridge_clearance_cell_failure {k ℓ : ℕ} (hk : 3 ≤ k) (t : ℝ) 
   let z : AiryBridgeRepresentationLaw.LegalFiber (5 * δ) g := ⟨x, rfl, by
     intro j
     by_cases hj : j = 0
-    · simpa only [x, DVBridgeSpliceEvents.endpointColumns, ite_eq_left hj] using h.property.1
-      r.castSucc
-    · simpa only [x, DVBridgeSpliceEvents.endpointColumns, ite_eq_right hj] using h.property.1
-      r.succ⟩
+    · simpa only [x, DVBridgeSpliceEvents.endpointColumns, ite_eq_left hj] using
+        (h.property.1 r.castSucc)
+    · simpa only [x, DVBridgeSpliceEvents.endpointColumns, ite_eq_right hj] using
+        (h.property.1 r.succ)⟩
   have hcaps (v : Vertex (2 * k) 1) :
       (AiryBridgeRepresentationLaw.componentRows g v).card ≤ Nat.floor U := by
     obtain ⟨i, j⟩ := v
@@ -264,8 +264,11 @@ theorem dv_bridge_clearance_cell_failure {k ℓ : ℕ} (hk : 3 ≤ k) (t : ℝ) 
     by_cases hj : j = 0
     · have hh := hg.2.1 r.castSucc
       change _ - a ^ 2 - U ^ 2 * (k : ℝ) ^ (-(1 : ℝ) / 3) ≤ _ at hh
-      simp [hj]
-      change _ ≤ h.val.1 _ r.castSucc + a ^ 2 + U ^ 2 * (k : ℝ) ^ (-(1 : ℝ) / 3)
+      simp only [ite_eq_left hj, zero_pow (by decide : (2 : ℕ) ≠ 0), sub_zero]
+      have hy : y.val ⟨3 * k / 2 - 1, by omega⟩ j =
+          h.val.1 ⟨3 * k / 2 - 1, by omega⟩ r.castSucc + a ^ 2 := by
+        simp only [y, z, x, s, DVBridgeSpliceEvents.endpointColumns, ite_eq_left hj]
+      rw [hy]
       linarith only [hh]
     · have hh := hg.2.1 r.succ
       change _ - c ^ 2 - U ^ 2 * (k : ℝ) ^ (-(1 : ℝ) / 3) ≤ _ at hh

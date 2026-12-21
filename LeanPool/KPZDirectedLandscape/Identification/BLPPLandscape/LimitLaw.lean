@@ -86,8 +86,8 @@ theorem blpp_limit_slab_independent {Ω : Type*} [MeasurableSpace Ω]
       (∀ i j, i ≠ j → b i ≤ a j ∨ b j ≤ a i) →
       Q.toMeasure.map (fun g i j => g (z i j)) =
         Measure.infinitePi (fun i => Q.toMeasure.map (fun g j => g (z i j))) :=
-    fun ι _ N z a b hat hsb hsep => slab_finite_law_including_empty_blocks Q hstrict N z a b
-      hat hsb hsep
+    fun ι _ N z a b hat hsb hsep =>
+      slab_finite_law_including_empty_blocks Q (fun κ _ => hstrict κ) N z a b hat hsb hsep
   let c : ∀ _ : Fin k, ℝ × ℝ → XD := fun i p => continuumMetricPoint p.1 p.2 (t i) (s i) (hts i)
   have hc : ∀ i, Continuous (c i) := by
     intro i
@@ -95,7 +95,11 @@ theorem blpp_limit_slab_independent {Ω : Type*} [MeasurableSpace Ω]
     apply Continuous.subtype_mk
     apply continuous_pi
     intro j
-    fin_cases j <;> simp <;> fun_prop
+    fin_cases j
+    · exact continuous_fst
+    · exact continuous_snd
+    · exact continuous_const
+    · exact continuous_const
   have hproc := slab_evaluation_process_independent Q hfinite (fun _ : Fin k => ℝ × ℝ) c t s
     (fun _ _ => le_rfl) (fun _ _ => le_rfl) hsep
   exact slab_continuous_fields_independent Q (fun _ : Fin k => ℝ × ℝ)

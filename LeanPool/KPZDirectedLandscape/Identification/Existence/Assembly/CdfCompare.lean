@@ -44,8 +44,13 @@ theorem measureReal_le_of_ae_eventually_mem {X : Type*} [MeasurableSpace X] {ρ 
     (h : ∀ᵐ x ∂ρ, x ∈ A → ∀ᶠ n in atTop, x ∈ B n)
     (hℓ : Tendsto (fun n => ρ.real (B n)) atTop (𝓝 ℓ)) : ρ.real A ≤ ℓ := by
   let C : ℕ → Set X := fun N => ⋂ n ≥ N, B n
-  have hmono : Monotone C := fun N M hNM =>
-    Set.biInter_mono (fun n (hn : n ≥ M) => hNM.trans hn) fun _ _ => subset_rfl
+  have hmono : Monotone C := by
+    intro N M hNM
+    apply Set.biInter_mono
+    · intro n hn
+      exact hNM.trans hn
+    · intro n hn
+      exact subset_rfl
   have hC : Tendsto (fun N => ρ.real (C N)) atTop (𝓝 (ρ.real (⋃ N, C N))) :=
     (ENNReal.tendsto_toReal (measure_ne_top _ _)).comp (tendsto_measure_iUnion_atTop hmono)
   have hA : ρ.real A ≤ ρ.real (⋃ N, C N) := by

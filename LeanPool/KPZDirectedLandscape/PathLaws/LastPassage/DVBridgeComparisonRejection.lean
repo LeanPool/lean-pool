@@ -247,8 +247,9 @@ theorem dv_bridge_channel_grid_exit :
   have hA (v : Fin (2 * k) × Fin ℓ) :
       K (A v) ≤ ENNReal.ofReal (Real.exp (C * U - d * U ^ 6)) := by
     by_cases hv : v.1.val < spliceCut δ (by omega) v.2 h.val.1
-    · exact (measure_mono (fun _ hz => hz.2)).trans
-        (hrow hk t ht hℓ γ hmesh h hg v.2 ⟨v.1, hv⟩)
+    · refine (measure_mono ?_).trans (hrow hk t ht hℓ γ hmesh h hg v.2 ⟨v.1, hv⟩)
+      intro z hz
+      exact hz.2
     · have he : A v = ∅ := Set.eq_empty_iff_forall_notMem.mpr fun _ hz => hv hz.1
       rw [he, measure_empty]
       exact zero_le

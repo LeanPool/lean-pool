@@ -38,8 +38,11 @@ open PathLaws.DL PathLaws.DL.Draft
     have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 j :=
       (continuous_apply j).comp continuous_subtype_val
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
-    fin_cases i <;> simp <;>
-      first | exact hc _ | exact (hc _).add continuous_const
+    fin_cases i
+    · exact hc 0
+    · exact hc 1
+    · exact (hc 2).add continuous_const
+    · exact (hc 3).add continuous_const
 
 /-- The time-shifted field `L(x, s + r; y, t + r)`. -/
 @[expose] def landscapeTimeShift (r : ℝ) (g : C(DirectedLandscapeDomain, ℝ)) :
@@ -61,8 +64,11 @@ open PathLaws.DL PathLaws.DL.Draft
     have hc (j : Fin 4) : Continuous fun u : DirectedLandscapeDomain => u.1 j :=
       (continuous_apply j).comp continuous_subtype_val
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
-    fin_cases i <;> simp <;>
-      first | exact hc _ | exact (hc _).add continuous_const
+    fin_cases i
+    · exact (hc 0).add continuous_const
+    · exact (hc 1).add continuous_const
+    · exact hc 2
+    · exact hc 3
 
 /-- The spatially shifted field `L(x + c, s; y + c, t)`. -/
 @[expose] def landscapeSpatialShift (c : ℝ) (g : C(DirectedLandscapeDomain, ℝ)) :

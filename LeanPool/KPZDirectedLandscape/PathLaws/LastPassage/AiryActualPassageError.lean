@@ -120,11 +120,14 @@ private abbrev center (x : ℝ) (n : ℕ) := 2 * Real.sqrt (2 * rows n * x)
 private abbrev interval (x : ℝ) (hx : 0 < x) : TimeInterval := ⟨(0, x), hx.le⟩
 private theorem mesh_pos (x : ℝ) (hx : 0 < x) (n : ℕ) : 0 < mesh x n :=
   Nat.ceil_pos.mpr (mul_pos hx (Real.rpow_pos_of_pos (by positivity) _))
+private theorem one_lt_rows (n : ℕ) : (1 : ℝ) < (rows n : ℝ) := by
+  dsimp [rows]
+  push_cast
+  linarith only [Nat.cast_nonneg (α := ℝ) n]
+
 private theorem mesh_le (x : ℝ) (hx : 0 < x) (n : ℕ) :
     (mesh x n : ℝ) ≤ (x + 1) * (rows n : ℝ) ^ ((6 : ℝ) / 7) := by
-  have h := Real.one_le_rpow (show 1 ≤ (rows n : ℝ) by dsimp [rows]; push_cast;
-    linarith [Nat.cast_nonneg (α := ℝ) n])
-    (by norm_num : 0 ≤ (6 : ℝ) / 7)
+  have h := Real.one_le_rpow (one_lt_rows n).le (by norm_num : 0 ≤ (6 : ℝ) / 7)
   exact (Nat.ceil_lt_add_one (show 0 ≤ x * (rows n : ℝ) ^ ((6 : ℝ) / 7) by positivity)).le.trans (by
     linarith)
 private def extendSlab {x : ℝ} (hx : 0 < x) (w : C(Slab x, ℝ)) : C(ℝ, ℝ) :=
@@ -231,7 +234,7 @@ private theorem wiener_estimates (x : ℝ) (hx : 0 < x) :
         rw [wienerProfiles, extendSlab_apply]
         have he := forwardIncrementHalfPath_apply 0 (b i.rev.val) (⟨u.1, u.2.1⟩ : ℝ≥0)
         rw [zero_add, hb, sub_zero] at he; exact congrArg (Real.sqrt 2 * ·) he)
-    change (1 < |lastPassage (wienerProfiles x hx n (W n b)) (interval x hx) - center x n|) = _
+    change (1 < |lastPassage (wienerProfiles x hx n (W n b)) (interval x hx) - center x n|) ↔ _
     rw [he]; simp only [center, rows, Nat.cast_add, Nat.cast_ofNat, Nat.cast_one,
       horizontalInterval, interval]
     ring_nf
@@ -243,16 +246,14 @@ private theorem wiener_estimates (x : ℝ) (hx : 0 < x) :
       let ℓ := mesh x n
       let a := oscScale n 1 / Real.sqrt x
       have hl := mesh_pos x hx n
-      have hlog := Real.log_pos (show 1 < (rows n : ℝ) by dsimp [rows]; push_cast;
-        linarith [Nat.cast_nonneg (α := ℝ) n])
+      have hlog := Real.log_pos (one_lt_rows n)
       let U (i : Fin (2 * rows n)) (b : ℕ → C(ℝ, ℝ)) := brownianAffinePath 0 x hx (b i.val)
       have hb := brownian_varianceTwo_regularCell_oscillation_tail Q hl U
         (fun i => brownianAffinePath_isTwoSidedBrownianReal Q _ (hB i.val) 0 x hx) a (by positivity)
       rw [← hW n, map_measureReal_apply (hm n) ((measurableSet_cellBad hx hl _).preimage
         (measurable_wienerSlab x _))]
       refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top ((measure_mono ?_).trans hb)).trans ?_
-      ·
-        rintro b ⟨i, r, u, v, huv⟩
+      · rintro b ⟨i, r, u, v, huv⟩
         have hcell (t : Icc (meshTime x ℓ r.castSucc) (meshTime x ℓ r.succ)) :
             t.val / x ∈ Icc ((r.val : ℝ) / ℓ) ((r.val + 1 : ℝ) / ℓ) := by
           change _ ≤ _ ∧ _ ≤ _
@@ -439,12 +440,13 @@ private theorem mesh_scale (x : ℝ) (hx : 0 < x) (d : ℕ) :
   have hm : 2 ≤ m := by dsimp [m]; push_cast; exact_mod_cast (show 2 ≤ n + 1 by omega)
   have hk : 0 < k := by positivity
   have hkm : k ≤ 2 * m := by dsimp [k, m, rows]; push_cast; linarith
-  have hlog₀ := Real.log_nonneg (show 1 ≤ k by dsimp [k, rows]; push_cast; linarith [Nat.cast_nonneg
-    (α := ℝ) n])
+  have hlog₀ : 0 ≤ Real.log k := Real.log_nonneg (one_lt_rows n).le
   have hlog : Real.log k ≤ 2 * Real.log m := by
     have he : Real.log (m ^ 2) = 2 * Real.log m := by exact Real.log_pow m 2
-    rw [← he]; exact Real.log_le_log hk (by nlinarith [mul_nonneg (by linarith : 0 ≤ m - 2) (by
-      linarith : 0 ≤ m)])
+    rw [← he]
+    apply Real.log_le_log hk
+    have hmprod := mul_nonneg (sub_nonneg.mpr hm) (show 0 ≤ m by linarith)
+    nlinarith only [hkm, hmprod]
   have hmesh := mesh_le x hx n
   have hp : k ^ ((3 : ℝ) / 7) ≤ 2 * m ^ ((3 : ℝ) / 7) := by
     refine (Real.rpow_le_rpow hk.le hkm (by norm_num)).trans ?_
@@ -457,16 +459,19 @@ private theorem mesh_scale (x : ℝ) (hx : 0 < x) (d : ℕ) :
     _ ≤ 8 * ((x + 1) * k ^ ((6 : ℝ) / 7)) * Real.log k ^ 2 *
         (k ^ (-(3 : ℝ) / 7) * Real.log k ^ d) := by gcongr
     _ = 8 * (x + 1) * k ^ ((3 : ℝ) / 7) * Real.log k ^ (d + 2) := by
-      have he : k ^ ((6 : ℝ) / 7) * k ^ (-(3 : ℝ) / 7) = k ^ ((3 : ℝ) / 7) := by rw [← Real.rpow_add
-        hk]; norm_num
+      have he : k ^ ((6 : ℝ) / 7) * k ^ (-(3 : ℝ) / 7) = k ^ ((3 : ℝ) / 7) := by
+        rw [← Real.rpow_add hk]
+        norm_num
       rw [pow_add, ← he]; ring
     _ ≤ 8 * (x + 1) * (2 * m ^ ((3 : ℝ) / 7)) * (2 * Real.log m) ^ (d + 2) := by gcongr
     _ = m ^ ((3 : ℝ) / 7) * Real.log m ^ (d + 2) * C := by rw [mul_pow]; dsimp [C]; ring
     _ ≤ _ := by
       change _ ≤ m ^ ((3 : ℝ) / 7) * Real.log m ^ (d + 3)
       conv_rhs => rw [show d + 3 = (d + 2) + 1 by omega, pow_succ, ← mul_assoc]
-      exact mul_le_mul_of_nonneg_left ((le_max_right ..).trans hn) (mul_nonneg (Real.rpow_nonneg (by
-        linarith) _) (pow_nonneg (Real.log_nonneg (by linarith)) _))
+      have hm₀ : 0 ≤ m := by linarith
+      have hlogm : 0 ≤ Real.log m := Real.log_nonneg (by linarith)
+      exact mul_le_mul_of_nonneg_left ((le_max_right ..).trans hn)
+        (mul_nonneg (Real.rpow_nonneg hm₀ _) (pow_nonneg hlogm _))
 private abbrev linePassage (x : ℝ) (hx : 0 < x) (n : ℕ) (L : LineEnsemble) :=
   lastPassage (fun i : Fin (n + 1) => L i.rev.val) (interval x hx)
 local macro "paddedLaw" : term =>

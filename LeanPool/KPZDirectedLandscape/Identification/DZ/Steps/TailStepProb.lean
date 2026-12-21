@@ -73,7 +73,10 @@ theorem tailStep_good_tails {P : ProbabilityMeasure C(DirectedLandscapeDomain, �
             hbad ⟨fun _ => hgood, fun _ h => absurd h (lt_irrefl _)⟩
       _ = (dovFieldLaw P : Measure Field) (Φ ⁻¹' {C | TailStepColGood ρ s y C}ᶜ) := by
           rw [← Measure.map_apply hΦ hS, ← Measure.map_apply hΦ hS, map_fieldColumn_eq hμ hν hst y]
-      _ ≤ _ := measure_mono fun K hK hgood => hK (tailStepColGood_of_lGood hgood hs hst y)
+      _ ≤ (dovFieldLaw P : Measure Field) {L | ¬ TailStepLGood ρ L} := by
+        apply measure_mono
+        intro K hK
+        exact fun hgood => hK (tailStepColGood_of_lGood hgood hs hst y)
   · set Φ : Field → C(ℝ, ℝ) × C(ℝ, ℝ) :=
       fun K => (fieldColumn s 1 (hst.trans ht1) y K, fieldColumn t 1 ht1 y K)
     have hΦ : Measurable Φ :=
@@ -86,7 +89,10 @@ theorem tailStep_good_tails {P : ProbabilityMeasure C(DirectedLandscapeDomain, �
       _ = (dovFieldLaw P : Measure Field) (Φ ⁻¹' Sᶜ) := by
           rw [← Measure.map_apply hΦ hS, ← Measure.map_apply hΦ hS,
             tailStep_map_columnPair_eq hμ hν hst ht1 y]
-      _ ≤ _ := measure_mono fun K hK hgood => hK (tailStepPairGood_of_lGood hρ hgood hs hst ht1 y b)
+      _ ≤ (dovFieldLaw P : Measure Field) {L | ¬ TailStepLGood ρ L} := by
+        apply measure_mono
+        intro K hK
+        exact fun hgood => hK (tailStepPairGood_of_lGood hρ hgood hs hst ht1 y b)
 
 /-- The localization radii grow at most quadratically in `m` for `Λ = m`, `0 ≤ ρ ≤ m`. -/
 theorem tailStep_radii_le {α y : ℝ} (hα : 0 ≤ α) : ∃ K : ℝ, 1 ≤ K ∧ ∀ m ρ : ℝ, 1 ≤ m → 0 ≤ ρ →

@@ -34,8 +34,9 @@ theorem airySheet_metricComposition {Ω : Type*} [MeasurableSpace Ω]
         μ.toMeasure.map Q = airySheetLawOfScale σ r hr ∧
         ∀ᵐ ω ∂μ.toMeasure, IsAirySheetMetricComposition (S ω) (T ω) (Q ω) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-by exact PathLaws.DL.airySheet_metricComposition_provider μ σ hσ s t hs ht S T hS hT hSlaw hTlaw
-  hind
+by
+  exact PathLaws.DL.airySheet_metricComposition_provider μ σ hσ s t hs ht S T hS hT
+    hSlaw hTlaw hind
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

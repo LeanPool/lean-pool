@@ -47,7 +47,11 @@ open PathLaws.DL PathLaws.DL.Draft
   g.comp ⟨fun y => continuumMetricPoint x y s t h, by
     unfold continuumMetricPoint
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
-    fin_cases i <;> simp <;> fun_prop⟩
+    fin_cases i
+    · exact continuous_const
+    · exact continuous_id
+    · exact continuous_const
+    · exact continuous_const⟩
 
 /-- The column `x ↦ L(x, s; y, t)` of a landscape field. -/
 @[expose] def landscapeColumn (y s t : ℝ) (h : s < t) (g : C(DirectedLandscapeDomain, ℝ)) :
@@ -55,7 +59,11 @@ open PathLaws.DL PathLaws.DL.Draft
   g.comp ⟨fun x => continuumMetricPoint x y s t h, by
     unfold continuumMetricPoint
     refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
-    fin_cases i <;> simp <;> fun_prop⟩
+    fin_cases i
+    · exact continuous_id
+    · exact continuous_const
+    · exact continuous_const
+    · exact continuous_const⟩
 
 /-- The row rescaling of a curve: `y ↦ d^{1/3} A((y - x) d^{-2/3})`. -/
 @[expose] noncomputable def airyRowRescale (d x : ℝ) (A : C(ℝ, ℝ)) : C(ℝ, ℝ) :=

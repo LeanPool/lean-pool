@@ -290,7 +290,7 @@ noncomputable def sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProdu
 /-- The Sobolev graph is closed in the product norm; pinned ZH-E6 §7.5, graph-norm integration in
 (15). -/
 theorem isClosed_sobolevGraph {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [CompleteSpace H] [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
+    [MeasurableSpace Ω] (P : Measure Ω) (W : H → Ω → ℝ)
     (hW : IsIsonormalProcess P W) : IsClosed (sobolevGraph P W hW : Set (Lp ℝ 2 P × Lp H 2 P)) := by
   -- Closedness passes to limits of the two `L²` coordinates.
   apply IsSeqClosed.isClosed

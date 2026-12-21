@@ -289,14 +289,14 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
     (h_clipped_mesh_uniform_two_point_of_tendsto :
       ∀ (o x y : Fin 4 → ℝ) (b : Fin 4 → ℤ) (L p : Fin 4 → ℕ)
     (K : ℤ) (H : ℝ) (F : (Fin 4 → ℝ) → ℝ) (S : Fin 4 → Set ℝ)
-    (hp : ∀ j, p j = 2 ∨ p j = 3)
-    (hb : ∀ j, b j ≤ (p j : ℤ) * K)
-    (hx : (∀ j, (o) j ≤ (x) j ∧ (x) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j)) (hy : (∀ j, (o) j
+    (_hp : ∀ j, p j = 2 ∨ p j = 3)
+    (_hb : ∀ j, b j ≤ (p j : ℤ) * K)
+    (_hx : (∀ j, (o) j ≤ (x) j ∧ (x) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j)) (_hy : (∀ j, (o) j
       ≤ (y) j ∧ (y) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j))
-    (hxS : ∀ j, x j ∈ S j) (hyS : ∀ j, y j ∈ S j)
-    (hclose : ∀ j, |y j - x j| ≤ (2 : ℝ) ^ b j)
-    (hH : 0 ≤ H)
-    (hlim : ∀ (z : Fin 4 → ℝ), (∀ j, (o) j ≤ (z) j ∧ (z) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j)
+    (_hxS : ∀ j, x j ∈ S j) (_hyS : ∀ j, y j ∈ S j)
+    (_hclose : ∀ j, |y j - x j| ≤ (2 : ℝ) ^ b j)
+    (_hH : 0 ≤ H)
+    (_hlim : ∀ (z : Fin 4 → ℝ), (∀ j, (o) j ≤ (z) j ∧ (z) j - (o) j ≤ ((L) j : ℝ) * (2 : ℝ) ^ (b) j)
       →
       (∀ j, z j ∈ S j) → ∀ i : Fin 4,
       Tendsto (fun n : ℕ => F ((fun coordPoint => (o) coordPoint + (2 : ℝ) ^ (b) coordPoint * (((fun
@@ -308,7 +308,7 @@ theorem exists_continuumDyadicExtension_of_edge_bounds_of_deps
       (clippedSubdivisionExponent (((((p)) (coordPoint) : ℤ) * ((K)) - ((b)) (coordPoint)).toNat)
     ((if (coordPoint) = ((i)) then 1 else 2) * ((p)) (coordPoint)) ((n))))))
         atTop (𝓝 (F z)))
-    (he : ∀ (i : Fin 4) (n : ℕ) (j : Fin 4)
+    (_he : ∀ (i : Fin 4) (n : ℕ) (j : Fin 4)
         (v : AnisotropicGridVertex (fun coordWidths => (L) coordWidths * 2 ^
           (clippedSubdivisionExponent (((((p)) (coordWidths) : ℤ) * ((K)) - ((b))
           (coordWidths)).toNat)

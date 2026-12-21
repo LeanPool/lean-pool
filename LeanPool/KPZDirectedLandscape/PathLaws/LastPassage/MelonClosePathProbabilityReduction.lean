@@ -174,7 +174,7 @@ private theorem close_admissible {k : ℕ} {ℓ : ℤ} (a b : TimeInterval)
 `2 N^(-1/3)` is bounded by the physical final-jump tail on the normalized
 later interval. -/
 theorem melon_close_path_finite_probability_bound
-    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (x y₁ y₂ ε : ℝ) (hy : y₁ < y₂) (hε : 0 < ε) (hεx : ε < x) :
     ∀ᶠ k : ℕ in atTop,
       let h : ℝ := 2 * ((k + 2 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3)

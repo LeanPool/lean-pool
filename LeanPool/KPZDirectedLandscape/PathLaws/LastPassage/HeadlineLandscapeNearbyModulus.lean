@@ -337,7 +337,11 @@ private theorem exists_centered_chart (B : CompactModulusDyadicBox) (g : Field) 
     apply Continuous.subtype_mk
     apply continuous_pi
     intro i
-    fin_cases i <;> simp <;> fun_prop
+    fin_cases i
+    · exact continuous_apply (0 : Fin 4)
+    · exact continuous_apply (1 : Fin 4)
+    · exact continuous_apply (2 : Fin 4)
+    · exact continuous_const.max (continuous_apply (3 : Fin 4))
   let F (v : Fin 4 → ℝ) :=
     g (strictTimeDurationHomeomorph.symm (w v)) + (v 0 - v 1) ^ 2 / max B.d₀ (v 3)
   refine ⟨F, ?_, ?_⟩
