@@ -23,9 +23,65 @@ namespace EN.Certificate.ReplayOrbitCoefficients.Generated.UpperRouteBlock346
 
 open ReplayFlagActions.Block346 VerifiedFlagAction
 
+/-- Index the selected batch directly so kernel reduction need not flatten the whole array. -/
+def getFromBatches? {α : Type u} {width : Nat}
+    (last : Array α) : List {batch : Array α // batch.size = width} → Nat → Option α
+  | [], index => last[index]?
+  | batch :: batches, index =>
+      if index < width then batch.val[index]?
+      else getFromBatches? last batches (index - width)
+
+private def flattenBatches {α : Type u} {width : Nat}
+    (batches : List {batch : Array α // batch.size = width}) (last : Array α) : Array α :=
+  ((batches.map Subtype.val) ++ [last]).toArray.flatten
+
+private theorem flattenBatches_cons {α : Type u} {width : Nat}
+    (batch : {batch : Array α // batch.size = width})
+    (batches : List {batch : Array α // batch.size = width}) (last : Array α) :
+    flattenBatches (batch :: batches) last = batch.val ++ flattenBatches batches last := by
+  apply Array.toList_inj.mp
+  simp [flattenBatches]
+
+private theorem getFromBatches?_eq {α : Type u} {width : Nat}
+    (batches : List {batch : Array α // batch.size = width}) (last : Array α) (index : Nat) :
+    getFromBatches? last batches index = (flattenBatches batches last)[index]? := by
+  induction batches generalizing index with
+  | nil =>
+    have equality : flattenBatches ([] : List {batch : Array α // batch.size = width}) last =
+        last := by
+      apply Array.toList_inj.mp
+      simp [flattenBatches]
+    rw [getFromBatches?, equality]
+  | cons batch batches ih =>
+    rw [getFromBatches?, flattenBatches_cons]
+    split
+    · rename_i bound
+      rw [Array.getElem?_append_left (by simpa [batch.property] using bound)]
+    · rename_i bound
+      rw [Array.getElem?_append_right (by simpa [batch.property] using Nat.le_of_not_lt bound),
+        batch.property, ih]
+
+open ReplayGluingRows.Block346 in
+/-- The complete batches of 64 representative pages, in order. -/
+def representativeBatches :
+    List {batch : Array (RepresentativePage block root flagsPresent) // batch.size = 64} :=
+  [⟨pagesFrom0000, rfl⟩, ⟨pagesFrom2048, rfl⟩, ⟨pagesFrom4096, rfl⟩, ⟨pagesFrom6144, rfl⟩,
+    ⟨pagesFrom8192, rfl⟩, ⟨pagesFrom10240, rfl⟩, ⟨pagesFrom12288, rfl⟩]
+
 /-- The serialized patterns appearing in the selected orbit. -/
 def orbitKeys (i : ℕ) : List PatternKey :=
-  (pagedRepresentative 32 representativePages fallbackRepresentative (⟨i, []⟩ : Route 2)).keys
+  let page := (getFromBatches? pagesFrom14336 representativeBatches (i / 32)).getD
+    ⟨#[], #[], Array.map_empty.symm⟩
+  ((page.representatives[i % 32]?).getD fallbackRepresentative).keys
+
+private theorem orbitKeys_eq (i : ℕ) : orbitKeys i =
+    (pagedRepresentative 32 representativePages fallbackRepresentative
+      (⟨i, []⟩ : Route 2)).keys := by
+  have page_eq : getFromBatches? pagesFrom14336 representativeBatches (i / 32) =
+      representativePages[i / 32]? :=
+    getFromBatches?_eq representativeBatches pagesFrom14336 (i / 32)
+  unfold orbitKeys pagedRepresentative
+  rw [page_eq]
 
 /-- Read the route for a cell in the upper-triangular flag calculation. -/
 def upperRoute (i j : Fin 339) : Route 2 := routeAt i j
@@ -36,10 +92,11 @@ def orbit (i j : Fin 339) : ℕ :=
 
 theorem keys_eq (i j : Fin 339) :
     reflectUpperKeys ReplayFlagActions.Block346.keys i j = orbitKeys (orbit i j) := by
+  rw [orbitKeys_eq]
   change (if i ≤ j then ReplayFlagActions.Block346.keys i j else
     ReplayFlagActions.Block346.keys j i) = _
   by_cases h : i ≤ j <;>
-    simp only [orbitKeys, orbit, h, ↓reduceIte,
+    simp only [orbit, h, ↓reduceIte,
       ReplayFlagActions.Block346.keys, upperRoute, pagedRepresentative]
 
 /-- Extract an in-bounds range of coefficient rows using the flag routes. -/
