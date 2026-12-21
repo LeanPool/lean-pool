@@ -29,7 +29,7 @@ open scoped BigOperators
 namespace KPZDirectedLandscape.TASEP
 
 open Classical in
-private theorem conditional_det_restrict_one_sub {β γ : Type*} [Fintype β] [Fintype γ]
+private theorem conditional_det_restrict_one_sub {β γ : Type*}
     [DecidableEq β] [DecidableEq γ] (M : Matrix (β ⊕ γ) (β ⊕ γ) ℝ) (A : Finset γ) :
     ((1 - M).submatrix (fun a : A => Sum.inr a.val) (fun a : A => Sum.inr a.val)).det =
       ∑ B ∈ A.powerset, (-1 : ℝ) ^ B.card *

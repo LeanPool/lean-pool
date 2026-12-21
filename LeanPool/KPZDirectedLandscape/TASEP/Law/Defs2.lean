@@ -55,8 +55,9 @@ theorem law_label_vector_singleton {N k : ℕ} (hN : 0 < N) (labels : Fin k → 
     (Measure.pi fun _ : Fin k => attemptLabelMeasure N) {labels} =
       ((N : ℝ≥0∞)⁻¹) ^ k := by
   let _ : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
-  simp only [Measure.pi_singleton, attemptLabelMeasure,
-    Measure.uniformOfFinset_apply_singleton_of_mem (Finset.mem_univ _),
+  change (Measure.pi fun _ : Fin k => attemptLabelMeasure N) {labels} = _
+  rw [Measure.pi_singleton]
+  simp only [attemptLabelMeasure, Measure.uniformOfFinset_apply_singleton_of_mem (Finset.mem_univ _),
     Fintype.card_fin, Finset.prod_const, Finset.card_univ]
 
 end KPZDirectedLandscape.TASEP

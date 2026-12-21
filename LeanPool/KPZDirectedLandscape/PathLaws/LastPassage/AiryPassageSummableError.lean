@@ -146,9 +146,9 @@ theorem airy_passage_finite_prefix {Ω : Type*} [MeasurableSpace Ω]
   let f : ℕ → ENNReal := fun n => μ n (E n)
   let g : ℕ → ENNReal := fun n => μ n (F n)
   have hsplitf : (∑ i ∈ Finset.range N, f i) + (∑' i, f (i + N)) = ∑' i, f i :=
-    (ENNReal.summable : Summable (fun i => f (i + N))).sum_add_tsum_nat_add'
+    (CompleteLattice.summable : Summable (fun i => f (i + N))).sum_add_tsum_nat_add'
   have hsplitg : (∑ i ∈ Finset.range N, g i) + (∑' i, g (i + N)) = ∑' i, g i :=
-    (ENNReal.summable : Summable (fun i => g (i + N))).sum_add_tsum_nat_add'
+    (CompleteLattice.summable : Summable (fun i => g (i + N))).sum_add_tsum_nat_add'
   have hprefix : (∑ i ∈ Finset.range N, f i) ≤ (N : ENNReal) := by
     calc
       _ ≤ ∑ _i ∈ Finset.range N, (1 : ENNReal) := by

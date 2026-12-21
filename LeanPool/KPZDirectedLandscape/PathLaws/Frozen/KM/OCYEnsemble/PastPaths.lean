@@ -10,6 +10,9 @@ module
 
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.PositiveTime
 
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+
 /-! # Past paths -/
 
 @[expose] public section

@@ -117,7 +117,7 @@ private theorem integral_functional (τ : ι → ℝ≥0) (α : ι → ℝ) :
 /-- The finite-dimensional Cameron–Martin identity: for evaluations at finitely many times
 `σ s`, tilting by `exp (L - E / 2)` equals shifting by `h`. -/
 theorem dau24_lintegral_eval_tilt (τ : ι → ℝ≥0) (α : ι → ℝ)
-    {S : Type*} [Fintype S] (σ : S → ℝ≥0) (g : (S → ℝ) → ℝ≥0∞) (hg : Measurable g) :
+    {S : Type*} [Finite S] (σ : S → ℝ≥0) (g : (S → ℝ) → ℝ≥0∞) (hg : Measurable g) :
     (∫⁻ w, g (fun s => w (σ s)) *
         ENNReal.ofReal (Real.exp (dau24CMFunctional τ α w - dau24CMEnergy τ α / 2))
         ∂(standardWienerPathLaw : Measure C(ℝ≥0, ℝ))) =
@@ -127,6 +127,7 @@ theorem dau24_lintegral_eval_tilt (τ : ι → ℝ≥0) (α : ι → ℝ)
   set P := (standardWienerPathLaw : Measure C(ℝ≥0, ℝ))
   set L := dau24CMFunctional τ α
   set E := dau24CMEnergy τ α
+  let : Fintype S := Fintype.ofFinite S
   have hE : 0 ≤ E := by
     have := variance_nonneg (dau24CMFunctional τ α) P
     rwa [variance_functional] at this

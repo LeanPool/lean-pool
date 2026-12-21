@@ -162,7 +162,7 @@ theorem bridge_scaled_eval {ι : Type*} [Finite ι]
     rfl
   · rw [covariance_add_const_left, covariance_add_const_right,
       covariance_const_mul_left, covariance_const_mul_right, hZ.2.2]
-    ring
+    · ring
     · exact ((hLp j).integrable (by simp)).const_mul c
     · exact ((hLp i).integrable (by simp)).const_mul c
 

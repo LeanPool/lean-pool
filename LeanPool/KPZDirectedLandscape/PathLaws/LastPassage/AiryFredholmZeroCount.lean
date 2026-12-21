@@ -66,13 +66,13 @@ theorem fredholm_zero_count_of_pgf {X : Type*} [MeasurableSpace X]
         |K x y| * (1 - z n) ≤ |K x y| * 1 := mul_le_mul_of_nonneg_left (by linarith [hzpos n])
           (abs_nonneg _)
         _ ≤ C * w x * w y := by simpa using hbound x y
-    · simpa [Kn, Set.indicator_of_notMem hy] using (show 0 ≤ C * w x * w y from mul_nonneg
-      (mul_nonneg hC (hwpos x).le) (hwpos y).le)
+    · have hnonneg : 0 ≤ C * w x * w y := mul_nonneg (mul_nonneg hC (hwpos x).le) (hwpos y).le
+      simpa [Kn, Set.indicator_of_notMem hy] using hnonneg
   have hlim : ∀ x y, Tendsto (fun n => Kn n x y) atTop (𝓝 (L x y)) := by
     intro x y
     by_cases hy : y ∈ A
-    · simpa [Kn, L, Set.indicator_of_mem hy] using (tendsto_const_nhds (x := K x y)).mul
-      ((tendsto_const_nhds (x := (1 : ℝ))).sub hzt)
+    · simpa [Kn, L, Set.indicator_of_mem hy] using
+        ((tendsto_const_nhds (x := K x y)).mul ((tendsto_const_nhds (x := (1 : ℝ))).sub hzt))
     · simp [Kn, L, Set.indicator_of_notMem hy]
   -- The limiting one-sided mask retains the envelope, so the series converges.
   have hf := (tendsto_fredholm_expansion μ Kn L hKn hL w hwpos hwm hw C hC

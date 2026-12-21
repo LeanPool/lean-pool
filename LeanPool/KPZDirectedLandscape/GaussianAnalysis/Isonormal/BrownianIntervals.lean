@@ -107,7 +107,7 @@ theorem finite_brownian_interval_laws_provider
     (hindep : IndepFun
       (fun ω (t : ℝ≥0) => B ω (t : ℝ))
       (fun ω (t : ℝ≥0) => B ω (-(t : ℝ))) P)
-    {ι : Type*} [Fintype ι] (a b : ι → ℝ) :
+    {ι : Type*} [Finite ι] (a b : ι → ℝ) :
     HasGaussianLaw (fun ω i => B ω (b i) - B ω (a i)) P ∧
     (∀ i, Integrable (fun ω => B ω (b i) - B ω (a i)) P ∧
       (∫ ω, B ω (b i) - B ω (a i) ∂P) = 0) ∧
@@ -118,6 +118,7 @@ theorem finite_brownian_interval_laws_provider
         (B ω (b j) - B ω (a j)) ∂P) =
         inner ℝ (orientedIntervalTest (b i) - orientedIntervalTest (a i))
           (orientedIntervalTest (b j) - orientedIntervalTest (a j)) := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   have : IsProbabilityMeasure P := hpos.isGaussianProcess.isProbabilityMeasure
   have hm := memLp_twoSided_eval P B hpos hneg
@@ -311,7 +312,7 @@ theorem indepFun_of_measurable_completed_comap_provider
   obtain ⟨v, hv, rfl⟩ := MeasurableSpace.measurableSet_comap.mp hu
   -- Null changes preserve both the event probability and its intersection with X.
   have hinter : (Z ⁻¹' s ∩ X ⁻¹' t) =ᵐ[P] (Y ⁻¹' v ∩ X ⁻¹' t) :=
-    heq.inter (Filter.EventuallyEq.refl _ _)
+    heq.inter (by rfl)
   rw [measure_congr hinter, measure_congr heq]
   exact hYX.measure_inter_preimage_eq_mul v t hv ht
 

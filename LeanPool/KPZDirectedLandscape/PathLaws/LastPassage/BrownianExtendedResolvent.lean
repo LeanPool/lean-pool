@@ -52,7 +52,7 @@ theorem extendedKernel_resolvent_step {X V : Type*} [Fintype X] [DecidableEq X]
     Matrix.mul_assoc, Matrix.sub_mul, Matrix.one_mul]
 
 /-- Left contracting the resolvent equation at the first time gives the
-initial mask, including its own time term, using `Finset.Ioc_insert_left`. -/
+initial mask, including its own time term, using `Finset.insert_left_Ioc`. -/
 theorem extendedKernel_resolvent_contract {X V : Type*}
     [Fintype X] [DecidableEq X] (last : ℕ)
     (P : ℕ → ℕ → Matrix X X ℝ) (D : ℕ → Matrix X X ℝ)
@@ -68,7 +68,7 @@ theorem extendedKernel_resolvent_contract {X V : Type*}
     refine Finset.sum_congr rfl fun j hj => ?_
     rw [hB j hj]
     simp only [Matrix.mul_assoc]
-  rw [← Finset.Ioc_insert_left (Nat.zero_le last), Finset.sum_insert (by simp), hsum,
+  rw [← Finset.insert_left_Ioc (Nat.zero_le last), Finset.sum_insert (by simp), hsum,
     sub_add_eq_sub_sub_swap, ← Matrix.mul_sub, ← hY, Matrix.mul_sub, Matrix.mul_one,
     Matrix.sub_mul, Matrix.mul_assoc]
 

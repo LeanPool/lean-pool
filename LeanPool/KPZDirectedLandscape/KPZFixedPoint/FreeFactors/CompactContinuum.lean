@@ -77,10 +77,11 @@ theorem packedFactors_airy_continuous (r : TASEP.Positive) :
   have hD : 0 < D := div_pos (by linarith only [hX]) r.property
   have hd : r.val * D = X + 1 := by dsimp [D]; field_simp [r.property.ne']
   have hdecay : X < r.val * D := by rw [hd]; linarith
+  have hXp : |p.1| < X := by
+    dsimp [X]
+    linarith
   have hnX : ∀ᶠ q : HitPoint in 𝓝 p, |q.1| ≤ X :=
-    (continuous_fst.abs.continuousAt.eventually_lt_const (show |p.1| < X by dsimp [X];
-      linarith)).mono
-      fun _ h => h.le
+    (continuous_fst.abs.continuousAt.eventually_lt_const hXp).mono fun _ h => h.le
   have hnZ : ∀ᶠ q : HitPoint in 𝓝 p, |q.2.1 - q.2.2| ≤ Z :=
     ((continuous_fst.comp continuous_snd).sub (continuous_snd.comp continuous_snd)).abs.continuousAt
       |>.eventually_le_const (show |p.2.1 - p.2.2| < Z by dsimp [Z]; linarith)

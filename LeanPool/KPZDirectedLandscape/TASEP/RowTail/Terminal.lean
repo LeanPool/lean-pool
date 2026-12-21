@@ -52,7 +52,7 @@ private theorem rowTail_rev_sign (N : ℕ) :
         omega
     have hs := congrArg Equiv.Perm.sign hperm
     rw [map_mul, sign_finRotate, Equiv.Perm.decomposeFin.symm_sign] at hs
-    simp only [Nat.succ_sub_one, if_true, one_mul] at hs
+    simp only [Nat.succ_sub_one, ite_true, one_mul] at hs
     rw [Fin.prod_univ_castSucc, Fin.val_last, mul_comm]
     change _ = (-1 : ℤˣ) ^ N * (∏ j : Fin N, (-1 : ℤˣ) ^ j.val)
     rw [← ih]

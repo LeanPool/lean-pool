@@ -266,8 +266,8 @@ theorem integral_brownianIntegralL2_provider
     refine denseRange_elementaryDomainInclusion.induction_on
       (p := fun v : elementaryIntegralDomain ℱ T P =>
         inner ℝ (brownianIntegralL2 hB i u v) one = (0 : ℝ)) g ?_ ?_
-    · exact isClosed_eq ((brownianIntegralL2 hB i u).continuous.inner (𝕜 := ℝ) continuous_const)
-      continuous_const
+    · exact isClosed_eq
+        ((brownianIntegralL2 hB i u).continuous.inner (𝕜 := ℝ) continuous_const) continuous_const
     intro v
     rw [hconvert]
     calc

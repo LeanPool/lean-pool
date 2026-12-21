@@ -25,8 +25,9 @@ theorem packedHitTail_geometric_sum {a : ℝ} (ha : 0 < a) :
     (∑' N : ℕ, ENNReal.ofReal (Real.exp (-a * N))) < ∞ := by
   have h : Real.exp (-a) < 1 := Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr ha)
   simp_rw [mul_comm (-a), Real.exp_nat_mul, ENNReal.ofReal_pow (Real.exp_nonneg (-a))]
-  exact tsum_geometric_lt_top.mpr (by rw [← ENNReal.ofReal_one]; exact (ENNReal.ofReal_lt_ofReal_iff
-    (by norm_num)).mpr h)
+  apply tsum_geometric_lt_top.mpr
+  rw [← ENNReal.ofReal_one]
+  exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr h
 
 private theorem packedHitTail_square {c δ L l t : ℝ}
     (hc : 0 < c) (hδ : 0 < δ) (hL : 0 < L)
@@ -61,7 +62,7 @@ theorem packedHitTail_exponential_shells {Ω : Type*} [MeasurableSpace Ω] (μ :
   have hpoint (w : Ω) : ENNReal.ofReal (Real.exp (θ * M w)) ≤ ∑' N, f N w := by
     let N := ⌊M w⌋₊
     have hw : w ∈ A N := Nat.floor_le (hM0 w)
-    refine le_trans ?_ (ENNReal.le_tsum N)
+    refine le_trans ?_ (le_tsum _ N)
     rw [show f N w = _ from indicator_of_mem hw _]
     exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr
       (mul_le_mul_of_nonneg_left (Nat.lt_floor_add_one (M w)).le hθ.le))
@@ -72,6 +73,7 @@ theorem packedHitTail_exponential_shells {Ω : Type*} [MeasurableSpace Ω] (μ :
         ENNReal.ofReal (Real.exp (-θ * N)) := by
       apply tsum_le_tsum
       intro N
+      change (∫⁻ w, f N w ∂μ) ≤ _
       rw [show (∫⁻ w, f N w ∂μ) =
           ENNReal.ofReal (Real.exp (θ * ((N : ℝ) + 1))) * μ (A N) from
         lintegral_indicator_const (hA N) _]

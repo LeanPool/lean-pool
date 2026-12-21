@@ -253,12 +253,13 @@ private theorem independent_ordered_increments {Ω : Type*} [MeasurableSpace Ω]
   simpa only [ha, hb] using (hX.nat ht).precomp he
 
 -- Independent vectors of independent coordinates give independent coordinate pairs.
-private theorem independent_increment_pairs {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
+private theorem independent_increment_pairs {Ω ι : Type*} [MeasurableSpace Ω] [Finite ι]
     {P : Measure Ω} [IsProbabilityMeasure P] {A B : ι → Ω → ℝ}
     (hA : ∀ i, Measurable (A i)) (hB : ∀ i, Measurable (B i))
     (hiA : iIndepFun A P) (hiB : iIndepFun B P)
     (hAB : IndepFun (fun ω i => A i ω) (fun ω i => B i ω) P) :
     iIndepFun (fun i ω => (A i ω, B i ω)) P := by
+  let : Fintype ι := Fintype.ofFinite ι
   let F (ω : Ω) (i : ι) := (A i ω, B i ω)
   let e := MeasurableEquiv.arrowProdEquivProdArrow ℝ ℝ ι
   have hm (i : ι) : Measurable (fun ω => F ω i) := (hA i).prodMk (hB i)

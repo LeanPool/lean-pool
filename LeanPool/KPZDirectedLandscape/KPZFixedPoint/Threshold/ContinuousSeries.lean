@@ -112,7 +112,8 @@ theorem continuous_mqrCdf_thresholds_of_inputs
   have hlim : Tendsto (fun t => detOneSub (K t)) (𝓝 b) (𝓝 (detOneSub (K b))) := by
     refine tendsto_detOneSub_of_bound (K := K) (s := {x | x.2 ≠ b x.1}) hp hq hpq
       (Eventually.of_forall fun t => taggedThresholdKernel_bound (hle t) hp hq
-        (hbound h le_rfl hwedge)) (by simpa only [Set.mem_ofPred_eq] using ae_ne_taggedThresholdFace a b) ?_
+        (hbound h le_rfl hwedge))
+      (by simpa only [Set.mem_ofPred_eq] using ae_ne_taggedThresholdFace a b) ?_
     intro x hx y hy
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [hnear, eventually_taggedThresholdWeight_eq hx,

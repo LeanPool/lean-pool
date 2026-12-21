@@ -205,8 +205,7 @@ theorem disjointFamilyLastPassage_variational_split {n a b : ℕ} {ℓ : ℤ}
     unfold disjointFamilyLastPassage
     apply csSup_le
     · exact ⟨_, ⟨t₀, rfl⟩⟩
-    ·
-      rintro _ ⟨t, rfl⟩
+    · rintro _ ⟨t, rfl⟩
       obtain ⟨z, l, r, ht⟩ := disjointFamilyLength_split f xy h t
       rw [ht]
       calc

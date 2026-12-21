@@ -45,7 +45,7 @@ theorem integrable_curve_eval_of_stationary (μ : Measure C(ℝ, ℝ)) (t : ℝ)
   simpa only [Function.comp_def, curveTimeShift, ContinuousMap.coe_comp,
     ContinuousMap.coe_mk, zero_add] using ht.integrable_comp_of_integrable h0
 
- /-- Stationarity gives the integrable signed marginal and preserves its mean;
+/-- Stationarity gives the integrable signed marginal and preserves its mean;
 this is the one-time law used in DOV P:uniq-sheet. -/
 theorem signed_curve_eval_of_stationary (μ : Measure C(ℝ, ℝ)) (t : ℝ)
     (ht : MeasurePreserving (curveTimeShift t) μ μ)
@@ -65,7 +65,7 @@ theorem signed_curve_eval_of_stationary (μ : Measure C(ℝ, ℝ)) (t : ℝ)
   simpa only [curveTimeShift, ContinuousMap.coe_comp, ContinuousMap.coe_mk, Function.comp_apply,
     zero_add] using hm.symm
 
- /-- Stationary curves have an integrable joint evaluation on a unit time block,
+/-- Stationary curves have an integrable joint evaluation on a unit time block,
 the Fubini input used in DOV P:uniq-sheet. -/
 theorem integrable_curve_eval_unit_prod (μ : Measure C(ℝ, ℝ))
     [IsProbabilityMeasure μ]
@@ -94,7 +94,7 @@ theorem integrable_curve_eval_unit_prod (μ : Measure C(ℝ, ℝ))
     simp_rw [heq]
     exact integrable_const _
 
- /-- The forward unit-block observable is integrable and has the time-zero mean;
+/-- The forward unit-block observable is integrable and has the time-zero mean;
 this is the Fubini step in DOV P:uniq-sheet. -/
 theorem forward_curve_block_integrable_mean (μ : Measure C(ℝ, ℝ))
     [IsProbabilityMeasure μ]
@@ -116,7 +116,7 @@ theorem forward_curve_block_integrable_mean (μ : Measure C(ℝ, ℝ))
   simp_rw [(signed_curve_eval_of_stationary μ _ (hstat _) h0).2]
   simp
 
- /-- The backward unit-block observable is integrable and has the time-zero mean;
+/-- The backward unit-block observable is integrable and has the time-zero mean;
 this is the backward Fubini step in DOV P:uniq-sheet. -/
 theorem backward_curve_block_integrable_mean (μ : Measure C(ℝ, ℝ))
     [IsProbabilityMeasure μ]
@@ -143,7 +143,7 @@ theorem backward_curve_block_integrable_mean (μ : Measure C(ℝ, ℝ))
   rw [(hstat (-1)).map_eq] at hm
   exact hm.symm.trans hF.2
 
- /-- Under ergodicity the accepted pointwise Cesàro theorem converges to the
+/-- Under ergodicity the accepted pointwise Cesàro theorem converges to the
 integral; this is the ergodic step used in DOV P:uniq-sheet. -/
 theorem tendsto_cesaro_of_ergodic {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ] (T : Ω → Ω) (hT : Ergodic T μ)
@@ -224,7 +224,7 @@ private theorem curve_block_sums (f : C(ℝ, ℝ)) (N : ℕ) :
   simpa only [g, ContinuousMap.coe_comp, ContinuousMap.coe_mk, Function.comp_apply, neg_zero] using
     (intervalIntegral.integral_comp_neg (f := f) (a := (0 : ℝ)) (b := (N : ℝ)))
 
- /-- The symmetric time average of a stationary continuous curve converges
+/-- The symmetric time average of a stationary continuous curve converges
 almost surely to its time-zero mean when both unit shifts are ergodic. This
 is the ergodic-average step in DOV P:uniq-sheet; in the intended application
 μ is the stationary law of the detrended Airy top row, whose ergodicity remains

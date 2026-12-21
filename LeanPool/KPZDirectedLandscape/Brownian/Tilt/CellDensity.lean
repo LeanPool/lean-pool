@@ -8,6 +8,8 @@ module
 
 /- Modified by Lean Pool contributors when importing this project. -/
 
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
 import LeanPool.KPZDirectedLandscape.Brownian.Grid.Gaussian
 import LeanPool.KPZDirectedLandscape.Brownian.Fdd.Increment
 import LeanPool.KPZDirectedLandscape.FieldProbability.Evaluation.LawExt

@@ -36,8 +36,8 @@ theorem close_gap_mixed_difference_bound {a c C : ℝ} {K K₁ K₁₂ : ℝ →
       |K₁ u z - K₁ u w| ≤ C * |z - w| := by
     simpa only [Real.norm_eq_abs] using
       (Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
-        (fun v hv => h₁₂ u hu v hv) (fun v hv => by simpa only [Real.norm_eq_abs] using hbound u hu
-          v hv)
+        (fun v hv => h₁₂ u hu v hv) (fun v hv => by
+          simpa only [Real.norm_eq_abs] using hbound u hu v hv)
         (convex_Icc a c) hw hz)
   -- Apply the first-variable estimate to the difference of the two sections.
   have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
@@ -66,8 +66,8 @@ theorem paired_close_gap_transformed_entries {n : ℕ} {a c b δ : ℝ}
       HasDerivWithinAt (fun t => K u t) (K₂ u v) (Set.Icc a c) v)
     (h₁₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c,
       HasDerivWithinAt (fun t => K₁ u t) (K₁₂ u v) (Set.Icc a c) v)
-    (hb₁ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁ u v| ≤ b^2)
-    (hb₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₂ u v| ≤ b^2)
+    (hb₁ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁ u v| ≤ b ^ 2)
+    (hb₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₂ u v| ≤ b ^ 2)
     (hb₁₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁₂ u v| ≤ b ^ 3) :
     ∀ p q, |(Matrix.blockDiagonal (fun _ : Fin n => closeGapTransform b δ) *
       pairedKernelMatrix x y K *
@@ -75,21 +75,21 @@ theorem paired_close_gap_transformed_entries {n : ℕ} {a c b δ : ℝ}
   intro ⟨r, i⟩ ⟨s, j⟩
   -- Apply the one-variable mean-value estimate to each section.
   have hfirst (v : ℝ) (hv : v ∈ Set.Icc a c) :
-      |K (x i) v - K (y i) v| ≤ b^2 * δ := by
+      |K (x i) v - K (y i) v| ≤ b ^ 2 * δ := by
     have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
       (fun u hu => h₁ u hu v hv)
       (fun u hu => by simpa only [Real.norm_eq_abs] using hb₁ u hu v hv)
       (convex_Icc a c) (hy i) (hx i)
-    have h' : |K (x i) v - K (y i) v| ≤ b^2 * |x i - y i| := by
+    have h' : |K (x i) v - K (y i) v| ≤ b ^ 2 * |x i - y i| := by
       simpa only [Real.norm_eq_abs] using h
     exact h'.trans (mul_le_mul_of_nonneg_left (hclose i) (sq_nonneg b))
   have hsecond (u : ℝ) (hu : u ∈ Set.Icc a c) :
-      |K u (x j) - K u (y j)| ≤ b^2 * δ := by
+      |K u (x j) - K u (y j)| ≤ b ^ 2 * δ := by
     have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
       (fun v hv => h₂ u hu v hv)
       (fun v hv => by simpa only [Real.norm_eq_abs] using hb₂ u hu v hv)
       (convex_Icc a c) (hy j) (hx j)
-    have h' : |K u (x j) - K u (y j)| ≤ b^2 * |x j - y j| := by
+    have h' : |K u (x j) - K u (y j)| ≤ b ^ 2 * |x j - y j| := by
       simpa only [Real.norm_eq_abs] using h
     exact h'.trans (mul_le_mul_of_nonneg_left (hclose j) (sq_nonneg b))
   -- Apply the mean-value estimate twice to the mixed difference.
@@ -173,8 +173,8 @@ theorem paired_close_gap_kernel_det_bound {n : ℕ} {a c b δ : ℝ}
       HasDerivWithinAt (fun t => K u t) (K₂ u v) (Set.Icc a c) v)
     (h₁₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c,
       HasDerivWithinAt (fun t => K₁ u t) (K₁₂ u v) (Set.Icc a c) v)
-    (hb₁ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁ u v| ≤ b^2)
-    (hb₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₂ u v| ≤ b^2)
+    (hb₁ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁ u v| ≤ b ^ 2)
+    (hb₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₂ u v| ≤ b ^ 2)
     (hb₁₂ : ∀ u ∈ Set.Icc a c, ∀ v ∈ Set.Icc a c, |K₁₂ u v| ≤ b ^ 3) :
     |(pairedKernelMatrix x y K).det| ≤
       (b * δ) ^ (2 * n) * (Real.sqrt (2 * n) * b) ^ (2 * n) := by

@@ -34,9 +34,8 @@ private theorem outwardSite_injective {n : ℕ} (k : Fin (n + 1)) :
   intro i j h
   apply Fin.ext
   unfold outwardSite at h
-  split_ifs at h <;> have he := congrArg Fin.val h <;> simp only [Fin.val_castSucc, Fin.val_succ] at
-    he <;>
-    omega
+  split_ifs at h <;> have he := congrArg Fin.val h <;>
+    simp only [Fin.val_castSucc, Fin.val_succ] at he <;> omega
 
 private theorem adjacent_sums {J : Finset ℝ} {n : ℕ} (e : Fin (n + 1) ≃o J)
     (k : Fin (n + 1)) (i : Fin n) {R : Type*} [AddCommMonoid R] (w : J → R) :

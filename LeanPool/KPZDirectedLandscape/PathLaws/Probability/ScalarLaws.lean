@@ -424,7 +424,6 @@ theorem eq_prod_pi_of_compact_weighted_coordinate_laws_provider
     · rw [Measure.map_apply measurable_snd MeasurableSet.univ, preimage_univ,
         Measure.restrict_apply_univ, smul_apply, measure_univ, smul_eq_mul, mul_one,
         Measure.map_apply measurable_fst hA]
-
   have he := congrArg (fun ρ => ρ B) hs
   rw [Measure.map_apply measurable_snd hB,
     Measure.restrict_apply (measurable_snd hB), smul_apply, smul_eq_mul] at he

@@ -11,8 +11,6 @@ module
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.InputPaths
 public import LeanPool.KPZDirectedLandscape.PathLaws.Frozen.KM.OCYEnsemble.EnsemblePaths
 
-import Mathlib.Tactic.FunProp
-
 /-! # Positive restriction -/
 
 @[expose] public section
@@ -20,7 +18,8 @@ import Mathlib.Tactic.FunProp
 namespace PathLaws.Polymer.OCY
 
 def positiveRestriction (N : ℕ) (w : InputPaths N) : EnsemblePaths N :=
-  fun i => ⟨fun t => w i ⟨t.1, t.2.le⟩, by fun_prop⟩
+  fun i => ⟨fun t => w i ⟨t.1, t.2.le⟩,
+    (w i).continuous.comp (continuous_subtype_val.subtype_mk _)⟩
 
 end PathLaws.Polymer.OCY
 

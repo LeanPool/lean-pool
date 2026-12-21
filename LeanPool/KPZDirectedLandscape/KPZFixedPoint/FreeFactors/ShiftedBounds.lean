@@ -50,8 +50,10 @@ private theorem packedFactors_shifted_entries {k m : ℕ} (h : TASEP.PackedWedge
   let B' := B + 2
   obtain ⟨K, hK, hbox⟩ := packedFactors_phase_box h r ξ b |B'| 0 (abs_nonneg _) le_rfl
   let A := 2 + 6 * (K + 1) / r.val
-  have hA : 1 < A := by dsimp [A]; linarith only [div_pos (by positivity : 0 < 6 * (K + 1))
-    r.property]
+  have hA : 1 < A := by
+    dsimp [A]
+    have h := div_pos (by positivity : 0 < 6 * (K + 1)) r.property
+    linarith only [h]
   refine ⟨A, hA, ?_⟩
   intro aF aB haF haB
   have hF : 0 < aF := (zero_lt_one.trans hA).trans_le haF

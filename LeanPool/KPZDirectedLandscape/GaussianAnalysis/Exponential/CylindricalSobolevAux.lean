@@ -96,16 +96,16 @@ theorem tendsto_eLpNorm_two_of_dominated {Ω E : Type*} [MeasurableSpace Ω]
   have ht : Tendsto (fun n => ∫⁻ s, ‖f n s‖ₑ ^ (2 : ℝ) ∂P) atTop (𝓝 0) := by
     have hpoint : ∀ᵐ s ∂P, Tendsto (fun n => ‖f n s‖ₑ ^ (2 : ℝ)) atTop (𝓝 0) := by
       filter_upwards [hz] with s hs
-      simpa only [enorm_zero, ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)] using
-        hs.enorm.ennrpow_const (2 : ℝ)
+      simpa only [eNorm_zero, ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)] using
+        hs.eNorm.ennrpow_const (2 : ℝ)
     simpa only [lintegral_zero] using tendsto_lintegral_of_dominated_convergence'
       (f := fun _ => 0)
       (fun s => ‖G s‖ₑ ^ (2 : ℝ))
-      (fun n => (hm n).enorm.pow_const 2)
+      (fun n => (hm n).eNorm.pow_const 2)
       (fun n => (hb n).mono fun s hs =>
-        ENNReal.rpow_le_rpow (enorm_le_iff_norm_le.mpr hs) (by norm_num))
+        ENNReal.rpow_le_rpow (eNorm_le_iff_norm_le.mpr hs) (by norm_num))
       (by simpa only [ENNReal.toReal_ofNat] using
-        (lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top
+        (lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
           (by norm_num : (2 : ℝ≥0∞) ≠ 0) ENNReal.ofNat_ne_top hG).ne)
       hpoint
   have hroot := ht.ennrpow_const (1 / 2 : ℝ)

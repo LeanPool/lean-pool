@@ -9,6 +9,7 @@ module
 /- Modified by Lean Pool contributors when importing this project. -/
 
 public import LeanPool.KPZDirectedLandscape.PathLaws.LastPassage.ContinuumLandscapeGlobalParabolicBound
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 
 /-! # Headline landscape distant seam -/
 

@@ -36,7 +36,6 @@ theorem exists_common_binary_continuity_code
         (∀ i < k, encode y i = encode x i) → dist x y < ε) ∧
       InjOn encode A := by
   classical
-
   -- Put `P` and all the `Q n` in one countable family.
   let μ : ℕ → ProbabilityMeasure S
     | 0 => P
@@ -46,11 +45,9 @@ theorem exists_common_binary_continuity_code
     simpa [μ] using hν 0
   have hQν (n : ℕ) : (Q n : Measure S) ≪ (ν : Measure S) := by
     simpa [μ] using hν (n + 1)
-
   -- Common nested continuity labels for the constant sequence `ν, ν, ...`.
   obtain ⟨d, ℓ, hℓmeas, hℓfrontier, hℓshrink⟩ :=
     exists_nested_continuity_labels (P := ν) (Q := fun _ : ℕ => ν) tendsto_const_nhds
-
   let Sh : S → Prop := fun x =>
     ∀ ε : ℝ, 0 < ε → ∃ m : ℕ, ∀ y : S,
       (∀ i : Fin (m+1), ℓ i.val y = ℓ i.val x) → dist x y < ε
@@ -62,13 +59,11 @@ theorem exists_common_binary_continuity_code
         (eventually_lt_nhds hε)
     obtain ⟨m, hm, hmε⟩ := (hx.and hp).exists
     exact ⟨m, fun y hy => lt_trans (hm y hy) hmε⟩
-
   -- Replace the reference-a.e. shrinking set by a measurable conull set.
   have hbad : (ν : Measure S) {x | ¬Sh x} = 0 := ae_iff.mp hshrink
   obtain ⟨N, hbadN, hNmeas, hNν⟩ :=
     exists_measurable_superset_of_null hbad
   let A : Set S := Nᶜ
-
   have hAmeas : MeasurableSet A := by
     simpa [A] using hNmeas.compl
   have hAν : ∀ᵐ x ∂(ν : Measure S), x ∈ A := by
@@ -92,23 +87,19 @@ theorem exists_common_binary_continuity_code
       rw [← hNu]
       exact hNν
     simp at hzero
-
   have hPA : ∀ᵐ x ∂(P : Measure S), x ∈ A :=
     ae_iff.mpr (hPν (ae_iff.mp hAν))
   have hQA : ∀ n, ∀ᵐ x ∂(Q n : Measure S), x ∈ A := by
     intro n
     exact ae_iff.mpr (hQν n (ae_iff.mp hAν))
-
   -- Put the coordinates `(k, j)` at their distinct `Encodable.encode` indices.
   let b : S → ℕ → Bool := fun x n =>
     match Encodable.decode (α := Σ k, Fin (d k)) n with
     | some q => ℓ q.1 x q.2
     | none => false
-
   have hbit_meas (k : ℕ) (j : Fin (d k)) :
       Measurable (fun x : S => ℓ k x j) :=
     (measurable_pi_apply j).comp (hℓmeas k)
-
   have hb_meas : Measurable b := by
     refine Measurable.of_eval (fun n => ?_)
     cases hdec : Encodable.decode (α := Σ k, Fin (d k)) n with
@@ -117,7 +108,6 @@ theorem exists_common_binary_continuity_code
           (measurable_const : Measurable (fun _ : S => (false : Bool)))
     | some q =>
         simpa only [b, hdec] using hbit_meas q.1 q.2
-
   -- Every finite binary-prefix event is a finite union of full level-prefix atoms.
   have hPprefix (p : List Bool) :
       (P : Measure S) (frontier
@@ -137,15 +127,12 @@ theorem exists_common_binary_continuity_code
         simp only [f, hq]
       dsimp [K]
       omega
-
     let V : Type _ := (i : Fin K) → (Fin (d i) → Bool)
     let atom : V → Set S := fun v => {x | ∀ i : Fin K, ℓ i.val x = v i}
-
     have hatom (v : V) :
         (ν : Measure S) (frontier (atom v)) = 0 := by
       have h := (hℓfrontier (K - 1) (by simpa [K] using v)).1
       simpa [atom, V, K] using h
-
     have hnull : ∀ T : Finset V,
         (ν : Measure S) (frontier (⋃ v ∈ T, atom v)) = 0 := by
       intro T
@@ -161,7 +148,6 @@ theorem exists_common_binary_continuity_code
           exact measure_mono_null ((frontier_union_subset _ _).trans (union_subset_union
             inter_subset_left inter_subset_right))
             (measure_union_null (hatom v) ih)
-
     -- The value of any tested bit is constant on a full atom.
     have hb_of_mem {v : V} {x y : S}
         (hx : x ∈ atom v) (hy : y ∈ atom v) (i : Fin p.length) :
@@ -174,12 +160,10 @@ theorem exists_common_binary_continuity_code
           have hxq := hx (⟨q.1, hqK⟩ : Fin K)
           have hyq := hy (⟨q.1, hqK⟩ : Fin K)
           simp only [b, hdec, hxq, hyq]
-
     let good : V → Prop := fun v =>
       ∃ z, z ∈ atom v ∧
         List.ofFn (fun i : Fin p.length => b z i.1) = p
     let T : Finset V := Finset.univ.filter good
-
     have hE :
         {x | List.ofFn (fun i : Fin p.length => b x i.1) = p} =
           ⋃ v ∈ T, atom v := by
@@ -207,10 +191,8 @@ theorem exists_common_binary_continuity_code
         change List.ofFn (fun i : Fin p.length => b x i.1) = p
         rw [hfun]
         exact hz
-
     rw [hE]
     exact hPν (hnull T)
-
   -- At a point of `A`, sufficiently many binary coordinates determine any
   -- prescribed finite initial segment of the nested labels.
   have hb_shrink : ∀ x ∈ A, ∀ ε : ℝ, 0 < ε → ∃ k : ℕ, ∀ y : S,
@@ -228,7 +210,6 @@ theorem exists_common_binary_continuity_code
     have hle : f q ≤ Finset.univ.sup f := Finset.le_sup (f := f) (Finset.mem_univ q)
     have hbit := hy (f q) (by omega)
     simpa only [f, q, b, Encodable.encodek] using hbit
-
   refine ⟨b, A, hb_meas, hAmeas, hAne, hPA, hQA,
     hPprefix, hb_shrink, ?_⟩
   intro x hx y hy hxy
