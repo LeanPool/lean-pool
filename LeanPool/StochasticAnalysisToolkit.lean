@@ -18,6 +18,7 @@ public import LeanPool.StochasticAnalysisToolkit.GaussianSteinCharacterization
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinKolmogorov
 public import LeanPool.StochasticAnalysisToolkit.GaussianSteinLipschitz
 public import LeanPool.StochasticAnalysisToolkit.HarrisBernoulli
+public import LeanPool.StochasticAnalysisToolkit.HoeffdingComparison
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionL2
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingDecompositionPi
 public import LeanPool.StochasticAnalysisToolkit.HoeffdingHasSum
@@ -86,10 +87,14 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonDistribution
 public import LeanPool.StochasticAnalysisToolkit.PoissonGirsanovMapping
 public import LeanPool.StochasticAnalysisToolkit.PoissonInfiniteProduct
 public import LeanPool.StochasticAnalysisToolkit.PoissonKakutani
+public import LeanPool.StochasticAnalysisToolkit.PoissonLocalDependence
+public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureBennett
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureEntropy
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureGirsanov
 public import LeanPool.StochasticAnalysisToolkit.PoissonRelativeEntropy
+public import LeanPool.StochasticAnalysisToolkit.PoissonSteinChen
 public import LeanPool.StochasticAnalysisToolkit.PoissonTransport
+public import LeanPool.StochasticAnalysisToolkit.PolyaUniformConvergence
 public import LeanPool.StochasticAnalysisToolkit.ProductFourthMoment
 public import LeanPool.StochasticAnalysisToolkit.QuantileMarkTransport
 public import LeanPool.StochasticAnalysisToolkit.SlutskyL2
@@ -168,7 +173,11 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_mutuallySingular`,
   `ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_equivalent_iff`,
   `ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_eq_setLIntegral_of_subset`,
-  `InformationTheory.isLUB_integral_sub_toReal_klDiv`
+  `InformationTheory.isLUB_integral_sub_toReal_klDiv`,
+  `ProbabilityTheory.abs_steinSolution_succ_sub_le`,
+  `ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le`,
+  `ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le`,
+  `MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57
 -/

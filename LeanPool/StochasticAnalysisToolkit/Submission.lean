@@ -44,6 +44,10 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessPoissonExpone
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessHellingerDichotomy
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessGirsanovStoppingUnbounded
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessEntropyVariationalUnbounded
+public import LeanPool.StochasticAnalysisToolkit.PoissonSteinChen
+public import LeanPool.StochasticAnalysisToolkit.PoissonLocalDependence
+public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureBennett
+public import LeanPool.StochasticAnalysisToolkit.PolyaUniformConvergence
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -822,3 +826,36 @@ public theorem problem_isLUB_integral_sub_toReal_klDiv :
           v = ∫ ω, f ω ∂Q - (InformationTheory.klDiv Q P).toReal}
         (Real.log (∫ ω, Real.exp (f ω) ∂P)) :=
   _root_.InformationTheory.isLUB_integral_sub_toReal_klDiv
+
+public theorem problem_abs_steinSolution_succ_sub_le :
+    ∀ {r : ℝ≥0} (A : Set ℕ) (_hr : 0 < r) (m : ℕ),
+      |PoissonDeclumping.ChenStein.steinSolution r A (m + 2) -
+          PoissonDeclumping.ChenStein.steinSolution r A (m + 1)| ≤ (1 - Real.exp (-r)) / r :=
+  _root_.ProbabilityTheory.abs_steinSolution_succ_sub_le
+
+public theorem problem_abs_measureReal_sum_mem_sub_poissonMeasure_le :
+    ∀ {Ω ι : Type*} {_mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
+      [Fintype ι] [DecidableEq ι] {X : ι → Ω → ℕ} (_hXm : ∀ i, Measurable (X i))
+      (_hX1 : ∀ i ω, X i ω ≤ 1) {N : ι → Finset ι} (_hN : ∀ i, i ∈ N i)
+      (_hind : ∀ i, IndepFun (X i) (∑ j ∈ (N i)ᶜ, X j) P) {r : ℝ≥0} (_hr : 0 < r)
+      (_hrX : (r : ℝ) = ∑ i, ∫ ω, (X i ω : ℝ) ∂P) (A : Set ℕ),
+      |P.real {ω | ∑ i, X i ω ∈ A} - (poissonMeasure r).real A| ≤
+        min 1 (1 / (r : ℝ)) *
+          (∑ i, ∑ j ∈ N i, (∫ ω, (X i ω : ℝ) ∂P) * ∫ ω, (X j ω : ℝ) ∂P +
+            ∑ i, ∑ j ∈ (N i).erase i, ∫ ω, (X i ω * X j ω : ℝ) ∂P) :=
+  _root_.ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le
+
+public theorem problem_cgf_sub_integral_le :
+    ∀ {X : Type*} [MeasurableSpace X] {F : Measure X → ℝ} {Ω : Type*} [MeasurableSpace Ω]
+      {P : Measure Ω} {N : Ω → Measure X} {Λ : Measure X} [IsFiniteMeasure Λ]
+      (_h : TauCeti.Probability.IsPoissonRandomMeasure P N Λ) (_hFm : Measurable F)
+      (_hF : ∀ ξ x, |F (ξ + Measure.dirac x) - F ξ| ≤ 1) {t : ℝ} (_ht : 0 ≤ t),
+      cgf (fun ω ↦ F (N ω) - ∫ ω', F (N ω') ∂P) P t ≤
+        (Λ Set.univ).toReal * (Real.exp t - t - 1) :=
+  _root_.ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le
+
+public theorem problem_tendstoUniformly_cdf_of_tendsto :
+    ∀ {ι : Type*} {l : Filter ι} {μs : ι → ProbabilityMeasure ℝ} {μ : ProbabilityMeasure ℝ}
+      [NullSingletonClass (μ : Measure ℝ)] (_h : Filter.Tendsto μs l (nhds μ)),
+      TendstoUniformly (fun i => cdf (μs i : Measure ℝ)) (cdf (μ : Measure ℝ)) l :=
+  _root_.MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto

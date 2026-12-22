@@ -100,6 +100,11 @@ project:
     transforms on the full canonical path space, a variational formula of Donsker–Varadhan type
     with random predictable factors, the Donsker–Varadhan formula for functions unbounded below,
     and the convergence of relative entropies along increasing observations.
+    On the Poisson side there are also the Barbour–Eagleson bound (1 - e^{-r}) / r on the increments of
+    the Stein–Chen solution, the resulting Poisson approximation of sums of locally dependent
+    indicators, and Wu's exponential inequality for functionals of a Poisson random measure of finite
+    intensity. Pólya's theorem gives uniform convergence of distribution functions under weak
+    convergence to a law without atoms.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -408,6 +413,37 @@ sources:
   - J. F. C. Kingman
   note: One direction of Campbell's finiteness criterion (Section 3.2), proved from the Laplace
     functional.
+- title: Two moments suffice for Poisson approximations. The Chen-Stein method
+  id: https://doi.org/10.1214/aop/1176991491
+  relationship: formalizes
+  authors:
+  - Richard Arratia
+  - Larry Goldstein
+  - Louis Gordon
+  note: Theorem 1 for {0, 1}-valued variables when the dependence outside the neighbourhoods
+    vanishes (b₃ = 0), with the factor min(1, 1/r).
+- title: Poisson approximation for some statistics based on exchangeable trials
+  id: https://doi.org/10.2307/1426620
+  relationship: formalizes
+  authors:
+  - A. D. Barbour
+  - G. K. Eagleson
+  note: The bound (1 - e^{-r}) / r on the increments of the solution of the Stein–Chen equation,
+    uniform in the set.
+- title: A new modified logarithmic Sobolev inequality for Poisson point processes and several applications
+  id: https://doi.org/10.1007/PL00008749
+  relationship: formalizes
+  authors:
+  - Liming Wu
+  note: The exponential inequality for functionals changing by at most one when a point is added,
+    for finite intensity. The Lean proof uses superposition instead of the logarithmic Sobolev
+    inequality.
+- title: Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung und das Momentenproblem
+  id: https://doi.org/10.1007/BF01206525
+  relationship: formalizes
+  authors:
+  - Georg Pólya
+  note: Uniform convergence of distribution functions under weak convergence to a continuous limit.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -487,6 +523,10 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_equivalent_iff
   - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_eq_setLIntegral_of_subset
   - declaration: InformationTheory.isLUB_integral_sub_toReal_klDiv
+  - declaration: ProbabilityTheory.abs_steinSolution_succ_sub_le
+  - declaration: ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le
+  - declaration: ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le
+  - declaration: MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
 automation:
   methods:
   - method: other
