@@ -100,6 +100,13 @@ project:
     transforms on the full canonical path space, a variational formula of Donsker–Varadhan type
     with random predictable factors, the Donsker–Varadhan formula for functions unbounded below,
     and the convergence of relative entropies along increasing observations.
+    On the Poisson side there are also the Barbour–Eagleson bound (1 - e^{-r}) / r on the increments of
+    the Stein–Chen solution and the resulting Poisson approximation of sums of locally dependent
+    indicators. A finite-intensity extension of Wu's centered exponential bound applies on arbitrary
+    measurable spaces with a pointwise absolute add-one bound of one, and yields a single-observable
+    analogue of the transport inequality of Ma, Shen, Wang and Wu. A generalization of Pólya's theorem
+    to monotone functions along arbitrary filters gives uniform convergence of distribution functions
+    under weak convergence to a law without atoms.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -286,7 +293,12 @@ sources:
   relationship: formalizes
   authors:
   - Liming Wu
-  note: The Poisson moment-generating-function bound in Proposition 3.1, equation (3.5).
+  note: Proposition 3.1, equation (3.5), gives the bounded-functional estimate with absolute
+    add-one increments. Proposition 3.2, equation (3.7), treats possibly unbounded functionals with
+    an increment of fixed sign at each point. Wu assumes a countably generated σ-algebra in §1.1.
+    Lean extends the absolute unit add-one bound to possibly unbounded functionals of a
+    finite-intensity Poisson random measure on an arbitrary measurable space, using superposition
+    and splitting.
 - title: "Transportation inequalities: From Poisson to Gibbs measures"
   id: https://doi.org/10.3150/00-BEJ268
   relationship: formalizes
@@ -296,7 +308,8 @@ sources:
   - Xinyu Wang
   - Liming Wu
   note: Single-observable forms of Proposition 2.8. Equation (2.5) gives the scalar result.
-    Equation (2.4) gives the finite-product and finite cell-count results.
+    Equation (2.4) gives the finite-product and finite cell-count results and is the benchmark
+    for the single-observable analogue at finite intensity on an arbitrary measurable space.
 - title: On the method of bounded differences
   id: https://doi.org/10.1017/CBO9781107359949.008
   relationship: background
@@ -408,6 +421,32 @@ sources:
   - J. F. C. Kingman
   note: One direction of Campbell's finiteness criterion (Section 3.2), proved from the Laplace
     functional.
+- title: Two moments suffice for Poisson approximations. The Chen-Stein method
+  id: https://doi.org/10.1214/aop/1176991491
+  relationship: formalizes
+  authors:
+  - Richard Arratia
+  - Larry Goldstein
+  - Louis Gordon
+  note: Theorem 1 for {0, 1}-valued variables with zero sum-conditioned error term (b₃′ = 0),
+    using independence from the outside sum and the factor min(1, 1/r).
+- title: Poisson approximation for some statistics based on exchangeable trials
+  id: https://doi.org/10.2307/1426620
+  relationship: formalizes
+  authors:
+  - A. D. Barbour
+  - G. K. Eagleson
+  note: The bound (1 - e^{-r}) / r on the increments of the solution of the Stein–Chen equation,
+    uniform in the set.
+- title: Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung und das Momentenproblem
+  id: https://doi.org/10.1007/BF01206525
+  relationship: formalizes
+  authors:
+  - Georg Pólya
+  note: Satz I, p. 173, gives uniform convergence for sequences of distribution functions with a
+    continuous pointwise limit. Lean generalizes the approximating functions to bounded monotone
+    functions along arbitrary filters and derives distribution-function corollaries under weak
+    convergence to an atomless law.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -487,6 +526,10 @@ status:
   - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_equivalent_iff
   - declaration: ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_eq_setLIntegral_of_subset
   - declaration: InformationTheory.isLUB_integral_sub_toReal_klDiv
+  - declaration: ProbabilityTheory.abs_steinSolution_succ_sub_le
+  - declaration: ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le
+  - declaration: ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le
+  - declaration: MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
 automation:
   methods:
   - method: other
