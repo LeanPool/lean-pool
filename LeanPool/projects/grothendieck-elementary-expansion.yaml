@@ -16,8 +16,8 @@ source:
   url: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
   github_repo: openai/math
   commit: 25d68c071b4859f800ddbe07a3d51f37830104d2
-  announcement_url: https://github.com/openai/math/commit/25d68c071b4859f800ddbe07a3d51f37830104d2
-  announcement_date: '2026-12-20T01:19:35Z'
+  announcement_url: https://github.com/openai/math/commit/adc7f1241b42e322a6451854ab7e4b4c146bf78a
+  announcement_date: '2026-10-06T21:58:50Z'
   scope_url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/312.md
 license: Apache-2.0
 status: verified
