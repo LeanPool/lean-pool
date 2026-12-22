@@ -1,0 +1,6135 @@
+/-
+Copyright (c) 2026 Abhishek Methuku. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Abhishek Methuku
+-/
+/- Modified by Lean Pool contributors for the pinned Lean and Mathlib versions. -/
+module
+meta import LeanPool.ErdosNesetril.Certificate.Numeral
+public import LeanPool.ErdosNesetril.Replay.PrefixCheck346350
+public import LeanPool.ErdosNesetril.Replay.ReplayPlan346350
+public import LeanPool.ErdosNesetril.Replay.Coefficients.Block347UpperMerge06Part0000Slice000
+meta import LeanPool.ErdosNesetril.Replay.ReplayLiteral
+meta import LeanPool.ErdosNesetril.Replay.KernelRfl
+
+/-! Check a stage of collecting the remaining coefficients of the loss certificate for block
+347. -/
+
+@[expose] public section
+
+/- EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000 -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000
+
+
+
+/-- The weighted input terms for this certificate computation. -/
+noncomputable def source : ReplayTerms :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000.source ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001.source
+/-- The successive input slice sizes used by this coefficient collection stage. -/
+noncomputable def schedule : List (ℕ × ℕ × ℕ) := [(0, 512, 0), (0, 512, 0), (103, 512,
+    (certificateNumeral% "119670599441702170975237666413064229512355884476756851637698122755015\
+    6033056035075861388265606726001820991335755505904877062791168484417721618277294049535613\
+    2145482950134177715056539391628033462496664613924297347938724288193086946411952039518092\
+    2769682787192356509740354926665615551125325338878546306357613909")
+    ), (240, 512,
+    (certificateNumeral% "299615522477052518232196896150183345178148627367813357625632772899051\
+    6928393521094070546709397415077046691569574055829732682499899102452253912656559009726334\
+    9405230538010454910640062779229977344870139712967241414017976106585387381234679691964669\
+    385092945445916325477210935588737457146208546716577769115183722")
+    ), (288, 512,
+    (certificateNumeral% "116994453079881129132611799855114558052549359539345790353754897689617\
+    7402714122139611895896100631678140552023683977693123834047737775028188003238368326698157\
+    8176260035821587393896545681659975191806292293227317936265686907945613202191689859596151\
+    6838491203550260950264099318819142698879300447661772390442325")
+    ), (372, 319,
+    (certificateNumeral% "987058750054485935306377882367526592345489318929689575783067320506953\
+    9066733483395211580543326025320040906157551973138777987237233704832139148708918288715532\
+    50183449073428662784720323045079756240697791273970005503015109612885")
+    ), (366, 254,
+    (certificateNumeral% "119669966365661794865091088908593741364714598367190268856192729665936\
+    1893965504437281043495878984496122086178851816908208405884936682877266374272490810918724\
+    0755929583154593974056763116781558149248750907280637783909078346789119226314379680547156\
+    1843908382235661141682397802698104636905521909454310840248653141")
+    ), (397, 263,
+    (certificateNumeral% "107908220849542107034871246727124400866779218467802332267533883960203\
+    5264266106444886547208164444660534430854815874723907111068558399139484028114306566041469\
+    3191268901340641107815200134101419463213239424780617641492346744365968779165557028702417\
+    8800714256223380419327779538641712001641681572593428391693822633")
+    ), (439, 214,
+    (certificateNumeral% "119846208990167060441073920939902990476360738158644553126656189065271\
+    1454444553728604777212138707389569243758273712594071682823605199289326521787098453474544\
+    5764297343831371533430755342241727920659555232167073068726019220983206029507854286680114\
+    2101988967786085319486683912441412330342074696349100799123084970")
+    ), (446, 406,
+    (certificateNumeral% "119843465928132666094612173374493357227983588550740625045989167160298\
+    0416859265862952792160252497657898239135591465702004741658729190580837073428976183365820\
+    0865007989687020450399894651525152281932892149172583401237838335979458008673858896771739\
+    8771889579323188626284395835108264508116215684768429388476033365")
+    ), (349, 402,
+    (certificateNumeral% "119846208990820421846235688025673978615966511622481729307209338933547\
+    5307828136860462398264240166530281592221145171713981985803898156229317386526349896547293\
+    5024146098787650269880380154370179950605892853209929895340972255975335340721229155134196\
+    0935967998256704574440172688579094875885458793137712214211646826")
+    ), (493, 80, 951497067979152250964481202452989010832690338474), (404, 285,
+    (certificateNumeral% "292593283668996723680595246578992403892629174323288371058420642252385\
+    5272763122738155193037303002929718422777489902500300093860521886341903022230122328893073\
+    3798732479490330305730078245688636384930104968088999718945367049748310558126195761204273\
+    185400450986959842950200678516546315507215379016834783117312")
+    ), (507, 137,
+    (certificateNumeral% "112444027601232076795883874154291710916466040582131701842762823065342\
+    4379219663231283656095125634577211724997828240828772842274347236817019414238758345677688\
+    6646941456727401639070767657563634843254234035834970723086317249498372804457679848352002\
+    2614321904911536119102412694060630952981236992483908415807029248")
+    ), (502, 261,
+    (certificateNumeral% "118001155130272655527179063531433357019441513448661394795626547886110\
+    9928410141194549069415634890568260606890562860610995652778804159947551433071166633167981\
+    3293065369232235359358404343376540897805187781433578060868390038864390087794237480356469\
+    4716075670859569800708279351724218348372310572583047619701377536")
+    ), (496, 206,
+    (certificateNumeral% "702910184685512651126290083708839728846157669920955121684192982499719\
+    0001151569041203832458388679685577689628183146892922985427049046383432040581744004880319\
+    6422899882284563302798419660447492133044991249420108082142027586605113736984576478067307\
+    73571152221248666162422716906101819810539215521571216124285984")
+    ), (430, 270,
+    (certificateNumeral% "456833432315571088947454457446109954186757995409062997430168936626538\
+    2953055994649230432857693244665376623908009684335899062547416668623548300656657019282455\
+    6157927904058571961964152372186493892866998009303981481904305451611991694908946686771164\
+    44364908434607383152997460612667468049110277976451329470537768")
+    ), (497, 98,
+    (certificateNumeral% "109722488023139674995120794052528555520953340958009184650193183233203\
+    1720174518019118576798282960618428932019280419728520350500776826959127766693123989682503\
+    7812556931884744900857449172252929398859229152627818196903208771700328627109298925298051\
+    8121893430552131546954170316621462762379337518115337510986090")
+    ), (125, 27,
+    (certificateNumeral% "176684749162226649910642491559387290205902097953122434149309816209718\
+    72768"))]
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+
+theorem rowsMatch : ReplayPlan346350.slices schedule
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000.rows
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001.rows = rows := by
+  have leftEnd : EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000.rows.drop 6454 =
+    [] := List.drop_eq_nil_of_le (le_of_eq (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000Slice012.prefixPageLength))
+  have rightEnd : EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001.rows.drop 5782
+    = [] := List.drop_eq_nil_of_le (le_of_eq (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001Slice011.prefixPageLength))
+  simp only [schedule, ReplayPlan346350.slices, List.drop_drop, List.drop_zero, List.take_zero,
+    Nat.reduceAdd,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.checked, leftEnd,
+    rightEnd, List.append_nil, List.append_assoc, rows]
+
+theorem checked : ReplayCoefficientsEq source rows :=
+  (EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000.checked.append
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001.checked).trans
+    (ReplayPlan346350.sliceCoefficients _
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000.rows
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001.rows rows rowsMatch)
+
+theorem keysMatch : ReplaySameKeys source rows :=
+  (EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000.keysMatch.append
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001.keysMatch).trans
+    (ReplayPlan346350.sliceKeys _
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0000.rows
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge05Part0001.rows rows rowsMatch)
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000
+end
+end
+
+/- ENReplay.Coefficients.Block347UpperMerge07Part0000Slice000 -/
+section
+/- ENReplay.Coefficients.Block347UpperMerge07Part0000Slice000 -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice000
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.rows -- repeated
+    -- ordered page
+theorem prefixPageLength : rows.length = 512 :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+
+theorem checked : ReplayPlan346350.merge 512 0
+    [] (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.take 512) = rows := by
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice000
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice001
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.rows -- repeated
+    -- ordered page
+theorem prefixPageLength : rows.length = 512 :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 512).take 512) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.rows.drop 0).take
+        512 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.one 0 512
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 512 0
+    [] ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 512).take 512)
+      = rows := by
+  rw [rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice001
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice002
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.rows -- repeated
+    -- ordered page
+theorem prefixPageLength : rows.length = 512 :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 1024).take 512) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.rows.drop 0).take
+        512 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.one 0 512
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 512 0
+    [] ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 1024).take
+      512) = rows := by
+  rw [rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice002
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice003
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.rows -- repeated
+    -- ordered page
+theorem prefixPageLength : rows.length = 512 :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 1536).take 512) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.rows.drop 0).take
+        512 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.one 0 512 (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 512 0
+    [] ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 1536).take
+      512) = rows := by
+  rw [rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice003
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice004
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.rows -- repeated
+    -- ordered page
+theorem prefixPageLength : rows.length = 512 :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 2048).take 512) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.rows.drop 0).take
+        512 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.one 0 512 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 512 0
+    [] ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 2048).take
+      512) = rows := by
+  rw [rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice004
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice005
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "2848567497641 -49 385083631;3291206101074\
+    3 -50 385083628;-25283714319545 -51 385083627;3690808629469 -50 385083626;12716071447967 -51 3\
+    85083623;6577969379597 -51 385083602;10203100594633 -51 385083599;9774298534955 -51 385083596;\
+    17703909723579 -51 385083595;1782451008129 -51 385083594;-36884401137073 -51 385083591;-994690\
+    9921043 -51 385083590;6863239806307 -50 385083506;-12134926856455 -50 385083504;4480353998203 \
+    -51 385083503;-12538104695357 -51 385083501;15908827165811 -50 385083500;-4462762948907 -51 38\
+    5083499;5806796774683 -51 385083498;-13099729406795 -51 385083495;351115655749 -45 385083494;-\
+    4343102710841 -50 385083442;-27384685607033 -51 385083439;-4336844367127 -50 385083436;-143752\
+    0966909 -49 385083435;2244324625095 -49 385083434;-5100262276657 -50 385083431;3923152322453 -\
+    50 385083430;-77861575492271 -51 385082768;-16619685175629 -51 385082765;1388416955559 -47 385\
+    082764;296868770605 -48 385082738;8423269415579 -51 385082732;6228640583709 -51 385082731;-256\
+    27472663 -48 385082546;-19012913895673 -51 385082540;2724397801433 -51 385082539;1096193072397\
+    7 -51 385082482;20484186346855 -51 385082477;1933249282687 -46 385082476;6625087774865 -51 385\
+    082475;-2100616910699 -48 385082474;5804884207053 -51 385082470;-1384294362075 -50 385082469;-\
+    1468900914279 -50 385082468;16385524134067 -51 385082467;2307526891357 -48 385082380;272212853\
+    4611 -51 385082379;-1517071622411 -50 385082373;-416340510851 -51 385082371;498234159695 -50 3\
+    85081744;-13098731204661 -50 385081741;-2120441358637 -48 385081740;3365716786447 -50 38508171\
+    4;-22856474833747 -51 385081708;2480390848717 -49 385081707;1430844790643 -50 385081522;-40976\
+    2462439 -48 385081516;-6086876530821 -51 385081515;2589633685057 -51 385081458;7154341355389 -\
+    49 385081453;21958833717203 -51 385081452;-13741821656995 -50 385081451;-70083187025 -47 38508\
+    1450;28965765341437 -51 385081446;-5541459264225 -51 385081445;26574204857 -51 385081444;-6713\
+    936576607 -50 385081443;-5248797915977 -50 385072722;1363055943709 -49 385072562;-119480928678\
+    65 -50 385072560;-281070652033 -46 385072557;1067429839543 -49 385072530;-9872642220247 -49 38\
+    5072528;2598437701433 -48 385072527;-20212898673015 -51 385072525;-4569296928219 -51 385072524;\
+    -3984882389291 -51 385072498;-36506182962923 -51 385072493;-7784008738937 -49 385072492;41096\
+    675323391 -51 385072491;-1063971176979 -49 385072466;3298844973113 -51 385072461;417481195551\
+    5 -51 385072460;-2884804740557 -51 385072459;6000656420809 -49 385072458;-58444738141207 -51 3\
+    85072338;-55437765973469 -51 385072336;-73160674372049 -51 385072335;7731443541027 -50 3850723\
+    33;-18952365681429 -51 385072332;1775396511695 -48 385072331;-1069370620535 -46 385072330;2443\
+    3134618183 -51 385072327;1081976539241 -48 385072326;-8756702677257 -51 385072306;-48631855812\
+    525 -51 385072301;6855055862319 -50 385072300;-7356935587275 -50 385072299;-2156770626805 -49 \
+    385072298;-23308393655721 -51 385072294;7885558345481 -50 385072293;12680356258421 -51 3850722\
+    42;-5617182108439 -49 385072237;-4307604689077 -49 385072236;3317151470899 -51 385072235;-6030\
+    398273897 -50 385072234;5198734613009 -50 385072230;-5462490097293 -50 385072229;1342111204799\
+    1 -51 385072178;-9150780767059 -50 385072176;9729791909959 -50 385072175;41947880494659 -51 38\
+    5072173;30157440822563 -50 385072172;625088879951 -45 385072171;-49362200354599 -51 385072170;\
+    598474746519 -51 385072167;9028488047233 -51 385072166;9924255660497 -49 385072165;-2357495491\
+    577 -51 385072163;-4799672640641 -49 385072162;11265199331377 -51 385072161;12960559037391 -5\
+    0 385072146;894494129921 -47 385072141;5194017305307 -48 385072140;1785562751647 -48 385072139;\
+    -173246200341 -51 385072138;-25377294029853 -51 385072134;171460719851 -48 385072133;11253778\
+    43077 -47 385072131;11528057726121 -50 385072129;-17547153517029 -51 385072128;-7159891580261 \
+    -50 385068562;858820832453 -50 385068560;30490539174721 -51 385068528;-337984349779 -45 385068\
+    527;-669447053905 -50 385068464;14223843019245 -50 385068463;-14654826182703 -51 385068461;-37\
+    859114881795 -51 385068402;7860186356403 -48 385068400;-32868485756585 -51 385068399;-16942850\
+    1107 -51 385068397;20214507029947 -50 385068396;4243616737581 -50 385068395;-4166803976945 -4\
+    9 385068210;21492079700617 -51 385068208;3754096099809 -50 385068207;15987254963381 -51 385068\
+    205;-8355522754281 -50 385068204;-7043149149243 -50 385068203;-2260426752095 -49 385068146;182\
+    3029436463 -49 385068144;45413669004677 -51 385068143;-34585860624813 -51 385068141;-562475718\
+    51193 -51 385068140;-36418106225703 -51 385068139;1235263586923 -48 385068138;-16226294762035 \
+    -50 385068135;-3787133150997 -50 385068133;-255604145159 -48 385068131;-4136895835649 -49 3850\
+    68082;-61445793164363 -51 385068080;-4556497707725 -51 385068079;-7608624929361 -50 385068077;\
+    -3514121324907 -50 385068076;-17435246424227 -50 385068075;4808602388605 -50 385068074;-127940\
+    63460547 -51 385068071;-3353577933465 -50 385068070;15580158673677 -51 385068069;-508030372310\
+    7 -50 385068067;4740751686367 -51 385068065;9549335995799 -51 385068048;2510254875273 -50 3850\
+    68047;316346631903 -48 385068045;-3062466182201 -49 385068043;9226523373531 -51 385068037;-819\
+    039980479 -48 385068035;-15769148195729 -51 385068033;-668742125625 -47 385064530;119626408016\
+    61 -51 385064338;14056434083151 -50 385064336;-9765878258423 -50 385064335;39503936174425 -51 \
+    385064333;26394895681781 -51 385064332;618187385923 -51 385064306;-43297001557261 -51 38506430\
+    0;25843273770285 -51 385064299;-5119550744655 -51 385064114;-45084355176405 -51 385064108;-365\
+    1066207631 -49 385064107;-13245041609173 -51 385064106;70066012218769 -52 385064101;-871511963\
+    4567 -51 385063986;864229461861 -47 385063983;68765167328879 -51 385063980;2942663306615 -49 3\
+    85063979;-11488139070697 -49 385063978;-24424656545327 -51 385063975;43167805026741 -51 385063\
+    974;5951009176745 -50 385063973;-7698970463073 -50 385063970;111950622894449 -51 385063969;103\
+    76493571807 -51 385063954;6597943143205 -50 385063948;11267122147185 -50 385063947;-5083583166\
+    013 -49 385063941;9981610941 -40 385063937;23468247728113 -52 385063936;-231953728519 -47 3849\
+    57936;-6745967515879 -51 384957935;5475208481547 -51 384957810;-8554194170911 -50 384957807;28\
+    296597703245 -51 384957804;22364499136607 -51 384957803;-2776460323079 -48 384957775;-31299933\
+    903675 -51 384957771;5935600624397 -50 384957647;-5541114791879 -50 384957643;-6084549755465 -\
+    50 384957642;-10139482065763 -50 384957638;1826153103993 -49 384957615;53745757174613 -51 3849\
+    57611;-1133641527875 -50 384957606;2854396046359 -50 384957522;18431880564443 -51 384957519;-1\
+    0032045380967 -50 384957516;2673773224595 -49 384957515;1842032668451 -49 384957514;8778400104\
+    807 -49 384957510;3690750309 -43 384957509;-10946652177051 -51 384957507;17864807444331 -51 38\
+    4957506;8028217058399 -50 384957487;27905620171 -50 384957483;223718186693 -51 384957482;45395\
+    09640237 -50 384957478;12119576451961 -51 384957477;-3420909898215 -51 384957474;633966533099 \
+    -50 384957473;-20072713615655 -51 384957455;18496869129885 -51 384957451;-17837231380683 -51 3\
+    84957450;394705582499 -50 384957446;359795082589 -51 384957445;-3562784323857 -51 384957442;-7\
+    447324428213 -51 384957441;18259320544685 -51 384957440;-154989698945 -46 384941552;-317530501\
+    1985 -51 384941551;1232429208813 -49 384941487;5977713773 -49 384941426;12713004340951 -51 384\
+    941424;-1006015114605 -51 384941423;13835525049127 -51 384941421;-8692707531415 -51 384941420;\
+    5965762276423 -51 384941419;-876269363693 -49 384941392;-591503006527 -49 384941391;-118486781\
+    96877 -51 384941389;1913245835949 -51 384941387;-35590598200099 -51 384941264;1194853823435 -5\
+    0 384941263;2388402930229 -50 384941261;-3189759917011 -50 384941259;8004427783799 -51 3849412\
+    58;-16624325377371 -51 384941254;-216068300445 -47 384941232;-2718637939821 -50 384941231;-353\
+    5071813257 -51 384941229;6178863096269 -51 384941227;-21735653806827 -51 384941222;-4723202386\
+    775 -50 384941138;-983134701995 -48 384941136;-3617270698403 -50 384941135;-12998890086455 -5\
+    1 384941133;-20968509431157 -50 384941132;-1613560675163 -49 384941131;-6227406832835 -51 3849\
+    41130;-4679518195371 -51 384941126;-1190622393317 -47 384941125;-536934619757 -48 384941123;-3\
+    181634238853 -49 384941122;-478828763079 -48 384941104;-1190964537307 -49 384941103;-378022042\
+    6909 -51 384941101;9025274758431 -51 384941099;-3029182059091 -50 384941098;6639090220501 -50 \
+    384941094;-15574404554345 -51 384941093;6563213201689 -49 384941090;982824626993 -49 384941089;\
+    7309640147009 -51 384941072;7707173321297 -50 384941071;-1625752663937 -50 384941069;-6380335\
+    660285 -50 384941067;-6783929104399 -51 384941066;-1535896770287 -51 384941062;22208516813181 \
+    -51 384941061;14925948102459 -51 384941058;-7335545681107 -51 384941057;7967830685331 -51 3849\
+    41056;12955604119579 -51 384939538;-3042263462349 -51 384939536;4983641262041 -49 384939504;69\
+    29298831781 -50 384939503;-2334812684807 -48 384939440;-1143914394755 -48 384939439;-414722478\
+    6859 -50 384939437;-23903132452199 -51 384939378;-2621653972997 -51 384939376;-18896703030251 \
+    -50 384939375;-12018431926163 -51 384939373;15116791547303 -51 384939372;-44724287038711 -51 3\
+    84939371;10014364652817 -51 384939216;-14256757654819 -51 384939215;-7634334939145 -50 3849392\
+    13;-11286544713945 -49 384939211;-14088937676711 -51 384939184;-5622477504261 -50 384939183;39\
+    90003775213 -51 384939181;1797694534025 -49 384939179;11190873745315 -51 384939174;35422531018\
+    11 -47 384939090;1360200446583 -49 384939088;7711781450973 -50 384939087;-4781182269477 -50 38\
+    4939085;13156859363157 -51 384939084;-17547060968841 -51 384939083;5082348975119 -49 384939078;\
+    7614957167087 -50 384939077;3001410124533 -49 384939075;-138452879607 -45 384939074;485065409\
+    7113 -50 384939024;981904341525 -50 384939023;-971482208989 -50 384939021;10803348895587 -51 3\
+    84939019;-65820004131 -49 384939013;12472203979515 -50 384939010;2026937458883 -50 384933458;-\
+    15005926188503 -51 384933362;25130414474353 -51 384933360;17383989862547 -50 384933359;5181747\
+    721849 -51 384933266;-10564950341839 -50 384933264;-15808261641583 -51 384933263;-122026678854\
+    5 -51 384933261;-19864140075091 -51 384933260;-7627590164489 -50 384933234;-30095387267641 -5\
+    1 384933231;20675902753115 -51 384933228;5775530528931 -51 384933227;-11135869536405 -51 38493\
+    3074;62913904810455 -51 384933071;-6823184072557 -51 384933068;7268654353535 -50 384933067;-50\
+    64214665571 -50 384933042;-210449571007 -47 384933039;-1651001605921 -51 384933036;-8201751556\
+    91 -51 384933035;-3836013550849 -50 384933030;-9507578664957 -50 384932946;161566497565 -45 38\
+    4932943;17428993120061 -50 384932940;19360608337 -44 384932939;835394994645 -50 384932934;1178\
+    74531205 -46 384932933;-303826549407 -51 384932930;5428532244811 -50 384932914;-3191776895943 \
+    -48 384932911;-8404336929843 -51 384932908;-5548575471191 -50 384932907;2269757691999 -49 3849\
+    32902;3785636075705 -50 384932901;-513730164795 -49 384932898;-2591119051979 -51 384932897;-97\
+    2754124945 -51 384932882;2168218587475 -49 384932879;4382140430427 -51 384932876;123576955861\
+    1 -49 384932875;2552283995155 -49 384932869;5147815451439 -50 384932866;9740915090185 -51 3849\
+    32865;36012967028117 -52 384867922;13484174973 -48 384867730;-25695006568779 -51 384867728;-65\
+    84446022839 -49 384867727;4787504149539 -48 384867725;210359061510003 -52 384867724;-103825955\
+    667 -51 384867698;-3881155409245 -50 384867692;15408085587389 -51 384867691;-10552916507189 -5\
+    0 384867378;-3846485419453 -49 384867375;17734735071283 -51 384867372;3483261125209 -51 384867\
+    371;236521142327 -47 384867362;45827747487387 -51 384867361;-12183147186737 -51 384867346;-134\
+    05614003167 -51 384867340;-3536266047135 -50 384867339;23246617404959 -52 384867333;9251360950\
+    505 -51 384867329;2738487160913 -50 384802386;26179920840073 -51 384802066;1149598692995 -49 3\
+    84802061;35309090916557 -50 384802060;-7836157786015 -50 384802057;-362361863913 -47 384802056;\
+    -4511018657775 -51 384802002;23542673813925 -51 384801999;-4191637688725 -51 384801992;814494\
+    345395 -48 384801991;-5683447598883 -51 384801990;-5195304241327 -51 384801970;-2162275265419 \
+    -51 384801960;-1389221350701 -48 384801958;-2621121449523 -49 384801810;3251335243005 -49 3848\
+    01804;-16980198809751 -51 384801803;-11842656611947 -50 384801800;-722234987561 -47 384801798;\
+    3468555711489 -50 384801797;-10156866527657 -50 384801793;9707116246021 -51 384801792;-9201772\
+    501833 -51 384798192;2930807197279 -49 384798191;39199035315193 -51 384797938;-21352747660611 \
+    -51 384797935;-66796642409601 -51 384797932;-6678001912493 -51 384797931;91375606586891 -51 38\
+    4797928;63948435206525 -51 384797927;1010118012613 -48 384797903;19024074585041 -51 384797895;\
+    -3824176223847 -51 384797894;-7194174052943 -51 384797871;-14030481686573 -51 384797863;715288\
+    8704985 -51 384797862;8174902536195 -50 384797711;-4267591304677 -50 384797707;-3031605815947 \
+    -49 384797703;54754445437 -44 384797702;7078907614803 -51 384797701;-3804882735451 -49 3847976\
+    97;-11784424102961 -50 384797696;-6635770554559 -51 134217200;237640192951 -46 134217199;22690\
+    95699255 -48 134216879;8791737425323 -50 134216874;109836322551 -45 134216869;-13409435004215 \
+    -51 134216816;2999006948507 -50 134216815;-41549151939331 -51 134216810;11057362937927 -51 134\
+    216809;-3510885322149 -50 134216808;8715214726507 -49 134216805;5260485966591 -49 134216804;-1\
+    908619245215 -50 134216803;1208311998757 -48 134216783;8017832457947 -51 134216778;81176049467\
+    03 -47 134216776;3730585475517 -48 134216775;-13858691725351 -51 134216773;12482769583373 -51 \
+    134216771;-23026237681353 -51 134216770;-18021431831127 -51 134216719;-880659901147 -49 134216\
+    718;-3794621054443 -49 134216716;29842710804179 -51 134216715;5116678549743 -50 134216709;-141\
+    19773127655 -51 134216707;31636372618161 -50 134216706;3029864420095 -51 134216705;-1261431134\
+    755 -50 134216704;-3469092711407 -51 134151664;455366697075 -48 134151663;-4224777786277 -49 1\
+    34151503;-6845747013619 -49 134151502;26863340449947 -51 134151498;15784732314143 -50 13415144\
+    0;3830352845221 -48 134151439;-4568887664753 -49 134151438;-12989426725177 -51 134151437;-4980\
+    408153187 -51 134151436;-472388141551 -51 134151434;6308692064811 -51 134151433;1315196146785\
+    7 -50 134151432;2901639407753 -50 134151407;-2341939526787 -51 134151406;-4342431840055 -51 13\
+    4151404;10946162850489 -51 134151403;17627860530019 -51 134151402;-37909601306647 -51 13415140\
+    0;11194430031129 -51 134151399;-38616479325563 -51 134151343;5055052008999 -50 134151338;-1764\
+    572718073 -50 134151336;-46768875907179 -51 134151335;10546909942359 -51 134151333;-1520936946\
+    0231 -51 134151280;-26162624301599 -51 134151279;-46149153969029 -51 134151274;196725568685 -4\
+    5 134151273;19436947625105 -50 134151272;37915495778963 -51 134151271;-1625094666253 -48 13415\
+    1269;1280581664457 -48 134151268;2630098775319 -49 134151267;53287156606863 -51 134151247"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 2560).take 512) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.rows.drop 0).take
+        512 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.one 0 512
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 576
+    (certificateNumeral% "119846208990821060515287012719268315574355700419108549766835940843516\
+    2783348276929797936110408957037777378512857286872852810540939137253523636734887618970400\
+    2555114643007609500511796674134308288733259307339033548450252328233616644063160066272448\
+    1095307517664358807011580352031659397465377727058026116903425365")
+    (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.take 64)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 2560).take 512)
+      = rows := by
+  rw [rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice005
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice006
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-13253802336051 -51 134151242;-4175415282\
+    281 -50 134151240;-2077446057599 -49 134151239;6191187805221 -50 134151237;-389208806897 -51 1\
+    34151235;19510224785419 -51 134151234;25181907573955 -50 134151183;-661820617335 -49 134151182;\
+    -1098491725557 -51 134151180;14223926776999 -51 134151179;-2862903769065 -50 134151178;847876\
+    71897 -45 134151176;7939416152425 -51 134151175;2469982819221 -47 134151173;55723258549615 -5\
+    1 134151171;-146206834969 -44 134151170;-2192114562795 -51 134151169;-13756870060227 -51 13415\
+    1168;-3854705163517 -50 134149616;-15089724786999 -51 134149615;11729880685205 -51 134149583;8\
+    88518885131 -49 134149520;6863527373229 -51 134149519;18999600780899 -51 134149487;-7038275988\
+    7 -43 134149295;-15310157475995 -51 134149294;14972905624557 -51 134149292;23048439046343 -51 \
+    134149291;5191495374393 -50 134149290;11674999055677 -51 134149285;297221809541 -44 134149232;\
+    19381957119283 -51 134149231;34121462362269 -51 134149230;-6912358378307 -51 134149229;1988730\
+    881781 -51 134149228;11537205861313 -50 134149227;6013114767329 -51 134149226;-3852129821031 -\
+    49 134149225;24653760971 -48 134149224;3282946111985 -49 134149221;1239983646621 -51 134149220;\
+    -127660156087 -51 134149219;14530168496085 -50 134149199;-1408545793715 -50 134149198;1214558\
+    469705 -50 134149196;-8078016476613 -51 134149195;-324470910009 -47 134149194;-27732979230783 \
+    -51 134149192;-3340211691069 -49 134149191;13312299261915 -50 134149189;-17488746670991 -50 13\
+    4149187;-16758662288289 -50 134149186;-6148287606125 -50 134149135;-16184411787181 -51 1341491\
+    34;-1584303068525 -48 134149132;4006827633257 -51 134149131;-6561421360901 -51 134149125;-6837\
+    514882793 -51 134149123;1141016493081 -48 134149122;367151708079 -46 134149120;-2015174023577 \
+    -51 132120048;1241809072715 -51 132120047;-3304516538099 -51 132120015;6533323026705 -51 13211\
+    9952;3646335669121 -49 132119951;22254278291149 -50 132119727;10724370259733 -51 132119726;-30\
+    594778179797 -51 132119724;7094482210695 -51 132119722;3604606361533 -48 132119717;31875510182\
+    667 -51 132119664;-13804884821075 -51 132119663;5263832337721 -50 132119662;9151301076541 -50 \
+    132119661;1505387402521 -50 132119660;6174618909345 -50 132119658;-1465629737471 -49 132119657;\
+    -8235063623601 -50 132119656;13982190932221 -51 132119653;1369843178025 -50 132119652;-133048\
+    961183 -46 132119651;2095291195037 -49 132119631;15397437088055 -50 132119630;-1038404558479 -\
+    48 132119628;-29068312446293 -51 132119626;-1969054792853 -48 132119624;2157700492961 -50 1321\
+    19623;-1304517530339 -48 132119621;-73284176939 -48 132119619;-14409913351817 -51 132119618;18\
+    552260611189 -51 132119599;-6498232317913 -51 132119594;29048268775805 -51 132119592;-23890495\
+    217973 -51 132119591;2406736753967 -51 132119589;-25564103659853 -51 132119587;3150694807991 -\
+    51 132119586;10317036431205 -51 132119567;-8688152387753 -50 132119566;-2812740641841 -51 1321\
+    19564;-24888370613161 -51 132119557;8360171027947 -51 132119555;5548751379307 -50 132119554;33\
+    04501145443 -49 132119553;-6914278194001 -51 132119552;-17868206157575 -51 132054512;295921942\
+    7053 -50 132054511;20066230289595 -50 132054479;-6915824684325 -51 132054416;18485908126279 -5\
+    1 132054415;-2264444974967 -51 132054351;-18170775880457 -50 132054350;-19647305659 -49 132054\
+    348;-2938113854779 -48 132054346;-6800081862047 -51 132054288;24980227676253 -50 132054287;876\
+    4821385337 -49 132054286;-69843338687 -51 132054285;566899833861 -47 132054284;-3220806532917 \
+    -49 132054282;-501977568787 -48 132054281;-9464385866181 -51 132054280;11380856638581 -49 1320\
+    54255;3180833140045 -50 132054254;-19780369212257 -51 132054252;13968215666981 -50 132054250;-\
+    3040470996429 -50 132054248;-1929707407107 -51 132054247;-976173743401 -47 132054191;-32121390\
+    362011 -51 132054190;-5485160363373 -50 132054188;1591870011413 -50 132054186;43837408521173 -\
+    51 132054184;291294622583 -50 132054183;126201289697 -45 132054181;-22133814405437 -51 1320541\
+    28;-15488223943329 -51 132054127;-22057564297227 -51 132054126;-16080781572147 -51 132054125;-\
+    3290201837403 -50 132054124;-7625766897141 -51 132054122;24965905121285 -51 132054121;-6766743\
+    060091 -51 132054120;3399096463779 -50 132054119;6747640465785 -51 132054117;-33392148201689 -\
+    51 132054116;4084128486053 -51 132054115;-60785846699371 -51 132054095;25741973759913 -51 1320\
+    54094;17878465752247 -50 132054092;1057286748377 -49 132054090;-16917185201713 -51 132054088;-\
+    3536503405877 -49 132054087;7329138363103 -51 132054085;23102985785239 -51 132054083;284237882\
+    65889 -51 132054082;-1256580364469 -50 132054063;-18596376666261 -51 132054060;-3192696726649 \
+    -49 132054058;6741258505147 -51 132054056;-23153503342687 -51 132054055;20515691719267 -51 132\
+    054053;22407989787015 -51 132054051;32179526915433 -51 132054050;5204470657679 -51 132054049;-\
+    3624804722973 -50 132054031;14088951293089 -50 132054030;-8650934654645 -50 132054028;79517344\
+    86459 -49 132054026;6339393304425 -48 132054024;29329126632023 -51 132054023;1661126138271 -4\
+    9 132054021;-10897649798111 -49 132054019;9775049741439 -51 132054018;13517121511043 -50 13205\
+    4017;-2232154574551 -50 132054016;-4068267893937 -51 132052464;2362761538639 -51 132052463;-28\
+    49910402791 -49 132052431;4914289013379 -49 132052368;9341482848025 -51 132052367;-19989125805\
+    443 -51 132052143;5635989897369 -51 132052142;-18954650838883 -50 132052140;342144496333 -46 1\
+    32052138;-11409664474041 -51 132052133;652810913295 -50 132052080;-37266421655063 -51 13205207\
+    9;13966123015289 -51 132052078;-2755007011995 -50 132052077;33281937346769 -51 132052076;-7388\
+    150054207 -49 132052074;433285441905 -46 132052073;-17750635063329 -50 132052072;-195045260953\
+    41 -50 132052069;-8506099778393 -51 132052068;-1959043448877 -51 132052067;36288006817083 -51 \
+    132052047;-1294179840397 -51 132052046;-18036323415407 -50 132052044;-24898415448589 -51 13205\
+    2042;-40917794928019 -51 132052040;4611246379495 -51 132052039;-2168310088387 -50 132052037;12\
+    334161465315 -50 132052035;-21373928737921 -51 132052034;292551753027 -47 132051983;-279063982\
+    569 -48 132051982;11557522715659 -50 132051980;-1826715340217 -51 132051973;-4389763411229 -5\
+    1 132051971;3183634228835 -48 132051970;964810465715 -49 132051968;-13347563074453 -50 1319889\
+    76;6421978346091 -50 131988975;-6659636202577 -50 131988815;50949843731673 -51 131988752;35235\
+    66477457 -51 131988751;-1245196651667 -49 131988750;-4058834159565 -51 131988749;369768382205 \
+    -47 131988748;23420812527207 -51 131988746;-17075097707761 -51 131988745;12326321170569 -51 13\
+    1988744;-751894655493 -49 131988687;-1877778747609 -50 131988682;-58026269616291 -51 131988680;\
+    -3257676272627 -51 131988678;-35751312635 -50 131988655;4407260791605 -50 131988648;222534030\
+    87 -42 131988646;9397646370953 -51 131988592;11697115421097 -51 131988591;4652083681779 -51 13\
+    1988586;-3777007728249 -49 131988585;-9701186326819 -50 131988584;-11977958990557 -51 13198858\
+    2;4391696558983 -50 131988581;-939311316915 -51 131988580;679507402947 -47 131988579;-61681859\
+    35935 -50 131988559;35928143189797 -51 131988554;-806492095651 -47 131988552;-7355491384497 -5\
+    0 131988550;-22988498921429 -51 131988549;12055351802299 -51 131988547;-9082916899279 -51 1319\
+    88546;-33597648299335 -50 131988495;1980491160769 -47 131988494;32003415768827 -51 131988492;-\
+    15383647657677 -51 131988490;29874602348855 -50 131988488;11108252490041 -50 131988486;9127250\
+    957321 -51 131988485;-1583990742209 -47 131988483;-2890107878695 -48 131988482;-1367563278636\
+    3 -51 131988481;6618016701217 -51 131988480;-57236311635469 -51 125828560;553594614191 -51 125\
+    828558;10474913548079 -49 125828496;4224441459105 -50 125828495;-4913867972019 -49 125828494;2\
+    3753963219671 -51 125828492;-3457641085003 -49 125828462;24599488455725 -51 125828460;26730418\
+    80059 -48 125828459;13165655154575 -50 125828240;24448909283693 -50 125828239;249675398225 -4\
+    9 125828238;9058738490857 -49 125828236;-30706948753251 -50 125828235;-12855607543307 -51 1258\
+    28234;-35030405217309 -51 125828233;20584201227755 -51 125828229;5171175961517 -50 125828228;-\
+    6071457672813 -50 125828206;-7859788738417 -50 125828204;70682842566791 -51 125828203;90698583\
+    78213 -51 125828201;-11018970428449 -51 125828200;-11627382639519 -50 125828196;-127923757089\
+    7 -49 125828195;-8716399864931 -51 125828144;36666466466583 -50 125828143;-34599093769249 -50 \
+    125828142;31122825768087 -51 125828140;69349202875263 -51 125828139;19778375782273 -51 1258281\
+    38;17193309605061 -51 125828137;38852587675627 -51 125828136;11794522131169 -51 125828135;1227\
+    8311387285 -50 125828134;-539253955209 -48 125828133;4574676440269 -51 125828132;-594636380722\
+    97 -51 125828131;30696269170743 -51 125828130;-18205379594417 -50 125828129;23465041384449 -5\
+    1 125828110;26949772859961 -51 125828108;1508971598389 -47 125828107;-503245050993 -50 1258281\
+    00;2231273445481 -51 125828099;49570796583883 -50 125828097;-5200764818775 -51 125828096;25165\
+    763579309 -51 125827536;2312743972751 -49 125827534;31983111580621 -51 125827472;401543905768\
+    1 -50 125827471;15430194933321 -51 125827470;-3364948266093 -51 125827468;-30362796892001 -51 \
+    125827438;3893380869481 -50 125827436;15017094380069 -51 125827435;18194157463787 -50 12582721\
+    6;17226736746283 -51 125827215;2276756505229 -49 125827214;235203178165 -49 125827212;36879445\
+    250329 -51 125827211;640664318311 -50 125827210;326300983841 -51 125827209;15400584224263 -51 \
+    125827205;-1663346164829 -51 125827204;-3964052577543 -49 125827182;1288022630969 -47 12582718\
+    0;-7568183627819 -51 125827179;342231355135 -49 125827177;284802304799 -47 125827176;292072747\
+    70739 -51 125827172;11139254973171 -51 125827171;683656285715 -49 125827120;13608574827471 -4\
+    9 125827119;31041641664841 -51 125827118;15241921596565 -49 125827116;-7760017072559 -50 12582\
+    7115;-2004306464831 -50 125827114;-312572130153 -49 125827113;49771953400871 -50 125827112;-29\
+    926113825663 -51 125827111;-17921010198435 -51 125827110;15886745065843 -51 125827109;15819274\
+    40709 -48 125827108;-35344329468669 -51 125827107;818683548239 -47 125827106;-1417096831347 -5\
+    0 125827105;-4053712112309 -49 125697552;71054919930821 -51 125697520;-7719776266825 -49 12569\
+    7519;2066602608577 -48 125697488;-17440583303617 -51 125697487;-1005255870643 -47 125697486;62\
+    78462225035 -51 125697424;-6251445561131 -50 125697423;-17747230142355 -50 125697422;-10139543\
+    28217 -48 125697420;-30703434093275 -51 125697392;-18846302604303 -51 125697391;-1656876876418\
+    9 -51 125697390;-19320884754527 -51 125697388;3204600880095 -49 125697387;5448054551241 -51 12\
+    5697360;10244669840993 -51 125697359;-19363068821431 -51 125697358;-13795437009991 -51 1256973\
+    56;-3490987696713 -50 125697355;21269035184557 -51 125697354;-21918372243175 -51 125697328;-36\
+    882104170487 -51 125697327;1502835782825 -47 125697326;-2187034677843 -51 125697324;-203197216\
+    50947 -51 125697323;93369441411 -48 125697322;24881802268809 -51 125697321;6218121980827 -50 1\
+    25697296;-1192914236883 -48 125697295;27168050638079 -51 125697294;6008502694713 -48 125697292;\
+    8434521438323 -49 125697291;12781633794973 -51 125697290;-1055575583949 -50 125697289;1315196\
+    1467857 -50 125697288;2378231216113 -48 125697232;-20053110244211 -50 125697231;-1239088324529\
+    3 -51 125697230;725465219219 -51 125697228;-7622956639593 -51 125697227;-2853947390211 -48 125\
+    697226;14179344125539 -50 125697225;4355006421137 -51 125697224;-4344725397253 -51 125697222;3\
+    1041481843081 -51 125697200;7827245195461 -50 125697199;-10417382741479 -51 125697198;-1067951\
+    0831475 -50 125697196;-16073430179209 -51 125697195;-10083214133409 -50 125697194;-17530374990\
+    287 -50 125697193;9608370703525 -50 125697192;-95659921441 -46 125697190;-20955421457277 -51 1\
+    25697189;-2868197434111 -46 125697168;752198182789 -47 125697167;-20003096880443 -50 125697166;\
+    -32600167524359 -50 125697164;-52709985530643 -51 125697163;-2874462005783 -49 125697162;2866\
+    6283727051 -50 125697161;-12780976747945 -50 125697160;-25839440969323 -51 125697158;-14596938\
+    309609 -51 125697157;-5901338643355 -51 125697156;-22882884586569 -51 125697136;-1445643589619\
+    5 -51 125697135;22608949378429 -51 125697134;-67555409263291 -51 125697132;16841666390225 -51 \
+    125697131;-10647346218177 -50 125697130;-33539023880395 -50 125697129;-9858771827169 -50 12569\
+    7128;16278039770197 -51 125697126;30407752285427 -51 125697125;-2999233803705 -47 125697124;-2\
+    538541897285 -50 125697123;39097013539137 -51 125697104;73482951458447 -51 125697103;-36419374\
+    33739 -49 125697102;31797839792097 -51 125697100;45556352035977 -51 125697099;-16227394070867 \
+    -51 125697098;8100605751717 -50 125697097;-11674351225187 -51 125697096;-9337771027017 -51 125\
+    697094;1501479617343 -51 125697093;10505513408597 -50 125697092;8224513040725 -51 125697091;19\
+    982864010487 -50 125697090;13570984110107 -50 125697072;-7733076976031 -50 125697071;339878686\
+    5649 -51 125697070;26843593319773 -51 125697068;-12711669401421 -51 125697067;-21985596921243 \
+    -51 125697066;-40161701654933 -51 125697065;24564547829329 -50 125697064;4574037101399 -51 125\
+    697062;-6696328540145 -50 125697061;182850707455 -48 125697060;765189280187 -49 125697059;-390\
+    15202250957 -51 125697058;2775457537467 -47 125697057;-32173326028737 -51 125697040;3911763165\
+    405 -50 125697039;-6075550302945 -49 125697038;-4171190556235 -48 125697036;2383990670515 -49 \
+    125697035;-23599234095065 -51 125697034;851045200217 -50 125697033;-148542605811 -47 125697032;\
+    60328262625893 -51 125697030;58872815699369 -51 125697029;-22888319853805 -51 125697028;75428\
+    00688753 -49 125697027;603634855837 -47 125697026;75711468023071 -51 125697025;-4138166177295 \
+    -51 125697024;-3932293098999 -48 125696528;-8745322865159 -49 125696496;10605169735445 -50 125\
+    696495;14221474796901 -50 125696464;-7632114653261 -51 125696463;450325824181 -51 125696462;11\
+    104681733773 -51 125696400;-20150737118729 -50 125696399;-11210503150429 -51 125696398;-424392\
+    0140189 -51 125696396;56938673001043 -51 125696368;-3975854038407 -48 125696367;-8698814097293\
+    3 -51 125696366;3354576263753 -51 125696364;-5343398504793 -50 125696363;433778053087 -48 1256\
+    96336;-6984101614753 -50 125696335;1993762001237 -48 125696334;-493231379363 -47 125696332;225\
+    83760708073 -51 125696331;6854531739687 -50 125696304;969097655825 -49 125696303;-135511182570\
+    93 -51 125696302;-4014843696047 -51 125696300;-7100672450217 -49 125696299;-1387411953511 -47 \
+    125696272;-8200553465075 -51 125696271;739175672945 -49 125696270;-1320332360805 -50 125696268;\
+    -5326289668501 -49 125696267;1041020608325 -49 125696208;1925781687087 -49 125696207;70956265\
+    04327 -50 125696206;14693910652491 -50 125696204;-2673905372045 -50 125696203;-261855838935 -5\
+    0 125696201;2675161042279 -51 125696200;2503391025701 -51 125696198;-13264994174651 -51 125696\
+    176;-18766920689293 -51 125696175;-32318175530967 -51 125696174;44908086134929 -51 125696172;-\
+    12297285167187 -51 125696171;19896015097233 -51 125696170;142868906469 -49 125696169;-41028904\
+    71509 -49 125696168;6912756810049 -49 125696166"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 3072).take 512) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.rows.drop 0).take
+        512 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.one 0 512 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 974
+    (certificateNumeral% "119845983974013551399149613550008012974151580701143313353562490917573\
+    5594299465725185532613099454727179498691250329495522783598899091010862759491314168536094\
+    0679875329680252114721751989103663739686660725521633320698619154951587326304028411264822\
+    7281533185756693569366310694465033323395040663447760979152775850")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 64).take 462)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 3072).take 512)
+      = rows := by
+  rw [rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice006
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice007
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "35914680421591 -51 125696165;-67788796120\
+    97 -49 125696144;-29304079921639 -51 125696143;3594523297425 -50 125696142;-1265575475199 -48 \
+    125696140;-34300358157733 -51 125696139;660205650677 -49 125696138;10879033596121 -51 12569613\
+    7;-29380832468721 -51 125696136;543621594061 -49 125696134;-16613054533393 -51 125696133;-8209\
+    628806037 -50 125696132;-135303788305 -47 125696112;-2308427113149 -50 125696111;228313281655\
+    7 -47 125696110;-53113463898699 -51 125696108;-43507205587037 -51 125696107;-11821856770373 -5\
+    1 125696106;3484777331333 -50 125696105;5062301143781 -49 125696104;6853335703185 -51 12569610\
+    2;10824353023181 -51 125696101;264815412965 -51 125696100;50492725531191 -51 125696099;2714697\
+    4106279 -51 125696080;-6135029961291 -49 125696079;69948468031043 -51 125696078;-1188774468403\
+    3 -50 125696076;-2115801434341 -50 125696075;-7705775721831 -51 125696074;1088627997423 -51 12\
+    5696073;-1172415098233 -48 125696072;-41873982987 -50 125696070;42749567453007 -51 125696069;-\
+    37105772784925 -51 125696068;1196542052843 -50 125696067;-1389965018937 -50 125696066;-4208080\
+    666891 -48 125696048;13702654796067 -51 125696047;-48755578434389 -51 125696046;1332699358497\
+    9 -51 125696044;-8728176567497 -48 125696043;240658787 -36 125696042;-5667709384217 -51 125696\
+    041;12082508841353 -51 125696040;2228612421305 -48 125696038;4830705563075 -49 125696037;22308\
+    718846089 -50 125696036;5533872059503 -51 125696035;42472286258171 -50 125696034;-518266827564\
+    3 -51 125696033;8977794987123 -51 125693424;-6992674629209 -51 125693423;-9909036478991 -50 12\
+    5693392;-5578773229097 -50 125693391;-6061343504405 -51 125693390;859553694207 -49 125693328;1\
+    1811966037455 -50 125693327;-11267308381733 -51 125693326;-13949978688379 -51 125693324;461471\
+    9024243 -50 125693296;-2277359417691 -50 125693295;-674242384481 -51 125693294;24144786467625 \
+    -51 125693292;4876175082403 -51 125693291;13992599460073 -50 125693104;-22510521591437 -51 125\
+    693103;10367824282421 -51 125693102;10105920653503 -50 125693100;-5831231723099 -51 125693099;\
+    2496571146025 -49 125693098;4455979990369 -49 125693093;-13251740543651 -51 125693072;17302729\
+    252247 -51 125693071;-57684167672925 -51 125693070;1977338559629 -49 125693068;-662969788465 -\
+    48 125693067;-11534101594445 -51 125693066;33473455492807 -51 125693065;10113554278561 -50 125\
+    693061;37405328689 -48 125693060;-37493647831325 -51 125693040;-12346116950929 -51 125693039;4\
+    2542004005947 -51 125693038;446163844365 -49 125693036;36339744019389 -51 125693035;-139885728\
+    75997 -50 125693034;316146291481 -51 125693033;-15716638715233 -51 125693032;39000364737027 -5\
+    1 125693029;3719119393149 -48 125693028;-9504996973585 -51 125693027;6576016709547 -49 1256929\
+    76;-276028573075 -46 125692975;28126185679653 -51 125692974;18709870374297 -51 125692972;22294\
+    059021555 -51 125692971;-661895079331 -49 125692970;105248603311 -45 125692969;9709307656123 -\
+    51 125692968;-31525962784319 -51 125692966;-2544624616077 -50 125692965;-4120563691099 -51 125\
+    692964;-26244802403235 -50 125692963;-28705493954415 -51 125692961;-3892348790165 -48 12569294\
+    4;4868536571255 -51 125692943;-14555960770221 -50 125692942;971746333173 -47 125692940;-537413\
+    1735653 -49 125692939;-862056980779 -45 125692933;13572783968579 -51 125692932;-1017315637116\
+    1 -49 125692931;-60757093827187 -51 125692929;2370139058339 -50 125692928;-3755379661203 -50 1\
+    25631952;14442687142019 -50 125631950;12396283727511 -50 125631888;23126424569627 -51 12563188\
+    7;-12484693784281 -51 125631886;-8238317300867 -50 125631884;-1370294200297 -51 125631854;-936\
+    4941470755 -49 125631852;9012201352095 -51 125631851;7409730522869 -50 125631792;-834080387863\
+    1 -51 125631791;3262608915363 -51 125631790;-2918893488643 -49 125631788;-554529669873 -48 125\
+    631787;-1567997297285 -50 125631758;67727240119 -45 125631756;-11482125729737 -51 125631755;-4\
+    70389520357 -48 125631632;-954537765751 -48 125631631;6233266392535 -49 125631630;849282012930\
+    5 -49 125631628;-4429933621255 -50 125631627;-1184246271135 -51 125631626;179939151471 -51 125\
+    631625;30283681758275 -51 125631624;-16935237219127 -51 125631621;-11474692652483 -50 12563162\
+    0;-1060201585263 -47 125631598;-2013386335953 -48 125631596;-1235108408769 -47 125631595;-8968\
+    419939929 -50 125631593;-27240183032207 -51 125631592;4697549526355 -49 125631588;271636295281\
+    55 -51 125631587;6889170852713 -49 125631536;-2978341376439 -48 125631535;13248187660269 -51 1\
+    25631534;3155494763621 -49 125631532;-23981459301147 -50 125631531;-3787850202169 -51 12563153\
+    0;-1232943094487 -47 125631529;-45959488750685 -51 125631528;-8810310654431 -50 125631525;2025\
+    392933717 -48 125631524;1172634583107 -49 125631523;22836820637133 -51 125631522;3522447346780\
+    7 -51 125631521;-667805251563 -51 125631502;1198187095893 -50 125631500;-1065587658281 -51 125\
+    631499;137826277079 -50 125631497;-11475498068337 -50 125631496;4099698128445 -49 125631492;-2\
+    3614458900201 -51 125631491;45027639152625 -51 125631489;-14429167850657 -51 125631488;1586728\
+    141873 -49 125630928;-34166019950967 -51 125630926;-14758763666555 -51 125630864;-7223725085 -\
+    39 125630863;18921155092075 -51 125630862;-2797818808687 -50 125630860;-5407571391477 -49 1256\
+    30830;-12107149040875 -51 125630828;384568496731 -49 125630827;-15172876332089 -51 125630768;4\
+    794500510745 -51 125630767;-3560199133667 -50 125630766;8500470806785 -51 125630764;3957873590\
+    793 -49 125630763;-11626800571805 -50 125630734;-32577135657441 -51 125630732;15874751740021 -\
+    51 125630731;10352209151739 -51 125630608;12362387003817 -51 125630607;3806507857603 -51 12563\
+    0606;-55363549676393 -51 125630604;1706571934761 -49 125630603;-151843291339 -46 125630602;-87\
+    441680769 -46 125630601;20658558240289 -51 125630600;-944649021751 -49 125630597;-450094148834\
+    9 -51 125630596;-2234211248381 -49 125630574;-6894542732139 -50 125630572;11256943861061 -51 1\
+    25630571;-1043863816335 -48 125630569;-9099061880113 -51 125630568;-604414487097 -50 125630564;\
+    -33087240058255 -51 125630563;-5758975719871 -49 125630512;3393272924355 -48 125630511;-61680\
+    63112985 -49 125630510;9951664273783 -50 125630508;1819657942555 -48 125630507;-8499186369245 \
+    -51 125630506;1213341253443 -48 125630505;16534256859135 -49 125630504;29867132042245 -51 1256\
+    30501;8042311661445 -49 125630500;56523189743221 -51 125630499;15287474553495 -50 125630498;29\
+    350681059871 -51 125630497;14600907371513 -50 125566256;8612095095955 -50 125566254;-429232703\
+    0197 -51 125566252;9038887495331 -50 125566250;40668733788661 -51 125566249;14381678189595 -5\
+    0 125566159;-11266970369389 -50 125566154;91427040537 -50 125566153;1765816047919 -50 12556615\
+    1;-1144485918907 -50 125566150;-59113701906555 -51 125566062;-35186395399453 -50 125566060;-35\
+    458572501563 -51 125566059;968869788221 -50 125566057;12610190077595 -50 125566054;-1784614927\
+    135 -49 125566052;-2616175972795 -51 125566051;-3685761316315 -48 125565966;3784466234395 -50 \
+    125565964;-73144743541129 -51 125565963;83071012647459 -51 125565961;-23205651277597 -50 12556\
+    5958;241601574333 -44 125565956;20033607784533 -51 125565955;-2625038789011 -48 125565953;7345\
+    595437845 -51 125565952;4392339302543 -50 125562192;-9677122863205 -51 125562191;-219327458538\
+    07 -50 125562190;-30307097500745 -51 125562186;10942950684075 -51 125562160;-6435750664747 -4\
+    9 125562159;35094352143499 -51 125562158;-1311405622209 -51 125562156;26880420967533 -51 12556\
+    2154;-10322830772309 -50 125562153;-197575964633 -47 125562095;9191131355 -44 125562094;313092\
+    60882107 -51 125562092;20238725891929 -51 125562091;-187384086365 -51 125562090;9465526930047 \
+    -50 125562089;-10707850005551 -50 125562087;-18792800809035 -51 125562063;37060548838367 -50 1\
+    25562058;8938104389603 -49 125562057;56689933071557 -51 125562055;-25507928712495 -51 12556205\
+    4;-9468484883397 -50 125562031;29537697940643 -51 125562026;1707996933477 -49 125562025;173931\
+    5105449 -50 125562023;5075438722973 -51 125562022;1610408082831 -49 125562021;-16453297029 -4\
+    4 125561968;5145595220569 -51 125561967;-13184256844645 -51 125561966;12218849943039 -50 12556\
+    1964;27331586142219 -50 125561963;-515217094153 -48 125561962;-25032116770121 -51 125561961;-7\
+    03707281583 -46 125561959;-14232567500633 -51 125561958;-1664209187959 -48 125561957;345970720\
+    11 -46 125561956;-198825472627 -46 125561955;4045091045245 -50 125561872;-1463282223537 -47 12\
+    5561871;16143566225881 -51 125561870;13572888590125 -49 125561868;-63707086667617 -51 12556186\
+    7;9535386218753 -49 125561866;-17365221640959 -51 125561865;-3856758377887 -51 125561863;-2144\
+    4952266755 -51 125561862;-12545250496463 -50 125561861;3207396025795 -50 125561860;-1725064614\
+    6641 -51 125561859;-1913004907483 -49 125561857;3671303933905 -49 125561856;-3637299089085 -4\
+    9 123731408;94791073073 -47 123731406;701594339547 -48 123731344;3646335669121 -49 123731343;-\
+    12485873562051 -51 123731342;1241809072715 -51 123731340;376898776563 -51 123731088;-136417196\
+    6155 -47 123731087;40760749096061 -51 123731086;33292914114405 -51 123731084;5161110679107 -5\
+    0 123731082;-4347931946945 -51 123731081;-280354260415 -50 123731077;31692631505609 -51 123731\
+    076;16169299971117 -50 123731054;-10794110016033 -51 123731052;-35059130011735 -51 123731049;-\
+    8235063623601 -50 123731048;-7690723676067 -50 123731044;-133048961183 -46 123731043;536584452\
+    0515 -49 123730992;-25974299164695 -51 123730991;-3367580857591 -48 123730990;-2812558174489 -\
+    48 123730988;-16130080881537 -50 123730986;-32681101126761 -51 123730985;-5777849844809 -48 12\
+    3730984;-31942082155481 -51 123730983;-5967434214763 -49 123730982;39177588455551 -51 12373098\
+    1;257486317697 -51 123730980;-66040086691061 -51 123730979;5833200897571 -50 123730978;-716162\
+    3089617 -49 123730977;-4477930533465 -50 123730958;-1001475486313 -50 123730956;-91640385535 -\
+    46 123730948;28504556616227 -51 123730947;7462102048111 -49 123730945;-3036414890767 -49 12373\
+    0944;9981194133377 -51 123600368;-6489668860473 -49 123600367;32552216930869 -51 123600336;-17\
+    344912343443 -51 123600335;1701385353895 -51 123600334;839243960391 -51 123600272;886318992579\
+    9 -50 123600271;-5780115379989 -51 123600270;29989140917725 -51 123600268;16743378489235 -50 1\
+    23600208;-16205934777241 -51 123600207;2488255791127 -51 123600206;2208110199131 -49 123600204;\
+    -11028419847603 -51 123600202;-40503145903407 -51 123600176;-7869708714669 -50 123600175;1224\
+    60555341 -47 123600174;-18330259683889 -51 123600172;-9098984426817 -50 123600170;-53949008937\
+    177 -51 123600169;124758755975 -49 123600144;17122424818705 -51 123600143;1450250854401 -49 12\
+    3600142;23825398022343 -51 123600140;-2909167609923 -50 123600138;-23788758177287 -50 12360013\
+    7;2587932782981 -51 123600136;20432172425687 -50 123600080;-12407539826551 -50 123600079;60755\
+    08808125 -49 123600078;11218622279201 -49 123600076;-22479687041403 -50 123600074;131624863704\
+    79 -51 123600073;1524826377997 -49 123600072;24047352914313 -51 123600070;26377968452301 -51 1\
+    23600048;-43730643742763 -51 123600047;-4162202458691 -49 123600046;7619253635271 -50 12360004\
+    4;12015067411343 -51 123600042;-38381283138407 -51 123600041;8570766525101 -50 123600040;-3978\
+    561819729 -49 123600038;3052349713729 -51 123600037;-1340402091235 -46 123600016;-230221064743\
+    93 -51 123600015;-1456445140739 -49 123600014;9876661070111 -50 123600012;53061137097637 -51 1\
+    23600010;970690661583 -51 123600009;17782393862105 -51 123600008;-15036122932279 -50 123600006;\
+    33432356056391 -51 123600005;773885169023 -47 123600004;-12623959837905 -51 123599984;2172271\
+    2593773 -51 123599983;-1585644598929 -48 123599982;-14896799473593 -51 123599980;-257049603333\
+    83 -51 123599978;19203419827115 -50 123599977;-54969604390479 -51 123599976;-7788853600375 -5\
+    0 123599974;-50100448222297 -51 123599973;-25925460500953 -51 123599972;-5874509963033 -49 123\
+    599971;-643457080353 -48 123599952;6966918431703 -51 123599951;2568182518423 -49 123599950;-33\
+    5302510425 -48 123599948;61544800481 -48 123599946;11782382707809 -50 123599945;2246322179841 \
+    -51 123599944;19439312411579 -50 123599942;45427812010487 -51 123599941;2226806146983 -48 1235\
+    99940;3780886459425 -48 123599939;775650629739 -50 123599938;44677977215059 -51 123599920;-340\
+    2207541327 -50 123599919;-2825069643321 -48 123599918;-23799776839911 -50 123599916;8935818017\
+    161 -50 123599914;1199903171069 -49 123599913;-4090336756049 -51 123599912;2137247126209 -51 1\
+    23599910;-35691831278597 -51 123599909;-74508475375 -50 123599908;19276591085153 -50 123599907;\
+    -1716489555347 -51 123599906;20258456902867 -51 123599905;17908649851301 -51 123599888;-13811\
+    66890915 -49 123599887;290527801699 -49 123599886;-31770382762631 -51 123599884;633978867413 -\
+    45 123599882;18440146688715 -51 123599881;91348347864451 -51 123599880;52294296941 -47 1235998\
+    78;-7088645572045 -50 123599877;7341160489207 -51 123599876;-2405345192679 -48 123599875;-6191\
+    521403705 -49 123599874;6123346941005 -49 123599873;2878255520939 -51 123599872;-405363204730\
+    5 -51 123596240;4914289013379 -49 123596239;-2752092142469 -50 123596238;-4805438061047 -50 12\
+    3596176;9341482848025 -51 123596175;-2186245691679 -49 123596174;2362761538639 -51 123596172;2\
+    8494155155935 -51 123595952;-2755007011995 -50 123595951;5318074832809 -51 123595950;416811022\
+    1033 -51 123595948;-1195899795351 -49 123595946;-3494853492701 -51 123595941;-2990552684433 -4\
+    8 123595920;-18954650838883 -50 123595919;905548632157 -51 123595918;7971673914179 -50 1235959\
+    16;21051075902271 -50 123595914;-20173194417247 -51 123595913;13994525992241 -50 123595909;-11\
+    315839946813 -50 123595908;2005873806441 -49 123595888;33281937346769 -51 123595887;-135959441\
+    4303 -49 123595886;-37266421655063 -51 123595884;414677216739 -50 123595882;-27204106962767 -5\
+    1 123595881;-17750635063329 -50 123595880;-8582821012467 -50 123595877;-24860338519601 -51 123\
+    595876;-1959043448877 -51 123595875;-3545650626807 -51 123595824;-18036323415407 -50 123595823;\
+    10449045878667 -49 123595822;963241661401 -49 123595820;-39065630388745 -51 123595818;-809443\
+    64964921 -51 123595817;-22509667517403 -50 123595816;-2265161401633 -51 123595814;221312245439\
+    3 -49 123595813;-706421602793 -50 123595812;27039081258123 -51 123595811;-6439898568493 -49 12\
+    3595809;-9261887564359 -51 123595792;11557522715659 -50 123595791;33159953197233 -51 123595790;\
+    5587041847545 -51 123595788;-30585902905817 -51 123595781;22633635551885 -51 123595780;124924\
+    54377523 -51 123595779;8631421120123 -49 123595777;2148935195069 -51 123595776;15330864741611 \
+    -50 123469264;10046283578901 -51 123469262;498121537143 -50 123469200;4221764519891 -49 123469\
+    199;-3480079531097 -48 123469198;-22418908741701 -51 123469196;12081134053315 -51 123469104;-1\
+    2287124293207 -49 123469103;33396432134651 -51 123469102;-45915504231455 -51 123469100;1994470\
+    2575341 -51 123469098;-6652204111137 -51 123469097;-26562495587927 -50 123469008;-975427517588\
+    9 -51 123469007;-41248337870925 -50 123469006;-53837952641145 -51 123469004;-9244668061049 -5\
+    0 123469002;68381429914993 -51 123469001"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 526).take 496) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.rows.drop 14).take
+        496 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.one 14 496
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 3584).take 509) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.rows.drop 0).take
+        509 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.one 0 509 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 1005
+    (certificateNumeral% "119846208990821060515287012719268315574531798596153771515618264171526\
+    4479000704792134375776311685514102939249483306711869261729258163360843768498297690679220\
+    5717241393665780082470079558585669341983099793105208297505379524591543007427976612637709\
+    7336669922953060067541622907545032120277480551003315087711316650")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 526).take 496)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 3584).take 509)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice007
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice008
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-15790660515733 -51 123468999;-3877112422\
+    467 -49 123468998;-2214394866107 -49 123468944;-10164976246931 -50 123468943;-37892596832749 -\
+    51 123468942;-39222876225101 -51 123468940;21410030860907 -50 123468938;-5644257050483 -48 123\
+    468937;-98218985406955 -51 123468935;13709280708397 -50 123468934;-7472069425143 -51 123468933;\
+    17418550485035 -49 123468932;-81052923369867 -51 123468910;52902633296619 -51 123468908;21770\
+    999817501 -51 123468905;1417719857159 -47 123468902;-6233795758515 -48 123468900;-225004074842\
+    49 -51 123468899;-26408659514903 -51 123468848;10681209004211 -49 123468847;-5652693363365 -4\
+    9 123468846;-68446840037581 -51 123468844;-19358469115321 -49 123468842;-70277196123963 -51 12\
+    3468841;58325139355119 -51 123468839;-4347403733293 -48 123468838;-3924561719811 -47 123468837;\
+    -70815697528053 -51 123468836;-64974603428167 -51 123468835;-13240372734529 -51 123468834;-88\
+    8056016047 -46 123468833;191430256301 -45 123468814;-3434625726325 -50 123468812;4644916365901\
+    3 -50 123468809;35140788438401 -51 123468806;16523310730767 -50 123468804;28772213180271 -51 1\
+    23468803;27226784022945 -51 123468801;-13303931921313 -51 123468800;894374809879 -47 123465168;\
+    -3969837297189 -50 123465167;-4142360639649 -49 123465166;4660638167657 -50 123465104;-111180\
+    41311215 -51 123465103;16948498579827 -51 123465102;869618641323 -49 123465100;12221064252191 \
+    -51 123465040;13290049670337 -51 123465039;-45878931967955 -51 123465038;-21600947179755 -51 1\
+    23465036;-12091996107365 -50 123465034;3026433938867 -50 123465008;2675358014123 -51 123465007;\
+    -2846251337279 -49 123465006;6210490124363 -49 123465004;2124204623451 -50 123465002;-1144185\
+    003551 -49 123465001;-1043992498197 -47 123464942;20831504973225 -51 123464940;9083463534555 -\
+    49 123464938;-52998311994163 -51 123464937;-14047637137681 -51 123464912;1436238695005 -51 123\
+    464911;209668080267 -49 123464910;42486303745 -44 123464908;-13826163941959 -51 123464906;-102\
+    66505710353 -50 123464905;-10111474707755 -51 123464903;-1660749555231 -51 123464902;-47545244\
+    29317 -50 123464880;-6739016236103 -51 123464879;-33326019145021 -51 123464878;15802485395833 \
+    -51 123464876;-332633693625 -49 123464874;-4122344048835 -48 123464873;7760353247375 -50 12346\
+    4871;12541566659765 -51 123464870;-10996243122053 -51 123464869;8037655109689 -50 123464848;10\
+    722454640891 -51 123464847;38317827042025 -51 123464846;-10963547050025 -49 123464844;-3265147\
+    1639047 -51 123464842;12575931767725 -50 123464841;-2583935169943 -49 123464839;-420145693039 \
+    -49 123464838;-5340340770531 -50 123464837;-1967530281625 -48 123464836;-589967768599 -51 1234\
+    64816;-7309798710475 -50 123464815;15707814599877 -51 123464814;-4571012501215 -49 123464812;-\
+    2825134810309 -51 123464810;11834507710333 -51 123464809;4635097086055 -50 123464807;263592063\
+    98315 -51 123464806;11194406653427 -51 123464805;-1888674216763 -50 123464804;-47879412365 -5\
+    1 123464803;-8666830273117 -50 123464752;-13099025972285 -51 123464751;-6108497797219 -50 1234\
+    64750;-7073047645579 -49 123464748;-1352791519197 -48 123464746;13278470026287 -51 123464745;8\
+    094544351969 -51 123464743;-18177609625955 -50 123464742;58198234249691 -51 123464741;16934378\
+    685913 -51 123464740;-29115414803715 -50 123464739;-12026271380561 -51 123464737;2697942025546\
+    9 -51 123464720;3092257529423 -49 123464719;-46444283235689 -50 123464718;6880225794169 -50 12\
+    3464716;-28586672925949 -51 123464714;-114645867033 -43 123464713;-4641245063939 -49 123464711;\
+    3243886257729 -51 123464710;-22489304310715 -51 123464709;-43341729311203 -51 123464708;10508\
+    848844943 -51 123464707;-21844368402123 -51 123464705;-14306110234675 -49 123464704;1278874418\
+    0323 -51 123338064;1428502207629 -49 123338063;-2220013282869 -51 123338062;-16214512247893 -5\
+    1 123338058;8210677039675 -51 123338032;-10192061973105 -50 123338031;-18701351288049 -50 1233\
+    38030;-2624831601281 -51 123338028;-44233417823653 -51 123338026;-9772611142071 -50 123338025;\
+    25565135679671 -51 123337935;-7343108415165 -50 123337930;-2730827893343 -49 123337929;1568905\
+    6438687 -50 123337926;-3642433798893 -51 123337903;-17649934953529 -51 123337898;-149856074546\
+    83 -51 123337897;-47292662770101 -51 123337894;-4724739250357 -50 123337893;-3892818123091 -4\
+    9 123337840;6732008473979 -51 123337839;-1006395502695 -51 123337838;14124619043307 -51 123337\
+    836;1992752388659 -50 123337834;2066667565317 -51 123337833;32972239948629 -51 123337830;16004\
+    451679557 -50 123337829;-2905049122803 -50 123337828;1299161086727 -50 123337827;851896615309 \
+    -47 123337802;-2000306479379 -50 123337801;28204916947913 -51 123337798;-9164035485223 -50 123\
+    337797;-5412669629763 -50 123337795;3081975895223 -51 123337744;12744899288295 -51 123337743;2\
+    4722169832843 -50 123337742;17259289014015 -51 123337740;-8571627668597 -51 123337738;-2396241\
+    9460735 -51 123337737;-18333148924395 -50 123337734;53596581070687 -50 123337733;-500911323768\
+    9 -49 123337732;16646130668217 -51 123337731;-6571686838891 -50 123337730;-1843627134935 -49 1\
+    23337729;16124422282797 -51 123337728;-9787862521135 -51 123333968;-7983129419781 -51 12333396\
+    7;4757775316811 -49 123333966;511738345023 -51 123333962;2208218824053 -51 123333936;263594118\
+    5265 -49 123333935;9785272247261 -50 123333934;-21440091214301 -51 123333932;7702282260655 -5\
+    0 123333930;-17388127442277 -51 123333929;-279669850191 -51 123333839;16675045621489 -50 12333\
+    3834;-15947277254995 -50 123333833;41906433149559 -51 123333830;-1087843473577 -49 123333807;-\
+    4283799784515 -49 123333802;-56767184981805 -51 123333801;-550022622655 -44 123333798;50557669\
+    91771 -51 123333797;-4361624492915 -50 123333744;3971720148447 -51 123333743;4816151771145 -4\
+    9 123333742;1989260339559 -50 123333740;-25504230492211 -50 123333738;-13301596882063 -50 1233\
+    33737;-6027759542411 -48 123333734;22472120126993 -50 123333733;-5100478336471 -50 123333732;8\
+    089271110087 -51 123333731;-3830236422777 -50 123333648;8523480858293 -50 123333647;-914695462\
+    59 -46 123333646;-9039189228133 -51 123333644;4555849817069 -51 123333642;22551548229151 -50 1\
+    23333641;-18693066349997 -50 123333638;3745640973031 -51 123333637;-2476611193973 -51 12333363\
+    6;-23331871377049 -51 123333635;-2190117267269 -48 123333633;26349854389081 -51 123333632;-737\
+    267571591 -51 117439888;474089289971 -48 117439887;1421755652565 -47 117439885;-1577679225077 \
+    -51 117439884;-20196605414879 -51 117439852;4731479978041 -49 117439851;34873983821241 -51 117\
+    439660;6032778592001 -50 117439659;797509967423 -51 117439658;50347966504747 -52 117439653;288\
+    0832179209 -51 117439597;2869276860463 -51 117439596;-4244236412517 -49 117439595;137815649956\
+    05 -51 117439594;63414027323 -49 117439593;-9263066011979 -50 117439592;-9134948885731 -50 117\
+    439589;20040447832735 -50 117439588;-49891756453 -48 117439587;32098777047023 -51 117439535;-2\
+    8532505581939 -51 117439532;-17000459504487 -50 117439531;-19628262554901 -51 117439530;-26396\
+    71324077 -47 117439528;-8082534457033 -50 117439527;1496392796761 -51 117439526;3343906992889\
+    1 -51 117439525;7074809890327 -49 117439523;4124051931969 -49 117439522;167147728623017 -52 11\
+    7439521;-1864426697417 -49 117439500;514591285167 -51 117439499;578949115235 -47 117439493;-18\
+    621902667233 -51 117439491;-16659800079719 -50 117439489;8550731561803 -52 117439488;148368136\
+    13181 -51 117308816;-17052622316781 -51 117308815;-15675563837149 -51 117308813;-336202800306\
+    9 -51 117308812;53749339788019 -51 117308780;-7668573913573 -50 117308751;-18207458421047 -50 \
+    117308748;823462045769 -51 117308747;-4920435388903 -51 117308746;-5633471617601 -51 117308688;\
+    -935482637671 -51 117308687;26572413270849 -51 117308685;-7297762996897 -50 117308684;4519139\
+    13971 -50 117308683;-25169371105359 -51 117308682;-122166248449 -51 117308681;-755592337535 -4\
+    7 117308680;-15599165032153 -50 117308623;7613722425229 -50 117308620;-16112989374129 -50 1173\
+    08619;-24561206332963 -51 117308618;-16060823154157 -50 117308616;6295431303905 -50 117308614;\
+    15372042248997 -50 117308591;-7105352392403 -50 117308588;-6191558564709 -50 117308587;-241501\
+    46574383 -51 117308586;-12896477343063 -51 117308584;1033847862175 -50 117308582;1949878012028\
+    3 -51 117308581;-17531994561051 -51 117308528;503357756975 -48 117308527;10380546272011 -50 11\
+    7308525;-2301873785979 -51 117308524;-2780497502607 -50 117308523;42647490347961 -51 117308522;\
+    -4222338954967 -51 117308521;15766480100199 -50 117308520;-16015255800121 -50 117308518;16287\
+    1145083 -50 117308517;-3445139521221 -49 117308516;20229826937747 -51 117308515;-342232619989 \
+    -51 117308492;-6669696722707 -49 117308490;5664559733455 -51 117308488;-6784388259509 -51 1173\
+    08486;-5945089991331 -50 117308485;-404028148585 -46 117308483;-20195330641845 -51 117308463;2\
+    261381078021 -50 117308460;-10297287877279 -51 117308459;-19191491148227 -50 117308458;2720265\
+    3957777 -51 117308456;2928436929555 -49 117308454;1975381441139 -50 117308453;-4320993250245 -\
+    48 117308451;6054980488399 -50 117308450;-6398800706207 -50 117308449;-14793178601879 -51 1173\
+    08431;-16705347263385 -51 117308428;1438336460009 -51 117308427;-41380046405261 -51 117308426;\
+    3038030015929 -49 117308424;6179929672427 -50 117308422;-9812134995383 -49 117308421;578527527\
+    5729 -50 117308419;-13318710192081 -51 117308418;-16703680653945 -51 117308417;144512831017 -5\
+    1 117308416;-2048636870827 -49 117307888;4925066685213 -51 117307887;-2755062886131 -49 117307\
+    792;-1804215681541 -48 117307791;3987831993835 -49 117307789;4203186665179 -51 117307788;-9748\
+    330564363 -51 117307759;1217854972605 -46 117307756;1453871383317 -48 117307755;143874747307 -\
+    50 117307727;-6409006546917 -51 117307724;13874435133817 -51 117307723;-5692650547249 -50 1173\
+    07664;1923806287329 -50 117307663;-4164301042669 -51 117307661;12531200573045 -51 117307660;91\
+    27421144183 -50 117307659;1625508270825 -49 117307658;2387401260935 -51 117307657;101017443352\
+    1 -51 117307656;-17038267619251 -51 117307599;-4860455434865 -48 117307596;-8439821181369 -50 \
+    117307595;-2479948315259 -50 117307594;5857162525247 -51 117307592;15828381353453 -51 11730759\
+    0;528358187847 -50 117307567;-37327073576649 -51 117307564;31488918219 -48 117307563;-85689669\
+    76767 -51 117307560;324197105143 -50 117307558;-33844034376555 -51 117307504;-1907620629877 -5\
+    1 117307503;-746239133925 -48 117307501;-11075044595971 -51 117307500;-31769771358131 -51 1173\
+    07499;6840512495323 -51 117307498;51442517081 -45 117307497;-47734726216877 -51 117307496;4851\
+    882055321 -49 117307494;14378314190849 -51 117307493;135224460493 -48 117307492;-2702066034338\
+    9 -51 117307491;-1539421107495 -51 117307471;-193198008731 -47 117307468;-2899836004197 -49 11\
+    7307467;-2995953083335 -50 117307466;-475567281193 -47 117307464;-1170908931561 -48 117307462;\
+    -2057272798223 -50 117307461;-4375444838045 -48 117307459;-9751310835783 -51 117307458;-822853\
+    9361301 -50 117307439;-27978071878915 -51 117307436;-5965026966505 -49 117307435;-461675459811\
+    1 -51 117307434;8380116575939 -51 117307432;4755855778847 -51 117307430;10292112465383 -51 117\
+    307429;18775037081611 -51 117307427;-333336632135 -51 117307426;21185591793505 -51 117307425;-\
+    449280825753 -46 117304816;1664965918763 -51 117304815;1915995922589 -50 117304720;87440403413\
+    9 -50 117304719;-1680237672519 -50 117304717;-11168485028993 -51 117304716;-10377126764923 -5\
+    0 117304687;17893223362169 -51 117304684;-8973201044731 -51 117304683;-30633580756613 -51 1173\
+    04495;-52995442468983 -51 117304492;34071959383809 -51 117304491;-10495757759761 -51 117304490;\
+    32029445992957 -51 117304485;79541395083 -50 117304432;-11219315679991 -51 117304431;-3289008\
+    8994037 -51 117304429;38534741228359 -51 117304428;-11322016769065 -51 117304427;4502506099659\
+    3 -51 117304426;-9548552062157 -49 117304425;2473785923837 -48 117304424;14191159869883 -50 11\
+    7304421;-20255465281793 -51 117304420;1190120309587 -48 117304419;16076263417447 -50 117304367;\
+    71221201767857 -51 117304364;30114882484467 -51 117304363;-13435780859861 -50 117304362;-2747\
+    1181301337 -51 117304360;1234607284867 -51 117304358;968074631249 -49 117304357;-100290365355\
+    5 -51 117304355;-14045657841447 -51 117304353;6747092172551 -50 117304335;27684638272451 -51 1\
+    17304332;-11087479971551 -51 117304331;-1184064672237 -48 117304325;-19779719947767 -50 117304\
+    323;-10066011515085 -50 117304321;7163818877947 -51 117304320;-8475192690027 -51 117243280;-75\
+    46800704965 -50 117243279;1164891477465 -49 117243277;-132123539851 -44 117243276;-42480001139\
+    87 -51 117243244;5600040900661 -50 117243243;5899735395451 -49 117243212;-3529655363137 -49 11\
+    7243211;-1480945284025 -50 117243149;2425240990629 -48 117243148;-5001738502495 -50 117243147;\
+    3282192817239 -48 117243146;4958195811015 -51 117243145;-1281682459753 -49 117243144;216356072\
+    2395 -51 117243052;-5294159091293 -51 117243051;-1898630385549 -49 117243048;-737572519415 -4\
+    9 117242989;-3025499898893 -51 117242988;5990665207683 -51 117242987;11298430960433 -50 117242\
+    986;498273325069 -51 117242985;7851067039515 -49 117242984;4676031946087 -51 117242981;-575220\
+    6018935 -50 117242980;-12430451228421 -51 117242979;19795083131507 -51 117242927;3913581509954\
+    3 -51 117242924;25115214977527 -51 117242923;-1613130267921 -50 117242922;-3043945634525 -49 1\
+    17242920;-24583518618069 -51 117242917;-953881078559 -48 117242915;-7815097576465 -51 11724291\
+    4;-974563051631 -51 117242913;-24783875202691 -51 117242892;-255047342683 -45 117242891;-15018\
+    96007989 -51 117242890;-2033269468001 -48 117242888;-2668068492933 -51 117242885;-106459616729\
+    51 -51 117242883;11669540762437 -51 117242881;-56503026087 -44 117242880;13028549056935 -51 11\
+    6915632;9177760321439 -50 116915629;-24517199333687 -51 116915600;-5274105143119 -49 116915599;\
+    11670771879483 -50 116915597;-10289819787871 -51 116915596;-2029616201953 -49 116915565;15876\
+    657102039 -51 116915564;-8493966238155 -51 116915563;5822053049665 -51 116915533;-62642671189\
+    3 -51 116915532;-22306708359275 -51 116915531;6475094666485 -49 116915530;16216205177529 -50 1\
+    16915469;-46200603427 -50 116915468;6317073297715 -49 116915467;-28152942791545 -51 116915466;\
+    18761719059139 -51 116915464;18815341716205 -50 116915408;340848133573 -46 116915407;-45481543\
+    9507 -51 116915405;26060492312083 -51 116915404;-21285467439371 -51 116915403;6242139212611 -5\
+    1 116915402;1589553141857 -46 116915400;8334705373747 -51 116915399;4690141281967 -51 11691539\
+    8;39665491345705 -51 116915373;-40379029911991 -51 116915372;13298522443577 -51 116915371;-187\
+    02792452659 -50 116915370;-13345802035827 -51 116915368;-26348467650601 -51 116915366;15359430\
+    32491 -50 116915365;-10802975047399 -51 116915341;-36268267069 -50 116915340;-12169708378995 -\
+    50 116915339;-1253549589021 -47 116915338;-15175430593591 -51 116915336;6308773244265 -50 1169\
+    15334;-60704399631 -47 116915333;19429925253587 -51 116915332;37253569758409 -51 116915309;-76\
+    49657007391 -49 116915308;51211774123 -49 116915307;3638256357309 -49 116915306;-2251584903488\
+    3 -50 116915304;-2831027962993 -49 116915302;-15035071474175 -51 116915301"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 1022).take 402) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.rows).drop
+        510).take 402 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.two 510 402
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 4093).take 508) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.rows).drop
+        509).take 508 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.two 509 508
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 910
+    (certificateNumeral% "119846208990821060515287012719079231596708187265129847962289231163261\
+    7014202602830634859478613272332170268670151089209361292117494241076442782763479847608709\
+    0728558983023205714018822423214196223040790643337439949582402708325471874862179256066641\
+    5100475758880120794229607579374170453578375677568944015565040298")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 1022).take 402)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 4093).take 508)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice008
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice009
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-1480081936629 -51 116915300;-72155482299\
+    19 -51 116915299;81694845287 -50 116915248;1945070420769 -51 116915247;-38444113457561 -51 116\
+    915245;5313918920547 -51 116915244;4017716989881 -49 116915243;-42815780661969 -50 116915242;3\
+    1976987393163 -51 116915240;-44583445507793 -51 116915239;-43444090595879 -51 116915238;291154\
+    0270467 -47 116915237;-12520504691447 -50 116915236;27235262597047 -51 116915235;1845296933622\
+    3 -50 116915234;19500352103523 -51 116915233;36915458988577 -51 116915213;1874618859815 -48 11\
+    6915212;-39483791246597 -51 116915211;-306041143689 -51 116915210;1116696893981 -48 116915208;\
+    4036759086085 -50 116915206;-22448119535069 -50 116915205;5127868515013 -51 116915204;-7361595\
+    3342883 -51 116915203;27961891588667 -51 116915201;-259705291533 -45 116915200;-457176354023 -\
+    48 116914608;-7182989566401 -50 116914605;-30262280743157 -51 116914576;-4597315927179 -51 116\
+    914575;52183779939 -44 116914573;978415593063 -51 116914572;-4343476877903 -49 116914541;57164\
+    53628251 -51 116914540;-19218009031645 -51 116914539;-7377878690605 -51 116914509;-73651202924\
+    01 -51 116914508;-507336846483 -47 116914507;-9065353003335 -51 116914445;-33735805545621 -51 \
+    116914444;-10292039974025 -50 116914443;25976384019459 -51 116914442;-5158201674973 -50 116914\
+    440;-2631783732161 -49 116914384;2996262169445 -51 116914383;-5389005946099 -50 116914381;-100\
+    18395076169 -51 116914380;-17312436804777 -51 116914379;2175322050761 -50 116914378;-601253725\
+    0477 -49 116914376;2802403990753 -48 116914375;-1869307593669 -48 116914374;7681019223273 -51 \
+    116914349;-1884309708773 -51 116914348;4767940138779 -51 116914347;2363224386631 -50 116914344;\
+    -275459032333 -51 116914342;-9381049301415 -51 116914317;-3206667340755 -50 116914316;-232293\
+    42783077 -51 116914315;-3490194964419 -50 116914314;-9530428122315 -51 116914312;-724274135682\
+    3 -50 116914310;-2255967979443 -51 116914309;-717280333745 -49 116914308;1120213954807 -50 116\
+    914285;7916013556889 -51 116914284;-8622635397195 -50 116914283;-414746973421 -47 116914282;12\
+    348827873911 -51 116914280;-2895207318427 -49 116914278;21180660054809 -51 116914277;461441448\
+    337 -51 116914276;-10116028349211 -51 116914224;-5214306676633 -51 116914223;-9661359670367 -5\
+    0 116914221;6430423717117 -51 116914220;3617129990829 -51 116914219;-1113606347899 -49 1169142\
+    18;-12016523798441 -50 116914216;-1596562793899 -50 116914215;1012825111565 -50 116914214;1529\
+    58535057 -46 116914213;-8133330444605 -50 116914212;16670304389447 -51 116914211;545444624609 \
+    -46 116914210;-1745060499765 -50 116914209;-600202864087 -48 116911632;36054979017679 -51 1169\
+    11600;6837017379259 -50 116911599;688183874729 -48 116911536;45145883223 -44 116911535;4392229\
+    5173 -47 116911533;-47245879083995 -51 116911504;3149693493059 -49 116911503;4249278687617 -4\
+    8 116911501;1054669737947 -51 116911500;4617426738591 -50 116911472;-38787712802269 -51 116911\
+    471;-5044406110677 -51 116911469;26052399983637 -51 116911468;6409838802573 -51 116911467;1435\
+    396285199 -50 116911440;13455599793999 -51 116911439;26318439158485 -51 116911437;555333514374\
+    15 -51 116911436;3438720821581 -50 116911435;16623862649163 -51 116911434;-19688650502941 -50 \
+    116911376;-8427038722037 -49 116911375;-2103339206547 -50 116911373;-2530923312467 -47 1169113\
+    72;33100828368641 -51 116911371;-3957107582015 -51 116911370;3564109824165 -51 116911368;-1657\
+    155390771 -49 116911344;36888296301959 -51 116911343;-17855039902305 -50 116911341;-2813989613\
+    5863 -51 116911340;56709080106273 -51 116911339;239373761059 -47 116911338;1291761132115 -49 1\
+    16911336;3048021249449 -49 116911335;7221028811707 -50 116911312;-9542199363155 -50 116911311;\
+    4995667892741 -50 116911309;15672830288939 -51 116911308;17453820089719 -50 116911307;-7059116\
+    634963 -49 116911306;-74030516407 -49 116911304;13478513117051 -51 116911303;31744985790147 -5\
+    1 116911302;640664318311 -50 116911280;-15873900574795 -50 116911279;-13793309885217 -51 11691\
+    1277;-35826982485723 -51 116911276;843617446453 -49 116911275;-5668977924663 -50 116911274;268\
+    94465410641 -51 116911272;-4306441006711 -51 116911271;11224624457663 -50 116911270;7528086963\
+    987 -51 116911269;10448791750279 -51 116911248;6916385788011 -51 116911247;8293000282337 -51 1\
+    16911245;3690255874543 -49 116911244;-10150994702111 -50 116911243;2200046702881 -50 116911242;\
+    -4713652700215 -49 116911240;-12998430445181 -51 116911239;2032468946917 -50 116911238;885554\
+    4656431 -51 116911237;-1663346164829 -51 116911236;9637515547389 -49 116911216;36489423894667 \
+    -51 116911215;2187616412573 -50 116911213;-9487295266069 -50 116911212;8944764507219 -48 11691\
+    1211;1420559167719 -49 116911210;-2007674610351 -47 116911208;31651708031215 -51 116911207;310\
+    03716956391 -51 116911206;267887683515 -47 116911205;5308023770879 -50 116911204;2146874956659\
+    1 -51 116911203;8036780992957 -51 116911152;16939451129269 -50 116911151;23358359716125 -51 11\
+    6911149;8978895842581 -49 116911148;8131821929925 -51 116911147;-1530609944043 -47 116911146;1\
+    9946077972307 -51 116911144;-33458904981457 -51 116911143;-1316385200873 -50 116911142;2470225\
+    176831 -48 116911141;14394661888557 -51 116911140;-13847729299791 -49 116911139;2146732688313\
+    9 -51 116911137;13039421121755 -51 116911120;21118874990165 -51 116911119;3074364758489 -48 11\
+    6911117;-26340671339669 -51 116911116;-7185585387095 -50 116911115;-21028730573199 -51 1169111\
+    14;6212321652633 -48 116911112;-2950262601369 -51 116911111;-1888770541011 -47 116911110;-1631\
+    247003151 -49 116911109;-4828156980897 -51 116911108;-8765284919997 -51 116911107;361337428324\
+    9 -51 116911105;-13022294976249 -51 116911104;-9419984639647 -51 116910608;5219989813703 -48 1\
+    16910576;-11195242615311 -50 116910575;-1912928856125 -49 116910512;6502234621701 -49 11691051\
+    1;1032110290749 -48 116910509;7847441864801 -50 116910480;210010918095 -51 116910479;-51646870\
+    97629 -50 116910477;512919559331 -51 116910476;-36463192495125 -51 116910448;130340963733 -50 \
+    116910447;-25146038556089 -51 116910445;1310986802133 -49 116910444;-9470236734115 -51 1169104\
+    43;17835666289507 -50 116910416;-632976862985 -47 116910415;51510109776877 -51 116910413;-9633\
+    712740761 -50 116910412;16067527603441 -51 116910411;7145883287991 -50 116910352;660642716681\
+    1 -47 116910351;11447987596197 -50 116910349;-1494093414527 -49 116910348;-55183287271 -49 116\
+    910347;-5826215153189 -51 116910346;-2088991240779 -50 116910344;-3333593979755 -48 116910320;\
+    -20668474654261 -51 116910319;38012062760647 -51 116910317;-7966601445 -51 116910316;151391351\
+    85133 -50 116910315;4217006354871 -50 116910314;-7280223680089 -51 116910312;-2494154782277 -5\
+    1 116910311;33713492834055 -51 116910288;-27604232891079 -51 116910287;-6082635774603 -50 1169\
+    10285;1047534185339 -50 116910284;628887713871 -51 116910283;1242600980437 -48 116910282;-4383\
+    5509144049 -51 116910280;-166738785453 -44 116910279;4004881232301 -51 116910278;-55074480031\
+    5 -48 116910256;-6090268783803 -50 116910255;-9667026547663 -51 116910253;7944541842019 -50 11\
+    6910252;3926722387359 -50 116910251;-6429774890599 -51 116910248;-12874783316345 -51 116910247;\
+    -2547781632587 -50 116910246;-1616808310419 -51 116910224;4292358687815 -51 116910223;3044440\
+    3939 -48 116910221;-12003519159647 -50 116910220;-870883392261 -51 116910219;-1498452230407 -4\
+    9 116910218;-33030407096779 -51 116910216;9149101478795 -51 116910215;653258947685 -51 1169102\
+    14;-3613794142229 -50 116910213;-28257678511327 -51 116910192;-7220717511949 -50 116910191;117\
+    46762563287 -51 116910189;-4468937335075 -50 116910188;-9041579058579 -51 116910187;-106949033\
+    28151 -51 116910186;-5168377506127 -51 116910184;-2262679064673 -50 116910183;198667326307 -5\
+    1 116910182;-5131635714767 -50 116910181;7135896793141 -51 116910180;1301263225097 -49 1169101\
+    79;9644147503771 -51 116910128;-11702307838237 -50 116910127;-12367789911833 -50 116910125;131\
+    8308192535 -49 116910124;-8547051595851 -49 116910123;-13014559486537 -51 116910122;-151974269\
+    01833 -51 116910120;1844982388265 -51 116910119;1762161243531 -49 116910118;16267313787869 -5\
+    1 116910117;-707077987569 -50 116910116;88533912333 -47 116910115;2065925696269 -48 116910113;\
+    5816999399647 -51 116909488;-6302692835289 -50 116909485;-8190102295269 -50 116909456;35744770\
+    074263 -51 116909455;2534683876495 -50 116909453;3300600466549 -48 116909452;6307192941607 -5\
+    1 116909421;-9588479123777 -49 116909420;9806284590127 -51 116909419;17976754071411 -51 116909\
+    389;21383738762327 -51 116909388;-6170321642749 -51 116909387;-10468284300425 -51 116909325;-3\
+    8275711210369 -50 116909324;-779098993349 -51 116909323;-1528970590203 -51 116909322;-95877371\
+    3513 -51 116909320;973415964007 -49 116909264;17250687521511 -50 116909263;-13710092553959 -5\
+    1 116909261;51843503357049 -51 116909260;-8939206886949 -50 116909259;-32608774059283 -50 1169\
+    09258;-768559119667 -50 116909256;-494696608353 -47 116909255;-88257388477 -44 116909254;49225\
+    00850521 -50 116909229;13401549767773 -51 116909228;123588683371 -50 116909227;-1628526452881 \
+    -50 116909224;-35005905389571 -51 116909222;-6903405338659 -51 116909197;13127313739881 -51 11\
+    6909196;-21666884085583 -51 116909195;-5799575362563 -51 116909194;820074099491 -47 116909192;\
+    5196728369551 -51 116909190;-6958569794491 -51 116909189;7559964231999 -51 116909165;-10638716\
+    270023 -49 116909164;-2426650605287 -51 116909163;16314584765045 -51 116909162;2907728352163 -\
+    51 116909160;-22332386206407 -51 116909158;-14148668775861 -51 116909157;296742324685 -49 1169\
+    09156;13719671304265 -51 116909155;11247229913667 -51 116909069;-6420989840549 -49 116909068;-\
+    3649022537745 -49 116909067;3012242559267 -48 116909066;32529775924645 -51 116909064;666264985\
+    6253 -51 116909062;8644137349277 -51 116909061;5308394735987 -51 116909060;292980499883 -51 11\
+    6909059;-14237566367339 -51 116909056;-681260113465 -49 116908464;-6819105938435 -50 116908461;\
+    13701012760651 -51 116908432;7227099540933 -51 116908431;-678195531743 -47 116908429;57607157\
+    33467 -51 116908428;30058932556213 -51 116908397;1937329248917 -51 116908396;-4274937521687 -5\
+    0 116908395;-26994853061695 -51 116908365;5199895679145 -50 116908364;4091495251491 -51 116908\
+    363;-1134611285787 -49 116908301;20232700115253 -51 116908300;3521785743503 -49 116908299;-334\
+    1570163349 -50 116908298;1946225648111 -50 116908296;-2763571777733 -50 116908240;895095394271\
+    9 -51 116908239;-22618903081761 -50 116908237;1575394693643 -49 116908236;-3313339146019 -51 1\
+    16908235;-15165950720385 -51 116908234;-8673114224745 -51 116908232;-2835631036671 -51 1169082\
+    31;-1775678318161 -51 116908230;-6105039178139 -51 116908173;-318177253793 -46 116908172;13438\
+    926206395 -51 116908171;-3874220935679 -51 116908170;-2636763901479 -51 116908168;152304529295\
+    3 -51 116908166;6336836134477 -51 116908141;5326980864053 -49 116908140;-2730374600033 -49 116\
+    908139;5158553965887 -51 116908138;-557023019851 -47 116908136;-4940417241231 -50 116908134;13\
+    914284799801 -49 116907408;6827638385489 -51 116907407;173125640309 -46 116907405;125923789328\
+    99 -50 116907404;-6554136945333 -51 116907372;5682778089061 -49 116907371;4340575078589 -50 11\
+    6907181;8117188378803 -50 116907180;11652016676437 -50 116907179;2231811894713 -51 116907178;6\
+    457601817359 -51 116907173;6599713189565 -51 116907149;612183770447 -48 116907148;217594619411\
+    17 -51 116907147;-9121646407533 -51 116907146;-4819366678213 -51 116907144;-8029617591481 -51 \
+    116907141;-16882623826081 -51 116907140;7215996455435 -50 116907056;-36668671622607 -51 116907\
+    055;-43428080648375 -51 116907053;-1121149806013 -51 116907052;-6193690742589 -51 116907051;-1\
+    3050952447247 -50 116907050;-11174249428717 -50 116907048;17437254445657 -51 116907047;2353339\
+    947453 -48 116907046;16446561256565 -51 116907045;823330210005 -51 116907044;-10236704034721 -\
+    50 116907042;-17992206133299 -51 116907041;-663621298799 -50 116907020;15047534149829 -51 1169\
+    07019;9301777534161 -51 116907013;11039519397585 -51 116907012;6424074305723 -48 116907009;-17\
+    9964841211 -46 116907008;15327772540187 -51 116906384;42219806535685 -51 116906383;32451215908\
+    7 -48 116906381;32608021237423 -51 116906380;-1767383425223 -47 116906348;17997909636089 -51 1\
+    16906347;31727520421003 -51 116906157;-5725617441863 -51 116906156;5806718331329 -51 116906155;\
+    123114967831 -42 116906125;-35775985073 -46 116906124;15724095160601 -51 116906123;-125327447\
+    99933 -50 116906122;-15003487371371 -51 116906120;26032620171463 -51 116906117;811451772651 -5\
+    1 116906116;8690056170209 -50 116906032;33484869151791 -51 116906031;55106378656873 -50 116906\
+    029;-19845089081471 -51 116906028;15357398098477 -50 116906027;19848546650507 -51 116906026;46\
+    99664550777 -50 116906024;8681788152475 -50 116906023;-17070223478465 -50 116906022;1257275920\
+    7015 -51 116906021;-26623125721677 -51 116906020;-11331441803437 -51 116906018;-3942014022237\
+    3 -51 116906017;-2889424324919 -51 116898989;-10208726313107 -51 116898986;39972878331117 -51 \
+    116898981;-4130889178375 -48 116898925;752067683385 -47 116898924;17632200283037 -51 116898922;\
+    1529239352977 -49 116898920;-15589576928773 -50 116898917;6300648427737 -49 116898915;-742768\
+    53341017 -51 116898858;27578595716631 -51 116898856;-85196046077 -49 116898855;38112888257741 \
+    -51 116898853;2100795813509 -51 116898851;4568521069623 -49 116898850;-5381711450719 -51 11689\
+    8849;33067089958149 -51 116898829;18311346124669 -51 116898828;-14771758067257 -51 116898827;8\
+    850073008339 -51 116898821;10131454295605 -51 116898819;-5276543236213 -48 116898817;-77553153\
+    85883 -51 116898816;5289143210403 -51 116784656;296731862133 -48 116784624;-4165048036733 -50 \
+    116784560;10731127267161 -49 116784559;-17703506174713 -51 116784557;-487616425193 -47 1167845\
+    28;-38921134403541 -51 116784527;-9311675966333 -50 116784525;-10012930554569 -50 116784524;10\
+    312961408395 -51 116784496;3525776557965 -48 116784495;-1040484677407 -51 116784493;1289668149\
+    4353 -50 116784492;7501549754311 -50 116784491;1370594857773 -50 116784464;-5730360655559 -49 \
+    116784463;-13044408959701 -51 116784461;2060775062715 -50 116784460;13882829532193 -51 1167844\
+    59;-13623534753363 -50 116784458;2074416310579 -48 116784400;-7304344762323 -50 116784399;-334\
+    198726821 -49 116784397;-5546792546371 -51 116784396;-17602164586329 -50 116784395;21207910761\
+    97 -49 116784394;-18036540658705 -51 116784392;-5950991601773 -49 116784336;4778740941551 -50 \
+    116784335;6152649438225 -51 116784333;-11274432375643 -50 116784332;-56310644516523 -51 116784\
+    331;-19132429526605 -51 116784330;-13266463586401 -51 116784328;20887807039387 -51 116784326;-\
+    8751304768101 -51 116784304;-489650447193 -47 116784303;-2685545470299 -49 116784301;249386557\
+    1949 -49 116784300;-25371118215565 -51 116784299;-19005558688613 -51 116784298;7821825057771 -\
+    49 116784296;2495310979181 -49 116784294;16497870119503 -51 116784293;-2527396100705 -48 11678\
+    4272;6104597361117 -51 116784271;-1770148993809 -50 116784269;-2084421281807 -51 116784268"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 1424).take 461) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.rows).drop
+        400).take 461 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.two 400 461 (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 4601).take 442) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.rows).drop
+        505).take 442 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.two 505 442 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 903
+    (certificateNumeral% "119846208990821060515131768142678196348851988291160364417718359206156\
+    4876688136170986089234618583311458486708160252868755027251412006415688525144239736744358\
+    5187825399237398287035061222977387881280745840161056419750959815807985117453984926210542\
+    1256817668022921045704380547381783835713270772704764049205406378")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 1424).take 461)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 4601).take 442)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice009
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice010
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-34191832637545 -51 116784267;65747687057\
+    9 -45 116784266;-24756694094127 -51 116784264;11243076800461 -51 116784262;-2461079487601 -48 \
+    116784261;30531208435265 -51 116784260;4022381214365 -50 116784240;-18710091718359 -51 1167842\
+    39;-1098957578623 -47 116784237;-14103475092251 -49 116784236;-9440841737141 -50 116784235;397\
+    30625670963 -51 116784234;-20797051430007 -51 116784232;762209777267 -47 116784230;-9518503490\
+    981 -49 116784229;35274230110243 -51 116784228;-8611431860299 -50 116784227;22380521603077 -5\
+    1 116784208;7329604073099 -50 116784207;-32024914166599 -51 116784205;-16756708231467 -50 1167\
+    84204;-1540329014221 -49 116784203;34585936923111 -51 116784202;-10231117664815 -50 116784200;\
+    4281434990825 -51 116784198;218612212797 -50 116784197;60182569127751 -51 116784196;3075767500\
+    4357 -51 116784195;36730817172229 -51 116784194;-34259270060039 -51 116784176;1339582959975 -4\
+    7 116784175;1232418610009 -48 116784173;-12641356275881 -51 116784172;140752862447 -45 1167841\
+    71;54006982796851 -51 116784170;1270143012351 -50 116784168;-24392830699281 -51 116784166;-234\
+    21805838421 -51 116784165;-33036530760595 -51 116784164;20073860227297 -49 116784163;586818933\
+    15395 -51 116784162;6625092153257 -51 116784161;605326300177 -50 116784144;-8240884669377 -48 \
+    116784143;-38369120001915 -51 116784141;-2151957195735 -47 116784140;-13334164786943 -51 11678\
+    4139;7807313371615 -50 116784138;9335617986257 -50 116784136;45330113358873 -51 116784134;-248\
+    0274910647 -48 116784133;-39091841361207 -51 116784132;-16188627043005 -51 116784131;-33167445\
+    98563 -50 116784130;-6408843842131 -49 116784129;34387390199013 -51 116784128;1923458999403 -5\
+    1 116783600;-5285723097 -45 116783599;2376363933959 -51 116783535;2338371283245 -51 116783504;\
+    1247294685589 -49 116783503;778578923687 -48 116783501;-16368030035613 -51 116783500;153950864\
+    1611 -50 116783472;60904465563 -42 116783471;-9013413205029 -50 116783469;-2255961970475 -49 1\
+    16783468;1086688512535 -48 116783467;-181663924501 -46 116783440;-352766018029 -47 116783439;-\
+    844187538551 -50 116783437;-1376311113333 -49 116783436;507349329313 -50 116783435;11817912270\
+    287 -50 116783376;-10872306717821 -50 116783375;605010019257 -49 116783373;-1786161455555 -48 \
+    116783372;-267063792105 -47 116783371;14854567448447 -50 116783370;3761453776623 -51 116783368;\
+    48697820855 -49 116783312;28166779641913 -51 116783311;-938946335379 -49 116783309;-180128542\
+    43401 -51 116783308;-7817031176969 -50 116783307;-4314186844983 -49 116783306;12628183975393 -\
+    51 116783304;-548490115141 -51 116783302;4363491685515 -49 116783280;5605835534829 -51 1167832\
+    79;20684644662781 -51 116783277;-1065987477015 -51 116783276;-9658793705073 -51 116783275;-160\
+    62364646119 -51 116783272;-518028406659 -51 116783270;-846602827515 -47 116783247;114850333922\
+    33 -51 116783244;-10538128224771 -50 116783243;40297079853 -46 116783242;3790019855103 -50 116\
+    783240;-10237215865577 -51 116783238;-1785202399157 -50 116783237;20876163080397 -51 116783216;\
+    4196650965733 -50 116783215;2791882134385 -50 116783213;19561696420717 -51 116783212;-1306353\
+    1464037 -50 116783211;-11928269978053 -51 116783210;-29278354621979 -51 116783208;172791790840\
+    39 -51 116783206;26096056418389 -51 116783205;-3530572903079 -51 116783204;-7104737614835 -50 \
+    116783203;-64148382651 -51 116783184;549198879789 -49 116783183;21200800732561 -51 116783181;-\
+    26884420375621 -51 116783180;-6989687207359 -51 116783179;-7825472121653 -51 116783178;2081640\
+    3527021 -51 116783176;9365169509277 -51 116783174;-19046354125827 -51 116783173;-935678360255\
+    7 -50 116783172;20368445117723 -51 116783171;19321152400789 -50 116783170;4993904907805 -49 11\
+    6783152;-4065689383755 -51 116783151;15560184543833 -51 116783149;-4333370893335 -50 116783148;\
+    -6475269195359 -49 116783147;7151854573649 -51 116783146;-8333409601473 -51 116783144;6086103\
+    727997 -49 116783142;25712523701965 -51 116783141;21290518251907 -51 116783140;2680845698433 -\
+    51 116783139;-10836407917017 -51 116783138;17619815865451 -51 116783137;-10330046238235 -51 11\
+    6780528;7221528868165 -51 116780527;1993762001237 -48 116780464;-3831948043661 -49 116780463;4\
+    50325824181 -51 116780461;-4639599152383 -50 116780432;178014003223 -45 116780431;198860886715\
+    5 -51 116780429;-51557234316719 -51 116780428;5221112626623 -51 116780400;-10115134163149 -51 \
+    116780399;9719177526869 -50 116780397;-2549937599477 -51 116780396;2441981801317 -49 116780395;\
+    11265858469497 -51 116780368;32365739251035 -51 116780367;-14034151314973 -50 116780365;-1541\
+    661494653 -49 116780364;-14408830482209 -50 116780363;1696423554573 -49 116780362;150505096824\
+    99 -51 116780304;-19044527894159 -51 116780303;151618941 -51 116780301;46001916445987 -51 1167\
+    80300;-7614589851009 -51 116780299;17458382108273 -51 116780298;28200011097 -49 116780296;2342\
+    7481924709 -51 116780240;25889227737843 -51 116780239;-48358894908569 -51 116780237;-131930697\
+    4301 -49 116780236;-11109017771885 -50 116780235;64206281184095 -51 116780234;-27418911428569 \
+    -51 116780232;-3585499604881 -51 116780230;-19733109359547 -51 116780208;3368332880969 -50 116\
+    780207;28447467775 -49 116780205;4871976991605 -49 116780204;-3616251557223 -51 116780203;-521\
+    08919470139 -51 116780202;-6247745393757 -48 116780200;-9359234354977 -50 116780198;8045934473\
+    455 -49 116780197;19896015097233 -51 116780176;9662502897195 -51 116780175;-32318175530967 -5\
+    1 116780173;2636242564219 -48 116780172;11462415647323 -50 116780171;9490609513895 -50 1167801\
+    70;-3459987559529 -49 116780168;-1015363564755 -46 116780166;-16500680634931 -51 116780165;359\
+    14680421591 -51 116780164;-8284036915743 -49 116780144;-2194355321915 -50 116780143;2092129983\
+    9241 -50 116780141;14115151917093 -50 116780140;-28372186400599 -51 116780139;2089407754629 -5\
+    0 116780138;-19024451047589 -51 116780136;-14589053244467 -51 116780134;4034850747461 -49 1167\
+    80133;33978759766017 -51 116780132;45176818235845 -51 116780131;-3506244900119 -50 116780080;-\
+    7389006826101 -50 116780079;-4648856883123 -48 116780077;-13659581582103 -50 116780076;4872049\
+    65775 -48 116780075;-7447860221793 -51 116780074;11140190608407 -50 116780072;-20463390213903 \
+    -51 116780070;27152865430579 -50 116780069;57931306281699 -51 116780068;16787491019131 -49 116\
+    780067;8292654352095 -50 116780065;-4933613500221 -51 116780048;-3012646714955 -49 116780047;3\
+    6839535608645 -51 116780045;-16784015973045 -50 116780044;25999243413673 -50 116780043;-964793\
+    8558603 -51 116780042;-721920027991 -49 116780040;-28384429494019 -51 116780038;-723746634466\
+    5 -50 116780037;10380206339921 -50 116780036;-11205268538217 -51 116780035;-3621464324601 -50 \
+    116780033;24141059068395 -51 116780032;-260531196061 -47 116776464;-30316941441105 -51 1167764\
+    32;-15192573034027 -51 116776431;7024160836231 -50 116776368;-5316812759949 -50 116776367;-381\
+    7979218843 -50 116776365;13336096610311 -51 116776336;4609380713799 -51 116776335;-37718880031\
+    73 -51 116776333;2810338423233 -49 116776332;983023025695 -51 116776304;-2235329288255 -51 116\
+    776303;33411477531331 -51 116776301;771290699003 -47 116776300;1570154773721 -48 116776299;238\
+    61428253657 -51 116776272;-5219837177939 -51 116776271;-6049849830673 -50 116776269;2204939710\
+    3341 -51 116776268;4143507742475 -51 116776267;19001261117485 -51 116776208;219693874047 -49 1\
+    16776207;-4028841810123 -49 116776205;-12079045419551 -50 116776204;-2990784714129 -49 1167762\
+    03;7464415898219 -49 116776202;14809015640809 -51 116776144;-17383745241973 -51 116776143;2293\
+    259291073 -51 116776141;831631695947 -47 116776140;332723535485 -47 116776139;-19343709269999 \
+    -51 116776138;33309329803857 -51 116776136;9820529175043 -50 116776134;-2400945381159 -50 1167\
+    76112;-3816564457785 -50 116776111;-267724279881 -50 116776109;-53322541219111 -51 116776108;-\
+    43664792440967 -51 116776107;-16559220272697 -50 116776104;-492210431793 -49 116776102;-337806\
+    36113521 -51 116776080;1909395771575 -48 116776079;-7290340010551 -49 116776077;-337789764685\
+    3 -49 116776076;38664663733853 -51 116776075;-4313291556907 -50 116776074;-5302572474735 -51 1\
+    16776072;-43625271462935 -51 116776070;4914095083457 -50 116776069;-5027684518599 -51 11677606\
+    8;-3315143542285 -50 116776016;-13056788930591 -51 116776015;-47549356764989 -51 116776013;-36\
+    397144413063 -51 116776012;-87230702461 -50 116776011;-10645371138751 -49 116776010;-204623079\
+    88635 -51 116776008;-37971909342913 -51 116776006;959735984539 -51 116776005;-1048390067631 -4\
+    7 116776004;34951156770035 -51 116776002;-6114802849237 -50 116775984;-35845268709597 -51 1167\
+    75983;-6954949829741 -49 116775981;-9531211272935 -49 116775980;-13058348005745 -51 116775979;\
+    -9043189335287 -50 116775978;-9604136175157 -51 116775976;11121869299829 -50 116775974;4463046\
+    9766841 -51 116775973;-1445466631921 -50 116775972;4595386982809 -48 116775970;35343062755521 \
+    -51 116775969;269682062337 -48 116775952;11199022677593 -50 116775951;-2464172992947 -48 11677\
+    5949;7241761307461 -51 116775948;-18437103962089 -51 116775947;-3149273950063 -51 116775946;16\
+    0109288173 -48 116775944;1549219750413 -48 116775942;-13986232299317 -51 116775941;-8719575430\
+    01 -49 116775940;22094462779759 -51 116775938;708186756753 -45 116775937;204067421261 -50 1167\
+    75936;3171673555563 -50 116775440;-8334546814351 -50 116775408;-4363064379517 -49 116775407;-3\
+    054739002307 -50 116775344;14030761384633 -51 116775343;-1316695803687 -50 116775341;119212057\
+    1583 -51 116775312;1496097788913 -48 116775311;-6533277043337 -49 116775309;4620464418645 -49 \
+    116775308;39284181877549 -51 116775280;18327955368127 -51 116775279;-13724263652505 -51 116775\
+    277;-30497478001021 -51 116775276;-1317504847357 -48 116775275;-61441451663 -50 116775184;1115\
+    5473465135 -51 116775183;12004448431723 -50 116775181;-4682881262075 -50 116775180;14940753516\
+    415 -51 116775179;-1894139209973 -50 116775120;-9324680463119 -51 116775119;-6114389920175 -5\
+    0 116775117;5035334434521 -51 116775116;47051202229 -47 116775115;493888070695 -48 116775088;-\
+    20042406357 -48 116775087;7816556058827 -50 116775085;-9588570890341 -51 116775084;21524620523\
+    13 -51 116775083;-1831736159545 -49 116775080;-586540895113 -49 116775078;-2283518904097 -51 1\
+    16775056;758745515685 -47 116775055;-18299884764579 -51 116775053;5686717006801 -51 116775052;\
+    -10949848248143 -51 116775051;-5901483853041 -49 116775048;1009529450913 -51 116775046;1142846\
+    0251599 -51 116775045;7753267062625 -51 116775044;2595280126015 -50 116774992;18531798900157 -\
+    50 116774991;2026116865839 -51 116774989;-21081257161471 -50 116774988;-44397222333035 -51 116\
+    774987;9372012649107 -50 116774984;16080825152527 -51 116774982;2451350026629 -50 116774981;65\
+    44293128451 -51 116774980;-4611778206327 -50 116774978;2103694243073 -47 116774960;17375464351\
+    99 -50 116774959;-3006385175845 -49 116774957;-13683399609799 -51 116774956;7382997291813 -51 \
+    116774955;-508856352529 -45 116774952;-109203949241 -50 116774950;183463341101 -51 116774949;2\
+    8438961503317 -51 116774948;7023657937275 -49 116774946;-341076887975 -51 116774945;5523520297\
+    239 -50 116768074;11270006456801 -51 116768016;-4556650878537 -49 116768015;6925493455525 -51 \
+    116768010;3315413948353 -51 116768008;1353647714709 -48 116767920;5923164552043 -49 116767919;\
+    2535468062923 -51 116767917;5620618879205 -51 116767914;5954241072027 -49 116767912;6698781952\
+    809 -51 116767909;-19882229572059 -51 116767856;2498805939235 -49 116767855;1429548500603 -50 \
+    116767853;-12344001455591 -51 116767852;747571654367 -48 116767850;39019371917321 -51 11676784\
+    8;700941922919 -50 116767845;5736603899659 -51 116767843;-1628863337887 -49 116767824;-3148524\
+    476119 -51 116767823;1458867571435 -50 116767821;7950312034671 -51 116767820;7076119860307 -5\
+    1 116767818;-26518264231 -48 116767816;14488053670933 -50 116767814;4196683574889 -50 11676781\
+    3;-9222397101943 -50 116767811;-4597108947085 -50 116767810;6197259714317 -50 116767786;157498\
+    36760859 -50 116767784;-8676231370705 -49 116767781;17741537644003 -51 116767779;-321269384861\
+    5 -50 116767778;-7744564262667 -49 116767777;2403567771377 -49 116767760;30591995142003 -51 11\
+    6767759;21311806357321 -50 116767757;13635076856025 -50 116767756;-26950392761085 -51 11676775\
+    5;-1496802311019 -49 116767754;-1419154212889 -50 116767752;-3267995997013 -49 116767750;38254\
+    114635879 -51 116767749;16168979370001 -51 116767747;-33752138766215 -51 116767746;-1872343194\
+    77 -50 116767745;11953301746947 -51 116767744;-23525871744883 -51 116718992;-104988833823 -46 \
+    116718991;117150516527 -51 116718989;-567001530725 -50 116718988;-3807305466017 -51 116718957;\
+    26485369671479 -51 116718956;4473381056027 -50 116718955;-15837317516291 -51 116718925;5562508\
+    712935 -51 116718924;-6914155901777 -51 116718923;7692718631519 -51 116718861;29544112438563 -\
+    50 116718860;12097315057015 -51 116718859;-718145111703 -50 116718858;12467862328389 -51 11671\
+    8856;-1361693688103 -47 116718765;347018181631 -49 116718764;6457398505269 -51 116718763;11265\
+    776023909 -51 116718760;10695192719049 -50 116718732;-5725213696755 -51 116718731;-86206355542\
+    17 -51 116718730;2795565529961 -50 116718728;2541208828401 -50 116718725;-22213592857711 -51 1\
+    16718701;383806740101 -48 116718700;6617111674737 -50 116718699;14066648413629 -51 116718698;1\
+    1552430244379 -51 116718696;9988217742633 -51 116718693;-752973458655 -48 116718692;-102012338\
+    1073 -47 116718691;8396448770507 -50 116718640;-2274487750915 -50 116718639;10754529450067 -5\
+    1 116718637;-20999607965773 -51 116718636;-9329352016131 -51 116718635;1371364215867 -50 11671\
+    8634;-1694703316339 -51 116718632;-9951342212707 -50 116718629;2955059279093 -50 116718628;-19\
+    979225451795 -51 116718627;-77222112357 -50 116718626;23664620257205 -50 116718625;-1458834070\
+    735 -48 116718605;-2872077198609 -51 116718604;-2336893270253 -48 116718603;5894056325587 -51 \
+    116718602;1096865182915 -48 116718600;-6757303332505 -50 116718597;-10232092288011 -51 1167185\
+    96;-3089835241707 -48 116718595;-4968062485137 -50 116718593;4370158140873 -50 116718592;-4513\
+    741255787 -50 116710832;661381383847 -49 116710829;8651056054765 -51 116710800;9964740821837 -\
+    51 116710799;-2867858897201 -51 116710797;7338479886147 -51 116710796;-3658071234567 -49 11671\
+    0765;-29526514711607 -51 116710764;-1006068183283 -50 116710763;-8368284705571 -51 116710669;1\
+    3662767231853 -51 116710668;-1654056294567 -48 116710667;12938194780025 -51 116710573;29426774\
+    593951 -51 116710572;-10892696369001 -51 116710571;13029173885039 -51 116710568;7912690389915 \
+    -50 116710541;-9446406522295 -51 116710540;10732156900639 -51 116710539;911031723453 -50 11671\
+    0536;637571042013 -51 116710533;3102992160743 -49 116710532;38264686610853 -51 116710448;11892\
+    192377447 -51 116710447;562907508399 -50 116710445;8530720025233 -50 116710444;482860866723 -4\
+    6 116710443;4442270961 -42 116710440;-4796248855357 -50 116710437;13094065523159 -49 116710436;\
+    -1810182804369 -51 116710434;10115757902399 -51 116710433;-5654911922313 -49 116710413"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 1885).take 351) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.rows).drop
+        349).take 351 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.two 349 351
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 5043).take 364) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows).drop
+        435).take 364 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.two 435 364 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 715
+    (certificateNumeral% "812109500949999923362781865656263190067409303232840636853093701682125\
+    2869773376587042890295237039359132886775327522652385192883743730816287080714917448995187\
+    2932750607780522480847155454824854358831050514249374803290245610465462553641603931064057\
+    3367727004223856036731681037746730431064746")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 1885).take 351)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 5043).take 364)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice010
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice011
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "11046820797501 -50 116710412;-21022042972\
+    85 -51 116710411;7319172256771 -51 116710405;13345169627073 -51 116710404;1184262596307 -51 11\
+    6710401;-16532191944501 -51 116709808;-652885700315 -50 116709805;1050019389005 -51 116709776;\
+    -1478296343429 -48 116709775;9234984963849 -49 116709773;2966611433111 -48 116709772;163875550\
+    05935 -51 116709741;-4408783417267 -50 116709740;-675155955785 -51 116709739;21488269441 -50 1\
+    16709645;1978602972383 -50 116709644;2098483012227 -51 116709643;7599915820405 -50 116709549;2\
+    0434262842905 -51 116709548;-2766468913461 -50 116709547;225224475047 -48 116709544;-668818017\
+    865 -50 116709517;3760083249605 -49 116709516;792696446421 -48 116709515;-10342027557367 -51 1\
+    16709512;-1358123307717 -50 116709509;-2595170674831 -51 116709508;18758980421151 -51 11670942\
+    4;-1129997072685 -51 116709423;9292884925669 -49 116709421;52060051555291 -51 116709420;-40262\
+    40763139 -51 116709419;-1699350347125 -48 116709416;1625080158443 -50 116709413;-730952554779\
+    7 -50 116709412;-4715608780733 -51 116709410;-42469571637573 -51 116709409;16327262084681 -51 \
+    116702640;3285312823937 -49 116702637;742550798447 -51 116702608;-1413573555893 -51 116702607;\
+    -15269565086043 -51 116702605;-6035509221923 -49 116702604;22256626445789 -51 116702573;-29803\
+    3346313 -48 116702572;3556091582549 -51 116702571;-13882176030993 -51 116702541;-2521103082302\
+    7 -51 116702540;-3404117454063 -50 116702539;-4483833813921 -51 116702477;-44241818572619 -51 \
+    116702476;4068868716199 -49 116702475;8671507249363 -51 116702474;-12967591722065 -51 11670247\
+    2;-184461211915 -49 116702381;-45037224266287 -51 116702380;32220821459745 -51 116702379;37540\
+    60046085 -50 116702376;5646351211541 -50 116702317;23724377310481 -51 116702316;-221770851149\
+    7 -50 116702315;13542141661903 -51 116702314;-1233322778511 -50 116702312;-2232174154101 -49 1\
+    16702309;3050382440261 -49 116702307;9602568549065 -51 116702256;-14520807906507 -51 116702255;\
+    6183539194987 -49 116702253;3921291236069 -50 116702252;-22368632174785 -50 116702251;3107637\
+    098149 -51 116702250;5160785050629 -50 116702248;13882027673387 -51 116702245;-14029331160323 \
+    -51 116702243;10841030513819 -51 116702242;43990063537245 -51 116702241;-4032879506927 -50 116\
+    702221;22228338629261 -51 116702220;-106135004467 -50 116702219;-1542919558289 -48 116702218;9\
+    160841835425 -50 116702216;1017953638953 -49 116702213;-1292104508453 -49 116702211;1242837185\
+    6057 -49 116702209;-996703337443 -51 116702208;25029273692867 -51 116385168;-14857089805657 -5\
+    1 116385167;1101635271657 -50 116385165;4433408547997 -50 116385164;48945409999071 -51 1163851\
+    32;181631106447 -48 116385131;-32129335627401 -51 116385037;-4049354539323 -51 116385036;-8956\
+    77220063 -50 116385035;17153803175465 -51 116385033;5649985945867 -50 116385032;7294571087713 \
+    -50 116384975;-51561794440199 -51 116384972;-6666264266993 -48 116384971;24912162475247 -51 11\
+    6384968;8013053676427 -50 116384967;-74138942849 -47 116384966;-609881928577 -48 116384940;734\
+    702973309 -50 116384939;-4221513371929 -49 116384936;15491398689937 -51 116384934;301185338526\
+    3 -48 116384877;46600051663323 -51 116384876;-864272396517 -51 116384875;-15870181098635 -51 1\
+    16384873;157442764455 -51 116384872;-15353404520297 -50 116384870;296850695023 -50 116384869;1\
+    81829455535 -46 116384868;1695323349261 -51 116384867;6589831151985 -48 116384780;686415795332\
+    3 -50 116384779;20213236982201 -51 116384776;7555095483897 -51 116384774;-1013578918813 -50 11\
+    6384773;-6784649057433 -51 116384771;2297810931755 -50 116384768;-6424741814351 -51 116374829;\
+    8107577552335 -50 116374825;-17279230286227 -49 116374797;-11255882754135 -50 116374796;256403\
+    16467077 -51 116374793;-19034273582583 -51 116374792;-720848725075 -49 116374736;298016167721\
+    3 -51 116374735;-22531863512149 -51 116374729;2975213721959 -50 116374728;8919280549191 -51 11\
+    6374727;3162611368513 -51 116374726;-8836782435555 -50 116374697;-24762014587963 -51 116374696;\
+    -28321479883603 -51 116374694;9978324460625 -50 116374633;-17293195821679 -50 116374632;13536\
+    96026897 -51 116374630;-2026903717327 -49 116374629;9295343930701 -51 116374627;1193937530995 \
+    -47 116374541;1892636123715 -50 116374540;14559046310019 -50 116374539;8111385107533 -51 11637\
+    4537;28601688666777 -51 116374536;-3216197662173 -50 116374534;-35069428883145 -51 116374533;1\
+    187317088161 -49 116374531;15793688111783 -51 116374529;-2168818110713 -51 116374528;-52487979\
+    15977 -50 116370960;12680356258421 -51 116370928;690611542831 -47 116370736;13321559121665 -5\
+    1 116370735;-6585840241811 -51 116370733;-11542142664083 -50 116370729;80585405839 -47 1163707\
+    04;7916013556889 -51 116370703;-16777996024227 -50 116370701;-4597315927179 -51 116370700;-228\
+    5772246631 -48 116370697;978415593063 -51 116370696;1067429839543 -49 116370672;-430760468907\
+    7 -49 116370671;6920433983693 -50 116370669;-13005091442107 -51 116370668;2598437701433 -48 11\
+    6370667;-51809629877225 -51 116370665;12077781997119 -51 116370664;-4569296928219 -51 11637066\
+    3;-5046188609665 -49 116370640;-4740118132059 -51 116370639;-16269600923523 -50 116370633;3559\
+    1544327385 -51 116370632;-9002055642933 -50 116370631;-1668879969325 -51 116370630;-1497542322\
+    899 -51 116370608;-9591722243667 -51 116370607;10057799223349 -50 116370601;-2520257932855 -4\
+    8 116370600;7724306204373 -51 116370599;1333261413475 -48 116370598;313026834321 -47 116370544;\
+    12348827873911 -51 116370543;-211233914609 -45 116370537;-33735805545621 -51 116370536;126477\
+    2989591 -51 116370535;52018228143 -50 116370534;1405394032285 -50 116370533;-5158201674973 -5\
+    0 116370531;-51248723030417 -51 116370448;-1941113982369 -51 116370447;-26157975322669 -51 116\
+    370445;25930550827589 -51 116370444;-21207265201805 -51 116370443;-4752102426417 -50 116370441;\
+    -893126037733 -48 116370440;9802095881205 -50 116370439;11904593119297 -49 116370438;14694392\
+    95665 -48 116370437;-36006016764937 -51 116370435;5018267100331 -51 116370433;6571403869423 -4\
+    9 116370432;-12134926856455 -50 116368784;1489728271431 -49 116368783;4480353998203 -51 116368\
+    781;-28991042892767 -51 116368780;6863239806307 -50 116368749;-1991046511789 -49 116368748;-63\
+    80658553481 -50 116368747;-27384685607033 -51 116368684;-4343102710841 -50 116368683;-44627629\
+    48907 -51 116368653;5719018484627 -50 116368652;8787522889419 -50 116368651;-1437520966909 -4\
+    9 116368649;-2944794648513 -49 116368648;-12538104695357 -51 116368592;-1023914628973 -48 1163\
+    68591;15908827165811 -50 116368589;-20175868388011 -51 116368588;-34450164172519 -51 116368587;\
+    -4336844367127 -50 116368585;906269530435 -50 116368584;3288836812557 -49 116368583;604167235\
+    551 -47 116368582;5806796774683 -51 116368557;17008525496195 -51 116368556;2428690400493 -48 1\
+    16368555;2244324625095 -49 116368553;7509816486147 -51 116368552;2761413484701 -50 116368550;-\
+    13099729406795 -51 116368493;2848567497641 -49 116368492;-6153068631551 -51 116368491;-5100262\
+    276657 -50 116368489;-25283714319545 -51 116368488;32912061010743 -50 116368486;3690808629469 \
+    -50 116368485;12716071447967 -51 116368483;351115655749 -45 116368397;10203100594633 -51 11636\
+    8396;6577969379597 -51 116368395;3923152322453 -50 116368393;17703909723579 -51 116368392;9774\
+    298534955 -51 116368390;1782451008129 -51 116368389;-36884401137073 -51 116368387;-99469099210\
+    43 -51 116368384;-851730349751 -49 115342736;-1223686853297 -51 115342733;-365312642635 -46 11\
+    5342732;-10613447124143 -50 115342508;11494600257657 -51 115342506;18830552557571 -51 11534250\
+    1;-11360547379687 -50 115342383;-1656541356287 -50 115342380;-10187703539099 -48 115342378;-40\
+    66078301987 -50 115342376;19347744384621 -51 115342375;19350018723673 -51 115342374;-172098093\
+    6247 -51 115342373;20434265705387 -50 115342371;-552744952859 -47 115342370;5863368672849 -51 \
+    115342369;484464135675 -50 115342348;-5043505688935 -50 115342341;11554522681115 -49 115342337;\
+    -6200112202955 -50 115342336;2705558871797 -50 114818480;-4053712112309 -49 114818477;-793185\
+    4493729 -51 114818448;28484121285563 -51 114818447;54868103902141 -51 114818445;-2283883306057\
+    5 -50 114818444;20459016742583 -51 114818381;2291734644261 -48 114818380;3231343250041 -50 114\
+    818378;75153388384249 -51 114818317;36818117869857 -51 114818316;4055032734811 -50 114818314;1\
+    2754449012085 -51 114818312;1589658517695 -51 114818256;-11925556320111 -50 114818255;-5437506\
+    209713 -51 114818253;13964906073049 -50 114818252;-5460245682769 -51 114818250;40203835506913 \
+    -51 114818248;-8435947442347 -51 114818247;-9973038184089 -51 114818246;-915069133247 -47 1148\
+    18221;23382861299837 -50 114818220;-17051184555441 -50 114818218;23935953660353 -51 114818216;\
+    9148680171397 -51 114818214;-11464695845599 -51 114818213;-16448692860175 -50 114818189;-28560\
+    354300107 -51 114818188;-3560352086841 -50 114818186;-705438681767 -50 114818184;-184456399711\
+    13 -51 114818182;9650659839147 -51 114818181;-8147694033375 -51 114818180;-19871779533443 -50 \
+    114818157;7529195804027 -51 114818156;1972038382631 -50 114818154;-10259976744871 -51 11481815\
+    2;17226352343875 -51 114818150;1058309045767 -48 114818149;-5633534409611 -51 114818148;-24477\
+    617901019 -51 114818147;-5018875364965 -50 114818096;897434776701 -51 114818095;2639630249111 \
+    -50 114818093;65010871060589 -51 114818092;14616721083525 -51 114818090;9466023945833 -50 1148\
+    18088;356175549739 -51 114818087;4130424000707 -51 114818086;20981635329189 -51 114818085;-219\
+    94409780445 -51 114818084;959247563205 -48 114818083;-15086616899517 -51 114818082;18559674395\
+    965 -51 114818081;-8264767749925 -50 114818061;32766131999815 -51 114818060;-6417347029073 -5\
+    0 114818058;-12268670480353 -51 114818056;-3606667770669 -50 114818054;13080509411443 -51 1148\
+    18053;-24149607655651 -51 114818052;-19872863313821 -51 114818051;-1197774172617 -45 114818049;\
+    370667619493 -47 114818048;6854531739687 -50 114814384;-3545590078235 -49 114814383;-39322930\
+    98999 -48 114814381;969097655825 -49 114814352;1425670086857 -49 114814349;-590841528579 -51 1\
+    14814348;-3488925397435 -51 114814128;-12720048962867 -51 114814127;-21632257993 -50 114814125;\
+    -2483666582875 -49 114814124;-5732461364085 -51 114814122;-5835121774745 -51 114814117;108790\
+    33596121 -51 114814096;42168978717 -50 114814095;-6778879612097 -49 114814093;11037673494463 -\
+    50 114814092;21522918727843 -51 114814090;12385939379983 -50 114814087;-2223229502923 -49 1148\
+    14085;-8209628806037 -50 114814084;-6012564323495 -49 114814064;57751024461109 -51 114814063;-\
+    34320253582041 -51 114814061;-8506526155393 -51 114814060;-22085455169749 -50 114814058;-22578\
+    212581339 -50 114814055;-8773286776309 -49 114814054;-51370483133787 -51 114814053;33449372610\
+    047 -51 114814052;392544127661 -45 114814051;-18728782143429 -51 114814000;-2975672113579 -50 \
+    114813999;38373547495899 -51 114813997;-7904244503051 -51 114813996;1279509353015 -47 11481399\
+    4;251492613123 -51 114813992;-9568045989983 -49 114813991;-53277084926001 -51 114813990;187487\
+    44708325 -51 114813989;-35156031401169 -51 114813988;36675350457427 -51 114813987;-20178416306\
+    359 -50 114813985;-517804187589 -48 114813968;-22974146918981 -51 114813965;-7352309707843 -4\
+    9 114813964;-872025661629 -49 114813957;2230850121491 -47 114813956;-27478520235155 -51 114813\
+    955;19973746392557 -51 114813953;-15189015692399 -51 114813952;4058236549631 -50 114802064;986\
+    15422817 -51 114802063;-10251171198381 -51 114802061;9384543166575 -51 114802060;-994092033642\
+    7 -51 114801837;5996084932967 -49 114801836;-37692225379 -43 114801834;-18996660102387 -51 114\
+    801829;-26518024032745 -51 114801773;-7620173338825 -49 114801772;-40468162490411 -51 11480177\
+    0;3628013438447 -51 114801768;-5643269504165 -51 114801765;-496881584575 -49 114801763;-164235\
+    68936673 -50 114801712;-8558130906623 -51 114801711;-857601490849 -49 114801709;-599881205130\
+    3 -51 114801708;-20722465374931 -51 114801706;-15087455438037 -51 114801704;22159844892429 -5\
+    1 114801703;-1383380676445 -50 114801702;738422047871 -48 114801701;42619653719017 -51 1148016\
+    99;-16281177955473 -51 114801698;-7982089244083 -49 114801697;-5499918940627 -50 114801677;171\
+    9383426751 -50 114801676;243304972501 -49 114801669;-8606709309313 -51 114801667;1063836697623\
+    7 -50 114801665;5327621465645 -51 114801664;7409730522869 -50 114687408;-33376370951505 -51 11\
+    4687407;14442687142019 -50 114687405;-8340803878631 -51 114687376;-12681253586189 -50 11468737\
+    3;-1733446083973 -48 114687372;3262608915363 -51 114687312;12064221579693 -50 114687309;-30807\
+    40943769 -50 114687308;-9423154753229 -51 114687306;-4396733310601 -50 114687184;-264248811955\
+    7 -50 114687183;-8954754103097 -50 114687181;28429340897567 -50 114687180;19323237291585 -50 1\
+    14687178;-19473347534765 -50 114687176;-2197712431277 -51 114687174;-6104035669809 -51 1146871\
+    52;50460672211075 -51 114687149;17010224044815 -50 114687148;22851682546093 -51 114687146;4515\
+    355628945 -51 114687142;-154014168525 -51 114687141;179939151471 -51 114687056;-470389520357 -\
+    48 114687055;22445790740329 -50 114687053;-14112877032345 -50 114687052;-18853738910337 -50 11\
+    4687050;-8373775787383 -50 114687048;-13677719731641 -51 114687046;6461755011469 -49 114687045;\
+    -15938519786227 -50 114687044;-11474692652483 -50 114687042;-13472755414483 -50 114687024;-10\
+    797568412571 -49 114687023;5612937677111 -51 114687021;9654369802789 -51 114687020;28364818447\
+    263 -51 114687018;6276533632453 -50 114687016;20441429117681 -51 114687014;965940167791 -48 11\
+    4687013;1602894215645 -51 114687012;2847747586987 -49 114687011;11282604649379 -49 114687010;4\
+    8800990771191 -51 114687009;-8789227835253 -50 114686992;-4191931466207 -51 114686989;-5084731\
+    54881 -48 114686988;-1363310607739 -47 114686986;18420234586765 -51 114686982;-1111356101017 -\
+    49 114686981;6706632901033 -51 114686978;31059510554803 -51 114686977;23409390002897 -51 11468\
+    6976;-15172876332089 -51 114671088;-34166019950967 -51 114671087;-9441888621283 -51 114671023;\
+    4794500510745 -51 114670992;13888742721699 -51 114670991;5830266869147 -51 114670989;-24499088\
+    93151 -48 114670988;-3560199133667 -50 114670928;1252464299371 -50 114670927;-18817955599993 -\
+    50 114670925;-14476255710169 -50 114670924;3897525695647 -51 114670922;3957873590793 -49 11467\
+    0864;-18001861238273 -51 114670863;19049986566887 -51 114670861;19037658074063 -51 114670860;9\
+    494589322339 -49 114670858;-19887766346459 -51 114670856;8500470806785 -51 114670800;-15357919\
+    931879 -51 114670799;-18856865193495 -50 114670797;-25141983706375 -51 114670796;-409401657676\
+    9 -49 114670794;411444711763 -51 114670792;7035412957569 -51 114670790;-151843291339 -46 11467\
+    0768;4531209540951 -50 114670767;60949177467 -44 114670765;-14529672267847 -50 114670764;82315\
+    31888319 -51 114670762;7269849072735 -49 114670760;16830127025293 -50 114670758;8427218785943 \
+    -51 114670757;-8499186369245 -51 114670704;-17086239004053 -51 114670703;41250549519529 -51 11\
+    4670701;11116892894997 -51 114670700;14812104069911 -50 114670698;-2775786088469 -49 114670696;\
+    -6605614118693 -50 114670694"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 2236).take 413) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.rows).drop
+        188).take 413 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.two 188 413 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 5407).take 370) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows).drop
+        287).take 370 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.two 287 370
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 783
+    (certificateNumeral% "119467580709385719847356483784732591049518857813953681500251739310848\
+    2270308125438126267736096947882956770859939865169435391731646457822849438669958984733427\
+    1213676948000194715133158171104295291052074713236915484526508278814212364591328061421243\
+    6938657465383723089753928562625034963798892003783427264473989120")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 2236).take 413)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 5407).take 370)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice011
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice012
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "30257450901293 -51 114670693;-23019468533\
+    29 -51 114670691;-87441680769 -46 114670672;10352209151739 -51 114670671;5352626351117 -51 114\
+    670669;-9480532341123 -51 114670668;-9896141298311 -51 114670666;7421314932165 -50 114670664;-\
+    2407749273433 -50 114670662;-1252753483275 -49 114670661;-2239224487 -40 114670659;-4500941488\
+    349 -51 114670658;-1043863816335 -48 114670640;-4174260904465 -49 114670639;-1814091125135 -5\
+    0 114670637;-1256554648765 -49 114670636;1968316527497 -51 114670634;-5489702364753 -51 114670\
+    632;6654976689893 -50 114670630;30398352471949 -51 114670629;17254730661089 -50 114670627;1414\
+    3785939291 -51 114670626;-18388249218861 -50 114670625;1213341253443 -48 114670608;-2056714707\
+    8027 -51 114670607;21224795724809 -51 114670605;11958693509539 -50 114670604;-8792053708697 -5\
+    0 114670602;-4975010273829 -51 114670600;187813500309 -45 114670598;-4651256048275 -50 1146705\
+    97;6392999138075 -50 114670595;9058533255511 -50 114670594;1294594403465 -46 114670593;3254692\
+    2829499 -51 114670592;-12127714395929 -51 114666927;-2163467538673 -50 114666893;299400127222\
+    9 -50 114666892;-5660917629305 -51 114666669;-731762866327 -49 114666668;-507125861841 -49 114\
+    666666;-2782933694959 -51 114666661;-34081255865965 -51 114666543;2039642751511 -51 114666541;\
+    2872134757417 -48 114666540;-38128350031409 -51 114666538;-14758705292937 -50 114666536;-23359\
+    06861809 -50 114666534;-2371177488711 -49 114666533;12740151570003 -51 114666531;-220190305258\
+    27 -51 114666529;-81859618701 -51 114666509;-1517013977193 -49 114666508;4548304374845 -51 114\
+    666501;7282411905999 -50 114666497;-6602259079343 -51 114666496;5061245383219 -50 114277808;-6\
+    00202864087 -48 114277805;51187166589589 -51 114277776;910971517871 -49 114277775;360549790176\
+    79 -51 114277773;6837017379259 -50 114277772;-22589843647405 -51 114277677;-5444684366637 -51 \
+    114277676;-2137054792059 -49 114277673;-15548374125373 -51 114277645;-7209307740429 -51 114277\
+    644;7518696666509 -50 114277641;568235189451 -49 114277640;1480181844195 -51 114277584;1621672\
+    6113971 -51 114277583;4617426738591 -50 114277581;-38787712802269 -51 114277580;-2207027672996\
+    1 -51 114277577;1291235685777 -51 114277576;-1760912945083 -50 114277575;6409838802573 -51 114\
+    277574;1463440737185 -51 114277549;4551026543473 -49 114277548;-1541101497493 -51 114277545;11\
+    433291232887 -51 114277544;-15273094395527 -51 114277542;-40069523560813 -51 114277485;-137625\
+    78149089 -50 114277484;9068130785837 -51 114277481;-33064535481251 -51 114277480;1783685086680\
+    3 -50 114277478;-3146115978873 -49 114277477;-12770097402851 -51 114277475;924395917915 -50 11\
+    4277424;-3975502935061 -51 114277423;-1657155390771 -49 114277421;36888296301959 -51 114277420;\
+    -13785231684071 -50 114277417;-14005195391525 -50 114277416;-386939353049 -45 114277415;56709\
+    080106273 -51 114277414;3848304299667 -51 114277413;2162127378359 -48 114277411;1726991239053\
+    7 -51 114277410;3048021249449 -49 114277409;-5946770432419 -50 114277389;-35162045027293 -51 1\
+    14277388;3711086305945 -48 114277385;12759836216487 -51 114277384;33301164372161 -51 114277382;\
+    -10499659987507 -51 114277381;28601430602015 -51 114277379;12041151547425 -51 114277377;71108\
+    30356017 -50 114277376;-1616808310419 -51 114273712;-4216380585717 -51 114273711;-941998463964\
+    7 -51 114273709;6059053243883 -51 114273680;28963794669459 -51 114273677;-9771947634327 -51 11\
+    4273676;30444403939 -48 114273520;-1912928856125 -49 114273519;34961353062273 -51 114273517;-1\
+    884358009281 -48 114273516;-13249761108275 -51 114273513;1032110290749 -48 114273511;567846761\
+    4153 -51 114273488;-3760009415287 -51 114273487;-2619892220051 -51 114273485;-28768110552969 -\
+    51 114273484;-3032243785997 -48 114273481;-15266344485691 -51 114273480;-28223259149743 -51 11\
+    4273479;-5838090711815 -51 114273478;25086845031 -48 114273456;2011599084485 -51 114273453;-90\
+    76421189665 -50 114273452;4002344816253 -48 114273447;370043832743 -47 114273446;-8307887181 -\
+    45 114273328;-4357400056201 -49 114273327;-711106954511 -46 114273325;41882459206141 -51 11427\
+    3324;3052633009921 -48 114273321;7472485757977 -50 114273320;19830077280443 -51 114273319;3202\
+    8435021181 -51 114273318;-5510902508069 -51 114273317;-23298761117747 -51 114273315;-312375398\
+    2817 -48 114273313;-3768738817227 -51 114273296;10139120528123 -51 114273293;-5563077282143 -4\
+    8 114273292;5427417447569 -51 114273287;-280599724041 -47 114273286;4552685035347 -51 11427328\
+    5;-42567617446663 -50 114273281;4058844141645 -49 114273280;6812948966945 -51 67108335;1702257\
+    992133 -48 67107983;169683516391 -45 67107978;-131220588375 -45 67107977;-26942177083 -47 6710\
+    7973;-1326498454605 -49 67107972;43212294793447 -51 67107919;4989225097257 -50 67107913;962273\
+    086953 -48 67107912;-6221239814013 -49 67107911;-16549971730353 -50 67107908;4829112484579 -5\
+    0 67107907;-2174585297949 -51 67107906;1662469450629 -51 67107855;-36525686503 -50 67107853;-2\
+    9906037940867 -51 67107851;46493961467855 -51 67107844;18415399650049 -51 67107842;28528699272\
+    17 -51 67107841;331796710237 -51 67107840;4832136361737 -50 67042799;-9141676169117 -51 670426\
+    07;2790947712319 -49 67042606;-424999800599 -48 67042605;-3114582203381 -50 67042602;-24177476\
+    4895 -51 67042601;34278610022599 -51 67042543;-5417256414749 -50 67042541;1296566073401 -49 67\
+    042540;2082554217265 -51 67042539;-20621390778819 -51 67042537;-4093033459263 -51 67042536;-74\
+    0976577539 -48 67042535;-6833659933823 -50 67042447;-2404624743419 -50 67042442;1473068901601 \
+    -48 67042441;6690922119937 -50 67042439;-2951047941195 -51 67042437;-3824932678725 -51 6704243\
+    6;1562361653563 -49 67042383;10795270455749 -51 67042377;-14081739687923 -51 67042376;27265682\
+    85337 -51 67042375;4109972411045 -49 67042372;12518932800365 -51 67042371;6816601255549 -50 67\
+    042370;2003676927059 -51 67042319;-51373341786969 -51 67042317;6024152286091 -51 67042315;2523\
+    316416863 -50 67042313;65522458147 -50 67042311;17661016778487 -50 67042308;6332517320463 -48 \
+    67042306;828554614677 -50 67042305;-242691645255 -46 67042304;1417811308201 -50 67040751;92074\
+    28936773 -51 67040687;4202895703561 -50 67040623;2257699072783 -50 67040399;-22722469379131 -5\
+    1 67040398;-3043369607233 -51 67040397;-2917271637543 -50 67040395;-10595458624569 -51 6704039\
+    4;7637999952379 -51 67040393;1785185313241 -49 67040389;1081509705771 -49 67040388;-1898569152\
+    1043 -50 67040335;-11378870745233 -50 67040333;932227492385 -51 67040332;19152538080781 -50 67\
+    040331;-168846430981 -50 67040329;650813694743 -50 67040328;4837567755687 -51 67040327;-635266\
+    6272061 -50 67040324;12414615821291 -50 67040323;5455148972469 -50 67040322;4575185913137 -51 \
+    67040271;162292054909 -51 67040269;-2618159449255 -51 67040267;-22392629964781 -51 67040260;12\
+    877486694863 -51 67040258;132189337515 -47 67040256;-87630316637 -46 62914031;-8761915222913 -\
+    50 62913967;-908139403675 -48 62913966;-1586770924017 -51 62913965;-2235742494079 -50 62913903;\
+    -3429037470113 -50 62913901;-13865191332193 -51 62913679;-7167759453889 -49 62913678;62155441\
+    13069 -50 62913677;19265273642515 -50 62913675;-18431309389465 -51 62913674;-6678676160863 -5\
+    0 62913673;-702079301441 -49 62913669;-47388572171489 -51 62913668;-4098798690903 -51 62913647;\
+    6172308049719 -50 62913645;-15441569607739 -50 62913643;44867202319629 -51 62913641;-76197255\
+    307 -46 62913640;-6497096518785 -50 62913636;-2071620391951 -51 62913635;-14495815791835 -49 6\
+    2913615;-3004709009179 -50 62913613;-938631407491 -50 62913611;19820275609677 -50 62913609;152\
+    0476641629 -51 62913608;-492134758547 -51 62913607;5799702508963 -50 62913604;-20383199419057 \
+    -51 62913603;2864099677993 -51 62913602;-7161751161575 -51 62913583;-18900695984287 -51 629135\
+    81;15195306928367 -51 62913579;-7282661298181 -50 62913577;-2124472215895 -49 62913576;5715468\
+    150553 -50 62913575;23642516463325 -51 62913574;7215016490141 -51 62913572;20054051787213 -51 \
+    62913571;9916107763567 -50 62913570;4847005043345 -50 62913569;30596247065011 -51 62913551;129\
+    1030991281 -48 62913549;-226235617873 -51 62913547;3944439026395 -50 62913540;-38081259268889 \
+    -51 62913539;6111072695383 -51 62913538;23227458407555 -51 62913537;-14249413306841 -51 629135\
+    36;8288671014323 -51 62848495;3311002052877 -48 62848431;-9131842708381 -51 62848367;-34895430\
+    991201 -51 62848303;-648619630593 -51 62848302;-971540006051 -51 62848301;11770305287729 -49 6\
+    2848299;1613712350833 -48 62848298;-21044041257395 -50 62848297;-13745928417695 -49 62848271;1\
+    2265603832485 -51 62848269;6072909155935 -51 62848267;5640007019667 -48 62848265;1006407971797\
+    7 -51 62848264;-26350497649175 -51 62848239;172905294931 -48 62848237;31236152763839 -51 62848\
+    235;-39219731863179 -50 62848233;3991987217727 -51 62848232;42931367885415 -52 62848231;322289\
+    9078639 -49 62848143;-11373286730989 -50 62848142;-5025872581355 -49 62848141;-23593284540227 \
+    -50 62848139;-1320394012521 -49 62848138;40476538444725 -51 62848137;1345386095483 -51 6284813\
+    6;-1731525795993 -51 62848135;47934139913991 -52 62848133;5019405299713 -50 62848132;-25833212\
+    293749 -50 62848111;-619245006165 -50 62848109;-1394522435703 -47 62848107;-6574441085787 -51 \
+    62848105;24161894461053 -51 62848104;-39974226646325 -51 62848103;-15768463167535 -51 62848100;\
+    24163667703269 -52 62848099;-6834032503797 -49 62848079;-34595432295425 -51 62848077;-3380556\
+    5910239 -51 62848075;-15560157170433 -51 62848073;-8021813694479 -50 62848072;-41869461197573 \
+    -51 62848071;14127982309647 -51 62848068;25094830937873 -51 62848067;3357824991117 -47 6284806\
+    6;2244586837153 -49 62848047;-195807176995 -45 62848045;-2538096939283 -51 62848043;-222141253\
+    26397 -51 62848041;3839743832121 -50 62848040;-8856975347005 -50 62848039;2548528143811 -48 62\
+    848036;373579763917 -48 62848035;5310396002065 -50 62848034;14294537868215 -51 62848033;172015\
+    85970721 -51 62848015;-122734532695 -49 62848013;14269120787083 -51 62848011;5330099076935 -5\
+    1 62848009;274692792225 -48 62848008;-9623542868701 -51 62848007;-1784637114241 -48 62848004;6\
+    163486019615 -50 62848003;5969085528241 -51 62848002;310492427665 -46 62848001;29632253358695 \
+    -51 62848000;-1484375036613 -49 62846447;7249159817607 -50 62846383;2280877820767 -50 62846319;\
+    11371319179963 -49 62846095;2699720569015 -51 62846094;6164530309983 -50 62846093;-3714352171\
+    371 -49 62846091;-13515252399591 -51 62846090;12119677094207 -51 62846089;-10535635046563 -51 \
+    62846085;13479981533333 -51 62846084;9766202641291 -51 62846063;122256683939 -51 62846061;3123\
+    423374727 -49 62846059;-7310537042999 -49 62846057;-4811463717597 -51 62846056;-2378032221015\
+    5 -51 62846052;2190856341975 -50 62846051;-5585705243005 -50 62846031;-3550323494091 -51 62846\
+    029;-5758275865425 -50 62846027;7104377057521 -49 62846025;36636920358101 -51 62846024;1213421\
+    579687 -48 62846023;11618432753667 -50 62846020;12324468590739 -51 62846019;-406670256797 -48 \
+    62846018;-12099981160783 -51 62845967;-5967505348345 -51 62845965;3669930076659 -51 62845963;9\
+    87057992935 -49 62845956;5426112545855 -48 62845955;1861771289693 -50 62845954;2358863683797 -\
+    49 62845952;-704969540441 -46 62782767;-13755697744199 -51 62782766;-7863729054225 -51 6278276\
+    5;-2270354200261 -50 62782762;4032905613601 -50 62782761;53498067707 -51 62782735;682824179700\
+    3 -49 62782733;-3004595695897 -50 62782731;-43779546940899 -51 62782729;-990769090569 -50 6278\
+    2728;60155194793 -46 62782671;893334284719 -47 62782665;-5462885590465 -51 62782664;-107295226\
+    41391 -50 62782662;298066671855 -50 62782607;-10046327144573 -50 62782602;-9574462871369 -51 6\
+    2782601;-28748305163045 -50 62782600;18609206930083 -51 62782598;-11704355385567 -51 62782597;\
+    -13861817532689 -50 62782596;-27424523933999 -51 62782543;20184663619211 -50 62782541;15762055\
+    198901 -51 62782539;-31665572476057 -51 62782537;-14757714871967 -50 62782536;-11906273863041 \
+    -51 62782534;-19031212614679 -50 62782532;-6513479062331 -51 62782531;-8300554552339 -51 62782\
+    530;-13553388130809 -51 62782479;-15036391168229 -50 62782477;-15416371439007 -51 62782475;-86\
+    83986019219 -51 62782473;37917105772687 -51 62782472;28192735230267 -50 62782470;2845759900961\
+    7 -51 62782468;-47092470795615 -51 62782467;43128398922667 -51 62782466;30607831428687 -51 627\
+    82465;173123664547 -51 62782464;5986859179121 -48 62651887;-5916985543705 -51 62651695;-888319\
+    25665 -46 62651694;177375215986065 -52 62651690;-42260711587139 -51 62651631;-3067903580371 -4\
+    8 62651629;-3134425655217 -51 62651627;4163230732967 -51 62651625;74602359636683 -51 62651623;\
+    7906094290719 -51 62651599;-30757844062227 -51 62651593;19629561648417 -51 62651591;8793149327\
+    6415 -52 62651590;3314990879893 -50 62651535;8995503578417 -50 62651530;12434326487827 -51 626\
+    51527;97201756901 -44 62651526;45889036872069 -52 62651525;-31163880553869 -51 62651503;170496\
+    97523611 -51 62651497;1291797843559 -51 62651495;-6682278048183 -51 62651494;224694418131 -49 \
+    62651492;76185296730735 -52 62651491;3184401443095 -50 62651471;6440977768665 -51 62651465;783\
+    177150695 -50 62651463;6842544101457 -51 62651462;2902993085543 -51 62651460;2504907246297 -5\
+    1 62651459;53712855080639 -52 62651458;-27042760571 -50 62651407;15084895967483 -51 62651405;-\
+    17343852436635 -51 62651403;7054330335347 -51 62651401;-31853266055807 -51 62651399;-118342952\
+    4265 -47 62651398;-1033250750715 -51 62651396;7490189464601 -51 62651395;-9824328962637 -50 62\
+    651394;-5262183255721 -51 62651393;9060051329017 -48 62651392;13474633174427 -50 62647599;-216\
+    42776444547 -51 62647598;2496571146025 -49 62647597;281721512213 -46 62647594;4455979990369 -4\
+    9 62647593;257302116543 -48 62647535;-10681330073365 -50 62647533;23090464744021 -51 62647531;\
+    39529134743447 -51 62647529;-11375756426165 -51 62647527;-899991336495 -49 62647503;-462519285\
+    83305 -51 62647497;18367669053037 -51 62647495;-3019223796843 -51 62647494;-1960875071393 -49 \
+    62647439;16655485031123 -51 62647434;10367824282421 -51 62647433;-10244707173003 -51 62647431;\
+    593755608249 -50 62647430;-1958369088021 -51 62647429;-6061343504405 -51 62647428;-12755791858\
+    71 -50 62647401;-29777267196575 -51 62647399;-18826230955769 -51 62647398;-4145138781591 -49 6\
+    2647396;7682885460021 -51 62647311;37910535479127 -51 62647309;10456796032621 -51 62647307;-34\
+    834999674761 -51 62647305;-4886512516313 -50 62647303;-1237099463653 -46 62647302;243826313399\
+    43 -50 62647300;7486565668581 -50 62647299;-36318315845549 -51 62647297;312291067623 -49 62647\
+    296;41296324587285 -52 60816879;-3360153426187 -50 60816815;1295227126179 -48 60816814;3252969\
+    714621 -50 60816813;15165302018361 -50 60816527;-16067945791347 -51 60816526;13813692697863 -5\
+    1 60816525"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 2649).take 467) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.rows).drop
+        89).take 467 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.two 89 467 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 5777).take 253) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows.drop
+        145).take 253 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.one 145 253
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 720
+    (certificateNumeral% "119846208990821060515287009621316422912483751100190393863686234998634\
+    6031312267824811558223763671852935837454273044713958136468713237173313592804873058081257\
+    5529673770560267444442071926904689098225030303349822375139227661514756676462180329315881\
+    7338626903839922947513011632931563891504149095993175091379350178")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 2649).take 467)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 5777).take 253)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice012
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice013
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-36698976754989 -51 60816522;-33993349723\
+    61 -50 60816521;103667254987769 -52 60816517;4978628876767 -51 60816516;5504302896381 -49 6081\
+    6463;6680029283409 -49 60816461;-10196682374033 -50 60816457;3219877583473 -50 60816456;-69168\
+    21195963 -50 60816455;-34074867145005 -51 60816452;13096176499049 -51 60816451;75660649745259 \
+    -51 60816450;41007128594811 -51 60816431;-11290016756369 -51 60816429;16250184300065 -51 60816\
+    425;2505616150643 -48 60816423;-11189539153153 -51 60816422;-49784959310877 -51 60816420;89365\
+    0831201 -51 60816418;19208752460655 -51 60816417;-6162635848397 -51 60816399;-3017135319355 -4\
+    9 60816397;-1368772736901 -50 60816388;-3146005415779 -51 60816386;-28869134269445 -51 6081638\
+    5;29546341891929 -52 60816384;183856545693 -48 60751343;24089860230041 -51 60751279;2626273211\
+    7169 -51 60751151;-1089967034851 -50 60751150;-6553600859867 -51 60751149;17015629588329 -51 6\
+    0751146;-732365346845 -51 60751145;-18389169039871 -51 60751087;558321368725 -47 60751085;6224\
+    937098995 -51 60751081;7751080191303 -51 60751080;-2781257807319 -51 60751079;-5514804148721 -\
+    49 60750991;8209735090355 -51 60750990;-11545636041341 -51 60750989;183734059607 -51 60750986;\
+    4695518671965 -51 60750985;45724091080025 -51 60750983;-376270913559 -50 60750981;-53355995715\
+    45 -50 60750980;5220554628483 -50 60750927;7762714874647 -51 60750925;-7011845505485 -49 60750\
+    921;-3598228731835 -48 60750920;-45238700048667 -51 60750919;12715461513233 -50 60750916;70916\
+    19296281 -51 60750915;-7793090346777 -51 60750914;7519656646101 -50 60750895;11687979163087 -5\
+    1 60750889;9178784250465 -51 60750887;14845534001229 -51 60750884;-2929972229219 -49 60750882;\
+    10168810846855 -51 60750863;-1183556169137 -50 60750861;-21554704838409 -51 60750857;-19670030\
+    620959 -51 60750855;7642924302525 -51 60750852;-10044938131629 -50 60750850;-4490222758375 -5\
+    1 60750849;1583709673743 -51 60750848;-7740460937943 -51 60749295;5136911084671 -51 60749231;5\
+    242781223775 -49 60748943;2882844352917 -51 60748942;-3517067117385 -51 60748941;-662343533900\
+    3 -51 60748938;3264808598141 -49 60748937;-983995104065 -51 60748933;2841830203889 -51 6074893\
+    2;1315774306957 -46 60748879;-3667148482791 -49 60748877;-31076163664709 -50 60748873;-2695032\
+    7616569 -50 60748872;-9592836720207 -49 60748871;18708709287551 -50 60748868;2082654279043 -5\
+    1 60748867;3174292909653 -51 60748866;1429647830629 -51 60748815;-3672135728919 -51 60748813;-\
+    10121552416179 -50 60748804;498947462227 -48 60748802;-887785323405 -51 60748800;509014262457\
+    9 -49 60554671;4814869284309 -51 60554670;1701385353895 -51 60554669;8019220248967 -51 6055454\
+    3;3714743504675 -51 60554542;2488255791127 -51 60554541;343242915555 -51 60554538;-11028419847\
+    603 -51 60554537;-4161594142493 -51 60554479;-33937718607831 -51 60554477;-17111529263507 -49 \
+    60554473;-30444098098945 -51 60554471;5309268650981 -50 60554447;5166595130483 -50 60554445;-6\
+    616637674553 -49 60554441;3114721747315 -50 60554439;812627562043 -49 60554438;31510281426405 \
+    -51 60554383;32132313264577 -51 60554382;-4162202458691 -49 60554381;-943067470125 -47 6055437\
+    8;12015067411343 -51 60554377;16306118293079 -51 60554375;5169536908379 -51 60554374;-76708951\
+    21005 -50 60554373;3052349713729 -51 60554372;-28083002673879 -51 60554349;-3795028084907 -49 \
+    60554345;16791484152963 -51 60554343;11794277507711 -51 60554342;269389332215 -45 60554340;-10\
+    771476557509 -51 60554319;2695079517643 -48 60554317;16954414106205 -51 60554313;-221304936124\
+    3 -51 60554311;-3175591123517 -49 60554310;20277449267051 -51 60554308;17833589088229 -51 6055\
+    4307;269080010235 -47 60554306;1520969646067 -50 60554287;-3638241716741 -51 60554285;-1223400\
+    9192803 -51 60554281;9819484374883 -51 60554279;10306685531409 -51 60554278;-9846970228917 -5\
+    0 60554276;-4929530843647 -51 60554275;3469800973845 -51 60554274;7595026232397 -51 60554273;1\
+    3929649179475 -51 60554255;-954144354029 -50 60554253;14638913020991 -50 60554249;-88111631193\
+    59 -51 60554247;-29251940770691 -51 60554246;-43255226059599 -51 60554244;-7895006013071 -50 6\
+    0554243;-2140332491071 -48 60554242;21711946016611 -51 60554241;-51577166871 -51 60554240;-226\
+    4866558235 -51 60546479;-4676714872779 -51 60546478;-2752092142469 -50 60546477;1127576368320\
+    5 -50 60546191;-2575889262769 -51 60546190;5318074832809 -51 60546189;-6517889853741 -50 60546\
+    186;-1195899795351 -49 60546185;-8659542246541 -51 60546181;-3494853492701 -51 60546180;-29560\
+    411372833 -51 60546127;18419011132979 -50 60546125;44450645058603 -51 60546121;-3112181829990\
+    3 -51 60546119;42137765655563 -51 60546116;-11222015419585 -51 60546114;-1125735393205 -50 605\
+    46095;9361143343189 -51 60546093;-10791792623883 -49 60546089;-14011487379083 -49 60546087;-85\
+    9550972641 -48 60546086;11223248145065 -51 60546084;730944242797 -49 60546082;-4385665536051 -\
+    51 60546081;-7029375703807 -51 60546063;17033083498173 -50 60546061;-13703685117065 -51 605460\
+    52;12230175446051 -50 60546050;2264152662453 -49 60546049;-1710306667791 -51 60546048;28557093\
+    23235 -50 50331119;124785464291 -51 50331055;67302158026725 -52 50331053;21061150554129 -50 50\
+    330991;-972443693885 -48 50330989;46152300192637 -52 50330988;-9045704547027 -51 50330987;-515\
+    681268553 -50 50330799;8602105775727 -51 50330797;4107264722663 -49 50330795;275228703695 -47 \
+    50330794;133586818549421 -52 50330789;-10079843334433 -50 50330767;3410212013787 -48 50330765;\
+    7127888277509 -49 50330763;5455127186433 -51 50330762;6347446911857 -51 50330761;-149336796858\
+    33 -50 50330757;70841358086397 -51 50330756;25756751640015 -51 50330703;-25039499949611 -51 50\
+    330701;16176438386373 -51 50330700;-17297581847509 -51 50330699;17207480180201 -51 50330698;-3\
+    0854283820863 -51 50330697;-30783664757737 -51 50330696;-16105189915041 -49 50330695;-13674641\
+    305129 -50 50330693;92184180624299 -51 50330692;165418864772825 -52 50330691;-4882984526871 -5\
+    1 50330690;-20296810268251 -51 50330671;-3173119744919 -48 50330669;-30542519490379 -50 503306\
+    67;-32316847670315 -51 50330666;3536109603693 -51 50330665;-13776711060623 -49 50330663;529180\
+    6708323 -50 50330662;-7989526347861 -50 50330661;-21331970673485 -51 50330660;1867284106759 -4\
+    7 50330658;77365492344391 -51 50330657;-2755900397077 -49 50330639;8759188621885 -51 50330637;\
+    -24423617129041 -51 50330635;16098543803613 -51 50330629;5294489767593 -51 50330628;4135180288\
+    083 -48 50330626;-8201490015791 -49 50330625;59672146764779 -52 50330624;-1468581159663 -51 50\
+    330095;-14461032104951 -51 50330031;-2763596992101 -50 50330029;2675849134981 -50 50329967;287\
+    3569914559 -48 50329965;597347953483 -47 50329964;-6701006259959 -50 50329963;9942879091351 -5\
+    0 50329775;-379873112087 -48 50329773;-15111699935903 -51 50329771;-19422140395915 -51 5032974\
+    3;-1109983179237 -48 50329741;-590446724003 -51 50329739;2842447011259 -51 50329738;1774046225\
+    535 -48 50329737;225372868369 -50 50329733;6655115683609 -51 50329732;-26746924331 -46 5032967\
+    9;9808801660713 -51 50329677;-18768533407079 -50 50329676;-4478134358983 -50 50329675;14074865\
+    52935 -49 50329674;7777506509873 -51 50329673;-25120253033379 -51 50329672;-7923819134873 -51 \
+    50329671;7633934251069 -50 50329669;-13522061724201 -50 50329668;-4876633259775 -49 50329667;1\
+    098608456095 -51 50329666;-15943947847943 -51 50329647;-3045835217375 -50 50329645;33680452512\
+    783 -50 50329643;-5019227065955 -50 50329642;3793529953007 -51 50329641;-1470612856989 -47 503\
+    29639;-10602445627091 -51 50329638;-7578710907947 -50 50329637;-663860807903 -49 50329636;-927\
+    2919132539 -50 50329634;-6006556841019 -51 50329633;6159224843333 -51 50265583;-463596408761 -\
+    47 50265519;7648886914893 -50 50265517;574306202795 -48 50265455;-1750645156705 -49 50265453;-\
+    15353540744159 -51 50265452;-17711366914693 -51 50265451;-3939327180457 -51 50265423;279094771\
+    2319 -49 50265421;11718699388079 -51 50265419;-1413979746231 -51 50265418;9624427923165 -51 50\
+    265391;12611368339313 -51 50265389;-13261560006935 -50 50265387;-1362046613489 -49 50265386;-2\
+    41774764895 -51 50265385;18537566375193 -50 50265327;2455996362233 -50 50265325;1027567685679\
+    7 -50 50265324;-561648148101 -48 50265323;-645311199423 -46 50265322;6088584704075 -49 5026532\
+    1;67724549339 -47 50265320;-6096416066919 -51 50265319;1352659891837 -51 50265263;-12733567320\
+    237 -51 50265261;-1632712610025 -51 50265259;-415591230737 -48 50265258;4885989826453 -49 5026\
+    5257;5760542034901 -51 50265255;-3952892951273 -50 50265253;-11958262372155 -51 50265231;-1699\
+    7866759081 -51 50265229;-10250125339859 -49 50265227;-6439169580335 -51 50265226;-33481176973\
+    9 -51 50265225;30020565915687 -51 50265223;-169681299519 -45 50265221;-112243770591 -50 502652\
+    20;15040192594143 -51 50265167;-29048283998601 -50 50265165;-9591339652657 -51 50265164;-45810\
+    364893633 -51 50265163;-15387295803555 -51 50265162;-1373125938209 -48 50265161;-314679584042\
+    1 -50 50265160;10015528714593 -50 50265159;14838148766531 -51 50265157;8173972636769 -50 50265\
+    156;8664246313497 -50 50265155;39150454352495 -51 50265154;-8017233999917 -51 50265135;6888591\
+    854163 -51 50265133;9209339293439 -49 50265131;-175935008639 -48 50265130;-39159044000855 -51 \
+    50265129;20096453384399 -51 50265127;10183721293369 -49 50265125;12420836952865 -51 50265124;3\
+    4412659181585 -51 50265122;-444224338213 -48 50265121;208979219775 -48 50265103;-661179369047 \
+    -49 50265101;-13532743048119 -50 50265099;-175612051833 -50 50265098;10061679254313 -51 502650\
+    97;-68156708485 -50 50265095;7193861494189 -51 50265093;1606471203307 -49 50265092;40093018873\
+    43 -51 50265090;-5607590477971 -50 50265089;-10255027161267 -50 50265088;4281005452561 -50 502\
+    64559;-1695108115995 -48 50264495;-7877646443033 -51 50264493;21249684301111 -51 50264431;-219\
+    02913618111 -51 50264429;23621611987731 -51 50264428;16623891752729 -51 50264427;422243313066\
+    9 -51 50264399;1024491093947 -49 50264397;-8604164393599 -50 50264395;-5341920323315 -51 50264\
+    367;-194823253855 -51 50264365;13782195579477 -51 50264363;-2706335989543 -50 50264362;7201761\
+    082817 -51 50264303;478609811381 -51 50264301;-7351654120553 -50 50264300;-26463002350913 -51 \
+    50264299;2526990864405 -49 50264298;300204745657 -50 50264297;32860158040739 -51 50264296;2271\
+    4177186189 -51 50264295;-11995172905095 -51 50264239;-4658660414111 -49 50264237;802888431587\
+    9 -51 50264235;2569783414681 -50 50264233;-20601765490367 -51 50264231;-75174580853 -46 502642\
+    07;19770896933187 -51 50264205;-5239463637195 -50 50264203;390055911083 -47 50264202;468806128\
+    5741 -50 50264201;15321171687973 -51 50264199;-3380952370277 -50 50264197;3548277272845 -50 50\
+    264196;8233586647483 -50 50264143;37316532128947 -51 50264141;629127508263 -46 50264140;234966\
+    38500625 -51 50264139;-19982186470621 -51 50264138;-16136665099601 -50 50264137;-403318631017\
+    1 -51 50264136;-2210915210043 -47 50264135;10007859397879 -50 50264133;-4224085819661 -51 5026\
+    4132;32148564043551 -51 50264131;-5913040162643 -50 50264130;-1543581831577 -48 50264111;-6652\
+    283513951 -51 50264109;-6236323856731 -50 50264107;6429276413873 -51 50264106;-12214747373119 \
+    -51 50264105;-4855015506087 -50 50264103;-3377114686405 -50 50264101;10785394944923 -51 502641\
+    00;5804446426821 -50 50264098;-6847376789847 -50 50264097;-5247111613073 -51 50263535;-5272098\
+    109059 -50 50263471;8851335008927 -50 50263407;4664575282141 -50 50263405;2433526800227 -51 50\
+    263404;-3252598615547 -49 50263403;13100481025525 -51 50263215;-20444693556835 -51 50263213;-7\
+    515253636489 -51 50263211;-5520471078863 -50 50263210;-2574327289935 -50 50263205;146601532060\
+    7 -50 50263183;-3043369607233 -51 50263181;2210541366423 -49 50263179;-3076034689599 -50 50263\
+    178;7637999952379 -51 50263177;5326893956443 -51 50263173;1081509705771 -49 50263172;205716161\
+    715 -51 50263119;-21651662113461 -51 50263117;-635965474559 -45 50263116;24403070434939 -51 50\
+    263115;29874040122209 -51 50263114;3855749853881 -51 50263113;5341990353475 -49 50263112;13266\
+    305109089 -50 50263111;-104595841112061 -51 50263109;-15553682431483 -51 50263108;157748191180\
+    59 -50 50263107;6891347730271 -50 50263106;-670366824607 -49 50263055;-2793392469699 -51 50263\
+    053;20404284324101 -51 50263051;-131495647965 -47 50263045;-9932806637319 -51 50263044;-324363\
+    24065 -43 50263042;454382911613 -50 50263040;1584662626319 -47 50068975;-7590243683007 -51 500\
+    68911;-4012009513361 -49 50068909;11750813659365 -51 50068879;8992365333349 -50 50068877;20113\
+    587096747 -50 50068876;-16784810542711 -50 50068847;-18559885495499 -50 50068845;3955159472331\
+    3 -51 50068844;11544332338743 -51 50068843;489381426051 -47 50068815;2342690291291 -51 5006881\
+    3;329622923191 -48 50068812;-51903861620341 -51 50068811;-6977592895923 -50 50068810;301596435\
+    59201 -51 50068783;6340075828143 -51 50068781;-5081467296285 -51 50068780;760132170957 -46 500\
+    68779;7591586649843 -50 50068778;15486946097199 -51 50068777;-1713114180413 -49 50068719;22941\
+    703684191 -51 50068717;5365227301527 -50 50068716;-7993057162407 -51 50068715;40227683792877 -\
+    51 50068714;-8279417710431 -50 50068713;-755592337535 -47 50068711;8017128127201 -50 50068687;\
+    -619482583709 -44 50068685;9719416654065 -51 50068684;25989820957419 -50 50068683;-11681340549\
+    279 -51 50068682;949674574877 -50 50068681;-5809891987093 -49 50068679;3246656885657 -49 50068\
+    678;17833270498327 -51 50068655;19924875320471 -51 50068653;-8175745518411 -49 50068652;157108\
+    38251175 -50 50068651;-23810524953361 -50 50068650;-780720985351 -47 50068649;-250326040207 -4\
+    9 50068647;20787549577247 -51 50068646;-963764383309 -51 50068645;7487527810181 -50 50068623;-\
+    79841612550019 -51 50068621;28967582561141 -51 50068620;14365435462687 -51 50068619;2457280806\
+    9751 -51 50068618;5027538010657 -49 50068617;-26954465813807 -50 50068615;-50893929245427 -51 \
+    50068614;-2508227180325 -48 50068613;9722405776723 -49 50068612;-22735161155929 -51 50068591;-\
+    5233229839383 -51 50068589;15148910412601 -51 50068588;-27204287062507 -50 50068587;-975059881\
+    9491 -49 50068586;-1035089330243 -51 50068585;19248521193243 -50 50068583;3749573039151 -49 50\
+    068582;2264588267693 -49 50068581;13735031748317 -51 50068580;4006920595331 -49 50068579;-3574\
+    885193407 -51 50068559;-5127635852939 -51 50068557;20854767409291 -51 50068556;1362347560513 -\
+    49 50068555;-2533441003143 -50 50068554;8710798607151 -50 50068553;26446759258857 -51 50068551;\
+    -27359172339581 -51 50068550;6390553443859 -51 50068549;-31754295351123 -51 50068548;-1997956\
+    491031 -47 50068547;1833471551519 -48 50068546;-47042089351147 -51 50068527"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 3116).take 498) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.rows).drop
+        44).take 498 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.two 44 498
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 6030).take 325) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows).drop
+        398).take 325 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.two 398 325 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 823
+    (certificateNumeral% "119846208990821060515287012719268315574531798595169746269834012593200\
+    2068917749136523647412150562879055966391672296387733149725490364145085033207272517813552\
+    4157129163640528516923853017645633083316535788173939437358253784396647935744080383814473\
+    2037167204609825207092229448821154053797582743954103967853226666")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 3116).take 498)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 6030).take 325)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice013
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice014
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "517906451925 -45 50068525;54232997508369 \
+    -51 50068524;16503198479875 -51 50068523;-28517337819093 -51 50068522;-11681801939313 -50 5006\
+    8521;591275238397 -49 50068519;23894677867299 -51 50068518;1720143404973 -47 50068517;12748443\
+    721017 -50 50068516;-543575412283 -48 50068515;18123839095169 -51 50068514;-171436697211 -49 5\
+    0068513;4505485875133 -49 50068495;-4779361701243 -51 50068493;-4904076949455 -51 50068492;-28\
+    281977551929 -50 50068491;-44205240786611 -51 50068490;26521585846615 -50 50068489;-4053225401\
+    6313 -51 50068487;911399851673 -48 50068486;-78353386996941 -51 50068485;2651873554963 -50 500\
+    68484;631921139785 -50 50068483;-28794017095545 -51 50068482;-8640696756971 -50 50068481;91616\
+    94873251 -49 50068480;37114352971773 -51 50067951;-25685085520011 -51 50067887;16215564800607 \
+    -50 50067885;-32288227811397 -51 50067855;-1609175885149 -49 50067853;16569328376415 -50 50067\
+    852;-3578766166739 -49 50067823;-1912988990517 -50 50067821;-12411215695815 -49 50067820;-1524\
+    8050231461 -50 50067819;165160111443 -49 50067791;-6622674602333 -51 50067789;8163411200691 -5\
+    1 50067788;11817615749985 -51 50067787;-1594357147503 -48 50067759;3644588535863 -51 50067757;\
+    18111747130075 -51 50067756;3065900691 -39 50067755;-14384873359003 -51 50067754;-167564899042\
+    73 -51 50067695;1776022971481 -48 50067693;4295290135109 -51 50067692;5855387162893 -50 500676\
+    91;-1264265415907 -48 50067690;-16483227079591 -51 50067689;17225328221007 -51 50067687;-23421\
+    577804763 -51 50067663;-2491872294271 -51 50067661;1866092931825 -48 50067660;14465151426085 -\
+    50 50067659;9661625690357 -51 50067658;-814575556157 -51 50067657;-1799972402041 -50 50067655;\
+    8212729303233 -51 50067654;-12172041579581 -51 50067631;-7812404094859 -51 50067629;-786410431\
+    307 -47 50067628;24100194027181 -51 50067627;844145001221 -50 50067625;8012730427973 -51 50067\
+    623;12595937356423 -50 50067622;1773501062279 -49 50067599;6073330311113 -51 50067597;23174354\
+    962853 -51 50067596;-16887289816227 -50 50067595;897142629527 -49 50067594;2155778915219 -51 5\
+    0067593;42796180649075 -51 50067591;11465880089165 -51 50067590;1367545329137 -50 50067589;-56\
+    22868589277 -51 50067588;-4657088646981 -50 50067567;-115031213625 -44 50067565;6124656847889 \
+    -50 50067564;-24904190387075 -51 50067563;8845731281423 -50 50067562;-14447812507765 -50 50067\
+    561;4575704828371 -49 50067559;-740742995869 -51 50067558;14354278908743 -51 50067557;-2300728\
+    9825705 -51 50067556;-11063947147067 -50 50067555;-20817718211253 -50 50067535;9403752483611 -\
+    51 50067533;-16267758042633 -51 50067532;-7414354880133 -50 50067531;2095064328689 -50 5006753\
+    0;-28005030428061 -50 50067529;7187800242877 -51 50067527;-378493413305 -46 50067526;410850822\
+    0543 -50 50067525;-2481228755735 -47 50067524;-258587271823 -46 50067523;-6876315307819 -50 50\
+    067522;25774814641421 -50 50067503;-2408165137119 -49 50067501;1230843033129 -47 50067500;4114\
+    500961935 -50 50067499;-4909384543997 -51 50067498;-17005252391259 -50 50067497;-2166839597400\
+    1 -51 50067495;2216605241099 -48 50067494;-33035386376953 -51 50067493;-2382547240721 -50 5006\
+    7492;-349198731943 -45 50067491;-8265392185187 -51 50067490;5149289164489 -50 50067489;4392339\
+    302543 -50 50064815;-25892238181339 -51 50064813;10942950684075 -51 50064751;11368076459341 -5\
+    0 50064749;2845784117743 -50 50064748;-10322830772309 -50 50064747;-4486988476537 -49 50064559;\
+    9408512062975 -51 50064557;16242547004585 -51 50064556;-9409118361943 -49 50064555;-989664951\
+    905 -49 50064554;3593669602305 -50 50064549;-26850082658553 -51 50064527;4604756992133 -51 500\
+    64525;-8723353823019 -51 50064524;23821798895103 -51 50064523;-2544121986951 -50 50064522;-147\
+    77393259985 -49 50064521;-12421341163883 -51 50064517;-31745463709961 -51 50064516;51455952205\
+    69 -51 50064495;-6157080011995 -51 50064493;12218849943039 -50 50064492;6613687443375 -49 5006\
+    4491;18884822517103 -50 50064490;18417628666939 -51 50064489;-30974833922645 -51 50064487;1550\
+    8649460323 -50 50064485;-5669684723091 -50 50064484;-198825472627 -46 50064483;-8920114956731 \
+    -51 50064431;42845846873453 -51 50064429;-5299998411115 -51 50064428;-18126298479053 -51 50064\
+    427;-1026965298597 -48 50064426;-15472795160109 -51 50064425;-63302354083135 -51 50064423;-872\
+    3654611475 -51 50064422;3358688337519 -50 50064421;8194828771483 -49 50064420;4222925875805 -5\
+    0 50064419;-24254756058627 -51 50064417;-1889051064575 -48 50064399;-659432983421 -49 50064397;\
+    672903337581 -50 50064395;74026155939235 -51 50064389;48796186917 -47 50064388;2830540518449\
+    1 -51 50064387;-29418550274135 -51 50064385;21651404048185 -51 50064384;6000656420809 -49 5006\
+    0783;-25713883530599 -51 50060719;4833854643353 -51 50060717;-2156770626805 -49 50060687;-4918\
+    238284659 -50 50060685;7885558345481 -50 50060684;-10974086871883 -50 50060655;772779882691 -4\
+    8 50060653;10506909835177 -50 50060652;-7451842882147 -50 50060651;-3151650191101 -49 50060463;\
+    -7182904179677 -50 50060461;-28868916794515 -51 50060460;-301906599597 -49 50060459;-30884274\
+    756443 -51 50060458;28722338110869 -51 50060453;-9386626706615 -50 50060431;-11794533741703 -5\
+    1 50060429;7690804048787 -49 50060428;26799777626003 -51 50060427;3391854565687 -49 50060426;-\
+    7792841459849 -50 50060425;-20999769658491 -51 50060421;34132995397001 -51 50060420;-829253399\
+    4867 -49 50060367;19583390144873 -51 50060365;7066350121699 -50 50060364;62442290418407 -51 50\
+    060363;14310438246449 -51 50060362;-75321225554019 -51 50060361;26402501383601 -51 50060359;-3\
+    05993227439 -48 50060357;-2253097037435 -51 50060356;-35543460366417 -51 50060354;-10978185291\
+    985 -50 50060335;-4804801200513 -51 50060333;41604667880009 -51 50060332;3562901155125 -48 500\
+    60331;10609897398353 -51 50060330;226164544981 -51 50060329;14851235279597 -50 50060327;-15416\
+    986149873 -50 50060326;14667880143229 -51 50060325;19250856608071 -50 50060324;63607124373013 \
+    -51 50060322;-584379399105 -47 50060321;-4385381708723 -50 50060303;2302667540837 -49 50060301;\
+    15170144155155 -51 50060300;-493735391269 -47 50060299;-55245332218145 -51 50060293;-23455742\
+    767039 -50 50060292;-1833895228789 -47 50060290;5616443106925 -50 50060289;50470442191345 -51 \
+    50060288;2975802887513 -49 50003439;-5277311701411 -51 50003375;787881322603 -51 50003373;-204\
+    86197267415 -51 50003343;4318169928091 -51 50003341;9580615118087 -51 50003340;25231762002599 \
+    -51 50003311;2477119780781 -51 50003309;8573825032603 -51 50003308;-6661535931761 -51 50003307;\
+    -14673016086537 -51 50003279;-17732822863923 -51 50003277;-2250871245595 -51 50003276;7114568\
+    420797 -50 50003275;2275062560779 -49 50003247;-15189027539655 -51 50003245;4880448093819 -51 \
+    50003244;-4478360539273 -51 50003243;4061846159431 -50 50003242;-28604663503025 -51 50003183;1\
+    4202641599777 -50 50003181;7949882709347 -50 50003180;-14161550295905 -50 50003179;41600639144\
+    73 -49 50003178;18264853183125 -51 50003177;10804096723949 -51 50003175;-1632581128587 -49 500\
+    03119;-8489779993171 -51 50003117;-12179321993523 -51 50003116;-10441980462449 -50 50003115;-5\
+    856809524559 -50 50003113;-8390004219125 -49 50003111;15266079326587 -51 50003087;141681405713\
+    19 -50 50003085;623472478849 -49 50003084;-18610910994373 -51 50003083;-12418343241365 -51 500\
+    03082;5865422480763 -50 50003081;-16828554762629 -50 50003079;-8961744641465 -49 50003077;1766\
+    669443163 -48 50003076;-15571134847995 -51 50003055;-43701598591517 -51 50003053;-590771678163\
+    21 -51 50003052;25501336631213 -50 50003051;1459069905505 -51 50003050;82416085203 -46 5000304\
+    9;-1497933768631 -47 50003047;-5068292806085 -51 50003045;-3548664037751 -50 50003044;27274324\
+    96945 -50 50003043;-20897215339413 -50 50003023;-23693765037205 -51 50003021;1337426662417 -5\
+    1 50003020;-25221887611407 -51 50003019;18526618292863 -51 50003018;-14319517355009 -51 500030\
+    17;-1517118170675 -51 50003015;2761203690203 -50 50003013;3295387446793 -47 50003012;420156357\
+    17575 -51 50003011;468292590385 -45 50003010;-3902935211923 -48 50002991;-14397759323169 -51 5\
+    0002989;31069344828339 -51 50002988;-10648583680589 -51 50002987;-42819491524027 -51 50002986;\
+    3796841524109 -50 50002985;-72260858715 -51 50002983;-10389337876253 -51 50002981;377472096528\
+    9 -48 50002980;16005736099121 -50 50002979;6241579656159 -50 50002978;136866377511 -46 5000297\
+    7;3977776679519 -51 50002959;16312521179255 -51 50002957;-8373018953847 -49 50002956;866511898\
+    1719 -51 50002955;-2903615597925 -51 50002954;-5783200039177 -50 50002953;4384133449415 -48 50\
+    002951;284932819759 -46 50002949;33291997754279 -51 50002948;-6793226758891 -50 50002947;-1005\
+    1861352391 -50 50002946;14088900611437 -51 50002945;-5112854127781 -50 50002944;-2373150483563\
+    9 -51 50002415;1642395309919 -48 50002351;4645917422647 -50 50002349;-3612484841761 -51 500023\
+    19;-2706847774321 -50 50002317;4550126155643 -49 50002316;-15794850853623 -51 50002287;1482287\
+    8960789 -51 50002285;34991386682783 -51 50002284;-2912136959363 -50 50002283;16194070769255 -5\
+    0 50002223;-492314084615 -50 50002221;-5480085259437 -50 50002220;893502788509 -48 50002219;10\
+    06605416011 -50 50002159;4575517760679 -50 50002157;4468590799569 -51 50002156;7789980705739 -\
+    51 50002155;3921309924395 -51 50002095;284924423679 -47 50002093;3512738012171 -49 50002092;11\
+    72770772151 -49 50002091;-8211953999227 -51 50002089;2002746912555 -49 50002087;-1277841973260\
+    7 -50 50002063;6641629237253 -51 50002061;-953483033295 -47 50002060;-2244353119471 -50 500020\
+    59;-1187959964223 -50 50002057;-15294521320085 -51 50002055;-1231552350503 -49 50002053;889705\
+    7289047 -51 50002052;37540975970007 -51 50002031;16653509660833 -51 50002029;-30805449824399 -\
+    51 50002028;-1774601605989 -51 50002027;25565873009417 -51 50002025;-3467908305503 -49 5000202\
+    3;2710573146429 -50 50002021;-2495388598681 -49 50002020;-8553563583519 -49 50002019;149552844\
+    9325 -51 50001999;5805844567307 -51 50001997;16515069524277 -51 50001996;1762937514697 -51 500\
+    01995;6345131469727 -51 50001993;-15933044499793 -51 50001991;-932130717693 -48 50001989;30782\
+    77828355 -51 50001988;1402895291387 -49 50001987;4688667849825 -51 50001986;9544559505837 -51 \
+    50001967;-1554994858237 -50 50001965;23540844512599 -51 50001964;-275869421633 -49 50001963;92\
+    42991896281 -51 50001961;1880616743183 -48 50001959;-473128566781 -47 50001957;-1944474879245\
+    7 -51 50001956;-14411281449619 -50 50001955;6710593319335 -51 50001954;-2568745824071 -49 5000\
+    1953;6601175259147 -50 49937903;-20148693502997 -51 49937839;106539092766039 -52 49937837;-434\
+    97882652593 -51 49937775;29737847870135 -51 49937773;71235252582529 -51 49937772;-878080285757\
+    9 -50 49937771;2448935912803 -51 49937743;-5799770818643 -51 49937741;-90225358893057 -51 4993\
+    7739;123852055387409 -52 49937738;18460782926971 -50 49937711;166428487261 -47 49937709;-79917\
+    91934369 -51 49937707;-935733446863 -47 49937706;134475582803165 -52 49937705;10951447513215 -\
+    50 49937615;-15486951257847 -51 49937613;9937684138139 -50 49937611;-213718053973 -50 49937610;\
+    -4433233153181 -48 49937609;70270289625549 -52 49937606;6421850868789 -51 49937583;1088776214\
+    4721 -51 49937581;-22811464661507 -51 49937579;-230320954059 -46 49937578;-7292349626511 -51 4\
+    9937577;649515745937 -46 49937574;29785926037633 -50 49937573;-6836468818769 -51 49937551;1684\
+    9463400927 -51 49937549;1135925383919 -49 49937547;4304079879879 -51 49937546;4429199730899 -4\
+    8 49937545;-1472055086251 -51 49937542;21671972287987 -51 49937541;95731253067649 -51 49937540;\
+    -34429343410221 -51 49937487;22450493848993 -51 49937485;-27708789627675 -50 49937484;-102036\
+    51300681 -51 49937483;5281580666201 -51 49937482;439304221117 -47 49937481;-4231147693857 -49 \
+    49937478;4625836614801 -51 49937477;-5137198959311 -47 49937476;17339387613 -40 49937475;-8757\
+    559456455 -49 49937474;-3390040340111 -49 49937455;21460129230389 -51 49937453;17589635616455 \
+    -50 49937451;2766215319021 -48 49937450;39172417796459 -51 49937449;40613769450457 -51 4993744\
+    6;19181386952209 -51 49937445;43199340139227 -51 49937444;27154713135315 -51 49937442;18523992\
+    980985 -50 49937441;-13882008011301 -50 49937423;-33260754246413 -51 49937421;1289293993061 -4\
+    7 49937419;-5359243006415 -50 49937418;16831424332991 -51 49937417;-1109830459423 -46 49937414;\
+    14207081735543 -50 49937413;-3516799292345 -48 49937412;-182223595617 -44 49937410;5698007424\
+    9521 -51 49937409;98420368456089 -51 49937408;-3012327162269 -51 49936879;-4202390821583 -48 4\
+    9936815;7702543819609 -50 49936813;-15848681892581 -51 49936751;-30820936021 -50 49936749;-111\
+    55907079 -47 49936748;4933180233417 -49 49936747;3462721395047 -51 49936687;-3133592088123 -5\
+    1 49936685;572538615995 -45 49936683;14859387763141 -51 49936591;2133563638695 -50 49936589;-5\
+    839352188613 -51 49936587;12436668964165 -51 49936559;2461572100833 -51 49936557;152508133595\
+    9 -47 49936555;212578252785 -46 49936553;-4230960884743 -51 49936550;-3641041763005 -49 499365\
+    27;13524791155027 -51 49936525;-5158192999403 -50 49936523;5015459615171 -49 49936521;49573049\
+    07031 -50 49936518;-973410886893 -48 49936517;306053267987 -48 49936516;-4365457710051 -49 499\
+    36463;3718342055039 -48 49936461;-19484306472137 -51 49936460;7616339701025 -51 49936459;-9815\
+    944704601 -51 49936457;18751906006701 -51 49936454;61677087585 -50 49936453;-3505473264999 -4\
+    8 49936452;5688022703199 -49 49936451;15515243128529 -51 49936450;21204902043851 -51 49936431;\
+    -8323932764599 -51 49936429;2661605784619 -49 49936427;-320171701783 -47 49936425;-57823896247\
+    9 -50 49936422;6864893789985 -51 49936421;-8921302380733 -51 49936420;10729456633559 -50 49936\
+    418;4691985963649 -50 49936417;12221064252191 -51 49929647;3613413342391 -51 49929645;14574055\
+    092087 -51 49929613;3026433938867 -50 49929583;-4109450166811 -50 49929581;-45275413625523 -5\
+    1 49929580;-1144185003551 -49 49929579;4660638167657 -50 49929551;-5854468247671 -49 49929549;\
+    259066973953 -45 49929548;9448001799797 -51 49929547;-6428387324243 -51 49929546;894374809879 \
+    -47 49929519;-21165078405215 -51 49929517;-2663764097905 -49 49929516;-8366313078967 -50 49929\
+    515;-21234555238065 -51 49929514;-41701856783 -49 49929513;-14047637137681 -51 49929423;-17866\
+    798736239 -50 49929421;-17639255709979 -51 49929420;-33479914577737 -51 49929419;3730490774008\
+    1 -51 49929418;3852582692671 -51 49929417;-1043103032893 -46 49929414;-589967768599 -51 499293\
+    91;20128940016155 -51 49929389;3642385295939 -51 49929388;-6077267518679 -50 49929387;-1066020\
+    493109 -48 49929386;524116064513 -51 49929385;-8635672649989 -51 49929382"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 3614).take 477) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.rows.drop 30).take
+        477 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.one 30 477
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 6355).take 388) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows).drop
+        211).take 388 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.two 211 388 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 865
+    (certificateNumeral% "114228417944294573678057515866967168868747376725035353708362356085258\
+    6528030534098802937718311785380461379891287905336002583942244579312016514370660507004248\
+    7553262308302437374239023922114901310177946611405322381620564939168417692635353630390409\
+    3617309283794877475387771431524510465039236028510077955498224298")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 3614).take 477)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 6355).take 388)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice014
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice015
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-696136969855 -47 49929381;-475452442931\
+    7 -50 49929359;-10609586388065 -51 49929357;7368807789611 -51 49929356;-18044748292767 -51 499\
+    29355;-15657143615893 -51 49929354;-29950522622579 -51 49929353;-9324906223219 -51 49929350;21\
+    23116324901 -51 49929349;3342766272461 -49 49929348;8037655109689 -50 49929295;240919776599 -5\
+    0 49929293;-6640728249969 -50 49929292;12575931767725 -50 49929291;-16117365721881 -50 4992929\
+    0;-600796137039 -50 49929289;1558290525559 -50 49929286;-3929407634599 -51 49929285;-227521324\
+    80007 -51 49929284;-1967530281625 -48 49929282;26979420255469 -51 49929263;-7936501774173 -49 \
+    49929261;3052248219863 -48 49929260;-12617305350029 -50 49929259;-10225565473993 -50 49929258;\
+    -23042741791819 -51 49929257;35343537188391 -51 49929254;-47802507849813 -51 49929253;-4215925\
+    9816015 -51 49929252;-16016978453177 -51 49929250;-1597410425045 -50 49929249;-8666830273117 -\
+    50 49929231;-8783455574749 -49 49929229;3073454820085 -49 49929228;11400845918409 -51 49929227;\
+    1655625011559 -48 49929226;21188390680623 -51 49929225;-50563856769449 -51 49929222;-29602184\
+    454525 -51 49929221;-858303489565 -48 49929220;68437832195 -44 49929218;-26954116507105 -51 49\
+    929217;-5320517840115 -51 49929216;24148451096167 -51 49925549;415806276091 -48 49925485;68092\
+    236031617 -52 49925484;5012596097533 -49 49925293;20934452760515 -51 49925291;3883333077307 -5\
+    0 49925290;129865232301879 -52 49925285;-5121021651607 -51 49925261;1045506130649 -51 49925259;\
+    8558981819805 -50 49925258;238681056945 -49 49925257;6196736891297 -50 49925253;1449801651193\
+    7 -49 49925252;7772579670653 -50 49925165;20598242349739 -51 49925163;-1848177464833 -48 49925\
+    162;-511891356713 -50 49925161;2456756666161 -50 49925158;-8243420137027 -51 49925157;-7785416\
+    411791 -51 49925156;16599377169989 -49 49925153;-6711587470583 -51 49925133;-15406791255205 -5\
+    1 49925131;-1425634181245 -47 49925125;-12158192673231 -51 49925124;7022828083449 -51 49925121;\
+    705151789069 -46 49925120;12339621583797 -51 49872367;3764534090933 -49 49872303;112225653568\
+    1 -49 49872301;-20241638595245 -51 49872239;5658922891991 -51 49872237;-2282610562717 -51 4987\
+    2236;-872329881069 -48 49872235;17328077677503 -51 49872175;2301398557703 -51 49872173;-142427\
+    9991507 -51 49872171;-3867175358251 -51 49872047;6396369475631 -51 49872045;-1937008074659 -5\
+    0 49872043;199495997899 -50 49872041;-11286158775045 -51 49872015;12884791268523 -51 49872013;\
+    -3693904137901 -49 49872011;-384364319265 -51 49872009;-10570414607325 -51 49872005;5641180477\
+    351 -51 49872004;-5114994346455 -49 49871951;141459430671 -51 49871949;-14718231037613 -51 498\
+    71948;-31895475365625 -51 49871947;-2536433993623 -47 49871945;6930123139633 -51 49871941;-159\
+    10941314597 -50 49871940;9900617006087 -51 49871939;-19303727130007 -51 49871938;483374922601\
+    1 -50 49871919;4073773881939 -51 49871917;-8054683573025 -51 49871915;-6104326480209 -51 49871\
+    913;-262343204743 -46 49871909;-757334296173 -49 49871908;2322412238417 -49 49871906;-28304332\
+    64871 -51 49871905;3674107738107 -49 49871887;-3605098618399 -50 49871885;7905755988039 -51 49\
+    871883;-168248336223 -47 49871877;-3006350535151 -50 49871876;-4238381975339 -49 49871874;-665\
+    161117419 -50 49871873;-2634937475587 -50 49871343;3672204249999 -49 49871279;-13406485151093 \
+    -51 49871277;11108597651775 -50 49871215;-12038522668155 -51 49871213;-3256217099517 -49 49871\
+    212;-11018468179747 -50 49871211;-3050203916083 -51 49871151;1411247302095 -50 49871149;-11067\
+    9595841 -45 49871147;-5890443521783 -51 49871023;1241420691659 -49 49871021;-6963712082231 -4\
+    9 49871019;705748797191 -50 49871017;25844190348913 -51 49870991;-5347673768933 -50 49870989;-\
+    1754406910235 -49 49870987;2989291426577 -51 49870985;5318591079849 -49 49870981;-706164725066\
+    3 -50 49870980;2683723229243 -50 49870927;17675278132647 -51 49870925;-19378270806161 -50 4987\
+    0924;-5464707418561 -48 49870923;97790842729 -43 49870921;12611837090631 -50 49870917;20056801\
+    542611 -51 49870916;9600085567131 -50 49870915;628681849429 -49 49870914;5519250523633 -51 498\
+    70895;-8938576925603 -50 49870893;2093180776371 -49 49870891;4950696450705 -50 49870889;-77695\
+    5793 -41 49870885;6759403200171 -49 49870884;-33342424521439 -51 49870882;-1962493245321 -49 4\
+    9870881;7626082191285 -51 49806831;2841217303569 -50 49806671;8533318945293 -50 49806669;82891\
+    9328127 -47 49806666;-3977737825405 -49 49806575;-1169300952219 -47 49806573;-10420363626759 -\
+    51 49806572;17578736451511 -51 49806571;11012444314765 -51 49806570;2319120472595 -50 49806568;\
+    2995219915305 -49 49806567;-16564798869421 -51 49806543;-8092402586945 -50 49806538;-29323447\
+    72149 -48 49806535;-177897156329 -49 49806534;-31382075638605 -51 49806479;-20469763880305 -5\
+    1 49806477;-18908452850109 -51 49806475;32035375083363 -51 49806474;3981674371705 -51 49806471;\
+    -6202538535135 -51 49806470;-20514043817665 -51 49806469;-41648883161 -50 49806468;2276429965\
+    947 -47 49806415;11520212863725 -51 49806410;6408078767645 -50 49806408;-31916111000461 -50 49\
+    806407;-31304631196125 -50 49806406;17958090752073 -51 49806404;24994932197455 -51 49806403;-1\
+    280453014851 -48 49806402;18992732163611 -51 49806351;-29924365714987 -51 49806349;-5671742068\
+    739 -47 49806347;-2290607329531 -50 49806346;-9742931439333 -50 49806343;-10545649124799 -50 4\
+    9806342;-14768865614447 -51 49806341;13123312484151 -50 49806340;48933254211649 -51 49806338;-\
+    4074656412301 -51 49806337;21367763551049 -51 49806336;-617005658019 -47 49804783;-19912327084\
+    155 -51 49804655;-12305304879135 -50 49804623;12441685545627 -51 49804619;3619751611099 -51 49\
+    804618;-3606907732157 -50 49804527;-14730584959627 -50 49804524;-1336355488851 -50 49804523;22\
+    041700997315 -51 49804522;-8693549632645 -51 49804520;-14308730762857 -51 49804519;-1722077729\
+    6339 -51 49804495;2516133680337 -49 49804490;-13923909660851 -51 49804487;1653579319607 -51 49\
+    804463;2436737478145 -50 49804459;36119670409771 -51 49804458;-14373564812855 -50 49804455;-73\
+    17440005745 -51 49804454;-6207486515021 -51 49804453;3543514912111 -51 49804431;-709255443849\
+    9 -50 49804427;5155304582203 -51 49804426;34523672231171 -51 49804423;2256120692341 -51 498044\
+    22;-2600167484579 -48 49804421;4379165297155 -49 49804367;451352735065 -49 49804364;-152215752\
+    87571 -50 49804363;-5425001068677 -50 49804362;-2761971785357 -50 49804360;-22277101404939 -5\
+    1 49804359;4861158226171 -50 49804358;-386109878035 -48 49804357;3632863486255 -51 49804356;26\
+    698138831329 -51 49804355;9062321899927 -50 49804354;-3682235364519 -50 49804303;-155988312892\
+    13 -51 49804299;-6603122320165 -49 49804298;-837903233973 -48 49804295;3120335173395 -50 49804\
+    294;5514908120891 -48 49804293;-1471711451813 -48 49804292;-2043092015631 -50 49804290;9711782\
+    67219 -49 49804288;222333285005 -47 49803759;3756739875187 -51 49803599;-2130624045119 -49 498\
+    03597;-2291759120007 -51 49803503;6697401925053 -50 49803501;-14667974378949 -50 49803500;-176\
+    98775964877 -51 49803499;-8612616631645 -50 49803498;770651962083 -51 49803496;-2721251078571 \
+    -51 49803495;-9668448842045 -51 49803471;3168910869667 -51 49803466;-6830342713543 -51 4980346\
+    3;-3584626414503 -51 49803462;-210932076029 -51 49803407;-3825478897607 -51 49803403;335961273\
+    0203 -51 49803402;-6058530119329 -51 49803399;-1277923894727 -51 49803398;833083233035 -51 498\
+    03397;3224630510111 -51 49803343;-24574254152347 -51 49803338;-7372981897151 -51 49803336;-430\
+    41757288171 -51 49803335;-3227666544071 -49 49803334;-3368903444719 -49 49803332;-133717531511\
+    27 -51 49803331;-7626383880217 -51 49803330;5515499081411 -49 49798479;2693777076669 -51 49798\
+    477;16623862649163 -51 49798474;15019624530749 -51 49798413;-18350570853287 -51 49798410;-1124\
+    998968923 -49 49798383;-72366285939 -47 49798381;-10165020613171 -51 49798380;-15461115633583 \
+    -51 49798379;6076998784037 -50 49798378;3499692763099 -51 49798376;4620221118313 -49 49798375;\
+    -143974957581 -48 49798351;-3535682161211 -50 49798346;7742806746127 -49 49798344;-33771320334\
+    153 -51 49798343;626557674511 -49 49798342;-4854680647769 -48 49798287;-5668977924663 -50 4979\
+    8285;-14043218332509 -51 49798284;-1817188199023 -49 49798283;-8546445333579 -50 49798282;8802\
+    9910849 -46 49798280;-6866272930539 -48 49798279;15970340047083 -51 49798278;-818129945979 -4\
+    8 49798277;7528086963987 -51 49798276;28288700946399 -51 49798223;5163267259919 -50 49798218;2\
+    0696025657611 -51 49798216;-53580667394871 -51 49798215;55801346545841 -51 49798214;-143050242\
+    92741 -51 49798212;2582373648355 -49 49798210;25726445699407 -51 49798159;-909542777041 -49 49\
+    798157;107189947893 -45 49798156;-53366250781853 -51 49798155;6646104827933 -51 49798154;23386\
+    20756655 -49 49798152;33777967241477 -51 49798151;-45260454520409 -51 49798150;-4008535594945 \
+    -50 49798149;2278224908079 -51 49798148;-7202968162623 -49 49798146;-9485562488575 -51 4979814\
+    5;704951598099 -47 49798144;-11483897774413 -51 49796591;5432123706123 -51 49796527;1555793547\
+    7855 -51 49796495;-1283136515343 -50 49796493;-1807065218863 -50 49796492;-4797660434393 -48 4\
+    9796463;3709817496543 -49 49796461;26911672599391 -51 49796460;11113585714749 -50 49796459;484\
+    4761037117 -50 49796431;-22047258856807 -51 49796429;-12704392269053 -51 49796428;-20085434788\
+    089 -51 49796427;5155445579069 -50 49796367;-19473471274083 -50 49796365;5087701074059 -51 497\
+    96364;-3815605013547 -49 49796363;-21138999882199 -51 49796362;5233875862947 -49 49796360;-201\
+    13800893293 -51 49796335;393847057935 -49 49796333;-343635598311 -48 49796332;-32692880820687 \
+    -51 49796331;6178303716669 -49 49796330;-2216294648111 -51 49796328;-9783861328701 -50 4979632\
+    7;16482666351667 -51 49796303;12187572167133 -51 49796301;-34838100870707 -51 49796300;1065260\
+    3047205 -50 49796299;-11451503674595 -50 49796298;-7238217578773 -51 49796296;-12211603991233 \
+    -51 49796295;6355454026957 -51 49796294;-11296110369321 -51 49796271;413133260971 -47 49796269;\
+    -10292717846471 -50 49796268;8380823079685 -50 49796267;20619045247271 -50 49796264;486926381\
+    5707 -51 49796263;-10698134129387 -51 49796262;-10681442096635 -51 49796239;1408936616885 -50 \
+    49796236;958820304447 -47 49796235;37762441876757 -51 49796234;-492885275403 -48 49796232;8998\
+    0483631 -45 49796231;-8574136725655 -51 49796230;-57984782835 -51 49796229;-588016713739 -47 4\
+    9796175;-1000656157285 -50 49796173;23326536442393 -51 49796172;-4413808749775 -51 49796171;-7\
+    658106159501 -50 49796170;15341768993449 -51 49796168;-9120864360999 -50 49796167;-18234643622\
+    893 -51 49796166;-7249148777241 -50 49796165;2629224061691 -50 49796164;17722316773991 -51 497\
+    96162;-711454853333 -48 49796111;641035682977 -47 49796109;-32502249130529 -51 49796108;-29466\
+    13589459 -50 49796107;31401366514517 -51 49796106;2167488904585 -49 49796104;8415697680573 -5\
+    1 49796103;17617360299925 -51 49796102;12934159842927 -51 49796101;-4277583145409 -50 49796100;\
+    2764104889731 -50 49796098;-1965966666431 -50 49796096;-4689252717247 -51 49794543;7418567630\
+    089 -50 49794383;2788905759315 -51 49794381;982931921431 -46 49794287;-2439736259037 -49 49794\
+    285;-2304913760769 -50 49794284;-147677374797 -45 49794283;-22429209772291 -51 49794282;-45303\
+    9647713 -48 49794280;51182009961 -47 49794279;-4705495311929 -51 49794255;11021577033501 -50 4\
+    9794250;-2552055158083 -49 49794247;-5919041095415 -50 49794246;-181765489807 -50 49794191;-16\
+    476221992873 -50 49794187;-2879993477389 -50 49794186;-13253764988185 -50 49794183;72471908460\
+    9 -48 49794182;-4282452002711 -51 49794181;-4905418643759 -51 49794063;-11653292851625 -51 497\
+    94061;3741527357493 -51 49794059;2520882228263 -51 49794058;-17482242441599 -51 49794055;40521\
+    546048985 -51 49794054;-4844851898191 -50 49794053;6045556072611 -50 49794052;2714784318893 -5\
+    0 49794049;-8752248138579 -51 49794048;-7208060626429 -51 49741295;16599358626545 -51 49741135;\
+    13811713442819 -51 49741130;2695130815975 -50 49741039;1612375106429 -50 49741037;-4092759085\
+    901 -49 49741036;-8835547516423 -51 49741035;2016467240823 -50 49741034;-15886788732263 -51 49\
+    741032;7581408614697 -50 49741031;-567421066601 -51 49740943;6404995915959 -49 49740941;734334\
+    2292219 -49 49740939;26408437724963 -51 49740938;-19103855729137 -51 49740935;-18186745185757 \
+    -51 49740933;15808460531267 -51 49740932;2055854861681 -50 49740879;-1193174933263 -50 4974087\
+    4;12594000422379 -50 49740872;5817100235113 -50 49740871;-3312916230587 -51 49740868;133206740\
+    2263 -48 49740867;-6236918648825 -51 49740866;-14243593792931 -51 49740815;8163605363477 -51 4\
+    9740813;8591204854831 -50 49740811;5933459707557 -50 49740810;117076120009 -47 49740807;-44621\
+    5805999 -51 49740805;3144021596201 -50 49740804;9641799541021 -50 49740802;460114506169 -46 49\
+    740801;-6449913682633 -50 49740800;567153023167 -51 49739247;-12490309000115 -51 49739183;1411\
+    3784128347 -51 49739119;7772210249879 -50 49739117;1244098769769 -48 49739116;-10841135823879 \
+    -50 49739115;-6908231536703 -51 49739087;3705418999033 -51 49739085;-21111573477625 -51 497390\
+    83;11339482900447 -51 49739082;12216085990659 -51 49738991;-2771584317373 -50 49738989;-233026\
+    43696325 -51 49738988;-46067232711983 -51 49738987;10302146835509 -50 49738986;-9139584956041 \
+    -51 49738984;6486578355191 -48 49738983;-2102500680047 -51 49738927;6967986178725 -51 49738925;\
+    -21640798954213 -51 49738923;17377082526733 -51 49738922;-8340224924911 -50 49738919;25985980\
+    93953 -50 49738917;7957686296333 -50 49738895;-1436237767617 -48 49738891;12830251996601 -51 4\
+    9738890;29027582904611 -51 49738887;-42686676019773 -51 49738885;-26032720905401 -51 49738831;\
+    -11287629859999 -50 49738829;8651585755305 -50 49738828;13423040226515 -50 49738827;-237672491\
+    16761 -51 49738826;-20826600359119 -51 49738824;38178140049 -46 49738823;-2152495554347 -51 49\
+    738821;-55872662621 -46 49738820;2187465456387 -48 49738819;-7727176004777 -49 49738818;216731\
+    97423207 -51 49738767;121426742431 -46 49738765;-2016310590761 -48 49738763;-15736492877079 -5\
+    0 49738762;-368387173681 -50 49738759;-2566778446181 -50 49738757;4427610061421 -51 49738756;-\
+    9836861119369 -49 49738754;17471782056085 -51 49738752;548969620755 -47 49282543;-306146773090\
+    5 -49 49282351;17741636384127 -51 49282349;-687058919713 -49 49282345;3627792081747 -51 492822\
+    87;10032420138653 -50 49282285;9514365430633 -51 49282284;1264511253019 -51 49282283;212337338\
+    6987 -50 49282281;-4995290097759 -51 49282280;-3734012660975 -50 49282279;-3342080120859 -51 4\
+    9282255;-3386485279811 -50 49282249;63977875961 -50 49282247"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 4091).take 373) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows).drop
+        507).take 373 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.two 507 373 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 6743).take 302) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows.drop 87).take
+        302 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.one 87 302 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 675
+    (certificateNumeral% "446451700956123254221559023849548146120607594304305892276417368818376\
+    0230438973139022084053877830974141143741260778155949781056556390667774970281325999602960\
+    7352080201818934103116513498057133012713703263615383936255032233932792582068347454314055\
+    7343553372403588095372804013234761235100712066532158120")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 4091).take 373)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 6743).take 302)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice015
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice016
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-77735445367 -44 49282223;-2168577333677\
+    5 -51 49282217;-29567799293987 -51 49282215;1257689906271 -51 49282214;1188549097069 -50 49282\
+    191;16760247470951 -51 49282185;9309277384621 -49 49282183;15972261715141 -51 49282182;-317775\
+    562039 -51 49282181;12163480684857 -51 49282180;-4585776050219 -51 49282127;-30748684702887 -5\
+    1 49282121;7047971803873 -51 49282120;-8942740352285 -50 49282119;-9142665482703 -51 49282118;\
+    97253128589 -50 49282117;12086758601161 -49 49282116;4198083538213 -50 49282115;2051049352485 \
+    -48 49282114;-3330302029837 -49 49282063;-18943288478773 -51 49282061;-1427924379513 -49 49282\
+    059;946954839531 -51 49282057;-3483267517127 -51 49282055;-12838885881313 -51 49282054;-219271\
+    60426991 -51 49282053;-1708376406073 -48 49282052;-4283724816901 -49 49282050;-2759924600161 -\
+    49 49282049;1511534747543 -50 49282048;-1468581159663 -51 49280495;-15491422409943 -51 4928043\
+    1;-2531733911953 -51 49280367;-14461032104951 -51 49280303;82580903589 -50 49280301;-285036621\
+    097 -51 49280299;-2763596992101 -50 49280297;2675849134981 -50 49280239;6553077441865 -51 4928\
+    0237;-19301121250413 -51 49280236;-7835085631191 -51 49280235;2873569914559 -48 49280233;59734\
+    7953483 -47 49280232;-6701006259959 -50 49280231;-487722172075 -50 49280207;4544924454465 -51 \
+    49280201;26238875871853 -51 49280199;9942879091351 -50 49280175;2842447011259 -51 49280173;140\
+    7486552935 -49 49280171;-379873112087 -48 49280169;-15111699935903 -51 49280167;-501922706595\
+    5 -50 49280166;-982679496493 -49 49280143;1774046225535 -48 49280141;11024851508785 -51 492801\
+    39;-4522513620537 -50 49280137;-1785881041467 -49 49280135;8743548434235 -51 49280134;22537286\
+    8369 -50 49280133;6655115683609 -51 49280132;1675832333361 -51 49280079;-6342470701 -42 492800\
+    77;-25120253033379 -51 49280076;-7923819134873 -51 49280075;5046919140905 -50 49280073;-182359\
+    45563745 -51 49280072;-1121183086775 -51 49280071;-7190942476367 -50 49280070;7633934251069 -5\
+    0 49280069;-13522061724201 -50 49280068;-4876633259775 -49 49280067;1098608456095 -51 49280066;\
+    -14968503503793 -51 49280015;-1237504620307 -49 49280013;-4573960379545 -50 49280011;-1063659\
+    4889215 -51 49280009;41122029153713 -51 49280007;-10602445627091 -51 49280006;-7578710907947 -\
+    50 49280005;-663860807903 -49 49280004;-9272919132539 -50 49280002;-6006556841019 -51 49280000;\
+    2831511781821 -50 49279471;7684715417927 -49 49279279;21844703097759 -51 49279215;17619741068\
+    99 -50 49279213;-77861575492271 -51 49279212;3906821075415 -49 49279211;5962014479187 -49 4927\
+    9209;-32246969477289 -51 49279208;1388416955559 -47 49279207;296868770605 -48 49279183;1556697\
+    0611595 -51 49279177;-3355358420545 -49 49279175;565617020067 -51 49279174;-25627472663 -48 49\
+    279151;-2100616910699 -48 49279145;-19012913895673 -51 49279143;2724397801433 -51 49279142;386\
+    9359211067 -50 49279119;2307526891357 -48 49279111;-5016589887523 -51 49279110;-1517071622411 \
+    -50 49279109;-2302519943809 -50 49279055;5804884207053 -51 49279049;16960238133057 -51 4927904\
+    8;9503979782309 -49 49279047;-24113773896843 -51 49279046;-1384294362075 -50 49279045;-4163405\
+    10851 -51 49279044;-1468900914279 -50 49279043;16385524134067 -51 49279042;-2633711414381 -51 \
+    49274159;-1266277511163 -51 49274157;2952320015943 -50 49274153;944368290617 -49 49274127;1154\
+    5613047047 -49 49274125;2023478974163 -49 49274124;2824053033009 -50 49274121;2410014729239 -4\
+    8 49274120;-6341124186221 -51 49274093;9520170901267 -51 49274092;-178849012721 -47 49274089;-\
+    3090156851543 -50 49274088;1728086201955 -50 49274063;5723055945229 -51 49274057;-15579174639 \
+    -50 49274056;2835182068427 -51 49274055;631418585343 -47 49274054;473089059835 -48 49274031;64\
+    4093118081 -48 49274025;8255547220789 -51 49274024;2138933793945 -51 49274023;7578035192853 -5\
+    1 49274022;-5183331622181 -50 49273999;2822240027097 -51 49273993;-4187714526079 -51 49273992;\
+    -1052351696001 -50 49273991;-1240623701147 -51 49273990;-9680154311111 -51 49273989;-168826238\
+    26081 -51 49273988;-8794836855909 -51 49273929;413917788769 -51 49273928;8668806545011 -51 492\
+    73926;-1345207702293 -51 49273925;6052228111443 -51 49273924;-2954949402357 -51 49273871;18760\
+    70895131 -50 49273869;-48496896920231 -51 49273868;2677572811423 -50 49273867;-23043226366025 \
+    -51 49273865;-67375220689 -43 49273864;-3665481917321 -51 49273863;6922401522707 -51 49273862;\
+    333932395117 -46 49273861;-2771821737811 -49 49273860;17663361565311 -51 49273858;-16556383726\
+    47 -50 49273857;-4138872039029 -51 49273856;185097062039 -49 49272303;-8030610943429 -51 49272\
+    239;-7159891580261 -50 49272207;16719915370021 -51 49272205;488626708375 -50 49272204;11209895\
+    899851 -51 49272175;22946982607263 -51 49272173;9640321637435 -50 49272172;-337984349779 -45 4\
+    9272171;-9956379896317 -50 49272111;-2809045212123 -49 49272108;3063703397445 -51 49272107;-27\
+    464936818843 -51 49272079;-21836829165199 -51 49272077;26126042711033 -51 49272076;14223843019\
+    245 -50 49272075;-7315471625025 -50 49272073;-14654826182703 -51 49272072;4152158618717 -49 49\
+    272047;-25395622092063 -51 49272045;1301538475665 -49 49272044;-5643920126609 -50 49272043;-99\
+    40760395137 -51 49272041;7338560246001 -50 49272040;3085135125959 -49 49272039;-4306526878445\
+    5 -51 49272015;-14632282777687 -51 49272013;11568214094089 -49 49272012;-21580645503367 -51 49\
+    272011;-13223925518709 -51 49272009;-14846548993109 -51 49272008;20214507029947 -50 49272007;-\
+    1926653514337 -50 49272006;-4166803976945 -49 49271983;1235263586923 -48 49271981;214920797006\
+    17 -51 49271980;3754096099809 -50 49271979;4808602388605 -50 49271977;15987254963381 -51 49271\
+    976;-8355522754281 -50 49271975;-7043149149243 -50 49271974;10238053277683 -50 49271951;-10926\
+    770559567 -51 49271948;2510254875273 -50 49271947;316346631903 -48 49271944;-5001303289131 -5\
+    1 49271943;-7248561439673 -51 49271942;9226523373531 -51 49271941;-25761622378401 -51 49271887;\
+    -16226294762035 -50 49271885;15322728689281 -51 49271884;11233343198707 -50 49271883;-4518251\
+    996833 -51 49271881;-6374515729807 -50 49271880;-20807644536753 -50 49271879;-1377810516705 -4\
+    8 49271878;-3787133150997 -50 49271877;-819039980479 -48 49271876;-255604145159 -48 49271874;-\
+    663925311763 -48 49271823;-4137905731857 -50 49271821;-41533033371729 -51 49271820;-3810100552\
+    585 -50 49271819;-3353577933465 -50 49271817;-18322081521 -46 49271816;6195682868895 -51 49271\
+    815;-24929732453317 -51 49271814;15580158673677 -51 49271813;-15769148195729 -51 49271812;-508\
+    0303723107 -50 49271810;4740751686367 -51 49271808;-668742125625 -47 49270255;1042018136029 -4\
+    9 49270063;21117962620467 -51 49270061;304586205 -43 49270057;12546757851007 -51 49269999;5247\
+    0195862875 -51 49269997;18826762421281 -51 49269996;9996396948017 -51 49269995;21523023877519 \
+    -50 49269993;3409662616375 -51 49269992;22279592225965 -51 49269991;25079999186875 -51 4926996\
+    7;-2508910906561 -49 49269961;-17724016443077 -50 49269959;-1136848615857 -51 49269958;-169150\
+    70962077 -51 49269935;-10088934500697 -51 49269929;20184682662601 -51 49269927;2156182167535 -\
+    49 49269926;-3356245594961 -51 49269903;18312732270629 -50 49269897;34407230258935 -51 4926989\
+    5;9984076700141 -51 49269894;6648632137441 -51 49269893;4917183078947 -51 49269892;16941993297\
+    01 -48 49269775;1697116318067 -51 49269773;2321699858737 -50 49269771;3130141373739 -47 492697\
+    69;5961222603231 -49 49269767;-23221458691701 -51 49269766;-10528216860945 -51 49269765;567997\
+    0591057 -51 49269764;7722049657881 -50 49269761;29830592575209 -51 49269760;-9261817453619 -5\
+    1 49265967;5321644357 -41 49265965;19625928019049 -51 49265961;2218618572263 -51 49265903;4648\
+    116376879 -50 49265901;-16329930621079 -50 49265900;-943222396911 -51 49265899;-1696787883737\
+    7 -50 49265897;6289944467107 -51 49265896;28492377004745 -51 49265895;-10557622727753 -51 4926\
+    5871;1081193398447 -49 49265865;-4441205950655 -50 49265863;1367623865465 -51 49265862;-429571\
+    316841 -50 49265839;-6449944681337 -51 49265833;12154291409263 -51 49265831;21496582364333 -5\
+    1 49265830;7060179808819 -51 49265743;-32550570347723 -51 49265737;20479690887825 -50 49265736;\
+    9814464361897 -51 49265735;-775764422737 -51 49265734;629352513945 -48 49265733;571563043509 \
+    -47 49265731;-3289783293797 -51 49265730;-273037485763 -48 49265679;-2854964462435 -47 4926567\
+    7;15929657372193 -50 49265675;-4928746946557 -51 49265673;18968469506821 -51 49265671;71191188\
+    60191 -51 49265670;-11997825536687 -50 49265669;1410650458311 -51 49265666;1313768881319 -49 4\
+    9265665;-12697525005923 -51 49265664;3844128031873 -50 49263087;-16550776885381 -51 49262895;-\
+    8087851706307 -50 49262831;4808033781363 -49 49262829;498234159695 -50 49262828;-3958609492438\
+    1 -51 49262827;6930527534389 -51 49262825;13388632515059 -51 49262824;-2120441358637 -48 49262\
+    823;3365716786447 -50 49262799;5231325991815 -51 49262793;-6680771421133 -51 49262791;11166536\
+    65561 -50 49262790;1430844790643 -50 49262767;-70083187025 -47 49262761;-409762462439 -48 4926\
+    2759;-6086876530821 -51 49262758;-1320846153379 -50 49262671;28965765341437 -51 49262665;11731\
+    53787013 -48 49262664;7514153091407 -50 49262663;-10932866428609 -51 49262662;-5541459264225 -\
+    51 49262661;26574204857 -51 49262659;-6713936576607 -50 49262658;-2043514551051 -50 49217007;-\
+    13168453217067 -51 49216815;16011366744105 -51 49216813;7648886914893 -50 49216809;45661165805\
+    57 -49 49216751;-2476703876345 -51 49216749;-4614830259983 -51 49216748;147191714183 -49 49216\
+    747;-1750645156705 -49 49216745;-15353540744159 -51 49216744;-17711366914693 -51 49216743;-174\
+    4799225571 -49 49216687;932991151407 -50 49216681;6108438274039 -49 49216679;1296556968219 -5\
+    1 49216655;-7279307435407 -49 49216649;-46517607996077 -51 49216647;-922536485731 -51 49216645;\
+    3600445137543 -51 49216644;-3227509803947 -50 49216591;-21556392538909 -50 49216585;-50382702\
+    277 -45 49216584;-5308158451233 -51 49216583;13160753890107 -51 49216581;16260726721351 -51 49\
+    216580;-1781997774713 -51 49216579;42207622988207 -51 49216578;3943234660639 -51 49216527;1000\
+    600113407 -49 49216525;-6813953288795 -51 49216523;6888591854163 -51 49216521;9209339293439 -4\
+    9 49216519;22184662971057 -51 49216517;-7836530950397 -51 49216516;-5024682131579 -50 49216514;\
+    -8266918849181 -51 49216513;-444224338213 -48 49216512;12727984584859 -51 49214959;-878412266\
+    855 -51 49214895;1280118271599 -48 49214831;-6903405338659 -51 49214829;5816999399647 -51 4921\
+    4828;-6302692835289 -50 49214827;-6165347182359 -50 49214767;-194823253855 -51 49214765;-14672\
+    844744621 -51 49214763;-7877646443033 -51 49214761;24179891101705 -51 49214703;1791248053441 -\
+    50 49214701;2348783473183 -50 49214700;22726900615601 -51 49214699;-15041594903715 -50 4921469\
+    7;17850736058263 -51 49214696;94554603581 -44 49214695;-5843731420853 -49 49214639;-4900117725\
+    905 -50 49214637;-8673655409239 -51 49214635;-4137164880835 -51 49214633;15945902044929 -51 49\
+    214631;-15577741001081 -51 49214607;4688061285741 -50 49214605;28839992531295 -51 49214603;197\
+    70896933187 -51 49214601;-28472604158637 -51 49214599;8947132339799 -51 49214597;354827727284\
+    5 -50 49214596;-2559307228005 -49 49214543;-20609079940597 -51 49214541;-26138687094709 -51 49\
+    214540;-8549131725333 -49 49214539;36357035453133 -50 49214537;-3245083286689 -51 49214536;451\
+    99699341227 -51 49214535;13756159535993 -51 49214533;-358119658705 -48 49214532;9286216891275 \
+    -51 49214531;-6578626529763 -50 49214530;-7268887046233 -51 49214479;-574479970145 -48 4921447\
+    7;-19966058275319 -51 49214475;-4296676073441 -51 49214473;-7845455887041 -49 49214471;-990797\
+    0473495 -51 49214469;14208469936597 -51 49214468;33307045074887 -51 49214466;-2781191416477 -4\
+    8 49214464;-4274937521687 -50 49198575;13438926206395 -51 49198511;30058932556213 -51 49198447;\
+    -6105039178139 -51 49198445;-681260113465 -49 49198444;-6819105938435 -50 49198443;-273037460\
+    0033 -49 49198383;6336836134477 -51 49198379;1937329248917 -51 49198319;-318177253793 -46 4919\
+    8317;13701012760651 -51 49198316;-678195531743 -47 49198315;5326980864053 -49 49198313;7227099\
+    540933 -51 49198312;5760715733467 -51 49198311;4091495251491 -51 49198255;-3874220935679 -51 4\
+    9198253;-26994853061695 -51 49198251;5158553965887 -51 49198249;5199895679145 -50 49198247;-33\
+    13339146019 -51 49198159;1523045292953 -51 49198157;-2763571777733 -50 49198156;-2261890308176\
+    1 -50 49198155;-4940417241231 -50 49198153;8950953942719 -51 49198152;1575394693643 -49 491981\
+    51;-15165950720385 -51 49198149;-2835631036671 -51 49198147;-1775678318161 -51 49198146;352178\
+    5743503 -49 49198095;-2636763901479 -51 49198093;-1134611285787 -49 49198091;-557023019851 -4\
+    7 49198089;20232700115253 -51 49198087;-3341570163349 -50 49198085;-8673114224745 -51 49198082;\
+    1946225648111 -50 49198080;1611367370497 -51 46136751;300057402873 -48 46136749;-460162884410\
+    1 -50 46136685;-365312642635 -46 46136683;-30695242390283 -50 46136493;-24834042837923 -51 461\
+    36491;-6491069466331 -51 46136490;3045051188339 -48 46136485;32432536917077 -51 46136431;-2746\
+    5005113879 -50 46136429;29054569696245 -51 46136427;-901358834085 -47 46136426;677396565867 -5\
+    0 46136425;18061681030117 -51 46136424;13712859540827 -49 46136421;-5361035945755 -51 46136420;\
+    -11701021342937 -50 46136419;29243243670853 -51 46136367;-22793584162573 -51 46136365;-137226\
+    4699579 -51 46136363;-15130955587619 -50 46136362;-3177669807849 -49 46136361;36663931351443 -\
+    51 46136360;-3856962133981 -51 46136359;39426001838047 -51 46136358;9122596938757 -51 46136357;\
+    -25518023867755 -50 46136356;2699266000463 -48 46136355;55738621652737 -51 46136354;987000082\
+    1791 -51 46136353;2846263305289 -51 46136333;5394058649079 -51 46136331;-42658279851345 -51 46\
+    136325;-26463855605841 -51 46136323;81953066117879 -51 46136321;-11925828878719 -51 46136320;3\
+    4744372295431 -51 46005679;31260770002167 -51 46005677;4221764519891 -49 46005615;-76725180799\
+    17 -51 46005613;-22418908741701 -51 46005611;-14650079190473 -51 46005583;8529342414335 -51 46\
+    005581;21105830117263 -51 46005579;-442713618079 -51 46005578;13861079886633 -51 46005551;-222\
+    3770452803 -51 46005549;4505610422483 -51 46005547;5107938553735 -50 46005546;4201925561435 -5\
+    0 46005545;-971540006051 -51 46005519;-26640965306443 -51 46005517;6549276459217 -48 46005515;\
+    -9796563103669 -51 46005514;18158661918879 -50 46005513;-21044041257395 -50 46005512;-19805231\
+    556231 -51 46005455;-19796728749975 -51 46005453;3740128418227 -50 46005451;2301730901079 -49 \
+    46005450;-31298750026625 -51 46005449"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 4464).take 385) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows).drop
+        368).take 385 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.two 368 385 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7045).take 179) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows).drop
+        389).take 179 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.two 389 179
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 564
+    (certificateNumeral% "119758345264103777666045949734581513680067907741009623100452073411854\
+    1185087637150411764009606800142530447271538012983357411102374569908198497545695333902797\
+    1697516891816926485363715902765587825400879933211603397677148602034304722652907058414421\
+    3421848131695025896440503363485552437634719458724177002050355200")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 4464).take 385)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7045).take 179)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice016
+end
+end
+
+/- ENReplay.Coefficients.Block347UpperMerge07Part0000Slice017 -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice017
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-32804785302887 -51 46005448;232544317013\
+    73 -51 46005446;-237365147527 -51 46005423;-22471536692313 -50 46005421;-644346919685 -49 4600\
+    5419;-40959845799487 -51 46005418;-31552300435843 -51 46005417;-68723418194857 -51 46005416;-2\
+    7002838509343 -51 46005414;-5603801838835 -50 46005413;1208995474613 -48 46005391;-25823331870\
+    451 -50 46005389;-73073072932259 -51 46005387;18071448606477 -51 46005386;17580848181039 -51 4\
+    6005385;796077346479 -50 46005384;-28316169233877 -50 46005382;-5470780659683 -49 46005381;274\
+    29161917617 -50 46005380;-5025872581355 -49 46005359;5616344961513 -49 46005357;-6944810073892\
+    5 -51 46005355;17488513533171 -51 46005354;3450481397053 -49 46005353;40476538444725 -51 46005\
+    352;5644218825845 -50 46005350;-10011088511495 -51 46005349;-10978986369049 -50 46005348;50194\
+    05299713 -50 46005347;1882688157209 -47 46005327;-1046116092845 -46 46005325;22779622781275 -5\
+    1 46005323;-12890832743401 -50 46005322;1218768176123 -47 46005321;-4395644416043 -49 46005320;\
+    16654481207937 -50 46005318;2297521213885 -51 46005317;-3483686472995 -49 46005316;1582399959\
+    0969 -50 46005315;-22500407484249 -51 46005314;3464518182675 -50 46005295;-45636512948947 -51 \
+    46005293;-27310553290515 -51 46005291;852901658379 -48 46005290;-46258496942015 -51 46005289;-\
+    4460475430373 -49 46005288;-3729219967103 -47 46005286;11819565037951 -51 46005285;57197957415\
+    529 -51 46005284;28114339627059 -51 46005283;-3554416742463 -50 46005282;5575174851441 -48 460\
+    05281;1134695493997 -49 46005263;7946105327213 -51 46005261;7821364830329 -51 46005259;-222248\
+    96315525 -51 46005258;12638535021039 -50 46005257;11391985078847 -51 46005256;20277522418535 -\
+    51 46005254;12036057011805 -51 46005253;448254570231 -49 46005252;-33253349725797 -51 46005251;\
+    17550905855309 -50 46005250;-19146668983197 -50 46005249;3570769877169 -48 46005248;724915981\
+    7607 -50 46001583;-4747939795415 -50 46001581;523457898779 -50 46001517;2699720569015 -51 4600\
+    1327;12132853383935 -50 46001325;-82392715233 -50 46001323;11203217804185 -51 46001322;-255823\
+    72103573 -51 46001317;122256683939 -51 46001295;24678507003631 -51 46001293;-1551569084801 -4\
+    7 46001291;3107664394399 -50 46001290;-14545030630275 -51 46001289;-3343386383857 -49 46001285;\
+    798779134113 -46 46001284;6164530309983 -50 46001263;13393536510737 -49 46001261;-17545281227\
+    179 -50 46001259;-4386700419287 -51 46001258;-21210985785011 -51 46001257;12119677094207 -51 4\
+    6001256;-2856730264467 -48 46001253;-123821146053 -43 46001252;13479981533333 -51 46001251;-35\
+    50323494091 -51 46001199;7844413449527 -50 46001197;11154765987901 -51 46001195;5214465314919 \
+    -48 46001194;37622744898103 -51 46001193;17095194193787 -51 46001192;5249184122165 -49 4600119\
+    0;31818785740207 -51 46001189;29943819216535 -51 46001188;4285572344901 -49 46001187;-18018739\
+    07311 -50 46001185;-5967505348345 -51 46001167;-1108137515401 -50 46001165;-5085275833385 -51 \
+    46001163;11221328743449 -50 46001157;29379480436037 -51 46001156;-6518373657147 -50 46001155;4\
+    936798254341 -49 46001153;2931733692869 -50 46001152;-6764641864731 -51 45612527;-16371124847\
+    7 -45 45612463;-13623534753363 -50 45612461;26029625791487 -51 45612399;-8359742182795 -51 456\
+    12397;-32835101712555 -51 45612395;-8136958603741 -51 45612367;3638949831849 -50 45612365;2183\
+    5522276621 -51 45612363;-20152348612877 -51 45612362;10863951115717 -50 45612303;1126160569870\
+    7 -51 45612301;-5803797693443 -51 45612299;1093721309191 -51 45612298;-14769184704181 -50 4561\
+    2296;-4308999284865 -48 45612271;18222112212095 -51 45612269;2005710017151 -51 45612267;709237\
+    6499973 -51 45612266;3784713363053 -48 45612264;15628987213943 -50 45612263;1463012457517 -51 \
+    45612239;-13751168174665 -51 45612237;33087384607969 -51 45612235;-7319188056077 -49 45612234;\
+    -27604637738321 -51 45612232;29335960859505 -50 45612231;1036538325707 -47 45612230;2236987507\
+    8135 -50 45612207;11312162404283 -51 45612205;-9227777243179 -50 45612203;-18476043779525 -51 \
+    45612202;-5267815448303 -50 45612200;17807019607225 -50 45612199;35452059974805 -51 45612198;2\
+    736335081833 -51 45612197;7651472313795 -50 45612175;-19005558688613 -51 45612173;484770396240\
+    1 -51 45612171;2826551484519 -51 45612170;-16016359879795 -50 45612168;-3709568556013 -51 4561\
+    2167;-3784764944291 -50 45612166;-32618490656637 -51 45612165;16497870119503 -51 45612164;-302\
+    6897995655 -48 45612143;-4009386041509 -50 45612141;-46902185140261 -51 45612139;694841508885 \
+    -50 45612138;-14316956759853 -51 45612136;-3311574808935 -51 45612135;2237710092023 -51 456121\
+    34;4351447593981 -51 45612133;470115379151 -46 45612132;4039950556095 -51 45612131;-3804993242\
+    35 -50 45612111;9363443319283 -50 45612109;18091916116587 -50 45612107;20174994340323 -51 4561\
+    2106;-3174622669979 -50 45612104;-6058832638171 -51 45612103;9063407200659 -51 45612102;399896\
+    14609701 -51 45612101;-2067335237423 -48 45612100;-64608549420781 -51 45612099;-3807137422951\
+    5 -51 45612098;-38242580075673 -51 45612079;-4431683925783 -49 45612077;749007152531 -49 45612\
+    075;19697651985759 -50 45612074;-1746934172649 -51 45612072;27741902818507 -51 45612071;-34417\
+    62736313 -51 45612070;6013824682841 -51 45612069;-20618826536991 -51 45612068;-1145716995447 -\
+    48 45612067;37733745713931 -51 45612066;5678274108875 -50 45612065;16625261080623 -51 45612047;\
+    15892171550517 -50 45612045;17734045775967 -50 45612043;-55563023612607 -51 45612042;10857809\
+    402903 -49 45612040;-11920641774713 -50 45612039;8722283585991 -51 45612038;-25586457599865 -5\
+    1 45612037;5923961319191 -51 45612036;906054772805 -47 45612035;22023007445629 -50 45612034;-3\
+    8980285173213 -50 45612033;-6451736020283 -51 45612032;-2238675826031 -48 45610479;-3969837297\
+    189 -50 45610415;14973455647805 -50 45610351;-11118041311215 -51 45610349;869618641323 -49 456\
+    10347;16672505657825 -50 45610319;10722454640891 -51 45610317;-23350427458971 -51 45610315;-26\
+    95687551467 -48 45610314;-5057547065493 -49 45610255;-6739016236103 -51 45610253;2237949644704\
+    1 -51 45610251;-1488765872011 -50 45610250;-15083447942675 -51 45610248;-1004554838267 -49 456\
+    10223;-13099025972285 -51 45610221;-45983100060403 -51 45610219;18844404374929 -50 45610218;48\
+    784591628589 -51 45610216;24928396887231 -51 45610215;-2239096737475 -50 45610191;-73097987104\
+    75 -50 45610189;-4571012501215 -49 45610187;-2379368466035 -48 45610186;10796017181507 -50 456\
+    10184;-26796485667351 -50 45610183;-47879412365 -51 45610182;26443479620531 -51 45610159;26753\
+    58014123 -51 45610157;3024046797149 -49 45610155;707985327335 -47 45610154;-21121280578023 -5\
+    0 45610152;832789880967 -46 45610151;-359309289781 -49 45610150;8526241557329 -51 45610149;-77\
+    81971959599 -50 45610127;-6279775635545 -50 45610123;22986529335929 -51 45610122;1052323759328\
+    5 -50 45610120;-16809053875591 -51 45610119;2816315765955 -51 45610118;18973712789029 -51 4561\
+    0117;-2677550638633 -51 45610095;13290049670337 -51 45610093;729423114623 -47 45610091;-690055\
+    68638453 -51 45610090;22084288285801 -51 45610088;3423350478317 -48 45610087;9960264596611 -5\
+    1 45610086;4017482664229 -48 45610085;963579706727 -46 45610084;-42060036627825 -51 45610083;-\
+    8755520938625 -50 45610063;1436238695005 -51 45610061;-6965842311663 -49 45610059;156163985492\
+    9 -51 45610058;4090092557283 -49 45610056;-10626993975059 -51 45610055;5701272513835 -50 45610\
+    054;266925346809 -47 45610053;329118246779 -48 45610052;-27058193838719 -51 45610051;454343270\
+    44275 -51 45610050;-50976961306177 -51 45609999;3092257529423 -49 45609997;4613157907283 -51 4\
+    5609995;-28423366870677 -50 45609994;23939838203521 -51 45609992;21907363387109 -50 45609991;8\
+    639760531503 -49 45609990;-26898037600327 -51 45609989;494298531335 -47 45609988;-754328669060\
+    1 -49 45609987;-68645566330261 -51 45609986;-27500097994435 -51 45609984;2278791483211 -50 456\
+    04271;1696423554573 -49 45604269;15648094686095 -50 45604205;497230501389 -51 45604203;-135961\
+    90892631 -51 45604015;-6042250449095 -51 45604013;14247904625873 -50 45604011;-5732461364085 -\
+    51 45604010;-5835121774745 -51 45604005;-12494022650141 -51 45603983;-52108919470139 -51 45603\
+    981;1193777997487 -48 45603979;1257199225509 -49 45603978;17280531886175 -50 45603976;78005679\
+    09787 -50 45603973;8045934473455 -49 45603972;12536205100941 -49 45603919;-19160504855613 -51 \
+    45603917;-1909234730699 -48 45603915;-59499725882085 -51 45603914;-22856310855849 -51 45603912;\
+    6533542634167 -51 45603910;-5034790277403 -50 45603909;10065172657 -49 45603908;-649227770463\
+    9 -49 45603906;12792004815033 -51 45603887;582310297007 -49 45603885;16804749498851 -50 456038\
+    83;-775378254587 -47 45603882;-990854056035 -51 45603880;-6413072348781 -50 45603879;-36540493\
+    01549 -49 45603878;65497540239 -44 45603877;3110678583561 -50 45603876;20043116296079 -51 4560\
+    3874;-896146736685 -47 45603873;-3338979424057 -48 45603853;-31461888250383 -51 45603851;-1375\
+    994980747 -51 45603845;4730410525251 -49 45603844;59702496873039 -51 45603842;-80804211710195 \
+    -51 45603841;-4271329331385 -51 45603840;4058236549631 -50 45596079;98615422817 -51 45596015;-\
+    10251171198381 -51 45596013;9384543166575 -51 45596011;12873077269577 -51 45595823;-9940920336\
+    427 -51 45595821;11111262462291 -51 45595819;-37692225379 -43 45595818;-18996660102387 -51 455\
+    95813;-16423568936673 -50 45595757;3729640012377 -50 45595755;2044359223187 -51 45595754;-4102\
+    013562621 -50 45595749;1533485042709 -51 45595727;-26518024032745 -51 45595725;-3201417839800\
+    9 -51 45595723;-40468162490411 -51 45595722;-3486382816189 -48 45595720;3628013438447 -51 4559\
+    5719;-5643269504165 -51 45595717;4312040733925 -50 45595715;-496881584575 -49 45595714;-160174\
+    10931377 -51 45595695;-857601490849 -49 45595693;-5998812051303 -51 45595691;-11383412299059 -\
+    50 45595690;22159844892429 -51 45595688;12803607091475 -51 45595687;-1383380676445 -50 4559568\
+    6;7055701754105 -50 45595685;-16281177955473 -51 45595683;33995572251167 -51 45595682;-7982089\
+    244083 -49 45595681;-194888975343 -46 45595663;-5499918940627 -50 45595661;4837607032239 -50 4\
+    5595659;243304972501 -49 45595653;5618982647401 -50 45595651;-8606709309313 -51 45595650;12548\
+    46082209 -48 45595649;5327621465645 -51 45595648;-19280006779721 -51 45546991;12788744180323 -\
+    51 45546927;-11508401222111 -49 45546863;8210677039675 -51 45546861;-9772611142071 -50 4554685\
+    9;-32285175379477 -51 45546831;-10192061973105 -50 45546829;-5842973180745 -51 45546827;-73655\
+    66573143 -50 45546826;8875033753911 -51 45546767;1428502207629 -49 45546765;-20839147534331 -5\
+    1 45546763;717433083263 -48 45546762;30005888589783 -51 45546760;-15970366055903 -51 45546735;\
+    25565135679671 -51 45546733;1816798001821 -51 45546731;-1218799998641 -50 45546730;36790845625\
+    69 -49 45546728;13050866030781 -50 45546727;-22490339129029 -50 45546671;-3892818123091 -49 45\
+    546669;1436938956545 -49 45546667;-31307698464497 -51 45546666;-34693962814485 -51 45546664;78\
+    76587166021 -49 45546663;-1978118670915 -49 45546661;-21527437018519 -51 45546639;-26554122672\
+    1 -50 45546635;-7998998173393 -51 45546634;70096610641 -44 45546632;-1885942962985 -51 4554663\
+    1;229471960127 -51 45546629;-16774918602083 -51 45546607;-3642433798893 -51 45546605;182656911\
+    26521 -51 45546603;12703799196455 -51 45546602;-15292430231207 -51 45546600;-100761480374325 -\
+    51 45546599;11388351108541 -51 45546597;-34173242602813 -51 45546596;-471368667537 -48 4554659\
+    5;1046303684865 -50 45546575;3081975895223 -51 45546573;9143038725167 -51 45546571;-1302492711\
+    0017 -51 45546570;8750691022401 -51 45546568;-3871337095477 -47 45546567;-17174374723035 -51 4\
+    5546565;-18047829754129 -50 45546564;27694163565751 -51 45546563;25030844244689 -50 45546562;-\
+    5771053082157 -51 45546543;6732008473979 -51 45546541;14124619043307 -51 45546539;-22101203233\
+    261 -51 45546538;32474326757267 -51 45546536;3171104612929 -48 45546535;-3540505098769 -49 455\
+    46533;-12934802150597 -51 45546532;10738684442593 -50 45546531;-5436970795619 -49 45546530;129\
+    9161086727 -50 45546529;11366742256315 -51 45546511;12744899288295 -51 45546509;5044533957251 \
+    -49 45546507;-14139681644853 -50 45546506;-29243952604457 -51 45546504;-6680504757763 -50 4554\
+    6503;-12604048672377 -51 45546501;17592737627211 -51 45546500;1252767711381 -46 45546499;-2188\
+    0621195971 -50 45546498;9501566180929 -51 45546497;3552870081113 -49 45546496;-6755948721403 -\
+    49 45544943;3486951582411 -49 45544815;10117514934515 -51 45544783;-613613324805 -47 45544779;\
+    21423401346691 -51 45544778;285112359869 -47 45544719;-14768548916791 -50 45544715;-2271147748\
+    6401 -51 45544714;4359486926529 -50 45544712;-8961528407591 -51 45544687;1384606377535 -51 455\
+    44683;-46228244354873 -51 45544682;2896000554351 -50 45544680;436292496565 -45 45544679;314658\
+    5781199 -51 45544623;-440364193957 -46 45544619;31530104022917 -51 45544618;-9451173571231 -5\
+    0 45544616;4473825586837 -50 45544615;6178869674931 -51 45544613;-140480302533 -46 45544591;14\
+    29633270973 -48 45544587;-3137244725525 -49 45544586;1313808637645 -49 45544584;562814911387 -\
+    48 45544583;-1108226830137 -51 45544581;9255200755651 -51 45544559;909879836373 -50 45544555;6\
+    810856615031 -51 45544554;-5774466558387 -49 45544552;-3095548965969 -50 45544551;108575078020\
+    45 -49 45544549;4283561740087 -49 45544548;799430260717 -50 45544547;-741904267131 -47 4554452\
+    7;-1649965242481 -49 45544523;-7425984664881 -51 45544522;728091598887 -49 45544520;6397352527\
+    77 -51 45544519;-15849542074187 -50 45544517;14291984991355 -51 45544516;-26736240249355 -51 4\
+    5544515;-380645020593 -49 45544514;-5633519977427 -50 45544463;11220222825005 -50 45544459;-12\
+    51212621263 -48 45544458;4583215947117 -50 45544456;2764634796087 -51 45544455;-6873300411627 \
+    -50 45544453;4926474894487 -51 45544452;-225394086693 -46 45544451;7670789731177 -50 45544450;\
+    -618768544557 -51 45544448;-1252678526915 -47 45530607;-9787862521135 -51 45530543;-5931531226\
+    251 -50 45530479;2208218824053 -51 45530477;-17388127442277 -51 45530475;-10908276843799 -51 4\
+    5530447;2635941185265 -49 45530445;-21440091214301 -51 45530443;4757775316811 -49 45530383;-79\
+    83129419781 -51 45530381;30478821338321 -51 45530379;6816906743453 -49 45530378;2055459477566\
+    3 -51 45530376;4700046713563 -51 45530351;-279669850191 -51 45530349;-9703171286477 -50 455303\
+    47;-3122052984259 -49 45530346;28650044529415 -51 45530344;41906433149559 -51 45530343;-179591\
+    33266607 -50 45530287;-4361624492915 -50 45530285;-4351596048931 -51 45530283;-1268126237229 -\
+    50 45530280;-24094232101671 -51 45530279;-1394117844969 -48 45530223;-1087843473577 -49 455302\
+    21"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 4849).take 512) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows).drop
+        241).take 512 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.two 241 512
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7224).take 339) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows.drop 56).take
+        339 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.one 56 339
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 851
+    (certificateNumeral% "119846208990821033904082885589670826822895624771967565698198274474058\
+    0316590730444756954560007416206748175610503273263473985360306896252873608372473327357001\
+    0637554215388422538100106490620726086622920717656391081004207573540183438442316089153932\
+    4457111254700868772282281282102018065029827261733081597423559338")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 4849).take 512)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7224).take 339)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice017
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice018
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-57734030363389 -51 45530219;60427836349 \
+    -47 45530218;-1495564094577 -49 45530216;-550022622655 -44 45530215;3843471137849 -50 45530213;\
+    5055766991771 -51 45530211;26715712696853 -51 45530191;-3830236422777 -50 45530189;2883550980\
+    4047 -51 45530187;8662501356263 -51 45530186;-353772205765 -46 45530184;2856224651705 -49 4553\
+    0183;1203432431817 -50 45530181;-6964733397943 -49 45530179;1103504822839 -51 45530178;1090042\
+    9779519 -50 45530159;3971720148447 -51 45530157;1989260339559 -50 45530155;-22251597715195 -5\
+    1 45530154;-1886274306401 -48 45530152;-24127844237617 -51 45530151;-5100478336471 -50 4553014\
+    9;2328581123643 -47 45530147;1971223874545 -50 45530146;8089271110087 -51 45530145;13115132975\
+    3 -45 45530127;8523480858293 -50 45530125;-4425422646099 -49 45530123;16267586654255 -51 45530\
+    122;-2769982859973 -48 45530120;-24405515653407 -50 45530119;-6419058943063 -51 45530117;31604\
+    574564803 -51 45530115;-2190117267269 -48 45530114;-25738736240683 -51 45530113;1262317478312\
+    1 -50 45530112;1398826124857 -51 45350221;-9423154753229 -51 45350218;-17319379002885 -51 4535\
+    0095;877339147651 -49 45350090;18338971408277 -50 45350087;-3733635881721 -50 45350086;2285168\
+    2546093 -51 45349999;-8492422433105 -51 45349994;-8304711431947 -50 45349991;5977486635145 -5\
+    1 45349990;-11519321061361 -51 45349988;-154014168525 -51 45349987;5348327230633 -51 45349901;\
+    45130428780791 -51 45349899;-11631198089575 -51 45349898;55418611833869 -51 45349894;167906259\
+    62961 -51 45349893;-2858284905715 -49 45349891;-17430830851851 -51 45349889;4945078587927 -49 \
+    45349888;34411605435733 -51 45088175;1584662626319 -47 45088173;-5916974083981 -51 45088109;62\
+    44346729407 -51 45088015;-12858025135261 -50 45088013;4585600977433 -49 45088011;412042303062\
+    9 -51 45088009;-14084405112945 -51 45088008;3267296569559 -50 45087951;-16516998768641 -51 450\
+    87949;6602468831387 -51 45087947;-23526978656711 -51 45087945;14147277176337 -51 45087944;8267\
+    260694811 -50 45087943;3726590085453 -49 45087942;-26657349286923 -51 45087917;2652152879367 -\
+    51 45087915;-2161446742579 -48 45087912;27549285982973 -51 45087910;2438836194275 -49 45087855;\
+    19805572017047 -50 45087853;-2309800411155 -49 45087851;29606922389647 -50 45087849;-29141604\
+    46959 -50 45087848;-18864573845437 -50 45087847;9525793137059 -51 45087846;8422240330797 -50 4\
+    5087845;-32203973419903 -51 45087844;17078800673069 -50 45087843;21769623113545 -51 45087791;-\
+    7601747249207 -51 45087789;-5086200941541 -51 45087787;2251472337665 -49 45087785;-38007745990\
+    55 -50 45087784;-1291448173427 -47 45087783;7751264028031 -51 45087782;-1608573047083 -49 4508\
+    7781;-16943947099317 -50 45087780;-18765279920171 -51 45087779;-14620236498001 -51 45087778;-5\
+    562054525595 -51 45087777;-536811396833 -47 45087757;12551791036293 -51 45087755;-124016532784\
+    31 -51 45087752;2692640951111 -51 45087750;7068026191373 -50 45087749;-12357818217369 -51 4508\
+    7747;17229678169213 -50 45087745;5047763743447 -49 45087744;-2786549927007 -49 45084079;178548\
+    9239099 -47 45084077;219693874047 -49 45084015;-1635754203891 -47 45084013;-15192573034027 -5\
+    1 45084011;-14480511332753 -51 45083951;-31818273027763 -51 45083949;-24269487192047 -51 45083\
+    947;17295184993703 -50 45083945;3644588535863 -51 45083919;-8498297980607 -51 45083917;-221522\
+    1263979 -51 45083915;-2750484137695 -50 45083913;16215564800607 -50 45083912;-12079045419551 -\
+    50 45083887;25167488882167 -51 45083885;4609380713799 -51 45083883;4289489098091 -49 45083881;\
+    31866587833 -44 45083880;2810338423233 -49 45083879;34635691088947 -51 45083855;-1612299749000\
+    3 -51 45083853;14777497621053 -51 45083851;-12230386813221 -50 45083849;-3840831759835 -51 450\
+    83848;2073977122841 -51 45083847;-31890818542253 -51 45083846;-6993242295773 -49 45083823;-155\
+    4845827123 -47 45083821;-2546465803789 -50 45083819;-871084621473 -50 45083817;-2321338121666\
+    9 -51 45083816;-10297900816773 -50 45083815;-2347173041 -41 45083814;-36331564589899 -51 45083\
+    791;-11318304461439 -51 45083789;44147745399403 -51 45083787;-6592422312957 -51 45083785;-1515\
+    632491337 -50 45083784;-13332387012777 -51 45083783;-9434186896645 -51 45083782;1141349894716\
+    7 -51 45083781;-12380350747723 -50 45083780;2155778915219 -51 45083759;26021904763513 -51 4508\
+    3757;27117678948991 -51 45083755;2068608322833 -49 45083753;6073330311113 -51 45083752;1532389\
+    8404383 -51 45083751;-16324339921061 -50 45083750;4541952955451 -50 45083749;-931227593197 -4\
+    7 45083748;-5622868589277 -51 45083747;-12988453948453 -49 45083695;-10752144341767 -50 450836\
+    93;-10376020265803 -51 45083691;-2333553731933 -47 45083689;-3911576632527 -50 45083688;-33475\
+    074705943 -51 45083687;-14800871010403 -51 45083686;10041514949283 -50 45083685;-2245742689400\
+    1 -51 45083684;-21922657959553 -50 45083683;11856031806889 -49 45083681;-1121732537313 -51 450\
+    83663;14826849338851 -50 45083661;-57773212848967 -51 45083659;6380468354037 -51 45083657;-101\
+    73109302351 -51 45083656;-3427977834495 -49 45083655;-5994271123491 -51 45083654;-181670337379\
+    9 -51 45083653;-7375462244295 -50 45083652;7193960622495 -51 45083651;255686335003 -45 4508364\
+    9;3541420131321 -51 45083648;11270006456801 -51 45071791;5523520297239 -50 45071789;-455665087\
+    8537 -49 45071727;6925493455525 -51 45071725;3315413948353 -51 45071723;9651621267525 -50 4507\
+    1663;5620618879205 -51 45071661;8460396159063 -51 45071659;6698781952809 -51 45071657;70761198\
+    60307 -51 45071629;-2355576094475 -50 45071627;2138758230901 -50 45071625;-9911409926757 -51 4\
+    5071599;747571654367 -48 45071597;2893058645563 -48 45071595;4871633267619 -49 45071593;-18870\
+    635848227 -51 45071592;14693004867435 -51 45071591;5648510261335 -51 45071567;-1496802311019 -\
+    49 45071565;-1419154212889 -50 45071563;8541638874139 -50 45071561;-2160810556747 -50 45071560;\
+    530531833905 -48 45071559;11953301746947 -51 45071558;15356568129045 -51 45071535;13536477147\
+    09 -48 45071533;2194707836561 -50 45071531;2535468062923 -51 45071529;3171051510903 -50 450715\
+    28;2472024864417 -48 45071527;82695410847 -50 45071526;2403567771377 -49 45071469;623587122016\
+    7 -49 45071467;10614555473237 -49 45071465;2208321073269 -51 45071463;-26950392761085 -51 4507\
+    1462;21170836887601 -51 45071461;15874902752817 -51 45071439;-19882229572059 -51 45071437;1990\
+    6633683697 -51 45071435;-8458550957065 -50 45071433;11468865903729 -51 45071432;-1234400145559\
+    1 -51 45071431;25061832638781 -51 45071430;-9042324612319 -50 45071429;11924724698761 -51 4507\
+    1427;-279887530243 -46 45071426;2249503037551 -50 45071407;-1628863337887 -49 45071405;-314852\
+    4476119 -51 45071403;-428045984867 -48 45071401;14488053670933 -50 45071400;-1759276934529 -5\
+    0 45071399;-3267995997013 -49 45071398;514481335997 -48 45071397;-29430517652721 -51 45071395;\
+    425841644341 -51 45071394;-4597108947085 -50 45071393;2137200636503 -50 45071375;619725971431\
+    7 -50 45071373;3403159031089 -48 45071371;-28781393103149 -51 45071369;-1803165734613 -49 4507\
+    1368;-1040191620017 -51 45071367;5722040191937 -51 45071366;-5923532379671 -51 45071365;-60965\
+    08830891 -51 45071363;4695432316005 -49 45071362;393637620611 -50 45071361;-7744564262667 -49 \
+    45071360;3171673555563 -50 45069807;-61441451663 -50 45069743;-8334546814351 -50 45069679;1115\
+    5473465135 -51 45069677;-4363064379517 -49 45069675;-1894139209973 -50 45069615;-932468046311\
+    9 -51 45069611;-3054739002307 -50 45069583;12004448431723 -50 45069581;14030761384633 -51 4506\
+    9579;-6114389920175 -50 45069577;-1316695803687 -50 45069576;39284181877549 -51 45069551;14940\
+    753516415 -51 45069549;18327955368127 -51 45069547;47051202229 -47 45069545;-13724263652505 -5\
+    1 45069544;-1317504847357 -48 45069543;1192120571583 -51 45069519;-4682881262075 -50 45069517;\
+    1496097788913 -48 45069515;5035334434521 -51 45069513;-6533277043337 -49 45069512;-30497478001\
+    021 -51 45069511;4620464418645 -49 45069510;493888070695 -48 45069487;-1831736159545 -49 45069\
+    485;-20042406357 -48 45069483;-586540895113 -49 45069481;7816556058827 -50 45069480;2152462052\
+    313 -51 45069479;-9588570890341 -51 45069478;-2283518904097 -51 45069423;-5901483853041 -49 45\
+    069421;758745515685 -47 45069419;1009529450913 -51 45069417;-18299884764579 -51 45069416;-1094\
+    9848248143 -51 45069415;5686717006801 -51 45069414;11428460251599 -51 45069413;7753267062625 -\
+    51 45069411;2595280126015 -50 45069391;9372012649107 -50 45069389;18531798900157 -50 45069387;\
+    16080825152527 -51 45069385;2026116865839 -51 45069384;-44397222333035 -51 45069383;-210812571\
+    61471 -50 45069382;2451350026629 -50 45069381;6544293128451 -51 45069379;-4611778206327 -50 45\
+    069378;2103694243073 -47 45069327;-508856352529 -45 45069325;1737546435199 -50 45069323;-10920\
+    3949241 -50 45069321;-3006385175845 -49 45069320;7382997291813 -51 45069319;-13683399609799 -5\
+    1 45069318;183463341101 -51 45069317;28438961503317 -51 45069315;7023657937275 -49 45069314;-3\
+    41076887975 -51 45069312;-1920991984375 -50 45063599;3897525695647 -51 45063597;4160678161699\
+    1 -51 45063533;-21426040333383 -51 45063531;8231531888319 -51 45063439;-1160057518503 -49 4506\
+    3437;18547869208113 -50 45063435;-77026115381 -47 45063433;8427218785943 -51 45063432;32092963\
+    941279 -51 45063375;-9998093969507 -51 45063373;-30635418168145 -51 45063371;-43755575888171 -\
+    51 45063369;16205270766535 -51 45063368;-2223618853855 -48 45063367;894294916299 -51 45063366;\
+    -23824198677659 -51 45063341;1587617413433 -50 45063339;-1876109293349 -49 45063336;-183084109\
+    6101 -50 45063334;-14775833842831 -50 45063215;-5352119669363 -49 45063213;31556251826701 -51 \
+    45063211;5908667352823 -50 45063209;21488706593833 -51 45063208;-4110006153287 -49 45063207;32\
+    33628367207 -51 45063206;346836069799 -50 45063205;4446394241785 -51 45063202;-6968220570265 -\
+    51 45063201;-5791882096839 -51 45063181;-8373323112907 -50 45063179;22875483692717 -50 4506317\
+    6;19413292489837 -51 45063174;5470879629843 -51 45063173;5518205062251 -49 45063169;-368925837\
+    9467 -51 45063168;2153496282545 -50 44956975;2827407819567 -50 44956973;2421047882207 -49 4495\
+    6969;-15189027539655 -51 44956943;18619711525407 -51 44956941;7925524986119 -49 44956939;-1096\
+    2199191971 -51 44956937;787881322603 -51 44956936;608594376001 -51 44956879;717583529845 -50 4\
+    4956873;-38748626169201 -51 44956872;18827372674909 -51 44956870;8921320600435 -50 44956847;-9\
+    286742866045 -50 44956841;-53283833761 -47 44956840;-4249242124793 -50 44956838;-294500957235 \
+    -48 44956815;-35937221081221 -51 44956809;-21187494528821 -51 44956808;4679446172839 -49 44956\
+    806;-2908719171845 -50 44956805;6169840524589 -51 44956804;5865422480763 -50 44956751;21763645\
+    7773 -46 44956749;14168140571319 -50 44956747;-7384524637371 -50 44956745;-2400180415179 -48 4\
+    4956744;-6537832382793 -49 44956742;-26991230241523 -51 44956741;-16848478354173 -50 44956740;\
+    4570868798535 -51 44956739;1766669443163 -48 44956738;-5550733676903 -48 44956687;-18147163784\
+    051 -50 44956685;-9084228365149 -50 44956683;27593577341725 -51 44956681;-10849946588403 -51 4\
+    4956680;-831380100411 -48 44956678;-17363886850885 -51 44956677;5484882829815 -48 44956676;167\
+    81357367201 -51 44956675;22985844635397 -50 44956674;59781696577 -48 44956673;4993911238285 -5\
+    0 44956672;-5480085259437 -50 44948911;4550126155643 -49 44948909;-492314084615 -50 44948847;-\
+    2706847774321 -50 44948845;4645917422647 -50 44948843;16194070769255 -50 44948783;-36124848417\
+    61 -51 44948781;1642395309919 -48 44948779;-23731504835639 -51 44948777;4468590799569 -51 4494\
+    8749;4575517760679 -50 44948747;1006605416011 -50 44948745;893502788509 -48 44948687;349913866\
+    82783 -51 44948685;14822878960789 -51 44948683;-15794850853623 -51 44948681;7789980705739 -51 \
+    44948680;-2912136959363 -50 44948678;-8211953999227 -51 44948655;3512738012171 -49 44948653;28\
+    4924423679 -47 44948651;3921309924395 -51 44948649;2002746912555 -49 44948648;1172770772151 -4\
+    9 44948646;25565873009417 -51 44948623;-30805449824399 -51 44948621;16653509660833 -51 4494861\
+    9;37540975970007 -51 44948617;-3467908305503 -49 44948616;-1774601605989 -51 44948614;27105731\
+    46429 -50 44948613;-8553563583519 -49 44948612;-1187959964223 -50 44948559;-953483033295 -47 4\
+    4948557;6641629237253 -51 44948555;-12778419732607 -50 44948553;-15294521320085 -51 44948552;-\
+    2244353119471 -50 44948550;-1231552350503 -49 44948549;-2495388598681 -49 44948548;88970572890\
+    47 -51 44948546;9242991896281 -51 44948527;23540844512599 -51 44948525;-1554994858237 -50 4494\
+    8523;9544559505837 -51 44948521;1880616743183 -48 44948520;-275869421633 -49 44948518;-4731285\
+    66781 -47 44948517;-14411281449619 -50 44948516;-19444748792457 -51 44948514;-2568745824071 -4\
+    9 44948513;6345131469727 -51 44948495;16515069524277 -51 44948493;5805844567307 -51 44948491;1\
+    495528449325 -51 44948489;-15933044499793 -51 44948488;1762937514697 -51 44948486;-93213071769\
+    3 -48 44948485;1402895291387 -49 44948484;3078277828355 -51 44948482;6710593319335 -51 4494848\
+    1;4688667849825 -51 44948480;1291082632369 -48 44039599;4710277218315 -49 44039597;-2654651852\
+    867 -49 44039341;-1944964986609 -51 44039338;2241898820077 -47 44039333;290692496859 -47 44039\
+    215;-10298221075609 -51 44039213;-45217708501493 -51 44039210;-5469570587299 -51 44039209;6303\
+    74576541 -47 44039207;14374293140843 -51 44039206;4758284540933 -50 44039205;55173262299399 -5\
+    2 44039204;16482970977231 -50 44039202;158046093524181 -52 44039201;-14958316728647 -51 440391\
+    81;9759286129887 -51 44039173;8166825984833 -50 44039169;21352743338257 -52 44039168;163928039\
+    85513 -51 43515375;24089860230041 -51 43515311;3748795075485 -51 43515215;-1089967034851 -50 4\
+    3515213;9622705352385 -51 43515210;-8319066809543 -50 43515119;558321368725 -47 43515117;13300\
+    28287865 -48 43515114;34412929287115 -51 43515112;-2691465594685 -51 43515111;5064771381279 -4\
+    9 43515087;-6553600859867 -51 43515085;20442561464339 -50 43515082;13586562995325 -50 43515079;\
+    -732365346845 -51 43515078;-1493594201437 -50 43515055;8209735090355 -51 43515053;-5311758345\
+    119 -50 43515050;-6246921864455 -50 43515047;-2478976580515 -49 43515046;-4403207575773 -51 43\
+    515045;18408557221947 -51 43515023;-3885073945399 -50 43515018;569235536355 -47 43515015;13702\
+    270670495 -51 43515014;11042397894209 -51 43515013;-10571907222399 -50 43514959;7762714874647 \
+    -51 43514957;-94711744239 -44 43514954;-7011528466741 -48 43514952;-22019325287323 -51 4351495\
+    1;2045991517577 -47 43514950;184715322253 -43 43514949;-7127251476473 -51 43514948;22588164609\
+    31 -50 43514947;9230584574307 -50 43514946"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 5361).take 512) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows).drop
+        241).take 512 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.two 241 512 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7563).take 34) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows.drop
+        395).take 34 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.one 395 34
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 546 3148244321912559905450
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 5361).take 512)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7563).take 34)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice018
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice019
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-36376200367913 -51 43514927;-11545636041\
+    341 -51 43514925;3399619846617 -48 43514922;43625683460265 -51 43514919;4695518671965 -51 4351\
+    4918;-1200909132913 -51 43514917;362455168953 -49 43514916;24871080625775 -51 43514914;-533559\
+    9571545 -50 43514913;2307599764549 -50 43514895;-1183556169137 -50 43514893;-13152673554121 -5\
+    0 43514890;-465089502963 -48 43514887;221569593483 -46 43514886;119179538629 -47 43514885;-402\
+    0317094293 -50 43514884;-10174159064179 -49 43514882;1775678855139 -51 43514881;-418071312339 \
+    -50 43514880;13666394792389 -51 43513327;-30853083589053 -51 43513007;-2062259815849 -50 43513\
+    002;978967735199 -49 43512997;1207856889423 -50 43512975;-19282811608723 -51 43512970;-6647639\
+    851793 -50 43512966;-173906379483 -50 43512965;-8631352563623 -51 43512911;2427566234065 -51 4\
+    3512906;-220107466773 -51 43512904;-3538246257199 -51 43512903;-38139263587093 -51 43512902;20\
+    617848818971 -50 43512901;-4138168018787 -50 43512900;-10057064167697 -51 43512899;-1219203961\
+    5069 -50 43512898;5543593586809 -51 43512847;-14456452417445 -50 43512837;7867198048351 -50 43\
+    512836;583542778611 -49 43512834;1062542123281 -49 43512832;-7740460937943 -51 43498991;513691\
+    1084671 -51 43498927;-3092175069015 -51 43498671;2882844352917 -51 43498669;1315774306957 -46 \
+    43498575;-3667148482791 -49 43498573;-30606784956187 -51 43498570;-26950327616569 -50 43498568;\
+    -9592836720207 -49 43498567;-4734669609561 -51 43498565;2082654279043 -51 43498563;3174292909\
+    653 -51 43498562;24063299964115 -51 43498543;-3517067117385 -51 43498541;-6623435339003 -51 43\
+    498538;-31545542373231 -51 43498535;3264808598141 -49 43498534;-983995104065 -51 43498533;4215\
+    2088184663 -51 43498530;2841830203889 -51 43498529;1429647830629 -51 43498511;-3672135728919 -\
+    51 43498509;-16380830884775 -51 43498501;498947462227 -48 43498498;-3862273947583 -51 43498497;\
+    -887785323405 -51 43498496;60218634457401 -52 43449839;-9865565886897 -51 43449679;8781257215\
+    8817 -52 43449674;5365395543401 -51 43449583;-171757168165 -47 43449578;-582525731873 -50 4344\
+    9576;121013562579101 -52 43449575;-324058778161 -47 43449519;5550971745109 -50 43449514;100104\
+    39783505 -51 43449511;14196902062639 -50 43449509;-16665246915293 -51 43449423;-3308414030507 \
+    -49 43449418;2817879587527 -50 43449416;-1952735844337 -51 43449415;-3131663599255 -51 4344941\
+    3;9414466559753 -50 43449411;163298421919805 -52 43449410;-3240542121805 -51 43449391;-4913296\
+    225867 -51 43449386;135218568059 -50 43449383;699159804915 -50 43449381;27675348505971 -51 434\
+    49380;2211660801595 -49 43449378;8500374084701 -51 43449359;1736234282529 -50 43449354;-166947\
+    02811351 -51 43449351;-15505928378401 -51 43449349;2517304070399 -51 43449346;88060810799 -45 \
+    43449345;49187024209965 -52 43449344;5566525492705 -49 42991023;8606742751397 -51 42991021;-21\
+    843491847683 -51 42990799;-5472300247561 -50 42990797;1147574882123 -47 42990793;-676688274550\
+    3 -49 42990791;11082054642539 -50 42990790;2516807072051 -50 42990765;13587122128611 -51 42990\
+    758;833012414249 -50 42990639;-1917456954305 -48 42990637;-33674817863721 -51 42990633;-222208\
+    31421717 -51 42990631;11758589381541 -51 42990630;41420661745395 -51 42990629;-11660960032889 \
+    -51 42990628;-28577096763267 -51 42990626;-30905428863397 -51 42990625;-1890348647459 -48 4299\
+    0605;1854011652925 -49 42990598;-2209697914385 -49 42990597;34217524000465 -51 42990593;-57453\
+    7820047 -50 42990592;-3012327162269 -51 42974703;3462721395047 -51 42974639;14859387763141 -5\
+    1 42974511;-15848681892581 -51 42974447;572538615995 -45 42974445;-5839352188613 -51 42974441;\
+    -11155907079 -47 42974440;4933180233417 -49 42974439;-4202390821583 -48 42974415;-313359208812\
+    3 -51 42974413;2133563638695 -50 42974409;-30820936021 -50 42974407;7702543819609 -50 42974406;\
+    12436668964165 -51 42974383;212578252785 -46 42974381;-4230960884743 -51 42974377;15250813359\
+    59 -47 42974375;2461572100833 -51 42974374;-4365457710051 -49 42974287;-9815944704601 -51 4297\
+    4285;18751906006701 -51 42974281;-19484306472137 -51 42974280;7616339701025 -51 42974279;37183\
+    42055039 -48 42974278;61677087585 -50 42974277;5688022703199 -49 42974275;15515243128529 -51 4\
+    2974274;-3641041763005 -49 42974255;5015459615171 -49 42974253;4957304907031 -50 42974249;-515\
+    8192999403 -50 42974247;13524791155027 -51 42974246;-973410886893 -48 42974245;-3505473264999 \
+    -48 42974242;306053267987 -48 42974241;21204902043851 -51 42974223;-320171701783 -47 42974221;\
+    -578238962479 -50 42974217;2661605784619 -49 42974215;-8323932764599 -51 42974214;686489378998\
+    5 -51 42974213;10729456633559 -50 42974210;-8921302380733 -51 42974209;4691985963649 -50 42974\
+    208;550434770637 -48 41942380;-9885044252555 -51 41942379;-25192483351771 -51 41942155;-850678\
+    1646677 -51 41942154;2096211506647 -51 41942153;4754559113969 -51 41942149;5853581204103 -51 4\
+    1942148;-2076095387855 -49 41942063;850917090971 -47 41942059;-7127257334753 -50 41942057;-150\
+    54305803771 -51 41942055;-20741681653677 -51 41942054;-2660486579567 -50 41942052;357254486107\
+    89 -51 41942050;-9358829998589 -50 41942049;-2704867342751 -51 41942027;2339986003539 -50 4194\
+    2020;233033823279 -48 41942017;-8938269162655 -51 41942016;-8483811499787 -50 41680236;5819812\
+    21961 -51 41680235;1709394402259 -50 41680172;5144421897179 -49 41680171;390488976403 -50 4168\
+    0170;-1413979746231 -51 41680169;19979919679973 -51 41680079;-7164506258805 -51 41680076;60941\
+    29027493 -51 41680075;24325771213583 -51 41680073;5176626248687 -51 41680071;-168603446607 -5\
+    1 41680070;-23775510564203 -51 41680012;8744357321393 -51 41680011;207155599329 -47 41680010;-\
+    415591230737 -48 41680009;25625415205377 -51 41680006;-3493009371145 -50 41680005;-39528929512\
+    73 -50 41680004;-1804022125723 -49 41679979;2079849893593 -50 41679977;6937479145739 -51 41679\
+    974;32224001197409 -51 41679972;18362009861 -50 41679919;-6419214495417 -51 41679916;152457655\
+    87785 -51 41679915;-6518919585545 -48 41679913;692288640215 -50 41679911;-8389251401567 -50 41\
+    679910;-14675276215569 -51 41679908;13223436022641 -51 41679907;3295778800671 -50 41679906;-83\
+    45185573405 -50 41679905;-6558355427437 -50 41679884;-5076223326523 -51 41679883;466382231692\
+    1 -51 41679881;-16709895829 -47 41679878;-15118698341285 -51 41679876;-4605371336115 -51 41679\
+    875;-15412249254259 -51 41679873;-6371960837187 -50 41679872;930692901181 -51 41679247;3549110\
+    5989537 -51 41679244;4311455097717 -50 41679212;28202915184337 -52 41679211;-1220104232663 -4\
+    8 41679148;-645688347269 -51 41679147;5536005296139 -50 41679146;-1471380032539 -50 41679055;-\
+    4118984552569 -49 41679052;-99952358249 -44 41679051;5410087227993 -51 41679049;1375828619733 \
+    -48 41679047;40543101289063 -51 41679046;-3386658422945 -50 41678988;-10590264105461 -51 41678\
+    987;-1930233312055 -51 41678986;-15104076354917 -51 41678982;4385889906955 -49 41678981;681458\
+    3620687 -50 41678956;297180346499 -49 41678955;288462098607 -49 41678953;3106178887407 -50 416\
+    78950;-4991320197657 -51 41678948;15083516902069 -52 41678947;-4157084055527 -51 41678895;-183\
+    68557758935 -51 41678892;-2621857465865 -51 41678891;-3176502785873 -49 41678889;-81549791500\
+    7 -50 41678887;8445096170821 -51 41678886;2089993036161 -50 41678884;2857262550073 -51 4167888\
+    3;177633448489 -45 41678882;42760786795817 -51 41678881;-13245041609173 -51 41672079;700660122\
+    18769 -52 41672076;-11864792596351 -51 41672044;31399992972495 -52 41672043;-3636274899691 -5\
+    1 41671820;-643326269845 -48 41671819;20596420336749 -51 41671818;-5520471078863 -50 41671817;\
+    17509294650485 -50 41671813;-2574327289935 -50 41671812;-64898039805485 -51 41671727;410232964\
+    625 -51 41671724;22963961590985 -51 41671723;16078248574343 -51 41671721;-5042714554143 -49 41\
+    671719;11415290560927 -51 41671718;-12164274324487 -49 41671716;-107170826397 -50 41671714;708\
+    81349389215 -51 41671713;125674333919 -48 41671692;-2391130650087 -51 41671691;-3071523659862\
+    5 -51 41671684;7547670401145 -49 41671681;15332005910039 -51 41671680;56095046511833 -52 41549\
+    295;-19304286105011 -51 41549167;2424429985743 -48 41549164;131307296426319 -52 41549163;-4068\
+    436684215 -50 41549103;-2089048016473 -47 41549099;42002211665551 -51 41549098;695196062507 -5\
+    1 41549007;-2359170720801 -51 41549003;3460992955739 -50 41549001;34485959897517 -51 41548998;\
+    -7586624365297 -51 41548943;11534549481881 -51 41548939;2149483202421 -49 41548938;4746045874\
+    1 -45 41548934;9310237279313 -49 41548933;-1565655219061 -49 41548879;-5481424730983 -51 41548\
+    876;15109750237003 -51 41548875;24811412857963 -51 41548873;-2241181693189 -50 41548870;-32991\
+    3961859 -47 41548868;6640089547549 -51 41548867;33340626778757 -50 41548866;4075367235385 -51 \
+    41548847;-2367991904959 -51 41548843;-4591308060531 -49 41548841;-2607292109337 -48 41548838;-\
+    9688127733803 -51 41548836;-1737311407007 -51 41548834;69154776641261 -52 41548833;-1467763796\
+    479 -51 41548815;-212624207741 -51 41548811;1675893149027 -51 41548809;-7636383019535 -50 4154\
+    8806;-6193453286115 -51 41548804;-1133285835125 -48 41548802;-1705655337023 -50 41548801;21169\
+    882925633 -51 41548800;-7723781937985 -50 40893804;7626082191285 -51 40893803;-5989384203799 -\
+    51 40893739;16245801488449 -51 40893737;-21624352936005 -51 40893647;-8203553908157 -51 408936\
+    43;-27909127757165 -51 40893641;10224218919631 -51 40893639;9919527783309 -51 40893638;-513688\
+    6151425 -51 40893611;2898817096981 -49 40893609;4148949458619 -50 40893606;-248459405247 -49 4\
+    0893579;3707460240759 -51 40893577;-2313878447743 -49 40893574;-10024822630013 -50 40893573;-6\
+    014174106261 -51 40893572;589150385779 -49 40893487;19480942874359 -50 40893483;5815503706003 \
+    -51 40893481;-56490199260515 -51 40893479;-18597242873227 -51 40893478;-2372007026643 -51 4089\
+    3477;7708776155953 -51 40893476;5551180994021 -49 40893474;-4327787682047 -51 40893473;6564044\
+    47411 -51 40893451;1955645794639 -49 40893449;-23162082691679 -51 40893446;665811747813 -47 40\
+    893445;-866189708065 -51 40893444;1853044906271 -49 40893441;9011458815575 -50 40893440;-19912\
+    327084155 -51 40885612;-617005658019 -47 40885611;12441685545627 -51 40885548;-12305304879135 \
+    -50 40885547;3619751611099 -51 40885545;-17220777296339 -51 40885515;2516133680337 -49 4088551\
+    3;-14730584959627 -50 40885455;-1336355488851 -50 40885452;-3606907732157 -50 40885451;2204170\
+    0997315 -51 40885449;-13923909660851 -51 40885448;-8693549632645 -51 40885447;-14308730762857 \
+    -51 40885446;-7092554438499 -50 40885420;3543514912111 -51 40885419;5155304582203 -51 40885417;\
+    2256120692341 -51 40885416;34523672231171 -51 40885414;2436737478145 -50 40885388;16535793196\
+    07 -51 40885387;36119670409771 -51 40885385;-7317440005745 -51 40885384;-14373564812855 -50 40\
+    885382;-2600167484579 -48 40885381;-6207486515021 -51 40885380;451352735065 -49 40885295;-1522\
+    1575287571 -50 40885292;4379165297155 -49 40885291;-5425001068677 -50 40885289;4861158226171 -\
+    50 40885288;-2761971785357 -50 40885287;-22277101404939 -51 40885286;3632863486255 -51 4088528\
+    5;-386109878035 -48 40885284;26698138831329 -51 40885282;9062321899927 -50 40885281;-155988312\
+    89213 -51 40885260;-3682235364519 -50 40885259;-6603122320165 -49 40885257;3120335173395 -50 4\
+    0885256;-837903233973 -48 40885254;-1471711451813 -48 40885253;5514908120891 -48 40885252;-204\
+    3092015631 -50 40885249;971178267219 -49 40885248;12955604119579 -51 40884623;-3042263462349 -\
+    51 40884620;4983641262041 -49 40884588;6929298831781 -50 40884587;10014364652817 -51 40884524;\
+    -14256757654819 -51 40884523;-2334812684807 -48 40884492;-1143914394755 -48 40884491;-76343349\
+    39145 -50 40884489;-4147224786859 -50 40884488;-23903132452199 -51 40884431;-2621653972997 -5\
+    1 40884428;-18896703030251 -50 40884427;-11286544713945 -49 40884425;-12018431926163 -51 40884\
+    424;15116791547303 -51 40884423;-44724287038711 -51 40884422;-14088937676711 -51 40884396;-562\
+    2477504261 -50 40884395;11190873745315 -51 40884393;3990003775213 -51 40884392;1797694534025 -\
+    49 40884390;4850654097113 -50 40884364;981904341525 -50 40884363;-971482208989 -50 40884360;10\
+    803348895587 -51 40884358;-65820004131 -49 40884357;3542253101811 -47 40884271;1360200446583 -\
+    49 40884268;7711781450973 -50 40884267;5082348975119 -49 40884265;-4781182269477 -50 40884264;\
+    13156859363157 -51 40884263;-17547060968841 -51 40884262;7614957167087 -50 40884261;1247220397\
+    9515 -50 40884260;3001410124533 -49 40884258;-138452879607 -45 40884257;2026937458883 -50 4088\
+    1647;-15005926188503 -51 40881519;25130414474353 -51 40881516;17383989862547 -50 40881515;-111\
+    35869536405 -51 40881455;62913904810455 -51 40881451;5181747721849 -51 40881391;-1056495034183\
+    9 -50 40881388;-15808261641583 -51 40881387;-6823184072557 -51 40881385;-1220266788545 -51 408\
+    81384;-19864140075091 -51 40881383;-7627590164489 -50 40881359;-30095387267641 -51 40881355;72\
+    68654353535 -50 40881353;20675902753115 -51 40881351;5775530528931 -51 40881350;-506421466557\
+    1 -50 40881327;-210449571007 -47 40881323;-3836013550849 -50 40881321;-1651001605921 -51 40881\
+    319;-820175155691 -51 40881318;-972754124945 -51 40881295;2168218587475 -49 40881291;438214043\
+    0427 -51 40881287;1235769558611 -49 40881286;2552283995155 -49 40881285;-9507578664957 -50 408\
+    81199;161566497565 -45 40881195;835394994645 -50 40881193;17428993120061 -50 40881191;19360608\
+    337 -44 40881190;117874531205 -46 40881189;5147815451439 -50 40881188;-303826549407 -51 408811\
+    85;5428532244811 -50 40881167;-3191776895943 -48 40881163;2269757691999 -49 40881161;-84043369\
+    29843 -51 40881159;-5548575471191 -50 40881158;3785636075705 -50 40881157;9740915090185 -51 40\
+    881156;-513730164795 -49 40881153;-2591119051979 -51 40881152;4460553740947 -51 40631660;-7208\
+    060626429 -51 40631659;1612375106429 -50 40631596;16599358626545 -51 40631595;13811713442819 -\
+    51 40631593;-4092759085901 -49 40631503;-8835547516423 -51 40631500;929707891003 -51 40631499;\
+    2016467240823 -50 40631497;-15886788732263 -51 40631495;7581408614697 -50 40631494;10483707793\
+    723 -50 40631468;264469542805 -50 40631467;26408437724963 -51 40631465;-21804799881425 -51 406\
+    31462;84404504759 -46 40631436;-1096360152211 -51 40631435;6404995915959 -49 40631433;42029767\
+    90715 -50 40631430;-18186745185757 -51 40631429;15808460531267 -51 40631428;-412476628825 -46 \
+    40631403;8163605363477 -51 40631401;7122259501677 -51 40631398;1283390137145 -49 40631397;-577\
+    118084069 -47 40631396;28319502574519 -51 40631343;3889941937441 -49 40631340;2055854861681 -5\
+    0 40631339"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 5873).take 355) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows).drop
+        241).take 355 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.two 241 355 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7597).take 177) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows).drop
+        429).take 177 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.two 429 177 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 532
+    (certificateNumeral% "207900032243199980380872157608004017298692839628684603220604831281510\
+    7989339627951755369283943864886522759371875621989579257803805008822422570387772342958197\
+    5757920295372672914424797111601341309811893093275836281240856460448908387104067998987858\
+    6591201886401724858224042726633533065123594240")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 5873).take 355)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7597).take 177)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice019
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice020
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-1193174933263 -50 40631337;-313150172976\
+    1 -51 40631335;-1962783639769 -50 40631334;-6794838814509 -50 40631333;10276761398431 -51 4063\
+    1332;10427908143247 -51 40631331;1332067402263 -48 40631330;-6236918648825 -51 40631329;100601\
+    50207985 -51 40631308;-1044341670531 -51 40631307;5933459707557 -50 40631305;117076120009 -47 \
+    40631302;7760966268753 -50 40631301;-5579776354579 -51 40631300;460114506169 -46 40631299;8855\
+    690938795 -51 40631297;-6449913682633 -50 40631296;-4513741255787 -50 40630671;661381383847 -4\
+    9 40630668;-3658071234567 -49 40630636;-1006068183283 -50 40630635;-8368284705571 -51 40630572;\
+    -1654056294567 -48 40630571;8651056054765 -51 40630479;-2867858897201 -51 40630476;-295265147\
+    11607 -51 40630475;13662767231853 -51 40630473;9964740821837 -51 40630471;7338479886147 -51 40\
+    630470;12938194780025 -51 40630444;-10892696369001 -51 40630443;13029173885039 -51 40630441;29\
+    426774593951 -51 40630438;-5654911922313 -49 40630412;-2102204297285 -51 40630411;110468207975\
+    01 -50 40630406;7319172256771 -51 40630405;7912690389915 -50 40630380;10732156900639 -51 40630\
+    379;911031723453 -50 40630377;-9446406522295 -51 40630374;637571042013 -51 40630373;1334516962\
+    7073 -51 40630372;3102992160743 -49 40630371;38264686610853 -51 40630319;562907508399 -50 4063\
+    0316;482860866723 -46 40630315;4442270961 -42 40630313;11892192377447 -51 40630311;85307200252\
+    33 -50 40630310;-4796248855357 -50 40630309;1184262596307 -51 40630308;13094065523159 -49 4063\
+    0307;-1810182804369 -51 40630306;10115757902399 -51 40630305;16327262084681 -51 40623503;32853\
+    12823937 -49 40623500;19041828157963 -51 40623468;-17082104493739 -51 40623467;-3329999459683\
+    7 -51 40623404;561889769947 -48 40623403;11339482900447 -51 40623401;-15538198752403 -51 40623\
+    311;-5786649972501 -49 40623308;-32083216355861 -51 40623307;-2202276472177 -50 40623305;-1082\
+    9964699623 -50 40623303;20574259344729 -51 40623302;-4169200177599 -51 40623276;7950725203393 \
+    -50 40623275;724593492399 -50 40623273;-11395347072805 -50 40623270;-1245458463629 -47 4062324\
+    4;1870619017707 -50 40623243;17377082526733 -51 40623241;9503746097147 -51 40623238;-168426814\
+    56853 -51 40623237;2598598093953 -50 40623236;-772032895039 -51 40623151;29506021722447 -51 40\
+    623148;-51759460728947 -51 40623147;7216350083593 -51 40623145;-18252537711179 -51 40623143;86\
+    2183737201 -51 40623142;20986214176545 -51 40623141;29957228733025 -51 40623140;1754389175138\
+    1 -51 40623138;4561676694147 -49 40623137;3545105660095 -50 40623116;122139166289 -45 40623115;\
+    -25599672932545 -51 40623113;500184477721 -48 40623110;3727638854135 -50 40623109;-9970868827\
+    455 -51 40623108;-15981148763277 -51 40623105;14015700323771 -51 40623104;-16532191944501 -51 \
+    40614287;-652885700315 -50 40614284;16387555005935 -51 40614252;-675155955785 -51 40614251;214\
+    88269441 -50 40614188;2098483012227 -51 40614187;1050019389005 -51 40614095;9234984963849 -49 \
+    40614092;-4408783417267 -50 40614091;1978602972383 -50 40614089;-1478296343429 -48 40614087;29\
+    66611433111 -48 40614086;7599915820405 -50 40614060;-2766468913461 -50 40614059;225224475047 -\
+    48 40614057;20434262842905 -51 40614054;-668818017865 -50 40613996;792696446421 -48 40613995;-\
+    10342027557367 -51 40613993;3760083249605 -49 40613990;-1358123307717 -50 40613989;-2595170674\
+    831 -51 40613987;18758980421151 -51 40613935;9292884925669 -49 40613932;-4026240763139 -51 406\
+    13931;-1699350347125 -48 40613929;-1129997072685 -51 40613927;52060051555291 -51 40613926;1625\
+    080158443 -50 40613925;-7309525547797 -50 40613923;-4715608780733 -51 40613922;-4246957163757\
+    3 -51 40613921;-507125861841 -49 40607119;-2782933694959 -51 40607116;4548304374845 -51 406070\
+    84;-6602259079343 -51 40607083;-5660917629305 -51 40606892;-81859618701 -51 40606891;-12127714\
+    395929 -51 40606889;-38128350031409 -51 40606767;-2371177488711 -49 40606764;7282411905999 -5\
+    0 40606763;-34081255865965 -51 40606761;-14758705292937 -50 40606759;12740151570003 -51 406067\
+    58;2039642751511 -51 40606757;-2335906861809 -50 40606754;-22019030525827 -51 40606753;-731762\
+    866327 -49 40606732;-1517013977193 -49 40606731;-2163467538673 -50 40606725;2872134757417 -48 \
+    40606721;2994001272229 -50 40606720;12339621583797 -51 40500719;-20241638595245 -51 40500591;-\
+    2282610562717 -51 40500588;-872329881069 -48 40500587;17328077677503 -51 40500527;-14242799915\
+    07 -51 40500523;3764534090933 -49 40500431;5658922891991 -51 40500427;2301398557703 -51 405004\
+    25;1122256535681 -49 40500422;-3867175358251 -51 40500399;-1937008074659 -50 40500395;19949599\
+    7899 -50 40500393;6396369475631 -51 40500390;3674107738107 -49 40500367;7905755988039 -51 4050\
+    0363;-3605098618399 -50 40500358;-168248336223 -47 40500357;-5114994346455 -49 40500303;-14718\
+    231037613 -51 40500300;-31895475365625 -51 40500299;-2536433993623 -47 40500297;141459430671 -\
+    51 40500294;6930123139633 -51 40500293;-4238381975339 -49 40500292;9900617006087 -51 40500291;\
+    -19303727130007 -51 40500290;4833749226011 -50 40500271;-8054683573025 -51 40500267;-610432648\
+    0209 -51 40500265;4073773881939 -51 40500262;-262343204743 -46 40500261;-665161117419 -50 4050\
+    0260;2322412238417 -49 40500258;-2830433264871 -51 40500257;-11286158775045 -51 40500239;-3693\
+    904137901 -49 40500235;-384364319265 -51 40500233;12884791268523 -51 40500230;-10570414607325 \
+    -51 40500229;-3006350535151 -50 40500228;-15910941314597 -50 40500226;-757334296173 -49 405002\
+    25;5641180477351 -51 40500224;-2634937475587 -50 40484335;11108597651775 -50 40484207;-3256217\
+    099517 -49 40484204;-11018468179747 -50 40484203;-3050203916083 -51 40484143;-110679595841 -4\
+    5 40484139;3672204249999 -49 40484047;-12038522668155 -51 40484043;1411247302095 -50 40484041;\
+    -13406485151093 -51 40484038;-5890443521783 -51 40484015;-6963712082231 -49 40484011;705748797\
+    191 -50 40484009;1241420691659 -49 40484006;2683723229243 -50 40483919;-19378270806161 -50 404\
+    83916;-5464707418561 -48 40483915;97790842729 -43 40483913;17675278132647 -51 40483910;1261183\
+    7090631 -50 40483909;9600085567131 -50 40483907;628681849429 -49 40483906;5519250523633 -51 40\
+    483887;2093180776371 -49 40483883;4950696450705 -50 40483881;-8938576925603 -50 40483878;-7769\
+    55793 -41 40483877;-33342424521439 -51 40483874;-1962493245321 -49 40483873;25844190348913 -5\
+    1 40483855;-1754406910235 -49 40483851;2989291426577 -51 40483849;-5347673768933 -50 40483846;\
+    5318591079849 -49 40483845;20056801542611 -51 40483842;6759403200171 -49 40483841;-70616472506\
+    63 -50 40483840;36012967028117 -52 40357359;13484174973 -48 40357103;-25695006568779 -51 40357\
+    100;-6584446022839 -49 40357099;4787504149539 -48 40357096;210359061510003 -52 40357095;-10382\
+    5955667 -51 40357071;-3881155409245 -50 40357063;15408085587389 -51 40357062;-12183147186737 -\
+    51 40357007;-13405614003167 -51 40356999;-3536266047135 -50 40356998;23246617404959 -52 403569\
+    97;-10552916507189 -50 40356879;-3846485419453 -49 40356875;17734735071283 -51 40356871;348326\
+    1125209 -51 40356870;9251360950505 -51 40356868;236521142327 -47 40356865;45827747487387 -51 4\
+    0356864;57624790629019 -52 16776556;72798629384429 -52 16776555;421684577715 -49 16776363;1331\
+    8064717171 -51 16776362;138372223721139 -52 16776357;13850998977417 -50 16776268;202611797530\
+    1 -49 16776267;129684364397 -51 16776266;-48224079602663 -51 16776264;-579095078129 -51 167762\
+    63;-1818416654985 -47 16776261;161717962042909 -52 16776259;7997983902495 -48 16776258;-111538\
+    87607955 -49 16776235;-3212061090549 -51 16776234;8958577140927 -51 16776231;4479241003813 -5\
+    0 16776230;-17570076885769 -51 16776229;3413096298605 -51 16776226;69248066144507 -51 16776225;\
+    -8052946453851 -51 16776203;-1073754500087 -48 16776197;35446191692197 -51 16776194;314354185\
+    69 -45 16776193;94506928735271 -52 16776192;7487358111025 -51 16252237;-9034750402943 -51 1625\
+    2234;-6085162461885 -51 16252141;2650234206847 -48 16252140;-17355271984925 -51 16252139;13778\
+    67359275 -46 16252138;-8364820813617 -49 16252136;13081753561533 -51 16252135;18036768428401 -\
+    50 16252106;1538985006397 -48 16252103;335592096579 -48 16252102;-23470903332339 -51 16252045;\
+    4101933707229 -50 16252043;-11454940928241 -51 16252042;26819963869779 -50 16252039;6592014092\
+    569 -51 16252038;2680245993281 -49 16252037;-2557818062949 -48 16252036;2444553084905 -48 1625\
+    1978;-25209658576137 -50 16251976;-871944334995 -51 16251975;-4155785872987 -51 16251974;12647\
+    569762793 -51 16251972;-12091841276527 -51 16251971;23375880114873 -51 16251970;1643128419541\
+    1 -50 16251917;-11329934019753 -50 16251915;1689706811233 -47 16251914;52595657511737 -51 1625\
+    1911;7720943225731 -51 16251910;-35866804584983 -51 16251909;16867807832121 -51 16251908;52097\
+    343652855 -51 16251906;-347128969555 -47 16251905;5269367718481 -49 16251904;-989664951905 -4\
+    9 16243853;12711340911361 -51 16243850;-35126514707595 -51 16243848;8101130738109 -51 16243845;\
+    3593669602305 -50 16243844;-1505054878091 -50 16243786;4329490490711 -49 16243784;-4170705930\
+    4161 -51 16243783;-16472499751643 -51 16243780;-41185439861197 -51 16243778;-15382376341063 -5\
+    0 16243724;-33640806067009 -51 16243723;34725050923475 -50 16243717;8242556046167 -50 16243716;\
+    1392437150421 -49 16243714;-385078624951 -48 16243713;4803078876953 -50 16243712;-10194258498\
+    341 -50 15711533;-413388485261 -48 15711529;20210871577449 -51 15711469;-21600072502677 -50 15\
+    711468;-7792841459849 -50 15711467;-2676745075317 -51 15711465;10920159895611 -51 15711464;341\
+    32995397001 -51 15711463;-1016305656577 -48 15711433;3147721872491 -51 15711431;2020021500967 \
+    -48 15711430;480720819295 -49 15711401;9010618505783 -50 15711399;-1682911610147 -50 15711398;\
+    523658321145 -46 15711305;6628933975245 -50 15711304;-11794533741703 -51 15711303;-31025934058\
+    855 -51 15711302;16021303464027 -51 15711301;-805192490649 -50 15711299;4833854643353 -51 1571\
+    1298;31907860904065 -51 15711245;-8555505191967 -51 15711243;-2354232682203 -49 15711241;18236\
+    004816243 -51 15711239;2546199249581 -48 15711238;-4792488704349 -50 15711237;7405476167403 -5\
+    1 15711234;-18306873943363 -51 15711233;797826752265 -50 15711232;-3508085846747 -51 8387948;6\
+    50578669421 -48 8387947;-55076788057713 -51 8387723;19627033707559 -51 8387722;-4496417430997 \
+    -49 8387721;2467032696611 -50 8387717;5529856949141 -51 8387716;1471943798393 -47 8387660;2362\
+    359662153 -48 8387659;-7498042852227 -49 8387657;-9108071799109 -51 8387656;4125830023593 -51 \
+    8387655;1904720940127 -47 8387652;-1619353166715 -49 8387651;9941051903749 -51 8387650;4875969\
+    979093 -48 8387627;9581914627999 -49 8387625;-2330485147701 -49 8387623;20568117872921 -51 838\
+    7622;-4581427454623 -51 8387620;1533554943245 -51 8387618;1142532470949 -51 8387617;1831871314\
+    533 -50 8387595;-14298136928089 -51 8387588;468763342609 -49 8387586;9037971479227 -50 8387585;\
+    12045906284767 -51 8387584;123852055387409 -52 8125836;-20937685038839 -51 8125804;1610457720\
+    22169 -52 8125803;-3433999098679 -48 8125740;35356352088795 -51 8125739;14758015790507 -50 812\
+    5738;-442713618079 -51 8125737;18213086353801 -51 8125676;7720968200041 -50 8125675;-102875830\
+    84067 -49 8125673;80356944955009 -52 8125671;5983842514547 -50 8125644;10993235489785 -51 8125\
+    643;7932556303553 -49 8125641;-20850653240793 -50 8125639;143321897320379 -52 8125638;24708129\
+    38727 -49 8125580;-7128666422861 -51 8125579;6971223001725 -51 8125578;-40959845799487 -51 812\
+    5577;19522132011037 -51 8125575;-1036663097971 -51 8125574;50954774271761 -51 8125573;-5603801\
+    838835 -50 8125572;-230320954059 -46 8125548;-2773363714961 -49 8125547;-10608848336743 -50 81\
+    25545;-18203222535559 -51 8125543;20211394611257 -51 8125542;254776750607 -46 8125540;29785926\
+    037633 -50 8125539;-15028434963471 -51 8125516;200093293113 -50 8125515;383223640327 -47 81255\
+    13;8840516802997 -51 8125511;-20936833712801 -51 8125510;-45236963326073 -51 8125508;858594301\
+    4943 -50 8125507;123962841497719 -51 8125506;14197541484841 -51 8125484;6527878728425 -50 8125\
+    483;-24844850857405 -50 8125481;5973998887333 -51 8125479;-4062516710597 -50 8125478;769717798\
+    4569 -49 8125476;54583620790431 -51 8125475;34028341301061 -51 8125474;107294661305511 -51 812\
+    5473;-1708584664967 -51 8125452;5604723836615 -49 8125451;14074354984383 -51 8125449;-48674486\
+    53149 -49 8125447;21321058043671 -51 8125446;915938835509 -48 8125444;11863604834009 -50 81254\
+    43;12793456999577 -51 8125442;-15570812240137 -50 8125441;82672604838245 -51 8125440;-43935498\
+    0497 -48 8117612;-1779189722189 -50 8117611;-5099484799835 -49 8117388;16177288045483 -50 8117\
+    387;570534498769 -47 8117386;11203217804185 -51 8117385;-12318207069173 -51 8117381;-255823721\
+    03573 -51 8117380;-9329699713931 -49 8117324;3728076090585 -49 8117323;14246491175783 -51 8117\
+    321;-4866783456339 -50 8117319;-21291436714841 -51 8117316;10589609803833 -50 8117314;22671317\
+    718751 -51 8117292;3357529673133 -48 8117291;30393408483055 -51 8117289;492912270001 -50 81172\
+    87;2822340962791 -49 8117286;25724209612477 -51 8117284;4404837656449 -49 8117282;-17519288012\
+    3 -50 8117281;-2188801477511 -49 8117260;9883706129981 -51 8117259;170552443777 -46 8117252;-1\
+    4029419930803 -51 8117250;8011825218989 -50 8117249;-1785993674725 -50 8117248;7591288288693 -\
+    51 7339372;-6764641864731 -51 7339371;-5430941147881 -49 7339307;-26615035112959 -51 7339305;2\
+    268052834747 -49 7339244;10863951115717 -50 7339243;-12062104026975 -50 7339241;7303014729503 \
+    -51 7339240;-14769184704181 -50 7339239;-2486770938505 -48 7339211;-1613023657491 -48 7339209;\
+    3035543277157 -48 7339207;26774818322603 -51 7339206;11965917466269 -50 7339179;-164670124341\
+    9 -48 7339177;-29828189901369 -51 7339175;1278352896811 -48 7339174;19757485871501 -51 7339147;\
+    15626325331357 -51 7339145;-507611449877 -47 7339143;3238962738243 -49 7339142;-1310113851927\
+    9 -51 7339141;1775128865929 -48 7339140;-5977273626199 -49 7339084;-3026897995655 -48 7339083;\
+    3626481105745 -51 7339081;418119468315 -47 7339080;-14316956759853 -51 7339079;26687897267369 \
+    -51 7339078;14950848269365 -50 7339077;15259156750357 -51 7339076;8090248448677 -50 7339075;40\
+    39950556095 -51 7339074;-1411773467925 -49 7339051;12517918110773 -50 7339049;407245881175 -5\
+    0 7339047;4805564878503 -49 7339046;-10527595854735 -50 7339045;25859363974753 -51 7339044;-11\
+    454587797945 -51 7339042;-93502902373 -44 7339041;6762917015045 -49 7339019"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 6228).take 492) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows).drop
+        84).take 492 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.two 84 492
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7774).take 125) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows.drop 94).take
+        125 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.one 94 125 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 617
+    (certificateNumeral% "698630863816282706709297024803407404220737882168352413392170627280121\
+    8690570925318036466763831595376095449620968397858932603476972204944134866740473760475523\
+    8101583196867222209158592559066338790253373817066277572602784736584292611849092399258979\
+    579398845674838556672")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 6228).take 492)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7774).take 125)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice020
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice021
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-55111692281681 -51 7339017;1617278092387\
+    1 -50 7339015;-22590160481197 -51 7339014;2309289076029 -51 7339013;-11889277653891 -50 733901\
+    2;2987321715349 -50 7339010;-3424786701213 -50 7339009;826803110915 -51 7339008;-642838732424\
+    3 -51 7331212;-4118071261141 -50 7331180;-94173217299 -47 7331179;-11730970702633 -51 7331116;\
+    -6174408000453 -51 7331115;-2695687551467 -48 7331113;-1066020493109 -48 7331084;-983094600515\
+    7 -50 7331083;-19187006929353 -51 7331081;-696136969855 -47 7331080;-9080132564685 -51 7331052;\
+    -8427345869765 -50 7331051;-15048982682967 -51 7331049;1565093004311 -48 7331048;464193013461\
+    1 -50 7331047;-4445909385615 -51 7331020;29387166921993 -51 7331019;29514472584905 -51 7331017;\
+    -24964326181797 -51 7331016;-8140035268811 -50 7331015;31634150427677 -51 7331014;-1681076991\
+    1323 -51 7330988;-4757560169833 -50 7330987;20040813515763 -51 7330985;-351436638777 -48 73309\
+    84;12894576481431 -51 7330983;-3152444736805 -49 7330982;-3297771509059 -51 7330956;2109585881\
+    1713 -51 7330955;707985327335 -47 7330953;-25426279906815 -51 7330952;-27308557058133 -51 7330\
+    951;12385826041533 -50 7330950;26696611157669 -51 7330949;8526241557329 -51 7330948;9853844023\
+    039 -51 7330892;22036302924107 -51 7330891;-560504022597 -45 7330889;32914339423075 -51 733088\
+    8;3201309168059 -49 7330887;768828420279 -49 7330886;9074751569131 -51 7330885;4918137933327 -\
+    49 7330884;-891414441919 -47 7330882;4003291614069 -51 7330860;-14497131505647 -51 7330859;635\
+    8803678203 -51 7330857;-11796167010317 -50 7330856;-1376525663463 -49 7330855;-12417815746299 \
+    -50 7330854;-611854378499 -48 7330853;-8676097608087 -51 7330852;-24482813684619 -50 7330850;6\
+    857889773465 -50 7330849;-29598424629041 -51 7330828;9434431686691 -50 7330827;-57660122819 -4\
+    2 7330825;-2969039321093 -48 7330824;4269882698221 -51 7330823;9676244667309 -49 7330822;12722\
+    935629005 -49 7330821;-22783306339937 -51 7330820;-33332480933147 -51 7330818;-36545915399599 \
+    -51 7330817;26529522094175 -51 7330816;-402267697433 -48 7077164;-7365566573143 -50 7077161;-7\
+    860810168855 -50 7077100;2773761759195 -49 7077099;3939277601313 -51 7077097;26940394057955 -5\
+    1 7077095;10302509577911 -51 7077065;13432189024703 -51 7077063;-1319095203953 -49 7077062;-45\
+    29467668077 -51 7077033;-26185416701415 -51 7077031;-15045429955449 -50 7077030;-3130769846449\
+    7 -51 7076972;-39458620393947 -51 7076971;-9210057486199 -50 7076969;-16491856278109 -51 70769\
+    67;23902945618887 -51 7076966;-3671857287 -42 7076965;-4175961074735 -50 7076964;-197811867091\
+    5 -49 7076963;45955097777659 -51 7076937;-14417413879761 -51 7076935;-417725137533 -44 7076934;\
+    -15845171632367 -51 7076933;856816634613 -51 7076931;2839264580209 -50 7076930;-252652007375\
+    7 -49 7076876;-14663453193485 -50 7076875;1206523724049 -49 7076873;-9289858783065 -50 7076871;\
+    -301844571831 -44 7076870;-5359548203265 -51 7076869;-14315478904097 -51 7076868;-24318939210\
+    323 -51 7076867;-39410431811431 -51 7076866;-18193366926101 -50 7076865;48148746531033 -51 707\
+    6864;21423401346691 -51 7060876;-22711477486401 -51 7060844;4359486926529 -50 7060843;-6136133\
+    24805 -47 7060780;-14768548916791 -50 7060779;10117514934515 -51 7060716;285112359869 -47 7060\
+    715;3486951582411 -49 7060713;-6755948721403 -49 7060711;-46228244354873 -51 7060684;289600055\
+    4351 -50 7060683;1384606377535 -51 7060681;-8961528407591 -51 7060679;436292496565 -45 7060678;\
+    -3137244725525 -49 7060652;1313808637645 -49 7060651;1429633270973 -48 7060649;-140480302533 \
+    -46 7060647;562814911387 -48 7060646;31530104022917 -51 7060588;-9451173571231 -50 7060587;-44\
+    0364193957 -46 7060585;3146585781199 -51 7060583;4473825586837 -50 7060582;-1108226830137 -51 \
+    7060581;6178869674931 -51 7060579;6810856615031 -51 7060556;-5774466558387 -49 7060555;9098798\
+    36373 -50 7060553;9255200755651 -51 7060551;-3095548965969 -50 7060550;4283561740087 -49 70605\
+    49;10857507802045 -49 7060547;799430260717 -50 7060546;-1251212621263 -48 7060524;458321594711\
+    7 -50 7060523;11220222825005 -50 7060521;-5633519977427 -50 7060519;2764634796087 -51 7060518;\
+    4926474894487 -51 7060517;-6873300411627 -50 7060515;-225394086693 -46 7060514;-618768544557 -\
+    51 7060513;-7425984664881 -51 7060492;728091598887 -49 7060491;-1649965242481 -49 7060489;-741\
+    904267131 -47 7060487;639735252777 -51 7060486;14291984991355 -51 7060485;-15849542074187 -50 \
+    7060483;-26736240249355 -51 7060482;7670789731177 -50 7060481;-380645020593 -49 7060480;388333\
+    3077307 -50 6806796;129865232301879 -52 6806792;8558981819805 -50 6806764;238681056945 -49 680\
+    6763;6196736891297 -50 6806760;14498016511937 -49 6806759;-1425634181245 -47 6806728;-12158192\
+    673231 -51 6806727;705151789069 -46 6806726;20934452760515 -51 6806664;1045506130649 -51 68066\
+    63;-15406791255205 -51 6806662;68092236031617 -52 6806661;5012596097533 -49 6806600;-512102165\
+    1607 -51 6806599;-6711587470583 -51 6806598;415806276091 -48 6806596;24148451096167 -51 680659\
+    4;-1848177464833 -48 6806540;-511891356713 -50 6806539;-8243420137027 -51 6806536;-77854164117\
+    91 -51 6806535;7022828083449 -51 6806534;20598242349739 -51 6806532;7772579670653 -50 6806530;\
+    2456756666161 -50 6806529;16599377169989 -49 6806528;14060270604989 -51 4193643;-212819154978\
+    7 -51 4193387;-1471994501431 -49 4193385;-1944964986609 -51 4193384;71117711809325 -52 4193380;\
+    2241898820077 -47 4193379;-7481570580647 -51 4193323;-20604552465325 -51 4193320;-31267034606\
+    47 -50 4193319;3932031143833 -51 4193318;52094680825851 -51 4193315;4171334125197 -51 4193314;\
+    144038348981991 -52 4193313;-1717090678589 -51 4193291;-765913553233 -49 4193283;905531036115\
+    5 -51 4193281;12577449106835 -52 4193280;14921951619969 -51 3145067;-281856439571 -48 3144971;\
+    23869493340349 -51 3144969;9622705352385 -51 3144968;1751035420785 -51 3144907;31588415194575 \
+    -51 3144904;6665462273953 -49 3144903;44896106317 -50 3144902;3369243929745 -51 3144875;-28779\
+    28191695 -50 3144872;-71015668785 -51 3144870;-17304172175903 -51 3144811;17097318391269 -51 3\
+    144809;-5311758345119 -50 3144808;-7296125674335 -50 3144806;-294164428901 -48 3144805;-448367\
+    305795 -51 3144804;-4403207575773 -51 3144803;-7896230925441 -49 3144747;12165035760145 -49 31\
+    44744;-1706649867453 -47 3144743;181401365323 -44 3144742;4592637440403 -51 3144741;4672728009\
+    6077 -51 3144739;-2573986374419 -51 3144738;26254259495391 -51 3144737;-5553611317757 -51 3144\
+    715;2339584721623 -51 3144712;15949314597255 -51 3144710;-3550411430211 -51 3144709;-198018641\
+    4661 -50 3144707;-10303379996729 -50 3144705;-2419852298421 -51 3144704;13666394792389 -51 312\
+    8683;1207856889423 -50 3128491;-6647639851793 -50 3128489;-30853083589053 -51 3128427;-1928281\
+    1608723 -51 3128425;-2062259815849 -50 3128424;-173906379483 -50 3128421;978967735199 -49 3128\
+    419;-8631352563623 -51 3128363;-38139263587093 -51 3128361;2427566234065 -51 3128360;-22010746\
+    6773 -51 3128359;-3538246257199 -51 3128358;-4138168018787 -50 3128357;20617848818971 -50 3128\
+    355;-10057064167697 -51 3128354;-12192039615069 -50 3128353;5543593586809 -51 3128331;78671980\
+    48351 -50 3128325;-14456452417445 -50 3128323;583542778611 -49 3128321;1062542123281 -49 31283\
+    20;60218634457401 -52 2620779;-9865565886897 -51 2620683;87812572158817 -52 2620680;5365395543\
+    401 -51 2620619;-171757168165 -47 2620616;-582525731873 -50 2620615;121013562579101 -52 262061\
+    4;-3240542121805 -51 2620555;-4913296225867 -51 2620552;135218568059 -50 2620550;2767534850597\
+    1 -51 2620549;-324058778161 -47 2620523;5550971745109 -50 2620520;10010439783505 -51 2620518;6\
+    99159804915 -50 2620516;14196902062639 -50 2620515;-16665246915293 -51 2620459;-3308414030507 \
+    -49 2620456;2817879587527 -50 2620455;-1952735844337 -51 2620454;2211660801595 -49 2620452;-31\
+    31663599255 -51 2620451;9414466559753 -50 2620450;163298421919805 -52 2620449;8500374084701 -5\
+    1 2620427;1736234282529 -50 2620424;-16694702811351 -51 2620422;88060810799 -45 2620420;-15505\
+    928378401 -51 2620419;2517304070399 -51 2620417;49187024209965 -52 2620416;-3953568641475 -51 \
+    27039188633256448;1390765842091 -50 27039188633255944;-1523292616553 -48 27039188633255937;-35\
+    06135057967 -50 27039188633255936;7117194522569 -50 27039188096417792;-4115365512445 -50 27039\
+    188096385536;9135721431051 -51 27039188096385032;-6353721867785 -50 27039188096385025;-2467586\
+    7536545 -51 27039188096385024;20179645770851 -50 27039188088000512;332799756531 -50 2703918808\
+    7996928;369967782693 -51 27039188087996424;22417838622663 -51 27039188087996417;-688093154093 \
+    -51 27039188087996416;4394601106591 -51 27039188079640576;3781455805075 -51 27039188079608320;\
+    -6411693146727 -50 27039188079607816;-4019987433583 -49 27039188079607809;-5907398077679 -51 2\
+    7039188079607808;-8386455459929 -50 27039187962200064;21022992519769 -50 27039187962167808;-18\
+    56920570751 -47 27039187962167360;10038024751259 -50 27039187962167304;1527654628147 -50 27039\
+    187962167297;-28975136605585 -51 27039187962167296;13305278605307 -50 27039187953811456;568341\
+    59142161 -51 27039187953782784;4138254125983 -49 27039187953779200;-4035150508293 -51 27039187\
+    953778752;-669442867989 -51 27039187953778696;9859927719037 -50 27039187953778689;-46187108208\
+    59 -49 27039187953778688;-2787558023893 -50 27039187951685632;3091171175663 -49 27039187951682\
+    048;-10651553813011 -49 27039187951681544;2832906547609 -49 27039187951681537;-66871190015 -5\
+    1 27039187951681536;-3340127317543 -50 27039187949588480;6107935813029 -49 27039187949584896;9\
+    863490142241 -51 27039187949584448;31327299412105 -51 27039187949584392;20339930433461 -51 270\
+    39187949584385;7563350955681 -49 27039187949584384;1199747273797 -49 27039187945422848;-266586\
+    08657985 -51 27039187945390592;-18927242009851 -51 27039187945390144;-8778075634485 -51 270391\
+    87945390088;-21192547023351 -51 27039187945390081;244852980605 -45 27039187945390080;-15876537\
+    041209 -51 27039187943325696;2647720140817 -51 27039187943293440;-19956040647505 -51 270391879\
+    43292936;-4409475069939 -50 27039187943292929;-31409221383219 -51 27039187943292928;-809681058\
+    847 -49 27039187941228544;-19778296264511 -51 27039187941196288;11365255407467 -50 27039187941\
+    195840;-9906853448329 -51 27039187941195784;-910024014189 -48 27039187941195777;-357614813368\
+    3 -51 27039187941195776;2707630961671 -49 27039187827953664;-6280983167651 -51 270391878279500\
+    80;-3259458365627 -50 27039187827949576;2318898524471 -50 27039187827949569;6417322609523 -49 \
+    27039187827949568;-5091912844551 -51 27039187825856512;-3137732490837 -51 27039187825852928;-1\
+    399395518899 -49 27039187825852424;801874773415 -47 27039187825852417;13178860789427 -51 27039\
+    187825852416;-150607369473 -48 27039187821662208;-3761147048157 -50 27039187821658624;-7086715\
+    31557 -48 27039187821658176;-16102901413163 -51 27039187821658120;-612578459269 -50 2703918782\
+    1658113;-5638985880559 -50 27039187821658112;-1857276328131 -48 27039187811205120;-14946520262\
+    359 -51 27039187811176448;-9138196658705 -51 27039187811172864;-823159875847 -48 2703918781117\
+    2360;-7050341255761 -50 27039187811172353;8328529217549 -50 27039187811172352;13851551590767 -\
+    50 27039187807010816;-2273910236509 -49 27039187806982144;-18361288827921 -51 2703918780697856\
+    0;3737482576663 -48 27039187806978112;3893059118455 -51 27039187806978056;22331999698963 -51 2\
+    7039187806978049;15586809606883 -50 27039187806978048;-2324068196219 -48 27039187804913664;117\
+    7453474773 -48 27039187804881408;-722378489055 -48 27039187804880904;413784068633 -50 27039187\
+    804880897;2927553738275 -50 27039187804880896;2142198067645 -49 27039187802787840;-66612524363\
+    55 -51 27039187802783752;1234267467613 -50 27039187802783745;-4576091946703 -51 27039187802783\
+    744;-739199006223 -48 27039119913811968;-1450255041823 -49 27039119913779712;6977812626243 -5\
+    1 27039119913779208;7555946088505 -51 27039119913779201;8275642780871 -51 27039119913779200;97\
+    63842226377 -51 27039119645376512;1713111530431 -48 27039119645347840;-12929727667499 -51 2703\
+    9119645344256;-15128658672889 -51 27039119645343752;-2180945672217 -51 27039119645343745;13707\
+    333817849 -51 27039119645343744;-3262344109827 -48 27039119643279360;-2030931238307 -50 270391\
+    19643247104;10635614091997 -51 27039119643246600;9660391912807 -51 27039119643246593;116910340\
+    31181 -50 27039119643246592;-2529991495341 -50 27039119636987904;-17390951374751 -51 270391196\
+    36959232;-1538447236691 -48 27039119636955144;559076838103 -47 27039119636955137;351811011295\
+    1 -51 27039119636955136;11866829769119 -50 27039119511158784;7026470044215 -50 270391195111301\
+    12;-14941102109081 -50 27039119511126528;-8143811240629 -51 27039119511126080;17406722606703 -\
+    51 27039119511126024;-9870983661221 -49 27039119511126017;10285545051189 -51 27039119511126016;\
+    -3488253673381 -48 27039119509061632;24258991769631 -51 27039119509032960;14359372030339 -50 \
+    27039119509029376;-16625917922421 -51 27039119509028928;25615736024231 -51 27039119509028872;2\
+    2241454829003 -50 27039119509028865;9790692825993 -51 27039119509028864;3070547830427 -49 2703\
+    9119506964480;-5295966263539 -51 27039119506932224;9013713392413 -51 27039119506931720;6332239\
+    047703 -50 27039119506931713;-5752817175285 -51 27039119506931712;2081608294267 -49 2703911950\
+    4867328;1880239463359 -48 27039119504835072;-9987132100519 -49 27039119504834624;1614013131531\
+    5 -51 27039119504834568;12198370910865 -51 27039119504834561;1068594634785 -50 270391195048345\
+    60;-5658356091305 -50 27039119502770176;6805282209327 -50 27039119502741504;18455693242035 -5\
+    1 27039119502737472;-242112751269 -49 27039119502737416;-45939036590487 -51 27039119502737409;\
+    5908261853097 -51 27039119502737408;21359501435695 -51 27039119500673024;6307027320675 -49 270\
+    39119500644352;-8637132859461 -51 27039119500640264;-5895827909575 -50 27039119500640257;-3354\
+    739886163 -49 27039119500640256;14122278537847 -51 27039119498575872;3052993497685 -51 2703911\
+    9498547200;5247824728071 -51 27039119498543168;-3853344236089 -51 27039119498543112;4312976897\
+    985 -50 27039119498543105;-23367230427983 -51 27039119498543104;-9504345178679 -50 27039119376\
+    941056;-7661142459883 -50 27039119376908800;11243950010409 -50 27039119376908296;-192641446735\
+    39 -51 27039119376908289;-6791247049251 -51 27039119376908288;10106322295237 -51 2703911936855\
+    2448;-12401822727141 -51 27039119368523776;13632773849035 -51 27039119368520192;5568519070621 \
+    -50 27039119368519688;-426196327043 -45 27039119368519681;2602225143859 -49 27039119368519680;\
+    -3823708266897 -49 27039119364358144;-33632687873611 -51 27039119364329472;21222679391857 -50 \
+    27039119364325888;-3844674958121 -49 27039119364325440;-8487672687243 -50 27039119364325384;-6\
+    925749073295 -50 27039119364325377;-13115630028543 -51 27039119364325376;3148084989587 -49 270\
+    39119360163840;4068032950947 -50 27039119360131584;-1395887622077 -47 27039119360131080;120748\
+    6594653 -47 27039119360131073;424028407689 -50 27039119360131072;-4701944326721 -51 2703911924\
+    2723328;8147362070571 -51 27039119242691072;-16789474776229 -50 27039119242690624;-96909880634\
+    1 -47 27039119242690568;21989472177141 -50 27039119242690561;-4261430318757 -49 27039119242690\
+    560;-14091706139601 -50 27039119234334720;22332017398723 -51 27039119234306048;-1071903347003 \
+    -51 27039119234302464;7606610316575 -51 27039119234302016;-28133528889159 -51 2703911923430196\
+    0;18284344416863 -51 27039119234301953;-13365887569787 -50 27039119234301952;-8175084632507 -5\
+    1 27039119232237568;-133197157337 -49 27039119232208896;-518450506885 -47 27039119232205312;32\
+    73614353671 -51 27039119232204864;-955442223475 -50 27039119232204808;2990929574441 -49 270391\
+    19232204801;7893788898047 -51 27039119232204800;-16895569294171 -51 27039119230140416;-9373229\
+    941073 -50 27039119230111744;8681113682665 -50 27039119230108160;-6910107727449 -51 2703911923\
+    0107712;3283802958357 -50 27039119230107656;3675590410103 -48 27039119230107649;-3971762903392\
+    5 -51 27039119230107648;-46093799597235 -51 27039119225946112;4191988411671 -48 27039119225913\
+    856;-491487170767 -46 27039119225913408;-3676472684737 -49 27039119225913352;9612443066125 -5\
+    0 27039119225913345;-44947623789677 -51 27039119225913344;232985068169 -49 27039119223848960;-\
+    66478514697 -45 27039119223816704"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 6720).take 474) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows).drop
+        64).take 474 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.two 64 474 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7899).take 38) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows.drop
+        219).take 38 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.one 219 38 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 512
+    (certificateNumeral% "702395332647331904171336752873828473002398343395370135616498088568279\
+    5488313672826108509520373281899611383562362743448055486427394839989023113214964135617022\
+    2278954884425267543581933063318204291246146447967720969447828843037546186123775143585113\
+    7162653490738468715720148299830390973368242273314796017287168")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 6720).take 474)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7899).take 38)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice021
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice022
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "9402350919053 -51 27039119223816200;-2169\
+    319721441 -49 27039119223816193;6918983988607 -51 27039119223816192;1106986057587 -48 27039119\
+    221751808;-12134740807615 -50 27039119221719552;2842873201865 -49 27039119221719104;2149880844\
+    9363 -51 27039119221719048;89054139653 -48 27039119221719041;-1647258760609 -49 27039119221719\
+    040;-2176471758049 -49 27039119108505600;-2682849301901 -51 27039119108476928;-1371114619037 -\
+    49 27039119108473344;1753967276249 -50 27039119108472840;14080268319657 -51 27039119108472833;\
+    -406847993883 -49 27039119108472832;-3163737278429 -49 27039119106408448;-8356093845363 -51 27\
+    039119106379776;4136695644089 -49 27039119106376192;8052526080191 -51 27039119106375688;176514\
+    284157 -47 27039119106375681;-7041991577343 -50 27039119106375680;1321765666581 -49 2703911910\
+    2214144;-509144078587 -49 27039119102185472;-7289527800657 -50 27039119102181888;1376298230138\
+    9 -51 27039119102181440;-5106828165765 -49 27039119102181384;1003641078073 -49 270391191021813\
+    77;5941988086585 -49 27039119102181376;5390104474405 -51 27039119100116992;2064082087163 -49 2\
+    7039119100088320;8875397827719 -49 27039119100084232;-19348973750185 -51 27039119100084225;-24\
+    87963301137 -48 27039119100084224;14756847205339 -51 27039119095922688;-15199400435881 -51 270\
+    39119095894016;10479162165327 -51 27039119095889984;-4616720827555 -50 27039119095889928;41026\
+    511897353 -51 27039119095889921;-7364287103117 -49 27039119095889920;2404533419347 -51 2703911\
+    9091728384;-3279541473529 -51 27039119091699712;22390167986379 -51 27039119091696128;507729550\
+    0425 -49 27039119091695624;6136030993949 -49 27039119091695617;1647500783575 -48 2703911909169\
+    5616;-1580399276367 -49 27039119087534080;6416096063965 -50 27039119087505408;-3354220858861 -\
+    49 27039119087501824;-22425386019161 -51 27039119087501376;754920865065 -51 27039119087501320;\
+    -13140460709511 -51 27039119087501313;-7723710771577 -51 27039119087501312;1652971639557 -51 2\
+    7039119085436928;1440754735321 -50 27039119085404672;-5814062387801 -51 27039119085404168;-255\
+    53962871057 -51 27039119085404161;12123432945017 -51 27039119085404160;-1173519956461 -50 2703\
+    9119083339776;-2917737140627 -50 27039119083311104;-10169087457029 -50 27039119083307016;-1474\
+    4406335091 -51 27039119083307009;-1051091186515 -49 27039119083307008;13409571541203 -51 27039\
+    115079876608;4965848286879 -50 27039115079847936;3967121841391 -50 27039115079843848;-70132089\
+    84603 -51 27039115079843841;-103637086147 -49 27039115079843840;-9488337272907 -50 27039115075\
+    649600;6663861621519 -50 27039115075649544;3769424818299 -51 27039115075649537;-6981432108719 \
+    -50 27039115075649536;-248636932021 -49 27039115073556480;2651443350983 -51 27039115073552392;\
+    -7288154877305 -50 27039115073552385;4569681732041 -51 27039115073552384;7127282604445 -51 270\
+    39115065196544;-5164488226817 -50 27039115065167872;6618476305015 -50 27039115065163784;-28459\
+    08845843 -49 27039115065163777;4378688516423 -49 27039115065163776;-30392264441785 -50 2703911\
+    4945626176;626058201289 -51 27039114945626120;443357991543 -48 27039114945626113;-56340204301\
+    3 -47 27039114945626112;-15716322607511 -50 27039114939367424;11591316830741 -51 2703911493933\
+    8752;-3798202027195 -49 27039114939335168;-16737933480695 -51 27039114939334720;-304188459150\
+    7 -49 27039114939334664;22947363895315 -51 27039114939334657;-39086390455577 -51 2703911493933\
+    4656;-15281272494873 -51 27039114937237512;5118853648773 -50 27039114937237505;-5743949947589 \
+    -49 27039114937237504;-34827640662611 -51 27039114930978816;5634866329009 -51 2703911493095014\
+    4;32467808231 -44 27039114930946560;102526824295 -49 27039114930946112;-5972698958415 -50 2703\
+    9114930946056;-30490123213441 -51 27039114930946049;-3877900214403 -49 27039114930946048;-9540\
+    246551267 -50 27039114928881664;61148407297113 -51 27039114928852992;13651027496353 -51 270391\
+    14928849408;-9464328175915 -50 27039114928848904;-15717504276831 -50 27039114928848897;-171379\
+    8217177 -51 27039114928848896;15187462972605 -51 27039114926751808;-19238911922053 -51 2703911\
+    4926751752;-6054237565657 -49 27039114926751745;13190284704825 -51 27039114926751744;263088890\
+    143 -50 27039114813505544;-380721179925 -47 27039114813505537;399745477717 -49 270391148135055\
+    36;-5772879961649 -51 27039114811412480;2645754758625 -50 27039114811408896;-2459969063371 -4\
+    9 27039114811408392;-2022397532453 -48 27039114811408385;430153038443 -51 27039114811408384;31\
+    5431435415 -48 27039114807218176;15281526520907 -51 27039114807214592;-4191020181415 -51 27039\
+    114807214144;-11164822333955 -51 27039114807214088;616378254517 -50 27039114807214081;-2481163\
+    315077 -49 27039114807214080;416918501515 -48 27039114796761088;-631289833437 -50 270391147967\
+    32416;2311686407015 -50 27039114796728832;-15809895950279 -50 27039114796728328;-344063339983\
+    3 -51 27039114796728321;1005192158805 -50 27039114796728320;24204639673821 -50 270391147925667\
+    84;741733969859 -51 27039114792538112;11126572008579 -51 27039114792534528;45940935568325 -51 \
+    27039114792534080;-2562999766809 -48 27039114792534024;-11117858196897 -51 27039114792534017;1\
+    541476517053 -46 27039114792534016;2291895415223 -49 27039114788343808;32635850131 -45 2703911\
+    4788340224;12498235917035 -51 27039114788339720;2781057229351 -51 27039114788339713;-663027400\
+    4195 -50 27039114788339712;230857546459 -50 27036989542895616;5696037676211 -50 27036989542891\
+    584;22767303064235 -51 27036989542891521;5555156979627 -50 27036989542891520;14702426684805 -5\
+    1 27036989540798464;-20662242532797 -51 27036989540794880;8360762317863 -49 27036989540794376;\
+    5434127191973 -50 27036989540794369;20962049057661 -51 27036989540794368;-9420743687315 -50 27\
+    036989406580736;-5158663225179 -51 27036989406577152;-1882003683935 -50 27036989406576648;-845\
+    1101190679 -51 27036989406576641;-14706534518031 -51 27036989406576640;-26311805688841 -51 270\
+    36989006053376;-57745419468627 -51 27036989006024704;-23114186800915 -51 27036989006021120;-11\
+    38424949821 -49 27036989006020672;31391876200895 -51 27036989006020616;-48908468196933 -51 270\
+    36989006020609;-390171809957 -51 27036989006020608;-31770095514781 -51 27036989003956224;-8256\
+    436439481 -49 27036989003927552;-33335551126263 -51 27036989003923968;1800499129275 -48 270369\
+    89003923520;15904198532169 -51 27036989003923464;5667490132135 -51 27036989003923457;-12651921\
+    9793 -48 27036989003923456;-556459131481 -45 27036988999761920;894297151367 -48 27036988999733\
+    248;11072762153623 -50 27036988999729664;2568769705699 -49 27036988999729216;-12893586114687 -\
+    51 27036988999729160;47731083629525 -51 27036988999729153;1613393424697 -51 27036988999729152;\
+    -9507173603891 -50 27036988997636096;-13707727618691 -50 27036988997632064;46611730120091 -51 \
+    27036988997632001;-19668129421403 -50 27036988997632000;45763234031721 -50 27036988995538944;-\
+    30280560970329 -51 27036988995535360;34599008446203 -51 27036988995534912;-1346282263515 -49 2\
+    7036988995534856;22155928947427 -51 27036988995534849;11147661926517 -51 27036988995534848;-56\
+    62722333431 -51 27036988989276160;-39037527136197 -51 27036988989247488;27454268235929 -51 270\
+    36988989243456;-31376730550987 -50 27036988989243393;-17404911248339 -50 27036988989243392;279\
+    3325760227 -49 27036988987179008;3088857936623 -49 27036988987150336;10260671875943 -50 270369\
+    88987146752;4110547294129 -51 27036988987146304;6858734909555 -51 27036988987146248;6920379569\
+    7 -46 27036988987146241;-3250129636971 -48 27036988987146240;8967377861737 -50 270369888718356\
+    48;17343907302959 -51 27036988871806976;-5157066528569 -51 27036988871803392;-471656680797 -4\
+    5 27036988871802944;-2481104631891 -51 27036988871802888;35502057584685 -51 27036988871802881;\
+    1841674811769 -47 27036988871802880;24793134236143 -51 27036988869738496;3098555831321 -50 270\
+    36988869709824;-23686851875 -44 27036988869706240;1820689499409 -47 27036988869705736;-1204783\
+    7182729 -50 27036988869705729;42075643838421 -51 27036988869705728;-4586088756115 -49 27036988\
+    865544192;7202994593443 -50 27036988865515520;-12062658245857 -51 27036988865511936;-252770242\
+    70381 -51 27036988865511432;3647875918125 -50 27036988865511425;-25912795439801 -51 2703698886\
+    5511424;41680927722899 -51 27036988863447040;-5479219693023 -50 27036988863418368;151269723954\
+    9 -50 27036988863414784;9213423828753 -51 27036988863414336;2594240852545 -49 2703698886341428\
+    0;-1078917922521 -51 27036988863414273;87545757617293 -51 27036988863414272;-40240116515257 -5\
+    1 27036988861349888;-31078458428595 -50 27036988861321216;3144986650409 -48 27036988861317632;\
+    -13167759399501 -51 27036988861317184;28250586731589 -51 27036988861317128;-24101801836869 -5\
+    1 27036988861317121;8117535200111 -50 27036988861317120;-154447272067 -47 27036988859224064;-1\
+    180171427025 -50 27036988859220032;3814745540291 -51 27036988859219969;14788499269007 -51 2703\
+    6988859219968;-10446474547033 -49 27036988857126912;22159187279223 -51 27036988857123328;-6267\
+    13969091 -51 27036988857122824;-7998585538669 -51 27036988857122817;-29329271859155 -51 270369\
+    88857122816;-13527120762549 -50 27036988855058432;-6224561370863 -49 27036988855029760;-958330\
+    3879187 -50 27036988855026176;-141665421761 -45 27036988855025728;-30820526935815 -51 27036988\
+    855025672;3327420794845 -49 27036988855025665;21580481168143 -51 27036988855025664;-2003697690\
+    639 -48 27036988852961280;1588619680705 -51 27036988852932608;-1996251111351 -51 2703698885292\
+    9024;-964671295251 -49 27036988852928576;-5431215716347 -50 27036988852928520;-29136040679979 \
+    -51 27036988852928513;1801916976077 -51 27036988852928512;-14922651271671 -51 2703698885086412\
+    8;4974507593657 -51 27036988850835456;10021810836605 -51 27036988850831424;1674878996685 -48 2\
+    7036988850831361;-171676747699 -51 27036988850831360;972809366321 -48 27036988848766976;-31732\
+    21040083 -50 27036988848738304;3971343836195 -49 27036988848734720;-3489592995921 -51 27036988\
+    848734216;164230244937 -50 27036988848734209;-3316381280425 -50 27036988848734208;211086524204\
+    9 -51 27036988802600960;-5790904657301 -51 27036988802597376;4431517489175 -51 270369888025969\
+    28;2883200285939 -50 27036988802596872;14872082238079 -51 27036988802596865;-3422805580639 -4\
+    9 27036988802596864;-2362269083343 -49 27036988798406656;-5732476707951 -51 27036988798402624;\
+    817938384451 -50 27036988798402561;19115689831677 -51 27036988798402560;8184381962897 -51 2703\
+    6988785852416;9134593701297 -50 27036988785823744;-6159542353223 -51 27036988785820160;-527887\
+    8149927 -50 27036988785819712;-48855965438513 -51 27036988785819656;37033156436959 -51 2703698\
+    8785819649;2538033702129 -51 27036988785819648;-15279909490633 -50 27036988781658112;-22945095\
+    35813 -49 27036988781629440;-13081087037927 -51 27036988781625856;10853995594283 -51 270369887\
+    81625408;-7009289515859 -51 27036988781625352;-7189351133069 -50 27036988781625345;19545689633\
+    31 -49 27036988781625344;-194812523519 -50 27036988779532288;450781280881 -51 2703698877952825\
+    6;2998294641725 -49 27036988779528193;-26963426827001 -51 27036988779528192;-6842337649749 -5\
+    1 27036851902644224;-29998015112075 -51 27036851902615552;-8487196289351 -50 27036851902611968;\
+    27531874177829 -51 27036851902611520;33043835865057 -51 27036851902611464;-9762185388203 -50 \
+    27036851902611457;16665367180679 -50 27036851902611456;-26471900392007 -51 27036851900547072;1\
+    7360401889089 -51 27036851900514816;18045741378551 -50 27036851900514312;13603102634615 -50 27\
+    036851900514305;39665836041831 -51 27036851900514304;682111719783 -47 27036851894255616;-10872\
+    822724235 -51 27036851894226944;-17708288984967 -51 27036851894223360;7952038387373 -51 270368\
+    51894222912;686446692405 -49 27036851894222856;22100170883319 -50 27036851894222849;1713535814\
+    5929 -50 27036851894222848;-1872816689939 -49 27036851835535360;2968165417843 -49 270368518355\
+    06688;11501143867713 -50 27036851835503104;12146658433115 -50 27036851835502600;1172822884397 \
+    -50 27036851835502593;7388959086649 -50 27036851835502592;-66029069317515 -51 2703685183343820\
+    8;743806493655 -46 27036851833409536;-3854671546493 -50 27036851833405952;439866739949 -48 270\
+    36851833405504;-2761055487067 -50 27036851833405448;-18719550448047 -51 27036851833405441;4647\
+    1052193699 -51 27036851833405440;-3084177770415 -50 27036851829243904;1789659890533 -51 270368\
+    51829211648;21331749358879 -51 27036851829211144;2132552997277 -51 27036851829211137;665744095\
+    1951 -51 27036851829211136;1085671160693 -48 27036851827146752;-22342381949831 -51 27036851827\
+    118080;-70692907980643 -51 27036851827114496;-34420691988357 -51 27036851827114048;27468270206\
+    161 -50 27036851827113992;1211091499163 -49 27036851827113985;2331564141075 -51 27036851827113\
+    984;-27401523781503 -51 27036851825049600;7920430776091 -51 27036851825020928;-3578842416017 -\
+    50 27036851825017344;256418092305 -47 27036851825016840;79458920215 -49 27036851825016833;1538\
+    5472458989 -50 27036851825016832;-4332262788091 -48 27036851701317632;11425330546861 -51 27036\
+    851701285376;15695923602197 -51 27036851701284872;15837387861203 -51 27036851701284865;-276804\
+    59863777 -51 27036851701284864;-42944474095087 -51 27036851692929024;-4130185850119 -50 270368\
+    51692900352;21006021078577 -50 27036851692896768;-12780244618679 -50 27036851692896320;1619715\
+    980749 -49 27036851692896264;526795433783 -45 27036851692896257;9923277307359 -51 270368516928\
+    96256;-1804949323745 -48 27036851690831872;14258667554851 -51 27036851690803200;277712851401 -\
+    45 27036851690799616;33520773371093 -51 27036851690799168;5384642564635 -51 27036851690799112;\
+    15945719533683 -51 27036851690799105;18260639615341 -50 27036851690799104;908654217937 -49 270\
+    36851686637568;2115890510753 -48 27036851686605312;-2410800411941 -49 27036851686604808;-18203\
+    484219377 -51 27036851686604801;-18738674254057 -50 27036851686604800;22821538297891 -51 27036\
+    851634208768;-3791392412455 -51 27036851634176512;-2288529857087 -50 27036851634176008;-107594\
+    48650561 -50 27036851634176001;14106090982721 -51 27036851634176000;1495534277383 -50 27036851\
+    625820160;-24368812866765 -50 27036851625791488;-4025580724641 -48 27036851625787904;289442276\
+    66713 -51 27036851625787456;-13369987028925 -51 27036851625787400;23996269375981 -50 270368516\
+    25787393;51987165240549 -51 27036851625787392;3028834034695 -51 27036851623723008;-10850474003\
+    657 -50 27036851623694336;-29696992146593 -51 27036851623690752;1360025148927 -48 270368516236\
+    90304;-7336933676891 -50 27036851623690248;-3232282090971 -49 27036851623690241;-519770678331 \
+    -44 27036851623690240;-6592230128155 -51 27036851619528704;2933710872761 -49 27036851619496448;\
+    -5780145106977 -49 27036851619495944;23965011035723 -51 27036851619495937;62821925227067 -51 \
+    27036851619495936;12711355583411 -51 27036851617431552;5420415457799 -51 27036851617399296;-67\
+    46260650453 -49 27036851617398792;8480936195751 -50 27036851617398785;1415904006409 -50 270368\
+    51617398784;6812880265903 -50 27036851499991040;-5639835021003 -51 27036851499962368;-14803006\
+    175259 -51 27036851499958784;-3927574082341 -51 27036851499958336;22013430282525 -51 270368514\
+    99958273;6689423941381 -49 27036851499958272;-801232093375 -49 27036851497893888;-55419663926\
+    5 -48 27036851497865216;-11728709489351 -50 27036851497861632;-13585162768645 -51 270368514978\
+    61184;167755875819 -48 27036851497861128;-7049512826977 -51 27036851497861121;5813744340039 -4\
+    8 27036851497861120;5056897312811 -50 27036851493699584;-14282501396369 -51 27036851493670912;\
+    4557617673567 -51 27036851493667328;1476950441349 -50 27036851493666880;655194537361 -48 27036\
+    851493666817;-7617151780073 -51 27036851493666816;15275729685195 -50 27036851491602432;-126689\
+    00259097 -50 27036851491573760;-2550157804527 -49 27036851491570176;-33121370678659 -51 270368\
+    51491569728;591778682033 -48 27036851491569672;32602798394849 -51 27036851491569665;-138928656\
+    34213 -51 27036851491569664;7684453630557 -50 27036851489505280;15310289414105 -51 27036851489\
+    476608;-11557628071073 -51 27036851489473024;273155968633 -47 27036851489472576;307558736205 -\
+    49 27036851489472520;-1494355457335 -47 27036851489472513;25626499804567 -51 27036851489472512;\
+    -10732111438323 -50 27036851485310976;1662214520355 -48 27036851485282304;5302108933999 -50 2\
+    7036851485278720;6370377526977 -50 27036851485278272;115906494375 -51 27036851485278216;-23444\
+    944576777 -51 27036851485278209;3378154787397 -49 27036851485278208;-25675401518261 -51 270368\
+    51483213824;-4380603226873 -50 27036851483185152;-4763790561471 -49 27036851483181568;37837150\
+    90787 -48 27036851483181120;-7551850641523 -50 27036851483181064;1289374491277 -49 27036851483\
+    181057;22870724066833 -51 27036851483181056;-7613492711813 -50 27036851481116672;658024233683\
+    3 -51 27036851481084416;12947816844335 -51 27036851481083912;-2158392064933 -49 27036851481083\
+    905;-2573543075609 -50 27036851481083904;9595663224913 -50 27036851479019520;-4454110783391 -5\
+    0 27036851478990848;-18736786555231 -51 27036851478987264;6533941653197 -50 27036851478986816;\
+    7299794547593 -50 27036851478986753;5573641082035 -51 27036851478986752;-5607158365 -51 270368\
+    51365773312;1964108496911 -49 27036851365744640;-27266412152115 -51 27036851365741056;17938827\
+    66761 -49 27036851365740608;-38860790039901 -51 27036851365740552;-5370918772697 -50 270368513\
+    65740545;-3746428173513 -51 27036851365740544;-2762345065331 -50 27036851363676160;12887445238\
+    677 -50 27036851363647488;20970031897879 -51 27036851363643904;-9048187923925 -51 270368513636\
+    43456;-6232883071241 -50 27036851363643400;4485507007133 -51 27036851363643393;-3905073276806\
+    7 -51 27036851363643392;12093999568145 -50 27036851359481856;-3666961338599 -49 27036851359453\
+    184;-16748810813311 -50 27036851359449600;26448123572551 -51 27036851359449152;-1134224211697 \
+    -51 27036851359449096;3271738643921 -48 27036851359449089;-13616221785441 -50 2703685135944908\
+    8;13450324852391 -50 27036851357384704;-7586771484731 -49 27036851357356032;13129574305271 -5\
+    1 27036851357352448;-11668713223647 -51 27036851357352000;3627935222201 -49 27036851357351944;\
+    -7279535879019 -49 27036851357351937;1018585195605 -51 27036851357351936;22852609896801 -50 27\
+    036851355287552;-20562815138301 -50 27036851355258880;48515924508641 -51 27036851355255296;586\
+    6339947625 -50 27036851355254848;-29196178594799 -51 27036851355254792;-18932042846225 -51 270\
+    36851355254785;2902600502673 -47 27036851355254784;7199648928659 -51 27036851351093248;5695323\
+    0253227 -51 27036851351064576;-13027135837663 -50 27036851351060992;-10778544309903 -50 270368\
+    51351060544;6795872662761 -50 27036851351060488;-6623148242273 -50 27036851351060481;586255662\
+    03405 -51 27036851351060480;-29556521235777 -51 27036851348996096;-32698893481279 -51 27036851\
+    348967424;-193900593695 -44 27036851348963840;24058745785413 -51 27036851348963392;19851832538\
+    11 -50 27036851348963336;11013046887391 -50 27036851348963329;3330690036911 -50 27036851348963\
+    328;15990665604671 -51 27036851346898944;-14237488901127 -50 27036851346870272;-3030899255217 \
+    -47 27036851346866688;33888109340207 -51 27036851346866240;27749728939997 -51 2703685134686618\
+    4;-751321409919 -47 27036851346866177;-15394942928821 -51 27036851346866176"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 7194).take 416) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows.drop 26).take
+        416 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.more (PrefixCheck346350.one 26 416 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7937).take 129) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows.drop
+        257).take 129 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.one 257 129 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 545
+    (certificateNumeral% "351133371883013544816808680371414205344398635197339821385586850817583\
+    8450382312976202937324690121791790524103026141107182915298663100467299248133894744640666\
+    5512843015990609567461895812534819249753811636322682173079528536017677365267562561113703\
+    77475096488952278233252627711480122079717058432521289898934276")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 7194).take 416)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 7937).take 129)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice022
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice023
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "6242859589595 -50 27036851344801792;97587\
+    78905867 -49 27036851344773120;33987524887703 -50 27036851344769536;-1879486930349 -48 2703685\
+    1344769088;878171916563 -48 27036851344769032;16044698344101 -51 27036851344769025;-3107249170\
+    1327 -51 27036851344769024;-15737678689031 -50 27036851342704640;5638008877373 -50 27036851342\
+    672384;48845889575131 -51 27036851342671880;4317584745921 -50 27036851342671873;2742954839060\
+    7 -51 27036851342671872;10034243745425 -50 27036851340607488;3748134489011 -51 270368513405788\
+    16;19729370866591 -51 27036851340575232;-242235649429 -46 27036851340574784;-4556192182205 -5\
+    1 27036851340574728;-173342965773 -44 27036851340574721;-7724097196253 -50 27036851340574720;1\
+    0440985239567 -51 27035890031267840;-507180700739 -49 27035890031263745;-5320918375065 -51 270\
+    35890031263744;3239697144875 -50 27035890029170688;6792280735543 -51 27035890029166600;2107938\
+    3020715 -51 27035890029166593;4163412621355 -50 27035890029166592;5996048213945 -50 2703588936\
+    0207872;-4199990572327 -49 27035889360179200;-16739868097177 -51 27035889360175616;96859403305\
+    19 -51 27035889360175112;41773184758095 -51 27035889360175105;2906817128385 -49 27035889360175\
+    104;-9103324372297 -51 27035889358110720;34307484477725 -51 27035889358082048;2444951909181 -5\
+    1 27035889358078464;-2065039253847 -50 27035889358077960;-9205985141297 -50 27035889358077953;\
+    -8699460291847 -49 27035889358077952;-1196904040445 -50 27035889351790592;-20333705277199 -51 \
+    27035889351786504;-5027361451839 -51 27035889351786497;-9884663064961 -51 27035889351786496;31\
+    298757824127 -51 27035889347596288;-20625367081231 -49 27035889347592256;13669096188525 -50 27\
+    035889347592193;-23349084892917 -51 27035889347592192;1384375174149 -49 27035889345499136;1047\
+    7117570107 -50 27035889345495552;8361040767041 -51 27035889345495048;-17913743323679 -51 27035\
+    889345495041;-38282552513845 -51 27035889345495040;20694667714557 -50 27035889343430656;974843\
+    2732591 -50 27035889343401984;8318502642521 -51 27035889343397896;-6688230903819 -50 270358893\
+    43397889;-5950662297393 -51 27035889343397888;-6303273375585 -49 27035889339236352;90489821140\
+    937 -51 27035889339207680;6256731381307 -51 27035889339203648;-550276390841 -50 27035889339203\
+    585;5289471858311 -49 27035889339203584;-982616252705 -47 27035889337139200;16254329336311 -5\
+    1 27035889337110528;-10138575276011 -51 27035889337106944;-3945532588557 -50 27035889337106440;\
+    13034823352559 -51 27035889337106433;-2613128617557 -47 27035889337106432;16965063169035 -51 \
+    27035889290973184;132462897307 -45 27035889290969096;7556277106547 -51 27035889290969089;-6450\
+    390628377 -50 27035889290969088;-8134928132859 -50 27035889270030336;6443454992397 -51 2703588\
+    9270001664;12367135868271 -50 27035889269998080;1921189166757 -51 27035889269997576;-935194672\
+    3093 -50 27035889269997569;-3501891585133 -51 27035889269997568;4160360518155 -51 270358892679\
+    04512;-4509357041189 -50 27035889267900417;-261314002753 -46 27035889267900416;-279632645381 -\
+    48 27034790381228032;5694029343725 -51 27034790381224448;3476702167727 -49 27034790381223944;1\
+    087902794683 -50 27034790381223937;-1204306749947 -50 27034790381223936;-67495996083 -48 27034\
+    790379130880;2826960654813 -51 27034790379126848;-8385701713045 -51 27034790379126785;64019605\
+    03187 -51 27034790379126784;13794707600417 -51 27034790043615232;-13046207700475 -50 270347900\
+    43586560;-12400778230731 -50 27034790043582528;-1386791572341 -50 27034790043582472;-142998686\
+    89587 -51 27034790043582465;7659875770409 -50 27034790043582464;-7110693624199 -50 27034790041\
+    489408;-3424096683091 -49 27034790041485320;713357671323 -50 27034790041485313;3291086735943 -\
+    51 27034790041485312;-595418739511 -48 27034790033129472;-612468052613 -48 27034790033100800;-\
+    2411119478727 -50 27034790033096712;6628048365327 -50 27034790033096705;-4660849637651 -50 270\
+    34790033096704;-354541912167 -47 27034789848580096;26369718589259 -51 27034789848551424;505998\
+    9685611 -51 27034789848547840;-13016948744037 -51 27034789848547336;1550520099515 -50 27034789\
+    848547329;1720575948261 -49 27034789848547328;14319302213375 -51 27034789842288640;30843394580\
+    71 -50 27034789842259968;2206342230841 -50 27034789842256384;22192971069589 -51 27034789842255\
+    936;-7821294850459 -51 27034789842255880;-22776452245877 -51 27034789842255873;-2702536354553\
+    9 -51 27034789842255872;15749838387969 -50 27034789840191488;-27993657443627 -51 2703478984016\
+    2816;17552614893525 -51 27034789840159232;6715911386803 -51 27034789840158728;-14414188854789 \
+    -49 27034789840158721;9165086117279 -50 27034789840158720;-37580518695355 -51 2703478983596851\
+    2;-35757712790429 -51 27034789835964480;-10470524499671 -50 27034789835964424;514194805739 -4\
+    8 27034789835964417;-18920511637223 -50 27034789835964416;12375629973779 -51 27034789833871360;\
+    -22341161351905 -51 27034789833867776;-8350017573297 -51 27034789833867272;-3150935823493 -4\
+    9 27034789833867265;-11600063554325 -49 27034789833867264;-5804689555009 -51 27034789831802880;\
+    35873895475595 -51 27034789831774208;2857007266007 -50 27034789831770624;6733192820727 -50 27\
+    034789831770120;49119124306319 -51 27034789831770113;4540578194097 -50 27034789831770112;-2380\
+    4153151977 -50 27034789827608576;-9297405247387 -51 27034789827579904;2827749145253 -50 270347\
+    89827575872;-30441530294391 -51 27034789827575816;-22350032847655 -51 27034789827575809;248501\
+    57474389 -51 27034789827575808;-15690351276115 -51 27034789825511424;9566875635427 -50 2703478\
+    9825482752;-8546955922955 -51 27034789825479168;766122862235 -50 27034789825478664;28853365933\
+    411 -51 27034789825478657;1938991725709 -47 27034789825478656;2233311108537 -51 27034789775151\
+    104;-283446455709 -51 27034789775147072;-12780918887593 -51 27034789775147016;8724963564773 -5\
+    1 27034789775147009;-3994800237759 -50 27034789775147008;5837136305281 -50 27034789764694016;2\
+    385942056457 -51 27034789764665344;11740566356445 -51 27034789764661256;2846263886313 -49 2703\
+    4789764661249;-17657299697313 -51 27034789764661248;11957399088853 -51 27034789758402560;-3243\
+    1017593635 -51 27034789758373888;898087586535 -51 27034789758370304;8790292782029 -51 27034789\
+    758369800;2713057128917 -50 27034789758369793;41354394432123 -51 27034789758369792;-2145587675\
+    869 -51 27034789756276736;-696319342671 -49 27034789756272648;5409753145117 -51 27034789756272\
+    641;-1906420064059 -50 27034789756272640;-1521317991651 -49 27034515503349760;-23233447120453 \
+    -51 27034515503321088;10760310026709 -49 27034515503317504;31535077355719 -51 2703451550331705\
+    6;-5515931719811 -48 27034515503316993;3098441438551 -51 27034515503316992;-1448685815287 -51 \
+    27034515501252608;1477580589185 -51 27034515501223936;-1906114414321 -48 27034515501219904;225\
+    16497030961 -51 27034515501219841;-1068962832507 -50 27034515501219840;-2633322712415 -50 2703\
+    4515436240896;13960713200375 -50 27034515436212224;5739307946789 -51 27034515436208640;-227836\
+    57783263 -51 27034515436208192;-1291182001093 -48 27034515436208129;-16114012552169 -51 270345\
+    15436208128;-2322727546771 -48 27034515434143744;-420775768465 -51 27034515434115072;185652448\
+    92825 -51 27034515434111040;28260358378075 -51 27034515434110977;14449334535289 -51 2703451543\
+    4110976;11394083480471 -51 27034515432046592;7319210119783 -51 27034515432017920;-58220386593 \
+    -44 27034515432013888;47525175969 -46 27034515432013825;-30889271970939 -51 27034515432013824;\
+    4935603012477 -51 27034515239108608;-393359934365 -48 27034515239079936;-15376953980473 -50 27\
+    034515239076352;8743578374641 -50 27034515239075904;277678196851 -48 27034515239075841;-167682\
+    45058399 -51 27034515239075840;-849187337907 -47 27034515234914304;22820925914685 -51 27034515\
+    234885632;-2763073061291 -49 27034515234882048;-197304735697 -46 27034515234881600;43231969410\
+    23 -50 27034515234881537;11873703118013 -50 27034515234881536;-5469707033441 -49 2703451523281\
+    7152;5964500194965 -51 27034515232788480;25756950919859 -51 27034515232784896;6329740176587 -5\
+    1 27034515232784448;-6368470075551 -49 27034515232784385;45594808755413 -51 27034515232784384;\
+    -29664915189683 -51 27034515230720000;-9132821487119 -50 27034515230691328;10492701733343 -51 \
+    27034515230687744;-4349258834069 -51 27034515230687296;14905096640875 -51 27034515230687233;93\
+    11394049765 -50 27034515230687232;4567481994195 -51 27034515226525696;5339189261729 -49 270345\
+    15226497024;2181108650475 -49 27034515226492992;42497595773433 -51 27034515226492929;442871783\
+    3007 -49 27034515226492928;-24904484791301 -51 27034515224428544;19712424482139 -51 2703451522\
+    4399872;16981781635085 -51 27034515224396288;-2856343901555 -49 27034515224395840;-17273901291\
+    509 -51 27034515224395777;-336622896565 -49 27034515224395776;16863383852661 -51 2703451516780\
+    5440;45245827052977 -51 27034515167776768;-31180757158677 -51 27034515167773184;-2600730264864\
+    5 -51 27034515167772736;7358357487221 -50 27034515167772673;-13010888569523 -51 27034515167772\
+    672;6375354428741 -51 27034515165708288;-20013203837429 -50 27034515165679616;2976002206701 -4\
+    7 27034515165675584;-6732805340795 -49 27034515165675521;-298484865953 -49 27034515165675520;-\
+    12811382097631 -51 27034515163611136;12081676895939 -51 27034515163582464;-4448767754337 -51 2\
+    7034515163578432;-1471621192439 -51 27034515163578369;-226684525657 -49 27034515163578368;2358\
+    491808919 -51 27034515157319680;1190027312619 -51 27034515157291008;-3400435308229 -49 2703451\
+    5157287424;33788139733511 -51 27034515157286976;1820246079249 -50 27034515157286913;3709466414\
+    3431 -51 27034515157286912;5430105833575 -50 27034515155222528;14546330374463 -51 270345151551\
+    93856;-1061825405723 -48 27034515155189824;-266780848109 -48 27034515155189761;10483309052023 \
+    -51 27034515155189760;-9988621271 -42 27034515098599424;-21728658278151 -51 27034515098570752;\
+    16841218190205 -51 27034515098566720;-9610360366157 -51 27034515098566657;-68976918363 -48 270\
+    34515098566656;-6281434587257 -51 27034515096502272;-670120871601 -48 27034515096473600;148380\
+    6308789 -49 27034515096469568;10934864225105 -51 27034515096469505;-6007743039697 -51 27034515\
+    096469504;1729757676035 -48 27034515090210816;-1998252443009 -50 27034515090182144;-7001030270\
+    997 -51 27034515090178560;-9844066842431 -50 27034515090178112;-5718061740555 -51 270345150901\
+    78049;-20491205397501 -51 27034515090178048;-10724689108611 -51 27034515088113664;-67070736194\
+    1 -49 27034515088084992;25430572007807 -51 27034515088080960;292300580259 -49 2703451508808089\
+    7;3159105807141 -50 27034515088080896;11888856698371 -51 27034514970673152;3718966160513 -51 2\
+    7034514970644480;-10202871861777 -50 27034514970640896;2788872781897 -50 27034514970640448;213\
+    463269259 -48 27034514970640385;-19770806942237 -51 27034514970640384;-532224947211 -50 270345\
+    14966478848;24035758655767 -50 27034514966450176;6475532387733 -51 27034514966446592;303365583\
+    9287 -51 27034514966446144;-18440683694017 -51 27034514966446081;44935150803 -43 2703451496644\
+    6080;19112507953457 -50 27034514964381696;-32134426791547 -51 27034514964353024;-219134141709\
+    9 -50 27034514964349440;12848766617111 -51 27034514964348992;-33291967337245 -51 2703451496434\
+    8929;-22881119668955 -51 27034514964348928;30993726401571 -50 27034514962284544;2638657560840\
+    3 -51 27034514962255872;-8906356060229 -51 27034514962252288;34104080639403 -51 27034514962251\
+    840;-28198394490441 -50 27034514962251777;20078476874511 -51 27034514962251776;46180601315151 \
+    -51 27034514958090240;2015109471387 -49 27034514958061568;4257384416953 -51 27034514958057984;\
+    -3868587859995 -50 27034514958057536;-64840163633 -45 27034514958057473;6248805366573 -49 2703\
+    4514958057472;7014553986797 -49 27034514955993088;-4127298728059 -48 27034514955964416;-224661\
+    38417669 -51 27034514955960832;-3271125099847 -49 27034514955960384;-1467397277175 -51 2703451\
+    4955960321;-7556632694115 -48 27034514955960320;5352284702711 -49 27034514953895936;-232019766\
+    0955 -50 27034514953867264;-2241471594775 -50 27034514953863680;-5600752698971 -51 27034514953\
+    863232;-33854568962801 -51 27034514953863169;-446729767239 -48 27034514953863168;-114518303616\
+    3 -50 27034514951798784;-317304444603 -51 27034514951770112;7414476040293 -51 2703451495176652\
+    8;2112700684179 -48 27034514951766080;3609312302483 -49 27034514951766017;11853154066659 -50 2\
+    7034514951766016;-37609121715221 -51 27034514949701632;17121336073073 -51 27034514949672960;23\
+    570050526749 -51 27034514949668928;1086394818817 -48 27034514949668865;1990219319087 -50 27034\
+    514949668864;10822178789029 -51 27034514947604480;2342054525959 -49 27034514947575808;-9454775\
+    972557 -51 27034514947572224;27616676413997 -51 27034514947571776;-6797319208311 -51 270345149\
+    47571713;-3673608398153 -51 27034514947571712;11263995761827 -50 27034514899369984;-2977395532\
+    01 -50 27034514899341312;-6751819712797 -51 27034514899337728;24630990789631 -51 2703451489933\
+    7280;26031377443753 -51 27034514899337217;-1461308711099 -50 27034514899337216;-1425338826298\
+    7 -51 27034514897272832;8529848979861 -51 27034514897244160;-18223884183209 -51 27034514897240\
+    128;-961435280947 -47 27034514897240065;-31004534563725 -51 27034514897240064;-14234309985983 \
+    -51 27034514895175680;12836239531483 -51 27034514895147008;2364089905311 -50 27034514895142976;\
+    -2630616988863 -50 27034514895142913;-6188584689919 -50 27034514895142912;23876915031629 -51 \
+    27034514888884224;-4595424023015 -51 27034514888855552;-4860618519793 -49 27034514888851968;24\
+    41916175615 -51 27034514888851520;16663331459185 -51 27034514888851457;-7211546712133 -51 2703\
+    4514888851456;414492739499 -48 27034514886787072;11657485274449 -50 27034514886758400;40794410\
+    4069 -49 27034514886754368;-8017766586629 -49 27034514886754305;-19512048722833 -51 2703451488\
+    6754304;-6280428580173 -50 27034514884689920;6153934508769 -49 27034514884661248;-556026946878\
+    5 -50 27034514884657216;5072638949453 -50 27034514884657153;-21482312462557 -51 27034514884657\
+    152;5770131491571 -51 27034514880495616;18660765912103 -51 27034514880466944;-21318991191933 -\
+    51 27034514880463360;15738785725295 -50 27034514880462912;7623935386889 -51 27034514880462849;\
+    1771843978177 -51 27034514880462848;-16281601431153 -51 27034514878398464;-3183987089499 -49 2\
+    7034514878369792;-8784768266927 -50 27034514878365760;6092880662003 -51 27034514878365697;7503\
+    3535663 -48 27034514878365696;2196820462479 -50 27034513427169280;3621922963925 -50 2703451342\
+    7140608;-18475030218545 -50 27034513427136576;3945695703485 -50 27034513427136520;-14820323990\
+    385 -51 27034513427136512;-4770175707947 -51 27034513422974976;-6294400060381 -51 270345134229\
+    46304;3460118854079 -50 27034513422942720;-684786324477 -50 27034513422942272;-9801443538901 -\
+    51 27034513422942216;-17506949728967 -51 27034513422942208;-4381643202501 -51 2703451335586611\
+    2;1110200173543 -51 27034513355837440;-16840016491933 -51 27034513355833856;-10103154779205 -5\
+    1 27034513355833408;-2181509054367 -51 27034513355833352;-4019645077965 -50 27034513355833344;\
+    2790905960209 -50 27034513353768960;1436387538677 -50 27034513353740288;13156305081879 -51 270\
+    34513353736256;2988619643905 -51 27034513353736200;3780439289927 -50 27034513353736192;2249821\
+    582503 -49 27034513288757248;-4158550782219 -51 27034513288728576;2195319389147 -50 2703451328\
+    8724992;13201340420187 -51 27034513288724544;2386390480285 -50 27034513288724488;-752332602111\
+    5 -50 27034513288724480;-369077180463 -49 27034513286660096;1263140639501 -51 2703451328663142\
+    4;5322908856899 -50 27034513286627392;-3736436325357 -51 27034513286627336;-6814183657915 -50 \
+    27034513286627328;-319432185819 -46 27034513091624960;-18948614928185 -51 27034513091596288;-4\
+    269424979863 -49 27034513091592704;23925825959111 -51 27034513091592256;7859628747589 -49 2703\
+    4513091592200;-586312226145 -49 27034513091592192;-10522933790343 -51 27034513087430656;973718\
+    994625 -48 27034513087401984;5330669409743 -50 27034513087398400;-908689104613 -48 27034513087\
+    397952;3261539554023 -50 27034513087397896;14318916452119 -51 27034513087397888;50504227173 -4\
+    6 27034513085333504;3906725119 -40 27034513085304832;-17540609824601 -50 27034513085301248;627\
+    7676957255 -50 27034513085300800;-12182659652587 -51 27034513085300744;-15580859059997 -51 270\
+    34513085300736;-6866579049611 -51 27034513083236352;-9449849460423 -51 27034513083207680;-3964\
+    069070175 -51 27034513083204096;8843027919201 -51 27034513083203648;-6509173919805 -50 2703451\
+    3083203592;-15564270541103 -50 27034513083203584;3904671262811 -49 27034513079042048;-17504703\
+    304867 -51 27034513079013376;16724162343109 -51 27034513079009344;-5605657148605 -50 270345130\
+    79009288;2318517332609 -51 27034513079009280;618915108293 -51 27034513076944896;1049014017762\
+    7 -51 27034513076916224;15488205992009 -51 27034513076912640;-18531038102029 -51 2703451307691\
+    2192;-12773463037059 -51 27034513076912136;9659091678467 -51 27034513076912128;-688110065 -48 \
+    27034513020321792;43940056718485 -51 27034513020293120;-480606334871 -50 27034513020289536;-53\
+    54622076071 -50 27034513020289088;-12964536822123 -51 27034513020289032;16852285720963 -51 270\
+    34513020289024;-3363271062369 -51 27034513018224640;-10171105048267 -51 27034513018195968;2480\
+    485088611 -49 27034513018191936;11073533101043 -51 27034513018191880;59475492779 -50 270345130\
+    18191872;1317179244653 -49 27034513009836032;6695513190485 -51 27034513009807360;444084880430\
+    9 -50 27034513009803776;-723924342431 -50 27034513009803328;17961080952877 -51 270345130098032\
+    72;10990705670677 -51 27034513009803264;-1153753400003 -49 27034512953212928;-2551658740665 -5\
+    0 27034512953184256;-1128622489853 -49 27034512953180672;4498957779955 -51 27034512953180224;1\
+    635531523657 -50 27034512953180168;777107125303 -49 27034512953180160;-5199334467731 -51 27034\
+    512951115776;2217723837821 -51 27034512951087104;-3035389838549 -51 27034512951083072;-2195214\
+    079059 -49 27034512951083016;-12652503846429 -51 27034512951083008;13100351773801 -51 27034512\
+    949018624;-4358417959651 -51 27034512948989952;5409797469927 -50 27034512948985920;36297022883\
+    43 -51 27034512948985864;-6174180509513 -51 27034512948985856;187672636637 -43 270345129427271\
+    68;2243923696239 -51 27034512942698496;-7273084453631 -49 27034512942694912;-3878072498167 -5\
+    0 27034512942694464;18583565694491 -50 27034512942694408;6609014783311 -51 27034512942694400;-\
+    195074730051 -45 27034512940630016;-7155194208421 -50 27034512940601344;-6297695272703 -51 270\
+    34512940597312;-198742304439 -50 27034512940597256;-8366852411961 -51 27034512940597248;-76103\
+    66488677 -50 27034512938532864;-611168782913 -50 27034512938504192;-1912874715815 -49 27034512\
+    938500160;-501757778563 -51 27034512938500104;-226031789391 -46 27034512938500096;-59613598024\
+    63 -49 27034512823189504;6016133371557 -50 27034512823160832;-1423389546907 -51 27034512823157\
+    248;-4943392511259 -50 27034512823156800;-1322858247247 -47 27034512823156744;11114656256359 -\
+    50 27034512823156736;-22572709657083 -51 27034512818995200;-2836497318911 -50 2703451281896652\
+    8;-24841276335887 -50 27034512818962944;20114985099673 -51 27034512818962496;1910535567769 -5\
+    1 27034512818962440;-26771550751757 -51 27034512818962432"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 7610).take 428) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows).drop
+        442).take 428 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.more
+    (PrefixCheck346350.two 442 428 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 8066).take 108) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows.drop
+        386).take 108 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.one 386 108 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.prefixPageLength (by
+      decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 536
+    (certificateNumeral% "175598872442375255266247100575569784852573729191861285789963330874969\
+    3703123491272992063588667016871198326847467586246780193206544317072683950865951580573385\
+    2929142808116134796720041761116894845930483022085510176586756517215434441422838289366271\
+    9616624524843979026071821920899397753219019835021482692706624")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 7610).take 428)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 8066).take 108)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice023
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice024
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-472584351233 -49 27034512816898048;-1241\
+    2089675029 -51 27034512816869376;-14430549035609 -50 27034512816865792;893756059715 -48 270345\
+    12816865344;-30635542598397 -51 27034512816865288;584910297575 -46 27034512816865280;-19547714\
+    47647 -48 27034512814800896;-3674346109457 -49 27034512814772224;-24110849984799 -51 270345128\
+    14768640;-151248724025 -51 27034512814768192;13154114538689 -51 27034512814768136;157015063472\
+    49 -51 27034512814768128;1444623662915 -51 27034512810606592;-6062460005307 -51 27034512810577\
+    920;3787925092965 -48 27034512810574336;12785338169965 -50 27034512810573888;4338634040825 -4\
+    9 27034512810573832;-871617798739 -51 27034512810573824;2164107499361 -49 27034512808509440;32\
+    204504095845 -51 27034512808480768;-125892387111 -46 27034512808477184;-11225838750459 -51 270\
+    34512808476736;-17094804374563 -51 27034512808476680;-4757312822329 -50 27034512808476672;-713\
+    812097887 -51 27034512806412288;-2739644744387 -49 27034512806383616;5166394105069 -51 2703451\
+    2806380032;3667361596337 -51 27034512806379584;19948918623869 -51 27034512806379528;-925772024\
+    0979 -49 27034512806379520;13140456871641 -51 27034512804315136;-11634454737179 -50 2703451280\
+    4286464;-1948548147227 -48 27034512804282880;5541001211525 -51 27034512804282432;-10518767910\
+    1 -45 27034512804282376;-3351261716811 -48 27034512804282368;-24036544120141 -51 2703451280221\
+    7984;5075097961241 -51 27034512802189312;-20718549134489 -51 27034512802185280;6095371657391 -\
+    49 27034512802185224;-1770317779415 -51 27034512802185216;-6457310867635 -51 27034512800120832;\
+    86679078373 -44 27034512800092160;8883746144887 -49 27034512800088576;-3420835147321 -51 2703\
+    4512800088128;1598899617961 -47 27034512800088072;-18721289397037 -51 27034512800088064;174082\
+    47784193 -51 27034497987904000;-5317371092697 -50 27034497987903552;-21821795351477 -51 270344\
+    97987903489;-1178534849733 -50 27034497987903488;8321218842553 -50 27034497983713280;-26278449\
+    62509 -51 27034497983709248;15181276596413 -51 27034497983709185;2075111187793 -50 27034497983\
+    709184;5332112806465 -51 27034497975353344;5784179118233 -50 27034497975324672;-1144813466195\
+    3 -51 27034497975320640;-16147759620393 -51 27034497975320577;-5377595328495 -49 2703449797532\
+    0576;12755324850737 -51 27034497782415360;-4055925167635 -51 27034497782386688;4685148305967 -\
+    49 27034497782383104;30911012273229 -51 27034497782382656;3520127034693 -50 27034497782382600;\
+    -22265796775533 -51 27034497782382593;16194042814533 -50 27034497782382592;-7325805098823 -50 \
+    27034497778188352;4517023358575 -51 27034497778188289;15572433296715 -51 27034497778188288;-15\
+    25896685561 -50 27034497774026752;6253639832529 -50 27034497773998080;19152696382349 -51 27034\
+    497773994496;-1194917671413 -49 27034497773994048;8454750185313 -51 27034497773993992;53052481\
+    87803 -51 27034497773993985;-2098878108949 -51 27034497773993984;-2283830673749 -50 2703449776\
+    9832448;-22533613946963 -51 27034497769803776;13265676252395 -51 27034497769799744;13389068732\
+    367 -51 27034497769799688;-6663321551201 -50 27034497769799681;-7116386416263 -51 270344977697\
+    99680;1027650143913 -48 27034497767703040;9048449596699 -50 27034497767702592;4202920560003 -5\
+    0 27034497767702529;-13119193554283 -50 27034497767702528;-192200270109 -49 27034497719472128;\
+    -10564891305921 -51 27034497719468544;-19304260538535 -51 27034497719468096;-1706787562817 -5\
+    1 27034497719468040;19888009859767 -51 27034497719468033;29744747427475 -51 27034497719468032;\
+    14898806176923 -51 27034497717370944;-1309256146827 -51 27034497717370881;-472923011391 -50 27\
+    034497717370880;195053206351 -49 27034497706917888;-8416144327791 -49 27034497706889216;-24667\
+    415558127 -51 27034497706885184;-2771186359907 -49 27034497706885128;-755416839689 -51 2703449\
+    7706885121;21957732778509 -51 27034497706885120;7108855872947 -49 27034497700626432;-400226466\
+    67753 -51 27034497700597760;-43929690354497 -51 27034497700594176;-9705534741541 -51 270344977\
+    00593728;-16110402265047 -50 27034497700593672;10197937159897 -50 27034497700593665;-216572613\
+    22343 -51 27034497700593664;5170460975001 -50 27034497698500608;18638352260039 -51 27034497698\
+    496576;6239624188495 -50 27034497698496520;4230747077199 -51 27034497698496513;-1094928615811\
+    3 -51 27034497698496512;3138219798735 -50 27034378269917184;13799209092075 -51 270343782698885\
+    12;1006254207907 -49 27034378269884928;-1271207870213 -49 27034378269884424;1591990470393 -49 \
+    27034378269884416;-21656371435623 -51 27034378068590592;14738326867579 -51 27034378068561920;-\
+    3788403743649 -51 27034378068558336;20607175250855 -51 27034378068557888;1978780256869 -49 270\
+    34378068557832;1714748865587 -50 27034378068557824;26949786817261 -51 27034378064396288;190269\
+    7872113 -50 27034378064367616;-17057119755151 -50 27034378064364032;-6992446434687 -51 2703437\
+    8064363528;4021453441875 -50 27034378064363520;6859196971871 -49 27034378062299136;-1605979877\
+    9733 -51 27034378062270464;-12671453384971 -51 27034378062266880;-465007842625 -48 27034378062\
+    266432;402863139329 -51 27034378062266376;34938577382799 -51 27034378062266368;3955991763423 -\
+    50 27034378001481728;-326465669161 -50 27034378001453056;12568997605353 -50 27034378001449472;\
+    -4291177566995 -49 27034378001448968;-717632614255 -48 27034378001448960;-12983691403759 -51 2\
+    7034377995190272;-2911348080347 -50 27034377995161600;15723355638113 -51 27034377995158016;-26\
+    41916167055 -49 27034377995157568;-6625018158399 -51 27034377995157512;587018997597 -51 270343\
+    77995157504;4065409124971 -51 27034377800155136;6736037884449 -50 27034377800126464;-169046774\
+    1283 -48 27034377800122880;3929090448093 -50 27034377800122376;-2565182538413 -51 270343778001\
+    22368;-7372974983509 -51 27034377793863680;43484590273331 -51 27034377793835008;7538441997027 \
+    -51 27034377793831424;23740108066889 -51 27034377793830976;265943336405 -49 27034377793830920;\
+    -9511318421963 -51 27034377793830912;2430093573817 -48 27034377791766528;-8774468924397 -49 27\
+    034377791737856;-2509163799495 -51 27034377791734272;1607585203525 -49 27034377791733768;-1651\
+    4349755655 -51 27034377791733760;-25361294843647 -51 27034377785475072;-2796412403517 -51 2703\
+    4377785446400;8851810440747 -51 27034377785442816;1481166274719 -47 27034377785442312;52915187\
+    93449 -50 27034377785442304;2438826469841 -51 27034377733046272;17762370725715 -51 27034377733\
+    017600;9148594365467 -51 27034377733014016;32864565353451 -51 27034377733013512;-266740610066\
+    5 -51 27034377733013504;13730267994723 -50 27034377726754816;-16937347920153 -51 2703437772672\
+    6144;-6485724459719 -49 27034377726722560;831775288589 -50 27034377726722112;-14548356310633 -\
+    51 27034377726722056;12617699366431 -51 27034377726722048;-2690856961187 -51 27034377718366208;\
+    234838992737 -48 27034377718337536;-15536183912583 -51 27034377718333952;-7833011756081 -51 2\
+    7034377718333448;-12384724637913 -51 27034377718333440;196167540239 -44 27034377598828544;-356\
+    304916585 -51 27034377598799872;-17910815108875 -51 27034377598796288;-25135849194977 -51 2703\
+    4377598795840;-2328760527811 -47 27034377598795784;-6421914589165 -50 27034377598795776;-57118\
+    92424843 -50 27034377594634240;-2124319051101 -48 27034377594605568;-4265734748429 -49 2703437\
+    7594601984;-13339958702539 -50 27034377594601536;793585080473 -47 27034377594601480;1137328722\
+    5625 -51 27034377594601472;2566065064935 -48 27034377592537088;-17479367728855 -51 27034377592\
+    508416;18583939351171 -51 27034377592504832;-2889803641045 -50 27034377592504384;619434522237 \
+    -50 27034377592504328;-12674978125943 -51 27034377592504320;-9801658059271 -50 270343775904399\
+    36;23647186679911 -51 27034377590411264;-121988252997 -45 27034377590407680;-13616835862473 -5\
+    0 27034377590407232;17087877216795 -50 27034377590407176;-16168531311233 -51 27034377590407168;\
+    4816935209193 -49 27034377584148480;-1797083501357 -47 27034377584119808;-968480814735 -48 27\
+    034377584116224;35732912275135 -51 27034377584115776;20240302888961 -51 27034377584115720;-303\
+    98457060577 -51 27034377584115712;-7874414761761 -50 27034377582051328;1412813369259 -50 27034\
+    377582022656;-24099476438641 -51 27034377582019072;-15188037660421 -51 27034377582018624;68938\
+    79427577 -51 27034377582018568;-10606109404565 -50 27034377582018560;-4609792261895 -49 270343\
+    77579954176;11479542596215 -51 27034377579925504;5828257383043 -51 27034377579921920;-20359523\
+    912637 -51 27034377579921416;-2583218617299 -49 27034377579921408;4139461215877 -50 2703437757\
+    7857024;-4395273617005 -51 27034377577828352;3698268643699 -50 27034377577824768;22539927143 -\
+    46 27034377577824320;8187100477825 -50 27034377577824264;-4096966244991 -49 27034377577824256;\
+    1657831964813 -48 27034377531719680;8925252474081 -50 27034377531691008;-294481016389 -51 2703\
+    4377531687424;2059762632771 -49 27034377531686920;16642871239305 -50 27034377531686912;-565754\
+    65061421 -51 27034377525428224;572029014287 -50 27034377525399552;6103490898747 -50 2703437752\
+    5395968;-15417719734681 -51 27034377525395520;19768810422447 -51 27034377525395464;19966615269\
+    31 -51 27034377525395456;-1042260903963 -48 27034377523331072;-13419334642455 -51 270343775233\
+    02400;298161825171 -50 27034377523298816;1481018835727 -48 27034377523298312;-3024735981141 -5\
+    1 27034377523298304;3651976607033 -50 27034377517039616;-7085163722221 -51 27034377517010944;-\
+    3853257811879 -48 27034377517007360;-15687865641203 -49 27034377517006856;4587220042951 -51 27\
+    034377517006848;-733698489813 -47 27034377514942464;1468815105621 -49 27034377514913792;199708\
+    0069441 -48 27034377514910208;494180012393 -50 27034377514909704;-3708394344713 -49 2703437751\
+    4909696;-1760018236863 -50 27034377510748160;3424625377913 -49 27034377510719488;889955393201\
+    9 -51 27034377510715904;2757642452711 -49 27034377510715456;-14789224671653 -51 27034377510715\
+    400;52308134471091 -51 27034377510715392;3176794159811 -51 27034377508651008;2359426646361 -5\
+    1 27034377508622336;10485354950877 -51 27034377508618752;8625082344271 -50 27034377508618248;-\
+    19187896994339 -51 27034377508618240;2294377227849 -51 27034377464610816;-24699834375237 -51 2\
+    7034377464582144;5092000695309 -51 27034377464578560;-32814137870387 -51 27034377464578056;-19\
+    218947018439 -51 27034377464578048;-15486906448243 -50 27034377458319360;-18182591345089 -51 2\
+    7034377458290688;-152358168917 -49 27034377458287104;21955091757039 -51 27034377458286656;2793\
+    1238648181 -51 27034377458286600;6082286102415 -51 27034377458286592;7128580704247 -49 2703437\
+    7456222208;7295908641661 -49 27034377456193536;1947543765217 -51 27034377456189952;-2489181818\
+    095 -48 27034377456189448;-15804460541 -51 27034377456189440;-22486986541 -51 2703437744993075\
+    2;4248020450929 -49 27034377449902080;85781795423 -44 27034377449898496;-1107588872585 -49 270\
+    34377449897992;4586769646481 -50 27034377449897984;-4951533212471 -50 27034377447833600;-34726\
+    81555999 -49 27034377447804928;9891160020605 -50 27034377447801344;-2896726355521 -49 27034377\
+    447800840;-13727158995293 -51 27034377447800832;22691778102307 -51 27034377443639296;272391601\
+    8345 -48 27034377443610624;-20656621293861 -50 27034377443607040;-11002055749301 -51 270343774\
+    43606592;-2522223449555 -50 27034377443606536;-30369694816269 -51 27034377443606528;1290837770\
+    5439 -51 27034377441542144;-516964945585 -51 27034377441513472;-22247273865215 -51 27034377441\
+    509888;7879525049247 -49 27034377441509384;5163315921743 -50 27034377441509376;-743225008787 -\
+    50 27034377439444992;-2193416623963 -49 27034377439416320;2321345745551 -49 27034377439412736;\
+    -1269849613619 -50 27034377439412232;-444895558559 -51 27034377439412224;-1951676597497 -48 27\
+    034215061159936;-9122480000981 -51 27034215061127680;547607707781 -47 27034215061127176;591566\
+    5348749 -51 27034215061127168;28843895641951 -51 27034214658506752;37293380215999 -51 27034214\
+    658478080;-114598014277 -48 27034214658474496;3618090392505 -51 27034214658474048;559885563005\
+    65 -51 27034214658473992;14651612122949 -51 27034214658473984;-17997810098655 -51 270342146543\
+    12448;-27136098349537 -51 27034214654280192;-35905421183927 -51 27034214654279688;-11668260656\
+    5829 -51 27034214654279680;4968315583723 -50 27034214652215296;32193417607241 -51 270342146521\
+    83040;-3214953871663 -48 27034214652182592;-15168596327463 -51 27034214652182536;-266671889536\
+    69 -50 27034214652182528;-6846704738763 -49 27034214648020992;8192126126693 -51 27034214647992\
+    320;6861847459023 -50 27034214647988736;-760093637537 -48 27034214647988232;17794556742211 -4\
+    9 27034214647988224;12438337693473 -51 27034214645923840;-9287982127127 -51 27034214645895168;\
+    9510468124759 -49 27034214645891584;6952618447039 -49 27034214645891136;16693759841177 -51 270\
+    34214645891080;43857921658481 -50 27034214645891072;9751969990337 -50 27034214591397888;149746\
+    111971 -45 27034214591365632;26450038132539 -51 27034214591365128;58487285861 -49 270342145913\
+    65120;-517623872545 -46 27034214578814976;-36519890206577 -50 27034214578786304;-653230408653\
+    5 -49 27034214578782720;-15310237262085 -51 27034214578782272;-969770805005 -49 27034214578782\
+    216;11813629674437 -51 27034214578782208;-4021673706685 -50 27034214576717824;5002753485417 -5\
+    0 27034214576685568;467694192631 -47 27034214576685064;-10208073216259 -51 27034214576685056;-\
+    6552112143221 -51 27034214524289024;6237094548599 -51 27034214524256768;-10286824586821 -51 27\
+    034214524256264;-1725031938561 -49 27034214524256256;5452938124845 -51 27034214511706112;19256\
+    728676071 -51 27034214511677440;-4411012828193 -49 27034214511673856;521061909769 -48 27034214\
+    511673408;7844832389627 -51 27034214511673352;13810985517209 -51 27034214511673344;-2363513799\
+    93 -49 27034214509608960;-6367385987195 -50 27034214509576704;-1397359318189 -48 2703421450957\
+    6200;-8312644956979 -51 27034214509576192;-6949738792053 -51 27034214255853568;1421671806707 -\
+    48 27034214255824896;19051352502597 -51 27034214255821312;-44611796352401 -51 2703421425582080\
+    8;-4795067569605 -49 27034214255820800;-26746980786055 -51 27034214249562112;540133494957 -46 \
+    27034214249533440;-34658416554785 -51 27034214249529856;-587863320789 -46 27034214249529408;-4\
+    0028347796889 -51 27034214249529352;-31208932674803 -50 27034214249529344;1431377577791 -49 27\
+    034214243270656;9005388758499 -50 27034214243241984;64990684391917 -51 27034214243238400;-4469\
+    9446260609 -51 27034214243237952;48296876686033 -51 27034214243237896;-21406173189187 -51 2703\
+    4214243237888;13491072733125 -51 27034214241173504;-141443980929 -45 27034214241144832;2594681\
+    36911 -51 27034214241141248;-8989614024419 -51 27034214241140744;742074231695 -47 270342142411\
+    40736;-1268925728099 -49 27034214239076352;7153781628255 -50 27034214239047680;-2798718194849 \
+    -50 27034214239044096;12444107215873 -51 27034214239043592;305195549191 -49 27034214239043584;\
+    -3765751851659 -48 27034214232784896;8149773267839 -51 27034214232752640;6868355470767 -51 270\
+    34214232752136;-32101537930029 -51 27034214232752128;-2176899116449 -50 27034214230687744;7184\
+    796138763 -51 27034214230659072;13850034619583 -51 27034214230655488;1286463385997 -48 2703421\
+    4230654984;-10624451442177 -51 27034214230654976;-710214998107 -51 27025994288205824;659178465\
+    4973 -51 27025994288202240;-16304836179701 -51 27025994288201736;-1709905782915 -51 2702599428\
+    8201729;1023210298351 -50 27025994288201728;4995718369957 -50 27025994286108672;1443499780954\
+    5 -51 27025994286105088;-23841799286359 -51 27025994286104640;2798415450871 -50 27025994286104\
+    577;-9910980896757 -51 27025994286104576;19586275406493 -50 27025993950593024;4028644346227 -4\
+    8 27025993950564352;2595483611973 -47 27025993950560768;-6839422361433 -51 27025993950560320;-\
+    31921532699 -47 27025993950560264;6859970689177 -51 27025993950560257;-10501398144107 -51 2702\
+    5993950560256;-389664945967 -45 27025993948467200;-2479019656097 -49 27025993948463616;-218884\
+    5671245 -48 27025993948463112;2955959495371 -48 27025993948463105;10467185489059 -51 270259939\
+    48463104;-27489237224669 -51 27025993940107264;5420079459871 -49 27025993940078592;-5806168918\
+    453 -50 27025993940075008;-24415700998165 -51 27025993940074504;-8601544319289 -50 27025993940\
+    074497;-3100217453781 -51 27025993940074496;6224536326121 -51 27025993818472448;-1305623967245\
+    7 -51 27025993818443776;12126606656755 -50 27025993818440192;1457835443269 -51 270259938184397\
+    44;-5135382643241 -51 27025993818439688;-1224726522737 -48 27025993818439681;-40842687569423 -\
+    51 27025993818439680;212946276255 -51 27025993816375296;15417865264927 -50 27025993816346624;-\
+    12258873495887 -51 27025993816343040;-37990770480039 -51 27025993816342592;519218874343 -49 27\
+    025993816342529;-3657565041327 -48 27025993816342528;-19048140038639 -51 27025993814278144;194\
+    83139003303 -50 27025993814249472;11061192138735 -51 27025993814245888;1250671731097 -49 27025\
+    993814245440;-111704525487 -51 27025993814245384;-5721529799755 -49 27025993814245377;95231584\
+    3971 -49 27025993814245376;-19776708871239 -51 27025993812152320;8196836052583 -50 27025993812\
+    148736;-2978685782409 -51 27025993812148232;3139772967869 -48 27025993812148225;-606869828778\
+    5 -49 27025993812148224;-2414542356641 -50 27025993810055168;1509582302737 -49 270259938100515\
+    84;-239351941865 -45 27025993810051136;-6723833436715 -51 27025993810051073;-1557839830179 -4\
+    7 27025993810051072;-3899800246687 -50 27025993805889536;39559174668695 -51 27025993805860864;\
+    -22608584715485 -50 27025993805857280;1108363657687 -50 27025993805856832;4136907778261 -51 27\
+    025993805856776;-10871070947095 -50 27025993805856769;-4520090840199 -51 27025993805856768;-27\
+    796049711299 -51 27025993803792384;-13674420084811 -50 27025993803763712;1075376729723 -48 270\
+    25993803760128;13102187326277 -51 27025993803759624;-21098059217589 -51 27025993803759617;1653\
+    0181534953 -51 27025993803759616;2823520748729 -50 27025993801695232;-6141985547057 -51 270259\
+    93801666560;10173413981081 -51 27025993801662976;-14567021397887 -51 27025993801662528;1531632\
+    683761 -49 27025993801662465;23243148849265 -51 27025993801662464;-30659963062731 -51 27025993\
+    749266432;-1965294949063 -49 27025993749237760;-22223530313915 -50 27025993749234176;-10503721\
+    92681 -47 27025993749233728;-10707314350021 -50 27025993749233672;-2087829215327 -49 270259937\
+    49233665;18227925734065 -51 27025993749233664;963528757017 -51 27025993747169280;249662553740\
+    3 -51 27025993747140608;7465976218109 -51 27025993747137024;-5594775902669 -51 270259937471365\
+    20;-15490459982443 -50 27025993747136513;-9557805804483 -50 27025993747136512;-16850244377493 \
+    -50 27025993742974976;3038021544203 -51 27025993742946304;7037377305083 -50 27025993742942720;\
+    -5250804579949 -51 27025993742942272;-523878909869 -49 27025993742942216;11959414409049 -51 27\
+    025993742942209;-5937343459239 -51 27025993742942208;-2347758734477 -51 27025993740849152;5042\
+    098551905 -51 27025993740845568;-10958512785601 -51 27025993740845064;15429556892813 -51 27025\
+    993740845057;-1090209144619 -50 27025993740845056;-15490976556867 -51 27025993738780672;-21159\
+    366673539 -50 27025993738752000;19965900659449 -50 27025993738748416;7179044329681 -51 2702599\
+    3738747912;1048560450799 -48 27025993738747905;6994089412607 -49 27025993738747904"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 8038).take 429) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows).drop
+        358).take 429 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.more (PrefixCheck346350.two 358 429
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 8174).take 101) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows).drop
+        494).take 101 := by
+  have h := PrefixCheck346350.two 494 101 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.prefixPageLength
+      (by decide)
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 530
+    (certificateNumeral% "224766556677178567814365723556510036943928675266141922864216120293649\
+    2304142097050425104830430019767032926263902407415363530661874570174134124151002708668974\
+    2714301895550849318213096401890856127484191872829342841631786930989706239895151261648938\
+    306810984023825672406318392869028722139191854432701190875660292")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 8038).take 429)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 8174).take 101)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice024
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice025
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-14148220643231 -51 27025993734586368;-79\
+    63587778181 -50 27025993734557696;-20807380137907 -50 27025993734554112;32204560619365 -51 270\
+    25993734553664;609103949 -42 27025993734553608;-2146781965719 -50 27025993734553601;2722880966\
+    3185 -51 27025993734553600;-1503200727897 -49 27025993732489216;4513906299837 -49 270259937324\
+    60544;94825450949 -48 27025993732456960;9329141149003 -50 27025993732456456;11407371283569 -5\
+    1 27025993732456449;4908058889417 -50 27025993732456448;22121553272245 -51 27025993682128896;7\
+    283420158511 -51 27025993682125312;-11099263319303 -50 27025993682124864;13195008007671 -51 27\
+    025993682124808;-7372009912895 -51 27025993682124801;44530230574937 -51 27025993682124800;-431\
+    600277327 -48 27025993671671808;15736856865525 -51 27025993671643136;1457918989093 -48 2702599\
+    3671639552;-44297957942225 -51 27025993671639048;2499037782245 -50 27025993671639041;579308963\
+    605 -50 27025993671639040;5814781620621 -50 27025993667477504;-4655012191835 -50 2702599366744\
+    8832;18147617296399 -51 27025993667445248;-1145338977309 -51 27025993667444800;4616254074243 -\
+    50 27025993667444744;1455654139215 -49 27025993667444737;-13093039088797 -50 27025993667444736;\
+    -3846842774727 -50 27025993665380352;2847026758533 -48 27025993665351680;1571455277947 -49 27\
+    025993665348096;4095656694769 -51 27025993665347592;1447527121291 -49 27025993665347585;-11260\
+    798279931 -50 27025993665347584;2710642662527 -48 27025993663254528;15375142580113 -51 2702599\
+    3663250944;17845319432133 -51 27025993663250440;11124743585237 -51 27025993663250433;121476573\
+    6433 -49 27025993663250432;-10150893680201 -51 27025719343218688;3968802243583 -50 27025719343\
+    186432;-31428010051865 -51 27025719343185984;3241640953385 -48 27025719343185921;819662749864\
+    9 -50 27025719343185920;7913303826497 -51 27025719339024384;5630006680857 -51 2702571933899571\
+    2;-17714084586821 -51 27025719338992128;-2217304932165 -51 27025719338991680;1145241410515 -4\
+    8 27025719338991617;-201141526987 -48 27025719338991616;-17007733479481 -50 27025719209000960;\
+    -2241807523241 -50 27025719208972288;-22549053193371 -51 27025719208968704;-21679042059717 -5\
+    1 27025719208968256;1507042464197 -49 27025719208968200;19089313443629 -51 27025719208968193;4\
+    075869246591 -51 27025719208968192;6452628366355 -49 27025719206903808;-15148413296495 -51 270\
+    25719206871552;-19465633804359 -51 27025719206871104;5501904165763 -49 27025719206871041;55446\
+    92498457 -50 27025719206871040;-8278960797893 -51 27025719204806656;-33201035714679 -51 270257\
+    19204777984;2068325204861 -50 27025719204774400;5141124175243 -49 27025719204773952;-862786044\
+    0551 -51 27025719204773896;-10717709592677 -49 27025719204773889;-653836273309 -48 27025719204\
+    773888;-5402105158393 -50 27025719200612352;-5582811390217 -50 27025719200583680;-335942706708\
+    5 -51 27025719200580096;-8893215593847 -51 27025719200579648;-8556882174773 -50 27025719200579\
+    592;-806296148831 -50 27025719200579585;1468001874901 -49 27025719200579584;27441120686801 -5\
+    1 27025719137697792;2451752326685 -51 27025719137669120;2397527153429 -49 27025719137665536;-1\
+    8274546626995 -51 27025719137665088;-2212466073493 -50 27025719137665032;1056621094351 -47 270\
+    25719137665025;2178955208495 -50 27025719137665024;-17836016219625 -50 27025719133503488;-7140\
+    7444224035 -51 27025719133474816;10403456203197 -51 27025719133471232;1810961400981 -46 270257\
+    19133470784;-11261656376229 -51 27025719133470728;-15876891457927 -51 27025719133470721;228869\
+    33117219 -50 27025719133470720;28849286475957 -51 27025719131406336;22743855142799 -50 2702571\
+    9131374080;-5452083982439 -51 27025719131373632;-4250666893241 -51 27025719131373569;207136563\
+    02649 -51 27025719131373568;20095063409353 -50 27025719007674368;-6410012147801 -51 2702571900\
+    7645696;-21107132193495 -51 27025719007642112;12824725201349 -50 27025719007641664;82788359869\
+    33 -50 27025719007641608;35370957951031 -51 27025719007641600;14539567942641 -51 2702571900557\
+    7216;-14692288831873 -50 27025719005548544;19034482502843 -51 27025719005544960;-59381813131 -\
+    46 27025719005544512;725115692503 -47 27025719005544456;8141408103107 -51 27025719005544449;-3\
+    070862189083 -51 27025719005544448;-30589172162087 -51 27025719003480064;-18746755665233 -51 2\
+    7025719003451392;14039529884107 -51 27025719003447808;-2027832469619 -50 27025719003447360;-64\
+    59173980889 -50 27025719003447304;1403107189009 -48 27025719003447297;2095075160657 -48 270257\
+    19003447296;37257603501867 -51 27025718999285760;-13397409414945 -49 27025718999257088;-302381\
+    27822455 -51 27025718999253504;-127041281123 -47 27025718999253056;-1789479437059 -49 27025718\
+    999253000;15714661542885 -51 27025718999252993;-20361751110307 -51 27025718999252992;-42241656\
+    310201 -51 27025718997188608;-38394761902005 -51 27025718997159936;-1813507434543 -48 27025718\
+    997156352;-9302067247263 -51 27025718997155904;17366688167525 -51 27025718997155848;-772866335\
+    4449 -51 27025718997155841;-9070993834367 -50 27025718997155840;-6156234158809 -50 27025718995\
+    091456;-12233350282125 -51 27025718995059200;11965416816855 -50 27025718995058752;196013584570\
+    3 -50 27025718995058689;16730702581981 -51 27025718995058688;13130507124229 -51 27025718992994\
+    304;11472516276675 -51 27025718992965632;3858662821155 -49 27025718992962048;-163848880141 -5\
+    0 27025718992961600;-9127792678297 -51 27025718992961544;-5857094501995 -51 27025718992961536;\
+    46501436686011 -51 27025718936371200;-48285357210315 -51 27025718936342528;-5546975306391 -49 \
+    27025718936338944;2310483774359 -49 27025718936338496;-18717463183457 -51 27025718936338440;-1\
+    4281789049507 -51 27025718936338433;-8407029796637 -51 27025718936338432;-5042499846551 -49 27\
+    025718932176896;-43220686314945 -51 27025718932148224;-11528736215645 -51 27025718932144640;-2\
+    210839669327 -51 27025718932144192;3872043463089 -51 27025718932144136;-21540847098649 -51 270\
+    25718932144129;-6993281113847 -49 27025718932144128;-4562145287089 -49 27025718930079744;37638\
+    6884507 -48 27025718930047488;-5779457389591 -51 27025718930047040;534271920907 -50 2702571893\
+    0046977;-45160858032083 -51 27025718930046976;14889787668741 -51 27025718925885440;10959783236\
+    59 -47 27025718925856768;-23726023615683 -51 27025718925853184;1862437951337 -50 2702571892585\
+    2736;23997691837963 -51 27025718925852680;18046768149077 -51 27025718925852673;57208266580785 \
+    -51 27025718925852672;7391522566833 -51 27025718923788288;2084265779461 -49 27025718923756032;\
+    -2699336797421 -50 27025718923755584;-88678310115 -48 27025718923755521;1743599506191 -47 2702\
+    5718923755520;-17858106279665 -51 27025718806347776;-119245251001 -46 27025718806319104;296511\
+    151881 -46 27025718806315520;-2121275291625 -51 27025718806315072;7348156462735 -50 2702571880\
+    6315016;5461729541103 -50 27025718806315009;-530303609991 -50 27025718806315008;1053694030332\
+    1 -50 27025718804250624;49087793567977 -51 27025718804221952;8034249213557 -51 270257188042183\
+    68;-33572875115903 -50 27025718804217920;40185735476625 -51 27025718804217864;9301881994673 -5\
+    0 27025718804217857;37514873196489 -51 27025718804217856;-1502841376109 -50 27025718802153472;\
+    11272860858985 -50 27025718802124800;1471783128073 -51 27025718802121216;26509761986921 -50 27\
+    025718802120768;9464519670261 -50 27025718802120712;-2945109053309 -51 27025718802120705;30193\
+    330984419 -51 27025718802120704;17992936053343 -50 27025718797959168;20107892093431 -50 270257\
+    18797930496;7784865929303 -49 27025718797926912;2979322144487 -48 27025718797926464;-284963828\
+    1239 -48 27025718797926408;-443409450603 -49 27025718797926401;-7926685666233 -50 270257187979\
+    26400;1327142685511 -47 27025718795862016;-9547882436843 -49 27025718795833344;-1978441234016\
+    7 -50 27025718795829760;231981599481 -47 27025718795829312;-51366121683 -46 27025718795829256;\
+    1263473117565 -48 27025718795829249;-12928666204689 -50 27025718795829248;-19001303058299 -51 \
+    27025718793764864;-14239615718077 -51 27025718793736192;-7314458708095 -50 27025718793732608;-\
+    3466722716897 -50 27025718793732160;-4977375623415 -51 27025718793732104;-29847169527057 -51 2\
+    7025718793732097;18122812701377 -50 27025718793732096;637031278159 -51 27025718791667712;-2693\
+    1304143577 -51 27025718791639040;-45234225998519 -51 27025718791635456;-2976530883127 -50 2702\
+    5718791635008;16301411429153 -50 27025718791634952;-6187985812283 -50 27025718791634945;-79161\
+    41379967 -49 27025718791634944;32785991847497 -50 27025718789570560;-29227777566517 -51 270257\
+    18789541888;6047770096861 -50 27025718789538304;44223648141727 -51 27025718789537856;941665251\
+    1157 -51 27025718789537800;11356388263731 -50 27025718789537793;-24071046049793 -51 2702571878\
+    9537792;-9572173435805 -51 27025718787473408;3564179973 -50 27025718787441152;-41691122323797 \
+    -51 27025718787440704;8712050318297 -51 27025718787440641;-68339726810467 -51 2702571878744064\
+    0;3760761567477 -51 27025718785376256;-47374655874303 -51 27025718785347584;14517741558597 -5\
+    1 27025718785344000;27709375243767 -51 27025718785343552;12041619504007 -51 27025718785343496;\
+    -5143287000503 -51 27025718785343489;9913595709311 -49 27025718785343488;-17533103043517 -51 2\
+    7025427218333696;22462846731199 -51 27025427218301440;-37340375157 -45 27025427218300992;43325\
+    95658587 -51 27025427218300936;-11953242056747 -50 27025427218300928;-6874411854047 -51 270254\
+    27212042240;3165897918029 -48 27025427212013568;38251887063807 -51 27025427212009984;-30334516\
+    15063 -50 27025427212009536;-965381725977 -48 27025427212009480;2700730496925 -51 270254272120\
+    09472;11153812510013 -50 27025427151224832;36170408520431 -51 27025427151196160;6372065638927 \
+    -49 27025427151192576;-25072884462583 -51 27025427151192128;-3088051661325 -48 270254271511920\
+    72;-23477220399819 -50 27025427151192064;1136200656865 -51 27025427149127680;8333557474987 -5\
+    0 27025427149095424;-6300857418173 -51 27025427149094976;-4454389671521 -50 27025427149094920;\
+    -25057954784815 -51 27025427149094912;4741322191017 -50 27025427144933376;1809512552791 -48 27\
+    025427144904704;-1963808487127 -50 27025427144901120;-30247583430099 -51 27025427144900672;-19\
+    27836477613 -51 27025427144900616;-2039135610181 -49 27025427144900608;13536719038781 -51 2702\
+    5427142836224;1567795722023 -49 27025427142807552;1313155072555 -51 27025427142803968;-1508616\
+    1006191 -50 27025427142803520;-1731117282697 -48 27025427142803464;-1421845926847 -51 27025427\
+    142803456;2342308506503 -51 27025427077824512;4804221595553 -51 27025427077795840;538382211902\
+    5 -51 27025427077792256;11174567420389 -51 27025427077791808;426923947449 -50 2702542707779175\
+    2;-7216042332651 -51 27025427077791744;15377091039009 -50 27025427075727360;624121638525 -48 2\
+    7025427075698688;-22770672102463 -51 27025427075695104;21364317028163 -51 27025427075694656;17\
+    76793346441 -48 27025427075694600;-2676791522975 -51 27025427075694592;-56279965039 -49 270254\
+    27073630208;-4199601134321 -51 27025427073597952;-2232164286993 -50 27025427073597504;14874250\
+    5915 -49 27025427073597448;6793873470233 -51 27025427073597440;2829693202175 -50 2702542701071\
+    5648;47084334867 -45 27025427010686976;1732486954233 -50 27025427010683392;-24500261717305 -5\
+    1 27025427010682944;4081920993891 -51 27025427010682888;-2548051644899 -49 27025427010682880;2\
+    218325785259 -48 27025427008618496;18808011230871 -50 27025427008589824;-8594908713203 -51 270\
+    25427008586240;1553377065643 -48 27025427008585792;-1711048689881 -49 27025427008585736;-10196\
+    423411561 -51 27025427008585728;-5896923710715 -50 27025427006521344;-6213403023327 -51 270254\
+    27006489088;10360403748943 -51 27025427006488640;729350909891 -50 27025427006488584;-536425646\
+    4573 -51 27025427006488576;5920860866407 -48 27025426876497920;5241738367931 -51 2702542687646\
+    9248;9677970812327 -50 27025426876465664;8385829978843 -50 27025426876465216;-44074097385071 -\
+    51 27025426876465160;-15043049898137 -51 27025426876465152;-27452737002669 -51 270254268744007\
+    68;-1691162313579 -49 27025426874372096;35149947391523 -51 27025426874368512;-10542014393477 -\
+    50 27025426874368064;-29194422135 -44 27025426874368008;-4291463739175 -48 27025426874368000;-\
+    12083125805953 -50 27025426872303616;8674990005803 -51 27025426872271360;-4178952348723 -50 27\
+    025426872270912;8424204319251 -51 27025426872270856;28152650721695 -51 27025426872270848;98918\
+    26090883 -50 27025426870206464;62945401763 -51 27025426870174208;-54198827591 -49 270254268701\
+    73760;-303795157325 -51 27025426870173704;44289761189 -43 27025426870173696;639770115971 -50 2\
+    7025426866012160;-14889961918041 -51 27025426865979904;2127792223413 -50 27025426865979456;-20\
+    412630403123 -51 27025426865979400;-24546261856153 -51 27025426865979392;17135960113733 -51 27\
+    025426748571648;-3738409020255 -50 27025426748542976;-23614193518577 -51 27025426748539392;-99\
+    80829725657 -51 27025426748538944;1288453320531 -51 27025426748538888;1987932113787 -49 270254\
+    26748538880;22771562936039 -50 27025426746474496;5299617084943 -51 27025426746445824;197475610\
+    4337 -50 27025426746442240;-1944879832097 -51 27025426746441792;244884175753 -44 2702542674644\
+    1736;27128473320967 -51 27025426746441728;17359957853569 -50 27025426742280192;-143872092111 -\
+    50 27025426742251520;4195443232999 -49 27025426742247936;16217038865611 -50 27025426742247488;\
+    -3847214468089 -50 27025426742247432;-620367913617 -51 27025426742247424;-787858590479 -47 270\
+    25426740183040;-489387967969 -48 27025426740154368;-8652711034565 -51 27025426740150784;747458\
+    8605 -41 27025426740150336;-3570297297845 -49 27025426740150280;-11387715747041 -50 2702542674\
+    0150272;-543769132315 -48 27025426738085888;18272183920459 -51 27025426738057216;-637549560703\
+    5 -51 27025426738053632;-3077873271199 -49 27025426738053184;11734002399655 -51 27025426738053\
+    128;12073182825335 -50 27025426738053120;-160095808895 -44 27025426735988736;-5235461072277 -5\
+    1 27025426735960064;2314724664101 -49 27025426735956480;-5787941598489 -49 27025426735956032;-\
+    10836512245135 -51 27025426735955976;10004497000845 -51 27025426735955968;-9016912267657 -51 2\
+    7025426731794432;-32963731780799 -51 27025426731765760;7262073400143 -50 27025426731762176;-24\
+    655741025533 -51 27025426731761728;-1371413492101 -50 27025426731761672;-28865697206029 -51 27\
+    025426731761664;4192296486303 -49 27025426729697280;-31166640805017 -51 27025426729665024;-490\
+    0222461397 -50 27025426729664576;-4036459871723 -51 27025426729664520;-7563143820539 -51 27025\
+    426729664512;-6540300102343 -49 27025426727600128;-6036796983913 -50 27025426727571456;1927596\
+    7471377 -51 27025426727567872;-817256019367 -47 27025426727567424;-5688528992493 -50 270254267\
+    27567368;-2146430642033 -47 27025426727567360;3341799654371 -49 27023795262853120;151192198871\
+    9 -51 27023795262849088;-547967057257 -49 27023795262849025;-10250287964089 -51 27023795262849\
+    024;424555972803 -46 27023794860228608;-6630527969095 -51 27023794860199936;-3572367386049 -5\
+    1 27023794860195904;-6651848557617 -51 27023794860195848;-23387985544463 -51 27023794860195841;\
+    -3868496990743 -48 27023794860195840;10743542784451 -51 27023794858102784;4200724743251 -51 2\
+    7023794858098752;-15113990215385 -51 27023794858098689;-913481685945 -48 27023794858098688;-26\
+    660625622735 -51 27023794856005632;1662270711525 -49 27023794856001600;6179005074835 -51 27023\
+    794856001544;1992776272875 -50 27023794856001536;1647091618557 -51 27023794849742848;-21962255\
+    623241 -51 27023794849714176;35324246077313 -51 27023794849710144;10496357560605 -50 270237948\
+    49710081;31680547847 -50 27023794849710080;-27559788674255 -51 27023794847645696;2221879783202\
+    9 -51 27023794847617024;3814104915561 -51 27023794847612992;-7613100952265 -51 270237948476129\
+    36;-14197021380087 -50 27023794847612928;-14470164129277 -51 27023794726010880;-8877868779535 \
+    -51 27023794725982208;-5518931879705 -49 27023794725978624;-1342766488647 -48 2702379472597817\
+    6;-248682576713 -46 27023794725978113;-21445146870401 -50 27023794725978112;-10692541873005 -5\
+    0 27023794721816576;24197521218201 -50 27023794721787904;3660828410121 -50 27023794721784320;-\
+    8325230229583 -51 27023794721783872;-193119463781 -44 27023794721783816;-9566594652349 -50 270\
+    23794721783809;-21741631720155 -50 27023794721783808;7581429441813 -50 27023794719690752;69627\
+    37904943 -51 27023794719686720;-17301563560439 -51 27023794719686657;-758694180891 -45 2702379\
+    4719686656;-31795930610011 -51 27023794717593600;-2895970373275 -51 27023794717590016;-4800597\
+    921363 -50 27023794717589568;1806015231159 -49 27023794717589505;1894196221321 -50 27023794717\
+    589504;-12535449052415 -50 27023794713427968;4298412184669 -50 27023794713399296;574140684553\
+    1 -51 27023794713395712;7157829480479 -49 27023794713395264;3504872062609 -48 2702379471339520\
+    8;32266030668677 -51 27023794713395201;31434679132373 -51 27023794713395200;-7563048345869 -5\
+    0 27023794711330816;-21911571168807 -51 27023794711302144;42325200565061 -51 27023794711298112;\
+    -3144176524483 -49 27023794711298049;16190195103875 -51 27023794711298048;5378056200363 -50 2\
+    7023794709233664;-4841749565393 -51 27023794709204992;-20091210444931 -51 27023794709201408;-1\
+    8171168910321 -51 27023794709200960;21552988012423 -51 27023794709200897;-15205269601269 -51 2\
+    7023794709200896;358096008471 -50 27023794658873344;-16829481713523 -51 27023794658869312;-151\
+    3290907323 -51 27023794658869249;1175449650477 -50 27023794658869248;-24339795325765 -51 27023\
+    794646319104;10543936154291 -50 27023794646290432;-2055433221521 -48 27023794646286400;1610400\
+    6399985 -50 27023794646286344;-865395837285 -50 27023794646286337;1930780061149 -51 2702379464\
+    6286336;22234635681803 -51 27023794642124800;-2088000708639 -50 27023794642096128;544543145744\
+    9 -50 27023794642092544;-7468868557187 -51 27023794642092096;3499842256503 -51 270237946420920\
+    33;-7304636655359 -51 27023794642092032;4772626272823 -50 27023794639998976;9952674799439 -51 \
+    27023794639994944;414202470987 -50 27023794639994881;8752240202461 -51 27023794639994880;13244\
+    04807585 -48 27023245507067904;17947770018429 -51 27023245507039232;4708603421301 -50 27023245\
+    507035200;10530265538971 -50 27023245507035144;2416207574565 -49 27023245507035136;-1394790498\
+    441 -47 27023245372850176;-4210538904345 -50 27023245372821504;-359080916689 -45 2702324537281\
+    7472;-17081077310305 -50 27023245372817416;-40202869038127 -51 27023245372817408;475293474902\
+    9 -50 27023245368655872;1030291942597 -49 27023245368627200;3269918505297 -51 2702324536862316\
+    8;2236580113657 -49 27023245368623112;-9600210174353 -51 27023245368623104;-1926548257789 -50 \
+    27023245238632448;-18401648400711 -51 27023245238603776;-12918711595525 -50 27023245238600192;\
+    8114999116813 -50 27023245238599744;7103981857735 -51 27023245238599688;6512899049299 -50 2702\
+    3245238599680;6137524120309 -51 27023245234438144;6067133497775 -50 27023245234409472;16026576\
+    47765 -50 27023245234405888;52058255091471 -51 27023245234405440;468937555613 -44 270232452344\
+    05384;-9027497101073 -50 27023245234405376;-6993770215269 -51 27023245232340992;-1853606118538\
+    9 -51 27023245232312320;-5140673569185 -48 27023245232308288;17977794840169 -51 27023245232308\
+    232;-22513646421215 -50 27023245232308224;-1126563403537 -48 27023245230243840"
+theorem prefixPageLength : rows.length = 512 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 8467).take 512) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows).drop
+        275).take 512 := by
+  have h := PrefixCheck346350.more (PrefixCheck346350.two 275 512 (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.prefixPageLength
+      (by decide))
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 8275).take 58) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows.drop 83).take
+        58 := by
+  have h := PrefixCheck346350.one 83 58 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.prefixPageLength (by
+      decide)
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 570
+    (certificateNumeral% "624502325273702812286708908416383796273872953981236484889083226745469\
+    4220844605710155978575864731201828902653861900965650970781333202912004802560")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 8467).take 512)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 8275).take 58)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice025
+end
+
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice026
+
+
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms := packedPatterns% "-22425128276349 -51 27023245230215168;-15\
+    256943574869 -51 27023245230211584;7989868251553 -51 27023245230211136;-2730419214469 -51 2702\
+    3245230211080;-526521849091 -47 27023245230211072;-6464872516599 -51 27023245171523584;6817867\
+    68517 -47 27023245171494912;-12527384993775 -51 27023245171490880;1407769907081 -49 2702324517\
+    1490824;2453068952737 -51 27023245171490816;-16210626837489 -51 27023245167329280;502919106782\
+    3 -50 27023245167300608;6065318303139 -51 27023245167296576;2691706145401 -51 2702324516729652\
+    0;-2155419332779 -49 27023245167296512;5544613767889 -50 27023245163134976;-1968673511201 -49 \
+    27023245163106304;-2006412764437 -50 27023245163102720;-7891996650985 -51 27023245163102272;54\
+    87786080899 -49 27023245163102216;-30360881192067 -51 27023245163102208;-4110441631867 -49 270\
+    23245104414720;23195163498387 -51 27023245104386048;-21892986003427 -51 27023245104382016;8063\
+    03358113 -49 27023245104381960;-4699463603877 -49 27023245104381952;10214440687275 -49 2702324\
+    5100220416;2460675939707 -48 27023245100191744;4455595436069 -51 27023245100187712;-5841693462\
+    21 -46 27023245100187656;-3220233967259 -51 27023245100187648;-5685390828173 -50 2702324509602\
+    6112;7158601336833 -49 27023245095997440;19620955941403 -51 27023245095993856;6147750457915 -5\
+    1 27023245095993408;-201111016521 -46 27023245095993352;7374756881511 -50 27023245095993344;-1\
+    0235982473941 -51 27023245093928960;7231683633169 -50 27023245093900288;5243630990631 -51 2702\
+    3245093896256;-6277642178665 -50 27023245093896200;-358505115677 -48 27023245093896192;-208373\
+    117889 -49 27023245091831808;-6856791384239 -51 27023245091803136;-8133719911493 -51 270232450\
+    91799104;5846194284009 -51 27023245091799048;1384786212253 -50 27023245091799040;174270641385\
+    5 -49 27023244970196992;-12366235257271 -49 27023244970168320;3893924671545 -50 27023244970164\
+    736;-461928469015 -47 27023244970164288;-56954989664701 -51 27023244970164232;-22170769572639 \
+    -50 27023244970164224;-23873047187409 -50 27023244966002688;35160727660183 -51 270232449659740\
+    16;3416929249903 -51 27023244965970432;-1362045704595 -51 27023244965969984;-13755090147071 -5\
+    1 27023244965969928;6171988359 -45 27023244965969920;4863272822765 -50 27023244963905536;14368\
+    55787469 -48 27023244963876864;30900450618773 -51 27023244963873280;2966418519827 -50 27023244\
+    963872832;-241408599425 -46 27023244963872776;54428757703049 -51 27023244963872768;-8154729026\
+    827 -50 27023244961808384;-2953115620515 -51 27023244961779712;837570451131 -46 27023244961776\
+    128;-12696125317847 -50 27023244961775680;-3869082800063 -51 27023244961775624;-1137226693232\
+    9 -50 27023244961775616;481615205641 -50 27023244959711232;471211439637 -50 27023244959682560;\
+    -4044288583587 -51 27023244959678976;5929251892767 -50 27023244959678528;-25212346810835 -51 2\
+    7023244959678472;14859089006869 -51 27023244959678464;-13906508495015 -51 27023244957614080;88\
+    40738707089 -50 27023244957585408;-21598925602605 -51 27023244957581824;16125079394279 -51 270\
+    23244957581376;-35165290020611 -51 27023244957581320;3181703838623 -50 27023244957581312;18413\
+    607966139 -51 27023244955516928;5597981957759 -51 27023244955488256;14523171327543 -49 2702324\
+    4955484224;-10709174197245 -50 27023244955484168;26316891210547 -51 27023244955484160;-1560125\
+    514961 -50 27023244953419776;11832399879675 -50 27023244953391104;257696230791 -45 27023244953\
+    387520;-4234804288047 -51 27023244953387072;-1379558012069 -48 27023244953387016;3358749553522\
+    1 -51 27023244953387008;23179311313633 -51 27023244903088128;1486975815923 -51 270232449030594\
+    56;11840017911 -43 27023244903055424;-1429442353845 -49 27023244903055368;965266552283 -49 270\
+    23244903055360;-3216086596559 -50 27023244898893824;-3084150853043 -49 27023244898865152;29732\
+    27124597 -51 27023244898861120;1962935750061 -51 27023244898861064;-10684212795555 -50 2702324\
+    4898861056;-14407647523277 -50 27023244894699520;2853247465585 -48 27023244894670848;418481778\
+    9753 -50 27023244894667264;-5440458248221 -51 27023244894666816;-38555182686807 -51 2702324489\
+    4666760;5979802659063 -49 27023244894666752;1682254314411 -50 27023244892602368;-586767066133\
+    5 -51 27023244892573696;5277252784377 -50 27023244892569664;1944137382003 -49 2702324489256960\
+    8;18507513381 -44 27023244892569600;715025491807 -50 27023244890505216;-19192092218359 -51 270\
+    23244890476544;748586196015 -47 27023244890472512;-4609702885485 -50 27023244890472456;-833313\
+    3754217 -50 27023244890472448;8569080159923 -51 27023244886310912;-21357771501175 -51 27023244\
+    886282240;-23189914602135 -51 27023244886278656;-11132672121133 -50 27023244886278208;93611567\
+    69445 -50 27023244886278152;-43446311612755 -51 27023244886278144;3557650691255 -50 2702324488\
+    4213760;-63484781313 -47 27023244884185088;9787516920741 -51 27023244884181056;9583793045497 -\
+    51 27023244884181000;-10333854132581 -51 27023244884180992;-3079880898521 -50 2251854622962944\
+    0;30235703717189 -51 22518546229625856;-26208420911499 -51 22518546229625352;273005379845 -45 \
+    22518546229625345;758304001143 -51 22518546229625344;767291164467 -49 22518546229624904;987211\
+    09699365 -52 22518546229624848;-931053129423 -51 22518546229624841;5805963109449 -49 225185462\
+    29624840;52829197922223 -52 22518546229624834;2841602804237 -48 22518546229624833;174232126105\
+    73 -51 22518546229624832;5050635711875 -50 22518545961197568;9136858002319 -50 225185459611939\
+    84;-1384290061923 -51 22518545961193480;-7826431891297 -48 22518545961193473;-11884998041731 -\
+    50 22518545961193472;-4972815778991 -50 22518545961190400;-3492370814891 -51 22518545961189896;\
+    2118641321269 -50 22518545961189889;-15579556437111 -50 22518545961189888;-44587313485863 -5\
+    1 22518545961189448;-33992063576123 -51 22518545961189392;20661889109327 -51 22518545961189385;\
+    -40566414832715 -51 22518545961189384;2812889897745 -51 22518545961189378;1731911043993 -47 2\
+    2518545961189377;6161986609843 -50 22518545961189376;-13588739834043 -51 22518545959096832;151\
+    46186862845 -51 22518545959093248;3917899332621 -51 22518545959092744;-1826982353323 -48 22518\
+    545959092737;-23243481074951 -51 22518545959092736;23296469232993 -51 22518545959092296;-34879\
+    0762179 -49 22518545959092240;6182353490371 -51 22518545959092233;328061424279 -51 22518545959\
+    092232;-33537336656279 -51 22518545959092226;1583287559101 -51 22518545959092225;441849578945\
+    3 -50 22518545959092224;61723365690041 -52 22518545952808960;1064756754797 -49 225185459528053\
+    76;-3967962224887 -51 22518545952804872;5089170226981 -51 22518545952804865;3026280243775 -50 \
+    22518545952804864;12995175050325 -49 22518545952801792;-14114348302153 -51 22518545952801288;-\
+    30999338781671 -51 22518545952801281;-26650835925871 -51 22518545952801280;-38326244853 -47 22\
+    518545952800840;119988946421473 -52 22518545952800784;-14267325787501 -50 22518545952800777;11\
+    106734724015 -51 22518545952800776;14028204294235 -49 22518545952800770;18920674788201 -51 225\
+    18545952800769;60839478645295 -52 22518545952800768;1560999893509 -50 22518545826979840;-42206\
+    54745849 -49 22518545826976256;9904367791283 -50 22518545826975808;19203342417099 -51 22518545\
+    826975752;-10761884715985 -50 22518545826975745;52609394573057 -51 22518545826975744;-11537825\
+    145993 -51 22518545826972672;-5274939147627 -51 22518545826972224;2295704575903 -48 2251854582\
+    6972168;-48617935975169 -51 22518545826972161;-937571744173 -46 22518545826972160;-66609103901\
+    55 -50 22518545826971776;-16528725635375 -51 22518545826971720;3691567225923 -49 2251854582697\
+    1713;1312079905519 -46 22518545826971712;1284834563961 -48 22518545826971664;-5590013254607 -5\
+    1 22518545826971657;-17453727875153 -51 22518545826971656;-14494907223421 -50 2251854582697165\
+    0;1677350656327 -48 22518545826971649;31033801305155 -51 22518545826971648;-17370790159303 -5\
+    0 22518545824882688;9929238295729 -49 22518545824879104;-86434833969131 -51 22518545824878656;\
+    14278234846757 -51 22518545824878600;28838533356307 -51 22518545824878593;-1059160881091 -48 2\
+    2518545824878592;-1569536746427 -47 22518545824875520;-8718318307579 -51 22518545824875072;159\
+    6119453763 -50 22518545824875016;-32743771347713 -50 22518545824875009;-54579924025137 -51 225\
+    18545824875008;-4793692653459 -50 22518545824874624;3209631462405 -49 22518545824874568;221807\
+    9729285 -48 22518545824874561;3916259539999 -51 22518545824874560;-28073025249091 -51 22518545\
+    824874512;-50933179109219 -51 22518545824874505;-41639489865955 -50 22518545824874504;-2671522\
+    011139 -49 22518545824874498;12839043634291 -50 22518545824874497;-12518862848237 -50 22518545\
+    824874496;8645109629943 -50 22518545822781952;-20636488746863 -51 22518545822778368;4133426264\
+    9315 -51 22518545822777920;-25790982998293 -50 22518545822777864;-1703840100535 -49 2251854582\
+    2777857;-1105208513785 -47 22518545822777856;-262830162851 -46 22518545822777416;-130376034582\
+    23 -50 22518545822777360;-4642092121695 -48 22518545822777353;2107877465217 -49 22518545822777\
+    352;-1389557493457 -51 22518545822777346;-22043615133687 -51 22518545822777345;-4274672121075\
+    9 -51 22518545822777344;808526830531 -49 22518545820684800;3914888749741 -50 22518545820681216;\
+    -4182578430501 -51 22518545820680768;5715561142279 -50 22518545820680712;2263848550917 -49 22\
+    518545820680705;592650457889 -48 22518545820680704;1125759235535 -49 22518545820680320;1571437\
+    0469817 -51 22518545820680264;1767609214735 -51 22518545820680257;-3445478018181 -51 225185458\
+    20680256;-10914235425863 -51 22518545820680208;-3077712847959 -49 22518545820680201;-493898493\
+    14473 -51 22518545820680200;456134230577 -50 22518545820680194;-4947715412781 -51 225185458206\
+    80193;-38218400354381 -51 22518545820680192;16830486542297 -51 22518545818591232;589985702223 \
+    -46 22518545818587648;-4444800727769 -51 22518545818587200;-11766711424041 -51 225185458185871\
+    44;2506899869273 -48 22518545818587137;6331064577997 -49 22518545818587136;-1181512960489 -49 \
+    22518545818584064;-669011804199 -46 22518545818583616;-4870725940173 -51 22518545818583560;818\
+    3749478119 -51 22518545818583553;-16084391960077 -51 22518545818583552;17244188618955 -51 2251\
+    8545818583168;-12532094875189 -50 22518545818583112;-1547588698079 -49 22518545818583105;12315\
+    95632377 -47 22518545818583104;7705293127803 -51 22518545818583056;5970567828539 -48 225185458\
+    18583049;4720254146205 -48 22518545818583048;39169837266507 -51 22518545818583042;121465314628\
+    31 -51 22518545818583041;18848703601871 -50 22518545818583040;276236049469 -50 225185458164940\
+    80;-2467518355073 -48 22518545816490496;12544951869865 -51 22518545816489992;-8115953514299 -5\
+    1 22518545816489985;2824514678213 -50 22518545816489984;10856296531239 -51 22518545816486912;2\
+    6480326508399 -51 22518545816486408;-11998741067737 -51 22518545816486401;-1990307715133 -50 2\
+    2518545816486400;-202970715815 -49 22518545816485960;-4079398902211 -51 22518545816485904;8861\
+    184909135 -50 22518545816485897;66078414296907 -51 22518545816485896;-4746111816915 -50 225185\
+    45816485890;-5251789727031 -49 22518545816485889;-91263924205 -51 22518545816485888;7466993793\
+    2825 -51 22518545814396928;-12049977066125 -51 22518545814393344;16570115515649 -51 2251854581\
+    4392896;1233655990713 -48 22518545814392840;15392286535801 -51 22518545814392833;555451460760\
+    3 -51 22518545814392832;79970073064489 -51 22518545814389760;1841286192237 -50 225185458143893\
+    12;5833778434173 -51 22518545814389256;-4448654821779 -51 22518545814389249;20887602308915 -5\
+    1 22518545814389248;19109814039679 -49 22518545814388864;-12379515837135 -51 22518545814388808;\
+    -5122842872213 -49 22518545814388801;6876516541007 -50 22518545814388800;61165580541703 -51 2\
+    2518545814388752;13158924866063 -51 22518545814388745;18562725590659 -51 22518545814388744;649\
+    43390541069 -51 22518545814388738;12786292337273 -51 22518545814388737;256326579608841 -52 225\
+    18545814388736;5866641261745 -50 22518545759867392;-3102214036475 -49 22518545759863808;245878\
+    82179171 -51 22518545759863304;209593874841 -49 22518545759863297;15464693251287 -51 225185457\
+    59863296;-389127231355 -51 22518545759862856;535841108393 -48 22518545759862800;7231707527349 \
+    -50 22518545759862793;-6422511526637 -50 22518545759862792;-12920861457427 -51 225185457598627\
+    86;575199427185 -49 22518545759862785;-15654345451783 -51 22518545759862784;-14592166049589 -5\
+    1 22518545751482368;-3162269872101 -49 22518545751478784;-57435824386189 -51 22518545751478280;\
+    3985282267193 -49 22518545751478273;373744035749 -51 22518545751478272;-2609546617425 -51 225\
+    18545751475200;21901092543 -43 22518545751474696;-4397025865113 -50 22518545751474689;15240780\
+    706663 -50 22518545751474688;-3988774813083 -48 22518545751474248;-2607836750833 -48 225185457\
+    51474192;-6670112782693 -51 22518545751474185;14461653966647 -51 22518545751474184;-1040974086\
+    1535 -51 22518545751474178;-23041810569771 -51 22518545751474177;-1905161143247 -49 2251854575\
+    1474176;-7250722927367 -50 22518545747288064;6928668684425 -51 22518545747284480;-124619920470\
+    27 -51 22518545747284032;-18391275797927 -51 22518545747283976;-9777483078575 -50 225185457472\
+    83969;-10539673831447 -49 22518545747283968;-6542397543689 -50 22518545747280896;-579248023461\
+    1 -51 22518545747280448;5736107406561 -48 22518545747280392;3359264497209 -47 2251854574728038\
+    5;3961601540071 -48 22518545747280384;585387943775 -51 22518545747280000;5710713776693 -51 225\
+    18545747279944;8782578945499 -50 22518545747279937;-8000753305537 -49 22518545747279936;-22689\
+    40976557 -50 22518545747279888;-1614492967433 -49 22518545747279881;-9376915915645 -51 2251854\
+    5747279880;4690125090511 -51 22518545747279874;261229648747 -45 22518545747279873;-34485397934\
+    203 -51 22518545747279872;-2731409262035 -51 22518545745187328;74081826503753 -52 225185457451\
+    83744;37464472747747 -51 22518545745183240;3791329122229 -50 22518545745183233;-1115202282282\
+    9 -50 22518545745183232;4904411742069 -51 22518545745182792;62000783792631 -52 225185457451827\
+    36;8571366993973 -50 22518545745182729;-10026064710641 -51 22518545745182728;2448606263485 -4\
+    8 22518545745182722;-1802561703041 -49 22518545745182721;63297520303749 -52 22518545745182720"
+theorem prefixPageLength : rows.length = 377 := by decide +kernel
+
+private theorem leftWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 8979).take 362) =
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.rows ++
+        EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.rows).drop
+        275).take 362 := by
+  have h := PrefixCheck346350.two 275 362 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.prefixPageLength
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.prefixPageLength
+      (by decide)
+  exact PrefixCheck346350.finish h
+
+private theorem rightWindow :
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 8333).take 15) =
+      (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.rows.drop
+        141).take 15 := by
+  have h := PrefixCheck346350.one 141 15 (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.prefixPageLength (by
+      decide)
+  exact PrefixCheck346350.finish h
+
+theorem checked : ReplayPlan346350.merge 377
+    (certificateNumeral% "148059671863365014469231698236655566620802816859265980338792791602118\
+    2314188846756396529005811107742242637567297171033371726696742357664573535414945715722762\
+    268006837591214151594362316319003347371115021510980761518998267363328")
+    ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 8979).take 362)
+      ((EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 8333).take 15)
+      = rows := by
+  rw [leftWindow, rightWindow]
+  checked_rfl
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice026
+end
+end
+end
+
+/- EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000 -/
+section
+section
+namespace EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000
+
+
+
+/-- The weighted input terms for this certificate computation. -/
+noncomputable def source : ReplayTerms :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.source ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.source
+/-- The successive input slice sizes used by this coefficient collection stage. -/
+noncomputable def schedule : List (ℕ × ℕ × ℕ) := [(0, 512, 0), (0, 512, 0), (0, 512, 0), (0,
+    512, 0), (0, 512, 0), (64, 512,
+    (certificateNumeral% "119846208990821060515287012719268315574355700419108549766835940843516\
+    2783348276929797936110408957037777378512857286872852810540939137253523636734887618970400\
+    2555114643007609500511796674134308288733259307339033548450252328233616644063160066272448\
+    1095307517664358807011580352031659397465377727058026116903425365")
+    ), (462, 512,
+    (certificateNumeral% "119845983974013551399149613550008012974151580701143313353562490917573\
+    5594299465725185532613099454727179498691250329495522783598899091010862759491314168536094\
+    0679875329680252114721751989103663739686660725521633320698619154951587326304028411264822\
+    7281533185756693569366310694465033323395040663447760979152775850")
+    ), (496, 509,
+    (certificateNumeral% "119846208990821060515287012719268315574531798596153771515618264171526\
+    4479000704792134375776311685514102939249483306711869261729258163360843768498297690679220\
+    5717241393665780082470079558585669341983099793105208297505379524591543007427976612637709\
+    7336669922953060067541622907545032120277480551003315087711316650")
+    ), (402, 508,
+    (certificateNumeral% "119846208990821060515287012719079231596708187265129847962289231163261\
+    7014202602830634859478613272332170268670151089209361292117494241076442782763479847608709\
+    0728558983023205714018822423214196223040790643337439949582402708325471874862179256066641\
+    5100475758880120794229607579374170453578375677568944015565040298")
+    ), (461, 442,
+    (certificateNumeral% "119846208990821060515131768142678196348851988291160364417718359206156\
+    4876688136170986089234618583311458486708160252868755027251412006415688525144239736744358\
+    5187825399237398287035061222977387881280745840161056419750959815807985117453984926210542\
+    1256817668022921045704380547381783835713270772704764049205406378")
+    ), (351, 364,
+    (certificateNumeral% "812109500949999923362781865656263190067409303232840636853093701682125\
+    2869773376587042890295237039359132886775327522652385192883743730816287080714917448995187\
+    2932750607780522480847155454824854358831050514249374803290245610465462553641603931064057\
+    3367727004223856036731681037746730431064746")
+    ), (413, 370,
+    (certificateNumeral% "119467580709385719847356483784732591049518857813953681500251739310848\
+    2270308125438126267736096947882956770859939865169435391731646457822849438669958984733427\
+    1213676948000194715133158171104295291052074713236915484526508278814212364591328061421243\
+    6938657465383723089753928562625034963798892003783427264473989120")
+    ), (467, 253,
+    (certificateNumeral% "119846208990821060515287009621316422912483751100190393863686234998634\
+    6031312267824811558223763671852935837454273044713958136468713237173313592804873058081257\
+    5529673770560267444442071926904689098225030303349822375139227661514756676462180329315881\
+    7338626903839922947513011632931563891504149095993175091379350178")
+    ), (498, 325,
+    (certificateNumeral% "119846208990821060515287012719268315574531798595169746269834012593200\
+    2068917749136523647412150562879055966391672296387733149725490364145085033207272517813552\
+    4157129163640528516923853017645633083316535788173939437358253784396647935744080383814473\
+    2037167204609825207092229448821154053797582743954103967853226666")
+    ), (477, 388,
+    (certificateNumeral% "114228417944294573678057515866967168868747376725035353708362356085258\
+    6528030534098802937718311785380461379891287905336002583942244579312016514370660507004248\
+    7553262308302437374239023922114901310177946611405322381620564939168417692635353630390409\
+    3617309283794877475387771431524510465039236028510077955498224298")
+    ), (373, 302,
+    (certificateNumeral% "446451700956123254221559023849548146120607594304305892276417368818376\
+    0230438973139022084053877830974141143741260778155949781056556390667774970281325999602960\
+    7352080201818934103116513498057133012713703263615383936255032233932792582068347454314055\
+    7343553372403588095372804013234761235100712066532158120")
+    ), (385, 179,
+    (certificateNumeral% "119758345264103777666045949734581513680067907741009623100452073411854\
+    1185087637150411764009606800142530447271538012983357411102374569908198497545695333902797\
+    1697516891816926485363715902765587825400879933211603397677148602034304722652907058414421\
+    3421848131695025896440503363485552437634719458724177002050355200")
+    ), (512, 339,
+    (certificateNumeral% "119846208990821033904082885589670826822895624771967565698198274474058\
+    0316590730444756954560007416206748175610503273263473985360306896252873608372473327357001\
+    0637554215388422538100106490620726086622920717656391081004207573540183438442316089153932\
+    4457111254700868772282281282102018065029827261733081597423559338")
+    ), (512, 34, 3148244321912559905450), (355, 177,
+    (certificateNumeral% "207900032243199980380872157608004017298692839628684603220604831281510\
+    7989339627951755369283943864886522759371875621989579257803805008822422570387772342958197\
+    5757920295372672914424797111601341309811893093275836281240856460448908387104067998987858\
+    6591201886401724858224042726633533065123594240")
+    ), (492, 125,
+    (certificateNumeral% "698630863816282706709297024803407404220737882168352413392170627280121\
+    8690570925318036466763831595376095449620968397858932603476972204944134866740473760475523\
+    8101583196867222209158592559066338790253373817066277572602784736584292611849092399258979\
+    579398845674838556672")
+    ), (474, 38,
+    (certificateNumeral% "702395332647331904171336752873828473002398343395370135616498088568279\
+    5488313672826108509520373281899611383562362743448055486427394839989023113214964135617022\
+    2278954884425267543581933063318204291246146447967720969447828843037546186123775143585113\
+    7162653490738468715720148299830390973368242273314796017287168")
+    ), (416, 129,
+    (certificateNumeral% "351133371883013544816808680371414205344398635197339821385586850817583\
+    8450382312976202937324690121791790524103026141107182915298663100467299248133894744640666\
+    5512843015990609567461895812534819249753811636322682173079528536017677365267562561113703\
+    77475096488952278233252627711480122079717058432521289898934276")
+    ), (428, 108,
+    (certificateNumeral% "175598872442375255266247100575569784852573729191861285789963330874969\
+    3703123491272992063588667016871198326847467586246780193206544317072683950865951580573385\
+    2929142808116134796720041761116894845930483022085510176586756517215434441422838289366271\
+    9616624524843979026071821920899397753219019835021482692706624")
+    ), (429, 101,
+    (certificateNumeral% "224766556677178567814365723556510036943928675266141922864216120293649\
+    2304142097050425104830430019767032926263902407415363530661874570174134124151002708668974\
+    2714301895550849318213096401890856127484191872829342841631786930989706239895151261648938\
+    306810984023825672406318392869028722139191854432701190875660292")
+    ), (512, 58,
+    (certificateNumeral% "624502325273702812286708908416383796273872953981236484889083226745469\
+    4220844605710155978575864731201828902653861900965650970781333202912004802560")
+    ), (362, 15,
+    (certificateNumeral% "148059671863365014469231698236655566620802816859265980338792791602118\
+    2314188846756396529005811107742242637567297171033371726696742357664573535414945715722762\
+    268006837591214151594362316319003347371115021510980761518998267363328"))]
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice000.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice001.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice002.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice003.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice004.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice005.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice006.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice007.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice008.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice009.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice010.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice011.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice012.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice013.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice014.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice015.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice016.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice017.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice018.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice019.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice020.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice021.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice022.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice023.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice024.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice025.rows ++
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice026.rows
+
+theorem rowsMatch : ReplayPlan346350.slices schedule
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows = rows := by
+  have leftEnd : EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows.drop 9341 =
+    [] := List.drop_eq_nil_of_le (le_of_eq (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice016.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice017.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000Slice018.prefixPageLength))
+  have rightEnd : EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows.drop 8348
+    = [] := List.drop_eq_nil_of_le (le_of_eq (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add (PrefixCheck346350.add
+    (PrefixCheck346350.add (PrefixCheck346350.add
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice000.prefixPageLength
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice001.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice002.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice003.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice004.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice005.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice006.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice007.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice008.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice009.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice010.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice011.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice012.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice013.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice014.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice015.prefixPageLength)
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001Slice016.prefixPageLength))
+  simp only [schedule, ReplayPlan346350.slices, List.drop_drop, List.drop_zero, List.take_zero,
+    Nat.reduceAdd,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice000.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice001.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice002.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice003.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice004.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice005.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice006.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice007.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice008.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice009.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice010.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice011.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice012.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice013.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice014.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice015.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice016.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice017.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice018.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice019.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice020.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice021.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice022.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice023.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice024.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice025.checked,
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000Slice026.checked, leftEnd,
+    rightEnd, List.append_nil, List.append_assoc, rows]
+
+theorem checked : ReplayCoefficientsEq source rows :=
+  (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.checked.append
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.checked).trans
+    (ReplayPlan346350.sliceCoefficients _
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows rows rowsMatch)
+
+theorem keysMatch : ReplaySameKeys source rows :=
+  (EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.keysMatch.append
+    EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.keysMatch).trans
+    (ReplayPlan346350.sliceKeys _
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0000.rows
+      EN.Certificate.ReplayResidualRows.Block347UpperMerge06Part0001.rows rows rowsMatch)
+
+
+
+end EN.Certificate.ReplayResidualRows.Block347UpperMerge07Part0000
+end
+end
