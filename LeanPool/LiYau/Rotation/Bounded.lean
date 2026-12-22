@@ -56,7 +56,7 @@ theorem Split.promote (h : Split A S D) {v : E} (j : D v ∈ bounded S)
   let : IsClosed (U : Set E) := U.isClosed_of_finiteDimensional
   obtain ⟨P,r⟩ := (U.mkQ.comp W.subtype).exists_leftInverse_of_injective
     (LinearMap.ker_eq_bot'.mpr (fun z hz => Subtype.ext
-      (Submodule.disjoint_def.mp d.disjoint z ((Submodule.Quotient.mk_eq_zero U).mp hz) z.2)))
+      (Submodule.disjoint_def.mp d.disjoint z ((Submodule.Quotient.mk_eq_zero U).mp hz) z.property)))
   let Q := P.toContinuousLinearMap
   refine U.add_mem i ?_
   refine ⟨‖Q‖*C,fun t => ?_⟩

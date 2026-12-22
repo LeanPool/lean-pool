@@ -71,7 +71,7 @@ theorem continuous_of_essential_oscillation {U : Set Y} {f : Y → ℝ}
     obtain ⟨r,hr,hs⟩ := Metric.isOpen_iff.mp hv x hxv
     exact ⟨r,hr,fun y _ hy => hg' y (hs hy)⟩
   have close (ε : ℝ) (he : 0 < ε) : ∀ᵐ y ∂m.restrict U, dist (f y) (g y) < ε := by
-    choose V hv hxv _ ha using fun x : U => localBound x x.2 ε he
+    choose V hv hxv _ ha using fun x : U => localBound x x.property ε he
     obtain ⟨t,ht,heq⟩ := TopologicalSpace.isOpen_iUnion_countable V hv
     have hs : U ⊆ ⋃ i ∈ t, V i := by
       rw [heq]

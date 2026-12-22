@@ -70,12 +70,12 @@ theorem continue_lift (p : 0 ≤ t) (m : 0 ≤ M) (c : ContinuousOn γ (Icc 0 t)
   have a : IsCompact A := by
     let : CompactSpace S := isCompact_iff_compactSpace.mp k
     have j : Continuous (fun z : S => γ z.val.1) :=
-      c.comp_continuous (continuous_subtype_val.fst) (fun z => z.property.1)
+      c.comp_continuous (continuous_subtypeVal.fst) (fun z => z.property.1)
     have h : IsClosed {z : S | P z.val.2 = γ z.val.1 ∧ ‖z.val.2‖ ≤ ‖u‖ + M*z.val.1} :=
-      (isClosed_eq (l.comp continuous_subtype_val.snd) j).inter
-        (isClosed_le continuous_subtype_val.snd.norm (continuous_const.add
-          (continuous_const.mul continuous_subtype_val.fst)))
-    convert h.isCompact.image continuous_subtype_val using 1
+      (isClosed_eq (l.comp continuous_subtypeVal.snd) j).inter
+        (isClosed_le continuous_subtypeVal.snd.norm (continuous_const.add
+          (continuous_const.mul continuous_subtypeVal.fst)))
+    convert h.isCompact.image continuous_subtypeVal using 1
     ext z
     exact ⟨fun hz => ⟨⟨z,hz.1⟩,hz.2,rfl⟩,by rintro ⟨w,hw,rfl⟩;exact ⟨w.property,hw⟩⟩
   have j : (0,u) ∈ A :=

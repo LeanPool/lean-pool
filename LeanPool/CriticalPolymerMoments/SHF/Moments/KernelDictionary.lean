@@ -47,7 +47,7 @@ noncomputable def continuousMomentDiagramCoefficient
     (n k : ℕ) (ϑ h : ℝ) (x y : DeltaBose.Configuration n) : ℝ≥0∞ :=
   ∑ w : DeltaBose.CollisionWord n k,
     DeltaBose.diagramKernel (ϑ - Real.eulerMascheroniConstant)
-      (List.ofFn w.1) h x y
+      (List.ofFn w.val) h x y
 
 /-- The zero-collision diagram coefficient is exactly the free kernel. -/
 theorem continuousMomentDiagramCoefficient_zero

@@ -152,11 +152,11 @@ theorem rev_vol1
   have hlog : 0 ≤ Real.log c := Real.log_nonneg hc
   have hpow : c ^ (2 * k) ≤ c ^ 2 * Real.exp (4 * Real.log c * (R / s)) := by
     have e1 : c ^ (2 * k) = Real.exp (((2 * k : ℕ) : ℝ) * Real.log c) := by
-      rw [Real.exp_nat_mul, Real.exp_log hc0]
+      rw [Real.exp_natCast_mul, Real.exp_log hc0]
     have e2 : c ^ 2 * Real.exp (4 * Real.log c * (R / s)) =
         Real.exp ((2 * R / s + 1) * 2 * Real.log c) := by
       rw [show (2 * R / s + 1) * 2 * Real.log c = ((2 : ℕ) : ℝ) * Real.log c +
-          4 * Real.log c * (R / s) by push_cast; ring, Real.exp_add, Real.exp_nat_mul,
+          4 * Real.log c * (R / s) by push_cast; ring, Real.exp_add, Real.exp_natCast_mul,
         Real.exp_log hc0]
     rw [e1, e2]
     refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right ?_ hlog)
@@ -229,7 +229,7 @@ theorem rev_vol3 {R0 c : ℝ} (hc : 1 ≤ c)
     calc s = ε * s * (1 / ε) := by field_simp
       _ ≤ ε * s * 2 ^ k := this
   have hpow : c ^ k ≤ c * ε ^ (-Real.logb 2 c) := by
-    have e1 : c ^ k = Real.exp ((k : ℝ) * Real.log c) := by rw [Real.exp_nat_mul, Real.exp_log hc0]
+    have e1 : c ^ k = Real.exp ((k : ℝ) * Real.log c) := by rw [Real.exp_natCast_mul, Real.exp_log hc0]
     have e2 : c * ε ^ (-Real.logb 2 c) = Real.exp ((L + 1) * Real.log c) := by
       rw [Real.rpow_def_of_pos hε, hL, Real.logb, Real.logb, add_mul, one_mul, Real.exp_add,
         Real.exp_log hc0, mul_comm c]
@@ -322,7 +322,7 @@ theorem gauss_vol_cost
       have hreal : c ^ 2 * Real.exp (4 * Real.log c) * Real.exp (4 * Real.log c * (j + 1)) *
             Real.exp (-((j : ℝ) ^ 2 / C)) * (c ^ 2 * Real.exp (4 * Real.log c * (j + 1))) ≤
           D * Real.exp (-1) ^ j := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         have e : c ^ 2 * Real.exp (4 * Real.log c) * Real.exp (4 * Real.log c * (j + 1)) *
             Real.exp (-((j : ℝ) ^ 2 / C)) * (c ^ 2 * Real.exp (4 * Real.log c * (j + 1))) =
             c ^ 4 * Real.exp (4 * Real.log c + 4 * Real.log c * (j + 1) + -((j : ℝ) ^ 2 / C) +
