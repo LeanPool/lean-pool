@@ -1,13 +1,14 @@
 slug: c19-born
 title: Exact spin fractions from discrete charge and face intensities
-summary: For a positive time step, two spatially uniform transverse layers proportional to the same
-  nonzero polarization with positive signed turn preserve both spin fractions and positive phase charge
-  under free C19 evolution. Their fractions agree with periodic positive-frequency rest charges and
-  a separate face experiment using a prescribed single-site pulse and fixed phase references. In a
-  separate exchange-symmetric detector with equal input weights and two nonzero responses, deterministic
-  readouts that respect arm exchange produce no exclusive records. For any fixed deterministic reset
-  protocol an adversarial phase sequence can defeat convergence to equal frequencies. These are results
-  on weights and limitations of deterministic record rules.
+summary: For a positive time step, two spatially uniform transverse layers proportional to the
+  same nonzero polarization with positive signed turn preserve both spin fractions and positive
+  phase charge under free C19 evolution. Their fractions agree with periodic positive-frequency
+  rest charges and a separate face experiment using a prescribed single-site pulse and fixed phase
+  references. In a separate exchange-symmetric detector with positive equal central input weights,
+  omitting either input changes a receiver field coordinate at a different layer. Readouts that
+  respect arm exchange give no exclusive records. When the same deterministic binary readout sees
+  only the current history of each reset, an adversarial sequence of distinct unit phases can
+  defeat convergence to equal record frequencies.
 branch: mathematical physics
 entry_module: LeanPool.C19Born
 authors:
@@ -48,15 +49,16 @@ main_results:
   informal: A free history is exchange-symmetric on a pair of consecutive layers exactly when it is
     symmetric on both starting layers.
 - declaration: C19Born.Memory.two_contacts
-  informal: In the matched detector, two nonzero inputs cause distinct responses for sufficiently
-    small nonzero steps. Every deterministic readout that reverses labels on arm exchange gives no
-    exclusive records.
+  informal: In the matched detector, omitting either nonzero input changes a receiver field
+    coordinate at a different layer for sufficiently small nonzero steps. A deterministic readout
+    that reverses labels on arm exchange gives no exclusive records.
 - declaration: C19Born.Memory.equal_weights_no_wins
   informal: Positive equal input weights coexist with two responses and zero strict wins at all sampled
     times for the symmetric preparation and sufficiently small nonzero steps.
 - declaration: C19Born.no_universal_half
-  informal: For any fixed reset preparation and deterministic binary readout there exists a sequence
-    of distinct unit phases whose true-record frequency does not converge to one half.
+  informal: For a fixed reset preparation and a common deterministic binary readout of each trial’s
+    own history, some sequence of distinct unit phases makes the true-record frequency fail to
+    converge to one half.
 tags:
 - mathematical-physics
 - polarization

@@ -2,14 +2,15 @@
 version: v0.4
 project:
   name: Exact spin fractions from discrete charge and face intensities
-  description: For a positive time step, two spatially uniform transverse layers proportional to the
-    same nonzero polarization with positive signed turn preserve both spin fractions and positive
-    phase charge under free C19 evolution. Their fractions agree with periodic positive-frequency
-    rest charges and a separate face experiment using a prescribed single-site pulse and fixed phase
-    references. In a separate exchange-symmetric detector with equal input weights and two nonzero
-    responses, deterministic readouts that respect arm exchange produce no exclusive records. For
-    any fixed deterministic reset protocol an adversarial phase sequence can defeat convergence to
-    equal frequencies. These are results on weights and limitations of deterministic record rules.
+  description: For a positive time step, two spatially uniform transverse layers proportional to
+    the same nonzero polarization with positive signed turn preserve both spin fractions and
+    positive phase charge under free C19 evolution. Their fractions agree with periodic
+    positive-frequency rest charges and a separate face experiment using a prescribed single-site
+    pulse and fixed phase references. In a separate exchange-symmetric detector with positive
+    equal central input weights, omitting either input changes a receiver field coordinate at a
+    different layer. Readouts that respect arm exchange give no exclusive records. When the same
+    deterministic binary readout sees only the current history of each reset, an adversarial
+    sequence of distinct unit phases can defeat convergence to equal record frequencies.
   authors:
   - G. D. Partin
   license: MIT
