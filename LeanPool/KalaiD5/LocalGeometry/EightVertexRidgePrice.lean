@@ -96,7 +96,7 @@ private theorem two_mul_card_le_card_tetrahedra {Y : Set E}
 centrally symmetric five-polytope with centre `0` and at most sixteen facets has
 `e + 2g ≤ 2u - 3`, strictly when `g > 0`, with `e`, `g`, `u` the facet surplus, toric `g₂` and
 charge of `F` (the joint resource lemma, the case `e ≥ 4`). -/
-theorem CentralAt.joint_resource_of_four_le_facetSurplus [FiniteDimensional ℝ E] {X : Set E}
+theorem CentralAt.joint_resource_of_four_le_facetSurplus {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (hm : fv X 5 ≤ 16) {F : Face X} (hF : F.rank = 5)
     (h8 : (extremePoints ℝ (F : Set E)).ncard = 8)

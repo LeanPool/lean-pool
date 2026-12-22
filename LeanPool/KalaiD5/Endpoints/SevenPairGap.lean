@@ -78,6 +78,7 @@ private theorem facet_basics :
   omega
 
 include hX hfull hc h5 h14 hF in
+omit [FiniteDimensional ℝ E] in
 /-- **Seven local gap (a)**: a facet `F` of `X` has `5 ≤ f₀(F) ≤ 7`, and `F` is full if and
 only if `f₀(F) = 7`. The upper bound is `2 f₀(F) ≤ f₀(X)` (section facet (ii)); a facet
 with `f₀(F) = 7` is full (half vertices full); a full facet has `f₀(X) = 2 f₀(F)`
@@ -114,6 +115,7 @@ theorem noFullPyramid_of_faceCount_le_239 :
     omega
 
 include hX hfull hc h5 h14 hF hpyr in
+omit [FiniteDimensional ℝ E] in
 /-- A full facet `F` has seven vertices (by (a)), it is not a pyramid (the hypothesis `hpyr`), and
 every facet of `F` has at most five vertices (small facet edges (d)). -/
 private theorem seven_and_cap_of_isFullFacet (hfF : IsFullFacet F) :
@@ -125,6 +127,7 @@ private theorem seven_and_cap_of_isFullFacet (hfF : IsFullFacet F) :
   exact ⟨h7, hnp, fun G hG ↦ hFP.ncard_extremePoints_facet_le_five_of_seven h4 h7 hnp hG⟩
 
 include hX hfull hc h5 h14 hF hpyr in
+omit [FiniteDimensional ℝ E] in
 /-- **Seven local gap (b)**, equality form: `v ≤ u` for a facet `F` of `X`, and `v + 1 ≤ u`
 if `F` is full, assuming that no full facet of `X` is a pyramid. This is the sibling of
 `vertexSurplus_le_charge_of_ncard_eq_fourteen` with `s(X) ≤ 239` replaced by the only fact it
@@ -230,6 +233,7 @@ theorem vertexSurplus_add_toricG2_le_facetSurplus_of_ncard_eq_fourteen :
     hF (noFullPyramid_of_faceCount_le_239 hX hfull hc h5 h239)
 
 include hX hfull hc h5 h14 hF hpyr in
+omit [FiniteDimensional ℝ E] in
 /-- **Seven local gap (d)**, second clause, equality form: every facet of a full facet `F`
 of `X` has at most five vertices, assuming that no full facet of `X` is a pyramid. Sibling of
 `ncard_extremePoints_ridge_le_five_of_isFullFacet` with `s(X) ≤ 239` replaced by `hpyr`. `F` has

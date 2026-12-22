@@ -111,12 +111,12 @@ theorem evalMap_injective (hv : Submodule.span ℝ (Set.range v) = ⊤) :
 
 omit [Fintype ι] in
 /-- Part (a): if `v` spans `E`, then `dim L_v = dim E`. -/
-theorem finrank_rowSpace [FiniteDimensional ℝ E] (hv : Submodule.span ℝ (Set.range v) = ⊤) :
+theorem finrank_rowSpace (hv : Submodule.span ℝ (Set.range v) = ⊤) :
     finrank ℝ (rowSpace v) = finrank ℝ E := by
   rw [rowSpace, LinearMap.finrank_range_of_inj (evalMap_injective hv), Subspace.dual_finrank_eq]
 
 /-- Part (a): if `v` spans `E`, then `dim K_v + dim E = |ι|`. -/
-theorem finrank_depSpace_add [FiniteDimensional ℝ E] (hv : Submodule.span ℝ (Set.range v) = ⊤) :
+theorem finrank_depSpace_add (hv : Submodule.span ℝ (Set.range v) = ⊤) :
     finrank ℝ (depSpace v) + finrank ℝ E = Fintype.card ι := by
   have h := LinearMap.finrank_range_add_finrank_ker (Fintype.linearCombination ℝ v)
   rw [LinearMap.range_eq_top.2 (linearCombination_surjective hv), finrank_top,

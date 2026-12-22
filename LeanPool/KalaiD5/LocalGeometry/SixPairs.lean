@@ -310,7 +310,6 @@ least `96` faces of rank `3` (`2`-faces). -/
 theorem ninety_six_le_natCard_twoFaces {v : Fin 6 → E} (h : IsAntipodalReps Q v)
     (hQ : PolytopeSet Q) (hfull : FullDim Q) (h5 : finrank ℝ E = 5)
     (hJ : CubeSection.coordSet v = ∅) : 96 ≤ Nat.card {K : Face Q // K.rank = 3} := by
-  have : FiniteDimensional ℝ E := Module.finite_of_finrank_pos (by omega)
   obtain ⟨ε, hε, c, hpos, hs, hlt, hreal⟩ :=
     h.exists_sign_weights hQ hfull (by rw [h5, Fintype.card_fin]) hJ
   exact (ninety_six_le_card_signedTriples hpos hs hlt).trans

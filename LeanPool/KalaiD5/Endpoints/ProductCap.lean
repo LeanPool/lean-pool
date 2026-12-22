@@ -294,7 +294,7 @@ six. They are the nodes of the neighbours `ν_F(R)` across the six ridges `R` of
 (`CentralAt.ridge_neighbour_ne`), and every prism-adjacent `G` is `ν_F(R)` or `-ν_F(R)`
 (`CentralAt.eq_ridge_neighbour_of_inter_eq`, `CentralAt.eq_neg_ridge_neighbour_of_inter_neg_eq`).
 -/
-theorem CentralAt.natCard_prismAdjacent_nodes_of_combEquiv_D [FiniteDimensional ℝ E]
+theorem CentralAt.natCard_prismAdjacent_nodes_of_combEquiv_D
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     {F : Face X} (hF : F.rank = 5)
     (hD : CombEquiv (F : Set E) (simplexModel 2 ×ˢ simplexModel 2)) :

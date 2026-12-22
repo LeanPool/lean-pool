@@ -153,7 +153,7 @@ private theorem exists_simple_facet {X : Set E} (hX : PolytopeSet X) (hc : Centr
 
 /-- Steps 2 and 3: a simple facet with six vertices of a centred centrally symmetric four-polytope
 with twelve vertices is full and forces at least thirty edges. -/
-private theorem thirty_le_natCard_edges [FiniteDimensional ℝ E] {X : Set E}
+private theorem thirty_le_natCard_edges {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h4 : finrank ℝ E = 4)
     (hn : (extremePoints ℝ X).ncard = 12) (F : Face X) (hF : F.rank = 4)
     (h6 : 6 ≤ (extremePoints ℝ (F : Set E)).ncard)

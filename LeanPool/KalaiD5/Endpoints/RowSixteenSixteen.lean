@@ -149,6 +149,7 @@ theorem CentralAt.finsum_three_sub_pairLift_vertexSurplus_eq {X : Set E} (hX : P
   push_cast at hB ⊢
   linarith
 
+omit [FiniteDimensional ℝ E] in
 /-- The vertex surplus, the facet-surplus step and the finiteness facts of a facet `F` of a
 sixteen-vertex shore: `F` is a four-dimensional polytope with `v ≤ 3` (`2 f₀(F) ≤ f₀(X) = 16`),
 and `v = 3` makes `F` a full facet with `8` vertices. No bound on the facet count

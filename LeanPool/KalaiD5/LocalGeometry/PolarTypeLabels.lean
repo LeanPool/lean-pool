@@ -55,7 +55,7 @@ This is the shared polar-type dictionary: `pt` is the inverse direction of the m
 theorem exists_polarType_labels
     {W : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W] {H : Set W}
     (hH : PolytopeSet H) (h0 : ∀ x : W, ∃ t : ℝ, 0 < t ∧ t • x ∈ H) (hW : finrank ℝ W = 4)
-    {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {X' : Set E}
+    {E : Type*} [AddCommGroup E] [Module ℝ E] {X' : Set E}
     (hX' : PolytopeSet X') (hX'H : CombEquiv X' (polar H)) :
     ∃ T : vectorSpan ℝ X' →ᵃ[ℝ] E, Function.Injective T ∧ T '' (T ⁻¹' X') = X' ∧
       PolytopeSet (T ⁻¹' X') ∧ (∀ x, ∃ t : ℝ, 0 < t ∧ t • x ∈ T ⁻¹' X') ∧

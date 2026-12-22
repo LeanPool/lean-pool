@@ -91,7 +91,7 @@ namespace CentralAt
 through a ridge `R` of `F` with six vertices (`isPrismAdjacent_mk_iff`), `R` meets `T` in three
 vertices (`CombEquiv.typeA_tetrahedra` (b) in `F`), and `ridge_neighbour_ne` gives `G ≠ ±H`.
 `f₀ X = 18` is not used. -/
-theorem mk_ne_and_not_isPrismAdjacent_of_tetraRidge [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem mk_ne_and_not_isPrismAdjacent_of_tetraRidge (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) {F T H : Face X}
     (hF : F.rank = 5) (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1))
     (hT : T.rank = 4) (hT4 : (extremePoints ℝ (T : Set E)).ncard = 4) (hTF : T ≤ F)
@@ -130,7 +130,7 @@ elements each. If `R' ⊆ -N`, they are disjoint (`N ∩ -N = ∅`) inside the f
 elements, while `2 f₀(N) ≤ 18`; so `V(N) = V(R) ∪ V(R')` and the vertex `y` of `T` outside `R` lies
 outside `R'` too. Neither `y` nor `-y` is a vertex of `N` (`F` and `H` contain `y` and no antipodal
 pair), against `V(N) ∪ -V(N) = V(X)`. -/
-theorem not_isPrismAdjacent_of_tetraRidge [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem not_isPrismAdjacent_of_tetraRidge (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F T H : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hT : T.rank = 4)

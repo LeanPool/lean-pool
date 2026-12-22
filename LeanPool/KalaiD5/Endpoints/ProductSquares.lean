@@ -117,7 +117,7 @@ private theorem vertex_budget [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hf
 vertices has at most `9` vertices, and every face `Y ≤ G` of rank `4` containing a square has six
 vertices. `G` has type `S`, `A` or `D` (`PolytopeSet.combEquiv_of_charge_eq_zero`, with
 `2 f₀(G) ≤ f₀(X) ≤ 20`), and `S` has only `5` vertices. -/
-private theorem simple_neighbour [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem simple_neighbour (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h20 : (extremePoints ℝ X).ncard ≤ 20) {G R : Face X} (hG : G.rank = 5)
     (hu : charge (G : Set E) = 0) (hRG : R < G)

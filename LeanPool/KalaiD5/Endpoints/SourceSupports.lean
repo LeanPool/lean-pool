@@ -201,7 +201,7 @@ namespace CentralAt
 /-- **Source supports (a)**: the vertices of the target `G` of the source `F` across a ridge
 `R ≤ F` are the vertices of `R`, the antipodes of the signed support
 `D(R, G) = {y ∈ V(F) | y ∉ R ∧ -y ∈ G}`, and the points of the omitted pair `{w, -w}` in `G`. -/
-theorem mem_extremePoints_ridgeNeighbour [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem mem_extremePoints_ridgeNeighbour (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) {w : E}
@@ -267,7 +267,7 @@ theorem ncard_extremePoints_ridgeNeighbour [FiniteDimensional ℝ E] (hX : Polyt
 /-- **Source supports (b)**, first formula: for distinct ridges `R ≠ R'` of the source `F`
 with six vertices and their targets `G, G'`, `f₀ (G ∩ G') = 4 + |{w, -w} ∩ G ∩ G'|`; the vertices
 of `G ∩ G'` are those of the square `R ∩ R'` and the common points of the omitted pair. -/
-theorem ncard_extremePoints_inter_ridgeNeighbours [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem ncard_extremePoints_inter_ridgeNeighbours (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) {w : E}
@@ -318,7 +318,7 @@ theorem ncard_extremePoints_inter_ridgeNeighbours [FiniteDimensional ℝ E] (hX 
 with six vertices and their targets `G, G'`,
 `f₀ (G ∩ -G') = |D(R, G)| + |D(R', G')| + |{w, -w} ∩ G ∩ -G'| ≤ 5`. The hypotheses `G ≠ F`,
 `G' ≠ F` are kept for uniformity with the first formula but not used. -/
-theorem ncard_extremePoints_inter_neg_ridgeNeighbours [FiniteDimensional ℝ E]
+theorem ncard_extremePoints_inter_neg_ridgeNeighbours
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) {w : E}

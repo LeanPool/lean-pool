@@ -30,7 +30,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {X : Set E}
 
 /-- **Part (a), `k = 0`.** The polytope `X` has twice as many vertices
 as any full facet `F` of it. -/
-theorem CentralAt.ncard_extremePoints_eq_two_mul_of_isFullFacet [FiniteDimensional ℝ E]
+theorem CentralAt.ncard_extremePoints_eq_two_mul_of_isFullFacet
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) {F : Face X}
     (hfF : IsFullFacet F) :
     (extremePoints ℝ X).ncard = 2 * (extremePoints ℝ (F : Set E)).ncard := by

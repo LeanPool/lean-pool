@@ -74,7 +74,7 @@ private theorem coe_eq_or_eq_neg {G H : {G : Face X // G.rank = 5}}
 /-- **Four-target star (a)**: let `F` be a facet of type `A` that selects a `K₄`, `R ≤ F` a
 ridge with six vertices and `G ≠ F` the other facet through `R`. Then every ridge `K ≤ G` of type
 `Pr` is `R`. -/
-theorem CentralAt.eq_of_combEquiv_prism_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem CentralAt.eq_of_combEquiv_prism_of_selectsK4 (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)

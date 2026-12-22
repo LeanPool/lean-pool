@@ -45,7 +45,7 @@ namespace CentralAt
 
 /-- Facets of a full-dimensional polytope `X` centred at `0` in dimension five with twenty vertices
 have at most ten vertices and nonnegative loss. -/
-private theorem facet_cap_of_twenty [FiniteDimensional ℝ E] {X : Set E} (hX : PolytopeSet X)
+private theorem facet_cap_of_twenty {X : Set E} (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (hn : fv X 1 = 20)
     (F : Face X) (hF : F.rank = 5) :
     vertexSurplus (F : Set E) ≤ 5 ∧ 0 ≤ facetLoss (F : Set E) := by
@@ -76,6 +76,7 @@ private theorem fv_polar_one_of_twenty [FiniteDimensional ℝ E] {P : Set E} (hP
 
 variable [FiniteDimensional ℝ E] {P : Set E}
 
+omit [FiniteDimensional ℝ E] in
 /-- **Twenty preamble (a)**: at `n = 20`, every facet of `P` has at most ten vertices, so
 `v ≤ 5`. -/
 theorem vertexSurplus_le_five_of_twenty (hP : PolytopeSet P) (hfull : FullDim P)
@@ -92,6 +93,7 @@ theorem vertexSurplus_le_five_of_twenty_polar (hP : PolytopeSet P) (hfull : Full
   exact (facet_cap_of_twenty (hP.polytopeSet_polar (hc.core_zero hP hfull)) hP.fullDim_polar
     (centralAt_polar hc) h5' (fv_polar_one_of_twenty hP hfull hc h5 hm) G hG).1
 
+omit [FiniteDimensional ℝ E] in
 /-- **Twenty preamble (a)**: `λ ≥ 0` at every facet of `P` when `n = 20`
 (`facetLoss_nonneg`). -/
 theorem facetLoss_nonneg_of_twenty (hP : PolytopeSet P) (hfull : FullDim P)

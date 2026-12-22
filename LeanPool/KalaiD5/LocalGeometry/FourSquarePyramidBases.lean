@@ -289,6 +289,7 @@ private theorem square_diagonals (hX : PolytopeSet X) {C : Face X} (hC : C.rank 
 
 variable [FiniteDimensional ℝ E]
 
+omit [FiniteDimensional ℝ E] in
 /-- **Four square pyramids on seven vertices: the bases** (Steps 0-2 of the proof). Let `X` be a
 polytope of dimension `4` with seven vertices, exactly four
 facets of kind S (five vertices, eight edges) and every facet of kind T (four vertices) or S. Then

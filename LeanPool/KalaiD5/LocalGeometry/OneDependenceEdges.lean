@@ -506,7 +506,7 @@ end IsAntipodalReps
 
 namespace IsAntipodalReps
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {Q : Set E}
+variable {E : Type*} [AddCommGroup E] [Module ℝ E] {Q : Set E}
   {ι : Type*} [Fintype ι] [DecidableEq ι] {v : ι → E}
 
 /-- Part (1): representatives `v : ι → E` spanning a space of dimension

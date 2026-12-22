@@ -44,7 +44,7 @@ namespace CentralAt
 
 /-- A facet of a full-dimensional polytope in a five-dimensional space is a nonempty polytope of
 dimension four. -/
-private theorem facet_finrank_eq_four [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem facet_finrank_eq_four (hX : PolytopeSet X)
     {F : Face X} (hF : F.rank = 5) :
     PolytopeSet (F : Set E) ∧ finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
   have hFne : (F : Set E).Nonempty := by

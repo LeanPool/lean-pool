@@ -131,6 +131,7 @@ variable [FiniteDimensional ℝ E]
 
 /-! ### (a): across a six-vertex ridge -/
 
+omit [FiniteDimensional ℝ E] in
 /-- **Ridge square ambient (a)**: let `X` be a full-dimensional five-polytope centred at `0`
 with `16` vertices, `J` a ridge (rank `4`) with six vertices and eleven edges, and `N ⊇ J` a facet.
 Then `N` is full, or `N` has seven vertices (`v(N) = 2`), is the pyramid over `J`, and has charge
@@ -228,6 +229,7 @@ theorem CentralAt.false_of_pentagonal_pyramid_ridge {X : Set E} (hX : PolytopeSe
 
 /-! ### (c): complementary tetrahedra -/
 
+omit [FiniteDimensional ℝ E] in
 /-- **Ridge square ambient (c)**: let `X` be a full-dimensional five-polytope centred at `0`
 with `16` vertices, `F ≠ G` facets, and `R, T` facets of `F` with four vertices each, `R ⊆ G` and
 `T ⊆ -G`. Then `G` is full, and `2 (f₁(F) + f₁(G)) ≤ f₁(X) + 24`. Here `F ∩ G = R` and

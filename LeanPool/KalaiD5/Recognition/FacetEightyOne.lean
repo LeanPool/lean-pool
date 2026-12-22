@@ -60,7 +60,7 @@ private theorem coe_ne_of_rank_eq_five (hfull : FullDim P) (h5 : finrank ℝ E =
 /-- **Facets with at least eighty-one faces, polytope side**: for a full-dimensional polytope `P`
 centred at `0` in a `5`-dimensional space with `s(P) ≤ 243`, a facet `F` with `s(F) ≥ 81` makes `P`
 a Hanner polytope. -/
-theorem hanner_of_eighty_one_le_faceCount_facet [FiniteDimensional ℝ E] (hP : PolytopeSet P)
+theorem hanner_of_eighty_one_le_faceCount_facet (hP : PolytopeSet P)
     (hfull : FullDim P) (hc : CentralAt 0 P) (h5 : finrank ℝ E = 5) (h243 : faceCount P ≤ 243)
     {F : Face P} (hF5 : F.rank = 5) (h81 : 81 ≤ faceCount (F : Set E)) : Hanner P := by
   obtain ⟨hFull, hs81⟩ :=

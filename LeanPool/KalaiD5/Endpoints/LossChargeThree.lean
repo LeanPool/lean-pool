@@ -119,7 +119,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {X : Set E}
 vertices have at most ten vertices (the facet section lemma (ii)), so `v ≤ 5`. This is the `n ≤ 20`
 form of the twenty-vertex preamble (a) (`CentralAt.vertexSurplus_le_five_of_twenty`, stated at
 `n = m = 20`). -/
-private theorem vertexSurplus_le_five_of_le_twenty [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem vertexSurplus_le_five_of_le_twenty (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (hn : fv X 1 ≤ 20)
     (G : Face X) (hG : G.rank = 5) : vertexSurplus (G : Set E) ≤ 5 := by
   have hGne : (G : Set E).Nonempty := by

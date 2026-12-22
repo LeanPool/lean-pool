@@ -205,7 +205,7 @@ theorem squareMult_le_of_isSourceMatching (hX : PolytopeSet X) (hfull : FullDim 
 `∑_σ m_σ (m_σ - 1)`; by ordered pairs it is `∑_{π ≠ π'} c(π, π')`, where `c = 3` on the `2M`
 prism-adjacent pairs (common squares (a)) and `c ∈ {0, 2}` otherwise (common squares
 (c)). The ordered pairs with `c = 2` are the darts of a simple graph, so they number `2g`. -/
-private theorem finsum_squareMult_mul_sub_one [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem finsum_squareMult_mul_sub_one (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {𝒜 : Set (AntipodalPairs X 5)}
     (h𝒜 : ∀ π ∈ 𝒜, IsSourcePair π) :

@@ -68,7 +68,7 @@ polytope `X` centred at `0` in a five-dimensional space with at most sixteen ver
 `U_X + B_X + G_X ≤ 3 S_X`. Every facet has at most `8` vertices, so `v ≤ 3` and
 `2 g ≤ z` (`PolytopeSet.two_mul_toricG2_le_flagDefect_of_eight`); with `g ≥ 0` and
 `g = v - 3e + z + u` (`PolytopeSet.toricG2_eq_of_finrank_eq_four`) this gives `u + v + g ≤ 3 e`. -/
-theorem chargeSum_add_finsum_vertexSurplus_add_finsum_toricG2_le_three_mul [FiniteDimensional ℝ E]
+theorem chargeSum_add_finsum_vertexSurplus_add_finsum_toricG2_le_three_mul
     {X : Set E} (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X)
     (h5 : finrank ℝ E = 5) (h16 : (extremePoints ℝ X).ncard ≤ 16) :
     chargeSum X + ∑ᶠ π : AntipodalPairs X 5, pairLift vertexSurplus vertexSurplus_neg π +

@@ -82,7 +82,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {Q : Set E}
 
 /-- `f₄(Q) ≥ 2 (r + 1)` if a facet `F` of `Q` has `r` distinct facets that pairwise meet,
 indexed injectively by `S`. -/
-private theorem two_mul_card_add_one_le_fv_five_of_meet [FiniteDimensional ℝ E]
+private theorem two_mul_card_add_one_le_fv_five_of_meet
     (hQ : PolytopeSet Q) (hc : CentralAt 0 Q) (hfull : FullDim Q) {F : Face Q}
     (hF : F.rank = finrank ℝ E) (h5 : finrank ℝ E = 5) {ι : Type*} (f : ι → Face (F : Set E))
     (hf : ∀ i, (f i).rank = 4) (hinj : Function.Injective f) (S : Finset ι)
@@ -202,7 +202,7 @@ theorem CentralAt.le_fv_five_of_combEquiv_polar_stackedPrism [FiniteDimensional 
 
 /-- The edge count of `Q` through a full facet `F`: `f₁(Q) = 2 f₁(F) + a`, in `ℤ`, with `a` the
 number of ordered strictly antipodal pairs of `F`. -/
-private theorem fv_two_eq_of_isFullFacet [FiniteDimensional ℝ E] (hQ : PolytopeSet Q)
+private theorem fv_two_eq_of_isFullFacet (hQ : PolytopeSet Q)
     (hc : CentralAt 0 Q) (hfull : FullDim Q) {F : Face Q} (hF : IsFullFacet F)
     (h2 : 2 ≤ finrank ℝ E) :
     fv Q 2 = 2 * (fv (F : Set E) 2) +

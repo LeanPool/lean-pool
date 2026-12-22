@@ -145,6 +145,7 @@ theorem two_mul_chargeSum_add_le_finsum_facetLoss_polar (hP : PolytopeSet P)
   rw [hc.finsum_pairLift_flagDefect_polar hP hfull h5, one_mul, one_mul] at h
   exact h
 
+omit [FiniteDimensional ℝ E] in
 /-- **Shore lemma on `P`, charges at most two** (bound 20 20, Step 8): at `n = m = 20`, if
 every antipodal facet pair of `P` has charge `u ≤ 2`, then `3 r + 2 (2 s - r) ≤ 2 Λ_P`. From
 the loss lemma (b) at every node of `P`, summed with `Σ_{P/±} z = 2 s - r`. -/
@@ -156,6 +157,7 @@ theorem three_mul_chargeSum_add_le_two_mul_finsum_facetLoss (hP : PolytopeSet P)
   have h := shore_two hP (vertexSurplus_le_five_of_twenty hP hfull hc h5 hn hm) h2
   rwa [hc.finsum_pairLift_flagDefect hP hfull h5] at h
 
+omit [FiniteDimensional ℝ E] in
 /-- **Shore lemma on `P`, unit charges** (bound 20 20, Step 8): at `n = m = 20`, if every
 antipodal facet pair of `P` has charge `u ≤ 1`, then `2 r + (2 s - r) ≤ Λ_P`. From
 the loss lemma (c) at every node of `P`, summed with `Σ_{P/±} z = 2 s - r`. -/

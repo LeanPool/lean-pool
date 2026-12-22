@@ -51,6 +51,7 @@ namespace CentralAt
 
 variable [FiniteDimensional ℝ E]
 
+omit [FiniteDimensional ℝ E] in
 /-- A facet of an eighteen-vertex shore is a four-polytope with `v ≤ 4`, full if `v = 4`. -/
 private theorem facet_facts (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X)
     (h5 : finrank ℝ E = 5) (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X}

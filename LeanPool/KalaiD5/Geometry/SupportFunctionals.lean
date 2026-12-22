@@ -258,7 +258,7 @@ theorem CentralAt.neg_facet_level (hc : CentralAt 0 P) {φ : Module.Dual ℝ E}
 
 /-- A finite set `V = -V` spanning `E` has at least `2 * finrank E` elements: a linearly independent
 spanning subset `b` of `V` has `finrank E` elements and is disjoint from `-b`. -/
-private theorem two_mul_finrank_le_ncard_of_neg_eq [FiniteDimensional ℝ E] {V : Set E}
+private theorem two_mul_finrank_le_ncard_of_neg_eq {V : Set E}
     (hV : V.Finite) (hneg : -V = V) (hspan : Submodule.span ℝ V = ⊤) :
     2 * finrank ℝ E ≤ V.ncard := by
   obtain ⟨b, hbV, hbspan, hli⟩ := exists_linearIndependent ℝ V

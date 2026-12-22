@@ -38,7 +38,7 @@ namespace KalaiD5
 
 /-- **Part (a), the face numbers.** A four-polytope with `v = u = 3` has
 `f₀ = 8` and `f₁ = 19`. -/
-private theorem H0_counts {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+private theorem H0_counts {E : Type*} [AddCommGroup E] [Module ℝ E]
     {X : Set E} (hv : vertexSurplus X = 3) (hu : charge X = 3) :
     (extremePoints ℝ X).ncard = 8 ∧ Nat.card {K : Face X // K.rank = 2} = 19 := by
   have h1 : (extremePoints ℝ X).ncard = 8 := by

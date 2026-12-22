@@ -134,7 +134,7 @@ private theorem coe_ne_of_rank_eq_four (hX : PolytopeSet X) (hfull : FullDim X)
 
 /-- Some facet has charge `1` (proof of sixteen twenty apex): otherwise all ten antipodal
 pairs of facets have charge `2`, against (P2). -/
-private theorem exists_facet_charge_eq_one [FiniteDimensional ℝ E]
+private theorem exists_facet_charge_eq_one
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (hm : fv X 5 = 20)
     (hN : ∀ N : Face X, N.rank = 5 → (extremePoints ℝ (N : Set E)).ncard = 7 ∧

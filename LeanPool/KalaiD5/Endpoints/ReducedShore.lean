@@ -105,7 +105,7 @@ facet has at most `9` vertices (`2 f₀(F) ≤ f₀(X)`), so `PolytopeSet.reduce
 `3e + v - 5u ≤ 0` on it, except `= 6` at type `A` and `= -1` at type `E`; a node is a source pair
 iff its facets have type `A` (`isSourcePair_mk_iff`) and a type-`E` node iff they have type `E`
 (`mk_mem_typeENodes_iff`). Sum over the nodes. -/
-theorem palette_sum_le [FiniteDimensional ℝ E] {X : Set E} (hX : PolytopeSet X)
+theorem palette_sum_le {X : Set E} (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard ≤ 18) (hred : IsReducedShore X) :
     3 * ∑ᶠ π : AntipodalPairs X 5, pairLift facetSurplus facetSurplus_neg π +

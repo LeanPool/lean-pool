@@ -80,7 +80,7 @@ namespace CentralAt
 
 /-- The square cost of a node `{F, -F}` is `3 - 5 v + 4 u + 2 g + ω`, as an integer sum over the
 antipodal pairs of facets (square counts (f), summed over the nodes). -/
-private theorem finsum_pairLift_squareCost_eq_sum [FiniteDimensional ℝ E] (hX : PolytopeSet X) :
+private theorem finsum_pairLift_squareCost_eq_sum (hX : PolytopeSet X) :
     ∑ᶠ π : AntipodalPairs X 5, pairLift squareCost squareCost_neg π =
       3 * (Nat.card (AntipodalPairs X 5) : ℤ) -
         5 * ∑ᶠ π : AntipodalPairs X 5, pairLift vertexSurplus vertexSurplus_neg π +
@@ -130,7 +130,7 @@ theorem finsum_pairLift_squareCost_eq [FiniteDimensional ℝ E] (hX : PolytopeSe
 
 /-- A facet `F` (a face of rank five) of a polytope `X` with `v = 0` has charge `u = 0`
 (`squareCost_eq_three_of_vertexSurplus_eq_zero`). -/
-private theorem charge_eq_zero_of_vertexSurplus_eq_zero [FiniteDimensional ℝ E]
+private theorem charge_eq_zero_of_vertexSurplus_eq_zero
     (hX : PolytopeSet X) {F : Face X} (hF : F.rank = 5) (hv : vertexSurplus (F : Set E) = 0) :
       charge (F : Set E) = 0 := by
   have hFne : (F : Set E).Nonempty := by

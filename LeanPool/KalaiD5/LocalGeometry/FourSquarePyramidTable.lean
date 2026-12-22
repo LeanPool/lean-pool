@@ -214,8 +214,6 @@ private theorem exists_facet_ne_of_edge (hX : PolytopeSet X)
 
 /-! ### The facet table -/
 
-variable [FiniteDimensional ℝ E]
-
 /-- **Four square pyramids on seven vertices: the facet table** (Steps 3-5 of the proof). Let `X`
 be a polytope of dimension `4` with seven vertices, exactly
 four facets of kind S (five vertices, eight edges) and every facet of kind T (four vertices) or S.

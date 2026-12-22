@@ -57,7 +57,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {X : Set E}
 /-- **Packet charge (c)**, first sentence: on a full-dimensional polytope `X` centred at `0`
 in a five-dimensional space with at most `18` vertices and no facet of type `Δ₂ × Δ₂`, every
 antipodal facet pair has `g ≤ u`. -/
-theorem CentralAt.pairLift_toricG2_le_pairCharge [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem CentralAt.pairLift_toricG2_le_pairCharge (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard ≤ 18)
     (hD : ∀ G : Face X, G.rank = 5 → ¬ CombEquiv (G : Set E) (simplexModel 2 ×ˢ simplexModel 2))

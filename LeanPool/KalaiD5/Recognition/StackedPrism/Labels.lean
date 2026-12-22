@@ -93,7 +93,7 @@ theorem CombEquiv.exists_isStacking_of_stackedPrism {E' : Type*} [AddCommGroup E
 in a finite-dimensional space is the image of the polytope `T ⁻¹' X` in `vectorSpan ℝ X` under an
 injective affine map `T`; the preimage has core point `0`, `dim (vectorSpan ℝ X) = 4`, and the
 preimage is again a realization of `F_h`. -/
-theorem exists_core_of_stackedPrism [FiniteDimensional ℝ E] {X : Set E} {h : ℕ} (hh : h ≤ 2)
+theorem exists_core_of_stackedPrism {X : Set E} {h : ℕ} (hh : h ≤ 2)
     (hT : ∃ (Y G : Set E) (w : E), IsStacking X Y G w ∧
       CombEquiv Y (pyrModel h (simplexModel (3 - h) ×ˢ simplexModel 1))) :
     ∃ T : vectorSpan ℝ X →ᵃ[ℝ] E, Function.Injective T ∧ T '' (T ⁻¹' X) = X ∧

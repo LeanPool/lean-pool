@@ -68,7 +68,7 @@ private theorem segment_subset_span_singleton (u : E) :
 /-- **A full facet with a centred segment summand, part (a)**. If a full facet of a centred polytope
 `P` is `A₀ + [-u, u]` with `A₀ ⊆ V` and `V ∩ ℝ u = 0`, then `P = conv (A₀ ∪ -A₀) + [-u, u]` and `V`,
 `ℝ ∙ u` are complementary. -/
-theorem CentralAt.eq_convexHull_union_neg_add_segment_of_isFullFacet [FiniteDimensional ℝ E]
+theorem CentralAt.eq_convexHull_union_neg_add_segment_of_isFullFacet
     {P : Set E} (hP : PolytopeSet P) (hfull : FullDim P) (hc : CentralAt 0 P) {F : Face P}
     (hF : IsFullFacet F) {V : Submodule ℝ E} {A₀ : Set E} {u : E} (hA₀V : A₀ ⊆ (V : Set E))
     (hVu : Disjoint V (ℝ ∙ u)) (hFA : (F : Set E) = A₀ + segment ℝ (-u) u) :

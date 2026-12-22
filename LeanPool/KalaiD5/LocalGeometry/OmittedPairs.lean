@@ -360,7 +360,7 @@ its omitted pair, so the omitted pairs of `X` are as many as the faces of rank `
 points fewer than `X`. A face is the convex hull of its extreme points
 (`PolytopeSet.eq_of_extremePoints_eq`), and these are `V(X) \ D_G`. The hypotheses `h4` and `h7`
 are not used; they are those of the other clauses of (a). -/
-theorem ncard_omittedPairs [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem ncard_omittedPairs (hX : PolytopeSet X)
     (_h4 : finrank ℝ (vectorSpan ℝ X) = 4) (_h7 : 7 ≤ (extremePoints ℝ X).ncard) :
     (omittedPairs X).ncard = Nat.card {G : Face X // G.rank = 4 ∧
       (extremePoints ℝ (G : Set E)).ncard + 2 = (extremePoints ℝ X).ncard} := by
@@ -383,7 +383,7 @@ theorem ncard_omittedPairs [FiniteDimensional ℝ E] (hX : PolytopeSet X)
 /-- **Part (a), second clause**: an omitted pair is a two-element set of
 vertices of `X`. The hypotheses `h4` and `h7` are not used; they are those of the other clauses of
 (a). -/
-theorem subset_and_ncard_of_mem_omittedPairs [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem subset_and_ncard_of_mem_omittedPairs (hX : PolytopeSet X)
     (_h4 : finrank ℝ (vectorSpan ℝ X) = 4) (_h7 : 7 ≤ (extremePoints ℝ X).ncard) {D : Set E}
     (hD : D ∈ omittedPairs X) : D ⊆ extremePoints ℝ X ∧ D.ncard = 2 := by
   obtain ⟨G, -, hG, rfl⟩ := hD
@@ -392,7 +392,7 @@ theorem subset_and_ncard_of_mem_omittedPairs [FiniteDimensional ℝ E] (hX : Pol
 /-- **Part (a), third clause**: no omitted pair meets two others. If `D₁`
 meets `D₂` and `D₃`, then `|D₁ ∪ D₂ ∪ D₃| ≤ 4`, so the three facets share at least
 `n - 4 ≥ 3` vertices, against `ncard_extremePoints_inter_inter_le_two`. -/
-theorem inter_eq_empty_of_mem_omittedPairs [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem inter_eq_empty_of_mem_omittedPairs (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) (h7 : 7 ≤ (extremePoints ℝ X).ncard) {D1 D2 D3 : Set E}
     (h1 : D1 ∈ omittedPairs X) (h2 : D2 ∈ omittedPairs X) (h3 : D3 ∈ omittedPairs X)
     (h12 : D1 ≠ D2) (h13 : D1 ≠ D3) (h23 : D2 ≠ D3) (hm : (D1 ∩ D2).Nonempty) :

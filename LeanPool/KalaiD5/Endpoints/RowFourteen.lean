@@ -125,7 +125,7 @@ theorem finsum_pairLift_vertexSurplus_le_of_ncard_eq_fourteen [FiniteDimensional
 /-! ### The gap sums -/
 
 /-- Both shores of a centred full-dimensional five-polytope have dimension `5`. -/
-private theorem finrank_vectorSpan_eq_five [FiniteDimensional ℝ E] {P : Set E}
+private theorem finrank_vectorSpan_eq_five {P : Set E}
     (hfull : FullDim P) (hc : CentralAt 0 P) (hP : PolytopeSet P) (h5 : finrank ℝ E = 5) :
     finrank ℝ (vectorSpan ℝ P) = 5 ∧ finrank ℝ (vectorSpan ℝ (polar P)) = 5 :=
   ⟨by rw [vectorSpan_eq_top_of_core (hc.core_zero hP hfull), finrank_top, h5],

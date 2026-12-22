@@ -106,7 +106,7 @@ end PolytopeSet
 
 namespace CentralAt
 
-private theorem finrank_vectorSpan_eq_five [FiniteDimensional ℝ E] {X : Set E} (hfull : FullDim X)
+private theorem finrank_vectorSpan_eq_five {X : Set E} (hfull : FullDim X)
     (h5 : finrank ℝ E = 5) : finrank ℝ (vectorSpan ℝ X) = 5 := by
   rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
 

@@ -164,7 +164,7 @@ variable {ι : Type*}
 symmetric full-dimensional polytope `Q`, and `v` enumerates the vertices of `F` injectively, then
 `v` is a choice of antipodal representatives of `Q`. The vertices of `Q` lie in `F ∪ -F`; `F` is
 proper (its rank is `finrank E`, not `finrank E + 1`), so it is disjoint from `-F`. -/
-theorem IsFullFacet.isAntipodalReps [FiniteDimensional ℝ E] {Q : Set E} (_hQ : PolytopeSet Q)
+theorem IsFullFacet.isAntipodalReps {Q : Set E} (_hQ : PolytopeSet Q)
     (hc : CentralAt 0 Q) (hfull : FullDim Q) {F : Face Q} (hF : IsFullFacet F) {v : ι → E}
     (hv : Function.Injective v) (hV : extremePoints ℝ (F : Set E) = range v) :
     IsAntipodalReps Q v := by

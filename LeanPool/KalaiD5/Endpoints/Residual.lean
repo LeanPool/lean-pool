@@ -122,7 +122,7 @@ structure Residual (P : Set E) : Prop where
 
 /-- R4 in pyramid form: in dimension five, no full facet of a
 residual side is a pyramid. The pyramid `conv ({a} ∪ R)` is a join with `dim {a} + dim R = 3`. -/
-theorem ResidualSide.noFullPyramid [FiniteDimensional ℝ E] {X : Set E} (h : ResidualSide X)
+theorem ResidualSide.noFullPyramid {X : Set E} (h : ResidualSide X)
     (h5 : finrank ℝ E = 5) (F : Face X) (hF : IsFullFacet F) (R : Set E) (a : E) :
     ¬ IsPyramid (F : Set E) R a := by
   intro hpyr

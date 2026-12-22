@@ -148,7 +148,7 @@ polytope `P` centred at `0` is `A + B` or `conv (A ∪ B)`, for convex `A ⊆ V`
 complementary nonzero subspaces, then `A` is centred at `0` and `0` is a core point of `A`
 relative to `V`. The projection onto `V` along `W` maps `P` onto `A`
 (`image_projection_add`, `image_projection_convexHull_union`). -/
-theorem CentralAt.factor_left_of_isCompl [FiniteDimensional ℝ E] {P : Set E}
+theorem CentralAt.factor_left_of_isCompl {P : Set E}
     (hP : PolytopeSet P) (hfull : FullDim P) (hc : CentralAt 0 P) {V W : Submodule ℝ E}
     (hVW : IsCompl V W) (hV : V ≠ ⊥) (hW : W ≠ ⊥) {A B : Set E} (hAc : Convex ℝ A)
     (hBc : Convex ℝ B) (hAV : A ⊆ (V : Set E)) (hBW : B ⊆ (W : Set E))

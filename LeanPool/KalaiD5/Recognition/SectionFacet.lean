@@ -75,7 +75,7 @@ theorem eighty_one_add_le_faceCount_of_isFaceOf (hP : PolytopeSet P) (hfull : Fu
 full-dimensional polytope `X` centred at `0`, a facet `F` (a face of rank `dim E`) with
 `2 f₀(F) = f₀(X)` is a full facet. `V(F) ∪ -V(F)` is a disjoint subset of `V(X)` with `f₀(X)`
 elements, hence equal to `V(X)`. -/
-theorem isFullFacet_of_two_mul_ncard_extremePoints_eq [FiniteDimensional ℝ E] {X : Set E}
+theorem isFullFacet_of_two_mul_ncard_extremePoints_eq {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) {F : Face X}
     (hF : F.rank = finrank ℝ E)
     (h2 : 2 * (Set.extremePoints ℝ (F : Set E)).ncard = (Set.extremePoints ℝ X).ncard) :

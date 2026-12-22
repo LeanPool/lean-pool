@@ -91,7 +91,7 @@ private theorem exists_push {V : Set E} (hV : V.Finite) {ℓ μ : Module.Dual �
 /-- H-to-V for a bounded polyhedron in `E*`: if `V ⊆ E` is finite and every nonzero functional is
 positive somewhere on `V`, then `{ℓ | ℓ ≤ 1 on V}` is the convex hull of its finitely many basic
 points, those whose active points `{v ∈ V | ℓ v = 1}` span `E`. -/
-theorem polytopeSet_setOf_le_one [FiniteDimensional ℝ E] {V : Set E} (hV : V.Finite)
+theorem polytopeSet_setOf_le_one {V : Set E} (hV : V.Finite)
     (hpos : ∀ μ : Module.Dual ℝ E, μ ≠ 0 → ∃ v ∈ V, 0 < μ v) :
     PolytopeSet {ℓ : Module.Dual ℝ E | ∀ v ∈ V, ℓ v ≤ 1} := by
   classical

@@ -64,7 +64,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {ι : Type*} {Q : Set E} {v
 
 /-- A face of rank `finrank E` of a full-dimensional set is not the whole set, whose rank is
 `finrank E + 1`. -/
-private theorem coe_ne_of_rank_eq [FiniteDimensional ℝ E] (hfull : FullDim Q) {G : Face Q}
+private theorem coe_ne_of_rank_eq (hfull : FullDim Q) {G : Face Q}
     (hG : G.rank = finrank ℝ E) : (G : Set E) ≠ Q := by
   intro hGQ
   have hne : (G : Set E).Nonempty := by rw [hGQ]; exact hfull.nonempty

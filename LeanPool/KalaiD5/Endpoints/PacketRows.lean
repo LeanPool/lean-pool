@@ -130,7 +130,7 @@ def CentralAt.residualNeighbours (π π' : AntipodalPairs X 5) : Set (AntipodalP
 /-- **Source packets (b)**: let `F` be a facet of type `A` that selects a `K₄`, `R ≤ F` a
 ridge and `G ≠ F` a facet through `R`. Then each square `C ≤ R` lies in a ridge `Y ≤ G` other than
 `R` with five vertices. So `R` with these ridges is a full prism packet in `G`. -/
-theorem CentralAt.exists_qpMate_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem CentralAt.exists_qpMate_of_selectsK4 (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)
@@ -149,7 +149,7 @@ theorem CentralAt.exists_qpMate_of_selectsK4 [FiniteDimensional ℝ E] (hX : Pol
 /-- **Packet rows (a)**: let `F` be a facet of type `A` that selects a `K₄`, with `mk F` in
 the selection `𝒜`. Then every prism neighbour of `mk F` is a target node of `𝒜`: it contains a
 selected QP ridge. -/
-theorem CentralAt.mem_qpTargets_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem CentralAt.mem_qpTargets_of_selectsK4 (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     {𝒜 : Set (AntipodalPairs X 5)} {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)

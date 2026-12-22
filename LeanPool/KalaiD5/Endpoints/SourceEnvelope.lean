@@ -48,7 +48,7 @@ namespace CentralAt
 /-- The ninth node: `G` is the source across the ridge `R ≤ F` with six vertices, `H` the
 neighbour of `F` across the ridge `T ≤ F` with four vertices; then the node of `H` is not a prism
 neighbour of the node of `G`. -/
-private theorem not_isPrismAdjacent_of_tetraRidge_of_prismRidge [FiniteDimensional ℝ E]
+private theorem not_isPrismAdjacent_of_tetraRidge_of_prismRidge
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F G R T H : Face X} (hF : F.rank = 5)
     (hG : G.rank = 5) (hH : H.rank = 5)

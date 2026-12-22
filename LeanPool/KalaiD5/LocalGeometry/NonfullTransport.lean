@@ -68,7 +68,7 @@ private theorem inter_nonempty_of_ncard_le_seven {F : Set E} (hF : PolytopeSet F
 /-- **The nonfull transport lemma**: a facet `F` of a centred full-dimensional five-polytope `X`
 with
 at most seven vertices has no two disjoint ridges, so `2 (f₃(F) + 1) ≤ f₄(X)`. -/
-theorem CentralAt.two_mul_natCard_ridges_add_two_le_of_ncard_le_seven [FiniteDimensional ℝ E]
+theorem CentralAt.two_mul_natCard_ridges_add_two_le_of_ncard_le_seven
     {X : Set E} (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X)
     (h5 : finrank ℝ E = 5) {F : Face X} (hF : F.rank = 5)
     (h7 : (extremePoints ℝ (F : Set E)).ncard ≤ 7) :

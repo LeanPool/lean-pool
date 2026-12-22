@@ -158,7 +158,7 @@ end Pairs
 `f₁(Q) = 2 f₁(F) + a`, where `a` counts the ordered strictly antipodal pairs of `F`; type `D` has
 `f₁(F) = 18`, and part (a) gives `a ≥ 36`. -/
 theorem CentralAt.seventy_two_le_fv_two_of_typeD {E : Type*} [AddCommGroup E] [Module ℝ E]
-    [FiniteDimensional ℝ E] {Q : Set E} (hQ : PolytopeSet Q) (hc : CentralAt 0 Q)
+    {Q : Set E} (hQ : PolytopeSet Q) (hc : CentralAt 0 Q)
     (hfull : FullDim Q) {F : Face Q} (hF : IsFullFacet F)
     (hD : CombEquiv (F : Set E) (simplexModel 2 ×ˢ simplexModel 2)) : 72 ≤ fv Q 2 := by
   have hFpoly : PolytopeSet (F : Set E) := F.isFaceOf.polytopeSet hQ

@@ -101,7 +101,7 @@ private theorem mk_ne_mk_of_ridge {X : Set E} (hfull : FullDim X) (hc : CentralA
 /-! ### Stress cap -/
 
 /-- If `τ(X) ≤ 4` and `G_X ≥ 3`, every node has `g ≤ 1`. -/
-theorem pairLift_toricG2_le_one_of_toricTau_le_four [FiniteDimensional ℝ E] {X : Set E}
+theorem pairLift_toricG2_le_one_of_toricTau_le_four {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (hτ : toricTau X ≤ 4)
     (hG : 3 ≤ ∑ᶠ π : AntipodalPairs X 5, pairLift toricG2 toricG2_neg π)
@@ -153,7 +153,7 @@ theorem pairLift_toricG2_le_one_of_toricTau_le_four [FiniteDimensional ℝ E] {X
 
 /-- If every ridge in a facet outside the node `ν₀` has at most six
 vertices, so does every ridge. -/
-theorem ncard_extremePoints_ridge_le_six_of_forall_ne [FiniteDimensional ℝ E] {X : Set E}
+theorem ncard_extremePoints_ridge_le_six_of_forall_ne {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (ν₀ : AntipodalPairs X 5)
     (hcap : ∀ H : {H : Face X // H.rank = 5}, Quotient.mk (antipodalSetoid X 5) H ≠ ν₀ →
