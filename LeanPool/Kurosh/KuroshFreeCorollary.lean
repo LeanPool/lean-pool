@@ -109,13 +109,13 @@ theorem treeKuroshProductToH_factor_through_freePart {ι : Type v}
           (treeKuroshProductToFreePart G H
             (Monoid.CoprodI.of
               (show TreeKuroshComponent G H (Sum.inl a) from x)))
-      change x.down.1 =
+      change x.down.val =
         kuroshFreePartHom G H
           ((Monoid.CoprodI.lift (treeKuroshComponentToFreePart G H))
             (Monoid.CoprodI.of
               (show TreeKuroshComponent G H (Sum.inl a) from x)))
       rw [Monoid.CoprodI.lift_of]
-      change x.down.1 = 1
+      change x.down.val = 1
       exact congrArg Subtype.val hx
   | inr q =>
       apply MonoidHom.ext
