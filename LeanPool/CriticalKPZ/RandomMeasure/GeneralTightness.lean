@@ -42,7 +42,7 @@ theorem measurable_vagueCompactWindowMass {X : Type*}
   change @Measurable (PositiveRadonMeasure X) ℝ≥0∞
     (MeasurableSpace.comap Subtype.val inferInstance) inferInstance _
   exact (Measure.measurable_coe ((K.isCompact k).isClosed.measurableSet)).comp
-    measurable_subtype_coe
+    measurable_subtypeVal
 
 /-- Markov's inequality for a compact-window mass evaluation. -/
 theorem measure_ge_vagueCompactWindowMass_le {X : Type*}

@@ -67,17 +67,17 @@ lemma toPlane_apply_one (z : ℤ × ℤ) : toPlane z 1 = z.2 := by simp [toPlane
 
 /-- A seminorm on the plane is bounded by a constant times the `ℓ¹` length. -/
 lemma seminorm_le_mul_planeL1 (μ : PlaneNorm) (v : Plane) :
-    μ.1 v ≤ (μ.1 (toPlane (1, 0)) + μ.1 (toPlane (0, 1))) * planeL1 v := by
+    μ.val v ≤ (μ.val (toPlane (1, 0)) + μ.val (toPlane (0, 1))) * planeL1 v := by
   have hv : v = v 0 • toPlane (1, 0) + v 1 • toPlane (0, 1) := by
     ext i
     fin_cases i <;> simp [toPlane]
-  have h0 : 0 ≤ μ.1 (toPlane (1, 0)) := apply_nonneg _ _
-  have h1 : 0 ≤ μ.1 (toPlane (0, 1)) := apply_nonneg _ _
-  calc μ.1 v = μ.1 (v 0 • toPlane (1, 0) + v 1 • toPlane (0, 1)) := by rw [← hv]
-    _ ≤ μ.1 (v 0 • toPlane (1, 0)) + μ.1 (v 1 • toPlane (0, 1)) := map_add_le_add _ _ _
-    _ = |v 0| * μ.1 (toPlane (1, 0)) + |v 1| * μ.1 (toPlane (0, 1)) := by
+  have h0 : 0 ≤ μ.val (toPlane (1, 0)) := apply_nonneg _ _
+  have h1 : 0 ≤ μ.val (toPlane (0, 1)) := apply_nonneg _ _
+  calc μ.val v = μ.val (v 0 • toPlane (1, 0) + v 1 • toPlane (0, 1)) := by rw [← hv]
+    _ ≤ μ.val (v 0 • toPlane (1, 0)) + μ.val (v 1 • toPlane (0, 1)) := map_add_le_add _ _ _
+    _ = |v 0| * μ.val (toPlane (1, 0)) + |v 1| * μ.val (toPlane (0, 1)) := by
         rw [map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs]
-    _ ≤ (μ.1 (toPlane (1, 0)) + μ.1 (toPlane (0, 1))) * planeL1 v := by
+    _ ≤ (μ.val (toPlane (1, 0)) + μ.val (toPlane (0, 1))) * planeL1 v := by
         unfold planeL1
         nlinarith [abs_nonneg (v 0), abs_nonneg (v 1)]
 
@@ -116,11 +116,11 @@ theorem uniform_of_lipschitz_of_tendsto
     (G : ℤ × ℤ → ℝ) (μ : PlaneNorm) (w : ℝ) (hw : 0 ≤ w)
     (hlip : ∀ z z' : ℤ × ℤ, |G z - G z'| ≤ w * latticeL1 (z - z'))
     (htend : ∀ x : Plane, Tendsto (fun k : ℕ+ =>
-        ((k : ℕ) : ℝ)⁻¹ * G (latticeFloor (((k : ℕ) : ℝ) • x))) atTop (𝓝 (μ.1 x)))
+        ((k : ℕ) : ℝ)⁻¹ * G (latticeFloor (((k : ℕ) : ℝ) • x))) atTop (𝓝 (μ.val x)))
     (C ε : ℝ) (hC : 0 < C) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ z : ℤ × ℤ, latticeL1 z ≤ C * n →
-      |G z - μ.1 (toPlane z)| ≤ ε * n := by
-  set M : ℝ := μ.1 (toPlane (1, 0)) + μ.1 (toPlane (0, 1)) with hM
+      |G z - μ.val (toPlane z)| ≤ ε * n := by
+  set M : ℝ := μ.val (toPlane (1, 0)) + μ.val (toPlane (0, 1)) with hM
   have hM0 : 0 ≤ M := add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)
   have hD : 0 < w + M + 1 := by linarith
   set δ : ℝ := ε / (3 * (w + M + 1)) with hδ
@@ -131,10 +131,10 @@ theorem uniform_of_lipschitz_of_tendsto
   obtain ⟨S, -, hSfin, hcover⟩ :=
     (isCompact_closedBall (0 : Plane) C).finite_cover_balls (e := δ / 2) (by positivity)
   have hev : ∀ᶠ k : ℕ+ in atTop, ∀ y ∈ S,
-      |((k : ℕ) : ℝ)⁻¹ * G (latticeFloor (((k : ℕ) : ℝ) • y)) - μ.1 y| < ε / 3 := by
+      |((k : ℕ) : ℝ)⁻¹ * G (latticeFloor (((k : ℕ) : ℝ) • y)) - μ.val y| < ε / 3 := by
     rw [Filter.eventually_all_finite hSfin]
     intro y _
-    have := (htend y).eventually (Metric.ball_mem_nhds (μ.1 y) (show 0 < ε / 3 by positivity))
+    have := (htend y).eventually (Metric.ball_mem_nhds (μ.val y) (show 0 < ε / 3 by positivity))
     filter_upwards [this] with k hk
     simpa [Metric.mem_ball, Real.dist_eq] using hk
   obtain ⟨k₀, hk₀⟩ := Filter.eventually_atTop.1 hev
@@ -168,30 +168,30 @@ theorem uniform_of_lipschitz_of_tendsto
     refine (hlip z f).trans (mul_le_mul_of_nonneg_left ?_ hw)
     have := latticeL1_sub_latticeFloor_le (n : ℝ) hnR.le z x y hxz
     nlinarith
-  have hB : |G f - n * μ.1 y| ≤ n * (ε / 3) := by
+  have hB : |G f - n * μ.val y| ≤ n * (ε / 3) := by
     have h := hk₀ ⟨n, hn1⟩ (by exact_mod_cast hnk) y hyS
-    have h' : |(n : ℝ)⁻¹ * G f - μ.1 y| < ε / 3 := h
-    have : G f - n * μ.1 y = n * ((n : ℝ)⁻¹ * G f - μ.1 y) := by field_simp
+    have h' : |(n : ℝ)⁻¹ * G f - μ.val y| < ε / 3 := h
+    have : G f - n * μ.val y = n * ((n : ℝ)⁻¹ * G f - μ.val y) := by field_simp
     rw [this, abs_mul, abs_of_pos hnR]
     exact mul_le_mul_of_nonneg_left h'.le hnR.le
-  have hCμ : |n * μ.1 y - μ.1 (toPlane z)| ≤ n * (M * δ) := by
-    have e : μ.1 (toPlane z) = n * μ.1 x := by
+  have hCμ : |n * μ.val y - μ.val (toPlane z)| ≤ n * (M * δ) := by
+    have e : μ.val (toPlane z) = n * μ.val x := by
       rw [← hxz, map_smul_eq_mul, Real.norm_natCast]
-    have h1 : |μ.1 y - μ.1 x| ≤ μ.1 (x - y) := by
+    have h1 : |μ.val y - μ.val x| ≤ μ.val (x - y) := by
       rw [abs_sub_comm]; exact abs_sub_map_le_sub _ _ _
-    have h2 : μ.1 (x - y) ≤ M * δ :=
+    have h2 : μ.val (x - y) ≤ M * δ :=
       (seminorm_le_mul_planeL1 μ (x - y)).trans
         (mul_le_mul_of_nonneg_left hxy'.le hM0)
-    have : n * μ.1 y - μ.1 (toPlane z) = n * (μ.1 y - μ.1 x) := by rw [e]; ring
+    have : n * μ.val y - μ.val (toPlane z) = n * (μ.val y - μ.val x) := by rw [e]; ring
     rw [this, abs_mul, abs_of_pos hnR]
     exact mul_le_mul_of_nonneg_left (h1.trans h2) hnR.le
   have hnε : 2 * w ≤ n * (ε / 3) := by
     have : 6 * w ≤ n * ε := by
       rwa [div_le_iff₀ hε] at hnw
     nlinarith
-  calc |G z - μ.1 (toPlane z)|
-      = |(G z - G f) + (G f - n * μ.1 y) + (n * μ.1 y - μ.1 (toPlane z))| := by ring_nf
-    _ ≤ |G z - G f| + |G f - n * μ.1 y| + |n * μ.1 y - μ.1 (toPlane z)| := abs_add_three _ _ _
+  calc |G z - μ.val (toPlane z)|
+      = |(G z - G f) + (G f - n * μ.val y) + (n * μ.val y - μ.val (toPlane z))| := by ring_nf
+    _ ≤ |G z - G f| + |G f - n * μ.val y| + |n * μ.val y - μ.val (toPlane z)| := abs_add_three _ _ _
     _ ≤ ε * n := by
         nlinarith [mul_le_mul_of_nonneg_left hδle hnR.le]
 

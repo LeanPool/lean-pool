@@ -53,7 +53,7 @@ lemma nerve_coveredByFaces : FaceEmbedding.CoveredByFaces (nerve p K r) := by
 def barycentricMap (x : DomainSimplex n) := ∑ i, x i • p i
 lemma continuous_barycentricMap : Continuous
     (barycentricMap p) := by apply continuous_finsetSum; intro i _; exact (((continuous_apply
-      i).comp continuous_subtype_val).smul continuous_const)
+      i).comp continuous_subtypeVal).smul continuous_const)
 lemma barycentricMap_mem_ball (x : DomainSimplex n) (v : V) (t : SupportsNear p r x v) :
     barycentricMap p x ∈ ball v r := by
  unfold barycentricMap; rw [← finsum_eq_sum_of_fintype]; exact (convex_ball v r).finsum_mem (fun
@@ -86,7 +86,7 @@ lemma exists_nerve_map (t : IsCompact K) (h : ∀ y ∈ K, ∃ i, y ∈ ball (p 
   let : CompactSpace (↥K) := isCompact_iff_compactSpace.mp t
   let U (i : Fin (n + 1)) := {x : K | x.val ∈ ball (p i) r}
   obtain ⟨f, hu⟩ := PartitionOfUnity.exists_isSubordinate (X := ↥K)
-    isClosed_univ U (fun _ => isOpen_ball.preimage continuous_subtype_val)
+    isClosed_univ U (fun _ => isOpen_ball.preimage continuous_subtypeVal)
     (fun x _ => mem_iUnion.mpr (h x.val x.prop))
   let g (x : K) : DomainSimplex n := ⟨fun i => f i x, fun i => f.nonneg _ _, by
     rw [← finsum_eq_sum_of_fintype]
@@ -112,7 +112,7 @@ lemma approximate_by_nerve [NormedSpace ℝ V] {U : Set V} (e : IsOpen U) (a : I
     exact hball ⟨z, hz⟩ (barycentricMap_mem_ball p r _ _ hx)⟩,
     by
       apply Continuous.subtype_mk
-      exact (continuous_barycentricMap p).comp continuous_subtype_val⟩
+      exact (continuous_barycentricMap p).comp continuous_subtypeVal⟩
   let lift : C(K, B) :=
     ⟨fun x => ⟨f x, x.val, x.prop, hf x⟩, f.continuous.subtype_mk _⟩
   have hnear (v : K) : (g (lift v)).val ∈ ball v.val r :=

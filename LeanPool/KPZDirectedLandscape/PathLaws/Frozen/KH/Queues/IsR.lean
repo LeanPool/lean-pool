@@ -23,7 +23,7 @@ namespace PathLaws.Queues
 
 /-- The predicate that `R` is the residual path for the specified inputs. -/
 def isR (β : PositiveTemperature) (B Y R : PinnedPath) : Prop :=
-  ∃ p : QueueInput β, p.1 = (B, Y) ∧ ∀ y : ℝ, R y = r β p y
+  ∃ p : QueueInput β, p.val = (B, Y) ∧ ∀ y : ℝ, R y = r β p y
 
 end PathLaws.Queues
 

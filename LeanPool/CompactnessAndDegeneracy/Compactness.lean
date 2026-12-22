@@ -8425,17 +8425,17 @@ private def CharTwoLinePairAvoidance : Prop :=
           p.val ≤ Z.val ∧ p.val ≤ (C i).val) →
       (∀ i : Fin 2,
         ∃ p : SymplecticPoint K,
-          p.1 ≤ X.1 ∧ p.1 ≤ (C i).1) →
+          p.val ≤ X.val ∧ p.val ≤ (C i).val) →
       (∀ i : Fin 2,
         ∃ p : SymplecticPoint K,
-          p.1 ≤ Y.1 ∧ p.1 ≤ (C' i).1) →
+          p.val ≤ Y.val ∧ p.val ≤ (C' i).val) →
       (∀ i : Fin 2,
         ∃ p : SymplecticPoint K,
-          p.1 ≤ Z.1 ∧ p.1 ≤ (C' i).1) →
+          p.val ≤ Z.val ∧ p.val ≤ (C' i).val) →
       (∀ i : Fin 2,
         ∃ p : SymplecticPoint K,
-          p.1 ≤ X'.1 ∧ p.1 ≤ (C' i).1) →
-      Disjoint X.1 X'.1
+          p.val ≤ X'.val ∧ p.val ≤ (C' i).val) →
+      Disjoint X.val X'.val
 
 private theorem symplecticQuadrangle_no_jTemplate_of_char_two_line_avoidance
     (havoid : CharTwoLinePairAvoidance K)
@@ -8532,27 +8532,27 @@ private theorem symplecticQuadrangle_no_jTemplate_of_char_two_line_avoidance
           hom (.inl (.inl (1 : Fin 4)))
       rw [hX, hX', heq]
     exact (by decide : (0 : Fin 4) ≠ 1) hbaseeq
-  have hYZ : Disjoint Y.1 Z.1 := by
+  have hYZ : Disjoint Y.val Z.val := by
     simpa [B] using
       subdivisionLine_bases_disjoint K (θ 0) B C hB hC
         (by decide : (1 : Fin 3) ≠ 2) (0 : Fin 2)
-  have hXY : Disjoint X.1 Y.1 := by
+  have hXY : Disjoint X.val Y.val := by
     simpa [B] using
       subdivisionLine_bases_disjoint K (θ 0) B C hB hC
         (by decide : (0 : Fin 3) ≠ 1) (0 : Fin 2)
-  have hXZ : Disjoint X.1 Z.1 := by
+  have hXZ : Disjoint X.val Z.val := by
     simpa [B] using
       subdivisionLine_bases_disjoint K (θ 0) B C hB hC
         (by decide : (0 : Fin 3) ≠ 2) (0 : Fin 2)
-  have hX'Y : Disjoint X'.1 Y.1 := by
+  have hX'Y : Disjoint X'.val Y.val := by
     simpa [B'] using
       subdivisionLine_bases_disjoint K (θ 1) B' C' hB' hC'
         (by decide : (0 : Fin 3) ≠ 1) (0 : Fin 2)
-  have hX'Z : Disjoint X'.1 Z.1 := by
+  have hX'Z : Disjoint X'.val Z.val := by
     simpa [B'] using
       subdivisionLine_bases_disjoint K (θ 1) B' C' hB' hC'
         (by decide : (0 : Fin 3) ≠ 2) (0 : Fin 2)
-  have hdisjoint : Disjoint X.1 X'.1 := by
+  have hdisjoint : Disjoint X.val X'.val := by
     apply havoid Y Z X X'
       hYZ hXY hXZ hX'Y hX'Z hXX' C C'
       (subdivisionLine_centers_injective K (θ 0) C hC)
@@ -8603,14 +8603,14 @@ private theorem symplecticQuadrangle_no_jTemplate_of_char_two_line_avoidance
     (hom (.inl (.inl (1 : Fin 4))))
     (hom (.inr (.inr ()))) at hadjX'
   rw [hX', hpjoin] at hadjX'
-  have hpX' : p.1 ≤ X'.1 :=
+  have hpX' : p.val ≤ X'.val :=
     (symplecticQuadrangle_incidence_adj K p X').mp
       hadjX'.symm
   have hpzero :
-      p.1 = (⊥ : Submodule K (SymplecticVector K)) :=
+      p.val = (⊥ : Submodule K (SymplecticVector K)) :=
     eq_bot_iff.mpr
       ((le_inf hpX hpX').trans hdisjoint.le_bot)
-  have hdim := p.2
+  have hdim := p.property
   rw [hpzero] at hdim
   simp only [finrank_bot, zero_ne_one] at hdim
 
@@ -8624,21 +8624,21 @@ variable (K : Type*) [Field K] [CharP K 2] [Finite K]
 
 private lemma symplecticLine_char_two_canonical_zero_diagonal
     (X : SymplecticLine K)
-    (hXH : Disjoint X.1 (symmetricGraphLine K 0 0 0).1)
-    (hXV : Disjoint X.1 (symplecticVerticalLine K).1)
+    (hXH : Disjoint X.val (symmetricGraphLine K 0 0 0).val)
+    (hXV : Disjoint X.val (symplecticVerticalLine K).val)
     (centers : Fin 2 → SymplecticLine K)
     (hcenters : Function.Injective centers)
     (hH : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ (symmetricGraphLine K 0 0 0).1 ∧
-          p.1 ≤ (centers i).1)
+        p.val ≤ (symmetricGraphLine K 0 0 0).val ∧
+          p.val ≤ (centers i).val)
     (hV : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ (symplecticVerticalLine K).1 ∧
-          p.1 ≤ (centers i).1)
+        p.val ≤ (symplecticVerticalLine K).val ∧
+          p.val ≤ (centers i).val)
     (hX : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ X.1 ∧ p.1 ≤ (centers i).1) :
+        p.val ≤ X.val ∧ p.val ≤ (centers i).val) :
     ∃ b : K, X = symmetricGraphLine K 0 b 0 := by
   classical
   obtain ⟨a, b, c, hXgraph, _⟩ :=
@@ -8662,10 +8662,10 @@ private lemma symplecticLine_char_two_canonical_zero_diagonal
     exact (by decide : (0 : Fin 2) ≠ 1) hindex
   have hfirst :
       ∃ p : SymplecticPoint K,
-        p.1 ≤ (symmetricGraphLine K a b c).1 ∧
-          p.1 ≤
+        p.val ≤ (symmetricGraphLine K a b c).val ∧
+          p.val ≤
             (coordinateCenterLine K (x 0) (y 0)
-              (projectiveDirection_nonzero_left K hind)).1 := by
+              (projectiveDirection_nonzero_left K hind)).val := by
     obtain ⟨p, hpX, hpC⟩ := hX 0
     refine ⟨p, ?_, ?_⟩
     · rw [← hXgraph]
@@ -8674,10 +8674,10 @@ private lemma symplecticLine_char_two_canonical_zero_diagonal
       exact hpC
   have hsecond :
       ∃ p : SymplecticPoint K,
-        p.1 ≤ (symmetricGraphLine K a b c).1 ∧
-          p.1 ≤
+        p.val ≤ (symmetricGraphLine K a b c).val ∧
+          p.val ≤
             (coordinateCenterLine K (x 1) (y 1)
-              (projectiveDirection_nonzero_right K hind)).1 := by
+              (projectiveDirection_nonzero_right K hind)).val := by
     obtain ⟨p, hpX, hpC⟩ := hX 1
     refine ⟨p, ?_, ?_⟩
     · rw [← hXgraph]
@@ -8695,10 +8695,10 @@ private lemma symplecticAutomorphism_commonPoint
     (e : SymplecticAutomorphism K)
     (L M : SymplecticLine K)
     (hpoint : ∃ p : SymplecticPoint K,
-      p.1 ≤ L.1 ∧ p.1 ≤ M.1) :
+      p.val ≤ L.val ∧ p.val ≤ M.val) :
     ∃ p : SymplecticPoint K,
-      p.1 ≤ (symplecticAutomorphismLine K e L).1 ∧
-        p.1 ≤ (symplecticAutomorphismLine K e M).1 := by
+      p.val ≤ (symplecticAutomorphismLine K e L).val ∧
+        p.val ≤ (symplecticAutomorphismLine K e M).val := by
   obtain ⟨p, hpL, hpM⟩ := hpoint
   exact ⟨symplecticAutomorphismPoint K e p,
     (symplecticAutomorphism_incidence_iff K e p L).mpr hpL,
@@ -8706,30 +8706,30 @@ private lemma symplecticAutomorphism_commonPoint
 
 private lemma symplecticLine_char_two_disjoint_of_two_common_center_pairs
     (Y Z X X' : SymplecticLine K)
-    (hYZ : Disjoint Y.1 Z.1)
-    (hXY : Disjoint X.1 Y.1)
-    (hXZ : Disjoint X.1 Z.1)
-    (hX'Y : Disjoint X'.1 Y.1)
-    (hX'Z : Disjoint X'.1 Z.1)
+    (hYZ : Disjoint Y.val Z.val)
+    (hXY : Disjoint X.val Y.val)
+    (hXZ : Disjoint X.val Z.val)
+    (hX'Y : Disjoint X'.val Y.val)
+    (hX'Z : Disjoint X'.val Z.val)
     (hXX' : X ≠ X')
     (C C' : Fin 2 → SymplecticLine K)
     (hCinj : Function.Injective C)
     (hC'inj : Function.Injective C')
     (hCY : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ Y.1 ∧ p.1 ≤ (C i).1)
+        p.val ≤ Y.val ∧ p.val ≤ (C i).val)
     (hCZ : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ Z.1 ∧ p.1 ≤ (C i).1)
+        p.val ≤ Z.val ∧ p.val ≤ (C i).val)
     (hCX : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ X.1 ∧ p.1 ≤ (C i).1)
+        p.val ≤ X.val ∧ p.val ≤ (C i).val)
     (hC'Y : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ Y.1 ∧ p.1 ≤ (C' i).1)
+        p.val ≤ Y.val ∧ p.val ≤ (C' i).val)
     (hC'Z : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ Z.1 ∧ p.1 ≤ (C' i).1)
+        p.val ≤ Z.val ∧ p.val ≤ (C' i).1)
     (hC'X : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
         p.1 ≤ X'.1 ∧ p.1 ≤ (C' i).1) :

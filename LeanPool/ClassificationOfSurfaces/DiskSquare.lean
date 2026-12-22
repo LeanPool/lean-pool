@@ -3040,7 +3040,7 @@ def sourceSideParameter
     (l r : ℕ) (i : Fin (l + r)) (t : unitInterval) :
     Set.Icc (0 : ℝ) ((l : ℝ) + r) :=
   ⟨(i : ℝ) + (t : ℝ), by
-    have h := (polygonSideParameter i t).2
+    have h := (polygonSideParameter i t).property
     change
       0 ≤ (i : ℝ) + (t : ℝ) ∧
         (i : ℝ) + (t : ℝ) ≤ (l + r : ℕ) at h
@@ -3084,7 +3084,7 @@ theorem sourceCellHomeomorph_side
     ring
   rw [hangle]
   exact sourceCellHomeomorph_ofCircle_exp l r hl hr
-    ((i : ℝ) + (t : ℝ)) (sourceSideParameter l r i t).2
+    ((i : ℝ) + (t : ℝ)) (sourceSideParameter l r i t).property
 
 theorem boundaryInclusion_finalOldArc_polygonSide
     (l : ℕ) (hl : 0 < l) (i : Fin l) (t : unitInterval) :
@@ -3096,10 +3096,10 @@ theorem boundaryInclusion_finalOldArc_polygonSide
   apply Subtype.ext
   change
     (leftPlacement
-        (finalOldArcLocal l hl (polygonSideParameter i t))).1 =
+        (finalOldArcLocal l hl (polygonSideParameter i t))).val =
       (leftPlacement
         (finalSideCellHomeomorph l hl
-          (PolygonCell.side (Fin.castAdd 1 i) t))).1
+          (PolygonCell.side (Fin.castAdd 1 i) t))).val
   apply congrArg Subtype.val
   apply congrArg leftPlacement
   rw [finalOldArcLocal_apply, PolygonCell.side]
@@ -3122,10 +3122,10 @@ theorem boundaryInclusion_firstOldArc_polygonSide
   apply Subtype.ext
   change
     (rightPlacement
-        (firstOldArcLocal r hr (polygonSideParameter i t))).1 =
+        (firstOldArcLocal r hr (polygonSideParameter i t))).val =
       (rightPlacement
         (firstSideCellHomeomorph r hr
-          (PolygonCell.side (i.addNat 1) t))).1
+          (PolygonCell.side (i.addNat 1) t))).val
   apply congrArg Subtype.val
   apply congrArg rightPlacement
   rw [firstOldArcLocal_apply, PolygonCell.side]
@@ -3145,9 +3145,9 @@ theorem outerArc_source_left_side
         (sourceSideParameter l r (Fin.castAdd r i) t) =
       finalOldArc l hl (polygonSideParameter i t) := by
   have hx :
-      (sourceSideParameter l r (Fin.castAdd r i) t).1 ≤ l := by
+      (sourceSideParameter l r (Fin.castAdd r i) t).val ≤ l := by
     change (i : ℝ) + (t : ℝ) ≤ l
-    exact (polygonSideParameter i t).2.2
+    exact (polygonSideParameter i t).property.2
   rw [outerArc_apply_of_le l r hl hr _ hx]
   apply congrArg (finalOldArc l hl)
   apply Subtype.ext
@@ -3162,14 +3162,14 @@ theorem outerArc_source_right_side
   let x :=
     sourceSideParameter l r (Fin.natAdd l i) t
   let s := polygonSideParameter i t
-  by_cases hsZero : s.1 = 0
-  · have hxLe : x.1 ≤ l := by
+  by_cases hsZero : s.val = 0
+  · have hxLe : x.val ≤ l := by
       dsimp [x, sourceSideParameter, s, polygonSideParameter] at hsZero ⊢
       simp only [Nat.cast_add]
       linarith
     rw [outerArc_apply_of_le l r hl hr x hxLe]
     have hxLast :
-        (⟨x.1, ⟨x.2.1, hxLe⟩⟩ : Set.Icc (0 : ℝ) l) =
+        (⟨x.val, ⟨x.property.1, hxLe⟩⟩ : Set.Icc (0 : ℝ) l) =
           ⟨l, by simp only [mem_Icc, Nat.cast_nonneg, Std.le_refl, and_self]⟩ := by
       apply Subtype.ext
       dsimp [x, sourceSideParameter, s, polygonSideParameter] at hsZero ⊢
@@ -3179,9 +3179,9 @@ theorem outerArc_source_right_side
     apply congrArg (firstOldArc r hr)
     apply Subtype.ext
     exact hsZero.symm
-  · have hsPos : 0 < s.1 :=
-      lt_of_le_of_ne s.2.1 (Ne.symm hsZero)
-    have hxNot : ¬x.1 ≤ l := by
+  · have hsPos : 0 < s.val :=
+      lt_of_le_of_ne s.property.1 (Ne.symm hsZero)
+    have hxNot : ¬x.val ≤ l := by
       dsimp [x, sourceSideParameter, s, polygonSideParameter] at hsPos ⊢
       simp only [Nat.cast_add]
       linarith

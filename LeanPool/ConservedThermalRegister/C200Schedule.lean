@@ -200,7 +200,7 @@ theorem field_room {M : ℕ} {ri : ℝ} (hr : 0 ≤ ri) (room : 1 ≤ ri * M) (d
   refine ⟨bound.trans (db.trans mono), ?_⟩
   have ww : (w : ℝ) ≤ ri * L := Nat.floor_le (mul_nonneg hr (Nat.cast_nonneg L))
   push_cast
-  rw [← Real.exp_log (by norm_num : 0 < (2 : ℝ)), ← Real.exp_nat_mul]
+  rw [← Real.exp_log (by norm_num : 0 < (2 : ℝ)), ← Real.exp_natCast_mul]
   rw [Real.log_exp]; apply Real.exp_le_exp.mpr
   nlinarith [mul_le_mul_of_nonneg_right ww (Real.log_pos (by norm_num : 1 < (2 : ℝ))).le]
 

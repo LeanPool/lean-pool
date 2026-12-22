@@ -56,8 +56,8 @@ theorem single_field (F : Subfield ℂ) (t : ℂ) (tn : t ≠ 0) (tr : Transcend
   obtain ⟨S,inc,hx,ht,rig⟩ := reciprocal_base F t _ tr P mon deg rt hp odd
   have hsq (i) : halfVal a i ^ 2 ∈ S := by
     rw [halfVal_pow,←fac]
-    exact S.div_mem (S.mul_mem (S.mul_mem (inc (c i).2) (S.sub_mem ht (inc (h i).2)))
-      (S.sub_mem ht (inc (l i).2))) ht
+    exact S.div_mem (S.mul_mem (S.mul_mem (inc (c i).property) (S.sub_mem ht (inc (h i).property)))
+      (S.sub_mem ht (inc (l i).property))) ht
   obtain ⟨H,hs,mem,hr⟩ := radical_tower S _ hx hp odd rig (halfVal a) hsq
   exact ⟨H,inc.trans hs,hs ht,mem,hr⟩
 end

@@ -27,7 +27,7 @@ open CurvatureVariance
 
 /-- Reflection in the horizontal axis preserves the scale envelope. -/
 theorem scSwap_envelopeB_neg (μ : PtNorm 1)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (ρ A s t : ℝ) :
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (ρ A s t : ℝ) :
     envelopeB μ ρ A s (-t) = envelopeB μ ρ A s t := by
   unfold envelopeB
   simp_rw [scSwap_scaleRA_neg μ hrefl]
@@ -48,9 +48,9 @@ private theorem scSwap_envelopeB_le (μ : PtNorm 1) {ρ A s t t' C : ℝ} (hρ :
       mul_le_mul_of_nonneg_left (le_envelopeB μ hρ hA hm hms t') hC
 
 /-- The envelope comparison is uniform in amplitude and length. -/
-theorem envelopeB_swap (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {ρ : ℝ} (hρ : 0 < ρ) :
+theorem envelopeB_swap (μ : PtNorm 1) (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t : ℝ, 1 ≤ |t| → |t| ≤ 4 → ∀ A s : ℝ, 0 < A → 1 ≤ s →
       envelopeB μ ρ A s t ≤ C * envelopeB μ ρ A s (1 / |t|) ∧
         envelopeB μ ρ A s (1 / |t|) ≤ C * envelopeB μ ρ A s t := by

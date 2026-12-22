@@ -23,8 +23,8 @@ local notation "RI" => RecursionIndexZero
 /-- A family of closed prefixes which literally restrict to one another. -/
 structure CompatiblePrefixFamily (j : RI) where
   /-- The closed protected prefix assigned to each index below the limit. -/
-  item : ∀ i : Set.Iio j, ProtectedPrefix i.1
-  coherent : ∀ (i k : Set.Iio j) (hik : i.1 ≤ k.1),
+  item : ∀ i : Set.Iio j, ProtectedPrefix i.val
+  coherent : ∀ (i k : Set.Iio j) (hik : i.val ≤ k.val),
     ((item k).restriction hik).chain = (item i).chain
 
 namespace ProtectedPrefix
@@ -61,51 +61,51 @@ noncomputable def link (i k : Set.Iio j) (hik : i ≤ k) :
 /-- Equality between an earlier top stage and the corresponding stage inside a
 later compatible prefix. -/
 theorem stageEq (i k : Set.Iio j) (hik : i ≤ k) :
-    (F.item k).chain.stage ⟨i.1, hik⟩ = F.stage i :=
+    (F.item k).chain.stage ⟨i.val, hik⟩ = F.stage i :=
   congrArg
-    (fun C : ProtectedChain (ι := Set.Iic i.1) ((1 : ℝ) / 2) 1 =>
-      C.stage ⟨i.1, show i.1 ≤ i.1 from le_rfl⟩)
+    (fun C : ProtectedChain (ι := Set.Iic i.val) ((1 : ℝ) / 2) 1 =>
+      C.stage ⟨i.val, show i.val ≤ i.val from le_rfl⟩)
     (F.coherent i k hik)
 
 theorem link_sourceEmbedding_apply (i k : Set.Iio j) (hik : i ≤ k)
     (x : (F.stage i).source) :
     (F.link i k hik).sourceEmbedding x =
       (F.item k).chain.sourceSystem.embed
-        ⟨i.1, hik⟩ ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩ hik
+        ⟨i.val, hik⟩ ⟨k.val, show k.val ≤ k.val from le_rfl⟩ hik
         (ProtectedStage.castSourcePoint (F.stageEq i k hik).symm x) := by
   exact ProtectedLink.castSource_sourceEmbedding
     (F.stageEq i k hik) ((F.item k).chain.link
-      ⟨i.1, hik⟩ ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩ hik) x
+      ⟨i.val, hik⟩ ⟨k.val, show k.val ≤ k.val from le_rfl⟩ hik) x
 
 theorem link_targetEmbedding_apply (i k : Set.Iio j) (hik : i ≤ k)
     (x : (F.stage i).target) :
     (F.link i k hik).targetEmbedding x =
       (F.item k).chain.targetSystem.embed
-        ⟨i.1, hik⟩ ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩ hik
+        ⟨i.val, hik⟩ ⟨k.val, show k.val ≤ k.val from le_rfl⟩ hik
         (ProtectedStage.castTargetPoint (F.stageEq i k hik).symm x) := by
   exact ProtectedLink.castSource_targetEmbedding
     (F.stageEq i k hik) ((F.item k).chain.link
-      ⟨i.1, hik⟩ ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩ hik) x
+      ⟨i.val, hik⟩ ⟨k.val, show k.val ≤ k.val from le_rfl⟩ hik) x
 
 theorem link_sourceProjection_apply (i k : Set.Iio j) (hik : i ≤ k)
     (z : (F.stage k).source) :
     (F.link i k hik).sourceProjection z =
       ProtectedStage.castSourcePoint (F.stageEq i k hik)
         ((F.item k).chain.sourceSystem.project
-          ⟨i.1, hik⟩ ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩ hik z) := by
+          ⟨i.val, hik⟩ ⟨k.val, show k.val ≤ k.val from le_rfl⟩ hik z) := by
   exact ProtectedLink.castSource_sourceProjection
     (F.stageEq i k hik) ((F.item k).chain.link
-      ⟨i.1, hik⟩ ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩ hik) z
+      ⟨i.val, hik⟩ ⟨k.val, show k.val ≤ k.val from le_rfl⟩ hik) z
 
 theorem link_targetProjection_apply (i k : Set.Iio j) (hik : i ≤ k)
     (z : (F.stage k).target) :
     (F.link i k hik).targetProjection z =
       ProtectedStage.castTargetPoint (F.stageEq i k hik)
         ((F.item k).chain.targetSystem.project
-          ⟨i.1, hik⟩ ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩ hik z) := by
+          ⟨i.val, hik⟩ ⟨k.val, show k.val ≤ k.val from le_rfl⟩ hik z) := by
   exact ProtectedLink.castSource_targetProjection
     (F.stageEq i k hik) ((F.item k).chain.link
-      ⟨i.1, hik⟩ ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩ hik) z
+      ⟨i.val, hik⟩ ⟨k.val, show k.val ≤ k.val from le_rfl⟩ hik) z
 
 /-- Transporting both ends of a dependent map respects equality of its index. -/
 private theorem transportedMap_congr {Index Stage : Type*} (space : Stage → Type*)
@@ -124,18 +124,18 @@ theorem source_cast_embed_eq_later (i k m : Set.Iio j)
     (hik : i ≤ k) (hkm : k ≤ m) (x : (F.stage i).source) :
     ProtectedStage.castSourcePoint (F.stageEq k m hkm).symm
         ((F.item k).chain.sourceSystem.embed
-          ⟨i.1, hik⟩ ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩ hik
+          ⟨i.val, hik⟩ ⟨k.val, show k.val ≤ k.val from le_rfl⟩ hik
           (ProtectedStage.castSourcePoint (F.stageEq i k hik).symm x)) =
       (F.item m).chain.sourceSystem.embed
-        ⟨i.1, hik.trans hkm⟩ ⟨k.1, hkm⟩ hik
+        ⟨i.val, hik.trans hkm⟩ ⟨k.val, hkm⟩ hik
         (ProtectedStage.castSourcePoint
           (F.stageEq i m (hik.trans hkm)).symm x) := by
-  let a : Set.Iic k.1 := ⟨i.1, hik⟩
-  let b : Set.Iic k.1 := ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩
+  let a : Set.Iic k.val := ⟨i.val, hik⟩
+  let b : Set.Iic k.val := ⟨k.val, show k.val ≤ k.val from le_rfl⟩
   have h := transportedMap_congr
     (fun S : ProtectedStage.{0} ((1 : ℝ) / 2) => S.source)
     ProtectedStage.castSourcePoint
-    (fun C : ProtectedChain (ι := Set.Iic k.1) ((1 : ℝ) / 2) 1 => C.stage a)
+    (fun C : ProtectedChain (ι := Set.Iic k.val) ((1 : ℝ) / 2) 1 => C.stage a)
     (fun C => C.stage b) (fun C => C.sourceSystem.embed a b hik)
     (F.coherent k m hkm) (F.stageEq i m (hik.trans hkm)) (F.stageEq i k hik)
     rfl (F.stageEq k m hkm).symm x
@@ -147,18 +147,18 @@ theorem target_cast_embed_eq_later (i k m : Set.Iio j)
     (hik : i ≤ k) (hkm : k ≤ m) (x : (F.stage i).target) :
     ProtectedStage.castTargetPoint (F.stageEq k m hkm).symm
         ((F.item k).chain.targetSystem.embed
-          ⟨i.1, hik⟩ ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩ hik
+          ⟨i.val, hik⟩ ⟨k.val, show k.val ≤ k.val from le_rfl⟩ hik
           (ProtectedStage.castTargetPoint (F.stageEq i k hik).symm x)) =
       (F.item m).chain.targetSystem.embed
-        ⟨i.1, hik.trans hkm⟩ ⟨k.1, hkm⟩ hik
+        ⟨i.val, hik.trans hkm⟩ ⟨k.val, hkm⟩ hik
         (ProtectedStage.castTargetPoint
           (F.stageEq i m (hik.trans hkm)).symm x) := by
-  let a : Set.Iic k.1 := ⟨i.1, hik⟩
-  let b : Set.Iic k.1 := ⟨k.1, show k.1 ≤ k.1 from le_rfl⟩
+  let a : Set.Iic k.val := ⟨i.val, hik⟩
+  let b : Set.Iic k.val := ⟨k.val, show k.val ≤ k.val from le_rfl⟩
   have h := transportedMap_congr
     (fun S : ProtectedStage.{0} ((1 : ℝ) / 2) => S.target)
     ProtectedStage.castTargetPoint
-    (fun C : ProtectedChain (ι := Set.Iic k.1) ((1 : ℝ) / 2) 1 => C.stage a)
+    (fun C : ProtectedChain (ι := Set.Iic k.val) ((1 : ℝ) / 2) 1 => C.stage a)
     (fun C => C.stage b) (fun C => C.targetSystem.embed a b hik)
     (F.coherent k m hkm) (F.stageEq i m (hik.trans hkm)) (F.stageEq i k hik)
     rfl (F.stageEq k m hkm).symm x
@@ -170,17 +170,17 @@ theorem source_cast_project_eq_later (a i k : Set.Iio j)
     (hai : a ≤ i) (hik : i ≤ k) (x : (F.stage i).source) :
     ProtectedStage.castSourcePoint (F.stageEq a k (hai.trans hik))
         ((F.item k).chain.sourceSystem.project
-          ⟨a.1, hai.trans hik⟩ ⟨i.1, hik⟩ hai
+          ⟨a.val, hai.trans hik⟩ ⟨i.val, hik⟩ hai
           (ProtectedStage.castSourcePoint (F.stageEq i k hik).symm x)) =
       ProtectedStage.castSourcePoint (F.stageEq a i hai)
         ((F.item i).chain.sourceSystem.project
-          ⟨a.1, hai⟩ ⟨i.1, show i.1 ≤ i.1 from le_rfl⟩ hai x) := by
-  let b : Set.Iic i.1 := ⟨a.1, hai⟩
-  let c : Set.Iic i.1 := ⟨i.1, show i.1 ≤ i.1 from le_rfl⟩
+          ⟨a.val, hai⟩ ⟨i.val, show i.val ≤ i.val from le_rfl⟩ hai x) := by
+  let b : Set.Iic i.val := ⟨a.val, hai⟩
+  let c : Set.Iic i.val := ⟨i.val, show i.val ≤ i.val from le_rfl⟩
   have h := transportedMap_congr
     (fun S : ProtectedStage.{0} ((1 : ℝ) / 2) => S.source)
     ProtectedStage.castSourcePoint
-    (fun C : ProtectedChain (ι := Set.Iic i.1) ((1 : ℝ) / 2) 1 => C.stage c)
+    (fun C : ProtectedChain (ι := Set.Iic i.val) ((1 : ℝ) / 2) 1 => C.stage c)
     (fun C => C.stage b) (fun C => C.sourceSystem.project b c hai)
     (F.coherent i k hik) (F.stageEq i k hik) rfl
     (F.stageEq a k (hai.trans hik)) (F.stageEq a i hai) x
@@ -192,17 +192,17 @@ theorem target_cast_project_eq_later (a i k : Set.Iio j)
     (hai : a ≤ i) (hik : i ≤ k) (x : (F.stage i).target) :
     ProtectedStage.castTargetPoint (F.stageEq a k (hai.trans hik))
         ((F.item k).chain.targetSystem.project
-          ⟨a.1, hai.trans hik⟩ ⟨i.1, hik⟩ hai
+          ⟨a.val, hai.trans hik⟩ ⟨i.val, hik⟩ hai
           (ProtectedStage.castTargetPoint (F.stageEq i k hik).symm x)) =
       ProtectedStage.castTargetPoint (F.stageEq a i hai)
         ((F.item i).chain.targetSystem.project
-          ⟨a.1, hai⟩ ⟨i.1, show i.1 ≤ i.1 from le_rfl⟩ hai x) := by
-  let b : Set.Iic i.1 := ⟨a.1, hai⟩
-  let c : Set.Iic i.1 := ⟨i.1, show i.1 ≤ i.1 from le_rfl⟩
+          ⟨a.val, hai⟩ ⟨i.val, show i.val ≤ i.val from le_rfl⟩ hai x) := by
+  let b : Set.Iic i.val := ⟨a.val, hai⟩
+  let c : Set.Iic i.val := ⟨i.val, show i.val ≤ i.val from le_rfl⟩
   have h := transportedMap_congr
     (fun S : ProtectedStage.{0} ((1 : ℝ) / 2) => S.target)
     ProtectedStage.castTargetPoint
-    (fun C : ProtectedChain (ι := Set.Iic i.1) ((1 : ℝ) / 2) 1 => C.stage c)
+    (fun C : ProtectedChain (ι := Set.Iic i.val) ((1 : ℝ) / 2) 1 => C.stage c)
     (fun C => C.stage b) (fun C => C.targetSystem.project b c hai)
     (F.coherent i k hik) (F.stageEq i k hik) rfl
     (F.stageEq a k (hai.trans hik)) (F.stageEq a i hai) x
@@ -223,7 +223,7 @@ noncomputable def openChain :
       simp only [link, ProtectedPrefix.linkOfRestriction,
         ProtectedLink.castSource]
       exact (F.item i).chain.sourceSystem.embed_refl
-        ⟨i.1, show i.1 ≤ i.1 from le_rfl⟩ x
+        ⟨i.val, show i.val ≤ i.val from le_rfl⟩ x
     embed_trans := by
       intro i k m hik hkm x
       rw [F.link_sourceEmbedding_apply k m hkm,
@@ -231,8 +231,8 @@ noncomputable def openChain :
         F.link_sourceEmbedding_apply i m (hik.trans hkm),
         F.source_cast_embed_eq_later i k m hik hkm]
       exact (F.item m).chain.sourceSystem.embed_trans
-        ⟨i.1, hik.trans hkm⟩ ⟨k.1, hkm⟩
-        ⟨m.1, show m.1 ≤ m.1 from le_rfl⟩ hik hkm _
+        ⟨i.val, hik.trans hkm⟩ ⟨k.val, hkm⟩
+        ⟨m.val, show m.val ≤ m.val from le_rfl⟩ hik hkm _
     project_embed := by
       intro a i k hai hik x
       rw [F.link_sourceProjection_apply a k (hai.trans hik),

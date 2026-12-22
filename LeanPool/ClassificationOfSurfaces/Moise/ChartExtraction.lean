@@ -164,11 +164,11 @@ theorem ChartKind.modelCore_subset_modelRegion (k : ChartKind) :
 half-space coordinate. -/
 def halfDiskModelToHalfSpace :
     ChartKind.halfDisk.modelRegion → EuclideanHalfSpace 2 :=
-  fun p => ⟨p.1, p.2.2⟩
+  fun p => ⟨p.val, p.property.2⟩
 
 @[simp] theorem halfDiskModelToHalfSpace_val
     (p : ChartKind.halfDisk.modelRegion) :
-    (halfDiskModelToHalfSpace p).1 = p.1 :=
+    (halfDiskModelToHalfSpace p).val = p.val :=
   rfl
 
 /-- The half-disk model is an open subset of the Euclidean half-space. -/
@@ -188,17 +188,17 @@ theorem isOpenEmbedding_halfDiskModelToHalfSpace :
   refine ⟨hembed, ?_⟩
   have hrange :
       Set.range halfDiskModelToHalfSpace =
-        {p : EuclideanHalfSpace 2 | p.1 ∈ Metric.ball (0 : Plane) 1} := by
+        {p : EuclideanHalfSpace 2 | p.val ∈ Metric.ball (0 : Plane) 1} := by
     ext p
     constructor
     · rintro ⟨q, rfl⟩
-      exact q.2.1
+      exact q.property.1
     · intro hp
       let q : ChartKind.halfDisk.modelRegion :=
-        ⟨p.1, hp, p.2⟩
+        ⟨p.val, hp, p.property⟩
       exact ⟨q, EuclideanHalfSpace.ext _ _ rfl⟩
   rw [hrange]
-  exact Metric.isOpen_ball.preimage continuous_subtype_val
+  exact Metric.isOpen_ball.preimage continuous_subtypeVal
 
 /-- Boundary-relative invariance of domain in a half-disk chart.
 
@@ -236,20 +236,20 @@ theorem mem_interior_range_of_fixed_boundary_preserving_in_halfDiskChart
   have hsourceEmbedding : _root_.Topology.IsEmbedding source :=
     hf.toHomeomorph.symm.isEmbedding.comp
       (_root_.Topology.IsEmbedding.inclusion interior_subset)
-  have hsourceValue (z : O) : f (source z) = z.1 := by
+  have hsourceValue (z : O) : f (source z) = z.val := by
     exact congrArg Subtype.val
       (hf.toHomeomorph.apply_symm_apply (intoOldRange z))
   let transition : O → S := g ∘ source
   have htransitionEmbedding : _root_.Topology.IsEmbedding transition :=
     hg.comp hsourceEmbedding
   let W : Set O :=
-    {z | z.1 ∈ D ∧ transition z ∈ D}
+    {z | z.val ∈ D ∧ transition z ∈ D}
   have hWopen : IsOpen W := by
     exact
-      (hD.preimage continuous_subtype_val).inter
+      (hD.preimage continuous_subtypeVal).inter
         (hD.preimage htransitionEmbedding.continuous)
   let oldToDomain : W → D :=
-    fun z => ⟨z.1.1, z.2.1⟩
+    fun z => ⟨z.val.val, z.property.1⟩
   have holdToDomainOpen :
       _root_.Topology.IsOpenEmbedding oldToDomain := by
     let e : O → S := Subtype.val
@@ -262,7 +262,7 @@ theorem mem_interior_range_of_fixed_boundary_preserving_in_halfDiskChart
     funext z
     rfl
   let newToDomain : W → D :=
-    fun z => ⟨transition z.1, z.2.2⟩
+    fun z => ⟨transition z.val, z.property.2⟩
   have hnewToDomainEmbedding :
       _root_.Topology.IsEmbedding newToDomain := by
     have he :
@@ -284,18 +284,18 @@ theorem mem_interior_range_of_fixed_boundary_preserving_in_halfDiskChart
   have hnewMapEmbedding : _root_.Topology.IsEmbedding newMap :=
     hsurfaceChartOpen.isEmbedding.comp hnewToDomainEmbedding
   have hmapBoundary :
-      ∀ z : W, (newMap z).1 0 = 0 ↔ (oldMap z).1 0 = 0 := by
+      ∀ z : W, (newMap z).val 0 = 0 ↔ (oldMap z).val 0 = 0 := by
     intro z
     change
-      ((chart ⟨transition z.1, z.2.2⟩ : Plane) 0 = 0) ↔
-        ((chart ⟨z.1.1, z.2.1⟩ : Plane) 0 = 0)
-    rw [← hchartBoundary (transition z.1) z.2.2,
-      ← hchartBoundary z.1.1 z.2.1]
+      ((chart ⟨transition z.val, z.property.2⟩ : Plane) 0 = 0) ↔
+        ((chart ⟨z.val.val, z.property.1⟩ : Plane) 0 = 0)
+    rw [← hchartBoundary (transition z.val) z.property.2,
+      ← hchartBoundary z.val.val z.property.1]
     change
-      g (source z.1) ∈
+      g (source z.val) ∈
           (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
-        z.1.1 ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S
-    rw [hboundary (source z.1), hsourceValue z.1]
+        z.val.val ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S
+    rw [hboundary (source z.val), hsourceValue z.val]
   have hnewMapOpen : IsOpen (Set.range newMap) := by
     rw [isOpen_iff_mem_nhds]
     rintro y ⟨z, rfl⟩
@@ -333,7 +333,7 @@ theorem mem_interior_range_of_fixed_boundary_preserving_in_halfDiskChart
     have hdomainEq : newToDomain w = yd := by
       apply hsurfaceChartOpen.injective
       exact hw
-    refine ⟨source w.1, ?_⟩
+    refine ⟨source w.val, ?_⟩
     exact congrArg Subtype.val hdomainEq
   have hNimageOpen : IsOpen (Subtype.val '' N) :=
     hD.isOpenEmbedding_subtypeVal.isOpenMap N hNopen
@@ -362,7 +362,7 @@ def core : Set S :=
 
 theorem core_subset_domain : c.core ⊆ c.domain := by
   rintro x ⟨p, -, rfl⟩
-  exact p.2
+  exact p.property
 
 /-- Chart cores are compact closed disks or half-disks transported through the chart. -/
 theorem isCompact_core : IsCompact c.core := by
@@ -372,9 +372,9 @@ theorem isCompact_core : IsCompact c.core := by
     exact _root_.Topology.IsEmbedding.subtypeVal.isInducing.isCompact_preimage'
       c.kind.isCompact_modelCore fun x hx ↦
         ⟨⟨x, c.kind.modelCore_subset_modelRegion hx⟩, rfl⟩
-  let f : c.kind.modelRegion → S := fun p ↦ (c.chart.symm p).1
+  let f : c.kind.modelRegion → S := fun p ↦ (c.chart.symm p).val
   have hf : Continuous f :=
-    continuous_subtype_val.comp c.chart.symm.continuous
+    continuous_subtypeVal.comp c.chart.symm.continuous
   have hcore : c.core = f '' C := by
     ext x
     constructor
@@ -392,7 +392,7 @@ theorem mem_core_iff {s : S} :
     s ∈ c.core ↔ ∃ hs : s ∈ c.domain, ((c.chart ⟨s, hs⟩ : Plane) ∈ c.kind.modelCore) := by
   constructor
   · rintro ⟨y, hy, rfl⟩
-    exact ⟨y.2, by simpa only [Subtype.coe_eta, Set.preimage_ofPred_eq,
+    exact ⟨y.property, by simpa only [Subtype.coe_eta, Set.preimage_ofPred_eq,
       Set.mem_ofPred_eq] using hy⟩
   · rintro ⟨hs, h⟩
     exact ⟨⟨s, hs⟩, h, rfl⟩
@@ -445,12 +445,12 @@ theorem chartImage_eq_inter (x : S) :
 away from the edge. -/
 theorem chartImage_mem_nhds_of_coord_pos (x : S)
     (hpt : (0 : ℝ) <
-      (((chartAt (EuclideanHalfSpace 2) x) x)).1 0) :
+      (((chartAt (EuclideanHalfSpace 2) x) x)).val 0) :
     Subtype.val '' (chartAt (EuclideanHalfSpace 2) x).target ∈
-      𝓝 ((((chartAt (EuclideanHalfSpace 2) x) x)).1) := by
+      𝓝 ((((chartAt (EuclideanHalfSpace 2) x) x)).val) := by
   have hxsource : x ∈ (chartAt (EuclideanHalfSpace 2) x).source :=
     mem_chart_source (EuclideanHalfSpace 2) x
-  have hptE : (((chartAt (EuclideanHalfSpace 2) x) x)).1 ∈
+  have hptE : (((chartAt (EuclideanHalfSpace 2) x) x)).val ∈
       Subtype.val '' (chartAt (EuclideanHalfSpace 2) x).target :=
     ⟨_, (chartAt (EuclideanHalfSpace 2) x).map_source hxsource, rfl⟩
   rw [chartImage_eq_inter] at hptE ⊢
@@ -459,7 +459,7 @@ theorem chartImage_mem_nhds_of_coord_pos (x : S)
     (chartAt (EuclideanHalfSpace 2) x).open_target.preimage
       (modelWithCornersEuclideanHalfSpace 2).continuous_symm
   have hH : HalfPlaneSet ∈
-      𝓝 ((((chartAt (EuclideanHalfSpace 2) x) x)).1) :=
+      𝓝 ((((chartAt (EuclideanHalfSpace 2) x) x)).val) :=
     Filter.mem_of_superset (isOpen_posCoord.mem_nhds hpt) fun v hv =>
       show (0 : ℝ) ≤ v 0 from le_of_lt hv
   exact Filter.inter_mem (hVopen.mem_nhds hptE.1) hH
@@ -467,10 +467,10 @@ theorem chartImage_mem_nhds_of_coord_pos (x : S)
 /-- The chart image is a relative half-plane neighborhood of the center's image. -/
 theorem chartImage_mem_nhdsWithin (x : S) :
     Subtype.val '' (chartAt (EuclideanHalfSpace 2) x).target ∈
-      𝓝[HalfPlaneSet] (((chartAt (EuclideanHalfSpace 2) x) x).1) := by
+      𝓝[HalfPlaneSet] (((chartAt (EuclideanHalfSpace 2) x) x).val) := by
   have hxsource : x ∈ (chartAt (EuclideanHalfSpace 2) x).source :=
     mem_chart_source (EuclideanHalfSpace 2) x
-  have hptE : (((chartAt (EuclideanHalfSpace 2) x) x)).1 ∈
+  have hptE : (((chartAt (EuclideanHalfSpace 2) x) x)).val ∈
       Subtype.val '' (chartAt (EuclideanHalfSpace 2) x).target :=
     ⟨_, (chartAt (EuclideanHalfSpace 2) x).map_source hxsource, rfl⟩
   rw [chartImage_eq_inter] at hptE ⊢
@@ -485,7 +485,7 @@ consequence of planar invariance of domain. -/
 theorem coordZero_of_boundary (x : S) {y : S}
     (hy : y ∈ (chartAt (EuclideanHalfSpace 2) x).source)
     (hybd : y ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S) :
-    (((chartAt (EuclideanHalfSpace 2) x) y)).1 0 = 0 := by
+    (((chartAt (EuclideanHalfSpace 2) x) y)).val 0 = 0 := by
   have hcbi := ChartBoundaryInvariant.chartAt_extend_mem_frontier_target_of_boundary
     (S := S) x hy hybd
   have hmem : ((chartAt (EuclideanHalfSpace 2) x).extend
@@ -515,7 +515,7 @@ theorem coordZero_of_boundary (x : S) {y : S}
 coordinate is away from the edge. -/
 theorem exists_moiseChart_of_coord_pos (x : S)
     (hpt : (0 : ℝ) <
-      (((chartAt (EuclideanHalfSpace 2) x) x)).1 0) :
+      (((chartAt (EuclideanHalfSpace 2) x) x)).val 0) :
     ∃ c : MoiseChart S, c.BoundaryFaithful ∧ c.core ∈ 𝓝 x := by
   classical
   have hxsource : x ∈ (chartAt (EuclideanHalfSpace 2) x).source :=
@@ -523,17 +523,17 @@ theorem exists_moiseChart_of_coord_pos (x : S)
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp
     (Filter.inter_mem (chartImage_mem_nhds_of_coord_pos S x hpt)
       (isOpen_posCoord.mem_nhds hpt))
-  set pt : Plane := (((chartAt (EuclideanHalfSpace 2) x) x)).1
+  set pt : Plane := (((chartAt (EuclideanHalfSpace 2) x) x)).val
     with hptdef
   set domain : Set S := (chartAt (EuclideanHalfSpace 2) x).source ∩
       (chartAt (EuclideanHalfSpace 2) x) ⁻¹' (Subtype.val ⁻¹' Metric.ball pt ε) with hdomdef
   have hdomOpen : IsOpen domain :=
     (chartAt (EuclideanHalfSpace 2) x).isOpen_inter_preimage
-      (Metric.isOpen_ball.preimage continuous_subtype_val)
+      (Metric.isOpen_ball.preimage continuous_subtypeVal)
   have hdom_sub : domain ⊆ (chartAt (EuclideanHalfSpace 2) x).source := Set.inter_subset_left
   set f : domain → Plane := fun y =>
     recenter pt ε hε.ne'
-      (((chartAt (EuclideanHalfSpace 2) x) y.1)).1 with hfdef
+      (((chartAt (EuclideanHalfSpace 2) x) y.val)).val with hfdef
   have hf_emb : Topology.IsEmbedding f := by
     have hcomp := ((recenter pt ε hε.ne').isEmbedding.comp
       (Topology.IsEmbedding.subtypeVal.comp
@@ -547,7 +547,7 @@ theorem exists_moiseChart_of_coord_pos (x : S)
     ext w
     constructor
     · rintro ⟨y, rfl⟩
-      exact (recenter_mem_ball_iff hε).mpr y.2.2
+      exact (recenter_mem_ball_iff hε).mpr y.property.2
     · intro hw
       have hv : recenter pt ε hε.ne' ((recenter pt ε hε.ne').symm w) ∈ Metric.ball 0 1 := by
         rw [Homeomorph.apply_symm_apply]
@@ -567,13 +567,13 @@ theorem exists_moiseChart_of_coord_pos (x : S)
           ((chartAt (EuclideanHalfSpace 2) x).symm u) : EuclideanHalfSpace 2) ∈
             Subtype.val ⁻¹' Metric.ball pt ε
         rw [hy0img]
-        change u.1 ∈ Metric.ball pt ε
+        change u.val ∈ Metric.ball pt ε
         rw [hu_val]
         exact hvball
       refine ⟨⟨_, hy0dom⟩, ?_⟩
       change recenter pt ε hε.ne'
         (((chartAt (EuclideanHalfSpace 2) x)
-          ((chartAt (EuclideanHalfSpace 2) x).symm u))).1 = w
+          ((chartAt (EuclideanHalfSpace 2) x).symm u))).val = w
       rw [hy0img, hu_val]
       exact (recenter pt ε hε.ne').apply_symm_apply w
   refine ⟨⟨ChartKind.disk, domain, hdomOpen,
@@ -590,7 +590,7 @@ theorem exists_moiseChart_of_coord_pos (x : S)
     have hNopen : IsOpen ((chartAt (EuclideanHalfSpace 2) x).source ∩
         (chartAt (EuclideanHalfSpace 2) x) ⁻¹' (Subtype.val ⁻¹' Metric.ball pt (ε / 2))) :=
       (chartAt (EuclideanHalfSpace 2) x).isOpen_inter_preimage
-        (Metric.isOpen_ball.preimage continuous_subtype_val)
+        (Metric.isOpen_ball.preimage continuous_subtypeVal)
     have hxN : x ∈ (chartAt (EuclideanHalfSpace 2) x).source ∩
         (chartAt (EuclideanHalfSpace 2) x) ⁻¹' (Subtype.val ⁻¹' Metric.ball pt (ε / 2)) := by
       refine ⟨hxsource, ?_⟩
@@ -608,23 +608,23 @@ theorem exists_moiseChart_of_coord_pos (x : S)
 /-- Boundary case of the chart extraction: a half-disk chart at a point whose preferred chart
 coordinate lies on the edge line. -/
 theorem exists_moiseChart_of_coord_zero (x : S)
-    (hpt : (((chartAt (EuclideanHalfSpace 2) x) x)).1 0 = 0) :
+    (hpt : (((chartAt (EuclideanHalfSpace 2) x) x)).val 0 = 0) :
     ∃ c : MoiseChart S, c.BoundaryFaithful ∧ c.core ∈ 𝓝 x := by
   classical
   have hxsource : x ∈ (chartAt (EuclideanHalfSpace 2) x).source :=
     mem_chart_source (EuclideanHalfSpace 2) x
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.mp (chartImage_mem_nhdsWithin S x)
-  set pt : Plane := (((chartAt (EuclideanHalfSpace 2) x) x)).1
+  set pt : Plane := (((chartAt (EuclideanHalfSpace 2) x) x)).val
     with hptdef
   set domain : Set S := (chartAt (EuclideanHalfSpace 2) x).source ∩
       (chartAt (EuclideanHalfSpace 2) x) ⁻¹' (Subtype.val ⁻¹' Metric.ball pt ε) with hdomdef
   have hdomOpen : IsOpen domain :=
     (chartAt (EuclideanHalfSpace 2) x).isOpen_inter_preimage
-      (Metric.isOpen_ball.preimage continuous_subtype_val)
+      (Metric.isOpen_ball.preimage continuous_subtypeVal)
   have hdom_sub : domain ⊆ (chartAt (EuclideanHalfSpace 2) x).source := Set.inter_subset_left
   set f : domain → Plane := fun y =>
     recenter pt ε hε.ne'
-      (((chartAt (EuclideanHalfSpace 2) x) y.1)).1 with hfdef
+      (((chartAt (EuclideanHalfSpace 2) x) y.val)).val with hfdef
   have hf_emb : Topology.IsEmbedding f := by
     have hcomp := ((recenter pt ε hε.ne').isEmbedding.comp
       (Topology.IsEmbedding.subtypeVal.comp
@@ -638,10 +638,10 @@ theorem exists_moiseChart_of_coord_zero (x : S)
     ext w
     constructor
     · rintro ⟨y, rfl⟩
-      refine ⟨(recenter_mem_ball_iff hε).mpr y.2.2, ?_⟩
-      have hyH : (((chartAt (EuclideanHalfSpace 2) x) y.1)).1 ∈
+      refine ⟨(recenter_mem_ball_iff hε).mpr y.property.2, ?_⟩
+      have hyH : (((chartAt (EuclideanHalfSpace 2) x) y.val)).val ∈
           HalfPlaneSet :=
-        ((chartAt (EuclideanHalfSpace 2) x) y.1).2
+        ((chartAt (EuclideanHalfSpace 2) x) y.val).property
       exact (recenter_mem_halfPlane_iff hε hpt).mpr hyH
     · rintro ⟨hw1, hw0⟩
       have hv : recenter pt ε hε.ne' ((recenter pt ε hε.ne').symm w) = w :=
@@ -667,13 +667,13 @@ theorem exists_moiseChart_of_coord_zero (x : S)
           ((chartAt (EuclideanHalfSpace 2) x).symm u) : EuclideanHalfSpace 2) ∈
             Subtype.val ⁻¹' Metric.ball pt ε
         rw [hy0img]
-        change u.1 ∈ Metric.ball pt ε
+        change u.val ∈ Metric.ball pt ε
         rw [hu_val]
         exact hvball
       refine ⟨⟨_, hy0dom⟩, ?_⟩
       change recenter pt ε hε.ne'
         (((chartAt (EuclideanHalfSpace 2) x)
-          ((chartAt (EuclideanHalfSpace 2) x).symm u))).1 = w
+          ((chartAt (EuclideanHalfSpace 2) x).symm u))).val = w
       rw [hy0img, hu_val]
       exact (recenter pt ε hε.ne').apply_symm_apply w
   refine ⟨⟨ChartKind.halfDisk, domain, hdomOpen,
@@ -693,7 +693,7 @@ theorem exists_moiseChart_of_coord_zero (x : S)
       ring
     · intro hline
       have h0 :
-          (((chartAt (EuclideanHalfSpace 2) x) y)).1 0 = 0 := by
+          (((chartAt (EuclideanHalfSpace 2) x) y)).val 0 = 0 := by
         change (f ⟨y, hydom⟩) 0 = 0 at hline
         rw [hfdef] at hline
         simp only [recenter_coordZero, hpt, sub_zero] at hline
@@ -709,7 +709,7 @@ theorem exists_moiseChart_of_coord_zero (x : S)
     have hNopen : IsOpen ((chartAt (EuclideanHalfSpace 2) x).source ∩
         (chartAt (EuclideanHalfSpace 2) x) ⁻¹' (Subtype.val ⁻¹' Metric.ball pt (ε / 2))) :=
       (chartAt (EuclideanHalfSpace 2) x).isOpen_inter_preimage
-        (Metric.isOpen_ball.preimage continuous_subtype_val)
+        (Metric.isOpen_ball.preimage continuous_subtypeVal)
     have hxN : x ∈ (chartAt (EuclideanHalfSpace 2) x).source ∩
         (chartAt (EuclideanHalfSpace 2) x) ⁻¹' (Subtype.val ⁻¹' Metric.ball pt (ε / 2)) := by
       refine ⟨hxsource, ?_⟩
@@ -723,9 +723,9 @@ theorem exists_moiseChart_of_coord_zero (x : S)
     refine ⟨hsdom, ?_⟩
     change f ⟨s, hsdom⟩ ∈ ChartKind.halfDisk.modelCore
     refine ⟨(recenter_mem_closedBall_iff hε).mpr (Metric.ball_subset_closedBall hs.2), ?_⟩
-    have hsH : (((chartAt (EuclideanHalfSpace 2) x) s)).1 ∈
+    have hsH : (((chartAt (EuclideanHalfSpace 2) x) s)).val ∈
         HalfPlaneSet :=
-      ((chartAt (EuclideanHalfSpace 2) x) s).2
+      ((chartAt (EuclideanHalfSpace 2) x) s).property
     exact (recenter_mem_halfPlane_iff hε hpt).mpr hsH
 
 /-- **Local chart extraction** (Moise Ch. 8, Thm. 1, local part; bordered version).
@@ -736,7 +736,7 @@ domain supplies boundary-faithfulness. -/
 theorem exists_moiseChart_core_mem_nhds (x : S) :
     ∃ c : MoiseChart S, c.BoundaryFaithful ∧ c.core ∈ 𝓝 x := by
   rcases lt_or_eq_of_le
-      (((chartAt (EuclideanHalfSpace 2) x) x : EuclideanHalfSpace 2)).2 with h | h
+      (((chartAt (EuclideanHalfSpace 2) x) x : EuclideanHalfSpace 2)).property with h | h
   · exact exists_moiseChart_of_coord_pos S x h
   · exact exists_moiseChart_of_coord_zero S x h.symm
 

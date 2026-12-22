@@ -123,29 +123,29 @@ variable {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
 /-- Every counterterm vertex with fermion fields lies on the fermion cycle of an external
 field. -/
 def CtReaches (C : Contraction nf nA κ) : Prop :=
-  ∀ t : Wick.FermionVertex κ, κ t.1 ≠ .gauge → ∃ i : Fin nf, C.1.1.SameCycle (.inl i) (.inr t)
+  ∀ t : Wick.FermionVertex κ, κ t.val ≠ .gauge → ∃ i : Fin nf, C.val.1.SameCycle (.inl i) (.inr t)
 
 /-- The graded flavour of a field under a flavouring of the flavour model is its flavour. -/
 theorem fermionFlavor_val {F : Type} (Φ : Lepton.Flavors F) (ψ : Lepton.Flavoring Φ κ)
     (a : Fin nf ⊕ Wick.FermionVertex κ) :
-    fermionFlavor Φ ψ.1 a = Lepton.fermionFlavor Φ ψ a := by
+    fermionFlavor Φ ψ.val a = Lepton.fermionFlavor Φ ψ a := by
   rcases a with i | t <;> rfl
 
 theorem preserves_val_iff {F : Type} (Φ : Lepton.Flavors F) (C : Contraction nf nA κ)
-    (ψ : Lepton.Flavoring Φ κ) : Preserves Φ C ψ.1 ↔ Lepton.Preserves Φ C ψ := by
+    (ψ : Lepton.Flavoring Φ κ) : Preserves Φ C ψ.val ↔ Lepton.Preserves Φ C ψ := by
   simp only [Preserves, Lepton.Preserves, fermionFlavor_val]
 
 theorem loopWeight_val {F : Type} (Φ : Lepton.Flavors F) (C : Contraction nf nA κ)
-    (ψ : Lepton.Flavoring Φ κ) : loopWeight Φ C ψ.1 = Lepton.loopWeight Φ C ψ := by
+    (ψ : Lepton.Flavoring Φ κ) : loopWeight Φ C ψ.val = Lepton.loopWeight Φ C ψ := by
   simp only [loopWeight, Lepton.loopWeight, fermionFlavor_val]
 
 /-- A preserved graded flavouring is constant on the cycles of `σ`. -/
 theorem fermionFlavor_eq_of_sameCycle {F : Type} {Φ : Lepton.Flavors F}
     {C : Contraction nf nA κ} {φ : Flavoring F κ} (hφ : Preserves Φ C φ)
-    {a b : Fin nf ⊕ Wick.FermionVertex κ} (hab : C.1.1.SameCycle a b) :
+    {a b : Fin nf ⊕ Wick.FermionVertex κ} (hab : C.val.1.SameCycle a b) :
     fermionFlavor Φ φ a = fermionFlavor Φ φ b := by
   have key : ∀ (z : ℤ) (x : Fin nf ⊕ Wick.FermionVertex κ),
-      fermionFlavor Φ φ ((C.1.1 ^ z) x) = fermionFlavor Φ φ x := by
+      fermionFlavor Φ φ ((C.val.1 ^ z) x) = fermionFlavor Φ φ x := by
     intro z
     induction z using Int.induction_on with
     | zero => intro x; rfl
@@ -155,8 +155,8 @@ theorem fermionFlavor_eq_of_sameCycle {F : Type} {Φ : Lepton.Flavors F}
     | pred z ih =>
       intro x
       rw [zpow_sub_one, Equiv.Perm.mul_apply, ih]
-      have := hφ (C.1.1⁻¹ x)
-      have hx : C.1.1 (C.1.1⁻¹ x) = x := by simp
+      have := hφ (C.val.1⁻¹ x)
+      have hx : C.val.1 (C.val.1⁻¹ x) = x := by simp
       rwa [hx, eq_comm] at this
   obtain ⟨z, rfl⟩ := hab
   exact (key z a).symm
@@ -165,7 +165,7 @@ theorem fermionFlavor_eq_of_sameCycle {F : Type} {Φ : Lepton.Flavors F}
 open-line flavour. -/
 theorem eq_openLine_of_ctReaches {F : Type} {Φ : Lepton.Flavors F} {C : Contraction nf nA κ}
     (hC : CtReaches C) {φ : Flavoring F κ} (hφ : Preserves Φ C φ) (t : Wick.FermionVertex κ)
-    (ht : κ t.1 ≠ .gauge) : φ t = Φ.openLine := by
+    (ht : κ t.val ≠ .gauge) : φ t = Φ.openLine := by
   obtain ⟨i, hi⟩ := hC t ht
   exact (fermionFlavor_eq_of_sameCycle hφ hi).symm
 
@@ -197,7 +197,7 @@ theorem contractionAmplitude_zero_eq (P P' : Params) {F : Type} (Φ : Lepton.Fla
     (hP : ∀ t, κ t = .photonCt → P'.δ₃ = P.e ^ 2 * D.d₃ 0)
     (pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (k : Line C → Fin 4 → ℝ)
     (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) :
-    contractionAmplitude P Φ D C ψ.1 0 pIn kIn k αOut βIn μ =
+    contractionAmplitude P Φ D C ψ.val 0 pIn kIn k αOut βIn μ =
       Lepton.contractionAmplitude₂ P' Φ C ψ pIn kIn k αOut βIn μ := by
   unfold contractionAmplitude Lepton.contractionAmplitude₂
   rw [he, hmγ, hΛ, hε]
@@ -212,7 +212,7 @@ theorem contractionAmplitude_zero_eq (P P' : Params) {F : Type} (Φ : Lepton.Fla
   · rw [dite_eq_left hp]
     exact vertexFactor_congr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ t (fun h => by simp_all)
       (fun h => by simp_all) fun _ => (hP t hp).symm
-  · have hψ : ψ.1 ⟨t, hp⟩ = Φ.openLine := ψ.2 ⟨t, hp⟩ hg
+  · have hψ : ψ.val ⟨t, hp⟩ = Φ.openLine := ψ.property ⟨t, hp⟩ hg
     rw [dite_eq_right hp, hψ]
     refine vertexFactor_congr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ t (fun h => (hG t h).symm)
       (fun h => ?_) fun h => absurd h hp
@@ -235,7 +235,7 @@ theorem regulatedAmplitude_zero_eq (P P' : Params) {F : Type} [Fintype F] [Decid
       Lepton.regulatedAmplitude₂ P' Φ C pIn kIn k αOut βIn μ := by
   unfold regulatedAmplitude Lepton.regulatedAmplitude₂
   symm
-  refine Finset.sum_bij (fun ψ _ => ψ.1) (fun ψ hψ => ?_) (fun ψ _ ψ' _ h => Subtype.ext h)
+  refine Finset.sum_bij (fun ψ _ => ψ.val) (fun ψ hψ => ?_) (fun ψ _ ψ' _ h => Subtype.ext h)
     (fun φ hφ => ?_) (fun ψ _ => ?_)
   · exact Finset.mem_filter.2 ⟨Finset.mem_univ _,
       (preserves_val_iff Φ C ψ).2 (Finset.mem_filter.1 hψ).2⟩
