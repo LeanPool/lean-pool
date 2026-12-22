@@ -35,9 +35,11 @@ status:
 automation:
   methods:
   - method: other
-  notes: Lean Pool records substantial human and AI contributions to the proofs. Zhang
-    Zhuo credits AI coding agents for refactoring proofs, porting to Mathlib, and
-    writing certificate emitters in Section 7.4 of the upstream paper.
+  notes: Zhang Zhuo directed a mostly AI-written Lean development. The upstream
+    decision log describes LLM workers filling Phase 5 Lean proofs, and the December
+    9 handoff records coding agents delivering Lean proof modules and mathematical
+    bridges. Section 7.4 of the release paper also reports AI assistance with
+    refactoring, Mathlib porting, and certificate emitter scripting.
 review:
   status: 'Lean Pool: verified'
   notes: Status recorded in the Lean Pool project card.

@@ -22,10 +22,17 @@ source:
   announcement_date: '2026-12-16T10:53:32Z'
 license: MIT
 status: verified
-provenance: mix
+provenance: AI
 provenance_note: >-
-  Zhang Zhuo credits AI coding agents for refactoring proofs, porting to Mathlib,
-  and writing certificate emitters in Section 7.4 of the upstream paper.
+  Zhang Zhuo directed the development. The upstream decision log records LLM
+  workers filling Phase 5 Lean proofs. The December 9 handoff identifies
+  coding-agent lanes that delivered Lean proofs and mathematical bridges,
+  including the WKGUESB two-dimensional proof. Section 7.4 of the release
+  paper separately credits AI help with refactoring, porting, and certificate
+  emitter scripting. See the
+  [decision log](https://github.com/lispc/kepler-lean4/blob/a39b1d6fab61e38b9704a11701a5c4b9d022b3b2/DECISIONS.md#L489-L498)
+  and the
+  [handoff](https://github.com/lispc/kepler-conjecture-lean4/blob/2bd5253bc6b0c06231a623e41f1a3e42101ded0c/docs/handoff-2026-12-09.md#L17-L35).
 main_declarations:
   - Kepler.Spec.the_kepler_conjecture_e2e
   - Kepler.Spec.spherePackingConstant_three_eq
