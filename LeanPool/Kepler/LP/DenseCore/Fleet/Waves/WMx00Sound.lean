@@ -78,35 +78,35 @@ theorem sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     or_false] at h6
     rcases h6 with rfl | rfl | rfl
     · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      Kepler.Text.LP.DenseCore.Fleet.MxB03.cert_G06_86506100695
-      Kepler.Text.LP.DenseCore.Fleet.MxB03.ok_G06_86506100695
+        Kepler.Text.LP.DenseCore.Fleet.MxB03.cert_G06_86506100695
+        Kepler.Text.LP.DenseCore.Fleet.MxB03.ok_G06_86506100695
     · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      Kepler.Text.LP.DenseCore.Fleet.MxB03.cert_G07_179189825656
-      Kepler.Text.LP.DenseCore.Fleet.MxB03.ok_G07_179189825656
+        Kepler.Text.LP.DenseCore.Fleet.MxB03.cert_G07_179189825656
+        Kepler.Text.LP.DenseCore.Fleet.MxB03.ok_G07_179189825656
     · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      Kepler.Text.LP.DenseCore.Fleet.MxB03.cert_G08_164470574315
-      Kepler.Text.LP.DenseCore.Fleet.MxB03.ok_G08_164470574315
+        Kepler.Text.LP.DenseCore.Fleet.MxB03.cert_G08_164470574315
+        Kepler.Text.LP.DenseCore.Fleet.MxB03.ok_G08_164470574315
   · simp only [Kepler.Text.LP.DenseCore.Fleet.MxB04.graphs, List.mem_cons, List.not_mem_nil,
     or_false] at h7
     rcases h7 with rfl | rfl | rfl
     · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      Kepler.Text.LP.DenseCore.Fleet.MxB04.cert_G09_217482711620
-      Kepler.Text.LP.DenseCore.Fleet.MxB04.ok_G09_217482711620
+        Kepler.Text.LP.DenseCore.Fleet.MxB04.cert_G09_217482711620
+        Kepler.Text.LP.DenseCore.Fleet.MxB04.ok_G09_217482711620
     · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      Kepler.Text.LP.DenseCore.Fleet.MxB04.cert_G10_215863975889
-      Kepler.Text.LP.DenseCore.Fleet.MxB04.ok_G10_215863975889
+        Kepler.Text.LP.DenseCore.Fleet.MxB04.cert_G10_215863975889
+        Kepler.Text.LP.DenseCore.Fleet.MxB04.ok_G10_215863975889
     · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      Kepler.Text.LP.DenseCore.Fleet.MxB04.cert_G11_34970074286
-      Kepler.Text.LP.DenseCore.Fleet.MxB04.ok_G11_34970074286
+        Kepler.Text.LP.DenseCore.Fleet.MxB04.cert_G11_34970074286
+        Kepler.Text.LP.DenseCore.Fleet.MxB04.ok_G11_34970074286
   · simp only [Kepler.Text.LP.DenseCore.Fleet.MxB05.graphs, List.mem_cons, List.not_mem_nil,
     or_false] at h8
     rcases h8 with rfl | rfl
     · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      Kepler.Text.LP.DenseCore.Fleet.MxB05.cert_G12_100126458338
-      Kepler.Text.LP.DenseCore.Fleet.MxB05.ok_G12_100126458338
+        Kepler.Text.LP.DenseCore.Fleet.MxB05.cert_G12_100126458338
+        Kepler.Text.LP.DenseCore.Fleet.MxB05.ok_G12_100126458338
     · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      Kepler.Text.LP.DenseCore.Fleet.MxB05.cert_G13_19111335170
-      Kepler.Text.LP.DenseCore.Fleet.MxB05.ok_G13_19111335170
+        Kepler.Text.LP.DenseCore.Fleet.MxB05.cert_G13_19111335170
+        Kepler.Text.LP.DenseCore.Fleet.MxB05.ok_G13_19111335170
   · simp only [Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977.graphs, List.mem_singleton] at h9;
     subst h9
     exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes

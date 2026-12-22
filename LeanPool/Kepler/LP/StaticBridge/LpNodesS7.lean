@@ -702,6 +702,7 @@ open Kepler.Assembly (LpIneqs Contravening FanHypermapIsoList)
 open Kepler.Graphs (fgraph)
 open Kepler.Text.LP.DenseCore (tameArchiveListsS7)
 open Kepler.Text.LP.DenseCore.Fleet.S7Partition
+open Kepler.Text.LP.DenseCore.Fleet.Waves
 
 /-- **Master Unified DenseCore hLP S7 Theorem (StaticPeel S2b 576-Graph Bridge)**:
 Closes ALL `576 / 576` surviving S2b graphs (`151` M3 + `409` M2.5 + `16` Mixed16;
@@ -712,16 +713,12 @@ theorem lpArchiveCertificatesTightS7Static (hlpineq : LpIneqs) (hmain : lp_main_
   intro V hfan L hL hiso
   obtain ⟨hL', hnodes⟩ := goodListNodesArchiveS7 L hL
   rcases s7_partition_mem L hL with h | h | h
-  · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM3_00Sound.sound hlpineq hmain L h hL' hnodes V hfan
-    hiso
+  · exact WM3_00Sound.sound hlpineq hmain L h hL' hnodes V hfan hiso
   · simp only [m25All, List.mem_append] at h
     rcases h with hw0 | hw1
-    · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_00Sound.sound hlpineq hmain L hw0 hL' hnodes V
-      hfan hiso
-    · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WM25_01Sound.sound hlpineq hmain L hw1 hL' hnodes V
-      hfan hiso
-  · exact Kepler.Text.LP.DenseCore.Fleet.Waves.WMx_00Sound.sound hlpineq hmain L h hL' hnodes V hfan
-    hiso
+    · exact WM25_00Sound.sound hlpineq hmain L hw0 hL' hnodes V hfan hiso
+    · exact WM25_01Sound.sound hlpineq hmain L hw1 hL' hnodes V hfan hiso
+  · exact WMx_00Sound.sound hlpineq hmain L h hL' hnodes V hfan hiso
 
 end Kepler.LP.StaticBridge
 end
