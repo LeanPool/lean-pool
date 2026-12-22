@@ -27,7 +27,7 @@ open Filter Set Polynomial Matrix
 open scoped Topology Norms.Operator BigOperators
 
 namespace C153.C4
-open C153.AnnularLogLift C153.AnnularPhaseTopology
+open C153.AnnularLogLift C153.AnnularWinding
 open C153.ExpSpectralMapping C153.WindingPolyObstruction
 
 /-- The annular phase loop uses a base-point normalization only for its winding.

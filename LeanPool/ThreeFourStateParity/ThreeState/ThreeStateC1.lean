@@ -131,48 +131,6 @@ theorem physical_parity_residual_le_four_defect (m : PhysicalThree) :
     (by norm_num : (0 : ℝ) ≤ 3)
   linarith
 
-/-
-The next elementary distance lemma is replayed here from the strategy in
-C153.NearbyEigenvalue, so the sharper exact cubic residual above can be
-used directly without its older q-generic 2^q−1 coefficient estimate.
--/
-/-- A monic complex polynomial of positive degree has an actual root no farther
-from a test point, in the degree-power sense, than its value at that point. -/
-private theorem exists_root_power_distance_le_eval
-    (p : ℂ[X]) (hp : p.Monic) (q : ℕ) (hq : 0 < q)
-    (hdeg : p.natDegree = q) (T : ℂ) :
-    ∃ μ : ℂ, p.IsRoot μ ∧ ‖μ - T‖ ^ q ≤ ‖p.eval T‖ := by
-  have hcard : p.roots.card = q := (IsAlgClosed.card_roots_eq_natDegree (p := p)).trans hdeg
-  have hne : p.roots ≠ 0 := by
-    intro h
-    simp [h] at hcard
-    omega
-  obtain ⟨μ₀, hμ₀⟩ := Multiset.exists_mem_of_ne_zero hne
-  have hnonempty : p.roots.toFinset.Nonempty :=
-    ⟨μ₀, Multiset.mem_toFinset.mpr hμ₀⟩
-  obtain ⟨μ, hμ, hmin⟩ :=
-    Finset.exists_min_image p.roots.toFinset (fun ξ : ℂ => ‖T - ξ‖₊) hnonempty
-  have hminpow : ‖T - μ‖₊ ^ q ≤
-      (p.roots.map fun ξ : ℂ => ‖T - ξ‖₊).prod := by
-    rw [← hcard, ← Multiset.card_map (fun ξ : ℂ => ‖T - ξ‖₊) p.roots]
-    apply Multiset.pow_card_le_prod
-    intro x hx
-    obtain ⟨ξ, hξ, rfl⟩ := Multiset.mem_map.mp hx
-    exact hmin ξ (Multiset.mem_toFinset.mpr hξ)
-  have heval : ‖p.eval T‖₊ =
-      (p.roots.map fun ξ : ℂ => ‖T - ξ‖₊).prod := by
-    conv_lhs => rw [← Polynomial.prod_multiset_X_sub_C_of_monic_of_roots_card_eq hp
-      (IsAlgClosed.card_roots_eq_natDegree (p := p))]
-    rw [Polynomial.eval_multiset_prod]
-    simp only [Multiset.map_map, Function.comp_def, Polynomial.eval_sub,
-      Polynomial.eval_X, Polynomial.eval_C, Multiset.nnNorm_prod_map]
-  have hreal : (‖T - μ‖₊ ^ q : NNReal) ≤ ‖p.eval T‖₊ := hminpow.trans heval.symm.le
-  have hreal' : ‖T - μ‖ ^ q ≤ ‖p.eval T‖ := by
-    exact_mod_cast hreal
-  refine ⟨μ, (p.mem_roots hp.ne_zero).mp (Multiset.mem_toFinset.mp hμ), ?_⟩
-  simpa only [norm_sub_rev] using hreal'
-
-
 /-- An actual signed-generator root is nearby after exponentiation;
 the exponential root comes first from the characteristic polynomial,
 then is lifted by finite-matrix spectral mapping. -/
@@ -182,7 +140,7 @@ theorem physical_nearby_parity_generator_root (m : PhysicalThree) :
   let M := paritySemigroup m
   let p := paritySample m 1
   obtain ⟨μ, hμ, hdist⟩ :=
-    exists_root_power_distance_le_eval M.charpoly (Matrix.charpoly_monic M)
+    C153.NearbyEigenvalue.exists_root_power_distance_le_eval M.charpoly (Matrix.charpoly_monic M)
       3 (by decide) (by simp [Matrix.charpoly_natDegree_eq_dim]) p
   have hμmem : μ ∈ M.charpoly.roots :=
     (Polynomial.mem_roots (Matrix.charpoly_monic M).ne_zero).mpr hμ

@@ -176,11 +176,11 @@ theorem conditional_defect_rate (r : ℝ≥0) {p : ℝ} (hp : 0 ≤ p) (hp₁ : 
     startAt r p true - startAt r p false = diff (residualAt r p) := by
   have ht := (poissonMix_hasSum r (fun n ↦ norm_startLaw_le hp hp₁ n true)).sub
     (poissonMix_hasSum r (fun n ↦ norm_startLaw_le hp hp₁ n false))
-  have hr := (poissonMix_hasSum r (norm_residualCount_le hp hp₁)).mapL diffLinear
+  have hr := (poissonMix_hasSum r (norm_residualCount_le hp hp₁)).mapL diffCLM
   have he : (fun n ↦ poissonNat r n • startLaw p n true - poissonNat r n • startLaw p n false) =
-      fun n ↦ diffLinear (poissonNat r n • residualCount p n) := by
+      fun n ↦ diffCLM (poissonNat r n • residualCount p n) := by
     funext n
-    rw [map_smul, diffLinear_apply, ← smul_sub, conditional_defect_count]
+    rw [map_smul, diffCLM_apply, ← smul_sub, conditional_defect_count]
   rw [he] at ht
   exact ht.unique hr
 

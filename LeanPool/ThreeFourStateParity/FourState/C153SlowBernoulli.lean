@@ -26,7 +26,7 @@ def totalLinear : Mass →L[ℝ] ℝ := lp.tsumCLM ℝ ℤ ℝ
 
 theorem norm_eq_total_of_nonneg (f : Mass) (hf : ∀ x, 0 ≤ f x) :
     ‖f‖ = totalLinear f := by
-  rw [← (mass_hasSum_norm f).tsum_eq]
+  rw [← (hasSum_norm_mass f).tsum_eq]
   simp only [totalLinear_apply, Real.norm_eq_abs, abs_of_nonneg (hf _)]
 
 theorem total_atom (x : ℤ) : totalLinear (atom x) = 1 := by
@@ -101,12 +101,12 @@ theorem slow_one_strict : a₀ < slowLaw 1 1 := by
 
 theorem b₀_lt_one : b₀ < 1 := by
   have hs : (∑ x ∈ ({0, 1} : Finset ℤ), slowLaw 1 x) ≤ 1 := by
-    have h := (mass_hasSum_norm (slowLaw 1)).summable
+    have h := (hasSum_norm_mass (slowLaw 1)).summable
     have hnorm : ‖slowLaw 1‖ = 1 :=
       (norm_eq_total_of_nonneg _ slow_one_nonneg).trans total_slow_one
     have hsum : HasSum (fun x : ℤ ↦ slowLaw 1 x) 1 := by
       simpa only [Real.norm_eq_abs, abs_of_nonneg (slow_one_nonneg _), hnorm] using
-        mass_hasSum_norm (slowLaw 1)
+        hasSum_norm_mass (slowLaw 1)
     rw [← hsum.tsum_eq]
     exact hsum.summable.sum_le_tsum _ (fun i _ ↦ slow_one_nonneg i)
   norm_num at hs

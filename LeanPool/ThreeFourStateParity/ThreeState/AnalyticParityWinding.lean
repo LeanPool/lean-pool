@@ -17,7 +17,7 @@ open Set Filter Matrix
 open scoped Topology Norms.Operator
 
 namespace C153.C4
-open C153.AnnularLogLift C153.AnnularPhaseTopology
+open C153.AnnularLogLift C153.AnnularWinding
 
 private theorem circuit_reflect (t : ℝ) : circuit (-t) = star (circuit t) := by
   apply Complex.ext <;> simp [circuit, period, Complex.mul_re, Complex.mul_im]

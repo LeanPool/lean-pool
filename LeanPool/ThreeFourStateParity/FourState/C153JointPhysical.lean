@@ -26,12 +26,12 @@ theorem fourier_shift {z : ℂ} (hz : ‖z‖ = 1) (a : ℤ) (f : Mass) :
     rw [h, norm_zero] at hz
     norm_num at hz
   have h := mass_atom_hasSum f
-  have hs := (h.mapL (shiftLinear a)).mapL (massFourier z hz)
+  have hs := (h.mapL (shiftCLM a)).mapL (massFourier z hz)
   have hf := (h.mapL (massFourier z hz)).mul_left (z ^ a)
-  have he : (fun k : ℤ ↦ massFourier z hz (shiftLinear a (f k • atom k))) =
+  have he : (fun k : ℤ ↦ massFourier z hz (shiftCLM a (f k • atom k))) =
       fun k : ℤ ↦ z ^ a * massFourier z hz (f k • atom k) := by
     funext k
-    rw [map_smul, shiftLinear_apply, shift_atom, map_smul, map_smul, Complex.real_smul,
+    rw [map_smul, shiftCLM_apply, shift_atom, map_smul, map_smul, Complex.real_smul,
       Complex.real_smul, massFourier_atom, massFourier_atom, zpow_add₀ hz₀]
     ring
   rw [he] at hs

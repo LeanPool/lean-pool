@@ -24,13 +24,6 @@ namespace C153.MovingC3
 open C153.FastPairC6 C153.BoundedPhysical C153.ThreeStateC1 C153.FiniteSampleCH
 open C153.RegularFastSlow C153.RegularTwoState
 
-theorem positive_metric_pivot (x : ParityInput) (h : 0 ≤ parityEta x) :
-    (1+(parityEta x : ℂ)) ≠ 0 := by
-  intro hh
-  have he := congrArg Complex.re hh
-  simp only [Complex.add_re,Complex.one_re,Complex.ofReal_re,Complex.zero_re] at he
-  linarith
-
 private theorem quadratic_surjective (a b : ℂ) (hb : b ≠ 0) :
     Function.Surjective (fun y : ℂ => a*y+b*y^2) := by
   intro z

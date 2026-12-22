@@ -22,12 +22,12 @@ namespace C153.MovingC3
 open C153.RegularTwoState
 
 /-- The rank-one matrix supported at the first slow diagonal entry. -/
-def endpointAxis : Mat := Matrix.single 0 0 (1:ℂ)
+abbrev endpointAxis : Mat := axis00
 /-- Add a scalar to just the first slow diagonal entry. -/
-def rankOneAdd (G : Mat) (b : ℂ) : Mat := G+b • endpointAxis
+def rankOneAdd (G : Mat) (b : ℂ) : Mat := G+b • axis00
 
 theorem rankOneAdd_offdiag (G : Mat) (b : ℂ) : rankOneAdd G b 0 1 = G 0 1 := by
-  simp [rankOneAdd,endpointAxis,Matrix.add_apply]
+  simp [rankOneAdd,axis00,Matrix.add_apply]
 
 theorem commute_affine_two (G M : Mat) (hG : G 0 1 ≠ 0) (h : Commute G M) :
     M = (M 0 0-(M 0 1/G 0 1)*G 0 0) • (1:Mat) + (M 0 1/G 0 1) • G := by
@@ -128,7 +128,7 @@ theorem exists_rankOne_discriminant_zero (G : Mat) :
   let b := 2*q-G 0 0+G 1 1
   refine ⟨b,?_⟩
   rw [discriminant_by_entries]
-  norm_num [rankOneAdd,endpointAxis,Matrix.single_apply,
+  norm_num [rankOneAdd,axis00,Matrix.single_apply,
     Matrix.add_apply,Matrix.smul_apply,smul_eq_mul]
   have he : G 0 0+b-G 1 1 = 2*q := by unfold b; ring
   rw [he]
@@ -159,7 +159,7 @@ theorem entire_rankOne_samples_impossible (G₀ : Mat) (c w : Vec) (P : ℂ → 
   have hMa : AnalyticOnNhd ℂ M Set.univ := by
     intro z _
     have he (i j : Fin 2) : AnalyticAt ℂ (fun v => G v i j) z := by
-      change AnalyticAt ℂ (fun v => G₀ i j + (P v)*(endpointAxis i j)) z
+      change AnalyticAt ℂ (fun v => G₀ i j + (P v)*(axis00 i j)) z
       exact analyticAt_const.fun_add ((hP z).fun_mul analyticAt_const)
     simpa only [one_nsmul, M] using exp_scaled_entry_analyticAt G z he 1 0 1
   have hHa : AnalyticAt ℂ H 0 := by

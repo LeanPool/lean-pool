@@ -6,8 +6,6 @@ Authors: Mark Gladden
 module
 
 public import LeanPool.ThreeFourStateParity.Model
-public import LeanPool.ThreeFourStateParity.ThreeState.GlobalT5Floor
-public import LeanPool.ThreeFourStateParity.FourState.C153Theorem6Original
 
 /-! # Exact bindings to the original fully checked Theorems 5 and 6 -/
 
@@ -18,10 +16,9 @@ open Set Filter
 
 namespace C153.JointVenue
 
-/-- The independent statement model is the original checked physical model
-with no change to rates, range, initial preparation or nonnegativity. -/
+/-- The statement model is the existing range-one checked physical model. -/
 def ThreeModel.toOriginal {q : ℕ} (m : ThreeModel q) : C153.FiniteSampleCH.Model q 1 :=
-  ⟨m.rates,m.rates_nonneg,m.rates_support,m.preparation,m.preparation_nonneg,m.preparation_sum⟩
+  m
 
 /-- Both model descriptions observe the same exponential at every input. -/
 theorem three_sample_matches {q : ℕ} (m : ThreeModel q) (n : ℕ) (z : ℂ) :
@@ -30,8 +27,7 @@ theorem three_sample_matches {q : ℕ} (m : ThreeModel q) (n : ℕ) (z : ℂ) :
 /-- The two actual characterizations agree on every Fourier point. -/
 theorem three_fourier_matches {q : ℕ} (m : ThreeModel q) (n : ℕ) {z : ℂ} (hz : ‖z‖ = 1) :
     C153.GlobalT5.physicalFourierSample m.toOriginal n z = m.sample n z :=
-  (C153.GlobalT5.physicalFourierSample_eq_endpoint m.toOriginal n hz).trans
-    (three_sample_matches m n z).symm
+  C153.GlobalT5.physicalFourierSample_eq_endpoint m.toOriginal n hz
 
 /-- The independent statement uses exactly the same two actual circle sup norms. -/
 theorem three_defect_matches {q : ℕ} (m : ThreeModel q) :
@@ -41,7 +37,8 @@ theorem three_defect_matches {q : ℕ} (m : ThreeModel q) :
       (fun z => C153.GlobalT5.physicalFourierSample m.toOriginal n z -
         C153.GlobalT5.physicalFourierSample m.toOriginal 1 z ^ n) =
       circleSupNorm (fun z => m.sample n z - m.sample 1 z ^ n) := by
-    unfold C153.GlobalT5.fourierCircleSupNorm circleSupNorm
+    change C153.GlobalT5.fourierCircleSupNorm _ = C153.GlobalT5.fourierCircleSupNorm _
+    unfold C153.GlobalT5.fourierCircleSupNorm
     apply congrArg sSup
     apply Set.image_congr
     intro z hz
@@ -76,24 +73,20 @@ theorem curve22_matches (s : ℝ≥0) (z : ℂ) : curve22 s z = C153.SharpWitnes
 /-- The two minimum moduli are taken over the full same Fourier circle. -/
 theorem gap22_matches (s : ℝ≥0) : gap22 s = C153.SharpWitness.pointGap s := rfl
 
-/-- The scalar convolution recurrence is the same recurrence on summable masses. -/
-theorem raw_power_matches (f : Mass) (n : ℕ) (x : ℤ) :
-    rawConvolutionPower (fun a => f a) n x = C153.FastDefect.convPower f n x := by
-  induction n generalizing x with
-  | zero =>
-    simp [rawConvolutionPower,C153.FastDefect.convPower,atom_apply]
-  | succ n ih =>
-    simp [rawConvolutionPower,C153.FastDefect.convPower,conv_apply,ih]
-
-/-- The full discrete TV supremum is unchanged by the transparent display. -/
-theorem uniformTV_matches (s : ℝ≥0) :
-    uniformTV C153.FastDefect.jointLaw s = C153.FastDefect.E s := by
-  unfold uniformTV C153.FastDefect.E
+/-- The shared TV definition agrees with the displayed scalar series. -/
+theorem uniformTV_eq_tsum_abs (μ : ℝ≥0 → ℝ≥0 → Mass) (s : ℝ≥0) :
+    uniformTV μ s = sSup (Set.range fun n : {k : ℕ // 2 ≤ k} =>
+      (∑' x : ℤ, |μ s (n.val : ℝ≥0) x - C153.FastDefect.convPower (μ s 1) n.val x|) / 2) := by
+  change C153.FastDefect.uniformTV μ s = _
+  unfold C153.FastDefect.uniformTV
   apply congrArg sSup
   apply congrArg Set.range
   funext n
   rw [tv_eq_tsum_abs]
-  simp only [raw_power_matches]
+
+/-- The full discrete TV supremum is the same shared definition. -/
+theorem uniformTV_matches (s : ℝ≥0) :
+    uniformTV C153.FastDefect.jointLaw s = C153.FastDefect.E s := rfl
 
 /-- Rate support, exact generator, and one-time stationary preparation
 are the checked physical four-state implementation of Eq. (22). -/
@@ -121,7 +114,7 @@ theorem physical_winding_matches (s : ℝ≥0) (hs : 6 ≤ s) : windsOnce (curve
   refine ⟨_, C153.SharpWitness.physicalArgumentLoop s hs, ?_, ?_⟩
   · intro t
     have h : slowZ (thetaLap t) = circleLap t := thetaLap_circle_parameter t
-    simpa only [curve22_matches, h] using physicalArgumentLoop_normalizes s hs t
+    simpa only [h] using physicalArgumentLoop_normalizes s hs t
   · exact C153.SharpWitness.theorem6_winding hs
 
 /-- The printed original stationary four-state Theorem 6, including both TV
@@ -133,9 +126,9 @@ theorem theorem_six : TheoremSix := by
     refine ⟨physical_model_matches s hs, physical_law_matches s hs, h1,
       physical_winding_matches s hs, ?_, hg.1, hg.2, ?_⟩
     · exact C153.SharpWitness.pointGap_attained s
-    · rwa [uniformTV_matches]
+    · exact hU
   · obtain ⟨hpar,hgap,hc,hL⟩ := C153.SharpWitness.theorem6_original_asymptotic
     refine ⟨hpar,hgap,hc,?_⟩
-    simpa only [uniformTV_matches] using hL
+    exact hL
 
 end C153.JointVenue

@@ -73,6 +73,13 @@ def parityPrep (x : ParityInput) (i : Fin 3) : ℝ := x (.inr (.inr (.inl i)))
 /-- The limiting return rate divided by the largest parity diagonal magnitude. -/
 def parityEta (x : ParityInput) : ℝ := x (.inr (.inr (.inr ())))
 
+theorem positive_metric_pivot (x : ParityInput) (h : 0 ≤ parityEta x) :
+    (1+(parityEta x : ℂ)) ≠ 0 := by
+  intro hh
+  have he := congrArg Complex.re hh
+  simp only [Complex.add_re,Complex.one_re,Complex.ofReal_re,Complex.zero_re] at he
+  linarith
+
 /-- Simultaneous limits of the actual parity matrix, Schur center, preparation and return rate. -/
 structure ParityLimits (m : ℕ → PhysicalThree) (x : ParityInput) : Prop where
   matrix : ∀ i j, Tendsto (fun k => normalizedTilt (m k) (-1) i j) atTop

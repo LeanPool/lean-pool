@@ -71,8 +71,8 @@ theorem slowPower_second_bound (n : ℕ) :
     rw [integer_binomial_second_diff_norm]
     exact (mul_le_mul_of_nonneg_left (norm_convPower_le (le_of_eq norm_slowResidual) (n - k))
       (by exact_mod_cast Finset.sum_nonneg (fun _ _ ↦ abs_nonneg _))).trans_eq (mul_one _)
-  change ‖diffLinear (diffLinear (∑ k ∈ Finset.range (n + 1), binMass n b₀ k • G k))‖ ≤ _
-  simp only [map_sum, map_smul, diffLinear_apply]
+  change ‖diffCLM (diffCLM (∑ k ∈ Finset.range (n + 1), binMass n b₀ k • G k))‖ ≤ _
+  simp only [map_sum, map_smul, diffCLM_apply]
   refine (norm_sum_le _ _).trans ?_
   simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg
     (binMass_nonneg _ b₀_pos.le b₀_lt_one.le _)]

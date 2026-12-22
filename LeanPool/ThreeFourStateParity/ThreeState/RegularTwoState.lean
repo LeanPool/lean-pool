@@ -263,3 +263,12 @@ theorem regular_two_state_negative_parity_impossible {ρ : ℝ} (hρ : 0 < ρ)
     (fun z hz => (hn z hz).1) hconj hpos hneg
 
 end C153.RegularTwoState
+
+namespace C153.MovingC3
+
+open C153.RegularTwoState
+
+/-- The matrix unit occupying the first slow diagonal. -/
+def axis00 : Mat := Matrix.single 0 0 (1:ℂ)
+
+end C153.MovingC3

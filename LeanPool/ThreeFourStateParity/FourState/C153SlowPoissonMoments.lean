@@ -38,22 +38,6 @@ private theorem hasSum_from_even_odd {F : ℕ → ℝ} {a b : ℝ}
     exact ho
   exact e.hasSum_iff.mp (hl.sum hr)
 
-private theorem poisson_recurrence (r : ℝ≥0) (k : ℕ) :
-    ((k : ℝ) + 1) * poissonNat r (k + 1) = (r : ℝ) * poissonNat r k := by
-  rw [poissonNat, poissonNat, pow_succ, Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ]
-  have hn : (k : ℝ) + 1 ≠ 0 := by positivity
-  have hf : (k.factorial : ℝ) ≠ 0 := by positivity
-  field_simp
-
-private theorem poisson_first (r : ℝ≥0) :
-    HasSum (fun k : ℕ ↦ (k : ℝ) * poissonNat r k) (r : ℝ) := by
-  rw [← hasSum_nat_add_iff' 1]
-  simp only [Finset.sum_range_one, Nat.cast_zero, zero_mul, sub_zero]
-  convert (poissonNat_hasSum r).mul_left (r : ℝ) using 1
-  · funext k
-    rw [Nat.cast_add, Nat.cast_one, poisson_recurrence]
-  · simp
-
 private theorem signed_even_poisson (r : ℝ≥0) :
     HasSum (fun m : ℕ ↦ (-1 : ℝ) ^ m * poissonNat r (2 * m))
       (Real.exp (-(r : ℝ)) * Real.cos r) := by
@@ -78,7 +62,7 @@ private theorem signed_even_first (r : ℝ≥0) :
   convert (signed_odd_poisson r).mul_left (-(r : ℝ) / 2) using 1
   funext m
   rw [show 2 * (m + 1) = 2 * m + 1 + 1 by omega, Nat.cast_add, Nat.cast_one, pow_succ]
-  have h := poisson_recurrence r (2 * m + 1)
+  have h := poissonNat_succ r (2 * m + 1)
   push_cast at h
   calc
     _ = (-1 : ℝ) ^ m * (-1 / 2) *
@@ -95,7 +79,7 @@ theorem slowPoisson_total (r : ℝ≥0) : HasSum (poissonTest r (fun _ ↦ 1)) 1
 /-- Mean of the actual slow displacement is half the Poisson rate. -/
 theorem slowPoisson_mean (r : ℝ≥0) :
     HasSum (poissonTest r (fun x ↦ (x : ℝ))) ((r : ℝ) / 2) := by
-  convert (poisson_first r).div_const 2 using 1
+  convert (poissonNat_first r).div_const 2 using 1
   funext n
   have h : ((n / 2 : ℕ) : ℝ) + (((n + 1) / 2 : ℕ) : ℝ) = (n : ℝ) :=
     by exact_mod_cast (show n / 2 + (n + 1) / 2 = n by omega)

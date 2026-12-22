@@ -24,7 +24,7 @@ def IsProbabilityMass (f : Mass) : Prop :=
 
 theorem fourier_one_eq_total (f : Mass) :
     massFourier 1 (norm_one : ‖(1 : ℂ)‖ = 1) f = (totalLinear f : ℂ) := by
-  have he : Summable (fun x : ℤ ↦ f x) := (mass_hasSum_norm f).summable.of_norm
+  have he : Summable (fun x : ℤ ↦ f x) := (hasSum_norm_mass f).summable.of_norm
   change (∑' x : ℤ, (f x : ℂ) * (1 : ℂ) ^ x) = _
   simp only [one_zpow, mul_one, totalLinear_apply]
   exact (Complex.ofRealCLM.map_tsum he).symm
@@ -89,10 +89,13 @@ theorem convPower_isProbabilityMass {f : Mass} (h : IsProbabilityMass f) (n : �
   | zero => exact atom_isProbabilityMass 0
   | succ n ih => exact ih.conv h
 
-/-- The manuscript's uniform integer-time total-variation error (E(s)). -/
-def E (s : ℝ≥0) : ℝ :=
+/-- Supremum of the integer-time total-variation errors against convolution powers. -/
+def uniformTV (μ : ℝ≥0 → ℝ≥0 → Mass) (s : ℝ≥0) : ℝ :=
   sSup (Set.range fun n : {k : ℕ // 2 ≤ k} ↦
-    tv (jointLaw s (n.val : ℝ≥0)) (convPower (jointLaw s 1) n.val))
+    tv (μ s (n.val : ℝ≥0)) (convPower (μ s 1) n.val))
+
+/-- The manuscript's uniform integer-time total-variation error (E(s)). -/
+def E (s : ℝ≥0) : ℝ := uniformTV jointLaw s
 
 /-- The exact uniform estimate (20) for the explicitly realized (22) process.
 This does not assert Theorem 6's sharp order or its winding, parity or gap
@@ -100,7 +103,7 @@ conclusions. -/
 theorem theorem6_upper_eq20 {s : ℝ≥0} (hs : 6 ≤ s) :
     E s ≤ (5 * Real.pi / 16 + 15 / 32) / (s : ℝ) +
       24 * Real.exp Real.pi / ((1 + Real.pi / 2) * (s : ℝ) ^ 2) := by
-  unfold E
+  unfold E uniformTV
   apply csSup_le
   · exact ⟨_, ⟨⟨2, le_rfl⟩, rfl⟩⟩
   · rintro _ ⟨n, rfl⟩

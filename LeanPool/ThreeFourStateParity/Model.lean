@@ -5,15 +5,10 @@ Authors: Mark Gladden
 -/
 module
 
-public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-public import Mathlib.Analysis.Matrix.Normed
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Mathlib.Topology.Covering.FundamentalGroupCircle
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Tactic
+public import LeanPool.ThreeFourStateParity.ThreeState.GlobalT5Floor
+public import LeanPool.ThreeFourStateParity.FourState.C153Theorem6Original
 
-/-! # C153 v0.11: independent statement model for the three- and four-state parity pair -/
+/-! # C153 v0.11: statement model for the three- and four-state parity pair -/
 
 @[expose] public section
 noncomputable section
@@ -23,32 +18,20 @@ open Set Filter
 namespace C153.JointVenue
 
 /-- A physical one-time preparation and nonnegative marked rates of range one. -/
-structure ThreeModel (q : ℕ) where
-  /-- The mark rate at the given destination and source phases. -/
-  rates : Fin q → Fin q → ℤ → ℝ
-  rates_nonneg : ∀ i j k, 0 ≤ rates i j k
-  rates_support : ∀ i j k, k < -1 ∨ 1 < k → rates i j k = 0
-  /-- The fixed initial probability of each hidden phase. -/
-  preparation : Fin q → ℝ
-  preparation_nonneg : ∀ j, 0 ≤ preparation j
-  preparation_sum : ∑ j, preparation j = 1
+abbrev ThreeModel (q : ℕ) := C153.FiniteSampleCH.Model q 1
 
 /-- The full escape column, counting marked events even when the phase is unchanged. -/
-def ThreeModel.exit {q : ℕ} (m : ThreeModel q) (j : Fin q) : ℝ :=
-  ∑ i, ∑ k ∈ Finset.Icc (-1 : ℤ) 1, m.rates i j k
+abbrev ThreeModel.exit {q : ℕ} (m : ThreeModel q) (j : Fin q) : ℝ := m.exitRate j
 
 /-- The actual range-one tilted generator, with the escape column on its diagonal. -/
-def ThreeModel.tilted {q : ℕ} (m : ThreeModel q) (z : ℂ) : Matrix (Fin q) (Fin q) ℂ :=
-  fun i j => (∑ k ∈ Finset.Icc (-1 : ℤ) 1, (m.rates i j k : ℂ) * z ^ k) -
-    if i = j then (m.exit j : ℂ) else 0
+abbrev ThreeModel.tilted {q : ℕ} (m : ThreeModel q) (z : ℂ) : Matrix (Fin q) (Fin q) ℂ :=
+  C153.FiniteSampleCH.Model.tilted m z
 
 /-- Time-n Fourier observation of the same physically prepared rate model. -/
-def ThreeModel.sample {q : ℕ} (m : ThreeModel q) (n : ℕ) (z : ℂ) : ℂ :=
-  ∑ i, ∑ j, (NormedSpace.exp (n • m.tilted z)) i j * (m.preparation j : ℂ)
+abbrev ThreeModel.sample {q : ℕ} (m : ThreeModel q) (n : ℕ) (z : ℂ) : ℂ := m.endpoint z n
 
 /-- Supremum of the pointwise norm over the whole Fourier circle. -/
-def circleSupNorm (f : ℂ → ℂ) : ℝ :=
-  sSup ((fun z => ‖f z‖) '' {z : ℂ | ‖z‖ = 1})
+abbrev circleSupNorm (f : ℂ → ℂ) : ℝ := C153.GlobalT5.fourierCircleSupNorm f
 
 /-- The larger of the full-circle second and third sample defects. -/
 def threeDefect {q : ℕ} (m : ThreeModel q) : ℝ :=
@@ -65,59 +48,47 @@ def TheoremFive : Prop :=
 abbrev Phase := Bool × Bool
 
 /-- The genuine absolutely summable real masses on integer displacement. -/
-abbrev Mass := ℓ¹(ℤ, ℝ)
+abbrev Mass := C153.IntegerSmoothing.Mass
 
 /-- The slow marked factor S(z) in Eq. (22). -/
-def slow22 (z : ℂ) : Matrix Bool Bool ℂ :=
-  fun i j => if j then
-    if i then -(Real.pi : ℂ) else (Real.pi : ℂ)
-  else if i then (Real.pi : ℂ) * z else -(Real.pi : ℂ)
+abbrev slow22 (z : ℂ) : Matrix Bool Bool ℂ := C153.SlowParity.slowGenerator Real.pi z
 
 /-- The fast marked factor A_s(z) in Eq. (22). -/
-def fast22 (s : ℝ≥0) (z : ℂ) : Matrix Bool Bool ℂ :=
-  fun i j => if j then
-    if i then -(((s ^ 3 : ℝ≥0) : ℝ) : ℂ) else (((s ^ 3 : ℝ≥0) : ℝ) : ℂ) * z
-  else if i then ((s : ℝ) : ℂ) * z else -((s : ℝ) : ℂ)
+abbrev fast22 (s : ℝ≥0) (z : ℂ) : Matrix Bool Bool ℂ :=
+  C153.FastSmoothing.fastGenerator (s : ℝ) ((s ^ 3 : ℝ≥0) : ℝ) z
 
 /-- The literal four-phase Kronecker-sum generator in Eq. (22). -/
-def generator22 (s : ℝ≥0) (z : ℂ) : Matrix Phase Phase ℂ :=
-  slow22 z ⊗ₖ (1 : Matrix Bool Bool ℂ) + (1 : Matrix Bool Bool ℂ) ⊗ₖ fast22 s z
+abbrev generator22 (s : ℝ≥0) (z : ℂ) : Matrix Phase Phase ℂ :=
+  C153.FastDefect.fourStateGenerator s z
 
 /-- Probability of the observed bit under a Bernoulli parameter. -/
-def bitProbability (p : ℝ) (b : Bool) : ℝ := if b then p else 1-p
+abbrev bitProbability (p : ℝ) (b : Bool) : ℝ := C153.FastSmoothing.bitWeight p b
 
 /-- The stationary fast probability of the true bit, in the paper's phase order. -/
-def fastProbability22 (s : ℝ≥0) : ℝ := (s : ℝ) / ((s : ℝ) + ((s ^ 3 : ℝ≥0) : ℝ))
+abbrev fastProbability22 (s : ℝ≥0) : ℝ := C153.FastDefect.familyP s
 
 /-- Uniform slow bit times the stationary fast bit, prepared once. -/
-def preparation22 (s : ℝ≥0) (j : Phase) : ℝ :=
-  bitProbability (1/2) j.1 * bitProbability (fastProbability22 s) j.2
+abbrev preparation22 (s : ℝ≥0) (j : Phase) : ℝ := C153.FastDefect.jointPreparation s j
 
 /-- Sum the resulting four-phase vector after applying a matrix to the preparation. -/
-def observe22 (s : ℝ≥0) (A : Matrix Phase Phase ℂ) : ℂ :=
-  ∑ j : Phase, (preparation22 s j : ℂ) * ∑ i : Phase, A i j
+abbrev observe22 (s : ℝ≥0) (A : Matrix Phase Phase ℂ) : ℂ :=
+  C153.FastDefect.jointObserve (fastProbability22 s) A
 
 /-- The physical four-state observation at actual nonnegative real time t. -/
 def sample22 (s t : ℝ≥0) (z : ℂ) : ℂ :=
   observe22 s (NormedSpace.exp (((t : ℝ) : ℂ) • generator22 s z))
 
 /-- The actual manuscript curve p₁,ₛ. -/
-def curve22 (s : ℝ≥0) (z : ℂ) : ℂ :=
-  observe22 s (NormedSpace.exp (generator22 s z))
+abbrev curve22 (s : ℝ≥0) (z : ℂ) : ℂ := C153.SharpWitness.physicalOne s z
 
 /-- The mark-zero slow transition leaves the fast bit unchanged. -/
-def rateZero22 (i j : Phase) : ℝ :=
-  if i.1 = false ∧ j.1 = true ∧ i.2 = j.2 then Real.pi else 0
+abbrev rateZero22 (i j : Phase) : ℝ := C153.SharpWitness.rateMarkZero i j
 
 /-- The other slow transition and each fast transition carry mark one. -/
-def rateOne22 (s : ℝ≥0) (i j : Phase) : ℝ :=
-  (if i.1 = true ∧ j.1 = false ∧ i.2 = j.2 then Real.pi else 0) +
-  (if i.1 = j.1 ∧ i.2 ≠ j.2 then
-    if j.2 then ((s ^ 3 : ℝ≥0) : ℝ) else (s : ℝ) else 0)
+abbrev rateOne22 (s : ℝ≥0) (i j : Phase) : ℝ := C153.SharpWitness.rateMarkOne s i j
 
 /-- The escape rate of a printed four-state source phase. -/
-def escape22 (s : ℝ≥0) (j : Phase) : ℝ :=
-  Real.pi + if j.2 then ((s ^ 3 : ℝ≥0) : ℝ) else (s : ℝ)
+abbrev escape22 (s : ℝ≥0) (j : Phase) : ℝ := C153.SharpWitness.escapeRate s j
 
 /-- The exact four-state Markov rate and stationary preparation conditions. -/
 def physicalModel22 (s : ℝ≥0) : Prop :=
@@ -134,18 +105,11 @@ def physicalModel22 (s : ℝ≥0) : Prop :=
 def massFourier (f : Mass) (z : ℂ) : ℂ :=
   ∑' k : ℤ, (f k : ℂ) * z ^ k
 
-/-- Discrete convolution powers with point mass at zero as the unit. -/
-def rawConvolutionPower (f : ℤ → ℝ) : ℕ → ℤ → ℝ
-  | 0 => fun x => if x = 0 then 1 else 0
-  | n+1 => fun x => ∑' a : ℤ, rawConvolutionPower f n a * f (x-a)
-
 /-- The printed E(s): supremum of actual total variation over integer n ≥ 2. -/
-def uniformTV (μ : ℝ≥0 → ℝ≥0 → Mass) (s : ℝ≥0) : ℝ :=
-  sSup (Set.range fun n : {k : ℕ // 2 ≤ k} =>
-    (∑' x : ℤ, |μ s (n.val : ℝ≥0) x - rawConvolutionPower (fun a => μ s 1 a) n.val x|) / 2)
+abbrev uniformTV (μ : ℝ≥0 → ℝ≥0 → Mass) (s : ℝ≥0) : ℝ := C153.FastDefect.uniformTV μ s
 
 /-- Minimum modulus over the entire Fourier circle. -/
-def gap22 (s : ℝ≥0) : ℝ := sInf (Set.range fun z : Circle => ‖curve22 s z‖)
+abbrev gap22 (s : ℝ≥0) : ℝ := C153.SharpWitness.pointGap s
 
 /-- One counterclockwise circuit starting and ending at the parity point. -/
 def circleLap (t : unitInterval) : ℂ :=

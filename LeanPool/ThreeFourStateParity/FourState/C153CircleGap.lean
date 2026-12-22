@@ -73,7 +73,7 @@ private theorem slowLaw_timeOne_norm_one : ‖slowLaw 1‖ = 1 := by
     rw [slowLaw, ← PathLaw.pushMass_poisson]
     exact ⟨pathMass_nonneg _, total_pathMass _⟩
   calc
-    _ = ∑' y : ℤ, ‖slowLaw 1 y‖ := (mass_hasSum_norm _).tsum_eq.symm
+    _ = ∑' y : ℤ, ‖slowLaw 1 y‖ := (hasSum_norm_mass _).tsum_eq.symm
     _ = totalLinear (slowLaw 1) := by
       rw [totalLinear_apply]
       exact tsum_congr fun y ↦ by rw [Real.norm_eq_abs, abs_of_nonneg (hp.1 y)]

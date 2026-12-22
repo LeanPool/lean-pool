@@ -32,7 +32,7 @@ def kernel (p : ℝ) : ℕ → Bool → Bool → Mass
 
 theorem kernel_one (p : ℝ) (b c : Bool) :
     kernel p 1 b c = bitWeight p c • atom (attemptMark b c : ℤ) := by
-  have h₀ (a : ℤ) : shift a (0 : Mass) = 0 := (shiftLinear a).map_zero
+  have h₀ (a : ℤ) : shift a (0 : Mass) = 0 := (shiftCLM a).map_zero
   cases b <;> cases c <;> simp [kernel, shift_atom, h₀]
 
 /-- Concatenating two blocks of attempts has the literal convolution kernel
@@ -153,10 +153,10 @@ def residualCount (p : ℝ) : ℕ → Mass
 theorem conditional_defect_count (p : ℝ) (n : ℕ) :
     startLaw p n true - startLaw p n false = diff (residualCount p n) := by
   cases n with
-  | zero => simp [startLaw_zero, residualCount, diff, ← shiftLinear_apply]
+  | zero => simp [startLaw_zero, residualCount, diff, ← shiftCLM_apply]
   | succ n =>
     have ht (f g : Mass) : shift 1 (f - g) = shift 1 f - shift 1 g :=
-      (shiftLinear 1).map_sub _ _
+      (shiftCLM 1).map_sub _ _
     rw [startLaw_succ, startLaw_succ]
     simp [attemptMark, residualCount, diff, ht, shift_smul]
     abel

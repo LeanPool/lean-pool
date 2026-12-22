@@ -22,9 +22,6 @@ namespace C153.MovingC3
 open C153.FastPairC6 C153.BoundedLostMass C153.BoundedPhysical C153.FiniteSampleCH C153.ThreeStateC1
 open C153.RegularFastSlow C153.RegularTwoState
 
-/-- The matrix unit occupying the first slow diagonal. -/
-def axis00 : Mat := Matrix.single 0 0 (1:ℂ)
-
 theorem movingMetric_diagonal (x : ParityInput) (hσ : paritySigma x = 1 ∨ paritySigma x = -1) :
     movingMetric x = Matrix.diagonal ![1+(parityEta x : ℂ),1] := by
   ext i j
@@ -36,11 +33,7 @@ theorem movingMetric_diagonal (x : ParityInput) (hσ : paritySigma x = 1 ∨ par
 theorem movingMetric_inv (x : ParityInput) (hσ : paritySigma x = 1 ∨ paritySigma x = -1)
     (hη : 0 ≤ parityEta x) :
     (movingMetric x)⁻¹ = Matrix.diagonal ![(1+(parityEta x : ℂ))⁻¹,1] := by
-  have hp : (1+(parityEta x : ℂ)) ≠ 0 := by
-    intro he
-    have he' := congrArg Complex.re he
-    simp only [Complex.add_re, Complex.one_re, Complex.ofReal_re, Complex.zero_re] at he'
-    linarith
+  have hp := positive_metric_pivot x hη
   rw [movingMetric_diagonal x hσ]
   apply Matrix.inv_eq_left_inv
   ext i j

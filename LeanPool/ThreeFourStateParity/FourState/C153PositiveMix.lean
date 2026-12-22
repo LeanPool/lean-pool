@@ -19,17 +19,9 @@ namespace C153.FastSmoothing
 
 open IntegerSmoothing CXS61Lean3.TV
 
-/-- Translation by two lattice steps as a continuous linear map. -/
-def shiftTwoCLM : Mass →L[ℝ] Mass :=
-  LinearMap.mkContinuous
-    { toFun := shift 2
-      map_add' f g := by ext x; rfl
-      map_smul' c f := by ext x; rfl }
-    1 (fun f ↦ by change ‖shift 2 f‖ ≤ 1 * ‖f‖; rw [norm_shift, one_mul])
-
 /-- One forward difference on each parity class. -/
 def diffTwoCLM : Mass →L[ℝ] Mass :=
-  shiftTwoCLM - ContinuousLinearMap.id ℝ Mass
+  shiftCLM 2 - ContinuousLinearMap.id ℝ Mass
 
 /-- The parity second-difference operator is continuous and linear. -/
 def secondTwoCLM : Mass →L[ℝ] Mass := ContinuousLinearMap.comp diffTwoCLM diffTwoCLM

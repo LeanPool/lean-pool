@@ -98,7 +98,7 @@ theorem fast_defect_exact (a : ℝ≥0) {p : ℝ} (hp : 0 ≤ p) (hp₁ : p ≤ 
       (p * (1 - p)) • diff (diff (correction a p n)) := by
   induction n with
   | zero =>
-    have h₀ : diff (0 : Mass) = 0 := diffLinear.map_zero
+    have h₀ : diff (0 : Mass) = 0 := diffCLM.map_zero
     simp [correction, convPower, h₀]
   | succ n ih =>
     let r := a * ((n + 1 : ℕ) : ℝ≥0)
@@ -122,7 +122,7 @@ theorem fast_defect_exact (a : ℝ≥0) {p : ℝ} (hp : 0 ≤ p) (hp₁ : p ≤ 
         rw [hi, conv_smul_left]
         simp only [u, diff_conv_left]
       _ = _ := by
-        change _ = u • diffLinear (diffLinear
+        change _ = u • diffCLM (diffCLM
           (conv (correction a p n) U + conv (residualAt r p) (residualAt a p)))
         rw [map_add, map_add, smul_add]
         exact add_comm _ _

@@ -20,14 +20,10 @@ open IntegerSmoothing FastSmoothing SlowParity
 theorem norm_coord_le (f : Mass) (x : ℤ) : ‖f x‖ ≤ ‖f‖ :=
   lp.norm_apply_le_norm (by norm_num : (1 : ENNReal) ≠ 0) f x
 
-theorem mass_hasSum_norm (f : Mass) :
-    HasSum (fun a : ℤ ↦ ‖f a‖) ‖f‖ := by
-  simpa using lp.hasSum_norm (by simp : 0 < (1 : ENNReal).toReal) f
-
 theorem mass_atom_hasSum (f : Mass) :
     HasSum (fun a : ℤ ↦ f a • atom a) f := by
   have hn : Summable (fun a : ℤ ↦ ‖f a • atom a‖) := by
-    simpa only [norm_smul, norm_atom, mul_one] using (mass_hasSum_norm f).summable
+    simpa only [norm_smul, norm_atom, mul_one] using (hasSum_norm_mass f).summable
   have he : (∑' a : ℤ, f a • atom a) = f := by
     ext x
     let E := lp.evalCLM ℝ (fun _ : ℤ ↦ ℝ) 1 x
@@ -111,32 +107,17 @@ theorem hasSum_conv_prod {ι κ : Type*} {f : ι → Mass} {g : κ → Mass} {a 
   have htotal : HasSum (fun i ↦ conv (f i) b) (conv a b) := hf.mapL (convFixedRight b)
   exact ((HasSum.prod_fiberwise hS.of_norm.hasSum hfib).unique htotal) ▸ hS.of_norm.hasSum
 
-/-- Arbitrary translation as a continuous linear operator on the literal ℓ¹ mass. -/
-def shiftLinear (a : ℤ) : Mass →L[ℝ] Mass :=
-  LinearMap.mkContinuous
-    { toFun := shift a
-      map_add' f g := by ext x; rfl
-      map_smul' c f := by ext x; rfl }
-    1 (fun f ↦ by change ‖shift a f‖ ≤ 1 * ‖f‖; rw [norm_shift, one_mul])
-
-@[simp] theorem shiftLinear_apply (a : ℤ) (f : Mass) : shiftLinear a f = shift a f := rfl
-
 theorem shift_sum {ι : Type*} (s : Finset ι) (f : ι → Mass) (a : ℤ) :
     shift a (∑ i ∈ s, f i) = ∑ i ∈ s, shift a (f i) :=
-  map_sum (shiftLinear a) f s
+  map_sum (shiftCLM a) f s
 
 theorem shift_smul (a : ℤ) (r : ℝ) (f : Mass) :
-    shift a (r • f) = r • shift a f := (shiftLinear a).map_smul _ _
+    shift a (r • f) = r • shift a f := (shiftCLM a).map_smul _ _
 
 theorem shift_atom (a b : ℤ) : shift a (atom b) = atom (a + b) := by
   rw [← conv_atom_left, conv_atom_add]
 
-/-- The unit forward difference as a continuous linear operator. -/
-def diffLinear : Mass →L[ℝ] Mass := shiftLinear 1 - ContinuousLinearMap.id ℝ Mass
-
-@[simp] theorem diffLinear_apply (f : Mass) : diffLinear f = diff f := rfl
-
-theorem diff_smul (r : ℝ) (f : Mass) : diff (r • f) = r • diff f := diffLinear.map_smul _ _
+theorem diff_smul (r : ℝ) (f : Mass) : diff (r • f) = r • diff f := diffCLM.map_smul _ _
 
 /-- The usual convolution powers, with the unit atom as the zero power. -/
 def convPower (f : Mass) : ℕ → Mass
