@@ -46,6 +46,19 @@ theorem weighted_volume (w : Fin i → Fin j → Fin k → F) : WeightedRankLE w
       simp [h']
     · simp [h]
 
+private theorem sum_paired_products (a b c : Fin r → F) (a' b' c' : Fin s → F) :
+    (∑ t : Fin (r * s), let i := finProdFinEquiv.symm t
+      (a i.1 * a' i.2) * (b i.1 * b' i.2) * (c i.1 * c' i.2)) =
+      (∑ i, a i * b i * c i) * ∑ j, a' j * b' j * c' j := by
+  rw [← finProdFinEquiv.sum_comp, Fintype.sum_prod_type, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [Equiv.symm_apply_apply]
+  rw [mul_mul_mul_comm (a i), mul_mul_mul_comm]
+
 /-- Tensor two decompositions, allowing an arbitrary enumeration of paired
 side indices. Summing over the paired terms factors the coefficient identity. -/
 theorem WeightedRankLE.tensor {w : Fin i → Fin j → Fin k → F} {v : Fin i' → Fin j' → Fin k' → F}
@@ -66,14 +79,10 @@ theorem WeightedRankLE.tensor {w : Fin i → Fin j → Fin k → F} {v : Fin i' 
           c l ((u z.1).1, (q z.2).1)) *
         (∑ l, a' l ((u x.1).2, (p x.2).2) * b' l ((p y.1).2, (q y.2).2) *
           c' l ((u z.1).2, (q z.2).2)) := by
-      rw [← finProdFinEquiv.sum_comp, Fintype.sum_prod_type, Finset.sum_mul]
-      apply Finset.sum_congr rfl
-      intro l _
-      rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro l' _
-      simp only [coeff, Equiv.symm_apply_apply]
-      rw [mul_mul_mul_comm (a _ _), mul_mul_mul_comm]
+      exact sum_paired_products
+        (fun l => a l ((u x.1).1, (p x.2).1)) (fun l => b l ((p y.1).1, (q y.2).1))
+        (fun l => c l ((u z.1).1, (q z.2).1)) (fun l => a' l ((u x.1).2, (p x.2).2))
+        (fun l => b' l ((p y.1).2, (q y.2).2)) (fun l => c' l ((u z.1).2, (q z.2).2))
     _ = _ := by
       rw [h, h', ite_mul, zero_mul, mul_ite, mul_zero, ← ite_and]
       have he {n m N : ℕ} (e : Fin N ≃ Pos n m) (u v : Fin N) :

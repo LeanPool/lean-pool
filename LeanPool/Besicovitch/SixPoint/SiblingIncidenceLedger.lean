@@ -164,7 +164,7 @@ theorem redBalancedFailure_swapChildren (configuration : SixPointConfiguration) 
       redSiblingTriangleTarget, rootedTriangleTotalRadius, redSiblingBlueTriangleReach,
       canonicalTriangleRadius, swapBalancedCode, swapConfigurationChildren, swapChildLabel,
       incidenceFirst, incidenceSecond, incidenceChild, dist_comm, add_comm] <;>
-    constructor <;> intro h <;> nlinarith
+    constructor <;> intro h <;> linear_combination h
 
 /-- Blue balanced failures respect simultaneous child swap. -/
 theorem blueBalancedFailure_swapChildren (configuration : SixPointConfiguration) (code : Fin 4) :
@@ -177,7 +177,7 @@ theorem blueBalancedFailure_swapChildren (configuration : SixPointConfiguration)
       blueSiblingRedTriangleReach, canonicalTriangleRadius, swapBalancedCode,
       swapConfigurationChildren, swapChildLabel, incidenceFirst, incidenceSecond,
       incidenceChild, dist_comm, add_comm] <;>
-    constructor <;> intro h <;> nlinarith
+    constructor <;> intro h <;> linear_combination h
 
 /-- Red endpoint failures become blue endpoint failures under color transposition. -/
 theorem redEndpointFailure_transposeColors (configuration : SixPointConfiguration) (code : Fin 4) :
@@ -293,7 +293,7 @@ theorem redEndpointReducedSlack_pos {configuration : SixPointConfiguration}
       redSiblingTriangleTarget, rootedTriangleTotalRadius, redSiblingBlueTriangleReach,
       canonicalTriangleRadius, redEndpointReducedSlack, incidenceFirst, incidenceSecond,
       incidenceChild, incidenceCrossDistance, incidenceChildRadius, otherChild] at hfailure ⊢ <;>
-    nlinarith
+    nlinarith only [hfailure, hLscaled, hMscaled]
 
 /-- A blue endpoint failure makes the corresponding reduced endpoint slack positive. -/
 theorem blueEndpointReducedSlack_pos {configuration : SixPointConfiguration}
@@ -313,7 +313,7 @@ theorem blueEndpointReducedSlack_pos {configuration : SixPointConfiguration}
       incidenceFirst, incidenceSecond, incidenceChild, incidenceCrossDistance,
       incidenceChildRadius, otherChild] at hfailure ⊢ <;>
     rw [dist_comm (configuration .blue _) (configuration .red _)] at hfailure <;>
-    nlinarith
+    nlinarith only [hfailure, hLscaled, hMscaled]
 
 /-- A red balanced failure makes the corresponding reduced balanced slack positive. -/
 theorem redBalancedReducedSlack_pos {configuration : SixPointConfiguration}
@@ -334,7 +334,7 @@ theorem redBalancedReducedSlack_pos {configuration : SixPointConfiguration}
       canonicalTriangleRadius, redBalancedReducedSlack, balancedIncidencePenalty,
       incidenceFirst, incidenceSecond, incidenceChild, incidenceCrossDistance,
       incidenceChildRadius] at hfailure ⊢ <;>
-    nlinarith
+    nlinarith only [hfailure, hLscaled, hMscaled]
 
 /-- A blue balanced failure makes the corresponding reduced balanced slack positive. -/
 theorem blueBalancedReducedSlack_pos {configuration : SixPointConfiguration}
@@ -359,7 +359,11 @@ theorem blueBalancedReducedSlack_pos {configuration : SixPointConfiguration}
       dist_comm (configuration .blue .left) (configuration .red .right),
       dist_comm (configuration .blue .right) (configuration .red .left),
       dist_comm (configuration .blue .right) (configuration .red .right)] at hfailure <;>
-    nlinarith
+    nlinarith only [hfailure, hLscaled, hMscaled]
+
+private theorem two_mul_barS_eq_barC : 2 * barS = barC := by
+  rw [barS]
+  ring
 
 /-- The `E0/S1` red-endpoint/blue-balanced representative is impossible. -/
 theorem not_redEndpoint_zero_and_blueBalanced_one
@@ -370,7 +374,7 @@ theorem not_redEndpoint_zero_and_blueBalanced_one
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_e0s1 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -378,19 +382,19 @@ theorem not_redEndpoint_zero_and_blueBalanced_one
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hmatchingSlack := diagonalMatchingReducedSlack_nonneg h hmatching
   have hredSlack := redEndpointReducedSlack_pos h 0 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 1 hblue
   have hpositive : 0 < diagonalMatchingReducedSlack configuration +
       7 * redEndpointReducedSlack configuration 0 +
       13 * blueBalancedReducedSlack configuration 1 := by
-    nlinarith
+    linarith only [hmatchingSlack, hredSlack, hblueSlack]
   simp only [diagonalMatchingReducedSlack, redEndpointReducedSlack,
     blueBalancedReducedSlack, balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild, otherChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The `E0/S2` red-endpoint/blue-balanced representative is impossible. -/
 theorem not_redEndpoint_zero_and_blueBalanced_two
@@ -401,7 +405,7 @@ theorem not_redEndpoint_zero_and_blueBalanced_two
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_e0s2 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -409,19 +413,19 @@ theorem not_redEndpoint_zero_and_blueBalanced_two
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hmatchingSlack := diagonalMatchingReducedSlack_nonneg h hmatching
   have hredSlack := redEndpointReducedSlack_pos h 0 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 2 hblue
   have hpositive : 0 < diagonalMatchingReducedSlack configuration +
       2 * redEndpointReducedSlack configuration 0 +
       3 * blueBalancedReducedSlack configuration 2 := by
-    nlinarith
+    linarith only [hmatchingSlack, hredSlack, hblueSlack]
   simp only [diagonalMatchingReducedSlack, redEndpointReducedSlack,
     blueBalancedReducedSlack, balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild, otherChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The `E0/S3` red-endpoint/blue-balanced representative is impossible. -/
 theorem not_redEndpoint_zero_and_blueBalanced_three
@@ -432,7 +436,7 @@ theorem not_redEndpoint_zero_and_blueBalanced_three
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_e0s3 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -440,19 +444,19 @@ theorem not_redEndpoint_zero_and_blueBalanced_three
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hmatchingSlack := diagonalMatchingReducedSlack_nonneg h hmatching
   have hredSlack := redEndpointReducedSlack_pos h 0 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 3 hblue
   have hpositive : 0 < 5 * diagonalMatchingReducedSlack configuration +
       41 * redEndpointReducedSlack configuration 0 +
       54 * blueBalancedReducedSlack configuration 3 := by
-    nlinarith
+    linarith only [hmatchingSlack, hredSlack, hblueSlack]
   simp only [diagonalMatchingReducedSlack, redEndpointReducedSlack,
     blueBalancedReducedSlack, balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild, otherChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The `E1/S1` red-endpoint/blue-balanced representative is impossible. -/
 theorem not_redEndpoint_one_and_blueBalanced_one
@@ -463,7 +467,7 @@ theorem not_redEndpoint_one_and_blueBalanced_one
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_e1s1 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -471,19 +475,19 @@ theorem not_redEndpoint_one_and_blueBalanced_one
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hmatchingSlack := diagonalMatchingReducedSlack_nonneg h hmatching
   have hredSlack := redEndpointReducedSlack_pos h 1 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 1 hblue
   have hpositive : 0 < diagonalMatchingReducedSlack configuration +
       7 * redEndpointReducedSlack configuration 1 +
       12 * blueBalancedReducedSlack configuration 1 := by
-    nlinarith
+    linarith only [hmatchingSlack, hredSlack, hblueSlack]
   simp only [diagonalMatchingReducedSlack, redEndpointReducedSlack,
     blueBalancedReducedSlack, balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild, otherChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The `E1/S2` red-endpoint/blue-balanced representative is impossible. -/
 theorem not_redEndpoint_one_and_blueBalanced_two
@@ -493,7 +497,7 @@ theorem not_redEndpoint_one_and_blueBalanced_two
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_e1s2 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -501,17 +505,17 @@ theorem not_redEndpoint_one_and_blueBalanced_two
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hredSlack := redEndpointReducedSlack_pos h 1 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 2 hblue
   have hpositive : 0 < 3 * redEndpointReducedSlack configuration 1 +
       7 * blueBalancedReducedSlack configuration 2 := by
-    nlinarith
+    linarith only [hredSlack, hblueSlack]
   simp only [redEndpointReducedSlack, blueBalancedReducedSlack,
     balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild, otherChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The `E1/S3` red-endpoint/blue-balanced representative is impossible. -/
 theorem not_redEndpoint_one_and_blueBalanced_three
@@ -522,7 +526,7 @@ theorem not_redEndpoint_one_and_blueBalanced_three
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_e1s3 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -530,19 +534,19 @@ theorem not_redEndpoint_one_and_blueBalanced_three
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hmatchingSlack := diagonalMatchingReducedSlack_nonneg h hmatching
   have hredSlack := redEndpointReducedSlack_pos h 1 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 3 hblue
   have hpositive : 0 < 3 * diagonalMatchingReducedSlack configuration +
       11 * redEndpointReducedSlack configuration 1 +
       16 * blueBalancedReducedSlack configuration 3 := by
-    nlinarith
+    linarith only [hmatchingSlack, hredSlack, hblueSlack]
   simp only [diagonalMatchingReducedSlack, redEndpointReducedSlack,
     blueBalancedReducedSlack, balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild, otherChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The `S0/S1` balanced/balanced representative is impossible. -/
 theorem not_redBalanced_zero_and_blueBalanced_one
@@ -552,7 +556,7 @@ theorem not_redBalanced_zero_and_blueBalanced_one
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_s0s1 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -560,17 +564,17 @@ theorem not_redBalanced_zero_and_blueBalanced_one
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hredSlack := redBalancedReducedSlack_pos h 0 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 1 hblue
   have hpositive : 0 < 2 * redBalancedReducedSlack configuration 0 +
       5 * blueBalancedReducedSlack configuration 1 := by
-    nlinarith
+    linarith only [hredSlack, hblueSlack]
   simp only [redBalancedReducedSlack, blueBalancedReducedSlack,
     balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The `S0/S2` balanced/balanced representative is impossible. -/
 theorem not_redBalanced_zero_and_blueBalanced_two
@@ -580,7 +584,7 @@ theorem not_redBalanced_zero_and_blueBalanced_two
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_s0s2 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -588,17 +592,17 @@ theorem not_redBalanced_zero_and_blueBalanced_two
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hredSlack := redBalancedReducedSlack_pos h 0 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 2 hblue
   have hpositive : 0 < 2 * redBalancedReducedSlack configuration 0 +
       5 * blueBalancedReducedSlack configuration 2 := by
-    nlinarith
+    linarith only [hredSlack, hblueSlack]
   simp only [redBalancedReducedSlack, blueBalancedReducedSlack,
     balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The `S1/S1` balanced/balanced representative is impossible. -/
 theorem not_redBalanced_one_and_blueBalanced_one
@@ -609,7 +613,7 @@ theorem not_redBalanced_one_and_blueBalanced_one
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_s1s1 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -617,19 +621,19 @@ theorem not_redBalanced_one_and_blueBalanced_one
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hmatchingSlack := diagonalMatchingReducedSlack_nonneg h hmatching
   have hredSlack := redBalancedReducedSlack_pos h 1 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 1 hblue
   have hpositive : 0 < diagonalMatchingReducedSlack configuration +
       12 * redBalancedReducedSlack configuration 1 +
       12 * blueBalancedReducedSlack configuration 1 := by
-    nlinarith
+    linarith only [hmatchingSlack, hredSlack, hblueSlack]
   simp only [diagonalMatchingReducedSlack, redBalancedReducedSlack,
     blueBalancedReducedSlack, balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The `S1/S2` balanced/balanced representative is impossible. -/
 theorem not_redBalanced_one_and_blueBalanced_two
@@ -639,7 +643,7 @@ theorem not_redBalanced_one_and_blueBalanced_two
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_s1s2 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -647,17 +651,17 @@ theorem not_redBalanced_one_and_blueBalanced_two
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hredSlack := redBalancedReducedSlack_pos h 1 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 2 hblue
   have hpositive : 0 < 2 * redBalancedReducedSlack configuration 1 +
       5 * blueBalancedReducedSlack configuration 2 := by
-    nlinarith
+    linarith only [hredSlack, hblueSlack]
   simp only [redBalancedReducedSlack, blueBalancedReducedSlack,
     balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The `S2/S2` balanced/balanced representative is impossible. -/
 theorem not_redBalanced_two_and_blueBalanced_two
@@ -668,7 +672,7 @@ theorem not_redBalanced_two_and_blueBalanced_two
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_s2s2 configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -676,19 +680,19 @@ theorem not_redBalanced_two_and_blueBalanced_two
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hmatchingSlack := diagonalMatchingReducedSlack_nonneg h hmatching
   have hredSlack := redBalancedReducedSlack_pos h 2 hred
   have hblueSlack := blueBalancedReducedSlack_pos h 2 hblue
   have hpositive : 0 < diagonalMatchingReducedSlack configuration +
       8 * redBalancedReducedSlack configuration 2 +
       8 * blueBalancedReducedSlack configuration 2 := by
-    nlinarith
+    linarith only [hmatchingSlack, hredSlack, hblueSlack]
   simp only [diagonalMatchingReducedSlack, redBalancedReducedSlack,
     blueBalancedReducedSlack, balancedIncidencePenalty, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The first adjacent endpoint representative is impossible. -/
 theorem not_redEndpoint_zero_and_blueEndpoint_one
@@ -699,7 +703,7 @@ theorem not_redEndpoint_zero_and_blueEndpoint_one
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_adjacentFirst configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -707,19 +711,19 @@ theorem not_redEndpoint_zero_and_blueEndpoint_one
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hmatchingSlack := diagonalMatchingReducedSlack_nonneg h hmatching
   have hredSlack := redEndpointReducedSlack_pos h 0 hred
   have hblueSlack := blueEndpointReducedSlack_pos h 1 hblue
   have hpositive : 0 < diagonalMatchingReducedSlack configuration +
       7 / 4 * (redEndpointReducedSlack configuration 0 +
         blueEndpointReducedSlack configuration 1) := by
-    nlinarith
+    linarith only [hmatchingSlack, hredSlack, hblueSlack]
   simp only [diagonalMatchingReducedSlack, redEndpointReducedSlack,
     blueEndpointReducedSlack, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild, otherChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The second adjacent endpoint representative is impossible. -/
 theorem not_redEndpoint_zero_and_blueEndpoint_two
@@ -730,7 +734,7 @@ theorem not_redEndpoint_zero_and_blueEndpoint_two
   rintro ⟨hred, hblue⟩
   have hpsep := SixPointConfiguration.two_mul_le_dist_redDisplacement h
   have hwsep := SixPointConfiguration.two_mul_le_dist_bluePullback h
-  rw [barS, dist_eq_norm] at hpsep hwsep
+  rw [two_mul_barS_eq_barC, dist_eq_norm] at hpsep hwsep
   have hcertificate := tangentCertificate_adjacentSecond configuration.rootDisplacement
     (configuration.redDisplacement .left) (configuration.redDisplacement .right)
     (configuration.bluePullback .left) (configuration.bluePullback .right)
@@ -738,19 +742,19 @@ theorem not_redEndpoint_zero_and_blueEndpoint_two
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_redDisplacement_le_one h (by simp))
     (SixPointConfiguration.norm_bluePullback_le_one h (by simp))
-    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) (by linarith) (by linarith)
+    (SixPointConfiguration.norm_bluePullback_le_one h (by simp)) hpsep hwsep
   have hmatchingSlack := diagonalMatchingReducedSlack_nonneg h hmatching
   have hredSlack := redEndpointReducedSlack_pos h 0 hred
   have hblueSlack := blueEndpointReducedSlack_pos h 2 hblue
   have hpositive : 0 < diagonalMatchingReducedSlack configuration +
       7 / 4 * (redEndpointReducedSlack configuration 0 +
         blueEndpointReducedSlack configuration 2) := by
-    nlinarith
+    linarith only [hmatchingSlack, hredSlack, hblueSlack]
   simp only [diagonalMatchingReducedSlack, redEndpointReducedSlack,
     blueEndpointReducedSlack, incidenceCrossDistance_eq_norm,
     incidenceChildRadius_red_eq_norm, incidenceChildRadius_blue_eq_norm] at hpositive
   norm_num [incidenceFirst, incidenceSecond, incidenceChild, otherChild] at hpositive
-  nlinarith
+  nlinarith only [hpositive, hcertificate]
 
 /-- The exact scalar lens bound for the off-matching coincident endpoint cell. -/
 def OffMatchingCoincidentLensBound (configuration : SixPointConfiguration) : Prop :=

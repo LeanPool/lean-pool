@@ -11,6 +11,7 @@ public import LeanPool.ExtriangulatedRealization.Realization.TriangleProofs
 /-!
 # Realizations go to distinguished triangles (Proposition 2.3, Step 3)
 
-The triangle argument and the naturality and bijectivity of the connecting maps
-are developed in parallel over the common construction in `ExtensionMaps`.
+The realization arguments share the connecting-map construction in `ExtensionMaps`.
+`TriangleProofs` imports the connecting-map formula from `Extensions`, so Lake finishes
+compiling `Extensions` before starting `TriangleProofs`.
 -/

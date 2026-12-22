@@ -1293,7 +1293,7 @@ noncomputable def PlaneComplex.realizationHomeomorph (K : PlaneComplex) (hpure :
   let φ : GeometricRealization K.Vertex K.cells → K.support :=
     fun x => ⟨K.baryEval x.val, hmem x⟩
   have hcont : Continuous φ :=
-    Continuous.subtype_mk (K.continuous_baryEval.comp continuous_subtypeVal) _
+    Continuous.subtype_mk (K.continuous_baryEval.comp continuous_induced_dom) _
   have hinj : Function.Injective φ := by
     rintro ⟨x, ⟨hx0, hx1⟩, t, ht, hxsupp⟩ ⟨y, ⟨hy0, hy1⟩, u, hu, hysupp⟩ heqφ
     have heval : K.baryEval x = K.baryEval y := congrArg Subtype.val heqφ

@@ -960,6 +960,10 @@ theorem populated (hn : Nonempty P.V) : Nonempty (B.term p).V := by
   obtain ⟨v⟩ := hn
   exact ⟨.inl (v, .inr (.inl false))⟩
 
+private theorem sum_with_fintypes {ι α : Type*} [AddCommMonoid α] (first second : Fintype ι)
+    (f : ι → α) : (@Finset.univ ι first).sum f = (@Finset.univ ι second).sum f :=
+  congrArg (fun count => (@Finset.univ ι count).sum f) (Subsingleton.elim first second)
+
 omit [Finite K] in
 open scoped Classical in
 theorem value (a : Val x) (b : Val y) :
@@ -969,14 +973,15 @@ theorem value (a : Val x) (b : Val y) :
   refine Eq.trans ?_ (he.trans ?_)
   · apply sum_congr rfl
     intro p _
-    have h₀ := (G.layout U.dyadic U.large p j).eval_ordered (G.external U.dyadic U.large p j) U.pos
-      (B.rules.script p j)
-    have h₁ := (G.layout U.dyadic U.large p j).eval_finish (G.external U.dyadic U.large p j) U.pos
+    let layout := G.layout U.dyadic U.large p j
+    have exterior := G.external U.dyadic U.large p j
+    have h₀ := layout.eval_ordered exterior U.pos (B.rules.script p j)
+    have h₁ := layout.eval_finish exterior U.pos
     exact congrArg (fun f => p.sign * f a b) (h₀.trans h₁.symm)
   · have ht := Key.sum_stack Y (M * t) s.hidden (Q.init a b) (s.scene.value j)
     refine Eq.trans ?_ (ht.trans ?_)
-    · exact sum_congr (by ext; simp) (fun _ _ => rfl)
-    · exact sum_congr (by ext; simp) (fun _ _ => rfl)
+    · exact sum_with_fintypes _ _ _
+    · exact sum_with_fintypes _ _ _
 
 omit [Finite K] in
 open scoped Classical in

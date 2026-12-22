@@ -8,9 +8,11 @@ module
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.ContDiffIsMeagreImage
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.DetPascalMatrix
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.FugledeKadisonDetCommutative
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.GramCorrection
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.MonoidRightZero
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.RealMatrixComplexEigenvector
 public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.SingularValuesSigmaTwo
+public import LeanPool.LinearAlgebraCombinatoricsAndAnalysis.SupPrimeDistrib
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -112,4 +114,18 @@ public theorem problem_toMatrix_restrict_span_pair_of_rotation.{u_1, u_2} :
       LinearMap.toMatrix (Module.Basis.span hli) (Module.Basis.span hli)
           (c.restrict (LinearMap.mapsTo_span_pair_of_rotation c hx hy)) =
         !![a, b; -b, a] :=
+  sorry
+
+public theorem problem_apply_gramCorrection_gramCorrection.{u_1, u_2, u_3} :
+    ∀ {K : Type u_1} {V : Type u_2} [CommRing K] [AddCommGroup V] [Module K V] {r : Type u_3}
+      [Fintype r] [DecidableEq r] (B : V →ₗ[K] V →ₗ[K] K) (D : r → V),
+      (∀ x y, B x y = B y x) → IsUnit (LinearMap.bilinGram B D).det → ∀ (α β : V),
+        B (LinearMap.gramCorrection B D α) (LinearMap.gramCorrection B D β) =
+          B α β - (Matrix.mulVec (LinearMap.bilinGram B D)⁻¹ (LinearMap.bilinCol B D α)) ⬝ᵥ
+            LinearMap.bilinCol B D β :=
+  sorry
+
+public theorem problem_forall_supPrime_iff_inf_sup_le.{u_1} :
+    ∀ {α : Type u_1} [Lattice α] [OrderBot α] [WellFoundedLT α],
+      (∀ x : α, SupIrred x → SupPrime x) ↔ ∀ x y z : α, x ⊓ (y ⊔ z) ≤ x ⊓ y ⊔ x ⊓ z :=
   sorry

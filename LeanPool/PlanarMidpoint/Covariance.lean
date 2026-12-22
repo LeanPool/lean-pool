@@ -10,7 +10,6 @@ public import LeanPool.PlanarMidpoint.ExceptionalGeometry
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Ring
 
@@ -59,89 +58,72 @@ theorem pullDerivative_ne_zero (s t : ℝ) (z : DerivativeArray)
   rw [hh] at hi
   exact hz ((smul_eq_zero.mp hi.symm).resolve_left (pow_ne_zero 4 hr))
 
+/-- The linear change of variables with columns `(s, t)` and `(-t, s)`. -/
+private def conformal (s t : ℝ) : E →ₗ[ℝ] E where
+  toFun u := vec (s * u 0 - t * u 1) (t * u 0 + s * u 1)
+  map_add' u v := by
+    apply vec_ext <;> simp <;> ring1
+  map_smul' r u := by
+    apply vec_ext <;> simp <;> ring1
+
+private theorem conformal_apply (s t : ℝ) (u : E) :
+    conformal s t u = vec (s * u 0 - t * u 1) (t * u 0 + s * u 1) := rfl
+
+private theorem conformal_adjoint (s t : ℝ) (u : E) :
+    conformal s t (conformal s (-t) u) = (s ^ 2 + t ^ 2) • u := by
+  apply vec_ext <;> simp [conformal_apply] <;> ring1
+
+private theorem K_pullCoeff (s t : ℝ) (c : Coeff) (u v : E) :
+    K (pullCoeff s t c) u v = conformal s (-t) (K c (conformal s t u) (conformal s t v)) := by
+  apply vec_ext <;> simp [K, conformal_apply, pullCoeff] <;> ring1
+
+private theorem arrayApply_pullDerivative (s t : ℝ) (z : DerivativeArray) (u : E) :
+    arrayApply (pullDerivative s t z) u = pullCoeff s t (arrayApply z (conformal s t u)) := by
+  funext i
+  fin_cases i <;> simp [arrayApply, pullDerivative, pullCoeff, conformal_apply] <;> ring1
+
+private theorem arrayApply_smul_vector (z : DerivativeArray) (r : ℝ) (u : E) :
+    arrayApply z (r • u) = r • arrayApply z u := by
+  funext i
+  fin_cases i <;> simp [arrayApply] <;> ring1
+
+private theorem K_smul_right (c : Coeff) (r : ℝ) (u v : E) :
+    K c u (r • v) = r • K c u v := by
+  apply vec_ext <;> simp [K] <;> ring1
+
+private theorem K_smul_coeff (c : Coeff) (r : ℝ) (u v : E) :
+    K (r • c) u v = r • K c u v := by
+  apply vec_ext <;> simp [K] <;> ring1
+
+/-- Each nested contraction contributes the same squared scale from the change of variables
+composed with its adjoint. -/
+private theorem arrayObstruction_pull (s t : ℝ) (c : Coeff) (z : DerivativeArray) (u : E) :
+    arrayObstruction (pullCoeff s t c) (pullDerivative s t z) u =
+      (s ^ 2 + t ^ 2) • conformal s (-t) (arrayObstruction c z (conformal s t u)) := by
+  simp only [arrayObstruction, K_pullCoeff, arrayApply_pullDerivative, conformal_adjoint,
+    arrayApply_smul_vector, K_smul_right, K_smul_coeff, map_add, map_sub, map_smul, map_nsmul,
+    smul_add, smul_sub]
+  rw [smul_comm (2 : ℕ) (s ^ 2 + t ^ 2), smul_comm (5 : ℕ) (s ^ 2 + t ^ 2),
+    smul_comm (4 : ℕ) (s ^ 2 + t ^ 2)]
+
 theorem kernel_pull (s t : ℝ) (c : Coeff) (z : DerivativeArray)
     (h : Algebra.Kernel (c 0) (c 1) (c 2) (c 3) z) :
     Algebra.Kernel (pullCoeff s t c 0) (pullCoeff s t c 1)
       (pullCoeff s t c 2) (pullCoeff s t c 3) (pullDerivative s t z) := by
-  rcases h with ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
-  unfold Algebra.Kernel
-  simp only [pullCoeff, pullDerivative, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · linear_combination (s ^ 7 + s ^ 5 * t ^ 2) * h0 + (s ^ 6 * t + s ^ 4 * t ^ 3) * h1 + (s ^ 5 *
-      t ^ 2 + s ^ 3 * t ^ 4) * h2 + (s ^ 4 * t ^ 3 + s ^ 2 * t ^ 5) * h3 + (s ^ 3 * t ^ 4 + s * t
-      ^ 6) * h4 + (s ^ 6 * t + s ^ 4 * t ^ 3) * h5 + (s ^ 5 * t ^ 2 + s ^ 3 * t ^ 4) * h6 + (s ^ 4
-      * t ^ 3 + s ^ 2 * t ^ 5) * h7 + (s ^ 3 * t ^ 4 + s * t ^ 6) * h8 + (s ^ 2 * t ^ 5 + t ^ 7) *
-      h9
-  · linear_combination (-4 * s ^ 6 * t - 4 * s ^ 4 * t ^ 3) * h0 + (s ^ 7 - 2 * s ^ 5 * t ^ 2 - 3
-      * s ^ 3 * t ^ 4) * h1 + (2 * s ^ 6 * t - 2 * s ^ 2 * t ^ 5) * h2 + (3 * s ^ 5 * t ^ 2 + 2 *
-      s ^ 3 * t ^ 4 - s * t ^ 6) * h3 + (4 * s ^ 4 * t ^ 3 + 4 * s ^ 2 * t ^ 5) * h4 + (-4 * s ^ 5
-      * t ^ 2 - 4 * s ^ 3 * t ^ 4) * h5 + (s ^ 6 * t - 2 * s ^ 4 * t ^ 3 - 3 * s ^ 2 * t ^ 5) * h6
-      + (2 * s ^ 5 * t ^ 2 - 2 * s * t ^ 6) * h7 + (3 * s ^ 4 * t ^ 3 + 2 * s ^ 2 * t ^ 5 - t ^ 7)
-      * h8 + (4 * s ^ 3 * t ^ 4 + 4 * s * t ^ 6) * h9
-  · linear_combination (6 * s ^ 5 * t ^ 2 + 6 * s ^ 3 * t ^ 4) * h0 + (-3 * s ^ 6 * t + 3 * s ^ 2
-      * t ^ 5) * h1 + (s ^ 7 - 3 * s ^ 5 * t ^ 2 - 3 * s ^ 3 * t ^ 4 + s * t ^ 6) * h2 + (3 * s ^
-      6 * t - 3 * s ^ 2 * t ^ 5) * h3 + (6 * s ^ 5 * t ^ 2 + 6 * s ^ 3 * t ^ 4) * h4 + (6 * s ^ 4
-      * t ^ 3 + 6 * s ^ 2 * t ^ 5) * h5 + (-3 * s ^ 5 * t ^ 2 + 3 * s * t ^ 6) * h6 + (s ^ 6 * t -
-      3 * s ^ 4 * t ^ 3 - 3 * s ^ 2 * t ^ 5 + t ^ 7) * h7 + (3 * s ^ 5 * t ^ 2 - 3 * s * t ^ 6) *
-      h8 + (6 * s ^ 4 * t ^ 3 + 6 * s ^ 2 * t ^ 5) * h9
-  · linear_combination (-4 * s ^ 4 * t ^ 3 - 4 * s ^ 2 * t ^ 5) * h0 + (3 * s ^ 5 * t ^ 2 + 2 * s
-      ^ 3 * t ^ 4 - s * t ^ 6) * h1 + (-2 * s ^ 6 * t + 2 * s ^ 2 * t ^ 5) * h2 + (s ^ 7 - 2 * s ^
-      5 * t ^ 2 - 3 * s ^ 3 * t ^ 4) * h3 + (4 * s ^ 6 * t + 4 * s ^ 4 * t ^ 3) * h4 + (-4 * s ^ 3
-      * t ^ 4 - 4 * s * t ^ 6) * h5 + (3 * s ^ 4 * t ^ 3 + 2 * s ^ 2 * t ^ 5 - t ^ 7) * h6 + (-2 *
-      s ^ 5 * t ^ 2 + 2 * s * t ^ 6) * h7 + (s ^ 6 * t - 2 * s ^ 4 * t ^ 3 - 3 * s ^ 2 * t ^ 5) *
-      h8 + (4 * s ^ 5 * t ^ 2 + 4 * s ^ 3 * t ^ 4) * h9
-  · linear_combination (s ^ 3 * t ^ 4 + s * t ^ 6) * h0 + (-s ^ 4 * t ^ 3 - s ^ 2 * t ^ 5) * h1 +
-      (s ^ 5 * t ^ 2 + s ^ 3 * t ^ 4) * h2 + (-s ^ 6 * t - s ^ 4 * t ^ 3) * h3 + (s ^ 7 + s ^ 5 *
-      t ^ 2) * h4 + (s ^ 2 * t ^ 5 + t ^ 7) * h5 + (-s ^ 3 * t ^ 4 - s * t ^ 6) * h6 + (s ^ 4 * t
-      ^ 3 + s ^ 2 * t ^ 5) * h7 + (-s ^ 5 * t ^ 2 - s ^ 3 * t ^ 4) * h8 + (s ^ 6 * t + s ^ 4 * t ^
-      3) * h9
-  · linear_combination (-s ^ 6 * t - s ^ 4 * t ^ 3) * h0 + (-s ^ 5 * t ^ 2 - s ^ 3 * t ^ 4) * h1 +
-      (-s ^ 4 * t ^ 3 - s ^ 2 * t ^ 5) * h2 + (-s ^ 3 * t ^ 4 - s * t ^ 6) * h3 + (-s ^ 2 * t ^ 5
-      - t ^ 7) * h4 + (s ^ 7 + s ^ 5 * t ^ 2) * h5 + (s ^ 6 * t + s ^ 4 * t ^ 3) * h6 + (s ^ 5 * t
-      ^ 2 + s ^ 3 * t ^ 4) * h7 + (s ^ 4 * t ^ 3 + s ^ 2 * t ^ 5) * h8 + (s ^ 3 * t ^ 4 + s * t ^
-      6) * h9
-  · linear_combination (4 * s ^ 5 * t ^ 2 + 4 * s ^ 3 * t ^ 4) * h0 + (-s ^ 6 * t + 2 * s ^ 4 * t
-      ^ 3 + 3 * s ^ 2 * t ^ 5) * h1 + (-2 * s ^ 5 * t ^ 2 + 2 * s * t ^ 6) * h2 + (-3 * s ^ 4 * t
-      ^ 3 - 2 * s ^ 2 * t ^ 5 + t ^ 7) * h3 + (-4 * s ^ 3 * t ^ 4 - 4 * s * t ^ 6) * h4 + (-4 * s
-      ^ 6 * t - 4 * s ^ 4 * t ^ 3) * h5 + (s ^ 7 - 2 * s ^ 5 * t ^ 2 - 3 * s ^ 3 * t ^ 4) * h6 +
-      (2 * s ^ 6 * t - 2 * s ^ 2 * t ^ 5) * h7 + (3 * s ^ 5 * t ^ 2 + 2 * s ^ 3 * t ^ 4 - s * t ^
-      6) * h8 + (4 * s ^ 4 * t ^ 3 + 4 * s ^ 2 * t ^ 5) * h9
-  · linear_combination (-6 * s ^ 4 * t ^ 3 - 6 * s ^ 2 * t ^ 5) * h0 + (3 * s ^ 5 * t ^ 2 - 3 * s
-      * t ^ 6) * h1 + (-s ^ 6 * t + 3 * s ^ 4 * t ^ 3 + 3 * s ^ 2 * t ^ 5 - t ^ 7) * h2 + (-3 * s
-      ^ 5 * t ^ 2 + 3 * s * t ^ 6) * h3 + (-6 * s ^ 4 * t ^ 3 - 6 * s ^ 2 * t ^ 5) * h4 + (6 * s ^
-      5 * t ^ 2 + 6 * s ^ 3 * t ^ 4) * h5 + (-3 * s ^ 6 * t + 3 * s ^ 2 * t ^ 5) * h6 + (s ^ 7 - 3
-      * s ^ 5 * t ^ 2 - 3 * s ^ 3 * t ^ 4 + s * t ^ 6) * h7 + (3 * s ^ 6 * t - 3 * s ^ 2 * t ^ 5)
-      * h8 + (6 * s ^ 5 * t ^ 2 + 6 * s ^ 3 * t ^ 4) * h9
-  · linear_combination (4 * s ^ 3 * t ^ 4 + 4 * s * t ^ 6) * h0 + (-3 * s ^ 4 * t ^ 3 - 2 * s ^ 2
-      * t ^ 5 + t ^ 7) * h1 + (2 * s ^ 5 * t ^ 2 - 2 * s * t ^ 6) * h2 + (-s ^ 6 * t + 2 * s ^ 4 *
-      t ^ 3 + 3 * s ^ 2 * t ^ 5) * h3 + (-4 * s ^ 5 * t ^ 2 - 4 * s ^ 3 * t ^ 4) * h4 + (-4 * s ^
-      4 * t ^ 3 - 4 * s ^ 2 * t ^ 5) * h5 + (3 * s ^ 5 * t ^ 2 + 2 * s ^ 3 * t ^ 4 - s * t ^ 6) *
-      h6 + (-2 * s ^ 6 * t + 2 * s ^ 2 * t ^ 5) * h7 + (s ^ 7 - 2 * s ^ 5 * t ^ 2 - 3 * s ^ 3 * t
-      ^ 4) * h8 + (4 * s ^ 6 * t + 4 * s ^ 4 * t ^ 3) * h9
-  · linear_combination (-s ^ 2 * t ^ 5 - t ^ 7) * h0 + (s ^ 3 * t ^ 4 + s * t ^ 6) * h1 + (-s ^ 4
-      * t ^ 3 - s ^ 2 * t ^ 5) * h2 + (s ^ 5 * t ^ 2 + s ^ 3 * t ^ 4) * h3 + (-s ^ 6 * t - s ^ 4 *
-      t ^ 3) * h4 + (s ^ 3 * t ^ 4 + s * t ^ 6) * h5 + (-s ^ 4 * t ^ 3 - s ^ 2 * t ^ 5) * h6 + (s
-      ^ 5 * t ^ 2 + s ^ 3 * t ^ 4) * h7 + (-s ^ 6 * t - s ^ 4 * t ^ 3) * h8 + (s ^ 7 + s ^ 5 * t ^
-      2) * h9
+  apply (kernel_iff_arrayObstruction_zero _ _).2
+  intro u
+  rw [arrayObstruction_pull, (kernel_iff_arrayObstruction_zero c z).1 h, map_zero, smul_zero]
 
 theorem kernel_smul_coeff (r : ℝ) (c : Coeff) (z : DerivativeArray)
     (h : Algebra.Kernel (c 0) (c 1) (c 2) (c 3) z) :
     Algebra.Kernel ((r • c) 0) ((r • c) 1) ((r • c) 2) ((r • c) 3) z := by
-  rcases h with ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
-  simp only [Pi.smul_apply, smul_eq_mul]
-  unfold Algebra.Kernel
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · linear_combination r * h0
-  · linear_combination r * h1
-  · linear_combination r * h2
-  · linear_combination r * h3
-  · linear_combination r * h4
-  · linear_combination r * h5
-  · linear_combination r * h6
-  · linear_combination r * h7
-  · linear_combination r * h8
-  · linear_combination r * h9
+  apply (kernel_iff_arrayObstruction_zero _ _).2
+  intro u
+  have scale : arrayObstruction (r • c) z u = r • arrayObstruction c z u := by
+    simp only [arrayObstruction, K_smul_coeff, K_smul_right, arrayApply_smul_vector,
+      smul_add, smul_sub]
+    rw [smul_comm (2 : ℕ) r, smul_comm (5 : ℕ) r, smul_comm (4 : ℕ) r]
+  rw [scale, (kernel_iff_arrayObstruction_zero c z).1 h, smul_zero]
 
 /-- Normalize a nonzero trace by a fixed conformal pullback. -/
 def normalizedCoeff (c : Coeff) : Coeff :=

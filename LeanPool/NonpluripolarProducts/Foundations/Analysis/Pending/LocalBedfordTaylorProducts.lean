@@ -18,6 +18,7 @@ public import LeanPool.NonpluripolarProducts.Foundations.Analysis.FirstPass.Coor
 public import LeanPool.NonpluripolarProducts.Foundations.Analysis.FirstPass.SmoothPshHessian
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Pending.SmoothDDCHessianPositivity
+public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Pending.LocalBedfordTaylorProducts.CurrentEstimates
 
 /-!
 # `dd^c`, closedness and the Bedford--Taylor products of local currents
@@ -152,7 +153,7 @@ theorem sum_sum_coord_mul (H : E →L[ℝ] E →L[ℝ] ℝ) (x y : E) :
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [_root_.smul_apply, hy, smul_eq_mul, Finset.mul_sum]
   refine Finset.sum_congr rfl fun b _ => ?_
-  ring
+  exact mul_assoc _ _ _
 
 /-- **`dd^c` in coordinates**: `dd^c u(z) = -(1/4π) ∑_{a,b} ∂_a∂_b u(z) P_{ab}`. -/
 theorem smoothDDC_eq_sum {u : E → ℝ} {z : E} (hu : ContDiffAt ℝ 2 u z) :
@@ -260,7 +261,7 @@ theorem dTest_mulTest {g : E → ℝ} (hg : ContDiff ℝ ∞ g) (v : E) (φ : �
     hφ.hasFDerivAt.mul hgd.hasFDerivAt
   rw [hd.fderiv]
   simp only [_root_.add_apply, _root_.smul_apply, smul_eq_mul, dFun]
-  ring
+  simp only [mul_comm (g x), add_comm]
 
 end Derivatives
 
@@ -286,7 +287,8 @@ theorem ddc_apply (S : LocalProductCurrent n U (q + 1)) (γ : formSpan n q) :
     ddc S γ = ∑ a, ∑ b, (-(1 / (4 * Real.pi))) •
       dDist (realBasis n a) (dDist (realBasis n b) (S (wedgeLM q (isOneOne_coeffForm a b) γ)))
         := by
-  simp [ddc, LinearMap.sum_apply]
+  simp only [ddc, LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.comp_apply,
+    ContinuousLinearMap.coe_coe, ContinuousLinearMap.comp_apply]
 
 /-- On a test function, `(dd^c S)(γ)(φ) = -(1/4π) ∑_{a,b} S(γ ∧ P_{ab})(∂_b ∂_a φ)`. -/
 theorem ddc_apply_apply (S : LocalProductCurrent n U (q + 1)) (γ : formSpan n q)
@@ -412,8 +414,7 @@ theorem IsClosedCurrent.sum_mulTest_dTest {S : LocalProductCurrent n U (q + 1)}
     rw [Finset.sum_comm]
     refine Finset.sum_eq_zero fun b _ => ?_
     exact hS.apply_eq_zero (coordJ n b) γ (mulTest (contDiff_dFun hg (realBasis n b)) φ)
-  rw [hA, hB]
-  ring
+  rw [hA, hB, zero_sub, zero_sub, neg_neg]
 
 /-- `dd^c(g S)` on a test function, for a closed `S` represented by itself on `g φ`:
 `-(1/4π) ∑ S(γ ∧ P_{ab})(g ∂_b∂_a φ) = S(γ ∧ dd^c g)(φ)`, written in coordinates. -/
@@ -458,102 +459,12 @@ theorem IsPositive.sum_hess_nonneg {T : LocalProductCurrent n U (q + 1)} (hT : I
     (hsemi : ∀ x, (∃ k, φ k x ≠ 0) → IsSemipositiveOneOne (smoothDDC g x)) :
     0 ≤ ∑ k, ∑ a, ∑ b, (-(1 / (4 * Real.pi))) *
       T (wedgeLM q (isOneOne_coeffForm a b) (γ k)) (mulTest (contDiff_hessFun hg a b) (φ k)) := by
-  classical
-  set c : ℝ := -(1 / (4 * Real.pi))
-  let J := ι × Fin (n * 2) × Fin (n * 2)
-  let γ' : J → formSpan n (q + 1) := fun j => wedgeLM q (isOneOne_coeffForm j.2.1 j.2.2) (γ j.1)
-  let φ' : J → 𝓓(U, ℝ) := fun j => c • mulTest (contDiff_hessFun hg j.2.1 j.2.2) (φ j.1)
-  have hpos := hT J γ' φ' (fun x => ?_)
-  · have e : ∑ j : J, T (γ' j) (φ' j) = ∑ k, ∑ a, ∑ b, c *
-        T (wedgeLM q (isOneOne_coeffForm a b) (γ k)) (mulTest (contDiff_hessFun hg a b) (φ k))
-          := by
-      rw [Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [Fintype.sum_prod_type]
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-      simp only [γ', φ', map_smul, smul_eq_mul]
-    rw [← e]
-    exact hpos
-  · have hsum : ∑ j : J, φ' j x • (γ' j : RealForm n (2 * (q + 1))) =
-        coordinateWedge (∑ k, φ k x • (γ k : RealForm n (2 * q))) (smoothDDC g x) := by
-      have hc2 : ContDiffAt ℝ 2 g x :=
-        hg.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
-      have hL : ∑ j : J, φ' j x • (γ' j : RealForm n (2 * (q + 1))) =
-          ∑ k, ∑ a, ∑ b, (φ k x * (c * realHessian g x (realBasis n a) (realBasis n b))) •
-            coordinateWedge (γ k : RealForm n (2 * q)) (coeffForm a b) := by
-        rw [Fintype.sum_prod_type]
-        refine Finset.sum_congr rfl fun k _ => ?_
-        rw [Fintype.sum_prod_type]
-        refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-        simp only [γ', φ', coe_wedgeLM_apply, FunLike.coe_smul, Pi.smul_apply,
-          mulTest_apply, smul_eq_mul, hessFun_apply hg]
-        congr 1
-        ring
-      have hR : coordinateWedge (∑ k, φ k x • (γ k : RealForm n (2 * q))) (smoothDDC g x) =
-          ∑ a, ∑ b, ∑ k, (φ k x * (c * realHessian g x (realBasis n a) (realBasis n b))) •
-            coordinateWedge (γ k : RealForm n (2 * q)) (coeffForm a b) := by
-        rw [smoothDDC_eq_sum hc2, ← wedgeBilin_apply, map_sum]
-        refine Finset.sum_congr rfl fun a _ => ?_
-        rw [map_sum]
-        refine Finset.sum_congr rfl fun b _ => ?_
-        rw [map_smul, map_sum, LinearMap.sum_apply, Finset.smul_sum]
-        refine Finset.sum_congr rfl fun k _ => ?_
-        rw [map_smul, LinearMap.smul_apply, wedgeBilin_apply, smul_smul]
-        congr 1
-        ring
-      rw [hL, hR, Finset.sum_comm]
-      refine Finset.sum_congr rfl fun a _ => ?_
-      rw [Finset.sum_comm]
-    rw [hsum]
-    by_cases hx : ∃ k, φ k x ≠ 0
-    · exact wedge_mem_spCone (hγ x) (hsemi x hx)
-    · push Not at hx
-      simp only [hx, zero_smul, Finset.sum_const_zero]
-      rw [← wedgeBilin_apply, map_zero, LinearMap.zero_apply]
-      exact (spCone (n := n) (q + 1)).zero_mem
-
-/-- A smooth cutoff taking values in `[0, 1]` and equal to one near a compact set. -/
-theorem exists_cutoff_with_bounds {K W : Set E} (hK : IsCompact K) (hW : IsOpen W) (hKW : K ⊆ W) :
-    ∃ χ : E → ℝ, ContDiff ℝ ∞ χ ∧ (∀ x ∈ K, χ =ᶠ[𝓝 x] 1) ∧ tsupport χ ⊆ W ∧
-      ∀ x, 0 ≤ χ x ∧ χ x ≤ 1 := by
-  obtain ⟨f, h0, h1, h01⟩ := exists_contMDiffMap_zero_one_nhds_of_isClosed (I := 𝓘(ℝ, E))
-    (n := (⊤ : ℕ∞)) hW.isClosed_compl hK.isClosed (disjoint_compl_left_iff_subset.mpr hKW)
-  refine ⟨f, contMDiff_iff_contDiff.mp f.contMDiff, fun x hx => ?_, fun x hx => ?_, h01⟩
-  · exact (eventually_nhdsSet_iff_forall.mp h1) x hx
-  · by_contra hxW
-    exact (notMem_tsupport_iff_eventuallyEq.mpr ((eventually_nhdsSet_iff_forall.mp h0) x hxW)) hx
-
-/-- A smooth cutoff equal to one near a compact set, supported in an open neighbourhood. -/
-theorem exists_cutoff {K W : Set E} (hK : IsCompact K) (hW : IsOpen W) (hKW : K ⊆ W) :
-    ∃ χ : E → ℝ, ContDiff ℝ ∞ χ ∧ (∀ x ∈ K, χ =ᶠ[𝓝 x] 1) ∧ tsupport χ ⊆ W := by
-  obtain ⟨χ, hχ, hone, hsupp, -⟩ := exists_cutoff_with_bounds hK hW hKW
-  exact ⟨χ, hχ, hone, hsupp⟩
-
-/-- The extension by zero of a locally bounded PSH function on `U` is measurable. -/
-theorem measurable_indicator_of_isLocallyBoundedPshOn {u : E → ℝ}
-    (hu : IsLocallyBoundedPshOn U u) : Measurable ((U : Set E).indicator u) := by
-  apply measurable_of_restrict_of_restrict_compl U.isOpen.measurableSet
-  · have husc : UpperSemicontinuous
-        ((U : Set E).domRestrict (fun z => (u z : EReal))) :=
-      upperSemicontinuousOn_iff_restrict.mpr hu.1.upperSemicontinuousOn
-    have hm := husc.measurable
-    have e : (U : Set E).domRestrict ((U : Set E).indicator u) =
-        fun x => EReal.toReal ((U : Set E).domRestrict (fun z => (u z : EReal)) x) := by
-      funext x
-      simp
-    rw [e]
-    exact measurable_ereal_toReal.comp hm
-  · have e : (U : Set E)ᶜ.domRestrict ((U : Set E).indicator u) = fun _ => 0 := by
-      funext x
-      exact Set.indicator_of_notMem x.2 _
-    rw [e]
-    exact measurable_const
-
-theorem isLocallyBoundedOn_indicator {u : E → ℝ} (hu : IsLocallyBoundedPshOn U u) :
-    IsLocallyBoundedOn ((U : Set E).indicator u) U := by
-  intro K hK hKU
-  obtain ⟨C, -, hC⟩ := hu.exists_compact_abs_bound hK hKU
-  exact ⟨C, fun x hx => by rw [Set.indicator_of_mem (hKU hx)]; exact hC x hx⟩
+  refine IsPositive.sum_weighted_wedge_nonneg hT γ φ (coeffForm (n := n)) isOneOne_coeffForm
+    (fun a b x => hessFun a b g x) (fun a b => mulTest (contDiff_hessFun hg a b))
+    (fun a b ψ x => mulTest_apply (contDiff_hessFun hg a b) ψ x) _ hγ (fun x hx => ?_)
+  have hddc := smoothDDC_eq_sum (u := g) (z := x)
+    (hg.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2))
+  simpa only [hessFun_apply hg, ← hddc] using hsemi x hx
 
 /-- **Positivity of `dd^c(u T)`** for a positive closed current `T` of bidimension `(q+1,q+1)` and
     a
@@ -596,8 +507,7 @@ theorem IsPositive.isPositive_ddc_mulBorel {T : LocalProductCurrent n U (q + 1)}
     have h2 : u x ≤ f j x := (hfanti x hxA).le_of_tendsto (hflim x hxA) j
     have hM1 := hM₁ x hx
     have hM2 : |f 0 x| ≤ M₂ := by simpa [Real.norm_eq_abs] using hM₂ x hx
-    rw [abs_le] at hM1 hM2 ⊢
-    constructor <;> [linarith [le_max_left M₁ M₂]; linarith [le_max_right M₁ M₂]]
+    exact (abs_le_max_abs_abs h2 h1).trans (max_le_max hM1 hM2)
   -- notation for the tests and densities
   let ψ : ι → Fin (n * 2) → Fin (n * 2) → 𝓓(U, ℝ) := fun k a b =>
     dTest (realBasis n b) (dTest (realBasis n a) (φ k))
@@ -621,11 +531,9 @@ theorem IsPositive.isPositive_ddc_mulBorel {T : LocalProductCurrent n U (q + 1)}
     have e : L j = ∑ k, ∑ a, ∑ b, c * T (γ' k a b) (mulTest (hgs j) (ψ k a b)) := by
       refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun a _ =>
         Finset.sum_congr rfl fun b _ => ?_
-      rw [hT.apply_eq_integral_density]
-      congr 1
-      refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-      simp only [mulTest_apply]
-      ring
+      exact congrArg (c * ·)
+        (IsPositive.apply_weighted_test_eq_integral hT (γ' k a b) (ψ k a b)
+          (mulTest_apply (hgs j) (ψ k a b))).symm
     rw [e]
     have e2 : ∀ k, ∑ a, ∑ b, c * T (γ' k a b) (mulTest (hgs j) (ψ k a b)) =
         ∑ a, ∑ b, c * T (γ' k a b) (mulTest (contDiff_hessFun (hgs j) a b) (φ k)) :=
@@ -635,42 +543,16 @@ theorem IsPositive.isPositive_ddc_mulBorel {T : LocalProductCurrent n U (q + 1)}
     have hxK : x ∈ K := subset_iUnion (fun k => tsupport (φ k)) k (subset_tsupport _ hk)
     rw [smoothDDC_congr (hgK j x hxK)]
     exact isSemipositiveOneOne_smoothDDC (hfs j).1 (hfs j).2.1 (hKV hxK)
-  -- convergence of each coefficient integral
+  have hconv : ∀ x ∈ K, Tendsto (fun j => g j x) atTop (𝓝 (u' x)) := by
+    intro x hx
+    rw [show u' x = u x from Set.indicator_of_mem (hKU hx) u]
+    exact (hflim x (hKV hx)).congr fun j => ((hgK j x hx).eq_of_nhds).symm
   have hlim : Tendsto L atTop (𝓝 (∑ k, ∑ a, ∑ b,
       c * ∫ x, ψ k a b x * (u' x * hT.density (γ' k a b) x) ∂hT.traceMeasure)) := by
     refine tendsto_finsetSum _ fun k _ => tendsto_finsetSum _ fun a _ =>
-      tendsto_finsetSum _ fun b _ => (Tendsto.const_mul c ?_)
-    obtain ⟨C, hC0, hC⟩ := hT.exists_abs_density_le (γ' k a b)
-    set fd := hT.density (γ' k a b)
-    set ψ₀ := ψ k a b
-    have hψ0 : ∀ x, x ∉ K → ψ₀ x = 0 := fun x hx =>
-      image_eq_zero_of_notMem_tsupport fun h => hx (hψK k a b h)
-    refine tendsto_integral_of_dominated_convergence (fun x => ‖ψ₀ x * (M * C)‖) (fun j => ?_)
-      ?_ (fun j => Eventually.of_forall fun x => ?_) (Eventually.of_forall fun x => ?_)
-    · exact ψ₀.continuous.aestronglyMeasurable.mul
-        ((hgs j).continuous.aestronglyMeasurable.mul
-          (hT.measurable_density _).aestronglyMeasurable)
-    · exact (hT.integrable_mul_of_bounded ψ₀.continuous ψ₀.hasCompactSupport ψ₀.tsupport_subset
-        aestronglyMeasurable_const ⟨|M * C|, fun x _ => le_rfl⟩).norm
-    · by_cases hx : x ∈ K
-      · have h1 : |g j x * fd x| ≤ M * C := by
-          rw [abs_mul]
-          exact mul_le_mul (hfb j x hx) (hC x) (abs_nonneg _) ((abs_nonneg _).trans (hfb j x hx))
-        calc ‖ψ₀ x * (g j x * fd x)‖ = |ψ₀ x| * |g j x * fd x| := by
-              rw [Real.norm_eq_abs, abs_mul]
-          _ ≤ |ψ₀ x| * |M * C| :=
-              mul_le_mul_of_nonneg_left (h1.trans (le_abs_self _)) (abs_nonneg _)
-          _ = ‖ψ₀ x * (M * C)‖ := by rw [Real.norm_eq_abs, abs_mul (ψ₀ x)]
-      · simp [hψ0 x hx]
-    · by_cases hx : x ∈ K
-      · have hxA : x ∈ A := hKV hx
-        have hconv : Tendsto (fun j => g j x) atTop (𝓝 (u' x)) := by
-          rw [show u' x = u x from Set.indicator_of_mem (hKU hx) u]
-          refine (hflim x hxA).congr fun j => ?_
-          exact ((hgK j x hx).eq_of_nhds).symm
-        exact (hconv.mul_const (fd x)).const_mul (ψ₀ x)
-      · simp only [hψ0 x hx, zero_mul]
-        exact tendsto_const_nhds
+      tendsto_finsetSum _ fun b _ => Tendsto.const_mul c ?_
+    exact IsPositive.tendsto_weighted_density_integral hT (γ' k a b) (ψ k a b) (hψK k a b)
+      (fun j => (hgs j).continuous) hfb hconv
   rw [htarget]
   exact ge_of_tendsto hlim (Eventually.of_forall hLnonneg)
 
@@ -711,21 +593,6 @@ theorem coeffForm_eq (a b : Fin (n * 2)) :
   rw [hneg, coordinateWedge_neg_right, coordinateWedge_comm_one (oneForm n (coordJ n a))]
   simp
 
-/-- The four-form identity behind `d (dd^c) = 0`:
-`∑_{cyc} (x_c ∧ ℓ + y_c ∧ m) ∧ (x_a ∧ y_b + x_b ∧ y_a) = 0` for one-forms. -/
-theorem cyclic_four_identity (xa xb xc ya yb yc l m : RealForm n 1) :
-    (coordinateWedge (coordinateWedge xc l + coordinateWedge yc m)
-        (coordinateWedge xa yb + coordinateWedge xb ya) : RealForm n ((1 + 1) + (1 + 1))) +
-      coordinateWedge (coordinateWedge xa l + coordinateWedge ya m)
-        (coordinateWedge xb yc + coordinateWedge xc yb) +
-      coordinateWedge (coordinateWedge xb l + coordinateWedge yb m)
-        (coordinateWedge xc ya + coordinateWedge xa yc) = 0 := by
-  simp only [coordinateWedge_add_left, coordinateWedge_add_right]
-  rw [coordinateWedge_two_two_swap13 xa l xc yb, coordinateWedge_two_two_swap13 xb l xc ya,
-    coordinateWedge_two_two_swap13 xb l xa yc, coordinateWedge_two_two_swap14 yb m xa yc,
-    coordinateWedge_two_two_swap14 ya m xb yc, coordinateWedge_two_two_swap14 yb m xc ya]
-  abel
-
 /-- The cyclic sum `Π₁₁(e^c ∧ ℓ) ∧ P_{ab} + Π₁₁(e^a ∧ ℓ) ∧ P_{bc} + Π₁₁(e^b ∧ ℓ) ∧ P_{ca}`
 vanishes. -/
 theorem cyclic_testForm_coeffForm (ℓ : E →L[ℝ] ℝ) (a b c : Fin (n * 2)) :
@@ -761,13 +628,6 @@ theorem isClosedCurrent_ddc (S : LocalProductCurrent n U (q + 2)) : IsClosedCurr
       (-(1 / (4 * Real.pi))) • ∑ c, ∑ a, ∑ b, D c a b (X c a b) := by
     simp only [ddc_apply, map_sum, map_smul, Finset.smul_sum, hDdef, hX]
   rw [hsum]
-  -- cyclic relabelling of the triple sum
-  have hrel : ∀ F : Fin (n * 2) → Fin (n * 2) → Fin (n * 2) → 𝓓'(U, ℝ),
-      ∑ c, ∑ a, ∑ b, F c a b = ∑ c, ∑ a, ∑ b, F a b c := by
-    intro F
-    conv_rhs => rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [Finset.sum_comm]
   have hX0 : ∀ c a b, X c a b + X a b c + X b c a = 0 := by
     intro c a b
     simp only [hX, ← map_add]
@@ -781,26 +641,17 @@ theorem isClosedCurrent_ddc (S : LocalProductCurrent n U (q + 2)) : IsClosedCurr
   have hD : ∀ c a b T, D a b c T = D c a b T := fun c a b T => (dDist_comm3 c a b T).symm
   have hD' : ∀ c a b T, D b c a T = D c a b T := fun c a b T =>
     (hD a b c T).trans (hD c a b T)
-  have h3 : (3 : ℝ) • ∑ c, ∑ a, ∑ b, D c a b (X c a b) = 0 := by
-    have e1 := hrel (fun c a b => D c a b (X c a b))
-    have e2 := hrel (fun c a b => D a b c (X a b c))
-    calc (3 : ℝ) • ∑ c, ∑ a, ∑ b, D c a b (X c a b) =
-        ∑ c, ∑ a, ∑ b, D c a b (X c a b) + ∑ c, ∑ a, ∑ b, D a b c (X a b c) +
-          ∑ c, ∑ a, ∑ b, D b c a (X b c a) := by
-          rw [← e1, ← e2, ← e1]
-          module
-      _ = ∑ c, ∑ a, ∑ b, D c a b (X c a b + X a b c + X b c a) := by
-          simp only [← Finset.sum_add_distrib]
-          refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun a _ =>
-            Finset.sum_congr rfl fun b _ => ?_
-          rw [hD c a b, hD' c a b]
-          simp only [hDdef, map_add]
-      _ = 0 := by
-          simp only [hX0, hDdef, map_zero, Finset.sum_const_zero]
-  have h3' : ∑ c, ∑ a, ∑ b, D c a b (X c a b) = 0 := by
-    have := congrArg (fun T => (1 / 3 : ℝ) • T) h3
-    simpa [smul_smul] using this
-  rw [h3', smul_zero]
+  have hcyclic :
+      (∑ c, ∑ a, ∑ b, D c a b (X c a b)) + (∑ c, ∑ a, ∑ b, D a b c (X a b c)) +
+        (∑ c, ∑ a, ∑ b, D b c a (X b c a)) = 0 := by
+    simp only [← Finset.sum_add_distrib]
+    refine Finset.sum_eq_zero fun c _ => Finset.sum_eq_zero fun a _ =>
+      Finset.sum_eq_zero fun b _ => ?_
+    rw [hD c a b, hD' c a b]
+    have hzero : D c a b (X c a b + X a b c + X b c a) = 0 := by
+      simp only [hX0, hDdef, map_zero]
+    simpa only [hDdef, map_add] using hzero
+  rw [sum_eq_zero_of_cyclic_sum_eq_zero (fun c a b => D c a b (X c a b)) hcyclic, smul_zero]
 
 end Closed
 
@@ -864,17 +715,6 @@ theorem exists_measure_btProduct {q : ℕ} (u : Fin q → E → ℝ)
       ∀ φ : 𝓓(U, ℝ), ∫ x : U, φ x ∂μ = btProduct q 0 u T (kahlerPower n 0) φ :=
   (isPositive_btProduct q 0 u T hT hTc hu).1.positiveDistribution_trace.exists_regular_measure
 
-/-- `u T` depends only on the values of `u` on `U`. -/
-theorem mulBorel_congr {k : ℕ} {T : LocalProductCurrent n U k} (hT : IsPositive T)
-    {u w : E → ℝ} (hu : Measurable u) (hub : IsLocallyBoundedOn u U) (hw : Measurable w)
-    (hwb : IsLocallyBoundedOn w U) (h : ∀ x ∈ U, u x = w x) : mulBorel T u = mulBorel T w := by
-  ext γ φ
-  rw [mulBorel_apply hT hu hub, mulBorel_apply hT hw hwb]
-  refine integral_congr_ae ?_
-  filter_upwards [measure_eq_zero_iff_ae_notMem.mp hT.traceMeasure_compl] with x hx
-  have hxU : x ∈ U := by simpa using hx
-  rw [h x hxU]
-
 /-- Adding a constant to the potential does not change `dd^c(u T)` for a positive closed `T`. -/
 theorem ddcMul_add_const {m : ℕ} {T : LocalProductCurrent n U (m + 1)} (hT : IsPositive T)
     (hTc : IsClosedCurrent T) {u : E → ℝ} (hu : IsLocallyBoundedPshOn U u) (c : ℝ) :
@@ -930,11 +770,10 @@ theorem ddcMul_apply_of_contDiff {m : ℕ} {T : LocalProductCurrent n U (m + 1)}
   rw [ddcMul, mulBorel_congr hT hgm hgb hg.continuous.measurable hgb'
     (fun x hx => Set.indicator_of_mem hx g), ddc_apply_apply, ← hTc.sum_mulTest_ddc hg γ φ]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-  rw [mulBorel_apply hT hg.continuous.measurable hgb', hT.apply_eq_integral_density]
-  congr 1
-  refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-  simp only [mulTest_apply]
-  ring
+  rw [mulBorel_apply hT hg.continuous.measurable hgb']
+  exact congrArg (fun integral : ℝ => (-(1 / (4 * Real.pi))) * integral)
+    (IsPositive.apply_weighted_test_eq_integral hT _ _
+      (mulTest_apply hg (dTest (realBasis n b) (dTest (realBasis n a) φ)))).symm
 
 /-! ### The current `[1]` of integration over `U` -/
 
@@ -944,27 +783,14 @@ def lebesgueDist (U : Opens (ComplexModel n)) : 𝓓'(U, ℝ) :=
 
 theorem lebesgueDist_apply (φ : 𝓓(U, ℝ)) : lebesgueDist U φ = ∫ x, φ x := by
   rw [lebesgueDist, regularDistribution_apply]
-  simp
+  simp only [mul_one]
 
 /-- `∫ ∂_v φ = 0` for a test function: the Lebesgue distribution has vanishing derivatives. -/
 theorem dDist_lebesgueDist (v : E) : dDist v (lebesgueDist U) = 0 := by
   ext φ
   rw [dDist_apply, lebesgueDist_apply, _root_.zero_apply, neg_eq_zero]
-  have hφ := φ.contDiff
-  have hφc : Continuous (fun x => fderiv ℝ (φ : E → ℝ) x v) :=
-    ((hφ.continuous_fderiv (by simp)).clm_apply continuous_const)
-  have hint : Integrable (fun x => fderiv ℝ (φ : E → ℝ) x v) volume :=
-    hφc.integrable_of_hasCompactSupport (φ.hasCompactSupport.fderiv_apply (𝕜 := ℝ) v)
-  have hibp := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume)
-    (f := fun _ : E => (1 : ℝ)) (g := (φ : E → ℝ)) (v := v)
-    (by simp) (by simpa using hint)
-    (by simpa using (φ.continuous.integrable_of_hasCompactSupport φ.hasCompactSupport))
-    (fun x _ => differentiableAt_const _)
-    (fun x _ => (φ.contDiff.differentiable (by simp)).differentiableAt)
-  have h0 : ∫ x, fderiv ℝ (φ : E → ℝ) x v = 0 := by simpa using hibp
-  rw [← h0]
-  refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-  simp only [dTest_apply]
+  rw [← integral_fderiv_testFunction_eq_zero φ v]
+  exact integral_congr_ae (Eventually.of_forall (dTest_apply v φ))
 
 variable (U) in
 /-- **The current `[1]`** of bidimension `(n,n)`: `[1](γ)(φ) = (density of γ) ∫ φ`, integration of
@@ -977,28 +803,8 @@ theorem oneCurrent_apply (γ : formSpan n n) (φ : 𝓓(U, ℝ)) :
   simp [oneCurrent, lebesgueDist_apply]
 
 /-- `[1]` is positive: strongly positive forms of top degree have nonnegative density. -/
-theorem isPositive_oneCurrent : IsPositive (oneCurrent U) := by
-  intro ι _ γ φ hγ
-  simp only [oneCurrent_apply]
-  have hint : ∀ i, Integrable (fun x => (φ i : E → ℝ) x) volume := fun i =>
-    (φ i).continuous.integrable_of_hasCompactSupport (φ i).hasCompactSupport
-  have e : ∑ i, TopDegreeDensity.topDensity (γ i : RealForm n (2 * n)) * ∫ x, φ i x =
-      ∫ x, TopDegreeDensity.topDensity (∑ i, φ i x • (γ i : RealForm n (2 * n))) := by
-    rw [show (∑ i, TopDegreeDensity.topDensity (γ i : RealForm n (2 * n)) * ∫ x, φ i x) =
-        ∑ i, ∫ x, TopDegreeDensity.topDensity (γ i : RealForm n (2 * n)) * φ i x from
-      Finset.sum_congr rfl fun i _ => (integral_const_mul _ _).symm,
-      ← integral_finsetSum _ fun i _ => (hint i).const_mul _]
-    refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-    have hlin := map_sum (TopDegreeDensity.topDensityLM n)
-      (fun i => φ i x • (γ i : RealForm n (2 * n))) Finset.univ
-    simp only [map_smul, smul_eq_mul] at hlin
-    change _ = TopDegreeDensity.topDensityLM n _
-    rw [hlin]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    change TopDegreeDensity.topDensity _ * _ = φ i x * TopDegreeDensity.topDensity _
-    ring
-  rw [e]
-  exact integral_nonneg fun x => TopDegreeDensity.topDensity_nonneg_of_mem_spCone (hγ x)
+theorem isPositive_oneCurrent : IsPositive (oneCurrent U) :=
+  isPositive_of_topDensity_integral (oneCurrent U) oneCurrent_apply
 
 /-- `[1]` is closed. -/
 theorem isClosedAny_oneCurrent : IsClosedAny n (oneCurrent U) := by

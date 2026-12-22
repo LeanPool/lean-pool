@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, GPT-5.6 Sol
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.DavisKahan.DoubleAngle.KyFanOrthonormal
@@ -250,7 +252,7 @@ private theorem gram_residual_of_tangent_pair_right
       dsimp [c]
       have hinv : r⁻¹ ≤ 1 := by
         exact (inv_le_one₀ hr0).2 hr1
-      nlinarith [sq_nonneg r⁻¹]
+      simpa only [one_pow] using pow_le_pow_left₀ (inv_nonneg.mpr hr0.le) hinv 2
     calc
       c ^ 2 * ‖C.adjoint (C e)‖
           ≤ c ^ 2 * (‖C‖ ^ 2 * (2 * ‖T‖ * eps)) :=

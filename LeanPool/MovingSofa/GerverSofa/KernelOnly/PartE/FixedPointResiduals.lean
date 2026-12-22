@@ -1811,6 +1811,78 @@ def decideWithCoverLookup (cover : RectangleCover) (valid : cover.check = true)
           rwa [← phi_eq, ← theta_eq]))
       else decidableDyadicRejected cell
 
+/-- Follow the cover index and verify containment at its selected rectangle. -/
+def coverContainsBounds (phi theta : SI) : RectangleCover → Bool
+  | .empty => false
+  | .covered _ outerPhi outerTheta => coversGrid outerPhi phi && coversGrid outerTheta theta
+  | .splitPhi cut lower upper =>
+    bif ShiftedGrid.endpointLE phi.lo cut then coverContainsBounds phi theta lower
+    else coverContainsBounds phi theta upper
+  | .splitTheta cut lower upper =>
+    bif ShiftedGrid.endpointLE theta.lo cut then coverContainsBounds phi theta lower
+    else coverContainsBounds phi theta upper
+
+private theorem coverContainsBounds_sound (cover : RectangleCover)
+    (valid : cover.check = true) (phi theta : SI)
+    (contained : coverContainsBounds phi theta cover = true) :
+    ∃ outerPhi outerTheta, coversGrid outerPhi phi = true ∧
+      coversGrid outerTheta theta = true ∧ checkGrid outerPhi outerTheta = true := by
+  induction cover with
+  | empty => cases contained
+  | covered side outerPhi outerTheta =>
+    have included := Bool.and_eq_true_iff.mp contained
+    exact ⟨outerPhi, outerTheta, included.1, included.2,
+      checkGrid_of_checkSide side outerPhi outerTheta valid⟩
+  | splitPhi cut lower upper lowerSound upperSound =>
+    have checked := Bool.and_eq_true_iff.mp valid
+    simp only [coverContainsBounds, Bool.cond_eq_ite] at contained
+    split at contained
+    · exact lowerSound checked.1 contained
+    · exact upperSound checked.2 contained
+  | splitTheta cut lower upper lowerSound upperSound =>
+    have checked := Bool.and_eq_true_iff.mp valid
+    simp only [coverContainsBounds, Bool.cond_eq_ite] at contained
+    split at contained
+    · exact lowerSound checked.1 contained
+    · exact upperSound checked.2 contained
+
+private theorem rejected_of_boundsCheck (cover : RectangleCover)
+    (valid : cover.check = true) (cell : AngleCell) (phi theta : SI)
+    (enclosesPhi : Encloses phi cell.phiI) (enclosesTheta : Encloses theta cell.thetaI)
+    (checked : (coverContainsBounds phi theta cover || checkGrid phi theta) = true) :
+    cell.rejected = true := by
+  rcases Bool.or_eq_true_iff.mp checked with contained | exactCheck
+  · obtain ⟨outerPhi, outerTheta, lowerPhi, lowerTheta, separated⟩ :=
+      coverContainsBounds_sound cover valid phi theta contained
+    exact rejected_of_grid_check cell (encloses_of_covers lowerPhi enclosesPhi)
+      (encloses_of_covers lowerTheta enclosesTheta) separated
+  · exact rejected_of_grid_check cell enclosesPhi enclosesTheta exactCheck
+
+private theorem dyadicEncloses {scale : ℕ} {bounds : SI} {interval : LeanCert.Core.IntervalRat}
+    (agrees : EndpointsMatch scale bounds interval) {literal : SI}
+    (literal_eq : literal = ofNumerators scale bounds) : Encloses literal interval := by
+  rw [literal_eq, ofNumerators_eq agrees]
+  exact ofRat_encloses interval
+
+/-- A checked containing rectangle or a direct grid check certifies rejection. -/
+theorem rejected_of_dyadic_boundsCheck (cover : RectangleCover)
+    (valid : cover.check = true) (cell : AngleCell) [data : DyadicCell cell] (phi theta : SI)
+    (phi_eq : phi = ofNumerators data.scale data.phi.endpoints)
+    (theta_eq : theta = ofNumerators data.scale data.theta.endpoints)
+    (checked : (coverContainsBounds phi theta cover || checkGrid phi theta) = true) :
+    cell.rejected = true :=
+  rejected_of_boundsCheck cover valid cell phi theta
+    (dyadicEncloses data.phi_agrees phi_eq) (dyadicEncloses data.theta_agrees theta_eq) checked
+
+/-- Check containment and retry on the same integer endpoints if the index misses. -/
+def decideWithBoundsCheck (cover : RectangleCover) (valid : cover.check = true)
+    (cell : AngleCell) [data : DyadicCell cell] : Decidable (cell.rejected = true) :=
+  withCheckedInterval (ofNumerators data.scale data.phi.endpoints) fun phi phi_eq =>
+  withCheckedInterval (ofNumerators data.scale data.theta.endpoints) fun theta theta_eq =>
+    if checked : (coverContainsBounds phi theta cover || checkGrid phi theta) = true then
+      isTrue (rejected_of_dyadic_boundsCheck cover valid cell phi theta phi_eq theta_eq checked)
+    else ShiftedGrid.decidableRejected cell
+
 end DyadicReplay
 
 end ShortTaylor

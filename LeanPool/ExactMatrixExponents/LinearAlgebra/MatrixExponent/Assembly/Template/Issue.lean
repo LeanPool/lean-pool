@@ -604,9 +604,9 @@ theorem join_computes {u N : ℕ} {L : Set (Table F)} (hu : 3 ≤ u)
     Circuit.project Sum.inl (fun _ _ => rfl)
   have h := Computes.of_map (L := L) (x := x) (Map.circuit hu keep) (fun _ => rfl)
   have k := Computes.of_map (L := L) (x := x) (Map.circuit hu pr) (fun _ => rfl)
-  have all := (h.pair hu (k.comp net)).comp
+  have attached := h.pair_unweighted_left hu (k.comp_unweighted_left net)
+  have all := attached.comp_unweighted_right
     (Computes.of_map (Map.circuit hu (D.join_net a Δ C M e cap K W)) (fun _ => rfl))
-  simp only [mul_one] at all
   exact all
 
 end MatrixMultiplicationAllFields.MatrixExponent.Assembly.Template

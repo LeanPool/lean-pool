@@ -879,7 +879,7 @@ noncomputable def realizationHomeomorphAll :
   let phi : GeometricRealization K.Vertex K.simplexes → K.support :=
     fun x => ⟨K.baryEval x.val, hmem x⟩
   have hcont : Continuous phi :=
-    Continuous.subtype_mk (K.continuous_baryEval.comp continuous_subtypeVal) _
+    Continuous.subtype_mk (K.continuous_baryEval.comp continuous_induced_dom) _
   have hinj : Function.Injective phi := by
     rintro ⟨x, ⟨hx0, hx1⟩, t, ht, hxsupp⟩ ⟨y, ⟨hy0, hy1⟩, u, hu, hysupp⟩ heq
     have heval : K.baryEval x = K.baryEval y := congrArg Subtype.val heq

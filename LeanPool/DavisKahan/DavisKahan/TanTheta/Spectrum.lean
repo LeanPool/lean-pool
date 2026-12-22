@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, Claude Fable 5
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.DavisKahan.TanTheta.Vector
@@ -82,7 +84,7 @@ theorem formBounds_of_compress_spectrum_subset_Icc
     have hmem := hspec hy
     rw [Set.mem_Icc] at hmem
     rw [← hyz, Set.mem_Icc]
-    constructor <;> [linarith [hmem.1]; linarith [hmem.2]]
+    exact ⟨by linarith only [hmem.1], by linarith only [hmem.2]⟩
   have hM₁norm : ‖M₁‖ ≤ (β - α) / 2 :=
     (TauCeti.IsSelfAdjoint.norm_le_iff_spectrum_subset_Icc
       (A := ↥W →L[ℂ] ↥W) hM₁sa he0).mpr hM₁spec

@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, Claude Opus 5
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.ForTauCeti.Analysis.InnerProductSpace.DoubleAngle.UnboundedReflection
@@ -554,7 +556,7 @@ theorem sylvester_pairing_le (Ω : BoundedCutoff A U τ) {x : H}
     le_trans (le_abs_self _) hterm4
   have hq1 : q * b ≤ q * (⟪A ⟨y, hydom⟩, y⟫_ℂ).re :=
     mul_le_mul_of_nonneg_left hlow hq.le
-  nlinarith [hpair, hq1, h2, h4, hterm3]
+  nlinarith only [hpair, hq1, h2, h4, hterm3]
 omit hred hB hZsa hZ2 hZdom hZcomm hUa hUb in
 /-- The scalar inequality behind the uniform cutoff bound. -/
 private theorem le_crossBlockBound_of_mul_le {δ m t : ℝ}
@@ -688,7 +690,10 @@ theorem opNorm_offDiagonalPart_comp_le (Ω : BoundedCutoff A U τ) (hτ : 0 ≤ 
     set L : ℝ := ‖Ω.toProj (S (((q : ℝ) : ℂ)⁻¹ • S x) - ((q : ℝ) : ℂ) • x)‖
       with hLdef
     have hL0 : 0 ≤ L := norm_nonneg _
-    have hgap : m ^ 2 - q ^ 2 ≤ 2 * ε := by nlinarith [hqlow, hm1, hε0, hm0]
+    have hgap : m ^ 2 - q ^ 2 ≤ 2 * ε := by
+      have hsum : m + q ≤ 2 := by linarith only [hqm, hm1]
+      rw [sq_sub_sq]
+      exact mul_le_mul hsum (sub_le_comm.mp hqlow.le) (sub_nonneg.mpr hqm) (by norm_num)
     have hLle : L ≤ √(2 * ε) := by
       rw [← Real.sqrt_sq hL0]
       exact Real.sqrt_le_sqrt (by linarith [hleak])

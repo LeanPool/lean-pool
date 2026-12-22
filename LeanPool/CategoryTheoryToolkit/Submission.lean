@@ -8,6 +8,7 @@ module
 public import LeanPool.CategoryTheoryToolkit.AdjunctionIdempotent
 public import LeanPool.CategoryTheoryToolkit.RepResFunctor
 public import LeanPool.CategoryTheoryToolkit.SemiCartesianSquare
+public import LeanPool.CategoryTheoryToolkit.SubobjectMapFullyFaithful
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -79,3 +80,30 @@ public theorem problem_isSemiCartesian_iff_exists_factorisation.{v, u} :
               Eq.{v + 1} (CategoryTheory.CategoryStruct.comp.{v, u} u₀ v₀) α₂ ∧
                 Eq.{v + 1} (CategoryTheory.CategoryStruct.comp.{v, u} u₁ v₁) β₁ :=
   _root_.CategoryTheory.CommSq.isSemiCartesian_iff_exists_factorisation
+
+public theorem problem_faithful_of_injective_subobjectMap.{v₁, v₂, u₁, u₂} :
+    ∀ {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂}
+      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasEqualizers C]
+      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D) [F.PreservesMonomorphisms]
+      [CategoryTheory.Limits.PreservesLimitsOfShape CategoryTheory.Limits.WalkingParallelPair F],
+      (∀ (X : C), Function.Injective (F.subobjectMap X)) → F.Faithful :=
+  _root_.CategoryTheory.Functor.faithful_of_injective_subobjectMap
+
+public theorem problem_reflectsIsomorphisms_of_injective_subobjectMap.{v₁, v₂, u₁, u₂} :
+    ∀ {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂}
+      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasEqualizers C]
+      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D) [F.PreservesMonomorphisms]
+      [CategoryTheory.Limits.PreservesLimitsOfShape CategoryTheory.Limits.WalkingParallelPair F],
+      (∀ (X : C), Function.Injective (F.subobjectMap X)) → F.ReflectsIsomorphisms :=
+  _root_.CategoryTheory.Functor.reflectsIsomorphisms_of_injective_subobjectMap
+
+public theorem problem_full_of_bijective_subobjectMap.{v₁, v₂, u₁, u₂} :
+    ∀ {C : Type u₁} [CategoryTheory.Category.{v₁, u₁} C] {D : Type u₂}
+      [CategoryTheory.Category.{v₂, u₂} D] [CategoryTheory.Limits.HasEqualizers C]
+      (F : CategoryTheory.Functor.{v₁, v₂, u₁, u₂} C D) [F.PreservesMonomorphisms]
+      [CategoryTheory.Limits.PreservesLimitsOfShape CategoryTheory.Limits.WalkingParallelPair F]
+      [CategoryTheory.Limits.HasBinaryProducts C]
+      [CategoryTheory.Limits.PreservesLimitsOfShape
+        (CategoryTheory.Discrete CategoryTheory.Limits.WalkingPair) F],
+      (∀ (X : C), Function.Bijective (F.subobjectMap X)) → F.Full :=
+  _root_.CategoryTheory.Functor.full_of_bijective_subobjectMap

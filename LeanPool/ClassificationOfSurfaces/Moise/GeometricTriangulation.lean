@@ -176,9 +176,9 @@ lemma ext {s t : stdSimplex S X} (h : (s : X → S) = t) : s = t := by
   ext : 1
   assumption
 
-@[simp] lemma zero_le (s : stdSimplex S X) (x : X) : 0 ≤ s x := s.property.1 x
+@[simp] lemma zero_le (s : stdSimplex S X) (x : X) : 0 ≤ s x := And.left s.property x
 
-@[simp] lemma sum_eq_one (s : stdSimplex S X) : ∑ x, s x = 1 := s.property.2
+@[simp] lemma sum_eq_one (s : stdSimplex S X) : ∑ x, s x = 1 := And.right s.property
 
 @[simp] lemma add_eq_one (s : stdSimplex S (Fin 2)) : s 0 + s 1 = 1 := by
   simpa only [Fin.sum_univ_two] using sum_eq_one s
@@ -791,7 +791,7 @@ theorem faces_isDualConnected_of_isVertexStarConnected [ConnectedSpace S]
   have hpre : IsPreconnected (GeometricRealization T.Vertex T.faces) := by
     simpa only [Subtype.range_val] using
       (isPreconnected_range
-        (continuous_subtypeVal :
+        (continuous_induced_dom :
           Continuous (fun x : T.realization ↦ (x : T.Vertex → ℝ))))
   apply hstar.isDualConnected
   apply TriangleFamily.isFaceIntersectionConnected_of_isPreconnected _ hpre

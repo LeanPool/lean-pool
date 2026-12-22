@@ -57,73 +57,72 @@ lemma shadow_map_shift_realP {A A' : (labelsIn D J).FullSubcategory} (a : A ⟶ 
     ((R.shadow.commShiftIso (1 : ℤ)).app ((R.realP hR).obj A)).inv ≫
         R.shadow.map (((R.realP hR).map a)⟦(1 : ℤ)⟧') =
       (R.shadow.map ((R.realP hR).map a))⟦(1 : ℤ)⟧' ≫
-        ((R.shadow.commShiftIso (1 : ℤ)).app ((R.realP hR).obj A')).inv := by
-  rw [Iso.inv_comp_eq]
-  simp only [Iso.app_hom, Iso.app_inv]
-  rw [← Category.assoc, ← R.shadow.commShiftIso_hom_naturality, Category.assoc,
-    Iso.hom_inv_id_app]
-  exact (Category.comp_id _).symm
+        ((R.shadow.commShiftIso (1 : ℤ)).app ((R.realP hR).obj A')).inv :=
+  (R.shadow.commShiftIso_inv_naturality ((R.realP hR).map a) (1 : ℤ)).symm
+
+/-- Under the realization comparison, the shadow of the connecting map is the derived morphism
+of the extension, transported by the comparison and the shift isomorphism. -/
+lemma shadow_map_eta_apply (C A : (labelsIn D J).FullSubcategory)
+    (δ : (dataJ (D := D) (J := J)).Ext C A) :
+    R.shadow.map (R.eta hR C A δ) = ((R.shadowRealPIso hR).app C).hom ≫
+      (δ : Abelian.Ext.{u + 1} ((rho D).obj C.obj) ((rho D).obj A.obj) 1).hom ≫
+      (((R.shadowRealPIso hR).app A).inv)⟦(1 : ℤ)⟧' ≫
+        ((R.shadow.commShiftIso (1 : ℤ)).app _).inv :=
+  (R.shadow_map_eta hR C A δ).trans (R.etaTarget_apply hR C A δ)
+
+private lemma shift_transport {𝒞 : Type*} [Category 𝒞] (F : 𝒞 ⥤ 𝒞)
+    {U V A A' B B' W W' : 𝒞} (start : U ⟶ V) (δ : V ⟶ F.obj A)
+    {step : A ⟶ A'} {left : A ⟶ B} {right : A' ⟶ B'} {bottom : B ⟶ B'}
+    {finish : F.obj B ⟶ W} {finish' : F.obj B' ⟶ W'} {last : W ⟶ W'}
+    (naturality : step ≫ right = left ≫ bottom)
+    (shift_commutes : finish ≫ last = F.map bottom ≫ finish') :
+    start ≫ (δ ≫ F.map step) ≫ F.map right ≫ finish' =
+      (start ≫ δ ≫ F.map left ≫ finish) ≫ last := by
+  simp only [Category.assoc, shift_commutes, ← F.map_comp_assoc, naturality]
 
 lemma eta_push {C A A' : (labelsIn D J).FullSubcategory} (a : A ⟶ A')
     (δ : (dataJ (D := D) (J := J)).Ext C A) :
     R.eta hR C A' ((dataJ (D := D) (J := J)).push a δ) =
       R.eta hR C A δ ≫ ((R.realP hR).map a)⟦(1 : ℤ)⟧' := by
-  let δ : Abelian.Ext.{u + 1} ((rho D).obj C.obj) ((rho D).obj A.obj) 1 := δ
   apply (R.shadow_bijective_realP hR C A').1
-  have hΘ := (R.shadowRealPIso hR).inv.naturality a
-  dsimp at hΘ
-  calc R.shadow.map (R.eta hR C A' ((dataJ (D := D) (J := J)).push a δ))
-      = ((R.shadowRealPIso hR).app C).hom ≫ (δ.comp (Abelian.Ext.mk₀ ((rho D).map a.hom))
-          (add_zero 1)).hom ≫ (((R.shadowRealPIso hR).app A').inv)⟦(1 : ℤ)⟧' ≫
-          ((R.shadow.commShiftIso (1 : ℤ)).app _).inv := R.shadow_map_eta hR C A' _
-    _ = ((R.shadowRealPIso hR).app C).hom ≫ δ.hom ≫
-          ((singleFunctor (Rep k I) 0).map ((rho D).map a.hom) ≫
-            ((R.shadowRealPIso hR).app A').inv)⟦(1 : ℤ)⟧' ≫
-          ((R.shadow.commShiftIso (1 : ℤ)).app _).inv := by
-        rw [Abelian.Ext.comp_hom, Abelian.Ext.mk₀_hom, ShiftedHom.comp_mk₀, Functor.map_comp]
-        simp only [Category.assoc]
-        rfl
-    _ = ((R.shadowRealPIso hR).app C).hom ≫ δ.hom ≫
-          (((R.shadowRealPIso hR).app A).inv ≫ R.shadow.map ((R.realP hR).map a))⟦(1 : ℤ)⟧' ≫
-          ((R.shadow.commShiftIso (1 : ℤ)).app _).inv := by
-        rw [Iso.app_inv, Iso.app_inv, hΘ]
-        rfl
-    _ = (((R.shadowRealPIso hR).app C).hom ≫ δ.hom ≫
-          (((R.shadowRealPIso hR).app A).inv)⟦(1 : ℤ)⟧' ≫
-          ((R.shadow.commShiftIso (1 : ℤ)).app _).inv) ≫
-          R.shadow.map (((R.realP hR).map a)⟦(1 : ℤ)⟧') := by
-        rw [Functor.map_comp]
-        simp only [Category.assoc, R.shadow_map_shift_realP hR a]
-    _ = R.shadow.map (R.eta hR C A δ) ≫ R.shadow.map (((R.realP hR).map a)⟦(1 : ℤ)⟧') :=
-        congrArg (· ≫ _) (R.shadow_map_eta hR C A δ).symm
-    _ = R.shadow.map (R.eta hR C A δ ≫ ((R.realP hR).map a)⟦(1 : ℤ)⟧') :=
-        (R.shadow.map_comp _ _).symm
+  as_aux_lemma =>
+    rw [R.shadow.map_comp, R.shadow_map_eta_apply, R.shadow_map_eta_apply]
+    let extension : Abelian.Ext.{u + 1} ((rho D).obj C.obj) ((rho D).obj A.obj) 1 := δ
+    have pushed :
+        ((dataJ (D := D) (J := J)).push a δ :
+          Abelian.Ext.{u + 1} ((rho D).obj C.obj) ((rho D).obj A'.obj) 1).hom =
+          extension.hom ≫ ((singleFunctor (Rep k I) 0).map ((rho D).map a.hom))⟦(1 : ℤ)⟧' := by
+      change (extension.comp (Abelian.Ext.mk₀ ((rho D).map a.hom)) (add_zero 1)).hom = _
+      rw [Abelian.Ext.comp_hom, Abelian.Ext.mk₀_hom, ShiftedHom.comp_mk₀]
+      rfl
+    rw [pushed]
+    exact shift_transport (shiftFunctor _ (1 : ℤ)) _ extension.hom
+      ((R.shadowRealPIso hR).inv.naturality a) (R.shadow_map_shift_realP hR a)
+
+private lemma pull_transport {𝒞 : Type*} [Category 𝒞] {U U' V V' W T : 𝒞}
+    {before : U ⟶ U'} {after : V ⟶ V'} {left : U ⟶ V} {right : U' ⟶ V'}
+    (δ : V' ⟶ W) (finish : W ⟶ T) (naturality : before ≫ right = left ≫ after) :
+    left ≫ (after ≫ δ) ≫ finish = before ≫ (right ≫ δ ≫ finish) := by
+  simp only [← Category.assoc, naturality]
 
 lemma eta_pull {C'' C A : (labelsIn D J).FullSubcategory} (c : C'' ⟶ C)
     (δ : (dataJ (D := D) (J := J)).Ext C A) :
     R.eta hR C'' A ((dataJ (D := D) (J := J)).pull c δ) = (R.realP hR).map c ≫ R.eta hR C A δ := by
-  let δ : Abelian.Ext.{u + 1} ((rho D).obj C.obj) ((rho D).obj A.obj) 1 := δ
   apply (R.shadow_bijective_realP hR C'' A).1
-  have hΘ := (R.shadowRealPIso hR).hom.naturality c
-  dsimp at hΘ
-  calc R.shadow.map (R.eta hR C'' A ((dataJ (D := D) (J := J)).pull c δ))
-      = ((R.shadowRealPIso hR).app C'').hom ≫ ((Abelian.Ext.mk₀ ((rho D).map c.hom)).comp δ
-          (zero_add 1)).hom ≫ (((R.shadowRealPIso hR).app A).inv)⟦(1 : ℤ)⟧' ≫
-          ((R.shadow.commShiftIso (1 : ℤ)).app _).inv := R.shadow_map_eta hR C'' A _
-    _ = (((R.shadowRealPIso hR).app C'').hom ≫
-          (singleFunctor (Rep k I) 0).map ((rho D).map c.hom)) ≫ δ.hom ≫
-          (((R.shadowRealPIso hR).app A).inv)⟦(1 : ℤ)⟧' ≫
-          ((R.shadow.commShiftIso (1 : ℤ)).app _).inv := by
-        rw [Abelian.Ext.comp_hom, Abelian.Ext.mk₀_hom, ShiftedHom.mk₀_comp]
-        simp only [Category.assoc]
-    _ = R.shadow.map ((R.realP hR).map c) ≫ (((R.shadowRealPIso hR).app C).hom ≫ δ.hom ≫
-          (((R.shadowRealPIso hR).app A).inv)⟦(1 : ℤ)⟧' ≫
-          ((R.shadow.commShiftIso (1 : ℤ)).app _).inv) := by
-        rw [Iso.app_hom, Iso.app_hom, ← hΘ, Category.assoc]
-        rfl
-    _ = R.shadow.map ((R.realP hR).map c) ≫ R.shadow.map (R.eta hR C A δ) :=
-        congrArg (_ ≫ ·) (R.shadow_map_eta hR C A δ).symm
-    _ = R.shadow.map ((R.realP hR).map c ≫ R.eta hR C A δ) := (R.shadow.map_comp _ _).symm
+  as_aux_lemma =>
+    rw [R.shadow.map_comp, R.shadow_map_eta_apply, R.shadow_map_eta_apply]
+    let extension : Abelian.Ext.{u + 1} ((rho D).obj C.obj) ((rho D).obj A.obj) 1 := δ
+    have pulled :
+        ((dataJ (D := D) (J := J)).pull c δ :
+          Abelian.Ext.{u + 1} ((rho D).obj C''.obj) ((rho D).obj A.obj) 1).hom =
+          (singleFunctor (Rep k I) 0).map ((rho D).map c.hom) ≫ extension.hom := by
+      change ((Abelian.Ext.mk₀ ((rho D).map c.hom)).comp extension (zero_add 1)).hom = _
+      rw [Abelian.Ext.comp_hom, Abelian.Ext.mk₀_hom, ShiftedHom.mk₀_comp]
+    rw [pulled]
+    exact pull_transport extension.hom
+      ((((R.shadowRealPIso hR).app A).inv)⟦(1 : ℤ)⟧' ≫
+        ((R.shadow.commShiftIso (1 : ℤ)).app _).inv)
+      ((R.shadowRealPIso hR).hom.naturality c)
 
 lemma etaTarget_bijective (C A : (labelsIn D J).FullSubcategory) :
     Function.Bijective (R.etaTarget hR C A) := by

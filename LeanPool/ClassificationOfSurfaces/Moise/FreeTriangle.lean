@@ -744,7 +744,7 @@ theorem triangle_inter_eq_edge {T U : M.Triangle} (hTU : T.val ≠ U.val)
   exact Finset.eq_of_subset_of_card_le heInter (by simpa only [hecard] using hcard)
 
 theorem oppositeCoord_negative_across_shared_edge {T U : M.Triangle} (hTU : T.val ≠ U.val)
-    {e : Finset M.Vertex} (hecard : e.card = 2) (heT : e ⊆ T.val) (heU : e ⊆ U.1)
+    {e : Finset M.Vertex} (hecard : e.card = 2) (heT : e ⊆ T.val) (heU : e ⊆ U.val)
     (kT kU : Fin 3)
     (hedgeT : M.oppositeEdgePoints T kT = e.image M.position)
     (hedgeU : M.oppositeEdgePoints U kU = e.image M.position)
@@ -782,7 +782,7 @@ theorem oppositeCoord_negative_across_shared_edge {T U : M.Triangle} (hTU : T.va
   obtain ⟨z, hzOT, hzseg⟩ := (mem_closure_iff.mp hpclosure)
     (M.nonOppositeCoordNeighborhood T kT)
     (M.isOpen_nonOppositeCoordNeighborhood T kT) hpOT
-  have hzU : z ∈ interior (M.triangleCarrier U.1) := by
+  have hzU : z ∈ interior (M.triangleCarrier U.val) := by
     rw [M.interior_triangleCarrier U]
     rw [openSegment_eq_image_lineMap] at hzseg
     obtain ⟨θ, hθ, rfl⟩ := hzseg
@@ -799,7 +799,7 @@ theorem oppositeCoord_negative_across_shared_edge {T U : M.Triangle} (hTU : T.va
       simp only [hi, ↓reduceIte, AffineMap.lineMap_apply_module, smul_eq_mul, mul_zero, add_zero,
         gt_iff_lt]
       nlinarith [hpi, hθ.2]
-  have hzT : z ∈ interior (M.triangleCarrier T.1) := by
+  have hzT : z ∈ interior (M.triangleCarrier T.val) := by
     rw [M.interior_triangleCarrier T]
     intro i
     by_cases hi : i = kT
@@ -812,7 +812,7 @@ theorem oppositeCoord_negative_across_shared_edge {T U : M.Triangle} (hTU : T.va
       simp only [AffineMap.lineMap_apply_module, smul_eq_mul, mul_zero, zero_add]
       nlinarith [hcpos, hθ.1]
     · exact hzOT i hi
-  have hinter := M.triangle_inter T.1 T.2 U.1 U.2
+  have hinter := M.triangle_inter T.val T.property U.val U.property
   rw [M.triangle_inter_eq_edge hTU hecard heT heU] at hinter
   have hzEdge : z ∈ convexHull ℝ (M.position '' (e : Set M.Vertex)) := by
     rw [← hinter]
@@ -1295,12 +1295,12 @@ theorem card_boundaryEdges_le_two_of_neighbor {t u : Finset M.Vertex}
 /-- Two distinct face-to-face triangles fill a neighborhood of every nonvertex point of their
 common edge. -/
 theorem mem_interior_union_triangleCarrier_of_shared_edge {T U : M.Triangle}
-    (hTU : T.1 ≠ U.1) {e : Finset M.Vertex} (hecard : e.card = 2)
-    (heT : e ⊆ T.1) (heU : e ⊆ U.1) {p : Plane}
+    (hTU : T.val ≠ U.val) {e : Finset M.Vertex} (hecard : e.card = 2)
+    (heT : e ⊆ T.val) (heU : e ⊆ U.val) {p : Plane}
     (hpEdge : p ∈ convexHull ℝ (M.position '' (e : Set M.Vertex)))
     (hpvT : ∀ i : Fin 3, p ≠ M.position (M.orderedVertex T i))
     (hpvU : ∀ i : Fin 3, p ≠ M.position (M.orderedVertex U i)) :
-    p ∈ interior (M.triangleCarrier T.1 ∪ M.triangleCarrier U.1) := by
+    p ∈ interior (M.triangleCarrier T.val ∪ M.triangleCarrier U.val) := by
   obtain ⟨kT, hedgeT⟩ := M.exists_oppositeEdgePoints_eq T heT hecard
   obtain ⟨kU, hedgeU⟩ := M.exists_oppositeEdgePoints_eq U heU hecard
   have hEdgeSetT : convexHull ℝ ((M.oppositeEdgePoints T kT : Finset Plane) : Set Plane) =
@@ -1330,7 +1330,7 @@ theorem mem_interior_union_triangleCarrier_of_shared_edge {T U : M.Triangle}
   have hpO : p ∈ O := ⟨
     M.mem_nonOppositeCoordNeighborhood_of_mem_edge T kT hpEdgeT hpvT,
     M.mem_nonOppositeCoordNeighborhood_of_mem_edge U kU hpEdgeU hpvU⟩
-  have hOsub : O ⊆ M.triangleCarrier T.1 ∪ M.triangleCarrier U.1 := by
+  have hOsub : O ⊆ M.triangleCarrier T.val ∪ M.triangleCarrier U.val := by
     intro x hx
     by_cases hfx : 0 ≤ M.oppositeCoord T kT x
     · left
@@ -1380,12 +1380,12 @@ theorem orderedVertex_ne_of_not_mem_edgeVertices (T : M.Triangle) (k : Fin 3)
 /-- The shared-edge neighborhood theorem only needs the point to avoid the two endpoints of
 the common edge; unrelated retained mesh vertices are irrelevant. -/
 theorem mem_interior_union_triangleCarrier_of_shared_edge_of_not_mem_edgeVertices
-    {T U : M.Triangle} (hTU : T.1 ≠ U.1)
+    {T U : M.Triangle} (hTU : T.val ≠ U.val)
     {e : Finset M.Vertex} (hecard : e.card = 2)
-    (heT : e ⊆ T.1) (heU : e ⊆ U.1) {p : Plane}
+    (heT : e ⊆ T.val) (heU : e ⊆ U.val) {p : Plane}
     (hpEdge : p ∈ convexHull ℝ (M.position '' (e : Set M.Vertex)))
     (hpNotVertices : p ∉ M.position '' (e : Set M.Vertex)) :
-    p ∈ interior (M.triangleCarrier T.1 ∪ M.triangleCarrier U.1) := by
+    p ∈ interior (M.triangleCarrier T.val ∪ M.triangleCarrier U.val) := by
   obtain ⟨kT, hedgeT⟩ := M.exists_oppositeEdgePoints_eq T heT hecard
   obtain ⟨kU, hedgeU⟩ := M.exists_oppositeEdgePoints_eq U heU hecard
   exact M.mem_interior_union_triangleCarrier_of_shared_edge hTU hecard heT heU hpEdge
@@ -1422,14 +1422,14 @@ theorem edgeCarrier_diff_vertices_subset_interior_support
   have hpInteriorUnion :=
     M.mem_interior_union_triangleCarrier_of_shared_edge_of_not_mem_edgeVertices
       (T := T) (U := U) hut.symm hecard heT huData.2 hp.1 hp.2
-  have hUnionSubset : M.triangleCarrier T.1 ∪ M.triangleCarrier U.1 ⊆
+  have hUnionSubset : M.triangleCarrier T.val ∪ M.triangleCarrier U.val ⊆
       M.toPlaneComplex.support := by
     rw [M.toPlaneComplex_support]
     exact Set.union_subset
-      (Set.subset_iUnion_of_subset T.1
-        (Set.subset_iUnion_of_subset T.2 (by rfl)))
-      (Set.subset_iUnion_of_subset U.1
-        (Set.subset_iUnion_of_subset U.2 (by rfl)))
+      (Set.subset_iUnion_of_subset T.val
+        (Set.subset_iUnion_of_subset T.property (by rfl)))
+      (Set.subset_iUnion_of_subset U.val
+        (Set.subset_iUnion_of_subset U.property (by rfl)))
   exact interior_mono hUnionSubset hpInteriorUnion
 
 /-- Every nonvertex point of the support frontier lies on an incidence-one mesh edge. -/
@@ -1473,12 +1473,12 @@ theorem exists_boundaryEdge_through_frontier_point {p : Plane}
     let T : M.Triangle := ⟨t, ht⟩
     let U : M.Triangle := ⟨u, huData.1⟩
     have hpInteriorUnion : p ∈ interior
-        (M.triangleCarrier T.1 ∪ M.triangleCarrier U.1) :=
+        (M.triangleCarrier T.val ∪ M.triangleCarrier U.val) :=
       M.mem_interior_union_triangleCarrier_of_shared_edge
         (T := T) (U := U) hut.symm hecard heT huData.2 hpEdge
           (fun i => hpv (M.orderedVertex T i))
           (fun i => hpv (M.orderedVertex U i))
-    have hUnionSubset : M.triangleCarrier T.1 ∪ M.triangleCarrier U.1 ⊆
+    have hUnionSubset : M.triangleCarrier T.val ∪ M.triangleCarrier U.val ⊆
         M.toPlaneComplex.support := by
       change M.triangleCarrier t ∪ M.triangleCarrier u ⊆ M.toPlaneComplex.support
       rw [M.toPlaneComplex_support]
@@ -1550,39 +1550,39 @@ def HasNoIsolatedFrontierVertex (t : Finset M.Vertex) : Prop :=
 vertices.  This remains valid when the mesh vertex type contains unused retained vertices. -/
 theorem vertex_mem_triangle_of_frontier_not_mem_boundaryEdges (T : M.Triangle)
     (v : M.Vertex) (hvFrontier : M.position v ∈ frontier M.toPlaneComplex.support)
-    (hvTriangle : M.position v ∈ M.triangleCarrier T.1)
-    (hvBoundary : ∀ e ∈ M.boundaryEdges T.1,
+    (hvTriangle : M.position v ∈ M.triangleCarrier T.val)
+    (hvBoundary : ∀ e ∈ M.boundaryEdges T.val,
       M.position v ∉ convexHull ℝ (M.position '' (e : Set M.Vertex))) :
-    v ∈ T.1 := by
-  have htriangleSubset : M.triangleCarrier T.1 ⊆ M.toPlaneComplex.support := by
+    v ∈ T.val := by
+  have htriangleSubset : M.triangleCarrier T.val ⊆ M.toPlaneComplex.support := by
     rw [M.toPlaneComplex_support]
-    exact Set.subset_iUnion_of_subset T.1
-      (Set.subset_iUnion_of_subset T.2 (by rfl))
-  have hvNotInterior : M.position v ∉ interior (M.triangleCarrier T.1) := by
+    exact Set.subset_iUnion_of_subset T.val
+      (Set.subset_iUnion_of_subset T.property (by rfl))
+  have hvNotInterior : M.position v ∉ interior (M.triangleCarrier T.val) := by
     intro hvInterior
     have hvSupportInterior := interior_mono htriangleSubset hvInterior
     exact Set.disjoint_left.mp disjoint_interior_frontier hvSupportInterior hvFrontier
-  have htriangleClosed : IsClosed (M.triangleCarrier T.1) :=
-    (T.1.finite_toSet.image M.position).isClosed_convexHull ℝ
-  have hvTriangleFrontier : M.position v ∈ frontier (M.triangleCarrier T.1) := by
+  have htriangleClosed : IsClosed (M.triangleCarrier T.val) :=
+    (T.val.finite_toSet.image M.position).isClosed_convexHull ℝ
+  have hvTriangleFrontier : M.position v ∈ frontier (M.triangleCarrier T.val) := by
     rw [htriangleClosed.frontier_eq]
     exact ⟨hvTriangle, hvNotInterior⟩
   obtain ⟨e, hecard, heT, hvEdge⟩ :=
-    M.exists_edge_of_mem_frontier_triangle T.2 hvTriangleFrontier
+    M.exists_edge_of_mem_frontier_triangle T.property hvTriangleFrontier
   have hvEdgeVertices : M.position v ∈ M.position '' (e : Set M.Vertex) := by
     by_contra hvNotVertices
     by_cases heBoundary : M.IsBoundaryEdge e
-    · have heMem : e ∈ M.boundaryEdges T.1 :=
+    · have heMem : e ∈ M.boundaryEdges T.val :=
         M.mem_boundaryEdges_iff.mpr ⟨heT, hecard, heBoundary⟩
       exact hvBoundary e heMem hvEdge
     · have hcard := M.card_incidentTriangles_eq_two_of_not_boundary
-          T.2 hecard heT heBoundary
-      have hTIncident : T.1 ∈ M.incidentTriangles e :=
-        M.mem_incidentTriangles_iff.mpr ⟨T.2, heT⟩
-      have hother : ∃ u ∈ M.incidentTriangles e, u ≠ T.1 := by
+          T.property hecard heT heBoundary
+      have hTIncident : T.val ∈ M.incidentTriangles e :=
+        M.mem_incidentTriangles_iff.mpr ⟨T.property, heT⟩
+      have hother : ∃ u ∈ M.incidentTriangles e, u ≠ T.val := by
         by_contra h
         push Not at h
-        have hsingleton : M.incidentTriangles e = {T.1} := by
+        have hsingleton : M.incidentTriangles e = {T.val} := by
           ext u
           constructor
           · exact fun hu => Finset.mem_singleton.mpr (h u hu)
@@ -1597,14 +1597,14 @@ theorem vertex_mem_triangle_of_frontier_not_mem_boundaryEdges (T : M.Triangle)
       have hvInteriorUnion :=
         M.mem_interior_union_triangleCarrier_of_shared_edge_of_not_mem_edgeVertices
           (T := T) (U := U) huT.symm hecard heT huData.2 hvEdge hvNotVertices
-      have hUnionSubset : M.triangleCarrier T.1 ∪ M.triangleCarrier U.1 ⊆
+      have hUnionSubset : M.triangleCarrier T.val ∪ M.triangleCarrier U.val ⊆
           M.toPlaneComplex.support := by
         rw [M.toPlaneComplex_support]
         exact Set.union_subset
-          (Set.subset_iUnion_of_subset T.1
-            (Set.subset_iUnion_of_subset T.2 (by rfl)))
-          (Set.subset_iUnion_of_subset U.1
-            (Set.subset_iUnion_of_subset U.2 (by rfl)))
+          (Set.subset_iUnion_of_subset T.val
+            (Set.subset_iUnion_of_subset T.property (by rfl)))
+          (Set.subset_iUnion_of_subset U.val
+            (Set.subset_iUnion_of_subset U.property (by rfl)))
       have hvSupportInterior := interior_mono hUnionSubset hvInteriorUnion
       exact Set.disjoint_left.mp disjoint_interior_frontier hvSupportInterior hvFrontier
   obtain ⟨w, hwe, hwv⟩ := hvEdgeVertices
@@ -1615,16 +1615,16 @@ theorem vertex_mem_triangle_of_frontier_not_mem_boundaryEdges (T : M.Triangle)
 /-- If two edges of a maximal triangle are boundary edges, every frontier vertex on that
 triangle lies on one of them. -/
 theorem hasNoIsolatedFrontierVertex_of_boundaryEdges_card_two (T : M.Triangle)
-    (hcard : (M.boundaryEdges T.1).card = 2) :
-    M.HasNoIsolatedFrontierVertex T.1 := by
+    (hcard : (M.boundaryEdges T.val).card = 2) :
+    M.HasNoIsolatedFrontierVertex T.val := by
   intro v hvFrontier hvTriangle
   by_contra hexists
   push Not at hexists
   have hvT := M.vertex_mem_triangle_of_frontier_not_mem_boundaryEdges
     T v hvFrontier hvTriangle hexists
   obtain ⟨e, f, hef, hboundary⟩ := Finset.card_eq_two.mp hcard
-  have heMem : e ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp
-  have hfMem : f ∈ M.boundaryEdges T.1 := by rw [hboundary]; simp
+  have heMem : e ∈ M.boundaryEdges T.val := by rw [hboundary]; simp
+  have hfMem : f ∈ M.boundaryEdges T.val := by rw [hboundary]; simp
   have heData := M.mem_boundaryEdges_iff.mp heMem
   have hfData := M.mem_boundaryEdges_iff.mp hfMem
   have hvNotE : v ∉ e := by
@@ -1633,14 +1633,14 @@ theorem hasNoIsolatedFrontierVertex_of_boundaryEdges_card_two (T : M.Triangle)
   have hvNotF : v ∉ f := by
     intro hvf
     exact hexists f hfMem (subset_convexHull ℝ _ ⟨v, hvf, rfl⟩)
-  have heraseCard : (T.1.erase v).card = 2 := by
-    rw [Finset.card_erase_of_mem hvT, M.card_triangle T.1 T.2]
-  have heErase : e = T.1.erase v :=
+  have heraseCard : (T.val.erase v).card = 2 := by
+    rw [Finset.card_erase_of_mem hvT, M.card_triangle T.val T.property]
+  have heErase : e = T.val.erase v :=
     Finset.eq_of_subset_of_card_le
       (fun w hw => Finset.mem_erase.mpr
         ⟨fun hwv => hvNotE (hwv ▸ hw), heData.1 hw⟩)
       (by rw [heData.2.1, heraseCard])
-  have hfErase : f = T.1.erase v :=
+  have hfErase : f = T.val.erase v :=
     Finset.eq_of_subset_of_card_le
       (fun w hw => Finset.mem_erase.mpr
         ⟨fun hwv => hvNotF (hwv ▸ hw), hfData.1 hw⟩)

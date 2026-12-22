@@ -5,7 +5,7 @@ Authors: Vasily Ilin, Brian Nugent
 -/
 module
 
-public import LeanPool.GrothendieckVanishing.CohomologyConnectingMaps
+public import LeanPool.GrothendieckVanishing.CohomologySectionIso
 import Mathlib.Algebra.Category.Grp.AB
 import Mathlib.Algebra.Category.Grp.Zero
 
@@ -153,17 +153,6 @@ theorem sheafH1_cokernel_iso_of_subsingleton_middle_natural {X : TopCat.{u}}
   rw [← hs]
   exact (sheafH_comp_extClass_naturality hS₁ hS₂ φ 0
     ((sheafH0EquivSections S₁.X₃).symm s)).symm
-
-/-- The degree-`0` sheaf cohomology functor is naturally isomorphic to taking sections on `⊤`. -/
-noncomputable def sheafH0NatIsoSections {X : TopCat.{u}} :
-    sheafCohomologyFunctor X 0 ≅
-      sheafToPresheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⋙
-        (CategoryTheory.evaluation (Opens X)ᵒᵖ AddCommGrpCat.{u}).obj (op ⊤) :=
-  NatIso.ofComponents (fun F ↦ (sheafH0EquivSections F).toAddCommGrpIso)
-    fun {F G} f ↦ by
-      apply AddCommGrpCat.ext
-      intro x
-      exact sheafH0EquivSections_natural f x
 
 @[simp] private theorem sheafH_extClassAddEquiv_of_subsingleton_middle_apply
     {X : TopCat.{u}} {S : ShortComplex (TopCat.Sheaf AddCommGrpCat.{u} X)}

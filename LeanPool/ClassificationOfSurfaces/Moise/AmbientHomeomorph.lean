@@ -158,14 +158,14 @@ noncomputable def extendHomeomorphByIdentity {P : Set Plane} (hP : IsClosed P)
   have hfContinuousOn : ContinuousOn f P := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hcont : Continuous fun x : P => (e x).val :=
-      continuous_subtypeVal.comp e.continuous
+      continuous_induced_dom.comp e.continuous
     convert hcont using 1
     funext x
     simp [Set.domRestrict, f, x.property]
   have hgContinuousOn : ContinuousOn g P := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hcont : Continuous fun x : P => (e.symm x).val :=
-      continuous_subtypeVal.comp e.symm.continuous
+      continuous_induced_dom.comp e.symm.continuous
     convert hcont using 1
     funext x
     simp [Set.domRestrict, g, x.property]

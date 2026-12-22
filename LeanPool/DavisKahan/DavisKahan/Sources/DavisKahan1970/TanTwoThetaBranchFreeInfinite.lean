@@ -3,6 +3,8 @@ Copyright (c) 2026 Kitware, Inc. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Crall, Claude Opus 5
 -/
+-- Modified for Lean Pool.
+
 module
 
 public import LeanPool.DavisKahan.DavisKahan.DoubleAngle.TanTwoThetaApproximatePair
@@ -321,12 +323,19 @@ theorem sum_absDoubleAngleTangent_le_add_error
       rw [← hXnum n]
       exact F.tail_small n hcount (hSk n hn.1)
     have hn0 : 0 ≤ approximationSingularValue n T := approximationSingularValue_nonneg _ _
-    have hden : (3 : ℝ) / 4 ≤ 1 - approximationSingularValue n T ^ 2 := by nlinarith
+    have hden : (3 : ℝ) / 4 ≤ 1 - approximationSingularValue n T ^ 2 := by
+      have hsq := pow_le_pow_left₀ hn0 (hsmalln.trans hεhalf) 2
+      linarith only [hsq]
     have hdenabs : (3 : ℝ) / 4 ≤ |1 - approximationSingularValue n T ^ 2| :=
       hden.trans (le_abs_self _)
     rw [absDoubleAngleTangent,
-      div_le_iff₀ (by linarith : (0 : ℝ) < |1 - approximationSingularValue n T ^ 2|)]
-    nlinarith
+      div_le_iff₀ (by linarith only [hdenabs] : (0 : ℝ) < |1 - approximationSingularValue n T ^ 2|)]
+    calc
+      2 * approximationSingularValue n T ≤ 2 * ε :=
+        mul_le_mul_of_nonneg_left hsmalln (by norm_num)
+      _ = (8 / 3 * ε) * (3 / 4) := by ring
+      _ ≤ (8 / 3 * ε) * |1 - approximationSingularValue n T ^ 2| :=
+        mul_le_mul_of_nonneg_left hdenabs (by positivity)
   have hpart₂ : ∑ n ∈ S₂,
       absDoubleAngleTangent (approximationSingularValue n T) ≤
         S₂.card * (8 / 3 * ε) := by
