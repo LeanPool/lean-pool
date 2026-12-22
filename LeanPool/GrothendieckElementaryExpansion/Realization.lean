@@ -159,9 +159,9 @@ theorem lift_operation {X Y : GlobularSet.{v}} (η : X.Hom Y)
     have hb (x : B) : Y.boundary (n + 1) (e.symm (b x)) = b x := e.apply_symm_apply _
     refine ⟨fun x => e.symm (b x), ?_, ?_, ?_⟩
     · intro x
-      exact congrArg (fun a => a.1.1) (hb x)
+      exact congrArg (fun a => a.val.1) (hb x)
     · intro x
-      exact congrArg (fun a => a.1.2) (hb x)
+      exact congrArg (fun a => a.val.2) (hb x)
     · intro a
       apply h.1
       rw [hb, ← η.boundary_app]
