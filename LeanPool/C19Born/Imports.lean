@@ -7,7 +7,10 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 -- Generated project imports; run `lake exe mk_all`.
 public import LeanPool.C19Born
+public import LeanPool.C19Born.Detector
 public import LeanPool.C19Born.Dynamics
+public import LeanPool.C19Born.Memory
 public import LeanPool.C19Born.Readout
 public import LeanPool.C19Born.Spin
 public import LeanPool.C19Born.Submission
+public import LeanPool.C19Born.Trials

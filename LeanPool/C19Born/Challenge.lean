@@ -6,7 +6,8 @@ Authors: G. D. Partin
 
 module
 
-public import LeanPool.C19Born.Readout
+public import LeanPool.C19Born.Memory
+public import LeanPool.C19Born.Trials
 meta import LeanPoolLinters.Challenge
 
 /-! # Spin fractions from charge and face readings -/
@@ -15,7 +16,7 @@ challenge_pair
 
 open LeanDirac (UniformCell2 uniformCell2Density)
 open LeanEinstein.Stage1 LeanEinstein.V37Substrate
-open C19Pauli C19Born C19Born.Angles
+open C19Pauli C19Born C19Born.Angles Filter
 
 public theorem problem_unique_split :
     ∀ (u : Direction), u.dot u = 1 → ∀ v p m : UniformCell2,
@@ -59,4 +60,51 @@ public theorem problem_combined :
         Optics.pair h p v = (componentCharge L v u 1 / Q, componentCharge L v u (-1) / Q) ∧
         ∀ n : ℕ, Optics.pair h p v = (Live.fraction h (f n) (f (n + 1)) u 1,
           Live.fraction h (f n) (f (n + 1)) u (-1)) :=
+  sorry
+
+public theorem problem_symmetry_iff :
+    ∀ {h : ℝ} {f : ℕ → C19Born.Field}, FreelyEvolves h f → ∀ k : ℕ,
+      (Memory.swap (f k) = f k ∧ Memory.swap (f (k + 1)) = f (k + 1)) ↔
+      (Memory.swap (f 0) = f 0 ∧ Memory.swap (f 1) = f 1) :=
+  sorry
+
+public theorem problem_two_contacts :
+    ∀ (a d : ℝ) (b c z w t : ℂ), w ≠ 0 → t ≠ 0 →
+      ∀ {read : Memory.Read}, Memory.FairLabels read →
+      ∀ᶠ h : ℝ in nhds 0, h ≠ 0 →
+        let p := lab a b z
+        let q := lab d c w
+        let f := run h (Memory.mark p t) q
+        let firstOff := run h (Memory.mark p t) (lab d c 0)
+        let secondOff := run h p q
+        FreelyEvolves h f ∧
+        (f 2).psi arm 0 ≠ (firstOff 2).psi arm 0 ∧
+        (f 2).psi arm = (secondOff 2).psi arm ∧
+        (f 2).chi = (secondOff 2).chi ∧
+        (f 3).psi arm 0 ≠ (secondOff 3).psi arm 0 ∧
+        (∀ k n, run h (f k) (f (k + 1)) n = f (k + n)) ∧
+        (∀ n, strength (f n) arm 1 = strength (f n) (-arm) (-1)) ∧
+        (∀ n, read f n = none) ∧ ∀ side N, Memory.counts read f side N = 0 :=
+  sorry
+
+public theorem problem_equal_weights_no_wins :
+    ∀ (a d : ℝ) (b c z w t : ℂ), w ≠ 0 → t ≠ 0 → ∀ sample : ℕ → ℕ,
+      ∀ᶠ h : ℝ in nhds 0, h ≠ 0 →
+        let p := lab a b z
+        let q := lab d c w
+        let f := run h (Memory.mark p t) q
+        FreelyEvolves h f ∧
+        (∀ r : ℝ, r ^ 2 = 1 → strength (f 1) 0 r = Complex.normSq w / 2) ∧
+        0 < Complex.normSq w / 2 ∧
+        (f 2).psi arm 0 ≠ (run h (Memory.mark p t) (lab d c 0) 2).psi arm 0 ∧
+        (f 3).psi arm 0 ≠ (run h p q 3).psi arm 0 ∧
+        (∀ n, Memory.stronger sample f n = none) ∧
+        ∀ side N, Memory.counts (Memory.stronger sample) f side N = 0 :=
+  sorry
+
+public theorem problem_no_universal_half :
+    ∀ (h : ℝ) (p q : ℂ → C19Born.Field) (read : (ℕ → C19Born.Field) → Bool),
+      ∃ z : ℕ → ℂ, Function.Injective z ∧ (∀ n, Complex.normSq (z n) = 1) ∧
+        (∀ n, FreelyEvolves h (run h (p (z n)) (q (z n)))) ∧
+        ¬ Tendsto (C19Born.rate fun n => read (run h (p (z n)) (q (z n)))) atTop (nhds (1 / 2)) :=
   sorry

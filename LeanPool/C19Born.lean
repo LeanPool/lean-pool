@@ -6,7 +6,8 @@ Authors: G. D. Partin
 
 module
 
-public import LeanPool.C19Born.Readout
+public import LeanPool.C19Born.Memory
+public import LeanPool.C19Born.Trials
 
 /-!
 # Exact spin fractions from discrete charge and face intensities
@@ -15,7 +16,8 @@ Source: url:https://github.com/gpartin/LeanBornRuleDerivation/tree/08d5120fe813f
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Born.Angles.unique_split`, `C19Born.Angles.weights_from_action`,
-  `C19Born.Live.all_steps`, `C19Born.Optics.combined`
+  `C19Born.Live.all_steps`, `C19Born.Optics.combined`, `C19Born.Memory.symmetry_iff`,
+  `C19Born.Memory.two_contacts`, `C19Born.Memory.equal_weights_no_wins`, `C19Born.no_universal_half`
 Tags: mathematical-physics, polarization, spin
 MSC: 81P15, 81R05
 -/

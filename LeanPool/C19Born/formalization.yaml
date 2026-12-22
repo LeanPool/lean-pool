@@ -2,10 +2,14 @@
 version: v0.4
 project:
   name: Exact spin fractions from discrete charge and face intensities
-  description: A spatially uniform solution of the nonlinear C19 lattice equations conserves its per-site
-    phase charge and spin fractions at all steps. The two fractions agree with periodic rest charges
-    and with a reconstruction from four phase references and a blank face in a separate free history.
-    The proof concerns analog weights and does not assert probabilities for individual events.
+  description: For a positive time step, two spatially uniform transverse layers proportional to the
+    same nonzero polarization with positive signed turn preserve both spin fractions and positive
+    phase charge under free C19 evolution. Their fractions agree with periodic positive-frequency
+    rest charges and a separate face experiment using a prescribed single-site pulse and fixed phase
+    references. In a separate exchange-symmetric detector with equal input weights and two nonzero
+    responses, deterministic readouts that respect arm exchange produce no exclusive records. For
+    any fixed deterministic reset protocol an adversarial phase sequence can defeat convergence to
+    equal frequencies. These are results on weights and limitations of deterministic record rules.
   authors:
   - G. D. Partin
   license: MIT
@@ -31,10 +35,15 @@ status:
   - declaration: C19Born.Angles.weights_from_action
   - declaration: C19Born.Live.all_steps
   - declaration: C19Born.Optics.combined
+  - declaration: C19Born.Memory.symmetry_iff
+  - declaration: C19Born.Memory.two_contacts
+  - declaration: C19Born.Memory.equal_weights_no_wins
+  - declaration: C19Born.no_universal_half
 automation:
   methods:
   - method: other
   notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local port.
 review:
   status: Local verification
-  notes: Local port of the charge and intensity theorems. No click statistics are claimed.
+  notes: The spin fractions are analog quantities. The detector results delimit two classes of deterministic
+    readouts without inferring a probability law.
