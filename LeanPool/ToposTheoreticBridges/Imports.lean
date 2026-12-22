@@ -27,6 +27,7 @@ public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Homomorphisms
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Infinitary
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.InverseImage
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.LocallyFiltering
+public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.ManySorted
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.Morleyization
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.NormalForm
 public import LeanPool.ToposTheoreticBridges.ClassifyingTopoi.NormalFormSemantics
