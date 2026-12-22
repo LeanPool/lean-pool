@@ -254,8 +254,8 @@ theorem fully_surrounded_perimeter_bound_direct (V : Set V3) (E : Set (Set V3))
   intro f hf
   obtain ⟨d, hd, rfl⟩ := p20_face_representation (hypermapOfFanTl V E hfan) hf
   have hcl := p21_hL_of_fullySurrounded hfan hsurr d hd
-  have hhedge : ∀ v ∈ vPrime_p2 V ((hypermapOfFanTl V E hfan).face d),
-      ∃ w, {v, w} ∈ ePrime_p2 E ((hypermapOfFanTl V E hfan).face d) :=
+  have hhedge : ∀ v ∈ vPrimeP2 V ((hypermapOfFanTl V E hfan).face d),
+      ∃ w, {v, w} ∈ ePrimeP2 E ((hypermapOfFanTl V E hfan).face d) :=
     LOCAL_FAN_IMP_HEDGE hcl.1
   have hfin : ((hypermapOfFanTl V E hfan).face d).Finite :=
     orbitMap_finite (hypermapOfFanTl V E hfan).faceMap_permutes d
@@ -274,14 +274,14 @@ theorem contravening_tame9a (V : Set V3) (hfan : FAN 0 V (ESTD V))
 /-- Helper for `tau_hi` at `E = ESTD V`. -/
 private theorem tau_hi_estd {V : Set V3} {hfan : FAN 0 V (ESTD V)}
     (hlpfan : LpFan V (ESTD V)) (hc : Kepler.Assembly.Contravening V)
-    (hmain : lp_main_estimate) {f : Set (V3 × V3)}
+    (hmain : lpMainEstimate) {f : Set (V3 × V3)}
     (hf : f ∈ (hypermapOfFanTl V (ESTD V) hfan).faceSet) :
-    |tauVEF_p2 V (ESTD V) f| ≤ ((tgtM : ℚ) : ℝ) := by
+    |tauVEFP2 V (ESTD V) f| ≤ ((tgtM : ℚ) : ℝ) := by
   have h9a : Tame9a (hypermapOfFanTl V (ESTD V) hlpfan.1) :=
     contravening_tame9a V hlpfan.1 hc
   have hadm1 := MQMSMAB_adm1 V hlpfan hmain h9a
   have hnonneg : ∀ f' ∈ (hypermapOfFanTl V (ESTD V) hlpfan.1).faceSet,
-      0 ≤ tauVEF_p2 V (ESTD V) f' := by
+      0 ≤ tauVEFP2 V (ESTD V) f' := by
     rintro f' ⟨d, hd, rfl⟩
     have hdt := hadm1 d hd
     have hd0 : 0 ≤ dTame ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d).ncard := by
@@ -296,9 +296,9 @@ private theorem tau_hi_estd {V : Set V3} {hfan : FAN 0 V (ESTD V)}
     exact le_trans hd0 hdt
   have hfinFS : (hypermapOfFanTl V (ESTD V) hlpfan.1).faceSet.Finite :=
     (hypermapOfFanTl V (ESTD V) hlpfan.1).faceSet_finite
-  have hle_sum : tauVEF_p2 V (ESTD V) f
+  have hle_sum : tauVEFP2 V (ESTD V) f
       ≤ setSum (hypermapOfFanTl V (ESTD V) hlpfan.1).faceSet
-          (fun f' => tauVEF_p2 V (ESTD V) f') := by
+          (fun f' => tauVEFP2 V (ESTD V) f') := by
     rw [setSum, dite_eq_left hfinFS]
     exact Finset.single_le_sum (fun x hx => hnonneg x (hfinFS.mem_toFinset.mp hx))
       (hfinFS.mem_toFinset.mpr hf)
@@ -311,7 +311,7 @@ private theorem tau_hi_estd {V : Set V3} {hfan : FAN 0 V (ESTD V)}
 y5_hi, y6_hi, y8_hi, y9_hi, tau_hi`)**: At root (`E = ESTD V`, `Contravening V`,
 `lp_main_estimate`), all 8 `B1_STD_EXACT` families hold at `ctx.P = lpGeoPoint`. -/
 theorem mSatRX_stdExactHead (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
-    (hc : Kepler.Assembly.Contravening ctx.V) (hmain : lp_main_estimate)
+    (hc : Kepler.Assembly.Contravening ctx.V) (hmain : lpMainEstimate)
     {f : FamX} (hf : isStdExactHeadFam f = true) {i : Nat} (hi : i ∈ famIndicesX ctx.gdata f) :
     mSatRX ctx.P (modelOfReal ctx.gdata f i) := by
   have hh0 : (2 : ℝ) * h0 = 2.52 := by change (2 : ℝ) * 1.26 = 2.52; norm_num
@@ -681,7 +681,7 @@ theorem lsumR_pk_azim (ctx : LpGeoCtx) {k i : Nat} (hi : i ∈ faceKIdx ctx.gdat
 
 /-- Exact face `rhazim` sum for any `k`-face where `0 ≤ tauVEF_p2`. -/
 theorem lsumR_pk_rhazim (ctx : LpGeoCtx) {k i : Nat} (hi : i ∈ faceKIdx ctx.gdata k)
-    (htau_nn : 0 ≤ tauVEF_p2 ctx.V ctx.E (lpFanFace ctx.V ctx.E ctx.hfan ctx.g ctx.gdata i)) :
+    (htau_nn : 0 ≤ tauVEFP2 ctx.V ctx.E (lpFanFace ctx.V ctx.E ctx.hfan ctx.g ctx.gdata i)) :
     lsumR ((pk ctx.gdata i).map (fun d => ctx.P (.inl (.rhazim d))))
       = ctx.P (.inl (.tau i)) + ((k : ℝ) - 2) * (Real.pi + sol0) := by
   have hi_f : i ∈ faceIdx ctx.gdata := (List.mem_filter.mp hi).1
@@ -692,12 +692,12 @@ theorem lsumR_pk_rhazim (ctx : LpGeoCtx) {k i : Nat} (hi : i ∈ faceKIdx ctx.gd
     (pk ctx.gdata i) hnod _ hbij hfin
   change ∑ d ∈ (pk ctx.gdata i).toFinset, lprhazimFan ctx.V ctx.E (ctx.g d) = _
   rw [htr]
-  change _ = |tauVEF_p2 ctx.V ctx.E (lpFanFace ctx.V ctx.E ctx.hfan ctx.g ctx.gdata i)| + _
+  change _ = |tauVEFP2 ctx.V ctx.E (lpFanFace ctx.V ctx.E ctx.hfan ctx.g ctx.gdata i)| + _
   rw [abs_of_nonneg htau_nn]
-  unfold tauVEF_p2
+  unfold tauVEFP2
   rw [setSum, dite_eq_left hfin, hcard, hlen]
   have hsum_eq : ∑ x ∈ hfin.toFinset, lprhazimFan ctx.V ctx.E x
-      = ∑ x ∈ hfin.toFinset, azimDart ctx.V ctx.E x * (1 + sol0 / Real.pi * (1 - lmfun (hDart_p2
+      = ∑ x ∈ hfin.toFinset, azimDart ctx.V ctx.E x * (1 + sol0 / Real.pi * (1 - lmfun (hDartP2
         x))) := by
     refine Finset.sum_congr rfl fun x hx => ?_
     have hx_f := hfin.mem_toFinset.mp hx
@@ -711,7 +711,7 @@ theorem lsumR_pk_rhazim (ctx : LpGeoCtx) {k i : Nat} (hi : i ∈ faceKIdx ctx.gd
     have hrho := lprhoFan_eq_exact hv
     change lprhoFan x.1 * azimDart ctx.V ctx.E x = _
     rw [hrho]
-    unfold lpConst1 lplnFan lpynFan hDart_p2; ring
+    unfold lpConst1 lplnFan lpynFan hDartP2; ring
   rw [hsum_eq]; ring
 
 /-! ## §3 Unified dispatch for all 21 `B2_UNCOND_REALCONST` orbit-sum/sol_hi families -/
@@ -771,7 +771,7 @@ theorem mSatRX_uncondOrbit (ctx : LpGeoCtx) {f : FamX}
 /-- **Main `tau_sum` Theorem (8 families)**: All 8 `tau_sum3..6/_neg` families
 hold at `ctx.P` under `modelOfReal` whenever `lp_tau` holds on `faceSet`. -/
 theorem mSatRX_tauSums (ctx : LpGeoCtx)
-    (hlptau : ∀ f ∈ (hypermapOfFanTl ctx.V ctx.E ctx.hfan).faceSet, 0 ≤ tauVEF_p2 ctx.V ctx.E f)
+    (hlptau : ∀ f ∈ (hypermapOfFanTl ctx.V ctx.E ctx.hfan).faceSet, 0 ≤ tauVEFP2 ctx.V ctx.E f)
     {f : FamX} (hf : isTauSumFam f = true) {i : Nat} (hi : i ∈ famIndicesX ctx.gdata f) :
     mSatRX ctx.P (modelOfReal ctx.gdata f i) := by
   cases f with
@@ -790,8 +790,8 @@ theorem mSatRX_tauSums (ctx : LpGeoCtx)
 gives `0 ≤ tauVEF_p2 V (ESTD V) f` for every face `f ∈ faceSet`. -/
 theorem lp_tau_estd {V : Set V3} {hfan : FAN 0 V (ESTD V)}
     (hlpfan : LpFan V (ESTD V)) (hc : Kepler.Assembly.Contravening V)
-    (hmain : lp_main_estimate) :
-    ∀ f ∈ (hypermapOfFanTl V (ESTD V) hfan).faceSet, 0 ≤ tauVEF_p2 V (ESTD V) f := by
+    (hmain : lpMainEstimate) :
+    ∀ f ∈ (hypermapOfFanTl V (ESTD V) hfan).faceSet, 0 ≤ tauVEFP2 V (ESTD V) f := by
   have h9a : Tame9a (hypermapOfFanTl V (ESTD V) hlpfan.1) :=
     Kepler.Text.LP.GeoCore.HeadSupply.contravening_tame9a V hlpfan.1 hc
   have hadm1 := MQMSMAB_adm1 V hlpfan hmain h9a
@@ -1072,7 +1072,7 @@ theorem dart3_solFan_eq_solY {V : Set V3} {E : Set (Set V3)}
 theorem dart3_tauFan_eq_taum {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hfs : FullySurrounded V E) (hsub : V ⊆ ballAnnulus)
     {d : V3 × V3} (hd3 : d ∈ dartsK 3 (hypermapOfFanTl V E hfan))
-    (htau_nn : 0 ≤ tauVEF_p2 V E ((hypermapOfFanTl V E hfan).face d)) :
+    (htau_nn : 0 ≤ tauVEFP2 V E ((hypermapOfFanTl V E hfan).face d)) :
     lptauFan V E ((hypermapOfFanTl V E hfan).face d) =
       taum (y1Fan d) (y2Fan d) (y3Fan V E d) (y4Fan V E d) (y5Fan V E d) (y6Fan d) := by
   rcases d with ⟨v, w⟩
@@ -1087,10 +1087,10 @@ theorem dart3_tauFan_eq_taum {V : Set V3} {E : Set (Set V3)}
   have hv2 := yk_norm_v hsub (yk_in_dart_inV hfan hwu).1
   have hv3 := yk_norm_v hsub (yk_in_dart_inV hfan huv).1
   obtain ⟨h1, h2, h3, -, -, -⟩ := ys_eq hfan hd1
-  unfold lptauFan; rw [abs_of_nonneg htau_nn]; unfold tauVEF_p2
+  unfold lptauFan; rw [abs_of_nonneg htau_nn]; unfold tauVEFP2
   rw [setSum, dite_eq_left hfin, htoF, hd3.2, Finset.sum_insert (by simp [hne12, hne13]),
       Finset.sum_insert (by simp [hne23]), Finset.sum_singleton, ha1, ha2, ha3]
-  unfold hDart_p2
+  unfold hDartP2
   rw [← ly_eq_lmfun_clean hv1, ← ly_eq_lmfun_clean hv2, ← ly_eq_lmfun_clean hv3,
       ← h1, ← h2, ← h3]
   unfold taum solY lnazim

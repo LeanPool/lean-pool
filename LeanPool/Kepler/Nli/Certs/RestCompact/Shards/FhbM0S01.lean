@@ -13,13 +13,13 @@ public import LeanPool.Kepler.Nli.Certs.RestCompact.Shards.FhbM0Defs
 
 public section
 
-namespace Kepler.Nli.RestCompact.Shards.FhbM0_S01
+namespace Kepler.Nli.RestCompact.Shards.FhbM0S01
 
 open OxI
 open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
 open Kepler.Nli.Engines.RestCompact
 open Kepler.Nli.RestCompact.FhbM0
-open Kepler.Nli.RestCompact.Shards.FhbM0_Defs
+open Kepler.Nli.RestCompact.Shards.FhbM0Defs
 
 
 private noncomputable def fhb_out_s1_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
@@ -28,7 +28,7 @@ private noncomputable def fhb_out_s1_t0 : FhbM0Tree :=
    .leaf 0 (.k2t 0 [⟨(823954162603 : Int), 62499999999⟩, ⟨(13183266601657 : Int), 999999999999⟩, ⟨(11521945015353 : Int), 999999999999⟩, ⟨(7328741700383 : Int), 499999999999⟩])) (
    .leaf 0 (.k2t 0 [⟨(3416153772541 : Int), 249999999999⟩, ⟨(13664615090173 : Int), 999999999999⟩, ⟨(7493820033 : Int), 624999999⟩, ⟨(7577608859103 : Int), 499999999999⟩])) (
    .leaf 0 (.k2t 0 [⟨(14147602169279 : Int), 999999999999⟩, ⟨(1768450271161 : Int), 124999999999⟩, ⟨(622533031507 : Int), 49999999999⟩, ⟨(15661747800093 : Int), 999999999999⟩]))
-private theorem fhb_out_s1_h0 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b0 fhb_out_s1_t0 = true := by decide +kernel
+private theorem fhb_out_s1_h0 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b0 fhb_out_s1_t0 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t1 : FhbM0Tree :=
   .bisect 1 ⟨(52897 : Int), 24999⟩ (
@@ -36,7 +36,7 @@ private noncomputable def fhb_out_s1_t1 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(3416153772541 : Int), 249999999999⟩, ⟨(13664615090173 : Int), 999999999999⟩, ⟨(11990122255553 : Int), 999999999999⟩, ⟨(3788802411563 : Int), 249999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(708175744711 : Int), 49999999999⟩, ⟨(14163514894229 : Int), 999999999999⟩, ⟨(6238581391409 : Int), 499999999999⟩, ⟨(7834709905429 : Int), 499999999999⟩]))) (
    .leaf 0 (.k2t 0 [⟨(14400925020933 : Int), 999999999999⟩, ⟨(7200462510471 : Int), 499999999999⟩, ⟨(3072822703147 : Int), 249999999999⟩, ⟨(4059690975599 : Int), 249999999999⟩]))
-private theorem fhb_out_s1_h1 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b1 fhb_out_s1_t1 = true := by decide +kernel
+private theorem fhb_out_s1_h1 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b1 fhb_out_s1_t1 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t2 : FhbM0Tree :=
   .z2Split .p15 (
@@ -45,11 +45,11 @@ private noncomputable def fhb_out_s1_t2 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(14279103822613 : Int), 999999999999⟩, ⟨(7139551911311 : Int), 499999999999⟩, ⟨(2571783857083 : Int), 199999999999⟩, ⟨(3892571505167 : Int), 249999999999⟩]))) (
    .leaf 0 (.k2t 0 [⟨(1830671786811 : Int), 124999999999⟩, ⟨(14645374294497 : Int), 999999999999⟩, ⟨(2587255763187 : Int), 199999999999⟩, ⟨(16174877645533 : Int), 999999999999⟩])) (
    .leaf 0 (.k2t 0 [⟨(3030280014793 : Int), 199999999999⟩, ⟨(7575700036987 : Int), 499999999999⟩, ⟨(1342144259739 : Int), 99999999999⟩, ⟨(16703135244857 : Int), 999999999999⟩]))
-private theorem fhb_out_s1_h2 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b2 fhb_out_s1_t2 = true := by decide +kernel
+private theorem fhb_out_s1_h2 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b2 fhb_out_s1_t2 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t3 : FhbM0Tree :=
   .z2Split .p24 fhb_out_s1_t0 fhb_out_s1_t1 fhb_out_s1_t2
-private theorem fhb_out_s1_h3 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h3 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b3 fhb_out_s1_t3 = true :=
 
   checkFhbM0TreeAnalytic56_z2Split_eq fhb_out_s1_b0 fhb_out_s1_b1 fhb_out_s1_b2 (by decide +kernel) fhb_out_s1_h0 fhb_out_s1_h1 fhb_out_s1_h2
@@ -67,11 +67,11 @@ private noncomputable def fhb_out_s1_t4 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(14510349647951 : Int), 999999999999⟩, ⟨(362758741199 : Int), 24999999999⟩, ⟨(12821007547241 : Int), 999999999999⟩, ⟨(2002819338167 : Int), 124999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(15103112333561 : Int), 999999999999⟩, ⟨(1510311233357 : Int), 99999999999⟩, ⟨(13403987478411 : Int), 999999999999⟩, ⟨(166295256697 : Int), 9999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(15697240276711 : Int), 999999999999⟩, ⟨(196215503459 : Int), 12499999999⟩, ⟨(2795815993937 : Int), 199999999999⟩, ⟨(4311264517307 : Int), 249999999999⟩])))
-private theorem fhb_out_s1_h4 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b4 fhb_out_s1_t4 = true := by decide +kernel
+private theorem fhb_out_s1_h4 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b4 fhb_out_s1_t4 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t5 : FhbM0Tree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ fhb_out_s1_t3 fhb_out_s1_t4
-private theorem fhb_out_s1_h5 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h5 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b5 fhb_out_s1_t5 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b3 fhb_out_s1_b4 (by decide +kernel) fhb_out_s1_h3 fhb_out_s1_h4
@@ -86,7 +86,7 @@ private noncomputable def fhb_out_s1_t6 : FhbM0Tree :=
    .bisect 5 ⟨(52897 : Int), 24999⟩ (
     .leaf 0 (.k2t 0 [⟨(7356598346619 : Int), 499999999999⟩, ⟨(14713196693247 : Int), 999999999999⟩, ⟨(6330326069729 : Int), 499999999999⟩, ⟨(16512546783333 : Int), 999999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(3813768384253 : Int), 249999999999⟩, ⟨(15255073537021 : Int), 999999999999⟩, ⟨(13185673821059 : Int), 999999999999⟩, ⟨(17075495399087 : Int), 999999999999⟩])))
-private theorem fhb_out_s1_h6 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b6 fhb_out_s1_t6 = true := by decide +kernel
+private theorem fhb_out_s1_h6 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b6 fhb_out_s1_t6 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t7 : FhbM0Tree :=
   .bisect 1 ⟨(52897 : Int), 24999⟩ (
@@ -100,11 +100,11 @@ private noncomputable def fhb_out_s1_t7 : FhbM0Tree :=
    .bisect 3 ⟨(52897 : Int), 24999⟩ (
     .leaf 0 (.k2t 0 [⟨(1529351052359 : Int), 99999999999⟩, ⟨(15293510523599 : Int), 999999999999⟩, ⟨(6597434992959 : Int), 499999999999⟩, ⟨(3427409134173 : Int), 199999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(15711246046989 : Int), 999999999999⟩, ⟨(7855623023499 : Int), 499999999999⟩, ⟨(13548883844331 : Int), 999999999999⟩, ⟨(17610061080849 : Int), 999999999999⟩])))
-private theorem fhb_out_s1_h7 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b7 fhb_out_s1_t7 = true := by decide +kernel
+private theorem fhb_out_s1_h7 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b7 fhb_out_s1_t7 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t8 : FhbM0Tree :=
   .bisect 2 ⟨(52897 : Int), 24999⟩ fhb_out_s1_t6 fhb_out_s1_t7
-private theorem fhb_out_s1_h8 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h8 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b8 fhb_out_s1_t8 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b6 fhb_out_s1_b7 (by decide +kernel) fhb_out_s1_h6 fhb_out_s1_h7
@@ -123,11 +123,11 @@ private noncomputable def fhb_out_s1_t9 : FhbM0Tree :=
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
      .leaf 0 (.k2t 0 [⟨(15848465574709 : Int), 999999999999⟩, ⟨(7924232787359 : Int), 499999999999⟩, ⟨(13735921752601 : Int), 999999999999⟩, ⟨(17710792634781 : Int), 999999999999⟩])) (
      .leaf 0 (.k2t 0 [⟨(16461819753711 : Int), 999999999999⟩, ⟨(411545493843 : Int), 24999999999⟩, ⟨(14334806415639 : Int), 999999999999⟩, ⟨(1834383668249 : Int), 99999999999⟩]))))
-private theorem fhb_out_s1_h9 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b9 fhb_out_s1_t9 = true := by decide +kernel
+private theorem fhb_out_s1_h9 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b9 fhb_out_s1_t9 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b10 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t10 : FhbM0Tree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ fhb_out_s1_t8 fhb_out_s1_t9
-private theorem fhb_out_s1_h10 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h10 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b10 fhb_out_s1_t10 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b8 fhb_out_s1_b9 (by decide +kernel) fhb_out_s1_h8 fhb_out_s1_h9
@@ -147,7 +147,7 @@ private noncomputable def fhb_out_s1_t11 : FhbM0Tree :=
     .leaf 1 (.k2t 0 [⟨(15288272036951 : Int), 999999999999⟩, ⟨(95551700231 : Int), 6249999999⟩, ⟨(3476279608601 : Int), 249999999999⟩, ⟨(4139068472171 : Int), 249999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(7851881459813 : Int), 499999999999⟩, ⟨(3140752583927 : Int), 199999999999⟩, ⟨(1428660005391 : Int), 99999999999⟩, ⟨(3400643460121 : Int), 199999999999⟩]))) (
    .leaf 0 (.k2t 0 [⟨(8019917095701 : Int), 499999999999⟩, ⟨(16039834191411 : Int), 999999999999⟩, ⟨(14266966925821 : Int), 999999999999⟩, ⟨(17635368340729 : Int), 999999999999⟩]))
-private theorem fhb_out_s1_h11 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b11 fhb_out_s1_t11 = true := by decide +kernel
+private theorem fhb_out_s1_h11 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b11 fhb_out_s1_t11 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b12 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t12 : FhbM0Tree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
@@ -167,7 +167,7 @@ private noncomputable def fhb_out_s1_t12 : FhbM0Tree :=
    .bisect 5 ⟨(52897 : Int), 24999⟩ (
     .leaf 0 (.k2t 0 [⟨(15543736553623 : Int), 999999999999⟩, ⟨(485741767301 : Int), 31249999999⟩, ⟨(1412064492747 : Int), 99999999999⟩, ⟨(16847043625797 : Int), 999999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(8054011016467 : Int), 499999999999⟩, ⟨(16108022032943 : Int), 999999999999⟩, ⟨(3671924862453 : Int), 249999999999⟩, ⟨(8706437740249 : Int), 499999999999⟩])))
-private theorem fhb_out_s1_h12 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b12 fhb_out_s1_t12 = true := by decide +kernel
+private theorem fhb_out_s1_h12 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b12 fhb_out_s1_t12 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b13 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t13 : FhbM0Tree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
@@ -175,11 +175,11 @@ private noncomputable def fhb_out_s1_t13 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(15609250193593 : Int), 999999999999⟩, ⟨(7804625096801 : Int), 499999999999⟩, ⟨(7107854384371 : Int), 499999999999⟩, ⟨(16888191360089 : Int), 999999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(808143350581 : Int), 49999999999⟩, ⟨(16162867011629 : Int), 999999999999⟩, ⟨(7384015589927 : Int), 499999999999⟩, ⟨(17446541065259 : Int), 999999999999⟩]))) (
    .leaf 0 (.k2t 0 [⟨(8185793016407 : Int), 499999999999⟩, ⟨(16371586032823 : Int), 999999999999⟩, ⟨(1816268303707 : Int), 124999999999⟩, ⟨(18025884255501 : Int), 999999999999⟩]))
-private theorem fhb_out_s1_h13 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b13 fhb_out_s1_t13 = true := by decide +kernel
+private theorem fhb_out_s1_h13 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b13 fhb_out_s1_t13 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b14 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t14 : FhbM0Tree :=
   .bisect 1 ⟨(52897 : Int), 24999⟩ fhb_out_s1_t12 fhb_out_s1_t13
-private theorem fhb_out_s1_h14 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h14 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b14 fhb_out_s1_t14 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b12 fhb_out_s1_b13 (by decide +kernel) fhb_out_s1_h12 fhb_out_s1_h13
@@ -195,7 +195,7 @@ private noncomputable def fhb_out_s1_t15 : FhbM0Tree :=
    .bisect 3 ⟨(102897 : Int), 49999⟩ (
     .leaf 2 (.k2t 0 [⟨(3902130235281 : Int), 249999999999⟩, ⟨(15608520941133 : Int), 999999999999⟩, ⟨(230923983583 : Int), 15624999999⟩, ⟨(16396006284743 : Int), 999999999999⟩])) (
     .leaf 2 (.k2t 0 [⟨(3174253694757 : Int), 199999999999⟩, ⟨(7935634236897 : Int), 499999999999⟩, ⟨(15023832450579 : Int), 999999999999⟩, ⟨(8337847210629 : Int), 499999999999⟩])))
-private theorem fhb_out_s1_h15 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b15 fhb_out_s1_t15 = true := by decide +kernel
+private theorem fhb_out_s1_h15 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b15 fhb_out_s1_t15 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b16 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def fhb_out_s1_t16 : FhbM0Tree :=
   .z2Split .p24 (
@@ -209,11 +209,11 @@ private noncomputable def fhb_out_s1_t16 : FhbM0Tree :=
     .innerSkip) (
     .rad2Gt2) (
     .rad2Gt2))
-private theorem fhb_out_s1_h16 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b16 fhb_out_s1_t16 = true := by decide +kernel
+private theorem fhb_out_s1_h16 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b16 fhb_out_s1_t16 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b17 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def fhb_out_s1_t17 : FhbM0Tree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ fhb_out_s1_t15 fhb_out_s1_t16
-private theorem fhb_out_s1_h17 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h17 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b17 fhb_out_s1_t17 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b15 fhb_out_s1_b16 (by decide +kernel) fhb_out_s1_h15 fhb_out_s1_h16
@@ -232,7 +232,7 @@ private noncomputable def fhb_out_s1_t18 : FhbM0Tree :=
     .bisect 3 ⟨(102897 : Int), 49999⟩ (
      .leaf 2 (.k2t 0 [⟨(643114667169 : Int), 39999999999⟩, ⟨(8038933339617 : Int), 499999999999⟩, ⟨(1519607217767 : Int), 99999999999⟩, ⟨(3382750267349 : Int), 199999999999⟩])) (
      .leaf 1 (.quad 0 [⟨(8178168866609 : Int), 499999999999⟩, ⟨(16356337733227 : Int), 999999999999⟩, ⟨(15459478292149 : Int), 999999999999⟩, ⟨(17206513273209 : Int), 999999999999⟩]))))
-private theorem fhb_out_s1_h18 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b18 fhb_out_s1_t18 = true := by decide +kernel
+private theorem fhb_out_s1_h18 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b18 fhb_out_s1_t18 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b19 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t19 : FhbM0Tree :=
   .bisect 4 ⟨(120279 : Int), 49999⟩ (
@@ -240,11 +240,11 @@ private noncomputable def fhb_out_s1_t19 : FhbM0Tree :=
    .bisect 5 ⟨(108691 : Int), 49999⟩ (
     .leaf 1 (.k2t 0 [⟨(3290166948879 : Int), 199999999999⟩, ⟨(4112708686101 : Int), 249999999999⟩, ⟨(7668302992979 : Int), 499999999999⟩, ⟨(8747120160467 : Int), 499999999999⟩])) (
     .leaf 1 (.k2t 0 [⟨(83580266529 : Int), 4999999999⟩, ⟨(16716053305809 : Int), 999999999999⟩, ⟨(15597511665091 : Int), 999999999999⟩, ⟨(17764304267333 : Int), 999999999999⟩])))
-private theorem fhb_out_s1_h19 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b19 fhb_out_s1_t19 = true := by decide +kernel
+private theorem fhb_out_s1_h19 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b19 fhb_out_s1_t19 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b20 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t20 : FhbM0Tree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ fhb_out_s1_t18 fhb_out_s1_t19
-private theorem fhb_out_s1_h20 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h20 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b20 fhb_out_s1_t20 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b18 fhb_out_s1_b19 (by decide +kernel) fhb_out_s1_h18 fhb_out_s1_h19
@@ -256,18 +256,18 @@ private noncomputable def fhb_out_s1_t21 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(8267303172057 : Int), 499999999999⟩, ⟨(16534606344123 : Int), 999999999999⟩, ⟨(15407752753981 : Int), 999999999999⟩, ⟨(703576655647 : Int), 39999999999⟩])) (
     .rad2Gt2)) (
    .leaf 0 (.k2t 0 [⟨(213379019263 : Int), 12499999999⟩, ⟨(17070321541049 : Int), 999999999999⟩, ⟨(15637368126681 : Int), 999999999999⟩, ⟨(18391967624483 : Int), 999999999999⟩]))
-private theorem fhb_out_s1_h21 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b21 fhb_out_s1_t21 = true := by decide +kernel
+private theorem fhb_out_s1_h21 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b21 fhb_out_s1_t21 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b22 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t22 : FhbM0Tree :=
   .z2Split .p15 fhb_out_s1_t17 fhb_out_s1_t20 fhb_out_s1_t21
-private theorem fhb_out_s1_h22 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h22 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b22 fhb_out_s1_t22 = true :=
 
   checkFhbM0TreeAnalytic56_z2Split_eq fhb_out_s1_b17 fhb_out_s1_b20 fhb_out_s1_b21 (by decide +kernel) fhb_out_s1_h17 fhb_out_s1_h20 fhb_out_s1_h21
 private noncomputable def fhb_out_s1_b23 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t23 : FhbM0Tree :=
   .z2Split .p24 fhb_out_s1_t11 fhb_out_s1_t14 fhb_out_s1_t22
-private theorem fhb_out_s1_h23 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h23 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b23 fhb_out_s1_t23 = true :=
 
   checkFhbM0TreeAnalytic56_z2Split_eq fhb_out_s1_b11 fhb_out_s1_b14 fhb_out_s1_b22 (by decide +kernel) fhb_out_s1_h11 fhb_out_s1_h14 fhb_out_s1_h22
@@ -277,7 +277,7 @@ private noncomputable def fhb_out_s1_t24 : FhbM0Tree :=
    .leaf 0 (.k2t 0 [⟨(3887768245751 : Int), 249999999999⟩, ⟨(15551072983013 : Int), 999999999999⟩, ⟨(3455361648953 : Int), 249999999999⟩, ⟨(17106704996721 : Int), 999999999999⟩])) (
    .leaf 0 (.k2t 0 [⟨(16151654864157 : Int), 999999999999⟩, ⟨(8075827432083 : Int), 499999999999⟩, ⟨(2882467613897 : Int), 199999999999⟩, ⟨(17721072796897 : Int), 999999999999⟩])) (
    .leaf 0 (.k2t 0 [⟨(8380190786769 : Int), 499999999999⟩, ⟨(16760381573547 : Int), 999999999999⟩, ⟨(15002716479571 : Int), 999999999999⟩, ⟨(18350457193627 : Int), 999999999999⟩]))
-private theorem fhb_out_s1_h24 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b24 fhb_out_s1_t24 = true := by decide +kernel
+private theorem fhb_out_s1_h24 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b24 fhb_out_s1_t24 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b25 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t25 : FhbM0Tree :=
   .bisect 1 ⟨(52897 : Int), 24999⟩ (
@@ -285,7 +285,7 @@ private noncomputable def fhb_out_s1_t25 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(2022939201171 : Int), 124999999999⟩, ⟨(16183513609377 : Int), 999999999999⟩, ⟨(1429723648523 : Int), 99999999999⟩, ⟨(17871800535339 : Int), 999999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(8215754811313 : Int), 499999999999⟩, ⟨(3286301924527 : Int), 199999999999⟩, ⟨(14482992661929 : Int), 999999999999⟩, ⟨(3634456991143 : Int), 199999999999⟩]))) (
    .leaf 0 (.k2t 0 [⟨(16921150956899 : Int), 999999999999⟩, ⟨(4230287739227 : Int), 249999999999⟩, ⟨(14679287606557 : Int), 999999999999⟩, ⟨(18898920995037 : Int), 999999999999⟩]))
-private theorem fhb_out_s1_h25 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b25 fhb_out_s1_t25 = true := by decide +kernel
+private theorem fhb_out_s1_h25 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b25 fhb_out_s1_t25 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b26 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t26 : FhbM0Tree :=
   .bisect 3 ⟨(58691 : Int), 24999⟩ (
@@ -300,25 +300,25 @@ private noncomputable def fhb_out_s1_t26 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(8295600247673 : Int), 499999999999⟩, ⟨(3318240099071 : Int), 199999999999⟩, ⟨(3016603482453 : Int), 199999999999⟩, ⟨(17973270528627 : Int), 999999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(17225827860897 : Int), 999999999999⟩, ⟨(8612913930453 : Int), 499999999999⟩, ⟨(15725758267661 : Int), 999999999999⟩, ⟨(18605343799403 : Int), 999999999999⟩])) (
     .rad2Gt2))
-private theorem fhb_out_s1_h26 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b26 fhb_out_s1_t26 = true := by decide +kernel
+private theorem fhb_out_s1_h26 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b26 fhb_out_s1_t26 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b27 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t27 : FhbM0Tree :=
   .z2Split .p24 fhb_out_s1_t24 fhb_out_s1_t25 fhb_out_s1_t26
-private theorem fhb_out_s1_h27 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h27 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b27 fhb_out_s1_t27 = true :=
 
   checkFhbM0TreeAnalytic56_z2Split_eq fhb_out_s1_b24 fhb_out_s1_b25 fhb_out_s1_b26 (by decide +kernel) fhb_out_s1_h24 fhb_out_s1_h25 fhb_out_s1_h26
 private noncomputable def fhb_out_s1_b28 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t28 : FhbM0Tree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ fhb_out_s1_t23 fhb_out_s1_t27
-private theorem fhb_out_s1_h28 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h28 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b28 fhb_out_s1_t28 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b23 fhb_out_s1_b27 (by decide +kernel) fhb_out_s1_h23 fhb_out_s1_h27
 private noncomputable def fhb_out_s1_b29 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def fhb_out_s1_t29 : FhbM0Tree :=
   .z2Split .p24 fhb_out_s1_t5 fhb_out_s1_t10 fhb_out_s1_t28
-private theorem fhb_out_s1_h29 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h29 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b29 fhb_out_s1_t29 = true :=
 
   checkFhbM0TreeAnalytic56_z2Split_eq fhb_out_s1_b5 fhb_out_s1_b10 fhb_out_s1_b28 (by decide +kernel) fhb_out_s1_h5 fhb_out_s1_h10 fhb_out_s1_h28
@@ -337,7 +337,7 @@ private noncomputable def fhb_out_s1_t30 : FhbM0Tree :=
     .bisect 3 ⟨(52897 : Int), 24999⟩ (
      .leaf 0 (.k2t 0 [⟨(1529351052359 : Int), 99999999999⟩, ⟨(15293510523599 : Int), 999999999999⟩, ⟨(13194779509703 : Int), 999999999999⟩, ⟨(17137115333711 : Int), 999999999999⟩])) (
      .leaf 0 (.k2t 0 [⟨(15711246046989 : Int), 999999999999⟩, ⟨(7855623023499 : Int), 499999999999⟩, ⟨(13548791128703 : Int), 999999999999⟩, ⟨(176101324143 : Int), 9999999999⟩]))))
-private theorem fhb_out_s1_h30 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b30 fhb_out_s1_t30 = true := by decide +kernel
+private theorem fhb_out_s1_h30 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b30 fhb_out_s1_t30 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b31 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t31 : FhbM0Tree :=
   .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -349,11 +349,11 @@ private noncomputable def fhb_out_s1_t31 : FhbM0Tree :=
      .leaf 0 (.k2t 0 [⟨(7860990758989 : Int), 499999999999⟩, ⟨(15721981517987 : Int), 999999999999⟩, ⟨(6842299206239 : Int), 499999999999⟩, ⟨(3504814813897 : Int), 199999999999⟩])) (
      .leaf 0 (.k2t 0 [⟨(8081447305451 : Int), 499999999999⟩, ⟨(16162894610911 : Int), 999999999999⟩, ⟨(7033105922799 : Int), 499999999999⟩, ⟨(18017214233097 : Int), 999999999999⟩]))) (
     .leaf 0 (.k2t 0 [⟨(16476884221653 : Int), 999999999999⟩, ⟨(8238442110831 : Int), 499999999999⟩, ⟨(3487039605859 : Int), 249999999999⟩, ⟨(18666127180071 : Int), 999999999999⟩])))
-private theorem fhb_out_s1_h31 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b31 fhb_out_s1_t31 = true := by decide +kernel
+private theorem fhb_out_s1_h31 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b31 fhb_out_s1_t31 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b32 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t32 : FhbM0Tree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ fhb_out_s1_t30 fhb_out_s1_t31
-private theorem fhb_out_s1_h32 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h32 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b32 fhb_out_s1_t32 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b30 fhb_out_s1_b31 (by decide +kernel) fhb_out_s1_h30 fhb_out_s1_h31
@@ -368,7 +368,7 @@ private noncomputable def fhb_out_s1_t33 : FhbM0Tree :=
      .leaf 0 (.k2t 0 [⟨(15459110110129 : Int), 999999999999⟩, ⟨(7729555055069 : Int), 499999999999⟩, ⟨(13235806585667 : Int), 999999999999⟩, ⟨(17400620529777 : Int), 999999999999⟩])) (
      .leaf 0 (.k2t 0 [⟨(488718398427 : Int), 31249999999⟩, ⟨(15638988749673 : Int), 999999999999⟩, ⟨(3329770180399 : Int), 249999999999⟩, ⟨(17656670891087 : Int), 999999999999⟩]))) (
     .leaf 0 (.k2t 0 [⟨(202033044571 : Int), 12499999999⟩, ⟨(16162643565689 : Int), 999999999999⟩, ⟨(13547633844031 : Int), 999999999999⟩, ⟨(2301235100749 : Int), 124999999999⟩])))
-private theorem fhb_out_s1_h33 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b33 fhb_out_s1_t33 = true := by decide +kernel
+private theorem fhb_out_s1_h33 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b33 fhb_out_s1_t33 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b34 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t34 : FhbM0Tree :=
   .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -378,18 +378,18 @@ private noncomputable def fhb_out_s1_t34 : FhbM0Tree :=
    .bisect 1 ⟨(52897 : Int), 24999⟩ (
     .leaf 0 (.k2t 0 [⟨(1040959227827 : Int), 62499999999⟩, ⟨(16655347645241 : Int), 999999999999⟩, ⟨(14113347052277 : Int), 999999999999⟩, ⟨(471443690533 : Int), 24999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(8631526880547 : Int), 499999999999⟩, ⟨(17263053761103 : Int), 999999999999⟩, ⟨(7342662403971 : Int), 499999999999⟩, ⟨(9751503545639 : Int), 499999999999⟩])))
-private theorem fhb_out_s1_h34 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b34 fhb_out_s1_t34 = true := by decide +kernel
+private theorem fhb_out_s1_h34 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b34 fhb_out_s1_t34 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b35 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t35 : FhbM0Tree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ fhb_out_s1_t33 fhb_out_s1_t34
-private theorem fhb_out_s1_h35 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h35 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b35 fhb_out_s1_t35 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b33 fhb_out_s1_b34 (by decide +kernel) fhb_out_s1_h33 fhb_out_s1_h34
 private noncomputable def fhb_out_s1_b36 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t36 : FhbM0Tree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ fhb_out_s1_t32 fhb_out_s1_t35
-private theorem fhb_out_s1_h36 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h36 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b36 fhb_out_s1_t36 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b32 fhb_out_s1_b35 (by decide +kernel) fhb_out_s1_h32 fhb_out_s1_h35
@@ -410,7 +410,7 @@ private noncomputable def fhb_out_s1_t37 : FhbM0Tree :=
     .bisect 5 ⟨(58691 : Int), 24999⟩ (
      .leaf 1 (.k2t 0 [⟨(648025738757 : Int), 39999999999⟩, ⟨(8100321734467 : Int), 499999999999⟩, ⟨(2798486157391 : Int), 199999999999⟩, ⟨(9071019489107 : Int), 499999999999⟩])) (
      .leaf 1 (.k2t 0 [⟨(1033517190519 : Int), 62499999999⟩, ⟨(16536275048313 : Int), 999999999999⟩, ⟨(1430955101883 : Int), 99999999999⟩, ⟨(18496852018281 : Int), 999999999999⟩]))))
-private theorem fhb_out_s1_h37 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b37 fhb_out_s1_t37 = true := by decide +kernel
+private theorem fhb_out_s1_h37 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b37 fhb_out_s1_t37 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b38 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t38 : FhbM0Tree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
@@ -418,7 +418,7 @@ private noncomputable def fhb_out_s1_t38 : FhbM0Tree :=
     .leaf 1 (.k2t 0 [⟨(15875931861089 : Int), 999999999999⟩, ⟨(7937965930549 : Int), 499999999999⟩, ⟨(14130933958753 : Int), 999999999999⟩, ⟨(8723633565917 : Int), 499999999999⟩])) (
     .leaf 1 (.k2t 0 [⟨(8177748833719 : Int), 499999999999⟩, ⟨(16355497667447 : Int), 999999999999⟩, ⟨(14561551075713 : Int), 999999999999⟩, ⟨(8985625161457 : Int), 499999999999⟩]))) (
    .leaf 1 (.k2t 0 [⟨(257449175081 : Int), 15624999999⟩, ⟨(16476747205193 : Int), 999999999999⟩, ⟨(14269517861523 : Int), 999999999999⟩, ⟨(3684276085893 : Int), 199999999999⟩]))
-private theorem fhb_out_s1_h38 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b38 fhb_out_s1_t38 = true := by decide +kernel
+private theorem fhb_out_s1_h38 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b38 fhb_out_s1_t38 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b39 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩⟩
 private noncomputable def fhb_out_s1_t39 : FhbM0Tree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
@@ -434,24 +434,24 @@ private noncomputable def fhb_out_s1_t39 : FhbM0Tree :=
    .bisect 4 ⟨(120279 : Int), 49999⟩ (
     .leaf 1 (.k2t 0 [⟨(8346609312789 : Int), 499999999999⟩, ⟨(16693218625587 : Int), 999999999999⟩, ⟨(7530118111657 : Int), 499999999999⟩, ⟨(18180109489797 : Int), 999999999999⟩])) (
     .leaf 1 (.k2t 0 [⟨(16897558299719 : Int), 999999999999⟩, ⟨(1056097393733 : Int), 62499999999⟩, ⟨(15250730524741 : Int), 999999999999⟩, ⟨(18397558844773 : Int), 999999999999⟩])))
-private theorem fhb_out_s1_h39 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b39 fhb_out_s1_t39 = true := by decide +kernel
+private theorem fhb_out_s1_h39 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b39 fhb_out_s1_t39 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b40 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t40 : FhbM0Tree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
    .leaf 1 (.quad 0 [⟨(1041087023451 : Int), 62499999999⟩, ⟨(666295695009 : Int), 39999999999⟩, ⟨(7452599782057 : Int), 499999999999⟩, ⟨(18242052171783 : Int), 999999999999⟩])) (
    .leaf 1 (.k2t 0 [⟨(1720384184859 : Int), 99999999999⟩, ⟨(17203841848599 : Int), 999999999999⟩, ⟨(7703072565071 : Int), 499999999999⟩, ⟨(1176918382319 : Int), 62499999999⟩]))
-private theorem fhb_out_s1_h40 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b40 fhb_out_s1_t40 = true := by decide +kernel
+private theorem fhb_out_s1_h40 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b40 fhb_out_s1_t40 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b41 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t41 : FhbM0Tree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ fhb_out_s1_t39 fhb_out_s1_t40
-private theorem fhb_out_s1_h41 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h41 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b41 fhb_out_s1_t41 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b39 fhb_out_s1_b40 (by decide +kernel) fhb_out_s1_h39 fhb_out_s1_h40
 private noncomputable def fhb_out_s1_b42 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t42 : FhbM0Tree :=
   .bisect 4 ⟨(58691 : Int), 24999⟩ fhb_out_s1_t38 fhb_out_s1_t41
-private theorem fhb_out_s1_h42 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h42 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b42 fhb_out_s1_t42 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b38 fhb_out_s1_b41 (by decide +kernel) fhb_out_s1_h38 fhb_out_s1_h41
@@ -470,18 +470,18 @@ private noncomputable def fhb_out_s1_t43 : FhbM0Tree :=
     .bisect 3 ⟨(52897 : Int), 24999⟩ (
      .leaf 1 (.k2t 0 [⟨(689441723799 : Int), 39999999999⟩, ⟨(2154505386873 : Int), 124999999999⟩, ⟨(7724656749547 : Int), 499999999999⟩, ⟨(18854205778837 : Int), 999999999999⟩])) (
      .leaf 0 (.k2t 0 [⟨(712379600849 : Int), 39999999999⟩, ⟨(8904745010617 : Int), 499999999999⟩, ⟨(15982330390599 : Int), 999999999999⟩, ⟨(2433236607761 : Int), 124999999999⟩]))))
-private theorem fhb_out_s1_h43 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b43 fhb_out_s1_t43 = true := by decide +kernel
+private theorem fhb_out_s1_h43 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b43 fhb_out_s1_t43 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b44 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t44 : FhbM0Tree :=
   .bisect 1 ⟨(52897 : Int), 24999⟩ fhb_out_s1_t42 fhb_out_s1_t43
-private theorem fhb_out_s1_h44 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h44 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b44 fhb_out_s1_t44 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b42 fhb_out_s1_b43 (by decide +kernel) fhb_out_s1_h42 fhb_out_s1_h43
 private noncomputable def fhb_out_s1_b45 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t45 : FhbM0Tree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ fhb_out_s1_t37 fhb_out_s1_t44
-private theorem fhb_out_s1_h45 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h45 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b45 fhb_out_s1_t45 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b37 fhb_out_s1_b44 (by decide +kernel) fhb_out_s1_h37 fhb_out_s1_h44
@@ -498,7 +498,7 @@ private noncomputable def fhb_out_s1_t46 : FhbM0Tree :=
    .bisect 4 ⟨(52897 : Int), 24999⟩ (
     .leaf 1 (.k2t 0 [⟨(4144140356661 : Int), 249999999999⟩, ⟨(16576561426653 : Int), 999999999999⟩, ⟨(13919595633993 : Int), 999999999999⟩, ⟨(9431458461567 : Int), 499999999999⟩])) (
     .leaf 1 (.k2t 0 [⟨(4301873749393 : Int), 249999999999⟩, ⟨(17207494997581 : Int), 999999999999⟩, ⟨(7268850595793 : Int), 499999999999⟩, ⟨(9757702242939 : Int), 499999999999⟩])))
-private theorem fhb_out_s1_h46 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b46 fhb_out_s1_t46 = true := by decide +kernel
+private theorem fhb_out_s1_h46 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b46 fhb_out_s1_t46 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b47 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t47 : FhbM0Tree :=
   .bisect 2 ⟨(58691 : Int), 24999⟩ (
@@ -516,25 +516,25 @@ private noncomputable def fhb_out_s1_t47 : FhbM0Tree :=
     .bisect 1 ⟨(52897 : Int), 24999⟩ (
      .leaf 0 (.k2t 0 [⟨(17779300553979 : Int), 999999999999⟩, ⟨(4444825138497 : Int), 249999999999⟩, ⟨(15512259864327 : Int), 999999999999⟩, ⟨(3957660168733 : Int), 199999999999⟩])) (
      .leaf 0 (.k2t 0 [⟨(3690012348653 : Int), 199999999999⟩, ⟨(9225030871637 : Int), 499999999999⟩, ⟨(1616412927063 : Int), 99999999999⟩, ⟨(20482443252291 : Int), 999999999999⟩]))))
-private theorem fhb_out_s1_h47 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b47 fhb_out_s1_t47 = true := by decide +kernel
+private theorem fhb_out_s1_h47 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b47 fhb_out_s1_t47 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b48 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t48 : FhbM0Tree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ fhb_out_s1_t46 fhb_out_s1_t47
-private theorem fhb_out_s1_h48 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h48 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b48 fhb_out_s1_t48 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b46 fhb_out_s1_b47 (by decide +kernel) fhb_out_s1_h46 fhb_out_s1_h47
 private noncomputable def fhb_out_s1_b49 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t49 : FhbM0Tree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ fhb_out_s1_t45 fhb_out_s1_t48
-private theorem fhb_out_s1_h49 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h49 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b49 fhb_out_s1_t49 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b45 fhb_out_s1_b48 (by decide +kernel) fhb_out_s1_h45 fhb_out_s1_h48
 private noncomputable def fhb_out_s1_b50 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t50 : FhbM0Tree :=
   .bisect 2 ⟨(27897 : Int), 12499⟩ fhb_out_s1_t36 fhb_out_s1_t49
-private theorem fhb_out_s1_h50 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h50 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b50 fhb_out_s1_t50 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_out_s1_b36 fhb_out_s1_b49 (by decide +kernel) fhb_out_s1_h36 fhb_out_s1_h49
@@ -549,7 +549,7 @@ private noncomputable def fhb_out_s1_t51 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(801166113523 : Int), 49999999999⟩, ⟨(16023322270469 : Int), 999999999999⟩, ⟨(6689543996617 : Int), 499999999999⟩, ⟨(18289169408033 : Int), 999999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(2078758063051 : Int), 124999999999⟩, ⟨(16630064504417 : Int), 999999999999⟩, ⟨(1398024220717 : Int), 99999999999⟩, ⟨(9456094842359 : Int), 499999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(215600472507 : Int), 12499999999⟩, ⟨(17248037800569 : Int), 999999999999⟩, ⟨(91046827831 : Int), 6249999999⟩, ⟨(19564707500303 : Int), 999999999999⟩])))
-private theorem fhb_out_s1_h51 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b51 fhb_out_s1_t51 = true := by decide +kernel
+private theorem fhb_out_s1_h51 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b51 fhb_out_s1_t51 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b52 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t52 : FhbM0Tree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -565,7 +565,7 @@ private noncomputable def fhb_out_s1_t52 : FhbM0Tree :=
     .bisect 1 ⟨(58691 : Int), 24999⟩ (
      .leaf 0 (.k2t 0 [⟨(17801178257407 : Int), 999999999999⟩, ⟨(2225147282177 : Int), 124999999999⟩, ⟨(7593506661187 : Int), 499999999999⟩, ⟨(20077811659899 : Int), 999999999999⟩])) (
      .leaf 0 (.k2t 0 [⟨(1141456063839 : Int), 62499999999⟩, ⟨(18263297021433 : Int), 999999999999⟩, ⟨(15606751930451 : Int), 999999999999⟩, ⟨(2572466382091 : Int), 124999999999⟩]))))
-private theorem fhb_out_s1_h52 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b52 fhb_out_s1_t52 = true := by decide +kernel
+private theorem fhb_out_s1_h52 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b52 fhb_out_s1_t52 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b53 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t53 : FhbM0Tree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -585,21 +585,21 @@ private noncomputable def fhb_out_s1_t53 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(3672409384847 : Int), 199999999999⟩, ⟨(4590511731061 : Int), 249999999999⟩, ⟨(625062368987 : Int), 39999999999⟩, ⟨(20739821149029 : Int), 999999999999⟩])) (
     .rad2Gt2) (
     .rad2Gt2))
-private theorem fhb_out_s1_h53 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b53 fhb_out_s1_t53 = true := by decide +kernel
+private theorem fhb_out_s1_h53 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b53 fhb_out_s1_t53 = true := by decide +kernel
 private noncomputable def fhb_out_s1_b54 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def fhb_out_s1_t54 : FhbM0Tree :=
   .z2Split .p24 fhb_out_s1_t51 fhb_out_s1_t52 fhb_out_s1_t53
-private theorem fhb_out_s1_h54 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int),
+private theorem fhb_out_s1_h54 : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b54 fhb_out_s1_t54 = true :=
 
   checkFhbM0TreeAnalytic56_z2Split_eq fhb_out_s1_b51 fhb_out_s1_b52 fhb_out_s1_b53 (by decide +kernel) fhb_out_s1_h51 fhb_out_s1_h52 fhb_out_s1_h53
 /-- Six-coordinate rational domain for upstream entry `fhb_out_s1_box`. -/
-@[expose] noncomputable def fhb_out_s1_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+@[expose] noncomputable def fhbOutS1Box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_out_s1_tree`. -/
-noncomputable def fhb_out_s1_tree : FhbM0Tree :=
+noncomputable def fhbOutS1Tree : FhbM0Tree :=
   .z2Split .p15 fhb_out_s1_t29 fhb_out_s1_t50 fhb_out_s1_t54
-theorem fhb_out_s1_ok : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_box fhb_out_s1_tree = true :=
+theorem fhb_out_s1_ok : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .z2_15_24 fhbOutS1Box fhbOutS1Tree = true :=
 
   checkFhbM0TreeAnalytic56_z2Split_eq fhb_out_s1_b29 fhb_out_s1_b50 fhb_out_s1_b54 (by decide +kernel) fhb_out_s1_h29 fhb_out_s1_h50 fhb_out_s1_h54
 
@@ -618,7 +618,7 @@ private noncomputable def m54_out_s2_t0 : FhbM0Tree :=
     .bisect 4 ⟨(58691 : Int), 24999⟩ (
      .leaf 0 (.k2t 0 [⟨(15936409518913 : Int), 999999999999⟩, ⟨(7968204759461 : Int), 499999999999⟩, ⟨(565905342939 : Int), 39999999999⟩, ⟨(17543738512073 : Int), 999999999999⟩])) (
      .leaf 0 (.k2t 0 [⟨(102881674749 : Int), 6249999999⟩, ⟨(16461067959849 : Int), 999999999999⟩, ⟨(2941076534357 : Int), 199999999999⟩, ⟨(2255843928949 : Int), 124999999999⟩]))))
-private theorem m54_out_s2_h0 : checkFhbM0TreeAnalytic56 m54_out_s2_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .id m54_out_s2_b0 m54_out_s2_t0 = true := by decide +kernel
+private theorem m54_out_s2_h0 : checkFhbM0TreeAnalytic56 m54OutS2Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .id m54_out_s2_b0 m54_out_s2_t0 = true := by decide +kernel
 private noncomputable def m54_out_s2_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def m54_out_s2_t1 : FhbM0Tree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
@@ -630,24 +630,24 @@ private noncomputable def m54_out_s2_t1 : FhbM0Tree :=
      .leaf 0 (.k2t 0 [⟨(7958860925499 : Int), 499999999999⟩, ⟨(15917721851007 : Int), 999999999999⟩, ⟨(14167135382077 : Int), 999999999999⟩, ⟨(17493999340279 : Int), 999999999999⟩])) (
      .leaf 0 (.k2t 0 [⟨(8202212521497 : Int), 499999999999⟩, ⟨(16404425043003 : Int), 999999999999⟩, ⟨(918524169851 : Int), 62499999999⟩, ⟨(1121916850593 : Int), 62499999999⟩]))) (
     .leaf 0 (.k2t 0 [⟨(17373914168603 : Int), 999999999999⟩, ⟨(4343478542153 : Int), 249999999999⟩, ⟨(7668441842413 : Int), 499999999999⟩, ⟨(74984310891 : Int), 3906249999⟩])))
-private theorem m54_out_s2_h1 : checkFhbM0TreeAnalytic56 m54_out_s2_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .id m54_out_s2_b1 m54_out_s2_t1 = true := by decide +kernel
+private theorem m54_out_s2_h1 : checkFhbM0TreeAnalytic56 m54OutS2Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .id m54_out_s2_b1 m54_out_s2_t1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m54_out_s2_box`. -/
-@[expose] noncomputable def m54_out_s2_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+@[expose] noncomputable def m54OutS2Box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_out_s2_tree`. -/
-noncomputable def m54_out_s2_tree : FhbM0Tree :=
+noncomputable def m54OutS2Tree : FhbM0Tree :=
   .bisect 1 ⟨(27897 : Int), 12499⟩ m54_out_s2_t0 m54_out_s2_t1
-theorem m54_out_s2_ok : checkFhbM0TreeAnalytic56 m54_out_s2_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .id m54_out_s2_box m54_out_s2_tree = true :=
+theorem m54_out_s2_ok : checkFhbM0TreeAnalytic56 m54OutS2Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .id m54OutS2Box m54OutS2Tree = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq m54_out_s2_b0 m54_out_s2_b1 (by decide +kernel) m54_out_s2_h0 m54_out_s2_h1
 
 /-- Six-coordinate rational domain for upstream entry `m54_in_s2_box`. -/
-@[expose] noncomputable def m54_in_s2_box : CBox6 := ⟨vec6 ⟨(521 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(521 : Int), 199⟩ ⟨(421 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(421 : Int), 199⟩⟩
+@[expose] noncomputable def m54InS2Box : CBox6 := ⟨vec6 ⟨(521 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(521 : Int), 199⟩ ⟨(421 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(421 : Int), 199⟩⟩
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_in_s2_tree`. -/
-noncomputable def m54_in_s2_tree : FhbM0Tree :=
+noncomputable def m54InS2Tree : FhbM0Tree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .leaf 0 (.k2t 0 [⟨(800545540223 : Int), 62499999999⟩, ⟨(12808728643569 : Int), 999999999999⟩, ⟨(10999851577017 : Int), 999999999999⟩, ⟨(7196011468389 : Int), 499999999999⟩])) (
    .leaf 0 (.k2t 0 [⟨(7079498718031 : Int), 499999999999⟩, ⟨(14158997436071 : Int), 999999999999⟩, ⟨(252640225663 : Int), 19999999999⟩, ⟨(15536624721331 : Int), 999999999999⟩]))
-theorem m54_in_s2_ok : checkFhbM0TreeAnalytic56 m54_in_s2_dags true (some ⟨(6627 : Int), 2499⟩) none .id m54_in_s2_box m54_in_s2_tree = true := by decide +kernel
+theorem m54_in_s2_ok : checkFhbM0TreeAnalytic56 m54InS2Dags true (some ⟨(6627 : Int), 2499⟩) none .id m54InS2Box m54InS2Tree = true := by decide +kernel
 
-end Kepler.Nli.RestCompact.Shards.FhbM0_S01
+end Kepler.Nli.RestCompact.Shards.FhbM0S01

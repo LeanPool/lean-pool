@@ -32,7 +32,7 @@ open scoped Matrix
 
 /-- HOL `gamma2_x_div_azim_v2` (TSKAJXY3.hl:2065-2068, the file's single
 `new_definition`; placed here because `GRKIBMP_concl` below mentions it). -/
-noncomputable def gamma2_x_div_azim_v2 (m x : ℝ) : ℝ :=
+noncomputable def gamma2DivAzimuthAtSquaredLength (m x : ℝ) : ℝ :=
   (8 - x) * Real.sqrt x / 24 -
     (2 * (2 * mm1 / Real.pi) * (1 - Real.sqrt x / Real.sqrt 8) -
       (8 * mm2 / Real.pi) * m * lfun (Real.sqrt x / 2))
@@ -45,7 +45,7 @@ noncomputable def gamma2_x_div_azim_v2 (m x : ℝ) : ℝ :=
 HOL `eta_y` (sphere.hl:131-135): `eta_x` at squared lengths, i.e.
 `sqrt(x1*x2*x3/ups_x …)` (True Entity = `IneqClosureDefs.etaY`, Single Source).
 -/
-noncomputable def eta_y (y4 y5 y6 : ℝ) : ℝ := etaY y4 y5 y6
+noncomputable def etaAtEdgeLengths (y4 y5 y6 : ℝ) : ℝ := etaY y4 y5 y6
 
 /-- HOL `h0cut` (Merge_ineq.hl).  Reconstruction: the unique `if`-body
 with `lmfun x = h0cut (2 * x) * lfun x` (the upstream `lmfun_h0cut` used
@@ -80,11 +80,11 @@ noncomputable def eulerAX (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
 /-- HOL `gamma2_x1_div_a_v2` (nonlin_def.hl:346-347):
 `promote1_to_6 (gamma2_x_div_azim_v2 m)`, the six-variable lift. -/
 noncomputable def gamma2x1DivAV2 (m : ℝ) : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
-  fun x1 _x2 _x3 _x4 _x5 _x6 => gamma2_x_div_azim_v2 m x1
+  fun x1 _x2 _x3 _x4 _x5 _x6 => gamma2DivAzimuthAtSquaredLength m x1
 
 /-- HOL ineq entry `QZECFIC wt0` (ineq.hl:1372).  Box
 [1,1]³×[2.01,2hmin]×[2,2hmin]². -/
-def bank_QZECFICwt0 : Prop :=
+def bankQZECFICwt0 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 1 ≤ y1 → y1 ≤ 1 → 1 ≤ y2 → y2 ≤ 1 → 1 ≤ y3 → y3 ≤ 1 →
     2.01 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
     2 ≤ y6 → y6 ≤ 2 * hminus →
@@ -92,53 +92,53 @@ def bank_QZECFICwt0 : Prop :=
 
 /-- HOL ineq entry `QZECFIC wt0 corner` (ineq.hl:1389).  Box
 [1,1]³×[2,2.01]³. -/
-def bank_QZECFICwt0corner : Prop :=
+def bankQZECFICwt0corner : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 1 ≤ y1 → y1 ≤ 1 → 1 ≤ y2 → y2 ≤ 1 → 1 ≤ y3 → y3 ≤ 1 →
     2 ≤ y4 → y4 ≤ 2.01 → 2 ≤ y5 → y5 ≤ 2.01 → 2 ≤ y6 → y6 ≤ 2.01 →
     0 ≤ yOfX (gamma3fXDivSqrtdelta 1 1 1) y1 y2 y3 y4 y5 y6
 
 /-- HOL ineq entry `QZECFIC wt0 sqrt8` (ineq.hl:1406).  Box
 [1,1]³×[2hplus,√8]×[2,2hmin]×[2,2hmin]. -/
-def bank_QZECFICwt0sqrt8 : Prop :=
+def bankQZECFICwt0sqrt8 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 1 ≤ y1 → y1 ≤ 1 → 1 ≤ y2 → y2 ≤ 1 → 1 ≤ y3 → y3 ≤ 1 →
     2 * hplus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
     2 ≤ y6 → y6 ≤ 2 * hminus →
     0 < yOfX (gamma3fXDivSqrtdelta 0 1 1) y1 y2 y3 y4 y5 y6 ∨
-      eta_y y4 y5 y6 ^ 2 > 2
+      etaAtEdgeLengths y4 y5 y6 ^ 2 > 2
 
 /-- HOL ineq entry `QZECFIC wt1` (ineq.hl:1425).  Box
 [√2,√2]³×[2hmin,2hplus]×[2,2hmin]×[2,2hmin]. -/
-def bank_QZECFICwt1 : Prop :=
+def bankQZECFICwt1 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, Real.sqrt 2 ≤ y1 → y1 ≤ Real.sqrt 2 →
     Real.sqrt 2 ≤ y2 → y2 ≤ Real.sqrt 2 → Real.sqrt 2 ≤ y3 → y3 ≤ Real.sqrt 2 →
     2 * hminus ≤ y4 → y4 ≤ 2 * hplus → 2 ≤ y5 → y5 ≤ 2 * hminus →
     2 ≤ y6 → y6 ≤ 2 * hminus →
     yOfX (gamma3fXDivSqrtdelta (h0cut y4) 1 1) y1 y2 y3 y4 y5 y6 >
         0.008 * yOfX dih4XDivSqrtdeltaPosbranch y1 y2 y3 y4 y5 y6 ∨
-      eta_y y4 y5 y6 ^ 2 > 2
+      etaAtEdgeLengths y4 y5 y6 ^ 2 > 2
 
 /-- HOL ineq entry `QZECFIC wt2 A` (ineq.hl:1443).  Box
 [√2,√2]³×[2hmin,√8]×[2hmin,√8]×[2,2hmin]. -/
-def bank_QZECFICwt2A : Prop :=
+def bankQZECFICwt2A : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, Real.sqrt 2 ≤ y1 → y1 ≤ Real.sqrt 2 →
     Real.sqrt 2 ≤ y2 → y2 ≤ Real.sqrt 2 → Real.sqrt 2 ≤ y3 → y3 ≤ Real.sqrt 2 →
     2 * hminus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 * hminus ≤ y5 → y5 ≤ Real.sqrt 8 →
     2 ≤ y6 → y6 ≤ 2 * hminus →
     yOfX (gamma3fXDivSqrtdelta (h0cut y4) (h0cut y5) 1) y1 y2 y3 y4 y5 y6 / 2 >
         0.008 * yOfX dih4XDivSqrtdeltaPosbranch y1 y2 y3 y4 y5 y6 ∨
-      eta_y y4 y5 y6 ^ 2 > 2
+      etaAtEdgeLengths y4 y5 y6 ^ 2 > 2
 
 /-- HOL ineq entry `CIHTIUM` (ineq.hl:1462).  Box [1,1]³×[2hmin,√8]³. -/
-def bank_CIHTIUM : Prop :=
+def bankCIHTIUM : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 1 ≤ y1 → y1 ≤ 1 → 1 ≤ y2 → y2 ≤ 1 → 1 ≤ y3 → y3 ≤ 1 →
     2 * hminus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 * hminus ≤ y5 → y5 ≤ Real.sqrt 8 →
     2 * hminus ≤ y6 → y6 ≤ Real.sqrt 8 →
-    eta_y y4 y5 y6 ^ 2 > 2
+    etaAtEdgeLengths y4 y5 y6 ^ 2 > 2
 
 /-- HOL ineq entry `TSKAJXY-GXSABWC DIV` (ineq.hl:359).  x-space entry
 (variables are squared lengths).  Box
 [2.8²,8]×[4,2.01²]×[4,2.01²]×[2.8²,8]×[4,2.01²]×[4,2.01²]. -/
-def bank_TSKAJXYGXSA : Prop :=
+def bankTSKAJXYGXSA : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ, (2.8 : ℝ) ^ 2 ≤ x1 → x1 ≤ 8 →
     4 ≤ x2 → x2 ≤ 2.01 ^ 2 → 4 ≤ x3 → x3 ≤ 2.01 ^ 2 →
     (2.8 : ℝ) ^ 2 ≤ x4 → x4 ≤ 8 → 4 ≤ x5 → x5 ≤ 2.01 ^ 2 →
@@ -161,7 +161,7 @@ def bank_TSKAJXYGXSA : Prop :=
 
 /-- HOL ineq entry `TSKAJXY-delta_x4` (ineq.hl:341).  x-space entry.  Box
 [4,2.01²]×[4,2.01²]×[2.8²,8]×[4,2.01²]×[4,2.01²]×[2.8²,8]. -/
-def bank_TSKAJXYdx4 : Prop :=
+def bankTSKAJXYdx4 : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ, 4 ≤ x1 → x1 ≤ 2.01 ^ 2 → 4 ≤ x2 → x2 ≤ 2.01 ^ 2 →
     (2.8 : ℝ) ^ 2 ≤ x3 → x3 ≤ 8 → 4 ≤ x4 → x4 ≤ 2.01 ^ 2 →
     4 ≤ x5 → x5 ≤ 2.01 ^ 2 → (2.8 : ℝ) ^ 2 ≤ x6 → x6 ≤ 8 →
@@ -169,7 +169,7 @@ def bank_TSKAJXYdx4 : Prop :=
 
 /-- HOL ineq entry `TSKAJXY-eulerA` (ineq.hl:324).  x-space entry.  Box
 [2.8²,8]×[4,2.01²]×[4,2.01²]×[2.8²,8]×[4,2.01²]×[4,2.01²]. -/
-def bank_TSKAJXYeulerA : Prop :=
+def bankTSKAJXYeulerA : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ, (2.8 : ℝ) ^ 2 ≤ x1 → x1 ≤ 8 →
     4 ≤ x2 → x2 ≤ 2.01 ^ 2 → 4 ≤ x3 → x3 ≤ 2.01 ^ 2 →
     (2.8 : ℝ) ^ 2 ≤ x4 → x4 ≤ 8 → 4 ≤ x5 → x5 ≤ 2.01 ^ 2 →
@@ -178,7 +178,7 @@ def bank_TSKAJXYeulerA : Prop :=
 
 /-- HOL ineq entry `TSKAJXY-XLLIPLS` (ineq.hl:304).  Box
 [2hplus,√8]×[2,2.01]×[2,2.01]×[2hplus,2.8]×[2,2.01]×[2,2.01]. -/
-def bank_TSKAJXYXLLIPLS : Prop :=
+def bankTSKAJXYXLLIPLS : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hplus ≤ y1 → y1 ≤ Real.sqrt 8 →
     2 ≤ y2 → y2 ≤ 2.01 → 2 ≤ y3 → y3 ≤ 2.01 →
     2 * hplus ≤ y4 → y4 ≤ 2.8 → 2 ≤ y5 → y5 ≤ 2.01 → 2 ≤ y6 → y6 ≤ 2.01 →
@@ -186,7 +186,7 @@ def bank_TSKAJXYXLLIPLS : Prop :=
 
 /-- HOL ineq entry `TSKAJXY-WKGUESB sym` (ineq.hl:281).  Box
 [2hplus,√8]×[2.01,2hmin]×[2,2hmin]×[2hplus,√8]×[2,2hmin]×[2,2hmin]. -/
-def bank_TSKAJXYWKGUESBsym : Prop :=
+def bankTSKAJXYWKGUESBsym : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hplus ≤ y1 → y1 ≤ Real.sqrt 8 →
     2.01 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 * hplus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -196,7 +196,7 @@ def bank_TSKAJXYWKGUESBsym : Prop :=
 
 /-- HOL ineq entry `TSKAJXY-IYOUOBF sharp v2` (ineq.hl:242).  Box
 [2hplus,√8]×[2,2.001]×[2,2.001]×[2,2hmin]×[2,2.001]×[2,2.001]. -/
-def bank_TSKAJXYIYOUOBFsharpv2 : Prop :=
+def bankTSKAJXYIYOUOBFsharpv2 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hplus ≤ y1 → y1 ≤ Real.sqrt 8 →
     2 ≤ y2 → y2 ≤ 2.001 → 2 ≤ y3 → y3 ≤ 2.001 → 2 ≤ y4 → y4 ≤ 2 * hminus →
     2 ≤ y5 → y5 ≤ 2.001 → 2 ≤ y6 → y6 ≤ 2.001 →
@@ -204,7 +204,7 @@ def bank_TSKAJXYIYOUOBFsharpv2 : Prop :=
 
 /-- HOL ineq entry `TSKAJXY-IYOUOBF sym` (ineq.hl:223).  Box
 [2hplus,√8]×[2.001,2hmin]×[2,2hmin]×[2,2hmin]×[2,2hmin]×[2,2hmin]. -/
-def bank_TSKAJXYIYOUOBFsym : Prop :=
+def bankTSKAJXYIYOUOBFsym : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hplus ≤ y1 → y1 ≤ Real.sqrt 8 →
     2.001 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -213,7 +213,7 @@ def bank_TSKAJXYIYOUOBFsym : Prop :=
 
 /-- HOL ineq entry `TSKAJXY-RIBCYXU sym` (ineq.hl:183).  Box
 [2.001,2hmin]×[2,2hmin]⁵. -/
-def bank_TSKAJXYRIBCYXUsym : Prop :=
+def bankTSKAJXYRIBCYXUsym : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2.001 ≤ y1 → y1 ≤ 2 * hminus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -224,7 +224,7 @@ def bank_TSKAJXYRIBCYXUsym : Prop :=
 
 /-- HOL ineq entry `TSKAJXY-RIBCYXU sharp` (ineq.hl:165).  Box
 [2,2.001]⁶. -/
-def bank_TSKAJXYRIBCYXUsharp : Prop :=
+def bankTSKAJXYRIBCYXUsharp : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 ≤ y1 → y1 ≤ 2.001 → 2 ≤ y2 → y2 ≤ 2.001 →
     2 ≤ y3 → y3 ≤ 2.001 → 2 ≤ y4 → y4 ≤ 2.001 → 2 ≤ y5 → y5 ≤ 2.001 →
     2 ≤ y6 → y6 ≤ 2.001 →
@@ -232,7 +232,7 @@ def bank_TSKAJXYRIBCYXUsharp : Prop :=
 
 /-- HOL ineq entry `TSKAJXY-TADIAMB` (ineq.hl:127).  Box
 [2hplus,√8]×[2hplus,√8]×[2,√8]⁴. -/
-def bank_TSKAJXYTADIAMB : Prop :=
+def bankTSKAJXYTADIAMB : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hplus ≤ y1 → y1 ≤ Real.sqrt 8 →
     2 * hplus ≤ y2 → y2 ≤ Real.sqrt 8 → 2 ≤ y3 → y3 ≤ Real.sqrt 8 →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ Real.sqrt 8 →
@@ -241,7 +241,7 @@ def bank_TSKAJXYTADIAMB : Prop :=
 
 /-- HOL ineq entry `GRKIBMP A V2` (ineq.hl:1520).  Box
 [2,2hplus]×[1,1]⁵. -/
-def bank_GRKIBMPAV2 : Prop :=
+def bankGRKIBMPAV2 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 ≤ y1 → y1 ≤ 2 * hplus → 1 ≤ y2 → y2 ≤ 1 →
     1 ≤ y3 → y3 ≤ 1 → 1 ≤ y4 → y4 ≤ 1 → 1 ≤ y5 → y5 ≤ 1 → 1 ≤ y6 → y6 ≤ 1 →
     0.008 < yOfX (gamma2x1DivAV2 (h0cut y1)) y1 y2 y3 y4 y5 y6
@@ -256,27 +256,27 @@ def bank_GRKIBMPAV2 : Prop :=
 
 /-- HOL ineq entry `GRKIBMP B V2` (ineq.hl:1537).  Box
 [2hplus,√8]×[1,1]⁵. -/
-def bank_GRKIBMPBV2 : Prop :=
+def bankGRKIBMPBV2 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hplus ≤ y1 → y1 ≤ Real.sqrt 8 →
     1 ≤ y2 → y2 ≤ 1 → 1 ≤ y3 → y3 ≤ 1 → 1 ≤ y4 → y4 ≤ 1 →
     1 ≤ y5 → y5 ≤ 1 → 1 ≤ y6 → y6 ≤ 1 →
     0 ≤ yOfX (gamma2x1DivAV2 0) y1 y2 y3 y4 y5 y6
 
 /-- HOL `cell3_hyp` (merge_ineq.hl:3490-3495). -/
-def cell3_bank : Prop :=
-  bank_QZECFICwt0 ∧ bank_QZECFICwt0corner ∧ bank_QZECFICwt0sqrt8 ∧
-    bank_QZECFICwt1 ∧ bank_QZECFICwt2A ∧ bank_CIHTIUM
+def cell3Bank : Prop :=
+  bankQZECFICwt0 ∧ bankQZECFICwt0corner ∧ bankQZECFICwt0sqrt8 ∧
+    bankQZECFICwt1 ∧ bankQZECFICwt2A ∧ bankCIHTIUM
 
 /-- HOL `tsk_hyp` (merge_ineq.hl:1370-1377, string order). -/
-def tsk_bank : Prop :=
-  bank_TSKAJXYGXSA ∧ bank_TSKAJXYIYOUOBFsharpv2 ∧ bank_TSKAJXYIYOUOBFsym ∧
-    bank_TSKAJXYRIBCYXUsharp ∧ bank_TSKAJXYRIBCYXUsym ∧ bank_TSKAJXYTADIAMB ∧
-    bank_TSKAJXYWKGUESBsym ∧ bank_TSKAJXYXLLIPLS ∧ bank_TSKAJXYdx4 ∧
-    bank_TSKAJXYeulerA
+def tskBank : Prop :=
+  bankTSKAJXYGXSA ∧ bankTSKAJXYIYOUOBFsharpv2 ∧ bankTSKAJXYIYOUOBFsym ∧
+    bankTSKAJXYRIBCYXUsharp ∧ bankTSKAJXYRIBCYXUsym ∧ bankTSKAJXYTADIAMB ∧
+    bankTSKAJXYWKGUESBsym ∧ bankTSKAJXYXLLIPLS ∧ bankTSKAJXYdx4 ∧
+    bankTSKAJXYeulerA
 
 /-- HOL bank entries `GRKIBMP A V2` ∧ `GRKIBMP B V2`
 (`add_hyp` order, merge_ineq.hl:3795). -/
-def grk_bank : Prop := bank_GRKIBMPAV2 ∧ bank_GRKIBMPBV2
+def grkBank : Prop := bankGRKIBMPAV2 ∧ bankGRKIBMPBV2
 
 /-! ## Remaining 62 Entries of the 81-Entry `packNonlinearNonOx3q1hIds` Registry
 
@@ -285,7 +285,7 @@ Explicit box-inequality definitions (40 literal entries from `ineq.hl` plus
 the 19-entry consumer slice of `pack_nonlinear_non_ox3q1h`. -/
 
 /-- HOL ineq entry `6096597438 b` (ineq.hl:1661).  Box [3,64]×[1,1]⁵. -/
-def bank_6096597438b : Prop :=
+def bank6096597438b : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ, 3 ≤ x1 → x1 ≤ 64 → 1 ≤ x2 → x2 ≤ 1 → 1 ≤ x3 → x3 ≤ 1 →
     1 ≤ x4 → x4 ≤ 1 → 1 ≤ x5 → x5 ≤ 1 → 1 ≤ x6 → x6 ≤ 1 →
     2 * Real.pi - 2 * asn797k x1 x2 x3 x4 x5 x6 >
@@ -294,12 +294,12 @@ def bank_6096597438b : Prop :=
 /--
 HOL ineq entry `6096597438 a` (ineq.hl:1650). Box [1] (single variant `h`).
 -/
-def bank_6096597438a : Prop :=
+def bank6096597438a : Prop :=
   ∀ h : ℝ, 1 ≤ h → h ≤ 1 → 0.591 - 0.0331 * 64 + 0.506 * lfun 1 + 1 < 0
 
 /-- HOL ineq entry `1965189142 a` (ineq.hl:1598).  Box
 [1.0,1.26]×[3,34]×[1,1]⁴. -/
-def bank_1965189142a : Prop :=
+def bank1965189142a : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ, 1 ≤ x1 → x1 ≤ 1.26 → 3 ≤ x2 → x2 ≤ 34 →
     1 ≤ x3 → x3 ≤ 1 → 1 ≤ x4 → x4 ≤ 1 → 1 ≤ x5 → x5 ≤ 1 → 1 ≤ x6 → x6 ≤ 1 →
     2 * Real.pi - 2 * asnFnhk x1 x2 x3 x4 x5 x6 >
@@ -310,22 +310,22 @@ HOL ineq entry `1965189142 34` (ineq.hl:1587).  Box [1.0,1.26]×[1,1]⁵.
 The G4 certificate is in the library (`Kepler.Interval.Cases.C1965189142x34`), glued to the
 still-to-work cable wave.
 -/
-def bank_1965189142x34 : Prop :=
+def bank1965189142x34 : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ, 1 ≤ x1 → x1 ≤ 1.26 → 1 ≤ x2 → x2 ≤ 1 →
     1 ≤ x3 → x3 ≤ 1 → 1 ≤ x4 → x4 ≤ 1 → 1 ≤ x5 → x5 ≤ 1 → 1 ≤ x6 → x6 ≤ 1 →
     0.591 - 0.0331 * 34 + 0.506 * lfunY1 x1 x2 x3 x4 x5 x6 < 0
 
 /-- HOL ineq entry `JSPEVYT` (ineq.hl:1495).  Box
 [1,1]³×[2hmin,√8]²×[2,√8]. -/
-def bank_JSPEVYT : Prop :=
+def bankJSPEVYT : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 1 ≤ y1 → y1 ≤ 1 → 1 ≤ y2 → y2 ≤ 1 → 1 ≤ y3 → y3 ≤ 1 →
     2 * hminus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 * hminus ≤ y5 → y5 ≤ Real.sqrt 8 →
     2 ≤ y6 → y6 ≤ Real.sqrt 8 →
-    eta_y y4 y5 y6 ^ 2 > 1.34 ^ 2
+    etaAtEdgeLengths y4 y5 y6 ^ 2 > 1.34 ^ 2
 
 /-- HOL ineq entry `IXPOTPA` (ineq.hl:1265).  Box
 [2hmin,2hplus]×[2,2hmin]²×[√8,4hmin]×[2,2hmin]². -/
-def bank_IXPOTPA : Prop :=
+def bankIXPOTPA : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     Real.sqrt 8 ≤ y4 → y4 ≤ 4 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -335,12 +335,12 @@ def bank_IXPOTPA : Prop :=
         3.07 * yOfX delta4SquaredX y1 y2 y3 y4 y5 y6 ∨
       4 * yOfX x1DeltaX y1 y2 y3 y4 y5 y6 >
         6.45 * yOfX delta4SquaredX y1 y2 y3 y4 y5 y6 ∨
-      eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2 ∨ eta_y y1 y3 y5 ^ 2 > 1.34 ^ 2 ∨
+      etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 ∨ etaAtEdgeLengths y1 y3 y5 ^ 2 > 1.34 ^ 2 ∨
       yOfX (gamma23Full8X (h0cut y1)) y1 y2 y3 y4 y5 y6 > 3 * 0.0057
 
 /-- HOL ineq entry `TXQTPVC` (ineq.hl:1241).  Box
 [2hmin,2hplus]×[2,2hmin]²×[2,√8]×[2,2hmin]². -/
-def bank_TXQTPVC : Prop :=
+def bankTXQTPVC : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -348,11 +348,11 @@ def bank_TXQTPVC : Prop :=
     yOfX (gamma23Full8X (h0cut y1)) y1 y2 y3 y4 y5 y6 > 3 * 0.0057 ∨
       yOfX rad2X y1 y2 y3 y4 y5 y6 < 2 ∨ dihY y1 y2 y3 y4 y5 y6 > 2.089 ∨
       dihY y1 y2 y3 y4 y5 y6 < 1.946 ∨
-      eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2 ∨ eta_y y1 y3 y5 ^ 2 > 1.34 ^ 2
+      etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 ∨ etaAtEdgeLengths y1 y3 y5 ^ 2 > 1.34 ^ 2
 
 /-- HOL ineq entry `PEMKWKU` (ineq.hl:1169).  Box
 [2hmin,2hplus]×[2,√8]×[2,2hmin]×[2,√8]×[2,2hmin]×[2,√8]. -/
-def bank_PEMKWU : Prop :=
+def bankPEMKWU : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ Real.sqrt 8 → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -360,12 +360,12 @@ def bank_PEMKWU : Prop :=
     yOfX (gamma23Keep135X (h0cut y1)) y1 y2 y3 y4 y5 y6 >
         aSpine5 + bSpine5 * dihY y1 y2 y3 y4 y5 y6 ∨
       yOfX rad2X y1 y2 y3 y4 y5 y6 < 2 ∨ dihY y1 y2 y3 y4 y5 y6 > 1.074 ∨
-      eta_y y1 y2 y6 ^ 2 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 ∨
-      eta_y y1 y3 y5 ^ 2 > 1.34 ^ 2
+      etaAtEdgeLengths y1 y2 y6 ^ 2 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 ∨
+      etaAtEdgeLengths y1 y3 y5 ^ 2 > 1.34 ^ 2
 
 /-- HOL ineq entry `TEWNSCJ` (ineq.hl:1146).  Box
 [2hmin,2hplus]×[2,2hmin]³×[2,√8]×[2,2hmin]². -/
-def bank_TEWNSCJ : Prop :=
+def bankTEWNSCJ : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -373,35 +373,35 @@ def bank_TEWNSCJ : Prop :=
     yOfX (gamma23Full8X (h0cut y1)) y1 y2 y3 y4 y5 y6 >
         aSpine5 + bSpine5 * dihY y1 y2 y3 y4 y5 y6 ∨
       yOfX rad2X y1 y2 y3 y4 y5 y6 < 2 ∨
-      eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2 ∨ eta_y y1 y3 y5 ^ 2 > 1.34 ^ 2
+      etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 ∨ etaAtEdgeLengths y1 y3 y5 ^ 2 > 1.34 ^ 2
 
 /-- HOL ineq entry `QITNPEA  5400790175 b` (ineq.hl:1121).  Box
 [2hmin,2hplus]×[2,2hmin]³×[2hmin,√8]×[2,2hmin]². -/
-def bank_QITNPEA5400790175b : Prop :=
+def bankQITNPEA5400790175b : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 * hminus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
     2 ≤ y6 → y6 ≤ 2 * hminus →
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + betaBumpLb +
         gamma3f y1 y2 y6 (Real.sqrt 2) lmfun > 0.0057 ∨
-      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2
+      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2
 
 /--
 HOL ineq entry `QITNPEA  5400790175 a` (ineq.hl:1103).
 -/
-def bank_QITNPEA5400790175a : Prop :=
+def bankQITNPEA5400790175a : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 * hminus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
     2 ≤ y6 → y6 ≤ 2 * hminus →
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + betaBumpLb > 0.0057 ∨
-      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2
+      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2
 
 /--
 HOL ineq entry `QITNPEA 3848804089` (ineq.hl:1059).  Box
 [2hmin, 2hplus] x [2,2hmin]5 (y4 limits [2,2hmin]).
 -/
-def bank_QITNPEA3848804089 : Prop :=
+def bankQITNPEA3848804089 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -412,7 +412,7 @@ def bank_QITNPEA3848804089 : Prop :=
 /--
 HOL ineq entry `QITNPEA 6206775865` (ineq.hl:1023).
 -/
-def bank_QITNPEA6206775865 : Prop :=
+def bankQITNPEA6206775865 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -422,7 +422,7 @@ def bank_QITNPEA6206775865 : Prop :=
 
 /-- HOL ineq entry `QITNPEA 5653753305` (ineq.hl:1004).  Box
 [2hmin,2hplus]×[2,2hmin]⁵. -/
-def bank_QITNPEA5653753305 : Prop :=
+def bankQITNPEA5653753305 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -434,7 +434,7 @@ def bank_QITNPEA5653753305 : Prop :=
 HOL ineq entry `BIXPCGW 9455898160` (ineq.hl:985).  Box
 [2hmin, 2hplus] x [2,2hmin] 5. HOL literally `-- #0.00569` (double negative = 0.00569).
 -/
-def bank_BIXPCGW9455898160 : Prop :=
+def bankBIXPCGW9455898160 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -443,7 +443,7 @@ def bank_BIXPCGW9455898160 : Prop :=
 
 /-- HOL ineq entry `FWGKMBZ` (ineq.hl:967).  Box
 [2hmin,2hplus]×[2,√8]⁵. -/
-def bank_FWGKMBZ : Prop :=
+def bankFWGKMBZ : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ Real.sqrt 8 → 2 ≤ y3 → y3 ≤ Real.sqrt 8 →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ Real.sqrt 8 →
@@ -452,40 +452,40 @@ def bank_FWGKMBZ : Prop :=
 
 /-- HOL ineq entry `FHBVYXZ b` (ineq.hl:942).  Box
 [2hmin,2hplus]×[2,2hmin]⁵. -/
-def bank_FHBVYXZb : Prop :=
+def bankFHBVYXZb : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
     2 ≤ y6 → y6 ≤ 2 * hminus →
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun +
         gamma3f y1 y2 y6 (Real.sqrt 2) lmfun > 0 ∨
-      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2
+      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2
 
 /--
 HOL ineq entry `FHBVYXZ a` (ineq.hl:914).
 -/
-def bank_FHBVYXZa : Prop :=
+def bankFHBVYXZa : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
     2 ≤ y6 → y6 ≤ 2 * hminus →
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun > 0 ∨
-      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2
+      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2
 
 /--
 HOL ineq entry `FHBVYXZv2 a` (ineq.hl:888).
 -/
-def bank_FHBVYXZv2a : Prop :=
+def bankFHBVYXZv2a : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 ≤ y4 → y4 ≤ 2 * hminus → 2 ≤ y5 → y5 ≤ 2 * hminus →
     2 ≤ y6 → y6 ≤ 2 * hminus →
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun > 0.0057 ∨
-      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ eta_y y1 y3 y5 ^ 2 < 1.34 ^ 2
+      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y3 y5 ^ 2 < 1.34 ^ 2
 
 /-- HOL ineq entry `QITNPEA 2134082733` (ineq.hl:864).  Box
 [2hmin,2hplus]×[2,2hmin]³×[2hmin,√8]×[2,2hmin]². -/
-def bank_QITNPEA2134082733 : Prop :=
+def bankQITNPEA2134082733 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 * hminus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -502,13 +502,13 @@ Parameterized over `i3 ∈ {1, 2}`, `i4 ∈ {0, 1, 2}` with box endpoints from
 /--
 The lower endpoints for template indices 0, 1, and 2 are `2`, `2 * hminus`, and `2 * hplus`.
 -/
-noncomputable def bank_QITNPEA1lo : ℕ → ℝ :=
+noncomputable def bankQITNPEA1lo : ℕ → ℝ :=
   fun i => if i = 0 then 2 else if i = 1 then 2 * hminus else 2 * hplus
 
 /--
 The upper endpoints for template indices 0, 1, and 2 are `2 * hminus`, `2 * hplus`, and `√8`.
 -/
-noncomputable def bank_QITNPEA1hi : ℕ → ℝ :=
+noncomputable def bankQITNPEA1hi : ℕ → ℝ :=
   fun i => if i = 0 then 2 * hminus else if i = 1 then 2 * hplus else Real.sqrt 8
 
 /--
@@ -519,11 +519,11 @@ def bankGenMid : ℕ → ℝ := fun i => if i = 1 then 1 else 0
 /--
 QITNPEA1 Parametric Template (ineq.hl:829-838 quote-by-word).
 -/
-def bank_QITNPEA1tmpl (i3 i4 : ℕ) : Prop :=
+def bankQITNPEA1tmpl (i3 i4 : ℕ) : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     2 * hminus ≤ y1 → y1 ≤ 2 * hplus → 2 ≤ y2 → y2 ≤ 2 * hminus →
-    bank_QITNPEA1lo i3 ≤ y3 → y3 ≤ bank_QITNPEA1hi i3 →
-    bank_QITNPEA1lo i4 ≤ y4 → y4 ≤ bank_QITNPEA1hi i4 →
+    bankQITNPEA1lo i3 ≤ y3 → y3 ≤ bankQITNPEA1hi i3 →
+    bankQITNPEA1lo i4 ≤ y4 → y4 ≤ bankQITNPEA1hi i4 →
     2 ≤ y5 → y5 ≤ 2 * hminus → 2 ≤ y6 → y6 ≤ 2 * hminus →
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun /
         (1 + bankGenMid i3 + bankGenMid i4) > 0.0057 ∨
@@ -532,28 +532,28 @@ def bank_QITNPEA1tmpl (i3 i4 : ℕ) : Prop :=
 /--
 HOL idv `QITNPEA1 2 2 9063653052 A` (ineq.hl:845-862 Cycle).
 -/
-def bank_QITNPEA1_2_2 : Prop := bank_QITNPEA1tmpl 2 2
+def bank_QITNPEA1_2_2 : Prop := bankQITNPEA1tmpl 2 2
 /-- HOL idv `QITNPEA1 2 1 9063653052 A`. -/
-def bank_QITNPEA1_2_1 : Prop := bank_QITNPEA1tmpl 2 1
+def bank_QITNPEA1_2_1 : Prop := bankQITNPEA1tmpl 2 1
 /-- HOL idv `QITNPEA1 2 0 9063653052 A`. -/
-def bank_QITNPEA1_2_0 : Prop := bank_QITNPEA1tmpl 2 0
+def bankQITNPEA1At2At0 : Prop := bankQITNPEA1tmpl 2 0
 /-- HOL idv `QITNPEA1 1 2 9063653052 A`. -/
-def bank_QITNPEA1_1_2 : Prop := bank_QITNPEA1tmpl 1 2
+def bank_QITNPEA1_1_2 : Prop := bankQITNPEA1tmpl 1 2
 /-- HOL idv `QITNPEA1 1 1 9063653052 A`. -/
-def bank_QITNPEA1_1_1 : Prop := bank_QITNPEA1tmpl 1 1
+def bank_QITNPEA1_1_1 : Prop := bankQITNPEA1tmpl 1 1
 /-- HOL idv `QITNPEA1 1 0 9063653052 A`. -/
-def bank_QITNPEA1_1_0 : Prop := bank_QITNPEA1tmpl 1 0
+def bankQITNPEA1At1At0 : Prop := bankQITNPEA1tmpl 1 0
 
 /--
 At index 2 the interval is `[2 * hplus, √8]`. The instance `(2, 1)` has weight 2.
 -/
-example : bank_QITNPEA1lo 2 = 2 * hplus ∧ bank_QITNPEA1hi 2 = Real.sqrt 8 ∧
+example : bankQITNPEA1lo 2 = 2 * hplus ∧ bankQITNPEA1hi 2 = Real.sqrt 8 ∧
     1 + bankGenMid 2 + bankGenMid 1 = 2 := by
-  norm_num [bank_QITNPEA1lo, bank_QITNPEA1hi, bankGenMid]
+  norm_num [bankQITNPEA1lo, bankQITNPEA1hi, bankGenMid]
 
 /-- HOL ineq entry `QITNPEA 9939613598` (ineq.hl:798).  Box
 [2hmin,2hplus]×[2,2hmin]³×[2hplus,√8]×[2,2hmin]². -/
-def bank_QITNPEA9939613598 : Prop :=
+def bankQITNPEA9939613598 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 * hplus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -564,7 +564,7 @@ def bank_QITNPEA9939613598 : Prop :=
 
 /-- HOL ineq entry `BIXPCGW 7274157868 a` (ineq.hl:776).  Box
 [2hmin,2hplus]×[2,2hmin]³×[2hplus,√8]×[2,2hmin]². -/
-def bank_BIXPCGW7274157868a : Prop :=
+def bankBIXPCGW7274157868a : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 * hplus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -575,7 +575,7 @@ def bank_BIXPCGW7274157868a : Prop :=
 /--
 HOL ineq entry `BIXPCGW 1738910218 a2` (ineq.hl:739). Box and `BIXPCGW b`.
 -/
-def bank_BIXPCGW1738910218a2 : Prop :=
+def bankBIXPCGW1738910218a2 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ Real.sqrt 8 → 2 ≤ y3 → y3 ≤ Real.sqrt 8 →
     2 ≤ y4 → y4 ≤ 2 * hplus → 2 ≤ y5 → y5 ≤ Real.sqrt 8 →
@@ -584,7 +584,7 @@ def bank_BIXPCGW1738910218a2 : Prop :=
 
 /-- HOL ineq entry `BIXPCGW 7080972881 a2` (ineq.hl:721).  Box
 [2hmin,2hplus]×[2hmin,√8]×[2,√8]⁴. -/
-def bank_BIXPCGW7080972881a2 : Prop :=
+def bankBIXPCGW7080972881a2 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 * hminus ≤ y2 → y2 ≤ Real.sqrt 8 → 2 ≤ y3 → y3 ≤ Real.sqrt 8 →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ Real.sqrt 8 →
@@ -593,7 +593,7 @@ def bank_BIXPCGW7080972881a2 : Prop :=
 
 /-- HOL ineq entry `BIXPCGW 6652007036 a2` (ineq.hl:701).  Box
 [2hmin,2hplus]×[2,√8]⁵. -/
-def bank_BIXPCGW6652007036a2 : Prop :=
+def bankBIXPCGW6652007036a2 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ Real.sqrt 8 → 2 ≤ y3 → y3 ≤ Real.sqrt 8 →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ Real.sqrt 8 →
@@ -602,17 +602,17 @@ def bank_BIXPCGW6652007036a2 : Prop :=
 
 /-- HOL ineq entry `GLFVCVK4 2477216213 y4supercrit` (ineq.hl:649).  Box
 [2hmin,2hplus]×[2,2h0]×[2,2hmin]×[2hplus,√8]×[2,2hmin]². -/
-def bank_GLFVCVK4y4supercrit : Prop :=
+def bankGLFVCVK4y4supercrit : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * h0 → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 * hplus ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ 2 * hminus →
     2 ≤ y6 → y6 ≤ 2 * hminus →
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 > 0.0057 ∨
-      eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 ∨ yOfX rad2X y1 y2 y3 y4 y5 y6 > 2
+      etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 ∨ yOfX rad2X y1 y2 y3 y4 y5 y6 > 2
 
 /-- HOL ineq entry `GLFVCVK4a 8328676778` (ineq.hl:586).  Box
 [2hmin,2hplus]×[2,2hmin]²×[2hmin,2hplus]×[2,2hmin]². -/
-def bank_GLFVCVK4a8328676778 : Prop :=
+def bankGLFVCVK4a8328676778 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ 2 * hminus → 2 ≤ y3 → y3 ≤ 2 * hminus →
     2 * hminus ≤ y4 → y4 ≤ 2 * hplus → 2 ≤ y5 → y5 ≤ 2 * hminus →
@@ -622,7 +622,7 @@ def bank_GLFVCVK4a8328676778 : Prop :=
 
 /-- HOL ineq entry `GLFVCVK4 2477216213` (ineq.hl:559).  Box
 [2hmin,2hplus]×[2,√8]⁵. -/
-def bank_GLFVCVK4 : Prop :=
+def bankGLFVCVK4 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ Real.sqrt 8 → 2 ≤ y3 → y3 ≤ Real.sqrt 8 →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ Real.sqrt 8 →
@@ -633,7 +633,7 @@ def bank_GLFVCVK4 : Prop :=
 
 /-- HOL ineq entry `MKFKQWU` (ineq.hl:502).  Box
 [2hmin,2hplus]×[2hmin,√8]²×[2,√8]×[2hmin,√8]². -/
-def bank_MKFKQWU : Prop :=
+def bankMKFKQWU : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 * hminus ≤ y2 → y2 ≤ Real.sqrt 8 → 2 * hminus ≤ y3 → y3 ≤ Real.sqrt 8 →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 * hminus ≤ y5 → y5 ≤ Real.sqrt 8 →
@@ -649,23 +649,23 @@ Parameterized over `i3, i4, i5, i6 ∈ {0, 1}` with box endpoints from
 /--
 The lower endpoints for template indices 0 and 1 are `2` and `2 * hminus`.
 -/
-noncomputable def bank_ZTGIJCF4lo : ℕ → ℝ := fun i => if i = 0 then 2 else 2 * hminus
+noncomputable def bankZTGIJCF4lo : ℕ → ℝ := fun i => if i = 0 then 2 else 2 * hminus
 
 /--
 The upper endpoints for template indices 0 and 1 are `2 * hminus` and `√8`.
 -/
-noncomputable def bank_ZTGIJCF4hi : ℕ → ℝ := fun i => if i = 0 then 2 * hminus else Real.sqrt 8
+noncomputable def bankZTGIJCF4hi : ℕ → ℝ := fun i => if i = 0 then 2 * hminus else Real.sqrt 8
 
 /--
 ZTTGIJCF4 Parameteric Template (template_F4 quote-by-word; w/m expands by `mk_ineq_F4`).
 -/
-def bank_ZTGIJCF4tmpl (i3 i4 i5 i6 : ℕ) : Prop :=
+def bankZTGIJCF4tmpl (i3 i4 i5 i6 : ℕ) : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     2 * hminus ≤ y1 → y1 ≤ 2 * hplus → 2 ≤ y2 → y2 ≤ 2 * hminus →
-    bank_ZTGIJCF4lo i3 ≤ y3 → y3 ≤ bank_ZTGIJCF4hi i3 →
-    bank_ZTGIJCF4lo i4 ≤ y4 → y4 ≤ bank_ZTGIJCF4hi i4 →
-    bank_ZTGIJCF4lo i5 ≤ y5 → y5 ≤ bank_ZTGIJCF4hi i5 →
-    bank_ZTGIJCF4lo i6 ≤ y6 → y6 ≤ bank_ZTGIJCF4hi i6 →
+    bankZTGIJCF4lo i3 ≤ y3 → y3 ≤ bankZTGIJCF4hi i3 →
+    bankZTGIJCF4lo i4 ≤ y4 → y4 ≤ bankZTGIJCF4hi i4 →
+    bankZTGIJCF4lo i5 ≤ y5 → y5 ≤ bankZTGIJCF4hi i5 →
+    bankZTGIJCF4lo i6 ≤ y6 → y6 ≤ bankZTGIJCF4hi i6 →
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun /
         (1 + bankGenMid i3 + bankGenMid i4 + bankGenMid i5 + bankGenMid i6) +
       (if 1 + bankGenMid i3 + bankGenMid i4 + bankGenMid i5 + bankGenMid i6 = 2 ∧
@@ -676,60 +676,60 @@ def bank_ZTGIJCF4tmpl (i3 i4 i5 i6 : ℕ) : Prop :=
 /--
 HOL idv `ZTGIJCF4 1 1 1 1 1821661595` (ineq.hl:486-499 Cycle).
 -/
-def bank_ZTGIJCF4_1_1_1_1 : Prop := bank_ZTGIJCF4tmpl 1 1 1 1
+def bank_ZTGIJCF4_1_1_1_1 : Prop := bankZTGIJCF4tmpl 1 1 1 1
 /-- HOL idv `ZTGIJCF4 1 1 1 0 1821661595`. -/
-def bank_ZTGIJCF4_1_1_1_0 : Prop := bank_ZTGIJCF4tmpl 1 1 1 0
+def bankZTGIJCF4At1At1At1At0 : Prop := bankZTGIJCF4tmpl 1 1 1 0
 /-- HOL idv `ZTGIJCF4 1 1 0 1 1821661595`. -/
-def bank_ZTGIJCF4_1_1_0_1 : Prop := bank_ZTGIJCF4tmpl 1 1 0 1
+def bank_ZTGIJCF4_1_1_0_1 : Prop := bankZTGIJCF4tmpl 1 1 0 1
 /-- HOL idv `ZTGIJCF4 1 1 0 0 1821661595`. -/
-def bank_ZTGIJCF4_1_1_0_0 : Prop := bank_ZTGIJCF4tmpl 1 1 0 0
+def bankZTGIJCF4At1At1At0At0 : Prop := bankZTGIJCF4tmpl 1 1 0 0
 /-- HOL idv `ZTGIJCF4 1 0 1 1 1821661595`. -/
-def bank_ZTGIJCF4_1_0_1_1 : Prop := bank_ZTGIJCF4tmpl 1 0 1 1
+def bank_ZTGIJCF4_1_0_1_1 : Prop := bankZTGIJCF4tmpl 1 0 1 1
 /-- HOL idv `ZTGIJCF4 1 0 1 0 1821661595`. -/
-def bank_ZTGIJCF4_1_0_1_0 : Prop := bank_ZTGIJCF4tmpl 1 0 1 0
+def bankZTGIJCF4At1At0At1At0 : Prop := bankZTGIJCF4tmpl 1 0 1 0
 /-- HOL idv `ZTGIJCF4 1 0 0 1 1821661595`. -/
-def bank_ZTGIJCF4_1_0_0_1 : Prop := bank_ZTGIJCF4tmpl 1 0 0 1
+def bank_ZTGIJCF4_1_0_0_1 : Prop := bankZTGIJCF4tmpl 1 0 0 1
 /-- HOL idv `ZTGIJCF4 1 0 0 0 1821661595`. -/
-def bank_ZTGIJCF4_1_0_0_0 : Prop := bank_ZTGIJCF4tmpl 1 0 0 0
+def bankZTGIJCF4At1At0At0At0 : Prop := bankZTGIJCF4tmpl 1 0 0 0
 /-- HOL idv `ZTGIJCF4 0 1 1 1 1821661595`. -/
-def bank_ZTGIJCF4_0_1_1_1 : Prop := bank_ZTGIJCF4tmpl 0 1 1 1
+def bank_ZTGIJCF4_0_1_1_1 : Prop := bankZTGIJCF4tmpl 0 1 1 1
 /-- HOL idv `ZTGIJCF4 0 1 1 0 1821661595`. -/
-def bank_ZTGIJCF4_0_1_1_0 : Prop := bank_ZTGIJCF4tmpl 0 1 1 0
+def bankZTGIJCF4At0At1At1At0 : Prop := bankZTGIJCF4tmpl 0 1 1 0
 /-- HOL idv `ZTGIJCF4 0 1 0 1 1821661595`. -/
-def bank_ZTGIJCF4_0_1_0_1 : Prop := bank_ZTGIJCF4tmpl 0 1 0 1
+def bank_ZTGIJCF4_0_1_0_1 : Prop := bankZTGIJCF4tmpl 0 1 0 1
 /-- HOL idv `ZTGIJCF4 0 1 0 0 1821661595`. -/
-def bank_ZTGIJCF4_0_1_0_0 : Prop := bank_ZTGIJCF4tmpl 0 1 0 0
+def bankZTGIJCF4At0At1At0At0 : Prop := bankZTGIJCF4tmpl 0 1 0 0
 /-- HOL idv `ZTGIJCF4 0 0 1 1 1821661595`. -/
-def bank_ZTGIJCF4_0_0_1_1 : Prop := bank_ZTGIJCF4tmpl 0 0 1 1
+def bank_ZTGIJCF4_0_0_1_1 : Prop := bankZTGIJCF4tmpl 0 0 1 1
 /-- HOL idv `ZTGIJCF4 0 0 1 0 1821661595`. -/
-def bank_ZTGIJCF4_0_0_1_0 : Prop := bank_ZTGIJCF4tmpl 0 0 1 0
+def bankZTGIJCF4At0At0At1At0 : Prop := bankZTGIJCF4tmpl 0 0 1 0
 /-- HOL idv `ZTGIJCF4 0 0 0 1 1821661595`. -/
-def bank_ZTGIJCF4_0_0_0_1 : Prop := bank_ZTGIJCF4tmpl 0 0 0 1
+def bank_ZTGIJCF4_0_0_0_1 : Prop := bankZTGIJCF4tmpl 0 0 0 1
 /-- HOL idv `ZTGIJCF4 0 0 0 0 1821661595`. -/
-def bank_ZTGIJCF4_0_0_0_0 : Prop := bank_ZTGIJCF4tmpl 0 0 0 0
+def bankZTGIJCF4At0At0At0At0 : Prop := bankZTGIJCF4tmpl 0 0 0 0
 
 /--
 Sample endpoint, weight, and branch calculations for the template.
 -/
-example : bank_ZTGIJCF4lo 0 = 2 ∧ bank_ZTGIJCF4hi 0 = 2 * hminus ∧
-    bank_ZTGIJCF4lo 1 = 2 * hminus ∧ bank_ZTGIJCF4hi 1 = Real.sqrt 8 ∧
+example : bankZTGIJCF4lo 0 = 2 ∧ bankZTGIJCF4hi 0 = 2 * hminus ∧
+    bankZTGIJCF4lo 1 = 2 * hminus ∧ bankZTGIJCF4hi 1 = Real.sqrt 8 ∧
     1 + bankGenMid 0 + bankGenMid 0 + bankGenMid 0 + bankGenMid 0 = 1 ∧
     (if 1 + bankGenMid 0 + bankGenMid 1 + bankGenMid 0 + bankGenMid 0 = 2 ∧
         (1 : ℕ) = 1 then 1 else 0 : ℝ) = 1 ∧
     (if 1 + bankGenMid 1 + bankGenMid 1 + bankGenMid 1 + bankGenMid 1 = 2 ∧
         (1 : ℕ) = 1 then 1 else 0 : ℝ) = 0 := by
-  norm_num [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid]
+  norm_num [bankZTGIJCF4lo, bankZTGIJCF4hi, bankGenMid]
 
 /--
 Generating family examples apply to a pure template (speech-level faithful machine anchor: 16+6
 instance by `rfl`
 Simplified to visible box type)
 -/
-example : bank_ZTGIJCF4_0_1_0_0 = bank_ZTGIJCF4tmpl 0 1 0 0 := rfl
-example : bank_QITNPEA1_2_0 = bank_QITNPEA1tmpl 2 0 := rfl
+example : bankZTGIJCF4At0At1At0At0 = bankZTGIJCF4tmpl 0 1 0 0 := rfl
+example : bankQITNPEA1At2At0 = bankQITNPEA1tmpl 2 0 := rfl
 
 /-- HOL ineq entry `GCKBQEA` (ineq.hl:1352).  Box [2hmin,2hplus]×[2,√8]⁵. -/
-def bank_GCKBQEA : Prop :=
+def bankGCKBQEA : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ Real.sqrt 8 → 2 ≤ y3 → y3 ≤ Real.sqrt 8 →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ Real.sqrt 8 →
@@ -739,13 +739,13 @@ def bank_GCKBQEA : Prop :=
 /--
 HOL ineq entry `RQWUDDU` (ineq.hl:1332).
 -/
-def bank_RQWUDDU : Prop :=
+def bankRQWUDDU : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, 2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ Real.sqrt 8 → 2 ≤ y3 → y3 ≤ Real.sqrt 8 →
     2 ≤ y4 → y4 ≤ Real.sqrt 8 → 2 ≤ y5 → y5 ≤ Real.sqrt 8 →
     2 ≤ y6 → y6 ≤ Real.sqrt 8 →
-    dihY y1 y2 y3 y4 y5 y6 > 0.76 ∨ eta_y y1 y2 y6 ^ 2 > 2 ∨
-      eta_y y1 y3 y5 ^ 2 > 2
+    dihY y1 y2 y3 y4 y5 y6 > 0.76 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 > 2 ∨
+      etaAtEdgeLengths y1 y3 y5 ^ 2 > 2
 
 /--
 Flyspeck references: `pack_nonlinear_rest`, merge_ineq.hl:118-134.
@@ -754,49 +754,49 @@ order =
 IdLists.lean `packNonlinearNonOx3q1hIds` registration order.
 Flyspeck references: `bank_*`.
 -/
-def pack_nonlinear_rest : Prop :=
-  bank_6096597438b ∧ bank_6096597438a ∧ bank_1965189142a ∧ bank_1965189142x34 ∧
-    bank_JSPEVYT ∧ bank_IXPOTPA ∧ bank_TXQTPVC ∧
-    bank_PEMKWU ∧ bank_TEWNSCJ ∧ bank_QITNPEA5400790175b ∧
-    bank_QITNPEA5400790175a ∧ bank_QITNPEA3848804089 ∧
-    bank_QITNPEA6206775865 ∧ bank_QITNPEA5653753305 ∧
-    bank_BIXPCGW9455898160 ∧ bank_FWGKMBZ ∧
-    bank_FHBVYXZb ∧ bank_FHBVYXZa ∧ bank_FHBVYXZv2a ∧ bank_QITNPEA2134082733 ∧
-    bank_QITNPEA1_2_2 ∧ bank_QITNPEA1_2_1 ∧ bank_QITNPEA1_2_0 ∧
-    bank_QITNPEA1_1_2 ∧ bank_QITNPEA1_1_1 ∧ bank_QITNPEA1_1_0 ∧
-    bank_QITNPEA9939613598 ∧ bank_BIXPCGW7274157868a ∧
-    bank_BIXPCGW1738910218a2 ∧ bank_BIXPCGW7080972881a2 ∧
-    bank_BIXPCGW6652007036a2 ∧
-    bank_GLFVCVK4y4supercrit ∧
-    bank_GLFVCVK4a8328676778 ∧ bank_GLFVCVK4 ∧
-    bank_MKFKQWU ∧ bank_ZTGIJCF4_1_1_1_1 ∧ bank_ZTGIJCF4_1_1_1_0 ∧
-    bank_ZTGIJCF4_1_1_0_1 ∧ bank_ZTGIJCF4_1_1_0_0 ∧ bank_ZTGIJCF4_1_0_1_1 ∧
-    bank_ZTGIJCF4_1_0_1_0 ∧ bank_ZTGIJCF4_1_0_0_1 ∧ bank_ZTGIJCF4_1_0_0_0 ∧
-    bank_ZTGIJCF4_0_1_1_1 ∧ bank_ZTGIJCF4_0_1_1_0 ∧ bank_ZTGIJCF4_0_1_0_1 ∧
-    bank_ZTGIJCF4_0_1_0_0 ∧ bank_ZTGIJCF4_0_0_1_1 ∧ bank_ZTGIJCF4_0_0_1_0 ∧
-    bank_ZTGIJCF4_0_0_0_1 ∧ bank_ZTGIJCF4_0_0_0_0 ∧
-    bank_GCKBQEA ∧ bank_RQWUDDU
+def packNonlinearRest : Prop :=
+  bank6096597438b ∧ bank6096597438a ∧ bank1965189142a ∧ bank1965189142x34 ∧
+    bankJSPEVYT ∧ bankIXPOTPA ∧ bankTXQTPVC ∧
+    bankPEMKWU ∧ bankTEWNSCJ ∧ bankQITNPEA5400790175b ∧
+    bankQITNPEA5400790175a ∧ bankQITNPEA3848804089 ∧
+    bankQITNPEA6206775865 ∧ bankQITNPEA5653753305 ∧
+    bankBIXPCGW9455898160 ∧ bankFWGKMBZ ∧
+    bankFHBVYXZb ∧ bankFHBVYXZa ∧ bankFHBVYXZv2a ∧ bankQITNPEA2134082733 ∧
+    bank_QITNPEA1_2_2 ∧ bank_QITNPEA1_2_1 ∧ bankQITNPEA1At2At0 ∧
+    bank_QITNPEA1_1_2 ∧ bank_QITNPEA1_1_1 ∧ bankQITNPEA1At1At0 ∧
+    bankQITNPEA9939613598 ∧ bankBIXPCGW7274157868a ∧
+    bankBIXPCGW1738910218a2 ∧ bankBIXPCGW7080972881a2 ∧
+    bankBIXPCGW6652007036a2 ∧
+    bankGLFVCVK4y4supercrit ∧
+    bankGLFVCVK4a8328676778 ∧ bankGLFVCVK4 ∧
+    bankMKFKQWU ∧ bank_ZTGIJCF4_1_1_1_1 ∧ bankZTGIJCF4At1At1At1At0 ∧
+    bank_ZTGIJCF4_1_1_0_1 ∧ bankZTGIJCF4At1At1At0At0 ∧ bank_ZTGIJCF4_1_0_1_1 ∧
+    bankZTGIJCF4At1At0At1At0 ∧ bank_ZTGIJCF4_1_0_0_1 ∧ bankZTGIJCF4At1At0At0At0 ∧
+    bank_ZTGIJCF4_0_1_1_1 ∧ bankZTGIJCF4At0At1At1At0 ∧ bank_ZTGIJCF4_0_1_0_1 ∧
+    bankZTGIJCF4At0At1At0At0 ∧ bank_ZTGIJCF4_0_0_1_1 ∧ bankZTGIJCF4At0At0At1At0 ∧
+    bank_ZTGIJCF4_0_0_0_1 ∧ bankZTGIJCF4At0At0At0At0 ∧
+    bankGCKBQEA ∧ bankRQWUDDU
 
 /-- HOL `pack_nonlinear_non_ox3q1h` (merge_ineq.hl:118-122).  Structured
 form (MERGE-INEQ wave 0, route A'): the 19 TSKAJXY consumption slices
 (§1.2 table) + the 62-entry rest leaf.  Against the 81-entry HOL bank
 this differs by conjunction reordering + rest folding — registered
 reconciliation (charter §4.3 item 8). -/
-def pack_nonlinear_non_ox3q1h : Prop :=
-  cell3_bank ∧ tsk_bank ∧ grk_bank ∧ pack_nonlinear_rest
+def packNonlinearNonOx3q1h : Prop :=
+  cell3Bank ∧ tskBank ∧ grkBank ∧ packNonlinearRest
 
 /-- HOL `tsk_hyp` (body was `sorry`; now the tsk slice bank). -/
-def tsk_hyp : Prop := tsk_bank
+def tskHyp : Prop := tskBank
 
 /-- Named projection of the cell3 slice group (no bare `.1` chains;
 charter §6.5). -/
-theorem proj_cell3_bank (h : pack_nonlinear_non_ox3q1h) : cell3_bank := h.1
+theorem proj_cell3_bank (h : packNonlinearNonOx3q1h) : cell3Bank := h.1
 
 /-- Named projection of the tsk slice group. -/
-theorem proj_tsk_bank (h : pack_nonlinear_non_ox3q1h) : tsk_bank := h.2.1
+theorem proj_tsk_bank (h : packNonlinearNonOx3q1h) : tskBank := h.2.1
 
 /-- Named projection of the GRKIBMP slice group. -/
-theorem proj_grk_bank (h : pack_nonlinear_non_ox3q1h) : grk_bank := h.2.2.1
+theorem proj_grk_bank (h : packNonlinearNonOx3q1h) : grkBank := h.2.2.1
 
 /-- HOL `frustum u v h a` (vol1.hl; 4th argument inert, kept for arity):
 the slab `0 <= (x-u).dot(v-u) <= h * norm(v-u)`.  Reconstructed from use
@@ -812,17 +812,17 @@ def frustt (u v : V3) (h a : ℝ) : Set V3 :=
 /-! ## TSKAJXY2.hl: the 0/3/4-cell special case -/
 
 /-- HOL `cell3_from_ineq` (TSKAJXY2.hl:61-70). -/
-def cell3_from_ineq : Prop :=
+def cell3FromIneq : Prop :=
   ∀ y4 y5 y6 : ℝ, 2 ≤ y4 → 2 ≤ y5 → 2 ≤ y6 →
     y4 ≤ 2 * Real.sqrt 2 → y5 ≤ 2 * Real.sqrt 2 → y6 ≤ 2 * Real.sqrt 2 →
-    eta_y y4 y5 y6 < Real.sqrt 2 → 0 ≤ gamma3f y4 y5 y6 (Real.sqrt 2) lmfun
+    etaAtEdgeLengths y4 y5 y6 < Real.sqrt 2 → 0 ≤ gamma3f y4 y5 y6 (Real.sqrt 2) lmfun
 
 /-- HOL `GRKIBMP_concl` (TSKAJXY2.hl:73-75). -/
-def GRKIBMP_concl : Prop :=
-  ∀ y : ℝ, 2 ≤ y → y ≤ Real.sqrt 8 → 0 ≤ gamma2_x_div_azim_v2 (h0cut y) (y * y)
+def GRKIBMPConcl : Prop :=
+  ∀ y : ℝ, 2 ≤ y → y ≤ Real.sqrt 8 → 0 ≤ gamma2DivAzimuthAtSquaredLength (h0cut y) (y * y)
 
 /-- HOL `tsk_hyp_new` (TSKAJXY2.hl:77-78). -/
-def tsk_hyp_new : Prop := GRKIBMP_concl ∧ cell3_from_ineq ∧ tsk_hyp
+def tskHypNew : Prop := GRKIBMPConcl ∧ cell3FromIneq ∧ tskHyp
 
 /- HOL `cell3_from_ineq_thm` — its declaration block was moved verbatim
 (pure block move; statement and docstring byte-identical) to the end of the
@@ -851,12 +851,12 @@ theorem p21_h0cutB (y : ℝ) (hy : 2 * h0 < y) : h0cut y = 0 := by
 
 theorem p21_h0_lt_hplus : h0 < hplus := by norm_num [h0, hplus]
 
-theorem GRKIBMP : grk_bank → GRKIBMP_concl := by
+theorem GRKIBMP : grkBank → GRKIBMPConcl := by
   rintro ⟨hA, hB⟩ y hy2 hy8
   rcases lt_or_ge y (2 * hplus) with hlt | hge
   · have hA1 := hA y 1 1 1 1 1 hy2 hlt.le le_rfl le_rfl le_rfl le_rfl
       le_rfl le_rfl le_rfl le_rfl le_rfl le_rfl
-    change 0.008 < gamma2_x_div_azim_v2 (h0cut y) (y * y) at hA1
+    change 0.008 < gamma2DivAzimuthAtSquaredLength (h0cut y) (y * y) at hA1
     linarith
   · rw [p21_h0cutB y (by linarith [p21_h0_lt_hplus])]
     exact hB y 1 1 1 1 1 hge hy8 le_rfl le_rfl le_rfl le_rfl le_rfl
@@ -944,7 +944,7 @@ private theorem p21_av2_grk_factor (y1 : ℝ) : (8 - y1 * y1) * y1 / 24
   linear_combination -(y1 * Real.pi * Real.sqrt 8) * hsq8
 
 private theorem p21_gamma2_zero_eq (y1 : ℝ) (hy0 : 0 ≤ y1) :
-    gamma2_x_div_azim_v2 0 (y1 * y1) =
+    gamma2DivAzimuthAtSquaredLength 0 (y1 * y1) =
       (Real.sqrt 8 - y1) * ((Real.sqrt 8 + y1) * y1 / 24 - 4 * mm1 / (Real.pi * Real.sqrt 8)) := by
   change (8 - y1 * y1) * Real.sqrt (y1 * y1) / 24
     - (2 * (2 * mm1 / Real.pi) * (1 - Real.sqrt (y1 * y1) / Real.sqrt 8)
@@ -952,10 +952,10 @@ private theorem p21_gamma2_zero_eq (y1 : ℝ) (hy0 : 0 ≤ y1) :
   rw [Real.sqrt_mul_self hy0, mul_zero, zero_mul, sub_zero]
   exact p21_av2_grk_factor y1
 
-theorem bank_GRKIBMPBV2_proof : bank_GRKIBMPBV2 := by
+theorem bank_GRKIBMPBV2_proof : bankGRKIBMPBV2 := by
   intro y1 _ _ _ _ _ hy1 hy8 _ _ _ _ _ _ _ _ _ _
   have h0y1 : 0 ≤ y1 := by linarith [show (0 : ℝ) < hplus by norm_num [hplus]]
-  change 0 ≤ gamma2_x_div_azim_v2 0 (y1 * y1)
+  change 0 ≤ gamma2DivAzimuthAtSquaredLength 0 (y1 * y1)
   rw [p21_gamma2_zero_eq y1 h0y1]
   refine mul_nonneg (by linarith) ?_
   have hs8ge : (2.828 : ℝ) < Real.sqrt 8 := Real.lt_sqrt_of_sq_lt (by norm_num)
@@ -979,7 +979,7 @@ theorem bank_GRKIBMPBV2_proof : bank_GRKIBMPBV2 := by
   linarith
 
 private theorem p21_av2_arm1 (y1 : ℝ) (hy2 : 2 ≤ y1) (hle : y1 ≤ 2 * h0) :
-    (0.008 : ℝ) < gamma2_x_div_azim_v2 1 (y1 * y1) := by
+    (0.008 : ℝ) < gamma2DivAzimuthAtSquaredLength 1 (y1 * y1) := by
   have hpi1 : (3.141592 : ℝ) < Real.pi := Real.pi_gt_d6
   have hpi2 : Real.pi < 3.1416 := Real.pi_lt_d4
   have hy0 : (0 : ℝ) ≤ y1 := by linarith
@@ -988,7 +988,7 @@ private theorem p21_av2_arm1 (y1 : ℝ) (hy2 : 2 ≤ y1) (hle : y1 ≤ 2 * h0) :
   have hlf2 : lfun (y1 / 2) = (2 * h0 - y1) / (2 * (h0 - 1)) := by
     change (h0 - y1 / 2) / (h0 - 1) = _; have : (h0 : ℝ) - 1 ≠ 0 := by norm_num [h0]
     field_simp
-  have hexp : gamma2_x_div_azim_v2 1 (y1 * y1) =
+  have hexp : gamma2DivAzimuthAtSquaredLength 1 (y1 * y1) =
       (8 - y1 * y1) * y1 / 24 - 4 * mm1 / Real.pi
       + 4 * mm1 / (Real.pi * Real.sqrt 8) * y1
       + 8 * mm2 / (Real.pi * (2 * (h0 - 1))) * (2 * h0 - y1) := by
@@ -1026,7 +1026,7 @@ private theorem p21_av2_arm1 (y1 : ℝ) (hy2 : 2 ≤ y1) (hle : y1 ≤ 2 * h0) :
   linarith
 
 private theorem p21_av2_arm0 (y1 : ℝ) (hgt : 2 * h0 < y1) (hhp : y1 ≤ 2 * hplus) :
-    (0.008 : ℝ) < gamma2_x_div_azim_v2 0 (y1 * y1) := by
+    (0.008 : ℝ) < gamma2DivAzimuthAtSquaredLength 0 (y1 * y1) := by
   have hpi1 : (3.141592 : ℝ) < Real.pi := Real.pi_gt_d6
   have h26508 : (2 : ℝ) * hplus = 2.6508 := by norm_num [hplus]
   have h252 : (2 : ℝ) * h0 = 2.52 := by norm_num [h0]
@@ -1042,9 +1042,9 @@ private theorem p21_av2_arm0 (y1 : ℝ) (hgt : 2 * h0 < y1) (hhp : y1 ≤ 2 * hp
     linarith [p21_av2_mm1_le]
   nlinarith
 
-theorem bank_GRKIBMPAV2_proof : bank_GRKIBMPAV2 := by
+theorem bank_GRKIBMPAV2_proof : bankGRKIBMPAV2 := by
   intro y1 _ _ _ _ _ hy2 hhp _ _ _ _ _ _ _ _ _ _
-  change 0.008 < gamma2_x_div_azim_v2 (h0cut y1) (y1 * y1)
+  change 0.008 < gamma2DivAzimuthAtSquaredLength (h0cut y1) (y1 * y1)
   rcases le_or_gt y1 (2 * h0) with hle | hgt
   · rw [p21_h0cutA y1 hle]; exact p21_av2_arm1 y1 hy2 hle
   · rw [p21_h0cutB y1 hgt]; exact p21_av2_arm0 y1 hgt hhp
@@ -1061,10 +1061,10 @@ theorem mi_sqrt8_eq : Real.sqrt 8 = 2 * Real.sqrt 2 := by
   rw [show (8 : ℝ) = 2 ^ 2 * 2 by norm_num, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
 
 theorem mi_eta_y_nn (y4 y5 y6 : ℝ) (_h : 0 ≤ upsX (y4 * y4) (y5 * y5) (y6 * y6)) :
-    0 ≤ eta_y y4 y5 y6 := Real.sqrt_nonneg _
+    0 ≤ etaAtEdgeLengths y4 y5 y6 := Real.sqrt_nonneg _
 
 theorem mi_eta_y_sym (y1 y2 y3 : ℝ) :
-    eta_y y1 y2 y3 = eta_y y2 y1 y3 ∧ eta_y y1 y2 y3 = eta_y y1 y3 y2 := by
+    etaAtEdgeLengths y1 y2 y3 = etaAtEdgeLengths y2 y1 y3 ∧ etaAtEdgeLengths y1 y2 y3 = etaAtEdgeLengths y1 y3 y2 := by
   constructor <;> (change etaX _ _ _ = etaX _ _ _; simp only [etaX, upsX]; congr 1; ring)
 
 theorem mi_UPS_X_POS (y1 y2 y3 : ℝ) (h1 : 2 ≤ y1) (h1' : y1 < 4) (h2 : 2 ≤ y2)
@@ -1091,14 +1091,14 @@ theorem mi_cell_3_delta_x_eta_x (x4 x5 x6 : ℝ) (h4 : 0 < x4) (h5 : 0 < x5) (h6
 
 theorem mi_etaY_lt_sqrt2_delta (y4 y5 y6 : ℝ) (h4 : 2 ≤ y4) (h4' : y4 < 4)
     (h5 : 2 ≤ y5) (h5' : y5 < 4) (h6 : 2 ≤ y6) (h6' : y6 < 4)
-    (het : eta_y y4 y5 y6 < Real.sqrt 2) :
+    (het : etaAtEdgeLengths y4 y5 y6 < Real.sqrt 2) :
     0 < deltaX 2 2 2 (y4 * y4) (y5 * y5) (y6 * y6) :=
   (mi_cell_3_delta_x_eta_x (y4 * y4) (y5 * y5) (y6 * y6) (by positivity) (by positivity)
     (by positivity) (mi_UPS_X_POS y4 y5 y6 h4 h4' h5 h5' h6 h6')).mpr het
 
 theorem mi_ETA_Y_BOUNDS (y4 y5 y6 : ℝ) (h4 : 2 ≤ y4) (h4' : y4 ≤ Real.sqrt 8)
     (h5 : 2 ≤ y5) (h5' : y5 ≤ Real.sqrt 8) (h6 : 2 ≤ y6) (h6' : y6 ≤ Real.sqrt 8)
-    (het : eta_y y4 y5 y6 < Real.sqrt 2) :
+    (het : etaAtEdgeLengths y4 y5 y6 < Real.sqrt 2) :
     0 < upsX (y4 * y4) (y5 * y5) (y6 * y6) ∧
       0 < deltaX 2 2 2 (y4 * y4) (y5 * y5) (y6 * y6) := by
   have h84 : Real.sqrt 8 < 4 := by rw [mi_sqrt8_eq]; linarith [mi_sqrt2_ub]
@@ -1107,7 +1107,7 @@ theorem mi_ETA_Y_BOUNDS (y4 y5 y6 : ℝ) (h4 : 2 ≤ y4) (h4' : y4 ≤ Real.sqrt
 
 private theorem mi_ETA_Y_LE_IMP_LT (y4 y5 y6 : ℝ) (h4 : 2 ≤ y4) (h4' : y4 ≤ Real.sqrt 8)
     (h5 : 2 ≤ y5) (h5' : y5 ≤ Real.sqrt 8) (h6 : 2 ≤ y6) (h6' : y6 ≤ Real.sqrt 8)
-    (het : eta_y y4 y5 y6 < Real.sqrt 2) : y4 < Real.sqrt 8 := by
+    (het : etaAtEdgeLengths y4 y5 y6 < Real.sqrt 2) : y4 < Real.sqrt 8 := by
   by_contra hcon
   have hsq : y4 * y4 = 8 := by
     rw [le_antisymm h4' (le_of_not_gt hcon), Real.mul_self_sqrt (by norm_num)]
@@ -1118,10 +1118,10 @@ private theorem mi_ETA_Y_LE_IMP_LT (y4 y5 y6 : ℝ) (h4 : 2 ≤ y4) (h4' : y4 �
 
 theorem mi_ETA_Y_LE_IMP_LT_ALL (y4 y5 y6 : ℝ) (h4 : 2 ≤ y4) (h4' : y4 ≤ Real.sqrt 8)
     (h5 : 2 ≤ y5) (h5' : y5 ≤ Real.sqrt 8) (h6 : 2 ≤ y6) (h6' : y6 ≤ Real.sqrt 8)
-    (het : eta_y y4 y5 y6 < Real.sqrt 2) :
+    (het : etaAtEdgeLengths y4 y5 y6 < Real.sqrt 2) :
     y4 < Real.sqrt 8 ∧ y5 < Real.sqrt 8 ∧ y6 < Real.sqrt 8 := by
-  have h54 : eta_y y5 y4 y6 < Real.sqrt 2 := (mi_eta_y_sym y4 y5 y6).1 ▸ het
-  have h64 : eta_y y6 y5 y4 < Real.sqrt 2 := by
+  have h54 : etaAtEdgeLengths y5 y4 y6 < Real.sqrt 2 := (mi_eta_y_sym y4 y5 y6).1 ▸ het
+  have h64 : etaAtEdgeLengths y6 y5 y4 < Real.sqrt 2 := by
     rw [← (mi_eta_y_sym y6 y4 y5).2, ← (mi_eta_y_sym y4 y6 y5).1, ← (mi_eta_y_sym y4 y5 y6).2]
     exact het
   exact ⟨mi_ETA_Y_LE_IMP_LT y4 y5 y6 h4 h4' h5 h5' h6 h6' het,
@@ -1240,7 +1240,7 @@ theorem mi_delta_x4_pos (x4 x5 x6 : ℝ) (h4 : 4 ≤ x4) (h5 : 4 ≤ x5) (h6 : 0
 
 theorem mi_dih_y_div_sqrtdelta_pos (y4 y5 y6 : ℝ) (h4 : 2 ≤ y4) (h5 : 2 ≤ y5)
     (h6 : 2 ≤ y6) (h4' : y4 ≤ 2 * Real.sqrt 2) (h5' : y5 ≤ 2 * Real.sqrt 2)
-    (h6' : y6 ≤ 2 * Real.sqrt 2) (het : eta_y y4 y5 y6 < Real.sqrt 2) :
+    (h6' : y6 ≤ 2 * Real.sqrt 2) (het : etaAtEdgeLengths y4 y5 y6 < Real.sqrt 2) :
     0 ≤ yOfX dih4XDivSqrtdeltaPosbranch (Real.sqrt 2) (Real.sqrt 2) (Real.sqrt 2)
       y4 y5 y6 := by
   rw [← mi_sqrt8_eq] at h4' h5' h6'

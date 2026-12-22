@@ -31,12 +31,12 @@ theorem aMulWith_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
     AEncl b (fun x => f x * g x) (aMulWith A B VA PA VB PB) where
   valid := hA.valid
   diff2 := fun x hx => (hA.diff2 x hx).mul (hB.diff2 x hx)
-  v_mem := siMem_mul56K hA.v_mem hB.v_mem
+  v_mem := siMemMul56K hA.v_mem hB.v_mem
   g_mem := fun i => by
     rw [partial1_mul ((hA.diff2 _ hA.mid_mem).of_le (by norm_num)) ((hB.diff2 _ hA.mid_mem).of_le
       (by norm_num)) i]
     have hga := hA.g_mem i; have hgb := hB.g_mem i
-    have h := siMem_addK (siMem_mul56K hgb hA.v_mem) (siMem_mul56K hga hB.v_mem)
+    have h := siMemAddK (siMemMul56K hgb hA.v_mem) (siMemMul56K hga hB.v_mem)
     rw [show partial1 i g (boxMidV2 b) * f (boxMidV2 b) + partial1 i f (boxMidV2 b) * g (boxMidV2 b)
       =
         f (boxMidV2 b) * partial1 i g (boxMidV2 b) + g (boxMidV2 b) * partial1 i f (boxMidV2 b) by
@@ -49,10 +49,10 @@ theorem aMulWith_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
           (fgGet PB b'))
           (f ξ * partial2 b' a g ξ + partial1 a g ξ * partial1 b' f ξ +
            (g ξ * partial2 b' a f ξ + partial1 a f ξ * partial1 b' g ξ)) := fun a b' => by
-      have h := siMem_addK (siMem_addK (siMem_mul56K (hB.e_mem a b' ξ hξ) (hVA ξ hξ))
-                                       (siMem_mul56K (hPB a ξ hξ) (hPA b' ξ hξ)))
-                           (siMem_addK (siMem_mul56K (hA.e_mem a b' ξ hξ) (hVB ξ hξ))
-                                       (siMem_mul56K (hPA a ξ hξ) (hPB b' ξ hξ)))
+      have h := siMemAddK (siMemAddK (siMemMul56K (hB.e_mem a b' ξ hξ) (hVA ξ hξ))
+                                       (siMemMul56K (hPB a ξ hξ) (hPA b' ξ hξ)))
+                           (siMemAddK (siMemMul56K (hA.e_mem a b' ξ hξ) (hVB ξ hξ))
+                                       (siMemMul56K (hPA a ξ hξ) (hPB b' ξ hξ)))
       rw [show partial2 b' a g ξ * f ξ + partial1 a g ξ * partial1 b' f ξ +
           (partial2 b' a f ξ * g ξ + partial1 a f ξ * partial1 b' g ξ) =
           f ξ * partial2 b' a g ξ + partial1 a g ξ * partial1 b' f ξ +
@@ -89,25 +89,25 @@ theorem aMulWithNo3_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
     AEncl b (fun x => f x * g x) (aMulWithNo3 A B VA PA VB PB) where
   valid := hA.valid
   diff2 := fun x hx => (hA.diff2 x hx).mul (hB.diff2 x hx)
-  v_mem := siMem_mul56K hA.v_mem hB.v_mem
+  v_mem := siMemMul56K hA.v_mem hB.v_mem
   g_mem := fun i => by
     rw [partial1_mul ((hA.diff2 _ hA.mid_mem).of_le (by norm_num)) ((hB.diff2 _ hA.mid_mem).of_le
       (by norm_num)) i]
     have hga := hA.g_mem i; have hgb := hB.g_mem i
     fin_cases i
     · simpa [aMulWithNo3, fgGet, mul_comm, add_comm] using
-        siMem_addK (siMem_mul56K hgb hA.v_mem) (siMem_mul56K hga hB.v_mem)
+        siMemAddK (siMemMul56K hgb hA.v_mem) (siMemMul56K hga hB.v_mem)
     · simpa [aMulWithNo3, fgGet, mul_comm, add_comm] using
-        siMem_addK (siMem_mul56K hgb hA.v_mem) (siMem_mul56K hga hB.v_mem)
+        siMemAddK (siMemMul56K hgb hA.v_mem) (siMemMul56K hga hB.v_mem)
     · simpa [aMulWithNo3, fgGet, mul_comm, add_comm] using
-        siMem_addK (siMem_mul56K hgb hA.v_mem) (siMem_mul56K hga hB.v_mem)
+        siMemAddK (siMemMul56K hgb hA.v_mem) (siMemMul56K hga hB.v_mem)
     · change siMem (siMul56K A.g.g3 B.v) (f (boxMidV2 b) * partial1 3 g (boxMidV2 b) + g (boxMidV2
       b) * partial1 3 f (boxMidV2 b))
-      rw [hg3 _ hA.mid_mem, mul_zero, zero_add, mul_comm]; exact siMem_mul56K hga hB.v_mem
+      rw [hg3 _ hA.mid_mem, mul_zero, zero_add, mul_comm]; exact siMemMul56K hga hB.v_mem
     · simpa [aMulWithNo3, fgGet, mul_comm, add_comm] using
-        siMem_addK (siMem_mul56K hgb hA.v_mem) (siMem_mul56K hga hB.v_mem)
+        siMemAddK (siMemMul56K hgb hA.v_mem) (siMemMul56K hga hB.v_mem)
     · simpa [aMulWithNo3, fgGet, mul_comm, add_comm] using
-        siMem_addK (siMem_mul56K hgb hA.v_mem) (siMem_mul56K hga hB.v_mem)
+        siMemAddK (siMemMul56K hgb hA.v_mem) (siMemMul56K hga hB.v_mem)
   e_mem := fun i j ξ hξ => by
     rw [partial2_mul (hA.diff2 ξ hξ) (hB.diff2 ξ hξ) j i]
     have ht : ∀ (a b' : Fin 6),
@@ -115,10 +115,10 @@ theorem aMulWithNo3_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
           (fgGet PB b'))
           (f ξ * partial2 b' a g ξ + partial1 a g ξ * partial1 b' f ξ +
            (g ξ * partial2 b' a f ξ + partial1 a f ξ * partial1 b' g ξ)) := fun a b' => by
-      have h := siMem_addK (siMem_addK (siMem_mul56K (hB.e_mem a b' ξ hξ) (hVA ξ hξ))
-                                       (siMem_mul56K (hPB a ξ hξ) (hPA b' ξ hξ)))
-                           (siMem_addK (siMem_mul56K (hA.e_mem a b' ξ hξ) (hVB ξ hξ))
-                                       (siMem_mul56K (hPA a ξ hξ) (hPB b' ξ hξ)))
+      have h := siMemAddK (siMemAddK (siMemMul56K (hB.e_mem a b' ξ hξ) (hVA ξ hξ))
+                                       (siMemMul56K (hPB a ξ hξ) (hPA b' ξ hξ)))
+                           (siMemAddK (siMemMul56K (hA.e_mem a b' ξ hξ) (hVB ξ hξ))
+                                       (siMemMul56K (hPA a ξ hξ) (hPB b' ξ hξ)))
       rw [show partial2 b' a g ξ * f ξ + partial1 a g ξ * partial1 b' f ξ +
           (partial2 b' a f ξ * g ξ + partial1 a f ξ * partial1 b' g ξ) =
           f ξ * partial2 b' a g ξ + partial1 a g ξ * partial1 b' f ξ +
@@ -129,7 +129,7 @@ theorem aMulWithNo3_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
           (f ξ * partial2 a 3 g ξ + partial1 3 g ξ * partial1 a f ξ +
            (g ξ * partial2 a 3 f ξ + partial1 3 f ξ * partial1 a g ξ)) := fun a => by
       rw [hh3 a ξ hξ, hg3 ξ hξ]
-      have h := siMem_addK (siMem_mul56K (hA.e_mem 3 a ξ hξ) (hVB ξ hξ)) (siMem_mul56K (hPA 3 ξ hξ)
+      have h := siMemAddK (siMemMul56K (hA.e_mem 3 a ξ hξ) (hVB ξ hξ)) (siMemMul56K (hPA 3 ξ hξ)
         (hPB a ξ hξ))
       rw [show partial2 a 3 f ξ * g ξ + partial1 3 f ξ * partial1 a g ξ =
           f ξ * 0 + 0 * partial1 a f ξ + (g ξ * partial2 a 3 f ξ + partial1 3 f ξ * partial1 a g ξ)
@@ -150,7 +150,7 @@ theorem aMulWithNo3_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
           (f ξ * partial2 3 3 g ξ + partial1 3 g ξ * partial1 3 f ξ +
            (g ξ * partial2 3 3 f ξ + partial1 3 f ξ * partial1 3 g ξ)) := by
       rw [hh3 3 ξ hξ, hg3 ξ hξ]
-      have h := siMem_mul56K (hA.e_mem 3 3 ξ hξ) (hVB ξ hξ)
+      have h := siMemMul56K (hA.e_mem 3 3 ξ hξ) (hVB ξ hξ)
       rw [show partial2 3 3 f ξ * g ξ =
           f ξ * 0 + 0 * partial1 3 f ξ + (g ξ * partial2 3 3 f ξ + partial1 3 f ξ * 0) by ring] at h
       exact h
@@ -212,7 +212,7 @@ theorem aUnary_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {u : ℝ → ℝ} 
     rw [partial1_comp ((hu _ hm).of_le (by norm_num)) ((hA.diff2 _ hm).of_le (by norm_num)) i,
       mul_comm]
     have hga := hA.g_mem i
-    fin_cases i <;> exact siMem_mul56K hga huFv
+    fin_cases i <;> exact siMemMul56K hga huFv
   e_mem := fun i j ξ hξ => by
     change siMem _ (partial2 j i (u ∘ f) ξ)
     rw [partial2_comp (hu ξ hξ) (hA.diff2 ξ hξ) j i]
@@ -221,8 +221,8 @@ theorem aUnary_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {u : ℝ → ℝ} 
           b') uFb))
           (deriv (deriv u) (f ξ) * partial1 b' f ξ * partial1 a f ξ + deriv u (f ξ) * partial2 b' a
             f ξ) := fun a b' => by
-      have h := siMem_addK (siMem_mul56K (siMem_mul56K (hPA a ξ hξ) (huSb ξ hξ)) (hPA b' ξ hξ))
-                           (siMem_mul56K (hA.e_mem a b' ξ hξ) (huFb ξ hξ))
+      have h := siMemAddK (siMemMul56K (siMemMul56K (hPA a ξ hξ) (huSb ξ hξ)) (hPA b' ξ hξ))
+                           (siMemMul56K (hA.e_mem a b' ξ hξ) (huFb ξ hξ))
       rw [show partial1 a f ξ * deriv (deriv u) (f ξ) * partial1 b' f ξ + partial2 b' a f ξ * deriv
         u (f ξ) =
           deriv (deriv u) (f ξ) * partial1 b' f ξ * partial1 a f ξ + deriv u (f ξ) * partial2 b' a f
@@ -246,7 +246,7 @@ theorem aUnary_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {u : ℝ → ℝ} 
         fin_cases i <;> fin_cases j <;> (dsimp only at hji ⊢; first | (exfalso; omega) | rfl)
       rw [heq]; exact ht i j
 
-theorem aInvPos_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A R : AJ}
+theorem aInvPosEncl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A R : AJ}
     (hA : AEncl b f A) (hok : aInvPos (mkSBox56 b) A = some R) :
     (∀ x, boxMemV2 b x → 0 < f x) ∧ AEncl b (fun x => (f x)⁻¹) R := by
   unfold aInvPos at hok; dsimp only at hok
@@ -262,7 +262,7 @@ theorem aInvPos_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A R : AJ}
       rw [hib] at hok; injection hok with hR; subst hR
       rw [siInvPos56K_eq] at hiv hib
       have hpos : ∀ x, boxMemV2 b x → 0 < f x := fun x hx =>
-        (siMem_invPos56 hib (aCalcVBPB_mem hA hx).1).1
+        (siMem_invPos56 hib (aCalcVBPBMem hA hx).1).1
       refine ⟨hpos, ?_⟩
       have hd1 : ∀ y : ℝ, y ≠ 0 → deriv Inv.inv y = -(y⁻¹ * y⁻¹) := fun y hy => by
         rw [(hasDerivAt_inv hy).deriv]; ring
@@ -277,20 +277,20 @@ theorem aInvPos_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A R : AJ}
         rw [heq_fn, h.deriv]; field_simp [hy]; ring
       have hm := hA.mid_mem
       have hmpos : f (boxMidV2 b) ≠ 0 := ne_of_gt (hpos _ hm)
-      refine aUnary_encl hA (fun i x hx => (aCalcVBPB_mem hA hx).2 i)
+      refine aUnary_encl hA (fun i x hx => (aCalcVBPBMem hA hx).2 i)
         (fun x hx => contDiffAt_inv ℝ (ne_of_gt (hpos x hx)))
         (siMem_invPos56 hiv hA.v_mem).2
-        (by rw [hd1 _ hmpos]; exact siMem_negK (siMem_mul56K (siMem_invPos56 hiv hA.v_mem).2
+        (by rw [hd1 _ hmpos]; exact siMemNegK (siMemMul56K (siMem_invPos56 hiv hA.v_mem).2
           (siMem_invPos56 hiv hA.v_mem).2))
         (fun x hx => by
-          have hb := (siMem_invPos56 hib (aCalcVBPB_mem hA hx).1).2
-          rw [hd1 _ (ne_of_gt (hpos x hx))]; exact siMem_negK (siMem_mul56K hb hb))
+          have hb := (siMem_invPos56 hib (aCalcVBPBMem hA hx).1).2
+          rw [hd1 _ (ne_of_gt (hpos x hx))]; exact siMemNegK (siMemMul56K hb hb))
         (fun x hx => by
-          have hb := (siMem_invPos56 hib (aCalcVBPB_mem hA hx).1).2
+          have hb := (siMem_invPos56 hib (aCalcVBPBMem hA hx).1).2
           rw [hd2 _ (ne_of_gt (hpos x hx))]
-          exact siMem_dblK (siMem_mul56K (siMem_mul56K hb hb) hb))
+          exact siMemDblK (siMemMul56K (siMemMul56K hb hb) hb))
 
-theorem aSqrt_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {p0 p1 p2 p3 : QR} {A R : AJ}
+theorem aSqrtEncl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {p0 p1 p2 p3 : QR} {A R : AJ}
     (hA : AEncl b f A) (hok : aSqrt (mkSBox56 b) p0 p1 p2 p3 A = some R) :
     (∀ x, boxMemV2 b x → 0 < f x) ∧ AEncl b (fun x => Real.sqrt (f x)) R := by
   unfold aSqrt at hok; dsimp only at hok
@@ -319,7 +319,7 @@ theorem aSqrt_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {p0 p1 p2 p3 : QR} 
             rw [siSqrtBr56K_eq] at huV huB
             rw [siInvPos56K_eq] at hfv hfb hi2
             have hpos : ∀ x, boxMemV2 b x → 0 < f x := fun x hx => by
-              have h2 := (siMem_invPos56 hi2 (siMem_dblK (aCalcVBPB_mem hA hx).1)).1
+              have h2 := (siMem_invPos56 hi2 (siMemDblK (aCalcVBPBMem hA hx).1)).1
               linarith
             refine ⟨hpos, ?_⟩
             have hsd1 : ∀ y : ℝ, 0 < y → deriv Real.sqrt y = (Real.sqrt y + Real.sqrt y)⁻¹ := fun y
@@ -342,20 +342,20 @@ theorem aSqrt_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {p0 p1 p2 p3 : QR} 
               nlinarith
             have hm := hA.mid_mem
             have hsV := (siMem_sqrtBr56 huV hA.v_mem).2
-            refine aUnary_encl hA (fun i x hx => (aCalcVBPB_mem hA hx).2 i)
+            refine aUnary_encl hA (fun i x hx => (aCalcVBPBMem hA hx).2 i)
               (fun x hx => Real.contDiffAt_sqrt (ne_of_gt (hpos x hx)))
               hsV
-              (by rw [hsd1 _ (hpos _ hm)]; exact (siMem_invPos56 hfv (siMem_dblK hsV)).2)
+              (by rw [hsd1 _ (hpos _ hm)]; exact (siMem_invPos56 hfv (siMemDblK hsV)).2)
               (fun x hx => by
-                have hsB := (siMem_sqrtBr56 huB (aCalcVBPB_mem hA hx).1).2
-                rw [hsd1 _ (hpos x hx)]; exact (siMem_invPos56 hfb (siMem_dblK hsB)).2)
+                have hsB := (siMem_sqrtBr56 huB (aCalcVBPBMem hA hx).1).2
+                rw [hsd1 _ (hpos x hx)]; exact (siMem_invPos56 hfb (siMemDblK hsB)).2)
               (fun x hx => by
-                have hsB := (siMem_sqrtBr56 huB (aCalcVBPB_mem hA hx).1).2
+                have hsB := (siMem_sqrtBr56 huB (aCalcVBPBMem hA hx).1).2
                 rw [hsd2 _ (hpos x hx)]
-                exact siMem_negK (siMem_mul56K (siMem_invPos56 hfb (siMem_dblK hsB)).2
-                  (siMem_invPos56 hi2 (siMem_dblK (aCalcVBPB_mem hA hx).1)).2))
+                exact siMemNegK (siMemMul56K (siMem_invPos56 hfb (siMemDblK hsB)).2
+                  (siMem_invPos56 hi2 (siMemDblK (aCalcVBPBMem hA hx).1)).2))
 
-theorem aAtan_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A) :
+theorem aAtanEncl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A) :
     AEncl b (fun x => Real.arctan (f x)) (aAtan (mkSBox56 b) A) := by
   unfold aAtan; dsimp only
   have h1 : ∀ y : ℝ, deriv Real.arctan y = (1 + y ^ 2)⁻¹ := fun y => by
@@ -369,12 +369,12 @@ theorem aAtan_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEnc
   have hcap : ∀ {VB : SI} {v : ℝ}, siMem VB v → siMem (siCapTight56 VB) (-(2 * v) / (1 + v ^ 2) ^ 2)
     := by
     intro VB v hv; convert siMem_capTight56 hv using 1; ring
-  refine aUnary_encl hA (fun i x hx => (aCalcVBPB_mem hA hx).2 i)
+  refine aUnary_encl hA (fun i x hx => (aCalcVBPBMem hA hx).2 i)
     (fun _ _ => (Real.contDiff_arctan (n := (2 : WithTop ℕ∞))).contDiffAt)
     (by rw [siAtanValue56K_eq]; exact siMem_atanValue56 hA.v_mem)
     (by rw [siAtanFirst56K_eq, h1]; exact siMem_atanFirst56 hA.v_mem)
-    (fun x hx => by rw [siAtanFirst56K_eq, h1]; exact siMem_atanFirst56 (aCalcVBPB_mem hA hx).1)
-    (fun x hx => by rw [siCapTight56K_eq, h2]; exact hcap (aCalcVBPB_mem hA hx).1)
+    (fun x hx => by rw [siAtanFirst56K_eq, h1]; exact siMem_atanFirst56 (aCalcVBPBMem hA hx).1)
+    (fun x hx => by rw [siCapTight56K_eq, h2]; exact hcap (aCalcVBPBMem hA hx).1)
 
 private theorem fhGet_aMulByLin1 (A : AJ) (VA : SI) (PA : FG) (k i j : Fin 6) (bv bg bVB : SI) :
     fhGet (aMulByLin1 A VA PA k.val bv bg bVB).h i j =
@@ -457,31 +457,31 @@ theorem aMulByLin1_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     AEncl b (fun x => f x * (c0 + c1 * x k)) (aMulByLin1 A VA PA k.val bv bg bVB) where
   valid := hA.valid
   diff2 := fun x hx => (hA.diff2 x hx).mul (contDiffAt_const.add (contDiffAt_const.mul
-    (contDiff_coord6 k).contDiffAt))
-  v_mem := siMem_mul56K hA.v_mem hbv
+    (contDiffCoord6 k).contDiffAt))
+  v_mem := siMemMul56K hA.v_mem hbv
   g_mem := fun i => by
     have hm := hA.mid_mem
     have hlin : ContDiffAt ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x k) (boxMidV2 b) :=
-      contDiffAt_const.add (contDiffAt_const.mul (contDiff_coord6 k).contDiffAt)
+      contDiffAt_const.add (contDiffAt_const.mul (contDiffCoord6 k).contDiffAt)
     rw [partial1_mul ((hA.diff2 _ hm).of_le (by norm_num)) (hlin.of_le (by norm_num)) i]
     have hpl : partial1 i (fun x : Fin 6 → ℝ => c0 + c1 * x k) (boxMidV2 b) = if i = k then c1 else
       0 := by
       have hf : HasFDerivAt (fun x : Fin 6 → ℝ => c0 + c1 * x k) (c1 • ContinuousLinearMap.proj k)
         (boxMidV2 b) :=
-        ((hasFDerivAt_const c0 _).add ((hasFDerivAt_coord6 k _).const_mul c1)).congr_fderiv (by
+        ((hasFDerivAt_const c0 _).add ((hasFDerivAtCoord6 k _).const_mul c1)).congr_fderiv (by
           ext v
           simp)
       unfold partial1; rw [hf.fderiv]; by_cases hik : i = k <;> simp [coord, hik]
     rw [hpl]
     by_cases hik : i = k
     · subst hik; have hga := hA.g_mem i
-      have h := siMem_addK (siMem_mul56K hbg hA.v_mem) (siMem_mul56K hga hbv)
+      have h := siMemAddK (siMemMul56K hbg hA.v_mem) (siMemMul56K hga hbv)
       have heq : f (boxMidV2 b) * c1 + (c0 + c1 * boxMidV2 b i) * partial1 i f (boxMidV2 b) =
           c1 * f (boxMidV2 b) + partial1 i f (boxMidV2 b) * (c0 + c1 * boxMidV2 b i) := by ring
       rw [ite_eq_left rfl, heq]
       fin_cases i <;> simpa [aMulByLin1, fgGet] using h
     · have hga := hA.g_mem i
-      have h := siMem_mul56K hga hbv
+      have h := siMemMul56K hga hbv
       rw [ite_eq_right hik, mul_zero, zero_add, mul_comm]
       have hgf : fgGet (aMulByLin1 A VA PA k.val bv bg bVB).g i = siMul56K (fgGet A.g i) bv := by
         have hne : (i.val == k.val) = false := by simp [Fin.val_ne_of_ne hik]
@@ -489,13 +489,13 @@ theorem aMulByLin1_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
       rw [hgf]; exact h
   e_mem := fun i j ξ hξ => by
     have hlin : ContDiffAt ℝ 2 (fun x : Fin 6 → ℝ => c0 + c1 * x k) ξ :=
-      contDiffAt_const.add (contDiffAt_const.mul (contDiff_coord6 k).contDiffAt)
+      contDiffAt_const.add (contDiffAt_const.mul (contDiffCoord6 k).contDiffAt)
     rw [partial2_mul (hA.diff2 ξ hξ) hlin j i]
     have hpl : ∀ m y, partial1 m (fun x : Fin 6 → ℝ => c0 + c1 * x k) y = if m = k then c1 else 0 :=
       fun m y => by
       have hf : HasFDerivAt (fun x : Fin 6 → ℝ => c0 + c1 * x k) (c1 • ContinuousLinearMap.proj k) y
         :=
-        ((hasFDerivAt_const c0 _).add ((hasFDerivAt_coord6 k _).const_mul c1)).congr_fderiv (by
+        ((hasFDerivAt_const c0 _).add ((hasFDerivAtCoord6 k _).const_mul c1)).congr_fderiv (by
           ext v
           simp)
       unfold partial1; rw [hf.fderiv]; by_cases hmk : m = k <;> simp [coord, hmk]
@@ -508,14 +508,14 @@ theorem aMulByLin1_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     rw [fhGet_aMulByLin1 A VA PA k i j bv bg bVB]; dsimp only
     by_cases hi : i = k <;> by_cases hj : j = k
     · subst hi; subst hj; simp only [and_self, ↓reduceIte]
-      convert siMem_addK (siMem_mul56K he hbt) (siMem_dblK (siMem_mul56K hbg (hPA j ξ hξ))) using 1;
+      convert siMemAddK (siMemMul56K he hbt) (siMemDblK (siMemMul56K hbg (hPA j ξ hξ))) using 1;
         ring
     · subst hi; simp only [hj, and_false, ↓reduceIte, mul_zero]
-      convert siMem_addK (siMem_mul56K he hbt) (siMem_mul56K hbg (hPA j ξ hξ)) using 1; ring
+      convert siMemAddK (siMemMul56K he hbt) (siMemMul56K hbg (hPA j ξ hξ)) using 1; ring
     · subst hj; simp only [hi, false_and, ↓reduceIte, zero_mul, zero_add]
-      convert siMem_addK (siMem_mul56K he hbt) (siMem_mul56K hbg (hPA i ξ hξ)) using 1; ring
+      convert siMemAddK (siMemMul56K he hbt) (siMemMul56K hbg (hPA i ξ hξ)) using 1; ring
     · simp only [hi, hj, and_false, ↓reduceIte, mul_zero, zero_mul, add_zero, zero_add]
-      convert siMem_mul56K he hbt using 1; ring
+      convert siMemMul56K he hbt using 1; ring
 
 private theorem partial1_comp_equiv (p : Fin 6 ≃ Fin 6) {f : (Fin 6 → ℝ) → ℝ} {x : Fin 6 → ℝ}
     (hf : DifferentiableAt ℝ f (fun k => x (p k))) (i : Fin 6) :

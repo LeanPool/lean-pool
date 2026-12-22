@@ -23,7 +23,7 @@ open Kepler.Text
 
 /-- Direct proof of `JEJTVGB_std_concl` (`4 ≤ V.ncard ≤ 6`) combining
 `QuadDirect.JEJTVGB_std4_concl_proved` and `PentHexDirect.JEJTVGB_std{5,6}_concl_proved`. -/
-theorem JEJTVGB_std_concl_proved : JEJTVGB_std_concl := by
+theorem JEJTVGB_std_concl_proved : JEJTVGBStdConcl := by
   intro V E FF hclf hpack hV hlo hhi hnonedge hedge
   have hcard : V.ncard = 4 ∨ V.ncard = 5 ∨ V.ncard = 6 := by omega
   rcases hcard with h4 | h5 | h6
@@ -32,7 +32,7 @@ theorem JEJTVGB_std_concl_proved : JEJTVGB_std_concl := by
   · exact PentHexDirect.JEJTVGB_std6_concl_proved V E FF hclf hpack hV h6 hnonedge hedge
 
 /-- Direct True Standard Three proof of all 6 conjuncts of `JEJTVGB_concl`. -/
-theorem JEJTVGB_concl_proved : JEJTVGB_concl :=
+theorem JEJTVGB_concl_proved : JEJTVGBConcl :=
   ⟨JEJTVGB_std_concl_proved,
    QuadDirect.JEJTVGB_std3_concl_proved,
    PentHexDirect.JEJTVGB_pent_diag_concl_proved,
@@ -41,7 +41,7 @@ theorem JEJTVGB_concl_proved : JEJTVGB_concl :=
    QuadDirect.JEJTVGB_quad_diag_concl_proved⟩
 
 /-- Direct proof of `Kepler.Text.lp_main_estimate` (`JEJTVGB_concl` by `rfl`). -/
-theorem lp_main_estimate_proved : lp_main_estimate := JEJTVGB_concl_proved
+theorem lp_main_estimate_proved : lpMainEstimate := JEJTVGB_concl_proved
 
 end Kepler.Text.Local.JejtvgbDirect
 end
@@ -91,7 +91,7 @@ namespace Kepler.Assembly
 theorem textCapstone : TextCapstone := by
   intro a ⟨hTC, ⟨hAllGood, hLPR⟩, hNL⟩
   obtain ⟨hpnn, hox3, hlpineq, hpacka⟩ := hNL
-  have hmain : lp_main_estimate := Kepler.Text.Local.JejtvgbDirect.lp_main_estimate_proved
+  have hmain : lpMainEstimate := Kepler.Text.Local.JejtvgbDirect.lp_main_estimate_proved
   refine kcImpTheKc ?_
   by_contra hneg
   -- Packing chapter conclusion: ¬keplerConjecture yields W ⊆ ballAnnulus with scriptL W > 12.

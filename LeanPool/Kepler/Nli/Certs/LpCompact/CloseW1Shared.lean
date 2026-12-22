@@ -29,7 +29,7 @@ namespace Kepler.Nli.LpCompact.CloseW1
 open OxI
 open Kepler.Text
 open Kepler.Nli.Kc
-open Kepler.Assembly (lpIneqStatement_041 lpIneqStatement_052)
+open Kepler.Assembly (lpIneqStatement041 lpIneqStatement052)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Engines.FermatPoly
@@ -153,28 +153,28 @@ private theorem uy2_c22_pos_on_225 {y1 y2 y3 y4 y5 y6 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (h4 : 2 ≤ y4 ∧ y4 ≤ 9 / 4) (h5 : 2 ≤ y5 ∧ y5 ≤ 9 / 4) (h6 : 2 ≤ y6 ∧ y6 ≤ 9 / 4) :
     0 < uy2Core (-(11 / 50 : ℝ)) y1 y2 y3 y4 y5 y6 := by
-  have hcl : (qrToQ cLin_R3_C1_225_uy2_6d : ℝ) = -(11 / 50 : ℝ) :=
-    qrToQ_neg_rat_eq_s cLin_R3_C1_225_uy2_6d 11 50
+  have hcl : (qrToQ cLinR3C1At225Uy2At6d : ℝ) = -(11 / 50 : ℝ) :=
+    qrToQ_neg_rat_eq_s cLinR3C1At225Uy2At6d 11 50
   have hord : ∀ a2 a3 a5 a6 : ℝ,
       (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
       (2 ≤ a5 ∧ a5 ≤ 9 / 4) → (2 ≤ a6 ∧ a6 ≤ 9 / 4) → a2 ≤ a3 →
       0 < uy2Core (-(11 / 50 : ℝ)) y1 a2 a3 y4 a5 a6 := by
     intro a2 a3 a5 a6 ha2 ha3 ha5 ha6 h23
-    have hmem : (tBox box_R3_C1_225_uy2_6d).mem (vec6 y1 a2 a3 y4 a5 a6) := by
-      have hm := memVec6_qr_s box_R3_C1_225_uy2_6d y1 a2 a3 y4 a5 a6
+    have hmem : (tBox boxR3C1At225Uy2At6d).mem (vec6 y1 a2 a3 y4 a5 a6) := by
+      have hm := memVec6_qr_s boxR3C1At225Uy2At6d y1 a2 a3 y4 a5 a6
         ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩
         ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨9, 3⟩ ⟨9, 3⟩ ⟨9, 3⟩ (by decide +kernel)
       rw [qr2_eq_s, qr252_eq_s, qr9_4_eq_s] at hm
       exact hm h1 ha2 ha3 h4 ha5 ha6
-    have hsym : ∀ p ∈ sym_R3_C1_225_uy2_6d, vec6 y1 a2 a3 y4 a5 a6 p.1 ≤ vec6 y1 a2 a3 y4 a5 a6 p.2
+    have hsym : ∀ p ∈ symR3C1At225Uy2At6d, vec6 y1 a2 a3 y4 a5 a6 p.1 ≤ vec6 y1 a2 a3 y4 a5 a6 p.2
       := by
-      intro p hp; simp only [sym_R3_C1_225_uy2_6d, List.mem_cons, List.not_mem_nil, or_false] at hp
+      intro p hp; simp only [symR3C1At225Uy2At6d, List.mem_cons, List.not_mem_nil, or_false] at hp
       subst hp; exact h23
     have hD : 0 < deltaY y1 a2 a3 y4 a5 a6 :=
       deltaY_pos_252_30_4 h1 ha2 ha3 ⟨h4.1, by linarith [h4.2]⟩
         ⟨ha5.1, by linarith [ha5.2]⟩ ⟨ha6.1, by linarith [ha6.2]⟩
-    have hp := checkFermatTree_sound 0 cLin_R3_C1_225_uy2_6d sym_R3_C1_225_uy2_6d
-      box_R3_C1_225_uy2_6d tree_R3_C1_225_uy2_6d cert_R3_C1_225_uy2_6d
+    have hp := checkFermatTree_sound 0 cLinR3C1At225Uy2At6d symR3C1At225Uy2At6d
+      boxR3C1At225Uy2At6d treeR3C1At225Uy2At6d cert_R3_C1_225_uy2_6d
       (vec6 y1 a2 a3 y4 a5 a6) hmem hsym (by simpa [vec6] using hD)
     simpa [uy2Target, vec6, hcl] using hp
   by_cases h23 : y2 ≤ y3
@@ -469,7 +469,7 @@ private theorem close_s3_225_family {bhi c0_r ca_r cb_r : ℝ} {c0_q : QR} {cy_q
     · rw [taum_cyc2]; have := fLHH y3 y1 y2 h3 h1 h2; linarith
     · have := fHHH y1 y2 y3 h1 h2 h3; linarith
 
-theorem lpW1_4491491732 : lpIneqStatement_052 := by
+theorem lpW1_4491491732 : lpIneqStatement052 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have h218 : (2.18 : ℝ) = 109 / 50 := by norm_num
   have h225 : (2.25 : ℝ) = 9 / 4 := by norm_num
@@ -489,32 +489,32 @@ theorem lpW1_4491491732 : lpIneqStatement_052 := by
       match i with
       | 0 | 1 | 2 => exact qrToQ_neg_rat_eq_s ⟨-1631, 9999⟩ 1631 10000
       | 3 | 4 | 5 => exact qrToQ_neg_rat_eq_s ⟨-2127, 9999⟩ 2127 10000)
-    (sub252_of_qr box_nliLp_4491491732_face_3d_LLL (by decide +kernel))
-    (sub252_of_qr box_nliLp_4491491732_face_3d_LLH (by decide +kernel))
-    (sub252_of_qr box_nliLp_4491491732_face_3d_LHH (by decide +kernel))
-    (sub252_of_qr box_nliLp_4491491732_face_3d_HHH (by decide +kernel))
+    (sub252_of_qr boxNliLp4491491732Face3dLLL (by decide +kernel))
+    (sub252_of_qr boxNliLp4491491732Face3dLLH (by decide +kernel))
+    (sub252_of_qr boxNliLp4491491732Face3dLHH (by decide +kernel))
+    (sub252_of_qr boxNliLp4491491732Face3dHHH (by decide +kernel))
     cert_nliLp_4491491732_face_3d_LLL cert_nliLp_4491491732_face_3d_LLH
       cert_nliLp_4491491732_face_3d_LHH cert_nliLp_4491491732_face_3d_HHH
     (fun a1 a2 a3 h1 h2 h3 => by
-      have hm := memVec6_qr_s box_nliLp_4491491732_face_3d_LLL a1 a2 a3 2 2 2
+      have hm := memVec6_qr_s boxNliLp4491491732Face3dLLL a1 a2 a3 2 2 2
         ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩
           (by decide +kernel)
       rw [qr2_eq_s, qr109_eq_s] at hm; exact hm h1 h2 h3 ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩ ⟨le_rfl,
         le_rfl⟩)
     (fun a1 a2 a3 h1 h2 h3 => by
-      have hm := memVec6_qr_s box_nliLp_4491491732_face_3d_LLH a1 a2 a3 (9 / 4) 2 2
+      have hm := memVec6_qr_s boxNliLp4491491732Face3dLLH a1 a2 a3 (9 / 4) 2 2
         ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨9, 3⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨9, 3⟩ ⟨2, 0⟩ ⟨2, 0⟩
           (by decide +kernel)
       rw [qr2_eq_s, qr109_eq_s, qr9_4_eq_s] at hm; exact hm h1 h2 h3 ⟨le_rfl, le_rfl⟩ ⟨le_rfl,
         le_rfl⟩ ⟨le_rfl, le_rfl⟩)
     (fun a1 a2 a3 h1 h2 h3 => by
-      have hm := memVec6_qr_s box_nliLp_4491491732_face_3d_LHH a1 a2 a3 2 (9 / 4) (9 / 4)
+      have hm := memVec6_qr_s boxNliLp4491491732Face3dLHH a1 a2 a3 2 (9 / 4) (9 / 4)
         ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨9, 3⟩ ⟨9, 3⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨2, 0⟩ ⟨9, 3⟩ ⟨9, 3⟩
           (by decide +kernel)
       rw [qr2_eq_s, qr109_eq_s, qr9_4_eq_s] at hm; exact hm h1 h2 h3 ⟨le_rfl, le_rfl⟩ ⟨le_rfl,
         le_rfl⟩ ⟨le_rfl, le_rfl⟩)
     (fun a1 a2 a3 h1 h2 h3 => by
-      have hm := memVec6_qr_s box_nliLp_4491491732_face_3d_HHH a1 a2 a3 (9 / 4) (9 / 4) (9 / 4)
+      have hm := memVec6_qr_s boxNliLp4491491732Face3dHHH a1 a2 a3 (9 / 4) (9 / 4) (9 / 4)
         ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨9, 3⟩ ⟨9, 3⟩ ⟨9, 3⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨9, 3⟩ ⟨9, 3⟩ ⟨9, 3⟩
           (by decide +kernel)
       rw [qr2_eq_s, qr109_eq_s, qr9_4_eq_s] at hm; exact hm h1 h2 h3 ⟨le_rfl, le_rfl⟩ ⟨le_rfl,
@@ -529,27 +529,27 @@ private theorem uy2_c171_pos_on_std6 {y1 y2 y3 y4 y5 y6 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (h4 : 2 ≤ y4 ∧ y4 ≤ 63 / 25) (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
     0 < uy2Core (-(171 / 1000 : ℝ)) y1 y2 y3 y4 y5 y6 := by
-  have hcl : (qrToQ cLin_R3_C1_std6_uy2_6d : ℝ) = -(171 / 1000 : ℝ) :=
-    qrToQ_neg_rat_eq_s cLin_R3_C1_std6_uy2_6d 171 1000
+  have hcl : (qrToQ cLinR3C1Std6Uy2At6d : ℝ) = -(171 / 1000 : ℝ) :=
+    qrToQ_neg_rat_eq_s cLinR3C1Std6Uy2At6d 171 1000
   have hord : ∀ a2 a3 a5 a6 : ℝ,
       (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
       (2 ≤ a5 ∧ a5 ≤ 63 / 25) → (2 ≤ a6 ∧ a6 ≤ 63 / 25) → a2 ≤ a3 →
       0 < uy2Core (-(171 / 1000 : ℝ)) y1 a2 a3 y4 a5 a6 := by
     intro a2 a3 a5 a6 ha2 ha3 ha5 ha6 h23
-    have hmem : (tBox box_R3_C1_std6_uy2_6d).mem (vec6 y1 a2 a3 y4 a5 a6) := by
-      have hm := memVec6_qr_s box_R3_C1_std6_uy2_6d y1 a2 a3 y4 a5 a6
+    have hmem : (tBox boxR3C1Std6Uy2At6d).mem (vec6 y1 a2 a3 y4 a5 a6) := by
+      have hm := memVec6_qr_s boxR3C1Std6Uy2At6d y1 a2 a3 y4 a5 a6
         ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩
         ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ (by decide +kernel)
       rw [qr2_eq_s, qr252_eq_s] at hm
       exact hm h1 ha2 ha3 h4 ha5 ha6
-    have hsym : ∀ p ∈ sym_R3_C1_std6_uy2_6d, vec6 y1 a2 a3 y4 a5 a6 p.1 ≤ vec6 y1 a2 a3 y4 a5 a6 p.2
+    have hsym : ∀ p ∈ symR3C1Std6Uy2At6d, vec6 y1 a2 a3 y4 a5 a6 p.1 ≤ vec6 y1 a2 a3 y4 a5 a6 p.2
       := by
-      intro p hp; simp only [sym_R3_C1_std6_uy2_6d, List.mem_cons, List.not_mem_nil, or_false] at hp
+      intro p hp; simp only [symR3C1Std6Uy2At6d, List.mem_cons, List.not_mem_nil, or_false] at hp
       subst hp; exact h23
     have hD : 0 < deltaY y1 a2 a3 y4 a5 a6 :=
       deltaY_pos_252_30_4 h1 ha2 ha3 ⟨h4.1, by linarith [h4.2]⟩ ha5 ha6
-    have hp := checkFermatTree_sound 0 cLin_R3_C1_std6_uy2_6d sym_R3_C1_std6_uy2_6d
-      box_R3_C1_std6_uy2_6d tree_R3_C1_std6_uy2_6d cert_R3_C1_std6_uy2_6d
+    have hp := checkFermatTree_sound 0 cLinR3C1Std6Uy2At6d symR3C1Std6Uy2At6d
+      boxR3C1Std6Uy2At6d treeR3C1Std6Uy2At6d cert_R3_C1_std6_uy2_6d
       (vec6 y1 a2 a3 y4 a5 a6) hmem hsym (by simpa [vec6] using hD)
     simpa [uy2Target, vec6, hcl] using hp
   by_cases h23 : y2 ≤ y3
@@ -791,7 +791,7 @@ theorem c1_std6_pos_of_corners {c4 c5 c6 K y1 y2 y3 y4 y5 y6 : ℝ}
 
 /-! ## 5. Closure of `nliLp_3636849632` (`lpIneqStatement_041`) via `C1_std6_c171` -/
 
-theorem lpW1_3636849632 : lpIneqStatement_041 := by
+theorem lpW1_3636849632 : lpIneqStatement041 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have h218 : (2.18 : ℝ) = 109 / 50 := by norm_num
   have h252 : (2.52 : ℝ) = 63 / 25 := by norm_num
@@ -858,16 +858,16 @@ theorem lpW1_3636849632 : lpIneqStatement_041 := by
           exact le_of_not_ge h23
         linarith
     rcases ha4 with rfl | rfl <;> rcases ha5 with rfl | rfl <;> rcases ha6 with rfl | rfl
-    · exact hwing (sub252_of_qr box_nliLp_3636849632_face_3d_LLL (by decide +kernel))
+    · exact hwing (sub252_of_qr boxNliLp3636849632Face3dLLL (by decide +kernel))
         cert_nliLp_3636849632_face_3d_LLL fun b2 b3 hb2 hb3 => by
-          have hm := memVec6_qr_s box_nliLp_3636849632_face_3d_LLL y1 b2 b3 2 2 2
+          have hm := memVec6_qr_s boxNliLp3636849632Face3dLLL y1 b2 b3 2 2 2
             ⟨109, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩
               ⟨2, 0⟩ (by decide +kernel)
           simp only [qr2_eq_s, qr109_eq_s, qr252_eq_s] at hm; exact hm hy1 hb2 hb3 ⟨le_rfl, le_rfl⟩
             ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩
-    · exact heval (sub252_of_qr box_nliLp_3636849632_face_3d_LLH (by decide +kernel))
+    · exact heval (sub252_of_qr boxNliLp3636849632Face3dLLH (by decide +kernel))
         cert_nliLp_3636849632_face_3d_LLH (by
-          have hm := memVec6_qr_s box_nliLp_3636849632_face_3d_LLH y1 y2 y3 2 2 (63 / 25)
+          have hm := memVec6_qr_s boxNliLp3636849632Face3dLLH y1 y2 y3 2 2 (63 / 25)
             ⟨109, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨2, 0⟩ ⟨2,
               0⟩ ⟨63, 24⟩ (by decide +kernel)
           simp only [qr2_eq_s, qr109_eq_s, qr252_eq_s] at hm; exact hm hy1 hy2 hy3 ⟨le_rfl, le_rfl⟩
@@ -875,32 +875,32 @@ theorem lpW1_3636849632 : lpIneqStatement_041 := by
         (fun _ h => by cases h)
     · rw [taum_swap23]
       have := heval (a1 := y1) (a2 := y3) (a3 := y2) (a4 := 2) (a5 := 2) (a6 := 63 / 25)
-        (sub252_of_qr box_nliLp_3636849632_face_3d_LLH (by decide +kernel))
+        (sub252_of_qr boxNliLp3636849632Face3dLLH (by decide +kernel))
         cert_nliLp_3636849632_face_3d_LLH (by
-          have hm := memVec6_qr_s box_nliLp_3636849632_face_3d_LLH y1 y3 y2 2 2 (63 / 25)
+          have hm := memVec6_qr_s boxNliLp3636849632Face3dLLH y1 y3 y2 2 2 (63 / 25)
             ⟨109, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨2, 0⟩ ⟨2,
               0⟩ ⟨63, 24⟩ (by decide +kernel)
           simp only [qr2_eq_s, qr109_eq_s, qr252_eq_s] at hm; exact hm hy1 hy3 hy2 ⟨le_rfl, le_rfl⟩
             ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩)
         (fun _ h => by cases h)
       linarith
-    · exact hwing (sub252_of_qr box_nliLp_3636849632_face_3d_LHH (by decide +kernel))
+    · exact hwing (sub252_of_qr boxNliLp3636849632Face3dLHH (by decide +kernel))
         cert_nliLp_3636849632_face_3d_LHH fun b2 b3 hb2 hb3 => by
-          have hm := memVec6_qr_s box_nliLp_3636849632_face_3d_LHH y1 b2 b3 2 (63 / 25) (63 / 25)
+          have hm := memVec6_qr_s boxNliLp3636849632Face3dLHH y1 b2 b3 2 (63 / 25) (63 / 25)
             ⟨109, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨2, 0⟩
               ⟨63, 24⟩ ⟨63, 24⟩ (by decide +kernel)
           simp only [qr2_eq_s, qr109_eq_s, qr252_eq_s] at hm; exact hm hy1 hb2 hb3 ⟨le_rfl, le_rfl⟩
             ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩
-    · exact hwing (sub252_of_qr box_nliLp_3636849632_face_3d_HLL (by decide +kernel))
+    · exact hwing (sub252_of_qr boxNliLp3636849632Face3dHLL (by decide +kernel))
         cert_nliLp_3636849632_face_3d_HLL fun b2 b3 hb2 hb3 => by
-          have hm := memVec6_qr_s box_nliLp_3636849632_face_3d_HLL y1 b2 b3 (63 / 25) 2 2
+          have hm := memVec6_qr_s boxNliLp3636849632Face3dHLL y1 b2 b3 (63 / 25) 2 2
             ⟨109, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨63, 24⟩ ⟨2,
               0⟩ ⟨2, 0⟩ (by decide +kernel)
           simp only [qr2_eq_s, qr109_eq_s, qr252_eq_s] at hm; exact hm hy1 hb2 hb3 ⟨le_rfl, le_rfl⟩
             ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩
-    · exact heval (sub252_of_qr box_nliLp_3636849632_face_3d_HLH (by decide +kernel))
+    · exact heval (sub252_of_qr boxNliLp3636849632Face3dHLH (by decide +kernel))
         cert_nliLp_3636849632_face_3d_HLH (by
-          have hm := memVec6_qr_s box_nliLp_3636849632_face_3d_HLH y1 y2 y3 (63 / 25) 2 (63 / 25)
+          have hm := memVec6_qr_s boxNliLp3636849632Face3dHLH y1 y2 y3 (63 / 25) 2 (63 / 25)
             ⟨109, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨63, 24⟩
               ⟨2, 0⟩ ⟨63, 24⟩ (by decide +kernel)
           simp only [qr2_eq_s, qr109_eq_s, qr252_eq_s] at hm; exact hm hy1 hy2 hy3 ⟨le_rfl, le_rfl⟩
@@ -908,18 +908,18 @@ theorem lpW1_3636849632 : lpIneqStatement_041 := by
         (fun _ h => by cases h)
     · rw [taum_swap23]
       have := heval (a1 := y1) (a2 := y3) (a3 := y2) (a4 := 63 / 25) (a5 := 2) (a6 := 63 / 25)
-        (sub252_of_qr box_nliLp_3636849632_face_3d_HLH (by decide +kernel))
+        (sub252_of_qr boxNliLp3636849632Face3dHLH (by decide +kernel))
         cert_nliLp_3636849632_face_3d_HLH (by
-          have hm := memVec6_qr_s box_nliLp_3636849632_face_3d_HLH y1 y3 y2 (63 / 25) 2 (63 / 25)
+          have hm := memVec6_qr_s boxNliLp3636849632Face3dHLH y1 y3 y2 (63 / 25) 2 (63 / 25)
             ⟨109, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨63, 24⟩
               ⟨2, 0⟩ ⟨63, 24⟩ (by decide +kernel)
           simp only [qr2_eq_s, qr109_eq_s, qr252_eq_s] at hm; exact hm hy1 hy3 hy2 ⟨le_rfl, le_rfl⟩
             ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩)
         (fun _ h => by cases h)
       linarith
-    · exact hwing (sub252_of_qr box_nliLp_3636849632_face_3d_HHH (by decide +kernel))
+    · exact hwing (sub252_of_qr boxNliLp3636849632Face3dHHH (by decide +kernel))
         cert_nliLp_3636849632_face_3d_HHH fun b2 b3 hb2 hb3 => by
-          have hm := memVec6_qr_s box_nliLp_3636849632_face_3d_HHH y1 b2 b3 (63 / 25) (63 / 25) (63
+          have hm := memVec6_qr_s boxNliLp3636849632Face3dHHH y1 b2 b3 (63 / 25) (63 / 25) (63
             / 25)
             ⟨109, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨63, 24⟩ ⟨109, 49⟩ ⟨109, 49⟩ ⟨63, 24⟩
               ⟨63, 24⟩ ⟨63, 24⟩ (by decide +kernel)

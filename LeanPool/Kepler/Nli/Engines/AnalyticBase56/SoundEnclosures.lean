@@ -105,19 +105,19 @@ theorem siOne_mem : siMem siOne 1 := by
 theorem siTwo_mem : siMem siTwo 2 := by
   simp only [siTwo, siMem]; constructor <;> norm_num [pSNat56]
 
-theorem siMem_addK {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
+theorem siMemAddK {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
     siMem (siAddK I J) (x + y) := by rw [siAddK_eq]; exact siMem_add hx hy
 
-theorem siMem_subK {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
+theorem siMemSubK {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
     siMem (siSubK I J) (x - y) := by rw [siSubK_eq]; exact siMem_sub hx hy
 
-theorem siMem_negK {I : SI} {x : ℝ} (hx : siMem I x) :
+theorem siMemNegK {I : SI} {x : ℝ} (hx : siMem I x) :
     siMem (siNegK I) (-x) := by rw [siNegK_eq]; exact siMem_neg hx
 
-theorem siMem_dblK {I : SI} {x : ℝ} (hx : siMem I x) :
+theorem siMemDblK {I : SI} {x : ℝ} (hx : siMem I x) :
     siMem (siDblK I) (x + x) := by rw [siDblK_eq]; exact siMem_dbl hx
 
-theorem siMem_mul56K {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
+theorem siMemMul56K {I J : SI} {x y : ℝ} (hx : siMem I x) (hy : siMem J y) :
     siMem (siMul56K I J) (x * y) := by rw [siMul56K_eq]; exact siMem_mul56 hx hy
 
 theorem siMem_packQR56K (q : QR) : siMem (siPackQR56K q) (V2Sound.qrToQ q : ℝ) := by
@@ -240,14 +240,14 @@ theorem ztMul_ge (a w : Nat) :
     have h := nat_div_le_shiftRight56_add_one (a * w)
     rw [Nat.cast_mul] at h; exact h
 
-theorem shiftRight1_add1_ge (q : Nat) : (q : ℝ) / 2 ≤ ((Nat.shiftRight (Nat.add q 1) 1 : Nat) : ℝ)
+theorem shiftRight1Add1Ge (q : Nat) : (q : ℝ) / 2 ≤ ((Nat.shiftRight (Nat.add q 1) 1 : Nat) : ℝ)
   := by
   rw [nat_shiftRight_eq_div_pow]
   have hnat : q ≤ 2 * ((q + 1) / 2) := by omega
   have hR : (q : ℝ) ≤ 2 * (((q + 1) / 2 : Nat) : ℝ) := by exact_mod_cast hnat
   linarith
 
-theorem ztSum6_bound (w : Fin 6 → Nat) (a : Fin 6 → Nat) (y : Fin 6 → ℝ) (v : Fin 6 → ℝ)
+theorem ztSum6Bound (w : Fin 6 → Nat) (a : Fin 6 → Nat) (y : Fin 6 → ℝ) (v : Fin 6 → ℝ)
     (hy : ∀ k, |y k| ≤ (w k : ℝ) / (pSNat56 : ℝ))
     (hv : ∀ k, |v k| ≤ (a k : ℝ) / (pSNat56 : ℝ)) :
     |∑ k : Fin 6, y k * v k| ≤
@@ -281,7 +281,7 @@ private theorem aCalcVBPB_gradient (box : SBox56) (A : AJ) (i : Fin 6) :
     fgGet (aCalcVBPB box A).2 i = ziInf (fgGet A.g i) (aHessianRowBound box A i) := by
   fin_cases i <;> rfl
 
-theorem aCalcVBPB_mem {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A)
+theorem aCalcVBPBMem {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A)
     {x : Fin 6 → ℝ} (hx : boxMemV2 b x) :
     siMem (aCalcVBPB (mkSBox56 b) A).1 (f x) ∧
     (∀ i : Fin 6, siMem (fgGet (aCalcVBPB (mkSBox56 b) A).2 i) (partial1 i f x)) := by
@@ -294,13 +294,13 @@ theorem aCalcVBPB_mem {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : A
   have hrow_of : ∀ (ξ : Fin 6 → ℝ), boxMemV2 b ξ → ∀ (i : Fin 6),
       |∑ k : Fin 6, (x k - boxMidV2 b k) * partial2 k i f ξ| ≤ (r i : ℝ) / (pSNat56 : ℝ) := fun ξ hξ
         i =>
-    ztSum6_bound (fun k => box.w.get k) (fun k => ziAbs (fhGet A.h i k))
+    ztSum6Bound (fun k => box.w.get k) (fun k => ziAbs (fhGet A.h i k))
       (fun k => x k - boxMidV2 b k) (fun k => partial2 k i f ξ) hδ
       (fun k => by rw [ziAbs_eq]; exact siMem_abs (hA.e_mem i k ξ hξ))
   constructor
   · obtain ⟨ξ, hξ, hT⟩ := taylorN_exact_point (D := {y | boxMemV2 b y})
       hA.mid_mem (fun y hy t ht => sBoxOk_convex hb hy t ht) hA.diff2 hx
-    have hgl := ztSum6_bound (fun k => box.w.get k) (fun k => ziAbs (fgGet A.g k))
+    have hgl := ztSum6Bound (fun k => box.w.get k) (fun k => ziAbs (fgGet A.g k))
       (fun k => x k - boxMidV2 b k) (fun k => partial1 k f (boxMidV2 b)) hδ
       (fun k => by rw [ziAbs_eq]; exact siMem_abs (hA.g_mem k))
     have hinner : ∀ i : Fin 6, |∑ j : Fin 6, (x i - boxMidV2 b i) * (x j - boxMidV2 b j) * partial2
@@ -331,7 +331,7 @@ theorem aCalcVBPB_mem {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : A
         ((Nat.shiftRight (Nat.add qN 1) 1 : Nat) : ℝ) / (pSNat56 : ℝ) := by
       rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
       have hhalf := mul_le_mul_of_nonneg_left hsum_le (by norm_num : (0 : ℝ) ≤ 1 / 2)
-      have hqsr := div_le_div_of_nonneg_right (shiftRight1_add1_ge qN) hpS.le
+      have hqsr := div_le_div_of_nonneg_right (shiftRight1Add1Ge qN) hpS.le
       have hsum_eq : (∑ i : Fin 6, (ztMul (r i) (box.w.get i) : ℝ)) = (qN : ℝ) := by
         rw [Fin.sum_univ_six]; simp only [qN, SBoxW.get, Nat.add_eq, Nat.cast_add]; ring
       rw [hsum_eq] at hhalf

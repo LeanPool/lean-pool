@@ -22,10 +22,10 @@ open Kepler.Nli.Masters (MastersAnalyticSpec checkMastersTree checkMastersTree_b
 
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x0`. -/
-noncomputable def rm5_m1_d3_x0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def rm5M1D3X0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t0`. -/
-noncomputable def rm5_m1_d3_t0 : RestTree :=
+noncomputable def rm5M1D3T0 : RestTree :=
   .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
    .bisect 2 ⟨(102897 : Int), 49999⟩ (
     .bisect 5 ⟨(102897 : Int), 49999⟩ (
@@ -58,13 +58,13 @@ noncomputable def rm5_m1_d3_t0 : RestTree :=
       .disj 1 (.k2t 1 [⟨(12242033642767 : Int), 999999999999⟩, ⟨(765127102673 : Int), 62499999999⟩, ⟨(10310014906299 : Int), 999999999999⟩, ⟨(2781642450447 : Int), 199999999999⟩])) (
       .disj 1 (.k2t 1 [⟨(3189998115379 : Int), 249999999999⟩, ⟨(12759992461517 : Int), 999999999999⟩, ⟨(5466475939649 : Int), 499999999999⟩, ⟨(14356370656991 : Int), 999999999999⟩])))))
 
-private theorem rm5_m1_d3_h0 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x0 rm5_m1_d3_t0 = true := by decide +kernel
+private theorem rm5_m1_d3_h0 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X0 rm5M1D3T0 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x1`. -/
-noncomputable def rm5_m1_d3_x1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def rm5M1D3X1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t1`. -/
-noncomputable def rm5_m1_d3_t1 : RestTree :=
+noncomputable def rm5M1D3T1 : RestTree :=
   .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
    .bisect 5 ⟨(102897 : Int), 49999⟩ (
     .disj 1 (.k2t 1 [⟨(13167516799373 : Int), 999999999999⟩, ⟨(6583758399687 : Int), 499999999999⟩, ⟨(1377583074559 : Int), 124999999999⟩, ⟨(15010394704193 : Int), 999999999999⟩])) (
@@ -81,26 +81,26 @@ noncomputable def rm5_m1_d3_t1 : RestTree :=
       .disj 1 (.k2t 1 [⟨(6400142614563 : Int), 499999999999⟩, ⟨(12800285229127 : Int), 999999999999⟩, ⟨(1081095624483 : Int), 99999999999⟩, ⟨(7259783553357 : Int), 499999999999⟩])) (
       .disj 1 (.k2t 1 [⟨(13251909556189 : Int), 999999999999⟩, ⟨(1325190955619 : Int), 99999999999⟩, ⟨(11337683272603 : Int), 999999999999⟩, ⟨(7461285944477 : Int), 499999999999⟩])))))
 
-private theorem rm5_m1_d3_h1 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x1 rm5_m1_d3_t1 = true := by decide +kernel
+private theorem rm5_m1_d3_h1 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X1 rm5M1D3T1 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x2`. -/
-noncomputable def rm5_m1_d3_x2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def rm5M1D3X2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t2`. -/
-noncomputable def rm5_m1_d3_t2 : RestTree :=
-  .bisect 4 ⟨(52897 : Int), 24999⟩ rm5_m1_d3_t0 rm5_m1_d3_t1
+noncomputable def rm5M1D3T2 : RestTree :=
+  .bisect 4 ⟨(52897 : Int), 24999⟩ rm5M1D3T0 rm5M1D3T1
 
 private theorem rm5_m1_d3_h2 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x2 rm5_m1_d3_t2 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X2 rm5M1D3T2 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x0 rm5_m1_d3_x1 (by decide +kernel) rm5_m1_d3_h0 rm5_m1_d3_h1
+  checkMastersTree_bisect_eq rm5M1D3X0 rm5M1D3X1 (by decide +kernel) rm5_m1_d3_h0 rm5_m1_d3_h1
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x3`. -/
-noncomputable def rm5_m1_d3_x3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t3`. -/
-noncomputable def rm5_m1_d3_t3 : RestTree :=
+noncomputable def rm5M1D3T3 : RestTree :=
   .bisect 4 ⟨(52897 : Int), 24999⟩ (
    .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
     .bisect 5 ⟨(108691 : Int), 49999⟩ (
@@ -121,26 +121,26 @@ noncomputable def rm5_m1_d3_t3 : RestTree :=
      .disj 1 (.k2t 1 [⟨(6794633263331 : Int), 499999999999⟩, ⟨(13589266526663 : Int), 999999999999⟩, ⟨(2259942549901 : Int), 199999999999⟩, ⟨(3109037286647 : Int), 199999999999⟩])) (
      .disj 1 (.k2t 1 [⟨(13994693436913 : Int), 999999999999⟩, ⟨(6997346718457 : Int), 499999999999⟩, ⟨(5895438756821 : Int), 499999999999⟩, ⟨(15895851541981 : Int), 999999999999⟩]))))
 
-private theorem rm5_m1_d3_h3 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x3 rm5_m1_d3_t3 = true := by decide +kernel
+private theorem rm5_m1_d3_h3 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X3 rm5M1D3T3 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x4`. -/
-noncomputable def rm5_m1_d3_x4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t4`. -/
-noncomputable def rm5_m1_d3_t4 : RestTree :=
-  .bisect 5 ⟨(52897 : Int), 24999⟩ rm5_m1_d3_t2 rm5_m1_d3_t3
+noncomputable def rm5M1D3T4 : RestTree :=
+  .bisect 5 ⟨(52897 : Int), 24999⟩ rm5M1D3T2 rm5M1D3T3
 
 private theorem rm5_m1_d3_h4 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x4 rm5_m1_d3_t4 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X4 rm5M1D3T4 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x2 rm5_m1_d3_x3 (by decide +kernel) rm5_m1_d3_h2 rm5_m1_d3_h3
+  checkMastersTree_bisect_eq rm5M1D3X2 rm5M1D3X3 (by decide +kernel) rm5_m1_d3_h2 rm5_m1_d3_h3
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x5`. -/
-noncomputable def rm5_m1_d3_x5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def rm5M1D3X5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t5`. -/
-noncomputable def rm5_m1_d3_t5 : RestTree :=
+noncomputable def rm5M1D3T5 : RestTree :=
   .bisect 4 ⟨(52897 : Int), 24999⟩ (
    .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
     .bisect 5 ⟨(102897 : Int), 49999⟩ (
@@ -167,13 +167,13 @@ noncomputable def rm5_m1_d3_t5 : RestTree :=
       .disj 1 (.k2t 1 [⟨(13786931694563 : Int), 999999999999⟩, ⟨(3446732923641 : Int), 249999999999⟩, ⟨(370138921823 : Int), 31249999999⟩, ⟨(15487675162467 : Int), 999999999999⟩]))) (
      .disj 1 (.k2t 1 [⟨(14025895486321 : Int), 999999999999⟩, ⟨(7012947743161 : Int), 499999999999⟩, ⟨(1185024557681 : Int), 99999999999⟩, ⟨(15906701988651 : Int), 999999999999⟩]))))
 
-private theorem rm5_m1_d3_h5 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x5 rm5_m1_d3_t5 = true := by decide +kernel
+private theorem rm5_m1_d3_h5 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X5 rm5M1D3T5 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x6`. -/
-noncomputable def rm5_m1_d3_x6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t6`. -/
-noncomputable def rm5_m1_d3_t6 : RestTree :=
+noncomputable def rm5M1D3T6 : RestTree :=
   .bisect 4 ⟨(52897 : Int), 24999⟩ (
    .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
     .disj 1 (.k2t 1 [⟨(14174638715013 : Int), 999999999999⟩, ⟨(7087319357507 : Int), 499999999999⟩, ⟨(239429947639 : Int), 19999999999⟩, ⟨(16078682030449 : Int), 999999999999⟩])) (
@@ -186,39 +186,39 @@ noncomputable def rm5_m1_d3_t6 : RestTree :=
     .disj 1 (.k2t 1 [⟨(3733702309659 : Int), 249999999999⟩, ⟨(14934809238637 : Int), 999999999999⟩, ⟨(1286705799249 : Int), 99999999999⟩, ⟨(8374602566791 : Int), 499999999999⟩])) (
     .disj 1 (.k2t 1 [⟨(4688190233 : Int), 319999999⟩, ⟨(7325297239063 : Int), 499999999999⟩, ⟨(6157137240961 : Int), 499999999999⟩, ⟨(4165621810643 : Int), 249999999999⟩])))
 
-private theorem rm5_m1_d3_h6 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x6 rm5_m1_d3_t6 = true := by decide +kernel
+private theorem rm5_m1_d3_h6 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X6 rm5M1D3T6 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x7`. -/
-noncomputable def rm5_m1_d3_x7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t7`. -/
-noncomputable def rm5_m1_d3_t7 : RestTree :=
-  .bisect 5 ⟨(52897 : Int), 24999⟩ rm5_m1_d3_t5 rm5_m1_d3_t6
+noncomputable def rm5M1D3T7 : RestTree :=
+  .bisect 5 ⟨(52897 : Int), 24999⟩ rm5M1D3T5 rm5M1D3T6
 
 private theorem rm5_m1_d3_h7 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x7 rm5_m1_d3_t7 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X7 rm5M1D3T7 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x5 rm5_m1_d3_x6 (by decide +kernel) rm5_m1_d3_h5 rm5_m1_d3_h6
+  checkMastersTree_bisect_eq rm5M1D3X5 rm5M1D3X6 (by decide +kernel) rm5_m1_d3_h5 rm5_m1_d3_h6
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x8`. -/
-noncomputable def rm5_m1_d3_x8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t8`. -/
-noncomputable def rm5_m1_d3_t8 : RestTree :=
-  .bisect 2 ⟨(52897 : Int), 24999⟩ rm5_m1_d3_t4 rm5_m1_d3_t7
+noncomputable def rm5M1D3T8 : RestTree :=
+  .bisect 2 ⟨(52897 : Int), 24999⟩ rm5M1D3T4 rm5M1D3T7
 
 private theorem rm5_m1_d3_h8 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x8 rm5_m1_d3_t8 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X8 rm5M1D3T8 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x4 rm5_m1_d3_x7 (by decide +kernel) rm5_m1_d3_h4 rm5_m1_d3_h7
+  checkMastersTree_bisect_eq rm5M1D3X4 rm5M1D3X7 (by decide +kernel) rm5_m1_d3_h4 rm5_m1_d3_h7
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x9`. -/
-noncomputable def rm5_m1_d3_x9 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X9 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t9`. -/
-noncomputable def rm5_m1_d3_t9 : RestTree :=
+noncomputable def rm5M1D3T9 : RestTree :=
   .bisect 5 ⟨(52897 : Int), 24999⟩ (
    .bisect 4 ⟨(52897 : Int), 24999⟩ (
     .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
@@ -249,13 +249,13 @@ noncomputable def rm5_m1_d3_t9 : RestTree :=
      .disj 1 (.k2t 1 [⟨(15021266777281 : Int), 999999999999⟩, ⟨(7510633388641 : Int), 499999999999⟩, ⟨(3243889351749 : Int), 249999999999⟩, ⟨(8409991396641 : Int), 499999999999⟩])) (
      .disj 1 (.k2t 1 [⟨(14745967450393 : Int), 999999999999⟩, ⟨(7372983725197 : Int), 499999999999⟩, ⟨(6217860773727 : Int), 499999999999⟩, ⟨(4185092156171 : Int), 249999999999⟩]))))
 
-private theorem rm5_m1_d3_h9 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x9 rm5_m1_d3_t9 = true := by decide +kernel
+private theorem rm5_m1_d3_h9 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X9 rm5M1D3T9 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x10`. -/
-noncomputable def rm5_m1_d3_x10 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X10 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t10`. -/
-noncomputable def rm5_m1_d3_t10 : RestTree :=
+noncomputable def rm5M1D3T10 : RestTree :=
   .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
    .bisect 4 ⟨(52897 : Int), 24999⟩ (
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
@@ -276,38 +276,38 @@ noncomputable def rm5_m1_d3_t10 : RestTree :=
      .disj 1 (.k2t 1 [⟨(14743594864581 : Int), 999999999999⟩, ⟨(7371797432291 : Int), 499999999999⟩, ⟨(12433881121967 : Int), 999999999999⟩, ⟨(16737555953801 : Int), 999999999999⟩])) (
      .disj 1 (.k2t 1 [⟨(7782279172819 : Int), 499999999999⟩, ⟨(15564558345639 : Int), 999999999999⟩, ⟨(13406574872133 : Int), 999999999999⟩, ⟨(17457797775993 : Int), 999999999999⟩]))))
 
-private theorem rm5_m1_d3_h10 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x10 rm5_m1_d3_t10 = true := by decide +kernel
+private theorem rm5_m1_d3_h10 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X10 rm5M1D3T10 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x11`. -/
-noncomputable def rm5_m1_d3_x11 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X11 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t11`. -/
-noncomputable def rm5_m1_d3_t11 : RestTree :=
-  .bisect 2 ⟨(52897 : Int), 24999⟩ rm5_m1_d3_t9 rm5_m1_d3_t10
+noncomputable def rm5M1D3T11 : RestTree :=
+  .bisect 2 ⟨(52897 : Int), 24999⟩ rm5M1D3T9 rm5M1D3T10
 
 private theorem rm5_m1_d3_h11 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x11 rm5_m1_d3_t11 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X11 rm5M1D3T11 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x9 rm5_m1_d3_x10 (by decide +kernel) rm5_m1_d3_h9 rm5_m1_d3_h10
+  checkMastersTree_bisect_eq rm5M1D3X9 rm5M1D3X10 (by decide +kernel) rm5_m1_d3_h9 rm5_m1_d3_h10
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x12`. -/
-noncomputable def rm5_m1_d3_x12 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X12 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t12`. -/
-noncomputable def rm5_m1_d3_t12 : RestTree := .bisect 1 ⟨(213 : Int), 99⟩ rm5_m1_d3_t8 rm5_m1_d3_t11
+noncomputable def rm5M1D3T12 : RestTree := .bisect 1 ⟨(213 : Int), 99⟩ rm5M1D3T8 rm5M1D3T11
 
 private theorem rm5_m1_d3_h12 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x12 rm5_m1_d3_t12 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X12 rm5M1D3T12 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x8 rm5_m1_d3_x11 (by decide +kernel) rm5_m1_d3_h8 rm5_m1_d3_h11
+  checkMastersTree_bisect_eq rm5M1D3X8 rm5M1D3X11 (by decide +kernel) rm5_m1_d3_h8 rm5_m1_d3_h11
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x13`. -/
-noncomputable def rm5_m1_d3_x13 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(58691 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X13 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(58691 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t13`. -/
-noncomputable def rm5_m1_d3_t13 : RestTree :=
+noncomputable def rm5M1D3T13 : RestTree :=
   .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
    .bisect 4 ⟨(52897 : Int), 24999⟩ (
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
@@ -336,13 +336,13 @@ noncomputable def rm5_m1_d3_t13 : RestTree :=
       .disj 1 (.k2t 1 [⟨(14805394019519 : Int), 999999999999⟩, ⟨(46266856311 : Int), 3124999999⟩, ⟨(6402397128147 : Int), 499999999999⟩, ⟨(16566128944337 : Int), 999999999999⟩]))) (
      .disj 1 (.k2t 1 [⟨(7711370095429 : Int), 499999999999⟩, ⟨(15422740190859 : Int), 999999999999⟩, ⟨(1656943311533 : Int), 124999999999⟩, ⟨(2165107954803 : Int), 124999999999⟩]))))
 
-private theorem rm5_m1_d3_h13 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x13 rm5_m1_d3_t13 = true := by decide +kernel
+private theorem rm5_m1_d3_h13 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X13 rm5M1D3T13 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x14`. -/
-noncomputable def rm5_m1_d3_x14 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X14 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t14`. -/
-noncomputable def rm5_m1_d3_t14 : RestTree :=
+noncomputable def rm5M1D3T14 : RestTree :=
   .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
    .bisect 4 ⟨(52897 : Int), 24999⟩ (
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
@@ -365,26 +365,26 @@ noncomputable def rm5_m1_d3_t14 : RestTree :=
      .disj 1 (.dualChol 1 [⟨(955551584333 : Int), 62499999999⟩, ⟨(15288825349329 : Int), 999999999999⟩, ⟨(6557224170149 : Int), 499999999999⟩, ⟨(8595167331911 : Int), 499999999999⟩] (vec6Nat 201180 71138 123398 125302 90281 118050))) (
      .disj 1 (.k2t 1 [⟨(3222166139383 : Int), 199999999999⟩, ⟨(4027707674229 : Int), 249999999999⟩, ⟨(14093292842683 : Int), 999999999999⟩, ⟨(8951212604163 : Int), 499999999999⟩]))))
 
-private theorem rm5_m1_d3_h14 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x14 rm5_m1_d3_t14 = true := by decide +kernel
+private theorem rm5_m1_d3_h14 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X14 rm5M1D3T14 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x15`. -/
-noncomputable def rm5_m1_d3_x15 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X15 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t15`. -/
-noncomputable def rm5_m1_d3_t15 : RestTree :=
-  .bisect 2 ⟨(58691 : Int), 24999⟩ rm5_m1_d3_t13 rm5_m1_d3_t14
+noncomputable def rm5M1D3T15 : RestTree :=
+  .bisect 2 ⟨(58691 : Int), 24999⟩ rm5M1D3T13 rm5M1D3T14
 
 private theorem rm5_m1_d3_h15 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x15 rm5_m1_d3_t15 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X15 rm5M1D3T15 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x13 rm5_m1_d3_x14 (by decide +kernel) rm5_m1_d3_h13 rm5_m1_d3_h14
+  checkMastersTree_bisect_eq rm5M1D3X13 rm5M1D3X14 (by decide +kernel) rm5_m1_d3_h13 rm5_m1_d3_h14
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x16`. -/
-noncomputable def rm5_m1_d3_x16 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(58691 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X16 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(58691 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t16`. -/
-noncomputable def rm5_m1_d3_t16 : RestTree :=
+noncomputable def rm5M1D3T16 : RestTree :=
   .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
    .bisect 4 ⟨(52897 : Int), 24999⟩ (
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
@@ -403,13 +403,13 @@ noncomputable def rm5_m1_d3_t16 : RestTree :=
      .disj 1 (.k2t 1 [⟨(7744698006967 : Int), 499999999999⟩, ⟨(3097879202787 : Int), 199999999999⟩, ⟨(104117038259 : Int), 7812499999⟩, ⟨(695395551231 : Int), 39999999999⟩])) (
      .disj 1 (.k2t 1 [⟨(16308387079257 : Int), 999999999999⟩, ⟨(8154193539629 : Int), 499999999999⟩, ⟨(7142197652499 : Int), 499999999999⟩, ⟨(9053770333739 : Int), 499999999999⟩]))))
 
-private theorem rm5_m1_d3_h16 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x16 rm5_m1_d3_t16 = true := by decide +kernel
+private theorem rm5_m1_d3_h16 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X16 rm5M1D3T16 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x17`. -/
-noncomputable def rm5_m1_d3_x17 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X17 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t17`. -/
-noncomputable def rm5_m1_d3_t17 : RestTree :=
+noncomputable def rm5M1D3T17 : RestTree :=
   .bisect 4 ⟨(52897 : Int), 24999⟩ (
    .bisect 5 ⟨(52897 : Int), 24999⟩ (
     .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
@@ -426,52 +426,52 @@ noncomputable def rm5_m1_d3_t17 : RestTree :=
      .corner .rad2Gt2)) (
     .disj 1 (.k2t 1 [⟨(3407896864839 : Int), 199999999999⟩, ⟨(4259871081049 : Int), 249999999999⟩, ⟨(15041471019203 : Int), 999999999999⟩, ⟨(3765327086177 : Int), 199999999999⟩])))
 
-private theorem rm5_m1_d3_h17 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x17 rm5_m1_d3_t17 = true := by decide +kernel
+private theorem rm5_m1_d3_h17 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X17 rm5M1D3T17 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x18`. -/
-noncomputable def rm5_m1_d3_x18 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X18 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t18`. -/
-noncomputable def rm5_m1_d3_t18 : RestTree :=
-  .bisect 2 ⟨(58691 : Int), 24999⟩ rm5_m1_d3_t16 rm5_m1_d3_t17
+noncomputable def rm5M1D3T18 : RestTree :=
+  .bisect 2 ⟨(58691 : Int), 24999⟩ rm5M1D3T16 rm5M1D3T17
 
 private theorem rm5_m1_d3_h18 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x18 rm5_m1_d3_t18 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X18 rm5M1D3T18 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x16 rm5_m1_d3_x17 (by decide +kernel) rm5_m1_d3_h16 rm5_m1_d3_h17
+  checkMastersTree_bisect_eq rm5M1D3X16 rm5M1D3X17 (by decide +kernel) rm5_m1_d3_h16 rm5_m1_d3_h17
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x19`. -/
-noncomputable def rm5_m1_d3_x19 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X19 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t19`. -/
-noncomputable def rm5_m1_d3_t19 : RestTree :=
-  .bisect 1 ⟨(213 : Int), 99⟩ rm5_m1_d3_t15 rm5_m1_d3_t18
+noncomputable def rm5M1D3T19 : RestTree :=
+  .bisect 1 ⟨(213 : Int), 99⟩ rm5M1D3T15 rm5M1D3T18
 
 private theorem rm5_m1_d3_h19 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x19 rm5_m1_d3_t19 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X19 rm5M1D3T19 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x15 rm5_m1_d3_x18 (by decide +kernel) rm5_m1_d3_h15 rm5_m1_d3_h18
+  checkMastersTree_bisect_eq rm5M1D3X15 rm5M1D3X18 (by decide +kernel) rm5_m1_d3_h15 rm5_m1_d3_h18
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x20`. -/
-noncomputable def rm5_m1_d3_x20 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X20 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t20`. -/
-noncomputable def rm5_m1_d3_t20 : RestTree :=
-  .bisect 2 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t12 rm5_m1_d3_t19
+noncomputable def rm5M1D3T20 : RestTree :=
+  .bisect 2 ⟨(27897 : Int), 12499⟩ rm5M1D3T12 rm5M1D3T19
 
 private theorem rm5_m1_d3_h20 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x20 rm5_m1_d3_t20 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X20 rm5M1D3T20 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x12 rm5_m1_d3_x19 (by decide +kernel) rm5_m1_d3_h12 rm5_m1_d3_h19
+  checkMastersTree_bisect_eq rm5M1D3X12 rm5M1D3X19 (by decide +kernel) rm5_m1_d3_h12 rm5_m1_d3_h19
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x21`. -/
-noncomputable def rm5_m1_d3_x21 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X21 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t21`. -/
-noncomputable def rm5_m1_d3_t21 : RestTree :=
+noncomputable def rm5M1D3T21 : RestTree :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(52897 : Int), 24999⟩ (
     .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -502,13 +502,13 @@ noncomputable def rm5_m1_d3_t21 : RestTree :=
      .disj 1 (.k2t 1 [⟨(7812005836671 : Int), 499999999999⟩, ⟨(15624011673343 : Int), 999999999999⟩, ⟨(13333765077949 : Int), 999999999999⟩, ⟨(1761902921229 : Int), 99999999999⟩])) (
      .disj 1 (.k2t 1 [⟨(16402188447439 : Int), 999999999999⟩, ⟨(205027355593 : Int), 12499999999⟩, ⟨(7132629247599 : Int), 499999999999⟩, ⟨(914557231391 : Int), 49999999999⟩]))))
 
-private theorem rm5_m1_d3_h21 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x21 rm5_m1_d3_t21 = true := by decide +kernel
+private theorem rm5_m1_d3_h21 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X21 rm5M1D3T21 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x22`. -/
-noncomputable def rm5_m1_d3_x22 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X22 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t22`. -/
-noncomputable def rm5_m1_d3_t22 : RestTree :=
+noncomputable def rm5M1D3T22 : RestTree :=
   .bisect 5 ⟨(52897 : Int), 24999⟩ (
    .bisect 1 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -531,26 +531,26 @@ noncomputable def rm5_m1_d3_t22 : RestTree :=
      .disj 1 (.k2t 1 [⟨(8133980607999 : Int), 499999999999⟩, ⟨(16267961215999 : Int), 999999999999⟩, ⟨(884752128751 : Int), 62499999999⟩, ⟨(4533898873639 : Int), 249999999999⟩])) (
      .disj 1 (.k2t 1 [⟨(3408567636303 : Int), 199999999999⟩, ⟨(4260709545379 : Int), 249999999999⟩, ⟨(15048289862543 : Int), 999999999999⟩, ⟨(9413628933301 : Int), 499999999999⟩]))))
 
-private theorem rm5_m1_d3_h22 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x22 rm5_m1_d3_t22 = true := by decide +kernel
+private theorem rm5_m1_d3_h22 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X22 rm5M1D3T22 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x23`. -/
-noncomputable def rm5_m1_d3_x23 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X23 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t23`. -/
-noncomputable def rm5_m1_d3_t23 : RestTree :=
-  .bisect 4 ⟨(58691 : Int), 24999⟩ rm5_m1_d3_t21 rm5_m1_d3_t22
+noncomputable def rm5M1D3T23 : RestTree :=
+  .bisect 4 ⟨(58691 : Int), 24999⟩ rm5M1D3T21 rm5M1D3T22
 
 private theorem rm5_m1_d3_h23 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x23 rm5_m1_d3_t23 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X23 rm5M1D3T23 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x21 rm5_m1_d3_x22 (by decide +kernel) rm5_m1_d3_h21 rm5_m1_d3_h22
+  checkMastersTree_bisect_eq rm5M1D3X21 rm5M1D3X22 (by decide +kernel) rm5_m1_d3_h21 rm5_m1_d3_h22
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x24`. -/
-noncomputable def rm5_m1_d3_x24 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X24 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t24`. -/
-noncomputable def rm5_m1_d3_t24 : RestTree :=
+noncomputable def rm5M1D3T24 : RestTree :=
   .bisect 2 ⟨(58691 : Int), 24999⟩ (
    .bisect 4 ⟨(58691 : Int), 24999⟩ (
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
@@ -571,13 +571,13 @@ noncomputable def rm5_m1_d3_t24 : RestTree :=
      .disj 1 (.k2t 1 [⟨(16782173900273 : Int), 999999999999⟩, ⟨(8391086950137 : Int), 499999999999⟩, ⟨(3690087619373 : Int), 249999999999⟩, ⟨(18585337646103 : Int), 999999999999⟩])) (
      .corner .rad2Gt2)))
 
-private theorem rm5_m1_d3_h24 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x24 rm5_m1_d3_t24 = true := by decide +kernel
+private theorem rm5_m1_d3_h24 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X24 rm5M1D3T24 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x25`. -/
-noncomputable def rm5_m1_d3_x25 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X25 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(213 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t25`. -/
-noncomputable def rm5_m1_d3_t25 : RestTree :=
+noncomputable def rm5M1D3T25 : RestTree :=
   .bisect 2 ⟨(58691 : Int), 24999⟩ (
    .bisect 4 ⟨(58691 : Int), 24999⟩ (
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
@@ -594,52 +594,52 @@ noncomputable def rm5_m1_d3_t25 : RestTree :=
      .corner .rad2Gt2) (
      .corner .rad2Gt2)))
 
-private theorem rm5_m1_d3_h25 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x25 rm5_m1_d3_t25 = true := by decide +kernel
+private theorem rm5_m1_d3_h25 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X25 rm5M1D3T25 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x26`. -/
-noncomputable def rm5_m1_d3_x26 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X26 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t26`. -/
-noncomputable def rm5_m1_d3_t26 : RestTree :=
-  .bisect 1 ⟨(213 : Int), 99⟩ rm5_m1_d3_t24 rm5_m1_d3_t25
+noncomputable def rm5M1D3T26 : RestTree :=
+  .bisect 1 ⟨(213 : Int), 99⟩ rm5M1D3T24 rm5M1D3T25
 
 private theorem rm5_m1_d3_h26 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x26 rm5_m1_d3_t26 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X26 rm5M1D3T26 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x24 rm5_m1_d3_x25 (by decide +kernel) rm5_m1_d3_h24 rm5_m1_d3_h25
+  checkMastersTree_bisect_eq rm5M1D3X24 rm5M1D3X25 (by decide +kernel) rm5_m1_d3_h24 rm5_m1_d3_h25
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x27`. -/
-noncomputable def rm5_m1_d3_x27 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X27 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t27`. -/
-noncomputable def rm5_m1_d3_t27 : RestTree :=
-  .bisect 2 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t23 rm5_m1_d3_t26
+noncomputable def rm5M1D3T27 : RestTree :=
+  .bisect 2 ⟨(27897 : Int), 12499⟩ rm5M1D3T23 rm5M1D3T26
 
 private theorem rm5_m1_d3_h27 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x27 rm5_m1_d3_t27 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X27 rm5M1D3T27 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x23 rm5_m1_d3_x26 (by decide +kernel) rm5_m1_d3_h23 rm5_m1_d3_h26
+  checkMastersTree_bisect_eq rm5M1D3X23 rm5M1D3X26 (by decide +kernel) rm5_m1_d3_h23 rm5_m1_d3_h26
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x28`. -/
-noncomputable def rm5_m1_d3_x28 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X28 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t28`. -/
-noncomputable def rm5_m1_d3_t28 : RestTree :=
-  .bisect 4 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t20 rm5_m1_d3_t27
+noncomputable def rm5M1D3T28 : RestTree :=
+  .bisect 4 ⟨(27897 : Int), 12499⟩ rm5M1D3T20 rm5M1D3T27
 
 private theorem rm5_m1_d3_h28 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x28 rm5_m1_d3_t28 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X28 rm5M1D3T28 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x20 rm5_m1_d3_x27 (by decide +kernel) rm5_m1_d3_h20 rm5_m1_d3_h27
+  checkMastersTree_bisect_eq rm5M1D3X20 rm5M1D3X27 (by decide +kernel) rm5_m1_d3_h20 rm5_m1_d3_h27
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x29`. -/
-noncomputable def rm5_m1_d3_x29 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩
+noncomputable def rm5M1D3X29 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t29`. -/
-noncomputable def rm5_m1_d3_t29 : RestTree :=
+noncomputable def rm5M1D3T29 : RestTree :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
     .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -670,13 +670,13 @@ noncomputable def rm5_m1_d3_t29 : RestTree :=
      .disj 1 (.k2t 1 [⟨(15615308574097 : Int), 999999999999⟩, ⟨(7807654287049 : Int), 499999999999⟩, ⟨(13305357119853 : Int), 999999999999⟩, ⟨(550783528933 : Int), 31249999999⟩])) (
      .disj 1 (.k2t 1 [⟨(8200794123597 : Int), 499999999999⟩, ⟨(3280317649439 : Int), 199999999999⟩, ⟨(14262461699703 : Int), 999999999999⟩, ⟨(1829224918717 : Int), 99999999999⟩]))))
 
-private theorem rm5_m1_d3_h29 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x29 rm5_m1_d3_t29 = true := by decide +kernel
+private theorem rm5_m1_d3_h29 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X29 rm5M1D3T29 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x30`. -/
-noncomputable def rm5_m1_d3_x30 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X30 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t30`. -/
-noncomputable def rm5_m1_d3_t30 : RestTree :=
+noncomputable def rm5M1D3T30 : RestTree :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 4 ⟨(52897 : Int), 24999⟩ (
     .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -701,26 +701,26 @@ noncomputable def rm5_m1_d3_t30 : RestTree :=
      .disj 1 (.k2t 1 [⟨(8130579465337 : Int), 499999999999⟩, ⟨(650446357227 : Int), 39999999999⟩, ⟨(2822283798233 : Int), 199999999999⟩, ⟨(18158150610487 : Int), 999999999999⟩])) (
      .disj 1 (.k2t 1 [⟨(2130402566159 : Int), 124999999999⟩, ⟨(17043220529273 : Int), 999999999999⟩, ⟨(15045714208181 : Int), 999999999999⟩, ⟨(9415004195227 : Int), 499999999999⟩]))))
 
-private theorem rm5_m1_d3_h30 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x30 rm5_m1_d3_t30 = true := by decide +kernel
+private theorem rm5_m1_d3_h30 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X30 rm5M1D3T30 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x31`. -/
-noncomputable def rm5_m1_d3_x31 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X31 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t31`. -/
-noncomputable def rm5_m1_d3_t31 : RestTree :=
-  .bisect 5 ⟨(58691 : Int), 24999⟩ rm5_m1_d3_t29 rm5_m1_d3_t30
+noncomputable def rm5M1D3T31 : RestTree :=
+  .bisect 5 ⟨(58691 : Int), 24999⟩ rm5M1D3T29 rm5M1D3T30
 
 private theorem rm5_m1_d3_h31 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x31 rm5_m1_d3_t31 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X31 rm5M1D3T31 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x29 rm5_m1_d3_x30 (by decide +kernel) rm5_m1_d3_h29 rm5_m1_d3_h30
+  checkMastersTree_bisect_eq rm5M1D3X29 rm5M1D3X30 (by decide +kernel) rm5_m1_d3_h29 rm5_m1_d3_h30
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x32`. -/
-noncomputable def rm5_m1_d3_x32 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X32 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t32`. -/
-noncomputable def rm5_m1_d3_t32 : RestTree :=
+noncomputable def rm5M1D3T32 : RestTree :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(58691 : Int), 24999⟩ (
     .bisect 2 ⟨(58691 : Int), 24999⟩ (
@@ -753,26 +753,26 @@ noncomputable def rm5_m1_d3_t32 : RestTree :=
       .corner .rad2Gt2)) (
      .disj 1 (.k2t 0 [⟨(17989993252787 : Int), 999999999999⟩, ⟨(4497498313197 : Int), 249999999999⟩, ⟨(15631907175831 : Int), 999999999999⟩, ⟨(20072946782097 : Int), 999999999999⟩]))))
 
-private theorem rm5_m1_d3_h32 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x32 rm5_m1_d3_t32 = true := by decide +kernel
+private theorem rm5_m1_d3_h32 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X32 rm5M1D3T32 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x33`. -/
-noncomputable def rm5_m1_d3_x33 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X33 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t33`. -/
-noncomputable def rm5_m1_d3_t33 : RestTree :=
-  .bisect 2 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t31 rm5_m1_d3_t32
+noncomputable def rm5M1D3T33 : RestTree :=
+  .bisect 2 ⟨(27897 : Int), 12499⟩ rm5M1D3T31 rm5M1D3T32
 
 private theorem rm5_m1_d3_h33 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x33 rm5_m1_d3_t33 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X33 rm5M1D3T33 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x31 rm5_m1_d3_x32 (by decide +kernel) rm5_m1_d3_h31 rm5_m1_d3_h32
+  checkMastersTree_bisect_eq rm5M1D3X31 rm5M1D3X32 (by decide +kernel) rm5_m1_d3_h31 rm5_m1_d3_h32
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x34`. -/
-noncomputable def rm5_m1_d3_x34 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X34 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t34`. -/
-noncomputable def rm5_m1_d3_t34 : RestTree :=
+noncomputable def rm5M1D3T34 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
    .bisect 1 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -791,13 +791,13 @@ noncomputable def rm5_m1_d3_t34 : RestTree :=
      .disj 1 (.k2t 1 [⟨(2119267465757 : Int), 124999999999⟩, ⟨(16954139726057 : Int), 999999999999⟩, ⟨(14931076683073 : Int), 999999999999⟩, ⟨(1876029468813 : Int), 99999999999⟩])) (
      .corner .rad2Gt2)))
 
-private theorem rm5_m1_d3_h34 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x34 rm5_m1_d3_t34 = true := by decide +kernel
+private theorem rm5_m1_d3_h34 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X34 rm5M1D3T34 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x35`. -/
-noncomputable def rm5_m1_d3_x35 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X35 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t35`. -/
-noncomputable def rm5_m1_d3_t35 : RestTree :=
+noncomputable def rm5M1D3T35 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
    .bisect 1 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -814,26 +814,26 @@ noncomputable def rm5_m1_d3_t35 : RestTree :=
      .corner .rad2Gt2) (
      .corner .rad2Gt2)))
 
-private theorem rm5_m1_d3_h35 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x35 rm5_m1_d3_t35 = true := by decide +kernel
+private theorem rm5_m1_d3_h35 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X35 rm5M1D3T35 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x36`. -/
-noncomputable def rm5_m1_d3_x36 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X36 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t36`. -/
-noncomputable def rm5_m1_d3_t36 : RestTree :=
-  .bisect 4 ⟨(58691 : Int), 24999⟩ rm5_m1_d3_t34 rm5_m1_d3_t35
+noncomputable def rm5M1D3T36 : RestTree :=
+  .bisect 4 ⟨(58691 : Int), 24999⟩ rm5M1D3T34 rm5M1D3T35
 
 private theorem rm5_m1_d3_h36 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x36 rm5_m1_d3_t36 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X36 rm5M1D3T36 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x34 rm5_m1_d3_x35 (by decide +kernel) rm5_m1_d3_h34 rm5_m1_d3_h35
+  checkMastersTree_bisect_eq rm5M1D3X34 rm5M1D3X35 (by decide +kernel) rm5_m1_d3_h34 rm5_m1_d3_h35
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x37`. -/
-noncomputable def rm5_m1_d3_x37 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X37 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t37`. -/
-noncomputable def rm5_m1_d3_t37 : RestTree :=
+noncomputable def rm5M1D3T37 : RestTree :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(58691 : Int), 24999⟩ (
     .bisect 4 ⟨(58691 : Int), 24999⟩ (
@@ -854,52 +854,52 @@ noncomputable def rm5_m1_d3_t37 : RestTree :=
      .corner .rad2Gt2)) (
     .disj 1 (.k2t 0 [⟨(19099140105523 : Int), 999999999999⟩, ⟨(4774785026381 : Int), 249999999999⟩, ⟨(8143974716447 : Int), 499999999999⟩, ⟨(5386656017491 : Int), 249999999999⟩])))
 
-private theorem rm5_m1_d3_h37 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x37 rm5_m1_d3_t37 = true := by decide +kernel
+private theorem rm5_m1_d3_h37 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X37 rm5M1D3T37 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x38`. -/
-noncomputable def rm5_m1_d3_x38 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X38 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t38`. -/
-noncomputable def rm5_m1_d3_t38 : RestTree :=
-  .bisect 2 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t36 rm5_m1_d3_t37
+noncomputable def rm5M1D3T38 : RestTree :=
+  .bisect 2 ⟨(27897 : Int), 12499⟩ rm5M1D3T36 rm5M1D3T37
 
 private theorem rm5_m1_d3_h38 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x38 rm5_m1_d3_t38 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X38 rm5M1D3T38 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x36 rm5_m1_d3_x37 (by decide +kernel) rm5_m1_d3_h36 rm5_m1_d3_h37
+  checkMastersTree_bisect_eq rm5M1D3X36 rm5M1D3X37 (by decide +kernel) rm5_m1_d3_h36 rm5_m1_d3_h37
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x39`. -/
-noncomputable def rm5_m1_d3_x39 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X39 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t39`. -/
-noncomputable def rm5_m1_d3_t39 : RestTree :=
-  .bisect 4 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t33 rm5_m1_d3_t38
+noncomputable def rm5M1D3T39 : RestTree :=
+  .bisect 4 ⟨(27897 : Int), 12499⟩ rm5M1D3T33 rm5M1D3T38
 
 private theorem rm5_m1_d3_h39 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x39 rm5_m1_d3_t39 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X39 rm5M1D3T39 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x33 rm5_m1_d3_x38 (by decide +kernel) rm5_m1_d3_h33 rm5_m1_d3_h38
+  checkMastersTree_bisect_eq rm5M1D3X33 rm5M1D3X38 (by decide +kernel) rm5_m1_d3_h33 rm5_m1_d3_h38
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x40`. -/
-noncomputable def rm5_m1_d3_x40 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X40 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t40`. -/
-noncomputable def rm5_m1_d3_t40 : RestTree :=
-  .bisect 5 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t28 rm5_m1_d3_t39
+noncomputable def rm5M1D3T40 : RestTree :=
+  .bisect 5 ⟨(27897 : Int), 12499⟩ rm5M1D3T28 rm5M1D3T39
 
 private theorem rm5_m1_d3_h40 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x40 rm5_m1_d3_t40 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X40 rm5M1D3T40 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x28 rm5_m1_d3_x39 (by decide +kernel) rm5_m1_d3_h28 rm5_m1_d3_h39
+  checkMastersTree_bisect_eq rm5M1D3X28 rm5M1D3X39 (by decide +kernel) rm5_m1_d3_h28 rm5_m1_d3_h39
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x41`. -/
-noncomputable def rm5_m1_d3_x41 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(239 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X41 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(239 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t41`. -/
-noncomputable def rm5_m1_d3_t41 : RestTree :=
+noncomputable def rm5M1D3T41 : RestTree :=
   .bisect 2 ⟨(52897 : Int), 24999⟩ (
    .bisect 3 ⟨(43833817 : Int), 15999999⟩ (
     .bisect 4 ⟨(52897 : Int), 24999⟩ (
@@ -932,13 +932,13 @@ noncomputable def rm5_m1_d3_t41 : RestTree :=
       .disj 1 (.k2t 1 [⟨(486709157807 : Int), 31249999999⟩, ⟨(622987721993 : Int), 39999999999⟩, ⟨(13452533096803 : Int), 999999999999⟩, ⟨(697620504827 : Int), 39999999999⟩])) (
       .disj 1 (.k2t 1 [⟨(16382526231591 : Int), 999999999999⟩, ⟨(2047815778949 : Int), 124999999999⟩, ⟨(2876077300393 : Int), 199999999999⟩, ⟨(1135332439461 : Int), 62499999999⟩])))))
 
-private theorem rm5_m1_d3_h41 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x41 rm5_m1_d3_t41 = true := by decide +kernel
+private theorem rm5_m1_d3_h41 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X41 rm5M1D3T41 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x42`. -/
-noncomputable def rm5_m1_d3_x42 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X42 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t42`. -/
-noncomputable def rm5_m1_d3_t42 : RestTree :=
+noncomputable def rm5M1D3T42 : RestTree :=
   .bisect 2 ⟨(52897 : Int), 24999⟩ (
    .bisect 4 ⟨(52897 : Int), 24999⟩ (
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
@@ -959,26 +959,26 @@ noncomputable def rm5_m1_d3_t42 : RestTree :=
      .disj 1 (.k2t 1 [⟨(16380962094953 : Int), 999999999999⟩, ⟨(8190481047477 : Int), 499999999999⟩, ⟨(14320054729563 : Int), 999999999999⟩, ⟨(4552525884433 : Int), 249999999999⟩])) (
      .disj 1 (.k2t 1 [⟨(8578944576509 : Int), 499999999999⟩, ⟨(17157889153019 : Int), 999999999999⟩, ⟨(15199460093389 : Int), 999999999999⟩, ⟨(472865423009 : Int), 24999999999⟩]))))
 
-private theorem rm5_m1_d3_h42 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x42 rm5_m1_d3_t42 = true := by decide +kernel
+private theorem rm5_m1_d3_h42 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X42 rm5M1D3T42 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x43`. -/
-noncomputable def rm5_m1_d3_x43 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X43 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t43`. -/
-noncomputable def rm5_m1_d3_t43 : RestTree :=
-  .bisect 1 ⟨(239 : Int), 99⟩ rm5_m1_d3_t41 rm5_m1_d3_t42
+noncomputable def rm5M1D3T43 : RestTree :=
+  .bisect 1 ⟨(239 : Int), 99⟩ rm5M1D3T41 rm5M1D3T42
 
 private theorem rm5_m1_d3_h43 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x43 rm5_m1_d3_t43 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X43 rm5M1D3T43 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x41 rm5_m1_d3_x42 (by decide +kernel) rm5_m1_d3_h41 rm5_m1_d3_h42
+  checkMastersTree_bisect_eq rm5M1D3X41 rm5M1D3X42 (by decide +kernel) rm5_m1_d3_h41 rm5_m1_d3_h42
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x44`. -/
-noncomputable def rm5_m1_d3_x44 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X44 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t44`. -/
-noncomputable def rm5_m1_d3_t44 : RestTree :=
+noncomputable def rm5M1D3T44 : RestTree :=
   .bisect 1 ⟨(239 : Int), 99⟩ (
    .bisect 5 ⟨(58691 : Int), 24999⟩ (
     .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -1007,26 +1007,26 @@ noncomputable def rm5_m1_d3_t44 : RestTree :=
      .disj 1 (.k2t 1 [⟨(17380791207771 : Int), 999999999999⟩, ⟨(4345197801943 : Int), 249999999999⟩, ⟨(7453407995407 : Int), 499999999999⟩, ⟨(9772034627347 : Int), 499999999999⟩])) (
      .disj 1 (.k2t 1 [⟨(453622555933 : Int), 24999999999⟩, ⟨(18144902237321 : Int), 999999999999⟩, ⟨(157566590181 : Int), 9999999999⟩, ⟨(5063365055667 : Int), 249999999999⟩]))))
 
-private theorem rm5_m1_d3_h44 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x44 rm5_m1_d3_t44 = true := by decide +kernel
+private theorem rm5_m1_d3_h44 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X44 rm5M1D3T44 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x45`. -/
-noncomputable def rm5_m1_d3_x45 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X45 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t45`. -/
-noncomputable def rm5_m1_d3_t45 : RestTree :=
-  .bisect 5 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t43 rm5_m1_d3_t44
+noncomputable def rm5M1D3T45 : RestTree :=
+  .bisect 5 ⟨(27897 : Int), 12499⟩ rm5M1D3T43 rm5M1D3T44
 
 private theorem rm5_m1_d3_h45 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x45 rm5_m1_d3_t45 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X45 rm5M1D3T45 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x43 rm5_m1_d3_x44 (by decide +kernel) rm5_m1_d3_h43 rm5_m1_d3_h44
+  checkMastersTree_bisect_eq rm5M1D3X43 rm5M1D3X44 (by decide +kernel) rm5_m1_d3_h43 rm5_m1_d3_h44
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x46`. -/
-noncomputable def rm5_m1_d3_x46 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X46 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t46`. -/
-noncomputable def rm5_m1_d3_t46 : RestTree :=
+noncomputable def rm5M1D3T46 : RestTree :=
   .bisect 1 ⟨(239 : Int), 99⟩ (
    .bisect 5 ⟨(52897 : Int), 24999⟩ (
     .bisect 4 ⟨(58691 : Int), 24999⟩ (
@@ -1055,13 +1055,13 @@ noncomputable def rm5_m1_d3_t46 : RestTree :=
       .corner .rad2Gt2)) (
      .disj 1 (.k2t 1 [⟨(226168430181 : Int), 12499999999⟩, ⟨(18093474414481 : Int), 999999999999⟩, ⟨(7885114033509 : Int), 499999999999⟩, ⟨(314853458089 : Int), 15624999999⟩]))))
 
-private theorem rm5_m1_d3_h46 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x46 rm5_m1_d3_t46 = true := by decide +kernel
+private theorem rm5_m1_d3_h46 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X46 rm5M1D3T46 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x47`. -/
-noncomputable def rm5_m1_d3_x47 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X47 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t47`. -/
-noncomputable def rm5_m1_d3_t47 : RestTree :=
+noncomputable def rm5M1D3T47 : RestTree :=
   .bisect 1 ⟨(239 : Int), 99⟩ (
    .bisect 5 ⟨(58691 : Int), 24999⟩ (
     .bisect 4 ⟨(58691 : Int), 24999⟩ (
@@ -1082,39 +1082,39 @@ noncomputable def rm5_m1_d3_t47 : RestTree :=
      .corner .rad2Gt2) (
      .corner .rad2Gt2)))
 
-private theorem rm5_m1_d3_h47 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x47 rm5_m1_d3_t47 = true := by decide +kernel
+private theorem rm5_m1_d3_h47 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X47 rm5M1D3T47 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x48`. -/
-noncomputable def rm5_m1_d3_x48 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X48 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t48`. -/
-noncomputable def rm5_m1_d3_t48 : RestTree :=
-  .bisect 5 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t46 rm5_m1_d3_t47
+noncomputable def rm5M1D3T48 : RestTree :=
+  .bisect 5 ⟨(27897 : Int), 12499⟩ rm5M1D3T46 rm5M1D3T47
 
 private theorem rm5_m1_d3_h48 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x48 rm5_m1_d3_t48 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X48 rm5M1D3T48 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x46 rm5_m1_d3_x47 (by decide +kernel) rm5_m1_d3_h46 rm5_m1_d3_h47
+  checkMastersTree_bisect_eq rm5M1D3X46 rm5M1D3X47 (by decide +kernel) rm5_m1_d3_h46 rm5_m1_d3_h47
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x49`. -/
-noncomputable def rm5_m1_d3_x49 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X49 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t49`. -/
-noncomputable def rm5_m1_d3_t49 : RestTree :=
-  .bisect 4 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t45 rm5_m1_d3_t48
+noncomputable def rm5M1D3T49 : RestTree :=
+  .bisect 4 ⟨(27897 : Int), 12499⟩ rm5M1D3T45 rm5M1D3T48
 
 private theorem rm5_m1_d3_h49 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x49 rm5_m1_d3_t49 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X49 rm5M1D3T49 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x45 rm5_m1_d3_x48 (by decide +kernel) rm5_m1_d3_h45 rm5_m1_d3_h48
+  checkMastersTree_bisect_eq rm5M1D3X45 rm5M1D3X48 (by decide +kernel) rm5_m1_d3_h45 rm5_m1_d3_h48
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x50`. -/
-noncomputable def rm5_m1_d3_x50 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(239 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X50 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(239 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t50`. -/
-noncomputable def rm5_m1_d3_t50 : RestTree :=
+noncomputable def rm5M1D3T50 : RestTree :=
   .bisect 2 ⟨(58691 : Int), 24999⟩ (
    .bisect 4 ⟨(52897 : Int), 24999⟩ (
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
@@ -1135,13 +1135,13 @@ noncomputable def rm5_m1_d3_t50 : RestTree :=
      .disj 1 (.k2t 1 [⟨(2126650728027 : Int), 124999999999⟩, ⟨(17013205824217 : Int), 999999999999⟩, ⟨(7502651355873 : Int), 499999999999⟩, ⟨(4701989175891 : Int), 249999999999⟩])) (
      .corner .rad2Gt2)))
 
-private theorem rm5_m1_d3_h50 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x50 rm5_m1_d3_t50 = true := by decide +kernel
+private theorem rm5_m1_d3_h50 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X50 rm5M1D3T50 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x51`. -/
-noncomputable def rm5_m1_d3_x51 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(239 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X51 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(239 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t51`. -/
-noncomputable def rm5_m1_d3_t51 : RestTree :=
+noncomputable def rm5M1D3T51 : RestTree :=
   .bisect 2 ⟨(58691 : Int), 24999⟩ (
    .bisect 4 ⟨(52897 : Int), 24999⟩ (
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
@@ -1156,26 +1156,26 @@ noncomputable def rm5_m1_d3_t51 : RestTree :=
      .corner .rad2Gt2)) (
     .corner .rad2Gt2))
 
-private theorem rm5_m1_d3_h51 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x51 rm5_m1_d3_t51 = true := by decide +kernel
+private theorem rm5_m1_d3_h51 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X51 rm5M1D3T51 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x52`. -/
-noncomputable def rm5_m1_d3_x52 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def rm5M1D3X52 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t52`. -/
-noncomputable def rm5_m1_d3_t52 : RestTree :=
-  .bisect 1 ⟨(239 : Int), 99⟩ rm5_m1_d3_t50 rm5_m1_d3_t51
+noncomputable def rm5M1D3T52 : RestTree :=
+  .bisect 1 ⟨(239 : Int), 99⟩ rm5M1D3T50 rm5M1D3T51
 
 private theorem rm5_m1_d3_h52 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x52 rm5_m1_d3_t52 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X52 rm5M1D3T52 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x50 rm5_m1_d3_x51 (by decide +kernel) rm5_m1_d3_h50 rm5_m1_d3_h51
+  checkMastersTree_bisect_eq rm5M1D3X50 rm5M1D3X51 (by decide +kernel) rm5_m1_d3_h50 rm5_m1_d3_h51
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x53`. -/
-noncomputable def rm5_m1_d3_x53 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X53 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t53`. -/
-noncomputable def rm5_m1_d3_t53 : RestTree :=
+noncomputable def rm5M1D3T53 : RestTree :=
   .bisect 1 ⟨(239 : Int), 99⟩ (
    .bisect 2 ⟨(58691 : Int), 24999⟩ (
     .bisect 5 ⟨(58691 : Int), 24999⟩ (
@@ -1194,26 +1194,26 @@ noncomputable def rm5_m1_d3_t53 : RestTree :=
      .corner .rad2Gt2)) (
     .corner .rad2Gt2))
 
-private theorem rm5_m1_d3_h53 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x53 rm5_m1_d3_t53 = true := by decide +kernel
+private theorem rm5_m1_d3_h53 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X53 rm5M1D3T53 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x54`. -/
-noncomputable def rm5_m1_d3_x54 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X54 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t54`. -/
-noncomputable def rm5_m1_d3_t54 : RestTree :=
-  .bisect 5 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t52 rm5_m1_d3_t53
+noncomputable def rm5M1D3T54 : RestTree :=
+  .bisect 5 ⟨(27897 : Int), 12499⟩ rm5M1D3T52 rm5M1D3T53
 
 private theorem rm5_m1_d3_h54 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x54 rm5_m1_d3_t54 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X54 rm5M1D3T54 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x52 rm5_m1_d3_x53 (by decide +kernel) rm5_m1_d3_h52 rm5_m1_d3_h53
+  checkMastersTree_bisect_eq rm5M1D3X52 rm5M1D3X53 (by decide +kernel) rm5_m1_d3_h52 rm5_m1_d3_h53
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x55`. -/
-noncomputable def rm5_m1_d3_x55 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X55 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t55`. -/
-noncomputable def rm5_m1_d3_t55 : RestTree :=
+noncomputable def rm5M1D3T55 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ (
    .bisect 1 ⟨(239 : Int), 99⟩ (
     .bisect 2 ⟨(58691 : Int), 24999⟩ (
@@ -1244,45 +1244,45 @@ noncomputable def rm5_m1_d3_t55 : RestTree :=
      .corner .rad2Gt2) (
      .corner .rad2Gt2)))
 
-private theorem rm5_m1_d3_h55 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x55 rm5_m1_d3_t55 = true := by decide +kernel
+private theorem rm5_m1_d3_h55 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X55 rm5M1D3T55 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x56`. -/
-noncomputable def rm5_m1_d3_x56 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X56 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t56`. -/
-noncomputable def rm5_m1_d3_t56 : RestTree :=
-  .bisect 4 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t54 rm5_m1_d3_t55
+noncomputable def rm5M1D3T56 : RestTree :=
+  .bisect 4 ⟨(27897 : Int), 12499⟩ rm5M1D3T54 rm5M1D3T55
 
 private theorem rm5_m1_d3_h56 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x56 rm5_m1_d3_t56 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X56 rm5M1D3T56 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x54 rm5_m1_d3_x55 (by decide +kernel) rm5_m1_d3_h54 rm5_m1_d3_h55
+  checkMastersTree_bisect_eq rm5M1D3X54 rm5M1D3X55 (by decide +kernel) rm5_m1_d3_h54 rm5_m1_d3_h55
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_x57`. -/
-noncomputable def rm5_m1_d3_x57 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3X57 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_t57`. -/
-noncomputable def rm5_m1_d3_t57 : RestTree :=
-  .bisect 2 ⟨(27897 : Int), 12499⟩ rm5_m1_d3_t49 rm5_m1_d3_t56
+noncomputable def rm5M1D3T57 : RestTree :=
+  .bisect 2 ⟨(27897 : Int), 12499⟩ rm5M1D3T49 rm5M1D3T56
 
 private theorem rm5_m1_d3_h57 : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true
     false true true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true
-    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_x57 rm5_m1_d3_t57 = true :=
+    true), ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3X57 rm5M1D3T57 = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x49 rm5_m1_d3_x56 (by decide +kernel) rm5_m1_d3_h49 rm5_m1_d3_h56
+  checkMastersTree_bisect_eq rm5M1D3X49 rm5M1D3X56 (by decide +kernel) rm5_m1_d3_h49 rm5_m1_d3_h56
 
 /-- Six-coordinate rational domain for upstream entry `rm5_m1_d3_box`. -/
-noncomputable def rm5_m1_d3_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def rm5M1D3Box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `rm5_m1_d3_tree`. -/
-noncomputable def rm5_m1_d3_tree : RestTree :=
-  .bisect 1 ⟨(113 : Int), 49⟩ rm5_m1_d3_t40 rm5_m1_d3_t57
+noncomputable def rm5M1D3Tree : RestTree :=
+  .bisect 1 ⟨(113 : Int), 49⟩ rm5M1D3T40 rm5M1D3T57
 
 theorem rm5_m1_d3_ok : checkMastersTree [.rad2Gt2, .deriv 2 ⟨⟨1, 1⟩, (vec6 true true true false true
     true), ⟨0, 0⟩, ⟨0, 0⟩, false⟩, .gamma4 ⟨⟨1, 1⟩, (vec6 true true true false true true), ⟨0, 0⟩,
-    ⟨(-57 : Int), 9999⟩, false⟩] rm5_m1_d3_box rm5_m1_d3_tree = true :=
+    ⟨(-57 : Int), 9999⟩, false⟩] rm5M1D3Box rm5M1D3Tree = true :=
 
-  checkMastersTree_bisect_eq rm5_m1_d3_x40 rm5_m1_d3_x57 (by decide +kernel) rm5_m1_d3_h40 rm5_m1_d3_h57
+  checkMastersTree_bisect_eq rm5M1D3X40 rm5M1D3X57 (by decide +kernel) rm5_m1_d3_h40 rm5_m1_d3_h57
 
 end Kepler.Nli.Masters.Shards

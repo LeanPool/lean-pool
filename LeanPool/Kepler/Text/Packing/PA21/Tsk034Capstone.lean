@@ -238,7 +238,7 @@ theorem GAMMAX_GAMMA2_X (V X : Set V3) (ul : List V3) (y1 y2 y3 y4 y5 y6 : ℝ)
     (hy6 : y6 = dist (elV ul 1) (mxi V ul)) :
     0 ≤ dihY y1 y2 y3 y4 y5 y6 ∧
       gammaX V X lmfun =
-        gamma2_x_div_azim_v2 (h0cut y1) (y1 * y1) * dihY y1 y2 y3 y4 y5 y6 := by
+        gamma2DivAzimuthAtSquaredLength (h0cut y1) (y1 * y1) * dihY y1 y2 y3 y4 y5 y6 := by
   have hn2 : ¬nullSet (mcell2 V ul) := hX ▸ hn
   have hncp := NOT_COPLANAR_EXTREME_MCELL2 V ul hp hs hb hn2
   have hby : dihV (elV ul 0) (elV ul 1) (mxi V ul) (omegaListN V ul 3) = dihY y1 y2 y3 y4 y5 y6 :=
@@ -260,12 +260,12 @@ theorem GAMMAX_GAMMA2_X (V X : Set V3) (ul : List V3) (y1 y2 y3 y4 y5 y6 : ℝ)
     MCELL2_VOL V X ul (hl (truncateSimplex 1 ul)) hs hp hb hX rfl hn,
     MCELL2_SOL V X ul (hl (truncateSimplex 1 ul)) hs hp hb hX rfl hht hn,
     hsol1, MCELL2_DIHX V X ul hs hp hb hX hn, HL_2, ← hy1, mi_lmfun_h0cut, ← hby, hhh]
-  simp only [gamma2_x_div_azim_v2]
+  simp only [gamma2DivAzimuthAtSquaredLength]
   rw [← pow_two, Real.sqrt_sq (by linarith : 0 ≤ y1),
     show y1 / 2 / Real.sqrt 2 = y1 / (2 * Real.sqrt 2) by ring, mi_sqrt8_eq]
   ring
 
-theorem TSKAJXY_2 (V X : Set V3) (ul : List V3) (hnl : pack_nonlinear_non_ox3q1h)
+theorem TSKAJXY_2 (V X : Set V3) (ul : List V3) (hnl : packNonlinearNonOx3q1h)
     (hs : saturated V) (hp : Packing V) (hb : barV V 3 ul)
     (hX : X = mcell2 V ul) : gammaX V X lmfun ≥ 0 := by
   by_cases hn : nullSet X
@@ -284,7 +284,7 @@ theorem TSKAJXY_2 (V X : Set V3) (ul : List V3) (hnl : pack_nonlinear_non_ox3q1h
     exact mul_nonneg (GRKIBMP (proj_grk_bank hnl) _ hy2 hy8) hy1n
 
 /-- Identifiers of the nonlinear inequalities required by the cell-score argument. -/
-def tsk_required_ineq : List String :=
+def tskRequiredIneq : List String :=
   let cell3Hyp := ["QZECFIC wt0", "QZECFIC wt0 corner", "QZECFIC wt0 sqrt8",
     "QZECFIC wt1", "QZECFIC wt2 A", "CIHTIUM", "CJFZZDW"]
   let tsk := ["TSKAJXY-GXSABWC DIV", "TSKAJXY-IYOUOBF sharp v2",
@@ -792,7 +792,7 @@ private theorem list4_eq {ul : List V3} (h : ul.length = 4) : ∃ a b c d, ul = 
   rcases ul with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | _⟩⟩⟩⟩ <;> simp_all
 
 theorem p21h_cell3_branch {V X : Set V3} (hs : saturated V) (hp : Packing V)
-    (hc3 : cell3_from_ineq)
+    (hc3 : cell3FromIneq)
     {ul : List V3} (hb : barV V 3 ul) {i : ℕ} (hi : i = 3)
     (hX : X = mcell i V ul) : gammaX V X lmfun ≥ 0 := by
   by_cases hnull : nullSet X
@@ -830,7 +830,7 @@ theorem p21h_cell3_branch {V X : Set V3} (hs : saturated V) (hp : Packing V)
               linear_combination (norm := abel) he))).mp hLI).2
           exact hns (Submodule.mem_span_singleton.mpr ⟨t⁻¹, by
             rw [ht, smul_smul, inv_mul_cancel₀ ht0, one_smul]⟩)
-      have heta : eta_y (dist u1 u2) (dist u0 u2) (dist u0 u1) = hl [u0, u1, u2] := by
+      have heta : etaAtEdgeLengths (dist u1 u2) (dist u0 u2) (dist u0 u1) = hl [u0, u1, u2] := by
         have hu : upsX (dist u1 u2 * dist u1 u2) (dist u0 u2 * dist u0 u2) (dist u0 u1 * dist u0 u1)
           =
             upsX (dist u0 u1 * dist u0 u1) (dist u0 u2 * dist u0 u2) (dist u1 u2 * dist u1 u2) := by
@@ -865,7 +865,7 @@ end TSKAJXY034W2
 namespace TSKAJXY034W3
 
 /-- Nonnegativity of the tetrahedral score for a cell without critical edges. -/
-def cell4_from_ineq : Prop :=
+def cell4FromIneq : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     2 ≤ y1 → y1 ≤ Real.sqrt 8 → 2 ≤ y2 → y2 ≤ Real.sqrt 8 →
     2 ≤ y3 → y3 ≤ Real.sqrt 8 → 2 ≤ y4 → y4 ≤ Real.sqrt 8 →
@@ -876,7 +876,7 @@ def cell4_from_ineq : Prop :=
     rad2X (y1 ^ 2) (y2 ^ 2) (y3 ^ 2) (y4 ^ 2) (y5 ^ 2) (y6 ^ 2) < 2 →
     0 ≤ gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun
 
-theorem p21i_derived4 (y1 y2 y3 y4 y5 y6 : ℝ) (h4 : cell4_from_ineq)
+theorem p21i_derived4 (y1 y2 y3 y4 y5 y6 : ℝ) (h4 : cell4FromIneq)
     (Hant : (2 ≤ y1 ∧ y1 ≤ Real.sqrt 8) ∧ (2 ≤ y2 ∧ y2 ≤ Real.sqrt 8) ∧
       (2 ≤ y3 ∧ y3 ≤ Real.sqrt 8) ∧ (2 ≤ y4 ∧ y4 ≤ Real.sqrt 8) ∧
       (2 ≤ y5 ∧ y5 ≤ Real.sqrt 8) ∧ (2 ≤ y6 ∧ y6 ≤ Real.sqrt 8) ∧
@@ -995,8 +995,8 @@ end TSKAJXY034W3
 
 namespace TSKAJXY034W4
 
-theorem p21j_tskajxy034 (hyp : tsk_hyp_new)
-    (h4 : TSKAJXY034W3.cell4_from_ineq) : TSKAJXY_statement_special_case := by
+theorem p21j_tskajxy034 (hyp : tskHypNew)
+    (h4 : TSKAJXY034W3.cell4FromIneq) : TSKAJXYStatementSpecialCase := by
   intro V X hs hp hm h12 hcrit
   obtain ⟨i, ul, hX, hb⟩ := hm
   by_cases hi4 : 4 ≤ i
@@ -1058,7 +1058,7 @@ private theorem p21k_dih_bridge (x1 x2 x3 x4 x5 x6 : ℝ) (hx1 : 0 < x1)
 
 /-- Factorization of the solid angle into the square root of the determinant and the normalized
 Euler term. -/
-def p21k_euler_anchor : Prop :=
+def p21kEulerAnchor : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ,
     0 < x1 → 0 < upsX x1 x2 x6 → 0 < upsX x2 x3 x4 → 0 < upsX x1 x3 x5 →
     0 < eulerAX x1 x2 x3 x4 x5 x6 → 0 < deltaX x1 x2 x3 x4 x5 x6 →
@@ -1066,7 +1066,7 @@ def p21k_euler_anchor : Prop :=
       Real.sqrt (deltaX x1 x2 x3 x4 x5 x6) * solEulerXDivSqrtdelta x1 x2 x3 x4 x5 x6
 
 /-- Normalized solid-angle and dihedral-angle certificate target on the two-long-edge box. -/
-def p21k_glsa_correct : Prop :=
+def p21kGlsaCorrect : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ,
     (2.8 : ℝ) ^ 2 ≤ x1 → x1 ≤ 8 → 4 ≤ x2 → x2 ≤ 2.01 ^ 2 → 4 ≤ x3 → x3 ≤ 2.01 ^ 2 →
     (2.8 : ℝ) ^ 2 ≤ x4 → x4 ≤ 8 → 4 ≤ x5 → x5 ≤ 2.01 ^ 2 → 4 ≤ x6 → x6 ≤ 2.01 ^ 2 →
@@ -1082,7 +1082,7 @@ def p21k_glsa_correct : Prop :=
           ldih6XDivSqrtdeltaPosbranch x1 x2 x3 x4 x5 x6) ≥ 0 ∨
       deltaX x1 x2 x3 x4 x5 x6 < 0
 
-private theorem p21k_gamma4fgcy_div_sqrtdelta (hE : p21k_euler_anchor)
+private theorem p21k_gamma4fgcy_div_sqrtdelta (hE : p21kEulerAnchor)
     (x1 x2 x3 x4 x5 x6 : ℝ) (h1 : 0 < x1) (h2 : 0 < x2) (h3 : 0 < x3)
     (h4 : 0 < x4) (h5 : 0 < x5) (h6 : 0 < x6)
     (hb1 : 2 * h0 ≤ Real.sqrt x1) (hb4 : 2 * h0 ≤ Real.sqrt x4)
@@ -1152,8 +1152,8 @@ private theorem p21k_gamma4fgcy_div_sqrtdelta (hE : p21k_euler_anchor)
     ldih6XDivSqrtdeltaPosbranch, ldihXDivSqrtdeltaPosbranch, hdS2, hdS3, hdS4, hdU2, hdU3]
   ring
 
-private theorem p21k_tsk_lemma1 (hE : p21k_euler_anchor) (hg : p21k_glsa_correct)
-    (bank : tsk_bank) (y1 y2 y3 y4 y5 y6 : ℝ) (ha1 : (2.8 : ℝ) ≤ y1) (ha1' : y1 ≤ Real.sqrt 8)
+private theorem p21k_tsk_lemma1 (hE : p21kEulerAnchor) (hg : p21kGlsaCorrect)
+    (bank : tskBank) (y1 y2 y3 y4 y5 y6 : ℝ) (ha1 : (2.8 : ℝ) ≤ y1) (ha1' : y1 ≤ Real.sqrt 8)
     (hb1 : 2 ≤ y2) (hb1' : y2 ≤ 2.01) (hc1 : 2 ≤ y3) (hc1' : y3 ≤ 2.01)
     (hd1 : (2.8 : ℝ) ≤ y4) (hd1' : y4 ≤ Real.sqrt 8)
     (he1 : 2 ≤ y5) (he1' : y5 ≤ 2.01) (hf1 : 2 ≤ y6) (hf1' : y6 ≤ 2.01)
@@ -1304,8 +1304,8 @@ private theorem p21k_wlog {P : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → P
   · rw [h2, h3]; exact key2 y6 y4 y2 y3 y1 y5 (hmax6 y4 (by simp)) (hmax6 y2 (by simp))
       (hmax6 y3 (by simp)) (hmax6 y1 (by simp)) (hmax6 y5 (by simp))
 
-private theorem p21k_ordered_core (hE : p21k_euler_anchor) (hg : p21k_glsa_correct)
-    (hbank : tsk_bank) (a b c d e g : ℝ) (hcb : c ≤ b) (heb : e ≤ b) (hgb : g ≤ b)
+private theorem p21k_ordered_core (hE : p21kEulerAnchor) (hg : p21kGlsaCorrect)
+    (hbank : tskBank) (a b c d e g : ℝ) (hcb : c ≤ b) (heb : e ≤ b) (hgb : g ≤ b)
     (hba : b ≤ a) (hca : c ≤ a) (hda : d ≤ a) (hea : e ≤ a) (hga : g ≤ a)
     (lo1 : 2 ≤ a) (lo2 : 2 ≤ b) (lo3 : 2 ≤ c) (lo4 : 2 ≤ d) (lo5 : 2 ≤ e) (lo6 : 2 ≤ g)
     (hi1 : a ≤ Real.sqrt 8) (hi2 : b ≤ Real.sqrt 8) (hi3 : c ≤ Real.sqrt 8)
@@ -1341,8 +1341,8 @@ private theorem p21k_ordered_core (hE : p21k_euler_anchor) (hg : p21k_glsa_corre
     · have ht := htadi a b c d e g hA2 hi1 hBbig hi2 lo3 hi3 lo4 hi4 lo5 hi5 lo6 hi6
       simp only [yOfX, ← sq] at ht; linarith
 
-theorem p21k_cell4_from_ineq_of_euler (hE : p21k_euler_anchor) (hg : p21k_glsa_correct)
-    (bank : tsk_bank) : TSKAJXY034W3.cell4_from_ineq := fun y1 y2 y3 y4 y5 y6 =>
+theorem p21k_cell4_from_ineq_of_euler (hE : p21kEulerAnchor) (hg : p21kGlsaCorrect)
+    (bank : tskBank) : TSKAJXY034W3.cell4FromIneq := fun y1 y2 y3 y4 y5 y6 =>
   p21k_wlog (P := p21k_P) p21k_P_sym12 p21k_P_sym23 p21k_P_sym03 p21k_P_rev
     (fun a b c d e g hcb heb hgb hba hca hda hea hga q1 q1' q2 q2' q3 q3' q4 q4' q5 q5'
         q6 q6' j1 j2 _ j4 _ _ hd' hr' =>
@@ -1354,14 +1354,14 @@ end TSKAJXY034W5
 
 /-! ## Euler W5 Anchor Flip & `TSKAJXY` Capstone -/
 
-theorem p21k_euler_anchor_true : TSKAJXY034W5.p21k_euler_anchor :=
+theorem p21k_euler_anchor_true : TSKAJXY034W5.p21kEulerAnchor :=
   ea4_euler_anchor6
 
-theorem TSKAJXY_034 : tsk_hyp_new → TSKAJXY_statement_special_case := fun hyp =>
+theorem TSKAJXY_034 : tskHypNew → TSKAJXYStatementSpecialCase := fun hyp =>
   TSKAJXY034W4.p21j_tskajxy034 hyp
     (TSKAJXY034W5.p21k_cell4_from_ineq_of_euler p21k_euler_anchor_true hyp.2.2.1 hyp.2.2)
 
-theorem TSKAJXY (V X : Set V3) (hnl : pack_nonlinear_non_ox3q1h)
+theorem TSKAJXY (V X : Set V3) (hnl : packNonlinearNonOx3q1h)
     (hs : saturated V) (hp : Packing V) (hm : X ∈ mcellSet V)
     (hcrit : criticalEdgeX V X = ∅) : gammaX V X lmfun ≥ 0 := by
   by_cases hcase : ∃ i ul, barV V 3 ul ∧ (i = 1 ∨ i = 2) ∧ X = mcell i V ul

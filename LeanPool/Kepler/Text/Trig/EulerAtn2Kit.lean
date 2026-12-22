@@ -22,7 +22,7 @@ namespace Kepler.Text
 /-- HOL `eulerA_x` (sphere.hl:830-833), verbatim = `PackingAuto21.eulerAX`
 (bridge copy: importing PA21 here would create the PA21-ring the scout
 forbids; the two defs have identical bodies, so `rfl` re-links them). -/
-noncomputable def ea1_eulerAX (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
+noncomputable def ea1EulerAX (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   Real.sqrt x1 * Real.sqrt x2 * Real.sqrt x3 +
     Real.sqrt x1 * (x2 + x3 - x4) / 2 +
     Real.sqrt x2 * (x1 + x3 - x5) / 2 +
@@ -37,15 +37,15 @@ private theorem ea1_sqrtprod (x1 x2 x3 : ℝ) (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) 
 private theorem ea1_solEulerXDivSqrtdelta_eq (x1 x2 x3 x4 x5 x6 : ℝ)
     (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) :
     solEulerXDivSqrtdelta x1 x2 x3 x4 x5 x6 =
-      matan (deltaX x1 x2 x3 x4 x5 x6 / (4 * ea1_eulerAX x1 x2 x3 x4 x5 x6 ^ 2)) /
-        ea1_eulerAX x1 x2 x3 x4 x5 x6 := by
+      matan (deltaX x1 x2 x3 x4 x5 x6 / (4 * ea1EulerAX x1 x2 x3 x4 x5 x6 ^ 2)) /
+        ea1EulerAX x1 x2 x3 x4 x5 x6 := by
   change matan (deltaX x1 x2 x3 x4 x5 x6 /
       (4 * (Real.sqrt (x1 * x2 * x3) + Real.sqrt x1 * (x2 + x3 - x4) / 2 +
         Real.sqrt x2 * (x1 + x3 - x5) / 2 + Real.sqrt x3 * (x1 + x2 - x6) / 2) ^ 2)) /
     (Real.sqrt (x1 * x2 * x3) + Real.sqrt x1 * (x2 + x3 - x4) / 2 +
       Real.sqrt x2 * (x1 + x3 - x5) / 2 + Real.sqrt x3 * (x1 + x2 - x6) / 2) =
-    matan (deltaX x1 x2 x3 x4 x5 x6 / (4 * ea1_eulerAX x1 x2 x3 x4 x5 x6 ^ 2)) /
-      ea1_eulerAX x1 x2 x3 x4 x5 x6
+    matan (deltaX x1 x2 x3 x4 x5 x6 / (4 * ea1EulerAX x1 x2 x3 x4 x5 x6 ^ 2)) /
+      ea1EulerAX x1 x2 x3 x4 x5 x6
   rw [ea1_sqrtprod x1 x2 x3 hx1 hx2]
   rfl
 
@@ -141,12 +141,12 @@ here; the strengthened 6-premise merge is recorded as `ea1_euler_anchor6`
 (statement only, scout §5.2). -/
 theorem ea1_sol_euler_x_sqrtdelta (x1 x2 x3 x4 x5 x6 : ℝ)
     (h1 : 0 < x1) (h2 : 0 < x2) (_h3 : 0 < x3)
-    (ha : 0 < ea1_eulerAX x1 x2 x3 x4 x5 x6)
+    (ha : 0 < ea1EulerAX x1 x2 x3 x4 x5 x6)
     (hd : 0 ≤ deltaX x1 x2 x3 x4 x5 x6) :
-    2 * atn2 (2 * ea1_eulerAX x1 x2 x3 x4 x5 x6)
+    2 * atn2 (2 * ea1EulerAX x1 x2 x3 x4 x5 x6)
         (Real.sqrt (deltaX x1 x2 x3 x4 x5 x6)) =
       Real.sqrt (deltaX x1 x2 x3 x4 x5 x6) * solEulerXDivSqrtdelta x1 x2 x3 x4 x5 x6 := by
-  set a := ea1_eulerAX x1 x2 x3 x4 x5 x6 with hdefa
+  set a := ea1EulerAX x1 x2 x3 x4 x5 x6 with hdefa
   rw [ea1_solEulerXDivSqrtdelta_eq _ _ _ _ _ _ (le_of_lt h1) (le_of_lt h2)]
   rcases le_iff_eq_or_lt.mp hd with hd0 | hd0
   · -- `delta_x = 0` branch: both sides vanish
@@ -176,10 +176,10 @@ theorem ea1_sol_euler_x_sqrtdelta (x1 x2 x3 x4 x5 x6 : ℝ)
 This is the strengthened merge of merge_ineq.hl:841 `sol_x_sol_euler_x`
 plus :1060 `sol_x_sol_x_sqrtdelta` — the latter's `0 < x2 /\ 0 < x3` is
 dropped (recorded gap, scout §5.2).  Statement only in W1. -/
-def ea1_euler_anchor6 : Prop :=
+def ea1EulerAnchor6 : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ,
     0 < x1 → 0 < upsX x1 x2 x6 → 0 < upsX x2 x3 x4 → 0 < upsX x1 x3 x5 →
-    0 < ea1_eulerAX x1 x2 x3 x4 x5 x6 → 0 < deltaX x1 x2 x3 x4 x5 x6 →
+    0 < ea1EulerAX x1 x2 x3 x4 x5 x6 → 0 < deltaX x1 x2 x3 x4 x5 x6 →
     solX x1 x2 x3 x4 x5 x6 =
       Real.sqrt (deltaX x1 x2 x3 x4 x5 x6) * solEulerXDivSqrtdelta x1 x2 x3 x4 x5 x6
 

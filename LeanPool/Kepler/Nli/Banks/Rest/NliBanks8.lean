@@ -727,7 +727,7 @@ theorem dihXf_eq_arctan {x1 x2 x3 x4 x5 x6 : ℝ} (h1 : 0 < x1)
 /-! ## GCKBQEA -/
 
 /-- W3-3: `nliRestGCKBQEA` (`dihY > 0.606` on `[2hmin,2hplus]×[2,√8]⁵`). -/
-theorem nliRestGCKBQEA : bank_GCKBQEA := by
+theorem nliRestGCKBQEA : bankGCKBQEA := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hm : (1.23175 : ℝ) ≤ hminus := hminus_ge_123175
   have hx1l : (6.06883225 : ℝ) ≤ y1*y1 := by

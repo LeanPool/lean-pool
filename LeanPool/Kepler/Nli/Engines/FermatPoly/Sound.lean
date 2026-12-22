@@ -541,8 +541,8 @@ private theorem boxCW48_sound {a b : QR} (hab : qrPosIccB a b = true) {y : ℝ}
   · rw [abs_of_nonneg (mul_self_nonneg y)]; simpa [nat_add_eq, Nat.cast_add] using hcpw_r
 
 private theorem boxL4_48_sound {a b : QR} (hab : qrPosIccB a b = true)
-    (hposB : (Nat.blt 0 (boxL4_48 a b).1 || Nat.blt 0 (boxL4_48 a b).2) = true) :
-    let l4 := boxL4_48 a b
+    (hposB : (Nat.blt 0 (boxL4At48 a b).1 || Nat.blt 0 (boxL4At48 a b).2) = true) :
+    let l4 := boxL4At48 a b
     ∀ y : ℝ, (qrToQ a : ℝ) ≤ y → y ≤ (qrToQ b : ℝ) →
       0 < (l4.1 : ℝ) / (pS48N : ℝ) + ((l4.2 : ℝ) / (pS48N : ℝ)) * (y * y) ∧
       (l4.1 : ℝ) / (pS48N : ℝ) + ((l4.2 : ℝ) / (pS48N : ℝ)) * (y * y) ≤ y := by
@@ -562,12 +562,12 @@ private theorem boxL4_48_sound {a b : QR} (hab : qrPosIccB a b = true)
     (le_of_lt han) (le_of_lt hbn)) (by decide)) (le_of_lt hsum_pos)
   have hBnn : 0 ≤ iFlDiv (qrDen a * qrDen b * pS48I) sumN := Int.ediv_nonneg (mul_nonneg (mul_nonneg
     (le_of_lt hda) (le_of_lt hdb)) (by decide)) (le_of_lt hsum_pos)
-  have hAeq : (((boxL4_48 a b).1 : Nat) : ℝ) = (iFlDiv (a.n * b.n * pS48I) sumN : ℝ) := by
-    unfold boxL4_48; exact_mod_cast Int.toNat_of_nonneg hAnn
-  have hBeq : (((boxL4_48 a b).2 : Nat) : ℝ) = (iFlDiv (qrDen a * qrDen b * pS48I) sumN : ℝ) := by
-    unfold boxL4_48; exact_mod_cast Int.toNat_of_nonneg hBnn
+  have hAeq : (((boxL4At48 a b).1 : Nat) : ℝ) = (iFlDiv (a.n * b.n * pS48I) sumN : ℝ) := by
+    unfold boxL4At48; exact_mod_cast Int.toNat_of_nonneg hAnn
+  have hBeq : (((boxL4At48 a b).2 : Nat) : ℝ) = (iFlDiv (qrDen a * qrDen b * pS48I) sumN : ℝ) := by
+    unfold boxL4At48; exact_mod_cast Int.toNat_of_nonneg hBnn
   have hp := pS48_pos
-  have hAle : ((boxL4_48 a b).1 : ℝ) / (pS48N : ℝ) ≤ (qrToQ a : ℝ) * (qrToQ b : ℝ) / ((qrToQ a : ℝ)
+  have hAle : ((boxL4At48 a b).1 : ℝ) / (pS48N : ℝ) ≤ (qrToQ a : ℝ) * (qrToQ b : ℝ) / ((qrToQ a : ℝ)
     + (qrToQ b : ℝ)) := by
     rw [hAeq, div_le_iff₀ hp, qrToQ_eq_div, qrToQ_eq_div]; push_cast at hflA; rw [pS48I_eq] at hflA
     calc (iFlDiv (a.n * b.n * pS48I) sumN : ℝ) ≤ (a.n : ℝ) * (b.n : ℝ) * (pS48N : ℝ) / (sumN : ℝ) :=
@@ -575,7 +575,7 @@ private theorem boxL4_48_sound {a b : QR} (hab : qrPosIccB a b = true)
       _ = (a.n : ℝ) / (qrDen a : ℝ) * ((b.n : ℝ) / (qrDen b : ℝ)) / ((a.n : ℝ) / (qrDen a : ℝ) +
         (b.n : ℝ) / (qrDen b : ℝ)) * (pS48N : ℝ) := by
         dsimp [sumN]; push_cast; field_simp
-  have hBle : ((boxL4_48 a b).2 : ℝ) / (pS48N : ℝ) ≤ 1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) := by
+  have hBle : ((boxL4At48 a b).2 : ℝ) / (pS48N : ℝ) ≤ 1 / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) := by
     rw [hBeq, div_le_iff₀ hp, qrToQ_eq_div, qrToQ_eq_div]; push_cast at hflB; rw [pS48I_eq] at hflB
     calc (iFlDiv (qrDen a * qrDen b * pS48I) sumN : ℝ) ≤ (qrDen a : ℝ) * (qrDen b : ℝ) * (pS48N : ℝ)
       / (sumN : ℝ) := hflB
@@ -586,13 +586,13 @@ private theorem boxL4_48_sound {a b : QR} (hab : qrPosIccB a b = true)
   constructor
   · simp only [Bool.or_eq_true, Nat.blt_eq] at hposB
     rcases hposB with hA | hB
-    · have : 0 < ((boxL4_48 a b).1 : ℝ) / (pS48N : ℝ) := div_pos (Nat.cast_pos.mpr hA) hp
-      have : 0 ≤ ((boxL4_48 a b).2 : ℝ) / (pS48N : ℝ) * (y * y) := mul_nonneg (div_nonneg
+    · have : 0 < ((boxL4At48 a b).1 : ℝ) / (pS48N : ℝ) := div_pos (Nat.cast_pos.mpr hA) hp
+      have : 0 ≤ ((boxL4At48 a b).2 : ℝ) / (pS48N : ℝ) * (y * y) := mul_nonneg (div_nonneg
         (Nat.cast_nonneg _) (le_of_lt hp)) (mul_self_nonneg y)
       linarith
-    · have : 0 ≤ ((boxL4_48 a b).1 : ℝ) / (pS48N : ℝ) := div_nonneg (Nat.cast_nonneg _) (le_of_lt
+    · have : 0 ≤ ((boxL4At48 a b).1 : ℝ) / (pS48N : ℝ) := div_nonneg (Nat.cast_nonneg _) (le_of_lt
       hp)
-      have : 0 < ((boxL4_48 a b).2 : ℝ) / (pS48N : ℝ) * (y * y) := mul_pos (div_pos
+      have : 0 < ((boxL4At48 a b).2 : ℝ) / (pS48N : ℝ) * (y * y) := mul_pos (div_pos
         (Nat.cast_pos.mpr hB) hp) (mul_pos hy_pos hy_pos)
       linarith
   · have hsec : (qrToQ a : ℝ) * (qrToQ b : ℝ) / ((qrToQ a : ℝ) + (qrToQ b : ℝ)) + 1 / ((qrToQ a : ℝ)
@@ -878,7 +878,7 @@ private theorem htot_pos_of_chk_aux
     (tot : S6) (maxDeg : Nat) (htot_deg : hasDegS6 maxDeg tot = true)
     (hbranch :
       (let baseErr := Nat.add eps48 (totalRoundErr X maxDeg)
-       let tot1 := mapSh1_6 cw6.1 cw6.2 tot
+       let tot1 := mapSh1At6 cw6.1 cw6.2 tot
        let testSh := fun (err w6Eff : Nat) (sh : S6) => if useQuad then checkQuadS6 err cw1.2 cw2.2
          cw3.2 cw4.2 cw5.2 w6Eff sh else checkBound0S6 err cw1.2 cw2.2 cw3.2 cw4.2 cw5.2 w6Eff sh
        (if Nat.blt 0 cw6.2 && Nat.blt (Nat.mul cw6.2 1024) pS48N then
@@ -908,17 +908,17 @@ private theorem htot_pos_of_chk_aux
     [← hx6_eq]) tot htot_deg
   rw [← hx6_eq] at hax5
   have hfull_case : (if useQuad then checkQuadS6 (Nat.add eps48 (totalRoundErr X maxDeg)) cw1.2
-    cw2.2 cw3.2 cw4.2 cw5.2 cw6.2 (shift5Only cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 (mapSh1_6 cw6.1
+    cw2.2 cw3.2 cw4.2 cw5.2 cw6.2 (shift5Only cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 (mapSh1At6 cw6.1
     cw6.2 tot))
       else checkBound0S6 (Nat.add eps48 (totalRoundErr X maxDeg)) cw1.2 cw2.2 cw3.2 cw4.2 cw5.2
-        cw6.2 (shift5Only cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 (mapSh1_6 cw6.1 cw6.2 tot))) = true →
+        cw6.2 (shift5Only cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 (mapSh1At6 cw6.1 cw6.2 tot))) = true →
       ((eps48 : ℝ) + (((1 + X) * degErr6 X 6 : Nat) : ℝ)) / (pS48N : ℝ) < evalS6 x1 x2 x3 x4 x5 x6
         tot := by
     intro hfc
     have hgt := htest_sound _ cw6.2 _ u6 hu6_w hfc
     have hsh5 := evalS6_shift5Only_err cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 X maxDeg
       hu1X (by rwa [← hx1_eq]) hu2X (by rwa [← hx2_eq]) hu3X (by rwa [← hx3_eq])
-      hu4X (by rwa [← hx4_eq]) hu5_w hu5X (by rwa [← hx5_eq]) hu6X (mapSh1_6 cw6.1 cw6.2 tot)
+      hu4X (by rwa [← hx4_eq]) hu5_w hu5X (by rwa [← hx5_eq]) hu6X (mapSh1At6 cw6.1 cw6.2 tot)
         htot1_deg
     rw [← hx1_eq, ← hx2_eq, ← hx3_eq, ← hx4_eq, ← hx5_eq] at hsh5
     have hsum_eq := sh5_add_ax5_eq X maxDeg
@@ -932,7 +932,7 @@ private theorem htot_pos_of_chk_aux
   by_cases htiny : (Nat.blt 0 cw6.2 && Nat.blt (Nat.mul cw6.2 1024) pS48N) = true
   · simp only [htiny, ↓reduceIte] at hbranch
     set ht := splitHT6 (Nat.add cw1.1 cw1.2) (Nat.add cw2.1 cw2.2) (Nat.add cw3.1 cw3.2) (Nat.add
-      cw4.1 cw4.2) (Nat.add cw5.1 cw5.2) cw6.2 (mapSh1_6 cw6.1 cw6.2 tot) pS48N
+      cw4.1 cw4.2) (Nat.add cw5.1 cw5.2) cw6.2 (mapSh1At6 cw6.1 cw6.2 tot) pS48N
     by_cases hfast : (if useQuad then checkQuadS6 (Nat.add (Nat.add eps48 (totalRoundErr X maxDeg))
       ht.2) cw1.2 cw2.2 cw3.2 cw4.2 cw5.2 0 (shift5Only cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 ht.1)
         else checkBound0S6 (Nat.add (Nat.add eps48 (totalRoundErr X maxDeg)) ht.2) cw1.2 cw2.2 cw3.2
@@ -940,7 +940,7 @@ private theorem htot_pos_of_chk_aux
     · have hgt := htest_sound (Nat.add (Nat.add eps48 (totalRoundErr X maxDeg)) ht.2) 0
         (shift5Only cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 ht.1) 0 (by simp) hfast
       have hhead_deg := hasDegS6_splitHT6 (Nat.add cw1.1 cw1.2) (Nat.add cw2.1 cw2.2) (Nat.add cw3.1
-        cw3.2) (Nat.add cw4.1 cw4.2) (Nat.add cw5.1 cw5.2) cw6.2 (mapSh1_6 cw6.1 cw6.2 tot) pS48N
+        cw3.2) (Nat.add cw4.1 cw4.2) (Nat.add cw5.1 cw5.2) cw6.2 (mapSh1At6 cw6.1 cw6.2 tot) pS48N
         maxDeg htot1_deg
       have h0X : |(0 : ℝ)| ≤ (X : ℝ) := by simp
       have hsh5 := evalS6_shift5Only_err cw1.1 cw2.1 cw3.1 cw4.1 cw5.1 cw5.2 X maxDeg
@@ -949,7 +949,7 @@ private theorem htot_pos_of_chk_aux
       rw [← hx1_eq, ← hx2_eq, ← hx3_eq, ← hx4_eq, ← hx5_eq] at hsh5
       have hht := evalS6_splitHT6_bound (Nat.add cw1.1 cw1.2) (Nat.add cw2.1 cw2.2) (Nat.add cw3.1
         cw3.2) (Nat.add cw4.1 cw4.2) (Nat.add cw5.1 cw5.2) cw6.2
-        hx1_hi hx2_hi hx3_hi hx4_hi hx5_hi hu6_w (mapSh1_6 cw6.1 cw6.2 tot)
+        hx1_hi hx2_hi hx3_hi hx4_hi hx5_hi hu6_w (mapSh1At6 cw6.1 cw6.2 tot)
       have hsum_eq := sh5_add_ax5_eq X maxDeg
       have htot_r : ((Nat.add (Nat.add eps48 (totalRoundErr X maxDeg)) ht.2 : Nat) : ℝ) / (pS48N :
         ℝ) =
@@ -1004,7 +1004,7 @@ private theorem checkUy2Core_finish
         zQ1))
       let maxDeg0 := if (cLin.n == 0) = true then 7 else 8
       (let baseErr := Nat.add eps48 (totalRoundErr X maxDeg0)
-       let tot1 := mapSh1_6 cw6.1 cw6.2 tot0
+       let tot1 := mapSh1At6 cw6.1 cw6.2 tot0
        let testSh := fun (err w6Eff : Nat) (sh : S6) => if useQuad then checkQuadS6 err cw1.2 cw2.2
          cw3.2 cw4.2 cw5.2 w6Eff sh else checkBound0S6 err cw1.2 cw2.2 cw3.2 cw4.2 cw5.2 w6Eff sh
        (if Nat.blt 0 cw6.2 && Nat.blt (Nat.mul cw6.2 1024) pS48N then
@@ -1164,7 +1164,7 @@ private theorem checkUy2Core_sound
     rw [qrToQ_eq_div]; exact div_pos (Int.cast_pos.mpr hs0_pos) (Int.cast_pos.mpr (qrDen_pos s0))
   unfold checkUy2Core at hchk
   dsimp only at hchk
-  set l4 := boxL4_48 a4 b4
+  set l4 := boxL4At48 a4 b4
   have hl4_posB : (Nat.blt 0 l4.1 || Nat.blt 0 l4.2) = true := by
     by_contra hf; simp only [Bool.not_eq_true] at hf; simp only [hf, Bool.not_false, ↓reduceIte,
       Bool.false_eq_true] at hchk
@@ -1576,17 +1576,17 @@ private theorem mulLinS3AuxK_eq (a b : Nat) : mulLinS3AuxK a b = mulLinS3Aux a b
   funext xs; cases xs with | nil => rfl | cons r rs =>
     change mapSc2K a r :: mulLinS3StepK a b r rs = mapSc2 a r :: mulLinS3Step a b r rs; rw
       [mapSc2K_eq, mulLinS3StepK_eq]
-private theorem mulLinS3_4K_eq (a b : Nat) : mulLinS3_4K a b = mulLinS3_4 a b := by
+private theorem mulLinS3_4K_eq (a b : Nat) : mulLinS3At4K a b = mulLinS3At4 a b := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mulLinS3AuxK a b p :: mulLinS3_4K a b ps = mulLinS3Aux a b p :: mulLinS3_4 a b ps; rw
+    change mulLinS3AuxK a b p :: mulLinS3At4K a b ps = mulLinS3Aux a b p :: mulLinS3At4 a b ps; rw
       [mulLinS3AuxK_eq, ih]
-private theorem mulLinS3_5K_eq (a b : Nat) : mulLinS3_5K a b = mulLinS3_5 a b := by
+private theorem mulLinS3_5K_eq (a b : Nat) : mulLinS3At5K a b = mulLinS3At5 a b := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mulLinS3_4K a b p :: mulLinS3_5K a b ps = mulLinS3_4 a b p :: mulLinS3_5 a b ps; rw
+    change mulLinS3At4K a b p :: mulLinS3At5K a b ps = mulLinS3At4 a b p :: mulLinS3At5 a b ps; rw
       [mulLinS3_4K_eq, ih]
 private theorem mulLinS3K_eq (a b : Nat) : mulLinS3K a b = mulLinS3 a b := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mulLinS3_5K a b p :: mulLinS3K a b ps = mulLinS3_5 a b p :: mulLinS3 a b ps; rw
+    change mulLinS3At5K a b p :: mulLinS3K a b ps = mulLinS3At5 a b p :: mulLinS3 a b ps; rw
       [mulLinS3_5K_eq, ih]
 
 private theorem eval1TK_eq (c : Nat) : eval1TK c = eval1T c := by
@@ -1660,105 +1660,105 @@ private theorem sh6TK_eq (c : Nat) : sh6TK c = sh6T c := by
     | nil => rfl | cons b qs2 =>
       change sh6StepK c a (sh6TK c (b :: qs2)) = _; rw [sh6StepK_eq, ih]; cases qs2 <;> rfl
 
-private theorem mapEval1_2K_eq (c5 : Nat) : mapEval1_2K c5 = mapSh1_2 c5 0 := by
+private theorem mapEval1_2K_eq (c5 : Nat) : mapEval1At2K c5 = mapSh1_2 c5 0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change List.casesOn p [] (fun _ _ => [eval1TK c5 p]) :: mapEval1_2K c5 ps = sh1Axis c5 0 p ::
+    change List.casesOn p [] (fun _ _ => [eval1TK c5 p]) :: mapEval1At2K c5 ps = sh1Axis c5 0 p ::
       mapSh1_2 c5 0 ps
     rw [ih]; cases p <;> simp [sh1Axis, eval1TK_eq]
-private theorem mapEval1_3K_eq (c5 : Nat) : mapEval1_3K c5 = mapSh1_3 c5 0 := by
+private theorem mapEval1_3K_eq (c5 : Nat) : mapEval1At3K c5 = mapSh1At3 c5 0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mapEval1_2K c5 p :: mapEval1_3K c5 ps = mapSh1_2 c5 0 p :: mapSh1_3 c5 0 ps; rw
+    change mapEval1At2K c5 p :: mapEval1At3K c5 ps = mapSh1_2 c5 0 p :: mapSh1At3 c5 0 ps; rw
       [mapEval1_2K_eq, ih]
-private theorem mapEval1_4K_eq (c5 : Nat) : mapEval1_4K c5 = mapSh1_4 c5 0 := by
+private theorem mapEval1_4K_eq (c5 : Nat) : mapEval1At4K c5 = mapSh1At4 c5 0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mapEval1_3K c5 p :: mapEval1_4K c5 ps = mapSh1_3 c5 0 p :: mapSh1_4 c5 0 ps; rw
+    change mapEval1At3K c5 p :: mapEval1At4K c5 ps = mapSh1At3 c5 0 p :: mapSh1At4 c5 0 ps; rw
       [mapEval1_3K_eq, ih]
-private theorem mapEval1_5K_eq (c5 : Nat) : mapEval1_5K c5 = mapSh1_5 c5 0 := by
+private theorem mapEval1_5K_eq (c5 : Nat) : mapEval1At5K c5 = mapSh1At5 c5 0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mapEval1_4K c5 p :: mapEval1_5K c5 ps = mapSh1_4 c5 0 p :: mapSh1_5 c5 0 ps; rw
+    change mapEval1At4K c5 p :: mapEval1At5K c5 ps = mapSh1At4 c5 0 p :: mapSh1At5 c5 0 ps; rw
       [mapEval1_4K_eq, ih]
-private theorem mapEval1_6K_eq (c5 : Nat) : mapEval1_6K c5 = mapSh1_6 c5 0 := by
+private theorem mapEval1_6K_eq (c5 : Nat) : mapEval1At6K c5 = mapSh1At6 c5 0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mapEval1_5K c5 p :: mapEval1_6K c5 ps = mapSh1_5 c5 0 p :: mapSh1_6 c5 0 ps; rw
+    change mapEval1At5K c5 p :: mapEval1At6K c5 ps = mapSh1At5 c5 0 p :: mapSh1At6 c5 0 ps; rw
       [mapEval1_5K_eq, ih]
 
-private theorem mapSh1Only_2K_eq (c5 w5 : Nat) (hw : Nat.beq w5 0 = false) : mapSh1Only_2K c5 =
+private theorem mapSh1Only_2K_eq (c5 w5 : Nat) (hw : Nat.beq w5 0 = false) : mapSh1Only2K c5 =
   mapSh1_2 c5 w5 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change sh1TK c5 p :: mapSh1Only_2K c5 ps = sh1Axis c5 w5 p :: mapSh1_2 c5 w5 ps
+    change sh1TK c5 p :: mapSh1Only2K c5 ps = sh1Axis c5 w5 p :: mapSh1_2 c5 w5 ps
     rw [ih, sh1TK_eq]; simp [sh1Axis, hw]
-private theorem mapSh1Only_3K_eq (c5 w5 : Nat) (hw : Nat.beq w5 0 = false) : mapSh1Only_3K c5 =
-  mapSh1_3 c5 w5 := by
+private theorem mapSh1Only_3K_eq (c5 w5 : Nat) (hw : Nat.beq w5 0 = false) : mapSh1Only3K c5 =
+  mapSh1At3 c5 w5 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mapSh1Only_2K c5 p :: mapSh1Only_3K c5 ps = mapSh1_2 c5 w5 p :: mapSh1_3 c5 w5 ps
+    change mapSh1Only2K c5 p :: mapSh1Only3K c5 ps = mapSh1_2 c5 w5 p :: mapSh1At3 c5 w5 ps
     rw [mapSh1Only_2K_eq c5 w5 hw, ih]
-private theorem mapSh1Only_4K_eq (c5 w5 : Nat) (hw : Nat.beq w5 0 = false) : mapSh1Only_4K c5 =
-  mapSh1_4 c5 w5 := by
+private theorem mapSh1Only_4K_eq (c5 w5 : Nat) (hw : Nat.beq w5 0 = false) : mapSh1Only4K c5 =
+  mapSh1At4 c5 w5 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mapSh1Only_3K c5 p :: mapSh1Only_4K c5 ps = mapSh1_3 c5 w5 p :: mapSh1_4 c5 w5 ps
+    change mapSh1Only3K c5 p :: mapSh1Only4K c5 ps = mapSh1At3 c5 w5 p :: mapSh1At4 c5 w5 ps
     rw [mapSh1Only_3K_eq c5 w5 hw, ih]
-private theorem mapSh1Only_5K_eq (c5 w5 : Nat) (hw : Nat.beq w5 0 = false) : mapSh1Only_5K c5 =
-  mapSh1_5 c5 w5 := by
+private theorem mapSh1Only_5K_eq (c5 w5 : Nat) (hw : Nat.beq w5 0 = false) : mapSh1Only5K c5 =
+  mapSh1At5 c5 w5 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mapSh1Only_4K c5 p :: mapSh1Only_5K c5 ps = mapSh1_4 c5 w5 p :: mapSh1_5 c5 w5 ps
+    change mapSh1Only4K c5 p :: mapSh1Only5K c5 ps = mapSh1At4 c5 w5 p :: mapSh1At5 c5 w5 ps
     rw [mapSh1Only_4K_eq c5 w5 hw, ih]
-private theorem mapSh1Only_6K_eq (c5 w5 : Nat) (hw : Nat.beq w5 0 = false) : mapSh1Only_6K c5 =
-  mapSh1_6 c5 w5 := by
+private theorem mapSh1Only_6K_eq (c5 w5 : Nat) (hw : Nat.beq w5 0 = false) : mapSh1Only6K c5 =
+  mapSh1At6 c5 w5 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change mapSh1Only_5K c5 p :: mapSh1Only_6K c5 ps = mapSh1_5 c5 w5 p :: mapSh1_6 c5 w5 ps
+    change mapSh1Only5K c5 p :: mapSh1Only6K c5 ps = mapSh1At5 c5 w5 p :: mapSh1At6 c5 w5 ps
     rw [mapSh1Only_5K_eq c5 w5 hw, ih]
 
-private theorem mapSh1_6K_eq (c5 w5 : Nat) (p : S6) : mapSh1_6K c5 w5 p = mapSh1_6 c5 w5 p := by
-  unfold mapSh1_6K
+private theorem mapSh1_6K_eq (c5 w5 : Nat) (p : S6) : mapSh1At6K c5 w5 p = mapSh1At6 c5 w5 p := by
+  unfold mapSh1At6K
   cases hw : Nat.beq w5 0
   · exact congrFun (mapSh1Only_6K_eq c5 w5 hw) p
   · have hw0 : w5 = 0 := Nat.eq_of_beq_eq_true hw
     subst hw0; exact congrFun (mapEval1_6K_eq c5) p
 
-private theorem mapEval2_3K_eq (c4 : Nat) : mapEval2_3K c4 = mapSh2_3 c4 0 := by
+private theorem mapEval2_3K_eq (c4 : Nat) : mapEval2At3K c4 = mapSh2At3 c4 0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change List.casesOn p [] (fun _ _ => [eval2TK c4 p]) :: mapEval2_3K c4 ps = sh2Axis c4 0 p ::
-      mapSh2_3 c4 0 ps
+    change List.casesOn p [] (fun _ _ => [eval2TK c4 p]) :: mapEval2At3K c4 ps = sh2Axis c4 0 p ::
+      mapSh2At3 c4 0 ps
     rw [ih]; cases p <;> simp [sh2Axis, eval2TK_eq]
-private theorem mapEval2_4K_eq (c3 c4 : Nat) : mapEval2_4K c3 c4 = mapSh3_4 c3 c4 0 := by
+private theorem mapEval2_4K_eq (c3 c4 : Nat) : mapEval2At4K c3 c4 = mapSh3At4 c3 c4 0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change sh3TK c3 (mapEval2_3K c4 p) :: mapEval2_4K c3 c4 ps = sh3T c3 (mapSh2_3 c4 0 p) ::
-      mapSh3_4 c3 c4 0 ps
+    change sh3TK c3 (mapEval2At3K c4 p) :: mapEval2At4K c3 c4 ps = sh3T c3 (mapSh2At3 c4 0 p) ::
+      mapSh3At4 c3 c4 0 ps
     rw [sh3TK_eq, mapEval2_3K_eq, ih]
-private theorem mapEval2_5K_eq (c2 c3 c4 : Nat) : mapEval2_5K c2 c3 c4 = mapSh4_5 c2 c3 c4 0 := by
+private theorem mapEval2_5K_eq (c2 c3 c4 : Nat) : mapEval2At5K c2 c3 c4 = mapSh4At5 c2 c3 c4 0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change sh4TK c2 (mapEval2_4K c3 c4 p) :: mapEval2_5K c2 c3 c4 ps = sh4T c2 (mapSh3_4 c3 c4 0 p)
-      :: mapSh4_5 c2 c3 c4 0 ps
+    change sh4TK c2 (mapEval2At4K c3 c4 p) :: mapEval2At5K c2 c3 c4 ps = sh4T c2 (mapSh3At4 c3 c4 0 p)
+      :: mapSh4At5 c2 c3 c4 0 ps
     rw [sh4TK_eq, mapEval2_4K_eq, ih]
-private theorem mapEval2_6K_eq (c1 c2 c3 c4 : Nat) : mapEval2_6K c1 c2 c3 c4 = mapSh5_6 c1 c2 c3 c4
+private theorem mapEval2_6K_eq (c1 c2 c3 c4 : Nat) : mapEval2At6K c1 c2 c3 c4 = mapSh5At6 c1 c2 c3 c4
   0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change sh5TK c1 (mapEval2_5K c2 c3 c4 p) :: mapEval2_6K c1 c2 c3 c4 ps = sh5T c1 (mapSh4_5 c2 c3
-      c4 0 p) :: mapSh5_6 c1 c2 c3 c4 0 ps
+    change sh5TK c1 (mapEval2At5K c2 c3 c4 p) :: mapEval2At6K c1 c2 c3 c4 ps = sh5T c1 (mapSh4At5 c2 c3
+      c4 0 p) :: mapSh5At6 c1 c2 c3 c4 0 ps
     rw [sh5TK_eq, mapEval2_5K_eq, ih]
 
-private theorem mapSh2Only_3K_eq (c4 w4 : Nat) (hw : Nat.beq w4 0 = false) : mapSh2Only_3K c4 =
-  mapSh2_3 c4 w4 := by
+private theorem mapSh2Only_3K_eq (c4 w4 : Nat) (hw : Nat.beq w4 0 = false) : mapSh2Only3K c4 =
+  mapSh2At3 c4 w4 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change sh2TK c4 p :: mapSh2Only_3K c4 ps = sh2Axis c4 w4 p :: mapSh2_3 c4 w4 ps
+    change sh2TK c4 p :: mapSh2Only3K c4 ps = sh2Axis c4 w4 p :: mapSh2At3 c4 w4 ps
     rw [ih, sh2TK_eq]; simp [sh2Axis, hw]
-private theorem mapSh2Only_4K_eq (c3 c4 w4 : Nat) (hw : Nat.beq w4 0 = false) : mapSh2Only_4K c3 c4
-  = mapSh3_4 c3 c4 w4 := by
+private theorem mapSh2Only_4K_eq (c3 c4 w4 : Nat) (hw : Nat.beq w4 0 = false) : mapSh2Only4K c3 c4
+  = mapSh3At4 c3 c4 w4 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change sh3TK c3 (mapSh2Only_3K c4 p) :: mapSh2Only_4K c3 c4 ps = sh3T c3 (mapSh2_3 c4 w4 p) ::
-      mapSh3_4 c3 c4 w4 ps
+    change sh3TK c3 (mapSh2Only3K c4 p) :: mapSh2Only4K c3 c4 ps = sh3T c3 (mapSh2At3 c4 w4 p) ::
+      mapSh3At4 c3 c4 w4 ps
     rw [sh3TK_eq, mapSh2Only_3K_eq c4 w4 hw, ih]
-private theorem mapSh2Only_5K_eq (c2 c3 c4 w4 : Nat) (hw : Nat.beq w4 0 = false) : mapSh2Only_5K c2
-  c3 c4 = mapSh4_5 c2 c3 c4 w4 := by
+private theorem mapSh2Only_5K_eq (c2 c3 c4 w4 : Nat) (hw : Nat.beq w4 0 = false) : mapSh2Only5K c2
+  c3 c4 = mapSh4At5 c2 c3 c4 w4 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change sh4TK c2 (mapSh2Only_4K c3 c4 p) :: mapSh2Only_5K c2 c3 c4 ps = sh4T c2 (mapSh3_4 c3 c4
-      w4 p) :: mapSh4_5 c2 c3 c4 w4 ps
+    change sh4TK c2 (mapSh2Only4K c3 c4 p) :: mapSh2Only5K c2 c3 c4 ps = sh4T c2 (mapSh3At4 c3 c4
+      w4 p) :: mapSh4At5 c2 c3 c4 w4 ps
     rw [sh4TK_eq, mapSh2Only_4K_eq c3 c4 w4 hw, ih]
-private theorem mapSh2Only_6K_eq (c1 c2 c3 c4 w4 : Nat) (hw : Nat.beq w4 0 = false) : mapSh2Only_6K
-  c1 c2 c3 c4 = mapSh5_6 c1 c2 c3 c4 w4 := by
+private theorem mapSh2Only_6K_eq (c1 c2 c3 c4 w4 : Nat) (hw : Nat.beq w4 0 = false) : mapSh2Only6K
+  c1 c2 c3 c4 = mapSh5At6 c1 c2 c3 c4 w4 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change sh5TK c1 (mapSh2Only_5K c2 c3 c4 p) :: mapSh2Only_6K c1 c2 c3 c4 ps = sh5T c1 (mapSh4_5
-      c2 c3 c4 w4 p) :: mapSh5_6 c1 c2 c3 c4 w4 ps
+    change sh5TK c1 (mapSh2Only5K c2 c3 c4 p) :: mapSh2Only6K c1 c2 c3 c4 ps = sh5T c1 (mapSh4At5
+      c2 c3 c4 w4 p) :: mapSh5At6 c1 c2 c3 c4 w4 ps
     rw [sh5TK_eq, mapSh2Only_5K_eq c2 c3 c4 w4 hw, ih]
 
 private theorem shift5OnlyK_eq (c0 c1 c2 c3 c4 w4 : Nat) (ps : S6) :

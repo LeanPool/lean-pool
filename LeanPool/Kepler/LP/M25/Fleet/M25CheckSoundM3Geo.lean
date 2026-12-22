@@ -124,10 +124,10 @@ theorem mSatRX_tau_hi_gen (st : LpGeoState) {i : Nat} (hi : i ∈ faceIdx st.ctx
   have hf_mem := lpFanFace_mem_faceSet st.ctx hi
   have hfinFS : (hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).faceSet.Finite :=
     (hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).faceSet_finite
-  have hle_sum : tauVEF_p2 st.ctx.V st.ctx.E (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g
+  have hle_sum : tauVEFP2 st.ctx.V st.ctx.E (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g
     st.ctx.gdata i)
       ≤ setSum (hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).faceSet
-          (fun f' => tauVEF_p2 st.ctx.V st.ctx.E f') := by
+          (fun f' => tauVEFP2 st.ctx.V st.ctx.E f') := by
     rw [setSum, dite_eq_left hfinFS]
     exact Finset.single_le_sum (fun x hx => st.hlptau x (hfinFS.mem_toFinset.mp hx))
       (hfinFS.mem_toFinset.mpr hf_mem)
@@ -135,7 +135,7 @@ theorem mSatRX_tau_hi_gen (st : LpGeoState) {i : Nat} (hi : i ∈ faceIdx st.ctx
     st.hc.2.2.1)
   have htgt_eq : tgt = ((tgtM : ℚ) : ℝ) := by unfold tgt tgtM; norm_num
   unpack_row
-  change |tauVEF_p2 st.ctx.V st.ctx.E (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata
+  change |tauVEFP2 st.ctx.V st.ctx.E (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata
     i)| ≤ _
   rw [abs_of_nonneg (st.hlptau _ hf_mem)]
   linarith [four_pi_sub_20_sol0_lt_tgt]
@@ -238,9 +238,9 @@ theorem untouchedFace_point_eq {st0 : LpGeoState} {ps : PathState} {st : LpGeoSt
         Option.getD_some]
       exact List.getElem_mem hpos
     have htau := (hu.2 _ hrep_mem).2.2.2
-    change |tauVEF_p2 st.ctx.V st.ctx.E
+    change |tauVEFP2 st.ctx.V st.ctx.E
       (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi)| =
-      |tauVEF_p2 st0.ctx.V st0.ctx.E (lpFanFace st0.ctx.V st0.ctx.E st0.ctx.hfan st0.ctx.g
+      |tauVEFP2 st0.ctx.V st0.ctx.E (lpFanFace st0.ctx.V st0.ctx.E st0.ctx.hfan st0.ctx.g
         st0.ctx.gdata fi0)|
     unfold lpFanFace; rw [← hrep_eq, htau]
   · -- Per-dart variable equalities on `fL`

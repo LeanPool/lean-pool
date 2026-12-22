@@ -15,39 +15,39 @@ public import LeanPool.Kepler.LP.DenseCore.Fleet.MxGG1475641658977S00
 public section
 
 
-namespace Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977
+namespace Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977
 
 open Kepler.Text.LP.DenseCore.Core
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_G14_75641658977`. -/
-@[expose] noncomputable def L_G14_75641658977 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 6], [5, 3, 7], [7, 3, 8], [8, 3, 2], [8, 2, 9], [9, 2, 1], [9, 1, 10], [10, 1, 6], [10, 6, 11], [11, 6, 5], [11, 5, 7], [11, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 10], [10, 11, 12]]
+@[expose] noncomputable def LG14At75641658977 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 6], [5, 3, 7], [7, 3, 8], [8, 3, 2], [8, 2, 9], [9, 2, 1], [9, 1, 10], [10, 1, 6], [10, 6, 11], [11, 6, 5], [11, 5, 7], [11, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 10], [10, 11, 12]]
 
 private noncomputable def certC_G14_75641658977 : DenseTreeCertC :=
-  (.quad 0 4 5 6 Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.certC_q0
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.certC_q1
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.certC_q2
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.certC_q3
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.certC_q4)
-private theorem okC_G14_75641658977 : checkDenseTreeP L_G14_75641658977 certC_G14_75641658977 = true
+  (.quad 0 4 5 6 Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.certCQ0
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.certCQ1
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.certCQ2
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.certCQ3
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.certCQ4)
+private theorem okC_G14_75641658977 : checkDenseTreeP LG14At75641658977 certC_G14_75641658977 = true
     :=
-  (face_quad_okP (DenseFaceState.root L_G14_75641658977) 0 4 5 6
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.certC_q0
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.certC_q1
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.certC_q2
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.certC_q3
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.certC_q4 (by decide +kernel)
-      (by decide +kernel) Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.okP_q0
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.okP_q1
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.okP_q2
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.okP_q3
-    Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977_S00.okP_q4)
+  (face_quad_okP (DenseFaceState.root LG14At75641658977) 0 4 5 6
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.certCQ0
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.certCQ1
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.certCQ2
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.certCQ3
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.certCQ4 (by decide +kernel)
+      (by decide +kernel) Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.okP_q0
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.okP_q1
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.okP_q2
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.okP_q3
+    Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977S00.okP_q4)
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_G14_75641658977`. -/
-noncomputable def cert_G14_75641658977 : DenseTreeCert := certC_G14_75641658977.toDenseTreeCert
-theorem ok_G14_75641658977 : checkDenseTree L_G14_75641658977 cert_G14_75641658977 = true :=
-  checkDenseTreeP_sound L_G14_75641658977 certC_G14_75641658977 okC_G14_75641658977
+noncomputable def certG14At75641658977 : DenseTreeCert := certC_G14_75641658977.toDenseTreeCert
+theorem ok_G14_75641658977 : checkDenseTree LG14At75641658977 certG14At75641658977 = true :=
+  checkDenseTreeP_sound LG14At75641658977 certC_G14_75641658977 okC_G14_75641658977
 /-- Graphs in this certificate batch, each given by its face cycles for upstream entry `graphs`. -/
-@[expose] noncomputable def graphs : List (List (List Nat)) := [L_G14_75641658977]
+@[expose] noncomputable def graphs : List (List (List Nat)) := [LG14At75641658977]
 
-end Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977
+end Kepler.Text.LP.DenseCore.Fleet.MxGG14At75641658977

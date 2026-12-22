@@ -457,11 +457,11 @@ theorem qpade_pos_6d {x : Fin 6 → ℝ}
     (h3l : (6627 / 2500 : ℝ) ≤ x 3) (h3h : x 3 ≤ 22627417 / 8000000)
     (h4l : 2 ≤ x 4) (h4h : x 4 ≤ 15397 / 6250) (h5l : 2 ≤ x 5) (h5h : x 5 ≤ 15397 / 6250) :
     0 < qPadeCFTarget x := by
-  have hmem : (tBox box_QPadeAll).mem x := by
+  have hmem : (tBox boxQPadeAll).mem x := by
     have hxvec : vec6 (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) = x := funext fun i => by fin_cases i <;>
       rfl
     rw [← hxvec]
-    exact mem_box_6 (show checkSubBox box_QPadeAll (vec6 6627 2 2 6627 2 2) (vec6 2500 1 1 2500 1 1)
+    exact mem_box_6 (show checkSubBox boxQPadeAll (vec6 6627 2 2 6627 2 2) (vec6 2500 1 1 2500 1 1)
       (vec6 22627417 15397 15397 22627417 15397 15397) (vec6 8000000 6250 6250 8000000 6250 6250) =
         true by decide)
       (by simp only [vec6]; exact ⟨by push_cast; exact h0l, by push_cast; exact h0h⟩)
@@ -470,7 +470,7 @@ theorem qpade_pos_6d {x : Fin 6 → ℝ}
       (by simp only [vec6]; exact ⟨by push_cast; exact h3l, by push_cast; exact h3h⟩)
       (by simp only [vec6]; exact ⟨by norm_num; exact h4l, by push_cast; exact h4h⟩)
       (by simp only [vec6]; exact ⟨by norm_num; exact h5l, by push_cast; exact h5h⟩)
-  exact checkQPadeTree_sound tree_QPadeAll box_QPadeAll ok_QPadeAll x hmem
+  exact checkQPadeTree_sound treeQPadeAll boxQPadeAll ok_QPadeAll x hmem
 
 theorem wing_deriv_pos_6d (k : Fin 6) (hk : k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 5) {x : Fin 6 → ℝ}
     (h0l : (6627 / 2500 : ℝ) ≤ x 0) (h0h : x 0 ≤ 22627417 / 8000000)
@@ -626,14 +626,14 @@ private theorem pin_4wings_xll_wkg {y1 y2 y3 y4 y5 y6 w1lo wHi : ℝ}
     ⟨by linarith, by linarith⟩
   rwa [restGamma4F_cfgXll_eq] at hfin
 
-theorem nliTskXLLIPLS : bank_TSKAJXYXLLIPLS := by
+theorem nliTskXLLIPLS : bankTSKAJXYXLLIPLS := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hhp := two_hplus_rat; have hh0 := two_h0_rat; have hs8 := sqrt8_le_rat
-  have hz_xll := checkInBox_sound (show checkInBox box_Xll2DAll (vec6 6627 2 2 6627 2 2) (vec6 2500
+  have hz_xll := checkInBox_sound (show checkInBox boxXll2DAll (vec6 6627 2 2 6627 2 2) (vec6 2500
     1 1 2500 1 1)
     (vec6 22627417 201 201 28 201 201) (vec6 8000000 100 100 10 100 100) = true by decide)
   have hbase : 0 < restGamma4F cfgXll (vec6 y1 2 2 y4 2 2) := by
-    have hgoal := restGamma4_tree_sound_analytic cfgXll [] [] .id box_Xll2DAll tree_Xll2DAll
+    have hgoal := restGamma4_tree_sound_analytic cfgXll [] [] .id boxXll2DAll treeXll2DAll
       ok_Xll2DAll
       (fun h => absurd rfl h)
       (tBox_pos_of_ge2 (checkBoxLoGe2_sound (by decide)))
@@ -647,7 +647,7 @@ theorem nliTskXLLIPLS : bank_TSKAJXYXLLIPLS := by
             [h5.2]))
       (checkBoxLm_sound (by decide))
       (by trivial) (vec6 y1 2 2 y4 2 2)
-      (mem_box_6 (show checkSubBox box_Xll2DAll (vec6 6627 2 2 6627 2 2) (vec6 2500 1 1 2500 1 1)
+      (mem_box_6 (show checkSubBox boxXll2DAll (vec6 6627 2 2 6627 2 2) (vec6 2500 1 1 2500 1 1)
         (vec6 22627417 2 2 28 2 2) (vec6 8000000 1 1 10 1 1) = true by decide)
         (by simp only [vec6]; exact ⟨by push_cast; linarith, by push_cast; linarith⟩)
         (by simp only [vec6]; norm_num) (by simp only [vec6]; norm_num)
@@ -664,20 +664,20 @@ theorem nliTskXLLIPLS : bank_TSKAJXYXLLIPLS := by
     (fun u hu0 hu1 hu2 hu3 hu4 hu5 => dX_pos_xll (by linarith) (by linarith) hu1.1 hu1.2 hu2.1 hu2.2
       (by linarith) (by linarith) hu4.1 hu4.2 hu5.1 hu5.2) hbase
 
-theorem nliTskWKGUESBsym : bank_TSKAJXYWKGUESBsym := by
+theorem nliTskWKGUESBsym : bankTSKAJXYWKGUESBsym := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   by_cases h14 : y1 < y4
   · exact Or.inr (Or.inr (Or.inr (Or.inr h14)))
   left; have h41 : y4 ≤ y1 := not_lt.mp h14
   have hhp := two_hplus_rat; have hhm := two_hminus_hi_rat; have hh0 := two_h0_rat; have hs8 :=
     sqrt8_le_rat
-  have hz_wkg := checkInBox_sound (show checkInBox box_Wkg2DAll (vec6 6627 201 2 6627 2 2) (vec6
+  have hz_wkg := checkInBox_sound (show checkInBox boxWkg2DAll (vec6 6627 201 2 6627 2 2) (vec6
     2500 100 1 2500 1 1)
     (vec6 22627417 15397 15397 22627417 15397 15397) (vec6 8000000 6250 6250 8000000 6250 6250) =
       true by decide)
   have hbase : 0 < restGamma4F cfgXll (vec6 y1 2.01 2 y4 2 2) := by
     have hgoal := restGamma4_tree_sound_analytic cfgXll [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id
-      box_Wkg2DAll tree_Wkg2DAll ok_Wkg2DAll (fun h => absurd rfl h)
+      boxWkg2DAll treeWkg2DAll ok_Wkg2DAll (fun h => absurd rfl h)
       (tBox_pos_of_ge2 (checkBoxLoGe2_sound (by decide)))
       (fun z hz => by
         have h := hz_wkg z hz
@@ -688,7 +688,7 @@ theorem nliTskWKGUESBsym : bank_TSKAJXYWKGUESBsym := by
           h5.2)
       (checkBoxLm_sound (by decide))
       (by trivial) (vec6 y1 2.01 2 y4 2 2)
-      (mem_box_6 (show checkSubBox box_Wkg2DAll (vec6 6627 201 2 6627 2 2) (vec6 2500 100 1 2500 1
+      (mem_box_6 (show checkSubBox boxWkg2DAll (vec6 6627 201 2 6627 2 2) (vec6 2500 100 1 2500 1
         1)
         (vec6 22627417 201 2 22627417 2 2) (vec6 8000000 100 1 8000000 1 1) = true by decide)
         (by simp only [vec6]; exact ⟨by push_cast; linarith, by push_cast; linarith⟩)

@@ -358,29 +358,29 @@ def pow4v : Nat → Nat
   | n => Nat.pow 16 n
 
 /-- Bit for the ordered pair in the sixteen-by-sixteen adjacency table. -/
-def pow2_256 (u v : Nat) : Nat := Nat.pow 2 (16 * u + v)
+def adjacencyPairBit (u v : Nat) : Nat := Nat.pow 2 (16 * u + v)
 
 /-- Pack the adjacency relation of the closed faces into a natural number. -/
 def buildAdjGmp : List (List Nat) → Nat → Nat
   | [], m => m
   | [a, b, c] :: fs, m =>
-    buildAdjGmp fs (Nat.lor m (Nat.lor (pow2_256 a b) (Nat.lor (pow2_256 b a)
-      (Nat.lor (pow2_256 b c) (Nat.lor (pow2_256 c b) (Nat.lor (pow2_256 c a) (pow2_256 a c)))))))
+    buildAdjGmp fs (Nat.lor m (Nat.lor (adjacencyPairBit a b) (Nat.lor (adjacencyPairBit b a)
+      (Nat.lor (adjacencyPairBit b c) (Nat.lor (adjacencyPairBit c b) (Nat.lor (adjacencyPairBit c a) (adjacencyPairBit a c)))))))
   | [a, b, c, d] :: fs, m =>
-    buildAdjGmp fs (Nat.lor m (Nat.lor (pow2_256 a b) (Nat.lor (pow2_256 b a)
-      (Nat.lor (pow2_256 b c) (Nat.lor (pow2_256 c b)
-      (Nat.lor (pow2_256 c d) (Nat.lor (pow2_256 d c) (Nat.lor (pow2_256 d a) (pow2_256 a d)))))))))
+    buildAdjGmp fs (Nat.lor m (Nat.lor (adjacencyPairBit a b) (Nat.lor (adjacencyPairBit b a)
+      (Nat.lor (adjacencyPairBit b c) (Nat.lor (adjacencyPairBit c b)
+      (Nat.lor (adjacencyPairBit c d) (Nat.lor (adjacencyPairBit d c) (Nat.lor (adjacencyPairBit d a) (adjacencyPairBit a d)))))))))
   | [a, b, c, d, e] :: fs, m =>
-    buildAdjGmp fs (Nat.lor m (Nat.lor (pow2_256 a b) (Nat.lor (pow2_256 b a)
-      (Nat.lor (pow2_256 b c) (Nat.lor (pow2_256 c b)
-      (Nat.lor (pow2_256 c d) (Nat.lor (pow2_256 d c)
-      (Nat.lor (pow2_256 d e) (Nat.lor (pow2_256 e d) (Nat.lor (pow2_256 e a) (pow2_256 a e)))))))))))
+    buildAdjGmp fs (Nat.lor m (Nat.lor (adjacencyPairBit a b) (Nat.lor (adjacencyPairBit b a)
+      (Nat.lor (adjacencyPairBit b c) (Nat.lor (adjacencyPairBit c b)
+      (Nat.lor (adjacencyPairBit c d) (Nat.lor (adjacencyPairBit d c)
+      (Nat.lor (adjacencyPairBit d e) (Nat.lor (adjacencyPairBit e d) (Nat.lor (adjacencyPairBit e a) (adjacencyPairBit a e)))))))))))
   | [a, b, c, d, e, g] :: fs, m =>
-    buildAdjGmp fs (Nat.lor m (Nat.lor (pow2_256 a b) (Nat.lor (pow2_256 b a)
-      (Nat.lor (pow2_256 b c) (Nat.lor (pow2_256 c b)
-      (Nat.lor (pow2_256 c d) (Nat.lor (pow2_256 d c)
-      (Nat.lor (pow2_256 d e) (Nat.lor (pow2_256 e d)
-      (Nat.lor (pow2_256 e g) (Nat.lor (pow2_256 g e) (Nat.lor (pow2_256 g a) (pow2_256 a g)))))))))))))
+    buildAdjGmp fs (Nat.lor m (Nat.lor (adjacencyPairBit a b) (Nat.lor (adjacencyPairBit b a)
+      (Nat.lor (adjacencyPairBit b c) (Nat.lor (adjacencyPairBit c b)
+      (Nat.lor (adjacencyPairBit c d) (Nat.lor (adjacencyPairBit d c)
+      (Nat.lor (adjacencyPairBit d e) (Nat.lor (adjacencyPairBit e d)
+      (Nat.lor (adjacencyPairBit e g) (Nat.lor (adjacencyPairBit g e) (Nat.lor (adjacencyPairBit g a) (adjacencyPairBit a g)))))))))))))
   | _ :: fs, m => buildAdjGmp fs m
 
 /-- Check for an edge in the packed adjacency relation. -/
@@ -462,7 +462,7 @@ def staticPeelSuccsFast (maxFace maxVerts : Nat) (P : PeelState) (holeIdx rot : 
 /-! ## §3 Fast Permutation, Rotation & Isomorphism Checkers -/
 
 /-- Bit associated with the vertex in a sixteen-slot membership mask. -/
-def pow2_16 : Nat → Nat
+def vertexMaskBit : Nat → Nat
   | 0 => 1 | 1 => 2 | 2 => 4 | 3 => 8
   | 4 => 16 | 5 => 32 | 6 => 64 | 7 => 128
   | 8 => 256 | 9 => 512 | 10 => 1024 | 11 => 2048
@@ -475,7 +475,7 @@ def natNodupMaskLt (bound mask : Nat) : List Nat → Bool
   | x :: xs =>
     if Nat.ble bound x then false
     else
-      let b := pow2_16 x
+      let b := vertexMaskBit x
       if Nat.beq (Nat.mod (Nat.div mask b) 2) 1 then false
       else natNodupMaskLt bound (mask + b) xs
 
@@ -565,7 +565,7 @@ def isPermBitsAux (bound mask : Nat) : Nat → Nat → Bool
     let x := Nat.mod code 16
     if Nat.ble bound x then false
     else
-      let b := pow2_16 x
+      let b := vertexMaskBit x
       if Nat.beq (Nat.mod (Nat.div mask b) 2) 1 then false
       else isPermBitsAux bound (mask + b) n (Nat.div code 16)
 
@@ -794,7 +794,7 @@ def placedFaceSq (c : VCountP) : Nat :=
   2058 * c.q + 4819 * c.r5 + 7120 * c.r6
 
 /-- Fast 1D loop over `t'` when `r5' = r6' = 0` (`maxFace ≤ 4`). -/
-def minVWeightTQ_T (q' minDeg : Nat) : Nat → Nat → Nat → Nat
+def minVWeightTQT (q' minDeg : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, t', best =>
     let d := t' + q'
@@ -802,18 +802,18 @@ def minVWeightTQ_T (q' minDeg : Nat) : Nat → Nat → Nat → Nat
       if Nat.ble 3 d && Nat.ble d 7 && Nat.ble minDeg d then
         natMin best (squanderVertexFast t' q')
       else best
-    minVWeightTQ_T q' minDeg fuel (t' + 1) best'
+    minVWeightTQT q' minDeg fuel (t' + 1) best'
 
 /-- Search the allowable quadrilateral counts to bound the completed vertex score. -/
-def minVWeightTQ_Q (t minDeg : Nat) : Nat → Nat → Nat → Nat
+def minVWeightTQQ (t minDeg : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, q', best =>
     let used := t + q'
     let best' :=
       if Nat.ble used 7 then
-        minVWeightTQ_T q' minDeg (8 - used) t best
+        minVWeightTQT q' minDeg (8 - used) t best
       else best
-    minVWeightTQ_Q t minDeg fuel (q' + 1) best'
+    minVWeightTQQ t minDeg fuel (q' + 1) best'
 
 /-- Minimize the vertex bound over admissible triangle counts. -/
 def minVWeightLoopT (q' r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat

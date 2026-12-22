@@ -62,7 +62,7 @@ theorem tau_split_fan_face_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     (hfs : FullySurrounded V E) {v w : V3} (hd : (v, w) ∈ dartOfFan V E)
     {f : Set (V3 × V3)} (hfmem : f ∈ (hypermapOfFanTl V E hfan).faceSet)
     (hfne : f ≠ (hypermapOfFanTl V E hfan).face (v, w)) :
-    tauVEF_p2 V (splitFanEdge V E v w) f = tauVEF_p2 V E f := by
+    tauVEFP2 V (splitFanEdge V E v w) f = tauVEFP2 V E f := by
   obtain ⟨y, hy, hfy⟩ := hfmem
   rw [← hfy]
   have hy' : y ∈ (hypermapOfFanTl V E hfan).darts := by simpa using hy
@@ -73,9 +73,9 @@ theorem tau_split_fan_face_eq {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
       ≠ (hypermapOfFanTl V E hfan).face (v, w) := by
     intro h
     exact hfne (by rw [← hfy]; exact h)
-  let wgt : V3 × V3 → ℝ := fun x => 1 + (sol0 / Real.pi) * (1 - lmfun (hDart_p2 x))
+  let wgt : V3 × V3 → ℝ := fun x => 1 + (sol0 / Real.pi) * (1 - lmfun (hDartP2 x))
   have htau : ∀ (E' : Set (Set V3)) (g : Set (V3 × V3)),
-      tauVEF_p2 V E' g =
+      tauVEFP2 V E' g =
         setSum g (fun x => azimDart V E' x * wgt x)
           + (Real.pi + sol0) * (2 - (g.ncard : ℝ)) := by
     intro E' g
@@ -109,10 +109,10 @@ theorem tau_split_fan_face_add {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E
     (hfan2 : FAN 0 V (splitFanEdge V E v w))
     (h3 : 3 < ((hypermapOfFanTl V E hfan).face (v, w)).ncard) :
     let w1 := sigmaFan 0 V E v w
-    tauVEF_p2 V E ((hypermapOfFanTl V E hfan).face (v, w)) =
-      tauVEF_p2 V (splitFanEdge V E v w)
+    tauVEFP2 V E ((hypermapOfFanTl V E hfan).face (v, w)) =
+      tauVEFP2 V (splitFanEdge V E v w)
           ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (v, w)) +
-        tauVEF_p2 V (splitFanEdge V E v w)
+        tauVEFP2 V (splitFanEdge V E v w)
           ((hypermapOfFanTl V (splitFanEdge V E v w) hfan2).face (w1, w)) := by
   intro w1
   have hd0 := hd
@@ -161,9 +161,9 @@ theorem tau_split_fan_face_add {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E
   obtain ⟨hF2a_eq, hF2b_eq, hcard_a, hcard_b, hd0_in, hlast_in, hw1w_notF,
     hw1_ne', hvw_ne', hv_ne_w1'⟩ := hface
   obtain ⟨haz1, haz2⟩ := haz
-  let wgt : V3 × V3 → ℝ := fun x => 1 + (sol0 / Real.pi) * (1 - lmfun (hDart_p2 x))
+  let wgt : V3 × V3 → ℝ := fun x => 1 + (sol0 / Real.pi) * (1 - lmfun (hDartP2 x))
   have htau : ∀ (E' : Set (Set V3)) (g : Set (V3 × V3)),
-      tauVEF_p2 V E' g =
+      tauVEFP2 V E' g =
         setSum g (fun x => azimDart V E' x * wgt x)
           + (Real.pi + sol0) * (2 - (g.ncard : ℝ)) := by
     intro E' g

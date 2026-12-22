@@ -23,32 +23,32 @@ open scoped Topology BigOperators
 
 /-! ## 3. Calculus Helpers & Core `AJ` Combinator Soundness -/
 
-theorem hasFDerivAt_coord6 (k : Fin 6) (x : Fin 6 → ℝ) :
+theorem hasFDerivAtCoord6 (k : Fin 6) (x : Fin 6 → ℝ) :
     HasFDerivAt (fun y : Fin 6 → ℝ => y k) (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 6 =>
       ℝ) k) x :=
   (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 6 => ℝ) k).hasFDerivAt
 
-theorem hasFDerivAt_sq6 (k : Fin 6) (x : Fin 6 → ℝ) :
+theorem hasFDerivAtSq6 (k : Fin 6) (x : Fin 6 → ℝ) :
     HasFDerivAt (fun y : Fin 6 → ℝ => y k * y k)
       ((2 * x k) • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 6 => ℝ) k) x :=
-  ((hasFDerivAt_coord6 k x).mul (hasFDerivAt_coord6 k x)).congr_fderiv (by ext v; simp; ring)
+  ((hasFDerivAtCoord6 k x).mul (hasFDerivAtCoord6 k x)).congr_fderiv (by ext v; simp; ring)
 
-theorem contDiff_coord6 (k : Fin 6) : ContDiff ℝ 2 (fun y : Fin 6 → ℝ => y k) :=
+theorem contDiffCoord6 (k : Fin 6) : ContDiff ℝ 2 (fun y : Fin 6 → ℝ => y k) :=
   (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 6 => ℝ) k).contDiff
 
-theorem contDiff_sq6 (k : Fin 6) : ContDiff ℝ 2 (fun y : Fin 6 → ℝ => y k * y k) :=
-  (contDiff_coord6 k).mul (contDiff_coord6 k)
+theorem contDiffSq6 (k : Fin 6) : ContDiff ℝ 2 (fun y : Fin 6 → ℝ => y k * y k) :=
+  (contDiffCoord6 k).mul (contDiffCoord6 k)
 
-theorem partial1_coord6 (i k : Fin 6) (x : Fin 6 → ℝ) :
+theorem partial1Coord6 (i k : Fin 6) (x : Fin 6 → ℝ) :
     partial1 i (fun y : Fin 6 → ℝ => y k) x = if i = k then 1 else 0 := by
-  unfold partial1; rw [(hasFDerivAt_coord6 k x).fderiv]
+  unfold partial1; rw [(hasFDerivAtCoord6 k x).fderiv]
   by_cases hik : i = k <;> simp [coord, hik]
 
-theorem partial2_coord6 (j i k : Fin 6) (x : Fin 6 → ℝ) :
+theorem partial2Coord6 (j i k : Fin 6) (x : Fin 6 → ℝ) :
     partial2 j i (fun y : Fin 6 → ℝ => y k) x = 0 := by
   unfold partial2
   rw [show (fun y => partial1 i (fun z : Fin 6 → ℝ => z k) y) = fun _ => if i = k then 1 else 0
-      from funext (partial1_coord6 i k)]
+      from funext (partial1Coord6 i k)]
   simp
 
 theorem partial1_const6 (c : ℝ) (i : Fin 6) (x : Fin 6 → ℝ) :
@@ -59,20 +59,20 @@ theorem partial2_const6 (c : ℝ) (j i : Fin 6) (x : Fin 6 → ℝ) :
     partial2 j i (fun _ : Fin 6 → ℝ => c) x = 0 := by
   unfold partial2; simp [partial1_const6]
 
-theorem partial1_sq_coord6 (i k : Fin 6) (x : Fin 6 → ℝ) :
+theorem partial1SqCoord6 (i k : Fin 6) (x : Fin 6 → ℝ) :
     partial1 i (fun y : Fin 6 → ℝ => y k * y k) x = if i = k then x k + x k else 0 := by
-  have hd : ContDiffAt ℝ 1 (fun y : Fin 6 → ℝ => y k) x := (contDiff_coord6 k).contDiffAt.of_le (by
+  have hd : ContDiffAt ℝ 1 (fun y : Fin 6 → ℝ => y k) x := (contDiffCoord6 k).contDiffAt.of_le (by
     norm_num)
-  rw [partial1_mul hd hd i, partial1_coord6]
+  rw [partial1_mul hd hd i, partial1Coord6]
   by_cases hik : i = k <;> simp [hik]
 
-theorem partial2_sq_coord6 (j i k : Fin 6) (x : Fin 6 → ℝ) :
+theorem partial2SqCoord6 (j i k : Fin 6) (x : Fin 6 → ℝ) :
     partial2 j i (fun y : Fin 6 → ℝ => y k * y k) x = if i = k ∧ j = k then 2 else 0 := by
-  have hd : ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => y k) x := (contDiff_coord6 k).contDiffAt
-  rw [partial2_mul hd hd j i, partial1_coord6, partial1_coord6, partial2_coord6]
+  have hd : ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => y k) x := (contDiffCoord6 k).contDiffAt
+  rw [partial2_mul hd hd j i, partial1Coord6, partial1Coord6, partial2Coord6]
   by_cases hik : i = k <;> by_cases hjk : j = k <;> simp [hik, hjk]; norm_num
 
-theorem partial1_eq_of_hd {f : (Fin 6 → ℝ) → ℝ} {x : Fin 6 → ℝ}
+theorem partial1EqOfHd {f : (Fin 6 → ℝ) → ℝ} {x : Fin 6 → ℝ}
     (hf : ContDiffAt ℝ 1 f x) (i : Fin 6) {v : ℝ}
     (hd : HasDerivAt (fun t => f (Function.update x i t)) v (x i)) :
     partial1 i f x = v := by
@@ -87,7 +87,7 @@ theorem partial1_eq_of_hd {f : (Fin 6 → ℝ) → ℝ} {x : Fin 6 → ℝ}
     rw [Function.update_eq_self]; exact (hf.differentiableAt one_ne_zero).hasFDerivAt
   exact (hfd.comp_hasDerivAt (x i) h1).unique hd
 
-theorem hd_upd_sq (x : Fin 6 → ℝ) (i k : Fin 6) :
+theorem hdUpdSq (x : Fin 6 → ℝ) (i k : Fin 6) :
     HasDerivAt (fun t => Function.update x i t k * Function.update x i t k)
       (if k = i then 2 * x i else 0) (x i) := by
   by_cases h : k = i
@@ -96,7 +96,7 @@ theorem hd_upd_sq (x : Fin 6 → ℝ) (i k : Fin 6) :
   · simp only [Function.update_of_ne h, h, ↓reduceIte]
     exact hasDerivAt_const (x i) (x k * x k)
 
-theorem hd_upd_y (x : Fin 6 → ℝ) (i k : Fin 6) :
+theorem hdUpdY (x : Fin 6 → ℝ) (i k : Fin 6) :
     HasDerivAt (fun t => Function.update x i t k) (if k = i then 1 else 0) (x i) := by
   by_cases h : k = i
   · subst h; simp only [Function.update_self, ↓reduceIte]; exact hasDerivAt_id (x k)
@@ -194,12 +194,12 @@ theorem aEncl_of_lower {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     · exact he54 ξ hξ
     · exact he55 ξ hξ
 
-theorem aEncl_const_add {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
+theorem aEnclConstAdd {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hA : AEncl b f A) {cI : SI} {cR : ℝ} (hc : siMem cI cR) :
     AEncl b (fun x => cR + f x) ⟨siAddK cI A.v, A.g, A.h⟩ where
   valid := hA.valid
   diff2 := fun x hx => contDiffAt_const.add (hA.diff2 x hx)
-  v_mem := siMem_addK hc hA.v_mem
+  v_mem := siMemAddK hc hA.v_mem
   g_mem := fun i => by
     rw [partial1_add contDiffAt_const ((hA.diff2 _ hA.mid_mem).of_le (by norm_num)) i,
         partial1_const6, zero_add]; exact hA.g_mem i
@@ -207,16 +207,16 @@ theorem aEncl_const_add {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     rw [partial2_add contDiffAt_const (hA.diff2 ξ hξ) j i,
         partial2_const6, zero_add]; exact hA.e_mem i j ξ hξ
 
-theorem aNeg_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A) :
+theorem aNegEncl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A) :
     AEncl b (fun x => -f x) (aNeg A) where
   valid := hA.valid
   diff2 := fun x hx => (hA.diff2 x hx).neg
-  v_mem := siMem_negK hA.v_mem
+  v_mem := siMemNegK hA.v_mem
   g_mem := fun i => by
     have hp : partial1 i (fun x => -f x) (boxMidV2 b) = -partial1 i f (boxMidV2 b) := by
       unfold partial1; change (fderiv ℝ (-f) (boxMidV2 b)) _ = _; rw [fderiv_neg]; rfl
     have hgi := hA.g_mem i
-    rw [hp]; fin_cases i <;> exact siMem_negK hgi
+    rw [hp]; fin_cases i <;> exact siMemNegK hgi
   e_mem := fun i j ξ hξ => by
     have hp1 : (fun y => partial1 i (fun x => -f x) y) = fun y => -partial1 i f y := by
       funext y; unfold partial1; change (fderiv ℝ (-f) y) _ = _; rw [fderiv_neg]; rfl
@@ -224,71 +224,71 @@ theorem aNeg_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl
       unfold partial2; rw [hp1]; change (fderiv ℝ (-fun y => partial1 i f y) ξ) _ = _; rw
         [fderiv_neg]; rfl
     have heij := hA.e_mem i j ξ hξ
-    rw [hp2]; fin_cases i <;> fin_cases j <;> exact siMem_negK heij
+    rw [hp2]; fin_cases i <;> fin_cases j <;> exact siMemNegK heij
 
-theorem aAdd_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
+theorem aAddEncl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
     (hA : AEncl b f A) (hB : AEncl b g B) :
     AEncl b (fun x => f x + g x) (aAdd A B) where
   valid := hA.valid
   diff2 := fun x hx => (hA.diff2 x hx).add (hB.diff2 x hx)
-  v_mem := siMem_addK hA.v_mem hB.v_mem
+  v_mem := siMemAddK hA.v_mem hB.v_mem
   g_mem := fun i => by
     rw [partial1_add ((hA.diff2 _ hA.mid_mem).of_le (by norm_num)) ((hB.diff2 _ hA.mid_mem).of_le
       (by norm_num)) i]
     have hga := hA.g_mem i; have hgb := hB.g_mem i
-    fin_cases i <;> exact siMem_addK hga hgb
+    fin_cases i <;> exact siMemAddK hga hgb
   e_mem := fun i j ξ hξ => by
     rw [partial2_add (hA.diff2 ξ hξ) (hB.diff2 ξ hξ) j i]
     have hea := hA.e_mem i j ξ hξ; have heb := hB.e_mem i j ξ hξ
-    fin_cases i <;> fin_cases j <;> exact siMem_addK hea heb
+    fin_cases i <;> fin_cases j <;> exact siMemAddK hea heb
 
-theorem aSub_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
+theorem aSubEncl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
     (hA : AEncl b f A) (hB : AEncl b g B) :
     AEncl b (fun x => f x - g x) (aSub A B) where
   valid := hA.valid
   diff2 := fun x hx => (hA.diff2 x hx).sub (hB.diff2 x hx)
-  v_mem := siMem_subK hA.v_mem hB.v_mem
+  v_mem := siMemSubK hA.v_mem hB.v_mem
   g_mem := fun i => by
     rw [partial1_sub ((hA.diff2 _ hA.mid_mem).of_le (by norm_num)) ((hB.diff2 _ hA.mid_mem).of_le
       (by norm_num)) i]
     have hga := hA.g_mem i; have hgb := hB.g_mem i
-    fin_cases i <;> exact siMem_subK hga hgb
+    fin_cases i <;> exact siMemSubK hga hgb
   e_mem := fun i j ξ hξ => by
     rw [partial2_sub (hA.diff2 ξ hξ) (hB.diff2 ξ hξ) j i]
     have hea := hA.e_mem i j ξ hξ; have heb := hB.e_mem i j ξ hξ
-    fin_cases i <;> fin_cases j <;> exact siMem_subK hea heb
+    fin_cases i <;> fin_cases j <;> exact siMemSubK hea heb
 
-theorem aMulK_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
+theorem aMulKEncl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hA : AEncl b f A) {kI : SI} {kR : ℝ} (hk : siMem kI kR) :
     AEncl b (fun x => f x * kR) (aMulK A kI) where
   valid := hA.valid
   diff2 := fun x hx => (hA.diff2 x hx).mul contDiffAt_const
-  v_mem := siMem_mul56K hA.v_mem hk
+  v_mem := siMemMul56K hA.v_mem hk
   g_mem := fun i => by
     rw [partial1_mul ((hA.diff2 _ hA.mid_mem).of_le (by norm_num)) contDiffAt_const i,
         partial1_const6, mul_zero, zero_add, mul_comm]
     have hga := hA.g_mem i
-    fin_cases i <;> exact siMem_mul56K hga hk
+    fin_cases i <;> exact siMemMul56K hga hk
   e_mem := fun i j ξ hξ => by
     rw [partial2_mul (hA.diff2 ξ hξ) contDiffAt_const j i,
         partial1_const6, partial1_const6, partial2_const6,
         mul_zero, zero_mul, mul_zero, zero_add, add_zero, zero_add, mul_comm]
     have hea := hA.e_mem i j ξ hξ
-    fin_cases i <;> fin_cases j <;> exact siMem_mul56K hea hk
+    fin_cases i <;> fin_cases j <;> exact siMemMul56K hea hk
 
-theorem aDbl_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A) :
+theorem aDblEncl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A) :
     AEncl b (fun x => f x + f x) (aDbl A) where
   valid := hA.valid
   diff2 := fun x hx => (hA.diff2 x hx).add (hA.diff2 x hx)
-  v_mem := siMem_dblK hA.v_mem
+  v_mem := siMemDblK hA.v_mem
   g_mem := fun i => by
     rw [partial1_add ((hA.diff2 _ hA.mid_mem).of_le (by norm_num)) ((hA.diff2 _ hA.mid_mem).of_le
       (by norm_num)) i]
     have hga := hA.g_mem i
-    fin_cases i <;> exact siMem_dblK hga
+    fin_cases i <;> exact siMemDblK hga
   e_mem := fun i j ξ hξ => by
     rw [partial2_add (hA.diff2 ξ hξ) (hA.diff2 ξ hξ) j i]
     have hea := hA.e_mem i j ξ hξ
-    fin_cases i <;> fin_cases j <;> exact siMem_dblK hea
+    fin_cases i <;> fin_cases j <;> exact siMemDblK hea
 
 end Kepler.Nli.Engines.AnalyticBase56

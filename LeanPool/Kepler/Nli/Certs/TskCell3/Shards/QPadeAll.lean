@@ -22,10 +22,10 @@ open Kepler.Nli.TskCell3 (checkQPadeTree checkQPadeTree_bisect_eq checkQPadeTree
 
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c00`. -/
-noncomputable def box_QPadeAll_c00 : CBox6 :=
+noncomputable def boxQPadeAllC00 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨52897, 24999⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c00`. -/
-noncomputable def tree_QPadeAll_c00 : RestTree :=
+noncomputable def treeQPadeAllC00 : RestTree :=
   (.bisect 2 ⟨52897, 24999⟩
     (.bisect 1 ⟨102897, 49999⟩
       (.bisect 5 ⟨52897, 24999⟩
@@ -63,14 +63,14 @@ noncomputable def tree_QPadeAll_c00 : RestTree :=
           (.k2t 0 [])
           (.k2t 0 []))
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c00 : checkQPadeTree box_QPadeAll_c00 tree_QPadeAll_c00 = true := by
+private theorem ok_QPadeAll_c00 : checkQPadeTree boxQPadeAllC00 treeQPadeAllC00 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c01`. -/
-noncomputable def box_QPadeAll_c01 : CBox6 :=
+noncomputable def boxQPadeAllC01 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩, vec6 ⟨22627417, 7999999⟩ ⟨52897, 24999⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c01`. -/
-noncomputable def tree_QPadeAll_c01 : RestTree :=
+noncomputable def treeQPadeAllC01 : RestTree :=
   (.bisect 2 ⟨52897, 24999⟩
     (.bisect 1 ⟨102897, 49999⟩
       (.bisect 5 ⟨58691, 24999⟩
@@ -90,14 +90,14 @@ noncomputable def tree_QPadeAll_c01 : RestTree :=
       (.bisect 5 ⟨58691, 24999⟩
         (.k2t 0 [])
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c01 : checkQPadeTree box_QPadeAll_c01 tree_QPadeAll_c01 = true := by
+private theorem ok_QPadeAll_c01 : checkQPadeTree boxQPadeAllC01 treeQPadeAllC01 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c02`. -/
-noncomputable def box_QPadeAll_c02 : CBox6 :=
+noncomputable def boxQPadeAllC02 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨52897, 24999⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c02`. -/
-noncomputable def tree_QPadeAll_c02 : RestTree :=
+noncomputable def treeQPadeAllC02 : RestTree :=
   (.bisect 2 ⟨52897, 24999⟩
     (.bisect 0 ⟨43833817, 15999999⟩
       (.bisect 5 ⟨52897, 24999⟩
@@ -131,14 +131,14 @@ noncomputable def tree_QPadeAll_c02 : RestTree :=
         (.bisect 4 ⟨52897, 24999⟩
           (.k2t 0 [])
           (.k2t 0 [])))))
-private theorem ok_QPadeAll_c02 : checkQPadeTree box_QPadeAll_c02 tree_QPadeAll_c02 = true := by
+private theorem ok_QPadeAll_c02 : checkQPadeTree boxQPadeAllC02 treeQPadeAllC02 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c03`. -/
-noncomputable def box_QPadeAll_c03 : CBox6 :=
+noncomputable def boxQPadeAllC03 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨52897, 24999⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩, vec6 ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c03`. -/
-noncomputable def tree_QPadeAll_c03 : RestTree :=
+noncomputable def treeQPadeAllC03 : RestTree :=
   (.bisect 2 ⟨52897, 24999⟩
     (.bisect 1 ⟨108691, 49999⟩
       (.bisect 5 ⟨58691, 24999⟩
@@ -158,14 +158,14 @@ noncomputable def tree_QPadeAll_c03 : RestTree :=
       (.bisect 5 ⟨58691, 24999⟩
         (.k2t 0 [])
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c03 : checkQPadeTree box_QPadeAll_c03 tree_QPadeAll_c03 = true := by
+private theorem ok_QPadeAll_c03 : checkQPadeTree boxQPadeAllC03 treeQPadeAllC03 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c04`. -/
-noncomputable def box_QPadeAll_c04 : CBox6 :=
+noncomputable def boxQPadeAllC04 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨52897, 24999⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c04`. -/
-noncomputable def tree_QPadeAll_c04 : RestTree :=
+noncomputable def treeQPadeAllC04 : RestTree :=
   (.bisect 5 ⟨27897, 12499⟩
     (.bisect 2 ⟨52897, 24999⟩
       (.bisect 1 ⟨102897, 49999⟩
@@ -209,14 +209,14 @@ noncomputable def tree_QPadeAll_c04 : RestTree :=
         (.bisect 5 ⟨58691, 24999⟩
           (.k2t 0 [])
           (.k2t 0 [])))))
-private theorem ok_QPadeAll_c04 : checkQPadeTree box_QPadeAll_c04 tree_QPadeAll_c04 = true := by
+private theorem ok_QPadeAll_c04 : checkQPadeTree boxQPadeAllC04 treeQPadeAllC04 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c05`. -/
-noncomputable def box_QPadeAll_c05 : CBox6 :=
+noncomputable def boxQPadeAllC05 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨52897, 24999⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c05`. -/
-noncomputable def tree_QPadeAll_c05 : RestTree :=
+noncomputable def treeQPadeAllC05 : RestTree :=
   (.bisect 5 ⟨27897, 12499⟩
     (.bisect 2 ⟨52897, 24999⟩
       (.bisect 0 ⟨43833817, 15999999⟩
@@ -262,14 +262,14 @@ noncomputable def tree_QPadeAll_c05 : RestTree :=
         (.bisect 4 ⟨58691, 24999⟩
           (.k2t 0 [])
           (.k2t 0 [])))))
-private theorem ok_QPadeAll_c05 : checkQPadeTree box_QPadeAll_c05 tree_QPadeAll_c05 = true := by
+private theorem ok_QPadeAll_c05 : checkQPadeTree boxQPadeAllC05 treeQPadeAllC05 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c06`. -/
-noncomputable def box_QPadeAll_c06 : CBox6 :=
+noncomputable def boxQPadeAllC06 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨52897, 24999⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c06`. -/
-noncomputable def tree_QPadeAll_c06 : RestTree :=
+noncomputable def treeQPadeAllC06 : RestTree :=
   (.bisect 5 ⟨27897, 12499⟩
     (.bisect 2 ⟨58691, 24999⟩
       (.bisect 5 ⟨52897, 24999⟩
@@ -301,14 +301,14 @@ noncomputable def tree_QPadeAll_c06 : RestTree :=
       (.bisect 1 ⟨102897, 49999⟩
         (.k2t 0 [])
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c06 : checkQPadeTree box_QPadeAll_c06 tree_QPadeAll_c06 = true := by
+private theorem ok_QPadeAll_c06 : checkQPadeTree boxQPadeAllC06 treeQPadeAllC06 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c07`. -/
-noncomputable def box_QPadeAll_c07 : CBox6 :=
+noncomputable def boxQPadeAllC07 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨52897, 24999⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c07`. -/
-noncomputable def tree_QPadeAll_c07 : RestTree :=
+noncomputable def treeQPadeAllC07 : RestTree :=
   (.bisect 5 ⟨27897, 12499⟩
     (.bisect 2 ⟨58691, 24999⟩
       (.bisect 5 ⟨52897, 24999⟩
@@ -342,14 +342,14 @@ noncomputable def tree_QPadeAll_c07 : RestTree :=
           (.k2t 0 [])
           (.k2t 0 []))
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c07 : checkQPadeTree box_QPadeAll_c07 tree_QPadeAll_c07 = true := by
+private theorem ok_QPadeAll_c07 : checkQPadeTree boxQPadeAllC07 treeQPadeAllC07 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c08`. -/
-noncomputable def box_QPadeAll_c08 : CBox6 :=
+noncomputable def boxQPadeAllC08 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨52897, 24999⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c08`. -/
-noncomputable def tree_QPadeAll_c08 : RestTree :=
+noncomputable def treeQPadeAllC08 : RestTree :=
   (.bisect 5 ⟨27897, 12499⟩
     (.bisect 1 ⟨102897, 49999⟩
       (.bisect 2 ⟨58691, 24999⟩
@@ -373,14 +373,14 @@ noncomputable def tree_QPadeAll_c08 : RestTree :=
       (.bisect 1 ⟨102897, 49999⟩
         (.k2t 0 [])
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c08 : checkQPadeTree box_QPadeAll_c08 tree_QPadeAll_c08 = true := by
+private theorem ok_QPadeAll_c08 : checkQPadeTree boxQPadeAllC08 treeQPadeAllC08 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c09`. -/
-noncomputable def box_QPadeAll_c09 : CBox6 :=
+noncomputable def boxQPadeAllC09 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨52897, 24999⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c09`. -/
-noncomputable def tree_QPadeAll_c09 : RestTree :=
+noncomputable def treeQPadeAllC09 : RestTree :=
   (.bisect 5 ⟨27897, 12499⟩
     (.bisect 2 ⟨58691, 24999⟩
       (.bisect 5 ⟨52897, 24999⟩
@@ -410,14 +410,14 @@ noncomputable def tree_QPadeAll_c09 : RestTree :=
       (.bisect 1 ⟨108691, 49999⟩
         (.k2t 0 [])
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c09 : checkQPadeTree box_QPadeAll_c09 tree_QPadeAll_c09 = true := by
+private theorem ok_QPadeAll_c09 : checkQPadeTree boxQPadeAllC09 treeQPadeAllC09 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c10`. -/
-noncomputable def box_QPadeAll_c10 : CBox6 :=
+noncomputable def boxQPadeAllC10 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨58691, 24999⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c10`. -/
-noncomputable def tree_QPadeAll_c10 : RestTree :=
+noncomputable def treeQPadeAllC10 : RestTree :=
   (.bisect 2 ⟨52897, 24999⟩
     (.bisect 0 ⟨43833817, 15999999⟩
       (.bisect 5 ⟨52897, 24999⟩
@@ -453,14 +453,14 @@ noncomputable def tree_QPadeAll_c10 : RestTree :=
         (.bisect 0 ⟨43833817, 15999999⟩
           (.k2t 0 [])
           (.k2t 0 [])))))
-private theorem ok_QPadeAll_c10 : checkQPadeTree box_QPadeAll_c10 tree_QPadeAll_c10 = true := by
+private theorem ok_QPadeAll_c10 : checkQPadeTree boxQPadeAllC10 treeQPadeAllC10 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c11`. -/
-noncomputable def box_QPadeAll_c11 : CBox6 :=
+noncomputable def boxQPadeAllC11 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩, vec6 ⟨22627417, 7999999⟩ ⟨58691, 24999⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c11`. -/
-noncomputable def tree_QPadeAll_c11 : RestTree :=
+noncomputable def treeQPadeAllC11 : RestTree :=
   (.bisect 2 ⟨52897, 24999⟩
     (.bisect 1 ⟨22897, 9999⟩
       (.bisect 4 ⟨52897, 24999⟩
@@ -482,14 +482,14 @@ noncomputable def tree_QPadeAll_c11 : RestTree :=
       (.bisect 5 ⟨58691, 24999⟩
         (.k2t 0 [])
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c11 : checkQPadeTree box_QPadeAll_c11 tree_QPadeAll_c11 = true := by
+private theorem ok_QPadeAll_c11 : checkQPadeTree boxQPadeAllC11 treeQPadeAllC11 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c12`. -/
-noncomputable def box_QPadeAll_c12 : CBox6 :=
+noncomputable def boxQPadeAllC12 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c12`. -/
-noncomputable def tree_QPadeAll_c12 : RestTree :=
+noncomputable def treeQPadeAllC12 : RestTree :=
   (.bisect 2 ⟨52897, 24999⟩
     (.bisect 0 ⟨43833817, 15999999⟩
       (.bisect 5 ⟨52897, 24999⟩
@@ -533,14 +533,14 @@ noncomputable def tree_QPadeAll_c12 : RestTree :=
         (.bisect 0 ⟨43833817, 15999999⟩
           (.k2t 0 [])
           (.k2t 0 [])))))
-private theorem ok_QPadeAll_c12 : checkQPadeTree box_QPadeAll_c12 tree_QPadeAll_c12 = true := by
+private theorem ok_QPadeAll_c12 : checkQPadeTree boxQPadeAllC12 treeQPadeAllC12 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c13`. -/
-noncomputable def box_QPadeAll_c13 : CBox6 :=
+noncomputable def boxQPadeAllC13 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩, vec6 ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c13`. -/
-noncomputable def tree_QPadeAll_c13 : RestTree :=
+noncomputable def treeQPadeAllC13 : RestTree :=
   (.bisect 2 ⟨52897, 24999⟩
     (.bisect 0 ⟨43833817, 15999999⟩
       (.bisect 4 ⟨52897, 24999⟩
@@ -570,14 +570,14 @@ noncomputable def tree_QPadeAll_c13 : RestTree :=
           (.k2t 0 [])
           (.k2t 0 []))
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c13 : checkQPadeTree box_QPadeAll_c13 tree_QPadeAll_c13 = true := by
+private theorem ok_QPadeAll_c13 : checkQPadeTree boxQPadeAllC13 treeQPadeAllC13 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c14`. -/
-noncomputable def box_QPadeAll_c14 : CBox6 :=
+noncomputable def boxQPadeAllC14 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨58691, 24999⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c14`. -/
-noncomputable def tree_QPadeAll_c14 : RestTree :=
+noncomputable def treeQPadeAllC14 : RestTree :=
   (.bisect 5 ⟨27897, 12499⟩
     (.bisect 2 ⟨52897, 24999⟩
       (.bisect 0 ⟨43833817, 15999999⟩
@@ -623,14 +623,14 @@ noncomputable def tree_QPadeAll_c14 : RestTree :=
         (.bisect 4 ⟨58691, 24999⟩
           (.k2t 0 [])
           (.k2t 0 [])))))
-private theorem ok_QPadeAll_c14 : checkQPadeTree box_QPadeAll_c14 tree_QPadeAll_c14 = true := by
+private theorem ok_QPadeAll_c14 : checkQPadeTree boxQPadeAllC14 treeQPadeAllC14 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c15`. -/
-noncomputable def box_QPadeAll_c15 : CBox6 :=
+noncomputable def boxQPadeAllC15 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨27897, 12499⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c15`. -/
-noncomputable def tree_QPadeAll_c15 : RestTree :=
+noncomputable def treeQPadeAllC15 : RestTree :=
   (.bisect 2 ⟨52897, 24999⟩
     (.bisect 0 ⟨43833817, 15999999⟩
       (.bisect 4 ⟨58691, 24999⟩
@@ -668,14 +668,14 @@ noncomputable def tree_QPadeAll_c15 : RestTree :=
         (.bisect 5 ⟨52897, 24999⟩
           (.k2t 0 [])
           (.k2t 0 [])))))
-private theorem ok_QPadeAll_c15 : checkQPadeTree box_QPadeAll_c15 tree_QPadeAll_c15 = true := by
+private theorem ok_QPadeAll_c15 : checkQPadeTree boxQPadeAllC15 treeQPadeAllC15 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c16`. -/
-noncomputable def box_QPadeAll_c16 : CBox6 :=
+noncomputable def boxQPadeAllC16 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩, vec6 ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c16`. -/
-noncomputable def tree_QPadeAll_c16 : RestTree :=
+noncomputable def treeQPadeAllC16 : RestTree :=
   (.bisect 2 ⟨52897, 24999⟩
     (.bisect 0 ⟨43833817, 15999999⟩
       (.bisect 4 ⟨58691, 24999⟩
@@ -703,14 +703,14 @@ noncomputable def tree_QPadeAll_c16 : RestTree :=
       (.bisect 4 ⟨58691, 24999⟩
         (.k2t 0 [])
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c16 : checkQPadeTree box_QPadeAll_c16 tree_QPadeAll_c16 = true := by
+private theorem ok_QPadeAll_c16 : checkQPadeTree boxQPadeAllC16 treeQPadeAllC16 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c17`. -/
-noncomputable def box_QPadeAll_c17 : CBox6 :=
+noncomputable def boxQPadeAllC17 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨58691, 24999⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨27897, 12499⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c17`. -/
-noncomputable def tree_QPadeAll_c17 : RestTree :=
+noncomputable def treeQPadeAllC17 : RestTree :=
   (.bisect 4 ⟨27897, 12499⟩
     (.bisect 2 ⟨58691, 24999⟩
       (.bisect 5 ⟨52897, 24999⟩
@@ -754,14 +754,14 @@ noncomputable def tree_QPadeAll_c17 : RestTree :=
         (.bisect 4 ⟨58691, 24999⟩
           (.k2t 0 [])
           (.k2t 0 [])))))
-private theorem ok_QPadeAll_c17 : checkQPadeTree box_QPadeAll_c17 tree_QPadeAll_c17 = true := by
+private theorem ok_QPadeAll_c17 : checkQPadeTree boxQPadeAllC17 treeQPadeAllC17 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c18`. -/
-noncomputable def box_QPadeAll_c18 : CBox6 :=
+noncomputable def boxQPadeAllC18 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩, vec6 ⟨22627417, 7999999⟩ ⟨58691, 24999⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c18`. -/
-noncomputable def tree_QPadeAll_c18 : RestTree :=
+noncomputable def treeQPadeAllC18 : RestTree :=
   (.bisect 4 ⟨27897, 12499⟩
     (.bisect 2 ⟨58691, 24999⟩
       (.bisect 5 ⟨58691, 24999⟩
@@ -789,14 +789,14 @@ noncomputable def tree_QPadeAll_c18 : RestTree :=
           (.k2t 0 [])
           (.k2t 0 []))
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c18 : checkQPadeTree box_QPadeAll_c18 tree_QPadeAll_c18 = true := by
+private theorem ok_QPadeAll_c18 : checkQPadeTree boxQPadeAllC18 treeQPadeAllC18 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c19`. -/
-noncomputable def box_QPadeAll_c19 : CBox6 :=
+noncomputable def boxQPadeAllC19 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c19`. -/
-noncomputable def tree_QPadeAll_c19 : RestTree :=
+noncomputable def treeQPadeAllC19 : RestTree :=
   (.bisect 2 ⟨58691, 24999⟩
     (.bisect 5 ⟨52897, 24999⟩
       (.bisect 4 ⟨52897, 24999⟩
@@ -826,14 +826,14 @@ noncomputable def tree_QPadeAll_c19 : RestTree :=
           (.k2t 0 [])
           (.k2t 0 []))
         (.k2t 0 []))))
-private theorem ok_QPadeAll_c19 : checkQPadeTree box_QPadeAll_c19 tree_QPadeAll_c19 = true := by
+private theorem ok_QPadeAll_c19 : checkQPadeTree boxQPadeAllC19 treeQPadeAllC19 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c20`. -/
-noncomputable def box_QPadeAll_c20 : CBox6 :=
+noncomputable def boxQPadeAllC20 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨27897, 12499⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c20`. -/
-noncomputable def tree_QPadeAll_c20 : RestTree :=
+noncomputable def treeQPadeAllC20 : RestTree :=
   (.bisect 2 ⟨58691, 24999⟩
     (.bisect 0 ⟨43833817, 15999999⟩
       (.bisect 4 ⟨58691, 24999⟩
@@ -863,14 +863,14 @@ noncomputable def tree_QPadeAll_c20 : RestTree :=
         (.bisect 0 ⟨43833817, 15999999⟩
           (.k2t 0 [])
           (.k2t 0 [])))))
-private theorem ok_QPadeAll_c20 : checkQPadeTree box_QPadeAll_c20 tree_QPadeAll_c20 = true := by
+private theorem ok_QPadeAll_c20 : checkQPadeTree boxQPadeAllC20 treeQPadeAllC20 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_c21`. -/
-noncomputable def box_QPadeAll_c21 : CBox6 :=
+noncomputable def boxQPadeAllC21 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩, vec6 ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_c21`. -/
-noncomputable def tree_QPadeAll_c21 : RestTree :=
+noncomputable def treeQPadeAllC21 : RestTree :=
   (.bisect 4 ⟨27897, 12499⟩
     (.bisect 2 ⟨58691, 24999⟩
       (.bisect 5 ⟨58691, 24999⟩
@@ -904,203 +904,203 @@ noncomputable def tree_QPadeAll_c21 : RestTree :=
         (.bisect 4 ⟨58691, 24999⟩
           (.k2t 0 [])
           (.k2t 0 [])))))
-private theorem ok_QPadeAll_c21 : checkQPadeTree box_QPadeAll_c21 tree_QPadeAll_c21 = true := by
+private theorem ok_QPadeAll_c21 : checkQPadeTree boxQPadeAllC21 treeQPadeAllC21 = true := by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n0`. -/
-noncomputable def box_QPadeAll_n0 : CBox6 :=
+noncomputable def boxQPadeAllN0 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨15397,
     6249⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n1`. -/
-noncomputable def box_QPadeAll_n1 : CBox6 :=
+noncomputable def boxQPadeAllN1 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨27897,
     12499⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n2`. -/
-noncomputable def box_QPadeAll_n2 : CBox6 :=
+noncomputable def boxQPadeAllN2 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨27897,
     12499⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n3`. -/
-noncomputable def box_QPadeAll_n3 : CBox6 :=
+noncomputable def boxQPadeAllN3 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨27897,
     12499⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n4`. -/
-noncomputable def box_QPadeAll_n4 : CBox6 :=
+noncomputable def boxQPadeAllN4 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨52897,
     24999⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n4`. -/
-noncomputable def tree_QPadeAll_n4 : RestTree :=
-  .bisect 5 ⟨27897, 12499⟩ tree_QPadeAll_c00 tree_QPadeAll_c01
-private theorem ok_QPadeAll_n4 : checkQPadeTree box_QPadeAll_n4 tree_QPadeAll_n4 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c00 box_QPadeAll_c01 (by decide +kernel) ok_QPadeAll_c00 ok_QPadeAll_c01
+noncomputable def treeQPadeAllN4 : RestTree :=
+  .bisect 5 ⟨27897, 12499⟩ treeQPadeAllC00 treeQPadeAllC01
+private theorem ok_QPadeAll_n4 : checkQPadeTree boxQPadeAllN4 treeQPadeAllN4 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC00 boxQPadeAllC01 (by decide +kernel) ok_QPadeAll_c00 ok_QPadeAll_c01
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n5`. -/
-noncomputable def box_QPadeAll_n5 : CBox6 :=
+noncomputable def boxQPadeAllN5 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨52897, 24999⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨27897, 12499⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n5`. -/
-noncomputable def tree_QPadeAll_n5 : RestTree :=
-  .bisect 5 ⟨27897, 12499⟩ tree_QPadeAll_c02 tree_QPadeAll_c03
-private theorem ok_QPadeAll_n5 : checkQPadeTree box_QPadeAll_n5 tree_QPadeAll_n5 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c02 box_QPadeAll_c03 (by decide +kernel) ok_QPadeAll_c02 ok_QPadeAll_c03
+noncomputable def treeQPadeAllN5 : RestTree :=
+  .bisect 5 ⟨27897, 12499⟩ treeQPadeAllC02 treeQPadeAllC03
+private theorem ok_QPadeAll_n5 : checkQPadeTree boxQPadeAllN5 treeQPadeAllN5 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC02 boxQPadeAllC03 (by decide +kernel) ok_QPadeAll_c02 ok_QPadeAll_c03
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n3`. -/
-noncomputable def tree_QPadeAll_n3 : RestTree :=
-  .bisect 1 ⟨52897, 24999⟩ tree_QPadeAll_n4 tree_QPadeAll_n5
-private theorem ok_QPadeAll_n3 : checkQPadeTree box_QPadeAll_n3 tree_QPadeAll_n3 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_n4 box_QPadeAll_n5 (by decide +kernel) ok_QPadeAll_n4 ok_QPadeAll_n5
+noncomputable def treeQPadeAllN3 : RestTree :=
+  .bisect 1 ⟨52897, 24999⟩ treeQPadeAllN4 treeQPadeAllN5
+private theorem ok_QPadeAll_n3 : checkQPadeTree boxQPadeAllN3 treeQPadeAllN3 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllN4 boxQPadeAllN5 (by decide +kernel) ok_QPadeAll_n4 ok_QPadeAll_n5
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n6`. -/
-noncomputable def box_QPadeAll_n6 : CBox6 :=
+noncomputable def boxQPadeAllN6 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨27897, 12499⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n6`. -/
-noncomputable def tree_QPadeAll_n6 : RestTree :=
-  .bisect 1 ⟨52897, 24999⟩ tree_QPadeAll_c04 tree_QPadeAll_c05
-private theorem ok_QPadeAll_n6 : checkQPadeTree box_QPadeAll_n6 tree_QPadeAll_n6 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c04 box_QPadeAll_c05 (by decide +kernel) ok_QPadeAll_c04 ok_QPadeAll_c05
+noncomputable def treeQPadeAllN6 : RestTree :=
+  .bisect 1 ⟨52897, 24999⟩ treeQPadeAllC04 treeQPadeAllC05
+private theorem ok_QPadeAll_n6 : checkQPadeTree boxQPadeAllN6 treeQPadeAllN6 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC04 boxQPadeAllC05 (by decide +kernel) ok_QPadeAll_c04 ok_QPadeAll_c05
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n2`. -/
-noncomputable def tree_QPadeAll_n2 : RestTree :=
-  .bisect 4 ⟨27897, 12499⟩ tree_QPadeAll_n3 tree_QPadeAll_n6
-private theorem ok_QPadeAll_n2 : checkQPadeTree box_QPadeAll_n2 tree_QPadeAll_n2 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_n3 box_QPadeAll_n6 (by decide +kernel) ok_QPadeAll_n3 ok_QPadeAll_n6
+noncomputable def treeQPadeAllN2 : RestTree :=
+  .bisect 4 ⟨27897, 12499⟩ treeQPadeAllN3 treeQPadeAllN6
+private theorem ok_QPadeAll_n2 : checkQPadeTree boxQPadeAllN2 treeQPadeAllN2 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllN3 boxQPadeAllN6 (by decide +kernel) ok_QPadeAll_n3 ok_QPadeAll_n6
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n7`. -/
-noncomputable def box_QPadeAll_n7 : CBox6 :=
+noncomputable def boxQPadeAllN7 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨27897, 12499⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n8`. -/
-noncomputable def box_QPadeAll_n8 : CBox6 :=
+noncomputable def boxQPadeAllN8 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨27897, 12499⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n8`. -/
-noncomputable def tree_QPadeAll_n8 : RestTree :=
-  .bisect 1 ⟨52897, 24999⟩ tree_QPadeAll_c06 tree_QPadeAll_c07
-private theorem ok_QPadeAll_n8 : checkQPadeTree box_QPadeAll_n8 tree_QPadeAll_n8 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c06 box_QPadeAll_c07 (by decide +kernel) ok_QPadeAll_c06 ok_QPadeAll_c07
+noncomputable def treeQPadeAllN8 : RestTree :=
+  .bisect 1 ⟨52897, 24999⟩ treeQPadeAllC06 treeQPadeAllC07
+private theorem ok_QPadeAll_n8 : checkQPadeTree boxQPadeAllN8 treeQPadeAllN8 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC06 boxQPadeAllC07 (by decide +kernel) ok_QPadeAll_c06 ok_QPadeAll_c07
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n9`. -/
-noncomputable def box_QPadeAll_n9 : CBox6 :=
+noncomputable def boxQPadeAllN9 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n9`. -/
-noncomputable def tree_QPadeAll_n9 : RestTree :=
-  .bisect 1 ⟨52897, 24999⟩ tree_QPadeAll_c08 tree_QPadeAll_c09
-private theorem ok_QPadeAll_n9 : checkQPadeTree box_QPadeAll_n9 tree_QPadeAll_n9 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c08 box_QPadeAll_c09 (by decide +kernel) ok_QPadeAll_c08 ok_QPadeAll_c09
+noncomputable def treeQPadeAllN9 : RestTree :=
+  .bisect 1 ⟨52897, 24999⟩ treeQPadeAllC08 treeQPadeAllC09
+private theorem ok_QPadeAll_n9 : checkQPadeTree boxQPadeAllN9 treeQPadeAllN9 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC08 boxQPadeAllC09 (by decide +kernel) ok_QPadeAll_c08 ok_QPadeAll_c09
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n7`. -/
-noncomputable def tree_QPadeAll_n7 : RestTree :=
-  .bisect 4 ⟨27897, 12499⟩ tree_QPadeAll_n8 tree_QPadeAll_n9
-private theorem ok_QPadeAll_n7 : checkQPadeTree box_QPadeAll_n7 tree_QPadeAll_n7 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_n8 box_QPadeAll_n9 (by decide +kernel) ok_QPadeAll_n8 ok_QPadeAll_n9
+noncomputable def treeQPadeAllN7 : RestTree :=
+  .bisect 4 ⟨27897, 12499⟩ treeQPadeAllN8 treeQPadeAllN9
+private theorem ok_QPadeAll_n7 : checkQPadeTree boxQPadeAllN7 treeQPadeAllN7 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllN8 boxQPadeAllN9 (by decide +kernel) ok_QPadeAll_n8 ok_QPadeAll_n9
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n1`. -/
-noncomputable def tree_QPadeAll_n1 : RestTree :=
-  .bisect 2 ⟨27897, 12499⟩ tree_QPadeAll_n2 tree_QPadeAll_n7
-private theorem ok_QPadeAll_n1 : checkQPadeTree box_QPadeAll_n1 tree_QPadeAll_n1 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_n2 box_QPadeAll_n7 (by decide +kernel) ok_QPadeAll_n2 ok_QPadeAll_n7
+noncomputable def treeQPadeAllN1 : RestTree :=
+  .bisect 2 ⟨27897, 12499⟩ treeQPadeAllN2 treeQPadeAllN7
+private theorem ok_QPadeAll_n1 : checkQPadeTree boxQPadeAllN1 treeQPadeAllN1 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllN2 boxQPadeAllN7 (by decide +kernel) ok_QPadeAll_n2 ok_QPadeAll_n7
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n10`. -/
-noncomputable def box_QPadeAll_n10 : CBox6 :=
+noncomputable def boxQPadeAllN10 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n11`. -/
-noncomputable def box_QPadeAll_n11 : CBox6 :=
+noncomputable def boxQPadeAllN11 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨15397, 6249⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n12`. -/
-noncomputable def box_QPadeAll_n12 : CBox6 :=
+noncomputable def boxQPadeAllN12 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨15397, 6249⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n13`. -/
-noncomputable def box_QPadeAll_n13 : CBox6 :=
+noncomputable def boxQPadeAllN13 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨58691, 24999⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n13`. -/
-noncomputable def tree_QPadeAll_n13 : RestTree :=
-  .bisect 5 ⟨27897, 12499⟩ tree_QPadeAll_c10 tree_QPadeAll_c11
-private theorem ok_QPadeAll_n13 : checkQPadeTree box_QPadeAll_n13 tree_QPadeAll_n13 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c10 box_QPadeAll_c11 (by decide +kernel) ok_QPadeAll_c10 ok_QPadeAll_c11
+noncomputable def treeQPadeAllN13 : RestTree :=
+  .bisect 5 ⟨27897, 12499⟩ treeQPadeAllC10 treeQPadeAllC11
+private theorem ok_QPadeAll_n13 : checkQPadeTree boxQPadeAllN13 treeQPadeAllN13 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC10 boxQPadeAllC11 (by decide +kernel) ok_QPadeAll_c10 ok_QPadeAll_c11
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n14`. -/
-noncomputable def box_QPadeAll_n14 : CBox6 :=
+noncomputable def boxQPadeAllN14 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨15397, 6249⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨27897, 12499⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n14`. -/
-noncomputable def tree_QPadeAll_n14 : RestTree :=
-  .bisect 5 ⟨27897, 12499⟩ tree_QPadeAll_c12 tree_QPadeAll_c13
-private theorem ok_QPadeAll_n14 : checkQPadeTree box_QPadeAll_n14 tree_QPadeAll_n14 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c12 box_QPadeAll_c13 (by decide +kernel) ok_QPadeAll_c12 ok_QPadeAll_c13
+noncomputable def treeQPadeAllN14 : RestTree :=
+  .bisect 5 ⟨27897, 12499⟩ treeQPadeAllC12 treeQPadeAllC13
+private theorem ok_QPadeAll_n14 : checkQPadeTree boxQPadeAllN14 treeQPadeAllN14 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC12 boxQPadeAllC13 (by decide +kernel) ok_QPadeAll_c12 ok_QPadeAll_c13
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n12`. -/
-noncomputable def tree_QPadeAll_n12 : RestTree :=
-  .bisect 1 ⟨58691, 24999⟩ tree_QPadeAll_n13 tree_QPadeAll_n14
-private theorem ok_QPadeAll_n12 : checkQPadeTree box_QPadeAll_n12 tree_QPadeAll_n12 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_n13 box_QPadeAll_n14 (by decide +kernel) ok_QPadeAll_n13 ok_QPadeAll_n14
+noncomputable def treeQPadeAllN12 : RestTree :=
+  .bisect 1 ⟨58691, 24999⟩ treeQPadeAllN13 treeQPadeAllN14
+private theorem ok_QPadeAll_n12 : checkQPadeTree boxQPadeAllN12 treeQPadeAllN12 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllN13 boxQPadeAllN14 (by decide +kernel) ok_QPadeAll_n13 ok_QPadeAll_n14
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n15`. -/
-noncomputable def box_QPadeAll_n15 : CBox6 :=
+noncomputable def boxQPadeAllN15 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨15397, 6249⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n16`. -/
-noncomputable def box_QPadeAll_n16 : CBox6 :=
+noncomputable def boxQPadeAllN16 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨15397, 6249⟩ ⟨27897, 12499⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n16`. -/
-noncomputable def tree_QPadeAll_n16 : RestTree :=
-  .bisect 5 ⟨27897, 12499⟩ tree_QPadeAll_c15 tree_QPadeAll_c16
-private theorem ok_QPadeAll_n16 : checkQPadeTree box_QPadeAll_n16 tree_QPadeAll_n16 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c15 box_QPadeAll_c16 (by decide +kernel) ok_QPadeAll_c15 ok_QPadeAll_c16
+noncomputable def treeQPadeAllN16 : RestTree :=
+  .bisect 5 ⟨27897, 12499⟩ treeQPadeAllC15 treeQPadeAllC16
+private theorem ok_QPadeAll_n16 : checkQPadeTree boxQPadeAllN16 treeQPadeAllN16 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC15 boxQPadeAllC16 (by decide +kernel) ok_QPadeAll_c15 ok_QPadeAll_c16
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n15`. -/
-noncomputable def tree_QPadeAll_n15 : RestTree :=
-  .bisect 1 ⟨58691, 24999⟩ tree_QPadeAll_c14 tree_QPadeAll_n16
-private theorem ok_QPadeAll_n15 : checkQPadeTree box_QPadeAll_n15 tree_QPadeAll_n15 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c14 box_QPadeAll_n16 (by decide +kernel) ok_QPadeAll_c14 ok_QPadeAll_n16
+noncomputable def treeQPadeAllN15 : RestTree :=
+  .bisect 1 ⟨58691, 24999⟩ treeQPadeAllC14 treeQPadeAllN16
+private theorem ok_QPadeAll_n15 : checkQPadeTree boxQPadeAllN15 treeQPadeAllN15 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC14 boxQPadeAllN16 (by decide +kernel) ok_QPadeAll_c14 ok_QPadeAll_n16
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n11`. -/
-noncomputable def tree_QPadeAll_n11 : RestTree :=
-  .bisect 4 ⟨27897, 12499⟩ tree_QPadeAll_n12 tree_QPadeAll_n15
-private theorem ok_QPadeAll_n11 : checkQPadeTree box_QPadeAll_n11 tree_QPadeAll_n11 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_n12 box_QPadeAll_n15 (by decide +kernel) ok_QPadeAll_n12 ok_QPadeAll_n15
+noncomputable def treeQPadeAllN11 : RestTree :=
+  .bisect 4 ⟨27897, 12499⟩ treeQPadeAllN12 treeQPadeAllN15
+private theorem ok_QPadeAll_n11 : checkQPadeTree boxQPadeAllN11 treeQPadeAllN11 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllN12 boxQPadeAllN15 (by decide +kernel) ok_QPadeAll_n12 ok_QPadeAll_n15
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n17`. -/
-noncomputable def box_QPadeAll_n17 : CBox6 :=
+noncomputable def boxQPadeAllN17 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n18`. -/
-noncomputable def box_QPadeAll_n18 : CBox6 :=
+noncomputable def boxQPadeAllN18 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨27897, 12499⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨58691, 24999⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n18`. -/
-noncomputable def tree_QPadeAll_n18 : RestTree :=
-  .bisect 5 ⟨27897, 12499⟩ tree_QPadeAll_c17 tree_QPadeAll_c18
-private theorem ok_QPadeAll_n18 : checkQPadeTree box_QPadeAll_n18 tree_QPadeAll_n18 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c17 box_QPadeAll_c18 (by decide +kernel) ok_QPadeAll_c17 ok_QPadeAll_c18
+noncomputable def treeQPadeAllN18 : RestTree :=
+  .bisect 5 ⟨27897, 12499⟩ treeQPadeAllC17 treeQPadeAllC18
+private theorem ok_QPadeAll_n18 : checkQPadeTree boxQPadeAllN18 treeQPadeAllN18 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC17 boxQPadeAllC18 (by decide +kernel) ok_QPadeAll_c17 ok_QPadeAll_c18
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n19`. -/
-noncomputable def box_QPadeAll_n19 : CBox6 :=
+noncomputable def boxQPadeAllN19 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩⟩
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll_n20`. -/
-noncomputable def box_QPadeAll_n20 : CBox6 :=
+noncomputable def boxQPadeAllN20 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨58691, 24999⟩ ⟨27897, 12499⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨15397, 6249⟩ ⟨15397, 6249⟩ ⟨22627417, 7999999⟩ ⟨15397, 6249⟩ ⟨27897, 12499⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n20`. -/
-noncomputable def tree_QPadeAll_n20 : RestTree :=
-  .bisect 4 ⟨27897, 12499⟩ tree_QPadeAll_c19 tree_QPadeAll_c20
-private theorem ok_QPadeAll_n20 : checkQPadeTree box_QPadeAll_n20 tree_QPadeAll_n20 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_c19 box_QPadeAll_c20 (by decide +kernel) ok_QPadeAll_c19 ok_QPadeAll_c20
+noncomputable def treeQPadeAllN20 : RestTree :=
+  .bisect 4 ⟨27897, 12499⟩ treeQPadeAllC19 treeQPadeAllC20
+private theorem ok_QPadeAll_n20 : checkQPadeTree boxQPadeAllN20 treeQPadeAllN20 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllC19 boxQPadeAllC20 (by decide +kernel) ok_QPadeAll_c19 ok_QPadeAll_c20
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n19`. -/
-noncomputable def tree_QPadeAll_n19 : RestTree :=
-  .bisect 5 ⟨27897, 12499⟩ tree_QPadeAll_n20 tree_QPadeAll_c21
-private theorem ok_QPadeAll_n19 : checkQPadeTree box_QPadeAll_n19 tree_QPadeAll_n19 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_n20 box_QPadeAll_c21 (by decide +kernel) ok_QPadeAll_n20 ok_QPadeAll_c21
+noncomputable def treeQPadeAllN19 : RestTree :=
+  .bisect 5 ⟨27897, 12499⟩ treeQPadeAllN20 treeQPadeAllC21
+private theorem ok_QPadeAll_n19 : checkQPadeTree boxQPadeAllN19 treeQPadeAllN19 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllN20 boxQPadeAllC21 (by decide +kernel) ok_QPadeAll_n20 ok_QPadeAll_c21
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n17`. -/
-noncomputable def tree_QPadeAll_n17 : RestTree :=
-  .bisect 1 ⟨58691, 24999⟩ tree_QPadeAll_n18 tree_QPadeAll_n19
-private theorem ok_QPadeAll_n17 : checkQPadeTree box_QPadeAll_n17 tree_QPadeAll_n17 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_n18 box_QPadeAll_n19 (by decide +kernel) ok_QPadeAll_n18 ok_QPadeAll_n19
+noncomputable def treeQPadeAllN17 : RestTree :=
+  .bisect 1 ⟨58691, 24999⟩ treeQPadeAllN18 treeQPadeAllN19
+private theorem ok_QPadeAll_n17 : checkQPadeTree boxQPadeAllN17 treeQPadeAllN17 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllN18 boxQPadeAllN19 (by decide +kernel) ok_QPadeAll_n18 ok_QPadeAll_n19
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n10`. -/
-noncomputable def tree_QPadeAll_n10 : RestTree :=
-  .bisect 2 ⟨27897, 12499⟩ tree_QPadeAll_n11 tree_QPadeAll_n17
-private theorem ok_QPadeAll_n10 : checkQPadeTree box_QPadeAll_n10 tree_QPadeAll_n10 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_n11 box_QPadeAll_n17 (by decide +kernel) ok_QPadeAll_n11 ok_QPadeAll_n17
+noncomputable def treeQPadeAllN10 : RestTree :=
+  .bisect 2 ⟨27897, 12499⟩ treeQPadeAllN11 treeQPadeAllN17
+private theorem ok_QPadeAll_n10 : checkQPadeTree boxQPadeAllN10 treeQPadeAllN10 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllN11 boxQPadeAllN17 (by decide +kernel) ok_QPadeAll_n11 ok_QPadeAll_n17
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll_n0`. -/
-noncomputable def tree_QPadeAll_n0 : RestTree :=
-  .bisect 1 ⟨27897, 12499⟩ tree_QPadeAll_n1 tree_QPadeAll_n10
-private theorem ok_QPadeAll_n0 : checkQPadeTree box_QPadeAll_n0 tree_QPadeAll_n0 = true :=
-  checkQPadeTree_bisect_eq box_QPadeAll_n1 box_QPadeAll_n10 (by decide +kernel) ok_QPadeAll_n1 ok_QPadeAll_n10
+noncomputable def treeQPadeAllN0 : RestTree :=
+  .bisect 1 ⟨27897, 12499⟩ treeQPadeAllN1 treeQPadeAllN10
+private theorem ok_QPadeAll_n0 : checkQPadeTree boxQPadeAllN0 treeQPadeAllN0 = true :=
+  checkQPadeTree_bisect_eq boxQPadeAllN1 boxQPadeAllN10 (by decide +kernel) ok_QPadeAll_n1 ok_QPadeAll_n10
 /-- Six-coordinate rational domain for upstream entry `box_QPadeAll`. -/
-noncomputable def box_QPadeAll : CBox6 := box_QPadeAll_n0
+noncomputable def boxQPadeAll : CBox6 := boxQPadeAllN0
 /-- Interval proof tree for the residual inequality for upstream entry `tree_QPadeAll`. -/
-noncomputable def tree_QPadeAll : RestTree := tree_QPadeAll_n0
-theorem ok_QPadeAll : checkQPadeTree box_QPadeAll tree_QPadeAll = true :=
+noncomputable def treeQPadeAll : RestTree := treeQPadeAllN0
+theorem ok_QPadeAll : checkQPadeTree boxQPadeAll treeQPadeAll = true :=
   ok_QPadeAll_n0
 
 end Kepler.Nli.TskCell3.Shards

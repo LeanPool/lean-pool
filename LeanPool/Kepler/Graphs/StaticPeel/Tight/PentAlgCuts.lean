@@ -259,7 +259,7 @@ theorem ineq105_of_y4_ge_sqrt8 (hlpineq : LpIneqs) {y1 y2 y3 y4 y5 y6 : ℝ}
     (h4 : sqrt8 ≤ y4) (h5 : 2 ≤ y5 ∧ y5 ≤ 2.52) (h6 : 2 ≤ y6 ∧ y6 ≤ 2.52)
     (hdnn : 0 ≤ deltaY y1 y2 y3 y4 y5 y6) :
     (4.890 : ℝ) ≤ dihY y1 y2 y3 y4 y5 y6 + 0.458 * (y2 + y3 + y5 + y6) - 0.342 * y1 := by
-  have hst : Kepler.Assembly.lpIneqStatement_078 := lpIneq_get hlpineq "9414951439" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement078 := lpIneq_get hlpineq "9414951439" (by decide)
   have h0 := hst y1 y2 y3 sqrt8 y5 y6 (box20 h1) (box20 h2) (box20 h3)
     ⟨le_refl _, le_refl _⟩ (box20 h5) (box20 h6)
   have hmono := dih_y_mono_p22 y1 y2 y3 sqrt8 y5 y6 y4 h4 (by linarith [h1.1])
@@ -272,7 +272,7 @@ theorem ineq73_of_y4_ge_sqrt8 (hlpineq : LpIneqs) {y1 y2 y3 y4 y5 y6 : ℝ}
     (hdnn : 0 ≤ deltaY y1 y2 y3 y4 y5 y6) :
     (0 : ℝ) ≤ dihY y1 y2 y3 y4 y5 y6 - 1.448 - 0.266 * (y1 - 2) + 0.295 * (y3 - 2) +
       0.57 * (y2 - 2) - 0.745 * (sqrt8 - 2.52) + 0.268 * (y6 - 2) + 0.385 * (y5 - 2.52) := by
-  have hst : Kepler.Assembly.lpIneqStatement_046 := lpIneq_get hlpineq "181212899 3" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement046 := lpIneq_get hlpineq "181212899 3" (by decide)
   have h0 := hst y1 y2 y3 sqrt8 y5 y6 (box20 h1) (box20 h2) (box20 h3)
     ⟨le_refl _, le_refl _⟩ h5 (box20 h6)
   have hmono := dih_y_mono_p22 y1 y2 y3 sqrt8 y5 y6 y4 h4 (by linarith [h1.1])
@@ -302,11 +302,11 @@ theorem pent_apex_of_flat1 (hlpineq : LpIneqs) {y1 u0 u1 e0 e1 d1 a t : ℝ}
     (ha : a = dihY y1 u0 u1 d1 e1 e0)
     (ht : taum y1 u0 u1 d1 e1 e0 + 0.3789 ≤ t) :
     PentCut3WayProp y1 u0 u1 e0 e1 a t := by
-  have h100 := (lpIneq_get hlpineq "9922699028" (by decide) : Kepler.Assembly.lpIneqStatement_073)
+  have h100 := (lpIneq_get hlpineq "9922699028" (by decide) : Kepler.Assembly.lpIneqStatement073)
     y1 u0 u1 d1 e1 e0 (box20 hy1) (box20 hu0) (box20 hu1) hd1 (box20 he1) (box20 he0)
-  have h101 := (lpIneq_get hlpineq "3318775219" (by decide) : Kepler.Assembly.lpIneqStatement_074)
+  have h101 := (lpIneq_get hlpineq "3318775219" (by decide) : Kepler.Assembly.lpIneqStatement074)
     y1 u0 u1 d1 e1 e0 (box20 hy1) (box20 hu0) (box20 hu1) hd1 (box20 he1) (box20 he0)
-  have h102 := (lpIneq_get hlpineq "8248508703" (by decide) : Kepler.Assembly.lpIneqStatement_075)
+  have h102 := (lpIneq_get hlpineq "8248508703" (by decide) : Kepler.Assembly.lpIneqStatement075)
     y1 u0 u1 d1 e1 e0 (box20 hy1) (box20 hu0) (box20 hu1) hd1 (box20 he1) (box20 he0)
   rw [← ha] at h100 h101
   right; left
@@ -329,9 +329,9 @@ theorem pent_base_of_1B (hlpineq : LpIneqs)
       0.745 * (sqrt8 - 2.52) + 0.268 * (e0 - 2) + 0.385 * (d1 - 2.52))
     (ht : taum u1 y1 u3 d1 e34 e1 + 0.477 ≤ t) :
     PentCut3WayProp y1 u0 u1 e0 e1 a t := by
-  have h99 := (lpIneq_get hlpineq "5000076558" (by decide) : Kepler.Assembly.lpIneqStatement_072)
+  have h99 := (lpIneq_get hlpineq "5000076558" (by decide) : Kepler.Assembly.lpIneqStatement072)
     u1 y1 u3 d1 e34 e1 (box20 hu1) (box20 hy1) (box20 hu3) hd1 (box20 he34) (box20 he1)
-  have h102 := (lpIneq_get hlpineq "8248508703" (by decide) : Kepler.Assembly.lpIneqStatement_075)
+  have h102 := (lpIneq_get hlpineq "8248508703" (by decide) : Kepler.Assembly.lpIneqStatement075)
     u1 y1 u3 d1 e34 e1 (box20 hu1) (box20 hy1) (box20 hu3) hd1 (box20 he34) (box20 he1)
   rw [← haf1] at h99
   have hs8lo := sqrt8_lo
@@ -360,9 +360,9 @@ theorem pent_base_of_2B (hlpineq : LpIneqs)
     (haA : aA = dihY y1 u0 u3 d2 d1 e0)
     (ht : taum u1 y1 u3 d1 e34 e1 + taum u3 y1 u0 e0 d2 d1 + 0.103 ≤ t) :
     PentCut3WayProp y1 u0 u1 e0 e1 a t := by
-  have h99 := (lpIneq_get hlpineq "5000076558" (by decide) : Kepler.Assembly.lpIneqStatement_072)
+  have h99 := (lpIneq_get hlpineq "5000076558" (by decide) : Kepler.Assembly.lpIneqStatement072)
     u1 y1 u3 d1 e34 e1 (box20 hu1) (box20 hy1) (box20 hu3) hd1 (box20 he34) (box20 he1)
-  have h102 := (lpIneq_get hlpineq "8248508703" (by decide) : Kepler.Assembly.lpIneqStatement_075)
+  have h102 := (lpIneq_get hlpineq "8248508703" (by decide) : Kepler.Assembly.lpIneqStatement075)
     u1 y1 u3 d1 e34 e1 (box20 hu1) (box20 hy1) (box20 hu3) hd1 (box20 he34) (box20 he1)
   have htcyc : taum u3 y1 u0 e0 d2 d1 = taum y1 u0 u3 d2 d1 e0 :=
     (taum_sym2 u3 y1 u0 e0 d2 d1).1.trans (taum_sym2 y1 u3 u0 d2 e0 d1).2
@@ -397,17 +397,17 @@ theorem pent_base_of_2C (hlpineq : LpIneqs)
     (haf2 : af2 = dih2Y u1 y1 u3 d2 e34 e1)
     (ht : taum u0 y1 u2 d1 e12 e0 + taum y1 u2 u3 e23 d2 d1 + taum u1 y1 u3 d2 e34 e1 ≤ t) :
     PentCut3WayProp y1 u0 u1 e0 e1 a t := by
-  have h99_1 := (lpIneq_get hlpineq "5000076558" (by decide) : Kepler.Assembly.lpIneqStatement_072)
+  have h99_1 := (lpIneq_get hlpineq "5000076558" (by decide) : Kepler.Assembly.lpIneqStatement072)
     u0 y1 u2 d1 e12 e0 (box20 hu0) (box20 hy1) (box20 hu2) hd1 (box20 he12) (box20 he0)
-  have h102_1 := (lpIneq_get hlpineq "8248508703" (by decide) : Kepler.Assembly.lpIneqStatement_075)
+  have h102_1 := (lpIneq_get hlpineq "8248508703" (by decide) : Kepler.Assembly.lpIneqStatement075)
     u0 y1 u2 d1 e12 e0 (box20 hu0) (box20 hy1) (box20 hu2) hd1 (box20 he12) (box20 he0)
-  have h99_2 := (lpIneq_get hlpineq "5000076558" (by decide) : Kepler.Assembly.lpIneqStatement_072)
+  have h99_2 := (lpIneq_get hlpineq "5000076558" (by decide) : Kepler.Assembly.lpIneqStatement072)
     u1 y1 u3 d2 e34 e1 (box20 hu1) (box20 hy1) (box20 hu3) hd2 (box20 he34) (box20 he1)
-  have h102_2 := (lpIneq_get hlpineq "8248508703" (by decide) : Kepler.Assembly.lpIneqStatement_075)
+  have h102_2 := (lpIneq_get hlpineq "8248508703" (by decide) : Kepler.Assembly.lpIneqStatement075)
     u1 y1 u3 d2 e34 e1 (box20 hu1) (box20 hy1) (box20 hu3) hd2 (box20 he34) (box20 he1)
-  have htA := (lpIneq_get hlpineq "8082208587" (by decide) : Kepler.Assembly.lpIneqStatement_069)
+  have htA := (lpIneq_get hlpineq "8082208587" (by decide) : Kepler.Assembly.lpIneqStatement069)
     y1 u2 u3 e23 d2 d1 (box20 hy1) (box20 hu2) (box20 hu3) (box20 he23) hd2 hd1
-  have h95 := (lpIneq_get hlpineq "5760733457" (by decide) : Kepler.Assembly.lpIneqStatement_068)
+  have h95 := (lpIneq_get hlpineq "5760733457" (by decide) : Kepler.Assembly.lpIneqStatement068)
     y1 u2 u3 e23 d2 d1 (box20 hy1) (box20 hu2) (box20 hu3) (box20 he23) hd2 hd1
   rw [← haf1] at h99_1
   rw [← haf2] at h99_2

@@ -840,7 +840,7 @@ private theorem arclength22_eq_arccos {y : ℝ} (hy1 : 2 ≤ y) (hy2 : y ≤ 2.5
       (le_of_lt (Real.arctan_lt_pi_div_two _))]
   linarith
 
-theorem packIneqAWAZLDCD_proved : WAZLDCD_bank := by
+theorem packIneqAWAZLDCD_proved : WAZLDCDBank := by
   intro x1 x2 x3 x4 x5 x6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   set y := Real.sqrt x1
   have hy_lo : (2 : ℝ) ≤ y := by rw [Real.le_sqrt (by norm_num) (by linarith)]; norm_num; linarith
@@ -910,7 +910,7 @@ theorem packIneqAWAZLDCD_proved : WAZLDCD_bank := by
 
 /-! ## 7. Target 2: `bank_6096597438b` (`IV_C6096597438b`, MVT [7,64] + 30 intervals) -/
 
-theorem bank_6096597438b_proved : bank_6096597438b := by
+theorem bank_6096597438b_proved : bank6096597438b := by
   intro k x2 x3 x4 x5 x6 hk1 hk2 _ _ _ _ _ _ _ _ _ _
   have hlfun1 : lfun 1 = 1 := by unfold lfun h0; norm_num
   rw [hlfun1]; unfold asn797k
@@ -1329,7 +1329,7 @@ private theorem checkBiefTree_sound : ∀ (t : BiefTree) (hlo hhi klo khi : Int)
       · exact checkBiefTree_sound l hlo hhi klo mid hchk.1.2 h k hh1 hh2 hk1 hm
       · exact checkBiefTree_sound r hlo hhi mid khi hchk.2 h k hh1 hh2 (le_of_not_ge hm) hk2
 
-theorem bank_1965189142a_proved : bank_1965189142a := by
+theorem bank_1965189142a_proved : bank1965189142a := by
   intro h k x3 x4 x5 x6 hh1 hh2 hk1 hk2 _ _ _ _ _ _ _ _
   have heq : asnFnhk h k x3 x4 x5 x6 = k * Real.arcsin (biefC h * Real.sin (Real.pi / k)) := by
     unfold asnFnhk biefC sqrt3; norm_num

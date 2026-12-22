@@ -123,32 +123,32 @@ theorem bitTest_clearBit32 (mask v k : Nat) (hk : k < 32) :
 
 /-! ## §2 128-Bit Limb-Aligned `PNTree8` Pointwise `get3`, `Wf`, `eval`, and `peel` -/
 
-theorem pn_limit_eq : PN_LIMIT = 2 ^ 128 := by
-  unfold PN_LIMIT; norm_num
+theorem pn_limit_eq : PNLIMIT = 2 ^ 128 := by
+  unfold PNLIMIT; norm_num
 
-theorem pn_mask_eq : PN_MASK = 2 ^ 128 - 1 := by
-  unfold PN_MASK; norm_num
+theorem pn_mask_eq : PNMASK = 2 ^ 128 - 1 := by
+  unfold PNMASK; norm_num
 
-private theorem pn_limit_pos : 0 < PN_LIMIT := by
+private theorem pn_limit_pos : 0 < PNLIMIT := by
   rw [pn_limit_eq]; positivity
 
 private theorem shl7_eq (k : Nat) : Nat.shiftLeft k 7 = 128 * k := by
   rw [nat_shl_eq, Nat.shiftLeft_eq]; omega
 
 /-- The `j`-th 128-bit slot of a packed `BigNat` accumulator. -/
-def pnSlot (a j : Nat) : Nat := (a / PN_LIMIT ^ j) % PN_LIMIT
+def pnSlot (a j : Nat) : Nat := (a / PNLIMIT ^ j) % PNLIMIT
 
 theorem pnSlot_zero (j : Nat) : pnSlot 0 j = 0 := by
   unfold pnSlot; simp
 
 theorem pnSlot_eq_land_shr (a j : Nat) :
-    Nat.land (Nat.shiftRight a (Nat.shiftLeft j 7)) PN_MASK = pnSlot a j := by
+    Nat.land (Nat.shiftRight a (Nat.shiftLeft j 7)) PNMASK = pnSlot a j := by
   rw [nat_land_eq, nat_shr_eq, shl7_eq, pn_mask_eq, Nat.and_two_pow_sub_one_eq_mod,
       Nat.shiftRight_eq_div_pow, Nat.pow_mul, ← pn_limit_eq]
   rfl
 
 theorem pnSlot_eq_land_shr_mul (a j : Nat) :
-    Nat.land (Nat.shiftRight a (128 * j)) PN_MASK = pnSlot a j := by
+    Nat.land (Nat.shiftRight a (128 * j)) PNMASK = pnSlot a j := by
   rw [← shl7_eq j]; exact pnSlot_eq_land_shr a j
 
 theorem pnTree8_get3_eq (t : PNTree8) (j : Nat) :
@@ -171,48 +171,48 @@ theorem PNTree8.wf_empty : PNTree8.Wf PNTree8.e :=
   ⟨fun j => by simp [PNTree8.e, pnSlot_zero], fun j => by simp [PNTree8.e, pnSlot_zero]⟩
 
 private theorem add_shift_eq_mul_pow (a d k : Nat) :
-    Nat.add a (Nat.shiftLeft d (Nat.shiftLeft k 7)) = a + d * PN_LIMIT ^ k := by
+    Nat.add a (Nat.shiftLeft d (Nat.shiftLeft k 7)) = a + d * PNLIMIT ^ k := by
   rw [nat_add_eq, nat_shl_eq, shl7_eq, Nat.shiftLeft_eq, Nat.pow_mul, ← pn_limit_eq]
 
 /-- Carry-free 128-bit slot update lemma. -/
-theorem pnSlot_add_shift {a tot k d : Nat} (hwf : SlotWf a tot) (hlim : tot + d < PN_LIMIT) (j :
+theorem pnSlot_add_shift {a tot k d : Nat} (hwf : SlotWf a tot) (hlim : tot + d < PNLIMIT) (j :
   Nat) :
     pnSlot (Nat.add a (Nat.shiftLeft d (Nat.shiftLeft k 7))) j =
       if j = k then pnSlot a j + d else pnSlot a j := by
   rw [add_shift_eq_mul_pow]
-  have hB : 0 < PN_LIMIT := pn_limit_pos
-  have hpow_pos : ∀ n, 0 < PN_LIMIT ^ n := fun n => Nat.pow_pos hB
+  have hB : 0 < PNLIMIT := pn_limit_pos
+  have hpow_pos : ∀ n, 0 < PNLIMIT ^ n := fun n => Nat.pow_pos hB
   by_cases hjk : j = k
   · subst hjk
     rw [ite_eq_left rfl]
     unfold pnSlot
     rw [Nat.add_mul_div_right _ _ (hpow_pos j)]
-    have hr : (a / PN_LIMIT ^ j) % PN_LIMIT ≤ tot := hwf j
-    have hlt : (a / PN_LIMIT ^ j) % PN_LIMIT + d < PN_LIMIT := by omega
-    conv_lhs => rw [← Nat.div_add_mod (a / PN_LIMIT ^ j) PN_LIMIT]
+    have hr : (a / PNLIMIT ^ j) % PNLIMIT ≤ tot := hwf j
+    have hlt : (a / PNLIMIT ^ j) % PNLIMIT + d < PNLIMIT := by omega
+    conv_lhs => rw [← Nat.div_add_mod (a / PNLIMIT ^ j) PNLIMIT]
     rw [Nat.add_assoc, Nat.mul_add_mod, Nat.mod_eq_of_lt hlt]
   · rw [ite_eq_right hjk]
     by_cases hlt_jk : j < k
     · unfold pnSlot
-      have hpow : PN_LIMIT ^ k = PN_LIMIT ^ j * (PN_LIMIT ^ (k - j - 1) * PN_LIMIT) := by
+      have hpow : PNLIMIT ^ k = PNLIMIT ^ j * (PNLIMIT ^ (k - j - 1) * PNLIMIT) := by
         rw [← Nat.pow_succ, ← Nat.pow_add, show j + (k - j - 1 + 1) = k by omega]
-      have hmul : d * PN_LIMIT ^ k = (d * PN_LIMIT ^ (k - j - 1) * PN_LIMIT) * PN_LIMIT ^ j := by
+      have hmul : d * PNLIMIT ^ k = (d * PNLIMIT ^ (k - j - 1) * PNLIMIT) * PNLIMIT ^ j := by
         rw [hpow]; ring
       rw [hmul, Nat.add_mul_div_right _ _ (hpow_pos j)]; exact Nat.add_mul_mod_self_right _ _ _
     · have hgt : k < j := by omega
       unfold pnSlot
-      have hpow : PN_LIMIT ^ j = PN_LIMIT ^ k * PN_LIMIT * PN_LIMIT ^ (j - k - 1) := by
+      have hpow : PNLIMIT ^ j = PNLIMIT ^ k * PNLIMIT * PNLIMIT ^ (j - k - 1) := by
         rw [← Nat.pow_succ, ← Nat.pow_add, show k + 1 + (j - k - 1) = j by omega]
       simp only [hpow, ← Nat.div_div_eq_div_mul]
       rw [Nat.add_mul_div_right _ _ (hpow_pos k)]
-      have hr : (a / PN_LIMIT ^ k) % PN_LIMIT ≤ tot := hwf k
-      have hlt : (a / PN_LIMIT ^ k) % PN_LIMIT + d < PN_LIMIT := by omega
-      have hdiv_eq : (a / PN_LIMIT ^ k + d) / PN_LIMIT = (a / PN_LIMIT ^ k) / PN_LIMIT := by
-        conv_lhs => rw [← Nat.div_add_mod (a / PN_LIMIT ^ k) PN_LIMIT]
+      have hr : (a / PNLIMIT ^ k) % PNLIMIT ≤ tot := hwf k
+      have hlt : (a / PNLIMIT ^ k) % PNLIMIT + d < PNLIMIT := by omega
+      have hdiv_eq : (a / PNLIMIT ^ k + d) / PNLIMIT = (a / PNLIMIT ^ k) / PNLIMIT := by
+        conv_lhs => rw [← Nat.div_add_mod (a / PNLIMIT ^ k) PNLIMIT]
         rw [Nat.add_assoc, Nat.mul_add_div hB, Nat.div_eq_of_lt hlt, Nat.add_zero]
       rw [hdiv_eq]
 
-theorem SlotWf_add_shift {a tot k d : Nat} (hwf : SlotWf a tot) (hlim : tot + d < PN_LIMIT) :
+theorem SlotWf_add_shift {a tot k d : Nat} (hwf : SlotWf a tot) (hlim : tot + d < PNLIMIT) :
     SlotWf (Nat.add a (Nat.shiftLeft d (Nat.shiftLeft k 7))) (Nat.add tot d) := by
   intro j
   rw [pnSlot_add_shift hwf hlim j, nat_add_eq]
@@ -221,7 +221,7 @@ theorem SlotWf_add_shift {a tot k d : Nat} (hwf : SlotWf a tot) (hlim : tot + d 
   · have := hwf j; omega
 
 theorem pnTree8_get3_addP {t : PNTree8} (hwf : PNTree8.Wf t) {k d : Nat}
-    (hlim : t.totP + d < PN_LIMIT) (j : Nat) :
+    (hlim : t.totP + d < PNLIMIT) (j : Nat) :
     (t.addP k d).get3 j =
       if j = k then ((t.get3 j).1 + d, (t.get3 j).2) else t.get3 j := by
   rw [pnTree8_get3_eq, pnTree8_get3_eq]
@@ -230,7 +230,7 @@ theorem pnTree8_get3_addP {t : PNTree8} (hwf : PNTree8.Wf t) {k d : Nat}
   split_ifs <;> rfl
 
 theorem pnTree8_get3_addN {t : PNTree8} (hwf : PNTree8.Wf t) {k d : Nat}
-    (hlim : t.totN + d < PN_LIMIT) (j : Nat) :
+    (hlim : t.totN + d < PNLIMIT) (j : Nat) :
     (t.addN k d).get3 j =
       if j = k then ((t.get3 j).1, (t.get3 j).2 + d) else t.get3 j := by
   rw [pnTree8_get3_eq, pnTree8_get3_eq]
@@ -239,12 +239,12 @@ theorem pnTree8_get3_addN {t : PNTree8} (hwf : PNTree8.Wf t) {k d : Nat}
   split_ifs <;> rfl
 
 theorem PNTree8.wf_addP {t : PNTree8} (hwf : PNTree8.Wf t) {k d : Nat} (hlim : t.totP + d <
-  PN_LIMIT) :
+  PNLIMIT) :
     PNTree8.Wf (t.addP k d) :=
   ⟨SlotWf_add_shift hwf.1 hlim, hwf.2⟩
 
 theorem PNTree8.wf_addN {t : PNTree8} (hwf : PNTree8.Wf t) {k d : Nat} (hlim : t.totN + d <
-  PN_LIMIT) :
+  PNLIMIT) :
     PNTree8.Wf (t.addN k d) :=
   ⟨hwf.1, SlotWf_add_shift hwf.2 hlim⟩
 
@@ -280,7 +280,7 @@ private theorem sum_map_update_range {n k : Nat} (hk : k < n) (f : Nat → ℝ) 
   exact hgen (List.range n) List.nodup_range (List.mem_range.mpr hk)
 
 theorem PNTree8.eval_addP {nVars : Nat} (val : Nat → ℝ) (t : PNTree8)
-    (hwf : PNTree8.Wf t) {k d : Nat} (hlim : t.totP + d < PN_LIMIT) (hk : k < nVars) :
+    (hwf : PNTree8.Wf t) {k d : Nat} (hlim : t.totP + d < PNLIMIT) (hk : k < nVars) :
     PNTree8.eval nVars val (t.addP k d) = PNTree8.eval nVars val t + (d : ℝ) * val k := by
   unfold PNTree8.eval
   have hcongr : (List.range nVars).map (fun j => let p := (t.addP k d).get3 j; ((p.1 : ℝ) - (p.2 :
@@ -298,7 +298,7 @@ theorem PNTree8.eval_addP {nVars : Nat} (val : Nat → ℝ) (t : PNTree8)
   exact sum_map_update_range hk (fun j => ((t.get3 j).1 - (t.get3 j).2) * val j) ((d : ℝ) * val k)
 
 theorem PNTree8.eval_addN {nVars : Nat} (val : Nat → ℝ) (t : PNTree8)
-    (hwf : PNTree8.Wf t) {k d : Nat} (hlim : t.totN + d < PN_LIMIT) (hk : k < nVars) :
+    (hwf : PNTree8.Wf t) {k d : Nat} (hlim : t.totN + d < PNLIMIT) (hk : k < nVars) :
     PNTree8.eval nVars val (t.addN k d) = PNTree8.eval nVars val t - (d : ℝ) * val k := by
   unfold PNTree8.eval
   have hcongr : (List.range nVars).map (fun j => let p := (t.addN k d).get3 j; ((p.1 : ℝ) - (p.2 :
@@ -347,7 +347,7 @@ theorem addNList_tot (ks : List Nat) (d : Nat) (t : PNTree8) :
 
 theorem PNTree8.wf_eval_addPList {nVars : Nat} (val : Nat → ℝ) :
     ∀ (ks : List Nat) (d : Nat) (t : PNTree8),
-      PNTree8.Wf t → (addPList ks d t).totP < PN_LIMIT → (∀ k ∈ ks, k < nVars) →
+      PNTree8.Wf t → (addPList ks d t).totP < PNLIMIT → (∀ k ∈ ks, k < nVars) →
       PNTree8.Wf (addPList ks d t) ∧
       PNTree8.eval nVars val (addPList ks d t) =
         PNTree8.eval nVars val t + (d : ℝ) * (ks.map val).sum
@@ -356,7 +356,7 @@ theorem PNTree8.wf_eval_addPList {nVars : Nat} (val : Nat → ℝ) :
   | k :: ks, d, t, hwf, hlim, hks => by
       rw [addPList_eq_fold] at hlim ⊢
       have htot := (addPList_tot ks d (t.addP k d)).1
-      have hstep_lim : t.totP + d < PN_LIMIT := by
+      have hstep_lim : t.totP + d < PNLIMIT := by
         rw [htot] at hlim; dsimp only [PNTree8.addP] at hlim; rw [nat_add_eq] at hlim; omega
       have hwf1 := PNTree8.wf_addP (k := k) hwf hstep_lim
       have hev1 := PNTree8.eval_addP val t hwf hstep_lim (hks k (List.mem_cons_self ..))
@@ -368,7 +368,7 @@ theorem PNTree8.wf_eval_addPList {nVars : Nat} (val : Nat → ℝ) :
 
 theorem PNTree8.wf_eval_addNList {nVars : Nat} (val : Nat → ℝ) :
     ∀ (ks : List Nat) (d : Nat) (t : PNTree8),
-      PNTree8.Wf t → (addNList ks d t).totN < PN_LIMIT → (∀ k ∈ ks, k < nVars) →
+      PNTree8.Wf t → (addNList ks d t).totN < PNLIMIT → (∀ k ∈ ks, k < nVars) →
       PNTree8.Wf (addNList ks d t) ∧
       PNTree8.eval nVars val (addNList ks d t) =
         PNTree8.eval nVars val t - (d : ℝ) * (ks.map val).sum
@@ -377,7 +377,7 @@ theorem PNTree8.wf_eval_addNList {nVars : Nat} (val : Nat → ℝ) :
   | k :: ks, d, t, hwf, hlim, hks => by
       rw [addNList_eq_fold] at hlim ⊢
       have htot := (addNList_tot ks d (t.addN k d)).2
-      have hstep_lim : t.totN + d < PN_LIMIT := by
+      have hstep_lim : t.totN + d < PNLIMIT := by
         rw [htot] at hlim; dsimp only [PNTree8.addN] at hlim; rw [nat_add_eq] at hlim; omega
       have hwf1 := PNTree8.wf_addN (k := k) hwf hstep_lim
       have hev1 := PNTree8.eval_addN val t hwf hstep_lim (hks k (List.mem_cons_self ..))
@@ -391,7 +391,7 @@ theorem PNTree8.wf_eval_addNList {nVars : Nat} (val : Nat → ℝ) :
 abbrev PNTree8.StepBound (nVars : Nat) (val : Nat → ℝ) (t t' : PNTree8)
     (p gp gn gp' gn' : Nat) : Prop :=
   (t.totP ≤ t'.totP ∧ t.totN ≤ t'.totN) ∧
-  (PNTree8.Wf t → t'.totP < PN_LIMIT ∧ t'.totN < PN_LIMIT →
+  (PNTree8.Wf t → t'.totP < PNLIMIT ∧ t'.totN < PNLIMIT →
     PNTree8.Wf t' ∧
     (10 : ℝ) ^ p * (PNTree8.eval nVars val t' - PNTree8.eval nVars val t) ≤
       ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)))
@@ -400,7 +400,7 @@ abbrev PNTree8.StepBound (nVars : Nat) (val : Nat → ℝ) (t t' : PNTree8)
 abbrev PNTree8.StepBoundAcc (nVars : Nat) (val : Nat → ℝ) (t0 t_cur : PNTree8)
     (acc : ℝ) (p gp gn gp' gn' : Nat) : Prop :=
   (t0.totP ≤ t_cur.totP ∧ t0.totN ≤ t_cur.totN) ∧
-  (PNTree8.Wf t0 → t_cur.totP < PN_LIMIT ∧ t_cur.totN < PN_LIMIT →
+  (PNTree8.Wf t0 → t_cur.totP < PNLIMIT ∧ t_cur.totN < PNLIMIT →
     PNTree8.Wf t_cur ∧
     (10 : ℝ) ^ p * (PNTree8.eval nVars val t_cur + acc - PNTree8.eval nVars val t0) ≤
       ((gp' : ℝ) - (gn' : ℝ)) - ((gp : ℝ) - (gn : ℝ)))
@@ -426,7 +426,7 @@ theorem PNTree8.peel_addP {nVars : Nat} {val : Nat → ℝ} {t0 t_in : PNTree8} 
     (hcont : PNTree8.StepBoundAcc nVars val t0 t_in ((d : ℝ) * val k + acc) p gp gn gp' gn') :
     PNTree8.StepBoundAcc nVars val t0 (t_in.addP k d) acc p gp gn gp' gn' := by
   refine ⟨⟨by simp only [PNTree8.addP, nat_add_eq]; omega, hcont.1.2⟩, fun hw0 hlim => ?_⟩
-  have hlt : t_in.totP + d < PN_LIMIT := by simpa [PNTree8.addP, nat_add_eq] using hlim.1
+  have hlt : t_in.totP + d < PNLIMIT := by simpa [PNTree8.addP, nat_add_eq] using hlim.1
   obtain ⟨hwin, hp⟩ := hcont.2 hw0 ⟨by omega, hlim.2⟩
   refine ⟨PNTree8.wf_addP hwin hlt, ?_⟩
   rw [PNTree8.eval_addP val t_in hwin hlt hk]
@@ -439,7 +439,7 @@ theorem PNTree8.peel_addN {nVars : Nat} {val : Nat → ℝ} {t0 t_in : PNTree8} 
     (hcont : PNTree8.StepBoundAcc nVars val t0 t_in (-((d : ℝ) * val k) + acc) p gp gn gp' gn') :
     PNTree8.StepBoundAcc nVars val t0 (t_in.addN k d) acc p gp gn gp' gn' := by
   refine ⟨⟨hcont.1.1, by simp only [PNTree8.addN, nat_add_eq]; omega⟩, fun hw0 hlim => ?_⟩
-  have hlt : t_in.totN + d < PN_LIMIT := by simpa [PNTree8.addN, nat_add_eq] using hlim.2
+  have hlt : t_in.totN + d < PNLIMIT := by simpa [PNTree8.addN, nat_add_eq] using hlim.2
   obtain ⟨hwin, hp⟩ := hcont.2 hw0 ⟨hlim.1, by omega⟩
   refine ⟨PNTree8.wf_addN hwin hlt, ?_⟩
   rw [PNTree8.eval_addN val t_in hwin hlt hk]
@@ -897,8 +897,8 @@ theorem closeSeqYn_sound (t : PNTree8) (dps : DenseDynState) (c200 c218 c236 c25
     simp only [List.getElem_cons_zero, Nat.add_zero] at hb0
     set loYn := if bitTest dps.ynGe236 v then c236 else if bitTest dps.ynGe218 v then c218 else c200
     set hiYn := if bitTest dps.ynLe218 v then c218 else if bitTest dps.ynLe236 v then c236 else c252
-    set pos := Nat.land (Nat.shiftRight t.accP (128 * off)) PN_MASK
-    set neg := Nat.land (Nat.shiftRight t.accN (128 * off)) PN_MASK
+    set pos := Nat.land (Nat.shiftRight t.accP (128 * off)) PNMASK
+    set neg := Nat.land (Nat.shiftRight t.accN (128 * off)) PNMASK
     set pr := closeSlot pos neg loYn hiYn gp gn
     have hstep := closeSlot_sound pos neg loYn hiYn gp gn S (val off) hb0.1 hb0.2
     have hrec := ih (off + 1) pr.1 pr.2 (fun j hj => by
@@ -941,8 +941,8 @@ theorem closeSeqLn_sound (t : PNTree8) (sBnd sRowSub : Nat) (S : ℝ) (val : Nat
     unfold closeSeqLn
     have hb0 := hb 0 (by omega)
     simp only [Nat.add_zero] at hb0
-    set pos := Nat.land (Nat.shiftRight t.accP (128 * off)) PN_MASK
-    set neg0 := Nat.land (Nat.shiftRight t.accN (128 * off)) PN_MASK
+    set pos := Nat.land (Nat.shiftRight t.accP (128 * off)) PNMASK
+    set neg0 := Nat.land (Nat.shiftRight t.accN (128 * off)) PNMASK
     set neg := Nat.add neg0 sRowSub
     set gp' := if Nat.blt pos neg then Nat.add gp (Nat.mul (Nat.sub neg pos) sBnd) else gp
     have hstep : ((gp : ℝ) - (gn : ℝ)) - S * ((pos : ℝ) - (neg : ℝ)) * val off ≤ (gp' : ℝ) - (gn :
@@ -1001,8 +1001,8 @@ theorem closeSeqConst_sound (t : PNTree8) (lo hi : Nat) (S : ℝ) (val : Nat →
     intro off gp gn hb
     unfold closeSeqConst
     have hb0 := hb 0 (by omega); simp only [Nat.add_zero] at hb0
-    set pos := Nat.land (Nat.shiftRight t.accP (128 * off)) PN_MASK
-    set neg := Nat.land (Nat.shiftRight t.accN (128 * off)) PN_MASK
+    set pos := Nat.land (Nat.shiftRight t.accP (128 * off)) PNMASK
+    set neg := Nat.land (Nat.shiftRight t.accN (128 * off)) PNMASK
     set pr := closeSlot pos neg lo hi gp gn
     have hstep := closeSlot_sound pos neg lo hi gp gn S (val off) hb0.1 hb0.2
     have hrec := ih (off + 1) pr.1 pr.2 (fun j hj => by
@@ -1044,8 +1044,8 @@ theorem closeSeqYe_sound (t : PNTree8) (dps : DenseDynState)
     intro gp gn hb
     unfold closeSeqYe
     have hb0 := hb 0 (by simp); simp only [List.getElem_cons_zero, Nat.add_zero] at hb0
-    set pos := Nat.land (Nat.shiftRight t.accP (128 * off)) PN_MASK
-    set neg := Nat.land (Nat.shiftRight t.accN (128 * off)) PN_MASK
+    set pos := Nat.land (Nat.shiftRight t.accP (128 * off)) PNMASK
+    set neg := Nat.land (Nat.shiftRight t.accN (128 * off)) PNMASK
     set lh := if Nat.beq ec 2 then (s8Lo, c300)
       else if Nat.beq ec 1 then (c252, s8Hi)
       else (if bitTest dps.yeGe225 ei then c225 else c200,
@@ -1120,8 +1120,8 @@ theorem closeSeqZeroLo_sound (t : PNTree8) (hi : Nat) (S : ℝ) (val : Nat → �
       rw [hsum0]; linarith
     · rw [ite_eq_right hz]
       have hb0 := hb 0 (by omega); simp only [Nat.add_zero] at hb0
-      set pos := Nat.land (Nat.shiftRight t.accP (128 * off)) PN_MASK
-      set neg := Nat.land (Nat.shiftRight t.accN (128 * off)) PN_MASK
+      set pos := Nat.land (Nat.shiftRight t.accP (128 * off)) PNMASK
+      set neg := Nat.land (Nat.shiftRight t.accN (128 * off)) PNMASK
       set gp' := if Nat.blt pos neg then Nat.add gp (Nat.mul (Nat.sub neg pos) hi) else gp
       have hstep : ((gp : ℝ) - (gn : ℝ)) - S * ((pos : ℝ) - (neg : ℝ)) * val off ≤ (gp' : ℝ) - (gn :
         ℝ) := by

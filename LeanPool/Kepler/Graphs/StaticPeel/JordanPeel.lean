@@ -2716,7 +2716,7 @@ theorem staticPeel_complete_from
     ∀ (rem : ℕ) (P : PeelState) (φ : ℕ → ℕ),
       Embeds P L hL φ →
       (listOfDarts L).length - (placedDarts P φ).length ≤ rem →
-      ∃ Q, StaticPeelReachable maxFace maxVerts choose P Q ∧ Q.holes = [] ∧ iso_fgraph Q.finals L :=
+      ∃ Q, StaticPeelReachable maxFace maxVerts choose P Q ∧ Q.holes = [] ∧ isoFgraph Q.finals L :=
         by
   intro rem
   induction rem with
@@ -2760,7 +2760,7 @@ theorem staticPeel_complete
     (choose : PeelState → ℕ × ℕ)
     (hchoose : ∀ P, P.holes ≠ [] → (choose P).1 < P.holes.length) :
     ∃ Q, StaticPeelReachable maxFace maxVerts choose (seedState F₀.length) Q ∧
-      Q.holes = [] ∧ iso_fgraph Q.finals L := by
+      Q.holes = [] ∧ isoFgraph Q.finals L := by
   obtain ⟨φ, hemb⟩ := staticPeel_seed hL hUniq hGN hRest hF₀
   exact staticPeel_complete_from hUniq hGN hRest hmaxF hmaxV choose hchoose
     (listOfDarts L).length (seedState F₀.length) φ hemb (Nat.sub_le _ _)

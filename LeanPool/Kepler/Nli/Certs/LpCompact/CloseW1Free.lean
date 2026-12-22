@@ -29,7 +29,7 @@ namespace Kepler.Nli.LpCompact.CloseW1
 open OxI
 open Kepler.Text
 open Kepler.Nli.Kc
-open Kepler.Assembly (lpIneqStatement_021 lpIneqStatement_076)
+open Kepler.Assembly (lpIneqStatement021 lpIneqStatement076)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 mk2 mkc mks)
 open Kepler.Nli.Engines.LpCompact
 
@@ -261,7 +261,7 @@ private theorem p239_cert : checkLpTreeFlat56 [p239_cosElimDag56] none [] p239_r
 
 /-- 1. `nliLp_2390583444` (`lpIneqStatement_021`): inlined `Flat56` proof (detaches `NegCtlFlat56`).
 -/
-theorem lpW1_2390583444 : lpIneqStatement_021 := by
+theorem lpW1_2390583444 : lpIneqStatement021 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have h1 : (2 : ℝ) ≤ y1 ∧ y1 ≤ 109 / 50 := ⟨hy1.1, by linarith [hy1.2, (show (2.18 : ℝ) = 109 / 50
     by norm_num)]⟩
@@ -391,7 +391,7 @@ private theorem corner6988_cert :
 
 /-- 2. `nliLp_6988401556` (`lpIneqStatement_076`): `8248508703` dominance + 7-node corner `monoPin`.
 -/
-theorem lpW1_6988401556 : lpIneqStatement_076 := by
+theorem lpW1_6988401556 : lpIneqStatement076 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have h82 := Kepler.Nli.LpCompact.W2.lpW2_8248508703 y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have hfl0 : (2.0 : ℝ) = 2 := by norm_num

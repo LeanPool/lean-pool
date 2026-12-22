@@ -1158,7 +1158,7 @@ noncomputable def rad2YP25 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
 
 open Classical in
 /-- Difference of the bump weights at the first and opposite half-edge lengths. -/
-noncomputable def beta_bumpA_yP25 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
+noncomputable def betaBumpAYP25 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   (if criticalEdgeY y1 then (1:ℝ) else 0) * (if y2 < 2 * hminus then (1:ℝ) else 0) *
   (if y3 < 2 * hminus then (1:ℝ) else 0) * (if criticalEdgeY y4 then (1:ℝ) else 0) *
   (if y5 < 2 * hminus then (1:ℝ) else 0) * (if y6 < 2 * hminus then (1:ℝ) else 0) *
@@ -1181,26 +1181,26 @@ noncomputable def gamma4fgcyP25 (y1 y2 y3 y4 y5 y6 : ℝ) (f : ℝ → ℝ) : �
 def HasSizeP25 (s : Set V3) (n : ℕ) : Prop := s.Finite ∧ s.ncard = n
 
 /-- Leaf vertices adjacent to the first two vertices that give a four-cell in one orientation. -/
-def s_leaf (V : Set V3) (ul : List V3) : Set V3 :=
+def sLeaf (V : Set V3) (ul : List V3) : Set V3 :=
   {u | leaf V [elV ul 0, elV ul 1, u] ∧
     (ccKe V [elV ul 0, elV ul 1, u] = 4 ∨ ccKe V [elV ul 1, elV ul 0, u] = 4)}
 
 /-- Sum of the weighted scores and bump contributions for Marchal cells in the given wedge. -/
-noncomputable def gg_mcell (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) (i : ℕ) : ℝ :=
+noncomputable def ggMcell (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) (i : ℕ) : ℝ :=
   setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
     X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} fun X =>
       gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X
 
 /-- Sum of dihedral angles of Marchal cells in the given wedge, measured about its spine. -/
-noncomputable def azim_mcell (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) (i : ℕ) : ℝ :=
+noncomputable def azimMcell (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) (i : ℕ) : ℝ :=
   setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
     X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} fun X => dihX V X (u0, u1)
 
 /-- Collect the azimuth and score sums for the cyclic wedges into the real entries of the
 cluster data. -/
-noncomputable def cc_data_v8 (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) : CcV11 where
+noncomputable def ccDataV8 (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) : CcV11 where
   ccReals :=
-    [azim_mcell V f u0 u1, gg_mcell V f u0 u1,
+    [azimMcell V f u0 u1, ggMcell V f u0 u1,
      fun i => gammaX V (ccCell V [u0, u1, f i]) lmfun * criticalWeight V (ccCell V [u0, u1, f i]),
      fun i => gammaX V (ccCell V [u1, u0, f (i + 1)]) lmfun *
        criticalWeight V (ccCell V [u1, u0, f (i + 1)])]
@@ -1212,16 +1212,16 @@ noncomputable def cc_data_v8 (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) : CcV11 
      fun i => hl [u0, u1, f i] < 1.34,
      fun i => ∃ ul, barV V 3 ul ∧ {u0, u1} ∈ edgeX V (mcell4 V ul) ∧
        mcell4 V ul ⊆ wedgeGe u0 u1 (f i) (f (i + 1))]
-  ccCard := (s_leaf V [u0, u1]).ncard
+  ccCard := (sLeaf V [u0, u1]).ncard
 
 /-- Cyclic enumeration of the leaf set ordered by azimuth from the starting direction. -/
-def leaf_rank (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3) : Prop :=
-  f '' (univ : Set ℕ) = s_leaf V ul ∧ (∀ i, f (i + n) = f i) ∧
+def leafRank (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3) : Prop :=
+  f '' (univ : Set ℕ) = sLeaf V ul ∧ (∀ i, f (i + n) = f i) ∧
     ∀ i j, i < n → j < n → i < j →
       azim (elV ul 0) (elV ul 1) w0 (f i) < azim (elV ul 0) (elV ul 1) w0 (f j)
 
 /-- Some Marchal four-cell with the prescribed spine lies inside the indexed wedge. -/
-def cc_4 (V : Set V3) (u0 u1 : V3) (f : ℕ → V3) (i : ℕ) : Prop :=
+def cc4 (V : Set V3) (u0 u1 : V3) (f : ℕ → V3) (i : ℕ) : Prop :=
   ∃ ul, barV V 3 ul ∧ {u0, u1} ∈ edgeX V (mcell4 V ul) ∧
     mcell4 V ul ⊆ wedgeGe u0 u1 (f i) (f (i + 1))
 
@@ -1510,7 +1510,7 @@ private theorem p25_radv_etay_core (u0 u1 u2 : V3) (hnc : ¬ Collinear3 u0 u1 u2
   field_simp; rw [hgd]; ring
 
 theorem RADV_ETAY (u0 u1 u2 : V3) (hnc : ¬ Collinear3 u0 u1 u2) :
-    radV {u0, u1, u2} = eta_y (dist u0 u1) (dist u0 u2) (dist u1 u2) := by
+    radV {u0, u1, u2} = etaAtEdgeLengths (dist u0 u1) (dist u0 u2) (dist u1 u2) := by
   have h01 : u0 ≠ u1 := fun he => hnc (by
     change Collinear ℝ ({u0, u1, u2} : Set V3)
     rw [show ({u0, u1, u2} : Set V3) = {u0, u2} by rw [he]; ext q; simp]
@@ -1917,7 +1917,7 @@ theorem REUHADY (V : Set V3) (u0 u1 v1 v2 : V3) (hs : saturated V) (hp : Packing
     hd8 rfl hnz ⟨hlt1, hlt2⟩ ⟨hbar1, hbar2⟩ ⟨htr1, htr2, rfl, rfl,
     fun X hX => EWYBJUA hs hp hl1 hl2 hX.1 hX.2 hnz⟩
 
-theorem s_leaf_leaf (V : Set V3) (ul : List V3) (x : V3) (hx : x ∈ s_leaf V ul) :
+theorem s_leaf_leaf (V : Set V3) (ul : List V3) (x : V3) (hx : x ∈ sLeaf V ul) :
     leaf V [elV ul 0, elV ul 1, x] := hx.1
 
 private theorem p25_collinear3_eq_dist {a b x p : V3} (hcol : Collinear3 a b x)
@@ -1967,7 +1967,7 @@ private theorem p25_collinear3_eq_dist {a b x p : V3} (hcol : Collinear3 a b x)
     · exact absurd hz1 hY
 
 theorem s_leaf_collinear (V : Set V3) (ul : List V3) (x : V3) (_hp : Packing V)
-    (_hs : saturated V) (hx : x ∈ s_leaf V ul) : ¬ Collinear3 (elV ul 0) (elV ul 1) x := by
+    (_hs : saturated V) (hx : x ∈ sLeaf V ul) : ¬ Collinear3 (elV ul 0) (elV ul 1) x := by
   have hleaf : leaf V [elV ul 0, elV ul 1, x] := hx.1
   have hfull := hleaf.1.2 [elV ul 0, elV ul 1, x] ⟨⟨[], rfl⟩, by simp⟩
   have hpair := hleaf.1.2 [elV ul 0, elV ul 1] ⟨⟨[x], rfl⟩, by simp⟩
@@ -2014,7 +2014,7 @@ theorem s_leaf_collinear (V : Set V3) (ul : List V3) (x : V3) (_hp : Packing V)
 
 theorem p25_leaf_azim_inj (V : Set V3) (ul : List V3) (w0 x y : V3)
     (hp : Packing V) (hs : saturated V) (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0)
-    (hx : x ∈ s_leaf V ul) (hy : y ∈ s_leaf V ul)
+    (hx : x ∈ sLeaf V ul) (hy : y ∈ sLeaf V ul)
     (haz : azim (elV ul 0) (elV ul 1) w0 x = azim (elV ul 0) (elV ul 1) w0 y) :
     x = y := by
   have hcolx := s_leaf_collinear V ul x hp hs hx

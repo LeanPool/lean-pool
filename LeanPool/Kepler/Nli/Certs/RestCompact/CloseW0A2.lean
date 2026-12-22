@@ -221,7 +221,7 @@ private theorem qitnLowerEdgeBand : ∀ a1 a2 a3 a5 a6 : ℝ, 2 * hminus ≤ a1 
   have hbase : 0 < restGamma4F (cfg2134 true true) (vec6 a1 2 2 (4927 / 2000) 2 2) + 0 ∨
       (true = true ∧ yOfX rad2X a1 2 2 (4927 / 2000) 2 2 > 2) := by
     obtain ⟨h0l', h0h', hlo', hhi'⟩ := checkBoxWide_sound (by norm_num) (show checkBoxWide
-      m1_y4lo_p2356_fbase_box 22627417 8000000 = true by decide)
+      m1Y4loP2356FbaseBox 22627417 8000000 = true by decide)
     have hsym : SymInvariant .v4 (RestTreeGoal [restGamma4F (cfg2134 true true)] [.rad2Gt2] []) :=
       by
       have hp : ∀ p, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) →
@@ -239,12 +239,12 @@ private theorem qitnLowerEdgeBand : ∀ a1 a2 a3 a5 a6 : ℝ, 2 * hminus ≤ a1 
       exact ⟨hp cOxIdx1 (Or.inl rfl), hp cOxIdx2 (Or.inr (Or.inl rfl)), hp cOxIdx3 (Or.inr (Or.inr
         rfl))⟩
     have hev := restGamma4_tree_sound_analytic (cfg2134 true true) [.rad2Gt2] [] .v4
-      m1_y4lo_p2356_fbase_box m1_y4lo_p2356_fbase_tree m1_y4lo_p2356_fbase_ok
+      m1Y4loP2356FbaseBox m1Y4loP2356FbaseTree m1_y4lo_p2356_fbase_ok
       (fun _ => restBoxDom_of_rat h0l' hlo') (tBox_pos_of_ge2 hlo') (tBox_del_of_wide8001 h0l'
         h0h' hlo' hhi')
       (checkBoxLm_sound (by decide)) hsym (vec6 a1 2 2 (4927 / 2000) 2 2)
       (tBox_mem_of_check (fun i => by fin_cases i <;> simp [vec6]) (show checkSubBox
-        m1_y4lo_p2356_fbase_box
+        m1Y4loP2356FbaseBox
         (vec6 4927 2 2 4927 2 2) (vec6 2000 1 1 2000 1 1) (vec6 63 2 2 4927 2 2) (vec6 25 1 1 2000
           1 1) = true by decide)
         fun i => by fin_cases i <;> simp only [vec6] <;> exact ⟨by push_cast; linarith, by
@@ -262,8 +262,8 @@ private theorem qitnLowerEdgeBand : ∀ a1 a2 a3 a5 a6 : ℝ, 2 * hminus ≤ a1 
     (by simp [cfg2134, vec6]; linarith [two_h0_eq])
     ⟨rfl, rfl, rfl, rfl⟩ hbase
     (fun b6 hb6l hb6h =>
-      (hrun {5} [.deriv 5 (cfg2134 true true), .gamma4 (cfg2134 true true)] m1_y4lo_p235_f6_box
-        m1_y4lo_p235_f6_tree m1_y4lo_p235_f6_ok
+      (hrun {5} [.deriv 5 (cfg2134 true true), .gamma4 (cfg2134 true true)] m1Y4loP235F6Box
+        m1Y4loP235F6Tree m1_y4lo_p235_f6_ok
         (by decide) (by decide) (fun s hs => by
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
           rcases hs with rfl | rfl
@@ -276,7 +276,7 @@ private theorem qitnLowerEdgeBand : ∀ a1 a2 a3 a5 a6 : ℝ, 2 * hminus ≤ a1 
           subst hk
           exact hD) id))
     (fun b5 b6 hb5l hb5h hb6l hb6h =>
-      hrun {4, 5} [.deriv 4 (cfg2134 true true)] m1_y4lo_p23_f56_box m1_y4lo_p23_f56_tree
+      hrun {4, 5} [.deriv 4 (cfg2134 true true)] m1Y4loP23F56Box m1Y4loP23F56Tree
         m1_y4lo_p23_f56_ok
         (by decide) (by decide) (fun s hs => by
           simp only [List.mem_singleton] at hs
@@ -285,8 +285,8 @@ private theorem qitnLowerEdgeBand : ∀ a1 a2 a3 a5 a6 : ℝ, 2 * hminus ≤ a1 
         (by decide) (by decide) 2 2 b5 b6 (by simp) (by simp) (by simpa using ⟨hb5l, hb5h⟩) (by
           simpa using ⟨hb6l, hb6h⟩))
     (fun b3 b6 hb3l hb3h hb6l hb6h =>
-      hrun {2, 5} [.deriv 2 (cfg2134 true true), .gamma4 (cfg2134 true true)] m1_y4lo_p25_f36_box
-        m1_y4lo_p25_f36_tree m1_y4lo_p25_f36_ok
+      hrun {2, 5} [.deriv 2 (cfg2134 true true), .gamma4 (cfg2134 true true)] m1Y4loP25F36Box
+        m1Y4loP25F36Tree m1_y4lo_p25_f36_ok
         (by decide) (by decide) (fun s hs => by
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
           rcases hs with rfl | rfl
@@ -295,8 +295,8 @@ private theorem qitnLowerEdgeBand : ∀ a1 a2 a3 a5 a6 : ℝ, 2 * hminus ≤ a1 
         (by decide) (by decide) 2 b3 2 b6 (by simp) (by simpa using ⟨hb3l, hb3h⟩) (by simp) (by
           simpa using ⟨hb6l, hb6h⟩))
     (fun b3 b5 hb3l hb3h hb5l hb5h =>
-      hrun {2, 4} [.deriv 2 (cfg2134 true true), .gamma4 (cfg2134 true true)] m1_y4lo_p26_f35_box
-        m1_y4lo_p26_f35_tree m1_y4lo_p26_f35_ok
+      hrun {2, 4} [.deriv 2 (cfg2134 true true), .gamma4 (cfg2134 true true)] m1Y4loP26F35Box
+        m1Y4loP26F35Tree m1_y4lo_p26_f35_ok
         (by decide) (by decide) (fun s hs => by
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
           rcases hs with rfl | rfl
@@ -307,7 +307,7 @@ private theorem qitnLowerEdgeBand : ∀ a1 a2 a3 a5 a6 : ℝ, 2 * hminus ≤ a1 
     (fun b3 b5 b6 hb3l hb3h hb5l hb5h hb6l hb6h =>
       hrun {2, 4, 5} [.deriv 2 (cfg2134 true true), .deriv 4 (cfg2134 true true), .deriv 5
         (cfg2134 true true)]
-        m1_y4lo_p2_f356_box m1_y4lo_p2_f356_tree m1_y4lo_p2_f356_ok
+        m1Y4loP2F356Box m1Y4loP2F356Tree m1_y4lo_p2_f356_ok
         (by decide) (by decide) (fun s hs => by
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
           rcases hs with rfl | rfl | rfl
@@ -318,7 +318,7 @@ private theorem qitnLowerEdgeBand : ∀ a1 a2 a3 a5 a6 : ℝ, 2 * hminus ≤ a1 
           ⟨hb5l, hb5h⟩) (by simpa using ⟨hb6l, hb6h⟩))
     (fun b2 b3 b5 b6 hb2l hb2h hb3l hb3h hb5l hb5h hb6l hb6h =>
       hrun {1, 2, 4, 5} [.deriv 1 (cfg2134 true true), .deriv 2 (cfg2134 true true)]
-        m1_y4lo_pnone_f2356_box m1_y4lo_pnone_f2356_tree m1_y4lo_pnone_f2356_ok
+        m1Y4loPnoneF2356Box m1Y4loPnoneF2356Tree m1_y4lo_pnone_f2356_ok
         (by decide) (by decide) (fun s hs => by
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
           rcases hs with rfl | rfl
@@ -329,7 +329,7 @@ private theorem qitnLowerEdgeBand : ∀ a1 a2 a3 a5 a6 : ℝ, 2 * hminus ≤ a1 
     a2 a3 a5 a6 ha2l ha2h ha3l ha3h ha5l ha5h ha6l ha6h
   exact hcas.imp (fun hF => by simpa only [add_zero] using hF) And.right
 
-theorem nliRestQITNPEA2134082733 : bank_QITNPEA2134082733 := by
+theorem nliRestQITNPEA2134082733 : bankQITNPEA2134082733 := by
   open Kepler.Nli.RestCompact.Shards.nliRestQITNPEA2134082733 in
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   -- Step 2: all y1 ∈ [2*hminus, 2*hplus] at y4 = 4927/2000 (pin y1 ↓ 2*h0 via m0_y4lo_d1)
@@ -354,7 +354,7 @@ theorem nliRestQITNPEA2134082733 : bank_QITNPEA2134082733 := by
           (by linarith [two_h0_eq]) hw0.2 h2l h2h h3l h3h le_rfl
           (by linarith [Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1]) h5l h5h h6l h6h
       obtain ⟨h0l', h0h', hlo', hhi'⟩ := checkBoxWide_sound (by norm_num) (show checkBoxWide
-        m0_y4lo_d1_box 22627417 8000000 = true by decide)
+        m0Y4loD1Box 22627417 8000000 = true by decide)
       have hpin := pin_axis_down_left 0 (cfg2134 false true) (c_const := 0)
         (G := fun y => yOfX rad2X (y 0) (y 1) (y 2) (y 3) (y 4) (y 5) > 2)
         (a := vec6 (2 * h0) y2 y3 (4927 / 2000) y5 y6) (b := vec6 (2 * hplus) y2 y3 (4927 / 2000) y5
@@ -375,9 +375,9 @@ theorem nliRestQITNPEA2134082733 : bank_QITNPEA2134082733 := by
         (fun y hy _ => by
           have hy0 := hy 0; simp only [vec6] at hy0
           rcases eval_deriv_v4_rad2_a56 0 (Or.inl rfl) (cfg2134 false true) ⟨rfl, rfl, rfl, rfl⟩
-            m0_y4lo_d1_box m0_y4lo_d1_tree m0_y4lo_d1_ok h0l' h0h' hlo' hhi' y
+            m0Y4loD1Box m0Y4loD1Tree m0_y4lo_d1_ok h0l' h0h' hlo' hhi' y
             (by rw [hvec0 y hy]; exact tBox_mem_of_check (fun i => by fin_cases i <;> simp [vec6])
-                  (show checkSubBox m0_y4lo_d1_box (vec6 63 2 2 4927 2 2) (vec6 25 1 1 2000 1 1)
+                  (show checkSubBox m0Y4loD1Box (vec6 63 2 2 4927 2 2) (vec6 25 1 1 2000 1 1)
                     (vec6 6627 15397 15397 4927 15397 15397) (vec6 2500 6250 6250 2000 6250 6250) =
                       true by decide)
                   fun i => by fin_cases i <;> simp only [vec6] <;>
@@ -472,18 +472,18 @@ theorem nliRestQITNPEA2134082733 : bank_QITNPEA2134082733 := by
           | exact ⟨le_rfl, le_rfl⟩)
     exact hpin.imp (fun hF => by rwa [add_zero, cfg2134_eq] at hF) id
   by_cases hy1 : y1 ≤ 2 * h0
-  · have hband1 := hpin_d4 true true (4927 / 2000) (2 * h0) d4_lm11_box d4_lm11_tree ⟨h1l, hy1⟩
+  · have hband1 := hpin_d4 true true (4927 / 2000) (2 * h0) d4Lm11Box d4Lm11Tree ⟨h1l, hy1⟩
       ⟨rfl, rfl⟩ d4_lm11_ok (by decide) (by decide) (hy4_lo y1 h1l h1h)
     by_cases hy4 : y4 ≤ 2 * h0
     · exact hband1 y4 (le_trans two_hminus_lo_rat h4l) hy4
-    · exact hpin_d4 true false (2 * h0) (Real.sqrt 8) d4_lm10_box d4_lm10_tree ⟨h1l, hy1⟩ ⟨rfl, rfl⟩
+    · exact hpin_d4 true false (2 * h0) (Real.sqrt 8) d4Lm10Box d4Lm10Tree ⟨h1l, hy1⟩ ⟨rfl, rfl⟩
         d4_lm10_ok (by decide) (by decide) (hband1 (2 * h0) (by linarith [two_h0_eq]) le_rfl)
         y4 (le_of_not_ge hy4) h4h
-  · have hband1 := hpin_d4 false true (4927 / 2000) (2 * h0) d4_lm01_box d4_lm01_tree ⟨le_of_not_ge
+  · have hband1 := hpin_d4 false true (4927 / 2000) (2 * h0) d4Lm01Box d4Lm01Tree ⟨le_of_not_ge
     hy1, h1h⟩ ⟨rfl, rfl⟩ d4_lm01_ok (by decide) (by decide) (hy4_lo y1 h1l h1h)
     by_cases hy4 : y4 ≤ 2 * h0
     · exact hband1 y4 (le_trans two_hminus_lo_rat h4l) hy4
-    · exact hpin_d4 false false (2 * h0) (Real.sqrt 8) d4_lm00_box d4_lm00_tree ⟨le_of_not_ge hy1,
+    · exact hpin_d4 false false (2 * h0) (Real.sqrt 8) d4Lm00Box d4Lm00Tree ⟨le_of_not_ge hy1,
       h1h⟩ ⟨rfl, rfl⟩ d4_lm00_ok (by decide) (by decide) (hband1 (2 * h0) (by linarith [two_h0_eq])
       le_rfl) y4 (le_of_not_ge hy4) h4h
 
@@ -539,9 +539,9 @@ private theorem bixpcgwDihedralLowerBand
     · cases hc
     · cases ho
   obtain ⟨h0l', h0h', hlo', hhi'⟩ := checkBoxWide_sound (by norm_num) (show checkBoxWide
-    m1_cos_dih_lt23_box 22627417 8000000 = true by decide)
-  have hcos := restSpec_tree_sound_goal_analytic [.cosDih thr false] [] [] .v4 m1_cos_dih_lt23_box
-    m1_cos_dih_lt23_tree
+    m1CosDihLt23Box 22627417 8000000 = true by decide)
+  have hcos := restSpec_tree_sound_goal_analytic [.cosDih thr false] [] [] .v4 m1CosDihLt23Box
+    m1CosDihLt23Tree
     (RestTreeGoal ([RestDagSpec.cosDih thr false].map RestDagSpec.target) [] [])
       m1_cos_dih_lt23_ok
     (fun h => absurd rfl h) (tBox_pos_of_ge2 hlo') (tBox_del_of_wide8001 h0l' h0h' hlo' hhi')
@@ -561,7 +561,7 @@ private theorem bixpcgwDihedralLowerBand
       · cases ho)
     (vec6 y1 y2 y3 y4 y5 y6)
     (tBox_mem_of_check (fun i => by fin_cases i <;> simp [vec6])
-      (show checkSubBox m1_cos_dih_lt23_box (vec6 4927 2 2 6627 2 2) (vec6 2000 1 1 2500 1 1)
+      (show checkSubBox m1CosDihLt23Box (vec6 4927 2 2 6627 2 2) (vec6 2000 1 1 2500 1 1)
         (vec6 63 15397 15397 22627417 15397 15397) (vec6 25 6250 6250 8000000 6250 6250) = true by
           decide)
       fun i => by fin_cases i <;> simp only [vec6] <;>
@@ -658,31 +658,31 @@ private theorem bixpcgwBoundaryFaces (y4 : ℝ)
     0 < restGamma4F cfg7274 (vec6 (2 * h0) a2 a3 y4 a5 a6) := by
   open Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW7274157868a in
   have hf0000 := bixpcgwEvaluateFace y4 h4l h4h
-    .v4 false false false false m0_y1eq252_f0000_box m0_y1eq252_f0000_tree
+    .v4 false false false false m0Y1eq252F0000Box m0Y1eq252F0000Tree
     m0_y1eq252_f0000_ok (by decide) (by decide) (by decide) 2 2 2 2 rfl rfl rfl rfl
   have hf0001 := fun a6 h6 => bixpcgwEvaluateFace y4 h4l h4h
-    .id false false false true m0_y1eq252_f0001_box
-    m0_y1eq252_f0001_tree m0_y1eq252_f0001_ok (by decide) (by decide) (by decide) 2 2 2 a6 rfl
+    .id false false false true m0Y1eq252F0001Box
+    m0Y1eq252F0001Tree m0_y1eq252_f0001_ok (by decide) (by decide) (by decide) 2 2 2 a6 rfl
     rfl rfl h6
   have hf0011 := fun a5 a6 h5 h6 => bixpcgwEvaluateFace y4 h4l h4h
-    .z2_12_45 false false true true m0_y1eq252_f0011_box
-    m0_y1eq252_f0011_tree m0_y1eq252_f0011_ok (by decide) (by decide) (by decide) 2 2 a5 a6 rfl
+    .z2_12_45 false false true true m0Y1eq252F0011Box
+    m0Y1eq252F0011Tree m0_y1eq252_f0011_ok (by decide) (by decide) (by decide) 2 2 a5 a6 rfl
     rfl h5 h6
   have hf0101 := fun a3 a6 h3 h6 => bixpcgwEvaluateFace y4 h4l h4h
-    .z2_14_25 false true false true m0_y1eq252_f0101_box
-    m0_y1eq252_f0101_tree m0_y1eq252_f0101_ok (by decide) (by decide) (by decide) 2 a3 2 a6 rfl
+    .z2_14_25 false true false true m0Y1eq252F0101Box
+    m0Y1eq252F0101Tree m0_y1eq252_f0101_ok (by decide) (by decide) (by decide) 2 a3 2 a6 rfl
     h3 rfl h6
   have hf0110 := fun a3 a5 h3 h5 => bixpcgwEvaluateFace y4 h4l h4h
-    .z2_15_24 false true true false m0_y1eq252_f0110_box
-    m0_y1eq252_f0110_tree m0_y1eq252_f0110_ok (by decide) (by decide) (by decide) 2 a3 a5 2 rfl
+    .z2_15_24 false true true false m0Y1eq252F0110Box
+    m0Y1eq252F0110Tree m0_y1eq252_f0110_ok (by decide) (by decide) (by decide) 2 a3 a5 2 rfl
     h3 h5 rfl
   have hf0111 := fun a3 a5 a6 h3 h5 h6 => bixpcgwEvaluateFace y4 h4l h4h
-    .id false true true true m0_y1eq252_f0111_box
-    m0_y1eq252_f0111_tree m0_y1eq252_f0111_ok (by decide) (by decide) (by decide) 2 a3 a5 a6 rfl
+    .id false true true true m0Y1eq252F0111Box
+    m0Y1eq252F0111Tree m0_y1eq252_f0111_ok (by decide) (by decide) (by decide) 2 a3 a5 a6 rfl
     h3 h5 h6
   have hf1111 := fun a2 a3 a5 a6 h2 h3 h5 h6 => bixpcgwEvaluateFace y4 h4l h4h
     .v4 true true true true
-    m0_y1eq252_f1111_box m0_y1eq252_f1111_tree m0_y1eq252_f1111_ok (by decide) (by decide) (by
+    m0Y1eq252F1111Box m0Y1eq252F1111Tree m0_y1eq252_f1111_ok (by decide) (by decide) (by
     decide) a2 a3 a5 a6 h2 h3 h5 h6
   intro a2 a3 a5 a6 ha2 ha3 ha5 ha6
   rcases ha2 with rfl | ha2 <;> rcases ha3 with rfl | ha3 <;> rcases ha5 with rfl | ha5 <;>
@@ -722,7 +722,7 @@ private theorem bixpcgwBoundaryFaces (y4 : ℝ)
       exact hf0111 a5 a3 a2 ha5 ha3 ha2)
   · exact hf1111 a2 a3 a5 a6 ha2 ha3 ha5 ha6
 
-theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := by
+theorem nliRestBIXPCGW7274157868a : bankBIXPCGW7274157868a := by
   open Kepler.Nli.RestCompact.Shards.nliRestBIXPCGW7274157868a in
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   by_cases hy1 : y1 ≤ 2 * h0
@@ -733,14 +733,14 @@ theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := by
         2 ≤ a3 → a3 ≤ 2 * hminus → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
         0 < restDerivTarget 1 cfg7274 (vec6 (2 * h0) a2 a3 y4 a5 a6) := by
       obtain ⟨h0l', h0h', hlo', hhi'⟩ := checkBoxWide_sound (by norm_num) (show checkBoxWide
-        m0_y1eq252_d2_box 22627417 8000000 = true by decide)
+        m0Y1eq252D2Box 22627417 8000000 = true by decide)
       intro a2 a3 a5 a6 ha2l ha2h ha3l ha3h ha5l ha5h ha6l ha6h
-      have h := restDeriv_tree_sound_analytic 1 cfg7274 [] [] .id m0_y1eq252_d2_box
-        m0_y1eq252_d2_tree m0_y1eq252_d2_ok
+      have h := restDeriv_tree_sound_analytic 1 cfg7274 [] [] .id m0Y1eq252D2Box
+        m0Y1eq252D2Tree m0_y1eq252_d2_ok
         (fun h => absurd rfl h) (tBox_pos_of_ge2 hlo') (tBox_del_of_wide8001 h0l' h0h' hlo' hhi')
           trivial (vec6 (2 * h0) a2 a3 y4 a5 a6)
         (tBox_mem_of_check (fun i => by fin_cases i <;> simp [vec6])
-          (show checkSubBox m0_y1eq252_d2_box (vec6 63 2 2 6627 2 2) (vec6 25 1 1 2500 1 1)
+          (show checkSubBox m0Y1eq252D2Box (vec6 63 2 2 6627 2 2) (vec6 25 1 1 2500 1 1)
             (vec6 63 56 15397 22627417 15397 15397) (vec6 25 25 6250 8000000 6250 6250) = true by
               decide)
           fun i => by fin_cases i <;> simp only [vec6] <;>
@@ -846,7 +846,7 @@ theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := by
       · exact step1 a2 a3 a5 a6 ha2l ha2h ha3l ha3h ha5l ha5h (Or.inr ⟨le_of_not_ge hle, ha6h⟩)
     -- Pin y1 ∈ [2*h0, 2*hplus] down to 2*h0 via m0_y1pin_d1!
     obtain ⟨h0l', h0h', hlo', hhi'⟩ := checkBoxWide_sound (by norm_num) (show checkBoxWide
-      m0_y1pin_d1_box 22627417 8000000 = true by decide)
+      m0Y1pinD1Box 22627417 8000000 = true by decide)
     have hvec0 : ∀ w, (∀ i, vec6 (2 * h0) y2 y3 y4 y5 y6 i ≤ w i ∧ w i ≤ vec6 (2 * hplus) y2 y3 y4
       y5 y6 i) →
         w = vec6 (w 0) y2 y3 y4 y5 y6 := fun w hw => by
@@ -872,9 +872,9 @@ theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := by
       (fun y hy _ => by
         have hy0 := hy 0; simp only [vec6] at hy0
         exact Or.inr (Or.inr (eval_deriv_v4_norad2_a56 0 (Or.inl rfl) cfg7274 ⟨rfl, rfl, rfl, rfl⟩
-          m0_y1pin_d1_box m0_y1pin_d1_tree m0_y1pin_d1_ok h0l' h0h' hlo' hhi' y
+          m0Y1pinD1Box m0Y1pinD1Tree m0_y1pin_d1_ok h0l' h0h' hlo' hhi' y
           (by rw [hvec0 y hy]; exact tBox_mem_of_check (fun i => by fin_cases i <;> simp [vec6])
-                (show checkSubBox m0_y1pin_d1_box (vec6 63 2 2 6627 2 2) (vec6 25 1 1 2500 1 1)
+                (show checkSubBox m0Y1pinD1Box (vec6 63 2 2 6627 2 2) (vec6 25 1 1 2500 1 1)
                   (vec6 6627 15397 15397 22627417 15397 15397) (vec6 2500 6250 6250 8000000 6250
                     6250) = true by decide)
                 fun i => by fin_cases i <;> simp only [vec6] <;>
@@ -892,16 +892,16 @@ theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := by
 
 /-! ## 8–11. Group A L0 Algebraic / Convex-Combo Debts -/
 
-theorem nliRestFHBVYXZb : bank_FHBVYXZb := by
+theorem nliRestFHBVYXZb : bankFHBVYXZb := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hg4 := Kepler.Nli.Masters.RM1_RestQ6.nliRestBIXPCGW9455898160_proved y1 y2 y3 y4 y5 y6 h1l
     h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   exact (sh_GAMMA3F_0090 y1 y2 y6 h1l h1h h2l h2h h6l h6h).imp (fun hg3 => by linarith) Or.inr
 
-theorem nliRestZTGIJCF4_0_1_0_0 : bank_ZTGIJCF4_0_1_0_0 := by
-  unfold bank_ZTGIJCF4_0_1_0_0 bank_ZTGIJCF4tmpl
+theorem nliRestZTGIJCF4_0_1_0_0 : bankZTGIJCF4At0At1At0At0 := by
+  unfold bankZTGIJCF4At0At1At0At0 bankZTGIJCF4tmpl
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
+  simp only [bankZTGIJCF4lo, bankZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
   rcases nliRestQITNPEA2134082733 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
     with hA | hrad

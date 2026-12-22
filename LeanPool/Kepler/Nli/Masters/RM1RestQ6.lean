@@ -41,219 +41,219 @@ open OxI Kepler.Geom Kepler.Text Kepler.Text.Fan
 open Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.WingCfg
 open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
-open Kepler.Nli.Masters.Shards.RM1_Cfg
-open Kepler.Nli.Masters.Shards.RM1_Lo_Cfg
+open Kepler.Nli.Masters.Shards.RM1Cfg
+open Kepler.Nli.Masters.Shards.RM1LoCfg
 open Kepler.Nli.Masters.Shards.RM1_Bern
 
 /-! ## 1. Joint 7-corner `PJet 2` proofs reusing Pilot 1's compiled shards -/
 
 private theorem m2d_Q_L_lo_reuse : ∀ (k : Fin 7) (y1 y4 : ℝ),
-    (qrToQ (root2_Q_L.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_Q_L.hi 0) : ℝ) →
-    (qrToQ (root2_Q_L.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2_Q_L.hi 1) : ℝ) →
+    (qrToQ (root2QL.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2QL.hi 0) : ℝ) →
+    (qrToQ (root2QL.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2QL.hi 1) : ℝ) →
     let w := cornerWingsQR k
-    evalPoly2D (pLo_RM1_Q_L k) y1 y4 <
-      oxGenFCfg (cornerOxCfg ⟨false, true, true, cdLo_Q_L, w.1, w.2.1, w.2.2.1, w.2.2.2, pLo_RM1_Q_L
+    evalPoly2D (pLoRM1QL k) y1 y4 <
+      oxGenFCfg (cornerOxCfg ⟨false, true, true, cdLoQL, w.1, w.2.1, w.2.2.1, w.2.2.2, pLoRM1QL
         k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_RM1_Q_L_0 root2_Q_L
-      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.batches_QL_c0_lo
-      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.tree_QL_c0_lo
-      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hroot_QL_c0_lo
-      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hbatches_QL_c0_lo
-      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.htree_QL_c0_lo y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_1 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_2 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_3 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_4 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_5 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_6 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_lo_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_lo_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_lo_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_lo_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoRM1QL0 root2QL
+      Kepler.Nli.Masters.Shards.RM1M2DLoTree.batchesQLC0Lo
+      Kepler.Nli.Masters.Shards.RM1M2DLoTree.treeQLC0Lo
+      Kepler.Nli.Masters.Shards.RM1M2DLoTree.hroot_QL_c0_lo
+      Kepler.Nli.Masters.Shards.RM1M2DLoTree.hbatches_QL_c0_lo
+      Kepler.Nli.Masters.Shards.RM1M2DLoTree.htree_QL_c0_lo y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_1 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batches_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.tree_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_L_2 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batches_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.tree_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoQL3 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batchesLo3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.treeLo3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoQL4 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batchesLo4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.treeLo4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoQL5 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batchesLo5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.treeLo5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoQL6 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batchesLo6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.treeLo6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_RM1_Q_L_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
-    (qrToQ (root2_Q_L.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_Q_L.hi 0) : ℝ) →
-    (qrToQ (root2_Q_L.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2_Q_L.hi 1) : ℝ) →
+    (qrToQ (root2QL.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2QL.hi 0) : ℝ) →
+    (qrToQ (root2QL.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2QL.hi 1) : ℝ) →
     let w := cornerWingsQR k
-    evalPoly2D (pHi_RM1_Q_L k) y1 y4 <
-      oxGenFCfg (cornerOxCfg ⟨false, true, true, cdHi_Q_L, w.1, w.2.1, w.2.2.1, w.2.2.2, pHi_RM1_Q_L
+    evalPoly2D (pHiRM1QL k) y1 y4 <
+      oxGenFCfg (cornerOxCfg ⟨false, true, true, cdHiQL, w.1, w.2.1, w.2.2.1, w.2.2.2, pHiRM1QL
         k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_RM1_Q_L_0 root2_Q_L
-      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.batches_QL_c0_hi
-      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.tree_QL_c0_hi
-      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hroot_QL_c0_hi
-      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hbatches_QL_c0_hi
-      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.htree_QL_c0_hi y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_1 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_2 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_3 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_4 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_5 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_6 root2_Q_L
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.batches_hi_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.tree_hi_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hroot_hi_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.hbatches_hi_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiRM1QL0 root2QL
+      Kepler.Nli.Masters.Shards.RM1M2DTree.batchesQLC0Hi
+      Kepler.Nli.Masters.Shards.RM1M2DTree.treeQLC0Hi
+      Kepler.Nli.Masters.Shards.RM1M2DTree.hroot_QL_c0_hi
+      Kepler.Nli.Masters.Shards.RM1M2DTree.hbatches_QL_c0_hi
+      Kepler.Nli.Masters.Shards.RM1M2DTree.htree_QL_c0_hi y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_1 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batches_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.tree_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_L_2 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batches_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.tree_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiQL3 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batchesHi3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.treeHi3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiQL4 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batchesHi4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.treeHi4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiQL5 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batchesHi5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.treeHi5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiQL6 root2QL
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.batchesHi6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.treeHi6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hroot_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.hbatches_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQLTree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_Q_H_lo_reuse : ∀ (k : Fin 7) (y1 y4 : ℝ),
-    (qrToQ (root2_Q_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_Q_H.hi 0) : ℝ) →
-    (qrToQ (root2_Q_H.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2_Q_H.hi 1) : ℝ) →
+    (qrToQ (root2QH.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2QH.hi 0) : ℝ) →
+    (qrToQ (root2QH.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2QH.hi 1) : ℝ) →
     let w := cornerWingsQR k
-    evalPoly2D (pLo_RM1_Q_H k) y1 y4 <
-      oxGenFCfg (cornerOxCfg ⟨false, false, true, cdLo_Q_H, w.1, w.2.1, w.2.2.1, w.2.2.2,
-        pLo_RM1_Q_H k⟩) (cornerVec6 k y1 y4) := by
+    evalPoly2D (pLoRM1QH k) y1 y4 <
+      oxGenFCfg (cornerOxCfg ⟨false, false, true, cdLoQH, w.1, w.2.1, w.2.2.1, w.2.2.2,
+        pLoRM1QH k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_RM1_Q_H_0 root2_Q_H
-      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.batches_QH_c0_lo
-      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.tree_QH_c0_lo
-      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hroot_QH_c0_lo
-      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.hbatches_QH_c0_lo
-      Kepler.Nli.Masters.Shards.RM1_M2D_Lo_Tree.htree_QH_c0_lo y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_1 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_2 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_3 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_4 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_5 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_6 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_lo_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_lo_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_lo_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_lo_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoRM1QH0 root2QH
+      Kepler.Nli.Masters.Shards.RM1M2DLoTree.batchesQHC0Lo
+      Kepler.Nli.Masters.Shards.RM1M2DLoTree.treeQHC0Lo
+      Kepler.Nli.Masters.Shards.RM1M2DLoTree.hroot_QH_c0_lo
+      Kepler.Nli.Masters.Shards.RM1M2DLoTree.hbatches_QH_c0_lo
+      Kepler.Nli.Masters.Shards.RM1M2DLoTree.htree_QH_c0_lo y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_1 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batches_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.tree_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_lo_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLo_Q_H_2 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batches_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.tree_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_lo_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoQH3 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batchesLo3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.treeLo3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_lo_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoQH4 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batchesLo4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.treeLo4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_lo_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoQH5 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batchesLo5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.treeLo5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_lo_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoQH6 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batchesLo6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.treeLo6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_lo_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_RM1_Q_H_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
-    (qrToQ (root2_Q_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_Q_H.hi 0) : ℝ) →
-    (qrToQ (root2_Q_H.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2_Q_H.hi 1) : ℝ) →
+    (qrToQ (root2QH.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2QH.hi 0) : ℝ) →
+    (qrToQ (root2QH.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2QH.hi 1) : ℝ) →
     let w := cornerWingsQR k
-    evalPoly2D (pHi_RM1_Q_H k) y1 y4 <
-      oxGenFCfg (cornerOxCfg ⟨false, false, true, cdHi_Q_H, w.1, w.2.1, w.2.2.1, w.2.2.2,
-        pHi_RM1_Q_H k⟩) (cornerVec6 k y1 y4) := by
+    evalPoly2D (pHiRM1QH k) y1 y4 <
+      oxGenFCfg (cornerOxCfg ⟨false, false, true, cdHiQH, w.1, w.2.1, w.2.2.1, w.2.2.2,
+        pHiRM1QH k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_RM1_Q_H_0 root2_Q_H
-      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.batches_QH_c0_hi
-      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.tree_QH_c0_hi
-      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hroot_QH_c0_hi
-      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hbatches_QH_c0_hi
-      Kepler.Nli.Masters.Shards.RM1_M2D_Tree.htree_QH_c0_hi y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_1 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_1
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_2 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_2
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_3 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_3
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_4 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_4
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_5 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_5
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_6 root2_Q_H
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.batches_hi_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.tree_hi_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hroot_hi_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.hbatches_hi_6
-      Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_H_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiRM1QH0 root2QH
+      Kepler.Nli.Masters.Shards.RM1M2DTree.batchesQHC0Hi
+      Kepler.Nli.Masters.Shards.RM1M2DTree.treeQHC0Hi
+      Kepler.Nli.Masters.Shards.RM1M2DTree.hroot_QH_c0_hi
+      Kepler.Nli.Masters.Shards.RM1M2DTree.hbatches_QH_c0_hi
+      Kepler.Nli.Masters.Shards.RM1M2DTree.htree_QH_c0_hi y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_1 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batches_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.tree_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_hi_1
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHi_Q_H_2 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batches_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.tree_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_hi_2
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiQH3 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batchesHi3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.treeHi3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_hi_3
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiQH4 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batchesHi4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.treeHi4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_hi_4
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiQH5 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batchesHi5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.treeHi5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_hi_5
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiQH6 root2QH
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.batchesHi6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.treeHi6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hroot_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.hbatches_hi_6
+      Kepler.Nli.OxCompact.Masters.Shards.M2DQHTree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 /-! ## 2. Parametric RM1 Master Theorems (`Q_L` & `Q_H`) -/
 
@@ -265,11 +265,11 @@ private theorem rootB_of_d2 {cfg1 cfg2 : OxDebtCfg} {root : CBox6}
   exact ((Bool.and_eq_true _ _).mp h).2
 
 theorem master_RM1_Q_L {cB cA cBb cC a1 b1 a4 b4 : QR}
-    (hbern : checkSlice7Corners cdLo_Q_L cdHi_Q_L pLo_RM1_Q_L pHi_RM1_Q_L false cB cA cBb cC a1 b1
+    (hbern : checkSlice7Corners cdLoQL cdHiQL pLoRM1QL pHiRM1QL false cB cA cBb cC a1 b1
       a4 b4 = true)
-    (hsub1 : (qrToQ (root2_Q_L.lo 0) : ℝ) ≤ (qrToQ a1 : ℝ) ∧ (qrToQ b1 : ℝ) ≤ (qrToQ (root2_Q_L.hi
+    (hsub1 : (qrToQ (root2QL.lo 0) : ℝ) ≤ (qrToQ a1 : ℝ) ∧ (qrToQ b1 : ℝ) ≤ (qrToQ (root2QL.hi
       0) : ℝ))
-    (hsub4 : (qrToQ (root2_Q_L.lo 1) : ℝ) ≤ (qrToQ a4 : ℝ) ∧ (qrToQ b4 : ℝ) ≤ (qrToQ (root2_Q_L.hi
+    (hsub4 : (qrToQ (root2QL.lo 1) : ℝ) ≤ (qrToQ a4 : ℝ) ∧ (qrToQ b4 : ℝ) ≤ (qrToQ (root2QL.hi
       1) : ℝ))
     {x : Fin 6 → ℝ}
     (hx0 : (qrToQ a1 : ℝ) ≤ x 0 ∧ x 0 ≤ (qrToQ b1 : ℝ))
@@ -279,24 +279,24 @@ theorem master_RM1_Q_L {cB cA cBb cC a1 b1 a4 b4 : QR}
     (hx4 : (qrToQ wLoQR : ℝ) ≤ x 4 ∧ x 4 ≤ (qrToQ wHiQR : ℝ))
     (hx5 : (qrToQ wLoQR : ℝ) ≤ x 5 ∧ x 5 ≤ (qrToQ wHiQR : ℝ)) :
     0 < oxGenFCfg ⟨false, false, vec6 true true true true true true, cB, cA, cBb, cC⟩ x :=
-  master_d2_regime_close false true true root_QH_L_merged_d2_lo root2_Q_L
-    cdLo_Q_L cdHi_Q_L pLo_RM1_Q_L pHi_RM1_Q_L cfg_QH_L_merged_d2_lo cfg_QH_L_merged_d2_hi
-    (rootB_of_d2 rfl Kepler.Nli.OxCompact.Masters.Shards.Wing_QH_L_merged_d2_lo_Tree.hrootB)
+  master_d2_regime_close false true true rootQHLMergedD2Lo root2QL
+    cdLoQL cdHiQL pLoRM1QL pHiRM1QL cfgQHLMergedD2Lo cfgQHLMergedD2Hi
+    (rootB_of_d2 rfl Kepler.Nli.OxCompact.Masters.Shards.WingQHLMergedD2LoTree.hrootB)
     ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩ rfl rfl rfl rfl
-    (by dsimp [cfg_QH_L_merged_d2_lo, cdLo_Q_L]; simp only [qrToQ_eq_div]; norm_num)
-    (by dsimp [cfg_QH_L_merged_d2_hi, cdHi_Q_L]; simp only [qrToQ_eq_div]; norm_num)
+    (by dsimp [cfgQHLMergedD2Lo, cdLoQL]; simp only [qrToQ_eq_div]; norm_num)
+    (by dsimp [cfgQHLMergedD2Hi, cdHiQL]; simp only [qrToQ_eq_div]; norm_num)
     ⟨rfl, rfl,
-      by dsimp [root_QH_L_merged_d2_lo, root2_Q_L, vec6, vec2]; simp only [qrToQ_eq_div]; norm_num,
-      by dsimp [root_QH_L_merged_d2_lo, root2_Q_L, vec6, vec2]; simp only [qrToQ_eq_div]; norm_num⟩
+      by dsimp [rootQHLMergedD2Lo, root2QL, vec6, vec2]; simp only [qrToQ_eq_div]; norm_num,
+      by dsimp [rootQHLMergedD2Lo, root2QL, vec6, vec2]; simp only [qrToQ_eq_div]; norm_num⟩
     d2_QH_L_lo d2_QH_L_hi m2d_Q_L_lo_reuse m2d_RM1_Q_L_hi
     hbern hsub1 hsub4 hx0 hx1 hx2 hx3 hx4 hx5
 
 theorem master_RM1_Q_H {cB cA cBb cC a1 b1 a4 b4 : QR}
-    (hbern : checkSlice7Corners cdLo_Q_H cdHi_Q_H pLo_RM1_Q_H pHi_RM1_Q_H false cB cA cBb cC a1 b1
+    (hbern : checkSlice7Corners cdLoQH cdHiQH pLoRM1QH pHiRM1QH false cB cA cBb cC a1 b1
       a4 b4 = true)
-    (hsub1 : (qrToQ (root2_Q_H.lo 0) : ℝ) ≤ (qrToQ a1 : ℝ) ∧ (qrToQ b1 : ℝ) ≤ (qrToQ (root2_Q_H.hi
+    (hsub1 : (qrToQ (root2QH.lo 0) : ℝ) ≤ (qrToQ a1 : ℝ) ∧ (qrToQ b1 : ℝ) ≤ (qrToQ (root2QH.hi
       0) : ℝ))
-    (hsub4 : (qrToQ (root2_Q_H.lo 1) : ℝ) ≤ (qrToQ a4 : ℝ) ∧ (qrToQ b4 : ℝ) ≤ (qrToQ (root2_Q_H.hi
+    (hsub4 : (qrToQ (root2QH.lo 1) : ℝ) ≤ (qrToQ a4 : ℝ) ∧ (qrToQ b4 : ℝ) ≤ (qrToQ (root2QH.hi
       1) : ℝ))
     {x : Fin 6 → ℝ}
     (hx0 : (qrToQ a1 : ℝ) ≤ x 0 ∧ x 0 ≤ (qrToQ b1 : ℝ))
@@ -306,15 +306,15 @@ theorem master_RM1_Q_H {cB cA cBb cC a1 b1 a4 b4 : QR}
     (hx4 : (qrToQ wLoQR : ℝ) ≤ x 4 ∧ x 4 ≤ (qrToQ wHiQR : ℝ))
     (hx5 : (qrToQ wLoQR : ℝ) ≤ x 5 ∧ x 5 ≤ (qrToQ wHiQR : ℝ)) :
     0 < oxGenFCfg ⟨false, false, vec6 false true true true true true, cB, cA, cBb, cC⟩ x :=
-  master_d2_regime_close false false true root_QH_H_merged_d2_lo root2_Q_H
-    cdLo_Q_H cdHi_Q_H pLo_RM1_Q_H pHi_RM1_Q_H cfg_QH_H_merged_d2_lo cfg_QH_H_merged_d2_hi
-    (rootB_of_d2 rfl Kepler.Nli.OxCompact.Masters.Shards.Wing_QH_H_merged_d2_lo_Tree.hrootB)
+  master_d2_regime_close false false true rootQHHMergedD2Lo root2QH
+    cdLoQH cdHiQH pLoRM1QH pHiRM1QH cfgQHHMergedD2Lo cfgQHHMergedD2Hi
+    (rootB_of_d2 rfl Kepler.Nli.OxCompact.Masters.Shards.WingQHHMergedD2LoTree.hrootB)
     ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩ rfl rfl rfl rfl
-    (by dsimp [cfg_QH_H_merged_d2_lo, cdLo_Q_H]; simp only [qrToQ_eq_div]; norm_num)
-    (by dsimp [cfg_QH_H_merged_d2_hi, cdHi_Q_H]; simp only [qrToQ_eq_div]; norm_num)
+    (by dsimp [cfgQHHMergedD2Lo, cdLoQH]; simp only [qrToQ_eq_div]; norm_num)
+    (by dsimp [cfgQHHMergedD2Hi, cdHiQH]; simp only [qrToQ_eq_div]; norm_num)
     ⟨rfl, rfl,
-      by dsimp [root_QH_H_merged_d2_lo, root2_Q_H, vec6, vec2]; simp only [qrToQ_eq_div]; norm_num,
-      by dsimp [root_QH_H_merged_d2_lo, root2_Q_H, vec6, vec2]; simp only [qrToQ_eq_div]; norm_num⟩
+      by dsimp [rootQHHMergedD2Lo, root2QH, vec6, vec2]; simp only [qrToQ_eq_div]; norm_num,
+      by dsimp [rootQHHMergedD2Lo, root2QH, vec6, vec2]; simp only [qrToQ_eq_div]; norm_num⟩
     d2_QH_H_lo d2_QH_H_hi m2d_Q_H_lo_reuse m2d_RM1_Q_H_hi
     hbern hsub1 hsub4 hx0 hx1 hx2 hx3 hx4 hx5
 
@@ -327,9 +327,9 @@ private theorem rm1_wing_mem {y : ℝ} (hl : (2 : ℝ) ≤ y) (hh : y ≤ 2 * hm
 
 private theorem rm1_close_Q_box (cB cC : QR) (rB rC : ℝ)
     (hB : (qrToQ cB : ℝ) = rB) (hC : (qrToQ cC : ℝ) = rC)
-    (hbernL : checkSlice7Corners cdLo_Q_L cdHi_Q_L pLo_RM1_Q_L pHi_RM1_Q_L false cB dZero dZero cC
+    (hbernL : checkSlice7Corners cdLoQL cdHiQL pLoRM1QL pHiRM1QL false cB dZero dZero cC
       ⟨4927, 1999⟩ ⟨63, 24⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ = true)
-    (hbernH : checkSlice7Corners cdLo_Q_H cdHi_Q_H pLo_RM1_Q_H pHi_RM1_Q_H false cB dZero dZero cC
+    (hbernH : checkSlice7Corners cdLoQH cdHiQH pLoRM1QH pHiRM1QH false cB dZero dZero cC
       ⟨63, 24⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨15397, 6249⟩ = true)
     {y1 y2 y3 y4 y5 y6 : ℝ}
     (h1l : 2 * hminus ≤ y1) (h1h : y1 ≤ 2 * hplus)
@@ -359,13 +359,13 @@ private theorem rm1_close_Q_box (cB cC : QR) (rB rC : ℝ)
     exact h
   by_cases hy1 : y1 ≤ (2.52 : ℝ)
   · refine hpos true (master_RM1_Q_L hbernL
-      (by dsimp [root2_Q_L, vec2]; simp only [qrToQ_eq_div]; constructor <;> norm_num)
-      (by dsimp [root2_Q_L, vec2]; simp only [qrToQ_eq_div]; constructor <;> norm_num)
+      (by dsimp [root2QL, vec2]; simp only [qrToQ_eq_div]; constructor <;> norm_num)
+      (by dsimp [root2QL, vec2]; simp only [qrToQ_eq_div]; constructor <;> norm_num)
       (by simp only [vec6, qrToQ_eq_div]; constructor <;> linarith [hmn.1])
       hx1_w hx2_w (by simpa [vec6, wLoQR, wHiQR] using hx3_w) hx4_w hx5_w)
   · refine hpos false (master_RM1_Q_H hbernH
-      (by dsimp [root2_Q_H, vec2]; simp only [qrToQ_eq_div]; constructor <;> norm_num)
-      (by dsimp [root2_Q_H, vec2]; simp only [qrToQ_eq_div]; constructor <;> norm_num)
+      (by dsimp [root2QH, vec2]; simp only [qrToQ_eq_div]; constructor <;> norm_num)
+      (by dsimp [root2QH, vec2]; simp only [qrToQ_eq_div]; constructor <;> norm_num)
       (by simp only [vec6, qrToQ_eq_div]; constructor <;> linarith [hp])
       hx1_w hx2_w (by simpa [vec6, wLoQR, wHiQR] using hx3_w) hx4_w hx5_w)
 
@@ -442,7 +442,7 @@ private theorem checkSliceNon0Corners_sound {cdLo cdHi : QR} {pLo pHi : Fin 7 �
 /-! ## 5. All 6 Verbatim `Nli.lean` Theorems (`RM1`) -/
 
 /-- RM1 #2: verbatim `nliRestBIXPCGW9455898160 : bank_BIXPCGW9455898160`. -/
-theorem nliRestBIXPCGW9455898160_proved : bank_BIXPCGW9455898160 := by
+theorem nliRestBIXPCGW9455898160_proved : bankBIXPCGW9455898160 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have h := rm1_close_Q_box dZero ⟨569, 99999⟩ 0 0.00569
     qrToQ_dZero (by rw [qrToQ_eq_div]; norm_num)
@@ -450,7 +450,7 @@ theorem nliRestBIXPCGW9455898160_proved : bank_BIXPCGW9455898160 := by
   linarith
 
 /-- RM1 #3: verbatim `nliRestQITNPEA6206775865 : bank_QITNPEA6206775865`. -/
-theorem nliRestQITNPEA6206775865_proved : bank_QITNPEA6206775865 := by
+theorem nliRestQITNPEA6206775865_proved : bankQITNPEA6206775865 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have h := rm1_close_Q_box ⟨(-609451 : Int), 99999999⟩ ⟨142852, 9999999⟩
     (-0.00609451) 0.0142852
@@ -459,7 +459,7 @@ theorem nliRestQITNPEA6206775865_proved : bank_QITNPEA6206775865 := by
   linarith
 
 /-- RM1 #4: verbatim `nliRestQITNPEA5653753305 : bank_QITNPEA5653753305`. -/
-theorem nliRestQITNPEA5653753305_proved : bank_QITNPEA5653753305 := by
+theorem nliRestQITNPEA5653753305_proved : bankQITNPEA5653753305 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have h := rm1_close_Q_box ⟨(-42 : Int), 999⟩ ⟨659, 9999⟩
     (-0.042) 0.0659
@@ -468,16 +468,16 @@ theorem nliRestQITNPEA5653753305_proved : bank_QITNPEA5653753305 := by
   linarith
 
 /-- RM1 #5: verbatim `nliRestZTGIJCF4_0_0_0_0 : bank_ZTGIJCF4_0_0_0_0`. -/
-theorem nliRestZTGIJCF4_0_0_0_0_proved : bank_ZTGIJCF4_0_0_0_0 := by
+theorem nliRestZTGIJCF4_0_0_0_0_proved : bankZTGIJCF4At0At0At0At0 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have h3l' : 2 ≤ y3 := by simpa [bank_ZTGIJCF4lo] using h3l
-  have h3h' : y3 ≤ 2 * hminus := by simpa [bank_ZTGIJCF4hi] using h3h
-  have h4l' : 2 ≤ y4 := by simpa [bank_ZTGIJCF4lo] using h4l
-  have h4h' : y4 ≤ 2 * hminus := by simpa [bank_ZTGIJCF4hi] using h4h
-  have h5l' : 2 ≤ y5 := by simpa [bank_ZTGIJCF4lo] using h5l
-  have h5h' : y5 ≤ 2 * hminus := by simpa [bank_ZTGIJCF4hi] using h5h
-  have h6l' : 2 ≤ y6 := by simpa [bank_ZTGIJCF4lo] using h6l
-  have h6h' : y6 ≤ 2 * hminus := by simpa [bank_ZTGIJCF4hi] using h6h
+  have h3l' : 2 ≤ y3 := by simpa [bankZTGIJCF4lo] using h3l
+  have h3h' : y3 ≤ 2 * hminus := by simpa [bankZTGIJCF4hi] using h3h
+  have h4l' : 2 ≤ y4 := by simpa [bankZTGIJCF4lo] using h4l
+  have h4h' : y4 ≤ 2 * hminus := by simpa [bankZTGIJCF4hi] using h4h
+  have h5l' : 2 ≤ y5 := by simpa [bankZTGIJCF4lo] using h5l
+  have h5h' : y5 ≤ 2 * hminus := by simpa [bankZTGIJCF4hi] using h5h
+  have h6l' : 2 ≤ y6 := by simpa [bankZTGIJCF4lo] using h6l
+  have h6h' : y6 ≤ 2 * hminus := by simpa [bankZTGIJCF4hi] using h6h
   left
   have h := rm1_close_Q_box ⟨445813, 9999999⟩ ⟨(-560305 : Int), 9999999⟩
     0.0445813 (-0.0560305)
@@ -558,28 +558,28 @@ private theorem rm1_3848_branch_L (y1 y2 y3 y4 y5 y6 : ℝ)
   have hmn := Kepler.NliBanks17.nb17_two_hminus_bounds
   let cfg : OxDebtCfg := ⟨false, false, vec6 true true true true true true, cB38, dZero, dZero,
     cC38⟩
-  have hrootB : checkDerivRootB cfg root_QH_L_merged_d2_lo = true :=
-    rootB_of_d2 rfl Kepler.Nli.OxCompact.Masters.Shards.Wing_QH_L_merged_d2_lo_Tree.hrootB
-  have hd2 : ∀ x, (tBox root_QH_L_merged_d2_lo).mem x → 0 < oxD2WingTarget cfg x := by
+  have hrootB : checkDerivRootB cfg rootQHLMergedD2Lo = true :=
+    rootB_of_d2 rfl Kepler.Nli.OxCompact.Masters.Shards.WingQHLMergedD2LoTree.hrootB
+  have hd2 : ∀ x, (tBox rootQHLMergedD2Lo).mem x → 0 < oxD2WingTarget cfg x := by
     intro x hx
-    exact oxD2WingTarget_pos_of_endpoints (cfgLo := cfg_QH_L_merged_d2_lo) (cfgHi :=
-      cfg_QH_L_merged_d2_hi)
+    exact oxD2WingTarget_pos_of_endpoints (cfgLo := cfgQHLMergedD2Lo) (cfgHi :=
+      cfgQHLMergedD2Hi)
       rfl rfl rfl rfl
-      (by dsimp [cfg_QH_L_merged_d2_lo, cfg, cB38]; simp only [qrVal_eq_div]; norm_num)
-      (by dsimp [cfg_QH_L_merged_d2_hi, cfg, cB38]; simp only [qrVal_eq_div]; norm_num)
+      (by dsimp [cfgQHLMergedD2Lo, cfg, cB38]; simp only [qrVal_eq_div]; norm_num)
+      (by dsimp [cfgQHLMergedD2Hi, cfg, cB38]; simp only [qrVal_eq_div]; norm_num)
       (d2_QH_L_lo x hx) (d2_QH_L_hi x hx)
   have hwing := fun {y : ℝ} (hl : 2 ≤ y) (hh : y ≤ 2 * hminus) => rm1_wing_mem hl hh
-  have hmem : (tBox root_QH_L_merged_d2_lo).mem (vec6 y1 y2 y3 y4 y5 y6) := by
+  have hmem : (tBox rootQHLMergedD2Lo).mem (vec6 y1 y2 y3 y4 y5 y6) := by
     intro i; fin_cases i
-    · change (qrToQ (root_QH_L_merged_d2_lo.lo 0) : ℝ) ≤ y1 ∧ y1 ≤ (qrToQ (root_QH_L_merged_d2_lo.hi
+    · change (qrToQ (rootQHLMergedD2Lo.lo 0) : ℝ) ≤ y1 ∧ y1 ≤ (qrToQ (rootQHLMergedD2Lo.hi
       0) : ℝ)
-      dsimp [root_QH_L_merged_d2_lo, vec6]; simp only [qrToQ_eq_div]; constructor <;> linarith
+      dsimp [rootQHLMergedD2Lo, vec6]; simp only [qrToQ_eq_div]; constructor <;> linarith
         [hmn.1]
     · exact hwing h2l h2h
     · exact hwing h3l h3h
-    · change (qrToQ (root_QH_L_merged_d2_lo.lo 3) : ℝ) ≤ y4 ∧ y4 ≤ (qrToQ (root_QH_L_merged_d2_lo.hi
+    · change (qrToQ (rootQHLMergedD2Lo.lo 3) : ℝ) ≤ y4 ∧ y4 ≤ (qrToQ (rootQHLMergedD2Lo.hi
       3) : ℝ)
-      dsimp [root_QH_L_merged_d2_lo, vec6]; simp only [qrToQ_eq_div]; constructor <;> linarith
+      dsimp [rootQHLMergedD2Lo, vec6]; simp only [qrToQ_eq_div]; constructor <;> linarith
         [hmn.2]
     · exact hwing h5l h5h
     · exact hwing h6l h6h
@@ -587,17 +587,17 @@ private theorem rm1_3848_branch_L (y1 y2 y3 y4 y5 y6 : ℝ)
     intro k
     by_cases hk0 : k = 0
     · subst hk0
-      have hc0 := oxCorner2D_gt_poly_analytic56 cfg_3848_Q_L_0 root2_Q_L
-        Kepler.Nli.Masters.Shards.RM1_M2D_Tree.batches_3848_QL
-        Kepler.Nli.Masters.Shards.RM1_M2D_Tree.tree_3848_QL
-        Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hroot_3848_QL
-        Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hbatches_3848_QL
-        Kepler.Nli.Masters.Shards.RM1_M2D_Tree.htree_3848_QL y1 y4
-        (by dsimp [root2_Q_L, vec2]; rw [qrVal_eq_div]; linarith [hmn.1])
-        (by dsimp [root2_Q_L, vec2]; rw [qrVal_eq_div]; linarith)
-        (by dsimp [root2_Q_L, vec2]; rw [qrVal_eq_div]; linarith)
-        (by dsimp [root2_Q_L, vec2]; rw [qrVal_eq_div]; linarith [hmn.2])
-      dsimp only [oxGenFCfg, cornerOxCfg, oxGenF, evalPoly2D, cfg_3848_Q_L_0, poly_3848_0,
+      have hc0 := oxCorner2D_gt_poly_analytic56 cfg3848QL0 root2QL
+        Kepler.Nli.Masters.Shards.RM1M2DTree.batches3848QL
+        Kepler.Nli.Masters.Shards.RM1M2DTree.tree3848QL
+        Kepler.Nli.Masters.Shards.RM1M2DTree.hroot_3848_QL
+        Kepler.Nli.Masters.Shards.RM1M2DTree.hbatches_3848_QL
+        Kepler.Nli.Masters.Shards.RM1M2DTree.htree_3848_QL y1 y4
+        (by dsimp [root2QL, vec2]; rw [qrVal_eq_div]; linarith [hmn.1])
+        (by dsimp [root2QL, vec2]; rw [qrVal_eq_div]; linarith)
+        (by dsimp [root2QL, vec2]; rw [qrVal_eq_div]; linarith)
+        (by dsimp [root2QL, vec2]; rw [qrVal_eq_div]; linarith [hmn.2])
+      dsimp only [oxGenFCfg, cornerOxCfg, oxGenF, evalPoly2D, cfg3848QL0, poly3848At0,
         cfg, cornerVec6, cornerWingsQR] at hc0 ⊢
       simp only [vec6, Bool.false_eq_true, ↓reduceIte, one_mul, zero_mul, add_zero, dZero,
         Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero, cB38, cC38, qrVal_eq_div]
@@ -609,25 +609,25 @@ private theorem rm1_3848_branch_L (y1 y2 y3 y4 y5 y6 : ℝ)
         (by rw [qrToQ_eq_div]; linarith [hmn.1]) (by rw [qrToQ_eq_div]; linarith)
         (by rw [qrToQ_eq_div]; linarith) (by rw [qrToQ_eq_div]; linarith [hmn.2])
       have h1 := m2d_Q_L_lo_reuse k y1 y4
-        (by dsimp [root2_Q_L, vec2]; rw [qrToQ_eq_div]; linarith [hmn.1])
-        (by dsimp [root2_Q_L, vec2]; rw [qrToQ_eq_div]; linarith)
-        (by dsimp [root2_Q_L, vec2]; rw [qrToQ_eq_div]; linarith)
-        (by dsimp [root2_Q_L, vec2]; rw [qrToQ_eq_div]; linarith [hmn.2])
+        (by dsimp [root2QL, vec2]; rw [qrToQ_eq_div]; linarith [hmn.1])
+        (by dsimp [root2QL, vec2]; rw [qrToQ_eq_div]; linarith)
+        (by dsimp [root2QL, vec2]; rw [qrToQ_eq_div]; linarith)
+        (by dsimp [root2QL, vec2]; rw [qrToQ_eq_div]; linarith [hmn.2])
       have h2 := m2d_RM1_Q_L_hi k y1 y4
-        (by dsimp [root2_Q_L, vec2]; rw [qrToQ_eq_div]; linarith [hmn.1])
-        (by dsimp [root2_Q_L, vec2]; rw [qrToQ_eq_div]; linarith)
-        (by dsimp [root2_Q_L, vec2]; rw [qrToQ_eq_div]; linarith)
-        (by dsimp [root2_Q_L, vec2]; rw [qrToQ_eq_div]; linarith [hmn.2])
-      have hpLo_eq : pLo_RM1_Q_L k = pLo_Q_L k := by
+        (by dsimp [root2QL, vec2]; rw [qrToQ_eq_div]; linarith [hmn.1])
+        (by dsimp [root2QL, vec2]; rw [qrToQ_eq_div]; linarith)
+        (by dsimp [root2QL, vec2]; rw [qrToQ_eq_div]; linarith)
+        (by dsimp [root2QL, vec2]; rw [qrToQ_eq_div]; linarith [hmn.2])
+      have hpLo_eq : pLoRM1QL k = pLoQL k := by
         fin_cases k <;> first | exact absurd rfl hk0 | rfl
       rw [hpLo_eq] at h1
-      have hp_eq : pHi_RM1_Q_L k = pHi_Q_L k := by
+      have hp_eq : pHiRM1QL k = pHiQL k := by
         fin_cases k <;> first | exact absurd rfl hk0 | rfl
       rw [hp_eq] at h2
       simp only [Bool.false_eq_true, ↓reduceIte, qrToQ_dZero, zero_mul, add_zero] at hb
-      exact rm1_3848_non0_pt true cdLo_Q_L cdHi_Q_L pLo_Q_L pHi_Q_L k y1 y4 t ht0 ht1 hB_eq hb h1 h2
+      exact rm1_3848_non0_pt true cdLoQL cdHiQL pLoQL pHiQL k y1 y4 t ht0 ht1 hB_eq hb h1 h2
   exact rm1_3848_fin y1 y2 y3 y4 y5 y6 true (ox_wing_collapse_7corners_pt_d2 cfg
-    root_QH_L_merged_d2_lo hrootB rfl
+    rootQHLMergedD2Lo hrootB rfl
     ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩ hd2 hmem hcor)
 
 private theorem rm1_3848_branch_H (y1 y2 y3 y4 y5 y6 : ℝ)
@@ -640,27 +640,27 @@ private theorem rm1_3848_branch_H (y1 y2 y3 y4 y5 y6 : ℝ)
   have hp : hplus = (1.3254 : ℝ) := rfl
   let cfg : OxDebtCfg := ⟨false, false, vec6 false true true true true true, cB38, dZero, dZero,
     cC38⟩
-  have hrootB : checkDerivRootB cfg root_QH_H_merged_d2_lo = true :=
-    rootB_of_d2 rfl Kepler.Nli.OxCompact.Masters.Shards.Wing_QH_H_merged_d2_lo_Tree.hrootB
-  have hd2 : ∀ x, (tBox root_QH_H_merged_d2_lo).mem x → 0 < oxD2WingTarget cfg x := by
+  have hrootB : checkDerivRootB cfg rootQHHMergedD2Lo = true :=
+    rootB_of_d2 rfl Kepler.Nli.OxCompact.Masters.Shards.WingQHHMergedD2LoTree.hrootB
+  have hd2 : ∀ x, (tBox rootQHHMergedD2Lo).mem x → 0 < oxD2WingTarget cfg x := by
     intro x hx
-    exact oxD2WingTarget_pos_of_endpoints (cfgLo := cfg_QH_H_merged_d2_lo) (cfgHi :=
-      cfg_QH_H_merged_d2_hi)
+    exact oxD2WingTarget_pos_of_endpoints (cfgLo := cfgQHHMergedD2Lo) (cfgHi :=
+      cfgQHHMergedD2Hi)
       rfl rfl rfl rfl
-      (by dsimp [cfg_QH_H_merged_d2_lo, cfg, cB38]; simp only [qrVal_eq_div]; norm_num)
-      (by dsimp [cfg_QH_H_merged_d2_hi, cfg, cB38]; simp only [qrVal_eq_div]; norm_num)
+      (by dsimp [cfgQHHMergedD2Lo, cfg, cB38]; simp only [qrVal_eq_div]; norm_num)
+      (by dsimp [cfgQHHMergedD2Hi, cfg, cB38]; simp only [qrVal_eq_div]; norm_num)
       (d2_QH_H_lo x hx) (d2_QH_H_hi x hx)
   have hwing := fun {y : ℝ} (hl : 2 ≤ y) (hh : y ≤ 2 * hminus) => rm1_wing_mem hl hh
-  have hmem : (tBox root_QH_H_merged_d2_lo).mem (vec6 y1 y2 y3 y4 y5 y6) := by
+  have hmem : (tBox rootQHHMergedD2Lo).mem (vec6 y1 y2 y3 y4 y5 y6) := by
     intro i; fin_cases i
-    · change (qrToQ (root_QH_H_merged_d2_lo.lo 0) : ℝ) ≤ y1 ∧ y1 ≤ (qrToQ (root_QH_H_merged_d2_lo.hi
+    · change (qrToQ (rootQHHMergedD2Lo.lo 0) : ℝ) ≤ y1 ∧ y1 ≤ (qrToQ (rootQHHMergedD2Lo.hi
       0) : ℝ)
-      dsimp [root_QH_H_merged_d2_lo, vec6]; simp only [qrToQ_eq_div]; constructor <;> linarith [hp]
+      dsimp [rootQHHMergedD2Lo, vec6]; simp only [qrToQ_eq_div]; constructor <;> linarith [hp]
     · exact hwing h2l h2h
     · exact hwing h3l h3h
-    · change (qrToQ (root_QH_H_merged_d2_lo.lo 3) : ℝ) ≤ y4 ∧ y4 ≤ (qrToQ (root_QH_H_merged_d2_lo.hi
+    · change (qrToQ (rootQHHMergedD2Lo.lo 3) : ℝ) ≤ y4 ∧ y4 ≤ (qrToQ (rootQHHMergedD2Lo.hi
       3) : ℝ)
-      dsimp [root_QH_H_merged_d2_lo, vec6]; simp only [qrToQ_eq_div]; constructor <;> linarith
+      dsimp [rootQHHMergedD2Lo, vec6]; simp only [qrToQ_eq_div]; constructor <;> linarith
         [hmn.2]
     · exact hwing h5l h5h
     · exact hwing h6l h6h
@@ -668,17 +668,17 @@ private theorem rm1_3848_branch_H (y1 y2 y3 y4 y5 y6 : ℝ)
     intro k
     by_cases hk0 : k = 0
     · subst hk0
-      have hc0 := oxCorner2D_gt_poly_analytic56 cfg_3848_Q_H_0 root2_Q_H
-        Kepler.Nli.Masters.Shards.RM1_M2D_Tree.batches_3848_QH
-        Kepler.Nli.Masters.Shards.RM1_M2D_Tree.tree_3848_QH
-        Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hroot_3848_QH
-        Kepler.Nli.Masters.Shards.RM1_M2D_Tree.hbatches_3848_QH
-        Kepler.Nli.Masters.Shards.RM1_M2D_Tree.htree_3848_QH y1 y4
-        (by dsimp [root2_Q_H, vec2]; rw [qrVal_eq_div]; linarith)
-        (by dsimp [root2_Q_H, vec2]; rw [qrVal_eq_div]; linarith [hp])
-        (by dsimp [root2_Q_H, vec2]; rw [qrVal_eq_div]; linarith)
-        (by dsimp [root2_Q_H, vec2]; rw [qrVal_eq_div]; linarith [hmn.2])
-      dsimp only [oxGenFCfg, cornerOxCfg, oxGenF, evalPoly2D, cfg_3848_Q_H_0, poly_3848_0,
+      have hc0 := oxCorner2D_gt_poly_analytic56 cfg3848QH0 root2QH
+        Kepler.Nli.Masters.Shards.RM1M2DTree.batches3848QH
+        Kepler.Nli.Masters.Shards.RM1M2DTree.tree3848QH
+        Kepler.Nli.Masters.Shards.RM1M2DTree.hroot_3848_QH
+        Kepler.Nli.Masters.Shards.RM1M2DTree.hbatches_3848_QH
+        Kepler.Nli.Masters.Shards.RM1M2DTree.htree_3848_QH y1 y4
+        (by dsimp [root2QH, vec2]; rw [qrVal_eq_div]; linarith)
+        (by dsimp [root2QH, vec2]; rw [qrVal_eq_div]; linarith [hp])
+        (by dsimp [root2QH, vec2]; rw [qrVal_eq_div]; linarith)
+        (by dsimp [root2QH, vec2]; rw [qrVal_eq_div]; linarith [hmn.2])
+      dsimp only [oxGenFCfg, cornerOxCfg, oxGenF, evalPoly2D, cfg3848QH0, poly3848At0,
         cfg, cornerVec6, cornerWingsQR] at hc0 ⊢
       simp only [vec6, Bool.false_eq_true, ↓reduceIte, one_mul, zero_mul, add_zero, dZero,
         Int.cast_zero, Nat.cast_zero, zero_add, zero_div, Rat.cast_zero, cB38, cC38, qrVal_eq_div]
@@ -690,32 +690,32 @@ private theorem rm1_3848_branch_H (y1 y2 y3 y4 y5 y6 : ℝ)
         (by rw [qrToQ_eq_div]; linarith) (by rw [qrToQ_eq_div]; linarith [hp])
         (by rw [qrToQ_eq_div]; linarith) (by rw [qrToQ_eq_div]; linarith [hmn.2])
       have h1 := m2d_Q_H_lo_reuse k y1 y4
-        (by dsimp [root2_Q_H, vec2]; rw [qrToQ_eq_div]; linarith)
-        (by dsimp [root2_Q_H, vec2]; rw [qrToQ_eq_div]; linarith [hp])
-        (by dsimp [root2_Q_H, vec2]; rw [qrToQ_eq_div]; linarith)
-        (by dsimp [root2_Q_H, vec2]; rw [qrToQ_eq_div]; linarith [hmn.2])
+        (by dsimp [root2QH, vec2]; rw [qrToQ_eq_div]; linarith)
+        (by dsimp [root2QH, vec2]; rw [qrToQ_eq_div]; linarith [hp])
+        (by dsimp [root2QH, vec2]; rw [qrToQ_eq_div]; linarith)
+        (by dsimp [root2QH, vec2]; rw [qrToQ_eq_div]; linarith [hmn.2])
       have h2 := m2d_RM1_Q_H_hi k y1 y4
-        (by dsimp [root2_Q_H, vec2]; rw [qrToQ_eq_div]; linarith)
-        (by dsimp [root2_Q_H, vec2]; rw [qrToQ_eq_div]; linarith [hp])
-        (by dsimp [root2_Q_H, vec2]; rw [qrToQ_eq_div]; linarith)
-        (by dsimp [root2_Q_H, vec2]; rw [qrToQ_eq_div]; linarith [hmn.2])
-      have hpLo_eq : pLo_RM1_Q_H k = pLo_Q_H k := by
+        (by dsimp [root2QH, vec2]; rw [qrToQ_eq_div]; linarith)
+        (by dsimp [root2QH, vec2]; rw [qrToQ_eq_div]; linarith [hp])
+        (by dsimp [root2QH, vec2]; rw [qrToQ_eq_div]; linarith)
+        (by dsimp [root2QH, vec2]; rw [qrToQ_eq_div]; linarith [hmn.2])
+      have hpLo_eq : pLoRM1QH k = pLoQH k := by
         fin_cases k <;> first | exact absurd rfl hk0 | rfl
       rw [hpLo_eq] at h1
-      have hp_eq : pHi_RM1_Q_H k = pHi_Q_H k := by
+      have hp_eq : pHiRM1QH k = pHiQH k := by
         fin_cases k <;> first | exact absurd rfl hk0 | rfl
       rw [hp_eq] at h2
       simp only [Bool.false_eq_true, ↓reduceIte, qrToQ_dZero, zero_mul, add_zero] at hb
-      exact rm1_3848_non0_pt false cdLo_Q_H cdHi_Q_H pLo_Q_H pHi_Q_H k y1 y4 t ht0 ht1 hB_eq hb h1
+      exact rm1_3848_non0_pt false cdLoQH cdHiQH pLoQH pHiQH k y1 y4 t ht0 ht1 hB_eq hb h1
         h2
   exact rm1_3848_fin y1 y2 y3 y4 y5 y6 false (ox_wing_collapse_7corners_pt_d2 cfg
-    root_QH_H_merged_d2_lo hrootB rfl
+    rootQHHMergedD2Lo hrootB rfl
     ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩ hd2 hmem hcor)
 
 /-- RM1 #6: verbatim `nliRestQITNPEA3848804089 : bank_QITNPEA3848804089`
 (reuses Pilot 1 `QH_L + QH_H` wing concavity + 6 non-`c0` corners + 25 2D `PJet 2` leaves at
 `c0_0000`). -/
-theorem nliRestQITNPEA3848804089_proved : bank_QITNPEA3848804089 := by
+theorem nliRestQITNPEA3848804089_proved : bankQITNPEA3848804089 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   by_cases hy1 : y1 ≤ (2.52 : ℝ)
   · exact rm1_3848_branch_L y1 y2 y3 y4 y5 y6 h1l hy1 h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h

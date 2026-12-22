@@ -134,7 +134,7 @@ private theorem std4_cut_bound {a b c d : V3}
 /-! ## 2. Theorem 1: `JEJTVGB_std3_concl` (3-gon) -/
 
 /-- Direct proof of `JEJTVGB_std3_concl` (`LocalAuto1.lean:473`). -/
-theorem JEJTVGB_std3_concl_proved : JEJTVGB_std3_concl := by
+theorem JEJTVGB_std3_concl_proved : JEJTVGBStd3Concl := by
   intro v1 v2 v3 h1l h2l h3l h1h h2h h3h h12l h13l h23l h12h h13h h23h
   rw [two_mul_h0_eq] at h1h h2h h3h h12h h13h h23h
   have hv1 : v1 ≠ 0 := ne_zero_of_norm_ge_two h1l
@@ -206,7 +206,7 @@ private theorem card4_setup {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)
     hb v0 (by simp), hb v1 (by simp), hb v2 (by simp), hb v3 (by simp), hc0, hc1, hc2, hc3, htau⟩
 
 /-- Direct proof of `JEJTVGB_quad_diag_concl` (`LocalAuto1.lean:515`). -/
-theorem JEJTVGB_quad_diag_concl_proved : JEJTVGB_quad_diag_concl := by
+theorem JEJTVGB_quad_diag_concl_proved : JEJTVGBQuadDiagConcl := by
   intro V E FF hclf _hpack hV hcard hnonedge hedge
   obtain ⟨v0, v1, v2, v3, _, hne02, hne03, _, hne13, _, hVeq, ⟨he01, he12, he23, he30⟩,
     ⟨hne_e02, hne_e13⟩, ⟨h01, h12, h23, h30⟩, hn0, hn1, hn2, hn3, hc0, hc1, hc2, hc3, htau⟩ :=
@@ -372,7 +372,7 @@ private theorem quad_pro_rot_case {vp wp a b c d : V3} {E : Set (Set V3)}
     hcd hda hc_a hc_b hc_c hc_d
 
 /-- Direct proof of `JEJTVGB_quad_pro_concl` (`LocalAuto1.lean:502`). -/
-theorem JEJTVGB_quad_pro_concl_proved : JEJTVGB_quad_pro_concl := by
+theorem JEJTVGB_quad_pro_concl_proved : JEJTVGBQuadProConcl := by
   intro V E FF hclf _hpack hV hcard hnonedge ⟨vp, wp, hother, hpe, hplo, hphi⟩
   obtain ⟨v0, v1, v2, v3, hne01, hne02, hne03, hne12, hne13, hne23, hVeq,
     ⟨he01, he12, he23, he30⟩, ⟨hne_e02, hne_e13⟩, ⟨h01, h12, h23, h30⟩,

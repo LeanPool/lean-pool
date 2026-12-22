@@ -392,7 +392,7 @@ structure J3Pre where
    s012, s012, siDblK (siAddK p.by0 p.by1)⟩
 
 /-- Construct the determinant partial-derivative jet for slot 0 on a 3-coordinate face. -/
-@[inline] def mkJ3D4_0 (p : J3Pre) : J3 :=
+@[inline] def mkJ3D4At0 (p : J3Pre) : J3 :=
   ⟨p.dx3c,
    siDblK (siMul56K p.c0 (siSubK (siSubK (siAddK (siAddK p.cx1 p.cx2) (siAddK p.cx4 p.cx5)) (siDblK p.cx0)) (siDblK p.cx3))),
    siDblK (siMul56K p.c1 (siAddK (siSubK p.cx0 p.cx2) p.cx4)),
@@ -521,7 +521,7 @@ noncomputable def evPh3Lagrange (d3 d4 d5 cHalfSub cTwoDih cR1 c0Eff : SI)
       Option.casesOn (j3InvPos box.w (mkJ3EulerA2 pre)) none fun invEA2 =>
         let sol := j3MulK (j3Atan box.w (j3Mul box.w sqrtD invEA2)) phSiTwo
         let twoSqrtD := j3MulK sqrtD phSiTwo
-        Option.casesOn (j3DihAnalytic box.w t0 (mkJ3D4_0 pre) (j3MulAff0 box.w box.c.c0 siOne56 twoSqrtD)) none fun dih0 =>
+        Option.casesOn (j3DihAnalytic box.w t0 (mkJ3D4At0 pre) (j3MulAff0 box.w box.c.c0 siOne56 twoSqrtD)) none fun dih0 =>
           Option.casesOn (j3DihAnalytic box.w t1 (mkJ3D4_1 pre) (j3MulAff1 box.w box.c.c1 siOne56 twoSqrtD)) none fun dih1 =>
             Option.casesOn (j3DihAnalytic box.w t2 (mkJ3D4_2 pre) (j3MulAff2 box.w box.c.c2 siOne56 twoSqrtD)) none fun dih2 =>
               let v0 := siAddK (siMul56K (siSubK box.c.c0 phSiTwo) phSiHalfRhoSlope) cTwoDih
@@ -547,7 +547,7 @@ noncomputable def evPh3Euler (d3 d4 d5 c0Eff : SI)
       Option.casesOn (j3InvPos box.w (mkJ3EulerA2 pre)) none fun invEA2 =>
         let sol := j3MulK (j3Atan box.w (j3Mul box.w sqrtD invEA2)) phSiTwo
         let twoSqrtD := j3MulK sqrtD phSiTwo
-        Option.casesOn (j3DihAnalytic box.w t0 (mkJ3D4_0 pre) (j3MulAff0 box.w box.c.c0 siOne56 twoSqrtD)) none fun dih0 =>
+        Option.casesOn (j3DihAnalytic box.w t0 (mkJ3D4At0 pre) (j3MulAff0 box.w box.c.c0 siOne56 twoSqrtD)) none fun dih0 =>
           Option.casesOn (j3DihAnalytic box.w t1 (mkJ3D4_1 pre) (j3MulAff1 box.w box.c.c1 siOne56 twoSqrtD)) none fun dih1 =>
             Option.casesOn (j3DihAnalytic box.w t2 (mkJ3D4_2 pre) (j3MulAff2 box.w box.c.c2 siOne56 twoSqrtD)) none fun dih2 =>
               let v0 := siMul56K (siSubK box.c.c0 phSiTwo) phSiRhoSlope
@@ -812,25 +812,25 @@ noncomputable def evPh3LinearQR (c0 c1 c2 c3 : QR) :
   evPh3Linear (siPackQR56K c0) (siPackQR56K c1) (siPackQR56K c2) (siPackQR56K c3)
 
 /-- Evaluate the cut Lagrange target with the two fixed peripheral edges both at 2.52. -/
-noncomputable def evPh3_1BQCutPP : SBox56 → Nat → List QR → Option J3 :=
+noncomputable def evPh3At1BQCutPP : SBox56 → Nat → List QR → Option J3 :=
   evPh3Lagrange (siPackQR56 (mkQ 301 100)) (siPackQR56 (mkQ 63 25)) (siPackQR56 (mkQ 63 25))
     cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
 
 /-- Evaluate the cut Lagrange target on the three-variable slice with a peripheral edge at two. -/
-noncomputable def evPh3_1BQCutSP3D : SBox56 → Nat → List QR → Option J3 :=
+noncomputable def evPh3At1BQCutSP3D : SBox56 → Nat → List QR → Option J3 :=
   evPh3Lagrange (siPackQR56 (mkQ 301 100)) (siPackQR56 (mkQ 2 1)) (siPackQR56 (mkQ 301 100))
     cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
 
 /-- Evaluate the Euler midpoint target on the slice with fixed edges two, 2.52 and 2.52. -/
-noncomputable def evPh3_1AMid : SBox56 → Nat → List QR → Option J3 :=
+noncomputable def evPh3At1AMid : SBox56 → Nat → List QR → Option J3 :=
   evPh3Euler (siPackQR56 (mkQ 2 1)) (siPackQR56 (mkQ 63 25)) (siPackQR56 (mkQ 63 25)) c0EffPh1AMid
 
 /-- Evaluate the Euler midpoint target with its two fixed edges at the diagonal threshold. -/
-noncomputable def evPh3_1AMidDiag : SBox56 → Nat → List QR → Option J3 :=
+noncomputable def evPh3At1AMidDiag : SBox56 → Nat → List QR → Option J3 :=
   evPh3Euler (siPackQR56 (mkQ 2 1)) (siPackQR56 (mkQ 7071 2500)) (siPackQR56 (mkQ 7071 2500)) c0EffPh1AMidDiag
 
 /-- Evaluate the Euler midpoint target with all three fixed edges at 2.52. -/
-noncomputable def evPh3_1AMidPro : SBox56 → Nat → List QR → Option J3 :=
+noncomputable def evPh3At1AMidPro : SBox56 → Nat → List QR → Option J3 :=
   evPh3Euler (siPackQR56 (mkQ 63 25)) (siPackQR56 (mkQ 63 25)) (siPackQR56 (mkQ 63 25)) c0EffPh1AMidPro
 
 end Kepler.Text.Local.PentHexDirect

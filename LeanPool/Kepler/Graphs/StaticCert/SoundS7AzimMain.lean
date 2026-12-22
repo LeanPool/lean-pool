@@ -1239,7 +1239,7 @@ private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
 
 private theorem azRow_k4 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ} {H_faces : List (List (List ℕ))} {H_int :
       List (List ℕ)}
     (hemb : Embeds P L hL φ) (hH_len : H_faces.length = P.holes.length)
@@ -1443,7 +1443,7 @@ private theorem azRow_k4 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
 
 private theorem azRow_k5_6 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ} {H_faces : List (List (List ℕ))} {H_int :
       List (List ℕ)}
     (hemb : Embeds P L hL φ) (C : AzRowCtx maxFace hL W P φ H_faces H_int)
@@ -1632,7 +1632,7 @@ private theorem azRow_k5_6 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     · rw [ite_eq_right (by simp [Nat.blt_eq, ha])] at hrun; cases hrun
 
 private theorem azRow_k7_8 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
-    (ht : tameTightS7_fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
+    (ht : tameTightS7Fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
     {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
     (hemb : Embeds P L hL φ) (C : AzRowCtx maxFace hL W P φ H_faces H_int)
     {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
@@ -1891,7 +1891,7 @@ private theorem azRemainingFaceRow {L : fgraph ℕ} {W : AzimTauWitness L} {φ :
     (hfi : fi < N) (hac : m.afBase + off + j < N) (hrc : m.rfBase + off + j < N)
     (hy0 : m.yBase + v < N) (hy1 : m.yBase + vn < N) (hy2 : m.yBase + vp < N)
     (he1 : m.eBase + azEIdx v vn < N) (he2 : m.eBase + azEIdx v vp < N)
-    (ht : tameTightS7_fgraph L) (hk1 : 14 ≤ kind) (hk2 : kind ≤ 18)
+    (ht : tameTightS7Fgraph L) (hk1 : 14 ≤ kind) (hk2 : kind ≤ 18)
     (hinv : AzInv N x aP aN tP tN gp gn)
     (hlt_cont : ∀ aP' aN' tP' tN' gp' gn', cont aP' aN' tP' tN' gp' gn' = true →
       tP' < 2 ^ 64 ∧ tN' < 2 ^ 64)
@@ -2032,7 +2032,7 @@ private theorem azRemainingFaceRow {L : fgraph ℕ} {W : AzimTauWitness L} {φ :
     · rw [ite_eq_right (by simp [Nat.blt_eq, hk4])] at hrun; cases hrun
 
 private theorem azRow_k9_18 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
-    (ht : tameTightS7_fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
+    (ht : tameTightS7Fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
     {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
     (hemb : Embeds P L hL φ) (C : AzRowCtx maxFace hL W P φ H_faces H_int)
     {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
@@ -2158,7 +2158,7 @@ private theorem azRow_k9_18 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
 
 private theorem azInteriorVertexCount {L : fgraph ℕ} {hL : GoodList L}
     {P : PeelState} {φ : ℕ → ℕ} {H_int : List (List ℕ)}
-    (ht : tameTightS7_fgraph L) (hemb : Embeds P L hL φ)
+    (ht : tameTightS7Fgraph L) (hemb : Embeds P L hL φ)
     (hI_nd : H_int.flatten.Nodup)
     (hI_disj : ∀ x ∈ H_int.flatten, x ∈ vertsF L ∧ ∀ v < P.nv, φ v ≠ x) :
     H_int.flatten.length ≤ 15 - P.nv := by
@@ -2179,7 +2179,7 @@ private theorem azInteriorVertexCount {L : fgraph ℕ} {hL : GoodList L}
     omega
 
 private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
-    (hUniq : AllUniq L) (ht : tameTightS7_fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ →
+    (hUniq : AllUniq L) (ht : tameTightS7Fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ →
       ℕ}
     {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
     (hemb : Embeds P L hL φ) (hH_len : H_faces.length = P.holes.length) (hI_len : H_int.length =
@@ -2407,7 +2407,7 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
 
 private theorem azApplyRow_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     (W : AzimTauWitness L) {P : PeelState} {φ : ℕ → ℕ}
     (hemb : Embeds P L hL φ) {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
     (hH_len : H_faces.length = P.holes.length)
@@ -2793,7 +2793,7 @@ where
 
 private theorem azRunStream_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     (W : AzimTauWitness L) {P : PeelState} {φ : ℕ → ℕ}
     (hemb : Embeds P L hL φ) {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
     (hH_len : H_faces.length = P.holes.length)
@@ -2850,7 +2850,7 @@ theorem pruneAzimTauS7A_sound {maxFace : ℕ} {P : PeelState} {payload : ℕ}
     (hok : pruneAzimTauS7A maxFace P payload = true)
     {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     (W : AzimTauWitness L) {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) :
     False := by
   unfold pruneAzimTauS7A at hok

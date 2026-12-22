@@ -206,7 +206,7 @@ theorem poly5_diag_ge_0616 {v : Fin 5 → V3} (hv : v ∈ Poly5 (7071 / 2500)) :
   poly5_ge_of_lexMin (by norm_num) (by norm_num) (by norm_num)
     (fun hv0 i hdi => by linarith [poly5_diag_of_diag_le_301 hv0 i hdi]) hv
 
-theorem JEJTVGB_pent_diag_concl_proved : JEJTVGB_pent_diag_concl := by
+theorem JEJTVGB_pent_diag_concl_proved : JEJTVGBPentDiagConcl := by
   intro V E FF hclf _hpack hball hcard hdiag hedge
   have hsq : (7071 / 2500 : ℝ) ≤ Real.sqrt 8 := by
     rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 7071 / 2500)]
@@ -387,7 +387,7 @@ theorem poly5Pro_ext_ge_0616 {v : Fin 5 → V3} (hv : v ∈ Poly5Pro) (he0_lo : 
     · linarith [poly5G_5T1_ge_0616 (le_refl 3.01) (by norm_num) hv0 (fun k => (hall k).1) (fun k =>
       (hall k).2.le)]
 
-theorem JEJTVGB_pent_pro_concl_proved : JEJTVGB_pent_pro_concl := by
+theorem JEJTVGB_pent_pro_concl_proved : JEJTVGBPentProConcl := by
   intro V E FF hclf _hpack hball hcard hdiag ⟨v0, w0, hother, hpro_mem, hpro_lo, hpro_hi⟩
   obtain ⟨v, hv, he0_lo, htau⟩ := convexLocalFan_card5_pro_to_Poly5Pro hclf hball hcard hdiag v0 w0
     hpro_mem hpro_lo hpro_hi hother

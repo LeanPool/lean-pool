@@ -394,7 +394,7 @@ theorem dart3_rhazim3_fan_eq_rhazim3 (ctx : LpGeoCtx) {i : Nat}
 `dart3_tau_fan_eq_taum`), under the HOL `lp_tau` nonnegativity hypothesis. -/
 theorem dart3_tau_fan_eq_taum (ctx : LpGeoCtx) {i : Nat}
     (hi : i ∈ dartKIdx ctx.gdata 3)
-    (htau : 0 ≤ tauVEF_p2 ctx.V ctx.E
+    (htau : 0 ≤ tauVEFP2 ctx.V ctx.E
       ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 3 i)))) :
     lptauFan ctx.V ctx.E
       ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 3 i))) =

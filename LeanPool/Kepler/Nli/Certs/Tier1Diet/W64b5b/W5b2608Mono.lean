@@ -176,11 +176,11 @@ theorem d1_pos_260 {y1 y2 y3 y5 y6 : ℝ}
       ((qrToQ q0 : ℝ) + deltaXY x * ((qrToQ q1 : ℝ) - deltaXY x * (qrToQ q2 : ℝ))) +
       (0 - d41) * (((25 / 13 : ℝ) * const1) * (qrToQ qs : ℝ)) * (x 0 * 2)⁻¹
   have hFpos := checkSimTreeExt_1_sound
-    (.d1AlgQuad qa q0 q1 q2 qs) Fd1 none Shards.box_W5b_2608321088x_d1Pin
-    (specExt_d1AlgQuad qa q0 q1 q2 qs Shards.box_W5b_2608321088x_d1Pin)
-    [(2, 1)] Shards.tree_W5b_2608321088x_d1Pin Shards.cert_W5b_2608321088x_d1Pin
+    (.d1AlgQuad qa q0 q1 q2 qs) Fd1 none Shards.boxW5b2608321088xD1Pin
+    (specExt_d1AlgQuad qa q0 q1 q2 qs Shards.boxW5b2608321088xD1Pin)
+    [(2, 1)] Shards.treeW5b2608321088xD1Pin Shards.cert_W5b_2608321088x_d1Pin
     (vec6 y1 y2 y3 (63 / 25) y5 y6)
-    (fun i => by fin_cases i <;> simp only [tBox, Shards.box_W5b_2608321088x_d1Pin, vec6, qrToQ_def]
+    (fun i => by fin_cases i <;> simp only [tBox, Shards.boxW5b2608321088xD1Pin, vec6, qrToQ_def]
       <;>
         norm_num <;> first | exact h1 | exact h2 | exact h3 | exact h5 | exact h6)
     (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h32) trivial

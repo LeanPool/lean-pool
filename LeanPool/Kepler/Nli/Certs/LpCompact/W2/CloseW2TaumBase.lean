@@ -19,7 +19,7 @@ namespace Kepler.Nli.LpCompact.W2
 
 open OxI
 open Kepler.Text
-open Kepler.Assembly (lpIneqStatement_075)
+open Kepler.Assembly (lpIneqStatement075)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact

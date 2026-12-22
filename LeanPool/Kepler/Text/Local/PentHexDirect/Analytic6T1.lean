@@ -800,25 +800,25 @@ private lemma mid6T1_eval_one (b0 b1 b2 : Fin 5) {cGoal : OxI.QR} (symPairs : Li
       / 25)
     (hsym : ∀ p ∈ symPairs, (![y0, y1, y2, (2 : ℝ), 2, 2] : Fin 6 → ℝ) p.1 ≤ (![y0, y1, y2, (2 : ℝ),
       2, 2] : Fin 6 → ℝ) p.2)
-    (hchk : checkPhTree3 [evPh3Mid6 b0.val b1.val b2.val cGoal] symPairs boxPh6T1Mid_000 tree =
+    (hchk : checkPhTree3 [evPh3Mid6 b0.val b1.val b2.val cGoal] symPairs boxPh6T1Mid000 tree =
       true)
     (hc : (qrToQ cGoal : ℝ) = -(712 / 1000 : ℝ) + bk6Lb b0 + bk6Lb b1 + bk6Lb b2 := by
       norm_num [bk6Lb, bk6Spec, mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]) :
     (712 / 1000 : ℝ) - bk6Lb b0 - bk6Lb b1 - bk6Lb b2 ≤ taum y0 y1 y2 (bk6Lo b0 y1 y2) (bk6Lo b1 y0
       y2) (bk6Lo b2 y0 y1) := by
   let x : Fin 6 → ℝ := ![y0, y1, y2, 2, 2, 2]
-  have hx := box_mem_pent (box := boxPh6T1Mid_000) y0 y1 y2 ⟨63, 24⟩ (63 / 25) qr_val_252_ph
-    (by simp [Box6Pent, boxPh6T1Mid_000, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph,
+  have hx := box_mem_pent (box := boxPh6T1Mid000) y0 y1 y2 ⟨63, 24⟩ (63 / 25) qr_val_252_ph
+    (by simp [Box6Pent, boxPh6T1Mid000, vec6_0_ph, vec6_1_ph, vec6_2_ph, vec6_3_ph, vec6_4_ph,
       vec6_5_ph]) h0 h1 h2
-  have hpos := box_pos3_mem (b := boxPh6T1Mid_000) (by simp [boxPh6T1Mid_000, vec6_0_ph,
+  have hpos := box_pos3_mem (b := boxPh6T1Mid000) (by simp [boxPh6T1Mid000, vec6_0_ph,
     qr_val_2_ph])
-    (by simp [boxPh6T1Mid_000, vec6_1_ph, qr_val_2_ph]) (by simp [boxPh6T1Mid_000, vec6_2_ph,
+    (by simp [boxPh6T1Mid000, vec6_1_ph, qr_val_2_ph]) (by simp [boxPh6T1Mid000, vec6_2_ph,
       qr_val_2_ph])
-  have ha : (mkSBox56 boxPh6T1Mid_000).a.a3 = false ∧ (mkSBox56 boxPh6T1Mid_000).a.a4 = false ∧
-    (mkSBox56 boxPh6T1Mid_000).a.a5 = false := by
-    simp [mkSBox56, mkSBox56K, boxPh6T1Mid_000, vec6_3_ph, vec6_4_ph, vec6_5_ph,
+  have ha : (mkSBox56 boxPh6T1Mid000).a.a3 = false ∧ (mkSBox56 boxPh6T1Mid000).a.a4 = false ∧
+    (mkSBox56 boxPh6T1Mid000).a.a5 = false := by
+    simp [mkSBox56, mkSBox56K, boxPh6T1Mid000, vec6_3_ph, vec6_4_ph, vec6_5_ph,
       Kepler.Nli.Engines.OxCompact.qrRad, packQRUpNat56K]; rfl
-  have hres := evPh3Mid6_pos_j3 b0.val b1.val b2.val cGoal boxPh6T1Mid_000 ha symPairs tree hpos
+  have hres := evPh3Mid6_pos_j3 b0.val b1.val b2.val cGoal boxPh6T1Mid000 ha symPairs tree hpos
     hchk x hx hsym
   have hd3 : lin3Dd3 (qrToQ (bk6Spec b0.val).2.1 : ℝ) 0 (qrToQ (bk6Spec b0.val).2.2 : ℝ) x = bk6Lo
     b0 y1 y2 := by
@@ -839,7 +839,7 @@ private lemma mid6T1_eval_one (b0 b1 b2 : Fin 5) {cGoal : OxI.QR} (symPairs : Li
 private lemma mid6T1_eval_eq3 (b : Fin 5) {cGoal : OxI.QR} {tree : LpTreeL2Plus}
     {y0 y1 y2 : ℝ} (h0 : 2 ≤ y0 ∧ y0 ≤ 63 / 25) (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63
       / 25)
-    (hchk : checkPhTree3 [evPh3Mid6 b.val b.val b.val cGoal] [(0, 1), (1, 2)] boxPh6T1Mid_000 tree =
+    (hchk : checkPhTree3 [evPh3Mid6 b.val b.val b.val cGoal] [(0, 1), (1, 2)] boxPh6T1Mid000 tree =
       true)
     (hc : (qrToQ cGoal : ℝ) = -(712 / 1000 : ℝ) + bk6Lb b + bk6Lb b + bk6Lb b := by norm_num [bk6Lb,
       bk6Spec, mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]) :
@@ -863,7 +863,7 @@ private lemma mid6T1_eval_eq3 (b : Fin 5) {cGoal : OxI.QR} {tree : LpTreeL2Plus}
 private lemma mid6T1_eval_eq01 (b0 b2 : Fin 5) {cGoal : OxI.QR} {tree : LpTreeL2Plus}
     {y0 y1 y2 : ℝ} (h0 : 2 ≤ y0 ∧ y0 ≤ 63 / 25) (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63
       / 25)
-    (hchk : checkPhTree3 [evPh3Mid6 b0.val b0.val b2.val cGoal] [(0, 1)] boxPh6T1Mid_000 tree =
+    (hchk : checkPhTree3 [evPh3Mid6 b0.val b0.val b2.val cGoal] [(0, 1)] boxPh6T1Mid000 tree =
       true)
     (hc : (qrToQ cGoal : ℝ) = -(712 / 1000 : ℝ) + bk6Lb b0 + bk6Lb b0 + bk6Lb b2 := by norm_num
       [bk6Lb, bk6Spec, mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]) :
@@ -887,7 +887,7 @@ private lemma mid6T1_eval_eq01 (b0 b2 : Fin 5) {cGoal : OxI.QR} {tree : LpTreeL2
 private lemma mid6T1_eval_eq12 (b0 b1 : Fin 5) {cGoal : OxI.QR} {tree : LpTreeL2Plus}
     {y0 y1 y2 : ℝ} (h0 : 2 ≤ y0 ∧ y0 ≤ 63 / 25) (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (h2 : 2 ≤ y2 ∧ y2 ≤ 63
       / 25)
-    (hchk : checkPhTree3 [evPh3Mid6 b0.val b1.val b1.val cGoal] [(1, 2)] boxPh6T1Mid_000 tree =
+    (hchk : checkPhTree3 [evPh3Mid6 b0.val b1.val b1.val cGoal] [(1, 2)] boxPh6T1Mid000 tree =
       true)
     (hc : (qrToQ cGoal : ℝ) = -(712 / 1000 : ℝ) + bk6Lb b0 + bk6Lb b1 + bk6Lb b1 := by norm_num
       [bk6Lb, bk6Spec, mkQ, qrToQ, Kepler.Text.TaylorSecond.Wt0Jet.QR.toQ]) :

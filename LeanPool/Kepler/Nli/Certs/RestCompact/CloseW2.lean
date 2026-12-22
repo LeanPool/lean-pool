@@ -38,8 +38,8 @@ open Kepler.Nli.Rqwuddu (rqwudduClosed)
 
 /-! ## 0. Helper Lemmas & Verified `cos` Lower Bounds -/
 
-private theorem eta_symm (a b c : ℝ) : eta_y a c b ^ 2 = eta_y a b c ^ 2 := by
-  unfold eta_y etaY etaX upsX; ring_nf
+private theorem eta_symm (a b c : ℝ) : etaAtEdgeLengths a c b ^ 2 = etaAtEdgeLengths a b c ^ 2 := by
+  unfold etaAtEdgeLengths etaY etaX upsX; ring_nf
 
 private theorem cos_1066_ge_thr : (4836291807001 : ℝ) / 10000000000000 ≤ Real.cos (1.066 : ℝ) := by
   refine cos_ge_of_3doublings (u := 533 / 4000)
@@ -84,8 +84,8 @@ private theorem mk3D_dom_w2 (y1 y2 y6 : ℝ) (h1l : 2.4635 ≤ y1) (h1h : y1 ≤
 
 /-! ## 1. `nliRestTXQTPVC` -/
 
-theorem nliRestTXQTPVC : bank_TXQTPVC := by
-  unfold bank_TXQTPVC
+theorem nliRestTXQTPVC : bankTXQTPVC := by
+  unfold bankTXQTPVC
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   by_cases hall : y2 ≤ 2.02 ∧ y3 ≤ 2.02 ∧ y5 ≤ 2.02 ∧ y6 ≤ 2.02
   · rcases sh_dihY_gt_2089 (vec6 y1 y2 y3 y4 y5 y6) h1l h1h h2l hall.1 h3l hall.2.1 h4l h4h
@@ -98,7 +98,7 @@ theorem nliRestTXQTPVC : bank_TXQTPVC := by
       rcases sh_g3fun_pos y1 y2 y6 h1l h1h h2l h2h h6l h6h with hg126 | he126
       · rcases sh_g3fun_pos y1 y3 y5 h1l h1h h3l h3h h5l h5h with hg135 | he135
         · have hbig : g3Fun y1 y2 y6 > 0.0026 ∨ g3Fun y1 y3 y5 > 0.0026 ∨
-              eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2 ∨ eta_y y1 y3 y5 ^ 2 > 1.34 ^ 2 := by
+              etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 ∨ etaAtEdgeLengths y1 y3 y5 ^ 2 > 1.34 ^ 2 := by
             by_cases h2 : 2.02 ≤ y2
             · rcases sh_g3fun_ge202 y1 y2 y6 h1l h1h h2 h2h h6l h6h with h | h
               · exact Or.inl h
@@ -127,8 +127,8 @@ theorem nliRestTXQTPVC : bank_TXQTPVC := by
 
 /-! ## 2. `nliRestTEWNSCJ` -/
 
-theorem nliRestTEWNSCJ : bank_TEWNSCJ := by
-  unfold bank_TEWNSCJ
+theorem nliRestTEWNSCJ : bankTEWNSCJ := by
+  unfold bankTEWNSCJ
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   rcases sh_g3fun_pos y1 y2 y6 h1l h1h h2l h2h h6l h6h with hg126 | he126
   · rcases sh_g3fun_pos y1 y3 y5 h1l h1h h3l h3h h5l h5h with hg135 | he135
@@ -146,56 +146,56 @@ theorem nliRestTEWNSCJ : bank_TEWNSCJ := by
 private theorem pem_g3_ge208 (y1 y2 y6 : ℝ)
     (h1l : 2 * hminus ≤ y1) (h1h : y1 ≤ 2 * hplus)
     (h2l : 2.08 ≤ y2) (h2h : y2 ≤ 2.15) (h6l : 2 ≤ y6) (h6h : y6 ≤ 2.15) :
-    g3Fun y1 y2 y6 > 0.0095 ∨ eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
+    g3Fun y1 y2 y6 > 0.0095 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
   open Kepler.Nli.RestCompact.Shards.nliRestPEMKWU in
   have hdom := mk3D_dom_w2 y1 y2 y6 (by linarith [two_hminus_lo_rat]) (by linarith [two_hplus_eq])
     (by linarith) (by linarith [Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1]) h6l (by linarith
       [Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1])
   have hc : (qrToQ ⟨(-19 : Int), 1999⟩ : ℝ) = -0.0095 := by simp only [qrToQ_def]; norm_num
   by_cases hm : y1 ≤ 2 * h0
-  · have hx : (tBox pem_g3_ge208_m1_box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
-      fin_cases i <;> simp only [pem_g3_ge208_m1_box,
+  · have hx : (tBox pemG3Ge208M1Box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
+      fin_cases i <;> simp only [pemG3Ge208M1Box,
         vec6, tBox, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_h0_eq]
     have hr := eval_g3fun_tree true ⟨(-19 : Int), 1999⟩ .id (Or.inl rfl)
-      pem_g3_ge208_m1_box pem_g3_ge208_m1_tree pem_g3_ge208_m1_ok_any
-      (by unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]; norm_num)
-      (by unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]; norm_num)
-      (fun i => by fin_cases i <;> (unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]) <;>
+      pemG3Ge208M1Box pemG3Ge208M1Tree pem_g3_ge208_m1_ok_any
+      (by unfold pemG3Ge208M1Box vec6; simp only [qrToQ_def]; norm_num)
+      (by unfold pemG3Ge208M1Box vec6; simp only [qrToQ_def]; norm_num)
+      (fun i => by fin_cases i <;> (unfold pemG3Ge208M1Box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun i => by fin_cases i <;> (unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]) <;>
+      (fun i => by fin_cases i <;> (unfold pemG3Ge208M1Box vec6; simp only [qrToQ_def]) <;>
         norm_num)
       (fun y hy => by
         have h := (hy 0).2
-        simp only [tBox, pem_g3_ge208_m1_box, vec6, SharedW0.qrToQ_toR] at h
+        simp only [tBox, pemG3Ge208M1Box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [↓reduceIte]
         linarith [two_h0_eq])
-      (by unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
-      (by unfold pem_g3_ge208_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pemG3Ge208M1Box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pemG3Ge208M1Box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
     rcases hr with hp | he
     · left; simp only [vec6] at hp; norm_num at hp; linarith
     · right; exact he
   · have hge : 2 * h0 ≤ y1 := le_of_not_ge hm
-    have hx : (tBox pem_g3_ge208_m0_box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
-      fin_cases i <;> simp only [pem_g3_ge208_m0_box, vec6, tBox, qrToQ_toR] <;> constructor <;>
+    have hx : (tBox pemG3Ge208M0Box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
+      fin_cases i <;> simp only [pemG3Ge208M0Box, vec6, tBox, qrToQ_toR] <;> constructor <;>
         linarith [two_h0_eq, two_hplus_eq]
     have hr := eval_g3fun_tree false ⟨(-19 : Int), 1999⟩ .id (Or.inl rfl)
-      pem_g3_ge208_m0_box pem_g3_ge208_m0_tree pem_g3_ge208_m0_ok_any
-      (by unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]; norm_num)
-      (by unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]; norm_num)
-      (fun i => by fin_cases i <;> (unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]) <;>
+      pemG3Ge208M0Box pemG3Ge208M0Tree pem_g3_ge208_m0_ok_any
+      (by unfold pemG3Ge208M0Box vec6; simp only [qrToQ_def]; norm_num)
+      (by unfold pemG3Ge208M0Box vec6; simp only [qrToQ_def]; norm_num)
+      (fun i => by fin_cases i <;> (unfold pemG3Ge208M0Box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun i => by fin_cases i <;> (unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]) <;>
+      (fun i => by fin_cases i <;> (unfold pemG3Ge208M0Box vec6; simp only [qrToQ_def]) <;>
         norm_num)
       (fun y hy => by
         have h := (hy 0).1
-        simp only [tBox, pem_g3_ge208_m0_box, vec6, SharedW0.qrToQ_toR] at h
+        simp only [tBox, pemG3Ge208M0Box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [Bool.false_eq_true, ↓reduceIte]
         linarith [two_h0_eq])
-      (by unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
-      (by unfold pem_g3_ge208_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pemG3Ge208M0Box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pemG3Ge208M0Box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
     rcases hr with hp | he
     · left; simp only [vec6] at hp; norm_num at hp; linarith
@@ -204,55 +204,55 @@ private theorem pem_g3_ge208 (y1 y2 y6 : ℝ)
 private theorem pem_g3_ge215 (y1 y2 y6 : ℝ)
     (h1l : 2 * hminus ≤ y1) (h1h : y1 ≤ 2 * hplus)
     (h2l : 2.15 ≤ y2) (h2h : y2 ≤ 2 * hminus) (h6l : 2 ≤ y6) (h6h : y6 ≤ 2 * hminus) :
-    g3Fun y1 y2 y6 > 0.0161 ∨ eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
+    g3Fun y1 y2 y6 > 0.0161 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
   open Kepler.Nli.RestCompact.Shards.nliRestPEMKWU in
   have hdom := mk3D_dom_w2 y1 y2 y6 (by linarith [two_hminus_lo_rat]) (by linarith [two_hplus_eq])
     (by linarith) (le_trans h2h two_hminus_le_sqrt8) h6l (le_trans h6h two_hminus_le_sqrt8)
   have hc : (qrToQ ⟨(-161 : Int), 9999⟩ : ℝ) = -0.0161 := by simp only [qrToQ_def]; norm_num
   by_cases hm : y1 ≤ 2 * h0
-  · have hx : (tBox pem_g3_ge215_m1_box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
-      fin_cases i <;> simp only [pem_g3_ge215_m1_box, vec6, tBox, qrToQ_toR] <;> constructor <;>
+  · have hx : (tBox pemG3Ge215M1Box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
+      fin_cases i <;> simp only [pemG3Ge215M1Box, vec6, tBox, qrToQ_toR] <;> constructor <;>
         linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_eq]
     have hr := eval_g3fun_tree true ⟨(-161 : Int), 9999⟩ .id (Or.inl rfl)
-      pem_g3_ge215_m1_box pem_g3_ge215_m1_tree pem_g3_ge215_m1_ok_any
-      (by unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]; norm_num)
-      (by unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]; norm_num)
-      (fun i => by fin_cases i <;> (unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]) <;>
+      pemG3Ge215M1Box pemG3Ge215M1Tree pem_g3_ge215_m1_ok_any
+      (by unfold pemG3Ge215M1Box vec6; simp only [qrToQ_def]; norm_num)
+      (by unfold pemG3Ge215M1Box vec6; simp only [qrToQ_def]; norm_num)
+      (fun i => by fin_cases i <;> (unfold pemG3Ge215M1Box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun i => by fin_cases i <;> (unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]) <;>
+      (fun i => by fin_cases i <;> (unfold pemG3Ge215M1Box vec6; simp only [qrToQ_def]) <;>
         norm_num)
       (fun y hy => by
         have h := (hy 0).2
-        simp only [tBox, pem_g3_ge215_m1_box, vec6, SharedW0.qrToQ_toR] at h
+        simp only [tBox, pemG3Ge215M1Box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [↓reduceIte]
         linarith [two_h0_eq])
-      (by unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
-      (by unfold pem_g3_ge215_m1_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pemG3Ge215M1Box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pemG3Ge215M1Box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
     rcases hr with hp | he
     · left; simp only [vec6] at hp; norm_num at hp; linarith
     · right; exact he
   · have hge : 2 * h0 ≤ y1 := le_of_not_ge hm
-    have hx : (tBox pem_g3_ge215_m0_box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
-      fin_cases i <;> simp only [pem_g3_ge215_m0_box, vec6, tBox, qrToQ_toR] <;> constructor <;>
+    have hx : (tBox pemG3Ge215M0Box).mem (vec6 y1 y2 2 2 2 y6) := fun i => by
+      fin_cases i <;> simp only [pemG3Ge215M0Box, vec6, tBox, qrToQ_toR] <;> constructor <;>
         linarith [two_hminus_hi_rat, two_h0_eq, two_hplus_eq]
     have hr := eval_g3fun_tree false ⟨(-161 : Int), 9999⟩ .id (Or.inl rfl)
-      pem_g3_ge215_m0_box pem_g3_ge215_m0_tree pem_g3_ge215_m0_ok_any
-      (by unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]; norm_num)
-      (by unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]; norm_num)
-      (fun i => by fin_cases i <;> (unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]) <;>
+      pemG3Ge215M0Box pemG3Ge215M0Tree pem_g3_ge215_m0_ok_any
+      (by unfold pemG3Ge215M0Box vec6; simp only [qrToQ_def]; norm_num)
+      (by unfold pemG3Ge215M0Box vec6; simp only [qrToQ_def]; norm_num)
+      (fun i => by fin_cases i <;> (unfold pemG3Ge215M0Box vec6; simp only [qrToQ_def]) <;>
         norm_num)
-      (fun i => by fin_cases i <;> (unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]) <;>
+      (fun i => by fin_cases i <;> (unfold pemG3Ge215M0Box vec6; simp only [qrToQ_def]) <;>
         norm_num)
       (fun y hy => by
         have h := (hy 0).1
-        simp only [tBox, pem_g3_ge215_m0_box, vec6, SharedW0.qrToQ_toR] at h
+        simp only [tBox, pemG3Ge215M0Box, vec6, SharedW0.qrToQ_toR] at h
         norm_num at h
         simp only [Bool.false_eq_true, ↓reduceIte]
         linarith [two_h0_eq])
-      (by unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
-      (by unfold pem_g3_ge215_m0_box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pemG3Ge215M0Box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
+      (by unfold pemG3Ge215M0Box vec6; simp only [qrToQ_def]; linarith [two_h0_eq])
       (vec6 y1 y2 2 2 2 y6) hx hdom
     rcases hr with hp | he
     · left; simp only [vec6] at hp; norm_num at hp; linarith
@@ -270,8 +270,8 @@ private theorem pem_eval_cos (ang : ℝ) (hang0 : 0 ≤ ang) (hangpi : ang ≤ R
     (x : Fin 6 → ℝ) (hx : (tBox box).mem x) (hdom : RestCornerDom x) :
     dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > ang ∨
       yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) < 2 ∨
-      eta_y (x 0) (x 1) (x 5) ^ 2 > 2 ∨ eta_y (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 ∨
-      eta_y (x 0) (x 2) (x 4) ^ 2 > 1.34 ^ 2 := by
+      etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 > 2 ∨ etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 ∨
+      etaAtEdgeLengths (x 0) (x 2) (x 4) ^ 2 > 1.34 ^ 2 := by
   have hsymG : SymInvariant sym (RestTreeGoal ([RestDagSpec.cosDih thr true].map RestDagSpec.target)
       [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] []) := by
     rcases hsym with rfl | rfl
@@ -287,19 +287,19 @@ private theorem pem_eval_cos (ang : ℝ) (hang0 : 0 ≤ ang) (hangpi : ang ≤ R
         · exact Or.inr (Or.inl ⟨.rad2Lt2, by simp, by dsimp only [cornerGuardProp] at hcgp ⊢; rwa
           [(v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) z).2.1] at hcgp⟩)
         · exact Or.inr (Or.inl ⟨.eta126Gt2, by simp, by
-            change eta_y (z 0) (z 1) (z 5) ^ 2 > 2
-            have : eta_y (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
-                eta_y (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
+            change etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 > 2
+            have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
+                etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
         · exact Or.inr (Or.inl ⟨.eta126Lt, by simp, by
-            change eta_y (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2
-            have : eta_y (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
-                eta_y (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
+            change etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2
+            have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
+                etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
         · exact Or.inr (Or.inl ⟨.eta135Gt, by simp, by
-            change eta_y (z 0) (z 2) (z 4) ^ 2 > 1.34 ^ 2
-            have : eta_y (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 2) (permAct cOxIdx3 z 4) ^ 2 =
-                eta_y (z 0) (z 2) (z 4) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
+            change etaAtEdgeLengths (z 0) (z 2) (z 4) ^ 2 > 1.34 ^ 2
+            have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 2) (permAct cOxIdx3 z 4) ^ 2 =
+                etaAtEdgeLengths (z 0) (z 2) (z 4) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
       · cases ho
   have hr := eval_cosDih_gt_tree ang hang0 hangpi thr hcos
@@ -323,8 +323,8 @@ private theorem pemkwu_ordered (y1 y2 y3 y4 y5 y6 : ℝ)
     yOfX (gamma23Keep135X (h0cut y1)) y1 y2 y3 y4 y5 y6 >
         aSpine5 + bSpine5 * dihY y1 y2 y3 y4 y5 y6 ∨
       yOfX rad2X y1 y2 y3 y4 y5 y6 < 2 ∨ dihY y1 y2 y3 y4 y5 y6 > 1.074 ∨
-      eta_y y1 y2 y6 ^ 2 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 ∨
-      eta_y y1 y3 y5 ^ 2 > 1.34 ^ 2 := by
+      etaAtEdgeLengths y1 y2 y6 ^ 2 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 ∨
+      etaAtEdgeLengths y1 y3 y5 ^ 2 > 1.34 ^ 2 := by
   open Kepler.Nli.RestCompact.Shards.nliRestPEMKWU in
   have hdom : RestCornerDom (vec6 y1 y2 y3 y4 y5 y6) :=
     restCornerDom_of_hminus (by simpa [vec6] using h1l) (by simpa [vec6] using h1h) (fun i => by
@@ -332,7 +332,7 @@ private theorem pemkwu_ordered (y1 y2 y3 y4 y5 y6 : ℝ)
         linarith [two_hminus_lo_rat, two_hminus_le_sqrt8, two_hplus_le_sqrt8])
   by_cases hA : y3 ≤ 2.02
   · have h5le : y5 ≤ 2.02 := le_trans h5le3 hA
-    have hgA : g3Fun y1 y3 y5 > 0.00018 ∨ eta_y y1 y3 y5 ^ 2 > 1.34 ^ 2 := by
+    have hgA : g3Fun y1 y3 y5 > 0.00018 ∨ etaAtEdgeLengths y1 y3 y5 ^ 2 > 1.34 ^ 2 := by
       by_cases ha : y1 ≤ 2.515
       · rcases sh_g3fun_lo_202 y1 y3 y5 h1l ha h3l hA h5l h5le with h | h
         · exact Or.inl (by linarith)
@@ -347,18 +347,18 @@ private theorem pemkwu_ordered (y1 y2 y3 y4 y5 y6 : ℝ)
         have hq : (qrToQ ⟨(4836291807001 : Int), 9999999999999⟩ : ℝ) = (4836291807001 : ℝ) /
           10000000000000 := by rw [qrToQ_toR]; norm_num
         rw [hq]; exact cos_1066_ge_thr
-      have hx : (tBox pem_cos_bandA_box).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-        fin_cases i <;> simp only [pem_cos_bandA_box,
+      have hx : (tBox pemCosBandABox).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
+        fin_cases i <;> simp only [pemCosBandABox,
           vec6, tBox, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_hplus_eq,
             sqrt8_le_rat]
       rcases pem_eval_cos 1.066 (by norm_num) (by linarith [Real.pi_gt_three])
           ⟨(4836291807001 : Int), 9999999999999⟩ hthr .z2_15_24 (Or.inr rfl)
-          pem_cos_bandA_box pem_cos_bandA_tree pem_cos_bandA_ok
-          (by unfold pem_cos_bandA_box vec6; simp only [qrToQ_def]; norm_num)
-          (by unfold pem_cos_bandA_box vec6; simp only [qrToQ_def]; norm_num)
-          (fun i => by fin_cases i <;> (unfold pem_cos_bandA_box vec6; simp only [qrToQ_def]) <;>
+          pemCosBandABox pemCosBandATree pem_cos_bandA_ok
+          (by unfold pemCosBandABox vec6; simp only [qrToQ_def]; norm_num)
+          (by unfold pemCosBandABox vec6; simp only [qrToQ_def]; norm_num)
+          (fun i => by fin_cases i <;> (unfold pemCosBandABox vec6; simp only [qrToQ_def]) <;>
             norm_num)
-          (fun i => by fin_cases i <;> (unfold pem_cos_bandA_box vec6; simp only [qrToQ_def]) <;>
+          (fun i => by fin_cases i <;> (unfold pemCosBandABox vec6; simp only [qrToQ_def]) <;>
             norm_num)
           (vec6 y1 y2 y3 y4 y5 y6) hx hdom with hd | hr | he1 | he2 | he3
       · left; simp only [vec6] at *; rw [gamma23Keep135_eq_g3Fun]; unfold aSpine5 bSpine5; linarith
@@ -375,18 +375,18 @@ private theorem pemkwu_ordered (y1 y2 y3 y4 y5 y6 : ℝ)
           have hq : (qrToQ ⟨(421076094101 : Int), 799999999999⟩ : ℝ) = (421076094101 : ℝ) /
             800000000000 := by rw [qrToQ_toR]; norm_num
           rw [hq]; exact cos_10165_ge_thr
-        have hx : (tBox pem_cos_bandB_box).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-          fin_cases i <;> simp only [pem_cos_bandB_box,
+        have hx : (tBox pemCosBandBBox).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
+          fin_cases i <;> simp only [pemCosBandBBox,
             vec6, tBox, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_hplus_eq,
               sqrt8_le_rat]
         rcases pem_eval_cos 1.0165 (by norm_num) (by linarith [Real.pi_gt_three])
             ⟨(421076094101 : Int), 799999999999⟩ hthr .id (Or.inl rfl)
-            pem_cos_bandB_box pem_cos_bandB_tree pem_cos_bandB_ok
-            (by unfold pem_cos_bandB_box vec6; simp only [qrToQ_def]; norm_num)
-            (by unfold pem_cos_bandB_box vec6; simp only [qrToQ_def]; norm_num)
-            (fun i => by fin_cases i <;> (unfold pem_cos_bandB_box vec6; simp only [qrToQ_def]) <;>
+            pemCosBandBBox pemCosBandBTree pem_cos_bandB_ok
+            (by unfold pemCosBandBBox vec6; simp only [qrToQ_def]; norm_num)
+            (by unfold pemCosBandBBox vec6; simp only [qrToQ_def]; norm_num)
+            (fun i => by fin_cases i <;> (unfold pemCosBandBBox vec6; simp only [qrToQ_def]) <;>
               norm_num)
-            (fun i => by fin_cases i <;> (unfold pem_cos_bandB_box vec6; simp only [qrToQ_def]) <;>
+            (fun i => by fin_cases i <;> (unfold pemCosBandBBox vec6; simp only [qrToQ_def]) <;>
               norm_num)
             (vec6 y1 y2 y3 y4 y5 y6) hx hdom with hd | hr | he1 | he2 | he3
         · left; simp only [vec6] at *; rw [gamma23Keep135_eq_g3Fun]; unfold aSpine5 bSpine5;
@@ -405,18 +405,18 @@ private theorem pemkwu_ordered (y1 y2 y3 y4 y5 y6 : ℝ)
             have hq : (qrToQ ⟨(63328950148839 : Int), 99999999999999⟩ : ℝ) = (63328950148839 : ℝ) /
               100000000000000 := by rw [qrToQ_toR]; norm_num
             rw [hq]; exact cos_885_ge_thr
-          have hx : (tBox pem_cos_bandC_box).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-            fin_cases i <;> simp only [pem_cos_bandC_box,
+          have hx : (tBox pemCosBandCBox).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
+            fin_cases i <;> simp only [pemCosBandCBox,
               vec6, tBox, qrToQ_toR] <;> constructor <;> linarith [two_hminus_lo_rat, two_hplus_eq,
                 sqrt8_le_rat]
           rcases pem_eval_cos 0.885 (by norm_num) (by linarith [Real.pi_gt_three])
               ⟨(63328950148839 : Int), 99999999999999⟩ hthr .id (Or.inl rfl)
-              pem_cos_bandC_box pem_cos_bandC_tree pem_cos_bandC_ok
-              (by unfold pem_cos_bandC_box vec6; simp only [qrToQ_def]; norm_num)
-              (by unfold pem_cos_bandC_box vec6; simp only [qrToQ_def]; norm_num)
-              (fun i => by fin_cases i <;> (unfold pem_cos_bandC_box vec6; simp only [qrToQ_def])
+              pemCosBandCBox pemCosBandCTree pem_cos_bandC_ok
+              (by unfold pemCosBandCBox vec6; simp only [qrToQ_def]; norm_num)
+              (by unfold pemCosBandCBox vec6; simp only [qrToQ_def]; norm_num)
+              (fun i => by fin_cases i <;> (unfold pemCosBandCBox vec6; simp only [qrToQ_def])
                 <;> norm_num)
-              (fun i => by fin_cases i <;> (unfold pem_cos_bandC_box vec6; simp only [qrToQ_def])
+              (fun i => by fin_cases i <;> (unfold pemCosBandCBox vec6; simp only [qrToQ_def])
                 <;> norm_num)
               (vec6 y1 y2 y3 y4 y5 y6) hx hdom with hd | hr | he1 | he2 | he3
           · left; simp only [vec6] at *; rw [gamma23Keep135_eq_g3Fun]; unfold aSpine5 bSpine5;
@@ -436,8 +436,8 @@ private theorem pemkwu_ordered (y1 y2 y3 y4 y5 y6 : ℝ)
           · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by linarith)))))
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr he135))))
 
-theorem nliRestPEMKWU : bank_PEMKWU := by
-  unfold bank_PEMKWU
+theorem nliRestPEMKWU : bankPEMKWU := by
+  unfold bankPEMKWU
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   by_cases h53 : y5 ≤ y3
   · exact pemkwu_ordered y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h h53

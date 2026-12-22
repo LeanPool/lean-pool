@@ -1594,7 +1594,7 @@ theorem upsX_pos_of_tri {a b c : ℝ}
   positivity
 
 /-- 64-corner integer concavity check for `c < deltaX x1..x6` (`c * D^3 < deltaXZ`). -/
-def allCornersDeltaXZ_gt (c D l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ) : Bool :=
+def allCornersDeltaXZGt (c D l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ) : Bool :=
   let cD3 := c * D * D * D
   [false, true].all fun b1 =>
   [false, true].all fun b2 =>
@@ -1638,7 +1638,7 @@ private theorem quad_gt_of_endpoints {a b k u v t m : ℝ} (ha : a ≤ 0)
 theorem deltaX_gt_of_allCorners (c D l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ)
     (hD : 0 < D) (hl1 : 0 ≤ l1) (hl2 : 0 ≤ l2) (hl3 : 0 ≤ l3)
     (hl4 : 0 ≤ l4) (hl5 : 0 ≤ l5) (hl6 : 0 ≤ l6)
-    (hcor : allCornersDeltaXZ_gt c D l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 = true)
+    (hcor : allCornersDeltaXZGt c D l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 = true)
     {x1 x2 x3 x4 x5 x6 : ℝ}
     (hx1 : (l1 : ℝ) / D ≤ x1 ∧ x1 ≤ (h1 : ℝ) / D)
     (hx2 : (l2 : ℝ) / D ≤ x2 ∧ x2 ≤ (h2 : ℝ) / D)
@@ -1655,7 +1655,7 @@ theorem deltaX_gt_of_allCorners (c D l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ)
         ((cond b3 h3 l3 : ℤ) / (D : ℝ)) ((cond b4 h4 l4 : ℤ) / (D : ℝ))
         ((cond b5 h5 l5 : ℤ) / (D : ℝ)) ((cond b6 h6 l6 : ℤ) / (D : ℝ)) := by
     intro b1 b2 b3 b4 b5 b6
-    unfold allCornersDeltaXZ_gt at hcor
+    unfold allCornersDeltaXZGt at hcor
     have hz := of_decide_eq_true (all_bool_gt (all_bool_gt (all_bool_gt (all_bool_gt (all_bool_gt
       (all_bool_gt hcor b1) b2) b3) b4) b5) b6)
     rw [deltaX_div_eq_deltaXZ _ _ _ _ _ _ (D : ℝ) hDne]

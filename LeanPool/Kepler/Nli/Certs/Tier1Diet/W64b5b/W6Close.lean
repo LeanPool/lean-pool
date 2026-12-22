@@ -272,7 +272,7 @@ private theorem wtTargetFun_eq_wtTargetFun3d {m4 sub008 : Bool} {y : Fin 6 → �
 
 /-! ## 2. Wave W6 Theorem 1/3: `nliCell3QZECFICwt1` (`792.37 MiB → ~0.75 MiB`, `> 1,000×`!) -/
 
-theorem nliCell3QZECFICwt1 : bank_QZECFICwt1 := by
+theorem nliCell3QZECFICwt1 : bankQZECFICwt1 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hy1 : y1 = Real.sqrt 2 := le_antisymm h1h h1l
   have hy2 : y2 = Real.sqrt 2 := le_antisymm h2h h2l
@@ -293,10 +293,10 @@ theorem nliCell3QZECFICwt1 : bank_QZECFICwt1 := by
         [hm.1])
         (by simp [Kepler.Nli.Engines.OxCompact.vec6]; linarith)
       (by simp [Kepler.Nli.Engines.OxCompact.vec6]; linarith)]
-      have htree := checkWtTreeFlat56_sound true true Shards.tree_wt1_b1 [(4, 5)] Shards.box_wt1_b1
+      have htree := checkWtTreeFlat56_sound true true Shards.treeWt1B1 [(4, 5)] Shards.boxWt1B1
         Shards.cert_wt1_b1
       refine htree (Kepler.Nli.Engines.OxCompact.vec6 1 1 1 y4 a b) ?_ ?_
-      · intro i; fin_cases i <;> simp only [tBox, Shards.box_wt1_b1,
+      · intro i; fin_cases i <;> simp only [tBox, Shards.boxWt1B1,
         Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def] <;>
           norm_num <;> constructor <;> linarith [hm.1, hm.2, hh0]
       · intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact hab
@@ -306,10 +306,10 @@ theorem nliCell3QZECFICwt1 : bank_QZECFICwt1 := by
         [hm.1])
         (by simp [Kepler.Nli.Engines.OxCompact.vec6]; linarith)
       (by simp [Kepler.Nli.Engines.OxCompact.vec6]; linarith)]
-      have htree := checkWtTreeFlat56_sound false true Shards.tree_wt1_b2 [(4, 5)] Shards.box_wt1_b2
+      have htree := checkWtTreeFlat56_sound false true Shards.treeWt1B2 [(4, 5)] Shards.boxWt1B2
         Shards.cert_wt1_b2
       refine htree (Kepler.Nli.Engines.OxCompact.vec6 1 1 1 y4 a b) ?_ ?_
-      · intro i; fin_cases i <;> simp only [tBox, Shards.box_wt1_b2,
+      · intro i; fin_cases i <;> simp only [tBox, Shards.boxWt1B2,
         Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def] <;>
           norm_num <;> constructor <;> linarith [hm.1, hm.2, hh0, hp]
       · intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact hab
@@ -334,10 +334,10 @@ theorem nliCell3QZECFICwt1 : bank_QZECFICwt1 := by
 
 /-! ## 3. Wave W6 Theorem 2/3: `nliCell3QZECFICwt0` (`262.79 MiB → ~0.78 MiB`, `337×`!) -/
 
-theorem nliCell3QZECFICwt0 : bank_QZECFICwt0 := by
+theorem nliCell3QZECFICwt0 : bankQZECFICwt0 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hm := nb17_two_hminus_bounds
-  have htree := checkWtTreeFlat56_sound true false Shards.tree_wt0_main [(4, 5)] Shards.box_wt0_main
+  have htree := checkWtTreeFlat56_sound true false Shards.treeWt0Main [(4, 5)] Shards.boxWt0Main
     Shards.cert_wt0_main
   have hmain : ∀ a b : ℝ, 2 ≤ a → a ≤ 2 * hminus → 2 ≤ b → b ≤ 2 * hminus → a ≤ b →
       0 < wtTargetFun true false (Kepler.Nli.Engines.OxCompact.vec6 1 1 1 y4 a b) := by
@@ -346,7 +346,7 @@ theorem nliCell3QZECFICwt0 : bank_QZECFICwt0 := by
       (by simp [Kepler.Nli.Engines.OxCompact.vec6]; linarith)
       (by simp [Kepler.Nli.Engines.OxCompact.vec6]; linarith)]
     refine htree (Kepler.Nli.Engines.OxCompact.vec6 1 1 1 y4 a b) ?_ ?_
-    · intro i; fin_cases i <;> simp only [tBox, Shards.box_wt0_main,
+    · intro i; fin_cases i <;> simp only [tBox, Shards.boxWt0Main,
       Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def] <;>
         norm_num <;> constructor <;> linarith [hm.1, hm.2]
     · intro p hp; simp only [List.mem_singleton] at hp; subst hp; exact hab
@@ -413,7 +413,7 @@ private theorem sq_le_mul_self {a y : ℝ} (ha : 0 ≤ a) (h : a ≤ y) : a ^ 2 
 
 theorem nliRestQITNPEA1_1_2 : bank_QITNPEA1_1_2 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  norm_num [bank_QITNPEA1lo, bank_QITNPEA1hi, bankGenMid] at h3l h3h h4l h4h ⊢
+  norm_num [bankQITNPEA1lo, bankQITNPEA1hi, bankGenMid] at h3l h3h h4l h4h ⊢
   have hm := nb17_two_hminus_bounds
   have hp : hplus = 1.3254 := rfl
   have hh0 : (2 * h0 : ℝ) = 63 / 25 := by norm_num [h0]
@@ -509,8 +509,8 @@ theorem nliRestQITNPEA1_1_2 : bank_QITNPEA1_1_2 := by
       5)
       s0.1 s0.2 s1.1 s1.2 s2.1 s2.2 s3.1 s3.2 s4.1 s4.2 s5.1 s5.2
     unfold Kepler.Nli.Engines.OxCompact.deltaXY; linarith
-  have hmem_b11 : (tBox Shards.root_qit_b11).mem yv →
-      ∀ x, (tBox Shards.root_qit_b11).mem x →
+  have hmem_b11 : (tBox Shards.rootQitB11).mem yv →
+      ∀ x, (tBox Shards.rootQitB11).mem x →
       (4927 / 2000 : ℝ) ≤ x 0 ∧ x 0 ≤ 63 / 25 ∧
       (2 : ℝ) ≤ x 1 ∧ x 1 ≤ 52897 / 25000 ∧
       (4927 / 2000 : ℝ) ≤ x 2 ∧ x 2 ≤ 63 / 25 ∧
@@ -523,12 +523,12 @@ theorem nliRestQITNPEA1_1_2 : bank_QITNPEA1_1_2 := by
     have b3 := hx 3
     have b4 := hx 4
     have b5 := hx 5
-    simp only [tBox, Shards.root_qit_b11, Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def]
+    simp only [tBox, Shards.rootQitB11, Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def]
       at b0 b1 b2 b3 b4 b5
     norm_num at b0 b1 b2 b3 b4 b5
     exact ⟨b0.1, b0.2, b1.1, b1.2, b2.1, b2.2, b3.1, b3.2, b4.1, b4.2, b5.1, b5.2⟩
-  have hmem_b01 : (tBox Shards.root_qit_b01).mem yv →
-      ∀ x, (tBox Shards.root_qit_b01).mem x →
+  have hmem_b01 : (tBox Shards.rootQitB01).mem yv →
+      ∀ x, (tBox Shards.rootQitB01).mem x →
       (63 / 25 : ℝ) ≤ x 0 ∧ x 0 ≤ 6627 / 2500 ∧
       (2 : ℝ) ≤ x 1 ∧ x 1 ≤ 52897 / 25000 ∧
       (4927 / 2000 : ℝ) ≤ x 2 ∧ x 2 ≤ 63 / 25 ∧
@@ -541,18 +541,18 @@ theorem nliRestQITNPEA1_1_2 : bank_QITNPEA1_1_2 := by
     have b3 := hx 3
     have b4 := hx 4
     have b5 := hx 5
-    simp only [tBox, Shards.root_qit_b01, Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def]
+    simp only [tBox, Shards.rootQitB01, Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def]
       at b0 b1 b2 b3 b4 b5
     norm_num at b0 b1 b2 b3 b4 b5
     exact ⟨b0.1, b0.2, b1.1, b1.2, b2.1, b2.2, b3.1, b3.2, b4.1, b4.2, b5.1, b5.2⟩
   by_cases h1c : y1 ≤ (63 / 25 : ℝ)
-  · have hmem : (tBox Shards.root_qit_b11).mem yv := by
+  · have hmem : (tBox Shards.rootQitB11).mem yv := by
       intro i; fin_cases i <;>
-        simp only [tBox, Shards.root_qit_b11, yv, Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def] <;>
+        simp only [tBox, Shards.rootQitB11, yv, Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def] <;>
         norm_num <;> constructor <;> linarith [hm.1, hp]
     have hb := hmem_b11 hmem
     have hgoal := Kepler.Nli.Engines.RestCompact.restGamma4_tree_sound_analytic
-      Shards.cfg_qit_b11 [] [] .id Shards.root_qit_b11 Shards.tree_qit_b11
+      Shards.cfgQitB11 [] [] .id Shards.rootQitB11 Shards.treeQitB11
       Shards.tree_qit_b11_ok
       (fun h => absurd rfl h)
       (fun x hx i => by
@@ -564,24 +564,24 @@ theorem nliRestQITNPEA1_1_2 : bank_QITNPEA1_1_2 := by
       (fun x hx i => by
         obtain ⟨b0l, b0h, b1l, b1h, b2l, b2h, b3l, b3h, b4l, b4h, b5l, b5h⟩ := hb x hx
         have h2h0 : (2 : ℝ) * h0 = 63 / 25 := by norm_num [h0]
-        fin_cases i <;> dsimp [Shards.cfg_qit_b11, Kepler.Nli.Engines.OxCompact.vec6] <;> linarith)
+        fin_cases i <;> dsimp [Shards.cfgQitB11, Kepler.Nli.Engines.OxCompact.vec6] <;> linarith)
       trivial yv hmem (fun h => absurd rfl h)
     rcases hgoal with ⟨F, hF, hpos⟩ | ⟨c, hc, _⟩ | ⟨o, ho, _⟩
     · simp only [List.mem_singleton] at hF; subst hF
-      unfold Kepler.Nli.Engines.RestCompact.restGamma4F Shards.cfg_qit_b11 at hpos
+      unfold Kepler.Nli.Engines.RestCompact.restGamma4F Shards.cfgQitB11 at hpos
       simp only [yv, Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def, Bool.false_eq_true, ↓reduceIte]
         at hpos
       norm_num at hpos ⊢; linarith
     · simp at hc
     · simp at ho
   · push Not at h1c
-    have hmem : (tBox Shards.root_qit_b01).mem yv := by
+    have hmem : (tBox Shards.rootQitB01).mem yv := by
       intro i; fin_cases i <;>
-        simp only [tBox, Shards.root_qit_b01, yv, Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def] <;>
+        simp only [tBox, Shards.rootQitB01, yv, Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def] <;>
         norm_num <;> constructor <;> linarith [hm.1, hp]
     have hb := hmem_b01 hmem
     have hgoal := Kepler.Nli.Engines.RestCompact.restGamma4_tree_sound_analytic
-      Shards.cfg_qit_b01 [] [] .id Shards.root_qit_b01 Shards.tree_qit_b01
+      Shards.cfgQitB01 [] [] .id Shards.rootQitB01 Shards.treeQitB01
       Shards.tree_qit_b01_ok
       (fun h => absurd rfl h)
       (fun x hx i => by
@@ -593,11 +593,11 @@ theorem nliRestQITNPEA1_1_2 : bank_QITNPEA1_1_2 := by
       (fun x hx i => by
         obtain ⟨b0l, b0h, b1l, b1h, b2l, b2h, b3l, b3h, b4l, b4h, b5l, b5h⟩ := hb x hx
         have h2h0 : (2 : ℝ) * h0 = 63 / 25 := by norm_num [h0]
-        fin_cases i <;> dsimp [Shards.cfg_qit_b01, Kepler.Nli.Engines.OxCompact.vec6] <;> linarith)
+        fin_cases i <;> dsimp [Shards.cfgQitB01, Kepler.Nli.Engines.OxCompact.vec6] <;> linarith)
       trivial yv hmem (fun h => absurd rfl h)
     rcases hgoal with ⟨F, hF, hpos⟩ | ⟨c, hc, _⟩ | ⟨o, ho, _⟩
     · simp only [List.mem_singleton] at hF; subst hF
-      unfold Kepler.Nli.Engines.RestCompact.restGamma4F Shards.cfg_qit_b01 at hpos
+      unfold Kepler.Nli.Engines.RestCompact.restGamma4F Shards.cfgQitB01 at hpos
       simp only [yv, Kepler.Nli.Engines.OxCompact.vec6, qrToQ_def, Bool.false_eq_true, ↓reduceIte]
         at hpos
       norm_num at hpos ⊢; linarith

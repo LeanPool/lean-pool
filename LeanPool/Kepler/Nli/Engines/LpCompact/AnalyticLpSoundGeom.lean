@@ -37,40 +37,40 @@ open scoped Topology BigOperators
 /-! ## 1. Elementary Helpers & Linear / Polynomial Enclosures -/
 
 /-- Reuse the shared analytic operation `AnalyticBase56.opt_some` in the certificate checker. -/
-abbrev opt_some_lp := @AnalyticBase56.opt_some
+abbrev optSomeLp := @AnalyticBase56.opt_some
 
 theorem qrToQ_real_lp (q : QR) : (OxCompact.qrToQ q : ℝ) = (q.n : ℝ) / ((q.d + 1 : Nat) : ℝ) := by
   rw [OxCompact.qrToQ_def]; push_cast; rfl
 
 /-- Reuse the shared analytic operation `AnalyticBase56.fin6_cases` in the certificate checker. -/
-abbrev fin6_cases_lp := @AnalyticBase56.fin6_cases
+abbrev fin6CasesLp := @AnalyticBase56.fin6_cases
 /-- Reuse the shared analytic operation `AnalyticBase56.hasFDerivAt_coord6` in the certificate
 checker. -/
-abbrev hasFDerivAt_coord6 := @AnalyticBase56.hasFDerivAt_coord6
+abbrev hasFDerivAtCoord6 := @AnalyticBase56.hasFDerivAtCoord6
 /-- Reuse the shared analytic operation `AnalyticBase56.hasFDerivAt_sq6` in the certificate
 checker. -/
-abbrev hasFDerivAt_sq6 := @AnalyticBase56.hasFDerivAt_sq6
+abbrev hasFDerivAtSq6 := @AnalyticBase56.hasFDerivAtSq6
 /-- Reuse the shared analytic operation `AnalyticBase56.partial1_coord6` in the certificate
 checker. -/
-abbrev partial1_coord6 := @AnalyticBase56.partial1_coord6
+abbrev partial1Coord6 := @AnalyticBase56.partial1Coord6
 /-- Reuse the shared analytic operation `AnalyticBase56.partial2_coord6` in the certificate
 checker. -/
-abbrev partial2_coord6 := @AnalyticBase56.partial2_coord6
+abbrev partial2Coord6 := @AnalyticBase56.partial2Coord6
 /-- Reuse the shared analytic operation `AnalyticBase56.contDiff_coord6` in the certificate
 checker. -/
-abbrev contDiff_coord6_lp := @AnalyticBase56.contDiff_coord6
+abbrev contDiffCoord6Lp := @AnalyticBase56.contDiffCoord6
 /-- Reuse the shared analytic operation `AnalyticBase56.partial1_const6` in the certificate
 checker. -/
-abbrev partial1_const_lp := @AnalyticBase56.partial1_const6
+abbrev partial1ConstLp := @AnalyticBase56.partial1_const6
 /-- Reuse the shared analytic operation `AnalyticBase56.partial2_const6` in the certificate
 checker. -/
-abbrev partial2_const_lp := @AnalyticBase56.partial2_const6
+abbrev partial2ConstLp := @AnalyticBase56.partial2_const6
 /-- Reuse the shared analytic operation `AnalyticBase56.partial1_sq_coord6` in the certificate
 checker. -/
-abbrev partial1_sq_coord6 := @AnalyticBase56.partial1_sq_coord6
+abbrev partial1SqCoord6 := @AnalyticBase56.partial1SqCoord6
 /-- Reuse the shared analytic operation `AnalyticBase56.partial2_sq_coord6` in the certificate
 checker. -/
-abbrev partial2_sq_coord6 := @AnalyticBase56.partial2_sq_coord6
+abbrev partial2SqCoord6 := @AnalyticBase56.partial2SqCoord6
 
 theorem siMem_sum6_lin {b : CBox6} (c0 : ℝ) (g : Fin 6 → ℝ) {c0I : SI} {gI : Fin 6 → SI}
     (hc0 : siMem c0I c0) (hg : ∀ k, siMem (gI k) (g k)) (hv : boxValidB b.lo b.hi = true) :
@@ -94,13 +94,13 @@ theorem siMem_sum6_lin {b : CBox6} (c0 : ℝ) (g : Fin 6 → ℝ) {c0I : SI} {gI
         ((boxMidV2 b 3 * g 3 + boxMidV2 b 4 * g 4) + boxMidV2 b 5 * g 5) := by
       rw [Fin.sum_univ_six]; ring
     rw [hsum]
-    exact siMem_addK hc0
-      (siMem_addK (siMem_addK (siMem_addK (siMem_mul56K (hb.c_mem 0) (hg 0)) (siMem_mul56K (hb.c_mem
+    exact siMemAddK hc0
+      (siMemAddK (siMemAddK (siMemAddK (siMemMul56K (hb.c_mem 0) (hg 0)) (siMemMul56K (hb.c_mem
         1) (hg 1)))
-                              (siMem_mul56K (hb.c_mem 2) (hg 2)))
-                  (siMem_addK (siMem_addK (siMem_mul56K (hb.c_mem 3) (hg 3)) (siMem_mul56K (hb.c_mem
+                              (siMemMul56K (hb.c_mem 2) (hg 2)))
+                  (siMemAddK (siMemAddK (siMemMul56K (hb.c_mem 3) (hg 3)) (siMemMul56K (hb.c_mem
                     4) (hg 4)))
-                              (siMem_mul56K (hb.c_mem 5) (hg 5))))
+                              (siMemMul56K (hb.c_mem 5) (hg 5))))
   refine ⟨huv, fun x hx => siMem_ziInfL huv ?_⟩
   have hdiff : (c0 + ∑ k : Fin 6, x k * g k) - (c0 + ∑ k : Fin 6, boxMidV2 b k * g k) =
       ∑ k : Fin 6, (x k - boxMidV2 b k) * g k := by
@@ -109,7 +109,7 @@ theorem siMem_sum6_lin {b : CBox6} (c0 : ℝ) (g : Fin 6 → ℝ) {c0I : SI} {gI
       rw [Finset.sum_sub_distrib]; ring]
     exact Finset.sum_congr rfl fun k _ => by ring
   rw [hdiff]
-  have hbd := ztSum6_bound_lp (fun k => box.w.get k) (fun k => ziAbsL (gI k))
+  have hbd := ztSum6BoundLp (fun k => box.w.get k) (fun k => ziAbsL (gI k))
     (fun k => x k - boxMidV2 b k) g (sBoxOk_delta_bound hb hx)
     (fun k => by rw [ziAbsL_eq]; exact siMem_abs (hg k))
   simpa [ur, SBoxW.get] using hbd
@@ -139,7 +139,7 @@ theorem aEncl_lin6_comp {b : CBox6} (c0 : ℝ) (g : Fin 6 → ℝ) (u : ℝ → 
   have _ := hc0; have _ := huFb
   set L : (Fin 6 → ℝ) → ℝ := fun x => c0 + ∑ k : Fin 6, x k * g k
   have hL_cd : ∀ x, ContDiffAt ℝ 2 L x := fun x =>
-    contDiffAt_const.add (ContDiffAt.sum fun k _ => (contDiff_coord6_lp k).contDiffAt.mul
+    contDiffAt_const.add (ContDiffAt.sum fun k _ => (contDiffCoord6Lp k).contDiffAt.mul
       contDiffAt_const)
   have hL_p1 : ∀ i x, partial1 i L x = g i := fun i x => by
     have hf : HasFDerivAt L (∑ k : Fin 6, g k • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin
@@ -149,7 +149,7 @@ theorem aEncl_lin6_comp {b : CBox6} (c0 : ℝ) (g : Fin 6 → ℝ) (u : ℝ → 
       have hs : HasFDerivAt (fun y : Fin 6 → ℝ => ∑ k : Fin 6, y k * g k)
           (∑ k : Fin 6, g k • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 6 => ℝ) k) x := by
         refine HasFDerivAt.fun_sum fun k _ => ?_
-        exact ((hasFDerivAt_coord6 k x).mul_const (g k)).congr_fderiv (by ext v; simp)
+        exact ((hasFDerivAtCoord6 k x).mul_const (g k)).congr_fderiv (by ext v; simp)
       exact (h0.add hs).congr_fderiv (by simp)
     unfold partial1; rw [hf.fderiv]
     have happ : ∀ (s : Finset (Fin 6)) (v : Fin 6 → ℝ),
@@ -169,7 +169,7 @@ theorem aEncl_lin6_comp {b : CBox6} (c0 : ℝ) (g : Fin 6 → ℝ) (u : ℝ → 
     have hm : boxMemV2 b (boxMidV2 b) := sBoxOk_mid_mem (mkSBox56_ok hv)
     change siMem _ (partial1 i (u ∘ L) (boxMidV2 b))
     rw [partial1_comp ((hu _ hm).of_le (by norm_num)) ((hL_cd _).of_le (by norm_num)) i, hL_p1]
-    have h := siMem_mul56K huFv (hg i)
+    have h := siMemMul56K huFv (hg i)
     fin_cases i <;> exact h
   · intro i j ξ hξ
     change siMem _ (partial2 j i (u ∘ L) ξ)
@@ -177,7 +177,7 @@ theorem aEncl_lin6_comp {b : CBox6} (c0 : ℝ) (g : Fin 6 → ℝ) (u : ℝ → 
     have hs := huSb ξ hξ
     have hpair : ∀ (a b' : Fin 6), siMem (siMul56K (siMul56K uSb (gI a)) (gI b')) (deriv (deriv u)
       (L ξ) * g a * g b') :=
-      fun a b' => siMem_mul56K (siMem_mul56K hs (hg a)) (hg b')
+      fun a b' => siMemMul56K (siMemMul56K hs (hg a)) (hg b')
     match i, j with
     | ⟨0, _⟩, ⟨0, _⟩ => exact hpair 0 0
     | ⟨1, _⟩, ⟨0, _⟩ => exact hpair 0 1
@@ -255,32 +255,32 @@ private theorem contDiff_negSinPoly11 : ContDiff ℝ 2 negSinPoly11 := by
 
 private theorem siMem_negSin11VP {tI : SI} {t : ℝ} (ht : siMem tI t) :
     siMem (negSin11VP tI).1 (negSinPoly11 t) ∧ siMem (negSin11VP tI).2 (negSin11D1 t) := by
-  have t2 := siMem_mul56K ht ht
+  have t2 := siMemMul56K ht ht
   refine ⟨?_, ?_⟩
   · unfold negSin11VP negSinPoly11; dsimp only
-    exact siMem_mul56K ht (siMem_addK (siMem_negK lOne_mem) (siMem_mul56K t2 (siMem_addK lInv3_mem
-      (siMem_mul56K t2 (siMem_addK (by convert siMem_negK lInv5_mem using 1; ring) (siMem_mul56K t2
-        (siMem_addK lInv7_mem
-        (siMem_mul56K t2 (siMem_addK (by convert siMem_negK lInv9_mem using 1; ring) (siMem_mul56K
+    exact siMemMul56K ht (siMemAddK (siMemNegK lOne_mem) (siMemMul56K t2 (siMemAddK lInv3_mem
+      (siMemMul56K t2 (siMemAddK (by convert siMemNegK lInv5_mem using 1; ring) (siMemMul56K t2
+        (siMemAddK lInv7_mem
+        (siMemMul56K t2 (siMemAddK (by convert siMemNegK lInv9_mem using 1; ring) (siMemMul56K
           t2 lInv11_mem))))))))))
   · unfold negSin11VP negSin11D1; dsimp only
-    exact siMem_addK (siMem_negK lOne_mem) (siMem_mul56K t2 (siMem_addK lInv2_mem
-      (siMem_mul56K t2 (siMem_addK (by convert siMem_negK lInv4_mem using 1; ring) (siMem_mul56K t2
-        (siMem_addK lInv6_mem
-        (siMem_mul56K t2 (siMem_addK (by convert siMem_negK lInv8_mem using 1; ring) (siMem_mul56K
+    exact siMemAddK (siMemNegK lOne_mem) (siMemMul56K t2 (siMemAddK lInv2_mem
+      (siMemMul56K t2 (siMemAddK (by convert siMemNegK lInv4_mem using 1; ring) (siMemMul56K t2
+        (siMemAddK lInv6_mem
+        (siMemMul56K t2 (siMemAddK (by convert siMemNegK lInv8_mem using 1; ring) (siMemMul56K
           t2 lInv10_mem)))))))))
 
 private theorem siMem_negSin11D2 {tI : SI} {t : ℝ} (ht : siMem tI t) :
     siMem (negSin11D2 tI) (negSin11D2R t) := by
-  have t2 := siMem_mul56K ht ht
+  have t2 := siMemMul56K ht ht
   unfold negSin11D2 negSin11D2R
-  exact siMem_mul56K ht (siMem_addK lOne_mem (siMem_mul56K t2 (siMem_addK (by
-    convert siMem_negK lInv3_mem using 1
+  exact siMemMul56K ht (siMemAddK lOne_mem (siMemMul56K t2 (siMemAddK (by
+    convert siMemNegK lInv3_mem using 1
     ring)
-    (siMem_mul56K t2 (siMem_addK lInv5_mem (siMem_mul56K t2 (siMem_addK (by
-      convert siMem_negK lInv7_mem using 1
+    (siMemMul56K t2 (siMemAddK lInv5_mem (siMemMul56K t2 (siMemAddK (by
+      convert siMemNegK lInv7_mem using 1
       ring)
-      (siMem_mul56K t2 lInv9_mem))))))))
+      (siMemMul56K t2 lInv9_mem))))))))
 
 private theorem siMem_negSin11D12 {tI : SI} {t : ℝ} (ht : siMem tI t) :
     siMem (negSin11D12 tI).1 (negSin11D1 t) ∧ siMem (negSin11D12 tI).2 (negSin11D2R t) := by
@@ -361,7 +361,7 @@ theorem evalNegSin11Lin_encl {b : CBox6} (negSign : Bool) (Lc0 : QR) (Ly : Fin 6
                 4)))
                       (siMul56K (mkSBox56 b).c.c5 (gI 5))))) lPi2)
       (c0R + ∑ k : Fin 6, boxMidV2 b k * gR k) := by
-    have h := siMem_subK hlin.1 lPi2_mem
+    have h := siMemSubK hlin.1 lPi2_mem
     rwa [show (OxCompact.qrToQ Lc0 : ℝ) + ∑ k : Fin 6, boxMidV2 b k * gR k - Real.pi / 2 =
         c0R + ∑ k : Fin 6, boxMidV2 b k * gR k by dsimp [c0R]; ring] at h
   have htB : ∀ x, boxMemV2 b x →
@@ -380,7 +380,7 @@ theorem evalNegSin11Lin_encl {b : CBox6} (negSign : Bool) (Lc0 : QR) (Ly : Fin 6
                    (mkSBox56 b).w.w5))))
         (c0R + ∑ k : Fin 6, x k * gR k) := fun x hx =>
     siMem_ziInfL htv (by
-      have hbd := ztSum6_bound_lp (fun k => (mkSBox56 b).w.get k) (fun k => ziAbsL (gI k))
+      have hbd := ztSum6BoundLp (fun k => (mkSBox56 b).w.get k) (fun k => ziAbsL (gI k))
         (fun k => x k - boxMidV2 b k) gR (sBoxOk_delta_bound (mkSBox56_ok hv) hx)
         (fun k => by rw [ziAbsL_eq]; exact siMem_abs (hg k))
       have hdiff : (c0R + ∑ k : Fin 6, x k * gR k) - (c0R + ∑ k : Fin 6, boxMidV2 b k * gR k) =
@@ -401,18 +401,18 @@ theorem evalNegSin11Lin_encl {b : CBox6} (negSign : Bool) (Lc0 : QR) (Ly : Fin 6
   have hA : AEncl b f res.1 := by
     have hcomp : AEncl b (fun x => u (c0R + ∑ k : Fin 6, x k * gR k)) res.1 := by
       cases negSign
-      · refine aEncl_lin6_comp c0R gR u hv (siMem_subK (siMem_packQR56K Lc0) lPi2_mem) hg
+      · refine aEncl_lin6_comp c0R gR u hv (siMemSubK (siMem_packQR56K Lc0) lPi2_mem) hg
           (fun _ _ => by simp only [u, Bool.false_eq_true, ↓reduceIte]; exact
             (contDiff_negSinPoly11.sub contDiff_const).contDiffAt)
-          (by simp only [u, Bool.false_eq_true, ↓reduceIte]; exact siMem_subK hpv.1 (siMem_packQR56K
+          (by simp only [u, Bool.false_eq_true, ↓reduceIte]; exact siMemSubK hpv.1 (siMem_packQR56K
             remQ))
           (by rw [hdu]; exact hpv.2)
           (fun x hx => by rw [hdu]; exact (siMem_negSin11VP (htB x hx)).2)
           (fun x hx => by rw [hd2u]; exact siMem_negSin11D2 (htB x hx))
-      · refine aEncl_lin6_comp c0R gR u hv (siMem_subK (siMem_packQR56K Lc0) lPi2_mem) hg
+      · refine aEncl_lin6_comp c0R gR u hv (siMemSubK (siMem_packQR56K Lc0) lPi2_mem) hg
           (fun _ _ => by simp only [u, ↓reduceIte]; exact (contDiff_negSinPoly11.add
             contDiff_const).contDiffAt)
-          (by simp only [u, ↓reduceIte]; exact siMem_addK hpv.1 (siMem_packQR56K remQ))
+          (by simp only [u, ↓reduceIte]; exact siMemAddK hpv.1 (siMem_packQR56K remQ))
           (by rw [hdu]; exact hpv.2)
           (fun x hx => by rw [hdu]; exact (siMem_negSin11VP (htB x hx)).2)
           (fun x hx => by rw [hd2u]; exact siMem_negSin11D2 (htB x hx))
@@ -442,48 +442,48 @@ theorem evalCosSinLin_encl {b : CBox6} (uc0 : QR) (uy : Fin 6 → QR) (remQ : QR
   have hg : ∀ k, siMem (gI k) (gR k) := fun k => siMem_packQR56K (uy k)
   have hlin := siMem_sum6_lin (OxCompact.qrToQ uc0 : ℝ) gR (siMem_packQR56K uc0) hg hv
   have hcu := hlin.1; have huB := hlin.2
-  have u2 := siMem_mul56K hcu hcu
-  have uB2 := fun x hx => siMem_mul56K (huB x hx) (huB x hx)
-  have hcV := siMem_addK lOne_mem (siMem_mul56K u2 (siMem_addK (by
-        convert siMem_negK lInv2_mem using 1) (siMem_mul56K u2
-    (siMem_addK lInv4_mem (siMem_mul56K u2 (siMem_addK (by convert siMem_negK lInv6_mem using 1)
-      (siMem_mul56K u2 (siMem_addK lInv8_mem (siMem_mul56K u2 (by
-        convert siMem_negK lInv10_mem using 1))))))))))
-  have hsV := siMem_mul56K hcu (siMem_addK lOne_mem (siMem_mul56K u2 (siMem_addK (by
-    convert siMem_negK lInv3_mem using 1)
-    (siMem_mul56K u2 (siMem_addK lInv5_mem (siMem_mul56K u2 (siMem_addK (by
-      convert siMem_negK lInv7_mem using 1)
-      (siMem_mul56K u2 lInv9_mem))))))))
-  have hsdV := siMem_addK lOne_mem (siMem_mul56K u2 (siMem_addK (by
-        convert siMem_negK lInv2_mem using 1) (siMem_mul56K u2
-    (siMem_addK lInv4_mem (siMem_mul56K u2 (siMem_addK (by convert siMem_negK lInv6_mem using 1)
-      (siMem_mul56K u2 lInv8_mem)))))))
+  have u2 := siMemMul56K hcu hcu
+  have uB2 := fun x hx => siMemMul56K (huB x hx) (huB x hx)
+  have hcV := siMemAddK lOne_mem (siMemMul56K u2 (siMemAddK (by
+        convert siMemNegK lInv2_mem using 1) (siMemMul56K u2
+    (siMemAddK lInv4_mem (siMemMul56K u2 (siMemAddK (by convert siMemNegK lInv6_mem using 1)
+      (siMemMul56K u2 (siMemAddK lInv8_mem (siMemMul56K u2 (by
+        convert siMemNegK lInv10_mem using 1))))))))))
+  have hsV := siMemMul56K hcu (siMemAddK lOne_mem (siMemMul56K u2 (siMemAddK (by
+    convert siMemNegK lInv3_mem using 1)
+    (siMemMul56K u2 (siMemAddK lInv5_mem (siMemMul56K u2 (siMemAddK (by
+      convert siMemNegK lInv7_mem using 1)
+      (siMemMul56K u2 lInv9_mem))))))))
+  have hsdV := siMemAddK lOne_mem (siMemMul56K u2 (siMemAddK (by
+        convert siMemNegK lInv2_mem using 1) (siMemMul56K u2
+    (siMemAddK lInv4_mem (siMemMul56K u2 (siMemAddK (by convert siMemNegK lInv6_mem using 1)
+      (siMemMul56K u2 lInv8_mem)))))))
   have hsdB : ∀ x, boxMemV2 b x → siMem _ (sinPoly9D1R ((OxCompact.qrToQ uc0 : ℝ) + ∑ k : Fin 6, x k
     * gR k)) := fun x hx => by
     unfold sinPoly9D1R
-    exact siMem_addK lOne_mem (siMem_mul56K (uB2 x hx) (siMem_addK (by
-        convert siMem_negK lInv2_mem using 1
-        ring) (siMem_mul56K (uB2 x hx)
-      (siMem_addK lInv4_mem (siMem_mul56K (uB2 x hx) (siMem_addK (by
-        convert siMem_negK lInv6_mem using 1
+    exact siMemAddK lOne_mem (siMemMul56K (uB2 x hx) (siMemAddK (by
+        convert siMemNegK lInv2_mem using 1
+        ring) (siMemMul56K (uB2 x hx)
+      (siMemAddK lInv4_mem (siMemMul56K (uB2 x hx) (siMemAddK (by
+        convert siMemNegK lInv6_mem using 1
         ring)
-        (siMem_mul56K (uB2 x hx) lInv8_mem)))))))
+        (siMemMul56K (uB2 x hx) lInv8_mem)))))))
   have hcd2B : ∀ x, boxMemV2 b x → siMem _ (cosPoly10D2R ((OxCompact.qrToQ uc0 : ℝ) + ∑ k : Fin 6, x
     k * gR k)) := fun x hx => by
     unfold cosPoly10D2R
-    exact siMem_addK (siMem_negK lOne_mem) (siMem_mul56K (uB2 x hx) (siMem_addK lInv2_mem
-      (siMem_mul56K (uB2 x hx)
-      (siMem_addK (by convert siMem_negK lInv4_mem using 1; ring) (siMem_mul56K (uB2 x hx)
-        (siMem_addK lInv6_mem
-        (siMem_mul56K (uB2 x hx) (by convert siMem_negK lInv8_mem using 1; ring))))))))
+    exact siMemAddK (siMemNegK lOne_mem) (siMemMul56K (uB2 x hx) (siMemAddK lInv2_mem
+      (siMemMul56K (uB2 x hx)
+      (siMemAddK (by convert siMemNegK lInv4_mem using 1; ring) (siMemMul56K (uB2 x hx)
+        (siMemAddK lInv6_mem
+        (siMemMul56K (uB2 x hx) (by convert siMemNegK lInv8_mem using 1; ring))))))))
   have hsd2B : ∀ x, boxMemV2 b x → siMem _ (sinPoly9D2R ((OxCompact.qrToQ uc0 : ℝ) + ∑ k : Fin 6, x
     k * gR k)) := fun x hx => by
     unfold sinPoly9D2R
-    exact siMem_mul56K (huB x hx) (siMem_addK (siMem_negK lOne_mem) (siMem_mul56K (uB2 x hx)
-      (siMem_addK lInv3_mem (siMem_mul56K (uB2 x hx) (siMem_addK (by
-        convert siMem_negK lInv5_mem using 1
+    exact siMemMul56K (huB x hx) (siMemAddK (siMemNegK lOne_mem) (siMemMul56K (uB2 x hx)
+      (siMemAddK lInv3_mem (siMemMul56K (uB2 x hx) (siMemAddK (by
+        convert siMemNegK lInv5_mem using 1
         ring)
-        (siMem_mul56K (uB2 x hx) lInv7_mem))))))
+        (siMemMul56K (uB2 x hx) lInv7_mem))))))
   have hcd1 : ∀ t, deriv (fun s => cosPoly10 s - (OxCompact.qrToQ remQ : ℝ)) t = -sinPoly9 t :=
     fun t => ((hasDerivAt_cosPoly10 t).sub_const _).deriv
   have hcd2 : ∀ t, deriv (deriv (fun s => cosPoly10 s - (OxCompact.qrToQ remQ : ℝ))) t =
@@ -503,15 +503,15 @@ theorem evalCosSinLin_encl {b : CBox6} (uc0 : QR) (uy : Fin 6 → QR) (remQ : QR
       (OxCompact.qrToQ remQ : ℝ))
       hv (siMem_packQR56K uc0) hg
       (fun _ _ => (contDiff_cosPoly10.sub contDiff_const).contDiffAt)
-      (siMem_subK (by convert hcV using 1; unfold cosPoly10; ring) (siMem_packQR56K remQ))
-      (by rw [hcd1]; exact siMem_negK (by convert hsV using 1; unfold sinPoly9; ring))
+      (siMemSubK (by convert hcV using 1; unfold cosPoly10; ring) (siMem_packQR56K remQ))
+      (by rw [hcd1]; exact siMemNegK (by convert hsV using 1; unfold sinPoly9; ring))
       (fun x hx => by
         rw [hcd1]; unfold sinPoly9
-        exact siMem_negK (siMem_mul56K (huB x hx) (siMem_addK lOne_mem (siMem_mul56K (uB2 x hx)
-          (siMem_addK (by convert siMem_negK lInv3_mem using 1; ring) (siMem_mul56K (uB2 x hx)
-            (siMem_addK lInv5_mem
-            (siMem_mul56K (uB2 x hx) (siMem_addK (by convert siMem_negK lInv7_mem using 1; ring)
-              (siMem_mul56K (uB2 x hx) lInv9_mem))))))))))
+        exact siMemNegK (siMemMul56K (huB x hx) (siMemAddK lOne_mem (siMemMul56K (uB2 x hx)
+          (siMemAddK (by convert siMemNegK lInv3_mem using 1; ring) (siMemMul56K (uB2 x hx)
+            (siMemAddK lInv5_mem
+            (siMemMul56K (uB2 x hx) (siMemAddK (by convert siMemNegK lInv7_mem using 1; ring)
+              (siMemMul56K (uB2 x hx) lInv9_mem))))))))))
       (fun x hx => by rw [hcd2]; exact hcd2B x hx)
     exact hcomp
   have hAs : AEncl b fs res.2.1 := by
@@ -519,7 +519,7 @@ theorem evalCosSinLin_encl {b : CBox6} (uc0 : QR) (uy : Fin 6 → QR) (remQ : QR
       (OxCompact.qrToQ remQ : ℝ))
       hv (siMem_packQR56K uc0) hg
       (fun _ _ => (contDiff_sinPoly9.add contDiff_const).contDiffAt)
-      (siMem_addK (by convert hsV using 1; unfold sinPoly9; ring) (siMem_packQR56K remQ))
+      (siMemAddK (by convert hsV using 1; unfold sinPoly9; ring) (siMem_packQR56K remQ))
       (by rw [hsd1]; convert hsdV using 1; unfold sinPoly9D1R; ring)
       (fun x hx => by rw [hsd1]; exact hsdB x hx)
       (fun x hx => by rw [hsd2]; exact hsd2B x hx)
@@ -563,19 +563,19 @@ private theorem negSin11_rhazim_enclosure {b : CBox6} (remQ : QR)
       (htAO.diff2 x hx)), ?_, ?_, ?_⟩
     · rw [show -(OxCompact.qrToQ remQ : ℝ) + negSinPoly11 (tF (boxMidV2 b)) = negSinPoly11 (tF
       (boxMidV2 b)) - (OxCompact.qrToQ remQ : ℝ) by ring]
-      exact siMem_subK hpvO.1 (siMem_packQR56K remQ)
+      exact siMemSubK hpvO.1 (siMem_packQR56K remQ)
     · intro i
       have hgm : siMem (siMul56K (negSin11VP tAO.v).2 (afgGet tAO.g i)) (partial1 i (fun x =>
         -(OxCompact.qrToQ remQ : ℝ) + negSinPoly11 (tF x)) (boxMidV2 b)) := by
         change siMem _ (partial1 i (fun y => -(OxCompact.qrToQ remQ : ℝ) + (negSinPoly11 ∘ tF) y)
           (boxMidV2 b))
         rw [partial1_add contDiffAt_const ((contDiff_negSinPoly11.contDiffAt.comp _ (htAO.diff2 _
-          htAO.mid_mem)).of_le (by norm_num : (1 : WithTop ℕ∞) ≤ 2)) i, partial1_const_lp,
+          htAO.mid_mem)).of_le (by norm_num : (1 : WithTop ℕ∞) ≤ 2)) i, partial1ConstLp,
           zero_add]
         rw [partial1_comp (contDiff_negSinPoly11.contDiffAt.of_le (by norm_num : (1 : WithTop ℕ∞)
           ≤ 2)) ((htAO.diff2 _ htAO.mid_mem).of_le (by norm_num : (1 : WithTop ℕ∞) ≤ 2)) i,
           (hasDerivAt_negSinPoly11 _).deriv]
-        exact siMem_mul56K hpvO.2 (htAO.g_mem i)
+        exact siMemMul56K hpvO.2 (htAO.g_mem i)
       fin_cases i <;> exact hgm
     · intro i j ξ hξ
       have hcomp : partial2 j i (fun x => -(OxCompact.qrToQ remQ : ℝ) + negSinPoly11 (tF x)) ξ =
@@ -583,7 +583,7 @@ private theorem negSin11_rhazim_enclosure {b : CBox6} (remQ : QR)
             negSin11D1 (tF ξ) := by
         change partial2 j i (fun x => -(OxCompact.qrToQ remQ : ℝ) + (negSinPoly11 ∘ tF) x) ξ = _
         have hcompDiff := contDiff_negSinPoly11.contDiffAt.comp ξ (htAO.diff2 ξ hξ)
-        rw [partial2_add contDiffAt_const hcompDiff j i, partial2_const_lp, zero_add,
+        rw [partial2_add contDiffAt_const hcompDiff j i, partial2ConstLp, zero_add,
             partial2_comp contDiff_negSinPoly11.contDiffAt (htAO.diff2 ξ hξ) j i,
             show deriv negSinPoly11 = negSin11D1 from funext fun s => (hasDerivAt_negSinPoly11
               s).deriv, (hasDerivAt_negSin11D1 _).deriv]; ring
@@ -593,14 +593,14 @@ private theorem negSin11_rhazim_enclosure {b : CBox6} (remQ : QR)
         b')) (siMul56K (afhGet tAO.h a b') d1B))
             ((negSin11D2R (tF ξ) * partial1 a tF ξ) * partial1 b' tF ξ + partial2 b' a tF ξ *
               negSin11D1 (tF ξ)) := fun a b' =>
-        siMem_addK (siMem_mul56K (siMem_mul56K h2d (hpO a ξ hξ)) (hpO b' ξ hξ)) (siMem_mul56K
+        siMemAddK (siMemMul56K (siMemMul56K h2d (hpO a ξ hξ)) (hpO b' ξ hξ)) (siMemMul56K
           (htAO.e_mem a b' ξ hξ) h1d)
       have hb' : ∀ a b' : Fin 6, a ≠ 0 → b' ≠ 0 → siMem (siMul56K (siMul56K d2B (afgGet pO a))
         (afgGet pO b'))
             ((negSin11D2R (tF ξ) * partial1 a tF ξ) * partial1 b' tF ξ + partial2 b' a tF ξ *
               negSin11D1 (tF ξ)) := fun a b' ha0 hb0 => by
         rw [hzero b' a ha0 hb0 ξ hξ, zero_mul, add_zero]
-        exact siMem_mul56K (siMem_mul56K h2d (hpO a ξ hξ)) (hpO b' ξ hξ)
+        exact siMemMul56K (siMemMul56K h2d (hpO a ξ hξ)) (hpO b' ξ hξ)
       have hsw : ∀ a b' : Fin 6, (negSin11D2R (tF ξ) * partial1 a tF ξ) * partial1 b' tF ξ +
         partial2 b' a tF ξ * negSin11D1 (tF ξ) =
           (negSin11D2R (tF ξ) * partial1 b' tF ξ) * partial1 a tF ξ + partial2 a b' tF ξ *
@@ -646,7 +646,7 @@ private theorem affine_partial1 (c : ℝ) (gR : Fin 6 → ℝ) :
     6 => ℝ) k) x := by
     have hs : HasFDerivAt (fun y : Fin 6 → ℝ => ∑ k : Fin 6, y k * gR k)
         (∑ k : Fin 6, gR k • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 6 => ℝ) k) x :=
-      HasFDerivAt.fun_sum fun k _ => ((hasFDerivAt_coord6 k x).mul_const (gR k)).congr_fderiv (by
+      HasFDerivAt.fun_sum fun k _ => ((hasFDerivAtCoord6 k x).mul_const (gR k)).congr_fderiv (by
         ext v; simp [])
     exact ((hasFDerivAt_const _ x).add hs).congr_fderiv (by simp)
   unfold partial1; rw [hf.fderiv]
@@ -695,7 +695,7 @@ private theorem rho_inverse_partial2 {b : CBox6} (sR : ℝ)
       := ℝ) (φ := fun _ : Fin 6 => ℝ) 0) x := by
       rw [show (fun y : Fin 6 → ℝ => rho (y 0)) = fun y => 1 + (y 0 - 2) * sR from funext fun y =>
         hrho_eq (y 0)]
-      exact ((hasFDerivAt_const 1 x).add (((hasFDerivAt_coord6 0 x).sub (hasFDerivAt_const 2
+      exact ((hasFDerivAt_const 1 x).add (((hasFDerivAtCoord6 0 x).sub (hasFDerivAt_const 2
         x)).mul_const sR)).congr_fderiv
         (by ext v; simp)
     have hpow :=
@@ -728,14 +728,14 @@ private theorem rho_partial1 (sR : ℝ) (hrho_eq : ∀ y : ℝ, rho y = 1 + (y -
   fun i x => by
   rw [show (fun y : Fin 6 → ℝ => rho (y 0)) = fun y => 1 + (y 0 - 2) * sR from funext fun y =>
     hrho_eq (y 0)]
-  rw [partial1_add contDiffAt_const ((((contDiff_coord6_lp 0).contDiffAt.sub contDiffAt_const).mul
+  rw [partial1_add contDiffAt_const ((((contDiffCoord6Lp 0).contDiffAt.sub contDiffAt_const).mul
     contDiffAt_const).of_le (by norm_num)) i,
-      partial1_const_lp, zero_add,
-      partial1_mul ((contDiff_coord6_lp 0).contDiffAt.of_le (by norm_num) |>.sub contDiffAt_const)
+      partial1ConstLp, zero_add,
+      partial1_mul ((contDiffCoord6Lp 0).contDiffAt.of_le (by norm_num) |>.sub contDiffAt_const)
         contDiffAt_const i,
-      partial1_const_lp, mul_zero, zero_add,
-      partial1_sub ((contDiff_coord6_lp 0).contDiffAt.of_le (by norm_num)) contDiffAt_const i,
-      partial1_const_lp, sub_zero, partial1_coord6]
+      partial1ConstLp, mul_zero, zero_add,
+      partial1_sub ((contDiffCoord6Lp 0).contDiffAt.of_le (by norm_num)) contDiffAt_const i,
+      partial1ConstLp, sub_zero, partial1Coord6]
   by_cases hi : i = 0 <;> simp [hi]
 
 theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (remQ : QR)
@@ -754,8 +754,8 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
   let gI : Fin 6 → SI := fun k => siPackQR56K (Ly k)
   have hg : ∀ k, siMem (gI k) (gR k) := fun k => siMem_packQR56K (Ly k)
   unfold evalNegSin11Rhazim0 at hok; dsimp only at hok
-  obtain ⟨irV, hirV, hok⟩ := opt_some_lp hok
-  obtain ⟨irB, hirB, hok⟩ := opt_some_lp hok
+  obtain ⟨irV, hirV, hok⟩ := optSomeLp hok
+  obtain ⟨irB, hirB, hok⟩ := optSomeLp hok
   injection hok with hout; subst hout
   rw [siInvPos56K_eq] at hirV hirB
   have hlin := siMem_sum6_lin (OxCompact.qrToQ Lc0 : ℝ) gR (siMem_packQR56K Lc0) hg hv
@@ -769,11 +769,11 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
     siMem_ziInfL (hb.c_mem 0) (sBoxOk_delta_bound hb hx 0)
   have hrhoV : siMem (siAddK lOne (siMul56K (siSubK box.c.c0 lTwo) lRhoSlope)) (rho (boxMidV2 b 0))
     := by
-    rw [hrho_eq]; exact siMem_addK lOne_mem (siMem_mul56K (siMem_subK (hb.c_mem 0) lTwo_mem)
+    rw [hrho_eq]; exact siMemAddK lOne_mem (siMemMul56K (siMemSubK (hb.c_mem 0) lTwo_mem)
       lRhoSlope_mem)
   have hrhoB : ∀ x, boxMemV2 b x → siMem (siAddK lOne (siMul56K (siSubK (ziInfL box.c.c0 box.w.w0)
     lTwo) lRhoSlope)) (rho (x 0)) := fun x hx => by
-    rw [hrho_eq]; exact siMem_addK lOne_mem (siMem_mul56K (siMem_subK (hY0 x hx) lTwo_mem)
+    rw [hrho_eq]; exact siMemAddK lOne_mem (siMemMul56K (siMemSubK (hY0 x hx) lTwo_mem)
       lRhoSlope_mem)
   have hrho_pos : ∀ x, boxMemV2 b x → 0 < rho (x 0) := fun x hx => (siMem_invPos56 hirB (hrhoB x
     hx)).1
@@ -783,7 +783,7 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
   set L : (Fin 6 → ℝ) → ℝ := fun x => (OxCompact.qrToQ Lc0 : ℝ) + ∑ k : Fin 6, x k * gR k
   set tF : (Fin 6 → ℝ) → ℝ := fun x => L x * (rho (x 0))⁻¹ - Real.pi / 2
   have hL_cd : ∀ x, ContDiffAt ℝ 2 L x := fun x =>
-    contDiffAt_const.add (ContDiffAt.sum fun k _ => (contDiff_coord6_lp k).contDiffAt.mul
+    contDiffAt_const.add (ContDiffAt.sum fun k _ => (contDiffCoord6Lp k).contDiffAt.mul
       contDiffAt_const)
   have hL_p1 := affine_partial1 (OxCompact.qrToQ Lc0 : ℝ) gR
   have hL_p2 := affine_partial2 (OxCompact.qrToQ Lc0 : ℝ) gR
@@ -791,7 +791,7 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
   have hrho_cd : ∀ x, ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => rho (y 0)) x := fun x => by
     rw [show (fun y : Fin 6 → ℝ => rho (y 0)) = fun y => 1 + (y 0 - 2) * sR from funext fun y =>
       hrho_eq (y 0)]
-    exact contDiffAt_const.add (((contDiff_coord6_lp 0).contDiffAt.sub contDiffAt_const).mul
+    exact contDiffAt_const.add (((contDiffCoord6Lp 0).contDiffAt.sub contDiffAt_const).mul
       contDiffAt_const)
   have hir_cd : ∀ x, boxMemV2 b x → ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => (rho (y 0))⁻¹) x := fun x
     hx =>
@@ -815,7 +815,7 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
         0))⁻¹))) else 0) := fun i x hx => by
     rw [show tF = fun y => L y * (rho (y 0))⁻¹ - Real.pi / 2 from rfl,
         partial1_sub (((hL_cd x).mul (hir_cd x hx)).of_le (by norm_num)) contDiffAt_const i,
-        partial1_const_lp, sub_zero,
+        partial1ConstLp, sub_zero,
         partial1_mul ((hL_cd x).of_le (by norm_num)) ((hir_cd x hx).of_le (by norm_num)) i,
         hL_p1, hir_p1 i x hx]
     by_cases hi : i = 0 <;> simp [hi] <;> ring
@@ -832,7 +832,7 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
          else 0) := fun j i x hx => by
     rw [show tF = fun y => L y * (rho (y 0))⁻¹ - Real.pi / 2 from rfl,
         partial2_sub ((hL_cd x).mul (hir_cd x hx)) contDiffAt_const j i,
-        partial2_const_lp, sub_zero,
+        partial2ConstLp, sub_zero,
         partial2_mul (hL_cd x) (hir_cd x hx) j i,
         hL_p1, hL_p1, hL_p2, hir_p1 i x hx, hir_p1 j x hx, hir_p2 j i x hx]
     by_cases hi : i = 0 <;> by_cases hj : j = 0 <;> simp [hi, hj] <;> ring
@@ -841,15 +841,15 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
   set ir1B := siNegK (siMul56K lRhoSlope irB2)
   set ir2B := siDblK (siMul56K (siMul56K lRhoSlope lRhoSlope) (siMul56K irB2 irB))
   have hir1V_m : siMem ir1V (-(sR * ((rho (boxMidV2 b 0))⁻¹ * (rho (boxMidV2 b 0))⁻¹))) :=
-    siMem_negK (siMem_mul56K lRhoSlope_mem (siMem_mul56K hirV_m hirV_m))
+    siMemNegK (siMemMul56K lRhoSlope_mem (siMemMul56K hirV_m hirV_m))
   have hir1B_m : ∀ x, boxMemV2 b x → siMem ir1B (-(sR * ((rho (x 0))⁻¹ * (rho (x 0))⁻¹))) := fun x
     hx =>
-    siMem_negK (siMem_mul56K lRhoSlope_mem (siMem_mul56K (hirB_m x hx) (hirB_m x hx)))
+    siMemNegK (siMemMul56K lRhoSlope_mem (siMemMul56K (hirB_m x hx) (hirB_m x hx)))
   have hir2B_m : ∀ x, boxMemV2 b x → siMem ir2B ((sR * sR) * (((rho (x 0))⁻¹ * (rho (x 0))⁻¹) * (rho
     (x 0))⁻¹) +
       (sR * sR) * (((rho (x 0))⁻¹ * (rho (x 0))⁻¹) * (rho (x 0))⁻¹)) := fun x hx =>
-    siMem_dblK (siMem_mul56K (siMem_mul56K lRhoSlope_mem lRhoSlope_mem)
-      (siMem_mul56K (siMem_mul56K (hirB_m x hx) (hirB_m x hx)) (hirB_m x hx)))
+    siMemDblK (siMemMul56K (siMemMul56K lRhoSlope_mem lRhoSlope_mem)
+      (siMemMul56K (siMemMul56K (hirB_m x hx) (hirB_m x hx)) (hirB_m x hx)))
   let gLv := siAddK (siPackQR56K Lc0)
     (siAddK (siAddK (siAddK (siMul56K box.c.c0 (gI 0)) (siMul56K box.c.c1 (gI 1))) (siMul56K
       box.c.c2 (gI 2)))
@@ -872,30 +872,30 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
       siMul56K (gI 5) ir1B, .zero, .zero, .zero, .zero, .zero⟩⟩
   have hm := sBoxOk_mid_mem hb
   have htA : AEncl b tF tA := by
-    refine ⟨hv, ht_cd, siMem_subK (siMem_mul56K hLv hirV_m) lPi2_mem, ?_, ?_⟩
+    refine ⟨hv, ht_cd, siMemSubK (siMemMul56K hLv hirV_m) lPi2_mem, ?_, ?_⟩
     · intro i; rw [ht_p1 i _ hm]
       fin_cases i
-      · simpa [tA, afgGet, L, gLv] using siMem_addK (siMem_mul56K (hg 0) hirV_m) (siMem_mul56K hLv
+      · simpa [tA, afgGet, L, gLv] using siMemAddK (siMemMul56K (hg 0) hirV_m) (siMemMul56K hLv
         hir1V_m)
-      · simpa [tA, afgGet] using siMem_mul56K (hg 1) hirV_m
-      · simpa [tA, afgGet] using siMem_mul56K (hg 2) hirV_m
-      · simpa [tA, afgGet] using siMem_mul56K (hg 3) hirV_m
-      · simpa [tA, afgGet] using siMem_mul56K (hg 4) hirV_m
-      · simpa [tA, afgGet] using siMem_mul56K (hg 5) hirV_m
+      · simpa [tA, afgGet] using siMemMul56K (hg 1) hirV_m
+      · simpa [tA, afgGet] using siMemMul56K (hg 2) hirV_m
+      · simpa [tA, afgGet] using siMemMul56K (hg 3) hirV_m
+      · simpa [tA, afgGet] using siMemMul56K (hg 4) hirV_m
+      · simpa [tA, afgGet] using siMemMul56K (hg 5) hirV_m
     · intro i j ξ hξ; rw [ht_p2 j i ξ hξ]
       by_cases hi0 : i = 0
       · subst hi0; by_cases hj0 : j = 0
         · subst hj0; simp only [tA, afhGet, and_self, ↓reduceIte]
-          convert siMem_addK (siMem_mul56K (hLB ξ hξ) (hir2B_m ξ hξ)) (siMem_dblK (siMem_mul56K (hg
+          convert siMemAddK (siMemMul56K (hLB ξ hξ) (hir2B_m ξ hξ)) (siMemDblK (siMemMul56K (hg
             0) (hir1B_m ξ hξ))) using 1
         · have hE : afhGet tA.h 0 j = siMul56K (gI j) ir1B := by
             fin_cases j <;> first | exact absurd rfl hj0 | rfl
-          rw [hE]; simp only [hj0, ↓reduceIte, true_and]; exact siMem_mul56K (hg j) (hir1B_m ξ hξ)
+          rw [hE]; simp only [hj0, ↓reduceIte, true_and]; exact siMemMul56K (hg j) (hir1B_m ξ hξ)
       · by_cases hj0 : j = 0
         · subst hj0
           have hE : afhGet tA.h i 0 = siMul56K (gI i) ir1B := by
             fin_cases i <;> first | exact absurd rfl hi0 | rfl
-          rw [hE]; simp only [hi0, ↓reduceIte]; exact siMem_mul56K (hg i) (hir1B_m ξ hξ)
+          rw [hE]; simp only [hi0, ↓reduceIte]; exact siMemMul56K (hg i) (hir1B_m ξ hξ)
         · have hE : afhGet tA.h i j = .zero := by
             fin_cases i <;> fin_cases j <;>
               first | exact absurd rfl hi0 | exact absurd rfl hj0 | rfl
@@ -929,11 +929,11 @@ theorem evalNegSin11Rhazim0_encl {b : CBox6} (Lc0 : QR) (Ly : Fin 6 → QR) (rem
     by_cases hi0 : i = 0
     · subst hi0
       rw [ite_eq_left rfl]
-      exact siMem_addK (siMem_mul56K (hg 0) (hirB_m x hx)) (siMem_mul56K (hLB x hx) (hir1B_m x hx))
+      exact siMemAddK (siMemMul56K (hg 0) (hirB_m x hx)) (siMemMul56K (hLB x hx) (hir1B_m x hx))
     · simp only [hi0, ↓reduceIte, add_zero]
       have hget : afgGet tpP i = siMul56K (gI i) irB := by
         fin_cases i <;> first | exact absurd rfl hi0 | rfl
-      rw [hget]; exact siMem_mul56K (hg i) (hirB_m x hx)
+      rw [hget]; exact siMemMul56K (hg i) (hirB_m x hx)
   have htB_m : ∀ x, boxMemV2 b x → siMem (aCalcVBPBL box tA).1 (tF x) := fun x hx => (aCalcVBPBL_mem
     htA hx).1
   have hD12 : ∀ x, boxMemV2 b x → siMem (negSin11D12 (aCalcVBPBL box tA).1).1 (negSin11D1 (tF x)) ∧
@@ -965,9 +965,9 @@ private theorem ups3F_partial1 (i0 i1 i2 : Fin 6)
     else if k = i1 then 4 * (x i1 * (x i0 * x i0 + x i2 * x i2 - x i1 * x i1))
     else if k = i2 then 4 * (x i2 * (x i0 * x i0 + x i1 * x i1 - x i2 * x i2))
     else 0 := fun k x => by
-  have f0 := hasFDerivAt_sq6 i0 x
-  have f1 := hasFDerivAt_sq6 i1 x
-  have f2 := hasFDerivAt_sq6 i2 x
+  have f0 := hasFDerivAtSq6 i0 x
+  have f1 := hasFDerivAtSq6 i1 x
+  have f2 := hasFDerivAtSq6 i2 x
   have heq_f : (ups3F i0 i1 i2) = (fun y : Fin 6 → ℝ => 4 * ((y i0 * y i0) * (y i1 * y i1))) -
       ((fun y : Fin 6 → ℝ => y i0 * y i0 + y i1 * y i1 - y i2 * y i2) *
        (fun y : Fin 6 → ℝ => y i0 * y i0 + y i1 * y i1 - y i2 * y i2)) := by
@@ -1020,14 +1020,14 @@ private theorem ups3F_partial2 (i0 i1 i2 : Fin 6)
   have c_smul : ∀ (c : ℝ) (f : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (c • f) v = c * f v := fun _ _ _ => rfl
   have c_proj : ∀ (m : Fin 6) (v : Fin 6 → ℝ), ContinuousLinearMap.proj (R := ℝ) m v = v m := fun
     _ _ => rfl
-  have f0 := hasFDerivAt_sq6 i0 x
-  have f1 := hasFDerivAt_sq6 i1 x
-  have f2 := hasFDerivAt_sq6 i2 x
+  have f0 := hasFDerivAtSq6 i0 x
+  have f1 := hasFDerivAtSq6 i1 x
+  have f2 := hasFDerivAtSq6 i2 x
   by_cases h0 : k = i0
   · simp only [h0, ↓reduceIte]
     have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y i0 * (y i1 * y i1 + y i2 * y i2 - y i0 * y
       i0))) _ x :=
-      ((hasFDerivAt_coord6 i0 x).mul ((f1.add f2).sub f0)).const_mul 4
+      ((hasFDerivAtCoord6 i0 x).mul ((f1.add f2).sub f0)).const_mul 4
     rw [hd.fderiv]
     by_cases hj0 : j = i0
     · subst j; simp only [h01.symm, h02.symm, ↓reduceIte, and_self,
@@ -1050,7 +1050,7 @@ private theorem ups3F_partial2 (i0 i1 i2 : Fin 6)
     · simp only [h1, h01.symm, ↓reduceIte]
       have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y i1 * (y i0 * y i0 + y i2 * y i2 - y i1 *
         y i1))) _ x :=
-        ((hasFDerivAt_coord6 i1 x).mul ((f0.add f2).sub f1)).const_mul 4
+        ((hasFDerivAtCoord6 i1 x).mul ((f0.add f2).sub f1)).const_mul 4
       rw [hd.fderiv]
       by_cases hj0 : j = i0
       · subst j; simp only [h01, h02, h12, h01.symm, h02.symm, ↓reduceIte,
@@ -1074,7 +1074,7 @@ private theorem ups3F_partial2 (i0 i1 i2 : Fin 6)
       · simp only [h2, h02.symm, h12.symm, ↓reduceIte]
         have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y i2 * (y i0 * y i0 + y i1 * y i1 - y i2
           * y i2))) _ x :=
-          ((hasFDerivAt_coord6 i2 x).mul ((f0.add f1).sub f2)).const_mul 4
+          ((hasFDerivAtCoord6 i2 x).mul ((f0.add f1).sub f2)).const_mul 4
         rw [hd.fderiv]
         by_cases hj0 : j = i0
         · subst j; simp only [h01, h02, h01.symm, h02.symm, ↓reduceIte,
@@ -1143,81 +1143,81 @@ private theorem ups3_input_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
     siMul56K s s)) (uf c) := by
     dsimp only [uf]
     rw [huf_eq]
-    have hx0 := siMem_mul56K (hb.c_mem i0) (hb.c_mem i0)
-    have hx1 := siMem_mul56K (hb.c_mem i1) (hb.c_mem i1)
-    have hx2 := siMem_mul56K (hb.c_mem i2) (hb.c_mem i2)
-    have hs := siMem_subK (siMem_addK hx0 hx1) hx2
-    have h4 := siMem_dblK (siMem_dblK (siMem_mul56K hx0 hx1))
+    have hx0 := siMemMul56K (hb.c_mem i0) (hb.c_mem i0)
+    have hx1 := siMemMul56K (hb.c_mem i1) (hb.c_mem i1)
+    have hx2 := siMemMul56K (hb.c_mem i2) (hb.c_mem i2)
+    have hs := siMemSubK (siMemAddK hx0 hx1) hx2
+    have h4 := siMemDblK (siMemDblK (siMemMul56K hx0 hx1))
     rw [show (c i0 * c i0) * (c i1 * c i1) + (c i0 * c i0) * (c i1 * c i1) + ((c i0 * c i0) * (c i1
       * c i1) + (c i0 * c i0) * (c i1 * c i1)) =
         4 * ((c i0 * c i0) * (c i1 * c i1)) by ring] at h4
-    exact siMem_subK h4 (siMem_mul56K hs hs)
+    exact siMemSubK h4 (siMemMul56K hs hs)
   have huf_gm : ∀ k, siMem (uG k) (partial1 k uf c) := fun k => by
     dsimp only [uf]
     rw [huf_p1]
     have hy0 := hb.c_mem i0; have hy1 := hb.c_mem i1; have hy2 := hb.c_mem i2
-    have hx0 := siMem_mul56K hy0 hy0; have hx1 := siMem_mul56K hy1 hy1; have hx2 := siMem_mul56K hy2
+    have hx0 := siMemMul56K hy0 hy0; have hx1 := siMemMul56K hy1 hy1; have hx2 := siMemMul56K hy2
       hy2
     by_cases h0 : k = i0
     · subst k; simp only [uG, ↓reduceIte]
-      have h := siMem_dblK (siMem_dblK (siMem_mul56K hy0 (siMem_subK (siMem_addK hx1 hx2) hx0)))
+      have h := siMemDblK (siMemDblK (siMemMul56K hy0 (siMemSubK (siMemAddK hx1 hx2) hx0)))
       convert h using 1; ring
     · by_cases h1 : k = i1
       · subst k; simp only [uG, h0, ↓reduceIte]
-        have h := siMem_dblK (siMem_dblK (siMem_mul56K hy1 (siMem_subK (siMem_addK hx0 hx2) hx1)))
+        have h := siMemDblK (siMemDblK (siMemMul56K hy1 (siMemSubK (siMemAddK hx0 hx2) hx1)))
         convert h using 1; ring
       · by_cases h2 : k = i2
         · subst k; simp only [uG, h0, h1, ↓reduceIte]
-          have h := siMem_dblK (siMem_dblK (siMem_mul56K hy2 (siMem_subK (siMem_addK hx0 hx1) hx2)))
+          have h := siMemDblK (siMemDblK (siMemMul56K hy2 (siMemSubK (siMemAddK hx0 hx1) hx2)))
           convert h using 1; ring
         · simp only [uG, h0, h1, h2, ↓reduceIte]; exact siMem_zero
   have huf_hm : ∀ j k ξ, boxMemV2 b ξ → siMem (uH j k) (partial2 j k uf ξ) := fun j k ξ hξ => by
     dsimp only [uf]
     rw [huf_p2]
     have m0 := hY i0 ξ hξ; have m1 := hY i1 ξ hξ; have m2 := hY i2 ξ hξ
-    have X0m := siMem_mul56K m0 m0; have X1m := siMem_mul56K m1 m1; have X2m := siMem_mul56K m2 m2
+    have X0m := siMemMul56K m0 m0; have X1m := siMemMul56K m1 m1; have X2m := siMemMul56K m2 m2
     by_cases h00 : k = i0 ∧ j = i0
     · rcases h00 with ⟨rfl, rfl⟩
       simp only [uH, and_self, ↓reduceIte]
-      have h := siMem_dblK (siMem_dblK (siMem_subK (siMem_addK X1m X2m) (siMem_addK (siMem_dblK X0m)
+      have h := siMemDblK (siMemDblK (siMemSubK (siMemAddK X1m X2m) (siMemAddK (siMemDblK X0m)
         X0m)))
       convert h using 1; ring
     · by_cases h11 : k = i1 ∧ j = i1
       · rcases h11 with ⟨rfl, rfl⟩
         simp only [uH, h01.symm, and_self, ↓reduceIte]
-        have h := siMem_dblK (siMem_dblK (siMem_subK (siMem_addK X0m X2m) (siMem_addK (siMem_dblK
+        have h := siMemDblK (siMemDblK (siMemSubK (siMemAddK X0m X2m) (siMemAddK (siMemDblK
           X1m) X1m)))
         convert h using 1; ring
       · by_cases h22 : k = i2 ∧ j = i2
         · rcases h22 with ⟨rfl, rfl⟩
           simp only [uH, h02.symm, h12.symm, and_self, ↓reduceIte]
-          have h := siMem_dblK (siMem_dblK (siMem_subK (siMem_addK X0m X1m) (siMem_addK (siMem_dblK
+          have h := siMemDblK (siMemDblK (siMemSubK (siMemAddK X0m X1m) (siMemAddK (siMemDblK
             X2m) X2m)))
           convert h using 1; ring
         · by_cases h01c : (k = i0 ∧ j = i1) ∨ (k = i1 ∧ j = i0)
           · rcases h01c with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
             · simp only [uH, h01, h01.symm, h02, h12, and_self, and_false,
               false_and, or_true, true_or, ↓reduceIte]
-              convert siMem_dblK (siMem_dblK (siMem_dblK (siMem_mul56K m0 m1))) using 1; ring
+              convert siMemDblK (siMemDblK (siMemDblK (siMemMul56K m0 m1))) using 1; ring
             · simp only [uH, h01, h01.symm, h02, h12, and_self, and_false,
               false_and, or_true, true_or, ↓reduceIte]
-              convert siMem_dblK (siMem_dblK (siMem_dblK (siMem_mul56K m0 m1))) using 1; ring
+              convert siMemDblK (siMemDblK (siMemDblK (siMemMul56K m0 m1))) using 1; ring
           · by_cases h02c : (k = i0 ∧ j = i2) ∨ (k = i2 ∧ j = i0)
             · rcases h02c with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
               · simp only [uH, h01, h02, h02.symm, h12.symm, and_self, and_false,
                 false_and, or_self, or_true, true_or, ↓reduceIte]
-                convert siMem_dblK (siMem_dblK (siMem_dblK (siMem_mul56K m0 m2))) using 1; ring
+                convert siMemDblK (siMemDblK (siMemDblK (siMemMul56K m0 m2))) using 1; ring
               · simp only [uH, h01, h02, h02.symm, h12.symm, and_self, and_false,
                 false_and, or_self, or_true, true_or, ↓reduceIte]
-                convert siMem_dblK (siMem_dblK (siMem_dblK (siMem_mul56K m0 m2))) using 1; ring
+                convert siMemDblK (siMemDblK (siMemDblK (siMemMul56K m0 m2))) using 1; ring
             · by_cases h12c : (k = i1 ∧ j = i2) ∨ (k = i2 ∧ j = i1)
               · rcases h12c with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
                 · simp only [uH, h01.symm, h02.symm, h12, h12.symm, and_self, and_false,
                   false_and, or_self, or_true, true_or, ↓reduceIte]
-                  convert siMem_dblK (siMem_dblK (siMem_dblK (siMem_mul56K m1 m2))) using 1; ring
+                  convert siMemDblK (siMemDblK (siMemDblK (siMemMul56K m1 m2))) using 1; ring
                 · simp only [uH, h01.symm, h02.symm, h12, h12.symm, and_self, and_false,
                   false_and, or_self, or_true, true_or, ↓reduceIte]
-                  convert siMem_dblK (siMem_dblK (siMem_dblK (siMem_mul56K m1 m2))) using 1; ring
+                  convert siMemDblK (siMemDblK (siMemDblK (siMemMul56K m1 m2))) using 1; ring
               · rw [ite_eq_right h00, ite_eq_right h11, ite_eq_right h22, ite_eq_right h01c,
                 ite_eq_right h02c, ite_eq_right h12c]; dsimp only [uH]
                 rw [ite_eq_right (fun h => h00 ⟨h.2, h.1⟩), ite_eq_right (fun h => h11 ⟨h.2, h.1⟩),
@@ -1685,11 +1685,11 @@ theorem sqrtUps3_encl {b : CBox6} (i0 i1 i2 : Fin 6) (h01lt : i0 < i1) (h02lt : 
     | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 5, 0 | 5, 1 | 5, 2 | 5, 3 | 5, 4 => exact hsym_uH _ _
   have hvp_eq := inflate_ups3_input box i0 i1 i2 h01 h02 h12 hsym_uH heq_uH
   unfold sqrtUps3 at hok; dsimp only at hok
-  obtain ⟨uV, huV, hok⟩ := opt_some_lp hok
-  obtain ⟨uB, huB, hok⟩ := opt_some_lp hok
-  obtain ⟨uFv, huFv, hok⟩ := opt_some_lp hok
-  obtain ⟨uFb, huFb, hok⟩ := opt_some_lp hok
-  obtain ⟨i2vb, hi2vb, hok⟩ := opt_some_lp hok
+  obtain ⟨uV, huV, hok⟩ := optSomeLp hok
+  obtain ⟨uB, huB, hok⟩ := optSomeLp hok
+  obtain ⟨uFv, huFv, hok⟩ := optSomeLp hok
+  obtain ⟨uFb, huFb, hok⟩ := optSomeLp hok
+  obtain ⟨i2vb, hi2vb, hok⟩ := optSomeLp hok
   injection hok with hprod
   have hS_eq : S = _ := congrArg Prod.fst hprod.symm
   have hSV_eq : SV = _ := congrArg (fun p => p.2.1) hprod.symm
@@ -1848,7 +1848,7 @@ theorem mulSu126_135_encl {b : CBox6} {f1 f2 : (Fin 6 → ℝ) → ℝ}
     (hz1h : ∀ j k, k ≠ 0 → k ≠ 1 → k ≠ 5 → ∀ x, boxMemV2 b x → partial2 j k f1 x = 0)
     (hz2g : ∀ k, k ≠ 0 → k ≠ 2 → k ≠ 4 → ∀ x, boxMemV2 b x → partial1 k f2 x = 0)
     (hz2h : ∀ j k, k ≠ 0 → k ≠ 2 → k ≠ 4 → ∀ x, boxMemV2 b x → partial2 j k f2 x = 0) :
-    let res := mulSu126_135 (mkSBox56 b) S1 V1 p10 p11 p15 S2 V2 p20 p22 p24
+    let res := mulSu126At135 (mkSBox56 b) S1 V1 p10 p11 p15 S2 V2 p20 p22 p24
     AEncl b (fun x => f1 x * f2 x) res.1 ∧
     (∀ x, boxMemV2 b x → siMem res.2.1 (f1 x * f2 x)) ∧
     (∀ i x, boxMemV2 b x → siMem (afgGet res.2.2 i) (partial1 i (fun y => f1 y * f2 y) x)) ∧
@@ -1858,16 +1858,16 @@ theorem mulSu126_135_encl {b : CBox6} {f1 f2 : (Fin 6 → ℝ) → ℝ}
   have hm := sBoxOk_mid_mem (mkSBox56_ok hv)
   have h1_g0 := hz1g; have h2_g0 := hz2g
   have hA : AEncl b (fun x => f1 x * f2 x) res.1 := by
-    refine ⟨hv, fun x hx => (hd1 x hx).mul (hd2 x hx), siMem_mul56K h1v h2v, ?_, ?_⟩
+    refine ⟨hv, fun x hx => (hd1 x hx).mul (hd2 x hx), siMemMul56K h1v h2v, ?_, ?_⟩
     · intro i
       rw [partial1_mul ((hd1 _ hm).of_le (by norm_num)) ((hd2 _ hm).of_le (by norm_num)) i]
       match i with
       | ⟨0, _⟩ =>
-        simpa [res, mulSu126_135, afgGet, mul_comm, add_comm] using
-          siMem_addK (siMem_mul56K h2g.1 h1v) (siMem_mul56K h1g.1 h2v)
+        simpa [res, mulSu126At135, afgGet, mul_comm, add_comm] using
+          siMemAddK (siMemMul56K h2g.1 h1v) (siMemMul56K h1g.1 h2v)
       | ⟨1, _⟩ =>
         have hz := hz2g 1 (by decide) (by decide) (by decide) _ hm
-        have h := siMem_mul56K h1g.2.1 h2v
+        have h := siMemMul56K h1g.2.1 h2v
         rw [show f1 (boxMidV2 b) * partial1 ⟨1, by decide⟩ f2 (boxMidV2 b) + f2 (boxMidV2 b) *
           partial1 ⟨1, by decide⟩ f1 (boxMidV2 b) =
             partial1 1 f1 (boxMidV2 b) * f2 (boxMidV2 b) by
@@ -1876,7 +1876,7 @@ theorem mulSu126_135_encl {b : CBox6} {f1 f2 : (Fin 6 → ℝ) → ℝ}
         exact h
       | ⟨2, _⟩ =>
         have hz := hz1g 2 (by decide) (by decide) (by decide) _ hm
-        have h := siMem_mul56K h2g.2.1 h1v
+        have h := siMemMul56K h2g.2.1 h1v
         rw [show f1 (boxMidV2 b) * partial1 ⟨2, by decide⟩ f2 (boxMidV2 b) + f2 (boxMidV2 b) *
           partial1 ⟨2, by decide⟩ f1 (boxMidV2 b) =
             partial1 2 f2 (boxMidV2 b) * f1 (boxMidV2 b) by
@@ -1891,7 +1891,7 @@ theorem mulSu126_135_encl {b : CBox6} {f1 f2 : (Fin 6 → ℝ) → ℝ}
           exact siMem_zero
       | ⟨4, _⟩ =>
         have hz := hz1g 4 (by decide) (by decide) (by decide) _ hm
-        have h := siMem_mul56K h2g.2.2 h1v
+        have h := siMemMul56K h2g.2.2 h1v
         rw [show f1 (boxMidV2 b) * partial1 ⟨4, by decide⟩ f2 (boxMidV2 b) + f2 (boxMidV2 b) *
           partial1 ⟨4, by decide⟩ f1 (boxMidV2 b) =
             partial1 4 f2 (boxMidV2 b) * f1 (boxMidV2 b) by
@@ -1900,7 +1900,7 @@ theorem mulSu126_135_encl {b : CBox6} {f1 f2 : (Fin 6 → ℝ) → ℝ}
         exact h
       | ⟨5, _⟩ =>
         have hz := hz2g 5 (by decide) (by decide) (by decide) _ hm
-        have h := siMem_mul56K h1g.2.2 h2v
+        have h := siMemMul56K h1g.2.2 h2v
         rw [show f1 (boxMidV2 b) * partial1 ⟨5, by decide⟩ f2 (boxMidV2 b) + f2 (boxMidV2 b) *
           partial1 ⟨5, by decide⟩ f1 (boxMidV2 b) =
             partial1 5 f1 (boxMidV2 b) * f2 (boxMidV2 b) by
@@ -1927,30 +1927,30 @@ theorem mulSu126_135_encl {b : CBox6} {f1 f2 : (Fin 6 → ℝ) → ℝ}
       rw [hmul]
       match i, j with
       | 0, 0 =>
-        convert siMem_addK (siMem_addK (siMem_mul56K c1.1 v2) (siMem_mul56K c2.1 v1))
-          (siMem_dblK (siMem_mul56K p1.1 p2.1)) using 1 <;> (first | rfl | ring)
+        convert siMemAddK (siMemAddK (siMemMul56K c1.1 v2) (siMemMul56K c2.1 v1))
+          (siMemDblK (siMemMul56K p1.1 p2.1)) using 1 <;> (first | rfl | ring)
       | 1, 0 => rw [g2z 1 (by decide) (by decide) (by decide), h2z 0 1 (by decide) (by decide) (by
-        decide)]; convert siMem_addK (siMem_mul56K c1.2.1 v2) (siMem_mul56K p1.2.1 p2.1) using 1 <;>
+        decide)]; convert siMemAddK (siMemMul56K c1.2.1 v2) (siMemMul56K p1.2.1 p2.1) using 1 <;>
         (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 0 1]; ring))
       | 0, 1 => rw [g2z 1 (by decide) (by decide) (by decide), h2zs 0 1 (by decide) (by decide) (by
-        decide)]; convert siMem_addK (siMem_mul56K c1.2.1 v2) (siMem_mul56K p1.2.1 p2.1) using 1 <;>
+        decide)]; convert siMemAddK (siMemMul56K c1.2.1 v2) (siMemMul56K p1.2.1 p2.1) using 1 <;>
         (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 1 0]; ring))
       | 1, 1 => rw [g2z 1 (by decide) (by decide) (by decide), h2z 1 1 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K c1.2.2.1 v2 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K c1.2.2.1 v2 using 1 <;> (first | rfl | ring)
       | 2, 0 => rw [g1z 2 (by decide) (by decide) (by decide), h1z 0 2 (by decide) (by decide) (by
-        decide)]; convert siMem_addK (siMem_mul56K c2.2.1 v1) (siMem_mul56K p1.1 p2.2.1) using 1 <;>
+        decide)]; convert siMemAddK (siMemMul56K c2.2.1 v1) (siMemMul56K p1.1 p2.2.1) using 1 <;>
         (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 0 2]; ring))
       | 0, 2 => rw [g1z 2 (by decide) (by decide) (by decide), h1zs 0 2 (by decide) (by decide) (by
-        decide)]; convert siMem_addK (siMem_mul56K c2.2.1 v1) (siMem_mul56K p1.1 p2.2.1) using 1 <;>
+        decide)]; convert siMemAddK (siMemMul56K c2.2.1 v1) (siMemMul56K p1.1 p2.2.1) using 1 <;>
         (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 2 0]; ring))
       | 2, 1 => rw [g1z 2 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
         decide), h1z 1 2 (by decide) (by decide) (by decide), h2zs 2 1 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K p1.2.1 p2.2.1 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K p1.2.1 p2.2.1 using 1 <;> (first | rfl | ring)
       | 1, 2 => rw [g1z 2 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
         decide), h1zs 1 2 (by decide) (by decide) (by decide), h2z 2 1 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K p1.2.1 p2.2.1 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K p1.2.1 p2.2.1 using 1 <;> (first | rfl | ring)
       | 2, 2 => rw [g1z 2 (by decide) (by decide) (by decide), h1z 2 2 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K c2.2.2.1 v1 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K c2.2.2.1 v1 using 1 <;> (first | rfl | ring)
       | 3, 0 | 0, 3 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
         decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
         decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
@@ -1967,59 +1967,59 @@ theorem mulSu126_135_encl {b : CBox6} {f1 f2 : (Fin 6 → ℝ) → ℝ}
         (by decide), h1z 3 3 (by decide) (by decide) (by decide), h2z 3 3 (by decide) (by decide)
         (by decide), mul_zero, add_zero]; exact siMem_zero
       | 4, 0 => rw [g1z 4 (by decide) (by decide) (by decide), h1z 0 4 (by decide) (by decide) (by
-        decide)]; convert siMem_addK (siMem_mul56K c2.2.2.2.1 v1) (siMem_mul56K p1.1 p2.2.2) using 1
+        decide)]; convert siMemAddK (siMemMul56K c2.2.2.2.1 v1) (siMemMul56K p1.1 p2.2.2) using 1
         <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 0 4]; ring))
       | 0, 4 => rw [g1z 4 (by decide) (by decide) (by decide), h1zs 0 4 (by decide) (by decide) (by
-        decide)]; convert siMem_addK (siMem_mul56K c2.2.2.2.1 v1) (siMem_mul56K p1.1 p2.2.2) using 1
+        decide)]; convert siMemAddK (siMemMul56K c2.2.2.2.1 v1) (siMemMul56K p1.1 p2.2.2) using 1
         <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 4 0]; ring))
       | 4, 1 => rw [g1z 4 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
         decide), h1z 1 4 (by decide) (by decide) (by decide), h2zs 4 1 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K p1.2.1 p2.2.2 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K p1.2.1 p2.2.2 using 1 <;> (first | rfl | ring)
       | 1, 4 => rw [g1z 4 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
         decide), h1zs 1 4 (by decide) (by decide) (by decide), h2z 4 1 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K p1.2.1 p2.2.2 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K p1.2.1 p2.2.2 using 1 <;> (first | rfl | ring)
       | 4, 2 => rw [g1z 4 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
-        decide), h1z 2 4 (by decide) (by decide) (by decide)]; convert siMem_mul56K c2.2.2.2.2.1 v1
+        decide), h1z 2 4 (by decide) (by decide) (by decide)]; convert siMemMul56K c2.2.2.2.2.1 v1
         using 1 <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 2 4]; ring))
       | 2, 4 => rw [g1z 4 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
-        decide), h1zs 2 4 (by decide) (by decide) (by decide)]; convert siMem_mul56K c2.2.2.2.2.1 v1
+        decide), h1zs 2 4 (by decide) (by decide) (by decide)]; convert siMemMul56K c2.2.2.2.2.1 v1
         using 1 <;> (first | rfl | (rw [partial2_comm (hd2 ξ hξ) 4 2]; ring))
       | 4, 3 | 3, 4 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
         decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
         decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
         decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
       | 4, 4 => rw [g1z 4 (by decide) (by decide) (by decide), h1z 4 4 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K c2.2.2.2.2.2 v1 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K c2.2.2.2.2.2 v1 using 1 <;> (first | rfl | ring)
       | 5, 0 => rw [g2z 5 (by decide) (by decide) (by decide), h2z 0 5 (by decide) (by decide) (by
-        decide)]; convert siMem_addK (siMem_mul56K c1.2.2.2.1 v2) (siMem_mul56K p1.2.2 p2.1) using 1
+        decide)]; convert siMemAddK (siMemMul56K c1.2.2.2.1 v2) (siMemMul56K p1.2.2 p2.1) using 1
         <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 0 5]; ring))
       | 0, 5 => rw [g2z 5 (by decide) (by decide) (by decide), h2zs 0 5 (by decide) (by decide) (by
-        decide)]; convert siMem_addK (siMem_mul56K c1.2.2.2.1 v2) (siMem_mul56K p1.2.2 p2.1) using 1
+        decide)]; convert siMemAddK (siMemMul56K c1.2.2.2.1 v2) (siMemMul56K p1.2.2 p2.1) using 1
         <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 5 0]; ring))
       | 5, 1 => rw [g2z 5 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
-        decide), h2z 1 5 (by decide) (by decide) (by decide)]; convert siMem_mul56K c1.2.2.2.2.1 v2
+        decide), h2z 1 5 (by decide) (by decide) (by decide)]; convert siMemMul56K c1.2.2.2.2.1 v2
         using 1 <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 1 5]; ring))
       | 1, 5 => rw [g2z 5 (by decide) (by decide) (by decide), g2z 1 (by decide) (by decide) (by
-        decide), h2zs 1 5 (by decide) (by decide) (by decide)]; convert siMem_mul56K c1.2.2.2.2.1 v2
+        decide), h2zs 1 5 (by decide) (by decide) (by decide)]; convert siMemMul56K c1.2.2.2.2.1 v2
         using 1 <;> (first | rfl | (rw [partial2_comm (hd1 ξ hξ) 5 1]; ring))
       | 5, 2 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
         decide), h1zs 5 2 (by decide) (by decide) (by decide), h2z 2 5 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K p1.2.2 p2.2.1 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K p1.2.2 p2.2.1 using 1 <;> (first | rfl | ring)
       | 2, 5 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 2 (by decide) (by decide) (by
         decide), h1z 5 2 (by decide) (by decide) (by decide), h2zs 2 5 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K p1.2.2 p2.2.1 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K p1.2.2 p2.2.1 using 1 <;> (first | rfl | ring)
       | 5, 3 | 3, 5 => simp only [g1z 3 (by decide) (by decide) (by decide), g2z 3 (by decide) (by
         decide) (by decide), h1z _ 3 (by decide) (by decide) (by decide), h2z _ 3 (by decide) (by
         decide) (by decide), h1zs _ 3 (by decide) (by decide) (by decide), h2zs _ 3 (by decide) (by
         decide) (by decide), mul_zero, zero_mul, add_zero]; exact siMem_zero
       | 5, 4 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 4 (by decide) (by decide) (by
         decide), h1zs 5 4 (by decide) (by decide) (by decide), h2z 4 5 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K p1.2.2 p2.2.2 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K p1.2.2 p2.2.2 using 1 <;> (first | rfl | ring)
       | 4, 5 => rw [g2z 5 (by decide) (by decide) (by decide), g1z 4 (by decide) (by decide) (by
         decide), h1z 5 4 (by decide) (by decide) (by decide), h2zs 4 5 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K p1.2.2 p2.2.2 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K p1.2.2 p2.2.2 using 1 <;> (first | rfl | ring)
       | 5, 5 => rw [g2z 5 (by decide) (by decide) (by decide), h2z 5 5 (by decide) (by decide) (by
-        decide)]; convert siMem_mul56K c1.2.2.2.2.2 v2 using 1 <;> (first | rfl | ring)
+        decide)]; convert siMemMul56K c1.2.2.2.2.2 v2 using 1 <;> (first | rfl | ring)
   refine ⟨hA, fun x hx => (aCalcVBPBL_mem hA hx).1, fun i x hx => (aCalcVBPBL_mem hA hx).2 i, ?_,
     ?_⟩
   · intro x hx
@@ -2054,7 +2054,7 @@ private theorem dXPartY_three_partial1 :
   | 4 => (x 4 * (x 0 * x 0 + x 1 * x 1 - x 5 * x 5)) + (x 4 * (x 0 * x 0 + x 1 * x 1 - x 5 * x 5))
   | 5 => (x 5 * (x 0 * x 0 + x 2 * x 2 - x 4 * x 4)) + (x 5 * (x 0 * x 0 + x 2 * x 2 - x 4 * x 4))
     := fun i x => by
-  have f := fun k : Fin 6 => hasFDerivAt_sq6 k x
+  have f := fun k : Fin 6 => hasFDerivAtSq6 k x
   have hd := (((f 4).sub (f 2)).mul ((f 1).sub (f 5))).add ((f 0).mul ((((f 1).add (f 2)).add ((f
     4).add (f 5))).sub ((f 0).add ((f 3).add (f 3)))))
   have hd' : HasFDerivAt (dXPartY 3) _ x := hd.congr_of_eventuallyEq (Filter.Eventually.of_forall
@@ -2082,12 +2082,12 @@ private theorem dXPartY_three_partial2 :
   else if (i = 5 ∧ j = 4) ∨ (i = 4 ∧ j = 5) then -(4 * (x 5 * x 4))
   else if i = 5 ∧ j = 5 then 2 * (x 0 * x 0 + x 2 * x 2 - x 4 * x 4)
   else 0 := fun j i x => by
-  have f := fun k : Fin 6 => hasFDerivAt_sq6 k x
+  have f := fun k : Fin 6 => hasFDerivAtSq6 k x
   unfold partial2
   match i with
   | 0 =>
     have hd : HasFDerivAt (fun y => partial1 0 (dXPartY 3) y) _ x :=
-      (((hasFDerivAt_coord6 0 x).mul ((((f 1).add (f 2)).add ((f 4).add (f 5))).sub (((f 0).add (f
+      (((hasFDerivAtCoord6 0 x).mul ((((f 1).add (f 2)).add ((f 4).add (f 5))).sub (((f 0).add (f
         0)).add ((f 3).add (f 3))))).const_mul 2).congr_of_eventuallyEq
         (Filter.Eventually.of_forall fun y => by
           simp only [Pi.mul_apply, Pi.add_apply, Pi.sub_apply]
@@ -2098,7 +2098,7 @@ private theorem dXPartY_three_partial2 :
     match j with | 0 | 1 | 2 | 3 | 4 | 5 => simp [coord]; ring
   | 1 =>
     have hd : HasFDerivAt (fun y => partial1 1 (dXPartY 3) y) _ x :=
-      (((hasFDerivAt_coord6 1 x).mul (((f 0).add (f 4)).sub (f 2))).const_mul
+      (((hasFDerivAtCoord6 1 x).mul (((f 0).add (f 4)).sub (f 2))).const_mul
         2).congr_of_eventuallyEq
         (Filter.Eventually.of_forall fun y => by
           simp only [Pi.mul_apply, Pi.add_apply, Pi.sub_apply]
@@ -2109,7 +2109,7 @@ private theorem dXPartY_three_partial2 :
     fin_cases j <;> simp [coord] <;> ring
   | 2 =>
     have hd : HasFDerivAt (fun y => partial1 2 (dXPartY 3) y) _ x :=
-      (((hasFDerivAt_coord6 2 x).mul (((f 0).add (f 5)).sub (f 1))).const_mul
+      (((hasFDerivAtCoord6 2 x).mul (((f 0).add (f 5)).sub (f 1))).const_mul
         2).congr_of_eventuallyEq
         (Filter.Eventually.of_forall fun y => by
           simp only [Pi.mul_apply, Pi.add_apply, Pi.sub_apply]
@@ -2120,7 +2120,7 @@ private theorem dXPartY_three_partial2 :
     fin_cases j <;> simp [coord] <;> ring
   | 3 =>
     have hd : HasFDerivAt (fun y => partial1 3 (dXPartY 3) y) _ x :=
-      (((hasFDerivAt_coord6 3 x).mul (((f 0).add (f 0)).neg)).const_mul 2).congr_of_eventuallyEq
+      (((hasFDerivAtCoord6 3 x).mul (((f 0).add (f 0)).neg)).const_mul 2).congr_of_eventuallyEq
         (Filter.Eventually.of_forall fun y => by
           simp only [Pi.mul_apply, Pi.add_apply, Pi.neg_apply]
           rw [dXPartY_three_partial1 3 y]
@@ -2131,7 +2131,7 @@ private theorem dXPartY_three_partial2 :
     ring
   | 4 =>
     have hd : HasFDerivAt (fun y => partial1 4 (dXPartY 3) y) _ x :=
-      (((hasFDerivAt_coord6 4 x).mul (((f 0).add (f 1)).sub (f 5))).const_mul
+      (((hasFDerivAtCoord6 4 x).mul (((f 0).add (f 1)).sub (f 5))).const_mul
         2).congr_of_eventuallyEq
         (Filter.Eventually.of_forall fun y => by
           simp only [Pi.mul_apply, Pi.add_apply, Pi.sub_apply]
@@ -2142,7 +2142,7 @@ private theorem dXPartY_three_partial2 :
     fin_cases j <;> simp [coord] <;> ring
   | 5 =>
     have hd : HasFDerivAt (fun y => partial1 5 (dXPartY 3) y) _ x :=
-      (((hasFDerivAt_coord6 5 x).mul (((f 0).add (f 2)).sub (f 4))).const_mul
+      (((hasFDerivAtCoord6 5 x).mul (((f 0).add (f 2)).sub (f 4))).const_mul
         2).congr_of_eventuallyEq
         (Filter.Eventually.of_forall fun y => by
           simp only [Pi.mul_apply, Pi.add_apply, Pi.sub_apply]
@@ -2174,64 +2174,64 @@ theorem mkD4AJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
   have hyc : ∀ k : Fin 6, siMem (box.c.get k) (boxMidV2 b k) := hb.c_mem
   have hxc : ∀ k : Fin 6, siMem (siMul56K (box.c.get k) (box.c.get k)) (boxMidV2 b k * boxMidV2 b k)
     :=
-    fun k => siMem_mul56K (hyc k) (hyc k)
+    fun k => siMemMul56K (hyc k) (hyc k)
   refine ⟨hv, fun x _ => hcd x, ?_, ?_, ?_⟩
   · rw [dXPartY_three_expansion]
-    exact siMem_addK (siMem_mul56K (siMem_subK (hxc 4) (hxc 2)) (siMem_subK (hxc 1) (hxc 5)))
-      (siMem_mul56K (hxc 0) (siMem_subK (siMem_addK (siMem_addK (hxc 1) (hxc 2)) (siMem_addK (hxc 4)
+    exact siMemAddK (siMemMul56K (siMemSubK (hxc 4) (hxc 2)) (siMemSubK (hxc 1) (hxc 5)))
+      (siMemMul56K (hxc 0) (siMemSubK (siMemAddK (siMemAddK (hxc 1) (hxc 2)) (siMemAddK (hxc 4)
         (hxc 5)))
-        (siMem_addK (hxc 0) (siMem_dblK (hxc 3)))))
+        (siMemAddK (hxc 0) (siMemDblK (hxc 3)))))
   · intro i; rw [dXPartY_three_partial1]
     fin_cases i
-    · exact siMem_dblK (siMem_mul56K (hyc 0) (siMem_subK (siMem_addK (siMem_addK (siMem_addK (hxc 1)
-      (hxc 2)) (hxc 4)) (hxc 5)) (siMem_addK (siMem_dblK (hxc 0)) (siMem_dblK (hxc 3)))))
-    · exact siMem_dblK (siMem_mul56K (hyc 1) (siMem_subK (siMem_addK (hxc 0) (hxc 4)) (hxc 2)))
-    · exact siMem_dblK (siMem_mul56K (hyc 2) (siMem_subK (siMem_addK (hxc 0) (hxc 5)) (hxc 1)))
-    · exact siMem_dblK (siMem_mul56K (hyc 3) (siMem_negK (siMem_dblK (hxc 0))))
-    · exact siMem_dblK (siMem_mul56K (hyc 4) (siMem_subK (siMem_addK (hxc 0) (hxc 1)) (hxc 5)))
-    · exact siMem_dblK (siMem_mul56K (hyc 5) (siMem_subK (siMem_addK (hxc 0) (hxc 2)) (hxc 4)))
+    · exact siMemDblK (siMemMul56K (hyc 0) (siMemSubK (siMemAddK (siMemAddK (siMemAddK (hxc 1)
+      (hxc 2)) (hxc 4)) (hxc 5)) (siMemAddK (siMemDblK (hxc 0)) (siMemDblK (hxc 3)))))
+    · exact siMemDblK (siMemMul56K (hyc 1) (siMemSubK (siMemAddK (hxc 0) (hxc 4)) (hxc 2)))
+    · exact siMemDblK (siMemMul56K (hyc 2) (siMemSubK (siMemAddK (hxc 0) (hxc 5)) (hxc 1)))
+    · exact siMemDblK (siMemMul56K (hyc 3) (siMemNegK (siMemDblK (hxc 0))))
+    · exact siMemDblK (siMemMul56K (hyc 4) (siMemSubK (siMemAddK (hxc 0) (hxc 1)) (hxc 5)))
+    · exact siMemDblK (siMemMul56K (hyc 5) (siMemSubK (siMemAddK (hxc 0) (hxc 2)) (hxc 4)))
   · intro i j ξ hξ; rw [dXPartY_three_partial2]; dsimp only [afhGet, mkD4AJ]
     have hY : ∀ k : Fin 6, siMem (ziInfL (box.c.get k) (box.w.get k)) (ξ k) :=
       fun k => siMem_ziInfL (hb.c_mem k) (sBoxOk_delta_bound hb hξ k)
     have hX : ∀ k : Fin 6, siMem (siMul56K (ziInfL (box.c.get k) (box.w.get k)) (ziInfL (box.c.get
       k) (box.w.get k))) (ξ k * ξ k) :=
-      fun k => siMem_mul56K (hY k) (hY k)
+      fun k => siMemMul56K (hY k) (hY k)
     match i, j with
     | 0, 0 =>
       simp only [and_self, ↓reduceIte]
-      convert siMem_dblK (siMem_subK (siMem_addK
-      (siMem_addK (hX 1) (hX 2)) (siMem_addK (hX 4) (hX 5))) (siMem_dblK (siMem_addK (siMem_addK
-      (siMem_dblK (hX 0)) (hX 0)) (hX 3)))) using 1 <;> (first | rfl | ring)
+      convert siMemDblK (siMemSubK (siMemAddK
+      (siMemAddK (hX 1) (hX 2)) (siMemAddK (hX 4) (hX 5))) (siMemDblK (siMemAddK (siMemAddK
+      (siMemDblK (hX 0)) (hX 0)) (hX 3)))) using 1 <;> (first | rfl | ring)
     | 1, 0 | 0, 1 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and,
       or_true, true_or, ↓reduceIte]
-      convert siMem_dblK (siMem_dblK (siMem_mul56K (hY 1) (hY 0)))
+      convert siMemDblK (siMemDblK (siMemMul56K (hY 1) (hY 0)))
         using 1 <;> (first | rfl | ring)
     | 1, 1 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       ↓reduceIte]
-      convert siMem_dblK (siMem_subK (siMem_addK (hX 0) (hX 4)) (hX 2)) using 1 <;>
+      convert siMemDblK (siMemSubK (siMemAddK (hX 0) (hX 4)) (hX 2)) using 1 <;>
       (first | rfl | ring)
     | 2, 0 | 0, 2 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       or_true, true_or, ↓reduceIte]
-      convert siMem_dblK (siMem_dblK (siMem_mul56K (hY 2) (hY 0)))
+      convert siMemDblK (siMemDblK (siMemMul56K (hY 2) (hY 0)))
         using 1 <;> (first | rfl | ring)
     | 2, 1 | 1, 2 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       or_true, true_or, ↓reduceIte]
-      convert siMem_negK (siMem_dblK (siMem_dblK (siMem_mul56K (hY 2)
+      convert siMemNegK (siMemDblK (siMemDblK (siMemMul56K (hY 2)
       (hY 1)))) using 1 <;> (first | rfl | ring)
     | 2, 2 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       ↓reduceIte]
-      convert siMem_dblK (siMem_subK (siMem_addK (hX 0) (hX 5)) (hX 1)) using 1 <;>
+      convert siMemDblK (siMemSubK (siMemAddK (hX 0) (hX 5)) (hX 1)) using 1 <;>
       (first | rfl | ring)
     | 3, 0 | 0, 3 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       or_true, true_or, ↓reduceIte]
-      convert siMem_negK (siMem_dblK (siMem_dblK (siMem_dblK
-      (siMem_mul56K (hY 3) (hY 0))))) using 1 <;> (first | rfl | ring)
+      convert siMemNegK (siMemDblK (siMemDblK (siMemDblK
+      (siMemMul56K (hY 3) (hY 0))))) using 1 <;> (first | rfl | ring)
     | 3, 1 | 1, 3 | 3, 2 | 2, 3 =>
       simp only [Fin.isValue, Fin.reduceEq, and_false, false_and,
       or_self, ↓reduceIte]
@@ -2239,16 +2239,16 @@ theorem mkD4AJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     | 3, 3 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       ↓reduceIte]
-      convert siMem_dblK (siMem_negK (siMem_dblK (hX 0))) using 1 <;> (first | rfl | ring)
+      convert siMemDblK (siMemNegK (siMemDblK (hX 0))) using 1 <;> (first | rfl | ring)
     | 4, 0 | 0, 4 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       or_true, true_or, ↓reduceIte]
-      convert siMem_dblK (siMem_dblK (siMem_mul56K (hY 4) (hY 0)))
+      convert siMemDblK (siMemDblK (siMemMul56K (hY 4) (hY 0)))
         using 1 <;> (first | rfl | ring)
     | 4, 1 | 1, 4 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       or_true, true_or, ↓reduceIte]
-      convert siMem_dblK (siMem_dblK (siMem_mul56K (hY 4) (hY 1)))
+      convert siMemDblK (siMemDblK (siMemMul56K (hY 4) (hY 1)))
         using 1 <;> (first | rfl | ring)
     | 4, 2 | 2, 4 =>
       simp only [Fin.isValue, Fin.reduceEq, and_false, false_and, or_self,
@@ -2261,12 +2261,12 @@ theorem mkD4AJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     | 4, 4 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       ↓reduceIte]
-      convert siMem_dblK (siMem_subK (siMem_addK (hX 0) (hX 1)) (hX 5)) using 1 <;>
+      convert siMemDblK (siMemSubK (siMemAddK (hX 0) (hX 1)) (hX 5)) using 1 <;>
       (first | rfl | ring)
     | 5, 0 | 0, 5 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       or_true, true_or, ↓reduceIte]
-      convert siMem_dblK (siMem_dblK (siMem_mul56K (hY 5) (hY 0)))
+      convert siMemDblK (siMemDblK (siMemMul56K (hY 5) (hY 0)))
         using 1 <;> (first | rfl | ring)
     | 5, 1 | 1, 5 =>
       simp only [Fin.isValue, Fin.reduceEq, and_false, false_and, or_self,
@@ -2275,7 +2275,7 @@ theorem mkD4AJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     | 5, 2 | 2, 5 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       or_true, true_or, ↓reduceIte]
-      convert siMem_dblK (siMem_dblK (siMem_mul56K (hY 5) (hY 2)))
+      convert siMemDblK (siMemDblK (siMemMul56K (hY 5) (hY 2)))
         using 1 <;> (first | rfl | ring)
     | 5, 3 | 3, 5 =>
       simp only [Fin.isValue, Fin.reduceEq, and_false, false_and, or_self,
@@ -2284,12 +2284,12 @@ theorem mkD4AJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     | 5, 4 | 4, 5 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       or_true, true_or, ↓reduceIte]
-      convert siMem_negK (siMem_dblK (siMem_dblK (siMem_mul56K (hY 5)
+      convert siMemNegK (siMemDblK (siMemDblK (siMemMul56K (hY 5)
       (hY 4)))) using 1 <;> (first | rfl | ring)
     | 5, 5 =>
       simp only [Fin.isValue, Fin.reduceEq, and_self, and_false, false_and, or_self,
       ↓reduceIte]
-      convert siMem_dblK (siMem_subK (siMem_addK (hX 0) (hX 2)) (hX 4)) using 1 <;>
+      convert siMemDblK (siMemSubK (siMemAddK (hX 0) (hX 2)) (hX 4)) using 1 <;>
       (first | rfl | ring)
 
 /-- Exact `Fin 6 ≃ Fin 6` equivalence for `cosElimTarget` slots. -/
@@ -2389,7 +2389,7 @@ private theorem dX4_p1_gen (g : (Fin 6 → ℝ) → ℝ) (ξ : Fin 6 → ℝ) (q
       (if d = q then 2 * ξ d * (-(2 * (ξ a * ξ a))) else 0) +
       (if e = q then 2 * ξ e * (ξ a * ξ a + ξ b * ξ b - ξ f * ξ f) else 0) +
       (if f = q then 2 * ξ f * (ξ a * ξ a + ξ c * ξ c - ξ e * ξ e) else 0) := by
-  have fq := fun m : Fin 6 => (hasFDerivAt_coord6 m ξ).mul (hasFDerivAt_coord6 m ξ)
+  have fq := fun m : Fin 6 => (hasFDerivAtCoord6 m ξ).mul (hasFDerivAtCoord6 m ξ)
   have hd' : HasFDerivAt g _ ξ :=
     ((((fq e).sub (fq c)).mul ((fq b).sub (fq f))).add
      ((fq a).mul ((((fq b).add (fq c)).add ((fq e).add (fq f))).sub ((fq a).add ((fq d).add (fq
@@ -2405,7 +2405,7 @@ private theorem dX4_p1_gen (g : (Fin 6 → ℝ) → ℝ) (ξ : Fin 6 → ℝ) (q
 
 private theorem deltaXY_partial1 :
     ∀ k : Fin 6, ∀ x, partial1 k deltaXY x = (x k + x k) * dXPartY k.val x := fun k x => by
-  have f := fun m : Fin 6 => hasFDerivAt_sq6 m x
+  have f := fun m : Fin 6 => hasFDerivAtSq6 m x
   have hD_fd : HasFDerivAt deltaXY _ x := (((((((f 0).mul ((f 1).mul (f 2))).const_mul 4).sub
       ((f 0).mul (((f 1).add (f 2)).sub (f 3) |>.mul (((f 1).add (f 2)).sub (f 3))))).sub
       ((f 1).mul (((f 0).add (f 2)).sub (f 4) |>.mul (((f 0).add (f 2)).sub (f 4))))).sub
@@ -2428,9 +2428,9 @@ private theorem siMem_deltaX4 :
                   (siMul56K a (siSubK (siAddK (siAddK b' c) (siAddK e f)) (siAddK a (siDblK d)))))
           ((re - rc) * (rb - rf) + ra * ((rb + rc + (re + rf)) - (ra + (rd + rd)))) :=
   fun _ _ _ _ _ _ _ _ _ _ _ _ ha hb' hc hd he hf =>
-    siMem_addK (siMem_mul56K (siMem_subK he hc) (siMem_subK hb' hf))
-      (siMem_mul56K ha (siMem_subK (siMem_addK (siMem_addK hb' hc) (siMem_addK he hf)) (siMem_addK
-        ha (siMem_dblK hd))))
+    siMemAddK (siMemMul56K (siMemSubK he hc) (siMemSubK hb' hf))
+      (siMemMul56K ha (siMemSubK (siMemAddK (siMemAddK hb' hc) (siMemAddK he hf)) (siMemAddK
+        ha (siMemDblK hd))))
 
 private theorem siMem_deltaX4_second_diagonal :
     ∀ (a b' c d e f : SI) {ra rb rc rd re rf : ℝ},
@@ -2440,10 +2440,10 @@ private theorem siMem_deltaX4_second_diagonal :
                                                (siAddK a (siDblK (siAddK (siDblK d) d))))))
           (2 * deltaX4 ra rb rc rd re rf - 8 * (ra * rd)) :=
   fun _ _ _ _ _ _ _ _ _ _ _ _ ha hb' hc hd he hf => by
-    have h := siMem_addK (siMem_dblK (siMem_mul56K (siMem_subK he hc) (siMem_subK hb' hf)))
-      (siMem_mul56K (siMem_dblK ha) (siMem_subK (siMem_addK (siMem_addK hb' hc) (siMem_addK he
+    have h := siMemAddK (siMemDblK (siMemMul56K (siMemSubK he hc) (siMemSubK hb' hf)))
+      (siMemMul56K (siMemDblK ha) (siMemSubK (siMemAddK (siMemAddK hb' hc) (siMemAddK he
         hf))
-                                                (siMem_addK ha (siMem_dblK (siMem_addK (siMem_dblK
+                                                (siMemAddK ha (siMemDblK (siMemAddK (siMemDblK
                                                   hd) hd)))))
     convert h using 1; unfold deltaX4; ring
 
@@ -2468,11 +2468,11 @@ private theorem dXPartY_doubled_coordinate_partial1 (ξ : Fin 6 → ℝ) :
     partial1 q (fun y => (y p + y p) * dXPartY opp y) ξ =
     (if q = p then 2 * dXPartY opp ξ else 0) + (ξ p + ξ p) * partial1 q (dXPartY opp) ξ := fun p
       q opp => by
-  rw [partial1_mul (((contDiff_coord6_lp p).contDiffAt.of_le (by norm_num)).add
-    ((contDiff_coord6_lp p).contDiffAt.of_le (by norm_num))) (dXPartY_contDiffAt ξ opp) q,
-      partial1_add ((contDiff_coord6_lp p).contDiffAt.of_le (by norm_num)) ((contDiff_coord6_lp
+  rw [partial1_mul (((contDiffCoord6Lp p).contDiffAt.of_le (by norm_num)).add
+    ((contDiffCoord6Lp p).contDiffAt.of_le (by norm_num))) (dXPartY_contDiffAt ξ opp) q,
+      partial1_add ((contDiffCoord6Lp p).contDiffAt.of_le (by norm_num)) ((contDiffCoord6Lp
         p).contDiffAt.of_le (by norm_num)) q,
-      partial1_coord6]
+      partial1Coord6]
   by_cases hqp : q = p
   · simp only [hqp, ↓reduceIte]; ring
   · simp only [hqp, ↓reduceIte, mul_zero, add_zero, zero_add]
@@ -2502,38 +2502,38 @@ private theorem mkDeltaAJ_center_gradient {b : CBox6}
   | 0 =>
     change siMem _ ((boxMidV2 b 0 + boxMidV2 b 0) * dXPartY 0 (boxMidV2 b))
     rw [← dXPartY_eq_dX4_0]
-    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMem_dblK
-      (siMem_mul56K (hyc 0) (siMem_deltaX4 _ _ _ _ _ _
+    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMemDblK
+      (siMemMul56K (hyc 0) (siMem_deltaX4 _ _ _ _ _ _
         (hxc 3) (hxc 2) (hxc 4) (hxc 0) (hxc 5) (hxc 1))))
   | 1 =>
     change siMem _ ((boxMidV2 b 1 + boxMidV2 b 1) * dXPartY 1 (boxMidV2 b))
     rw [← dXPartY_eq_dX4_1]
-    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMem_dblK
-      (siMem_mul56K (hyc 1) (siMem_deltaX4 _ _ _ _ _ _
+    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMemDblK
+      (siMemMul56K (hyc 1) (siMem_deltaX4 _ _ _ _ _ _
         (hxc 4) (hxc 0) (hxc 5) (hxc 1) (hxc 3) (hxc 2))))
   | 2 =>
     change siMem _ ((boxMidV2 b 2 + boxMidV2 b 2) * dXPartY 2 (boxMidV2 b))
     rw [← dXPartY_eq_dX4_2]
-    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMem_dblK
-      (siMem_mul56K (hyc 2) (siMem_deltaX4 _ _ _ _ _ _
+    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMemDblK
+      (siMemMul56K (hyc 2) (siMem_deltaX4 _ _ _ _ _ _
         (hxc 5) (hxc 0) (hxc 4) (hxc 2) (hxc 3) (hxc 1))))
   | 3 =>
     change siMem _ ((boxMidV2 b 3 + boxMidV2 b 3) * dXPartY 3 (boxMidV2 b))
     rw [← dXPartY_eq_dX4_3]
-    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMem_dblK
-      (siMem_mul56K (hyc 3) (siMem_deltaX4 _ _ _ _ _ _
+    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMemDblK
+      (siMemMul56K (hyc 3) (siMem_deltaX4 _ _ _ _ _ _
         (hxc 0) (hxc 1) (hxc 2) (hxc 3) (hxc 4) (hxc 5))))
   | 4 =>
     change siMem _ ((boxMidV2 b 4 + boxMidV2 b 4) * dXPartY 4 (boxMidV2 b))
     rw [← dXPartY_eq_dX4_4]
-    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMem_dblK
-      (siMem_mul56K (hyc 4) (siMem_deltaX4 _ _ _ _ _ _
+    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMemDblK
+      (siMemMul56K (hyc 4) (siMem_deltaX4 _ _ _ _ _ _
         (hxc 1) (hxc 2) (hxc 0) (hxc 4) (hxc 5) (hxc 3))))
   | 5 =>
     change siMem _ ((boxMidV2 b 5 + boxMidV2 b 5) * dXPartY 5 (boxMidV2 b))
     rw [← dXPartY_eq_dX4_5]
-    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMem_dblK
-      (siMem_mul56K (hyc 5) (siMem_deltaX4 _ _ _ _ _ _
+    exact Eq.mpr (congrArg (siMem _) (by unfold deltaX4; ring)) (siMemDblK
+      (siMemMul56K (hyc 5) (siMem_deltaX4 _ _ _ _ _ _
         (hxc 2) (hxc 0) (hxc 1) (hxc 5) (hxc 3) (hxc 4))))
 
 private theorem mkDeltaAJ_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true)
@@ -2573,14 +2573,14 @@ private theorem mkDeltaAJ_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true
   have hcd : ∀ x, ContDiffAt ℝ 2 deltaXY x := fun x => by
     unfold deltaXY deltaX; fun_prop
   refine ⟨hv, fun x _ => hcd x, ?_, ?_, ?_⟩
-  · have a1 := siMem_subK (siMem_addK (hxc 1) (hxc 2)) (hxc 3)
-    have a2 := siMem_subK (siMem_addK (hxc 0) (hxc 2)) (hxc 4)
-    have a3 := siMem_subK (siMem_addK (hxc 0) (hxc 1)) (hxc 5)
-    have h4 := siMem_dblK (siMem_dblK (siMem_mul56K (hxc 0) (siMem_mul56K (hxc 1) (hxc 2))))
-    have h := siMem_addK (siMem_subK (siMem_subK (siMem_subK h4 (siMem_mul56K (hxc 0) (siMem_mul56K
+  · have a1 := siMemSubK (siMemAddK (hxc 1) (hxc 2)) (hxc 3)
+    have a2 := siMemSubK (siMemAddK (hxc 0) (hxc 2)) (hxc 4)
+    have a3 := siMemSubK (siMemAddK (hxc 0) (hxc 1)) (hxc 5)
+    have h4 := siMemDblK (siMemDblK (siMemMul56K (hxc 0) (siMemMul56K (hxc 1) (hxc 2))))
+    have h := siMemAddK (siMemSubK (siMemSubK (siMemSubK h4 (siMemMul56K (hxc 0) (siMemMul56K
       a1 a1)))
-      (siMem_mul56K (hxc 1) (siMem_mul56K a2 a2))) (siMem_mul56K (hxc 2) (siMem_mul56K a3 a3)))
-      (siMem_mul56K (siMem_mul56K a1 a2) a3)
+      (siMemMul56K (hxc 1) (siMemMul56K a2 a2))) (siMemMul56K (hxc 2) (siMemMul56K a3 a3)))
+      (siMemMul56K (siMemMul56K a1 a2) a3)
     convert h using 1 <;> first | rfl | (unfold deltaXY deltaX; ring)
   · exact mkDeltaAJ_center_gradient y0 y1 y2 y3 y4 y5 Y0 Y1 Y2 Y3 Y4 Y5
       x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 hyc hxc
@@ -2596,7 +2596,7 @@ private theorem mkDeltaAJ_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true
         r = (ξ a + ξ a) * (2 * ξ b' * rs) →
         siMem (siMul56K (siDblK (siDblK (siMul56K (Yf a) (Yf b')))) s) r := by
       intro a b' _ _ _ hs hr; rw [hr]
-      have h := siMem_mul56K (siMem_dblK (siMem_dblK (siMem_mul56K (hY a ξ hξ) (hY b' ξ hξ)))) hs
+      have h := siMemMul56K (siMemDblK (siMemDblK (siMemMul56K (hY a ξ hξ) (hY b' ξ hξ)))) hs
       convert h using 1; ring
     have hmkD : ∀ (p a b' c d e f' : Fin 6), p = d →
         (∀ y, dXPartY p.val y = deltaX4 (y a * y a) (y b' * y b') (y c * y c) (y d * y d) (y e * y
@@ -2619,9 +2619,9 @@ private theorem mkDeltaAJ_encl_core {b : CBox6} (hv : boxValidB b.lo b.hi = true
       convert siMem_deltaX4_second_diagonal _ _ _ _ _ _
         (hX a ξ hξ) (hX b' ξ hξ) (hX c ξ hξ) (hX d ξ hξ) (hX e ξ hξ) (hX f' ξ hξ) using 1
       ring
-    have hX3 := fun (a b' c : Fin 6) => siMem_subK (siMem_addK (hX a ξ hξ) (hX b' ξ hξ)) (hX c ξ hξ)
-    have hXu := fun (a b' c d e f' : Fin 6) => siMem_subK (siMem_addK (siMem_addK (siMem_addK (hX a
-      ξ hξ) (hX b' ξ hξ)) (hX c ξ hξ)) (hX d ξ hξ)) (siMem_addK (siMem_dblK (hX e ξ hξ)) (siMem_dblK
+    have hX3 := fun (a b' c : Fin 6) => siMemSubK (siMemAddK (hX a ξ hξ) (hX b' ξ hξ)) (hX c ξ hξ)
+    have hXu := fun (a b' c d e f' : Fin 6) => siMemSubK (siMemAddK (siMemAddK (siMemAddK (hX a
+      ξ hξ) (hX b' ξ hξ)) (hX c ξ hξ)) (hX d ξ hξ)) (siMemAddK (siMemDblK (hX e ξ hξ)) (siMemDblK
       (hX f' ξ hξ)))
     have hD0 := fun y => (dXPartY_eq_dX4_0 y).symm; have hD1 := fun y => (dXPartY_eq_dX4_1 y).symm
     have hD2 := fun y => (dXPartY_eq_dX4_2 y).symm; have hD3 := fun y => (dXPartY_eq_dX4_3 y).symm
@@ -2772,12 +2772,12 @@ theorem mkDeltaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
       · exact hb.c_mem 5)
     (fun k => by
       fin_cases k
-      · exact siMem_mul56K (hb.c_mem 0) (hb.c_mem 0)
-      · exact siMem_mul56K (hb.c_mem 1) (hb.c_mem 1)
-      · exact siMem_mul56K (hb.c_mem 2) (hb.c_mem 2)
-      · exact siMem_mul56K (hb.c_mem 3) (hb.c_mem 3)
-      · exact siMem_mul56K (hb.c_mem 4) (hb.c_mem 4)
-      · exact siMem_mul56K (hb.c_mem 5) (hb.c_mem 5))
+      · exact siMemMul56K (hb.c_mem 0) (hb.c_mem 0)
+      · exact siMemMul56K (hb.c_mem 1) (hb.c_mem 1)
+      · exact siMemMul56K (hb.c_mem 2) (hb.c_mem 2)
+      · exact siMemMul56K (hb.c_mem 3) (hb.c_mem 3)
+      · exact siMemMul56K (hb.c_mem 4) (hb.c_mem 4)
+      · exact siMemMul56K (hb.c_mem 5) (hb.c_mem 5))
     (fun k ξ hξ => by
       fin_cases k
       · exact hY 0 ξ hξ
@@ -2788,11 +2788,11 @@ theorem mkDeltaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
       · exact hY 5 ξ hξ)
     (fun k ξ hξ => by
       fin_cases k
-      · exact siMem_mul56K (hY 0 ξ hξ) (hY 0 ξ hξ)
-      · exact siMem_mul56K (hY 1 ξ hξ) (hY 1 ξ hξ)
-      · exact siMem_mul56K (hY 2 ξ hξ) (hY 2 ξ hξ)
-      · exact siMem_mul56K (hY 3 ξ hξ) (hY 3 ξ hξ)
-      · exact siMem_mul56K (hY 4 ξ hξ) (hY 4 ξ hξ)
-      · exact siMem_mul56K (hY 5 ξ hξ) (hY 5 ξ hξ))
+      · exact siMemMul56K (hY 0 ξ hξ) (hY 0 ξ hξ)
+      · exact siMemMul56K (hY 1 ξ hξ) (hY 1 ξ hξ)
+      · exact siMemMul56K (hY 2 ξ hξ) (hY 2 ξ hξ)
+      · exact siMemMul56K (hY 3 ξ hξ) (hY 3 ξ hξ)
+      · exact siMemMul56K (hY 4 ξ hξ) (hY 4 ξ hξ)
+      · exact siMemMul56K (hY 5 ξ hξ) (hY 5 ξ hξ))
 
 end Kepler.Nli.Engines.LpCompact

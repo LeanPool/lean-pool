@@ -253,19 +253,19 @@ private theorem qitnpea_m1_base (a1 a4 : ℝ)
     0 < restGamma4F (cfg9939 true) (vec6 a1 2 2 a4 2 2) + 0 ∨
       (true = true ∧ yOfX rad2X a1 2 2 a4 2 2 > 2) := by
   have ha1_hplus := le_trans ha1h (le_of_lt two_h0_lt_two_hplus)
-  have hev := restGamma4_tree_sound_analytic (cfg9939 true) [.rad2Gt2] [] .v4 m1_p2356_fbase_box
-    m1_p2356_fbase_tree
+  have hev := restGamma4_tree_sound_analytic (cfg9939 true) [.rad2Gt2] [] .v4 m1P2356FbaseBox
+    m1P2356FbaseTree
     m1_p2356_fbase_ok
-    (fun _ => restBoxDom_of_rat (by simp [m1_p2356_fbase_box, vec6, qrToQ_toR]; norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;> norm_num))
-    (tBox_pos_of_ge2 (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;>
+    (fun _ => restBoxDom_of_rat (by simp [m1P2356FbaseBox, vec6, qrToQ_toR]; norm_num)
+      (fun i => by fin_cases i <;> simp [m1P2356FbaseBox, vec6, qrToQ_toR] <;> norm_num))
+    (tBox_pos_of_ge2 (fun i => by fin_cases i <;> simp [m1P2356FbaseBox, vec6, qrToQ_toR] <;>
       norm_num))
-    (tBox_del_of_wide8001 (by simp [m1_p2356_fbase_box, vec6, qrToQ_toR]; norm_num)
-      (by simp [m1_p2356_fbase_box, vec6, qrToQ_toR]; norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;> norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p2356_fbase_box, vec6, qrToQ_toR] <;> norm_num))
+    (tBox_del_of_wide8001 (by simp [m1P2356FbaseBox, vec6, qrToQ_toR]; norm_num)
+      (by simp [m1P2356FbaseBox, vec6, qrToQ_toR]; norm_num)
+      (fun i => by fin_cases i <;> simp [m1P2356FbaseBox, vec6, qrToQ_toR] <;> norm_num)
+      (fun i => by fin_cases i <;> simp [m1P2356FbaseBox, vec6, qrToQ_toR] <;> norm_num))
     (fun x hx i => by
-      have hxi := hx i; fin_cases i <;> simp [tBox, m1_p2356_fbase_box, cfg9939, vec6,
+      have hxi := hx i; fin_cases i <;> simp [tBox, m1P2356FbaseBox, cfg9939, vec6,
         qrToQ_toR] at hxi ⊢ <;>
         linarith [two_h0_rat])
     (by
@@ -285,7 +285,7 @@ private theorem qitnpea_m1_base (a1 a4 : ℝ)
       exact ⟨hp cOxIdx1 (Or.inl rfl), hp cOxIdx2 (Or.inr (Or.inl rfl)), hp cOxIdx3 (Or.inr
         (Or.inr rfl))⟩)
     (vec6 a1 2 2 a4 2 2)
-    (fun i => by fin_cases i <;> simp [tBox, m1_p2356_fbase_box, vec6, qrToQ_toR] <;>
+    (fun i => by fin_cases i <;> simp [tBox, m1P2356FbaseBox, vec6, qrToQ_toR] <;>
       constructor <;> linarith [two_hminus_lo_rat, two_h0_rat, two_hplus_rat, sqrt8_le_rat])
     (fun _ => qitnpea_dom a1 2 2 a4 2 2 ha1l ha1_hplus le_rfl two_le_two_hminus le_rfl
       two_le_two_hminus
@@ -331,20 +331,20 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
       [two_h0_lt_two_hplus])
     ⟨rfl, rfl, rfl, rfl⟩ hbase
     (fun b6 hb6l hb6h => by
-      have r := hrun {5} [.deriv 5 (cfg9939 true)] m1_p235_f6_box m1_p235_f6_tree m1_p235_f6_ok
+      have r := hrun {5} [.deriv 5 (cfg9939 true)] m1P235F6Box m1P235F6Tree m1_p235_f6_ok
         (by intro k hk; simp at hk; simp [hk])
-        (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p235_f6_box, vec6,
+        (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1P235F6Box, vec6,
           qrToQ_toR] at hni ⊢)
         (by
           intro s hs
           rcases List.mem_singleton.mp hs with rfl
           exact ⟨5, by decide, rfl⟩)
-        (by simp [m1_p235_f6_box, vec6, qrToQ_toR]; norm_num)
-        (by simp [m1_p235_f6_box, vec6, qrToQ_toR]; norm_num)
-        (fun i => by fin_cases i <;> simp [m1_p235_f6_box, vec6, qrToQ_toR] <;> norm_num)
-        (fun i => by fin_cases i <;> simp [m1_p235_f6_box, vec6, qrToQ_toR] <;> norm_num)
+        (by simp [m1P235F6Box, vec6, qrToQ_toR]; norm_num)
+        (by simp [m1P235F6Box, vec6, qrToQ_toR]; norm_num)
+        (fun i => by fin_cases i <;> simp [m1P235F6Box, vec6, qrToQ_toR] <;> norm_num)
+        (fun i => by fin_cases i <;> simp [m1P235F6Box, vec6, qrToQ_toR] <;> norm_num)
         (vec6 a1 2 2 a4 2 b6)
-        (fun i => by fin_cases i <;> simp [tBox, m1_p235_f6_box, vec6, qrToQ_toR] <;>
+        (fun i => by fin_cases i <;> simp [tBox, m1P235F6Box, vec6, qrToQ_toR] <;>
           constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat,
             two_hplus_rat, sqrt8_le_rat])
         (qitnpea_dom a1 2 2 a4 2 b6 ha1l ha1_hplus le_rfl two_le_two_hminus le_rfl two_le_two_hminus
@@ -355,24 +355,24 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
       · rcases Finset.mem_singleton.mp hk with rfl
         exact Or.inr (Or.inl hD)
       · exact Or.inr (Or.inr hR))
-    (fun b5 b6 hb5l hb5h hb6l hb6h => hrun {4, 5} [.deriv 4 (cfg9939 true)] m1_p23_f56_box
-      m1_p23_f56_tree m1_p23_f56_ok
+    (fun b5 b6 hb5l hb5h hb6l hb6h => hrun {4, 5} [.deriv 4 (cfg9939 true)] m1P23F56Box
+      m1P23F56Tree m1_p23_f56_ok
       (by
         intro k hk
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> simp)
-      (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p23_f56_box, vec6,
+      (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1P23F56Box, vec6,
         qrToQ_toR] at hni ⊢)
       (by
         intro s hs
         rcases List.mem_singleton.mp hs with rfl
         exact ⟨4, by decide, rfl⟩)
-      (by simp [m1_p23_f56_box, vec6, qrToQ_toR]; norm_num)
-      (by simp [m1_p23_f56_box, vec6, qrToQ_toR]; norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p23_f56_box, vec6, qrToQ_toR] <;> norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p23_f56_box, vec6, qrToQ_toR] <;> norm_num)
+      (by simp [m1P23F56Box, vec6, qrToQ_toR]; norm_num)
+      (by simp [m1P23F56Box, vec6, qrToQ_toR]; norm_num)
+      (fun i => by fin_cases i <;> simp [m1P23F56Box, vec6, qrToQ_toR] <;> norm_num)
+      (fun i => by fin_cases i <;> simp [m1P23F56Box, vec6, qrToQ_toR] <;> norm_num)
       (vec6 a1 2 2 a4 b5 b6)
-      (fun i => by fin_cases i <;> simp [tBox, m1_p23_f56_box, vec6, qrToQ_toR] <;>
+      (fun i => by fin_cases i <;> simp [tBox, m1P23F56Box, vec6, qrToQ_toR] <;>
         constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat, two_hplus_rat,
           sqrt8_le_rat])
       (qitnpea_dom a1 2 2 a4 b5 b6 ha1l ha1_hplus le_rfl two_le_two_hminus le_rfl two_le_two_hminus
@@ -381,24 +381,24 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
         intro k hk
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> assumption))
-    (fun b3 b6 hb3l hb3h hb6l hb6h => hrun {2, 5} [.deriv 2 (cfg9939 true)] m1_p25_f36_box
-      m1_p25_f36_tree m1_p25_f36_ok
+    (fun b3 b6 hb3l hb3h hb6l hb6h => hrun {2, 5} [.deriv 2 (cfg9939 true)] m1P25F36Box
+      m1P25F36Tree m1_p25_f36_ok
       (by
         intro k hk
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> simp)
-      (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p25_f36_box, vec6,
+      (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1P25F36Box, vec6,
         qrToQ_toR] at hni ⊢)
       (by
         intro s hs
         rcases List.mem_singleton.mp hs with rfl
         exact ⟨2, by decide, rfl⟩)
-      (by simp [m1_p25_f36_box, vec6, qrToQ_toR]; norm_num)
-      (by simp [m1_p25_f36_box, vec6, qrToQ_toR]; norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p25_f36_box, vec6, qrToQ_toR] <;> norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p25_f36_box, vec6, qrToQ_toR] <;> norm_num)
+      (by simp [m1P25F36Box, vec6, qrToQ_toR]; norm_num)
+      (by simp [m1P25F36Box, vec6, qrToQ_toR]; norm_num)
+      (fun i => by fin_cases i <;> simp [m1P25F36Box, vec6, qrToQ_toR] <;> norm_num)
+      (fun i => by fin_cases i <;> simp [m1P25F36Box, vec6, qrToQ_toR] <;> norm_num)
       (vec6 a1 2 b3 a4 2 b6)
-      (fun i => by fin_cases i <;> simp [tBox, m1_p25_f36_box, vec6, qrToQ_toR] <;>
+      (fun i => by fin_cases i <;> simp [tBox, m1P25F36Box, vec6, qrToQ_toR] <;>
         constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat, two_hplus_rat,
           sqrt8_le_rat])
       (qitnpea_dom a1 2 b3 a4 2 b6 ha1l ha1_hplus le_rfl two_le_two_hminus (le_of_lt hb3l) hb3h
@@ -407,24 +407,24 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
         intro k hk
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> assumption))
-    (fun b3 b5 hb3l hb3h hb5l hb5h => hrun {2, 4} [.deriv 2 (cfg9939 true)] m1_p26_f35_box
-      m1_p26_f35_tree m1_p26_f35_ok
+    (fun b3 b5 hb3l hb3h hb5l hb5h => hrun {2, 4} [.deriv 2 (cfg9939 true)] m1P26F35Box
+      m1P26F35Tree m1_p26_f35_ok
       (by
         intro k hk
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> simp)
-      (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p26_f35_box, vec6,
+      (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1P26F35Box, vec6,
         qrToQ_toR] at hni ⊢)
       (by
         intro s hs
         rcases List.mem_singleton.mp hs with rfl
         exact ⟨2, by decide, rfl⟩)
-      (by simp [m1_p26_f35_box, vec6, qrToQ_toR]; norm_num)
-      (by simp [m1_p26_f35_box, vec6, qrToQ_toR]; norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p26_f35_box, vec6, qrToQ_toR] <;> norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p26_f35_box, vec6, qrToQ_toR] <;> norm_num)
+      (by simp [m1P26F35Box, vec6, qrToQ_toR]; norm_num)
+      (by simp [m1P26F35Box, vec6, qrToQ_toR]; norm_num)
+      (fun i => by fin_cases i <;> simp [m1P26F35Box, vec6, qrToQ_toR] <;> norm_num)
+      (fun i => by fin_cases i <;> simp [m1P26F35Box, vec6, qrToQ_toR] <;> norm_num)
       (vec6 a1 2 b3 a4 b5 2)
-      (fun i => by fin_cases i <;> simp [tBox, m1_p26_f35_box, vec6, qrToQ_toR] <;>
+      (fun i => by fin_cases i <;> simp [tBox, m1P26F35Box, vec6, qrToQ_toR] <;>
         constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat, two_hplus_rat,
           sqrt8_le_rat])
       (qitnpea_dom a1 2 b3 a4 b5 2 ha1l ha1_hplus le_rfl two_le_two_hminus (le_of_lt hb3l) hb3h
@@ -434,13 +434,13 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl <;> assumption))
     (fun b3 b5 b6 hb3l hb3h hb5l hb5h hb6l hb6h =>
-      hrun {2, 4, 5} [.deriv 2 (cfg9939 true), .deriv 4 (cfg9939 true)] m1_p2_f356_box
-        m1_p2_f356_tree m1_p2_f356_ok
+      hrun {2, 4, 5} [.deriv 2 (cfg9939 true), .deriv 4 (cfg9939 true)] m1P2F356Box
+        m1P2F356Tree m1_p2_f356_ok
       (by
         intro k hk
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl | rfl <;> simp)
-      (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1_p2_f356_box, vec6,
+      (by intro i hi hni; rcases hi with rfl | rfl | rfl | rfl <;> simp [m1P2F356Box, vec6,
         qrToQ_toR] at hni ⊢)
       (by
         intro s hs
@@ -448,12 +448,12 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
         rcases hs with rfl | rfl
         · exact ⟨2, by decide, rfl⟩
         · exact ⟨4, by decide, rfl⟩)
-      (by simp [m1_p2_f356_box, vec6, qrToQ_toR]; norm_num)
-      (by simp [m1_p2_f356_box, vec6, qrToQ_toR]; norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p2_f356_box, vec6, qrToQ_toR] <;> norm_num)
-      (fun i => by fin_cases i <;> simp [m1_p2_f356_box, vec6, qrToQ_toR] <;> norm_num)
+      (by simp [m1P2F356Box, vec6, qrToQ_toR]; norm_num)
+      (by simp [m1P2F356Box, vec6, qrToQ_toR]; norm_num)
+      (fun i => by fin_cases i <;> simp [m1P2F356Box, vec6, qrToQ_toR] <;> norm_num)
+      (fun i => by fin_cases i <;> simp [m1P2F356Box, vec6, qrToQ_toR] <;> norm_num)
       (vec6 a1 2 b3 a4 b5 b6)
-      (fun i => by fin_cases i <;> simp [tBox, m1_p2_f356_box, vec6, qrToQ_toR] <;>
+      (fun i => by fin_cases i <;> simp [tBox, m1P2F356Box, vec6, qrToQ_toR] <;>
         constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat, two_hplus_rat,
           sqrt8_le_rat])
       (qitnpea_dom a1 2 b3 a4 b5 b6 ha1l ha1_hplus le_rfl two_le_two_hminus (le_of_lt hb3l) hb3h
@@ -463,8 +463,8 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
         rcases hk with rfl | rfl | rfl <;> assumption))
     (fun b2 b3 b5 b6 hb2l hb2h hb3l hb3h hb5l hb5h hb6l hb6h =>
-      hrun {1, 2, 4, 5} [.deriv 1 (cfg9939 true), .deriv 2 (cfg9939 true)] m1_pnone_f2356_box
-        m1_pnone_f2356_tree m1_pnone_f2356_ok
+      hrun {1, 2, 4, 5} [.deriv 1 (cfg9939 true), .deriv 2 (cfg9939 true)] m1PnoneF2356Box
+        m1PnoneF2356Tree m1_pnone_f2356_ok
       (by
         intro k hk
         simp only [Finset.mem_insert, Finset.mem_singleton] at hk
@@ -476,12 +476,12 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
         rcases hs with rfl | rfl
         · exact ⟨1, by decide, rfl⟩
         · exact ⟨2, by decide, rfl⟩)
-      (by simp [m1_pnone_f2356_box, vec6, qrToQ_toR]; norm_num)
-      (by simp [m1_pnone_f2356_box, vec6, qrToQ_toR]; norm_num)
-      (fun i => by fin_cases i <;> simp [m1_pnone_f2356_box, vec6, qrToQ_toR] <;> norm_num)
-      (fun i => by fin_cases i <;> simp [m1_pnone_f2356_box, vec6, qrToQ_toR] <;> norm_num)
+      (by simp [m1PnoneF2356Box, vec6, qrToQ_toR]; norm_num)
+      (by simp [m1PnoneF2356Box, vec6, qrToQ_toR]; norm_num)
+      (fun i => by fin_cases i <;> simp [m1PnoneF2356Box, vec6, qrToQ_toR] <;> norm_num)
+      (fun i => by fin_cases i <;> simp [m1PnoneF2356Box, vec6, qrToQ_toR] <;> norm_num)
       (vec6 a1 b2 b3 a4 b5 b6)
-      (fun i => by fin_cases i <;> simp [tBox, m1_pnone_f2356_box, vec6, qrToQ_toR] <;>
+      (fun i => by fin_cases i <;> simp [tBox, m1PnoneF2356Box, vec6, qrToQ_toR] <;>
         constructor <;> linarith [two_hminus_lo_rat, two_hminus_hi_rat, two_h0_rat, two_hplus_rat,
           sqrt8_le_rat])
       (qitnpea_dom a1 b2 b3 a4 b5 b6 ha1l ha1_hplus (le_of_lt hb2l) hb2h (le_of_lt hb3l) hb3h
@@ -496,7 +496,7 @@ private theorem qitnpea_m1 : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → 
   · exact Or.inr hR
 
 open Kepler.Nli.RestCompact.Shards.nliRestQITNPEA9939613598 in
-theorem nliRestQITNPEA9939613598 : bank_QITNPEA9939613598 := by
+theorem nliRestQITNPEA9939613598 : bankQITNPEA9939613598 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   -- Step 2: split y1 ≤ 2*h0 vs y1 ≥ 2*h0 (pinned down to 2*h0 via m0_y1pin_d1)
   by_cases hy1 : y1 ≤ 2 * h0
@@ -524,17 +524,17 @@ theorem nliRestQITNPEA9939613598 : bank_QITNPEA9939613598 := by
         rfl | rfl | rfl | rfl | rfl <;> first | rfl | assumption]
       exact qitnpea_dom (y 0) y2 y3 y4 y5 y6 (le_trans (le_of_lt h2hm_lt) b0l) b0h
         h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-    have hbox0_l : (2.4635 : ℝ) ≤ (qrToQ (m0_y1pin_d1_box.lo 0) : ℝ) := by
-      simp [m0_y1pin_d1_box, vec6, qrToQ_toR]
+    have hbox0_l : (2.4635 : ℝ) ≤ (qrToQ (m0Y1pinD1Box.lo 0) : ℝ) := by
+      simp [m0Y1pinD1Box, vec6, qrToQ_toR]
       norm_num
-    have hbox0_h : (qrToQ (m0_y1pin_d1_box.hi 0) : ℝ) ≤ 2.6508 := by
-      simp [m0_y1pin_d1_box, vec6, qrToQ_toR]
+    have hbox0_h : (qrToQ (m0Y1pinD1Box.hi 0) : ℝ) ≤ 2.6508 := by
+      simp [m0Y1pinD1Box, vec6, qrToQ_toR]
       norm_num
-    have hbox_lo : ∀ i : Fin 6, (2 : ℝ) ≤ (qrToQ (m0_y1pin_d1_box.lo i) : ℝ) := fun i => by
-      fin_cases i <;> simp [m0_y1pin_d1_box, vec6, qrToQ_toR] <;> norm_num
-    have hbox_hi : ∀ i : Fin 6, (qrToQ (m0_y1pin_d1_box.hi i) : ℝ) ≤ 22627417 / 8000000 := fun i =>
+    have hbox_lo : ∀ i : Fin 6, (2 : ℝ) ≤ (qrToQ (m0Y1pinD1Box.lo i) : ℝ) := fun i => by
+      fin_cases i <;> simp [m0Y1pinD1Box, vec6, qrToQ_toR] <;> norm_num
+    have hbox_hi : ∀ i : Fin 6, (qrToQ (m0Y1pinD1Box.hi i) : ℝ) ≤ 22627417 / 8000000 := fun i =>
       by
-      fin_cases i <;> simp [m0_y1pin_d1_box, vec6, qrToQ_toR] <;> norm_num
+      fin_cases i <;> simp [m0Y1pinD1Box, vec6, qrToQ_toR] <;> norm_num
     have hpin := pin_axis_down_left 0 (cfg9939 false) (c_const := 0)
       (G := fun y => yOfX rad2X (y 0) (y 1) (y 2) (y 3) (y 4) (y 5) > 2)
       (a := vec6 (2 * h0) y2 y3 y4 y5 y6) (b := vec6 (2 * hplus) y2 y3 y4 y5 y6)
@@ -573,9 +573,9 @@ theorem nliRestQITNPEA9939613598 : bank_QITNPEA9939613598 := by
           h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h)
       (fun y hy _ => by
         obtain ⟨b0l, b0h, e1, e2, e3, e4, e5⟩ := hpin_fix y hy
-        have hmem_y : (tBox m0_y1pin_d1_box).mem y := fun i => by
+        have hmem_y : (tBox m0Y1pinD1Box).mem y := fun i => by
           rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
-            simp only [tBox, m0_y1pin_d1_box, vec6, qrToQ_toR]
+            simp only [tBox, m0Y1pinD1Box, vec6, qrToQ_toR]
           · exact ⟨by linarith, by linarith⟩
           · rw [e1]; exact ⟨by linarith, by linarith⟩
           · rw [e2]; exact ⟨by linarith, by linarith⟩
@@ -583,7 +583,7 @@ theorem nliRestQITNPEA9939613598 : bank_QITNPEA9939613598 := by
           · rw [e4]; exact ⟨by linarith, by linarith⟩
           · rw [e5]; exact ⟨by linarith, by linarith⟩
         rcases eval_deriv_v4_rad2_a56 0 (Or.inl rfl) (cfg9939 false) ⟨rfl, rfl, rfl, rfl⟩
-          m0_y1pin_d1_box m0_y1pin_d1_tree m0_y1pin_d1_ok hbox0_l hbox0_h hbox_lo hbox_hi
+          m0Y1pinD1Box m0Y1pinD1Tree m0_y1pin_d1_ok hbox0_l hbox0_h hbox_lo hbox_hi
           y hmem_y (hdom_y y hy) with hD | hR
         · exact Or.inr (Or.inr hD)
         · exact Or.inr (Or.inl hR))

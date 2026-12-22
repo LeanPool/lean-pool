@@ -443,10 +443,10 @@ private theorem rad2X_gt2_of_H {x1 x2 x3 x4 x5 x6 : ℝ}
 /-- W2-1: `nliRestQITNPEA1_2_2` (rad2 branch; `QITNPEA1` i3=i4=2). -/
 theorem nliRestQITNPEA1_2_2 : bank_QITNPEA1_2_2 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have h3l' : 2 * hplus ≤ y3 := by simpa [bank_QITNPEA1lo] using h3l
-  have h3h' : y3 ≤ Real.sqrt 8 := by simpa [bank_QITNPEA1hi] using h3h
-  have h4l' : 2 * hplus ≤ y4 := by simpa [bank_QITNPEA1lo] using h4l
-  have h4h' : y4 ≤ Real.sqrt 8 := by simpa [bank_QITNPEA1hi] using h4h
+  have h3l' : 2 * hplus ≤ y3 := by simpa [bankQITNPEA1lo] using h3l
+  have h3h' : y3 ≤ Real.sqrt 8 := by simpa [bankQITNPEA1hi] using h3h
+  have h4l' : 2 * hplus ≤ y4 := by simpa [bankQITNPEA1lo] using h4l
+  have h4h' : y4 ≤ Real.sqrt 8 := by simpa [bankQITNPEA1hi] using h4h
   right
   have hx1l : (6.0650528 : ℝ) ≤ y1*y1 := sq_ge_hminus y1 h1l
   have hx1h : y1*y1 ≤ 7.02674064 := sq_le_hplus y1 (by linarith [mi_hminus_prop.1, h1l]) h1h
@@ -487,10 +487,10 @@ theorem nliRestQITNPEA1_2_2 : bank_QITNPEA1_2_2 := by
 /-- W2-1: `nliRestQITNPEA1_2_1` (rad2 branch; W2-0 unlock, i3=2 i4=1). -/
 theorem nliRestQITNPEA1_2_1 : bank_QITNPEA1_2_1 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have h3l' : 2 * hplus ≤ y3 := by simpa [bank_QITNPEA1lo] using h3l
-  have h3h' : y3 ≤ Real.sqrt 8 := by simpa [bank_QITNPEA1hi] using h3h
-  have h4l' : 2 * hminus ≤ y4 := by simpa [bank_QITNPEA1lo] using h4l
-  have h4h' : y4 ≤ 2 * hplus := by simpa [bank_QITNPEA1hi] using h4h
+  have h3l' : 2 * hplus ≤ y3 := by simpa [bankQITNPEA1lo] using h3l
+  have h3h' : y3 ≤ Real.sqrt 8 := by simpa [bankQITNPEA1hi] using h3h
+  have h4l' : 2 * hminus ≤ y4 := by simpa [bankQITNPEA1lo] using h4l
+  have h4h' : y4 ≤ 2 * hplus := by simpa [bankQITNPEA1hi] using h4h
   right
   have hx1l : (6.0650528 : ℝ) ≤ y1*y1 := sq_ge_hminus y1 h1l
   have hx1h : y1*y1 ≤ 7.02674064 := sq_le_hplus y1 (by linarith [mi_hminus_prop.1, h1l]) h1h
@@ -530,7 +530,7 @@ theorem nliRestQITNPEA1_2_1 : bank_QITNPEA1_2_1 := by
     (by linarith [hcorner, s1, s2, s3, s4, s5, s6])
 
 /-- W2-1: `nliRestMKFKQWU` (rad2 branch). -/
-theorem nliRestMKFKQWU : bank_MKFKQWU := by
+theorem nliRestMKFKQWU : bankMKFKQWU := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hx1l : (6.0650528 : ℝ) ≤ y1*y1 := sq_ge_hminus y1 h1l
   have hx1h : y1*y1 ≤ 7.02674064 := sq_le_hplus y1 (by linarith [mi_hminus_prop.1, h1l]) h1h
@@ -631,22 +631,22 @@ private theorem ztg_rad2_close {y1 y2 y3 y4 y5 y6 c3 c4 c5 c6 : ℝ}
   rw [lt_div_iff₀ (by linarith)]
   linarith
 
-private theorem sq_ge_ztg1 {y : ℝ} (h : bank_ZTGIJCF4lo 1 ≤ y) : (6.0650528 : ℝ) ≤ y * y :=
-  sq_ge_hminus y (by simpa [bank_ZTGIJCF4lo] using h)
+private theorem sq_ge_ztg1 {y : ℝ} (h : bankZTGIJCF4lo 1 ≤ y) : (6.0650528 : ℝ) ≤ y * y :=
+  sq_ge_hminus y (by simpa [bankZTGIJCF4lo] using h)
 
-private theorem sq_ge_ztg0 {y : ℝ} (h : bank_ZTGIJCF4lo 0 ≤ y) : (4 : ℝ) ≤ y * y :=
-  sq_ge_4 y (by simpa [bank_ZTGIJCF4lo] using h)
+private theorem sq_ge_ztg0 {y : ℝ} (h : bankZTGIJCF4lo 0 ≤ y) : (4 : ℝ) ≤ y * y :=
+  sq_ge_4 y (by simpa [bankZTGIJCF4lo] using h)
 
-private theorem sq_le_ztg1 {y : ℝ} (hl : bank_ZTGIJCF4lo 1 ≤ y) (hh : y ≤ bank_ZTGIJCF4hi 1) :
+private theorem sq_le_ztg1 {y : ℝ} (hl : bankZTGIJCF4lo 1 ≤ y) (hh : y ≤ bankZTGIJCF4hi 1) :
     y * y ≤ 8 := by
-  have h1 : 2 * hminus ≤ y := by simpa [bank_ZTGIJCF4lo] using hl
-  have h2 : y ≤ Real.sqrt 8 := by simpa [bank_ZTGIJCF4hi] using hh
+  have h1 : 2 * hminus ≤ y := by simpa [bankZTGIJCF4lo] using hl
+  have h2 : y ≤ Real.sqrt 8 := by simpa [bankZTGIJCF4hi] using hh
   exact sq_le_8 y (by linarith [mi_hminus_prop.1]) h2
 
-private theorem sq_le_ztg0 {y : ℝ} (hl : bank_ZTGIJCF4lo 0 ≤ y) (hh : y ≤ bank_ZTGIJCF4hi 0) :
+private theorem sq_le_ztg0 {y : ℝ} (hl : bankZTGIJCF4lo 0 ≤ y) (hh : y ≤ bankZTGIJCF4hi 0) :
     y * y ≤ 8 := by
-  have h1 : 2 ≤ y := by simpa [bank_ZTGIJCF4lo] using hl
-  have h2 : y ≤ 2 * hminus := by simpa [bank_ZTGIJCF4hi] using hh
+  have h1 : 2 ≤ y := by simpa [bankZTGIJCF4lo] using hl
+  have h2 : y ≤ 2 * hminus := by simpa [bankZTGIJCF4hi] using hh
   exact sq_le_8 y (by linarith) (le_sqrt8 y h2)
 
 /-- W2-1: `nliRestZTGIJCF4_1_1_1_1` (rad2 branch; ZTGIJCF4 1 1 1 1). -/
@@ -660,7 +660,7 @@ theorem nliRestZTGIJCF4_1_1_1_1 : bank_ZTGIJCF4_1_1_1_1 := by
     (by norm_num) (by norm_num) (by norm_num [rhoX, deltaX])
 
 /-- W2-1: `nliRestZTGIJCF4_1_1_1_0` (rad2 branch; ZTGIJCF4 1 1 1 0). -/
-theorem nliRestZTGIJCF4_1_1_1_0 : bank_ZTGIJCF4_1_1_1_0 := by
+theorem nliRestZTGIJCF4_1_1_1_0 : bankZTGIJCF4At1At1At1At0 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   right
   refine ztg_rad2_close h1l h1h h2l h2h (sq_ge_ztg1 h3l) (sq_le_ztg1 h3l h3h)
@@ -690,7 +690,7 @@ theorem nliRestZTGIJCF4_1_0_1_1 : bank_ZTGIJCF4_1_0_1_1 := by
     (by norm_num) (by norm_num) (by norm_num [rhoX, deltaX])
 
 /-- W2-1: `nliRestZTGIJCF4_1_0_1_0` (rad2 branch; ZTGIJCF4 1 0 1 0). -/
-theorem nliRestZTGIJCF4_1_0_1_0 : bank_ZTGIJCF4_1_0_1_0 := by
+theorem nliRestZTGIJCF4_1_0_1_0 : bankZTGIJCF4At1At0At1At0 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   right
   refine ztg_rad2_close h1l h1h h2l h2h (sq_ge_ztg1 h3l) (sq_le_ztg1 h3l h3h)

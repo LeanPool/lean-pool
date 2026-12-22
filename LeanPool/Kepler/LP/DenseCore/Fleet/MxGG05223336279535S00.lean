@@ -14,7 +14,7 @@ public import LeanPool.Kepler.LP.DenseCore.Checker
 public section
 
 
-namespace Kepler.Text.LP.DenseCore.Fleet.MxGG05_223336279535_S00
+namespace Kepler.Text.LP.DenseCore.Fleet.MxGG05At223336279535S00
 
 open Kepler.Text.LP.DenseCore.Core
 
@@ -5434,8 +5434,8 @@ private theorem nd_p_q0_0 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps_q0_0_
 private theorem fp_q0_0 : checkDenseFaceP fs_sh_0 nd_c_q0_0 = true :=
   face_from_dyn_okP fs_sh_0 m_sh_0 pdc_sh_0 nd_c_q0_0 hc_sh_0 nd_p_q0_0
 /-- Compressed exact linear-programming certificate for upstream entry `certC_q0`. -/
-noncomputable def certC_q0 : DenseTreeCertC := nd_c_q0_0
-theorem okP_q0 : checkDenseFaceP ((DenseFaceState.root L0).stepQuad 0 1 2 3 0) certC_q0 = true :=
+noncomputable def certCQ0 : DenseTreeCertC := nd_c_q0_0
+theorem okP_q0 : checkDenseFaceP ((DenseFaceState.root L0).stepQuad 0 1 2 3 0) certCQ0 = true :=
   fp_q0_0
 
-end Kepler.Text.LP.DenseCore.Fleet.MxGG05_223336279535_S00
+end Kepler.Text.LP.DenseCore.Fleet.MxGG05At223336279535S00

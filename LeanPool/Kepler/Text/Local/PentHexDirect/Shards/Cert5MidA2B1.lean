@@ -20,9 +20,9 @@ open Kepler.Nli.Engines.LpCompact
 
 
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x0`. -/
-noncomputable def m5A2B1_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
+noncomputable def m5A2B1X0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t0`. -/
-noncomputable def m5A2B1_t0 : LpTreeL2Plus :=
+noncomputable def m5A2B1T0 : LpTreeL2Plus :=
   .bisect 1 ⟨(269 : Int), 127⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 4 ⟨(63 : Int), 19⟩ (
@@ -52,11 +52,11 @@ noncomputable def m5A2B1_t0 : LpTreeL2Plus :=
       .disj 0 (.k2t 0 [⟨(15434379 : Int), 1048575⟩, ⟨(3858595 : Int), 262143⟩, ⟨(7013697 : Int), 524287⟩, ⟨(1045213 : Int), 65535⟩]))) (
      .disj 0 (.quad 0 [⟨(2011149 : Int), 131071⟩, ⟨(16089193 : Int), 1048575⟩, ⟨(14825859 : Int), 1048575⟩, ⟨(1078769 : Int), 65535⟩]))) (
     .disj 0 (.dualChol 1 [⟨(16517777 : Int), 1048575⟩, ⟨(8258889 : Int), 524287⟩, ⟨(15195347 : Int), 1048575⟩, ⟨(17741911 : Int), 1048575⟩] (vec6Nat 30018 51888 23896 0 10394 28647))))
-private theorem m5A2B1_h0 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x0 m5A2B1_t0 = true := by decide +kernel
+private theorem m5A2B1_h0 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X0 m5A2B1T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x1`. -/
-noncomputable def m5A2B1_x1 : CBox6 := ⟨vec6 ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
+noncomputable def m5A2B1X1 : CBox6 := ⟨vec6 ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t1`. -/
-noncomputable def m5A2B1_t1 : LpTreeL2Plus :=
+noncomputable def m5A2B1T1 : LpTreeL2Plus :=
   .bisect 1 ⟨(333 : Int), 159⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 4 ⟨(25 : Int), 7⟩ (
@@ -64,53 +64,53 @@ noncomputable def m5A2B1_t1 : LpTreeL2Plus :=
      .disj 0 (.k2t 0 [⟨(7925805 : Int), 524287⟩, ⟨(15851611 : Int), 1048575⟩, ⟨(7301743 : Int), 524287⟩, ⟨(8504195 : Int), 524287⟩]))) (
     .disj 0 (.dualChol 0 [⟨(518859 : Int), 32767⟩, ⟨(16603489 : Int), 1048575⟩, ⟨(15364149 : Int), 1048575⟩, ⟨(17756537 : Int), 1048575⟩] (vec6Nat 50264 39661 18113 0 10206 29283)))) (
    .disj 1 (.k2t 0 []))
-private theorem m5A2B1_h1 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x1 m5A2B1_t1 = true := by decide +kernel
+private theorem m5A2B1_h1 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X1 m5A2B1T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x2`. -/
-noncomputable def m5A2B1_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
+noncomputable def m5A2B1X2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t2`. -/
-noncomputable def m5A2B1_t2 : LpTreeL2Plus := .bisect 0 ⟨(269 : Int), 127⟩ m5A2B1_t0 m5A2B1_t1
+noncomputable def m5A2B1T2 : LpTreeL2Plus := .bisect 0 ⟨(269 : Int), 127⟩ m5A2B1T0 m5A2B1T1
 private theorem m5A2B1_h2 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ
     7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0
     1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2)
-    (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x2 m5A2B1_t2 = true :=
+    (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X2 m5A2B1T2 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x0 m5A2B1_x1 (by decide +kernel) m5A2B1_h0 m5A2B1_h1
+  checkPhTree5_bisect_eq m5A2B1X0 m5A2B1X1 (by decide +kernel) m5A2B1_h0 m5A2B1_h1
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x3`. -/
-noncomputable def m5A2B1_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
+noncomputable def m5A2B1X3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t3`. -/
-noncomputable def m5A2B1_t3 : LpTreeL2Plus :=
+noncomputable def m5A2B1T3 : LpTreeL2Plus :=
   .disj 1 (.k2t 0 [])
-private theorem m5A2B1_h3 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x3 m5A2B1_t3 = true := by decide +kernel
+private theorem m5A2B1_h3 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X3 m5A2B1T3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x4`. -/
-noncomputable def m5A2B1_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
+noncomputable def m5A2B1X4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t4`. -/
-noncomputable def m5A2B1_t4 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1_t2 m5A2B1_t3
+noncomputable def m5A2B1T4 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1T2 m5A2B1T3
 private theorem m5A2B1_h4 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ
     7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0
     1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2)
-    (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x4 m5A2B1_t4 = true :=
+    (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X4 m5A2B1T4 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x2 m5A2B1_x3 (by decide +kernel) m5A2B1_h2 m5A2B1_h3
+  checkPhTree5_bisect_eq m5A2B1X2 m5A2B1X3 (by decide +kernel) m5A2B1_h2 m5A2B1_h3
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x5`. -/
-noncomputable def m5A2B1_x5 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
+noncomputable def m5A2B1X5 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t5`. -/
-noncomputable def m5A2B1_t5 : LpTreeL2Plus :=
+noncomputable def m5A2B1T5 : LpTreeL2Plus :=
   .disj 1 (.k2t 0 [])
-private theorem m5A2B1_h5 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x5 m5A2B1_t5 = true := by decide +kernel
+private theorem m5A2B1_h5 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X5 m5A2B1T5 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x6`. -/
-noncomputable def m5A2B1_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
+noncomputable def m5A2B1X6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t6`. -/
-noncomputable def m5A2B1_t6 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1_t4 m5A2B1_t5
+noncomputable def m5A2B1T6 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1T4 m5A2B1T5
 private theorem m5A2B1_h6 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ
     7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0
     1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2)
-    (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x6 m5A2B1_t6 = true :=
+    (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X6 m5A2B1T6 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x4 m5A2B1_x5 (by decide +kernel) m5A2B1_h4 m5A2B1_h5
+  checkPhTree5_bisect_eq m5A2B1X4 m5A2B1X5 (by decide +kernel) m5A2B1_h4 m5A2B1_h5
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x7`. -/
-noncomputable def m5A2B1_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t7`. -/
-noncomputable def m5A2B1_t7 : LpTreeL2Plus :=
+noncomputable def m5A2B1T7 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 4 ⟨(63 : Int), 19⟩ (
     .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -136,11 +136,11 @@ noncomputable def m5A2B1_t7 : LpTreeL2Plus :=
     .bisect 0 ⟨(51 : Int), 24⟩ (
      .disj 0 (.k2t 0 [⟨(7774235 : Int), 524287⟩, ⟨(15548471 : Int), 1048575⟩, ⟨(14390145 : Int), 1048575⟩, ⟨(4156573 : Int), 262143⟩])) (
      .disj 0 (.k2t 0 [⟨(16026907 : Int), 1048575⟩, ⟨(4006727 : Int), 262143⟩, ⟨(14790059 : Int), 1048575⟩, ⟨(17174915 : Int), 1048575⟩]))))
-private theorem m5A2B1_h7 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x7 m5A2B1_t7 = true := by decide +kernel
+private theorem m5A2B1_h7 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X7 m5A2B1T7 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x8`. -/
-noncomputable def m5A2B1_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t8`. -/
-noncomputable def m5A2B1_t8 : LpTreeL2Plus :=
+noncomputable def m5A2B1T8 : LpTreeL2Plus :=
   .bisect 2 ⟨(173 : Int), 79⟩ (
    .bisect 2 ⟨(269 : Int), 127⟩ (
     .bisect 4 ⟨(25 : Int), 7⟩ (
@@ -152,21 +152,21 @@ noncomputable def m5A2B1_t8 : LpTreeL2Plus :=
    .bisect 4 ⟨(619 : Int), 199⟩ (
     .disj 0 (.k2t 1 [⟨(8219269 : Int), 524287⟩, ⟨(16438539 : Int), 1048575⟩, ⟨(7676821 : Int), 524287⟩, ⟨(17456139 : Int), 1048575⟩])) (
     .disj 0 (.k2t 0 [⟨(4110803 : Int), 262143⟩, ⟨(16443213 : Int), 1048575⟩, ⟨(3810761 : Int), 262143⟩, ⟨(17561551 : Int), 1048575⟩])))
-private theorem m5A2B1_h8 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x8 m5A2B1_t8 = true := by decide +kernel
+private theorem m5A2B1_h8 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X8 m5A2B1T8 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x9`. -/
-noncomputable def m5A2B1_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t9`. -/
-noncomputable def m5A2B1_t9 : LpTreeL2Plus := .bisect 1 ⟨(269 : Int), 127⟩ m5A2B1_t7 m5A2B1_t8
+noncomputable def m5A2B1T9 : LpTreeL2Plus := .bisect 1 ⟨(269 : Int), 127⟩ m5A2B1T7 m5A2B1T8
 private theorem m5A2B1_h9 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ
     7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0
     1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2)
-    (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x9 m5A2B1_t9 = true :=
+    (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X9 m5A2B1T9 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x7 m5A2B1_x8 (by decide +kernel) m5A2B1_h7 m5A2B1_h8
+  checkPhTree5_bisect_eq m5A2B1X7 m5A2B1X8 (by decide +kernel) m5A2B1_h7 m5A2B1_h8
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x10`. -/
-noncomputable def m5A2B1_x10 : CBox6 := ⟨vec6 ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X10 : CBox6 := ⟨vec6 ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t10`. -/
-noncomputable def m5A2B1_t10 : LpTreeL2Plus :=
+noncomputable def m5A2B1T10 : LpTreeL2Plus :=
   .bisect 1 ⟨(269 : Int), 127⟩ (
    .bisect 2 ⟨(173 : Int), 79⟩ (
     .bisect 2 ⟨(269 : Int), 127⟩ (
@@ -180,21 +180,21 @@ noncomputable def m5A2B1_t10 : LpTreeL2Plus :=
    .bisect 2 ⟨(839 : Int), 399⟩ (
     .disj 0 (.k2t 0 [⟨(16289387 : Int), 1048575⟩, ⟨(4072347 : Int), 262143⟩, ⟨(7550735 : Int), 524287⟩, ⟨(2174547 : Int), 131071⟩])) (
     .disj 0 (.dualChol 0 [⟨(17023867 : Int), 1048575⟩, ⟨(4255967 : Int), 262143⟩, ⟨(15742839 : Int), 1048575⟩, ⟨(18215025 : Int), 1048575⟩] (vec6Nat 47757 49920 13968 0 9897 44082))))
-private theorem m5A2B1_h10 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x10 m5A2B1_t10 = true := by decide +kernel
+private theorem m5A2B1_h10 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X10 m5A2B1T10 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x11`. -/
-noncomputable def m5A2B1_x11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t11`. -/
-noncomputable def m5A2B1_t11 : LpTreeL2Plus := .bisect 0 ⟨(269 : Int), 127⟩ m5A2B1_t9 m5A2B1_t10
+noncomputable def m5A2B1T11 : LpTreeL2Plus := .bisect 0 ⟨(269 : Int), 127⟩ m5A2B1T9 m5A2B1T10
 private theorem m5A2B1_h11 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x11 m5A2B1_t11 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X11 m5A2B1T11 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x9 m5A2B1_x10 (by decide +kernel) m5A2B1_h9 m5A2B1_h10
+  checkPhTree5_bisect_eq m5A2B1X9 m5A2B1X10 (by decide +kernel) m5A2B1_h9 m5A2B1_h10
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x12`. -/
-noncomputable def m5A2B1_x12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t12`. -/
-noncomputable def m5A2B1_t12 : LpTreeL2Plus :=
+noncomputable def m5A2B1T12 : LpTreeL2Plus :=
   .bisect 0 ⟨(269 : Int), 127⟩ (
    .bisect 2 ⟨(173 : Int), 79⟩ (
     .bisect 2 ⟨(269 : Int), 127⟩ (
@@ -208,21 +208,21 @@ noncomputable def m5A2B1_t12 : LpTreeL2Plus :=
      .disj 0 (.k2t 1 [⟨(16915641 : Int), 1048575⟩, ⟨(8457821 : Int), 524287⟩, ⟨(15727901 : Int), 1048575⟩, ⟨(9012643 : Int), 524287⟩])) (
      .disj 0 (.k2t 1 [⟨(16873319 : Int), 1048575⟩, ⟨(2109165 : Int), 131071⟩, ⟨(15514379 : Int), 1048575⟩, ⟨(70823 : Int), 4095⟩])))) (
    .disj 1 (.k2t 0 []))
-private theorem m5A2B1_h12 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x12 m5A2B1_t12 = true := by decide +kernel
+private theorem m5A2B1_h12 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X12 m5A2B1T12 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x13`. -/
-noncomputable def m5A2B1_x13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t13`. -/
-noncomputable def m5A2B1_t13 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1_t11 m5A2B1_t12
+noncomputable def m5A2B1T13 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1T11 m5A2B1T12
 private theorem m5A2B1_h13 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x13 m5A2B1_t13 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X13 m5A2B1T13 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x11 m5A2B1_x12 (by decide +kernel) m5A2B1_h11 m5A2B1_h12
+  checkPhTree5_bisect_eq m5A2B1X11 m5A2B1X12 (by decide +kernel) m5A2B1_h11 m5A2B1_h12
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x14`. -/
-noncomputable def m5A2B1_x14 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X14 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t14`. -/
-noncomputable def m5A2B1_t14 : LpTreeL2Plus :=
+noncomputable def m5A2B1T14 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(333 : Int), 159⟩ (
     .bisect 2 ⟨(173 : Int), 79⟩ (
@@ -236,21 +236,21 @@ noncomputable def m5A2B1_t14 : LpTreeL2Plus :=
      .disj 0 (.k2t 0 [⟨(2104045 : Int), 131071⟩, ⟨(16832361 : Int), 1048575⟩, ⟨(7803513 : Int), 524287⟩, ⟨(4493589 : Int), 262143⟩])) (
      .disj 0 (.quad 0 [⟨(17537905 : Int), 1048575⟩, ⟨(8768953 : Int), 524287⟩, ⟨(8083213 : Int), 524287⟩, ⟨(9404825 : Int), 524287⟩])))) (
    .disj 1 (.k2t 0 []))
-private theorem m5A2B1_h14 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x14 m5A2B1_t14 = true := by decide +kernel
+private theorem m5A2B1_h14 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X14 m5A2B1T14 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x15`. -/
-noncomputable def m5A2B1_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t15`. -/
-noncomputable def m5A2B1_t15 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1_t13 m5A2B1_t14
+noncomputable def m5A2B1T15 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1T13 m5A2B1T14
 private theorem m5A2B1_h15 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x15 m5A2B1_t15 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X15 m5A2B1T15 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x13 m5A2B1_x14 (by decide +kernel) m5A2B1_h13 m5A2B1_h14
+  checkPhTree5_bisect_eq m5A2B1X13 m5A2B1X14 (by decide +kernel) m5A2B1_h13 m5A2B1_h14
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x16`. -/
-noncomputable def m5A2B1_x16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t16`. -/
-noncomputable def m5A2B1_t16 : LpTreeL2Plus :=
+noncomputable def m5A2B1T16 : LpTreeL2Plus :=
   .bisect 4 ⟨(1239 : Int), 399⟩ (
    .bisect 0 ⟨(413 : Int), 199⟩ (
     .bisect 2 ⟨(413 : Int), 199⟩ (
@@ -282,11 +282,11 @@ noncomputable def m5A2B1_t16 : LpTreeL2Plus :=
     .bisect 0 ⟨(51 : Int), 24⟩ (
      .disj 0 (.k2t 0 [⟨(1875899 : Int), 131071⟩, ⟨(15007193 : Int), 1048575⟩, ⟨(14072925 : Int), 1048575⟩, ⟨(15886611 : Int), 1048575⟩])) (
      .disj 0 (.k2t 0 [⟨(15494007 : Int), 1048575⟩, ⟨(1936751 : Int), 131071⟩, ⟨(14482057 : Int), 1048575⟩, ⟨(16443801 : Int), 1048575⟩]))))
-private theorem m5A2B1_h16 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x16 m5A2B1_t16 = true := by decide +kernel
+private theorem m5A2B1_h16 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X16 m5A2B1T16 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x17`. -/
-noncomputable def m5A2B1_x17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t17`. -/
-noncomputable def m5A2B1_t17 : LpTreeL2Plus :=
+noncomputable def m5A2B1T17 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
     .bisect 2 ⟨(439 : Int), 199⟩ (
@@ -314,21 +314,21 @@ noncomputable def m5A2B1_t17 : LpTreeL2Plus :=
       .disj 0 (.k2t 0 [⟨(15958571 : Int), 1048575⟩, ⟨(3989643 : Int), 262143⟩, ⟨(3784221 : Int), 262143⟩, ⟨(8369987 : Int), 524287⟩]))) (
      .disj 0 (.dualChol 1 [⟨(16006627 : Int), 1048575⟩, ⟨(4001657 : Int), 262143⟩, ⟨(14923887 : Int), 1048575⟩, ⟨(17020629 : Int), 1048575⟩] (vec6Nat 48599 19894 16192 0 18056 23458)))) (
     .disj 0 (.dualChol 0 [⟨(15990249 : Int), 1048575⟩, ⟨(7995125 : Int), 524287⟩, ⟨(3705031 : Int), 262143⟩, ⟨(17080401 : Int), 1048575⟩] (vec6Nat 69315 26749 14554 0 37520 26940))))
-private theorem m5A2B1_h17 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x17 m5A2B1_t17 = true := by decide +kernel
+private theorem m5A2B1_h17 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X17 m5A2B1T17 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x18`. -/
-noncomputable def m5A2B1_x18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t18`. -/
-noncomputable def m5A2B1_t18 : LpTreeL2Plus := .bisect 2 ⟨(213 : Int), 99⟩ m5A2B1_t16 m5A2B1_t17
+noncomputable def m5A2B1T18 : LpTreeL2Plus := .bisect 2 ⟨(213 : Int), 99⟩ m5A2B1T16 m5A2B1T17
 private theorem m5A2B1_h18 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x18 m5A2B1_t18 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X18 m5A2B1T18 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x16 m5A2B1_x17 (by decide +kernel) m5A2B1_h16 m5A2B1_h17
+  checkPhTree5_bisect_eq m5A2B1X16 m5A2B1X17 (by decide +kernel) m5A2B1_h16 m5A2B1_h17
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x19`. -/
-noncomputable def m5A2B1_x19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t19`. -/
-noncomputable def m5A2B1_t19 : LpTreeL2Plus :=
+noncomputable def m5A2B1T19 : LpTreeL2Plus :=
   .bisect 2 ⟨(173 : Int), 79⟩ (
    .bisect 2 ⟨(269 : Int), 127⟩ (
     .bisect 4 ⟨(1239 : Int), 399⟩ (
@@ -342,21 +342,21 @@ noncomputable def m5A2B1_t19 : LpTreeL2Plus :=
    .bisect 0 ⟨(525 : Int), 255⟩ (
     .disj 0 (.dualChol 1 [⟨(16068159 : Int), 1048575⟩, ⟨(251065 : Int), 16383⟩, ⟨(15009575 : Int), 1048575⟩, ⟨(4265297 : Int), 262143⟩] (vec6Nat 43928 39919 14431 0 13396 25842))) (
     .disj 0 (.k2t 1 [⟨(16539237 : Int), 1048575⟩, ⟨(8269619 : Int), 524287⟩, ⟨(7750597 : Int), 524287⟩, ⟨(8757935 : Int), 524287⟩])))
-private theorem m5A2B1_h19 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x19 m5A2B1_t19 = true := by decide +kernel
+private theorem m5A2B1_h19 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X19 m5A2B1T19 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x20`. -/
-noncomputable def m5A2B1_x20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t20`. -/
-noncomputable def m5A2B1_t20 : LpTreeL2Plus := .bisect 1 ⟨(269 : Int), 127⟩ m5A2B1_t18 m5A2B1_t19
+noncomputable def m5A2B1T20 : LpTreeL2Plus := .bisect 1 ⟨(269 : Int), 127⟩ m5A2B1T18 m5A2B1T19
 private theorem m5A2B1_h20 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x20 m5A2B1_t20 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X20 m5A2B1T20 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x18 m5A2B1_x19 (by decide +kernel) m5A2B1_h18 m5A2B1_h19
+  checkPhTree5_bisect_eq m5A2B1X18 m5A2B1X19 (by decide +kernel) m5A2B1_h18 m5A2B1_h19
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x21`. -/
-noncomputable def m5A2B1_x21 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X21 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 19⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t21`. -/
-noncomputable def m5A2B1_t21 : LpTreeL2Plus :=
+noncomputable def m5A2B1T21 : LpTreeL2Plus :=
   .bisect 2 ⟨(839 : Int), 399⟩ (
    .bisect 0 ⟨(525 : Int), 255⟩ (
     .disj 2 (.k2t 0 [])) (
@@ -382,21 +382,21 @@ noncomputable def m5A2B1_t21 : LpTreeL2Plus :=
      .bisect 1 ⟨(103 : Int), 49⟩ (
       .disj 0 (.k2t 0 [⟨(15642797 : Int), 1048575⟩, ⟨(7821399 : Int), 524287⟩, ⟨(14463865 : Int), 1048575⟩, ⟨(16738901 : Int), 1048575⟩])) (
       .disj 0 (.k2t 0 [⟨(4055581 : Int), 262143⟩, ⟨(16222325 : Int), 1048575⟩, ⟨(7450697 : Int), 524287⟩, ⟨(2180439 : Int), 131071⟩])))))
-private theorem m5A2B1_h21 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x21 m5A2B1_t21 = true := by decide +kernel
+private theorem m5A2B1_h21 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X21 m5A2B1T21 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x22`. -/
-noncomputable def m5A2B1_x22 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X22 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t22`. -/
-noncomputable def m5A2B1_t22 : LpTreeL2Plus := .bisect 4 ⟨(63 : Int), 19⟩ m5A2B1_t20 m5A2B1_t21
+noncomputable def m5A2B1T22 : LpTreeL2Plus := .bisect 4 ⟨(63 : Int), 19⟩ m5A2B1T20 m5A2B1T21
 private theorem m5A2B1_h22 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x22 m5A2B1_t22 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X22 m5A2B1T22 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x20 m5A2B1_x21 (by decide +kernel) m5A2B1_h20 m5A2B1_h21
+  checkPhTree5_bisect_eq m5A2B1X20 m5A2B1X21 (by decide +kernel) m5A2B1_h20 m5A2B1_h21
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x23`. -/
-noncomputable def m5A2B1_x23 : CBox6 := ⟨vec6 ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X23 : CBox6 := ⟨vec6 ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t23`. -/
-noncomputable def m5A2B1_t23 : LpTreeL2Plus :=
+noncomputable def m5A2B1T23 : LpTreeL2Plus :=
   .bisect 1 ⟨(269 : Int), 127⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 4 ⟨(63 : Int), 19⟩ (
@@ -428,21 +428,21 @@ noncomputable def m5A2B1_t23 : LpTreeL2Plus :=
       .disj 0 (.k2t 0 [⟨(16601249 : Int), 1048575⟩, ⟨(8300625 : Int), 524287⟩, ⟨(15599189 : Int), 1048575⟩, ⟨(274159 : Int), 16383⟩]))) (
      .disj 0 (.dualChol 0 [⟨(16388101 : Int), 1048575⟩, ⟨(8194051 : Int), 524287⟩, ⟨(15036345 : Int), 1048575⟩, ⟨(8818277 : Int), 524287⟩] (vec6Nat 59829 59824 17004 0 22111 31885)))) (
     .disj 0 (.dualChol 1 [⟨(8539725 : Int), 524287⟩, ⟨(17079451 : Int), 1048575⟩, ⟨(7947515 : Int), 524287⟩, ⟨(18186899 : Int), 1048575⟩] (vec6Nat 40153 43452 18187 0 8943 26896))))
-private theorem m5A2B1_h23 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x23 m5A2B1_t23 = true := by decide +kernel
+private theorem m5A2B1_h23 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X23 m5A2B1T23 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x24`. -/
-noncomputable def m5A2B1_x24 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X24 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t24`. -/
-noncomputable def m5A2B1_t24 : LpTreeL2Plus := .bisect 0 ⟨(269 : Int), 127⟩ m5A2B1_t22 m5A2B1_t23
+noncomputable def m5A2B1T24 : LpTreeL2Plus := .bisect 0 ⟨(269 : Int), 127⟩ m5A2B1T22 m5A2B1T23
 private theorem m5A2B1_h24 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x24 m5A2B1_t24 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X24 m5A2B1T24 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x22 m5A2B1_x23 (by decide +kernel) m5A2B1_h22 m5A2B1_h23
+  checkPhTree5_bisect_eq m5A2B1X22 m5A2B1X23 (by decide +kernel) m5A2B1_h22 m5A2B1_h23
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x25`. -/
-noncomputable def m5A2B1_x25 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X25 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t25`. -/
-noncomputable def m5A2B1_t25 : LpTreeL2Plus :=
+noncomputable def m5A2B1T25 : LpTreeL2Plus :=
   .bisect 0 ⟨(269 : Int), 127⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 4 ⟨(63 : Int), 19⟩ (
@@ -474,21 +474,21 @@ noncomputable def m5A2B1_t25 : LpTreeL2Plus :=
       .disj 0 (.k2t 0 [⟨(8490597 : Int), 524287⟩, ⟨(16981195 : Int), 1048575⟩, ⟨(1970173 : Int), 131071⟩, ⟨(9059535 : Int), 524287⟩]))) (
      .disj 0 (.dualChol 0 [⟨(524357 : Int), 32767⟩, ⟨(16779425 : Int), 1048575⟩, ⟨(7636475 : Int), 524287⟩, ⟨(18161365 : Int), 1048575⟩] (vec6Nat 62764 39232 18387 0 23654 32957)))) (
     .disj 0 (.dualChol 1 [⟨(17575835 : Int), 1048575⟩, ⟨(4393959 : Int), 262143⟩, ⟨(8149241 : Int), 524287⟩, ⟨(9383223 : Int), 524287⟩] (vec6Nat 42967 28996 20282 0 9384 27738))))
-private theorem m5A2B1_h25 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x25 m5A2B1_t25 = true := by decide +kernel
+private theorem m5A2B1_h25 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X25 m5A2B1T25 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x26`. -/
-noncomputable def m5A2B1_x26 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X26 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t26`. -/
-noncomputable def m5A2B1_t26 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1_t24 m5A2B1_t25
+noncomputable def m5A2B1T26 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1T24 m5A2B1T25
 private theorem m5A2B1_h26 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x26 m5A2B1_t26 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X26 m5A2B1T26 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x24 m5A2B1_x25 (by decide +kernel) m5A2B1_h24 m5A2B1_h25
+  checkPhTree5_bisect_eq m5A2B1X24 m5A2B1X25 (by decide +kernel) m5A2B1_h24 m5A2B1_h25
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x27`. -/
-noncomputable def m5A2B1_x27 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X27 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t27`. -/
-noncomputable def m5A2B1_t27 : LpTreeL2Plus :=
+noncomputable def m5A2B1T27 : LpTreeL2Plus :=
   .bisect 1 ⟨(269 : Int), 127⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 4 ⟨(63 : Int), 19⟩ (
@@ -518,61 +518,61 @@ noncomputable def m5A2B1_t27 : LpTreeL2Plus :=
       .disj 0 (.k2t 0 [⟨(8641423 : Int), 524287⟩, ⟨(17282847 : Int), 1048575⟩, ⟨(2011987 : Int), 131071⟩, ⟨(1149585 : Int), 65535⟩]))) (
      .disj 0 (.dualChol 0 [⟨(4275005 : Int), 262143⟩, ⟨(17100021 : Int), 1048575⟩, ⟨(15630381 : Int), 1048575⟩, ⟨(2306623 : Int), 131071⟩] (vec6Nat 37220 59606 16756 0 21125 31385)))) (
     .disj 0 (.quad 1 [⟨(17773811 : Int), 1048575⟩, ⟨(4443453 : Int), 262143⟩, ⟨(16424439 : Int), 1048575⟩, ⟨(19027731 : Int), 1048575⟩])))
-private theorem m5A2B1_h27 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x27 m5A2B1_t27 = true := by decide +kernel
+private theorem m5A2B1_h27 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X27 m5A2B1T27 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x28`. -/
-noncomputable def m5A2B1_x28 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X28 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t28`. -/
-noncomputable def m5A2B1_t28 : LpTreeL2Plus :=
+noncomputable def m5A2B1T28 : LpTreeL2Plus :=
   .bisect 2 ⟨(173 : Int), 79⟩ (
    .bisect 4 ⟨(25 : Int), 7⟩ (
     .disj 0 (.dualChol 0 [⟨(8779717 : Int), 524287⟩, ⟨(17559435 : Int), 1048575⟩, ⟨(16066007 : Int), 1048575⟩, ⟨(1183465 : Int), 65535⟩] (vec6Nat 30089 30622 14194 0 19981 28099))) (
     .disj 0 (.dualChol 0 [⟨(17490003 : Int), 1048575⟩, ⟨(4372501 : Int), 262143⟩, ⟨(15845249 : Int), 1048575⟩, ⟨(18992855 : Int), 1048575⟩] (vec6Nat 39183 39212 18165 0 22649 32505)))) (
    .disj 0 (.k2t 1 [⟨(18264003 : Int), 1048575⟩, ⟨(4566001 : Int), 262143⟩, ⟨(8408617 : Int), 524287⟩, ⟨(19604293 : Int), 1048575⟩]))
-private theorem m5A2B1_h28 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x28 m5A2B1_t28 = true := by decide +kernel
+private theorem m5A2B1_h28 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X28 m5A2B1T28 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x29`. -/
-noncomputable def m5A2B1_x29 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X29 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t29`. -/
-noncomputable def m5A2B1_t29 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1_t27 m5A2B1_t28
+noncomputable def m5A2B1T29 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1T27 m5A2B1T28
 private theorem m5A2B1_h29 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x29 m5A2B1_t29 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X29 m5A2B1T29 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x27 m5A2B1_x28 (by decide +kernel) m5A2B1_h27 m5A2B1_h28
+  checkPhTree5_bisect_eq m5A2B1X27 m5A2B1X28 (by decide +kernel) m5A2B1_h27 m5A2B1_h28
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x30`. -/
-noncomputable def m5A2B1_x30 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X30 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t30`. -/
-noncomputable def m5A2B1_t30 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1_t26 m5A2B1_t29
+noncomputable def m5A2B1T30 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1T26 m5A2B1T29
 private theorem m5A2B1_h30 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x30 m5A2B1_t30 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X30 m5A2B1T30 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x26 m5A2B1_x29 (by decide +kernel) m5A2B1_h26 m5A2B1_h29
+  checkPhTree5_bisect_eq m5A2B1X26 m5A2B1X29 (by decide +kernel) m5A2B1_h26 m5A2B1_h29
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x31`. -/
-noncomputable def m5A2B1_x31 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X31 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t31`. -/
-noncomputable def m5A2B1_t31 : LpTreeL2Plus := .bisect 5 ⟨(63 : Int), 19⟩ m5A2B1_t15 m5A2B1_t30
+noncomputable def m5A2B1T31 : LpTreeL2Plus := .bisect 5 ⟨(63 : Int), 19⟩ m5A2B1T15 m5A2B1T30
 private theorem m5A2B1_h31 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x31 m5A2B1_t31 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X31 m5A2B1T31 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x15 m5A2B1_x30 (by decide +kernel) m5A2B1_h15 m5A2B1_h30
+  checkPhTree5_bisect_eq m5A2B1X15 m5A2B1X30 (by decide +kernel) m5A2B1_h15 m5A2B1_h30
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x32`. -/
-noncomputable def m5A2B1_x32 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X32 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t32`. -/
-noncomputable def m5A2B1_t32 : LpTreeL2Plus := .bisect 5 ⟨(619 : Int), 199⟩ m5A2B1_t6 m5A2B1_t31
+noncomputable def m5A2B1T32 : LpTreeL2Plus := .bisect 5 ⟨(619 : Int), 199⟩ m5A2B1T6 m5A2B1T31
 private theorem m5A2B1_h32 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x32 m5A2B1_t32 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X32 m5A2B1T32 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x6 m5A2B1_x31 (by decide +kernel) m5A2B1_h6 m5A2B1_h31
+  checkPhTree5_bisect_eq m5A2B1X6 m5A2B1X31 (by decide +kernel) m5A2B1_h6 m5A2B1_h31
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x33`. -/
-noncomputable def m5A2B1_x33 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
+noncomputable def m5A2B1X33 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(619 : Int), 199⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t33`. -/
-noncomputable def m5A2B1_t33 : LpTreeL2Plus :=
+noncomputable def m5A2B1T33 : LpTreeL2Plus :=
   .bisect 0 ⟨(173 : Int), 79⟩ (
    .bisect 1 ⟨(173 : Int), 79⟩ (
     .bisect 0 ⟨(269 : Int), 127⟩ (
@@ -598,11 +598,11 @@ noncomputable def m5A2B1_t33 : LpTreeL2Plus :=
       .disj 1 (.k2t 0 [])))) (
     .disj 1 (.k2t 0 []))) (
    .disj 1 (.k2t 0 []))
-private theorem m5A2B1_h33 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x33 m5A2B1_t33 = true := by decide +kernel
+private theorem m5A2B1_h33 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X33 m5A2B1T33 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x34`. -/
-noncomputable def m5A2B1_x34 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X34 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t34`. -/
-noncomputable def m5A2B1_t34 : LpTreeL2Plus :=
+noncomputable def m5A2B1T34 : LpTreeL2Plus :=
   .bisect 0 ⟨(269 : Int), 127⟩ (
    .bisect 1 ⟨(269 : Int), 127⟩ (
     .bisect 2 ⟨(969 : Int), 399⟩ (
@@ -634,11 +634,11 @@ noncomputable def m5A2B1_t34 : LpTreeL2Plus :=
     .bisect 1 ⟨(103 : Int), 49⟩ (
      .disj 0 (.k2t 1 [⟨(17061325 : Int), 1048575⟩, ⟨(8530663 : Int), 524287⟩, ⟨(7872533 : Int), 524287⟩, ⟨(4570767 : Int), 262143⟩])) (
      .disj 0 (.k2t 1 [⟨(8892595 : Int), 524287⟩, ⟨(17785191 : Int), 1048575⟩, ⟨(8143525 : Int), 524287⟩, ⟨(19166585 : Int), 1048575⟩]))))
-private theorem m5A2B1_h34 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x34 m5A2B1_t34 = true := by decide +kernel
+private theorem m5A2B1_h34 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X34 m5A2B1T34 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x35`. -/
-noncomputable def m5A2B1_x35 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X35 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t35`. -/
-noncomputable def m5A2B1_t35 : LpTreeL2Plus :=
+noncomputable def m5A2B1T35 : LpTreeL2Plus :=
   .bisect 0 ⟨(269 : Int), 127⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .bisect 2 ⟨(231 : Int), 99⟩ (
@@ -646,21 +646,21 @@ noncomputable def m5A2B1_t35 : LpTreeL2Plus :=
      .disj 0 (.k2t 1 [⟨(8758807 : Int), 524287⟩, ⟨(17517615 : Int), 1048575⟩, ⟨(8049943 : Int), 524287⟩, ⟨(18828895 : Int), 1048575⟩]))) (
     .disj 0 (.k2t 1 [⟨(17816991 : Int), 1048575⟩, ⟨(556781 : Int), 32767⟩, ⟨(16110379 : Int), 1048575⟩, ⟨(9686925 : Int), 524287⟩]))) (
    .disj 1 (.k2t 0 []))
-private theorem m5A2B1_h35 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x35 m5A2B1_t35 = true := by decide +kernel
+private theorem m5A2B1_h35 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X35 m5A2B1T35 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x36`. -/
-noncomputable def m5A2B1_x36 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X36 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t36`. -/
-noncomputable def m5A2B1_t36 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1_t34 m5A2B1_t35
+noncomputable def m5A2B1T36 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1T34 m5A2B1T35
 private theorem m5A2B1_h36 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x36 m5A2B1_t36 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X36 m5A2B1T36 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x34 m5A2B1_x35 (by decide +kernel) m5A2B1_h34 m5A2B1_h35
+  checkPhTree5_bisect_eq m5A2B1X34 m5A2B1X35 (by decide +kernel) m5A2B1_h34 m5A2B1_h35
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x37`. -/
-noncomputable def m5A2B1_x37 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X37 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t37`. -/
-noncomputable def m5A2B1_t37 : LpTreeL2Plus :=
+noncomputable def m5A2B1T37 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(943 : Int), 399⟩ (
     .disj 0 (.dualChol 1 [⟨(17768983 : Int), 1048575⟩, ⟨(2221123 : Int), 131071⟩, ⟨(8054265 : Int), 524287⟩, ⟨(4821753 : Int), 262143⟩] (vec6Nat 30411 24738 22392 0 9290 46835))) (
@@ -668,21 +668,21 @@ noncomputable def m5A2B1_t37 : LpTreeL2Plus :=
      .disj 0 (.k2t 1 [⟨(17700443 : Int), 1048575⟩, ⟨(4425111 : Int), 262143⟩, ⟨(16181477 : Int), 1048575⟩, ⟨(2387373 : Int), 131071⟩])) (
      .disj 0 (.k2t 1 [⟨(9128925 : Int), 524287⟩, ⟨(18257851 : Int), 1048575⟩, ⟨(1036831 : Int), 65535⟩, ⟨(9893097 : Int), 524287⟩])))) (
    .disj 1 (.k2t 0 []))
-private theorem m5A2B1_h37 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x37 m5A2B1_t37 = true := by decide +kernel
+private theorem m5A2B1_h37 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X37 m5A2B1T37 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x38`. -/
-noncomputable def m5A2B1_x38 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
+noncomputable def m5A2B1X38 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(63 : Int), 19⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t38`. -/
-noncomputable def m5A2B1_t38 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1_t36 m5A2B1_t37
+noncomputable def m5A2B1T38 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1T36 m5A2B1T37
 private theorem m5A2B1_h38 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x38 m5A2B1_t38 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X38 m5A2B1T38 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x36 m5A2B1_x37 (by decide +kernel) m5A2B1_h36 m5A2B1_h37
+  checkPhTree5_bisect_eq m5A2B1X36 m5A2B1X37 (by decide +kernel) m5A2B1_h36 m5A2B1_h37
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x39`. -/
-noncomputable def m5A2B1_x39 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X39 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t39`. -/
-noncomputable def m5A2B1_t39 : LpTreeL2Plus :=
+noncomputable def m5A2B1T39 : LpTreeL2Plus :=
   .bisect 4 ⟨(63 : Int), 19⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
     .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -712,11 +712,11 @@ noncomputable def m5A2B1_t39 : LpTreeL2Plus :=
      .disj 0 (.k2t 1 [⟨(15776085 : Int), 1048575⟩, ⟨(7888043 : Int), 524287⟩, ⟨(14625789 : Int), 1048575⟩, ⟨(4212007 : Int), 262143⟩])) (
      .disj 0 (.k2t 1 [⟨(16275605 : Int), 1048575⟩, ⟨(8137803 : Int), 524287⟩, ⟨(15036943 : Int), 1048575⟩, ⟨(17426447 : Int), 1048575⟩]))) (
     .disj 0 (.dualChol 1 [⟨(16241419 : Int), 1048575⟩, ⟨(4060355 : Int), 262143⟩, ⟨(14774469 : Int), 1048575⟩, ⟨(17586429 : Int), 1048575⟩] (vec6Nat 23670 26636 38127 0 23316 27349))))
-private theorem m5A2B1_h39 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x39 m5A2B1_t39 = true := by decide +kernel
+private theorem m5A2B1_h39 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X39 m5A2B1T39 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x40`. -/
-noncomputable def m5A2B1_x40 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X40 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t40`. -/
-noncomputable def m5A2B1_t40 : LpTreeL2Plus :=
+noncomputable def m5A2B1T40 : LpTreeL2Plus :=
   .bisect 4 ⟨(63 : Int), 19⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
     .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -742,21 +742,21 @@ noncomputable def m5A2B1_t40 : LpTreeL2Plus :=
      .disj 0 (.k2t 1 [⟨(4005415 : Int), 262143⟩, ⟨(16021661 : Int), 1048575⟩, ⟨(7395371 : Int), 524287⟩, ⟨(4291133 : Int), 262143⟩])) (
      .disj 0 (.k2t 1 [⟨(16529749 : Int), 1048575⟩, ⟨(8264875 : Int), 524287⟩, ⟨(7607111 : Int), 524287⟩, ⟨(17748033 : Int), 1048575⟩]))) (
     .disj 0 (.dualChol 1 [⟨(16370293 : Int), 1048575⟩, ⟨(8185147 : Int), 524287⟩, ⟨(14725093 : Int), 1048575⟩, ⟨(4466155 : Int), 262143⟩] (vec6Nat 24722 28626 26521 0 21726 30399))))
-private theorem m5A2B1_h40 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x40 m5A2B1_t40 = true := by decide +kernel
+private theorem m5A2B1_h40 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X40 m5A2B1T40 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x41`. -/
-noncomputable def m5A2B1_x41 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X41 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(269 : Int), 127⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t41`. -/
-noncomputable def m5A2B1_t41 : LpTreeL2Plus := .bisect 2 ⟨(239 : Int), 99⟩ m5A2B1_t39 m5A2B1_t40
+noncomputable def m5A2B1T41 : LpTreeL2Plus := .bisect 2 ⟨(239 : Int), 99⟩ m5A2B1T39 m5A2B1T40
 private theorem m5A2B1_h41 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x41 m5A2B1_t41 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X41 m5A2B1T41 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x39 m5A2B1_x40 (by decide +kernel) m5A2B1_h39 m5A2B1_h40
+  checkPhTree5_bisect_eq m5A2B1X39 m5A2B1X40 (by decide +kernel) m5A2B1_h39 m5A2B1_h40
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x42`. -/
-noncomputable def m5A2B1_x42 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(269 : Int), 127⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X42 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(269 : Int), 127⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t42`. -/
-noncomputable def m5A2B1_t42 : LpTreeL2Plus :=
+noncomputable def m5A2B1T42 : LpTreeL2Plus :=
   .bisect 2 ⟨(969 : Int), 399⟩ (
    .bisect 4 ⟨(63 : Int), 19⟩ (
     .bisect 2 ⟨(117 : Int), 49⟩ (
@@ -770,21 +770,21 @@ noncomputable def m5A2B1_t42 : LpTreeL2Plus :=
    .bisect 4 ⟨(619 : Int), 199⟩ (
     .disj 0 (.k2t 1 [⟨(8355743 : Int), 524287⟩, ⟨(16711487 : Int), 1048575⟩, ⟨(7636917 : Int), 524287⟩, ⟨(9017449 : Int), 524287⟩])) (
     .disj 0 (.k2t 1 [⟨(17066789 : Int), 1048575⟩, ⟨(8533395 : Int), 524287⟩, ⟨(7790101 : Int), 524287⟩, ⟨(18433879 : Int), 1048575⟩])))
-private theorem m5A2B1_h42 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x42 m5A2B1_t42 = true := by decide +kernel
+private theorem m5A2B1_h42 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X42 m5A2B1T42 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x43`. -/
-noncomputable def m5A2B1_x43 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X43 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(269 : Int), 127⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t43`. -/
-noncomputable def m5A2B1_t43 : LpTreeL2Plus := .bisect 1 ⟨(269 : Int), 127⟩ m5A2B1_t41 m5A2B1_t42
+noncomputable def m5A2B1T43 : LpTreeL2Plus := .bisect 1 ⟨(269 : Int), 127⟩ m5A2B1T41 m5A2B1T42
 private theorem m5A2B1_h43 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x43 m5A2B1_t43 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X43 m5A2B1T43 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x41 m5A2B1_x42 (by decide +kernel) m5A2B1_h41 m5A2B1_h42
+  checkPhTree5_bisect_eq m5A2B1X41 m5A2B1X42 (by decide +kernel) m5A2B1_h41 m5A2B1_h42
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x44`. -/
-noncomputable def m5A2B1_x44 : CBox6 := ⟨vec6 ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X44 : CBox6 := ⟨vec6 ⟨(269 : Int), 127⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t44`. -/
-noncomputable def m5A2B1_t44 : LpTreeL2Plus :=
+noncomputable def m5A2B1T44 : LpTreeL2Plus :=
   .bisect 1 ⟨(269 : Int), 127⟩ (
    .bisect 2 ⟨(969 : Int), 399⟩ (
     .bisect 4 ⟨(63 : Int), 19⟩ (
@@ -802,21 +802,21 @@ noncomputable def m5A2B1_t44 : LpTreeL2Plus :=
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .disj 0 (.dualChol 1 [⟨(17473583 : Int), 1048575⟩, ⟨(1092099 : Int), 65535⟩, ⟨(16062543 : Int), 1048575⟩, ⟨(1173681 : Int), 65535⟩] (vec6Nat 42318 46648 14796 0 8888 29322))) (
     .disj 0 (.k2t 1 [⟨(8857215 : Int), 524287⟩, ⟨(17714431 : Int), 1048575⟩, ⟨(8085613 : Int), 524287⟩, ⟨(19133571 : Int), 1048575⟩])))
-private theorem m5A2B1_h44 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x44 m5A2B1_t44 = true := by decide +kernel
+private theorem m5A2B1_h44 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X44 m5A2B1T44 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x45`. -/
-noncomputable def m5A2B1_x45 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X45 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t45`. -/
-noncomputable def m5A2B1_t45 : LpTreeL2Plus := .bisect 0 ⟨(269 : Int), 127⟩ m5A2B1_t43 m5A2B1_t44
+noncomputable def m5A2B1T45 : LpTreeL2Plus := .bisect 0 ⟨(269 : Int), 127⟩ m5A2B1T43 m5A2B1T44
 private theorem m5A2B1_h45 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x45 m5A2B1_t45 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X45 m5A2B1T45 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x43 m5A2B1_x44 (by decide +kernel) m5A2B1_h43 m5A2B1_h44
+  checkPhTree5_bisect_eq m5A2B1X43 m5A2B1X44 (by decide +kernel) m5A2B1_h43 m5A2B1_h44
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x46`. -/
-noncomputable def m5A2B1_x46 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X46 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t46`. -/
-noncomputable def m5A2B1_t46 : LpTreeL2Plus :=
+noncomputable def m5A2B1T46 : LpTreeL2Plus :=
   .bisect 0 ⟨(269 : Int), 127⟩ (
    .bisect 2 ⟨(969 : Int), 399⟩ (
     .bisect 4 ⟨(63 : Int), 19⟩ (
@@ -830,21 +830,21 @@ noncomputable def m5A2B1_t46 : LpTreeL2Plus :=
    .bisect 2 ⟨(943 : Int), 399⟩ (
     .disj 0 (.k2t 1 [⟨(17988141 : Int), 1048575⟩, ⟨(8994071 : Int), 524287⟩, ⟨(16592365 : Int), 1048575⟩, ⟨(19283151 : Int), 1048575⟩])) (
     .disj 0 (.dualChol 1 [⟨(18351761 : Int), 1048575⟩, ⟨(9175881 : Int), 524287⟩, ⟨(8290791 : Int), 524287⟩, ⟨(9982803 : Int), 524287⟩] (vec6Nat 49360 34856 15101 0 9894 34306))))
-private theorem m5A2B1_h46 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x46 m5A2B1_t46 = true := by decide +kernel
+private theorem m5A2B1_h46 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X46 m5A2B1T46 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x47`. -/
-noncomputable def m5A2B1_x47 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X47 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t47`. -/
-noncomputable def m5A2B1_t47 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1_t45 m5A2B1_t46
+noncomputable def m5A2B1T47 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1T45 m5A2B1T46
 private theorem m5A2B1_h47 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x47 m5A2B1_t47 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X47 m5A2B1T47 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x45 m5A2B1_x46 (by decide +kernel) m5A2B1_h45 m5A2B1_h46
+  checkPhTree5_bisect_eq m5A2B1X45 m5A2B1X46 (by decide +kernel) m5A2B1_h45 m5A2B1_h46
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x48`. -/
-noncomputable def m5A2B1_x48 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X48 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t48`. -/
-noncomputable def m5A2B1_t48 : LpTreeL2Plus :=
+noncomputable def m5A2B1T48 : LpTreeL2Plus :=
   .bisect 1 ⟨(173 : Int), 79⟩ (
    .bisect 1 ⟨(269 : Int), 127⟩ (
     .bisect 2 ⟨(969 : Int), 399⟩ (
@@ -862,57 +862,57 @@ noncomputable def m5A2B1_t48 : LpTreeL2Plus :=
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .disj 0 (.k2t 1 [⟨(9369817 : Int), 524287⟩, ⟨(18739635 : Int), 1048575⟩, ⟨(4260717 : Int), 262143⟩, ⟨(20295035 : Int), 1048575⟩])) (
     .disj 0 (.k2t 1 [⟨(19090409 : Int), 1048575⟩, ⟨(9545205 : Int), 524287⟩, ⟨(17251045 : Int), 1048575⟩, ⟨(20767497 : Int), 1048575⟩])))
-private theorem m5A2B1_h48 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x48 m5A2B1_t48 = true := by decide +kernel
+private theorem m5A2B1_h48 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X48 m5A2B1T48 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x49`. -/
-noncomputable def m5A2B1_x49 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X49 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t49`. -/
-noncomputable def m5A2B1_t49 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1_t47 m5A2B1_t48
+noncomputable def m5A2B1T49 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1T47 m5A2B1T48
 private theorem m5A2B1_h49 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x49 m5A2B1_t49 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X49 m5A2B1T49 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x47 m5A2B1_x48 (by decide +kernel) m5A2B1_h47 m5A2B1_h48
+  checkPhTree5_bisect_eq m5A2B1X47 m5A2B1X48 (by decide +kernel) m5A2B1_h47 m5A2B1_h48
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x50`. -/
-noncomputable def m5A2B1_x50 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X50 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(619 : Int), 199⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t50`. -/
-noncomputable def m5A2B1_t50 : LpTreeL2Plus := .bisect 5 ⟨(63 : Int), 19⟩ m5A2B1_t38 m5A2B1_t49
+noncomputable def m5A2B1T50 : LpTreeL2Plus := .bisect 5 ⟨(63 : Int), 19⟩ m5A2B1T38 m5A2B1T49
 private theorem m5A2B1_h50 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x50 m5A2B1_t50 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X50 m5A2B1T50 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x38 m5A2B1_x49 (by decide +kernel) m5A2B1_h38 m5A2B1_h49
+  checkPhTree5_bisect_eq m5A2B1X38 m5A2B1X49 (by decide +kernel) m5A2B1_h38 m5A2B1_h49
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x51`. -/
-noncomputable def m5A2B1_x51 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X51 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t51`. -/
-noncomputable def m5A2B1_t51 : LpTreeL2Plus := .bisect 5 ⟨(619 : Int), 199⟩ m5A2B1_t33 m5A2B1_t50
+noncomputable def m5A2B1T51 : LpTreeL2Plus := .bisect 5 ⟨(619 : Int), 199⟩ m5A2B1T33 m5A2B1T50
 private theorem m5A2B1_h51 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x51 m5A2B1_t51 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X51 m5A2B1T51 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x33 m5A2B1_x50 (by decide +kernel) m5A2B1_h33 m5A2B1_h50
+  checkPhTree5_bisect_eq m5A2B1X33 m5A2B1X50 (by decide +kernel) m5A2B1_h33 m5A2B1_h50
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x52`. -/
-noncomputable def m5A2B1_x52 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X52 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t52`. -/
-noncomputable def m5A2B1_t52 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ m5A2B1_t32 m5A2B1_t51
+noncomputable def m5A2B1T52 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ m5A2B1T32 m5A2B1T51
 private theorem m5A2B1_h52 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x52 m5A2B1_t52 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X52 m5A2B1T52 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x32 m5A2B1_x51 (by decide +kernel) m5A2B1_h32 m5A2B1_h51
+  checkPhTree5_bisect_eq m5A2B1X32 m5A2B1X51 (by decide +kernel) m5A2B1_h32 m5A2B1_h51
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x53`. -/
-noncomputable def m5A2B1_x53 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(25 : Int), 7⟩⟩
+noncomputable def m5A2B1X53 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(25 : Int), 7⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t53`. -/
-noncomputable def m5A2B1_t53 : LpTreeL2Plus :=
+noncomputable def m5A2B1T53 : LpTreeL2Plus :=
   .disj 1 (.k2t 0 [])
-private theorem m5A2B1_h53 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x53 m5A2B1_t53 = true := by decide +kernel
+private theorem m5A2B1_h53 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X53 m5A2B1T53 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x54`. -/
-noncomputable def m5A2B1_x54 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(25 : Int), 7⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(969 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X54 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(25 : Int), 7⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(969 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t54`. -/
-noncomputable def m5A2B1_t54 : LpTreeL2Plus :=
+noncomputable def m5A2B1T54 : LpTreeL2Plus :=
   .bisect 0 ⟨(269 : Int), 127⟩ (
    .bisect 1 ⟨(59 : Int), 24⟩ (
     .bisect 2 ⟨(213 : Int), 99⟩ (
@@ -940,11 +940,11 @@ noncomputable def m5A2B1_t54 : LpTreeL2Plus :=
       .disj 0 (.k2t 1 [⟨(68555 : Int), 4095⟩, ⟨(17550081 : Int), 1048575⟩, ⟨(16400905 : Int), 1048575⟩, ⟨(9314249 : Int), 524287⟩])) (
       .disj 0 (.k2t 1 [⟨(18043823 : Int), 1048575⟩, ⟨(1127739 : Int), 65535⟩, ⟨(1052075 : Int), 65535⟩, ⟨(19178179 : Int), 1048575⟩])))) (
     .disj 1 (.k2t 0 [])))
-private theorem m5A2B1_h54 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x54 m5A2B1_t54 = true := by decide +kernel
+private theorem m5A2B1_h54 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X54 m5A2B1T54 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x55`. -/
-noncomputable def m5A2B1_x55 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(969 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(25 : Int), 7⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X55 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(969 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(25 : Int), 7⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t55`. -/
-noncomputable def m5A2B1_t55 : LpTreeL2Plus :=
+noncomputable def m5A2B1T55 : LpTreeL2Plus :=
   .bisect 0 ⟨(333 : Int), 159⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 4 ⟨(25 : Int), 7⟩ (
@@ -952,21 +952,21 @@ noncomputable def m5A2B1_t55 : LpTreeL2Plus :=
      .disj 0 (.k2t 1 [⟨(2053867 : Int), 131071⟩, ⟨(16430937 : Int), 1048575⟩, ⟨(908381 : Int), 65535⟩, ⟨(18130399 : Int), 1048575⟩]))) (
     .disj 0 (.dualChol 1 [⟨(17727315 : Int), 1048575⟩, ⟨(4431829 : Int), 262143⟩, ⟨(3952419 : Int), 262143⟩, ⟨(608027 : Int), 32767⟩] (vec6Nat 43846 38664 24557 0 13308 26527)))) (
    .disj 1 (.k2t 0 []))
-private theorem m5A2B1_h55 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x55 m5A2B1_t55 = true := by decide +kernel
+private theorem m5A2B1_h55 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X55 m5A2B1T55 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x56`. -/
-noncomputable def m5A2B1_x56 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(25 : Int), 7⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X56 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(25 : Int), 7⟩, vec6 ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t56`. -/
-noncomputable def m5A2B1_t56 : LpTreeL2Plus := .bisect 1 ⟨(969 : Int), 399⟩ m5A2B1_t54 m5A2B1_t55
+noncomputable def m5A2B1T56 : LpTreeL2Plus := .bisect 1 ⟨(969 : Int), 399⟩ m5A2B1T54 m5A2B1T55
 private theorem m5A2B1_h56 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x56 m5A2B1_t56 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X56 m5A2B1T56 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x54 m5A2B1_x55 (by decide +kernel) m5A2B1_h54 m5A2B1_h55
+  checkPhTree5_bisect_eq m5A2B1X54 m5A2B1X55 (by decide +kernel) m5A2B1_h54 m5A2B1_h55
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x57`. -/
-noncomputable def m5A2B1_x57 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(25 : Int), 7⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X57 : CBox6 := ⟨vec6 ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(25 : Int), 7⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t57`. -/
-noncomputable def m5A2B1_t57 : LpTreeL2Plus :=
+noncomputable def m5A2B1T57 : LpTreeL2Plus :=
   .bisect 1 ⟨(239 : Int), 99⟩ (
    .bisect 1 ⟨(93 : Int), 39⟩ (
     .bisect 2 ⟨(839 : Int), 399⟩ (
@@ -974,31 +974,31 @@ noncomputable def m5A2B1_t57 : LpTreeL2Plus :=
      .disj 0 (.dualChol 1 [⟨(2313975 : Int), 131071⟩, ⟨(18511801 : Int), 1048575⟩, ⟨(16904133 : Int), 1048575⟩, ⟨(19990593 : Int), 1048575⟩] (vec6Nat 31690 49307 15804 0 10276 23488)))) (
     .disj 1 (.k2t 0 []))) (
    .disj 1 (.k2t 0 []))
-private theorem m5A2B1_h57 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x57 m5A2B1_t57 = true := by decide +kernel
+private theorem m5A2B1_h57 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X57 m5A2B1T57 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x58`. -/
-noncomputable def m5A2B1_x58 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(25 : Int), 7⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X58 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(25 : Int), 7⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t58`. -/
-noncomputable def m5A2B1_t58 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1_t56 m5A2B1_t57
+noncomputable def m5A2B1T58 : LpTreeL2Plus := .bisect 0 ⟨(173 : Int), 79⟩ m5A2B1T56 m5A2B1T57
 private theorem m5A2B1_h58 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x58 m5A2B1_t58 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X58 m5A2B1T58 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x56 m5A2B1_x57 (by decide +kernel) m5A2B1_h56 m5A2B1_h57
+  checkPhTree5_bisect_eq m5A2B1X56 m5A2B1X57 (by decide +kernel) m5A2B1_h56 m5A2B1_h57
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x59`. -/
-noncomputable def m5A2B1_x59 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X59 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t59`. -/
-noncomputable def m5A2B1_t59 : LpTreeL2Plus := .bisect 5 ⟨(25 : Int), 7⟩ m5A2B1_t53 m5A2B1_t58
+noncomputable def m5A2B1T59 : LpTreeL2Plus := .bisect 5 ⟨(25 : Int), 7⟩ m5A2B1T53 m5A2B1T58
 private theorem m5A2B1_h59 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x59 m5A2B1_t59 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X59 m5A2B1T59 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x53 m5A2B1_x58 (by decide +kernel) m5A2B1_h53 m5A2B1_h58
+  checkPhTree5_bisect_eq m5A2B1X53 m5A2B1X58 (by decide +kernel) m5A2B1_h53 m5A2B1_h58
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x60`. -/
-noncomputable def m5A2B1_x60 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X60 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t60`. -/
-noncomputable def m5A2B1_t60 : LpTreeL2Plus :=
+noncomputable def m5A2B1T60 : LpTreeL2Plus :=
   .bisect 5 ⟨(25 : Int), 7⟩ (
    .disj 1 (.k2t 0 [])) (
    .bisect 0 ⟨(173 : Int), 79⟩ (
@@ -1028,31 +1028,31 @@ noncomputable def m5A2B1_t60 : LpTreeL2Plus :=
       .disj 0 (.k2t 1 [⟨(19360913 : Int), 1048575⟩, ⟨(9680457 : Int), 524287⟩, ⟨(17757417 : Int), 1048575⟩, ⟨(5210351 : Int), 262143⟩])) (
       .disj 0 (.k2t 1 [⟨(19876883 : Int), 1048575⟩, ⟨(4969221 : Int), 262143⟩, ⟨(17830093 : Int), 1048575⟩, ⟨(21731747 : Int), 1048575⟩]))) (
      .disj 1 (.k2t 0 []))))
-private theorem m5A2B1_h60 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x60 m5A2B1_t60 = true := by decide +kernel
+private theorem m5A2B1_h60 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X60 m5A2B1T60 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x61`. -/
-noncomputable def m5A2B1_x61 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X61 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t61`. -/
-noncomputable def m5A2B1_t61 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ m5A2B1_t59 m5A2B1_t60
+noncomputable def m5A2B1T61 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ m5A2B1T59 m5A2B1T60
 private theorem m5A2B1_h61 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x61 m5A2B1_t61 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X61 m5A2B1T61 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x59 m5A2B1_x60 (by decide +kernel) m5A2B1_h59 m5A2B1_h60
+  checkPhTree5_bisect_eq m5A2B1X59 m5A2B1X60 (by decide +kernel) m5A2B1_h59 m5A2B1_h60
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x62`. -/
-noncomputable def m5A2B1_x62 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X62 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t62`. -/
-noncomputable def m5A2B1_t62 : LpTreeL2Plus := .bisect 1 ⟨(113 : Int), 49⟩ m5A2B1_t52 m5A2B1_t61
+noncomputable def m5A2B1T62 : LpTreeL2Plus := .bisect 1 ⟨(113 : Int), 49⟩ m5A2B1T52 m5A2B1T61
 private theorem m5A2B1_h62 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x62 m5A2B1_t62 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X62 m5A2B1T62 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x52 m5A2B1_x61 (by decide +kernel) m5A2B1_h52 m5A2B1_h61
+  checkPhTree5_bisect_eq m5A2B1X52 m5A2B1X61 (by decide +kernel) m5A2B1_h52 m5A2B1_h61
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x63`. -/
-noncomputable def m5A2B1_x63 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(969 : Int), 399⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X63 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(969 : Int), 399⟩ ⟨(173 : Int), 79⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t63`. -/
-noncomputable def m5A2B1_t63 : LpTreeL2Plus :=
+noncomputable def m5A2B1T63 : LpTreeL2Plus :=
   .bisect 5 ⟨(25 : Int), 7⟩ (
    .disj 1 (.k2t 0 [])) (
    .bisect 1 ⟨(269 : Int), 127⟩ (
@@ -1080,11 +1080,11 @@ noncomputable def m5A2B1_t63 : LpTreeL2Plus :=
       .disj 0 (.k2t 0 [⟨(138155 : Int), 8191⟩, ⟨(17683841 : Int), 1048575⟩, ⟨(16518909 : Int), 1048575⟩, ⟨(18776635 : Int), 1048575⟩])) (
       .disj 0 (.dualChol 0 [⟨(18379859 : Int), 1048575⟩, ⟨(4594965 : Int), 262143⟩, ⟨(16887739 : Int), 1048575⟩, ⟨(2469953 : Int), 131071⟩] (vec6Nat 35120 48681 13712 0 9141 22514)))) (
      .disj 1 (.k2t 0 []))))
-private theorem m5A2B1_h63 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x63 m5A2B1_t63 = true := by decide +kernel
+private theorem m5A2B1_h63 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X63 m5A2B1T63 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x64`. -/
-noncomputable def m5A2B1_x64 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(969 : Int), 399⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X64 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(969 : Int), 399⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t64`. -/
-noncomputable def m5A2B1_t64 : LpTreeL2Plus :=
+noncomputable def m5A2B1T64 : LpTreeL2Plus :=
   .bisect 5 ⟨(25 : Int), 7⟩ (
    .disj 1 (.k2t 0 [])) (
    .bisect 1 ⟨(269 : Int), 127⟩ (
@@ -1100,21 +1100,21 @@ noncomputable def m5A2B1_t64 : LpTreeL2Plus :=
     .bisect 2 ⟨(943 : Int), 399⟩ (
      .disj 0 (.k2t 1 [⟨(9614877 : Int), 524287⟩, ⟨(19229755 : Int), 1048575⟩, ⟨(17485807 : Int), 1048575⟩, ⟨(5207047 : Int), 262143⟩])) (
      .disj 0 (.dualChol 1 [⟨(19558011 : Int), 1048575⟩, ⟨(4889503 : Int), 262143⟩, ⟨(17476615 : Int), 1048575⟩, ⟨(334973 : Int), 16383⟩] (vec6Nat 21339 59650 16915 0 9695 28415)))))
-private theorem m5A2B1_h64 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x64 m5A2B1_t64 = true := by decide +kernel
+private theorem m5A2B1_h64 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X64 m5A2B1T64 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x65`. -/
-noncomputable def m5A2B1_x65 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(969 : Int), 399⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X65 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(969 : Int), 399⟩ ⟨(173 : Int), 79⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t65`. -/
-noncomputable def m5A2B1_t65 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ m5A2B1_t63 m5A2B1_t64
+noncomputable def m5A2B1T65 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ m5A2B1T63 m5A2B1T64
 private theorem m5A2B1_h65 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x65 m5A2B1_t65 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X65 m5A2B1T65 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x63 m5A2B1_x64 (by decide +kernel) m5A2B1_h63 m5A2B1_h64
+  checkPhTree5_bisect_eq m5A2B1X63 m5A2B1X64 (by decide +kernel) m5A2B1_h63 m5A2B1_h64
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x66`. -/
-noncomputable def m5A2B1_x66 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(969 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X66 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(173 : Int), 79⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(969 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t66`. -/
-noncomputable def m5A2B1_t66 : LpTreeL2Plus :=
+noncomputable def m5A2B1T66 : LpTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ (
    .bisect 0 ⟨(117 : Int), 49⟩ (
     .bisect 5 ⟨(25 : Int), 7⟩ (
@@ -1128,21 +1128,21 @@ noncomputable def m5A2B1_t66 : LpTreeL2Plus :=
      .disj 0 (.k2t 1 [⟨(19529051 : Int), 1048575⟩, ⟨(4882263 : Int), 262143⟩, ⟨(17806037 : Int), 1048575⟩, ⟨(10555955 : Int), 524287⟩])) (
      .disj 0 (.k2t 1 [⟨(9976473 : Int), 524287⟩, ⟨(19952947 : Int), 1048575⟩, ⟨(18031153 : Int), 1048575⟩, ⟨(10852623 : Int), 524287⟩]))) (
     .disj 1 (.k2t 0 [])))
-private theorem m5A2B1_h66 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x66 m5A2B1_t66 = true := by decide +kernel
+private theorem m5A2B1_h66 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X66 m5A2B1T66 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x67`. -/
-noncomputable def m5A2B1_x67 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(969 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X67 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(969 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t67`. -/
-noncomputable def m5A2B1_t67 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1_t65 m5A2B1_t66
+noncomputable def m5A2B1T67 : LpTreeL2Plus := .bisect 1 ⟨(173 : Int), 79⟩ m5A2B1T65 m5A2B1T66
 private theorem m5A2B1_h67 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x67 m5A2B1_t67 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X67 m5A2B1T67 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x65 m5A2B1_x66 (by decide +kernel) m5A2B1_h65 m5A2B1_h66
+  checkPhTree5_bisect_eq m5A2B1X65 m5A2B1X66 (by decide +kernel) m5A2B1_h65 m5A2B1_h66
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x68`. -/
-noncomputable def m5A2B1_x68 : CBox6 := ⟨vec6 ⟨(969 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X68 : CBox6 := ⟨vec6 ⟨(969 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t68`. -/
-noncomputable def m5A2B1_t68 : LpTreeL2Plus :=
+noncomputable def m5A2B1T68 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(113 : Int), 49⟩ (
     .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -1158,44 +1158,44 @@ noncomputable def m5A2B1_t68 : LpTreeL2Plus :=
       .disj 0 (.k2t 1 [⟨(19841939 : Int), 1048575⟩, ⟨(4960485 : Int), 262143⟩, ⟨(1117775 : Int), 65535⟩, ⟨(10811491 : Int), 524287⟩]))) (
      .disj 1 (.k2t 0 [])))) (
    .disj 1 (.k2t 0 []))
-private theorem m5A2B1_h68 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x68 m5A2B1_t68 = true := by decide +kernel
+private theorem m5A2B1_h68 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X68 m5A2B1T68 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x69`. -/
-noncomputable def m5A2B1_x69 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X69 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t69`. -/
-noncomputable def m5A2B1_t69 : LpTreeL2Plus := .bisect 0 ⟨(969 : Int), 399⟩ m5A2B1_t67 m5A2B1_t68
+noncomputable def m5A2B1T69 : LpTreeL2Plus := .bisect 0 ⟨(969 : Int), 399⟩ m5A2B1T67 m5A2B1T68
 private theorem m5A2B1_h69 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x69 m5A2B1_t69 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X69 m5A2B1T69 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x67 m5A2B1_x68 (by decide +kernel) m5A2B1_h67 m5A2B1_h68
+  checkPhTree5_bisect_eq m5A2B1X67 m5A2B1X68 (by decide +kernel) m5A2B1_h67 m5A2B1_h68
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x70`. -/
-noncomputable def m5A2B1_x70 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X70 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t70`. -/
-noncomputable def m5A2B1_t70 : LpTreeL2Plus :=
+noncomputable def m5A2B1T70 : LpTreeL2Plus :=
   .disj 1 (.k2t 0 [])
-private theorem m5A2B1_h70 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x70 m5A2B1_t70 = true := by decide +kernel
+private theorem m5A2B1_h70 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X70 m5A2B1T70 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m5A2B1_x71`. -/
-noncomputable def m5A2B1_x71 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
+noncomputable def m5A2B1X71 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `m5A2B1_t71`. -/
-noncomputable def m5A2B1_t71 : LpTreeL2Plus := .bisect 1 ⟨(113 : Int), 49⟩ m5A2B1_t69 m5A2B1_t70
+noncomputable def m5A2B1T71 : LpTreeL2Plus := .bisect 1 ⟨(113 : Int), 49⟩ m5A2B1T69 m5A2B1T70
 private theorem m5A2B1_h71 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50)
     (mkQ 7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25)
     (mkQ 0 1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ
-    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1_x71 m5A2B1_t71 = true :=
+    (-1) 2) (mkQ 1 1) (mkQ 0 1))] [] m5A2B1X71 m5A2B1T71 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x69 m5A2B1_x70 (by decide +kernel) m5A2B1_h69 m5A2B1_h70
+  checkPhTree5_bisect_eq m5A2B1X69 m5A2B1X70 (by decide +kernel) m5A2B1_h69 m5A2B1_h70
 /-- Six-coordinate rational domain for upstream entry `boxPh5T1MidA2B1`. -/
 noncomputable def boxPh5T1MidA2B1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(3237 : Int), 999⟩ ⟨(3237 : Int), 999⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `treePh5T1MidA2B1`. -/
 noncomputable def treePh5T1MidA2B1 : LpTreeL2Plus :=
-  .bisect 0 ⟨(113 : Int), 49⟩ m5A2B1_t62 m5A2B1_t71
+  .bisect 0 ⟨(113 : Int), 49⟩ m5A2B1T62 m5A2B1T71
 theorem certPh5T1MidA2B1 : checkPhTree5 [(evPh5EulerMid5 (mkQ 1097 5000) (mkQ 3 5) (mkQ 23 50) (mkQ
     7 50) (mkQ (-1) 10) (mkQ (-47) 50)), (evPh5LinearQR (mkQ 1641 2500) (mkQ 8 25) (mkQ 8 25) (mkQ 0
     1) (mkQ 0 1) (mkQ (-16) 25)), (evPh5LinearQR (mkQ (-53) 50) (mkQ (-1) 2) (mkQ 0 1) (mkQ (-1) 2)
     (mkQ 1 1) (mkQ 0 1))] [] boxPh5T1MidA2B1 treePh5T1MidA2B1 = true :=
 
-  checkPhTree5_bisect_eq m5A2B1_x62 m5A2B1_x71 (by decide +kernel) m5A2B1_h62 m5A2B1_h71
+  checkPhTree5_bisect_eq m5A2B1X62 m5A2B1X71 (by decide +kernel) m5A2B1_h62 m5A2B1_h71
 
 end Kepler.Text.Local.PentHexDirect

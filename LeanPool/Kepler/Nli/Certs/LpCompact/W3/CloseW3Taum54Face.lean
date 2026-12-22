@@ -43,10 +43,10 @@ private theorem uy2_54_slot1_y6le235 {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb3 : (2 : ℝ) ≤ y3 ∧ y3 ≤ (63 / 25 : ℝ)) (hb4 : (3 : ℝ) ≤ y4 ∧ y4 ≤ (3 : ℝ))
     (hb5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) (hb6 : (2 : ℝ) ≤ y6 ∧ y6 ≤ (47 / 20 : ℝ)) :
     0 < uy2Core (-(19 / 50 : ℝ)) y2 y3 y1 y5 y6 y4 := by
-  have hcl : (qrToQ cLin_R3_7863_y4_3_5d_y6le235 : ℝ) = -(19 / 50 : ℝ) := by
-    dsimp [cLin_R3_7863_y4_3_5d_y6le235]; simp only [qrToQ_def]; norm_num
-  have hmem : (tBox box_R3_7863_y4_3_5d_y6le235).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-    fin_cases i <;> dsimp [box_R3_7863_y4_3_5d_y6le235, tBox, vec6] <;>
+  have hcl : (qrToQ cLinR3At7863Y4At3At5dY6le235 : ℝ) = -(19 / 50 : ℝ) := by
+    dsimp [cLinR3At7863Y4At3At5dY6le235]; simp only [qrToQ_def]; norm_num
+  have hmem : (tBox boxR3At7863Y4At3At5dY6le235).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
+    fin_cases i <;> dsimp [boxR3At7863Y4At3At5dY6le235, tBox, vec6] <;>
       simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
@@ -56,8 +56,8 @@ private theorem uy2_54_slot1_y6le235 {y1 y2 y3 y4 y5 y6 : ℝ}
     · exact hb6
   have hD : 0 < deltaY y1 y2 y3 y4 y5 y6 :=
     deltaY_pos_252_30_4 hb1 hb2 hb3 ⟨by linarith [hb4.1], hb4.2⟩ hb5 ⟨hb6.1, by linarith [hb6.2]⟩
-  have hp := checkFermat5DTree_sound 1 1 cLin_R3_7863_y4_3_5d_y6le235 sym_R3_7863_y4_3_5d_y6le235
-    box_R3_7863_y4_3_5d_y6le235 tree_R3_7863_y4_3_5d_y6le235 cert_R3_7863_y4_3_5d_y6le235
+  have hp := checkFermat5DTree_sound 1 1 cLinR3At7863Y4At3At5dY6le235 symR3At7863Y4At3At5dY6le235
+    boxR3At7863Y4At3At5dY6le235 treeR3At7863Y4At3At5dY6le235 cert_R3_7863_y4_3_5d_y6le235
     (vec6 y1 y2 y3 y4 y5 y6) hmem (fun _ h => by cases h) (by simpa [vec6] using hD)
   simpa [uy2Target, vec6, hcl] using hp
 
@@ -66,10 +66,10 @@ private theorem uy2_54_slot1_y2ge222_y6ge235 {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb3 : (2 : ℝ) ≤ y3 ∧ y3 ≤ (63 / 25 : ℝ)) (hb4 : (3 : ℝ) ≤ y4 ∧ y4 ≤ (3 : ℝ))
     (hb5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) (hb6 : (47 / 20 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) :
     0 < uy2Core (-(19 / 50 : ℝ)) y2 y3 y1 y5 y6 y4 := by
-  have hcl : (qrToQ cLin_R3_7863_y4_3_5d_y2ge222_y6ge235 : ℝ) = -(19 / 50 : ℝ) := by
-    dsimp [cLin_R3_7863_y4_3_5d_y2ge222_y6ge235]; simp only [qrToQ_def]; norm_num
-  have hmem : (tBox box_R3_7863_y4_3_5d_y2ge222_y6ge235).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-    fin_cases i <;> dsimp [box_R3_7863_y4_3_5d_y2ge222_y6ge235, tBox, vec6] <;>
+  have hcl : (qrToQ cLinR3At7863Y4At3At5dY2ge222Y6ge235 : ℝ) = -(19 / 50 : ℝ) := by
+    dsimp [cLinR3At7863Y4At3At5dY2ge222Y6ge235]; simp only [qrToQ_def]; norm_num
+  have hmem : (tBox boxR3At7863Y4At3At5dY2ge222Y6ge235).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
+    fin_cases i <;> dsimp [boxR3At7863Y4At3At5dY2ge222Y6ge235, tBox, vec6] <;>
       simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
@@ -80,15 +80,15 @@ private theorem uy2_54_slot1_y2ge222_y6ge235 {y1 y2 y3 y4 y5 y6 : ℝ}
   have hD : 0 < deltaY y1 y2 y3 y4 y5 y6 :=
     deltaY_pos_252_30_4 hb1 ⟨by linarith [hb2.1], hb2.2⟩ hb3 ⟨by linarith [hb4.1], hb4.2⟩ hb5 ⟨by
       linarith [hb6.1], hb6.2⟩
-  have hp := checkFermat5DTree_sound 1 1 cLin_R3_7863_y4_3_5d_y2ge222_y6ge235
-    sym_R3_7863_y4_3_5d_y2ge222_y6ge235
-    box_R3_7863_y4_3_5d_y2ge222_y6ge235 tree_R3_7863_y4_3_5d_y2ge222_y6ge235
+  have hp := checkFermat5DTree_sound 1 1 cLinR3At7863Y4At3At5dY2ge222Y6ge235
+    symR3At7863Y4At3At5dY2ge222Y6ge235
+    boxR3At7863Y4At3At5dY2ge222Y6ge235 treeR3At7863Y4At3At5dY2ge222Y6ge235
       cert_R3_7863_y4_3_5d_y2ge222_y6ge235
     (vec6 y1 y2 y3 y4 y5 y6) hmem (fun _ h => by cases h) (by simpa [vec6] using hD)
   simpa [uy2Target, vec6, hcl] using hp
 
 private theorem f54_pos_of_lo12_tree {b : CBox6} {sp : List (Fin 6 × Fin 6)} {t : LpTreeL2Plus}
-    (hok : boxW3_lo12_ok b = true)
+    (hok : boxW3Lo12Ok b = true)
     (hchk : checkLpTreeAnalytic
       [.eulerTaum0 ⟨(24691 : Int), 12499⟩
         (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩
@@ -111,14 +111,14 @@ private theorem s_54_corner5d {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb3 : (2 : ℝ) ≤ y3 ∧ y3 ≤ (111 / 50 : ℝ)) (hb4 : (3 : ℝ) ≤ y4 ∧ y4 ≤ (3 : ℝ))
     (hb5 : (47 / 20 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) (hb6 : (47 / 20 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ))
     (h23 : y2 ≤ y3) : 0 < F54 y1 y2 y3 y4 y5 y6 := by
-  refine f54_pos_of_lo12_tree (b := box_7863_y4_3_corner5d) (sp := [(1, 2)]) (t :=
-    tree_7863_y4_3_corner5d)
+  refine f54_pos_of_lo12_tree (b := box7863Y4At3Corner5d) (sp := [(1, 2)]) (t :=
+    tree7863Y4At3Corner5d)
     (by decide +kernel) cert_7863_y4_3_corner5d ?_ (fun p hp => by
       simp only [List.mem_singleton] at hp
       subst hp
       exact h23)
   intro i
-  fin_cases i <;> (dsimp [box_7863_y4_3_corner5d, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+  fin_cases i <;> (dsimp [box7863Y4At3Corner5d, tBox, vec6]; simp only [qrToQ_def]; norm_num)
   · exact hb1
   · exact hb2
   · exact hb3
@@ -131,10 +131,10 @@ private theorem s_54_y5hi4d {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb3 : (2 : ℝ) ≤ y3 ∧ y3 ≤ (111 / 50 : ℝ)) (hb4 : (3 : ℝ) ≤ y4 ∧ y4 ≤ (3 : ℝ))
     (hb5 : (63 / 25 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) (hb6 : (2 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) :
     0 < F54 y1 y2 y3 y4 y5 y6 := by
-  refine f54_pos_of_lo12_tree (b := box_7863_y4_3_y5hi4d) (sp := []) (t := tree_7863_y4_3_y5hi4d)
+  refine f54_pos_of_lo12_tree (b := box7863Y4At3Y5hi4d) (sp := []) (t := tree7863Y4At3Y5hi4d)
     (by decide +kernel) cert_7863_y4_3_y5hi4d ?_ (fun _ h => by cases h)
   intro i
-  fin_cases i <;> (dsimp [box_7863_y4_3_y5hi4d, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+  fin_cases i <;> (dsimp [box7863Y4At3Y5hi4d, tBox, vec6]; simp only [qrToQ_def]; norm_num)
   · exact hb1
   · exact hb2
   · exact hb3
@@ -212,16 +212,16 @@ private theorem s_54_face_3d_LL {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ (2 : ℝ)) (hb6 : (2 : ℝ) ≤ y6 ∧ y6 ≤ (2 : ℝ)) (h23 : y2 ≤ y3) :
     0 < F54 y1 y2 y3 y4 y5 y6 := by
   set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
-  have hok : boxW3_5451_LL_ok box_7863_y4_3_face3d_LL = true := by decide +kernel
-  obtain ⟨hc, hu1, hu2, hu3, hea⟩ := condW3_hi0_of_box box_7863_y4_3_face3d_LL hok
+  have hok : boxW3At5451LLOk box7863Y4At3Face3dLL = true := by decide +kernel
+  obtain ⟨hc, hu1, hu2, hu3, hea⟩ := condW3_hi0_of_box box7863Y4At3Face3dLL hok
   have hp := eulerTaum0_pos_of_analytic ⟨(24691 : Int), 12499⟩
     (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩
           ⟨(0 : Int), 0⟩ ⟨(-19 : Int), 49⟩ ⟨(-19 : Int), 49⟩)
-    none box_7863_y4_3_face3d_LL (fun z hz => ⟨hc.1 z hz 0, hc.1 z hz 1, hc.1 z hz 2⟩) hu1 hu2 hu3
+    none box7863Y4At3Face3dLL (fun z hz => ⟨hc.1 z hz 0, hc.1 z hz 1, hc.1 z hz 2⟩) hu1 hu2 hu3
       hea
-    [(1, 2)] tree_7863_y4_3_face3d_LL cert_7863_y4_3_face3d_LL x
+    [(1, 2)] tree7863Y4At3Face3dLL cert_7863_y4_3_face3d_LL x
     (fun i => by
-      fin_cases i <;> dsimp [x, box_7863_y4_3_face3d_LL, tBox, vec6] <;>
+      fin_cases i <;> dsimp [x, box7863Y4At3Face3dLL, tBox, vec6] <;>
         simp only [qrToQ_def] <;> norm_num
       · exact hb1
       · exact hb2
@@ -239,11 +239,11 @@ private theorem s_54_face_3d_LH {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb3 : (2 : ℝ) ≤ y3 ∧ y3 ≤ (63 / 25 : ℝ)) (hb4 : (3 : ℝ) ≤ y4 ∧ y4 ≤ (3 : ℝ))
     (hb5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ (2 : ℝ)) (hb6 : (63 / 25 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) :
     0 < F54 y1 y2 y3 y4 y5 y6 := by
-  refine f54_pos_of_lo12_tree (b := box_7863_y4_3_face3d_LH) (sp := []) (t :=
-    tree_7863_y4_3_face3d_LH)
+  refine f54_pos_of_lo12_tree (b := box7863Y4At3Face3dLH) (sp := []) (t :=
+    tree7863Y4At3Face3dLH)
     (by decide +kernel) cert_7863_y4_3_face3d_LH ?_ (fun _ h => by cases h)
   intro i
-  fin_cases i <;> (dsimp [box_7863_y4_3_face3d_LH, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+  fin_cases i <;> (dsimp [box7863Y4At3Face3dLH, tBox, vec6]; simp only [qrToQ_def]; norm_num)
   · exact hb1
   · exact hb2
   · exact hb3
@@ -256,14 +256,14 @@ private theorem s_54_face_3d_HH {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb3 : (2 : ℝ) ≤ y3 ∧ y3 ≤ (63 / 25 : ℝ)) (hb4 : (3 : ℝ) ≤ y4 ∧ y4 ≤ (3 : ℝ))
     (hb5 : (63 / 25 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) (hb6 : (63 / 25 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ))
     (h23 : y2 ≤ y3) : 0 < F54 y1 y2 y3 y4 y5 y6 := by
-  refine f54_pos_of_lo12_tree (b := box_7863_y4_3_face3d_HH) (sp := [(1, 2)]) (t :=
-    tree_7863_y4_3_face3d_HH)
+  refine f54_pos_of_lo12_tree (b := box7863Y4At3Face3dHH) (sp := [(1, 2)]) (t :=
+    tree7863Y4At3Face3dHH)
     (by decide +kernel) cert_7863_y4_3_face3d_HH ?_ (fun p hp => by
       simp only [List.mem_singleton] at hp
       subst hp
       exact h23)
   intro i
-  fin_cases i <;> (dsimp [box_7863_y4_3_face3d_HH, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+  fin_cases i <;> (dsimp [box7863Y4At3Face3dHH, tBox, vec6]; simp only [qrToQ_def]; norm_num)
   · exact hb1
   · exact hb2
   · exact hb3

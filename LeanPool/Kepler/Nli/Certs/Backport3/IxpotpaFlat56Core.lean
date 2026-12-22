@@ -91,7 +91,7 @@ theorem checkIx_bisect_eq {m1 : Bool} {cC : QR} {symPairs : List (Fin 6 × Fin 6
   exact ⟨⟨(Bool.and_eq_true _ _).mp hc, hl⟩, hr⟩
 
 /-- Expression nodes for the squared circumradius comparison in the IXPOTPA certificate. -/
-noncomputable def mk_eta (_tags : Nat) (_sqrts : List QR) : List (NNode 6) := [
+noncomputable def mkEta (_tags : Nat) (_sqrts : List QR) : List (NNode 6) := [
     mk1 0,
     mk2 4 0 0,
     mk1 1,

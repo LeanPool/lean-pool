@@ -13,7 +13,7 @@ public import LeanPool.Kepler.Nli.Certs.RestCompact.FhbM0Core
 
 @[expose] public section
 
-namespace Kepler.Nli.RestCompact.Shards.FhbM0_Defs
+namespace Kepler.Nli.RestCompact.Shards.FhbM0Defs
 
 open OxI
 open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
@@ -23,157 +23,157 @@ open Kepler.Nli.RestCompact.FhbM0
 
 /-- Target expression for the residual inequality checker for upstream entry
 `y1deriv_y4le252_dag0`. -/
-noncomputable def y1deriv_y4le252_dag0 : RestAnalyticSpec := .deriv ⟨0, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, false⟩)
+noncomputable def y1derivY4le252Dag0 : RestAnalyticSpec := .deriv ⟨0, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `y1deriv_y4le252_dags`. -/
-noncomputable def y1deriv_y4le252_dags : List RestAnalyticSpec := [y1deriv_y4le252_dag0]
+noncomputable def y1derivY4le252Dags : List RestAnalyticSpec := [y1derivY4le252Dag0]
 /-- Target expression for the residual inequality checker for upstream entry
 `y1deriv_y4ge252_dag0`. -/
-noncomputable def y1deriv_y4ge252_dag0 : RestAnalyticSpec := .deriv ⟨0, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, false⟩)
+noncomputable def y1derivY4ge252Dag0 : RestAnalyticSpec := .deriv ⟨0, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `y1deriv_y4ge252_dags`. -/
-noncomputable def y1deriv_y4ge252_dags : List RestAnalyticSpec := [y1deriv_y4ge252_dag0]
+noncomputable def y1derivY4ge252Dags : List RestAnalyticSpec := [y1derivY4ge252Dag0]
 /-- Target expression for the residual inequality checker for upstream entry `fhb_out_s1_dag0`. -/
-noncomputable def fhb_out_s1_dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbOutS1Dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `fhb_out_s1_dag1`. -/
-noncomputable def fhb_out_s1_dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbOutS1Dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `fhb_out_s1_dag2`. -/
-noncomputable def fhb_out_s1_dag2 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbOutS1Dag2 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `fhb_out_s1_dags`. -/
-noncomputable def fhb_out_s1_dags : List RestAnalyticSpec := [fhb_out_s1_dag0, fhb_out_s1_dag1, fhb_out_s1_dag2]
+noncomputable def fhbOutS1Dags : List RestAnalyticSpec := [fhbOutS1Dag0, fhbOutS1Dag1, fhbOutS1Dag2]
 /-- Target expression for the residual inequality checker for upstream entry `fhb_out_s2_dag0`. -/
-noncomputable def fhb_out_s2_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbOutS2Dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `fhb_out_s2_dag1`. -/
-noncomputable def fhb_out_s2_dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbOutS2Dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `fhb_out_s2_dags`. -/
-noncomputable def fhb_out_s2_dags : List RestAnalyticSpec := [fhb_out_s2_dag0, fhb_out_s2_dag1]
+noncomputable def fhbOutS2Dags : List RestAnalyticSpec := [fhbOutS2Dag0, fhbOutS2Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `fhb_out_s3_dag0`. -/
-noncomputable def fhb_out_s3_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbOutS3Dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `fhb_out_s3_dag1`. -/
-noncomputable def fhb_out_s3_dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbOutS3Dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `fhb_out_s3_dags`. -/
-noncomputable def fhb_out_s3_dags : List RestAnalyticSpec := [fhb_out_s3_dag0, fhb_out_s3_dag1]
+noncomputable def fhbOutS3Dags : List RestAnalyticSpec := [fhbOutS3Dag0, fhbOutS3Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `fhb_out_s4_dag0`. -/
-noncomputable def fhb_out_s4_dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbOutS4Dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `fhb_out_s4_dags`. -/
-noncomputable def fhb_out_s4_dags : List RestAnalyticSpec := [fhb_out_s4_dag0]
+noncomputable def fhbOutS4Dags : List RestAnalyticSpec := [fhbOutS4Dag0]
 /-- Target expression for the residual inequality checker for upstream entry `fhb_in_s1_dag0`. -/
-noncomputable def fhb_in_s1_dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbInS1Dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `fhb_in_s1_dag1`. -/
-noncomputable def fhb_in_s1_dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbInS1Dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `fhb_in_s1_dag2`. -/
-noncomputable def fhb_in_s1_dag2 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbInS1Dag2 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `fhb_in_s1_dags`. -/
-noncomputable def fhb_in_s1_dags : List RestAnalyticSpec := [fhb_in_s1_dag0, fhb_in_s1_dag1, fhb_in_s1_dag2]
+noncomputable def fhbInS1Dags : List RestAnalyticSpec := [fhbInS1Dag0, fhbInS1Dag1, fhbInS1Dag2]
 /-- Target expression for the residual inequality checker for upstream entry `fhb_in_s2_dag0`. -/
-noncomputable def fhb_in_s2_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbInS2Dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `fhb_in_s2_dag1`. -/
-noncomputable def fhb_in_s2_dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbInS2Dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `fhb_in_s2_dags`. -/
-noncomputable def fhb_in_s2_dags : List RestAnalyticSpec := [fhb_in_s2_dag0, fhb_in_s2_dag1]
+noncomputable def fhbInS2Dags : List RestAnalyticSpec := [fhbInS2Dag0, fhbInS2Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `fhb_in_s3_dag0`. -/
-noncomputable def fhb_in_s3_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbInS3Dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `fhb_in_s3_dag1`. -/
-noncomputable def fhb_in_s3_dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbInS3Dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `fhb_in_s3_dags`. -/
-noncomputable def fhb_in_s3_dags : List RestAnalyticSpec := [fhb_in_s3_dag0, fhb_in_s3_dag1]
+noncomputable def fhbInS3Dags : List RestAnalyticSpec := [fhbInS3Dag0, fhbInS3Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `fhb_in_s4_dag0`. -/
-noncomputable def fhb_in_s4_dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
+noncomputable def fhbInS4Dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 0⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-57 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `fhb_in_s4_dags`. -/
-noncomputable def fhb_in_s4_dags : List RestAnalyticSpec := [fhb_in_s4_dag0]
+noncomputable def fhbInS4Dags : List RestAnalyticSpec := [fhbInS4Dag0]
 /-- Target expression for the residual inequality checker for upstream entry `m54_out_s1_dag0`. -/
-noncomputable def m54_out_s1_dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54OutS1Dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `m54_out_s1_dag1`. -/
-noncomputable def m54_out_s1_dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54OutS1Dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `m54_out_s1_dags`. -/
-noncomputable def m54_out_s1_dags : List RestAnalyticSpec := [m54_out_s1_dag0, m54_out_s1_dag1]
+noncomputable def m54OutS1Dags : List RestAnalyticSpec := [m54OutS1Dag0, m54OutS1Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `m54_out_s2_dag0`. -/
-noncomputable def m54_out_s2_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54OutS2Dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `m54_out_s2_dags`. -/
-noncomputable def m54_out_s2_dags : List RestAnalyticSpec := [m54_out_s2_dag0]
+noncomputable def m54OutS2Dags : List RestAnalyticSpec := [m54OutS2Dag0]
 /-- Target expression for the residual inequality checker for upstream entry `m54_out_s3_dag0`. -/
-noncomputable def m54_out_s3_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54OutS3Dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `m54_out_s3_dag1`. -/
-noncomputable def m54_out_s3_dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54OutS3Dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `m54_out_s3_dags`. -/
-noncomputable def m54_out_s3_dags : List RestAnalyticSpec := [m54_out_s3_dag0, m54_out_s3_dag1]
+noncomputable def m54OutS3Dags : List RestAnalyticSpec := [m54OutS3Dag0, m54OutS3Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `m54_out_s4_dag0`. -/
-noncomputable def m54_out_s4_dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54OutS4Dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `m54_out_s4_dags`. -/
-noncomputable def m54_out_s4_dags : List RestAnalyticSpec := [m54_out_s4_dag0]
+noncomputable def m54OutS4Dags : List RestAnalyticSpec := [m54OutS4Dag0]
 /-- Target expression for the residual inequality checker for upstream entry `m54_in_s1_dag0`. -/
-noncomputable def m54_in_s1_dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54InS1Dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `m54_in_s1_dag1`. -/
-noncomputable def m54_in_s1_dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54InS1Dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `m54_in_s1_dags`. -/
-noncomputable def m54_in_s1_dags : List RestAnalyticSpec := [m54_in_s1_dag0, m54_in_s1_dag1]
+noncomputable def m54InS1Dags : List RestAnalyticSpec := [m54InS1Dag0, m54InS1Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `m54_in_s2_dag0`. -/
-noncomputable def m54_in_s2_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54InS2Dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `m54_in_s2_dags`. -/
-noncomputable def m54_in_s2_dags : List RestAnalyticSpec := [m54_in_s2_dag0]
+noncomputable def m54InS2Dags : List RestAnalyticSpec := [m54InS2Dag0]
 /-- Target expression for the residual inequality checker for upstream entry `m54_in_s3_dag0`. -/
-noncomputable def m54_in_s3_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54InS3Dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `m54_in_s3_dag1`. -/
-noncomputable def m54_in_s3_dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54InS3Dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `m54_in_s3_dags`. -/
-noncomputable def m54_in_s3_dags : List RestAnalyticSpec := [m54_in_s3_dag0, m54_in_s3_dag1]
+noncomputable def m54InS3Dags : List RestAnalyticSpec := [m54InS3Dag0, m54InS3Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `m54_in_s4_dag0`. -/
-noncomputable def m54_in_s4_dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def m54InS4Dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true true true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `m54_in_s4_dags`. -/
-noncomputable def m54_in_s4_dags : List RestAnalyticSpec := [m54_in_s4_dag0]
+noncomputable def m54InS4Dags : List RestAnalyticSpec := [m54InS4Dag0]
 /-- Target expression for the residual inequality checker for upstream entry `l54_out_s1_dag0`. -/
-noncomputable def l54_out_s1_dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def l54OutS1Dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `l54_out_s1_dag1`. -/
-noncomputable def l54_out_s1_dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def l54OutS1Dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `l54_out_s1_dags`. -/
-noncomputable def l54_out_s1_dags : List RestAnalyticSpec := [l54_out_s1_dag0, l54_out_s1_dag1]
+noncomputable def l54OutS1Dags : List RestAnalyticSpec := [l54OutS1Dag0, l54OutS1Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `l54_out_s2_dag0`. -/
-noncomputable def l54_out_s2_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def l54OutS2Dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `l54_out_s2_dags`. -/
-noncomputable def l54_out_s2_dags : List RestAnalyticSpec := [l54_out_s2_dag0]
+noncomputable def l54OutS2Dags : List RestAnalyticSpec := [l54OutS2Dag0]
 /-- Target expression for the residual inequality checker for upstream entry `l54_out_s3_dag0`. -/
-noncomputable def l54_out_s3_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def l54OutS3Dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `l54_out_s3_dag1`. -/
-noncomputable def l54_out_s3_dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def l54OutS3Dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `l54_out_s3_dags`. -/
-noncomputable def l54_out_s3_dags : List RestAnalyticSpec := [l54_out_s3_dag0, l54_out_s3_dag1]
+noncomputable def l54OutS3Dags : List RestAnalyticSpec := [l54OutS3Dag0, l54OutS3Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `l54_in_s1_dag0`. -/
-noncomputable def l54_in_s1_dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def l54InS1Dag0 : RestAnalyticSpec := .deriv ⟨2, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `l54_in_s1_dag1`. -/
-noncomputable def l54_in_s1_dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def l54InS1Dag1 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `l54_in_s1_dags`. -/
-noncomputable def l54_in_s1_dags : List RestAnalyticSpec := [l54_in_s1_dag0, l54_in_s1_dag1]
+noncomputable def l54InS1Dags : List RestAnalyticSpec := [l54InS1Dag0, l54InS1Dag1]
 /-- Target expression for the residual inequality checker for upstream entry `l54_in_s2_dag0`. -/
-noncomputable def l54_in_s2_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def l54InS2Dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `l54_in_s2_dags`. -/
-noncomputable def l54_in_s2_dags : List RestAnalyticSpec := [l54_in_s2_dag0]
+noncomputable def l54InS2Dags : List RestAnalyticSpec := [l54InS2Dag0]
 /-- Target expression for the residual inequality checker for upstream entry `l54_in_s3_dag0`. -/
-noncomputable def l54_in_s3_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def l54InS3Dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Target expression for the residual inequality checker for upstream entry `l54_in_s3_dag1`. -/
-noncomputable def l54_in_s3_dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
+noncomputable def l54InS3Dag1 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 1⟩, (vec6 false true true false true true), ⟨(0 : Int), 0⟩, ⟨(-107 : Int), 9999⟩, false⟩)
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `l54_in_s3_dags`. -/
-noncomputable def l54_in_s3_dags : List RestAnalyticSpec := [l54_in_s3_dag0, l54_in_s3_dag1]
+noncomputable def l54InS3Dags : List RestAnalyticSpec := [l54InS3Dag0, l54InS3Dag1]
 
-end Kepler.Nli.RestCompact.Shards.FhbM0_Defs
+end Kepler.Nli.RestCompact.Shards.FhbM0Defs

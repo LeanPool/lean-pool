@@ -775,30 +775,30 @@ private theorem siMem_siHalf56W6 : V2Sound.siMem siHalf56W6 (1 / 2) := by
   norm_num [V2Sound.siMem, siHalf56W6, halfNat56, pSNat56]
 private theorem siMem_siQtr56W6 : V2Sound.siMem siQtr56W6 (1 / 4) := by
   norm_num [V2Sound.siMem, siQtr56W6, qtrNat56, pSNat56]
-private theorem siMem_siOne12_56 : V2Sound.siMem siOne12_56 (1 / 12) := by
-  norm_num [V2Sound.siMem, siOne12_56, pSNat56]
-private theorem siMem_siOne125_56 : V2Sound.siMem siOne125_56 (1 / 125) := by
-  norm_num [V2Sound.siMem, siOne125_56, pSNat56]
-private theorem siMem_siTwo125_56 : V2Sound.siMem siTwo125_56 (2 / 125) := by
-  norm_num [V2Sound.siMem, siTwo125_56, pSNat56]
-private theorem siMem_si252_56 : V2Sound.siMem si252_56 (63 / 25) := by
-  norm_num [V2Sound.siMem, si252_56, pSNat56]
+private theorem siMem_siOne12_56 : V2Sound.siMem siOne12At56 (1 / 12) := by
+  norm_num [V2Sound.siMem, siOne12At56, pSNat56]
+private theorem siMem_siOne125_56 : V2Sound.siMem siOne125At56 (1 / 125) := by
+  norm_num [V2Sound.siMem, siOne125At56, pSNat56]
+private theorem siMem_siTwo125_56 : V2Sound.siMem siTwo125At56 (2 / 125) := by
+  norm_num [V2Sound.siMem, siTwo125At56, pSNat56]
+private theorem siMem_si252_56 : V2Sound.siMem si252At56 (63 / 25) := by
+  norm_num [V2Sound.siMem, si252At56, pSNat56]
 
-private theorem siMem_siSqrt2_56 : V2Sound.siMem siSqrt2_56 (Real.sqrt 2) := by
-  dsimp only [V2Sound.siMem, siSqrt2_56]; have hpS := w6_pSNat_pos_R
+private theorem siMem_siSqrt2_56 : V2Sound.siMem siSqrt2At56 (Real.sqrt 2) := by
+  dsimp only [V2Sound.siMem, siSqrt2At56]; have hpS := w6_pSNat_pos_R
   exact ⟨by rw [div_le_iff₀ hpS, ← Real.sqrt_sq hpS.le, ← Real.sqrt_mul (by norm_num), Real.le_sqrt
     (by norm_num) (by positivity)]; norm_num [pSNat56],
          by rw [le_div_iff₀ hpS, ← Real.sqrt_sq hpS.le, ← Real.sqrt_mul (by norm_num),
            Real.sqrt_le_left (by norm_num)]; norm_num [pSNat56]⟩
 
-private theorem siMem_siSqrt2Half_56 : V2Sound.siMem siSqrt2Half_56 (Real.sqrt 2 * (1 / 2)) := by
-  dsimp only [V2Sound.siMem, siSqrt2Half_56]
-  have h := siMem_siSqrt2_56; dsimp only [V2Sound.siMem, siSqrt2_56] at h
+private theorem siMem_siSqrt2Half_56 : V2Sound.siMem siSqrt2Half56 (Real.sqrt 2 * (1 / 2)) := by
+  dsimp only [V2Sound.siMem, siSqrt2Half56]
+  have h := siMem_siSqrt2_56; dsimp only [V2Sound.siMem, siSqrt2At56] at h
   norm_num [pSNat56] at h ⊢; exact ⟨by linarith, by linarith⟩
 
-private theorem siMem_siTwoMm1Pi_56 : V2Sound.siMem siTwoMm1Pi_56 ((4 * mm1 / Real.pi) * (1 / 2)) :=
+private theorem siMem_siTwoMm1Pi_56 : V2Sound.siMem siTwoMm1Pi56 ((4 * mm1 / Real.pi) * (1 / 2)) :=
   by
-  dsimp only [V2Sound.siMem, siTwoMm1Pi_56]
+  dsimp only [V2Sound.siMem, siTwoMm1Pi56]
   obtain ⟨hpl, hph⟩ := pi_bounds_real; obtain ⟨hm1l, hm1h⟩ := mm1_bounds_real
   have hpi : (0 : ℝ) < Real.pi := by linarith
   rw [show (4 * mm1 / Real.pi) * (1 / 2) = 2 * mm1 / Real.pi by ring, le_div_iff₀ hpi, div_le_iff₀
@@ -806,8 +806,8 @@ private theorem siMem_siTwoMm1Pi_56 : V2Sound.siMem siTwoMm1Pi_56 ((4 * mm1 / Re
   exact ⟨by norm_num [pSNat56]; nlinarith only [hph, hm1l], by norm_num [pSNat56]; nlinarith only
     [hpl, hm1h]⟩
 
-private theorem siMem_siGchi1_56 : V2Sound.siMem siGchi1_56 gchi1R := by
-  dsimp only [V2Sound.siMem, siGchi1_56]
+private theorem siMem_siGchi1_56 : V2Sound.siMem siGchi1At56 gchi1R := by
+  dsimp only [V2Sound.siMem, siGchi1At56]
   obtain ⟨hpl, hph⟩ := pi_bounds_real; obtain ⟨hm2l, hm2h⟩ := mm2_bounds_real
   have hpi : (0 : ℝ) < Real.pi := by linarith
   rw [show gchi1R = (200 * mm2 / 13) / Real.pi by unfold gchi1R; ring, le_div_iff₀ hpi, div_le_iff₀
@@ -2460,9 +2460,9 @@ private theorem evalWtSolW3J_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b)
       (fd z)) (w3jToSJet R) := by
   unfold evalWtSolW3J at hR; dsimp only at hR; set sb := mkSBox56 b
   set A := w3jAdd (w3jMul sb.w (w3jMul sb.w ya yb) (w3jAddConst (w3jMulK (w3jAdd ya yb) siHalf56W6)
-    siSqrt2_56)) (w3jMulK (w3jSub (w3jAdd xa xb) xc) siSqrt2Half_56)
+    siSqrt2At56)) (w3jMulK (w3jSub (w3jAdd xa xb) xc) siSqrt2Half56)
   have h1 : V2Sound.SActiveEncl sb b (fun z => Real.sqrt 2 + (fya z + fyb z) * (1 / 2)) (w3jToSJet
-    (w3jAddConst (w3jMulK (w3jAdd ya yb) siHalf56W6) siSqrt2_56)) := by
+    (w3jAddConst (w3jMulK (w3jAdd ya yb) siHalf56W6) siSqrt2At56)) := by
     refine (funext fun z => add_comm ((fya z + fyb z) * (1 / 2)) (Real.sqrt 2)) ▸ ?_
     rw [w3jToSJet_addConst]; exact V2Sound.sActiveEncl_add hb (w3jMulK_encl hb (by intro h; cases h)
       (w3jAdd_encl hb hya hyb) siMem_siHalf56W6) (V2Sound.sActiveEncl_const _ siMem_siSqrt2_56)
@@ -2615,10 +2615,10 @@ private theorem evalWtW3JBody_sound {m4 sub008 : Bool} {b : CBox6}
           (wtDelta3d (z 0 * z 0) (z 1 * z 1) (z 2 * z 2))
         if m4 then (w5 + w6) + ((63 / 25 : ℝ) - z 0) * wtDihTerm3d (z 0) (z 0 * z 0) (z 1 * z 1) (z
           2 * z 2) (wtDelta3d (z 0 * z 0) (z 1 * z 1) (z 2 * z 2)) else w5 + w6)
-      (w3jToSJet (Bool.casesOn m4 (w3jAdd (w3jMul sb.w (w3jConstSub si252_56 y5) d5) (w3jMul sb.w
-        (w3jConstSub si252_56 y6) d6))
-        (w3jAdd (w3jAdd (w3jMul sb.w (w3jConstSub si252_56 y5) d5) (w3jMul sb.w (w3jConstSub
-          si252_56 y6) d6)) (w3jMul sb.w (w3jConstSub si252_56 y4) d4)))) := by
+      (w3jToSJet (Bool.casesOn m4 (w3jAdd (w3jMul sb.w (w3jConstSub si252At56 y5) d5) (w3jMul sb.w
+        (w3jConstSub si252At56 y6) d6))
+        (w3jAdd (w3jAdd (w3jMul sb.w (w3jConstSub si252At56 y5) d5) (w3jMul sb.w (w3jConstSub
+          si252At56 y6) d6)) (w3jMul sb.w (w3jConstSub si252At56 y4) d4)))) := by
     cases m4
     · exact w3jAdd_encl hb hw5 hw6
     · exact w3jAdd_encl hb (w3jAdd_encl hb hw5 hw6) (w3jMul_encl hb h3 (w3jConstSub_encl hb
@@ -2876,9 +2876,9 @@ private theorem evalWt2AW3JBody_sound {m4 m5 sub016 : Bool} {b : CBox6} (hb : V2
           (wtDelta3d (z 0 * z 0) (z 1 * z 1) (z 2 * z 2))
         if m5 then w6 + ((63 / 25 : ℝ) - z 1) * wtDihTerm3d (z 1) (z 1 * z 1) (z 2 * z 2) (z 0 * z
           0) (wtDelta3d (z 0 * z 0) (z 1 * z 1) (z 2 * z 2)) else w6)
-      (w3jToSJet (Bool.casesOn m5 (w3jMul (mkSBox56 b).w (w3jConstSub si252_56 y6) d6)
-        (w3jAdd (w3jMul (mkSBox56 b).w (w3jConstSub si252_56 y6) d6) (w3jMul (mkSBox56 b).w
-          (w3jConstSub si252_56 y5) d5)))) := by
+      (w3jToSJet (Bool.casesOn m5 (w3jMul (mkSBox56 b).w (w3jConstSub si252At56 y6) d6)
+        (w3jAdd (w3jMul (mkSBox56 b).w (w3jConstSub si252At56 y6) d6) (w3jMul (mkSBox56 b).w
+          (w3jConstSub si252At56 y5) d5)))) := by
     cases hm5 : m5
     · exact hw6
     · exact w3jAdd_encl hb hw6 (w3jMul_encl hb h3 (w3jConstSub_encl hb siMem_si252_56 hy5) (hd5E
@@ -2892,13 +2892,13 @@ private theorem evalWt2AW3JBody_sound {m4 m5 sub016 : Bool} {b : CBox6} (hb : V2
         if m4 then w5 + ((63 / 25 : ℝ) - z 0) * wtDihTerm3d (z 0) (z 0 * z 0) (z 1 * z 1) (z 2 * z
           2) (wtDelta3d (z 0 * z 0) (z 1 * z 1) (z 2 * z 2)) else w5)
       (w3jToSJet (Bool.casesOn m4
-        (Bool.casesOn m5 (w3jMul (mkSBox56 b).w (w3jConstSub si252_56 y6) d6)
-          (w3jAdd (w3jMul (mkSBox56 b).w (w3jConstSub si252_56 y6) d6) (w3jMul (mkSBox56 b).w
-            (w3jConstSub si252_56 y5) d5)))
-        (w3jAdd (Bool.casesOn m5 (w3jMul (mkSBox56 b).w (w3jConstSub si252_56 y6) d6)
-          (w3jAdd (w3jMul (mkSBox56 b).w (w3jConstSub si252_56 y6) d6) (w3jMul (mkSBox56 b).w
-            (w3jConstSub si252_56 y5) d5)))
-          (w3jMul (mkSBox56 b).w (w3jConstSub si252_56 y4) d4)))) := by
+        (Bool.casesOn m5 (w3jMul (mkSBox56 b).w (w3jConstSub si252At56 y6) d6)
+          (w3jAdd (w3jMul (mkSBox56 b).w (w3jConstSub si252At56 y6) d6) (w3jMul (mkSBox56 b).w
+            (w3jConstSub si252At56 y5) d5)))
+        (w3jAdd (Bool.casesOn m5 (w3jMul (mkSBox56 b).w (w3jConstSub si252At56 y6) d6)
+          (w3jAdd (w3jMul (mkSBox56 b).w (w3jConstSub si252At56 y6) d6) (w3jMul (mkSBox56 b).w
+            (w3jConstSub si252At56 y5) d5)))
+          (w3jMul (mkSBox56 b).w (w3jConstSub si252At56 y4) d4)))) := by
     cases hm4 : m4
     · exact hw5
     · exact w3jAdd_encl hb hw5 (w3jMul_encl hb h3 (w3jConstSub_encl hb siMem_si252_56 hy4) (hd4E (by

@@ -114,61 +114,61 @@ structure PackedPoly2DAnalytic where
   /-- Coefficient of bidegree (2, 3) scaled by 2 for differentiation. -/
   c23_2 : SI
   /-- Coefficient of bidegree (3, 0) scaled by 3 for differentiation. -/
-  c30_3 : SI
+  c30At3 : SI
   /-- Coefficient of bidegree (3, 1) scaled by 3 for differentiation. -/
-  c31_3 : SI
+  c31At3 : SI
   /-- Coefficient of bidegree (3, 2) scaled by 3 for differentiation. -/
-  c32_3 : SI
+  c32At3 : SI
   /-- Coefficient of bidegree (4, 0) scaled by 4 for differentiation. -/
-  c40_4 : SI
+  c40At4 : SI
   /-- Coefficient of bidegree (4, 1) scaled by 4 for differentiation. -/
-  c41_4 : SI
+  c41At4 : SI
   /-- Coefficient of bidegree (5, 0) scaled by 5 for differentiation. -/
-  c50_5 : SI
+  c50At5 : SI
   /-- Coefficient of bidegree (0, 2) scaled by 2 for differentiation. -/
   c02_2 : SI
   /-- Coefficient of bidegree (0, 3) scaled by 3 for differentiation. -/
-  c03_3 : SI
+  c03At3 : SI
   /-- Coefficient of bidegree (0, 4) scaled by 4 for differentiation. -/
-  c04_4 : SI
+  c04At4 : SI
   /-- Coefficient of bidegree (0, 5) scaled by 5 for differentiation. -/
-  c05_5 : SI
+  c05At5 : SI
   /-- Coefficient of bidegree (1, 2) scaled by 2 for differentiation. -/
   c12_2 : SI
   /-- Coefficient of bidegree (1, 3) scaled by 3 for differentiation. -/
-  c13_3 : SI
+  c13At3 : SI
   /-- Coefficient of bidegree (1, 4) scaled by 4 for differentiation. -/
-  c14_4 : SI
+  c14At4 : SI
   /-- Coefficient of bidegree (2, 2) scaled by 2 for differentiation. -/
-  c22_2v : SI
+  c22At2v : SI
   /-- Coefficient of bidegree (2, 3) scaled by 3 for differentiation. -/
-  c23_3 : SI
+  c23At3 : SI
   /-- Coefficient of bidegree (3, 2) scaled by 2 for differentiation. -/
   c32_2 : SI
   /-- Coefficient of bidegree (3, 0) scaled by 6 for differentiation. -/
-  c30_6 : SI
+  c30At6 : SI
   /-- Coefficient of bidegree (3, 1) scaled by 6 for differentiation. -/
-  c31_6 : SI
+  c31At6 : SI
   /-- Coefficient of bidegree (3, 2) scaled by 6 for differentiation. -/
-  c32_6 : SI
+  c32At6 : SI
   /-- Coefficient of bidegree (4, 0) scaled by 12 for differentiation. -/
-  c40_12 : SI
+  c40At12 : SI
   /-- Coefficient of bidegree (4, 1) scaled by 12 for differentiation. -/
-  c41_12 : SI
+  c41At12 : SI
   /-- Coefficient of bidegree (5, 0) scaled by 20 for differentiation. -/
-  c50_20 : SI
+  c50At20 : SI
   /-- Coefficient of bidegree (0, 3) scaled by 6 for differentiation. -/
-  c03_6 : SI
+  c03At6 : SI
   /-- Coefficient of bidegree (0, 4) scaled by 12 for differentiation. -/
-  c04_12 : SI
+  c04At12 : SI
   /-- Coefficient of bidegree (0, 5) scaled by 20 for differentiation. -/
-  c05_20 : SI
+  c05At20 : SI
   /-- Coefficient of bidegree (1, 3) scaled by 6 for differentiation. -/
-  c13_6 : SI
+  c13At6 : SI
   /-- Coefficient of bidegree (1, 4) scaled by 12 for differentiation. -/
-  c14_12 : SI
+  c14At12 : SI
   /-- Coefficient of bidegree (2, 3) scaled by 6 for differentiation. -/
-  c23_6 : SI
+  c23At6 : SI
 
 /-- Complete precomputed analytic 2D config (packed ONCE per batch!). -/
 structure PackedPoly2DAnalyticCfg where
@@ -202,19 +202,19 @@ noncomputable def packPoly2DAnalyticK (p : PackedPoly2D) : PackedPoly2DAnalytic 
   { raw := p
     isDeg3 := isDeg3
     c20_2 := siDblK p23.c20, c21_2 := siDblK p23.c21, c22_2 := siDblK p34.c22, c23_2 := siDblK p5.c23
-    c30_3 := siMul56K p23.c30 siThree56, c31_3 := siMul56K p34.c31 siThree56, c32_3 := siMul56K p5.c32 siThree56
-    c40_4 := siDblK (siDblK p34.c40), c41_4 := siDblK (siDblK p5.c41)
-    c50_5 := siMul56K p5.c50 siFive56
-    c02_2 := siDblK p23.c02, c03_3 := siMul56K p34.c03 siThree56, c04_4 := siDblK (siDblK p34.c04), c05_5 := siMul56K p5.c05 siFive56
-    c12_2 := siDblK p23.c12, c13_3 := siMul56K p34.c13 siThree56, c14_4 := siDblK (siDblK p5.c14)
-    c22_2v := siDblK p34.c22, c23_3 := siMul56K p5.c23 siThree56
+    c30At3 := siMul56K p23.c30 siThree56, c31At3 := siMul56K p34.c31 siThree56, c32At3 := siMul56K p5.c32 siThree56
+    c40At4 := siDblK (siDblK p34.c40), c41At4 := siDblK (siDblK p5.c41)
+    c50At5 := siMul56K p5.c50 siFive56
+    c02_2 := siDblK p23.c02, c03At3 := siMul56K p34.c03 siThree56, c04At4 := siDblK (siDblK p34.c04), c05At5 := siMul56K p5.c05 siFive56
+    c12_2 := siDblK p23.c12, c13At3 := siMul56K p34.c13 siThree56, c14At4 := siDblK (siDblK p5.c14)
+    c22At2v := siDblK p34.c22, c23At3 := siMul56K p5.c23 siThree56
     c32_2 := siDblK p5.c32
-    c30_6 := siMul56K p23.c30 siSix56, c31_6 := siMul56K p34.c31 siSix56, c32_6 := siMul56K p5.c32 siSix56
-    c40_12 := siMul56K p34.c40 siTwelve56, c41_12 := siMul56K p5.c41 siTwelve56
-    c50_20 := siMul56K p5.c50 siTwenty56
-    c03_6 := siMul56K p34.c03 siSix56, c04_12 := siMul56K p34.c04 siTwelve56, c05_20 := siMul56K p5.c05 siTwenty56
-    c13_6 := siMul56K p34.c13 siSix56, c14_12 := siMul56K p5.c14 siTwelve56
-    c23_6 := siMul56K p5.c23 siSix56 }
+    c30At6 := siMul56K p23.c30 siSix56, c31At6 := siMul56K p34.c31 siSix56, c32At6 := siMul56K p5.c32 siSix56
+    c40At12 := siMul56K p34.c40 siTwelve56, c41At12 := siMul56K p5.c41 siTwelve56
+    c50At20 := siMul56K p5.c50 siTwenty56
+    c03At6 := siMul56K p34.c03 siSix56, c04At12 := siMul56K p34.c04 siTwelve56, c05At20 := siMul56K p5.c05 siTwenty56
+    c13At6 := siMul56K p34.c13 siSix56, c14At12 := siMul56K p5.c14 siTwelve56
+    c23At6 := siMul56K p5.c23 siSix56 }
 
 /-- Prepare the fixed discriminant, dihedral, and polynomial data for the batch. -/
 noncomputable def packPoly2DAnalyticCfgK (cfg : Poly2DCfg) : Option PackedPoly2DAnalyticCfg :=
@@ -278,23 +278,23 @@ noncomputable def evalPoly2DAnalyticK (sb : SBox2) (ap : PackedPoly2DAnalytic) :
      let q1 := hAddMul p01.c10 v0 (hAddMul p23.c11 v0 (hAddMul p23.c12 v0 (hAddMul p34.c13 v0 p5.c14)))
      let q0 := hAddMul p01.c00 v0 (hAddMul p01.c01 v0 (hAddMul p23.c02 v0 (hAddMul p34.c03 v0 (hAddMul p34.c04 v0 p5.c05))))
      let val := hAddMul q0 u0 (hAddMul q1 u0 (hAddMul q2 u0 (hAddMul q3 u0 (hAddMul q4 u0 p5.c50))))
-     let g0 := hAddMul q1 u0 (hAddMul (siDblK q2) u0 (hAddMul (siMul56K q3 siThree56) u0 (hAddMul (siDblK (siDblK q4)) u0 ap.c50_5)))
+     let g0 := hAddMul q1 u0 (hAddMul (siDblK q2) u0 (hAddMul (siMul56K q3 siThree56) u0 (hAddMul (siDblK (siDblK q4)) u0 ap.c50At5)))
      let qp3 := hAddMul p34.c31 v0 ap.c32_2
-     let qp2 := hAddMul p23.c21 v0 (hAddMul ap.c22_2v v0 ap.c23_3)
-     let qp1 := hAddMul p23.c11 v0 (hAddMul ap.c12_2 v0 (hAddMul ap.c13_3 v0 ap.c14_4))
-     let qp0 := hAddMul p01.c01 v0 (hAddMul ap.c02_2 v0 (hAddMul ap.c03_3 v0 (hAddMul ap.c04_4 v0 ap.c05_5)))
+     let qp2 := hAddMul p23.c21 v0 (hAddMul ap.c22At2v v0 ap.c23At3)
+     let qp1 := hAddMul p23.c11 v0 (hAddMul ap.c12_2 v0 (hAddMul ap.c13At3 v0 ap.c14At4))
+     let qp0 := hAddMul p01.c01 v0 (hAddMul ap.c02_2 v0 (hAddMul ap.c03At3 v0 (hAddMul ap.c04At4 v0 ap.c05At5)))
      let g1 := hAddMul qp0 u0 (hAddMul qp1 u0 (hAddMul qp2 u0 (hAddMul qp3 u0 p5.c41)))
-     let q4V := hAddMul ap.c40_12 V ap.c41_12
-     let q3V := hAddMul ap.c30_6 V (hAddMul ap.c31_6 V ap.c32_6)
+     let q4V := hAddMul ap.c40At12 V ap.c41At12
+     let q3V := hAddMul ap.c30At6 V (hAddMul ap.c31At6 V ap.c32At6)
      let q2V := hAddMul ap.c20_2 V (hAddMul ap.c21_2 V (hAddMul ap.c22_2 V ap.c23_2))
-     let e00 := hAddMul q2V U (hAddMul q3V U (hAddMul q4V U ap.c50_20))
-     let qp3V := hAddMul ap.c31_3 V ap.c32_6
-     let qp2V := hAddMul ap.c21_2 V (hAddMul (siDblK ap.c22_2v) V ap.c23_6)
-     let qp1V := hAddMul p23.c11 V (hAddMul ap.c12_2 V (hAddMul ap.c13_3 V ap.c14_4))
-     let e10 := hAddMul qp1V U (hAddMul qp2V U (hAddMul qp3V U ap.c41_4))
-     let qpp2V := hAddMul ap.c22_2v V ap.c23_6
-     let qpp1V := hAddMul ap.c12_2 V (hAddMul ap.c13_6 V ap.c14_12)
-     let qpp0V := hAddMul ap.c02_2 V (hAddMul ap.c03_6 V (hAddMul ap.c04_12 V ap.c05_20))
+     let e00 := hAddMul q2V U (hAddMul q3V U (hAddMul q4V U ap.c50At20))
+     let qp3V := hAddMul ap.c31At3 V ap.c32At6
+     let qp2V := hAddMul ap.c21_2 V (hAddMul (siDblK ap.c22At2v) V ap.c23At6)
+     let qp1V := hAddMul p23.c11 V (hAddMul ap.c12_2 V (hAddMul ap.c13At3 V ap.c14At4))
+     let e10 := hAddMul qp1V U (hAddMul qp2V U (hAddMul qp3V U ap.c41At4))
+     let qpp2V := hAddMul ap.c22At2v V ap.c23At6
+     let qpp1V := hAddMul ap.c12_2 V (hAddMul ap.c13At6 V ap.c14At12)
+     let qpp0V := hAddMul ap.c02_2 V (hAddMul ap.c03At6 V (hAddMul ap.c04At12 V ap.c05At20))
      let e11 := hAddMul qpp0V U (hAddMul qpp1V U (hAddMul qpp2V U ap.c32_2))
      .full val g0 g1 e00 e10 e11)
     -- Degree 3 fast path (ALL deg 4 & deg 5 coefficients are `.zero`!)
@@ -302,13 +302,13 @@ noncomputable def evalPoly2DAnalyticK (sb : SBox2) (ap : PackedPoly2DAnalytic) :
      let q1 := hAddMul p01.c10 v0 (hAddMul p23.c11 v0 p23.c12)
      let q0 := hAddMul p01.c00 v0 (hAddMul p01.c01 v0 (hAddMul p23.c02 v0 p34.c03))
      let val := hAddMul q0 u0 (hAddMul q1 u0 (hAddMul q2 u0 p23.c30))
-     let g0 := hAddMul q1 u0 (hAddMul (siDblK q2) u0 ap.c30_3)
+     let g0 := hAddMul q1 u0 (hAddMul (siDblK q2) u0 ap.c30At3)
      let qp1 := hAddMul p23.c11 v0 ap.c12_2
-     let qp0 := hAddMul p01.c01 v0 (hAddMul ap.c02_2 v0 ap.c03_3)
+     let qp0 := hAddMul p01.c01 v0 (hAddMul ap.c02_2 v0 ap.c03At3)
      let g1 := hAddMul qp0 u0 (hAddMul qp1 u0 p23.c21)
-     let e00 := hAddMul (hAddMul ap.c20_2 V ap.c21_2) U ap.c30_6
+     let e00 := hAddMul (hAddMul ap.c20_2 V ap.c21_2) U ap.c30At6
      let e10 := hAddMul (hAddMul p23.c11 V ap.c12_2) U ap.c21_2
-     let e11 := hAddMul (hAddMul ap.c02_2 V ap.c03_6) U ap.c12_2
+     let e11 := hAddMul (hAddMul ap.c02_2 V ap.c03At6) U ap.c12_2
      .full val g0 g1 e00 e10 e11)
 
 /-! ## 3. Pre-inflated `SJet2` Multiplier & Specialized 1D Multipliers -/

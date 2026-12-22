@@ -29,8 +29,8 @@ open Kepler.Assembly (LpIneqs GoodList)
 open Kepler.Graphs (fgraph)
 open Kepler.Text.LP.DenseCore
 
-theorem sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
-    (L : fgraph ℕ) (hL : L ∈ Kepler.Text.LP.DenseCore.Fleet.S7Partition.wM3_00)
+theorem sound (hlpineq : LpIneqs) (hmain : lpMainEstimate)
+    (L : fgraph ℕ) (hL : L ∈ Kepler.Text.LP.DenseCore.Fleet.S7Partition.wM3At00)
     (hL' : GoodList L) (hnodes : GoodListNodesTl L hL') :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
       Kepler.Assembly.FanHypermapIsoList V hfan L → ¬Kepler.Assembly.Contravening V := by

@@ -13,13 +13,13 @@ public import LeanPool.Kepler.Nli.Certs.RestCompact.Shards.FhbM0Defs
 
 public section
 
-namespace Kepler.Nli.RestCompact.Shards.FhbM0_S00
+namespace Kepler.Nli.RestCompact.Shards.FhbM0S00
 
 open OxI
 open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
 open Kepler.Nli.Engines.RestCompact
 open Kepler.Nli.RestCompact.FhbM0
-open Kepler.Nli.RestCompact.Shards.FhbM0_Defs
+open Kepler.Nli.RestCompact.Shards.FhbM0Defs
 
 
 private noncomputable def y1deriv_y4le252_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
@@ -34,11 +34,11 @@ private noncomputable def y1deriv_y4le252_t0 : RestTree :=
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h0 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b0 y1deriv_y4le252_t0 = true := by decide +kernel
+private theorem y1deriv_y4le252_h0 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b0 y1deriv_y4le252_t0 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b1 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t1 : RestTree :=
   .disj 0 (.k2t 0 [])
-private theorem y1deriv_y4le252_h1 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b1 y1deriv_y4le252_t1 = true := by decide +kernel
+private theorem y1deriv_y4le252_h1 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b1 y1deriv_y4le252_t1 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b2 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t2 : RestTree :=
   .bisect 3 ⟨(413 : Int), 199⟩ (
@@ -51,22 +51,22 @@ private noncomputable def y1deriv_y4le252_t2 : RestTree :=
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 []))) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h2 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b2 y1deriv_y4le252_t2 = true := by decide +kernel
+private theorem y1deriv_y4le252_h2 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b2 y1deriv_y4le252_t2 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b3 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(213 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t3 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ y1deriv_y4le252_t1 y1deriv_y4le252_t2
-private theorem y1deriv_y4le252_h3 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h3 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b3 y1deriv_y4le252_t3 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b1 y1deriv_y4le252_b2 (by decide +kernel) y1deriv_y4le252_h1 y1deriv_y4le252_h2
 private noncomputable def y1deriv_y4le252_b4 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(113 : Int), 49⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t4 : RestTree :=
   .disj 0 (.quad 0 [])
-private theorem y1deriv_y4le252_h4 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b4 y1deriv_y4le252_t4 = true := by decide +kernel
+private theorem y1deriv_y4le252_h4 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b4 y1deriv_y4le252_t4 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b5 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(113 : Int), 49⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t5 : RestTree :=
   .bisect 3 ⟨(213 : Int), 99⟩ y1deriv_y4le252_t3 y1deriv_y4le252_t4
-private theorem y1deriv_y4le252_h5 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h5 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b5 y1deriv_y4le252_t5 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b3 y1deriv_y4le252_b4 (by decide +kernel) y1deriv_y4le252_h3 y1deriv_y4le252_h4
@@ -79,19 +79,19 @@ private noncomputable def y1deriv_y4le252_t6 : RestTree :=
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 [])))) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h6 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b6 y1deriv_y4le252_t6 = true := by decide +kernel
+private theorem y1deriv_y4le252_h6 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b6 y1deriv_y4le252_t6 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b7 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t7 : RestTree :=
   .bisect 3 ⟨(213 : Int), 99⟩ (
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h7 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b7 y1deriv_y4le252_t7 = true := by decide +kernel
+private theorem y1deriv_y4le252_h7 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b7 y1deriv_y4le252_t7 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b8 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t8 : RestTree :=
   .bisect 3 ⟨(213 : Int), 99⟩ (
    .disj 0 (.quad 0 [])) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h8 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b8 y1deriv_y4le252_t8 = true := by decide +kernel
+private theorem y1deriv_y4le252_h8 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b8 y1deriv_y4le252_t8 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b9 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t9 : RestTree :=
   .bisect 3 ⟨(213 : Int), 99⟩ (
@@ -99,29 +99,29 @@ private noncomputable def y1deriv_y4le252_t9 : RestTree :=
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.quad 0 []))) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h9 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b9 y1deriv_y4le252_t9 = true := by decide +kernel
+private theorem y1deriv_y4le252_h9 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b9 y1deriv_y4le252_t9 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b10 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t10 : RestTree :=
   .bisect 3 ⟨(213 : Int), 99⟩ (
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h10 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b10 y1deriv_y4le252_t10 = true := by decide +kernel
+private theorem y1deriv_y4le252_h10 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b10 y1deriv_y4le252_t10 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b11 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t11 : RestTree :=
   .disj 0 (.k2t 0 [])
-private theorem y1deriv_y4le252_h11 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b11 y1deriv_y4le252_t11 = true := by decide +kernel
+private theorem y1deriv_y4le252_h11 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b11 y1deriv_y4le252_t11 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b12 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t12 : RestTree :=
   .v4Split y1deriv_y4le252_t5 y1deriv_y4le252_t6 y1deriv_y4le252_t7 y1deriv_y4le252_t8
     y1deriv_y4le252_t9 y1deriv_y4le252_t10 y1deriv_y4le252_t11
-private theorem y1deriv_y4le252_h12 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h12 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b12 y1deriv_y4le252_t12 = true :=
 
   checkRestTreeAnalytic56_v4Split_eq y1deriv_y4le252_b5 y1deriv_y4le252_b6 y1deriv_y4le252_b7 y1deriv_y4le252_b8 y1deriv_y4le252_b9 y1deriv_y4le252_b10 y1deriv_y4le252_b11 (by decide +kernel) y1deriv_y4le252_h5 y1deriv_y4le252_h6 y1deriv_y4le252_h7 y1deriv_y4le252_h8 y1deriv_y4le252_h9 y1deriv_y4le252_h10 y1deriv_y4le252_h11
 private noncomputable def y1deriv_y4le252_b13 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t13 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ y1deriv_y4le252_t0 y1deriv_y4le252_t12
-private theorem y1deriv_y4le252_h13 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h13 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b13 y1deriv_y4le252_t13 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b0 y1deriv_y4le252_b12 (by decide +kernel) y1deriv_y4le252_h0 y1deriv_y4le252_h12
@@ -135,7 +135,7 @@ private noncomputable def y1deriv_y4le252_t14 : RestTree :=
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h14 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b14 y1deriv_y4le252_t14 = true := by decide +kernel
+private theorem y1deriv_y4le252_h14 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b14 y1deriv_y4le252_t14 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b15 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t15 : RestTree :=
   .v4Split (
@@ -148,18 +148,18 @@ private noncomputable def y1deriv_y4le252_t15 : RestTree :=
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h15 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b15 y1deriv_y4le252_t15 = true := by decide +kernel
+private theorem y1deriv_y4le252_h15 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b15 y1deriv_y4le252_t15 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b16 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t16 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ y1deriv_y4le252_t14 y1deriv_y4le252_t15
-private theorem y1deriv_y4le252_h16 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h16 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b16 y1deriv_y4le252_t16 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b14 y1deriv_y4le252_b15 (by decide +kernel) y1deriv_y4le252_h14 y1deriv_y4le252_h15
 private noncomputable def y1deriv_y4le252_b17 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t17 : RestTree :=
   .bisect 3 ⟨(113 : Int), 49⟩ y1deriv_y4le252_t13 y1deriv_y4le252_t16
-private theorem y1deriv_y4le252_h17 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h17 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b17 y1deriv_y4le252_t17 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b13 y1deriv_y4le252_b16 (by decide +kernel) y1deriv_y4le252_h13 y1deriv_y4le252_h16
@@ -176,7 +176,7 @@ private noncomputable def y1deriv_y4le252_t18 : RestTree :=
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h18 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b18 y1deriv_y4le252_t18 = true := by decide +kernel
+private theorem y1deriv_y4le252_h18 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b18 y1deriv_y4le252_t18 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b19 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t19 : RestTree :=
   .bisect 3 ⟨(213 : Int), 99⟩ (
@@ -188,11 +188,11 @@ private noncomputable def y1deriv_y4le252_t19 : RestTree :=
    .bisect 2 ⟨(52897 : Int), 24999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h19 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b19 y1deriv_y4le252_t19 = true := by decide +kernel
+private theorem y1deriv_y4le252_h19 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b19 y1deriv_y4le252_t19 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b20 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t20 : RestTree :=
   .bisect 4 ⟨(52897 : Int), 24999⟩ y1deriv_y4le252_t18 y1deriv_y4le252_t19
-private theorem y1deriv_y4le252_h20 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h20 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b20 y1deriv_y4le252_t20 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b18 y1deriv_y4le252_b19 (by decide +kernel) y1deriv_y4le252_h18 y1deriv_y4le252_h19
@@ -211,7 +211,7 @@ private noncomputable def y1deriv_y4le252_t21 : RestTree :=
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.quad 0 []))) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h21 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b21 y1deriv_y4le252_t21 = true := by decide +kernel
+private theorem y1deriv_y4le252_h21 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b21 y1deriv_y4le252_t21 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b22 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(113 : Int), 49⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t22 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
@@ -219,11 +219,11 @@ private noncomputable def y1deriv_y4le252_t22 : RestTree :=
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 []))) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h22 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b22 y1deriv_y4le252_t22 = true := by decide +kernel
+private theorem y1deriv_y4le252_h22 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b22 y1deriv_y4le252_t22 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b23 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(113 : Int), 49⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t23 : RestTree :=
   .bisect 3 ⟨(213 : Int), 99⟩ y1deriv_y4le252_t21 y1deriv_y4le252_t22
-private theorem y1deriv_y4le252_h23 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h23 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b23 y1deriv_y4le252_t23 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b21 y1deriv_y4le252_b22 (by decide +kernel) y1deriv_y4le252_h21 y1deriv_y4le252_h22
@@ -238,11 +238,11 @@ private noncomputable def y1deriv_y4le252_t24 : RestTree :=
    .bisect 5 ⟨(58691 : Int), 24999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h24 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b24 y1deriv_y4le252_t24 = true := by decide +kernel
+private theorem y1deriv_y4le252_h24 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b24 y1deriv_y4le252_t24 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b25 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t25 : RestTree :=
   .bisect 2 ⟨(52897 : Int), 24999⟩ y1deriv_y4le252_t23 y1deriv_y4le252_t24
-private theorem y1deriv_y4le252_h25 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h25 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b25 y1deriv_y4le252_t25 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b23 y1deriv_y4le252_b24 (by decide +kernel) y1deriv_y4le252_h23 y1deriv_y4le252_h24
@@ -263,18 +263,18 @@ private noncomputable def y1deriv_y4le252_t26 : RestTree :=
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h26 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b26 y1deriv_y4le252_t26 = true := by decide +kernel
+private theorem y1deriv_y4le252_h26 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b26 y1deriv_y4le252_t26 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b27 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t27 : RestTree :=
   .bisect 4 ⟨(52897 : Int), 24999⟩ y1deriv_y4le252_t25 y1deriv_y4le252_t26
-private theorem y1deriv_y4le252_h27 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h27 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b27 y1deriv_y4le252_t27 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b25 y1deriv_y4le252_b26 (by decide +kernel) y1deriv_y4le252_h25 y1deriv_y4le252_h26
 private noncomputable def y1deriv_y4le252_b28 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t28 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ y1deriv_y4le252_t20 y1deriv_y4le252_t27
-private theorem y1deriv_y4le252_h28 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h28 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b28 y1deriv_y4le252_t28 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b20 y1deriv_y4le252_b27 (by decide +kernel) y1deriv_y4le252_h20 y1deriv_y4le252_h27
@@ -289,7 +289,7 @@ private noncomputable def y1deriv_y4le252_t29 : RestTree :=
    .bisect 5 ⟨(58691 : Int), 24999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h29 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b29 y1deriv_y4le252_t29 = true := by decide +kernel
+private theorem y1deriv_y4le252_h29 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b29 y1deriv_y4le252_t29 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b30 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t30 : RestTree :=
   .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -301,7 +301,7 @@ private noncomputable def y1deriv_y4le252_t30 : RestTree :=
    .bisect 5 ⟨(58691 : Int), 24999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h30 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b30 y1deriv_y4le252_t30 = true := by decide +kernel
+private theorem y1deriv_y4le252_h30 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b30 y1deriv_y4le252_t30 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b31 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t31 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
@@ -311,25 +311,25 @@ private noncomputable def y1deriv_y4le252_t31 : RestTree :=
    .bisect 2 ⟨(52897 : Int), 24999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h31 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b31 y1deriv_y4le252_t31 = true := by decide +kernel
+private theorem y1deriv_y4le252_h31 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b31 y1deriv_y4le252_t31 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b32 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t32 : RestTree :=
   .bisect 4 ⟨(52897 : Int), 24999⟩ y1deriv_y4le252_t30 y1deriv_y4le252_t31
-private theorem y1deriv_y4le252_h32 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h32 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b32 y1deriv_y4le252_t32 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b30 y1deriv_y4le252_b31 (by decide +kernel) y1deriv_y4le252_h30 y1deriv_y4le252_h31
 private noncomputable def y1deriv_y4le252_b33 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t33 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ y1deriv_y4le252_t29 y1deriv_y4le252_t32
-private theorem y1deriv_y4le252_h33 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h33 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b33 y1deriv_y4le252_t33 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b29 y1deriv_y4le252_b32 (by decide +kernel) y1deriv_y4le252_h29 y1deriv_y4le252_h32
 private noncomputable def y1deriv_y4le252_b34 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t34 : RestTree :=
   .bisect 3 ⟨(113 : Int), 49⟩ y1deriv_y4le252_t28 y1deriv_y4le252_t33
-private theorem y1deriv_y4le252_h34 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h34 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b34 y1deriv_y4le252_t34 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b28 y1deriv_y4le252_b33 (by decide +kernel) y1deriv_y4le252_h28 y1deriv_y4le252_h33
@@ -344,7 +344,7 @@ private noncomputable def y1deriv_y4le252_t35 : RestTree :=
    .bisect 5 ⟨(58691 : Int), 24999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h35 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b35 y1deriv_y4le252_t35 = true := by decide +kernel
+private theorem y1deriv_y4le252_h35 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b35 y1deriv_y4le252_t35 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b36 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t36 : RestTree :=
   .bisect 4 ⟨(58691 : Int), 24999⟩ (
@@ -362,11 +362,11 @@ private noncomputable def y1deriv_y4le252_t36 : RestTree :=
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h36 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b36 y1deriv_y4le252_t36 = true := by decide +kernel
+private theorem y1deriv_y4le252_h36 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b36 y1deriv_y4le252_t36 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b37 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t37 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ y1deriv_y4le252_t35 y1deriv_y4le252_t36
-private theorem y1deriv_y4le252_h37 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h37 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b37 y1deriv_y4le252_t37 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b35 y1deriv_y4le252_b36 (by decide +kernel) y1deriv_y4le252_h35 y1deriv_y4le252_h36
@@ -383,11 +383,11 @@ private noncomputable def y1deriv_y4le252_t38 : RestTree :=
     .bisect 5 ⟨(58691 : Int), 24999⟩ (
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))))
-private theorem y1deriv_y4le252_h38 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b38 y1deriv_y4le252_t38 = true := by decide +kernel
+private theorem y1deriv_y4le252_h38 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b38 y1deriv_y4le252_t38 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b39 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t39 : RestTree :=
   .bisect 3 ⟨(113 : Int), 49⟩ y1deriv_y4le252_t37 y1deriv_y4le252_t38
-private theorem y1deriv_y4le252_h39 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h39 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b39 y1deriv_y4le252_t39 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b37 y1deriv_y4le252_b38 (by decide +kernel) y1deriv_y4le252_h37 y1deriv_y4le252_h38
@@ -404,7 +404,7 @@ private noncomputable def y1deriv_y4le252_t40 : RestTree :=
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h40 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b40 y1deriv_y4le252_t40 = true := by decide +kernel
+private theorem y1deriv_y4le252_h40 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b40 y1deriv_y4le252_t40 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b41 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t41 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
@@ -418,7 +418,7 @@ private noncomputable def y1deriv_y4le252_t41 : RestTree :=
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h41 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b41 y1deriv_y4le252_t41 = true := by decide +kernel
+private theorem y1deriv_y4le252_h41 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b41 y1deriv_y4le252_t41 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b42 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t42 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
@@ -430,18 +430,18 @@ private noncomputable def y1deriv_y4le252_t42 : RestTree :=
    .bisect 3 ⟨(213 : Int), 99⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h42 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b42 y1deriv_y4le252_t42 = true := by decide +kernel
+private theorem y1deriv_y4le252_h42 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b42 y1deriv_y4le252_t42 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b43 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t43 : RestTree :=
   .bisect 2 ⟨(58691 : Int), 24999⟩ y1deriv_y4le252_t41 y1deriv_y4le252_t42
-private theorem y1deriv_y4le252_h43 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h43 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b43 y1deriv_y4le252_t43 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b41 y1deriv_y4le252_b42 (by decide +kernel) y1deriv_y4le252_h41 y1deriv_y4le252_h42
 private noncomputable def y1deriv_y4le252_b44 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t44 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ y1deriv_y4le252_t40 y1deriv_y4le252_t43
-private theorem y1deriv_y4le252_h44 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h44 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b44 y1deriv_y4le252_t44 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b40 y1deriv_y4le252_b43 (by decide +kernel) y1deriv_y4le252_h40 y1deriv_y4le252_h43
@@ -462,11 +462,11 @@ private noncomputable def y1deriv_y4le252_t45 : RestTree :=
     .bisect 5 ⟨(58691 : Int), 24999⟩ (
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))))
-private theorem y1deriv_y4le252_h45 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b45 y1deriv_y4le252_t45 = true := by decide +kernel
+private theorem y1deriv_y4le252_h45 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b45 y1deriv_y4le252_t45 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b46 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t46 : RestTree :=
   .bisect 3 ⟨(113 : Int), 49⟩ y1deriv_y4le252_t44 y1deriv_y4le252_t45
-private theorem y1deriv_y4le252_h46 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h46 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b46 y1deriv_y4le252_t46 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b44 y1deriv_y4le252_b45 (by decide +kernel) y1deriv_y4le252_h44 y1deriv_y4le252_h45
@@ -479,7 +479,7 @@ private noncomputable def y1deriv_y4le252_t47 : RestTree :=
      .disj 0 (.k2t 0 []))) (
     .disj 0 (.k2t 0 []))) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h47 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b47 y1deriv_y4le252_t47 = true := by decide +kernel
+private theorem y1deriv_y4le252_h47 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b47 y1deriv_y4le252_t47 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b48 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(15397 : Int), 6249⟩ ⟨(213 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t48 : RestTree :=
   .bisect 5 ⟨(102897 : Int), 49999⟩ (
@@ -493,7 +493,7 @@ private noncomputable def y1deriv_y4le252_t48 : RestTree :=
    .bisect 0 ⟨(26181 : Int), 9999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h48 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b48 y1deriv_y4le252_t48 = true := by decide +kernel
+private theorem y1deriv_y4le252_h48 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b48 y1deriv_y4le252_t48 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b49 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(213 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t49 : RestTree :=
   .bisect 5 ⟨(102897 : Int), 49999⟩ (
@@ -501,11 +501,11 @@ private noncomputable def y1deriv_y4le252_t49 : RestTree :=
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 []))) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h49 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b49 y1deriv_y4le252_t49 = true := by decide +kernel
+private theorem y1deriv_y4le252_h49 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b49 y1deriv_y4le252_t49 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b50 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(213 : Int), 99⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t50 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ y1deriv_y4le252_t48 y1deriv_y4le252_t49
-private theorem y1deriv_y4le252_h50 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h50 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b50 y1deriv_y4le252_t50 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b48 y1deriv_y4le252_b49 (by decide +kernel) y1deriv_y4le252_h48 y1deriv_y4le252_h49
@@ -516,18 +516,18 @@ private noncomputable def y1deriv_y4le252_t51 : RestTree :=
     .disj 0 (.quad 0 [])) (
     .disj 0 (.k2t 0 []))) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4le252_h51 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b51 y1deriv_y4le252_t51 = true := by decide +kernel
+private theorem y1deriv_y4le252_h51 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b51 y1deriv_y4le252_t51 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b52 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t52 : RestTree :=
   .bisect 3 ⟨(213 : Int), 99⟩ y1deriv_y4le252_t50 y1deriv_y4le252_t51
-private theorem y1deriv_y4le252_h52 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h52 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b52 y1deriv_y4le252_t52 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b50 y1deriv_y4le252_b51 (by decide +kernel) y1deriv_y4le252_h50 y1deriv_y4le252_h51
 private noncomputable def y1deriv_y4le252_b53 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4le252_t53 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ y1deriv_y4le252_t47 y1deriv_y4le252_t52
-private theorem y1deriv_y4le252_h53 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h53 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b53 y1deriv_y4le252_t53 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b47 y1deriv_y4le252_b52 (by decide +kernel) y1deriv_y4le252_h47 y1deriv_y4le252_h52
@@ -542,11 +542,11 @@ private noncomputable def y1deriv_y4le252_t54 : RestTree :=
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h54 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b54 y1deriv_y4le252_t54 = true := by decide +kernel
+private theorem y1deriv_y4le252_h54 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b54 y1deriv_y4le252_t54 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b55 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t55 : RestTree :=
   .bisect 5 ⟨(52897 : Int), 24999⟩ y1deriv_y4le252_t53 y1deriv_y4le252_t54
-private theorem y1deriv_y4le252_h55 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h55 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b55 y1deriv_y4le252_t55 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b53 y1deriv_y4le252_b54 (by decide +kernel) y1deriv_y4le252_h53 y1deriv_y4le252_h54
@@ -567,11 +567,11 @@ private noncomputable def y1deriv_y4le252_t56 : RestTree :=
     .bisect 3 ⟨(213 : Int), 99⟩ (
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))))
-private theorem y1deriv_y4le252_h56 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b56 y1deriv_y4le252_t56 = true := by decide +kernel
+private theorem y1deriv_y4le252_h56 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b56 y1deriv_y4le252_t56 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b57 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(113 : Int), 49⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t57 : RestTree :=
   .bisect 1 ⟨(52897 : Int), 24999⟩ y1deriv_y4le252_t55 y1deriv_y4le252_t56
-private theorem y1deriv_y4le252_h57 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h57 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b57 y1deriv_y4le252_t57 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b55 y1deriv_y4le252_b56 (by decide +kernel) y1deriv_y4le252_h55 y1deriv_y4le252_h56
@@ -592,11 +592,11 @@ private noncomputable def y1deriv_y4le252_t58 : RestTree :=
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
      .disj 0 (.quad 0 [])) (
      .disj 0 (.k2t 0 []))))
-private theorem y1deriv_y4le252_h58 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b58 y1deriv_y4le252_t58 = true := by decide +kernel
+private theorem y1deriv_y4le252_h58 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b58 y1deriv_y4le252_t58 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b59 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4le252_t59 : RestTree :=
   .bisect 3 ⟨(113 : Int), 49⟩ y1deriv_y4le252_t57 y1deriv_y4le252_t58
-private theorem y1deriv_y4le252_h59 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h59 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b59 y1deriv_y4le252_t59 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b57 y1deriv_y4le252_b58 (by decide +kernel) y1deriv_y4le252_h57 y1deriv_y4le252_h58
@@ -617,7 +617,7 @@ private noncomputable def y1deriv_y4le252_t60 : RestTree :=
     .bisect 3 ⟨(213 : Int), 99⟩ (
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))))
-private theorem y1deriv_y4le252_h60 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b60 y1deriv_y4le252_t60 = true := by decide +kernel
+private theorem y1deriv_y4le252_h60 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b60 y1deriv_y4le252_t60 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b61 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(113 : Int), 49⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t61 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
@@ -629,11 +629,11 @@ private noncomputable def y1deriv_y4le252_t61 : RestTree :=
    .bisect 0 ⟨(12927 : Int), 4999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4le252_h61 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b61 y1deriv_y4le252_t61 = true := by decide +kernel
+private theorem y1deriv_y4le252_h61 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b61 y1deriv_y4le252_t61 = true := by decide +kernel
 private noncomputable def y1deriv_y4le252_b62 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4le252_t62 : RestTree :=
   .bisect 3 ⟨(113 : Int), 49⟩ y1deriv_y4le252_t60 y1deriv_y4le252_t61
-private theorem y1deriv_y4le252_h62 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4le252_h62 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
     y1deriv_y4le252_b62 y1deriv_y4le252_t62 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4le252_b60 y1deriv_y4le252_b61 (by decide +kernel) y1deriv_y4le252_h60 y1deriv_y4le252_h61
@@ -657,15 +657,15 @@ private noncomputable def y1deriv_y4le252_t63 : RestTree :=
    .bisect 0 ⟨(12927 : Int), 4999⟩ (
     .disj 0 (.k2t 0 [])) (
     .corner .rad2Gt2))
-private theorem y1deriv_y4le252_h63 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b63 y1deriv_y4le252_t63 = true := by decide +kernel
+private theorem y1deriv_y4le252_h63 : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b63 y1deriv_y4le252_t63 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `y1deriv_y4le252_box`. -/
-@[expose] noncomputable def y1deriv_y4le252_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+@[expose] noncomputable def y1derivY4le252Box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `y1deriv_y4le252_tree`. -/
-noncomputable def y1deriv_y4le252_tree : RestTree :=
+noncomputable def y1derivY4le252Tree : RestTree :=
   .v4Split y1deriv_y4le252_t17 y1deriv_y4le252_t34 y1deriv_y4le252_t39 y1deriv_y4le252_t46
     y1deriv_y4le252_t59 y1deriv_y4le252_t62 y1deriv_y4le252_t63
-theorem y1deriv_y4le252_ok : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
-    y1deriv_y4le252_box y1deriv_y4le252_tree = true :=
+theorem y1deriv_y4le252_ok : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
+    y1derivY4le252Box y1derivY4le252Tree = true :=
 
   checkRestTreeAnalytic56_v4Split_eq y1deriv_y4le252_b17 y1deriv_y4le252_b34 y1deriv_y4le252_b39 y1deriv_y4le252_b46 y1deriv_y4le252_b59 y1deriv_y4le252_b62 y1deriv_y4le252_b63 (by decide +kernel) y1deriv_y4le252_h17 y1deriv_y4le252_h34 y1deriv_y4le252_h39 y1deriv_y4le252_h46 y1deriv_y4le252_h59 y1deriv_y4le252_h62 y1deriv_y4le252_h63
 
@@ -681,13 +681,13 @@ private noncomputable def y1deriv_y4ge252_t0 : RestTree :=
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4ge252_h0 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b0 y1deriv_y4ge252_t0 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h0 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b0 y1deriv_y4ge252_t0 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b1 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4ge252_t1 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ (
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.quad 0 []))
-private theorem y1deriv_y4ge252_h1 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b1 y1deriv_y4ge252_t1 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h1 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b1 y1deriv_y4ge252_t1 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b2 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4ge252_t2 : RestTree :=
   .bisect 3 ⟨(88042251 : Int), 31999999⟩ (
@@ -700,7 +700,7 @@ private noncomputable def y1deriv_y4ge252_t2 : RestTree :=
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4ge252_h2 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b2 y1deriv_y4ge252_t2 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h2 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b2 y1deriv_y4ge252_t2 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b3 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(88042251 : Int), 31999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4ge252_t3 : RestTree :=
   .v4Split (
@@ -711,7 +711,7 @@ private noncomputable def y1deriv_y4ge252_t3 : RestTree :=
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4ge252_h3 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b3 y1deriv_y4ge252_t3 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h3 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b3 y1deriv_y4ge252_t3 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b4 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(88042251 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4ge252_t4 : RestTree :=
   .v4Split (
@@ -722,25 +722,25 @@ private noncomputable def y1deriv_y4ge252_t4 : RestTree :=
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 [])) (
    .disj 0 (.k2t 0 []))
-private theorem y1deriv_y4ge252_h4 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b4 y1deriv_y4ge252_t4 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h4 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b4 y1deriv_y4ge252_t4 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b5 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4ge252_t5 : RestTree :=
   .bisect 3 ⟨(88042251 : Int), 31999999⟩ y1deriv_y4ge252_t3 y1deriv_y4ge252_t4
-private theorem y1deriv_y4ge252_h5 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4ge252_h5 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4
     y1deriv_y4ge252_b5 y1deriv_y4ge252_t5 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4ge252_b3 y1deriv_y4ge252_b4 (by decide +kernel) y1deriv_y4ge252_h3 y1deriv_y4ge252_h4
 private noncomputable def y1deriv_y4ge252_b6 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4ge252_t6 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ y1deriv_y4ge252_t2 y1deriv_y4ge252_t5
-private theorem y1deriv_y4ge252_h6 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4ge252_h6 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4
     y1deriv_y4ge252_b6 y1deriv_y4ge252_t6 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4ge252_b2 y1deriv_y4ge252_b5 (by decide +kernel) y1deriv_y4ge252_h2 y1deriv_y4ge252_h5
 private noncomputable def y1deriv_y4ge252_b7 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4ge252_t7 : RestTree :=
   .bisect 3 ⟨(42787417 : Int), 15999999⟩ y1deriv_y4ge252_t1 y1deriv_y4ge252_t6
-private theorem y1deriv_y4ge252_h7 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4ge252_h7 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4
     y1deriv_y4ge252_b7 y1deriv_y4ge252_t7 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4ge252_b1 y1deriv_y4ge252_b6 (by decide +kernel) y1deriv_y4ge252_h1 y1deriv_y4ge252_h6
@@ -757,7 +757,7 @@ private noncomputable def y1deriv_y4ge252_t8 : RestTree :=
        .disj 0 (.quad 0 [])) (
        .disj 0 (.k2t 0 [])))) (
      .disj 0 (.quad 0 []))))
-private theorem y1deriv_y4ge252_h8 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b8 y1deriv_y4ge252_t8 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h8 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b8 y1deriv_y4ge252_t8 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b9 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4ge252_t9 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ (
@@ -765,7 +765,7 @@ private noncomputable def y1deriv_y4ge252_t9 : RestTree :=
    .bisect 3 ⟨(42787417 : Int), 15999999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4ge252_h9 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b9 y1deriv_y4ge252_t9 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h9 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b9 y1deriv_y4ge252_t9 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b10 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4ge252_t10 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ (
@@ -773,7 +773,7 @@ private noncomputable def y1deriv_y4ge252_t10 : RestTree :=
    .bisect 3 ⟨(42787417 : Int), 15999999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.quad 0 [])))
-private theorem y1deriv_y4ge252_h10 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b10 y1deriv_y4ge252_t10 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h10 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b10 y1deriv_y4ge252_t10 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b11 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 private noncomputable def y1deriv_y4ge252_t11 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ (
@@ -781,27 +781,27 @@ private noncomputable def y1deriv_y4ge252_t11 : RestTree :=
    .bisect 3 ⟨(42787417 : Int), 15999999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.quad 0 [])))
-private theorem y1deriv_y4ge252_h11 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b11 y1deriv_y4ge252_t11 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h11 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b11 y1deriv_y4ge252_t11 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b12 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4ge252_t12 : RestTree :=
   .disj 0 (.k2t 0 [])
-private theorem y1deriv_y4ge252_h12 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b12 y1deriv_y4ge252_t12 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h12 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b12 y1deriv_y4ge252_t12 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b13 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4ge252_t13 : RestTree :=
   .disj 0 (.k2t 0 [])
-private theorem y1deriv_y4ge252_h13 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b13 y1deriv_y4ge252_t13 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h13 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b13 y1deriv_y4ge252_t13 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b14 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4ge252_t14 : RestTree :=
   .v4Split y1deriv_y4ge252_t7 y1deriv_y4ge252_t8 y1deriv_y4ge252_t9 y1deriv_y4ge252_t10
     y1deriv_y4ge252_t11 y1deriv_y4ge252_t12 y1deriv_y4ge252_t13
-private theorem y1deriv_y4ge252_h14 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4ge252_h14 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4
     y1deriv_y4ge252_b14 y1deriv_y4ge252_t14 = true :=
 
   checkRestTreeAnalytic56_v4Split_eq y1deriv_y4ge252_b7 y1deriv_y4ge252_b8 y1deriv_y4ge252_b9 y1deriv_y4ge252_b10 y1deriv_y4ge252_b11 y1deriv_y4ge252_b12 y1deriv_y4ge252_b13 (by decide +kernel) y1deriv_y4ge252_h7 y1deriv_y4ge252_h8 y1deriv_y4ge252_h9 y1deriv_y4ge252_h10 y1deriv_y4ge252_h11 y1deriv_y4ge252_h12 y1deriv_y4ge252_h13
 private noncomputable def y1deriv_y4ge252_b15 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4ge252_t15 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ y1deriv_y4ge252_t0 y1deriv_y4ge252_t14
-private theorem y1deriv_y4ge252_h15 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4ge252_h15 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4
     y1deriv_y4ge252_b15 y1deriv_y4ge252_t15 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4ge252_b0 y1deriv_y4ge252_b14 (by decide +kernel) y1deriv_y4ge252_h0 y1deriv_y4ge252_h14
@@ -816,7 +816,7 @@ private noncomputable def y1deriv_y4ge252_t16 : RestTree :=
    .bisect 5 ⟨(58691 : Int), 24999⟩ (
     .disj 0 (.quad 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4ge252_h16 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b16 y1deriv_y4ge252_t16 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h16 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b16 y1deriv_y4ge252_t16 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b17 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4ge252_t17 : RestTree :=
   .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -834,7 +834,7 @@ private noncomputable def y1deriv_y4ge252_t17 : RestTree :=
      .disj 0 (.k2t 0 [])) (
      .disj 0 (.k2t 0 []))) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4ge252_h17 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b17 y1deriv_y4ge252_t17 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h17 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b17 y1deriv_y4ge252_t17 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b18 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4ge252_t18 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
@@ -846,18 +846,18 @@ private noncomputable def y1deriv_y4ge252_t18 : RestTree :=
    .bisect 2 ⟨(52897 : Int), 24999⟩ (
     .disj 0 (.k2t 0 [])) (
     .disj 0 (.k2t 0 [])))
-private theorem y1deriv_y4ge252_h18 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b18 y1deriv_y4ge252_t18 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h18 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b18 y1deriv_y4ge252_t18 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b19 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4ge252_t19 : RestTree :=
   .bisect 4 ⟨(52897 : Int), 24999⟩ y1deriv_y4ge252_t17 y1deriv_y4ge252_t18
-private theorem y1deriv_y4ge252_h19 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4ge252_h19 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4
     y1deriv_y4ge252_b19 y1deriv_y4ge252_t19 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4ge252_b17 y1deriv_y4ge252_b18 (by decide +kernel) y1deriv_y4ge252_h17 y1deriv_y4ge252_h18
 private noncomputable def y1deriv_y4ge252_b20 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4ge252_t20 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ y1deriv_y4ge252_t16 y1deriv_y4ge252_t19
-private theorem y1deriv_y4ge252_h20 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4
+private theorem y1deriv_y4ge252_h20 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4
     y1deriv_y4ge252_b20 y1deriv_y4ge252_t20 = true :=
 
   checkRestTreeAnalytic56_bisect_eq y1deriv_y4ge252_b16 y1deriv_y4ge252_b19 (by decide +kernel) y1deriv_y4ge252_h16 y1deriv_y4ge252_h19
@@ -878,7 +878,7 @@ private noncomputable def y1deriv_y4ge252_t21 : RestTree :=
     .bisect 5 ⟨(58691 : Int), 24999⟩ (
      .disj 0 (.k2t 0 [])) (
      .corner .rad2Gt2)))
-private theorem y1deriv_y4ge252_h21 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b21 y1deriv_y4ge252_t21 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h21 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b21 y1deriv_y4ge252_t21 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b22 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4ge252_t22 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ (
@@ -896,7 +896,7 @@ private noncomputable def y1deriv_y4ge252_t22 : RestTree :=
     .bisect 5 ⟨(58691 : Int), 24999⟩ (
      .disj 0 (.quad 0 [])) (
      .corner .rad2Gt2)))
-private theorem y1deriv_y4ge252_h22 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b22 y1deriv_y4ge252_t22 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h22 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b22 y1deriv_y4ge252_t22 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b23 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def y1deriv_y4ge252_t23 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ (
@@ -920,7 +920,7 @@ private noncomputable def y1deriv_y4ge252_t23 : RestTree :=
       .disj 0 (.k2t 0 [])) (
       .corner .rad2Gt2)) (
      .corner .rad2Gt2)))
-private theorem y1deriv_y4ge252_h23 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b23 y1deriv_y4ge252_t23 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h23 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b23 y1deriv_y4ge252_t23 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b24 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4ge252_t24 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ (
@@ -928,19 +928,19 @@ private noncomputable def y1deriv_y4ge252_t24 : RestTree :=
     .disj 0 (.k2t 0 [])) (
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
-private theorem y1deriv_y4ge252_h24 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b24 y1deriv_y4ge252_t24 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h24 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b24 y1deriv_y4ge252_t24 = true := by decide +kernel
 private noncomputable def y1deriv_y4ge252_b25 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def y1deriv_y4ge252_t25 : RestTree :=
   .corner .rad2Gt2
-private theorem y1deriv_y4ge252_h25 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b25 y1deriv_y4ge252_t25 = true := by decide +kernel
+private theorem y1deriv_y4ge252_h25 : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b25 y1deriv_y4ge252_t25 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `y1deriv_y4ge252_box`. -/
-@[expose] noncomputable def y1deriv_y4ge252_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+@[expose] noncomputable def y1derivY4ge252Box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Interval proof tree for the residual inequality for upstream entry `y1deriv_y4ge252_tree`. -/
-noncomputable def y1deriv_y4ge252_tree : RestTree :=
+noncomputable def y1derivY4ge252Tree : RestTree :=
   .v4Split y1deriv_y4ge252_t15 y1deriv_y4ge252_t20 y1deriv_y4ge252_t21 y1deriv_y4ge252_t22
     y1deriv_y4ge252_t23 y1deriv_y4ge252_t24 y1deriv_y4ge252_t25
-theorem y1deriv_y4ge252_ok : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4
-    y1deriv_y4ge252_box y1deriv_y4ge252_tree = true :=
+theorem y1deriv_y4ge252_ok : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4
+    y1derivY4ge252Box y1derivY4ge252Tree = true :=
 
   checkRestTreeAnalytic56_v4Split_eq y1deriv_y4ge252_b15 y1deriv_y4ge252_b20 y1deriv_y4ge252_b21 y1deriv_y4ge252_b22 y1deriv_y4ge252_b23 y1deriv_y4ge252_b24 y1deriv_y4ge252_b25 (by decide +kernel) y1deriv_y4ge252_h15 y1deriv_y4ge252_h20 y1deriv_y4ge252_h21 y1deriv_y4ge252_h22 y1deriv_y4ge252_h23 y1deriv_y4ge252_h24 y1deriv_y4ge252_h25
 
@@ -955,7 +955,7 @@ private noncomputable def m54_out_s1_t0 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(3540991520129 : Int), 249999999999⟩, ⟨(566558643221 : Int), 39999999999⟩, ⟨(1508150093613 : Int), 124999999999⟩, ⟨(15989584145591 : Int), 999999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(2966420655269 : Int), 199999999999⟩, ⟨(7416051638177 : Int), 499999999999⟩, ⟨(3205337054389 : Int), 249999999999⟩, ⟨(8300536203837 : Int), 499999999999⟩]))) (
    .leaf 0 (.k2t 0 [⟨(7584414673279 : Int), 499999999999⟩, ⟨(15168829346567 : Int), 999999999999⟩, ⟨(6303168069023 : Int), 499999999999⟩, ⟨(8678523155827 : Int), 499999999999⟩]))
-private theorem m54_out_s1_h0 : checkFhbM0TreeAnalytic56 m54_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b0 m54_out_s1_t0 = true := by decide +kernel
+private theorem m54_out_s1_h0 : checkFhbM0TreeAnalytic56 m54OutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b0 m54_out_s1_t0 = true := by decide +kernel
 private noncomputable def m54_out_s1_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def m54_out_s1_t1 : FhbM0Tree :=
   .bisect 2 ⟨(52897 : Int), 24999⟩ (
@@ -965,18 +965,18 @@ private noncomputable def m54_out_s1_t1 : FhbM0Tree :=
    .bisect 5 ⟨(52897 : Int), 24999⟩ (
     .leaf 0 (.k2t 0 [⟨(3923592256327 : Int), 249999999999⟩, ⟨(15694369025317 : Int), 999999999999⟩, ⟨(13272321444591 : Int), 999999999999⟩, ⟨(17789657716687 : Int), 999999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(4089316703577 : Int), 249999999999⟩, ⟨(16357266814317 : Int), 999999999999⟩, ⟨(279321073567 : Int), 19999999999⟩, ⟨(18440978822251 : Int), 999999999999⟩])))
-private theorem m54_out_s1_h1 : checkFhbM0TreeAnalytic56 m54_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b1 m54_out_s1_t1 = true := by decide +kernel
+private theorem m54_out_s1_h1 : checkFhbM0TreeAnalytic56 m54OutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b1 m54_out_s1_t1 = true := by decide +kernel
 private noncomputable def m54_out_s1_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def m54_out_s1_t2 : FhbM0Tree :=
   .z2Split .p24 (
    .leaf 0 (.k2t 0 [⟨(8178464086723 : Int), 499999999999⟩, ⟨(3271385634691 : Int), 199999999999⟩, ⟨(6939810424399 : Int), 499999999999⟩, ⟨(18505521436493 : Int), 999999999999⟩])) (
    .leaf 0 (.k2t 0 [⟨(131897231257 : Int), 7812499999⟩, ⟨(3376569120181 : Int), 199999999999⟩, ⟨(14432765637757 : Int), 999999999999⟩, ⟨(19019890304977 : Int), 999999999999⟩])) (
    .leaf 0 (.k2t 0 [⟨(17415009975463 : Int), 999999999999⟩, ⟨(1088438123467 : Int), 62499999999⟩, ⟨(7483252147689 : Int), 499999999999⟩, ⟨(1222460527973 : Int), 62499999999⟩]))
-private theorem m54_out_s1_h2 : checkFhbM0TreeAnalytic56 m54_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b2 m54_out_s1_t2 = true := by decide +kernel
+private theorem m54_out_s1_h2 : checkFhbM0TreeAnalytic56 m54OutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b2 m54_out_s1_t2 = true := by decide +kernel
 private noncomputable def m54_out_s1_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 private noncomputable def m54_out_s1_t3 : FhbM0Tree :=
   .z2Split .p24 m54_out_s1_t0 m54_out_s1_t1 m54_out_s1_t2
-private theorem m54_out_s1_h3 : checkFhbM0TreeAnalytic56 m54_out_s1_dags true (some ⟨(6627 : Int),
+private theorem m54_out_s1_h3 : checkFhbM0TreeAnalytic56 m54OutS1Dags true (some ⟨(6627 : Int),
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b3 m54_out_s1_t3 = true :=
 
   checkFhbM0TreeAnalytic56_z2Split_eq m54_out_s1_b0 m54_out_s1_b1 m54_out_s1_b2 (by decide +kernel) m54_out_s1_h0 m54_out_s1_h1 m54_out_s1_h2
@@ -999,7 +999,7 @@ private noncomputable def m54_out_s1_t4 : FhbM0Tree :=
     .bisect 2 ⟨(58691 : Int), 24999⟩ (
      .leaf 0 (.k2t 0 [⟨(1114003024341 : Int), 62499999999⟩, ⟨(3564809677893 : Int), 199999999999⟩, ⟨(15026818304703 : Int), 999999999999⟩, ⟨(809531354419 : Int), 39999999999⟩])) (
      .rad2Gt2)))
-private theorem m54_out_s1_h4 : checkFhbM0TreeAnalytic56 m54_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b4 m54_out_s1_t4 = true := by decide +kernel
+private theorem m54_out_s1_h4 : checkFhbM0TreeAnalytic56 m54OutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b4 m54_out_s1_t4 = true := by decide +kernel
 private noncomputable def m54_out_s1_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 private noncomputable def m54_out_s1_t5 : FhbM0Tree :=
   .z2Split .p24 (
@@ -1011,15 +1011,15 @@ private noncomputable def m54_out_s1_t5 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(17740788920429 : Int), 999999999999⟩, ⟨(8870394460219 : Int), 499999999999⟩, ⟨(3763280536753 : Int), 249999999999⟩, ⟨(10035869377711 : Int), 499999999999⟩])) (
     .leaf 0 (.k2t 0 [⟨(18429429439283 : Int), 999999999999⟩, ⟨(4607357359823 : Int), 249999999999⟩, ⟨(3931002585951 : Int), 249999999999⟩, ⟨(20785649800363 : Int), 999999999999⟩]))) (
    .rad2Gt2)
-private theorem m54_out_s1_h5 : checkFhbM0TreeAnalytic56 m54_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b5 m54_out_s1_t5 = true := by decide +kernel
+private theorem m54_out_s1_h5 : checkFhbM0TreeAnalytic56 m54OutS1Dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b5 m54_out_s1_t5 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `m54_out_s1_box`. -/
-@[expose] noncomputable def m54_out_s1_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+@[expose] noncomputable def m54OutS1Box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_out_s1_tree`. -/
-noncomputable def m54_out_s1_tree : FhbM0Tree :=
+noncomputable def m54OutS1Tree : FhbM0Tree :=
   .z2Split .p15 m54_out_s1_t3 m54_out_s1_t4 m54_out_s1_t5
-theorem m54_out_s1_ok : checkFhbM0TreeAnalytic56 m54_out_s1_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_box m54_out_s1_tree = true :=
+theorem m54_out_s1_ok : checkFhbM0TreeAnalytic56 m54OutS1Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .z2_15_24 m54OutS1Box m54OutS1Tree = true :=
 
   checkFhbM0TreeAnalytic56_z2Split_eq m54_out_s1_b3 m54_out_s1_b4 m54_out_s1_b5 (by decide +kernel) m54_out_s1_h3 m54_out_s1_h4 m54_out_s1_h5
 
-end Kepler.Nli.RestCompact.Shards.FhbM0_S00
+end Kepler.Nli.RestCompact.Shards.FhbM0S00

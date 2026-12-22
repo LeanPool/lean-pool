@@ -67,7 +67,7 @@ theorem y4pFan_hi {V : Set V3} (hlpfan : LpFan V (ESTD V))
   have hpack : Packing V := hlpfan.2.2.2.2
   have hh0 : (2 : ℝ) * h0 = 2.52 := by change (2 : ℝ) * 1.26 = 2.52; norm_num
   -- the gate at (y4' d, y9 d, y6 d, y4' (f d), y5 d, y8 d)
-  have hst : Kepler.Assembly.lpIneqStatement_122 := hlpineq "3287695934" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement122 := hlpineq "3287695934" (by decide)
   have hle4 : y4pFan V (ESTD V) d ≤ 4 * h0 := y4pFan_le_4h0 hfan hsub hd
   have h9lo : (2 : ℝ) ≤ y9Fan V (ESTD V) d := y9_lo hfan hpack hd
   have h6lo : (2 : ℝ) ≤ y6Fan d := y6_lo hfan hpack hd
@@ -160,11 +160,11 @@ of `taum` (`unfold taum solY lnazim; ring`).  Debt D1 (explicit premise). -/
 theorem tauqCrossSplitOf {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     {v w : V3} (hd : (v, w) ∈ dart1OfFan V E)
     (h4 : ((hypermapOfFanTl V E hfan).face (v, w)).ncard = 4)
-    (htauq_d : tauVEF_p2 V E ((hypermapOfFanTl V E hfan).face (v, w)) =
+    (htauq_d : tauVEFP2 V E ((hypermapOfFanTl V E hfan).face (v, w)) =
       tauq (y1Fan (v, w)) (y2Fan (v, w)) (y3Fan V E (v, w)) (y4pFan V E (v, w))
         (y5Fan V E (v, w)) (y6Fan (v, w)) (y7Fan V E (v, w)) (y8Fan V E (v, w))
         (y9Fan V E (v, w)))
-    (htauq_f : tauVEF_p2 V E ((hypermapOfFanTl V E hfan).face (v, w)) =
+    (htauq_f : tauVEFP2 V E ((hypermapOfFanTl V E hfan).face (v, w)) =
       tauq (y1Fan (fFanPairExt 0 V E (v, w))) (y2Fan (fFanPairExt 0 V E (v, w)))
         (y3Fan V E (fFanPairExt 0 V E (v, w))) (y4pFan V E (fFanPairExt 0 V E (v, w)))
         (y5Fan V E (fFanPairExt 0 V E (v, w))) (y6Fan (fFanPairExt 0 V E (v, w)))
@@ -214,16 +214,16 @@ theorem tauqCrossSplitOf {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
 for `ineq119`, CONDITIONAL on the debt-D1 geometric identities `hsplit`
 (`dart4_azim_cross_split`) and `htauq_{d,f}` (`dart4_tauVEF_eq_tauq`). -/
 theorem ineq119TauVEF {V : Set V3} (hlpfan : LpFan V (ESTD V))
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : Kepler.Text.lp_main_estimate)
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : Kepler.Text.lpMainEstimate)
     {v w : V3} (hd : (v, w) ∈ dart1OfFan V (ESTD V))
     (h4 : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)).ncard = 4)
     (hb5 : y5Fan V (ESTD V) (v, w) ≤ 2.52) (hb6 : y6Fan (v, w) ≤ 2.52)
     (hb8 : y8Fan V (ESTD V) (v, w) ≤ 2.52) (hb9 : y9Fan V (ESTD V) (v, w) ≤ 2.52)
-    (htauq : tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)) =
+    (htauq : tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)) =
       tauq (y1Fan (v, w)) (y2Fan (v, w)) (y3Fan V (ESTD V) (v, w))
         (y4pFan V (ESTD V) (v, w)) (y5Fan V (ESTD V) (v, w)) (y6Fan (v, w))
         (y7Fan V (ESTD V) (v, w)) (y8Fan V (ESTD V) (v, w)) (y9Fan V (ESTD V) (v, w)))
-    (htauq_f : tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)) =
+    (htauq_f : tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)) =
       tauq (y1Fan (fFanPairExt 0 V (ESTD V) (v, w)))
         (y2Fan (fFanPairExt 0 V (ESTD V) (v, w)))
         (y3Fan V (ESTD V) (fFanPairExt 0 V (ESTD V) (v, w)))
@@ -240,7 +240,7 @@ theorem ineq119TauVEF {V : Set V3} (hlpfan : LpFan V (ESTD V))
         + dihY (y1Fan (v, w)) (y2Fan (v, w)) (y7Fan V (ESTD V) (v, w))
           (y9Fan V (ESTD V) (v, w)) (y4pFan V (ESTD V) (fFanPairExt 0 V (ESTD V) (v, w)))
           (y6Fan (v, w))) :
-    tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w))
+    tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w))
       - 0.453 * azimDart V (ESTD V) (v, w) + 0.777 ≥ 0 := by
   let _ := hb5
   let _ := hb6
@@ -366,7 +366,7 @@ theorem ineq119TauVEF {V : Set V3} (hlpfan : LpFan V (ESTD V))
   · push Not at hc301
     -- branch c <= 3.01: side row 098 twice
     have hside := (hlpineq "3862621143 side" (by decide) :
-      Kepler.Assembly.lpIneqStatement_098)
+      Kepler.Assembly.lpIneqStatement098)
     have hbox5 : (2 * h0 : ℝ) ≤ c ∧ c ≤ 3.01 :=
       ⟨by linarith [hcge, hh0], hc301.le⟩
     have h1s := hside (y1Fan (v, w)) (y3Fan V (ESTD V) (v, w))
@@ -382,16 +382,16 @@ theorem ineq119TauVEF {V : Set V3} (hlpfan : LpFan V (ESTD V))
 /-- HOL `ineq120_tauVEF` (`lp_ineqs_quads.vhl:169`): the 4-dart quad inequality
 for `ineq120`, CONDITIONAL on `htauq_d` (`dart4_tauVEF_eq_tauq`, debt D1). -/
 theorem ineq120TauVEF {V : Set V3} (hlpfan : LpFan V (ESTD V))
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : Kepler.Text.lp_main_estimate)
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : Kepler.Text.lpMainEstimate)
     {v w : V3} (hd : (v, w) ∈ dart1OfFan V (ESTD V))
     (h4 : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)).ncard = 4)
     (hb5 : y5Fan V (ESTD V) (v, w) ≤ 2.52) (hb6 : y6Fan (v, w) ≤ 2.52)
     (hb8 : y8Fan V (ESTD V) (v, w) ≤ 2.52) (hb9 : y9Fan V (ESTD V) (v, w) ≤ 2.52)
-    (htauq : tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)) =
+    (htauq : tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)) =
       tauq (y1Fan (v, w)) (y2Fan (v, w)) (y3Fan V (ESTD V) (v, w))
         (y4pFan V (ESTD V) (v, w)) (y5Fan V (ESTD V) (v, w)) (y6Fan (v, w))
         (y7Fan V (ESTD V) (v, w)) (y8Fan V (ESTD V) (v, w)) (y9Fan V (ESTD V) (v, w))) :
-    tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w))
+    tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w))
       + 0.7573 * azimDart V (ESTD V) (v, w) - 1.433 ≥ 0 := by
   have hfan : FAN 0 V (ESTD V) := hlpfan.1
   have hfs : FullySurrounded V (ESTD V) := hlpfan.2.1
@@ -470,10 +470,10 @@ identities kept as EXPLICIT premises (`htauq`/`htauq_f`/`hsplit`) — decision A
 (`dartStd4Box`, V1 guard) plus the explicit debt-D1 geo interface.
 This theorem does NOT claim D1 closed. -/
 theorem mSatRX_ineq119_supply (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : Kepler.Text.lp_main_estimate)
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : Kepler.Text.lpMainEstimate)
     {i : Nat} (hi : i ∈ famIndicesX ctx.gdata (.inl .ineq119))
     (hbox : dartStd4Box ctx.gdata ctx.P i)
-    (htauq : tauVEF_p2 ctx.V ctx.E
+    (htauq : tauVEFP2 ctx.V ctx.E
         ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 4 i)))
       = tauq (y1Fan (ctx.g (dk ctx.gdata 4 i)))
           (y2Fan (ctx.g (dk ctx.gdata 4 i)))
@@ -484,7 +484,7 @@ theorem mSatRX_ineq119_supply (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
           (y7Fan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)))
           (y8Fan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)))
           (y9Fan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i))))
-    (htauq_f : tauVEF_p2 ctx.V ctx.E
+    (htauq_f : tauVEFP2 ctx.V ctx.E
         ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 4 i)))
       = tauq (y1Fan (fFanPairExt 0 ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i))))
           (y2Fan (fFanPairExt 0 ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i))))
@@ -524,9 +524,9 @@ theorem mSatRX_ineq119_supply (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
   obtain ⟨hb5, hb6, hb8, hb9⟩ := hb
   have hq := ineq119TauVEF (V := V) hlpfan hlpineq hmain
     (v := d.1) (w := d.2) hd1 h4 hb5 hb6 hb8 hb9 htauq htauq_f hsplit
-  have h0206 : (0.206 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
+  have h0206 : (0.206 : ℝ) ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
     ineq_tau4_tauVEF_std V hlpfan hmain.1 d ⟨mem_dartsTl hd1, h4⟩
-  have htau_nn : 0 ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
+  have htau_nn : 0 ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
     le_trans (by norm_num) h0206
   exact mSatRX_ineq119_of_quad
     ⟨V, ESTD V, hfan, L, hL, hnodes, g, h, hlpfan, hgBij, hcomm, hbijH, hgdec, hiff⟩
@@ -535,10 +535,10 @@ theorem mSatRX_ineq119_supply (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
 /-- E2: `ineq120` model-row supply (same `dartStd4Box` guard; debt-D1
 `htauq` only, `hsplit` is not needed by `ineq120`).  Does NOT claim D1 closed. -/
 theorem mSatRX_ineq120_supply (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : Kepler.Text.lp_main_estimate)
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : Kepler.Text.lpMainEstimate)
     {i : Nat} (hi : i ∈ famIndicesX ctx.gdata (.inl .ineq120))
     (hbox : dartStd4Box ctx.gdata ctx.P i)
-    (htauq : tauVEF_p2 ctx.V ctx.E
+    (htauq : tauVEFP2 ctx.V ctx.E
         ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 4 i)))
       = tauq (y1Fan (ctx.g (dk ctx.gdata 4 i)))
           (y2Fan (ctx.g (dk ctx.gdata 4 i)))
@@ -565,9 +565,9 @@ theorem mSatRX_ineq120_supply (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
   obtain ⟨hb5, hb6, hb8, hb9⟩ := hb
   have hq := ineq120TauVEF (V := V) hlpfan hlpineq hmain
     (v := d.1) (w := d.2) hd1 h4 hb5 hb6 hb8 hb9 htauq
-  have h0206 : (0.206 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
+  have h0206 : (0.206 : ℝ) ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
     ineq_tau4_tauVEF_std V hlpfan hmain.1 d ⟨mem_dartsTl hd1, h4⟩
-  have htau_nn : 0 ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
+  have htau_nn : 0 ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
     le_trans (by norm_num) h0206
   exact mSatRX_ineq120_of_quad
     ⟨V, ESTD V, hfan, L, hL, hnodes, g, h, hlpfan, hgBij, hcomm, hbijH, hgdec, hiff⟩
@@ -579,7 +579,7 @@ the HOL guard's four upper bounds are subsumed by `Packing` via
 `yk6_local_std` on this route).  Consumes the landed M25 bridge
 `mSatRX_ineq118_of_diag3` with `hnonedge` discharged by `quad_diags_imp`. -/
 theorem mSatRX_ineq118_supply (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
-    (hmain : Kepler.Text.lp_main_estimate) {i : Nat}
+    (hmain : Kepler.Text.lpMainEstimate) {i : Nat}
     (hi : i ∈ famIndicesX ctx.gdata .ineq118)
     (hy4 : (3 : ℝ) ≤ y4pFan ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)))
     (hy4f : (3 : ℝ) ≤ y4pFan ctx.V ctx.E
@@ -704,7 +704,7 @@ private theorem fFanPairExt_apply_invFun {V : Set V3} {E : Set (Set V3)} (hfan :
 theorem dart3_tauVEF_eq_taum {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hfs : FullySurrounded V E) (hsub : V ⊆ ballAnnulus)
     {d : V3 × V3} (hd3 : d ∈ dartsK 3 (hypermapOfFanTl V E hfan)) :
-    tauVEF_p2 V E ((hypermapOfFanTl V E hfan).face d) =
+    tauVEFP2 V E ((hypermapOfFanTl V E hfan).face d) =
       taum (y1Fan d) (y2Fan d) (y3Fan V E d) (y4pFan V E d) (y5Fan V E d) (y6Fan d) := by
   rcases d with ⟨v, w⟩
   rw [y4p_eq_y4 hfan hd3]
@@ -719,10 +719,10 @@ theorem dart3_tauVEF_eq_taum {V : Set V3} {E : Set (Set V3)}
   have hv2 := yk_norm_v hsub (yk_in_dart_inV hfan hwu).1
   have hv3 := yk_norm_v hsub (yk_in_dart_inV hfan huv).1
   obtain ⟨h1, h2, h3, -, -, -⟩ := ys_eq hfan hd1
-  unfold tauVEF_p2
+  unfold tauVEFP2
   rw [setSum, dite_eq_left hfin, htoF, hd3.2, Finset.sum_insert (by simp [hne12, hne13]),
       Finset.sum_insert (by simp [hne23]), Finset.sum_singleton, ha1, ha2, ha3]
-  unfold hDart_p2
+  unfold hDartP2
   rw [← ly_eq_lmfun_clean hv1, ← ly_eq_lmfun_clean hv2, ← ly_eq_lmfun_clean hv3,
       ← h1, ← h2, ← h3]
   unfold taum solY lnazim
@@ -869,7 +869,7 @@ theorem dart4_tauVEF_eq_tauq {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hfs : FullySurrounded V E) (hsub : V ⊆ ballAnnulus)
     {d : V3 × V3} (hd : d ∈ dart1OfFan V E)
     (h4 : ((hypermapOfFanTl V E hfan).face d).ncard = 4) :
-    tauVEF_p2 V E ((hypermapOfFanTl V E hfan).face d) =
+    tauVEFP2 V E ((hypermapOfFanTl V E hfan).face d) =
       tauq (y1Fan d) (y2Fan d) (y3Fan V E d) (y4pFan V E d)
         (y5Fan V E d) (y6Fan d) (y7Fan V E d) (y8Fan V E d) (y9Fan V E d) := by
   obtain ⟨v, w⟩ := d
@@ -935,7 +935,7 @@ theorem dart4_tauVEF_eq_tauq {V : Set V3} {E : Set (Set V3)}
     unfold splitFanEdge
     exact Set.mem_insert _ _
   -- triangle 1: `(v,w)`
-  have hta : tauVEF_p2 V (splitFanEdge V E v w)
+  have hta : tauVEFP2 V (splitFanEdge V E v w)
       ((hypermapOfFanTl V (splitFanEdge V E v w) hFAN2).face (v, w)) =
       taum (y1Fan (v, w)) (y2Fan (v, w)) (y3Fan V E (v, w)) (y4pFan V E (v, w))
         (y5Fan V E (v, w)) (y6Fan (v, w)) := by
@@ -946,7 +946,7 @@ theorem dart4_tauVEF_eq_tauq {V : Set V3} {E : Set (Set V3)}
     obtain ⟨k1, k2, k3, k4, k5, k6⟩ := ys_eq hfan hd
     rw [g1, g2, g3, g4, g5, g6, k3, k4, k5, hσE2_v_w]
   -- triangle 2: `(σ_v w, w)`
-  have htb : tauVEF_p2 V (splitFanEdge V E v w)
+  have htb : tauVEFP2 V (splitFanEdge V E v w)
       ((hypermapOfFanTl V (splitFanEdge V E v w) hFAN2).face
         (sigmaFan 0 V E v w, w)) =
       taum (y3Fan V E (v, w)) (y2Fan (v, w)) (y7Fan V E (v, w)) (y9Fan V E (v, w))
@@ -1001,7 +1001,7 @@ theorem tauq_cross_split {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     exact orbitMap_eq_of_mem (hypermapOfFanTl V E hfan).faceMap_permutes hmem1
   have h4f : ((hypermapOfFanTl V E hfan).face (fFanPairExt 0 V E (v, w))).ncard = 4 := by
     rw [hface_eq]; exact h4
-  have htauq_f : tauVEF_p2 V E ((hypermapOfFanTl V E hfan).face (v, w)) =
+  have htauq_f : tauVEFP2 V E ((hypermapOfFanTl V E hfan).face (v, w)) =
       tauq (y1Fan (fFanPairExt 0 V E (v, w))) (y2Fan (fFanPairExt 0 V E (v, w)))
         (y3Fan V E (fFanPairExt 0 V E (v, w))) (y4pFan V E (fFanPairExt 0 V E (v, w)))
         (y5Fan V E (fFanPairExt 0 V E (v, w))) (y6Fan (fFanPairExt 0 V E (v, w)))
@@ -1015,12 +1015,12 @@ theorem tauq_cross_split {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
 
 /-- HOL `ineq119_tauVEF` with the D1 debt discharged. -/
 theorem ineq119TauVEF_uncond {V : Set V3} (hlpfan : LpFan V (ESTD V))
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : Kepler.Text.lp_main_estimate)
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : Kepler.Text.lpMainEstimate)
     {v w : V3} (hd : (v, w) ∈ dart1OfFan V (ESTD V))
     (h4 : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)).ncard = 4)
     (hb5 : y5Fan V (ESTD V) (v, w) ≤ 2.52) (hb6 : y6Fan (v, w) ≤ 2.52)
     (hb8 : y8Fan V (ESTD V) (v, w) ≤ 2.52) (hb9 : y9Fan V (ESTD V) (v, w) ≤ 2.52) :
-    tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w))
+    tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w))
       - 0.453 * azimDart V (ESTD V) (v, w) + 0.777 ≥ 0 := by
   have hfd : fFanPairExt 0 V (ESTD V) (v, w) ∈ dart1OfFan V (ESTD V) :=
     yk_fd_in hlpfan.1 hd
@@ -1037,7 +1037,7 @@ theorem ineq119TauVEF_uncond {V : Set V3} (hlpfan : LpFan V (ESTD V))
   have h4f : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face
       (fFanPairExt 0 V (ESTD V) (v, w))).ncard = 4 := by
     rw [hface_eq]; exact h4
-  have htauq_f : tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)) =
+  have htauq_f : tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v, w)) =
       tauq (y1Fan (fFanPairExt 0 V (ESTD V) (v, w)))
         (y2Fan (fFanPairExt 0 V (ESTD V) (v, w)))
         (y3Fan V (ESTD V) (fFanPairExt 0 V (ESTD V) (v, w)))

@@ -92,7 +92,7 @@ private theorem qr_val_5657 : (qrToQ ⟨5657, 1999⟩ : ℝ) = 5657 / 2000 := by
 
 private theorem deltaY_gt_box (c l4 h4 l6 h6 : ℤ)
     (hl4 : 0 ≤ l4 := by norm_num) (hl6 : 0 ≤ l6 := by norm_num)
-    (hchk : allCorners6_5 (fun a1 a2 a3 a4 a5 a6 => decide (c * 10000 * 10000 * 10000 < deltaXZ5 a1
+    (hchk : allCorners6At5 (fun a1 a2 a3 a4 a5 a6 => decide (c * 10000 * 10000 * 10000 < deltaXZ5 a1
       a2 a3 a4 a5 a6))
       40000 63504 40000 63504 40000 63504 l4 h4 40000 63504 l6 h6 = true := by decide +kernel)
     {y1 y2 y3 y4 y5 y6 : ℝ}
@@ -190,9 +190,9 @@ theorem taum_nonneg_std3 {y1 y2 y3 y4 y5 y6 : ℝ}
     (hy1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (hy2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (hy3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (hy4 : 2 ≤ y4 ∧ y4 ≤ 63 / 25) (hy5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (hy6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
     0 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  have hbox := tBox_eq_bounds box_clean_y4_std3 2 (63 / 25) 2 (63 / 25) 2 (63 / 25) 2 (63 / 25) 2
+  have hbox := tBox_eq_bounds boxCleanY4Std3 2 (63 / 25) 2 (63 / 25) 2 (63 / 25) 2 (63 / 25) 2
     (63 / 25) 2 (63 / 25)
-    (by simp [box_clean_y4_std3, vec6, qr_val_2, qr_val_63_24])
+    (by simp [boxCleanY4Std3, vec6, qr_val_2, qr_val_63_24])
   have hpin4 : ∀ a1 a2 a3 a4 a5 a6 : ℝ,
       (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
       (2 ≤ a4 ∧ a4 ≤ 63 / 25) → (2 ≤ a5 ∧ a5 ≤ 63 / 25) → (2 ≤ a6 ∧ a6 ≤ 63 / 25) →
@@ -202,7 +202,7 @@ theorem taum_nonneg_std3 {y1 y2 y3 y4 y5 y6 : ℝ}
         h6))
       (fun t ht => upsX_pos_of_pent_face h2 h3 ⟨ht.1, by linarith [ht.2, h4.2]⟩)
       fun t ht => by
-        have h := cleanDerivDirect_pos_ph 0 box_clean_y4_std3 [] tree_clean_y4_std3
+        have h := cleanDerivDirect_pos_ph 0 boxCleanY4Std3 [] treeCleanY4Std3
           cert_clean_y4_std3
           (vec6 a1 a2 a3 t a5 a6) ((hbox _).mpr ⟨h1, h2, h3, ⟨ht.1, le_trans ht.2 h4.2⟩, h5, h6⟩)
             (by simp)
@@ -235,10 +235,10 @@ private theorem taum_pin_y5_lo {y1 y2 y3 y4 y5 y6 : ℝ}
       hy5.2⟩ hy6))
     (fun t ht => upsX_pos_of_pent_face hy3 hy1 ⟨ht.1, by linarith [ht.2, hy5.2]⟩)
     fun t ht => by
-      have h := cleanDerivDirect_pos_ph 1 box_clean_y5_lo [] tree_clean_y5_lo cert_clean_y5_lo
+      have h := cleanDerivDirect_pos_ph 1 boxCleanY5Lo [] treeCleanY5Lo cert_clean_y5_lo
         (vec6 y1 y2 y3 y4 t y6)
-        (tBox_mem_quad box_clean_y5_lo (63 / 25) (61 / 20) 2 (63 / 25) 2 (5657 / 2000)
-          (by simp [box_clean_y5_lo, vec6, qr_val_2, qr_val_63_24, qr_val_61_19, qr_val_5657])
+        (tBox_mem_quad boxCleanY5Lo (63 / 25) (61 / 20) 2 (63 / 25) 2 (5657 / 2000)
+          (by simp [boxCleanY5Lo, vec6, qr_val_2, qr_val_63_24, qr_val_61_19, qr_val_5657])
           hy1 hy2 hy3 hy4 ⟨ht.1, le_trans ht.2 hy5.2⟩ hy6)
         (by simp)
       simpa [cleanDerivTarget, vec6] using h
@@ -252,10 +252,10 @@ private theorem taum_pin_y6_lo {y1 y2 y3 y4 p y6 : ℝ}
       ⟨le_trans hp ht.1, le_trans ht.2 hy6⟩))
     (fun t ht => upsX_pos_of_pent_face hy1 hy2 ⟨le_trans hp ht.1, by linarith [ht.2, hy6]⟩)
     fun t ht => by
-      have h := cleanDerivDirect_pos_ph 2 box_clean_y6_lo [] tree_clean_y6_lo cert_clean_y6_lo
+      have h := cleanDerivDirect_pos_ph 2 boxCleanY6Lo [] treeCleanY6Lo cert_clean_y6_lo
         (vec6 y1 y2 y3 y4 2 t)
-        (tBox_mem_quad box_clean_y6_lo (63 / 25) (61 / 20) 2 2 2 (5657 / 2000)
-          (by simp [box_clean_y6_lo, vec6, qr_val_2, qr_val_63_24, qr_val_61_19, qr_val_5657])
+        (tBox_mem_quad boxCleanY6Lo (63 / 25) (61 / 20) 2 2 2 (5657 / 2000)
+          (by simp [boxCleanY6Lo, vec6, qr_val_2, qr_val_63_24, qr_val_61_19, qr_val_5657])
           hy1 hy2 hy3 hy4 ⟨le_rfl, le_rfl⟩ ⟨le_trans hp ht.1, le_trans ht.2 hy6⟩)
         (by simp)
       simpa [cleanDerivTarget, vec6] using h
@@ -275,15 +275,15 @@ theorem taum_ge_qpro_std_lo {y1 y2 y3 y4 y5 y6 : ℝ}
     · linarith [hbase y2 y3 hy2 hy3 h23]
     · rw [← taum_swap23_5 y1 y2 y3 y4 2 2] at h6; linarith [hbase y3 y2 hy3 hy2 h32]
   intro a2 a3 ha2 ha3 h23
-  have hbox := tBox_eq_bounds box_ineq4a_qpro_std 2 (63 / 25) 2 (63 / 25) 2 (63 / 25) (7071 / 2500)
+  have hbox := tBox_eq_bounds boxIneq4aQproStd 2 (63 / 25) 2 (63 / 25) 2 (63 / 25) (7071 / 2500)
     (301 / 100) 2 2 2 2
-    (by simp [box_ineq4a_qpro_std, vec6, qr_val_2, qr_val_63_24, qr_val_301, qr_val_7071])
+    (by simp [boxIneq4aQproStd, vec6, qr_val_2, qr_val_63_24, qr_val_301, qr_val_7071])
   have hres := quad_euler_ge (mkQ (-159408) 1000000)
     (vec6 (mkQ 0 1) (mkQ (-3) 40) (mkQ (-3) 40) (mkQ 3 25) (mkQ 0 1) (mkQ 0 1))
     c0EffPhQProStd (siPackQR56 (mkQ (-3) 40)) (siPackQR56 (mkQ (-3) 40)) (siPackQR56 (mkQ 3 25))
     rfl rfl rfl (V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) ph_siMem_sol0)
     (V2Sound.siMem_packQR56 _) (V2Sound.siMem_packQR56 _) (V2Sound.siMem_packQR56 _)
-    box_ineq4a_qpro_std [(1, 2)] tree_ineq4a_qpro_std
+    boxIneq4aQproStd [(1, 2)] treeIneq4aQproStd
     (fun x hx => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := (hbox x).mp hx; exact ⟨h0, h1, h2, h3, h4,
       ⟨h5.1, by linarith [h5.2]⟩⟩)
     cert_ineq4a_qpro_std (vec6 y1 a2 a3 y4 2 2)
@@ -301,15 +301,15 @@ theorem taum_ge_qpro_pro_lo {y1 y2 y3 y4 y5 y6 : ℝ}
     linarith [hy6.1], hy6.2⟩
   have h6 := taum_pin_y6_lo hy1 hy2 hy3 ⟨by linarith [hy4.1], le_trans hy4.2 (by norm_num)⟩ (by
     norm_num) hy6.1 hy6.2
-  have hbox := tBox_eq_bounds box_ineq4b_qpro_pro 2 (63 / 25) 2 (63 / 25) 2 (63 / 25) (7071 / 2500)
+  have hbox := tBox_eq_bounds boxIneq4bQproPro 2 (63 / 25) 2 (63 / 25) 2 (63 / 25) (7071 / 2500)
     (301 / 100) 2 2 (63 / 25) (63 / 25)
-    (by simp [box_ineq4b_qpro_pro, vec6, qr_val_2, qr_val_63_24, qr_val_301, qr_val_7071])
+    (by simp [boxIneq4bQproPro, vec6, qr_val_2, qr_val_63_24, qr_val_301, qr_val_7071])
   have hres := quad_euler_ge (mkQ (-317592) 1000000)
     (vec6 (mkQ 0 1) (mkQ 3 40) (mkQ 3 40) (mkQ (-3) 25) (mkQ 0 1) (mkQ 0 1))
     c0EffPhQProPro (siPackQR56 (mkQ 3 40)) (siPackQR56 (mkQ 3 40)) (siPackQR56 (mkQ (-3) 25))
     rfl rfl rfl (V2Sound.siMem_sub (V2Sound.siMem_packQR56 _) ph_siMem_sol0)
     (V2Sound.siMem_packQR56 _) (V2Sound.siMem_packQR56 _) (V2Sound.siMem_packQR56 _)
-    box_ineq4b_qpro_pro [] tree_ineq4b_qpro_pro
+    boxIneq4bQproPro [] treeIneq4bQproPro
     (fun x hx => by obtain ⟨h0, h1, h2, h3, h4, h5⟩ := (hbox x).mp hx; exact ⟨h0, h1, h2, h3, h4,
       ⟨by linarith [h5.1], h5.2⟩⟩)
     cert_ineq4b_qpro_pro (vec6 y1 y2 y3 y4 2 (63 / 25))
@@ -322,13 +322,13 @@ theorem taum_ge_qpro_pro_lo {y1 y2 y3 y4 y5 y6 : ℝ}
 
 /-- Negative control 1: unsplit root `k2t` on `box_ineq4a_qpro_std` MUST be rejected (`false`). -/
 theorem neg_ctl_unsplit_root :
-    checkPhTreeDirect [evPhQProStd] [(1, 2)] box_ineq4a_qpro_std (.k2t 0 []) = false := by
+    checkPhTreeDirect [evPhQProStd] [(1, 2)] boxIneq4aQproStd (.k2t 0 []) = false := by
   decide +kernel
 
 /-- Negative control 2: invalid dihedral shift tag (`t0 = 1`) on `box_ineq4a_qpro_std` MUST be
 rejected (`false`). -/
 theorem neg_ctl_bad_tag :
-    checkPhTreeDirect [evPhQProStd] [(1, 2)] box_ineq4a_qpro_std (.k2t 1 []) = false := by
+    checkPhTreeDirect [evPhQProStd] [(1, 2)] boxIneq4aQproStd (.k2t 1 []) = false := by
   decide +kernel
 
 end Kepler.Text.Local.QuadDirect

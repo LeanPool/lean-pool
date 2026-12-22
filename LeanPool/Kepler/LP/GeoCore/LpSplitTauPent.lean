@@ -47,10 +47,10 @@ open Kepler.Text.LP.GeoCore.TreeOKR2F
 `vPrime_p2 V (face d) = Prod.fst '' (face d)`. -/
 theorem vPrime_eq_fst_image {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) {d : V3 × V3} (hd : d ∈ dart1OfFan V E) :
-    vPrime_p2 V ((hypermapOfFanTl V E hfan).face d) =
+    vPrimeP2 V ((hypermapOfFanTl V E hfan).face d) =
       Prod.fst '' ((hypermapOfFanTl V E hfan).face d) := by
   ext v
-  simp only [vPrime_p2, Set.mem_ofPred_eq, Set.mem_image]
+  simp only [vPrimeP2, Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro ⟨_, w, hvw⟩
     exact ⟨(v, w), hvw, rfl⟩
@@ -91,7 +91,7 @@ theorem fst_injOn_face_gen {V : Set V3} {E : Set (Set V3)}
 /-- General-`E` face vertex cardinality: `(vPrime_p2 V (face d)).ncard = (face d).ncard`. -/
 theorem ncard_vPrime_eq_face_gen {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hfs : FullySurrounded V E) {d : V3 × V3} (hd : d ∈ dart1OfFan V E) :
-    (vPrime_p2 V ((hypermapOfFanTl V E hfan).face d)).ncard =
+    (vPrimeP2 V ((hypermapOfFanTl V E hfan).face d)).ncard =
       ((hypermapOfFanTl V E hfan).face d).ncard := by
   rw [vPrime_eq_fst_image hfan hd]
   exact Set.InjOn.ncard_image (fst_injOn_face_gen hfan hfs hd)
@@ -102,41 +102,41 @@ theorem tauFun_ePrime_eq_tauVEF_gen {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hfs : FullySurrounded V E) (hsub : V ⊆ ballAnnulus)
     {d : V3 × V3} (hd : d ∈ dart1OfFan V E) :
     let f := (hypermapOfFanTl V E hfan).face d
-    tauFun (vPrime_p2 V f) (ePrime_p2 E f) f = tauVEF_p2 V E f := by
+    tauFun (vPrimeP2 V f) (ePrimeP2 E f) f = tauVEFP2 V E f := by
   intro f
-  let H1 := hypermap_toDart (hypermapOfFan 0 V E hfan)
-  have hno0 : dartsOfHyp_p3 E V = dart1OfFan V E :=
+  let H1 := hypermapToDart (hypermapOfFan 0 V E hfan)
+  have hno0 : dartsOfHypP3 E V = dart1OfFan V E :=
     hno_of_no_isolated (fun v hv => p22a_fs_has_edge hfs v hv)
-  have h1 : IsHypOn_p10 0 V E H1 := p22dK_isHypOn_dart hfan hno0
-  have hx : d ∈ dartsOfHyp_p3 E V := by rw [hno0]; exact hd
+  have h1 : IsHypOnP10 0 V E H1 := p22dK_isHypOn_dart hfan hno0
+  have hx : d ∈ dartsOfHypP3 E V := by rw [hno0]; exact hd
   have hFF : f = H1.face d := by
     change @Hypermap.face (V3 × V3) dartDecEq2 (hypermapOfFanTl V E hfan) d =
       @Hypermap.face (V3 × V3) dartDecEq3 H1 d
     rfl
   have hxH1 : d ∈ (↑H1.darts : Set (V3 × V3)) := h1.1.symm ▸ hx
-  have hfan' : FAN 0 (vPrime_p3 V f) (ePrime_p3 E f) :=
+  have hfan' : FAN 0 (vPrimeP3 V f) (ePrimeP3 E f) :=
     IMP_FAN_V_PRIME_E_PRIME hfan
       ⟨H1, h1.1, h1.2.1, h1.2.2.1, h1.2.2.2, d, hxH1, hFF⟩
-  have hno2 : dartsOfHyp_p3 (ePrime_p3 E f) (vPrime_p3 V f)
-      = dart1OfFan (vPrime_p3 V f) (ePrime_p3 E f) :=
+  have hno2 : dartsOfHypP3 (ePrimeP3 E f) (vPrimeP3 V f)
+      = dart1OfFan (vPrimeP3 V f) (ePrimeP3 E f) :=
     p22c2_noSlot_slice hfan h1 hx hFF hfs
-  have h2 : IsHypOn_p10 0 (vPrime_p3 V f) (ePrime_p3 E f)
-      (hypermap_toDart (hypermapOfFan 0 (vPrime_p3 V f) (ePrime_p3 E f) hfan')) :=
+  have h2 : IsHypOnP10 0 (vPrimeP3 V f) (ePrimeP3 E f)
+      (hypermapToDart (hypermapOfFan 0 (vPrimeP3 V f) (ePrimeP3 E f) hfan')) :=
     p22dK_isHypOn_dart hfan' hno2
   obtain ⟨-, -, hazimEq, -, -⟩ :=
     p22c2_f_surr_localization_cond_full hfan h1 hx hFF h2 hfs
-  have htauEq : tauFun (vPrime_p2 V f) (ePrime_p2 E f) f = tauFun V E f := by
+  have htauEq : tauFun (vPrimeP2 V f) (ePrimeP2 E f) f = tauFun V E f := by
     unfold tauFun
     congr 1
     refine wk_setSum_congr (fun y hy => ?_)
     have hyD : y ∈ ((hypermapOfFanTl V E hfan).darts : Set (V3 × V3)) :=
       (hypermapOfFanTl V E hfan).face_subset_darts (mem_dartsTl hd) hy
     have hy1 : y ∈ dart1OfFan V E := by rwa [dartsTl_coe] at hyD
-    have hyE2 : ({y.1, y.2} : Set V3) ∈ ePrime_p3 E f := ⟨y.1, y.2, rfl, hy1, hy⟩
-    have haz : azimInFan y (ePrime_p2 E f) = azimInFan y E := by
-      calc azimInFan y (ePrime_p2 E f)
-          = azimInFan_p3 y (ePrime_p3 E f) := azimInFan_eq_azimInFan_p3 hfan' hyE2
-        _ = azimDart (vPrime_p3 V f) (ePrime_p3 E f) y :=
+    have hyE2 : ({y.1, y.2} : Set V3) ∈ ePrimeP3 E f := ⟨y.1, y.2, rfl, hy1, hy⟩
+    have haz : azimInFan y (ePrimeP2 E f) = azimInFan y E := by
+      calc azimInFan y (ePrimeP2 E f)
+          = azimInFanP3 y (ePrimeP3 E f) := azimInFan_eq_azimInFan_p3 hfan' hyE2
+        _ = azimDart (vPrimeP3 V f) (ePrimeP3 E f) y :=
             (p22c_azimDart_eq_azimInFan hfan' hyE2).symm
         _ = azimDart V E y := (hazimEq y hy).symm
         _ = azimInFan y E := (wk_azimInFan_eq_azimDart hfan hy1).symm
@@ -151,43 +151,43 @@ A 4-face of ANY `LpFan V E` with one exceptional edge `{d.1, d.2} ∈ [2h0, √8
 all other edges of `ePrime_p2 E f` in `[2, 2h0]`, and all non-edges `≥ √8`,
 satisfies `0.477 ≤ tauVEF_p2 V E f`! -/
 theorem ineq_tau4_pro_tauVEF_gen {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan V E)
-    (hineq : JEJTVGB_quad_pro_concl) {d : V3 × V3}
+    (hineq : JEJTVGBQuadProConcl) {d : V3 × V3}
     (hd : d ∈ dartsK 4 (hypermapOfFanTl V E hlpfan.1))
     (hex : 2 * h0 ≤ y6Fan d ∧ y6Fan d ≤ Real.sqrt 8)
     (hstd : ∀ v w : V3,
-      ({v, w} : Set V3) ∈ ePrime_p2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
+      ({v, w} : Set V3) ∈ ePrimeP2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
       ({v, w} : Set V3) ≠ ({d.1, d.2} : Set V3) →
       2 ≤ dist v w ∧ dist v w ≤ 2 * h0)
     (hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
-      w ∈ vPrime_p2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
-      {v, w} ∉ ePrime_p2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
+      v ∈ vPrimeP2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
+      w ∈ vPrimeP2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
+      {v, w} ∉ ePrimeP2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
       Real.sqrt 8 ≤ dist v w) :
-    (0.477 : ℝ) ≤ tauVEF_p2 V E ((hypermapOfFanTl V E hlpfan.1).face d) := by
+    (0.477 : ℝ) ≤ tauVEFP2 V E ((hypermapOfFanTl V E hlpfan.1).face d) := by
   have hfan := hlpfan.1
   have hfs := hlpfan.2.1
   have hsub := hlpfan.2.2.2.1
   have hpack := hlpfan.2.2.2.2
   have hd1 : d ∈ dart1OfFan V E := dartsTl_mem hd.1
   set f := (hypermapOfFanTl V E hfan).face d
-  have hcl : ConvexLocalFan (vPrime_p2 V f) (ePrime_p2 E f) f :=
+  have hcl : ConvexLocalFan (vPrimeP2 V f) (ePrimeP2 E f) f :=
     p21_hL_of_fullySurrounded hfan hfs d hd.1
-  have hsubV : vPrime_p2 V f ⊆ V := V_PRIME_SUBSET_V V f
-  have hpack' : Packing (vPrime_p2 V f) :=
+  have hsubV : vPrimeP2 V f ⊆ V := V_PRIME_SUBSET_V V f
+  have hpack' : Packing (vPrimeP2 V f) :=
     fun u hu v hv hne => hpack u (hsubV hu) v (hsubV hv) hne
-  have hsub' : vPrime_p2 V f ⊆ ballAnnulus := hsubV.trans hsub
-  have hcard4 : (vPrime_p2 V f).ncard = 4 :=
+  have hsub' : vPrimeP2 V f ⊆ ballAnnulus := hsubV.trans hsub
+  have hcard4 : (vPrimeP2 V f).ncard = 4 :=
     (ncard_vPrime_eq_face_gen hfan hfs hd1).trans hd.2
-  have hmemE : ({d.1, d.2} : Set V3) ∈ ePrime_p2 E f :=
+  have hmemE : ({d.1, d.2} : Set V3) ∈ ePrimeP2 E f :=
     ⟨d.1, d.2, rfl, hd1, Hypermap.mem_face_self _ _⟩
   have hexw : ∃ v0 w0 : V3,
-      (∀ v w : V3, ({v, w} : Set V3) ∈ ePrime_p2 E f →
+      (∀ v w : V3, ({v, w} : Set V3) ∈ ePrimeP2 E f →
         ({v, w} : Set V3) ≠ ({v0, w0} : Set V3) →
         2 ≤ dist v w ∧ dist v w ≤ 2 * h0) ∧
-      ({v0, w0} : Set V3) ∈ ePrime_p2 E f ∧
+      ({v0, w0} : Set V3) ∈ ePrimeP2 E f ∧
       2 * h0 ≤ dist v0 w0 ∧ dist v0 w0 ≤ Real.sqrt 8 :=
     ⟨d.1, d.2, hstd, hmemE, by simpa [y6Fan] using hex.1, by simpa [y6Fan] using hex.2⟩
-  have hkey := hineq (vPrime_p2 V f) (ePrime_p2 E f) f hcl hpack' hsub' hcard4 hnonedge hexw
+  have hkey := hineq (vPrimeP2 V f) (ePrimeP2 E f) f hcl hpack' hsub' hcard4 hnonedge hexw
   rw [tauFun_ePrime_eq_tauVEF_gen hfan hfs hsub hd1] at hkey
   exact hkey
 
@@ -195,28 +195,28 @@ theorem ineq_tau4_pro_tauVEF_gen {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan
 Any 4-face whose 4 edges lie in `[2, 2h0]` and both non-edges are `≥ 3` satisfies `0.467 ≤ tauVEF`.
 -/
 theorem ineq_tau4_diag3_tauVEF_gen {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan V E)
-    (hineq : JEJTVGB_quad_diag_concl) {d : V3 × V3}
+    (hineq : JEJTVGBQuadDiagConcl) {d : V3 × V3}
     (hd : d ∈ dartsK 4 (hypermapOfFanTl V E hlpfan.1))
     (hstd : ∀ v w : V3,
-      ({v, w} : Set V3) ∈ ePrime_p2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
+      ({v, w} : Set V3) ∈ ePrimeP2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
       2 ≤ dist v w ∧ dist v w ≤ 2 * h0)
     (hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
-      w ∈ vPrime_p2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
-      {v, w} ∉ ePrime_p2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
+      v ∈ vPrimeP2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
+      w ∈ vPrimeP2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
+      {v, w} ∉ ePrimeP2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
       (3 : ℝ) ≤ dist v w) :
-    (0.467 : ℝ) ≤ tauVEF_p2 V E ((hypermapOfFanTl V E hlpfan.1).face d) := by
+    (0.467 : ℝ) ≤ tauVEFP2 V E ((hypermapOfFanTl V E hlpfan.1).face d) := by
   have hfan := hlpfan.1; have hfs := hlpfan.2.1
   have hsub := hlpfan.2.2.2.1; have hpack := hlpfan.2.2.2.2
   have hd1 : d ∈ dart1OfFan V E := dartsTl_mem hd.1
   set f := (hypermapOfFanTl V E hfan).face d
   have hcl := p21_hL_of_fullySurrounded hfan hfs d hd.1
-  have hsubV : vPrime_p2 V f ⊆ V := V_PRIME_SUBSET_V V f
-  have hpack' : Packing (vPrime_p2 V f) :=
+  have hsubV : vPrimeP2 V f ⊆ V := V_PRIME_SUBSET_V V f
+  have hpack' : Packing (vPrimeP2 V f) :=
     fun u hu v hv hne => hpack u (hsubV hu) v (hsubV hv) hne
-  have hcard4 : (vPrime_p2 V f).ncard = 4 :=
+  have hcard4 : (vPrimeP2 V f).ncard = 4 :=
     (ncard_vPrime_eq_face_gen hfan hfs hd1).trans hd.2
-  have hkey := hineq (vPrime_p2 V f) (ePrime_p2 E f) f hcl hpack' (hsubV.trans hsub) hcard4 hnonedge
+  have hkey := hineq (vPrimeP2 V f) (ePrimeP2 E f) f hcl hpack' (hsubV.trans hsub) hcard4 hnonedge
     hstd
   rw [tauFun_ePrime_eq_tauVEF_gen hfan hfs hsub hd1] at hkey
   exact hkey
@@ -225,28 +225,28 @@ theorem ineq_tau4_diag3_tauVEF_gen {V : Set V3} {E : Set (Set V3)} (hlpfan : LpF
 Any 5-face whose 5 edges lie in `[2, 2h0]` and all non-edges are `≥ √8` satisfies `0.616 ≤ tauVEF`.
 -/
 theorem ineq_tau5_diags_tauVEF_gen {V : Set V3} {E : Set (Set V3)} (hlpfan : LpFan V E)
-    (hineq : JEJTVGB_pent_diag_concl) {d : V3 × V3}
+    (hineq : JEJTVGBPentDiagConcl) {d : V3 × V3}
     (hd : d ∈ dartsK 5 (hypermapOfFanTl V E hlpfan.1))
     (hstd : ∀ v w : V3,
-      ({v, w} : Set V3) ∈ ePrime_p2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
+      ({v, w} : Set V3) ∈ ePrimeP2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
       2 ≤ dist v w ∧ dist v w ≤ 2 * h0)
     (hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
-      w ∈ vPrime_p2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
-      {v, w} ∉ ePrime_p2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
+      v ∈ vPrimeP2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
+      w ∈ vPrimeP2 V ((hypermapOfFanTl V E hlpfan.1).face d) →
+      {v, w} ∉ ePrimeP2 E ((hypermapOfFanTl V E hlpfan.1).face d) →
       Real.sqrt 8 ≤ dist v w) :
-    (0.616 : ℝ) ≤ tauVEF_p2 V E ((hypermapOfFanTl V E hlpfan.1).face d) := by
+    (0.616 : ℝ) ≤ tauVEFP2 V E ((hypermapOfFanTl V E hlpfan.1).face d) := by
   have hfan := hlpfan.1; have hfs := hlpfan.2.1
   have hsub := hlpfan.2.2.2.1; have hpack := hlpfan.2.2.2.2
   have hd1 : d ∈ dart1OfFan V E := dartsTl_mem hd.1
   set f := (hypermapOfFanTl V E hfan).face d
   have hcl := p21_hL_of_fullySurrounded hfan hfs d hd.1
-  have hsubV : vPrime_p2 V f ⊆ V := V_PRIME_SUBSET_V V f
-  have hpack' : Packing (vPrime_p2 V f) :=
+  have hsubV : vPrimeP2 V f ⊆ V := V_PRIME_SUBSET_V V f
+  have hpack' : Packing (vPrimeP2 V f) :=
     fun u hu v hv hne => hpack u (hsubV hu) v (hsubV hv) hne
-  have hcard5 : (vPrime_p2 V f).ncard = 5 :=
+  have hcard5 : (vPrimeP2 V f).ncard = 5 :=
     (ncard_vPrime_eq_face_gen hfan hfs hd1).trans hd.2
-  have hkey := hineq (vPrime_p2 V f) (ePrime_p2 E f) f hcl hpack' (hsubV.trans hsub) hcard5 hnonedge
+  have hkey := hineq (vPrimeP2 V f) (ePrimeP2 E f) f hcl hpack' (hsubV.trans hsub) hcard5 hnonedge
     hstd
   rw [tauFun_ePrime_eq_tauVEF_gen hfan hfs hsub hd1] at hkey
   exact hkey
@@ -278,7 +278,7 @@ theorem ePrime_std_of_quad_edges {V : Set V3} {E : Set (Set V3)}
       w) ≤ 2.52)
     (hb_w'v : dist (inverse1SigmaFan 0 V E (inverse1SigmaFan 0 V E w v) w) v ≤ 2.52) :
     ∀ a b : V3,
-      ({a, b} : Set V3) ∈ ePrime_p2 E ((hypermapOfFanTl V E hlpfan.1).face (v, w)) →
+      ({a, b} : Set V3) ∈ ePrimeP2 E ((hypermapOfFanTl V E hlpfan.1).face (v, w)) →
       ({a, b} : Set V3) ≠ ({v, w} : Set V3) →
       2 ≤ dist a b ∧ dist a b ≤ 2 * h0 := by
   obtain ⟨hFace, -, -, -, -, -, -, -, -, -⟩ := fan4_cycle hlpfan.1 hd h4
@@ -313,9 +313,9 @@ theorem quad_nonedge_ge_sqrt8 {V : Set V3} {E : Set (Set V3)}
     (hd1 : Real.sqrt 8 ≤ y4pFan V E (v, w))
     (hd2 : Real.sqrt 8 ≤ y4pFan V E (fFanPairExt 0 V E (v, w))) :
     ∀ a b : V3, a ≠ b →
-      a ∈ vPrime_p2 V ((hypermapOfFanTl V E hfan).face (v, w)) →
-      b ∈ vPrime_p2 V ((hypermapOfFanTl V E hfan).face (v, w)) →
-      {a, b} ∉ ePrime_p2 E ((hypermapOfFanTl V E hfan).face (v, w)) →
+      a ∈ vPrimeP2 V ((hypermapOfFanTl V E hfan).face (v, w)) →
+      b ∈ vPrimeP2 V ((hypermapOfFanTl V E hfan).face (v, w)) →
+      {a, b} ∉ ePrimeP2 E ((hypermapOfFanTl V E hfan).face (v, w)) →
       Real.sqrt 8 ≤ dist a b := by
   obtain ⟨-, hwu1, -, -, hσvw, -, hx0, -, -, -⟩ := fan4_cycle hfan hd h4
   set u := inverse1SigmaFan 0 V E w v with hu
@@ -366,7 +366,7 @@ private theorem fFanPair_of_prevEl (ctx : LpGeoCtx) {d1 d2 : ℕ × ℕ}
 Given a pentagon `[v0, v1, v2, v3, v4]` in `st.ctx.L` with all 5 edges in `ESTD st.ctx.V`,
 if `ye(v0, v2) ≤ √8`, `√8 ≤ ye(v2, v4)`, and `√8 ≤ ye(v3, v0)`, then splitting along
 `d0 = (v1, v2)` preserves `LpTau` UNCONDITIONALLY (zero face-tau hypotheses)! -/
-theorem lpTau_split5_one_diag_ctx (st : LpGeoState) (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem lpTau_split5_one_diag_ctx (st : LpGeoState) (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {v0 v1 v2 v3 v4 : ℕ}
     (h01 : (v0, v1) ∈ listOfDarts st.ctx.L)
     (h12 : (v1, v2) ∈ listOfDarts st.ctx.L)
@@ -662,7 +662,7 @@ theorem lpTau_split5_two_diags_ctx (st : LpGeoState) (hlpineq : LpIneqs)
       rw [hadd2]; exact dart1_subset_splitFanEdge _ _ hd34_1
     have htaum := dart3_tauVEF_eq_taum (V := st.ctx.V) (E := ctx2.E) ctx2.hfan ctx2.hlpfan.2.1 hsub
       ⟨mem_dartsTl hd34_2, hcard⟩
-    change 0 ≤ tauVEF_p2 st.ctx.V ctx2.E ((hypermapOfFanTl st.ctx.V ctx2.E ctx2.hfan).face (st.ctx.g
+    change 0 ≤ tauVEFP2 st.ctx.V ctx2.E ((hypermapOfFanTl st.ctx.V ctx2.E ctx2.hfan).face (st.ctx.g
       (v3, v4)))
     rw [htaum]
     have hσ : sigmaFan 0 st.ctx.V ctx2.E (st.ctx.g (v3, v4)).1 (st.ctx.g (v3, v4)).2 = st.ctx.h v2
@@ -693,7 +693,7 @@ theorem lpTau_split5_two_diags_ctx (st : LpGeoState) (hlpineq : LpIneqs)
       rw [Set.pair_comm]; exact Set.mem_insert _ _
     have htaum := dart3_tauVEF_eq_taum (V := st.ctx.V) (E := ctx2.E) ctx2.hfan ctx2.hlpfan.2.1 hsub
       ⟨mem_dartsTl hd24_2, hcard⟩
-    change 0 ≤ tauVEF_p2 st.ctx.V ctx2.E ((hypermapOfFanTl st.ctx.V ctx2.E ctx2.hfan).face
+    change 0 ≤ tauVEFP2 st.ctx.V ctx2.E ((hypermapOfFanTl st.ctx.V ctx2.E ctx2.hfan).face
         (sigmaFan 0 st.ctx.V ctx1.E (st.ctx.g (v3, v4)).1 (st.ctx.g (v3, v4)).2, (st.ctx.g (v3,
           v4)).2))
     rw [htaum]
@@ -711,7 +711,7 @@ theorem lpTau_split5_two_diags_ctx (st : LpGeoState) (hlpineq : LpIneqs)
     exact taum_nonneg_of_apex_A hlpineq hv2 hv4 hv0
       ⟨lo40, b40⟩ ⟨hd02_lo, hd02_hi⟩ ⟨hd24_lo, hd24_hi⟩
   · -- Untouched face from `ctx1`: `tauVEF` preserved across Cut 2!
-    change 0 ≤ tauVEF_p2 st.ctx.V ctx2.E f
+    change 0 ≤ tauVEFP2 st.ctx.V ctx2.E f
     have htau_eq := tau_split_fan_face_eq (V := st.ctx.V) (E := ctx1.E) ctx1.hfan ctx1.hlpfan.2.1
       hd34_fan1 hf1 hf1_ne
     rw [hadd2, htau_eq]
@@ -745,7 +745,7 @@ theorem lpTau_split5_two_diags_ctx (st : LpGeoState) (hlpineq : LpIneqs)
         rw [hadd1]; exact dart1_subset_splitFanEdge _ _ hd12_1
       have htaum := dart3_tauVEF_eq_taum (V := st.ctx.V) (E := ctx1.E) ctx1.hfan ctx1.hlpfan.2.1
         hsub ⟨mem_dartsTl hd12_c1, hcard⟩
-      change 0 ≤ tauVEF_p2 st.ctx.V ctx1.E ((hypermapOfFanTl st.ctx.V ctx1.E ctx1.hfan).face
+      change 0 ≤ tauVEFP2 st.ctx.V ctx1.E ((hypermapOfFanTl st.ctx.V ctx1.E ctx1.hfan).face
         (st.ctx.g (v1, v2)))
       rw [htaum]
       have hσ : sigmaFan 0 st.ctx.V ctx1.E (st.ctx.g (v1, v2)).1 (st.ctx.g (v1, v2)).2 = st.ctx.h v0
@@ -789,7 +789,7 @@ theorem lpTau_split5_two_diags_ctx (st : LpGeoState) (hlpineq : LpIneqs)
 /-- **100% Unconditional Pent Split Combinator (`TreeOKGeo.splitPentUncond`)**:
 Discharges ALL 11 children of ANY pentagon split node `⟨.pent, [v0, v1, v2, v3, v4]⟩`
 with ZERO face-tau hypotheses (`PentTau1OK` & `PentTau2OK` eliminated completely)! -/
-theorem TreeOKGeo.splitPentUncond (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem TreeOKGeo.splitPentUncond (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {g : GraphData} {acc : LpGeoState → Prop}
     {v0 v1 v2 v3 v4 : ℕ} {cs : List LpCaseTree} (hlen : cs.length = 11)
     (h01 : (v0, v1) ∈ listOfDarts g.faces) (h12 : (v1, v2) ∈ listOfDarts g.faces)

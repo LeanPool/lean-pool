@@ -52,21 +52,21 @@ theorem c_evalPoly_pUpsX {n : Nat} (x1 x2 x6 : Poly n) (t : Fin n → ℝ) :
 theorem c_evalPoly_pCayleytr0 {n : Nat}
     (x12 x13 x14 x15 x23 x24 x25 x34 x35 : Poly n) (t : Fin n → ℝ) :
     evalPoly (pCayleytr0 x12 x13 x14 x15 x23 x24 x25 x34 x35) t =
-      cayleytr_t11 (evalPoly x12 t) (evalPoly x13 t) (evalPoly x14 t) (evalPoly x15 t)
+      cayleytrT11 (evalPoly x12 t) (evalPoly x13 t) (evalPoly x14 t) (evalPoly x15 t)
         (evalPoly x23 t) (evalPoly x24 t) (evalPoly x25 t) (evalPoly x34 t) (evalPoly x35 t) 0 := by
-  unfold pCayleytr0 cayleytr_t11
+  unfold pCayleytr0 cayleytrT11
   simp only [c_evalPoly_add, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const]
   norm_num; ring
 
 theorem c_evalPoly_pEuler2Y {n : Nat} (y1 y2 y3 y4 y5 y6 : Poly n) (t : Fin n → ℝ)
     (h1 : 0 ≤ evalPoly y1 t) (h2 : 0 ≤ evalPoly y2 t) (h3 : 0 ≤ evalPoly y3 t) :
     evalPoly (pEuler2Y y1 y2 y3 y4 y5 y6) t =
-      2 * yOfX eulerAX_t11 (evalPoly y1 t) (evalPoly y2 t) (evalPoly y3 t)
+      2 * yOfX eulerAXT11 (evalPoly y1 t) (evalPoly y2 t) (evalPoly y3 t)
         (evalPoly y4 t) (evalPoly y5 t) (evalPoly y6 t) := by
   have hs1 : Real.sqrt (evalPoly y1 t * evalPoly y1 t) = evalPoly y1 t := Real.sqrt_mul_self h1
   have hs2 : Real.sqrt (evalPoly y2 t * evalPoly y2 t) = evalPoly y2 t := Real.sqrt_mul_self h2
   have hs3 : Real.sqrt (evalPoly y3 t * evalPoly y3 t) = evalPoly y3 t := Real.sqrt_mul_self h3
-  unfold pEuler2Y yOfX eulerAX_t11
+  unfold pEuler2Y yOfX eulerAXT11
   simp only [c_evalPoly_add, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
     hs1, hs2, hs3]
   norm_num; ring

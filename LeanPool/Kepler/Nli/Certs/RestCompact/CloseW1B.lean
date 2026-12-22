@@ -182,20 +182,20 @@ private theorem glfv_i4_0_wt1 (y1 y2 y3 y4 y5 y6 : ℝ)
   by_cases h3m : y3 ≤ 2 * hplus
   · have hq := Kepler.Nli.Masters.RM3b_MQ1Sub.nliRestQITNPEA1_1_0_proved y1 y2 y3 y4 y5 y6 h1l h1h
       h2l h2h
-      (by simpa [bank_QITNPEA1lo] using h3l)
-      (by simpa [bank_QITNPEA1hi] using h3m)
-      (by simpa [bank_QITNPEA1lo] using h4l)
-      (by simpa [bank_QITNPEA1hi] using h4h) h5l h5h h6l h6h
+      (by simpa [bankQITNPEA1lo] using h3l)
+      (by simpa [bankQITNPEA1hi] using h3m)
+      (by simpa [bankQITNPEA1lo] using h4l)
+      (by simpa [bankQITNPEA1hi] using h4h) h5l h5h h6l h6h
     simp only [bankGenMid, ↓reduceIte, show (0 : ℕ) ≠ 1 from by decide] at hq
     rcases hq with hF | hR
     · exact Or.inl (by linarith)
     · exact Or.inr hR
   · have hq := Kepler.Nli.Masters.RM3b_MQ1Sub.nliRestQITNPEA1_2_0_proved y1 y2 y3 y4 y5 y6 h1l h1h
       h2l h2h
-      (by simpa [bank_QITNPEA1lo] using le_of_not_ge h3m)
-      (by simpa [bank_QITNPEA1hi] using h3h)
-      (by simpa [bank_QITNPEA1lo] using h4l)
-      (by simpa [bank_QITNPEA1hi] using h4h) h5l h5h h6l h6h
+      (by simpa [bankQITNPEA1lo] using le_of_not_ge h3m)
+      (by simpa [bankQITNPEA1hi] using h3h)
+      (by simpa [bankQITNPEA1lo] using h4l)
+      (by simpa [bankQITNPEA1hi] using h4h) h5l h5h h6l h6h
     simp only [bankGenMid, show (2 : ℕ) ≠ 1 from by decide, show (0 : ℕ) ≠ 1 from by decide,
       ↓reduceIte] at hq
     rcases hq with hF | hR
@@ -238,21 +238,21 @@ private theorem glfv_i4_1_wt1 (y1 y2 y3 y4 y5 y6 : ℝ)
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun > 0 ∨ yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 := by
   by_cases h3m : y3 ≤ 2 * hplus
   · by_cases h4m : y4 ≤ 2 * hplus
-    · have hq := CloseW0B.nliRestQITNPEA1_1_1 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
-        (by simpa [bank_QITNPEA1lo] using h3l)
-        (by simpa [bank_QITNPEA1hi] using h3m)
-        (by simpa [bank_QITNPEA1lo] using h4l)
-        (by simpa [bank_QITNPEA1hi] using h4m) h5l h5h h6l
+    · have hq := CloseW0B.nliRestQITNPEA1At1At1 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
+        (by simpa [bankQITNPEA1lo] using h3l)
+        (by simpa [bankQITNPEA1hi] using h3m)
+        (by simpa [bankQITNPEA1lo] using h4l)
+        (by simpa [bankQITNPEA1hi] using h4m) h5l h5h h6l
         h6h
       simp only [bankGenMid, ↓reduceIte] at hq
       rcases hq with hF | hR
       · exact Or.inl (by linarith)
       · exact Or.inr hR
     · have hq := Kepler.Nli.Tier1Diet.W64b5b.nliRestQITNPEA1_1_2 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
-        (by simpa [bank_QITNPEA1lo] using h3l)
-        (by simpa [bank_QITNPEA1hi] using h3m)
-        (by simpa [bank_QITNPEA1lo] using le_of_not_ge h4m)
-        (by simpa [bank_QITNPEA1hi] using h4h)
+        (by simpa [bankQITNPEA1lo] using h3l)
+        (by simpa [bankQITNPEA1hi] using h3m)
+        (by simpa [bankQITNPEA1lo] using le_of_not_ge h4m)
+        (by simpa [bankQITNPEA1hi] using h4h)
         h5l h5h h6l h6h
       simp only [bankGenMid, show (2 : ℕ) ≠ 1 from by decide, ↓reduceIte] at hq
       rcases hq with hF | hR
@@ -260,20 +260,20 @@ private theorem glfv_i4_1_wt1 (y1 y2 y3 y4 y5 y6 : ℝ)
       · exact Or.inr hR
   · by_cases h4m : y4 ≤ 2 * hplus
     · have hq := Kepler.NliBanks3.nliRestQITNPEA1_2_1 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
-        (by simpa [bank_QITNPEA1lo] using le_of_not_ge h3m)
-        (by simpa [bank_QITNPEA1hi] using h3h)
-        (by simpa [bank_QITNPEA1lo] using h4l)
-        (by simpa [bank_QITNPEA1hi] using h4m) h5l h5h h6l
+        (by simpa [bankQITNPEA1lo] using le_of_not_ge h3m)
+        (by simpa [bankQITNPEA1hi] using h3h)
+        (by simpa [bankQITNPEA1lo] using h4l)
+        (by simpa [bankQITNPEA1hi] using h4m) h5l h5h h6l
         h6h
       simp only [bankGenMid, show (2 : ℕ) ≠ 1 from by decide, ↓reduceIte] at hq
       rcases hq with hF | hR
       · exact Or.inl (by linarith)
       · exact Or.inr hR
     · have hq := Kepler.NliBanks3.nliRestQITNPEA1_2_2 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
-        (by simpa [bank_QITNPEA1lo] using le_of_not_ge h3m)
-        (by simpa [bank_QITNPEA1hi] using h3h)
-        (by simpa [bank_QITNPEA1lo] using le_of_not_ge h4m)
-        (by simpa [bank_QITNPEA1hi] using h4h)
+        (by simpa [bankQITNPEA1lo] using le_of_not_ge h3m)
+        (by simpa [bankQITNPEA1hi] using h3h)
+        (by simpa [bankQITNPEA1lo] using le_of_not_ge h4m)
+        (by simpa [bankQITNPEA1hi] using h4h)
         h5l h5h h6l h6h
       simp only [bankGenMid, show (2 : ℕ) ≠ 1 from by decide, ↓reduceIte] at hq
       rcases hq with hF | hR
@@ -410,33 +410,33 @@ private theorem eval_partA_box (s2 s3 s4 s5 s6 : Bool) (b : CBox6) (t : RestTree
         · exact hdom_b h6l h6h)
   exact Or.inr (eval_partA_rad2 b t hok (boxOK_of_check hbOK) (vec6 y1 a2 a3 a4 a5 a6) hmem hdom)
 
-theorem nliRestGLFVCVK4 : bank_GLFVCVK4 := by
+theorem nliRestGLFVCVK4 : bankGLFVCVK4 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have lift : ∀ {P Q R : Prop}, (P ∨ R) → P ∨ Q ∨ R := fun h => h.elim Or.inl (fun r => Or.inr
     (Or.inr r))
   have hpA_0_0101 := eval_partA_box true false false false true
-    Shards.nliRestGLFVCVK4.partA_i4_0_0101_box Shards.nliRestGLFVCVK4.partA_i4_0_0101_tree
+    Shards.nliRestGLFVCVK4.partAI4At0At0101Box Shards.nliRestGLFVCVK4.partAI4At0At0101Tree
     Shards.nliRestGLFVCVK4.partA_i4_0_0101_ok (by decide) h1l h1h
   have hpA_0_0111 := eval_partA_box false true false true true
-    Shards.nliRestGLFVCVK4.partA_i4_0_0111_box Shards.nliRestGLFVCVK4.partA_i4_0_0111_tree
+    Shards.nliRestGLFVCVK4.partAI4At0At0111Box Shards.nliRestGLFVCVK4.partAI4At0At0111Tree
     Shards.nliRestGLFVCVK4.partA_i4_0_0111_ok (by decide) h1l h1h
   have hpA_0_1111 := eval_partA_box true true false true true
-    Shards.nliRestGLFVCVK4.partA_i4_0_1111_box Shards.nliRestGLFVCVK4.partA_i4_0_1111_tree
+    Shards.nliRestGLFVCVK4.partAI4At0At1111Box Shards.nliRestGLFVCVK4.partAI4At0At1111Tree
     Shards.nliRestGLFVCVK4.partA_i4_0_1111_ok (by decide) h1l h1h
   have hpA_1_0011 := eval_partA_box true true true false false
-    Shards.nliRestGLFVCVK4.partA_i4_1_0011_box Shards.nliRestGLFVCVK4.partA_i4_1_0011_tree
+    Shards.nliRestGLFVCVK4.partAI4At1At0011Box Shards.nliRestGLFVCVK4.partAI4At1At0011Tree
     Shards.nliRestGLFVCVK4.partA_i4_1_0011_ok (by decide) h1l h1h
   have hpA_1_0101 := eval_partA_box true false true false true
-    Shards.nliRestGLFVCVK4.partA_i4_1_0101_box Shards.nliRestGLFVCVK4.partA_i4_1_0101_tree
+    Shards.nliRestGLFVCVK4.partAI4At1At0101Box Shards.nliRestGLFVCVK4.partAI4At1At0101Tree
     Shards.nliRestGLFVCVK4.partA_i4_1_0101_ok (by decide) h1l h1h
   have hpA_1_0110 := eval_partA_box true false true true false
-    Shards.nliRestGLFVCVK4.partA_i4_1_0110_box Shards.nliRestGLFVCVK4.partA_i4_1_0110_tree
+    Shards.nliRestGLFVCVK4.partAI4At1At0110Box Shards.nliRestGLFVCVK4.partAI4At1At0110Tree
     Shards.nliRestGLFVCVK4.partA_i4_1_0110_ok (by decide) h1l h1h
   have hpA_1_0111 := eval_partA_box false true true true true
-    Shards.nliRestGLFVCVK4.partA_i4_1_0111_box Shards.nliRestGLFVCVK4.partA_i4_1_0111_tree
+    Shards.nliRestGLFVCVK4.partAI4At1At0111Box Shards.nliRestGLFVCVK4.partAI4At1At0111Tree
     Shards.nliRestGLFVCVK4.partA_i4_1_0111_ok (by decide) h1l h1h
   have hpA_1_1111 := eval_partA_box true true true true true
-    Shards.nliRestGLFVCVK4.partA_i4_1_1111_box Shards.nliRestGLFVCVK4.partA_i4_1_1111_tree
+    Shards.nliRestGLFVCVK4.partAI4At1At1111Box Shards.nliRestGLFVCVK4.partAI4At1At1111Tree
     Shards.nliRestGLFVCVK4.partA_i4_1_1111_ok (by decide) h1l h1h
   -- Split all 5 non-y1 coords at 2*hminus (32 subboxes)
   by_cases h4s : y4 ≤ 2 * hminus

@@ -588,10 +588,10 @@ theorem DIHX_LE_PI (V : Set V3) (X : Set V3) (u v : V3) : dihX V X (u, v) ≤ Re
 /-! ## Permutation realization on short lists -/
 
 private theorem p15_natPerm_symm_apply_lt {n : ℕ} (σ : Equiv.Perm (Fin n)) (i : Fin n) :
-    (p15_natPerm σ).symm (i : ℕ) = (σ.symm i : ℕ) := by
-  have h1 : p15_natPerm σ ((σ.symm i : Fin n) : ℕ) = (i : ℕ) := by
+    (p15NatPerm σ).symm (i : ℕ) = (σ.symm i : ℕ) := by
+  have h1 : p15NatPerm σ ((σ.symm i : Fin n) : ℕ) = (i : ℕ) := by
     rw [p15_natPerm_apply_lt, Equiv.apply_symm_apply]
-  simpa using (congrArg (p15_natPerm σ).symm h1).symm
+  simpa using (congrArg (p15NatPerm σ).symm h1).symm
 
 private theorem p15_card4_distinct {α : Type*} {a b c d : α}
     (h4 : Nat.card ({a, b, c, d} : Set α) = 4) :
@@ -648,7 +648,7 @@ private theorem p15_leftActionList_of_nodup {α : Type*} [Inhabited α] {ul vl :
     Fin.ext <| hul.getElem_inj_iff.mp <| (hg i).symm.trans <| by rw [hij]; exact hg j
   let σ : Equiv.Perm (Fin ul.length) := Equiv.ofBijective g (Finite.injective_iff_bijective.mp
     hg_inj)
-  let p : Equiv.Perm ℕ := p15_natPerm σ
+  let p : Equiv.Perm ℕ := p15NatPerm σ
   refine ⟨p, fun j hj => p15_natPerm_apply_ge σ hj, p15_natPerm_permutes σ, ?_⟩
   refine List.ext_getElem (by simp [leftActionList, hlen]) fun n hnv hnl => ?_
   have hnu : n < ul.length := hlen ▸ hnv

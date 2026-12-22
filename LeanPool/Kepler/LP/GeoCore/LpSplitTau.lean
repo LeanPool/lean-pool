@@ -56,12 +56,12 @@ open Kepler.Text.LP.GeoCore.SplitTransport
 
 /-- HOL `lp_tau (V, E)`: every face of the fan hypermap has `0 ≤ tauVEF`. -/
 def LpTau (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E) : Prop :=
-  ∀ f ∈ (hypermapOfFanTl V E hfan).faceSet, 0 ≤ tauVEF_p2 V E f
+  ∀ f ∈ (hypermapOfFanTl V E hfan).faceSet, 0 ≤ tauVEFP2 V E f
 
 /-- Root `LpTau` at `E = ESTD V` from `Contravening V` and `lp_main_estimate`. -/
 theorem lpTau_of_root {V : Set V3} {hfan : FAN 0 V (ESTD V)}
     (hlpfan : LpFan V (ESTD V)) (hc : Kepler.Assembly.Contravening V)
-    (hmain : lp_main_estimate) :
+    (hmain : lpMainEstimate) :
     LpTau V (ESTD V) hfan :=
   lp_tau_estd hlpfan hc hmain
 
@@ -92,7 +92,7 @@ theorem taum_nonneg_of_apex_flat (hlpineq : LpIneqs)
     (h1 : 2 ≤ y1 ∧ y1 ≤ 2.52) (h2 : 2 ≤ y2 ∧ y2 ≤ 2.52) (h3 : 2 ≤ y3 ∧ y3 ≤ 2.52)
     (h4 : 2.52 ≤ y4 ∧ y4 ≤ sqrt8) (h5 : 2 ≤ y5 ∧ y5 ≤ 2.52) (h6 : 2 ≤ y6 ∧ y6 ≤ 2.52) :
     0 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  have hst : Kepler.Assembly.lpIneqStatement_076 :=
+  have hst : Kepler.Assembly.lpIneqStatement076 :=
     lpIneq_of_id hlpineq "6988401556" (by decide)
   have hgt := hst y1 y2 y3 y4 y5 y6
     ⟨by linarith [h1.1], by linarith [h1.2]⟩
@@ -110,7 +110,7 @@ theorem taum_nonneg_of_apex_sup_flat (hlpineq : LpIneqs)
     (h1 : 2 ≤ y1 ∧ y1 ≤ 2.52) (h2 : 2 ≤ y2 ∧ y2 ≤ 2.52) (h3 : 2 ≤ y3 ∧ y3 ≤ 2.52)
     (h4 : sqrt8 ≤ y4 ∧ y4 ≤ 3) (h5 : 2 ≤ y5 ∧ y5 ≤ 2.52) (h6 : 2 ≤ y6 ∧ y6 ≤ 2.52) :
     0 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  have hst : Kepler.Assembly.lpIneqStatement_059 :=
+  have hst : Kepler.Assembly.lpIneqStatement059 :=
     lpIneq_of_id hlpineq "1642527039" (by decide)
   have hgt := hst y1 y2 y3 y4 y5 y6
     ⟨by linarith [h1.1], by linarith [h1.2]⟩
@@ -129,7 +129,7 @@ theorem taum_nonneg_of_apex_A (hlpineq : LpIneqs)
     (h1 : 2 ≤ y1 ∧ y1 ≤ 2.52) (h2 : 2 ≤ y2 ∧ y2 ≤ 2.52) (h3 : 2 ≤ y3 ∧ y3 ≤ 2.52)
     (h4 : 2 ≤ y4 ∧ y4 ≤ 2.52) (h5 : 2.52 ≤ y5 ∧ y5 ≤ sqrt8) (h6 : 2.52 ≤ y6 ∧ y6 ≤ sqrt8) :
     0 ≤ taum y1 y2 y3 y4 y5 y6 := by
-  have hst : Kepler.Assembly.lpIneqStatement_069 :=
+  have hst : Kepler.Assembly.lpIneqStatement069 :=
     lpIneq_of_id hlpineq "8082208587" (by decide)
   have hgt := hst y1 y2 y3 y4 y5 y6
     ⟨by linarith [h1.1], by linarith [h1.2]⟩
@@ -462,7 +462,7 @@ theorem lpTau_split5_one_diag_of_quad {V : Set V3} {E : Set (Set V3)} (hlpfan : 
     {d : V3 × V3} (hd5 : d ∈ dartsK 5 (hypermapOfFanTl V E hlpfan.1))
     (hfan2 : FAN 0 V (addDiag V E d))
     (hb5 : y5Fan V E d ≤ 2.52) (hb6 : y6Fan d ≤ 2.52) (hy4 : y4pFan V E d ≤ sqrt8)
-    (htau_q : 0 ≤ tauVEF_p2 V (addDiag V E d)
+    (htau_q : 0 ≤ tauVEFP2 V (addDiag V E d)
       ((hypermapOfFanTl V (addDiag V E d) hfan2).face (sigmaFan 0 V E d.1 d.2, d.2))) :
     LpTau V (addDiag V E d) hfan2 := by
   rcases d with ⟨v, w⟩

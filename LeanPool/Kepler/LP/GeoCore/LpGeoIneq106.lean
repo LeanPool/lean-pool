@@ -50,7 +50,7 @@ private theorem lpIneq_of_id (hlpineq : Kepler.Assembly.LpIneqs) (id : String)
 all 14 families (`tau4`, `tau5`, `tau6`, `ineq107`–`ineq117`) hold at
 `ctx.P = lpGeoPoint` under `modelOfReal` (definitionally `semOfXR`). -/
 theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate)
     {f : FamX} (hf : isStdNonlin14 f = true) {i : Nat} (hi : i ∈ famIndicesX ctx.gdata f) :
     mSatRX ctx.P (modelOfReal ctx.gdata f i) := by
   have hsub : ctx.V ⊆ ballAnnulus := ctx.hlpfan.2.2.2.1
@@ -73,7 +73,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
             ⟨by linarith [y5_lo ctx.hfan hpack hd1], by linarith [y5_hi_std2 ctx.hfan hE hd1, hh0]⟩,
             ⟨by linarith [y6_lo ctx.hfan hpack hd1], by linarith [y6_hi_std2 hE hd1, hh0]⟩⟩
   have htau3_nn : ∀ hi3 : i ∈ dartKIdx ctx.gdata 3,
-      0 ≤ tauVEF_p2 ctx.V ctx.E ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 3
+      0 ≤ tauVEFP2 ctx.V ctx.E ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 3
         i))) := fun hi3 => by
     have hd3 := ctx.g_dk_mem_dartsK hi3
     rcases ctx with ⟨V, E, hfan, L, hL, hnodes, g, h, hlpfan, hgBij, hcomm, hbijH, hgdec, hiff⟩
@@ -90,7 +90,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
       linarith
   | ineq117 =>
     obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hbox3 hi
-    have hst : Kepler.Assembly.lpIneqStatement_090 := lpIneq_of_id hlpineq "5735387903" (by decide)
+    have hst : Kepler.Assembly.lpIneqStatement090 := lpIneq_of_id hlpineq "5735387903" (by decide)
     have hgt := hst _ _ _ _ _ _ b1 b2 b3 b4 b5 b6
     have haz := azimDart_eq_dihY_clean ctx.hfan hfs (ctx.g_mem_dart1 (ctx.dk_mem_darts hi))
     rw [y4p_eq_y4 ctx.hfan (ctx.g_dk_mem_dartsK hi)] at haz
@@ -115,7 +115,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
         linarith
     · -- ineq107 (5957966880)
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hbox3 hi
-      have hst : Kepler.Assembly.lpIneqStatement_080 := lpIneq_of_id hlpineq "5957966880" (by
+      have hst : Kepler.Assembly.lpIneqStatement080 := lpIneq_of_id hlpineq "5957966880" (by
         decide)
       have hgt := hst _ _ _ _ _ _ b1 b2 b3 b4 b5 b6
       have hrh := rhazimFan_eq_rhazim_clean ctx.hfan hfs hsub (ctx.g_mem_dart1 (ctx.dk_mem_darts
@@ -124,7 +124,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
       unpack_row; rw [hrh]; norm_num; linarith
     · -- ineq108 (3526497018)
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hbox3 hi
-      have hst : Kepler.Assembly.lpIneqStatement_081 := lpIneq_of_id hlpineq "3526497018" (by
+      have hst : Kepler.Assembly.lpIneqStatement081 := lpIneq_of_id hlpineq "3526497018" (by
         decide)
       have hgt := hst _ _ _ _ _ _ b1 b2 b3 b4 b5 b6
       have haz := azimDart_eq_dihY_clean ctx.hfan hfs (ctx.g_mem_dart1 (ctx.dk_mem_darts hi))
@@ -132,7 +132,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
       unpack_row; rw [haz]; norm_num; linarith
     · -- ineq109 (4047599236)
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hbox3 hi
-      have hst : Kepler.Assembly.lpIneqStatement_082 := lpIneq_of_id hlpineq "4047599236" (by
+      have hst : Kepler.Assembly.lpIneqStatement082 := lpIneq_of_id hlpineq "4047599236" (by
         decide)
       have hgt := hst _ _ _ _ _ _ b1 b2 b3 b4 b5 b6
       have haz := azimDart_eq_dihY_clean ctx.hfan hfs (ctx.g_mem_dart1 (ctx.dk_mem_darts hi))
@@ -140,7 +140,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
       unpack_row; rw [haz]; norm_num; linarith
     · -- ineq111 (7394240696)
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hbox3 hi
-      have hst : Kepler.Assembly.lpIneqStatement_084 := lpIneq_of_id hlpineq "7394240696" (by
+      have hst : Kepler.Assembly.lpIneqStatement084 := lpIneq_of_id hlpineq "7394240696" (by
         decide)
       have hgt := hst _ _ _ _ _ _ b1 b2 b3 b4 b5 b6
       have hdL := ctx.dk_mem_darts hi
@@ -148,7 +148,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
       unpack_row; unfold lpsolList; rw [ctx.lpFanFace_faceOf_eq hdL, hsol]; norm_num; linarith
     · -- ineq112 (1395142356)
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hbox3 hi
-      have hst : Kepler.Assembly.lpIneqStatement_085 := lpIneq_of_id hlpineq "1395142356" (by
+      have hst : Kepler.Assembly.lpIneqStatement085 := lpIneq_of_id hlpineq "1395142356" (by
         decide)
       have hgt := hst _ _ _ _ _ _ b1 b2 b3 b4 b5 b6
       have hdL := ctx.dk_mem_darts hi
@@ -156,7 +156,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
       unpack_row; unfold lptauList; rw [ctx.lpFanFace_faceOf_eq hdL, htau]; norm_num; linarith
     · -- ineq113 (4667071578)
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hbox3 hi
-      have hst : Kepler.Assembly.lpIneqStatement_086 := lpIneq_of_id hlpineq "4667071578" (by
+      have hst : Kepler.Assembly.lpIneqStatement086 := lpIneq_of_id hlpineq "4667071578" (by
         decide)
       have hgt := hst _ _ _ _ _ _ b1 b2 b3 b4 b5 b6
       have hdL := ctx.dk_mem_darts hi; have hd3 := ctx.g_dk_mem_dartsK hi
@@ -166,7 +166,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
       unpack_row; unfold lptauList; rw [ctx.lpFanFace_faceOf_eq hdL, htau, haz]; norm_num; linarith
     · -- ineq114 (8519146937)
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hbox3 hi
-      have hst : Kepler.Assembly.lpIneqStatement_087 := lpIneq_of_id hlpineq "8519146937" (by
+      have hst : Kepler.Assembly.lpIneqStatement087 := lpIneq_of_id hlpineq "8519146937" (by
         decide)
       have hgt := hst _ _ _ _ _ _ b1 b2 b3 b4 b5 b6
       have hdL := ctx.dk_mem_darts hi; have hd3 := ctx.g_dk_mem_dartsK hi
@@ -176,7 +176,7 @@ theorem mSatRX_stdNonlin14 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
       unpack_row; unfold lptauList; rw [ctx.lpFanFace_faceOf_eq hdL, htau, haz]; norm_num; linarith
     · -- ineq115 (3296257235)
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hbox3 hi
-      have hst : Kepler.Assembly.lpIneqStatement_088 := lpIneq_of_id hlpineq "3296257235" (by
+      have hst : Kepler.Assembly.lpIneqStatement088 := lpIneq_of_id hlpineq "3296257235" (by
         decide)
       have hgt := hst _ _ _ _ _ _ b1 b2 b3 b4 b5 b6
       have hdL := ctx.dk_mem_darts hi; have hd3 := ctx.g_dk_mem_dartsK hi
@@ -500,7 +500,7 @@ theorem mSatRX_ineq106_guarded (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
     ⟨by linarith [y5_lo ctx.hfan hpack hd1], by linarith [y5_hi_std2 ctx.hfan hE hd1, hh0]⟩
   have hb6 : (2 : ℝ) ≤ y6Fan (ctx.g (dr ctx.gdata i)) ∧ y6Fan (ctx.g (dr ctx.gdata i)) ≤ 2.52 :=
     ⟨by linarith [y6_lo ctx.hfan hpack hd1], by linarith [y6_hi_std2 hE hd1, hh0]⟩
-  have hst : Kepler.Assembly.lpIneqStatement_079 :=
+  have hst : Kepler.Assembly.lpIneqStatement079 :=
     lpIneq_of_id' hlpineq "3020140039" (by decide)
   have hgt79 := hst _ _ _ 2.52 _ _
     ⟨by linarith [hb1.1], hb1.2⟩ ⟨by linarith [hb2.1], hb2.2⟩
@@ -533,9 +533,9 @@ theorem mSatRX_ineq106_guarded (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
 `Lp_details.quad_3862621143_revised`) to `modelOfReal` for `ineq119`. -/
 theorem mSatRX_ineq119_of_quad (ctx : LpGeoCtx) {i : Nat}
     (hi : i ∈ famIndicesX ctx.gdata (.inl .ineq119))
-    (htau_nn : 0 ≤ tauVEF_p2 ctx.V ctx.E
+    (htau_nn : 0 ≤ tauVEFP2 ctx.V ctx.E
         ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 4 i))))
-    (hq : 0 ≤ tauVEF_p2 ctx.V ctx.E
+    (hq : 0 ≤ tauVEFP2 ctx.V ctx.E
         ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 4 i)))
       - 0.453 * azimDart ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)) + 0.777) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.inl .ineq119) i) := by
@@ -551,9 +551,9 @@ theorem mSatRX_ineq119_of_quad (ctx : LpGeoCtx) {i : Nat}
 `Lp_details.quad_4240815464_a`) to `modelOfReal` for `ineq120`. -/
 theorem mSatRX_ineq120_of_quad (ctx : LpGeoCtx) {i : Nat}
     (hi : i ∈ famIndicesX ctx.gdata (.inl .ineq120))
-    (htau_nn : 0 ≤ tauVEF_p2 ctx.V ctx.E
+    (htau_nn : 0 ≤ tauVEFP2 ctx.V ctx.E
         ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 4 i))))
-    (hq : 0 ≤ tauVEF_p2 ctx.V ctx.E
+    (hq : 0 ≤ tauVEFP2 ctx.V ctx.E
         ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 4 i)))
       + 0.7573 * azimDart ctx.V ctx.E (ctx.g (dk ctx.gdata 4 i)) - 1.433) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.inl .ineq120) i) := by
@@ -666,7 +666,7 @@ theorem dart3_sol_eq_solY_at_P (ctx : LpGeoCtx) {i : Nat} (hi : i ∈ dartKIdx c
   rw [ctx.lpFanFace_faceOf_eq hdL, hsol]
 
 theorem dart3_tau_eq_taum_at_P (ctx : LpGeoCtx) {i : Nat} (hi : i ∈ dartKIdx ctx.gdata 3)
-    (htau_nn : 0 ≤ tauVEF_p2 ctx.V ctx.E
+    (htau_nn : 0 ≤ tauVEFP2 ctx.V ctx.E
       ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 3 i)))) :
     let d := ctx.g (dk ctx.gdata 3 i)
     ctx.P (.inl (.tau (ctx.gdata.faceOf (dk ctx.gdata 3 i)))) =

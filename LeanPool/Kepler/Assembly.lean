@@ -71,7 +71,7 @@ theorem proj_nliContrav_SurroundedECTC (V : Set V3) (hc : Contravening V) :
     ∀ v ∈ V, surroundedNode V (ECTC V) v ∨ ‖v‖ = 2 := hc.2.2.2.2.2.2
 
 theorem proj_nli_PackNonlinearNonOx3q1h (h : TheNonlinearInequalities) :
-    pack_nonlinear_non_ox3q1h := h.1
+    packNonlinearNonOx3q1h := h.1
 
 theorem proj_nli_Ox3q1hP25 (h : TheNonlinearInequalities) : ox3q1hP25 := h.2.1
 

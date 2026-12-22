@@ -15,10 +15,10 @@ public import LeanPool.Kepler.Nli.Certs.OxCompact.Masters.WingAA1Core
 
 @[expose] public section
 
-namespace Kepler.Nli.Masters.Shards.RM2_Wing_H_HH_B0_S00
+namespace Kepler.Nli.Masters.Shards.RM2WingHHHB0S00
 
 open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
-open Kepler.Nli.Masters.Shards.RM2_Cfg
+open Kepler.Nli.Masters.Shards.RM2Cfg
 
 
 /-- Batch of two-variable interval certificate leaves for upstream entry `b0`. -/
@@ -34,7 +34,7 @@ noncomputable def b0 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok0 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b0 = true := by decide +kernel
+private theorem ok0 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b1`. -/
 noncomputable def b1 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2
@@ -48,7 +48,7 @@ noncomputable def b1 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩⟩
 ]
-private theorem ok1 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b1 = true := by decide +kernel
+private theorem ok1 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b1 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b2`. -/
 noncomputable def b2 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(102897
@@ -62,7 +62,7 @@ noncomputable def b2 : List LeafD2 := [
       : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩⟩,
   ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩⟩
 ]
-private theorem ok2 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b2 = true := by decide +kernel
+private theorem ok2 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b2 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b3`. -/
 noncomputable def b3 : List LeafD2 := [
   ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2
@@ -76,7 +76,7 @@ noncomputable def b3 : List LeafD2 := [
       49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok3 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b3 = true := by decide +kernel
+private theorem ok3 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b3 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b4`. -/
 noncomputable def b4 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int),
@@ -90,7 +90,7 @@ noncomputable def b4 : List LeafD2 := [
       Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok4 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b4 = true := by decide +kernel
+private theorem ok4 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b4 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b5`. -/
 noncomputable def b5 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(12927 : Int), 4999⟩ ⟨(2 :
@@ -104,7 +104,7 @@ noncomputable def b5 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok5 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b5 = true := by decide +kernel
+private theorem ok5 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b5 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b6`. -/
 noncomputable def b6 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(12927 : Int), 4999⟩ ⟨(102897
@@ -118,7 +118,7 @@ noncomputable def b6 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok6 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b6 = true := by decide +kernel
+private theorem ok6 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b6 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b7`. -/
 noncomputable def b7 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -132,7 +132,7 @@ noncomputable def b7 : List LeafD2 := [
       Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok7 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b7 = true := by decide +kernel
+private theorem ok7 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b7 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b8`. -/
 noncomputable def b8 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 :
@@ -146,7 +146,7 @@ noncomputable def b8 : List LeafD2 := [
       ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok8 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b8 = true := by decide +kernel
+private theorem ok8 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b8 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b9`. -/
 noncomputable def b9 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(52897
@@ -160,7 +160,7 @@ noncomputable def b9 : List LeafD2 := [
       49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok9 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b9 = true := by decide +kernel
+private theorem ok9 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b9 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b10`. -/
 noncomputable def b10 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -174,7 +174,7 @@ noncomputable def b10 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok10 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b10 = true := by decide +kernel
+private theorem ok10 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b10 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b11`. -/
 noncomputable def b11 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -188,7 +188,7 @@ noncomputable def b11 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok11 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b11 = true := by decide +kernel
+private theorem ok11 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b11 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b12`. -/
 noncomputable def b12 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 :
@@ -202,7 +202,7 @@ noncomputable def b12 : List LeafD2 := [
       ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(108691 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩⟩
 ]
-private theorem ok12 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b12 = true := by decide +kernel
+private theorem ok12 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b12 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b13`. -/
 noncomputable def b13 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int),
@@ -216,7 +216,7 @@ noncomputable def b13 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok13 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b13 = true := by decide +kernel
+private theorem ok13 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b13 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b14`. -/
 noncomputable def b14 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(12927 : Int), 4999⟩ ⟨(52897 :
@@ -230,7 +230,7 @@ noncomputable def b14 : List LeafD2 := [
       49999⟩ ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok14 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b14 = true := by decide +kernel
+private theorem ok14 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b14 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b15`. -/
 noncomputable def b15 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -244,7 +244,7 @@ noncomputable def b15 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok15 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b15 = true := by decide +kernel
+private theorem ok15 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b15 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b16`. -/
 noncomputable def b16 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -258,7 +258,7 @@ noncomputable def b16 : List LeafD2 := [
       : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(108691 : Int), 49999⟩ ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok16 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b16 = true := by decide +kernel
+private theorem ok16 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b16 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b17`. -/
 noncomputable def b17 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩
@@ -272,7 +272,7 @@ noncomputable def b17 : List LeafD2 := [
       ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(108691 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok17 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b17 = true := by decide +kernel
+private theorem ok17 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b17 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b18`. -/
 noncomputable def b18 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(102897 :
@@ -286,7 +286,7 @@ noncomputable def b18 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(108691 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok18 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b18 = true := by decide +kernel
+private theorem ok18 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b18 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b19`. -/
 noncomputable def b19 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(108691 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 :
@@ -300,7 +300,7 @@ noncomputable def b19 : List LeafD2 := [
       Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(108691 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok19 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b19 = true := by decide +kernel
+private theorem ok19 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b19 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b20`. -/
 noncomputable def b20 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -314,7 +314,7 @@ noncomputable def b20 : List LeafD2 := [
       Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok20 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b20 = true := by decide +kernel
+private theorem ok20 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b20 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b21`. -/
 noncomputable def b21 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -328,7 +328,7 @@ noncomputable def b21 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(108691 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok21 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b21 = true := by decide +kernel
+private theorem ok21 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b21 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b22`. -/
 noncomputable def b22 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -342,7 +342,7 @@ noncomputable def b22 : List LeafD2 := [
       Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(108691 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok22 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b22 = true := by decide +kernel
+private theorem ok22 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b22 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b23`. -/
 noncomputable def b23 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -356,7 +356,7 @@ noncomputable def b23 : List LeafD2 := [
       Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(108691 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok23 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b23 = true := by decide +kernel
+private theorem ok23 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b23 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b24`. -/
 noncomputable def b24 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(102897 :
@@ -370,7 +370,7 @@ noncomputable def b24 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok24 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b24 = true := by decide +kernel
+private theorem ok24 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b24 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b25`. -/
 noncomputable def b25 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -384,7 +384,7 @@ noncomputable def b25 : List LeafD2 := [
       49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(108691 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok25 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b25 = true := by decide +kernel
+private theorem ok25 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b25 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b26`. -/
 noncomputable def b26 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int),
@@ -398,7 +398,7 @@ noncomputable def b26 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok26 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b26 = true := by decide +kernel
+private theorem ok26 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b26 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b27`. -/
 noncomputable def b27 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -412,7 +412,7 @@ noncomputable def b27 : List LeafD2 := [
       49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok27 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b27 = true := by decide +kernel
+private theorem ok27 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b27 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b28`. -/
 noncomputable def b28 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -426,7 +426,7 @@ noncomputable def b28 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(108691 : Int), 49999⟩ ⟨(108691 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok28 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b28 = true := by decide +kernel
+private theorem ok28 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b28 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b29`. -/
 noncomputable def b29 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(108691 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 :
@@ -440,7 +440,7 @@ noncomputable def b29 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok29 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b29 = true := by decide +kernel
+private theorem ok29 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b29 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b30`. -/
 noncomputable def b30 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897
@@ -454,7 +454,7 @@ noncomputable def b30 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok30 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b30 = true := by decide +kernel
+private theorem ok30 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b30 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b31`. -/
 noncomputable def b31 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -468,7 +468,7 @@ noncomputable def b31 : List LeafD2 := [
       Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(12927 : Int), 4999⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok31 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b31 = true := by decide +kernel
+private theorem ok31 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b31 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b32`. -/
 noncomputable def b32 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int),
@@ -482,7 +482,7 @@ noncomputable def b32 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok32 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b32 = true := by decide +kernel
+private theorem ok32 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b32 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b33`. -/
 noncomputable def b33 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 :
@@ -496,7 +496,7 @@ noncomputable def b33 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok33 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b33 = true := by decide +kernel
+private theorem ok33 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b33 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b34`. -/
 noncomputable def b34 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩
@@ -510,7 +510,7 @@ noncomputable def b34 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok34 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b34 = true := by decide +kernel
+private theorem ok34 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b34 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b35`. -/
 noncomputable def b35 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -524,7 +524,7 @@ noncomputable def b35 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok35 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b35 = true := by decide +kernel
+private theorem ok35 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b35 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b36`. -/
 noncomputable def b36 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -538,7 +538,7 @@ noncomputable def b36 : List LeafD2 := [
       Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok36 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b36 = true := by decide +kernel
+private theorem ok36 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b36 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b37`. -/
 noncomputable def b37 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -552,7 +552,7 @@ noncomputable def b37 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok37 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b37 = true := by decide +kernel
+private theorem ok37 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b37 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b38`. -/
 noncomputable def b38 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -566,7 +566,7 @@ noncomputable def b38 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok38 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b38 = true := by decide +kernel
+private theorem ok38 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b38 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b39`. -/
 noncomputable def b39 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -580,7 +580,7 @@ noncomputable def b39 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok39 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b39 = true := by decide +kernel
+private theorem ok39 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b39 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b40`. -/
 noncomputable def b40 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 :
@@ -594,7 +594,7 @@ noncomputable def b40 : List LeafD2 := [
       : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok40 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b40 = true := by decide +kernel
+private theorem ok40 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b40 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b41`. -/
 noncomputable def b41 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -608,7 +608,7 @@ noncomputable def b41 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok41 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b41 = true := by decide +kernel
+private theorem ok41 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b41 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b42`. -/
 noncomputable def b42 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -622,7 +622,7 @@ noncomputable def b42 : List LeafD2 := [
       49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok42 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b42 = true := by decide +kernel
+private theorem ok42 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b42 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b43`. -/
 noncomputable def b43 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -636,7 +636,7 @@ noncomputable def b43 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(108691 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok43 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b43 = true := by decide +kernel
+private theorem ok43 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b43 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b44`. -/
 noncomputable def b44 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -650,7 +650,7 @@ noncomputable def b44 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok44 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b44 = true := by decide +kernel
+private theorem ok44 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b44 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b45`. -/
 noncomputable def b45 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -664,7 +664,7 @@ noncomputable def b45 : List LeafD2 := [
       Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(108691 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok45 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b45 = true := by decide +kernel
+private theorem ok45 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b45 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b46`. -/
 noncomputable def b46 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -678,7 +678,7 @@ noncomputable def b46 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(108691 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok46 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b46 = true := by decide +kernel
+private theorem ok46 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b46 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b47`. -/
 noncomputable def b47 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -692,7 +692,7 @@ noncomputable def b47 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok47 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b47 = true := by decide +kernel
+private theorem ok47 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b47 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b48`. -/
 noncomputable def b48 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int),
@@ -706,7 +706,7 @@ noncomputable def b48 : List LeafD2 := [
       : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok48 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b48 = true := by decide +kernel
+private theorem ok48 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b48 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b49`. -/
 noncomputable def b49 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -720,7 +720,7 @@ noncomputable def b49 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok49 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b49 = true := by decide +kernel
+private theorem ok49 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b49 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b50`. -/
 noncomputable def b50 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩
@@ -734,7 +734,7 @@ noncomputable def b50 : List LeafD2 := [
       Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok50 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b50 = true := by decide +kernel
+private theorem ok50 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b50 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b51`. -/
 noncomputable def b51 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -748,7 +748,7 @@ noncomputable def b51 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok51 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b51 = true := by decide +kernel
+private theorem ok51 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b51 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b52`. -/
 noncomputable def b52 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -762,7 +762,7 @@ noncomputable def b52 : List LeafD2 := [
       : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok52 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b52 = true := by decide +kernel
+private theorem ok52 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b52 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b53`. -/
 noncomputable def b53 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 :
@@ -776,7 +776,7 @@ noncomputable def b53 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok53 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b53 = true := by decide +kernel
+private theorem ok53 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b53 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b54`. -/
 noncomputable def b54 : List LeafD2 := [
   ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 :
@@ -790,7 +790,7 @@ noncomputable def b54 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok54 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b54 = true := by decide +kernel
+private theorem ok54 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b54 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b55`. -/
 noncomputable def b55 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -804,7 +804,7 @@ noncomputable def b55 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok55 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b55 = true := by decide +kernel
+private theorem ok55 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b55 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b56`. -/
 noncomputable def b56 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -818,7 +818,7 @@ noncomputable def b56 : List LeafD2 := [
       : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok56 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b56 = true := by decide +kernel
+private theorem ok56 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b56 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b57`. -/
 noncomputable def b57 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -832,7 +832,7 @@ noncomputable def b57 : List LeafD2 := [
       6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok57 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b57 = true := by decide +kernel
+private theorem ok57 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b57 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b58`. -/
 noncomputable def b58 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -846,7 +846,7 @@ noncomputable def b58 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok58 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b58 = true := by decide +kernel
+private theorem ok58 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b58 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b59`. -/
 noncomputable def b59 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -860,7 +860,7 @@ noncomputable def b59 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok59 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b59 = true := by decide +kernel
+private theorem ok59 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b59 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b60`. -/
 noncomputable def b60 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -874,7 +874,7 @@ noncomputable def b60 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok60 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b60 = true := by decide +kernel
+private theorem ok60 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b60 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b61`. -/
 noncomputable def b61 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int),
@@ -888,7 +888,7 @@ noncomputable def b61 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok61 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b61 = true := by decide +kernel
+private theorem ok61 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b61 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b62`. -/
 noncomputable def b62 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -902,7 +902,7 @@ noncomputable def b62 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok62 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b62 = true := by decide +kernel
+private theorem ok62 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b62 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b63`. -/
 noncomputable def b63 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -916,7 +916,7 @@ noncomputable def b63 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok63 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b63 = true := by decide +kernel
+private theorem ok63 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b63 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b64`. -/
 noncomputable def b64 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -930,7 +930,7 @@ noncomputable def b64 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok64 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b64 = true := by decide +kernel
+private theorem ok64 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b64 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b65`. -/
 noncomputable def b65 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(58691 :
@@ -944,7 +944,7 @@ noncomputable def b65 : List LeafD2 := [
       6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok65 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b65 = true := by decide +kernel
+private theorem ok65 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b65 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b66`. -/
 noncomputable def b66 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -958,7 +958,7 @@ noncomputable def b66 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok66 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b66 = true := by decide +kernel
+private theorem ok66 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b66 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b67`. -/
 noncomputable def b67 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -972,7 +972,7 @@ noncomputable def b67 : List LeafD2 := [
       Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok67 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b67 = true := by decide +kernel
+private theorem ok67 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b67 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b68`. -/
 noncomputable def b68 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -986,7 +986,7 @@ noncomputable def b68 : List LeafD2 := [
       : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok68 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b68 = true := by decide +kernel
+private theorem ok68 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b68 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b69`. -/
 noncomputable def b69 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -1000,7 +1000,7 @@ noncomputable def b69 : List LeafD2 := [
       : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok69 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b69 = true := by decide +kernel
+private theorem ok69 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b69 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b70`. -/
 noncomputable def b70 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -1014,7 +1014,7 @@ noncomputable def b70 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok70 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b70 = true := by decide +kernel
+private theorem ok70 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b70 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b71`. -/
 noncomputable def b71 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -1028,7 +1028,7 @@ noncomputable def b71 : List LeafD2 := [
       Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok71 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b71 = true := by decide +kernel
+private theorem ok71 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b71 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b72`. -/
 noncomputable def b72 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 :
@@ -1042,7 +1042,7 @@ noncomputable def b72 : List LeafD2 := [
       : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22897 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok72 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b72 = true := by decide +kernel
+private theorem ok72 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b72 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b73`. -/
 noncomputable def b73 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int),
@@ -1056,7 +1056,7 @@ noncomputable def b73 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(22897 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok73 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b73 = true := by decide +kernel
+private theorem ok73 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b73 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b74`. -/
 noncomputable def b74 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -1070,7 +1070,7 @@ noncomputable def b74 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22897 : Int), 9999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok74 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b74 = true := by decide +kernel
+private theorem ok74 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b74 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b75`. -/
 noncomputable def b75 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(22897 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int),
@@ -1084,7 +1084,7 @@ noncomputable def b75 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok75 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b75 = true := by decide +kernel
+private theorem ok75 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b75 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b76`. -/
 noncomputable def b76 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 :
@@ -1098,7 +1098,7 @@ noncomputable def b76 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok76 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b76 = true := by decide +kernel
+private theorem ok76 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b76 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b77`. -/
 noncomputable def b77 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -1112,7 +1112,7 @@ noncomputable def b77 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok77 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b77 = true := by decide +kernel
+private theorem ok77 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b77 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b78`. -/
 noncomputable def b78 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -1126,7 +1126,7 @@ noncomputable def b78 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok78 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b78 = true := by decide +kernel
+private theorem ok78 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b78 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b79`. -/
 noncomputable def b79 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -1140,7 +1140,7 @@ noncomputable def b79 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok79 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b79 = true := by decide +kernel
+private theorem ok79 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b79 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b80`. -/
 noncomputable def b80 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -1154,7 +1154,7 @@ noncomputable def b80 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok80 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b80 = true := by decide +kernel
+private theorem ok80 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b80 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b81`. -/
 noncomputable def b81 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -1168,7 +1168,7 @@ noncomputable def b81 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok81 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b81 = true := by decide +kernel
+private theorem ok81 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b81 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b82`. -/
 noncomputable def b82 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int),
@@ -1182,7 +1182,7 @@ noncomputable def b82 : List LeafD2 := [
       : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok82 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b82 = true := by decide +kernel
+private theorem ok82 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b82 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b83`. -/
 noncomputable def b83 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -1196,7 +1196,7 @@ noncomputable def b83 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok83 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b83 = true := by decide +kernel
+private theorem ok83 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b83 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b84`. -/
 noncomputable def b84 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -1210,7 +1210,7 @@ noncomputable def b84 : List LeafD2 := [
       : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok84 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b84 = true := by decide +kernel
+private theorem ok84 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b84 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b85`. -/
 noncomputable def b85 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -1224,7 +1224,7 @@ noncomputable def b85 : List LeafD2 := [
       Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok85 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b85 = true := by decide +kernel
+private theorem ok85 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b85 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b86`. -/
 noncomputable def b86 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -1238,7 +1238,7 @@ noncomputable def b86 : List LeafD2 := [
       : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok86 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b86 = true := by decide +kernel
+private theorem ok86 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b86 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b87`. -/
 noncomputable def b87 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 :
@@ -1252,7 +1252,7 @@ noncomputable def b87 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok87 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b87 = true := by decide +kernel
+private theorem ok87 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b87 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b88`. -/
 noncomputable def b88 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int),
@@ -1266,7 +1266,7 @@ noncomputable def b88 : List LeafD2 := [
       6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok88 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b88 = true := by decide +kernel
+private theorem ok88 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b88 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b89`. -/
 noncomputable def b89 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 :
@@ -1280,7 +1280,7 @@ noncomputable def b89 : List LeafD2 := [
       : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok89 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b89 = true := by decide +kernel
+private theorem ok89 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b89 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b90`. -/
 noncomputable def b90 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 :
@@ -1294,7 +1294,7 @@ noncomputable def b90 : List LeafD2 := [
       Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok90 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b90 = true := by decide +kernel
+private theorem ok90 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b90 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b91`. -/
 noncomputable def b91 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int),
@@ -1308,7 +1308,7 @@ noncomputable def b91 : List LeafD2 := [
       6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok91 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b91 = true := by decide +kernel
+private theorem ok91 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b91 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b92`. -/
 noncomputable def b92 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int),
@@ -1322,7 +1322,7 @@ noncomputable def b92 : List LeafD2 := [
       6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok92 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b92 = true := by decide +kernel
+private theorem ok92 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b92 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b93`. -/
 noncomputable def b93 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 :
@@ -1336,15 +1336,15 @@ noncomputable def b93 : List LeafD2 := [
       : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok93 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b93 = true := by decide +kernel
+private theorem ok93 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b93 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b94`. -/
 noncomputable def b94 : List LeafD2 := [
   ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok94 : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b94 = true := by decide +kernel
+private theorem ok94 : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b94 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `leaves`. -/
 noncomputable def leaves : List LeafD2 := ((((((b0 ++ b1) ++ (b2 ++ (b3 ++ b4))) ++ ((b5 ++ (b6 ++ b7)) ++ (b8 ++ (b9 ++ b10)))) ++ (((b11 ++ (b12 ++ b13)) ++ (b14 ++ (b15 ++ b16))) ++ ((b17 ++ (b18 ++ b19)) ++ (b20 ++ (b21 ++ b22))))) ++ ((((b23 ++ (b24 ++ b25)) ++ (b26 ++ (b27 ++ b28))) ++ ((b29 ++ (b30 ++ b31)) ++ (b32 ++ (b33 ++ b34)))) ++ (((b35 ++ (b36 ++ b37)) ++ (b38 ++ (b39 ++ b40))) ++ ((b41 ++ (b42 ++ b43)) ++ (b44 ++ (b45 ++ b46)))))) ++ (((((b47 ++ (b48 ++ b49)) ++ (b50 ++ (b51 ++ b52))) ++ ((b53 ++ (b54 ++ b55)) ++ (b56 ++ (b57 ++ b58)))) ++ (((b59 ++ (b60 ++ b61)) ++ (b62 ++ (b63 ++ b64))) ++ ((b65 ++ (b66 ++ b67)) ++ (b68 ++ (b69 ++ b70))))) ++ ((((b71 ++ (b72 ++ b73)) ++ (b74 ++ (b75 ++ b76))) ++ ((b77 ++ (b78 ++ b79)) ++ (b80 ++ (b81 ++ b82)))) ++ (((b83 ++ (b84 ++ b85)) ++ (b86 ++ (b87 ++ b88))) ++ ((b89 ++ (b90 ++ b91)) ++ (b92 ++ (b93 ++ b94)))))))
-theorem ok : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 leaves = true :=
+theorem ok : checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 leaves = true :=
   checkD2WingBatchAA1_append (checkD2WingBatchAA1_append (checkD2WingBatchAA1_append
     (checkD2WingBatchAA1_append (checkD2WingBatchAA1_append (checkD2WingBatchAA1_append (ok0) (ok1))
     (checkD2WingBatchAA1_append (ok2) (checkD2WingBatchAA1_append (ok3) (ok4))))
@@ -1386,4 +1386,4 @@ theorem ok : checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 leaves = true :=
     (checkD2WingBatchAA1_append (ok89) (checkD2WingBatchAA1_append (ok90) (ok91)))
     (checkD2WingBatchAA1_append (ok92) (checkD2WingBatchAA1_append (ok93) (ok94)))))))
 
-end Kepler.Nli.Masters.Shards.RM2_Wing_H_HH_B0_S00
+end Kepler.Nli.Masters.Shards.RM2WingHHHB0S00

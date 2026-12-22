@@ -64,7 +64,7 @@ noncomputable def x1DeltaY (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
 /--
 HOL `lp_ineqs` Article 0 `6184614449` (main_estimate_ineq.hl:1066).
 -/
-def lpIneqStatement_000 : Prop :=
+def lpIneqStatement000 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -77,7 +77,7 @@ def lpIneqStatement_000 : Prop :=
 /--
 HOL `lp_ineqs` Article 5 `3137600529` (ineq.hl:3995).
 -/
-def lpIneqStatement_005 : Prop :=
+def lpIneqStatement005 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -93,7 +93,7 @@ def lpIneqStatement_005 : Prop :=
 /--
 HOL `lp_ineqs` Article 6 `6284721194` (ineq.hl:3979).
 -/
-def lpIneqStatement_006 : Prop :=
+def lpIneqStatement006 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -109,7 +109,7 @@ def lpIneqStatement_006 : Prop :=
 /--
 HOL `lp_ineqs` Article 8 `6725783616` (ineq.hl:3947).
 -/
-def lpIneqStatement_008 : Prop :=
+def lpIneqStatement008 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -125,7 +125,7 @@ def lpIneqStatement_008 : Prop :=
 /--
 HOL `lp_ineqs` Article 11 `5943578801` (ineq.hl:3887).
 -/
-def lpIneqStatement_011 : Prop :=
+def lpIneqStatement011 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -141,7 +141,7 @@ def lpIneqStatement_011 : Prop :=
 /--
 HOL `lp_ineqs` Article 13 `4306175952` (ineq.hl:3855).
 -/
-def lpIneqStatement_013 : Prop :=
+def lpIneqStatement013 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.36 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -157,7 +157,7 @@ def lpIneqStatement_013 : Prop :=
 /--
 HOL `lp_ineqs` Article 15 `6410081357` (ineq.hl:3823).
 -/
-def lpIneqStatement_015 : Prop :=
+def lpIneqStatement015 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.18 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -173,7 +173,7 @@ def lpIneqStatement_015 : Prop :=
 /--
 HOL `lp_ineqs` Article 16 `7316455966` (ineq.hl:3807).
 -/
-def lpIneqStatement_016 : Prop :=
+def lpIneqStatement016 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.18 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -189,7 +189,7 @@ def lpIneqStatement_016 : Prop :=
 /--
 HOL `lp_ineqs` Article 18 `5756588587` (ineq.hl:3774).
 -/
-def lpIneqStatement_018 : Prop :=
+def lpIneqStatement018 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.18 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -205,7 +205,7 @@ def lpIneqStatement_018 : Prop :=
 /--
 HOL `lp_ineqs` Article 20 `9641946727` (ineq.hl:3722).
 -/
-def lpIneqStatement_020 : Prop :=
+def lpIneqStatement020 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.18 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -221,7 +221,7 @@ def lpIneqStatement_020 : Prop :=
 /--
 HOL `lp_ineqs` Article 21 `2390583444` (ineq.hl:3682).
 -/
-def lpIneqStatement_021 : Prop :=
+def lpIneqStatement021 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.18 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -237,7 +237,7 @@ def lpIneqStatement_021 : Prop :=
 /--
 HOL `lp_ineqs` Article 22 `7291663656` (ineq.hl:3664).
 -/
-def lpIneqStatement_022 : Prop :=
+def lpIneqStatement022 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -253,7 +253,7 @@ def lpIneqStatement_022 : Prop :=
 /--
 HOL `lp_ineqs` Article 23 `6987934000` (ineq.hl:3646).
 -/
-def lpIneqStatement_023 : Prop :=
+def lpIneqStatement023 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.36 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -269,7 +269,7 @@ def lpIneqStatement_023 : Prop :=
 /--
 HOL `lp_ineqs` Article 24 `7819193535` (ineq.hl:3621).
 -/
-def lpIneqStatement_024 : Prop :=
+def lpIneqStatement024 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.00 : ℝ) ≤ y1 ∧ y1 ≤ (2.18 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -285,7 +285,7 @@ def lpIneqStatement_024 : Prop :=
 /--
 HOL `lp_ineqs` Article 26 `4750199435` (ineq.hl:3571).
 -/
-def lpIneqStatement_026 : Prop :=
+def lpIneqStatement026 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -301,7 +301,7 @@ def lpIneqStatement_026 : Prop :=
 /--
 HOL `lp_ineqs` Article 27 `1894886027` (ineq.hl (iqd, dart dart_Hll_w)).
 -/
-def lpIneqStatement_027 : Prop :=
+def lpIneqStatement027 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.36 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -317,7 +317,7 @@ def lpIneqStatement_027 : Prop :=
 /--
 HOL `lp_ineqs` Article 28 `5835568093` (ineq.hl (iqd, dart dart_Hll_n)).
 -/
-def lpIneqStatement_028 : Prop :=
+def lpIneqStatement028 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.36 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -333,7 +333,7 @@ def lpIneqStatement_028 : Prop :=
 /--
 HOL `lp_ineqs` Article 30 `7409690040` (ineq.hl (iqd, dart dart_mll_w)).
 -/
-def lpIneqStatement_030 : Prop :=
+def lpIneqStatement030 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.36 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -349,7 +349,7 @@ def lpIneqStatement_030 : Prop :=
 /--
 HOL `lp_ineqs` Article 31 `9925287433` (ineq.hl (iqd, dart _Hll_w)).
 -/
-def lpIneqStatement_031 : Prop :=
+def lpIneqStatement031 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.36 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -365,7 +365,7 @@ def lpIneqStatement_031 : Prop :=
 /--
 HOL `lp_ineqs` Article 32 `4841020453` (ineq.hl (iqd, dart dart_Hll_n)).
 -/
-def lpIneqStatement_032 : Prop :=
+def lpIneqStatement032 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.36 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -381,7 +381,7 @@ def lpIneqStatement_032 : Prop :=
 /--
 HOL `lp_ineqs` Article 34 `3872614111` (ineq.hl (iqd, dart dart_mll_w)).
 -/
-def lpIneqStatement_034 : Prop :=
+def lpIneqStatement034 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.36 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -397,7 +397,7 @@ def lpIneqStatement_034 : Prop :=
 /--
 HOL `lp_ineqs` Article 36 `1284543870` (ineq.hl (iqd, dart alex_std3_small_hll)).
 -/
-def lpIneqStatement_036 : Prop :=
+def lpIneqStatement036 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -413,7 +413,7 @@ def lpIneqStatement_036 : Prop :=
 /--
 HOL `lp_ineqs` Article 38 `8657368829` (ineq.hl (iqd, dart alex_std3_small_hll)).
 -/
-def lpIneqStatement_038 : Prop :=
+def lpIneqStatement038 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -429,7 +429,7 @@ def lpIneqStatement_038 : Prop :=
 /--
 HOL `lp_ineqs` Article 41 `3636849632` (ineq.hl (iqd, dart alex_std3_hll)).
 -/
-def lpIneqStatement_041 : Prop :=
+def lpIneqStatement041 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -444,7 +444,7 @@ def lpIneqStatement_041 : Prop :=
 /--
 HOL `lp_ineqs` Article 42 `6836427086` (ineq.hl (iqd, dart alex_std3_hll)).
 -/
-def lpIneqStatement_042 : Prop :=
+def lpIneqStatement042 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -460,7 +460,7 @@ def lpIneqStatement_042 : Prop :=
 /--
 HOL `lp_ineqs` Article 43 `2151506422` (ineq.hl (iqd, dart alex_std3_hll)).
 -/
-def lpIneqStatement_043 : Prop :=
+def lpIneqStatement043 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -476,7 +476,7 @@ def lpIneqStatement_043 : Prop :=
 /--
 HOL `lp_ineqs` Article 44 `181212899 5` (ineq.hl (mk_iqd d=5)).
 -/
-def lpIneqStatement_044 : Prop :=
+def lpIneqStatement044 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -492,7 +492,7 @@ def lpIneqStatement_044 : Prop :=
 /--
 HOL `lp_ineqs` Article 46 `181212899 3` (ineq.hl (mk_iqd d=3)).
 -/
-def lpIneqStatement_046 : Prop :=
+def lpIneqStatement046 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -507,7 +507,7 @@ def lpIneqStatement_046 : Prop :=
 /--
 HOL `lp_ineqs` Article 47 `181212899 2` (ineq.hl (mk_iqd d=2)).
 -/
-def lpIneqStatement_047 : Prop :=
+def lpIneqStatement047 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -522,7 +522,7 @@ def lpIneqStatement_047 : Prop :=
 /--
 HOL `lp_ineqs` Article 48 `181212899 1` (ineq.hl (mk_iqd d=1)).
 -/
-def lpIneqStatement_048 : Prop :=
+def lpIneqStatement048 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -537,7 +537,7 @@ def lpIneqStatement_048 : Prop :=
 /--
 HOL `lp_ineqs` Article 49 `181212899 0` (ineq.hl (mk_iqd d=0)).
 -/
-def lpIneqStatement_049 : Prop :=
+def lpIneqStatement049 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -552,7 +552,7 @@ def lpIneqStatement_049 : Prop :=
 /--
 HOL `lp_ineqs` Article 50 `8611785756` (ineq.hl:3264).
 -/
-def lpIneqStatement_050 : Prop :=
+def lpIneqStatement050 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.18 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -567,7 +567,7 @@ def lpIneqStatement_050 : Prop :=
 /--
 HOL `lp_ineqs` Article 51 `8282573160` (ineq.hl:3244).
 -/
-def lpIneqStatement_051 : Prop :=
+def lpIneqStatement051 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.18 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -582,7 +582,7 @@ def lpIneqStatement_051 : Prop :=
 /--
 HOL `lp_ineqs` Article 52 `4491491732` (ineq.hl:3226).
 -/
-def lpIneqStatement_052 : Prop :=
+def lpIneqStatement052 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.18 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -596,7 +596,7 @@ def lpIneqStatement_052 : Prop :=
 /--
 HOL `lp_ineqs` Article 53 `1550635295` (ineq.hl:3214).
 -/
-def lpIneqStatement_053 : Prop :=
+def lpIneqStatement053 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.18 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -611,7 +611,7 @@ def lpIneqStatement_053 : Prop :=
 /--
 HOL `lp_ineqs` Article 54 `9229542852` (ineq.hl:3202).
 -/
-def lpIneqStatement_054 : Prop :=
+def lpIneqStatement054 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.18 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.18 : ℝ)) →
@@ -626,7 +626,7 @@ def lpIneqStatement_054 : Prop :=
 /--
 HOL `lp_ineqs` Article 55 `1085358243` (ineq.hl:3178).
 -/
-def lpIneqStatement_055 : Prop :=
+def lpIneqStatement055 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -640,7 +640,7 @@ def lpIneqStatement_055 : Prop :=
 /--
 HOL `lp_ineqs` Article 58 `7863247282` (ineq.hl:3144).
 -/
-def lpIneqStatement_058 : Prop :=
+def lpIneqStatement058 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -655,7 +655,7 @@ def lpIneqStatement_058 : Prop :=
 /--
 HOL `lp_ineqs` Article 59 `1642527039` (ineq.hl:3134).
 -/
-def lpIneqStatement_059 : Prop :=
+def lpIneqStatement059 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -669,7 +669,7 @@ def lpIneqStatement_059 : Prop :=
 /--
 HOL `lp_ineqs` Article 60 `4840774900` (ineq.hl:3123).
 -/
-def lpIneqStatement_060 : Prop :=
+def lpIneqStatement060 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -683,7 +683,7 @@ def lpIneqStatement_060 : Prop :=
 /--
 HOL `lp_ineqs` Article 61 `5451229371` (ineq.hl:3112).
 -/
-def lpIneqStatement_061 : Prop :=
+def lpIneqStatement061 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -697,7 +697,7 @@ def lpIneqStatement_061 : Prop :=
 /--
 HOL `lp_ineqs` Article 62 `6224332984` (ineq.hl:3092).
 -/
-def lpIneqStatement_062 : Prop :=
+def lpIneqStatement062 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -712,7 +712,7 @@ def lpIneqStatement_062 : Prop :=
 /--
 HOL `lp_ineqs` Article 63 `7761782916` (ineq.hl:3081).
 -/
-def lpIneqStatement_063 : Prop :=
+def lpIneqStatement063 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -727,7 +727,7 @@ def lpIneqStatement_063 : Prop :=
 /--
 HOL `lp_ineqs` Article 64 `9291937879` (ineq.hl:3065).
 -/
-def lpIneqStatement_064 : Prop :=
+def lpIneqStatement064 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -742,7 +742,7 @@ def lpIneqStatement_064 : Prop :=
 /--
 HOL `lp_ineqs` Article 67 `2563100177` (ineq.hl:3016).
 -/
-def lpIneqStatement_067 : Prop :=
+def lpIneqStatement067 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -758,7 +758,7 @@ def lpIneqStatement_067 : Prop :=
 /--
 HOL `lp_ineqs` Article 68 `5760733457` (ineq.hl:3003).
 -/
-def lpIneqStatement_068 : Prop :=
+def lpIneqStatement068 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -773,7 +773,7 @@ def lpIneqStatement_068 : Prop :=
 /--
 HOL `lp_ineqs` Article 69 `8082208587` (ineq.hl:2993).
 -/
-def lpIneqStatement_069 : Prop :=
+def lpIneqStatement069 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -786,7 +786,7 @@ def lpIneqStatement_069 : Prop :=
 /--
 HOL `lp_ineqs` Article 71 `9251360200` (ineq.hl:2957).
 -/
-def lpIneqStatement_071 : Prop :=
+def lpIneqStatement071 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -801,7 +801,7 @@ def lpIneqStatement_071 : Prop :=
 /--
 HOL `lp_ineqs` Article 72 `5000076558` (ineq.hl:2942).
 -/
-def lpIneqStatement_072 : Prop :=
+def lpIneqStatement072 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -816,7 +816,7 @@ def lpIneqStatement_072 : Prop :=
 /--
 HOL `lp_ineqs` Article 73 `9922699028` (ineq.hl:2930).
 -/
-def lpIneqStatement_073 : Prop :=
+def lpIneqStatement073 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -831,7 +831,7 @@ def lpIneqStatement_073 : Prop :=
 /--
 HOL `lp_ineqs` Article 74 `3318775219` (ineq.hl:2918).
 -/
-def lpIneqStatement_074 : Prop :=
+def lpIneqStatement074 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -845,7 +845,7 @@ def lpIneqStatement_074 : Prop :=
 /--
 HOL `lp_ineqs` Article 75 `8248508703` (ineq.hl:2906).
 -/
-def lpIneqStatement_075 : Prop :=
+def lpIneqStatement075 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -860,7 +860,7 @@ def lpIneqStatement_075 : Prop :=
 /--
 HOL `lp_ineqs` Article 76 `6988401556` (ineq.hl:2897).
 -/
-def lpIneqStatement_076 : Prop :=
+def lpIneqStatement076 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -873,7 +873,7 @@ def lpIneqStatement_076 : Prop :=
 /--
 HOL `lp_ineqs` Article 77 `9995621667` (ineq.hl:2875).
 -/
-def lpIneqStatement_077 : Prop :=
+def lpIneqStatement077 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -887,7 +887,7 @@ def lpIneqStatement_077 : Prop :=
 /--
 HOL `lp_ineqs` Article 78 `9414951439` (ineq.hl:2856).
 -/
-def lpIneqStatement_078 : Prop :=
+def lpIneqStatement078 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -901,7 +901,7 @@ def lpIneqStatement_078 : Prop :=
 /--
 HOL `lp_ineqs` Article 79 `3020140039` (ineq.hl:2837).
 -/
-def lpIneqStatement_079 : Prop :=
+def lpIneqStatement079 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -915,7 +915,7 @@ def lpIneqStatement_079 : Prop :=
 /--
 HOL `lp_ineqs` Article 80 `5957966880` (ineq.hl:2811).
 -/
-def lpIneqStatement_080 : Prop :=
+def lpIneqStatement080 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -930,7 +930,7 @@ def lpIneqStatement_080 : Prop :=
 /--
 HOL `lp_ineqs` Article 81 `3526497018` (ineq.hl:2800).
 -/
-def lpIneqStatement_081 : Prop :=
+def lpIneqStatement081 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -944,7 +944,7 @@ def lpIneqStatement_081 : Prop :=
 /--
 HOL `lp_ineqs` Article 82 `4047599236` (ineq.hl:2790).
 -/
-def lpIneqStatement_082 : Prop :=
+def lpIneqStatement082 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -958,7 +958,7 @@ def lpIneqStatement_082 : Prop :=
 /--
 HOL `lp_ineqs` Article 84 `7394240696` (ineq.hl:2769).
 -/
-def lpIneqStatement_084 : Prop :=
+def lpIneqStatement084 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -972,7 +972,7 @@ def lpIneqStatement_084 : Prop :=
 /--
 HOL `lp_ineqs` Article 85 `1395142356` (ineq.hl:2759).
 -/
-def lpIneqStatement_085 : Prop :=
+def lpIneqStatement085 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -986,7 +986,7 @@ def lpIneqStatement_085 : Prop :=
 /--
 HOL `lp_ineqs` Article 86 `4667071578` (ineq.hl:2751).
 -/
-def lpIneqStatement_086 : Prop :=
+def lpIneqStatement086 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -1000,7 +1000,7 @@ def lpIneqStatement_086 : Prop :=
 /--
 HOL `lp_ineqs` Article 87 `8519146937` (ineq.hl:2743).
 -/
-def lpIneqStatement_087 : Prop :=
+def lpIneqStatement087 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -1014,7 +1014,7 @@ def lpIneqStatement_087 : Prop :=
 /--
 HOL `lp_ineqs` Article 88 `3296257235` (ineq.hl:2735).
 -/
-def lpIneqStatement_088 : Prop :=
+def lpIneqStatement088 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -1028,7 +1028,7 @@ def lpIneqStatement_088 : Prop :=
 /--
 HOL `lp_ineqs` Article 89 `5490182221` (ineq.hl:2721).
 -/
-def lpIneqStatement_089 : Prop :=
+def lpIneqStatement089 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -1041,7 +1041,7 @@ def lpIneqStatement_089 : Prop :=
 /--
 HOL `lp_ineqs` Article 90 `5735387903` (ineq.hl:2709).
 -/
-def lpIneqStatement_090 : Prop :=
+def lpIneqStatement090 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -1054,7 +1054,7 @@ def lpIneqStatement_090 : Prop :=
 /--
 HOL `lp_ineqs` Article 97 `3862621143 front` (ineq.hl:2458).
 -/
-def lpIneqStatement_097 : Prop :=
+def lpIneqStatement097 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1068,7 +1068,7 @@ def lpIneqStatement_097 : Prop :=
 /--
 HOL `lp_ineqs` Article 98 `3862621143 side` (ineq.hl:2442).
 -/
-def lpIneqStatement_098 : Prop :=
+def lpIneqStatement098 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1082,7 +1082,7 @@ def lpIneqStatement_098 : Prop :=
 /--
 HOL `lp_ineqs` Article 99 `8293089898` (ineq.hl:2420).
 -/
-def lpIneqStatement_099 : Prop :=
+def lpIneqStatement099 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1096,7 +1096,7 @@ def lpIneqStatement_099 : Prop :=
 /--
 HOL `lp_ineqs` Article 100 `2513405547` (ineq.hl:2399).
 -/
-def lpIneqStatement_100 : Prop :=
+def lpIneqStatement100 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1110,7 +1110,7 @@ def lpIneqStatement_100 : Prop :=
 /--
 HOL `lp_ineqs` Article 101 `6404645741` (ineq.hl:2378).
 -/
-def lpIneqStatement_101 : Prop :=
+def lpIneqStatement101 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1124,7 +1124,7 @@ def lpIneqStatement_101 : Prop :=
 /--
 HOL `lp_ineqs` Article 102 `1968758929` (ineq.hl:2358).
 -/
-def lpIneqStatement_102 : Prop :=
+def lpIneqStatement102 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1138,7 +1138,7 @@ def lpIneqStatement_102 : Prop :=
 /--
 HOL `lp_ineqs` Article 103 `6723997360` (ineq.hl:2337).
 -/
-def lpIneqStatement_103 : Prop :=
+def lpIneqStatement103 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1152,7 +1152,7 @@ def lpIneqStatement_103 : Prop :=
 /--
 HOL `lp_ineqs` Article 104 `3253650737` (ineq.hl:2318).
 -/
-def lpIneqStatement_104 : Prop :=
+def lpIneqStatement104 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1165,7 +1165,7 @@ def lpIneqStatement_104 : Prop :=
 /--
 HOL `lp_ineqs` Article 105 `8425800388` (ineq.hl:2296).
 -/
-def lpIneqStatement_105 : Prop :=
+def lpIneqStatement105 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1179,7 +1179,7 @@ def lpIneqStatement_105 : Prop :=
 /--
 HOL `lp_ineqs` Article 107 `4240815464 a reduced` (ineq.hl:2244).
 -/
-def lpIneqStatement_107 : Prop :=
+def lpIneqStatement107 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1193,7 +1193,7 @@ def lpIneqStatement_107 : Prop :=
 /--
 HOL `lp_ineqs` Article 108 `2608321088x` (ineq.hl:2223).
 -/
-def lpIneqStatement_108 : Prop :=
+def lpIneqStatement108 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1208,7 +1208,7 @@ def lpIneqStatement_108 : Prop :=
 /--
 HOL `lp_ineqs` Article 109 `1611600345x` (ineq.hl:2204).
 -/
-def lpIneqStatement_109 : Prop :=
+def lpIneqStatement109 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1222,7 +1222,7 @@ def lpIneqStatement_109 : Prop :=
 /--
 HOL `lp_ineqs` Article 111 `3508342905` (ineq.hl:2160).
 -/
-def lpIneqStatement_111 : Prop :=
+def lpIneqStatement111 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1237,7 +1237,7 @@ def lpIneqStatement_111 : Prop :=
 /--
 HOL `lp_ineqs` Article 112 `5429228381` (ineq.hl:2140).
 -/
-def lpIneqStatement_112 : Prop :=
+def lpIneqStatement112 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1251,7 +1251,7 @@ def lpIneqStatement_112 : Prop :=
 /--
 HOL `lp_ineqs` Article 113 `9893763499` (ineq.hl:2117).
 -/
-def lpIneqStatement_113 : Prop :=
+def lpIneqStatement113 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1266,7 +1266,7 @@ def lpIneqStatement_113 : Prop :=
 /--
 HOL `lp_ineqs` Article 114 `8384429938` (ineq.hl:2096).
 -/
-def lpIneqStatement_114 : Prop :=
+def lpIneqStatement114 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1280,7 +1280,7 @@ def lpIneqStatement_114 : Prop :=
 /--
 HOL `lp_ineqs` Article 115 `6078657299` (ineq.hl:2073).
 -/
-def lpIneqStatement_115 : Prop :=
+def lpIneqStatement115 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1294,7 +1294,7 @@ def lpIneqStatement_115 : Prop :=
 /--
 HOL `lp_ineqs` Article 116 `6944699408 a reduced` (ineq.hl:2021).
 -/
-def lpIneqStatement_116 : Prop :=
+def lpIneqStatement116 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1308,7 +1308,7 @@ def lpIneqStatement_116 : Prop :=
 /--
 HOL `lp_ineqs` Article 117 `7043724150 a reduced v2` (ineq.hl:1989).
 -/
-def lpIneqStatement_117 : Prop :=
+def lpIneqStatement117 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1322,7 +1322,7 @@ def lpIneqStatement_117 : Prop :=
 /--
 HOL `lp_ineqs` Art. 122 `3287695934` (ineq.hl:1848).
 -/
-def lpIneqStatement_122 : Prop :=
+def lpIneqStatement122 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((4.37 : ℝ) ≤ y1 ∧ y1 ≤ ((4 : ℝ) * h0)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1335,7 +1335,7 @@ def lpIneqStatement_122 : Prop :=
 /--
 HOL `lp_ineqs` Article 123 `2570626711` (ineq.hl:1811).
 -/
-def lpIneqStatement_123 : Prop :=
+def lpIneqStatement123 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2.0 : ℝ) ≤ y1 ∧ y1 ≤ ((2 : ℝ) * h0)) →
     ((2.0 : ℝ) ≤ y2 ∧ y2 ≤ ((2 : ℝ) * h0)) →
@@ -1348,7 +1348,7 @@ def lpIneqStatement_123 : Prop :=
 /--
 HOL `lp_ineqs` Article 124 `4652969746 2` (ineq.hl:1792).
 -/
-def lpIneqStatement_124 : Prop :=
+def lpIneqStatement124 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -1362,7 +1362,7 @@ def lpIneqStatement_124 : Prop :=
 /--
 HOL `lp_ineqs` Article 125 `4652969746 1` (ineq.hl:1775).
 -/
-def lpIneqStatement_125 : Prop :=
+def lpIneqStatement125 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     ((2 : ℝ) ≤ y1 ∧ y1 ≤ (2.52 : ℝ)) →
     ((2 : ℝ) ≤ y2 ∧ y2 ≤ (2.52 : ℝ)) →
@@ -1375,7 +1375,7 @@ def lpIneqStatement_125 : Prop :=
 /--
 HOL `lp_ineqs` Article 126 `JNTEFVP 1` (ineq.hl:1754).
 -/
-def lpIneqStatement_126 : Prop :=
+def lpIneqStatement126 : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ,
     ((4 : ℝ) ≤ x1 ∧ x1 ≤ (((2 : ℝ) * h0) ^ (2 : ℕ))) →
     ((4 : ℝ) ≤ x2 ∧ x2 ≤ (((2 : ℝ) * h0) ^ (2 : ℕ))) →
@@ -1390,78 +1390,78 @@ def lpIneqStatement_126 : Prop :=
 /-- The Flyspeck `lp_ineqs` identifier-to-proposition table. -/
 def lpIneqTable : List (String × Prop) :=
   [
-    ("6184614449", lpIneqStatement_000),
-    ("3137600529", lpIneqStatement_005),
-    ("6284721194", lpIneqStatement_006),
-    ("6725783616", lpIneqStatement_008),
-    ("5943578801", lpIneqStatement_011),
-    ("4306175952", lpIneqStatement_013),
-    ("6410081357", lpIneqStatement_015),
-    ("7316455966", lpIneqStatement_016),
-    ("5756588587", lpIneqStatement_018),
-    ("9641946727", lpIneqStatement_020),
-    ("2390583444", lpIneqStatement_021),
-    ("7291663656", lpIneqStatement_022),
-    ("6987934000", lpIneqStatement_023),
-    ("4750199435", lpIneqStatement_026),
-    ("1894886027", lpIneqStatement_027),
-    ("5835568093", lpIneqStatement_028),
-    ("7409690040", lpIneqStatement_030),
-    ("3872614111", lpIneqStatement_034),
-    ("1284543870", lpIneqStatement_036),
-    ("3636849632", lpIneqStatement_041),
-    ("6836427086", lpIneqStatement_042),
-    ("181212899 3", lpIneqStatement_046),
-    ("181212899 2", lpIneqStatement_047),
-    ("181212899 1", lpIneqStatement_048),
-    ("181212899 0", lpIneqStatement_049),
-    ("4491491732", lpIneqStatement_052),
-    ("1550635295", lpIneqStatement_053),
-    ("9229542852", lpIneqStatement_054),
-    ("1085358243", lpIneqStatement_055),
-    ("7863247282", lpIneqStatement_058),
-    ("1642527039", lpIneqStatement_059),
-    ("5760733457", lpIneqStatement_068),
-    ("8082208587", lpIneqStatement_069),
-    ("9251360200", lpIneqStatement_071),
-    ("5000076558", lpIneqStatement_072),
-    ("9922699028", lpIneqStatement_073),
-    ("3318775219", lpIneqStatement_074),
-    ("8248508703", lpIneqStatement_075),
-    ("6988401556", lpIneqStatement_076),
-    ("9995621667", lpIneqStatement_077),
-    ("9414951439", lpIneqStatement_078),
-    ("3020140039", lpIneqStatement_079),
-    ("5957966880", lpIneqStatement_080),
-    ("3526497018", lpIneqStatement_081),
-    ("4047599236", lpIneqStatement_082),
-    ("7394240696", lpIneqStatement_084),
-    ("1395142356", lpIneqStatement_085),
-    ("4667071578", lpIneqStatement_086),
-    ("8519146937", lpIneqStatement_087),
-    ("3296257235", lpIneqStatement_088),
-    ("5490182221", lpIneqStatement_089),
-    ("5735387903", lpIneqStatement_090),
-    ("3862621143 side", lpIneqStatement_098),
-    ("8293089898", lpIneqStatement_099),
-    ("2513405547", lpIneqStatement_100),
-    ("6404645741", lpIneqStatement_101),
-    ("1968758929", lpIneqStatement_102),
-    ("6723997360", lpIneqStatement_103),
-    ("3253650737", lpIneqStatement_104),
-    ("8425800388", lpIneqStatement_105),
-    ("2608321088x", lpIneqStatement_108),
-    ("1611600345x", lpIneqStatement_109),
-    ("3508342905", lpIneqStatement_111),
-    ("5429228381", lpIneqStatement_112),
-    ("9893763499", lpIneqStatement_113),
-    ("8384429938", lpIneqStatement_114),
-    ("6078657299", lpIneqStatement_115),
-    ("3287695934", lpIneqStatement_122),
-    ("2570626711", lpIneqStatement_123),
-    ("4652969746 2", lpIneqStatement_124),
-    ("4652969746 1", lpIneqStatement_125),
-    ("JNTEFVP 1", lpIneqStatement_126),
+    ("6184614449", lpIneqStatement000),
+    ("3137600529", lpIneqStatement005),
+    ("6284721194", lpIneqStatement006),
+    ("6725783616", lpIneqStatement008),
+    ("5943578801", lpIneqStatement011),
+    ("4306175952", lpIneqStatement013),
+    ("6410081357", lpIneqStatement015),
+    ("7316455966", lpIneqStatement016),
+    ("5756588587", lpIneqStatement018),
+    ("9641946727", lpIneqStatement020),
+    ("2390583444", lpIneqStatement021),
+    ("7291663656", lpIneqStatement022),
+    ("6987934000", lpIneqStatement023),
+    ("4750199435", lpIneqStatement026),
+    ("1894886027", lpIneqStatement027),
+    ("5835568093", lpIneqStatement028),
+    ("7409690040", lpIneqStatement030),
+    ("3872614111", lpIneqStatement034),
+    ("1284543870", lpIneqStatement036),
+    ("3636849632", lpIneqStatement041),
+    ("6836427086", lpIneqStatement042),
+    ("181212899 3", lpIneqStatement046),
+    ("181212899 2", lpIneqStatement047),
+    ("181212899 1", lpIneqStatement048),
+    ("181212899 0", lpIneqStatement049),
+    ("4491491732", lpIneqStatement052),
+    ("1550635295", lpIneqStatement053),
+    ("9229542852", lpIneqStatement054),
+    ("1085358243", lpIneqStatement055),
+    ("7863247282", lpIneqStatement058),
+    ("1642527039", lpIneqStatement059),
+    ("5760733457", lpIneqStatement068),
+    ("8082208587", lpIneqStatement069),
+    ("9251360200", lpIneqStatement071),
+    ("5000076558", lpIneqStatement072),
+    ("9922699028", lpIneqStatement073),
+    ("3318775219", lpIneqStatement074),
+    ("8248508703", lpIneqStatement075),
+    ("6988401556", lpIneqStatement076),
+    ("9995621667", lpIneqStatement077),
+    ("9414951439", lpIneqStatement078),
+    ("3020140039", lpIneqStatement079),
+    ("5957966880", lpIneqStatement080),
+    ("3526497018", lpIneqStatement081),
+    ("4047599236", lpIneqStatement082),
+    ("7394240696", lpIneqStatement084),
+    ("1395142356", lpIneqStatement085),
+    ("4667071578", lpIneqStatement086),
+    ("8519146937", lpIneqStatement087),
+    ("3296257235", lpIneqStatement088),
+    ("5490182221", lpIneqStatement089),
+    ("5735387903", lpIneqStatement090),
+    ("3862621143 side", lpIneqStatement098),
+    ("8293089898", lpIneqStatement099),
+    ("2513405547", lpIneqStatement100),
+    ("6404645741", lpIneqStatement101),
+    ("1968758929", lpIneqStatement102),
+    ("6723997360", lpIneqStatement103),
+    ("3253650737", lpIneqStatement104),
+    ("8425800388", lpIneqStatement105),
+    ("2608321088x", lpIneqStatement108),
+    ("1611600345x", lpIneqStatement109),
+    ("3508342905", lpIneqStatement111),
+    ("5429228381", lpIneqStatement112),
+    ("9893763499", lpIneqStatement113),
+    ("8384429938", lpIneqStatement114),
+    ("6078657299", lpIneqStatement115),
+    ("3287695934", lpIneqStatement122),
+    ("2570626711", lpIneqStatement123),
+    ("4652969746 2", lpIneqStatement124),
+    ("4652969746 1", lpIneqStatement125),
+    ("JNTEFVP 1", lpIneqStatement126),
   ]
 
 /--

@@ -745,7 +745,7 @@ theorem ea4_atn2_smul {c a b : ℝ} (hc : 0 < c) :
 `y_i = dist v0 v_i`, `w_i = v_i - v0` (the two inner slots are stated in the
 `w1 dot w3` orientation that the law of cosines produces; mathematically the
 HOL `w3 dot w1` / `w2 dot w1` by dot symmetry). -/
-noncomputable def ea4_eulerP (v0 v1 v2 v3 : V3) : ℝ :=
+noncomputable def ea4EulerP (v0 v1 v2 v3 : V3) : ℝ :=
   dist v0 v1 * dist v0 v2 * dist v0 v3
     + dist v0 v1 * (((v2 - v0 : V3) : Fin 3 → ℝ) ⬝ᵥ ((v3 - v0 : V3) : Fin 3 → ℝ))
     + dist v0 v2 * (((v1 - v0 : V3) : Fin 3 → ℝ) ⬝ᵥ ((v3 - v0 : V3) : Fin 3 → ℝ))
@@ -757,10 +757,10 @@ is `eulerA_x` at the squared edge lengths (the law of cosines turns each
 by-product consumed by LocalAuto22:161 once that lane's `euler_p` stub gains
 its body (same shape as `euler_p_eulerA_x_p22` there). -/
 theorem ea4_euler_p_eulerAX (v0 v1 v2 v3 : V3) :
-    ea4_eulerP v0 v1 v2 v3 =
-      ea1_eulerAX (dist v0 v1 ^ 2) (dist v0 v2 ^ 2) (dist v0 v3 ^ 2)
+    ea4EulerP v0 v1 v2 v3 =
+      ea1EulerAX (dist v0 v1 ^ 2) (dist v0 v2 ^ 2) (dist v0 v3 ^ 2)
         (dist v2 v3 ^ 2) (dist v1 v3 ^ 2) (dist v1 v2 ^ 2) := by
-  unfold ea4_eulerP ea1_eulerAX
+  unfold ea4EulerP ea1EulerAX
   have hs1 : Real.sqrt (dist v0 v1 ^ 2) = dist v0 v1 := Real.sqrt_sq dist_nonneg
   have hs2 : Real.sqrt (dist v0 v2 ^ 2) = dist v0 v2 := Real.sqrt_sq dist_nonneg
   have hs3 : Real.sqrt (dist v0 v3 ^ 2) = dist v0 v3 := Real.sqrt_sq dist_nonneg
@@ -773,7 +773,7 @@ exactly `m * n * p` — every term carries one factor of each edge. -/
 theorem ea4_euler_after_rescale (v0 v1 v2 v3 u0 u1 u2 u3 : V3) (m n p : ℝ)
     (hm1 : v1 - v0 = m • (u1 - u0)) (hm2 : v2 - v0 = n • (u2 - u0))
     (hm3 : v3 - v0 = p • (u3 - u0)) (hm : 0 < m) (hn : 0 < n) (hp : 0 < p) :
-    ea4_eulerP v0 v1 v2 v3 = (m * n * p) * ea4_eulerP u0 u1 u2 u3 := by
+    ea4EulerP v0 v1 v2 v3 = (m * n * p) * ea4EulerP u0 u1 u2 u3 := by
   have e1 : dist v0 v1 = m * dist u0 u1 := by
     rw [dist_eq_norm, show (v0 : V3) - v1 = -((v1 : V3) - v0) from by abel, norm_neg, hm1,
       norm_smul, Real.norm_eq_abs, abs_of_pos hm, ← dist_eq_norm, dist_comm u1 u0]
@@ -795,7 +795,7 @@ theorem ea4_euler_after_rescale (v0 v1 v2 v3 u0 u1 u2 u3 : V3) (m n p : ℝ)
       = (m * n) * (((u1 - u0 : V3) : Fin 3 → ℝ) ⬝ᵥ ((u2 - u0 : V3) : Fin 3 → ℝ)) := by
     rw [hm1, hm2, ea4_coe_smul, ea4_coe_smul, dotProduct_smul, smul_dotProduct]
     ring
-  unfold ea4_eulerP
+  unfold ea4EulerP
   rw [e1, e2, e3, f1, f2, f3]
   ring
 
@@ -814,7 +814,7 @@ theorem ea4_euler_angle_sum_rescal (v0 v1 v2 v3 : V3) (x4 x5 x6 : ℝ)
     (hd : 0 < deltaX (1 : ℝ) 1 1 x4 x5 x6) :
     dihV v0 v1 v2 v3 + dihV v0 v2 v3 v1 + dihV v0 v3 v1 v2 - Real.pi
       = Real.pi - 2 * atn2 (Real.sqrt (deltaX (1:ℝ) 1 1 x4 x5 x6))
-          (2 * ea4_eulerP v0 v1 v2 v3) := by
+          (2 * ea4EulerP v0 v1 v2 v3) := by
   -- the Gram core of the unit box
   have hDkey : deltaX (1:ℝ) 1 1 x4 x5 x6 = upsX x4 x5 x6 - x4 * x5 * x6 := by
     simp only [deltaX, upsX]; ring
@@ -915,10 +915,10 @@ theorem ea4_euler_angle_sum_rescal (v0 v1 v2 v3 : V3) (x4 x5 x6 : ℝ)
       hsq4, ea1_atn2_rneg _ _ (Or.inr h2sD), ea4_atn2_xpos _ _ h2sD]
     ring
   -- euler_p at the unit box = 4 - (x4+x5+x6)/2, so 2p = 8 - x4 - x5 - x6
-  have hpE : 2 * ea4_eulerP v0 v1 v2 v3 = 8 - x4 - x5 - x6 := by
+  have hpE : 2 * ea4EulerP v0 v1 v2 v3 = 8 - x4 - x5 - x6 := by
     have htr := ea4_euler_p_eulerAX v0 v1 v2 v3
     rw [htr, h1, h2, h3, e4, e5, e6]
-    simp only [one_pow, ea1_eulerAX, Real.sqrt_one]
+    simp only [one_pow, ea1EulerAX, Real.sqrt_one]
     linarith
   -- the W3 identity at (x4, x5, x6), restated in D
   have hsum := ea3_derivative_wrt_a x4 x5 x6 (by rw [← hDkey]; exact hd)
@@ -941,7 +941,7 @@ theorem ea4_euler_triangle (v0 v1 v2 v3 : V3)
     dihV v0 v1 v2 v3 + dihV v0 v2 v3 v1 + dihV v0 v3 v1 v2 - Real.pi
       = Real.pi - 2 * atn2 (Real.sqrt (deltaX (dist v0 v1 ^ 2) (dist v0 v2 ^ 2)
           (dist v0 v3 ^ 2) (dist v2 v3 ^ 2) (dist v1 v3 ^ 2) (dist v1 v2 ^ 2)))
-          (2 * ea4_eulerP v0 v1 v2 v3) := by
+          (2 * ea4EulerP v0 v1 v2 v3) := by
   -- Step 1: the three edges out of v0 are nondegenerate (else d = 0)
   have hd1 : 0 < dist v0 v1 := by
     by_contra hcon
@@ -1050,9 +1050,9 @@ theorem ea4_euler_triangle (v0 v1 v2 v3 : V3)
     exact hc
   have hunit := ea4_euler_angle_sum_rescal v0 u1 u2 u3 (dist u2 u3 ^ 2)
     (dist u1 u3 ^ 2) (dist u1 u2 ^ 2) rfl rfl rfl hu1d hu2d hu3d hdD'
-  have hp2 : 2 * ea4_eulerP v0 v1 v2 v3
+  have hp2 : 2 * ea4EulerP v0 v1 v2 v3
       = (dist v0 v1 * dist v0 v2 * dist v0 v3)
-        * (2 * ea4_eulerP v0 u1 u2 u3) := by
+        * (2 * ea4EulerP v0 u1 u2 u3) := by
     rw [ea4_euler_after_rescale v0 v1 v2 v3 v0 u1 u2 u3 (dist v0 v1) (dist v0 v2)
       (dist v0 v3) hD1 hD2 hD3 hd1 hd2 hd3]
     ring
@@ -1071,10 +1071,10 @@ euler arctangent form.  The witness simplex comes from W2
 `pi/2` swap from W1 `ea1_pi2_sub_atn2`. -/
 theorem ea4_sol_x_sol_euler_x (x1 x2 x3 x4 x5 x6 : ℝ)
     (h1 : 0 < x1) (u1 : 0 < upsX x1 x2 x6) (u2 : 0 < upsX x2 x3 x4)
-    (u3 : 0 < upsX x1 x3 x5) (he : 0 < ea1_eulerAX x1 x2 x3 x4 x5 x6)
+    (u3 : 0 < upsX x1 x3 x5) (he : 0 < ea1EulerAX x1 x2 x3 x4 x5 x6)
     (hd : 0 < deltaX x1 x2 x3 x4 x5 x6) :
     solX x1 x2 x3 x4 x5 x6 =
-      2 * atn2 (2 * ea1_eulerAX x1 x2 x3 x4 x5 x6)
+      2 * atn2 (2 * ea1EulerAX x1 x2 x3 x4 x5 x6)
         (Real.sqrt (deltaX x1 x2 x3 x4 x5 x6)) := by
   obtain ⟨v0, v1, v2, v3, e01, e02, e03, e23, e13, e12, -, -, -, -⟩ :=
     ea2_simplex_exists x1 x2 x3 x4 x5 x6 h1 u1 hd
@@ -1105,16 +1105,16 @@ theorem ea4_sol_x_sol_euler_x (x1 x2 x3 x4 x5 x6 : ℝ)
     rw [e01, e02, e03, e23, e13, e12]; exact hd
   -- the pi/2 swap (merge_ineq.hl:893-897, pi2_sub_atn2)
   have hswap : Real.pi - 2 * atn2 (Real.sqrt (deltaX x1 x2 x3 x4 x5 x6))
-        (2 * ea1_eulerAX x1 x2 x3 x4 x5 x6)
-      = 2 * atn2 (2 * ea1_eulerAX x1 x2 x3 x4 x5 x6)
+        (2 * ea1EulerAX x1 x2 x3 x4 x5 x6)
+      = 2 * atn2 (2 * ea1EulerAX x1 x2 x3 x4 x5 x6)
         (Real.sqrt (deltaX x1 x2 x3 x4 x5 x6)) := by
-    have hkey := ea1_pi2_sub_atn2 (2 * ea1_eulerAX x1 x2 x3 x4 x5 x6)
+    have hkey := ea1_pi2_sub_atn2 (2 * ea1EulerAX x1 x2 x3 x4 x5 x6)
       (Real.sqrt (deltaX x1 x2 x3 x4 x5 x6)) (by linarith) (Real.sqrt_pos.mpr hd)
     calc Real.pi - 2 * atn2 (Real.sqrt (deltaX x1 x2 x3 x4 x5 x6))
-          (2 * ea1_eulerAX x1 x2 x3 x4 x5 x6)
-        = Real.pi - 2 * (Real.pi / 2 - atn2 (2 * ea1_eulerAX x1 x2 x3 x4 x5 x6)
+          (2 * ea1EulerAX x1 x2 x3 x4 x5 x6)
+        = Real.pi - 2 * (Real.pi / 2 - atn2 (2 * ea1EulerAX x1 x2 x3 x4 x5 x6)
             (Real.sqrt (deltaX x1 x2 x3 x4 x5 x6))) := by rw [← hkey]
-      _ = 2 * atn2 (2 * ea1_eulerAX x1 x2 x3 x4 x5 x6)
+      _ = 2 * atn2 (2 * ea1EulerAX x1 x2 x3 x4 x5 x6)
             (Real.sqrt (deltaX x1 x2 x3 x4 x5 x6)) := by ring
   unfold solX
   rw [← c1, ← c2, ← c3, ea4_euler_triangle v0 v1 v2 v3 hdD,
@@ -1129,7 +1129,7 @@ premise gap closes here: `0 < x2` and `0 < x3` follow from the six premises
 via `ea4_pos_of_upsX_pos` (`4*x1*x6 > (x2-x1-x6)^2` bounds
 `x2 > (sqrt x1 - sqrt x6)^2 >= 0`).  W5 wiring: one `exact` after
 `ea1_eulerAX = eulerAX` (`rfl`, identical bodies). -/
-theorem ea4_euler_anchor6 : ea1_euler_anchor6 := by
+theorem ea4_euler_anchor6 : ea1EulerAnchor6 := by
   intro x1 x2 x3 x4 x5 x6 h1 u1 u2 u3 he hd
   obtain ⟨h2, -⟩ := ea4_pos_of_upsX_pos h1 u1
   obtain ⟨h3, -⟩ := ea4_pos_of_upsX_pos h2 u2

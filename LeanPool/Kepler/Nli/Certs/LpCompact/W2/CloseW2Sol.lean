@@ -25,14 +25,14 @@ namespace Kepler.Nli.LpCompact.W2
 
 open OxI
 open Kepler.Text
-open Kepler.Assembly (lpIneqStatement_050 lpIneqStatement_062 lpIneqStatement_084)
+open Kepler.Assembly (lpIneqStatement050 lpIneqStatement062 lpIneqStatement084)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact
 open scoped BigOperators
 
 
-theorem lpW2_7394240696 : lpIneqStatement_084 := by
+theorem lpW2_7394240696 : lpIneqStatement084 := by
   suffices hcore : ∀ y1 y2 y3 y4 y5 y6 : ℝ, ((2 : ℝ) ≤ y1 ∧ y1 ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y2 ∧ y2
     ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y3 ∧ y3 ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y4 ∧ y4 ≤ (63 / 25 : ℝ)) →
     ((2 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) → y1 ≤ y2 → y2 ≤ y3 →
@@ -100,10 +100,10 @@ theorem lpW2_7394240696 : lpIneqStatement_084 := by
         · by_cases hc_3_6047 : y4 ≤ (113 / 50 : ℝ)
           · by_cases hc_4_7294 : y5 ≤ (113 / 50 : ℝ)
             · by_cases hc_5_4042 : y6 ≤ (113 / 50 : ℝ)
-              · exact hrun box_nliLp_7394240696_sol_tan_s0 tree_nliLp_7394240696_sol_tan_s0
+              · exact hrun boxNliLp7394240696SolTanS0 treeNliLp7394240696SolTanS0
                   cert_nliLp_7394240696_sol_tan_s0 fun i => by
                     fin_cases i <;>
-                      (dsimp [x, box_nliLp_7394240696_sol_tan_s0, tBox, vec6];
+                      (dsimp [x, boxNliLp7394240696SolTanS0, tBox, vec6];
                         simp only [qrToQ_def]; norm_num)
                     · exact ⟨hb1.1, hc_0_9299⟩
                     · exact ⟨hb2.1, hc_1_8977⟩
@@ -111,10 +111,10 @@ theorem lpW2_7394240696 : lpIneqStatement_084 := by
                     · exact ⟨hb4.1, hc_3_6047⟩
                     · exact ⟨hb5.1, hc_4_7294⟩
                     · exact ⟨hb6.1, hc_5_4042⟩
-              · exact hrun box_nliLp_7394240696_sol_tan_s1 tree_nliLp_7394240696_sol_tan_s1
+              · exact hrun boxNliLp7394240696SolTanS1 treeNliLp7394240696SolTanS1
                   cert_nliLp_7394240696_sol_tan_s1 fun i => by
                     fin_cases i <;>
-                      (dsimp [x, box_nliLp_7394240696_sol_tan_s1, tBox, vec6];
+                      (dsimp [x, boxNliLp7394240696SolTanS1, tBox, vec6];
                         simp only [qrToQ_def]; norm_num)
                     · exact ⟨hb1.1, hc_0_9299⟩
                     · exact ⟨hb2.1, hc_1_8977⟩
@@ -122,10 +122,10 @@ theorem lpW2_7394240696 : lpIneqStatement_084 := by
                     · exact ⟨hb4.1, hc_3_6047⟩
                     · exact ⟨hb5.1, hc_4_7294⟩
                     · exact ⟨le_of_not_ge hc_5_4042, hb6.2⟩
-            · exact hrun box_nliLp_7394240696_sol_tan_s2 tree_nliLp_7394240696_sol_tan_s2
+            · exact hrun boxNliLp7394240696SolTanS2 treeNliLp7394240696SolTanS2
                 cert_nliLp_7394240696_sol_tan_s2 fun i => by
                   fin_cases i <;>
-                    (dsimp [x, box_nliLp_7394240696_sol_tan_s2, tBox, vec6];
+                    (dsimp [x, boxNliLp7394240696SolTanS2, tBox, vec6];
                       simp only [qrToQ_def]; norm_num)
                   · exact ⟨hb1.1, hc_0_9299⟩
                   · exact ⟨hb2.1, hc_1_8977⟩
@@ -133,10 +133,10 @@ theorem lpW2_7394240696 : lpIneqStatement_084 := by
                   · exact ⟨hb4.1, hc_3_6047⟩
                   · exact ⟨le_of_not_ge hc_4_7294, hb5.2⟩
                   · exact ⟨hb6.1, hb6.2⟩
-          · exact hrun box_nliLp_7394240696_sol_tan_s3 tree_nliLp_7394240696_sol_tan_s3
+          · exact hrun boxNliLp7394240696SolTanS3 treeNliLp7394240696SolTanS3
               cert_nliLp_7394240696_sol_tan_s3 fun i => by
                 fin_cases i <;>
-                  (dsimp [x, box_nliLp_7394240696_sol_tan_s3, tBox, vec6];
+                  (dsimp [x, boxNliLp7394240696SolTanS3, tBox, vec6];
                     simp only [qrToQ_def]; norm_num)
                 · exact ⟨hb1.1, hc_0_9299⟩
                 · exact ⟨hb2.1, hc_1_8977⟩
@@ -145,10 +145,10 @@ theorem lpW2_7394240696 : lpIneqStatement_084 := by
                 · exact ⟨hb5.1, hb5.2⟩
                 · exact ⟨hb6.1, hb6.2⟩
         · by_cases hc_3_6047 : y4 ≤ (113 / 50 : ℝ)
-          · exact hrun box_nliLp_7394240696_sol_tan_s4 tree_nliLp_7394240696_sol_tan_s4
+          · exact hrun boxNliLp7394240696SolTanS4 treeNliLp7394240696SolTanS4
               cert_nliLp_7394240696_sol_tan_s4 fun i => by
                 fin_cases i <;>
-                  (dsimp [x, box_nliLp_7394240696_sol_tan_s4, tBox, vec6];
+                  (dsimp [x, boxNliLp7394240696SolTanS4, tBox, vec6];
                     simp only [qrToQ_def]; norm_num)
                 · exact ⟨hb1.1, hc_0_9299⟩
                 · exact ⟨hb2.1, hc_1_8977⟩
@@ -156,10 +156,10 @@ theorem lpW2_7394240696 : lpIneqStatement_084 := by
                 · exact ⟨hb4.1, hc_3_6047⟩
                 · exact ⟨hb5.1, hb5.2⟩
                 · exact ⟨hb6.1, hb6.2⟩
-          · exact hrun box_nliLp_7394240696_sol_tan_s5 tree_nliLp_7394240696_sol_tan_s5
+          · exact hrun boxNliLp7394240696SolTanS5 treeNliLp7394240696SolTanS5
               cert_nliLp_7394240696_sol_tan_s5 fun i => by
                 fin_cases i <;>
-                  (dsimp [x, box_nliLp_7394240696_sol_tan_s5, tBox, vec6];
+                  (dsimp [x, boxNliLp7394240696SolTanS5, tBox, vec6];
                     simp only [qrToQ_def]; norm_num)
                 · exact ⟨hb1.1, hc_0_9299⟩
                 · exact ⟨hb2.1, hc_1_8977⟩
@@ -167,10 +167,10 @@ theorem lpW2_7394240696 : lpIneqStatement_084 := by
                 · exact ⟨le_of_not_ge hc_3_6047, hb4.2⟩
                 · exact ⟨hb5.1, hb5.2⟩
                 · exact ⟨hb6.1, hb6.2⟩
-      · exact hrun box_nliLp_7394240696_sol_tan_s6 tree_nliLp_7394240696_sol_tan_s6
+      · exact hrun boxNliLp7394240696SolTanS6 treeNliLp7394240696SolTanS6
           cert_nliLp_7394240696_sol_tan_s6 fun i => by
             fin_cases i <;>
-              (dsimp [x, box_nliLp_7394240696_sol_tan_s6, tBox, vec6];
+              (dsimp [x, boxNliLp7394240696SolTanS6, tBox, vec6];
                 simp only [qrToQ_def]; norm_num)
             · exact ⟨hb1.1, hc_0_9299⟩
             · exact ⟨le_of_not_ge hc_1_8977, hb2.2⟩
@@ -178,10 +178,10 @@ theorem lpW2_7394240696 : lpIneqStatement_084 := by
             · exact ⟨hb4.1, hb4.2⟩
             · exact ⟨hb5.1, hb5.2⟩
             · exact ⟨hb6.1, hb6.2⟩
-    · exact hrun box_nliLp_7394240696_sol_tan_s7 tree_nliLp_7394240696_sol_tan_s7
+    · exact hrun boxNliLp7394240696SolTanS7 treeNliLp7394240696SolTanS7
         cert_nliLp_7394240696_sol_tan_s7 fun i => by
           fin_cases i <;>
-            (dsimp [x, box_nliLp_7394240696_sol_tan_s7, tBox, vec6];
+            (dsimp [x, boxNliLp7394240696SolTanS7, tBox, vec6];
               simp only [qrToQ_def]; norm_num)
           · exact ⟨le_of_not_ge hc_0_9299, hb1.2⟩
           · exact ⟨hb2.1, hb2.2⟩

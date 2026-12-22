@@ -38,14 +38,14 @@ open Kepler.Text.LP.GeoCore.RealEmit Kepler.Text.LP.GeoCore.HeadSupply
 /-- `ineq118` model-row supply: local non-edges `≥ 3` (the diag3 box) imply
 `P(tau) ≥ 0.467`, consuming the landed `ineq_tau4_diag3_tauVEF`. -/
 theorem mSatRX_ineq118_of_diag3 (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
-    (hmain : lp_main_estimate) {i : Nat}
+    (hmain : lpMainEstimate) {i : Nat}
     (hi : i ∈ famIndicesX ctx.gdata .ineq118)
     (hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 ctx.V
+      v ∈ vPrimeP2 ctx.V
         ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 4 i))) →
-      w ∈ vPrime_p2 ctx.V
+      w ∈ vPrimeP2 ctx.V
         ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 4 i))) →
-      {v, w} ∉ ePrime_p2 ctx.E
+      {v, w} ∉ ePrimeP2 ctx.E
         ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g (dk ctx.gdata 4 i))) →
       (3 : ℝ) ≤ dist v w) :
     mSatRX ctx.P (modelOfReal ctx.gdata .ineq118 i) := by

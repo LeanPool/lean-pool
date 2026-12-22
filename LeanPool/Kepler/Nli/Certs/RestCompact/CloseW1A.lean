@@ -1484,8 +1484,8 @@ private theorem iyo_r_ok : ∀ x, (tBox ⟨vec6 ⟨6627, 2499⟩ ⟨2001, 999⟩
       intro i
       fin_cases i <;> exact ⟨rfl, rfl⟩) (by intro i; fin_cases i <;> exact ⟨rfl, rfl⟩)
 
-theorem nliTskRIBCYXUsym : bank_TSKAJXYRIBCYXUsym := by
-  unfold bank_TSKAJXYRIBCYXUsym
+theorem nliTskRIBCYXUsym : bankTSKAJXYRIBCYXUsym := by
+  unfold bankTSKAJXYRIBCYXUsym
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hmem : (tBox ribBox).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
     fin_cases i <;>
@@ -1522,8 +1522,8 @@ theorem nliTskRIBCYXUsym : bank_TSKAJXYRIBCYXUsym := by
     rw [hcfg, ← restGamma4F_eq_target (cfgTsk true) _ hlm]; exact cfgTsk_eq true y1 y2 y3 y4 y5 y6
   exact Or.inl (heq ▸ hpos)
 
-theorem nliTskIYOUOBFsym : bank_TSKAJXYIYOUOBFsym := by
-  unfold bank_TSKAJXYIYOUOBFsym
+theorem nliTskIYOUOBFsym : bankTSKAJXYIYOUOBFsym := by
+  unfold bankTSKAJXYIYOUOBFsym
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hmem : (tBox iyoBox).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
     fin_cases i <;>

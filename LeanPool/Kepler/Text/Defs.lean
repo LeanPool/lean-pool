@@ -130,12 +130,12 @@ def PackIneqDefA : Prop := Kepler.Text.packIneqDefAP22
 (`the_main_statement.hl:55-59`, with the legacy `kcblrqc` component absorbed
 into `LpIneqs` and unused `main_nonlinear_terminal_v11` retired via SF-114). -/
 def TheNonlinearInequalities : Prop :=
-  pack_nonlinear_non_ox3q1h ∧ ox3q1hP25 ∧ LpIneqs ∧ PackIneqDefA
+  packNonlinearNonOx3q1h ∧ ox3q1hP25 ∧ LpIneqs ∧ PackIneqDefA
 
 /-- **Interface 2 (LP)**: linear programming infeasibility over an archive `a`. -/
 def LinearProgrammingResultsOn (a : List (fgraph ℕ)) : Prop :=
   ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
-    LpIneqs ∧ lp_main_estimate ∧ (∃ L, L ∈ a ∧ FanHypermapIsoList V hfan L) →
+    LpIneqs ∧ lpMainEstimate ∧ (∃ L, L ∈ a ∧ FanHypermapIsoList V hfan L) →
       ¬Contravening V
 
 /-- HOL `linear_programming_results` instantiated at `tameArchiveLists`. -/
@@ -186,7 +186,7 @@ to an archive entry in `a`. -/
 def StaticTameClassification (a : List (fgraph ℕ)) : Prop :=
   ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
     Contravening V →
-    LpIneqs → lp_main_estimate →
+    LpIneqs → lpMainEstimate →
     ∃ (L : fgraph ℕ) (_ : GoodList L) (H' : Hypermap (ℕ × ℕ)),
       IsHypermapOfList L H' ∧
       HypermapIso (hypermapOfFan 0 V (ESTD V) hfan) H' ∧
@@ -961,11 +961,11 @@ private theorem ell_reverseIso (y : fgraph ℕ) (hy : GoodList y) :
 isomorphism lifts directly. In the reversed case the proof uses face reversal
 and transports the result through the opposite hypermap. -/
 theorem elllnyz (x y : fgraph ℕ) (hx : GoodList x) (hy : GoodList y)
-    (hiso : iso_fgraph x y) (Hx : Hypermap (ℕ × ℕ)) (hHx : IsHypermapOfList x Hx) :
+    (hiso : isoFgraph x y) (Hx : Hypermap (ℕ × ℕ)) (hHx : IsHypermapOfList x Hx) :
     ∃ Hy : Hypermap (ℕ × ℕ), IsHypermapOfList y Hy ∧
       (HypermapIso Hx Hy ∨ HypermapIso (oppositeHypermap Hx) Hy) := by
   obtain ⟨φ, hφ⟩ := hiso
-  unfold is_iso is_Iso at hφ
+  unfold isIsoFaceList isIsoFaceSet at hφ
   rcases hφ with hpr | himp
   · -- Proper Expenditure
     obtain ⟨hhom, hinjOn⟩ := hpr

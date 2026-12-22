@@ -63,7 +63,7 @@ private theorem placedFaceSq_eq_s7 {P : PeelState} {L : fgraph ℕ} {hL : GoodLi
 
 private theorem closed_vertex_counts {maxFace : ℕ} {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) {v : ℕ} (hv : v < P.nv) (hclosed : vCountHoles P v = 0) :
     triF L (φ v) = (vCountFinals P v).t ∧
     quadF L (φ v) = (vCountFinals P v).q ∧
@@ -111,7 +111,7 @@ private theorem closed_vertex_counts {maxFace : ℕ} {P : PeelState} {L : fgraph
 private theorem triExcessS7_le_facesAt {maxFace : ℕ} {P : PeelState} {L : fgraph ℕ} {hL : GoodList
   L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) {w : List ℕ → ℕ} (hadm : admissibleS7F w L)
     {v : ℕ} (hv : v < P.nv) (hclosed : vCountHoles P v = 0) :
     triExcessS7 (vCountFinals P v) ≤
@@ -135,7 +135,7 @@ private theorem triExcessS7_le_facesAt {maxFace : ℕ} {P : PeelState} {L : fgra
 
 private theorem tqExcessS7_le_facesAt {maxFace : ℕ} {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) {w : List ℕ → ℕ} (hadm : admissibleS7F w L)
     {v : ℕ} (hv : v < P.nv) (hclosed : vCountHoles P v = 0) :
     tqExcessS7 (vCountFinals P v) ≤
@@ -156,7 +156,7 @@ private theorem tqExcessS7_le_facesAt {maxFace : ℕ} {P : PeelState} {L : fgrap
 theorem pruneSingleVS7_sound {maxFace : ℕ} {P : PeelState} {v : ℕ}
     (hpr : pruneSingleVS7 maxFace P v = true)
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
-    (hRest : StaticIsRestricted (HL L hL)) (ht : tameTightS7_fgraph L)
+    (hRest : StaticIsRestricted (HL L hL)) (ht : tameTightS7Fgraph L)
     (hmaxF : ∀ F ∈ L, F.length ≤ maxFace) {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) : False := by
   unfold pruneSingleVS7 at hpr
   by_cases hv : P.nv ≤ v
@@ -206,7 +206,7 @@ theorem pruneSingleVS7_sound {maxFace : ℕ} {P : PeelState} {v : ℕ}
 theorem prunePairVS7_sound {maxFace : ℕ} {P : PeelState} {u v : ℕ}
     (hpr : prunePairVS7 maxFace P u v = true)
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
-    (hRest : StaticIsRestricted (HL L hL)) (ht : tameTightS7_fgraph L)
+    (hRest : StaticIsRestricted (HL L hL)) (ht : tameTightS7Fgraph L)
     (hmaxF : ∀ F ∈ L, F.length ≤ maxFace) {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) : False := by
   unfold prunePairVS7 at hpr
   by_cases hbad : (Nat.ble P.nv u || Nat.ble P.nv v || Nat.beq u v) = true
@@ -530,7 +530,7 @@ private theorem sum_dualsS7_swap (duals : List (ℕ × ℕ × ℕ)) (L : List (L
 private theorem pruneFarkasS7_sound {maxFace : ℕ} {P : PeelState}
     {D : ℕ} {duals : List (ℕ × ℕ × ℕ)} (hpr : pruneFarkasS7 maxFace P D duals = true)
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
-    (hRest : StaticIsRestricted (HL L hL)) (ht : tameTightS7_fgraph L)
+    (hRest : StaticIsRestricted (HL L hL)) (ht : tameTightS7Fgraph L)
     (hmaxF : ∀ F ∈ L, F.length ≤ maxFace) {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) : False := by
   unfold pruneFarkasS7 at hpr
   dsimp only at hpr
@@ -791,7 +791,7 @@ private theorem validPeelSpecsAux_shrink {maxFace maxFace' maxVerts : ℕ} {P : 
 
 theorem staticPeel_step_effS7 {maxFace : ℕ} {P : PeelState}
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
-    (hRest : StaticIsRestricted (HL L hL)) (ht : tameTightS7_fgraph L)
+    (hRest : StaticIsRestricted (HL L hL)) (ht : tameTightS7Fgraph L)
     (hmaxF : ∀ F ∈ L, F.length ≤ maxFace) {φ : ℕ → ℕ} (hemb : Embeds P L hL φ)
     {holeIdx rot : ℕ} (hidx : holeIdx < P.holes.length) :
     ∃ P' ∈ staticPeelSuccs (effSplitMaxFaceS7 maxFace (faceSqSum P.finals)) 15 P holeIdx rot,
@@ -894,7 +894,7 @@ theorem embeds_nv_le_15 {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
   omega
 
 theorem embeds_vCount_lt_16 {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
-    (hUniq : AllUniq L) (ht : tameTightS7_fgraph L)
+    (hUniq : AllUniq L) (ht : tameTightS7Fgraph L)
     {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) (v : ℕ) :
     (vCountFinalsAux v P.finals 0 0 0 0).t < 16 ∧
     (vCountFinalsAux v P.finals 0 0 0 0).q < 16 ∧
@@ -940,7 +940,7 @@ private theorem pruneFarkasGmpS7_sound {maxFace : ℕ} {P : PeelState}
     (hd_sumA : ∀ v < 16, sumDualA duals v < 65536)
     (hpr : pruneFarkasGmpS7 maxFace P D duals = true)
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
-    (hRest : StaticIsRestricted (HL L hL)) (ht : tameTightS7_fgraph L)
+    (hRest : StaticIsRestricted (HL L hL)) (ht : tameTightS7Fgraph L)
     (hmaxF : ∀ F ∈ L, F.length ≤ maxFace) {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) : False := by
   have hnv15 : P.nv ≤ 15 := embeds_nv_le_15 hemb ht.2.1
   have hfs_props : ∀ f ∈ P.finals, 3 ≤ f.length ∧ f.length ≤ 6 ∧ f.Nodup ∧ ∀ x ∈ f, x < 16 := by

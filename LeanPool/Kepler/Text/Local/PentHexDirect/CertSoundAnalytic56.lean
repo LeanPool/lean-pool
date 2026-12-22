@@ -53,7 +53,7 @@ def d4TanZ5 (m x1 x2 x3 x4 x5 x6 : ℤ) : ℤ :=
   (-2 * m * x1 + m * m) + x1 * (x2 + x3 - 2 * x4 + x5 + x6) + (x5 - x3) * (x2 - x6)
 
 /-- Check the integer polynomial guard on every corner of the six-coordinate box. -/
-def allCorners6_5 (p : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → Bool) (l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ) :
+def allCorners6At5 (p : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → Bool) (l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ) :
   Bool :=
   [false, true].all fun b1 => [false, true].all fun b2 => [false, true].all fun b3 =>
   [false, true].all fun b4 => [false, true].all fun b5 => [false, true].all fun b6 =>
@@ -67,7 +67,7 @@ private theorem all_bool_true_5 {p : Bool → Bool} (h : [false, true].all p = t
 
 private theorem allCorners6_5_spec {p : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → Bool} {l1 h1 l2 h2 l3 h3 l4 h4 l5 h5
   l6 h6 : ℤ}
-    (h : allCorners6_5 p l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 = true) (b1 b2 b3 b4 b5 b6 : Bool) :
+    (h : allCorners6At5 p l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 = true) (b1 b2 b3 b4 b5 b6 : Bool) :
     p (cond b1 h1 l1) (cond b2 h2 l2) (cond b3 h3 l3) (cond b4 h4 l4) (cond b5 h5 l5) (cond b6 h6
       l6) = true :=
   all_bool_true_5 (all_bool_true_5 (all_bool_true_5 (all_bool_true_5 (all_bool_true_5
@@ -246,7 +246,7 @@ private theorem allCorners6_5_real_lt (D B : ℤ) (k : ℕ) (l1 h1 l2 h2 l3 h3 l
 /-- Integer-scaled 64-corner lower bound `(c : ℝ) < deltaX x1..x6`. -/
 theorem deltaX_gt_of_allCorners5 (D c l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ) (hD : 0 < D)
     (hl1 : 0 ≤ l1) (hl2 : 0 ≤ l2) (hl3 : 0 ≤ l3) (hl4 : 0 ≤ l4) (hl5 : 0 ≤ l5) (hl6 : 0 ≤ l6)
-    (hchk : allCorners6_5 (fun a1 a2 a3 a4 a5 a6 => decide (c * D * D * D < deltaXZ5 a1 a2 a3 a4 a5
+    (hchk : allCorners6At5 (fun a1 a2 a3 a4 a5 a6 => decide (c * D * D * D < deltaXZ5 a1 a2 a3 a4 a5
       a6)) l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 = true)
     {x1 x2 x3 x4 x5 x6 : ℝ} (hx1 : (l1 : ℝ) / D ≤ x1 ∧ x1 ≤ (h1 : ℝ) / D) (hx2 : (l2 : ℝ) / D ≤ x2 ∧
       x2 ≤ (h2 : ℝ) / D)
@@ -271,7 +271,7 @@ theorem deltaX_gt_of_allCorners5 (D c l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ)
 
 private theorem allCorners6_5_affine1_lt {D B l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ}
     {gZ : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ} {G : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ} (hD : 0 < D)
-    (hchk : allCorners6_5 (fun a1 a2 a3 a4 a5 a6 => decide (gZ a1 a2 a3 a4 a5 a6 < B * D * D)) l1 h1
+    (hchk : allCorners6At5 (fun a1 a2 a3 a4 a5 a6 => decide (gZ a1 a2 a3 a4 a5 a6 < B * D * D)) l1 h1
       l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 = true)
     (hhom : ∀ a1 a2 a3 a4 a5 a6 : ℤ, G ((a1 : ℝ) / D) ((a2 : ℝ) / D) ((a3 : ℝ) / D) ((a4 : ℝ) / D)
       ((a5 : ℝ) / D) ((a6 : ℝ) / D) = (gZ a1 a2 a3 a4 a5 a6 : ℝ) / (D : ℝ) ^ 2)
@@ -305,7 +305,7 @@ private theorem allCorners6_5_affine1_lt {D B l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h
     (fun b1 => affine_lt_fn5 (ha2 _ x3 x4 x5 x6) hx2.1 hx2.2) p1
 
 theorem deltaX4_lt_of_allCorners5 (D m B l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ) (hD : 0 < D)
-    (hchk : allCorners6_5 (fun a1 a2 a3 a4 a5 a6 => decide (d4TanZ5 m a1 a2 a3 a4 a5 a6 < B * D *
+    (hchk : allCorners6At5 (fun a1 a2 a3 a4 a5 a6 => decide (d4TanZ5 m a1 a2 a3 a4 a5 a6 < B * D *
       D)) l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 = true)
     {x1 x2 x3 x4 x5 x6 : ℝ} (hx1 : (l1 : ℝ) / D ≤ x1 ∧ x1 ≤ (h1 : ℝ) / D) (hx2 : (l2 : ℝ) / D ≤ x2 ∧
       x2 ≤ (h2 : ℝ) / D)
@@ -336,7 +336,7 @@ theorem deltaX4_lt_of_allCorners5 (D m B l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : �
 /-- Integer-scaled 64-corner upper bound `-deltaX4 x1..x6 < (B : ℝ)` (convex in `x1`, affine in
 `x2..x6`). -/
 theorem negDeltaX4_lt_of_allCorners5 (D B l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ) (hD : 0 < D)
-    (hchk : allCorners6_5 (fun a1 a2 a3 a4 a5 a6 => decide (-deltaX4Z5 a1 a2 a3 a4 a5 a6 < B * D *
+    (hchk : allCorners6At5 (fun a1 a2 a3 a4 a5 a6 => decide (-deltaX4Z5 a1 a2 a3 a4 a5 a6 < B * D *
       D)) l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 = true)
     {x1 x2 x3 x4 x5 x6 : ℝ} (hx1 : (l1 : ℝ) / D ≤ x1 ∧ x1 ≤ (h1 : ℝ) / D) (hx2 : (l2 : ℝ) / D ≤ x2 ∧
       x2 ≤ (h2 : ℝ) / D)

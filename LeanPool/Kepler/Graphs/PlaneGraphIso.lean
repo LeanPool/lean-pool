@@ -176,12 +176,12 @@ section HomIso
 /-- PlaneGraphIso.thy: `is_pr_Hom`.  Translation of
 `(map φ ` Fs₁)//{≅} = Fs₂//{≅}`, unfolded to the class-free characterization
 described in the file header. -/
-def is_pr_Hom (φ : α → β) (Fs₁ : Fgraph α) (Fs₂ : Fgraph β) : Prop :=
+def isProperHom (φ : α → β) (Fs₁ : Fgraph α) (Fs₂ : Fgraph β) : Prop :=
   (∀ F ∈ Fs₁, ∃ F' ∈ Fs₂, cong (F.map φ) F') ∧ (∀ F' ∈ Fs₂, ∃ F ∈ Fs₁, cong (F.map φ) F')
 
 /-- PlaneGraphIso.thy: `is_pr_Iso`. -/
-def is_pr_Iso (φ : α → β) (Fs₁ : Fgraph α) (Fs₂ : Fgraph β) : Prop :=
-  is_pr_Hom φ Fs₁ Fs₂ ∧ Set.InjOn φ (⋃ F ∈ Fs₁, {v | v ∈ F})
+def isProperIso (φ : α → β) (Fs₁ : Fgraph α) (Fs₂ : Fgraph β) : Prop :=
+  isProperHom φ Fs₁ Fs₂ ∧ Set.InjOn φ (⋃ F ∈ Fs₁, {v | v ∈ F})
 
 /-- PlaneGraphIso.thy: `inj_on (λxs. {xs}//{≅}) (set Fs)`, in class-free form:
 no two distinct members of `Fs` are congruent. -/
@@ -189,7 +189,7 @@ def noncong (Fs : fgraph α) : Prop := ∀ F₁ ∈ Fs, ∀ F₂ ∈ Fs, cong F�
 
 /-- PlaneGraphIso.thy: `is_pr_Hom_trans` -/
 theorem is_pr_Hom_trans {f : α → β} {g : β → γ} {A : Fgraph α} {B : Fgraph β} {C : Fgraph γ}
-    (hf : is_pr_Hom f A B) (hg : is_pr_Hom g B C) : is_pr_Hom (g ∘ f) A C := by
+    (hf : isProperHom f A B) (hg : isProperHom g B C) : isProperHom (g ∘ f) A C := by
   obtain ⟨hf1, hf2⟩ := hf
   obtain ⟨hg1, hg2⟩ := hg
   constructor
@@ -204,7 +204,7 @@ theorem is_pr_Hom_trans {f : α → β} {g : β → γ} {A : Fgraph α} {B : Fgr
 
 /-- PlaneGraphIso.thy: `is_pr_Hom_rev` -/
 theorem is_pr_Hom_rev {φ : α → β} {A : Fgraph α} {B : Fgraph β}
-    (h : is_pr_Hom φ A B) : is_pr_Hom φ (List.reverse '' A) (List.reverse '' B) := by
+    (h : isProperHom φ A B) : isProperHom φ (List.reverse '' A) (List.reverse '' B) := by
   obtain ⟨h1, h2⟩ := h
   constructor
   · rintro F ⟨F₀, hF₀, rfl⟩
@@ -218,7 +218,7 @@ theorem is_pr_Hom_rev {φ : α → β} {A : Fgraph α} {B : Fgraph β}
 
 /-- PlaneGraphIso.thy: `pr_Hom_pres_nodes` -/
 theorem pr_Hom_pres_nodes {φ : α → β} {Fs₁ : Fgraph α} {Fs₂ : Fgraph β}
-    (h : is_pr_Hom φ Fs₁ Fs₂) :
+    (h : isProperHom φ Fs₁ Fs₂) :
     φ '' (⋃ F ∈ Fs₁, {v | v ∈ F}) = ⋃ F ∈ Fs₂, {v | v ∈ F} := by
   obtain ⟨h1, h2⟩ := h
   ext x
@@ -261,7 +261,7 @@ theorem reverse_image_reverse_image (G : Fgraph α) :
 
 /-- Composition of proper isomorphisms (auxiliary for `iso_fgraph_trans`). -/
 theorem is_pr_Iso_trans {φ : α → β} {φ' : β → γ} {A : Fgraph α} {B : Fgraph β} {C : Fgraph γ}
-    (hφ : is_pr_Iso φ A B) (hφ' : is_pr_Iso φ' B C) : is_pr_Iso (φ' ∘ φ) A C := by
+    (hφ : isProperIso φ A B) (hφ' : isProperIso φ' B C) : isProperIso (φ' ∘ φ) A C := by
   obtain ⟨hH, hinj⟩ := hφ
   obtain ⟨hH', hinj'⟩ := hφ'
   refine ⟨is_pr_Hom_trans hH hH', ?_⟩
@@ -276,29 +276,29 @@ section ImproperIso
 
 /-- PlaneGraphIso.thy: `is_Iso` (improper isomorphisms: proper, or proper onto
 the reversed faces). -/
-def is_Iso (φ : α → β) (Fs₁ : Fgraph α) (Fs₂ : Fgraph β) : Prop :=
-  is_pr_Iso φ Fs₁ Fs₂ ∨ is_pr_Iso φ Fs₁ (List.reverse '' Fs₂)
+def isIsoFaceSet (φ : α → β) (Fs₁ : Fgraph α) (Fs₂ : Fgraph β) : Prop :=
+  isProperIso φ Fs₁ Fs₂ ∨ isProperIso φ Fs₁ (List.reverse '' Fs₂)
 
 /-- PlaneGraphIso.thy: `is_iso`. -/
-def is_iso (φ : α → β) (Fs₁ : fgraph α) (Fs₂ : fgraph β) : Prop :=
-  is_Iso φ {F | F ∈ Fs₁} {F | F ∈ Fs₂}
+def isIsoFaceList (φ : α → β) (Fs₁ : fgraph α) (Fs₂ : fgraph β) : Prop :=
+  isIsoFaceSet φ {F | F ∈ Fs₁} {F | F ∈ Fs₂}
 
 /-- PlaneGraphIso.thy: `iso_fgraph` (`≃`). -/
-def iso_fgraph (g₁ g₂ : fgraph α) : Prop := ∃ φ, is_iso φ g₁ g₂
+def isoFgraph (g₁ g₂ : fgraph α) : Prop := ∃ φ, isIsoFaceList φ g₁ g₂
 
 /-- PlaneGraphIso.thy: `≃` on fgraphs. -/
-scoped infixl:60 " ≃ " => Kepler.Graphs.iso_fgraph
+scoped infixl:60 " ≃ " => Kepler.Graphs.isoFgraph
 
 /-- PlaneGraphIso.thy: `iso_fgraph_trans` -/
 theorem iso_fgraph_trans {f g h : fgraph α} (hfg : f ≃ g) (hgh : g ≃ h) : f ≃ h := by
   obtain ⟨φ, hφ⟩ := hfg
   obtain ⟨φ', hφ'⟩ := hgh
-  unfold is_iso is_Iso at hφ hφ'
+  unfold isIsoFaceList isIsoFaceSet at hφ hφ'
   rcases hφ with hφ | hφ <;> rcases hφ' with hφ' | hφ'
   · exact ⟨φ' ∘ φ, Or.inl (is_pr_Iso_trans hφ hφ')⟩
   · exact ⟨φ' ∘ φ, Or.inr (is_pr_Iso_trans hφ hφ')⟩
   · -- φ : f → rev '' g, φ' : g → h
-    have hH : is_pr_Hom (φ' ∘ φ) {F | F ∈ f} (List.reverse '' {F | F ∈ h}) :=
+    have hH : isProperHom (φ' ∘ φ) {F | F ∈ f} (List.reverse '' {F | F ∈ h}) :=
       is_pr_Hom_trans hφ.1 (is_pr_Hom_rev hφ'.1)
     have hinj : Set.InjOn (φ' ∘ φ) (⋃ F ∈ {F | F ∈ f}, {v | v ∈ F}) := by
       apply hφ'.2.comp hφ.2
@@ -308,7 +308,7 @@ theorem iso_fgraph_trans {f g h : fgraph α} (hfg : f ≃ g) (hgh : g ≃ h) : f
       exact hxim
     exact ⟨φ' ∘ φ, Or.inr ⟨hH, hinj⟩⟩
   · -- φ : f → rev '' g, φ' : g → rev '' h
-    have h1 : is_pr_Hom φ' (List.reverse '' {F | F ∈ g}) {F | F ∈ h} := by
+    have h1 : isProperHom φ' (List.reverse '' {F | F ∈ g}) {F | F ∈ h} := by
       have hh := is_pr_Hom_rev hφ'.1
       rwa [reverse_image_reverse_image] at hh
     have hinj : Set.InjOn (φ' ∘ φ) (⋃ F ∈ {F | F ∈ f}, {v | v ∈ F}) := by
@@ -320,13 +320,13 @@ theorem iso_fgraph_trans {f g h : fgraph α} (hfg : f ≃ g) (hgh : g ≃ h) : f
     exact ⟨φ' ∘ φ, Or.inl ⟨is_pr_Hom_trans hφ.1 h1, hinj⟩⟩
 
 /-- PlaneGraphIso.thy: `qle_gr.in_qle` (`∈ₛ`). -/
-def inIso (x : fgraph α) (M : Set (fgraph α)) : Prop := inQle iso_fgraph x M
+def inIso (x : fgraph α) (M : Set (fgraph α)) : Prop := inQle isoFgraph x M
 
 /-- PlaneGraphIso.thy: `qle_gr.subseteq_qle` (`⊆ₛ`). -/
-def subsetIso (M N : Set (fgraph α)) : Prop := subseteqQle iso_fgraph M N
+def subsetIso (M N : Set (fgraph α)) : Prop := subseteqQle isoFgraph M N
 
 /-- PlaneGraphIso.thy: `qle_gr.seteq_qle` (`=ₛ`). -/
-def seteqIso (M N : Set (fgraph α)) : Prop := seteqQle iso_fgraph M N
+def seteqIso (M N : Set (fgraph α)) : Prop := seteqQle isoFgraph M N
 
 /-- `∈ₛ` from PlaneGraphIso.thy. -/
 scoped infix:60 " ∈ₛ " => Kepler.Graphs.inIso

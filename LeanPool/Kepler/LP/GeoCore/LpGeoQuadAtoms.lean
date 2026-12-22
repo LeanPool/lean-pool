@@ -519,9 +519,9 @@ theorem quad_diags_imp {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     {v w : V3} (hd : (v, w) ∈ dart1OfFan V E)
     (h4 : ((hypermapOfFanTl V E hfan).face (v, w)).ncard = 4)
     {a b : V3} (hab : a ≠ b)
-    (ha : a ∈ vPrime_p2 V ((hypermapOfFanTl V E hfan).face (v, w)))
-    (hb : b ∈ vPrime_p2 V ((hypermapOfFanTl V E hfan).face (v, w)))
-    (hne : {a, b} ∉ ePrime_p2 E ((hypermapOfFanTl V E hfan).face (v, w))) :
+    (ha : a ∈ vPrimeP2 V ((hypermapOfFanTl V E hfan).face (v, w)))
+    (hb : b ∈ vPrimeP2 V ((hypermapOfFanTl V E hfan).face (v, w)))
+    (hne : {a, b} ∉ ePrimeP2 E ((hypermapOfFanTl V E hfan).face (v, w))) :
     ((a, b) = (w, inverse1SigmaFan 0 V E (inverse1SigmaFan 0 V E w v) w) ∨
       (a, b) = (inverse1SigmaFan 0 V E (inverse1SigmaFan 0 V E w v) w, w)) ∨
     ((a, b) = (v, inverse1SigmaFan 0 V E w v) ∨
@@ -543,26 +543,26 @@ theorem quad_diags_imp {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
   have hwuE : {w, u} ∈ E := hwu1
   have huw'E : {u, w'} ∈ E := huw'1
   have hw'vE : {w', v} ∈ E := hw'v1
-  have e_vw : {v, w} ∈ ePrime_p2 E ((hypermapOfFanTl V E hfan).face (v, w)) :=
+  have e_vw : {v, w} ∈ ePrimeP2 E ((hypermapOfFanTl V E hfan).face (v, w)) :=
     ⟨v, w, rfl, hvwE, hvwf⟩
-  have e_wv : {w, v} ∈ ePrime_p2 E ((hypermapOfFanTl V E hfan).face (v, w)) := by
+  have e_wv : {w, v} ∈ ePrimeP2 E ((hypermapOfFanTl V E hfan).face (v, w)) := by
     rw [Set.pair_comm]; exact e_vw
-  have e_wu : {w, u} ∈ ePrime_p2 E ((hypermapOfFanTl V E hfan).face (v, w)) :=
+  have e_wu : {w, u} ∈ ePrimeP2 E ((hypermapOfFanTl V E hfan).face (v, w)) :=
     ⟨w, u, rfl, hwuE, hwuf⟩
-  have e_uw : {u, w} ∈ ePrime_p2 E ((hypermapOfFanTl V E hfan).face (v, w)) := by
+  have e_uw : {u, w} ∈ ePrimeP2 E ((hypermapOfFanTl V E hfan).face (v, w)) := by
     rw [Set.pair_comm]; exact e_wu
-  have e_uw' : {u, w'} ∈ ePrime_p2 E ((hypermapOfFanTl V E hfan).face (v, w)) :=
+  have e_uw' : {u, w'} ∈ ePrimeP2 E ((hypermapOfFanTl V E hfan).face (v, w)) :=
     ⟨u, w', rfl, huw'E, huw'f⟩
-  have e_w'u : {w', u} ∈ ePrime_p2 E ((hypermapOfFanTl V E hfan).face (v, w)) := by
+  have e_w'u : {w', u} ∈ ePrimeP2 E ((hypermapOfFanTl V E hfan).face (v, w)) := by
     rw [Set.pair_comm]; exact e_uw'
-  have e_w'v : {w', v} ∈ ePrime_p2 E ((hypermapOfFanTl V E hfan).face (v, w)) :=
+  have e_w'v : {w', v} ∈ ePrimeP2 E ((hypermapOfFanTl V E hfan).face (v, w)) :=
     ⟨w', v, rfl, hw'vE, hw'vf⟩
-  have e_vw' : {v, w'} ∈ ePrime_p2 E ((hypermapOfFanTl V E hfan).face (v, w)) := by
+  have e_vw' : {v, w'} ∈ ePrimeP2 E ((hypermapOfFanTl V E hfan).face (v, w)) := by
     rw [Set.pair_comm]; exact e_w'v
   have haMem : a = v ∨ a = w ∨ a = u ∨ a = w' := by
     have ha' := ha
     rw [hFace] at ha'
-    simp only [vPrime_p2, Set.mem_ofPred_eq] at ha'
+    simp only [vPrimeP2, Set.mem_ofPred_eq] at ha'
     obtain ⟨-, y, hy⟩ := ha'
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hy
     rcases hy with ⟨rfl, -⟩ | ⟨rfl, -⟩ | ⟨rfl, -⟩ | ⟨rfl, -⟩
@@ -573,7 +573,7 @@ theorem quad_diags_imp {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
   have hbMem : b = v ∨ b = w ∨ b = u ∨ b = w' := by
     have hb' := hb
     rw [hFace] at hb'
-    simp only [vPrime_p2, Set.mem_ofPred_eq] at hb'
+    simp only [vPrimeP2, Set.mem_ofPred_eq] at hb'
     obtain ⟨-, y, hy⟩ := hb'
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hy
     rcases hy with ⟨rfl, -⟩ | ⟨rfl, -⟩ | ⟨rfl, -⟩ | ⟨rfl, -⟩
@@ -1137,7 +1137,7 @@ theorem quad3862621143RevisedWlog (hlpineq : Kepler.Assembly.LpIneqs) :
   have hy0sq : (8 : ℝ) ≤ y0 * y0 ∧ y0 * y0 ≤ ((4 : ℝ) * h0) ^ 2 :=
     let hs := sq_box_bounds (by norm_num) h0b
     ⟨le_trans (by norm_num) hs.1, hs.2⟩
-  have h126 := (hlpineq "JNTEFVP 1" (by decide) : Kepler.Assembly.lpIneqStatement_126)
+  have h126 := (hlpineq "JNTEFVP 1" (by decide) : Kepler.Assembly.lpIneqStatement126)
   have hJ1raw := h126 (y1 * y1) (y7 * y7) (y2 * y2) (y9 * y9) (y6 * y6) (y0 * y0)
     hy1sq hy7sq hy2sq hy9sq hy6sq hy0sq
   have hJ2raw := h126 (y1 * y1) (y7 * y7) (y3 * y3) (y8 * y8) (y5 * y5) (y0 * y0)
@@ -1161,7 +1161,7 @@ theorem quad3862621143RevisedWlog (hlpineq : Kepler.Assembly.LpIneqs) :
   -- atom applications: T1 = (y1,y2,y7,y9,y0,y6), T2 = (y1,y3,y7,y8,y0,y5)
   by_cases hy039 : 3.9 < y0
   · -- branch 1: y0 > 3.9, atoms 105 (b = 3.418)
-    have h105 := (hlpineq "8425800388" (by decide) : Kepler.Assembly.lpIneqStatement_105)
+    have h105 := (hlpineq "8425800388" (by decide) : Kepler.Assembly.lpIneqStatement105)
     have hb105_1 : (4 * Kepler.Assembly.x1DeltaY y1 y2 y7 y9 y0 y6
           < 3.418 * Kepler.Assembly.delta4SquaredY y1 y2 y7 y9 y0 y6)
         ∨ deltaY y1 y2 y7 y9 y0 y6 < 0 :=
@@ -1181,7 +1181,7 @@ theorem quad3862621143RevisedWlog (hlpineq : Kepler.Assembly.LpIneqs) :
     linarith [atn_sqrt_3418]
   push Not at hy039
   -- branch 2..5: y0 ≤ 3.9, atoms 104 (b = 38.0)
-  have h104 := (hlpineq "3253650737" (by decide) : Kepler.Assembly.lpIneqStatement_104)
+  have h104 := (hlpineq "3253650737" (by decide) : Kepler.Assembly.lpIneqStatement104)
   have hd104_1 : d1 < Real.arctan (Real.sqrt 38.0) := by
     have hlt := h104 y1 y2 y7 y9 y0 y6 h1b h2b h7b h9b ⟨h0b.1, hy039⟩ h6b
     have := (dihY_lt_atn_sqrt_iff (b := 38.0) (by norm_num) hy1 hC hJ1).mp hlt
@@ -1192,7 +1192,7 @@ theorem quad3862621143RevisedWlog (hlpineq : Kepler.Assembly.LpIneqs) :
     simpa [← hd2] using this
   by_cases hd111 : 1.11 < d1
   · -- branch 2: atom 103 (b = 4.05, taum > 0.501/2) on both triples
-    have h103 := (hlpineq "6723997360" (by decide) : Kepler.Assembly.lpIneqStatement_103)
+    have h103 := (hlpineq "6723997360" (by decide) : Kepler.Assembly.lpIneqStatement103)
     have ht103_1 : t1 > 0.501 / 2 := by
       rcases h103 y1 y2 y7 y9 y0 y6 h1b h2b h7b h9b ⟨h0b.1, hy039⟩ h6b with hlt | ht
       · have hlt' : d1 < Real.arctan (Real.sqrt 4.05) := by
@@ -1214,7 +1214,7 @@ theorem quad3862621143RevisedWlog (hlpineq : Kepler.Assembly.LpIneqs) :
   have hd104a : 1.04 < d2 := by linarith
   -- atom 102 (b = 2.9, taum > 0.21) on T2
   have ht102_2 : t2 > 0.21 := by
-    have h102 := (hlpineq "1968758929" (by decide) : Kepler.Assembly.lpIneqStatement_102)
+    have h102 := (hlpineq "1968758929" (by decide) : Kepler.Assembly.lpIneqStatement102)
     rcases h102 y1 y3 y7 y8 y0 y5 h1b h3b h7b h8b ⟨h0b.1, hy039⟩ h5b with hlt | ht
     · have hlt' : d2 < Real.arctan (Real.sqrt 2.9) := by
         have := (dihY_lt_atn_sqrt_iff (b := 2.9) (by norm_num) hy1 hE hJ2).mp hlt
@@ -1224,7 +1224,7 @@ theorem quad3862621143RevisedWlog (hlpineq : Kepler.Assembly.LpIneqs) :
   by_cases hd945 : 0.945 < d1
   · -- branch 3: atom 101 (b = 1.914, taum > 0.155) on T1
     have ht101_1 : t1 > 0.155 := by
-      have h101 := (hlpineq "6404645741" (by decide) : Kepler.Assembly.lpIneqStatement_101)
+      have h101 := (hlpineq "6404645741" (by decide) : Kepler.Assembly.lpIneqStatement101)
       rcases h101 y1 y2 y7 y9 y0 y6 h1b h2b h7b h9b ⟨h0b.1, hy039⟩ h6b with hlt | ht
       · have hlt' : d1 < Real.arctan (Real.sqrt 1.914) := by
           have := (dihY_lt_atn_sqrt_iff (b := 1.914) (by norm_num) hy1 hC hJ1).mp hlt
@@ -1238,7 +1238,7 @@ theorem quad3862621143RevisedWlog (hlpineq : Kepler.Assembly.LpIneqs) :
   have hd105b : 1.205 < d2 := by linarith
   -- atom 100 (b = 6.8158, taum > 0.316) on T2
   have ht100_2 : t2 > 0.316 := by
-    have h100 := (hlpineq "2513405547" (by decide) : Kepler.Assembly.lpIneqStatement_100)
+    have h100 := (hlpineq "2513405547" (by decide) : Kepler.Assembly.lpIneqStatement100)
     rcases h100 y1 y3 y7 y8 y0 y5 h1b h3b h7b h8b ⟨h0b.1, hy039⟩ h5b with hlt | ht
     · have hlt' : d2 < Real.arctan (Real.sqrt 6.8158) := by
         have := (dihY_lt_atn_sqrt_iff (b := 6.8158) (by norm_num) hy1 hE hJ2).mp hlt
@@ -1248,7 +1248,7 @@ theorem quad3862621143RevisedWlog (hlpineq : Kepler.Assembly.LpIneqs) :
   by_cases hd074 : 0.74 < d1
   · -- branch 4: atom 099 (b = 0.833, taum > -0.026) on T1
     have ht099_1 : t1 > -0.026 := by
-      have h099 := (hlpineq "8293089898" (by decide) : Kepler.Assembly.lpIneqStatement_099)
+      have h099 := (hlpineq "8293089898" (by decide) : Kepler.Assembly.lpIneqStatement099)
       rcases h099 y1 y2 y7 y9 y0 y6 h1b h2b h7b h9b ⟨h0b.1, hy039⟩ h6b with hlt | ht
       · have hlt' : d1 < Real.arctan (Real.sqrt 0.833) := by
           have := (dihY_lt_atn_sqrt_iff (b := 0.833) (by norm_num) hy1 hC hJ1).mp hlt
@@ -1420,11 +1420,11 @@ theorem quad4240815464A (hlpineq : Kepler.Assembly.LpIneqs) :
       · simpa only [Kepler.Assembly.x1DeltaY, Kepler.Assembly.delta4SquaredY] using hlt'
     linarith [atn_sqrt_39609]
   by_cases hy436 : 3.36 ≤ y4
-  · have h000 := (hlpineq "6184614449" (by decide) : Kepler.Assembly.lpIneqStatement_000)
+  · have h000 := (hlpineq "6184614449" (by decide) : Kepler.Assembly.lpIneqStatement000)
     have hδ4 : delta4Y y1 y2 y3 y4 y5 y6 < 0 :=
       h000 y1 y2 y3 y4 y5 y6 h1b h2b h3b
         ⟨by linarith, by linarith [h4b.2, h4h0]⟩ h5b h6b
-    have h115 := (hlpineq "6078657299" (by decide) : Kepler.Assembly.lpIneqStatement_115)
+    have h115 := (hlpineq "6078657299" (by decide) : Kepler.Assembly.lpIneqStatement115)
     rcases h115 y1 y2 y3 y4 y5 y6 h1b h2b h3b
       ⟨hy436, by linarith [h4b.2, h4h0]⟩ h5b h6b with hlt | hδ
     · exact absurd hlt (hkey hδ4)
@@ -1438,7 +1438,7 @@ theorem quad4240815464A (hlpineq : Kepler.Assembly.LpIneqs) :
       have hA : t1 + 0.7573 * dh - 1.433
           > -(0.10 - 0.0011 + 0.115 * (y2 - 2) + 0.135 * (y3 - 2)) := by
         have h108 := (hlpineq "2608321088x" (by decide) :
-          Kepler.Assembly.lpIneqStatement_108)
+          Kepler.Assembly.lpIneqStatement108)
         rcases h108 y1 y3 y2 y4 y6 y5 h1b h3b h2b h4box h6b h5b with h | h | h
         · have ht := (taum_sym2 y1 y3 y2 y4 y6 y5).2
           have hd23 := dihY_sym23_local y1 y2 y3 y4 y5 y6
@@ -1451,7 +1451,7 @@ theorem quad4240815464A (hlpineq : Kepler.Assembly.LpIneqs) :
         · linarith
       have hB : t2 > 0.10 - 0.0011 + 0.115 * (y2 - 2) + 0.135 * (y3 - 2) := by
         have h109 := (hlpineq "1611600345x" (by decide) :
-          Kepler.Assembly.lpIneqStatement_109)
+          Kepler.Assembly.lpIneqStatement109)
         rcases h109 y7 y3 y2 y4 y9 y8 h7b h3b h2b h4box h9b h8b with h | h
         · have ht := (taum_sym2 y7 y2 y3 y4 y8 y9).2
           rw [← ht, ← ht2] at h
@@ -1462,14 +1462,14 @@ theorem quad4240815464A (hlpineq : Kepler.Assembly.LpIneqs) :
       have hA : t1 + 0.7573 * dh - 1.433
           > -(0.10 - 0.0011 + 0.115 * (y3 - 2) + 0.135 * (y2 - 2)) := by
         have h108 := (hlpineq "2608321088x" (by decide) :
-          Kepler.Assembly.lpIneqStatement_108)
+          Kepler.Assembly.lpIneqStatement108)
         rcases h108 y1 y2 y3 y4 y5 y6 h1b h2b h3b h4box h5b h6b with h | h | h
         · rw [← ht1, ← hdh_def] at h; linarith
         · rw [← hdh_def] at h; linarith
         · linarith
       have hB : t2 > 0.10 - 0.0011 + 0.115 * (y3 - 2) + 0.135 * (y2 - 2) := by
         have h109 := (hlpineq "1611600345x" (by decide) :
-          Kepler.Assembly.lpIneqStatement_109)
+          Kepler.Assembly.lpIneqStatement109)
         rcases h109 y7 y2 y3 y4 y8 y9 h7b h2b h3b h4box h8b h9b with h | h
         · rw [← ht2] at h; exact h
         · linarith
@@ -1483,13 +1483,13 @@ theorem quad4240815464A (hlpineq : Kepler.Assembly.LpIneqs) :
     by_cases h98 : 98 < Kepler.Text.yOfX
         (Kepler.Assembly.delta234X (((2 : ℝ) * h0) ^ 2) 4 4) y1 y2 y3 y4 y5 y6
     · have h112 := (hlpineq "5429228381" (by decide) :
-        Kepler.Assembly.lpIneqStatement_112)
+        Kepler.Assembly.lpIneqStatement112)
       have ht2b : t2 > -0.07 := by
         rcases h112 y7 y2 y3 y4 y8 y9 h7b h2b h3b h4box h8b h9b with h | h
         · rw [← ht2] at h; exact h
         · rw [← hyx] at h; linarith
       have h111 := (hlpineq "3508342905" (by decide) :
-        Kepler.Assembly.lpIneqStatement_111)
+        Kepler.Assembly.lpIneqStatement111)
       have ht1b : t1 > 1.433 - 0.7573 * dh + 0.07 := by
         rcases h111 y1 y2 y3 y4 y5 y6 h1b h2b h3b h4box h5b h6b with h | h
         · rw [← ht1, ← hdh_def] at h; linarith
@@ -1497,13 +1497,13 @@ theorem quad4240815464A (hlpineq : Kepler.Assembly.LpIneqs) :
       exact Or.inr (Or.inr (Or.inl (by rw [htq12]; linarith)))
     · push Not at h98
       have h114 := (hlpineq "8384429938" (by decide) :
-        Kepler.Assembly.lpIneqStatement_114)
+        Kepler.Assembly.lpIneqStatement114)
       have hδ4 : delta4Y y1 y2 y3 y4 y5 y6 < 0 := by
         rcases h114 y1 y2 y3 y4 y5 y6 h1b h2b h3b h4box h5b h6b with h | h
         · exact absurd h (not_lt.mpr h98)
         · exact h
       have h113 := (hlpineq "9893763499" (by decide) :
-        Kepler.Assembly.lpIneqStatement_113)
+        Kepler.Assembly.lpIneqStatement113)
       have hlt : 4 * Kepler.Assembly.x1DeltaY y1 y2 y3 y4 y5 y6
           < 396.09 * Kepler.Assembly.delta4SquaredY y1 y2 y3 y4 y5 y6 := by
         rcases h113 y1 y2 y3 y4 y5 y6 h1b h2b h3b h4box h5b h6b with h | h

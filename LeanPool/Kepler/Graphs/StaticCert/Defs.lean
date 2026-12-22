@@ -314,7 +314,7 @@ def tame13aS7F (L : List (List Nat)) : Prop :=
 
 /-- Pure `fgraph`-level `S7` tameness predicate (zero `Graph`, zero `GoodGraphV4`,
 zero `PlaneGraphs`). -/
-def tameTightS7_fgraph (L : List (List Nat)) : Prop :=
+def tameTightS7Fgraph (L : List (List Nat)) : Prop :=
   tame9aF L ∧ tame10F L ∧ tame11aF L ∧ tame11bF L ∧ tame12oF L ∧ tame13aS7F L
 
 end Kepler.Graphs.StaticCert

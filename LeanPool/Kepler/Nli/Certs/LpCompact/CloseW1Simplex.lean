@@ -30,7 +30,7 @@ namespace Kepler.Nli.LpCompact.CloseW1
 
 open OxI
 open Kepler.Text
-open Kepler.Assembly (lpIneqStatement_063 lpIneqStatement_085)
+open Kepler.Assembly (lpIneqStatement063 lpIneqStatement085)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact
@@ -58,11 +58,11 @@ theorem face_7761782916_HHH {y1 y2 y3 : ℝ}
     0 < taum y1 y2 y3 (63 / 25) (63 / 25) (63 / 25) +
       -(17 / 100 : ℝ) * (63 / 25) + -(17 / 100 : ℝ) * (63 / 25) + -(17 / 100 : ℝ) * (63 / 25) +
       (3669 / 2000 - 137 / 1000 * y1 - 137 / 1000 * y2 - 137 / 1000 * y3) := by
-  have hsub : ∀ x, (tBox box_nliLp_7761782916_face_3d_HHH).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63 /
+  have hsub : ∀ x, (tBox boxNliLp7761782916Face3dHHH).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63 /
     25 := by
     intro x hx i; have hi := hx i
     fin_cases i <;>
-      (dsimp [box_nliLp_7761782916_face_3d_HHH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢;
+      (dsimp [boxNliLp7761782916Face3dHHH, tBox, vec6] at hi ⊢; simp only [qrToQ_def] at hi ⊢;
         norm_num at hi; exact ⟨by linarith, by linarith⟩)
   refine s3_sort_taum (P := fun a1 a2 a3 a4 a5 a6 =>
       (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) →
@@ -82,7 +82,7 @@ theorem face_7761782916_HHH {y1 y2 y3 : ℝ}
       subst e4; subst e5; subst e6
       exact eval_7761782916_face hsub cert_nliLp_7761782916_face_3d_HHH (fun i => by
         fin_cases i <;>
-          (dsimp [box_nliLp_7761782916_face_3d_HHH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+          (dsimp [boxNliLp7761782916Face3dHHH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
             first | done | exact b1 | exact b2 | exact b3))
         (fun p hp => by
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
@@ -93,7 +93,7 @@ theorem face_7761782916_HHH {y1 y2 y3 : ℝ}
 
 /-! ## 4. Closure of `nliLp_1395142356` (`lpIneqStatement_085`, 0-leaf Face-L0 `HHH`) -/
 
-theorem lpW1_1395142356 : lpIneqStatement_085 := by
+theorem lpW1_1395142356 : lpIneqStatement085 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have hf1 : (2.0 : ℝ) = 2 := by norm_num
   have hf2 : (2.52 : ℝ) = 63 / 25 := by norm_num
@@ -120,16 +120,16 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
         2 +
         (1831 / 1000 - 9 / 50 * a1 - 9 / 50 * a2 - 9 / 50 * a3) := by
     intro a1 a2 a3 b1 b2 b3
-    have hsub : ∀ x, (tBox box_nliLp_1395142356_face_3d_LLH).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63
+    have hsub : ∀ x, (tBox boxNliLp1395142356Face3dLLH).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63
       / 25 := by
       intro x hx i; have hi := hx i
       fin_cases i <;>
-        (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6] at hi ⊢;
+        (dsimp [boxNliLp1395142356Face3dLLH, tBox, vec6] at hi ⊢;
           simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩)
     by_cases h23 : a2 ≤ a3
     · exact heval hsub cert_nliLp_1395142356_face_3d_LLH (fun i => by
         fin_cases i <;>
-          (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+          (dsimp [boxNliLp1395142356Face3dLLH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
             first | done | exact b1 | exact b2 | exact b3))
         (fun p hp => by
           simp only [List.mem_singleton] at hp
@@ -139,7 +139,7 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
       have := heval (a1 := a1) (a2 := a3) (a3 := a2) (a4 := 63 / 25) (a5 := 2) (a6 := 2)
         hsub cert_nliLp_1395142356_face_3d_LLH (fun i => by
           fin_cases i <;>
-            (dsimp [box_nliLp_1395142356_face_3d_LLH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+            (dsimp [boxNliLp1395142356Face3dLLH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
               first | done | exact b1 | exact b3 | exact b2))
         (fun p hp => by
           simp only [List.mem_singleton] at hp
@@ -152,16 +152,16 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
         8 : ℝ) * (63 / 25) +
         (1831 / 1000 - 9 / 50 * a1 - 9 / 50 * a2 - 9 / 50 * a3) := by
     intro a1 a2 a3 b1 b2 b3
-    have hsub : ∀ x, (tBox box_nliLp_1395142356_face_3d_LHH).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63
+    have hsub : ∀ x, (tBox boxNliLp1395142356Face3dLHH).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤ 63
       / 25 := by
       intro x hx i; have hi := hx i
       fin_cases i <;>
-        (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6] at hi ⊢;
+        (dsimp [boxNliLp1395142356Face3dLHH, tBox, vec6] at hi ⊢;
           simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩)
     by_cases h23 : a2 ≤ a3
     · exact heval hsub cert_nliLp_1395142356_face_3d_LHH (fun i => by
         fin_cases i <;>
-          (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+          (dsimp [boxNliLp1395142356Face3dLHH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
             first | done | exact b1 | exact b2 | exact b3))
         (fun p hp => by
           simp only [List.mem_singleton] at hp
@@ -171,7 +171,7 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
       have := heval (a1 := a1) (a2 := a3) (a3 := a2) (a4 := 2) (a5 := 63 / 25) (a6 := 63 / 25)
         hsub cert_nliLp_1395142356_face_3d_LHH (fun i => by
           fin_cases i <;>
-            (dsimp [box_nliLp_1395142356_face_3d_LHH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
+            (dsimp [boxNliLp1395142356Face3dLHH, tBox, vec6]; simp only [qrToQ_def]; norm_num;
               first | done | exact b1 | exact b3 | exact b2))
         (fun p hp => by
           simp only [List.mem_singleton] at hp
@@ -186,11 +186,11 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
   · linarith
   · intro a4 ha4 a5 ha5 a6 ha6
     rcases ha4 with rfl | rfl <;> rcases ha5 with rfl | rfl <;> rcases ha6 with rfl | rfl
-    · have hsub : ∀ x, (tBox box_nliLp_1395142356_face_3d_LLL).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤
+    · have hsub : ∀ x, (tBox boxNliLp1395142356Face3dLLL).mem x → ∀ i : Fin 6, 2 ≤ x i ∧ x i ≤
       63 / 25 := by
         intro x hx i; have hi := hx i
         fin_cases i <;>
-          (dsimp [box_nliLp_1395142356_face_3d_LLL, tBox, vec6] at hi ⊢;
+          (dsimp [boxNliLp1395142356Face3dLLL, tBox, vec6] at hi ⊢;
             simp only [qrToQ_def] at hi ⊢; norm_num at hi; exact ⟨by linarith, by linarith⟩)
       exact s3_sort_taum (P := fun b1 b2 b3 b4 b5 b6 =>
           (2 ≤ b1 ∧ b1 ≤ 63 / 25) → (2 ≤ b2 ∧ b2 ≤ 63 / 25) → (2 ≤ b3 ∧ b3 ≤ 63 / 25) →
@@ -208,7 +208,7 @@ theorem lpW1_1395142356 : lpIneqStatement_085 := by
         (fun b1 b2 b3 b4 b5 b6 h12 h23 c1 c2 c3 e4 e5 e6 => by
           subst e4; subst e5; subst e6
           exact heval hsub cert_nliLp_1395142356_face_3d_LLL (fun i => by
-            fin_cases i <;> dsimp [box_nliLp_1395142356_face_3d_LLL, tBox, vec6] <;>
+            fin_cases i <;> dsimp [boxNliLp1395142356Face3dLLL, tBox, vec6] <;>
               simp only [qrToQ_def] <;> norm_num <;>
               first | done | exact c1 | exact c2 | exact c3)
             (fun p hp => by

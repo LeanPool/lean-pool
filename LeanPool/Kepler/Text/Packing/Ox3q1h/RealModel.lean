@@ -128,7 +128,7 @@ private theorem p25_gamma23Full8X_yOfX_eq (y1 y2 y3 y4 y5 y6 : ℝ)
   unfold dihY; rw [hsq2]
 
 /-- HOL `IXPOTPA`: merged 4-cell dihedral and `gamma4f` inequality on critical-edge clusters. -/
-theorem IXPOTPA_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : pack_nonlinear_non_ox3q1h)
+theorem IXPOTPA_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : packNonlinearNonOx3q1h)
     (hcey : criticalEdgeY y1) (hb2 : 2 ≤ y2) (hb2' : y2 ≤ 2 * hminus)
     (hb3 : 2 ≤ y3) (hb3' : y3 ≤ 2 * hminus)
     (hb4 : Real.sqrt 8 ≤ y4) (hb4' : y4 ≤ y5 + y6)
@@ -136,7 +136,7 @@ theorem IXPOTPA_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : pack_nonlinear_non_ox3q1
     (hd : 0 < deltaY y1 y2 y3 y4 y5 y6)
     (hdi1 : dihY y1 y2 y3 y4 y5 y6 ≤ 2.089)
     (hdi2 : 1.946 ≤ dihY y1 y2 y3 y4 y5 y6)
-    (he1 : eta_y y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : eta_y y1 y3 y5 ^ 2 ≤ 1.34 ^ 2) :
+    (he1 : etaAtEdgeLengths y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : etaAtEdgeLengths y1 y3 y5 ^ 2 ≤ 1.34 ^ 2) :
     3 * 0.0057 ≤ gamma3f y1 y2 y6 (Real.sqrt 2) lmfun +
       gamma3f y1 y3 y5 (Real.sqrt 2) lmfun +
       (dihY y1 y2 y3 y4 y5 y6 -
@@ -170,7 +170,7 @@ theorem IXPOTPA_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : pack_nonlinear_non_ox3q1
     linarith
 
 /-- HOL `TXQTPVC`: merged nonlinear bound for 4-cells with `rad2Y ≥ 2` and `y4 ≥ √8`. -/
-theorem TXQTPVC_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : pack_nonlinear_non_ox3q1h)
+theorem TXQTPVC_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : packNonlinearNonOx3q1h)
     (hcey : criticalEdgeY y1) (hb2 : 2 ≤ y2) (hb2' : y2 ≤ 2 * hminus)
     (hb3 : 2 ≤ y3) (hb3' : y3 ≤ 2 * hminus)
     (hb4 : 2 ≤ y4) (hb4' : y4 ≤ y5 + y6)
@@ -179,7 +179,7 @@ theorem TXQTPVC_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : pack_nonlinear_non_ox3q1
     (hd : 0 < deltaY y1 y2 y3 y4 y5 y6)
     (hdi1 : dihY y1 y2 y3 y4 y5 y6 ≤ 2.089)
     (hdi2 : 1.946 ≤ dihY y1 y2 y3 y4 y5 y6)
-    (he1 : eta_y y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : eta_y y1 y3 y5 ^ 2 ≤ 1.34 ^ 2) :
+    (he1 : etaAtEdgeLengths y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : etaAtEdgeLengths y1 y3 y5 ^ 2 ≤ 1.34 ^ 2) :
     3 * 0.0057 ≤ gamma3f y1 y2 y6 (Real.sqrt 2) lmfun +
       gamma3f y1 y3 y5 (Real.sqrt 2) lmfun +
       (dihY y1 y2 y3 y4 y5 y6 -
@@ -202,14 +202,14 @@ theorem TXQTPVC_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : pack_nonlinear_non_ox3q1
     · linarith
 
 /-- HOL `TEWNSCJ`: merged nonlinear bound for 4-cells with `rad2Y ≥ 2` and `y4 ≤ √8`. -/
-theorem TEWNSCJ_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : pack_nonlinear_non_ox3q1h)
+theorem TEWNSCJ_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : packNonlinearNonOx3q1h)
     (hcey : criticalEdgeY y1) (hb2 : 2 ≤ y2) (hb2' : y2 ≤ 2 * hminus)
     (hb3 : 2 ≤ y3) (hb3' : y3 ≤ 2 * hminus)
     (hb4 : 2 ≤ y4) (hb4' : y4 ≤ Real.sqrt 8)
     (hrad : 2 ≤ rad2YP25 y1 y2 y3 y4 y5 y6)
     (hb5 : 2 ≤ y5) (hb5' : y5 ≤ 2 * hminus) (hb6 : 2 ≤ y6) (hb6' : y6 ≤ 2 * hminus)
-    (he1 : eta_y y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : eta_y y1 y3 y5 ^ 2 ≤ 1.34 ^ 2) :
-    a_spine5 + b_spine5 * dihY y1 y2 y3 y4 y5 y6 ≤
+    (he1 : etaAtEdgeLengths y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : etaAtEdgeLengths y1 y3 y5 ^ 2 ≤ 1.34 ^ 2) :
+    spine5CoefficientA + spine5CoefficientB * dihY y1 y2 y3 y4 y5 y6 ≤
       gamma3f y1 y2 y6 (Real.sqrt 2) lmfun +
         gamma3f y1 y3 y5 (Real.sqrt 2) lmfun +
         (dihY y1 y2 y3 y4 y5 y6 -
@@ -320,11 +320,11 @@ private theorem p25w3_azim_eq_0_or_pi_of_coplanar {x u v w : V3}
   · exact Or.inr (by rw [← hn]; simp)
 
 theorem CC_3_AZIM_LT_PI_COPLANAR (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (i : ℕ) (_hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V)
-    (hs : saturated V) (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (_h0 : u0 ∈ V)
+    (i : ℕ) (_hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V)
+    (hs : saturated V) (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (_h0 : u0 ∈ V)
     (_h1 : u1 ∈ V) (_hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (_hcey : criticalEdgeY (dist u0 u1)) (_hno4 : ¬ cc_4 V u0 u1 f i)
-    (hr : leaf_rank V [u0, u1] w0 n f)
+    (_hcey : criticalEdgeY (dist u0 u1)) (_hno4 : ¬ cc4 V u0 u1 f i)
+    (hr : leafRank V [u0, u1] w0 n f)
     (hapi : azim u0 u1 (f i) (f (i + 1)) < Real.pi) :
     ¬ Coplanar ({u0, u1, f i, f (i + 1)} : Set V3) := fun hcop => by
   have hnc1 : ¬ Collinear3 u0 u1 (f i) := by
@@ -340,10 +340,10 @@ theorem CC_3_AZIM_LT_PI_COPLANAR (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ
   · linarith
 
 private theorem p25_txq_tew_id (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ) (y4 : ℝ)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0) (hcey : criticalEdgeY (dist u0 u1))
-    (hr : leaf_rank V [u0, u1] w0 n f) (hno4 : ¬ cc_4 V u0 u1 f i)
+    (hr : leafRank V [u0, u1] w0 n f) (hno4 : ¬ cc4 V u0 u1 f i)
     (hjA : dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus)
     (hjB : dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus) :
     gamma3f (dist u0 u1) (dist u0 (f i)) (dist u1 (f i)) (Real.sqrt 2) lmfun +
@@ -373,14 +373,14 @@ private theorem p25_txq_tew_id (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ �
   ring
 
 theorem real_model_txq (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, ¬ cc_4 V u0 u1 f i ∧
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, ¬ cc4 V u0 u1 f i ∧
         hl [u0, u1, f i] < 1.34 ∧ hl [u0, u1, f (i + 1)] < 1.34 ∧
-        1.946 ≤ azim_mcell V f u0 u1 i ∧ azim_mcell V f u0 u1 i ≤ 2.089 →
-      3.0 * 0.0057 ≤ gg_mcell V f u0 u1 i := by
+        1.946 ≤ azimMcell V f u0 u1 i ∧ azimMcell V f u0 u1 i ≤ 2.089 →
+      3.0 * 0.0057 ≤ ggMcell V f u0 u1 i := by
   rintro i ⟨hno4, hltA, hltB, hge, hle⟩
   have hc23 := real_model_cell23_008 V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i hno4
   obtain ⟨-, -, -, -, -, -, -, -, -, hcolA, hcolB, -, -, -, -, -, -, -, hd02,
@@ -389,7 +389,7 @@ theorem real_model_txq (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
   have hjA := JSP_BOUNDS u0 u1 (f i) hnl hcolA hltA.le hcey.1 hd02 hd12
   have hjB := JSP_BOUNDS u0 u1 (f (i + 1)) hnl hcolB hltB.le hcey.1 hd03 hd13
   have hpi : azim u0 u1 (f i) (f (i + 1)) < Real.pi := by rw [← hazm]; linarith [Real.pi_gt_three]
-  have haz : azim_mcell V f u0 u1 i = dihY (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
+  have haz : azimMcell V f u0 u1 i = dihY (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
       (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i)) := by
     rw [hazm, azim_dihv_same hcolA hcolB hpi]; exact DIHV_EQ_DIH_Y_4PT_B u0 u1 (f i) (f (i + 1))
       hcolA hcolB
@@ -419,13 +419,13 @@ theorem real_model_txq (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
   linarith
 
 theorem real_model_tew (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, ¬ cc_4 V u0 u1 f i ∧
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, ¬ cc4 V u0 u1 f i ∧
         hl [u0, u1, f i] < 1.34 ∧ hl [u0, u1, f (i + 1)] < 1.34 →
-      a_spine5 + b_spine5 * azim_mcell V f u0 u1 i ≤ gg_mcell V f u0 u1 i := by
+      spine5CoefficientA + spine5CoefficientB * azimMcell V f u0 u1 i ≤ ggMcell V f u0 u1 i := by
   rintro i ⟨hno4, hltA, hltB⟩
   have hc23 := real_model_cell23_008 V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i hno4
   obtain ⟨-, -, -, -, -, -, -, -, -, hcolA, hcolB, -, -, -, -, -, -, -, hd02,
@@ -434,7 +434,7 @@ theorem real_model_tew (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
     CC_3_PROPS V u0 u1 w0 n f i hnl hp hs hr hnc hcey hsize hn hno4
   have hjA := JSP_BOUNDS u0 u1 (f i) hnl hcolA hltA.le hcey.1 hd02 hd12
   have hjB := JSP_BOUNDS u0 u1 (f (i + 1)) hnl hcolB hltB.le hcey.1 hd03 hd13
-  have hbneg : b_spine5 ≤ 0 := by unfold b_spine5; norm_num
+  have hbneg : spine5CoefficientB ≤ 0 := by unfold spine5CoefficientB; norm_num
   have hbank := TEWNSCJ_MERGED (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
     y4 (dist u1 (f (i + 1))) (dist u1 (f i)) hnl hcey hd02 hjA.1.le hd03 hjB.1.le
     hy4lo (mi_sqrt8_eq.symm ▸ hy4hi) hy4rad2 hd13 hjB.2.le hd12 hjA.2.le
@@ -443,17 +443,17 @@ theorem real_model_tew (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
   have hEq := p25_txq_tew_id V u0 u1 w0 n f i y4 hnl hn hp hs hsize h0 h1 hper hnc hcey hr hno4 hjA
     hjB
   have hdyle : dihY (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1))) y4 (dist u1 (f (i + 1)))
-      (dist u1 (f i)) ≤ azim_mcell V f u0 u1 i := hazm.symm ▸ hy4dih
+      (dist u1 (f i)) ≤ azimMcell V f u0 u1 i := hazm.symm ▸ hy4dih
   have hmul := mul_le_mul_of_nonpos_left hdyle hbneg
   linarith
 
 theorem cc_real_model_data (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (u0 u1 : V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hox : ox3q1hP25) (hn : 1 < n) (hp : Packing V)
-    (hs : saturated V) (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hox : ox3q1hP25) (hn : 1 < n) (hp : Packing V)
+    (hs : saturated V) (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V)
     (h1 : u1 ∈ V) (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    cc_real_model_v11 (cc_data_v8 V f u0 u1) := by
-  have hcard : cc_card_v11 (cc_data_v8 V f u0 u1) = n := by rw [cc_card_data]; exact hsize.2
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ccRealModelV11 (ccDataV8 V f u0 u1) := by
+  have hcard : ccCardV11 (ccDataV8 V f u0 u1) = n := by rw [cc_card_data]; exact hsize.2
   have hpd := real_periodic_data V u0 u1 f n hper
   have hdat := cc_real_dat_def V f u0 u1
   have hquG := fun i hq => (congrFun hdat.2.2.1 i).mp hq
@@ -542,19 +542,19 @@ theorem cc_real_model_data (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (u0
     exact real_model_tew V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i ⟨hqyG i hqy,
       hse1, hse2⟩
   · rintro i ⟨hqy, hse1, hse2, haz1, haz2⟩
-    rw [show (3 : ℝ) * cc_eps = 3.0 * 0.0057 by norm_num [cc_eps]]
+    rw [show (3 : ℝ) * ccEps = 3.0 * 0.0057 by norm_num [ccEps]]
     exact real_model_txq V u0 u1 w0 n f hnl hn hp hs hsize h0 h1 hper hnc hcey hr i ⟨hqyG i hqy,
       hse1, hse2, haz1, haz2⟩
 
 theorem CELL_CLUSTER_ESTIMATE_PROPS (V : Set V3) (hp : Packing V) (hs : saturated V)
-    (hcc : ¬ cellClusterInequality V) (hnl : pack_nonlinear_non_ox3q1h)
+    (hcc : ¬ cellClusterInequality V) (hnl : packNonlinearNonOx3q1h)
     (hox : ox3q1hP25) :
     ∃ u0 u1 n f, 1 < n ∧
-      ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f u0 u1 i < 0 ∧
-      n = cc_card_v11 (cc_data_v8 V f u0 u1) ∧
-      cc_bool_model_v11 (cc_data_v8 V f u0 u1) ∧
-      cc_bool_prep_v11 (cc_data_v8 V f u0 u1) ∧
-      cc_real_model_v11 (cc_data_v8 V f u0 u1) := by
+      ∑ i ∈ Finset.Icc 0 (n - 1), ggMcell V f u0 u1 i < 0 ∧
+      n = ccCardV11 (ccDataV8 V f u0 u1) ∧
+      ccBoolModelV11 (ccDataV8 V f u0 u1) ∧
+      ccBoolPrepV11 (ccDataV8 V f u0 u1) ∧
+      ccRealModelV11 (ccDataV8 V f u0 u1) := by
   obtain ⟨u0, u1, n, w0, f, hn, hsize, _, _, _, hnc, hr, h0, h1, hper, _, hcey, hneg, -, -, hbm,
     hbp⟩ :=
     LEAF_RANK_PROPS V hp hs hcc hnl
@@ -563,13 +563,13 @@ theorem CELL_CLUSTER_ESTIMATE_PROPS (V : Set V3) (hp : Packing V) (hs : saturate
 
 /-- HOL `OXLZLEZ`: the cell-cluster inequality `cellClusterInequality V` holds for every saturated
 packing `V`. -/
-theorem OXLZLEZ (V : Set V3) (hnl : pack_nonlinear_non_ox3q1h) (hox : ox3q1hP25)
+theorem OXLZLEZ (V : Set V3) (hnl : packNonlinearNonOx3q1h) (hox : ox3q1hP25)
     (hp : Packing V) (hs : saturated V) : cellClusterInequality V := by
   by_contra hcc
   obtain ⟨u0, u1, n, f, _, hneg, hcard, hbm, hprep, hr⟩ :=
     CELL_CLUSTER_ESTIMATE_PROPS V hp hs hcc hnl hox
-  have hsum : ∑ i ∈ Finset.Icc 0 (cc_card_v11 (cc_data_v8 V f u0 u1) - 1),
-      cc_gg_v11 (cc_data_v8 V f u0 u1) i < 0 := by
+  have hsum : ∑ i ∈ Finset.Icc 0 (ccCardV11 (ccDataV8 V f u0 u1) - 1),
+      ccGgV11 (ccDataV8 V f u0 u1) i < 0 := by
     rw [← hcard, (cc_real_data V f u0 u1).2.1]; exact hneg
   exact GRHIDFA_concl _ hbm hprep hr hsum
 

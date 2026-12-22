@@ -1068,7 +1068,7 @@ theorem evalPhTetraGeom56K_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b
     rw [hEq0 x hxm, Kepler.Text.OxAtanBridge.dihY_eq_atn (hpos x hx 0) hdpx]
     have hsq' : x 0 * (Real.sqrt (deltaXY x) * 2) = Real.sqrt (4 * (x 0 * x 0) * deltaXY x) := by
       rw [ph_sqrt_4_mul_sq (hpos x hx 0)]; ring
-    unfold AnalyticTetra56Sound.tD4_0Y AnalyticTetra56Sound.tDeltaX4 AnalyticTetra56Sound.tDeltaY
+    unfold AnalyticTetra56Sound.tD4At0Y AnalyticTetra56Sound.tDeltaX4 AnalyticTetra56Sound.tDeltaY
       AnalyticTetra56Sound.tDeltaX
     simp only [deltaXY, deltaX, deltaX4] at hsq' ⊢; rw [hsq']
   · intro x hx
@@ -1084,7 +1084,7 @@ theorem evalPhTetraGeom56K_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b
       hsym]
     have hsq' : x 1 * (Real.sqrt (deltaXY x) * 2) = Real.sqrt (4 * (x 1 * x 1) * deltaXY x) := by
       rw [ph_sqrt_4_mul_sq (hpos x hx 1)]; ring
-    unfold AnalyticTetra56Sound.tD4_1Y AnalyticTetra56Sound.tDeltaX4 AnalyticTetra56Sound.tDeltaY
+    unfold AnalyticTetra56Sound.tD4At1Y AnalyticTetra56Sound.tDeltaX4 AnalyticTetra56Sound.tDeltaY
       AnalyticTetra56Sound.tDeltaX
     simp only [deltaXY, deltaX, deltaX4] at hsq' ⊢; rw [hsq']
   · intro x hx
@@ -1100,7 +1100,7 @@ theorem evalPhTetraGeom56K_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b
       hsym]
     have hsq' : x 2 * (Real.sqrt (deltaXY x) * 2) = Real.sqrt (4 * (x 2 * x 2) * deltaXY x) := by
       rw [ph_sqrt_4_mul_sq (hpos x hx 2)]; ring
-    unfold AnalyticTetra56Sound.tD4_2Y AnalyticTetra56Sound.tDeltaX4 AnalyticTetra56Sound.tDeltaY
+    unfold AnalyticTetra56Sound.tD4At2Y AnalyticTetra56Sound.tDeltaX4 AnalyticTetra56Sound.tDeltaY
       AnalyticTetra56Sound.tDeltaX
     simp only [deltaXY, deltaX, deltaX4] at hsq' ⊢; rw [hsq']
 
@@ -1625,21 +1625,21 @@ private theorem ph_contDiffAt_tDeltaY (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 Ana
   have h := fun k : Fin 6 => ph_contDiffAt_coord k x
   fun_prop
 
-private theorem ph_contDiffAt_tD4_0Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 AnalyticTetra56Sound.tD4_0Y x
+private theorem ph_contDiffAt_tD4_0Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 AnalyticTetra56Sound.tD4At0Y x
   := by
-  unfold AnalyticTetra56Sound.tD4_0Y AnalyticTetra56Sound.tDeltaX4
+  unfold AnalyticTetra56Sound.tD4At0Y AnalyticTetra56Sound.tDeltaX4
   have h := fun k : Fin 6 => ph_contDiffAt_coord k x
   fun_prop
 
-private theorem ph_contDiffAt_tD4_1Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 AnalyticTetra56Sound.tD4_1Y x
+private theorem ph_contDiffAt_tD4_1Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 AnalyticTetra56Sound.tD4At1Y x
   := by
-  unfold AnalyticTetra56Sound.tD4_1Y AnalyticTetra56Sound.tDeltaX4
+  unfold AnalyticTetra56Sound.tD4At1Y AnalyticTetra56Sound.tDeltaX4
   have h := fun k : Fin 6 => ph_contDiffAt_coord k x
   fun_prop
 
-private theorem ph_contDiffAt_tD4_2Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 AnalyticTetra56Sound.tD4_2Y x
+private theorem ph_contDiffAt_tD4_2Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 AnalyticTetra56Sound.tD4At2Y x
   := by
-  unfold AnalyticTetra56Sound.tD4_2Y AnalyticTetra56Sound.tDeltaX4
+  unfold AnalyticTetra56Sound.tD4At2Y AnalyticTetra56Sound.tDeltaX4
   have h := fun k : Fin 6 => ph_contDiffAt_coord k x
   fun_prop
 
@@ -1778,9 +1778,9 @@ private theorem ph_lin3DDirect_sound_body
               simpa only [Function.comp_apply, hqr_eq, hdeq'] using h
             have hD0_id : fD0 y = dihY (y 0) (y 1) (y 2) d3y d4y d5y := by
               rw [hD0_eq y hy, Kepler.Text.OxAtanBridge.dihY_eq_atn hy0p hDy]
-              have hd4eq : AnalyticTetra56Sound.tD4_0Y (F y) = deltaX4 (y 0 * y 0) (y 1 * y 1) (y 2
+              have hd4eq : AnalyticTetra56Sound.tD4At0Y (F y) = deltaX4 (y 0 * y 0) (y 1 * y 1) (y 2
                 * y 2) (d3y * d3y) (d4y * d4y) (d5y * d5y) := by
-                simp only [F, Lin3DSound.phLin3DMap, AnalyticTetra56Sound.tD4_0Y,
+                simp only [F, Lin3DSound.phLin3DMap, AnalyticTetra56Sound.tD4At0Y,
                   AnalyticTetra56Sound.tDeltaX4, deltaX4, d3y, d4y, d5y, lin3Dd3, lin3Dd4, lin3Dd5]
                 norm_num
               dsimp only [F] at hd4eq
@@ -1794,9 +1794,9 @@ private theorem ph_lin3DDirect_sound_body
                   deltaY (y 0) (y 1) (y 2) d3y d4y d5y := by unfold deltaY deltaX; ring
               rw [hD1_eq y hy, Kepler.Text.OxAtanBridge.dihY_eq_atn hy1p (by rw [hsym]; exact hDy),
                 hsym]
-              have hd4eq : AnalyticTetra56Sound.tD4_1Y (F y) = deltaX4 (y 1 * y 1) (y 2 * y 2) (y 0
+              have hd4eq : AnalyticTetra56Sound.tD4At1Y (F y) = deltaX4 (y 1 * y 1) (y 2 * y 2) (y 0
                 * y 0) (d4y * d4y) (d5y * d5y) (d3y * d3y) := by
-                simp only [F, Lin3DSound.phLin3DMap, AnalyticTetra56Sound.tD4_1Y,
+                simp only [F, Lin3DSound.phLin3DMap, AnalyticTetra56Sound.tD4At1Y,
                   AnalyticTetra56Sound.tDeltaX4, deltaX4, d3y, d4y, d5y, lin3Dd3, lin3Dd4, lin3Dd5]
                 norm_num
               dsimp only [F] at hd4eq
@@ -1810,9 +1810,9 @@ private theorem ph_lin3DDirect_sound_body
                   deltaY (y 0) (y 1) (y 2) d3y d4y d5y := by unfold deltaY deltaX; ring
               rw [hD2_eq y hy, Kepler.Text.OxAtanBridge.dihY_eq_atn hy2p (by rw [hsym]; exact hDy),
                 hsym]
-              have hd4eq : AnalyticTetra56Sound.tD4_2Y (F y) = deltaX4 (y 2 * y 2) (y 0 * y 0) (y 1
+              have hd4eq : AnalyticTetra56Sound.tD4At2Y (F y) = deltaX4 (y 2 * y 2) (y 0 * y 0) (y 1
                 * y 1) (d5y * d5y) (d3y * d3y) (d4y * d4y) := by
-                simp only [F, Lin3DSound.phLin3DMap, AnalyticTetra56Sound.tD4_2Y,
+                simp only [F, Lin3DSound.phLin3DMap, AnalyticTetra56Sound.tD4At2Y,
                   AnalyticTetra56Sound.tDeltaX4, deltaX4, d3y, d4y, d5y, lin3Dd3, lin3Dd4, lin3Dd5]
                 norm_num
               dsimp only [F] at hd4eq

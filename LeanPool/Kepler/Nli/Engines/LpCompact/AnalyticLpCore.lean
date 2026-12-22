@@ -305,7 +305,7 @@ noncomputable def sqrtUps3 (wa wb wc : Nat) (ya yb yc Ya Yb Yc xa xb xc Xa Xb Xc
         ziInfL j.ga ria, ziInfL j.gb rib, ziInfL j.gc ric)
 
 /-- Exact 5-var product of `S1(y0,y1,y5)` and `S2(y0,y2,y4)` (zero coordinate 3!). -/
-noncomputable def mulSu126_135 (box : SBox56) (S1 : J3) (V1 p10 p11 p15 : SI) (S2 : J3) (V2 p20 p22 p24 : SI) :
+noncomputable def mulSu126At135 (box : SBox56) (S1 : J3) (V1 p10 p11 p15 : SI) (S2 : J3) (V2 p20 p22 p24 : SI) :
     AJ × SI × AFG :=
   let v := siMul56K S1.v S2.v
   let g0 := siAddK (siMul56K S2.ga S1.v) (siMul56K S1.ga S2.v)
@@ -420,7 +420,7 @@ noncomputable def evalCosElimAJ (dihSlot : Fin 3) (negSign : Bool) (Lc0 : QR) (L
   let X3 := siMul56K Y3 Y3; let X4 := siMul56K Y4 Y4; let X5 := siMul56K Y5 Y5
   Option.casesOn (sqrtUps3 w0 w1 w5 y0 y1 y5 Y0 Y1 Y5 x0 x1 x5 X0 X1 X5 u0 u1 u2 u3) none fun (s1, sv1, p10, p11, p15) =>
   Option.casesOn (sqrtUps3 w0 w2 w4 y0 y2 y4 Y0 Y2 Y4 x0 x2 x4 X0 X2 X4 v0 v1 v2 v3) none fun (s2, sv2, p20, p22, p24) =>
-  let (su, suV, suP) := mulSu126_135 pb s1 sv1 p10 p11 p15 s2 sv2 p20 p22 p24
+  let (su, suV, suP) := mulSu126At135 pb s1 sv1 p10 p11 p15 s2 sv2 p20 p22 p24
   let (cb, cbV, cbP) := evalNegSin11Lin pb negSign Lc0 pLy remQ
   let prod := aMulWithNo3 cb su cbV cbP suV suP
   let d4 := mkD4AJ y0 y1 y2 y3 y4 y5 Y0 Y1 Y2 Y3 Y4 Y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5
@@ -443,7 +443,7 @@ noncomputable def evalRhazimCos0AJ (Lc0 : QR) (Ly : Fin 6 → QR) (remQ : QR)
   let X3 := siMul56K Y3 Y3; let X4 := siMul56K Y4 Y4; let X5 := siMul56K Y5 Y5
   Option.casesOn (sqrtUps3 w0 w1 w5 y0 y1 y5 Y0 Y1 Y5 x0 x1 x5 X0 X1 X5 u0 u1 u2 u3) none fun (s1, sv1, p10, p11, p15) =>
   Option.casesOn (sqrtUps3 w0 w2 w4 y0 y2 y4 Y0 Y2 Y4 x0 x2 x4 X0 X2 X4 v0 v1 v2 v3) none fun (s2, sv2, p20, p22, p24) =>
-  let (su, suV, suP) := mulSu126_135 box s1 sv1 p10 p11 p15 s2 sv2 p20 p22 p24
+  let (su, suV, suP) := mulSu126At135 box s1 sv1 p10 p11 p15 s2 sv2 p20 p22 p24
   Option.casesOn (evalNegSin11Rhazim0 box Lc0 Ly remQ) none fun (cb, cbV, cbP) =>
   let prod := aMulWithNo3 cb su cbV cbP suV suP
   let d4 := mkD4AJ y0 y1 y2 y3 y4 y5 Y0 Y1 Y2 Y3 Y4 Y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5

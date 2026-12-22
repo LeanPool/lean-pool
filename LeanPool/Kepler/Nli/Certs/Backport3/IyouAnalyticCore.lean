@@ -41,13 +41,13 @@ def si4PiIyou : SI := .pos 905502432259640355 905502432259640356
 /-- Fixed-point enclosure of the dihedral coefficient times the radial-weight slope and π/2. -/
 def siC2SlopePi2 : SI := .pos 14086984817837033 14086987644711880
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `si63_13`. -/
-def si63_13 : SI := siPackQR56K ⟨63, 12⟩
+def si63At13 : SI := siPackQR56K ⟨63, 12⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `si25_13`. -/
-def si25_13 : SI := siPackQR56K ⟨25, 12⟩
+def si25At13 : SI := siPackQR56K ⟨25, 12⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `si50_13`. -/
-def si50_13 : SI := siPackQR56K ⟨50, 12⟩
+def si50At13 : SI := siPackQR56K ⟨50, 12⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `si1_12`. -/
-def si1_12 : SI := siPackQR56K ⟨1, 11⟩
+def si1At12 : SI := siPackQR56K ⟨1, 11⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `si8`. -/
 def si8 : SI := siPackQR56K ⟨8, 0⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `si16`. -/
@@ -110,7 +110,7 @@ def si32 : SI := siPackQR56K ⟨32, 0⟩
   aSub (aSub (aSub (aSub (aAdd (aAdd t1 t2) t3) s1) s2) s3) s4
 
 /-- Evaluate the jet of the affine Marchal edge weight. -/
-@[inline] def iyLm (y : AJ) : AJ := iyAddC (aMulK (aNeg y) si25_13) si63_13
+@[inline] def iyLm (y : AJ) : AJ := iyAddC (aMulK (aNeg y) si25At13) si63At13
 
 /-! ## 3. Exact Closed-Form Evaluators for All 4 `IyouSharpV2` Slots -/
 
@@ -123,7 +123,7 @@ noncomputable def evalIyouHS1AJ (box : SBox56) : AJ :=
   let x4 := m y4 y4
   let m16x1 := aSub (iyConst si16) x1
   let l4 := iyLm y4
-  let dv := aMulK (m y4 (m m16x1 (aSub (aSub (iyConst si16) (aDbl x1)) x4))) si1_12
+  let dv := aMulK (m y4 (m m16x1 (aSub (aSub (iyConst si16) (aDbl x1)) x4))) si1At12
   let ds := aSub (aAdd (iyQuad (m y1 y4)) (iyQuad m16x1)) (aMulK y4 si32)
   let ddh := aSub (aDbl (m l4 m16x1)) (aMulK y4 si16)
   aSub (aSub (aMulK ds siC1Iyou) (aMulK ddh siC2Iyou)) dv
@@ -139,10 +139,10 @@ noncomputable def evalIyouHS4AJ (sq : List QR) (box : SBox56) : Option AJ :=
     let m16x4 := aSub (iyConst si16) x4
     Option.casesOn (aSqrt box s0 s1 s2 s3 (aSub (iyConst si8) x4)) none fun sq8 =>
     let l4 := iyLm y4
-    let dv := aMulK (m y1 (m m16x4 (aSub (iyConst si8) (aDbl x4)))) si1_12
+    let dv := aMulK (m y1 (m m16x4 (aSub (iyConst si8) (aDbl x4)))) si1At12
     let ds := aSub (aAdd (iyQuad (m y1 y4)) (iyQuad m16x4)) (aMulK y1 si32)
     let ddh := aSub (m l4 (aDbl (m y1 y4))) (aMulK y1 si16)
-    let tail := aMulK (m m16x4 sq8) (siMul56K siC2Iyou si50_13)
+    let tail := aMulK (m m16x4 sq8) (siMul56K siC2Iyou si50At13)
     some (aSub (aAdd (aSub dv (aMulK ds siC1Iyou)) (aMulK ddh siC2Iyou)) tail)
   | _ => none
 
@@ -161,7 +161,7 @@ noncomputable def evalIyouHSliceAJ (sq : List QR) (box : SBox56) : Option AJ :=
     Option.casesOn (aSqrt box s0 s1 s2 s3 sqArg) none fun sqR =>
     Option.casesOn (aSqrt box s4 s5 s6 s7 (m m16x1 m16x4)) none fun sq14 =>
     let y1y4 := m y1 y4
-    let vol := aMulK (m y1y4 sqR) si1_12
+    let vol := aMulK (m y1y4 sqR) si1At12
     Option.casesOn (aInvPos box (aAdd (aDbl (m y4 sqR)) m16x1)) none fun i1 =>
     Option.casesOn (aInvPos box (aAdd (aDbl (m y1 sqR)) m16x4)) none fun i4 =>
     Option.casesOn (aInvPos box (aAdd (iyQuad sqR) sq14)) none fun i2 =>
@@ -201,7 +201,7 @@ noncomputable def evalIyouHS2AJ (sq : List QR) (box : SBox56) : Option AJ :=
     let comb :=
       aAdd (aAdd (aAdd (aAdd (aAdd (m twoC1 t1) (m (w y2) t2)) (m (w y3) t3))
                  (m (w y4) t4)) (m (w y5) t5)) (m (w y6) t6)
-    let dv := aMulK (m y2 (iyDx1 box x2 x1 x3 x5 x4 x6)) si1_12
+    let dv := aMulK (m y2 (iyDx1 box x2 x1 x3 x5 x4 x6)) si1At12
     some (aSub (aSub dv comb) (aMulK sqD siC2SlopePi2))
   | _ => none
 

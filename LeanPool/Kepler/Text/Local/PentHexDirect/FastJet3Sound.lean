@@ -2091,7 +2091,7 @@ private lemma j3Pre_core_encl {cur : CBox6} {d3 d4 d5 : SI} {s0 s1 s2 s3 : OxI.Q
       = d5)
     (hsq : j3Sqrt (mkSBox56 cur).w s0 s1 s2 s3 (mkJ3Pre (mkSBox56 cur) d3 d4 d5).delta = some sqrtD)
     (hinv : j3InvPos (mkSBox56 cur).w (mkJ3EulerA2 (mkJ3Pre (mkSBox56 cur) d3 d4 d5)) = some invEA2)
-    (hd0 : j3DihAnalytic (mkSBox56 cur).w (tags % 4) (mkJ3D4_0 (mkJ3Pre (mkSBox56 cur) d3 d4 d5))
+    (hd0 : j3DihAnalytic (mkSBox56 cur).w (tags % 4) (mkJ3D4At0 (mkJ3Pre (mkSBox56 cur) d3 d4 d5))
       (j3MulAff0 (mkSBox56 cur).w (mkSBox56 cur).c.c0 siOne56 (j3MulK sqrtD phSiTwo)) = some dih0)
     (hd1 : j3DihAnalytic (mkSBox56 cur).w ((tags / 4) % 4) (mkJ3D4_1 (mkJ3Pre (mkSBox56 cur) d3 d4
       d5))
@@ -2106,13 +2106,13 @@ private lemma j3Pre_core_encl {cur : CBox6} {d3 d4 d5 : SI} {s0 s1 s2 s3 : OxI.Q
       (j3ToSJet (mkSBox56 cur).a (j3MulK (j3Atan (mkSBox56 cur).w (j3Mul (mkSBox56 cur).w sqrtD
         invEA2)) phSiTwo)) ∧
     (∃ fD0, V2Sound.SActiveEncl (mkSBox56 cur) cur fD0 (j3ToSJet (mkSBox56 cur).a dih0) ∧
-      ∀ y, V2Sound.boxMemV2 cur y → fD0 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_0Y
+      ∀ y, V2Sound.boxMemV2 cur y → fD0 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At0Y
         y) * (y 0 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY y) * 2))⁻¹)) ∧
     (∃ fD1, V2Sound.SActiveEncl (mkSBox56 cur) cur fD1 (j3ToSJet (mkSBox56 cur).a dih1) ∧
-      ∀ y, V2Sound.boxMemV2 cur y → fD1 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_1Y
+      ∀ y, V2Sound.boxMemV2 cur y → fD1 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At1Y
         y) * (y 1 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY y) * 2))⁻¹)) ∧
     (∃ fD2, V2Sound.SActiveEncl (mkSBox56 cur) cur fD2 (j3ToSJet (mkSBox56 cur).a dih2) ∧
-      ∀ y, V2Sound.boxMemV2 cur y → fD2 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_2Y
+      ∀ y, V2Sound.boxMemV2 cur y → fD2 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At2Y
         y) * (y 2 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY y) * 2))⁻¹)) := by
   have hb := V2Sound.mkSBox56_ok hv
   have haw := fj_w_zero_of_a_false cur
@@ -2128,19 +2128,19 @@ private lemma j3Pre_core_encl {cur : CBox6} {d3 d4 d5 : SI} {s0 s1 s2 s3 : OxI.Q
     cases h0 : box.a.a0 <;> cases h1 : box.a.a1 <;> cases h2 : box.a.a2 <;>
       simp [j3ToSJet, mkJ3EulerA2, mkJ3Pre, mkEulerA2Jet56, mkTetraPre56, h0, h1, h2, hac.1,
         hac.2.1, hac.2.2, hc3e, hc4e, hc5e]
-  have hD4_0 : V2Sound.SActiveEncl box cur AnalyticTetra56Sound.tD4_0Y (j3ToSJet box.a (mkJ3D4_0
+  have hD4_0 : V2Sound.SActiveEncl box cur AnalyticTetra56Sound.tD4At0Y (j3ToSJet box.a (mkJ3D4At0
     (mkJ3Pre box d3 d4 d5))) := by
     convert AnalyticTetra56Sound.mkD4Jet0_encl hb using 1
     cases h0 : box.a.a0 <;> cases h1 : box.a.a1 <;> cases h2 : box.a.a2 <;>
-      simp [j3ToSJet, mkJ3D4_0, mkJ3Pre, mkD4Jet0, mkTetraPre56, h0, h1, h2, hac.1, hac.2.1,
+      simp [j3ToSJet, mkJ3D4At0, mkJ3Pre, mkD4Jet0, mkTetraPre56, h0, h1, h2, hac.1, hac.2.1,
         hac.2.2, hc3e, hc4e, hc5e]
-  have hD4_1 : V2Sound.SActiveEncl box cur AnalyticTetra56Sound.tD4_1Y (j3ToSJet box.a (mkJ3D4_1
+  have hD4_1 : V2Sound.SActiveEncl box cur AnalyticTetra56Sound.tD4At1Y (j3ToSJet box.a (mkJ3D4_1
     (mkJ3Pre box d3 d4 d5))) := by
     convert AnalyticTetra56Sound.mkD4Jet1_encl hb using 1
     cases h0 : box.a.a0 <;> cases h1 : box.a.a1 <;> cases h2 : box.a.a2 <;>
       simp [j3ToSJet, mkJ3D4_1, mkJ3Pre, mkD4Jet1, mkTetraPre56, h0, h1, h2, hac.1, hac.2.1,
         hac.2.2, hc3e, hc4e, hc5e]
-  have hD4_2 : V2Sound.SActiveEncl box cur AnalyticTetra56Sound.tD4_2Y (j3ToSJet box.a (mkJ3D4_2
+  have hD4_2 : V2Sound.SActiveEncl box cur AnalyticTetra56Sound.tD4At2Y (j3ToSJet box.a (mkJ3D4_2
     (mkJ3Pre box d3 d4 d5))) := by
     convert AnalyticTetra56Sound.mkD4Jet2_encl hb using 1
     cases h0 : box.a.a0 <;> cases h1 : box.a.a1 <;> cases h2 : box.a.a2 <;>

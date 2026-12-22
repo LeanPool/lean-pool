@@ -24,19 +24,19 @@ open Kepler.Nli.Engines.LpCompact
 
 /-- Target expression for the linear-programming inequality checker for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_dag0`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_dag0 : LpAnalyticSpec := LpAnalyticSpec.eulerTaum0 ⟨(1182 : Int), 624⟩ (vec6 ⟨(-4 : Int), 24⟩ ⟨(-23 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩)
+noncomputable def nliLp8248508703Face3d252LHS0Dag0 : LpAnalyticSpec := LpAnalyticSpec.eulerTaum0 ⟨(1182 : Int), 624⟩ (vec6 ⟨(-4 : Int), 24⟩ ⟨(-23 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩)
 /-- Ordered target expressions for the linear-programming inequality checker for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_dags`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_dags : List LpAnalyticSpec := [nliLp_8248508703_face_3d_252_LH_s0_dag0]
+noncomputable def nliLp8248508703Face3d252LHS0Dags : List LpAnalyticSpec := [nliLp8248508703Face3d252LHS0Dag0]
 /-- Optional domain guard for the interval proof for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_guard`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_guard : Option LpGuard := none
+noncomputable def nliLp8248508703Face3d252LHS0Guard : Option LpGuard := none
 
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x0`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t0`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t0 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T0 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
     .quad 0 [⟨(14107763681607 : Int), 999999999999⟩, ⟨(1763470460201 : Int), 124999999999⟩, ⟨(13334683375223 : Int), 999999999999⟩, ⟨(3710156764501 : Int), 249999999999⟩]) (
@@ -48,12 +48,12 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t0 : LpTreeL2Plus :=
     .bisect 2 ⟨(413 : Int), 199⟩ (
      .k2t 0 [⟨(735832935727 : Int), 49999999999⟩, ⟨(14716658714541 : Int), 999999999999⟩, ⟨(2831699211747 : Int), 199999999999⟩, ⟨(3050882343161 : Int), 199999999999⟩]) (
      .k2t 0 [⟨(1874309431463 : Int), 124999999999⟩, ⟨(2998895090341 : Int), 199999999999⟩, ⟨(115429650121 : Int), 7999999999⟩, ⟨(776982985107 : Int), 49999999999⟩])))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h0 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x0 nliLp_8248508703_face_3d_252_LH_s0_t0 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h0 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X0 nliLp8248508703Face3d252LHS0T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x1`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t1`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t1 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T1 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
     .k2t 0 [⟨(2904160976181 : Int), 199999999999⟩, ⟨(7260402440453 : Int), 499999999999⟩, ⟨(13762495111339 : Int), 999999999999⟩, ⟨(7620716453999 : Int), 499999999999⟩]) (
@@ -61,24 +61,24 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t1 : LpTreeL2Plus :=
    .bisect 1 ⟨(413 : Int), 199⟩ (
     .k2t 0 [⟨(7505781765847 : Int), 499999999999⟩, ⟨(3002312706339 : Int), 199999999999⟩, ⟨(285303926799 : Int), 19999999999⟩, ⟨(628901585579 : Int), 39999999999⟩]) (
     .k2t 0 [⟨(614331547207 : Int), 39999999999⟩, ⟨(959893042511 : Int), 62499999999⟩, ⟨(1826298703867 : Int), 124999999999⟩, ⟨(16071421131917 : Int), 999999999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h1 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x1 nliLp_8248508703_face_3d_252_LH_s0_t1 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h1 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X1 nliLp8248508703Face3d252LHS0T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x2`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t2`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t2 : LpTreeL2Plus :=
-  .bisect 2 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_252_LH_s0_t0
-    nliLp_8248508703_face_3d_252_LH_s0_t1
+noncomputable def nliLp8248508703Face3d252LHS0T2 : LpTreeL2Plus :=
+  .bisect 2 ⟨(213 : Int), 99⟩ nliLp8248508703Face3d252LHS0T0
+    nliLp8248508703Face3d252LHS0T1
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h2 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x2 nliLp_8248508703_face_3d_252_LH_s0_t2 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X2 nliLp8248508703Face3d252LHS0T2 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x0 nliLp_8248508703_face_3d_252_LH_s0_x1 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h0 nliLp_8248508703_face_3d_252_LH_s0_h1
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X0 nliLp8248508703Face3d252LHS0X1 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h0 nliLp_8248508703_face_3d_252_LH_s0_h1
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x3`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t3`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t3 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T3 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(439 : Int), 199⟩ (
     .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -94,12 +94,12 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t3 : LpTreeL2Plus :=
     .bisect 2 ⟨(413 : Int), 199⟩ (
      .quad 0 [⟨(15336921049839 : Int), 999999999999⟩, ⟨(191711513123 : Int), 12499999999⟩, ⟨(14779558659867 : Int), 999999999999⟩, ⟨(15874726466857 : Int), 999999999999⟩]) (
      .k2t 0 [⟨(15623032410211 : Int), 999999999999⟩, ⟨(3905758102553 : Int), 249999999999⟩, ⟨(3764502085133 : Int), 249999999999⟩, ⟨(16168322986553 : Int), 999999999999⟩])))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h3 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x3 nliLp_8248508703_face_3d_252_LH_s0_t3 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h3 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X3 nliLp8248508703Face3d252LHS0T3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x4`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t4`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t4 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T4 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(439 : Int), 199⟩ (
     .quad 0 [⟨(3795005936769 : Int), 249999999999⟩, ⟨(15180023747077 : Int), 999999999999⟩, ⟨(7209875945801 : Int), 499999999999⟩, ⟨(1590399312463 : Int), 99999999999⟩]) (
@@ -109,36 +109,36 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t4 : LpTreeL2Plus :=
    .bisect 2 ⟨(439 : Int), 199⟩ (
     .dualChol 0 [⟨(15729550186859 : Int), 999999999999⟩, ⟨(786477509343 : Int), 49999999999⟩, ⟨(14950395763203 : Int), 999999999999⟩, ⟨(16471890137001 : Int), 999999999999⟩] (vec6Nat 3038 3456 8014 0 0 0)) (
     .k2t 0 [⟨(15958172439471 : Int), 999999999999⟩, ⟨(997385777467 : Int), 62499999999⟩, ⟨(3033516932203 : Int), 199999999999⟩, ⟨(16711400622531 : Int), 999999999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h4 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x4 nliLp_8248508703_face_3d_252_LH_s0_t4 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h4 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X4 nliLp8248508703Face3d252LHS0T4 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x5`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t5`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t5 : LpTreeL2Plus :=
-  .bisect 2 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_252_LH_s0_t3
-    nliLp_8248508703_face_3d_252_LH_s0_t4
+noncomputable def nliLp8248508703Face3d252LHS0T5 : LpTreeL2Plus :=
+  .bisect 2 ⟨(213 : Int), 99⟩ nliLp8248508703Face3d252LHS0T3
+    nliLp8248508703Face3d252LHS0T4
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h5 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x5 nliLp_8248508703_face_3d_252_LH_s0_t5 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X5 nliLp8248508703Face3d252LHS0T5 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x3 nliLp_8248508703_face_3d_252_LH_s0_x4 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h3 nliLp_8248508703_face_3d_252_LH_s0_h4
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X3 nliLp8248508703Face3d252LHS0X4 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h3 nliLp_8248508703_face_3d_252_LH_s0_h4
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x6`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t6`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t6 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_252_LH_s0_t2
-    nliLp_8248508703_face_3d_252_LH_s0_t5
+noncomputable def nliLp8248508703Face3d252LHS0T6 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ nliLp8248508703Face3d252LHS0T2
+    nliLp8248508703Face3d252LHS0T5
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h6 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x6 nliLp_8248508703_face_3d_252_LH_s0_t6 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X6 nliLp8248508703Face3d252LHS0T6 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x2 nliLp_8248508703_face_3d_252_LH_s0_x5 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h2 nliLp_8248508703_face_3d_252_LH_s0_h5
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X2 nliLp8248508703Face3d252LHS0X5 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h2 nliLp_8248508703_face_3d_252_LH_s0_h5
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x7`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t7`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t7 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T7 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -148,12 +148,12 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t7 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 4 [⟨(15125439911303 : Int), 999999999999⟩, ⟨(1890679988913 : Int), 124999999999⟩, ⟨(14138288637713 : Int), 999999999999⟩, ⟨(8025999305657 : Int), 499999999999⟩]) (
     .k2t 4 [⟨(7896087059069 : Int), 499999999999⟩, ⟨(15792174118139 : Int), 999999999999⟩, ⟨(14809731880127 : Int), 999999999999⟩, ⟨(3343395689379 : Int), 199999999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h7 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x7 nliLp_8248508703_face_3d_252_LH_s0_t7 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h7 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X7 nliLp8248508703Face3d252LHS0T7 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x8`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t8`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t8 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T8 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(93 : Int), 39⟩ (
@@ -165,36 +165,36 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t8 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(989655719553 : Int), 62499999999⟩, ⟨(15834491512849 : Int), 999999999999⟩, ⟨(14858704225127 : Int), 999999999999⟩, ⟨(16753541467139 : Int), 999999999999⟩]) (
     .k2t 4 [⟨(64491197337 : Int), 3906249999⟩, ⟨(16509746518273 : Int), 999999999999⟩, ⟨(15535724822331 : Int), 999999999999⟩, ⟨(1742942094391 : Int), 99999999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h8 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x8 nliLp_8248508703_face_3d_252_LH_s0_t8 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h8 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X8 nliLp8248508703Face3d252LHS0T8 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x9`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t9`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t9 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_252_LH_s0_t7
-    nliLp_8248508703_face_3d_252_LH_s0_t8
+noncomputable def nliLp8248508703Face3d252LHS0T9 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ nliLp8248508703Face3d252LHS0T7
+    nliLp8248508703Face3d252LHS0T8
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h9 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x9 nliLp_8248508703_face_3d_252_LH_s0_t9 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X9 nliLp8248508703Face3d252LHS0T9 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x7 nliLp_8248508703_face_3d_252_LH_s0_x8 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h7 nliLp_8248508703_face_3d_252_LH_s0_h8
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X7 nliLp8248508703Face3d252LHS0X8 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h7 nliLp_8248508703_face_3d_252_LH_s0_h8
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x10`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t10`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t10 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ nliLp_8248508703_face_3d_252_LH_s0_t6
-    nliLp_8248508703_face_3d_252_LH_s0_t9
+noncomputable def nliLp8248508703Face3d252LHS0T10 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ nliLp8248508703Face3d252LHS0T6
+    nliLp8248508703Face3d252LHS0T9
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h10 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x10 nliLp_8248508703_face_3d_252_LH_s0_t10 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X10 nliLp8248508703Face3d252LHS0T10 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x6 nliLp_8248508703_face_3d_252_LH_s0_x9 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h6 nliLp_8248508703_face_3d_252_LH_s0_h9
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X6 nliLp8248508703Face3d252LHS0X9 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h6 nliLp_8248508703_face_3d_252_LH_s0_h9
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x11`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t11`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t11 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T11 : LpTreeL2Plus :=
   .bisect 1 ⟨(93 : Int), 39⟩ (
    .bisect 2 ⟨(413 : Int), 199⟩ (
     .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -208,12 +208,12 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t11 : LpTreeL2Plus :=
     .bisect 0 ⟨(413 : Int), 199⟩ (
      .k2t 0 [⟨(7774011126953 : Int), 499999999999⟩, ⟨(15548022253907 : Int), 999999999999⟩, ⟨(7563970483873 : Int), 499999999999⟩, ⟨(638281936567 : Int), 39999999999⟩]) (
      .k2t 0 [⟨(632786197321 : Int), 39999999999⟩, ⟨(7909827466513 : Int), 499999999999⟩, ⟨(7700433716803 : Int), 499999999999⟩, ⟨(8113819179223 : Int), 499999999999⟩])))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h11 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x11 nliLp_8248508703_face_3d_252_LH_s0_t11 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h11 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X11 nliLp8248508703Face3d252LHS0T11 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x12`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x12 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X12 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t12`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t12 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T12 : LpTreeL2Plus :=
   .bisect 2 ⟨(413 : Int), 199⟩ (
    .bisect 1 ⟨(93 : Int), 39⟩ (
     .bisect 0 ⟨(439 : Int), 199⟩ (
@@ -225,24 +225,24 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t12 : LpTreeL2Plus :=
    .bisect 1 ⟨(93 : Int), 39⟩ (
     .k2t 0 [⟨(7955020096227 : Int), 499999999999⟩, ⟨(3182008038491 : Int), 199999999999⟩, ⟨(15345047347231 : Int), 999999999999⟩, ⟨(16455645832427 : Int), 999999999999⟩]) (
     .dualChol 0 [⟨(1617774045237 : Int), 99999999999⟩, ⟨(16177740452371 : Int), 999999999999⟩, ⟨(15612564185759 : Int), 999999999999⟩, ⟨(8361913833479 : Int), 499999999999⟩] (vec6Nat 1798 3751 5615 0 0 0)))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h12 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x12 nliLp_8248508703_face_3d_252_LH_s0_t12 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h12 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X12 nliLp8248508703Face3d252LHS0T12 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x13`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t13`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t13 : LpTreeL2Plus :=
-  .bisect 0 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_252_LH_s0_t11
-    nliLp_8248508703_face_3d_252_LH_s0_t12
+noncomputable def nliLp8248508703Face3d252LHS0T13 : LpTreeL2Plus :=
+  .bisect 0 ⟨(213 : Int), 99⟩ nliLp8248508703Face3d252LHS0T11
+    nliLp8248508703Face3d252LHS0T12
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h13 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x13 nliLp_8248508703_face_3d_252_LH_s0_t13 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X13 nliLp8248508703Face3d252LHS0T13 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x11 nliLp_8248508703_face_3d_252_LH_s0_x12 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h11 nliLp_8248508703_face_3d_252_LH_s0_h12
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X11 nliLp8248508703Face3d252LHS0X12 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h11 nliLp_8248508703_face_3d_252_LH_s0_h12
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x14`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x14 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X14 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t14`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t14 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T14 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(439 : Int), 199⟩ (
     .bisect 1 ⟨(93 : Int), 39⟩ (
@@ -256,24 +256,24 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t14 : LpTreeL2Plus :=
      .k2t 0 [⟨(8097408372723 : Int), 499999999999⟩, ⟨(16194816745447 : Int), 999999999999⟩, ⟨(7803739183269 : Int), 499999999999⟩, ⟨(335231739473 : Int), 19999999999⟩]) (
      .k2t 0 [⟨(16426676089127 : Int), 999999999999⟩, ⟨(2053334511141 : Int), 124999999999⟩, ⟨(197965410887 : Int), 12499999999⟩, ⟨(424892214027 : Int), 24999999999⟩])) (
     .k2t 0 [⟨(2069383810831 : Int), 124999999999⟩, ⟨(16555070486649 : Int), 999999999999⟩, ⟨(7890796204647 : Int), 499999999999⟩, ⟨(17293989090511 : Int), 999999999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h14 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x14 nliLp_8248508703_face_3d_252_LH_s0_t14 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h14 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X14 nliLp8248508703Face3d252LHS0T14 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x15`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t15`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t15 : LpTreeL2Plus :=
-  .bisect 2 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_252_LH_s0_t13
-    nliLp_8248508703_face_3d_252_LH_s0_t14
+noncomputable def nliLp8248508703Face3d252LHS0T15 : LpTreeL2Plus :=
+  .bisect 2 ⟨(213 : Int), 99⟩ nliLp8248508703Face3d252LHS0T13
+    nliLp8248508703Face3d252LHS0T14
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h15 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x15 nliLp_8248508703_face_3d_252_LH_s0_t15 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X15 nliLp8248508703Face3d252LHS0T15 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x13 nliLp_8248508703_face_3d_252_LH_s0_x14 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h13 nliLp_8248508703_face_3d_252_LH_s0_h14
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X13 nliLp8248508703Face3d252LHS0X14 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h13 nliLp_8248508703_face_3d_252_LH_s0_h14
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x16`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(491 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(491 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t16`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t16 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T16 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .bisect 2 ⟨(813 : Int), 399⟩ (
     .bisect 1 ⟨(969 : Int), 399⟩ (
@@ -284,12 +284,12 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t16 : LpTreeL2Plus :=
     .monoPin 2 false 0 [⟨(15704963597083 : Int), 999999999999⟩, ⟨(3926240899271 : Int), 249999999999⟩, ⟨(3075152688771 : Int), 199999999999⟩, ⟨(16027403460637 : Int), 999999999999⟩] (
      .k2t 0 [⟨(3907528584147 : Int), 249999999999⟩, ⟨(15630114336589 : Int), 999999999999⟩, ⟨(15387298448229 : Int), 999999999999⟩, ⟨(7934607659091 : Int), 499999999999⟩])) (
     .k2t 0 [⟨(15850174823533 : Int), 999999999999⟩, ⟨(7925087411767 : Int), 499999999999⟩, ⟨(193981699421 : Int), 12499999999⟩, ⟨(505469233701 : Int), 31249999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h16 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x16 nliLp_8248508703_face_3d_252_LH_s0_t16 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h16 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X16 nliLp8248508703Face3d252LHS0T16 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x17`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(491 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(491 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t17`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t17 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T17 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .bisect 2 ⟨(813 : Int), 399⟩ (
     .bisect 1 ⟨(199 : Int), 79⟩ (
@@ -303,24 +303,24 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t17 : LpTreeL2Plus :=
       .k2t 0 [⟨(7892890814883 : Int), 499999999999⟩, ⟨(15785781629767 : Int), 999999999999⟩, ⟨(15604521384739 : Int), 999999999999⟩, ⟨(3192996809761 : Int), 199999999999⟩]) (
       .k2t 0 [⟨(15882268408689 : Int), 999999999999⟩, ⟨(1588226840869 : Int), 99999999999⟩, ⟨(7850974051351 : Int), 499999999999⟩, ⟨(1003785268277 : Int), 62499999999⟩]))) (
     .k2t 0 [⟨(4014967051293 : Int), 249999999999⟩, ⟨(16059868205173 : Int), 999999999999⟩, ⟨(3933492501091 : Int), 249999999999⟩, ⟨(16379283300463 : Int), 999999999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h17 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x17 nliLp_8248508703_face_3d_252_LH_s0_t17 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h17 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X17 nliLp8248508703Face3d252LHS0T17 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x18`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t18`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t18 : LpTreeL2Plus :=
-  .bisect 1 ⟨(491 : Int), 199⟩ nliLp_8248508703_face_3d_252_LH_s0_t16
-    nliLp_8248508703_face_3d_252_LH_s0_t17
+noncomputable def nliLp8248508703Face3d252LHS0T18 : LpTreeL2Plus :=
+  .bisect 1 ⟨(491 : Int), 199⟩ nliLp8248508703Face3d252LHS0T16
+    nliLp8248508703Face3d252LHS0T17
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h18 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x18 nliLp_8248508703_face_3d_252_LH_s0_t18 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X18 nliLp8248508703Face3d252LHS0T18 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x16 nliLp_8248508703_face_3d_252_LH_s0_x17 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h16 nliLp_8248508703_face_3d_252_LH_s0_h17
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X16 nliLp8248508703Face3d252LHS0X17 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h16 nliLp_8248508703_face_3d_252_LH_s0_h17
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x19`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t19`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t19 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T19 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .bisect 1 ⟨(491 : Int), 199⟩ (
     .k2t 0 [⟨(3155664824711 : Int), 199999999999⟩, ⟨(3944581030889 : Int), 249999999999⟩, ⟨(15362275358291 : Int), 999999999999⟩, ⟨(8091840336289 : Int), 499999999999⟩]) (
@@ -328,24 +328,24 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t19 : LpTreeL2Plus :=
    .bisect 1 ⟨(491 : Int), 199⟩ (
     .k2t 0 [⟨(16056451289123 : Int), 999999999999⟩, ⟨(4014112822281 : Int), 249999999999⟩, ⟨(625658165791 : Int), 39999999999⟩, ⟨(16460989284879 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(16271416397781 : Int), 999999999999⟩, ⟨(8135708198891 : Int), 499999999999⟩, ⟨(317204630063 : Int), 19999999999⟩, ⟨(8336231760311 : Int), 499999999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h19 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x19 nliLp_8248508703_face_3d_252_LH_s0_t19 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h19 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X19 nliLp8248508703Face3d252LHS0T19 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x20`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t20`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t20 : LpTreeL2Plus :=
-  .bisect 2 ⟨(413 : Int), 199⟩ nliLp_8248508703_face_3d_252_LH_s0_t18
-    nliLp_8248508703_face_3d_252_LH_s0_t19
+noncomputable def nliLp8248508703Face3d252LHS0T20 : LpTreeL2Plus :=
+  .bisect 2 ⟨(413 : Int), 199⟩ nliLp8248508703Face3d252LHS0T18
+    nliLp8248508703Face3d252LHS0T19
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h20 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x20 nliLp_8248508703_face_3d_252_LH_s0_t20 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X20 nliLp8248508703Face3d252LHS0T20 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x18 nliLp_8248508703_face_3d_252_LH_s0_x19 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h18 nliLp_8248508703_face_3d_252_LH_s0_h19
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X18 nliLp8248508703Face3d252LHS0X19 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h18 nliLp_8248508703_face_3d_252_LH_s0_h19
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x21`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x21 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X21 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t21`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t21 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T21 : LpTreeL2Plus :=
   .bisect 0 ⟨(439 : Int), 199⟩ (
    .bisect 1 ⟨(491 : Int), 199⟩ (
     .monoPin 2 false 0 [⟨(1601507439647 : Int), 99999999999⟩, ⟨(16015074396471 : Int), 999999999999⟩, ⟨(1560053155163 : Int), 99999999999⟩, ⟨(1641915439831 : Int), 99999999999⟩] (
@@ -357,47 +357,47 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t21 : LpTreeL2Plus :=
      .quad 0 [⟨(8071385731681 : Int), 499999999999⟩, ⟨(16142771463363 : Int), 999999999999⟩, ⟨(7912503176151 : Int), 499999999999⟩, ⟨(16454401082577 : Int), 999999999999⟩]) (
      .quad 0 [⟨(1022843594627 : Int), 62499999999⟩, ⟨(16365497514033 : Int), 999999999999⟩, ⟨(16052901632631 : Int), 999999999999⟩, ⟨(8336116705887 : Int), 499999999999⟩])) (
     .quad 0 [⟨(16419482525839 : Int), 999999999999⟩, ⟨(205243531573 : Int), 12499999999⟩, ⟨(15960694740473 : Int), 999999999999⟩, ⟨(3373158971849 : Int), 199999999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h21 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x21 nliLp_8248508703_face_3d_252_LH_s0_t21 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h21 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X21 nliLp8248508703Face3d252LHS0T21 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x22`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x22 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X22 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t22`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t22 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T22 : LpTreeL2Plus :=
   .bisect 0 ⟨(439 : Int), 199⟩ (
    .bisect 2 ⟨(839 : Int), 399⟩ (
     .k2t 0 [⟨(16350925465179 : Int), 999999999999⟩, ⟨(817546273259 : Int), 49999999999⟩, ⟨(15886526287697 : Int), 999999999999⟩, ⟨(16802494149561 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(1030836158701 : Int), 62499999999⟩, ⟨(16493378539217 : Int), 999999999999⟩, ⟨(500770080939 : Int), 31249999999⟩, ⟨(16949156354729 : Int), 999999999999⟩])) (
    .quad 0 [⟨(16652266551597 : Int), 999999999999⟩, ⟨(8326133275799 : Int), 499999999999⟩, ⟨(8045420844889 : Int), 499999999999⟩, ⟨(17195370781853 : Int), 999999999999⟩])
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h22 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x22 nliLp_8248508703_face_3d_252_LH_s0_t22 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h22 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X22 nliLp8248508703Face3d252LHS0T22 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x23`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x23 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X23 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t23`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t23 : LpTreeL2Plus :=
-  .bisect 2 ⟨(413 : Int), 199⟩ nliLp_8248508703_face_3d_252_LH_s0_t21
-    nliLp_8248508703_face_3d_252_LH_s0_t22
+noncomputable def nliLp8248508703Face3d252LHS0T23 : LpTreeL2Plus :=
+  .bisect 2 ⟨(413 : Int), 199⟩ nliLp8248508703Face3d252LHS0T21
+    nliLp8248508703Face3d252LHS0T22
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h23 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x23 nliLp_8248508703_face_3d_252_LH_s0_t23 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X23 nliLp8248508703Face3d252LHS0T23 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x21 nliLp_8248508703_face_3d_252_LH_s0_x22 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h21 nliLp_8248508703_face_3d_252_LH_s0_h22
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X21 nliLp8248508703Face3d252LHS0X22 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h21 nliLp_8248508703_face_3d_252_LH_s0_h22
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x24`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x24 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X24 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t24`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t24 : LpTreeL2Plus :=
-  .bisect 0 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_252_LH_s0_t20
-    nliLp_8248508703_face_3d_252_LH_s0_t23
+noncomputable def nliLp8248508703Face3d252LHS0T24 : LpTreeL2Plus :=
+  .bisect 0 ⟨(213 : Int), 99⟩ nliLp8248508703Face3d252LHS0T20
+    nliLp8248508703Face3d252LHS0T23
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h24 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x24 nliLp_8248508703_face_3d_252_LH_s0_t24 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X24 nliLp8248508703Face3d252LHS0T24 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x20 nliLp_8248508703_face_3d_252_LH_s0_x23 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h20 nliLp_8248508703_face_3d_252_LH_s0_h23
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X20 nliLp8248508703Face3d252LHS0X23 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h20 nliLp_8248508703_face_3d_252_LH_s0_h23
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x25`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x25 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X25 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t25`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t25 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T25 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(439 : Int), 199⟩ (
     .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -411,36 +411,36 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t25 : LpTreeL2Plus :=
      .k2t 0 [⟨(1669518355121 : Int), 99999999999⟩, ⟨(16695183551211 : Int), 999999999999⟩, ⟨(16133866752659 : Int), 999999999999⟩, ⟨(538694757921 : Int), 31249999999⟩]) (
      .k2t 0 [⟨(3388226779229 : Int), 199999999999⟩, ⟨(8470566948073 : Int), 499999999999⟩, ⟨(8188465819737 : Int), 499999999999⟩, ⟨(8743571144707 : Int), 499999999999⟩])) (
     .k2t 0 [⟨(17075968398099 : Int), 999999999999⟩, ⟨(170759683981 : Int), 9999999999⟩, ⟨(16320276175493 : Int), 999999999999⟩, ⟨(1779960614793 : Int), 99999999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h25 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x25 nliLp_8248508703_face_3d_252_LH_s0_t25 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h25 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X25 nliLp8248508703Face3d252LHS0T25 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x26`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x26 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X26 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t26`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t26 : LpTreeL2Plus :=
-  .bisect 2 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_252_LH_s0_t24
-    nliLp_8248508703_face_3d_252_LH_s0_t25
+noncomputable def nliLp8248508703Face3d252LHS0T26 : LpTreeL2Plus :=
+  .bisect 2 ⟨(213 : Int), 99⟩ nliLp8248508703Face3d252LHS0T24
+    nliLp8248508703Face3d252LHS0T25
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h26 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x26 nliLp_8248508703_face_3d_252_LH_s0_t26 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X26 nliLp8248508703Face3d252LHS0T26 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x24 nliLp_8248508703_face_3d_252_LH_s0_x25 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h24 nliLp_8248508703_face_3d_252_LH_s0_h25
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X24 nliLp8248508703Face3d252LHS0X25 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h24 nliLp_8248508703_face_3d_252_LH_s0_h25
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x27`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x27 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X27 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t27`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t27 : LpTreeL2Plus :=
-  .bisect 1 ⟨(239 : Int), 99⟩ nliLp_8248508703_face_3d_252_LH_s0_t15
-    nliLp_8248508703_face_3d_252_LH_s0_t26
+noncomputable def nliLp8248508703Face3d252LHS0T27 : LpTreeL2Plus :=
+  .bisect 1 ⟨(239 : Int), 99⟩ nliLp8248508703Face3d252LHS0T15
+    nliLp8248508703Face3d252LHS0T26
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h27 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x27 nliLp_8248508703_face_3d_252_LH_s0_t27 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X27 nliLp8248508703Face3d252LHS0T27 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x15 nliLp_8248508703_face_3d_252_LH_s0_x26 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h15 nliLp_8248508703_face_3d_252_LH_s0_h26
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X15 nliLp8248508703Face3d252LHS0X26 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h15 nliLp_8248508703_face_3d_252_LH_s0_h26
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x28`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x28 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X28 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t28`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t28 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T28 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(93 : Int), 39⟩ (
@@ -452,12 +452,12 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t28 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .quad 0 [⟨(4118103089033 : Int), 249999999999⟩, ⟨(16472412356133 : Int), 999999999999⟩, ⟨(1938377813799 : Int), 124999999999⟩, ⟨(8692137115277 : Int), 499999999999⟩]) (
     .k2t 0 [⟨(17160496175157 : Int), 999999999999⟩, ⟨(8580248087579 : Int), 499999999999⟩, ⟨(8097198428233 : Int), 499999999999⟩, ⟨(3615006325917 : Int), 199999999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h28 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x28 nliLp_8248508703_face_3d_252_LH_s0_t28 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h28 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X28 nliLp8248508703Face3d252LHS0T28 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x29`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x29 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X29 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t29`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t29 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3d252LHS0T29 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(93 : Int), 39⟩ (
@@ -469,64 +469,64 @@ noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t29 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(17033203265107 : Int), 999999999999⟩, ⟨(4258300816277 : Int), 249999999999⟩, ⟨(16077563486493 : Int), 999999999999⟩, ⟨(1793800377073 : Int), 99999999999⟩]) (
     .k2t 0 [⟨(3547668523961 : Int), 199999999999⟩, ⟨(8869171309903 : Int), 499999999999⟩, ⟨(3355975352261 : Int), 199999999999⟩, ⟨(233095116607 : Int), 12499999999⟩]))
-private theorem nliLp_8248508703_face_3d_252_LH_s0_h29 : checkLpTreeAnalytic nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) [] nliLp_8248508703_face_3d_252_LH_s0_x29 nliLp_8248508703_face_3d_252_LH_s0_t29 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_252_LH_s0_h29 : checkLpTreeAnalytic nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) [] nliLp8248508703Face3d252LHS0X29 nliLp8248508703Face3d252LHS0T29 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x30`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x30 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X30 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t30`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t30 : LpTreeL2Plus :=
-  .bisect 1 ⟨(239 : Int), 99⟩ nliLp_8248508703_face_3d_252_LH_s0_t28
-    nliLp_8248508703_face_3d_252_LH_s0_t29
+noncomputable def nliLp8248508703Face3d252LHS0T30 : LpTreeL2Plus :=
+  .bisect 1 ⟨(239 : Int), 99⟩ nliLp8248508703Face3d252LHS0T28
+    nliLp8248508703Face3d252LHS0T29
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h30 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x30 nliLp_8248508703_face_3d_252_LH_s0_t30 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X30 nliLp8248508703Face3d252LHS0T30 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x28 nliLp_8248508703_face_3d_252_LH_s0_x29 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h28 nliLp_8248508703_face_3d_252_LH_s0_h29
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X28 nliLp8248508703Face3d252LHS0X29 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h28 nliLp_8248508703_face_3d_252_LH_s0_h29
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_252_LH_s0_x31`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_x31 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp8248508703Face3d252LHS0X31 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_252_LH_s0_t31`. -/
-noncomputable def nliLp_8248508703_face_3d_252_LH_s0_t31 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ nliLp_8248508703_face_3d_252_LH_s0_t27
-    nliLp_8248508703_face_3d_252_LH_s0_t30
+noncomputable def nliLp8248508703Face3d252LHS0T31 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ nliLp8248508703Face3d252LHS0T27
+    nliLp8248508703Face3d252LHS0T30
 private theorem nliLp_8248508703_face_3d_252_LH_s0_h31 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    nliLp_8248508703_face_3d_252_LH_s0_x31 nliLp_8248508703_face_3d_252_LH_s0_t31 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    nliLp8248508703Face3d252LHS0X31 nliLp8248508703Face3d252LHS0T31 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x27 nliLp_8248508703_face_3d_252_LH_s0_x30 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h27 nliLp_8248508703_face_3d_252_LH_s0_h30
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X27 nliLp8248508703Face3d252LHS0X30 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h27 nliLp_8248508703_face_3d_252_LH_s0_h30
 /-- Six-coordinate rational domain for upstream entry `box_nliLp_8248508703_face_3d_252_LH_s0`. -/
-noncomputable def box_nliLp_8248508703_face_3d_252_LH_s0 : CBox6 :=
+noncomputable def boxNliLp8248508703Face3d252LHS0 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int),
     24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
     ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `tree_nliLp_8248508703_face_3d_252_LH_s0`. -/
-noncomputable def tree_nliLp_8248508703_face_3d_252_LH_s0 : LpTreeL2Plus :=
-  .bisect 1 ⟨(113 : Int), 49⟩ nliLp_8248508703_face_3d_252_LH_s0_t10
-    nliLp_8248508703_face_3d_252_LH_s0_t31
+noncomputable def treeNliLp8248508703Face3d252LHS0 : LpTreeL2Plus :=
+  .bisect 1 ⟨(113 : Int), 49⟩ nliLp8248508703Face3d252LHS0T10
+    nliLp8248508703Face3d252LHS0T31
 theorem cert_nliLp_8248508703_face_3d_252_LH_s0 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_252_LH_s0_dags (nliLp_8248508703_face_3d_252_LH_s0_guard) []
-    box_nliLp_8248508703_face_3d_252_LH_s0 tree_nliLp_8248508703_face_3d_252_LH_s0 = true :=
+    nliLp8248508703Face3d252LHS0Dags (nliLp8248508703Face3d252LHS0Guard) []
+    boxNliLp8248508703Face3d252LHS0 treeNliLp8248508703Face3d252LHS0 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_252_LH_s0_x10 nliLp_8248508703_face_3d_252_LH_s0_x31 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h10 nliLp_8248508703_face_3d_252_LH_s0_h31
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3d252LHS0X10 nliLp8248508703Face3d252LHS0X31 (by decide +kernel) nliLp_8248508703_face_3d_252_LH_s0_h10 nliLp_8248508703_face_3d_252_LH_s0_h31
 
 /-! ### Consolidated member: `Cert_nliLp_8248508703_face_3d_s8_LL_S2` -/
 
 /-- Target expression for the linear-programming inequality checker for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_dag0`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_dag0 : LpAnalyticSpec := LpAnalyticSpec.eulerTaum0 ⟨(1182 : Int), 624⟩ (vec6 ⟨(-4 : Int), 24⟩ ⟨(-23 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩)
+noncomputable def nliLp8248508703Face3dS8LLS2Dag0 : LpAnalyticSpec := LpAnalyticSpec.eulerTaum0 ⟨(1182 : Int), 624⟩ (vec6 ⟨(-4 : Int), 24⟩ ⟨(-23 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨(-3 : Int), 49⟩ ⟨(-53 : Int), 199⟩ ⟨(-53 : Int), 199⟩)
 /-- Ordered target expressions for the linear-programming inequality checker for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_dags`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_dags : List LpAnalyticSpec := [nliLp_8248508703_face_3d_s8_LL_s2_dag0]
+noncomputable def nliLp8248508703Face3dS8LLS2Dags : List LpAnalyticSpec := [nliLp8248508703Face3dS8LLS2Dag0]
 /-- Optional domain guard for the interval proof for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_guard`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_guard : Option LpGuard := none
+noncomputable def nliLp8248508703Face3dS8LLS2Guard : Option LpGuard := none
 
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x0`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x0 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X0 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t0`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t0 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3dS8LLS2T0 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(93 : Int), 39⟩ (
     .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -538,12 +538,12 @@ noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t0 : LpTreeL2Plus :=
    .bisect 0 ⟨(93 : Int), 39⟩ (
     .dualChol 20 [⟨(6283615898353 : Int), 499999999999⟩, ⟨(12567231796707 : Int), 999999999999⟩, ⟨(11502162254041 : Int), 999999999999⟩, ⟨(13548833659987 : Int), 999999999999⟩] (vec6Nat 13842 5259 5291 531911247726668 0 0)) (
     .k2t 20 [⟨(12399576001103 : Int), 999999999999⟩, ⟨(774973500069 : Int), 62499999999⟩, ⟨(5610350691901 : Int), 499999999999⟩, ⟨(6737856307273 : Int), 499999999999⟩]))
-private theorem nliLp_8248508703_face_3d_s8_LL_s2_h0 : checkLpTreeAnalytic nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)] nliLp_8248508703_face_3d_s8_LL_s2_x0 nliLp_8248508703_face_3d_s8_LL_s2_t0 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_s8_LL_s2_h0 : checkLpTreeAnalytic nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)] nliLp8248508703Face3dS8LLS2X0 nliLp8248508703Face3dS8LLS2T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x1`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x1 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X1 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t1`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t1 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3dS8LLS2T1 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(93 : Int), 39⟩ (
     .dualChol 20 [⟨(6283615898353 : Int), 499999999999⟩, ⟨(12567231796707 : Int), 999999999999⟩, ⟨(11502158111069 : Int), 999999999999⟩, ⟨(6774418588563 : Int), 499999999999⟩] (vec6Nat 13842 5300 5251 531925053034671 0 0)) (
@@ -551,24 +551,24 @@ noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t1 : LpTreeL2Plus :=
    .bisect 0 ⟨(93 : Int), 39⟩ (
     .k2t 20 [⟨(3343109810137 : Int), 249999999999⟩, ⟨(13372439240549 : Int), 999999999999⟩, ⟨(6209404207649 : Int), 499999999999⟩, ⟨(14262449299767 : Int), 999999999999⟩]) (
     .k2t 20 [⟨(13265571590291 : Int), 999999999999⟩, ⟨(3316392897573 : Int), 249999999999⟩, ⟨(6106243611423 : Int), 499999999999⟩, ⟨(3560248719069 : Int), 249999999999⟩]))
-private theorem nliLp_8248508703_face_3d_s8_LL_s2_h1 : checkLpTreeAnalytic nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)] nliLp_8248508703_face_3d_s8_LL_s2_x1 nliLp_8248508703_face_3d_s8_LL_s2_t1 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_s8_LL_s2_h1 : checkLpTreeAnalytic nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)] nliLp8248508703Face3dS8LLS2X1 nliLp8248508703Face3dS8LLS2T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x2`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x2 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X2 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t2`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t2 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_s8_LL_s2_t0
-    nliLp_8248508703_face_3d_s8_LL_s2_t1
+noncomputable def nliLp8248508703Face3dS8LLS2T2 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ nliLp8248508703Face3dS8LLS2T0
+    nliLp8248508703Face3dS8LLS2T1
 private theorem nliLp_8248508703_face_3d_s8_LL_s2_h2 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)]
-    nliLp_8248508703_face_3d_s8_LL_s2_x2 nliLp_8248508703_face_3d_s8_LL_s2_t2 = true :=
+    nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)]
+    nliLp8248508703Face3dS8LLS2X2 nliLp8248508703Face3dS8LLS2T2 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_s8_LL_s2_x0 nliLp_8248508703_face_3d_s8_LL_s2_x1 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h0 nliLp_8248508703_face_3d_s8_LL_s2_h1
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3dS8LLS2X0 nliLp8248508703Face3dS8LLS2X1 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h0 nliLp_8248508703_face_3d_s8_LL_s2_h1
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x3`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x3 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X3 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t3`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t3 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3dS8LLS2T3 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
     .bisect 0 ⟨(491 : Int), 199⟩ (
@@ -580,12 +580,12 @@ noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t3 : LpTreeL2Plus :=
    .bisect 0 ⟨(491 : Int), 199⟩ (
     .k2t 20 [⟨(6081181695549 : Int), 499999999999⟩, ⟨(12162363391099 : Int), 999999999999⟩, ⟨(10852050305797 : Int), 999999999999⟩, ⟨(13344630780757 : Int), 999999999999⟩]) (
     .dualChol 20 [⟨(11846100196357 : Int), 999999999999⟩, ⟨(5923050098179 : Int), 499999999999⟩, ⟨(81099831541 : Int), 7812499999⟩, ⟨(3287282490533 : Int), 249999999999⟩] (vec6Nat 25256 10303 10266 1176289038937649 0 0)))
-private theorem nliLp_8248508703_face_3d_s8_LL_s2_h3 : checkLpTreeAnalytic nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)] nliLp_8248508703_face_3d_s8_LL_s2_x3 nliLp_8248508703_face_3d_s8_LL_s2_t3 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_s8_LL_s2_h3 : checkLpTreeAnalytic nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)] nliLp8248508703Face3dS8LLS2X3 nliLp8248508703Face3dS8LLS2T3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x4`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x4 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X4 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t4`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t4 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3dS8LLS2T4 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(491 : Int), 199⟩ (
     .k2t 20 [⟨(6081181695549 : Int), 499999999999⟩, ⟨(12162363391099 : Int), 999999999999⟩, ⟨(2713011450859 : Int), 249999999999⟩, ⟨(6672317221071 : Int), 499999999999⟩]) (
@@ -593,36 +593,36 @@ noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t4 : LpTreeL2Plus :=
    .bisect 0 ⟨(491 : Int), 199⟩ (
     .k2t 20 [⟨(818548432123 : Int), 62499999999⟩, ⟨(13096774913969 : Int), 999999999999⟩, ⟨(11931370382247 : Int), 999999999999⟩, ⟨(14166630760203 : Int), 999999999999⟩]) (
     .k2t 20 [⟨(401834759251 : Int), 31249999999⟩, ⟨(12858712296033 : Int), 999999999999⟩, ⟨(5782242711659 : Int), 499999999999⟩, ⟨(2806817704933 : Int), 199999999999⟩]))
-private theorem nliLp_8248508703_face_3d_s8_LL_s2_h4 : checkLpTreeAnalytic nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)] nliLp_8248508703_face_3d_s8_LL_s2_x4 nliLp_8248508703_face_3d_s8_LL_s2_t4 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_s8_LL_s2_h4 : checkLpTreeAnalytic nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)] nliLp8248508703Face3dS8LLS2X4 nliLp8248508703Face3dS8LLS2T4 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x5`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x5 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X5 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t5`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t5 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_s8_LL_s2_t3
-    nliLp_8248508703_face_3d_s8_LL_s2_t4
+noncomputable def nliLp8248508703Face3dS8LLS2T5 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ nliLp8248508703Face3dS8LLS2T3
+    nliLp8248508703Face3dS8LLS2T4
 private theorem nliLp_8248508703_face_3d_s8_LL_s2_h5 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)]
-    nliLp_8248508703_face_3d_s8_LL_s2_x5 nliLp_8248508703_face_3d_s8_LL_s2_t5 = true :=
+    nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)]
+    nliLp8248508703Face3dS8LLS2X5 nliLp8248508703Face3dS8LLS2T5 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_s8_LL_s2_x3 nliLp_8248508703_face_3d_s8_LL_s2_x4 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h3 nliLp_8248508703_face_3d_s8_LL_s2_h4
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3dS8LLS2X3 nliLp8248508703Face3dS8LLS2X4 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h3 nliLp_8248508703_face_3d_s8_LL_s2_h4
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x6`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x6 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X6 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t6`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t6 : LpTreeL2Plus :=
-  .bisect 0 ⟨(239 : Int), 99⟩ nliLp_8248508703_face_3d_s8_LL_s2_t2
-    nliLp_8248508703_face_3d_s8_LL_s2_t5
+noncomputable def nliLp8248508703Face3dS8LLS2T6 : LpTreeL2Plus :=
+  .bisect 0 ⟨(239 : Int), 99⟩ nliLp8248508703Face3dS8LLS2T2
+    nliLp8248508703Face3dS8LLS2T5
 private theorem nliLp_8248508703_face_3d_s8_LL_s2_h6 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)]
-    nliLp_8248508703_face_3d_s8_LL_s2_x6 nliLp_8248508703_face_3d_s8_LL_s2_t6 = true :=
+    nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)]
+    nliLp8248508703Face3dS8LLS2X6 nliLp8248508703Face3dS8LLS2T6 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_s8_LL_s2_x2 nliLp_8248508703_face_3d_s8_LL_s2_x5 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h2 nliLp_8248508703_face_3d_s8_LL_s2_h5
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3dS8LLS2X2 nliLp8248508703Face3dS8LLS2X5 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h2 nliLp_8248508703_face_3d_s8_LL_s2_h5
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x7`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x7 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X7 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t7`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t7 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3dS8LLS2T7 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .bisect 0 ⟨(93 : Int), 39⟩ (
@@ -636,12 +636,12 @@ noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t7 : LpTreeL2Plus :=
      .k2t 20 [⟨(3491135142061 : Int), 249999999999⟩, ⟨(2792908113649 : Int), 199999999999⟩, ⟨(6562551042499 : Int), 499999999999⟩, ⟨(14756303121809 : Int), 999999999999⟩]) (
      .k2t 20 [⟨(13919264537221 : Int), 999999999999⟩, ⟨(6959632268611 : Int), 499999999999⟩, ⟨(2598065058477 : Int), 199999999999⟩, ⟨(14789972931427 : Int), 999999999999⟩])) (
     .quad 20 [⟨(2748746220661 : Int), 199999999999⟩, ⟨(6871865551653 : Int), 499999999999⟩, ⟨(12446855761087 : Int), 999999999999⟩, ⟨(7464182321973 : Int), 499999999999⟩]))
-private theorem nliLp_8248508703_face_3d_s8_LL_s2_h7 : checkLpTreeAnalytic nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)] nliLp_8248508703_face_3d_s8_LL_s2_x7 nliLp_8248508703_face_3d_s8_LL_s2_t7 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_s8_LL_s2_h7 : checkLpTreeAnalytic nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)] nliLp8248508703Face3dS8LLS2X7 nliLp8248508703Face3dS8LLS2T7 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x8`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x8 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X8 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t8`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t8 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3dS8LLS2T8 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .bisect 0 ⟨(93 : Int), 39⟩ (
@@ -651,36 +651,36 @@ noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t8 : LpTreeL2Plus :=
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 20 [⟨(7350441366339 : Int), 499999999999⟩, ⟨(14700882732679 : Int), 999999999999⟩, ⟨(3447290546279 : Int), 249999999999⟩, ⟨(15559270949261 : Int), 999999999999⟩]) (
     .k2t 20 [⟨(14601194334709 : Int), 999999999999⟩, ⟨(1460119433471 : Int), 99999999999⟩, ⟨(13445283688409 : Int), 999999999999⟩, ⟨(15672080223701 : Int), 999999999999⟩]))
-private theorem nliLp_8248508703_face_3d_s8_LL_s2_h8 : checkLpTreeAnalytic nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)] nliLp_8248508703_face_3d_s8_LL_s2_x8 nliLp_8248508703_face_3d_s8_LL_s2_t8 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_s8_LL_s2_h8 : checkLpTreeAnalytic nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)] nliLp8248508703Face3dS8LLS2X8 nliLp8248508703Face3dS8LLS2T8 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x9`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x9 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X9 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t9`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t9 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ nliLp_8248508703_face_3d_s8_LL_s2_t7
-    nliLp_8248508703_face_3d_s8_LL_s2_t8
+noncomputable def nliLp8248508703Face3dS8LLS2T9 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ nliLp8248508703Face3dS8LLS2T7
+    nliLp8248508703Face3dS8LLS2T8
 private theorem nliLp_8248508703_face_3d_s8_LL_s2_h9 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)]
-    nliLp_8248508703_face_3d_s8_LL_s2_x9 nliLp_8248508703_face_3d_s8_LL_s2_t9 = true :=
+    nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)]
+    nliLp8248508703Face3dS8LLS2X9 nliLp8248508703Face3dS8LLS2T9 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_s8_LL_s2_x7 nliLp_8248508703_face_3d_s8_LL_s2_x8 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h7 nliLp_8248508703_face_3d_s8_LL_s2_h8
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3dS8LLS2X7 nliLp8248508703Face3dS8LLS2X8 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h7 nliLp_8248508703_face_3d_s8_LL_s2_h8
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x10`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x10 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X10 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t10`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t10 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ nliLp_8248508703_face_3d_s8_LL_s2_t6
-    nliLp_8248508703_face_3d_s8_LL_s2_t9
+noncomputable def nliLp8248508703Face3dS8LLS2T10 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ nliLp8248508703Face3dS8LLS2T6
+    nliLp8248508703Face3dS8LLS2T9
 private theorem nliLp_8248508703_face_3d_s8_LL_s2_h10 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)]
-    nliLp_8248508703_face_3d_s8_LL_s2_x10 nliLp_8248508703_face_3d_s8_LL_s2_t10 = true :=
+    nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)]
+    nliLp8248508703Face3dS8LLS2X10 nliLp8248508703Face3dS8LLS2T10 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_s8_LL_s2_x6 nliLp_8248508703_face_3d_s8_LL_s2_x9 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h6 nliLp_8248508703_face_3d_s8_LL_s2_h9
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3dS8LLS2X6 nliLp8248508703Face3dS8LLS2X9 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h6 nliLp_8248508703_face_3d_s8_LL_s2_h9
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x11`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x11 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X11 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t11`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t11 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3dS8LLS2T11 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .symPrune 1 2) (
    .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -690,12 +690,12 @@ noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t11 : LpTreeL2Plus :=
       .k2t 20 [⟨(7015608638549 : Int), 499999999999⟩, ⟨(14031217277099 : Int), 999999999999⟩, ⟨(102258211361 : Int), 7812499999⟩, ⟨(14913981998603 : Int), 999999999999⟩])) (
      .quad 20 [⟨(3461985739427 : Int), 249999999999⟩, ⟨(13847942957709 : Int), 999999999999⟩, ⟨(12536127491083 : Int), 999999999999⟩, ⟨(7522907613537 : Int), 499999999999⟩])) (
     .symPrune 1 2))
-private theorem nliLp_8248508703_face_3d_s8_LL_s2_h11 : checkLpTreeAnalytic nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)] nliLp_8248508703_face_3d_s8_LL_s2_x11 nliLp_8248508703_face_3d_s8_LL_s2_t11 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_s8_LL_s2_h11 : checkLpTreeAnalytic nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)] nliLp8248508703Face3dS8LLS2X11 nliLp8248508703Face3dS8LLS2T11 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x12`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x12 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X12 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t12`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t12 : LpTreeL2Plus :=
+noncomputable def nliLp8248508703Face3dS8LLS2T12 : LpTreeL2Plus :=
   .bisect 1 ⟨(239 : Int), 99⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .bisect 0 ⟨(239 : Int), 99⟩ (
@@ -711,33 +711,33 @@ noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t12 : LpTreeL2Plus :=
     .bisect 0 ⟨(239 : Int), 99⟩ (
      .k2t 20 [⟨(1595745895561 : Int), 99999999999⟩, ⟨(15957458955611 : Int), 999999999999⟩, ⟨(15062236562641 : Int), 999999999999⟩, ⟨(8402529713887 : Int), 499999999999⟩]) (
      .k2t 20 [⟨(4013489753319 : Int), 249999999999⟩, ⟨(16053959013277 : Int), 999999999999⟩, ⟨(3785926707363 : Int), 249999999999⟩, ⟨(2114412386839 : Int), 124999999999⟩])))
-private theorem nliLp_8248508703_face_3d_s8_LL_s2_h12 : checkLpTreeAnalytic nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)] nliLp_8248508703_face_3d_s8_LL_s2_x12 nliLp_8248508703_face_3d_s8_LL_s2_t12 = true := by decide +kernel
+private theorem nliLp_8248508703_face_3d_s8_LL_s2_h12 : checkLpTreeAnalytic nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)] nliLp8248508703Face3dS8LLS2X12 nliLp8248508703Face3dS8LLS2T12 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_8248508703_face_3d_s8_LL_s2_x13`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_x13 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp8248508703Face3dS8LLS2X13 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_8248508703_face_3d_s8_LL_s2_t13`. -/
-noncomputable def nliLp_8248508703_face_3d_s8_LL_s2_t13 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ nliLp_8248508703_face_3d_s8_LL_s2_t11
-    nliLp_8248508703_face_3d_s8_LL_s2_t12
+noncomputable def nliLp8248508703Face3dS8LLS2T13 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ nliLp8248508703Face3dS8LLS2T11
+    nliLp8248508703Face3dS8LLS2T12
 private theorem nliLp_8248508703_face_3d_s8_LL_s2_h13 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)]
-    nliLp_8248508703_face_3d_s8_LL_s2_x13 nliLp_8248508703_face_3d_s8_LL_s2_t13 = true :=
+    nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)]
+    nliLp8248508703Face3dS8LLS2X13 nliLp8248508703Face3dS8LLS2T13 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_s8_LL_s2_x11 nliLp_8248508703_face_3d_s8_LL_s2_x12 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h11 nliLp_8248508703_face_3d_s8_LL_s2_h12
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3dS8LLS2X11 nliLp8248508703Face3dS8LLS2X12 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h11 nliLp_8248508703_face_3d_s8_LL_s2_h12
 /-- Six-coordinate rational domain for upstream entry `box_nliLp_8248508703_face_3d_s8_LL_s2`. -/
-noncomputable def box_nliLp_8248508703_face_3d_s8_LL_s2 : CBox6 :=
+noncomputable def boxNliLp8248508703Face3dS8LLS2 : CBox6 :=
   ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 :
     Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747
     : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `tree_nliLp_8248508703_face_3d_s8_LL_s2`. -/
-noncomputable def tree_nliLp_8248508703_face_3d_s8_LL_s2 : LpTreeL2Plus :=
-  .bisect 1 ⟨(113 : Int), 49⟩ nliLp_8248508703_face_3d_s8_LL_s2_t10
-    nliLp_8248508703_face_3d_s8_LL_s2_t13
+noncomputable def treeNliLp8248508703Face3dS8LLS2 : LpTreeL2Plus :=
+  .bisect 1 ⟨(113 : Int), 49⟩ nliLp8248508703Face3dS8LLS2T10
+    nliLp8248508703Face3dS8LLS2T13
 theorem cert_nliLp_8248508703_face_3d_s8_LL_s2 : checkLpTreeAnalytic
-    nliLp_8248508703_face_3d_s8_LL_s2_dags (nliLp_8248508703_face_3d_s8_LL_s2_guard) [(1, 2)]
-    box_nliLp_8248508703_face_3d_s8_LL_s2 tree_nliLp_8248508703_face_3d_s8_LL_s2 = true :=
+    nliLp8248508703Face3dS8LLS2Dags (nliLp8248508703Face3dS8LLS2Guard) [(1, 2)]
+    boxNliLp8248508703Face3dS8LLS2 treeNliLp8248508703Face3dS8LLS2 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_8248508703_face_3d_s8_LL_s2_x10 nliLp_8248508703_face_3d_s8_LL_s2_x13 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h10 nliLp_8248508703_face_3d_s8_LL_s2_h13
+  checkLpTreeAnalytic_bisect_eq nliLp8248508703Face3dS8LLS2X10 nliLp8248508703Face3dS8LLS2X13 (by decide +kernel) nliLp_8248508703_face_3d_s8_LL_s2_h10 nliLp_8248508703_face_3d_s8_LL_s2_h13
 
 end Kepler.Nli.LpCompact.W2

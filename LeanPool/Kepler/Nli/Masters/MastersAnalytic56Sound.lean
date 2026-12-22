@@ -1869,7 +1869,7 @@ private theorem box_shared_m {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
   have hy : ∀ i : Fin 6, siMem ((mkSBox56 b).c.get i) (boxMidV2 b i) := hb.c_mem
   have hY : ∀ ξ, boxMemV2 b ξ → ∀ i : Fin 6, siMem (ziInfA ((mkSBox56 b).c.get i) ((mkSBox56
     b).w.get i)) (ξ i) :=
-    fun ξ hξ i => siMem_ziInfA (hb.c_mem i) (sBoxOk_delta_bound hb hξ i)
+    fun ξ hξ i => siMemZiInfA (hb.c_mem i) (sBoxOk_delta_bound hb hξ i)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro i; rcases fin6_m i with rfl | rfl | rfl | rfl | rfl | rfl
     · exact hy 0
@@ -1879,24 +1879,24 @@ private theorem box_shared_m {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     · exact hy 4
     · exact hy 5
   · intro i; rcases fin6_m i with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact siMem_mul56K (hy 0) (hy 0)
-    · exact siMem_mul56K (hy 1) (hy 1)
-    · exact siMem_mul56K (hy 2) (hy 2)
-    · exact siMem_mul56K (hy 3) (hy 3)
-    · exact siMem_mul56K (hy 4) (hy 4)
-    · exact siMem_mul56K (hy 5) (hy 5)
+    · exact siMemMul56K (hy 0) (hy 0)
+    · exact siMemMul56K (hy 1) (hy 1)
+    · exact siMemMul56K (hy 2) (hy 2)
+    · exact siMemMul56K (hy 3) (hy 3)
+    · exact siMemMul56K (hy 4) (hy 4)
+    · exact siMemMul56K (hy 5) (hy 5)
   · intro ξ hξ i; rcases fin6_m i with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact siMem_mul56K (hY ξ hξ 0) (hY ξ hξ 0)
-    · exact siMem_mul56K (hY ξ hξ 1) (hY ξ hξ 1)
-    · exact siMem_mul56K (hY ξ hξ 2) (hY ξ hξ 2)
-    · exact siMem_mul56K (hY ξ hξ 3) (hY ξ hξ 3)
-    · exact siMem_mul56K (hY ξ hξ 4) (hY ξ hξ 4)
-    · exact siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 5)
-  · exact siMem_addK (siMem_addK (siMem_addK (siMem_mul56K (hy 0) (hy 0)) (siMem_mul56K (hy 1) (hy
+    · exact siMemMul56K (hY ξ hξ 0) (hY ξ hξ 0)
+    · exact siMemMul56K (hY ξ hξ 1) (hY ξ hξ 1)
+    · exact siMemMul56K (hY ξ hξ 2) (hY ξ hξ 2)
+    · exact siMemMul56K (hY ξ hξ 3) (hY ξ hξ 3)
+    · exact siMemMul56K (hY ξ hξ 4) (hY ξ hξ 4)
+    · exact siMemMul56K (hY ξ hξ 5) (hY ξ hξ 5)
+  · exact siMemAddK (siMemAddK (siMemAddK (siMemMul56K (hy 0) (hy 0)) (siMemMul56K (hy 1) (hy
     1)))
-      (siMem_mul56K (hy 2) (hy 2)))
-      (siMem_addK (siMem_addK (siMem_mul56K (hy 3) (hy 3)) (siMem_mul56K (hy 4) (hy 4)))
-        (siMem_mul56K (hy 5) (hy 5)))
+      (siMemMul56K (hy 2) (hy 2)))
+      (siMemAddK (siMemAddK (siMemMul56K (hy 3) (hy 3)) (siMemMul56K (hy 4) (hy 4)))
+        (siMemMul56K (hy 5) (hy 5)))
       |> fun h => by
         rw [show boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 2 * boxMidV2
           b 2 +
@@ -1912,21 +1912,21 @@ private theorem box_shared_m {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     rcases fin6_m j with rfl | rfl | rfl | rfl | rfl | rfl <;>
     first
       | (exfalso; omega)
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 1) (hY ξ hξ 0)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 2) (hY ξ hξ 0)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 2) (hY ξ hξ 1)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 3) (hY ξ hξ 0)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 3) (hY ξ hξ 1)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 3) (hY ξ hξ 2)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 4) (hY ξ hξ 0)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 4) (hY ξ hξ 1)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 4) (hY ξ hξ 2)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 4) (hY ξ hξ 3)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 0)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 1)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 2)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 3)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 4)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 1) (hY ξ hξ 0)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 2) (hY ξ hξ 0)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 2) (hY ξ hξ 1)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 3) (hY ξ hξ 0)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 3) (hY ξ hξ 1)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 3) (hY ξ hξ 2)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 4) (hY ξ hξ 0)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 4) (hY ξ hξ 1)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 4) (hY ξ hξ 2)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 4) (hY ξ hξ 3)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 5) (hY ξ hξ 0)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 5) (hY ξ hξ 1)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 5) (hY ξ hξ 2)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 5) (hY ξ hξ 3)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 5) (hY ξ hξ 4)))
 
 theorem evalDeltaPosAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     AEncl b deltaXY (evalDeltaPosAJ (mkSBox56 b)) := by

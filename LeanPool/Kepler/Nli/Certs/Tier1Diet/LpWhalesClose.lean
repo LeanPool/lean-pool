@@ -28,20 +28,20 @@ namespace Kepler.Nli.Tier1Diet.LpWhalesClose
 open Kepler.Assembly
 
 -- 8 BernPoly LP whales (7 LP829Res + LP_2570626711)
-theorem LP3253650737_proved : lpIneqStatement_104 := LpPolyClose.LP3253650737_proved
-theorem LP8425800388_proved : lpIneqStatement_105 := LpPolyClose.LP8425800388_proved
-theorem LP9893763499_proved : lpIneqStatement_113 := LpPolyClose.LP9893763499_proved
-theorem LP8384429938_proved : lpIneqStatement_114 := LpPolyClose.LP8384429938_proved
-theorem LP6078657299_proved : lpIneqStatement_115 := LpPolyClose.LP6078657299_proved
-theorem LP3287695934_proved : lpIneqStatement_122 := LpPolyClose.LP3287695934_proved
-theorem LP2570626711_proved : lpIneqStatement_123 := LpPolyClose.LP2570626711_proved
+theorem LP3253650737_proved : lpIneqStatement104 := LpPolyClose.LP3253650737_proved
+theorem LP8425800388_proved : lpIneqStatement105 := LpPolyClose.LP8425800388_proved
+theorem LP9893763499_proved : lpIneqStatement113 := LpPolyClose.LP9893763499_proved
+theorem LP8384429938_proved : lpIneqStatement114 := LpPolyClose.LP8384429938_proved
+theorem LP6078657299_proved : lpIneqStatement115 := LpPolyClose.LP6078657299_proved
+theorem LP3287695934_proved : lpIneqStatement122 := LpPolyClose.LP3287695934_proved
+theorem LP2570626711_proved : lpIneqStatement123 := LpPolyClose.LP2570626711_proved
 
 -- 6 LpCompact L2+ taum whales
-theorem LP1611600345x_proved : lpIneqStatement_109 := LpTaumClose.LP1611600345x_proved
-theorem LP3296257235_proved : lpIneqStatement_088 := LpTaumClose.LP3296257235_proved
-theorem LP5429228381_proved : lpIneqStatement_112 := LpTaumClose.LP5429228381_proved
-theorem LP8519146937_proved : lpIneqStatement_087 := LpTaumClose.LP8519146937_proved
-theorem LP4652969746_1_proved : lpIneqStatement_125 := LpTaumClose.LP4652969746_1_proved
-theorem LP4652969746_2_proved : lpIneqStatement_124 := LpTaumClose.LP4652969746_2_proved
+theorem LP1611600345x_proved : lpIneqStatement109 := LpTaumClose.LP1611600345x_proved
+theorem LP3296257235_proved : lpIneqStatement088 := LpTaumClose.LP3296257235_proved
+theorem LP5429228381_proved : lpIneqStatement112 := LpTaumClose.LP5429228381_proved
+theorem LP8519146937_proved : lpIneqStatement087 := LpTaumClose.LP8519146937_proved
+theorem LP4652969746_1_proved : lpIneqStatement125 := LpTaumClose.LP4652969746_1_proved
+theorem LP4652969746_2_proved : lpIneqStatement124 := LpTaumClose.LP4652969746_2_proved
 
 end Kepler.Nli.Tier1Diet.LpWhalesClose

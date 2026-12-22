@@ -42,7 +42,7 @@ bridges, and
 (b) the 123 conditional families (per-family boxes, M2 pilots).  Final
 guard variant (V1 box / V2 True) waits for M0's two-variant sweep. -/
 def LpGeoCoreR2 : Prop :=
-  Kepler.Assembly.LpIneqs → lp_main_estimate →
+  Kepler.Assembly.LpIneqs → lpMainEstimate →
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -66,7 +66,7 @@ def LpArchiveCertifiedR2 : Prop :=
 the frozen `Kepler.Assembly.lpArchiveCertificatesDebt` statement
 byte-for-byte (mirror of `lpCoverBridgeR`, `LpModelSatR.lean:201-210`). -/
 theorem lpCoverBridgeR2 (hgeo : LpGeoCoreR2) (hcert : LpArchiveCertifiedR2)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -84,7 +84,7 @@ closes `Kepler.Assembly.lpArchiveCertificatesDebt` in 1 line.  Here the geo
 core stays an explicit hypothesis so every claim in this module is proved. -/
 theorem lpArchiveCertificates_of_coverR2 (hgeo : LpGeoCoreR2)
     (hcert : LpArchiveCertifiedR2)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -128,7 +128,7 @@ row supply, `mSatRX_ineqNN_guarded` and friends, consumes them) can be
 handed to the bridge without a bespoke wrapper. -/
 /-- Every tame archive graph has a certified case tree excluding assignments satisfying its main
 LP conditions. -/
-def LpArchiveCertifiedR2G (_ : Kepler.Assembly.LpIneqs) (_ : lp_main_estimate) : Prop :=
+def LpArchiveCertifiedR2G (_ : Kepler.Assembly.LpIneqs) (_ : lpMainEstimate) : Prop :=
   ∀ L ∈ Kepler.Assembly.tameArchiveLists,
     ∃ (t : LpCaseTree) (bc : LpSplitNode → Nat → LpPointX → Prop)
       (cg : LpSplitNode → Nat → GraphData → GraphData),
@@ -140,14 +140,14 @@ def LpArchiveCertifiedR2G (_ : Kepler.Assembly.LpIneqs) (_ : lp_main_estimate) :
 archive certificate implies the G-parameterized one for every choice of
 `hlpineq`/`hmain` (the proposition does not mention them; `fun _ _ => h`). -/
 theorem lpArchiveCertifiedR2G_of_R2 (h : LpArchiveCertifiedR2) :
-    ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate),
+    ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate),
       LpArchiveCertifiedR2G hlpineq hmain :=
   fun _ _ => h
 
 /-- **The G form is still an R2 certificate**: forget the two hypotheses
 (definitional identity, `h` itself typechecks). -/
 theorem LpArchiveCertifiedR2G.toR2 {hlpineq : Kepler.Assembly.LpIneqs}
-    {hmain : lp_main_estimate} (h : LpArchiveCertifiedR2G hlpineq hmain) :
+    {hmain : lpMainEstimate} (h : LpArchiveCertifiedR2G hlpineq hmain) :
     LpArchiveCertifiedR2 :=
   h
 
@@ -161,7 +161,7 @@ frozen `Kepler.Assembly.lpArchiveCertificatesDebt` binder order. -/
 /-- Construct an assignment satisfying the nonnegativity and LP model constraints of a
 contravening fan. -/
 def LpGeoCoreX : Prop :=
-  Kepler.Assembly.LpIneqs → lp_main_estimate →
+  Kepler.Assembly.LpIneqs → lpMainEstimate →
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -186,9 +186,9 @@ identical (mirror of `lpCoverBridgeR2`, `LpGeoCoreR2.lean:87`, with the
 certificate supply and the geo core both instantiated at the bridge's own
 `hlpineq`/`hmain`). -/
 theorem lpCoverBridgeR2G (hgeo : LpGeoCoreR2)
-    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate),
+    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate),
       LpArchiveCertifiedR2G hlpineq hmain)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -203,9 +203,9 @@ guarded model) + the G certificate supply.  The tree certificate is the
 landed `TreeOKR2`; the walk goes through `ModelSatX.toModelSatR2`
 (`treeWalkX_of_treeOKR2`). -/
 theorem lpCoverBridgeXG (hgeo : LpGeoCoreX)
-    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate),
+    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate),
       LpArchiveCertifiedR2G hlpineq hmain)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -220,7 +220,7 @@ required): the caller supplies the certificate already instantiated at the
 bridge's own hypotheses.  Weaker hypothesis than `lpCoverBridgeR2G`;
 `lpCoverBridgeR2G` is recovered by `fun _ _ => hcert`. -/
 theorem lpCoverBridgeR2G_at (hgeo : LpGeoCoreR2)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate)
     (hcert : LpArchiveCertifiedR2G hlpineq hmain) :
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
@@ -233,9 +233,9 @@ theorem lpCoverBridgeR2G_at (hgeo : LpGeoCoreR2)
 /-- M4 line (X path / M2.5): substitute for the explicit `hgeo` hypothesis
 of `Kepler.Assembly.lpArchiveCertificatesDebt`. -/
 theorem lpArchiveCertificates_of_coverXG (hgeo : LpGeoCoreX)
-    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate),
+    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate),
       LpArchiveCertifiedR2G hlpineq hmain)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -244,9 +244,9 @@ theorem lpArchiveCertificates_of_coverXG (hgeo : LpGeoCoreX)
 
 /-- M4 line (R2 path): the R2-geo-core counterpart. -/
 theorem lpArchiveCertificates_of_coverR2G (hgeo : LpGeoCoreR2)
-    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate),
+    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate),
       LpArchiveCertifiedR2G hlpineq hmain)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -258,7 +258,7 @@ M3 output shape, `LpArchiveCertifiedR2`) feeds the G bridge through
 `lpArchiveCertifiedR2G_of_R2` — no rework of M3's certificate supply. -/
 theorem lpArchiveCertificates_of_coverR2G_of_R2 (hgeo : LpGeoCoreR2)
     (hcert : LpArchiveCertifiedR2)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -269,9 +269,9 @@ theorem lpArchiveCertificates_of_coverR2G_of_R2 (hgeo : LpGeoCoreR2)
 core, so the R2 bridge also consumes it.  Kept as a named composition so the
 assembly lane has both routes with one call each. -/
 theorem lpArchiveCertificates_of_coverXG_toR2 (hgeo : LpGeoCoreX)
-    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate),
+    (hcert : ∀ (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate),
       LpArchiveCertifiedR2G hlpineq hmain)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -285,7 +285,7 @@ the R2 reading (mirror of `hcert2_refutation_of_archives`,
 `LpGeoCoreR2.lean:118`; certificate-half semantics, no branch to discharge
 guards from at the root). -/
 theorem LpArchiveCertifiedR2G.refutation {hlpineq : Kepler.Assembly.LpIneqs}
-    {hmain : lp_main_estimate} (hcert : LpArchiveCertifiedR2G hlpineq hmain)
+    {hmain : lpMainEstimate} (hcert : LpArchiveCertifiedR2G hlpineq hmain)
     {L : fgraph ℕ} (hL : L ∈ Kepler.Assembly.tameArchiveLists) :
     ∀ P, NonnegX P → ModelSatR2 ⟨L⟩ true P → MainSatX ⟨L⟩ P → False := by
   obtain ⟨t, bc, cg, ht⟩ := hcert L hL
@@ -296,7 +296,7 @@ also refutes every nonnegative point of the *guarded* 225-family model that
 satisfies the main row.  This is the shape the fleet's per-graph assembly
 must land (via `treeWalkX_of_treeOKR2`). -/
 theorem LpArchiveCertifiedR2G.xRefutation {hlpineq : Kepler.Assembly.LpIneqs}
-    {hmain : lp_main_estimate} (hcert : LpArchiveCertifiedR2G hlpineq hmain)
+    {hmain : lpMainEstimate} (hcert : LpArchiveCertifiedR2G hlpineq hmain)
     {L : fgraph ℕ} (hL : L ∈ Kepler.Assembly.tameArchiveLists) :
     ∀ P, NonnegX P → ModelSatX ⟨L⟩ P → MainSatX ⟨L⟩ P → False := by
   obtain ⟨t, bc, cg, ht⟩ := hcert L hL
@@ -543,7 +543,7 @@ open Kepler.Text.LP.GeoCore.GeoCoreR2 Kepler.Text.LP.GeoCore.GeoCoreR2G
 /-- Unconditional `ineq119` model-row supply on a standard fan (`E = ESTD V`),
 combining G8 (`dartStd4Box_of_ctx`) and D1 (`SplitFan.ineq119TauVEF_uncond`). -/
 theorem mSatRX_ineq119_uncond (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate)
     {i : Nat} (hi : i ∈ famIndicesX ctx.gdata (.inl .ineq119)) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.inl .ineq119) i) := by
   have hbox := G8Box.dartStd4Box_of_ctx ctx hE hi
@@ -561,9 +561,9 @@ theorem mSatRX_ineq119_uncond (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
   obtain ⟨hb5, hb6, hb8, hb9⟩ := hbox
   have hq := SplitFan.ineq119TauVEF_uncond (V := V) hlpfan hlpineq hmain
     (v := d.1) (w := d.2) hd1 h4 hb5 hb6 hb8 hb9
-  have h0206 : (0.206 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
+  have h0206 : (0.206 : ℝ) ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
     ineq_tau4_tauVEF_std V hlpfan hmain.1 d ⟨mem_dartsTl hd1, h4⟩
-  have htau_nn : 0 ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
+  have htau_nn : 0 ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face d) :=
     le_trans (by norm_num) h0206
   exact mSatRX_ineq119_of_quad
     ⟨V, ESTD V, hfan, L, hL, hnodes, g, h, hlpfan, hgBij, hcomm, hbijH, hgdec, hiff⟩
@@ -572,7 +572,7 @@ theorem mSatRX_ineq119_uncond (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
 /-- Unconditional `ineq120` model-row supply on a standard fan (`E = ESTD V`),
 combining G8 (`dartStd4Box_of_ctx`) and D1 (`SplitFan.dart4_tauVEF_eq_tauq`). -/
 theorem mSatRX_ineq120_uncond (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate)
     {i : Nat} (hi : i ∈ famIndicesX ctx.gdata (.inl .ineq120)) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.inl .ineq120) i) := by
   have hd4 := ctx.g_dk_mem_dartsK hi
@@ -588,7 +588,7 @@ theorem mSatRX_ineq120_uncond (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
 on a standard contravening fan (`E = ESTD V`). -/
 theorem modelSatR2_of_ctx (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
     (hc : Kepler.Assembly.Contravening ctx.V)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ModelSatR2 ctx.gdata true ctx.P := by
   intro f i hi hg
   by_cases h97 : isClosedRootFam97 f = true

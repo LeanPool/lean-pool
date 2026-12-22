@@ -28,7 +28,7 @@ open Kepler.Nli.Engines.OxCompact
 open Kepler.Nli.Engines.OxCompact.Partial2
 open Kepler.Nli.Engines.LpCompact (SI pSNat56 siAddK siAtanValue56K)
 open Kepler.Nli.Engines.LpCompact.V2Sound (siMem siMem_atanValue56)
-open Kepler.Nli.Engines.AnalyticBase56 (siPi2 siPi2_mem siMem_addK siAtanValue56K_eq)
+open Kepler.Nli.Engines.AnalyticBase56 (siPi2 siPi2_mem siMemAddK siAtanValue56K_eq)
 
 
 /-! ## 1. Soundness of `aaSqrtConst`, `aaSqrtPos`, and `aaDihHiConst` -/
@@ -485,7 +485,7 @@ private theorem aaDihHiConst_ge {u : Fin 6 → ℝ} (hu : ∀ i : Fin 6, |u i| �
   have hat : siMem (siAtanValue56K (aaHiToSI T)) (Real.arctan (aaSVal hiS / (aaPS56 : ℝ))) :=
     siAtanValue56K_eq _ ▸ siMem_atanValue56 hmem_hi
   have hsum : siMem (siAddK aaPi2SI (siAtanValue56K (aaHiToSI T)))
-      (Real.pi / 2 + Real.arctan (aaSVal hiS / (aaPS56 : ℝ))) := siMem_addK hpi hat
+      (Real.pi / 2 + Real.arctan (aaSVal hiS / (aaPS56 : ℝ))) := siMemAddK hpi hat
   have hhi_si : ∀ (I : SI) (v : ℝ), siMem I v → v ≤ aaSVal (siHiAASN I) / (aaPS56 : ℝ) := fun I v hv
     => by
     cases I with

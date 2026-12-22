@@ -66,9 +66,9 @@ private theorem f56_pS56Sq_R : (pS56Sq : ℝ) = (pS56 : ℝ) * (pS56 : ℝ) := b
   norm_num [pS56Sq, pS56]
 private theorem f56_pS56Cube_R : (pS56Cube : ℝ) = (pS56 : ℝ) * (pS56 : ℝ) * (pS56 : ℝ) := by
   norm_num [pS56Cube, pS56]
-theorem f56_cholTwoPS2_pos_I : (0 : Int) < cholTwoPS2_56 := by decide
-theorem f56_cholTwoPS2_R : (cholTwoPS2_56 : ℝ) = 2 * (pS56 : ℝ) * (pS56 : ℝ) := by
-  norm_num [cholTwoPS2_56, pS56]
+theorem f56_cholTwoPS2_pos_I : (0 : Int) < cholTwoPS2At56 := by decide
+theorem f56_cholTwoPS2_R : (cholTwoPS2At56 : ℝ) = 2 * (pS56 : ℝ) * (pS56 : ℝ) := by
+  norm_num [cholTwoPS2At56, pS56]
 
 theorem f56_ediv_le (a b : Int) (hb : 0 < b) :
     ((Int.ediv a b : Int) : ℝ) ≤ (a : ℝ) / (b : ℝ) := by

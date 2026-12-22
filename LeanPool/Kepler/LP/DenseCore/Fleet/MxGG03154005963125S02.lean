@@ -14,7 +14,7 @@ public import LeanPool.Kepler.LP.DenseCore.Checker
 public section
 
 
-namespace Kepler.Text.LP.DenseCore.Fleet.MxGG03_154005963125_S02
+namespace Kepler.Text.LP.DenseCore.Fleet.MxGG03At154005963125S02
 
 open Kepler.Text.LP.DenseCore.Core
 
@@ -7910,10 +7910,10 @@ private theorem
 /-- Compressed linear-programming certificate for the branch identified by the replay path in
 this declaration's name. -/
 noncomputable def
-    certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t1_a1
+    certCQ1Q1E1B0E1E1B0E1A1B0A1E1E1A1E1E1E1A1A1A1A1E1A1A1B0E1A1E1E1E1E1E1E1T1T1A1
     : DenseTreeCertC :=
   nd_c_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t1_a1_0
-theorem okP_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t1_a1 : ∀ m pdc, buildPackedCacheK (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) = some (m, pdc) → checkDenseTreeAuxP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) m pdc ⟨0x0,0x1fb7,0x0,0x1ff7,0x0,0x1f638e491,0x0,0x280000⟩ certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t1_a1 = true := by intro m pdc h; change buildPackedCacheK fs_sh_0 = some (m, pdc) at h; rw [packedCacheEqK_eq _ m_sh_0 pdc_sh_0 hc_sh_0] at h; cases h; exact nd_p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t1_a1_0
+theorem okP_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t1_a1 : ∀ m pdc, buildPackedCacheK (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) = some (m, pdc) → checkDenseTreeAuxP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) m pdc ⟨0x0,0x1fb7,0x0,0x1ff7,0x0,0x1f638e491,0x0,0x280000⟩ certCQ1Q1E1B0E1E1B0E1A1B0A1E1E1A1E1E1E1A1A1A1A1E1A1A1B0E1A1E1E1E1E1E1E1T1T1A1 = true := by intro m pdc h; change buildPackedCacheK fs_sh_0 = some (m, pdc) at h; rw [packedCacheEqK_eq _ m_sh_0 pdc_sh_0 hc_sh_0] at h; cases h; exact nd_p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t1_a1_0
 
 private noncomputable def
     lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1_0 : DenseTreeCertC
@@ -7948,12 +7948,12 @@ private noncomputable def
     0x22916e, .other 0x22aa6e, .other 0xf0fb18c, .r147 57 2264]
 /-- Compressed exact linear-programming certificate for upstream entry
 `certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1`. -/
-noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1 :
+noncomputable def certCQ1Q1E1B0E1E1B0E1A1B0A1E1E1A1E1E1E1A1A1A1A1E1A1A1B1 :
     DenseTreeCertC :=
   (.high 6 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1_0)
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1 : DenseDynState := ⟨0x40,0x1bb6,0x40,0x1bb7,0x0,0x1d6380001,0x0,0x0⟩
-private theorem p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1 certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1 = true := by decide +kernel
-theorem okP_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1 : ∀ m pdc, buildPackedCacheK (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) = some (m, pdc) → checkDenseTreeAuxP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) m pdc ⟨0x40,0x1bb6,0x40,0x1bb7,0x0,0x1d6380001,0x0,0x0⟩ certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1 = true := by intro m pdc h; change buildPackedCacheK fs_sh_0 = some (m, pdc) at h; rw [packedCacheEqK_eq _ m_sh_0 pdc_sh_0 hc_sh_0] at h; cases h; exact p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1
+private theorem p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1 certCQ1Q1E1B0E1E1B0E1A1B0A1E1E1A1E1E1E1A1A1A1A1E1A1A1B1 = true := by decide +kernel
+theorem okP_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1 : ∀ m pdc, buildPackedCacheK (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) = some (m, pdc) → checkDenseTreeAuxP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) m pdc ⟨0x40,0x1bb6,0x40,0x1bb7,0x0,0x1d6380001,0x0,0x0⟩ certCQ1Q1E1B0E1E1B0E1A1B0A1E1E1A1E1E1E1A1A1A1A1E1A1A1B1 = true := by intro m pdc h; change buildPackedCacheK fs_sh_0 = some (m, pdc) at h; rw [packedCacheEqK_eq _ m_sh_0 pdc_sh_0 hc_sh_0] at h; cases h; exact p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b1
 
 private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1_0 : DenseTreeCertC :=
   .leaf false 5 [.r3 0 13012, .r20 0 66900, .r18 0 26238, .r22 0 420344, .r20 1 66900, .r18 1 26238,
@@ -8273,7 +8273,7 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1_9 : DenseTreeCertC :=
     .r148 56 3251, .r148 62 1449]
 /-- Compressed exact linear-programming certificate for upstream entry
 `certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1`. -/
-noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 : DenseTreeCertC :=
+noncomputable def certCQ1Q1E1B0E1E1B0E1A1B1 : DenseTreeCertC :=
   (.high 0 (.tri 7 2 8 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1_0 (.tri 10 4 7
     lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1_1 (.tri 12 7 8 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1_2 (.tri 11 10
     12 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1_3 (.tri 12 9 11 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1_4 (.tri 9 6
@@ -8281,8 +8281,8 @@ noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 : DenseTreeCertC :=
     0 (.addBig 6 1 0 (.addBig 1 6 9 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1_7)) (.edge 2 4 3 (.addBig 2 4 3
     (.addBig 4 2 7 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1_8)) lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1_9))))))))))
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 : DenseDynState := ⟨0x1,0x10,0x1,0x92,0x0,0x90280000,0x0,0x0⟩
-private theorem p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 = true := by decide +kernel
-theorem okP_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 : ∀ m pdc, buildPackedCacheK (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) = some (m, pdc) → checkDenseTreeAuxP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) m pdc ⟨0x1,0x10,0x1,0x92,0x0,0x90280000,0x0,0x0⟩ certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 = true := by intro m pdc h; change buildPackedCacheK fs_sh_0 = some (m, pdc) at h; rw [packedCacheEqK_eq _ m_sh_0 pdc_sh_0 hc_sh_0] at h; cases h; exact p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1
+private theorem p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 certCQ1Q1E1B0E1E1B0E1A1B1 = true := by decide +kernel
+theorem okP_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1 : ∀ m pdc, buildPackedCacheK (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) = some (m, pdc) → checkDenseTreeAuxP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) m pdc ⟨0x1,0x10,0x1,0x92,0x0,0x90280000,0x0,0x0⟩ certCQ1Q1E1B0E1E1B0E1A1B1 = true := by intro m pdc h; change buildPackedCacheK fs_sh_0 = some (m, pdc) at h; rw [packedCacheEqK_eq _ m_sh_0 pdc_sh_0 hc_sh_0] at h; cases h; exact p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b1
 
 private noncomputable def lf_q1_q1_e1_b0_e1_e1_b1_0 : DenseTreeCertC :=
   .leaf false 3 [.r2 0 8, .r20 0 613, .r18 0 325, .r22 0 3849, .r20 1 872, .r18 1 39, .r22 1 5479,
@@ -8315,10 +8315,10 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b1_0 : DenseTreeCertC :=
     .other 0x1b81f8c, .other 0x1b4228c]
 /-- Compressed exact linear-programming certificate for upstream entry
 `certC_q1_q1_e1_b0_e1_e1_b1`. -/
-noncomputable def certC_q1_q1_e1_b0_e1_e1_b1 : DenseTreeCertC := (.high 1 lf_q1_q1_e1_b0_e1_e1_b1_0)
+noncomputable def certCQ1Q1E1B0E1E1B1 : DenseTreeCertC := (.high 1 lf_q1_q1_e1_b0_e1_e1_b1_0)
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b1 : DenseDynState := ⟨0x2,0x0,0x2,0x80,0x0,0x90200000,0x0,0x0⟩
-private theorem p_q1_q1_e1_b0_e1_e1_b1 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps0_q1_q1_e1_b0_e1_e1_b1 certC_q1_q1_e1_b0_e1_e1_b1 = true := by decide +kernel
-theorem okP_q1_q1_e1_b0_e1_e1_b1 : ∀ m pdc, buildPackedCacheK (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) = some (m, pdc) → checkDenseTreeAuxP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) m pdc ⟨0x2,0x0,0x2,0x80,0x0,0x90200000,0x0,0x0⟩ certC_q1_q1_e1_b0_e1_e1_b1 = true := by intro m pdc h; change buildPackedCacheK fs_sh_0 = some (m, pdc) at h; rw [packedCacheEqK_eq _ m_sh_0 pdc_sh_0 hc_sh_0] at h; cases h; exact p_q1_q1_e1_b0_e1_e1_b1
+private theorem p_q1_q1_e1_b0_e1_e1_b1 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps0_q1_q1_e1_b0_e1_e1_b1 certCQ1Q1E1B0E1E1B1 = true := by decide +kernel
+theorem okP_q1_q1_e1_b0_e1_e1_b1 : ∀ m pdc, buildPackedCacheK (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) = some (m, pdc) → checkDenseTreeAuxP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) m pdc ⟨0x2,0x0,0x2,0x80,0x0,0x90200000,0x0,0x0⟩ certCQ1Q1E1B0E1E1B1 = true := by intro m pdc h; change buildPackedCacheK fs_sh_0 = some (m, pdc) at h; rw [packedCacheEqK_eq _ m_sh_0 pdc_sh_0 hc_sh_0] at h; cases h; exact p_q1_q1_e1_b0_e1_e1_b1
 
 private noncomputable def lf_q1_q1_e1_b1_0 : DenseTreeCertC :=
   .leaf false 3 [.r3 0 82, .r20 0 677, .r18 0 253, .r22 0 4257, .r20 1 898, .r18 1 10, .r22 1 5642,
@@ -8343,10 +8343,10 @@ private noncomputable def lf_q1_q1_e1_b1_0 : DenseTreeCertC :=
     .other 0x988179, .other 0x988b79, .other 0x1c1178c, .other 0x1c1188c, .other 0x1c1298c, .other
     0x1c1348c, .other 0x1c1378c]
 /-- Compressed exact linear-programming certificate for upstream entry `certC_q1_q1_e1_b1`. -/
-noncomputable def certC_q1_q1_e1_b1 : DenseTreeCertC := (.high 7 lf_q1_q1_e1_b1_0)
+noncomputable def certCQ1Q1E1B1 : DenseTreeCertC := (.high 7 lf_q1_q1_e1_b1_0)
 private noncomputable def dps0_q1_q1_e1_b1 : DenseDynState := ⟨0x80,0x0,0x80,0x0,0x0,0x10000000,0x0,0x0⟩
-private theorem p_q1_q1_e1_b1 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps0_q1_q1_e1_b1 certC_q1_q1_e1_b1 = true := by decide +kernel
-theorem okP_q1_q1_e1_b1 : ∀ m pdc, buildPackedCacheK (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) = some (m, pdc) → checkDenseTreeAuxP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) m pdc ⟨0x80,0x0,0x80,0x0,0x0,0x10000000,0x0,0x0⟩ certC_q1_q1_e1_b1 = true := by intro m pdc h; change buildPackedCacheK fs_sh_0 = some (m, pdc) at h; rw [packedCacheEqK_eq _ m_sh_0 pdc_sh_0 hc_sh_0] at h; cases h; exact p_q1_q1_e1_b1
+private theorem p_q1_q1_e1_b1 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps0_q1_q1_e1_b1 certCQ1Q1E1B1 = true := by decide +kernel
+theorem okP_q1_q1_e1_b1 : ∀ m pdc, buildPackedCacheK (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) = some (m, pdc) → checkDenseTreeAuxP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1) m pdc ⟨0x80,0x0,0x80,0x0,0x0,0x10000000,0x0,0x0⟩ certCQ1Q1E1B1 = true := by intro m pdc h; change buildPackedCacheK fs_sh_0 = some (m, pdc) at h; rw [packedCacheEqK_eq _ m_sh_0 pdc_sh_0 hc_sh_0] at h; cases h; exact p_q1_q1_e1_b1
 
 private noncomputable def fs_sh_1 : DenseFaceState := (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 2)
 private noncomputable def m_sh_1 : DenseCacheMeta := ⟨13,33,22,66,66,0,0,0,248,13,26,39,72,94,116,182,0x1fff,[3,0,2,1,4,5,6,7,8,9,11,10,12],[0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0x1290747d16b07581108073770e70727114a07169000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014a07583000000000a506f5f18c0747b0000000000000000129070630c606e570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e70716b18c0757f00000000000000000000000008406d530000000016b06f5d0a506c4b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016b074790c607065000000000000000018c073750000000002106b470000000000000000000000000000000010806a3f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000012907373000000000000000002106a410000000018c0726f000000000000000000000000000000000e7068330420693b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001080726d0000000018c07167000000000420683500000000000000000000000014a06d51000000000840672d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a506e590000000016b070610000000000000000000000000000662900000000000000000000000012906b4502106521000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014a06f5b08406c4d00000000000000000000000016b06e5500000000000063150000000000000000000000000c6066270000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e706d4f00000000000000000420672f0000000014a06c49000000000000620f0630641d000000000a50631300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004206419000000000210610b000060050840620d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000021069371080683100000000000000000e70672b0840641b000000000630610900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c606b4312906a3d0000000000006523000000000000000004206107108069390000000006306003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a506625084063170630621102106001000000000c60651f00000000,0x211e201f1d000000000000000000000000000000000000000000000000000021001b1c00001a190000000000000000000000000000000000000000000000001e1b000000180017160000000000000000000000000000000000000000000000201c0000140015000000001300000000000000000000000000000000000000001f000014001100000000101200000000000000000000000000000000000000001d001800110000000f000e000000000000000000000000000000000000000000001a00150000000d0000000c0b000000000000000000000000000000000000000019170000000d0008000000090000000000000000000000000000000000000000001600000f000800060a000700000000000000000000000000000000000000000000000000000006000503010000000000000000000000000000000000000000000000100e00000a05000400000000000000000000000000000000000000000000001312000c000003040002000000000000000000000000000000000000000000000000000b090701000200⟩
@@ -9841,9 +9841,9 @@ private theorem nd_p_q1_q2_0 : checkDenseTreeAuxP fs_sh_1 m_sh_1 pdc_sh_1 dps_q1
 private theorem fp_q1_q2_0 : checkDenseFaceP fs_sh_1 nd_c_q1_q2_0 = true :=
   face_from_dyn_okP fs_sh_1 m_sh_1 pdc_sh_1 nd_c_q1_q2_0 hc_sh_1 nd_p_q1_q2_0
 /-- Compressed exact linear-programming certificate for upstream entry `certC_q1_q2`. -/
-noncomputable def certC_q1_q2 : DenseTreeCertC := nd_c_q1_q2_0
+noncomputable def certCQ1Q2 : DenseTreeCertC := nd_c_q1_q2_0
 theorem okP_q1_q2 : checkDenseFaceP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5
-    2) certC_q1_q2 = true :=
+    2) certCQ1Q2 = true :=
   fp_q1_q2_0
 
-end Kepler.Text.LP.DenseCore.Fleet.MxGG03_154005963125_S02
+end Kepler.Text.LP.DenseCore.Fleet.MxGG03At154005963125S02

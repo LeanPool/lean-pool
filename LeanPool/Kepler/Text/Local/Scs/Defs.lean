@@ -247,7 +247,7 @@ They are therefore carried as Prop-valued defs; the discharging theorems of a
 later wave will take these names. -/
 
 /-- HOL `JEJTVGB_std_concl` (appendix.hl:116). -/
-def JEJTVGB_std_concl : Prop :=
+def JEJTVGBStdConcl : Prop :=
   ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)),
     ConvexLocalFan V E FF → Kepler.Packing V → V ⊆ ballAnnulus →
     4 ≤ V.ncard → V.ncard ≤ 6 →
@@ -256,7 +256,7 @@ def JEJTVGB_std_concl : Prop :=
     dTame V.ncard ≤ tauFun V E FF
 
 /-- HOL `JEJTVGB_std3_concl` (appendix.hl:126). -/
-def JEJTVGB_std3_concl : Prop :=
+def JEJTVGBStd3Concl : Prop :=
   ∀ v1 v2 v3 : V3, 2 ≤ norm v1 → 2 ≤ norm v2 → 2 ≤ norm v3 →
     norm v1 ≤ 2 * h0 → norm v2 ≤ 2 * h0 → norm v3 ≤ 2 * h0 →
     2 ≤ dist v1 v2 → 2 ≤ dist v1 v3 → 2 ≤ dist v2 v3 →
@@ -264,7 +264,7 @@ def JEJTVGB_std3_concl : Prop :=
     0 ≤ tau3 v1 v2 v3
 
 /-- HOL `JEJTVGB_pent_diag_concl` (appendix.hl:142). -/
-def JEJTVGB_pent_diag_concl : Prop :=
+def JEJTVGBPentDiagConcl : Prop :=
   ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)),
     ConvexLocalFan V E FF → Kepler.Packing V → V ⊆ ballAnnulus →
     V.ncard = 5 →
@@ -274,7 +274,7 @@ def JEJTVGB_pent_diag_concl : Prop :=
     0.616 ≤ tauFun V E FF
 
 /-- HOL `JEJTVGB_pent_pro_concl` (appendix.hl:152). -/
-def JEJTVGB_pent_pro_concl : Prop :=
+def JEJTVGBPentProConcl : Prop :=
   ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)),
     ConvexLocalFan V E FF → Kepler.Packing V → V ⊆ ballAnnulus →
     V.ncard = 5 →
@@ -285,7 +285,7 @@ def JEJTVGB_pent_pro_concl : Prop :=
     0.616 ≤ tauFun V E FF
 
 /-- HOL `JEJTVGB_quad_pro_concl` (appendix.hl:166). -/
-def JEJTVGB_quad_pro_concl : Prop :=
+def JEJTVGBQuadProConcl : Prop :=
   ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)),
     ConvexLocalFan V E FF → Kepler.Packing V → V ⊆ ballAnnulus →
     V.ncard = 4 →
@@ -298,7 +298,7 @@ def JEJTVGB_quad_pro_concl : Prop :=
 
 /-- HOL `JEJTVGB_quad_diag_concl` (appendix.hl:180; `0.467` is the 2013-06-03
 correction). -/
-def JEJTVGB_quad_diag_concl : Prop :=
+def JEJTVGBQuadDiagConcl : Prop :=
   ∀ (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)),
     ConvexLocalFan V E FF → Kepler.Packing V → V ⊆ ballAnnulus →
     V.ncard = 4 →
@@ -308,13 +308,13 @@ def JEJTVGB_quad_diag_concl : Prop :=
 
 /-- HOL `JEJTVGB_concl` (appendix.hl:190): `list_mk_conj` of the six items
 above, in source order. -/
-def JEJTVGB_concl : Prop :=
-  JEJTVGB_std_concl ∧ JEJTVGB_std3_concl ∧ JEJTVGB_pent_diag_concl ∧
-    JEJTVGB_pent_pro_concl ∧ JEJTVGB_quad_pro_concl ∧ JEJTVGB_quad_diag_concl
+def JEJTVGBConcl : Prop :=
+  JEJTVGBStdConcl ∧ JEJTVGBStd3Concl ∧ JEJTVGBPentDiagConcl ∧
+    JEJTVGBPentProConcl ∧ JEJTVGBQuadProConcl ∧ JEJTVGBQuadDiagConcl
 
 /-- HOL `JEJTVGB_assume_v39` (appendix.hl:195): `new_definition` of the
 JEJTVGB conjunction. -/
-def JEJTVGB_assume_v39 : Prop := JEJTVGB_concl
+def JEJTVGBAssumeV39 : Prop := JEJTVGBConcl
 
 /-- HOL `min_num`: the least element of a set of naturals (`LEAST`; junk on
 `∅`, rendered via choice). -/

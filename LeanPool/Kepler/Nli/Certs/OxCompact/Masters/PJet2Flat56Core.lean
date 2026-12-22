@@ -350,7 +350,7 @@ noncomputable def s2Atan (box : SBox2) : SJet2 → SJet2
 /-! ## 4. Batch-Prepacked `Poly2DCfg` & Direct 2D Ox Corner Evaluator -/
 
 /-- Batch-prepacked `Poly2D` coefficients at `2^-56` (split into `≤ 6`-field structs). -/
-structure PackedPoly2D_01 where
+structure PackedPoly2D01 where
   /-- Expansion center for the polynomial in the first variable edge length. -/
   m1 : SI
   /-- Expansion center for the polynomial in the second variable edge length. -/
@@ -363,7 +363,7 @@ structure PackedPoly2D_01 where
   c01 : SI
 
 /-- Packed quadratic and cubic coefficient fields used by the polynomial evaluator. -/
-structure PackedPoly2D_23 where
+structure PackedPoly2D23 where
   /-- Coefficient or derivative enclosure at bidegree (2, 0). -/
   c20 : SI
   /-- Coefficient or derivative enclosure at bidegree (1, 1). -/
@@ -378,7 +378,7 @@ structure PackedPoly2D_23 where
   c12 : SI
 
 /-- Packed cubic and quartic coefficient fields used by the polynomial evaluator. -/
-structure PackedPoly2D_34 where
+structure PackedPoly2D34 where
   /-- Coefficient or derivative enclosure at bidegree (0, 3). -/
   c03 : SI
   /-- Coefficient or derivative enclosure at bidegree (4, 0). -/
@@ -393,7 +393,7 @@ structure PackedPoly2D_34 where
   c04 : SI
 
 /-- Packed coefficients of total degree five. -/
-structure PackedPoly2D_5 where
+structure PackedPoly2D5 where
   /-- Coefficient or derivative enclosure at bidegree (5, 0). -/
   c50 : SI
   /-- Coefficient or derivative enclosure at bidegree (4, 1). -/
@@ -410,13 +410,13 @@ structure PackedPoly2D_5 where
 /-- Packed expansion centers and coefficient blocks grouped by degree. -/
 structure PackedPoly2D where
   /-- Expansion centers and constant and linear polynomial coefficients. -/
-  p01 : PackedPoly2D_01
+  p01 : PackedPoly2D01
   /-- Quadratic and leading cubic polynomial coefficients. -/
-  p23 : PackedPoly2D_23
+  p23 : PackedPoly2D23
   /-- Remaining cubic and quartic polynomial coefficients. -/
-  p34 : PackedPoly2D_34
+  p34 : PackedPoly2D34
   /-- Quintic polynomial coefficients. -/
-  p5  : PackedPoly2D_5
+  p5  : PackedPoly2D5
 
 /-- Convert rational polynomial coefficients to packed fixed-scale intervals. -/
 noncomputable def packPoly2D (p : Poly2D) : PackedPoly2D :=

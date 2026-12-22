@@ -41,8 +41,8 @@ namespace Kepler.Nli.Backport3
 open Kepler.Text
 open Kepler.Nli.Kc
 open Kepler.Assembly (lpIneqProp lpIneqIds
-  lpIneqStatement_044 lpIneqStatement_046 lpIneqStatement_048
-  lpIneqStatement_086 lpIneqStatement_098)
+  lpIneqStatement044 lpIneqStatement046 lpIneqStatement048
+  lpIneqStatement086 lpIneqStatement098)
 open Kepler.Nli.Backport3.Backport3PolyClose (deltaY_pos_of_252 deltaY_pos_of_301 deltaY_pos_of_s8)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 deltaXY mk2 mkc mks mk7)
 open Kepler.Nli.Engines.LpCompact
@@ -464,7 +464,7 @@ private theorem lo_le_sqrt8 : (2828427124746 : ℝ) / 1000000000000 ≤ sqrt8 :=
 
 /-! ## 3. W0 Theorem 1: `3862621143 side` (`lpIneqStatement_098`) -/
 
-theorem lpW0Flat56_3862621143_side : lpIneqStatement_098 := by
+theorem lpW0Flat56_3862621143_side : lpIneqStatement098 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have hh0 : (2 : ℝ) * h0 = 63 / 25 := by unfold h0; norm_num
   have h301 : (3.01 : ℝ) = 301 / 100 := by norm_num
@@ -490,7 +490,7 @@ theorem lpW0Flat56_3862621143_side : lpIneqStatement_098 := by
   have h2q : (qrToQ qr2 : ℝ) ≤ (2 : ℝ) ∧ (2 : ℝ) ≤ (qrToQ qr2 : ℝ) := by
     rw [qr2_val]
     exact ⟨le_rfl, le_rfl⟩
-  have hs1 := cleanDeriv_pos_of_treeExt 1 false a98 box98_s1 [] tree98_s1 cert98_s1
+  have hs1 := cleanDeriv_pos_of_treeExt 1 false a98 box98S1 [] tree98S1 cert98_s1
   have hmono_y5 : MonotoneOn (fun c => taum y1 y2 y3 y4 c y6 + (-(453 / 1000 : ℝ)) * dihY y1 y2 y3
     y4 c y6)
       (Set.Icc (63 / 25) (301 / 100)) := by
@@ -503,13 +503,13 @@ theorem lpW0Flat56_3862621143_side : lpIneqStatement_098 := by
     · intro c hc
       have hc' : (qrToQ qr252 : ℝ) ≤ c ∧ c ≤ (qrToQ qr301 : ℝ) := by
         rw [qr252_val, qr301_val]; exact ⟨le_of_lt hc.1, le_of_lt hc.2⟩
-      have hmem := memVec6_of_checkQR box98_s1 y1 y2 y3 y4 c y6
+      have hmem := memVec6_of_checkQR box98S1 y1 y2 y3 y4 c y6
         qr2 qr2 qr2 qr2 qr252 qr2 qr252 qr252 qr252 qr252 qr301 qr252 (by decide)
         hy1q hy2q hy3q hy4q hc' hy6q
       have hp := hs1 (vec6 y1 y2 y3 y4 c y6) hmem (fun _ h => by cases h)
       simpa [cleanDerivTarget, vec6, ha98] using hp
   have hle1 := hmono_y5 ⟨le_refl _, by norm_num⟩ hy5 hy5.1
-  have hs2 := cleanDeriv_pos_of_treeExt 2 false a98 box98_s2 [] tree98_s2 cert98_s2
+  have hs2 := cleanDeriv_pos_of_treeExt 2 false a98 box98S2 [] tree98S2 cert98_s2
   have hmono_y6 : MonotoneOn (fun c => taum y1 y2 y3 y4 (63 / 25) c + (-(453 / 1000 : ℝ)) * dihY y1
     y2 y3 y4 (63 / 25) c)
       (Set.Icc 2 (63 / 25)) := by
@@ -522,14 +522,14 @@ theorem lpW0Flat56_3862621143_side : lpIneqStatement_098 := by
     · intro c hc
       have hc' : (qrToQ qr2 : ℝ) ≤ c ∧ c ≤ (qrToQ qr252 : ℝ) := by
         rw [qr2_val, qr252_val]; exact ⟨le_of_lt hc.1, le_of_lt hc.2⟩
-      have hmem := memVec6_of_checkQR box98_s2 y1 y2 y3 y4 (63 / 25) c
+      have hmem := memVec6_of_checkQR box98S2 y1 y2 y3 y4 (63 / 25) c
         qr2 qr2 qr2 qr2 qr252 qr2 qr252 qr252 qr252 qr252 qr252 qr252 (by decide)
         hy1q hy2q hy3q hy4q h252q hc'
       have hp := hs2 (vec6 y1 y2 y3 y4 (63 / 25) c) hmem (fun _ h => by cases h)
       simpa [cleanDerivTarget, vec6, ha98] using hp
   have hle2 := hmono_y6 ⟨le_refl _, by norm_num⟩ hy6 hy6.1
-  have hsub3 := checkSub252_sound (b := box98_s3) (by decide)
-  have hs3 := dirtyDeriv_pos_of_treeExt 1 false a98 box98_s3 [] tree98_s3
+  have hsub3 := checkSub252_sound (b := box98S3) (by decide)
+  have hs3 := dirtyDeriv_pos_of_treeExt 1 false a98 box98S3 [] tree98S3
     (fun x hx => ⟨by linarith [(hsub3 x hx 0).1], by linarith [(hsub3 x hx 1).1], by linarith
       [(hsub3 x hx 2).1]⟩) cert98_s3
   have hmono_y2 : MonotoneOn (fun c => taum y1 c y3 y4 (63 / 25) 2 + (-(453 / 1000 : ℝ)) * dihY y1 c
@@ -546,14 +546,14 @@ theorem lpW0Flat56_3862621143_side : lpIneqStatement_098 := by
     · intro c hc
       have hc' : (qrToQ qr2 : ℝ) ≤ c ∧ c ≤ (qrToQ qr252 : ℝ) := by simpa [qr2_val, qr252_val] using
         hc
-      have hmem := memVec6_of_checkQR box98_s3 y1 c y3 y4 (63 / 25) 2
+      have hmem := memVec6_of_checkQR box98S3 y1 c y3 y4 (63 / 25) 2
         qr2 qr2 qr2 qr2 qr252 qr2 qr252 qr252 qr252 qr252 qr252 qr2 (by decide)
         hy1q hc' hy3q hy4q h252q h2q
       have hp := hs3 (vec6 y1 c y3 y4 (63 / 25) 2) hmem (fun _ h => by cases h)
       simpa [dirtyDerivTarget, vec6, ha98] using hp
   have hle3 := hmono_y2 ⟨le_refl _, by norm_num⟩ hy2 hy2.1
-  have hsub4 := checkSub252_sound (b := box98_s4) (by decide)
-  have hs4 := dirtyDeriv_pos_of_treeExt 2 false a98 box98_s4 [] tree98_s4
+  have hsub4 := checkSub252_sound (b := box98S4) (by decide)
+  have hs4 := dirtyDeriv_pos_of_treeExt 2 false a98 box98S4 [] tree98S4
     (fun x hx => ⟨by linarith [(hsub4 x hx 0).1], by linarith [(hsub4 x hx 1).1], by linarith
       [(hsub4 x hx 2).1]⟩) cert98_s4
   have hmono_y3 : MonotoneOn (fun c => taum y1 2 c y4 (63 / 25) 2 + (-(453 / 1000 : ℝ)) * dihY y1 2
@@ -571,15 +571,15 @@ theorem lpW0Flat56_3862621143_side : lpIneqStatement_098 := by
     · intro c hc
       have hc' : (qrToQ qr2 : ℝ) ≤ c ∧ c ≤ (qrToQ qr252 : ℝ) := by simpa [qr2_val, qr252_val] using
         hc
-      have hmem := memVec6_of_checkQR box98_s4 y1 2 c y4 (63 / 25) 2
+      have hmem := memVec6_of_checkQR box98S4 y1 2 c y4 (63 / 25) 2
         qr2 qr2 qr2 qr2 qr252 qr2 qr252 qr2 qr252 qr252 qr252 qr2 (by decide)
         hy1q h2q hc' hy4q h252q h2q
       have hp := hs4 (vec6 y1 2 c y4 (63 / 25) 2) hmem (fun _ h => by cases h)
       simpa [dirtyDerivTarget, vec6, ha98] using hp
   have hle4 := hmono_y3 ⟨le_refl _, by norm_num⟩ hy3 hy3.1
-  have hs5 := eulerTaum_pos_of_sub252 a98 c98 cyZero box98_s5 tree98_s5
-    (checkSub252_sound (b := box98_s5) (by decide)) cert98_s5
-  have hmem5 := memVec6_of_checkQR box98_s5 y1 2 2 y4 (63 / 25) 2
+  have hs5 := eulerTaum_pos_of_sub252 a98 c98 cyZero box98S5 tree98S5
+    (checkSub252_sound (b := box98S5) (by decide)) cert98_s5
+  have hmem5 := memVec6_of_checkQR box98S5 y1 2 2 y4 (63 / 25) 2
     qr2 qr2 qr2 qr2 qr252 qr2 qr252 qr2 qr2 qr252 qr252 qr2 (by decide)
     hy1q h2q h2q hy4q h252q h2q
   have hpos5 := hs5 (vec6 y1 2 2 y4 (63 / 25) 2) hmem5
@@ -600,7 +600,7 @@ theorem nliLp_3862621143_side : lpIneqProp "3862621143 side" := by
 
 /-! ## 4. W0 Theorem 2: `4667071578` (`lpIneqStatement_086`) -/
 
-theorem lpW0Flat56_4667071578 : lpIneqStatement_086 := by
+theorem lpW0Flat56_4667071578 : lpIneqStatement086 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have h20 : (2.0 : ℝ) = 2 := by norm_num
   have h252 : (2.52 : ℝ) = 63 / 25 := by norm_num
@@ -619,7 +619,7 @@ theorem lpW0Flat56_4667071578 : lpIneqStatement_086 := by
     unfold a86; simp only [qrToQ_def]; norm_num [qrToQ_def]
   have hc86 : (qrToQ c86 : ℝ) = 181 / 250 := by
     unfold c86; simp only [qrToQ_def]; norm_num [qrToQ_def]
-  have hs1 := cleanDeriv_pos_of_treeExt 1 false a86 box86_s1 [] tree86_s1 cert86_s1
+  have hs1 := cleanDeriv_pos_of_treeExt 1 false a86 box86S1 [] tree86S1 cert86_s1
   have hmono_y5_any : ∀ a1 a2 a3 a4 a6 : ℝ,
       (2 ≤ a1 ∧ a1 ≤ 63 / 25) → (2 ≤ a2 ∧ a2 ≤ 63 / 25) →
       (2 ≤ a3 ∧ a3 ≤ 63 / 25) → (2 ≤ a4 ∧ a4 ≤ 63 / 25) → (2 ≤ a6 ∧ a6 ≤ 63 / 25) →
@@ -645,7 +645,7 @@ theorem lpW0Flat56_4667071578 : lpIneqStatement_086 := by
         using ha6
       have hcq : (qrToQ qr2 : ℝ) ≤ c ∧ c ≤ (qrToQ qr252 : ℝ) := by
         rw [qr2_val, qr252_val]; exact ⟨le_of_lt hc.1, le_of_lt hc.2⟩
-      have hmem := memVec6_of_checkQR box86_s1 a1 a2 a3 a4 c a6
+      have hmem := memVec6_of_checkQR box86S1 a1 a2 a3 a4 c a6
         qr2 qr2 qr2 qr2 qr2 qr2 qr252 qr252 qr252 qr252 qr252 qr252 (by decide)
         ha1q ha2q ha3q ha4q hcq ha6q
       have hp := hs1 (vec6 a1 a2 a3 a4 c a6) hmem (fun _ h => by cases h)
@@ -656,8 +656,8 @@ theorem lpW0Flat56_4667071578 : lpIneqStatement_086 := by
     rw [taumCombo_wing _ y1 y2 y3 y4 2 2, taumCombo_wing _ y1 y2 y3 y4 2 y6]
     exact hmono_y5_any y1 y3 y2 y4 2 hy1 hy3 hy2 hy4 ⟨le_refl _, by norm_num⟩ ⟨le_refl _, by
       norm_num⟩ hy6 hy6.1
-  have hsub2 := checkSub252_sound (b := box86_s2) (by decide)
-  have hs2 := dirtyDeriv_pos_of_treeExt 1 false a86 box86_s2 [] tree86_s2
+  have hsub2 := checkSub252_sound (b := box86S2) (by decide)
+  have hs2 := dirtyDeriv_pos_of_treeExt 1 false a86 box86S2 [] tree86S2
     (fun x hx => ⟨by linarith [(hsub2 x hx 0).1], by linarith [(hsub2 x hx 1).1], by linarith
       [(hsub2 x hx 2).1]⟩) cert86_s2
   have hmono_y2_any : ∀ a1 a3 a4 : ℝ,
@@ -682,7 +682,7 @@ theorem lpW0Flat56_4667071578 : lpIneqStatement_086 := by
         using ha3
       have ha4q : (qrToQ qr2 : ℝ) ≤ a4 ∧ a4 ≤ (qrToQ qr252 : ℝ) := by simpa [qr2_val, qr252_val]
         using ha4
-      have hmem := memVec6_of_checkQR box86_s2 a1 c a3 a4 2 2
+      have hmem := memVec6_of_checkQR box86S2 a1 c a3 a4 2 2
         qr2 qr2 qr2 qr2 qr2 qr2 qr252 qr252 qr252 qr252 qr2 qr2 (by decide)
         ha1q hcq ha3q ha4q h2q h2q
       have hp := hs2 (vec6 a1 c a3 a4 2 2) hmem (fun _ h => by cases h)
@@ -692,7 +692,7 @@ theorem lpW0Flat56_4667071578 : lpIneqStatement_086 := by
       taum y1 2 y3 y4 2 2 + (-(507 / 1000 : ℝ)) * dihY y1 2 y3 y4 2 2 := by
     rw [taumCombo_wing _ y1 2 2 y4 2 2, taumCombo_wing _ y1 2 y3 y4 2 2]
     exact hmono_y2_any y1 2 y4 hy1 ⟨le_refl _, by norm_num⟩ hy4 ⟨le_refl _, by norm_num⟩ hy3 hy3.1
-  have hs3 := cleanDeriv_pos_of_treeExt 0 true a86 box86_s3 [] tree86_s3 cert86_s3
+  have hs3 := cleanDeriv_pos_of_treeExt 0 true a86 box86S3 [] tree86S3 cert86_s3
   have hanti_y4 : AntitoneOn (fun c => taum y1 2 2 c 2 2 + (-(507 / 1000 : ℝ)) * dihY y1 2 2 c 2 2)
       (Set.Icc 2 (63 / 25)) := by
     refine taumCombo_antiOn_y4 (-(507 / 1000 : ℝ)) y1 2 2 2 (63 / 25) 2 2
@@ -705,16 +705,16 @@ theorem lpW0Flat56_4667071578 : lpIneqStatement_086 := by
     · intro c hc
       have hcq : (qrToQ qr2 : ℝ) ≤ c ∧ c ≤ (qrToQ qr252 : ℝ) := by
         rw [qr2_val, qr252_val]; exact ⟨le_of_lt hc.1, le_of_lt hc.2⟩
-      have hmem := memVec6_of_checkQR box86_s3 y1 2 2 c 2 2
+      have hmem := memVec6_of_checkQR box86S3 y1 2 2 c 2 2
         qr2 qr2 qr2 qr2 qr2 qr2 qr252 qr2 qr2 qr252 qr2 qr2 (by decide)
         hy1q h2q h2q hcq h2q h2q
       have hp := hs3 (vec6 y1 2 2 c 2 2) hmem (fun _ h => by cases h)
       simp [cleanDerivTarget, vec6, ha86] at hp
       linarith
   have hle3 := hanti_y4 hy4 ⟨by norm_num, le_refl _⟩ hy4.2
-  have hs4 := eulerTaum_pos_of_sub252 a86 c86 cyZero86 box86_s4 tree86_s4
-    (checkSub252_sound (b := box86_s4) (by decide)) cert86_s4
-  have hmem4 := memVec6_of_checkQR box86_s4 y1 2 2 (63 / 25) 2 2
+  have hs4 := eulerTaum_pos_of_sub252 a86 c86 cyZero86 box86S4 tree86S4
+    (checkSub252_sound (b := box86S4) (by decide)) cert86_s4
+  have hmem4 := memVec6_of_checkQR box86S4 y1 2 2 (63 / 25) 2 2
     qr2 qr2 qr2 qr252 qr2 qr2 qr252 qr2 qr2 qr252 qr2 qr2 (by decide)
     hy1q h2q h2q h252q h2q h2q
   have hpos4 := hs4 (vec6 y1 2 2 (63 / 25) 2 2) hmem4
@@ -735,7 +735,7 @@ theorem nliLp_4667071578 : lpIneqProp "4667071578" := by
 
 /-! ## 5. W0 Theorems 3–5: `181212899_1/3/5` (`lpIneqStatement_{048,046,044}`) -/
 
-theorem lpW0Flat56_181212899_1 : lpIneqStatement_048 := by
+theorem lpW0Flat56_181212899_1 : lpIneqStatement048 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have h20 : (2.0 : ℝ) = 2 := by norm_num
   have h252 : (2.52 : ℝ) = 63 / 25 := by norm_num
@@ -798,26 +798,26 @@ theorem lpW0Flat56_181212899_1 : lpIneqStatement_048 := by
         · have hb6l : (qrToQ qr2 : ℝ) ≤ y6 ∧ y6 ≤ (qrToQ qr113 : ℝ) := by
             rw [qr2_val, qr113_val]; exact ⟨hy6.1, c5⟩
           by_cases c2 : y3 ≤ 113 / 50
-          · exact hrun Lc0_48_s0 Ly_48_s0 rem_48_s0 box48_s0 tree48_s0 hLc_cast (hLy_cast _ rfl)
+          · exact hrun Lc0At48S0 Ly48S0 rem48S0 box48S0 tree48S0 hLc_cast (hLy_cast _ rfl)
               hRm_cast cert48_s0
-                (memVec6_of_checkQR box48_s0 y1 y2 y3 y4 y5 y6
+                (memVec6_of_checkQR box48S0 y1 y2 y3 y4 y5 y6
                   qr2 qr2 qr2 qr252 qr252 qr2 qr113 qr113 qr113 qrS8Hi qrS8Hi qr113 (by decide)
                   hb1l hb2l (by rw [qr2_val, qr113_val]; exact ⟨hy3.1, c2⟩) hb4q hb5q hb6l)
-          · exact hrun Lc0_48_s1 Ly_48_s1 rem_48_s1 box48_s1 tree48_s1 hLc_cast (hLy_cast _ rfl)
+          · exact hrun Lc0At48S1 Ly48S1 rem48S1 box48S1 tree48S1 hLc_cast (hLy_cast _ rfl)
               hRm_cast cert48_s1
-                (memVec6_of_checkQR box48_s1 y1 y2 y3 y4 y5 y6
+                (memVec6_of_checkQR box48S1 y1 y2 y3 y4 y5 y6
                   qr2 qr2 qr113 qr252 qr252 qr2 qr113 qr113 qr252 qrS8Hi qrS8Hi qr113 (by decide)
                   hb1l hb2l (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c2, hy3.2⟩) hb4q hb5q
                     hb6l)
-        · exact hrun Lc0_48_s2 Ly_48_s2 rem_48_s2 box48_s2 tree48_s2 hLc_cast (hLy_cast _ rfl)
+        · exact hrun Lc0At48S2 Ly48S2 rem48S2 box48S2 tree48S2 hLc_cast (hLy_cast _ rfl)
             hRm_cast cert48_s2
-              (memVec6_of_checkQR box48_s2 y1 y2 y3 y4 y5 y6
+              (memVec6_of_checkQR box48S2 y1 y2 y3 y4 y5 y6
                 qr2 qr2 qr2 qr252 qr252 qr113 qr113 qr113 qr252 qrS8Hi qrS8Hi qr252 (by decide)
                 hb1l hb2l hb3q hb4q hb5q (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c5,
                   hy6.2⟩))
-      · exact hrun Lc0_48_s3 Ly_48_s3 rem_48_s3 box48_s3 tree48_s3 hLc_cast (hLy_cast _ rfl)
+      · exact hrun Lc0At48S3 Ly48S3 rem48S3 box48S3 tree48S3 hLc_cast (hLy_cast _ rfl)
           hRm_cast cert48_s3
-            (memVec6_of_checkQR box48_s3 y1 y2 y3 y4 y5 y6
+            (memVec6_of_checkQR box48S3 y1 y2 y3 y4 y5 y6
               qr2 qr113 qr2 qr252 qr252 qr2 qr113 qr252 qr252 qrS8Hi qrS8Hi qr252 (by decide)
               hb1l (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c1, hy2.2⟩)
               hb3q hb4q hb5q hb6q)
@@ -827,20 +827,20 @@ theorem lpW0Flat56_181212899_1 : lpIneqStatement_048 := by
       · have hb2l : (qrToQ qr2 : ℝ) ≤ y2 ∧ y2 ≤ (qrToQ qr113 : ℝ) := by
           rw [qr2_val, qr113_val]; exact ⟨hy2.1, c1⟩
         by_cases c5 : y6 ≤ 113 / 50
-        · exact hrun Lc0_48_s4 Ly_48_s4 rem_48_s4 box48_s4 tree48_s4 hLc_cast (hLy_cast _ rfl)
+        · exact hrun Lc0At48S4 Ly48S4 rem48S4 box48S4 tree48S4 hLc_cast (hLy_cast _ rfl)
             hRm_cast cert48_s4
-              (memVec6_of_checkQR box48_s4 y1 y2 y3 y4 y5 y6
+              (memVec6_of_checkQR box48S4 y1 y2 y3 y4 y5 y6
                 qr113 qr2 qr2 qr252 qr252 qr2 qr252 qr113 qr252 qrS8Hi qrS8Hi qr113 (by decide)
                 hb1u hb2l hb3q hb4q hb5q (by rw [qr2_val, qr113_val]; exact ⟨hy6.1, c5⟩))
-        · exact hrun Lc0_48_s5 Ly_48_s5 rem_48_s5 box48_s5 tree48_s5 hLc_cast (hLy_cast _ rfl)
+        · exact hrun Lc0At48S5 Ly48S5 rem48S5 box48S5 tree48S5 hLc_cast (hLy_cast _ rfl)
             hRm_cast cert48_s5
-              (memVec6_of_checkQR box48_s5 y1 y2 y3 y4 y5 y6
+              (memVec6_of_checkQR box48S5 y1 y2 y3 y4 y5 y6
                 qr113 qr2 qr2 qr252 qr252 qr113 qr252 qr113 qr252 qrS8Hi qrS8Hi qr252 (by decide)
                 hb1u hb2l hb3q hb4q hb5q (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c5,
                   hy6.2⟩))
-      · exact hrun Lc0_48_s6 Ly_48_s6 rem_48_s6 box48_s6 tree48_s6 hLc_cast (hLy_cast _ rfl)
+      · exact hrun Lc0At48S6 Ly48S6 rem48S6 box48S6 tree48S6 hLc_cast (hLy_cast _ rfl)
           hRm_cast cert48_s6
-            (memVec6_of_checkQR box48_s6 y1 y2 y3 y4 y5 y6
+            (memVec6_of_checkQR box48S6 y1 y2 y3 y4 y5 y6
               qr113 qr113 qr2 qr252 qr252 qr2 qr252 qr252 qr252 qrS8Hi qrS8Hi qr252 (by decide)
               hb1u (by rw [qr113_val, qr252_val]; exact ⟨le_of_not_ge c1, hy2.2⟩)
               hb3q hb4q hb5q hb6q)
@@ -892,7 +892,7 @@ theorem nliLp_181212899_1 : lpIneqProp "181212899 1" := by
   rw [ite_eq_left (by decide : "181212899 1" ∈ lpIneqIds)]
   exact lpW0Flat56_181212899_1
 
-theorem lpW0Flat56_181212899_3 : lpIneqStatement_046 := by
+theorem lpW0Flat56_181212899_3 : lpIneqStatement046 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have hy4eq : y4 = sqrt8 := le_antisymm hy4.2 hy4.1
   subst hy4eq
@@ -905,7 +905,7 @@ theorem nliLp_181212899_3 : lpIneqProp "181212899 3" := by
   rw [ite_eq_left (by decide : "181212899 3" ∈ lpIneqIds)]
   exact lpW0Flat56_181212899_3
 
-theorem lpW0Flat56_181212899_5 : lpIneqStatement_044 := by
+theorem lpW0Flat56_181212899_5 : lpIneqStatement044 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have hy4eq : y4 = (2.52 : ℝ) := le_antisymm hy4.2 hy4.1
   subst hy4eq

@@ -43,7 +43,7 @@ noncomputable def g3Sqrt2 : SI := .pos 101904826760412361 101904826760412362
 /-- Exact `2^56` bracket for `1 / (2 * √2)`. -/
 noncomputable def g3Inv2s2 : SI := .pos 25476206690103090 25476206690103091
 /-- Exact `2^56` bracket for `1 / 12`. -/
-noncomputable def g3C1_12 : SI := .pos 6004799503160661 6004799503160662
+noncomputable def g3C1At12 : SI := .pos 6004799503160661 6004799503160662
 /-- Exact `2^56` bracket for `6 * mm1 = (3/4) * (8 * mm1)`. -/
 noncomputable def g3C6Mm1 : SI := .pos 437568658138773288 437568684382149037
 /-- Exact `2^56` bracket for `2 * mm1 / π = (1/2) * (4 * mm1 / π)`. -/
@@ -127,7 +127,7 @@ noncomputable def g3AlgPt (lmY1 : Bool) (cSub : SI) (a : Nat)
     | 1 => (dc w0 cSub .zero y0 lmY1, dc w2 .zero .zero y2 true)
     | _ => (dc w0 cSub .zero y0 lmY1, dc w1 .zero .zero y1 true)
   let dcR := siSubK (siMul56K c0 ya) (siMul56K wa g3Sqrt2)
-  let t1 := siMul56K (siMul56K ya dDa) g3C1_12
+  let t1 := siMul56K (siMul56K ya dDa) g3C1At12
   let t2 := siMul56K (siDblK g3Sqrt2) (siMul56K (siMul56K dcR (siSubK (siAddK xb xc) xa)) i8a)
   let fB := siMul56K (siMul56K dcb yb) (siMul56K xc (siSubK (siAddK xa xb) xc))
   let fC := siMul56K (siMul56K dcc yc) (siMul56K xb (siSubK (siAddK xa xc) xb))
@@ -158,7 +158,7 @@ noncomputable def g3AlgG1 (lmY1 : Bool) (cSub : SI) (a : Nat)
     | 1 => (dc w0 cSub .zero Y0 lmY1, dc w2 .zero .zero Y2 true)
     | _ => (dc w0 cSub .zero Y0 lmY1, dc w1 .zero .zero Y1 true)
   let dcR := g1Sub (g1Mul c0 ya) (g1MulK wa g3Sqrt2)
-  let t1 := g1MulK (g1Mul ya dDa) g3C1_12
+  let t1 := g1MulK (g1Mul ya dDa) g3C1At12
   let t2 := g1MulK (g1Mul (g1Mul dcR (g1Sub (g1Add xb xc) xa)) i8a) (siDblK g3Sqrt2)
   let fB := g1Mul (g1Mul dcb yb) (g1Mul xc (g1Sub (g1Add xa xb) xc))
   let fC := g1Mul (g1Mul dcc yc) (g1Mul xb (g1Sub (g1Add xa xc) xb))
@@ -238,7 +238,7 @@ noncomputable def evalGamma3fAJ (lmY1 : Bool) (cSubDih cC : QR) (sq : List QR) (
              else siSubK (siNegK a4Mm1Pi) cSub
   let w1m := siNegK (siAddK aGchi0 (siMul56K y1 aGchi1))
   let w2m := siNegK (siAddK aGchi0 (siMul56K y2 aGchi1))
-  let val := siAddK (siAddK (siAddK (siMul56K sD g3C1_12) g3C6Mm1)
+  let val := siAddK (siAddK (siAddK (siMul56K sD g3C1At12) g3C6Mm1)
                             (siMul56K (siAddK (siAddK d0 d1) d2) (siNegK g3C2Mm1Pi)))
                     (siAddK (siAddK (siAddK (siMul56K d3 w0m) (siMul56K d4 w1m)) (siMul56K d5 w2m)) cc)
   -- Gradient `(g0, g1, g2)` (0 `atan`s in `alg`, reuses `d3, d4, d5`!):

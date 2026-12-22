@@ -23,8 +23,8 @@ namespace Kepler.Nli.LpCompact.CloseW1
 open OxI
 open Kepler.Text
 open Kepler.Nli.Kc
-open Kepler.Assembly (lpIneqStatement_051 lpIneqStatement_117 lpIneqStatement_059
-  lpIneqStatement_116 lpIneqStatement_107 lpIneqStatement_097 lpIneqStatement_069)
+open Kepler.Assembly (lpIneqStatement051 lpIneqStatement117 lpIneqStatement059
+  lpIneqStatement116 lpIneqStatement107 lpIneqStatement097 lpIneqStatement069)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact
@@ -38,7 +38,7 @@ open scoped BigOperators Topology
 
 /-! ## 6. `nliLp_8082208587` (`lpIneqStatement_069`) -/
 
-theorem lpW1_8082208587 : lpIneqStatement_069 := by
+theorem lpW1_8082208587 : lpIneqStatement069 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have hf1 : (2.0 : ℝ) = 2 := (by norm_num); have hf2 : (2.52 : ℝ) = 63 / 25 := (by norm_num); have
     hf3 : (0.2759 : ℝ) = 2759 / 10000 := by norm_num
@@ -61,12 +61,12 @@ theorem lpW1_8082208587 : lpIneqStatement_069 := by
           b3.1]))
         (fun q hq => by
           have hp := checkLpTreeExt_1_sound (.cleanDeriv 0 false ⟨0, 0⟩) _ none
-            box_nliLp_8082208587_s1_clean_y4
-            (specExt_cleanDeriv 0 false ⟨0, 0⟩ _) [(1, 2)] tree_nliLp_8082208587_s1_clean_y4
+            boxNliLp8082208587S1CleanY4
+            (specExt_cleanDeriv 0 false ⟨0, 0⟩ _) [(1, 2)] treeNliLp8082208587S1CleanY4
               cert_nliLp_8082208587_s1_clean_y4
             (vec6 y1 a2 a3 q a5 a6) (fun i => by
               fin_cases i <;>
-                (dsimp [box_nliLp_8082208587_s1_clean_y4, tBox, vec6]
+                (dsimp [boxNliLp8082208587S1CleanY4, tBox, vec6]
                  simp only [qrToQ_def]
                  norm_num
                  first
@@ -99,12 +99,12 @@ theorem lpW1_8082208587 : lpIneqStatement_069 := by
           b3.1]))
         (fun q hq => by
           have hp := checkLpTreeExt_1_sound (.cleanDeriv 1 false ⟨0, 0⟩) _ none
-            box_nliLp_8082208587_s2_clean_y5
-            (specExt_cleanDeriv 1 false ⟨0, 0⟩ _) [] tree_nliLp_8082208587_s2_clean_y5
+            boxNliLp8082208587S2CleanY5
+            (specExt_cleanDeriv 1 false ⟨0, 0⟩ _) [] treeNliLp8082208587S2CleanY5
               cert_nliLp_8082208587_s2_clean_y5
             (vec6 y1 a2 a3 2 q a6) (fun i => by
               fin_cases i <;>
-                (dsimp [box_nliLp_8082208587_s2_clean_y5, tBox, vec6]
+                (dsimp [boxNliLp8082208587S2CleanY5, tBox, vec6]
                  simp only [qrToQ_def]
                  norm_num
                  first
@@ -121,13 +121,13 @@ theorem lpW1_8082208587 : lpIneqStatement_069 := by
     linarith
   have hs3 : taum y1 2 2 2 (63 / 25) (63 / 25) ≤ taum y1 y2 y3 2 (63 / 25) (63 / 25) := by
     have hev := checkLpTreeExt_1_sound (.dirtyDeriv 1 false ⟨0, 0⟩) _ none
-      box_nliLp_8082208587_s3_dirty_y2
+      boxNliLp8082208587S3DirtyY2
       (specExt_dirtyDeriv 1 false ⟨0, 0⟩ _ fun x hx => by
         have h0 := hx 0; have h1' := hx 1; have h2' := hx 2
-        dsimp [box_nliLp_8082208587_s3_dirty_y2, tBox, vec6] at h0 h1' h2'
+        dsimp [boxNliLp8082208587S3DirtyY2, tBox, vec6] at h0 h1' h2'
         simp only [qrToQ_def] at h0 h1' h2'; norm_num at h0 h1' h2'; exact ⟨by linarith, by
           linarith, by linarith⟩)
-      [] tree_nliLp_8082208587_s3_dirty_y2 cert_nliLp_8082208587_s3_dirty_y2
+      [] treeNliLp8082208587S3DirtyY2 cert_nliLp_8082208587_s3_dirty_y2
     have hstep : ∀ a2 a3, (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) → taum y1 2 a3 2 (63 /
       25) (63 / 25) ≤ taum y1 a2 a3 2 (63 / 25) (63 / 25) := fun a2 a3 b2 b3 => by
       simpa [taumCombo] using tc_mono_y2 0 y1 2 a2 a3 2 (63 / 25) (63 / 25) (by linarith) (by
@@ -140,7 +140,7 @@ theorem lpW1_8082208587 : lpIneqStatement_069 := by
           [hq.1, hy1.1]) (by linarith [hq.2, b2.2, hy1.1]) (by linarith [hq.1, hy1.2]))
         (fun q hq => by
           have hp := hev (vec6 y1 q a3 2 (63 / 25) (63 / 25)) (fun i => by
-            fin_cases i <;> dsimp [box_nliLp_8082208587_s3_dirty_y2, tBox, vec6] <;>
+            fin_cases i <;> dsimp [boxNliLp8082208587S3DirtyY2, tBox, vec6] <;>
               simp only [qrToQ_def] <;> norm_num <;>
               first
               | done
@@ -158,14 +158,14 @@ theorem lpW1_8082208587 : lpIneqStatement_069 := by
       (fun x hx i => by
         have hi := hx i
         fin_cases i <;>
-          (dsimp [box_nliLp_8082208587_s4_euler_1d, tBox, vec6] at hi ⊢
+          (dsimp [boxNliLp8082208587S4Euler1d, tBox, vec6] at hi ⊢
            simp only [qrToQ_def] at hi ⊢
            norm_num at hi
            exact ⟨by linarith [hi.1], by linarith [hi.2]⟩))
       cert_nliLp_8082208587_s4_euler_1d (x := vec6 y1 2 2 2 (63 / 25) (63 / 25))
       (fun i => by
         fin_cases i <;>
-          (dsimp [box_nliLp_8082208587_s4_euler_1d, tBox, vec6]
+          (dsimp [boxNliLp8082208587S4Euler1d, tBox, vec6]
            simp only [qrToQ_def]
            norm_num
            first | done | exact hy1))

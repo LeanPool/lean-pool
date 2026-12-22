@@ -31,7 +31,7 @@ theorem nat_shiftRight_eq (a b : Nat) : Nat.shiftRight a b = a / 2 ^ b :=
 theorem nat_lor_assoc (a b c : Nat) : Nat.lor (Nat.lor a b) c = Nat.lor a (Nat.lor b c) :=
   Nat.or_assoc a b c
 
-theorem pow2_16_eq_shift (n : Nat) : pow2_16 n = Nat.shiftLeft 1 n := by
+theorem pow2_16_eq_shift (n : Nat) : vertexMaskBit n = Nat.shiftLeft 1 n := by
   rw [nat_shiftLeft_eq, Nat.one_mul]
   match n with
   | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 => rfl
@@ -53,8 +53,8 @@ theorem pow16v_eq_shift (n : Nat) : pow16v n = Nat.shiftLeft 1 (Nat.mul 16 n) :=
   split <;> rfl
 
 theorem pow2_256_eq_shift (u v : Nat) :
-    pow2_256 u v = Nat.shiftLeft 1 (Nat.add (Nat.mul 16 u) v) := by
-  unfold pow2_256
+    adjacencyPairBit u v = Nat.shiftLeft 1 (Nat.add (Nat.mul 16 u) v) := by
+  unfold adjacencyPairBit
   rw [nat_shiftLeft_eq, Nat.one_mul]
   rfl
 

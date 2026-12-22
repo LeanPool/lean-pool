@@ -36,7 +36,7 @@ open Kepler.Graphs (fgraph)
 open Kepler.Text.LP.DenseCore
 
 open Kepler.Text.LP.DenseCore.Fleet.M25B00 in
-private theorem soundBatch00 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem soundBatch00 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (L : fgraph ℕ) (hL : L ∈ graphs)
     (hL' : GoodList L) (hnodes : GoodListNodesTl L hL') :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
@@ -47,74 +47,74 @@ private theorem soundBatch00 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_21943083135 ok_M25_21943083135
+      certM25At21943083135 ok_M25_21943083135
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_79927135476 ok_M25_79927135476
+      certM25At79927135476 ok_M25_79927135476
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_241602698874 ok_M25_241602698874
+      certM25At241602698874 ok_M25_241602698874
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_92991475035 ok_M25_92991475035
+      certM25At92991475035 ok_M25_92991475035
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_223930428697 ok_M25_223930428697
+      certM25At223930428697 ok_M25_223930428697
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_247295606871 ok_M25_247295606871
+      certM25At247295606871 ok_M25_247295606871
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_234511714565 ok_M25_234511714565
+      certM25At234511714565 ok_M25_234511714565
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_222443277122 ok_M25_222443277122
+      certM25At222443277122 ok_M25_222443277122
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_74389574015 ok_M25_74389574015
+      certM25At74389574015 ok_M25_74389574015
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_77163246273 ok_M25_77163246273
+      certM25At77163246273 ok_M25_77163246273
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_62728797023 ok_M25_62728797023
+      certM25At62728797023 ok_M25_62728797023
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_29383777015 ok_M25_29383777015
+      certM25At29383777015 ok_M25_29383777015
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_17829919176 ok_M25_17829919176
+      certM25At17829919176 ok_M25_17829919176
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_111586841555 ok_M25_111586841555
+      certM25At111586841555 ok_M25_111586841555
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_105156525934 ok_M25_105156525934
+      certM25At105156525934 ok_M25_105156525934
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_108947910402 ok_M25_108947910402
+      certM25At108947910402 ok_M25_108947910402
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_146445562730 ok_M25_146445562730
+      certM25At146445562730 ok_M25_146445562730
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_251818921426 ok_M25_251818921426
+      certM25At251818921426 ok_M25_251818921426
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_152319053093 ok_M25_152319053093
+      certM25At152319053093 ok_M25_152319053093
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_92865666145 ok_M25_92865666145
+      certM25At92865666145 ok_M25_92865666145
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_180896555538 ok_M25_180896555538
+      certM25At180896555538 ok_M25_180896555538
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_145411049077 ok_M25_145411049077
+      certM25At145411049077 ok_M25_145411049077
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_39599353438 ok_M25_39599353438
+      certM25At39599353438 ok_M25_39599353438
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_53589559927 ok_M25_53589559927
+      certM25At53589559927 ok_M25_53589559927
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_90297313372 ok_M25_90297313372
+      certM25At90297313372 ok_M25_90297313372
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_142655941184 ok_M25_142655941184
+      certM25At142655941184 ok_M25_142655941184
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_85480334995 ok_M25_85480334995
+      certM25At85480334995 ok_M25_85480334995
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_120808430889 ok_M25_120808430889
+      certM25At120808430889 ok_M25_120808430889
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_151513077997 ok_M25_151513077997
+      certM25At151513077997 ok_M25_151513077997
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_212518403727 ok_M25_212518403727
+      certM25At212518403727 ok_M25_212518403727
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_67080561369 ok_M25_67080561369
+      certM25At67080561369 ok_M25_67080561369
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_10477128631 ok_M25_10477128631
+      certM25At10477128631 ok_M25_10477128631
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_249851725458 ok_M25_249851725458
+      certM25At249851725458 ok_M25_249851725458
 
 open Kepler.Text.LP.DenseCore.Fleet.M25B01 in
-private theorem soundBatch01 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem soundBatch01 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (L : fgraph ℕ) (hL : L ∈ graphs)
     (hL' : GoodList L) (hnodes : GoodListNodesTl L hL') :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
@@ -125,74 +125,74 @@ private theorem soundBatch01 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_100872450991 ok_M25_100872450991
+      certM25At100872450991 ok_M25_100872450991
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_44420845129 ok_M25_44420845129
+      certM25At44420845129 ok_M25_44420845129
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_232587358497 ok_M25_232587358497
+      certM25At232587358497 ok_M25_232587358497
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_167303348603 ok_M25_167303348603
+      certM25At167303348603 ok_M25_167303348603
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_245046698600 ok_M25_245046698600
+      certM25At245046698600 ok_M25_245046698600
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_214859643337 ok_M25_214859643337
+      certM25At214859643337 ok_M25_214859643337
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_36621172094 ok_M25_36621172094
+      certM25At36621172094 ok_M25_36621172094
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_51378360149 ok_M25_51378360149
+      certM25At51378360149 ok_M25_51378360149
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_57874684911 ok_M25_57874684911
+      certM25At57874684911 ok_M25_57874684911
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_62672478742 ok_M25_62672478742
+      certM25At62672478742 ok_M25_62672478742
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_238019115164 ok_M25_238019115164
+      certM25At238019115164 ok_M25_238019115164
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_94647732523 ok_M25_94647732523
+      certM25At94647732523 ok_M25_94647732523
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_233072019024 ok_M25_233072019024
+      certM25At233072019024 ok_M25_233072019024
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_197221015797 ok_M25_197221015797
+      certM25At197221015797 ok_M25_197221015797
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_178295012702 ok_M25_178295012702
+      certM25At178295012702 ok_M25_178295012702
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_213347386471 ok_M25_213347386471
+      certM25At213347386471 ok_M25_213347386471
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_86369567240 ok_M25_86369567240
+      certM25At86369567240 ok_M25_86369567240
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_181537581203 ok_M25_181537581203
+      certM25At181537581203 ok_M25_181537581203
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_199733572812 ok_M25_199733572812
+      certM25At199733572812 ok_M25_199733572812
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_46026013883 ok_M25_46026013883
+      certM25At46026013883 ok_M25_46026013883
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_229367313231 ok_M25_229367313231
+      certM25At229367313231 ok_M25_229367313231
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_68285849590 ok_M25_68285849590
+      certM25At68285849590 ok_M25_68285849590
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_201558987883 ok_M25_201558987883
+      certM25At201558987883 ok_M25_201558987883
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_234875406416 ok_M25_234875406416
+      certM25At234875406416 ok_M25_234875406416
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_95653008789 ok_M25_95653008789
+      certM25At95653008789 ok_M25_95653008789
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_235206442572 ok_M25_235206442572
+      certM25At235206442572 ok_M25_235206442572
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_69982909226 ok_M25_69982909226
+      certM25At69982909226 ok_M25_69982909226
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_14335870163 ok_M25_14335870163
+      certM25At14335870163 ok_M25_14335870163
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_100536039457 ok_M25_100536039457
+      certM25At100536039457 ok_M25_100536039457
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_34082929980 ok_M25_34082929980
+      certM25At34082929980 ok_M25_34082929980
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_82871836190 ok_M25_82871836190
+      certM25At82871836190 ok_M25_82871836190
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_148654087307 ok_M25_148654087307
+      certM25At148654087307 ok_M25_148654087307
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_11791965047 ok_M25_11791965047
+      certM25At11791965047 ok_M25_11791965047
 
 open Kepler.Text.LP.DenseCore.Fleet.M25B02 in
-private theorem soundBatch02 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem soundBatch02 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (L : fgraph ℕ) (hL : L ∈ graphs)
     (hL' : GoodList L) (hnodes : GoodListNodesTl L hL') :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
@@ -203,78 +203,78 @@ private theorem soundBatch02 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_159869415516 ok_M25_159869415516
+      certM25At159869415516 ok_M25_159869415516
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_32794566830 ok_M25_32794566830
+      certM25At32794566830 ok_M25_32794566830
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_215182233720 ok_M25_215182233720
+      certM25At215182233720 ok_M25_215182233720
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_249744728362 ok_M25_249744728362
+      certM25At249744728362 ok_M25_249744728362
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_114241299799 ok_M25_114241299799
+      certM25At114241299799 ok_M25_114241299799
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_218943750503 ok_M25_218943750503
+      certM25At218943750503 ok_M25_218943750503
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_138200609784 ok_M25_138200609784
+      certM25At138200609784 ok_M25_138200609784
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_57080496645 ok_M25_57080496645
+      certM25At57080496645 ok_M25_57080496645
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_167828282169 ok_M25_167828282169
+      certM25At167828282169 ok_M25_167828282169
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_84689232090 ok_M25_84689232090
+      certM25At84689232090 ok_M25_84689232090
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_10356760764 ok_M25_10356760764
+      certM25At10356760764 ok_M25_10356760764
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_199640295300 ok_M25_199640295300
+      certM25At199640295300 ok_M25_199640295300
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_247130363001 ok_M25_247130363001
+      certM25At247130363001 ok_M25_247130363001
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_220796296707 ok_M25_220796296707
+      certM25At220796296707 ok_M25_220796296707
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_32345090522 ok_M25_32345090522
+      certM25At32345090522 ok_M25_32345090522
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_213523389128 ok_M25_213523389128
+      certM25At213523389128 ok_M25_213523389128
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_119559217589 ok_M25_119559217589
+      certM25At119559217589 ok_M25_119559217589
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_203083441532 ok_M25_203083441532
+      certM25At203083441532 ok_M25_203083441532
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_151900278591 ok_M25_151900278591
+      certM25At151900278591 ok_M25_151900278591
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_153414258587 ok_M25_153414258587
+      certM25At153414258587 ok_M25_153414258587
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_206180970700 ok_M25_206180970700
+      certM25At206180970700 ok_M25_206180970700
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_155697230122 ok_M25_155697230122
+      certM25At155697230122 ok_M25_155697230122
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_163902294554 ok_M25_163902294554
+      certM25At163902294554 ok_M25_163902294554
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_155838748228 ok_M25_155838748228
+      certM25At155838748228 ok_M25_155838748228
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_45659588418 ok_M25_45659588418
+      certM25At45659588418 ok_M25_45659588418
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_189718207466 ok_M25_189718207466
+      certM25At189718207466 ok_M25_189718207466
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_39102870782 ok_M25_39102870782
+      certM25At39102870782 ok_M25_39102870782
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_73142613316 ok_M25_73142613316
+      certM25At73142613316 ok_M25_73142613316
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_2457515115 ok_M25_2457515115
+      certM25At2457515115 ok_M25_2457515115
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_143863701704 ok_M25_143863701704
+      certM25At143863701704 ok_M25_143863701704
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_129674608883 ok_M25_129674608883
+      certM25At129674608883 ok_M25_129674608883
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_34469525277 ok_M25_34469525277
+      certM25At34469525277 ok_M25_34469525277
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_205120383991 ok_M25_205120383991
+      certM25At205120383991 ok_M25_205120383991
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_99094226829 ok_M25_99094226829
+      certM25At99094226829 ok_M25_99094226829
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_208444469082 ok_M25_208444469082
+      certM25At208444469082 ok_M25_208444469082
 
 open Kepler.Text.LP.DenseCore.Fleet.M25B03 in
-private theorem soundBatch03 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem soundBatch03 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (L : fgraph ℕ) (hL : L ∈ graphs)
     (hL' : GoodList L) (hnodes : GoodListNodesTl L hL') :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
@@ -285,78 +285,78 @@ private theorem soundBatch03 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_107159450824 ok_M25_107159450824
+      certM25At107159450824 ok_M25_107159450824
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_21241242399 ok_M25_21241242399
+      certM25At21241242399 ok_M25_21241242399
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_93267179362 ok_M25_93267179362
+      certM25At93267179362 ok_M25_93267179362
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_189365423706 ok_M25_189365423706
+      certM25At189365423706 ok_M25_189365423706
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_34552395227 ok_M25_34552395227
+      certM25At34552395227 ok_M25_34552395227
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_177867469382 ok_M25_177867469382
+      certM25At177867469382 ok_M25_177867469382
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_247802476816 ok_M25_247802476816
+      certM25At247802476816 ok_M25_247802476816
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_87864610237 ok_M25_87864610237
+      certM25At87864610237 ok_M25_87864610237
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_31118340219 ok_M25_31118340219
+      certM25At31118340219 ok_M25_31118340219
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_15293900842 ok_M25_15293900842
+      certM25At15293900842 ok_M25_15293900842
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_43458636485 ok_M25_43458636485
+      certM25At43458636485 ok_M25_43458636485
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_125634241970 ok_M25_125634241970
+      certM25At125634241970 ok_M25_125634241970
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_165331052876 ok_M25_165331052876
+      certM25At165331052876 ok_M25_165331052876
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_66514811350 ok_M25_66514811350
+      certM25At66514811350 ok_M25_66514811350
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_51222125776 ok_M25_51222125776
+      certM25At51222125776 ok_M25_51222125776
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_29635262505 ok_M25_29635262505
+      certM25At29635262505 ok_M25_29635262505
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_128654189196 ok_M25_128654189196
+      certM25At128654189196 ok_M25_128654189196
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_215237018681 ok_M25_215237018681
+      certM25At215237018681 ok_M25_215237018681
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_10327436083 ok_M25_10327436083
+      certM25At10327436083 ok_M25_10327436083
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_204869251998 ok_M25_204869251998
+      certM25At204869251998 ok_M25_204869251998
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_159707215674 ok_M25_159707215674
+      certM25At159707215674 ok_M25_159707215674
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_242652038506 ok_M25_242652038506
+      certM25At242652038506 ok_M25_242652038506
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_33133237057 ok_M25_33133237057
+      certM25At33133237057 ok_M25_33133237057
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_113586916220 ok_M25_113586916220
+      certM25At113586916220 ok_M25_113586916220
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_89689083992 ok_M25_89689083992
+      certM25At89689083992 ok_M25_89689083992
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_229186714352 ok_M25_229186714352
+      certM25At229186714352 ok_M25_229186714352
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_150834109178 ok_M25_150834109178
+      certM25At150834109178 ok_M25_150834109178
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_176438347451 ok_M25_176438347451
+      certM25At176438347451 ok_M25_176438347451
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_113535394513 ok_M25_113535394513
+      certM25At113535394513 ok_M25_113535394513
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_65887846355 ok_M25_65887846355
+      certM25At65887846355 ok_M25_65887846355
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_125288625342 ok_M25_125288625342
+      certM25At125288625342 ok_M25_125288625342
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_182459094914 ok_M25_182459094914
+      certM25At182459094914 ok_M25_182459094914
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_221642761094 ok_M25_221642761094
+      certM25At221642761094 ok_M25_221642761094
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_85185357759 ok_M25_85185357759
+      certM25At85185357759 ok_M25_85185357759
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_61113718086 ok_M25_61113718086
+      certM25At61113718086 ok_M25_61113718086
 
 open Kepler.Text.LP.DenseCore.Fleet.M25B04 in
-private theorem soundBatch04 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem soundBatch04 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (L : fgraph ℕ) (hL : L ∈ graphs)
     (hL' : GoodList L) (hnodes : GoodListNodesTl L hL') :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
@@ -366,66 +366,66 @@ private theorem soundBatch04 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
     | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_43203292310 ok_M25_43203292310
+      certM25At43203292310 ok_M25_43203292310
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_187762845014 ok_M25_187762845014
+      certM25At187762845014 ok_M25_187762845014
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_164769867395 ok_M25_164769867395
+      certM25At164769867395 ok_M25_164769867395
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_152735971380 ok_M25_152735971380
+      certM25At152735971380 ok_M25_152735971380
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_12055501106 ok_M25_12055501106
+      certM25At12055501106 ok_M25_12055501106
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_240612114340 ok_M25_240612114340
+      certM25At240612114340 ok_M25_240612114340
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_67870640924 ok_M25_67870640924
+      certM25At67870640924 ok_M25_67870640924
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_213340346296 ok_M25_213340346296
+      certM25At213340346296 ok_M25_213340346296
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_20942233668 ok_M25_20942233668
+      certM25At20942233668 ok_M25_20942233668
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_208474118447 ok_M25_208474118447
+      certM25At208474118447 ok_M25_208474118447
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_131926538004 ok_M25_131926538004
+      certM25At131926538004 ok_M25_131926538004
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_212497062222 ok_M25_212497062222
+      certM25At212497062222 ok_M25_212497062222
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_16606835581 ok_M25_16606835581
+      certM25At16606835581 ok_M25_16606835581
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_44311028148 ok_M25_44311028148
+      certM25At44311028148 ok_M25_44311028148
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_205031032033 ok_M25_205031032033
+      certM25At205031032033 ok_M25_205031032033
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_162594631030 ok_M25_162594631030
+      certM25At162594631030 ok_M25_162594631030
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_63780392795 ok_M25_63780392795
+      certM25At63780392795 ok_M25_63780392795
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_85838002161 ok_M25_85838002161
+      certM25At85838002161 ok_M25_85838002161
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_20525292626 ok_M25_20525292626
+      certM25At20525292626 ok_M25_20525292626
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_225385567504 ok_M25_225385567504
+      certM25At225385567504 ok_M25_225385567504
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_157797184794 ok_M25_157797184794
+      certM25At157797184794 ok_M25_157797184794
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_211931583471 ok_M25_211931583471
+      certM25At211931583471 ok_M25_211931583471
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_150534658862 ok_M25_150534658862
+      certM25At150534658862 ok_M25_150534658862
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_157114107233 ok_M25_157114107233
+      certM25At157114107233 ok_M25_157114107233
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_30389300048 ok_M25_30389300048
+      certM25At30389300048 ok_M25_30389300048
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_248989633715 ok_M25_248989633715
+      certM25At248989633715 ok_M25_248989633715
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_227049081516 ok_M25_227049081516
+      certM25At227049081516 ok_M25_227049081516
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_103049949196 ok_M25_103049949196
+      certM25At103049949196 ok_M25_103049949196
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_17584252653 ok_M25_17584252653
+      certM25At17584252653 ok_M25_17584252653
 
 open Kepler.Text.LP.DenseCore.Fleet.M25B05 in
-private theorem soundBatch05 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem soundBatch05 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (L : fgraph ℕ) (hL : L ∈ graphs)
     (hL' : GoodList L) (hnodes : GoodListNodesTl L hL') :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
@@ -436,106 +436,106 @@ private theorem soundBatch05 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_201829675557 ok_M25_201829675557
+      certM25At201829675557 ok_M25_201829675557
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_64553506434 ok_M25_64553506434
+      certM25At64553506434 ok_M25_64553506434
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_143898391447 ok_M25_143898391447
+      certM25At143898391447 ok_M25_143898391447
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_2757485004 ok_M25_2757485004
+      certM25At2757485004 ok_M25_2757485004
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_24522692989 ok_M25_24522692989
+      certM25At24522692989 ok_M25_24522692989
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_206983657748 ok_M25_206983657748
+      certM25At206983657748 ok_M25_206983657748
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_91185198256 ok_M25_91185198256
+      certM25At91185198256 ok_M25_91185198256
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_107096839627 ok_M25_107096839627
+      certM25At107096839627 ok_M25_107096839627
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_108156489459 ok_M25_108156489459
+      certM25At108156489459 ok_M25_108156489459
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_81829394513 ok_M25_81829394513
+      certM25At81829394513 ok_M25_81829394513
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_26407840449 ok_M25_26407840449
+      certM25At26407840449 ok_M25_26407840449
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_59408556784 ok_M25_59408556784
+      certM25At59408556784 ok_M25_59408556784
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_11799365755 ok_M25_11799365755
+      certM25At11799365755 ok_M25_11799365755
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_75583744203 ok_M25_75583744203
+      certM25At75583744203 ok_M25_75583744203
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_48166165766 ok_M25_48166165766
+      certM25At48166165766 ok_M25_48166165766
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_102273823769 ok_M25_102273823769
+      certM25At102273823769 ok_M25_102273823769
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_74135224952 ok_M25_74135224952
+      certM25At74135224952 ok_M25_74135224952
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_169975399370 ok_M25_169975399370
+      certM25At169975399370 ok_M25_169975399370
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_162326456513 ok_M25_162326456513
+      certM25At162326456513 ok_M25_162326456513
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_245621749109 ok_M25_245621749109
+      certM25At245621749109 ok_M25_245621749109
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_16986736888 ok_M25_16986736888
+      certM25At16986736888 ok_M25_16986736888
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_171328238335 ok_M25_171328238335
+      certM25At171328238335 ok_M25_171328238335
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_158495418174 ok_M25_158495418174
+      certM25At158495418174 ok_M25_158495418174
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_47656451975 ok_M25_47656451975
+      certM25At47656451975 ok_M25_47656451975
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_118374966151 ok_M25_118374966151
+      certM25At118374966151 ok_M25_118374966151
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_141508359990 ok_M25_141508359990
+      certM25At141508359990 ok_M25_141508359990
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_59534542075 ok_M25_59534542075
+      certM25At59534542075 ok_M25_59534542075
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_126416502686 ok_M25_126416502686
+      certM25At126416502686 ok_M25_126416502686
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_43294392725 ok_M25_43294392725
+      certM25At43294392725 ok_M25_43294392725
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_5877308286 ok_M25_5877308286
+      certM25At5877308286 ok_M25_5877308286
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_77253061528 ok_M25_77253061528
+      certM25At77253061528 ok_M25_77253061528
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_135058926737 ok_M25_135058926737
+      certM25At135058926737 ok_M25_135058926737
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_105582821738 ok_M25_105582821738
+      certM25At105582821738 ok_M25_105582821738
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_71594162946 ok_M25_71594162946
+      certM25At71594162946 ok_M25_71594162946
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_58211170094 ok_M25_58211170094
+      certM25At58211170094 ok_M25_58211170094
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_71524073242 ok_M25_71524073242
+      certM25At71524073242 ok_M25_71524073242
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_76214963351 ok_M25_76214963351
+      certM25At76214963351 ok_M25_76214963351
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_185374424990 ok_M25_185374424990
+      certM25At185374424990 ok_M25_185374424990
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_175918863322 ok_M25_175918863322
+      certM25At175918863322 ok_M25_175918863322
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_100414090850 ok_M25_100414090850
+      certM25At100414090850 ok_M25_100414090850
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_142637803518 ok_M25_142637803518
+      certM25At142637803518 ok_M25_142637803518
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_163349701747 ok_M25_163349701747
+      certM25At163349701747 ok_M25_163349701747
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_113712638052 ok_M25_113712638052
+      certM25At113712638052 ok_M25_113712638052
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_32035687009 ok_M25_32035687009
+      certM25At32035687009 ok_M25_32035687009
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_15608692641 ok_M25_15608692641
+      certM25At15608692641 ok_M25_15608692641
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_120890775388 ok_M25_120890775388
+      certM25At120890775388 ok_M25_120890775388
   · exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
-      cert_M25_98304487583 ok_M25_98304487583
+      certM25At98304487583 ok_M25_98304487583
 
-theorem sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
-    (L : fgraph ℕ) (hL : L ∈ Kepler.Text.LP.DenseCore.Fleet.S7Partition.wM25_00)
+theorem sound (hlpineq : LpIneqs) (hmain : lpMainEstimate)
+    (L : fgraph ℕ) (hL : L ∈ Kepler.Text.LP.DenseCore.Fleet.S7Partition.wM25At00)
     (hL' : GoodList L) (hnodes : GoodListNodesTl L hL') :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
       Kepler.Assembly.FanHypermapIsoList V hfan L → ¬Kepler.Assembly.Contravening V := by
-  unfold Kepler.Text.LP.DenseCore.Fleet.S7Partition.wM25_00 at hL
+  unfold Kepler.Text.LP.DenseCore.Fleet.S7Partition.wM25At00 at hL
   simp only [List.mem_append, or_assoc] at hL
   rcases hL with h0 | h1 | h2 | h3 | h4 | h5
   · exact soundBatch00 hlpineq hmain L h0 hL' hnodes

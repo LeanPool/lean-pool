@@ -24,33 +24,33 @@ open Kepler.Nli.LpCompact.Fermat5D
 
 /-- Exact rational parameter for certificate replay for upstream entry
 `cLin_R3_8248_uy2_5d_252`. -/
-noncomputable def cLin_R3_8248_uy2_5d_252 : QR := ⟨(-53 : Int), 199⟩
+noncomputable def cLinR3At8248Uy2At5d252 : QR := ⟨(-53 : Int), 199⟩
 /-- Coordinate pairs whose ordering is required by the certificate for upstream entry
 `sym_R3_8248_uy2_5d_252`. -/
-noncomputable def sym_R3_8248_uy2_5d_252 : List (Fin 6 × Fin 6) := []
+noncomputable def symR3At8248Uy2At5d252 : List (Fin 6 × Fin 6) := []
 /-- Six-coordinate rational domain for upstream entry `box_R3_8248_uy2_5d_252`. -/
-noncomputable def box_R3_8248_uy2_5d_252 : CBox6 :=
+noncomputable def boxR3At8248Uy2At5d252 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 :
     Int), 24⟩⟩
 
 /-- Six-coordinate rational domain for upstream entry `bu_8248_uy2_5d_252_0`. -/
-noncomputable def bu_8248_uy2_5d_252_0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bu8248Uy2At5d252At0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `tu_8248_uy2_5d_252_0`. -/
-noncomputable def tu_8248_uy2_5d_252_0 : FermatTree :=
-  .bisect 4 ⟨(56 : Int), 24⟩ tree_R3_8248_uy2_5d_252_S0 tree_R3_8248_uy2_5d_252_S1
-private theorem cu_8248_uy2_5d_252_0 : checkFermat5DTree 2 1 cLin_R3_8248_uy2_5d_252
-    sym_R3_8248_uy2_5d_252 bu_8248_uy2_5d_252_0 tu_8248_uy2_5d_252_0 = true :=
+noncomputable def tu8248Uy2At5d252At0 : FermatTree :=
+  .bisect 4 ⟨(56 : Int), 24⟩ treeR3At8248Uy2At5d252S0 treeR3At8248Uy2At5d252S1
+private theorem cu_8248_uy2_5d_252_0 : checkFermat5DTree 2 1 cLinR3At8248Uy2At5d252
+    symR3At8248Uy2At5d252 bu8248Uy2At5d252At0 tu8248Uy2At5d252At0 = true :=
 
-  checkFermat5DTree_bisect_eq box_R3_8248_uy2_5d_252_S0 box_R3_8248_uy2_5d_252_S1 (by decide +kernel) cert_R3_8248_uy2_5d_252_S0 cert_R3_8248_uy2_5d_252_S1
+  checkFermat5DTree_bisect_eq boxR3At8248Uy2At5d252S0 boxR3At8248Uy2At5d252S1 (by decide +kernel) cert_R3_8248_uy2_5d_252_S0 cert_R3_8248_uy2_5d_252_S1
 
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `tree_R3_8248_uy2_5d_252`. -/
-noncomputable def tree_R3_8248_uy2_5d_252 : FermatTree := tu_8248_uy2_5d_252_0
+noncomputable def treeR3At8248Uy2At5d252 : FermatTree := tu8248Uy2At5d252At0
 -- Umbrella stitching 2 sub-shards (77 leaves total, <= 70L/file).
-theorem cert_R3_8248_uy2_5d_252 : checkFermat5DTree 2 1 cLin_R3_8248_uy2_5d_252
-    sym_R3_8248_uy2_5d_252 box_R3_8248_uy2_5d_252 tree_R3_8248_uy2_5d_252 = true :=
+theorem cert_R3_8248_uy2_5d_252 : checkFermat5DTree 2 1 cLinR3At8248Uy2At5d252
+    symR3At8248Uy2At5d252 boxR3At8248Uy2At5d252 treeR3At8248Uy2At5d252 = true :=
 
   cu_8248_uy2_5d_252_0
 

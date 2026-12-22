@@ -74,8 +74,8 @@ private theorem p25rpi_wtcount6_core (B : Set (Set V3)) (u0 u1 : V3) (f : ℕ �
 
 theorem critical_weight_wtcount6_y (V : Set V3) (u0 u1 w0 : V3) (n : ℕ)
     (f : ℕ → V3) (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n)
-    (h4 : cc_4 V u0 u1 f i) (_hcey : criticalEdgeY (dist u0 u1)) :
+    (hr : leafRank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n)
+    (h4 : cc4 V u0 u1 f i) (_hcey : criticalEdgeY (dist u0 u1)) :
     criticalWeight V (ccCell V [u0, u1, f i]) =
       1 / (wtcount6Y (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
         (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i))) := by
@@ -117,16 +117,16 @@ theorem critical_weight_wtcount6_y (V : Set V3) (u0 u1 w0 : V3) (n : ℕ)
 
 theorem c_4_azim_mcell_dih_y (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i : ℕ) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
     (_hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (_hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f)
-    (h4 : cc_4 V u0 u1 f i) :
-    azim_mcell V f u0 u1 i =
+    (_hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f)
+    (h4 : cc4 V u0 u1 f i) :
+    azimMcell V f u0 u1 i =
       dihY (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
         (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i)) := by
   obtain ⟨-, -, -, -, hwsub, hcc4, hcolA, hcolB, -, -, hnull, hbar4⟩ :=
     CC_4_PROPS V u0 u1 w0 n f i hp hs hr hnc hn h4
-  have hreu : azim_mcell V f u0 u1 i = azim u0 u1 (f i) (f (i + 1)) :=
+  have hreu : azimMcell V f u0 u1 i = azim u0 u1 (f i) (f (i + 1)) :=
     LEAF_RANK_REUHADY V [u0, u1] w0 n f i hn hp hs hsize hnc hr
   have hlt := MCELL4_AZIM_LT_PI V [u0, u1, f i, f (i + 1)] w0 n f i hp hs hr hbar4 hnc
     hn (hcc4 ▸ hnull) (hcc4 ▸ hwsub)
@@ -226,11 +226,11 @@ theorem radius_le_circumradius_all (u0 u1 u2 u3 : V3)
     (ext; simp; tauto)
 
 theorem MCELL4_DOMAIN (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (_hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
+    (_hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
     (_hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f)
-    (h4 : cc_4 V u0 u1 f i) :
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f)
+    (h4 : cc4 V u0 u1 f i) :
     2 * hminus ≤ dist u0 u1 ∧ dist u0 u1 ≤ 2 * hplus ∧
       2 ≤ dist u0 (f i) ∧ dist u0 (f i) < 2 * Real.sqrt 2 ∧
       2 ≤ dist u0 (f (i + 1)) ∧ dist u0 (f (i + 1)) < 2 * Real.sqrt 2 ∧
@@ -271,11 +271,11 @@ theorem MCELL4_DOMAIN (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i
   rwa [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)] at hsq
 
 theorem real_model_azim_c4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, cc_4 V u0 u1 f i → azim_mcell V f u0 u1 i < 2.8 := by
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, cc4 V u0 u1 f i → azimMcell V f u0 u1 i < 2.8 := by
   intro i h4
   have hbox := MCELL4_DOMAIN V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
   rw [c_4_azim_mcell_dih_y V u0 u1 w0 n f i hn hp hs hsize h0 h1 hper hnc hcey hr h4]
@@ -299,15 +299,15 @@ theorem gammaX_gamma4fgcy_ALT (V : Set V3) (X : Set V3) (u0 u1 u2 u3 : V3)
     hs hp hb (by omega) hX hn rfl rfl rfl rfl rfl rfl rfl).2
 
 theorem GG_MCELL_QUARTER (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (_hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
+    (_hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (h4 : cc_4 V u0 u1 f i)
+    (hcey : criticalEdgeY (dist u0 u1)) (h4 : cc4 V u0 u1 f i)
     (hd1 : dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus)
     (hd2 : dist u0 (f (i + 1)) < 2 * hminus) (hd3 : dist u1 (f (i + 1)) < 2 * hminus)
     (hd4 : dist (f i) (f (i + 1)) < 2 * hminus)
-    (hr : leaf_rank V [u0, u1] w0 n f) :
-    gg_mcell V f u0 u1 i =
+    (hr : leafRank V [u0, u1] w0 n f) :
+    ggMcell V f u0 u1 i =
       gamma4fgcyP25 (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
         (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i)) lmfun := by
   obtain ⟨-, -, -, -, -, hcc4, -, -, -, -, hnull, hbar4⟩ :=
@@ -327,15 +327,15 @@ theorem GG_MCELL_QUARTER (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
   norm_num
 
 theorem GG_MCELL_BETA (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (_hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
+    (_hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (h4 : cc_4 V u0 u1 f i)
+    (hcey : criticalEdgeY (dist u0 u1)) (h4 : cc4 V u0 u1 f i)
     (hd1 : dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus)
     (hd2 : dist u0 (f (i + 1)) < 2 * hminus) (hd3 : dist u1 (f (i + 1)) < 2 * hminus)
     (hcey' : criticalEdgeY (dist (f i) (f (i + 1))))
-    (hr : leaf_rank V [u0, u1] w0 n f) :
-    gg_mcell V f u0 u1 i =
+    (hr : leafRank V [u0, u1] w0 n f) :
+    ggMcell V f u0 u1 i =
       gamma4fgcyP25 (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
           (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i)) lmfun / 2 +
         bump (dist u0 u1 / 2) - bump (dist (f i) (f (i + 1)) / 2) := by
@@ -358,15 +358,15 @@ theorem GG_MCELL_BETA (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i
   ring
 
 theorem GG_MCELL_NONBETA (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (_hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
+    (_hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (h4 : cc_4 V u0 u1 f i)
+    (hcey : criticalEdgeY (dist u0 u1)) (h4 : cc4 V u0 u1 f i)
     (hnot : ¬ ((dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
       dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
       criticalEdgeY (dist (f i) (f (i + 1)))))
-    (hr : leaf_rank V [u0, u1] w0 n f) :
-    gg_mcell V f u0 u1 i =
+    (hr : leafRank V [u0, u1] w0 n f) :
+    ggMcell V f u0 u1 i =
       gamma4fgcyP25 (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
           (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i)) lmfun /
         (wtcount6Y (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
@@ -385,17 +385,17 @@ theorem GG_MCELL_NONBETA (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
   ring
 
 theorem GG_MCELL_GENERAL (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (h4 : cc_4 V u0 u1 f i)
-    (hr : leaf_rank V [u0, u1] w0 n f) :
-    gg_mcell V f u0 u1 i =
+    (hcey : criticalEdgeY (dist u0 u1)) (h4 : cc4 V u0 u1 f i)
+    (hr : leafRank V [u0, u1] w0 n f) :
+    ggMcell V f u0 u1 i =
       gamma4fgcyP25 (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
           (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i)) lmfun /
         (wtcount6Y (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
           (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i))) +
-        beta_bumpA_yP25 (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
+        betaBumpAYP25 (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
           (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i)) := by
   by_cases hfull : criticalEdgeY (dist u0 u1) ∧ criticalEdgeY (dist (f i) (f (i + 1))) ∧
       dist u0 (f i) < 2 * hminus ∧ dist u0 (f (i + 1)) < 2 * hminus ∧
@@ -408,32 +408,32 @@ theorem GG_MCELL_GENERAL (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
         show ¬ criticalEdgeY (dist u0 (f (i + 1))) from fun hc => not_lt.mpr hc.1 hd03,
         show ¬ criticalEdgeY (dist u1 (f (i + 1))) from fun hc => not_lt.mpr hc.1 hd15,
         show ¬ criticalEdgeY (dist u1 (f i)) from fun hc => not_lt.mpr hc.1 hd16]
-    have hb : beta_bumpA_yP25 (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
+    have hb : betaBumpAYP25 (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
         (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i)) =
         bump (dist u0 u1 / 2) - bump (dist (f i) (f (i + 1)) / 2) := by
-      simp only [beta_bumpA_yP25, hc1, hd02, hd03, hc4, hd15, hd16, ↓reduceIte]; ring
+      simp only [betaBumpAYP25, hc1, hd02, hd03, hc4, hd15, hd16, ↓reduceIte]; ring
     rw [GG_MCELL_BETA V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey h4
       ⟨hd02, hd16⟩ hd03 hd15 hc4 hr, hwt, hb]; ring
   · rw [GG_MCELL_NONBETA V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey h4
       (fun hc => hfull ⟨hcey, hc.2.2.2, hc.1.1, hc.2.1, hc.1.2, hc.2.2.1⟩) hr]
-    have hb0 : beta_bumpA_yP25 (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
+    have hb0 : betaBumpAYP25 (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1)))
         (dist (f i) (f (i + 1))) (dist u1 (f (i + 1))) (dist u1 (f i)) = 0 := by
-      simp only [beta_bumpA_yP25, hcey, ↓reduceIte]
+      simp only [betaBumpAYP25, hcey, ↓reduceIte]
       split_ifs with e2 e3 e4 e5 e6
       · exact absurd ⟨hcey, e4, e2, e3, e6, e5⟩ hfull
       all_goals ring
     rw [hb0, add_zero]
 
 theorem real_model_gamma_qu (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, cc_4 V u0 u1 f i →
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, cc4 V u0 u1 f i →
       (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
         dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
         dist (f i) (f (i + 1)) < 2 * hminus →
-      -0.0057 ≤ gg_mcell V f u0 u1 i := by
+      -0.0057 ≤ ggMcell V f u0 u1 i := by
   rintro i h4 ⟨⟨hd02, hd12⟩, hd03, hd13, hd23⟩
   rw [GG_MCELL_QUARTER V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey h4
     ⟨hd02, hd12⟩ hd03 hd13 hd23 hr]
@@ -445,12 +445,12 @@ theorem real_model_gamma_qu (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → 
   change -0.0057 ≤ gamma4fgcy _ _ _ _ _ _ lmfun; linarith
 
 theorem ETA_Y_POS_LE_ALT (u0 u1 u2 : V3) :
-    0 ≤ eta_y (dist u0 u1) (dist u0 u2) (dist u1 u2) :=
+    0 ≤ etaAtEdgeLengths (dist u0 u1) (dist u0 u2) (dist u1 u2) :=
   Real.sqrt_nonneg _
 
 theorem ETA_Y_LEMMA (u0 u1 u2 : V3) (r : ℝ) (hnc : ¬ Collinear3 u0 u1 u2)
     (hr : 0 < r) (hrl : r ≤ hl [u0, u1, u2]) :
-    r ^ 2 ≤ eta_y (dist u0 u1) (dist u0 u2) (dist u1 u2) ^ 2 := by
+    r ^ 2 ≤ etaAtEdgeLengths (dist u0 u1) (dist u0 u2) (dist u1 u2) ^ 2 := by
   have hset : ([u0, u1, u2].toFinset : Set V3) = {u0, u1, u2} := by ext; simp
   rw [← RADV_ETAY u0 u1 u2 hnc]
   exact (sq_le_sq₀ hr.le ((RADV_ETAY u0 u1 u2 hnc).symm ▸ ETA_Y_POS_LE_ALT u0 u1 u2)).mpr (hset ▸
@@ -458,7 +458,7 @@ theorem ETA_Y_LEMMA (u0 u1 u2 : V3) (r : ℝ) (hnc : ¬ Collinear3 u0 u1 u2)
 
 theorem ETA_Y_LEMMA_ALT (u0 u1 u2 : V3) (r : ℝ) (hnc : ¬ Collinear3 u0 u1 u2)
     (hrl : hl [u0, u1, u2] ≤ r) :
-    eta_y (dist u0 u1) (dist u0 u2) (dist u1 u2) ^ 2 ≤ r ^ 2 := by
+    etaAtEdgeLengths (dist u0 u1) (dist u0 u2) (dist u1 u2) ^ 2 ≤ r ^ 2 := by
   have hset : ([u0, u1, u2].toFinset : Set V3) = {u0, u1, u2} := by ext; simp
   have hnn : 0 ≤ radV ({u0, u1, u2} : Set V3) := (RADV_ETAY u0 u1 u2 hnc).symm ▸ ETA_Y_POS_LE_ALT u0
     u1 u2
@@ -467,23 +467,23 @@ theorem ETA_Y_LEMMA_ALT (u0 u1 u2 : V3) (r : ℝ) (hnc : ¬ Collinear3 u0 u1 u2)
   exact (sq_le_sq₀ hnn (hnn.trans hrl')).mpr hrl'
 
 theorem real_model_fhbv2 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, (cc_4 V u0 u1 f i ∧
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, (cc4 V u0 u1 f i ∧
           (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
           dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
           dist (f i) (f (i + 1)) < 2 * hminus) ∧
         ¬ (hl [u0, u1, f (i + 1)] < 1.34) →
-      0.0057 ≤ gg_mcell V f u0 u1 i := by
+      0.0057 ≤ ggMcell V f u0 u1 i := by
   rintro i ⟨⟨h4, ⟨hd02, hd12⟩, hd03, hd13, hd23⟩, heta⟩
   rw [GG_MCELL_QUARTER V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey h4
     ⟨hd02, hd12⟩ hd03 hd13 hd23 hr]
   have hbox := MCELL4_DOMAIN V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
   obtain ⟨-, -, -, -, -, -, -, hcolB, -, -, -, -⟩ :=
     CC_4_PROPS V u0 u1 w0 n f i hp hs hr hnc hn h4
-  have hETAge : (1.34 : ℝ) ≤ eta_y (dist u0 u1) (dist u0 (f (i + 1))) (dist u1 (f (i + 1))) := by
+  have hETAge : (1.34 : ℝ) ≤ etaAtEdgeLengths (dist u0 u1) (dist u0 (f (i + 1))) (dist u1 (f (i + 1))) := by
     rw [← RADV_ETAY u0 u1 (f (i + 1)) hcolB, ← show ([u0, u1, f (i + 1)].toFinset : Set V3) = {u0,
       u1, f (i + 1)} by
       ext; simp]
@@ -527,21 +527,21 @@ theorem p25w4_gamma4fgcy_sym23 (y1 y2 y3 y4 y5 y6 : ℝ) (f : ℝ → ℝ) :
   rw [p25w4_deltaX_sym23]; simp only [p25w4_dihY_sym23, p25w4_dihY_sym26]; ring
 
 theorem real_model_fhbv2_sym (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, (cc_4 V u0 u1 f i ∧
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, (cc4 V u0 u1 f i ∧
           (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
           dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
           dist (f i) (f (i + 1)) < 2 * hminus) ∧
         ¬ (hl [u0, u1, f i] < 1.34) →
-      0.0057 ≤ gg_mcell V f u0 u1 i := by
+      0.0057 ≤ ggMcell V f u0 u1 i := by
   rintro i ⟨⟨h4, ⟨hd02, hd12⟩, hd03, hd13, hd23⟩, heta⟩
   rw [GG_MCELL_QUARTER V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey h4
     ⟨hd02, hd12⟩ hd03 hd13 hd23 hr]
   obtain ⟨-, -, -, -, -, -, hcolA, -, -, -, -, -⟩ := CC_4_PROPS V u0 u1 w0 n f i hp hs hr hnc hn h4
-  have hETAge : (1.34 : ℝ) ≤ eta_y (dist u0 u1) (dist u0 (f i)) (dist u1 (f i)) := by
+  have hETAge : (1.34 : ℝ) ≤ etaAtEdgeLengths (dist u0 u1) (dist u0 (f i)) (dist u1 (f i)) := by
     rw [← RADV_ETAY u0 u1 (f i) hcolA, ← show ([u0, u1, f i].toFinset : Set V3) = {u0, u1, f i} by
       ext; simp]
     exact not_lt.mp heta
@@ -558,11 +558,11 @@ theorem real_model_fhbv2_sym (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ →
   · exact absurd hdisj (not_lt.mpr ((sq_le_sq₀ (by norm_num) (ETA_Y_POS_LE_ALT _ _ _)).mpr hETAge))
 
 theorem CC_3_PROPS (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hnl : pack_nonlinear_non_ox3q1h) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0)
+    (hnl : packNonlinearNonOx3q1h) (hp : Packing V) (hs : saturated V)
+    (hr : leafRank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0)
     (hcey : criticalEdgeY (dist u0 u1))
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (hn : 1 < n)
-    (hno4 : ¬ cc_4 V u0 u1 f i) :
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (hn : 1 < n)
+    (hno4 : ¬ cc4 V u0 u1 f i) :
     ccKe V [u0, u1, f i] = 3 ∧
       barV V 3 (ccUh V [u0, u1, f i]) ∧
       barV V 3 (ccUh V [u1, u0, f (i + 1)]) ∧
@@ -583,11 +583,11 @@ theorem CC_3_PROPS (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : 
       dist u0 (f (i + 1)) ≤ 2 * Real.sqrt 2 ∧
       dist u1 (f i) ≤ 2 * Real.sqrt 2 ∧
       dist u1 (f (i + 1)) ≤ 2 * Real.sqrt 2 ∧
-      eta_y (dist u0 u1) (dist u0 (f i)) (dist u1 (f i)) < Real.sqrt 2 ∧
-      eta_y (dist u0 u1) (dist u0 (f (i + 1))) (dist u1 (f (i + 1))) < Real.sqrt 2 ∧
+      etaAtEdgeLengths (dist u0 u1) (dist u0 (f i)) (dist u1 (f i)) < Real.sqrt 2 ∧
+      etaAtEdgeLengths (dist u0 u1) (dist u0 (f (i + 1))) (dist u1 (f (i + 1))) < Real.sqrt 2 ∧
       ¬ nullSet (ccCell V [u0, u1, f i]) ∧
       ¬ nullSet (ccCell V [u1, u0, f (i + 1)]) ∧
-      azim_mcell V f u0 u1 i = azim u0 u1 (f i) (f (i + 1)) ∧
+      azimMcell V f u0 u1 i = azim u0 u1 (f i) (f (i + 1)) ∧
       (∃ y4, 2 ≤ y4 ∧ y4 ≤ 2 * Real.sqrt 2 ∧
         0 < deltaY (dist u0 u1) (dist u0 (f i)) (dist u0 (f (i + 1))) y4
           (dist u1 (f (i + 1))) (dist u1 (f i)) ∧
@@ -598,7 +598,7 @@ theorem CC_3_PROPS (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : 
         (azim u0 u1 (f i) (f (i + 1)) < Real.pi ∧
             dist (f i) (f (i + 1)) ≤ 2 * Real.sqrt 2 →
           y4 = dist (f i) (f (i + 1)))) := by
-  simp only [cc_4] at hno4
+  simp only [cc4] at hno4
   obtain ⟨hk3b, hk3a, hsubA, hsubB, hne⟩ :=
     NO_4CELL_IMP_K3 V (wedgeGe u0 u1 (f i) (f (i + 1))) [u0, u1] w0 n f i hp hs hr hnc rfl hn hno4
   simp only [elV, List.getD_cons_zero, List.getD_cons_succ] at hk3b hk3a hsubA hsubB hne
@@ -631,15 +631,15 @@ theorem CC_3_PROPS (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : 
     ⟨y4, hy4a, hy4b, hy4c, hy4d, hy4e, fun h => hy4f h.1 h.2⟩⟩
 
 theorem real_model_gckb (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, 0.606 ≤ azim_mcell V f u0 u1 i := by
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, 0.606 ≤ azimMcell V f u0 u1 i := by
   intro i
   have hbank := proj_bank_GCKBQEA hnl
   have hle8 : ∀ q : ℝ, q ≤ 2 * Real.sqrt 2 → q ≤ Real.sqrt 8 := fun _ hq => mi_sqrt8_eq.symm ▸ hq
-  by_cases h4 : cc_4 V u0 u1 f i
+  by_cases h4 : cc4 V u0 u1 f i
   · obtain ⟨hlo1, hhi1, hd02lo, hd02hi, hd03lo, hd03hi, hd23lo, hd23hi, hd12lo, hd12hi,
       hd13lo, hd13hi, -, -⟩ :=
       MCELL4_DOMAIN V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
@@ -681,32 +681,32 @@ private theorem p25w6_order_azim_sum2pi0 (x y z : V3) (n : ℕ) (g : ℕ → V3)
   rw [key 0 (n - 1) (by omega) (by omega)] at hc; linarith
 
 theorem real_model_sum_azim (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (_hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
+    (_hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
     (_hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (_hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∑ i ∈ Finset.Icc 0 (n - 1), azim_mcell V f u0 u1 i = 2 * Real.pi := by
+    (_hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∑ i ∈ Finset.Icc 0 (n - 1), azimMcell V f u0 u1 i = 2 * Real.pi := by
   have hcol : ∀ i, i < n → ¬ Collinear3 u0 u1 (f i) :=
     fun i _ => LEAF_RANK_COLLINEAR V [u0, u1] w0 n f i hp hs hr
   rw [← p25w6_order_azim_sum2pi0 u0 u1 w0 n f hnc hcol (by simpa using hr.2.1 0) hn hr.2.2]
   exact Finset.sum_congr rfl fun i _ => LEAF_RANK_REUHADY V [u0, u1] w0 n f i hn hp hs hsize hnc hr
 
 theorem pkLeafRankCriticalEdge (V : Set V3) (hp : Packing V) (hs : saturated V)
-    (hcc : ¬ cellClusterInequality V) (hnl : pack_nonlinear_non_ox3q1h) :
-    ∃ u0 u1 n w0 f : _, 1 < n ∧ HasSizeP25 (s_leaf V [u0, u1]) n ∧ u0 ≠ u1 ∧
+    (hcc : ¬ cellClusterInequality V) (hnl : packNonlinearNonOx3q1h) :
+    ∃ u0 u1 n w0 f : _, 1 < n ∧ HasSizeP25 (sLeaf V [u0, u1]) n ∧ u0 ≠ u1 ∧
       hminus ≤ hl [u0, u1] ∧ hl [u0, u1] ≤ hplus ∧
-      ¬ Collinear3 u0 u1 w0 ∧ leaf_rank V [u0, u1] w0 n f ∧
+      ¬ Collinear3 u0 u1 w0 ∧ leafRank V [u0, u1] w0 n f ∧
       u0 ∈ V ∧ u1 ∈ V ∧ periodic f n ∧
       (∀ j, leaf V [u0, u1, f j]) ∧ criticalEdgeY (dist u0 u1) ∧
-      ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f u0 u1 i < 0 := by
+      ∑ i ∈ Finset.Icc 0 (n - 1), ggMcell V f u0 u1 i < 0 := by
   have hnot : ¬ ∀ u0 u1 : V3, u0 ≠ u1 → hminus ≤ hl [u0, u1] → hl [u0, u1] ≤ hplus →
       0 ≤ setSum {X | {u0, u1} ∈ edgeX V X ∧ X ∈ mcellSet V} fun X =>
         gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X :=
     fun h => hcc (CELL_CLUSTER_ESTIMATE_REDUCE V hp hs h)
   push Not at hnot
   obtain ⟨u0, u1, hu0ne, hlo, hhi, hneg⟩ := hnot
-  set n : ℕ := (s_leaf V [u0, u1]).ncard
-  have hsize : HasSizeP25 (s_leaf V [u0, u1]) n := ⟨S_LEAF_FINITE V [u0, u1] hp hs, rfl⟩
+  set n : ℕ := (sLeaf V [u0, u1]).ncard
+  have hsize : HasSizeP25 (sLeaf V [u0, u1]) n := ⟨S_LEAF_FINITE V [u0, u1] hp hs, rfl⟩
   have hn1 : 1 < n := by
     by_contra hle; push Not at hle
     exact not_le.mpr hneg (CELL_CLUSTER_N_LE_1 V u0 u1 hnl hp hs hlo hhi hle)
@@ -726,13 +726,13 @@ theorem pkLeafRankCriticalEdge (V : Set V3) (hp : Packing V) (hs : saturated V)
     exact one_ne_zero h1
   obtain ⟨w0, hnc⟩ := hw0
   obtain ⟨f, hfimg, hfper, hfmono⟩ := LEAF_RANKING_LEMMA V [u0, u1] w0 n (by omega) hp hs hsize hnc
-  have hr : leaf_rank V [u0, u1] w0 n f := ⟨hfimg, hfper, hfmono⟩
+  have hr : leafRank V [u0, u1] w0 n f := ⟨hfimg, hfper, hfmono⟩
   have hleaf : ∀ j, leaf V [u0, u1, f j] := fun j => (LEAF_RANK_S_LEAF V [u0, u1] w0 n f j hr).1
   have hsub := BARV_SUBSET V 2 [u0, u1, f 0] (hleaf 0).1
   have hmem0 : u0 ∈ V := hsub (by simp)
   have hmem1 : u1 ∈ V := hsub (by simp)
-  have hneg2 : ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f u0 u1 i < 0 := by
-    have hgg : ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f u0 u1 i =
+  have hneg2 : ∑ i ∈ Finset.Icc 0 (n - 1), ggMcell V f u0 u1 i < 0 := by
+    have hgg : ∑ i ∈ Finset.Icc 0 (n - 1), ggMcell V f u0 u1 i =
         setSum {X : Set V3 | X ∈ mcellSet V ∧ ({u0, u1} : Set V3) ∈ edgeX V X}
           (fun X => gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X) :=
       LEAF_RANK_GG_SUM V [u0, u1] w0 n f hn1 hp hs hsize hmem0 hmem1 hnc hr
@@ -744,24 +744,24 @@ theorem pkLeafRankCriticalEdge (V : Set V3) (hp : Packing V) (hs : saturated V)
 
 theorem pkLeafRankAzimPointwise (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
     (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
     (_hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (_hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, azim_mcell V f u0 u1 i = azim u0 u1 (f i) (f (i + 1)) :=
+    (_hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, azimMcell V f u0 u1 i = azim u0 u1 (f i) (f (i + 1)) :=
   fun i => LEAF_RANK_REUHADY V [u0, u1] w0 n f i hn hp hs hsize hnc hr
 
 theorem LEAF_RANK_PROPS (V : Set V3) (hp : Packing V) (hs : saturated V)
-    (hcc : ¬ cellClusterInequality V) (hnl : pack_nonlinear_non_ox3q1h) :
-    ∃ u0 u1 n w0 f : _, 1 < n ∧ HasSizeP25 (s_leaf V [u0, u1]) n ∧ u0 ≠ u1 ∧
+    (hcc : ¬ cellClusterInequality V) (hnl : packNonlinearNonOx3q1h) :
+    ∃ u0 u1 n w0 f : _, 1 < n ∧ HasSizeP25 (sLeaf V [u0, u1]) n ∧ u0 ≠ u1 ∧
       hminus ≤ hl [u0, u1] ∧ hl [u0, u1] ≤ hplus ∧
-      ¬ Collinear3 u0 u1 w0 ∧ leaf_rank V [u0, u1] w0 n f ∧
+      ¬ Collinear3 u0 u1 w0 ∧ leafRank V [u0, u1] w0 n f ∧
       u0 ∈ V ∧ u1 ∈ V ∧ periodic f n ∧
       (∀ j, leaf V [u0, u1, f j]) ∧ criticalEdgeY (dist u0 u1) ∧
-      ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f u0 u1 i < 0 ∧
-      ∑ i ∈ Finset.Icc 0 (n - 1), azim_mcell V f u0 u1 i = 2 * Real.pi ∧
-      (∀ i, azim_mcell V f u0 u1 i = azim u0 u1 (f i) (f (i + 1))) ∧
-      cc_bool_model_v11 (cc_data_v8 V f u0 u1) ∧
-      cc_bool_prep_v11 (cc_data_v8 V f u0 u1) := by
+      ∑ i ∈ Finset.Icc 0 (n - 1), ggMcell V f u0 u1 i < 0 ∧
+      ∑ i ∈ Finset.Icc 0 (n - 1), azimMcell V f u0 u1 i = 2 * Real.pi ∧
+      (∀ i, azimMcell V f u0 u1 i = azim u0 u1 (f i) (f (i + 1))) ∧
+      ccBoolModelV11 (ccDataV8 V f u0 u1) ∧
+      ccBoolPrepV11 (ccDataV8 V f u0 u1) := by
   obtain ⟨u0, u1, n, w0, f, hn, hsize, hu0ne, hlo, hhi, hnc, hr, h0, h1, hper,
     hleaf, hcey, hneg⟩ := pkLeafRankCriticalEdge V hp hs hcc hnl
   exact ⟨u0, u1, n, w0, f, hn, hsize, hu0ne, hlo, hhi, hnc, hr, h0, h1, hper,
@@ -1022,29 +1022,29 @@ private theorem ox3q1h_box_bound (hox : ox3q1hP25)
       · exact leaf g7_0 g7_1 g7_2 g7_3 g7_4 hYl hY0 hC1l hC0 hK2l hK2a hK3l hK3a hK4l hK4a
 
 theorem real_model_ox3q1h_merge (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hox : ox3q1hP25) (hn : 1 < n) (hp : Packing V)
-    (hs : saturated V) (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hox : ox3q1hP25) (hn : 1 < n) (hp : Packing V)
+    (hs : saturated V) (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V)
     (h1 : u1 ∈ V) (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ((Set.ncard (s_leaf V [u0, u1]) = 4 ∧ ∃ i, cc_4 V u0 u1 f i ∧
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ((Set.ncard (sLeaf V [u0, u1]) = 4 ∧ ∃ i, cc4 V u0 u1 f i ∧
         2 * hminus ≤ dist (f i) (f (i + 1)) ∧
           dist (f i) (f (i + 1)) ≤ 2 * hplus ∧
-        cc_4 V u0 u1 f (i + 1) ∧
+        cc4 V u0 u1 f (i + 1) ∧
           (dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus) ∧
           dist u0 (f (i + 1 + 1)) < 2 * hminus ∧
           dist u1 (f (i + 1 + 1)) < 2 * hminus ∧
           dist (f (i + 1)) (f (i + 1 + 1)) < 2 * hminus ∧
-        cc_4 V u0 u1 f (i + 2) ∧
+        cc4 V u0 u1 f (i + 2) ∧
           (dist u0 (f (i + 2)) < 2 * hminus ∧ dist u1 (f (i + 2)) < 2 * hminus) ∧
           dist u0 (f (i + 2 + 1)) < 2 * hminus ∧
           dist u1 (f (i + 2 + 1)) < 2 * hminus ∧
           dist (f (i + 2)) (f (i + 2 + 1)) < 2 * hminus ∧
-        cc_4 V u0 u1 f (i + 3) ∧
+        cc4 V u0 u1 f (i + 3) ∧
           (dist u0 (f (i + 3)) < 2 * hminus ∧ dist u1 (f (i + 3)) < 2 * hminus) ∧
           dist u0 (f (i + 3 + 1)) < 2 * hminus ∧
           dist u1 (f (i + 3 + 1)) < 2 * hminus ∧
           dist (f (i + 3)) (f (i + 3 + 1)) < 2 * hminus) →
-      0 ≤ ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f u0 u1 i) := by
+      0 ≤ ∑ i ∈ Finset.Icc 0 (n - 1), ggMcell V f u0 u1 i) := by
   rintro ⟨hcard, i, h4i, hC1l, hC1h, h4i1, hdA, _, _, hK4h, h4i2, hdG, _, _, hK3h,
     h4i3, hdJ, hdK1, hdK2, hK2h⟩
   have hn4 : n = 4 := by have := hsize.2; omega
@@ -1134,8 +1134,8 @@ private theorem p25m_cc3_wit_of {V : Set V3} {a b c : V3} (hp : Packing V) (hs :
     CC_CELL_NOT_NULLSET hp hs hleaf⟩
 
 theorem p25m_cc3_wit (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hp : Packing V) (hs : saturated V) (hr : leaf_rank V [u0, u1] w0 n f)
-    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (hno4 : ¬ cc_4 V u0 u1 f i) :
+    (hp : Packing V) (hs : saturated V) (hr : leafRank V [u0, u1] w0 n f)
+    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (hno4 : ¬ cc4 V u0 u1 f i) :
     ccKe V [u0, u1, f i] = 3 ∧
       leaf V [u0, u1, f i] ∧
       barV V 3 (ccUh V [u0, u1, f i]) ∧
@@ -1152,8 +1152,8 @@ theorem p25m_cc3_wit (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i 
       hno4).2.1
 
 theorem p25m_cc3_wit_b (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hp : Packing V) (hs : saturated V) (hr : leaf_rank V [u0, u1] w0 n f)
-    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (hno4 : ¬ cc_4 V u0 u1 f i) :
+    (hp : Packing V) (hs : saturated V) (hr : leafRank V [u0, u1] w0 n f)
+    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (hno4 : ¬ cc4 V u0 u1 f i) :
     ccKe V [u1, u0, f (i + 1)] = 3 ∧
       leaf V [u1, u0, f (i + 1)] ∧
       barV V 3 (ccUh V [u1, u0, f (i + 1)]) ∧
@@ -1171,10 +1171,10 @@ theorem p25m_cc3_wit_b (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (
       hno4).1
 
 theorem mcell3_gammaX_gamma3f (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (i : ℕ) (_hnl : pack_nonlinear_non_ox3q1h) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0)
-    (_hcey : criticalEdgeY (dist u0 u1)) (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n)
-    (hn : 1 < n) (hno4 : ¬ cc_4 V u0 u1 f i) :
+    (i : ℕ) (_hnl : packNonlinearNonOx3q1h) (hp : Packing V) (hs : saturated V)
+    (hr : leafRank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0)
+    (_hcey : criticalEdgeY (dist u0 u1)) (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n)
+    (hn : 1 < n) (hno4 : ¬ cc4 V u0 u1 f i) :
     gammaX V (ccCell V [u0, u1, f i]) lmfun =
       gamma3f (dist u0 u1) (dist u0 (f i)) (dist u1 (f i)) (Real.sqrt 2) lmfun := by
   obtain ⟨-, -, hbar, hlist, e0, e1, e2, hcell, hnn⟩ :=
@@ -1186,10 +1186,10 @@ theorem mcell3_gammaX_gamma3f (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ �
     (mi_gamma3f_sym _ _ _).1)
 
 theorem mcell3_dihX_dih_y (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (_hnl : pack_nonlinear_non_ox3q1h) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0)
-    (_hcey : criticalEdgeY (dist u0 u1)) (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n)
-    (hn : 1 < n) (hno4 : ¬ cc_4 V u0 u1 f i) :
+    (_hnl : packNonlinearNonOx3q1h) (hp : Packing V) (hs : saturated V)
+    (hr : leafRank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0)
+    (_hcey : criticalEdgeY (dist u0 u1)) (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n)
+    (hn : 1 < n) (hno4 : ¬ cc4 V u0 u1 f i) :
     dihX V (ccCell V [u0, u1, f i]) (u0, u1) =
       dihY (dist u0 u1) (dist u0 (f i)) (Real.sqrt 2) (Real.sqrt 2) (Real.sqrt 2)
         (dist u1 (f i)) := by
@@ -1202,10 +1202,10 @@ theorem mcell3_dihX_dih_y (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3
   rw [dX]; exact p25m_dihY_rev _ _ _ _ _ _
 
 theorem mcell3_gammaXb_gamma3f (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (i : ℕ) (_hnl : pack_nonlinear_non_ox3q1h) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0)
-    (_hcey : criticalEdgeY (dist u0 u1)) (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n)
-    (hn : 1 < n) (hno4 : ¬ cc_4 V u0 u1 f i) :
+    (i : ℕ) (_hnl : packNonlinearNonOx3q1h) (hp : Packing V) (hs : saturated V)
+    (hr : leafRank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0)
+    (_hcey : criticalEdgeY (dist u0 u1)) (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n)
+    (hn : 1 < n) (hno4 : ¬ cc4 V u0 u1 f i) :
     gammaX V (ccCell V [u1, u0, f (i + 1)]) lmfun =
       gamma3f (dist u0 u1) (dist u0 (f (i + 1))) (dist u1 (f (i + 1)))
         (Real.sqrt 2) lmfun := by
@@ -1219,10 +1219,10 @@ theorem mcell3_gammaXb_gamma3f (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ �
   exact hx.trans ((mi_gamma3f_sym _ _ _).2.trans (mi_gamma3f_sym _ _ _).2)
 
 theorem mcell3_dihXb_dih_y (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (_hnl : pack_nonlinear_non_ox3q1h) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0)
-    (_hcey : criticalEdgeY (dist u0 u1)) (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n)
-    (hn : 1 < n) (hno4 : ¬ cc_4 V u0 u1 f i) :
+    (_hnl : packNonlinearNonOx3q1h) (hp : Packing V) (hs : saturated V)
+    (hr : leafRank V [u0, u1] w0 n f) (hnc : ¬ Collinear3 u0 u1 w0)
+    (_hcey : criticalEdgeY (dist u0 u1)) (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n)
+    (hn : 1 < n) (hno4 : ¬ cc4 V u0 u1 f i) :
     dihX V (ccCell V [u1, u0, f (i + 1)]) (u0, u1) =
       dihY (dist u0 u1) (dist u0 (f (i + 1))) (Real.sqrt 2) (Real.sqrt 2)
         (Real.sqrt 2) (dist u1 (f (i + 1))) := by
@@ -1343,11 +1343,11 @@ private theorem p25w6_cc3_weight_wit {V : Set V3} {u0 u1 u2 : V3}
   norm_num
 
 theorem critical_weight1a (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (_hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
+    (_hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
     (_hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f)
-    (hno4 : ¬ cc_4 V u0 u1 f i)
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f)
+    (hno4 : ¬ cc4 V u0 u1 f i)
     (hd : dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) :
     criticalWeight V (ccCell V [u0, u1, f i]) = 1 := by
   obtain ⟨-, -, hbar, hlist, e0, e1, e2, hcell, hnn⟩ := p25m_cc3_wit V u0 u1 w0 n f i hp hs hr hnc
@@ -1355,11 +1355,11 @@ theorem critical_weight1a (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3
   exact p25w6_cc3_weight_wit hp hs hlist e0 e1 e2 hbar hcell hnn hcey hd.1 hd.2
 
 theorem critical_weight1b (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (_hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (_hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
+    (_hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (_hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (_h0 : u0 ∈ V) (_h1 : u1 ∈ V)
     (_hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f)
-    (hno4 : ¬ cc_4 V u0 u1 f i)
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f)
+    (hno4 : ¬ cc4 V u0 u1 f i)
     (hd : dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus) :
     criticalWeight V (ccCell V [u1, u0, f (i + 1)]) = 1 := by
   obtain ⟨-, -, hbar, hlist, e0, e1, e2, hcell, hnn⟩ := p25m_cc3_wit_b V u0 u1 w0 n f i hp hs hr hnc
@@ -1383,7 +1383,7 @@ theorem p25w8_rad2_eta2 (y1 y2 y3 y4 y5 y6 : ℝ)
     (h1' : y1 < 4) (h2' : y2 < 4) (h6' : y6 < 4)
     (hrad : rad2YP25 y1 y2 y3 y4 y5 y6 < 2)
     (hd : 0 < deltaY y1 y2 y3 y4 y5 y6) :
-    eta_y y1 y2 y6 ^ 2 < 2 := by
+    etaAtEdgeLengths y1 y2 y6 ^ 2 < 2 := by
   have hup : 0 < upsX (y1 * y1) (y2 * y2) (y6 * y6) := by
     rw [show upsX (y1 * y1) (y2 * y2) (y6 * y6) =
       (y1 + y2 + y6) * (y1 + y2 - y6) * (y1 - y2 + y6) * (-y1 + y2 + y6) by unfold upsX; ring]
@@ -1404,7 +1404,7 @@ theorem p25w8_rad2_eta2 (y1 y2 y3 y4 y5 y6 : ℝ)
     (by positivity) (by positivity) (by positivity) hup hd'
   exact heta.trans_lt hrad'
 
-theorem p25w8_g_quqya (hnl : pack_nonlinear_non_ox3q1h) (y1 y2 y3 y4 y5 y6 : ℝ)
+theorem p25w8_g_quqya (hnl : packNonlinearNonOx3q1h) (y1 y2 y3 y4 y5 y6 : ℝ)
     (h1 : 2 * hminus ≤ y1) (h1' : y1 ≤ 2 * hplus)
     (h2 : 2 ≤ y2) (h2' : y2 < 2 * hminus)
     (h3 : 2 ≤ y3) (h3' : y3 < 2 * hminus)
@@ -1419,7 +1419,7 @@ theorem p25w8_g_quqya (hnl : pack_nonlinear_non_ox3q1h) (y1 y2 y3 y4 y5 y6 : ℝ
     h4 (h8 _ h4') h5 (h8 _ h5') h6 (h8 _ h6')
   have h2le : (2 : ℝ) ≤ y1 := mi_two_le_two_hminus.trans h1
   have h2hm4 : 2 * hminus < 4 := by linarith [mi_hminus_prop.2.1]
-  have heta_lt : eta_y y1 y2 y6 < Real.sqrt 2 := Real.lt_sqrt_of_sq_lt <|
+  have heta_lt : etaAtEdgeLengths y1 y2 y6 < Real.sqrt 2 := Real.lt_sqrt_of_sq_lt <|
     p25w8_rad2_eta2 y1 y2 y3 y4 y5 y6 h2le h2 h6 (by linarith [show 2 * hplus < 4 by norm_num
       [hplus]])
       (by linarith) (by linarith) hrad hdelta
@@ -1430,7 +1430,7 @@ theorem p25w8_g_quqya (hnl : pack_nonlinear_non_ox3q1h) (y1 y2 y3 y4 y5 y6 : ℝ
     h5'.le h6 h6'.le
   have hFHb := proj_bank_FHBVYXZb hnl y1 y2 y3 y4 y5 y6 h1 h1' h2 h2'.le h3 h3'.le h4 h4'.le h5
     h5'.le h6 h6'.le
-  by_cases he134 : eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2
+  by_cases he134 : etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2
   · rcases hFHb with hg | hr | he
     · linarith
     · exact absurd hr (not_lt.mpr hrad.le)
@@ -1441,16 +1441,16 @@ theorem p25w8_g_quqya (hnl : pack_nonlinear_non_ox3q1h) (y1 y2 y3 y4 y5 y6 : ℝ
     · exact absurd he he134
 
 theorem real_model_quqy (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, ((cc_4 V u0 u1 f i ∧
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, ((cc4 V u0 u1 f i ∧
             (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
             dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
             dist (f i) (f (i + 1)) < 2 * hminus) ∧
-          ¬ cc_4 V u0 u1 f (i + 1)) →
-      0 ≤ gg_mcell V f u0 u1 i +
+          ¬ cc4 V u0 u1 f (i + 1)) →
+      0 ≤ ggMcell V f u0 u1 i +
         gammaX V (ccCell V [u0, u1, f (i + 1)]) lmfun *
           criticalWeight V (ccCell V [u0, u1, f (i + 1)]) := by
   rintro i ⟨⟨h4, ⟨hd02, hd12⟩, hd03, hd13, hd4⟩, hno4'⟩
@@ -1466,19 +1466,19 @@ theorem real_model_quqy (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
     (p25w4_rad2YP25_sym23 _ _ _ _ _ _ ▸ hrad)
 
 theorem real_model_quqy_sym (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, ((cc_4 V u0 u1 f (i + 1) ∧
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, ((cc4 V u0 u1 f (i + 1) ∧
             (dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus) ∧
             dist u0 (f (i + 1 + 1)) < 2 * hminus ∧
             dist u1 (f (i + 1 + 1)) < 2 * hminus ∧
             dist (f (i + 1)) (f (i + 1 + 1)) < 2 * hminus) ∧
-          ¬ cc_4 V u0 u1 f i) →
+          ¬ cc4 V u0 u1 f i) →
       0 ≤ gammaX V (ccCell V [u1, u0, f (i + 1)]) lmfun *
           criticalWeight V (ccCell V [u1, u0, f (i + 1)]) +
-        gg_mcell V f u0 u1 (i + 1) := by
+        ggMcell V f u0 u1 (i + 1) := by
   rintro i ⟨⟨h4, ⟨hd03, hd13⟩, hd04, hd14, hd34⟩, hno4⟩
   obtain ⟨hb01, hb01', hb02, -, hb03, -, hb04, -, hb06, -, hb05, -, hrad, -⟩ :=
     MCELL4_DOMAIN V u0 u1 w0 n f (i + 1) hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
@@ -1492,15 +1492,15 @@ theorem real_model_quqy_sym (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → 
     hrad
 
 theorem real_model_azim1 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, cc_4 V u0 u1 f i →
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, cc4 V u0 u1 f i →
       (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
         dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
         dist (f i) (f (i + 1)) < 2 * hminus →
-      -0.0659 + 0.042 * azim_mcell V f u0 u1 i ≤ gg_mcell V f u0 u1 i := by
+      -0.0659 + 0.042 * azimMcell V f u0 u1 i ≤ ggMcell V f u0 u1 i := by
   rintro i h4 ⟨⟨hd02, hd12⟩, hd03, hd13, hd23⟩
   obtain ⟨hlo1, hhi1, hd02lo, -, hd03lo, -, hd23lo, -, hd12lo, -, hd13lo, -, -, -⟩ :=
     MCELL4_DOMAIN V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
@@ -1512,15 +1512,15 @@ theorem real_model_azim1 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
   change -0.0659 + 0.042 * dihY _ _ _ _ _ _ ≤ gamma4fgcy _ _ _ _ _ _ lmfun; linarith
 
 theorem real_model_gaz4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, cc_4 V u0 u1 f i →
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, cc4 V u0 u1 f i →
       (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
         dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
         dist (f i) (f (i + 1)) < 2 * hminus →
-      -0.0142852 + 0.00609451 * azim_mcell V f u0 u1 i ≤ gg_mcell V f u0 u1 i := by
+      -0.0142852 + 0.00609451 * azimMcell V f u0 u1 i ≤ ggMcell V f u0 u1 i := by
   rintro i h4 ⟨⟨hd02, hd12⟩, hd03, hd13, hd23⟩
   obtain ⟨hlo1, hhi1, hd02lo, -, hd03lo, -, hd23lo, -, hd12lo, -, hd13lo, -, -, -⟩ :=
     MCELL4_DOMAIN V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
@@ -1532,15 +1532,15 @@ theorem real_model_gaz4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
   change -0.0142852 + 0.00609451 * dihY _ _ _ _ _ _ ≤ gamma4fgcy _ _ _ _ _ _ lmfun; linarith
 
 theorem real_model_gaz6 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, cc_4 V u0 u1 f i →
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, cc4 V u0 u1 f i →
       (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
         dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
         dist (f i) (f (i + 1)) < 2 * hminus →
-      0.161517 - 0.119482 * azim_mcell V f u0 u1 i ≤ gg_mcell V f u0 u1 i := by
+      0.161517 - 0.119482 * azimMcell V f u0 u1 i ≤ ggMcell V f u0 u1 i := by
   rintro i h4 ⟨⟨hd02, hd12⟩, hd03, hd13, hd23⟩
   obtain ⟨hlo1, hhi1, hd02lo, -, hd03lo, -, hd23lo, -, hd12lo, -, hd13lo, -, -, -⟩ :=
     MCELL4_DOMAIN V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
@@ -1552,15 +1552,15 @@ theorem real_model_gaz6 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
   change 0.161517 - 0.119482 * dihY _ _ _ _ _ _ ≤ gamma4fgcy _ _ _ _ _ _ lmfun; linarith
 
 theorem real_model_gamma_qx (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, cc_4 V u0 u1 f i →
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, cc4 V u0 u1 f i →
       ¬ (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus ∧
           dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
           dist (f i) (f (i + 1)) < 2 * hminus) →
-      0 ≤ gg_mcell V f u0 u1 i := by
+      0 ≤ ggMcell V f u0 u1 i := by
   intro i h4 hnot5
   obtain ⟨hlo1, hhi1, hd02lo, hd02lt, hd03lo, hd03lt, hd23lo, hd23lt, hd12lo, hd12lt,
     hd13lo, hd13lt, hrad2lt, -⟩ :=
@@ -1604,15 +1604,15 @@ theorem real_model_gamma_qx (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → 
     · exact absurd h (not_lt.mpr hrad2lt.le)
 
 theorem real_model_g_qxd (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
+    (hsize : HasSizeP25 (sLeaf V [u0, u1]) n) (h0 : u0 ∈ V) (h1 : u1 ∈ V)
     (hper : periodic f n) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    ∀ i, (cc_4 V u0 u1 f i ∧
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ∀ i, (cc4 V u0 u1 f i ∧
         ¬ (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus ∧
             dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
             dist (f i) (f (i + 1)) < 2 * hminus)) →
-      2.3 < azim_mcell V f u0 u1 i → 0.0057 ≤ gg_mcell V f u0 u1 i := by
+      2.3 < azimMcell V f u0 u1 i → 0.0057 ≤ ggMcell V f u0 u1 i := by
   rintro i ⟨h4, -⟩ hazim
   obtain ⟨hlo1, hhi1, hd02lo, hd02lt, hd03lo, hd03lt, hd23lo, hd23lt, hd12lo, hd12lt,
     hd13lo, hd13lt, -, -⟩ :=
@@ -1671,8 +1671,8 @@ theorem wtcount6_y_sym26 (y1 y2 y3 y4 y5 y6 : ℝ) :
   unfold wtcount6Y wtcount3Y; ring
 
 theorem beta_bumpA_y_sym23 (y1 y2 y3 y4 y5 y6 : ℝ) :
-    beta_bumpA_yP25 y1 y2 y3 y4 y5 y6 = beta_bumpA_yP25 y1 y3 y2 y4 y6 y5 := by
-  simp only [beta_bumpA_yP25]; ring
+    betaBumpAYP25 y1 y2 y3 y4 y5 y6 = betaBumpAYP25 y1 y3 y2 y4 y6 y5 := by
+  simp only [betaBumpAYP25]; ring
 
 end Kepler.Text
 end

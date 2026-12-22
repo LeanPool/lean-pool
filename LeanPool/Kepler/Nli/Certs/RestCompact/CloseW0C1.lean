@@ -321,120 +321,120 @@ private theorem close_ztg_branch (y1 y2 y3 y4 y5 y6 : ℝ) (b0 b2 b3 : Bool)
   · rw [cfgZ_eq] at hF; left; norm_num at hF ⊢; linarith
   · exact Or.inr hR
 
-theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := by
-  open Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_1_0_0 in
-  unfold bank_ZTGIJCF4_1_1_0_0 bank_ZTGIJCF4tmpl
+theorem nliRestZTGIJCF4At1At1At0At0 : bankZTGIJCF4At1At1At0At0 := by
+  open Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4At1At1At0At0 in
+  unfold bankZTGIJCF4At1At1At0At0 bankZTGIJCF4tmpl
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
+  simp only [bankZTGIJCF4lo, bankZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
   by_cases hy1 : y1 ≤ 2 * h0
   · by_cases hy3 : y3 ≤ 2 * h0
     · by_cases hy4 : y4 ≤ 2 * h0
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 true true true h1l h1h h2l h2h h3l h3h h4l h4h h5l
           h5h h6l h6h hy1 hy3 hy4
-          b111_p256_fbase_box b111_p256_fbase_tree b111_p256_fbase_ok
-          [1] b111_p56_f2_box b111_p56_f2_tree b111_p56_f2_ok
-          [4] b111_p26_f5_box b111_p26_f5_tree b111_p26_f5_ok
-          [5] b111_p25_f6_box b111_p25_f6_tree b111_p25_f6_ok
-          [1, 4] b111_p6_f25_box b111_p6_f25_tree b111_p6_f25_ok
-          [1] b111_p5_f26_box b111_p5_f26_tree b111_p5_f26_ok
-          [4, 5] b111_p2_f56_box b111_p2_f56_tree b111_p2_f56_ok
-          [5, 1, 4] b111_pnone_f256_box b111_pnone_f256_tree b111_pnone_f256_ok
+          b111P256FbaseBox b111P256FbaseTree b111_p256_fbase_ok
+          [1] b111P56F2Box b111P56F2Tree b111_p56_f2_ok
+          [4] b111P26F5Box b111P26F5Tree b111_p26_f5_ok
+          [5] b111P25F6Box b111P25F6Tree b111_p25_f6_ok
+          [1, 4] b111P6F25Box b111P6F25Tree b111_p6_f25_ok
+          [1] b111P5F26Box b111P5F26Tree b111_p5_f26_ok
+          [4, 5] b111P2F56Box b111P2F56Tree b111_p2_f56_ok
+          [5, 1, 4] b111PnoneF256Box b111PnoneF256Tree b111_pnone_f256_ok
           (by decide)
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 true true false h1l h1h h2l h2h h3l h3h h4l h4h h5l
           h5h h6l h6h hy1 hy3 (le_of_not_ge hy4)
-          b110_p256_fbase_box b110_p256_fbase_tree b110_p256_fbase_ok
-          [1] b110_p56_f2_box b110_p56_f2_tree b110_p56_f2_ok
-          [4] b110_p26_f5_box b110_p26_f5_tree b110_p26_f5_ok
-          [5] b110_p25_f6_box b110_p25_f6_tree b110_p25_f6_ok
-          [1] b110_p6_f25_box b110_p6_f25_tree b110_p6_f25_ok
-          [1, 5] b110_p5_f26_box b110_p5_f26_tree b110_p5_f26_ok
-          [4, 5] b110_p2_f56_box b110_p2_f56_tree b110_p2_f56_ok
-          [5, 1] b110_pnone_f256_box b110_pnone_f256_tree b110_pnone_f256_ok
+          b110P256FbaseBox b110P256FbaseTree b110_p256_fbase_ok
+          [1] b110P56F2Box b110P56F2Tree b110_p56_f2_ok
+          [4] b110P26F5Box b110P26F5Tree b110_p26_f5_ok
+          [5] b110P25F6Box b110P25F6Tree b110_p25_f6_ok
+          [1] b110P6F25Box b110P6F25Tree b110_p6_f25_ok
+          [1, 5] b110P5F26Box b110P5F26Tree b110_p5_f26_ok
+          [4, 5] b110P2F56Box b110P2F56Tree b110_p2_f56_ok
+          [5, 1] b110PnoneF256Box b110PnoneF256Tree b110_pnone_f256_ok
           (by decide)
     · by_cases hy4 : y4 ≤ 2 * h0
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 true false true h1l h1h h2l h2h h3l h3h h4l h4h h5l
           h5h h6l h6h hy1 (le_of_not_ge hy3) hy4
-          b101_p256_fbase_box b101_p256_fbase_tree b101_p256_fbase_ok
-          [1] b101_p56_f2_box b101_p56_f2_tree b101_p56_f2_ok
-          [4] b101_p26_f5_box b101_p26_f5_tree b101_p26_f5_ok
-          [5] b101_p25_f6_box b101_p25_f6_tree b101_p25_f6_ok
-          [1] b101_p6_f25_box b101_p6_f25_tree b101_p6_f25_ok
-          [5, 1] b101_p5_f26_box b101_p5_f26_tree b101_p5_f26_ok
-          [5, 4] b101_p2_f56_box b101_p2_f56_tree b101_p2_f56_ok
-          [5, 1] b101_pnone_f256_box b101_pnone_f256_tree b101_pnone_f256_ok
+          b101P256FbaseBox b101P256FbaseTree b101_p256_fbase_ok
+          [1] b101P56F2Box b101P56F2Tree b101_p56_f2_ok
+          [4] b101P26F5Box b101P26F5Tree b101_p26_f5_ok
+          [5] b101P25F6Box b101P25F6Tree b101_p25_f6_ok
+          [1] b101P6F25Box b101P6F25Tree b101_p6_f25_ok
+          [5, 1] b101P5F26Box b101P5F26Tree b101_p5_f26_ok
+          [5, 4] b101P2F56Box b101P2F56Tree b101_p2_f56_ok
+          [5, 1] b101PnoneF256Box b101PnoneF256Tree b101_pnone_f256_ok
           (by decide)
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 true false false h1l h1h h2l h2h h3l h3h h4l h4h
           h5l h5h h6l h6h hy1 (le_of_not_ge hy3) (le_of_not_ge hy4)
-          b100_p256_fbase_box b100_p256_fbase_tree b100_p256_fbase_ok
-          [1] b100_p56_f2_box b100_p56_f2_tree b100_p56_f2_ok
-          [4] b100_p26_f5_box b100_p26_f5_tree b100_p26_f5_ok
-          [5] b100_p25_f6_box b100_p25_f6_tree b100_p25_f6_ok
-          [1] b100_p6_f25_box b100_p6_f25_tree b100_p6_f25_ok
-          [5, 1] b100_p5_f26_box b100_p5_f26_tree b100_p5_f26_ok
-          [4] b100_p2_f56_box b100_p2_f56_tree b100_p2_f56_ok
-          [5, 1] b100_pnone_f256_box b100_pnone_f256_tree b100_pnone_f256_ok
+          b100P256FbaseBox b100P256FbaseTree b100_p256_fbase_ok
+          [1] b100P56F2Box b100P56F2Tree b100_p56_f2_ok
+          [4] b100P26F5Box b100P26F5Tree b100_p26_f5_ok
+          [5] b100P25F6Box b100P25F6Tree b100_p25_f6_ok
+          [1] b100P6F25Box b100P6F25Tree b100_p6_f25_ok
+          [5, 1] b100P5F26Box b100P5F26Tree b100_p5_f26_ok
+          [4] b100P2F56Box b100P2F56Tree b100_p2_f56_ok
+          [5, 1] b100PnoneF256Box b100PnoneF256Tree b100_pnone_f256_ok
           (by decide)
   · by_cases hy3 : y3 ≤ 2 * h0
     · by_cases hy4 : y4 ≤ 2 * h0
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 false true true h1l h1h h2l h2h h3l h3h h4l h4h h5l
           h5h h6l h6h (le_of_not_ge hy1) hy3 hy4
-          b011_p256_fbase_box b011_p256_fbase_tree b011_p256_fbase_ok
-          [1] b011_p56_f2_box b011_p56_f2_tree b011_p56_f2_ok
-          [4] b011_p26_f5_box b011_p26_f5_tree b011_p26_f5_ok
-          [5] b011_p25_f6_box b011_p25_f6_tree b011_p25_f6_ok
-          [1] b011_p6_f25_box b011_p6_f25_tree b011_p6_f25_ok
-          [1] b011_p5_f26_box b011_p5_f26_tree b011_p5_f26_ok
-          [4, 5] b011_p2_f56_box b011_p2_f56_tree b011_p2_f56_ok
-          [1, 5] b011_pnone_f256_box b011_pnone_f256_tree b011_pnone_f256_ok
+          b011P256FbaseBox b011P256FbaseTree b011_p256_fbase_ok
+          [1] b011P56F2Box b011P56F2Tree b011_p56_f2_ok
+          [4] b011P26F5Box b011P26F5Tree b011_p26_f5_ok
+          [5] b011P25F6Box b011P25F6Tree b011_p25_f6_ok
+          [1] b011P6F25Box b011P6F25Tree b011_p6_f25_ok
+          [1] b011P5F26Box b011P5F26Tree b011_p5_f26_ok
+          [4, 5] b011P2F56Box b011P2F56Tree b011_p2_f56_ok
+          [1, 5] b011PnoneF256Box b011PnoneF256Tree b011_pnone_f256_ok
           (by decide)
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 false true false h1l h1h h2l h2h h3l h3h h4l h4h
           h5l h5h h6l h6h (le_of_not_ge hy1) hy3 (le_of_not_ge hy4)
-          b010_p256_fbase_box b010_p256_fbase_tree b010_p256_fbase_ok
-          [1] b010_p56_f2_box b010_p56_f2_tree b010_p56_f2_ok
-          [4] b010_p26_f5_box b010_p26_f5_tree b010_p26_f5_ok
-          [5] b010_p25_f6_box b010_p25_f6_tree b010_p25_f6_ok
-          [1] b010_p6_f25_box b010_p6_f25_tree b010_p6_f25_ok
-          [1] b010_p5_f26_box b010_p5_f26_tree b010_p5_f26_ok
-          [5, 4] b010_p2_f56_box b010_p2_f56_tree b010_p2_f56_ok
-          [1] b010_pnone_f256_box b010_pnone_f256_tree b010_pnone_f256_ok
+          b010P256FbaseBox b010P256FbaseTree b010_p256_fbase_ok
+          [1] b010P56F2Box b010P56F2Tree b010_p56_f2_ok
+          [4] b010P26F5Box b010P26F5Tree b010_p26_f5_ok
+          [5] b010P25F6Box b010P25F6Tree b010_p25_f6_ok
+          [1] b010P6F25Box b010P6F25Tree b010_p6_f25_ok
+          [1] b010P5F26Box b010P5F26Tree b010_p5_f26_ok
+          [5, 4] b010P2F56Box b010P2F56Tree b010_p2_f56_ok
+          [1] b010PnoneF256Box b010PnoneF256Tree b010_pnone_f256_ok
           (by decide)
     · by_cases hy4 : y4 ≤ 2 * h0
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 false false true h1l h1h h2l h2h h3l h3h h4l h4h
           h5l h5h h6l h6h (le_of_not_ge hy1) (le_of_not_ge hy3) hy4
-          b001_p256_fbase_box b001_p256_fbase_tree b001_p256_fbase_ok
-          [1] b001_p56_f2_box b001_p56_f2_tree b001_p56_f2_ok
-          [4] b001_p26_f5_box b001_p26_f5_tree b001_p26_f5_ok
-          [5] b001_p25_f6_box b001_p25_f6_tree b001_p25_f6_ok
-          [1] b001_p6_f25_box b001_p6_f25_tree b001_p6_f25_ok
-          [5] b001_p5_f26_box b001_p5_f26_tree b001_p5_f26_ok
-          [5, 4] b001_p2_f56_box b001_p2_f56_tree b001_p2_f56_ok
-          [5, 1] b001_pnone_f256_box b001_pnone_f256_tree b001_pnone_f256_ok
+          b001P256FbaseBox b001P256FbaseTree b001_p256_fbase_ok
+          [1] b001P56F2Box b001P56F2Tree b001_p56_f2_ok
+          [4] b001P26F5Box b001P26F5Tree b001_p26_f5_ok
+          [5] b001P25F6Box b001P25F6Tree b001_p25_f6_ok
+          [1] b001P6F25Box b001P6F25Tree b001_p6_f25_ok
+          [5] b001P5F26Box b001P5F26Tree b001_p5_f26_ok
+          [5, 4] b001P2F56Box b001P2F56Tree b001_p2_f56_ok
+          [5, 1] b001PnoneF256Box b001PnoneF256Tree b001_pnone_f256_ok
           (by decide)
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 false false false h1l h1h h2l h2h h3l h3h h4l h4h
           h5l h5h h6l h6h (le_of_not_ge hy1) (le_of_not_ge hy3) (le_of_not_ge hy4)
-          b000_p256_fbase_box b000_p256_fbase_tree b000_p256_fbase_ok
-          [1] b000_p56_f2_box b000_p56_f2_tree b000_p56_f2_ok
-          [4] b000_p26_f5_box b000_p26_f5_tree b000_p26_f5_ok
-          [5] b000_p25_f6_box b000_p25_f6_tree b000_p25_f6_ok
-          [1] b000_p6_f25_box b000_p6_f25_tree b000_p6_f25_ok
-          [1, 5] b000_p5_f26_box b000_p5_f26_tree b000_p5_f26_ok
-          [4] b000_p2_f56_box b000_p2_f56_tree b000_p2_f56_ok
-          [1, 5] b000_pnone_f256_box b000_pnone_f256_tree b000_pnone_f256_ok
+          b000P256FbaseBox b000P256FbaseTree b000_p256_fbase_ok
+          [1] b000P56F2Box b000P56F2Tree b000_p56_f2_ok
+          [4] b000P26F5Box b000P26F5Tree b000_p26_f5_ok
+          [5] b000P25F6Box b000P25F6Tree b000_p25_f6_ok
+          [1] b000P6F25Box b000P6F25Tree b000_p6_f25_ok
+          [1, 5] b000P5F26Box b000P5F26Tree b000_p5_f26_ok
+          [4] b000P2F56Box b000P2F56Tree b000_p2_f56_ok
+          [1, 5] b000PnoneF256Box b000PnoneF256Tree b000_pnone_f256_ok
           (by decide)
 
 /-! ## 4 L0 `V4`-Symmetry Closures -/
 
 theorem nliRestZTGIJCF4_0_0_0_1 : bank_ZTGIJCF4_0_0_0_1 := by
-  unfold bank_ZTGIJCF4_0_0_0_1 bank_ZTGIJCF4tmpl
+  unfold bank_ZTGIJCF4_0_0_0_1 bankZTGIJCF4tmpl
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
+  simp only [bankZTGIJCF4lo, bankZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
-  have hr := nliRestZTGIJCF4_1_0_0_0 y1 y5 y6 y4 y2 y3 h1l h1h h5l h5h
-    (by simpa [bank_ZTGIJCF4lo] using h6l) (by simpa [bank_ZTGIJCF4hi] using h6h)
-    (by simpa [bank_ZTGIJCF4lo] using h4l) (by simpa [bank_ZTGIJCF4hi] using h4h)
-    (by simpa [bank_ZTGIJCF4lo] using h2l) (by simpa [bank_ZTGIJCF4hi] using h2h)
-    (by simpa [bank_ZTGIJCF4lo] using h3l) (by simpa [bank_ZTGIJCF4hi] using h3h)
+  have hr := nliRestZTGIJCF4At1At0At0At0 y1 y5 y6 y4 y2 y3 h1l h1h h5l h5h
+    (by simpa [bankZTGIJCF4lo] using h6l) (by simpa [bankZTGIJCF4hi] using h6h)
+    (by simpa [bankZTGIJCF4lo] using h4l) (by simpa [bankZTGIJCF4hi] using h4h)
+    (by simpa [bankZTGIJCF4lo] using h2l) (by simpa [bankZTGIJCF4hi] using h2h)
+    (by simpa [bankZTGIJCF4lo] using h3l) (by simpa [bankZTGIJCF4hi] using h3h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 y4 y5 y6)
   have hp : permAct cOxIdx2 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y5 y6 y4 y2 y3 := by
@@ -446,16 +446,16 @@ theorem nliRestZTGIJCF4_0_0_0_1 : bank_ZTGIJCF4_0_0_0_1 := by
   · left; norm_num at hg ⊢; linarith
   · exact Or.inr hrad
 
-theorem nliRestZTGIJCF4_0_0_1_0 : bank_ZTGIJCF4_0_0_1_0 := by
-  unfold bank_ZTGIJCF4_0_0_1_0 bank_ZTGIJCF4tmpl
+theorem nliRestZTGIJCF4_0_0_1_0 : bankZTGIJCF4At0At0At1At0 := by
+  unfold bankZTGIJCF4At0At0At1At0 bankZTGIJCF4tmpl
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
+  simp only [bankZTGIJCF4lo, bankZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
-  have hr := nliRestZTGIJCF4_1_0_0_0 y1 y6 y5 y4 y3 y2 h1l h1h h6l h6h
-    (by simpa [bank_ZTGIJCF4lo] using h5l) (by simpa [bank_ZTGIJCF4hi] using h5h)
-    (by simpa [bank_ZTGIJCF4lo] using h4l) (by simpa [bank_ZTGIJCF4hi] using h4h)
-    (by simpa [bank_ZTGIJCF4lo] using h3l) (by simpa [bank_ZTGIJCF4hi] using h3h)
-    (by simpa [bank_ZTGIJCF4lo] using h2l) (by simpa [bank_ZTGIJCF4hi] using h2h)
+  have hr := nliRestZTGIJCF4At1At0At0At0 y1 y6 y5 y4 y3 y2 h1l h1h h6l h6h
+    (by simpa [bankZTGIJCF4lo] using h5l) (by simpa [bankZTGIJCF4hi] using h5h)
+    (by simpa [bankZTGIJCF4lo] using h4l) (by simpa [bankZTGIJCF4hi] using h4h)
+    (by simpa [bankZTGIJCF4lo] using h3l) (by simpa [bankZTGIJCF4hi] using h3h)
+    (by simpa [bankZTGIJCF4lo] using h2l) (by simpa [bankZTGIJCF4hi] using h2h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 y2 y3 y4 y5 y6)
   have hp : permAct cOxIdx3 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y6 y5 y4 y3 y2 := by
@@ -468,15 +468,15 @@ theorem nliRestZTGIJCF4_0_0_1_0 : bank_ZTGIJCF4_0_0_1_0 := by
   · exact Or.inr hrad
 
 theorem nliRestZTGIJCF4_0_1_0_1 : bank_ZTGIJCF4_0_1_0_1 := by
-  unfold bank_ZTGIJCF4_0_1_0_1 bank_ZTGIJCF4tmpl
+  unfold bank_ZTGIJCF4_0_1_0_1 bankZTGIJCF4tmpl
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
+  simp only [bankZTGIJCF4lo, bankZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
-  have hr := nliRestZTGIJCF4_1_1_0_0 y1 y5 y6 y4 y2 y3 h1l h1h h5l h5h
-    (by simpa [bank_ZTGIJCF4lo] using h6l) (by simpa [bank_ZTGIJCF4hi] using h6h)
-    (by simpa [bank_ZTGIJCF4lo] using h4l) (by simpa [bank_ZTGIJCF4hi] using h4h)
-    (by simpa [bank_ZTGIJCF4lo] using h2l) (by simpa [bank_ZTGIJCF4hi] using h2h)
-    (by simpa [bank_ZTGIJCF4lo] using h3l) (by simpa [bank_ZTGIJCF4hi] using h3h)
+  have hr := nliRestZTGIJCF4At1At1At0At0 y1 y5 y6 y4 y2 y3 h1l h1h h5l h5h
+    (by simpa [bankZTGIJCF4lo] using h6l) (by simpa [bankZTGIJCF4hi] using h6h)
+    (by simpa [bankZTGIJCF4lo] using h4l) (by simpa [bankZTGIJCF4hi] using h4h)
+    (by simpa [bankZTGIJCF4lo] using h2l) (by simpa [bankZTGIJCF4hi] using h2h)
+    (by simpa [bankZTGIJCF4lo] using h3l) (by simpa [bankZTGIJCF4hi] using h3h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 y4 y5 y6)
   have hp : permAct cOxIdx2 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y5 y6 y4 y2 y3 := by
@@ -488,16 +488,16 @@ theorem nliRestZTGIJCF4_0_1_0_1 : bank_ZTGIJCF4_0_1_0_1 := by
   · left; norm_num at hg ⊢; linarith
   · exact Or.inr hrad
 
-theorem nliRestZTGIJCF4_0_1_1_0 : bank_ZTGIJCF4_0_1_1_0 := by
-  unfold bank_ZTGIJCF4_0_1_1_0 bank_ZTGIJCF4tmpl
+theorem nliRestZTGIJCF4_0_1_1_0 : bankZTGIJCF4At0At1At1At0 := by
+  unfold bankZTGIJCF4At0At1At1At0 bankZTGIJCF4tmpl
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
+  simp only [bankZTGIJCF4lo, bankZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
-  have hr := nliRestZTGIJCF4_1_1_0_0 y1 y6 y5 y4 y3 y2 h1l h1h h6l h6h
-    (by simpa [bank_ZTGIJCF4lo] using h5l) (by simpa [bank_ZTGIJCF4hi] using h5h)
-    (by simpa [bank_ZTGIJCF4lo] using h4l) (by simpa [bank_ZTGIJCF4hi] using h4h)
-    (by simpa [bank_ZTGIJCF4lo] using h3l) (by simpa [bank_ZTGIJCF4hi] using h3h)
-    (by simpa [bank_ZTGIJCF4lo] using h2l) (by simpa [bank_ZTGIJCF4hi] using h2h)
+  have hr := nliRestZTGIJCF4At1At1At0At0 y1 y6 y5 y4 y3 y2 h1l h1h h6l h6h
+    (by simpa [bankZTGIJCF4lo] using h5l) (by simpa [bankZTGIJCF4hi] using h5h)
+    (by simpa [bankZTGIJCF4lo] using h4l) (by simpa [bankZTGIJCF4hi] using h4h)
+    (by simpa [bankZTGIJCF4lo] using h3l) (by simpa [bankZTGIJCF4hi] using h3h)
+    (by simpa [bankZTGIJCF4lo] using h2l) (by simpa [bankZTGIJCF4hi] using h2h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 y2 y3 y4 y5 y6)
   have hp : permAct cOxIdx3 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y6 y5 y4 y3 y2 := by

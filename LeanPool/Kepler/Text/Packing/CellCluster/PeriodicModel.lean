@@ -648,18 +648,18 @@ open scoped BigOperators
 /-! ## Section 1: Public Definitions (`TARJJUW` / `OXLZLEZ1`) -/
 
 /-- HOL `weakly_saturated` (`TARJJUW.hl:21-25`). -/
-def weakly_saturated (V : Set V3) (r r' : ℝ) : Prop :=
+def weaklySaturated (V : Set V3) (r r' : ℝ) : Prop :=
   ∀ v : V3, 2 ≤ dist (0 : V3) v → dist (0 : V3) v ≤ r' →
     ∃ u : V3, u ∈ V ∧ u ≠ 0 ∧ dist u v < r
 
 /-- HOL `cc_eps` (`OXLZLEZ1.hl:23`). -/
-def cc_eps : ℝ := 0.0057
+def ccEps : ℝ := 0.0057
 
 /-- Flyspeck constant `a_spine5` (`sphere.hl:632`). -/
-def a_spine5 : ℝ := 0.0560305
+def spine5CoefficientA : ℝ := 0.0560305
 
 /-- Flyspeck constant `b_spine5` (`sphere.hl:634`). -/
-def b_spine5 : ℝ := -0.0445813
+def spine5CoefficientB : ℝ := -0.0445813
 
 /-- HOL type `cc_v11` (`OXLZLEZ1.hl:25-27`). -/
 structure CcV11 where
@@ -671,122 +671,122 @@ structure CcV11 where
   ccCard : ℕ
 
 /-- The real data, predicate data and period of the cell cluster as a tuple. -/
-def pair_of_cc_v11 (cc : CcV11) : List (ℕ → ℝ) × (List (ℕ → Prop) × ℕ) :=
+def pairOfCcV11 (cc : CcV11) : List (ℕ → ℝ) × (List (ℕ → Prop) × ℕ) :=
   (cc.ccReals, cc.ccBools, cc.ccCard)
 
 /-- List of real-valued quantities indexed by the cell cycle. -/
-def cc_real_v11 (cc : CcV11) : List (ℕ → ℝ) := (pair_of_cc_v11 cc).1
+def ccRealV11 (cc : CcV11) : List (ℕ → ℝ) := (pairOfCcV11 cc).1
 /-- List of predicates indexed by the cell cycle. -/
-def cc_bool_v11 (cc : CcV11) : List (ℕ → Prop) := (pair_of_cc_v11 cc).2.1
+def ccBoolV11 (cc : CcV11) : List (ℕ → Prop) := (pairOfCcV11 cc).2.1
 /-- Length of the cell-cluster cycle. -/
-def cc_card_v11 (cc : CcV11) : ℕ := (pair_of_cc_v11 cc).2.2
+def ccCardV11 (cc : CcV11) : ℕ := (pairOfCcV11 cc).2.2
 
 /-- Azimuth angle at the cycle index. -/
-def cc_azim_v11 (cc : CcV11) (i : ℕ) : ℝ := (cc_real_v11 cc).getD 0 (fun _ => 0) i
+def ccAzimV11 (cc : CcV11) (i : ℕ) : ℝ := (ccRealV11 cc).getD 0 (fun _ => 0) i
 /-- Score contribution assigned to the cell at the cycle index. -/
-def cc_gg_v11 (cc : CcV11) (i : ℕ) : ℝ := (cc_real_v11 cc).getD 1 (fun _ => 0) i
+def ccGgV11 (cc : CcV11) (i : ℕ) : ℝ := (ccRealV11 cc).getD 1 (fun _ => 0) i
 /-- Score contribution used when a three-cell precedes the next cell in the cycle. -/
-def cc_gg3a_v11 (cc : CcV11) (i : ℕ) : ℝ := (cc_real_v11 cc).getD 2 (fun _ => 0) i
+def ccGg3aV11 (cc : CcV11) (i : ℕ) : ℝ := (ccRealV11 cc).getD 2 (fun _ => 0) i
 /-- Score contribution used when a three-cell follows the previous cell in the cycle. -/
-def cc_gg3b_v11 (cc : CcV11) (i : ℕ) : ℝ := (cc_real_v11 cc).getD 3 (fun _ => 0) i
+def ccGg3bV11 (cc : CcV11) (i : ℕ) : ℝ := (ccRealV11 cc).getD 3 (fun _ => 0) i
 
 /-- Subcritical classification at the given cycle index. -/
-def cc_subcrit_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 0 (fun _ => False) i
+def ccSubcritV11 (cc : CcV11) (i : ℕ) : Prop := (ccBoolV11 cc).getD 0 (fun _ => False) i
 /-- Critical classification at the given cycle index. -/
-def cc_crit_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 1 (fun _ => False) i
+def ccCritV11 (cc : CcV11) (i : ℕ) : Prop := (ccBoolV11 cc).getD 1 (fun _ => False) i
 /-- Supercritical classification at the given cycle index. -/
-def cc_supercrit_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 2 (fun _ => False) i
+def ccSupercritV11 (cc : CcV11) (i : ℕ) : Prop := (ccBoolV11 cc).getD 2 (fun _ => False) i
 /-- Small-edge condition at the given cycle index. -/
-def cc_small_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 3 (fun _ => False) i
+def ccSmallV11 (cc : CcV11) (i : ℕ) : Prop := (ccBoolV11 cc).getD 3 (fun _ => False) i
 /-- Small circumradius condition strengthening the small-edge condition. -/
-def cc_small_eta_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 4 (fun _ => False) i
+def ccSmallEtaV11 (cc : CcV11) (i : ℕ) : Prop := (ccBoolV11 cc).getD 4 (fun _ => False) i
 /-- Predicate indicating that the indexed cell is a four-cell. -/
-def cc_4cell_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 5 (fun _ => False) i
+def cc4cellV11 (cc : CcV11) (i : ℕ) : Prop := (ccBoolV11 cc).getD 5 (fun _ => False) i
 
 /-- Require the small-edge condition at two consecutive indices. -/
-def cc_hassmall_v11 (cc : CcV11) (i : ℕ) : Prop :=
-  cc_small_v11 cc i ∧ cc_small_v11 cc (i + 1)
+def ccHassmallV11 (cc : CcV11) (i : ℕ) : Prop :=
+  ccSmallV11 cc i ∧ ccSmallV11 cc (i + 1)
 
 /-- Identify a subcritical four-cell with two consecutive small edges. -/
-def cc_qu_v11 (cc : CcV11) (i : ℕ) : Prop :=
-  cc_hassmall_v11 cc i ∧ cc_4cell_v11 cc i ∧ cc_subcrit_v11 cc i
+def ccQuV11 (cc : CcV11) (i : ℕ) : Prop :=
+  ccHassmallV11 cc i ∧ cc4cellV11 cc i ∧ ccSubcritV11 cc i
 
 /-- Identify a four-cell outside the subcritical two-small-edge class. -/
-def cc_qx_v11 (cc : CcV11) (i : ℕ) : Prop := cc_4cell_v11 cc i ∧ ¬cc_qu_v11 cc i
+def ccQxV11 (cc : CcV11) (i : ℕ) : Prop := cc4cellV11 cc i ∧ ¬ccQuV11 cc i
 /-- Identify a cell outside the four-cell class. -/
-def cc_qy_v11 (cc : CcV11) (i : ℕ) : Prop := ¬cc_4cell_v11 cc i
+def ccQyV11 (cc : CcV11) (i : ℕ) : Prop := ¬cc4cellV11 cc i
 
 /-- HOL `periodic` (`OXLZLEZ1.hl:59`). -/
 def periodic {α : Type*} (f : ℕ → α) (n : ℕ) : Prop := ∀ i, f (i + n) = f i
 
 /-- Periodicity and compatibility of the discrete cell classifications. -/
-def cc_bool_model_v11 (cc : CcV11) : Prop :=
-  cc_card_v11 cc ≠ 0 ∧
-  periodic (cc_subcrit_v11 cc) (cc_card_v11 cc) ∧
-  periodic (cc_crit_v11 cc) (cc_card_v11 cc) ∧
-  periodic (cc_supercrit_v11 cc) (cc_card_v11 cc) ∧
-  periodic (cc_small_v11 cc) (cc_card_v11 cc) ∧
-  periodic (cc_small_eta_v11 cc) (cc_card_v11 cc) ∧
-  periodic (cc_4cell_v11 cc) (cc_card_v11 cc) ∧
-  (∀ i, ¬(cc_crit_v11 cc i ∧ cc_supercrit_v11 cc i)) ∧
-  (∀ i, ¬(cc_crit_v11 cc i ∧ cc_subcrit_v11 cc i)) ∧
-  (∀ i, ¬(cc_supercrit_v11 cc i ∧ cc_subcrit_v11 cc i)) ∧
-  (∀ i, cc_4cell_v11 cc i → cc_crit_v11 cc i ∨ cc_subcrit_v11 cc i ∨ cc_supercrit_v11 cc i) ∧
-  (∀ i, cc_small_eta_v11 cc i → cc_small_v11 cc i)
+def ccBoolModelV11 (cc : CcV11) : Prop :=
+  ccCardV11 cc ≠ 0 ∧
+  periodic (ccSubcritV11 cc) (ccCardV11 cc) ∧
+  periodic (ccCritV11 cc) (ccCardV11 cc) ∧
+  periodic (ccSupercritV11 cc) (ccCardV11 cc) ∧
+  periodic (ccSmallV11 cc) (ccCardV11 cc) ∧
+  periodic (ccSmallEtaV11 cc) (ccCardV11 cc) ∧
+  periodic (cc4cellV11 cc) (ccCardV11 cc) ∧
+  (∀ i, ¬(ccCritV11 cc i ∧ ccSupercritV11 cc i)) ∧
+  (∀ i, ¬(ccCritV11 cc i ∧ ccSubcritV11 cc i)) ∧
+  (∀ i, ¬(ccSupercritV11 cc i ∧ ccSubcritV11 cc i)) ∧
+  (∀ i, cc4cellV11 cc i → ccCritV11 cc i ∨ ccSubcritV11 cc i ∨ ccSupercritV11 cc i) ∧
+  (∀ i, ccSmallEtaV11 cc i → ccSmallV11 cc i)
 
 /-- Require every cell outside the four-cell class to be followed by a four-cell. -/
-def cc_bool_prep_v11 (cc : CcV11) : Prop := ∀ i, cc_qy_v11 cc i → ¬cc_qy_v11 cc (i + 1)
+def ccBoolPrepV11 (cc : CcV11) : Prop := ∀ i, ccQyV11 cc i → ¬ccQyV11 cc (i + 1)
 
 /-- Periodicity, total angle and local score inequalities for the cell cluster. -/
-def cc_real_model_v11 (cc : CcV11) : Prop :=
-  periodic (cc_azim_v11 cc) (cc_card_v11 cc) ∧
-  periodic (cc_gg_v11 cc) (cc_card_v11 cc) ∧
-  periodic (cc_gg3a_v11 cc) (cc_card_v11 cc) ∧
-  periodic (cc_gg3b_v11 cc) (cc_card_v11 cc) ∧
-  (∀ i, (0.606 : ℝ) ≤ cc_azim_v11 cc i) ∧
-  (∀ i, cc_4cell_v11 cc i → cc_azim_v11 cc i < 2.8) ∧
-  (∑ i ∈ Finset.Icc 0 (cc_card_v11 cc - 1), cc_azim_v11 cc i = 2 * Real.pi) ∧
-  ((cc_card_v11 cc = 4 ∧ ∃ i, cc_4cell_v11 cc i ∧ cc_crit_v11 cc i ∧
-      cc_qu_v11 cc (i + 1) ∧ cc_qu_v11 cc (i + 2) ∧ cc_qu_v11 cc (i + 3)) →
-    (0 : ℝ) ≤ ∑ i ∈ Finset.Icc 0 (cc_card_v11 cc - 1), cc_gg_v11 cc i) ∧
-  (∀ i, cc_qu_v11 cc i → -cc_eps ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qu_v11 cc i ∧ ¬cc_small_eta_v11 cc i → cc_eps ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qu_v11 cc i ∧ ¬cc_small_eta_v11 cc (i + 1) → cc_eps ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qu_v11 cc i ∧ cc_qy_v11 cc (i + 1) →
-    (0 : ℝ) ≤ cc_gg_v11 cc i + cc_gg3a_v11 cc (i + 1)) ∧
-  (∀ i, cc_qu_v11 cc (i + 1) ∧ cc_qy_v11 cc i →
-    (0 : ℝ) ≤ cc_gg3b_v11 cc i + cc_gg_v11 cc (i + 1)) ∧
-  (∀ i, cc_4cell_v11 cc i → a_spine5 + b_spine5 * cc_azim_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qu_v11 cc i → (-0.0659 : ℝ) + 0.042 * cc_azim_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qu_v11 cc i → (-0.0142852 : ℝ) + 0.00609451 * cc_azim_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qu_v11 cc i → (0.161517 : ℝ) - 0.119482 * cc_azim_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qx_v11 cc i → (0 : ℝ) ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qx_v11 cc i ∧ 2.3 < cc_azim_v11 cc i → cc_eps ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qx_v11 cc i ∧ cc_hassmall_v11 cc i ∧ cc_qy_v11 cc (i + 1) →
-    cc_eps ≤ cc_gg_v11 cc i + cc_gg3a_v11 cc (i + 1)) ∧
-  (∀ i, cc_qx_v11 cc (i + 1) ∧ cc_hassmall_v11 cc (i + 1) ∧ cc_qy_v11 cc i →
-    cc_eps ≤ cc_gg3b_v11 cc i + cc_gg_v11 cc (i + 1)) ∧
-  (∀ i, cc_qx_v11 cc i ∧ cc_small_v11 cc i ∧ ¬cc_small_v11 cc (i + 1) →
-    cc_eps ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qx_v11 cc i ∧ cc_small_v11 cc (i + 1) ∧ ¬cc_small_v11 cc i →
-    cc_eps ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qx_v11 cc i ∧ cc_hassmall_v11 cc i →
-    (0.213849 : ℝ) - 0.119482 * cc_azim_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qx_v11 cc i ∧ cc_hassmall_v11 cc i ∧ cc_supercrit_v11 cc i →
-    (0.00457511 : ℝ) + 0.00609451 * cc_azim_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qy_v11 cc i → cc_gg3a_v11 cc i + cc_gg3b_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qy_v11 cc i → (0 : ℝ) ≤ cc_gg3a_v11 cc i) ∧
-  (∀ i, cc_qy_v11 cc i → (0 : ℝ) ≤ cc_gg3b_v11 cc i) ∧
-  (∀ i, cc_qy_v11 cc i → (0.008 : ℝ) * cc_azim_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qy_v11 cc i ∧ cc_small_eta_v11 cc i ∧ ¬cc_small_eta_v11 cc (i + 1) ∧
-    cc_azim_v11 cc i < 1.074 → a_spine5 + b_spine5 * cc_azim_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qy_v11 cc i ∧ ¬cc_small_eta_v11 cc i ∧ cc_small_eta_v11 cc (i + 1) ∧
-    cc_azim_v11 cc i < 1.074 → a_spine5 + b_spine5 * cc_azim_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qy_v11 cc i ∧ cc_small_eta_v11 cc i ∧ cc_small_eta_v11 cc (i + 1) →
-    a_spine5 + b_spine5 * cc_azim_v11 cc i ≤ cc_gg_v11 cc i) ∧
-  (∀ i, cc_qy_v11 cc i ∧ cc_small_eta_v11 cc i ∧ cc_small_eta_v11 cc (i + 1) ∧
-    (1.946 : ℝ) ≤ cc_azim_v11 cc i ∧ cc_azim_v11 cc i ≤ 2.089 →
-    (3 : ℝ) * cc_eps ≤ cc_gg_v11 cc i)
+def ccRealModelV11 (cc : CcV11) : Prop :=
+  periodic (ccAzimV11 cc) (ccCardV11 cc) ∧
+  periodic (ccGgV11 cc) (ccCardV11 cc) ∧
+  periodic (ccGg3aV11 cc) (ccCardV11 cc) ∧
+  periodic (ccGg3bV11 cc) (ccCardV11 cc) ∧
+  (∀ i, (0.606 : ℝ) ≤ ccAzimV11 cc i) ∧
+  (∀ i, cc4cellV11 cc i → ccAzimV11 cc i < 2.8) ∧
+  (∑ i ∈ Finset.Icc 0 (ccCardV11 cc - 1), ccAzimV11 cc i = 2 * Real.pi) ∧
+  ((ccCardV11 cc = 4 ∧ ∃ i, cc4cellV11 cc i ∧ ccCritV11 cc i ∧
+      ccQuV11 cc (i + 1) ∧ ccQuV11 cc (i + 2) ∧ ccQuV11 cc (i + 3)) →
+    (0 : ℝ) ≤ ∑ i ∈ Finset.Icc 0 (ccCardV11 cc - 1), ccGgV11 cc i) ∧
+  (∀ i, ccQuV11 cc i → -ccEps ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQuV11 cc i ∧ ¬ccSmallEtaV11 cc i → ccEps ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQuV11 cc i ∧ ¬ccSmallEtaV11 cc (i + 1) → ccEps ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQuV11 cc i ∧ ccQyV11 cc (i + 1) →
+    (0 : ℝ) ≤ ccGgV11 cc i + ccGg3aV11 cc (i + 1)) ∧
+  (∀ i, ccQuV11 cc (i + 1) ∧ ccQyV11 cc i →
+    (0 : ℝ) ≤ ccGg3bV11 cc i + ccGgV11 cc (i + 1)) ∧
+  (∀ i, cc4cellV11 cc i → spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQuV11 cc i → (-0.0659 : ℝ) + 0.042 * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQuV11 cc i → (-0.0142852 : ℝ) + 0.00609451 * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQuV11 cc i → (0.161517 : ℝ) - 0.119482 * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQxV11 cc i → (0 : ℝ) ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQxV11 cc i ∧ 2.3 < ccAzimV11 cc i → ccEps ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQxV11 cc i ∧ ccHassmallV11 cc i ∧ ccQyV11 cc (i + 1) →
+    ccEps ≤ ccGgV11 cc i + ccGg3aV11 cc (i + 1)) ∧
+  (∀ i, ccQxV11 cc (i + 1) ∧ ccHassmallV11 cc (i + 1) ∧ ccQyV11 cc i →
+    ccEps ≤ ccGg3bV11 cc i + ccGgV11 cc (i + 1)) ∧
+  (∀ i, ccQxV11 cc i ∧ ccSmallV11 cc i ∧ ¬ccSmallV11 cc (i + 1) →
+    ccEps ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQxV11 cc i ∧ ccSmallV11 cc (i + 1) ∧ ¬ccSmallV11 cc i →
+    ccEps ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQxV11 cc i ∧ ccHassmallV11 cc i →
+    (0.213849 : ℝ) - 0.119482 * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQxV11 cc i ∧ ccHassmallV11 cc i ∧ ccSupercritV11 cc i →
+    (0.00457511 : ℝ) + 0.00609451 * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQyV11 cc i → ccGg3aV11 cc i + ccGg3bV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQyV11 cc i → (0 : ℝ) ≤ ccGg3aV11 cc i) ∧
+  (∀ i, ccQyV11 cc i → (0 : ℝ) ≤ ccGg3bV11 cc i) ∧
+  (∀ i, ccQyV11 cc i → (0.008 : ℝ) * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQyV11 cc i ∧ ccSmallEtaV11 cc i ∧ ¬ccSmallEtaV11 cc (i + 1) ∧
+    ccAzimV11 cc i < 1.074 → spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQyV11 cc i ∧ ¬ccSmallEtaV11 cc i ∧ ccSmallEtaV11 cc (i + 1) ∧
+    ccAzimV11 cc i < 1.074 → spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQyV11 cc i ∧ ccSmallEtaV11 cc i ∧ ccSmallEtaV11 cc (i + 1) →
+    spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+  (∀ i, ccQyV11 cc i ∧ ccSmallEtaV11 cc i ∧ ccSmallEtaV11 cc (i + 1) ∧
+    (1.946 : ℝ) ≤ ccAzimV11 cc i ∧ ccAzimV11 cc i ≤ 2.089 →
+    (3 : ℝ) * ccEps ≤ ccGgV11 cc i)
 
 /-! ## Section 2: Periodicity Toolkit -/
 
@@ -856,19 +856,19 @@ private lemma sum_range_5 (f : ℕ → ℝ) :
 private lemma pi_two_bounds : (6.283184 : ℝ) < 2 * Real.pi ∧ 2 * Real.pi < 6.283186 :=
   ⟨by linarith [Real.pi_gt_d6], by linarith [Real.pi_lt_d6]⟩
 
-private lemma periodic_qu {cc : CcV11} (hb : cc_bool_model_v11 cc) :
-    periodic (cc_qu_v11 cc) (cc_card_v11 cc) := fun i => by
+private lemma periodic_qu {cc : CcV11} (hb : ccBoolModelV11 cc) :
+    periodic (ccQuV11 cc) (ccCardV11 cc) := fun i => by
   obtain ⟨_, hp_sub, _, _, hp_sm, _, hp_c4, _⟩ := hb
-  change ((cc_small_v11 cc (i + cc_card_v11 cc) ∧ cc_small_v11 cc (i + cc_card_v11 cc + 1)) ∧
-      cc_4cell_v11 cc (i + cc_card_v11 cc) ∧ cc_subcrit_v11 cc (i + cc_card_v11 cc)) =
-    ((cc_small_v11 cc i ∧ cc_small_v11 cc (i + 1)) ∧ cc_4cell_v11 cc i ∧ cc_subcrit_v11 cc i)
+  change ((ccSmallV11 cc (i + ccCardV11 cc) ∧ ccSmallV11 cc (i + ccCardV11 cc + 1)) ∧
+      cc4cellV11 cc (i + ccCardV11 cc) ∧ ccSubcritV11 cc (i + ccCardV11 cc)) =
+    ((ccSmallV11 cc i ∧ ccSmallV11 cc (i + 1)) ∧ cc4cellV11 cc i ∧ ccSubcritV11 cc i)
   rw [Nat.add_right_comm, hp_sm i, hp_sm (i + 1), hp_c4 i, hp_sub i]
 
-private lemma periodic_qx {cc : CcV11} (hb : cc_bool_model_v11 cc) :
-    periodic (cc_qx_v11 cc) (cc_card_v11 cc) := fun i => by
+private lemma periodic_qx {cc : CcV11} (hb : ccBoolModelV11 cc) :
+    periodic (ccQxV11 cc) (ccCardV11 cc) := fun i => by
   have hp_qu := periodic_qu hb
-  change (cc_4cell_v11 cc (i + cc_card_v11 cc) ∧ ¬cc_qu_v11 cc (i + cc_card_v11 cc)) =
-    (cc_4cell_v11 cc i ∧ ¬cc_qu_v11 cc i)
+  change (cc4cellV11 cc (i + ccCardV11 cc) ∧ ¬ccQuV11 cc (i + ccCardV11 cc)) =
+    (cc4cellV11 cc i ∧ ¬ccQuV11 cc i)
   rw [hb.2.2.2.2.2.2.1 i, hp_qu i]
 
 private lemma filter_singleton_off {P : ℕ → Prop} [DecidablePred P] {n : ℕ} (hn0 : n ≠ 0)
@@ -898,48 +898,48 @@ private lemma filter_not_empty_all {P : ℕ → Prop} [DecidablePred P] {n : ℕ
      by rw [← periodic_mod hpP hn0]; exact hni⟩
   have := Finset.card_pos.mpr ⟨i % n, hmem⟩; omega
 
-private lemma cc_right_eps {cc : CcV11} (hr : cc_real_model_v11 cc) (k : ℕ)
-    (hy : cc_qy_v11 cc k) (hc4 : cc_4cell_v11 cc (k + 1)) (hsm2 : cc_small_v11 cc (k + 2))
-    (hnsme1 : ¬cc_small_eta_v11 cc (k + 1)) :
-    cc_eps ≤ cc_gg3b_v11 cc k + cc_gg_v11 cc (k + 1) := by
-  by_cases hqu1 : cc_qu_v11 cc (k + 1)
+private lemma cc_right_eps {cc : CcV11} (hr : ccRealModelV11 cc) (k : ℕ)
+    (hy : ccQyV11 cc k) (hc4 : cc4cellV11 cc (k + 1)) (hsm2 : ccSmallV11 cc (k + 2))
+    (hnsme1 : ¬ccSmallEtaV11 cc (k + 1)) :
+    ccEps ≤ ccGg3bV11 cc k + ccGgV11 cc (k + 1) := by
+  by_cases hqu1 : ccQuV11 cc (k + 1)
   · linarith [hr.2.2.2.2.2.2.2.2.2.1 (k + 1) ⟨hqu1, hnsme1⟩,
     hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k hy]
-  · have hqx1 : cc_qx_v11 cc (k + 1) := ⟨hc4, hqu1⟩
-    by_cases hsm1 : cc_small_v11 cc (k + 1)
+  · have hqx1 : ccQxV11 cc (k + 1) := ⟨hc4, hqu1⟩
+    by_cases hsm1 : ccSmallV11 cc (k + 1)
     · exact hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k ⟨hqx1, ⟨hsm1, hsm2⟩, hy⟩
     · linarith [hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (k + 1) ⟨hqx1, hsm2, hsm1⟩,
         hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k hy]
 
-private lemma cc_left_eps {cc : CcV11} (hr : cc_real_model_v11 cc) (j : ℕ)
-    (hc4 : cc_4cell_v11 cc j) (hy : cc_qy_v11 cc (j + 1)) (hsm0 : cc_small_v11 cc j)
-    (hnsme1 : ¬cc_small_eta_v11 cc (j + 1)) :
-    cc_eps ≤ cc_gg_v11 cc j + cc_gg3a_v11 cc (j + 1) := by
-  by_cases hqu0 : cc_qu_v11 cc j
+private lemma cc_left_eps {cc : CcV11} (hr : ccRealModelV11 cc) (j : ℕ)
+    (hc4 : cc4cellV11 cc j) (hy : ccQyV11 cc (j + 1)) (hsm0 : ccSmallV11 cc j)
+    (hnsme1 : ¬ccSmallEtaV11 cc (j + 1)) :
+    ccEps ≤ ccGgV11 cc j + ccGg3aV11 cc (j + 1) := by
+  by_cases hqu0 : ccQuV11 cc j
   · linarith [hr.2.2.2.2.2.2.2.2.2.2.1 j ⟨hqu0, hnsme1⟩,
       hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (j + 1) hy]
-  · have hqx0 : cc_qx_v11 cc j := ⟨hc4, hqu0⟩
-    by_cases hsm1 : cc_small_v11 cc (j + 1)
+  · have hqx0 : ccQxV11 cc j := ⟨hc4, hqu0⟩
+    by_cases hsm1 : ccSmallV11 cc (j + 1)
     · exact hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 j ⟨hqx0, ⟨hsm0, hsm1⟩, hy⟩
     · linarith [hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 j ⟨hqx0, hsm0, hsm1⟩,
         hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (j + 1) hy]
 
-private lemma cc_isolated_qu (cc : CcV11) (hb : cc_bool_model_v11 cc) (hp : cc_bool_prep_v11 cc)
-    (hr : cc_real_model_v11 cc) (hsum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_gg_v11 cc i < 0) :
-    ∃ i0, cc_qu_v11 cc i0 ∧ cc_gg_v11 cc i0 < 0 ∧
-      cc_4cell_v11 cc (i0 + 1) ∧ cc_4cell_v11 cc (i0 + cc_card_v11 cc - 1) := by
+private lemma cc_isolated_qu (cc : CcV11) (hb : ccBoolModelV11 cc) (hp : ccBoolPrepV11 cc)
+    (hr : ccRealModelV11 cc) (hsum : ∑ i ∈ Finset.range (ccCardV11 cc), ccGgV11 cc i < 0) :
+    ∃ i0, ccQuV11 cc i0 ∧ ccGgV11 cc i0 < 0 ∧
+      cc4cellV11 cc (i0 + 1) ∧ cc4cellV11 cc (i0 + ccCardV11 cc - 1) := by
   classical
-  set n := cc_card_v11 cc
+  set n := ccCardV11 cc
   have hn0 := hb.1
-  have hp_qy : periodic (cc_qy_v11 cc) n := fun i => congrArg Not (hb.2.2.2.2.2.2.1 i)
+  have hp_qy : periodic (ccQyV11 cc) n := fun i => congrArg Not (hb.2.2.2.2.2.2.1 i)
   have hp_qu := periodic_qu hb
   let chg : ℕ → ℝ := fun i =>
-    if cc_qy_v11 cc i then cc_gg_v11 cc i - cc_gg3a_v11 cc i - cc_gg3b_v11 cc i
-    else cc_gg_v11 cc i + (if cc_qy_v11 cc (i + 1) then cc_gg3a_v11 cc (i + 1) else 0) +
-      (if cc_qy_v11 cc (i + n - 1) then cc_gg3b_v11 cc (i + n - 1) else 0)
-  have hchg_sum : ∑ i ∈ Finset.range n, chg i = ∑ i ∈ Finset.range n, cc_gg_v11 cc i := by
-    let fA : ℕ → ℝ := fun i => if cc_qy_v11 cc i then cc_gg3a_v11 cc i else 0
-    let fB : ℕ → ℝ := fun i => if cc_qy_v11 cc i then cc_gg3b_v11 cc i else 0
+    if ccQyV11 cc i then ccGgV11 cc i - ccGg3aV11 cc i - ccGg3bV11 cc i
+    else ccGgV11 cc i + (if ccQyV11 cc (i + 1) then ccGg3aV11 cc (i + 1) else 0) +
+      (if ccQyV11 cc (i + n - 1) then ccGg3bV11 cc (i + n - 1) else 0)
+  have hchg_sum : ∑ i ∈ Finset.range n, chg i = ∑ i ∈ Finset.range n, ccGgV11 cc i := by
+    let fA : ℕ → ℝ := fun i => if ccQyV11 cc i then ccGg3aV11 cc i else 0
+    let fB : ℕ → ℝ := fun i => if ccQyV11 cc i then ccGg3bV11 cc i else 0
     have hp_fA : periodic fA n := fun i => by
       simp only [fA, hp_qy i]
       split_ifs
@@ -950,13 +950,13 @@ private lemma cc_isolated_qu (cc : CcV11) (hb : cc_bool_model_v11 cc) (hp : cc_b
       split_ifs
       · exact hr.2.2.2.1 i
       · rfl
-    have hterm : ∀ i, chg i = cc_gg_v11 cc i + fA (i + 1) - fA i + fB (i + n - 1) - fB i := by
+    have hterm : ∀ i, chg i = ccGgV11 cc i + fA (i + 1) - fA i + fB (i + n - 1) - fB i := by
       intro i
-      by_cases hy : cc_qy_v11 cc i
-      · have hy1 : ¬cc_qy_v11 cc (i + 1) := hp i hy
-        have hyp : ¬cc_qy_v11 cc (i + n - 1) := fun h => hp (i + n - 1) h (by
+      by_cases hy : ccQyV11 cc i
+      · have hy1 : ¬ccQyV11 cc (i + 1) := hp i hy
+        have hyp : ¬ccQyV11 cc (i + n - 1) := fun h => hp (i + n - 1) h (by
           have : i + n - 1 + 1 = i + n := by omega
-          change cc_qy_v11 cc (i + n - 1 + 1)
+          change ccQyV11 cc (i + n - 1 + 1)
           rw [this, hp_qy i]; exact hy)
         simp only [chg, fA, fB, hy, hy1, hyp, ↓reduceIte]; ring
       · simp only [chg, fA, fB, hy, ↓reduceIte]; ring
@@ -971,65 +971,65 @@ private lemma cc_isolated_qu (cc : CcV11) (hb : cc_bool_model_v11 cc) (hp : cc_b
     by_contra hall; push Not at hall
     linarith [Finset.sum_nonneg hall]
   obtain ⟨i0, _, hneg⟩ := hex_neg
-  by_cases hy : cc_qy_v11 cc i0
+  by_cases hy : ccQyV11 cc i0
   · simp only [chg, hy, ↓reduceIte] at hneg
     linarith [hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 i0 hy]
   · simp only [chg, hy, ↓reduceIte] at hneg
-    have h4 : cc_4cell_v11 cc i0 := by unfold cc_qy_v11 at hy; push Not at hy; exact hy
-    have hqu : cc_qu_v11 cc i0 := by
+    have h4 : cc4cellV11 cc i0 := by unfold ccQyV11 at hy; push Not at hy; exact hy
+    have hqu : ccQuV11 cc i0 := by
       by_contra hnq
-      have h1 : 0 ≤ (if cc_qy_v11 cc (i0 + 1) then cc_gg3a_v11 cc (i0 + 1) else 0) := by
+      have h1 : 0 ≤ (if ccQyV11 cc (i0 + 1) then ccGg3aV11 cc (i0 + 1) else 0) := by
         split <;> [exact hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 _ ‹_›; exact
           le_rfl]
-      have h2 : 0 ≤ (if cc_qy_v11 cc (i0 + n - 1) then cc_gg3b_v11 cc (i0 + n - 1) else 0) := by
+      have h2 : 0 ≤ (if ccQyV11 cc (i0 + n - 1) then ccGg3bV11 cc (i0 + n - 1) else 0) := by
         split <;> [exact hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 _ ‹_›; exact
           le_rfl]
       linarith [hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 i0 ⟨h4, hnq⟩]
-    have hc4_next : cc_4cell_v11 cc (i0 + 1) := by
+    have hc4_next : cc4cellV11 cc (i0 + 1) := by
       by_contra hy1
-      have h2 : 0 ≤ (if cc_qy_v11 cc (i0 + n - 1) then cc_gg3b_v11 cc (i0 + n - 1) else 0) := by
+      have h2 : 0 ≤ (if ccQyV11 cc (i0 + n - 1) then ccGg3bV11 cc (i0 + n - 1) else 0) := by
         split <;> [exact hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 _ ‹_›; exact
           le_rfl]
-      have hqy1 : cc_qy_v11 cc (i0 + 1) := hy1
+      have hqy1 : ccQyV11 cc (i0 + 1) := hy1
       simp only [hqy1, ↓reduceIte] at hneg
       linarith [hr.2.2.2.2.2.2.2.2.2.2.2.1 i0 ⟨hqu, hqy1⟩]
-    have hc4_prev : cc_4cell_v11 cc (i0 + n - 1) := by
+    have hc4_prev : cc4cellV11 cc (i0 + n - 1) := by
       by_contra hyp
-      have h1 : 0 ≤ (if cc_qy_v11 cc (i0 + 1) then cc_gg3a_v11 cc (i0 + 1) else 0) := by
+      have h1 : 0 ≤ (if ccQyV11 cc (i0 + 1) then ccGg3aV11 cc (i0 + 1) else 0) := by
         split <;> [exact hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 _ ‹_›; exact
           le_rfl]
-      have hqyp : cc_qy_v11 cc (i0 + n - 1) := hyp
+      have hqyp : ccQyV11 cc (i0 + n - 1) := hyp
       simp only [hqyp, ↓reduceIte] at hneg
-      have hqu' : cc_qu_v11 cc (i0 + n - 1 + 1) := by
+      have hqu' : ccQuV11 cc (i0 + n - 1 + 1) := by
         rw [show i0 + n - 1 + 1 = i0 + n by omega, hp_qu i0]; exact hqu
-      have hgg_eq : cc_gg_v11 cc (i0 + n - 1 + 1) = cc_gg_v11 cc i0 := by
+      have hgg_eq : ccGgV11 cc (i0 + n - 1 + 1) = ccGgV11 cc i0 := by
         rw [show i0 + n - 1 + 1 = i0 + n by omega, hr.2.1 i0]
       linarith [hr.2.2.2.2.2.2.2.2.2.2.2.2.1 (i0 + n - 1) ⟨hqu', hqyp⟩]
-    have hnqy1 : ¬cc_qy_v11 cc (i0 + 1) := not_not.mpr hc4_next
-    have hnqyp : ¬cc_qy_v11 cc (i0 + n - 1) := not_not.mpr hc4_prev
+    have hnqy1 : ¬ccQyV11 cc (i0 + 1) := not_not.mpr hc4_next
+    have hnqyp : ¬ccQyV11 cc (i0 + n - 1) := not_not.mpr hc4_prev
     simp only [hnqy1, hnqyp, ↓reduceIte, add_zero] at hneg
     exact ⟨i0, hqu, hneg, hc4_next, hc4_prev⟩
 
-private lemma cc_case_a (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_model_v11 cc)
-    (hn : cc_card_v11 cc = 5)
-    (hSy : (@Finset.filter ℕ (cc_qy_v11 cc) (fun _ => Classical.propDecidable _)
-      (Finset.range (cc_card_v11 cc))).card = 1)
-    (hsum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_gg_v11 cc i < 0)
-    (haz_sum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_azim_v11 cc i = 2 * Real.pi)
+private lemma cc_case_a (cc : CcV11) (hb : ccBoolModelV11 cc) (hr : ccRealModelV11 cc)
+    (hn : ccCardV11 cc = 5)
+    (hSy : (@Finset.filter ℕ (ccQyV11 cc) (fun _ => Classical.propDecidable _)
+      (Finset.range (ccCardV11 cc))).card = 1)
+    (hsum : ∑ i ∈ Finset.range (ccCardV11 cc), ccGgV11 cc i < 0)
+    (haz_sum : ∑ i ∈ Finset.range (ccCardV11 cc), ccAzimV11 cc i = 2 * Real.pi)
     (hspine : ∀ az_qy : ℝ,
-      ∑ i ∈ (@Finset.filter ℕ (cc_qy_v11 cc) (fun _ => Classical.propDecidable _)
-        (Finset.range (cc_card_v11 cc))),
-      cc_azim_v11 cc i = az_qy →
-      4 * a_spine5 + b_spine5 * (2 * Real.pi) + (0.008 - b_spine5) * az_qy < 0) : False := by
+      ∑ i ∈ (@Finset.filter ℕ (ccQyV11 cc) (fun _ => Classical.propDecidable _)
+        (Finset.range (ccCardV11 cc))),
+      ccAzimV11 cc i = az_qy →
+      4 * spine5CoefficientA + spine5CoefficientB * (2 * Real.pi) + (0.008 - spine5CoefficientB) * az_qy < 0) : False := by
   classical
-  let n := cc_card_v11 cc
+  let n := ccCardV11 cc
   have hn0 := hb.1
-  have hp_qy : periodic (cc_qy_v11 cc) n := fun i => congrArg Not (hb.2.2.2.2.2.2.1 i)
-  let Sy := (Finset.range n).filter (cc_qy_v11 cc)
+  have hp_qy : periodic (ccQyV11 cc) n := fun i => congrArg Not (hb.2.2.2.2.2.2.1 i)
+  let Sy := (Finset.range n).filter (ccQyV11 cc)
   have hSy' : Sy.card = 1 := by convert hSy
   obtain ⟨k, hkSy⟩ := Finset.card_pos.mp (by omega : 0 < Sy.card)
-  have hqy_k : cc_qy_v11 cc k := (Finset.mem_filter.mp hkSy).2
-  have hc4_off : ∀ d, 1 ≤ d → d ≤ 4 → cc_4cell_v11 cc (k + d) := fun d hd1 hd4 => by
+  have hqy_k : ccQyV11 cc k := (Finset.mem_filter.mp hkSy).2
+  have hc4_off : ∀ d, 1 ≤ d → d ≤ 4 → cc4cellV11 cc (k + d) := fun d hd1 hd4 => by
     by_contra hqy'
     exact filter_singleton_off hn0 hp_qy hkSy hSy hd1 (by omega) hqy'
   have h5gg := hsum
@@ -1041,53 +1041,53 @@ private lemma cc_case_a (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
     have hle := Finset.card_le_card (Finset.insert_subset_iff.mpr ⟨hx,
       Finset.singleton_subset_iff.mpr hkSy⟩)
     rw [Finset.card_insert_of_notMem (by simp [hne]), Finset.card_singleton] at hle; omega⟩
-  have hspine_k := hspine (cc_azim_v11 cc k) (by rw [show (Finset.range (cc_card_v11 cc)).filter
-    (cc_qy_v11 cc) = Sy from rfl, hSy_eq, Finset.sum_singleton])
+  have hspine_k := hspine (ccAzimV11 cc k) (by rw [show (Finset.range (ccCardV11 cc)).filter
+    (ccQyV11 cc) = Sy from rfl, hSy_eq, Finset.sum_singleton])
   have hpi := pi_two_bounds
-  have haz_lt : cc_azim_v11 cc k < 1.074 := by
+  have haz_lt : ccAzimV11 cc k < 1.074 := by
     by_contra hge; push Not at hge
-    norm_num [a_spine5, b_spine5] at hspine_k
+    norm_num [spine5CoefficientA, spine5CoefficientB] at hspine_k
     nlinarith [hpi.2]
-  have hno_sp : ¬(a_spine5 + b_spine5 * cc_azim_v11 cc k ≤ cc_gg_v11 cc k) := fun hsp0 => by
+  have hno_sp : ¬(spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc k ≤ ccGgV11 cc k) := fun hsp0 => by
     have hsp := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.1
     have h1' := hsp (k + 1) (hc4_off 1 (by omega) (by omega))
     have h2' := hsp (k + 2) (hc4_off 2 (by omega) (by omega))
     have h3' := hsp (k + 3) (hc4_off 3 (by omega) (by omega))
     have h4' := hsp (k + 4) (hc4_off 4 (by omega) (by omega))
     simp only [add_zero] at h5gg h5az
-    norm_num [a_spine5, b_spine5] at hsp0 h1' h2' h3' h4'
+    norm_num [spine5CoefficientA, spine5CoefficientB] at hsp0 h1' h2' h3' h4'
     linarith [hpi.2]
-  have hnsme0 : ¬cc_small_eta_v11 cc k := fun h0' => hno_sp (by
-    by_cases h1' : cc_small_eta_v11 cc (k + 1)
+  have hnsme0 : ¬ccSmallEtaV11 cc k := fun h0' => hno_sp (by
+    by_cases h1' : ccSmallEtaV11 cc (k + 1)
     · exact hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k ⟨hqy_k, h0', h1'⟩
     · exact hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k ⟨hqy_k, h0', h1',
       haz_lt⟩)
-  have hnsme1 : ¬cc_small_eta_v11 cc (k + 1) := fun h1' => hno_sp
+  have hnsme1 : ¬ccSmallEtaV11 cc (k + 1) := fun h1' => hno_sp
     (hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k ⟨hqy_k, hnsme0, h1',
       haz_lt⟩)
-  have hqy_k5 : cc_qy_v11 cc (k + 4 + 1) := by rw [show k + 4 + 1 = k + n by omega, hp_qy k]; exact
+  have hqy_k5 : ccQyV11 cc (k + 4 + 1) := by rw [show k + 4 + 1 = k + n by omega, hp_qy k]; exact
     hqy_k
-  have hnsme5 : ¬cc_small_eta_v11 cc (k + 4 + 1) := by
+  have hnsme5 : ¬ccSmallEtaV11 cc (k + 4 + 1) := by
     rw [show k + 4 + 1 = k + n by omega, hb.2.2.2.2.2.1 k]; exact hnsme0
-  have hg3a5 : cc_gg3a_v11 cc (k + 4 + 1) = cc_gg3a_v11 cc k := by
+  have hg3a5 : ccGg3aV11 cc (k + 4 + 1) = ccGg3aV11 cc k := by
     rw [show k + 4 + 1 = k + n by omega, hr.2.2.1 k]
   have h3ab := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k hqy_k
   have h3a_nn := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k hqy_k
   have h3b_nn := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k hqy_k
-  have hgg1_nn : 0 ≤ cc_gg3b_v11 cc k + cc_gg_v11 cc (k + 1) := by
-    by_cases hq : cc_qu_v11 cc (k + 1)
+  have hgg1_nn : 0 ≤ ccGg3bV11 cc k + ccGgV11 cc (k + 1) := by
+    by_cases hq : ccQuV11 cc (k + 1)
     · exact hr.2.2.2.2.2.2.2.2.2.2.2.2.1 k ⟨hq, hqy_k⟩
     · linarith [hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (k + 1) ⟨hc4_off 1 (by omega) (by omega),
       hq⟩]
-  have hgg4_nn : 0 ≤ cc_gg_v11 cc (k + 4) + cc_gg3a_v11 cc k := by
-    by_cases hq : cc_qu_v11 cc (k + 4)
+  have hgg4_nn : 0 ≤ ccGgV11 cc (k + 4) + ccGg3aV11 cc k := by
+    by_cases hq : ccQuV11 cc (k + 4)
     · rw [← hg3a5]; exact hr.2.2.2.2.2.2.2.2.2.2.2.1 (k + 4) ⟨hq, hqy_k5⟩
     · linarith [hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (k + 4) ⟨hc4_off 4 (by omega) (by omega),
       hq⟩]
   have hqu_lo := hr.2.2.2.2.2.2.2.2.1
   have hqx_nn := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   simp only [add_zero] at h5gg
-  by_cases hq2 : cc_qu_v11 cc (k + 2) <;> by_cases hq3 : cc_qu_v11 cc (k + 3)
+  by_cases hq2 : ccQuV11 cc (k + 2) <;> by_cases hq3 : ccQuV11 cc (k + 3)
   · have hR := cc_right_eps hr k hqy_k (hc4_off 1 (by omega) (by omega)) hq2.1.1 hnsme1
     have hL := cc_left_eps hr (k + 4) (hc4_off 4 (by omega) (by omega)) hqy_k5 hq3.1.2 hnsme5
     rw [hg3a5] at hL; linarith [hqu_lo (k + 2) hq2, hqu_lo (k + 3) hq3]
@@ -1099,74 +1099,74 @@ private lemma cc_case_a (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
   · linarith [hqx_nn (k + 2) ⟨hc4_off 2 (by omega) (by omega), hq2⟩,
       hqx_nn (k + 3) ⟨hc4_off 3 (by omega) (by omega), hq3⟩]
 
-private lemma cc_case_b (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_model_v11 cc)
-    (hn : cc_card_v11 cc = 4)
-    (hSy : (@Finset.filter ℕ (cc_qy_v11 cc) (fun _ => Classical.propDecidable _)
-      (Finset.range (cc_card_v11 cc))).card = 1)
-    (hsum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_gg_v11 cc i < 0)
-    (haz_sum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_azim_v11 cc i = 2 * Real.pi) : False := by
+private lemma cc_case_b (cc : CcV11) (hb : ccBoolModelV11 cc) (hr : ccRealModelV11 cc)
+    (hn : ccCardV11 cc = 4)
+    (hSy : (@Finset.filter ℕ (ccQyV11 cc) (fun _ => Classical.propDecidable _)
+      (Finset.range (ccCardV11 cc))).card = 1)
+    (hsum : ∑ i ∈ Finset.range (ccCardV11 cc), ccGgV11 cc i < 0)
+    (haz_sum : ∑ i ∈ Finset.range (ccCardV11 cc), ccAzimV11 cc i = 2 * Real.pi) : False := by
   classical
-  let n := cc_card_v11 cc
+  let n := ccCardV11 cc
   have hn0 := hb.1
-  have hp_qy : periodic (cc_qy_v11 cc) n := fun i => congrArg Not (hb.2.2.2.2.2.2.1 i)
-  let Sy := (Finset.range n).filter (cc_qy_v11 cc)
+  have hp_qy : periodic (ccQyV11 cc) n := fun i => congrArg Not (hb.2.2.2.2.2.2.1 i)
+  let Sy := (Finset.range n).filter (ccQyV11 cc)
   have hSy' : Sy.card = 1 := by convert hSy
   obtain ⟨k, hkSy⟩ := Finset.card_pos.mp (by omega : 0 < Sy.card)
-  have hqy_k : cc_qy_v11 cc k := (Finset.mem_filter.mp hkSy).2
-  have hc4_off : ∀ d, 1 ≤ d → d ≤ 3 → cc_4cell_v11 cc (k + d) := fun d hd1 hd3 => by
+  have hqy_k : ccQyV11 cc k := (Finset.mem_filter.mp hkSy).2
+  have hc4_off : ∀ d, 1 ≤ d → d ≤ 3 → cc4cellV11 cc (k + d) := fun d hd1 hd3 => by
     by_contra hqy'
     exact filter_singleton_off hn0 hp_qy hkSy hSy hd1 (by omega) hqy'
   have h4gg := hsum; rw [← periodic_sum_shift hr.2.1 hn0 k, hn, sum_range_4] at h4gg
   have h4az := haz_sum; rw [← periodic_sum_shift hr.1 hn0 k, hn, sum_range_4] at h4az
   simp only [add_zero] at h4gg h4az
-  have hqy_k4 : cc_qy_v11 cc (k + 3 + 1) := by rw [show k + 3 + 1 = k + n by omega, hp_qy k]; exact
+  have hqy_k4 : ccQyV11 cc (k + 3 + 1) := by rw [show k + 3 + 1 = k + n by omega, hp_qy k]; exact
     hqy_k
-  have hg3a4 : cc_gg3a_v11 cc (k + 3 + 1) = cc_gg3a_v11 cc k := by
+  have hg3a4 : ccGg3aV11 cc (k + 3 + 1) = ccGg3aV11 cc k := by
     rw [show k + 3 + 1 = k + n by omega, hr.2.2.1 k]
   have h3ab := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k hqy_k
   have h3a_nn := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k hqy_k
   have h3b_nn := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k hqy_k
   have hqx_nn := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hqu_lo := hr.2.2.2.2.2.2.2.2.1
-  have hgg1_nn : 0 ≤ cc_gg3b_v11 cc k + cc_gg_v11 cc (k + 1) := by
-    by_cases hq : cc_qu_v11 cc (k + 1)
+  have hgg1_nn : 0 ≤ ccGg3bV11 cc k + ccGgV11 cc (k + 1) := by
+    by_cases hq : ccQuV11 cc (k + 1)
     · exact hr.2.2.2.2.2.2.2.2.2.2.2.2.1 k ⟨hq, hqy_k⟩
     · linarith [hqx_nn (k + 1) ⟨hc4_off 1 (by omega) (by omega), hq⟩]
-  have hgg3_nn : 0 ≤ cc_gg_v11 cc (k + 3) + cc_gg3a_v11 cc k := by
-    by_cases hq : cc_qu_v11 cc (k + 3)
+  have hgg3_nn : 0 ≤ ccGgV11 cc (k + 3) + ccGg3aV11 cc k := by
+    by_cases hq : ccQuV11 cc (k + 3)
     · rw [← hg3a4]; exact hr.2.2.2.2.2.2.2.2.2.2.2.1 (k + 3) ⟨hq, hqy_k4⟩
     · linarith [hqx_nn (k + 3) ⟨hc4_off 3 (by omega) (by omega), hq⟩]
-  have hq2 : cc_qu_v11 cc (k + 2) := by
+  have hq2 : ccQuV11 cc (k + 2) := by
     by_contra hnq; linarith [hqx_nn (k + 2) ⟨hc4_off 2 (by omega) (by omega), hnq⟩]
-  have hsme1 : cc_small_eta_v11 cc (k + 1) := by
+  have hsme1 : ccSmallEtaV11 cc (k + 1) := by
     by_contra hnsme1
     have hR := cc_right_eps hr k hqy_k (hc4_off 1 (by omega) (by omega)) hq2.1.1 hnsme1
     linarith [hqu_lo (k + 2) hq2]
-  have hsme0 : cc_small_eta_v11 cc k := by
+  have hsme0 : ccSmallEtaV11 cc k := by
     by_contra hnsme0
-    have hnsme4 : ¬cc_small_eta_v11 cc (k + 3 + 1) := by
+    have hnsme4 : ¬ccSmallEtaV11 cc (k + 3 + 1) := by
       rw [show k + 3 + 1 = k + n by omega, hb.2.2.2.2.2.1 k]; exact hnsme0
     have hL := cc_left_eps hr (k + 3) (hc4_off 3 (by omega) (by omega)) hqy_k4 hq2.1.2 hnsme4
     rw [hg3a4] at hL; linarith [hqu_lo (k + 2) hq2]
-  have hq1 : cc_qu_v11 cc (k + 1) := by
+  have hq1 : ccQuV11 cc (k + 1) := by
     by_contra hnq1
     have hR := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k
       ⟨⟨hc4_off 1 (by omega) (by omega), hnq1⟩, ⟨hb.2.2.2.2.2.2.2.2.2.2.2 _ hsme1, hq2.1.1⟩, hqy_k⟩
     linarith [hqu_lo (k + 2) hq2]
-  have hq3 : cc_qu_v11 cc (k + 3) := by
+  have hq3 : ccQuV11 cc (k + 3) := by
     by_contra hnq3
-    have hsm4 : cc_small_v11 cc (k + 3 + 1) := by
+    have hsm4 : ccSmallV11 cc (k + 3 + 1) := by
       rw [show k + 3 + 1 = k + n by omega, hb.2.2.2.2.1 k]; exact hb.2.2.2.2.2.2.2.2.2.2.2 _ hsme0
     have hL := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (k + 3)
       ⟨⟨hc4_off 3 (by omega) (by omega), hnq3⟩, ⟨hq2.1.2, hsm4⟩, hqy_k4⟩
     rw [hg3a4] at hL; linarith [hqu_lo (k + 2) hq2]
   have hpi := pi_two_bounds
-  by_cases hlt1 : cc_azim_v11 cc k < 1.946
+  by_cases hlt1 : ccAzimV11 cc k < 1.946
   · linarith [hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k hqy_k,
       hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (k + 1) hq1,
       hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (k + 2) hq2,
       hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (k + 3) hq3, hpi.1]
-  · by_cases hgt2 : 2.089 < cc_azim_v11 cc k
+  · by_cases hgt2 : 2.089 < ccAzimV11 cc k
     · linarith [hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k hqy_k,
         hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (k + 1) hq1,
         hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (k + 2) hq2,
@@ -1176,33 +1176,33 @@ private lemma cc_case_b (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
         ⟨hqy_k, hsme0, hsme1, hlt1, hgt2⟩, hqu_lo (k + 1) hq1, hqu_lo (k + 2) hq2, hqu_lo (k + 3)
           hq3]
 
-private lemma cc_case_c (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_model_v11 cc)
-    (hn : cc_card_v11 cc = 4)
-    (hSy0 : (@Finset.filter ℕ (cc_qy_v11 cc) (fun _ => Classical.propDecidable _)
-      (Finset.range (cc_card_v11 cc))).card = 0)
-    (hsum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_gg_v11 cc i < 0)
-    (haz_sum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_azim_v11 cc i = 2 * Real.pi)
-    (hsum_icc : ∑ i ∈ Finset.Icc 0 (cc_card_v11 cc - 1), cc_gg_v11 cc i < 0) : False := by
+private lemma cc_case_c (cc : CcV11) (hb : ccBoolModelV11 cc) (hr : ccRealModelV11 cc)
+    (hn : ccCardV11 cc = 4)
+    (hSy0 : (@Finset.filter ℕ (ccQyV11 cc) (fun _ => Classical.propDecidable _)
+      (Finset.range (ccCardV11 cc))).card = 0)
+    (hsum : ∑ i ∈ Finset.range (ccCardV11 cc), ccGgV11 cc i < 0)
+    (haz_sum : ∑ i ∈ Finset.range (ccCardV11 cc), ccAzimV11 cc i = 2 * Real.pi)
+    (hsum_icc : ∑ i ∈ Finset.Icc 0 (ccCardV11 cc - 1), ccGgV11 cc i < 0) : False := by
   classical
-  let n := cc_card_v11 cc
+  let n := ccCardV11 cc
   have hn0 := hb.1
-  have hp_qy : periodic (cc_qy_v11 cc) n := fun i => congrArg Not (hb.2.2.2.2.2.2.1 i)
-  have hall_c4 : ∀ i, cc_4cell_v11 cc i := filter_not_empty_all hn0 hp_qy
-    (by rw [show (Finset.range n).filter (fun i => ¬cc_4cell_v11 cc i) =
-      (Finset.range (cc_card_v11 cc)).filter (cc_qy_v11 cc) from by ext; simp [cc_qy_v11, n]]; exact
+  have hp_qy : periodic (ccQyV11 cc) n := fun i => congrArg Not (hb.2.2.2.2.2.2.1 i)
+  have hall_c4 : ∀ i, cc4cellV11 cc i := filter_not_empty_all hn0 hp_qy
+    (by rw [show (Finset.range n).filter (fun i => ¬cc4cellV11 cc i) =
+      (Finset.range (ccCardV11 cc)).filter (ccQyV11 cc) from by ext; simp [ccQyV11, n]]; exact
         hSy0)
   have hqx_nn := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hqu_lo := hr.2.2.2.2.2.2.2.2.1
-  have hall_sm : ∀ i, cc_small_v11 cc i := by
+  have hall_sm : ∀ i, ccSmallV11 cc i := by
     intro j; by_contra hnsm
     have h4gg := hsum; rw [← periodic_sum_shift hr.2.1 hn0 j, hn, sum_range_4] at h4gg
     simp only [add_zero] at h4gg
-    have hnsm4 : ¬cc_small_v11 cc (j + 4) := by rw [← hn, hb.2.2.2.2.1 j]; exact hnsm
-    have hqx0 : cc_qx_v11 cc j := ⟨hall_c4 j, fun h => hnsm h.1.1⟩
-    have hqx3 : cc_qx_v11 cc (j + 3) := ⟨hall_c4 (j + 3), fun h => hnsm4 h.1.2⟩
+    have hnsm4 : ¬ccSmallV11 cc (j + 4) := by rw [← hn, hb.2.2.2.2.1 j]; exact hnsm
+    have hqx0 : ccQxV11 cc j := ⟨hall_c4 j, fun h => hnsm h.1.1⟩
+    have hqx3 : ccQxV11 cc (j + 3) := ⟨hall_c4 (j + 3), fun h => hnsm4 h.1.2⟩
     have hsm1 := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
     have hsm0 := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-    by_cases hq1 : cc_qu_v11 cc (j + 1) <;> by_cases hq2 : cc_qu_v11 cc (j + 2)
+    by_cases hq1 : ccQuV11 cc (j + 1) <;> by_cases hq2 : ccQuV11 cc (j + 2)
     · linarith [hsm1 j ⟨hqx0, hq1.1.1, hnsm⟩, hsm0 (j + 3) ⟨hqx3, hq2.1.2, hnsm4⟩,
         hqu_lo (j + 1) hq1, hqu_lo (j + 2) hq2]
     · linarith [hsm1 j ⟨hqx0, hq1.1.1, hnsm⟩, hqx_nn (j + 3) hqx3,
@@ -1211,10 +1211,10 @@ private lemma cc_case_c (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
         hqx_nn (j + 1) ⟨hall_c4 (j + 1), hq1⟩, hqu_lo (j + 2) hq2]
     · linarith [hqx_nn j hqx0, hqx_nn (j + 3) hqx3,
         hqx_nn (j + 1) ⟨hall_c4 (j + 1), hq1⟩, hqx_nn (j + 2) ⟨hall_c4 (j + 2), hq2⟩]
-  let Sx := (Finset.range n).filter (cc_qx_v11 cc)
+  let Sx := (Finset.range n).filter (ccQxV11 cc)
   have hpi := pi_two_bounds
   by_cases hx0 : Sx.card = 0
-  · have hqu_all : ∀ i < 4, cc_qu_v11 cc i := fun i hi => by
+  · have hqu_all : ∀ i < 4, ccQuV11 cc i := fun i hi => by
       by_contra hnq
       have hmem : i ∈ Sx := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ⟨hall_c4 i,
         hnq⟩⟩
@@ -1226,8 +1226,8 @@ private lemma cc_case_c (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
       h042 2 (hqu_all 2 (by omega)), h042 3 (hqu_all 3 (by omega)), hpi.1]
   · by_cases hx1 : Sx.card = 1
     · obtain ⟨k, hkSx⟩ := Finset.card_pos.mp (by omega : 0 < Sx.card)
-      have hqx_k : cc_qx_v11 cc k := (Finset.mem_filter.mp hkSx).2
-      have hqu_off : ∀ d, 1 ≤ d → d ≤ 3 → cc_qu_v11 cc (k + d) := fun d hd1 hd3 => by
+      have hqx_k : ccQxV11 cc k := (Finset.mem_filter.mp hkSx).2
+      have hqu_off : ∀ d, 1 ≤ d → d ≤ 3 → ccQuV11 cc (k + d) := fun d hd1 hd3 => by
         by_contra hnq
         exact filter_singleton_off hn0 (periodic_qx hb) hkSx hx1 hd1 (by omega) ⟨hall_c4 (k + d),
           hnq⟩
@@ -1246,20 +1246,20 @@ private lemma cc_case_c (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
           h006 (k + 2) (hqu_off 2 (by omega) (by omega)),
           h006 (k + 3) (hqu_off 3 (by omega) (by omega)), hpi.1]
     · have hge2 : (2 : ℝ) ≤ (Sx.card : ℝ) := by exact_mod_cast (show 2 ≤ Sx.card by omega)
-      have hbound : ∑ i ∈ Finset.range n, ((if cc_qx_v11 cc i then (0.213849 : ℝ) else 0.161517) -
-          0.119482 * cc_azim_v11 cc i) ≤ ∑ i ∈ Finset.range n, cc_gg_v11 cc i := by
+      have hbound : ∑ i ∈ Finset.range n, ((if ccQxV11 cc i then (0.213849 : ℝ) else 0.161517) -
+          0.119482 * ccAzimV11 cc i) ≤ ∑ i ∈ Finset.range n, ccGgV11 cc i := by
         refine Finset.sum_le_sum fun i _ => ?_
-        by_cases hxi : cc_qx_v11 cc i
+        by_cases hxi : ccQxV11 cc i
         · simp only [hxi, ↓reduceIte]
           exact hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 i ⟨hxi, ⟨hall_sm i, hall_sm (i +
             1)⟩⟩
         · simp only [hxi, ↓reduceIte]
           exact hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 i
-            (by unfold cc_qx_v11 at hxi; push Not at hxi; exact hxi (hall_c4 i))
-      have hconst : ∑ i ∈ Finset.range n, (if cc_qx_v11 cc i then (0.213849 : ℝ) else 0.161517) =
+            (by unfold ccQxV11 at hxi; push Not at hxi; exact hxi (hall_c4 i))
+      have hconst : ∑ i ∈ Finset.range n, (if ccQxV11 cc i then (0.213849 : ℝ) else 0.161517) =
           (0.161517 : ℝ) * (n : ℝ) + (0.213849 - 0.161517) * (Sx.card : ℝ) := by
-        have h1 : ∀ i, (if cc_qx_v11 cc i then (0.213849 : ℝ) else 0.161517) =
-            0.161517 + (if cc_qx_v11 cc i then (0.213849 - 0.161517 : ℝ) else 0) := fun i => by
+        have h1 : ∀ i, (if ccQxV11 cc i then (0.213849 : ℝ) else 0.161517) =
+            0.161517 + (if ccQxV11 cc i then (0.213849 - 0.161517 : ℝ) else 0) := fun i => by
           split <;> ring
         simp only [h1, Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
           ← Finset.sum_filter, Sx]; ring
@@ -1267,19 +1267,19 @@ private lemma cc_case_c (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
       rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hconst, haz_sum, hn4r] at hbound
       linarith [hpi.2, hge2]
 
-private lemma cc_case_d (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_model_v11 cc)
-    (hn : cc_card_v11 cc = 3)
-    (hSy0 : (@Finset.filter ℕ (cc_qy_v11 cc) (fun _ => Classical.propDecidable _)
-      (Finset.range (cc_card_v11 cc))).card = 0)
-    (hsum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_gg_v11 cc i < 0)
-    (haz_sum : ∑ i ∈ Finset.range (cc_card_v11 cc), cc_azim_v11 cc i = 2 * Real.pi) : False := by
+private lemma cc_case_d (cc : CcV11) (hb : ccBoolModelV11 cc) (hr : ccRealModelV11 cc)
+    (hn : ccCardV11 cc = 3)
+    (hSy0 : (@Finset.filter ℕ (ccQyV11 cc) (fun _ => Classical.propDecidable _)
+      (Finset.range (ccCardV11 cc))).card = 0)
+    (hsum : ∑ i ∈ Finset.range (ccCardV11 cc), ccGgV11 cc i < 0)
+    (haz_sum : ∑ i ∈ Finset.range (ccCardV11 cc), ccAzimV11 cc i = 2 * Real.pi) : False := by
   classical
-  let n := cc_card_v11 cc
+  let n := ccCardV11 cc
   have hn0 := hb.1
-  have hp_qy : periodic (cc_qy_v11 cc) n := fun i => congrArg Not (hb.2.2.2.2.2.2.1 i)
-  have hall_c4 : ∀ i, cc_4cell_v11 cc i := filter_not_empty_all hn0 hp_qy
-    (by rw [show (Finset.range n).filter (fun i => ¬cc_4cell_v11 cc i) =
-      (Finset.range (cc_card_v11 cc)).filter (cc_qy_v11 cc) from by ext; simp [cc_qy_v11, n]]; exact
+  have hp_qy : periodic (ccQyV11 cc) n := fun i => congrArg Not (hb.2.2.2.2.2.2.1 i)
+  have hall_c4 : ∀ i, cc4cellV11 cc i := filter_not_empty_all hn0 hp_qy
+    (by rw [show (Finset.range n).filter (fun i => ¬cc4cellV11 cc i) =
+      (Finset.range (ccCardV11 cc)).filter (ccQyV11 cc) from by ext; simp [ccQyV11, n]]; exact
         hSy0)
   have hqx_nn := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hqu_lo := hr.2.2.2.2.2.2.2.2.1
@@ -1287,22 +1287,22 @@ private lemma cc_case_d (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
   have h3gg := hsum; rw [hn, sum_range_3] at h3gg
   have h3az := haz_sum; rw [hn, sum_range_3] at h3az
   have hpi := pi_two_bounds
-  have h_2qx_1qu : ∀ a b c, cc_qx_v11 cc a → cc_qx_v11 cc b → cc_qu_v11 cc c →
-      cc_azim_v11 cc a + cc_azim_v11 cc b + cc_azim_v11 cc c = 2 * Real.pi →
-      cc_gg_v11 cc a + cc_gg_v11 cc b + cc_gg_v11 cc c < 0 → False := by
+  have h_2qx_1qu : ∀ a b c, ccQxV11 cc a → ccQxV11 cc b → ccQuV11 cc c →
+      ccAzimV11 cc a + ccAzimV11 cc b + ccAzimV11 cc c = 2 * Real.pi →
+      ccGgV11 cc a + ccGgV11 cc b + ccGgV11 cc c < 0 → False := by
     intro a b c hqa hqb hqc haz3 hgg3
-    by_cases ha : 2.3 < cc_azim_v11 cc a
+    by_cases ha : 2.3 < ccAzimV11 cc a
     · linarith [hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 a ⟨hqa, ha⟩, hqx_nn b hqb, hqu_lo c hqc]
-    · by_cases hb' : 2.3 < cc_azim_v11 cc b
+    · by_cases hb' : 2.3 < ccAzimV11 cc b
       · linarith [hqx_nn a hqa, hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 b ⟨hqb, hb'⟩, hqu_lo c hqc]
       · push Not at ha hb'
         linarith [hqx_nn a hqa, hqx_nn b hqb, h042 c hqc, hpi.1]
-  have h_1qx_2qu : ∀ a b c, cc_qx_v11 cc a → cc_qu_v11 cc b → cc_qu_v11 cc c →
-      cc_azim_v11 cc a + cc_azim_v11 cc b + cc_azim_v11 cc c = 2 * Real.pi →
-      cc_gg_v11 cc a + cc_gg_v11 cc b + cc_gg_v11 cc c < 0 → False := fun a b c hqa hqb hqc haz3
+  have h_1qx_2qu : ∀ a b c, ccQxV11 cc a → ccQuV11 cc b → ccQuV11 cc c →
+      ccAzimV11 cc a + ccAzimV11 cc b + ccAzimV11 cc c = 2 * Real.pi →
+      ccGgV11 cc a + ccGgV11 cc b + ccGgV11 cc c < 0 → False := fun a b c hqa hqb hqc haz3
         hgg3 =>
     by linarith [hqx_nn a hqa, hr.2.2.2.2.2.1 a hqa.1, h042 b hqb, h042 c hqc, hpi.1]
-  by_cases hq0 : cc_qu_v11 cc 0 <;> by_cases hq1 : cc_qu_v11 cc 1 <;> by_cases hq2 : cc_qu_v11 cc 2
+  by_cases hq0 : ccQuV11 cc 0 <;> by_cases hq1 : ccQuV11 cc 1 <;> by_cases hq2 : ccQuV11 cc 2
   · linarith [h042 0 hq0, h042 1 hq1, h042 2 hq2, hpi.1]
   · exact h_1qx_2qu 2 0 1 ⟨hall_c4 2, hq2⟩ hq0 hq1 (by linarith) (by linarith)
   · exact h_1qx_2qu 1 0 2 ⟨hall_c4 1, hq1⟩ hq0 hq2 (by linarith) (by linarith)
@@ -1314,17 +1314,17 @@ private lemma cc_case_d (cc : CcV11) (hb : cc_bool_model_v11 cc) (hr : cc_real_m
 
 /-- HOL `GRHIDFA_concl` (`OXLZLEZ1.hl:173-174`): a periodic cell-cluster model
 cannot have negative total `cc_gg_v11`. -/
-theorem GRHIDFA_concl (cc : CcV11) (hb : cc_bool_model_v11 cc) (hp : cc_bool_prep_v11 cc)
-    (hr : cc_real_model_v11 cc)
-    (hsum_icc : ∑ i ∈ Finset.Icc 0 (cc_card_v11 cc - 1), cc_gg_v11 cc i < (0 : ℝ)) :
+theorem GRHIDFA_concl (cc : CcV11) (hb : ccBoolModelV11 cc) (hp : ccBoolPrepV11 cc)
+    (hr : ccRealModelV11 cc)
+    (hsum_icc : ∑ i ∈ Finset.Icc 0 (ccCardV11 cc - 1), ccGgV11 cc i < (0 : ℝ)) :
     False := by
   classical
-  let n := cc_card_v11 cc
+  let n := ccCardV11 cc
   have hn0 := hb.1
   have hn_pos : 0 < n := Nat.pos_of_ne_zero hn0
   have hIcc_eq : Finset.Icc 0 (n - 1) = Finset.range n := (Nat.range_eq_Icc_zero_sub_one n hn0).symm
-  have hsum : ∑ i ∈ Finset.range n, cc_gg_v11 cc i < 0 := by rwa [← hIcc_eq]
-  have haz_sum : ∑ i ∈ Finset.range n, cc_azim_v11 cc i = 2 * Real.pi := by
+  have hsum : ∑ i ∈ Finset.range n, ccGgV11 cc i < 0 := by rwa [← hIcc_eq]
+  have haz_sum : ∑ i ∈ Finset.range n, ccAzimV11 cc i = 2 * Real.pi := by
     rw [← hIcc_eq]; exact hr.2.2.2.2.2.2.1
   have hpi := pi_two_bounds
   obtain ⟨i0, hqu0, _, hc4_next0, hc4_prev0⟩ := cc_isolated_qu cc hb hp hr hsum
@@ -1342,13 +1342,13 @@ theorem GRHIDFA_concl (cc : CcV11) (hb : cc_bool_model_v11 cc) (hp : cc_bool_pre
       rw [← periodic_sum_shift hr.1 hn0 i0, hn2, Finset.sum_range_succ, Finset.sum_range_one,
         add_zero] at h1
       linarith [h_az_hi i0 hqu0.2.1, h_az_hi (i0 + 1) hc4_next0, hpi.1]
-  let S4 := (Finset.range n).filter (cc_4cell_v11 cc)
-  let Sy := (Finset.range n).filter (cc_qy_v11 cc)
-  have hSy_not : Sy = (Finset.range n).filter (fun i => ¬cc_4cell_v11 cc i) := by
-    ext; simp [Sy, cc_qy_v11]
+  let S4 := (Finset.range n).filter (cc4cellV11 cc)
+  let Sy := (Finset.range n).filter (ccQyV11 cc)
+  have hSy_not : Sy = (Finset.range n).filter (fun i => ¬cc4cellV11 cc i) := by
+    ext; simp [Sy, ccQyV11]
   have hS4_Sy_card : S4.card + Sy.card = n := by
     rw [hSy_not]
-    exact (Finset.card_filter_add_card_filter_not (s := Finset.range n) (p := cc_4cell_v11
+    exact (Finset.card_filter_add_card_filter_not (s := Finset.range n) (p := cc4cellV11
       cc)).trans
       (Finset.card_range n)
   have hne01 : i0 % n ≠ (i0 + 1) % n := MOD_INJ1_ALT hn0 (by omega) (by omega) i0
@@ -1372,56 +1372,56 @@ theorem GRHIDFA_concl (cc : CcV11) (hb : cc_bool_model_v11 cc) (hp : cc_bool_pre
           · simp [hne12]
           · simp [hne01, hne02]
       _ ≤ S4.card := Finset.card_le_card hsub3
-  have hspine_ineq : (S4.card : ℝ) * a_spine5 + b_spine5 * (2 * Real.pi) +
-      (0.008 - b_spine5) * (∑ i ∈ Sy, cc_azim_v11 cc i) < 0 := by
-    have hsplit_gg : ∑ i ∈ Finset.range n, cc_gg_v11 cc i =
-        (∑ i ∈ S4, cc_gg_v11 cc i) + (∑ i ∈ Sy, cc_gg_v11 cc i) := by
+  have hspine_ineq : (S4.card : ℝ) * spine5CoefficientA + spine5CoefficientB * (2 * Real.pi) +
+      (0.008 - spine5CoefficientB) * (∑ i ∈ Sy, ccAzimV11 cc i) < 0 := by
+    have hsplit_gg : ∑ i ∈ Finset.range n, ccGgV11 cc i =
+        (∑ i ∈ S4, ccGgV11 cc i) + (∑ i ∈ Sy, ccGgV11 cc i) := by
       rw [hSy_not]
-      exact (Finset.sum_filter_add_sum_filter_not (Finset.range n) (cc_4cell_v11 cc) (cc_gg_v11
+      exact (Finset.sum_filter_add_sum_filter_not (Finset.range n) (cc4cellV11 cc) (ccGgV11
         cc)).symm
-    have hsplit_az : ∑ i ∈ Finset.range n, cc_azim_v11 cc i =
-        (∑ i ∈ S4, cc_azim_v11 cc i) + (∑ i ∈ Sy, cc_azim_v11 cc i) := by
+    have hsplit_az : ∑ i ∈ Finset.range n, ccAzimV11 cc i =
+        (∑ i ∈ S4, ccAzimV11 cc i) + (∑ i ∈ Sy, ccAzimV11 cc i) := by
       rw [hSy_not]
-      exact (Finset.sum_filter_add_sum_filter_not (Finset.range n) (cc_4cell_v11 cc) (cc_azim_v11
+      exact (Finset.sum_filter_add_sum_filter_not (Finset.range n) (cc4cellV11 cc) (ccAzimV11
         cc)).symm
-    have h4_le : (S4.card : ℝ) * a_spine5 + b_spine5 * (∑ i ∈ S4, cc_azim_v11 cc i) ≤
-        ∑ i ∈ S4, cc_gg_v11 cc i := by
-      calc (S4.card : ℝ) * a_spine5 + b_spine5 * (∑ i ∈ S4, cc_azim_v11 cc i)
-          = ∑ i ∈ S4, (a_spine5 + b_spine5 * cc_azim_v11 cc i) := by
+    have h4_le : (S4.card : ℝ) * spine5CoefficientA + spine5CoefficientB * (∑ i ∈ S4, ccAzimV11 cc i) ≤
+        ∑ i ∈ S4, ccGgV11 cc i := by
+      calc (S4.card : ℝ) * spine5CoefficientA + spine5CoefficientB * (∑ i ∈ S4, ccAzimV11 cc i)
+          = ∑ i ∈ S4, (spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i) := by
             rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, Finset.mul_sum]
-        _ ≤ ∑ i ∈ S4, cc_gg_v11 cc i :=
+        _ ≤ ∑ i ∈ S4, ccGgV11 cc i :=
             Finset.sum_le_sum fun i hi => hr.2.2.2.2.2.2.2.2.2.2.2.2.2.1 i (Finset.mem_filter.mp
               hi).2
-    have hy_le : (0.008 : ℝ) * (∑ i ∈ Sy, cc_azim_v11 cc i) ≤ ∑ i ∈ Sy, cc_gg_v11 cc i := by
+    have hy_le : (0.008 : ℝ) * (∑ i ∈ Sy, ccAzimV11 cc i) ≤ ∑ i ∈ Sy, ccGgV11 cc i := by
       rw [Finset.mul_sum]
       exact Finset.sum_le_sum fun i hi =>
         hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 i (Finset.mem_filter.mp hi).2
-    have hlin : (S4.card : ℝ) * a_spine5 + b_spine5 * (2 * Real.pi) +
-        (0.008 - b_spine5) * (∑ i ∈ Sy, cc_azim_v11 cc i) =
-        ((S4.card : ℝ) * a_spine5 + b_spine5 * (∑ i ∈ S4, cc_azim_v11 cc i)) +
-        0.008 * (∑ i ∈ Sy, cc_azim_v11 cc i) := by
+    have hlin : (S4.card : ℝ) * spine5CoefficientA + spine5CoefficientB * (2 * Real.pi) +
+        (0.008 - spine5CoefficientB) * (∑ i ∈ Sy, ccAzimV11 cc i) =
+        ((S4.card : ℝ) * spine5CoefficientA + spine5CoefficientB * (∑ i ∈ S4, ccAzimV11 cc i)) +
+        0.008 * (∑ i ∈ Sy, ccAzimV11 cc i) := by
       rw [← haz_sum, hsplit_az]; ring
     linarith
   have hS4_le4 : S4.card ≤ 4 := by
     by_contra hge5
     have h5 : (5 : ℝ) ≤ (S4.card : ℝ) := by exact_mod_cast (show 5 ≤ S4.card by omega)
-    have hSy_nn : 0 ≤ ∑ i ∈ Sy, cc_azim_v11 cc i :=
+    have hSy_nn : 0 ≤ ∑ i ∈ Sy, ccAzimV11 cc i :=
       Finset.sum_nonneg fun i _ => by linarith [hr.2.2.2.2.1 i]
-    norm_num [a_spine5, b_spine5] at hspine_ineq
+    norm_num [spine5CoefficientA, spine5CoefficientB] at hspine_ineq
     nlinarith [hpi.2]
   have hSy_le1 : Sy.card ≤ 1 := by
     by_contra hge2
     have h2 : (2 : ℝ) ≤ (Sy.card : ℝ) := by exact_mod_cast (show 2 ≤ Sy.card by omega)
-    have hSy_az_ge : (Sy.card : ℝ) * 0.606 ≤ ∑ i ∈ Sy, cc_azim_v11 cc i := by
+    have hSy_az_ge : (Sy.card : ℝ) * 0.606 ≤ ∑ i ∈ Sy, ccAzimV11 cc i := by
       calc (Sy.card : ℝ) * 0.606 = ∑ _i ∈ Sy, (0.606 : ℝ) := by rw [Finset.sum_const, nsmul_eq_mul]
-        _ ≤ ∑ i ∈ Sy, cc_azim_v11 cc i := Finset.sum_le_sum fun i _ => hr.2.2.2.2.1 i
+        _ ≤ ∑ i ∈ Sy, ccAzimV11 cc i := Finset.sum_le_sum fun i _ => hr.2.2.2.2.1 i
     rcases (show S4.card = 3 ∨ S4.card = 4 by omega) with h3 | h4
     · have hS4_eq : S4 = {i0 % n, (i0 + 1) % n, (i0 + n - 1) % n} := by
         refine (Finset.eq_of_subset_of_card_le hsub3 ?_).symm
         rw [h3, Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_singleton]
         · simp [hne12]
         · simp [hne01, hne02]
-      have hqy_of : ∀ k, 2 ≤ k → k ≤ n - 2 → cc_qy_v11 cc (i0 + k) := fun k hk1 hk2 hc => by
+      have hqy_of : ∀ k, 2 ≤ k → k ≤ n - 2 → ccQyV11 cc (i0 + k) := fun k hk1 hk2 hc => by
         have hmem : (i0 + k) % n ∈ S4 := Finset.mem_filter.mpr
           ⟨Finset.mem_range.mpr (Nat.mod_lt _ hn_pos), by
             rwa [← periodic_mod hb.2.2.2.2.2.2.1 hn0]⟩
@@ -1435,7 +1435,7 @@ theorem GRHIDFA_concl (cc : CcV11) (hb : cc_bool_model_v11 cc) (hp : cc_bool_pre
       exact hp (i0 + 2) (hqy_of 2 (by omega) (by omega)) (hqy_of 3 (by omega) (by omega))
     · have h4r : (S4.card : ℝ) = 4 := by exact_mod_cast h4
       rw [h4r] at hspine_ineq
-      norm_num [a_spine5, b_spine5] at hspine_ineq
+      norm_num [spine5CoefficientA, spine5CoefficientB] at hspine_ineq
       nlinarith [hpi.2, hSy_az_ge]
   rcases (show (S4.card = 4 ∧ Sy.card = 1) ∨ (S4.card = 3 ∧ Sy.card = 1) ∨
       (S4.card = 4 ∧ Sy.card = 0) ∨ (S4.card = 3 ∧ Sy.card = 0) by omega) with

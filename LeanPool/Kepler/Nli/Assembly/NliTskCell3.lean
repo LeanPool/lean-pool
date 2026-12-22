@@ -37,7 +37,7 @@ namespace Kepler.Assembly
 `GRKIBMP` + 62 `rest`) -/
 
 /-- Flyspeck QZECFIC at weight zero, checked by the covering interval certificates. -/
-theorem nliCell3QZECFICwt0 : bank_QZECFICwt0 :=
+theorem nliCell3QZECFICwt0 : bankQZECFICwt0 :=
   Kepler.Nli.Tier1Diet.W64b5b.nliCell3QZECFICwt0
 
 /--
@@ -46,19 +46,19 @@ theorem nliCell3QZECFICwt0 : bank_QZECFICwt0 :=
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliCell3QZECFICwt0corner : bank_QZECFICwt0corner :=
+theorem nliCell3QZECFICwt0corner : bankQZECFICwt0corner :=
   Kepler.Nli.TskCell3.nliCell3QZECFICwt0corner
 
 /-- The QZECFIC weight-zero case with the upper interval ending at `√8`. -/
-theorem nliCell3QZECFICwt0sqrt8 : bank_QZECFICwt0sqrt8 :=
+theorem nliCell3QZECFICwt0sqrt8 : bankQZECFICwt0sqrt8 :=
   Kepler.Nli.TskCell3.nliCell3QZECFICwt0sqrt8
 
 /-- The Flyspeck QZECFIC weight-one inequality (`ineq.hl:1425`). -/
-theorem nliCell3QZECFICwt1 : bank_QZECFICwt1 :=
+theorem nliCell3QZECFICwt1 : bankQZECFICwt1 :=
   Kepler.Nli.Tier1Diet.W64b5b.nliCell3QZECFICwt1
 
 /-- The Flyspeck QZECFIC weight-two inequality (`ineq.hl:1443`). -/
-theorem nliCell3QZECFICwt2A : bank_QZECFICwt2A :=
+theorem nliCell3QZECFICwt2A : bankQZECFICwt2A :=
   Kepler.Nli.TskCell3.nliCell3QZECFICwt2A
 
 
@@ -246,7 +246,7 @@ private theorem w2bupsPos : ∀ x y z : ℝ, (6 : ℝ) ≤ x → x ≤ 8 →
 Flyspeck CIHTIUM (`ineq.hl:1462`). Compare the squared circumradius to the box corner using the
 lower bound on `hminus`.
 -/
-theorem nliCell3CIHTIUM : bank_CIHTIUM := by
+theorem nliCell3CIHTIUM : bankCIHTIUM := by
   intro y1 y2 y3 y4 y5 y6 _ _ _ _ _ _ h4l h4h h5l h5h h6l h6h
   obtain ⟨h12, h13, _⟩ := mi_hminus_prop
   have hmn : (0 : ℝ) ≤ hminus := by linarith only [h12]
@@ -332,16 +332,16 @@ theorem nliCell3CIHTIUM : bank_CIHTIUM := by
       linarith only [h]
     rw [hups, lt_div_iff₀ hDne]
     linarith only [hkey]
-  have heq : eta_y y4 y5 y6 ^ 2
+  have heq : etaAtEdgeLengths y4 y5 y6 ^ 2
       = (y4*y4) * (y5*y5) * (y6*y6) / upsX (y4*y4) (y5*y5) (y6*y6) := by
-    have huns : eta_y y4 y5 y6
+    have huns : etaAtEdgeLengths y4 y5 y6
         = Real.sqrt ((y4*y4) * (y5*y5) * (y6*y6)
           / upsX (y4*y4) (y5*y5) (y6*y6)) := rfl
     have hpos : 0 ≤ (y4*y4) * (y5*y5) * (y6*y6)
         / upsX (y4*y4) (y5*y5) (y6*y6) :=
       div_nonneg (mul_nonneg (mul_nonneg h4n h5n) h6n) huabc.le
     rw [huns, Real.sq_sqrt hpos]
-  calc eta_y y4 y5 y6 ^ 2
+  calc etaAtEdgeLengths y4 y5 y6 ^ 2
       = (y4*y4) * (y5*y5) * (y6*y6) / upsX (y4*y4) (y5*y5) (y6*y6) := heq
     _ ≥ (y4*y4) * (y5*y5) * (4*hminus^2) / upsX (y4*y4) (y5*y5) (4*hminus^2) := s3
     _ ≥ (4*hminus^2) * (y5*y5) * (4*hminus^2) / upsX (4*hminus^2) (y5*y5) (4*hminus^2) := s2
@@ -355,7 +355,7 @@ theorem nliCell3CIHTIUM : bank_CIHTIUM := by
 (a) Aligning in place; each component = top of which has a skeletal composition).
 - NEEDS: Unindependent debt - debt for the skeletons came only from 7 open components above.
 -/
-theorem nliCell3Bank : cell3_bank :=
+theorem nliCell3Bank : cell3Bank :=
   ⟨nliCell3QZECFICwt0, nliCell3QZECFICwt0corner, nliCell3QZECFICwt0sqrt8,
     nliCell3QZECFICwt1, nliCell3QZECFICwt2A, nliCell3CIHTIUM⟩
 
@@ -366,15 +366,15 @@ SolEuler/ldih Four and Decline `1/12`, parsing the second `deltaX < 0`). Asset s
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliTskGXSA : bank_TSKAJXYGXSA :=
+theorem nliTskGXSA : bankTSKAJXYGXSA :=
   Kepler.Nli.TskCell3.nliTskGXSA
 
 /-- The sharp TSKAJXY IYOUOBF bound from `ineq.hl:242`. -/
-theorem nliTskIYOUOBFsharpv2 : bank_TSKAJXYIYOUOBFsharpv2 :=
+theorem nliTskIYOUOBFsharpv2 : bankTSKAJXYIYOUOBFsharpv2 :=
   Kepler.Nli.Backport3.IyouSharpV2Close.nliTskIYOUOBFsharpv2
 
 /-- The symmetry-reduced TSKAJXY IYOUOBF bound from `ineq.hl:223`. -/
-theorem nliTskIYOUOBFsym : bank_TSKAJXYIYOUOBFsym :=
+theorem nliTskIYOUOBFsym : bankTSKAJXYIYOUOBFsym :=
   Kepler.Nli.RestCompact.CloseW1A.nliTskIYOUOBFsym
 
 /--
@@ -388,7 +388,7 @@ Give `∂gamma4fgcy/∂yᵢ ≥ 0.0207 > 0` (six slots) via PA21
 `bank_TSKAJXYRIBCYXUsharp_of_mono` assembly;`#print axioms` = Standard III.
 Flyspeck references: `Gamma4EnvAtoms/Env/EnvNum/Mono0/Mono/Mono2/VolY/Feed`.
 -/
-theorem nliTskRIBCYXUsharp : bank_TSKAJXYRIBCYXUsharp :=
+theorem nliTskRIBCYXUsharp : bankTSKAJXYRIBCYXUsharp :=
   Kepler.Nli.TskCell3.nliTskRIBCYXUsharp
 
 /--
@@ -397,23 +397,23 @@ theorem nliTskRIBCYXUsharp : bank_TSKAJXYRIBCYXUsharp :=
 Asset status: delivered-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliTskRIBCYXUsym : bank_TSKAJXYRIBCYXUsym :=
+theorem nliTskRIBCYXUsym : bankTSKAJXYRIBCYXUsym :=
   Kepler.Nli.RestCompact.CloseW1A.nliTskRIBCYXUsym
 
 /-- The squared circumradius bound TSKAJXY TADIAMB from `ineq.hl:127`. -/
-theorem nliTskTADIAMB : bank_TSKAJXYTADIAMB :=
+theorem nliTskTADIAMB : bankTSKAJXYTADIAMB :=
   Kepler.Nli.Backport3.Backport3PolyClose.nliTskTADIAMB
 
 /-- The symmetry-reduced TSKAJXY WKGUESB bound from `ineq.hl:281`. -/
-theorem nliTskWKGUESBsym : bank_TSKAJXYWKGUESBsym :=
+theorem nliTskWKGUESBsym : bankTSKAJXYWKGUESBsym :=
   Kepler.Nli.TskCell3.nliTskWKGUESBsym
 
 /-- The TSKAJXY XLLIPLS bound from `ineq.hl:304`, verified by interval certificates. -/
-theorem nliTskXLLIPLS : bank_TSKAJXYXLLIPLS :=
+theorem nliTskXLLIPLS : bankTSKAJXYXLLIPLS :=
   Kepler.Nli.TskCell3.nliTskXLLIPLS
 
 /-- A lower bound on the fourth partial derivative of the tetrahedron determinant. -/
-theorem nliTskdx4 : bank_TSKAJXYdx4 := by
+theorem nliTskdx4 : bankTSKAJXYdx4 := by
   intro x1 x2 x3 x4 x5 x6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have e : (2.01 : ℝ) ^ 2 = 4.0401 := by norm_num
   have h1h' : x1 ≤ 4.0401 := by linarith only [h1h, e]
@@ -444,7 +444,7 @@ theorem nliTskdx4 : bank_TSKAJXYdx4 := by
   linarith only [p11, p12, p13, p14, p15, p16, p23, p25, p36, p56]
 
 /-- Positivity of the Euler expression over the TSKAJXY box. -/
-theorem nliTskeulerA : bank_TSKAJXYeulerA := by
+theorem nliTskeulerA : bankTSKAJXYeulerA := by
   intro x1 x2 x3 x4 x5 x6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have e : (2.01 : ℝ) ^ 2 = 4.0401 := by norm_num
   have h5h' : x5 ≤ 4.0401 := by linarith only [h5h, e]
@@ -483,13 +483,13 @@ Aligning = merge_ineq.hl:1370-1377 string.
 - NEEDS : No independent debt — debt for the skeletons is flowing only from the top eight open
 components.
 -/
-theorem nliTskBank : tsk_bank :=
+theorem nliTskBank : tskBank :=
   ⟨nliTskGXSA, nliTskIYOUOBFsharpv2, nliTskIYOUOBFsym, nliTskRIBCYXUsharp,
     nliTskRIBCYXUsym, nliTskTADIAMB, nliTskWKGUESBsym, nliTskXLLIPLS,
     nliTskdx4, nliTskeulerA⟩
 
 /-- Assemble the GRK inequality bank from its component bounds. -/
-theorem nliGrkBank : grk_bank :=
+theorem nliGrkBank : grkBank :=
   ⟨bank_GRKIBMPAV2_proof, bank_GRKIBMPBV2_proof⟩
 
 end Kepler.Assembly

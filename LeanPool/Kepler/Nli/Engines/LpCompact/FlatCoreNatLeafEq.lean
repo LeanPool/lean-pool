@@ -254,8 +254,8 @@ theorem snNatCeilShift56_eq (a : Nat) :
     omega
 
 theorem snNatCeilShift113_eq (a : Nat) :
-    (snNatCeilShift113 a : Int) = fCeilDiv (a : Int) cholTwoPS2_56 := by
-  unfold snNatCeilShift113 fCeilDiv cholTwoPS2_56
+    (snNatCeilShift113 a : Int) = fCeilDiv (a : Int) cholTwoPS2At56 := by
+  unfold snNatCeilShift113 fCeilDiv cholTwoPS2At56
   cases a with
   | zero => rfl
   | succ a' =>
@@ -330,12 +330,12 @@ private theorem int_neg_ediv_neg_nat (a d : Nat) (hd : 0 < d) :
     rw [hed]; omega
 
 private theorem snNatCeilShift113_neg_eq (a : Nat) :
-    (snNatCeilShift113 a : Int) = -pFloorDiv (-(a : Int)) cholTwoPS2_56 := by
+    (snNatCeilShift113 a : Int) = -pFloorDiv (-(a : Int)) cholTwoPS2At56 := by
   unfold pFloorDiv
   rw [snNatCeilShift113_eq]
   have hd : 0 < 10384593717069655257060992658440192 := by decide
   have h1 := int_neg_ediv_neg_nat a 10384593717069655257060992658440192 hd
-  unfold fCeilDiv cholTwoPS2_56
+  unfold fCeilDiv cholTwoPS2At56
   have h2 : (a : Int) + 10384593717069655257060992658440192 - 1 =
       ((a + 10384593717069655257060992658440192 - 1 : Nat) : Int) := by omega
   rw [h2]
@@ -778,11 +778,11 @@ private theorem sQuadCostOne_neg_unfold (wi : Nat) (gi eii : SI) (off d : Nat)
 
 private theorem sQuadCostOne_pos0 (wi : Nat) (gi : SI) :
     snToInt (.pos (snNatCeilShift56 (Nat.mul (siAbsK gi) wi))) =
-      fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 - pFloorDiv ((0 : Int) * (wi : Int) * (wi : Int)) cholTwoPS2_56 := by
+      fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 - pFloorDiv ((0 : Int) * (wi : Int) * (wi : Int)) cholTwoPS2At56 := by
   dsimp only [snToInt, pFloorDiv]
   rw [snNatCeilShift56_eq (Nat.mul (siAbsK gi) wi)]
   have hmul0 : ((Nat.mul (siAbsK gi) wi : Nat) : Int) = (siAbsK gi : Int) * (wi : Int) := Int.natCast_mul _ _
-  have hze : Int.ediv 0 cholTwoPS2_56 = 0 := Int.zero_ediv _
+  have hze : Int.ediv 0 cholTwoPS2At56 = 0 := Int.zero_ediv _
   rw [hmul0, Int.zero_mul, Int.zero_mul, hze, Int.sub_zero]
 
 private theorem sQuadCostOne_pos_le (gi : SI) (d : Nat) (hd : 0 < d) :
@@ -797,7 +797,7 @@ private theorem sQuadCostOne_pos_le (gi : SI) (d : Nat) (hd : 0 < d) :
 private theorem sQuadCostOne_pos_gt (wi : Nat) (gi : SI) (d : Nat) :
     snToInt (snSub (.pos (snNatCeilShift56 (Nat.mul (siAbsK gi) wi)))
                    (.pos (Nat.shiftRight (Nat.mul (Nat.mul d wi) wi) 113))) =
-      fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 - pFloorDiv ((d : Int) * (wi : Int) * (wi : Int)) cholTwoPS2_56 := by
+      fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 - pFloorDiv ((d : Int) * (wi : Int) * (wi : Int)) cholTwoPS2At56 := by
   rw [snToInt_sub]; dsimp only [snToInt]
   rw [snNatCeilShift56_eq (Nat.mul (siAbsK gi) wi), nat_shr113]
   rw [show ((Nat.mul (siAbsK gi) wi : Nat) : Int) = (siAbsK gi : Int) * (wi : Int) from Int.natCast_mul _ _]
@@ -806,7 +806,7 @@ private theorem sQuadCostOne_pos_gt (wi : Nat) (gi : SI) (d : Nat) :
 private theorem sQuadCostOne_neg_body (wi : Nat) (gi : SI) (d : Nat) :
     snToInt (.pos (Nat.add (snNatCeilShift56 (Nat.mul (siAbsK gi) wi))
                           (snNatCeilShift113 (Nat.mul (Nat.mul d wi) wi)))) =
-      fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 - pFloorDiv (-(d : Int) * (wi : Int) * (wi : Int)) cholTwoPS2_56 := by
+      fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 - pFloorDiv (-(d : Int) * (wi : Int) * (wi : Int)) cholTwoPS2At56 := by
   dsimp only [snToInt]
   have haddN : ∀ x y : Nat, Nat.add x y = x + y := fun _ _ => rfl
   have hmulN : ∀ x y : Nat, Nat.mul x y = x * y := fun _ _ => rfl
@@ -825,7 +825,7 @@ private theorem sQuadCostOne_pos_eq (wi : Nat) (gi : SI) (d : Nat) :
     if (decide (0 < (d : Int)) && decide ((siAbsK gi : Int) * pS56 ≤ (d : Int) * (wi : Int))) then
       fCeilDiv ((siAbsK gi : Int) * (siAbsK gi : Int)) (2 * (d : Int))
     else
-      fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 - pFloorDiv ((d : Int) * (wi : Int) * (wi : Int)) cholTwoPS2_56 := by
+      fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 - pFloorDiv ((d : Int) * (wi : Int) * (wi : Int)) cholTwoPS2At56 := by
   by_cases hd0 : d = Nat.zero
   · subst hd0
     have hl : Nat.beq Nat.zero Nat.zero = true := rfl
@@ -866,7 +866,7 @@ private theorem sQuadCostOne_neg_eq (wi : Nat) (gi : SI) (d : Nat) :
     if (decide (0 < -(d : Int)) && decide ((siAbsK gi : Int) * pS56 ≤ -(d : Int) * (wi : Int))) then
       fCeilDiv ((siAbsK gi : Int) * (siAbsK gi : Int)) (2 * -(d : Int))
     else
-      fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 - pFloorDiv (-(d : Int) * (wi : Int) * (wi : Int)) cholTwoPS2_56 :=
+      fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 - pFloorDiv (-(d : Int) * (wi : Int) * (wi : Int)) cholTwoPS2At56 :=
   have hc : (decide ((0 : Int) < -(d : Int)) && decide ((siAbsK gi : Int) * pS56 ≤ -(d : Int) * (wi : Int))) = false := by
     have : ¬((0 : Int) < -(d : Int)) := by omega
     rw [decide_eq_false this, Bool.false_and]
@@ -879,7 +879,7 @@ private theorem sQuadCostOne_true_aux (wi : Nat) (gi eii : SI) (off : Nat) (s : 
         fCeilDiv ((siAbsK gi : Int) * (siAbsK gi : Int)) (2 * snToInt s)
       else
         fCeilDiv ((siAbsK gi : Int) * (wi : Int)) pS56 -
-          pFloorDiv (snToInt s * (wi : Int) * (wi : Int)) cholTwoPS2_56 :=
+          pFloorDiv (snToInt s * (wi : Int) * (wi : Int)) cholTwoPS2At56 :=
   match s, hs with
   | .pos d, h => Eq.trans (congrArg snToInt (sQuadCostOne_pos_unfold wi gi eii off d h)) (sQuadCostOne_pos_eq wi gi d)
   | .neg d, h => Eq.trans (congrArg snToInt (sQuadCostOne_neg_unfold wi gi eii off d h)) (sQuadCostOne_neg_eq wi gi d)
@@ -893,7 +893,7 @@ private theorem sQuadCostOne_eq (act : Bool) (wi : Nat) (gi eii : SI) (off : Nat
         if 0 < di && Gi * pS56 ≤ di * (wi : Int) then
           fCeilDiv (Gi * Gi) (2 * di)
         else
-          fCeilDiv (Gi * (wi : Int)) pS56 - pFloorDiv (di * (wi : Int) * (wi : Int)) cholTwoPS2_56 := by
+          fCeilDiv (Gi * (wi : Int)) pS56 - pFloorDiv (di * (wi : Int) * (wi : Int)) cholTwoPS2At56 := by
   cases act with
   | false => rfl
   | true =>

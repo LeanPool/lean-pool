@@ -1000,7 +1000,7 @@ theorem tameTightS7_fgraph_of_hypermap_s7 {α : Type*} [DecidableEq α]
     {wH : Set α → ℕ} (hadmS7 : AdmissibleS7Hypermap H wH)
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
     (hiso : H.Iso (HL L hL)) :
-    tameTightS7_fgraph L := by
+    tameTightS7Fgraph L := by
   obtain ⟨f, hbij, hcomm⟩ := hiso
   obtain ⟨h9, h10, h11a, h11b, h12o, wL, hwA, hwLt, _⟩ :=
     tameTightS7_fgraph_of_hypermap_s7_with_w htp hadmS7 hUniq hGN hbij hcomm
@@ -1014,7 +1014,7 @@ theorem tameTightS7_fgraph_of_tamePlanar_le4 {α : Type*} [DecidableEq α]
     (hle4 : ∀ x ∈ H.darts, (H.face x).ncard ≤ 4)
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
     (hiso : H.Iso (HL L hL)) :
-    tameTightS7_fgraph L := by
+    tameTightS7Fgraph L := by
   obtain ⟨wH, hadm⟩ := admissibleS7Hypermap_of_tamePlanar_le4 htp hle4
   exact tameTightS7_fgraph_of_hypermap_s7 htp hadm hUniq hGN hiso
 
@@ -1031,7 +1031,7 @@ theorem tamePlanar_le4_to_staticFgraph {α : Type*} [DecidableEq α]
       AllUniq L ∧ GoodListNodesStatic L hL ∧
       H.Iso (HL L hL) ∧
       StaticIsRestricted (HL L hL) ∧
-      tameTightS7_fgraph L ∧
+      tameTightS7Fgraph L ∧
       (∀ F ∈ L, F.length ≤ maxFace) := by
   have hres := staticTamePlanar_isRestricted htp
   obtain ⟨L, hL, hUniq, hGN, hiso, hresL⟩ := isRestricted_to_staticFgraph H hres

@@ -22,31 +22,31 @@ open Kepler.Nli.Engines.LpCompact
 
 /-- Target expression for the linear-programming inequality checker for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_dag0`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_dag0 : LpAnalyticSpec := LpAnalyticSpec.cleanDerivLin 2 false ⟨(-381 : Int), 999⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2Dag0 : LpAnalyticSpec := LpAnalyticSpec.cleanDerivLin 2 false ⟨(-381 : Int), 999⟩
 /-- Target expression for the linear-programming inequality checker for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_dag1`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_dag1 : LpAnalyticSpec := LpAnalyticSpec.cleanDerivLin 2 true ⟨(-381 : Int), 999⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2Dag1 : LpAnalyticSpec := LpAnalyticSpec.cleanDerivLin 2 true ⟨(-381 : Int), 999⟩
 /-- Target expression for the linear-programming inequality checker for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_dag2`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_dag2 : LpAnalyticSpec := LpAnalyticSpec.mu 2 ⟨(-381 : Int), 999⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2Dag2 : LpAnalyticSpec := LpAnalyticSpec.mu 2 ⟨(-381 : Int), 999⟩
 /-- Target expression for the linear-programming inequality checker for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_dag3`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_dag3 : LpAnalyticSpec := LpAnalyticSpec.uy2 2 ⟨(-381 : Int), 999⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2Dag3 : LpAnalyticSpec := LpAnalyticSpec.uy2 2 ⟨(-381 : Int), 999⟩
 /-- Target expression for the linear-programming inequality checker for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_dag4`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_dag4 : LpAnalyticSpec := LpAnalyticSpec.eulerTaum0 ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩)
+noncomputable def nliLp7863247282Fermat4dY5hiS2Dag4 : LpAnalyticSpec := LpAnalyticSpec.eulerTaum0 ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩)
 /-- Ordered target expressions for the linear-programming inequality checker for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_dags`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_dags : List LpAnalyticSpec := [nliLp_7863247282_fermat_4d_y5hi_s2_dag0, nliLp_7863247282_fermat_4d_y5hi_s2_dag1, nliLp_7863247282_fermat_4d_y5hi_s2_dag2, nliLp_7863247282_fermat_4d_y5hi_s2_dag3, nliLp_7863247282_fermat_4d_y5hi_s2_dag4]
+noncomputable def nliLp7863247282Fermat4dY5hiS2Dags : List LpAnalyticSpec := [nliLp7863247282Fermat4dY5hiS2Dag0, nliLp7863247282Fermat4dY5hiS2Dag1, nliLp7863247282Fermat4dY5hiS2Dag2, nliLp7863247282Fermat4dY5hiS2Dag3, nliLp7863247282Fermat4dY5hiS2Dag4]
 /-- Optional domain guard for the interval proof for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_guard`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_guard : Option LpGuard := none
+noncomputable def nliLp7863247282Fermat4dY5hiS2Guard : Option LpGuard := none
 
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x0`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x0 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(93 : Int), 39⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X0 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(93 : Int), 39⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t0`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t0 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T0 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .disj 0 (.k2t 0 [⟨(14917564562537 : Int), 999999999999⟩, ⟨(7458782281269 : Int), 499999999999⟩, ⟨(13702973079291 : Int), 999999999999⟩, ⟨(16040448676493 : Int), 999999999999⟩])) (
@@ -54,12 +54,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t0 : LpTreeL2Plus :=
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .disj 0 (.k2t 0 [⟨(1564370290017 : Int), 99999999999⟩, ⟨(15643702900171 : Int), 999999999999⟩, ⟨(7220041409927 : Int), 499999999999⟩, ⟨(2095139050477 : Int), 124999999999⟩])) (
     .disj 0 (.k2t 0 [⟨(8246201057309 : Int), 499999999999⟩, ⟨(16492402114619 : Int), 999999999999⟩, ⟨(612754995317 : Int), 39999999999⟩, ⟨(3517560105197 : Int), 199999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h0 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x0 nliLp_7863247282_fermat_4d_y5hi_s2_t0 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h0 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X0 nliLp7863247282Fermat4dY5hiS2T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x1`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x1 : CBox6 := ⟨vec6 ⟨(93 : Int), 39⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X1 : CBox6 := ⟨vec6 ⟨(93 : Int), 39⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t1`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t1 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T1 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(413 : Int), 199⟩ (
@@ -75,24 +75,24 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t1 : LpTreeL2Plus :=
     .bisect 2 ⟨(439 : Int), 199⟩ (
      .disj 4 (.k2t 0 [⟨(818328236007 : Int), 49999999999⟩, ⟨(16366564720141 : Int), 999999999999⟩, ⟨(617154300913 : Int), 39999999999⟩, ⟨(8626691674933 : Int), 499999999999⟩])) (
      .disj 4 (.k2t 0 [⟨(2098031320899 : Int), 124999999999⟩, ⟨(16784250567193 : Int), 999999999999⟩, ⟨(15850252610251 : Int), 999999999999⟩, ⟨(8834472627099 : Int), 499999999999⟩]))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h1 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x1 nliLp_7863247282_fermat_4d_y5hi_s2_t1 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h1 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X1 nliLp7863247282Fermat4dY5hiS2T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x2`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x2 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X2 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t2`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t2 : LpTreeL2Plus :=
-  .bisect 0 ⟨(93 : Int), 39⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t0
-    nliLp_7863247282_fermat_4d_y5hi_s2_t1
+noncomputable def nliLp7863247282Fermat4dY5hiS2T2 : LpTreeL2Plus :=
+  .bisect 0 ⟨(93 : Int), 39⟩ nliLp7863247282Fermat4dY5hiS2T0
+    nliLp7863247282Fermat4dY5hiS2T1
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h2 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x2 nliLp_7863247282_fermat_4d_y5hi_s2_t2 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X2 nliLp7863247282Fermat4dY5hiS2T2 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x0 nliLp_7863247282_fermat_4d_y5hi_s2_x1 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h0 nliLp_7863247282_fermat_4d_y5hi_s2_h1
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X0 nliLp7863247282Fermat4dY5hiS2X1 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h0 nliLp_7863247282_fermat_4d_y5hi_s2_h1
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x3`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x3 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(93 : Int), 39⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X3 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(93 : Int), 39⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t3`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t3 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T3 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .disj 4 (.dualChol 0 [⟨(3834840073323 : Int), 249999999999⟩, ⟨(15339360293293 : Int), 999999999999⟩, ⟨(7066694087271 : Int), 499999999999⟩, ⟨(16457195603219 : Int), 999999999999⟩] (vec6Nat 8995 10381 5283 741230180019692 0 2829))) (
@@ -102,12 +102,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t3 : LpTreeL2Plus :=
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .disj 4 (.quad 0 [⟨(8035614508263 : Int), 499999999999⟩, ⟨(16071229016527 : Int), 999999999999⟩, ⟨(7437035808697 : Int), 499999999999⟩, ⟨(3437038246653 : Int), 199999999999⟩])) (
     .disj 4 (.quad 0 [⟨(8456200851377 : Int), 499999999999⟩, ⟨(3382480340551 : Int), 199999999999⟩, ⟨(15741455142901 : Int), 999999999999⟩, ⟨(4501841655747 : Int), 249999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h3 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x3 nliLp_7863247282_fermat_4d_y5hi_s2_t3 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h3 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X3 nliLp7863247282Fermat4dY5hiS2T3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x4`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x4 : CBox6 := ⟨vec6 ⟨(93 : Int), 39⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X4 : CBox6 := ⟨vec6 ⟨(93 : Int), 39⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t4`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t4 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T4 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(413 : Int), 199⟩ (
     .disj 4 (.k2t 0 [⟨(15545812205729 : Int), 999999999999⟩, ⟨(1554581220573 : Int), 99999999999⟩, ⟨(1765688485901 : Int), 124999999999⟩, ⟨(16846797357363 : Int), 999999999999⟩])) (
@@ -115,36 +115,36 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t4 : LpTreeL2Plus :=
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .disj 4 (.quad 16 [⟨(8115556982381 : Int), 499999999999⟩, ⟨(16231113964763 : Int), 999999999999⟩, ⟨(7510134758833 : Int), 499999999999⟩, ⟨(433942410271 : Int), 24999999999⟩])) (
     .disj 4 (.k2t 0 [⟨(17018755000137 : Int), 999999999999⟩, ⟨(8509377500069 : Int), 499999999999⟩, ⟨(3164391388853 : Int), 199999999999⟩, ⟨(18136750589983 : Int), 999999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h4 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x4 nliLp_7863247282_fermat_4d_y5hi_s2_t4 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h4 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X4 nliLp7863247282Fermat4dY5hiS2T4 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x5`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x5 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X5 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t5`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t5 : LpTreeL2Plus :=
-  .bisect 0 ⟨(93 : Int), 39⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t3
-    nliLp_7863247282_fermat_4d_y5hi_s2_t4
+noncomputable def nliLp7863247282Fermat4dY5hiS2T5 : LpTreeL2Plus :=
+  .bisect 0 ⟨(93 : Int), 39⟩ nliLp7863247282Fermat4dY5hiS2T3
+    nliLp7863247282Fermat4dY5hiS2T4
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h5 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x5 nliLp_7863247282_fermat_4d_y5hi_s2_t5 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X5 nliLp7863247282Fermat4dY5hiS2T5 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x3 nliLp_7863247282_fermat_4d_y5hi_s2_x4 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h3 nliLp_7863247282_fermat_4d_y5hi_s2_h4
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X3 nliLp7863247282Fermat4dY5hiS2X4 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h3 nliLp_7863247282_fermat_4d_y5hi_s2_h4
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x6`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x6 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X6 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t6`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t6 : LpTreeL2Plus :=
-  .bisect 1 ⟨(413 : Int), 199⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t2
-    nliLp_7863247282_fermat_4d_y5hi_s2_t5
+noncomputable def nliLp7863247282Fermat4dY5hiS2T6 : LpTreeL2Plus :=
+  .bisect 1 ⟨(413 : Int), 199⟩ nliLp7863247282Fermat4dY5hiS2T2
+    nliLp7863247282Fermat4dY5hiS2T5
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h6 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x6 nliLp_7863247282_fermat_4d_y5hi_s2_t6 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X6 nliLp7863247282Fermat4dY5hiS2T6 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x2 nliLp_7863247282_fermat_4d_y5hi_s2_x5 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h2 nliLp_7863247282_fermat_4d_y5hi_s2_h5
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X2 nliLp7863247282Fermat4dY5hiS2X5 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h2 nliLp_7863247282_fermat_4d_y5hi_s2_h5
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x7`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x7 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(491 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X7 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(491 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t7`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t7 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T7 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(413 : Int), 199⟩ (
     .bisect 5 ⟨(213 : Int), 99⟩ (
@@ -160,12 +160,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t7 : LpTreeL2Plus :=
     .bisect 2 ⟨(439 : Int), 199⟩ (
      .disj 4 (.k2t 0 [⟨(8200164912413 : Int), 499999999999⟩, ⟨(16400329824827 : Int), 999999999999⟩, ⟨(193020619037 : Int), 12499999999⟩, ⟨(865299220987 : Int), 49999999999⟩])) (
      .disj 4 (.k2t 0 [⟨(16834216732853 : Int), 999999999999⟩, ⟨(8417108366427 : Int), 499999999999⟩, ⟨(1984929073833 : Int), 124999999999⟩, ⟨(4434420245477 : Int), 249999999999⟩]))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h7 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x7 nliLp_7863247282_fermat_4d_y5hi_s2_t7 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h7 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X7 nliLp7863247282Fermat4dY5hiS2T7 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x8`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x8 : CBox6 := ⟨vec6 ⟨(491 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X8 : CBox6 := ⟨vec6 ⟨(491 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t8`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t8 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T8 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(413 : Int), 199⟩ (
@@ -175,24 +175,24 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t8 : LpTreeL2Plus :=
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .disj 4 (.dualChol 16 [⟨(15737256168907 : Int), 999999999999⟩, ⟨(3934314042227 : Int), 249999999999⟩, ⟨(14359781513799 : Int), 999999999999⟩, ⟨(8501751853701 : Int), 499999999999⟩] (vec6Nat 8450 9421 4306 674876154446574 0 2554))) (
     .disj 4 (.dualChol 0 [⟨(16614637682231 : Int), 999999999999⟩, ⟨(2076829710279 : Int), 124999999999⟩, ⟨(15315041287843 : Int), 999999999999⟩, ⟨(17819704850959 : Int), 999999999999⟩] (vec6Nat 9168 9843 4214 757804920980210 0 2633))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h8 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x8 nliLp_7863247282_fermat_4d_y5hi_s2_t8 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h8 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X8 nliLp7863247282Fermat4dY5hiS2T8 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x9`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x9 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X9 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t9`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t9 : LpTreeL2Plus :=
-  .bisect 0 ⟨(491 : Int), 199⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t7
-    nliLp_7863247282_fermat_4d_y5hi_s2_t8
+noncomputable def nliLp7863247282Fermat4dY5hiS2T9 : LpTreeL2Plus :=
+  .bisect 0 ⟨(491 : Int), 199⟩ nliLp7863247282Fermat4dY5hiS2T7
+    nliLp7863247282Fermat4dY5hiS2T8
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h9 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x9 nliLp_7863247282_fermat_4d_y5hi_s2_t9 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X9 nliLp7863247282Fermat4dY5hiS2T9 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x7 nliLp_7863247282_fermat_4d_y5hi_s2_x8 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h7 nliLp_7863247282_fermat_4d_y5hi_s2_h8
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X7 nliLp7863247282Fermat4dY5hiS2X8 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h7 nliLp_7863247282_fermat_4d_y5hi_s2_h8
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x10`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x10 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X10 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t10`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t10 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T10 : LpTreeL2Plus :=
   .bisect 0 ⟨(491 : Int), 199⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(413 : Int), 199⟩ (
@@ -208,36 +208,36 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t10 : LpTreeL2Plus :=
     .bisect 2 ⟨(213 : Int), 99⟩ (
      .disj 4 (.k2t 0 [⟨(808359300811 : Int), 49999999999⟩, ⟨(16167186016221 : Int), 999999999999⟩, ⟨(1483711238849 : Int), 99999999999⟩, ⟨(17395858798503 : Int), 999999999999⟩])) (
      .disj 1 (.dualChol 0 [⟨(4275375724933 : Int), 249999999999⟩, ⟨(17101502899733 : Int), 999999999999⟩, ⟨(1979918142863 : Int), 124999999999⟩, ⟨(18276705072389 : Int), 999999999999⟩] (vec6Nat 69631558 78821268 10418599 3884879518253007360 0 8937134)))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h10 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x10 nliLp_7863247282_fermat_4d_y5hi_s2_t10 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h10 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X10 nliLp7863247282Fermat4dY5hiS2T10 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x11`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x11 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X11 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t11`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t11 : LpTreeL2Plus :=
-  .bisect 1 ⟨(413 : Int), 199⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t9
-    nliLp_7863247282_fermat_4d_y5hi_s2_t10
+noncomputable def nliLp7863247282Fermat4dY5hiS2T11 : LpTreeL2Plus :=
+  .bisect 1 ⟨(413 : Int), 199⟩ nliLp7863247282Fermat4dY5hiS2T9
+    nliLp7863247282Fermat4dY5hiS2T10
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h11 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x11 nliLp_7863247282_fermat_4d_y5hi_s2_t11 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X11 nliLp7863247282Fermat4dY5hiS2T11 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x9 nliLp_7863247282_fermat_4d_y5hi_s2_x10 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h9 nliLp_7863247282_fermat_4d_y5hi_s2_h10
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X9 nliLp7863247282Fermat4dY5hiS2X10 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h9 nliLp_7863247282_fermat_4d_y5hi_s2_h10
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x12`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x12 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X12 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t12`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t12 : LpTreeL2Plus :=
-  .bisect 0 ⟨(239 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t6
-    nliLp_7863247282_fermat_4d_y5hi_s2_t11
+noncomputable def nliLp7863247282Fermat4dY5hiS2T12 : LpTreeL2Plus :=
+  .bisect 0 ⟨(239 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T6
+    nliLp7863247282Fermat4dY5hiS2T11
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h12 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x12 nliLp_7863247282_fermat_4d_y5hi_s2_t12 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X12 nliLp7863247282Fermat4dY5hiS2T12 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x6 nliLp_7863247282_fermat_4d_y5hi_s2_x11 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h6 nliLp_7863247282_fermat_4d_y5hi_s2_h11
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X6 nliLp7863247282Fermat4dY5hiS2X11 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h6 nliLp_7863247282_fermat_4d_y5hi_s2_h11
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x13`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x13 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X13 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t13`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t13 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T13 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(413 : Int), 199⟩ (
     .bisect 5 ⟨(213 : Int), 99⟩ (
@@ -253,12 +253,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t13 : LpTreeL2Plus :=
     .bisect 2 ⟨(439 : Int), 199⟩ (
      .disj 4 (.k2t 0 [⟨(2146352646761 : Int), 124999999999⟩, ⟨(17170821174089 : Int), 999999999999⟩, ⟨(161248061541 : Int), 9999999999⟩, ⟨(1815667442231 : Int), 99999999999⟩])) (
      .disj 4 (.k2t 0 [⟨(17575435314347 : Int), 999999999999⟩, ⟨(4393858828587 : Int), 249999999999⟩, ⟨(8262058929423 : Int), 499999999999⟩, ⟨(18567320268811 : Int), 999999999999⟩]))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h13 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x13 nliLp_7863247282_fermat_4d_y5hi_s2_t13 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h13 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X13 nliLp7863247282Fermat4dY5hiS2T13 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x14`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x14 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(93 : Int), 39⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X14 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(93 : Int), 39⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t14`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t14 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T14 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .disj 4 (.k2t 16 [⟨(16095328023149 : Int), 999999999999⟩, ⟨(321906560463 : Int), 19999999999⟩, ⟨(37248098683 : Int), 2499999999⟩, ⟨(17208481381743 : Int), 999999999999⟩])) (
@@ -266,12 +266,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t14 : LpTreeL2Plus :=
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .disj 4 (.k2t 0 [⟨(16843891682383 : Int), 999999999999⟩, ⟨(1052743230149 : Int), 62499999999⟩, ⟨(3130661778277 : Int), 199999999999⟩, ⟨(17955703683417 : Int), 999999999999⟩])) (
     .disj 4 (.k2t 0 [⟨(8838101911411 : Int), 499999999999⟩, ⟨(17676203822823 : Int), 999999999999⟩, ⟨(8252691992773 : Int), 499999999999⟩, ⟨(9387074393303 : Int), 499999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h14 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x14 nliLp_7863247282_fermat_4d_y5hi_s2_t14 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h14 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X14 nliLp7863247282Fermat4dY5hiS2T14 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x15`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x15 : CBox6 := ⟨vec6 ⟨(93 : Int), 39⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X15 : CBox6 := ⟨vec6 ⟨(93 : Int), 39⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t15`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t15 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T15 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(891 : Int), 399⟩ (
     .bisect 2 ⟨(213 : Int), 99⟩ (
@@ -283,36 +283,36 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t15 : LpTreeL2Plus :=
      .disj 1 (.dualChol 0 [⟨(2108823565313 : Int), 124999999999⟩, ⟨(3374117704501 : Int), 199999999999⟩, ⟨(1973146760123 : Int), 124999999999⟩, ⟨(17890270915343 : Int), 999999999999⟩] (vec6Nat 71829506 163241363 10876782 4152669778526816256 0 10520423))) (
      .disj 1 (.k2t 0 [⟨(17728628762683 : Int), 999999999999⟩, ⟨(4432157190671 : Int), 249999999999⟩, ⟨(16661838881667 : Int), 999999999999⟩, ⟨(468369299199 : Int), 24999999999⟩]))) (
     .disj 1 (.dualChol 0 [⟨(2187240457633 : Int), 124999999999⟩, ⟨(3499584732213 : Int), 199999999999⟩, ⟨(7918369512901 : Int), 499999999999⟩, ⟨(3802906056823 : Int), 199999999999⟩] (vec6Nat 90040232 200292567 7402687 4346618897215284736 0 17586490))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h15 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x15 nliLp_7863247282_fermat_4d_y5hi_s2_t15 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h15 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X15 nliLp7863247282Fermat4dY5hiS2T15 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x16`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x16 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X16 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t16`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t16 : LpTreeL2Plus :=
-  .bisect 0 ⟨(93 : Int), 39⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t14
-    nliLp_7863247282_fermat_4d_y5hi_s2_t15
+noncomputable def nliLp7863247282Fermat4dY5hiS2T16 : LpTreeL2Plus :=
+  .bisect 0 ⟨(93 : Int), 39⟩ nliLp7863247282Fermat4dY5hiS2T14
+    nliLp7863247282Fermat4dY5hiS2T15
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h16 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x16 nliLp_7863247282_fermat_4d_y5hi_s2_t16 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X16 nliLp7863247282Fermat4dY5hiS2T16 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x14 nliLp_7863247282_fermat_4d_y5hi_s2_x15 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h14 nliLp_7863247282_fermat_4d_y5hi_s2_h15
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X14 nliLp7863247282Fermat4dY5hiS2X15 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h14 nliLp_7863247282_fermat_4d_y5hi_s2_h15
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x17`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x17 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X17 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t17`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t17 : LpTreeL2Plus :=
-  .bisect 1 ⟨(439 : Int), 199⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t13
-    nliLp_7863247282_fermat_4d_y5hi_s2_t16
+noncomputable def nliLp7863247282Fermat4dY5hiS2T17 : LpTreeL2Plus :=
+  .bisect 1 ⟨(439 : Int), 199⟩ nliLp7863247282Fermat4dY5hiS2T13
+    nliLp7863247282Fermat4dY5hiS2T16
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h17 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x17 nliLp_7863247282_fermat_4d_y5hi_s2_t17 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X17 nliLp7863247282Fermat4dY5hiS2T17 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x13 nliLp_7863247282_fermat_4d_y5hi_s2_x16 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h13 nliLp_7863247282_fermat_4d_y5hi_s2_h16
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X13 nliLp7863247282Fermat4dY5hiS2X16 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h13 nliLp_7863247282_fermat_4d_y5hi_s2_h16
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x18`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x18 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X18 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t18`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t18 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T18 : LpTreeL2Plus :=
   .bisect 0 ⟨(491 : Int), 199⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(213 : Int), 99⟩ (
@@ -326,12 +326,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t18 : LpTreeL2Plus :=
      .disj 1 (.quad 0 [⟨(16132009334701 : Int), 999999999999⟩, ⟨(8066004667351 : Int), 499999999999⟩, ⟨(7160830368039 : Int), 499999999999⟩, ⟨(8879378977587 : Int), 499999999999⟩])) (
      .disj 1 (.k2t 0 [⟨(8179416017539 : Int), 499999999999⟩, ⟨(16358832035079 : Int), 999999999999⟩, ⟨(14571711064531 : Int), 999999999999⟩, ⟨(4492271194477 : Int), 249999999999⟩]))) (
     .disj 1 (.dualChol 0 [⟨(8555380786047 : Int), 499999999999⟩, ⟨(3422152314419 : Int), 199999999999⟩, ⟨(15197227310007 : Int), 999999999999⟩, ⟨(9415420931139 : Int), 499999999999⟩] (vec6Nat 91415410 104521665 8487840 4481189556000001024 0 15080628))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h18 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x18 nliLp_7863247282_fermat_4d_y5hi_s2_t18 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h18 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X18 nliLp7863247282Fermat4dY5hiS2T18 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x19`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x19 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X19 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t19`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t19 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T19 : LpTreeL2Plus :=
   .bisect 0 ⟨(491 : Int), 199⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .disj 1 (.dualChol 0 [⟨(16672135024717 : Int), 999999999999⟩, ⟨(8336067512359 : Int), 499999999999⟩, ⟨(14814000573459 : Int), 999999999999⟩, ⟨(3668599512481 : Int), 199999999999⟩] (vec6Nat 94118077 101260535 8103104 4182977889294238208 0 21013015))) (
@@ -339,48 +339,48 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t19 : LpTreeL2Plus :=
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .disj 1 (.k2t 0 [⟨(4171246758577 : Int), 249999999999⟩, ⟨(16684987034309 : Int), 999999999999⟩, ⟨(14763497543059 : Int), 999999999999⟩, ⟨(9203487449959 : Int), 499999999999⟩])) (
     .disj 1 (.k2t 0 [⟨(3509789429717 : Int), 199999999999⟩, ⟨(8774473574293 : Int), 499999999999⟩, ⟨(1956281541739 : Int), 124999999999⟩, ⟨(9630689148921 : Int), 499999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h19 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x19 nliLp_7863247282_fermat_4d_y5hi_s2_t19 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h19 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X19 nliLp7863247282Fermat4dY5hiS2T19 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x20`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x20 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X20 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t20`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t20 : LpTreeL2Plus :=
-  .bisect 1 ⟨(439 : Int), 199⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t18
-    nliLp_7863247282_fermat_4d_y5hi_s2_t19
+noncomputable def nliLp7863247282Fermat4dY5hiS2T20 : LpTreeL2Plus :=
+  .bisect 1 ⟨(439 : Int), 199⟩ nliLp7863247282Fermat4dY5hiS2T18
+    nliLp7863247282Fermat4dY5hiS2T19
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h20 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x20 nliLp_7863247282_fermat_4d_y5hi_s2_t20 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X20 nliLp7863247282Fermat4dY5hiS2T20 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x18 nliLp_7863247282_fermat_4d_y5hi_s2_x19 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h18 nliLp_7863247282_fermat_4d_y5hi_s2_h19
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X18 nliLp7863247282Fermat4dY5hiS2X19 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h18 nliLp_7863247282_fermat_4d_y5hi_s2_h19
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x21`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x21 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X21 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t21`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t21 : LpTreeL2Plus :=
-  .bisect 0 ⟨(239 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t17
-    nliLp_7863247282_fermat_4d_y5hi_s2_t20
+noncomputable def nliLp7863247282Fermat4dY5hiS2T21 : LpTreeL2Plus :=
+  .bisect 0 ⟨(239 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T17
+    nliLp7863247282Fermat4dY5hiS2T20
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h21 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x21 nliLp_7863247282_fermat_4d_y5hi_s2_t21 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X21 nliLp7863247282Fermat4dY5hiS2T21 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x17 nliLp_7863247282_fermat_4d_y5hi_s2_x20 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h17 nliLp_7863247282_fermat_4d_y5hi_s2_h20
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X17 nliLp7863247282Fermat4dY5hiS2X20 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h17 nliLp_7863247282_fermat_4d_y5hi_s2_h20
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x22`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x22 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X22 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t22`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t22 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t12
-    nliLp_7863247282_fermat_4d_y5hi_s2_t21
+noncomputable def nliLp7863247282Fermat4dY5hiS2T22 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T12
+    nliLp7863247282Fermat4dY5hiS2T21
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h22 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x22 nliLp_7863247282_fermat_4d_y5hi_s2_t22 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X22 nliLp7863247282Fermat4dY5hiS2T22 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x12 nliLp_7863247282_fermat_4d_y5hi_s2_x21 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h12 nliLp_7863247282_fermat_4d_y5hi_s2_h21
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X12 nliLp7863247282Fermat4dY5hiS2X21 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h12 nliLp_7863247282_fermat_4d_y5hi_s2_h21
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x23`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x23 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X23 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t23`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t23 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T23 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 0 ⟨(93 : Int), 39⟩ (
     .disj 0 (.k2t 0 [⟨(412586146609 : Int), 24999999999⟩, ⟨(16503445864361 : Int), 999999999999⟩, ⟨(3835817951617 : Int), 249999999999⟩, ⟨(17587252800497 : Int), 999999999999⟩])) (
@@ -392,12 +392,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t23 : LpTreeL2Plus :=
      .disj 4 (.k2t 0 [⟨(4182587572529 : Int), 249999999999⟩, ⟨(16730350290117 : Int), 999999999999⟩, ⟨(3950455228457 : Int), 249999999999⟩, ⟨(17609988570901 : Int), 999999999999⟩])) (
      .disj 4 (.k2t 0 [⟨(8541636831621 : Int), 499999999999⟩, ⟨(17083273663243 : Int), 999999999999⟩, ⟨(8078405086171 : Int), 499999999999⟩, ⟨(17962014451651 : Int), 999999999999⟩]))) (
     .disj 4 (.k2t 0 [⟨(2125650513861 : Int), 124999999999⟩, ⟨(17005204110889 : Int), 999999999999⟩, ⟨(49435196973 : Int), 3124999999⟩, ⟨(4528416188709 : Int), 249999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h23 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x23 nliLp_7863247282_fermat_4d_y5hi_s2_t23 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h23 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X23 nliLp7863247282Fermat4dY5hiS2T23 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x24`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x24 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X24 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t24`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t24 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T24 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 2 ⟨(93 : Int), 39⟩ (
     .bisect 0 ⟨(93 : Int), 39⟩ (
@@ -409,24 +409,24 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t24 : LpTreeL2Plus :=
    .bisect 0 ⟨(93 : Int), 39⟩ (
     .disj 4 (.quad 0 [⟨(4417551839679 : Int), 249999999999⟩, ⟨(17670207358717 : Int), 999999999999⟩, ⟨(2066031041881 : Int), 124999999999⟩, ⟨(18742717603779 : Int), 999999999999⟩])) (
     .disj 4 (.k2t 0 [⟨(17804313586359 : Int), 999999999999⟩, ⟨(445107839659 : Int), 24999999999⟩, ⟨(8318190698293 : Int), 499999999999⟩, ⟨(3780042214527 : Int), 199999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h24 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x24 nliLp_7863247282_fermat_4d_y5hi_s2_t24 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h24 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X24 nliLp7863247282Fermat4dY5hiS2T24 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x25`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x25 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X25 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t25`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t25 : LpTreeL2Plus :=
-  .bisect 5 ⟨(213 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t23
-    nliLp_7863247282_fermat_4d_y5hi_s2_t24
+noncomputable def nliLp7863247282Fermat4dY5hiS2T25 : LpTreeL2Plus :=
+  .bisect 5 ⟨(213 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T23
+    nliLp7863247282Fermat4dY5hiS2T24
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h25 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x25 nliLp_7863247282_fermat_4d_y5hi_s2_t25 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X25 nliLp7863247282Fermat4dY5hiS2T25 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x23 nliLp_7863247282_fermat_4d_y5hi_s2_x24 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h23 nliLp_7863247282_fermat_4d_y5hi_s2_h24
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X23 nliLp7863247282Fermat4dY5hiS2X24 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h23 nliLp_7863247282_fermat_4d_y5hi_s2_h24
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x26`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x26 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X26 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t26`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t26 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T26 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 0 ⟨(491 : Int), 199⟩ (
     .bisect 2 ⟨(93 : Int), 39⟩ (
@@ -436,12 +436,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t26 : LpTreeL2Plus :=
    .bisect 0 ⟨(491 : Int), 199⟩ (
     .disj 4 (.k2t 16 [⟨(17058550057003 : Int), 999999999999⟩, ⟨(4264637514251 : Int), 249999999999⟩, ⟨(1980394372893 : Int), 124999999999⟩, ⟨(9096464976499 : Int), 499999999999⟩])) (
     .disj 1 (.dualChol 0 [⟨(17066123783037 : Int), 999999999999⟩, ⟨(8533061891519 : Int), 499999999999⟩, ⟨(7900200420599 : Int), 499999999999⟩, ⟨(9122122768487 : Int), 499999999999⟩] (vec6Nat 68945026 75556129 8326114 3461013856032452608 0 13567937))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h26 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x26 nliLp_7863247282_fermat_4d_y5hi_s2_t26 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h26 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X26 nliLp7863247282Fermat4dY5hiS2T26 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x27`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x27 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X27 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t27`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t27 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T27 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 0 ⟨(491 : Int), 199⟩ (
     .disj 4 (.dualChol 0 [⟨(8721554848773 : Int), 499999999999⟩, ⟨(17443109697547 : Int), 999999999999⟩, ⟨(2030454224647 : Int), 124999999999⟩, ⟨(18565250143871 : Int), 999999999999⟩] (vec6Nat 7846 8864 3363 685944490195445 0 2214))) (
@@ -449,36 +449,36 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t27 : LpTreeL2Plus :=
    .bisect 0 ⟨(491 : Int), 199⟩ (
     .disj 4 (.k2t 0 [⟨(3579722834201 : Int), 199999999999⟩, ⟨(8949307085503 : Int), 499999999999⟩, ⟨(3340519075191 : Int), 199999999999⟩, ⟨(19019571135863 : Int), 999999999999⟩])) (
     .disj 1 (.quad 0 [⟨(143601811479 : Int), 7999999999⟩, ⟨(4487556608719 : Int), 249999999999⟩, ⟨(8361802282801 : Int), 499999999999⟩, ⟨(19098227887947 : Int), 999999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h27 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x27 nliLp_7863247282_fermat_4d_y5hi_s2_t27 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h27 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X27 nliLp7863247282Fermat4dY5hiS2T27 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x28`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x28 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X28 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t28`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t28 : LpTreeL2Plus :=
-  .bisect 5 ⟨(213 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t26
-    nliLp_7863247282_fermat_4d_y5hi_s2_t27
+noncomputable def nliLp7863247282Fermat4dY5hiS2T28 : LpTreeL2Plus :=
+  .bisect 5 ⟨(213 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T26
+    nliLp7863247282Fermat4dY5hiS2T27
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h28 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x28 nliLp_7863247282_fermat_4d_y5hi_s2_t28 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X28 nliLp7863247282Fermat4dY5hiS2T28 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x26 nliLp_7863247282_fermat_4d_y5hi_s2_x27 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h26 nliLp_7863247282_fermat_4d_y5hi_s2_h27
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X26 nliLp7863247282Fermat4dY5hiS2X27 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h26 nliLp_7863247282_fermat_4d_y5hi_s2_h27
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x29`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x29 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X29 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t29`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t29 : LpTreeL2Plus :=
-  .bisect 0 ⟨(239 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t25
-    nliLp_7863247282_fermat_4d_y5hi_s2_t28
+noncomputable def nliLp7863247282Fermat4dY5hiS2T29 : LpTreeL2Plus :=
+  .bisect 0 ⟨(239 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T25
+    nliLp7863247282Fermat4dY5hiS2T28
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h29 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x29 nliLp_7863247282_fermat_4d_y5hi_s2_t29 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X29 nliLp7863247282Fermat4dY5hiS2T29 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x25 nliLp_7863247282_fermat_4d_y5hi_s2_x28 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h25 nliLp_7863247282_fermat_4d_y5hi_s2_h28
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X25 nliLp7863247282Fermat4dY5hiS2X28 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h25 nliLp_7863247282_fermat_4d_y5hi_s2_h28
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x30`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x30 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X30 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t30`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t30 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T30 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 0 ⟨(93 : Int), 39⟩ (
     .disj 0 (.k2t 0 [⟨(8585177316599 : Int), 499999999999⟩, ⟨(17170354633199 : Int), 999999999999⟩, ⟨(16041274432109 : Int), 999999999999⟩, ⟨(4557409290467 : Int), 249999999999⟩])) (
@@ -490,12 +490,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t30 : LpTreeL2Plus :=
      .disj 3 (.quad 0 [⟨(696612823427 : Int), 39999999999⟩, ⟨(4353830146419 : Int), 249999999999⟩, ⟨(3298303908701 : Int), 199999999999⟩, ⟨(9146263791159 : Int), 499999999999⟩])) (
      .disj 3 (.k2t 0 [⟨(17725769512609 : Int), 999999999999⟩, ⟨(1772576951261 : Int), 99999999999⟩, ⟨(16805396663543 : Int), 999999999999⟩, ⟨(18600657316593 : Int), 999999999999⟩]))) (
     .disj 4 (.k2t 0 [⟨(2212115791431 : Int), 124999999999⟩, ⟨(17696926331449 : Int), 999999999999⟩, ⟨(3307788505727 : Int), 199999999999⟩, ⟨(4695914335861 : Int), 249999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h30 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x30 nliLp_7863247282_fermat_4d_y5hi_s2_t30 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h30 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X30 nliLp7863247282Fermat4dY5hiS2T30 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x31`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x31 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X31 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t31`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t31 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T31 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 5 ⟨(439 : Int), 199⟩ (
     .bisect 2 ⟨(491 : Int), 199⟩ (
@@ -505,24 +505,24 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t31 : LpTreeL2Plus :=
    .bisect 0 ⟨(93 : Int), 39⟩ (
     .disj 4 (.k2t 0 [⟨(916966399381 : Int), 49999999999⟩, ⟨(18339327987621 : Int), 999999999999⟩, ⟨(2153788517373 : Int), 124999999999⟩, ⟨(2423125511061 : Int), 124999999999⟩])) (
     .disj 4 (.k2t 0 [⟨(18501433527737 : Int), 999999999999⟩, ⟨(9250716763869 : Int), 499999999999⟩, ⟨(17365978111617 : Int), 999999999999⟩, ⟨(4892780966571 : Int), 249999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h31 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x31 nliLp_7863247282_fermat_4d_y5hi_s2_t31 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h31 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X31 nliLp7863247282Fermat4dY5hiS2T31 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x32`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x32 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X32 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t32`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t32 : LpTreeL2Plus :=
-  .bisect 5 ⟨(213 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t30
-    nliLp_7863247282_fermat_4d_y5hi_s2_t31
+noncomputable def nliLp7863247282Fermat4dY5hiS2T32 : LpTreeL2Plus :=
+  .bisect 5 ⟨(213 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T30
+    nliLp7863247282Fermat4dY5hiS2T31
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h32 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x32 nliLp_7863247282_fermat_4d_y5hi_s2_t32 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X32 nliLp7863247282Fermat4dY5hiS2T32 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x30 nliLp_7863247282_fermat_4d_y5hi_s2_x31 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h30 nliLp_7863247282_fermat_4d_y5hi_s2_h31
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X30 nliLp7863247282Fermat4dY5hiS2X31 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h30 nliLp_7863247282_fermat_4d_y5hi_s2_h31
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x33`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x33 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X33 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t33`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t33 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T33 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
     .bisect 0 ⟨(491 : Int), 199⟩ (
@@ -538,36 +538,36 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t33 : LpTreeL2Plus :=
     .bisect 0 ⟨(491 : Int), 199⟩ (
      .disj 4 (.k2t 0 [⟨(9312874788487 : Int), 499999999999⟩, ⟨(745029983079 : Int), 39999999999⟩, ⟨(8731032154981 : Int), 499999999999⟩, ⟨(2465110940211 : Int), 124999999999⟩])) (
      .disj 1 (.k2t 0 [⟨(9354830908227 : Int), 499999999999⟩, ⟨(3741932363291 : Int), 199999999999⟩, ⟨(700623750169 : Int), 39999999999⟩, ⟨(3966393152521 : Int), 199999999999⟩]))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h33 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x33 nliLp_7863247282_fermat_4d_y5hi_s2_t33 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h33 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X33 nliLp7863247282Fermat4dY5hiS2T33 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x34`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x34 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X34 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t34`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t34 : LpTreeL2Plus :=
-  .bisect 0 ⟨(239 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t32
-    nliLp_7863247282_fermat_4d_y5hi_s2_t33
+noncomputable def nliLp7863247282Fermat4dY5hiS2T34 : LpTreeL2Plus :=
+  .bisect 0 ⟨(239 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T32
+    nliLp7863247282Fermat4dY5hiS2T33
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h34 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x34 nliLp_7863247282_fermat_4d_y5hi_s2_t34 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X34 nliLp7863247282Fermat4dY5hiS2T34 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x32 nliLp_7863247282_fermat_4d_y5hi_s2_x33 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h32 nliLp_7863247282_fermat_4d_y5hi_s2_h33
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X32 nliLp7863247282Fermat4dY5hiS2X33 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h32 nliLp_7863247282_fermat_4d_y5hi_s2_h33
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x35`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x35 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X35 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t35`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t35 : LpTreeL2Plus :=
-  .bisect 2 ⟨(239 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t29
-    nliLp_7863247282_fermat_4d_y5hi_s2_t34
+noncomputable def nliLp7863247282Fermat4dY5hiS2T35 : LpTreeL2Plus :=
+  .bisect 2 ⟨(239 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T29
+    nliLp7863247282Fermat4dY5hiS2T34
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h35 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x35 nliLp_7863247282_fermat_4d_y5hi_s2_t35 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X35 nliLp7863247282Fermat4dY5hiS2T35 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x29 nliLp_7863247282_fermat_4d_y5hi_s2_x34 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h29 nliLp_7863247282_fermat_4d_y5hi_s2_h34
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X29 nliLp7863247282Fermat4dY5hiS2X34 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h29 nliLp_7863247282_fermat_4d_y5hi_s2_h34
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x36`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x36 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X36 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t36`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t36 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T36 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .bisect 0 ⟨(93 : Int), 39⟩ (
@@ -583,12 +583,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t36 : LpTreeL2Plus :=
     .bisect 0 ⟨(93 : Int), 39⟩ (
      .disj 4 (.k2t 0 [⟨(18732440313059 : Int), 999999999999⟩, ⟨(936622015653 : Int), 49999999999⟩, ⟨(17618498704543 : Int), 999999999999⟩, ⟨(19783759591209 : Int), 999999999999⟩])) (
      .disj 4 (.k2t 0 [⟨(3782455313287 : Int), 199999999999⟩, ⟨(4728069141609 : Int), 249999999999⟩, ⟨(17773658758487 : Int), 999999999999⟩, ⟨(19986131796511 : Int), 999999999999⟩]))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h36 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x36 nliLp_7863247282_fermat_4d_y5hi_s2_t36 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h36 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X36 nliLp7863247282Fermat4dY5hiS2T36 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x37`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x37 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(93 : Int), 39⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X37 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(93 : Int), 39⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t37`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t37 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T37 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .disj 4 (.k2t 0 [⟨(4411410364721 : Int), 249999999999⟩, ⟨(3529128291777 : Int), 199999999999⟩, ⟨(16484136993667 : Int), 999999999999⟩, ⟨(4683818905051 : Int), 249999999999⟩])) (
@@ -600,12 +600,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t37 : LpTreeL2Plus :=
     .bisect 0 ⟨(917 : Int), 399⟩ (
      .disj 1 (.dualChol 0 [⟨(1175821897191 : Int), 62499999999⟩, ⟨(18813150355057 : Int), 999999999999⟩, ⟨(3483978332179 : Int), 199999999999⟩, ⟨(20110112557781 : Int), 999999999999⟩] (vec6Nat 153602260 158485274 4419125 3542655450472000000 0 13658262))) (
      .disj 1 (.k2t 0 [⟨(18916578799803 : Int), 999999999999⟩, ⟨(4729144699951 : Int), 249999999999⟩, ⟨(17503651456487 : Int), 999999999999⟩, ⟨(20231067511829 : Int), 999999999999⟩]))))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h37 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x37 nliLp_7863247282_fermat_4d_y5hi_s2_t37 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h37 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X37 nliLp7863247282Fermat4dY5hiS2T37 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x38`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x38 : CBox6 := ⟨vec6 ⟨(93 : Int), 39⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X38 : CBox6 := ⟨vec6 ⟨(93 : Int), 39⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t38`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t38 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T38 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(891 : Int), 399⟩ (
     .disj 1 (.dualChol 0 [⟨(9023809584029 : Int), 499999999999⟩, ⟨(18047619168059 : Int), 999999999999⟩, ⟨(8248769763031 : Int), 499999999999⟩, ⟨(19474709365137 : Int), 999999999999⟩] (vec6Nat 69442251 145063017 5227491 2965807518256174592 0 12301467))) (
@@ -613,36 +613,36 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t38 : LpTreeL2Plus :=
    .bisect 1 ⟨(891 : Int), 399⟩ (
     .disj 1 (.quad 0 [⟨(589620444013 : Int), 31249999999⟩, ⟨(18867854208417 : Int), 999999999999⟩, ⟨(17336955183929 : Int), 999999999999⟩, ⟨(10141767964839 : Int), 499999999999⟩])) (
     .disj 1 (.k2t 0 [⟨(19055419659697 : Int), 999999999999⟩, ⟨(9527709829849 : Int), 499999999999⟩, ⟨(2189922560679 : Int), 124999999999⟩, ⟨(5119138991453 : Int), 249999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h38 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x38 nliLp_7863247282_fermat_4d_y5hi_s2_t38 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h38 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X38 nliLp7863247282Fermat4dY5hiS2T38 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x39`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x39 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X39 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t39`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t39 : LpTreeL2Plus :=
-  .bisect 0 ⟨(93 : Int), 39⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t37
-    nliLp_7863247282_fermat_4d_y5hi_s2_t38
+noncomputable def nliLp7863247282Fermat4dY5hiS2T39 : LpTreeL2Plus :=
+  .bisect 0 ⟨(93 : Int), 39⟩ nliLp7863247282Fermat4dY5hiS2T37
+    nliLp7863247282Fermat4dY5hiS2T38
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h39 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x39 nliLp_7863247282_fermat_4d_y5hi_s2_t39 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X39 nliLp7863247282Fermat4dY5hiS2T39 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x37 nliLp_7863247282_fermat_4d_y5hi_s2_x38 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h37 nliLp_7863247282_fermat_4d_y5hi_s2_h38
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X37 nliLp7863247282Fermat4dY5hiS2X38 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h37 nliLp_7863247282_fermat_4d_y5hi_s2_h38
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x40`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x40 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X40 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t40`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t40 : LpTreeL2Plus :=
-  .bisect 1 ⟨(439 : Int), 199⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t36
-    nliLp_7863247282_fermat_4d_y5hi_s2_t39
+noncomputable def nliLp7863247282Fermat4dY5hiS2T40 : LpTreeL2Plus :=
+  .bisect 1 ⟨(439 : Int), 199⟩ nliLp7863247282Fermat4dY5hiS2T36
+    nliLp7863247282Fermat4dY5hiS2T39
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h40 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x40 nliLp_7863247282_fermat_4d_y5hi_s2_t40 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X40 nliLp7863247282Fermat4dY5hiS2T40 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x36 nliLp_7863247282_fermat_4d_y5hi_s2_x39 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h36 nliLp_7863247282_fermat_4d_y5hi_s2_h39
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X36 nliLp7863247282Fermat4dY5hiS2X39 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h36 nliLp_7863247282_fermat_4d_y5hi_s2_h39
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x41`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x41 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X41 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t41`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t41 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T41 : LpTreeL2Plus :=
   .bisect 0 ⟨(491 : Int), 199⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .bisect 1 ⟨(173 : Int), 79⟩ (
@@ -656,12 +656,12 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t41 : LpTreeL2Plus :=
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .disj 1 (.k2t 0 [⟨(17902544447449 : Int), 999999999999⟩, ⟨(358050888949 : Int), 19999999999⟩, ⟨(16107672461651 : Int), 999999999999⟩, ⟨(19533179036039 : Int), 999999999999⟩])) (
     .disj 1 (.k2t 0 [⟨(1879266154179 : Int), 99999999999⟩, ⟨(18792661541791 : Int), 999999999999⟩, ⟨(531930241697 : Int), 31249999999⟩, ⟨(20410479632973 : Int), 999999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h41 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x41 nliLp_7863247282_fermat_4d_y5hi_s2_t41 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h41 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X41 nliLp7863247282Fermat4dY5hiS2T41 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x42`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x42 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X42 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t42`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t42 : LpTreeL2Plus :=
+noncomputable def nliLp7863247282Fermat4dY5hiS2T42 : LpTreeL2Plus :=
   .bisect 0 ⟨(491 : Int), 199⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .disj 1 (.k2t 0 [⟨(456327619469 : Int), 24999999999⟩, ⟨(18253104778761 : Int), 999999999999⟩, ⟨(516006878061 : Int), 31249999999⟩, ⟨(3968366190591 : Int), 199999999999⟩])) (
@@ -669,57 +669,57 @@ noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t42 : LpTreeL2Plus :=
    .bisect 5 ⟨(213 : Int), 99⟩ (
     .disj 1 (.k2t 0 [⟨(18325463414707 : Int), 999999999999⟩, ⟨(4581365853677 : Int), 249999999999⟩, ⟨(1653761031779 : Int), 99999999999⟩, ⟨(19953763146447 : Int), 999999999999⟩])) (
     .disj 1 (.k2t 0 [⟨(768805850581 : Int), 39999999999⟩, ⟨(9610073132263 : Int), 499999999999⟩, ⟨(139619515809 : Int), 7999999999⟩, ⟨(4167687134091 : Int), 199999999999⟩])))
-private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h42 : checkLpTreeAnalytic nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) [] nliLp_7863247282_fermat_4d_y5hi_s2_x42 nliLp_7863247282_fermat_4d_y5hi_s2_t42 = true := by decide +kernel
+private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h42 : checkLpTreeAnalytic nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) [] nliLp7863247282Fermat4dY5hiS2X42 nliLp7863247282Fermat4dY5hiS2T42 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x43`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x43 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X43 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t43`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t43 : LpTreeL2Plus :=
-  .bisect 1 ⟨(439 : Int), 199⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t41
-    nliLp_7863247282_fermat_4d_y5hi_s2_t42
+noncomputable def nliLp7863247282Fermat4dY5hiS2T43 : LpTreeL2Plus :=
+  .bisect 1 ⟨(439 : Int), 199⟩ nliLp7863247282Fermat4dY5hiS2T41
+    nliLp7863247282Fermat4dY5hiS2T42
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h43 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x43 nliLp_7863247282_fermat_4d_y5hi_s2_t43 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X43 nliLp7863247282Fermat4dY5hiS2T43 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x41 nliLp_7863247282_fermat_4d_y5hi_s2_x42 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h41 nliLp_7863247282_fermat_4d_y5hi_s2_h42
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X41 nliLp7863247282Fermat4dY5hiS2X42 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h41 nliLp_7863247282_fermat_4d_y5hi_s2_h42
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x44`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x44 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X44 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t44`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t44 : LpTreeL2Plus :=
-  .bisect 0 ⟨(239 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t40
-    nliLp_7863247282_fermat_4d_y5hi_s2_t43
+noncomputable def nliLp7863247282Fermat4dY5hiS2T44 : LpTreeL2Plus :=
+  .bisect 0 ⟨(239 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T40
+    nliLp7863247282Fermat4dY5hiS2T43
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h44 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x44 nliLp_7863247282_fermat_4d_y5hi_s2_t44 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X44 nliLp7863247282Fermat4dY5hiS2T44 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x40 nliLp_7863247282_fermat_4d_y5hi_s2_x43 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h40 nliLp_7863247282_fermat_4d_y5hi_s2_h43
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X40 nliLp7863247282Fermat4dY5hiS2X43 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h40 nliLp_7863247282_fermat_4d_y5hi_s2_h43
 /-- Six-coordinate rational domain for upstream entry `nliLp_7863247282_fermat_4d_y5hi_s2_x45`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_x45 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp7863247282Fermat4dY5hiS2X45 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_7863247282_fermat_4d_y5hi_s2_t45`. -/
-noncomputable def nliLp_7863247282_fermat_4d_y5hi_s2_t45 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t35
-    nliLp_7863247282_fermat_4d_y5hi_s2_t44
+noncomputable def nliLp7863247282Fermat4dY5hiS2T45 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ nliLp7863247282Fermat4dY5hiS2T35
+    nliLp7863247282Fermat4dY5hiS2T44
 private theorem nliLp_7863247282_fermat_4d_y5hi_s2_h45 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    nliLp_7863247282_fermat_4d_y5hi_s2_x45 nliLp_7863247282_fermat_4d_y5hi_s2_t45 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    nliLp7863247282Fermat4dY5hiS2X45 nliLp7863247282Fermat4dY5hiS2T45 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x35 nliLp_7863247282_fermat_4d_y5hi_s2_x44 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h35 nliLp_7863247282_fermat_4d_y5hi_s2_h44
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X35 nliLp7863247282Fermat4dY5hiS2X44 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h35 nliLp_7863247282_fermat_4d_y5hi_s2_h44
 /-- Six-coordinate rational domain for upstream entry `box_nliLp_7863247282_fermat_4d_y5hi_s2`. -/
-noncomputable def box_nliLp_7863247282_fermat_4d_y5hi_s2 : CBox6 :=
+noncomputable def boxNliLp7863247282Fermat4dY5hiS2 : CBox6 :=
   ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(63 :
     Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩
     ⟨(2828427124747 : Int), 999999999999⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `tree_nliLp_7863247282_fermat_4d_y5hi_s2`. -/
-noncomputable def tree_nliLp_7863247282_fermat_4d_y5hi_s2 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ nliLp_7863247282_fermat_4d_y5hi_s2_t22
-    nliLp_7863247282_fermat_4d_y5hi_s2_t45
+noncomputable def treeNliLp7863247282Fermat4dY5hiS2 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ nliLp7863247282Fermat4dY5hiS2T22
+    nliLp7863247282Fermat4dY5hiS2T45
 theorem cert_nliLp_7863247282_fermat_4d_y5hi_s2 : checkLpTreeAnalytic
-    nliLp_7863247282_fermat_4d_y5hi_s2_dags (nliLp_7863247282_fermat_4d_y5hi_s2_guard) []
-    box_nliLp_7863247282_fermat_4d_y5hi_s2 tree_nliLp_7863247282_fermat_4d_y5hi_s2 = true :=
+    nliLp7863247282Fermat4dY5hiS2Dags (nliLp7863247282Fermat4dY5hiS2Guard) []
+    boxNliLp7863247282Fermat4dY5hiS2 treeNliLp7863247282Fermat4dY5hiS2 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_7863247282_fermat_4d_y5hi_s2_x22 nliLp_7863247282_fermat_4d_y5hi_s2_x45 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h22 nliLp_7863247282_fermat_4d_y5hi_s2_h45
+  checkLpTreeAnalytic_bisect_eq nliLp7863247282Fermat4dY5hiS2X22 nliLp7863247282Fermat4dY5hiS2X45 (by decide +kernel) nliLp_7863247282_fermat_4d_y5hi_s2_h22 nliLp_7863247282_fermat_4d_y5hi_s2_h45
 
 end Kepler.Nli.LpCompact.W3

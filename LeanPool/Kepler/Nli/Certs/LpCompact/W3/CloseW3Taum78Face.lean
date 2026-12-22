@@ -32,7 +32,7 @@ namespace Kepler.Nli.LpCompact.W3
 
 open OxI
 open Kepler.Text
-open Kepler.Assembly (lpIneqStatement_058 lpIneqStatement_060 lpIneqStatement_061)
+open Kepler.Assembly (lpIneqStatement058 lpIneqStatement060 lpIneqStatement061)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Engines.FermatPoly
@@ -49,10 +49,10 @@ private theorem uy2_78_slot1_y6le226 {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb4 : (1414213562373 / 500000000000 : ℝ) ≤ y4 ∧ y4 ≤ (2828427124747 / 1000000000000 : ℝ))
     (hb5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) (hb6 : (2 : ℝ) ≤ y6 ∧ y6 ≤ (113 / 50 : ℝ)) :
     0 < uy2Core (-(381 / 1000 : ℝ)) y2 y3 y1 y5 y6 y4 := by
-  have hcl : (qrToQ cLin_R3_7863_5d_y6le226 : ℝ) = -(381 / 1000 : ℝ) := by
-    dsimp [cLin_R3_7863_5d_y6le226]; simp only [qrToQ_def]; norm_num
-  have hmem : (tBox box_R3_7863_5d_y6le226).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-    fin_cases i <;> (dsimp [box_R3_7863_5d_y6le226, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+  have hcl : (qrToQ cLinR3At7863At5dY6le226 : ℝ) = -(381 / 1000 : ℝ) := by
+    dsimp [cLinR3At7863At5dY6le226]; simp only [qrToQ_def]; norm_num
+  have hmem : (tBox boxR3At7863At5dY6le226).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
+    fin_cases i <;> (dsimp [boxR3At7863At5dY6le226, tBox, vec6]; simp only [qrToQ_def]; norm_num)
     · exact hb1
     · exact hb2
     · exact hb3
@@ -62,8 +62,8 @@ private theorem uy2_78_slot1_y6le226 {y1 y2 y3 y4 y5 y6 : ℝ}
   have hD : 0 < deltaY y1 y2 y3 y4 y5 y6 :=
     deltaY_pos_252_30_4 hb1 hb2 hb3 ⟨by linarith [hb4.1], by linarith [hb4.2]⟩ hb5 ⟨hb6.1, by
       linarith [hb6.2]⟩
-  have hp := checkFermat5DTree_sound 0 1 cLin_R3_7863_5d_y6le226 sym_R3_7863_5d_y6le226
-    box_R3_7863_5d_y6le226 tree_R3_7863_5d_y6le226 cert_R3_7863_5d_y6le226
+  have hp := checkFermat5DTree_sound 0 1 cLinR3At7863At5dY6le226 symR3At7863At5dY6le226
+    boxR3At7863At5dY6le226 treeR3At7863At5dY6le226 cert_R3_7863_5d_y6le226
     (vec6 y1 y2 y3 y4 y5 y6) hmem (fun _ h => by cases h) (by simpa [vec6] using hD)
   simpa [uy2Target, vec6, hcl] using hp
 
@@ -73,10 +73,10 @@ private theorem uy2_78_slot1_y2ge226_y6ge226 {y1 y2 y3 y4 y5 y6 : ℝ}
     (hb4 : (1414213562373 / 500000000000 : ℝ) ≤ y4 ∧ y4 ≤ (2828427124747 / 1000000000000 : ℝ))
     (hb5 : (2 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) (hb6 : (113 / 50 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) :
     0 < uy2Core (-(381 / 1000 : ℝ)) y2 y3 y1 y5 y6 y4 := by
-  have hcl : (qrToQ cLin_R3_7863_5d_y2ge226_y6ge226 : ℝ) = -(381 / 1000 : ℝ) := by
-    dsimp [cLin_R3_7863_5d_y2ge226_y6ge226]; simp only [qrToQ_def]; norm_num
-  have hmem : (tBox box_R3_7863_5d_y2ge226_y6ge226).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
-    fin_cases i <;> dsimp [box_R3_7863_5d_y2ge226_y6ge226, tBox, vec6] <;>
+  have hcl : (qrToQ cLinR3At7863At5dY2ge226Y6ge226 : ℝ) = -(381 / 1000 : ℝ) := by
+    dsimp [cLinR3At7863At5dY2ge226Y6ge226]; simp only [qrToQ_def]; norm_num
+  have hmem : (tBox boxR3At7863At5dY2ge226Y6ge226).mem (vec6 y1 y2 y3 y4 y5 y6) := fun i => by
+    fin_cases i <;> dsimp [boxR3At7863At5dY2ge226Y6ge226, tBox, vec6] <;>
       simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
@@ -87,9 +87,9 @@ private theorem uy2_78_slot1_y2ge226_y6ge226 {y1 y2 y3 y4 y5 y6 : ℝ}
   have hD : 0 < deltaY y1 y2 y3 y4 y5 y6 :=
     deltaY_pos_252_30_4 hb1 ⟨by linarith [hb2.1], hb2.2⟩ hb3 ⟨by linarith [hb4.1], by linarith
       [hb4.2]⟩ hb5 ⟨by linarith [hb6.1], hb6.2⟩
-  have hp := checkFermat5DTree_sound 0 1 cLin_R3_7863_5d_y2ge226_y6ge226
-    sym_R3_7863_5d_y2ge226_y6ge226
-    box_R3_7863_5d_y2ge226_y6ge226 tree_R3_7863_5d_y2ge226_y6ge226 cert_R3_7863_5d_y2ge226_y6ge226
+  have hp := checkFermat5DTree_sound 0 1 cLinR3At7863At5dY2ge226Y6ge226
+    symR3At7863At5dY2ge226Y6ge226
+    boxR3At7863At5dY2ge226Y6ge226 treeR3At7863At5dY2ge226Y6ge226 cert_R3_7863_5d_y2ge226_y6ge226
     (vec6 y1 y2 y3 y4 y5 y6) hmem (fun _ h => by cases h) (by simpa [vec6] using hD)
   simpa [uy2Target, vec6, hcl] using hp
 
@@ -120,7 +120,7 @@ private theorem s_78_fermat_5d_y56 {y1 y2 y3 y4 y5 y6 : ℝ}
           set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
           have hcl : (qrToQ ⟨(-381 : Int), 999⟩ : ℝ) = (-(381 / 1000 : ℝ)) := by
             norm_num [qrToQ_def]
-          have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), boxW3_lo12_ok b = true →
+          have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), boxW3Lo12Ok b = true →
               checkLpTreeAnalytic [.cleanDerivLin 1 false ⟨(-381 : Int), 999⟩, .cleanDerivLin 1 true
                 ⟨(-381 : Int), 999⟩, .mu 1 ⟨(-381 : Int), 999⟩, .uy2 1 ⟨(-381 : Int), 999⟩,
                 .cleanDerivLin 2 false ⟨(-381 : Int), 999⟩, .cleanDerivLin 2 true ⟨(-381 : Int),
@@ -157,10 +157,10 @@ private theorem s_78_fermat_5d_y56 {y1 y2 y3 y4 y5 y6 : ℝ}
               qrToQ_def] at h; unfold F78s8; norm_num at h ⊢; linarith
           by_cases h1le : y1 ≤ (113 / 50 : ℝ)
           · exact hrun
-              box_nliLp_7863247282_fermat_5d_y56_s3 tree_nliLp_7863247282_fermat_5d_y56_s3
+              boxNliLp7863247282Fermat5dY56S3 treeNliLp7863247282Fermat5dY56S3
               (by decide +kernel) cert_nliLp_7863247282_fermat_5d_y56_s3
               (fun i => by
-                fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_5d_y56_s3, tBox, vec6] <;>
+                fin_cases i <;> dsimp [x, boxNliLp7863247282Fermat5dY56S3, tBox, vec6] <;>
                   simp only [qrToQ_def] <;> norm_num
                 · exact ⟨hb1.1, h1le⟩
                 · exact ⟨hb2.1, h2le⟩
@@ -169,11 +169,11 @@ private theorem s_78_fermat_5d_y56 {y1 y2 y3 y4 y5 y6 : ℝ}
                 · exact ⟨le_of_not_ge h5le, hb5.2⟩
                 · exact ⟨le_of_not_ge h6le, hb6.2⟩)
           · exact hrun
-              box_nliLp_7863247282_fermat_5d_y56_s11
-              tree_nliLp_7863247282_fermat_5d_y56_s11 (by decide +kernel)
+              boxNliLp7863247282Fermat5dY56S11
+              treeNliLp7863247282Fermat5dY56S11 (by decide +kernel)
               cert_nliLp_7863247282_fermat_5d_y56_s11
               (fun i => by
-                fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_5d_y56_s11, tBox, vec6] <;>
+                fin_cases i <;> dsimp [x, boxNliLp7863247282Fermat5dY56S11, tBox, vec6] <;>
                   simp only [qrToQ_def] <;> norm_num
                 · exact ⟨le_of_not_ge h1le, hb1.2⟩
                 · exact ⟨hb2.1, h2le⟩
@@ -216,7 +216,7 @@ private theorem s_78_fermat_4d_y5hi {y1 y2 y3 y4 y5 y6 : ℝ}
   set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
   have hcl : (qrToQ ⟨(-381 : Int), 999⟩ : ℝ) = (-(381 / 1000 : ℝ)) := by
     norm_num [qrToQ_def]
-  have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), boxW3_lo12_ok b = true →
+  have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), boxW3Lo12Ok b = true →
       checkLpTreeAnalytic [.cleanDerivLin 2 false ⟨(-381 : Int), 999⟩, .cleanDerivLin 2 true ⟨(-381
         : Int), 999⟩, .mu 2 ⟨(-381 : Int), 999⟩, .uy2 2 ⟨(-381 : Int), 999⟩, .eulerTaum0 ⟨(6154 :
         Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 :
@@ -244,10 +244,10 @@ private theorem s_78_fermat_4d_y5hi {y1 y2 y3 y4 y5 y6 : ℝ}
   by_cases hc_0_4625 : y1 ≤ (113 / 50 : ℝ)
   · by_cases hc_1_5379 : y2 ≤ (113 / 50 : ℝ)
     · exact hrun
-        box_nliLp_7863247282_fermat_4d_y5hi_s0 tree_nliLp_7863247282_fermat_4d_y5hi_s0
+        boxNliLp7863247282Fermat4dY5hiS0 treeNliLp7863247282Fermat4dY5hiS0
         (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s0
         (fun i => by
-          fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s0, tBox, vec6] <;>
+          fin_cases i <;> dsimp [x, boxNliLp7863247282Fermat4dY5hiS0, tBox, vec6] <;>
             simp only [qrToQ_def] <;> norm_num
           · exact ⟨hb1.1, hc_0_4625⟩
           · exact ⟨hb2.1, hc_1_5379⟩
@@ -256,10 +256,10 @@ private theorem s_78_fermat_4d_y5hi {y1 y2 y3 y4 y5 y6 : ℝ}
           · exact ⟨hb5.1, hb5.2⟩
           · exact ⟨hb6.1, hb6.2⟩)
     · exact hrun
-        box_nliLp_7863247282_fermat_4d_y5hi_s1 tree_nliLp_7863247282_fermat_4d_y5hi_s1
+        boxNliLp7863247282Fermat4dY5hiS1 treeNliLp7863247282Fermat4dY5hiS1
         (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s1
         (fun i => by
-          fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s1, tBox, vec6] <;>
+          fin_cases i <;> dsimp [x, boxNliLp7863247282Fermat4dY5hiS1, tBox, vec6] <;>
             simp only [qrToQ_def] <;> norm_num
           · exact ⟨hb1.1, hc_0_4625⟩
           · exact ⟨le_of_not_ge hc_1_5379, hb2.2⟩
@@ -270,10 +270,10 @@ private theorem s_78_fermat_4d_y5hi {y1 y2 y3 y4 y5 y6 : ℝ}
   · by_cases hc_1_5379 : y2 ≤ (113 / 50 : ℝ)
     · by_cases hc_5_3185 : y6 ≤ (113 / 50 : ℝ)
       · exact hrun
-          box_nliLp_7863247282_fermat_4d_y5hi_s2 tree_nliLp_7863247282_fermat_4d_y5hi_s2
+          boxNliLp7863247282Fermat4dY5hiS2 treeNliLp7863247282Fermat4dY5hiS2
           (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s2
           (fun i => by
-            fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s2, tBox, vec6] <;>
+            fin_cases i <;> dsimp [x, boxNliLp7863247282Fermat4dY5hiS2, tBox, vec6] <;>
               simp only [qrToQ_def] <;> norm_num
             · exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩
             · exact ⟨hb2.1, hc_1_5379⟩
@@ -282,10 +282,10 @@ private theorem s_78_fermat_4d_y5hi {y1 y2 y3 y4 y5 y6 : ℝ}
             · exact ⟨hb5.1, hb5.2⟩
             · exact ⟨hb6.1, hc_5_3185⟩)
       · exact hrun
-          box_nliLp_7863247282_fermat_4d_y5hi_s3 tree_nliLp_7863247282_fermat_4d_y5hi_s3
+          boxNliLp7863247282Fermat4dY5hiS3 treeNliLp7863247282Fermat4dY5hiS3
           (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s3
           (fun i => by
-            fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s3, tBox, vec6] <;>
+            fin_cases i <;> dsimp [x, boxNliLp7863247282Fermat4dY5hiS3, tBox, vec6] <;>
               simp only [qrToQ_def] <;> norm_num
             · exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩
             · exact ⟨hb2.1, hc_1_5379⟩
@@ -294,10 +294,10 @@ private theorem s_78_fermat_4d_y5hi {y1 y2 y3 y4 y5 y6 : ℝ}
             · exact ⟨hb5.1, hb5.2⟩
             · exact ⟨le_of_not_ge hc_5_3185, hb6.2⟩)
     · exact hrun
-        box_nliLp_7863247282_fermat_4d_y5hi_s4 tree_nliLp_7863247282_fermat_4d_y5hi_s4
+        boxNliLp7863247282Fermat4dY5hiS4 treeNliLp7863247282Fermat4dY5hiS4
         (by decide +kernel) cert_nliLp_7863247282_fermat_4d_y5hi_s4
         (fun i => by
-          fin_cases i <;> dsimp [x, box_nliLp_7863247282_fermat_4d_y5hi_s4, tBox, vec6] <;>
+          fin_cases i <;> dsimp [x, boxNliLp7863247282Fermat4dY5hiS4, tBox, vec6] <;>
             simp only [qrToQ_def] <;> norm_num
           · exact ⟨le_of_not_ge hc_0_4625, hb1.2⟩
           · exact ⟨le_of_not_ge hc_1_5379, hb2.2⟩
@@ -313,7 +313,7 @@ private theorem s_78_face_3d_LL {y1 y2 y3 y4 y5 y6 : ℝ}
       y6 ≤ (2 : ℝ)) (h23 : y2 ≤ y3) :
     0 < F78s8 y1 y2 y3 y4 y5 y6 := by
   set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
-  have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), boxW3_lo12_ok b = true →
+  have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), boxW3Lo12Ok b = true →
       checkLpTreeAnalytic [.eulerTaum0 ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 :
         Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩)]
         none [(1, 2)] b t = true →
@@ -326,9 +326,9 @@ private theorem s_78_face_3d_LL {y1 y2 y3 y4 y5 y6 : ℝ}
     unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at hp
     unfold F78s8
     norm_num at hp ⊢; linarith
-  exact hrun box_nliLp_7863247282_face_3d_LL tree_nliLp_7863247282_face_3d_LL (by decide +kernel)
+  exact hrun boxNliLp7863247282Face3dLL treeNliLp7863247282Face3dLL (by decide +kernel)
     cert_nliLp_7863247282_face_3d_LL fun i => by
-    fin_cases i <;> dsimp [x, box_nliLp_7863247282_face_3d_LL, tBox, vec6] <;>
+    fin_cases i <;> dsimp [x, boxNliLp7863247282Face3dLL, tBox, vec6] <;>
       simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
@@ -344,7 +344,7 @@ private theorem s_78_face_3d_LH {y1 y2 y3 y4 y5 y6 : ℝ}
       ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) :
     0 < F78s8 y1 y2 y3 y4 y5 y6 := by
   set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
-  have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), boxW3_lo12_ok b = true →
+  have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), boxW3Lo12Ok b = true →
       checkLpTreeAnalytic [.eulerTaum0 ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 :
         Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩)]
         none [] b t = true →
@@ -357,9 +357,9 @@ private theorem s_78_face_3d_LH {y1 y2 y3 y4 y5 y6 : ℝ}
     unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at hp
     unfold F78s8
     norm_num at hp ⊢; linarith
-  exact hrun box_nliLp_7863247282_face_3d_LH tree_nliLp_7863247282_face_3d_LH (by decide +kernel)
+  exact hrun boxNliLp7863247282Face3dLH treeNliLp7863247282Face3dLH (by decide +kernel)
     cert_nliLp_7863247282_face_3d_LH fun i => by
-    fin_cases i <;> dsimp [x, box_nliLp_7863247282_face_3d_LH, tBox, vec6] <;>
+    fin_cases i <;> dsimp [x, boxNliLp7863247282Face3dLH, tBox, vec6] <;>
       simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2
@@ -375,7 +375,7 @@ private theorem s_78_face_3d_HH {y1 y2 y3 y4 y5 y6 : ℝ}
       (63 / 25 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) (h23 : y2 ≤ y3) :
     0 < F78s8 y1 y2 y3 y4 y5 y6 := by
   set x : Fin 6 → ℝ := vec6 y1 y2 y3 y4 y5 y6
-  have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), boxW3_lo12_ok b = true →
+  have hrun : ∀ (b : CBox6) (t : LpTreeL2Plus), boxW3Lo12Ok b = true →
       checkLpTreeAnalytic [.eulerTaum0 ⟨(6154 : Int), 3124⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 :
         Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-381 : Int), 999⟩ ⟨(-381 : Int), 999⟩)]
         none [(1, 2)] b t = true →
@@ -388,9 +388,9 @@ private theorem s_78_face_3d_HH {y1 y2 y3 y4 y5 y6 : ℝ}
     unfold eulerTaumTarget at hp; simp only [Fin.sum_univ_six, vec6, x, qrToQ_def] at hp
     unfold F78s8
     norm_num at hp ⊢; linarith
-  exact hrun box_nliLp_7863247282_face_3d_HH tree_nliLp_7863247282_face_3d_HH (by decide +kernel)
+  exact hrun boxNliLp7863247282Face3dHH treeNliLp7863247282Face3dHH (by decide +kernel)
     cert_nliLp_7863247282_face_3d_HH fun i => by
-    fin_cases i <;> dsimp [x, box_nliLp_7863247282_face_3d_HH, tBox, vec6] <;>
+    fin_cases i <;> dsimp [x, boxNliLp7863247282Face3dHH, tBox, vec6] <;>
       simp only [qrToQ_def] <;> norm_num
     · exact hb1
     · exact hb2

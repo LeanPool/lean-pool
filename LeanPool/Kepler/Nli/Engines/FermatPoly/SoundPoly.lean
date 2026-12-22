@@ -910,11 +910,11 @@ private theorem hasDegS3_mulLinS3Aux (a b : Nat) (d : Nat) (p : S3) (hp : hasDeg
           simp only [hasDegS3, hasDegL, Bool.and_eq_true] at hp
           exact Or.inr ⟨d', rfl, hp.2⟩
 
-private theorem mulLinS3_4_eq_map (a b : Nat) : ∀ p : S4, mulLinS3_4 a b p = p.map (mulLinS3Aux a b)
+private theorem mulLinS3_4_eq_map (a b : Nat) : ∀ p : S4, mulLinS3At4 a b p = p.map (mulLinS3Aux a b)
   | [] => rfl | _ :: ps => congrArg _ (mulLinS3_4_eq_map a b ps)
-private theorem mulLinS3_5_eq_map (a b : Nat) : ∀ p : S5, mulLinS3_5 a b p = p.map (mulLinS3_4 a b)
+private theorem mulLinS3_5_eq_map (a b : Nat) : ∀ p : S5, mulLinS3At5 a b p = p.map (mulLinS3At4 a b)
   | [] => rfl | _ :: ps => congrArg _ (mulLinS3_5_eq_map a b ps)
-private theorem mulLinS3_eq_map (a b : Nat) : ∀ p : S6, mulLinS3 a b p = p.map (mulLinS3_5 a b)
+private theorem mulLinS3_eq_map (a b : Nat) : ∀ p : S6, mulLinS3 a b p = p.map (mulLinS3At5 a b)
   | [] => rfl | _ :: ps => congrArg _ (mulLinS3_eq_map a b ps)
 
 theorem hasDegS6_mulLinS3 (a b d : Nat) (p : S6) (hp : hasDegS6 d p = true) :
@@ -1028,17 +1028,17 @@ private theorem hasDegS1_axis5 (c5 w5 d : Nat) (p : S1) (h : hasDegS1 d p = true
 
 private theorem mapSh1_2_eq (c5 w5 : Nat) : ∀ p : S2, mapSh1_2 c5 w5 p = p.map (sh1Axis c5 w5)
   | [] => rfl | _ :: ps => congrArg _ (mapSh1_2_eq c5 w5 ps)
-private theorem mapSh1_3_eq (c5 w5 : Nat) : ∀ p : S3, mapSh1_3 c5 w5 p = p.map (mapSh1_2 c5 w5)
+private theorem mapSh1_3_eq (c5 w5 : Nat) : ∀ p : S3, mapSh1At3 c5 w5 p = p.map (mapSh1_2 c5 w5)
   | [] => rfl | _ :: ps => congrArg _ (mapSh1_3_eq c5 w5 ps)
-private theorem mapSh1_4_eq (c5 w5 : Nat) : ∀ p : S4, mapSh1_4 c5 w5 p = p.map (mapSh1_3 c5 w5)
+private theorem mapSh1_4_eq (c5 w5 : Nat) : ∀ p : S4, mapSh1At4 c5 w5 p = p.map (mapSh1At3 c5 w5)
   | [] => rfl | _ :: ps => congrArg _ (mapSh1_4_eq c5 w5 ps)
-private theorem mapSh1_5_eq (c5 w5 : Nat) : ∀ p : S5, mapSh1_5 c5 w5 p = p.map (mapSh1_4 c5 w5)
+private theorem mapSh1_5_eq (c5 w5 : Nat) : ∀ p : S5, mapSh1At5 c5 w5 p = p.map (mapSh1At4 c5 w5)
   | [] => rfl | _ :: ps => congrArg _ (mapSh1_5_eq c5 w5 ps)
-private theorem mapSh1_6_eq (c5 w5 : Nat) : ∀ p : S6, mapSh1_6 c5 w5 p = p.map (mapSh1_5 c5 w5)
+private theorem mapSh1_6_eq (c5 w5 : Nat) : ∀ p : S6, mapSh1At6 c5 w5 p = p.map (mapSh1At5 c5 w5)
   | [] => rfl | _ :: ps => congrArg _ (mapSh1_6_eq c5 w5 ps)
 
 theorem hasDegS6_mapSh1_6 (c5 w5 d : Nat) (p : S6) (h : hasDegS6 d p = true) :
-    hasDegS6 d (mapSh1_6 c5 w5 p) = true := by
+    hasDegS6 d (mapSh1At6 c5 w5 p) = true := by
   rw [mapSh1_6_eq]; refine hasDegL_map (fun d5 p5 h5 => ?_) d p h
   rw [mapSh1_5_eq]; refine hasDegL_map (fun d4 p4 h4 => ?_) d5 p5 h5
   rw [mapSh1_4_eq]; refine hasDegL_map (fun d3 p3 h3 => ?_) d4 p4 h4
@@ -1522,7 +1522,7 @@ theorem evalS6_mulLinS3_err (a b X d : Nat) {x1 x2 x3 x4 x5 x6 : ℝ}
       (((a : ℝ) / (pS48N : ℝ)) + ((b : ℝ) / (pS48N : ℝ)) * x4) * evalS6 x1 x2 x3 x4 x5 x6 p| ≤
       (((1 + X) * degErr6 X d : Nat) : ℝ) / (pS48N : ℝ) := by
   have hS4 : ∀ d4 (q : S4), hasDegS4 d4 q = true →
-      |evalS4 x3 x4 x5 x6 (mulLinS3_4 a b q) - (((a : ℝ) / (pS48N : ℝ)) + ((b : ℝ) / (pS48N : ℝ)) *
+      |evalS4 x3 x4 x5 x6 (mulLinS3At4 a b q) - (((a : ℝ) / (pS48N : ℝ)) + ((b : ℝ) / (pS48N : ℝ)) *
         x4) * evalS4 x3 x4 x5 x6 q| ≤
         (((1 + X) * degErr4 X d4 : Nat) : ℝ) / (pS48N : ℝ) := by
     intro d4 q hq; rw [mulLinS3_4_eq_map]
@@ -1532,7 +1532,7 @@ theorem evalS6_mulLinS3_err (a b X d : Nat) {x1 x2 x3 x4 x5 x6 : ℝ}
       (fun k => by rw [show degErr4 X (k + 1) = degErr3 X (k + 1) + X * degErr4 X k from rfl]; ring)
       (fun d' r hr => evalS3_mulLinS3Aux_err a b X d' h4 h5 h6 r hr) d4 q hq
   have hS5 : ∀ d5 (q : S5), hasDegS5 d5 q = true →
-      |evalS5 x2 x3 x4 x5 x6 (mulLinS3_5 a b q) - (((a : ℝ) / (pS48N : ℝ)) + ((b : ℝ) / (pS48N : ℝ))
+      |evalS5 x2 x3 x4 x5 x6 (mulLinS3At5 a b q) - (((a : ℝ) / (pS48N : ℝ)) + ((b : ℝ) / (pS48N : ℝ))
         * x4) * evalS5 x2 x3 x4 x5 x6 q| ≤
         (((1 + X) * degErr5 X d5 : Nat) : ℝ) / (pS48N : ℝ) := by
     intro d5 q hq; rw [mulLinS3_5_eq_map]
@@ -1961,7 +1961,7 @@ theorem evalS6_mapSh1_6_err (c5 w5 X d : Nat) {x0 x1 x2 x3 x4 u5 : ℝ}
     (hu5w : |u5| ≤ (w5 : ℝ) / (pS48N : ℝ)) (hu5 : |u5| ≤ X) (hcu5 : |((c5 : ℝ) / (pS48N : ℝ)) + u5|
       ≤ X)
     (p : S6) (hp : hasDegS6 d p = true) :
-    |evalS6 x0 x1 x2 x3 x4 u5 (mapSh1_6 c5 w5 p) - evalS6 x0 x1 x2 x3 x4 (((c5 : ℝ) / (pS48N : ℝ)) +
+    |evalS6 x0 x1 x2 x3 x4 u5 (mapSh1At6 c5 w5 p) - evalS6 x0 x1 x2 x3 x4 (((c5 : ℝ) / (pS48N : ℝ)) +
       u5) p| ≤
       (ax5Err6 X d : ℝ) / (pS48N : ℝ) := by
   have h2 : ∀ d2 (q : S2), hasDegS2 d2 q = true →
@@ -1971,29 +1971,29 @@ theorem evalS6_mapSh1_6_err (c5 w5 X d : Nat) {x0 x1 x2 x3 x4 u5 : ℝ}
     exact evalL_map_sub_err (errF := shiftAllErr1 X) X x4 hx4
       (fun d1 a ha => evalS1_axis5_err c5 w5 X d1 hu5w hu5 hcu5 a ha) d2 q hq
   have h3 : ∀ d3 (q : S3), hasDegS3 d3 q = true →
-      |evalS3 x3 x4 u5 (mapSh1_3 c5 w5 q) - evalS3 x3 x4 (((c5 : ℝ) / (pS48N : ℝ)) + u5) q| ≤
+      |evalS3 x3 x4 u5 (mapSh1At3 c5 w5 q) - evalS3 x3 x4 (((c5 : ℝ) / (pS48N : ℝ)) + u5) q| ≤
         (ax5Err3 X d3 : ℝ) / (pS48N : ℝ) := by
     intro d3 q hq; rw [mapSh1_3_eq]; exact evalL_map_sub_err (errF := ax5Err2 X) X x3 hx3 h2 d3 q hq
   have h4 : ∀ d4 (q : S4), hasDegS4 d4 q = true →
-      |evalS4 x2 x3 x4 u5 (mapSh1_4 c5 w5 q) - evalS4 x2 x3 x4 (((c5 : ℝ) / (pS48N : ℝ)) + u5) q| ≤
+      |evalS4 x2 x3 x4 u5 (mapSh1At4 c5 w5 q) - evalS4 x2 x3 x4 (((c5 : ℝ) / (pS48N : ℝ)) + u5) q| ≤
         (ax5Err4 X d4 : ℝ) / (pS48N : ℝ) := by
     intro d4 q hq; rw [mapSh1_4_eq]; exact evalL_map_sub_err (errF := ax5Err3 X) X x2 hx2 h3 d4 q hq
   have h5 : ∀ d5 (q : S5), hasDegS5 d5 q = true →
-      |evalS5 x1 x2 x3 x4 u5 (mapSh1_5 c5 w5 q) - evalS5 x1 x2 x3 x4 (((c5 : ℝ) / (pS48N : ℝ)) + u5)
+      |evalS5 x1 x2 x3 x4 u5 (mapSh1At5 c5 w5 q) - evalS5 x1 x2 x3 x4 (((c5 : ℝ) / (pS48N : ℝ)) + u5)
         q| ≤ (ax5Err5 X d5 : ℝ) / (pS48N : ℝ) := by
     intro d5 q hq; rw [mapSh1_5_eq]; exact evalL_map_sub_err (errF := ax5Err4 X) X x1 hx1 h4 d5 q hq
   rw [mapSh1_6_eq]; exact evalL_map_sub_err (errF := ax5Err5 X) X x0 hx0 h5 d p hp
 
-private theorem mapSh2_3_eq (c4 w4 : Nat) : ∀ p : S3, mapSh2_3 c4 w4 p = p.map (sh2Axis c4 w4)
+private theorem mapSh2_3_eq (c4 w4 : Nat) : ∀ p : S3, mapSh2At3 c4 w4 p = p.map (sh2Axis c4 w4)
   | [] => rfl | _ :: ps => congrArg _ (mapSh2_3_eq c4 w4 ps)
-private theorem mapSh3_4_eq (c3 c4 w4 : Nat) : ∀ p : S4, mapSh3_4 c3 c4 w4 p = p.map (fun q => sh3T
-  c3 (mapSh2_3 c4 w4 q))
+private theorem mapSh3_4_eq (c3 c4 w4 : Nat) : ∀ p : S4, mapSh3At4 c3 c4 w4 p = p.map (fun q => sh3T
+  c3 (mapSh2At3 c4 w4 q))
   | [] => rfl | _ :: ps => congrArg _ (mapSh3_4_eq c3 c4 w4 ps)
-private theorem mapSh4_5_eq (c2 c3 c4 w4 : Nat) : ∀ p : S5, mapSh4_5 c2 c3 c4 w4 p = p.map (fun q =>
-  sh4T c2 (mapSh3_4 c3 c4 w4 q))
+private theorem mapSh4_5_eq (c2 c3 c4 w4 : Nat) : ∀ p : S5, mapSh4At5 c2 c3 c4 w4 p = p.map (fun q =>
+  sh4T c2 (mapSh3At4 c3 c4 w4 q))
   | [] => rfl | _ :: ps => congrArg _ (mapSh4_5_eq c2 c3 c4 w4 ps)
-private theorem mapSh5_6_eq (c1 c2 c3 c4 w4 : Nat) : ∀ p : S6, mapSh5_6 c1 c2 c3 c4 w4 p = p.map
-  (fun q => sh5T c1 (mapSh4_5 c2 c3 c4 w4 q))
+private theorem mapSh5_6_eq (c1 c2 c3 c4 w4 : Nat) : ∀ p : S6, mapSh5At6 c1 c2 c3 c4 w4 p = p.map
+  (fun q => sh5T c1 (mapSh4At5 c2 c3 c4 w4 q))
   | [] => rfl | _ :: ps => congrArg _ (mapSh5_6_eq c1 c2 c3 c4 w4 ps)
 
 theorem evalS6_shift5Only_err (c0 c1 c2 c3 c4 w4 X d : Nat)
@@ -2010,87 +2010,87 @@ theorem evalS6_shift5Only_err (c0 c1 c2 c3 c4 w4 X d : Nat)
       evalS6 (((c0 : ℝ) / (pS48N : ℝ)) + u0) (((c1 : ℝ) / (pS48N : ℝ)) + u1)
              (((c2 : ℝ) / (pS48N : ℝ)) + u2) (((c3 : ℝ) / (pS48N : ℝ)) + u3)
              (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 p| ≤ (sh5Err6 X d : ℝ) / (pS48N : ℝ) := by
-  have h3_deg : ∀ d3 (q : S3), hasDegS3 d3 q = true → hasDegS3 d3 (sh3T c3 (mapSh2_3 c4 w4 q)) =
+  have h3_deg : ∀ d3 (q : S3), hasDegS3 d3 q = true → hasDegS3 d3 (sh3T c3 (mapSh2At3 c4 w4 q)) =
     true := fun d3 q hq =>
     hasDegS3_sh3T c3 d3 _ (by rw [mapSh2_3_eq]; exact hasDegL_map (hasDegS2_sh2Axis c4 w4) d3 q hq)
   have h3 : ∀ d3 (q : S3), hasDegS3 d3 q = true →
-      |evalS3 u3 u4 u5 (sh3T c3 (mapSh2_3 c4 w4 q)) - evalS3 (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 :
+      |evalS3 u3 u4 u5 (sh3T c3 (mapSh2At3 c4 w4 q)) - evalS3 (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 :
         ℝ) / (pS48N : ℝ)) + u4) u5 q| ≤
         (sh5Err3 X d3 : ℝ) / (pS48N : ℝ) := by
     intro d3 q hq
-    have hm_deg : hasDegS3 d3 (mapSh2_3 c4 w4 q) = true := by
+    have hm_deg : hasDegS3 d3 (mapSh2At3 c4 w4 q) = true := by
       rw [mapSh2_3_eq]
       exact hasDegL_map (hasDegS2_sh2Axis c4 w4) d3 q hq
     have ha := evalS3_sh3T_err c3 X d3 hu3 hcu3 hu4 hu5 _ hm_deg
-    have hb : |evalS3 (((c3 : ℝ) / (pS48N : ℝ)) + u3) u4 u5 (mapSh2_3 c4 w4 q) -
+    have hb : |evalS3 (((c3 : ℝ) / (pS48N : ℝ)) + u3) u4 u5 (mapSh2At3 c4 w4 q) -
         evalS3 (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 q| ≤ (sumShiftSub
           (sh5Err2 X) X d3 : ℝ) / (pS48N : ℝ) := by
       rw [mapSh2_3_eq]
       exact evalL_map_sub_err (errF := sh5Err2 X) X _ hcu3 (fun d2 r hr => evalS2_sh2Axis_err c4 w4
         X d2 hu4w hu4 hcu4 hu5 r hr) d3 q hq
-    have htri := abs_sub_le (evalS3 u3 u4 u5 (sh3T c3 (mapSh2_3 c4 w4 q)))
-      (evalS3 (((c3 : ℝ) / (pS48N : ℝ)) + u3) u4 u5 (mapSh2_3 c4 w4 q))
+    have htri := abs_sub_le (evalS3 u3 u4 u5 (sh3T c3 (mapSh2At3 c4 w4 q)))
+      (evalS3 (((c3 : ℝ) / (pS48N : ℝ)) + u3) u4 u5 (mapSh2At3 c4 w4 q))
       (evalS3 (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 q)
     unfold sh5Err3; push_cast; rw [add_div]; linarith
-  have h4_deg : ∀ d4 (q : S4), hasDegS4 d4 q = true → hasDegS4 d4 (sh4T c2 (mapSh3_4 c3 c4 w4 q)) =
+  have h4_deg : ∀ d4 (q : S4), hasDegS4 d4 q = true → hasDegS4 d4 (sh4T c2 (mapSh3At4 c3 c4 w4 q)) =
     true := fun d4 q hq =>
     hasDegS4_sh4T c2 d4 _ (by rw [mapSh3_4_eq]; exact hasDegL_map h3_deg d4 q hq)
   have h4 : ∀ d4 (q : S4), hasDegS4 d4 q = true →
-      |evalS4 u2 u3 u4 u5 (sh4T c2 (mapSh3_4 c3 c4 w4 q)) -
+      |evalS4 u2 u3 u4 u5 (sh4T c2 (mapSh3At4 c3 c4 w4 q)) -
         evalS4 (((c2 : ℝ) / (pS48N : ℝ)) + u2) (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 : ℝ) / (pS48N :
           ℝ)) + u4) u5 q| ≤
         (sh5Err4 X d4 : ℝ) / (pS48N : ℝ) := by
     intro d4 q hq
-    have hm_deg : hasDegS4 d4 (mapSh3_4 c3 c4 w4 q) = true := by
+    have hm_deg : hasDegS4 d4 (mapSh3At4 c3 c4 w4 q) = true := by
       rw [mapSh3_4_eq]
       exact hasDegL_map h3_deg d4 q hq
     have ha := evalS4_sh4T_err c2 X d4 hu2 hcu2 hu3 hu4 hu5 _ hm_deg
-    have hb : |evalS4 (((c2 : ℝ) / (pS48N : ℝ)) + u2) u3 u4 u5 (mapSh3_4 c3 c4 w4 q) -
+    have hb : |evalS4 (((c2 : ℝ) / (pS48N : ℝ)) + u2) u3 u4 u5 (mapSh3At4 c3 c4 w4 q) -
         evalS4 (((c2 : ℝ) / (pS48N : ℝ)) + u2) (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 : ℝ) / (pS48N :
           ℝ)) + u4) u5 q| ≤
         (sumShiftSub (sh5Err3 X) X d4 : ℝ) / (pS48N : ℝ) := by
       rw [mapSh3_4_eq]; exact evalL_map_sub_err (errF := sh5Err3 X) X _ hcu2 h3 d4 q hq
-    have htri := abs_sub_le (evalS4 u2 u3 u4 u5 (sh4T c2 (mapSh3_4 c3 c4 w4 q)))
-      (evalS4 (((c2 : ℝ) / (pS48N : ℝ)) + u2) u3 u4 u5 (mapSh3_4 c3 c4 w4 q))
+    have htri := abs_sub_le (evalS4 u2 u3 u4 u5 (sh4T c2 (mapSh3At4 c3 c4 w4 q)))
+      (evalS4 (((c2 : ℝ) / (pS48N : ℝ)) + u2) u3 u4 u5 (mapSh3At4 c3 c4 w4 q))
       (evalS4 (((c2 : ℝ) / (pS48N : ℝ)) + u2) (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 : ℝ) / (pS48N :
         ℝ)) + u4) u5 q)
     unfold sh5Err4; push_cast; rw [add_div]; linarith
-  have h5_deg : ∀ d5 (q : S5), hasDegS5 d5 q = true → hasDegS5 d5 (sh5T c1 (mapSh4_5 c2 c3 c4 w4 q))
+  have h5_deg : ∀ d5 (q : S5), hasDegS5 d5 q = true → hasDegS5 d5 (sh5T c1 (mapSh4At5 c2 c3 c4 w4 q))
     = true := fun d5 q hq =>
     hasDegS5_sh5T c1 d5 _ (by rw [mapSh4_5_eq]; exact hasDegL_map h4_deg d5 q hq)
   have h5 : ∀ d5 (q : S5), hasDegS5 d5 q = true →
-      |evalS5 u1 u2 u3 u4 u5 (sh5T c1 (mapSh4_5 c2 c3 c4 w4 q)) -
+      |evalS5 u1 u2 u3 u4 u5 (sh5T c1 (mapSh4At5 c2 c3 c4 w4 q)) -
         evalS5 (((c1 : ℝ) / (pS48N : ℝ)) + u1) (((c2 : ℝ) / (pS48N : ℝ)) + u2) (((c3 : ℝ) / (pS48N :
           ℝ)) + u3) (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 q| ≤
         (sh5Err5 X d5 : ℝ) / (pS48N : ℝ) := by
     intro d5 q hq
-    have hm_deg : hasDegS5 d5 (mapSh4_5 c2 c3 c4 w4 q) = true := by
+    have hm_deg : hasDegS5 d5 (mapSh4At5 c2 c3 c4 w4 q) = true := by
       rw [mapSh4_5_eq]
       exact hasDegL_map h4_deg d5 q hq
     have ha := evalS5_sh5T_err c1 X d5 hu1 hcu1 hu2 hu3 hu4 hu5 _ hm_deg
-    have hb : |evalS5 (((c1 : ℝ) / (pS48N : ℝ)) + u1) u2 u3 u4 u5 (mapSh4_5 c2 c3 c4 w4 q) -
+    have hb : |evalS5 (((c1 : ℝ) / (pS48N : ℝ)) + u1) u2 u3 u4 u5 (mapSh4At5 c2 c3 c4 w4 q) -
         evalS5 (((c1 : ℝ) / (pS48N : ℝ)) + u1) (((c2 : ℝ) / (pS48N : ℝ)) + u2) (((c3 : ℝ) / (pS48N :
           ℝ)) + u3) (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 q| ≤
         (sumShiftSub (sh5Err4 X) X d5 : ℝ) / (pS48N : ℝ) := by
       rw [mapSh4_5_eq]; exact evalL_map_sub_err (errF := sh5Err4 X) X _ hcu1 h4 d5 q hq
-    have htri := abs_sub_le (evalS5 u1 u2 u3 u4 u5 (sh5T c1 (mapSh4_5 c2 c3 c4 w4 q)))
-      (evalS5 (((c1 : ℝ) / (pS48N : ℝ)) + u1) u2 u3 u4 u5 (mapSh4_5 c2 c3 c4 w4 q))
+    have htri := abs_sub_le (evalS5 u1 u2 u3 u4 u5 (sh5T c1 (mapSh4At5 c2 c3 c4 w4 q)))
+      (evalS5 (((c1 : ℝ) / (pS48N : ℝ)) + u1) u2 u3 u4 u5 (mapSh4At5 c2 c3 c4 w4 q))
       (evalS5 (((c1 : ℝ) / (pS48N : ℝ)) + u1) (((c2 : ℝ) / (pS48N : ℝ)) + u2) (((c3 : ℝ) / (pS48N :
         ℝ)) + u3) (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 q)
     unfold sh5Err5; push_cast; rw [add_div]; linarith
-  have hm6_deg : hasDegS6 d (mapSh5_6 c1 c2 c3 c4 w4 p) = true := by
+  have hm6_deg : hasDegS6 d (mapSh5At6 c1 c2 c3 c4 w4 p) = true := by
     rw [mapSh5_6_eq]
     exact hasDegL_map h5_deg d p hp
   have ha := evalS6_sh6T_err c0 X d hu0 hcu0 hu1 hu2 hu3 hu4 hu5 _ hm6_deg
-  have hb : |evalS6 (((c0 : ℝ) / (pS48N : ℝ)) + u0) u1 u2 u3 u4 u5 (mapSh5_6 c1 c2 c3 c4 w4 p) -
+  have hb : |evalS6 (((c0 : ℝ) / (pS48N : ℝ)) + u0) u1 u2 u3 u4 u5 (mapSh5At6 c1 c2 c3 c4 w4 p) -
       evalS6 (((c0 : ℝ) / (pS48N : ℝ)) + u0) (((c1 : ℝ) / (pS48N : ℝ)) + u1) (((c2 : ℝ) / (pS48N :
         ℝ)) + u2)
              (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 p| ≤
       (sumShiftSub (sh5Err5 X) X d : ℝ) / (pS48N : ℝ) := by
     rw [mapSh5_6_eq]; exact evalL_map_sub_err (errF := sh5Err5 X) X _ hcu0 h5 d p hp
   unfold shift5Only
-  have htri := abs_sub_le (evalS6 u0 u1 u2 u3 u4 u5 (sh6T c0 (mapSh5_6 c1 c2 c3 c4 w4 p)))
-    (evalS6 (((c0 : ℝ) / (pS48N : ℝ)) + u0) u1 u2 u3 u4 u5 (mapSh5_6 c1 c2 c3 c4 w4 p))
+  have htri := abs_sub_le (evalS6 u0 u1 u2 u3 u4 u5 (sh6T c0 (mapSh5At6 c1 c2 c3 c4 w4 p)))
+    (evalS6 (((c0 : ℝ) / (pS48N : ℝ)) + u0) u1 u2 u3 u4 u5 (mapSh5At6 c1 c2 c3 c4 w4 p))
     (evalS6 (((c0 : ℝ) / (pS48N : ℝ)) + u0) (((c1 : ℝ) / (pS48N : ℝ)) + u1) (((c2 : ℝ) / (pS48N :
       ℝ)) + u2)
            (((c3 : ℝ) / (pS48N : ℝ)) + u3) (((c4 : ℝ) / (pS48N : ℝ)) + u4) u5 p)

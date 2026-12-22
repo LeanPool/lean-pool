@@ -210,7 +210,7 @@ value `taum_at_regular` and the 3-cycle `taum_cycle`). -/
 theorem mainEstimate_OMKYNLT_3336871894_of_mono
     (hpos : ∀ y1 y2 y3 : ℝ, 2 ≤ y1 → y1 ≤ ((63 : ℝ) / 25) → 2 ≤ y2 → y2 ≤ ((63 : ℝ) / 25) →
       2 ≤ y3 → y3 ≤ ((63 : ℝ) / 25) → 0 < taumDerivY1 y1 y2 y3) :
-    mainEstimate_OMKYNLT_3336871894 := by
+    mainEstimateOMKYNLT3336871894 := by
   intro y1 y2 y3 y4 y5 y6 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
   norm_num at h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
   have e4 : y4 = 2 := le_antisymm h4' h4

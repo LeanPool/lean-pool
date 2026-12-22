@@ -777,7 +777,7 @@ theorem bank_TSKAJXYIYOUOBFsharpv2_of_slots
       0 < gamma4fgcy y1 2 2 y4 2 2 lmfun)
     (hL23 : ∀ y1 y4 : ℝ, 2 * hplus ≤ y1 → y1 ≤ Real.sqrt 8 → (2.05 : ℝ) ≤ y4 → y4 ≤ 2 * hminus →
       0 < gamma4fgcy y1 2 2 y4 2 2 lmfun) :
-    bank_TSKAJXYIYOUOBFsharpv2 :=
+    bankTSKAJXYIYOUOBFsharpv2 :=
   bank_TSKAJXYIYOUOBFsharpv2_of_reduce (iys_hmono hS2 hS3 hS5 hS6) (iys_h2d hS1 hS4 hL1 hL23)
 
 /-! ## Axiom audit (house style) -/

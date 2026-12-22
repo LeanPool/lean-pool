@@ -21,7 +21,7 @@ open Kepler.Nli.Tier1Diet.BernPolyHelpersCore
 
 
 /-- Polynomial target in the six edge coordinates for upstream entry `p_C6184614449_0`. -/
-noncomputable def p_C6184614449_0 : Poly 6 :=
+noncomputable def pC6184614449At0 : Poly 6 :=
   let x1 : Poly 6 := pLin 10000 5876 0
   let x2 : Poly 6 := pLin 10000 5876 1
   let x3 : Poly 6 := pLin 10000 5876 2
@@ -30,18 +30,18 @@ noncomputable def p_C6184614449_0 : Poly 6 :=
   let x6 : Poly 6 := pLin 10000 5876 5
   pNeg (pDeltaX4 x1 x2 x3 x4 x5 x6)
 /-- Polynomial targets indexed by the Bernstein certificate for upstream entry `ps_C6184614449`. -/
-noncomputable def ps_C6184614449 : List (Poly 6) := [p_C6184614449_0]
+noncomputable def psC6184614449 : List (Poly 6) := [pC6184614449At0]
 /-- Multidegrees of the indexed Bernstein polynomial targets for upstream entry
 `degs_C6184614449`. -/
-noncomputable def degs_C6184614449 : List (Fin 6 → Nat) := [(fin6 2 1 1 1 1 1)]
+noncomputable def degsC6184614449 : List (Fin 6 → Nat) := [(fin6 2 1 1 1 1 1)]
 /-- Subdivision tree with Bernstein certificates for six coordinates for upstream entry
 `tree_C6184614449`. -/
-noncomputable def tree_C6184614449 : BernTree 6 := .leaf [(0, 1)]
-theorem hdegs_C6184614449 : allDegsOK ps_C6184614449 degs_C6184614449 = true := by decide +kernel
-theorem hcert_C6184614449 : checkBoxTree ps_C6184614449 degs_C6184614449 (unitBox 6) tree_C6184614449 = true := by decide +kernel
+noncomputable def treeC6184614449 : BernTree 6 := .leaf [(0, 1)]
+theorem hdegs_C6184614449 : allDegsOK psC6184614449 degsC6184614449 = true := by decide +kernel
+theorem hcert_C6184614449 : checkBoxTree psC6184614449 degsC6184614449 (unitBox 6) treeC6184614449 = true := by decide +kernel
 
 /-- Polynomial target in the six edge coordinates for upstream entry `p_CJNTEFVP_1_0`. -/
-noncomputable def p_CJNTEFVP_1_0 : Poly 6 :=
+noncomputable def pCJNTEFVP1At0 : Poly 6 :=
   let x1 : Poly 6 := pLin 2500 1469 0
   let x2 : Poly 6 := pLin 2500 1469 1
   let x3 : Poly 6 := pLin 2500 1469 2
@@ -50,7 +50,7 @@ noncomputable def p_CJNTEFVP_1_0 : Poly 6 :=
   let x6 : Poly 6 := pLin 5000 10876 5
   pDeltaX4 x1 x2 x3 x4 x5 x6
 /-- Polynomial targets indexed by the Bernstein certificate for upstream entry `ps_CJNTEFVP_1`. -/
-noncomputable def ps_CJNTEFVP_1 : List (Poly 6) := [p_CJNTEFVP_1_0]
+noncomputable def ps_CJNTEFVP_1 : List (Poly 6) := [pCJNTEFVP1At0]
 /-- Multidegrees of the indexed Bernstein polynomial targets for upstream entry
 `degs_CJNTEFVP_1`. -/
 noncomputable def degs_CJNTEFVP_1 : List (Fin 6 → Nat) := [(fin6 2 1 1 1 1 1)]
@@ -61,7 +61,7 @@ theorem hdegs_CJNTEFVP_1 : allDegsOK ps_CJNTEFVP_1 degs_CJNTEFVP_1 = true := by 
 theorem hcert_CJNTEFVP_1 : checkBoxTree ps_CJNTEFVP_1 degs_CJNTEFVP_1 (unitBox 6) tree_CJNTEFVP_1 = true := by decide +kernel
 
 /-- Polynomial target in the six edge coordinates for upstream entry `p_CFWGKMBZ_0`. -/
-noncomputable def p_CFWGKMBZ_0 : Poly 6 :=
+noncomputable def pCFWGKMBZ0 : Poly 6 :=
   let x1 : Poly 6 := pLin 606883225 95790839 0
   let x2 : Poly 6 := pLin 400000000 400000000 1
   let x3 : Poly 6 := pLin 400000000 400000000 2
@@ -70,13 +70,13 @@ noncomputable def p_CFWGKMBZ_0 : Poly 6 :=
   let x6 : Poly 6 := pLin 400000000 400000000 5
   pDeltaX x1 x2 x3 x4 x5 x6
 /-- Polynomial targets indexed by the Bernstein certificate for upstream entry `ps_CFWGKMBZ`. -/
-noncomputable def ps_CFWGKMBZ : List (Poly 6) := [p_CFWGKMBZ_0]
+noncomputable def psCFWGKMBZ : List (Poly 6) := [pCFWGKMBZ0]
 /-- Multidegrees of the indexed Bernstein polynomial targets for upstream entry `degs_CFWGKMBZ`. -/
-noncomputable def degs_CFWGKMBZ : List (Fin 6 → Nat) := [(fin6 2 2 2 2 2 2)]
+noncomputable def degsCFWGKMBZ : List (Fin 6 → Nat) := [(fin6 2 2 2 2 2 2)]
 /-- Subdivision tree with Bernstein certificates for six coordinates for upstream entry
 `tree_CFWGKMBZ`. -/
-noncomputable def tree_CFWGKMBZ : BernTree 6 := .leaf [(0, 1)]
-theorem hdegs_CFWGKMBZ : allDegsOK ps_CFWGKMBZ degs_CFWGKMBZ = true := by decide +kernel
-theorem hcert_CFWGKMBZ : checkBoxTree ps_CFWGKMBZ degs_CFWGKMBZ (unitBox 6) tree_CFWGKMBZ = true := by decide +kernel
+noncomputable def treeCFWGKMBZ : BernTree 6 := .leaf [(0, 1)]
+theorem hdegs_CFWGKMBZ : allDegsOK psCFWGKMBZ degsCFWGKMBZ = true := by decide +kernel
+theorem hcert_CFWGKMBZ : checkBoxTree psCFWGKMBZ degsCFWGKMBZ (unitBox 6) treeCFWGKMBZ = true := by decide +kernel
 
 end Kepler.Nli.Tier1Diet.IntervalPolyCore

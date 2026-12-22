@@ -921,7 +921,7 @@ private theorem setSum_le_of_card_bound {α : Type*} {S U : Set α} {c M : ℝ}
     exact Set.ncard_le_ncard hS hU
   exact mul_le_mul_of_nonneg_right (hle.trans hcard) hM
 
-theorem SUM_GAMMAX_LMFUN_ESTIMATE : SUM_GAMMAX_LMFUN_ESTIMATE_concl := by
+theorem SUM_GAMMAX_LMFUN_ESTIMATE : SUMGAMMAXLMFUNESTIMATEConcl := by
   intro V
   classical
   by_cases hsp : saturated V ∧ Packing V

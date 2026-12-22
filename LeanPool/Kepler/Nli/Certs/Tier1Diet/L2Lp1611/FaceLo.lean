@@ -13,7 +13,7 @@ public import LeanPool.Kepler.Nli.Certs.Tier1Diet.AnalyticExtCore
 
 @[expose] public section
 
-namespace Kepler.Nli.Tier1Diet.L2Lp_1611
+namespace Kepler.Nli.Tier1Diet.L2Lp1611
 
 open OxI
 open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
@@ -24,12 +24,12 @@ open Kepler.Nli.Tier1Diet.AnalyticExt
 /-! ### Stage `FaceLo` shard 0/1 (92 leaves, 105 evals) -/
 
 /-- Ordered formulas for the extended analytic evaluator for upstream entry `FaceLo_dags`. -/
-abbrev FaceLo_dags : List ExtAnalyticSpec := [ExtAnalyticSpec.eulerTaum ⟨(0 : Int), 0⟩ ⟨(4011 : Int), 9999⟩ (vec6 ⟨(0 : Int), 0⟩ ⟨(-27 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)]
+abbrev FaceLoDags : List ExtAnalyticSpec := [ExtAnalyticSpec.eulerTaum ⟨(0 : Int), 0⟩ ⟨(4011 : Int), 9999⟩ (vec6 ⟨(0 : Int), 0⟩ ⟨(-27 : Int), 199⟩ ⟨(-23 : Int), 199⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)]
 
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x0`. -/
-noncomputable def FaceLo_s0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `FaceLo_s0_t0`. -/
-noncomputable def FaceLo_s0_t0 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T0 : LpTreeL2Plus :=
   .bisect 0 ⟨(52 : Int), 24⟩ (
    .monoPin 0 false 0 [⟨(12551282761397 : Int), 999999999999⟩, ⟨(6275641380699 : Int), 499999999999⟩, ⟨(11864123070811 : Int), 999999999999⟩, ⟨(13202726297009 : Int), 999999999999⟩] (
     .bisect 1 ⟨(52 : Int), 24⟩ (
@@ -42,11 +42,11 @@ noncomputable def FaceLo_s0_t0 : LpTreeL2Plus :=
       .quad 0 [⟨(12544356164331 : Int), 999999999999⟩, ⟨(3136089041083 : Int), 249999999999⟩, ⟨(491937534737 : Int), 39999999999⟩, ⟨(12785544839907 : Int), 999999999999⟩]) (
       .k2t 0 [⟨(159721774267 : Int), 12499999999⟩, ⟨(12777741941361 : Int), 999999999999⟩, ⟨(12624089390253 : Int), 999999999999⟩, ⟨(12929568643497 : Int), 999999999999⟩])))) (
    .k2t 0 [⟨(6324628586779 : Int), 499999999999⟩, ⟨(12649257173559 : Int), 999999999999⟩, ⟨(12019503157241 : Int), 999999999999⟩, ⟨(2649822318109 : Int), 199999999999⟩])
-private theorem FaceLo_s0_h0 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x0 FaceLo_s0_t0 = true := by decide +kernel
+private theorem FaceLo_s0_h0 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X0 FaceLoS0T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x1`. -/
-noncomputable def FaceLo_s0_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `FaceLo_s0_t1`. -/
-noncomputable def FaceLo_s0_t1 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T1 : LpTreeL2Plus :=
   .monoPin 0 false 0 [⟨(3251524396609 : Int), 249999999999⟩, ⟨(13006097586437 : Int), 999999999999⟩, ⟨(12336518049833 : Int), 999999999999⟩, ⟨(13642854219773 : Int), 999999999999⟩] (
    .bisect 2 ⟨(52 : Int), 24⟩ (
     .bisect 1 ⟨(11 : Int), 4⟩ (
@@ -77,52 +77,52 @@ noncomputable def FaceLo_s0_t1 : LpTreeL2Plus :=
       .k2t 0 [⟨(12923705444863 : Int), 999999999999⟩, ⟨(25241612197 : Int), 1953124999⟩, ⟨(6386958731941 : Int), 499999999999⟩, ⟨(13071777135383 : Int), 999999999999⟩]) (
       .k2t 0 [⟨(13061690218589 : Int), 999999999999⟩, ⟨(1306169021859 : Int), 99999999999⟩, ⟨(12915824030523 : Int), 999999999999⟩, ⟨(3301486335211 : Int), 249999999999⟩])) (
      .k2t 0 [⟨(13191443624653 : Int), 999999999999⟩, ⟨(6595721812327 : Int), 499999999999⟩, ⟨(13049563737517 : Int), 999999999999⟩, ⟨(2666362736503 : Int), 199999999999⟩])))
-private theorem FaceLo_s0_h1 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x1 FaceLo_s0_t1 = true := by decide +kernel
+private theorem FaceLo_s0_h1 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X1 FaceLoS0T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x2`. -/
-noncomputable def FaceLo_s0_x2 : CBox6 := ⟨vec6 ⟨(52 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X2 : CBox6 := ⟨vec6 ⟨(52 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `FaceLo_s0_t2`. -/
-noncomputable def FaceLo_s0_t2 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T2 : LpTreeL2Plus :=
   .k2t 0 [⟨(13131267404959 : Int), 999999999999⟩, ⟨(82070421281 : Int), 6249999999⟩, ⟨(1566113900951 : Int), 124999999999⟩, ⟨(1713397352817 : Int), 124999999999⟩]
-private theorem FaceLo_s0_h2 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x2 FaceLo_s0_t2 = true := by decide +kernel
+private theorem FaceLo_s0_h2 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X2 FaceLoS0T2 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x3`. -/
-noncomputable def FaceLo_s0_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `FaceLo_s0_t3`. -/
-noncomputable def FaceLo_s0_t3 : LpTreeL2Plus :=
-  .bisect 0 ⟨(52 : Int), 24⟩ FaceLo_s0_t1 FaceLo_s0_t2
-private theorem FaceLo_s0_h3 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x3 FaceLo_s0_t3
+noncomputable def FaceLoS0T3 : LpTreeL2Plus :=
+  .bisect 0 ⟨(52 : Int), 24⟩ FaceLoS0T1 FaceLoS0T2
+private theorem FaceLo_s0_h3 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X3 FaceLoS0T3
     = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x1 FaceLo_s0_x2 (by decide +kernel) FaceLo_s0_h1 FaceLo_s0_h2
+  checkLpTreeExt_bisect_eq FaceLoS0X1 FaceLoS0X2 (by decide +kernel) FaceLo_s0_h1 FaceLo_s0_h2
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x4`. -/
-noncomputable def FaceLo_s0_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `FaceLo_s0_t4`. -/
-noncomputable def FaceLo_s0_t4 : LpTreeL2Plus :=
-  .bisect 1 ⟨(53 : Int), 24⟩ FaceLo_s0_t0 FaceLo_s0_t3
-private theorem FaceLo_s0_h4 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x4 FaceLo_s0_t4
+noncomputable def FaceLoS0T4 : LpTreeL2Plus :=
+  .bisect 1 ⟨(53 : Int), 24⟩ FaceLoS0T0 FaceLoS0T3
+private theorem FaceLo_s0_h4 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X4 FaceLoS0T4
     = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x0 FaceLo_s0_x3 (by decide +kernel) FaceLo_s0_h0 FaceLo_s0_h3
+  checkLpTreeExt_bisect_eq FaceLoS0X0 FaceLoS0X3 (by decide +kernel) FaceLo_s0_h0 FaceLo_s0_h3
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x5`. -/
-noncomputable def FaceLo_s0_x5 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X5 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `FaceLo_s0_t5`. -/
-noncomputable def FaceLo_s0_t5 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T5 : LpTreeL2Plus :=
   .bisect 1 ⟨(53 : Int), 24⟩ (
    .k2t 0 [⟨(12732730263091 : Int), 999999999999⟩, ⟨(3183182565773 : Int), 249999999999⟩, ⟨(2391217821893 : Int), 199999999999⟩, ⟨(2692929803109 : Int), 199999999999⟩]) (
    .k2t 0 [⟨(13253498389769 : Int), 999999999999⟩, ⟨(1325349838977 : Int), 99999999999⟩, ⟨(390139364261 : Int), 31249999999⟩, ⟨(13980297072099 : Int), 999999999999⟩])
-private theorem FaceLo_s0_h5 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x5 FaceLo_s0_t5 = true := by decide +kernel
+private theorem FaceLo_s0_h5 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X5 FaceLoS0T5 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x6`. -/
-noncomputable def FaceLo_s0_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `FaceLo_s0_t6`. -/
-noncomputable def FaceLo_s0_t6 : LpTreeL2Plus :=
-  .bisect 0 ⟨(53 : Int), 24⟩ FaceLo_s0_t4 FaceLo_s0_t5
-private theorem FaceLo_s0_h6 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x6 FaceLo_s0_t6
+noncomputable def FaceLoS0T6 : LpTreeL2Plus :=
+  .bisect 0 ⟨(53 : Int), 24⟩ FaceLoS0T4 FaceLoS0T5
+private theorem FaceLo_s0_h6 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X6 FaceLoS0T6
     = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x4 FaceLo_s0_x5 (by decide +kernel) FaceLo_s0_h4 FaceLo_s0_h5
+  checkLpTreeExt_bisect_eq FaceLoS0X4 FaceLoS0X5 (by decide +kernel) FaceLo_s0_h4 FaceLo_s0_h5
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x7`. -/
-noncomputable def FaceLo_s0_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `FaceLo_s0_t7`. -/
-noncomputable def FaceLo_s0_t7 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T7 : LpTreeL2Plus :=
   .bisect 0 ⟨(53 : Int), 24⟩ (
    .bisect 1 ⟨(53 : Int), 24⟩ (
     .bisect 0 ⟨(52 : Int), 24⟩ (
@@ -144,20 +144,20 @@ noncomputable def FaceLo_s0_t7 : LpTreeL2Plus :=
    .bisect 1 ⟨(53 : Int), 24⟩ (
     .k2t 0 [⟨(13253498389769 : Int), 999999999999⟩, ⟨(1325349838977 : Int), 99999999999⟩, ⟨(1560558000173 : Int), 124999999999⟩, ⟨(436884162249 : Int), 31249999999⟩]) (
     .k2t 0 [⟨(13770078554881 : Int), 999999999999⟩, ⟨(6885039277441 : Int), 499999999999⟩, ⟨(13006597391303 : Int), 999999999999⟩, ⟨(14493396810817 : Int), 999999999999⟩]))
-private theorem FaceLo_s0_h7 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x7 FaceLo_s0_t7 = true := by decide +kernel
+private theorem FaceLo_s0_h7 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X7 FaceLoS0T7 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x8`. -/
-noncomputable def FaceLo_s0_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `FaceLo_s0_t8`. -/
-noncomputable def FaceLo_s0_t8 : LpTreeL2Plus :=
-  .bisect 2 ⟨(53 : Int), 24⟩ FaceLo_s0_t6 FaceLo_s0_t7
-private theorem FaceLo_s0_h8 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x8 FaceLo_s0_t8
+noncomputable def FaceLoS0T8 : LpTreeL2Plus :=
+  .bisect 2 ⟨(53 : Int), 24⟩ FaceLoS0T6 FaceLoS0T7
+private theorem FaceLo_s0_h8 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X8 FaceLoS0T8
     = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x6 FaceLo_s0_x7 (by decide +kernel) FaceLo_s0_h6 FaceLo_s0_h7
+  checkLpTreeExt_bisect_eq FaceLoS0X6 FaceLoS0X7 (by decide +kernel) FaceLo_s0_h6 FaceLo_s0_h7
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x9`. -/
-noncomputable def FaceLo_s0_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `FaceLo_s0_t9`. -/
-noncomputable def FaceLo_s0_t9 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T9 : LpTreeL2Plus :=
   .bisect 2 ⟨(12 : Int), 4⟩ (
    .bisect 0 ⟨(53 : Int), 24⟩ (
     .bisect 1 ⟨(53 : Int), 24⟩ (
@@ -170,22 +170,22 @@ noncomputable def FaceLo_s0_t9 : LpTreeL2Plus :=
      .symPrune 2 1) (
      .k2t 0 [⟨(2856784705977 : Int), 199999999999⟩, ⟨(7141961764943 : Int), 499999999999⟩, ⟨(13402191906623 : Int), 999999999999⟩, ⟨(7557152157283 : Int), 499999999999⟩]))) (
    .symPrune 2 1)
-private theorem FaceLo_s0_h9 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x9 FaceLo_s0_t9 = true := by decide +kernel
+private theorem FaceLo_s0_h9 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X9 FaceLoS0T9 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x10`. -/
-noncomputable def FaceLo_s0_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t10`. -/
-noncomputable def FaceLo_s0_t10 : LpTreeL2Plus :=
-  .bisect 2 ⟨(56 : Int), 24⟩ FaceLo_s0_t8 FaceLo_s0_t9
-private theorem FaceLo_s0_h10 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x10
-    FaceLo_s0_t10 = true :=
+noncomputable def FaceLoS0T10 : LpTreeL2Plus :=
+  .bisect 2 ⟨(56 : Int), 24⟩ FaceLoS0T8 FaceLoS0T9
+private theorem FaceLo_s0_h10 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X10
+    FaceLoS0T10 = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x8 FaceLo_s0_x9 (by decide +kernel) FaceLo_s0_h8 FaceLo_s0_h9
+  checkLpTreeExt_bisect_eq FaceLoS0X8 FaceLoS0X9 (by decide +kernel) FaceLo_s0_h8 FaceLo_s0_h9
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x11`. -/
-noncomputable def FaceLo_s0_x11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(12 : Int), 4⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(12 : Int), 4⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t11`. -/
-noncomputable def FaceLo_s0_t11 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T11 : LpTreeL2Plus :=
   .bisect 0 ⟨(52 : Int), 24⟩ (
    .monoPin 0 false 0 [⟨(1680223054221 : Int), 124999999999⟩, ⟨(13441784433769 : Int), 999999999999⟩, ⟨(12693024186317 : Int), 999999999999⟩, ⟨(7075490699121 : Int), 499999999999⟩] (
     .bisect 1 ⟨(58 : Int), 24⟩ (
@@ -206,12 +206,12 @@ noncomputable def FaceLo_s0_t11 : LpTreeL2Plus :=
        .k2t 0 [⟨(6692356111811 : Int), 499999999999⟩, ⟨(13384712223623 : Int), 999999999999⟩, ⟨(13167466695319 : Int), 999999999999⟩, ⟨(212476367853 : Int), 15624999999⟩])) (
       .k2t 0 [⟨(6788381380447 : Int), 499999999999⟩, ⟨(2715352552179 : Int), 199999999999⟩, ⟨(167446300429 : Int), 12499999999⟩, ⟨(429857452249 : Int), 31249999999⟩])))) (
    .k2t 0 [⟨(13599520756017 : Int), 999999999999⟩, ⟨(6799760378009 : Int), 499999999999⟩, ⟨(6466955948517 : Int), 499999999999⟩, ⟨(14234038521321 : Int), 999999999999⟩])
-private theorem FaceLo_s0_h11 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x11 FaceLo_s0_t11 = true := by decide +kernel
+private theorem FaceLo_s0_h11 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X11 FaceLoS0T11 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x12`. -/
-noncomputable def FaceLo_s0_x12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t12`. -/
-noncomputable def FaceLo_s0_t12 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T12 : LpTreeL2Plus :=
   .monoPin 0 false 0 [⟨(13964989012543 : Int), 999999999999⟩, ⟨(218202953321 : Int), 15624999999⟩, ⟨(13099477110013 : Int), 999999999999⟩, ⟨(2955980620269 : Int), 199999999999⟩] (
    .bisect 1 ⟨(58 : Int), 24⟩ (
     .bisect 2 ⟨(11 : Int), 4⟩ (
@@ -222,43 +222,43 @@ noncomputable def FaceLo_s0_t12 : LpTreeL2Plus :=
     .bisect 2 ⟨(11 : Int), 4⟩ (
      .k2t 0 [⟨(13797943513933 : Int), 999999999999⟩, ⟨(6898971756967 : Int), 499999999999⟩, ⟨(541629287343 : Int), 39999999999⟩, ⟨(2810089410393 : Int), 199999999999⟩]) (
      .k2t 0 [⟨(1400227188171 : Int), 99999999999⟩, ⟨(14002271881711 : Int), 999999999999⟩, ⟨(1728693326621 : Int), 124999999999⟩, ⟨(2834578460219 : Int), 199999999999⟩])))
-private theorem FaceLo_s0_h12 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x12 FaceLo_s0_t12 = true := by decide +kernel
+private theorem FaceLo_s0_h12 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X12 FaceLoS0T12 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x13`. -/
-noncomputable def FaceLo_s0_x13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t13`. -/
-noncomputable def FaceLo_s0_t13 : LpTreeL2Plus :=
-  .bisect 2 ⟨(53 : Int), 24⟩ FaceLo_s0_t11 FaceLo_s0_t12
-private theorem FaceLo_s0_h13 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x13
-    FaceLo_s0_t13 = true :=
+noncomputable def FaceLoS0T13 : LpTreeL2Plus :=
+  .bisect 2 ⟨(53 : Int), 24⟩ FaceLoS0T11 FaceLoS0T12
+private theorem FaceLo_s0_h13 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X13
+    FaceLoS0T13 = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x11 FaceLo_s0_x12 (by decide +kernel) FaceLo_s0_h11 FaceLo_s0_h12
+  checkLpTreeExt_bisect_eq FaceLoS0X11 FaceLoS0X12 (by decide +kernel) FaceLo_s0_h11 FaceLo_s0_h12
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x14`. -/
-noncomputable def FaceLo_s0_x14 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X14 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t14`. -/
-noncomputable def FaceLo_s0_t14 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T14 : LpTreeL2Plus :=
   .bisect 2 ⟨(53 : Int), 24⟩ (
    .bisect 0 ⟨(11 : Int), 4⟩ (
     .k2t 0 [⟨(13730182872829 : Int), 999999999999⟩, ⟨(1373018287283 : Int), 99999999999⟩, ⟨(323742160059 : Int), 24999999999⟩, ⟨(14468637307059 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(2766400686373 : Int), 199999999999⟩, ⟨(6916001715933 : Int), 499999999999⟩, ⟨(3278975119281 : Int), 249999999999⟩, ⟨(7256407385071 : Int), 499999999999⟩])) (
    .k2t 0 [⟨(2856784705977 : Int), 199999999999⟩, ⟨(7141961764943 : Int), 499999999999⟩, ⟨(6701059424653 : Int), 499999999999⟩, ⟨(118081008561 : Int), 7812499999⟩])
-private theorem FaceLo_s0_h14 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x14 FaceLo_s0_t14 = true := by decide +kernel
+private theorem FaceLo_s0_h14 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X14 FaceLoS0T14 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x15`. -/
-noncomputable def FaceLo_s0_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t15`. -/
-noncomputable def FaceLo_s0_t15 : LpTreeL2Plus :=
-  .bisect 0 ⟨(53 : Int), 24⟩ FaceLo_s0_t13 FaceLo_s0_t14
-private theorem FaceLo_s0_h15 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x15
-    FaceLo_s0_t15 = true :=
+noncomputable def FaceLoS0T15 : LpTreeL2Plus :=
+  .bisect 0 ⟨(53 : Int), 24⟩ FaceLoS0T13 FaceLoS0T14
+private theorem FaceLo_s0_h15 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X15
+    FaceLoS0T15 = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x13 FaceLo_s0_x14 (by decide +kernel) FaceLo_s0_h13 FaceLo_s0_h14
+  checkLpTreeExt_bisect_eq FaceLoS0X13 FaceLoS0X14 (by decide +kernel) FaceLo_s0_h13 FaceLo_s0_h14
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x16`. -/
-noncomputable def FaceLo_s0_x16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(12 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(12 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t16`. -/
-noncomputable def FaceLo_s0_t16 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T16 : LpTreeL2Plus :=
   .bisect 0 ⟨(53 : Int), 24⟩ (
    .bisect 2 ⟨(53 : Int), 24⟩ (
     .monoPin 0 false 0 [⟨(2766131136971 : Int), 199999999999⟩, ⟨(1728831960607 : Int), 124999999999⟩, ⟨(6541292600433 : Int), 499999999999⟩, ⟨(14540290155569 : Int), 999999999999⟩] (
@@ -270,22 +270,22 @@ noncomputable def FaceLo_s0_t16 : LpTreeL2Plus :=
    .bisect 2 ⟨(53 : Int), 24⟩ (
     .k2t 0 [⟨(7085457920219 : Int), 499999999999⟩, ⟨(14170915840439 : Int), 999999999999⟩, ⟨(13417666847169 : Int), 999999999999⟩, ⟨(14886098477841 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(14692349695253 : Int), 999999999999⟩, ⟨(7346174847627 : Int), 499999999999⟩, ⟨(13941256785409 : Int), 999999999999⟩, ⟨(15406869843629 : Int), 999999999999⟩]))
-private theorem FaceLo_s0_h16 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x16 FaceLo_s0_t16 = true := by decide +kernel
+private theorem FaceLo_s0_h16 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X16 FaceLoS0T16 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x17`. -/
-noncomputable def FaceLo_s0_x17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t17`. -/
-noncomputable def FaceLo_s0_t17 : LpTreeL2Plus :=
-  .bisect 1 ⟨(12 : Int), 4⟩ FaceLo_s0_t15 FaceLo_s0_t16
-private theorem FaceLo_s0_h17 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x17
-    FaceLo_s0_t17 = true :=
+noncomputable def FaceLoS0T17 : LpTreeL2Plus :=
+  .bisect 1 ⟨(12 : Int), 4⟩ FaceLoS0T15 FaceLoS0T16
+private theorem FaceLo_s0_h17 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X17
+    FaceLoS0T17 = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x15 FaceLo_s0_x16 (by decide +kernel) FaceLo_s0_h15 FaceLo_s0_h16
+  checkLpTreeExt_bisect_eq FaceLoS0X15 FaceLoS0X16 (by decide +kernel) FaceLo_s0_h15 FaceLo_s0_h16
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x18`. -/
-noncomputable def FaceLo_s0_x18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t18`. -/
-noncomputable def FaceLo_s0_t18 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T18 : LpTreeL2Plus :=
   .bisect 1 ⟨(12 : Int), 4⟩ (
    .bisect 2 ⟨(12 : Int), 4⟩ (
     .bisect 0 ⟨(53 : Int), 24⟩ (
@@ -313,32 +313,32 @@ noncomputable def FaceLo_s0_t18 : LpTreeL2Plus :=
     .bisect 2 ⟨(12 : Int), 4⟩ (
      .k2t 0 [⟨(15219419784249 : Int), 999999999999⟩, ⟨(60877679137 : Int), 3999999999⟩, ⟨(2868469771041 : Int), 199999999999⟩, ⟨(1604862942603 : Int), 99999999999⟩]) (
      .k2t 0 [⟨(7824634330359 : Int), 499999999999⟩, ⟨(15649268660719 : Int), 999999999999⟩, ⟨(7452298732099 : Int), 499999999999⟩, ⟨(8180039634087 : Int), 499999999999⟩])))
-private theorem FaceLo_s0_h18 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x18 FaceLo_s0_t18 = true := by decide +kernel
+private theorem FaceLo_s0_h18 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X18 FaceLoS0T18 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x19`. -/
-noncomputable def FaceLo_s0_x19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t19`. -/
-noncomputable def FaceLo_s0_t19 : LpTreeL2Plus :=
-  .bisect 2 ⟨(56 : Int), 24⟩ FaceLo_s0_t17 FaceLo_s0_t18
-private theorem FaceLo_s0_h19 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x19
-    FaceLo_s0_t19 = true :=
+noncomputable def FaceLoS0T19 : LpTreeL2Plus :=
+  .bisect 2 ⟨(56 : Int), 24⟩ FaceLoS0T17 FaceLoS0T18
+private theorem FaceLo_s0_h19 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X19
+    FaceLoS0T19 = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x17 FaceLo_s0_x18 (by decide +kernel) FaceLo_s0_h17 FaceLo_s0_h18
+  checkLpTreeExt_bisect_eq FaceLoS0X17 FaceLoS0X18 (by decide +kernel) FaceLo_s0_h17 FaceLo_s0_h18
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x20`. -/
-noncomputable def FaceLo_s0_x20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t20`. -/
-noncomputable def FaceLo_s0_t20 : LpTreeL2Plus :=
-  .bisect 1 ⟨(56 : Int), 24⟩ FaceLo_s0_t10 FaceLo_s0_t19
-private theorem FaceLo_s0_h20 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x20
-    FaceLo_s0_t20 = true :=
+noncomputable def FaceLoS0T20 : LpTreeL2Plus :=
+  .bisect 1 ⟨(56 : Int), 24⟩ FaceLoS0T10 FaceLoS0T19
+private theorem FaceLo_s0_h20 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X20
+    FaceLoS0T20 = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x10 FaceLo_s0_x19 (by decide +kernel) FaceLo_s0_h10 FaceLo_s0_h19
+  checkLpTreeExt_bisect_eq FaceLoS0X10 FaceLoS0X19 (by decide +kernel) FaceLo_s0_h10 FaceLo_s0_h19
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x21`. -/
-noncomputable def FaceLo_s0_x21 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X21 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t21`. -/
-noncomputable def FaceLo_s0_t21 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T21 : LpTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ (
    .bisect 1 ⟨(53 : Int), 24⟩ (
     .bisect 0 ⟨(12 : Int), 4⟩ (
@@ -362,12 +362,12 @@ noncomputable def FaceLo_s0_t21 : LpTreeL2Plus :=
       .symPrune 2 1) (
       .k2t 0 [⟨(2912862526587 : Int), 199999999999⟩, ⟨(1820539079117 : Int), 124999999999⟩, ⟨(13596068608241 : Int), 999999999999⟩, ⟨(15472082062211 : Int), 999999999999⟩]))) (
     .symPrune 2 1))
-private theorem FaceLo_s0_h21 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x21 FaceLo_s0_t21 = true := by decide +kernel
+private theorem FaceLo_s0_h21 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X21 FaceLoS0T21 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x22`. -/
-noncomputable def FaceLo_s0_x22 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X22 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t22`. -/
-noncomputable def FaceLo_s0_t22 : LpTreeL2Plus :=
+noncomputable def FaceLoS0T22 : LpTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ (
    .bisect 1 ⟨(12 : Int), 4⟩ (
     .bisect 0 ⟨(12 : Int), 4⟩ (
@@ -395,26 +395,26 @@ noncomputable def FaceLo_s0_t22 : LpTreeL2Plus :=
       .k2t 0 [⟨(15602184336393 : Int), 999999999999⟩, ⟨(7801092168197 : Int), 499999999999⟩, ⟨(1822347989947 : Int), 124999999999⟩, ⟨(3312493752809 : Int), 199999999999⟩]) (
       .k2t 0 [⟨(16105102618467 : Int), 999999999999⟩, ⟨(4026275654617 : Int), 249999999999⟩, ⟨(15226468670579 : Int), 999999999999⟩, ⟨(16938220465167 : Int), 999999999999⟩])) (
      .k2t 0 [⟨(16087054151203 : Int), 999999999999⟩, ⟨(4021763537801 : Int), 249999999999⟩, ⟨(14636034231091 : Int), 999999999999⟩, ⟨(435440240241 : Int), 24999999999⟩])))
-private theorem FaceLo_s0_h22 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x22 FaceLo_s0_t22 = true := by decide +kernel
+private theorem FaceLo_s0_h22 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X22 FaceLoS0T22 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `FaceLo_s0_x23`. -/
-noncomputable def FaceLo_s0_x23 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def FaceLoS0X23 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `FaceLo_s0_t23`. -/
-noncomputable def FaceLo_s0_t23 : LpTreeL2Plus :=
-  .bisect 1 ⟨(56 : Int), 24⟩ FaceLo_s0_t21 FaceLo_s0_t22
-private theorem FaceLo_s0_h23 : checkLpTreeExt FaceLo_dags (none) [(2, 1)] FaceLo_s0_x23
-    FaceLo_s0_t23 = true :=
+noncomputable def FaceLoS0T23 : LpTreeL2Plus :=
+  .bisect 1 ⟨(56 : Int), 24⟩ FaceLoS0T21 FaceLoS0T22
+private theorem FaceLo_s0_h23 : checkLpTreeExt FaceLoDags (none) [(2, 1)] FaceLoS0X23
+    FaceLoS0T23 = true :=
 
-  checkLpTreeExt_bisect_eq FaceLo_s0_x21 FaceLo_s0_x22 (by decide +kernel) FaceLo_s0_h21 FaceLo_s0_h22
+  checkLpTreeExt_bisect_eq FaceLoS0X21 FaceLoS0X22 (by decide +kernel) FaceLo_s0_h21 FaceLo_s0_h22
 /-- Six-coordinate rational domain for upstream entry `box_FaceLo`. -/
-noncomputable def box_FaceLo : CBox6 :=
+noncomputable def boxFaceLo : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 :
     Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `tree_FaceLo`. -/
-noncomputable def tree_FaceLo : LpTreeL2Plus :=
-  .bisect 0 ⟨(56 : Int), 24⟩ FaceLo_s0_t20 FaceLo_s0_t23
-theorem cert_FaceLo : checkLpTreeExt FaceLo_dags (none) [(2, 1)] box_FaceLo tree_FaceLo = true :=
-  checkLpTreeExt_bisect_eq FaceLo_s0_x20 FaceLo_s0_x23 (by decide +kernel) FaceLo_s0_h20 FaceLo_s0_h23
+noncomputable def treeFaceLo : LpTreeL2Plus :=
+  .bisect 0 ⟨(56 : Int), 24⟩ FaceLoS0T20 FaceLoS0T23
+theorem cert_FaceLo : checkLpTreeExt FaceLoDags (none) [(2, 1)] boxFaceLo treeFaceLo = true :=
+  checkLpTreeExt_bisect_eq FaceLoS0X20 FaceLoS0X23 (by decide +kernel) FaceLo_s0_h20 FaceLo_s0_h23
 
-end Kepler.Nli.Tier1Diet.L2Lp_1611
+end Kepler.Nli.Tier1Diet.L2Lp1611

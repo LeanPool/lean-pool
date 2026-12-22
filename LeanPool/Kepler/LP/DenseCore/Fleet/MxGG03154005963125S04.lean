@@ -14,7 +14,7 @@ public import LeanPool.Kepler.LP.DenseCore.Checker
 public section
 
 
-namespace Kepler.Text.LP.DenseCore.Fleet.MxGG03_154005963125_S04
+namespace Kepler.Text.LP.DenseCore.Fleet.MxGG03At154005963125S04
 
 open Kepler.Text.LP.DenseCore.Core
 
@@ -3121,9 +3121,9 @@ private theorem nd_p_q3_q1_0 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps_q3
 private theorem fp_q3_q1_0 : checkDenseFaceP fs_sh_0 nd_c_q3_q1_0 = true :=
   face_from_dyn_okP fs_sh_0 m_sh_0 pdc_sh_0 nd_c_q3_q1_0 hc_sh_0 nd_p_q3_q1_0
 /-- Compressed exact linear-programming certificate for upstream entry `certC_q3_q1`. -/
-noncomputable def certC_q3_q1 : DenseTreeCertC := nd_c_q3_q1_0
+noncomputable def certCQ3Q1 : DenseTreeCertC := nd_c_q3_q1_0
 theorem okP_q3_q1 : checkDenseFaceP (((DenseFaceState.root L0).stepQuad 0 1 2 3 3).stepQuad 0 3 4 5
-    1) certC_q3_q1 = true :=
+    1) certCQ3Q1 = true :=
   fp_q3_q1_0
 
 private noncomputable def fs_sh_1 : DenseFaceState := (((DenseFaceState.root L0).stepQuad 0 1 2 3 3).stepQuad 0 3 4 5 2)
@@ -4179,9 +4179,9 @@ private theorem nd_p_q3_q2_0 : checkDenseTreeAuxP fs_sh_1 m_sh_1 pdc_sh_1 dps_q3
 private theorem fp_q3_q2_0 : checkDenseFaceP fs_sh_1 nd_c_q3_q2_0 = true :=
   face_from_dyn_okP fs_sh_1 m_sh_1 pdc_sh_1 nd_c_q3_q2_0 hc_sh_1 nd_p_q3_q2_0
 /-- Compressed exact linear-programming certificate for upstream entry `certC_q3_q2`. -/
-noncomputable def certC_q3_q2 : DenseTreeCertC := nd_c_q3_q2_0
+noncomputable def certCQ3Q2 : DenseTreeCertC := nd_c_q3_q2_0
 theorem okP_q3_q2 : checkDenseFaceP (((DenseFaceState.root L0).stepQuad 0 1 2 3 3).stepQuad 0 3 4 5
-    2) certC_q3_q2 = true :=
+    2) certCQ3Q2 = true :=
   fp_q3_q2_0
 
 private noncomputable def fs_sh_2 : DenseFaceState := (((DenseFaceState.root L0).stepQuad 0 1 2 3 3).stepQuad 0 3 4 5 3)
@@ -6646,9 +6646,9 @@ private theorem nd_p_q3_q3_0 : checkDenseTreeAuxP fs_sh_2 m_sh_2 pdc_sh_2 dps_q3
 private theorem fp_q3_q3_0 : checkDenseFaceP fs_sh_2 nd_c_q3_q3_0 = true :=
   face_from_dyn_okP fs_sh_2 m_sh_2 pdc_sh_2 nd_c_q3_q3_0 hc_sh_2 nd_p_q3_q3_0
 /-- Compressed exact linear-programming certificate for upstream entry `certC_q3_q3`. -/
-noncomputable def certC_q3_q3 : DenseTreeCertC := nd_c_q3_q3_0
+noncomputable def certCQ3Q3 : DenseTreeCertC := nd_c_q3_q3_0
 theorem okP_q3_q3 : checkDenseFaceP (((DenseFaceState.root L0).stepQuad 0 1 2 3 3).stepQuad 0 3 4 5
-    3) certC_q3_q3 = true :=
+    3) certCQ3Q3 = true :=
   fp_q3_q3_0
 
 private noncomputable def fs_sh_3 : DenseFaceState := (((DenseFaceState.root L0).stepQuad 0 1 2 3 3).stepQuad 0 3 4 5 4)
@@ -7429,9 +7429,9 @@ private theorem nd_p_q3_q4_0 : checkDenseTreeAuxP fs_sh_3 m_sh_3 pdc_sh_3 dps_q3
 private theorem fp_q3_q4_0 : checkDenseFaceP fs_sh_3 nd_c_q3_q4_0 = true :=
   face_from_dyn_okP fs_sh_3 m_sh_3 pdc_sh_3 nd_c_q3_q4_0 hc_sh_3 nd_p_q3_q4_0
 /-- Compressed exact linear-programming certificate for upstream entry `certC_q3_q4`. -/
-noncomputable def certC_q3_q4 : DenseTreeCertC := nd_c_q3_q4_0
+noncomputable def certCQ3Q4 : DenseTreeCertC := nd_c_q3_q4_0
 theorem okP_q3_q4 : checkDenseFaceP (((DenseFaceState.root L0).stepQuad 0 1 2 3 3).stepQuad 0 3 4 5
-    4) certC_q3_q4 = true :=
+    4) certCQ3Q4 = true :=
   fp_q3_q4_0
 
-end Kepler.Text.LP.DenseCore.Fleet.MxGG03_154005963125_S04
+end Kepler.Text.LP.DenseCore.Fleet.MxGG03At154005963125S04

@@ -26,19 +26,19 @@ open Kepler.Nli.Tier1Diet.AnalyticExt
 
 /-- Target expression for the linear-programming inequality checker for upstream entry
 `nliLp_1642527039_s1_clean_y5_dag0`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_dag0 : LpAnalyticSpec := LpAnalyticSpec.cleanDerivLin 1 false ⟨(-53 : Int), 999⟩
+noncomputable def nliLp1642527039S1CleanY5Dag0 : LpAnalyticSpec := LpAnalyticSpec.cleanDerivLin 1 false ⟨(-53 : Int), 999⟩
 /-- Ordered target expressions for the linear-programming inequality checker for upstream entry
 `nliLp_1642527039_s1_clean_y5_dags`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_dags : List LpAnalyticSpec := [nliLp_1642527039_s1_clean_y5_dag0]
+noncomputable def nliLp1642527039S1CleanY5Dags : List LpAnalyticSpec := [nliLp1642527039S1CleanY5Dag0]
 /-- Optional domain guard for the interval proof for upstream entry
 `nliLp_1642527039_s1_clean_y5_guard`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_guard : Option LpGuard := none
+noncomputable def nliLp1642527039S1CleanY5Guard : Option LpGuard := none
 
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x0`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t0`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t0 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T0 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 0 ⟨(213 : Int), 99⟩ (
@@ -50,12 +50,12 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t0 : LpTreeL2Plus :=
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .dualChol 0 [⟨(14979755546181 : Int), 999999999999⟩, ⟨(7489877773091 : Int), 499999999999⟩, ⟨(1780088908359 : Int), 199999999999⟩, ⟨(9612078851699 : Int), 499999999999⟩] (vec6Nat 46950901 16653351 96690124 31276754 40276220 16536037)) (
     .dualChol 0 [⟨(1573257932337 : Int), 99999999999⟩, ⟨(15732579323371 : Int), 999999999999⟩, ⟨(4928460247263 : Int), 499999999999⟩, ⟨(19946659437031 : Int), 999999999999⟩] (vec6Nat 50289727 18092252 98719233 33859168 42726471 17701988)))
-private theorem nliLp_1642527039_s1_clean_y5_h0 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x0 nliLp_1642527039_s1_clean_y5_t0 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h0 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X0 nliLp1642527039S1CleanY5T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x1`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t1`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t1 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T1 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(1544775394483 : Int), 99999999999⟩, ⟨(15447753944831 : Int), 999999999999⟩, ⟨(2305083571053 : Int), 249999999999⟩, ⟨(1980534371243 : Int), 99999999999⟩]) (
@@ -63,23 +63,23 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t1 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(16221901972859 : Int), 999999999999⟩, ⟨(811095098643 : Int), 49999999999⟩, ⟨(10106747124633 : Int), 999999999999⟩, ⟨(20594996231921 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(8295829143263 : Int), 499999999999⟩, ⟨(16591658286527 : Int), 999999999999⟩, ⟨(10003793133979 : Int), 999999999999⟩, ⟨(212247584751 : Int), 9999999999⟩]))
-private theorem nliLp_1642527039_s1_clean_y5_h1 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x1 nliLp_1642527039_s1_clean_y5_t1 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h1 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X1 nliLp1642527039S1CleanY5T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x2`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t2`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t2 : LpTreeL2Plus :=
-  .bisect 4 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t0 nliLp_1642527039_s1_clean_y5_t1
+noncomputable def nliLp1642527039S1CleanY5T2 : LpTreeL2Plus :=
+  .bisect 4 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T0 nliLp1642527039S1CleanY5T1
 private theorem nliLp_1642527039_s1_clean_y5_h2 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x2 nliLp_1642527039_s1_clean_y5_t2 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X2 nliLp1642527039S1CleanY5T2 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x0 nliLp_1642527039_s1_clean_y5_x1 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h0 nliLp_1642527039_s1_clean_y5_h1
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X0 nliLp1642527039S1CleanY5X1 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h0 nliLp_1642527039_s1_clean_y5_h1
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x3`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t3`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t3 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T3 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(15606466167211 : Int), 999999999999⟩, ⟨(3901616541803 : Int), 249999999999⟩, ⟨(8965178618979 : Int), 999999999999⟩, ⟨(10084011413947 : Int), 499999999999⟩]) (
@@ -89,12 +89,12 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t3 : LpTreeL2Plus :=
      .k2t 0 [⟨(15167031642397 : Int), 999999999999⟩, ⟨(7583515821199 : Int), 499999999999⟩, ⟨(1968478085457 : Int), 199999999999⟩, ⟨(952896962373 : Int), 49999999999⟩]) (
      .k2t 0 [⟨(15773870863109 : Int), 999999999999⟩, ⟨(1577387086311 : Int), 99999999999⟩, ⟨(5310646832477 : Int), 499999999999⟩, ⟨(3923356343209 : Int), 199999999999⟩])) (
     .dualChol 0 [⟨(3371428147243 : Int), 199999999999⟩, ⟨(2107142592027 : Int), 124999999999⟩, ⟨(10933030745867 : Int), 999999999999⟩, ⟨(4236957523087 : Int), 199999999999⟩] (vec6Nat 115327590 23121799 55637277 40095247 49420262 21329260)))
-private theorem nliLp_1642527039_s1_clean_y5_h3 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x3 nliLp_1642527039_s1_clean_y5_t3 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h3 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X3 nliLp1642527039S1CleanY5T3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x4`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t4`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t4 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T4 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .dualChol 0 [⟨(662664013199 : Int), 39999999999⟩, ⟨(2070825041247 : Int), 124999999999⟩, ⟨(10966653423627 : Int), 999999999999⟩, ⟨(20703550557147 : Int), 999999999999⟩] (vec6Nat 118315713 22934640 54698260 44586434 45863460 21537985)) (
@@ -102,34 +102,34 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t4 : LpTreeL2Plus :=
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .dualChol 0 [⟨(16953920937081 : Int), 999999999999⟩, ⟨(8476960468541 : Int), 499999999999⟩, ⟨(5478150700989 : Int), 499999999999⟩, ⟨(21326751507687 : Int), 999999999999⟩] (vec6Nat 126043307 26677828 61141883 51062813 50294565 24876256)) (
     .k2t 0 [⟨(3656704409389 : Int), 199999999999⟩, ⟨(9141761023473 : Int), 499999999999⟩, ⟨(6371403489719 : Int), 499999999999⟩, ⟨(22498782793011 : Int), 999999999999⟩]))
-private theorem nliLp_1642527039_s1_clean_y5_h4 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x4 nliLp_1642527039_s1_clean_y5_t4 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h4 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X4 nliLp1642527039S1CleanY5T4 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x5`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t5`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t5 : LpTreeL2Plus :=
-  .bisect 4 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t3 nliLp_1642527039_s1_clean_y5_t4
+noncomputable def nliLp1642527039S1CleanY5T5 : LpTreeL2Plus :=
+  .bisect 4 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T3 nliLp1642527039S1CleanY5T4
 private theorem nliLp_1642527039_s1_clean_y5_h5 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x5 nliLp_1642527039_s1_clean_y5_t5 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X5 nliLp1642527039S1CleanY5T5 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x3 nliLp_1642527039_s1_clean_y5_x4 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h3 nliLp_1642527039_s1_clean_y5_h4
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X3 nliLp1642527039S1CleanY5X4 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h3 nliLp_1642527039_s1_clean_y5_h4
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x6`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t6`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t6 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t2 nliLp_1642527039_s1_clean_y5_t5
+noncomputable def nliLp1642527039S1CleanY5T6 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T2 nliLp1642527039S1CleanY5T5
 private theorem nliLp_1642527039_s1_clean_y5_h6 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x6 nliLp_1642527039_s1_clean_y5_t6 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X6 nliLp1642527039S1CleanY5T6 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x2 nliLp_1642527039_s1_clean_y5_x5 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h2 nliLp_1642527039_s1_clean_y5_h5
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X2 nliLp1642527039S1CleanY5X5 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h2 nliLp_1642527039_s1_clean_y5_h5
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x7`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t7`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t7 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T7 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 0 ⟨(213 : Int), 99⟩ (
@@ -145,12 +145,12 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t7 : LpTreeL2Plus :=
     .bisect 0 ⟨(213 : Int), 99⟩ (
      .k2t 0 [⟨(3498952906739 : Int), 199999999999⟩, ⟨(273355695839 : Int), 15624999999⟩, ⟨(5796933839507 : Int), 499999999999⟩, ⟨(5464177685277 : Int), 249999999999⟩]) (
      .k2t 0 [⟨(3600669163757 : Int), 199999999999⟩, ⟨(9001672909393 : Int), 499999999999⟩, ⟨(1476798694091 : Int), 124999999999⟩, ⟨(22553516817517 : Int), 999999999999⟩])))
-private theorem nliLp_1642527039_s1_clean_y5_h7 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x7 nliLp_1642527039_s1_clean_y5_t7 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h7 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X7 nliLp1642527039S1CleanY5T7 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x8`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t8`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t8 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T8 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(239 : Int), 99⟩ (
@@ -166,34 +166,34 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t8 : LpTreeL2Plus :=
     .bisect 2 ⟨(239 : Int), 99⟩ (
      .k2t 0 [⟨(292685093391 : Int), 15624999999⟩, ⟨(749273839081 : Int), 39999999999⟩, ⟨(12508645563417 : Int), 999999999999⟩, ⟨(11675807183903 : Int), 499999999999⟩]) (
      .k2t 0 [⟨(968692198897 : Int), 49999999999⟩, ⟨(19373843977941 : Int), 999999999999⟩, ⟨(13035604652497 : Int), 999999999999⟩, ⟨(12049529786541 : Int), 499999999999⟩])))
-private theorem nliLp_1642527039_s1_clean_y5_h8 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x8 nliLp_1642527039_s1_clean_y5_t8 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h8 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X8 nliLp1642527039S1CleanY5T8 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x9`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t9`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t9 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t7 nliLp_1642527039_s1_clean_y5_t8
+noncomputable def nliLp1642527039S1CleanY5T9 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T7 nliLp1642527039S1CleanY5T8
 private theorem nliLp_1642527039_s1_clean_y5_h9 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x9 nliLp_1642527039_s1_clean_y5_t9 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X9 nliLp1642527039S1CleanY5T9 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x7 nliLp_1642527039_s1_clean_y5_x8 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h7 nliLp_1642527039_s1_clean_y5_h8
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X7 nliLp1642527039S1CleanY5X8 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h7 nliLp_1642527039_s1_clean_y5_h8
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x10`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t10`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t10 : LpTreeL2Plus :=
-  .bisect 1 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t6 nliLp_1642527039_s1_clean_y5_t9
+noncomputable def nliLp1642527039S1CleanY5T10 : LpTreeL2Plus :=
+  .bisect 1 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T6 nliLp1642527039S1CleanY5T9
 private theorem nliLp_1642527039_s1_clean_y5_h10 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x10 nliLp_1642527039_s1_clean_y5_t10 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X10 nliLp1642527039S1CleanY5T10 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x6 nliLp_1642527039_s1_clean_y5_x9 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h6 nliLp_1642527039_s1_clean_y5_h9
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X6 nliLp1642527039S1CleanY5X9 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h6 nliLp_1642527039_s1_clean_y5_h9
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x11`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x11 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X11 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t11`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t11 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T11 : LpTreeL2Plus :=
   .bisect 0 ⟨(239 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .dualChol 0 [⟨(6749505023469 : Int), 499999999999⟩, ⟨(13499010046939 : Int), 999999999999⟩, ⟨(95040030441 : Int), 15624999999⟩, ⟨(452388787881 : Int), 24999999999⟩] (vec6Nat 88843006 22920023 108134327 39496755 43205920 21061392)) (
@@ -207,12 +207,12 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t11 : LpTreeL2Plus :=
     .bisect 2 ⟨(213 : Int), 99⟩ (
      .k2t 0 [⟨(3403942564707 : Int), 249999999999⟩, ⟨(13615770258829 : Int), 999999999999⟩, ⟨(6935389682577 : Int), 999999999999⟩, ⟨(8981630829549 : Int), 499999999999⟩]) (
      .k2t 0 [⟨(14622068899371 : Int), 999999999999⟩, ⟨(3655517224843 : Int), 249999999999⟩, ⟨(4365973285137 : Int), 499999999999⟩, ⟨(18744676761413 : Int), 999999999999⟩])))
-private theorem nliLp_1642527039_s1_clean_y5_h11 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x11 nliLp_1642527039_s1_clean_y5_t11 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h11 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X11 nliLp1642527039S1CleanY5T11 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x12`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x12 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X12 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t12`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t12 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T12 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 4 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(2923569137977 : Int), 199999999999⟩, ⟨(7308922844943 : Int), 499999999999⟩, ⟨(7720758005771 : Int), 999999999999⟩, ⟨(958843992841 : Int), 49999999999⟩]) (
@@ -220,23 +220,23 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t12 : LpTreeL2Plus :=
    .bisect 4 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(7784750522299 : Int), 499999999999⟩, ⟨(15569501044599 : Int), 999999999999⟩, ⟨(9517179275253 : Int), 999999999999⟩, ⟨(19855528806813 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(16441958214797 : Int), 999999999999⟩, ⟨(8220979107399 : Int), 499999999999⟩, ⟨(342003992327 : Int), 31249999999⟩, ⟨(20515897435117 : Int), 999999999999⟩]))
-private theorem nliLp_1642527039_s1_clean_y5_h12 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x12 nliLp_1642527039_s1_clean_y5_t12 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h12 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X12 nliLp1642527039S1CleanY5T12 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x13`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x13 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X13 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t13`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t13 : LpTreeL2Plus :=
-  .bisect 5 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t11 nliLp_1642527039_s1_clean_y5_t12
+noncomputable def nliLp1642527039S1CleanY5T13 : LpTreeL2Plus :=
+  .bisect 5 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T11 nliLp1642527039S1CleanY5T12
 private theorem nliLp_1642527039_s1_clean_y5_h13 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x13 nliLp_1642527039_s1_clean_y5_t13 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X13 nliLp1642527039S1CleanY5T13 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x11 nliLp_1642527039_s1_clean_y5_x12 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h11 nliLp_1642527039_s1_clean_y5_h12
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X11 nliLp1642527039S1CleanY5X12 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h11 nliLp_1642527039_s1_clean_y5_h12
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x14`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x14 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X14 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t14`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t14 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T14 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .bisect 0 ⟨(239 : Int), 99⟩ (
@@ -248,23 +248,23 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t14 : LpTreeL2Plus :=
      .k2t 0 [⟨(800816803649 : Int), 49999999999⟩, ⟨(16016336072981 : Int), 999999999999⟩, ⟨(5310544179849 : Int), 499999999999⟩, ⟨(10002981111409 : Int), 499999999999⟩]) (
      .k2t 0 [⟨(398921806607 : Int), 24999999999⟩, ⟨(15956872264281 : Int), 999999999999⟩, ⟨(1928994846717 : Int), 199999999999⟩, ⟨(318772217727 : Int), 15624999999⟩])) (
     .k2t 0 [⟨(4398536199711 : Int), 249999999999⟩, ⟨(3518828959769 : Int), 199999999999⟩, ⟨(5719612684859 : Int), 499999999999⟩, ⟨(22096424718633 : Int), 999999999999⟩]))
-private theorem nliLp_1642527039_s1_clean_y5_h14 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x14 nliLp_1642527039_s1_clean_y5_t14 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h14 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X14 nliLp1642527039S1CleanY5T14 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x15`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x15 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X15 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t15`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t15 : LpTreeL2Plus :=
-  .bisect 4 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t13 nliLp_1642527039_s1_clean_y5_t14
+noncomputable def nliLp1642527039S1CleanY5T15 : LpTreeL2Plus :=
+  .bisect 4 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T13 nliLp1642527039S1CleanY5T14
 private theorem nliLp_1642527039_s1_clean_y5_h15 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x15 nliLp_1642527039_s1_clean_y5_t15 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X15 nliLp1642527039S1CleanY5T15 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x13 nliLp_1642527039_s1_clean_y5_x14 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h13 nliLp_1642527039_s1_clean_y5_h14
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X13 nliLp1642527039S1CleanY5X14 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h13 nliLp_1642527039_s1_clean_y5_h14
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x16`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x16 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X16 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t16`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t16 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T16 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .bisect 0 ⟨(239 : Int), 99⟩ (
@@ -276,12 +276,12 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t16 : LpTreeL2Plus :=
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .dualChol 0 [⟨(2106113033133 : Int), 124999999999⟩, ⟨(3369780853013 : Int), 199999999999⟩, ⟨(10365704372989 : Int), 999999999999⟩, ⟨(85820587061 : Int), 3999999999⟩] (vec6Nat 63487328 28176300 132246520 47858129 56351836 25573192)) (
     .dualChol 0 [⟨(4391370901971 : Int), 249999999999⟩, ⟨(3513096721577 : Int), 199999999999⟩, ⟨(11268747627193 : Int), 999999999999⟩, ⟨(276729717999 : Int), 12499999999⟩] (vec6Nat 67946944 30500223 133787025 51828555 59147792 26945894)))
-private theorem nliLp_1642527039_s1_clean_y5_h16 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x16 nliLp_1642527039_s1_clean_y5_t16 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h16 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X16 nliLp1642527039S1CleanY5T16 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x17`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x17 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X17 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t17`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t17 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T17 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .bisect 0 ⟨(239 : Int), 99⟩ (
@@ -291,34 +291,34 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t17 : LpTreeL2Plus :=
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .dualChol 0 [⟨(17610094623753 : Int), 999999999999⟩, ⟨(8805047311877 : Int), 499999999999⟩, ⟨(2248360777479 : Int), 199999999999⟩, ⟨(4444559418761 : Int), 199999999999⟩] (vec6Nat 73474321 28764505 136182991 56603025 48949149 25040319)) (
     .k2t 0 [⟨(19184312965589 : Int), 999999999999⟩, ⟨(1918431296559 : Int), 99999999999⟩, ⟨(1333239632649 : Int), 99999999999⟩, ⟨(4725771624261 : Int), 199999999999⟩]))
-private theorem nliLp_1642527039_s1_clean_y5_h17 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x17 nliLp_1642527039_s1_clean_y5_t17 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h17 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X17 nliLp1642527039S1CleanY5T17 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x18`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x18 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X18 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t18`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t18 : LpTreeL2Plus :=
-  .bisect 4 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t16 nliLp_1642527039_s1_clean_y5_t17
+noncomputable def nliLp1642527039S1CleanY5T18 : LpTreeL2Plus :=
+  .bisect 4 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T16 nliLp1642527039S1CleanY5T17
 private theorem nliLp_1642527039_s1_clean_y5_h18 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x18 nliLp_1642527039_s1_clean_y5_t18 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X18 nliLp1642527039S1CleanY5T18 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x16 nliLp_1642527039_s1_clean_y5_x17 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h16 nliLp_1642527039_s1_clean_y5_h17
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X16 nliLp1642527039S1CleanY5X17 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h16 nliLp_1642527039_s1_clean_y5_h17
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x19`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x19 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X19 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t19`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t19 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t15 nliLp_1642527039_s1_clean_y5_t18
+noncomputable def nliLp1642527039S1CleanY5T19 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T15 nliLp1642527039S1CleanY5T18
 private theorem nliLp_1642527039_s1_clean_y5_h19 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x19 nliLp_1642527039_s1_clean_y5_t19 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X19 nliLp1642527039S1CleanY5T19 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x15 nliLp_1642527039_s1_clean_y5_x18 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h15 nliLp_1642527039_s1_clean_y5_h18
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X15 nliLp1642527039S1CleanY5X18 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h15 nliLp_1642527039_s1_clean_y5_h18
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x20`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x20 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X20 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t20`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t20 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T20 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 4 ⟨(213 : Int), 99⟩ (
@@ -330,12 +330,12 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t20 : LpTreeL2Plus :=
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .dualChol 0 [⟨(2098806777131 : Int), 124999999999⟩, ⟨(16790454217049 : Int), 999999999999⟩, ⟨(1033652549211 : Int), 99999999999⟩, ⟨(5344360031733 : Int), 249999999999⟩] (vec6Nat 55283356 22968418 125546285 36765334 51051746 20454466)) (
     .dualChol 0 [⟨(552405510519 : Int), 31249999999⟩, ⟨(17676976336609 : Int), 999999999999⟩, ⟨(5704658887933 : Int), 499999999999⟩, ⟨(11121807999369 : Int), 499999999999⟩] (vec6Nat 59712033 24982187 129862699 40235714 54226378 22127829)))
-private theorem nliLp_1642527039_s1_clean_y5_h20 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x20 nliLp_1642527039_s1_clean_y5_t20 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h20 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X20 nliLp1642527039S1CleanY5T20 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x21`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x21 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X21 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t21`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t21 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T21 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .dualChol 0 [⟨(1677481605217 : Int), 99999999999⟩, ⟨(16774816052171 : Int), 999999999999⟩, ⟨(10381362391957 : Int), 999999999999⟩, ⟨(21331109255151 : Int), 999999999999⟩] (vec6Nat 58769493 21470051 106147861 39588097 42623895 18330865)) (
@@ -343,23 +343,23 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t21 : LpTreeL2Plus :=
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .dualChol 0 [⟨(1765133070537 : Int), 99999999999⟩, ⟨(17651330705371 : Int), 999999999999⟩, ⟨(2282503018283 : Int), 199999999999⟩, ⟨(5550300952589 : Int), 249999999999⟩] (vec6Nat 67681048 28699069 141670140 52255115 55816557 25126540)) (
     .k2t 0 [⟨(19271028836923 : Int), 999999999999⟩, ⟨(4817757209231 : Int), 249999999999⟩, ⟨(2700633226743 : Int), 199999999999⟩, ⟨(23672972125029 : Int), 999999999999⟩]))
-private theorem nliLp_1642527039_s1_clean_y5_h21 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x21 nliLp_1642527039_s1_clean_y5_t21 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h21 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X21 nliLp1642527039S1CleanY5T21 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x22`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x22 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X22 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t22`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t22 : LpTreeL2Plus :=
-  .bisect 4 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t20 nliLp_1642527039_s1_clean_y5_t21
+noncomputable def nliLp1642527039S1CleanY5T22 : LpTreeL2Plus :=
+  .bisect 4 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T20 nliLp1642527039S1CleanY5T21
 private theorem nliLp_1642527039_s1_clean_y5_h22 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x22 nliLp_1642527039_s1_clean_y5_t22 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X22 nliLp1642527039S1CleanY5T22 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x20 nliLp_1642527039_s1_clean_y5_x21 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h20 nliLp_1642527039_s1_clean_y5_h21
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X20 nliLp1642527039S1CleanY5X21 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h20 nliLp_1642527039_s1_clean_y5_h21
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x23`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x23 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X23 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t23`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t23 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T23 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .bisect 4 ⟨(213 : Int), 99⟩ (
@@ -369,12 +369,12 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t23 : LpTreeL2Plus :=
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .dualChol 0 [⟨(17471295429561 : Int), 999999999999⟩, ⟨(8735647714781 : Int), 499999999999⟩, ⟨(10723095119921 : Int), 999999999999⟩, ⟨(11129999539793 : Int), 499999999999⟩] (vec6Nat 69325199 26915765 128268729 44645282 48113824 19480653)) (
     .dualChol 0 [⟨(19157473378361 : Int), 999999999999⟩, ⟨(9578736689181 : Int), 499999999999⟩, ⟨(13087204650311 : Int), 999999999999⟩, ⟨(5930549336519 : Int), 249999999999⟩] (vec6Nat 70445508 30602523 139415248 49282532 61676991 25560948)))
-private theorem nliLp_1642527039_s1_clean_y5_h23 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x23 nliLp_1642527039_s1_clean_y5_t23 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h23 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X23 nliLp1642527039S1CleanY5T23 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x24`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x24 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X24 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t24`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t24 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S1CleanY5T24 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .dualChol 0 [⟨(18453816070239 : Int), 999999999999⟩, ⟨(115336350439 : Int), 6249999999⟩, ⟨(12316474822733 : Int), 999999999999⟩, ⟨(4601700133861 : Int), 199999999999⟩] (vec6Nat 72573029 31666809 147595890 57424726 58912776 27297889)) (
@@ -382,71 +382,71 @@ noncomputable def nliLp_1642527039_s1_clean_y5_t24 : LpTreeL2Plus :=
    .bisect 5 ⟨(113 : Int), 49⟩ (
     .dualChol 0 [⟨(19177470330491 : Int), 999999999999⟩, ⟨(4794367582623 : Int), 249999999999⟩, ⟨(6551400991637 : Int), 499999999999⟩, ⟨(11872945261611 : Int), 499999999999⟩] (vec6Nat 77921816 35404424 153573014 63345139 62377221 29442712)) (
     .k2t 0 [⟨(10416593660051 : Int), 499999999999⟩, ⟨(20833187320103 : Int), 999999999999⟩, ⟨(3768441327409 : Int), 249999999999⟩, ⟨(25314521271771 : Int), 999999999999⟩]))
-private theorem nliLp_1642527039_s1_clean_y5_h24 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) [] nliLp_1642527039_s1_clean_y5_x24 nliLp_1642527039_s1_clean_y5_t24 = true := by decide +kernel
+private theorem nliLp_1642527039_s1_clean_y5_h24 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) [] nliLp1642527039S1CleanY5X24 nliLp1642527039S1CleanY5T24 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x25`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x25 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X25 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t25`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t25 : LpTreeL2Plus :=
-  .bisect 4 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t23 nliLp_1642527039_s1_clean_y5_t24
+noncomputable def nliLp1642527039S1CleanY5T25 : LpTreeL2Plus :=
+  .bisect 4 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T23 nliLp1642527039S1CleanY5T24
 private theorem nliLp_1642527039_s1_clean_y5_h25 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x25 nliLp_1642527039_s1_clean_y5_t25 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X25 nliLp1642527039S1CleanY5T25 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x23 nliLp_1642527039_s1_clean_y5_x24 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h23 nliLp_1642527039_s1_clean_y5_h24
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X23 nliLp1642527039S1CleanY5X24 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h23 nliLp_1642527039_s1_clean_y5_h24
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x26`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x26 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X26 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t26`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t26 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t22 nliLp_1642527039_s1_clean_y5_t25
+noncomputable def nliLp1642527039S1CleanY5T26 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T22 nliLp1642527039S1CleanY5T25
 private theorem nliLp_1642527039_s1_clean_y5_h26 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x26 nliLp_1642527039_s1_clean_y5_t26 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X26 nliLp1642527039S1CleanY5T26 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x22 nliLp_1642527039_s1_clean_y5_x25 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h22 nliLp_1642527039_s1_clean_y5_h25
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X22 nliLp1642527039S1CleanY5X25 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h22 nliLp_1642527039_s1_clean_y5_h25
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s1_clean_y5_x27`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_x27 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def nliLp1642527039S1CleanY5X27 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s1_clean_y5_t27`. -/
-noncomputable def nliLp_1642527039_s1_clean_y5_t27 : LpTreeL2Plus :=
-  .bisect 1 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t19 nliLp_1642527039_s1_clean_y5_t26
+noncomputable def nliLp1642527039S1CleanY5T27 : LpTreeL2Plus :=
+  .bisect 1 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T19 nliLp1642527039S1CleanY5T26
 private theorem nliLp_1642527039_s1_clean_y5_h27 : checkLpTreeAnalytic
-    nliLp_1642527039_s1_clean_y5_dags (nliLp_1642527039_s1_clean_y5_guard) []
-    nliLp_1642527039_s1_clean_y5_x27 nliLp_1642527039_s1_clean_y5_t27 = true :=
+    nliLp1642527039S1CleanY5Dags (nliLp1642527039S1CleanY5Guard) []
+    nliLp1642527039S1CleanY5X27 nliLp1642527039S1CleanY5T27 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x19 nliLp_1642527039_s1_clean_y5_x26 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h19 nliLp_1642527039_s1_clean_y5_h26
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X19 nliLp1642527039S1CleanY5X26 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h19 nliLp_1642527039_s1_clean_y5_h26
 /-- Six-coordinate rational domain for upstream entry `box_nliLp_1642527039_s1_clean_y5`. -/
-noncomputable def box_nliLp_1642527039_s1_clean_y5 : CBox6 :=
+noncomputable def boxNliLp1642527039S1CleanY5 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 :
     Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩
     ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `tree_nliLp_1642527039_s1_clean_y5`. -/
-noncomputable def tree_nliLp_1642527039_s1_clean_y5 : LpTreeL2Plus :=
-  .bisect 0 ⟨(113 : Int), 49⟩ nliLp_1642527039_s1_clean_y5_t10 nliLp_1642527039_s1_clean_y5_t27
-theorem cert_nliLp_1642527039_s1_clean_y5 : checkLpTreeAnalytic nliLp_1642527039_s1_clean_y5_dags
-    (nliLp_1642527039_s1_clean_y5_guard) [] box_nliLp_1642527039_s1_clean_y5
-    tree_nliLp_1642527039_s1_clean_y5 = true :=
+noncomputable def treeNliLp1642527039S1CleanY5 : LpTreeL2Plus :=
+  .bisect 0 ⟨(113 : Int), 49⟩ nliLp1642527039S1CleanY5T10 nliLp1642527039S1CleanY5T27
+theorem cert_nliLp_1642527039_s1_clean_y5 : checkLpTreeAnalytic nliLp1642527039S1CleanY5Dags
+    (nliLp1642527039S1CleanY5Guard) [] boxNliLp1642527039S1CleanY5
+    treeNliLp1642527039S1CleanY5 = true :=
 
-  checkLpTreeAnalytic_bisect_eq nliLp_1642527039_s1_clean_y5_x10 nliLp_1642527039_s1_clean_y5_x27 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h10 nliLp_1642527039_s1_clean_y5_h27
+  checkLpTreeAnalytic_bisect_eq nliLp1642527039S1CleanY5X10 nliLp1642527039S1CleanY5X27 (by decide +kernel) nliLp_1642527039_s1_clean_y5_h10 nliLp_1642527039_s1_clean_y5_h27
 
 /-! ### Consolidated member: `Cert_nliLp_1642527039_s3_dirty_y2` -/
 
 /-- Ordered arithmetic nodes for the first expression evaluated by this interval certificate. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_dag0 : ExtAnalyticSpec := ExtAnalyticSpec.dirtyDeriv 1 false ⟨(0 : Int), 0⟩
+noncomputable def nliLp1642527039S3DirtyY2Dag0 : ExtAnalyticSpec := ExtAnalyticSpec.dirtyDeriv 1 false ⟨(0 : Int), 0⟩
 /-- Ordered formulas for the extended analytic evaluator for upstream entry
 `nliLp_1642527039_s3_dirty_y2_dags`. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_dags : List ExtAnalyticSpec := [nliLp_1642527039_s3_dirty_y2_dag0]
+noncomputable def nliLp1642527039S3DirtyY2Dags : List ExtAnalyticSpec := [nliLp1642527039S3DirtyY2Dag0]
 /-- Optional domain guard for the interval proof for upstream entry
 `nliLp_1642527039_s3_dirty_y2_guard`. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_guard : Option LpGuard := none
+noncomputable def nliLp1642527039S3DirtyY2Guard : Option LpGuard := none
 
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s3_dirty_y2_x0`. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp1642527039S3DirtyY2X0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s3_dirty_y2_t0`. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_t0 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S3DirtyY2T0 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 3 ⟨(2914213562373 : Int), 999999999999⟩ (
@@ -462,12 +462,12 @@ noncomputable def nliLp_1642527039_s3_dirty_y2_t0 : LpTreeL2Plus :=
      .k2t 0 [⟨(12511227891103 : Int), 999999999999⟩, ⟨(390975871597 : Int), 31249999999⟩, ⟨(5814218011251 : Int), 499999999999⟩, ⟨(13335708543487 : Int), 999999999999⟩]) (
      .k2t 1 [⟨(12190542643949 : Int), 999999999999⟩, ⟨(243810852879 : Int), 19999999999⟩, ⟨(2237512602413 : Int), 199999999999⟩, ⟨(13117053547157 : Int), 999999999999⟩])) (
     .k2t 1 [⟨(13001597276599 : Int), 999999999999⟩, ⟨(65007986383 : Int), 4999999999⟩, ⟨(11944858172107 : Int), 999999999999⟩, ⟨(6989338787289 : Int), 499999999999⟩]))
-private theorem nliLp_1642527039_s3_dirty_y2_h0 : checkLpTreeExt nliLp_1642527039_s3_dirty_y2_dags (nliLp_1642527039_s3_dirty_y2_guard) [] nliLp_1642527039_s3_dirty_y2_x0 nliLp_1642527039_s3_dirty_y2_t0 = true := by decide +kernel
+private theorem nliLp_1642527039_s3_dirty_y2_h0 : checkLpTreeExt nliLp1642527039S3DirtyY2Dags (nliLp1642527039S3DirtyY2Guard) [] nliLp1642527039S3DirtyY2X0 nliLp1642527039S3DirtyY2T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s3_dirty_y2_x1`. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp1642527039S3DirtyY2X1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s3_dirty_y2_t1`. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_t1 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S3DirtyY2T1 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .quad 1 [⟨(2588492692557 : Int), 199999999999⟩, ⟨(6471231731393 : Int), 499999999999⟩, ⟨(11898951552171 : Int), 999999999999⟩, ⟨(1738487457399 : Int), 124999999999⟩]) (
@@ -475,23 +475,23 @@ noncomputable def nliLp_1642527039_s3_dirty_y2_t1 : LpTreeL2Plus :=
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .k2t 1 [⟨(541906809879 : Int), 39999999999⟩, ⟨(211682347609 : Int), 15624999999⟩, ⟨(12612581910413 : Int), 999999999999⟩, ⟨(7211128826243 : Int), 499999999999⟩]) (
     .k2t 1 [⟨(13995215700249 : Int), 999999999999⟩, ⟨(55980862801 : Int), 3999999999⟩, ⟨(51468537229 : Int), 3906249999⟩, ⟨(14769109125707 : Int), 999999999999⟩]))
-private theorem nliLp_1642527039_s3_dirty_y2_h1 : checkLpTreeExt nliLp_1642527039_s3_dirty_y2_dags (nliLp_1642527039_s3_dirty_y2_guard) [] nliLp_1642527039_s3_dirty_y2_x1 nliLp_1642527039_s3_dirty_y2_t1 = true := by decide +kernel
+private theorem nliLp_1642527039_s3_dirty_y2_h1 : checkLpTreeExt nliLp1642527039S3DirtyY2Dags (nliLp1642527039S3DirtyY2Guard) [] nliLp1642527039S3DirtyY2X1 nliLp1642527039S3DirtyY2T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s3_dirty_y2_x2`. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp1642527039S3DirtyY2X2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s3_dirty_y2_t2`. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_t2 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ nliLp_1642527039_s3_dirty_y2_t0 nliLp_1642527039_s3_dirty_y2_t1
-private theorem nliLp_1642527039_s3_dirty_y2_h2 : checkLpTreeExt nliLp_1642527039_s3_dirty_y2_dags
-    (nliLp_1642527039_s3_dirty_y2_guard) [] nliLp_1642527039_s3_dirty_y2_x2
-    nliLp_1642527039_s3_dirty_y2_t2 = true :=
+noncomputable def nliLp1642527039S3DirtyY2T2 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ nliLp1642527039S3DirtyY2T0 nliLp1642527039S3DirtyY2T1
+private theorem nliLp_1642527039_s3_dirty_y2_h2 : checkLpTreeExt nliLp1642527039S3DirtyY2Dags
+    (nliLp1642527039S3DirtyY2Guard) [] nliLp1642527039S3DirtyY2X2
+    nliLp1642527039S3DirtyY2T2 = true :=
 
-  checkLpTreeExt_bisect_eq nliLp_1642527039_s3_dirty_y2_x0 nliLp_1642527039_s3_dirty_y2_x1 (by decide +kernel) nliLp_1642527039_s3_dirty_y2_h0 nliLp_1642527039_s3_dirty_y2_h1
+  checkLpTreeExt_bisect_eq nliLp1642527039S3DirtyY2X0 nliLp1642527039S3DirtyY2X1 (by decide +kernel) nliLp_1642527039_s3_dirty_y2_h0 nliLp_1642527039_s3_dirty_y2_h1
 /-- Six-coordinate rational domain for upstream entry `nliLp_1642527039_s3_dirty_y2_x3`. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+noncomputable def nliLp1642527039S3DirtyY2X3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `nliLp_1642527039_s3_dirty_y2_t3`. -/
-noncomputable def nliLp_1642527039_s3_dirty_y2_t3 : LpTreeL2Plus :=
+noncomputable def nliLp1642527039S3DirtyY2T3 : LpTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ (
    .bisect 1 ⟨(239 : Int), 99⟩ (
     .bisect 2 ⟨(213 : Int), 99⟩ (
@@ -507,45 +507,45 @@ noncomputable def nliLp_1642527039_s3_dirty_y2_t3 : LpTreeL2Plus :=
     .bisect 2 ⟨(239 : Int), 99⟩ (
      .k2t 0 [⟨(2898371430939 : Int), 199999999999⟩, ⟨(1811482144337 : Int), 124999999999⟩, ⟨(3439854130257 : Int), 249999999999⟩, ⟨(15189019210767 : Int), 999999999999⟩]) (
      .k2t 0 [⟨(2979734952763 : Int), 199999999999⟩, ⟨(1862334345477 : Int), 124999999999⟩, ⟨(7126168993903 : Int), 499999999999⟩, ⟨(193976432733 : Int), 12499999999⟩])))
-private theorem nliLp_1642527039_s3_dirty_y2_h3 : checkLpTreeExt nliLp_1642527039_s3_dirty_y2_dags (nliLp_1642527039_s3_dirty_y2_guard) [] nliLp_1642527039_s3_dirty_y2_x3 nliLp_1642527039_s3_dirty_y2_t3 = true := by decide +kernel
+private theorem nliLp_1642527039_s3_dirty_y2_h3 : checkLpTreeExt nliLp1642527039S3DirtyY2Dags (nliLp1642527039S3DirtyY2Guard) [] nliLp1642527039S3DirtyY2X3 nliLp1642527039S3DirtyY2T3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `box_nliLp_1642527039_s3_dirty_y2`. -/
-noncomputable def box_nliLp_1642527039_s3_dirty_y2 : CBox6 :=
+noncomputable def boxNliLp1642527039S3DirtyY2 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 :
     Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩
     ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `tree_nliLp_1642527039_s3_dirty_y2`. -/
-noncomputable def tree_nliLp_1642527039_s3_dirty_y2 : LpTreeL2Plus :=
-  .bisect 1 ⟨(113 : Int), 49⟩ nliLp_1642527039_s3_dirty_y2_t2 nliLp_1642527039_s3_dirty_y2_t3
-theorem cert_nliLp_1642527039_s3_dirty_y2 : checkLpTreeExt nliLp_1642527039_s3_dirty_y2_dags
-    (nliLp_1642527039_s3_dirty_y2_guard) [] box_nliLp_1642527039_s3_dirty_y2
-    tree_nliLp_1642527039_s3_dirty_y2 = true :=
+noncomputable def treeNliLp1642527039S3DirtyY2 : LpTreeL2Plus :=
+  .bisect 1 ⟨(113 : Int), 49⟩ nliLp1642527039S3DirtyY2T2 nliLp1642527039S3DirtyY2T3
+theorem cert_nliLp_1642527039_s3_dirty_y2 : checkLpTreeExt nliLp1642527039S3DirtyY2Dags
+    (nliLp1642527039S3DirtyY2Guard) [] boxNliLp1642527039S3DirtyY2
+    treeNliLp1642527039S3DirtyY2 = true :=
 
-  checkLpTreeExt_bisect_eq nliLp_1642527039_s3_dirty_y2_x2 nliLp_1642527039_s3_dirty_y2_x3 (by decide +kernel) nliLp_1642527039_s3_dirty_y2_h2 nliLp_1642527039_s3_dirty_y2_h3
+  checkLpTreeExt_bisect_eq nliLp1642527039S3DirtyY2X2 nliLp1642527039S3DirtyY2X3 (by decide +kernel) nliLp_1642527039_s3_dirty_y2_h2 nliLp_1642527039_s3_dirty_y2_h3
 
 /-! ### Consolidated member: `Cert_nliLp_1642527039_s4_euler_1d` -/
 
 /-- Target expression for the linear-programming inequality checker for upstream entry
 `nliLp_1642527039_s4_euler_1d_dag0`. -/
-noncomputable def nliLp_1642527039_s4_euler_1d_dag0 : LpAnalyticSpec := LpAnalyticSpec.eulerTaum0 ⟨(-976973013727501 : Int), 7999999999999999⟩ (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(583 : Int), 7999⟩ ⟨(-53 : Int), 999⟩ ⟨(-53 : Int), 999⟩)
+noncomputable def nliLp1642527039S4Euler1dDag0 : LpAnalyticSpec := LpAnalyticSpec.eulerTaum0 ⟨(-976973013727501 : Int), 7999999999999999⟩ (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(583 : Int), 7999⟩ ⟨(-53 : Int), 999⟩ ⟨(-53 : Int), 999⟩)
 /-- Ordered target expressions for the linear-programming inequality checker for upstream entry
 `nliLp_1642527039_s4_euler_1d_dags`. -/
-noncomputable def nliLp_1642527039_s4_euler_1d_dags : List LpAnalyticSpec := [nliLp_1642527039_s4_euler_1d_dag0]
+noncomputable def nliLp1642527039S4Euler1dDags : List LpAnalyticSpec := [nliLp1642527039S4Euler1dDag0]
 /-- Optional domain guard for the interval proof for upstream entry
 `nliLp_1642527039_s4_euler_1d_guard`. -/
-noncomputable def nliLp_1642527039_s4_euler_1d_guard : Option LpGuard := none
+noncomputable def nliLp1642527039S4Euler1dGuard : Option LpGuard := none
 
 /-- Six-coordinate rational domain for upstream entry `box_nliLp_1642527039_s4_euler_1d`. -/
-noncomputable def box_nliLp_1642527039_s4_euler_1d : CBox6 :=
+noncomputable def boxNliLp1642527039S4Euler1d : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 :
     Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(2 :
     Int), 0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `tree_nliLp_1642527039_s4_euler_1d`. -/
-noncomputable def tree_nliLp_1642527039_s4_euler_1d : LpTreeL2Plus :=
+noncomputable def treeNliLp1642527039S4Euler1d : LpTreeL2Plus :=
   .concaveSplit 3 20 [⟨(10915446377481 : Int), 999999999999⟩, ⟨(5457723188741 : Int), 499999999999⟩, ⟨(10389419729091 : Int), 999999999999⟩, ⟨(5708631555201 : Int), 499999999999⟩] (
    .k2t 20 [⟨(2262741699797 : Int), 199999999999⟩, ⟨(5656854249493 : Int), 499999999999⟩, ⟨(2262741699797 : Int), 199999999999⟩, ⟨(5656854249493 : Int), 499999999999⟩]) (
    .k2t 20 [⟨(10392304845413 : Int), 999999999999⟩, ⟨(5196152422707 : Int), 499999999999⟩, ⟨(10392304845413 : Int), 999999999999⟩, ⟨(5196152422707 : Int), 499999999999⟩])
-theorem cert_nliLp_1642527039_s4_euler_1d : checkLpTreeAnalytic nliLp_1642527039_s4_euler_1d_dags (nliLp_1642527039_s4_euler_1d_guard) [] box_nliLp_1642527039_s4_euler_1d tree_nliLp_1642527039_s4_euler_1d = true := by decide +kernel
+theorem cert_nliLp_1642527039_s4_euler_1d : checkLpTreeAnalytic nliLp1642527039S4Euler1dDags (nliLp1642527039S4Euler1dGuard) [] boxNliLp1642527039S4Euler1d treeNliLp1642527039S4Euler1d = true := by decide +kernel
 
 end Kepler.Nli.LpCompact.W1

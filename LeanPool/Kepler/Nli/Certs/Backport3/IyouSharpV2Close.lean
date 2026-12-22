@@ -41,12 +41,12 @@ private theorem mul_self_le_of_le {y b : ℝ} (hy : 0 ≤ y) (h : y ≤ b) : y *
 private theorem sqrt8_eq_two_sqrt2 : Real.sqrt 8 = 2 * Real.sqrt 2 := by
   rw [show (8 : ℝ) = 2 ^ 2 * 2 by norm_num, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
 
-private theorem c1_iyou_eq : c1_iyou = 2 * mm1 / Real.pi := by unfold c1_iyou mm1 tau0; ring
+private theorem c1_iyou_eq : c1Iyou = 2 * mm1 / Real.pi := by unfold c1Iyou mm1 tau0; ring
 
-private theorem c2_iyou_eq : c2_iyou = 8 * mm2 / Real.pi := by
-  unfold c2_iyou mm2 tau0; rw [sqrt8_eq_two_sqrt2]; simp only [div_eq_mul_inv, mul_inv]; ring
+private theorem c2_iyou_eq : c2Iyou = 8 * mm2 / Real.pi := by
+  unfold c2Iyou mm2 tau0; rw [sqrt8_eq_two_sqrt2]; simp only [div_eq_mul_inv, mul_inv]; ring
 
-private theorem c2_iyou_pos : (0 : ℝ) < c2_iyou := by
+private theorem c2_iyou_pos : (0 : ℝ) < c2Iyou := by
   have hpi1 := Real.pi_gt_d6; have hpi2 := Real.pi_lt_d6
   have hsol1 := Kepler.Nli.Engines.OxCompact.sol0_bounds_real.1
   have hsol2 := Kepler.Nli.Engines.OxCompact.sol0_bounds_real.2
@@ -166,7 +166,7 @@ private theorem dihY_slice_axis {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
 
 private theorem gamma4_slice_eq {y1 y4 : ℝ}
     (h1 : 2 * hplus ≤ y1) (h1' : y1 ≤ Real.sqrt 8) (h4 : (2 : ℝ) ≤ y4) (h4' : y4 ≤ 2 * hminus) :
-    gamma4fgcy y1 2 2 y4 2 2 lmfun = target_hSlice ![y1, 2, 2, y4, 2, 2] := by
+    gamma4fgcy y1 2 2 y4 2 2 lmfun = targetHSlice ![y1, 2, 2, y4, 2, 2] := by
   have hy1lo := iys_y1_ge y1 h1; have hy4hi := iys_y4_le_2464 h4'
   have hx1_le8 : y1 * y1 ≤ 8 := by have := mul_self_le_mul_self (by linarith) h1'; rwa
     [Real.mul_self_sqrt (by norm_num)] at this
@@ -209,7 +209,7 @@ private theorem gamma4_slice_eq {y1 y4 : ℝ}
   have h2sq : (2 : ℝ) * 2 = 4 := by norm_num
   have hsq_delX : Real.sqrt (deltaX x1 4 4 x4 4 4) = y1 * y4 * sq :=
     sqrt_sq_mul (by positivity) (by unfold deltaX; ring)
-  unfold gamma4fgcy vol4f volY volXf solY target_hSlice
+  unfold gamma4fgcy vol4f volY volXf solY targetHSlice
   dsimp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   rw [h2sq, hsq_delX, lmfun_eq_zero_of_ge h1, lmfun_eq_lin_of_le h4', lmfun_one_eq,
       show dihY 2 y1 2 2 y4 2 = dihY 2 2 y1 2 2 y4 from dihY_eq_of_poly (by unfold deltaX; ring) (by
@@ -227,9 +227,9 @@ private theorem slot_hL1 :
   have hy1lo := iys_y1_ge y1 h1
   rw [gamma4_slice_eq h1 (le_trans h1' iys_sqrt8_ge_280) h4 (by linarith
     [nb17_two_hminus_bounds.1])]
-  refine checkIyouTree_sound .hSlice box_hL1 tree_hL1 cert_hL1 ![y1, 2, 2, y4, 2, 2] (box_mem_mk6 ?_
+  refine checkIyouTree_sound .hSlice boxHL1 treeHL1 cert_hL1 ![y1, 2, 2, y4, 2, 2] (box_mem_mk6 ?_
     ?_ ?_ ?_ ?_ ?_) <;>
-    (simp only [box_hL1, vec6, qrToQ]; constructor <;> norm_num <;> linarith)
+    (simp only [boxHL1, vec6, qrToQ]; constructor <;> norm_num <;> linarith)
 
 private theorem slot_hL23 :
     ∀ y1 y4 : ℝ, 2 * hplus ≤ y1 → y1 ≤ Real.sqrt 8 → (2.05 : ℝ) ≤ y4 → y4 ≤ 2 * hminus →
@@ -237,9 +237,9 @@ private theorem slot_hL23 :
   have hy1lo := iys_y1_ge y1 h1; have hy1hi := le_trans h1' sqrt8_le_hi; have hy4hi := le_trans h4'
     two_hminus_le_hi
   rw [gamma4_slice_eq h1 h1' (by linarith) h4']
-  refine checkIyouTree_sound .hSlice box_hL23 tree_hL23 cert_hL23 ![y1, 2, 2, y4, 2, 2] (box_mem_mk6
+  refine checkIyouTree_sound .hSlice boxHL23 treeHL23 cert_hL23 ![y1, 2, 2, y4, 2, 2] (box_mem_mk6
     ?_ ?_ ?_ ?_ ?_ ?_) <;>
-    (simp only [box_hL23, vec6, qrToQ]; constructor <;> norm_num <;> linarith)
+    (simp only [boxHL23, vec6, qrToQ]; constructor <;> norm_num <;> linarith)
 
 /-! ## 3. Corner-Zone Derivative Slots (`hS1` and `hS4`) -/
 
@@ -257,12 +257,12 @@ private theorem slot_hS1 :
   have hm16x1 : 0 < 16 - x1 := by linarith
   have hsqR : 0 < sq := Real.sqrt_pos.mpr hsq_pos
   have hden_pos : 0 < (16 - x1) * sq := mul_pos hm16x1 hsqR
-  have hpos : 0 < target_hS1 ![y1, 2, 2, y4, 2, 2] := by
-    refine checkIyouTree_sound .hS1 box_hS1 tree_hS1 cert_hS1 ![y1, 2, 2, y4, 2, 2] (box_mem_mk6 ?_
+  have hpos : 0 < targetHS1 ![y1, 2, 2, y4, 2, 2] := by
+    refine checkIyouTree_sound .hS1 boxHS1 treeHS1 cert_hS1 ![y1, 2, 2, y4, 2, 2] (box_mem_mk6 ?_
       ?_ ?_ ?_ ?_ ?_) <;>
-      (simp only [box_hS1, vec6, qrToQ]; constructor <;> norm_num <;> linarith)
+      (simp only [boxHS1, vec6, qrToQ]; constructor <;> norm_num <;> linarith)
   have hident : (16 - x1) * sq * (g4dDVolY1 y1 2 2 y4 2 2 - g4dDVol4f1 y1 2 2 y4 2 2 0) =
-      -target_hS1 ![y1, 2, 2, y4, 2, 2] := by
+      -targetHS1 ![y1, 2, 2, y4, 2, 2] := by
     have hsq_del : Real.sqrt (deltaY y1 2 2 y4 2 2) = y1 * y4 * sq :=
       sqrt_sq_mul (by positivity) (by unfold deltaY deltaX; ring)
     have hsq_A1 : Real.sqrt (4 * x1 * deltaX x1 4 4 x4 4 4) = 2 * x1 * y4 * sq :=
@@ -273,7 +273,7 @@ private theorem slot_hS1 :
         Real.sqrt (4 * 4 * deltaX a b c d e f) = 4 * y1 * y4 * sq := fun _ _ _ _ _ _ heq =>
       sqrt_sq_mul (by positivity) (by rw [heq]; ring)
     unfold g4dDVolY1 g4dDVol4f1 g4dDSolY1 g4dDSolY4 g4dDDihY1 g4dDDihY2 g4dDDihY3 g4dDDihY4
-      g4dDDihY5 g4dDDihY6 g4dDihX1 g4dDihX2 g4dDihX3 g4dDihX4 g4dDihX5 g4dDihX6 target_hS1
+      g4dDDihY5 g4dDDihY6 g4dDihX1 g4dDihX2 g4dDihX3 g4dDihX4 g4dDihX5 g4dDihX6 targetHS1
     dsimp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     simp only [show y1 * y1 = x1 from rfl, show y4 * y4 = x4 from rfl, show (2 : ℝ) * 2 = 4 by
       norm_num,
@@ -333,13 +333,13 @@ private theorem slot_hS4 :
       exact div_nonneg (by positivity) hApos.le
     have hatan := le_trans (arctan_le_self_of_nonneg harg_nonneg) harg_le
     linarith [Real.pi_lt_d6]
-  have hpos : 0 < target_hS4 ![2, 2, 2, y4, 2, 2] := by
-    refine checkIyouTree_sound .hS4 box_hS4 tree_hS4 cert_hS4 ![2, 2, 2, y4, 2, 2] (box_mem_mk6 ?_
+  have hpos : 0 < targetHS4 ![2, 2, 2, y4, 2, 2] := by
+    refine checkIyouTree_sound .hS4 boxHS4 treeHS4 cert_hS4 ![2, 2, 2, y4, 2, 2] (box_mem_mk6 ?_
       ?_ ?_ ?_ ?_ ?_) <;>
-      (simp only [box_hS4, vec6, qrToQ]; constructor <;> norm_num <;> linarith)
+      (simp only [boxHS4, vec6, qrToQ]; constructor <;> norm_num <;> linarith)
   have hident : (16 - x4) * sq * (g4dDVolY4 y1 2 2 y4 2 2 - g4dDVol4f4 y1 2 2 y4 2 2 (-1 / (h0 -
     1))) =
-      target_hS4 ![2, 2, 2, y4, 2, 2] + c2_iyou * (25 / 13 : ℝ) * ((16 - x4) * sq) * (2 - dihY y4 2
+      targetHS4 ![2, 2, 2, y4, 2, 2] + c2Iyou * (25 / 13 : ℝ) * ((16 - x4) * sq) * (2 - dihY y4 2
         2 y1 2 2) := by
     have hsq_del : Real.sqrt (deltaY y1 2 2 y4 2 2) = y1 * y4 * sq :=
       sqrt_sq_mul (by positivity) (by
@@ -362,7 +362,7 @@ private theorem slot_hS4 :
       sqrt_sq_mul (by positivity) (by rw [heq]; dsimp [x4]; linear_combination -16 * (y4 * y4) * (8
         - y4 * y4) * hx1_eq)
     unfold g4dDVolY4 g4dDVol4f4 g4dDSolY1 g4dDSolY4 g4dDDihY1 g4dDDihY2 g4dDDihY3 g4dDDihY4
-      g4dDDihY5 g4dDDihY6 g4dDihX1 g4dDihX2 g4dDihX3 g4dDihX4 g4dDihX5 g4dDihX6 target_hS4
+      g4dDDihY5 g4dDDihY6 g4dDihX1 g4dDihX2 g4dDihX3 g4dDihX4 g4dDihX5 g4dDihX6 targetHS4
     dsimp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     simp only [show y4 * y4 = x4 from rfl, show Real.sqrt 8 = y1 from rfl, show Real.sqrt (8 - x4) =
       sq from rfl,
@@ -380,7 +380,7 @@ private theorem slot_hS4 :
       ne_of_gt hsqR, ne_of_gt hm16x4, Real.pi_ne_zero]
     have hy1_2 : y1 ^ 2 = 8 := by linarith [hx1_eq]
     dsimp only [x4]; ring_nf; simp only [hy1_2]; ring
-  have hslack : 0 < c2_iyou * (25 / 13 : ℝ) * ((16 - x4) * sq) * (2 - dihY y4 2 2 y1 2 2) :=
+  have hslack : 0 < c2Iyou * (25 / 13 : ℝ) * ((16 - x4) * sq) * (2 - dihY y4 2 2 y1 2 2) :=
     mul_pos (mul_pos (mul_pos c2_iyou_pos (by norm_num)) hden_pos) (by linarith)
   nlinarith only [hident, hpos, hslack, hden_pos]
 
@@ -476,12 +476,12 @@ private theorem slot_hS2 :
       rw [← Real.arctan_zero]; exact Real.arctan_strictMono (div_neg_of_neg_of_pos (by linarith)
         hApos)
     linarith
-  have hpos : 0 < target_hS2 ![y1, y2, y3, y4, y5, y6] := by
-    refine checkIyouTree_sound .hS2 box_hS2 tree_hS2 cert_hS2 ![y1, y2, y3, y4, y5, y6] (box_mem_mk6
+  have hpos : 0 < targetHS2 ![y1, y2, y3, y4, y5, y6] := by
+    refine checkIyouTree_sound .hS2 boxHS2 treeHS2 cert_hS2 ![y1, y2, y3, y4, y5, y6] (box_mem_mk6
       ?_ ?_ ?_ ?_ ?_ ?_) <;>
-      (simp only [box_hS2, vec6, qrToQ]; constructor <;> norm_num <;> linarith)
+      (simp only [boxHS2, vec6, qrToQ]; constructor <;> norm_num <;> linarith)
   have hident : sqD * (g4dDVolY2 y1 y2 y3 y4 y5 y6 - g4dDVol4f2 y1 y2 y3 y4 y5 y6 (-1 / (h0 - 1))) =
-      target_hS2 ![y1, y2, y3, y4, y5, y6] + c2_iyou * (25 / 13 : ℝ) * (Real.pi / 2 - dihY y2 y3 y1
+      targetHS2 ![y1, y2, y3, y4, y5, y6] + c2Iyou * (25 / 13 : ℝ) * (Real.pi / 2 - dihY y2 y3 y1
         y5 y6 y4) * sqD := by
     have hA1_del : Real.sqrt (4 * x1 * delX) = 2 * y1 * sqD :=
       sqrt_sq_mul (by linarith) (by dsimp [x1]; ring)
@@ -500,7 +500,7 @@ private theorem slot_hS2 :
     have hu234 : upsX x2 x3 x4 ≠ 0 := ne_of_gt (by unfold upsX; nlinarith only [hx2l, hx2h, hx3l,
       hx3h, hx4l, hx4h])
     unfold g4dDVolY2 g4dDVol4f2 g4dDSolY2 g4dDSolY5 g4dDDihY1 g4dDDihY2 g4dDDihY3 g4dDDihY4
-      g4dDDihY5 g4dDDihY6 g4dDihX1 g4dDihX2 g4dDihX3 g4dDihX4 g4dDihX5 g4dDihX6 target_hS2
+      g4dDDihY5 g4dDDihY6 g4dDihX1 g4dDihX2 g4dDihX3 g4dDihX4 g4dDihX5 g4dDihX6 targetHS2
     dsimp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     rw [deltaX_p_1' x1 x2 x3 x4 x5 x6, deltaX_p_3 x1 x2 x3 x4 x5 x6, deltaX_p_3' x1 x2 x3 x4 x5 x6,
         deltaX_p_4'' x1 x2 x3 x4 x5 x6, deltaX_p_4' x1 x2 x3 x4 x5 x6, deltaX_p_4 x1 x2 x3 x4 x5 x6,
@@ -517,30 +517,30 @@ private theorem slot_hS2 :
         upsX_acb x2 x3 x4, upsX_bac x2 x3 x4, upsX_bca x2 x3 x4, upsX_cab x2 x3 x4, upsX_cba x2 x3
           x4]
     simp only [
-        show g4dDX2 x1 x2 x3 x4 x5 x6 = dX1_iyou x2 x1 x3 x5 x4 x6 by unfold g4dDX2 dX1_iyou; ring,
-        show g4dDX3 x1 x2 x3 x4 x5 x6 = dX1_iyou x3 x1 x2 x6 x4 x5 by unfold g4dDX3 dX1_iyou; ring,
-        show g4dDX6 x1 x5 x6 x4 x2 x3 = dX1_iyou x3 x1 x2 x6 x4 x5 by unfold g4dDX6 dX1_iyou; ring,
-        show deltaX4 x2 x3 x1 x5 x6 x4 = dX4_iyou x2 x3 x1 x5 x6 x4 by
-          unfold deltaX4 dX4_iyou
+        show g4dDX2 x1 x2 x3 x4 x5 x6 = dX1Iyou x2 x1 x3 x5 x4 x6 by unfold g4dDX2 dX1Iyou; ring,
+        show g4dDX3 x1 x2 x3 x4 x5 x6 = dX1Iyou x3 x1 x2 x6 x4 x5 by unfold g4dDX3 dX1Iyou; ring,
+        show g4dDX6 x1 x5 x6 x4 x2 x3 = dX1Iyou x3 x1 x2 x6 x4 x5 by unfold g4dDX6 dX1Iyou; ring,
+        show deltaX4 x2 x3 x1 x5 x6 x4 = dX4Iyou x2 x3 x1 x5 x6 x4 by
+          unfold deltaX4 dX4Iyou
           ring,
-        show g4dDX1 x2 x3 x1 x5 x6 x4 = dX1_iyou x2 x3 x1 x5 x6 x4 by unfold g4dDX1 dX1_iyou; ring,
-        show deltaX4 x2 x6 x4 x5 x3 x1 = dX4_iyou x2 x3 x1 x5 x6 x4 by
-          unfold deltaX4 dX4_iyou
+        show g4dDX1 x2 x3 x1 x5 x6 x4 = dX1Iyou x2 x3 x1 x5 x6 x4 by unfold g4dDX1 dX1Iyou; ring,
+        show deltaX4 x2 x6 x4 x5 x3 x1 = dX4Iyou x2 x3 x1 x5 x6 x4 by
+          unfold deltaX4 dX4Iyou
           ring,
-        show g4dDX1 x2 x6 x4 x5 x3 x1 = dX1_iyou x2 x3 x1 x5 x6 x4 by unfold g4dDX1 dX1_iyou; ring,
-        show g4dDX2 x3 x1 x2 x6 x4 x5 = dX1_iyou x1 x3 x2 x4 x6 x5 by unfold g4dDX2 dX1_iyou; ring,
-        show deltaX5 x3 x4 x5 x6 x1 x2 = dX1_iyou x1 x3 x2 x4 x6 x5 by
-          unfold deltaX5 dX1_iyou
+        show g4dDX1 x2 x6 x4 x5 x3 x1 = dX1Iyou x2 x3 x1 x5 x6 x4 by unfold g4dDX1 dX1Iyou; ring,
+        show g4dDX2 x3 x1 x2 x6 x4 x5 = dX1Iyou x1 x3 x2 x4 x6 x5 by unfold g4dDX2 dX1Iyou; ring,
+        show deltaX5 x3 x4 x5 x6 x1 x2 = dX1Iyou x1 x3 x2 x4 x6 x5 by
+          unfold deltaX5 dX1Iyou
           ring,
-        show deltaX5 x4 x3 x5 x1 x6 x2 = dX4_iyou x3 x4 x5 x6 x1 x2 by
-          unfold deltaX5 dX4_iyou
+        show deltaX5 x4 x3 x5 x1 x6 x2 = dX4Iyou x3 x4 x5 x6 x1 x2 by
+          unfold deltaX5 dX4Iyou
           ring,
-        show g4dDX6 x4 x5 x3 x1 x2 x6 = dX4_iyou x3 x4 x5 x6 x1 x2 by unfold g4dDX6 dX4_iyou; ring,
-        show g4dDX3 x4 x2 x6 x1 x5 x3 = dX4_iyou x3 x4 x5 x6 x1 x2 by unfold g4dDX3 dX4_iyou; ring,
-        show deltaX5 x6 x1 x5 x3 x4 x2 = dX4_iyou x1 x6 x5 x4 x3 x2 by
-          unfold deltaX5 dX4_iyou
+        show g4dDX6 x4 x5 x3 x1 x2 x6 = dX4Iyou x3 x4 x5 x6 x1 x2 by unfold g4dDX6 dX4Iyou; ring,
+        show g4dDX3 x4 x2 x6 x1 x5 x3 = dX4Iyou x3 x4 x5 x6 x1 x2 by unfold g4dDX3 dX4Iyou; ring,
+        show deltaX5 x6 x1 x5 x3 x4 x2 = dX4Iyou x1 x6 x5 x4 x3 x2 by
+          unfold deltaX5 dX4Iyou
           ring,
-        show g4dDX2 x6 x4 x2 x3 x1 x5 = dX4_iyou x1 x6 x5 x4 x3 x2 by unfold g4dDX2 dX4_iyou; ring,
+        show g4dDX2 x6 x4 x2 x3 x1 x5 = dX4Iyou x1 x6 x5 x4 x3 x2 by unfold g4dDX2 dX4Iyou; ring,
         lmfun_eq_zero_of_ge h1, lmfun_eq_lin_of_le h2m, lmfun_eq_lin_of_le h3m,
         lmfun_eq_lin_of_le h4', lmfun_eq_lin_of_le h5m, lmfun_eq_lin_of_le h6m,
         show (-1 / (h0 - 1)) / 2 = -(25 / 13 : ℝ) by norm_num [show h0 = (1.26 : ℝ) from rfl],
@@ -549,7 +549,7 @@ private theorem slot_hS2 :
       show y4 ≠ 0 by linarith, show y5 ≠ 0 by linarith, show y6 ≠ 0 by linarith,
       ne_of_gt hsqD_pos, hu126, hu234, Real.pi_ne_zero]
     dsimp only [x1, x2, x3, x4, x5, x6]; ring
-  have hslack : 0 < c2_iyou * (25 / 13 : ℝ) * (Real.pi / 2 - dihY y2 y3 y1 y5 y6 y4) * sqD :=
+  have hslack : 0 < c2Iyou * (25 / 13 : ℝ) * (Real.pi / 2 - dihY y2 y3 y1 y5 y6 y4) * sqD :=
     mul_pos (mul_pos (mul_pos c2_iyou_pos (by norm_num)) (by linarith)) hsqD_pos
   nlinarith only [hident, hpos, hslack, hsqD_pos]
 
@@ -650,7 +650,7 @@ private theorem slot_hS6 :
 /-! ## 5. Final Bank Closure (`nliTskIYOUOBFsharpv2`) -/
 
 /-- Full zero-legacy `AnalyticBase56` proof of `bank_TSKAJXYIYOUOBFsharpv2`. -/
-theorem nliTskIYOUOBFsharpv2 : bank_TSKAJXYIYOUOBFsharpv2 :=
+theorem nliTskIYOUOBFsharpv2 : bankTSKAJXYIYOUOBFsharpv2 :=
   bank_TSKAJXYIYOUOBFsharpv2_of_slots slot_hS2 slot_hS3 slot_hS5 slot_hS6
     slot_hS1 slot_hS4 slot_hL1 slot_hL23
 

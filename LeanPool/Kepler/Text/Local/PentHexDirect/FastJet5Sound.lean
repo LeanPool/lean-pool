@@ -717,10 +717,10 @@ private theorem j5ToSJet_mkJ5EulerA2 (box : SBox56) (ha3 : box.a.a3 = false) :
     simp [j5ToSJet, mkJ5EulerA2, mkEulerA2Jet56, mkJ5Pre, mkTetraPre56, h0, h1, h2, h4, h5, ha3]
 
 private theorem j5ToSJet_mkJ5D4_0 (box : SBox56) (ha3 : box.a.a3 = false) :
-    j5ToSJet box.a (mkJ5D4_0 (mkJ5Pre box)) = mkD4Jet0 box.a (mkTetraPre56 box) := by
+    j5ToSJet box.a (mkJ5D4At0 (mkJ5Pre box)) = mkD4Jet0 box.a (mkTetraPre56 box) := by
   cases h0 : box.a.a0 <;> cases h1 : box.a.a1 <;> cases h2 : box.a.a2 <;>
     cases h4 : box.a.a4 <;> cases h5 : box.a.a5 <;>
-    simp [j5ToSJet, mkJ5D4_0, mkD4Jet0, mkJ5Pre, mkTetraPre56, h0, h1, h2, h4, h5, ha3]
+    simp [j5ToSJet, mkJ5D4At0, mkD4Jet0, mkJ5Pre, mkTetraPre56, h0, h1, h2, h4, h5, ha3]
 
 private theorem j5ToSJet_mkJ5D4_1 (box : SBox56) (ha3 : box.a.a3 = false) :
     j5ToSJet box.a (mkJ5D4_1 (mkJ5Pre box)) = mkD4Jet1 box.a (mkTetraPre56 box) := by
@@ -1235,7 +1235,7 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
     {tags : Nat} {s0 s1 s2 s3 : QR} {sqrtD invEA2 dih0 dih1 dih2 : J5}
     (hsq : j5Sqrt (mkSBox56 b).w s0 s1 s2 s3 (mkJ5Pre (mkSBox56 b)).delta = some sqrtD)
     (hinv : j5InvPos (mkSBox56 b).w (mkJ5EulerA2 (mkJ5Pre (mkSBox56 b))) = some invEA2)
-    (hd0 : j5DihAnalytic (mkSBox56 b).w (tags % 4) (mkJ5D4_0 (mkJ5Pre (mkSBox56 b)))
+    (hd0 : j5DihAnalytic (mkSBox56 b).w (tags % 4) (mkJ5D4At0 (mkJ5Pre (mkSBox56 b)))
       (j5MulAff0 (mkSBox56 b).w (mkSBox56 b).c.c0 siOne56 (j5MulK sqrtD phSiTwo)) = some dih0)
     (hd1 : j5DihAnalytic (mkSBox56 b).w ((tags / 4) % 4) (mkJ5D4_1 (mkJ5Pre (mkSBox56 b)))
       (j5MulAff1 (mkSBox56 b).w (mkSBox56 b).c.c1 siOne56 (j5MulK sqrtD phSiTwo)) = some dih1)
@@ -1251,11 +1251,11 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
       (∀ x, V2Sound.boxMemV2 b x → 0 < AnalyticTetra56Sound.tDeltaY x) ∧
       (∀ x, V2Sound.boxMemV2 b x → fSol x = Real.arctan (Real.sqrt (AnalyticTetra56Sound.tDeltaY x)
         * (AnalyticTetra56Sound.tEulerA2Y x)⁻¹) * 2) ∧
-      (∀ x, V2Sound.boxMemV2 b x → fD0 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_0Y
+      (∀ x, V2Sound.boxMemV2 b x → fD0 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At0Y
         x) * (x 0 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY x) * 2))⁻¹)) ∧
-      (∀ x, V2Sound.boxMemV2 b x → fD1 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_1Y
+      (∀ x, V2Sound.boxMemV2 b x → fD1 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At1Y
         x) * (x 1 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY x) * 2))⁻¹)) ∧
-      (∀ x, V2Sound.boxMemV2 b x → fD2 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_2Y
+      (∀ x, V2Sound.boxMemV2 b x → fD2 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At2Y
         x) * (x 2 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY x) * 2))⁻¹)) := by
   intro box sol
   have haw : ∀ i : Fin 6, box.a.get i = false → box.w.get i = 0 := fun i hi => by
@@ -1436,13 +1436,13 @@ private theorem j5_geom_sound {b : CBox6} (hb : V2Sound.SBoxOk (mkSBox56 b) b)
       rw [AnalyticTetra56Sound.tetraMulAff2K_eq]
       exact V2Sound.sActiveEncl_mulS hb
         (fj_linCoord_encl hb 2) h2SD)
-  have hD4_0 : V2Sound.SActiveEncl box b AnalyticTetra56Sound.tD4_0Y (j5ToSJet box.a (mkJ5D4_0
+  have hD4_0 : V2Sound.SActiveEncl box b AnalyticTetra56Sound.tD4At0Y (j5ToSJet box.a (mkJ5D4At0
     (mkJ5Pre box))) := by
     rw [j5ToSJet_mkJ5D4_0 box ha3]; exact AnalyticTetra56Sound.mkD4Jet0_encl hb
-  have hD4_1 : V2Sound.SActiveEncl box b AnalyticTetra56Sound.tD4_1Y (j5ToSJet box.a (mkJ5D4_1
+  have hD4_1 : V2Sound.SActiveEncl box b AnalyticTetra56Sound.tD4At1Y (j5ToSJet box.a (mkJ5D4_1
     (mkJ5Pre box))) := by
     rw [j5ToSJet_mkJ5D4_1 box ha3]; exact AnalyticTetra56Sound.mkD4Jet1_encl hb
-  have hD4_2 : V2Sound.SActiveEncl box b AnalyticTetra56Sound.tD4_2Y (j5ToSJet box.a (mkJ5D4_2
+  have hD4_2 : V2Sound.SActiveEncl box b AnalyticTetra56Sound.tD4At2Y (j5ToSJet box.a (mkJ5D4_2
     (mkJ5Pre box))) := by
     rw [j5ToSJet_mkJ5D4_2 box ha3]; exact AnalyticTetra56Sound.mkD4Jet2_encl hb
   obtain ⟨fD0, hFD0, hD0_eq⟩ := hDih_sound (tags % 4) hD4_0 hDen0 hd0

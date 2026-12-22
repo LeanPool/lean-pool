@@ -126,8 +126,8 @@ private theorem bnd_eqHmLo_w3 {v : ℝ} (h : v = 4927 / 2000) :
     (qrToQ qHmLo : ℝ) ≤ v ∧ v ≤ (qrToQ qHmLo : ℝ) := by
   simp only [qHmLo, qrToQ_toR]; norm_num; exact ⟨le_of_eq h.symm, le_of_eq h⟩
 
-private theorem eta_symm_w3 (a b c : ℝ) : eta_y a c b ^ 2 = eta_y a b c ^ 2 := by
-  unfold eta_y etaY etaX upsX; ring_nf
+private theorem eta_symm_w3 (a b c : ℝ) : etaAtEdgeLengths a c b ^ 2 = etaAtEdgeLengths a b c ^ 2 := by
+  unfold etaAtEdgeLengths etaY etaX upsX; ring_nf
 
 /-- Single-axis downward pin for `k ∈ {2, 3, 4}` with guard `rad2 > 2 ∨ eta126^2 < 1.34^2`
 (note `eta_y (z 0) (z 1) (z 5)` does NOT depend on `k ∈ {2, 3, 4}`!). -/
@@ -140,18 +140,18 @@ theorem pin_axis_rad2_eta (cfg : RestFormulaCfg) (k : Fin 6) (hk : k = 2 ∨ k =
       → 2 * h0 < z k)
     (hface : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, a i ≤ z i ∧ z i ≤ b i) → z k = a k →
       0 < restGamma4F cfg z ∨ yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨
-        eta_y (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2)
+        etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2)
     (hbulk : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, a i ≤ z i ∧ z i ≤ b i) → a k < z k →
       0 < restGamma4F cfg z ∨ 0 < restDerivTarget k cfg z ∨
-        yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ eta_y (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2)
+        yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2)
     (x : Fin 6 → ℝ) (hx : ∀ i : Fin 6, a i ≤ x i ∧ x i ≤ b i) :
     0 < restGamma4F cfg x ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 ∨
-      eta_y (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 := by
+      etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 := by
   have hk0 : (0 : Fin 6) ≠ k := by rcases hk with rfl | rfl | rfl <;> decide
   have hk1 : (1 : Fin 6) ≠ k := by rcases hk with rfl | rfl | rfl <;> decide
   have hk5 : (5 : Fin 6) ≠ k := by rcases hk with rfl | rfl | rfl <;> decide
   have hres := pin_axis_down_left k cfg (c_const := 0) (a := a) (b := b)
-    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ eta_y (z 0) (z 1) (z 5) ^ 2
+    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2
       < 1.34 ^ 2)
     (fun z hz i => by linarith [((hdom z hz).2.2.1 i).1])
     (fun z hz => (hdom z hz).2.2.2) hlm hgt
@@ -186,21 +186,21 @@ theorem close_seq354_id_rad2_eta (cfg : RestFormulaCfg)
         b3 b4 b5 y6 i)
     (hgt4 : ∀ b4 : ℝ, lo4 < b4 → b4 ≤ y4 → cfg.lmMask 3 = false → 2 * h0 < b4)
     (hface4 : 0 < restGamma4F cfg (vec6 y1 y2 2 lo4 2 y6) ∨
-      yOfX rad2X y1 y2 2 lo4 2 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2)
+      yOfX rad2X y1 y2 2 lo4 2 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2)
     (hs3 : ∀ b4 : ℝ, lo4 < b4 → b4 ≤ y4 →
       0 < restGamma4F cfg (vec6 y1 y2 2 b4 2 y6) ∨ 0 < restDerivTarget 3 cfg (vec6 y1 y2 2 b4 2 y6)
         ∨
-      yOfX rad2X y1 y2 2 b4 2 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2)
+      yOfX rad2X y1 y2 2 b4 2 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2)
     (hs2 : ∀ b5 : ℝ, 2 < b5 → b5 ≤ y5 →
       0 < restGamma4F cfg (vec6 y1 y2 2 y4 b5 y6) ∨ 0 < restDerivTarget 4 cfg (vec6 y1 y2 2 y4 b5
         y6) ∨
-      yOfX rad2X y1 y2 2 y4 b5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2)
+      yOfX rad2X y1 y2 2 y4 b5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2)
     (hs1 : ∀ b3 : ℝ, 2 < b3 → b3 ≤ y3 →
       0 < restGamma4F cfg (vec6 y1 y2 b3 y4 y5 y6) ∨ 0 < restDerivTarget 2 cfg (vec6 y1 y2 b3 y4 y5
         y6) ∨
-      yOfX rad2X y1 y2 b3 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2) :
+      yOfX rad2X y1 y2 b3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2) :
     0 < restGamma4F cfg (vec6 y1 y2 y3 y4 y5 y6) ∨
-      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
   have hdom_mk : ∀ b3 b4 b5 : ℝ, 2 ≤ b3 → b3 ≤ y3 → lo4 ≤ b4 → b4 ≤ y4 → 2 ≤ b5 → b5 ≤ y5 →
       RestCornerDom (vec6 y1 y2 b3 b4 b5 y6) := fun b3 b4 b5 hb3l hb3h hb4l hb4h hb5l hb5h =>
     restCornerDom_of_bounds h1l h1h (fun i => by
@@ -208,7 +208,7 @@ theorem close_seq354_id_rad2_eta (cfg : RestFormulaCfg)
         linarith [two_hminus_le_sqrt8, Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1])
   -- Step A: pin y4 ∈ [lo4, y4] down to lo4 on (y3 = 2, y5 = 2)
   have hA : 0 < restGamma4F cfg (vec6 y1 y2 2 y4 2 y6) ∨
-      yOfX rad2X y1 y2 2 y4 2 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1 y2 2 y4 2 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
     have hEqz : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, vec6 y1 y2 2 lo4 2 y6 i ≤ z i ∧ z i ≤ vec6 y1 y2 2 y4
       2 y6 i) →
         z = vec6 y1 y2 2 (z 3) 2 y6 := fun z hz => by
@@ -228,7 +228,7 @@ theorem close_seq354_id_rad2_eta (cfg : RestFormulaCfg)
       (vec6 y1 y2 2 y4 2 y6) (fun i => by fin_cases i <;> simp [vec6, h4l])
   -- Step B: pin y5 ∈ [2, y5] down to 2 on (y3 = 2)
   have hB : 0 < restGamma4F cfg (vec6 y1 y2 2 y4 y5 y6) ∨
-      yOfX rad2X y1 y2 2 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1 y2 2 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
     have hEqz : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, vec6 y1 y2 2 y4 2 y6 i ≤ z i ∧ z i ≤ vec6 y1 y2 2 y4
       y5 y6 i) →
         z = vec6 y1 y2 2 y4 (z 4) y6 := fun z hz => by
@@ -282,23 +282,23 @@ theorem close_z2_35_4_rad2_eta (cfg : RestFormulaCfg)
     (hgt4 : ∀ b4 : ℝ, lo4 < b4 → b4 ≤ y4 → cfg.lmMask 3 = false → 2 * h0 < b4)
     (hface4 : ∀ a2 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       0 < restGamma4F cfg (vec6 y1 a2 2 lo4 2 a6) ∨
-      yOfX rad2X y1 a2 2 lo4 2 a6 > 2 ∨ eta_y y1 a2 a6 ^ 2 < 1.34 ^ 2)
+      yOfX rad2X y1 a2 2 lo4 2 a6 > 2 ∨ etaAtEdgeLengths y1 a2 a6 ^ 2 < 1.34 ^ 2)
     (hs3 : ∀ a2 b4 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → lo4 < b4 → b4 ≤ y4 → 2 ≤ a6 → a6 ≤ 2 * hminus
       →
       0 < restGamma4F cfg (vec6 y1 a2 2 b4 2 a6) ∨ 0 < restDerivTarget 3 cfg (vec6 y1 a2 2 b4 2 a6)
         ∨
-      yOfX rad2X y1 a2 2 b4 2 a6 > 2 ∨ eta_y y1 a2 a6 ^ 2 < 1.34 ^ 2)
+      yOfX rad2X y1 a2 2 b4 2 a6 > 2 ∨ etaAtEdgeLengths y1 a2 a6 ^ 2 < 1.34 ^ 2)
     (hs2 : ∀ a2 b5 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 < b5 → b5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 *
       hminus →
       0 < restGamma4F cfg (vec6 y1 a2 2 y4 b5 a6) ∨ 0 < restDerivTarget 4 cfg (vec6 y1 a2 2 y4 b5
         a6) ∨
-      yOfX rad2X y1 a2 2 y4 b5 a6 > 2 ∨ eta_y y1 a2 a6 ^ 2 < 1.34 ^ 2)
+      yOfX rad2X y1 a2 2 y4 b5 a6 > 2 ∨ etaAtEdgeLengths y1 a2 a6 ^ 2 < 1.34 ^ 2)
     (hs1 : ∀ b3 b5 : ℝ, 2 < b3 → b3 ≤ y3 → 2 < b5 → b5 ≤ y5 →
       0 < restGamma4F cfg (vec6 y1 y2 b3 y4 b5 y6) ∨
       (∃ k ∈ ({2, 4} : Finset (Fin 6)), 0 < restDerivTarget k cfg (vec6 y1 y2 b3 y4 b5 y6)) ∨
-      yOfX rad2X y1 y2 b3 y4 b5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2) :
+      yOfX rad2X y1 y2 b3 y4 b5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2) :
     0 < restGamma4F cfg (vec6 y1 y2 y3 y4 y5 y6) ∨
-      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
   have hdom_mk : ∀ a2 a3 a4 a5 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a3 → a3 ≤ 2 * hminus →
       lo4 ≤ a4 → a4 ≤ y4 → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       RestCornerDom (vec6 y1 a2 a3 a4 a5 a6) := fun a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l ha4h
@@ -309,7 +309,7 @@ theorem close_z2_35_4_rad2_eta (cfg : RestFormulaCfg)
   -- Step A: y3 = 2, y5 = 2 for arbitrary (a2, a6)
   have hA : ∀ a2 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       0 < restGamma4F cfg (vec6 y1 a2 2 y4 2 a6) ∨
-      yOfX rad2X y1 a2 2 y4 2 a6 > 2 ∨ eta_y y1 a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1 a2 2 y4 2 a6 > 2 ∨ etaAtEdgeLengths y1 a2 a6 ^ 2 < 1.34 ^ 2 := by
     intro a2 a6 ha2l ha2h ha6l ha6h
     have hEqz : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, vec6 y1 a2 2 lo4 2 a6 i ≤ z i ∧ z i ≤ vec6 y1 a2 2 y4
       2 a6 i) →
@@ -332,7 +332,7 @@ theorem close_z2_35_4_rad2_eta (cfg : RestFormulaCfg)
   have hB : ∀ a2 b5 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ b5 → b5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 *
     hminus →
       0 < restGamma4F cfg (vec6 y1 a2 2 y4 b5 a6) ∨
-      yOfX rad2X y1 a2 2 y4 b5 a6 > 2 ∨ eta_y y1 a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1 a2 2 y4 b5 a6 > 2 ∨ etaAtEdgeLengths y1 a2 a6 ^ 2 < 1.34 ^ 2 := by
     intro a2 b5 a6 ha2l ha2h hb5l hb5h ha6l ha6h
     have hEqz : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, vec6 y1 a2 2 y4 2 a6 i ≤ z i ∧ z i ≤ vec6 y1 a2 2 y4
       b5 a6 i) →
@@ -354,7 +354,7 @@ theorem close_z2_35_4_rad2_eta (cfg : RestFormulaCfg)
   -- Step B': y5 = 2, arbitrary b3 ∈ [2, 2*hminus] by cOxIdx3 mirror of hB!
   have hB' : ∀ b3 : ℝ, 2 ≤ b3 → b3 ≤ 2 * hminus →
       0 < restGamma4F cfg (vec6 y1 y2 b3 y4 2 y6) ∨
-      yOfX rad2X y1 y2 b3 y4 2 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1 y2 b3 y4 2 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
     intro b3 hb3l hb3h
     have heq : permAct cOxIdx3 (vec6 y1 y2 b3 y4 2 y6) = vec6 y1 y6 2 y4 b3 y2 := by
       funext i; fin_cases i <;> rfl
@@ -371,7 +371,7 @@ theorem close_z2_35_4_rad2_eta (cfg : RestFormulaCfg)
     funext i; have hzi := hz i; rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> first
       | rfl | (simp only [lo, hi, vec6] at hzi; exact le_antisymm hzi.2 hzi.1)
   exact pos_of_downward_fermat_left (S := {2, 4}) (a := lo) (b := hi)
-    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ eta_y (z 0) (z 1) (z 5) ^ 2
+    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2
       < 1.34 ^ 2)
     (restGamma4F_continuousOn cfg
       (fun z hz i => by
@@ -455,11 +455,11 @@ private theorem eval_rad2_eta_tree_analytic (cfg : RestFormulaCfg) (S : Finset (
     (hb : BoxOK b) (hlm : BoxLmOK cfg b)
     (x : Fin 6 → ℝ) (hx : (tBox b).mem x) (hdom : RestCornerDom x) :
     0 < restGamma4F cfg x ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg x) ∨
-      yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 ∨ eta_y (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 :=
+      yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 ∨ etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 :=
         by
   let Goal : (Fin 6 → ℝ) → Prop := fun z =>
     0 < restGamma4F cfg z ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg z) ∨
-      yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ eta_y (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2
+      yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2
   have hsymOn : SymInvariantOn sym (tBox b).mem Goal := by
     rcases hsym with rfl | rfl
     · trivial
@@ -472,8 +472,8 @@ private theorem eval_rad2_eta_tree_analytic (cfg : RestFormulaCfg) (S : Finset (
       · exact Or.inr (Or.inr (Or.inl (by rwa [(v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl))
         z).2.1] at hR)))
       · exact Or.inr (Or.inr (Or.inr (by
-          have : eta_y (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
-              eta_y (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm_w3 _ _ _
+          have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
+              etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm_w3 _ _ _
           linarith [hE])))
   exact restSpec_tree_sound_goal_analytic specs [.rad2Gt2, .eta126Lt] [] sym b t Goal hok
     (fun _ => restBoxDom_of_rat hb.1 hb.2.2.1) (tBox_pos_of_ge2 hb.2.2.1)
@@ -495,16 +495,16 @@ private theorem eval_rad2_eta_tree_analytic (cfg : RestFormulaCfg) (S : Finset (
       · cases ho)
     hsymOn (fun _ _ _ _ hc => by cases hc) x hx (fun _ => hdom)
 
-theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := by
+theorem nliRestFHBVYXZv2a : bankFHBVYXZv2a := by
   open Kepler.Nli.RestCompact.Shards.nliRestFHBVYXZv2a in
-  unfold bank_FHBVYXZv2a
+  unfold bankFHBVYXZv2a
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   -- Apply `cOxIdx1` (`y2 ↔ y3`, `y5 ↔ y6`) so `eta135^2 < 1.34^2` becomes `eta126^2 < 1.34^2`!
   have hperm_core : ∀ a1 a2 a3 a4 a5 a6 : ℝ, 2 * hminus ≤ a1 → a1 ≤ 2 * hplus →
       2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a3 → a3 ≤ 2 * hminus → 2 ≤ a4 → a4 ≤ 2 * hminus →
       2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       gamma4fgcy a1 a2 a3 a4 a5 a6 lmfun > 0.0057 ∨
-        yOfX rad2X a1 a2 a3 a4 a5 a6 > 2 ∨ eta_y a1 a2 a6 ^ 2 < 1.34 ^ 2 := by
+        yOfX rad2X a1 a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths a1 a2 a6 ^ 2 < 1.34 ^ 2 := by
     intro a1 a2 a3 a4 a5 a6 ha1l ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h
     have hband : ∀ (b0 : Bool) (s1 s2 s3 : List RestDagSpec)
         (b1 b2 b3 b4 : CBox6) (t1 t2 t3 t4 : RestTree),
@@ -531,7 +531,7 @@ theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := by
         (∀ c2 c6, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 ≤ c6 → c6 ≤ 2 * hminus → (tBox b4).mem (vec6 a1 c2 2
           2 2 c6)) →
         gamma4fgcy a1 a2 a3 a4 a5 a6 lmfun > 0.0057 ∨
-          yOfX rad2X a1 a2 a3 a4 a5 a6 > 2 ∨ eta_y a1 a2 a6 ^ 2 < 1.34 ^ 2 := by
+          yOfX rad2X a1 a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths a1 a2 a6 ^ 2 < 1.34 ^ 2 := by
       intro b0 s1 s2 s3 b1 b2 b3 b4 t1 t2 t3 t4 hb0 cfg ok1 ok2 ok3 ok4 hs1 hs2 hs3 hb1 hlm1 hb2
         hlm2 hb3 hlm3 hb4 hlm4 hsub1 hsub2 hsub3 hsub4
       have hdom_mk : ∀ c2 c3 c4 c5 c6 : ℝ, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 ≤ c3 → c3 ≤ 2 * hminus →
@@ -616,8 +616,8 @@ theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := by
     · let cfg := cfgFhb true
       exact hband true [.deriv 2 cfg, .deriv 4 cfg] [.deriv 4 cfg, .gamma4 cfg] [.deriv 3 cfg,
         .gamma4 cfg]
-        m1_s1_z2_d35F_box m1_s2_d5F_box m1_s3_z2_d4F_box m1_s4_3D_F_box
-        m1_s1_z2_d35F_tree m1_s2_d5F_tree m1_s3_z2_d4F_tree m1_s4_3D_F_tree ⟨ha1l, ha1⟩
+        m1S1Z2D35FBox m1S2D5FBox m1S3Z2D4FBox m1S4At3DFBox
+        m1S1Z2D35FTree m1S2D5FTree m1S3Z2D4FTree m1S4At3DFTree ⟨ha1l, ha1⟩
         m1_s1_z2_d35F_ok m1_s2_d5F_ok m1_s3_z2_d4F_ok m1_s4_3D_F_ok
         (by
           intro s hs
@@ -637,16 +637,16 @@ theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := by
           rcases hs with rfl | rfl
           · exact Or.inl ⟨3, by decide, rfl⟩
           · exact Or.inr rfl)
-        (boxOK_of_bool m1_s1_z2_d35F_box (by decide +kernel))
-        (boxLmOK_of_bool _ m1_s1_z2_d35F_box (by decide +kernel))
-        (boxOK_of_bool m1_s2_d5F_box (by decide +kernel))
-        (boxLmOK_of_bool _ m1_s2_d5F_box (by decide +kernel))
-        (boxOK_of_bool m1_s3_z2_d4F_box (by decide +kernel))
-        (boxLmOK_of_bool _ m1_s3_z2_d4F_box (by decide +kernel))
-        (boxOK_of_bool m1_s4_3D_F_box (by decide +kernel))
-        (boxLmOK_of_bool _ m1_s4_3D_F_box (by decide +kernel))
+        (boxOK_of_bool m1S1Z2D35FBox (by decide +kernel))
+        (boxLmOK_of_bool _ m1S1Z2D35FBox (by decide +kernel))
+        (boxOK_of_bool m1S2D5FBox (by decide +kernel))
+        (boxLmOK_of_bool _ m1S2D5FBox (by decide +kernel))
+        (boxOK_of_bool m1S3Z2D4FBox (by decide +kernel))
+        (boxLmOK_of_bool _ m1S3Z2D4FBox (by decide +kernel))
+        (boxOK_of_bool m1S4At3DFBox (by decide +kernel))
+        (boxLmOK_of_bool _ m1S4At3DFBox (by decide +kernel))
         (fun c3 c5 h3l h3h h5l h5h => tBox_mem_of_sub_w3 (lo := vec6 qHmLo q2 q2 q2 q2 q2) (hi :=
-          vec6 qH0 qHmHi qHmHi qHmHi qHmHi qHmHi) (sup := m1_s1_z2_d35F_box) (by decide +kernel)
+          vec6 qH0 qHmHi qHmHi qHmHi qHmHi qHmHi) (sup := m1S1Z2D35FBox) (by decide +kernel)
           (fun i => by
             fin_cases i <;> simp only [vec6] <;> first
               | exact bnd_hm_h0_w3 ha1l ha1
@@ -656,7 +656,7 @@ theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := by
               | exact bnd_2_hm_w3 h5l h5h
               | exact bnd_2_hm_w3 ha6l ha6h))
         (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h => tBox_mem_of_sub_w3 (lo := vec6 qHmLo q2 q2 q2 q2
-          q2) (hi := vec6 qH0 qHmHi q2 qHmHi qHmHi qHmHi) (sup := m1_s2_d5F_box) (by decide +kernel)
+          q2) (hi := vec6 qH0 qHmHi q2 qHmHi qHmHi qHmHi) (sup := m1S2D5FBox) (by decide +kernel)
           (fun i => by
             fin_cases i <;> simp only [vec6] <;> first
               | exact bnd_hm_h0_w3 ha1l ha1
@@ -666,7 +666,7 @@ theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := by
               | exact bnd_2_hm_w3 h5l h5h
               | exact bnd_2_hm_w3 h6l h6h))
         (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h => tBox_mem_of_sub_w3 (lo := vec6 qHmLo q2 q2 q2 q2
-          q2) (hi := vec6 qH0 qHmHi q2 qHmHi q2 qHmHi) (sup := m1_s3_z2_d4F_box) (by decide +kernel)
+          q2) (hi := vec6 qH0 qHmHi q2 qHmHi q2 qHmHi) (sup := m1S3Z2D4FBox) (by decide +kernel)
           (fun i => by
             fin_cases i <;> simp only [vec6] <;> first
               | exact bnd_hm_h0_w3 ha1l ha1
@@ -675,7 +675,7 @@ theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a := by
               | exact bnd_2_hm_w3 h4l h4h
               | exact bnd_2_hm_w3 h6l h6h))
         (fun c2 c6 h2l h2h h6l h6h => tBox_mem_of_sub_w3 (lo := vec6 qHmLo q2 q2 q2 q2 q2) (hi :=
-          vec6 qH0 qHmHi q2 q2 q2 qHmHi) (sup := m1_s4_3D_F_box) (by decide +kernel) (fun i => by
+          vec6 qH0 qHmHi q2 q2 q2 qHmHi) (sup := m1S4At3DFBox) (by decide +kernel) (fun i => by
             fin_cases i <;> simp only [vec6] <;> first
               | exact bnd_hm_h0_w3 ha1l ha1
               | exact bnd_2_hm_w3 h2l h2h
@@ -731,7 +731,7 @@ private theorem qitnMiddleBand (y1 : ℝ) (h1l : 2 * hminus ≤ y1) (h1h : y1 �
     ∀ a2 a3 a4 a5 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a3 → a3 ≤ 2 * hminus →
       2 * hminus ≤ a4 → a4 ≤ 2 * h0 → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       gamma4fgcy y1 a2 a3 a4 a5 a6 lmfun / 2 + betaBumpLb > 0.0057 ∨
-        yOfX rad2X y1 a2 a3 a4 a5 a6 > 2 ∨ eta_y y1 a2 a6 ^ 2 < 1.34 ^ 2 := by
+        yOfX rad2X y1 a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths y1 a2 a6 ^ 2 < 1.34 ^ 2 := by
   intro b0 b1 b2 b3 b4 t1 t2 t3 t4 hb0 cfg ok1 ok2 ok3 ok4 hb1 hlm1 hb2 hlm2 hb3 hlm3 hb4 hlm4
     hsub1 hsub2 hsub3 hsub4
     a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h
@@ -845,7 +845,7 @@ private theorem qitnUpperBand (y1 y2 y3 y4 y5 y6 : ℝ)
     2 * h0 ≤ y4 →
     (∀ a2 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       gamma4fgcy y1 a2 2 (2 * h0) 2 a6 lmfun / 2 + betaBumpLb > 0.0057 ∨
-        yOfX rad2X y1 a2 2 (2 * h0) 2 a6 > 2 ∨ eta_y y1 a2 a6 ^ 2 < 1.34 ^ 2) →
+        yOfX rad2X y1 a2 2 (2 * h0) 2 a6 > 2 ∨ etaAtEdgeLengths y1 a2 a6 ^ 2 < 1.34 ^ 2) →
     let cfg := cfg54a b0 false
     checkRestTreeAnalytic56 [.deriv 2 cfg, .deriv 4 cfg] [.rad2Gt2, .eta126Lt] [] .z2_15_24 b1 t1
       = true →
@@ -860,7 +860,7 @@ private theorem qitnUpperBand (y1 y2 y3 y4 y5 y6 : ℝ)
     (∀ a2 c4 a6, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 * h0 ≤ c4 → c4 ≤ Real.sqrt 8 → 2 ≤ a6 → a6 ≤ 2 *
       hminus → (tBox b3).mem (vec6 y1 a2 2 c4 2 a6)) →
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + betaBumpLb > 0.0057 ∨
-      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
   intro b0 b1 b2 b3 t1 t2 t3 hb0 hy4ge h2h0 cfg ok1 ok2 ok3 hb1 hlm1 hb2 hlm2 hb3 hlm3 hsub1 hsub2
     hsub3
   have hdom_mk : ∀ c2 c3 c4 c5 c6 : ℝ, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 ≤ c3 → c3 ≤ 2 * hminus →
@@ -948,28 +948,28 @@ private theorem qitnUpperBand (y1 y2 y3 y4 y5 y6 : ℝ)
   · exact Or.inr (Or.inl hR)
   · exact Or.inr (Or.inr hE)
 
-theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a := by
+theorem nliRestQITNPEA5400790175a : bankQITNPEA5400790175a := by
   open Kepler.Nli.RestCompact.Shards.nliRestQITNPEA5400790175a in
-  unfold bank_QITNPEA5400790175a
+  unfold bankQITNPEA5400790175a
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hband_M := qitnMiddleBand y1 h1l h1h
   have hband_L := qitnUpperBand y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4h h5l h5h h6l h6h
   by_cases hy1 : y1 ≤ 2 * h0
   · let cfgM := cfg54a true true
-    have hM := hband_M true m1_M_s1_z2_d35_box m1_M_s2_d5_box m1_M_s3_z2_d4F_box m1_M_s4_3D_F_box
-      m1_M_s1_z2_d35_tree m1_M_s2_d5_tree m1_M_s3_z2_d4F_tree m1_M_s4_3D_F_tree ⟨h1l, hy1⟩
+    have hM := hband_M true m1MS1Z2D35Box m1MS2D5Box m1MS3Z2D4FBox m1MS4At3DFBox
+      m1MS1Z2D35Tree m1MS2D5Tree m1MS3Z2D4FTree m1MS4At3DFTree ⟨h1l, hy1⟩
       m1_M_s1_z2_d35_ok m1_M_s2_d5_ok m1_M_s3_z2_d4F_ok m1_M_s4_3D_F_ok
-      (boxOK_of_bool m1_M_s1_z2_d35_box (by decide +kernel))
-      (boxLmOK_of_bool _ m1_M_s1_z2_d35_box (by decide +kernel))
-      (boxOK_of_bool m1_M_s2_d5_box (by decide +kernel))
-      (boxLmOK_of_bool _ m1_M_s2_d5_box (by decide +kernel))
-      (boxOK_of_bool m1_M_s3_z2_d4F_box (by decide +kernel))
-      (boxLmOK_of_bool _ m1_M_s3_z2_d4F_box (by decide +kernel))
-      (boxOK_of_bool m1_M_s4_3D_F_box (by decide +kernel))
-      (boxLmOK_of_bool _ m1_M_s4_3D_F_box (by decide +kernel))
+      (boxOK_of_bool m1MS1Z2D35Box (by decide +kernel))
+      (boxLmOK_of_bool _ m1MS1Z2D35Box (by decide +kernel))
+      (boxOK_of_bool m1MS2D5Box (by decide +kernel))
+      (boxLmOK_of_bool _ m1MS2D5Box (by decide +kernel))
+      (boxOK_of_bool m1MS3Z2D4FBox (by decide +kernel))
+      (boxLmOK_of_bool _ m1MS3Z2D4FBox (by decide +kernel))
+      (boxOK_of_bool m1MS4At3DFBox (by decide +kernel))
+      (boxLmOK_of_bool _ m1MS4At3DFBox (by decide +kernel))
       (fun a2 a3 a4 a5 a6 h2l' h2h' h3l' h3h' h4l' h4h' h5l' h5h' h6l' h6h' => tBox_mem_of_sub_w3
         (lo := vec6 qHmLo q2 q2 qHmLo q2 q2) (hi := vec6 qH0 qHmHi qHmHi qH0 qHmHi qHmHi) (sup :=
-        m1_M_s1_z2_d35_box) (by decide +kernel) (fun i => by
+        m1MS1Z2D35Box) (by decide +kernel) (fun i => by
           fin_cases i <;> simp only [vec6] <;> first
             | exact bnd_hm_h0_w3 h1l hy1
             | exact bnd_2_hm_w3 h2l' h2h'
@@ -978,7 +978,7 @@ theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a := by
             | exact bnd_2_hm_w3 h5l' h5h'
             | exact bnd_2_hm_w3 h6l' h6h'))
       (fun a2 a4 a5 a6 h2l' h2h' h4l' h4h' h5l' h5h' h6l' h6h' => tBox_mem_of_sub_w3 (lo := vec6
-        qHmLo q2 q2 qHmLo q2 q2) (hi := vec6 qH0 qHmHi q2 qH0 qHmHi qHmHi) (sup := m1_M_s2_d5_box)
+        qHmLo q2 q2 qHmLo q2 q2) (hi := vec6 qH0 qHmHi q2 qH0 qHmHi qHmHi) (sup := m1MS2D5Box)
         (by decide +kernel) (fun i => by
           fin_cases i <;> simp only [vec6] <;> first
             | exact bnd_hm_h0_w3 h1l hy1
@@ -988,7 +988,7 @@ theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a := by
             | exact bnd_2_hm_w3 h5l' h5h'
             | exact bnd_2_hm_w3 h6l' h6h'))
       (fun a2 a4 a6 h2l' h2h' h4l' h4h' h6l' h6h' => tBox_mem_of_sub_w3 (lo := vec6 qHmLo q2 q2
-        qHmLo q2 q2) (hi := vec6 qH0 qHmHi q2 qH0 q2 qHmHi) (sup := m1_M_s3_z2_d4F_box)
+        qHmLo q2 q2) (hi := vec6 qH0 qHmHi q2 qH0 q2 qHmHi) (sup := m1MS3Z2D4FBox)
         (by decide +kernel) (fun i => by
           fin_cases i <;> simp only [vec6] <;> first
             | exact bnd_hm_h0_w3 h1l hy1
@@ -997,7 +997,7 @@ theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a := by
             | exact bnd_qHmLo_h0_w3 h4l' h4h'
             | exact bnd_2_hm_w3 h6l' h6h'))
       (fun a2 a6 h2l' h2h' h6l' h6h' => tBox_mem_of_sub_w3 (lo := vec6 qHmLo q2 q2 qHmLo q2 q2) (hi
-        := vec6 qH0 qHmHi q2 qHmLo q2 qHmHi) (sup := m1_M_s4_3D_F_box) (by decide +kernel)
+        := vec6 qH0 qHmHi q2 qHmLo q2 qHmHi) (sup := m1MS4At3DFBox) (by decide +kernel)
         (fun i => by
           fin_cases i <;> simp only [vec6] <;> first
             | exact bnd_hm_h0_w3 h1l hy1
@@ -1008,20 +1008,20 @@ theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a := by
     by_cases hy4 : y4 ≤ 2 * h0
     · exact hM y2 y3 y4 y5 y6 h2l h2h h3l h3h h4l hy4 h5l h5h h6l h6h
     · let cfgL := cfg54a true false
-      exact hband_L true m1_L_s1_z2_d35_box m1_L_s2_d5_box m1_L_s3_z2_d4F_box
-        m1_L_s1_z2_d35_tree m1_L_s2_d5_tree m1_L_s3_z2_d4F_tree ⟨h1l, hy1⟩ (le_of_not_ge hy4)
+      exact hband_L true m1LS1Z2D35Box m1LS2D5Box m1LS3Z2D4FBox
+        m1LS1Z2D35Tree m1LS2D5Tree m1LS3Z2D4FTree ⟨h1l, hy1⟩ (le_of_not_ge hy4)
         (fun a2 a6 h2l' h2h' h6l' h6h' => hM a2 2 (2 * h0) 2 a6 h2l' h2h' le_rfl (by linarith
           [nb17_two_hminus_bounds.1]) (le_of_lt two_hminus_lt_two_h0) le_rfl le_rfl (by linarith
           [nb17_two_hminus_bounds.1]) h6l' h6h')
         m1_L_s1_z2_d35_ok m1_L_s2_d5_ok m1_L_s3_z2_d4F_ok
-        (boxOK_of_bool m1_L_s1_z2_d35_box (by decide +kernel))
-        (boxLmOK_of_bool _ m1_L_s1_z2_d35_box (by decide +kernel))
-        (boxOK_of_bool m1_L_s2_d5_box (by decide +kernel))
-        (boxLmOK_of_bool _ m1_L_s2_d5_box (by decide +kernel))
-        (boxOK_of_bool m1_L_s3_z2_d4F_box (by decide +kernel))
-        (boxLmOK_of_bool _ m1_L_s3_z2_d4F_box (by decide +kernel))
+        (boxOK_of_bool m1LS1Z2D35Box (by decide +kernel))
+        (boxLmOK_of_bool _ m1LS1Z2D35Box (by decide +kernel))
+        (boxOK_of_bool m1LS2D5Box (by decide +kernel))
+        (boxLmOK_of_bool _ m1LS2D5Box (by decide +kernel))
+        (boxOK_of_bool m1LS3Z2D4FBox (by decide +kernel))
+        (boxLmOK_of_bool _ m1LS3Z2D4FBox (by decide +kernel))
         (fun c3 c5 h3l' h3h' h5l' h5h' => tBox_mem_of_sub_w3 (lo := vec6 qHmLo q2 q2 qH0 q2 q2) (hi
-          := vec6 qH0 qHmHi qHmHi qS8 qHmHi qHmHi) (sup := m1_L_s1_z2_d35_box) (by decide +kernel)
+          := vec6 qH0 qHmHi qHmHi qS8 qHmHi qHmHi) (sup := m1LS1Z2D35Box) (by decide +kernel)
           (fun i => by
             fin_cases i <;> simp only [vec6] <;> first
               | exact bnd_hm_h0_w3 h1l hy1
@@ -1031,7 +1031,7 @@ theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a := by
               | exact bnd_2_hm_w3 h5l' h5h'
               | exact bnd_2_hm_w3 h6l h6h))
         (fun a2 c5 a6 h2l' h2h' h5l' h5h' h6l' h6h' => tBox_mem_of_sub_w3 (lo := vec6 qHmLo q2 q2
-          qH0 q2 q2) (hi := vec6 qH0 qHmHi q2 qS8 qHmHi qHmHi) (sup := m1_L_s2_d5_box)
+          qH0 q2 q2) (hi := vec6 qH0 qHmHi q2 qS8 qHmHi qHmHi) (sup := m1LS2D5Box)
           (by decide +kernel) (fun i => by
             fin_cases i <;> simp only [vec6] <;> first
               | exact bnd_hm_h0_w3 h1l hy1
@@ -1041,7 +1041,7 @@ theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a := by
               | exact bnd_2_hm_w3 h5l' h5h'
               | exact bnd_2_hm_w3 h6l' h6h'))
         (fun a2 c4 a6 h2l' h2h' h4l' h4h' h6l' h6h' => tBox_mem_of_sub_w3 (lo := vec6 qHmLo q2 q2
-          qH0 q2 q2) (hi := vec6 qH0 qHmHi q2 qS8 q2 qHmHi) (sup := m1_L_s3_z2_d4F_box)
+          qH0 q2 q2) (hi := vec6 qH0 qHmHi q2 qS8 q2 qHmHi) (sup := m1LS3Z2D4FBox)
           (by decide +kernel) (fun i => by
             fin_cases i <;> simp only [vec6] <;> first
               | exact bnd_hm_h0_w3 h1l hy1

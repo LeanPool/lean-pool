@@ -38,7 +38,7 @@ open Kepler.Text (Hypermap Loop orbitMap
   mem_orbitMap_self orbitMap_finite orbitMap_subset_of_permutesOn orbit_cyclic
   card_orbit_le)
 open Kepler.Text.Loop (IsInjList pathSupport mem_pathSupport)
-open Kepler.Graphs (fgraph cong iso_fgraph is_Iso is_pr_Iso is_pr_Hom)
+open Kepler.Graphs (fgraph cong isoFgraph isIsoFaceSet isProperIso isProperHom)
 open Kepler.Assembly (listPairs listOfDarts nextEl prevEl GoodList)
 open Kepler.Graphs.StaticCert
 
@@ -1008,7 +1008,7 @@ and `P.finals` is face-graph isomorphic (`iso_fgraph`) to `L`! -/
 theorem embeds_holes_nil_iso {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hRest : StaticIsRestricted (HL L hL)) {φ : ℕ → ℕ}
     (hemb : Embeds P L hL φ) (hnil : P.holes = []) :
-    iso_fgraph P.finals L := by
+    isoFgraph P.finals L := by
   -- 1. `placedDarts P φ` is closed under `e`, `f`, `n`, and nonempty, so by Connected it equals ALL
   -- darts!
   have hhd_nil : holeDarts P φ = [] := by simp [holeDarts, hnil]

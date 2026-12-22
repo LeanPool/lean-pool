@@ -71,9 +71,9 @@ namespace Kepler.Text.LP.DenseCore.Core
 /-! ## §2 128-Bit Limb-Aligned `BigNat` Accumulator (`PNTree8`, 512 × 128-bit slots) -/
 
 /-- Mask selecting the low 128 bits of one packed coefficient slot. -/
-def PN_MASK : Nat := 340282366920938463463374607431768211455
+def PNMASK : Nat := 340282366920938463463374607431768211455
 /-- Exclusive upper bound for values stored in a 128-bit coefficient slot. -/
-def PN_LIMIT : Nat := 340282366920938463463374607431768211456
+def PNLIMIT : Nat := 340282366920938463463374607431768211456
 
 /-- Packed positive and negative coefficient rows with separate total magnitudes. -/
 structure PNTree8 where
@@ -100,7 +100,7 @@ noncomputable def PNTree8.e : PNTree8 := ⟨0, 0, 0, 0⟩
 /-- Read the positive and negative magnitudes at one coefficient index. -/
 @[inline] noncomputable def PNTree8.get3 (k : Nat) (t : PNTree8) : Nat × Nat :=
   let sh := Nat.shiftLeft k 7
-  (Nat.land (Nat.shiftRight t.accP sh) PN_MASK, Nat.land (Nat.shiftRight t.accN sh) PN_MASK)
+  (Nat.land (Nat.shiftRight t.accP sh) PNMASK, Nat.land (Nat.shiftRight t.accN sh) PNMASK)
 
 /-- Add the same magnitude at each slot in the supplied list. -/
 noncomputable def addAccList : List Nat → Nat → Nat → Nat → Nat × Nat
@@ -1571,8 +1571,8 @@ noncomputable def closeSeqYn (dps : DenseDynState) (c200 c218 c236 c252 : Nat) :
     List Nat → Nat → Nat → Nat → Nat → Nat × Nat × Nat × Nat
   | [], p, n, gp, gn => (p, n, gp, gn)
   | v :: vs, p, n, gp, gn =>
-      let pos := Nat.land p PN_MASK
-      let neg := Nat.land n PN_MASK
+      let pos := Nat.land p PNMASK
+      let neg := Nat.land n PNMASK
       let loYn := if bitTest dps.ynGe236 v then c236 else if bitTest dps.ynGe218 v then c218 else c200
       let hiYn := if bitTest dps.ynLe218 v then c218 else if bitTest dps.ynLe236 v then c236 else c252
       let pr := closeSlot pos neg loYn hiYn gp gn
@@ -1582,8 +1582,8 @@ noncomputable def closeSeqYn (dps : DenseDynState) (c200 c218 c236 c252 : Nat) :
 noncomputable def closeSeqLn (sBnd sRowSub : Nat) : Nat → Nat → Nat → Nat → Nat × Nat × Nat
   | 0, p, n, gp => (p, n, gp)
   | k + 1, p, n, gp =>
-      let pos := Nat.land p PN_MASK
-      let neg := Nat.add (Nat.land n PN_MASK) sRowSub
+      let pos := Nat.land p PNMASK
+      let neg := Nat.add (Nat.land n PNMASK) sRowSub
       let gp' := if Nat.blt pos neg then Nat.add gp (Nat.mul (Nat.sub neg pos) sBnd) else gp
       closeSeqLn sBnd sRowSub k (Nat.shiftRight p 128) (Nat.shiftRight n 128) gp'
 
@@ -1591,8 +1591,8 @@ noncomputable def closeSeqLn (sBnd sRowSub : Nat) : Nat → Nat → Nat → Nat 
 noncomputable def closeSeqConst (lo hi : Nat) : Nat → Nat → Nat → Nat → Nat → Nat × Nat × Nat × Nat
   | 0, p, n, gp, gn => (p, n, gp, gn)
   | k + 1, p, n, gp, gn =>
-      let pos := Nat.land p PN_MASK
-      let neg := Nat.land n PN_MASK
+      let pos := Nat.land p PNMASK
+      let neg := Nat.land n PNMASK
       let pr := closeSlot pos neg lo hi gp gn
       closeSeqConst lo hi k (Nat.shiftRight p 128) (Nat.shiftRight n 128) pr.1 pr.2
 
@@ -1601,8 +1601,8 @@ noncomputable def closeSeqYe (dps : DenseDynState) (c200 c225 c252 c300 s8Lo s8H
     Nat → List Nat → Nat → Nat → Nat → Nat → Nat × Nat × Nat × Nat
   | _, [], p, n, gp, gn => (p, n, gp, gn)
   | ei, ec :: ecs, p, n, gp, gn =>
-      let pos := Nat.land p PN_MASK
-      let neg := Nat.land n PN_MASK
+      let pos := Nat.land p PNMASK
+      let neg := Nat.land n PNMASK
       let (lo, hi) :=
         if Nat.beq ec 2 then (s8Lo, c300)
         else if Nat.beq ec 1 then (c252, s8Hi)
@@ -1620,8 +1620,8 @@ noncomputable def closeSeqZeroLo (hi : Nat) : Nat → Nat → Nat → Nat → Na
   | k + 1, p, n, gp =>
       if Nat.beq p 0 && Nat.beq n 0 then (0, 0, gp)
       else
-        let pos := Nat.land p PN_MASK
-        let neg := Nat.land n PN_MASK
+        let pos := Nat.land p PNMASK
+        let neg := Nat.land n PNMASK
         let gp' := if Nat.blt pos neg then Nat.add gp (Nat.mul (Nat.sub neg pos) hi) else gp
         closeSeqZeroLo hi k (Nat.shiftRight p 128) (Nat.shiftRight n 128) gp'
 
@@ -1660,7 +1660,7 @@ noncomputable def checkDenseLeafSpec (dgc : DenseGraphCache) (dps : DenseDynStat
     match runDenseRows dgc dps p rows .e 0 0 with
     | none => false
     | some (t1, gp1, gn1) =>
-        if Nat.blt t1.totP PN_LIMIT && Nat.blt t1.totN PN_LIMIT then
+        if Nat.blt t1.totP PNLIMIT && Nat.blt t1.totN PNLIMIT then
           if infeas then
             let (gp2, gn2) := autoCloseBounds dgc dps p 0 t1 gp1 gn1
             Nat.blt gp2 gn2

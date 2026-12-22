@@ -32,7 +32,7 @@ open Kepler.NliBanks17 (nb17_two_hminus_bounds)
 open Kepler.Nli.RestCompact.SharedW0
 open Kepler.Nli.RestCompact.CombinatorsW0
 open Kepler.Nli.RestCompact.CloseW0B (BoxOK BoxLmOK boxOK_of_decide)
-open Kepler.Nli.RestCompact.Shards.FhbM0_Defs
+open Kepler.Nli.RestCompact.Shards.FhbM0Defs
 open Kepler.Nli.RestCompact.Shards.FhbM0
 
 
@@ -157,9 +157,9 @@ private theorem y1deriv_le252_pos (t y2 y3 y4 y5 y6 : ℝ)
     (h6l : 2 ≤ y6) (h6h : y6 ≤ 2 * hminus) :
     0 < restDerivTarget 0 cfgDerivLo (vec6 t y2 y3 y4 y5 y6) ∨
       yOfX rad2X t y2 y3 y4 y5 y6 > 2 := by
-  have hb : BoxOK y1deriv_y4le252_box := boxOK_of_check _ (by decide)
-  have hmem : (tBox y1deriv_y4le252_box).mem (vec6 t y2 y3 y4 y5 y6) :=
-    mem_box_6 (show checkSubBox y1deriv_y4le252_box (vec6 63 2 2 2 2 2) (vec6 25 1 1 1 1 1)
+  have hb : BoxOK y1derivY4le252Box := boxOK_of_check _ (by decide)
+  have hmem : (tBox y1derivY4le252Box).mem (vec6 t y2 y3 y4 y5 y6) :=
+    mem_box_6 (show checkSubBox y1derivY4le252Box (vec6 63 2 2 2 2 2) (vec6 25 1 1 1 1 1)
       (vec6 6627 15397 15397 63 15397 15397) (vec6 2500 6250 6250 25 6250 6250) = true by decide)
       (by simp only [vec6]; exact ⟨by push_cast; linarith [two_h0_rat], by push_cast; linarith
         [two_hplus_rat]⟩)
@@ -199,7 +199,7 @@ private theorem y1deriv_le252_pos (t y2 y3 y4 y5 y6 : ℝ)
            hperm cOxIdx2 (Or.inr (Or.inl rfl)) rfl (fun i => by fin_cases i <;> rfl),
            hperm cOxIdx3 (Or.inr (Or.inr rfl)) rfl (fun i => by fin_cases i <;> rfl)⟩
   have hres := restDeriv_tree_sound_analytic 0 cfgDerivLo [.rad2Gt2] [] .v4
-    y1deriv_y4le252_box y1deriv_y4le252_tree y1deriv_y4le252_ok
+    y1derivY4le252Box y1derivY4le252Tree y1deriv_y4le252_ok
     (fun _ => restBoxDom_of_rat hb.1 hb.2.2.1) (tBox_pos_of_ge2 hb.2.2.1)
     (tBox_del_of_wide8001 hb.1 hb.2.1 hb.2.2.1 hb.2.2.2) hsym _ hmem (fun _ => hdom)
   rcases hres with ⟨F, hF, hFp⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
@@ -216,9 +216,9 @@ private theorem y1deriv_ge252_pos (t y2 y3 y4 y5 y6 : ℝ)
     (h6l : 2 ≤ y6) (h6h : y6 ≤ 2 * hminus) :
     0 < restDerivTarget 0 cfgDerivHi (vec6 t y2 y3 y4 y5 y6) ∨
       yOfX rad2X t y2 y3 y4 y5 y6 > 2 := by
-  have hb : BoxOK y1deriv_y4ge252_box := boxOK_of_check _ (by decide)
-  have hmem : (tBox y1deriv_y4ge252_box).mem (vec6 t y2 y3 y4 y5 y6) :=
-    mem_box_6 (show checkSubBox y1deriv_y4ge252_box (vec6 63 2 2 63 2 2) (vec6 25 1 1 25 1 1)
+  have hb : BoxOK y1derivY4ge252Box := boxOK_of_check _ (by decide)
+  have hmem : (tBox y1derivY4ge252Box).mem (vec6 t y2 y3 y4 y5 y6) :=
+    mem_box_6 (show checkSubBox y1derivY4ge252Box (vec6 63 2 2 63 2 2) (vec6 25 1 1 25 1 1)
       (vec6 6627 15397 15397 22627417 15397 15397) (vec6 2500 6250 6250 8000000 6250 6250) = true by
         decide)
       (by simp only [vec6]; exact ⟨by push_cast; linarith [two_h0_rat], by push_cast; linarith
@@ -260,7 +260,7 @@ private theorem y1deriv_ge252_pos (t y2 y3 y4 y5 y6 : ℝ)
            hperm cOxIdx2 (Or.inr (Or.inl rfl)) rfl (fun i => by fin_cases i <;> rfl),
            hperm cOxIdx3 (Or.inr (Or.inr rfl)) rfl (fun i => by fin_cases i <;> rfl)⟩
   have hres := restDeriv_tree_sound_analytic 0 cfgDerivHi [.rad2Gt2] [] .v4
-    y1deriv_y4ge252_box y1deriv_y4ge252_tree y1deriv_y4ge252_ok
+    y1derivY4ge252Box y1derivY4ge252Tree y1deriv_y4ge252_ok
     (fun _ => restBoxDom_of_rat hb.1 hb.2.2.1) (tBox_pos_of_ge2 hb.2.2.1)
     (tBox_del_of_wide8001 hb.1 hb.2.1 hb.2.2.1 hb.2.2.2) hsym _ hmem (fun _ => hdom)
   rcases hres with ⟨F, hF, hFp⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
@@ -312,7 +312,7 @@ private theorem run_face_4 (cfg : RestFormulaCfg)
       (vec6 y1c c2 2 lo4 2 c6))
     (hy1c_ge_h0 : 2 * h0 ≤ y1c) :
     0 < restGamma4F cfg (vec6 y1c a2 a3 a4 a5 a6) ∨
-      yOfX rad2X y1c a2 a3 a4 a5 a6 > 2 ∨ eta_y (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1c a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
   have hdom_mk : ∀ c2 c3 c4 c5 c6 : ℝ, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 ≤ c3 → c3 ≤ 2 * hminus →
       lo4 ≤ c4 → c4 ≤ a4 → 2 ≤ c5 → c5 ≤ 2 * hminus → 2 ≤ c6 → c6 ≤ 2 * hminus →
       RestCornerDom (vec6 y1c c2 c3 c4 c5 c6) := fun c2 c3 c4 c5 c6 h2l h2h h3l h3h h4l h4h h5l h5h
@@ -424,15 +424,15 @@ private theorem fhbInnerFace
     (ha4l : 2 ≤ a4) (ha4h : a4 ≤ 2 * hminus) (ha5l : 2 ≤ a5) (ha5h : a5 ≤ 2 * hminus)
     (ha6l : 2 ≤ a6) (ha6h : a6 ≤ 2 * hminus) (hin : a2 ≤ 421 / 200 ∧ a6 ≤ 421 / 200) :
     0 < restGamma4F cfgFhbM0 (vec6 (521 / 200) a2 a3 a4 a5 a6) ∨
-      yOfX rad2X (521 / 200) a2 a3 a4 a5 a6 > 2 ∨ eta_y (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X (521 / 200) a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
   exact run_face_4 cfgFhbM0 rfl rfl rfl rfl (fun i => by fin_cases i <;> rfl)
     (fun x y => x ≤ 421 / 200 ∧ y ≤ 421 / 200) (fun _ _ h => ⟨h.2, h.1⟩) none (fun _ _ _ h =>
       h)
     (521 / 200) 2 (by norm_num) (by norm_num) le_rfl
     [.deriv 2 cfgFhbM0, .deriv 4 cfgFhbM0, .gamma4 cfgFhbM0]
     [.deriv 4 cfgFhbM0, .gamma4 cfgFhbM0] [.deriv 3 cfgFhbM0, .gamma4 cfgFhbM0]
-    fhb_in_s1_box fhb_in_s2_box fhb_in_s3_box fhb_in_s4_box
-    fhb_in_s1_tree fhb_in_s2_tree fhb_in_s3_tree fhb_in_s4_tree
+    fhbInS1Box fhbInS2Box fhbInS3Box fhbInS4Box
+    fhbInS1Tree fhbInS2Tree fhbInS3Tree fhbInS4Tree
     fhb_in_s1_ok fhb_in_s2_ok fhb_in_s3_ok fhb_in_s4_ok
     (by
       intro s hs
@@ -459,7 +459,7 @@ private theorem fhbInnerFace
     (boxOK_of_check _ (by decide)) (boxLmOK_of_check (by decide))
     a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l (le_trans ha4h (le_of_lt two_hminus_lt_two_h0))
       ha5l ha5h ha6l ha6h hin
-    (fun c3 c5 h3l h3h h5l h5h => mem_box_6 (show checkSubBox fhb_in_s1_box (vec6 521 2 2 2 2
+    (fun c3 c5 h3l h3h h5l h5h => mem_box_6 (show checkSubBox fhbInS1Box (vec6 521 2 2 2 2
       2) (vec6 200 1 1 1 1 1)
       (vec6 521 421 15397 15397 15397 421) (vec6 200 200 6250 6250 6250 200) = true by decide)
       (by simp only [vec6]; exact ⟨le_rfl, le_rfl⟩)
@@ -471,7 +471,7 @@ private theorem fhbInnerFace
       (by simp only [vec6]; exact ⟨by norm_num; exact h5l, by push_cast; linarith
         [two_hminus_hi_rat]⟩)
       (by simp only [vec6]; exact ⟨by norm_num; exact ha6l, by push_cast; exact hin.2⟩))
-    (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h hPc => mem_box_6 (show checkSubBox fhb_in_s2_box
+    (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h hPc => mem_box_6 (show checkSubBox fhbInS2Box
       (vec6 521 2 2 2 2 2) (vec6 200 1 1 1 1 1)
       (vec6 521 421 2 15397 15397 421) (vec6 200 200 1 6250 6250 200) = true by decide)
       (by simp only [vec6]; exact ⟨le_rfl, le_rfl⟩)
@@ -482,7 +482,7 @@ private theorem fhbInnerFace
       (by simp only [vec6]; exact ⟨by norm_num; exact h5l, by push_cast; linarith
         [two_hminus_hi_rat]⟩)
       (by simp only [vec6]; exact ⟨by norm_num; exact h6l, by push_cast; exact hPc.2⟩))
-    (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h hPc => mem_box_6 (show checkSubBox fhb_in_s3_box
+    (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h hPc => mem_box_6 (show checkSubBox fhbInS3Box
       (vec6 521 2 2 2 2 2) (vec6 200 1 1 1 1 1)
       (vec6 521 421 2 15397 2 421) (vec6 200 200 1 6250 1 200) = true by decide)
       (by simp only [vec6]; exact ⟨le_rfl, le_rfl⟩)
@@ -492,7 +492,7 @@ private theorem fhbInnerFace
         [two_hminus_hi_rat]⟩)
       (by simp only [vec6]; norm_num)
       (by simp only [vec6]; exact ⟨by norm_num; exact h6l, by push_cast; exact hPc.2⟩))
-    (fun c2 c6 h2l h2h h6l h6h hPc => mem_box_6 (show checkSubBox fhb_in_s4_box (vec6 521 2 2
+    (fun c2 c6 h2l h2h h6l h6h hPc => mem_box_6 (show checkSubBox fhbInS4Box (vec6 521 2 2
       2 2 2) (vec6 200 1 1 1 1 1)
       (vec6 521 421 2 2 2 421) (vec6 200 200 1 1 1 200) = true by decide)
       (by simp only [vec6]; exact ⟨le_rfl, le_rfl⟩)
@@ -511,7 +511,7 @@ theorem fhb_m0_close (a1 a2 a3 a4 a5 a6 : ℝ)
     (ha5l : 2 ≤ a5) (ha5h : a5 ≤ 2 * hminus)
     (ha6l : 2 ≤ a6) (ha6h : a6 ≤ 2 * hminus) :
     gamma4fgcy a1 a2 a3 a4 a5 a6 lmfun > 0.0057 ∨
-      yOfX rad2X a1 a2 a3 a4 a5 a6 > 2 ∨ eta_y a1 a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X a1 a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths a1 a2 a6 ^ 2 < 1.34 ^ 2 := by
   have hderiv : ∀ t : ℝ, 2 * h0 ≤ t → t ≤ a1 →
       0 < restDerivTarget 0 cfgFhbM0 (vec6 t a2 a3 a4 a5 a6) ∨ yOfX rad2X t a2 a3 a4 a5 a6 > 2 := by
     intro t htl hth
@@ -539,15 +539,15 @@ theorem fhb_m0_close (a1 a2 a3 a4 a5 a6 : ℝ)
       · exact Or.inr (Or.inl hR)
       · exact Or.inr (Or.inr hE)
   · have hface : 0 < restGamma4F cfgFhbM0 (vec6 (2 * h0) a2 a3 a4 a5 a6) ∨
-        yOfX rad2X (2 * h0) a2 a3 a4 a5 a6 > 2 ∨ eta_y (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 :=
+        yOfX rad2X (2 * h0) a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 :=
       run_face_4 cfgFhbM0 rfl rfl rfl rfl (fun i => by fin_cases i <;> rfl)
         (fun x y => ¬ (x ≤ 421 / 200 ∧ y ≤ 421 / 200)) (fun _ _ h h' => h ⟨h'.2, h'.1⟩)
         (some ⟨421, 199⟩) (fun _ _ h h' => h (by norm_num [qrToQ_def] at h'; exact h'))
         (2 * h0) 2 (by linarith [two_h0_rat]) (by linarith [two_h0_rat]) le_rfl
         [.deriv 2 cfgFhbM0, .deriv 4 cfgFhbM0, .gamma4 cfgFhbM0]
         [.deriv 4 cfgFhbM0, .gamma4 cfgFhbM0] [.deriv 3 cfgFhbM0, .gamma4 cfgFhbM0]
-        fhb_out_s1_box fhb_out_s2_box fhb_out_s3_box fhb_out_s4_box
-        fhb_out_s1_tree fhb_out_s2_tree fhb_out_s3_tree fhb_out_s4_tree
+        fhbOutS1Box fhbOutS2Box fhbOutS3Box fhbOutS4Box
+        fhbOutS1Tree fhbOutS2Tree fhbOutS3Tree fhbOutS4Tree
         fhb_out_s1_ok fhb_out_s2_ok fhb_out_s3_ok fhb_out_s4_ok
         (by
           intro s hs
@@ -574,7 +574,7 @@ theorem fhb_m0_close (a1 a2 a3 a4 a5 a6 : ℝ)
         (boxOK_of_check _ (by decide)) (boxLmOK_of_check (by decide))
         a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l (le_trans ha4h (le_of_lt two_hminus_lt_two_h0)) ha5l
           ha5h ha6l ha6h hin
-        (fun c3 c5 h3l h3h h5l h5h => mem_box_6 (show checkSubBox fhb_out_s1_box (vec6 63 2 2 2 2 2)
+        (fun c3 c5 h3l h3h h5l h5h => mem_box_6 (show checkSubBox fhbOutS1Box (vec6 63 2 2 2 2 2)
           (vec6 25 1 1 1 1 1)
           (vec6 63 15397 15397 15397 15397 15397) (vec6 25 6250 6250 6250 6250 6250) = true by
             decide)
@@ -590,7 +590,7 @@ theorem fhb_m0_close (a1 a2 a3 a4 a5 a6 : ℝ)
             [two_hminus_hi_rat]⟩)
           (by simp only [vec6]; exact ⟨by norm_num; exact ha6l, by push_cast; linarith
             [two_hminus_hi_rat]⟩))
-        (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h _ => mem_box_6 (show checkSubBox fhb_out_s2_box (vec6
+        (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h _ => mem_box_6 (show checkSubBox fhbOutS2Box (vec6
           63 2 2 2 2 2) (vec6 25 1 1 1 1 1)
           (vec6 63 15397 2 15397 15397 15397) (vec6 25 6250 1 6250 6250 6250) = true by decide)
           (by simp only [vec6]; exact ⟨by push_cast; linarith [two_h0_rat], by push_cast; linarith
@@ -604,7 +604,7 @@ theorem fhb_m0_close (a1 a2 a3 a4 a5 a6 : ℝ)
             [two_hminus_hi_rat]⟩)
           (by simp only [vec6]; exact ⟨by norm_num; exact h6l, by push_cast; linarith
             [two_hminus_hi_rat]⟩))
-        (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h _ => mem_box_6 (show checkSubBox fhb_out_s3_box (vec6
+        (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h _ => mem_box_6 (show checkSubBox fhbOutS3Box (vec6
           63 2 2 2 2 2) (vec6 25 1 1 1 1 1)
           (vec6 63 15397 2 15397 2 15397) (vec6 25 6250 1 6250 1 6250) = true by decide)
           (by simp only [vec6]; exact ⟨by push_cast; linarith [two_h0_rat], by push_cast; linarith
@@ -617,7 +617,7 @@ theorem fhb_m0_close (a1 a2 a3 a4 a5 a6 : ℝ)
           (by simp only [vec6]; norm_num)
           (by simp only [vec6]; exact ⟨by norm_num; exact h6l, by push_cast; linarith
             [two_hminus_hi_rat]⟩))
-        (fun c2 c6 h2l h2h h6l h6h _ => mem_box_6 (show checkSubBox fhb_out_s4_box (vec6 63 2 2 2 2
+        (fun c2 c6 h2l h2h h6l h6h _ => mem_box_6 (show checkSubBox fhbOutS4Box (vec6 63 2 2 2 2
           2) (vec6 25 1 1 1 1 1)
           (vec6 63 15397 2 2 2 15397) (vec6 25 6250 1 1 1 6250) = true by decide)
           (by simp only [vec6]; exact ⟨by push_cast; linarith [two_h0_rat], by push_cast; linarith
@@ -666,7 +666,7 @@ private theorem run_5400_L_face (P : ℝ → ℝ → Prop) (hP_sym : ∀ a2 a6, 
     (hb3 : BoxOK b3) (hlm3b : BoxLmOK (cfg54M0 false) b3)
     (h2h0 : ∀ c2 c6, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 ≤ c6 → c6 ≤ 2 * hminus → P c2 c6 →
       0 < restGamma4F (cfg54M0 true) (vec6 y1c c2 2 (2 * h0) 2 c6) ∨
-      yOfX rad2X y1c c2 2 (2 * h0) 2 c6 > 2 ∨ eta_y (2 * hplus) c2 c6 ^ 2 < 1.34 ^ 2)
+      yOfX rad2X y1c c2 2 (2 * h0) 2 c6 > 2 ∨ etaAtEdgeLengths (2 * hplus) c2 c6 ^ 2 < 1.34 ^ 2)
     (y2 y3 y4 y5 y6 : ℝ)
     (h2l : 2 ≤ y2) (h2h : y2 ≤ 2 * hminus) (h3l : 2 ≤ y3) (h3h : y3 ≤ 2 * hminus)
     (h4l : 2 * h0 ≤ y4) (h4h : y4 ≤ Real.sqrt 8)
@@ -679,7 +679,7 @@ private theorem run_5400_L_face (P : ℝ → ℝ → Prop) (hP_sym : ∀ a2 a6, 
     (hsub3 : ∀ c2 c4 c6, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 * h0 ≤ c4 → c4 ≤ y4 → 2 ≤ c6 → c6 ≤ 2 * hminus
       → P c2 c6 → (tBox b3).mem (vec6 y1c c2 2 c4 2 c6)) :
     0 < restGamma4F (cfg54M0 false) (vec6 y1c y2 y3 y4 y5 y6) ∨
-      yOfX rad2X y1c y2 y3 y4 y5 y6 > 2 ∨ eta_y (2 * hplus) y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1c y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths (2 * hplus) y2 y6 ^ 2 < 1.34 ^ 2 := by
   have hdom_mk : ∀ c2 c3 c4 c5 c6 : ℝ, 2 ≤ c2 → c2 ≤ 2 * hminus → 2 ≤ c3 → c3 ≤ 2 * hminus →
       2 * h0 ≤ c4 → c4 ≤ Real.sqrt 8 → 2 ≤ c5 → c5 ≤ 2 * hminus → 2 ≤ c6 → c6 ≤ 2 * hminus →
       RestCornerDom (vec6 y1c c2 c3 c4 c5 c6) := fun c2 c3 c4 c5 c6 h2l h2h h3l h3h h4l h4h h5l h5h
@@ -790,7 +790,7 @@ private theorem q5400InnerFace : ∀ a2 a3 a4 a5 a6 : ℝ,
       2 * hminus ≤ a4 → a4 ≤ 2 * h0 → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       a2 ≤ 421 / 200 ∧ a6 ≤ 421 / 200 →
       0 < restGamma4F (cfg54M0 true) (vec6 (521 / 200) a2 a3 a4 a5 a6) ∨
-      yOfX rad2X (521 / 200) a2 a3 a4 a5 a6 > 2 ∨ eta_y (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X (521 / 200) a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
     intro a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h hPa
     exact run_face_4 (cfg54M0 true) rfl rfl rfl rfl (fun i => by fin_cases i <;> rfl)
       (fun x y => x ≤ 421 / 200 ∧ y ≤ 421 / 200) (fun _ _ h => ⟨h.2, h.1⟩) none (fun _ _ _ h =>
@@ -798,8 +798,8 @@ private theorem q5400InnerFace : ∀ a2 a3 a4 a5 a6 : ℝ,
       (521 / 200) (4927 / 2000) (by norm_num) (by norm_num) (by norm_num)
       [.deriv 2 (cfg54M0 true), .deriv 4 (cfg54M0 true)]
       [.deriv 4 (cfg54M0 true)] [.deriv 3 (cfg54M0 true), .gamma4 (cfg54M0 true)]
-      m54_in_s1_box m54_in_s2_box m54_in_s3_box m54_in_s4_box
-      m54_in_s1_tree m54_in_s2_tree m54_in_s3_tree m54_in_s4_tree
+      m54InS1Box m54InS2Box m54InS3Box m54InS4Box
+      m54InS1Tree m54InS2Tree m54InS3Tree m54InS4Tree
       m54_in_s1_ok m54_in_s2_ok m54_in_s3_ok m54_in_s4_ok
       (by
         intro s hs
@@ -824,7 +824,7 @@ private theorem q5400InnerFace : ∀ a2 a3 a4 a5 a6 : ℝ,
       (boxOK_of_check _ (by decide)) (boxLmOK_of_check (by decide))
       a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h (by linarith [two_hminus_lo_rat]) ha4h ha5l ha5h ha6l
         ha6h hPa
-      (fun c3 c5 h3l h3h h5l h5h => mem_box_6 (show checkSubBox m54_in_s1_box (vec6 521 2 2 4927
+      (fun c3 c5 h3l h3h h5l h5h => mem_box_6 (show checkSubBox m54InS1Box (vec6 521 2 2 4927
         2 2) (vec6 200 1 1 2000 1 1)
         (vec6 521 421 15397 63 15397 421) (vec6 200 200 6250 25 6250 200) = true by decide)
         (by simp only [vec6]; exact ⟨le_rfl, le_rfl⟩)
@@ -839,7 +839,7 @@ private theorem q5400InnerFace : ∀ a2 a3 a4 a5 a6 : ℝ,
         (by simp only [vec6]; exact ⟨by norm_num; exact h5l, by push_cast; linarith
           [two_hminus_hi_rat]⟩)
         (by simp only [vec6]; exact ⟨by norm_num; exact ha6l, by push_cast; exact hPa.2⟩))
-      (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h hPc => mem_box_6 (show checkSubBox m54_in_s2_box
+      (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h hPc => mem_box_6 (show checkSubBox m54InS2Box
         (vec6 521 2 2 4927 2 2) (vec6 200 1 1 2000 1 1)
         (vec6 521 421 2 63 15397 421) (vec6 200 200 1 25 6250 200) = true by decide)
         (by simp only [vec6]; exact ⟨le_rfl, le_rfl⟩)
@@ -853,7 +853,7 @@ private theorem q5400InnerFace : ∀ a2 a3 a4 a5 a6 : ℝ,
         (by simp only [vec6]; exact ⟨by norm_num; exact h5l, by push_cast; linarith
           [two_hminus_hi_rat]⟩)
         (by simp only [vec6]; exact ⟨by norm_num; exact h6l, by push_cast; exact hPc.2⟩))
-      (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h hPc => mem_box_6 (show checkSubBox m54_in_s3_box
+      (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h hPc => mem_box_6 (show checkSubBox m54InS3Box
         (vec6 521 2 2 4927 2 2) (vec6 200 1 1 2000 1 1)
         (vec6 521 421 2 63 2 421) (vec6 200 200 1 25 1 200) = true by decide)
         (by simp only [vec6]; exact ⟨le_rfl, le_rfl⟩)
@@ -863,7 +863,7 @@ private theorem q5400InnerFace : ∀ a2 a3 a4 a5 a6 : ℝ,
           [two_h0_rat]⟩)
         (by simp only [vec6]; norm_num)
         (by simp only [vec6]; exact ⟨by norm_num; exact h6l, by push_cast; exact hPc.2⟩))
-      (fun c2 c6 h2l h2h h6l h6h hPc => mem_box_6 (show checkSubBox m54_in_s4_box (vec6 521 2 2
+      (fun c2 c6 h2l h2h h6l h6h hPc => mem_box_6 (show checkSubBox m54InS4Box (vec6 521 2 2
         4927 2 2) (vec6 200 1 1 2000 1 1)
         (vec6 521 421 2 4927 2 421) (vec6 200 200 1 2000 1 200) = true by decide)
         (by simp only [vec6]; exact ⟨le_rfl, le_rfl⟩)
@@ -879,7 +879,7 @@ private theorem q5400OuterFace : ∀ a2 a3 a4 a5 a6 : ℝ,
       2 * hminus ≤ a4 → a4 ≤ 2 * h0 → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       ¬ (a2 ≤ 421 / 200 ∧ a6 ≤ 421 / 200) →
       0 < restGamma4F (cfg54M0 true) (vec6 (2 * h0) a2 a3 a4 a5 a6) ∨
-      yOfX rad2X (2 * h0) a2 a3 a4 a5 a6 > 2 ∨ eta_y (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X (2 * h0) a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
     intro a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h hPa
     exact run_face_4 (cfg54M0 true) rfl rfl rfl rfl (fun i => by fin_cases i <;> rfl)
       (fun x y => ¬ (x ≤ 421 / 200 ∧ y ≤ 421 / 200)) (fun _ _ h h' => h ⟨h'.2, h'.1⟩)
@@ -887,8 +887,8 @@ private theorem q5400OuterFace : ∀ a2 a3 a4 a5 a6 : ℝ,
       (2 * h0) (4927 / 2000) (by linarith [two_h0_rat]) (by linarith [two_h0_rat]) (by norm_num)
       [.deriv 2 (cfg54M0 true), .deriv 4 (cfg54M0 true)]
       [.deriv 4 (cfg54M0 true)] [.deriv 3 (cfg54M0 true), .gamma4 (cfg54M0 true)]
-      m54_out_s1_box m54_out_s2_box m54_out_s3_box m54_out_s4_box
-      m54_out_s1_tree m54_out_s2_tree m54_out_s3_tree m54_out_s4_tree
+      m54OutS1Box m54OutS2Box m54OutS3Box m54OutS4Box
+      m54OutS1Tree m54OutS2Tree m54OutS3Tree m54OutS4Tree
       m54_out_s1_ok m54_out_s2_ok m54_out_s3_ok m54_out_s4_ok
       (by
         intro s hs
@@ -913,7 +913,7 @@ private theorem q5400OuterFace : ∀ a2 a3 a4 a5 a6 : ℝ,
       (boxOK_of_check _ (by decide)) (boxLmOK_of_check (by decide))
       a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h (by linarith [two_hminus_lo_rat]) ha4h ha5l ha5h ha6l
         ha6h hPa
-      (fun c3 c5 h3l h3h h5l h5h => mem_box_6 (show checkSubBox m54_out_s1_box (vec6 63 2 2 4927 2
+      (fun c3 c5 h3l h3h h5l h5h => mem_box_6 (show checkSubBox m54OutS1Box (vec6 63 2 2 4927 2
         2) (vec6 25 1 1 2000 1 1)
         (vec6 63 15397 15397 63 15397 15397) (vec6 25 6250 6250 25 6250 6250) = true by decide)
         (by simp only [vec6]; exact ⟨by push_cast; linarith [two_h0_rat], by push_cast; linarith
@@ -931,7 +931,7 @@ private theorem q5400OuterFace : ∀ a2 a3 a4 a5 a6 : ℝ,
           [two_hminus_hi_rat]⟩)
         (by simp only [vec6]; exact ⟨by norm_num; exact ha6l, by push_cast; linarith
           [two_hminus_hi_rat]⟩))
-      (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h _ => mem_box_6 (show checkSubBox m54_out_s2_box (vec6
+      (fun c2 c5 c6 h2l h2h h5l h5h h6l h6h _ => mem_box_6 (show checkSubBox m54OutS2Box (vec6
         63 2 2 4927 2 2) (vec6 25 1 1 2000 1 1)
         (vec6 63 15397 2 63 15397 15397) (vec6 25 6250 1 25 6250 6250) = true by decide)
         (by simp only [vec6]; exact ⟨by push_cast; linarith [two_h0_rat], by push_cast; linarith
@@ -948,7 +948,7 @@ private theorem q5400OuterFace : ∀ a2 a3 a4 a5 a6 : ℝ,
           [two_hminus_hi_rat]⟩)
         (by simp only [vec6]; exact ⟨by norm_num; exact h6l, by push_cast; linarith
           [two_hminus_hi_rat]⟩))
-      (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h _ => mem_box_6 (show checkSubBox m54_out_s3_box (vec6
+      (fun c2 c4 c6 h2l h2h h4l h4h h6l h6h _ => mem_box_6 (show checkSubBox m54OutS3Box (vec6
         63 2 2 4927 2 2) (vec6 25 1 1 2000 1 1)
         (vec6 63 15397 2 63 2 15397) (vec6 25 6250 1 25 1 6250) = true by decide)
         (by simp only [vec6]; exact ⟨by push_cast; linarith [two_h0_rat], by push_cast; linarith
@@ -961,7 +961,7 @@ private theorem q5400OuterFace : ∀ a2 a3 a4 a5 a6 : ℝ,
         (by simp only [vec6]; norm_num)
         (by simp only [vec6]; exact ⟨by norm_num; exact h6l, by push_cast; linarith
           [two_hminus_hi_rat]⟩))
-      (fun c2 c6 h2l h2h h6l h6h _ => mem_box_6 (show checkSubBox m54_out_s4_box (vec6 63 2 2 4927
+      (fun c2 c6 h2l h2h h6l h6h _ => mem_box_6 (show checkSubBox m54OutS4Box (vec6 63 2 2 4927
         2 2) (vec6 25 1 1 2000 1 1)
         (vec6 63 15397 2 4927 2 15397) (vec6 25 6250 1 2000 1 6250) = true by decide)
         (by simp only [vec6]; exact ⟨by push_cast; linarith [two_h0_rat], by push_cast; linarith
@@ -983,7 +983,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
     (h5l : 2 ≤ y5) (h5h : y5 ≤ 2 * hminus)
     (h6l : 2 ≤ y6) (h6h : y6 ≤ 2 * hminus) :
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun / 2 + betaBumpLb > 0.0057 ∨
-      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
   have hderivM : ∀ t a4 : ℝ, 2 * h0 ≤ t → t ≤ y1 → 2 * hminus ≤ a4 → a4 ≤ 2 * h0 →
       0 < restDerivTarget 0 (cfg54M0 true) (vec6 t y2 y3 a4 y5 y6) ∨ yOfX rad2X t y2 y3 a4 y5 y6 > 2
         := by
@@ -1021,7 +1021,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
       · have hfaceL := run_5400_L_face (fun x y => x ≤ 421 / 200 ∧ y ≤ 421 / 200) (fun _ _ h =>
         ⟨h.2, h.1⟩)
           none (fun _ _ _ h => h) (521 / 200) (by norm_num) (by norm_num) (by linarith [two_h0_rat])
-          l54_in_s1_box l54_in_s2_box l54_in_s3_box l54_in_s1_tree l54_in_s2_tree l54_in_s3_tree
+          l54InS1Box l54InS2Box l54InS3Box l54InS1Tree l54InS2Tree l54InS3Tree
           l54_in_s1_ok l54_in_s2_ok l54_in_s3_ok
           (boxOK_of_check _ (by decide)) (boxLmOK_of_check (by decide))
           (boxOK_of_check _ (by decide)) (boxLmOK_of_check (by decide))
@@ -1031,7 +1031,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
             linarith [nb17_two_hminus_bounds.1]) (le_of_lt two_hminus_lt_two_h0) le_rfl le_rfl (by
             linarith [nb17_two_hminus_bounds.1]) h6l' h6h' hPc)
           y2 y3 y4 y5 y6 h2l h2h h3l h3h (le_of_not_ge hy4) h4h h5l h5h h6l h6h hin
-          (fun c3 c5 h3l' h3h' h5l' h5h' => mem_box_6 (show checkSubBox l54_in_s1_box (vec6 521 2 2
+          (fun c3 c5 h3l' h3h' h5l' h5h' => mem_box_6 (show checkSubBox l54InS1Box (vec6 521 2 2
             63 2 2) (vec6 200 1 1 25 1 1)
             (vec6 521 421 15397 22627417 15397 421) (vec6 200 200 6250 8000000 6250 200) = true by
               decide)
@@ -1045,7 +1045,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
               [two_hminus_hi_rat]⟩)
             (by simp only [vec6]; exact ⟨by norm_num; exact h6l, by push_cast; exact hin.2⟩))
           (fun c2 c5 c6 h2l' h2h' h5l' h5h' h6l' h6h' hPc => mem_box_6 (show checkSubBox
-            l54_in_s2_box (vec6 521 2 2 63 2 2) (vec6 200 1 1 25 1 1)
+            l54InS2Box (vec6 521 2 2 63 2 2) (vec6 200 1 1 25 1 1)
             (vec6 521 421 2 22627417 15397 421) (vec6 200 200 1 8000000 6250 200) = true by decide)
             (by simp only [vec6]; exact ⟨le_rfl, le_rfl⟩)
             (by simp only [vec6]; exact ⟨by norm_num; exact h2l', by push_cast; exact hPc.1⟩)
@@ -1056,7 +1056,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
               [two_hminus_hi_rat]⟩)
             (by simp only [vec6]; exact ⟨by norm_num; exact h6l', by push_cast; exact hPc.2⟩))
           (fun c2 c4 c6 h2l' h2h' h4l' h4h' h6l' h6h' hPc => mem_box_6 (show checkSubBox
-            l54_in_s3_box (vec6 521 2 2 63 2 2) (vec6 200 1 1 25 1 1)
+            l54InS3Box (vec6 521 2 2 63 2 2) (vec6 200 1 1 25 1 1)
             (vec6 521 421 2 22627417 2 421) (vec6 200 200 1 8000000 1 200) = true by decide)
             (by simp only [vec6]; exact ⟨le_rfl, le_rfl⟩)
             (by simp only [vec6]; exact ⟨by norm_num; exact h2l', by push_cast; exact hPc.1⟩)
@@ -1096,7 +1096,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
       h ⟨h'.2, h'.1⟩)
         (some ⟨421, 199⟩) (fun _ _ h h' => h (by norm_num [qrToQ_def] at h'; exact h'))
         (2 * h0) (by linarith [two_h0_rat]) (by linarith [two_h0_rat]) le_rfl
-        l54_out_s1_box l54_out_s2_box l54_out_s3_box l54_out_s1_tree l54_out_s2_tree l54_out_s3_tree
+        l54OutS1Box l54OutS2Box l54OutS3Box l54OutS1Tree l54OutS2Tree l54OutS3Tree
         l54_out_s1_ok l54_out_s2_ok l54_out_s3_ok
         (boxOK_of_check _ (by decide)) (boxLmOK_of_check (by decide))
         (boxOK_of_check _ (by decide)) (boxLmOK_of_check (by decide))
@@ -1105,7 +1105,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
           linarith [nb17_two_hminus_bounds.1]) (le_of_lt two_hminus_lt_two_h0) le_rfl le_rfl (by
           linarith [nb17_two_hminus_bounds.1]) h6l' h6h' hPc)
         y2 y3 y4 y5 y6 h2l h2h h3l h3h (le_of_not_ge hy4) h4h h5l h5h h6l h6h hin
-        (fun c3 c5 h3l' h3h' h5l' h5h' => mem_box_6 (show checkSubBox l54_out_s1_box (vec6 63 2 2 63
+        (fun c3 c5 h3l' h3h' h5l' h5h' => mem_box_6 (show checkSubBox l54OutS1Box (vec6 63 2 2 63
           2 2) (vec6 25 1 1 25 1 1)
           (vec6 63 15397 15397 22627417 15397 15397) (vec6 25 6250 6250 8000000 6250 6250) = true by
             decide)
@@ -1121,7 +1121,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
             [two_hminus_hi_rat]⟩)
           (by simp only [vec6]; exact ⟨by norm_num; exact h6l, by push_cast; linarith
             [two_hminus_hi_rat]⟩))
-        (fun c2 c5 c6 h2l' h2h' h5l' h5h' h6l' h6h' _ => mem_box_6 (show checkSubBox l54_out_s2_box
+        (fun c2 c5 c6 h2l' h2h' h5l' h5h' h6l' h6h' _ => mem_box_6 (show checkSubBox l54OutS2Box
           (vec6 63 2 2 63 2 2) (vec6 25 1 1 25 1 1)
           (vec6 63 15397 2 22627417 15397 15397) (vec6 25 6250 1 8000000 6250 6250) = true by
             decide)
@@ -1136,7 +1136,7 @@ theorem q5400_m0_close (y1 y2 y3 y4 y5 y6 : ℝ)
             [two_hminus_hi_rat]⟩)
           (by simp only [vec6]; exact ⟨by norm_num; exact h6l', by push_cast; linarith
             [two_hminus_hi_rat]⟩))
-        (fun c2 c4 c6 h2l' h2h' h4l' h4h' h6l' h6h' _ => mem_box_6 (show checkSubBox l54_out_s3_box
+        (fun c2 c4 c6 h2l' h2h' h4l' h4h' h6l' h6h' _ => mem_box_6 (show checkSubBox l54OutS3Box
           (vec6 63 2 2 63 2 2) (vec6 25 1 1 25 1 1)
           (vec6 63 15397 2 22627417 2 15397) (vec6 25 6250 1 8000000 1 6250) = true by decide)
           (by simp only [vec6]; exact ⟨by push_cast; linarith [two_h0_rat], by push_cast; linarith

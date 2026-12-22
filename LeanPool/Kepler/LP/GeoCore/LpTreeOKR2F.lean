@@ -85,7 +85,7 @@ namespace LpGeoState
 
 /-- Construct the root `LpGeoState` from `Contravening V` + `FanHypermapIsoList`
 for any `GoodList` graph `L` with `GoodListNodesTl L hL'`. -/
-theorem exists_of_root (hmain : lp_main_estimate)
+theorem exists_of_root (hmain : lpMainEstimate)
     {V : Set V3} {hfan : FAN 0 V (ESTD V)} {L : fgraph ℕ}
     (hL' : Kepler.Assembly.GoodList L)
     (hnodes : GoodListNodesTl L hL')
@@ -110,7 +110,7 @@ theorem exists_of_root (hmain : lp_main_estimate)
 /-- At any unsplit (`std = true`) state, `ModelSatR2` holds unconditionally
 (via H1a `GeoCoreXBody.modelSatR2_of_ctx`). -/
 theorem modelSatR2_of_std (st : LpGeoState) (hstd : st.std = true)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     ModelSatR2 st.ctx.gdata true st.ctx.P :=
   modelSatR2_of_ctx st.ctx (st.hE_std hstd) st.hc hlpineq hmain
 
@@ -214,7 +214,7 @@ theorem treeWalkGeo (step cg) {g acc t} (h : TreeOKGeo step cg g acc t) :
 /-- **M3 / `TreeOKR2` seamless embedding into `TreeOKGeo`**:
 any root (`std = true`) `TreeOKR2` certificate (including all 19,237 M3 graphs!)
 immediately yields a `TreeOKGeo` certificate via `GeoCoreXBody.modelSatR2_of_ctx`! -/
-theorem TreeOKGeo.ofTreeOKR2 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem TreeOKGeo.ofTreeOKR2 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {bc cgR2 g t} (h : TreeOKR2 bc cgR2 g (fun P => MainSatX g P) t)
     (step : LpSplitNode → Nat → LpGeoState → LpGeoState → Prop)
     (cg : LpSplitNode → Nat → GraphData → GraphData)
@@ -563,7 +563,7 @@ theorem TreeOKGeo.splitPent
 every tame archive graph `L ∈ tameArchiveLists` has a `TreeOKGeo` refutation tree
 starting from the root (`std = true`) state.  Subsumes M3 (single-terminal `TreeOKR2`),
 M2.5 (462 face-only `quad`/`pent` split trees), and mixed-16 trees uniformly! -/
-def LpArchiveCertifiedGeo (_hlpineq : LpIneqs) (_hmain : lp_main_estimate) : Prop :=
+def LpArchiveCertifiedGeo (_hlpineq : LpIneqs) (_hmain : lpMainEstimate) : Prop :=
   ∀ L ∈ Kepler.Assembly.tameArchiveLists,
     ∃ (t : LpCaseTree)
       (step : LpSplitNode → Nat → LpGeoState → LpGeoState → Prop)
@@ -572,7 +572,7 @@ def LpArchiveCertifiedGeo (_hlpineq : LpIneqs) (_hmain : lp_main_estimate) : Pro
 
 /-- **Per-graph refutation from `TreeOKGeo`**: proves `¬Contravening V` for a
 single `GoodList` graph `L` with `GoodListNodesTl L hL'` directly from its `TreeOKGeo` tree! -/
-theorem not_contravening_of_treeOKGeo (hmain : lp_main_estimate)
+theorem not_contravening_of_treeOKGeo (hmain : lpMainEstimate)
     {L : fgraph ℕ} (hL' : Kepler.Assembly.GoodList L) (hnodes : GoodListNodesTl L hL')
     {step cg t} (htree : TreeOKGeo step cg ⟨L⟩ (fun st => st.std = true) t) :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
@@ -587,9 +587,9 @@ byte-for-byte with ZERO DEF-FIX, consuming `LpArchiveCertifiedGeo` + `hnodesAll`
 theorem lpCoverBridgeGeo
     (hnodesAll : ∀ L ∈ Kepler.Assembly.tameArchiveLists,
       ∃ hL : Kepler.Assembly.GoodList L, GoodListNodesTl L hL)
-    (hcert : ∀ (hlpineq : LpIneqs) (hmain : lp_main_estimate),
+    (hcert : ∀ (hlpineq : LpIneqs) (hmain : lpMainEstimate),
       LpArchiveCertifiedGeo hlpineq hmain)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -603,9 +603,9 @@ theorem lpCoverBridgeGeo
 theorem lpArchiveCertificates_of_coverGeo
     (hnodesAll : ∀ L ∈ Kepler.Assembly.tameArchiveLists,
       ∃ hL : Kepler.Assembly.GoodList L, GoodListNodesTl L hL)
-    (hcert : ∀ (hlpineq : LpIneqs) (hmain : lp_main_estimate),
+    (hcert : ∀ (hlpineq : LpIneqs) (hmain : lpMainEstimate),
       LpArchiveCertifiedGeo hlpineq hmain)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -614,7 +614,7 @@ theorem lpArchiveCertificates_of_coverGeo
 
 /-- Upward compatibility: any M3 `LpArchiveCertifiedR2` feeds `LpArchiveCertifiedGeo`! -/
 theorem lpArchiveCertifiedGeo_of_R2 (h : LpArchiveCertifiedR2)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     LpArchiveCertifiedGeo hlpineq hmain := by
   intro L hL
   obtain ⟨t, bc, cgR2, htree⟩ := h L hL
@@ -622,7 +622,7 @@ theorem lpArchiveCertifiedGeo_of_R2 (h : LpArchiveCertifiedR2)
     TreeOKGeo.ofTreeOKR2 hlpineq hmain htree faceSplitStep cgU2⟩
 
 /-- Upward compatibility: any `LpArchiveCertifiedR2G` feeds `LpArchiveCertifiedGeo`! -/
-theorem lpArchiveCertifiedGeo_of_R2G {hlpineq : LpIneqs} {hmain : lp_main_estimate}
+theorem lpArchiveCertifiedGeo_of_R2G {hlpineq : LpIneqs} {hmain : lpMainEstimate}
     (h : LpArchiveCertifiedR2G hlpineq hmain) :
     LpArchiveCertifiedGeo hlpineq hmain :=
   lpArchiveCertifiedGeo_of_R2 h.toR2 hlpineq hmain

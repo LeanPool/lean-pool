@@ -1172,7 +1172,7 @@ theorem crossdiagNumCoreG_of_lpIneqs (ctx : LpGeoCtx)
       rw [sqrt8]
       exact Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num⟩
     exact ⟨le_min (le_trans hlo hle) h83, min_le_right _ _⟩
-  have hst : Kepler.Assembly.lpIneqStatement_055 :=
+  have hst : Kepler.Assembly.lpIneqStatement055 :=
     lpIneq_of_id hlpineq "1085358243" crossdiag_id_mem
   have h := hst (y1Fan d) (y2Fan d2) (y3Fan ctx.V ctx.E d) r
     (y5Fan ctx.V ctx.E d) (y6Fan d2)

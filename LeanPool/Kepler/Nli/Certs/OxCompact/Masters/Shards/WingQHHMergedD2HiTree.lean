@@ -15,16 +15,16 @@ public import LeanPool.Kepler.Nli.Certs.OxCompact.Masters.WingAA1Core
 
 @[expose] public section
 
-namespace Kepler.Nli.OxCompact.Masters.Shards.Wing_QH_H_merged_d2_hi_Tree
+namespace Kepler.Nli.OxCompact.Masters.Shards.WingQHHMergedD2HiTree
 
 open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.WingCfg
 
 
 /-- Packed affine arithmetic bounds for the upper Q–HH second-derivative box. -/
-noncomputable def p : WingAA1Cfg := packWingAA1Cfg cfg_QH_H_merged_d2_hi
+noncomputable def p : WingAA1Cfg := packWingAA1Cfg cfgQHHMergedD2Hi
 /-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `subT_0`. -/
-noncomputable def subT_0 : WingSplitTree :=
+noncomputable def subT0 : WingSplitTree :=
   (.node 3 ⟨(213 : Int), 99⟩ (.node 4 ⟨(52897 : Int), 24999⟩ (.node 5 ⟨(52897 : Int), 24999⟩ (.node
     1 ⟨(102897 : Int), 49999⟩ .leaf .leaf) (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 :
     Int), 24999⟩ .leaf .leaf))) (.node 4 ⟨(27897 : Int), 12499⟩ (.node 5 ⟨(52897 : Int), 24999⟩
@@ -157,7 +157,7 @@ noncomputable def subT_2 : WingSplitTree :=
     ⟨(27897 : Int), 12499⟩ (.node 4 ⟨(58691 : Int), 24999⟩ .leaf .leaf) (.node 5 ⟨(58691 : Int),
     24999⟩ .leaf .leaf)))))))))
 /-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `subT_3`. -/
-noncomputable def subT_3 : WingSplitTree :=
+noncomputable def subT3 : WingSplitTree :=
   (.node 2 ⟨(52897 : Int), 24999⟩ (.node 3 ⟨(213 : Int), 99⟩ (.node 4 ⟨(27897 : Int), 12499⟩ (.node
     5 ⟨(52897 : Int), 24999⟩ (.node 4 ⟨(52897 : Int), 24999⟩ .leaf .leaf) (.node 5 ⟨(27897 : Int),
     12499⟩ .leaf (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))) (.node 5 ⟨(52897 : Int), 24999⟩
@@ -232,7 +232,7 @@ noncomputable def subT_3 : WingSplitTree :=
     5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))) (.node 5 ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 :
     Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))))))))))
 /-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `subT_4`. -/
-noncomputable def subT_4 : WingSplitTree :=
+noncomputable def subT4 : WingSplitTree :=
   (.node 2 ⟨(52897 : Int), 24999⟩ (.node 3 ⟨(213 : Int), 99⟩ (.node 4 ⟨(27897 : Int), 12499⟩ (.node
     5 ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int),
     24999⟩ .leaf .leaf))) (.node 5 ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩
@@ -286,7 +286,7 @@ noncomputable def subT_4 : WingSplitTree :=
     5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))) (.node 5 ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 :
     Int), 12499⟩ .leaf .leaf)))))))))
 /-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `subT_5`. -/
-noncomputable def subT_5 : WingSplitTree :=
+noncomputable def subT5 : WingSplitTree :=
   (.node 2 ⟨(52897 : Int), 24999⟩ (.node 3 ⟨(213 : Int), 99⟩ (.node 4 ⟨(27897 : Int), 12499⟩ (.node
     5 ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf .leaf)) (.node 5 ⟨(52897 :
     Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf .leaf))) (.node 3 ⟨(113 : Int), 49⟩
@@ -326,15 +326,15 @@ noncomputable def subT_5 : WingSplitTree :=
     (.node 5 ⟨(27897 : Int), 12499⟩ .leaf .leaf)) (.node 5 ⟨(27897 : Int), 12499⟩ .leaf
     .leaf))))))))
 /-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `tree`. -/
-noncomputable def tree : WingSplitTree := (.node 1 ⟨(52897 : Int), 24999⟩ (.node 2 ⟨(52897 : Int), 24999⟩ subT_0 (.node 2 ⟨(27897 : Int), 12499⟩ subT_1 subT_2)) (.node 1 ⟨(27897 : Int), 12499⟩ subT_3 (.node 1 ⟨(58691 : Int), 24999⟩ subT_4 subT_5)))  -- 702 leaves
-private theorem hsub_0 : checkD2WingTreeAux p subT_0 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
+noncomputable def tree : WingSplitTree := (.node 1 ⟨(52897 : Int), 24999⟩ (.node 2 ⟨(52897 : Int), 24999⟩ subT0 (.node 2 ⟨(27897 : Int), 12499⟩ subT_1 subT_2)) (.node 1 ⟨(27897 : Int), 12499⟩ subT3 (.node 1 ⟨(58691 : Int), 24999⟩ subT4 subT5)))  -- 702 leaves
+private theorem hsub_0 : checkD2WingTreeAux p subT0 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
 private theorem hsub_1 : checkD2WingTreeAux p subT_1 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
 private theorem hsub_2 : checkD2WingTreeAux p subT_2 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
-private theorem hsub_3 : checkD2WingTreeAux p subT_3 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
-private theorem hsub_4 : checkD2WingTreeAux p subT_4 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
-private theorem hsub_5 : checkD2WingTreeAux p subT_5 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
+private theorem hsub_3 : checkD2WingTreeAux p subT3 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
+private theorem hsub_4 : checkD2WingTreeAux p subT4 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
+private theorem hsub_5 : checkD2WingTreeAux p subT5 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
 private theorem hlm : p.lmWingsOk = true := by decide +kernel
-theorem htree : checkD2WingTree cfg_QH_H_merged_d2_hi tree root_QH_H_merged_d2_hi = true := by unfold checkD2WingTree; rw [tree]; exact (Bool.and_eq_true _ _).mpr ⟨hlm, (by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨(by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨hsub_0, (by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨hsub_1, hsub_2⟩)⟩), (by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨hsub_3, (by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨hsub_4, hsub_5⟩)⟩)⟩)⟩
-theorem hrootB : checkD2WingRootB cfg_QH_H_merged_d2_hi root_QH_H_merged_d2_hi = true := by decide +kernel
+theorem htree : checkD2WingTree cfgQHHMergedD2Hi tree rootQHHMergedD2Hi = true := by unfold checkD2WingTree; rw [tree]; exact (Bool.and_eq_true _ _).mpr ⟨hlm, (by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨(by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨hsub_0, (by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨hsub_1, hsub_2⟩)⟩), (by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨hsub_3, (by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨hsub_4, hsub_5⟩)⟩)⟩)⟩
+theorem hrootB : checkD2WingRootB cfgQHHMergedD2Hi rootQHHMergedD2Hi = true := by decide +kernel
 
-end Kepler.Nli.OxCompact.Masters.Shards.Wing_QH_H_merged_d2_hi_Tree
+end Kepler.Nli.OxCompact.Masters.Shards.WingQHHMergedD2HiTree

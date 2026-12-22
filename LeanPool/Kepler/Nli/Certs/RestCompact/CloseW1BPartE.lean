@@ -1023,7 +1023,7 @@ private theorem partE2_m1_pin_y4_to_2 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminu
       rfl))⟩
   have hupd : ∀ t, Function.update (vec6 y1 y2 y3 y4 y5 y6) 3 t = vec6 y1 y2 y3 t y5 y6 := fun t =>
     funext fun i => by fin_cases i <;> simp [vec6, Function.update]
-  have hb : BoxOK Shards.nliRestGLFVCVK4.partE2_m1_d4_206_box := boxOK_of_check _ (by decide)
+  have hb : BoxOK Shards.nliRestGLFVCVK4.partE2M1D4At206Box := boxOK_of_check _ (by decide)
   simpa [vec6] using pin_axis_rad2 3 (vec6 y1 y2 y3 y4 y5 y6) 2 h4l h1h (by decide)
     (fun t htl hth => by
       simp only [vec6] at hth
@@ -1041,7 +1041,7 @@ private theorem partE2_m1_pin_y4_to_2 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminu
       simp only [vec6] at hth; rw [hupd t]
       exact deriv_rad2_of_box 3 .v4 _ _ Shards.nliRestGLFVCVK4.partE2_m1_d4_206_ok hb hsym _
         (tBox_mem_of_check (fun i => by fin_cases i <;> simp [vec6])
-          (show checkSubBox Shards.nliRestGLFVCVK4.partE2_m1_d4_206_box (vec6 246350884418000923 2 2
+          (show checkSubBox Shards.nliRestGLFVCVK4.partE2M1D4At206Box (vec6 246350884418000923 2 2
             2 2 2) (vec6 100000000000000000 1 1 1 1 1)
             (vec6 63 15397 15397 103 15397 15397) (vec6 25 6250 6250 50 6250 6250) = true by decide)
           fun i => by
@@ -1065,7 +1065,7 @@ private theorem partE2_m1_5D_pin_y2 (y1 lo2 y2 y3 y5 y6 : ℝ) (h1l : 2 * hminus
     GoalE2 y1 y2 y3 2 y5 y6 := by
   have hupd : ∀ t, Function.update (vec6 y1 y2 y3 2 y5 y6) 1 t = vec6 y1 t y3 2 y5 y6 := fun t =>
     funext fun i => by fin_cases i <;> simp [vec6, Function.update]
-  have hb : BoxOK Shards.nliRestGLFVCVK4.partE2_m1_5D_d2_box := boxOK_of_check _ (by decide)
+  have hb : BoxOK Shards.nliRestGLFVCVK4.partE2M1At5DD2Box := boxOK_of_check _ (by decide)
   simpa [vec6] using pin_axis_rad2 1 (vec6 y1 y2 y3 2 y5 y6) lo2 h2l h1h (by decide)
     (fun t htl hth => by
       simp only [vec6] at hth
@@ -1083,7 +1083,7 @@ private theorem partE2_m1_5D_pin_y2 (y1 lo2 y2 y3 y5 y6 : ℝ) (h1l : 2 * hminus
       simp only [vec6] at hth; rw [hupd t]
       exact deriv_rad2_of_box 1 .id _ _ Shards.nliRestGLFVCVK4.partE2_m1_5D_d2_ok hb trivial _
         (tBox_mem_of_check (fun i => by fin_cases i <;> simp [vec6])
-          (show checkSubBox Shards.nliRestGLFVCVK4.partE2_m1_5D_d2_box (vec6 246350884418000923 2 2
+          (show checkSubBox Shards.nliRestGLFVCVK4.partE2M1At5DD2Box (vec6 246350884418000923 2 2
             2 2 2) (vec6 100000000000000000 1 1 1 1 1)
             (vec6 63 57 15397 2 15397 15397) (vec6 25 25 6250 1 6250 6250) = true by decide)
           fun i => by
@@ -1146,16 +1146,16 @@ private theorem partE2_m1_y4eq2_all_le_228 (y1 y2 y3 y5 y6 : ℝ) (h1l : 2 * hmi
     two_le_two_hminus le_rfl two_le_two_hminus ?_
   refine partE2_m1_5D_pin_y2 y1 (103 / 50) y2 2 2 2 h1l h1h (by norm_num) h2l h2h le_rfl
     two_le_two_hminus le_rfl two_le_two_hminus le_rfl two_le_two_hminus ?_
-  have hb1D : BoxOK Shards.nliRestGLFVCVK4.partE2_m1_1D_206_box := boxOK_of_check _ (by decide)
+  have hb1D : BoxOK Shards.nliRestGLFVCVK4.partE2M1At1D206Box := boxOK_of_check _ (by decide)
   left
   have h := restGamma4_tree_sound_analytic (cfgG true true true true true true) [] [] .id
-    Shards.nliRestGLFVCVK4.partE2_m1_1D_206_box Shards.nliRestGLFVCVK4.partE2_m1_1D_206_tree
+    Shards.nliRestGLFVCVK4.partE2M1At1D206Box Shards.nliRestGLFVCVK4.partE2M1At1D206Tree
       Shards.nliRestGLFVCVK4.partE2_m1_1D_206_ok (fun hc => absurd rfl hc)
     (tBox_pos_of_ge2 hb1D.2.2.1) (tBox_del_of_wide8001 hb1D.1 hb1D.2.1 hb1D.2.2.1 hb1D.2.2.2)
     (boxLmOK_of_check (by decide))
     trivial (vec6 y1 (103 / 50) 2 2 2 2)
     (tBox_mem_of_check (fun i => by fin_cases i <;> simp [vec6])
-      (show checkSubBox Shards.nliRestGLFVCVK4.partE2_m1_1D_206_box (vec6 246350884418000923 103 2 2
+      (show checkSubBox Shards.nliRestGLFVCVK4.partE2M1At1D206Box (vec6 246350884418000923 103 2 2
         2 2) (vec6 100000000000000000 50 1 1 1 1)
         (vec6 63 103 2 2 2 2) (vec6 25 50 1 1 1 1) = true by decide)
       fun i => by fin_cases i <;> simp only [vec6] <;> [exact ⟨by push_cast; linarith

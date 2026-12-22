@@ -375,7 +375,7 @@ theorem CRTTXAT_lemma1 (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
     (hsimple : (hypermapOfFanTl V E hfan).Simple) (hc : Contravening V)
     {f : Set (V3 × V3)} (hf : f ∈ (hypermapOfFanTl V E hfan).faceSet)
     (hff : f.Finite) :
-    12 + (f.ncard : ℝ) - (V.ncard : ℝ) ≤ setSum f (fun x => lmfun (hDart_p2 x)) := by
+    12 + (f.ncard : ℝ) - (V.ncard : ℝ) ≤ setSum f (fun x => lmfun (hDartP2 x)) := by
   have _ := hff
   set H := hypermapOfFanTl V E hfan
   have hVfin : V.Finite := hfan.2.2.1.1
@@ -388,7 +388,7 @@ theorem CRTTXAT_lemma1 (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
     exact (FAN_in_setOfEdge 0 V E y.1 y.2 hfan (dartsTl_mem (H.face_subset_darts hx hy))).1
   have hAfin : (Prod.fst '' H.face x).Finite := hffe.image Prod.fst
   have hVAdiff : (V \ Prod.fst '' H.face x).Finite := hVfin.sdiff
-  have hkey : setSum (H.face x) (fun y => lmfun (hDart_p2 y)) =
+  have hkey : setSum (H.face x) (fun y => lmfun (hDartP2 y)) =
       setSum (Prod.fst '' H.face x) (fun v : V3 => lmfun (‖v‖ / 2)) :=
     (setSum_image_injOn hffe hAj (fun v : V3 => lmfun (‖v‖ / 2))).symm
   have hscript : scriptL V = setSum V (fun v : V3 => lmfun (‖v‖ / 2)) := by
@@ -406,7 +406,7 @@ theorem CRTTXAT_lemma1 (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
       (V.ncard : ℝ) := by
     rw [← Nat.cast_add, Set.ncard_sdiff_add_ncard_of_subset hsubA hVfin]
   have hcardA : (Prod.fst '' H.face x).ncard = (H.face x).ncard := Set.InjOn.ncard_image hAj
-  change 12 + ((H.face x).ncard : ℝ) - (V.ncard : ℝ) ≤ setSum (H.face x) (fun y => lmfun (hDart_p2
+  change 12 + ((H.face x).ncard : ℝ) - (V.ncard : ℝ) ≤ setSum (H.face x) (fun y => lmfun (hDartP2
     y))
   rw [← hcardA]
   linarith [hc.2.2.1]

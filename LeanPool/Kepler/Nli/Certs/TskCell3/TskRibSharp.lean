@@ -159,7 +159,7 @@ private theorem cfgRibSharp_eq (x : Fin 6 → ℝ) :
     restGamma4F cfgRibSharp x = gamma4fgcy (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) lmfun := by
   unfold restGamma4F cfgRibSharp; simp
 
-theorem nliTskRIBCYXUsharp : bank_TSKAJXYRIBCYXUsharp := by
+theorem nliTskRIBCYXUsharp : bankTSKAJXYRIBCYXUsharp := by
   refine bank_TSKAJXYRIBCYXUsharp_of_mono ?_
   intro y1 y2 y3 y4 y5 y6 y1' y2' y3' y4' y5' y6' hb hb' h1 h2 h3 h4 h5 h6
   obtain ⟨b1l, b1h, b2l, b2h, b3l, b3h, b4l, b4h, b5l, b5h, b6l, b6h⟩ := hb

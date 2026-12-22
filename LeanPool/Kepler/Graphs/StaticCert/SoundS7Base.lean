@@ -38,7 +38,7 @@ to some archive graph in `arch`. Works uniformly for ALL `maxFace ∈ {3, 4, 5, 
 def CertifiedS7 (maxFace : ℕ) (arch : List (List (List ℕ))) (P : PeelState) : Prop :=
   ∀ (L : fgraph ℕ) (hL : GoodList L),
     AllUniq L → GoodListNodesStatic L hL → StaticIsRestricted (HL L hL) →
-    tameTightS7_fgraph L → (∀ F ∈ L, F.length ≤ maxFace) →
+    tameTightS7Fgraph L → (∀ F ∈ L, F.length ≤ maxFace) →
     ∀ (φ : ℕ → ℕ), Embeds P L hL φ → inIso L {a | a ∈ arch}
 theorem list_perm_filter_partition {α : Type*} (p : α → Bool) (l : List α) :
     l.Perm (l.filter p ++ l.filter (fun x => !p x)) := by
@@ -917,12 +917,12 @@ private theorem minVWeightTQ_T_le_s7 (q' minDeg : ℕ) :
     ∀ (fuel t0 best : ℕ) (t' : ℕ),
       t0 ≤ t' → t' < t0 + fuel →
       3 ≤ t' + q' → t' + q' ≤ 7 → minDeg ≤ t' + q' →
-      minVWeightTQ_T q' minDeg fuel t0 best ≤ squanderVertexFast t' q' := by
-  have hmon : ∀ (fl a b : ℕ), minVWeightTQ_T q' minDeg fl a b ≤ b := by
+      minVWeightTQT q' minDeg fuel t0 best ≤ squanderVertexFast t' q' := by
+  have hmon : ∀ (fl a b : ℕ), minVWeightTQT q' minDeg fl a b ≤ b := by
     intro fl; induction fl with
     | zero => intro _ _; exact le_refl _
     | succ k ihk =>
-      intro a b; simp only [minVWeightTQ_T]
+      intro a b; simp only [minVWeightTQT]
       refine le_trans (ihk _ _) ?_
       split
       · exact natMin_le_left _ _
@@ -932,7 +932,7 @@ private theorem minVWeightTQ_T_le_s7 (q' minDeg : ℕ) :
   | zero => intro _ _ _ h1 h2; omega
   | succ f ih =>
     intro t0 best t' hge hlt h3 h7 hmd
-    simp only [minVWeightTQ_T]
+    simp only [minVWeightTQT]
     by_cases heq : t' = t0
     · subst heq
       have hc : (Nat.ble 3 (t' + q') && Nat.ble (t' + q') 7 && Nat.ble minDeg (t' + q')) = true :=
@@ -945,21 +945,21 @@ private theorem minVWeightTQ_Q_le_s7 (t minDeg : ℕ) :
     ∀ (fuel q0 best : ℕ) (t' q' : ℕ),
       t ≤ t' → q0 ≤ q' → q' < q0 + fuel →
       3 ≤ t' + q' → t' + q' ≤ 7 → minDeg ≤ t' + q' →
-      minVWeightTQ_Q t minDeg fuel q0 best ≤ squanderVertexFast t' q' := by
-  have hmonT : ∀ (q1 fl a b : ℕ), minVWeightTQ_T q1 minDeg fl a b ≤ b := by
+      minVWeightTQQ t minDeg fuel q0 best ≤ squanderVertexFast t' q' := by
+  have hmonT : ∀ (q1 fl a b : ℕ), minVWeightTQT q1 minDeg fl a b ≤ b := by
     intro q1 fl; induction fl with
     | zero => intro _ _; exact le_refl _
     | succ k ihk =>
-      intro a b; simp only [minVWeightTQ_T]
+      intro a b; simp only [minVWeightTQT]
       refine le_trans (ihk _ _) ?_
       split
       · exact natMin_le_left _ _
       · exact le_refl _
-  have hmonQ : ∀ (fl a b : ℕ), minVWeightTQ_Q t minDeg fl a b ≤ b := by
+  have hmonQ : ∀ (fl a b : ℕ), minVWeightTQQ t minDeg fl a b ≤ b := by
     intro fl; induction fl with
     | zero => intro _ _; exact le_refl _
     | succ k ihk =>
-      intro a b; simp only [minVWeightTQ_Q]
+      intro a b; simp only [minVWeightTQQ]
       refine le_trans (ihk _ _) ?_
       split
       · exact hmonT a _ t b
@@ -969,7 +969,7 @@ private theorem minVWeightTQ_Q_le_s7 (t minDeg : ℕ) :
   | zero => intro _ _ _ _ _ h1 h2; omega
   | succ f ih =>
     intro q0 best t' q' ht hq hlt h3 h7 hmd
-    simp only [minVWeightTQ_Q]
+    simp only [minVWeightTQQ]
     by_cases heq : q' = q0
     · subst heq
       rw [ite_eq_left (Nat.ble_eq.mpr (by omega))]
@@ -977,11 +977,11 @@ private theorem minVWeightTQ_Q_le_s7 (t minDeg : ℕ) :
       exact minVWeightTQ_T_le_s7 q' minDeg (8 - (t + q')) t best t' ht (by omega) h3 h7 hmd
     · exact ih (q0 + 1) _ t' q' ht (by omega) (by omega) h3 h7 hmd
 private theorem minVWeightS7_T_mon (q' r5' r6' minDeg : ℕ) :
-    ∀ (fl a b : ℕ), minVWeightS7_T q' r5' r6' minDeg fl a b ≤ b := by
+    ∀ (fl a b : ℕ), minVWeightS7T q' r5' r6' minDeg fl a b ≤ b := by
   intro fl; induction fl with
   | zero => intro _ _; exact le_refl _
   | succ k ihk =>
-    intro a b; simp only [minVWeightS7_T]
+    intro a b; simp only [minVWeightS7T]
     refine le_trans (ihk _ _) ?_
     split
     · exact natMin_le_left _ _
@@ -990,12 +990,12 @@ private theorem minVWeightS7_T_le (q' r5' r6' minDeg : ℕ) :
     ∀ (fuel t0 best : ℕ) (t' : ℕ),
       t0 ≤ t' → t' < t0 + fuel →
       3 ≤ t' + q' + r5' + r6' → t' + q' + r5' + r6' ≤ 7 → minDeg ≤ t' + q' + r5' + r6' →
-      minVWeightS7_T q' r5' r6' minDeg fuel t0 best ≤ squanderVertexS7Exact t' q' r5' r6' := by
+      minVWeightS7T q' r5' r6' minDeg fuel t0 best ≤ squanderVertexS7Exact t' q' r5' r6' := by
   intro fuel; induction fuel with
   | zero => intro _ _ _ h1 h2; omega
   | succ f ih =>
     intro t0 best t' hge hlt h3 h7 hmd
-    simp only [minVWeightS7_T]
+    simp only [minVWeightS7T]
     by_cases heq : t' = t0
     · subst heq
       have hc : (Nat.ble 3 (t' + q' + r5' + r6') && Nat.ble (t' + q' + r5' + r6') 7 && Nat.ble
@@ -1005,11 +1005,11 @@ private theorem minVWeightS7_T_le (q' r5' r6' minDeg : ℕ) :
       exact le_trans (minVWeightS7_T_mon q' r5' r6' minDeg f (t' + 1) _) (natMin_le_right _ _)
     · exact ih (t0 + 1) _ t' (by omega) (by omega) h3 h7 hmd
 private theorem minVWeightS7_Q_mon (t r5' r6' minDeg : ℕ) :
-    ∀ (fl a b : ℕ), minVWeightS7_Q t r5' r6' minDeg fl a b ≤ b := by
+    ∀ (fl a b : ℕ), minVWeightS7Q t r5' r6' minDeg fl a b ≤ b := by
   intro fl; induction fl with
   | zero => intro _ _; exact le_refl _
   | succ k ihk =>
-    intro a b; simp only [minVWeightS7_Q]
+    intro a b; simp only [minVWeightS7Q]
     refine le_trans (ihk _ _) ?_
     split
     · exact minVWeightS7_T_mon a r5' r6' minDeg _ t b
@@ -1018,12 +1018,12 @@ private theorem minVWeightS7_Q_le (t r5' r6' minDeg : ℕ) :
     ∀ (fuel q0 best : ℕ) (t' q' : ℕ),
       t ≤ t' → q0 ≤ q' → q' < q0 + fuel →
       3 ≤ t' + q' + r5' + r6' → t' + q' + r5' + r6' ≤ 7 → minDeg ≤ t' + q' + r5' + r6' →
-      minVWeightS7_Q t r5' r6' minDeg fuel q0 best ≤ squanderVertexS7Exact t' q' r5' r6' := by
+      minVWeightS7Q t r5' r6' minDeg fuel q0 best ≤ squanderVertexS7Exact t' q' r5' r6' := by
   intro fuel; induction fuel with
   | zero => intro _ _ _ _ _ h1 h2; omega
   | succ f ih =>
     intro q0 best t' q' ht hq hlt h3 h7 hmd
-    simp only [minVWeightS7_Q]
+    simp only [minVWeightS7Q]
     by_cases heq : q' = q0
     · subst heq
       rw [ite_eq_left (Nat.ble_eq.mpr (by omega))]
@@ -1032,11 +1032,11 @@ private theorem minVWeightS7_Q_le (t r5' r6' minDeg : ℕ) :
         h3 h7 hmd
     · exact ih (q0 + 1) _ t' q' ht (by omega) (by omega) h3 h7 hmd
 private theorem minVWeightS7_R5_mon (t q r6' minDeg qMax : ℕ) :
-    ∀ (fl a b : ℕ), minVWeightS7_R5 t q r6' minDeg qMax fl a b ≤ b := by
+    ∀ (fl a b : ℕ), minVWeightS7R5 t q r6' minDeg qMax fl a b ≤ b := by
   intro fl; induction fl with
   | zero => intro _ _; exact le_refl _
   | succ k ihk =>
-    intro a b; simp only [minVWeightS7_R5]
+    intro a b; simp only [minVWeightS7R5]
     refine le_trans (ihk _ _) ?_
     split
     · exact minVWeightS7_Q_mon t a r6' minDeg _ q b
@@ -1045,12 +1045,12 @@ private theorem minVWeightS7_R5_le (t q r6' minDeg qMax : ℕ) :
     ∀ (fuel r50 best : ℕ) (t' q' r5' : ℕ),
       t ≤ t' → q ≤ q' → q' ≤ qMax → r50 ≤ r5' → r5' < r50 + fuel →
       3 ≤ t' + q' + r5' + r6' → t' + q' + r5' + r6' ≤ 7 → minDeg ≤ t' + q' + r5' + r6' →
-      minVWeightS7_R5 t q r6' minDeg qMax fuel r50 best ≤ squanderVertexS7Exact t' q' r5' r6' := by
+      minVWeightS7R5 t q r6' minDeg qMax fuel r50 best ≤ squanderVertexS7Exact t' q' r5' r6' := by
   intro fuel; induction fuel with
   | zero => intro _ _ _ _ _ _ _ _ h1 h2; omega
   | succ f ih =>
     intro r50 best t' q' r5' ht hq hqM hr5 hlt h3 h7 hmd
-    simp only [minVWeightS7_R5]
+    simp only [minVWeightS7R5]
     by_cases heq : r5' = r50
     · subst heq
       have hc : (Nat.ble (t + q + r5' + r6') 7 && Nat.ble q qMax) = true := by
@@ -1067,11 +1067,11 @@ private theorem minVWeightS7_R5_le (t q r6' minDeg qMax : ℕ) :
       exact minVWeightS7_Q_le t r5' r6' minDeg _ q best t' q' ht hq hqfuel h3 h7 hmd
     · exact ih (r50 + 1) _ t' q' r5' ht hq hqM (by omega) (by omega) h3 h7 hmd
 private theorem minVWeightS7_R6_mon (t q r5 minDeg qMax r5Max : ℕ) :
-    ∀ (fl a b : ℕ), minVWeightS7_R6 t q r5 minDeg qMax r5Max fl a b ≤ b := by
+    ∀ (fl a b : ℕ), minVWeightS7R6 t q r5 minDeg qMax r5Max fl a b ≤ b := by
   intro fl; induction fl with
   | zero => intro _ _; exact le_refl _
   | succ k ihk =>
-    intro a b; simp only [minVWeightS7_R6]
+    intro a b; simp only [minVWeightS7R6]
     refine le_trans (ihk _ _) ?_
     split
     · exact minVWeightS7_R5_mon t q a minDeg qMax _ r5 b
@@ -1080,13 +1080,13 @@ private theorem minVWeightS7_R6_le (t q r5 minDeg qMax r5Max : ℕ) :
     ∀ (fuel r60 best : ℕ) (t' q' r5' r6' : ℕ),
       t ≤ t' → q ≤ q' → q' ≤ qMax → r5 ≤ r5' → r5' ≤ r5Max → r60 ≤ r6' → r6' < r60 + fuel →
       3 ≤ t' + q' + r5' + r6' → t' + q' + r5' + r6' ≤ 7 → minDeg ≤ t' + q' + r5' + r6' →
-      minVWeightS7_R6 t q r5 minDeg qMax r5Max fuel r60 best ≤ squanderVertexS7Exact t' q' r5' r6'
+      minVWeightS7R6 t q r5 minDeg qMax r5Max fuel r60 best ≤ squanderVertexS7Exact t' q' r5' r6'
         := by
   intro fuel; induction fuel with
   | zero => intro _ _ _ _ _ _ _ _ _ _ _ h1 h2; omega
   | succ f ih =>
     intro r60 best t' q' r5' r6' ht hq hqM hr5 hr5M hr6 hlt h3 h7 hmd
-    simp only [minVWeightS7_R6]
+    simp only [minVWeightS7R6]
     by_cases heq : r6' = r60
     · subst heq
       have hc : (Nat.ble (t + q + r5 + r6') 7 && Nat.ble r5 r5Max) = true := by
@@ -1252,11 +1252,11 @@ private theorem minVWeightTQ_T_ge (q' minDeg M : ℕ) :
     ∀ fuel t0 best, M ≤ best →
       (∀ t', t0 ≤ t' → t' < t0 + fuel → 3 ≤ t' + q' → t' + q' ≤ 7 → minDeg ≤ t' + q' → M ≤
         squanderVertexFast t' q') →
-      M ≤ minVWeightTQ_T q' minDeg fuel t0 best := fun fuel => by
+      M ≤ minVWeightTQT q' minDeg fuel t0 best := fun fuel => by
   induction fuel with
   | zero => intro _ _ hb _; exact hb
   | succ k ih =>
-    intro t0 best hb hall; unfold minVWeightTQ_T
+    intro t0 best hb hall; unfold minVWeightTQT
     refine ih _ _ ?_ (fun t' h1 h2 h3 h4 h5 => hall t' (by omega) (by omega) h3 h4 h5)
     split
     · rename_i hc; simp only [Bool.and_eq_true, Nat.ble_eq] at hc
@@ -1266,11 +1266,11 @@ private theorem minVWeightTQ_Q_ge (t minDeg M : ℕ) :
     ∀ fuel q0 best, M ≤ best →
       (∀ t' q', t ≤ t' → q0 ≤ q' → q' < q0 + fuel → 3 ≤ t' + q' → t' + q' ≤ 7 → minDeg ≤ t' + q' → M
         ≤ squanderVertexFast t' q') →
-      M ≤ minVWeightTQ_Q t minDeg fuel q0 best := fun fuel => by
+      M ≤ minVWeightTQQ t minDeg fuel q0 best := fun fuel => by
   induction fuel with
   | zero => intro _ _ hb _; exact hb
   | succ k ih =>
-    intro q0 best hb hall; unfold minVWeightTQ_Q
+    intro q0 best hb hall; unfold minVWeightTQQ
     refine ih _ _ ?_ (fun t' q' h1 h2 h3 h4 h5 h6 => hall t' q' h1 (by omega) (by omega) h4 h5 h6)
     split
     · exact minVWeightTQ_T_ge q0 minDeg M _ t best hb fun t' h1 h2 h3 h4 h5 =>
@@ -1280,11 +1280,11 @@ private theorem minVWeightS7_T_ge (q' r5' r6' minDeg M : ℕ) :
     ∀ fuel t0 best, M ≤ best →
       (∀ t', t0 ≤ t' → t' < t0 + fuel → 3 ≤ t' + q' + r5' + r6' → t' + q' + r5' + r6' ≤ 7 → minDeg ≤
         t' + q' + r5' + r6' → M ≤ squanderVertexS7Exact t' q' r5' r6') →
-      M ≤ minVWeightS7_T q' r5' r6' minDeg fuel t0 best := fun fuel => by
+      M ≤ minVWeightS7T q' r5' r6' minDeg fuel t0 best := fun fuel => by
   induction fuel with
   | zero => intro _ _ hb _; exact hb
   | succ k ih =>
-    intro t0 best hb hall; unfold minVWeightS7_T
+    intro t0 best hb hall; unfold minVWeightS7T
     refine ih _ _ ?_ (fun t' h1 h2 h3 h4 h5 => hall t' (by omega) (by omega) h3 h4 h5)
     split
     · rename_i hc; simp only [Bool.and_eq_true, Nat.ble_eq] at hc
@@ -1294,11 +1294,11 @@ private theorem minVWeightS7_Q_ge (t r5' r6' minDeg M : ℕ) :
     ∀ fuel q0 best, M ≤ best →
       (∀ t' q', t ≤ t' → q0 ≤ q' → q' < q0 + fuel → 3 ≤ t' + q' + r5' + r6' → t' + q' + r5' + r6' ≤
         7 → minDeg ≤ t' + q' + r5' + r6' → M ≤ squanderVertexS7Exact t' q' r5' r6') →
-      M ≤ minVWeightS7_Q t r5' r6' minDeg fuel q0 best := fun fuel => by
+      M ≤ minVWeightS7Q t r5' r6' minDeg fuel q0 best := fun fuel => by
   induction fuel with
   | zero => intro _ _ hb _; exact hb
   | succ k ih =>
-    intro q0 best hb hall; unfold minVWeightS7_Q
+    intro q0 best hb hall; unfold minVWeightS7Q
     refine ih _ _ ?_ (fun t' q' h1 h2 h3 h4 h5 h6 => hall t' q' h1 (by omega) (by omega) h4 h5 h6)
     split
     · exact minVWeightS7_T_ge q0 r5' r6' minDeg M _ t best hb fun t' h1 h2 h3 h4 h5 =>
@@ -1309,11 +1309,11 @@ private theorem minVWeightS7_R5_ge (t q r6' minDeg qMax M : ℕ) :
       (∀ t' q' r5', t ≤ t' → q ≤ q' → q' ≤ qMax → r50 ≤ r5' → r5' < r50 + fuel → 3 ≤ t' + q' + r5' +
         r6' → t' + q' + r5' + r6' ≤ 7 → minDeg ≤ t' + q' + r5' + r6' → M ≤ squanderVertexS7Exact t'
         q' r5' r6') →
-      M ≤ minVWeightS7_R5 t q r6' minDeg qMax fuel r50 best := fun fuel => by
+      M ≤ minVWeightS7R5 t q r6' minDeg qMax fuel r50 best := fun fuel => by
   induction fuel with
   | zero => intro _ _ hb _; exact hb
   | succ k ih =>
-    intro r50 best hb hall; unfold minVWeightS7_R5
+    intro r50 best hb hall; unfold minVWeightS7R5
     refine ih _ _ ?_ (fun t' q' r5' h1 h2 h3 h4 h5 h6 h7 h8 => hall t' q' r5' h1 h2 h3 (by omega)
       (by omega) h6 h7 h8)
     split
@@ -1327,11 +1327,11 @@ private theorem minVWeightS7_R6_ge (t q r5 minDeg qMax r5Max M : ℕ) :
       (∀ t' q' r5' r6', t ≤ t' → q ≤ q' → q' ≤ qMax → r5 ≤ r5' → r5' ≤ r5Max → r60 ≤ r6' → r6' < r60
         + fuel → 3 ≤ t' + q' + r5' + r6' → t' + q' + r5' + r6' ≤ 7 → minDeg ≤ t' + q' + r5' + r6' →
         M ≤ squanderVertexS7Exact t' q' r5' r6') →
-      M ≤ minVWeightS7_R6 t q r5 minDeg qMax r5Max fuel r60 best := fun fuel => by
+      M ≤ minVWeightS7R6 t q r5 minDeg qMax r5Max fuel r60 best := fun fuel => by
   induction fuel with
   | zero => intro _ _ hb _; exact hb
   | succ k ih =>
-    intro r60 best hb hall; unfold minVWeightS7_R6
+    intro r60 best hb hall; unfold minVWeightS7R6
     refine ih _ _ ?_ (fun t' q' r5' r6' h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 => hall t' q' r5' r6' h1 h2
       h3 h4 h5 (by omega) (by omega) h8 h9 h10)
     split
@@ -1822,22 +1822,22 @@ theorem minVertexWeightS7_eq_loop (eff : ℕ) (c : VCountP) (hOcc : ℕ) :
           minVWeightS7Open_le15410 eff t q r5 r6 d
         have hmon_t := fun q' r5' r6' => minVWeightS7_T_mon q' r5' r6' d
         have hmon_q := fun r5' r6' => minVWeightS7_Q_mon t r5' r6' d
-        have hmon_tq : ∀ fl a b, minVWeightTQ_Q t d fl a b ≤ b := by
+        have hmon_tq : ∀ fl a b, minVWeightTQQ t d fl a b ≤ b := by
           intro fl
           induction fl with
           | zero => intro _ _; exact le_refl _
           | succ k ih =>
             intro a b
-            unfold minVWeightTQ_Q
+            unfold minVWeightTQQ
             refine le_trans (ih _ _) ?_
             split
-            · have hm : ∀ q1 fl1 a1 b1, minVWeightTQ_T q1 d fl1 a1 b1 ≤ b1 := by
+            · have hm : ∀ q1 fl1 a1 b1, minVWeightTQT q1 d fl1 a1 b1 ≤ b1 := by
                 intro q1 fl1
                 induction fl1 with
                 | zero => intro _ _; exact le_refl _
                 | succ j ihj =>
                   intro a1 b1
-                  unfold minVWeightTQ_T
+                  unfold minVWeightTQT
                   refine le_trans (ihj _ _) ?_
                   split
                   · exact natMin_le_left _ _
@@ -1997,7 +1997,7 @@ Works for ALL `maxFace ≤ 6` (`Tri`, `Quad`, `Pent`, `Hex`) using `admissibleTo
 theorem minVertexWeightS7_le_facesAt
     {maxFace : ℕ} {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     {φ : ℕ → ℕ} (hemb : Embeds P L hL φ)
     {w : List ℕ → ℕ} (hadm : admissibleS7F w L) (hw_lt : (L.map w).sum < squanderTarget)
     {v : ℕ} (hv : v < P.nv) :

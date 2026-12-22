@@ -292,7 +292,7 @@ the giant leaf-cell/sum_gamma chains carry `sorry` there — so this is a
 documented transitive-shim fill, deleting the statement duplication). -/
 theorem SUM_GAMMAX_LMFUN_ESTIMATE_p19 (V : Set V3) :
     ∃ c : ℝ, ∀ r : ℝ, saturated V → Packing V → 1 ≤ r →
-      cellClusterInequality V → TSKAJXY_statement →
+      cellClusterInequality V → TSKAJXYStatement →
       c * r ^ 2 ≤ setSum {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
         (fun X => gammaX V X lmfun) :=
   SUM_GAMMAX_LMFUN_ESTIMATE V
@@ -322,7 +322,7 @@ lmfun-sum)` is `fcc_compatible`. Core: `vol(voronoi_open) + G v = 8 mm1 -
 
 DISCHARGES: none (internal part of UPFZBZM; feeds the capstone). -/
 theorem FCC_COMPATABILITY_FUNC (V : Set V3) (_hs : saturated V) (_hp : Packing V)
-    (_hcc : cellClusterInequality V) (_hT : TSKAJXY_statement)
+    (_hcc : cellClusterInequality V) (_hT : TSKAJXYStatement)
     (hlm : lmfunInequality V) (G : V3 → ℝ)
     (hG : G = fun u => -volume.real (voronoiOpenP19 V u) + 8 * mm1 -
       8 * mm2 * setSum {v | v ∈ V ∧ v ≠ u ∧ dist u v ≤ 2 * h0}
@@ -461,7 +461,7 @@ c''`.
 
 DISCHARGES: none (internal part of UPFZBZM; feeds the capstone). -/
 theorem NEGLIGIBLE_FUNC (V : Set V3) (hs : saturated V) (hp : Packing V)
-    (hcc : cellClusterInequality V) (_hT : TSKAJXY_statement)
+    (hcc : cellClusterInequality V) (_hT : TSKAJXYStatement)
     (_hlm : lmfunInequality V) (G : V3 → ℝ)
     (hG : G = fun u => -volume.real (voronoiOpenP19 V u) + 8 * mm1 -
       8 * mm2 * setSum {v | v ∈ V ∧ v ≠ u ∧ dist u v ≤ 2 * h0}
@@ -623,7 +623,7 @@ cluster/density hypothesis bundle there exists an `fcc_compatible` and
 
 DISCHARGES: PackingAuto2.UPFZBZM_concl (PackingAuto2.lean:850). -/
 theorem UPFZBZM (V : Set V3) (hs : saturated V) (hp : Packing V)
-    (hcc : cellClusterInequality V) (hT : TSKAJXY_statement)
+    (hcc : cellClusterInequality V) (hT : TSKAJXYStatement)
     (hlm : lmfunInequality V) :
     ∃ G : V3 → ℝ, negligibleFun0 G V ∧ fccCompatible G V := by
   refine ⟨fun u => -volume.real (voronoiOpenP19 V u) + 8 * mm1 -
@@ -796,7 +796,7 @@ Replaces the `PackingAuto2.RDWKARC_concl` consumer edge of
 `PACKING_CHAPTER_MAIN_CONCLUSION` (F1 UPFZBZM re-wire, 2026-11-03). -/
 theorem rdwkarcConcl_pc : ¬keplerConjecture →
     (∀ V : Set V3, Packing V → saturated V → cellClusterInequality V) →
-    TSKAJXY_statement →
+    TSKAJXYStatement →
     ∃ V : Set V3, Packing V ∧ V ⊆ ballAnnulus ∧ ¬localAnnulusInequality V := by
   intro hkc hcc hT
   -- RDWKARC.hl:189-193 — unpack `¬kepler_conjecture` to a failing witness.
@@ -909,7 +909,7 @@ the two `RDWKARC_concl` antecedents from the caller's `hnl` / `hox`:
 `hcc` is the `OXLZLEZ` kernel and the pointwise `TSKAJXY_statement` is
 PA21's `TSKAJXY` at the bank `hnl`. -/
 theorem PACKING_CHAPTER_MAIN_CONCLUSION_discharged (hkc : ¬ keplerConjecture)
-    (hnl : pack_nonlinear_non_ox3q1h) (hox : ox3q1hP25) :
+    (hnl : packNonlinearNonOx3q1h) (hox : ox3q1hP25) :
     ∃ V : Set V3, Packing V ∧ V ⊆ ballAnnulus ∧ ¬ localAnnulusInequality V := by
   refine rdwkarcConcl_pc hkc ?_ ?_
   · intro V hp hs

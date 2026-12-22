@@ -339,7 +339,7 @@ private theorem gx_ldih_ge {x1 x2 x3 x4 x5 x6 : ℝ}
     unfold ldihXDivSqrtdeltaPosbranch dihXDivSqrtdeltaPosbranch; ring
   rw [← hmul]; nlinarith
 
-theorem nliTskGXSA : bank_TSKAJXYGXSA := by
+theorem nliTskGXSA : bankTSKAJXYGXSA := by
   intro x1 x2 x3 x4 x5 x6 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
   have h28 : (2.8 : ℝ) ^ 2 = 7.84 := by norm_num
   have h201 : (2.01 : ℝ) ^ 2 = 4.0401 := by norm_num

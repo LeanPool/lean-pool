@@ -45,8 +45,8 @@ private theorem sqrt8_le_bound : Real.sqrt 8 ≤ (2828427125 / 1000000000 : ℝ)
 
 private theorem rm5_sub_bounds {b : CBox6} {x : Fin 6 → ℝ}
     (hb : ∀ i : Fin 6,
-      (qrToQ (rm5_delta_pos_box.lo i) : ℝ) ≤ (qrToQ (b.lo i) : ℝ) ∧
-      (qrToQ (b.hi i) : ℝ) ≤ (qrToQ (rm5_delta_pos_box.hi i) : ℝ))
+      (qrToQ (rm5DeltaPosBox.lo i) : ℝ) ≤ (qrToQ (b.lo i) : ℝ) ∧
+      (qrToQ (b.hi i) : ℝ) ≤ (qrToQ (rm5DeltaPosBox.hi i) : ℝ))
     (hx : (tBox b).mem x) :
     ((24635 / 10000 : ℝ) ≤ x 0 ∧ x 0 ≤ 6627 / 2500) ∧
     ((2 : ℝ) ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧
@@ -54,29 +54,29 @@ private theorem rm5_sub_bounds {b : CBox6} {x : Fin 6 → ℝ}
     ((6627 / 2500 : ℝ) ≤ x 3 ∧ x 3 ≤ 2828427125 / 1000000000) ∧
     ((2 : ℝ) ≤ x 4 ∧ x 4 ≤ 246352 / 100000) ∧
     ((2 : ℝ) ≤ x 5 ∧ x 5 ≤ 246352 / 100000) := by
-  have hsub : ∀ i : Fin 6, (qrToQ (rm5_delta_pos_box.lo i) : ℝ) ≤ x i ∧ x i ≤ (qrToQ
-    (rm5_delta_pos_box.hi i) : ℝ) := fun i =>
+  have hsub : ∀ i : Fin 6, (qrToQ (rm5DeltaPosBox.lo i) : ℝ) ≤ x i ∧ x i ≤ (qrToQ
+    (rm5DeltaPosBox.hi i) : ℝ) := fun i =>
     ⟨le_trans (hb i).1 (hx i).1, le_trans (hx i).2 (hb i).2⟩
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have h := hsub 0; simp only [rm5_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
+  · have h := hsub 0; simp only [rm5DeltaPosBox, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
     linarith, by linarith⟩
-  · have h := hsub 1; simp only [rm5_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
+  · have h := hsub 1; simp only [rm5DeltaPosBox, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
     linarith, by linarith⟩
-  · have h := hsub 2; simp only [rm5_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
+  · have h := hsub 2; simp only [rm5DeltaPosBox, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
     linarith, by linarith⟩
-  · have h := hsub 3; simp only [rm5_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
+  · have h := hsub 3; simp only [rm5DeltaPosBox, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
     linarith, by linarith⟩
-  · have h := hsub 4; simp only [rm5_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
+  · have h := hsub 4; simp only [rm5DeltaPosBox, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
     linarith, by linarith⟩
-  · have h := hsub 5; simp only [rm5_delta_pos_box, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
+  · have h := hsub 5; simp only [rm5DeltaPosBox, vec6, qrToQ_def] at h; norm_num at h; exact ⟨by
     linarith, by linarith⟩
 
 /-- General 1D downward-Fermat step on any sub-box of RM5! -/
 private theorem rm5_fermat_step
     (axis : Fin 6) (lmMask : Fin 6 → Bool) (root : CBox6) (tree : RestTree)
     (hsub : ∀ i : Fin 6,
-      (qrToQ (rm5_delta_pos_box.lo i) : ℝ) ≤ (qrToQ (root.lo i) : ℝ) ∧
-      (qrToQ (root.hi i) : ℝ) ≤ (qrToQ (rm5_delta_pos_box.hi i) : ℝ))
+      (qrToQ (rm5DeltaPosBox.lo i) : ℝ) ≤ (qrToQ (root.lo i) : ℝ) ∧
+      (qrToQ (root.hi i) : ℝ) ≤ (qrToQ (rm5DeltaPosBox.hi i) : ℝ))
     (_hallow : lmMask axis = true → vec6 true false false true false false axis = false)
     (hlm : ∀ x, (tBox root).mem x → ∀ i : Fin 6, if lmMask i then x i ≤ 2 * h0 else 2 * h0 ≤ x i)
     (hchk : checkMastersTree
@@ -94,12 +94,12 @@ private theorem rm5_fermat_step
     obtain ⟨hD, _⟩ := rm5_delta_and_dih x h0 h1 h2 h3 h4 h5
     exact ⟨fun i => by match i with | 0 | 1 | 2 | 3 | 4 | 5 => linarith, by linarith⟩
   have hbd : Kepler.Nli.Engines.RestCompact.RestBoxDom root :=
-    ⟨by have h0 := (hsub 0).1; simp only [rm5_delta_pos_box, vec6, qrToQ_def] at h0; norm_num at h0
+    ⟨by have h0 := (hsub 0).1; simp only [rm5DeltaPosBox, vec6, qrToQ_def] at h0; norm_num at h0
         change (2.4635 : ℝ) ≤ (qrToQ (root.lo 0) : ℝ); simp only [qrToQ_def]; norm_num; exact h0,
      fun i => by
        have hi := (hsub i).1
        fin_cases i <;> (
-         simp only [rm5_delta_pos_box, vec6, qrToQ_def] at hi
+         simp only [rm5DeltaPosBox, vec6, qrToQ_def] at hi
          norm_num at hi
          change (2 : ℝ) ≤ (qrToQ (root.lo _) : ℝ)
          simp only [qrToQ_def]
@@ -194,32 +194,32 @@ private theorem rm5_fermat_step
 
 /-- Base 1D face (`rm5_m1_1D`): `y1 ∈ [2h⁻, 2.52], y2=y3=y5=y6=2, y4=2h⁺`. -/
 private theorem rm5_1D_proved :
-    ∀ x, (tBox rm5_m1_1D_box).mem x →
+    ∀ x, (tBox rm5M1At1DBox).mem x →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
   have hsub : ∀ i : Fin 6,
-      (qrToQ (rm5_delta_pos_box.lo i) : ℝ) ≤ (qrToQ (rm5_m1_1D_box.lo i) : ℝ) ∧
-      (qrToQ (rm5_m1_1D_box.hi i) : ℝ) ≤ (qrToQ (rm5_delta_pos_box.hi i) : ℝ) := by
+      (qrToQ (rm5DeltaPosBox.lo i) : ℝ) ≤ (qrToQ (rm5M1At1DBox.lo i) : ℝ) ∧
+      (qrToQ (rm5M1At1DBox.hi i) : ℝ) ≤ (qrToQ (rm5DeltaPosBox.hi i) : ℝ) := by
     intro i; fin_cases i <;>
-      (simp [rm5_delta_pos_box, rm5_m1_1D_box, vec6, qrToQ_def]; norm_num)
-  have hlm : ∀ x, (tBox rm5_m1_1D_box).mem x → ∀ i : Fin 6,
+      (simp [rm5DeltaPosBox, rm5M1At1DBox, vec6, qrToQ_def]; norm_num)
+  have hlm : ∀ x, (tBox rm5M1At1DBox).mem x → ∀ i : Fin 6,
       if vec6 true true true false true true i then x i ≤ 2 * h0 else 2 * h0 ≤ x i := by
     intro x hx i; have hi := hx i; fin_cases i <;>
-      (simp [tBox, rm5_m1_1D_box, vec6, qrToQ_def, h0] at hi ⊢; norm_num at hi ⊢; linarith)
-  have hcond : ∀ x, (tBox rm5_m1_1D_box).mem x → (∀ i : Fin 6, 0 < x i) ∧ 0 < deltaXY x := by
+      (simp [tBox, rm5M1At1DBox, vec6, qrToQ_def, h0] at hi ⊢; norm_num at hi ⊢; linarith)
+  have hcond : ∀ x, (tBox rm5M1At1DBox).mem x → (∀ i : Fin 6, 0 < x i) ∧ 0 < deltaXY x := by
     intro x hx
     obtain ⟨h0, h1, h2, h3, h4, h5⟩ := rm5_sub_bounds hsub hx
     obtain ⟨hD, _⟩ := rm5_delta_and_dih x h0 h1 h2 h3 h4 h5
     exact ⟨fun i => by match i with | 0 | 1 | 2 | 3 | 4 | 5 => linarith, by linarith⟩
-  have hbd1 : Kepler.Nli.Engines.RestCompact.RestBoxDom rm5_m1_1D_box :=
-    ⟨by have h0 := (hsub 0).1; simp only [rm5_delta_pos_box, vec6, qrToQ_def] at h0; norm_num at h0
-        change (2.4635 : ℝ) ≤ (qrToQ (rm5_m1_1D_box.lo 0) : ℝ); simp only [qrToQ_def]; norm_num;
+  have hbd1 : Kepler.Nli.Engines.RestCompact.RestBoxDom rm5M1At1DBox :=
+    ⟨by have h0 := (hsub 0).1; simp only [rm5DeltaPosBox, vec6, qrToQ_def] at h0; norm_num at h0
+        change (2.4635 : ℝ) ≤ (qrToQ (rm5M1At1DBox.lo 0) : ℝ); simp only [qrToQ_def]; norm_num;
           exact h0,
      fun i => by
        have hi := (hsub i).1
        fin_cases i <;> (
-         simp only [rm5_delta_pos_box, vec6, qrToQ_def] at hi
+         simp only [rm5DeltaPosBox, vec6, qrToQ_def] at hi
          norm_num at hi
-         change (2 : ℝ) ≤ (qrToQ (rm5_m1_1D_box.lo _) : ℝ)
+         change (2 : ℝ) ≤ (qrToQ (rm5M1At1DBox.lo _) : ℝ)
          simp only [qrToQ_def]
          norm_num
          linarith)⟩
@@ -233,16 +233,16 @@ private theorem rm5_1D_proved :
       have hi := hx i
       rcases (by fin_cases i <;> simp : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5) with rfl |
         rfl | rfl | rfl | rfl | rfl <;>
-        (simp [tBox, rm5_m1_1D_box, vec6, qrToQ_def] at hi; norm_num at hi; linarith)
+        (simp [tBox, rm5M1At1DBox, vec6, qrToQ_def] at hi; norm_num at hi; linarith)
     exact ⟨by norm_num; linarith, by norm_num; linarith,
       fun i => ⟨by match i with | 0 | 1 | 2 | 3 | 4 | 5 => linarith, le_trans (hx_1d i) hsq8_ge⟩,
       by change 0 < deltaXY x; exact (hcond x hx).2⟩
   obtain ⟨sp, hsp, hpos⟩ := checkMastersTree_sound
     [.rad2Gt2, .gamma4 ⟨⟨1, 1⟩, vec6 true true true false true true, ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩,
       false⟩]
-    rm5_m1_1D_box (by simp) hbd1
+    rm5M1At1DBox (by simp) hbd1
     (fun y hy => (hcond y hy).1) (fun y hy => (hcond y hy).2)
-    rm5_m1_1D_tree rm5_m1_1D_box (fun _ h => h) hbd1 rm5_m1_1D_ok x hx hcd1
+    rm5M1At1DTree rm5M1At1DBox (fun _ h => h) hbd1 rm5_m1_1D_ok x hx hcd1
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hsp
   rcases hsp with rfl | rfl
   · exact Or.inl hpos
@@ -251,40 +251,40 @@ private theorem rm5_1D_proved :
       hpos
 
 private theorem rm5_m1_d4_proved :
-    ∀ x, (tBox rm5_m1_d4_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
+    ∀ x, (tBox rm5M1D4Box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
-  refine rm5_fermat_step 3 (vec6 true true true false true true) rm5_m1_d4_box rm5_m1_d4_tree ?_ (by
+  refine rm5_fermat_step 3 (vec6 true true true false true true) rm5M1D4Box rm5M1D4Tree ?_ (by
     decide) ?_ rm5_m1_d4_ok ?_
   · intro i
     fin_cases i <;>
-      (simp only [rm5_delta_pos_box, rm5_m1_d4_box, vec6, qrToQ_def]; norm_num)
+      (simp only [rm5DeltaPosBox, rm5M1D4Box, vec6, qrToQ_def]; norm_num)
   · intro x hx i
     have hi := hx i
     fin_cases i <;> (
-      simp [tBox, rm5_m1_d4_box, vec6, qrToQ_def, h0] at hi ⊢
+      simp [tBox, rm5M1D4Box, vec6, qrToQ_def, h0] at hi ⊢
       norm_num at hi ⊢
       linarith)
   · intro x hx _; apply rm5_1D_proved
-    intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5_m1_1D_box, rm5_m1_d4_box,
+    intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5M1At1DBox, rm5M1D4Box,
       Function.update, vec6, qrToQ_def, Fin.isValue] at hi ⊢; norm_num at hi ⊢)) <;> (constructor
       <;> linarith)
 
 private theorem rm5_m1_d2_proved :
-    ∀ x, (tBox rm5_m1_d2_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
+    ∀ x, (tBox rm5M1D2Box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
-  refine rm5_fermat_step 1 (vec6 true true true false true true) rm5_m1_d2_box rm5_m1_d2_tree ?_ (by
+  refine rm5_fermat_step 1 (vec6 true true true false true true) rm5M1D2Box rm5M1D2Tree ?_ (by
     decide) ?_ rm5_m1_d2_ok ?_
   · intro i
     fin_cases i <;>
-      (simp only [rm5_delta_pos_box, rm5_m1_d2_box, vec6, qrToQ_def]; norm_num)
+      (simp only [rm5DeltaPosBox, rm5M1D2Box, vec6, qrToQ_def]; norm_num)
   · intro x hx i
     have hi := hx i
     fin_cases i <;> (
-      simp [tBox, rm5_m1_d2_box, vec6, qrToQ_def, h0] at hi ⊢
+      simp [tBox, rm5M1D2Box, vec6, qrToQ_def, h0] at hi ⊢
       norm_num at hi ⊢
       linarith)
   · intro x hx hx8; apply rm5_m1_d4_proved
-    · intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5_m1_d4_box, rm5_m1_d2_box,
+    · intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5M1D4Box, rm5M1D2Box,
       Function.update, vec6, qrToQ_def, Fin.isValue] at hi ⊢; norm_num at hi ⊢)) <;> (constructor
       <;> linarith)
     · intro i; by_cases hi : i = 1
@@ -292,21 +292,21 @@ private theorem rm5_m1_d2_proved :
       · simpa only [Function.update_of_ne hi] using hx8 i
 
 private theorem rm5_m1_d6_proved :
-    ∀ x, (tBox rm5_m1_d6_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
+    ∀ x, (tBox rm5M1D6Box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
-  refine rm5_fermat_step 5 (vec6 true true true false true true) rm5_m1_d6_box rm5_m1_d6_tree ?_ (by
+  refine rm5_fermat_step 5 (vec6 true true true false true true) rm5M1D6Box rm5M1D6Tree ?_ (by
     decide) ?_ rm5_m1_d6_ok ?_
   · intro i
     fin_cases i <;>
-      (simp only [rm5_delta_pos_box, rm5_m1_d6_box, vec6, qrToQ_def]; norm_num)
+      (simp only [rm5DeltaPosBox, rm5M1D6Box, vec6, qrToQ_def]; norm_num)
   · intro x hx i
     have hi := hx i
     fin_cases i <;> (
-      simp [tBox, rm5_m1_d6_box, vec6, qrToQ_def, h0] at hi ⊢
+      simp [tBox, rm5M1D6Box, vec6, qrToQ_def, h0] at hi ⊢
       norm_num at hi ⊢
       linarith)
   · intro x hx hx8; apply rm5_m1_d2_proved
-    · intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5_m1_d2_box, rm5_m1_d6_box,
+    · intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5M1D2Box, rm5M1D6Box,
       Function.update, vec6, qrToQ_def, Fin.isValue] at hi ⊢; norm_num at hi ⊢)) <;> (constructor
       <;> linarith)
     · intro i; by_cases hi : i = 5
@@ -314,21 +314,21 @@ private theorem rm5_m1_d6_proved :
       · simpa only [Function.update_of_ne hi] using hx8 i
 
 private theorem rm5_m1_d5_proved :
-    ∀ x, (tBox rm5_m1_d5_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
+    ∀ x, (tBox rm5M1D5Box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
-  refine rm5_fermat_step 4 (vec6 true true true false true true) rm5_m1_d5_box rm5_m1_d5_tree ?_ (by
+  refine rm5_fermat_step 4 (vec6 true true true false true true) rm5M1D5Box rm5M1D5Tree ?_ (by
     decide) ?_ rm5_m1_d5_ok ?_
   · intro i
     fin_cases i <;>
-      (simp only [rm5_delta_pos_box, rm5_m1_d5_box, vec6, qrToQ_def]; norm_num)
+      (simp only [rm5DeltaPosBox, rm5M1D5Box, vec6, qrToQ_def]; norm_num)
   · intro x hx i
     have hi := hx i
     fin_cases i <;> (
-      simp [tBox, rm5_m1_d5_box, vec6, qrToQ_def, h0] at hi ⊢
+      simp [tBox, rm5M1D5Box, vec6, qrToQ_def, h0] at hi ⊢
       norm_num at hi ⊢
       linarith)
   · intro x hx hx8; apply rm5_m1_d6_proved
-    · intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5_m1_d6_box, rm5_m1_d5_box,
+    · intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5M1D6Box, rm5M1D5Box,
       Function.update, vec6, qrToQ_def, Fin.isValue] at hi ⊢; norm_num at hi ⊢)) <;> (constructor
       <;> linarith)
     · intro i; by_cases hi : i = 4
@@ -336,21 +336,21 @@ private theorem rm5_m1_d5_proved :
       · simpa only [Function.update_of_ne hi] using hx8 i
 
 private theorem rm5_m1_d3_proved :
-    ∀ x, (tBox rm5_m1_d3_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
+    ∀ x, (tBox rm5M1D3Box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
-  refine rm5_fermat_step 2 (vec6 true true true false true true) rm5_m1_d3_box rm5_m1_d3_tree ?_ (by
+  refine rm5_fermat_step 2 (vec6 true true true false true true) rm5M1D3Box rm5M1D3Tree ?_ (by
     decide) ?_ rm5_m1_d3_ok ?_
   · intro i
     fin_cases i <;>
-      (simp only [rm5_delta_pos_box, rm5_m1_d3_box, vec6, qrToQ_def]; norm_num)
+      (simp only [rm5DeltaPosBox, rm5M1D3Box, vec6, qrToQ_def]; norm_num)
   · intro x hx i
     have hi := hx i
     fin_cases i <;> (
-      simp [tBox, rm5_m1_d3_box, vec6, qrToQ_def, h0] at hi ⊢
+      simp [tBox, rm5M1D3Box, vec6, qrToQ_def, h0] at hi ⊢
       norm_num at hi ⊢
       linarith)
   · intro x hx hx8; apply rm5_m1_d5_proved
-    · intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5_m1_d5_box, rm5_m1_d3_box,
+    · intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5M1D5Box, rm5M1D3Box,
       Function.update, vec6, qrToQ_def, Fin.isValue] at hi ⊢; norm_num at hi ⊢)) <;> (constructor
       <;> linarith)
     · intro i; by_cases hi : i = 2
@@ -358,21 +358,21 @@ private theorem rm5_m1_d3_proved :
       · simpa only [Function.update_of_ne hi] using hx8 i
 
 private theorem rm5_m0_d1_proved :
-    ∀ x, (tBox rm5_m0_d1_box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
+    ∀ x, (tBox rm5M0D1Box).mem x → (∀ i : Fin 6, x i ≤ Real.sqrt 8) →
       0 < rhoSub8DeltaY x ∨ 0 < gamma4DivTarget 2 (-57 / 10000) x := by
-  refine rm5_fermat_step 0 (vec6 false true true false true true) rm5_m0_d1_box rm5_m0_d1_tree ?_
+  refine rm5_fermat_step 0 (vec6 false true true false true true) rm5M0D1Box rm5M0D1Tree ?_
     (by decide) ?_ rm5_m0_d1_ok ?_
   · intro i
     fin_cases i <;>
-      (simp only [rm5_delta_pos_box, rm5_m0_d1_box, vec6, qrToQ_def]; norm_num)
+      (simp only [rm5DeltaPosBox, rm5M0D1Box, vec6, qrToQ_def]; norm_num)
   · intro x hx i
     have hi := hx i
     fin_cases i <;> (
-      simp [tBox, rm5_m0_d1_box, vec6, qrToQ_def, h0] at hi ⊢
+      simp [tBox, rm5M0D1Box, vec6, qrToQ_def, h0] at hi ⊢
       norm_num at hi ⊢
       linarith)
   · intro x hx hx8; apply rm5_m1_d3_proved
-    · intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5_m1_d3_box, rm5_m0_d1_box,
+    · intro i; have hi := hx i; (fin_cases i <;> (simp only [tBox, rm5M1D3Box, rm5M0D1Box,
       Function.update, vec6, qrToQ_def, Fin.isValue] at hi ⊢; norm_num at hi ⊢)) <;> (constructor
       <;> linarith)
     · intro i; by_cases hi : i = 0
@@ -418,11 +418,11 @@ theorem rm5_master :
     by_cases hy1 : y1 ≤ 63 / 25
     · apply rm5_m1_d3_proved x _ hx8
       intro i; fin_cases i <;>
-        (simp only [x, tBox, rm5_m1_d3_box, vec6, qrToQ_def]; norm_num; constructor <;> linarith
+        (simp only [x, tBox, rm5M1D3Box, vec6, qrToQ_def]; norm_num; constructor <;> linarith
           [hmn.1, hmn.2, hp, hh0, h8])
     · apply rm5_m0_d1_proved x _ hx8
       intro i; fin_cases i <;>
-        (simp only [x, tBox, rm5_m0_d1_box, vec6, qrToQ_def]; norm_num; constructor <;> linarith
+        (simp only [x, tBox, rm5M0D1Box, vec6, qrToQ_def]; norm_num; constructor <;> linarith
           [hmn.1, hmn.2, hp, hh0, h8])
   rcases hdisj with hrad | hgam
   · right
@@ -439,7 +439,7 @@ theorem rm5_master :
     linarith
 
 /-- Verbatim `Nli.lean` theorem `nliRestGLFVCVK4y4supercrit : bank_GLFVCVK4y4supercrit`! -/
-theorem nliRestGLFVCVK4y4supercrit_proved : bank_GLFVCVK4y4supercrit := by
+theorem nliRestGLFVCVK4y4supercrit_proved : bankGLFVCVK4y4supercrit := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   rcases rm5_master y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h with h1 | h2
   · exact Or.inl h1

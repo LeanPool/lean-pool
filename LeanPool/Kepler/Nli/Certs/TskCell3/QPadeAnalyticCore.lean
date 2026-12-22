@@ -34,9 +34,9 @@ noncomputable def qpCFive : SI := siPackQR56K ⟨5, 0⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `qpCTwelve`. -/
 noncomputable def qpCTwelve : SI := siPackQR56K ⟨12, 0⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `qpC8_9`. -/
-noncomputable def qpC8_9 : SI := siPackQR56K ⟨8, 8⟩
+noncomputable def qpC8At9 : SI := siPackQR56K ⟨8, 8⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `qpC50_9`. -/
-noncomputable def qpC50_9 : SI := siPackQR56K ⟨50, 8⟩
+noncomputable def qpC50At9 : SI := siPackQR56K ⟨50, 8⟩
 
 /-- Exact pure-rational analytic `SJet56` evaluator for `qPadeCFTarget`:
 `alg(1) - gchi1 * ((8/9)*(y1*D/d5) + (50/9)*(y1*D*d5 / (5*d5^2 + 12*x1*D)))`.
@@ -69,7 +69,7 @@ noncomputable def evalQPadeAJ (box : SBox56) : Option AJ :=
     y10 y20 y21 y30 y31 y32 y40 y41 y42 y43 y50 y51 y52 y53 y54
   -- `alg` for `axis = 1`, `cfgXll`:
   let (dx1_vb, dx1_pb) := aCalcVBPB box dx1
-  let tVol := aMulK (mulByYk 1 Y1 y1 dx1 dx1_vb dx1_pb) aC1_12
+  let tVol := aMulK (mulByYk 1 Y1 y1 dx1 dx1_vb dx1_pb) aC1At12
   let tOpp := mkOppTermAJ cfgXll 1 4 y1 Y1 y4 Y4 aOne .zero
   let (dx2_vb, dx2_pb) := aCalcVBPB box dx2
   let (dx3_vb, dx3_pb) := aCalcVBPB box dx3
@@ -83,10 +83,10 @@ noncomputable def evalQPadeAJ (box : SBox56) : Option AJ :=
   let sumB := aAdd tB1 tB2
   let (sAvb, sApb) := aCalcVBPB box sumA
   Option.casesOn (invUps3 w0 w1 w5 y0 y1 y5 Y0 Y1 Y5 x0 x1 x5 X0 X1 X5) none fun (invA, ivbA, pA0, pA1, pA5) =>
-  let fA := mulAJ3_015 sumA sAvb sApb invA ivbA pA0 pA1 pA5
+  let fA := mulAJ3At015 sumA sAvb sApb invA ivbA pA0 pA1 pA5
   let (sBvb, sBpb) := aCalcVBPB box sumB
   Option.casesOn (invUps3 w1 w2 w3 y1 y2 y3 Y1 Y2 Y3 x1 x2 x3 X1 X2 X3) none fun (invB, ivbB, pB1, pB2, pB3) =>
-  let fB := mulAJ3_123 sumB sBvb sBpb invB ivbB pB1 pB2 pB3
+  let fB := mulAJ3At123 sumB sBvb sBpb invB ivbB pB1 pB2 pB3
   let alg := aSub (aSub (aAdd tVol tOpp) (aDbl fA)) (aDbl fB)
   -- Padé `[3,2]` term: `gchi1 * ((8/9) * (y1*D/d5) + (50/9) * (y1*D*d5 / (5*d5^2 + 12*x1*D)))`
   let (d_vb, d_pb) := aCalcVBPB box D
@@ -102,8 +102,8 @@ noncomputable def evalQPadeAJ (box : SBox56) : Option AJ :=
   let (ip_vb, ip_pb) := aCalcVBPB box invPDen
   let y1Dd5 := aMulWith y1D dx4 y1d_vb y1d_pb d4_vb d4_pb
   let (yd_vb, yd_pb) := aCalcVBPB box y1Dd5
-  let p1 := aMulK (aMulWith y1D invD5 y1d_vb y1d_pb i5_vb i5_pb) qpC8_9
-  let p2 := aMulK (aMulWith y1Dd5 invPDen yd_vb yd_pb ip_vb ip_pb) qpC50_9
+  let p1 := aMulK (aMulWith y1D invD5 y1d_vb y1d_pb i5_vb i5_pb) qpC8At9
+  let p2 := aMulK (aMulWith y1Dd5 invPDen yd_vb yd_pb ip_vb ip_pb) qpC50At9
   some (aSub alg (aMulK (aAdd p1 p2) aGchi1))
 
 /-- Compact zero-Mathlib tree checker for `QPade` (`k2t`, `bisect`, `monoPin`). -/

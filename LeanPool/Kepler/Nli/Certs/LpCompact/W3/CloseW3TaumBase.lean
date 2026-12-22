@@ -23,7 +23,7 @@ namespace Kepler.Nli.LpCompact.W3
 
 open OxI
 open Kepler.Text
-open Kepler.Assembly (lpIneqStatement_058 lpIneqStatement_060 lpIneqStatement_061)
+open Kepler.Assembly (lpIneqStatement058 lpIneqStatement060 lpIneqStatement061)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact
@@ -36,7 +36,7 @@ open scoped Topology BigOperators
 /-! ## 1. W3 Box & Tag Conditions + 5-DAG/9-DAG Fermat Helpers -/
 
 /-- Check the six coordinate bounds of the lower W3 certificate box. -/
-def boxW3_lo12_ok (b : CBox6) : Bool :=
+def boxW3Lo12Ok (b : CBox6) : Bool :=
   QR.le ⟨2, 0⟩ (b.lo 0) && QR.le (b.hi 0) ⟨63, 24⟩ &&
   QR.le ⟨2, 0⟩ (b.lo 1) && QR.le (b.hi 1) ⟨63, 24⟩ &&
   QR.le ⟨2, 0⟩ (b.lo 2) && QR.le (b.hi 2) ⟨63, 24⟩ &&
@@ -45,37 +45,37 @@ def boxW3_lo12_ok (b : CBox6) : Bool :=
   QR.le ⟨2, 0⟩ (b.lo 5) && QR.le (b.hi 5) ⟨63, 24⟩
 
 /-- Restrict the lower W3 box to the LL domain for inequality 5451. -/
-def boxW3_5451_LL_ok (b : CBox6) : Bool :=
-  boxW3_lo12_ok b &&
+def boxW3At5451LLOk (b : CBox6) : Bool :=
+  boxW3Lo12Ok b &&
   QR.le ⟨3, 0⟩ (b.lo 3) && QR.le (b.hi 4) ⟨2, 0⟩ && QR.le (b.hi 5) ⟨2, 0⟩
 
 /-- Accept the four branch signatures permitted on the lower W3 box. -/
-def okW3_lo12 (sig : Nat) : Bool :=
+def okW3Lo12 (sig : Nat) : Bool :=
   sig == 0 || sig == 4 || sig == 16 || sig == 20
 
 /-- Accept the branch signatures permitted on the upper W3 box. -/
-def okW3_hi0 (sig : Nat) : Bool :=
+def okW3Hi0 (sig : Nat) : Bool :=
   sig == 0 || sig == 4 || sig == 16 || sig == 20 || sig == 22
 
-theorem hokW3_lo12 : ∀ sig, okW3_lo12 sig = true →
+theorem hokW3_lo12 : ∀ sig, okW3Lo12 sig = true →
     (sig % 4 = 1 → (0 : Fin 3).val = 1 ∨ (0 : Fin 3).val = 2) ∧ (sig % 4 ≠ 0 ∧ sig % 4 ≠ 1 → False)
       ∧
     ((sig / 4) % 4 = 1 → (1 : Fin 3).val = 1 ∨ (1 : Fin 3).val = 2) ∧ ((sig / 4) % 4 ≠ 0 ∧ (sig / 4)
       % 4 ≠ 1 → False) ∧
     ((sig / 16) % 4 = 1 → (2 : Fin 3).val = 1 ∨ (2 : Fin 3).val = 2) ∧ ((sig / 16) % 4 ≠ 0 ∧ (sig /
       16) % 4 ≠ 1 → False) := by
-  intro sig h; unfold okW3_lo12 at h
+  intro sig h; unfold okW3Lo12 at h
   simp only [Bool.or_eq_true, beq_iff_eq] at h
   rcases h with (((rfl | rfl) | rfl) | rfl) <;> decide
 
-theorem hokW3_hi0 : ∀ sig, okW3_hi0 sig = true →
+theorem hokW3_hi0 : ∀ sig, okW3Hi0 sig = true →
     (sig % 4 = 1 → (0 : Fin 3).val = 1 ∨ (0 : Fin 3).val = 2) ∧ (sig % 4 ≠ 0 ∧ sig % 4 ≠ 1 → (0 :
       Fin 3).val = 0) ∧
     ((sig / 4) % 4 = 1 → (1 : Fin 3).val = 1 ∨ (1 : Fin 3).val = 2) ∧ ((sig / 4) % 4 ≠ 0 ∧ (sig / 4)
       % 4 ≠ 1 → (1 : Fin 3).val = 0) ∧
     ((sig / 16) % 4 = 1 → (2 : Fin 3).val = 1 ∨ (2 : Fin 3).val = 2) ∧ ((sig / 16) % 4 ≠ 0 ∧ (sig /
       16) % 4 ≠ 1 → (2 : Fin 3).val = 0) := by
-  intro sig h; unfold okW3_hi0 at h
+  intro sig h; unfold okW3Hi0 at h
   simp only [Bool.or_eq_true, beq_iff_eq] at h
   rcases h with ((((rfl | rfl) | rfl) | rfl) | rfl) <;> decide
 
@@ -99,12 +99,12 @@ theorem deltaX4_pos_w3_k2 {y1 y2 y3 y4 y5 y6 : ℝ}
     (by decide) ?_ ?_ ?_ ?_ ?_ ?_ <;> constructor <;>
       first | (norm_num; done) | (norm_num; nlinarith)
 
-theorem boxW3_bounds {b : CBox6} (hb : boxW3_lo12_ok b = true) {x : Fin 6 → ℝ} (hx : (tBox b).mem x)
+theorem boxW3_bounds {b : CBox6} (hb : boxW3Lo12Ok b = true) {x : Fin 6 → ℝ} (hx : (tBox b).mem x)
   :
     (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
     (1414213562373 / 500000000000 ≤ x 3 ∧ x 3 ≤ 3) ∧ (2 ≤ x 4 ∧ x 4 ≤ 63 / 25) ∧ (2 ≤ x 5 ∧ x 5 ≤ 63
       / 25) := by
-  unfold boxW3_lo12_ok at hb
+  unfold boxW3Lo12Ok at hb
   simp only [Bool.and_eq_true] at hb
   have qle : ∀ a c : QR, QR.le a c = true → (qrToQ a : ℝ) ≤ (qrToQ c : ℝ) := fun a c h => by
     exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le a c).mp (h)
@@ -127,7 +127,7 @@ theorem boxW3_bounds {b : CBox6} (hb : boxW3_lo12_ok b = true) {x : Fin 6 → �
   · have := qle _ _ hb.1.2; rw [h2] at this; exact le_trans this (hx 5).1
   · have := qle _ _ hb.2; rw [h252] at this; exact le_trans (hx 5).2 this
 
-theorem condW3_lo12_of_box (b : CBox6) (hb : boxW3_lo12_ok b = true) :
+theorem condW3_lo12_of_box (b : CBox6) (hb : boxW3Lo12Ok b = true) :
     LpDeltaTagCond b (fun k => k.val = 1 ∨ k.val = 2) (fun _ => False) ∧
     (∀ x, (tBox b).mem x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5)) ∧
     (∀ x, (tBox b).mem x → 0 < upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3)) ∧
@@ -167,13 +167,13 @@ theorem condW3_lo12_of_box (b : CBox6) (hb : boxW3_lo12_ok b = true) :
     exact twoEulerAY_pos_wide h0 h1 h2 ⟨by linarith [h3.1], h3.2⟩ ⟨h4.1, by linarith⟩ ⟨h5.1, by
       linarith⟩
 
-theorem condW3_hi0_of_box (b : CBox6) (hb : boxW3_5451_LL_ok b = true) :
+theorem condW3_hi0_of_box (b : CBox6) (hb : boxW3At5451LLOk b = true) :
     LpDeltaTagCond b (fun k => k.val = 1 ∨ k.val = 2) (fun k => k.val = 0) ∧
     (∀ x, (tBox b).mem x → 0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5)) ∧
     (∀ x, (tBox b).mem x → 0 < upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3)) ∧
     (∀ x, (tBox b).mem x → 0 < upsX (x 0 * x 0) (x 2 * x 2) (x 4 * x 4)) ∧
     (∀ x, (tBox b).mem x → 0 < twoEulerAY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) := by
-  unfold boxW3_5451_LL_ok at hb; simp only [Bool.and_eq_true] at hb
+  unfold boxW3At5451LLOk at hb; simp only [Bool.and_eq_true] at hb
   obtain ⟨⟨hpos, hD, hlo, _⟩, hu1, hu2, hu3, hea⟩ := condW3_lo12_of_box b hb.1.1.1
   have qle : ∀ a c : QR, QR.le a c = true → (qrToQ a : ℝ) ≤ (qrToQ c : ℝ) := fun a c h => by
     exact_mod_cast (Kepler.Nli.Engines.OxCompact.qrVal_le a c).mp (h)
@@ -668,11 +668,11 @@ theorem c3_mu0_pos {y1 y2 y3 y4 y5 y6 : ℝ}
     (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
     0 < muCore 0 y1 y2 y3 y4 y5 y6 := by
   by_cases h23 : y2 ≤ y3
-  · have hp := checkLpTreeExt_1_sound (.mu0 0) _ none box_C3_s8_30_y4_c3_mu0
-      (specExt_mu0 0 _) [(1, 2)] tree_C3_s8_30_y4_c3_mu0 cert_C3_s8_30_y4_c3_mu0
+  · have hp := checkLpTreeExt_1_sound (.mu0 0) _ none boxC3S8At30Y4C3Mu0
+      (specExt_mu0 0 _) [(1, 2)] treeC3S8At30Y4C3Mu0 cert_C3_s8_30_y4_c3_mu0
       (vec6 y1 y2 y3 y4 y5 y6) (fun i => by
         fin_cases i <;>
-          (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+          (dsimp [boxC3S8At30Y4C3Mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num)
         · exact h1
         · exact h2
         · exact h3
@@ -681,11 +681,11 @@ theorem c3_mu0_pos {y1 y2 y3 y4 y5 y6 : ℝ}
         · exact h6)
       (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23) trivial
     simpa [muTarget, Fin.val_zero, vec6] using hp
-  · have hp := checkLpTreeExt_1_sound (.mu0 0) _ none box_C3_s8_30_y4_c3_mu0
-      (specExt_mu0 0 _) [(1, 2)] tree_C3_s8_30_y4_c3_mu0 cert_C3_s8_30_y4_c3_mu0
+  · have hp := checkLpTreeExt_1_sound (.mu0 0) _ none boxC3S8At30Y4C3Mu0
+      (specExt_mu0 0 _) [(1, 2)] treeC3S8At30Y4C3Mu0 cert_C3_s8_30_y4_c3_mu0
       (vec6 y1 y3 y2 y4 y6 y5) (fun i => by
         fin_cases i <;>
-          (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+          (dsimp [boxC3S8At30Y4C3Mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num)
         · exact h1
         · exact h3
         · exact h2
@@ -709,11 +709,11 @@ theorem c3_mu_nonneg_of_pos_c {c y1 y2 y3 y4 y5 y6 : ℝ} (hc : 0 < c)
   have hmu0 := c3_mu0_pos h1 h2 h3 h4 h5 h6
   have hdm : 0 < Kepler.Nli.LpCompact.CloseW1.dmPoly (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 *
     y5) (y6 * y6) := by
-    have h := Kepler.Nli.LpCompact.CloseW1.dmSlotCornersOkB_sound 0 box_C3_s8_30_y4_c3_mu0
+    have h := Kepler.Nli.LpCompact.CloseW1.dmSlotCornersOkB_sound 0 boxC3S8At30Y4C3Mu0
       (by decide +kernel)
       (vec6 y1 y2 y3 y4 y5 y6) (fun i => by
         fin_cases i <;>
-          (dsimp [box_C3_s8_30_y4_c3_mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num)
+          (dsimp [boxC3S8At30Y4C3Mu0, tBox, vec6]; simp only [qrToQ_def]; norm_num)
         · exact h1
         · exact h2
         · exact h3

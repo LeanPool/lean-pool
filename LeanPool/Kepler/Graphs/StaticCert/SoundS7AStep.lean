@@ -64,7 +64,7 @@ private theorem adjBitZero_iff_testBit_false (adj v : ℕ) :
   rcases hmod with h | h <;> simp [h]
 
 private theorem testBit_pow2_16 (a v : ℕ) :
-    Nat.testBit (pow2_16 a) v = decide (a = v) := by
+    Nat.testBit (vertexMaskBit a) v = decide (a = v) := by
   rw [pow2_16_eq, Nat.testBit_two_pow]
 
 private theorem scanFinalsGmpAdjAux_eq_12 (vcl : ℕ) (fs : List (List ℕ)) (fsq acc adj : ℕ) :
@@ -121,7 +121,7 @@ private theorem scanFinalsGmpAdjAux_adj_sound {vcl v : ℕ} {fs : List (List ℕ
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
           rcases hu with rfl | rfl | rfl <;> simp
         simp only [scanFinalsGmpAdjAux, hcond, ↓reduceIte] at h
-        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (pow2_16
+        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (vertexMaskBit
           c)))) v = true := by
           simp only [Nat.lor_eq, Nat.testBit_or, testBit_pow2_16]
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
@@ -132,8 +132,8 @@ private theorem scanFinalsGmpAdjAux_adj_sound {vcl v : ℕ} {fs : List (List ℕ
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
           rcases hu with rfl | rfl | rfl | rfl <;> simp
         simp only [scanFinalsGmpAdjAux, hcond, ↓reduceIte] at h
-        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (Nat.lor
-          (pow2_16 c) (pow2_16 d))))) v = true := by
+        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor
+          (vertexMaskBit c) (vertexMaskBit d))))) v = true := by
           simp only [Nat.lor_eq, Nat.testBit_or, testBit_pow2_16]
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
           rcases hv with rfl | rfl | rfl | rfl <;> simp
@@ -144,8 +144,8 @@ private theorem scanFinalsGmpAdjAux_adj_sound {vcl v : ℕ} {fs : List (List ℕ
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
           rcases hu with rfl | rfl | rfl | rfl | rfl <;> simp
         simp only [scanFinalsGmpAdjAux, hcond, ↓reduceIte] at h
-        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (Nat.lor
-          (pow2_16 c) (Nat.lor (pow2_16 d) (pow2_16 e)))))) v = true := by
+        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor
+          (vertexMaskBit c) (Nat.lor (vertexMaskBit d) (vertexMaskBit e)))))) v = true := by
           simp only [Nat.lor_eq, Nat.testBit_or, testBit_pow2_16]
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
           rcases hv with rfl | rfl | rfl | rfl | rfl <;> simp
@@ -156,8 +156,8 @@ private theorem scanFinalsGmpAdjAux_adj_sound {vcl v : ℕ} {fs : List (List ℕ
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
           rcases hu with rfl | rfl | rfl | rfl | rfl | rfl <;> simp
         simp only [scanFinalsGmpAdjAux, hcond, ↓reduceIte] at h
-        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (Nat.lor
-          (pow2_16 c) (Nat.lor (pow2_16 d) (Nat.lor (pow2_16 e) (pow2_16 g'))))))) v = true := by
+        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor
+          (vertexMaskBit c) (Nat.lor (vertexMaskBit d) (Nat.lor (vertexMaskBit e) (vertexMaskBit g'))))))) v = true := by
           simp only [Nat.lor_eq, Nat.testBit_or, testBit_pow2_16]; simp only [List.mem_cons,
           List.not_mem_nil, or_false] at hv; rcases hv with rfl | rfl | rfl | rfl | rfl | rfl <;>
           simp
@@ -267,7 +267,7 @@ theorem scanHolesGmp_eq {hs : List (List ℕ)}
 
 theorem embeds_vCountHoles_lt_16 {maxFace : ℕ} {P : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) (v : ℕ) :
     vCountHoles P v < 16 := by
   by_cases hv : v < P.nv
@@ -610,7 +610,7 @@ private theorem squanderVertexS7Exact_le_minVertexWeightS7_zero (effMaxF : ℕ) 
 private theorem splitSingleVertexPrunes {maxFace : ℕ} {P child : PeelState}
     {L : fgraph ℕ} {hL : GoodList L} {φ' : ℕ → ℕ}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     (hemb' : Embeds child L hL φ') (hnv_le : P.nv ≤ child.nv) :
     ∀ (v hCheck : ℕ), v < P.nv →
       (vCountHoles child v = hCheck ∨ (1 ≤ hCheck ∧ hCheck ≤ vCountHoles child v)) →
@@ -644,7 +644,7 @@ private theorem splitBoostedVertexPrunes {maxFace : ℕ} {P child : PeelState}
     {L : fgraph ℕ} {hL : GoodList L} {φ' : ℕ → ℕ} {C : List Nat}
     {vcl vclExc adjVcl : Nat} {vclOk : Bool}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     (hemb' : Embeds child L hL φ') (hnv_le : P.nv ≤ child.nv) (hnv15 : P.nv ≤ 15)
     (hadj_sound : vcl < 16 → ∀ v, adjBitZero adjVcl v = true →
       ∀ f ∈ P.finals, ¬(vcl ∈ f ∧ v ∈ f))
@@ -719,7 +719,7 @@ private theorem splitOutsidePrunes {maxFace : ℕ} {P : PeelState}
     {m vc hRestGmp vcl veff veff2 fsqP vclExc veffH veffPl : Nat}
     {vclOk veffOk : Bool} {veffCnt : VCountP} {sp : PeelSpec}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
+    (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     (hvc_eq : ∀ v < 16, getVCGmp vc v = vCountFinals P v)
     (hh_eq : ∀ v < 16, permBitsGet hRestGmp v = vCountHolesAux v holesRest 0)
     (hnv15 : P.nv ≤ 15) (hm_eq : m = C.length) (hm3 : 3 ≤ C.length)
@@ -1020,7 +1020,7 @@ private theorem splitSoundGeometry {maxFace : ℕ} {P : PeelState} {hi rot vcl :
     ∀ (L : fgraph ℕ) (hL : GoodList L)
       (_ : AllUniq L) (_ : GoodListNodesStatic L hL) (_ : StaticIsRestricted (HL L
         hL))
-      (_ : tameTightS7_fgraph L) (_ : ∀ F ∈ L, F.length ≤ maxFace) (φ : ℕ → ℕ) (_ :
+      (_ : tameTightS7Fgraph L) (_ : ∀ F ∈ L, F.length ≤ maxFace) (φ : ℕ → ℕ) (_ :
           Embeds P L hL φ),
     ∃ (sp : PeelSpec) (φ' : ℕ → ℕ),
       fsqP = faceSqSum P.finals ∧
@@ -1483,7 +1483,7 @@ private theorem splitPrunes (maxFace : ℕ) (P : PeelState) (C : List Nat)
     let cInfos := buildCInfoList P.nv vc hRestGmp vclExc adjVcl vclOk (dropFast 2 C)
     ∀ {L : fgraph ℕ} {hL : GoodList L}
         (_ : AllUniq L) (_ : GoodListNodesStatic L hL) (_ : StaticIsRestricted (HL L hL))
-        (_ : tameTightS7_fgraph L) (_ : ∀ F ∈ L, F.length ≤ maxFace) {φ' : ℕ → ℕ} {sp :
+        (_ : tameTightS7Fgraph L) (_ : ∀ F ∈ L, F.length ≤ maxFace) {φ' : ℕ → ℕ} {sp :
             PeelSpec},
         fsqP = faceSqSum P.finals →
         (∀ v < 16, getVCGmp vc v = vCountFinals P v) →
@@ -1611,7 +1611,7 @@ private theorem splitPrunes (maxFace : ℕ) (P : PeelState) (C : List Nat)
 
 private theorem splitChildVertexCount {child : PeelState} {L : fgraph ℕ} {hL : GoodList L}
     {φ : ℕ → ℕ} (hUniq : AllUniq L) (hRest : StaticIsRestricted (HL L hL))
-    (ht : tameTightS7_fgraph L) (hemb : Embeds child L hL φ) :
+    (ht : tameTightS7Fgraph L) (hemb : Embeds child L hL φ) :
     (match child.holes with
      | [] => Nat.blt child.nv 13 || Nat.blt 15 child.nv
      | _ => false) = false := by
@@ -1718,7 +1718,7 @@ theorem runSplitS7A_sound {maxFace : ℕ} {arch : List (List (List ℕ))}
     -- Shrink `effMaxF → eff1 → eff2 → eff3`!
     have hsp_shrink : ∀ {L : fgraph ℕ} {hL : GoodList L}
         (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL) (hRest : StaticIsRestricted (HL L hL))
-        (ht : tameTightS7_fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace) {φ' : ℕ → ℕ} {sp :
+        (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace) {φ' : ℕ → ℕ} {sp :
             PeelSpec},
         fsqP = faceSqSum P.finals →
         (∀ v < 16, getVCGmp vc v = vCountFinals P v) →

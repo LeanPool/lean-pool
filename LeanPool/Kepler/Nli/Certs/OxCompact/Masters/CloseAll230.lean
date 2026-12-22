@@ -80,10 +80,10 @@ private theorem ox_lin_env : h0 = (1.26 : ℝ) ∧ hplus = (1.3254 : ℝ) ∧
     Real.pi_gt_d20, Real.pi_lt_d20⟩
 
 private theorem close_Q_L {cB cA cBb cC a1 b1 a4 b4 : QR}
-    (hbern : checkSlice7Corners cdLo_Q_L cdHi_Q_L pLo_Q_L pHi_Q_L false cB cA cBb cC a1 b1 a4 b4 =
+    (hbern : checkSlice7Corners cdLoQL cdHiQL pLoQL pHiQL false cB cA cBb cC a1 b1 a4 b4 =
       true)
-    (h1l_ok : (root2_Q_L.lo 0).le a1 = true) (h1h_ok : b1.le (root2_Q_L.hi 0) = true)
-    (h4l_ok : (root2_Q_L.lo 1).le a4 = true) (h4h_ok : b4.le (root2_Q_L.hi 1) = true)
+    (h1l_ok : (root2QL.lo 0).le a1 = true) (h1h_ok : b1.le (root2QL.hi 0) = true)
+    (h4l_ok : (root2QL.lo 1).le a4 = true) (h4h_ok : b4.le (root2QL.hi 1) = true)
     {rB rA rBb rC l1 u1 l4 u4 : ℝ}
     (hB : (qrToQ cB : ℝ) = rB) (hA : (qrToQ cA : ℝ) = rA) (hBb : (qrToQ cBb : ℝ) = rBb) (hC : (qrToQ
       cC : ℝ) = rC)
@@ -102,10 +102,10 @@ private theorem close_Q_L {cB cA cBb cC a1 b1 a4 b4 : QR}
       ⟨le_trans hl4 h4l, le_trans h4h hu4⟩ (ox_wing_mem h5l h5h) (ox_wing_mem h6l h6h))
 
 private theorem close_Q_H {cB cA cBb cC a1 b1 a4 b4 : QR}
-    (hbern : checkSlice7Corners cdLo_Q_H cdHi_Q_H pLo_Q_H pHi_Q_H false cB cA cBb cC a1 b1 a4 b4 =
+    (hbern : checkSlice7Corners cdLoQH cdHiQH pLoQH pHiQH false cB cA cBb cC a1 b1 a4 b4 =
       true)
-    (h1l_ok : (root2_Q_H.lo 0).le a1 = true) (h1h_ok : b1.le (root2_Q_H.hi 0) = true)
-    (h4l_ok : (root2_Q_H.lo 1).le a4 = true) (h4h_ok : b4.le (root2_Q_H.hi 1) = true)
+    (h1l_ok : (root2QH.lo 0).le a1 = true) (h1h_ok : b1.le (root2QH.hi 0) = true)
+    (h4l_ok : (root2QH.lo 1).le a4 = true) (h4h_ok : b4.le (root2QH.hi 1) = true)
     {rB rA rBb rC l1 u1 l4 u4 : ℝ}
     (hB : (qrToQ cB : ℝ) = rB) (hA : (qrToQ cA : ℝ) = rA) (hBb : (qrToQ cBb : ℝ) = rBb) (hC : (qrToQ
       cC : ℝ) = rC)
@@ -124,10 +124,10 @@ private theorem close_Q_H {cB cA cBb cC a1 b1 a4 b4 : QR}
       ⟨le_trans hl4 h4l, le_trans h4h hu4⟩ (ox_wing_mem h5l h5h) (ox_wing_mem h6l h6h))
 
 private theorem close_H_LL {cB cA cBb cC a1 b1 a4 b4 : QR}
-    (hbern : checkSlice7Corners cdLo_H_LL cdHi_H_LL pLo_H_LL pHi_H_LL true cB cA cBb cC a1 b1 a4 b4
+    (hbern : checkSlice7Corners cdLoHLL cdHiHLL pLoHLL pHiHLL true cB cA cBb cC a1 b1 a4 b4
       = true)
-    (h1l_ok : (root2_H_LL.lo 0).le a1 = true) (h1h_ok : b1.le (root2_H_LL.hi 0) = true)
-    (h4l_ok : (root2_H_LL.lo 1).le a4 = true) (h4h_ok : b4.le (root2_H_LL.hi 1) = true)
+    (h1l_ok : (root2HLL.lo 0).le a1 = true) (h1h_ok : b1.le (root2HLL.hi 0) = true)
+    (h4l_ok : (root2HLL.lo 1).le a4 = true) (h4h_ok : b4.le (root2HLL.hi 1) = true)
     {rB rA rBb rC l1 u1 l4 u4 : ℝ}
     (hB : (qrToQ cB : ℝ) = rB) (hA : (qrToQ cA : ℝ) = rA) (hBb : (qrToQ cBb : ℝ) = rBb) (hC : (qrToQ
       cC : ℝ) = rC)
@@ -146,10 +146,10 @@ private theorem close_H_LL {cB cA cBb cC a1 b1 a4 b4 : QR}
       ⟨le_trans hl4 h4l, le_trans h4h hu4⟩ (ox_wing_mem h5l h5h) (ox_wing_mem h6l h6h))
 
 private theorem close_H_HL {cB cA cBb cC a1 b1 a4 b4 : QR}
-    (hbern : checkSlice7Corners cdLo_H_HL cdHi_H_HL pLo_H_HL pHi_H_HL true cB cA cBb cC a1 b1 a4 b4
+    (hbern : checkSlice7Corners cdLoHHL cdHiHHL pLoHHL pHiHHL true cB cA cBb cC a1 b1 a4 b4
       = true)
-    (h1l_ok : (root2_H_HL.lo 0).le a1 = true) (h1h_ok : b1.le (root2_H_HL.hi 0) = true)
-    (h4l_ok : (root2_H_HL.lo 1).le a4 = true) (h4h_ok : b4.le (root2_H_HL.hi 1) = true)
+    (h1l_ok : (root2HHL.lo 0).le a1 = true) (h1h_ok : b1.le (root2HHL.hi 0) = true)
+    (h4l_ok : (root2HHL.lo 1).le a4 = true) (h4h_ok : b4.le (root2HHL.hi 1) = true)
     {rB rA rBb rC l1 u1 l4 u4 : ℝ}
     (hB : (qrToQ cB : ℝ) = rB) (hA : (qrToQ cA : ℝ) = rA) (hBb : (qrToQ cBb : ℝ) = rBb) (hC : (qrToQ
       cC : ℝ) = rC)
@@ -168,10 +168,10 @@ private theorem close_H_HL {cB cA cBb cC a1 b1 a4 b4 : QR}
       ⟨le_trans hl4 h4l, le_trans h4h hu4⟩ (ox_wing_mem h5l h5h) (ox_wing_mem h6l h6h))
 
 private theorem close_H_LH_neg {cB cA cBb cC a1 b1 a4 b4 : QR}
-    (hbern : checkSlice7Corners cdLo_H_LH_neg cdHi_H_LH_neg pLo_H_LH_neg pHi_H_LH_neg true cB cA cBb
+    (hbern : checkSlice7Corners cdLoHLHNeg cdHiHLHNeg pLoHLHNeg pHiHLHNeg true cB cA cBb
       cC a1 b1 a4 b4 = true)
-    (h1l_ok : (root2_H_LH_neg.lo 0).le a1 = true) (h1h_ok : b1.le (root2_H_LH_neg.hi 0) = true)
-    (h4l_ok : (root2_H_LH_neg.lo 1).le a4 = true) (h4h_ok : b4.le (root2_H_LH_neg.hi 1) = true)
+    (h1l_ok : (root2HLHNeg.lo 0).le a1 = true) (h1h_ok : b1.le (root2HLHNeg.hi 0) = true)
+    (h4l_ok : (root2HLHNeg.lo 1).le a4 = true) (h4h_ok : b4.le (root2HLHNeg.hi 1) = true)
     {rB rA rBb rC l1 u1 l4 u4 : ℝ}
     (hB : (qrToQ cB : ℝ) = rB) (hA : (qrToQ cA : ℝ) = rA) (hBb : (qrToQ cBb : ℝ) = rBb) (hC : (qrToQ
       cC : ℝ) = rC)
@@ -190,10 +190,10 @@ private theorem close_H_LH_neg {cB cA cBb cC a1 b1 a4 b4 : QR}
       ⟨le_trans hl4 h4l, le_trans h4h hu4⟩ (ox_wing_mem h5l h5h) (ox_wing_mem h6l h6h))
 
 private theorem close_H_HH_neg {cB cA cBb cC a1 b1 a4 b4 : QR}
-    (hbern : checkSlice7Corners cdLo_H_HH_neg cdHi_H_HH_neg pLo_H_HH_neg pHi_H_HH_neg true cB cA cBb
+    (hbern : checkSlice7Corners cdLoHHHNeg cdHiHHHNeg pLoHHHNeg pHiHHHNeg true cB cA cBb
       cC a1 b1 a4 b4 = true)
-    (h1l_ok : (root2_H_HH_neg.lo 0).le a1 = true) (h1h_ok : b1.le (root2_H_HH_neg.hi 0) = true)
-    (h4l_ok : (root2_H_HH_neg.lo 1).le a4 = true) (h4h_ok : b4.le (root2_H_HH_neg.hi 1) = true)
+    (h1l_ok : (root2HHHNeg.lo 0).le a1 = true) (h1h_ok : b1.le (root2HHHNeg.hi 0) = true)
+    (h4l_ok : (root2HHHNeg.lo 1).le a4 = true) (h4h_ok : b4.le (root2HHHNeg.hi 1) = true)
     {rB rA rBb rC l1 u1 l4 u4 : ℝ}
     (hB : (qrToQ cB : ℝ) = rB) (hA : (qrToQ cA : ℝ) = rA) (hBb : (qrToQ cBb : ℝ) = rBb) (hC : (qrToQ
       cC : ℝ) = rC)
@@ -212,9 +212,9 @@ private theorem close_H_HH_neg {cB cA cBb cC a1 b1 a4 b4 : QR}
       ⟨le_trans hl4 h4l, le_trans h4h hu4⟩ (ox_wing_mem h5l h5h) (ox_wing_mem h6l h6h))
 
 private theorem close_H_pos_252_L {cB cA cBb cC a1 b1 : QR}
-    (hbern : checkSlice7Corners cdLo_H_pos_252_L cdHi_H_pos_252_L pLo_H_pos_252_L pHi_H_pos_252_L
+    (hbern : checkSlice7Corners cdLoHPos252L cdHiHPos252L pLoHPos252L pHiHPos252L
       true cB cA cBb cC a1 b1 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ = true)
-    (h1l_ok : (root2_H_pos_252_L.lo 0).le a1 = true) (h1h_ok : b1.le (root2_H_pos_252_L.hi 0) =
+    (h1l_ok : (root2HPos252L.lo 0).le a1 = true) (h1h_ok : b1.le (root2HPos252L.hi 0) =
       true)
     {rB rA rBb rC l1 u1 l4 u4 : ℝ}
     (hB : (qrToQ cB : ℝ) = rB) (hA : (qrToQ cA : ℝ) = rA) (hBb : (qrToQ cBb : ℝ) = rBb) (hC : (qrToQ
@@ -235,10 +235,10 @@ private theorem close_H_pos_252_L {cB cA cBb cC a1 b1 : QR}
       ⟨le_trans hl4 h4l, le_trans h4h hu4⟩ (ox_wing_mem h5l h5h) (ox_wing_mem h6l h6h))
 
 private theorem close_H_pos_252_H {cB cA cBb cC a1 b1 : QR}
-    (hbern : checkSlice7Corners cdLo_H_pos_252_H cdHi_H_pos_252_H pLo_H_pos_252_H pHi_H_pos_252_H
+    (hbern : checkSlice7Corners cdLoHPos252H cdHiHPos252H pLoHPos252H pHiHPos252H
       true cB cA cBb cC a1 b1 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ = true)
-    (hBb_ok : Shards.WingCfg.cfg_H_pos_252_H_d1.cBb.le cBb = true)
-    (h1l_ok : (root2_H_pos_252_H.lo 0).le a1 = true) (h1h_ok : b1.le (root2_H_pos_252_H.hi 0) =
+    (hBb_ok : Shards.WingCfg.cfgHPos252HD1.cBb.le cBb = true)
+    (h1l_ok : (root2HPos252H.lo 0).le a1 = true) (h1h_ok : b1.le (root2HPos252H.hi 0) =
       true)
     {rB rA rBb rC l1 u1 l4 u4 : ℝ}
     (hB : (qrToQ cB : ℝ) = rB) (hA : (qrToQ cA : ℝ) = rA) (hBb : (qrToQ cBb : ℝ) = rBb) (hC : (qrToQ

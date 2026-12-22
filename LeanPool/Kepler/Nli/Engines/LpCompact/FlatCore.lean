@@ -57,7 +57,7 @@ def cholSL56 : Int := 268435456
 def cholLamScale56 : Int := 70368744177664
 
 /-- Denominator `2 * pS56^2 = 2^113`. -/
-def cholTwoPS2_56 : Int := 10384593717069655257060992658440192
+def cholTwoPS2At56 : Int := 10384593717069655257060992658440192
 
 /-- Exact floor division by `2^56`. -/
 @[inline] def pFloor56 (n : Int) : Int := Int.ediv n pS56
@@ -515,7 +515,7 @@ def pQuadCostCoord56 (box : FlatBox56) (root : FlatJet6) (i : Fin 6) : Int :=
     if 0 < di && Gi * pS56 ≤ di * wi then
       fCeilDiv (Gi * Gi) (2 * di)
     else
-      fCeilDiv (Gi * wi) pS56 - pFloorDiv (di * wi * wi) cholTwoPS2_56
+      fCeilDiv (Gi * wi) pS56 - pFloorDiv (di * wi * wi) cholTwoPS2At56
 
 /-- Check the quadratic certificate using the computed derivatives. -/
 def pCheckQuadCert56 (box : FlatBox56) (root : FlatJet6) : Bool :=
@@ -537,40 +537,40 @@ def pCheckConcave56 (box : FlatBox56) (root : FlatJet6) (dim : Fin 6) : Bool :=
 /-! ### `2^56` Dual-Shifted Cholesky (`S_L = 2^28`, `pS56 = 2^56`) -/
 
 /-- Rounded center of one interval gradient entry. -/
-def cholG0_56 (root : FlatJet6) (i : Fin 6) : Int :=
+def cholG0At56 (root : FlatJet6) (i : Fin 6) : Int :=
   let gi := root.getG i
   pFloorDiv (gi.lo + gi.hi) 2
 
 /-- Radius enclosing a gradient entry about its rounded center. -/
-def cholRg_56 (root : FlatJet6) (i : Fin 6) : Int :=
+def cholRg56 (root : FlatJet6) (i : Fin 6) : Int :=
   let gi := root.getG i
   let g := pFloorDiv (gi.lo + gi.hi) 2
   max (g - gi.lo) (gi.hi - g)
 
 /-- Rounded midpoint of one interval Hessian entry. -/
-def cholHMid_56 (root : FlatJet6) (i j : Fin 6) : Int :=
+def cholHMid56 (root : FlatJet6) (i j : Fin 6) : Int :=
   let e := root.getE i j
   pFloorDiv (e.lo + e.hi) 2
 
 /-- Radius enclosing a Hessian entry about its rounded midpoint. -/
-def cholHRad_56 (root : FlatJet6) (i j : Fin 6) : Int :=
+def cholHRad56 (root : FlatJet6) (i j : Fin 6) : Int :=
   let e := root.getE i j
   let m := pFloorDiv (e.lo + e.hi) 2
   max (m - e.lo) (e.hi - m)
 
 /-- Weighted sum of off-diagonal Hessian uncertainty for one active axis. -/
-def cholOffRad_56 (box : FlatBox56) (root : FlatJet6) (i : Fin 6) : Int :=
+def cholOffRad56 (box : FlatBox56) (root : FlatJet6) (i : Fin 6) : Int :=
   (List.finRange 6).foldl (fun acc j =>
     if j == i || !box.getA j then acc
-    else acc + fCeilDiv (cholHRad_56 root i j * box.getW j) (box.getW i)) 0
+    else acc + fCeilDiv (cholHRad56 root i j * box.getW j) (box.getW i)) 0
 
 /-- Entry of the shifted Hessian lower-bound matrix on the active axes. -/
-def cholA_56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat) (i j : Fin 6) : Int :=
+def cholA56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat) (i j : Fin 6) : Int :=
   if !box.getA i || !box.getA j then 0
   else if i == j then
-    (root.getE i i).lo - cholOffRad_56 box root i + (lam1024 i : Int) * cholLamScale56
+    (root.getE i i).lo - cholOffRad56 box root i + (lam1024 i : Int) * cholLamScale56
   else
-    cholHMid_56 root i j
+    cholHMid56 root i j
 
 /-- Read a lower-triangular factor entry from the Cholesky witness. -/
 def DualCholWitness.getL56 (w : DualCholWitness) (i k : Fin 6) : Int :=
@@ -588,27 +588,27 @@ def computeDualCholWitness56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 
     Option DualCholWitness :=
   let act0 := box.a0; let act1 := box.a1; let act2 := box.a2
   let act3 := box.a3; let act4 := box.a4; let act5 := box.a5
-  let a00 := if act0 then cholA_56 box root lam1024 0 0 else 0
-  let a10 := if act1 && act0 then cholHMid_56 root 1 0 else 0
-  let a11 := if act1 then cholA_56 box root lam1024 1 1 else 0
-  let a20 := if act2 && act0 then cholHMid_56 root 2 0 else 0
-  let a21 := if act2 && act1 then cholHMid_56 root 2 1 else 0
-  let a22 := if act2 then cholA_56 box root lam1024 2 2 else 0
-  let a30 := if act3 && act0 then cholHMid_56 root 3 0 else 0
-  let a31 := if act3 && act1 then cholHMid_56 root 3 1 else 0
-  let a32 := if act3 && act2 then cholHMid_56 root 3 2 else 0
-  let a33 := if act3 then cholA_56 box root lam1024 3 3 else 0
-  let a40 := if act4 && act0 then cholHMid_56 root 4 0 else 0
-  let a41 := if act4 && act1 then cholHMid_56 root 4 1 else 0
-  let a42 := if act4 && act2 then cholHMid_56 root 4 2 else 0
-  let a43 := if act4 && act3 then cholHMid_56 root 4 3 else 0
-  let a44 := if act4 then cholA_56 box root lam1024 4 4 else 0
-  let a50 := if act5 && act0 then cholHMid_56 root 5 0 else 0
-  let a51 := if act5 && act1 then cholHMid_56 root 5 1 else 0
-  let a52 := if act5 && act2 then cholHMid_56 root 5 2 else 0
-  let a53 := if act5 && act3 then cholHMid_56 root 5 3 else 0
-  let a54 := if act5 && act4 then cholHMid_56 root 5 4 else 0
-  let a55 := if act5 then cholA_56 box root lam1024 5 5 else 0
+  let a00 := if act0 then cholA56 box root lam1024 0 0 else 0
+  let a10 := if act1 && act0 then cholHMid56 root 1 0 else 0
+  let a11 := if act1 then cholA56 box root lam1024 1 1 else 0
+  let a20 := if act2 && act0 then cholHMid56 root 2 0 else 0
+  let a21 := if act2 && act1 then cholHMid56 root 2 1 else 0
+  let a22 := if act2 then cholA56 box root lam1024 2 2 else 0
+  let a30 := if act3 && act0 then cholHMid56 root 3 0 else 0
+  let a31 := if act3 && act1 then cholHMid56 root 3 1 else 0
+  let a32 := if act3 && act2 then cholHMid56 root 3 2 else 0
+  let a33 := if act3 then cholA56 box root lam1024 3 3 else 0
+  let a40 := if act4 && act0 then cholHMid56 root 4 0 else 0
+  let a41 := if act4 && act1 then cholHMid56 root 4 1 else 0
+  let a42 := if act4 && act2 then cholHMid56 root 4 2 else 0
+  let a43 := if act4 && act3 then cholHMid56 root 4 3 else 0
+  let a44 := if act4 then cholA56 box root lam1024 4 4 else 0
+  let a50 := if act5 && act0 then cholHMid56 root 5 0 else 0
+  let a51 := if act5 && act1 then cholHMid56 root 5 1 else 0
+  let a52 := if act5 && act2 then cholHMid56 root 5 2 else 0
+  let a53 := if act5 && act3 then cholHMid56 root 5 3 else 0
+  let a54 := if act5 && act4 then cholHMid56 root 5 4 else 0
+  let a55 := if act5 then cholA56 box root lam1024 5 5 else 0
   let subT (a b d : Int) : Int := pFloor56 (a * b * d)
   let d0 := if act0 then a00 else 1
   if act0 && decide (d0 ≤ 0) then none else
@@ -637,12 +637,12 @@ def computeDualCholWitness56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 
   let l54 := if act4 && act5 then pFloorDiv ((a54 - (if act0 then subT l50 l40 d0 else 0) - (if act1 then subT l51 l41 d1 else 0) - (if act2 then subT l52 l42 d2 else 0) - (if act3 then subT l53 l43 d3 else 0)) * cholSL56) d4 else 0
   let d5 := if act5 then a55 - (if act0 then subT l50 l50 d0 else 0) - (if act1 then subT l51 l51 d1 else 0) - (if act2 then subT l52 l52 d2 else 0) - (if act3 then subT l53 l53 d3 else 0) - (if act4 then subT l54 l54 d4 else 0) else 1
   if act5 && decide (d5 ≤ 0) then none else
-  let g0 := if act0 then cholG0_56 root 0 else 0
-  let g1 := if act1 then cholG0_56 root 1 else 0
-  let g2 := if act2 then cholG0_56 root 2 else 0
-  let g3 := if act3 then cholG0_56 root 3 else 0
-  let g4 := if act4 then cholG0_56 root 4 else 0
-  let g5 := if act5 then cholG0_56 root 5 else 0
+  let g0 := if act0 then cholG0At56 root 0 else 0
+  let g1 := if act1 then cholG0At56 root 1 else 0
+  let g2 := if act2 then cholG0At56 root 2 else 0
+  let g3 := if act3 then cholG0At56 root 3 else 0
+  let g4 := if act4 then cholG0At56 root 4 else 0
+  let g5 := if act5 then cholG0At56 root 5 else 0
   let ly (l yv : Int) : Int := pFloorDiv (l * yv) cholSL56
   let y0 := if act0 then g0 else 0
   let y1 := if act1 then g1 - (if act0 then ly l10 y0 else 0) else 0
@@ -661,9 +661,9 @@ def cholCostLinCoord56 (box : FlatBox56) (root : FlatJet6)
       if k.val ≤ i.val && box.getA k then acc + pFloorDiv (L i k * y k) cholSL56 else acc) 0
     let sumHi := (List.finRange 6).foldl (fun acc k =>
       if k.val ≤ i.val && box.getA k then acc + fCeilDiv (L i k * y k) cholSL56 else acc) 0
-    let g0i := cholG0_56 root i
+    let g0i := cholG0At56 root i
     let gres := max 0 (max (g0i - sumLo) (sumHi - g0i))
-    fCeilDiv ((gres + cholRg_56 root i) * box.getW i) pS56
+    fCeilDiv ((gres + cholRg56 root i) * box.getW i) pS56
 
 /-- Bound the diagonal correction for the residual of the factorization. -/
 def cholDeficitCoord56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat)
@@ -680,10 +680,10 @@ def cholDeficitCoord56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → 
           if k.val ≤ kmax && box.getA k then a + pFloorDiv (L i k * L j k * D k) pS56 else a) 0
         let sHi := (List.finRange 6).foldl (fun a k =>
           if k.val ≤ kmax && box.getA k then a + fCeilDiv (L i k * L j k * D k) pS56 else a) 0
-        let aij := cholHMid_56 root i j
+        let aij := cholHMid56 root i j
         let r := max 0 (max (aij - sLo) (sHi - aij))
         acc + fCeilDiv (r * box.getW j) (box.getW i)) 0
-    max 0 (mHiDiag + mOff - cholA_56 box root lam1024 i i)
+    max 0 (mHiDiag + mOff - cholA56 box root lam1024 i i)
 
 /-- Bound the quadratic cost from the shift and diagonal correction. -/
 def cholCostShCoord56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat)
@@ -691,7 +691,7 @@ def cholCostShCoord56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → N
   if !box.getA i then 0
   else
     let defI := cholDeficitCoord56 box root lam1024 L D i
-    fCeilDiv (((lam1024 i : Int) * cholLamScale56 + defI) * box.getW i * box.getW i) cholTwoPS2_56
+    fCeilDiv (((lam1024 i : Int) * cholLamScale56 + defI) * box.getW i * box.getW i) cholTwoPS2At56
 
 /-- Bound the completed-square term from the factorization witness. -/
 def cholCostQCoord56 (box : FlatBox56) (D y : Fin 6 → Int) (i : Fin 6) : Int :=

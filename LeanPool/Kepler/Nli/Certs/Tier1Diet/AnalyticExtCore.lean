@@ -100,7 +100,7 @@ noncomputable def eEight : SI := siPackQR56K ⟨8, 0⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `eSixteen`. -/
 noncomputable def eSixteen : SI := siPackQR56K ⟨16, 0⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `e3969_625`. -/
-noncomputable def e3969_625 : SI := siPackQR56K ⟨3969, 624⟩
+noncomputable def e3969At625 : SI := siPackQR56K ⟨3969, 624⟩
 
 /-- Exact analytic `upsX(x_a, x_b, x_c)` for distinct indices `(i0, i1, i2)`. -/
 noncomputable def mkUpsAJ (i0 i1 i2 : Nat) (y0 y1 y2 Y0 Y1 Y2 x0 x1 x2 X0 X1 X2 : SI) : AJ :=
@@ -148,7 +148,7 @@ noncomputable def evalD234LtAJ (thresh : QR) (box : SBox56) : AJ :=
   let Y1 := ziInfL y1 w1; let Y2 := ziInfL y2 w2; let Y3 := ziInfL y3 w3
   let x1 := siMul56K y1 y1; let x2 := siMul56K y2 y2; let x3 := siMul56K y3 y3
   let X1 := siMul56K Y1 Y1; let X2 := siMul56K Y2 Y2; let X3 := siMul56K Y3 Y3
-  let a0 := e3969_625
+  let a0 := e3969At625
   let c4 := eFour
   let a1 := siSubK (siAddK x1 x2) x3
   let a2 := siSubK (siAddK a0 x2) c4

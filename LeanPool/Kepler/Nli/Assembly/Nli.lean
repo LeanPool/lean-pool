@@ -2009,7 +2009,7 @@ namespace Kepler.Assembly
 Centrifugal skeleton 1: Hol `pack_nonlinear_non_ox3q1h` (merge_ineq.hl:118-122) Quantification
 matrix.
 -/
-theorem nliPackNonlinearNonOx3q1h : pack_nonlinear_non_ox3q1h :=
+theorem nliPackNonlinearNonOx3q1h : packNonlinearNonOx3q1h :=
   ⟨nliCell3Bank, nliTskBank, nliGrkBank, nliPackNonlinearRest⟩
 
 /-! #### Component 5/5 `PackIneqDefA` (5 entries; `YSSKQOY.hl:24-28`) -/

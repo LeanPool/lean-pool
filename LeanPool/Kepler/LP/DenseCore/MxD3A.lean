@@ -38,7 +38,7 @@ theorem mSatRX_ineq0_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxApexFlatH) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq0) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_005 := lpIneq_of_id hlpineq "3137600529" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement005 := lpIneq_of_id hlpineq "3137600529" (by decide)
   have hb1 : (2.18 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.52 : ℝ) := by
     have hlo := b1.1
@@ -95,7 +95,7 @@ theorem mSatRX_ineq1_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxApexStd3Hll) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq1) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_006 := lpIneq_of_id hlpineq "6284721194" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement006 := lpIneq_of_id hlpineq "6284721194" (by decide)
   have hb1 : (2.18 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.52 : ℝ) := by
     have hlo := b1.1
@@ -152,7 +152,7 @@ theorem mSatRX_ineq10_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxApexStd3LllWxx) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq10) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_015 := lpIneq_of_id hlpineq "6410081357" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement015 := lpIneq_of_id hlpineq "6410081357" (by decide)
   have hb1 : (2 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.18 : ℝ) := by
     have hlo := b1.1
@@ -209,7 +209,7 @@ theorem mSatRX_ineq11_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxApexStd3LllWxx) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq11) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_016 := lpIneq_of_id hlpineq "7316455966" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement016 := lpIneq_of_id hlpineq "7316455966" (by decide)
   have hb1 : (2 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.18 : ℝ) := by
     have hlo := b1.1
@@ -266,7 +266,7 @@ theorem mSatRX_ineq13_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxApexStd3LllWxx) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq13) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_018 := lpIneq_of_id hlpineq "5756588587" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement018 := lpIneq_of_id hlpineq "5756588587" (by decide)
   have hb1 : (2 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.18 : ℝ) := by
     have hlo := b1.1
@@ -323,7 +323,7 @@ theorem mSatRX_ineq15_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxApexFlatL) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq15) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_020 := lpIneq_of_id hlpineq "9641946727" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement020 := lpIneq_of_id hlpineq "9641946727" (by decide)
   have hb1 : (2 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.18 : ℝ) := by
     have hlo := b1.1
@@ -380,7 +380,7 @@ theorem mSatRX_ineq16_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxDartStd3Mini) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq16) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_021 := lpIneq_of_id hlpineq "2390583444" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement021 := lpIneq_of_id hlpineq "2390583444" (by decide)
   have hb1 : (2 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.18 : ℝ) := by
     have hlo := b1.1
@@ -438,7 +438,7 @@ theorem mSatRX_ineq18_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxDartMllW) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq18) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_023 := lpIneq_of_id hlpineq "6987934000" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement023 := lpIneq_of_id hlpineq "6987934000" (by decide)
   have hb1 : (2.18 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.36 : ℝ) := by
     have hlo := b1.1
@@ -495,7 +495,7 @@ theorem mSatRX_ineq22_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxDartHllW) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq22) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_027 := lpIneq_of_id hlpineq "1894886027" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement027 := lpIneq_of_id hlpineq "1894886027" (by decide)
   have hb1 : (2.36 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.52 : ℝ) := by
     have hlo := b1.1
@@ -552,7 +552,7 @@ theorem mSatRX_ineq23_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxDartHllN) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq23) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_028 := lpIneq_of_id hlpineq "5835568093" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement028 := lpIneq_of_id hlpineq "5835568093" (by decide)
   have hb1 : (2.36 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.52 : ℝ) := by
     have hlo := b1.1
@@ -609,7 +609,7 @@ theorem mSatRX_ineq25_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxDartMllW) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq25) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_030 := lpIneq_of_id hlpineq "7409690040" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement030 := lpIneq_of_id hlpineq "7409690040" (by decide)
   have hb1 : (2.18 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.36 : ℝ) := by
     have hlo := b1.1
@@ -666,7 +666,7 @@ theorem mSatRX_ineq27_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxApexStd3SmallHll) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq27) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_036 := lpIneq_of_id hlpineq "1284543870" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement036 := lpIneq_of_id hlpineq "1284543870" (by decide)
   have hb1 : (2.18 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.52 : ℝ) := by
     have hlo := b1.1
@@ -723,7 +723,7 @@ theorem mSatRX_ineq32_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxApexFlatH) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq32) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_005 := lpIneq_of_id hlpineq "3137600529" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement005 := lpIneq_of_id hlpineq "3137600529" (by decide)
   have hb1 : (2.18 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.52 : ℝ) := by
     have hlo := b1.1
@@ -773,7 +773,7 @@ theorem mSatRX_ineq33_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxApexStd3Hll) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq33) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_006 := lpIneq_of_id hlpineq "6284721194" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement006 := lpIneq_of_id hlpineq "6284721194" (by decide)
   have hb1 : (2.18 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.52 : ℝ) := by
     have hlo := b1.1
@@ -823,7 +823,7 @@ theorem mSatRX_ineq40_gen (ctx : LpGeoCtx)
     (hbox : Dart3BoxSat ctx.gdata ctx.P i BoxDartMllN) :
     mSatRX ctx.P (modelOfReal ctx.gdata (.ineq40) i) := by
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := dart3_box_to_fan ctx hbox
-  have hst : Kepler.Assembly.lpIneqStatement_013 := lpIneq_of_id hlpineq "4306175952" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement013 := lpIneq_of_id hlpineq "4306175952" (by decide)
   have hb1 : (2.18 : ℝ) ≤ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ∧ (y1Fan (ctx.g (dk ctx.gdata 3 i))) ≤
     (2.36 : ℝ) := by
     have hlo := b1.1

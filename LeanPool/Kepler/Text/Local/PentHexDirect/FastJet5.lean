@@ -435,7 +435,7 @@ structure J5Pre where
    .zero, .zero, siNegK (siDblK p.by5), .zero, siNegK (siDblK p.by2)⟩
 
 /-- Construct the determinant partial-derivative jet for slot 0 on a 5-coordinate face. -/
-@[inline] def mkJ5D4_0 (p : J5Pre) : J5 :=
+@[inline] def mkJ5D4At0 (p : J5Pre) : J5 :=
   ⟨p.dx3c,
    siDblK (siMul56K p.c0 (siSubK (siSubK (siAddK (siAddK p.cx1 p.cx2) (siAddK p.cx4 p.cx5)) (siDblK p.cx0)) (siDblK p.cx3))),
    siDblK (siMul56K p.c1 (siAddK (siSubK p.cx0 p.cx2) p.cx4)),
@@ -510,7 +510,7 @@ noncomputable def evPh5Lagrange (cHalfSub cTwoDih cR1 c0Eff : SI)
       Option.casesOn (j5InvPos box.w (mkJ5EulerA2 pre)) none fun invEA2 =>
         let sol := j5MulK (j5Atan box.w (j5Mul box.w sqrtD invEA2)) phSiTwo
         let twoSqrtD := j5MulK sqrtD phSiTwo
-        Option.casesOn (j5DihAnalytic box.w t0 (mkJ5D4_0 pre) (j5MulAff0 box.w box.c.c0 siOne56 twoSqrtD)) none fun dih0 =>
+        Option.casesOn (j5DihAnalytic box.w t0 (mkJ5D4At0 pre) (j5MulAff0 box.w box.c.c0 siOne56 twoSqrtD)) none fun dih0 =>
           Option.casesOn (j5DihAnalytic box.w t1 (mkJ5D4_1 pre) (j5MulAff1 box.w box.c.c1 siOne56 twoSqrtD)) none fun dih1 =>
             Option.casesOn (j5DihAnalytic box.w t2 (mkJ5D4_2 pre) (j5MulAff2 box.w box.c.c2 siOne56 twoSqrtD)) none fun dih2 =>
               let v0 := siAddK (siMul56K (siSubK box.c.c0 phSiTwo) phSiHalfRhoSlope) cTwoDih
@@ -536,7 +536,7 @@ noncomputable def evPh5Euler (c0Eff cy0 cy1 cy2 cy4 cy5 : SI)
       Option.casesOn (j5InvPos box.w (mkJ5EulerA2 pre)) none fun invEA2 =>
         let sol := j5MulK (j5Atan box.w (j5Mul box.w sqrtD invEA2)) phSiTwo
         let twoSqrtD := j5MulK sqrtD phSiTwo
-        Option.casesOn (j5DihAnalytic box.w t0 (mkJ5D4_0 pre) (j5MulAff0 box.w box.c.c0 siOne56 twoSqrtD)) none fun dih0 =>
+        Option.casesOn (j5DihAnalytic box.w t0 (mkJ5D4At0 pre) (j5MulAff0 box.w box.c.c0 siOne56 twoSqrtD)) none fun dih0 =>
           Option.casesOn (j5DihAnalytic box.w t1 (mkJ5D4_1 pre) (j5MulAff1 box.w box.c.c1 siOne56 twoSqrtD)) none fun dih1 =>
             Option.casesOn (j5DihAnalytic box.w t2 (mkJ5D4_2 pre) (j5MulAff2 box.w box.c.c2 siOne56 twoSqrtD)) none fun dih2 =>
               let v0 := siMul56K (siSubK box.c.c0 phSiTwo) phSiRhoSlope
@@ -875,23 +875,23 @@ theorem checkPhTree5_concaveSplit_eq
 /-! ## Pre-Packed Shards Aliases -/
 
 /-- Evaluate the five-coordinate Euler midpoint jet at the ordinary score threshold. -/
-noncomputable def evPh5_1AMid : SBox56 → Nat → List QR → Option J5 :=
+noncomputable def evPh5At1AMid : SBox56 → Nat → List QR → Option J5 :=
   evPh5Euler c0EffPh1AMid .zero .zero .zero .zero .zero
 
 /-- Evaluate the five-coordinate Euler midpoint jet at the diagonal score threshold. -/
-noncomputable def evPh5_1AMidDiag : SBox56 → Nat → List QR → Option J5 :=
+noncomputable def evPh5At1AMidDiag : SBox56 → Nat → List QR → Option J5 :=
   evPh5Euler c0EffPh1AMidDiag .zero .zero .zero .zero .zero
 
 /-- Evaluate the five-coordinate Euler midpoint jet at the pro threshold of the target family. -/
-noncomputable def evPh5_1AMidPro : SBox56 → Nat → List QR → Option J5 :=
+noncomputable def evPh5At1AMidPro : SBox56 → Nat → List QR → Option J5 :=
   evPh5Euler c0EffPh1AMidPro .zero .zero .zero .zero .zero
 
 /-- Evaluate the five-coordinate Lagrange jet at the standard score threshold. -/
-noncomputable def evPh5_1BQStd : SBox56 → Nat → List QR → Option J5 :=
+noncomputable def evPh5At1BQStd : SBox56 → Nat → List QR → Option J5 :=
   evPh5Lagrange cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQStd
 
 /-- Evaluate the five-coordinate Lagrange jet at the cut score threshold. -/
-noncomputable def evPh5_1BQCut : SBox56 → Nat → List QR → Option J5 :=
+noncomputable def evPh5At1BQCut : SBox56 → Nat → List QR → Option J5 :=
   evPh5Lagrange cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
 
 /-- Evaluate the five-coordinate Euler midpoint target with rational constant and linear

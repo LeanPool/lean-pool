@@ -21,7 +21,7 @@ open Kepler.Nli.Tier1Diet.BernPolyHelpersCore
 
 
 /-- Construct the scaled discriminant comparison for the LP989 quad case on the unit box. -/
-noncomputable def q1_ast : Poly 4 :=
+noncomputable def q1Ast : Poly 4 :=
   let x1 : Poly 4 := pLin 40000 23504 0
   let x2 : Poly 4 := pLin 40000 23504 1
   let x3 : Poly 4 := pLin 40000 23504 2
@@ -31,7 +31,7 @@ noncomputable def q1_ast : Poly 4 :=
   pAdd (pMul (pConst (-100000)) (pDeltaX4 x1 x2 x3 x4 c c)) (pSub (pDeltaX c x2 x3 x4 f f) (pConst (98 * 10000^3)))
 
 /-- Construct the squared-discriminant derivative inequality for the first dihedral bound. -/
-noncomputable def p0c_ast : Poly 4 :=
+noncomputable def p0cAst : Poly 4 :=
   let x1 : Poly 4 := pLin 40000 23504 0
   let x2 : Poly 4 := pLin 40000 23504 1
   let x3 : Poly 4 := pLin 40000 23504 2
@@ -41,7 +41,7 @@ noncomputable def p0c_ast : Poly 4 :=
 
 /-- Construct the polynomial for the complementary dihedral case on the same unit-box
 parameters. -/
-noncomputable def p1_ast : Poly 4 :=
+noncomputable def p1Ast : Poly 4 :=
   let x2 : Poly 4 := pLin 40000 23504 1
   let x3 : Poly 4 := pLin 40000 23504 2
   let x4 : Poly 4 := pLin 90601 22295 3
@@ -76,9 +76,9 @@ noncomputable def t01 : BernTree 4 :=
     2080762)]) (.leaf [(0, 1), (1, 4621561)]))) (.leaf [(0, 1), (1, 7878568)])) (.leaf [(1, 1)])))
     (.split 2 (.leaf [(0, 1), (1, 4416547)]) (.leaf [(0, 1), (1, 5989040)]))
 
-theorem hq1_eq : pTrim q1_ast = pScale 16 q1 := by decide +kernel
-theorem hp0c_eq : pTrim p0c_ast = pScale 1024 p0d := by decide +kernel
-theorem hp1_eq : pTrim p1_ast = pScale 16 p1d := by decide +kernel
+theorem hq1_eq : pTrim q1Ast = pScale 16 q1 := by decide +kernel
+theorem hp0c_eq : pTrim p0cAst = pScale 1024 p0d := by decide +kernel
+theorem hp1_eq : pTrim p1Ast = pScale 16 p1d := by decide +kernel
 theorem h1_deg : allDegsOK [q1] d1 = true := by decide +kernel
 theorem h01_deg : allDegsOK ps01 d01 = true := by decide +kernel
 theorem h1_ok : checkBoxTree [q1] d1 (unitBox 4) (.leaf [(0, 1)]) = true := by decide +kernel

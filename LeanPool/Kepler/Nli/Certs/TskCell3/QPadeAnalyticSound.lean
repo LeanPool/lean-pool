@@ -53,10 +53,10 @@ private theorem qpCFive_mem : siMem qpCFive (5 : ℝ) := by
 private theorem qpCTwelve_mem : siMem qpCTwelve (12 : ℝ) := by
   have h := siMem_packQR56K ⟨12, 0⟩; rw [qrToQ_cast_qp] at h; norm_num at h; exact h
 
-private theorem qpC8_9_mem : siMem qpC8_9 (8 / 9 : ℝ) := by
+private theorem qpC8_9_mem : siMem qpC8At9 (8 / 9 : ℝ) := by
   have h := siMem_packQR56K ⟨8, 8⟩; rw [qrToQ_cast_qp] at h; norm_num at h; exact h
 
-private theorem qpC50_9_mem : siMem qpC50_9 (50 / 9 : ℝ) := by
+private theorem qpC50_9_mem : siMem qpC50At9 (50 / 9 : ℝ) := by
   have h := siMem_packQR56K ⟨50, 8⟩; rw [qrToQ_cast_qp] at h; norm_num at h; exact h
 
 private theorem aEncl_congr {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A : AJ}
@@ -75,7 +75,7 @@ private theorem mulByYk_1_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
   dsimp only
   have hb := mkSBox56_ok hv
   have hY1 : ∀ x, boxMemV2 b x → siMem (ziInfA (mkSBox56 b).c.c1 (mkSBox56 b).w.w1) (x 1) :=
-    fun x hx => siMem_ziInfA (hb.c_mem 1) (sBoxOk_delta_bound hb hx 1)
+    fun x hx => siMemZiInfA (hb.c_mem 1) (sBoxOk_delta_bound hb hx 1)
   have h := mulAJ1_1_encl hA 0 1 hVA hPA
     (by simpa using hb.c_mem 1) aOne_mem
     (by intro x hx; simpa using hY1 x hx) aOne_mem siMem_zero
@@ -122,7 +122,7 @@ private theorem box_shared_qp {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
   have hy : ∀ i : Fin 6, siMem ((mkSBox56 b).c.get i) (boxMidV2 b i) := hb.c_mem
   have hY : ∀ ξ, boxMemV2 b ξ → ∀ i : Fin 6, siMem (ziInfA ((mkSBox56 b).c.get i) ((mkSBox56
     b).w.get i)) (ξ i) :=
-    fun ξ hξ i => siMem_ziInfA (hb.c_mem i) (sBoxOk_delta_bound hb hξ i)
+    fun ξ hξ i => siMemZiInfA (hb.c_mem i) (sBoxOk_delta_bound hb hξ i)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro i; rcases fin6_qp i with rfl | rfl | rfl | rfl | rfl | rfl
     · exact hy 0
@@ -132,24 +132,24 @@ private theorem box_shared_qp {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     · exact hy 4
     · exact hy 5
   · intro i; rcases fin6_qp i with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact siMem_mul56K (hy 0) (hy 0)
-    · exact siMem_mul56K (hy 1) (hy 1)
-    · exact siMem_mul56K (hy 2) (hy 2)
-    · exact siMem_mul56K (hy 3) (hy 3)
-    · exact siMem_mul56K (hy 4) (hy 4)
-    · exact siMem_mul56K (hy 5) (hy 5)
+    · exact siMemMul56K (hy 0) (hy 0)
+    · exact siMemMul56K (hy 1) (hy 1)
+    · exact siMemMul56K (hy 2) (hy 2)
+    · exact siMemMul56K (hy 3) (hy 3)
+    · exact siMemMul56K (hy 4) (hy 4)
+    · exact siMemMul56K (hy 5) (hy 5)
   · intro ξ hξ i; rcases fin6_qp i with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact siMem_mul56K (hY ξ hξ 0) (hY ξ hξ 0)
-    · exact siMem_mul56K (hY ξ hξ 1) (hY ξ hξ 1)
-    · exact siMem_mul56K (hY ξ hξ 2) (hY ξ hξ 2)
-    · exact siMem_mul56K (hY ξ hξ 3) (hY ξ hξ 3)
-    · exact siMem_mul56K (hY ξ hξ 4) (hY ξ hξ 4)
-    · exact siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 5)
-  · exact siMem_addK (siMem_addK (siMem_addK (siMem_mul56K (hy 0) (hy 0)) (siMem_mul56K (hy 1) (hy
+    · exact siMemMul56K (hY ξ hξ 0) (hY ξ hξ 0)
+    · exact siMemMul56K (hY ξ hξ 1) (hY ξ hξ 1)
+    · exact siMemMul56K (hY ξ hξ 2) (hY ξ hξ 2)
+    · exact siMemMul56K (hY ξ hξ 3) (hY ξ hξ 3)
+    · exact siMemMul56K (hY ξ hξ 4) (hY ξ hξ 4)
+    · exact siMemMul56K (hY ξ hξ 5) (hY ξ hξ 5)
+  · exact siMemAddK (siMemAddK (siMemAddK (siMemMul56K (hy 0) (hy 0)) (siMemMul56K (hy 1) (hy
     1)))
-      (siMem_mul56K (hy 2) (hy 2)))
-      (siMem_addK (siMem_addK (siMem_mul56K (hy 3) (hy 3)) (siMem_mul56K (hy 4) (hy 4)))
-        (siMem_mul56K (hy 5) (hy 5)))
+      (siMemMul56K (hy 2) (hy 2)))
+      (siMemAddK (siMemAddK (siMemMul56K (hy 3) (hy 3)) (siMemMul56K (hy 4) (hy 4)))
+        (siMemMul56K (hy 5) (hy 5)))
       |> fun h => by
         rw [show boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 + boxMidV2 b 2 * boxMidV2
           b 2 +
@@ -165,21 +165,21 @@ private theorem box_shared_qp {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     rcases fin6_qp j with rfl | rfl | rfl | rfl | rfl | rfl <;>
     first
       | (exfalso; omega)
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 1) (hY ξ hξ 0)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 2) (hY ξ hξ 0)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 2) (hY ξ hξ 1)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 3) (hY ξ hξ 0)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 3) (hY ξ hξ 1)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 3) (hY ξ hξ 2)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 4) (hY ξ hξ 0)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 4) (hY ξ hξ 1)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 4) (hY ξ hξ 2)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 4) (hY ξ hξ 3)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 0)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 1)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 2)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 3)))
-      | exact siMem_dblK (siMem_dblK (siMem_mul56K (hY ξ hξ 5) (hY ξ hξ 4)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 1) (hY ξ hξ 0)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 2) (hY ξ hξ 0)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 2) (hY ξ hξ 1)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 3) (hY ξ hξ 0)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 3) (hY ξ hξ 1)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 3) (hY ξ hξ 2)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 4) (hY ξ hξ 0)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 4) (hY ξ hξ 1)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 4) (hY ξ hξ 2)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 4) (hY ξ hξ 3)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 5) (hY ξ hξ 0)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 5) (hY ξ hξ 1)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 5) (hY ξ hξ 2)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 5) (hY ξ hξ 3)))
+      | exact siMemDblK (siMemDblK (siMemMul56K (hY ξ hξ 5) (hY ξ hξ 4)))
 
 /-- Exact target function matching `WkgXllClose.qPadeCFTarget`. -/
 noncomputable def qPadeAnalyticTarget (x : Fin 6 → ℝ) : ℝ :=
@@ -202,7 +202,7 @@ private theorem evalQPadeAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) {
   have hvp_mem : ∀ {f : (Fin 6 → ℝ) → ℝ} {A : AJ}, AEncl b f A →
       ∀ x, boxMemV2 b x → siMem (aCalcVBPB (mkSBox56 b) A).1 (f x) ∧
         ∀ i : Fin 6, siMem (fgGet (aCalcVBPB (mkSBox56 b) A).2 i) (partial1 i f x) :=
-    fun hA x hx => aCalcVBPB_mem hA hx
+    fun hA x hx => aCalcVBPBMem hA hx
   obtain ⟨hy, hx, hX, hS, hY⟩ := box_shared_qp hv
   have hdx0 := mkDx0A_encl hv hy hx hX hS hY
   have hdx1 := mkDx1A_encl hv hy hx hX hS hY
@@ -222,7 +222,7 @@ private theorem evalQPadeAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) {
   obtain ⟨invPDen, hinvPDen, hres4⟩ := opt_some_qp hres3
   have hR := Option.some.inj hres4; subst hR
   -- `alg`
-  have htVol := aMulK_encl (mulByYk_1_encl hv hdx1 (fun x hx => (hvp_mem hdx1 x hx).1) (fun x hx =>
+  have htVol := aMulKEncl (mulByYk_1_encl hv hdx1 (fun x hx => (hvp_mem hdx1 x hx).1) (fun x hx =>
     (hvp_mem hdx1 x hx).2))
     qpC1_12_mem
   have htOpp := mkOppTermAJ_encl hv cfgXll 1 4 (by decide)
@@ -230,12 +230,12 @@ private theorem evalQPadeAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) {
     (fun x hx => (hvp_mem hdx2 x hx).1) (fun x hx => (hvp_mem hdx2 x hx).2)
   have htA2 := mulDxBy2Term_encl cfgXll 1 5 (by decide) hdx3
     (fun x hx => (hvp_mem hdx3 x hx).1) (fun x hx => (hvp_mem hdx3 x hx).2)
-  have hsumA := aAdd_encl htA1 htA2
+  have hsumA := aAddEncl htA1 htA2
   have htB1 := mulDxBy2Term_encl cfgXll 1 2 (by decide) hdx0
     (fun x hx => (hvp_mem hdx0 x hx).1) (fun x hx => (hvp_mem hdx0 x hx).2)
   have htB2 := mulDxBy2Term_encl cfgXll 1 3 (by decide) hdx5
     (fun x hx => (hvp_mem hdx5 x hx).1) (fun x hx => (hvp_mem hdx5 x hx).2)
-  have hsumB := aAdd_encl htB1 htB2
+  have hsumB := aAddEncl htB1 htB2
   obtain ⟨_, hJA, hvbA, hpA0, hpA1, hpA5⟩ := invUps3_encl hv 0 1 5 (by decide) (by decide) (by
     decide) hinvA
   have hfA := mulAJ3_015_encl hsumA hJA
@@ -244,7 +244,7 @@ private theorem evalQPadeAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) {
     decide) hinvB
   have hfB := mulAJ3_123_encl hsumB hJB
     (fun x hx => (hvp_mem hsumB x hx).1) (fun x hx => (hvp_mem hsumB x hx).2) hvbB hpB1 hpB2 hpB3
-  have halg := aSub_encl (aSub_encl (aAdd_encl htVol htOpp) (aDbl_encl hfA)) (aDbl_encl hfB)
+  have halg := aSubEncl (aSubEncl (aAddEncl htVol htOpp) (aDblEncl hfA)) (aDblEncl hfB)
   -- Padé `[3,2]`
   have hy1D := mulByYk_1_encl hv hD (fun x hx => (hvp_mem hD x hx).1) (fun x hx => (hvp_mem hD x
     hx).2)
@@ -253,19 +253,19 @@ private theorem evalQPadeAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) {
   have hd5sq := aMulWith_encl hdx4 hdx4
     (fun x hx => (hvp_mem hdx4 x hx).1) (fun x hx => (hvp_mem hdx4 x hx).1)
     (fun x hx => (hvp_mem hdx4 x hx).2) (fun x hx => (hvp_mem hdx4 x hx).2)
-  have hpDen := aAdd_encl (aMulK_encl hd5sq qpCFive_mem) (aMulK_encl hx1D qpCTwelve_mem)
-  obtain ⟨_, hi5⟩ := aInvPos_encl hdx4 hinvD5
-  obtain ⟨_, hiP⟩ := aInvPos_encl hpDen hinvPDen
+  have hpDen := aAddEncl (aMulKEncl hd5sq qpCFive_mem) (aMulKEncl hx1D qpCTwelve_mem)
+  obtain ⟨_, hi5⟩ := aInvPosEncl hdx4 hinvD5
+  obtain ⟨_, hiP⟩ := aInvPosEncl hpDen hinvPDen
   have hy1Dd5 := aMulWith_encl hy1D hdx4
     (fun x hx => (hvp_mem hy1D x hx).1) (fun x hx => (hvp_mem hdx4 x hx).1)
     (fun x hx => (hvp_mem hy1D x hx).2) (fun x hx => (hvp_mem hdx4 x hx).2)
-  have hp1 := aMulK_encl (aMulWith_encl hy1D hi5
+  have hp1 := aMulKEncl (aMulWith_encl hy1D hi5
     (fun x hx => (hvp_mem hy1D x hx).1) (fun x hx => (hvp_mem hi5 x hx).1)
     (fun x hx => (hvp_mem hy1D x hx).2) (fun x hx => (hvp_mem hi5 x hx).2)) qpC8_9_mem
-  have hp2 := aMulK_encl (aMulWith_encl hy1Dd5 hiP
+  have hp2 := aMulKEncl (aMulWith_encl hy1Dd5 hiP
     (fun x hx => (hvp_mem hy1Dd5 x hx).1) (fun x hx => (hvp_mem hiP x hx).1)
     (fun x hx => (hvp_mem hy1Dd5 x hx).2) (fun x hx => (hvp_mem hiP x hx).2)) qpC50_9_mem
-  have hfin := aSub_encl halg (aMulK_encl (aAdd_encl hp1 hp2) aGchi1_mem)
+  have hfin := aSubEncl halg (aMulKEncl (aAddEncl hp1 hp2) aGchi1_mem)
   refine aEncl_congr hfin fun x => ?_
   have huA : ups3Fun 0 1 5 x = upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5) := by
     unfold ups3Fun upsX

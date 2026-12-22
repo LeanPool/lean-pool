@@ -24,13 +24,13 @@ open Kepler.Nli.Engines.LpCompact
 
 /-- Ordered target expressions for the linear-programming inequality checker for upstream entry
 `dags_7863_y4_3_corner5d`. -/
-noncomputable def dags_7863_y4_3_corner5d : List LpAnalyticSpec := [LpAnalyticSpec.eulerTaum0 ⟨(24691 : Int), 12499⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-19 : Int), 49⟩ ⟨(-19 : Int), 49⟩)]
+noncomputable def dags7863Y4At3Corner5d : List LpAnalyticSpec := [LpAnalyticSpec.eulerTaum0 ⟨(24691 : Int), 12499⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-19 : Int), 49⟩ ⟨(-19 : Int), 49⟩)]
 
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x0`. -/
-noncomputable def s7863_corner5d_s0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t0`. -/
-noncomputable def s7863_corner5d_s0_t0 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T0 : LpTreeL2Plus :=
   .bisect 1 ⟨(411 : Int), 199⟩ (
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(15119373201291 : Int), 999999999999⟩, ⟨(944960825081 : Int), 62499999999⟩, ⟨(13837108054101 : Int), 999999999999⟩, ⟨(16301083789097 : Int), 999999999999⟩]) (
@@ -38,12 +38,12 @@ noncomputable def s7863_corner5d_s0_t0 : LpTreeL2Plus :=
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(7752362253287 : Int), 499999999999⟩, ⟨(15504724506579 : Int), 999999999999⟩, ⟨(3555167449647 : Int), 249999999999⟩, ⟨(4172570509659 : Int), 249999999999⟩]) (
     .k2t 0 [⟨(7942662979913 : Int), 499999999999⟩, ⟨(15885325959831 : Int), 999999999999⟩, ⟨(3649389097361 : Int), 249999999999⟩, ⟨(17076255712451 : Int), 999999999999⟩]))
-private theorem s7863_corner5d_s0_h0 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x0 s7863_corner5d_s0_t0 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h0 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X0 s7863Corner5dS0T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x1`. -/
-noncomputable def s7863_corner5d_s0_x1 : CBox6 := ⟨vec6 ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X1 : CBox6 := ⟨vec6 ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t1`. -/
-noncomputable def s7863_corner5d_s0_t1 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T1 : LpTreeL2Plus :=
   .bisect 1 ⟨(411 : Int), 199⟩ (
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(1915214266203 : Int), 124999999999⟩, ⟨(15321714129629 : Int), 999999999999⟩, ⟨(6992921287189 : Int), 499999999999⟩, ⟨(16550107408253 : Int), 999999999999⟩]) (
@@ -51,22 +51,22 @@ noncomputable def s7863_corner5d_s0_t1 : LpTreeL2Plus :=
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(3929870449497 : Int), 249999999999⟩, ⟨(15719481797993 : Int), 999999999999⟩, ⟨(14383865458821 : Int), 999999999999⟩, ⟨(16950180838481 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(1006997693729 : Int), 62499999999⟩, ⟨(16111963099669 : Int), 999999999999⟩, ⟨(14774528419189 : Int), 999999999999⟩, ⟨(8673292625073 : Int), 499999999999⟩]))
-private theorem s7863_corner5d_s0_h1 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x1 s7863_corner5d_s0_t1 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h1 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X1 s7863Corner5dS0T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x2`. -/
-noncomputable def s7863_corner5d_s0_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t2`. -/
-noncomputable def s7863_corner5d_s0_t2 : LpTreeL2Plus :=
-  .bisect 0 ⟨(413 : Int), 199⟩ s7863_corner5d_s0_t0 s7863_corner5d_s0_t1
-private theorem s7863_corner5d_s0_h2 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x2 s7863_corner5d_s0_t2 = true :=
+noncomputable def s7863Corner5dS0T2 : LpTreeL2Plus :=
+  .bisect 0 ⟨(413 : Int), 199⟩ s7863Corner5dS0T0 s7863Corner5dS0T1
+private theorem s7863_corner5d_s0_h2 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X2 s7863Corner5dS0T2 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x0 s7863_corner5d_s0_x1 (by decide +kernel) s7863_corner5d_s0_h0 s7863_corner5d_s0_h1
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X0 s7863Corner5dS0X1 (by decide +kernel) s7863_corner5d_s0_h0 s7863_corner5d_s0_h1
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x3`. -/
-noncomputable def s7863_corner5d_s0_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t3`. -/
-noncomputable def s7863_corner5d_s0_t3 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T3 : LpTreeL2Plus :=
   .bisect 1 ⟨(411 : Int), 199⟩ (
    .bisect 2 ⟨(433 : Int), 199⟩ (
     .k2t 0 [⟨(7935409049741 : Int), 499999999999⟩, ⟨(15870818099487 : Int), 999999999999⟩, ⟨(3646170278999 : Int), 249999999999⟩, ⟨(17060269957963 : Int), 999999999999⟩]) (
@@ -74,12 +74,12 @@ noncomputable def s7863_corner5d_s0_t3 : LpTreeL2Plus :=
    .bisect 2 ⟨(433 : Int), 199⟩ (
     .k2t 0 [⟨(16247459432037 : Int), 999999999999⟩, ⟨(8123729716021 : Int), 499999999999⟩, ⟨(93473455069 : Int), 6249999999⟩, ⟨(4360944091067 : Int), 249999999999⟩]) (
     .k2t 0 [⟨(3318165748589 : Int), 199999999999⟩, ⟨(331816574859 : Int), 19999999999⟩, ⟨(15293260885213 : Int), 999999999999⟩, ⟨(17794026195677 : Int), 999999999999⟩]))
-private theorem s7863_corner5d_s0_h3 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x3 s7863_corner5d_s0_t3 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h3 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X3 s7863Corner5dS0T3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x4`. -/
-noncomputable def s7863_corner5d_s0_x4 : CBox6 := ⟨vec6 ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X4 : CBox6 := ⟨vec6 ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t4`. -/
-noncomputable def s7863_corner5d_s0_t4 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T4 : LpTreeL2Plus :=
   .bisect 1 ⟨(411 : Int), 199⟩ (
    .bisect 2 ⟨(433 : Int), 199⟩ (
     .k2t 0 [⟨(16098113502033 : Int), 999999999999⟩, ⟨(8049056751019 : Int), 499999999999⟩, ⟨(7381147402803 : Int), 499999999999⟩, ⟨(8665638590451 : Int), 499999999999⟩]) (
@@ -87,32 +87,32 @@ noncomputable def s7863_corner5d_s0_t4 : LpTreeL2Plus :=
    .bisect 2 ⟨(433 : Int), 199⟩ (
     .k2t 0 [⟨(2060766230661 : Int), 124999999999⟩, ⟨(16486129845293 : Int), 999999999999⟩, ⟨(15146513015551 : Int), 999999999999⟩, ⟨(17724787672107 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(16841719626131 : Int), 999999999999⟩, ⟨(2105214953267 : Int), 124999999999⟩, ⟨(15497895565593 : Int), 999999999999⟩, ⟨(565186529781 : Int), 31249999999⟩]))
-private theorem s7863_corner5d_s0_h4 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x4 s7863_corner5d_s0_t4 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h4 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X4 s7863Corner5dS0T4 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x5`. -/
-noncomputable def s7863_corner5d_s0_x5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t5`. -/
-noncomputable def s7863_corner5d_s0_t5 : LpTreeL2Plus :=
-  .bisect 0 ⟨(413 : Int), 199⟩ s7863_corner5d_s0_t3 s7863_corner5d_s0_t4
-private theorem s7863_corner5d_s0_h5 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x5 s7863_corner5d_s0_t5 = true :=
+noncomputable def s7863Corner5dS0T5 : LpTreeL2Plus :=
+  .bisect 0 ⟨(413 : Int), 199⟩ s7863Corner5dS0T3 s7863Corner5dS0T4
+private theorem s7863_corner5d_s0_h5 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X5 s7863Corner5dS0T5 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x3 s7863_corner5d_s0_x4 (by decide +kernel) s7863_corner5d_s0_h3 s7863_corner5d_s0_h4
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X3 s7863Corner5dS0X4 (by decide +kernel) s7863_corner5d_s0_h3 s7863_corner5d_s0_h4
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x6`. -/
-noncomputable def s7863_corner5d_s0_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t6`. -/
-noncomputable def s7863_corner5d_s0_t6 : LpTreeL2Plus :=
-  .bisect 2 ⟨(211 : Int), 99⟩ s7863_corner5d_s0_t2 s7863_corner5d_s0_t5
-private theorem s7863_corner5d_s0_h6 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x6 s7863_corner5d_s0_t6 = true :=
+noncomputable def s7863Corner5dS0T6 : LpTreeL2Plus :=
+  .bisect 2 ⟨(211 : Int), 99⟩ s7863Corner5dS0T2 s7863Corner5dS0T5
+private theorem s7863_corner5d_s0_h6 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X6 s7863Corner5dS0T6 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x2 s7863_corner5d_s0_x5 (by decide +kernel) s7863_corner5d_s0_h2 s7863_corner5d_s0_h5
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X2 s7863Corner5dS0X5 (by decide +kernel) s7863_corner5d_s0_h2 s7863_corner5d_s0_h5
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x7`. -/
-noncomputable def s7863_corner5d_s0_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t7`. -/
-noncomputable def s7863_corner5d_s0_t7 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T7 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .symPrune 1 2) (
@@ -124,12 +124,12 @@ noncomputable def s7863_corner5d_s0_t7 : LpTreeL2Plus :=
     .bisect 1 ⟨(433 : Int), 199⟩ (
      .k2t 0 [⟨(2060766230661 : Int), 124999999999⟩, ⟨(16486129845293 : Int), 999999999999⟩, ⟨(15146511477613 : Int), 999999999999⟩, ⟨(3544957797267 : Int), 199999999999⟩]) (
      .symPrune 1 2)))
-private theorem s7863_corner5d_s0_h7 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x7 s7863_corner5d_s0_t7 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h7 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X7 s7863Corner5dS0T7 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x8`. -/
-noncomputable def s7863_corner5d_s0_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t8`. -/
-noncomputable def s7863_corner5d_s0_t8 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T8 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .bisect 1 ⟨(433 : Int), 199⟩ (
     .bisect 2 ⟨(433 : Int), 199⟩ (
@@ -141,32 +141,32 @@ noncomputable def s7863_corner5d_s0_t8 : LpTreeL2Plus :=
    .bisect 1 ⟨(433 : Int), 199⟩ (
     .quad 0 [⟨(17035082564831 : Int), 999999999999⟩, ⟨(4258770641209 : Int), 249999999999⟩, ⟨(15443678683381 : Int), 999999999999⟩, ⟨(18490020678893 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(8693152832741 : Int), 499999999999⟩, ⟨(17386305665487 : Int), 999999999999⟩, ⟨(15788505529621 : Int), 999999999999⟩, ⟨(18849146997371 : Int), 999999999999⟩]))
-private theorem s7863_corner5d_s0_h8 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x8 s7863_corner5d_s0_t8 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h8 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X8 s7863Corner5dS0T8 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x9`. -/
-noncomputable def s7863_corner5d_s0_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t9`. -/
-noncomputable def s7863_corner5d_s0_t9 : LpTreeL2Plus :=
-  .bisect 2 ⟨(211 : Int), 99⟩ s7863_corner5d_s0_t7 s7863_corner5d_s0_t8
-private theorem s7863_corner5d_s0_h9 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x9 s7863_corner5d_s0_t9 = true :=
+noncomputable def s7863Corner5dS0T9 : LpTreeL2Plus :=
+  .bisect 2 ⟨(211 : Int), 99⟩ s7863Corner5dS0T7 s7863Corner5dS0T8
+private theorem s7863_corner5d_s0_h9 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X9 s7863Corner5dS0T9 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x7 s7863_corner5d_s0_x8 (by decide +kernel) s7863_corner5d_s0_h7 s7863_corner5d_s0_h8
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X7 s7863Corner5dS0X8 (by decide +kernel) s7863_corner5d_s0_h7 s7863_corner5d_s0_h8
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x10`. -/
-noncomputable def s7863_corner5d_s0_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t10`. -/
-noncomputable def s7863_corner5d_s0_t10 : LpTreeL2Plus :=
-  .bisect 1 ⟨(211 : Int), 99⟩ s7863_corner5d_s0_t6 s7863_corner5d_s0_t9
-private theorem s7863_corner5d_s0_h10 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x10 s7863_corner5d_s0_t10 = true :=
+noncomputable def s7863Corner5dS0T10 : LpTreeL2Plus :=
+  .bisect 1 ⟨(211 : Int), 99⟩ s7863Corner5dS0T6 s7863Corner5dS0T9
+private theorem s7863_corner5d_s0_h10 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X10 s7863Corner5dS0T10 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x6 s7863_corner5d_s0_x9 (by decide +kernel) s7863_corner5d_s0_h6 s7863_corner5d_s0_h9
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X6 s7863Corner5dS0X9 (by decide +kernel) s7863_corner5d_s0_h6 s7863_corner5d_s0_h9
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x11`. -/
-noncomputable def s7863_corner5d_s0_x11 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(439 : Int), 199⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X11 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(439 : Int), 199⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t11`. -/
-noncomputable def s7863_corner5d_s0_t11 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T11 : LpTreeL2Plus :=
   .bisect 1 ⟨(411 : Int), 199⟩ (
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(7741918639377 : Int), 499999999999⟩, ⟨(15483837278759 : Int), 999999999999⟩, ⟨(880694850539 : Int), 62499999999⟩, ⟨(16761230214097 : Int), 999999999999⟩]) (
@@ -174,12 +174,12 @@ noncomputable def s7863_corner5d_s0_t11 : LpTreeL2Plus :=
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(1986909268371 : Int), 124999999999⟩, ⟨(15895274146973 : Int), 999999999999⟩, ⟨(7252555591587 : Int), 499999999999⟩, ⟨(17173270800243 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(4075201884109 : Int), 249999999999⟩, ⟨(16300807536441 : Int), 999999999999⟩, ⟨(1491094281087 : Int), 99999999999⟩, ⟨(8790569338373 : Int), 499999999999⟩]))
-private theorem s7863_corner5d_s0_h11 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x11 s7863_corner5d_s0_t11 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h11 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X11 s7863Corner5dS0T11 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x12`. -/
-noncomputable def s7863_corner5d_s0_x12 : CBox6 := ⟨vec6 ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X12 : CBox6 := ⟨vec6 ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t12`. -/
-noncomputable def s7863_corner5d_s0_t12 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T12 : LpTreeL2Plus :=
   .bisect 1 ⟨(411 : Int), 199⟩ (
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(15602947655649 : Int), 999999999999⟩, ⟨(7801473827827 : Int), 499999999999⟩, ⟨(2829901373467 : Int), 199999999999⟩, ⟨(16932082166741 : Int), 999999999999⟩]) (
@@ -187,22 +187,22 @@ noncomputable def s7863_corner5d_s0_t12 : LpTreeL2Plus :=
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(1602944257249 : Int), 99999999999⟩, ⟨(3205888514499 : Int), 199999999999⟩, ⟨(14581187217449 : Int), 999999999999⟩, ⟨(8678638108877 : Int), 499999999999⟩]) (
     .k2t 0 [⟨(16449320521679 : Int), 999999999999⟩, ⟨(4112330130421 : Int), 249999999999⟩, ⟨(15003759711997 : Int), 999999999999⟩, ⟨(17777724425659 : Int), 999999999999⟩]))
-private theorem s7863_corner5d_s0_h12 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x12 s7863_corner5d_s0_t12 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h12 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X12 s7863Corner5dS0T12 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x13`. -/
-noncomputable def s7863_corner5d_s0_x13 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X13 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t13`. -/
-noncomputable def s7863_corner5d_s0_t13 : LpTreeL2Plus :=
-  .bisect 0 ⟨(439 : Int), 199⟩ s7863_corner5d_s0_t11 s7863_corner5d_s0_t12
-private theorem s7863_corner5d_s0_h13 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x13 s7863_corner5d_s0_t13 = true :=
+noncomputable def s7863Corner5dS0T13 : LpTreeL2Plus :=
+  .bisect 0 ⟨(439 : Int), 199⟩ s7863Corner5dS0T11 s7863Corner5dS0T12
+private theorem s7863_corner5d_s0_h13 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X13 s7863Corner5dS0T13 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x11 s7863_corner5d_s0_x12 (by decide +kernel) s7863_corner5d_s0_h11 s7863_corner5d_s0_h12
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X11 s7863Corner5dS0X12 (by decide +kernel) s7863_corner5d_s0_h11 s7863_corner5d_s0_h12
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x14`. -/
-noncomputable def s7863_corner5d_s0_x14 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X14 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t14`. -/
-noncomputable def s7863_corner5d_s0_t14 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T14 : LpTreeL2Plus :=
   .bisect 0 ⟨(439 : Int), 199⟩ (
    .bisect 1 ⟨(411 : Int), 199⟩ (
     .bisect 2 ⟨(433 : Int), 199⟩ (
@@ -214,22 +214,22 @@ noncomputable def s7863_corner5d_s0_t14 : LpTreeL2Plus :=
      .k2t 0 [⟨(16436686513311 : Int), 999999999999⟩, ⟨(4109171628329 : Int), 249999999999⟩, ⟨(59970875349 : Int), 3999999999⟩, ⟨(222045782491 : Int), 12499999999⟩]) (
      .k2t 0 [⟨(16824592818753 : Int), 999999999999⟩, ⟨(8412296409379 : Int), 499999999999⟩, ⟨(3846041953509 : Int), 249999999999⟩, ⟨(2268883355941 : Int), 124999999999⟩])) (
     .k2t 0 [⟨(3408943700419 : Int), 199999999999⟩, ⟨(170447185021 : Int), 9999999999⟩, ⟨(7670426860099 : Int), 499999999999⟩, ⟨(4648272964009 : Int), 249999999999⟩]))
-private theorem s7863_corner5d_s0_h14 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x14 s7863_corner5d_s0_t14 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h14 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X14 s7863Corner5dS0T14 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x15`. -/
-noncomputable def s7863_corner5d_s0_x15 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X15 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t15`. -/
-noncomputable def s7863_corner5d_s0_t15 : LpTreeL2Plus :=
-  .bisect 2 ⟨(211 : Int), 99⟩ s7863_corner5d_s0_t13 s7863_corner5d_s0_t14
-private theorem s7863_corner5d_s0_h15 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x15 s7863_corner5d_s0_t15 = true :=
+noncomputable def s7863Corner5dS0T15 : LpTreeL2Plus :=
+  .bisect 2 ⟨(211 : Int), 99⟩ s7863Corner5dS0T13 s7863Corner5dS0T14
+private theorem s7863_corner5d_s0_h15 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X15 s7863Corner5dS0T15 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x13 s7863_corner5d_s0_x14 (by decide +kernel) s7863_corner5d_s0_h13 s7863_corner5d_s0_h14
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X13 s7863Corner5dS0X14 (by decide +kernel) s7863_corner5d_s0_h13 s7863_corner5d_s0_h14
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x16`. -/
-noncomputable def s7863_corner5d_s0_x16 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X16 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t16`. -/
-noncomputable def s7863_corner5d_s0_t16 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T16 : LpTreeL2Plus :=
   .bisect 2 ⟨(211 : Int), 99⟩ (
    .bisect 0 ⟨(439 : Int), 199⟩ (
     .bisect 2 ⟨(411 : Int), 199⟩ (
@@ -245,32 +245,32 @@ noncomputable def s7863_corner5d_s0_t16 : LpTreeL2Plus :=
     .bisect 1 ⟨(433 : Int), 199⟩ (
      .k2t 0 [⟨(34878447167 : Int), 1999999999⟩, ⟨(3487844716701 : Int), 199999999999⟩, ⟨(15734024195553 : Int), 999999999999⟩, ⟨(474798326269 : Int), 24999999999⟩]) (
      .k2t 0 [⟨(4454079621789 : Int), 249999999999⟩, ⟨(17816318487161 : Int), 999999999999⟩, ⟨(4027247817643 : Int), 249999999999⟩, ⟨(1210860375151 : Int), 62499999999⟩])))
-private theorem s7863_corner5d_s0_h16 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x16 s7863_corner5d_s0_t16 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h16 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X16 s7863Corner5dS0T16 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x17`. -/
-noncomputable def s7863_corner5d_s0_x17 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X17 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t17`. -/
-noncomputable def s7863_corner5d_s0_t17 : LpTreeL2Plus :=
-  .bisect 1 ⟨(211 : Int), 99⟩ s7863_corner5d_s0_t15 s7863_corner5d_s0_t16
-private theorem s7863_corner5d_s0_h17 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x17 s7863_corner5d_s0_t17 = true :=
+noncomputable def s7863Corner5dS0T17 : LpTreeL2Plus :=
+  .bisect 1 ⟨(211 : Int), 99⟩ s7863Corner5dS0T15 s7863Corner5dS0T16
+private theorem s7863_corner5d_s0_h17 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X17 s7863Corner5dS0T17 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x15 s7863_corner5d_s0_x16 (by decide +kernel) s7863_corner5d_s0_h15 s7863_corner5d_s0_h16
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X15 s7863Corner5dS0X16 (by decide +kernel) s7863_corner5d_s0_h15 s7863_corner5d_s0_h16
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x18`. -/
-noncomputable def s7863_corner5d_s0_x18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t18`. -/
-noncomputable def s7863_corner5d_s0_t18 : LpTreeL2Plus :=
-  .bisect 0 ⟨(213 : Int), 99⟩ s7863_corner5d_s0_t10 s7863_corner5d_s0_t17
-private theorem s7863_corner5d_s0_h18 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x18 s7863_corner5d_s0_t18 = true :=
+noncomputable def s7863Corner5dS0T18 : LpTreeL2Plus :=
+  .bisect 0 ⟨(213 : Int), 99⟩ s7863Corner5dS0T10 s7863Corner5dS0T17
+private theorem s7863_corner5d_s0_h18 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X18 s7863Corner5dS0T18 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x10 s7863_corner5d_s0_x17 (by decide +kernel) s7863_corner5d_s0_h10 s7863_corner5d_s0_h17
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X10 s7863Corner5dS0X17 (by decide +kernel) s7863_corner5d_s0_h10 s7863_corner5d_s0_h17
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x19`. -/
-noncomputable def s7863_corner5d_s0_x19 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(93 : Int), 39⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X19 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(93 : Int), 39⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t19`. -/
-noncomputable def s7863_corner5d_s0_t19 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T19 : LpTreeL2Plus :=
   .bisect 1 ⟨(411 : Int), 199⟩ (
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(3918968252893 : Int), 249999999999⟩, ⟨(15675873011577 : Int), 999999999999⟩, ⟨(2831412090247 : Int), 199999999999⟩, ⟨(17060000842031 : Int), 999999999999⟩]) (
@@ -278,12 +278,12 @@ noncomputable def s7863_corner5d_s0_t19 : LpTreeL2Plus :=
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(8059493931457 : Int), 499999999999⟩, ⟨(16118987862919 : Int), 999999999999⟩, ⟨(730420455899 : Int), 49999999999⟩, ⟨(4374913731231 : Int), 249999999999⟩]) (
     .k2t 0 [⟨(8277327581637 : Int), 499999999999⟩, ⟨(16554655163279 : Int), 999999999999⟩, ⟨(3009904853559 : Int), 199999999999⟩, ⟨(560434606103 : Int), 31249999999⟩]))
-private theorem s7863_corner5d_s0_h19 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x19 s7863_corner5d_s0_t19 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h19 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X19 s7863Corner5dS0T19 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x20`. -/
-noncomputable def s7863_corner5d_s0_x20 : CBox6 := ⟨vec6 ⟨(93 : Int), 39⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X20 : CBox6 := ⟨vec6 ⟨(93 : Int), 39⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t20`. -/
-noncomputable def s7863_corner5d_s0_t20 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T20 : LpTreeL2Plus :=
   .bisect 1 ⟨(411 : Int), 199⟩ (
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(15698987652869 : Int), 999999999999⟩, ⟨(7849493826437 : Int), 499999999999⟩, ⟨(7052846518133 : Int), 499999999999⟩, ⟨(4286212274671 : Int), 249999999999⟩]) (
@@ -291,22 +291,22 @@ noncomputable def s7863_corner5d_s0_t20 : LpTreeL2Plus :=
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(3232100870253 : Int), 199999999999⟩, ⟨(1616050435127 : Int), 99999999999⟩, ⟨(14582520505169 : Int), 999999999999⟩, ⟨(17597553735989 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(16613598383551 : Int), 999999999999⟩, ⟨(4153399595889 : Int), 249999999999⟩, ⟨(752213743007 : Int), 49999999999⟩, ⟨(70495973343 : Int), 3906249999⟩]))
-private theorem s7863_corner5d_s0_h20 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x20 s7863_corner5d_s0_t20 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h20 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X20 s7863Corner5dS0T20 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x21`. -/
-noncomputable def s7863_corner5d_s0_x21 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X21 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t21`. -/
-noncomputable def s7863_corner5d_s0_t21 : LpTreeL2Plus :=
-  .bisect 0 ⟨(93 : Int), 39⟩ s7863_corner5d_s0_t19 s7863_corner5d_s0_t20
-private theorem s7863_corner5d_s0_h21 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x21 s7863_corner5d_s0_t21 = true :=
+noncomputable def s7863Corner5dS0T21 : LpTreeL2Plus :=
+  .bisect 0 ⟨(93 : Int), 39⟩ s7863Corner5dS0T19 s7863Corner5dS0T20
+private theorem s7863_corner5d_s0_h21 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X21 s7863Corner5dS0T21 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x19 s7863_corner5d_s0_x20 (by decide +kernel) s7863_corner5d_s0_h19 s7863_corner5d_s0_h20
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X19 s7863Corner5dS0X20 (by decide +kernel) s7863_corner5d_s0_h19 s7863_corner5d_s0_h20
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x22`. -/
-noncomputable def s7863_corner5d_s0_x22 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X22 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t22`. -/
-noncomputable def s7863_corner5d_s0_t22 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T22 : LpTreeL2Plus :=
   .bisect 0 ⟨(93 : Int), 39⟩ (
    .bisect 1 ⟨(411 : Int), 199⟩ (
     .quad 0 [⟨(16747065599083 : Int), 999999999999⟩, ⟨(1046691599943 : Int), 62499999999⟩, ⟨(3743145650483 : Int), 249999999999⟩, ⟨(18350754278461 : Int), 999999999999⟩]) (
@@ -314,22 +314,22 @@ noncomputable def s7863_corner5d_s0_t22 : LpTreeL2Plus :=
    .bisect 1 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(2101924579207 : Int), 124999999999⟩, ⟨(16815396633661 : Int), 999999999999⟩, ⟨(14966904916999 : Int), 999999999999⟩, ⟨(288748514057 : Int), 15624999999⟩]) (
     .k2t 0 [⟨(1725786018903 : Int), 99999999999⟩, ⟨(3451572037807 : Int), 199999999999⟩, ⟨(15417949456181 : Int), 999999999999⟩, ⟨(3783936105037 : Int), 199999999999⟩]))
-private theorem s7863_corner5d_s0_h22 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x22 s7863_corner5d_s0_t22 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h22 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X22 s7863Corner5dS0T22 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x23`. -/
-noncomputable def s7863_corner5d_s0_x23 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X23 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t23`. -/
-noncomputable def s7863_corner5d_s0_t23 : LpTreeL2Plus :=
-  .bisect 2 ⟨(211 : Int), 99⟩ s7863_corner5d_s0_t21 s7863_corner5d_s0_t22
-private theorem s7863_corner5d_s0_h23 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x23 s7863_corner5d_s0_t23 = true :=
+noncomputable def s7863Corner5dS0T23 : LpTreeL2Plus :=
+  .bisect 2 ⟨(211 : Int), 99⟩ s7863Corner5dS0T21 s7863Corner5dS0T22
+private theorem s7863_corner5d_s0_h23 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X23 s7863Corner5dS0T23 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x21 s7863_corner5d_s0_x22 (by decide +kernel) s7863_corner5d_s0_h21 s7863_corner5d_s0_h22
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X21 s7863Corner5dS0X22 (by decide +kernel) s7863_corner5d_s0_h21 s7863_corner5d_s0_h22
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x24`. -/
-noncomputable def s7863_corner5d_s0_x24 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X24 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(211 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t24`. -/
-noncomputable def s7863_corner5d_s0_t24 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T24 : LpTreeL2Plus :=
   .bisect 2 ⟨(211 : Int), 99⟩ (
    .bisect 0 ⟨(93 : Int), 39⟩ (
     .bisect 2 ⟨(411 : Int), 199⟩ (
@@ -345,22 +345,22 @@ noncomputable def s7863_corner5d_s0_t24 : LpTreeL2Plus :=
     .bisect 1 ⟨(433 : Int), 199⟩ (
      .k2t 0 [⟨(17682842461797 : Int), 999999999999⟩, ⟨(8841421230901 : Int), 499999999999⟩, ⟨(1980927968341 : Int), 124999999999⟩, ⟨(967244792761 : Int), 49999999999⟩]) (
      .k2t 0 [⟨(9045097381133 : Int), 499999999999⟩, ⟨(18090194762271 : Int), 999999999999⟩, ⟨(8129003900203 : Int), 499999999999⟩, ⟨(2469145460211 : Int), 124999999999⟩])))
-private theorem s7863_corner5d_s0_h24 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x24 s7863_corner5d_s0_t24 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h24 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X24 s7863Corner5dS0T24 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x25`. -/
-noncomputable def s7863_corner5d_s0_x25 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X25 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(239 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t25`. -/
-noncomputable def s7863_corner5d_s0_t25 : LpTreeL2Plus :=
-  .bisect 1 ⟨(211 : Int), 99⟩ s7863_corner5d_s0_t23 s7863_corner5d_s0_t24
-private theorem s7863_corner5d_s0_h25 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x25 s7863_corner5d_s0_t25 = true :=
+noncomputable def s7863Corner5dS0T25 : LpTreeL2Plus :=
+  .bisect 1 ⟨(211 : Int), 99⟩ s7863Corner5dS0T23 s7863Corner5dS0T24
+private theorem s7863_corner5d_s0_h25 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X25 s7863Corner5dS0T25 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x23 s7863_corner5d_s0_x24 (by decide +kernel) s7863_corner5d_s0_h23 s7863_corner5d_s0_h24
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X23 s7863Corner5dS0X24 (by decide +kernel) s7863_corner5d_s0_h23 s7863_corner5d_s0_h24
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x26`. -/
-noncomputable def s7863_corner5d_s0_x26 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(491 : Int), 199⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X26 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(491 : Int), 199⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t26`. -/
-noncomputable def s7863_corner5d_s0_t26 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T26 : LpTreeL2Plus :=
   .bisect 1 ⟨(411 : Int), 199⟩ (
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(1566811139927 : Int), 99999999999⟩, ⟨(626724455971 : Int), 39999999999⟩, ⟨(1393376849053 : Int), 99999999999⟩, ⟨(17228741256759 : Int), 999999999999⟩]) (
@@ -368,12 +368,12 @@ noncomputable def s7863_corner5d_s0_t26 : LpTreeL2Plus :=
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(16150093064663 : Int), 999999999999⟩, ⟨(4037523266167 : Int), 249999999999⟩, ⟨(14456358387233 : Int), 999999999999⟩, ⟨(17682327736319 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(16622495600087 : Int), 999999999999⟩, ⟨(4155623900023 : Int), 249999999999⟩, ⟨(3741005847167 : Int), 249999999999⟩, ⟨(18129884830671 : Int), 999999999999⟩]))
-private theorem s7863_corner5d_s0_h26 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x26 s7863_corner5d_s0_t26 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h26 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X26 s7863Corner5dS0T26 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x27`. -/
-noncomputable def s7863_corner5d_s0_x27 : CBox6 := ⟨vec6 ⟨(491 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X27 : CBox6 := ⟨vec6 ⟨(491 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t27`. -/
-noncomputable def s7863_corner5d_s0_t27 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T27 : LpTreeL2Plus :=
   .bisect 1 ⟨(411 : Int), 199⟩ (
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(15578373687581 : Int), 999999999999⟩, ⟨(7789186843793 : Int), 499999999999⟩, ⟨(13687308977029 : Int), 999999999999⟩, ⟨(8631758605107 : Int), 499999999999⟩]) (
@@ -381,22 +381,22 @@ noncomputable def s7863_corner5d_s0_t27 : LpTreeL2Plus :=
    .bisect 2 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(251300723971 : Int), 15624999999⟩, ⟨(16083246334149 : Int), 999999999999⟩, ⟨(890109871463 : Int), 62499999999⟩, ⟨(3546908264791 : Int), 199999999999⟩]) (
     .k2t 0 [⟨(4144287946529 : Int), 249999999999⟩, ⟨(16577151786121 : Int), 999999999999⟩, ⟨(57729593073 : Int), 3906249999⟩, ⟨(727946929653 : Int), 39999999999⟩]))
-private theorem s7863_corner5d_s0_h27 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x27 s7863_corner5d_s0_t27 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h27 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X27 s7863Corner5dS0T27 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x28`. -/
-noncomputable def s7863_corner5d_s0_x28 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X28 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(211 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t28`. -/
-noncomputable def s7863_corner5d_s0_t28 : LpTreeL2Plus :=
-  .bisect 0 ⟨(491 : Int), 199⟩ s7863_corner5d_s0_t26 s7863_corner5d_s0_t27
-private theorem s7863_corner5d_s0_h28 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x28 s7863_corner5d_s0_t28 = true :=
+noncomputable def s7863Corner5dS0T28 : LpTreeL2Plus :=
+  .bisect 0 ⟨(491 : Int), 199⟩ s7863Corner5dS0T26 s7863Corner5dS0T27
+private theorem s7863_corner5d_s0_h28 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X28 s7863Corner5dS0T28 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x26 s7863_corner5d_s0_x27 (by decide +kernel) s7863_corner5d_s0_h26 s7863_corner5d_s0_h27
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X26 s7863Corner5dS0X27 (by decide +kernel) s7863_corner5d_s0_h26 s7863_corner5d_s0_h27
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x29`. -/
-noncomputable def s7863_corner5d_s0_x29 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X29 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(211 : Int), 99⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t29`. -/
-noncomputable def s7863_corner5d_s0_t29 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T29 : LpTreeL2Plus :=
   .bisect 0 ⟨(491 : Int), 199⟩ (
    .bisect 1 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(4208629861723 : Int), 249999999999⟩, ⟨(16834519446897 : Int), 999999999999⟩, ⟨(7448835050663 : Int), 499999999999⟩, ⟨(3714089474247 : Int), 199999999999⟩]) (
@@ -404,22 +404,22 @@ noncomputable def s7863_corner5d_s0_t29 : LpTreeL2Plus :=
    .bisect 1 ⟨(411 : Int), 199⟩ (
     .k2t 0 [⟨(16800383238243 : Int), 999999999999⟩, ⟨(2100047904781 : Int), 124999999999⟩, ⟨(14711503718721 : Int), 999999999999⟩, ⟨(18656832856569 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(3456069731017 : Int), 199999999999⟩, ⟨(1728034865509 : Int), 99999999999⟩, ⟨(7616380949981 : Int), 499999999999⟩, ⟨(19109784514271 : Int), 999999999999⟩]))
-private theorem s7863_corner5d_s0_h29 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x29 s7863_corner5d_s0_t29 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h29 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X29 s7863Corner5dS0T29 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x30`. -/
-noncomputable def s7863_corner5d_s0_x30 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X30 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(211 : Int), 99⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t30`. -/
-noncomputable def s7863_corner5d_s0_t30 : LpTreeL2Plus :=
-  .bisect 2 ⟨(211 : Int), 99⟩ s7863_corner5d_s0_t28 s7863_corner5d_s0_t29
-private theorem s7863_corner5d_s0_h30 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x30 s7863_corner5d_s0_t30 = true :=
+noncomputable def s7863Corner5dS0T30 : LpTreeL2Plus :=
+  .bisect 2 ⟨(211 : Int), 99⟩ s7863Corner5dS0T28 s7863Corner5dS0T29
+private theorem s7863_corner5d_s0_h30 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X30 s7863Corner5dS0T30 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x28 s7863_corner5d_s0_x29 (by decide +kernel) s7863_corner5d_s0_h28 s7863_corner5d_s0_h29
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X28 s7863Corner5dS0X29 (by decide +kernel) s7863_corner5d_s0_h28 s7863_corner5d_s0_h29
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x31`. -/
-noncomputable def s7863_corner5d_s0_x31 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X31 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(211 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t31`. -/
-noncomputable def s7863_corner5d_s0_t31 : LpTreeL2Plus :=
+noncomputable def s7863Corner5dS0T31 : LpTreeL2Plus :=
   .bisect 2 ⟨(211 : Int), 99⟩ (
    .bisect 0 ⟨(491 : Int), 199⟩ (
     .bisect 2 ⟨(411 : Int), 199⟩ (
@@ -435,53 +435,53 @@ noncomputable def s7863_corner5d_s0_t31 : LpTreeL2Plus :=
     .bisect 1 ⟨(433 : Int), 199⟩ (
      .k2t 0 [⟨(3548381729921 : Int), 199999999999⟩, ⟨(1774190864961 : Int), 99999999999⟩, ⟨(15729584394747 : Int), 999999999999⟩, ⟨(9774083330811 : Int), 499999999999⟩]) (
      .k2t 0 [⟨(18185091161069 : Int), 999999999999⟩, ⟨(9092545580537 : Int), 499999999999⟩, ⟨(16205194050143 : Int), 999999999999⟩, ⟨(19969646137831 : Int), 999999999999⟩])))
-private theorem s7863_corner5d_s0_h31 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)] s7863_corner5d_s0_x31 s7863_corner5d_s0_t31 = true := by decide +kernel
+private theorem s7863_corner5d_s0_h31 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)] s7863Corner5dS0X31 s7863Corner5dS0T31 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x32`. -/
-noncomputable def s7863_corner5d_s0_x32 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X32 : CBox6 := ⟨vec6 ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t32`. -/
-noncomputable def s7863_corner5d_s0_t32 : LpTreeL2Plus :=
-  .bisect 1 ⟨(211 : Int), 99⟩ s7863_corner5d_s0_t30 s7863_corner5d_s0_t31
-private theorem s7863_corner5d_s0_h32 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x32 s7863_corner5d_s0_t32 = true :=
+noncomputable def s7863Corner5dS0T32 : LpTreeL2Plus :=
+  .bisect 1 ⟨(211 : Int), 99⟩ s7863Corner5dS0T30 s7863Corner5dS0T31
+private theorem s7863_corner5d_s0_h32 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X32 s7863Corner5dS0T32 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x30 s7863_corner5d_s0_x31 (by decide +kernel) s7863_corner5d_s0_h30 s7863_corner5d_s0_h31
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X30 s7863Corner5dS0X31 (by decide +kernel) s7863_corner5d_s0_h30 s7863_corner5d_s0_h31
 /-- Six-coordinate rational domain for upstream entry `s7863_corner5d_s0_x33`. -/
-noncomputable def s7863_corner5d_s0_x33 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Corner5dS0X33 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int), 19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_corner5d_s0_t33`. -/
-noncomputable def s7863_corner5d_s0_t33 : LpTreeL2Plus :=
-  .bisect 0 ⟨(239 : Int), 99⟩ s7863_corner5d_s0_t25 s7863_corner5d_s0_t32
-private theorem s7863_corner5d_s0_h33 : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    s7863_corner5d_s0_x33 s7863_corner5d_s0_t33 = true :=
+noncomputable def s7863Corner5dS0T33 : LpTreeL2Plus :=
+  .bisect 0 ⟨(239 : Int), 99⟩ s7863Corner5dS0T25 s7863Corner5dS0T32
+private theorem s7863_corner5d_s0_h33 : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    s7863Corner5dS0X33 s7863Corner5dS0T33 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x25 s7863_corner5d_s0_x32 (by decide +kernel) s7863_corner5d_s0_h25 s7863_corner5d_s0_h32
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X25 s7863Corner5dS0X32 (by decide +kernel) s7863_corner5d_s0_h25 s7863_corner5d_s0_h32
 /-- Six-coordinate rational domain for upstream entry `box_7863_y4_3_corner5d`. -/
-noncomputable def box_7863_y4_3_corner5d : CBox6 :=
+noncomputable def box7863Y4At3Corner5d : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(47 : Int), 19⟩ ⟨(47 : Int),
     19⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(111 : Int), 49⟩ ⟨(111 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `tree_7863_y4_3_corner5d`. -/
-noncomputable def tree_7863_y4_3_corner5d : LpTreeL2Plus :=
-  .bisect 0 ⟨(113 : Int), 49⟩ s7863_corner5d_s0_t18 s7863_corner5d_s0_t33
-theorem cert_7863_y4_3_corner5d : checkLpTreeAnalytic dags_7863_y4_3_corner5d (none) [(1, 2)]
-    box_7863_y4_3_corner5d tree_7863_y4_3_corner5d = true :=
+noncomputable def tree7863Y4At3Corner5d : LpTreeL2Plus :=
+  .bisect 0 ⟨(113 : Int), 49⟩ s7863Corner5dS0T18 s7863Corner5dS0T33
+theorem cert_7863_y4_3_corner5d : checkLpTreeAnalytic dags7863Y4At3Corner5d (none) [(1, 2)]
+    box7863Y4At3Corner5d tree7863Y4At3Corner5d = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_corner5d_s0_x18 s7863_corner5d_s0_x33 (by decide +kernel) s7863_corner5d_s0_h18 s7863_corner5d_s0_h33
+  checkLpTreeAnalytic_bisect_eq s7863Corner5dS0X18 s7863Corner5dS0X33 (by decide +kernel) s7863_corner5d_s0_h18 s7863_corner5d_s0_h33
 
 
 /-! ### `7863@y4=3` stage `face3d_HH` (53L/53ev) -/
 
 /-- Ordered target expressions for the linear-programming inequality checker for upstream entry
 `dags_7863_y4_3_face3d_HH`. -/
-noncomputable def dags_7863_y4_3_face3d_HH : List LpAnalyticSpec := [LpAnalyticSpec.eulerTaum0 ⟨(24691 : Int), 12499⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-19 : Int), 49⟩ ⟨(-19 : Int), 49⟩)]
+noncomputable def dags7863Y4At3Face3dHH : List LpAnalyticSpec := [LpAnalyticSpec.eulerTaum0 ⟨(24691 : Int), 12499⟩ (vec6 ⟨(-3533 : Int), 24999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(-3533 : Int), 49999⟩ ⟨(0 : Int), 0⟩ ⟨(-19 : Int), 49⟩ ⟨(-19 : Int), 49⟩)]
 
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x0`. -/
-noncomputable def s7863_face3d_HH_s0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t0`. -/
-noncomputable def s7863_face3d_HH_s0_t0 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T0 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -493,12 +493,12 @@ noncomputable def s7863_face3d_HH_s0_t0 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .quad 0 [⟨(3442190144127 : Int), 199999999999⟩, ⟨(26892110501 : Int), 1562499999⟩, ⟨(7913347916271 : Int), 499999999999⟩, ⟨(9245936248437 : Int), 499999999999⟩]) (
     .quad 0 [⟨(17738724646043 : Int), 999999999999⟩, ⟨(554335145189 : Int), 31249999999⟩, ⟨(16370279451779 : Int), 999999999999⟩, ⟨(3801781975901 : Int), 199999999999⟩]))
-private theorem s7863_face3d_HH_s0_h0 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x0 s7863_face3d_HH_s0_t0 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h0 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X0 s7863Face3dHHS0T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x1`. -/
-noncomputable def s7863_face3d_HH_s0_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t1`. -/
-noncomputable def s7863_face3d_HH_s0_t1 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T1 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .quad 0 [⟨(3442190144127 : Int), 199999999999⟩, ⟨(26892110501 : Int), 1562499999⟩, ⟨(15826688670047 : Int), 999999999999⟩, ⟨(18491878627059 : Int), 999999999999⟩]) (
@@ -506,22 +506,22 @@ noncomputable def s7863_face3d_HH_s0_t1 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(18084686085191 : Int), 999999999999⟩, ⟨(4521171521299 : Int), 249999999999⟩, ⟨(3347170961197 : Int), 199999999999⟩, ⟨(19339671804687 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(3732353938843 : Int), 199999999999⟩, ⟨(933088484711 : Int), 49999999999⟩, ⟨(3465084746777 : Int), 199999999999⟩, ⟨(19908615940877 : Int), 999999999999⟩]))
-private theorem s7863_face3d_HH_s0_h1 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x1 s7863_face3d_HH_s0_t1 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h1 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X1 s7863Face3dHHS0T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x2`. -/
-noncomputable def s7863_face3d_HH_s0_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t2`. -/
-noncomputable def s7863_face3d_HH_s0_t2 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ s7863_face3d_HH_s0_t0 s7863_face3d_HH_s0_t1
-private theorem s7863_face3d_HH_s0_h2 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)]
-    s7863_face3d_HH_s0_x2 s7863_face3d_HH_s0_t2 = true :=
+noncomputable def s7863Face3dHHS0T2 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ s7863Face3dHHS0T0 s7863Face3dHHS0T1
+private theorem s7863_face3d_HH_s0_h2 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)]
+    s7863Face3dHHS0X2 s7863Face3dHHS0T2 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x0 s7863_face3d_HH_s0_x1 (by decide +kernel) s7863_face3d_HH_s0_h0 s7863_face3d_HH_s0_h1
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X0 s7863Face3dHHS0X1 (by decide +kernel) s7863_face3d_HH_s0_h0 s7863_face3d_HH_s0_h1
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x3`. -/
-noncomputable def s7863_face3d_HH_s0_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t3`. -/
-noncomputable def s7863_face3d_HH_s0_t3 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T3 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(8992700507583 : Int), 499999999999⟩, ⟨(17985401015171 : Int), 999999999999⟩, ⟨(16638117800807 : Int), 999999999999⟩, ⟨(9619281878073 : Int), 499999999999⟩]) (
@@ -529,12 +529,12 @@ noncomputable def s7863_face3d_HH_s0_t3 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(9321071841671 : Int), 499999999999⟩, ⟨(18642143683347 : Int), 999999999999⟩, ⟨(3465331295869 : Int), 199999999999⟩, ⟨(1987073268573 : Int), 99999999999⟩]) (
     .k2t 0 [⟨(19287326052887 : Int), 999999999999⟩, ⟨(4821831513223 : Int), 249999999999⟩, ⟨(224778956547 : Int), 12499999999⟩, ⟨(820378629639 : Int), 39999999999⟩]))
-private theorem s7863_face3d_HH_s0_h3 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x3 s7863_face3d_HH_s0_t3 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h3 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X3 s7863Face3dHHS0T3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x4`. -/
-noncomputable def s7863_face3d_HH_s0_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t4`. -/
-noncomputable def s7863_face3d_HH_s0_t4 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T4 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(9427592266247 : Int), 499999999999⟩, ⟨(18855184532499 : Int), 999999999999⟩, ⟨(3507359722111 : Int), 199999999999⟩, ⟨(2008722633919 : Int), 99999999999⟩]) (
@@ -542,32 +542,32 @@ noncomputable def s7863_face3d_HH_s0_t4 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(19515286735723 : Int), 999999999999⟩, ⟨(1219705420983 : Int), 62499999999⟩, ⟨(1822400710739 : Int), 99999999999⟩, ⟨(20726273126277 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(4040188567369 : Int), 199999999999⟩, ⟨(404018856737 : Int), 19999999999⟩, ⟨(18916772228769 : Int), 999999999999⟩, ⟨(10704110325479 : Int), 499999999999⟩]))
-private theorem s7863_face3d_HH_s0_h4 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x4 s7863_face3d_HH_s0_t4 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h4 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X4 s7863Face3dHHS0T4 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x5`. -/
-noncomputable def s7863_face3d_HH_s0_x5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t5`. -/
-noncomputable def s7863_face3d_HH_s0_t5 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ s7863_face3d_HH_s0_t3 s7863_face3d_HH_s0_t4
-private theorem s7863_face3d_HH_s0_h5 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)]
-    s7863_face3d_HH_s0_x5 s7863_face3d_HH_s0_t5 = true :=
+noncomputable def s7863Face3dHHS0T5 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ s7863Face3dHHS0T3 s7863Face3dHHS0T4
+private theorem s7863_face3d_HH_s0_h5 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)]
+    s7863Face3dHHS0X5 s7863Face3dHHS0T5 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x3 s7863_face3d_HH_s0_x4 (by decide +kernel) s7863_face3d_HH_s0_h3 s7863_face3d_HH_s0_h4
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X3 s7863Face3dHHS0X4 (by decide +kernel) s7863_face3d_HH_s0_h3 s7863_face3d_HH_s0_h4
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x6`. -/
-noncomputable def s7863_face3d_HH_s0_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t6`. -/
-noncomputable def s7863_face3d_HH_s0_t6 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ s7863_face3d_HH_s0_t2 s7863_face3d_HH_s0_t5
-private theorem s7863_face3d_HH_s0_h6 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)]
-    s7863_face3d_HH_s0_x6 s7863_face3d_HH_s0_t6 = true :=
+noncomputable def s7863Face3dHHS0T6 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ s7863Face3dHHS0T2 s7863Face3dHHS0T5
+private theorem s7863_face3d_HH_s0_h6 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)]
+    s7863Face3dHHS0X6 s7863Face3dHHS0T6 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x2 s7863_face3d_HH_s0_x5 (by decide +kernel) s7863_face3d_HH_s0_h2 s7863_face3d_HH_s0_h5
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X2 s7863Face3dHHS0X5 (by decide +kernel) s7863_face3d_HH_s0_h2 s7863_face3d_HH_s0_h5
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x7`. -/
-noncomputable def s7863_face3d_HH_s0_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t7`. -/
-noncomputable def s7863_face3d_HH_s0_t7 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T7 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .symPrune 1 2) (
    .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -575,12 +575,12 @@ noncomputable def s7863_face3d_HH_s0_t7 : LpTreeL2Plus :=
      .k2t 0 [⟨(9427592266247 : Int), 499999999999⟩, ⟨(18855184532499 : Int), 999999999999⟩, ⟨(4384198490813 : Int), 249999999999⟩, ⟨(4017446079287 : Int), 199999999999⟩]) (
      .k2t 0 [⟨(9742336436841 : Int), 499999999999⟩, ⟨(19484672873687 : Int), 999999999999⟩, ⟨(9087948388183 : Int), 499999999999⟩, ⟨(20710908487169 : Int), 999999999999⟩])) (
     .symPrune 1 2))
-private theorem s7863_face3d_HH_s0_h7 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x7 s7863_face3d_HH_s0_t7 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h7 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X7 s7863Face3dHHS0T7 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x8`. -/
-noncomputable def s7863_face3d_HH_s0_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t8`. -/
-noncomputable def s7863_face3d_HH_s0_t8 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T8 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(19627987309959 : Int), 999999999999⟩, ⟨(4906996827491 : Int), 249999999999⟩, ⟨(9167643859833 : Int), 499999999999⟩, ⟨(20840657281311 : Int), 999999999999⟩]) (
@@ -588,12 +588,12 @@ noncomputable def s7863_face3d_HH_s0_t8 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(1268515385849 : Int), 62499999999⟩, ⟨(20296246173589 : Int), 999999999999⟩, ⟨(9513442941951 : Int), 499999999999⟩, ⟨(21490761527657 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(2628265824939 : Int), 124999999999⟩, ⟨(21026126599517 : Int), 999999999999⟩, ⟨(19760933654447 : Int), 999999999999⟩, ⟨(177755157569 : Int), 7999999999⟩]))
-private theorem s7863_face3d_HH_s0_h8 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x8 s7863_face3d_HH_s0_t8 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h8 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X8 s7863Face3dHHS0T8 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x9`. -/
-noncomputable def s7863_face3d_HH_s0_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t9`. -/
-noncomputable def s7863_face3d_HH_s0_t9 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T9 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(1268515385849 : Int), 62499999999⟩, ⟨(20296246173589 : Int), 999999999999⟩, ⟨(1902688147371 : Int), 99999999999⟩, ⟨(5372691358057 : Int), 249999999999⟩]) (
@@ -601,42 +601,42 @@ noncomputable def s7863_face3d_HH_s0_t9 : LpTreeL2Plus :=
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .k2t 0 [⟨(20977281782917 : Int), 999999999999⟩, ⟨(10488640891461 : Int), 499999999999⟩, ⟨(3945639227367 : Int), 199999999999⟩, ⟨(22156059649373 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(21755549267253 : Int), 999999999999⟩, ⟨(10877774633629 : Int), 499999999999⟩, ⟨(20508028512643 : Int), 999999999999⟩, ⟨(2293531369667 : Int), 99999999999⟩]))
-private theorem s7863_face3d_HH_s0_h9 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x9 s7863_face3d_HH_s0_t9 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h9 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X9 s7863Face3dHHS0T9 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x10`. -/
-noncomputable def s7863_face3d_HH_s0_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t10`. -/
-noncomputable def s7863_face3d_HH_s0_t10 : LpTreeL2Plus :=
-  .bisect 1 ⟨(239 : Int), 99⟩ s7863_face3d_HH_s0_t8 s7863_face3d_HH_s0_t9
-private theorem s7863_face3d_HH_s0_h10 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1,
-    2)] s7863_face3d_HH_s0_x10 s7863_face3d_HH_s0_t10 = true :=
+noncomputable def s7863Face3dHHS0T10 : LpTreeL2Plus :=
+  .bisect 1 ⟨(239 : Int), 99⟩ s7863Face3dHHS0T8 s7863Face3dHHS0T9
+private theorem s7863_face3d_HH_s0_h10 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1,
+    2)] s7863Face3dHHS0X10 s7863Face3dHHS0T10 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x8 s7863_face3d_HH_s0_x9 (by decide +kernel) s7863_face3d_HH_s0_h8 s7863_face3d_HH_s0_h9
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X8 s7863Face3dHHS0X9 (by decide +kernel) s7863_face3d_HH_s0_h8 s7863_face3d_HH_s0_h9
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x11`. -/
-noncomputable def s7863_face3d_HH_s0_x11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t11`. -/
-noncomputable def s7863_face3d_HH_s0_t11 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ s7863_face3d_HH_s0_t7 s7863_face3d_HH_s0_t10
-private theorem s7863_face3d_HH_s0_h11 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1,
-    2)] s7863_face3d_HH_s0_x11 s7863_face3d_HH_s0_t11 = true :=
+noncomputable def s7863Face3dHHS0T11 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ s7863Face3dHHS0T7 s7863Face3dHHS0T10
+private theorem s7863_face3d_HH_s0_h11 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1,
+    2)] s7863Face3dHHS0X11 s7863Face3dHHS0T11 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x7 s7863_face3d_HH_s0_x10 (by decide +kernel) s7863_face3d_HH_s0_h7 s7863_face3d_HH_s0_h10
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X7 s7863Face3dHHS0X10 (by decide +kernel) s7863_face3d_HH_s0_h7 s7863_face3d_HH_s0_h10
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x12`. -/
-noncomputable def s7863_face3d_HH_s0_x12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t12`. -/
-noncomputable def s7863_face3d_HH_s0_t12 : LpTreeL2Plus :=
-  .bisect 1 ⟨(113 : Int), 49⟩ s7863_face3d_HH_s0_t6 s7863_face3d_HH_s0_t11
-private theorem s7863_face3d_HH_s0_h12 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1,
-    2)] s7863_face3d_HH_s0_x12 s7863_face3d_HH_s0_t12 = true :=
+noncomputable def s7863Face3dHHS0T12 : LpTreeL2Plus :=
+  .bisect 1 ⟨(113 : Int), 49⟩ s7863Face3dHHS0T6 s7863Face3dHHS0T11
+private theorem s7863_face3d_HH_s0_h12 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1,
+    2)] s7863Face3dHHS0X12 s7863Face3dHHS0T12 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x6 s7863_face3d_HH_s0_x11 (by decide +kernel) s7863_face3d_HH_s0_h6 s7863_face3d_HH_s0_h11
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X6 s7863Face3dHHS0X11 (by decide +kernel) s7863_face3d_HH_s0_h6 s7863_face3d_HH_s0_h11
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x13`. -/
-noncomputable def s7863_face3d_HH_s0_x13 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X13 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t13`. -/
-noncomputable def s7863_face3d_HH_s0_t13 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T13 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .quad 0 [⟨(17111530785991 : Int), 999999999999⟩, ⟨(4277882696499 : Int), 249999999999⟩, ⟨(15717234264047 : Int), 999999999999⟩, ⟨(18400476047349 : Int), 999999999999⟩]) (
@@ -644,12 +644,12 @@ noncomputable def s7863_face3d_HH_s0_t13 : LpTreeL2Plus :=
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(18116221543913 : Int), 999999999999⟩, ⟨(9058110771959 : Int), 499999999999⟩, ⟨(16760518635661 : Int), 999999999999⟩, ⟨(9688652913591 : Int), 499999999999⟩]) (
     .k2t 0 [⟨(18323474836071 : Int), 999999999999⟩, ⟨(4580868709019 : Int), 249999999999⟩, ⟨(3395463399253 : Int), 199999999999⟩, ⟨(19577287037401 : Int), 999999999999⟩]))
-private theorem s7863_face3d_HH_s0_h13 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x13 s7863_face3d_HH_s0_t13 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h13 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X13 s7863Face3dHHS0T13 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x14`. -/
-noncomputable def s7863_face3d_HH_s0_x14 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X14 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t14`. -/
-noncomputable def s7863_face3d_HH_s0_t14 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T14 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(18116221543913 : Int), 999999999999⟩, ⟨(9058110771959 : Int), 499999999999⟩, ⟨(16760511584241 : Int), 999999999999⟩, ⟨(4844327981587 : Int), 249999999999⟩]) (
@@ -657,22 +657,22 @@ noncomputable def s7863_face3d_HH_s0_t14 : LpTreeL2Plus :=
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(190977876991 : Int), 9999999999⟩, ⟨(3819557539821 : Int), 199999999999⟩, ⟨(8885973336357 : Int), 499999999999⟩, ⟨(2033737695629 : Int), 99999999999⟩]) (
     .k2t 0 [⟨(19374594806599 : Int), 999999999999⟩, ⟨(4843648701651 : Int), 249999999999⟩, ⟨(3611439379231 : Int), 199999999999⟩, ⟨(2060794720717 : Int), 99999999999⟩]))
-private theorem s7863_face3d_HH_s0_h14 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x14 s7863_face3d_HH_s0_t14 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h14 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X14 s7863Face3dHHS0T14 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x15`. -/
-noncomputable def s7863_face3d_HH_s0_x15 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X15 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t15`. -/
-noncomputable def s7863_face3d_HH_s0_t15 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ s7863_face3d_HH_s0_t13 s7863_face3d_HH_s0_t14
-private theorem s7863_face3d_HH_s0_h15 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1,
-    2)] s7863_face3d_HH_s0_x15 s7863_face3d_HH_s0_t15 = true :=
+noncomputable def s7863Face3dHHS0T15 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ s7863Face3dHHS0T13 s7863Face3dHHS0T14
+private theorem s7863_face3d_HH_s0_h15 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1,
+    2)] s7863Face3dHHS0X15 s7863Face3dHHS0T15 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x13 s7863_face3d_HH_s0_x14 (by decide +kernel) s7863_face3d_HH_s0_h13 s7863_face3d_HH_s0_h14
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X13 s7863Face3dHHS0X14 (by decide +kernel) s7863_face3d_HH_s0_h13 s7863_face3d_HH_s0_h14
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x16`. -/
-noncomputable def s7863_face3d_HH_s0_x16 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X16 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t16`. -/
-noncomputable def s7863_face3d_HH_s0_t16 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T16 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(19012929489069 : Int), 999999999999⟩, ⟨(9506464744537 : Int), 499999999999⟩, ⟨(17689462184607 : Int), 999999999999⟩, ⟨(10125042013891 : Int), 499999999999⟩]) (
@@ -680,12 +680,12 @@ noncomputable def s7863_face3d_HH_s0_t16 : LpTreeL2Plus :=
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(19797215784811 : Int), 999999999999⟩, ⟨(1237325986551 : Int), 62499999999⟩, ⟨(2312664413107 : Int), 124999999999⟩, ⟨(2626668629329 : Int), 124999999999⟩]) (
     .k2t 0 [⟨(20155481965717 : Int), 999999999999⟩, ⟨(10077740982861 : Int), 499999999999⟩, ⟨(18867328658161 : Int), 999999999999⟩, ⟨(21366113728189 : Int), 999999999999⟩]))
-private theorem s7863_face3d_HH_s0_h16 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x16 s7863_face3d_HH_s0_t16 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h16 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X16 s7863Face3dHHS0T16 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x17`. -/
-noncomputable def s7863_face3d_HH_s0_x17 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X17 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t17`. -/
-noncomputable def s7863_face3d_HH_s0_t17 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T17 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(9990292634783 : Int), 499999999999⟩, ⟨(19980585269571 : Int), 999999999999⟩, ⟨(18680235306693 : Int), 999999999999⟩, ⟨(10600664888529 : Int), 499999999999⟩]) (
@@ -693,32 +693,32 @@ noncomputable def s7863_face3d_HH_s0_t17 : LpTreeL2Plus :=
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(10379494375661 : Int), 499999999999⟩, ⟨(20758988751327 : Int), 999999999999⟩, ⟨(779252470467 : Int), 39999999999⟩, ⟨(10981230805329 : Int), 499999999999⟩]) (
     .k2t 0 [⟨(10587097056057 : Int), 499999999999⟩, ⟨(21174194112119 : Int), 999999999999⟩, ⟨(19902369930399 : Int), 999999999999⟩, ⟨(2237383882459 : Int), 99999999999⟩]))
-private theorem s7863_face3d_HH_s0_h17 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x17 s7863_face3d_HH_s0_t17 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h17 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X17 s7863Face3dHHS0T17 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x18`. -/
-noncomputable def s7863_face3d_HH_s0_x18 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X18 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t18`. -/
-noncomputable def s7863_face3d_HH_s0_t18 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ s7863_face3d_HH_s0_t16 s7863_face3d_HH_s0_t17
-private theorem s7863_face3d_HH_s0_h18 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1,
-    2)] s7863_face3d_HH_s0_x18 s7863_face3d_HH_s0_t18 = true :=
+noncomputable def s7863Face3dHHS0T18 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ s7863Face3dHHS0T16 s7863Face3dHHS0T17
+private theorem s7863_face3d_HH_s0_h18 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1,
+    2)] s7863Face3dHHS0X18 s7863Face3dHHS0T18 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x16 s7863_face3d_HH_s0_x17 (by decide +kernel) s7863_face3d_HH_s0_h16 s7863_face3d_HH_s0_h17
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X16 s7863Face3dHHS0X17 (by decide +kernel) s7863_face3d_HH_s0_h16 s7863_face3d_HH_s0_h17
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x19`. -/
-noncomputable def s7863_face3d_HH_s0_x19 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X19 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t19`. -/
-noncomputable def s7863_face3d_HH_s0_t19 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ s7863_face3d_HH_s0_t15 s7863_face3d_HH_s0_t18
-private theorem s7863_face3d_HH_s0_h19 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1,
-    2)] s7863_face3d_HH_s0_x19 s7863_face3d_HH_s0_t19 = true :=
+noncomputable def s7863Face3dHHS0T19 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ s7863Face3dHHS0T15 s7863Face3dHHS0T18
+private theorem s7863_face3d_HH_s0_h19 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1,
+    2)] s7863Face3dHHS0X19 s7863Face3dHHS0T19 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x15 s7863_face3d_HH_s0_x18 (by decide +kernel) s7863_face3d_HH_s0_h15 s7863_face3d_HH_s0_h18
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X15 s7863Face3dHHS0X18 (by decide +kernel) s7863_face3d_HH_s0_h15 s7863_face3d_HH_s0_h18
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x20`. -/
-noncomputable def s7863_face3d_HH_s0_x20 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X20 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t20`. -/
-noncomputable def s7863_face3d_HH_s0_t20 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T20 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .symPrune 1 2) (
    .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -726,12 +726,12 @@ noncomputable def s7863_face3d_HH_s0_t20 : LpTreeL2Plus :=
      .k2t 0 [⟨(9990292634783 : Int), 499999999999⟩, ⟨(19980585269571 : Int), 999999999999⟩, ⟨(3736046137093 : Int), 199999999999⟩, ⟨(10600666924383 : Int), 499999999999⟩]) (
      .k2t 0 [⟨(4065264706729 : Int), 199999999999⟩, ⟨(406526470673 : Int), 19999999999⟩, ⟨(19033147706453 : Int), 999999999999⟩, ⟨(5385502211803 : Int), 249999999999⟩])) (
     .symPrune 1 2))
-private theorem s7863_face3d_HH_s0_h20 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x20 s7863_face3d_HH_s0_t20 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h20 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X20 s7863Face3dHHS0T20 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x21`. -/
-noncomputable def s7863_face3d_HH_s0_x21 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(239 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X21 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(239 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t21`. -/
-noncomputable def s7863_face3d_HH_s0_t21 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T21 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(81471290967 : Int), 3906249999⟩, ⟨(20856650487557 : Int), 999999999999⟩, ⟨(9788423839113 : Int), 499999999999⟩, ⟨(22062338364361 : Int), 999999999999⟩]) (
@@ -739,60 +739,60 @@ noncomputable def s7863_face3d_HH_s0_t21 : LpTreeL2Plus :=
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(21634763370527 : Int), 999999999999⟩, ⟨(5408690842633 : Int), 249999999999⟩, ⟨(20373694202609 : Int), 999999999999⟩, ⟨(22826269006043 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(11053959473631 : Int), 499999999999⟩, ⟨(22107918947267 : Int), 999999999999⟩, ⟨(10425441486237 : Int), 499999999999⟩, ⟨(23297228153277 : Int), 999999999999⟩]))
-private theorem s7863_face3d_HH_s0_h21 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x21 s7863_face3d_HH_s0_t21 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h21 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X21 s7863Face3dHHS0T21 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x22`. -/
-noncomputable def s7863_face3d_HH_s0_x22 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X22 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t22`. -/
-noncomputable def s7863_face3d_HH_s0_t22 : LpTreeL2Plus :=
+noncomputable def s7863Face3dHHS0T22 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .k2t 0 [⟨(21634763370527 : Int), 999999999999⟩, ⟨(5408690842633 : Int), 249999999999⟩, ⟨(15916945193 : Int), 781249999⟩, ⟨(11413136446813 : Int), 499999999999⟩]) (
     .k2t 0 [⟨(11053959473631 : Int), 499999999999⟩, ⟨(22107918947267 : Int), 999999999999⟩, ⟨(521271965021 : Int), 24999999999⟩, ⟨(23297232065863 : Int), 999999999999⟩])) (
    .quad 0 [⟨(2270122437137 : Int), 99999999999⟩, ⟨(181609794971 : Int), 7999999999⟩, ⟨(20938262455247 : Int), 999999999999⟩, ⟨(1216840520851 : Int), 49999999999⟩])
-private theorem s7863_face3d_HH_s0_h22 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)] s7863_face3d_HH_s0_x22 s7863_face3d_HH_s0_t22 = true := by decide +kernel
+private theorem s7863_face3d_HH_s0_h22 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)] s7863Face3dHHS0X22 s7863Face3dHHS0T22 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x23`. -/
-noncomputable def s7863_face3d_HH_s0_x23 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X23 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t23`. -/
-noncomputable def s7863_face3d_HH_s0_t23 : LpTreeL2Plus :=
-  .bisect 1 ⟨(239 : Int), 99⟩ s7863_face3d_HH_s0_t21 s7863_face3d_HH_s0_t22
-private theorem s7863_face3d_HH_s0_h23 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1,
-    2)] s7863_face3d_HH_s0_x23 s7863_face3d_HH_s0_t23 = true :=
+noncomputable def s7863Face3dHHS0T23 : LpTreeL2Plus :=
+  .bisect 1 ⟨(239 : Int), 99⟩ s7863Face3dHHS0T21 s7863Face3dHHS0T22
+private theorem s7863_face3d_HH_s0_h23 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1,
+    2)] s7863Face3dHHS0X23 s7863Face3dHHS0T23 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x21 s7863_face3d_HH_s0_x22 (by decide +kernel) s7863_face3d_HH_s0_h21 s7863_face3d_HH_s0_h22
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X21 s7863Face3dHHS0X22 (by decide +kernel) s7863_face3d_HH_s0_h21 s7863_face3d_HH_s0_h22
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x24`. -/
-noncomputable def s7863_face3d_HH_s0_x24 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X24 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t24`. -/
-noncomputable def s7863_face3d_HH_s0_t24 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ s7863_face3d_HH_s0_t20 s7863_face3d_HH_s0_t23
-private theorem s7863_face3d_HH_s0_h24 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1,
-    2)] s7863_face3d_HH_s0_x24 s7863_face3d_HH_s0_t24 = true :=
+noncomputable def s7863Face3dHHS0T24 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ s7863Face3dHHS0T20 s7863Face3dHHS0T23
+private theorem s7863_face3d_HH_s0_h24 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1,
+    2)] s7863Face3dHHS0X24 s7863Face3dHHS0T24 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x20 s7863_face3d_HH_s0_x23 (by decide +kernel) s7863_face3d_HH_s0_h20 s7863_face3d_HH_s0_h23
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X20 s7863Face3dHHS0X23 (by decide +kernel) s7863_face3d_HH_s0_h20 s7863_face3d_HH_s0_h23
 /-- Six-coordinate rational domain for upstream entry `s7863_face3d_HH_s0_x25`. -/
-noncomputable def s7863_face3d_HH_s0_x25 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def s7863Face3dHHS0X25 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `s7863_face3d_HH_s0_t25`. -/
-noncomputable def s7863_face3d_HH_s0_t25 : LpTreeL2Plus :=
-  .bisect 1 ⟨(113 : Int), 49⟩ s7863_face3d_HH_s0_t19 s7863_face3d_HH_s0_t24
-private theorem s7863_face3d_HH_s0_h25 : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1,
-    2)] s7863_face3d_HH_s0_x25 s7863_face3d_HH_s0_t25 = true :=
+noncomputable def s7863Face3dHHS0T25 : LpTreeL2Plus :=
+  .bisect 1 ⟨(113 : Int), 49⟩ s7863Face3dHHS0T19 s7863Face3dHHS0T24
+private theorem s7863_face3d_HH_s0_h25 : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1,
+    2)] s7863Face3dHHS0X25 s7863Face3dHHS0T25 = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x19 s7863_face3d_HH_s0_x24 (by decide +kernel) s7863_face3d_HH_s0_h19 s7863_face3d_HH_s0_h24
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X19 s7863Face3dHHS0X24 (by decide +kernel) s7863_face3d_HH_s0_h19 s7863_face3d_HH_s0_h24
 /-- Six-coordinate rational domain for upstream entry `box_7863_y4_3_face3d_HH`. -/
-noncomputable def box_7863_y4_3_face3d_HH : CBox6 :=
+noncomputable def box7863Y4At3Face3dHH : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int),
     24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `tree_7863_y4_3_face3d_HH`. -/
-noncomputable def tree_7863_y4_3_face3d_HH : LpTreeL2Plus :=
-  .bisect 0 ⟨(113 : Int), 49⟩ s7863_face3d_HH_s0_t12 s7863_face3d_HH_s0_t25
-theorem cert_7863_y4_3_face3d_HH : checkLpTreeAnalytic dags_7863_y4_3_face3d_HH (none) [(1, 2)]
-    box_7863_y4_3_face3d_HH tree_7863_y4_3_face3d_HH = true :=
+noncomputable def tree7863Y4At3Face3dHH : LpTreeL2Plus :=
+  .bisect 0 ⟨(113 : Int), 49⟩ s7863Face3dHHS0T12 s7863Face3dHHS0T25
+theorem cert_7863_y4_3_face3d_HH : checkLpTreeAnalytic dags7863Y4At3Face3dHH (none) [(1, 2)]
+    box7863Y4At3Face3dHH tree7863Y4At3Face3dHH = true :=
 
-  checkLpTreeAnalytic_bisect_eq s7863_face3d_HH_s0_x12 s7863_face3d_HH_s0_x25 (by decide +kernel) s7863_face3d_HH_s0_h12 s7863_face3d_HH_s0_h25
+  checkLpTreeAnalytic_bisect_eq s7863Face3dHHS0X12 s7863Face3dHHS0X25 (by decide +kernel) s7863_face3d_HH_s0_h12 s7863_face3d_HH_s0_h25
 
 end Kepler.Nli.LpCompact.W3

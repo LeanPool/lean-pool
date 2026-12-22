@@ -147,7 +147,7 @@ noncomputable def invUps3 (wa wb wc : Nat) (ya yb yc Ya Yb Yc xa xb xc Xa Xb Xc 
         ziInfA j.ga ria, ziInfA j.gb rib, ziInfA j.gc ric)
 
 /-- Multiply analytic jets using the product rule in active coordinates 0, 1, 5. -/
-noncomputable def mulAJ3_015 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
+noncomputable def mulAJ3At015 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
    ⟨siAddK (siMul56K B.ga av) (siMul56K ag.g0 bv), siAddK (siMul56K B.gb av) (siMul56K ag.g1 bv),
@@ -176,7 +176,7 @@ noncomputable def mulAJ3_015 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa
     siAddK (siAddK (siMul56K ah.h55 VB) (siMul56K B.hcc VA)) (siDblK (siMul56K pc PA.g5))⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 0, 2, 4. -/
-noncomputable def mulAJ3_024 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
+noncomputable def mulAJ3At024 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
    ⟨siAddK (siMul56K B.ga av) (siMul56K ag.g0 bv), siMul56K ag.g1 bv, siAddK (siMul56K B.gb av)
@@ -205,7 +205,7 @@ noncomputable def mulAJ3_024 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa
     siMul56K ah.h55 VB⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 1, 2, 3. -/
-noncomputable def mulAJ3_123 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
+noncomputable def mulAJ3At123 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
    ⟨siMul56K ag.g0 bv, siAddK (siMul56K B.ga av) (siMul56K ag.g1 bv), siAddK (siMul56K B.gb av)
@@ -234,7 +234,7 @@ noncomputable def mulAJ3_123 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa
     siMul56K ah.h55 VB⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 3, 4, 5. -/
-noncomputable def mulAJ3_345 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
+noncomputable def mulAJ3At345 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
    ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siAddK (siMul56K B.ga av) (siMul56K
@@ -263,7 +263,7 @@ noncomputable def mulAJ3_345 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa
     siAddK (siAddK (siMul56K ah.h55 VB) (siMul56K B.hcc VA)) (siDblK (siMul56K pc PA.g5))⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 0, 1. -/
-noncomputable def mulAJ2_01 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At01 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siAddK (siMul56K bga av) (siMul56K ag.g0 bv), siAddK (siMul56K bgb av) (siMul56K
       ag.g1 bv), siMul56K ag.g2 bv, siMul56K ag.g3 bv, siMul56K ag.g4 bv, siMul56K ag.g5 bv⟩,
@@ -276,7 +276,7 @@ noncomputable def mulAJ2_01 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siAddK (siMul56K ah.h40 bvb) (siMul56K PA.g4 bpa), siAddK (siMul56K ah.h41 bvb) (siMul56K PA.g4 bpb), siMul56K ah.h42 bvb, siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siAddK (siMul56K ah.h50 bvb) (siMul56K PA.g5 bpa), siAddK (siMul56K ah.h51 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h52 bvb, siMul56K ah.h53 bvb, siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 0, 2. -/
-noncomputable def mulAJ2_02 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At02 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siAddK (siMul56K bga av) (siMul56K ag.g0 bv), siMul56K ag.g1 bv, siAddK
       (siMul56K bgb av) (siMul56K ag.g2 bv), siMul56K ag.g3 bv, siMul56K ag.g4 bv, siMul56K ag.g5
@@ -290,7 +290,7 @@ noncomputable def mulAJ2_02 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siAddK (siMul56K ah.h40 bvb) (siMul56K PA.g4 bpa), siMul56K ah.h41 bvb, siAddK (siMul56K ah.h42 bvb) (siMul56K PA.g4 bpb), siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siAddK (siMul56K ah.h50 bvb) (siMul56K PA.g5 bpa), siMul56K ah.h51 bvb, siAddK (siMul56K ah.h52 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h53 bvb, siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 0, 4. -/
-noncomputable def mulAJ2_04 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At04 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siAddK (siMul56K bga av) (siMul56K ag.g0 bv), siMul56K ag.g1 bv, siMul56K ag.g2
       bv, siMul56K ag.g3 bv, siAddK (siMul56K bgb av) (siMul56K ag.g4 bv), siMul56K ag.g5 bv⟩,
@@ -301,7 +301,7 @@ noncomputable def mulAJ2_04 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siAddK (siAddK (siMul56K ah.h40 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g0) (siMul56K PA.g4 bpa)), siAddK (siMul56K ah.h41 bvb) (siMul56K bpb PA.g1), siAddK (siMul56K ah.h42 bvb) (siMul56K bpb PA.g2), siAddK (siMul56K ah.h43 bvb) (siMul56K bpb PA.g3), siAddK (siAddK (siMul56K ah.h44 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g4)), siAddK (siMul56K ah.h50 bvb) (siMul56K PA.g5 bpa), siMul56K ah.h51 bvb, siMul56K ah.h52 bvb, siMul56K ah.h53 bvb, siAddK (siMul56K ah.h54 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 0, 5. -/
-noncomputable def mulAJ2_05 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At05 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siAddK (siMul56K bga av) (siMul56K ag.g0 bv), siMul56K ag.g1 bv, siMul56K ag.g2
       bv, siMul56K ag.g3 bv, siMul56K ag.g4 bv, siAddK (siMul56K bgb av) (siMul56K ag.g5 bv)⟩,
@@ -312,7 +312,7 @@ noncomputable def mulAJ2_05 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siAddK (siMul56K ah.h40 bvb) (siMul56K PA.g4 bpa), siMul56K ah.h41 bvb, siMul56K ah.h42 bvb, siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siAddK (siAddK (siMul56K ah.h50 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g0) (siMul56K PA.g5 bpa)), siAddK (siMul56K ah.h51 bvb) (siMul56K bpb PA.g1), siAddK (siMul56K ah.h52 bvb) (siMul56K bpb PA.g2), siAddK (siMul56K ah.h53 bvb) (siMul56K bpb PA.g3), siAddK (siMul56K ah.h54 bvb) (siMul56K bpb PA.g4), siAddK (siAddK (siMul56K ah.h55 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g5))⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 1, 2. -/
-noncomputable def mulAJ2_12 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At12 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siAddK (siMul56K bga av) (siMul56K ag.g1 bv), siAddK
       (siMul56K bgb av) (siMul56K ag.g2 bv), siMul56K ag.g3 bv, siMul56K ag.g4 bv, siMul56K ag.g5
@@ -326,7 +326,7 @@ noncomputable def mulAJ2_12 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siMul56K ah.h40 bvb, siAddK (siMul56K ah.h41 bvb) (siMul56K PA.g4 bpa), siAddK (siMul56K ah.h42 bvb) (siMul56K PA.g4 bpb), siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siAddK (siMul56K ah.h51 bvb) (siMul56K PA.g5 bpa), siAddK (siMul56K ah.h52 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h53 bvb, siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 1, 3. -/
-noncomputable def mulAJ2_13 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At13 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siAddK (siMul56K bga av) (siMul56K ag.g1 bv), siMul56K ag.g2
       bv, siAddK (siMul56K bgb av) (siMul56K ag.g3 bv), siMul56K ag.g4 bv, siMul56K ag.g5 bv⟩,
@@ -340,7 +340,7 @@ noncomputable def mulAJ2_13 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siMul56K ah.h40 bvb, siAddK (siMul56K ah.h41 bvb) (siMul56K PA.g4 bpa), siMul56K ah.h42 bvb, siAddK (siMul56K ah.h43 bvb) (siMul56K PA.g4 bpb), siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siAddK (siMul56K ah.h51 bvb) (siMul56K PA.g5 bpa), siMul56K ah.h52 bvb, siAddK (siMul56K ah.h53 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 1, 5. -/
-noncomputable def mulAJ2_15 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At15 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siAddK (siMul56K bga av) (siMul56K ag.g1 bv), siMul56K ag.g2
       bv, siMul56K ag.g3 bv, siMul56K ag.g4 bv, siAddK (siMul56K bgb av) (siMul56K ag.g5 bv)⟩,
@@ -351,7 +351,7 @@ noncomputable def mulAJ2_15 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siMul56K ah.h40 bvb, siAddK (siMul56K ah.h41 bvb) (siMul56K PA.g4 bpa), siMul56K ah.h42 bvb, siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siAddK (siMul56K ah.h50 bvb) (siMul56K bpb PA.g0), siAddK (siAddK (siMul56K ah.h51 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g1) (siMul56K PA.g5 bpa)), siAddK (siMul56K ah.h52 bvb) (siMul56K bpb PA.g2), siAddK (siMul56K ah.h53 bvb) (siMul56K bpb PA.g3), siAddK (siMul56K ah.h54 bvb) (siMul56K bpb PA.g4), siAddK (siAddK (siMul56K ah.h55 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g5))⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 2, 3. -/
-noncomputable def mulAJ2_23 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At23 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siAddK (siMul56K bga av) (siMul56K ag.g2
       bv), siAddK (siMul56K bgb av) (siMul56K ag.g3 bv), siMul56K ag.g4 bv, siMul56K ag.g5 bv⟩,
@@ -365,7 +365,7 @@ noncomputable def mulAJ2_23 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siMul56K ah.h40 bvb, siMul56K ah.h41 bvb, siAddK (siMul56K ah.h42 bvb) (siMul56K PA.g4 bpa), siAddK (siMul56K ah.h43 bvb) (siMul56K PA.g4 bpb), siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siAddK (siMul56K ah.h52 bvb) (siMul56K PA.g5 bpa), siAddK (siMul56K ah.h53 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 2, 4. -/
-noncomputable def mulAJ2_24 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At24 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siAddK (siMul56K bga av) (siMul56K ag.g2
       bv), siMul56K ag.g3 bv, siAddK (siMul56K bgb av) (siMul56K ag.g4 bv), siMul56K ag.g5 bv⟩,
@@ -376,7 +376,7 @@ noncomputable def mulAJ2_24 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siAddK (siMul56K ah.h40 bvb) (siMul56K bpb PA.g0), siAddK (siMul56K ah.h41 bvb) (siMul56K bpb PA.g1), siAddK (siAddK (siMul56K ah.h42 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g2) (siMul56K PA.g4 bpa)), siAddK (siMul56K ah.h43 bvb) (siMul56K bpb PA.g3), siAddK (siAddK (siMul56K ah.h44 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g4)), siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siAddK (siMul56K ah.h52 bvb) (siMul56K PA.g5 bpa), siMul56K ah.h53 bvb, siAddK (siMul56K ah.h54 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 3, 4. -/
-noncomputable def mulAJ2_34 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At34 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siAddK (siMul56K bga
       av) (siMul56K ag.g3 bv), siAddK (siMul56K bgb av) (siMul56K ag.g4 bv), siMul56K ag.g5 bv⟩,
@@ -388,7 +388,7 @@ noncomputable def mulAJ2_34 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siAddK (siMul56K ah.h40 bvb) (siMul56K bpb PA.g0), siAddK (siMul56K ah.h41 bvb) (siMul56K bpb PA.g1), siAddK (siMul56K ah.h42 bvb) (siMul56K bpb PA.g2), siAddK (siAddK (siMul56K ah.h43 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g3) (siMul56K PA.g4 bpa)), siAddK (siAddK (siMul56K ah.h44 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g4)), siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siMul56K ah.h52 bvb, siAddK (siMul56K ah.h53 bvb) (siMul56K PA.g5 bpa), siAddK (siMul56K ah.h54 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 3, 5. -/
-noncomputable def mulAJ2_35 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At35 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siAddK (siMul56K bga
       av) (siMul56K ag.g3 bv), siMul56K ag.g4 bv, siAddK (siMul56K bgb av) (siMul56K ag.g5 bv)⟩,
@@ -400,7 +400,7 @@ noncomputable def mulAJ2_35 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siMul56K ah.h40 bvb, siMul56K ah.h41 bvb, siMul56K ah.h42 bvb, siAddK (siMul56K ah.h43 bvb) (siMul56K PA.g4 bpa), siMul56K ah.h44 bvb, siAddK (siMul56K ah.h50 bvb) (siMul56K bpb PA.g0), siAddK (siMul56K ah.h51 bvb) (siMul56K bpb PA.g1), siAddK (siMul56K ah.h52 bvb) (siMul56K bpb PA.g2), siAddK (siAddK (siMul56K ah.h53 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g3) (siMul56K PA.g5 bpa)), siAddK (siMul56K ah.h54 bvb) (siMul56K bpb PA.g4), siAddK (siAddK (siMul56K ah.h55 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g5))⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 4, 5. -/
-noncomputable def mulAJ2_45 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
+noncomputable def mulAJ2At45 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siMul56K ag.g3 bv,
       siAddK (siMul56K bga av) (siMul56K ag.g4 bv), siAddK (siMul56K bgb av) (siMul56K ag.g5 bv)⟩,
@@ -410,7 +410,7 @@ noncomputable def mulAJ2_45 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
     siAddK (siMul56K ah.h40 bvb) (siMul56K bpa PA.g0), siAddK (siMul56K ah.h41 bvb) (siMul56K bpa PA.g1), siAddK (siMul56K ah.h42 bvb) (siMul56K bpa PA.g2), siAddK (siMul56K ah.h43 bvb) (siMul56K bpa PA.g3), siAddK (siAddK (siMul56K ah.h44 bvb) (siMul56K bhaa VA)) (siDblK (siMul56K bpa PA.g4)), siAddK (siMul56K ah.h50 bvb) (siMul56K bpb PA.g0), siAddK (siMul56K ah.h51 bvb) (siMul56K bpb PA.g1), siAddK (siMul56K ah.h52 bvb) (siMul56K bpb PA.g2), siAddK (siMul56K ah.h53 bvb) (siMul56K bpb PA.g3), siAddK (siAddK (siMul56K ah.h54 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g4) (siMul56K PA.g5 bpa)), siAddK (siAddK (siMul56K ah.h55 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g5))⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 0. -/
-noncomputable def mulAJ1_0 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
+noncomputable def mulAJ1At0 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siAddK (siMul56K bg av) (siMul56K ag.g0 bv), siMul56K ag.g1 bv, siMul56K ag.g2
       bv, siMul56K ag.g3 bv, siMul56K ag.g4 bv, siMul56K ag.g5 bv⟩,
@@ -443,7 +443,7 @@ noncomputable def mulAJ1_2 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) :
     siMul56K ah.h40 bvb, siMul56K ah.h41 bvb, siAddK (siMul56K ah.h42 bvb) (siMul56K PA.g4 bp), siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siAddK (siMul56K ah.h52 bvb) (siMul56K PA.g5 bp), siMul56K ah.h53 bvb, siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 3. -/
-noncomputable def mulAJ1_3 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
+noncomputable def mulAJ1At3 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siAddK (siMul56K bg av)
       (siMul56K ag.g3 bv), siMul56K ag.g4 bv, siMul56K ag.g5 bv⟩,
@@ -454,7 +454,7 @@ noncomputable def mulAJ1_3 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) :
     siMul56K ah.h40 bvb, siMul56K ah.h41 bvb, siMul56K ah.h42 bvb, siAddK (siMul56K ah.h43 bvb) (siMul56K PA.g4 bp), siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siMul56K ah.h52 bvb, siAddK (siMul56K ah.h53 bvb) (siMul56K PA.g5 bp), siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 4. -/
-noncomputable def mulAJ1_4 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
+noncomputable def mulAJ1At4 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siMul56K ag.g3 bv,
       siAddK (siMul56K bg av) (siMul56K ag.g4 bv), siMul56K ag.g5 bv⟩,
@@ -464,7 +464,7 @@ noncomputable def mulAJ1_4 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) :
     siAddK (siMul56K ah.h40 bvb) (siMul56K bp PA.g0), siAddK (siMul56K ah.h41 bvb) (siMul56K bp PA.g1), siAddK (siMul56K ah.h42 bvb) (siMul56K bp PA.g2), siAddK (siMul56K ah.h43 bvb) (siMul56K bp PA.g3), siAddK (siAddK (siMul56K ah.h44 bvb) (siMul56K bh VA)) (siDblK (siMul56K bp PA.g4)), siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siMul56K ah.h52 bvb, siMul56K ah.h53 bvb, siAddK (siMul56K ah.h54 bvb) (siMul56K PA.g5 bp), siMul56K ah.h55 bvb⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 5. -/
-noncomputable def mulAJ1_5 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
+noncomputable def mulAJ1At5 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siMul56K ag.g3 bv,
       siMul56K ag.g4 bv, siAddK (siMul56K bg av) (siMul56K ag.g5 bv)⟩,
@@ -669,13 +669,13 @@ abbrev aGchi1 : SI := AnalyticBase56.siGchi1
 /-- Fixed-point interval containing exactly one. -/
 abbrev aOne : SI := AnalyticBase56.siOne
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `aC1_12`. -/
-noncomputable def aC1_12 : SI := siPackQR56K ⟨1, 11⟩
+noncomputable def aC1At12 : SI := siPackQR56K ⟨1, 11⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `aC63_25`. -/
-noncomputable def aC63_25 : SI := siPackQR56K ⟨63, 24⟩
+noncomputable def aC63At25 : SI := siPackQR56K ⟨63, 24⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `aCHalf`. -/
 noncomputable def aCHalf : SI := siPackQR56K ⟨1, 1⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `aC63_50`. -/
-noncomputable def aC63_50 : SI := siPackQR56K ⟨63, 49⟩
+noncomputable def aC63At50 : SI := siPackQR56K ⟨63, 49⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `aCBump`. -/
 noncomputable def aCBump : SI := siPackQR56K ⟨125000, 106928⟩
 /-- Fixed-point interval used in exact bound arithmetic for upstream entry `aC2hP`. -/
@@ -691,12 +691,12 @@ abbrev aCTwo : SI := AnalyticBase56.siTwo
 - `sm = 2`: `3*pi/4 + atan((-dx_opp - 2 * y_k * sD) / (2 * y_k * sD - dx_opp))` (1 inv + 1 mul). -/
 noncomputable def mulByYk (k : Nat) (Yk yk : SI) (A : AJ) (VA : SI) (PA : FG) : AJ :=
   match k with
-  | 0 => mulAJ1_0 A VA PA yk aOne Yk aOne .zero
+  | 0 => mulAJ1At0 A VA PA yk aOne Yk aOne .zero
   | 1 => mulAJ1_1 A VA PA yk aOne Yk aOne .zero
   | 2 => mulAJ1_2 A VA PA yk aOne Yk aOne .zero
-  | 3 => mulAJ1_3 A VA PA yk aOne Yk aOne .zero
-  | 4 => mulAJ1_4 A VA PA yk aOne Yk aOne .zero
-  | _ => mulAJ1_5 A VA PA yk aOne Yk aOne .zero
+  | 3 => mulAJ1At3 A VA PA yk aOne Yk aOne .zero
+  | 4 => mulAJ1At4 A VA PA yk aOne Yk aOne .zero
+  | _ => mulAJ1At5 A VA PA yk aOne Yk aOne .zero
 
 /-- Evaluate a dihedral jet using the scaled discriminant root and the certificate's Möbius
 branch. -/
@@ -725,8 +725,8 @@ noncomputable def mulDxBy2Term (_box : SBox56) (cfg : RestFormulaCfg) (axis k : 
         let c4q := siMul56K a4Mm1Pi gQ
         (siMul56K c4q (siSubK yk ya), c4q, siNegK c4q, SI.zero, SI.zero, SI.zero, c4q, siNegK c4q)
       else if !lmk && lma then
-        let dk := siSubK yk aC63_25
-        let dK := siSubK Yk aC63_25
+        let dk := siSubK yk aC63At25
+        let dK := siSubK Yk aC63At25
         (siAddK (siMul56K g0q (siSubK yk ya)) (siMul56K (siMul56K g1q ya) dk),
          siAddK g0q (siMul56K g1q ya),
          siAddK (siNegK g0q) (siMul56K g1q dk),
@@ -734,8 +734,8 @@ noncomputable def mulDxBy2Term (_box : SBox56) (cfg : RestFormulaCfg) (axis k : 
          siAddK g0q (siMul56K g1q Ya),
          siAddK (siNegK g0q) (siMul56K g1q dK))
       else
-        let da := siSubK aC63_25 ya
-        let dA := siSubK aC63_25 Ya
+        let da := siSubK aC63At25 ya
+        let dA := siSubK aC63At25 Ya
         (siAddK (siMul56K g0q (siSubK yk ya)) (siMul56K (siMul56K g1q yk) da),
          siAddK g0q (siMul56K g1q da),
          siSubK (siNegK g0q) (siMul56K g1q yk),
@@ -760,30 +760,30 @@ noncomputable def mulDxBy2Term (_box : SBox56) (cfg : RestFormulaCfg) (axis k : 
   let pa := siMul56K dpA Yk
   let vb := ziInfA v (Nat.add (ztMulA (ziAbsA pk) wkN) (ztMulA (ziAbsA pa) waN))
   match axis.val, k.val with
-  | 0, 1 => mulAJ2_01 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 0, 2 => mulAJ2_02 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 0, 4 => mulAJ2_04 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 0, 5 => mulAJ2_05 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 1, 0 => mulAJ2_01 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 1, 2 => mulAJ2_12 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 1, 3 => mulAJ2_13 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 1, 5 => mulAJ2_15 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 2, 0 => mulAJ2_02 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 2, 1 => mulAJ2_12 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 2, 3 => mulAJ2_23 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 2, 4 => mulAJ2_24 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 3, 1 => mulAJ2_13 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 3, 2 => mulAJ2_23 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 3, 4 => mulAJ2_34 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 3, 5 => mulAJ2_35 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 4, 0 => mulAJ2_04 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 4, 2 => mulAJ2_24 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 4, 3 => mulAJ2_34 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 4, 5 => mulAJ2_45 dx dvb dpb v ga gk vb pa pk haa hka hkk
-  | 5, 0 => mulAJ2_05 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 5, 1 => mulAJ2_15 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 5, 3 => mulAJ2_35 dx dvb dpb v gk ga vb pk pa hkk hka haa
-  | 5, 4 => mulAJ2_45 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 0, 1 => mulAJ2At01 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 0, 2 => mulAJ2At02 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 0, 4 => mulAJ2At04 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 0, 5 => mulAJ2At05 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 1, 0 => mulAJ2At01 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 1, 2 => mulAJ2At12 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 1, 3 => mulAJ2At13 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 1, 5 => mulAJ2At15 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 2, 0 => mulAJ2At02 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 2, 1 => mulAJ2At12 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 2, 3 => mulAJ2At23 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 2, 4 => mulAJ2At24 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 3, 1 => mulAJ2At13 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 3, 2 => mulAJ2At23 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 3, 4 => mulAJ2At34 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 3, 5 => mulAJ2At35 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 4, 0 => mulAJ2At04 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 4, 2 => mulAJ2At24 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 4, 3 => mulAJ2At34 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 4, 5 => mulAJ2At45 dx dvb dpb v ga gk vb pa pk haa hka hkk
+  | 5, 0 => mulAJ2At05 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 5, 1 => mulAJ2At15 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 5, 3 => mulAJ2At35 dx dvb dpb v gk ga vb pk pa hkk hka haa
+  | 5, 4 => mulAJ2At45 dx dvb dpb v gk ga vb pk pa hkk hka haa
   | _, _ => dx
 
 /-- Exact 2-var jet for `2 * diffC(cfg, axis, opp) * y_opp`. -/
@@ -797,15 +797,15 @@ noncomputable def mkOppTermAJ (cfg : RestFormulaCfg) (axis opp : Fin 6) (ya Ya y
         let c4q := siMul56K a4Mm1Pi gQ
         (siMul56K c4q (siSubK yk ya), c4q, siNegK c4q, SI.zero, c4q, siNegK c4q)
       else if !lmk && lma then
-        let dk := siSubK yk aC63_25
-        let dK := siSubK Yk aC63_25
+        let dk := siSubK yk aC63At25
+        let dK := siSubK Yk aC63At25
         (siAddK (siMul56K g0q (siSubK yk ya)) (siMul56K (siMul56K g1q ya) dk),
          siAddK g0q (siMul56K g1q ya), siAddK (siNegK g0q) (siMul56K g1q dk), g1q,
          siAddK g0q (siMul56K g1q Ya),
          siAddK (siNegK g0q) (siMul56K g1q dK))
       else
-        let da := siSubK aC63_25 ya
-        let dA := siSubK aC63_25 Ya
+        let da := siSubK aC63At25 ya
+        let dA := siSubK aC63At25 Ya
         (siAddK (siMul56K g0q (siSubK yk ya)) (siMul56K (siMul56K g1q yk) da),
          siAddK g0q (siMul56K g1q da), siSubK (siNegK g0q) (siMul56K g1q yk), siNegK g1q,
          siAddK g0q (siMul56K g1q dA),
@@ -853,10 +853,10 @@ noncomputable def mkOppTermAJ (cfg : RestFormulaCfg) (axis opp : Fin 6) (ya Ya y
     (gety i0) (gety i1) (gety i2) (getY i0) (getY i1) (getY i2)
     (getx i0) (getx i1) (getx i2) (getX i0) (getX i1) (getX i2)) none fun (inv, ivb, p0, p1, p2) =>
   match i0, i1, i2 with
-  | 0, 1, 5 => some (mulAJ3_015 sum svb spb inv ivb p0 p1 p2)
-  | 0, 2, 4 => some (mulAJ3_024 sum svb spb inv ivb p0 p1 p2)
-  | 1, 2, 3 => some (mulAJ3_123 sum svb spb inv ivb p0 p1 p2)
-  | _, _, _ => some (mulAJ3_345 sum svb spb inv ivb p0 p1 p2)
+  | 0, 1, 5 => some (mulAJ3At015 sum svb spb inv ivb p0 p1 p2)
+  | 0, 2, 4 => some (mulAJ3At024 sum svb spb inv ivb p0 p1 p2)
+  | 1, 2, 3 => some (mulAJ3At123 sum svb spb inv ivb p0 p1 p2)
+  | _, _, _ => some (mulAJ3At345 sum svb spb inv ivb p0 p1 p2)
 
 /-- Construct a derivative numerator with bounds for its delta derivative jet. -/
 @[inline] noncomputable def restDerivTerm (box : SBox56) (cfg : RestFormulaCfg) (axis k : Fin 6)
@@ -929,12 +929,12 @@ noncomputable def evalRestDerivAJ (axis : Fin 6) (cfg : RestFormulaCfg) (sm : Na
       none fun acc =>
     if cfg.hasBump && (axis.val == 0 || axis.val == 3) then
       let coef := if axis.val == 0 then siNegK aCBump else aCBump
-      let bV := siMul56K (siSubK (siMul56K ya aCHalf) aC63_50) coef
+      let bV := siMul56K (siSubK (siMul56K ya aCHalf) aC63At50) coef
       let bG := siMul56K aCHalf coef
-      let bVB := siMul56K (siSubK (siMul56K Ya aCHalf) aC63_50) coef
+      let bVB := siMul56K (siSubK (siMul56K Ya aCHalf) aC63At50) coef
       let bt := match axis.val with
-        | 0 => mulAJ1_0 sD sD_vb sD_pb bV bG bVB bG .zero
-        | _ => mulAJ1_3 sD sD_vb sD_pb bV bG bVB bG .zero
+        | 0 => mulAJ1At0 sD sD_vb sD_pb bV bG bVB bG .zero
+        | _ => mulAJ1At3 sD sD_vb sD_pb bV bG bVB bG .zero
       some (aAdd acc bt)
     else some acc
 
@@ -989,12 +989,12 @@ noncomputable def evalRestGamma4AJ (cfg : RestFormulaCfg) (sig : Nat) (sq : List
         let cB' := if k.val == 0 && cfg.cB.n != 0 then siAddK c0B cB else c0B
         let (dh_vb, dh_pb) := aCalcVBPB box dih
         match k.val with
-        | 0 => mulAJ1_0 dih dh_vb dh_pb c cg cB' cg .zero
+        | 0 => mulAJ1At0 dih dh_vb dh_pb c cg cB' cg .zero
         | 1 => mulAJ1_1 dih dh_vb dh_pb c cg cB' cg .zero
         | 2 => mulAJ1_2 dih dh_vb dh_pb c cg cB' cg .zero
-        | 3 => mulAJ1_3 dih dh_vb dh_pb c cg cB' cg .zero
-        | 4 => mulAJ1_4 dih dh_vb dh_pb c cg cB' cg .zero
-        | _ => mulAJ1_5 dih dh_vb dh_pb c cg cB' cg .zero
+        | 3 => mulAJ1At3 dih dh_vb dh_pb c cg cB' cg .zero
+        | 4 => mulAJ1At4 dih dh_vb dh_pb c cg cB' cg .zero
+        | _ => mulAJ1At5 dih dh_vb dh_pb c cg cB' cg .zero
     some (aAdd acc wJet)
   let sDg := aMulK sD g12
   let acc0 : AJ := ⟨siAddK sDg.v (siMul56K a8Mm1 gQ), sDg.g, sDg.h⟩
@@ -1007,8 +1007,8 @@ noncomputable def evalRestGamma4AJ (cfg : RestFormulaCfg) (sig : Nat) (sq : List
   let a6 : AJ :=
     if !cfg.hasBump then a5
     else
-      let d0 := siSubK (siMul56K y0 aCHalf) aC63_50
-      let d3 := siSubK (siMul56K y3 aCHalf) aC63_50
+      let d0 := siSubK (siMul56K y0 aCHalf) aC63At50
+      let d3 := siSubK (siMul56K y3 aCHalf) aC63At50
       let bv := siMul56K (siSubK (siMul56K d3 d3) (siMul56K d0 d0)) aCBump
       let bg0 := siNegK (siMul56K d0 aCBump)
       let bg3 := siMul56K d3 aCBump
@@ -1077,12 +1077,12 @@ noncomputable def evalRestDerivBallAJ (axis : Fin 6) (cfg : RestFormulaCfg) (cBa
   let bv := siMul56K (siSubK ya aCTwo) c2b
   let bVB := siMul56K (siSubK Ya aCTwo) c2b
   let pen := match axis.val with
-    | 0 => mulAJ1_0 sD sD_vb sD_pb bv c2b bVB c2b .zero
+    | 0 => mulAJ1At0 sD sD_vb sD_pb bv c2b bVB c2b .zero
     | 1 => mulAJ1_1 sD sD_vb sD_pb bv c2b bVB c2b .zero
     | 2 => mulAJ1_2 sD sD_vb sD_pb bv c2b bVB c2b .zero
-    | 3 => mulAJ1_3 sD sD_vb sD_pb bv c2b bVB c2b .zero
-    | 4 => mulAJ1_4 sD sD_vb sD_pb bv c2b bVB c2b .zero
-    | _ => mulAJ1_5 sD sD_vb sD_pb bv c2b bVB c2b .zero
+    | 3 => mulAJ1At3 sD sD_vb sD_pb bv c2b bVB c2b .zero
+    | 4 => mulAJ1At4 sD sD_vb sD_pb bv c2b bVB c2b .zero
+    | _ => mulAJ1At5 sD sD_vb sD_pb bv c2b bVB c2b .zero
   some (aSub drv pen)
 
 /-! ## 7. Spec Descriptor & Drop-In `checkRestTreeAnalytic56` -/

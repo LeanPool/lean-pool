@@ -21,11 +21,11 @@ open Kepler.Graphs.StaticCert
 def triArchDepth : Nat := 1
 
 /-- Branch of the indexed catalogue of tame graph face lists for upstream entry `sub_000`. -/
-noncomputable def sub_000 : ArchTree :=
+noncomputable def sub000 : ArchTree :=
   (.node (.leaf [[0, 1, 2], [0, 2, 3], [3, 2, 4], [4, 2, 1], [4, 1, 5], [5, 1, 6], [6, 1, 0], [6, 0, 7], [7, 0, 8], [8, 0, 3], [8, 3, 9], [9, 3, 4], [9, 4, 10], [10, 4, 5], [10, 5, 11], [11, 5, 6], [11, 6, 7], [11, 7, 12], [10, 11, 12], [12, 7, 8], [12, 8, 9], [9, 10, 12]]) .empty)
 
 /-- Branch of the indexed catalogue of tame graph face lists for upstream entry `triArchTree`. -/
 noncomputable def triArchTree : ArchTree :=
-  sub_000
+  sub000
 
 end Kepler.Graphs.StaticCert.TriArchTree

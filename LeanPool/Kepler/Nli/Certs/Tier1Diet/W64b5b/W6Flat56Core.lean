@@ -88,21 +88,21 @@ noncomputable def siHalf56W6 : SI := .pos halfNat56 halfNat56
 /-- Fixed-point interval enclosing one quarter. -/
 noncomputable def siQtr56W6 : SI := .pos qtrNat56 qtrNat56
 /-- Fixed-scale interval enclosing the square root of two. -/
-noncomputable def siSqrt2_56 : SI := .pos 101904826760412361 101904826760412362
+noncomputable def siSqrt2At56 : SI := .pos 101904826760412361 101904826760412362
 /-- Fixed-scale interval enclosing half the square root of two. -/
-noncomputable def siSqrt2Half_56 : SI := .pos 50952413380206180 50952413380206181
+noncomputable def siSqrt2Half56 : SI := .pos 50952413380206180 50952413380206181
 /-- Fixed-scale enclosure of twice the Flyspeck constant m₁ divided by pi. -/
-noncomputable def siTwoMm1Pi_56 : SI := .pos 46427476588681842 46427479377310732
+noncomputable def siTwoMm1Pi56 : SI := .pos 46427476588681842 46427479377310732
 /-- Fixed-scale enclosure of the slope of the affine dihedral weight. -/
-noncomputable def siGchi1_56 : SI := .pos 8968053024488273 8968054909071502
+noncomputable def siGchi1At56 : SI := .pos 8968053024488273 8968054909071502
 /-- Fixed-scale enclosure of one twelfth. -/
-noncomputable def siOne12_56 : SI := .pos 6004799503160661 6004799503160662
+noncomputable def siOne12At56 : SI := .pos 6004799503160661 6004799503160662
 /-- Fixed-scale enclosure of one divided by 125. -/
-noncomputable def siOne125_56 : SI := .pos 576460752303423 576460752303424
+noncomputable def siOne125At56 : SI := .pos 576460752303423 576460752303424
 /-- Fixed-scale enclosure of two divided by 125. -/
-noncomputable def siTwo125_56 : SI := .pos 1152921504606846 1152921504606847
+noncomputable def siTwo125At56 : SI := .pos 1152921504606846 1152921504606847
 /-- Fixed-scale enclosure of the standard edge cutoff 2.52. -/
-noncomputable def si252_56 : SI := .pos 181585136975578398 181585136975578399
+noncomputable def si252At56 : SI := .pos 181585136975578398 181585136975578399
 
 /-- Cover tree syntax shared by W6 (`wt0`/`wt1`) and Cell3 (`wt0sqrt8`/`wt2A`). -/
 inductive MatanTree where
@@ -705,9 +705,9 @@ structure W3JVBPB where
 noncomputable def evalWtSolW3J (w : SBoxW) (ya yb xa xb xc d : W3J) : Option W3J :=
   let sumY := w3jAdd ya yb
   let halfSumY := w3jMulK sumY siHalf56W6
-  let s2Plus := w3jAddConst halfSumY siSqrt2_56
+  let s2Plus := w3jAddConst halfSumY siSqrt2At56
   let term1 := w3jMul w (w3jMul w ya yb) s2Plus
-  let term2 := w3jMulK (w3jSub (w3jAdd xa xb) xc) siSqrt2Half_56
+  let term2 := w3jMulK (w3jSub (w3jAdd xa xb) xc) siSqrt2Half56
   let A := w3jAdd term1 term2
   Option.casesOn (w3jInvPos w A) none fun invA =>
     let t := w3jMul w d (w3jMulK (w3jSqr w invA) siQtr56W6)
@@ -731,15 +731,15 @@ noncomputable def evalWtW3JBody (m4 sub008 : Bool) (w : SBoxW)
   Option.casesOn (evalWtDihW3J w y4 x4 x5 x6 d4x) none fun d4 =>
   Option.casesOn (evalWtDihW3J w y5 x5 x6 x4 d4x) none fun d5 =>
   Option.casesOn (evalWtDihW3J w y6 x6 x4 x5 d4x) none fun d6 =>
-    let acc0 := w3jConstSub siOne12_56
-      (w3jMulK (w3jAdd (w3jAdd s1 s2) s3) siTwoMm1Pi_56)
-    let w5 := w3jMul w (w3jConstSub si252_56 y5) d5
-    let w6 := w3jMul w (w3jConstSub si252_56 y6) d6
+    let acc0 := w3jConstSub siOne12At56
+      (w3jMulK (w3jAdd (w3jAdd s1 s2) s3) siTwoMm1Pi56)
+    let w5 := w3jMul w (w3jConstSub si252At56 y5) d5
+    let w6 := w3jMul w (w3jConstSub si252At56 y6) d6
     let wSum :=
       Bool.casesOn m4 (w3jAdd w5 w6)
-        (w3jAdd (w3jAdd w5 w6) (w3jMul w (w3jConstSub si252_56 y4) d4))
-    let acc1 := w3jAdd acc0 (w3jMulK wSum siGchi1_56)
-    let acc2 := Bool.casesOn sub008 acc1 (w3jSub acc1 (w3jMulK d4 siOne125_56))
+        (w3jAdd (w3jAdd w5 w6) (w3jMul w (w3jConstSub si252At56 y4) d4))
+    let acc1 := w3jAdd acc0 (w3jMulK wSum siGchi1At56)
+    let acc2 := Bool.casesOn sub008 acc1 (w3jSub acc1 (w3jMulK d4 siOne125At56))
     some acc2
 
 /-- Direct 3D `W3J` evaluator for `wtTargetFun m4 sub008` on `sb = mkSBox56 (cbox3dOf6 cur)`. -/
@@ -837,13 +837,13 @@ noncomputable def evalWt2AW3JBody (m4 m5 sub016 : Bool) (w : SBoxW)
   Option.casesOn (evalWtDihW3J w y6 x6 x4 x5 d4x) none fun d6 =>
   Option.casesOn (Bool.casesOn m5 (some (w3jConst .zero)) (evalWtDihW3J w y5 x5 x6 x4 d4x)) none fun d5 =>
   Option.casesOn (Bool.casesOn (m4 || sub016) (some (w3jConst .zero)) (evalWtDihW3J w y4 x4 x5 x6 d4x)) none fun d4 =>
-    let acc0 := w3jConstSub siOne12_56
-      (w3jMulK (w3jAdd (w3jAdd s1 s2) s3) siTwoMm1Pi_56)
-    let w6 := w3jMul w (w3jConstSub si252_56 y6) d6
-    let w5 := Bool.casesOn m5 w6 (w3jAdd w6 (w3jMul w (w3jConstSub si252_56 y5) d5))
-    let wSum := Bool.casesOn m4 w5 (w3jAdd w5 (w3jMul w (w3jConstSub si252_56 y4) d4))
-    let acc1 := w3jAdd acc0 (w3jMulK wSum siGchi1_56)
-    let acc2 := Bool.casesOn sub016 acc1 (w3jSub acc1 (w3jMulK d4 siTwo125_56))
+    let acc0 := w3jConstSub siOne12At56
+      (w3jMulK (w3jAdd (w3jAdd s1 s2) s3) siTwoMm1Pi56)
+    let w6 := w3jMul w (w3jConstSub si252At56 y6) d6
+    let w5 := Bool.casesOn m5 w6 (w3jAdd w6 (w3jMul w (w3jConstSub si252At56 y5) d5))
+    let wSum := Bool.casesOn m4 w5 (w3jAdd w5 (w3jMul w (w3jConstSub si252At56 y4) d4))
+    let acc1 := w3jAdd acc0 (w3jMulK wSum siGchi1At56)
+    let acc2 := Bool.casesOn sub016 acc1 (w3jSub acc1 (w3jMulK d4 siTwo125At56))
     some acc2
 
 /-- Direct 3D `W3J` evaluator for `wt2ATargetFun m4 m5 sub016` on `sb = mkSBox56 (cbox3dOf6 cur)`. -/

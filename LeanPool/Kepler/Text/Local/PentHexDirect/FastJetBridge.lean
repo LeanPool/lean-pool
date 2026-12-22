@@ -969,11 +969,11 @@ theorem fj_a_false_of_sub {root cur : CBox6} (i : Fin 6)
 
 theorem fj_dih_sol_eq {x : Fin 6 → ℝ}
     (hpos : ∀ i : Fin 6, 0 < x i) (hDel : 0 < AnalyticTetra56Sound.tDeltaY x) :
-    let d0 := Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_0Y x) * (x 0 * (Real.sqrt
+    let d0 := Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At0Y x) * (x 0 * (Real.sqrt
       (AnalyticTetra56Sound.tDeltaY x) * 2))⁻¹)
-    let d1 := Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_1Y x) * (x 1 * (Real.sqrt
+    let d1 := Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At1Y x) * (x 1 * (Real.sqrt
       (AnalyticTetra56Sound.tDeltaY x) * 2))⁻¹)
-    let d2 := Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_2Y x) * (x 2 * (Real.sqrt
+    let d2 := Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At2Y x) * (x 2 * (Real.sqrt
       (AnalyticTetra56Sound.tDeltaY x) * 2))⁻¹)
     d0 = dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) ∧
     d1 = dihY (x 1) (x 2) (x 0) (x 4) (x 5) (x 3) ∧
@@ -985,7 +985,7 @@ theorem fj_dih_sol_eq {x : Fin 6 → ℝ}
         Real.sqrt (4 * (x 0 * x 0) * deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) := by
       rw [fj_sqrt_4_mul_sq (hpos 0)]; ring
     simp only [AnalyticTetra56Sound.tDeltaY, AnalyticTetra56Sound.tDeltaX,
-      AnalyticTetra56Sound.tD4_0Y,
+      AnalyticTetra56Sound.tD4At0Y,
       AnalyticTetra56Sound.tDeltaX4, deltaY, deltaX, deltaX4] at hsq ⊢
     rw [hsq]
   · have hsym : deltaX (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x 3) =
@@ -995,7 +995,7 @@ theorem fj_dih_sol_eq {x : Fin 6 → ℝ}
         Real.sqrt (4 * (x 1 * x 1) * deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) := by
       rw [fj_sqrt_4_mul_sq (hpos 1)]; ring
     simp only [AnalyticTetra56Sound.tDeltaY, AnalyticTetra56Sound.tDeltaX,
-      AnalyticTetra56Sound.tD4_1Y,
+      AnalyticTetra56Sound.tD4At1Y,
       AnalyticTetra56Sound.tDeltaX4, deltaY, deltaX, deltaX4] at hsq ⊢
     rw [hsq]
   · have hsym : deltaX (x 2 * x 2) (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) (x 3 * x 3) (x 4 * x 4) =
@@ -1005,7 +1005,7 @@ theorem fj_dih_sol_eq {x : Fin 6 → ℝ}
         Real.sqrt (4 * (x 2 * x 2) * deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)) := by
       rw [fj_sqrt_4_mul_sq (hpos 2)]; ring
     simp only [AnalyticTetra56Sound.tDeltaY, AnalyticTetra56Sound.tDeltaX,
-      AnalyticTetra56Sound.tD4_2Y,
+      AnalyticTetra56Sound.tD4At2Y,
       AnalyticTetra56Sound.tDeltaX4, deltaY, deltaX, deltaX4] at hsq ⊢
     rw [hsq]
 

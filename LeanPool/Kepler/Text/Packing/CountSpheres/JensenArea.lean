@@ -42,10 +42,10 @@ noncomputable def regularSphericalPolygonAreaP22 (th : ℝ) (k : ℕ) : ℝ :=
   2 * Real.pi - 2 * k * asn (th * Real.sin (Real.pi / k))
 
 /-- HOL `weakly_saturated V r c`. -/
-def weaklySaturatedP22 (V : Set V3) (r c : ℝ) : Prop := weakly_saturated V r c
+def weaklySaturatedP22 (V : Set V3) (r c : ℝ) : Prop := weaklySaturated V r c
 
 /-- HOL `6096597438 b` + `6096597438 a` (`UKBRPFE`). -/
-def UKBRPFE_bank : Prop :=
+def UKBRPFEBank : Prop :=
   (∀ x1 x2 x3 x4 x5 x6 : ℝ, 3 ≤ x1 → x1 ≤ 64 → 1 ≤ x2 → x2 ≤ 1 → 1 ≤ x3 → x3 ≤ 1 →
     1 ≤ x4 → x4 ≤ 1 → 1 ≤ x5 → x5 ≤ 1 → 1 ≤ x6 → x6 ≤ 1 →
     2 * Real.pi - 2 * asn797k x1 x2 x3 x4 x5 x6 >
@@ -53,7 +53,7 @@ def UKBRPFE_bank : Prop :=
   (∀ h : ℝ, 1 ≤ h → h ≤ 1 → 0.591 - 0.0331 * 64 + 0.506 * lfun 1 + 1 < 0)
 
 /-- HOL `8055810915` (`WAZLDCD`). -/
-def WAZLDCD_bank : Prop :=
+def WAZLDCDBank : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ,
     4 ≤ x1 → x1 ≤ (2.52 : ℝ) ^ 2 → 4 ≤ x2 → x2 ≤ 4 →
     (2 * h0) ^ 2 ≤ x3 → x3 ≤ (2 * h0) ^ 2 →
@@ -62,7 +62,7 @@ def WAZLDCD_bank : Prop :=
       arclength22 (Real.sqrt x1) (Real.sqrt x2) (Real.sqrt x3)
 
 /-- HOL `1965189142 a` + `1965189142 34` (`BIEFJHU`). -/
-def BIEFJHU_bank : Prop :=
+def BIEFJHUBank : Prop :=
   (∀ x1 x2 x3 x4 x5 x6 : ℝ, 1 ≤ x1 → x1 ≤ 1.26 → 3 ≤ x2 → x2 ≤ 34 →
     1 ≤ x3 → x3 ≤ 1 → 1 ≤ x4 → x4 ≤ 1 → 1 ≤ x5 → x5 ≤ 1 → 1 ≤ x6 → x6 ≤ 1 →
     2 * Real.pi - 2 * asnFnhk x1 x2 x3 x4 x5 x6 >
@@ -72,7 +72,7 @@ def BIEFJHU_bank : Prop :=
     0.591 - 0.0331 * 34 + 0.506 * lfunY1 x1 x2 x3 x4 x5 x6 < 0)
 
 /-- HOL `pack_ineq_def_a` (YSSKQOY.hl:30-31). -/
-def packIneqDefAP22 : Prop := UKBRPFE_bank ∧ WAZLDCD_bank ∧ BIEFJHU_bank
+def packIneqDefAP22 : Prop := UKBRPFEBank ∧ WAZLDCDBank ∧ BIEFJHUBank
 
 /-! ## Elementary annulus, `lmfun`, and `setSum` helpers -/
 

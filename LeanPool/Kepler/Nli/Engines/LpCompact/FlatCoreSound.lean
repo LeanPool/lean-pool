@@ -422,7 +422,7 @@ theorem pCheckQuadCert56_pos {b : CBox6} {root : FlatJet6} {ff : (Fin 6 → ℝ)
         linarith
       · rename_i hbr
         have hc1 := f56_div_le_fCeilDiv (Gi * box.getW i) pS56 f56_pS_pos_I
-        have hf1 := f56_ediv_le (diI * box.getW i * box.getW i) cholTwoPS2_56 f56_cholTwoPS2_pos_I
+        have hf1 := f56_ediv_le (diI * box.getW i * box.getW i) cholTwoPS2At56 f56_cholTwoPS2_pos_I
         push_cast at hc1 hf1; rw [f56_cholTwoPS2_R] at hf1
         set wR : ℝ := (box.getW i : ℝ) / (pS56 : ℝ)
         have hphi_w : -((Gi : ℝ) / (pS56 : ℝ)) * wR + (1 / 2 : ℝ) * ((diI : ℝ) / (pS56 : ℝ)) * wR ^
@@ -526,7 +526,7 @@ private theorem f56_chol_stepA (box : FlatBox56) (root : FlatJet6)
   · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
     have hwi_pos_I := hactW i hi
     obtain ⟨hglo, hghi⟩ := hg_mem i hi
-    have hrg_bd : |g i - (cholG0_56 root i : ℝ) / (pS56 : ℝ)| ≤ (cholRg_56 root i : ℝ) / (pS56 : ℝ)
+    have hrg_bd : |g i - (cholG0At56 root i : ℝ) / (pS56 : ℝ)| ≤ (cholRg56 root i : ℝ) / (pS56 : ℝ)
       :=
       f56_abs_mid_bound hglo hghi
     set p : Fin 6 → Bool := fun k => decide (k.val ≤ i.val) && box.getA k
@@ -572,28 +572,28 @@ private theorem f56_chol_stepA (box : FlatBox56) (root : FlatJet6)
         have hrw : ((L i k : ℝ) * (y k : ℝ) / (cholSL56 : ℝ)) / (pS56 : ℝ) =
             ((L i k : ℝ) / (cholSL56 : ℝ)) * ((y k : ℝ) / (pS56 : ℝ)) := by ring
         linarith
-    set gres := max 0 (max (cholG0_56 root i - sumLo) (sumHi - cholG0_56 root i))
-    have hgres_bd := f56_abs_mid_bound0 (lo := sumLo) (hi := sumHi) (m := cholG0_56 root i) hLy_lo
+    set gres := max 0 (max (cholG0At56 root i - sumLo) (sumHi - cholG0At56 root i))
+    have hgres_bd := f56_abs_mid_bound0 (lo := sumLo) (hi := sumHi) (m := cholG0At56 root i) hLy_lo
       hLy_hi
-    have htot_diff : |g i - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k| ≤ ((gres + cholRg_56
+    have htot_diff : |g i - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k| ≤ ((gres + cholRg56
       root i : Int) : ℝ) / (pS56 : ℝ) := by
-      have htri := abs_add_le (g i - (cholG0_56 root i : ℝ) / (pS56 : ℝ))
-        ((cholG0_56 root i : ℝ) / (pS56 : ℝ) - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k)
-      have heq : (g i - (cholG0_56 root i : ℝ) / (pS56 : ℝ)) +
-          ((cholG0_56 root i : ℝ) / (pS56 : ℝ) - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k)
+      have htri := abs_add_le (g i - (cholG0At56 root i : ℝ) / (pS56 : ℝ))
+        ((cholG0At56 root i : ℝ) / (pS56 : ℝ) - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k)
+      have heq : (g i - (cholG0At56 root i : ℝ) / (pS56 : ℝ)) +
+          ((cholG0At56 root i : ℝ) / (pS56 : ℝ) - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k)
             =
           g i - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k := by ring
       rw [heq] at htri; rw [Int.cast_add, add_div]; linarith
-    have hc := f56_div_le_fCeilDiv ((gres + cholRg_56 root i) * box.getW i) pS56 f56_pS_pos_I
+    have hc := f56_div_le_fCeilDiv ((gres + cholRg56 root i) * box.getW i) pS56 f56_pS_pos_I
     push_cast at hc
     have hd := div_le_div_of_nonneg_right hc (le_of_lt hpS)
     have hprod : |δ i * (g i - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k)| ≤
-        ((fCeilDiv ((gres + cholRg_56 root i) * box.getW i) pS56 : Int) : ℝ) / (pS56 : ℝ) := by
+        ((fCeilDiv ((gres + cholRg56 root i) * box.getW i) pS56 : Int) : ℝ) / (pS56 : ℝ) := by
       rw [abs_mul]
       have h1 := mul_le_mul (hδ_bd i) htot_diff (abs_nonneg _) (by positivity)
-      have hrw : ((box.getW i : ℝ) / (pS56 : ℝ)) * (((gres + cholRg_56 root i : Int) : ℝ) / (pS56 :
+      have hrw : ((box.getW i : ℝ) / (pS56 : ℝ)) * (((gres + cholRg56 root i : Int) : ℝ) / (pS56 :
         ℝ)) =
-          (((gres : ℝ) + (cholRg_56 root i : ℝ)) * (box.getW i : ℝ) / (pS56 : ℝ)) / (pS56 : ℝ) := by
+          (((gres : ℝ) + (cholRg56 root i : ℝ)) * (box.getW i : ℝ) / (pS56 : ℝ)) / (pS56 : ℝ) := by
         rw [Int.cast_add]; ring
       linarith
     have hneg := (abs_le.mp hprod).1
@@ -608,12 +608,12 @@ private def flatCholEntryResidual (box : FlatBox56) (root : FlatJet6)
     if k.val ≤ kmax && box.getA k then a + pFloorDiv (L i k * L j k * D k) pS56 else a) 0
   let sHi := (List.finRange 6).foldl (fun a k =>
     if k.val ≤ kmax && box.getA k then a + fCeilDiv (L i k * L j k * D k) pS56 else a) 0
-  let aij := cholHMid_56 root i j
+  let aij := cholHMid56 root i j
   max 0 (max (aij - sLo) (sHi - aij))
 
 private noncomputable def flatCholEntryRadius (box : FlatBox56) (root : FlatJet6)
     (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i j : Fin 6) : ℝ :=
-  (cholHRad_56 root i j : ℝ) / (pS56 : ℝ) +
+  (cholHRad56 root i j : ℝ) / (pS56 : ℝ) +
     (flatCholEntryResidual box root L D i j : ℝ) / (pS56 : ℝ)
 
 private theorem f56_chol_coordLower (box : FlatBox56) (root : FlatJet6)
@@ -665,10 +665,10 @@ private theorem f56_chol_coordLower (box : FlatBox56) (root : FlatJet6)
         linarith
     set mOff := (List.finRange 6).foldl (fun acc j =>
       if j == i || !box.getA j then acc else acc + fCeilDiv (rM i j * box.getW j) (box.getW i)) 0
-    have hoff_rad_eq : cholOffRad_56 box root i = ∑ j : Fin 6,
-        if j = i then (0 : Int) else if box.getA j then fCeilDiv (cholHRad_56 root i j * box.getW
+    have hoff_rad_eq : cholOffRad56 box root i = ∑ j : Fin 6,
+        if j = i then (0 : Int) else if box.getA j then fCeilDiv (cholHRad56 root i j * box.getW
           j) (box.getW i) else 0 := by
-      rw [← f56_foldl_int_add_eq_sum]; unfold cholOffRad_56; congr 1; funext a j
+      rw [← f56_foldl_int_add_eq_sum]; unfold cholOffRad56; congr 1; funext a j
       by_cases hji : j = i
       · simp [hji]
       · cases hj : box.getA j <;> simp [hji]
@@ -681,7 +681,7 @@ private theorem f56_chol_coordLower (box : FlatBox56) (root : FlatJet6)
       · cases hj : box.getA j <;> simp [hji]
     have hR_sum_le : (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R_tot i j *
       ((box.getW j : ℝ) / (box.getW i : ℝ)) else 0) ≤
-        ((cholOffRad_56 box root i : ℝ) + (mOff : ℝ)) / (pS56 : ℝ) := by
+        ((cholOffRad56 box root i : ℝ) + (mOff : ℝ)) / (pS56 : ℝ) := by
       rw [add_div, hoff_rad_eq, hmOff_eq, Int.cast_sum, Int.cast_sum, Finset.sum_div,
         Finset.sum_div, ← Finset.sum_add_distrib]
       refine Finset.sum_le_sum fun j _ => ?_
@@ -690,45 +690,45 @@ private theorem f56_chol_coordLower (box : FlatBox56) (root : FlatJet6)
       · cases hj : box.getA j
         · simp [hji]
         · simp only [hji, ↓reduceIte, R_tot, flatCholEntryRadius]
-          have hc1 := f56_div_le_fCeilDiv (cholHRad_56 root i j * box.getW j) (box.getW i)
+          have hc1 := f56_div_le_fCeilDiv (cholHRad56 root i j * box.getW j) (box.getW i)
             hwi_pos_I
           have hc2 := f56_div_le_fCeilDiv (rM i j * box.getW j) (box.getW i) hwi_pos_I
           push_cast at hc1 hc2
           have hd1 := div_le_div_of_nonneg_right hc1 (le_of_lt hpS)
           have hd2 := div_le_div_of_nonneg_right hc2 (le_of_lt hpS)
-          have hrw1 : ((cholHRad_56 root i j : ℝ) * (box.getW j : ℝ) / (box.getW i : ℝ)) / (pS56 :
+          have hrw1 : ((cholHRad56 root i j : ℝ) * (box.getW j : ℝ) / (box.getW i : ℝ)) / (pS56 :
             ℝ) =
-              ((cholHRad_56 root i j : ℝ) / (pS56 : ℝ)) * ((box.getW j : ℝ) / (box.getW i : ℝ)) :=
+              ((cholHRad56 root i j : ℝ) / (pS56 : ℝ)) * ((box.getW j : ℝ) / (box.getW i : ℝ)) :=
                 by ring
           have hrw2 : ((rM i j : ℝ) * (box.getW j : ℝ) / (box.getW i : ℝ)) / (pS56 : ℝ) =
               ((rM i j : ℝ) / (pS56 : ℝ)) * ((box.getW j : ℝ) / (box.getW i : ℝ)) := by ring
           linarith
     set defI := cholDeficitCoord56 box root lam1024 L D i
-    have hdeq : defI = max 0 (mHiDiag + mOff - cholA_56 box root lam1024 i i) := by
+    have hdeq : defI = max 0 (mHiDiag + mOff - cholA56 box root lam1024 i i) := by
       dsimp only [defI, cholDeficitCoord56]; simp only [hi, Bool.not_true, Bool.false_eq_true,
         ↓reduceIte]; rfl
-    have hdef_ge : (mHiDiag : ℝ) + (mOff : ℝ) - (cholA_56 box root lam1024 i i : ℝ) ≤ (defI : ℝ)
+    have hdef_ge : (mHiDiag : ℝ) + (mOff : ℝ) - (cholA56 box root lam1024 i i : ℝ) ≤ (defI : ℝ)
       := by
       rw [hdeq]; exact_mod_cast le_max_right (0 : Int) _
     have hdef_nn : (0 : ℝ) ≤ (defI : ℝ) := by rw [hdeq]; exact_mod_cast le_max_left (0 : Int) _
-    have hAii : cholA_56 box root lam1024 i i = (root.getE i i).lo - cholOffRad_56 box root i +
+    have hAii : cholA56 box root lam1024 i i = (root.getE i i).lo - cholOffRad56 box root i +
       (lam1024 i : Int) * cholLamScale56 := by
-      unfold cholA_56; simp [hi]
-    have hAiiR : (cholA_56 box root lam1024 i i : ℝ) =
-        ((root.getE i i).lo : ℝ) - (cholOffRad_56 box root i : ℝ) + (lam1024 i : ℝ) *
+      unfold cholA56; simp [hi]
+    have hAiiR : (cholA56 box root lam1024 i i : ℝ) =
+        ((root.getE i i).lo : ℝ) - (cholOffRad56 box root i : ℝ) + (lam1024 i : ℝ) *
           (cholLamScale56 : ℝ) := by
       rw [hAii]; push_cast; ring
     have hcoeff_ge : -((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56 : ℝ)) ≤
         (H i i - cholMR56 box L D i i) -
         (∑ j : Fin 6, if j = i then (0 : ℝ) else if box.getA j then R_tot i j * ((box.getW j : ℝ)
           / (box.getW i : ℝ)) else 0) := by
-      have hlin_num : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad_56 box root i : ℝ) - ((root.getE i
+      have hlin_num : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad56 box root i : ℝ) - ((root.getE i
         i).lo : ℝ)) ≤
           (((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) := by push_cast; linarith
       have hd := div_le_div_of_nonneg_right hlin_num (le_of_lt hpS)
-      have hsp : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad_56 box root i : ℝ) - ((root.getE i
+      have hsp : ((mHiDiag : ℝ) + (mOff : ℝ) + (cholOffRad56 box root i : ℝ) - ((root.getE i
         i).lo : ℝ)) / (pS56 : ℝ) =
-          (mHiDiag : ℝ) / (pS56 : ℝ) + ((cholOffRad_56 box root i : ℝ) + (mOff : ℝ)) / (pS56 : ℝ)
+          (mHiDiag : ℝ) / (pS56 : ℝ) + ((cholOffRad56 box root i : ℝ) + (mOff : ℝ)) / (pS56 : ℝ)
             - ((root.getE i i).lo : ℝ) / (pS56 : ℝ) := by ring
       linarith
     have hlam_nn : (0 : ℝ) ≤ (((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) := by
@@ -741,7 +741,7 @@ private theorem f56_chol_coordLower (box : FlatBox56) (root : FlatJet6)
       have h1 : |δ i| ^ 2 ≤ ((box.getW i : ℝ) / (pS56 : ℝ)) ^ 2 := by nlinarith [abs_nonneg (δ i)]
       rwa [sq_abs] at h1
     have hc := f56_div_le_fCeilDiv (((lam1024 i : Int) * cholLamScale56 + defI) * box.getW i *
-      box.getW i) cholTwoPS2_56 f56_cholTwoPS2_pos_I
+      box.getW i) cholTwoPS2At56 f56_cholTwoPS2_pos_I
     push_cast at hc; rw [f56_cholTwoPS2_R] at hc
     have hd := div_le_div_of_nonneg_right hc (le_of_lt hpS)
     have hrw : (1 / 2 : ℝ) * ((((lam1024 i : Int) * cholLamScale56 + defI : Int) : ℝ) / (pS56 :
@@ -808,21 +808,21 @@ private theorem f56_chol_stepB (box : FlatBox56) (root : FlatJet6)
         if k.val ≤ min i.val j.val && box.getA k then a + fCeilDiv (L i k * L j k * D k) pS56 else
           a) 0 := by
       congr 1; funext a k; rw [hmin, Int.mul_comm (L j k) (L i k)]
-    have hmid : cholHMid_56 root j i = cholHMid_56 root i j := by unfold cholHMid_56; rw
+    have hmid : cholHMid56 root j i = cholHMid56 root i j := by unfold cholHMid56; rw
       [flatJet_getE_comm]
     rw [hm1, hm2, hmid]
   set R_tot := flatCholEntryRadius box root L D
   have hR_sym : ∀ i j, R_tot j i = R_tot i j := fun i j => by
-    have hrad : cholHRad_56 root j i = cholHRad_56 root i j := by unfold cholHRad_56; rw
+    have hrad : cholHRad56 root j i = cholHRad56 root i j := by unfold cholHRad56; rw
       [flatJet_getE_comm]
-    change (cholHRad_56 root j i : ℝ) / (pS56 : ℝ) + (rM j i : ℝ) / (pS56 : ℝ) =
-      (cholHRad_56 root i j : ℝ) / (pS56 : ℝ) + (rM i j : ℝ) / (pS56 : ℝ)
+    change (cholHRad56 root j i : ℝ) / (pS56 : ℝ) + (rM j i : ℝ) / (pS56 : ℝ) =
+      (cholHRad56 root i j : ℝ) / (pS56 : ℝ) + (rM i j : ℝ) / (pS56 : ℝ)
     rw [hrad, hrM_sym]
   have hE_bd : ∀ i j, i ≠ j → box.getA i = true → box.getA j = true → |H i j - cholMR56 box L D i j|
     ≤ R_tot i j := by
     intro i j _ hi hj
     obtain ⟨helo, hehi⟩ := hH_mem i j hi hj
-    have hrad : |H i j - (cholHMid_56 root i j : ℝ) / (pS56 : ℝ)| ≤ (cholHRad_56 root i j : ℝ) /
+    have hrad : |H i j - (cholHMid56 root i j : ℝ) / (pS56 : ℝ)| ≤ (cholHRad56 root i j : ℝ) /
       (pS56 : ℝ) :=
       f56_abs_mid_bound helo hehi
     set p : Fin 6 → Bool := fun k => decide (k.val ≤ min i.val j.val) && box.getA k
@@ -889,13 +889,13 @@ private theorem f56_chol_stepB (box : FlatBox56) (root : FlatJet6)
           rw [← f56_cholSL_sq]; ring
         linarith
     have hrM_bd :
-        |(cholHMid_56 root i j : ℝ) / (pS56 : ℝ) - cholMR56 box L D i j| ≤
+        |(cholHMid56 root i j : ℝ) / (pS56 : ℝ) - cholMR56 box L D i j| ≤
           (flatCholEntryResidual box root L D i j : ℝ) / (pS56 : ℝ) :=
       f56_abs_mid_bound0 hM_lo hM_hi
-    have htri := abs_add_le (H i j - (cholHMid_56 root i j : ℝ) / (pS56 : ℝ))
-      ((cholHMid_56 root i j : ℝ) / (pS56 : ℝ) - cholMR56 box L D i j)
-    have heq : (H i j - (cholHMid_56 root i j : ℝ) / (pS56 : ℝ)) +
-        ((cholHMid_56 root i j : ℝ) / (pS56 : ℝ) - cholMR56 box L D i j) = H i j - cholMR56 box L D
+    have htri := abs_add_le (H i j - (cholHMid56 root i j : ℝ) / (pS56 : ℝ))
+      ((cholHMid56 root i j : ℝ) / (pS56 : ℝ) - cholMR56 box L D i j)
+    have heq : (H i j - (cholHMid56 root i j : ℝ) / (pS56 : ℝ)) +
+        ((cholHMid56 root i j : ℝ) / (pS56 : ℝ) - cholMR56 box L D i j) = H i j - cholMR56 box L D
           i j := by ring
     rw [heq] at htri; dsimp only [R_tot, flatCholEntryRadius]; linarith
   have hoff := f56_offdiag_sym_lb box δ (fun i j => H i j - cholMR56 box L D i j) R_tot hactW hδ0

@@ -22,7 +22,7 @@ open Kepler.Nli.Tier1Diet.W64b5b.W5bAnalytic
 
 
 /-- Analytic expressions evaluated at the leaves of this score-inequality certificate. -/
-abbrev dags_W5b_6723997360_scout3d : List W5bSpec :=
+abbrev dagsW5b6723997360Scout3d : List W5bSpec :=
   [W5bSpec.scoutTaum ⟨(81 : Int), 19⟩ ⟨(501 : Int), 1999⟩]
 private noncomputable def W5b_6723997360_scout3d_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
@@ -69,7 +69,7 @@ private noncomputable def W5b_6723997360_scout3d_t0 : SimTreeL2Plus :=
     39999999999⟩, ⟨(2012461179749 : Int), 999999999999⟩, ⟨(8049844719 : Int), 3999999999⟩,
     ⟨(2012461179749 : Int), 999999999999⟩, ⟨(8049844719 : Int), 3999999999⟩])))
 
-private theorem W5b_6723997360_scout3d_h0 : checkSimTreeW5b dags_W5b_6723997360_scout3d none [] W5b_6723997360_scout3d_x0 W5b_6723997360_scout3d_t0 = true := by decide +kernel
+private theorem W5b_6723997360_scout3d_h0 : checkSimTreeW5b dagsW5b6723997360Scout3d none [] W5b_6723997360_scout3d_x0 W5b_6723997360_scout3d_t0 = true := by decide +kernel
 
 private noncomputable def W5b_6723997360_scout3d_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
@@ -96,14 +96,14 @@ private noncomputable def W5b_6723997360_scout3d_t1 : SimTreeL2Plus :=
     ⟨(2012461179749 : Int), 999999999999⟩, ⟨(8049844719 : Int), 3999999999⟩, ⟨(2012461179749 : Int),
     999999999999⟩, ⟨(8049844719 : Int), 3999999999⟩]))
 
-private theorem W5b_6723997360_scout3d_h1 : checkSimTreeW5b dags_W5b_6723997360_scout3d none [] W5b_6723997360_scout3d_x1 W5b_6723997360_scout3d_t1 = true := by decide +kernel
+private theorem W5b_6723997360_scout3d_h1 : checkSimTreeW5b dagsW5b6723997360Scout3d none [] W5b_6723997360_scout3d_x1 W5b_6723997360_scout3d_t1 = true := by decide +kernel
 
 private noncomputable def W5b_6723997360_scout3d_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
 private noncomputable def W5b_6723997360_scout3d_t2 : SimTreeL2Plus :=
   .bisect 1 ⟨(56 : Int), 24⟩ W5b_6723997360_scout3d_t0 W5b_6723997360_scout3d_t1
 
-private theorem W5b_6723997360_scout3d_h2 : checkSimTreeW5b dags_W5b_6723997360_scout3d none []
+private theorem W5b_6723997360_scout3d_h2 : checkSimTreeW5b dagsW5b6723997360Scout3d none []
     W5b_6723997360_scout3d_x2 W5b_6723997360_scout3d_t2 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_6723997360_scout3d_x0 W5b_6723997360_scout3d_x1 (by decide +kernel) W5b_6723997360_scout3d_h0 W5b_6723997360_scout3d_h1
@@ -168,14 +168,14 @@ private noncomputable def W5b_6723997360_scout3d_t3 : SimTreeL2Plus :=
     999999999999⟩, ⟨(8049844719 : Int), 3999999999⟩, ⟨(2012461179749 : Int), 999999999999⟩,
     ⟨(8049844719 : Int), 3999999999⟩])))
 
-private theorem W5b_6723997360_scout3d_h3 : checkSimTreeW5b dags_W5b_6723997360_scout3d none [] W5b_6723997360_scout3d_x3 W5b_6723997360_scout3d_t3 = true := by decide +kernel
+private theorem W5b_6723997360_scout3d_h3 : checkSimTreeW5b dagsW5b6723997360Scout3d none [] W5b_6723997360_scout3d_x3 W5b_6723997360_scout3d_t3 = true := by decide +kernel
 
 private noncomputable def W5b_6723997360_scout3d_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
 private noncomputable def W5b_6723997360_scout3d_t4 : SimTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ W5b_6723997360_scout3d_t2 W5b_6723997360_scout3d_t3
 
-private theorem W5b_6723997360_scout3d_h4 : checkSimTreeW5b dags_W5b_6723997360_scout3d none []
+private theorem W5b_6723997360_scout3d_h4 : checkSimTreeW5b dagsW5b6723997360Scout3d none []
     W5b_6723997360_scout3d_x4 W5b_6723997360_scout3d_t4 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_6723997360_scout3d_x2 W5b_6723997360_scout3d_x3 (by decide +kernel) W5b_6723997360_scout3d_h2 W5b_6723997360_scout3d_h3
@@ -232,7 +232,7 @@ private noncomputable def W5b_6723997360_scout3d_t5 : SimTreeL2Plus :=
     39999999999⟩, ⟨(2012461179749 : Int), 999999999999⟩, ⟨(8049844719 : Int), 3999999999⟩,
     ⟨(2012461179749 : Int), 999999999999⟩, ⟨(8049844719 : Int), 3999999999⟩]))))
 
-private theorem W5b_6723997360_scout3d_h5 : checkSimTreeW5b dags_W5b_6723997360_scout3d none [] W5b_6723997360_scout3d_x5 W5b_6723997360_scout3d_t5 = true := by decide +kernel
+private theorem W5b_6723997360_scout3d_h5 : checkSimTreeW5b dagsW5b6723997360Scout3d none [] W5b_6723997360_scout3d_x5 W5b_6723997360_scout3d_t5 = true := by decide +kernel
 
 private noncomputable def W5b_6723997360_scout3d_x6 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
@@ -259,14 +259,14 @@ private noncomputable def W5b_6723997360_scout3d_t6 : SimTreeL2Plus :=
     ⟨(89888820217 : Int), 39999999999⟩, ⟨(2012461179749 : Int), 999999999999⟩, ⟨(8049844719 : Int),
     3999999999⟩, ⟨(2012461179749 : Int), 999999999999⟩, ⟨(8049844719 : Int), 3999999999⟩]))
 
-private theorem W5b_6723997360_scout3d_h6 : checkSimTreeW5b dags_W5b_6723997360_scout3d none [] W5b_6723997360_scout3d_x6 W5b_6723997360_scout3d_t6 = true := by decide +kernel
+private theorem W5b_6723997360_scout3d_h6 : checkSimTreeW5b dagsW5b6723997360Scout3d none [] W5b_6723997360_scout3d_x6 W5b_6723997360_scout3d_t6 = true := by decide +kernel
 
 private noncomputable def W5b_6723997360_scout3d_x7 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
 private noncomputable def W5b_6723997360_scout3d_t7 : SimTreeL2Plus :=
   .bisect 1 ⟨(56 : Int), 24⟩ W5b_6723997360_scout3d_t5 W5b_6723997360_scout3d_t6
 
-private theorem W5b_6723997360_scout3d_h7 : checkSimTreeW5b dags_W5b_6723997360_scout3d none []
+private theorem W5b_6723997360_scout3d_h7 : checkSimTreeW5b dagsW5b6723997360Scout3d none []
     W5b_6723997360_scout3d_x7 W5b_6723997360_scout3d_t7 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_6723997360_scout3d_x5 W5b_6723997360_scout3d_x6 (by decide +kernel) W5b_6723997360_scout3d_h5 W5b_6723997360_scout3d_h6
@@ -323,33 +323,33 @@ private noncomputable def W5b_6723997360_scout3d_t8 : SimTreeL2Plus :=
     39999999999⟩, ⟨(2012461179749 : Int), 999999999999⟩, ⟨(8049844719 : Int), 3999999999⟩,
     ⟨(2012461179749 : Int), 999999999999⟩, ⟨(8049844719 : Int), 3999999999⟩])))
 
-private theorem W5b_6723997360_scout3d_h8 : checkSimTreeW5b dags_W5b_6723997360_scout3d none [] W5b_6723997360_scout3d_x8 W5b_6723997360_scout3d_t8 = true := by decide +kernel
+private theorem W5b_6723997360_scout3d_h8 : checkSimTreeW5b dagsW5b6723997360Scout3d none [] W5b_6723997360_scout3d_x8 W5b_6723997360_scout3d_t8 = true := by decide +kernel
 
 private noncomputable def W5b_6723997360_scout3d_x9 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
 private noncomputable def W5b_6723997360_scout3d_t9 : SimTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ W5b_6723997360_scout3d_t7 W5b_6723997360_scout3d_t8
 
-private theorem W5b_6723997360_scout3d_h9 : checkSimTreeW5b dags_W5b_6723997360_scout3d none []
+private theorem W5b_6723997360_scout3d_h9 : checkSimTreeW5b dagsW5b6723997360Scout3d none []
     W5b_6723997360_scout3d_x9 W5b_6723997360_scout3d_t9 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_6723997360_scout3d_x7 W5b_6723997360_scout3d_x8 (by decide +kernel) W5b_6723997360_scout3d_h7 W5b_6723997360_scout3d_h8
 
 /-- Six-coordinate rational domain for upstream entry `box_W5b_6723997360_scout3d`. -/
-@[expose] noncomputable def box_W5b_6723997360_scout3d : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
+@[expose] noncomputable def boxW5b6723997360Scout3d : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
 /-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
 `tree_W5b_6723997360_scout3d`. -/
-noncomputable def tree_W5b_6723997360_scout3d : SimTreeL2Plus :=
+noncomputable def treeW5b6723997360Scout3d : SimTreeL2Plus :=
   .bisect 0 ⟨(56 : Int), 24⟩ W5b_6723997360_scout3d_t4 W5b_6723997360_scout3d_t9
 
-theorem cert_W5b_6723997360_scout3d : checkSimTreeW5b dags_W5b_6723997360_scout3d none []
-    box_W5b_6723997360_scout3d tree_W5b_6723997360_scout3d = true :=
+theorem cert_W5b_6723997360_scout3d : checkSimTreeW5b dagsW5b6723997360Scout3d none []
+    boxW5b6723997360Scout3d treeW5b6723997360Scout3d = true :=
 
   checkSimTreeW5b_bisect_eq W5b_6723997360_scout3d_x4 W5b_6723997360_scout3d_x9 (by decide +kernel) W5b_6723997360_scout3d_h4 W5b_6723997360_scout3d_h9
 
 /-- Analytic expressions evaluated at the leaves of this score-inequality certificate. -/
-abbrev dags_W5b_8293089898_x4StarLb : List W5bSpec :=
+abbrev dagsW5b8293089898X4StarLb : List W5bSpec :=
   [W5bSpec.x4StarGt ⟨(1000 : Int), 1832⟩ ⟨(5041 : Int), 2499⟩]
 private noncomputable def W5b_8293089898_x4StarLb_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(81 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
@@ -389,7 +389,7 @@ private noncomputable def W5b_8293089898_x4StarLb_t0 : SimTreeL2Plus :=
     499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩, ⟨(369308047923 : Int), 499999999999⟩,
     ⟨(738616095847 : Int), 999999999999⟩] (vec6Nat 225761 134736 137488 0 132443 108432))))
 
-private theorem W5b_8293089898_x4StarLb_h0 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x0 W5b_8293089898_x4StarLb_t0 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h0 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x0 W5b_8293089898_x4StarLb_t0 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(81 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
@@ -419,14 +419,14 @@ private noncomputable def W5b_8293089898_x4StarLb_t1 : SimTreeL2Plus :=
     Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩] (vec6Nat 248905 145408 160258 0
     161763 114237))))
 
-private theorem W5b_8293089898_x4StarLb_h1 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x1 W5b_8293089898_x4StarLb_t1 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h1 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x1 W5b_8293089898_x4StarLb_t1 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
 private noncomputable def W5b_8293089898_x4StarLb_t2 : SimTreeL2Plus :=
   .bisect 4 ⟨(81 : Int), 24⟩ W5b_8293089898_x4StarLb_t0 W5b_8293089898_x4StarLb_t1
 
-private theorem W5b_8293089898_x4StarLb_h2 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none []
+private theorem W5b_8293089898_x4StarLb_h2 : checkSimTreeW5b dagsW5b8293089898X4StarLb none []
     W5b_8293089898_x4StarLb_x2 W5b_8293089898_x4StarLb_t2 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x0 W5b_8293089898_x4StarLb_x1 (by decide +kernel) W5b_8293089898_x4StarLb_h0 W5b_8293089898_x4StarLb_h1
@@ -471,14 +471,14 @@ private noncomputable def W5b_8293089898_x4StarLb_t3 : SimTreeL2Plus :=
     Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩] (vec6Nat 367078 180866 198108 0
     199725 105569))))
 
-private theorem W5b_8293089898_x4StarLb_h3 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x3 W5b_8293089898_x4StarLb_t3 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h3 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x3 W5b_8293089898_x4StarLb_t3 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
 private noncomputable def W5b_8293089898_x4StarLb_t4 : SimTreeL2Plus :=
   .bisect 1 ⟨(56 : Int), 24⟩ W5b_8293089898_x4StarLb_t2 W5b_8293089898_x4StarLb_t3
 
-private theorem W5b_8293089898_x4StarLb_h4 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none []
+private theorem W5b_8293089898_x4StarLb_h4 : checkSimTreeW5b dagsW5b8293089898X4StarLb none []
     W5b_8293089898_x4StarLb_x4 W5b_8293089898_x4StarLb_t4 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x2 W5b_8293089898_x4StarLb_x3 (by decide +kernel) W5b_8293089898_x4StarLb_h2 W5b_8293089898_x4StarLb_h3
@@ -531,7 +531,7 @@ private noncomputable def W5b_8293089898_x4StarLb_t5 : SimTreeL2Plus :=
     499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩, ⟨(369308047923 : Int), 499999999999⟩,
     ⟨(738616095847 : Int), 999999999999⟩]))))
 
-private theorem W5b_8293089898_x4StarLb_h5 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x5 W5b_8293089898_x4StarLb_t5 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h5 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x5 W5b_8293089898_x4StarLb_t5 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x6 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(81 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
@@ -559,14 +559,14 @@ private noncomputable def W5b_8293089898_x4StarLb_t6 : SimTreeL2Plus :=
     ⟨(127407346413 : Int), 9999999999⟩, ⟨(369308047923 : Int), 499999999999⟩, ⟨(738616095847 : Int),
     999999999999⟩, ⟨(369308047923 : Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩])))
 
-private theorem W5b_8293089898_x4StarLb_h6 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x6 W5b_8293089898_x4StarLb_t6 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h6 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x6 W5b_8293089898_x4StarLb_t6 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x7 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
 private noncomputable def W5b_8293089898_x4StarLb_t7 : SimTreeL2Plus :=
   .bisect 4 ⟨(81 : Int), 24⟩ W5b_8293089898_x4StarLb_t5 W5b_8293089898_x4StarLb_t6
 
-private theorem W5b_8293089898_x4StarLb_h7 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none []
+private theorem W5b_8293089898_x4StarLb_h7 : checkSimTreeW5b dagsW5b8293089898X4StarLb none []
     W5b_8293089898_x4StarLb_x7 W5b_8293089898_x4StarLb_t7 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x5 W5b_8293089898_x4StarLb_x6 (by decide +kernel) W5b_8293089898_x4StarLb_h5 W5b_8293089898_x4StarLb_h6
@@ -614,14 +614,14 @@ private noncomputable def W5b_8293089898_x4StarLb_t8 : SimTreeL2Plus :=
     ⟨(369308047923 : Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩, ⟨(369308047923 :
     Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩]))))
 
-private theorem W5b_8293089898_x4StarLb_h8 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x8 W5b_8293089898_x4StarLb_t8 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h8 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x8 W5b_8293089898_x4StarLb_t8 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x9 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
 private noncomputable def W5b_8293089898_x4StarLb_t9 : SimTreeL2Plus :=
   .bisect 1 ⟨(56 : Int), 24⟩ W5b_8293089898_x4StarLb_t7 W5b_8293089898_x4StarLb_t8
 
-private theorem W5b_8293089898_x4StarLb_h9 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none []
+private theorem W5b_8293089898_x4StarLb_h9 : checkSimTreeW5b dagsW5b8293089898X4StarLb none []
     W5b_8293089898_x4StarLb_x9 W5b_8293089898_x4StarLb_t9 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x7 W5b_8293089898_x4StarLb_x8 (by decide +kernel) W5b_8293089898_x4StarLb_h7 W5b_8293089898_x4StarLb_h8
@@ -631,7 +631,7 @@ private noncomputable def W5b_8293089898_x4StarLb_x10 : CBox6 := ⟨vec6 ⟨(2 :
 private noncomputable def W5b_8293089898_x4StarLb_t10 : SimTreeL2Plus :=
   .bisect 0 ⟨(56 : Int), 24⟩ W5b_8293089898_x4StarLb_t4 W5b_8293089898_x4StarLb_t9
 
-private theorem W5b_8293089898_x4StarLb_h10 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none []
+private theorem W5b_8293089898_x4StarLb_h10 : checkSimTreeW5b dagsW5b8293089898X4StarLb none []
     W5b_8293089898_x4StarLb_x10 W5b_8293089898_x4StarLb_t10 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x4 W5b_8293089898_x4StarLb_x9 (by decide +kernel) W5b_8293089898_x4StarLb_h4 W5b_8293089898_x4StarLb_h9
@@ -667,7 +667,7 @@ private noncomputable def W5b_8293089898_x4StarLb_t11 : SimTreeL2Plus :=
     124999999999⟩, ⟨(369308047923 : Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩,
     ⟨(369308047923 : Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩])))
 
-private theorem W5b_8293089898_x4StarLb_h11 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x11 W5b_8293089898_x4StarLb_t11 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h11 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x11 W5b_8293089898_x4StarLb_t11 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(92 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(39 : Int), 9⟩ ⟨(63 : Int), 24⟩⟩
 
@@ -706,14 +706,14 @@ private noncomputable def W5b_8293089898_x4StarLb_t12 : SimTreeL2Plus :=
     ⟨(369308047923 : Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩, ⟨(369308047923 :
     Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩])))
 
-private theorem W5b_8293089898_x4StarLb_h12 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x12 W5b_8293089898_x4StarLb_t12 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h12 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x12 W5b_8293089898_x4StarLb_t12 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(39 : Int), 9⟩ ⟨(63 : Int), 24⟩⟩
 
 private noncomputable def W5b_8293089898_x4StarLb_t13 : SimTreeL2Plus :=
   .bisect 4 ⟨(92 : Int), 24⟩ W5b_8293089898_x4StarLb_t11 W5b_8293089898_x4StarLb_t12
 
-private theorem W5b_8293089898_x4StarLb_h13 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none []
+private theorem W5b_8293089898_x4StarLb_h13 : checkSimTreeW5b dagsW5b8293089898X4StarLb none []
     W5b_8293089898_x4StarLb_x13 W5b_8293089898_x4StarLb_t13 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x11 W5b_8293089898_x4StarLb_x12 (by decide +kernel) W5b_8293089898_x4StarLb_h11 W5b_8293089898_x4StarLb_h12
@@ -756,14 +756,14 @@ private noncomputable def W5b_8293089898_x4StarLb_t14 : SimTreeL2Plus :=
     Int), 499999999999⟩, ⟨(738616095847 : Int), 999999999999⟩, ⟨(369308047923 : Int), 499999999999⟩,
     ⟨(738616095847 : Int), 999999999999⟩] (vec6Nat 803313 263890 508067 0 544078 143550))))
 
-private theorem W5b_8293089898_x4StarLb_h14 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x14 W5b_8293089898_x4StarLb_t14 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h14 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x14 W5b_8293089898_x4StarLb_t14 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(39 : Int), 9⟩ ⟨(63 : Int), 24⟩⟩
 
 private noncomputable def W5b_8293089898_x4StarLb_t15 : SimTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ W5b_8293089898_x4StarLb_t13 W5b_8293089898_x4StarLb_t14
 
-private theorem W5b_8293089898_x4StarLb_h15 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none []
+private theorem W5b_8293089898_x4StarLb_h15 : checkSimTreeW5b dagsW5b8293089898X4StarLb none []
     W5b_8293089898_x4StarLb_x15 W5b_8293089898_x4StarLb_t15 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x13 W5b_8293089898_x4StarLb_x14 (by decide +kernel) W5b_8293089898_x4StarLb_h13 W5b_8293089898_x4StarLb_h14
@@ -805,7 +805,7 @@ private noncomputable def W5b_8293089898_x4StarLb_t16 : SimTreeL2Plus :=
     ⟨(738616095847 : Int), 999999999999⟩, ⟨(369308047923 : Int), 499999999999⟩, ⟨(738616095847 :
     Int), 999999999999⟩])))
 
-private theorem W5b_8293089898_x4StarLb_h16 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x16 W5b_8293089898_x4StarLb_t16 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h16 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x16 W5b_8293089898_x4StarLb_t16 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x17 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(39 : Int), 9⟩ ⟨(63 : Int), 24⟩⟩
 
@@ -834,14 +834,14 @@ private noncomputable def W5b_8293089898_x4StarLb_t17 : SimTreeL2Plus :=
     Int), 999999999999⟩, ⟨(369308047923 : Int), 499999999999⟩, ⟨(738616095847 : Int),
     999999999999⟩])))
 
-private theorem W5b_8293089898_x4StarLb_h17 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none [] W5b_8293089898_x4StarLb_x17 W5b_8293089898_x4StarLb_t17 = true := by decide +kernel
+private theorem W5b_8293089898_x4StarLb_h17 : checkSimTreeW5b dagsW5b8293089898X4StarLb none [] W5b_8293089898_x4StarLb_x17 W5b_8293089898_x4StarLb_t17 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_x4StarLb_x18 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(86 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(39 : Int), 9⟩ ⟨(63 : Int), 24⟩⟩
 
 private noncomputable def W5b_8293089898_x4StarLb_t18 : SimTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ W5b_8293089898_x4StarLb_t16 W5b_8293089898_x4StarLb_t17
 
-private theorem W5b_8293089898_x4StarLb_h18 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none []
+private theorem W5b_8293089898_x4StarLb_h18 : checkSimTreeW5b dagsW5b8293089898X4StarLb none []
     W5b_8293089898_x4StarLb_x18 W5b_8293089898_x4StarLb_t18 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x16 W5b_8293089898_x4StarLb_x17 (by decide +kernel) W5b_8293089898_x4StarLb_h16 W5b_8293089898_x4StarLb_h17
@@ -851,26 +851,26 @@ private noncomputable def W5b_8293089898_x4StarLb_x19 : CBox6 := ⟨vec6 ⟨(2 :
 private noncomputable def W5b_8293089898_x4StarLb_t19 : SimTreeL2Plus :=
   .bisect 0 ⟨(56 : Int), 24⟩ W5b_8293089898_x4StarLb_t15 W5b_8293089898_x4StarLb_t18
 
-private theorem W5b_8293089898_x4StarLb_h19 : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none []
+private theorem W5b_8293089898_x4StarLb_h19 : checkSimTreeW5b dagsW5b8293089898X4StarLb none []
     W5b_8293089898_x4StarLb_x19 W5b_8293089898_x4StarLb_t19 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x15 W5b_8293089898_x4StarLb_x18 (by decide +kernel) W5b_8293089898_x4StarLb_h15 W5b_8293089898_x4StarLb_h18
 
 /-- Six-coordinate rational domain for upstream entry `box_W5b_8293089898_x4StarLb`. -/
-@[expose] noncomputable def box_W5b_8293089898_x4StarLb : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(39 : Int), 9⟩ ⟨(63 : Int), 24⟩⟩
+@[expose] noncomputable def boxW5b8293089898X4StarLb : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(39 : Int), 9⟩ ⟨(63 : Int), 24⟩⟩
 
 /-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
 `tree_W5b_8293089898_x4StarLb`. -/
-noncomputable def tree_W5b_8293089898_x4StarLb : SimTreeL2Plus :=
+noncomputable def treeW5b8293089898X4StarLb : SimTreeL2Plus :=
   .bisect 4 ⟨(86 : Int), 24⟩ W5b_8293089898_x4StarLb_t10 W5b_8293089898_x4StarLb_t19
 
-theorem cert_W5b_8293089898_x4StarLb : checkSimTreeW5b dags_W5b_8293089898_x4StarLb none []
-    box_W5b_8293089898_x4StarLb tree_W5b_8293089898_x4StarLb = true :=
+theorem cert_W5b_8293089898_x4StarLb : checkSimTreeW5b dagsW5b8293089898X4StarLb none []
+    boxW5b8293089898X4StarLb treeW5b8293089898X4StarLb = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_x4StarLb_x10 W5b_8293089898_x4StarLb_x19 (by decide +kernel) W5b_8293089898_x4StarLb_h10 W5b_8293089898_x4StarLb_h19
 
 /-- Analytic expressions evaluated at the leaves of this score-inequality certificate. -/
-abbrev dags_W5b_8293089898_scout3d : List W5bSpec :=
+abbrev dagsW5b8293089898Scout3d : List W5bSpec :=
   [W5bSpec.scoutTaum ⟨(833 : Int), 999⟩ ⟨(-13 : Int), 499⟩]
 private noncomputable def W5b_8293089898_scout3d_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
@@ -905,7 +905,7 @@ private noncomputable def W5b_8293089898_scout3d_t0 : SimTreeL2Plus :=
     124999999999⟩, ⟨(912688336729 : Int), 999999999999⟩, ⟨(114086042091 : Int), 124999999999⟩,
     ⟨(912688336729 : Int), 999999999999⟩])))
 
-private theorem W5b_8293089898_scout3d_h0 : checkSimTreeW5b dags_W5b_8293089898_scout3d none [] W5b_8293089898_scout3d_x0 W5b_8293089898_scout3d_t0 = true := by decide +kernel
+private theorem W5b_8293089898_scout3d_h0 : checkSimTreeW5b dagsW5b8293089898Scout3d none [] W5b_8293089898_scout3d_x0 W5b_8293089898_scout3d_t0 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_scout3d_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
@@ -947,14 +947,14 @@ private noncomputable def W5b_8293089898_scout3d_t1 : SimTreeL2Plus :=
     124999999999⟩, ⟨(912688336729 : Int), 999999999999⟩, ⟨(114086042091 : Int), 124999999999⟩,
     ⟨(912688336729 : Int), 999999999999⟩])))
 
-private theorem W5b_8293089898_scout3d_h1 : checkSimTreeW5b dags_W5b_8293089898_scout3d none [] W5b_8293089898_scout3d_x1 W5b_8293089898_scout3d_t1 = true := by decide +kernel
+private theorem W5b_8293089898_scout3d_h1 : checkSimTreeW5b dagsW5b8293089898Scout3d none [] W5b_8293089898_scout3d_x1 W5b_8293089898_scout3d_t1 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_scout3d_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
 private noncomputable def W5b_8293089898_scout3d_t2 : SimTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ W5b_8293089898_scout3d_t0 W5b_8293089898_scout3d_t1
 
-private theorem W5b_8293089898_scout3d_h2 : checkSimTreeW5b dags_W5b_8293089898_scout3d none []
+private theorem W5b_8293089898_scout3d_h2 : checkSimTreeW5b dagsW5b8293089898Scout3d none []
     W5b_8293089898_scout3d_x2 W5b_8293089898_scout3d_t2 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_scout3d_x0 W5b_8293089898_scout3d_x1 (by decide +kernel) W5b_8293089898_scout3d_h0 W5b_8293089898_scout3d_h1
@@ -992,14 +992,14 @@ private noncomputable def W5b_8293089898_scout3d_t3 : SimTreeL2Plus :=
     124999999999⟩, ⟨(912688336729 : Int), 999999999999⟩, ⟨(114086042091 : Int), 124999999999⟩,
     ⟨(912688336729 : Int), 999999999999⟩])))
 
-private theorem W5b_8293089898_scout3d_h3 : checkSimTreeW5b dags_W5b_8293089898_scout3d none [] W5b_8293089898_scout3d_x3 W5b_8293089898_scout3d_t3 = true := by decide +kernel
+private theorem W5b_8293089898_scout3d_h3 : checkSimTreeW5b dagsW5b8293089898Scout3d none [] W5b_8293089898_scout3d_x3 W5b_8293089898_scout3d_t3 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_scout3d_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
 private noncomputable def W5b_8293089898_scout3d_t4 : SimTreeL2Plus :=
   .bisect 1 ⟨(56 : Int), 24⟩ W5b_8293089898_scout3d_t2 W5b_8293089898_scout3d_t3
 
-private theorem W5b_8293089898_scout3d_h4 : checkSimTreeW5b dags_W5b_8293089898_scout3d none []
+private theorem W5b_8293089898_scout3d_h4 : checkSimTreeW5b dagsW5b8293089898Scout3d none []
     W5b_8293089898_scout3d_x4 W5b_8293089898_scout3d_t4 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_scout3d_x2 W5b_8293089898_scout3d_x3 (by decide +kernel) W5b_8293089898_scout3d_h2 W5b_8293089898_scout3d_h3
@@ -1051,7 +1051,7 @@ private noncomputable def W5b_8293089898_scout3d_t5 : SimTreeL2Plus :=
     124999999999⟩, ⟨(912688336729 : Int), 999999999999⟩, ⟨(114086042091 : Int), 124999999999⟩,
     ⟨(912688336729 : Int), 999999999999⟩])))
 
-private theorem W5b_8293089898_scout3d_h5 : checkSimTreeW5b dags_W5b_8293089898_scout3d none [] W5b_8293089898_scout3d_x5 W5b_8293089898_scout3d_t5 = true := by decide +kernel
+private theorem W5b_8293089898_scout3d_h5 : checkSimTreeW5b dagsW5b8293089898Scout3d none [] W5b_8293089898_scout3d_x5 W5b_8293089898_scout3d_t5 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_scout3d_x6 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
@@ -1086,14 +1086,14 @@ private noncomputable def W5b_8293089898_scout3d_t6 : SimTreeL2Plus :=
     124999999999⟩, ⟨(912688336729 : Int), 999999999999⟩, ⟨(114086042091 : Int), 124999999999⟩,
     ⟨(912688336729 : Int), 999999999999⟩])))
 
-private theorem W5b_8293089898_scout3d_h6 : checkSimTreeW5b dags_W5b_8293089898_scout3d none [] W5b_8293089898_scout3d_x6 W5b_8293089898_scout3d_t6 = true := by decide +kernel
+private theorem W5b_8293089898_scout3d_h6 : checkSimTreeW5b dagsW5b8293089898Scout3d none [] W5b_8293089898_scout3d_x6 W5b_8293089898_scout3d_t6 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_scout3d_x7 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
 private noncomputable def W5b_8293089898_scout3d_t7 : SimTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ W5b_8293089898_scout3d_t5 W5b_8293089898_scout3d_t6
 
-private theorem W5b_8293089898_scout3d_h7 : checkSimTreeW5b dags_W5b_8293089898_scout3d none []
+private theorem W5b_8293089898_scout3d_h7 : checkSimTreeW5b dagsW5b8293089898Scout3d none []
     W5b_8293089898_scout3d_x7 W5b_8293089898_scout3d_t7 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_scout3d_x5 W5b_8293089898_scout3d_x6 (by decide +kernel) W5b_8293089898_scout3d_h5 W5b_8293089898_scout3d_h6
@@ -1131,28 +1131,28 @@ private noncomputable def W5b_8293089898_scout3d_t8 : SimTreeL2Plus :=
     124999999999⟩, ⟨(912688336729 : Int), 999999999999⟩, ⟨(114086042091 : Int), 124999999999⟩,
     ⟨(912688336729 : Int), 999999999999⟩])))
 
-private theorem W5b_8293089898_scout3d_h8 : checkSimTreeW5b dags_W5b_8293089898_scout3d none [] W5b_8293089898_scout3d_x8 W5b_8293089898_scout3d_t8 = true := by decide +kernel
+private theorem W5b_8293089898_scout3d_h8 : checkSimTreeW5b dagsW5b8293089898Scout3d none [] W5b_8293089898_scout3d_x8 W5b_8293089898_scout3d_t8 = true := by decide +kernel
 
 private noncomputable def W5b_8293089898_scout3d_x9 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
 private noncomputable def W5b_8293089898_scout3d_t9 : SimTreeL2Plus :=
   .bisect 1 ⟨(56 : Int), 24⟩ W5b_8293089898_scout3d_t7 W5b_8293089898_scout3d_t8
 
-private theorem W5b_8293089898_scout3d_h9 : checkSimTreeW5b dags_W5b_8293089898_scout3d none []
+private theorem W5b_8293089898_scout3d_h9 : checkSimTreeW5b dagsW5b8293089898Scout3d none []
     W5b_8293089898_scout3d_x9 W5b_8293089898_scout3d_t9 = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_scout3d_x7 W5b_8293089898_scout3d_x8 (by decide +kernel) W5b_8293089898_scout3d_h7 W5b_8293089898_scout3d_h8
 
 /-- Six-coordinate rational domain for upstream entry `box_W5b_8293089898_scout3d`. -/
-@[expose] noncomputable def box_W5b_8293089898_scout3d : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
+@[expose] noncomputable def boxW5b8293089898Scout3d : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩⟩
 
 /-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
 `tree_W5b_8293089898_scout3d`. -/
-noncomputable def tree_W5b_8293089898_scout3d : SimTreeL2Plus :=
+noncomputable def treeW5b8293089898Scout3d : SimTreeL2Plus :=
   .bisect 0 ⟨(56 : Int), 24⟩ W5b_8293089898_scout3d_t4 W5b_8293089898_scout3d_t9
 
-theorem cert_W5b_8293089898_scout3d : checkSimTreeW5b dags_W5b_8293089898_scout3d none []
-    box_W5b_8293089898_scout3d tree_W5b_8293089898_scout3d = true :=
+theorem cert_W5b_8293089898_scout3d : checkSimTreeW5b dagsW5b8293089898Scout3d none []
+    boxW5b8293089898Scout3d treeW5b8293089898Scout3d = true :=
 
   checkSimTreeW5b_bisect_eq W5b_8293089898_scout3d_x4 W5b_8293089898_scout3d_x9 (by decide +kernel) W5b_8293089898_scout3d_h4 W5b_8293089898_scout3d_h9
 

@@ -95,7 +95,7 @@ private theorem exists_dk_idx' {g : GraphData} {k : Nat} {fL : List Nat} {d : Na
   exact ⟨i, List.mem_range.mpr hi, by
     unfold dk; rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some]⟩
 
-private theorem mSatRX_m3_std_ineq106 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem mSatRX_m3_std_ineq106 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState} {dgc : DenseGraphCache}
     (hpv : PathStateValid st0 (toM25PS fs) st) (hcv : DenseCacheValid st fs dgc)
     {i : Nat} (hi : i < dgc.nD)
@@ -144,7 +144,7 @@ private theorem mSatRX_m3_std_ineq106 (hlpineq : LpIneqs) (hmain : lp_main_estim
   rw [hdr0] at h0
   simpa only [haz, hy1, hy2, hy3, hy5, hy6] using h0
 
-private theorem mSatRX_m3_std_dk3 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem mSatRX_m3_std_dk3 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState} {dgc : DenseGraphCache}
     (hpv : PathStateValid st0 (toM25PS fs) st) (hcv : DenseCacheValid st fs dgc)
     {i : Nat} (hi : i < dgc.nD3)
@@ -310,7 +310,7 @@ private theorem mSatRX_m3_std_dk3 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
       using h0
   | _ => simp at hf
 
-private theorem mSatRX_m3_std_dk4 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem mSatRX_m3_std_dk4 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState} {dgc : DenseGraphCache}
     (hpv : PathStateValid st0 (toM25PS fs) st) (hcv : DenseCacheValid st fs dgc)
     {i : Nat} (hi : i < dgc.nD4)
@@ -369,7 +369,7 @@ private theorem mSatRX_m3_std_dk4 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     simpa only [htau_eq, haz, hy1, hy2, hy3, hy5, hy6, hy8, hy9] using h0
   | _ => simp at hf
 
-private theorem mSatRX_m3_std_tau5 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem mSatRX_m3_std_tau5 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState} {dgc : DenseGraphCache}
     (hpv : PathStateValid st0 (toM25PS fs) st) (hcv : DenseCacheValid st fs dgc)
     {i : Nat} (hi : i < dgc.nD5)
@@ -410,7 +410,7 @@ private theorem mSatRX_m3_std_tau5 (hlpineq : LpIneqs) (hmain : lp_main_estimate
     List.map_cons, List.map_nil, lsumR, add_zero] at h0 ⊢
   rw [hdk0, hfi0_d] at h0; rw [hfi_d]; simpa only [htau_eq] using h0
 
-private theorem mSatRX_m3_std_tau6 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem mSatRX_m3_std_tau6 (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState} {dgc : DenseGraphCache}
     (hpv : PathStateValid st0 (toM25PS fs) st) (hcv : DenseCacheValid st fs dgc)
     {i : Nat} (hi : i < dgc.nD6)
@@ -489,7 +489,7 @@ private theorem activeDenseFam_of_decode (c : Nat) (fam : DenseFam)
   rw [h] at hall
   exact hall
 
-theorem denseRowStepM3_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem denseRowStepM3_sound (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState}
     {dgc : DenseGraphCache} {dps : DenseDynState}
     (hpv : PathStateValid st0 (toM25PS fs) st)
@@ -626,7 +626,7 @@ private theorem triangleEdgeClasses {st : LpGeoState} {fs : DenseFaceState}
     (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2),
     (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)⟩
 
-theorem denseRowStepM2_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem denseRowStepM2_sound (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState}
     {dgc : DenseGraphCache} {dps : DenseDynState}
     (hpv : PathStateValid st0 (toM25PS fs) st)
@@ -819,7 +819,7 @@ theorem denseRowStepM2_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
        st.ctx.gdata.nextDart (dk st.ctx.gdata 4 i), st.ctx.gdata.prevDart (dk st.ctx.gdata 4 i)⟩
     rw [hp1, hfi, isPent1Face_eq_m25 fs _ _ _ _ di rfl rfl] at hc
     exact mSatRX_tauB4h_gen hmain hpv (List.mem_range.mpr (hcv.nD4_eq ▸ hi)) hc
-theorem denseRowStep_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem denseRowStep_sound (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState}
     {dgc : DenseGraphCache} {dps : DenseDynState}
     (hpv : PathStateValid st0 (toM25PS fs) st)
@@ -841,7 +841,7 @@ theorem denseRowStep_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
 
 /-! ## §3 `runDenseRows_sound` & `checkDenseLeaf_sound` -/
 
-theorem runDenseRows_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem runDenseRows_sound (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState}
     {dgc : DenseGraphCache} {dps : DenseDynState}
     (hpv : PathStateValid st0 (toM25PS fs) st)
@@ -850,7 +850,7 @@ theorem runDenseRows_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     ∀ (rows : List Nat) (t t' : PNTree8) (gp0 gn0 gp1 gn1 : Nat),
       runDenseRows dgc dps p rows t gp0 gn0 = some (t', gp1, gn1) →
       (t.totP ≤ t'.totP ∧ t.totN ≤ t'.totN) ∧
-      (PNTree8.Wf t → t'.totP < PN_LIMIT ∧ t'.totN < PN_LIMIT →
+      (PNTree8.Wf t → t'.totP < PNLIMIT ∧ t'.totN < PNLIMIT →
         (10 : ℝ) ^ p * PNTree8.eval dgc.nVars (denseVal st dgc) t ≤ (gp0 : ℝ) - (gn0 : ℝ) →
         PNTree8.Wf t' ∧ (10 : ℝ) ^ p * PNTree8.eval dgc.nVars (denseVal st dgc) t' ≤ (gp1 : ℝ) -
           (gn1 : ℝ)) := by
@@ -880,7 +880,7 @@ theorem runDenseRows_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
         obtain ⟨hmono2, hih⟩ := ih t1 t' gpm gnm gp1 gn1 hrun
         refine ⟨⟨Nat.le_trans hmono1.1 hmono2.1, Nat.le_trans hmono1.2 hmono2.2⟩, fun hwt hlim' hle
           => ?_⟩
-        have hlim1 : t1.totP < PN_LIMIT ∧ t1.totN < PN_LIMIT := ⟨by omega, by omega⟩
+        have hlim1 : t1.totP < PNLIMIT ∧ t1.totN < PNLIMIT := ⟨by omega, by omega⟩
         obtain ⟨hwt1, hdiff⟩ := hstep hwt hlim1
         have hle1 : (10 : ℝ) ^ p * PNTree8.eval dgc.nVars (denseVal st dgc) t1 ≤ (gpm : ℝ) - (gnm :
           ℝ) := by linarith
@@ -919,7 +919,7 @@ private theorem sum_range_ln_eq {st : LpGeoState} {fs : DenseFaceState} {dgc : D
       hj2), Option.getD_some]
   rw [hmap]
 
-theorem checkDenseLeaf_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem checkDenseLeaf_sound (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState}
     {dgc : DenseGraphCache} {dps : DenseDynState}
     (hpv : PathStateValid st0 (toM25PS fs) st)
@@ -938,7 +938,7 @@ theorem checkDenseLeaf_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     | some pr =>
       rcases pr with ⟨t1, gp1, gn1⟩
       rw [hrun] at hchk; dsimp only at hchk
-      by_cases hlimB : (Nat.blt t1.totP PN_LIMIT && Nat.blt t1.totN PN_LIMIT) = true
+      by_cases hlimB : (Nat.blt t1.totP PNLIMIT && Nat.blt t1.totN PNLIMIT) = true
       · rw [ite_eq_left hlimB] at hchk
         simp only [Bool.and_eq_true, Nat.blt_eq] at hlimB
         have ⟨_, hle1⟩ := (runDenseRows_sound hlpineq hmain hpv hcv hdv p hp rows PNTree8.e t1 0 0
@@ -1161,7 +1161,7 @@ private theorem checkDenseQuadCertificateFalse (hlpineq : LpIneqs)
     (hrunKid 4 (by omega) k4 hc4 ih4)
   exact treeWalkGeo mixedSplitStep cgU2 htree st hgd hpv
 
-private theorem checkDensePentCertificateFalse (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+private theorem checkDensePentCertificateFalse (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (v0 v1 v2 v3 v4 : ℕ) (k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10 : DenseTreeCert)
     (ih0 : DenseCertificateSound k0) (ih1 : DenseCertificateSound k1)
     (ih2 : DenseCertificateSound k2) (ih3 : DenseCertificateSound k3)
@@ -1270,7 +1270,7 @@ private theorem checkDensePentCertificateFalse (hlpineq : LpIneqs) (hmain : lp_m
       · simp at hj; omega)
   exact treeWalkGeo mixedSplitStep cgU2 htree st hgd hpv
 
-theorem checkDenseTreeAux_false (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+theorem checkDenseTreeAux_false (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     ∀ (cert : DenseTreeCert) (fs : DenseFaceState) (dgc : DenseGraphCache) (dps : DenseDynState)
       (st0 st : LpGeoState),
       PathStateValid st0 (toM25PS fs) st →
@@ -1397,7 +1397,7 @@ theorem checkDenseTreeAux_false (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
 
 /-! ## §5 Master Root Theorem: `not_contravening_of_checkDenseTree` -/
 
-theorem not_contravening_of_checkDenseTree (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem not_contravening_of_checkDenseTree (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {L : fgraph ℕ} (hL' : GoodList L) (hnodes : GoodListNodesTl L hL')
     (cert : DenseTreeCert) (hchk : checkDenseTree L cert = true) :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)),
@@ -1417,7 +1417,7 @@ theorem not_contravening_of_checkDenseTree (hlpineq : LpIneqs) (hmain : lp_main_
       st st
       hpv hcv (denseDynValid_empty st dgc) hchk
 
-theorem not_contravening_of_checkDenseM3Batch (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem not_contravening_of_checkDenseM3Batch (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (xs : List (List (List Nat) × Nat × List Nat))
     (hchk : checkDenseM3Batch xs = true) :
     ∀ L ∈ xs.map Prod.fst, ∀ (hL' : GoodList L), GoodListNodesTl L hL' →

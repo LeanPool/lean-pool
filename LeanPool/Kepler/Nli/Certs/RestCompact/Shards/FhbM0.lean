@@ -25,199 +25,199 @@ open OxI
 open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
 open Kepler.Nli.Engines.RestCompact
 open Kepler.Nli.RestCompact.FhbM0
-open Kepler.Nli.RestCompact.Shards.FhbM0_Defs
+open Kepler.Nli.RestCompact.Shards.FhbM0Defs
 
 
 /-- Six-coordinate rational domain for upstream entry `y1deriv_y4le252_box`. -/
-noncomputable abbrev y1deriv_y4le252_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S00.y1deriv_y4le252_box
+noncomputable abbrev y1derivY4le252Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S00.y1derivY4le252Box
 /-- Interval proof tree for the residual inequality for upstream entry `y1deriv_y4le252_tree`. -/
-noncomputable abbrev y1deriv_y4le252_tree : RestTree := Kepler.Nli.RestCompact.Shards.FhbM0_S00.y1deriv_y4le252_tree
-theorem y1deriv_y4le252_ok : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4
-    y1deriv_y4le252_box y1deriv_y4le252_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S00.y1deriv_y4le252_ok
+noncomputable abbrev y1derivY4le252Tree : RestTree := Kepler.Nli.RestCompact.Shards.FhbM0S00.y1derivY4le252Tree
+theorem y1deriv_y4le252_ok : checkRestTreeAnalytic56 y1derivY4le252Dags [.rad2Gt2] [] .v4
+    y1derivY4le252Box y1derivY4le252Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S00.y1deriv_y4le252_ok
 
 /-- Six-coordinate rational domain for upstream entry `y1deriv_y4ge252_box`. -/
-noncomputable abbrev y1deriv_y4ge252_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S00.y1deriv_y4ge252_box
+noncomputable abbrev y1derivY4ge252Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S00.y1derivY4ge252Box
 /-- Interval proof tree for the residual inequality for upstream entry `y1deriv_y4ge252_tree`. -/
-noncomputable abbrev y1deriv_y4ge252_tree : RestTree := Kepler.Nli.RestCompact.Shards.FhbM0_S00.y1deriv_y4ge252_tree
-theorem y1deriv_y4ge252_ok : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4
-    y1deriv_y4ge252_box y1deriv_y4ge252_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S00.y1deriv_y4ge252_ok
+noncomputable abbrev y1derivY4ge252Tree : RestTree := Kepler.Nli.RestCompact.Shards.FhbM0S00.y1derivY4ge252Tree
+theorem y1deriv_y4ge252_ok : checkRestTreeAnalytic56 y1derivY4ge252Dags [.rad2Gt2] [] .v4
+    y1derivY4ge252Box y1derivY4ge252Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S00.y1deriv_y4ge252_ok
 
 /-- Six-coordinate rational domain for upstream entry `fhb_out_s1_box`. -/
-noncomputable abbrev fhb_out_s1_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S01.fhb_out_s1_box
+noncomputable abbrev fhbOutS1Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S01.fhbOutS1Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_out_s1_tree`. -/
-noncomputable abbrev fhb_out_s1_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S01.fhb_out_s1_tree
-theorem fhb_out_s1_ok : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_box fhb_out_s1_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S01.fhb_out_s1_ok
+noncomputable abbrev fhbOutS1Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S01.fhbOutS1Tree
+theorem fhb_out_s1_ok : checkFhbM0TreeAnalytic56 fhbOutS1Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .z2_15_24 fhbOutS1Box fhbOutS1Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S01.fhb_out_s1_ok
 
 /-- Six-coordinate rational domain for upstream entry `fhb_out_s2_box`. -/
-noncomputable abbrev fhb_out_s2_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S02.fhb_out_s2_box
+noncomputable abbrev fhbOutS2Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S02.fhbOutS2Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_out_s2_tree`. -/
-noncomputable abbrev fhb_out_s2_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S02.fhb_out_s2_tree
-theorem fhb_out_s2_ok : checkFhbM0TreeAnalytic56 fhb_out_s2_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .id fhb_out_s2_box fhb_out_s2_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S02.fhb_out_s2_ok
+noncomputable abbrev fhbOutS2Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S02.fhbOutS2Tree
+theorem fhb_out_s2_ok : checkFhbM0TreeAnalytic56 fhbOutS2Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .id fhbOutS2Box fhbOutS2Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S02.fhb_out_s2_ok
 
 /-- Six-coordinate rational domain for upstream entry `fhb_out_s3_box`. -/
-noncomputable abbrev fhb_out_s3_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S02.fhb_out_s3_box
+noncomputable abbrev fhbOutS3Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S02.fhbOutS3Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_out_s3_tree`. -/
-noncomputable abbrev fhb_out_s3_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S02.fhb_out_s3_tree
-theorem fhb_out_s3_ok : checkFhbM0TreeAnalytic56 fhb_out_s3_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s3_box fhb_out_s3_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S02.fhb_out_s3_ok
+noncomputable abbrev fhbOutS3Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S02.fhbOutS3Tree
+theorem fhb_out_s3_ok : checkFhbM0TreeAnalytic56 fhbOutS3Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .z2_15_24 fhbOutS3Box fhbOutS3Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S02.fhb_out_s3_ok
 
 /-- Six-coordinate rational domain for upstream entry `fhb_out_s4_box`. -/
-noncomputable abbrev fhb_out_s4_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S03.fhb_out_s4_box
+noncomputable abbrev fhbOutS4Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S03.fhbOutS4Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_out_s4_tree`. -/
-noncomputable abbrev fhb_out_s4_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S03.fhb_out_s4_tree
-theorem fhb_out_s4_ok : checkFhbM0TreeAnalytic56 fhb_out_s4_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s4_box fhb_out_s4_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S03.fhb_out_s4_ok
+noncomputable abbrev fhbOutS4Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S03.fhbOutS4Tree
+theorem fhb_out_s4_ok : checkFhbM0TreeAnalytic56 fhbOutS4Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .z2_15_24 fhbOutS4Box fhbOutS4Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S03.fhb_out_s4_ok
 
 /-- Six-coordinate rational domain for upstream entry `fhb_in_s1_box`. -/
-noncomputable abbrev fhb_in_s1_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S04.fhb_in_s1_box
+noncomputable abbrev fhbInS1Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S04.fhbInS1Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_in_s1_tree`. -/
-noncomputable abbrev fhb_in_s1_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S04.fhb_in_s1_tree
-theorem fhb_in_s1_ok : checkFhbM0TreeAnalytic56 fhb_in_s1_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .z2_15_24 fhb_in_s1_box fhb_in_s1_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S04.fhb_in_s1_ok
+noncomputable abbrev fhbInS1Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S04.fhbInS1Tree
+theorem fhb_in_s1_ok : checkFhbM0TreeAnalytic56 fhbInS1Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .z2_15_24 fhbInS1Box fhbInS1Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S04.fhb_in_s1_ok
 
 /-- Six-coordinate rational domain for upstream entry `fhb_in_s2_box`. -/
-noncomputable abbrev fhb_in_s2_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S05.fhb_in_s2_box
+noncomputable abbrev fhbInS2Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S05.fhbInS2Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_in_s2_tree`. -/
-noncomputable abbrev fhb_in_s2_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S05.fhb_in_s2_tree
-theorem fhb_in_s2_ok : checkFhbM0TreeAnalytic56 fhb_in_s2_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .id fhb_in_s2_box fhb_in_s2_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S05.fhb_in_s2_ok
+noncomputable abbrev fhbInS2Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S05.fhbInS2Tree
+theorem fhb_in_s2_ok : checkFhbM0TreeAnalytic56 fhbInS2Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .id fhbInS2Box fhbInS2Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S05.fhb_in_s2_ok
 
 /-- Six-coordinate rational domain for upstream entry `fhb_in_s3_box`. -/
-noncomputable abbrev fhb_in_s3_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S05.fhb_in_s3_box
+noncomputable abbrev fhbInS3Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S05.fhbInS3Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_in_s3_tree`. -/
-noncomputable abbrev fhb_in_s3_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S05.fhb_in_s3_tree
-theorem fhb_in_s3_ok : checkFhbM0TreeAnalytic56 fhb_in_s3_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .z2_15_24 fhb_in_s3_box fhb_in_s3_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S05.fhb_in_s3_ok
+noncomputable abbrev fhbInS3Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S05.fhbInS3Tree
+theorem fhb_in_s3_ok : checkFhbM0TreeAnalytic56 fhbInS3Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .z2_15_24 fhbInS3Box fhbInS3Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S05.fhb_in_s3_ok
 
 /-- Six-coordinate rational domain for upstream entry `fhb_in_s4_box`. -/
-noncomputable abbrev fhb_in_s4_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S04.fhb_in_s4_box
+noncomputable abbrev fhbInS4Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S04.fhbInS4Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_in_s4_tree`. -/
-noncomputable abbrev fhb_in_s4_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S04.fhb_in_s4_tree
-theorem fhb_in_s4_ok : checkFhbM0TreeAnalytic56 fhb_in_s4_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .z2_15_24 fhb_in_s4_box fhb_in_s4_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S04.fhb_in_s4_ok
+noncomputable abbrev fhbInS4Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S04.fhbInS4Tree
+theorem fhb_in_s4_ok : checkFhbM0TreeAnalytic56 fhbInS4Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .z2_15_24 fhbInS4Box fhbInS4Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S04.fhb_in_s4_ok
 
 /-- Six-coordinate rational domain for upstream entry `m54_out_s1_box`. -/
-noncomputable abbrev m54_out_s1_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S00.m54_out_s1_box
+noncomputable abbrev m54OutS1Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S00.m54OutS1Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_out_s1_tree`. -/
-noncomputable abbrev m54_out_s1_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S00.m54_out_s1_tree
-theorem m54_out_s1_ok : checkFhbM0TreeAnalytic56 m54_out_s1_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_box m54_out_s1_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S00.m54_out_s1_ok
+noncomputable abbrev m54OutS1Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S00.m54OutS1Tree
+theorem m54_out_s1_ok : checkFhbM0TreeAnalytic56 m54OutS1Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .z2_15_24 m54OutS1Box m54OutS1Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S00.m54_out_s1_ok
 
 /-- Six-coordinate rational domain for upstream entry `m54_out_s2_box`. -/
-noncomputable abbrev m54_out_s2_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S01.m54_out_s2_box
+noncomputable abbrev m54OutS2Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S01.m54OutS2Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_out_s2_tree`. -/
-noncomputable abbrev m54_out_s2_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S01.m54_out_s2_tree
-theorem m54_out_s2_ok : checkFhbM0TreeAnalytic56 m54_out_s2_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .id m54_out_s2_box m54_out_s2_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S01.m54_out_s2_ok
+noncomputable abbrev m54OutS2Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S01.m54OutS2Tree
+theorem m54_out_s2_ok : checkFhbM0TreeAnalytic56 m54OutS2Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .id m54OutS2Box m54OutS2Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S01.m54_out_s2_ok
 
 /-- Six-coordinate rational domain for upstream entry `m54_out_s3_box`. -/
-noncomputable abbrev m54_out_s3_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S05.m54_out_s3_box
+noncomputable abbrev m54OutS3Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S05.m54OutS3Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_out_s3_tree`. -/
-noncomputable abbrev m54_out_s3_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S05.m54_out_s3_tree
-theorem m54_out_s3_ok : checkFhbM0TreeAnalytic56 m54_out_s3_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s3_box m54_out_s3_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S05.m54_out_s3_ok
+noncomputable abbrev m54OutS3Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S05.m54OutS3Tree
+theorem m54_out_s3_ok : checkFhbM0TreeAnalytic56 m54OutS3Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .z2_15_24 m54OutS3Box m54OutS3Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S05.m54_out_s3_ok
 
 /-- Six-coordinate rational domain for upstream entry `m54_out_s4_box`. -/
-noncomputable abbrev m54_out_s4_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S05.m54_out_s4_box
+noncomputable abbrev m54OutS4Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S05.m54OutS4Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_out_s4_tree`. -/
-noncomputable abbrev m54_out_s4_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S05.m54_out_s4_tree
-theorem m54_out_s4_ok : checkFhbM0TreeAnalytic56 m54_out_s4_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s4_box m54_out_s4_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S05.m54_out_s4_ok
+noncomputable abbrev m54OutS4Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S05.m54OutS4Tree
+theorem m54_out_s4_ok : checkFhbM0TreeAnalytic56 m54OutS4Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .z2_15_24 m54OutS4Box m54OutS4Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S05.m54_out_s4_ok
 
 /-- Six-coordinate rational domain for upstream entry `m54_in_s1_box`. -/
-noncomputable abbrev m54_in_s1_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S05.m54_in_s1_box
+noncomputable abbrev m54InS1Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S05.m54InS1Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_in_s1_tree`. -/
-noncomputable abbrev m54_in_s1_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S05.m54_in_s1_tree
-theorem m54_in_s1_ok : checkFhbM0TreeAnalytic56 m54_in_s1_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .z2_15_24 m54_in_s1_box m54_in_s1_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S05.m54_in_s1_ok
+noncomputable abbrev m54InS1Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S05.m54InS1Tree
+theorem m54_in_s1_ok : checkFhbM0TreeAnalytic56 m54InS1Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .z2_15_24 m54InS1Box m54InS1Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S05.m54_in_s1_ok
 
 /-- Six-coordinate rational domain for upstream entry `m54_in_s2_box`. -/
-noncomputable abbrev m54_in_s2_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S01.m54_in_s2_box
+noncomputable abbrev m54InS2Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S01.m54InS2Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_in_s2_tree`. -/
-noncomputable abbrev m54_in_s2_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S01.m54_in_s2_tree
-theorem m54_in_s2_ok : checkFhbM0TreeAnalytic56 m54_in_s2_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .id m54_in_s2_box m54_in_s2_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S01.m54_in_s2_ok
+noncomputable abbrev m54InS2Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S01.m54InS2Tree
+theorem m54_in_s2_ok : checkFhbM0TreeAnalytic56 m54InS2Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .id m54InS2Box m54InS2Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S01.m54_in_s2_ok
 
 /-- Six-coordinate rational domain for upstream entry `m54_in_s3_box`. -/
-noncomputable abbrev m54_in_s3_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S04.m54_in_s3_box
+noncomputable abbrev m54InS3Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S04.m54InS3Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_in_s3_tree`. -/
-noncomputable abbrev m54_in_s3_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S04.m54_in_s3_tree
-theorem m54_in_s3_ok : checkFhbM0TreeAnalytic56 m54_in_s3_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .z2_15_24 m54_in_s3_box m54_in_s3_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S04.m54_in_s3_ok
+noncomputable abbrev m54InS3Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S04.m54InS3Tree
+theorem m54_in_s3_ok : checkFhbM0TreeAnalytic56 m54InS3Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .z2_15_24 m54InS3Box m54InS3Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S04.m54_in_s3_ok
 
 /-- Six-coordinate rational domain for upstream entry `m54_in_s4_box`. -/
-noncomputable abbrev m54_in_s4_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S02.m54_in_s4_box
+noncomputable abbrev m54InS4Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S02.m54InS4Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `m54_in_s4_tree`. -/
-noncomputable abbrev m54_in_s4_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S02.m54_in_s4_tree
-theorem m54_in_s4_ok : checkFhbM0TreeAnalytic56 m54_in_s4_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .z2_15_24 m54_in_s4_box m54_in_s4_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S02.m54_in_s4_ok
+noncomputable abbrev m54InS4Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S02.m54InS4Tree
+theorem m54_in_s4_ok : checkFhbM0TreeAnalytic56 m54InS4Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .z2_15_24 m54InS4Box m54InS4Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S02.m54_in_s4_ok
 
 /-- Six-coordinate rational domain for upstream entry `l54_out_s1_box`. -/
-noncomputable abbrev l54_out_s1_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S03.l54_out_s1_box
+noncomputable abbrev l54OutS1Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S03.l54OutS1Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `l54_out_s1_tree`. -/
-noncomputable abbrev l54_out_s1_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S03.l54_out_s1_tree
-theorem l54_out_s1_ok : checkFhbM0TreeAnalytic56 l54_out_s1_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .z2_15_24 l54_out_s1_box l54_out_s1_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S03.l54_out_s1_ok
+noncomputable abbrev l54OutS1Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S03.l54OutS1Tree
+theorem l54_out_s1_ok : checkFhbM0TreeAnalytic56 l54OutS1Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .z2_15_24 l54OutS1Box l54OutS1Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S03.l54_out_s1_ok
 
 /-- Six-coordinate rational domain for upstream entry `l54_out_s2_box`. -/
-noncomputable abbrev l54_out_s2_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S05.l54_out_s2_box
+noncomputable abbrev l54OutS2Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S05.l54OutS2Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `l54_out_s2_tree`. -/
-noncomputable abbrev l54_out_s2_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S05.l54_out_s2_tree
-theorem l54_out_s2_ok : checkFhbM0TreeAnalytic56 l54_out_s2_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .id l54_out_s2_box l54_out_s2_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S05.l54_out_s2_ok
+noncomputable abbrev l54OutS2Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S05.l54OutS2Tree
+theorem l54_out_s2_ok : checkFhbM0TreeAnalytic56 l54OutS2Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .id l54OutS2Box l54OutS2Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S05.l54_out_s2_ok
 
 /-- Six-coordinate rational domain for upstream entry `l54_out_s3_box`. -/
-noncomputable abbrev l54_out_s3_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S03.l54_out_s3_box
+noncomputable abbrev l54OutS3Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S03.l54OutS3Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `l54_out_s3_tree`. -/
-noncomputable abbrev l54_out_s3_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S03.l54_out_s3_tree
-theorem l54_out_s3_ok : checkFhbM0TreeAnalytic56 l54_out_s3_dags true (some ⟨(6627 : Int), 2499⟩)
-    (some ⟨(421 : Int), 199⟩) .z2_15_24 l54_out_s3_box l54_out_s3_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S03.l54_out_s3_ok
+noncomputable abbrev l54OutS3Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S03.l54OutS3Tree
+theorem l54_out_s3_ok : checkFhbM0TreeAnalytic56 l54OutS3Dags true (some ⟨(6627 : Int), 2499⟩)
+    (some ⟨(421 : Int), 199⟩) .z2_15_24 l54OutS3Box l54OutS3Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S03.l54_out_s3_ok
 
 /-- Six-coordinate rational domain for upstream entry `l54_in_s1_box`. -/
-noncomputable abbrev l54_in_s1_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S05.l54_in_s1_box
+noncomputable abbrev l54InS1Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S05.l54InS1Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `l54_in_s1_tree`. -/
-noncomputable abbrev l54_in_s1_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S05.l54_in_s1_tree
-theorem l54_in_s1_ok : checkFhbM0TreeAnalytic56 l54_in_s1_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .z2_15_24 l54_in_s1_box l54_in_s1_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S05.l54_in_s1_ok
+noncomputable abbrev l54InS1Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S05.l54InS1Tree
+theorem l54_in_s1_ok : checkFhbM0TreeAnalytic56 l54InS1Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .z2_15_24 l54InS1Box l54InS1Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S05.l54_in_s1_ok
 
 /-- Six-coordinate rational domain for upstream entry `l54_in_s2_box`. -/
-noncomputable abbrev l54_in_s2_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S05.l54_in_s2_box
+noncomputable abbrev l54InS2Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S05.l54InS2Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `l54_in_s2_tree`. -/
-noncomputable abbrev l54_in_s2_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S05.l54_in_s2_tree
-theorem l54_in_s2_ok : checkFhbM0TreeAnalytic56 l54_in_s2_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .id l54_in_s2_box l54_in_s2_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S05.l54_in_s2_ok
+noncomputable abbrev l54InS2Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S05.l54InS2Tree
+theorem l54_in_s2_ok : checkFhbM0TreeAnalytic56 l54InS2Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .id l54InS2Box l54InS2Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S05.l54_in_s2_ok
 
 /-- Six-coordinate rational domain for upstream entry `l54_in_s3_box`. -/
-noncomputable abbrev l54_in_s3_box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0_S04.l54_in_s3_box
+noncomputable abbrev l54InS3Box : CBox6 := Kepler.Nli.RestCompact.Shards.FhbM0S04.l54InS3Box
 /-- Subdivision tree for the first gamma4 bound for upstream entry `l54_in_s3_tree`. -/
-noncomputable abbrev l54_in_s3_tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0_S04.l54_in_s3_tree
-theorem l54_in_s3_ok : checkFhbM0TreeAnalytic56 l54_in_s3_dags true (some ⟨(6627 : Int), 2499⟩) none
-    .z2_15_24 l54_in_s3_box l54_in_s3_tree = true :=
-  Kepler.Nli.RestCompact.Shards.FhbM0_S04.l54_in_s3_ok
+noncomputable abbrev l54InS3Tree : FhbM0Tree := Kepler.Nli.RestCompact.Shards.FhbM0S04.l54InS3Tree
+theorem l54_in_s3_ok : checkFhbM0TreeAnalytic56 l54InS3Dags true (some ⟨(6627 : Int), 2499⟩) none
+    .z2_15_24 l54InS3Box l54InS3Tree = true :=
+  Kepler.Nli.RestCompact.Shards.FhbM0S04.l54_in_s3_ok
 
 end Kepler.Nli.RestCompact.Shards.FhbM0

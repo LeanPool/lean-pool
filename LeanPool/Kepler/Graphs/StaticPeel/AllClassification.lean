@@ -64,7 +64,7 @@ theorem tamePlanarS7_to_staticFgraph {α : Type*} [DecidableEq α]
       AllUniq L ∧ GoodListNodesStatic L hL ∧
       H.Iso (HL L hL) ∧
       StaticIsRestricted (HL L hL) ∧
-      tameTightS7_fgraph L ∧
+      tameTightS7Fgraph L ∧
       (∀ F ∈ L, F.length ≤ maxFace) := by
   obtain ⟨wH, hadm⟩ := hS7
   have hres := staticTamePlanar_isRestricted htp
@@ -104,7 +104,7 @@ theorem static_tame_classification_tri_fgraph
     {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
     (hRest : StaticIsRestricted (HL L hL))
-    (htame : tameTightS7_fgraph L)
+    (htame : tameTightS7Fgraph L)
     (hmax3 : ∀ F ∈ L, F.length ≤ 3)
     (W : AzimTauWitness L) :
     inIso L {a | a ∈ Kepler.Graphs.StaticCert.TriArchTree.triArchTree.toListAux []} := by
@@ -156,7 +156,7 @@ theorem static_tame_classification_quad_fgraph
     {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
     (hRest : StaticIsRestricted (HL L hL))
-    (htame : tameTightS7_fgraph L)
+    (htame : tameTightS7Fgraph L)
     (hmax4 : ∀ F ∈ L, F.length ≤ 4)
     (hex4 : ∃ F ∈ L, F.length = 4)
     (W : AzimTauWitness L) :
@@ -240,7 +240,7 @@ theorem static_tame_classification_pent_fgraph
     {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
     (hRest : StaticIsRestricted (HL L hL))
-    (htame : tameTightS7_fgraph L)
+    (htame : tameTightS7Fgraph L)
     (hmax5 : ∀ F ∈ L, F.length ≤ 5)
     (hex5 : ∃ F ∈ L, F.length = 5)
     (W : AzimTauWitness L) :
@@ -289,7 +289,7 @@ theorem static_tame_classification_hex_fgraph
     {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
     (hRest : StaticIsRestricted (HL L hL))
-    (htame : tameTightS7_fgraph L)
+    (htame : tameTightS7Fgraph L)
     (hmax6 : ∀ F ∈ L, F.length ≤ 6)
     (hex6 : ∃ F ∈ L, F.length = 6)
     (W : AzimTauWitness L) :
@@ -337,7 +337,7 @@ theorem static_tame_classification_all_fgraph
     {L : fgraph ℕ} {hL : GoodList L}
     (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
     (hRest : StaticIsRestricted (HL L hL))
-    (htame : tameTightS7_fgraph L)
+    (htame : tameTightS7Fgraph L)
     (W : AzimTauWitness L) :
     inIso L {a | a ∈ Kepler.Graphs.StaticCert.TriArchTree.triArchTree.toListAux [] ++
                      Kepler.Graphs.StaticCert.QuadArchTree.quadArchTree.toListAux [] ++

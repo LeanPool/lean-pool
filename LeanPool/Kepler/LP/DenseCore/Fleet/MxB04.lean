@@ -20,7 +20,7 @@ open Kepler.Text.LP.DenseCore.Core
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_G09_217482711620`. -/
-@[expose] noncomputable def L_G09_217482711620 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6, 7], [5, 4, 3], [1, 0, 7], [5, 3, 8], [8, 3, 2], [8, 2, 9], [9, 2, 10], [10, 2, 1], [10, 1, 7], [10, 7, 11], [11, 7, 6], [6, 5, 12], [12, 5, 8], [12, 8, 9], [9, 10, 11], [12, 9, 11], [11, 6, 12]]
+@[expose] noncomputable def LG09At217482711620 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6, 7], [5, 4, 3], [1, 0, 7], [5, 3, 8], [8, 3, 2], [8, 2, 9], [9, 2, 10], [10, 2, 1], [10, 1, 7], [10, 7, 11], [11, 7, 6], [6, 5, 12], [12, 5, 8], [12, 8, 9], [9, 10, 11], [12, 9, 11], [11, 6, 12]]
 private noncomputable def lf_G09_217482711620_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 924, .r19 0 18, .r22 0 5803, .r20 1 924, .r19 1 18, .r22 1 5803, .r20 2 924,
     .r19 2 18, .r22 2 5803, .r2 3 273, .r20 3 924, .r19 3 18, .r22 3 5803, .r20 4 924, .r19 4 18,
@@ -1815,77 +1815,77 @@ private noncomputable def lf_G09_217482711620_70 : DenseTreeCertC :=
     277, .r36 3 277, .r36 4 277, .r36 6 277, .r36 7 277, .r36 8 277, .r36 9 277, .r36 10 277, .r36
     11 277, .r36 12 277, .r36 13 94, .r36 14 327, .r36 15 327, .r36 16 340, .r36 17 277, .r36 18
     277, .r36 19 327, .r36 20 327, .r36 21 327]
-private theorem sp_G09_217482711620_0 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 0) lf_G09_217482711620_0 = true := by decide +kernel
-private theorem sp_G09_217482711620_1 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 1) lf_G09_217482711620_1 = true := by decide +kernel
-private theorem sp_G09_217482711620_2 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 2) lf_G09_217482711620_2 = true := by decide +kernel
-private theorem sp_G09_217482711620_3 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 3) lf_G09_217482711620_3 = true := by decide +kernel
-private theorem sp_G09_217482711620_4 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 4) lf_G09_217482711620_4 = true := by decide +kernel
-private theorem sp_G09_217482711620_5 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 5) lf_G09_217482711620_5 = true := by decide +kernel
-private theorem sp_G09_217482711620_6 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 6) lf_G09_217482711620_6 = true := by decide +kernel
-private theorem sp_G09_217482711620_7 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 7) lf_G09_217482711620_7 = true := by decide +kernel
-private theorem sp_G09_217482711620_8 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 8) lf_G09_217482711620_8 = true := by decide +kernel
-private theorem sp_G09_217482711620_9 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 9) lf_G09_217482711620_9 = true := by decide +kernel
-private theorem sp_G09_217482711620_10 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 10) lf_G09_217482711620_10 = true := by decide +kernel
-private theorem sp_G09_217482711620_11 : checkDenseFaceC ((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 1) lf_G09_217482711620_11 = true := by decide +kernel
-private theorem sp_G09_217482711620_12 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 0) lf_G09_217482711620_12 = true := by decide +kernel
-private theorem sp_G09_217482711620_13 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 1) lf_G09_217482711620_13 = true := by decide +kernel
-private theorem sp_G09_217482711620_14 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 2) lf_G09_217482711620_14 = true := by decide +kernel
-private theorem sp_G09_217482711620_15 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 3) lf_G09_217482711620_15 = true := by decide +kernel
-private theorem sp_G09_217482711620_16 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 4) lf_G09_217482711620_16 = true := by decide +kernel
-private theorem sp_G09_217482711620_17 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 5) lf_G09_217482711620_17 = true := by decide +kernel
-private theorem sp_G09_217482711620_18 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 6) lf_G09_217482711620_18 = true := by decide +kernel
-private theorem sp_G09_217482711620_19 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 7) lf_G09_217482711620_19 = true := by decide +kernel
-private theorem sp_G09_217482711620_20 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 8) lf_G09_217482711620_20 = true := by decide +kernel
-private theorem sp_G09_217482711620_21 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 9) lf_G09_217482711620_21 = true := by decide +kernel
-private theorem sp_G09_217482711620_22 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 10) lf_G09_217482711620_22 = true := by decide +kernel
-private theorem sp_G09_217482711620_23 : checkDenseFaceC ((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 3) lf_G09_217482711620_23 = true := by decide +kernel
-private theorem sp_G09_217482711620_24 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 0) lf_G09_217482711620_24 = true := by decide +kernel
-private theorem sp_G09_217482711620_25 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 1) lf_G09_217482711620_25 = true := by decide +kernel
-private theorem sp_G09_217482711620_26 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 2) lf_G09_217482711620_26 = true := by decide +kernel
-private theorem sp_G09_217482711620_27 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 3) lf_G09_217482711620_27 = true := by decide +kernel
-private theorem sp_G09_217482711620_28 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 4) lf_G09_217482711620_28 = true := by decide +kernel
-private theorem sp_G09_217482711620_29 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 5) lf_G09_217482711620_29 = true := by decide +kernel
-private theorem sp_G09_217482711620_30 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 6) lf_G09_217482711620_30 = true := by decide +kernel
-private theorem sp_G09_217482711620_31 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 7) lf_G09_217482711620_31 = true := by decide +kernel
-private theorem sp_G09_217482711620_32 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 8) lf_G09_217482711620_32 = true := by decide +kernel
-private theorem sp_G09_217482711620_33 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 9) lf_G09_217482711620_33 = true := by decide +kernel
-private theorem sp_G09_217482711620_34 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 10) lf_G09_217482711620_34 = true := by decide +kernel
-private theorem sp_G09_217482711620_35 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 0) lf_G09_217482711620_35 = true := by decide +kernel
-private theorem sp_G09_217482711620_36 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 1) lf_G09_217482711620_36 = true := by decide +kernel
-private theorem sp_G09_217482711620_37 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 2) lf_G09_217482711620_37 = true := by decide +kernel
-private theorem sp_G09_217482711620_38 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 3) lf_G09_217482711620_38 = true := by decide +kernel
-private theorem sp_G09_217482711620_39 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 4) lf_G09_217482711620_39 = true := by decide +kernel
-private theorem sp_G09_217482711620_40 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 5) lf_G09_217482711620_40 = true := by decide +kernel
-private theorem sp_G09_217482711620_41 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 6) lf_G09_217482711620_41 = true := by decide +kernel
-private theorem sp_G09_217482711620_42 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 7) lf_G09_217482711620_42 = true := by decide +kernel
-private theorem sp_G09_217482711620_43 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 8) lf_G09_217482711620_43 = true := by decide +kernel
-private theorem sp_G09_217482711620_44 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 9) lf_G09_217482711620_44 = true := by decide +kernel
-private theorem sp_G09_217482711620_45 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 10) lf_G09_217482711620_45 = true := by decide +kernel
-private theorem sp_G09_217482711620_46 : checkDenseFaceC ((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 6) lf_G09_217482711620_46 = true := by decide +kernel
-private theorem sp_G09_217482711620_47 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 0) lf_G09_217482711620_47 = true := by decide +kernel
-private theorem sp_G09_217482711620_48 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 1) lf_G09_217482711620_48 = true := by decide +kernel
-private theorem sp_G09_217482711620_49 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 2) lf_G09_217482711620_49 = true := by decide +kernel
-private theorem sp_G09_217482711620_50 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 3) lf_G09_217482711620_50 = true := by decide +kernel
-private theorem sp_G09_217482711620_51 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 4) lf_G09_217482711620_51 = true := by decide +kernel
-private theorem sp_G09_217482711620_52 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 5) lf_G09_217482711620_52 = true := by decide +kernel
-private theorem sp_G09_217482711620_53 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 6) lf_G09_217482711620_53 = true := by decide +kernel
-private theorem sp_G09_217482711620_54 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 7) lf_G09_217482711620_54 = true := by decide +kernel
-private theorem sp_G09_217482711620_55 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 8) lf_G09_217482711620_55 = true := by decide +kernel
-private theorem sp_G09_217482711620_56 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 9) lf_G09_217482711620_56 = true := by decide +kernel
-private theorem sp_G09_217482711620_57 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 10) lf_G09_217482711620_57 = true := by decide +kernel
-private theorem sp_G09_217482711620_58 : checkDenseFaceC ((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 8) lf_G09_217482711620_58 = true := by decide +kernel
-private theorem sp_G09_217482711620_59 : checkDenseFaceC ((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 9) lf_G09_217482711620_59 = true := by decide +kernel
-private theorem sp_G09_217482711620_60 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 0) lf_G09_217482711620_60 = true := by decide +kernel
-private theorem sp_G09_217482711620_61 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 1) lf_G09_217482711620_61 = true := by decide +kernel
-private theorem sp_G09_217482711620_62 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 2) lf_G09_217482711620_62 = true := by decide +kernel
-private theorem sp_G09_217482711620_63 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 3) lf_G09_217482711620_63 = true := by decide +kernel
-private theorem sp_G09_217482711620_64 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 4) lf_G09_217482711620_64 = true := by decide +kernel
-private theorem sp_G09_217482711620_65 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 5) lf_G09_217482711620_65 = true := by decide +kernel
-private theorem sp_G09_217482711620_66 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 6) lf_G09_217482711620_66 = true := by decide +kernel
-private theorem sp_G09_217482711620_67 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 7) lf_G09_217482711620_67 = true := by decide +kernel
-private theorem sp_G09_217482711620_68 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 8) lf_G09_217482711620_68 = true := by decide +kernel
-private theorem sp_G09_217482711620_69 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 9) lf_G09_217482711620_69 = true := by decide +kernel
-private theorem sp_G09_217482711620_70 : checkDenseFaceC (((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 10) lf_G09_217482711620_70 = true := by decide +kernel
+private theorem sp_G09_217482711620_0 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 0) lf_G09_217482711620_0 = true := by decide +kernel
+private theorem sp_G09_217482711620_1 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 1) lf_G09_217482711620_1 = true := by decide +kernel
+private theorem sp_G09_217482711620_2 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 2) lf_G09_217482711620_2 = true := by decide +kernel
+private theorem sp_G09_217482711620_3 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 3) lf_G09_217482711620_3 = true := by decide +kernel
+private theorem sp_G09_217482711620_4 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 4) lf_G09_217482711620_4 = true := by decide +kernel
+private theorem sp_G09_217482711620_5 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 5) lf_G09_217482711620_5 = true := by decide +kernel
+private theorem sp_G09_217482711620_6 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 6) lf_G09_217482711620_6 = true := by decide +kernel
+private theorem sp_G09_217482711620_7 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 7) lf_G09_217482711620_7 = true := by decide +kernel
+private theorem sp_G09_217482711620_8 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 8) lf_G09_217482711620_8 = true := by decide +kernel
+private theorem sp_G09_217482711620_9 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 9) lf_G09_217482711620_9 = true := by decide +kernel
+private theorem sp_G09_217482711620_10 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 0).stepPent 0 4 5 6 7 10) lf_G09_217482711620_10 = true := by decide +kernel
+private theorem sp_G09_217482711620_11 : checkDenseFaceC ((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 1) lf_G09_217482711620_11 = true := by decide +kernel
+private theorem sp_G09_217482711620_12 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 0) lf_G09_217482711620_12 = true := by decide +kernel
+private theorem sp_G09_217482711620_13 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 1) lf_G09_217482711620_13 = true := by decide +kernel
+private theorem sp_G09_217482711620_14 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 2) lf_G09_217482711620_14 = true := by decide +kernel
+private theorem sp_G09_217482711620_15 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 3) lf_G09_217482711620_15 = true := by decide +kernel
+private theorem sp_G09_217482711620_16 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 4) lf_G09_217482711620_16 = true := by decide +kernel
+private theorem sp_G09_217482711620_17 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 5) lf_G09_217482711620_17 = true := by decide +kernel
+private theorem sp_G09_217482711620_18 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 6) lf_G09_217482711620_18 = true := by decide +kernel
+private theorem sp_G09_217482711620_19 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 7) lf_G09_217482711620_19 = true := by decide +kernel
+private theorem sp_G09_217482711620_20 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 8) lf_G09_217482711620_20 = true := by decide +kernel
+private theorem sp_G09_217482711620_21 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 9) lf_G09_217482711620_21 = true := by decide +kernel
+private theorem sp_G09_217482711620_22 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2).stepPent 0 4 5 6 7 10) lf_G09_217482711620_22 = true := by decide +kernel
+private theorem sp_G09_217482711620_23 : checkDenseFaceC ((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 3) lf_G09_217482711620_23 = true := by decide +kernel
+private theorem sp_G09_217482711620_24 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 0) lf_G09_217482711620_24 = true := by decide +kernel
+private theorem sp_G09_217482711620_25 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 1) lf_G09_217482711620_25 = true := by decide +kernel
+private theorem sp_G09_217482711620_26 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 2) lf_G09_217482711620_26 = true := by decide +kernel
+private theorem sp_G09_217482711620_27 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 3) lf_G09_217482711620_27 = true := by decide +kernel
+private theorem sp_G09_217482711620_28 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 4) lf_G09_217482711620_28 = true := by decide +kernel
+private theorem sp_G09_217482711620_29 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 5) lf_G09_217482711620_29 = true := by decide +kernel
+private theorem sp_G09_217482711620_30 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 6) lf_G09_217482711620_30 = true := by decide +kernel
+private theorem sp_G09_217482711620_31 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 7) lf_G09_217482711620_31 = true := by decide +kernel
+private theorem sp_G09_217482711620_32 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 8) lf_G09_217482711620_32 = true := by decide +kernel
+private theorem sp_G09_217482711620_33 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 9) lf_G09_217482711620_33 = true := by decide +kernel
+private theorem sp_G09_217482711620_34 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4).stepPent 0 4 5 6 7 10) lf_G09_217482711620_34 = true := by decide +kernel
+private theorem sp_G09_217482711620_35 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 0) lf_G09_217482711620_35 = true := by decide +kernel
+private theorem sp_G09_217482711620_36 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 1) lf_G09_217482711620_36 = true := by decide +kernel
+private theorem sp_G09_217482711620_37 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 2) lf_G09_217482711620_37 = true := by decide +kernel
+private theorem sp_G09_217482711620_38 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 3) lf_G09_217482711620_38 = true := by decide +kernel
+private theorem sp_G09_217482711620_39 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 4) lf_G09_217482711620_39 = true := by decide +kernel
+private theorem sp_G09_217482711620_40 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 5) lf_G09_217482711620_40 = true := by decide +kernel
+private theorem sp_G09_217482711620_41 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 6) lf_G09_217482711620_41 = true := by decide +kernel
+private theorem sp_G09_217482711620_42 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 7) lf_G09_217482711620_42 = true := by decide +kernel
+private theorem sp_G09_217482711620_43 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 8) lf_G09_217482711620_43 = true := by decide +kernel
+private theorem sp_G09_217482711620_44 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 9) lf_G09_217482711620_44 = true := by decide +kernel
+private theorem sp_G09_217482711620_45 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5).stepPent 0 4 5 6 7 10) lf_G09_217482711620_45 = true := by decide +kernel
+private theorem sp_G09_217482711620_46 : checkDenseFaceC ((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 6) lf_G09_217482711620_46 = true := by decide +kernel
+private theorem sp_G09_217482711620_47 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 0) lf_G09_217482711620_47 = true := by decide +kernel
+private theorem sp_G09_217482711620_48 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 1) lf_G09_217482711620_48 = true := by decide +kernel
+private theorem sp_G09_217482711620_49 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 2) lf_G09_217482711620_49 = true := by decide +kernel
+private theorem sp_G09_217482711620_50 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 3) lf_G09_217482711620_50 = true := by decide +kernel
+private theorem sp_G09_217482711620_51 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 4) lf_G09_217482711620_51 = true := by decide +kernel
+private theorem sp_G09_217482711620_52 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 5) lf_G09_217482711620_52 = true := by decide +kernel
+private theorem sp_G09_217482711620_53 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 6) lf_G09_217482711620_53 = true := by decide +kernel
+private theorem sp_G09_217482711620_54 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 7) lf_G09_217482711620_54 = true := by decide +kernel
+private theorem sp_G09_217482711620_55 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 8) lf_G09_217482711620_55 = true := by decide +kernel
+private theorem sp_G09_217482711620_56 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 9) lf_G09_217482711620_56 = true := by decide +kernel
+private theorem sp_G09_217482711620_57 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 7).stepPent 0 4 5 6 7 10) lf_G09_217482711620_57 = true := by decide +kernel
+private theorem sp_G09_217482711620_58 : checkDenseFaceC ((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 8) lf_G09_217482711620_58 = true := by decide +kernel
+private theorem sp_G09_217482711620_59 : checkDenseFaceC ((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 9) lf_G09_217482711620_59 = true := by decide +kernel
+private theorem sp_G09_217482711620_60 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 0) lf_G09_217482711620_60 = true := by decide +kernel
+private theorem sp_G09_217482711620_61 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 1) lf_G09_217482711620_61 = true := by decide +kernel
+private theorem sp_G09_217482711620_62 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 2) lf_G09_217482711620_62 = true := by decide +kernel
+private theorem sp_G09_217482711620_63 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 3) lf_G09_217482711620_63 = true := by decide +kernel
+private theorem sp_G09_217482711620_64 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 4) lf_G09_217482711620_64 = true := by decide +kernel
+private theorem sp_G09_217482711620_65 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 5) lf_G09_217482711620_65 = true := by decide +kernel
+private theorem sp_G09_217482711620_66 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 6) lf_G09_217482711620_66 = true := by decide +kernel
+private theorem sp_G09_217482711620_67 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 7) lf_G09_217482711620_67 = true := by decide +kernel
+private theorem sp_G09_217482711620_68 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 8) lf_G09_217482711620_68 = true := by decide +kernel
+private theorem sp_G09_217482711620_69 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 9) lf_G09_217482711620_69 = true := by decide +kernel
+private theorem sp_G09_217482711620_70 : checkDenseFaceC (((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10).stepPent 0 4 5 6 7 10) lf_G09_217482711620_70 = true := by decide +kernel
 private noncomputable def certC_G09_217482711620 : DenseTreeCertC :=
   (.pent 0 1 2 3 4 (.pent 0 4 5 6 7 lf_G09_217482711620_0 lf_G09_217482711620_1
     lf_G09_217482711620_2 lf_G09_217482711620_3 lf_G09_217482711620_4 lf_G09_217482711620_5
@@ -1907,9 +1907,9 @@ private noncomputable def certC_G09_217482711620 : DenseTreeCertC :=
     lf_G09_217482711620_61 lf_G09_217482711620_62 lf_G09_217482711620_63 lf_G09_217482711620_64
     lf_G09_217482711620_65 lf_G09_217482711620_66 lf_G09_217482711620_67 lf_G09_217482711620_68
     lf_G09_217482711620_69 lf_G09_217482711620_70))
-private theorem okC_G09_217482711620 : checkDenseTreeC L_G09_217482711620 certC_G09_217482711620 =
+private theorem okC_G09_217482711620 : checkDenseTreeC LG09At217482711620 certC_G09_217482711620 =
     true :=
-  (face_pent_okC (DenseFaceState.root L_G09_217482711620) 0 1 2 3 4 (.pent 0 4 5 6 7
+  (face_pent_okC (DenseFaceState.root LG09At217482711620) 0 1 2 3 4 (.pent 0 4 5 6 7
     lf_G09_217482711620_0 lf_G09_217482711620_1 lf_G09_217482711620_2 lf_G09_217482711620_3
     lf_G09_217482711620_4 lf_G09_217482711620_5 lf_G09_217482711620_6 lf_G09_217482711620_7
     lf_G09_217482711620_8 lf_G09_217482711620_9 lf_G09_217482711620_10) lf_G09_217482711620_11
@@ -1930,35 +1930,35 @@ private theorem okC_G09_217482711620 : checkDenseTreeC L_G09_217482711620 certC_
     lf_G09_217482711620_63 lf_G09_217482711620_64 lf_G09_217482711620_65 lf_G09_217482711620_66
     lf_G09_217482711620_67 lf_G09_217482711620_68 lf_G09_217482711620_69 lf_G09_217482711620_70) (by
     decide +kernel) (by decide +kernel) (face_pent_okC ((DenseFaceState.root
-    L_G09_217482711620).stepPent 0 1 2 3 4 0) 0 4 5 6 7 lf_G09_217482711620_0 lf_G09_217482711620_1
+    LG09At217482711620).stepPent 0 1 2 3 4 0) 0 4 5 6 7 lf_G09_217482711620_0 lf_G09_217482711620_1
     lf_G09_217482711620_2 lf_G09_217482711620_3 lf_G09_217482711620_4 lf_G09_217482711620_5
     lf_G09_217482711620_6 lf_G09_217482711620_7 lf_G09_217482711620_8 lf_G09_217482711620_9
     lf_G09_217482711620_10 (by decide +kernel) (by decide +kernel) sp_G09_217482711620_0
     sp_G09_217482711620_1 sp_G09_217482711620_2 sp_G09_217482711620_3 sp_G09_217482711620_4
     sp_G09_217482711620_5 sp_G09_217482711620_6 sp_G09_217482711620_7 sp_G09_217482711620_8
     sp_G09_217482711620_9 sp_G09_217482711620_10) sp_G09_217482711620_11 (face_pent_okC
-    ((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 2) 0 4 5 6 7 lf_G09_217482711620_12
+    ((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 2) 0 4 5 6 7 lf_G09_217482711620_12
     lf_G09_217482711620_13 lf_G09_217482711620_14 lf_G09_217482711620_15 lf_G09_217482711620_16
     lf_G09_217482711620_17 lf_G09_217482711620_18 lf_G09_217482711620_19 lf_G09_217482711620_20
     lf_G09_217482711620_21 lf_G09_217482711620_22 (by decide +kernel) (by decide +kernel)
     sp_G09_217482711620_12 sp_G09_217482711620_13 sp_G09_217482711620_14 sp_G09_217482711620_15
     sp_G09_217482711620_16 sp_G09_217482711620_17 sp_G09_217482711620_18 sp_G09_217482711620_19
     sp_G09_217482711620_20 sp_G09_217482711620_21 sp_G09_217482711620_22) sp_G09_217482711620_23
-    (face_pent_okC ((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 4) 0 4 5 6 7
+    (face_pent_okC ((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 4) 0 4 5 6 7
     lf_G09_217482711620_24 lf_G09_217482711620_25 lf_G09_217482711620_26 lf_G09_217482711620_27
     lf_G09_217482711620_28 lf_G09_217482711620_29 lf_G09_217482711620_30 lf_G09_217482711620_31
     lf_G09_217482711620_32 lf_G09_217482711620_33 lf_G09_217482711620_34 (by decide +kernel) (by
     decide +kernel) sp_G09_217482711620_24 sp_G09_217482711620_25 sp_G09_217482711620_26
     sp_G09_217482711620_27 sp_G09_217482711620_28 sp_G09_217482711620_29 sp_G09_217482711620_30
     sp_G09_217482711620_31 sp_G09_217482711620_32 sp_G09_217482711620_33 sp_G09_217482711620_34)
-    (face_pent_okC ((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 5) 0 4 5 6 7
+    (face_pent_okC ((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 5) 0 4 5 6 7
     lf_G09_217482711620_35 lf_G09_217482711620_36 lf_G09_217482711620_37 lf_G09_217482711620_38
     lf_G09_217482711620_39 lf_G09_217482711620_40 lf_G09_217482711620_41 lf_G09_217482711620_42
     lf_G09_217482711620_43 lf_G09_217482711620_44 lf_G09_217482711620_45 (by decide +kernel) (by
     decide +kernel) sp_G09_217482711620_35 sp_G09_217482711620_36 sp_G09_217482711620_37
     sp_G09_217482711620_38 sp_G09_217482711620_39 sp_G09_217482711620_40 sp_G09_217482711620_41
     sp_G09_217482711620_42 sp_G09_217482711620_43 sp_G09_217482711620_44 sp_G09_217482711620_45)
-    sp_G09_217482711620_46 (face_pent_okC ((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3
+    sp_G09_217482711620_46 (face_pent_okC ((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3
     4 7) 0 4 5 6 7 lf_G09_217482711620_47 lf_G09_217482711620_48 lf_G09_217482711620_49
     lf_G09_217482711620_50 lf_G09_217482711620_51 lf_G09_217482711620_52 lf_G09_217482711620_53
     lf_G09_217482711620_54 lf_G09_217482711620_55 lf_G09_217482711620_56 lf_G09_217482711620_57 (by
@@ -1966,7 +1966,7 @@ private theorem okC_G09_217482711620 : checkDenseTreeC L_G09_217482711620 certC_
     sp_G09_217482711620_49 sp_G09_217482711620_50 sp_G09_217482711620_51 sp_G09_217482711620_52
     sp_G09_217482711620_53 sp_G09_217482711620_54 sp_G09_217482711620_55 sp_G09_217482711620_56
     sp_G09_217482711620_57) sp_G09_217482711620_58 sp_G09_217482711620_59 (face_pent_okC
-    ((DenseFaceState.root L_G09_217482711620).stepPent 0 1 2 3 4 10) 0 4 5 6 7
+    ((DenseFaceState.root LG09At217482711620).stepPent 0 1 2 3 4 10) 0 4 5 6 7
     lf_G09_217482711620_60 lf_G09_217482711620_61 lf_G09_217482711620_62 lf_G09_217482711620_63
     lf_G09_217482711620_64 lf_G09_217482711620_65 lf_G09_217482711620_66 lf_G09_217482711620_67
     lf_G09_217482711620_68 lf_G09_217482711620_69 lf_G09_217482711620_70 (by decide +kernel) (by
@@ -1975,13 +1975,13 @@ private theorem okC_G09_217482711620 : checkDenseTreeC L_G09_217482711620 certC_
     sp_G09_217482711620_67 sp_G09_217482711620_68 sp_G09_217482711620_69 sp_G09_217482711620_70))
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_G09_217482711620`. -/
-noncomputable def cert_G09_217482711620 : DenseTreeCert := certC_G09_217482711620.toDenseTreeCert
-theorem ok_G09_217482711620 : checkDenseTree L_G09_217482711620 cert_G09_217482711620 = true :=
-  checkDenseTreeC_sound L_G09_217482711620 certC_G09_217482711620 okC_G09_217482711620
+noncomputable def certG09At217482711620 : DenseTreeCert := certC_G09_217482711620.toDenseTreeCert
+theorem ok_G09_217482711620 : checkDenseTree LG09At217482711620 certG09At217482711620 = true :=
+  checkDenseTreeC_sound LG09At217482711620 certC_G09_217482711620 okC_G09_217482711620
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_G10_215863975889`. -/
-@[expose] noncomputable def L_G10_215863975889 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 3], [5, 3, 6], [6, 3, 2], [6, 2, 7], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 0], [9, 0, 10], [10, 0, 5], [10, 5, 11], [11, 5, 6], [11, 6, 7], [11, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 10], [10, 11, 12]]
+@[expose] noncomputable def LG10At215863975889 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 3], [5, 3, 6], [6, 3, 2], [6, 2, 7], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 0], [9, 0, 10], [10, 0, 5], [10, 5, 11], [11, 5, 6], [11, 6, 7], [11, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 10], [10, 11, 12]]
 private noncomputable def lf_G10_215863975889_0 : DenseTreeCertC :=
   .leaf false 4 [.r20 0 6872, .r18 0 2423, .r22 0 43180, .r20 1 6872, .r18 1 2423, .r22 1 43180, .r2
     2 3120, .r20 2 6872, .r18 2 1851, .r22 2 43180, .r20 3 6872, .r18 3 2423, .r22 3 43180, .r2 4
@@ -2420,17 +2420,17 @@ private noncomputable def lf_G10_215863975889_17 : DenseTreeCertC :=
     62 5049, .r5 63 1476, .r9 63 545, .r13 63 3184, .r5 64 1375, .r7 64 480, .r13 64 1865, .r6 65
     2871, .r45 1 109, .r45 4 1741, .r46 1 8409, .r46 4 8409, .other 0x63c0439, .other 0x63c013e,
     .other 0x440745, .other 0x63c064f, .other 0x106c8650, .other 0xf20152, .other 0x440453]
-private theorem sp_G10_215863975889_0 : checkDenseFaceC ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 0) lf_G10_215863975889_0 = true := by decide +kernel
+private theorem sp_G10_215863975889_0 : checkDenseFaceC ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 0) lf_G10_215863975889_0 = true := by decide +kernel
 private theorem fps_G10_215863975889_0 : checkDenseFace ((DenseFaceState.root
-    L_G10_215863975889).stepPent 0 1 2 3 4 0) lf_G10_215863975889_0.toDenseTreeCert = true :=
-  checkDenseFaceC_sound ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 0)
+    LG10At215863975889).stepPent 0 1 2 3 4 0) lf_G10_215863975889_0.toDenseTreeCert = true :=
+  checkDenseFaceC_sound ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 0)
     lf_G10_215863975889_0 sp_G10_215863975889_0
-private theorem sp_G10_215863975889_1 : checkDenseFaceC ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 1) lf_G10_215863975889_1 = true := by decide +kernel
+private theorem sp_G10_215863975889_1 : checkDenseFaceC ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 1) lf_G10_215863975889_1 = true := by decide +kernel
 private theorem fps_G10_215863975889_1 : checkDenseFace ((DenseFaceState.root
-    L_G10_215863975889).stepPent 0 1 2 3 4 1) lf_G10_215863975889_1.toDenseTreeCert = true :=
-  checkDenseFaceC_sound ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 1)
+    LG10At215863975889).stepPent 0 1 2 3 4 1) lf_G10_215863975889_1.toDenseTreeCert = true :=
+  checkDenseFaceC_sound ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 1)
     lf_G10_215863975889_1 sp_G10_215863975889_1
-private noncomputable def fs_G10_215863975889_2 : DenseFaceState := ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 2)
+private noncomputable def fs_G10_215863975889_2 : DenseFaceState := ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 2)
 private noncomputable def m_G10_215863975889_2 : DenseCacheMeta := ⟨13,32,21,64,60,4,0,0,241,13,26,39,71,92,113,177,0x1fff,[4,3,2,1,0,5,6,7,8,9,10,11,12],[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0x14a0747d12907379108072730e70716d16b0706500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e7070670000000018c0747b00000000000000000c606f610a506e5b14a06d5300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016b0747f0a506d550000000018c0737700000000000000000000000000006c4f0000000000000000000000000000000012906b470000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014a073750000000000006b490000000018c072710000000000000000000000000000000000000000000000001080693b02106a43000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001290726f00000000000000000210693d0000000018c0716b000000000000000000000000000000000e70672f0420683700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001080716918c070630000000000000000042067310000000016b06f5f0000000000000000000000000c606629000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e706f5d0000000000000000000000000420662b0000000016b06e59000000000a50641d06306525000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c606e5716b06d510000000000000000000000000630641f000000000000621108406319000000000000000014a06c4d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006306315000000000200810900000000000000000a50620f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000042065210c60641b0a506317000000000210600300408107000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000021068331080672d0e70662700000000000000000c6065230000000006306001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006a3f12906939000000000000000000000000000000000420600510806835000000000830810d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a506c4b14a06b45000000000000000000000000084062130610810b000000000000000012906a4100000000,0x1d201f1e1c00000000000000000000000000000000000000000000000000001d001900001b1a1800000000000000000000000000000000000000000000000020190016000000170000000015000000000000000000000000000000000000001f001600130000000000001214000000000000000000000000000000000000001e0000130010000000000f1100000000000000000000000000000000000000001c1b000010000e0000000d000000000000000000000000000000000000000000001a0000000e000b000a0c0000000000000000000000000000000000000000000018170000000b0007090000080000000000000000000000000000000000000000000000000000070004000005000000000000000000000000000000000000000000000000000a09040002030000000000000000000000000000000000000000000000000f0d0c00000200010000000000000000000000000000000000000000000000121100000000030100060000000000000000000000000000000000000000001514000000080500000600⟩
 private noncomputable def pdc_G10_215863975889_2 : PackedDgc := ⟨0xab22824e05b782bd5cb02310c7e0b05031f7185a994010000000000000000000a22081ce05b77ab960af218fc8c0a0602dc61f53174010000000000000000000991e814e05b772c15eae1f918860c0582987dc62d54010000000000000000000ae1f82cde5a76ab156ad230f08a0906029f55e4b153010000000000000000000931d010de5a762ad5aac1e1148c0c05025579f62933010000000000000000000a822020de5a75ab558ab22918780a04831e7d552593010000000000000000000ac1e028dc59752a550aa228e4880806025e49d431320100000000000000000008d1b80cdc5974aa154a91c9108a0c04821275e62512010000000000000000000a52101cdc59742a952a822114720904031d7924a192010000000000000000000a91c824da5873a994aa7220d8840706021d3db3b1110100000000000000000008719808da58732954ea61b108880c0401cf6dd620f1010000000000000000000a42182cda5872a9d4ca5211106c0803831b74f41d91010000000000000000000b023028d8577228d44a421908820705831c6da3ad90010000000000000000000a61b020d85771a8948a321104860b0601db69c5b0f00100000000000000000009f20018d8577129146a22090c840c0382da71b61d70010000000000000000000a321030d65670a813ea1208d080060581da35932cef0100000000000000000008419008d6567027d42a01a100820b03818d65a59ccf0100000000000000000009c1f014d6566fa85409f2010468070302d968d3996f010000000000000000000a01a01cd4556f275389e200c47c050581992972acce0100000000000000000007e17804d4556ea713c9d188f8800b03014a5d9598ae0100000000000000000009b1f828d4556e2793a9c1f10062060282d764a3156e010000000000000000000af21830d2546da69329b1f8f87a050502d85d62a96d0100000000000000000009d18818d2546d265369a1f0f47e0a05815759852cad010000000000000000000961d810d2546ca6d34991e8fc7c0b0282966175954d0100000000000000000009a1f02cd0536c25d2c981e8b876040501561d4028ac0100000000000000000007815800d0536ba593097170ec7a0a0281075165140c010000000000000000000951e024d0536b2612e961d8f45c050202945872814c010000000000000000000ad23030ce526aa5126951e0ec74040482955130254b0100000000000000000009717014ce526a24d2a941d8e878090501144d54a80b010000000000000000000901c00cce5269a5528931d0f0760a0202535545012b010000000000000000000941d828cc516924520921d0b070030481131510a40a0100000000000000000007414804cc5168a412491160e074090200c54534802a0100000000000000000008f1c820cc516824922901c0e858040182514c50052a010000000000000000000aa22830ca5067a391a8f1c8e06e030402524500a1290100000000000000000009116010ca50672351e8e1c0dc72080480d1412424290100000000000000000008a1a808ca5066a3d1c8d1b8e47009018210491485090100000000000000000008e1c024c84f6622d148c1b89c6a020400d000e120280100000000000000000007214004c84f65a29188b138d46e0801808039040448010000000000000000000891b01cc84f65231168a1a8dc4e0301020e40008908010000000000000000000a722030c64e64a210e891b0d4660203820f38c11d070100000000000000000008b1380cc64e6421d12881a8cc6c0704008e30f3a047010000000000000000000861a018c64e63a251087198d86a080101cc3ce408e7010000000000000000000a12082cc44d6321508861a0cc64020301cd30b118e6010000000000000000000881a820c44d62a110c85198c8680603808c2cd31c460100000000000000000008118004c44d622190a84190d0660701018b34c388c6010000000000000000000851981cc24c61a090283190a0600103008b04919845010000000000000000000731480cc24c612050682140c0640601004124b308650100000000000000000008018814c24c60a0d0481180c850020081892c110cc50100000000000000000009e2002cc04b601fcfc80188c05e0102818a248194c40100000000000000000008214008c04b5f9f9007f180bc620503004920a298640100000000000000000007b16800c04b5f200fe7e178c4600600814828930ca40100000000000000000007f18018be4a5e9f0f67d178a85a000280480c6214630100000000000000000007615810be4a5e1ecfa7c150b45e0500800318828c830100000000000000000007a17010be4a5d9f4f87b168bc5401000146203190a3010000000000000000000981e828bc495d1e4f07a170b45600020147184200a20100000000000000000007c15004bc495c9e0f479168ac5c0402800610701482010000000000000000000771600cbc495c1e8f278158b85a050001041c6290020100000000000000000007515000b847599c8e273148a04e02018042040104604000000000000000000008319018b847591c4e6721409c520300808100208c400400000000000000000008c1b820b847589cce471138a450010100c00811882010,0x2e9dc522c158a8582b0000c0814000002e9d8582b150a4562a008100004000002e9d4562a148b05429018000224000002e9d05429160ac522c020040684,0xf058118860b050301b01000000000000ef5790c7e0a0602c1ac1000000000000ee570fc8c0c058281a81000000000000ed569187809060281a81000000000000ec560f08a0c050241a41000000000000eb559148c0a048301b01000000000000ea551147208060241a41000000000000e9548e4880c048201a01000000000000e8541108a09040301b01000000000000e7539106c07060201a01000000000000e6530d8840c0401c19c1000000000000e5529088808038301b01000000000000e45210c8407058301b01000000000000e351908820b0601c19c1000000000000e251104860c0382c1ac1000000000000e15090468060581c19c1000000000000e0500d0800b038181981000000000000df4f90082070302c1ac1000000000000de4f1006205058181981000000000000dd4e8c47c0b030141941000000000000dc4e0f880060282c1ac1000000000000db4d8fc7c050502c1ac1000000000000da4d0f87a0a058141941000000000000d94c8f47e0b028281a81000000000000d84c0f45c04050141941000000000000d74b8b8760a028101801000000000000d64b0ec7a05020281a81000000000000d54a8f07604048281a81000000000000d44a0ec7409050101801000000000000d3498e8780a020241a41000000000000d2490e85803048101801000000000000d1488b070090200c1841000000000000d0480e07404018241a41000000000000cf478e47003040241a41000000000000ce470e06e080480c1841000000000000cd468dc7209018201a01000000000000cc460dc4e020400c1841000000000000cb4589c6a08018081881000000000000ca450d46e03010201a01000000000000c9448d86a02038201a01000000000000c8440d46607040081881000000000000c7438cc6c080101c19c1000000000000c6430d066020301c19c1000000000000c5428cc6406038081881000000000000c4420c86807010181981000000000000c3418c85001030081881000000000000c2410a060060100418c1000000000000c1408c06402008181981000000000000c0400c46001028181981000000000000bf3f8c05e050300418c1000000000000be3f0bc6206008141941000000000000bd3e8bc54000280418c1000000000000bc3e0a85a05008001901000000000000bb3d8b45e01000141941000000000000ba3d0b85a00020141941000000000000b93c8b45604028001901000000000000b83c0ac5c05000101801000000000000b73b8b05600018102002000000000000b63b0ac5401020002102000000000000b53a8a852030000420c6000000000000b43a0a458040080c2052000000000000b3398a450020180418d0000000000000b2390a04e03008081880000000000000b13889c52010100c1844,0x3f74dda33500000000000000000000003e62b95aa500000000000000000000003d78a12a4500000000000000000000003b7288f9e50000000000000000000000386c70c98500000000000000000000003564c0b15500000000000000000000002f5a4c80f50000000000000000000016294e345096000000000000000000000026468438650000000000000000000000203a6c180500000000000000000000001a2e5090150000000000000000000000111c302025000000000000000000000000002c4053,0x1e831d031b831a031883170315831403128311030f830e030c830b030983080306830503038301840003,0x0,0x0⟩
 private theorem hc_G10_215863975889_2 : packedCacheEqK (buildPackedCacheK fs_G10_215863975889_2) m_G10_215863975889_2 pdc_G10_215863975889_2 = true := by decide +kernel
@@ -2446,47 +2446,47 @@ private theorem fp_G10_215863975889_2 : checkDenseFace fs_G10_215863975889_2
   checkDenseFaceP_sound fs_G10_215863975889_2 sc_G10_215863975889_3 (face_from_dyn_okP
     fs_G10_215863975889_2 m_G10_215863975889_2 pdc_G10_215863975889_2 sc_G10_215863975889_3
     hc_G10_215863975889_2 sp_G10_215863975889_3)
-private theorem sp_G10_215863975889_4 : checkDenseFaceC ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 3) lf_G10_215863975889_10 = true := by decide +kernel
+private theorem sp_G10_215863975889_4 : checkDenseFaceC ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 3) lf_G10_215863975889_10 = true := by decide +kernel
 private theorem fps_G10_215863975889_4 : checkDenseFace ((DenseFaceState.root
-    L_G10_215863975889).stepPent 0 1 2 3 4 3) lf_G10_215863975889_10.toDenseTreeCert = true :=
-  checkDenseFaceC_sound ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 3)
+    LG10At215863975889).stepPent 0 1 2 3 4 3) lf_G10_215863975889_10.toDenseTreeCert = true :=
+  checkDenseFaceC_sound ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 3)
     lf_G10_215863975889_10 sp_G10_215863975889_4
-private theorem sp_G10_215863975889_5 : checkDenseFaceC ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 4) lf_G10_215863975889_11 = true := by decide +kernel
+private theorem sp_G10_215863975889_5 : checkDenseFaceC ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 4) lf_G10_215863975889_11 = true := by decide +kernel
 private theorem fps_G10_215863975889_5 : checkDenseFace ((DenseFaceState.root
-    L_G10_215863975889).stepPent 0 1 2 3 4 4) lf_G10_215863975889_11.toDenseTreeCert = true :=
-  checkDenseFaceC_sound ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 4)
+    LG10At215863975889).stepPent 0 1 2 3 4 4) lf_G10_215863975889_11.toDenseTreeCert = true :=
+  checkDenseFaceC_sound ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 4)
     lf_G10_215863975889_11 sp_G10_215863975889_5
-private theorem sp_G10_215863975889_6 : checkDenseFaceC ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 5) lf_G10_215863975889_12 = true := by decide +kernel
+private theorem sp_G10_215863975889_6 : checkDenseFaceC ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 5) lf_G10_215863975889_12 = true := by decide +kernel
 private theorem fps_G10_215863975889_6 : checkDenseFace ((DenseFaceState.root
-    L_G10_215863975889).stepPent 0 1 2 3 4 5) lf_G10_215863975889_12.toDenseTreeCert = true :=
-  checkDenseFaceC_sound ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 5)
+    LG10At215863975889).stepPent 0 1 2 3 4 5) lf_G10_215863975889_12.toDenseTreeCert = true :=
+  checkDenseFaceC_sound ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 5)
     lf_G10_215863975889_12 sp_G10_215863975889_6
-private theorem sp_G10_215863975889_7 : checkDenseFaceC ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 6) lf_G10_215863975889_13 = true := by decide +kernel
+private theorem sp_G10_215863975889_7 : checkDenseFaceC ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 6) lf_G10_215863975889_13 = true := by decide +kernel
 private theorem fps_G10_215863975889_7 : checkDenseFace ((DenseFaceState.root
-    L_G10_215863975889).stepPent 0 1 2 3 4 6) lf_G10_215863975889_13.toDenseTreeCert = true :=
-  checkDenseFaceC_sound ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 6)
+    LG10At215863975889).stepPent 0 1 2 3 4 6) lf_G10_215863975889_13.toDenseTreeCert = true :=
+  checkDenseFaceC_sound ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 6)
     lf_G10_215863975889_13 sp_G10_215863975889_7
-private theorem sp_G10_215863975889_8 : checkDenseFaceC ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 7) lf_G10_215863975889_14 = true := by decide +kernel
+private theorem sp_G10_215863975889_8 : checkDenseFaceC ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 7) lf_G10_215863975889_14 = true := by decide +kernel
 private theorem fps_G10_215863975889_8 : checkDenseFace ((DenseFaceState.root
-    L_G10_215863975889).stepPent 0 1 2 3 4 7) lf_G10_215863975889_14.toDenseTreeCert = true :=
-  checkDenseFaceC_sound ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 7)
+    LG10At215863975889).stepPent 0 1 2 3 4 7) lf_G10_215863975889_14.toDenseTreeCert = true :=
+  checkDenseFaceC_sound ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 7)
     lf_G10_215863975889_14 sp_G10_215863975889_8
-private theorem sp_G10_215863975889_9 : checkDenseFaceC ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 8) lf_G10_215863975889_15 = true := by decide +kernel
+private theorem sp_G10_215863975889_9 : checkDenseFaceC ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 8) lf_G10_215863975889_15 = true := by decide +kernel
 private theorem fps_G10_215863975889_9 : checkDenseFace ((DenseFaceState.root
-    L_G10_215863975889).stepPent 0 1 2 3 4 8) lf_G10_215863975889_15.toDenseTreeCert = true :=
-  checkDenseFaceC_sound ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 8)
+    LG10At215863975889).stepPent 0 1 2 3 4 8) lf_G10_215863975889_15.toDenseTreeCert = true :=
+  checkDenseFaceC_sound ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 8)
     lf_G10_215863975889_15 sp_G10_215863975889_9
-private theorem sp_G10_215863975889_10 : checkDenseFaceC ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 9) lf_G10_215863975889_16 = true := by decide +kernel
+private theorem sp_G10_215863975889_10 : checkDenseFaceC ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 9) lf_G10_215863975889_16 = true := by decide +kernel
 private theorem fps_G10_215863975889_10 : checkDenseFace ((DenseFaceState.root
-    L_G10_215863975889).stepPent 0 1 2 3 4 9) lf_G10_215863975889_16.toDenseTreeCert = true :=
-  checkDenseFaceC_sound ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 9)
+    LG10At215863975889).stepPent 0 1 2 3 4 9) lf_G10_215863975889_16.toDenseTreeCert = true :=
+  checkDenseFaceC_sound ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 9)
     lf_G10_215863975889_16 sp_G10_215863975889_10
-private theorem sp_G10_215863975889_11 : checkDenseFaceC ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 10) lf_G10_215863975889_17 = true := by decide +kernel
+private theorem sp_G10_215863975889_11 : checkDenseFaceC ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 10) lf_G10_215863975889_17 = true := by decide +kernel
 private theorem fps_G10_215863975889_11 : checkDenseFace ((DenseFaceState.root
-    L_G10_215863975889).stepPent 0 1 2 3 4 10) lf_G10_215863975889_17.toDenseTreeCert = true :=
-  checkDenseFaceC_sound ((DenseFaceState.root L_G10_215863975889).stepPent 0 1 2 3 4 10)
+    LG10At215863975889).stepPent 0 1 2 3 4 10) lf_G10_215863975889_17.toDenseTreeCert = true :=
+  checkDenseFaceC_sound ((DenseFaceState.root LG10At215863975889).stepPent 0 1 2 3 4 10)
     lf_G10_215863975889_17 sp_G10_215863975889_11
-private noncomputable def fsq_G10_215863975889_12 : DenseFaceState := (DenseFaceState.root L_G10_215863975889)
+private noncomputable def fsq_G10_215863975889_12 : DenseFaceState := (DenseFaceState.root LG10At215863975889)
 private noncomputable def qc_G10_215863975889_12 : DenseTreeCertC :=
   (.pent 0 1 2 3 4 lf_G10_215863975889_0 lf_G10_215863975889_1 sc_G10_215863975889_3
     lf_G10_215863975889_10 lf_G10_215863975889_11 lf_G10_215863975889_12 lf_G10_215863975889_13
@@ -2505,13 +2505,13 @@ private theorem qp_G10_215863975889_12 : checkDenseFace fsq_G10_215863975889_12
 private noncomputable def certC_G10_215863975889 : DenseTreeCertC := qc_G10_215863975889_12
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_G10_215863975889`. -/
-noncomputable def cert_G10_215863975889 : DenseTreeCert := certC_G10_215863975889.toDenseTreeCert
-theorem ok_G10_215863975889 : checkDenseTree L_G10_215863975889 cert_G10_215863975889 = true :=
+noncomputable def certG10At215863975889 : DenseTreeCert := certC_G10_215863975889.toDenseTreeCert
+theorem ok_G10_215863975889 : checkDenseTree LG10At215863975889 certG10At215863975889 = true :=
   qp_G10_215863975889_12
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_G11_34970074286`. -/
-@[expose] noncomputable def L_G11_34970074286 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6], [5, 3, 8], [8, 3, 2], [8, 2, 9], [9, 2, 10], [10, 2, 1], [10, 1, 7], [6, 5, 11], [11, 5, 8], [7, 6, 12], [12, 6, 11], [11, 8, 9], [10, 7, 12], [9, 10, 12], [12, 11, 9]]
+@[expose] noncomputable def LG11At34970074286 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6], [5, 3, 8], [8, 3, 2], [8, 2, 9], [9, 2, 10], [10, 2, 1], [10, 1, 7], [6, 5, 11], [11, 5, 8], [7, 6, 12], [12, 6, 11], [11, 8, 9], [10, 7, 12], [9, 10, 12], [12, 11, 9]]
 private noncomputable def lf_G11_34970074286_0 : DenseTreeCertC :=
   .leaf false 4 [.r20 0 7091, .r18 0 2182, .r22 0 44552, .r2 1 820, .r20 1 7442, .r18 1 1794, .r22 1
     46761, .r20 2 7091, .r18 2 2182, .r22 2 44552, .r2 3 3473, .r20 3 7091, .r18 3 1228, .r22 3
@@ -4926,19 +4926,19 @@ private noncomputable def lf_G11_34970074286_88 : DenseTreeCertC :=
     4581, .r6 57 1580, .r9 57 2654, .r13 58 5118, .r13 59 351, .r45 4 6840, .r46 1 5469, .r46 4
     6617, .other 0x6af8230, .other 0x53e0330, .other 0xaae8032, .other 0x7b10439, .other 0x36b043a,
     .other 0xd5a013e, .other 0x5a48745, .other 0xd5a064f, .other 0xaae8650, .other 0x3668453]
-private theorem sp_G11_34970074286_0 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 0) lf_G11_34970074286_0 = true := by decide +kernel
+private theorem sp_G11_34970074286_0 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 0) lf_G11_34970074286_0 = true := by decide +kernel
 private theorem fps_G11_34970074286_0 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 0)
+    LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 0)
     lf_G11_34970074286_0.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
     3 4 0) lf_G11_34970074286_0 sp_G11_34970074286_0
-private theorem sp_G11_34970074286_1 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 1) lf_G11_34970074286_1 = true := by decide +kernel
+private theorem sp_G11_34970074286_1 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 1) lf_G11_34970074286_1 = true := by decide +kernel
 private theorem fps_G11_34970074286_1 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 1)
+    LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 1)
     lf_G11_34970074286_1.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
     3 4 1) lf_G11_34970074286_1 sp_G11_34970074286_1
-private noncomputable def fs_G11_34970074286_2 : DenseFaceState := (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 2)
+private noncomputable def fs_G11_34970074286_2 : DenseFaceState := (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 2)
 private noncomputable def m_G11_34970074286_2 : DenseCacheMeta := ⟨13,32,21,64,60,4,0,0,241,13,26,39,71,92,113,177,0x1fff,[4,0,3,2,1,5,6,8,7,10,12,11,9],[0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0xc6070671290737716b0747f0000000014a072710e706f5f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001290747b00000000000000001080716d0a506e5b0000000018c070650c606d530000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e707273000000000000000018c073750000000002106c4f0000000000000000000000000000000012906a4104206b49000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014a0737918c0747d04206a430000000016b0716b00000000000000000000000000000000000000001080693b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000012907169000000000420693d00000000000000000000000016b06e59000000000a50672f063068370000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c606f610000000018c0726f0000000000000000000000000000662b0000000000000000000000000000000014a06c4d021065230000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016b070630a506d5500000000000000000000000018c06f5d0000000000006317000000000000000000000000000000000e706629000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010806e570000000000000000063067310000000016b06d5100000000000062110840641f00000000000000000c60631500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000630641b000000000200810900000000000000000a50620f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000420683300000000000000001080672d0a50641d0000000002106003004081070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002106b4514a06a3f1290693900000000000000000000000000000000108068350000000006306001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e706c4b0000000000000000000065250000000000000000000000000420600514a06b47000000000830810d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c6066270a506319084062130610810b00000000000000000e70652100000000,0x1d1f20001c1b000000000000000000000000000000000000000000000000001d00001e1a0019180000000000000000000000000000000000000000000000001f00001500170000000014160000000000000000000000000000000000000000201e150013000000000012000000000000000000000000000000000000000000001a001300000010000f110000000000000000000000000000000000000000001c00170000000e000000000d0c000000000000000000000000000000000000001b190000000e0009000000000a000000000000000000000000000000000000000018000010000900070b000008000000000000000000000000000000000000000000000000000007000400000500000000000000000000000000000000000000000000000f00000b040002030000000000000000000000000000000000000000000014121100000000020001000000000000000000000000000000000000000000001600000d000000030100060000000000000000000000000000000000000000000000000c0a080500000600⟩
 private noncomputable def pdc_G11_34970074286_2 : PackedDgc := ⟨0xab1d824e05b782bd5cb023110860b05031f75c5b134010000000000000000000a52001ce05b77ab960af2210c8c0a0602dd71f62574010000000000000000000a220818e05b772c15eae21918880c05829c7dd4ad94010000000000000000000ae2182cde5a76ab156ad23114760906029f79452593010000000000000000000a81e820de5a762ad5aac228ec8c0c05025e51f4b153010000000000000000000901c00cde5a75ab558ab1d9188a0a0483147de62933010000000000000000000ad23030dc59752a550aa229087a0804829e6d63a9920100000000000000000009f1a018dc5974aa154a9210f48a0905021b59e530f2010000000000000000000961e010dc59742a952a81e914840a04025679b61d52010000000000000000000b023028da5873a994aa7220e4800705831d49942d310100000000000000000008d1b80cda58732954ea61c900880b0601d265d5a5110100000000000000000009c1f014da5872a9d4ca520110720c0382d97524a171010000000000000000000af22030d8577228d44a4218fc82060502dc61a331700100000000000000000009917814d85771a8948a31f904860a05819869c62cd0010000000000000000000a121020d8577129146a22090c7e0b03029a71859990010000000000000000000aa22824d65670a813ea121104680604029b68d31d8f010000000000000000000a31f82cd6567027d42a0208d0840805019a35b3b0cf0100000000000000000008419004d6566fa85409f1a108820a03020d6da618ef010000000000000000000a61c830d4556f275389e200d87c050581d93d72ad0e0100000000000000000008718808d4556ea713c9d1b0f8800b03814f5d95a0ae0100000000000000000009b1f818d4556e2793a9c1f1006c070282d764f4156e010000000000000000000a421828d2546da69329b1f8f85e050302d85c82996d0100000000000000000009d1b01cd2546d265369a1f0bc7e0605815721832cad0100000000000000000007d18004d2546ca6d3499178fc7c0b028188617594cd010000000000000000000a921028d0536c25d2c981e8cc78040482163150a8ec0100000000000000000008116004d0536ba593097198f07a0904010c55651c2c010000000000000000000931d00cd0536b2612e961e0f4660802025558c3854c0100000000000000000009719820ce526aa5126951e09c74030481150131282b0100000000000000000007214008ce526a24d2a94138e878090200c04d55044b010000000000000000000921d830ce5269a5528931d0f04e040182535400894b010000000000000000000ac22828cc516924520921d8e870030602544d11254a0100000000000000000009413810cc5168a4124911d0e0760c0480d34544a84a0100000000000000000008f1c81ccc516824922901c0ec74090183115135092a010000000000000000000a72202cca5067a391a8f1c8e06e0303831245012129010000000000000000000911d024ca50672351e8e1c0dc72070600d1412424490100000000000000000008a1a808ca5066a3d1c8d1b8e4700c0181d0491489090100000000000000000008e1c030c84f6622d148c1b8a06a020380d004e1a0480100000000000000000007314810c84f65a29188b140d46e0701808139040868010000000000000000000891b014c84f65231168a1a8dc50030101ce40110d080100000000000000000009e2002cc64e64a210e891b0d462020281cf38a195070100000000000000000008b1400cc64e6421d12881a8c46c0503808e28f2a0670100000000000000000007e16800c64e63a251087188d86a0701014a3ce40ca7010000000000000000000a020828c44d6321508861a0c0640104018d24b01cc60100000000000000000007b17014c44d62a110c85180c868080300492cd398060100000000000000000008319810c44d622190a84190d0600600820b349300e6010000000000000000000981e824c24c61a090283198c8580102020c2c5004e50100000000000000000008518018c24c612050682190b0660404004b14c09c050100000000000000000007414808c24c60a0d0481160cc640800810530b38025010000000000000000000881a81cc04b601fcfc80188a85a0002808a0c6214640100000000000000000007615804c04b5f9f9007f150b4620501000318a28c840100000000000000000007a17004c04b5f200fe7e168c45402000146283190a4010000000000000000000861a020be4a5e9f0f67d180bc5c05008189207280c30400000000000000000009a1f02cbe4a5e1ecfa7c178b860010301481c9018a31000000000000000000007815800be4a5d9f4f87b170c05e06028047248314034000000000000000000007c17818bc495d1e4f07a170b45600008147184200a24000000000000000000007f15008bc495c9e0f479168ac5c01028006107014820400000000000000000007716010bc495c1e8f278158b85a050000441c6290021000000000000000000007515000b847599c8e273148a04e03020082040104604000000000000000000008c1b81cb847591c4e6721409c52040100c100208c40040000000000000000000951e024b847589cce471138a450020181000811882010,0x2e9dc522c158a8582b000100214000002e9d8582b150a4562a010040004000002e9d4562a148b05429020000424000002e9d05429160ac522c008080884,0xf058118880b050301a41000000000000ef57910860a0602c1ac1000000000000ee5710c8c0c058281b01000000000000ed569188a09060281b01000000000000ec56114760c050241a81000000000000eb558ec8c0a048301a41000000000000ea551148408048281b01000000000000e9549087a090502019c1000000000000e8540f48a0a040241a81000000000000e7539107207058301a41000000000000e6530e4800b0601c1a01000000000000e552900880c0382c1ac1000000000000e45210c7e060502c1ac1000000000000e3518fc820a058181981000000000000e251104860b030281b01000000000000e1509088206040281b01000000000000e0501046808050181981000000000000df4f8d0840a0302019c1000000000000de4f1006c050581c1a01000000000000dd4e8d87c0b038141941000000000000dc4e0f880070282c1ac1000000000000db4d8fc7c050302c1ac1000000000000da4d0f85e06058141941000000000000d94c8bc7e0b028181981000000000000d84c0f466040482019c1000000000000d74b8cc7809040101841000000000000d64b0f07a08020241a81000000000000d54a8f04e03048101841000000000000d44a09c74090200c1881000000000000d3498e87804018241a81000000000000d2490ec7403060241a81000000000000d1488e8700c0480c1881000000000000d0480e07609018301a41000000000000cf478e47003038301a41000000000000ce470e06e070600c1881000000000000cd468dc720c0181c1a01000000000000cc460dc50020380c1881000000000000cb458a06a070180818c1000000000000ca450d46e030101c1a01000000000000c9448d86a020281c1a01000000000000c8440d462050380818c1000000000000c7438c46c07010141941000000000000c6430d06001040181981000000000000c5428c06408030041801000000000000c4420c868060082019c1000000000000c3418cc64010202019c1000000000000c2410c85804040041801000000000000c1408b06608008101841000000000000c0400c454000280818c1000000000000bf3f8a85a05010001901000000000000be3f0b46202000141941000000000000bd3e8c05e05008181980000000000000bc3e0bc5c01030141944000000000000bb3d8b86006028041810000000000000ba3d0b85a00008141950000000000000b93c8b45601028001900000000000000b83c0ac5c05000041804000000000000b73b8b05600020042002000000000000b63b0ac5402008002102000000000000b53a8a852040000820c6000000000000b43a0a45801010102052000000000000b3398a450030200818d0000000000000b2390a04e040100c1880000000000000b13889c5202018101844,0x3f74d8f9e500000000000000000000003e68cd5aa500000000000000000000003d78e58b0500000000000000000000003b6e9512150000000000000000000000385c9c99250000000000000000000000355a70c9850000000000000000000000325ea0a8c50000000000000000000016292c345896000000000000000000000026484018050000000000000000000000234074d81500000000000000000000001a2e3c20250000000000000000000000142228386500000000000000000000000000384053,0x1e831d031b831a031883170315831403128311030f830e030c830b030983080306830503038301840003,0x0,0x0⟩
 private theorem hc_G11_34970074286_2 : packedCacheEqK (buildPackedCacheK fs_G11_34970074286_2) m_G11_34970074286_2 pdc_G11_34970074286_2 = true := by decide +kernel
@@ -5198,55 +5198,55 @@ private theorem fp_G11_34970074286_2 : checkDenseFace fs_G11_34970074286_2
   checkDenseFaceP_sound fs_G11_34970074286_2 nd_c_G11_34970074286_2_0 (face_from_dyn_okP
     fs_G11_34970074286_2 m_G11_34970074286_2 pdc_G11_34970074286_2 nd_c_G11_34970074286_2_0
     hc_G11_34970074286_2 nd_p_G11_34970074286_2_0)
-private theorem sp_G11_34970074286_23 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 3) lf_G11_34970074286_29 = true := by decide +kernel
+private theorem sp_G11_34970074286_23 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 3) lf_G11_34970074286_29 = true := by decide +kernel
 private theorem fps_G11_34970074286_23 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 3)
+    LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 3)
     lf_G11_34970074286_29.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
     3 4 3) lf_G11_34970074286_29 sp_G11_34970074286_23
-private theorem sp_G11_34970074286_24 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 4) lf_G11_34970074286_30 = true := by decide +kernel
+private theorem sp_G11_34970074286_24 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 4) lf_G11_34970074286_30 = true := by decide +kernel
 private theorem fps_G11_34970074286_24 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 4)
+    LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 4)
     lf_G11_34970074286_30.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
     3 4 4) lf_G11_34970074286_30 sp_G11_34970074286_24
-private theorem sp_G11_34970074286_25 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 5) lf_G11_34970074286_31 = true := by decide +kernel
+private theorem sp_G11_34970074286_25 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 5) lf_G11_34970074286_31 = true := by decide +kernel
 private theorem fps_G11_34970074286_25 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 5)
+    LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 5)
     lf_G11_34970074286_31.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
     3 4 5) lf_G11_34970074286_31 sp_G11_34970074286_25
-private theorem sp_G11_34970074286_26 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 6) lf_G11_34970074286_32 = true := by decide +kernel
+private theorem sp_G11_34970074286_26 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 6) lf_G11_34970074286_32 = true := by decide +kernel
 private theorem fps_G11_34970074286_26 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 6)
+    LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 6)
     lf_G11_34970074286_32.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
     3 4 6) lf_G11_34970074286_32 sp_G11_34970074286_26
-private theorem sp_G11_34970074286_27 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 7) lf_G11_34970074286_33 = true := by decide +kernel
+private theorem sp_G11_34970074286_27 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 7) lf_G11_34970074286_33 = true := by decide +kernel
 private theorem fps_G11_34970074286_27 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 7)
+    LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 7)
     lf_G11_34970074286_33.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
     3 4 7) lf_G11_34970074286_33 sp_G11_34970074286_27
-private theorem sp_G11_34970074286_28 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 8) lf_G11_34970074286_34 = true := by decide +kernel
+private theorem sp_G11_34970074286_28 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 8) lf_G11_34970074286_34 = true := by decide +kernel
 private theorem fps_G11_34970074286_28 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 8)
+    LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 8)
     lf_G11_34970074286_34.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
     3 4 8) lf_G11_34970074286_34 sp_G11_34970074286_28
-private theorem sp_G11_34970074286_29 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 9) lf_G11_34970074286_35 = true := by decide +kernel
+private theorem sp_G11_34970074286_29 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 9) lf_G11_34970074286_35 = true := by decide +kernel
 private theorem fps_G11_34970074286_29 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 9)
+    LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 9)
     lf_G11_34970074286_35.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
     3 4 9) lf_G11_34970074286_35 sp_G11_34970074286_29
-private theorem sp_G11_34970074286_30 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 10) lf_G11_34970074286_36 = true := by decide +kernel
+private theorem sp_G11_34970074286_30 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 10) lf_G11_34970074286_36 = true := by decide +kernel
 private theorem fps_G11_34970074286_30 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 10)
+    LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2 3 4 10)
     lf_G11_34970074286_36.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0).stepPent 0 1 2
     3 4 10) lf_G11_34970074286_36 sp_G11_34970074286_30
-private noncomputable def fsq_G11_34970074286_31 : DenseFaceState := ((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 0)
+private noncomputable def fsq_G11_34970074286_31 : DenseFaceState := ((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 0)
 private noncomputable def qc_G11_34970074286_31 : DenseTreeCertC :=
   (.pent 0 1 2 3 4 lf_G11_34970074286_0 lf_G11_34970074286_1 nd_c_G11_34970074286_2_0
     lf_G11_34970074286_29 lf_G11_34970074286_30 lf_G11_34970074286_31 lf_G11_34970074286_32
@@ -5262,73 +5262,73 @@ private theorem qp_G11_34970074286_31 : checkDenseFace fsq_G11_34970074286_31
     (by decide +kernel) fps_G11_34970074286_0 fps_G11_34970074286_1 fp_G11_34970074286_2
     fps_G11_34970074286_23 fps_G11_34970074286_24 fps_G11_34970074286_25 fps_G11_34970074286_26
     fps_G11_34970074286_27 fps_G11_34970074286_28 fps_G11_34970074286_29 fps_G11_34970074286_30
-private theorem sp_G11_34970074286_32 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 0) lf_G11_34970074286_37 = true := by decide +kernel
+private theorem sp_G11_34970074286_32 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 0) lf_G11_34970074286_37 = true := by decide +kernel
 private theorem fps_G11_34970074286_32 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 0)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 0)
     lf_G11_34970074286_37.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 0) lf_G11_34970074286_37 sp_G11_34970074286_32
-private theorem sp_G11_34970074286_33 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 1) lf_G11_34970074286_38 = true := by decide +kernel
+private theorem sp_G11_34970074286_33 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 1) lf_G11_34970074286_38 = true := by decide +kernel
 private theorem fps_G11_34970074286_33 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 1)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 1)
     lf_G11_34970074286_38.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 1) lf_G11_34970074286_38 sp_G11_34970074286_33
-private theorem sp_G11_34970074286_34 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 2) lf_G11_34970074286_39 = true := by decide +kernel
+private theorem sp_G11_34970074286_34 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 2) lf_G11_34970074286_39 = true := by decide +kernel
 private theorem fps_G11_34970074286_34 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 2)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 2)
     lf_G11_34970074286_39.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 2) lf_G11_34970074286_39 sp_G11_34970074286_34
-private theorem sp_G11_34970074286_35 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 3) lf_G11_34970074286_40 = true := by decide +kernel
+private theorem sp_G11_34970074286_35 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 3) lf_G11_34970074286_40 = true := by decide +kernel
 private theorem fps_G11_34970074286_35 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 3)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 3)
     lf_G11_34970074286_40.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 3) lf_G11_34970074286_40 sp_G11_34970074286_35
-private theorem sp_G11_34970074286_36 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 4) lf_G11_34970074286_41 = true := by decide +kernel
+private theorem sp_G11_34970074286_36 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 4) lf_G11_34970074286_41 = true := by decide +kernel
 private theorem fps_G11_34970074286_36 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 4)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 4)
     lf_G11_34970074286_41.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 4) lf_G11_34970074286_41 sp_G11_34970074286_36
-private theorem sp_G11_34970074286_37 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 5) lf_G11_34970074286_42 = true := by decide +kernel
+private theorem sp_G11_34970074286_37 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 5) lf_G11_34970074286_42 = true := by decide +kernel
 private theorem fps_G11_34970074286_37 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 5)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 5)
     lf_G11_34970074286_42.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 5) lf_G11_34970074286_42 sp_G11_34970074286_37
-private theorem sp_G11_34970074286_38 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 6) lf_G11_34970074286_43 = true := by decide +kernel
+private theorem sp_G11_34970074286_38 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 6) lf_G11_34970074286_43 = true := by decide +kernel
 private theorem fps_G11_34970074286_38 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 6)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 6)
     lf_G11_34970074286_43.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 6) lf_G11_34970074286_43 sp_G11_34970074286_38
-private theorem sp_G11_34970074286_39 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 7) lf_G11_34970074286_44 = true := by decide +kernel
+private theorem sp_G11_34970074286_39 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 7) lf_G11_34970074286_44 = true := by decide +kernel
 private theorem fps_G11_34970074286_39 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 7)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 7)
     lf_G11_34970074286_44.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 7) lf_G11_34970074286_44 sp_G11_34970074286_39
-private theorem sp_G11_34970074286_40 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 8) lf_G11_34970074286_45 = true := by decide +kernel
+private theorem sp_G11_34970074286_40 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 8) lf_G11_34970074286_45 = true := by decide +kernel
 private theorem fps_G11_34970074286_40 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 8)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 8)
     lf_G11_34970074286_45.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 8) lf_G11_34970074286_45 sp_G11_34970074286_40
-private theorem sp_G11_34970074286_41 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 9) lf_G11_34970074286_46 = true := by decide +kernel
+private theorem sp_G11_34970074286_41 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 9) lf_G11_34970074286_46 = true := by decide +kernel
 private theorem fps_G11_34970074286_41 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 9)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 9)
     lf_G11_34970074286_46.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 9) lf_G11_34970074286_46 sp_G11_34970074286_41
-private theorem sp_G11_34970074286_42 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 10) lf_G11_34970074286_47 = true := by decide +kernel
+private theorem sp_G11_34970074286_42 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 10) lf_G11_34970074286_47 = true := by decide +kernel
 private theorem fps_G11_34970074286_42 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 10)
+    LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2 3 4 10)
     lf_G11_34970074286_47.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1).stepPent 0 1 2
     3 4 10) lf_G11_34970074286_47 sp_G11_34970074286_42
-private noncomputable def fsq_G11_34970074286_43 : DenseFaceState := ((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 1)
+private noncomputable def fsq_G11_34970074286_43 : DenseFaceState := ((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 1)
 private noncomputable def qc_G11_34970074286_43 : DenseTreeCertC :=
   (.pent 0 1 2 3 4 lf_G11_34970074286_37 lf_G11_34970074286_38 lf_G11_34970074286_39
     lf_G11_34970074286_40 lf_G11_34970074286_41 lf_G11_34970074286_42 lf_G11_34970074286_43
@@ -5344,73 +5344,73 @@ private theorem qp_G11_34970074286_43 : checkDenseFace fsq_G11_34970074286_43
     (by decide +kernel) fps_G11_34970074286_32 fps_G11_34970074286_33 fps_G11_34970074286_34
     fps_G11_34970074286_35 fps_G11_34970074286_36 fps_G11_34970074286_37 fps_G11_34970074286_38
     fps_G11_34970074286_39 fps_G11_34970074286_40 fps_G11_34970074286_41 fps_G11_34970074286_42
-private theorem sp_G11_34970074286_44 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 0) lf_G11_34970074286_48 = true := by decide +kernel
+private theorem sp_G11_34970074286_44 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 0) lf_G11_34970074286_48 = true := by decide +kernel
 private theorem fps_G11_34970074286_44 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 0)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 0)
     lf_G11_34970074286_48.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 0) lf_G11_34970074286_48 sp_G11_34970074286_44
-private theorem sp_G11_34970074286_45 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 1) lf_G11_34970074286_49 = true := by decide +kernel
+private theorem sp_G11_34970074286_45 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 1) lf_G11_34970074286_49 = true := by decide +kernel
 private theorem fps_G11_34970074286_45 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 1)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 1)
     lf_G11_34970074286_49.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 1) lf_G11_34970074286_49 sp_G11_34970074286_45
-private theorem sp_G11_34970074286_46 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 2) lf_G11_34970074286_50 = true := by decide +kernel
+private theorem sp_G11_34970074286_46 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 2) lf_G11_34970074286_50 = true := by decide +kernel
 private theorem fps_G11_34970074286_46 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 2)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 2)
     lf_G11_34970074286_50.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 2) lf_G11_34970074286_50 sp_G11_34970074286_46
-private theorem sp_G11_34970074286_47 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 3) lf_G11_34970074286_51 = true := by decide +kernel
+private theorem sp_G11_34970074286_47 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 3) lf_G11_34970074286_51 = true := by decide +kernel
 private theorem fps_G11_34970074286_47 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 3)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 3)
     lf_G11_34970074286_51.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 3) lf_G11_34970074286_51 sp_G11_34970074286_47
-private theorem sp_G11_34970074286_48 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 4) lf_G11_34970074286_52 = true := by decide +kernel
+private theorem sp_G11_34970074286_48 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 4) lf_G11_34970074286_52 = true := by decide +kernel
 private theorem fps_G11_34970074286_48 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 4)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 4)
     lf_G11_34970074286_52.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 4) lf_G11_34970074286_52 sp_G11_34970074286_48
-private theorem sp_G11_34970074286_49 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 5) lf_G11_34970074286_53 = true := by decide +kernel
+private theorem sp_G11_34970074286_49 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 5) lf_G11_34970074286_53 = true := by decide +kernel
 private theorem fps_G11_34970074286_49 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 5)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 5)
     lf_G11_34970074286_53.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 5) lf_G11_34970074286_53 sp_G11_34970074286_49
-private theorem sp_G11_34970074286_50 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 6) lf_G11_34970074286_54 = true := by decide +kernel
+private theorem sp_G11_34970074286_50 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 6) lf_G11_34970074286_54 = true := by decide +kernel
 private theorem fps_G11_34970074286_50 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 6)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 6)
     lf_G11_34970074286_54.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 6) lf_G11_34970074286_54 sp_G11_34970074286_50
-private theorem sp_G11_34970074286_51 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 7) lf_G11_34970074286_55 = true := by decide +kernel
+private theorem sp_G11_34970074286_51 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 7) lf_G11_34970074286_55 = true := by decide +kernel
 private theorem fps_G11_34970074286_51 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 7)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 7)
     lf_G11_34970074286_55.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 7) lf_G11_34970074286_55 sp_G11_34970074286_51
-private theorem sp_G11_34970074286_52 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 8) lf_G11_34970074286_56 = true := by decide +kernel
+private theorem sp_G11_34970074286_52 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 8) lf_G11_34970074286_56 = true := by decide +kernel
 private theorem fps_G11_34970074286_52 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 8)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 8)
     lf_G11_34970074286_56.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 8) lf_G11_34970074286_56 sp_G11_34970074286_52
-private theorem sp_G11_34970074286_53 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 9) lf_G11_34970074286_57 = true := by decide +kernel
+private theorem sp_G11_34970074286_53 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 9) lf_G11_34970074286_57 = true := by decide +kernel
 private theorem fps_G11_34970074286_53 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 9)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 9)
     lf_G11_34970074286_57.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 9) lf_G11_34970074286_57 sp_G11_34970074286_53
-private theorem sp_G11_34970074286_54 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 10) lf_G11_34970074286_58 = true := by decide +kernel
+private theorem sp_G11_34970074286_54 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 10) lf_G11_34970074286_58 = true := by decide +kernel
 private theorem fps_G11_34970074286_54 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 10)
+    LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2 3 4 10)
     lf_G11_34970074286_58.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2).stepPent 0 1 2
     3 4 10) lf_G11_34970074286_58 sp_G11_34970074286_54
-private noncomputable def fsq_G11_34970074286_55 : DenseFaceState := ((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 2)
+private noncomputable def fsq_G11_34970074286_55 : DenseFaceState := ((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 2)
 private noncomputable def qc_G11_34970074286_55 : DenseTreeCertC :=
   (.pent 0 1 2 3 4 lf_G11_34970074286_48 lf_G11_34970074286_49 lf_G11_34970074286_50
     lf_G11_34970074286_51 lf_G11_34970074286_52 lf_G11_34970074286_53 lf_G11_34970074286_54
@@ -5426,73 +5426,73 @@ private theorem qp_G11_34970074286_55 : checkDenseFace fsq_G11_34970074286_55
     (by decide +kernel) fps_G11_34970074286_44 fps_G11_34970074286_45 fps_G11_34970074286_46
     fps_G11_34970074286_47 fps_G11_34970074286_48 fps_G11_34970074286_49 fps_G11_34970074286_50
     fps_G11_34970074286_51 fps_G11_34970074286_52 fps_G11_34970074286_53 fps_G11_34970074286_54
-private theorem sp_G11_34970074286_56 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 0) lf_G11_34970074286_59 = true := by decide +kernel
+private theorem sp_G11_34970074286_56 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 0) lf_G11_34970074286_59 = true := by decide +kernel
 private theorem fps_G11_34970074286_56 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 0)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 0)
     lf_G11_34970074286_59.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 0) lf_G11_34970074286_59 sp_G11_34970074286_56
-private theorem sp_G11_34970074286_57 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 1) lf_G11_34970074286_60 = true := by decide +kernel
+private theorem sp_G11_34970074286_57 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 1) lf_G11_34970074286_60 = true := by decide +kernel
 private theorem fps_G11_34970074286_57 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 1)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 1)
     lf_G11_34970074286_60.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 1) lf_G11_34970074286_60 sp_G11_34970074286_57
-private theorem sp_G11_34970074286_58 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 2) lf_G11_34970074286_61 = true := by decide +kernel
+private theorem sp_G11_34970074286_58 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 2) lf_G11_34970074286_61 = true := by decide +kernel
 private theorem fps_G11_34970074286_58 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 2)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 2)
     lf_G11_34970074286_61.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 2) lf_G11_34970074286_61 sp_G11_34970074286_58
-private theorem sp_G11_34970074286_59 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 3) lf_G11_34970074286_62 = true := by decide +kernel
+private theorem sp_G11_34970074286_59 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 3) lf_G11_34970074286_62 = true := by decide +kernel
 private theorem fps_G11_34970074286_59 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 3)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 3)
     lf_G11_34970074286_62.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 3) lf_G11_34970074286_62 sp_G11_34970074286_59
-private theorem sp_G11_34970074286_60 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 4) lf_G11_34970074286_63 = true := by decide +kernel
+private theorem sp_G11_34970074286_60 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 4) lf_G11_34970074286_63 = true := by decide +kernel
 private theorem fps_G11_34970074286_60 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 4)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 4)
     lf_G11_34970074286_63.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 4) lf_G11_34970074286_63 sp_G11_34970074286_60
-private theorem sp_G11_34970074286_61 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 5) lf_G11_34970074286_64 = true := by decide +kernel
+private theorem sp_G11_34970074286_61 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 5) lf_G11_34970074286_64 = true := by decide +kernel
 private theorem fps_G11_34970074286_61 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 5)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 5)
     lf_G11_34970074286_64.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 5) lf_G11_34970074286_64 sp_G11_34970074286_61
-private theorem sp_G11_34970074286_62 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 6) lf_G11_34970074286_65 = true := by decide +kernel
+private theorem sp_G11_34970074286_62 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 6) lf_G11_34970074286_65 = true := by decide +kernel
 private theorem fps_G11_34970074286_62 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 6)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 6)
     lf_G11_34970074286_65.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 6) lf_G11_34970074286_65 sp_G11_34970074286_62
-private theorem sp_G11_34970074286_63 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 7) lf_G11_34970074286_66 = true := by decide +kernel
+private theorem sp_G11_34970074286_63 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 7) lf_G11_34970074286_66 = true := by decide +kernel
 private theorem fps_G11_34970074286_63 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 7)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 7)
     lf_G11_34970074286_66.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 7) lf_G11_34970074286_66 sp_G11_34970074286_63
-private theorem sp_G11_34970074286_64 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 8) lf_G11_34970074286_67 = true := by decide +kernel
+private theorem sp_G11_34970074286_64 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 8) lf_G11_34970074286_67 = true := by decide +kernel
 private theorem fps_G11_34970074286_64 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 8)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 8)
     lf_G11_34970074286_67.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 8) lf_G11_34970074286_67 sp_G11_34970074286_64
-private theorem sp_G11_34970074286_65 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 9) lf_G11_34970074286_68 = true := by decide +kernel
+private theorem sp_G11_34970074286_65 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 9) lf_G11_34970074286_68 = true := by decide +kernel
 private theorem fps_G11_34970074286_65 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 9)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 9)
     lf_G11_34970074286_68.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 9) lf_G11_34970074286_68 sp_G11_34970074286_65
-private theorem sp_G11_34970074286_66 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 10) lf_G11_34970074286_69 = true := by decide +kernel
+private theorem sp_G11_34970074286_66 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 10) lf_G11_34970074286_69 = true := by decide +kernel
 private theorem fps_G11_34970074286_66 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 10)
+    LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2 3 4 10)
     lf_G11_34970074286_69.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3).stepPent 0 1 2
     3 4 10) lf_G11_34970074286_69 sp_G11_34970074286_66
-private noncomputable def fsq_G11_34970074286_67 : DenseFaceState := ((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 3)
+private noncomputable def fsq_G11_34970074286_67 : DenseFaceState := ((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 3)
 private noncomputable def qc_G11_34970074286_67 : DenseTreeCertC :=
   (.pent 0 1 2 3 4 lf_G11_34970074286_59 lf_G11_34970074286_60 lf_G11_34970074286_61
     lf_G11_34970074286_62 lf_G11_34970074286_63 lf_G11_34970074286_64 lf_G11_34970074286_65
@@ -5508,7 +5508,7 @@ private theorem qp_G11_34970074286_67 : checkDenseFace fsq_G11_34970074286_67
     (by decide +kernel) fps_G11_34970074286_56 fps_G11_34970074286_57 fps_G11_34970074286_58
     fps_G11_34970074286_59 fps_G11_34970074286_60 fps_G11_34970074286_61 fps_G11_34970074286_62
     fps_G11_34970074286_63 fps_G11_34970074286_64 fps_G11_34970074286_65 fps_G11_34970074286_66
-private noncomputable def fs_G11_34970074286_68 : DenseFaceState := (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 0)
+private noncomputable def fs_G11_34970074286_68 : DenseFaceState := (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 0)
 private noncomputable def m_G11_34970074286_68 : DenseCacheMeta := ⟨13,30,19,60,51,4,5,0,227,13,26,39,69,88,107,167,0x1fff,[4,0,3,2,1,5,6,8,7,10,12,11,9],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0xc606e5f1290716f16b072770000000014a070690e706d570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000012907273000000000000000010806f650a506c530000000018c06e5d0c606b4b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e70706b000000000000000018c0716d0000000002106a47000000000000000000000000000000001290683904206941000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014a0717118c072750420683b0000000016b06f630000000000000000000000000000000000000000108067330000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000012906f61000000000420673500000000000000000000000016b06c51000000000a5065270630662f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c606d590000000018c07067000000000000000000000000000064230000000000000000000000000000000014a06a450210631b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016b06e5b0a506b4d00000000000000000000000018c06d55000000000800810f000000000000000000000000000000000e706421000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010806c4f0000000000000000063065290000000016b06b49000000000060810d08406217000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006306213000000000400a00700000000000000000c50810b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000420662b0000000000000000108065250a506215000000000240a00500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000210693d14a0683712906731000000000000000000000000000000001080662d000000000030a003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e706a4300000000000000000000631d0000000000000000000000000000000014a0693f000000000820a0010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c60641f0a408111000000000610a00900000000000000000e70631900000000,0x1b1d1e001a19000000000000000000000000000000000000000000000000001b00001c180017160000000000000000000000000000000000000000000000001d000013001500000000121400000000000000000000000000000000000000001e1c130011000000000010000000000000000000000000000000000000000000001800110000000e000d0f0000000000000000000000000000000000000000001a00150000000c000000000b0a0000000000000000000000000000000000000019170000000c0007000000000800000000000000000000000000000000000000001600000e0007000609000000000000000000000000000000000000000000000000000000000006000400000500000000000000000000000000000000000000000000000d000009040003000000000000000000000000000000000000000000000012100f00000000030002000000000000000000000000000000000000000000001400000b000000000200010000000000000000000000000000000000000000000000000a08000500000100⟩
 private noncomputable def pdc_G11_34970074286_68 : PackedDgc := ⟨0xa11c824d4577129548a622108820b05031d6da5b1320100000000000000000009b1f01cd45770a914ca521104880a0602db69d62572010000000000000000000981f818d457702994aa420910840c05829a75b4ad92010000000000000000000a42082cd2566fa8942a32210c720906029d712525910100000000000000000009e1d820d2566f28546a2218e4880c05025c49d4b151010000000000000000000861b00cd2566ea8d44a11c910860a04831275c62931010000000000000000000a322030d0556e27d3ca021900760804829c6543a9900100000000000000000009519018d0556da79409f200ec860905021951c530f00100000000000000000008c1d010d0556d2813e9e1d90c800a04025471961d50010000000000000000000a622028ce546ca71369d210dc7c0705831b41742d2f010000000000000000000831a80cce546c26d3a9c1b8f8840b0601d05db5a50f010000000000000000000921e014ce546ba75389b1f1086e0c0382d76d04a16f010000000000000000000a521030cc536b265309a208f47e060502da5983316e0100000000000000000008f16814cc536aa6134991e8fc820a05819661a62cce0100000000000000000009720020cc536a26932981f9047a0b0302986965998e010000000000000000000a021824ca5269a592a97200fc640604029960b31d8d010000000000000000000991e82cca52692552e961f8c880080501982d93b0cd0100000000000000000007a18004ca5268a5d2c95191007e0a03020b658618ed0100000000000000000009c1b830c8516824d24941f0d078050581d73552ad0c0100000000000000000007d17808c85167a4928931a0f07c0b03814d5575a0ac010000000000000000000911e818c8516725126921e0f868070282d55cd4156c0100000000000000000009a20828c65066a411e911e8f05a050302d65462996b010000000000000000000931a01cc6506623d22901e0b47a0605815519632cab0100000000000000000007317004c65065a45208f168f4780b028186595594cb0100000000000000000009f20028c44f65235188e1d8c474040482142930a8ea0100000000000000000007713804c44f64a311c8d188e8760904010a4d451c2a010000000000000000000891c00cc44f642391a8c1d0ec620802025350a3854a0100000000000000000008d18820c24e63a29128b1d0a07003048113051128290100000000000000000006d14808c24e63225168a140e074090200c145350449010000000000000000000881c830c24e62a2d14891c0e850040182514c108949010000000000000000000a221828c04d6221d0c881c8e06c0306025244f125480100000000000000000008a14010c04d61a1910871c0d8720c0480d13d24a848010000000000000000000851b81cc04d612210e861b0e4700901830f491509280100000000000000000009d2102cbe4c60a1106851b8d86a030383103ce12127010000000000000000000871c024be4c6020d0a841b0d46e070600cf390424470100000000000000000008019808be4c5fa1508831a8dc6c0c0181ce40f48907010000000000000000000841b030bc4b5f20500821a8a466020380ce08c1a0460100000000000000000006e15000bc4b5ea010481148cc6a0701808230e408660100000000000000000007f1a014bc4b5e2090280198d452030101cc38210d06010000000000000000000941f02cba4a5d9f8fa7f1a0cc5e020281cd30819505010000000000000000000811480cba4a5d1f4fe7e198bc680503808c20d2a0650100000000000000000007416000ba4a5c9fcfc7d178d0660701014834c40ca5010000000000000000000961f828b8495c1ecf47c190b8600104018b1c901cc40100000000000000000007015800b8495b9e8f87b170c0640803004724b398040100000000000000000007918810b8495b1f0f67a180c85c060082092c7300e40100000000000000000008e1d824b6485a9e0ee79188c04e0102020a240004e30100000000000000000007b17018b6485a1dcf2781809c620404004900a09c030100000000000000000006c1400cb648599e4f077138c46008008100289380230100000000000000000007e1981cb447591d4e876178a858000280880c5214620100000000000000000006f15804b447589d0ec75150b05e0501000314828c820100000000000000000007216818b447581d8ea74160bc5402000145203190a201,0x2c9cc562e168b05c2d028040c0f000002c9c85c2d160ac5a2c000180a0f000002c9c45a2c158b8582b00814000f000002c9c0582b170b4562e03000020f,0xe253110840b050301a41000000000000e152908820a0602c1ac1000000000000e052104880c058281b01000000000000df519108609060281b01000000000000de5110c720c050241a81000000000000dd508e4880a048301a41000000000000dc5010c8008048281b01000000000000db4f90076090502019c1000000000000da4f0ec860a040241a81000000000000d94e9086e07058301a41000000000000d84e0dc7c0b0601c1a01000000000000d74d8f8840c0382c1ac1000000000000d64d1047a060502c1ac1000000000000d54c8f47e0a058181981000000000000d44c0fc820b030281b01000000000000d34b9007e06040281b01000000000000d24b0fc6408050181981000000000000d14a8c8800a0302019c1000000000000d04a0f868050581c1a01000000000000cf498d0780b038141941000000000000ce490f07c070282c1ac1000000000000cd488f478050302c1ac1000000000000cc480f05a06058141941000000000000cb478b47a0b028181981000000000000ca470ec62040482019c1000000000000c9468c47409040101841000000000000c8460e87608020241a81000000000000c7458e85003048101841000000000000c6450a070090200c1881000000000000c5448e07404018241a81000000000000c4440e47003060241a81000000000000c3438e06c0c0480c1881000000000000c2430d87209018301a41000000000000c1428dc6c03038301a41000000000000c0420d86a070600c1881000000000000bf418d46e0c0181c1a01000000000000be410d452020380c1881000000000000bd408a466070180818c1000000000000bc400cc6a030101c1a01000000000000bb3f8d066020281c1a01000000000000ba3f0cc5e050380818c1000000000000b93e8bc6807010141941000000000000b83e0c85c01040181981000000000000b73d8b86008030041801000000000000b63d0c064060082019c1000000000000b53c8c460010202019c1000000000000b43c0c04e04040041801000000000000b33b89c6208008101841000000000000b23b0bc54000280818c1000000000000b13a8a85805010001901000000000000b03a0b05e02000141941000000000000af398b85a05008182183000000000000ae390b45800030142143000000000000ad388b05601028002103000000000000ac380ac5c06000042003000000000000ab378ac5402008002903000000000000aa370a852030000828c3000000000000a9368a450040100c2883000000000000a8360a04e01018102843000000000000a73589c5600020042803,0x3b6cc8d9a500000000000000000000003a60bd3a6500000000000000000000003970d56ac50000000000000000000000376684f1d5000000000000000000000034548c78e50000000000000000000000315260a94500000000000000000000002e569088850000000000000000000000284a4848750000000000000000000000004480601400000000000000000000001f3864b8250000000000000000000000002c4c58340000000000000000000000002034280400000000000000000000000000283043,0x1c831b0319831803168315031383120310830f030d830c030a83090307830603048302840005,0x1630163016301630163,0x0⟩
 private theorem hc_G11_34970074286_68 : packedCacheEqK (buildPackedCacheK fs_G11_34970074286_68) m_G11_34970074286_68 pdc_G11_34970074286_68 = true := by decide +kernel
@@ -5536,67 +5536,67 @@ private theorem fp_G11_34970074286_68 : checkDenseFace fs_G11_34970074286_68
   checkDenseFaceP_sound fs_G11_34970074286_68 nd_c_G11_34970074286_68_0 (face_from_dyn_okP
     fs_G11_34970074286_68 m_G11_34970074286_68 pdc_G11_34970074286_68 nd_c_G11_34970074286_68_0
     hc_G11_34970074286_68 nd_p_G11_34970074286_68_0)
-private theorem sp_G11_34970074286_71 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 1) lf_G11_34970074286_79 = true := by decide +kernel
+private theorem sp_G11_34970074286_71 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 1) lf_G11_34970074286_79 = true := by decide +kernel
 private theorem fps_G11_34970074286_71 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 1)
+    LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 1)
     lf_G11_34970074286_79.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
     3 4 1) lf_G11_34970074286_79 sp_G11_34970074286_71
-private theorem sp_G11_34970074286_72 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 2) lf_G11_34970074286_80 = true := by decide +kernel
+private theorem sp_G11_34970074286_72 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 2) lf_G11_34970074286_80 = true := by decide +kernel
 private theorem fps_G11_34970074286_72 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 2)
+    LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 2)
     lf_G11_34970074286_80.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
     3 4 2) lf_G11_34970074286_80 sp_G11_34970074286_72
-private theorem sp_G11_34970074286_73 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 3) lf_G11_34970074286_81 = true := by decide +kernel
+private theorem sp_G11_34970074286_73 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 3) lf_G11_34970074286_81 = true := by decide +kernel
 private theorem fps_G11_34970074286_73 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 3)
+    LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 3)
     lf_G11_34970074286_81.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
     3 4 3) lf_G11_34970074286_81 sp_G11_34970074286_73
-private theorem sp_G11_34970074286_74 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 4) lf_G11_34970074286_82 = true := by decide +kernel
+private theorem sp_G11_34970074286_74 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 4) lf_G11_34970074286_82 = true := by decide +kernel
 private theorem fps_G11_34970074286_74 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 4)
+    LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 4)
     lf_G11_34970074286_82.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
     3 4 4) lf_G11_34970074286_82 sp_G11_34970074286_74
-private theorem sp_G11_34970074286_75 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 5) lf_G11_34970074286_83 = true := by decide +kernel
+private theorem sp_G11_34970074286_75 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 5) lf_G11_34970074286_83 = true := by decide +kernel
 private theorem fps_G11_34970074286_75 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 5)
+    LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 5)
     lf_G11_34970074286_83.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
     3 4 5) lf_G11_34970074286_83 sp_G11_34970074286_75
-private theorem sp_G11_34970074286_76 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 6) lf_G11_34970074286_84 = true := by decide +kernel
+private theorem sp_G11_34970074286_76 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 6) lf_G11_34970074286_84 = true := by decide +kernel
 private theorem fps_G11_34970074286_76 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 6)
+    LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 6)
     lf_G11_34970074286_84.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
     3 4 6) lf_G11_34970074286_84 sp_G11_34970074286_76
-private theorem sp_G11_34970074286_77 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 7) lf_G11_34970074286_85 = true := by decide +kernel
+private theorem sp_G11_34970074286_77 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 7) lf_G11_34970074286_85 = true := by decide +kernel
 private theorem fps_G11_34970074286_77 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 7)
+    LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 7)
     lf_G11_34970074286_85.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
     3 4 7) lf_G11_34970074286_85 sp_G11_34970074286_77
-private theorem sp_G11_34970074286_78 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 8) lf_G11_34970074286_86 = true := by decide +kernel
+private theorem sp_G11_34970074286_78 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 8) lf_G11_34970074286_86 = true := by decide +kernel
 private theorem fps_G11_34970074286_78 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 8)
+    LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 8)
     lf_G11_34970074286_86.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
     3 4 8) lf_G11_34970074286_86 sp_G11_34970074286_78
-private theorem sp_G11_34970074286_79 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 9) lf_G11_34970074286_87 = true := by decide +kernel
+private theorem sp_G11_34970074286_79 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 9) lf_G11_34970074286_87 = true := by decide +kernel
 private theorem fps_G11_34970074286_79 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 9)
+    LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 9)
     lf_G11_34970074286_87.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
     3 4 9) lf_G11_34970074286_87 sp_G11_34970074286_79
-private theorem sp_G11_34970074286_80 : checkDenseFaceC (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 10) lf_G11_34970074286_88 = true := by decide +kernel
+private theorem sp_G11_34970074286_80 : checkDenseFaceC (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 10) lf_G11_34970074286_88 = true := by decide +kernel
 private theorem fps_G11_34970074286_80 : checkDenseFace (((DenseFaceState.root
-    L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 10)
+    LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2 3 4 10)
     lf_G11_34970074286_88.toDenseTreeCert = true :=
-  checkDenseFaceC_sound (((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
+  checkDenseFaceC_sound (((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4).stepPent 0 1 2
     3 4 10) lf_G11_34970074286_88 sp_G11_34970074286_80
-private noncomputable def fsq_G11_34970074286_81 : DenseFaceState := ((DenseFaceState.root L_G11_34970074286).stepQuad 0 4 5 6 4)
+private noncomputable def fsq_G11_34970074286_81 : DenseFaceState := ((DenseFaceState.root LG11At34970074286).stepQuad 0 4 5 6 4)
 private noncomputable def qc_G11_34970074286_81 : DenseTreeCertC :=
   (.pent 0 1 2 3 4 nd_c_G11_34970074286_68_0 lf_G11_34970074286_79 lf_G11_34970074286_80
     lf_G11_34970074286_81 lf_G11_34970074286_82 lf_G11_34970074286_83 lf_G11_34970074286_84
@@ -5612,7 +5612,7 @@ private theorem qp_G11_34970074286_81 : checkDenseFace fsq_G11_34970074286_81
     (by decide +kernel) fp_G11_34970074286_68 fps_G11_34970074286_71 fps_G11_34970074286_72
     fps_G11_34970074286_73 fps_G11_34970074286_74 fps_G11_34970074286_75 fps_G11_34970074286_76
     fps_G11_34970074286_77 fps_G11_34970074286_78 fps_G11_34970074286_79 fps_G11_34970074286_80
-private noncomputable def fsq_G11_34970074286_82 : DenseFaceState := (DenseFaceState.root L_G11_34970074286)
+private noncomputable def fsq_G11_34970074286_82 : DenseFaceState := (DenseFaceState.root LG11At34970074286)
 private noncomputable def qc_G11_34970074286_82 : DenseTreeCertC :=
   (.quad 0 4 5 6 qc_G11_34970074286_31 qc_G11_34970074286_43 qc_G11_34970074286_55
     qc_G11_34970074286_67 qc_G11_34970074286_81)
@@ -5626,11 +5626,11 @@ private theorem qp_G11_34970074286_82 : checkDenseFace fsq_G11_34970074286_82
 private noncomputable def certC_G11_34970074286 : DenseTreeCertC := qc_G11_34970074286_82
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_G11_34970074286`. -/
-noncomputable def cert_G11_34970074286 : DenseTreeCert := certC_G11_34970074286.toDenseTreeCert
-theorem ok_G11_34970074286 : checkDenseTree L_G11_34970074286 cert_G11_34970074286 = true :=
+noncomputable def certG11At34970074286 : DenseTreeCert := certC_G11_34970074286.toDenseTreeCert
+theorem ok_G11_34970074286 : checkDenseTree LG11At34970074286 certG11At34970074286 = true :=
   qp_G11_34970074286_82
 
 /-- Graphs in this certificate batch, each given by its face cycles for upstream entry `graphs`. -/
-@[expose] noncomputable def graphs : List (List (List Nat)) := [L_G09_217482711620, L_G10_215863975889, L_G11_34970074286]
+@[expose] noncomputable def graphs : List (List (List Nat)) := [LG09At217482711620, LG10At215863975889, LG11At34970074286]
 
 end Kepler.Text.LP.DenseCore.Fleet.MxB04

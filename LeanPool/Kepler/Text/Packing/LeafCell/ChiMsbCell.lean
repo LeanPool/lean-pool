@@ -352,9 +352,9 @@ def complexDot (z1 z2 : ℂ) : ℝ := z1.re * z2.re + z1.im * z2.im
 noncomputable def normalize (v : V3) : V3 := (‖v‖ : ℝ)⁻¹ • v
 
 /-- Quadratic lower bound on the total modified Marchal-cell score within a ball. -/
-def SUM_GAMMAX_LMFUN_ESTIMATE_concl : Prop :=
+def SUMGAMMAXLMFUNESTIMATEConcl : Prop :=
   ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Packing V → 1 ≤ r →
-    cellClusterInequality V → TSKAJXY_statement →
+    cellClusterInequality V → TSKAJXYStatement →
     c * r ^ 2 ≤ setSum {X | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}
       (fun X => gammaX V X lmfun)
 

@@ -383,10 +383,10 @@ private theorem taum_at_x4s_eq_scout {cTan cTau y1 y2 y3 y4s y5 y6 : ℝ} (hc : 
 /-! ## 3. Shared `d(taum)/dy4 > 0` & `LP829Family` 5-Whale Closer -/
 
 private theorem shared_d4Ext_pos :
-    ∀ x, (tBox Shards.box_W5b_SharedD4_d4Ext).mem x → 0 < cleanDerivTarget 0 false 0 x := fun x hx
+    ∀ x, (tBox Shards.boxW5bSharedD4D4Ext).mem x → 0 < cleanDerivTarget 0 false 0 x := fun x hx
       => by
   have hp := checkSimTreeW5b_1_sound (.ext (.cleanDeriv 0 false ⟨0, 0⟩)) _
-    Shards.box_W5b_SharedD4_d4Ext
+    Shards.boxW5bSharedD4D4Ext
     (specW5b_ext (specExt_cleanDeriv 0 false ⟨0, 0⟩ _)) _ Shards.cert_W5b_SharedD4_d4Ext x hx
   simpa [V2Sound.qrToQ] using hp
 
@@ -463,12 +463,12 @@ private theorem close_lp829_core {cTan cTau : ℝ} (hc833 : 833 / 1000 ≤ cTan)
   have hderiv_ext : ∀ c, 71 / 50 ≤ c → c ≤ 63 / 25 → 0 < cleanDerivTarget 0 false 0 (vec6 y1 y2 y3 c
     y5 y6) := fun c hc1 hc2 =>
     shared_d4Ext_pos _ <| mem_tBox_vec6
-      (by simp only [Shards.box_W5b_SharedD4_d4Ext, vec6, qr2_val, qr252_val]; exact hb1)
-      (by simp only [Shards.box_W5b_SharedD4_d4Ext, vec6, qr2_val, qr252_val]; exact hb2)
-      (by simp only [Shards.box_W5b_SharedD4_d4Ext, vec6, qr2_val, qr252_val]; exact hb3)
-      (by simp only [Shards.box_W5b_SharedD4_d4Ext, vec6, qrToQ_def]; norm_num; exact ⟨hc1, hc2⟩)
-      (by simp only [Shards.box_W5b_SharedD4_d4Ext, vec6, qr301_val, qr39_val]; exact hb5)
-      (by simp only [Shards.box_W5b_SharedD4_d4Ext, vec6, qr2_val, qr252_val]; exact hb6)
+      (by simp only [Shards.boxW5bSharedD4D4Ext, vec6, qr2_val, qr252_val]; exact hb1)
+      (by simp only [Shards.boxW5bSharedD4D4Ext, vec6, qr2_val, qr252_val]; exact hb2)
+      (by simp only [Shards.boxW5bSharedD4D4Ext, vec6, qr2_val, qr252_val]; exact hb3)
+      (by simp only [Shards.boxW5bSharedD4D4Ext, vec6, qrToQ_def]; norm_num; exact ⟨hc1, hc2⟩)
+      (by simp only [Shards.boxW5bSharedD4D4Ext, vec6, qr301_val, qr39_val]; exact hb5)
+      (by simp only [Shards.boxW5bSharedD4D4Ext, vec6, qr2_val, qr252_val]; exact hb6)
   rcases hdisj with hgtMax | ⟨hd2, htaum2⟩ | hscout
   · linarith [hgt_of_x4StarGt (3969 / 625) hgtMax, hx4b.2]
   · have hmono := taumCombo_monoOn_y4 0 y1 y2 y3 2 y4 y5 y6 hy1 hy2 hy3 (by norm_num) hb4.1
@@ -651,7 +651,7 @@ private theorem close_lp829_scout3d {cTanQ cTauQ : OxI.QR} {cTan cTau : ℝ}
 
 /-! ## 4. Wave W5b Theorems 1–5 (`LP829Family`) -/
 
-theorem lpStmt_8293089898 : Kepler.Assembly.lpIneqStatement_099 := fun _ _ _ _ _ _ h1 h2 h3 h4 h5 h6
+theorem lpStmt_8293089898 : Kepler.Assembly.lpIneqStatement099 := fun _ _ _ _ _ _ h1 h2 h3 h4 h5 h6
   => by
   rcases close_lp829_scout3d (cTanQ := ⟨833, 999⟩) (cTauQ := ⟨-13, 499⟩) (cTan := 833 / 1000) (cTau
     := -13 / 500)
@@ -665,7 +665,7 @@ theorem nliLp_8293089898 : Kepler.Assembly.lpIneqProp "8293089898" := by
   unfold Kepler.Assembly.lpIneqProp; simp only [show "8293089898" ∈ Kepler.Assembly.lpIneqIds by
     decide, ↓reduceIte]; exact lpStmt_8293089898
 
-theorem lpStmt_2513405547 : Kepler.Assembly.lpIneqStatement_100 := fun _ _ _ _ _ _ h1 h2 h3 h4 h5 h6
+theorem lpStmt_2513405547 : Kepler.Assembly.lpIneqStatement100 := fun _ _ _ _ _ _ h1 h2 h3 h4 h5 h6
   => by
   rcases close_lp829_scout3d (cTanQ := ⟨34079, 4999⟩) (cTauQ := ⟨79, 249⟩) (cTan := 34079 / 5000)
     (cTau := 79 / 250)
@@ -682,11 +682,11 @@ theorem nliLp_2513405547 : Kepler.Assembly.lpIneqProp "2513405547" := by
 private theorem lp6404_y42_euler_spec :
     W5bSpecSound (.ext (.eulerTaum ⟨0, 0⟩ ⟨-31, 199⟩ (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0,
       0⟩)))
-      Shards.box_W5b_6404645741_y42_4d
+      Shards.boxW5b6404645741Y42At4d
       (fun x => if 0 < deltaXY x then eulerTaumTarget 0 (-31 / 200) (fun _ => 0) x else 0) := by
   have hspec := specExt_eulerTaum_ite ⟨0, 0⟩ ⟨-31, 199⟩ (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0,
     0⟩)
-    Shards.box_W5b_6404645741_y42_4d
+    Shards.boxW5b6404645741Y42At4d
     (fun x hx => by
       have ⟨hx1, hx2, hx3, _, _⟩ := b829_box_bounds (by rw [qr39_val]) (by rw [qr2_val]; norm_num)
         rfl x hx
@@ -699,7 +699,7 @@ private theorem lp6404_y42_euler_spec :
       have ⟨_, hx2, hx3, _, _⟩ := b829_box_bounds (by rw [qr39_val]) (by rw [qr2_val]; norm_num) rfl
         x hx
       have hx4 : x 3 = 2 := by
-        have h3' := hx 3; simp only [tBox, Shards.box_W5b_6404645741_y42_4d, vec6, qr2_val] at h3';
+        have h3' := hx 3; simp only [tBox, Shards.boxW5b6404645741Y42At4d, vec6, qr2_val] at h3';
           exact le_antisymm h3'.2 h3'.1
       rw [hx4]; exact upsX_pos_tri hx2 hx3 ⟨by norm_num, by norm_num⟩)
     (fun x hx => by
@@ -710,7 +710,7 @@ private theorem lp6404_y42_euler_spec :
       have ⟨hx1, hx2, hx3, hx5, hx6⟩ :=
         b829_box_bounds (by rw [qr39_val]) (by rw [qr2_val]; norm_num) rfl x hx
       have hx4 : x 3 = 2 := by
-        have h3' := hx 3; simp only [tBox, Shards.box_W5b_6404645741_y42_4d, vec6, qr2_val] at h3';
+        have h3' := hx 3; simp only [tBox, Shards.boxW5b6404645741Y42At4d, vec6, qr2_val] at h3';
           exact le_antisymm h3'.2 h3'.1
       unfold twoEulerAY; rw [hx4]
       have s1 := sq_mem_252 hx1; have s2 := sq_mem_252 hx2; have s3 := sq_mem_252 hx3
@@ -750,18 +750,18 @@ private theorem lp6404_y42_euler_spec :
     · simp only [hd, ↓reduceIte]
   have hspec' : ExtSpecSound (.eulerTaum ⟨0, 0⟩ ⟨-31, 199⟩ (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩
     ⟨0, 0⟩))
-      Shards.box_W5b_6404645741_y42_4d
+      Shards.boxW5b6404645741Y42At4d
       (fun x => if 0 < deltaXY x then eulerTaumTarget 0 (-31 / 200) (fun _ => 0) x else 0) := by
     rwa [← hfeq]
   exact specW5b_ext hspec'
 
 private theorem lp6404_d6y42_spec :
-    W5bSpecSound (.ext (.cleanDeriv 2 false ⟨0, 0⟩)) Shards.box_W5b_6404645741_d6y42
+    W5bSpecSound (.ext (.cleanDeriv 2 false ⟨0, 0⟩)) Shards.boxW5b6404645741D6y42
       (cleanDerivTarget 2 false 0) := by
-  have hspec := specExt_cleanDeriv 2 false ⟨0, 0⟩ Shards.box_W5b_6404645741_d6y42
+  have hspec := specExt_cleanDeriv 2 false ⟨0, 0⟩ Shards.boxW5b6404645741D6y42
   rw [v2_qrToQ_eq, qr0_val] at hspec; exact specW5b_ext hspec
 
-theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement_101 := by
+theorem lpStmt_6404645741 : Kepler.Assembly.lpIneqStatement101 := by
   intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
   have h2h0 : (2 : ℝ) * h0 = 63 / 25 := by norm_num [h0]
   have hb1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25 := ⟨h1.1, by linarith [h1.2, h2h0]⟩
@@ -840,7 +840,7 @@ theorem nliLp_6404645741 : Kepler.Assembly.lpIneqProp "6404645741" := by
   unfold Kepler.Assembly.lpIneqProp; simp only [show "6404645741" ∈ Kepler.Assembly.lpIneqIds by
     decide, ↓reduceIte]; exact lpStmt_6404645741
 
-theorem lpStmt_1968758929 : Kepler.Assembly.lpIneqStatement_102 := fun _ _ _ _ _ _ h1 h2 h3 h4 h5 h6
+theorem lpStmt_1968758929 : Kepler.Assembly.lpIneqStatement102 := fun _ _ _ _ _ _ h1 h2 h3 h4 h5 h6
   => by
   rcases close_lp829_scout3d (cTanQ := ⟨29, 9⟩) (cTauQ := ⟨21, 99⟩) (cTan := 29 / 10) (cTau := 21 /
     100)
@@ -854,7 +854,7 @@ theorem nliLp_1968758929 : Kepler.Assembly.lpIneqProp "1968758929" := by
   unfold Kepler.Assembly.lpIneqProp; simp only [show "1968758929" ∈ Kepler.Assembly.lpIneqIds by
     decide, ↓reduceIte]; exact lpStmt_1968758929
 
-theorem lpStmt_6723997360 : Kepler.Assembly.lpIneqStatement_103 := fun _ _ _ _ _ _ h1 h2 h3 h4 h5 h6
+theorem lpStmt_6723997360 : Kepler.Assembly.lpIneqStatement103 := fun _ _ _ _ _ _ h1 h2 h3 h4 h5 h6
   => by
   rcases close_lp829_scout3d (cTanQ := ⟨81, 19⟩) (cTauQ := ⟨501, 1999⟩) (cTan := 81 / 20) (cTau :=
     501 / 2000)
@@ -914,25 +914,25 @@ private theorem deltaY_pos_260 {y1 y2 y3 y4 y5 y6 : ℝ}
       [hx6.2]⟩
 
 private theorem lp2608_d4Pin_spec :
-    ExtSpecSound (.cleanDeriv 0 false ⟨7573, 9999⟩) Shards.box_W5b_2608321088x_d4Pin
+    ExtSpecSound (.cleanDeriv 0 false ⟨7573, 9999⟩) Shards.boxW5b2608321088xD4Pin
       (cleanDerivTarget 0 false (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ)) :=
-  specExt_cleanDeriv 0 false ⟨7573, 9999⟩ Shards.box_W5b_2608321088x_d4Pin
+  specExt_cleanDeriv 0 false ⟨7573, 9999⟩ Shards.boxW5b2608321088xD4Pin
 
 private theorem lp2608_main4d_euler_spec :
     let cy260 : Fin 6 → OxI.QR := vec6 ⟨0, 0⟩ ⟨27, 199⟩ ⟨23, 199⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩
-    ExtSpecSound (.eulerTaum ⟨7573, 9999⟩ ⟨-18341, 9999⟩ cy260) Shards.box_W5b_2608321088x_main4d
+    ExtSpecSound (.eulerTaum ⟨7573, 9999⟩ ⟨-18341, 9999⟩ cy260) Shards.boxW5b2608321088xMain4d
       (eulerTaumTarget (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) (qrToQ (⟨-18341, 9999⟩ : OxI.QR) : ℝ)
         (fun i => (qrToQ (cy260 i) : ℝ))) := by
   intro cy260
-  have hcoords : ∀ x, (tBox Shards.box_W5b_2608321088x_main4d).mem x →
+  have hcoords : ∀ x, (tBox Shards.boxW5b2608321088xMain4d).mem x →
       (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
       x 3 = 63 / 25 ∧ (2 ≤ x 4 ∧ x 4 ≤ 63 / 25) ∧ (2 ≤ x 5 ∧ x 5 ≤ 63 / 25) := fun x hxr => by
     have h0 := hxr 0; have h1' := hxr 1; have h2' := hxr 2
     have h3' := hxr 3; have h4' := hxr 4; have h5' := hxr 5
-    simp only [tBox, Shards.box_W5b_2608321088x_main4d, vec6, qr2_val, qr252_val]
+    simp only [tBox, Shards.boxW5b2608321088xMain4d, vec6, qr2_val, qr252_val]
       at h0 h1' h2' h3' h4' h5'
     exact ⟨⟨h0.1, le_trans h0.2 (by norm_num)⟩, h1', h2', le_antisymm h3'.2 h3'.1, h4', h5'⟩
-  exact specExt_eulerTaum ⟨7573, 9999⟩ ⟨-18341, 9999⟩ cy260 Shards.box_W5b_2608321088x_main4d
+  exact specExt_eulerTaum ⟨7573, 9999⟩ ⟨-18341, 9999⟩ cy260 Shards.boxW5b2608321088xMain4d
     (fun x hx => by obtain ⟨h0b, h1', h2', _, _, _⟩ := hcoords x hx; exact ⟨by linarith only
       [h0b.1], by linarith only [h1'.1], by linarith only [h2'.1]⟩)
     (fun x hx => by obtain ⟨h0b, h1', _, _, _, h5'⟩ := hcoords x hx; exact upsX_pos_tri h0b h1' ⟨by
@@ -959,7 +959,7 @@ private theorem lp2608_main4d_euler_spec :
         (by linarith only [s0.1, s1.1, s5.2])
       linarith only [hp01, ht1, ht2, ht3])
 
-theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := fun y1 y2 y3 y4 y5 y6 h1 h2 h3
+theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement108 := fun y1 y2 y3 y4 y5 y6 h1 h2 h3
   h4 h5 h6 => by
   have h2h0 : (2 : ℝ) * h0 = 63 / 25 := by norm_num [h0]
   have hb1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25 := ⟨h1.1, by linarith [h1.2, h2h0]⟩
@@ -973,17 +973,17 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := fun y1 y2 y3
   · left; have h32 : y3 ≤ y2 := not_lt.mp h23
     have hd4Pin : ∀ c, 63 / 25 ≤ c → c ≤ 301 / 100 → 0 < cleanDerivTarget 0 false (7573 / 10000)
       (vec6 y1 y2 y3 c y5 y6) := fun c hc1 hc2 => by
-      have h := checkSimTreeExt_1_sound _ _ none Shards.box_W5b_2608321088x_d4Pin lp2608_d4Pin_spec
-        [(2, 1)] Shards.tree_W5b_2608321088x_d4Pin Shards.cert_W5b_2608321088x_d4Pin (vec6 y1 y2 y3
+      have h := checkSimTreeExt_1_sound _ _ none Shards.boxW5b2608321088xD4Pin lp2608_d4Pin_spec
+        [(2, 1)] Shards.treeW5b2608321088xD4Pin Shards.cert_W5b_2608321088x_d4Pin (vec6 y1 y2 y3
           c y5 y6)
         (mem_tBox_vec6
-          (by simp only [Shards.box_W5b_2608321088x_d4Pin, vec6, qr2_val, qr252_val]; exact hb1)
-          (by simp only [Shards.box_W5b_2608321088x_d4Pin, vec6, qr2_val, qr252_val]; exact hb2)
-          (by simp only [Shards.box_W5b_2608321088x_d4Pin, vec6, qr2_val, qr252_val]; exact hb3)
-          (by simp only [Shards.box_W5b_2608321088x_d4Pin, vec6, qr252_val, qr301_val]; exact ⟨hc1,
+          (by simp only [Shards.boxW5b2608321088xD4Pin, vec6, qr2_val, qr252_val]; exact hb1)
+          (by simp only [Shards.boxW5b2608321088xD4Pin, vec6, qr2_val, qr252_val]; exact hb2)
+          (by simp only [Shards.boxW5b2608321088xD4Pin, vec6, qr2_val, qr252_val]; exact hb3)
+          (by simp only [Shards.boxW5b2608321088xD4Pin, vec6, qr252_val, qr301_val]; exact ⟨hc1,
             hc2⟩)
-          (by simp only [Shards.box_W5b_2608321088x_d4Pin, vec6, qr2_val, qr252_val]; exact hb5)
-          (by simp only [Shards.box_W5b_2608321088x_d4Pin, vec6, qr2_val, qr252_val]; exact hb6))
+          (by simp only [Shards.boxW5b2608321088xD4Pin, vec6, qr2_val, qr252_val]; exact hb5)
+          (by simp only [Shards.boxW5b2608321088xD4Pin, vec6, qr2_val, qr252_val]; exact hb6))
         (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h32) trivial
       rwa [qr7573_val] at h
     have hstep1 := (taumCombo_monoOn_y4 (7573 / 10000) y1 y2 y3 (63 / 25) y4 y5 y6 (by linarith) (by
@@ -998,17 +998,17 @@ theorem lpStmt_2608321088x : Kepler.Assembly.lpIneqStatement_108 := fun y1 y2 y3
         linarith, by linarith⟩, upsX_pos_tri hc hb3 ⟨by linarith, by linarith⟩⟩)
       (fun c hc => d1_pos_260 hc hb2 hb3 hb5 hb6 h32)) ⟨le_rfl, by norm_num⟩ hb1 hb1.1
     let cy260 : Fin 6 → OxI.QR := vec6 ⟨0, 0⟩ ⟨27, 199⟩ ⟨23, 199⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩
-    have hpos := checkSimTreeExt_1_sound _ _ none Shards.box_W5b_2608321088x_main4d
+    have hpos := checkSimTreeExt_1_sound _ _ none Shards.boxW5b2608321088xMain4d
       lp2608_main4d_euler_spec
-      [(2, 1)] Shards.tree_W5b_2608321088x_main4d Shards.cert_W5b_2608321088x_main4d (vec6 2 y2 y3
+      [(2, 1)] Shards.treeW5b2608321088xMain4d Shards.cert_W5b_2608321088x_main4d (vec6 2 y2 y3
         (63 / 25) y5 y6)
       (mem_tBox_vec6
-        (by simp only [Shards.box_W5b_2608321088x_main4d, vec6, qr2_val]; exact ⟨le_rfl, le_rfl⟩)
-        (by simp only [Shards.box_W5b_2608321088x_main4d, vec6, qr2_val, qr252_val]; exact hb2)
-        (by simp only [Shards.box_W5b_2608321088x_main4d, vec6, qr2_val, qr252_val]; exact hb3)
-        (by simp only [Shards.box_W5b_2608321088x_main4d, vec6, qr252_val]; exact ⟨le_rfl, le_rfl⟩)
-        (by simp only [Shards.box_W5b_2608321088x_main4d, vec6, qr2_val, qr252_val]; exact hb5)
-        (by simp only [Shards.box_W5b_2608321088x_main4d, vec6, qr2_val, qr252_val]; exact hb6))
+        (by simp only [Shards.boxW5b2608321088xMain4d, vec6, qr2_val]; exact ⟨le_rfl, le_rfl⟩)
+        (by simp only [Shards.boxW5b2608321088xMain4d, vec6, qr2_val, qr252_val]; exact hb2)
+        (by simp only [Shards.boxW5b2608321088xMain4d, vec6, qr2_val, qr252_val]; exact hb3)
+        (by simp only [Shards.boxW5b2608321088xMain4d, vec6, qr252_val]; exact ⟨le_rfl, le_rfl⟩)
+        (by simp only [Shards.boxW5b2608321088xMain4d, vec6, qr2_val, qr252_val]; exact hb5)
+        (by simp only [Shards.boxW5b2608321088xMain4d, vec6, qr2_val, qr252_val]; exact hb6))
       (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h32) trivial
     unfold eulerTaumTarget at hpos
     rw [Fin.sum_univ_six] at hpos
@@ -1046,9 +1046,9 @@ private theorem delta234_anti_y4 {y2 y3 t1 t2 : ℝ}
   linarith [mul_nonneg hd_nn hfac]
 
 private theorem lp3508_d4Pin_spec :
-    ExtSpecSound (.cleanDeriv 0 false ⟨7573, 9999⟩) Shards.box_W5b_3508342905_d4Pin
+    ExtSpecSound (.cleanDeriv 0 false ⟨7573, 9999⟩) Shards.boxW5b3508342905D4Pin
       (cleanDerivTarget 0 false (7573 / 10000)) := by
-  have h := specExt_cleanDeriv 0 false ⟨7573, 9999⟩ Shards.box_W5b_3508342905_d4Pin
+  have h := specExt_cleanDeriv 0 false ⟨7573, 9999⟩ Shards.boxW5b3508342905D4Pin
   rwa [show (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ ⟨7573, 9999⟩ : ℝ) = 7573 / 10000 from
     qr7573_val] at h
 
@@ -1331,18 +1331,18 @@ private theorem d1_pos_3508 {y1 y2 y3 y5 y6 : ℝ}
       ((qrToQ q0 : ℝ) + deltaXY x * ((qrToQ q1 : ℝ) - deltaXY x * (qrToQ q2 : ℝ))) +
       (0 - d41) * (((25 / 13 : ℝ) * const1) * (qrToQ qs : ℝ)) * (x 0 * 2)⁻¹
   have hFpos : 0 < Fd1 (vec6 y1 y2 y3 (301 / 100) y5 y6) := by
-    have hd234s := specExt_d234Lt ⟨98, 0⟩ Shards.box_W5b_3508342905_d1Pin
-    have hd1s := specExt_d1AlgQuad qa q0 q1 q2 qs Shards.box_W5b_3508342905_d1Pin
-    rcases checkSimTreeExt_2_sound _ _ _ _ none Shards.box_W5b_3508342905_d1Pin hd234s hd1s
-      [(1, 2)] Shards.tree_W5b_3508342905_d1Pin Shards.cert_W5b_3508342905_d1Pin
+    have hd234s := specExt_d234Lt ⟨98, 0⟩ Shards.boxW5b3508342905D1Pin
+    have hd1s := specExt_d1AlgQuad qa q0 q1 q2 qs Shards.boxW5b3508342905D1Pin
+    rcases checkSimTreeExt_2_sound _ _ _ _ none Shards.boxW5b3508342905D1Pin hd234s hd1s
+      [(1, 2)] Shards.treeW5b3508342905D1Pin Shards.cert_W5b_3508342905_d1Pin
       (vec6 y1 y2 y3 (301 / 100) y5 y6)
       (mem_tBox_vec6
-        (by simp only [Shards.box_W5b_3508342905_d1Pin, vec6, qr2_val, qr252_val]; exact h1)
-        (by simp only [Shards.box_W5b_3508342905_d1Pin, vec6, qr2_val, qr252_val]; exact h2)
-        (by simp only [Shards.box_W5b_3508342905_d1Pin, vec6, qr2_val, qr252_val]; exact h3)
-        (by simp only [Shards.box_W5b_3508342905_d1Pin, vec6, qr301_val]; exact ⟨le_rfl, le_rfl⟩)
-        (by simp only [Shards.box_W5b_3508342905_d1Pin, vec6, qr2_val, qr252_val]; exact h5)
-        (by simp only [Shards.box_W5b_3508342905_d1Pin, vec6, qr2_val, qr252_val]; exact h6))
+        (by simp only [Shards.boxW5b3508342905D1Pin, vec6, qr2_val, qr252_val]; exact h1)
+        (by simp only [Shards.boxW5b3508342905D1Pin, vec6, qr2_val, qr252_val]; exact h2)
+        (by simp only [Shards.boxW5b3508342905D1Pin, vec6, qr2_val, qr252_val]; exact h3)
+        (by simp only [Shards.boxW5b3508342905D1Pin, vec6, qr301_val]; exact ⟨le_rfl, le_rfl⟩)
+        (by simp only [Shards.boxW5b3508342905D1Pin, vec6, qr2_val, qr252_val]; exact h5)
+        (by simp only [Shards.boxW5b3508342905D1Pin, vec6, qr2_val, qr252_val]; exact h6))
       (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23) trivial with h | h
     · rw [show (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ ⟨98, 0⟩ : ℝ) = 98 from qr98_val] at h;
       simp only [vec6] at h
@@ -1438,19 +1438,19 @@ private theorem d1_pos_3508 {y1 y2 y3 y5 y6 : ℝ}
 private theorem lp3508_main4d_euler_spec :
     ExtSpecSound (.eulerTaum ⟨7573, 9999⟩ ⟨-1503, 999⟩ (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0,
       0⟩))
-      Shards.box_W5b_3508342905_main4d
+      Shards.boxW5b3508342905Main4d
       (eulerTaumTarget (qrToQ (⟨7573, 9999⟩ : OxI.QR) : ℝ) (qrToQ (⟨-1503, 999⟩ : OxI.QR) : ℝ)
         (fun i => (qrToQ (vec6 (⟨0, 0⟩ : OxI.QR) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ i) : ℝ))) := by
-  have hcoords : ∀ x, (tBox Shards.box_W5b_3508342905_main4d).mem x →
+  have hcoords : ∀ x, (tBox Shards.boxW5b3508342905Main4d).mem x →
       x 0 = 2 ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
       x 3 = 301 / 100 ∧ (2 ≤ x 4 ∧ x 4 ≤ 63 / 25) ∧ (2 ≤ x 5 ∧ x 5 ≤ 63 / 25) := fun x hxr => by
     have h0 := hxr 0; have h1' := hxr 1; have h2' := hxr 2
     have h3' := hxr 3; have h4' := hxr 4; have h5' := hxr 5
-    simp only [tBox, Shards.box_W5b_3508342905_main4d, vec6, qr2_val, qr252_val, qr301_val]
+    simp only [tBox, Shards.boxW5b3508342905Main4d, vec6, qr2_val, qr252_val, qr301_val]
       at h0 h1' h2' h3' h4' h5'
     exact ⟨le_antisymm h0.2 h0.1, h1', h2', le_antisymm h3'.2 h3'.1, h4', h5'⟩
   exact specExt_eulerTaum ⟨7573, 9999⟩ ⟨-1503, 999⟩ (vec6 ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩)
-    Shards.box_W5b_3508342905_main4d
+    Shards.boxW5b3508342905Main4d
     (fun x hx => by obtain ⟨hx0, h1', h2', _, _, _⟩ := hcoords x hx; exact ⟨by linarith only [hx0],
       by linarith only [h1'.1], by linarith only [h2'.1]⟩)
     (fun x hx => by obtain ⟨hx0, h1', _, _, _, h5'⟩ := hcoords x hx; exact upsX_pos_tri ⟨by linarith
@@ -1505,18 +1505,18 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
     have hP301 := hP_seg (301 / 100) le_rfl hb4.1
     have hd4Pin : ∀ c, 301 / 100 ≤ c → c ≤ y4 → 0 < cleanDerivTarget 0 false (7573 / 10000) (vec6 y1
       y2 y3 c y5 y6) := fun c hc1 hc2 => by
-      rcases checkSimTreeExt_2_sound _ _ _ _ none Shards.box_W5b_3508342905_d4Pin
-        (specExt_d234Lt ⟨98, 0⟩ Shards.box_W5b_3508342905_d4Pin) lp3508_d4Pin_spec
-        [(1, 2)] Shards.tree_W5b_3508342905_d4Pin Shards.cert_W5b_3508342905_d4Pin (vec6 y1 y2 y3 c
+      rcases checkSimTreeExt_2_sound _ _ _ _ none Shards.boxW5b3508342905D4Pin
+        (specExt_d234Lt ⟨98, 0⟩ Shards.boxW5b3508342905D4Pin) lp3508_d4Pin_spec
+        [(1, 2)] Shards.treeW5b3508342905D4Pin Shards.cert_W5b_3508342905_d4Pin (vec6 y1 y2 y3 c
           y5 y6)
         (mem_tBox_vec6
-          (by simp only [Shards.box_W5b_3508342905_d4Pin, vec6, qr2_val, qr252_val]; exact hb1)
-          (by simp only [Shards.box_W5b_3508342905_d4Pin, vec6, qr2_val, qr252_val]; exact hb2)
-          (by simp only [Shards.box_W5b_3508342905_d4Pin, vec6, qr2_val, qr252_val]; exact hb3)
-          (by simp only [Shards.box_W5b_3508342905_d4Pin, vec6, qr301_val, qr336_val]; exact ⟨hc1,
+          (by simp only [Shards.boxW5b3508342905D4Pin, vec6, qr2_val, qr252_val]; exact hb1)
+          (by simp only [Shards.boxW5b3508342905D4Pin, vec6, qr2_val, qr252_val]; exact hb2)
+          (by simp only [Shards.boxW5b3508342905D4Pin, vec6, qr2_val, qr252_val]; exact hb3)
+          (by simp only [Shards.boxW5b3508342905D4Pin, vec6, qr301_val, qr336_val]; exact ⟨hc1,
             le_trans hc2 hb4.2⟩)
-          (by simp only [Shards.box_W5b_3508342905_d4Pin, vec6, qr2_val, qr252_val]; exact hb5)
-          (by simp only [Shards.box_W5b_3508342905_d4Pin, vec6, qr2_val, qr252_val]; exact hb6))
+          (by simp only [Shards.boxW5b3508342905D4Pin, vec6, qr2_val, qr252_val]; exact hb5)
+          (by simp only [Shards.boxW5b3508342905D4Pin, vec6, qr2_val, qr252_val]; exact hb6))
         (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23) trivial with h |
           h
       · rw [show (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ ⟨98, 0⟩ : ℝ) = 98 from qr98_val] at h;
@@ -1542,17 +1542,17 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
          upsX_pos_tri hc1 hb2 ⟨by linarith, by linarith⟩, upsX_pos_tri hc1 hb3 ⟨by linarith, by
            linarith⟩⟩)
       (fun c hc => hd1Pin c hc.1 (le_trans hc.2 hb1.2))) ⟨le_rfl, hb1.1⟩ ⟨hb1.1, le_rfl⟩ hb1.1
-    rcases checkSimTreeExt_2_sound _ _ _ _ none Shards.box_W5b_3508342905_main4d
-      (specExt_d234Lt ⟨98, 0⟩ Shards.box_W5b_3508342905_main4d) lp3508_main4d_euler_spec
-      [(1, 2)] Shards.tree_W5b_3508342905_main4d Shards.cert_W5b_3508342905_main4d (vec6 2 y2 y3
+    rcases checkSimTreeExt_2_sound _ _ _ _ none Shards.boxW5b3508342905Main4d
+      (specExt_d234Lt ⟨98, 0⟩ Shards.boxW5b3508342905Main4d) lp3508_main4d_euler_spec
+      [(1, 2)] Shards.treeW5b3508342905Main4d Shards.cert_W5b_3508342905_main4d (vec6 2 y2 y3
         (301 / 100) y5 y6)
       (mem_tBox_vec6
-        (by simp only [Shards.box_W5b_3508342905_main4d, vec6, qr2_val]; exact ⟨le_rfl, le_rfl⟩)
-        (by simp only [Shards.box_W5b_3508342905_main4d, vec6, qr2_val, qr252_val]; exact hb2)
-        (by simp only [Shards.box_W5b_3508342905_main4d, vec6, qr2_val, qr252_val]; exact hb3)
-        (by simp only [Shards.box_W5b_3508342905_main4d, vec6, qr301_val]; exact ⟨le_rfl, le_rfl⟩)
-        (by simp only [Shards.box_W5b_3508342905_main4d, vec6, qr2_val, qr252_val]; exact hb5)
-        (by simp only [Shards.box_W5b_3508342905_main4d, vec6, qr2_val, qr252_val]; exact hb6))
+        (by simp only [Shards.boxW5b3508342905Main4d, vec6, qr2_val]; exact ⟨le_rfl, le_rfl⟩)
+        (by simp only [Shards.boxW5b3508342905Main4d, vec6, qr2_val, qr252_val]; exact hb2)
+        (by simp only [Shards.boxW5b3508342905Main4d, vec6, qr2_val, qr252_val]; exact hb3)
+        (by simp only [Shards.boxW5b3508342905Main4d, vec6, qr301_val]; exact ⟨le_rfl, le_rfl⟩)
+        (by simp only [Shards.boxW5b3508342905Main4d, vec6, qr2_val, qr252_val]; exact hb5)
+        (by simp only [Shards.boxW5b3508342905Main4d, vec6, qr2_val, qr252_val]; exact hb6))
       (fun p hp => by simp only [List.mem_singleton] at hp; subst hp; exact h23) trivial with h | h
     · rw [show (Kepler.Nli.Engines.LpCompact.V2Sound.qrToQ ⟨98, 0⟩ : ℝ) = 98 from qr98_val] at h;
       simp only [vec6] at h
@@ -1562,7 +1562,7 @@ private theorem lpStmt_3508342905_wing (y1 y2 y3 y4 y5 y6 : ℝ)
       simp only [vec6, qr7573_val, hc0, qr0_val, mul_zero, add_zero] at h
       norm_num at h ⊢; linarith [hstep1, hstep2]
 
-theorem lpStmt_3508342905 : Kepler.Assembly.lpIneqStatement_111 := fun y1 y2 y3 y4 y5 y6 h1 h2 h3 h4
+theorem lpStmt_3508342905 : Kepler.Assembly.lpIneqStatement111 := fun y1 y2 y3 y4 y5 y6 h1 h2 h3 h4
   h5 h6 => by
   by_cases h23 : y2 ≤ y3
   · exact lpStmt_3508342905_wing y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6 h23

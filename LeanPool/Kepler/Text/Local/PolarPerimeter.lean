@@ -58,20 +58,20 @@ private theorem s5_period_all {α : Type*} (f : α → α) {x : α} {k : ℕ}
   rw [← Function.iterate_add_apply, Nat.add_comm, Function.iterate_add_apply, hx]
 
 private theorem s5_orbit_cycle {α : Type*} {f : α → α} {V : Set α}
-    (horb : ∀ x ∈ V, orbitF_p2 f x = V) {x : α} (hx : x ∈ V) :
+    (horb : ∀ x ∈ V, orbitFP2 f x = V) {x : α} (hx : x ∈ V) :
     ∃ p : ℕ, 0 < p ∧ f^[p] x = x ∧
       (∀ i j : ℕ, i < j → j < p → f^[i] x ≠ f^[j] x) ∧
       ({f^[n] x | n < p} : Set α) = V ∧ V.ncard = p := by
   classical
   have hmem : ∀ n : ℕ, f^[n] x ∈ V := fun n => horb x hx ▸ ⟨n, rfl⟩
   have hex : ∃ n, 0 < n ∧ f^[n] x = x := by
-    obtain ⟨n, hn⟩ := show x ∈ orbitF_p2 f (f x) by rw [horb (f x) (hmem 1)]; exact hx
+    obtain ⟨n, hn⟩ := show x ∈ orbitFP2 f (f x) by rw [horb (f x) (hmem 1)]; exact hx
     exact ⟨n + 1, Nat.succ_pos n, by rw [Function.iterate_succ_apply]; exact hn⟩
   set p := Nat.find hex
   have ⟨hp0, hpx⟩ := Nat.find_spec hex
   have hdis : ∀ i j : ℕ, i < j → j < p → f^[i] x ≠ f^[j] x := by
     intro i j hij hjp hcon
-    obtain ⟨t, hxt⟩ := show x ∈ orbitF_p2 f (f^[i] x) by rw [horb _ (hmem i)]; exact hx
+    obtain ⟨t, hxt⟩ := show x ∈ orbitFP2 f (f^[i] x) by rw [horb _ (hmem i)]; exact hx
     have hfix : f^[j - i] (f^[i] x) = f^[i] x := by
       rw [← Function.iterate_add_apply, Nat.sub_add_cancel hij.le, hcon]
     have hret : f^[j - i] x = x := by
@@ -80,7 +80,7 @@ private theorem s5_orbit_cycle {α : Type*} {f : α → α} {V : Set α}
   have hset : ({f^[n] x | n < p} : Set α) = V := by
     ext y; constructor
     · rintro ⟨n, -, rfl⟩; exact hmem n
-    · intro hy; obtain ⟨m, hm⟩ := show y ∈ orbitF_p2 f x by rw [horb x hx]; exact hy
+    · intro hy; obtain ⟨m, hm⟩ := show y ∈ orbitFP2 f x by rw [horb x hx]; exact hy
       exact ⟨m % p, Nat.mod_lt _ hp0, (s5_period_mod f hpx m).symm.trans hm⟩
   have hcard : V.ncard = p := by
     have hInj : Set.InjOn (fun n : ℕ => f^[n] x) (Set.Iio p) := fun i hi j hj hcon => by
@@ -93,23 +93,23 @@ private theorem s5_orbit_cycle {α : Type*} {f : α → α} {V : Set α}
   exact ⟨p, hp0, hpx, hdis, hset, hcard⟩
 
 private theorem s5_iter_rho_mem {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    (h : localFan_p2 V E FF) {v : V3} (hv : v ∈ V) :
-    ∀ i : ℕ, (rhoNode1_p2 FF)^[i] v ∈ V := fun i =>
+    (h : localFanP2 V E FF) {v : V3} (hv : v ∈ V) :
+    ∀ i : ℕ, (rhoNode1P2 FF)^[i] v ∈ V := fun i =>
   WRGCVDR_ORBIT h v hv ▸ ⟨i, rfl⟩
 
 private theorem s5_iter_rho_card {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    (h : localFan_p2 V E FF) {v : V3} (hv : v ∈ V) :
-    (rhoNode1_p2 FF)^[V.ncard] v = v := by
+    (h : localFanP2 V E FF) {v : V3} (hv : v ∈ V) :
+    (rhoNode1P2 FF)^[V.ncard] v = v := by
   obtain ⟨p, -, hpx, -, -, hcard⟩ := s5_orbit_cycle (fun x hx => WRGCVDR_ORBIT h x hx) hv
   exact hcard ▸ hpx
 
 private theorem s5_vcard_pos {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    (h : localFan_p2 V E FF) {v : V3} (hv : v ∈ V) : 0 < V.ncard := by
+    (h : localFanP2 V E FF) {v : V3} (hv : v ∈ V) : 0 < V.ncard := by
   obtain ⟨p, hp0, -, -, -, hcard⟩ := s5_orbit_cycle (fun x hx => WRGCVDR_ORBIT h x hx) hv
   exact hcard ▸ hp0
 
 private theorem s5_card_ff_v_eq {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
-    (h : localFan_p2 V E FF) : FF.ncard = V.ncard := by
+    (h : localFanP2 V E FF) : FF.ncard = V.ncard := by
   have hbij := WRGCVDR_BIJ h
   have hEq := hbij.image_eq
   rw [← hEq, Set.InjOn.ncard_image hbij.injOn]
@@ -123,9 +123,9 @@ private theorem s5_orbit_map_explicit {V : Set V3} {E : Set (Set V3)}
     {FF : Set (V3 × V3)} (h : LocalFan V E FF) (hedge : ∀ v ∈ V, ∃ w, {v, w} ∈ E) (v w : V3)
     (hv : v ∈ V) (hw : w ∈ V) :
     ∃ i, i < V.ncard ∧ w = (rhoNode1 FF)^[i] v := by
-  have h2 := localFan_p2.of_LocalFan_noIso h hedge
+  have h2 := localFanP2.of_LocalFan_noIso h hedge
   obtain ⟨p, -, -, -, hset, hcard⟩ := s5_orbit_cycle (fun x hx => WRGCVDR_ORBIT h2 x hx) hv
-  obtain ⟨n, hn, hnw⟩ := show w ∈ {(rhoNode1_p2 FF)^[n] v | n < p} from hset ▸ hw
+  obtain ⟨n, hn, hnw⟩ := show w ∈ {(rhoNode1P2 FF)^[n] v | n < p} from hset ▸ hw
   exact ⟨n, hcard ▸ hn, hnw.symm⟩
 
 private theorem s5_sum_mod_shift {k m : ℕ} (hk : 0 < k) (hmk : m < k) (f : ℕ → ℝ)
@@ -163,7 +163,7 @@ theorem FAN_PERIMETER_INVARIANT {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 ×
     fanPerimeter V E FF =
       ∑ i ∈ Finset.range ((FF.ncard - 1 : ℕ) + 1),
         arcV (0 : V3) ((rhoNode1 FF)^[i] v) ((rhoNode1 FF)^[i + 1] v) := by
-  have h2 := localFan_p2.of_LocalFan_noIso h hedge
+  have h2 := localFanP2.of_LocalFan_noIso h hedge
   have hcard : FF.ncard = V.ncard := s5_card_ff_v_eq h2
   have hv0 : 0 < V.ncard := s5_vcard_pos h2 hv
   have hwV : Classical.epsilon (fun z : V3 => z ∈ V) ∈ V := Classical.epsilon_spec ⟨v, hv⟩
@@ -184,19 +184,19 @@ theorem FAN_PERIMETER_INVARIANT_CARD_V {V : Set V3} {E : Set (Set V3)}
     fanPerimeter V E FF =
       ∑ i ∈ Finset.range ((V.ncard - 1 : ℕ) + 1),
         arcV (0 : V3) ((rhoNode1 FF)^[i] v) ((rhoNode1 FF)^[i + 1] v) := by
-  rw [FAN_PERIMETER_INVARIANT h hedge v hv, s5_card_ff_v_eq (localFan_p2.of_LocalFan_noIso h hedge)]
+  rw [FAN_PERIMETER_INVARIANT h hedge v hv, s5_card_ff_v_eq (localFanP2.of_LocalFan_noIso h hedge)]
 
 theorem FAN_PERIMETER {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     (h : LocalFan V E FF) (hedge : ∀ v ∈ V, ∃ w, {v, w} ∈ E) :
     fanPerimeter V E FF = setSum V (fun v : V3 => arcV (0 : V3) v (rhoNode1 FF v)) := by
-  have h2 := localFan_p2.of_LocalFan_noIso h hedge
+  have h2 := localFanP2.of_LocalFan_noIso h hedge
   obtain ⟨d, hdFF⟩ : FF.Nonempty := Set.nonempty_iff_ne_empty.mpr (s5_localFan_not_empty_ff h)
   have hv : d.1 ∈ V := (WRGCVDR_BIJ h2).1 hdFF
   obtain ⟨p, hp0, -, hdis, hcover, hcard⟩ := s5_orbit_cycle (fun z hz => WRGCVDR_ORBIT h2 z hz) hv
-  have hVfin : V.Finite := hcover ▸ (Set.finite_Iio p).image (fun n : ℕ => (rhoNode1_p2 FF)^[n] d.1)
+  have hVfin : V.Finite := hcover ▸ (Set.finite_Iio p).image (fun n : ℕ => (rhoNode1P2 FF)^[n] d.1)
   rw [FAN_PERIMETER_INVARIANT_CARD_V h hedge d.1 hv, hcard, show p - 1 + 1 = p by omega]
   simp only [setSum, hVfin, ↓reduceDIte]
-  refine Finset.sum_nbij (fun i => (rhoNode1_p2 FF)^[i] d.1)
+  refine Finset.sum_nbij (fun i => (rhoNode1P2 FF)^[i] d.1)
     (fun i _ => hVfin.mem_toFinset.mpr (s5_iter_rho_mem h2 hv i)) ?_ ?_
     (fun i _ => by rw [Function.iterate_succ_apply']; rfl)
   · intro i hi j hj hcon
@@ -206,7 +206,7 @@ theorem FAN_PERIMETER {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     · exact heq
     · exact absurd hcon.symm (hdis j i hgt hi)
   · intro b hb
-    obtain ⟨n, hn, hnb⟩ := show b ∈ {(rhoNode1_p2 FF)^[n] d.1 | n < p} from
+    obtain ⟨n, hn, hnb⟩ := show b ∈ {(rhoNode1P2 FF)^[n] d.1 | n < p} from
       hcover ▸ hVfin.mem_toFinset.mp hb
     exact ⟨n, Finset.mem_range.mpr hn, hnb⟩
 
@@ -214,7 +214,7 @@ private theorem s5_fan_perimeter_le_2pi_of_card_le {V : Set V3} {E : Set (Set V3
     {FF : Set (V3 × V3)} (h : ConvexLocalFan V E FF)
     (hed : ∀ v ∈ V, ∃ w, {v, w} ∈ E) (hcard : V.ncard ≤ 2) :
     fanPerimeter V E FF ≤ 2 * Real.pi := by
-  have h2 := localFan_p2.of_LocalFan_noIso h.1 hed
+  have h2 := localFanP2.of_LocalFan_noIso h.1 hed
   obtain ⟨d0, hd0⟩ : FF.Nonempty := Set.nonempty_iff_ne_empty.mpr (s5_localFan_not_empty_ff h.1)
   rw [FAN_PERIMETER_INVARIANT h.1 hed d0.1 ((WRGCVDR_BIJ h2).1 hd0), s5_card_ff_v_eq h2]
   refine (Finset.sum_le_sum fun _ _ => Real.arccos_le_pi _).trans ?_
@@ -1136,7 +1136,7 @@ private lemma affGe_empty_zero_eq {x : V3} (hx : x ∈ affGe ({(0 : V3)} : Set V
 private lemma localFan_not_collinear_rhoNode {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     (hlf : LocalFan V E FF) (hedge : ∀ v ∈ V, ∃ w, {v, w} ∈ E) {v : V3} (hv : v ∈ V) :
     ¬ Collinear3 (0 : V3) v (rhoNode1 FF v) := by
-  have h2 := localFan_p2.of_LocalFan_noIso hlf hedge
+  have h2 := localFanP2.of_LocalFan_noIso hlf hedge
   obtain ⟨hfan, -, -, -, -, hsubFF, -⟩ := localFan_data hlf
   have he : ({v, rhoNode1 FF v} : Set V3) ∈ E := hsubFF ((LOCAL_FAN_RHO_NODE_PROS h2).1 v hv)
   have hnc := hfan.2.2.2.2.1 {v, rhoNode1 FF v} he
@@ -1145,7 +1145,7 @@ private lemma localFan_not_collinear_rhoNode {V : Set V3} {E : Set (Set V3)} {FF
 private lemma localFan_rhoNode_mem_V {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     (hlf : LocalFan V E FF) (hedge : ∀ v ∈ V, ∃ w, {v, w} ∈ E) {v : V3} (hv : v ∈ V) :
     rhoNode1 FF v ∈ V := by
-  have h2 := localFan_p2.of_LocalFan_noIso hlf hedge
+  have h2 := localFanP2.of_LocalFan_noIso hlf hedge
   obtain ⟨hfan, -, -, -, -, hsubFF, -⟩ := localFan_data hlf
   exact (FAN_in_setOfEdge 0 V E v (rhoNode1 FF v) hfan (hsubFF ((LOCAL_FAN_RHO_NODE_PROS h2).1 v
     hv))).2.1
@@ -1153,7 +1153,7 @@ private lemma localFan_rhoNode_mem_V {V : Set V3} {E : Set (Set V3)} {FF : Set (
 private lemma convexLocalFan_cross_dot_nonneg {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
     (hcl : ConvexLocalFan V E FF) (hedge : ∀ v ∈ V, ∃ w, {v, w} ∈ E) {v u : V3}
     (hv : v ∈ V) (hu : u ∈ V) : 0 ≤ dotV (crossV v (rhoNode1 FF v)) u := by
-  have h2 := localFan_p2.of_LocalFan_noIso hcl.1 hedge
+  have h2 := localFanP2.of_LocalFan_noIso hcl.1 hedge
   have hdFF := (LOCAL_FAN_RHO_NODE_PROS h2).1 v hv
   have hnc1 := localFan_not_collinear_rhoNode hcl.1 hedge hv
   by_cases hcol : Collinear3 (0 : V3) v u
@@ -1505,7 +1505,7 @@ theorem FAN_PERIMETER_LE_2PI_of_fully_surrounded {V : Set V3} {E : Set (Set V3)}
   by_cases hcard2 : V.ncard ≤ 2
   · exact s5_fan_perimeter_le_2pi_of_card_le hcl hedge hcard2
   have hk3 : 3 ≤ V.ncard := by omega
-  have h2 : localFan_p2 V E FF := localFan_p2.of_LocalFan_noIso hcl.1 hedge
+  have h2 : localFanP2 V E FF := localFanP2.of_LocalFan_noIso hcl.1 hedge
   have hfan := hcl.1.1; obtain ⟨-, -, -, -, -, hsubFF, -⟩ := localFan_data hcl.1
   obtain ⟨d0, hd0⟩ : FF.Nonempty := Set.nonempty_iff_ne_empty.mpr (s5_localFan_not_empty_ff hcl.1)
   have hv0V : d0.1 ∈ V := (WRGCVDR_BIJ h2).1 hd0

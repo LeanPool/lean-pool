@@ -863,11 +863,11 @@ private theorem qitnpea_band : ∀ (b0 b2 b3 : Bool) (a1 a2 a3 a4 a5 a6 : ℝ),
   · rw [cfgQ1_eq] at hF; left; norm_num at hF ⊢; linarith
   · exact Or.inr hR
 
-theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
-  open Kepler.Nli.RestCompact.Shards.nliRestQITNPEA1_1_1 in
-  unfold bank_QITNPEA1_1_1 bank_QITNPEA1tmpl
+theorem nliRestQITNPEA1At1At1 : bank_QITNPEA1_1_1 := by
+  open Kepler.Nli.RestCompact.Shards.nliRestQITNPEA1At1At1 in
+  unfold bank_QITNPEA1_1_1 bankQITNPEA1tmpl
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  simp only [bank_QITNPEA1lo, bank_QITNPEA1hi, bankGenMid, ↓reduceIte, show (1 : Nat) ≠ 0 by decide]
+  simp only [bankQITNPEA1lo, bankQITNPEA1hi, bankGenMid, ↓reduceIte, show (1 : Nat) ≠ 0 by decide]
     at h3l h3h h4l h4h ⊢
   have hb110 : ∀ a1 a2 a3 a4 a5 a6, 2 * hminus ≤ a1 → a1 ≤ 2 * h0 → 2 * hminus ≤ a3 → a3 ≤ 2 * h0 →
       2 * h0 ≤ a4 → a4 ≤ 2 * hplus → 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 →
@@ -878,8 +878,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
       qitnpea_band true true false a1 a2 a3 a4 a5 a6
         ⟨ha1l, ha1h⟩ ⟨ha3l, ha3h⟩ ⟨ha4l, ha4h⟩ ha2l ha2h ha5l
         ha5h ha6l ha6h
-        b110_d2F_box b110_d2F_tree b110_d5F_box b110_d5F_tree b110_d6F_box b110_d6F_tree
-          b110_3D_F_box b110_3D_F_tree
+        b110D2FBox b110D2FTree b110D5FBox b110D5FTree b110D6FBox b110D6FTree
+          b110At3DFBox b110At3DFTree
         b110_d2F_ok b110_d5F_ok b110_d6F_ok b110_3D_F_ok
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by
           decide)
@@ -893,8 +893,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
       qitnpea_band true false false a1 a2 a3 a4 a5 a6
         ⟨ha1l, ha1h⟩ ⟨ha3l, ha3h⟩ ⟨ha4l, ha4h⟩ ha2l ha2h ha5l
         ha5h ha6l ha6h
-        b100_d2F_box b100_d2F_tree b100_d5F_box b100_d5F_tree b100_d6F_box b100_d6F_tree
-          b100_3D_F_box b100_3D_F_tree
+        b100D2FBox b100D2FTree b100D5FBox b100D5FTree b100D6FBox b100D6FTree
+          b100At3DFBox b100At3DFTree
         b100_d2F_ok b100_d5F_ok b100_d6F_ok b100_3D_F_ok
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by
           decide)
@@ -904,8 +904,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
     · by_cases hy4 : y4 ≤ 2 * h0
       · exact qitnpea_band true true true y1 y2 y3 y4 y5 y6 ⟨h1l, hy1⟩ ⟨h3l, hy3⟩ ⟨h4l, hy4⟩ h2l h2h
           h5l h5h h6l h6h
-          b111_d2F_box b111_d2F_tree b111_d5F_box b111_d5F_tree b111_d6F_box b111_d6F_tree
-            b111_3D_F_box b111_3D_F_tree
+          b111D2FBox b111D2FTree b111D5FBox b111D5FTree b111D6FBox b111D6FTree
+            b111At3DFBox b111At3DFTree
           b111_d2F_ok b111_d5F_ok b111_d6F_ok b111_3D_F_ok
           (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by
             decide)
@@ -914,8 +914,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
     · by_cases hy4 : y4 ≤ 2 * h0
       · exact qitnpea_band true false true y1 y2 y3 y4 y5 y6
           ⟨h1l, hy1⟩ ⟨le_of_not_ge hy3, h3h⟩ ⟨h4l, hy4⟩ h2l h2h h5l h5h h6l h6h
-          b101_d2F_box b101_d2F_tree b101_d5F_box b101_d5F_tree b101_d6F_box b101_d6F_tree
-            b101_3D_F_box b101_3D_F_tree
+          b101D2FBox b101D2FTree b101D5FBox b101D5FTree b101D6FBox b101D6FTree
+            b101At3DFBox b101At3DFTree
           b101_d2F_ok b101_d5F_ok b101_d6F_ok b101_3D_F_ok
           (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by
             decide)
@@ -929,8 +929,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
         rwa [gamma4fgcy_s4Swap14b, rad2X_s4Swap14b] at hr
       · exact qitnpea_band false true false y1 y2 y3 y4 y5 y6 ⟨le_of_not_ge hy1, h1h⟩ ⟨h3l, hy3⟩
           ⟨le_of_not_ge hy4, h4h⟩ h2l h2h h5l h5h h6l h6h
-          b010_d2F_box b010_d2F_tree b010_d5F_box b010_d5F_tree b010_d6F_box b010_d6F_tree
-            b010_3D_F_box b010_3D_F_tree
+          b010D2FBox b010D2FTree b010D5FBox b010D5FTree b010D6FBox b010D6FTree
+            b010At3DFBox b010At3DFTree
           b010_d2F_ok b010_d5F_ok b010_d6F_ok b010_3D_F_ok
           (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by
             decide)
@@ -942,8 +942,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
       · exact qitnpea_band false false false y1 y2 y3 y4 y5 y6
           ⟨le_of_not_ge hy1, h1h⟩ ⟨le_of_not_ge hy3, h3h⟩ ⟨le_of_not_ge hy4, h4h⟩
           h2l h2h h5l h5h h6l h6h
-          b000_d2F_box b000_d2F_tree b000_d5F_box b000_d5F_tree b000_d6F_box b000_d6F_tree
-            b000_3D_F_box b000_3D_F_tree
+          b000D2FBox b000D2FTree b000D5FBox b000D5FTree b000D6FBox b000D6FTree
+            b000At3DFBox b000At3DFTree
           b000_d2F_ok b000_d5F_ok b000_d6F_ok b000_3D_F_ok
           (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by
             decide)
@@ -963,11 +963,11 @@ theorem cfgZ_eq (d : Nat) (lm : Fin 6 → Bool) (y1 y2 y3 y4 y5 y6 : ℝ) :
   unfold restGamma4F cfgZ aSpine5 bSpine5
   simp only [vec6, qrToQ_toR, Bool.false_eq_true, ↓reduceIte]; norm_num; ring
 
-theorem nliRestZTGIJCF4_1_0_0_0 : bank_ZTGIJCF4_1_0_0_0 := by
-  open Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0 in
-  unfold bank_ZTGIJCF4_1_0_0_0 bank_ZTGIJCF4tmpl
+theorem nliRestZTGIJCF4At1At0At0At0 : bankZTGIJCF4At1At0At0At0 := by
+  open Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4At1At0At0At0 in
+  unfold bankZTGIJCF4At1At0At0At0 bankZTGIJCF4tmpl
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
+  simp only [bankZTGIJCF4lo, bankZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
   have hband : ∀ (b0 b2 : Bool)
       (b_d4 : CBox6) (t_d4 : RestTree) (b_d2 : CBox6) (t_d2 : RestTree)
@@ -1123,30 +1123,30 @@ theorem nliRestZTGIJCF4_1_0_0_0 : bank_ZTGIJCF4_1_0_0_0 := by
     · exact Or.inr hR
   by_cases hy1 : y1 ≤ 2 * h0
   · by_cases hy3 : y3 ≤ 2 * h0
-    · exact hband true true b11_d4F_box b11_d4F_tree b11_d2F_box b11_d2F_tree
-        b11_d5F_box b11_d5F_tree b11_d6F_box b11_d6F_tree b11_2D_F_box b11_2D_F_tree ⟨h1l, hy1⟩
+    · exact hband true true b11D4FBox b11D4FTree b11D2FBox b11D2FTree
+        b11D5FBox b11D5FTree b11D6FBox b11D6FTree b11At2DFBox b11At2DFTree ⟨h1l, hy1⟩
           ⟨h3l, hy3⟩
         b11_d4F_ok b11_d2F_ok b11_d5F_ok b11_d6F_ok b11_2D_F_ok
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by
           decide) (by decide) (by decide)
         (by decide) (by decide) (by decide) (by decide) (by decide)
-    · exact hband true false b10_d4F_box b10_d4F_tree b10_d2F_box b10_d2F_tree
-        b10_d5F_box b10_d5F_tree b10_d6F_box b10_d6F_tree b10_2D_F_box b10_2D_F_tree ⟨h1l, hy1⟩
+    · exact hband true false b10D4FBox b10D4FTree b10D2FBox b10D2FTree
+        b10D5FBox b10D5FTree b10D6FBox b10D6FTree b10At2DFBox b10At2DFTree ⟨h1l, hy1⟩
           ⟨le_of_not_ge hy3, h3h⟩
         b10_d4F_ok b10_d2F_ok b10_d5F_ok b10_d6F_ok b10_2D_F_ok
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by
           decide) (by decide) (by decide)
         (by decide) (by decide) (by decide) (by decide) (by decide)
   · by_cases hy3 : y3 ≤ 2 * h0
-    · exact hband false true b01_d4F_box b01_d4F_tree b01_d2F_box b01_d2F_tree
-        b01_d5F_box b01_d5F_tree b01_d6F_box b01_d6F_tree b01_2D_F_box b01_2D_F_tree ⟨le_of_not_ge
+    · exact hband false true b01D4FBox b01D4FTree b01D2FBox b01D2FTree
+        b01D5FBox b01D5FTree b01D6FBox b01D6FTree b01At2DFBox b01At2DFTree ⟨le_of_not_ge
           hy1, h1h⟩ ⟨h3l, hy3⟩
         b01_d4F_ok b01_d2F_ok b01_d5F_ok b01_d6F_ok b01_2D_F_ok
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by
           decide) (by decide) (by decide)
         (by decide) (by decide) (by decide) (by decide) (by decide)
-    · exact hband false false b00_d4F_box b00_d4F_tree b00_d2F_box b00_d2F_tree
-        b00_d5F_box b00_d5F_tree b00_d6F_box b00_d6F_tree b00_2D_F_box b00_2D_F_tree ⟨le_of_not_ge
+    · exact hband false false b00D4FBox b00D4FTree b00D2FBox b00D2FTree
+        b00D5FBox b00D5FTree b00D6FBox b00D6FTree b00At2DFBox b00At2DFTree ⟨le_of_not_ge
           hy1, h1h⟩ ⟨le_of_not_ge hy3, h3h⟩
         b00_d4F_ok b00_d2F_ok b00_d5F_ok b00_d6F_ok b00_2D_F_ok
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by

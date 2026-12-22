@@ -92,7 +92,7 @@ private theorem sq_2hm_2hp_sq {y : ℝ} (h1 : 2 * hminus ≤ y) (h2 : y ≤ 2 * 
     (le_trans (by have := Kepler.NliBanks17.nb17_hminus_bounds.1; linarith) h1)
     (le_trans h2 (by rw [h2hp_val]; norm_num)) (by norm_num) (by norm_num)
 
-theorem mainEstimate_6184614449_proved : mainEstimate_6184614449 := by
+theorem mainEstimate_6184614449_proved : mainEstimate6184614449 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hx1 : (10000 : ℝ) / 2500 ≤ y1 * y1 ∧ y1 * y1 ≤ (15876 : ℝ) / 2500 := sq_2_252_2500 h1l h1h
   have hx2 : (10000 : ℝ) / 2500 ≤ y2 * y2 ∧ y2 * y2 ≤ (15876 : ℝ) / 2500 := sq_2_252_2500 h2l h2h
@@ -111,12 +111,12 @@ theorem mainEstimate_6184614449_proved : mainEstimate_6184614449 := by
       hx4)
     (unit_raw_int_b (by positivity) (by positivity) (by norm_cast : (15876 : ℝ) = 10000 + 5876) hx5)
     (unit_raw_int_b (by positivity) (by positivity) (by norm_cast : (15876 : ℝ) = 10000 + 5876) hx6)
-  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound ps_C6184614449 degs_C6184614449 tree_C6184614449
+  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound psC6184614449 degsC6184614449 treeC6184614449
     hdegs_C6184614449 hcert_C6184614449 t ht
-  simp only [ps_C6184614449, List.mem_cons, List.not_mem_nil, or_false] at hp
+  simp only [psC6184614449, List.mem_cons, List.not_mem_nil, or_false] at hp
   subst hp
-  have heval : evalPoly p_C6184614449_0 t = (2500^2 : ℝ) * (-(delta4Y y1 y2 y3 y4 y5 y6)) := by
-    simp only [p_C6184614449_0, c_evalPoly_neg, c_evalPoly_pLin, c_evalPoly_pDeltaX4, t, delta4Y,
+  have heval : evalPoly pC6184614449At0 t = (2500^2 : ℝ) * (-(delta4Y y1 y2 y3 y4 y5 y6)) := by
+    simp only [pC6184614449At0, c_evalPoly_neg, c_evalPoly_pLin, c_evalPoly_pDeltaX4, t, delta4Y,
       yOfX, deltaX4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     push_cast; ring
   rw [heval] at hpos
@@ -151,14 +151,14 @@ theorem nliLp_JNTEFVP_1_proved :
   obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound ps_CJNTEFVP_1 degs_CJNTEFVP_1 tree_CJNTEFVP_1
     hdegs_CJNTEFVP_1 hcert_CJNTEFVP_1 t ht
   simp only [ps_CJNTEFVP_1, List.mem_cons, List.not_mem_nil, or_false] at hp; subst hp
-  have heval : evalPoly p_CJNTEFVP_1_0 t = (625^2 : ℝ) * (deltaX4 x1 x2 x3 x4 x5 x6) := by
-    simp only [p_CJNTEFVP_1_0, c_evalPoly_pLin, c_evalPoly_pDeltaX4, t, deltaX4,
+  have heval : evalPoly pCJNTEFVP1At0 t = (625^2 : ℝ) * (deltaX4 x1 x2 x3 x4 x5 x6) := by
+    simp only [pCJNTEFVP1At0, c_evalPoly_pLin, c_evalPoly_pDeltaX4, t, deltaX4,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     push_cast; ring
   rw [heval] at hpos
   exact pos_of_scale p625_2 hpos
 
-theorem bank_FWGKMBZ_proved : bank_FWGKMBZ := by
+theorem bank_FWGKMBZ_proved : bankFWGKMBZ := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hx1 := sq_2hm_2hp_sq h1l h1h
   have hx2 := sq_2_s8 h2l h2h
@@ -175,11 +175,11 @@ theorem bank_FWGKMBZ_proved : bank_FWGKMBZ := by
     have hx1b : (26508 / 10000 : ℝ) ^ 2 = 702674064 / 100000000 := by norm_num
     rw [hx1a, hx1b] at hx1
     intro i; fin_cases i <;> dsimp [t] <;> constructor <;> linarith
-  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound ps_CFWGKMBZ degs_CFWGKMBZ tree_CFWGKMBZ hdegs_CFWGKMBZ
+  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound psCFWGKMBZ degsCFWGKMBZ treeCFWGKMBZ hdegs_CFWGKMBZ
     hcert_CFWGKMBZ t ht
-  simp only [ps_CFWGKMBZ, List.mem_cons, List.not_mem_nil, or_false] at hp; subst hp
-  have heval : evalPoly p_CFWGKMBZ_0 t = (100000000^3 : ℝ) * (yOfX deltaX y1 y2 y3 y4 y5 y6) := by
-    simp only [p_CFWGKMBZ_0, c_evalPoly_pLin, c_evalPoly_pDeltaX, t, yOfX, deltaX,
+  simp only [psCFWGKMBZ, List.mem_cons, List.not_mem_nil, or_false] at hp; subst hp
+  have heval : evalPoly pCFWGKMBZ0 t = (100000000^3 : ℝ) * (yOfX deltaX y1 y2 y3 y4 y5 y6) := by
+    simp only [pCFWGKMBZ0, c_evalPoly_pLin, c_evalPoly_pDeltaX, t, yOfX, deltaX,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     push_cast; ring
   rw [heval] at hpos

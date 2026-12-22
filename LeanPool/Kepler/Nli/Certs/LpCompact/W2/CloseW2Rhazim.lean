@@ -28,7 +28,7 @@ namespace Kepler.Nli.LpCompact.W2
 open OxI
 open Kepler.Text
 open Kepler.Nli.Kc
-open Kepler.Assembly (lpIneqStatement_067 lpIneqStatement_071 lpIneqStatement_080)
+open Kepler.Assembly (lpIneqStatement067 lpIneqStatement071 lpIneqStatement080)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact
@@ -52,10 +52,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
         · by_cases hc_2_5299 : y3 ≤ (113 / 50 : ℝ)
           · by_cases hc_0_6325 : y1 ≤ (213 / 100 : ℝ)
             · by_cases hc_4_3982 : y5 ≤ (213 / 100 : ℝ)
-              · exact hrun box_nliLp_9251360200_rhazim_cos_s0 tree_nliLp_9251360200_rhazim_cos_s0
+              · exact hrun boxNliLp9251360200RhazimCosS0 treeNliLp9251360200RhazimCosS0
                   cert_nliLp_9251360200_rhazim_cos_s0 fun i => by
                     fin_cases i <;>
-                      (dsimp [x, box_nliLp_9251360200_rhazim_cos_s0, tBox, vec6];
+                      (dsimp [x, boxNliLp9251360200RhazimCosS0, tBox, vec6];
                         simp only [qrToQ_def]; norm_num)
                     · exact ⟨hb1.1, hc_0_6325⟩
                     · exact ⟨hb2.1, hc_1_3103⟩
@@ -63,10 +63,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
                     · exact ⟨hb4.1, hb4.2⟩
                     · exact ⟨hb5.1, hc_4_3982⟩
                     · exact ⟨hb6.1, hc_5_3318⟩
-              · exact hrun box_nliLp_9251360200_rhazim_cos_s1 tree_nliLp_9251360200_rhazim_cos_s1
+              · exact hrun boxNliLp9251360200RhazimCosS1 treeNliLp9251360200RhazimCosS1
                   cert_nliLp_9251360200_rhazim_cos_s1 fun i => by
                     fin_cases i <;>
-                      (dsimp [x, box_nliLp_9251360200_rhazim_cos_s1, tBox, vec6];
+                      (dsimp [x, boxNliLp9251360200RhazimCosS1, tBox, vec6];
                         simp only [qrToQ_def]; norm_num)
                     · exact ⟨hb1.1, hc_0_6325⟩
                     · exact ⟨hb2.1, hc_1_3103⟩
@@ -74,10 +74,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
                     · exact ⟨hb4.1, hb4.2⟩
                     · exact ⟨le_of_not_ge hc_4_3982, hc_4_2848⟩
                     · exact ⟨hb6.1, hc_5_3318⟩
-            · exact hrun box_nliLp_9251360200_rhazim_cos_s2 tree_nliLp_9251360200_rhazim_cos_s2
+            · exact hrun boxNliLp9251360200RhazimCosS2 treeNliLp9251360200RhazimCosS2
                 cert_nliLp_9251360200_rhazim_cos_s2 fun i => by
                   fin_cases i <;>
-                    (dsimp [x, box_nliLp_9251360200_rhazim_cos_s2, tBox, vec6];
+                    (dsimp [x, boxNliLp9251360200RhazimCosS2, tBox, vec6];
                       simp only [qrToQ_def]; norm_num)
                   · exact ⟨le_of_not_ge hc_0_6325, hc_0_5191⟩
                   · exact ⟨hb2.1, hc_1_3103⟩
@@ -86,10 +86,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
                   · exact ⟨hb5.1, hc_4_2848⟩
                   · exact ⟨hb6.1, hc_5_3318⟩
           · by_cases hc_4_5817 : y5 ≤ (213 / 100 : ℝ)
-            · exact hrun box_nliLp_9251360200_rhazim_cos_s3 tree_nliLp_9251360200_rhazim_cos_s3
+            · exact hrun boxNliLp9251360200RhazimCosS3 treeNliLp9251360200RhazimCosS3
                 cert_nliLp_9251360200_rhazim_cos_s3 fun i => by
                   fin_cases i <;>
-                    (dsimp [x, box_nliLp_9251360200_rhazim_cos_s3, tBox, vec6];
+                    (dsimp [x, boxNliLp9251360200RhazimCosS3, tBox, vec6];
                       simp only [qrToQ_def]; norm_num)
                   · exact ⟨hb1.1, hc_0_5191⟩
                   · exact ⟨hb2.1, hc_1_3103⟩
@@ -97,10 +97,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
                   · exact ⟨hb4.1, hb4.2⟩
                   · exact ⟨hb5.1, hc_4_5817⟩
                   · exact ⟨hb6.1, hc_5_3318⟩
-            · exact hrun box_nliLp_9251360200_rhazim_cos_s4 tree_nliLp_9251360200_rhazim_cos_s4
+            · exact hrun boxNliLp9251360200RhazimCosS4 treeNliLp9251360200RhazimCosS4
                 cert_nliLp_9251360200_rhazim_cos_s4 fun i => by
                   fin_cases i <;>
-                    (dsimp [x, box_nliLp_9251360200_rhazim_cos_s4, tBox, vec6];
+                    (dsimp [x, boxNliLp9251360200RhazimCosS4, tBox, vec6];
                       simp only [qrToQ_def]; norm_num)
                   · exact ⟨hb1.1, hc_0_5191⟩
                   · exact ⟨hb2.1, hc_1_3103⟩
@@ -108,10 +108,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
                   · exact ⟨hb4.1, hb4.2⟩
                   · exact ⟨le_of_not_ge hc_4_5817, hc_4_2848⟩
                   · exact ⟨hb6.1, hc_5_3318⟩
-        · exact hrun box_nliLp_9251360200_rhazim_cos_s5 tree_nliLp_9251360200_rhazim_cos_s5
+        · exact hrun boxNliLp9251360200RhazimCosS5 treeNliLp9251360200RhazimCosS5
             cert_nliLp_9251360200_rhazim_cos_s5 fun i => by
               fin_cases i <;>
-                (dsimp [x, box_nliLp_9251360200_rhazim_cos_s5, tBox, vec6];
+                (dsimp [x, boxNliLp9251360200RhazimCosS5, tBox, vec6];
                   simp only [qrToQ_def]; norm_num)
               · exact ⟨hb1.1, hc_0_5191⟩
               · exact ⟨le_of_not_ge hc_1_3103, hb2.2⟩
@@ -120,10 +120,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
               · exact ⟨hb5.1, hc_4_2848⟩
               · exact ⟨hb6.1, hc_5_3318⟩
       · by_cases hc_1_3103 : y2 ≤ (113 / 50 : ℝ)
-        · exact hrun box_nliLp_9251360200_rhazim_cos_s6 tree_nliLp_9251360200_rhazim_cos_s6
+        · exact hrun boxNliLp9251360200RhazimCosS6 treeNliLp9251360200RhazimCosS6
             cert_nliLp_9251360200_rhazim_cos_s6 fun i => by
               fin_cases i <;>
-                (dsimp [x, box_nliLp_9251360200_rhazim_cos_s6, tBox, vec6];
+                (dsimp [x, boxNliLp9251360200RhazimCosS6, tBox, vec6];
                   simp only [qrToQ_def]; norm_num)
               · exact ⟨hb1.1, hc_0_5191⟩
               · exact ⟨hb2.1, hc_1_3103⟩
@@ -131,10 +131,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
               · exact ⟨hb4.1, hb4.2⟩
               · exact ⟨hb5.1, hc_4_2848⟩
               · exact ⟨le_of_not_ge hc_5_3318, hb6.2⟩
-        · exact hrun box_nliLp_9251360200_rhazim_cos_s7 tree_nliLp_9251360200_rhazim_cos_s7
+        · exact hrun boxNliLp9251360200RhazimCosS7 treeNliLp9251360200RhazimCosS7
             cert_nliLp_9251360200_rhazim_cos_s7 fun i => by
               fin_cases i <;>
-                (dsimp [x, box_nliLp_9251360200_rhazim_cos_s7, tBox, vec6];
+                (dsimp [x, boxNliLp9251360200RhazimCosS7, tBox, vec6];
                   simp only [qrToQ_def]; norm_num)
               · exact ⟨hb1.1, hc_0_5191⟩
               · exact ⟨le_of_not_ge hc_1_3103, hb2.2⟩
@@ -143,10 +143,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
               · exact ⟨hb5.1, hc_4_2848⟩
               · exact ⟨le_of_not_ge hc_5_3318, hb6.2⟩
     · by_cases hc_5_3318 : y6 ≤ (113 / 50 : ℝ)
-      · exact hrun box_nliLp_9251360200_rhazim_cos_s8 tree_nliLp_9251360200_rhazim_cos_s8
+      · exact hrun boxNliLp9251360200RhazimCosS8 treeNliLp9251360200RhazimCosS8
           cert_nliLp_9251360200_rhazim_cos_s8 fun i => by
             fin_cases i <;>
-              (dsimp [x, box_nliLp_9251360200_rhazim_cos_s8, tBox, vec6];
+              (dsimp [x, boxNliLp9251360200RhazimCosS8, tBox, vec6];
                 simp only [qrToQ_def]; norm_num)
             · exact ⟨hb1.1, hc_0_5191⟩
             · exact ⟨hb2.1, hb2.2⟩
@@ -154,10 +154,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
             · exact ⟨hb4.1, hb4.2⟩
             · exact ⟨le_of_not_ge hc_4_2848, hb5.2⟩
             · exact ⟨hb6.1, hc_5_3318⟩
-      · exact hrun box_nliLp_9251360200_rhazim_cos_s9 tree_nliLp_9251360200_rhazim_cos_s9
+      · exact hrun boxNliLp9251360200RhazimCosS9 treeNliLp9251360200RhazimCosS9
           cert_nliLp_9251360200_rhazim_cos_s9 fun i => by
             fin_cases i <;>
-              (dsimp [x, box_nliLp_9251360200_rhazim_cos_s9, tBox, vec6];
+              (dsimp [x, boxNliLp9251360200RhazimCosS9, tBox, vec6];
                 simp only [qrToQ_def]; norm_num)
             · exact ⟨hb1.1, hc_0_5191⟩
             · exact ⟨hb2.1, hb2.2⟩
@@ -168,10 +168,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
   · by_cases hc_4_2848 : y5 ≤ (113 / 50 : ℝ)
     · by_cases hc_5_3318 : y6 ≤ (113 / 50 : ℝ)
       · by_cases hc_1_3103 : y2 ≤ (113 / 50 : ℝ)
-        · exact hrun box_nliLp_9251360200_rhazim_cos_s10 tree_nliLp_9251360200_rhazim_cos_s10
+        · exact hrun boxNliLp9251360200RhazimCosS10 treeNliLp9251360200RhazimCosS10
             cert_nliLp_9251360200_rhazim_cos_s10 fun i => by
               fin_cases i <;>
-                (dsimp [x, box_nliLp_9251360200_rhazim_cos_s10, tBox, vec6];
+                (dsimp [x, boxNliLp9251360200RhazimCosS10, tBox, vec6];
                   simp only [qrToQ_def]; norm_num)
               · exact ⟨le_of_not_ge hc_0_5191, hb1.2⟩
               · exact ⟨hb2.1, hc_1_3103⟩
@@ -179,10 +179,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
               · exact ⟨hb4.1, hb4.2⟩
               · exact ⟨hb5.1, hc_4_2848⟩
               · exact ⟨hb6.1, hc_5_3318⟩
-        · exact hrun box_nliLp_9251360200_rhazim_cos_s11 tree_nliLp_9251360200_rhazim_cos_s11
+        · exact hrun boxNliLp9251360200RhazimCosS11 treeNliLp9251360200RhazimCosS11
             cert_nliLp_9251360200_rhazim_cos_s11 fun i => by
               fin_cases i <;>
-                (dsimp [x, box_nliLp_9251360200_rhazim_cos_s11, tBox, vec6];
+                (dsimp [x, boxNliLp9251360200RhazimCosS11, tBox, vec6];
                   simp only [qrToQ_def]; norm_num)
               · exact ⟨le_of_not_ge hc_0_5191, hb1.2⟩
               · exact ⟨le_of_not_ge hc_1_3103, hb2.2⟩
@@ -190,10 +190,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
               · exact ⟨hb4.1, hb4.2⟩
               · exact ⟨hb5.1, hc_4_2848⟩
               · exact ⟨hb6.1, hc_5_3318⟩
-      · exact hrun box_nliLp_9251360200_rhazim_cos_s12 tree_nliLp_9251360200_rhazim_cos_s12
+      · exact hrun boxNliLp9251360200RhazimCosS12 treeNliLp9251360200RhazimCosS12
           cert_nliLp_9251360200_rhazim_cos_s12 fun i => by
             fin_cases i <;>
-              (dsimp [x, box_nliLp_9251360200_rhazim_cos_s12, tBox, vec6];
+              (dsimp [x, boxNliLp9251360200RhazimCosS12, tBox, vec6];
                 simp only [qrToQ_def]; norm_num)
             · exact ⟨le_of_not_ge hc_0_5191, hb1.2⟩
             · exact ⟨hb2.1, hb2.2⟩
@@ -201,10 +201,10 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
             · exact ⟨hb4.1, hb4.2⟩
             · exact ⟨hb5.1, hc_4_2848⟩
             · exact ⟨le_of_not_ge hc_5_3318, hb6.2⟩
-    · exact hrun box_nliLp_9251360200_rhazim_cos_s13 tree_nliLp_9251360200_rhazim_cos_s13
+    · exact hrun boxNliLp9251360200RhazimCosS13 treeNliLp9251360200RhazimCosS13
         cert_nliLp_9251360200_rhazim_cos_s13 fun i => by
           fin_cases i <;>
-            (dsimp [x, box_nliLp_9251360200_rhazim_cos_s13, tBox, vec6];
+            (dsimp [x, boxNliLp9251360200RhazimCosS13, tBox, vec6];
               simp only [qrToQ_def]; norm_num)
           · exact ⟨le_of_not_ge hc_0_5191, hb1.2⟩
           · exact ⟨hb2.1, hb2.2⟩
@@ -213,7 +213,7 @@ private theorem replay9251360200 {goal : Prop} (y1 y2 y3 y4 y5 y6 : ℝ)
           · exact ⟨le_of_not_ge hc_4_2848, hb5.2⟩
           · exact ⟨hb6.1, hb6.2⟩
 
-theorem lpW2_9251360200 : lpIneqStatement_071 := by
+theorem lpW2_9251360200 : lpIneqStatement071 := by
   suffices hcore : ∀ y1 y2 y3 y4 y5 y6 : ℝ, ((2 : ℝ) ≤ y1 ∧ y1 ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y2 ∧ y2
     ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y3 ∧ y3 ≤ (63 / 25 : ℝ)) → ((63 / 25 : ℝ) ≤ y4 ∧ y4 ≤
     (2828427124747 / 1000000000000 : ℝ)) → ((2 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y6 ∧ y6
@@ -285,7 +285,7 @@ theorem lpW2_9251360200 : lpIneqStatement_071 := by
     (by dsimp [vec6]; linarith) (by dsimp [vec6]; linarith) (by norm_num) hpos
   simp only [↓reduceIte, vec6] at hres; linarith
 
-theorem lpW2_5957966880 : lpIneqStatement_080 := by
+theorem lpW2_5957966880 : lpIneqStatement080 := by
   suffices hcore : ∀ y1 y2 y3 y4 y5 y6 : ℝ, ((2 : ℝ) ≤ y1 ∧ y1 ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y2 ∧ y2
     ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y3 ∧ y3 ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y4 ∧ y4 ≤ (63 / 25 : ℝ)) →
     ((2 : ℝ) ≤ y5 ∧ y5 ≤ (63 / 25 : ℝ)) → ((2 : ℝ) ≤ y6 ∧ y6 ≤ (63 / 25 : ℝ)) → y2 ≤ y3 → y2 ≤ y5 →
@@ -359,10 +359,10 @@ theorem lpW2_5957966880 : lpIneqStatement_080 := by
     · by_cases hc_1_7771 : y2 ≤ (113 / 50 : ℝ)
       · by_cases hc_4_7011 : y5 ≤ (113 / 50 : ℝ)
         · by_cases hc_2_9839 : y3 ≤ (113 / 50 : ℝ)
-          · exact hrun box_nliLp_5957966880_rhazim_cos_s0 tree_nliLp_5957966880_rhazim_cos_s0
+          · exact hrun boxNliLp5957966880RhazimCosS0 treeNliLp5957966880RhazimCosS0
               cert_nliLp_5957966880_rhazim_cos_s0 fun i => by
                 fin_cases i <;>
-                  (dsimp [x, box_nliLp_5957966880_rhazim_cos_s0, tBox, vec6];
+                  (dsimp [x, boxNliLp5957966880RhazimCosS0, tBox, vec6];
                     simp only [qrToQ_def]; norm_num)
                 · exact ⟨hb1.1, hc_0_2559⟩
                 · exact ⟨hb2.1, hc_1_7771⟩
@@ -370,10 +370,10 @@ theorem lpW2_5957966880 : lpIneqStatement_080 := by
                 · exact ⟨hb4.1, hb4.2⟩
                 · exact ⟨hb5.1, hc_4_7011⟩
                 · exact ⟨hb6.1, hb6.2⟩
-          · exact hrun box_nliLp_5957966880_rhazim_cos_s1 tree_nliLp_5957966880_rhazim_cos_s1
+          · exact hrun boxNliLp5957966880RhazimCosS1 treeNliLp5957966880RhazimCosS1
               cert_nliLp_5957966880_rhazim_cos_s1 fun i => by
                 fin_cases i <;>
-                  (dsimp [x, box_nliLp_5957966880_rhazim_cos_s1, tBox, vec6];
+                  (dsimp [x, boxNliLp5957966880RhazimCosS1, tBox, vec6];
                     simp only [qrToQ_def]; norm_num)
                 · exact ⟨hb1.1, hc_0_2559⟩
                 · exact ⟨hb2.1, hc_1_7771⟩
@@ -381,10 +381,10 @@ theorem lpW2_5957966880 : lpIneqStatement_080 := by
                 · exact ⟨hb4.1, hb4.2⟩
                 · exact ⟨hb5.1, hc_4_7011⟩
                 · exact ⟨hb6.1, hb6.2⟩
-        · exact hrun box_nliLp_5957966880_rhazim_cos_s2 tree_nliLp_5957966880_rhazim_cos_s2
+        · exact hrun boxNliLp5957966880RhazimCosS2 treeNliLp5957966880RhazimCosS2
             cert_nliLp_5957966880_rhazim_cos_s2 fun i => by
               fin_cases i <;>
-                (dsimp [x, box_nliLp_5957966880_rhazim_cos_s2, tBox, vec6];
+                (dsimp [x, boxNliLp5957966880RhazimCosS2, tBox, vec6];
                   simp only [qrToQ_def]; norm_num)
               · exact ⟨hb1.1, hc_0_2559⟩
               · exact ⟨hb2.1, hc_1_7771⟩
@@ -392,10 +392,10 @@ theorem lpW2_5957966880 : lpIneqStatement_080 := by
               · exact ⟨hb4.1, hb4.2⟩
               · exact ⟨le_of_not_ge hc_4_7011, hb5.2⟩
               · exact ⟨hb6.1, hb6.2⟩
-      · exact hrun box_nliLp_5957966880_rhazim_cos_s3 tree_nliLp_5957966880_rhazim_cos_s3
+      · exact hrun boxNliLp5957966880RhazimCosS3 treeNliLp5957966880RhazimCosS3
           cert_nliLp_5957966880_rhazim_cos_s3 fun i => by
             fin_cases i <;>
-              (dsimp [x, box_nliLp_5957966880_rhazim_cos_s3, tBox, vec6];
+              (dsimp [x, boxNliLp5957966880RhazimCosS3, tBox, vec6];
                 simp only [qrToQ_def]; norm_num)
             · exact ⟨hb1.1, hc_0_2559⟩
             · exact ⟨le_of_not_ge hc_1_7771, hb2.2⟩
@@ -405,10 +405,10 @@ theorem lpW2_5957966880 : lpIneqStatement_080 := by
             · exact ⟨hb6.1, hb6.2⟩
     · by_cases hc_1_7771 : y2 ≤ (113 / 50 : ℝ)
       · by_cases hc_4_7011 : y5 ≤ (113 / 50 : ℝ)
-        · exact hrun box_nliLp_5957966880_rhazim_cos_s4 tree_nliLp_5957966880_rhazim_cos_s4
+        · exact hrun boxNliLp5957966880RhazimCosS4 treeNliLp5957966880RhazimCosS4
             cert_nliLp_5957966880_rhazim_cos_s4 fun i => by
               fin_cases i <;>
-                (dsimp [x, box_nliLp_5957966880_rhazim_cos_s4, tBox, vec6];
+                (dsimp [x, boxNliLp5957966880RhazimCosS4, tBox, vec6];
                   simp only [qrToQ_def]; norm_num)
               · exact ⟨le_of_not_ge hc_0_2559, hb1.2⟩
               · exact ⟨hb2.1, hc_1_7771⟩
@@ -416,10 +416,10 @@ theorem lpW2_5957966880 : lpIneqStatement_080 := by
               · exact ⟨hb4.1, hb4.2⟩
               · exact ⟨hb5.1, hc_4_7011⟩
               · exact ⟨hb6.1, hb6.2⟩
-        · exact hrun box_nliLp_5957966880_rhazim_cos_s5 tree_nliLp_5957966880_rhazim_cos_s5
+        · exact hrun boxNliLp5957966880RhazimCosS5 treeNliLp5957966880RhazimCosS5
             cert_nliLp_5957966880_rhazim_cos_s5 fun i => by
               fin_cases i <;>
-                (dsimp [x, box_nliLp_5957966880_rhazim_cos_s5, tBox, vec6];
+                (dsimp [x, boxNliLp5957966880RhazimCosS5, tBox, vec6];
                   simp only [qrToQ_def]; norm_num)
               · exact ⟨le_of_not_ge hc_0_2559, hb1.2⟩
               · exact ⟨hb2.1, hc_1_7771⟩
@@ -427,10 +427,10 @@ theorem lpW2_5957966880 : lpIneqStatement_080 := by
               · exact ⟨hb4.1, hb4.2⟩
               · exact ⟨le_of_not_ge hc_4_7011, hb5.2⟩
               · exact ⟨hb6.1, hb6.2⟩
-      · exact hrun box_nliLp_5957966880_rhazim_cos_s6 tree_nliLp_5957966880_rhazim_cos_s6
+      · exact hrun boxNliLp5957966880RhazimCosS6 treeNliLp5957966880RhazimCosS6
           cert_nliLp_5957966880_rhazim_cos_s6 fun i => by
             fin_cases i <;>
-              (dsimp [x, box_nliLp_5957966880_rhazim_cos_s6, tBox, vec6];
+              (dsimp [x, boxNliLp5957966880RhazimCosS6, tBox, vec6];
                 simp only [qrToQ_def]; norm_num)
             · exact ⟨le_of_not_ge hc_0_2559, hb1.2⟩
             · exact ⟨le_of_not_ge hc_1_7771, hb2.2⟩

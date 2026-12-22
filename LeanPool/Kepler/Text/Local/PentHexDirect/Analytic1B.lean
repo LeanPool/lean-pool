@@ -297,7 +297,7 @@ private lemma ph_1BQStd_eval4 {box : CBox6} {l0 h0' d5_qr l5 h5' : OxI.QR}
     (hl5 : (qrToQ l5 : ℝ) = d6lo) (hh5 : (qrToQ h5' : ℝ) = d6hi) (hd6_bd : 2 ≤ d6lo ∧ d6hi ≤ 63 /
       25)
     (ha3 : (mkSBox56 box).a.a3 = false) (ha4 : (mkSBox56 box).a.a4 = false)
-    (hchk : checkPhTree4 true [evPh4_1BQStdPin4] [] box tree = true)
+    (hchk : checkPhTree4 true [evPh4At1BQStdPin4] [] box tree = true)
     (h1 : d1lo ≤ y1 ∧ y1 ≤ d1hi) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (h6 : d6lo ≤ y6 ∧ y6 ≤ d6hi) :
     (471 / 4000 : ℝ) ≤ lagrangeF56 y1 y2 y3 3 d5pin y6 := by
@@ -329,7 +329,7 @@ private lemma ph_1BQStd_eval5_nosym {box : CBox6} {l0 h0' l4 h4' l5 h5' : OxI.QR
     (hl5 : (qrToQ l5 : ℝ) = d6lo) (hh5 : (qrToQ h5' : ℝ) = d6hi) (hd6_bd : 2 ≤ d6lo ∧ d6hi ≤ 63 /
       25)
     (ha3 : (mkSBox56 box).a.a3 = false)
-    (hchk : checkPhTree5 [evPh5_1BQStd] [] box tree = true)
+    (hchk : checkPhTree5 [evPh5At1BQStd] [] box tree = true)
     (h1 : d1lo ≤ y1 ∧ y1 ≤ d1hi) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (h5 : d5lo ≤ y5 ∧ y5 ≤ d5hi) (h6 : d6lo ≤ y6 ∧ y6 ≤ d6hi) :
     (471 / 4000 : ℝ) ≤ lagrangeF56 y1 y2 y3 3 y5 y6 := by
@@ -358,7 +358,7 @@ private lemma ph_1BQStd_eval5_sym {box : CBox6} {l0 h0' ls hs : OxI.QR}
       25)
     (hls : (qrToQ ls : ℝ) = dlo) (hhs : (qrToQ hs : ℝ) = dhi) (hds_bd : 2 ≤ dlo ∧ dhi ≤ 63 / 25)
     (ha3 : (mkSBox56 box).a.a3 = false)
-    (hchk : checkPhTree5 [evPh5_1BQStd] [(1, 2)] box tree = true)
+    (hchk : checkPhTree5 [evPh5At1BQStd] [(1, 2)] box tree = true)
     (h1 : d1lo ≤ y1 ∧ y1 ≤ d1hi) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (h5 : dlo ≤ y5 ∧ y5 ≤ dhi) (h6 : dlo ≤ y6 ∧ y6 ≤ dhi) :
     (471 / 4000 : ℝ) ≤ lagrangeF56 y1 y2 y3 3 y5 y6 := by
@@ -403,8 +403,8 @@ private lemma ph_1BQStd_band_inc {boxD boxP boxR : CBox6} {l0 h0' lc : OxI.QR}
     (ha3P : (mkSBox56 boxP).a.a3 = false) (ha4P : (mkSBox56 boxP).a.a4 = false) (ha3R : (mkSBox56
       boxR).a.a3 = false)
     (hchkD : checkPhTreeDirect [evPhLagNum1Y5] [] boxD treeD = true)
-    (hchkP : checkPhTree4 true [evPh4_1BQStdPin4] [] boxP treeP = true)
-    (hchkR : checkPhTree5 [evPh5_1BQStd] [(1, 2)] boxR treeR = true)
+    (hchkP : checkPhTree4 true [evPh4At1BQStdPin4] [] boxP treeP = true)
+    (hchkR : checkPhTree5 [evPh5At1BQStd] [(1, 2)] boxR treeR = true)
     (h1 : d1lo ≤ y1 ∧ y1 ≤ d1hi) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
     (471 / 4000 : ℝ) ≤ lagrangeF56 y1 y2 y3 3 y5 y6 := by
@@ -454,8 +454,8 @@ private lemma ph_1BQStd_band_dec {boxD boxP boxR : CBox6} {l0 h0' hc : OxI.QR}
     (ha3P : (mkSBox56 boxP).a.a3 = false) (ha4P : (mkSBox56 boxP).a.a4 = false) (ha3R : (mkSBox56
       boxR).a.a3 = false)
     (hchkD : checkPhTreeDirect [evPhLagNum1Y5Neg] [] boxD treeD = true)
-    (hchkP : checkPhTree4 true [evPh4_1BQStdPin4] [] boxP treeP = true)
-    (hchkR : checkPhTree5 [evPh5_1BQStd] [(1, 2)] boxR treeR = true)
+    (hchkP : checkPhTree4 true [evPh4At1BQStdPin4] [] boxP treeP = true)
+    (hchkR : checkPhTree5 [evPh5At1BQStd] [(1, 2)] boxR treeR = true)
     (h1 : d1lo ≤ y1 ∧ y1 ≤ d1hi) (h2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (h3 : 2 ≤ y3 ∧ y3 ≤ 63 / 25)
     (h5 : 2 ≤ y5 ∧ y5 ≤ 63 / 25) (h6 : 2 ≤ y6 ∧ y6 ≤ 63 / 25) :
     (471 / 4000 : ℝ) ≤ lagrangeF56 y1 y2 y3 3 y5 y6 := by

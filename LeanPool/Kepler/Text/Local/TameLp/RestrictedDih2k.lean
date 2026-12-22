@@ -354,29 +354,29 @@ theorem yk2_edgeMap_involutive (hfan : FAN x V E) :
   · simp only [hd, ite_false]
 
 /-- The face orbit of a dart in the hypermap of the given fan. -/
-noncomputable def yk2_faceOrbit (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E)
+noncomputable def yk2FaceOrbit (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E)
     (b : V3 × V3) : Set (V3 × V3) :=
   orbitMap (@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
     (hypermapOfFan x V E hfan)) b
 
 theorem yk2_faceOrbit_closure (hfan : FAN x V E) {b d : V3 × V3}
-    (hd : d ∈ yk2_faceOrbit x V E hfan b) :
+    (hd : d ∈ yk2FaceOrbit x V E hfan b) :
     @Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-        (hypermapOfFan x V E hfan) d ∈ yk2_faceOrbit x V E hfan b := by
+        (hypermapOfFan x V E hfan) d ∈ yk2FaceOrbit x V E hfan b := by
   obtain ⟨n, hn⟩ := hd
   exact ⟨n + 1, by rw [pow_succ', Equiv.Perm.mul_apply, hn]⟩
 
 theorem yk2_faceOrbit_symm_closure (hfan : FAN x V E) {b d : V3 × V3}
-    (hd : d ∈ yk2_faceOrbit x V E hfan b) :
+    (hd : d ∈ yk2FaceOrbit x V E hfan b) :
     (@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-      (hypermapOfFan x V E hfan)).symm d ∈ yk2_faceOrbit x V E hfan b := by
+      (hypermapOfFan x V E hfan)).symm d ∈ yk2FaceOrbit x V E hfan b := by
   obtain ⟨k, hk⟩ := hd
   obtain ⟨j, hj⟩ := (hypermapOfFan x V E hfan).faceMap_permutes.exists_pow_eq_inv
   have hjs : (hypermapOfFan x V E hfan).faceMap.symm = (hypermapOfFan x V E hfan).faceMap ^ j := hj
   exact ⟨j + k, by rw [pow_add, Equiv.Perm.mul_apply, hk, hjs]⟩
 
 theorem yk2_faceOrbit_subset_dart1 (hfan : FAN x V E) (b : V3 × V3)
-    (hb : b ∈ dart1OfFan V E) : yk2_faceOrbit x V E hfan b ⊆ dart1OfFan V E := fun d hd =>
+    (hb : b ∈ dart1OfFan V E) : yk2FaceOrbit x V E hfan b ⊆ dart1OfFan V E := fun d hd =>
   (yk2_mem_darts_iff hfan d).mp (Finset.mem_coe.mp
     ((hypermapOfFan x V E hfan).face_subset_darts ((yk2_mem_darts_iff hfan b).mpr hb) hd))
 
@@ -385,13 +385,13 @@ theorem yk2_dart_fst_snd_mem_V (hfan : FAN x V E) {d : V3 × V3}
   ⟨(FAN_in_setOfEdge x V E d.1 d.2 hfan hd).1, (FAN_in_setOfEdge x V E d.1 d.2 hfan hd).2.1⟩
 
 theorem yk2_face_fst_mem_vPrime (hfan : FAN x V E) (b : V3 × V3)
-    (hb : b ∈ dart1OfFan V E) {d : V3 × V3} (hd : d ∈ yk2_faceOrbit x V E hfan b) :
-    d.1 ∈ vPrime_p2 V (yk2_faceOrbit x V E hfan b) :=
+    (hb : b ∈ dart1OfFan V E) {d : V3 × V3} (hd : d ∈ yk2FaceOrbit x V E hfan b) :
+    d.1 ∈ vPrimeP2 V (yk2FaceOrbit x V E hfan b) :=
   ⟨(yk2_dart_fst_snd_mem_V hfan (yk2_faceOrbit_subset_dart1 hfan b hb hd)).1, d.2, hd⟩
 
 theorem yk2_face_snd_mem_vPrime (hfan : FAN x V E) (b : V3 × V3)
-    (hb : b ∈ dart1OfFan V E) {d : V3 × V3} (hd : d ∈ yk2_faceOrbit x V E hfan b) :
-    d.2 ∈ vPrime_p2 V (yk2_faceOrbit x V E hfan b) := by
+    (hb : b ∈ dart1OfFan V E) {d : V3 × V3} (hd : d ∈ yk2FaceOrbit x V E hfan b) :
+    d.2 ∈ vPrimeP2 V (yk2FaceOrbit x V E hfan b) := by
   have hd1 := yk2_faceOrbit_subset_dart1 hfan b hb hd
   have hfc : (hypermapOfFan x V E hfan).faceMap d = (d.2, inverseSigmaFan x V E d.2 d.1) := by
     rw [yk2_apply_faceMap hfan d]; simp only [hd1, ite_true]; rfl
@@ -399,17 +399,17 @@ theorem yk2_face_snd_mem_vPrime (hfan : FAN x V E) (b : V3 × V3)
     hfc ▸ yk2_faceOrbit_closure hfan hd⟩
 
 theorem yk2_face_dart_mem_ePrime (hfan : FAN x V E) (b : V3 × V3)
-    (hb : b ∈ dart1OfFan V E) {d : V3 × V3} (hd : d ∈ yk2_faceOrbit x V E hfan b) :
-    ({d.1, d.2} : Set V3) ∈ ePrime_p2 E (yk2_faceOrbit x V E hfan b) :=
+    (hb : b ∈ dart1OfFan V E) {d : V3 × V3} (hd : d ∈ yk2FaceOrbit x V E hfan b) :
+    ({d.1, d.2} : Set V3) ∈ ePrimeP2 E (yk2FaceOrbit x V E hfan b) :=
   ⟨d.1, d.2, rfl, yk2_faceOrbit_subset_dart1 hfan b hb hd, hd⟩
 
 theorem yk2_FAN_vPrime_ePrime (hfan : FAN x V E) (b : V3 × V3)
     (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) :
-    FAN x (vPrime_p2 V f) (ePrime_p2 E f) := by
+    (hf : f = yk2FaceOrbit x V E hfan b) :
+    FAN x (vPrimeP2 V f) (ePrimeP2 E f) := by
   subst hf
-  have htr : ∀ {e}, e ∈ ePrime_p2 E (yk2_faceOrbit x V E hfan b) ∪
-      {s | ∃ v ∈ vPrime_p2 V (yk2_faceOrbit x V E hfan b), s = {v}} →
+  have htr : ∀ {e}, e ∈ ePrimeP2 E (yk2FaceOrbit x V E hfan b) ∪
+      {s | ∃ v ∈ vPrimeP2 V (yk2FaceOrbit x V E hfan b), s = {v}} →
       e ∈ E ∪ {s | ∃ v ∈ V, s = {v}} := by
     rintro e (⟨v, w, rfl, hEe, -⟩ | ⟨v, hv, rfl⟩)
     · exact Or.inl hEe
@@ -428,8 +428,8 @@ theorem yk2_FAN_vPrime_ePrime (hfan : FAN x V E) (b : V3 × V3)
 
 theorem yk2_setOfEdge_ePrime_eq (hfan : FAN x V E) (b : V3 × V3)
     (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) (v : V3) :
-    setOfEdge v (vPrime_p2 V f) (ePrime_p2 E f)
+    (hf : f = yk2FaceOrbit x V E hfan b) (v : V3) :
+    setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f)
       = {u | u ∈ V ∧ ((v, u) ∈ f ∨ (u, v) ∈ f)} := by
   subst hf; ext u; constructor
   · rintro ⟨⟨a, c, heq, -, hac⟩, hvp⟩
@@ -451,8 +451,8 @@ theorem yk2_orbit_subset_of_closed {α : Type*}
 
 theorem yk2_dart1_ePrime_eq_union_swap (hfan : FAN x V E) (b : V3 × V3)
     (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) :
-    dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f)
+    (hf : f = yk2FaceOrbit x V E hfan b) :
+    dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f)
       = f ∪ (fun d => (d.2, d.1)) '' f := by
   subst hf; ext ⟨p, q⟩; constructor
   · rintro ⟨a, c, heq, -, hac⟩
@@ -503,13 +503,13 @@ private theorem yk7_sigma_agree {V' : Set V3} {E' : Set (Set V3)} {w u : V3}
 
 theorem yk7_FF_eq_faceOrbit (hfan : FAN x V E) (b : V3 × V3)
     (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) :
+    (hf : f = yk2FaceOrbit x V E hfan b) :
     orbitMap (@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-        (hypermapOfFan x (vPrime_p2 V f) (ePrime_p2 E f)
+        (hypermapOfFan x (vPrimeP2 V f) (ePrimeP2 E f)
           (yk2_FAN_vPrime_ePrime hfan b hb f hf))) b = f := by
   set hfan' := yk2_FAN_vPrime_ePrime hfan b hb f hf
   set fc := (hypermapOfFan x V E hfan).faceMap
-  set fc' := (hypermapOfFan x (vPrime_p2 V f) (ePrime_p2 E f) hfan').faceMap
+  set fc' := (hypermapOfFan x (vPrimeP2 V f) (ePrimeP2 E f) hfan').faceMap
   have hagree : ∀ d ∈ f, fc' d = fc d := by
     rintro ⟨a, c⟩ hd
     have hd1 : (a, c) ∈ dart1OfFan V E := yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ hd)
@@ -522,11 +522,11 @@ theorem yk7_FF_eq_faceOrbit (hfan : FAN x V E) (b : V3 × V3)
     have htSfull : inverseSigmaFan x V E c a ∈ setOfEdge c V E :=
       (properties_of_setOfEdge_fan x V E c _ hfan).mp hct1
     have hsoe_eq := yk2_setOfEdge_ePrime_eq hfan b hb f hf c
-    have htSrst : inverseSigmaFan x V E c a ∈ setOfEdge c (vPrime_p2 V f) (ePrime_p2 E f) :=
+    have htSrst : inverseSigmaFan x V E c a ∈ setOfEdge c (vPrimeP2 V f) (ePrimeP2 E f) :=
       hsoe_eq.symm ▸ ⟨(yk2_dart_fst_snd_mem_V hfan hct1).2, Or.inl hct⟩
     have haSfull : a ∈ setOfEdge c V E :=
       (properties_of_setOfEdge_fan x V E c a hfan).mp (Set.pair_comm a c ▸ hd1)
-    have haSrst : a ∈ setOfEdge c (vPrime_p2 V f) (ePrime_p2 E f) :=
+    have haSrst : a ∈ setOfEdge c (vPrimeP2 V f) (ePrimeP2 E f) :=
       hsoe_eq.symm ▸ ⟨(yk2_dart_fst_snd_mem_V hfan hd1).1, Or.inr hd⟩
     have hpermF := permutes_sigma_fan hfan htSfull
     obtain ⟨s, -, hsf⟩ := yk7_finite_surjOf_inj (remark_finite_fan1 c V E hfan.2.2.1.1)
@@ -535,7 +535,7 @@ theorem yk7_FF_eq_faceOrbit (hfan : FAN x V E) (b : V3 × V3)
       have h : extensionSigmaFan x V E c (inverseSigmaFan x V E c a) = a :=
         Function.invFun_eq ⟨s, hsf⟩
       simpa only [extensionSigmaFan, htSfull, not_true_eq_false, ite_false] using h
-    have hsub : setOfEdge c (vPrime_p2 V f) (ePrime_p2 E f) ⊆ setOfEdge c V E := by
+    have hsub : setOfEdge c (vPrimeP2 V f) (ePrimeP2 E f) ⊆ setOfEdge c V E := by
       intro u hu; rw [hsoe_eq] at hu
       rcases hu.2 with h1 | h1
       · exact (properties_of_setOfEdge_fan x V E c u hfan).mp
@@ -544,12 +544,12 @@ theorem yk7_FF_eq_faceOrbit (hfan : FAN x V E) (b : V3 × V3)
           (Set.pair_comm u c ▸ yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ h1))
     have hσagree := yk7_sigma_agree hfan hfan' hsub htSrst (hFt.symm ▸ haSrst)
     have hpermR := permutes_sigma_fan hfan' htSrst
-    have ht' : inverseSigmaFan x V E c a = inverseSigmaFan x (vPrime_p2 V f) (ePrime_p2 E f) c a :=
+    have ht' : inverseSigmaFan x V E c a = inverseSigmaFan x (vPrimeP2 V f) (ePrimeP2 E f) c a :=
       (yk7_invFun_eq_of_apply hpermR.1 hpermR.2.1 hpermR.2.2 htSrst haSrst (by
         simp only [extensionSigmaFan, htSrst, not_true_eq_false, ite_false, ← hσagree, hFt])).symm
-    have hd1' : (a, c) ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f) :=
+    have hd1' : (a, c) ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f) :=
       hf.symm ▸ yk2_face_dart_mem_ePrime hfan b hb (hf ▸ hd)
-    have hfinal : fc' (a, c) = (c, inverseSigmaFan x (vPrime_p2 V f) (ePrime_p2 E f) c a) := by
+    have hfinal : fc' (a, c) = (c, inverseSigmaFan x (vPrimeP2 V f) (ePrimeP2 E f) c a) := by
       rw [yk2_apply_faceMap hfan']; simp only [hd1', ite_true]; rfl
     rw [hfinal, hH, ht']
   have hpow : ∀ n, (fc' ^ n) b = (fc ^ n) b := fun n => by
@@ -582,18 +582,18 @@ variable {V : Set V3} {E : Set (Set V3)}
 
 /-! ## 1. Restricted Packing, Local Standard Edges, and `tauFun`–`tauVEF` Bridge -/
 
-private theorem yk6_vPrime_subset (f : Set (V3 × V3)) : vPrime_p2 V f ⊆ V :=
+private theorem yk6_vPrime_subset (f : Set (V3 × V3)) : vPrimeP2 V f ⊆ V :=
   fun _ hv => hv.1
 
 theorem yk6_packing_vPrime (f : Set (V3 × V3)) (hpack : Packing V) :
-    Packing (vPrime_p2 V f) := fun u hu v2 hv2 hlt =>
+    Packing (vPrimeP2 V f) := fun u hu v2 hv2 hlt =>
   hpack u (yk6_vPrime_subset f hu) v2 (yk6_vPrime_subset f hv2) hlt
 
 theorem yk6_vPrime_sub_ballAnnulus (f : Set (V3 × V3)) (hsub : V ⊆ ballAnnulus) :
-    vPrime_p2 V f ⊆ ballAnnulus := fun _ hv => hsub (yk6_vPrime_subset f hv)
+    vPrimeP2 V f ⊆ ballAnnulus := fun _ hv => hsub (yk6_vPrime_subset f hv)
 
 theorem yk6_in_ePrime (f : Set (V3 × V3)) (v w : V3) :
-    {v, w} ∈ ePrime_p2 E f ↔ {v, w} ∈ E ∧ ((v, w) ∈ f ∨ (w, v) ∈ f) := by
+    {v, w} ∈ ePrimeP2 E f ↔ {v, w} ∈ E ∧ ((v, w) ∈ f ∨ (w, v) ∈ f) := by
   constructor
   · rintro ⟨a, c, heq, hEe, hac⟩
     rcases Set.pair_eq_pair_iff.mp heq with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
@@ -603,11 +603,11 @@ theorem yk6_in_ePrime (f : Set (V3 × V3)) (v w : V3) :
     · exact ⟨v, w, rfl, hEe, hd⟩
     · exact ⟨w, v, (Set.pair_comm w v).symm, Set.pair_comm v w ▸ hEe, hd⟩
 
-theorem yk6_ePrime_subset (f : Set (V3 × V3)) : ePrime_p2 E f ⊆ E := by
+theorem yk6_ePrime_subset (f : Set (V3 × V3)) : ePrimeP2 E f ⊆ E := by
   rintro _ ⟨_, _, rfl, hEe, -⟩; exact hEe
 
 theorem yk6_local_std (hfan : FAN 0 V (ESTD V)) (hpack : Packing V)
-    (f : Set (V3 × V3)) {v w : V3} (he : {v, w} ∈ ePrime_p2 (ESTD V) f) :
+    (f : Set (V3 × V3)) {v w : V3} (he : {v, w} ∈ ePrimeP2 (ESTD V) f) :
     2 ≤ dist v w ∧ dist v w ≤ 2 * h0 := by
   obtain ⟨a, c, heq, hEe, -⟩ := he
   have hd1 : (a, c) ∈ dart1OfFan V (ESTD V) := hEe
@@ -619,7 +619,7 @@ theorem yk6_local_std (hfan : FAN 0 V (ESTD V)) (hpack : Packing V)
   · exact ⟨dist_comm v w ▸ hge, dist_comm v w ▸ hle⟩
 
 theorem yk6_local_diag_notE (hlpfan : LpFan V E) (f : Set (V3 × V3))
-    {a b : V3} (ha : a ∈ vPrime_p2 V f) (hb2 : b ∈ vPrime_p2 V f) (hab : a ≠ b)
+    {a b : V3} (ha : a ∈ vPrimeP2 V f) (hb2 : b ∈ vPrimeP2 V f) (hab : a ≠ b)
     (hE : {a, b} ∉ E) : 2 * h0 ≤ dist a b := by
   rw [show (2 : ℝ) * h0 = 2.52 by norm_num [h0]]
   exact hlpfan.2.2.1 a b (yk6_vPrime_subset f ha) (yk6_vPrime_subset f hb2) hab hE
@@ -651,22 +651,22 @@ private theorem yk6_sigmaFan_min_ee {E' : Set (Set V3)} {v u : V3}
 
 theorem yk6_ncard_vPrime_le (hfan : FAN 0 V E) (b : V3 × V3)
     (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) : (vPrime_p2 V f).ncard ≤ f.ncard := by
+    (hf : f = yk2FaceOrbit 0 V E hfan b) : (vPrimeP2 V f).ncard ≤ f.ncard := by
   have _ := hb
   have hfin : f.Finite := hf ▸ orbitMap_finite (hypermapOfFan 0 V E hfan).faceMap_permutes b
-  have hsub : vPrime_p2 V f ⊆ Prod.fst '' f := fun v ⟨_, w, hw⟩ => ⟨(v, w), hw, rfl⟩
+  have hsub : vPrimeP2 V f ⊆ Prod.fst '' f := fun v ⟨_, w, hw⟩ => ⟨(v, w), hw, rfl⟩
   exact (Set.ncard_le_ncard hsub (hfin.image Prod.fst)).trans (Set.ncard_image_le hfin)
 
 theorem yk6_azimInFan_ePrime_eq (hfan : FAN 0 V E) (hfs : FullySurrounded V E)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) {e : V3 × V3} (he : e ∈ f) :
-    azimInFan e (ePrime_p2 E f) = azimInFan e E := by
+    (hf : f = yk2FaceOrbit 0 V E hfan b) {e : V3 × V3} (he : e ∈ f) :
+    azimInFan e (ePrimeP2 E f) = azimInFan e E := by
   classical
   set H := hypermapOfFan 0 V E hfan
-  have he' : e ∈ yk2_faceOrbit 0 V E hfan b := hf ▸ he
+  have he' : e ∈ yk2FaceOrbit 0 V E hfan b := hf ▸ he
   have hd1 : e ∈ dart1OfFan V E := yk2_faceOrbit_subset_dart1 hfan b hb he'
   have hco : (⇑H.faceMap) = fFanPairExt 0 V E := funext fun z => yk2_apply_faceMap hfan z
-  have hsymm_mem' : H.faceMap.symm e ∈ yk2_faceOrbit 0 V E hfan b :=
+  have hsymm_mem' : H.faceMap.symm e ∈ yk2FaceOrbit 0 V E hfan b :=
     yk2_faceOrbit_symm_closure hfan he'
   have hinv : H.faceMap.symm e = Function.invFun (fFanPairExt 0 V E) e := by
     have h0 := Function.invFun_eq (f := ⇑H.faceMap) ⟨H.faceMap.symm e, H.faceMap.apply_symm_apply e⟩
@@ -676,35 +676,35 @@ theorem yk6_azimInFan_ePrime_eq (hfan : FAN 0 V E) (hfs : FullySurrounded V E)
   have hsymm_mem : (sigmaFan 0 V E e.1 e.2, e.1) ∈ f := hf.symm ▸ hsymm_mem'
   have hsigE : ({sigmaFan 0 V E e.1 e.2, e.1} : Set V3) ∈ E :=
     yk2_faceOrbit_subset_dart1 hfan b hb hsymm_mem'
-  have hN'e : e.2 ∈ ee e.1 (ePrime_p2 E f) := (yk6_in_ePrime f e.1 e.2).mpr ⟨hd1, Or.inl he⟩
-  have hN'σ : sigmaFan 0 V E e.1 e.2 ∈ ee e.1 (ePrime_p2 E f) :=
+  have hN'e : e.2 ∈ ee e.1 (ePrimeP2 E f) := (yk6_in_ePrime f e.1 e.2).mpr ⟨hd1, Or.inl he⟩
+  have hN'σ : sigmaFan 0 V E e.1 e.2 ∈ ee e.1 (ePrimeP2 E f) :=
     (yk6_in_ePrime f e.1 _).mpr ⟨Set.pair_comm _ e.1 ▸ hsigE, Or.inr hsymm_mem⟩
   have hsoe_ne : setOfEdge e.1 V E ≠ {e.2} := fun hc =>
     absurd (yk6_fs_ncard_gt1 hfan hfs hd1) (by rw [hc, Set.ncard_singleton]; omega)
   have hsigne : sigmaFan 0 V E e.1 e.2 ≠ e.2 :=
     (SIGMA_FAN hsoe_ne hfan (FAN_in_setOfEdge 0 V E e.1 e.2 hfan hd1).2.2.1).2.1
-  have hfinN' : (ee e.1 (ePrime_p2 E f)).Finite :=
+  have hfinN' : (ee e.1 (ePrimeP2 E f)).Finite :=
     (remark_finite_fan1 e.1 V E hfan.2.2.1.1).subset fun z hz =>
       let hz2 := yk6_ePrime_subset f hz; ⟨hz2, FAN_EDGE_EL_V hfan hz2⟩
-  have hn'E : 1 < (ee e.1 (ePrime_p2 E f)).ncard := by
-    have hsub : ({e.2, sigmaFan 0 V E e.1 e.2} : Set V3) ⊆ ee e.1 (ePrime_p2 E f) := by
+  have hn'E : 1 < (ee e.1 (ePrimeP2 E f)).ncard := by
+    have hsub : ({e.2, sigmaFan 0 V E e.1 e.2} : Set V3) ⊆ ee e.1 (ePrimeP2 E f) := by
       rintro z (rfl | rfl); exacts [hN'e, hN'σ]
     have := Set.ncard_le_ncard hsub hfinN'
     rw [Set.ncard_pair hsigne.symm] at this; omega
   have hfullE : 1 < (ee e.1 E).ncard :=
     wk_ee_eq_setOfEdge hfan e.1 ▸ yk6_fs_ncard_gt1 hfan hfs hd1
   simp only [azimInFan, hn'E, hfullE, ite_true, wk_sigmaFan_congr hfan]
-  obtain ⟨hσ'1, hσ'2, hσ'3⟩ := yk6_sigmaFan_min_ee (E' := ePrime_p2 E f) hfinN' hN'e
+  obtain ⟨hσ'1, hσ'2, hσ'3⟩ := yk6_sigmaFan_min_ee (E' := ePrimeP2 E f) hfinN' hN'e
     (fun hc => by rw [hc, Set.ncard_singleton] at hn'E; omega)
-  have hσ'insoe : sigmaFan 0 Set.univ (ePrime_p2 E f) e.1 e.2 ∈ setOfEdge e.1 V E :=
+  have hσ'insoe : sigmaFan 0 Set.univ (ePrimeP2 E f) e.1 e.2 ∈ setOfEdge e.1 V E :=
     let hz2 := yk6_ePrime_subset f hσ'1; ⟨hz2, FAN_EDGE_EL_V hfan hz2⟩
   exact le_antisymm (hσ'3 _ hN'σ hsigne)
     ((SIGMA_FAN hsoe_ne hfan (FAN_in_setOfEdge 0 V E e.1 e.2 hfan hd1).2.2.1).2.2 _ hσ'insoe hσ'2)
 
 theorem yk6_tauVEF_eq_tauFun_ePrime (hlpfan : LpFan V (ESTD V))
     (b : V3 × V3) (hb : b ∈ dart1OfFan V (ESTD V)) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V (ESTD V) hlpfan.1 b) :
-    tauVEF_p2 V (ESTD V) f = tauFun (vPrime_p2 V f) (ePrime_p2 (ESTD V) f) f := by
+    (hf : f = yk2FaceOrbit 0 V (ESTD V) hlpfan.1 b) :
+    tauVEFP2 V (ESTD V) f = tauFun (vPrimeP2 V f) (ePrimeP2 (ESTD V) f) f := by
   have hfsin : f ∈ (hypermapOfFanTl V (ESTD V) hlpfan.1).faceSet :=
     hf ▸ ⟨b, mem_dartsTl hb, rfl⟩
   rw [← wk_f_surr_tauFun_eq_tauVEF hlpfan.1 hlpfan.2.1 hlpfan.2.2.2.1 hfsin]
@@ -733,7 +733,7 @@ private theorem yk8_faceMap_val {x : V3} {V : Set V3} {E : Set (Set V3)}
 theorem yk8_face_fst_inj {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (hconf : conformingFan x V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) :
+    (hf : f = yk2FaceOrbit x V E hfan b) :
     ∀ d₁ ∈ f, ∀ d₂ ∈ f, d₁.1 = d₂.1 → d₁ = d₂ := by
   have _ := hV
   set H := hypermapOfFan x V E hfan
@@ -741,7 +741,7 @@ theorem yk8_face_fst_inj {x : V3} {V : Set V3} {E : Set (Set V3)}
   have hd₁' : d₁ ∈ dart1OfFan V E := yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ hd₁)
   have hd₂' : d₂ ∈ dart1OfFan V E := yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ hd₂)
   have hface : H.face d₁ = f := by
-    rw [hf]; exact orbitMap_eq_of_mem H.faceMap_permutes (show d₁ ∈ yk2_faceOrbit x V E hfan b from
+    rw [hf]; exact orbitMap_eq_of_mem H.faceMap_permutes (show d₁ ∈ yk2FaceOrbit x V E hfan b from
       hf ▸ hd₁)
   have hw2 : d₂.2 ∈ setOfEdge d₁.1 V E :=
     (properties_of_setOfEdge_fan x V E d₁.1 d₂.2 hfan).mp (heq ▸ hd₂')
@@ -757,7 +757,7 @@ theorem yk8_face_fst_inj {x : V3} {V : Set V3} {E : Set (Set V3)}
 private theorem yk8_face_snd_inj {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (hconf : conformingFan x V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) :
+    (hf : f = yk2FaceOrbit x V E hfan b) :
     ∀ d₁ ∈ f, ∀ d₂ ∈ f, d₁.2 = d₂.2 → d₁ = d₂ := by
   set H := hypermapOfFan x V E hfan
   intro d₁ hd₁ d₂ hd₂ hsnd
@@ -789,7 +789,7 @@ private theorem yk8_face_snd_inj {x : V3} {V : Set V3} {E : Set (Set V3)}
 theorem yk8_fst_ne_snd {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (hconf : conformingFan x V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) (hk : 2 < f.ncard) :
+    (hf : f = yk2FaceOrbit x V E hfan b) (hk : 2 < f.ncard) :
     ∀ d ∈ f, d.1 ≠ d.2 := by
   set H := hypermapOfFan x V E hfan
   intro d hd hcon
@@ -799,7 +799,7 @@ theorem yk8_fst_ne_snd {x : V3} {V : Set V3} {E : Set (Set V3)}
       (H.faceMap d) (hf.symm ▸ yk2_faceOrbit_closure hfan (hf ▸ hd)) d hd
       (by rw [yk8_faceMap_val hfan hd1]; exact hcon.symm)
   have hfaceD : orbitMap H.faceMap d = f := by
-    rw [hf]; exact orbitMap_eq_of_mem H.faceMap_permutes (show d ∈ yk2_faceOrbit x V E hfan b from
+    rw [hf]; exact orbitMap_eq_of_mem H.faceMap_permutes (show d ∈ yk2FaceOrbit x V E hfan b from
       hf ▸ hd)
   rw [orbitMap_eq_singleton hfix] at hfaceD
   have : f.ncard = 1 := by rw [← hfaceD, Set.ncard_singleton]
@@ -807,7 +807,7 @@ theorem yk8_fst_ne_snd {x : V3} {V : Set V3} {E : Set (Set V3)}
 
 theorem yk8_symm_snd {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) {d : V3 × V3} (hd : d ∈ f) :
+    (hf : f = yk2FaceOrbit x V E hfan b) {d : V3 × V3} (hd : d ∈ f) :
     (@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
         (hypermapOfFan x V E hfan)).symm d ∈ f
       ∧ ((@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
@@ -822,7 +822,7 @@ theorem yk8_symm_snd {x : V3} {V : Set V3} {E : Set (Set V3)}
 private theorem yk8_face_inter_swap {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (hconf : conformingFan x V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) (hk : 2 < f.ncard) :
+    (hf : f = yk2FaceOrbit x V E hfan b) (hk : 2 < f.ncard) :
     f ∩ (fun d : V3 × V3 => (d.2, d.1)) '' f = ∅ := by
   set H := hypermapOfFan x V E hfan
   by_contra hcon
@@ -839,7 +839,7 @@ private theorem yk8_face_inter_swap {x : V3} {V : Set V3} {E : Set (Set V3)}
       (by rw [yk8_faceMap_val hfan (yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ hz1))])
   have hpow2 : (H.faceMap ^ 2) y = y := by rw [pow_two, Equiv.Perm.mul_apply, hstep, hfix2]
   have horb : orbitMap H.faceMap y = f := by
-    rw [hf]; exact orbitMap_eq_of_mem H.faceMap_permutes (show y ∈ yk2_faceOrbit x V E hfan b from
+    rw [hf]; exact orbitMap_eq_of_mem H.faceMap_permutes (show y ∈ yk2FaceOrbit x V E hfan b from
       hf ▸ hy)
   have h2orb : orbitMap H.faceMap y = {y, (y.2, y.1)} := by
     rw [orbit_cyclic (f := H.faceMap) (x := y) (m := 2) (by decide) hpow2]
@@ -860,10 +860,10 @@ private theorem yk8_face_inter_swap {x : V3} {V : Set V3} {E : Set (Set V3)}
 theorem yk8_ncard_vPrime_eq {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) :
-    (vPrime_p2 V f).ncard = f.ncard := by
+    (hf : f = yk2FaceOrbit 0 V E hfan b) :
+    (vPrimeP2 V f).ncard = f.ncard := by
   refine le_antisymm (yk6_ncard_vPrime_le hfan b hb f hf) ?_
-  have hsub : Prod.fst '' f ⊆ vPrime_p2 V f := by
+  have hsub : Prod.fst '' f ⊆ vPrimeP2 V f := by
     rintro v ⟨w, hw, rfl⟩
     exact ⟨(yk2_dart_fst_snd_mem_V hfan (yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ hw))).1,
       w.2, hw⟩
@@ -874,18 +874,18 @@ theorem yk8_ncard_vPrime_eq {V : Set V3} {E : Set (Set V3)}
 theorem yk8_four_le_ncard_vPrime {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 4 ≤ f.ncard) :
-    4 ≤ (vPrime_p2 V f).ncard := by
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 4 ≤ f.ncard) :
+    4 ≤ (vPrimeP2 V f).ncard := by
   rwa [yk8_ncard_vPrime_eq hfan hconf hV b hb f hf]
 
 private theorem yk8_setOfEdge_ePrime_two {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (hconf : conformingFan x V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) (hk : 2 < f.ncard)
-    (v : V3) (hv : v ∈ vPrime_p2 V f) :
-    ∃ p s : V3, p ≠ s ∧ p ∈ setOfEdge v (vPrime_p2 V f) (ePrime_p2 E f)
-      ∧ s ∈ setOfEdge v (vPrime_p2 V f) (ePrime_p2 E f)
-      ∧ ∀ u ∈ setOfEdge v (vPrime_p2 V f) (ePrime_p2 E f), u = p ∨ u = s := by
+    (hf : f = yk2FaceOrbit x V E hfan b) (hk : 2 < f.ncard)
+    (v : V3) (hv : v ∈ vPrimeP2 V f) :
+    ∃ p s : V3, p ≠ s ∧ p ∈ setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f)
+      ∧ s ∈ setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f)
+      ∧ ∀ u ∈ setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f), u = p ∨ u = s := by
   set H := hypermapOfFan x V E hfan
   obtain ⟨-, w, hw⟩ := hv
   have hsy := yk8_symm_snd hfan b hb f hf hw
@@ -913,20 +913,20 @@ private theorem yk8_setOfEdge_ePrime_two {x : V3} {V : Set V3} {E : Set (Set V3)
 theorem yk8_sigmaPrime_swap {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (hconf : conformingFan x V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN x (vPrime_p2 V f) (ePrime_p2 E f))
-    (v : V3) (hv : v ∈ vPrime_p2 V f) (u : V3)
-    (hu : u ∈ setOfEdge v (vPrime_p2 V f) (ePrime_p2 E f)) :
-    sigmaFan x (vPrime_p2 V f) (ePrime_p2 E f) v u ≠ u
-      ∧ sigmaFan x (vPrime_p2 V f) (ePrime_p2 E f) v
-          (sigmaFan x (vPrime_p2 V f) (ePrime_p2 E f) v u) = u := by
+    (hf : f = yk2FaceOrbit x V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN x (vPrimeP2 V f) (ePrimeP2 E f))
+    (v : V3) (hv : v ∈ vPrimeP2 V f) (u : V3)
+    (hu : u ∈ setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f)) :
+    sigmaFan x (vPrimeP2 V f) (ePrimeP2 E f) v u ≠ u
+      ∧ sigmaFan x (vPrimeP2 V f) (ePrimeP2 E f) v
+          (sigmaFan x (vPrimeP2 V f) (ePrimeP2 E f) v u) = u := by
   obtain ⟨p, s, hps, hpS, hsS, htwo⟩ :=
     yk8_setOfEdge_ePrime_two hfan hconf hV b hb f hf hk v hv
-  have hσp : sigmaFan x (vPrime_p2 V f) (ePrime_p2 E f) v p = s := by
+  have hσp : sigmaFan x (vPrimeP2 V f) (ePrimeP2 E f) v p = s := by
     obtain ⟨hσS, hσne, -⟩ := SIGMA_FAN (fun hc => hps (Set.mem_singleton_iff.mp (hc ▸ hsS)).symm)
       hfan' hpS
     exact (htwo _ hσS).resolve_left hσne
-  have hσs : sigmaFan x (vPrime_p2 V f) (ePrime_p2 E f) v s = p := by
+  have hσs : sigmaFan x (vPrimeP2 V f) (ePrimeP2 E f) v s = p := by
     obtain ⟨hσS, hσne, -⟩ := SIGMA_FAN (fun hc => hps.symm (Set.mem_singleton_iff.mp (hc ▸
       hpS)).symm) hfan' hsS
     exact (htwo _ hσS).resolve_right hσne
@@ -942,10 +942,10 @@ theorem yk8_swap_image_ncard {f : Set (V3 × V3)} :
 theorem yk8_Hdarts_card {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) (hconf : conformingFan x V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit x V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN x (vPrime_p2 V f) (ePrime_p2 E f)) :
+    (hf : f = yk2FaceOrbit x V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN x (vPrimeP2 V f) (ePrimeP2 E f)) :
     (@Hypermap.darts (V3 × V3) (fun a b' => instDecidableEqProd a b')
-      (hypermapOfFan x (vPrime_p2 V f) (ePrime_p2 E f) hfan')).card
+      (hypermapOfFan x (vPrimeP2 V f) (ePrimeP2 E f) hfan')).card
       = 2 * f.ncard := by
   have hfin : f.Finite := hf ▸ orbitMap_finite (hypermapOfFan x V E hfan).faceMap_permutes b
   have hdisj : Disjoint f ((fun d : V3 × V3 => (d.2, d.1)) '' f) :=
@@ -982,23 +982,23 @@ variable {V : Set V3} {E : Set (Set V3)} {x : V3}
 private noncomputable abbrev dEqProd : DecidableEq (V3 × V3) := fun a b => instDecidableEqProd a b
 
 private noncomputable abbrev rHyp {V : Set V3} {E : Set (Set V3)} {f : Set (V3 × V3)}
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) : Hypermap (V3 × V3) :=
-  hypermapOfFan 0 (vPrime_p2 V f) (ePrime_p2 E f) hfan'
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) : Hypermap (V3 × V3) :=
+  hypermapOfFan 0 (vPrimeP2 V f) (ePrimeP2 E f) hfan'
 
 private noncomputable abbrev rFace {V : Set V3} {E : Set (Set V3)} {f : Set (V3 × V3)}
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) : Equiv.Perm (V3 × V3) :=
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) : Equiv.Perm (V3 × V3) :=
   @Hypermap.faceMap (V3 × V3) dEqProd (rHyp hfan')
 
 private noncomputable abbrev rNode {V : Set V3} {E : Set (Set V3)} {f : Set (V3 × V3)}
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) : Equiv.Perm (V3 × V3) :=
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) : Equiv.Perm (V3 × V3) :=
   @Hypermap.nodeMap (V3 × V3) dEqProd (rHyp hfan')
 
 private noncomputable abbrev rEdge {V : Set V3} {E : Set (Set V3)} {f : Set (V3 × V3)}
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) : Equiv.Perm (V3 × V3) :=
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) : Equiv.Perm (V3 × V3) :=
   @Hypermap.edgeMap (V3 × V3) dEqProd (rHyp hfan')
 
 private noncomputable abbrev rDarts {V : Set V3} {E : Set (Set V3)} {f : Set (V3 × V3)}
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) : Finset (V3 × V3) :=
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) : Finset (V3 × V3) :=
   @Hypermap.darts (V3 × V3) dEqProd (rHyp hfan')
 
 private abbrev swapPair (z : V3 × V3) : V3 × V3 := (z.2, z.1)
@@ -1009,91 +1009,91 @@ Flyspeck references: `b.2 ∈ restricted neighbors`.
 -/
 theorem yk9_base_ctx (hfan : FAN 0 V E)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) :
-    b ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f)
+    (hf : f = yk2FaceOrbit 0 V E hfan b)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) :
+    b ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f)
       ∧ (b.1, b.2) ∈ f
-      ∧ b.1 ∈ vPrime_p2 V f
-      ∧ b.2 ∈ setOfEdge b.1 (vPrime_p2 V f) (ePrime_p2 E f) := by
+      ∧ b.1 ∈ vPrimeP2 V f
+      ∧ b.2 ∈ setOfEdge b.1 (vPrimeP2 V f) (ePrimeP2 E f) := by
   have hbf : (b.1, b.2) ∈ f := hf ▸ mem_orbitMap_self _ _
-  have hbb : b ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f) :=
+  have hbb : b ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f) :=
     ⟨b.1, b.2, rfl, hb, hbf⟩
   have hbV := yk2_dart_fst_snd_mem_V hfan hb
   exact ⟨hbb, hbf, ⟨hbV.1, ⟨b.2, hbf⟩⟩,
-    (properties_of_setOfEdge_fan 0 (vPrime_p2 V f) (ePrime_p2 E f) b.1 b.2 hfan').mp hbb⟩
+    (properties_of_setOfEdge_fan 0 (vPrimeP2 V f) (ePrimeP2 E f) b.1 b.2 hfan').mp hbb⟩
 
 private theorem yk8_mem_faceOrbit_iff (hfan : FAN 0 V E)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) (z : V3 × V3) :
-    z ∈ f ↔ z ∈ yk2_faceOrbit 0 (vPrime_p2 V f) (ePrime_p2 E f) hfan' b := by
+    (hf : f = yk2FaceOrbit 0 V E hfan b)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) (z : V3 × V3) :
+    z ∈ f ↔ z ∈ yk2FaceOrbit 0 (vPrimeP2 V f) (ePrimeP2 E f) hfan' b := by
   have hfe := (yk7_FF_eq_faceOrbit hfan b hb f hf).symm
   exact ⟨(congrArg (z ∈ ·) hfe).mp, (congrArg (z ∈ ·) hfe).mpr⟩
 
 private theorem yk8_invFun_eq_sigmaPrime (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
-    (v : V3) (hv : v ∈ vPrime_p2 V f) (u : V3)
-    (hu : u ∈ setOfEdge v (vPrime_p2 V f) (ePrime_p2 E f)) :
-    inverseSigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) v u
-      = sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) v u := by
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
+    (v : V3) (hv : v ∈ vPrimeP2 V f) (u : V3)
+    (hu : u ∈ setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f)) :
+    inverseSigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) v u
+      = sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) v u := by
   obtain ⟨_, hσσ⟩ := yk8_sigmaPrime_swap hfan hconf hV b hb f hf hk hfan' v hv u hu
   have hperm := permutes_sigma_fan hfan' hu
   have hmem := sigma_fan_in_setOfEdge hfan' hu
-  have hext : extensionSigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) v
-      (sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) v u) = u := by
+  have hext : extensionSigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) v
+      (sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) v u) = u := by
     rw [extensionSigmaFan]; simp only [hmem, ↓reduceIte, not_true_eq_false]; exact hσσ
   exact yk7_invFun_eq_of_apply hperm.1 hperm.2.1 hperm.2.2 hmem hu hext
 
-private theorem yk8_HfaceMap_val {f : Set (V3 × V3)} (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
-    {d : V3 × V3} (hd : d ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f)) :
-    rFace hfan' d = (d.2, inverseSigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) d.2 d.1) := by
+private theorem yk8_HfaceMap_val {f : Set (V3 × V3)} (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
+    {d : V3 × V3} (hd : d ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f)) :
+    rFace hfan' d = (d.2, inverseSigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) d.2 d.1) := by
   rw [yk2_apply_faceMap hfan' d]; simp only [hd, ↓reduceIte]; rfl
 
-private theorem yk8_HnodeMap_val {f : Set (V3 × V3)} (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
-    {d : V3 × V3} (hd : d ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f)) :
-    rNode hfan' d = (d.1, sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) d.1 d.2) := by
+private theorem yk8_HnodeMap_val {f : Set (V3 × V3)} (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
+    {d : V3 × V3} (hd : d ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f)) :
+    rNode hfan' d = (d.1, sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) d.1 d.2) := by
   rw [yk2_apply_nodeMap hfan' d]; simp only [hd, ↓reduceIte]; rfl
 
 private theorem yk8_face_setOfEdge_of_symm (hfan : FAN 0 V E)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
+    (hf : f = yk2FaceOrbit 0 V E hfan b)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
     {y : V3 × V3} (hy : y ∈ f) :
-    ((rFace hfan').symm y).1 ∈ setOfEdge y.1 (vPrime_p2 V f) (ePrime_p2 E f) ∧
+    ((rFace hfan').symm y).1 ∈ setOfEdge y.1 (vPrimeP2 V f) (ePrimeP2 E f) ∧
     ((rFace hfan').symm y).2 = y.1 ∧
-    ((rFace hfan').symm y) ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f) := by
+    ((rFace hfan').symm y) ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f) := by
   have hbb := (yk9_base_ctx hfan b hb f hf hfan').1
   have hfe := (yk7_FF_eq_faceOrbit hfan b hb f hf).symm
   have hsym := yk8_symm_snd hfan' b hbb f hfe hy
   have hsym_orb := (yk8_mem_faceOrbit_iff hfan b hb f hf hfan' _).mp hsym.1
   have hsym1 := yk2_faceOrbit_subset_dart1 hfan' b hbb hsym_orb
-  have h2 : ({((rFace hfan').symm y).1, ((rFace hfan').symm y).2} : Set V3) ∈ ePrime_p2 E f :=
+  have h2 : ({((rFace hfan').symm y).1, ((rFace hfan').symm y).2} : Set V3) ∈ ePrimeP2 E f :=
     hsym1
   rw [hsym.2, Set.pair_comm] at h2
-  exact ⟨(properties_of_setOfEdge_fan 0 (vPrime_p2 V f) (ePrime_p2 E f) y.1
+  exact ⟨(properties_of_setOfEdge_fan 0 (vPrimeP2 V f) (ePrimeP2 E f) y.1
     ((rFace hfan').symm y).1 hfan').mp h2, hsym.2, hsym1⟩
 
 private theorem yk8_nodePrime_image_swap (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) :
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) :
     rNode hfan' '' f = swapPair '' f := by
   have hbb := (yk9_base_ctx hfan b hb f hf hfan').1
   have hfe := (yk7_FF_eq_faceOrbit hfan b hb f hf).symm
   have hiff := yk8_mem_faceOrbit_iff hfan b hb f hf hfan'
-  have hsub1 : ∀ d ∈ f, d ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f) := fun d hd =>
+  have hsub1 : ∀ d ∈ f, d ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f) := fun d hd =>
     yk2_faceOrbit_subset_dart1 hfan' b hbb ((hiff d).mp hd)
   have hfclosure : ∀ d ∈ f, rFace hfan' d ∈ f := fun d hd =>
     (hiff _).mpr (yk2_faceOrbit_closure hfan' ((hiff d).mp hd))
   refine Set.Subset.antisymm (Set.image_subset_iff.2 fun d hd => ?_)
     (Set.image_subset_iff.2 fun y hy => ?_)
   · have hd1 := hsub1 d hd
-    have hvN := (properties_of_setOfEdge_fan 0 (vPrime_p2 V f) (ePrime_p2 E f) d.1 d.2 hfan').mp hd1
-    have hvV : d.1 ∈ vPrime_p2 V f :=
+    have hvN := (properties_of_setOfEdge_fan 0 (vPrimeP2 V f) (ePrimeP2 E f) d.1 d.2 hfan').mp hd1
+    have hvV : d.1 ∈ vPrimeP2 V f :=
       ⟨(yk2_dart_fst_snd_mem_V hfan (yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ hd))).1,
         ⟨d.2, hf ▸ hd⟩⟩
     have hsym := yk8_symm_snd hfan' b hbb f hfe hd
@@ -1102,7 +1102,7 @@ private theorem yk8_nodePrime_image_swap (hfan : FAN 0 V E)
     rw [yk8_HfaceMap_val hfan' hsym1, hsy2] at hfaceEq
     have hvalZ := yk8_invFun_eq_sigmaPrime hfan hconf hV b hb f hf hk hfan' d.1 hvV
       ((rFace hfan').symm d).1 hzN
-    have hprod2 : sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) d.1 ((rFace hfan').symm d).1 = d.2 :=
+    have hprod2 : sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) d.1 ((rFace hfan').symm d).1 = d.2 :=
       hvalZ ▸ congrArg Prod.snd hfaceEq
     have hswapd2 := (yk8_sigmaPrime_swap hfan hconf hV b hb f hf hk hfan' d.1 hvV d.2 hvN).2
     have hN1 := sigma_fan_in_setOfEdge hfan' hvN
@@ -1110,14 +1110,14 @@ private theorem yk8_nodePrime_image_swap (hfan : FAN 0 V E)
     refine ⟨(rFace hfan').symm d, hsym.1, ?_⟩
     rw [swapPair, hsy2, ← hkey, yk8_HnodeMap_val hfan' hd1]
   · have hy1 := hsub1 y hy
-    have hyV : y.2 ∈ vPrime_p2 V f := hf ▸ yk2_face_snd_mem_vPrime hfan b hb (hf ▸ hy)
-    have hyN : y.1 ∈ setOfEdge y.2 (vPrime_p2 V f) (ePrime_p2 E f) :=
-      (properties_of_setOfEdge_fan 0 (vPrime_p2 V f) (ePrime_p2 E f) y.2 y.1 hfan').mp
+    have hyV : y.2 ∈ vPrimeP2 V f := hf ▸ yk2_face_snd_mem_vPrime hfan b hb (hf ▸ hy)
+    have hyN : y.1 ∈ setOfEdge y.2 (vPrimeP2 V f) (ePrimeP2 E f) :=
+      (properties_of_setOfEdge_fan 0 (vPrimeP2 V f) (ePrimeP2 E f) y.2 y.1 hfan').mp
         (Set.pair_comm y.2 y.1 ▸ hy1)
     have hinv := yk8_invFun_eq_sigmaPrime hfan hconf hV b hb f hf hk hfan' y.2 hyV y.1 hyN
     have hσσ := (yk8_sigmaPrime_swap hfan hconf hV b hb f hf hk hfan' y.2 hyV y.1 hyN).2
     have hcl := hfclosure y hy
-    have h2 : rFace hfan' y = (y.2, sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) y.2 y.1) := by
+    have h2 : rFace hfan' y = (y.2, sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) y.2 y.1) := by
       rw [yk8_HfaceMap_val hfan' hy1, hinv]
     refine ⟨rFace hfan' y, hcl, ?_⟩
     rw [yk8_HnodeMap_val hfan' (hsub1 _ hcl), h2, hσσ]
@@ -1127,15 +1127,15 @@ private theorem yk8_nodePrime_image_swap (hfan : FAN 0 V E)
 private theorem yk8_symm_fst_eq (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
     {y : V3 × V3} (hy : y ∈ f) :
-    ((rFace hfan').symm y).1 = sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) y.1 y.2 := by
+    ((rFace hfan').symm y).1 = sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) y.1 y.2 := by
   have hbb := (yk9_base_ctx hfan b hb f hf hfan').1
   have hy1 := yk2_faceOrbit_subset_dart1 hfan' b hbb
     ((yk8_mem_faceOrbit_iff hfan b hb f hf hfan' y).mp hy)
-  have hyN1 := (properties_of_setOfEdge_fan 0 (vPrime_p2 V f) (ePrime_p2 E f) y.1 y.2 hfan').mp hy1
-  have hvY : y.1 ∈ vPrime_p2 V f :=
+  have hyN1 := (properties_of_setOfEdge_fan 0 (vPrimeP2 V f) (ePrimeP2 E f) y.1 y.2 hfan').mp hy1
+  have hvY : y.1 ∈ vPrimeP2 V f :=
     ⟨(yk2_dart_fst_snd_mem_V hfan (yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ hy))).1,
       ⟨y.2, hf ▸ hy⟩⟩
   obtain ⟨hzN, hsy2, hsym1⟩ := yk8_face_setOfEdge_of_symm hfan b hb f hf hfan' hy
@@ -1150,16 +1150,16 @@ private theorem yk8_symm_fst_eq (hfan : FAN 0 V E)
 private theorem yk8_comm_swap (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
     {y : V3 × V3} (hy : y ∈ f) :
     rFace hfan' (swapPair y) = swapPair ((rFace hfan').symm y) := by
-  have hy1 : y ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f) := by
+  have hy1 : y ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f) := by
     have h1 := yk2_face_dart_mem_ePrime hfan b hb (hf ▸ hy)
     rwa [← hf] at h1
-  have hswapd : swapPair y ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f) :=
+  have hswapd : swapPair y ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f) :=
     yk2_mem_dart1_pair_comm hy1
-  have hyN1 := (properties_of_setOfEdge_fan 0 (vPrime_p2 V f) (ePrime_p2 E f) y.1 y.2 hfan').mp hy1
+  have hyN1 := (properties_of_setOfEdge_fan 0 (vPrimeP2 V f) (ePrimeP2 E f) y.1 y.2 hfan').mp hy1
   have hval := yk8_invFun_eq_sigmaPrime hfan hconf hV b hb f hf hk hfan' y.1
     (hf ▸ yk2_face_fst_mem_vPrime hfan b hb (hf ▸ hy)) y.2 hyN1
   have hsfst := yk8_symm_fst_eq hfan hconf hV b hb f hf hk hfan' hy
@@ -1171,12 +1171,12 @@ private theorem yk8_comm_swap (hfan : FAN 0 V E)
 
 private theorem yk9_dart1_ctx (hfan : FAN 0 V E)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
-    {d : V3 × V3} (hd : d ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f)) :
-    d.1 ∈ vPrime_p2 V f ∧ d.2 ∈ setOfEdge d.1 (vPrime_p2 V f) (ePrime_p2 E f) := by
+    (hf : f = yk2FaceOrbit 0 V E hfan b)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
+    {d : V3 × V3} (hd : d ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f)) :
+    d.1 ∈ vPrimeP2 V f ∧ d.2 ∈ setOfEdge d.1 (vPrimeP2 V f) (ePrimeP2 E f) := by
   have hU := yk2_dart1_ePrime_eq_union_swap hfan b hb f hf
-  refine ⟨?_, (properties_of_setOfEdge_fan 0 (vPrime_p2 V f) (ePrime_p2 E f) d.1 d.2 hfan').mp hd⟩
+  refine ⟨?_, (properties_of_setOfEdge_fan 0 (vPrimeP2 V f) (ePrimeP2 E f) d.1 d.2 hfan').mp hd⟩
   have hd2 : d ∈ f ∪ swapPair '' f := hU ▸ hd
   rcases hd2 with _ | ⟨y, hy, rfl⟩
   · exact (yk2_dart_fst_snd_mem_V hfan' hd).1
@@ -1185,8 +1185,8 @@ private theorem yk9_dart1_ctx (hfan : FAN 0 V E)
 private theorem yk9_edge_hasOrders (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) :
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) :
     HasOrders (rEdge hfan') 2 := by
   obtain ⟨hbb, hbf, -, -⟩ := yk9_base_ctx hfan b hb f hf hfan'
   refine ⟨fun i h0i hik hcon => ?_, by rw [pow_two]; exact yk2_edgeMap_involutive hfan'⟩
@@ -1200,37 +1200,37 @@ private theorem yk9_edge_hasOrders (hfan : FAN 0 V E)
 private theorem yk9_node_sq_apply (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
-    {d : V3 × V3} (hd : d ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f)) :
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
+    {d : V3 × V3} (hd : d ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f)) :
     rNode hfan' (rNode hfan' d) = d := by
   have hN' := @Hypermap.nodeMap_permutes (V3 × V3) dEqProd (rHyp hfan')
   have hdarts : d ∈ rDarts hfan' := (yk2_mem_darts_iff hfan' d).mpr hd
-  have hdn : rNode hfan' d ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f) :=
+  have hdn : rNode hfan' d ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f) :=
     (yk2_mem_darts_iff hfan' _).mp (PermutesOn.apply_mem hN' hdarts)
   obtain ⟨hvN, hdN⟩ := yk9_dart1_ctx hfan b hb f hf hfan' hd
   obtain ⟨-, hσσ⟩ := yk8_sigmaPrime_swap hfan hconf hV b hb f hf hk hfan' d.1 hvN d.2 hdN
   rw [yk8_HnodeMap_val hfan' hdn, yk8_HnodeMap_val hfan' hd]
-  change (d.1, sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) d.1
-    (sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) d.1 d.2)) = d
+  change (d.1, sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) d.1
+    (sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) d.1 d.2)) = d
   rw [hσσ]
 
 private theorem yk9_node_hasOrders (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) :
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) :
     HasOrders (rNode hfan') 2 := by
   obtain ⟨hbb, -, hb1v, hb2N⟩ := yk9_base_ctx hfan b hb f hf hfan'
   refine ⟨fun i h0i hik hcon => ?_, Equiv.Perm.ext fun d => ?_⟩
   · have hi : i = 1 := by omega
     rw [hi, pow_one] at hcon
-    have h1 : b = (b.1, sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) b.1 b.2) := by
+    have h1 : b = (b.1, sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) b.1 b.2) := by
       rw [← yk8_HnodeMap_val hfan' hbb, hcon, Equiv.Perm.one_apply]
     exact (yk8_sigmaPrime_swap hfan hconf hV b hb f hf hk hfan' b.1 hb1v b.2 hb2N).1
       (congrArg Prod.snd h1.symm)
   · change rNode hfan' (rNode hfan' d) = d
-    by_cases hd : d ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f)
+    by_cases hd : d ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f)
     · exact yk9_node_sq_apply hfan hconf hV b hb f hf hk hfan' hd
     · rw [yk2_apply_nodeMap hfan' d]; simp only [hd, ↓reduceIte]
       rw [yk2_apply_nodeMap hfan' d]; simp only [hd, ↓reduceIte]
@@ -1253,8 +1253,8 @@ private theorem yk9_iterate_swap_abstract {α : Type*}
 private theorem yk9_face_swap_iterate (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
     {y : V3 × V3} (hy : y ∈ f) (j : ℕ) :
     swapPair (((rFace hfan') ^ j) y) = ((rFace hfan').symm ^ j) (swapPair y) := by
   have hiff := yk8_mem_faceOrbit_iff hfan b hb f hf hfan'
@@ -1270,8 +1270,8 @@ private theorem yk9_face_swap_iterate (hfan : FAN 0 V E)
 private theorem yk9_orbit_swap_image (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
     {y : V3 × V3} (hy : y ∈ f) :
     orbitMap (rFace hfan') (swapPair y) = swapPair '' f := by
   have hfe := (yk7_FF_eq_faceOrbit hfan b hb f hf).symm
@@ -1296,8 +1296,8 @@ private theorem yk9_orbit_swap_image (hfan : FAN 0 V E)
 private theorem yk9_face_hasOrders (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) :
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) :
     HasOrders (rFace hfan') f.ncard := by
   have horbb : orbitMap (rFace hfan') b = f := yk7_FF_eq_faceOrbit hfan b hb f hf
   have hP := @Hypermap.faceMap_permutes (V3 × V3) dEqProd (rHyp hfan')
@@ -1305,7 +1305,7 @@ private theorem yk9_face_hasOrders (hfan : FAN 0 V E)
   · exact orbitMap_pow_inj hP (x := b) (a := 0) (b := i) h0i
       (by change i < (orbitMap (rFace hfan') b).ncard; rw [horbb]; exact hik) (by rw [hcon]; simp)
   · change ((rFace hfan' ^ f.ncard) d) = d
-    by_cases hd : d ∈ dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f)
+    by_cases hd : d ∈ dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f)
     · have hdU : d ∈ f ∪ swapPair '' f :=
         (yk2_dart1_ePrime_eq_union_swap hfan b hb f hf) ▸ hd
       rcases hdU with hdm | ⟨y, hy, rfl⟩
@@ -1326,8 +1326,8 @@ private theorem yk9_face_hasOrders (hfan : FAN 0 V E)
 private theorem yk9_nodePrime_image_swapImage (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) :
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) :
     rNode hfan' '' (swapPair '' f) = f := by
   have hbb := (yk9_base_ctx hfan b hb f hf hfan').1
   have hiff := yk8_mem_faceOrbit_iff hfan b hb f hf hfan'
@@ -1347,15 +1347,15 @@ private theorem yk9_nodePrime_image_swapImage (hfan : FAN 0 V E)
 private theorem yk9_dih2k_union (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
     (d : V3 × V3) (hd : d ∈ rDarts hfan') :
     orbitMap (rFace hfan') d ∪ (rNode hfan' '' orbitMap (rFace hfan') d) = (↑(rDarts hfan') : Set
       (V3 × V3)) := by
   have hP := @Hypermap.faceMap_permutes (V3 × V3) dEqProd (rHyp hfan')
   have horbb : orbitMap (rFace hfan') b = f := yk7_FF_eq_faceOrbit hfan b hb f hf
   have hU := yk2_dart1_ePrime_eq_union_swap hfan b hb f hf
-  have hdarts : (↑(rDarts hfan') : Set (V3 × V3)) = dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f) :=
+  have hdarts : (↑(rDarts hfan') : Set (V3 × V3)) = dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f) :=
     yk2_darts_coe hfan'
   have hd1 := (yk2_mem_darts_iff hfan' d).mp hd
   by_cases hdm : d ∈ f
@@ -1374,10 +1374,10 @@ Capstone: checkpoint 3 Dih2k (HOL `DIH_K_HYP_E_PRIME`).
 theorem yk9_Dih2k (hfan : FAN 0 V E)
     (hconf : conformingFan 0 V E hfan) (hV : V.Finite)
     (b : V3 × V3) (hb : b ∈ dart1OfFan V E) (f : Set (V3 × V3))
-    (hf : f = yk2_faceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f)) :
+    (hf : f = yk2FaceOrbit 0 V E hfan b) (hk : 2 < f.ncard)
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f)) :
     @Dih2k (V3 × V3) (fun a b => instDecidableEqProd a b)
-      (hypermapOfFan 0 (vPrime_p2 V f) (ePrime_p2 E f) hfan') f.ncard :=
+      (hypermapOfFan 0 (vPrimeP2 V f) (ePrimeP2 E f) hfan') f.ncard :=
   ⟨yk8_Hdarts_card hfan hconf hV b hb f hf hk hfan',
    fun d hd => yk9_dih2k_union hfan hconf hV b hb f hf hk hfan' d hd,
    yk9_face_hasOrders hfan hconf hV b hb f hf hk hfan',

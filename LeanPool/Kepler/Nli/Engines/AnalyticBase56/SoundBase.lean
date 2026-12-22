@@ -82,34 +82,34 @@ theorem evalDihMobiusFromDen_encl {b : CBox6}
     simp only [hm] at hres
     obtain ⟨iD, hiD, hres⟩ := opt_some hres
     injection hres with hR; subst hR
-    obtain ⟨_, hiDA⟩ := aInvPos_encl hden0 hiD
-    have hmul := aMulWith_encl (aNeg_encl hdx) hiDA
+    obtain ⟨_, hiDA⟩ := aInvPosEncl hden0 hiD
+    have hmul := aMulWith_encl (aNegEncl hdx) hiDA
       (VA := siNegK (aCalcVBPB box dxOpp).1) (PA := fgNeg (aCalcVBPB box dxOpp).2)
       (VB := (aCalcVBPB box iD).1) (PB := (aCalcVBPB box iD).2)
-      (fun x hx => siMem_negK (aCalcVBPB_mem hdx hx).1)
+      (fun x hx => siMemNegK (aCalcVBPBMem hdx hx).1)
       (fun i x hx => by
         have hp : partial1 i (fun y => -d4F y) x = -partial1 i d4F x := by
           unfold partial1; change (fderiv ℝ (-d4F) x) _ = _; rw [fderiv_neg]; rfl
         have hfg : fgGet (fgNeg (aCalcVBPB box dxOpp).2) i = siNegK (fgGet (aCalcVBPB box dxOpp).2
           i) := by
           fin_cases i <;> rfl
-        rw [hfg, hp]; exact siMem_negK ((aCalcVBPB_mem hdx hx).2 i))
-      (fun x hx => (aCalcVBPB_mem hiDA hx).1)
-      (fun i x hx => (aCalcVBPB_mem hiDA hx).2 i)
-    refine aEncl_of_ev (aEncl_const_add (aAtan_encl hmul) hpi2) fun x hx => ?_
+        rw [hfg, hp]; exact siMemNegK ((aCalcVBPBMem hdx hx).2 i))
+      (fun x hx => (aCalcVBPBMem hiDA hx).1)
+      (fun i x hx => (aCalcVBPBMem hiDA hx).2 i)
+    refine aEncl_of_ev (aEnclConstAdd (aAtanEncl hmul) hpi2) fun x hx => ?_
     filter_upwards [hopen_eq x hx] with y ⟨_, heq⟩
     exact heq.symm
   | 1 =>
     simp only [hm] at hres
     obtain ⟨iD, hiD, hres⟩ := opt_some hres
     injection hres with hR; subst hR
-    have hnum := aSub_encl hden0 hdx
-    have hden := aAdd_encl hden0 hdx
-    obtain ⟨hden_pos, hiDA⟩ := aInvPos_encl hden hiD
+    have hnum := aSubEncl hden0 hdx
+    have hden := aAddEncl hden0 hdx
+    obtain ⟨hden_pos, hiDA⟩ := aInvPosEncl hden hiD
     have hmul := aMulWith_encl hnum hiDA
-      (fun x hx => (aCalcVBPB_mem hnum hx).1) (fun i x hx => (aCalcVBPB_mem hnum hx).2 i)
-      (fun x hx => (aCalcVBPB_mem hiDA hx).1) (fun i x hx => (aCalcVBPB_mem hiDA hx).2 i)
-    refine aEncl_of_ev (aEncl_const_add (aAtan_encl hmul) hpi4) fun x hx => ?_
+      (fun x hx => (aCalcVBPBMem hnum hx).1) (fun i x hx => (aCalcVBPBMem hnum hx).2 i)
+      (fun x hx => (aCalcVBPBMem hiDA hx).1) (fun i x hx => (aCalcVBPBMem hiDA hx).2 i)
+    refine aEncl_of_ev (aEnclConstAdd (aAtanEncl hmul) hpi4) fun x hx => ?_
     have ho := (hopen_eq x hx).and ((hden.diff2 x hx).continuousAt.eventually (isOpen_Ioi.mem_nhds
       (hden_pos x hx)))
     filter_upwards [ho] with y ⟨⟨hd0, heq⟩, hyden⟩
@@ -125,13 +125,13 @@ theorem evalDihMobiusFromDen_encl {b : CBox6}
     simp only [hm] at hres
     obtain ⟨iD, hiD, hres⟩ := opt_some hres
     injection hres with hR; subst hR
-    have hnum := aSub_encl (aNeg_encl hdx) hden0
-    have hden := aSub_encl hden0 hdx
-    obtain ⟨hden_pos, hiDA⟩ := aInvPos_encl hden hiD
+    have hnum := aSubEncl (aNegEncl hdx) hden0
+    have hden := aSubEncl hden0 hdx
+    obtain ⟨hden_pos, hiDA⟩ := aInvPosEncl hden hiD
     have hmul := aMulWith_encl hnum hiDA
-      (fun x hx => (aCalcVBPB_mem hnum hx).1) (fun i x hx => (aCalcVBPB_mem hnum hx).2 i)
-      (fun x hx => (aCalcVBPB_mem hiDA hx).1) (fun i x hx => (aCalcVBPB_mem hiDA hx).2 i)
-    refine aEncl_of_ev (aEncl_const_add (aAtan_encl hmul) (siMem_addK hpi2 hpi4)) fun x hx => ?_
+      (fun x hx => (aCalcVBPBMem hnum hx).1) (fun i x hx => (aCalcVBPBMem hnum hx).2 i)
+      (fun x hx => (aCalcVBPBMem hiDA hx).1) (fun i x hx => (aCalcVBPBMem hiDA hx).2 i)
+    refine aEncl_of_ev (aEnclConstAdd (aAtanEncl hmul) (siMemAddK hpi2 hpi4)) fun x hx => ?_
     have ho := (hopen_eq x hx).and ((hden.diff2 x hx).continuousAt.eventually (isOpen_Ioi.mem_nhds
       (hden_pos x hx)))
     filter_upwards [ho] with y ⟨⟨hd0, heq⟩, hyden⟩

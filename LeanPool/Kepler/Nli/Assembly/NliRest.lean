@@ -227,7 +227,7 @@ verified proofs under True Standard Three. -/
 
 
 
-theorem nliRest6096597438b : bank_6096597438b :=
+theorem nliRest6096597438b : bank6096597438b :=
   Kepler.Nli.Tier1Diet.IntervalClose.bank_6096597438b_proved
 
 /--
@@ -236,7 +236,7 @@ rest 2/62: HOL ineq entry `6096597438 a` (ineq.hl:1650, 1 variable box
 Benbo closed: pure constant algorithm after `lfun 1 = 1` (`div_self`)
 (0.591 − 0.0331·64 + 0.506 + 1 = −0.0214 < 0).
 -/
-theorem nliRest6096597438a : bank_6096597438a := by
+theorem nliRest6096597438a : bank6096597438a := by
   intro _h _hl _hh
   have hne : (h0 - 1 : ℝ) ≠ 0 := by norm_num [h0]
   have hlf : lfun 1 = 1 := by
@@ -246,11 +246,11 @@ theorem nliRest6096597438a : bank_6096597438a := by
   norm_num
 
 /-- The `1965189142a` inequality from Flyspeck BIEFJHU. -/
-theorem nliRest1965189142a : bank_1965189142a :=
+theorem nliRest1965189142a : bank1965189142a :=
   Kepler.Nli.Tier1Diet.IntervalClose.bank_1965189142a_proved
 
 /-- Transfer of the Flyspeck BIEFJHU inequality to its squared-coordinate entry. -/
-theorem nliRest1965189142x34 : bank_1965189142x34 := by
+theorem nliRest1965189142x34 : bank1965189142x34 := by
   intro x1 x2 x3 x4 x5 x6 h1l _h1h _h2l _h2h _h3l _h3h _h4l _h4h _h5l _h5h _h6l _h6h
   have hlf : lfunY1 x1 x2 x3 x4 x5 x6 ≤ 1 := by
     unfold lfunY1 lfun h0
@@ -313,7 +313,7 @@ private theorem w2bEtaBox_gt {A a b c : ℝ} (hA6 : (6 : ℝ) < A) (hA8 : A ≤ 
   linarith only [s1, s2, s3, hcorner]
 
 /-- The JSPEVYT circumradius bound, obtained by comparison with a corner of the box. -/
-theorem nliRestJSPEVYT : bank_JSPEVYT := by
+theorem nliRestJSPEVYT : bankJSPEVYT := by
   intro y1 y2 y3 y4 y5 y6 _ _ _ _ _ _ h4l h4h h5l h5h h6l h6h
   obtain ⟨_h12, h13, _⟩ := mi_hminus_prop
   have hmn : (0 : ℝ) ≤ hminus := by linarith only [_h12]
@@ -341,7 +341,7 @@ theorem nliRestJSPEVYT : bank_JSPEVYT := by
     div_nonneg (mul_nonneg (mul_nonneg (mul_self_nonneg y4) (mul_self_nonneg y5)) (mul_self_nonneg
       y6))
       (w2bupsPos _ _ _ (hA6.le.trans b4) b4u (hA6.le.trans b5) b5u b6 b6u).le
-  have heq : eta_y y4 y5 y6 ^ 2 = (y4 * y4) * (y5 * y5) * (y6 * y6) / upsX (y4 * y4) (y5 * y5) (y6 *
+  have heq : etaAtEdgeLengths y4 y5 y6 ^ 2 = (y4 * y4) * (y5 * y5) * (y6 * y6) / upsX (y4 * y4) (y5 * y5) (y6 *
     y6) := by
     change Real.sqrt _ ^ 2 = _
     exact Real.sq_sqrt hpos
@@ -355,7 +355,7 @@ Flyspeck references: `proj_bank_IXPOTPA`, `IXPOTPA_MERGED`.
 Asset status: deferred-compute (certificate is not in the library).
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestIXPOTPA : bank_IXPOTPA :=
+theorem nliRestIXPOTPA : bankIXPOTPA :=
   Kepler.Nli.Backport3.IxpotpaFlat56Close.nliRestIXPOTPA
 
 /--
@@ -365,7 +365,7 @@ Flyspeck references: `proj_bank_TXQTPVC`, `TXQTPVC_MERGED`.
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestTXQTPVC : bank_TXQTPVC :=
+theorem nliRestTXQTPVC : bankTXQTPVC :=
   Kepler.Nli.RestCompact.CloseW2.nliRestTXQTPVC
 
 /--
@@ -374,7 +374,7 @@ Rest 11/62: Hol ineq entry `PEMKWKU` (ineq.hl:1169, box)
 `bank_PEMKWU` / `proj_bank_PEMKWU`. Asset status: paid-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestPEMKWU : bank_PEMKWU :=
+theorem nliRestPEMKWU : bankPEMKWU :=
   Kepler.Nli.RestCompact.CloseW2.nliRestPEMKWU
 
 /--
@@ -384,7 +384,7 @@ Rest 12/62: Hol ineq entry `TEWNSCJ` (ineq.hl:1146, box)
 `p25_gamma23Full8X_yOfX_eq` in position. Asset status: paid-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestTEWNSCJ : bank_TEWNSCJ :=
+theorem nliRestTEWNSCJ : bankTEWNSCJ :=
   Kepler.Nli.RestCompact.CloseW2.nliRestTEWNSCJ
 
 /--
@@ -394,7 +394,7 @@ Rest 13/62: Hol ineq entry `QITNPEA 5400790175 b` (ineq.hl:1121, box)
 Asset status: delivered-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestQITNPEA5400790175b : bank_QITNPEA5400790175b :=
+theorem nliRestQITNPEA5400790175b : bankQITNPEA5400790175b :=
   Kepler.Nli.Masters.RM2_RestHQB0.nliRestQITNPEA5400790175b_proved
 
 /--
@@ -403,7 +403,7 @@ box with rest 13; PA21 `bank_QITNPEA5400790175a`/
 `proj_bank_QITNPEA5400790175a`). Asset status: spent-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestQITNPEA5400790175a : bank_QITNPEA5400790175a :=
+theorem nliRestQITNPEA5400790175a : bankQITNPEA5400790175a :=
   Kepler.Nli.RestCompact.CloseW3.nliRestQITNPEA5400790175a
 
 /--
@@ -412,7 +412,7 @@ Rest 15/62: Hol ineq entry `QITNPEA 3848804089` (ineq.hl:1059, box)
 `proj_bank_QITNPEA3848804089`). Asset status: spent-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestQITNPEA3848804089 : bank_QITNPEA3848804089 :=
+theorem nliRestQITNPEA3848804089 : bankQITNPEA3848804089 :=
   Kepler.Nli.Masters.RM1_RestQ6.nliRestQITNPEA3848804089_proved
 
 /--
@@ -421,7 +421,7 @@ rest 15;PA21 `bank_QITNPEA6206775865` / `proj_bank_QITNPEA6206775865`).
 Asset status: delivered-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestQITNPEA6206775865 : bank_QITNPEA6206775865 :=
+theorem nliRestQITNPEA6206775865 : bankQITNPEA6206775865 :=
   Kepler.Nli.Masters.RM1_RestQ6.nliRestQITNPEA6206775865_proved
 
 /--
@@ -430,7 +430,7 @@ Rest 18/62: Hol ineq entry `QITNPEA 5653753305` (ineq.hl:1004, box)
 `proj_bank_QITNPEA5653753305`). Asset status: spent-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestQITNPEA5653753305 : bank_QITNPEA5653753305 :=
+theorem nliRestQITNPEA5653753305 : bankQITNPEA5653753305 :=
   Kepler.Nli.Masters.RM1_RestQ6.nliRestQITNPEA5653753305_proved
 
 /--
@@ -440,7 +440,7 @@ Rest 19/62: Hol ineq entry `BIXPCGW 9455898160` (ineq.hl:985, box)
 Asset status: delivered-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestBIXPCGW9455898160 : bank_BIXPCGW9455898160 :=
+theorem nliRestBIXPCGW9455898160 : bankBIXPCGW9455898160 :=
   Kepler.Nli.Masters.RM1_RestQ6.nliRestBIXPCGW9455898160_proved
 
 /--
@@ -452,7 +452,7 @@ Certificate (nli A1 Drive, 2026-10-22): Certificate in library G4
 `CFWGKMBZ_pos`) Paste via `evalReal` (Certificate expression = `yOfX deltaX`, all multiple)
 Flyspeck references: `mi_hminus_prop`.
 -/
-theorem nliRestFWGKMBZ : bank_FWGKMBZ :=
+theorem nliRestFWGKMBZ : bankFWGKMBZ :=
   Kepler.Nli.Tier1Diet.IntervalClose.bank_FWGKMBZ_proved
 
 /--
@@ -460,7 +460,7 @@ rest 21/62:HOL ineq entry `FHBVYXZ b`(ineq.hl:942;PA21
 `bank_FHBVYXZb` / `proj_bank_FHBVYXZb`. Asset status: paid-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestFHBVYXZb : bank_FHBVYXZb :=
+theorem nliRestFHBVYXZb : bankFHBVYXZb :=
   Kepler.Nli.RestCompact.CloseW0.nliRestFHBVYXZb
 
 /--
@@ -469,7 +469,7 @@ rest 23/62:HOL ineq entry `FHBVYXZv2 a`(ineq.hl:888;PA21
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestFHBVYXZv2a : bank_FHBVYXZv2a :=
+theorem nliRestFHBVYXZv2a : bankFHBVYXZv2a :=
   Kepler.Nli.RestCompact.CloseW3.nliRestFHBVYXZv2a
 
 /--
@@ -481,7 +481,7 @@ No change + `0.0057 > 0`, Standard 300 `sorryAx`) direct by rest 23
 `nliPackNonlinearRest` remains 22 #23; to be `nliRestFHBVYXZv2a`
 After the closure of the `fhb-hybrid-pilot-w1`, both are simultaneously standard three.
 -/
-theorem nliRestFHBVYXZa : bank_FHBVYXZa := by
+theorem nliRestFHBVYXZa : bankFHBVYXZa := by
   intro y1 y2 y3 y4 y5 y6 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
   have hv := nliRestFHBVYXZv2a y1 y3 y2 y4 y6 y5 h1 h1' h3 h3' h2 h2' h4 h4' h6 h6' h5 h5'
   have hinv := Kepler.Nli.Engines.RestCompact.v4_perm_invariants
@@ -503,7 +503,7 @@ Rest 24/62: Hol ineq entry `QITNPEA 2134082733` (ineq.hl:864, box)
 Asset status: delivered-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestQITNPEA2134082733 : bank_QITNPEA2134082733 :=
+theorem nliRestQITNPEA2134082733 : bankQITNPEA2134082733 :=
   Kepler.Nli.RestCompact.CloseW0.nliRestQITNPEA2134082733
 
 /--
@@ -530,7 +530,7 @@ Rest 27/62: HOL idv `QITNPEA1 2 0 9063653052 A` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestQITNPEA1_2_0 : bank_QITNPEA1_2_0 :=
+theorem nliRestQITNPEA1_2_0 : bankQITNPEA1At2At0 :=
   Kepler.Nli.Masters.RM3b_MQ1Sub.nliRestQITNPEA1_2_0_proved
 
 /--
@@ -548,8 +548,8 @@ rest 29/62: Hol idv `QITNPEA1 1 1 9063653052 A` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 :=
-  Kepler.Nli.RestCompact.CloseW0.nliRestQITNPEA1_1_1
+theorem nliRestQITNPEA1At1At1 : bank_QITNPEA1_1_1 :=
+  Kepler.Nli.RestCompact.CloseW0.nliRestQITNPEA1At1At1
 
 /--
 Rest 30/62: HOL idv `QITNPEA1 1 0 9063653052 A` (same cycle; PA21)
@@ -557,7 +557,7 @@ Rest 30/62: HOL idv `QITNPEA1 1 0 9063653052 A` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestQITNPEA1_1_0 : bank_QITNPEA1_1_0 :=
+theorem nliRestQITNPEA1_1_0 : bankQITNPEA1At1At0 :=
   Kepler.Nli.Masters.RM3b_MQ1Sub.nliRestQITNPEA1_1_0_proved
 
 /--
@@ -567,7 +567,7 @@ Rest 31/62: Hol ineq entry `QITNPEA 9939613598` (ineq.hl:798, box)
 Asset status: delivered-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestQITNPEA9939613598 : bank_QITNPEA9939613598 :=
+theorem nliRestQITNPEA9939613598 : bankQITNPEA9939613598 :=
   Kepler.Nli.RestCompact.CloseW0.nliRestQITNPEA9939613598
 
 /--
@@ -576,7 +576,7 @@ rest 31;PA21 `bank_BIXPCGW7274157868a` /
 `proj_bank_BIXPCGW7274157868a`). Asset status: spent-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a :=
+theorem nliRestBIXPCGW7274157868a : bankBIXPCGW7274157868a :=
   Kepler.Nli.RestCompact.CloseW0.nliRestBIXPCGW7274157868a
 
 /--
@@ -585,7 +585,7 @@ Same as rest 33; PA21 `bank_BIXPCGW1738910218a2`/
 `proj_bank_BIXPCGW1738910218a2`). Asset status: spent-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestBIXPCGW1738910218a2 : bank_BIXPCGW1738910218a2 :=
+theorem nliRestBIXPCGW1738910218a2 : bankBIXPCGW1738910218a2 :=
   Kepler.Nli.Backport3.Backport3PolyClose.nliRestBIXPCGW1738910218a2
 
 /--
@@ -594,7 +594,7 @@ Rest 35/62: Hol ineq entry `BIXPCGW 7080972881 a2` (ineq.hl:721, box)
 `proj_bank_BIXPCGW7080972881a2`). Asset status: spent-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestBIXPCGW7080972881a2 : bank_BIXPCGW7080972881a2 :=
+theorem nliRestBIXPCGW7080972881a2 : bankBIXPCGW7080972881a2 :=
   Kepler.Nli.Backport3.Backport3PolyClose.nliRestBIXPCGW7080972881a2
 
 /--
@@ -603,7 +603,7 @@ Flyspeck references: `BIXPCGW 6652007036 a2`, ineq.hl:701.
 `proj_bank_BIXPCGW6652007036a2`). Asset status: spent-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestBIXPCGW6652007036a2 : bank_BIXPCGW6652007036a2 :=
+theorem nliRestBIXPCGW6652007036a2 : bankBIXPCGW6652007036a2 :=
   Kepler.Nli.Backport3.Backport3PolyClose.nliRestBIXPCGW6652007036a2
 
 /--
@@ -613,7 +613,7 @@ rest 38/62:HOL ineq entry `GLFVCVK4 2477216213 y4supercrit`
 `proj_bank_GLFVCVK4y4supercrit`). Asset status: spent-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestGLFVCVK4y4supercrit : bank_GLFVCVK4y4supercrit :=
+theorem nliRestGLFVCVK4y4supercrit : bankGLFVCVK4y4supercrit :=
   Kepler.Nli.Masters.RM5_GlfSupercrit.nliRestGLFVCVK4y4supercrit_proved
 
 /--
@@ -623,7 +623,7 @@ Rest 40/62: Hol ineq entry `GLFVCVK4a 8328676778` (ineq.hl:586, box)
 Asset status: delivered-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestGLFVCVK4a8328676778 : bank_GLFVCVK4a8328676778 :=
+theorem nliRestGLFVCVK4a8328676778 : bankGLFVCVK4a8328676778 :=
   Kepler.Nli.Masters.RM2_RestHQB0.nliRestGLFVCVK4a8328676778_proved
 
 /--
@@ -632,7 +632,7 @@ Rest 41/62: Hol ineq entry `GLFVCVK4 2477216213` (ineq.hl:559, box)
 Asset status: delivered-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestGLFVCVK4 : bank_GLFVCVK4 :=
+theorem nliRestGLFVCVK4 : bankGLFVCVK4 :=
   Kepler.Nli.RestCompact.CloseW1B.nliRestGLFVCVK4
 
 /--
@@ -641,7 +641,7 @@ Flyspeck references: `MKFKQWU`, ineq.hl:502.
 `proj_bank_MKFKQWU`). Asset status: spent-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestMKFKQWU : bank_MKFKQWU :=
+theorem nliRestMKFKQWU : bankMKFKQWU :=
   Kepler.NliBanks3.nliRestMKFKQWU
 
 /--
@@ -659,7 +659,7 @@ rest 45/62: HOL idv `ZTGIJCF4 1 1 1 0 1821661595` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestZTGIJCF4_1_1_1_0 : bank_ZTGIJCF4_1_1_1_0 :=
+theorem nliRestZTGIJCF4_1_1_1_0 : bankZTGIJCF4At1At1At1At0 :=
   Kepler.NliBanks4.nliRestZTGIJCF4_1_1_1_0
 
 /--
@@ -677,8 +677,8 @@ rest 47/62: HOL idv `ZTGIJCF4 1 1 0 0 1821661595` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 :=
-  Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4_1_1_0_0
+theorem nliRestZTGIJCF4At1At1At0At0 : bankZTGIJCF4At1At1At0At0 :=
+  Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4At1At1At0At0
 
 /--
 Rest 48/62: HOL idv `ZTGIJCF4 1 0 1 1 1821661595` (same cycle; PA21)
@@ -695,7 +695,7 @@ rest 49/62: HOL idv `ZTGIJCF4 1 0 1 0 1821661595` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestZTGIJCF4_1_0_1_0 : bank_ZTGIJCF4_1_0_1_0 :=
+theorem nliRestZTGIJCF4_1_0_1_0 : bankZTGIJCF4At1At0At1At0 :=
   Kepler.NliBanks4.nliRestZTGIJCF4_1_0_1_0
 
 /--
@@ -704,8 +704,8 @@ rest 50/62: Hol idv `ZTGIJCF4 1 0 0 1 1821661595` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestZTGIJCF4_1_0_0_1 : bank_ZTGIJCF4_1_0_0_1 :=
-  Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4_1_0_0_1
+theorem nliRestZTGIJCF4At1At0At0At1 : bank_ZTGIJCF4_1_0_0_1 :=
+  Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4At1At0At0At1
 
 /--
 Rest 51/62: Hol idv `ZTGIJCF4 1 0 0 0 1821661595` (same cycle; PA21)
@@ -713,8 +713,8 @@ Rest 51/62: Hol idv `ZTGIJCF4 1 0 0 0 1821661595` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestZTGIJCF4_1_0_0_0 : bank_ZTGIJCF4_1_0_0_0 :=
-  Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4_1_0_0_0
+theorem nliRestZTGIJCF4At1At0At0At0 : bankZTGIJCF4At1At0At0At0 :=
+  Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4At1At0At0At0
 
 /--
 Rest 52/62: HOL idv `ZTGIJCF4 0 1 1 1 1821661595` (same cycle; PA21)
@@ -731,7 +731,7 @@ Rest 53/62: Hol idv `ZTGIJCF4 0 1 1 0 1821661595` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestZTGIJCF4_0_1_1_0 : bank_ZTGIJCF4_0_1_1_0 :=
+theorem nliRestZTGIJCF4_0_1_1_0 : bankZTGIJCF4At0At1At1At0 :=
   Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4_0_1_1_0
 
 /--
@@ -749,7 +749,7 @@ rest 55/62: HOL idv `ZTGIJCF4 0 1 0 0 1821661595` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestZTGIJCF4_0_1_0_0 : bank_ZTGIJCF4_0_1_0_0 :=
+theorem nliRestZTGIJCF4_0_1_0_0 : bankZTGIJCF4At0At1At0At0 :=
   Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4_0_1_0_0
 
 /--
@@ -758,8 +758,8 @@ rest 56/62: HOL idv `ZTGIJCF4 0 0 1 1 1821661595` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestZTGIJCF4_0_0_1_1 : bank_ZTGIJCF4_0_0_1_1 :=
-  Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4_0_0_1_1
+theorem nliRestZTGIJCF4At0At0At1At1 : bank_ZTGIJCF4_0_0_1_1 :=
+  Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4At0At0At1At1
 
 /--
 rest 57/62: Hol idv `ZTGIJCF4 0 0 1 0 1821661595` (same cycle; PA21)
@@ -767,7 +767,7 @@ rest 57/62: Hol idv `ZTGIJCF4 0 0 1 0 1821661595` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestZTGIJCF4_0_0_1_0 : bank_ZTGIJCF4_0_0_1_0 :=
+theorem nliRestZTGIJCF4_0_0_1_0 : bankZTGIJCF4At0At0At1At0 :=
   Kepler.Nli.RestCompact.CloseW0.nliRestZTGIJCF4_0_0_1_0
 
 /--
@@ -785,7 +785,7 @@ rest 59/62: Hol idv `ZTGIJCF4 0 0 0 0 1821661595` (same cycle; PA21)
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestZTGIJCF4_0_0_0_0 : bank_ZTGIJCF4_0_0_0_0 :=
+theorem nliRestZTGIJCF4_0_0_0_0 : bankZTGIJCF4At0At0At0At0 :=
   Kepler.Nli.Masters.RM1_RestQ6.nliRestZTGIJCF4_0_0_0_0_proved
 
 /--
@@ -794,7 +794,7 @@ Flyspeck references: `GCKBQEA`, ineq.hl:1352.
 Asset status: delivered-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestGCKBQEA : bank_GCKBQEA :=
+theorem nliRestGCKBQEA : bankGCKBQEA :=
   Kepler.NliBanks8.nliRestGCKBQEA
 
 /--
@@ -803,7 +803,7 @@ PA21 `bank_RQWUDDU` / `proj_bank_RQWUDDU`). Asset status:
 deferred-compute.
 - NEEDS: G4 certificate launch + glue into § 2a check sheet (nli 28+127 connection main wave).
 -/
-theorem nliRestRQWUDDU : bank_RQWUDDU :=
+theorem nliRestRQWUDDU : bankRQWUDDU :=
   Kepler.Nli.Rqwuddu.rqwudduClosed
 
 /--
@@ -812,7 +812,7 @@ theorem nliRestRQWUDDU : bank_RQWUDDU :=
 Flyspeck references: `proj_bank_*`.
 - NEEDS: Unindependent debt - Bones debt flows only from 59 open components above.
 -/
-theorem nliPackNonlinearRest : pack_nonlinear_rest :=
+theorem nliPackNonlinearRest : packNonlinearRest :=
   ⟨nliRest6096597438b, nliRest6096597438a, nliRest1965189142a,
     nliRest1965189142x34, nliRestJSPEVYT, nliRestIXPOTPA, nliRestTXQTPVC,
     nliRestPEMKWU, nliRestTEWNSCJ, nliRestQITNPEA5400790175b,
@@ -821,19 +821,19 @@ theorem nliPackNonlinearRest : pack_nonlinear_rest :=
     nliRestBIXPCGW9455898160, nliRestFWGKMBZ, nliRestFHBVYXZb,
     nliRestFHBVYXZa, nliRestFHBVYXZv2a, nliRestQITNPEA2134082733,
     nliRestQITNPEA1_2_2, nliRestQITNPEA1_2_1, nliRestQITNPEA1_2_0,
-    nliRestQITNPEA1_1_2, nliRestQITNPEA1_1_1, nliRestQITNPEA1_1_0,
+    nliRestQITNPEA1_1_2, nliRestQITNPEA1At1At1, nliRestQITNPEA1_1_0,
     nliRestQITNPEA9939613598, nliRestBIXPCGW7274157868a,
     nliRestBIXPCGW1738910218a2, nliRestBIXPCGW7080972881a2,
     nliRestBIXPCGW6652007036a2,
     nliRestGLFVCVK4y4supercrit,
     nliRestGLFVCVK4a8328676778, nliRestGLFVCVK4,
     nliRestMKFKQWU, nliRestZTGIJCF4_1_1_1_1, nliRestZTGIJCF4_1_1_1_0,
-    nliRestZTGIJCF4_1_1_0_1, nliRestZTGIJCF4_1_1_0_0,
+    nliRestZTGIJCF4_1_1_0_1, nliRestZTGIJCF4At1At1At0At0,
     nliRestZTGIJCF4_1_0_1_1, nliRestZTGIJCF4_1_0_1_0,
-    nliRestZTGIJCF4_1_0_0_1, nliRestZTGIJCF4_1_0_0_0,
+    nliRestZTGIJCF4At1At0At0At1, nliRestZTGIJCF4At1At0At0At0,
     nliRestZTGIJCF4_0_1_1_1, nliRestZTGIJCF4_0_1_1_0,
     nliRestZTGIJCF4_0_1_0_1, nliRestZTGIJCF4_0_1_0_0,
-    nliRestZTGIJCF4_0_0_1_1, nliRestZTGIJCF4_0_0_1_0,
+    nliRestZTGIJCF4At0At0At1At1, nliRestZTGIJCF4_0_0_1_0,
     nliRestZTGIJCF4_0_0_0_1, nliRestZTGIJCF4_0_0_0_0,
     nliRestGCKBQEA, nliRestRQWUDDU⟩
 

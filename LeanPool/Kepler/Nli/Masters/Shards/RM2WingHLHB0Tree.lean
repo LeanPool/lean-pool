@@ -17,11 +17,11 @@ public import LeanPool.Kepler.Nli.Certs.OxCompact.Masters.M2DAnalytic56Core
 
 public section
 
-namespace Kepler.Nli.Masters.Shards.RM2_Wing_H_LH_B0_Tree
+namespace Kepler.Nli.Masters.Shards.RM2WingHLHB0Tree
 
 open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.Engines.FlatJet56
-open Kepler.Nli.Masters.Shards.RM2_Cfg
+open Kepler.Nli.Masters.Shards.RM2Cfg
 
 
 /-- Batch of two-variable interval certificate leaves for upstream entry `b0`. -/
@@ -37,7 +37,7 @@ noncomputable def b0 : List LeafD2 := [
       Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok0 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b0 = true := by decide +kernel
+private theorem ok0 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b1`. -/
 noncomputable def b1 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(2 :
@@ -51,7 +51,7 @@ noncomputable def b1 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok1 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b1 = true := by decide +kernel
+private theorem ok1 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b1 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b2`. -/
 noncomputable def b2 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -65,7 +65,7 @@ noncomputable def b2 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok2 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b2 = true := by decide +kernel
+private theorem ok2 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b2 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b3`. -/
 noncomputable def b3 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -79,7 +79,7 @@ noncomputable def b3 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok3 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b3 = true := by decide +kernel
+private theorem ok3 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b3 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b4`. -/
 noncomputable def b4 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -93,7 +93,7 @@ noncomputable def b4 : List LeafD2 := [
       Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok4 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b4 = true := by decide +kernel
+private theorem ok4 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b4 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b5`. -/
 noncomputable def b5 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -107,7 +107,7 @@ noncomputable def b5 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok5 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b5 = true := by decide +kernel
+private theorem ok5 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b5 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b6`. -/
 noncomputable def b6 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(52897
@@ -121,7 +121,7 @@ noncomputable def b6 : List LeafD2 := [
       Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok6 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b6 = true := by decide +kernel
+private theorem ok6 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b6 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b7`. -/
 noncomputable def b7 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -135,7 +135,7 @@ noncomputable def b7 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok7 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b7 = true := by decide +kernel
+private theorem ok7 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b7 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b8`. -/
 noncomputable def b8 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -149,7 +149,7 @@ noncomputable def b8 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok8 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b8 = true := by decide +kernel
+private theorem ok8 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b8 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b9`. -/
 noncomputable def b9 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(58691 : Int),
@@ -163,7 +163,7 @@ noncomputable def b9 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok9 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b9 = true := by decide +kernel
+private theorem ok9 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b9 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b10`. -/
 noncomputable def b10 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 :
@@ -177,7 +177,7 @@ noncomputable def b10 : List LeafD2 := [
       Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok10 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b10 = true := by decide +kernel
+private theorem ok10 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b10 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b11`. -/
 noncomputable def b11 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩
@@ -191,7 +191,7 @@ noncomputable def b11 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok11 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b11 = true := by decide +kernel
+private theorem ok11 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b11 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b12`. -/
 noncomputable def b12 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -205,7 +205,7 @@ noncomputable def b12 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok12 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b12 = true := by decide +kernel
+private theorem ok12 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b12 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b13`. -/
 noncomputable def b13 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 :
@@ -219,7 +219,7 @@ noncomputable def b13 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩⟩
 ]
-private theorem ok13 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b13 = true := by decide +kernel
+private theorem ok13 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b13 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b14`. -/
 noncomputable def b14 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -233,7 +233,7 @@ noncomputable def b14 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok14 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b14 = true := by decide +kernel
+private theorem ok14 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b14 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b15`. -/
 noncomputable def b15 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -247,7 +247,7 @@ noncomputable def b15 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok15 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b15 = true := by decide +kernel
+private theorem ok15 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b15 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b16`. -/
 noncomputable def b16 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -261,7 +261,7 @@ noncomputable def b16 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok16 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b16 = true := by decide +kernel
+private theorem ok16 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b16 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b17`. -/
 noncomputable def b17 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(52897
@@ -275,7 +275,7 @@ noncomputable def b17 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok17 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b17 = true := by decide +kernel
+private theorem ok17 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b17 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b18`. -/
 noncomputable def b18 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -289,7 +289,7 @@ noncomputable def b18 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok18 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b18 = true := by decide +kernel
+private theorem ok18 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b18 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b19`. -/
 noncomputable def b19 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897
@@ -303,7 +303,7 @@ noncomputable def b19 : List LeafD2 := [
       6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok19 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b19 = true := by decide +kernel
+private theorem ok19 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b19 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b20`. -/
 noncomputable def b20 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -317,7 +317,7 @@ noncomputable def b20 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok20 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b20 = true := by decide +kernel
+private theorem ok20 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b20 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b21`. -/
 noncomputable def b21 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 :
@@ -331,7 +331,7 @@ noncomputable def b21 : List LeafD2 := [
       6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok21 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b21 = true := by decide +kernel
+private theorem ok21 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b21 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b22`. -/
 noncomputable def b22 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -345,7 +345,7 @@ noncomputable def b22 : List LeafD2 := [
       6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok22 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b22 = true := by decide +kernel
+private theorem ok22 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b22 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b23`. -/
 noncomputable def b23 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897
@@ -359,7 +359,7 @@ noncomputable def b23 : List LeafD2 := [
       Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok23 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b23 = true := by decide +kernel
+private theorem ok23 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b23 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b24`. -/
 noncomputable def b24 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -373,7 +373,7 @@ noncomputable def b24 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok24 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b24 = true := by decide +kernel
+private theorem ok24 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b24 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b25`. -/
 noncomputable def b25 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(52897 : Int),
@@ -387,7 +387,7 @@ noncomputable def b25 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩⟩
 ]
-private theorem ok25 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b25 = true := by decide +kernel
+private theorem ok25 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b25 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b26`. -/
 noncomputable def b26 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -401,7 +401,7 @@ noncomputable def b26 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(58691 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok26 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b26 = true := by decide +kernel
+private theorem ok26 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b26 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b27`. -/
 noncomputable def b27 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -415,7 +415,7 @@ noncomputable def b27 : List LeafD2 := [
       12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok27 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b27 = true := by decide +kernel
+private theorem ok27 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b27 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b28`. -/
 noncomputable def b28 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩
@@ -429,7 +429,7 @@ noncomputable def b28 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok28 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b28 = true := by decide +kernel
+private theorem ok28 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b28 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b29`. -/
 noncomputable def b29 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(58691 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int),
@@ -443,7 +443,7 @@ noncomputable def b29 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok29 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b29 = true := by decide +kernel
+private theorem ok29 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b29 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b30`. -/
 noncomputable def b30 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 :
@@ -457,7 +457,7 @@ noncomputable def b30 : List LeafD2 := [
       ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok30 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b30 = true := by decide +kernel
+private theorem ok30 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b30 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b31`. -/
 noncomputable def b31 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897
@@ -471,7 +471,7 @@ noncomputable def b31 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 ]
-private theorem ok31 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b31 = true := by decide +kernel
+private theorem ok31 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b31 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b32`. -/
 noncomputable def b32 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 :
@@ -485,7 +485,7 @@ noncomputable def b32 : List LeafD2 := [
       24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok32 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b32 = true := by decide +kernel
+private theorem ok32 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b32 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b33`. -/
 noncomputable def b33 : List LeafD2 := [
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897
@@ -499,10 +499,10 @@ noncomputable def b33 : List LeafD2 := [
       Int), 24999⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩,
   ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(58691 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 ]
-private theorem ok33 : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b33 = true := by decide +kernel
+private theorem ok33 : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b33 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `leaves`. -/
 @[expose] noncomputable def leaves : List LeafD2 := (((((b0 ++ b1) ++ (b2 ++ b3)) ++ ((b4 ++ b5) ++ (b6 ++ b7))) ++ (((b8 ++ b9) ++ (b10 ++ b11)) ++ ((b12 ++ b13) ++ (b14 ++ (b15 ++ b16))))) ++ ((((b17 ++ b18) ++ (b19 ++ b20)) ++ ((b21 ++ b22) ++ (b23 ++ b24))) ++ (((b25 ++ b26) ++ (b27 ++ b28)) ++ ((b29 ++ b30) ++ (b31 ++ (b32 ++ b33))))))
-theorem ok : checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 leaves = true :=
+theorem ok : checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 leaves = true :=
   checkD2WingBatchAA1_append (checkD2WingBatchAA1_append (checkD2WingBatchAA1_append
     (checkD2WingBatchAA1_append (checkD2WingBatchAA1_append (ok0) (ok1)) (checkD2WingBatchAA1_append
     (ok2) (ok3))) (checkD2WingBatchAA1_append (checkD2WingBatchAA1_append (ok4) (ok5))
@@ -650,22 +650,22 @@ noncomputable def tree : CompactTree :=
           (.node 2 ⟨(58691 : Int), 24999⟩
             (.node 4 ⟨(27897 : Int), 12499⟩ (.node 5 ⟨(27897 : Int), 12499⟩ (.cert 122) (.cert 130)) (.node 5 ⟨(27897 : Int), 12499⟩ (.cert 126) (.cert 134)))
             (.node 4 ⟨(27897 : Int), 12499⟩ (.node 5 ⟨(27897 : Int), 12499⟩ (.cert 123) (.cert 131)) (.node 5 ⟨(27897 : Int), 12499⟩ (.cert 127) (.cert 135)))))))))
-theorem htree : checkPlainTree ((batches.flatten.map fun lf => CBox6.mk lf.lo lf.hi).toArray) root_H_LH_B0 tree = true := by decide +kernel
-theorem hbatches : ∀ b ∈ batches, checkD2WingBatchAA1 cfg_H_LH_B0 root_H_LH_B0 b = true :=
+theorem htree : checkPlainTree ((batches.flatten.map fun lf => CBox6.mk lf.lo lf.hi).toArray) rootHLHB0 tree = true := by decide +kernel
+theorem hbatches : ∀ b ∈ batches, checkD2WingBatchAA1 cfgHLHB0 rootHLHB0 b = true :=
   (fj56ForallMem_cons ok fj56ForallMem_nil)
-theorem hrootB : checkD2WingRootB cfg_H_LH_B0 root_H_LH_B0 = true := by decide +kernel
+theorem hrootB : checkD2WingRootB cfgHLHB0 rootHLHB0 = true := by decide +kernel
 
-end Kepler.Nli.Masters.Shards.RM2_Wing_H_LH_B0_Tree
+end Kepler.Nli.Masters.Shards.RM2WingHLHB0Tree
 
-namespace Kepler.Nli.Masters.Shards.RM2_M2D_Tree
+namespace Kepler.Nli.Masters.Shards.RM2M2DTree
 
 open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
-open Kepler.Nli.Masters.Shards.RM2_Cfg
+open Kepler.Nli.Masters.Shards.RM2Cfg
 
 
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_LH_0_0`. -/
-@[expose] noncomputable def b_8328_H_LH_0_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HLH0At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(25527 : Int), 9999⟩, 54,
       ⟨(579070116407 : Int), 49999999999⟩, ⟨(11581402328141 : Int), 999999999999⟩, ⟨(11386210505833
       : Int), 999999999999⟩, ⟨(11773358488103 : Int), 999999999999⟩⟩,
@@ -677,39 +677,39 @@ open Kepler.Nli.Masters.Shards.RM2_Cfg
       : Int), 999999999999⟩, ⟨(11505210306097 : Int), 999999999999⟩⟩,
   ⟨⟨(4927 : Int), 1999⟩, ⟨(26181 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 54, ⟨(1385453694233 : Int), 124999999999⟩, ⟨(2216725910773 : Int), 199999999999⟩, ⟨(1081780773259 : Int), 99999999999⟩, ⟨(110773669 : Int), 9765624⟩⟩
 ]
-theorem ok_8328_H_LH_0_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_0 root2_H_LH_neg b_8328_H_LH_0_0 = true := by decide +kernel
+theorem ok_8328_H_LH_0_0 : checkLeaf2DBatchAnalytic56 cfg8328HLH0 root2HLHNeg b8328HLH0At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_LH_1_0`. -/
-@[expose] noncomputable def b_8328_H_LH_1_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HLH1At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 38, ⟨(1405996758309 : Int), 99999999999⟩, ⟨(14059967583091 : Int), 999999999999⟩, ⟨(6930361541857 : Int), 499999999999⟩, ⟨(14256427759847 : Int), 999999999999⟩⟩
 ]
-theorem ok_8328_H_LH_1_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_1 root2_H_LH_neg b_8328_H_LH_1_0 = true := by decide +kernel
+theorem ok_8328_H_LH_1_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_1 root2HLHNeg b8328HLH1At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_LH_2_0`. -/
-@[expose] noncomputable def b_8328_H_LH_2_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HLH2At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 34, ⟨(64670768229 : Int), 3906249999⟩, ⟨(132445733333 : Int), 7999999999⟩, ⟨(1029421827191 : Int), 62499999999⟩, ⟨(16640250248329 : Int), 999999999999⟩⟩
 ]
-theorem ok_8328_H_LH_2_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_2 root2_H_LH_neg b_8328_H_LH_2_0 = true := by decide +kernel
+theorem ok_8328_H_LH_2_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_2 root2HLHNeg b8328HLH2At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_LH_3_0`. -/
-@[expose] noncomputable def b_8328_H_LH_3_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HLH3At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 6, ⟨(3298827035541 : Int), 199999999999⟩, ⟨(8247067588853 : Int), 499999999999⟩, ⟨(3283468801011 : Int), 199999999999⟩, ⟨(1657057048929 : Int), 99999999999⟩⟩
 ]
-theorem ok_8328_H_LH_3_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_3 root2_H_LH_neg b_8328_H_LH_3_0 = true := by decide +kernel
+theorem ok_8328_H_LH_3_0 : checkLeaf2DBatchAnalytic56 cfg8328HLH3 root2HLHNeg b8328HLH3At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_LH_4_0`. -/
-@[expose] noncomputable def b_8328_H_LH_4_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HLH4At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 36, ⟨(16421250635991 : Int), 999999999999⟩, ⟨(2052656329499 : Int), 124999999999⟩, ⟨(16254958192473 : Int), 999999999999⟩, ⟨(414646897267 : Int), 24999999999⟩⟩
 ]
-theorem ok_8328_H_LH_4_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_4 root2_H_LH_neg b_8328_H_LH_4_0 = true := by decide +kernel
+theorem ok_8328_H_LH_4_0 : checkLeaf2DBatchAnalytic56 cfg8328HLH4 root2HLHNeg b8328HLH4At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_LH_5_0`. -/
-@[expose] noncomputable def b_8328_H_LH_5_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HLH5At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 4, ⟨(9494134950293 : Int), 499999999999⟩, ⟨(18988269900587 : Int), 999999999999⟩, ⟨(18735484680253 : Int), 999999999999⟩, ⟨(19237733791459 : Int), 999999999999⟩⟩
 ]
-theorem ok_8328_H_LH_5_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_5 root2_H_LH_neg b_8328_H_LH_5_0 = true := by decide +kernel
+theorem ok_8328_H_LH_5_0 : checkLeaf2DBatchAnalytic56 cfg8328HLH5 root2HLHNeg b8328HLH5At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_LH_6_0`. -/
-@[expose] noncomputable def b_8328_H_LH_6_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HLH6At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 0, ⟨(21734676293047 : Int), 999999999999⟩, ⟨(2716834536631 : Int), 124999999999⟩, ⟨(10685727936401 : Int), 499999999999⟩, ⟨(441838513941 : Int), 19999999999⟩⟩
 ]
-theorem ok_8328_H_LH_6_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_6 root2_H_LH_neg b_8328_H_LH_6_0 = true := by decide +kernel
+theorem ok_8328_H_LH_6_0 : checkLeaf2DBatchAnalytic56 cfg8328HLH6 root2HLHNeg b8328HLH6At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_HH_0_0`. -/
-@[expose] noncomputable def b_8328_H_HH_0_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HHH0At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(25527 : Int), 9999⟩, ⟨(25527 : Int), 9999⟩, 54,
       ⟨(11388275863019 : Int), 999999999999⟩, ⟨(569413793151 : Int), 49999999999⟩, ⟨(11224887476273
       : Int), 999999999999⟩, ⟨(1154935302991 : Int), 99999999999⟩⟩,
@@ -754,42 +754,42 @@ theorem ok_8328_H_LH_6_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_6 root2_H_LH
       : Int), 249999999999⟩, ⟨(10638383210109 : Int), 999999999999⟩⟩,
   ⟨⟨(26181 : Int), 9999⟩, ⟨(26181 : Int), 9999⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 54, ⟨(2525927622323 : Int), 249999999999⟩, ⟨(10103710489293 : Int), 999999999999⟩, ⟨(9803262416989 : Int), 999999999999⟩, ⟨(10395478694439 : Int), 999999999999⟩⟩
 ]
-theorem ok_8328_H_HH_0_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_0 root2_H_HH_neg b_8328_H_HH_0_0 = true := by decide +kernel
+theorem ok_8328_H_HH_0_0 : checkLeaf2DBatchAnalytic56 cfg8328HHH0 root2HHHNeg b8328HHH0At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_HH_1_0`. -/
-@[expose] noncomputable def b_8328_H_HH_1_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HHH1At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(12927 : Int), 4999⟩, 38,
       ⟨(13961656418629 : Int), 999999999999⟩, ⟨(1396165641863 : Int), 99999999999⟩, ⟨(13687552003957
       : Int), 999999999999⟩, ⟨(1778810259181 : Int), 124999999999⟩⟩,
   ⟨⟨(63 : Int), 24⟩, ⟨(12927 : Int), 4999⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 54, ⟨(1724992932889 : Int), 124999999999⟩, ⟨(13799943463113 : Int), 999999999999⟩, ⟨(13450994931547 : Int), 999999999999⟩, ⟨(1767535424511 : Int), 124999999999⟩⟩
 ]
-theorem ok_8328_H_HH_1_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_1 root2_H_HH_neg b_8328_H_HH_1_0 = true := by decide +kernel
+theorem ok_8328_H_HH_1_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_1 root2HHHNeg b8328HHH1At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_HH_2_0`. -/
-@[expose] noncomputable def b_8328_H_HH_2_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HHH2At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 34, ⟨(3309608730363 : Int), 199999999999⟩, ⟨(2068505456477 : Int), 124999999999⟩, ⟨(8208991690923 : Int), 499999999999⟩, ⟨(667083585861 : Int), 39999999999⟩⟩
 ]
-theorem ok_8328_H_HH_2_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_2 root2_H_HH_neg b_8328_H_HH_2_0 = true := by decide +kernel
+theorem ok_8328_H_HH_2_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_2 root2HHHNeg b8328HHH2At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_HH_3_0`. -/
-@[expose] noncomputable def b_8328_H_HH_3_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HHH3At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 6, ⟨(3309608730363 : Int), 199999999999⟩, ⟨(2068505456477 : Int), 124999999999⟩, ⟨(1025985808109 : Int), 62499999999⟩, ⟨(16679265467157 : Int), 999999999999⟩⟩
 ]
-theorem ok_8328_H_HH_3_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_3 root2_H_HH_neg b_8328_H_HH_3_0 = true := by decide +kernel
+theorem ok_8328_H_HH_3_0 : checkLeaf2DBatchAnalytic56 cfg8328HHH3 root2HHHNeg b8328HHH3At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_HH_4_0`. -/
-@[expose] noncomputable def b_8328_H_HH_4_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HHH4At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 36, ⟨(2067131107421 : Int), 124999999999⟩, ⟨(16537048859369 : Int), 999999999999⟩, ⟨(654106557497 : Int), 39999999999⟩, ⟨(16719400470829 : Int), 999999999999⟩⟩
 ]
-theorem ok_8328_H_HH_4_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_4 root2_H_HH_neg b_8328_H_HH_4_0 = true := by decide +kernel
+theorem ok_8328_H_HH_4_0 : checkLeaf2DBatchAnalytic56 cfg8328HHH4 root2HHHNeg b8328HHH4At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_HH_5_0`. -/
-@[expose] noncomputable def b_8328_H_HH_5_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HHH5At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 4, ⟨(19207060004369 : Int), 999999999999⟩, ⟨(1920706000437 : Int), 99999999999⟩, ⟨(1888524268361 : Int), 99999999999⟩, ⟨(3904714672311 : Int), 199999999999⟩⟩
 ]
-theorem ok_8328_H_HH_5_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_5 root2_H_HH_neg b_8328_H_HH_5_0 = true := by decide +kernel
+theorem ok_8328_H_HH_5_0 : checkLeaf2DBatchAnalytic56 cfg8328HHH5 root2HHHNeg b8328HHH5At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_8328_H_HH_6_0`. -/
-@[expose] noncomputable def b_8328_H_HH_6_0 : List Leaf2D := [
+@[expose] noncomputable def b8328HHH6At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 0, ⟨(22075516313541 : Int), 999999999999⟩, ⟨(11037758156771 : Int), 499999999999⟩, ⟨(10794551833047 : Int), 499999999999⟩, ⟨(22551439952107 : Int), 999999999999⟩⟩
 ]
-theorem ok_8328_H_HH_6_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_6 root2_H_HH_neg b_8328_H_HH_6_0 = true := by decide +kernel
+theorem ok_8328_H_HH_6_0 : checkLeaf2DBatchAnalytic56 cfg8328HHH6 root2HHHNeg b8328HHH6At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LL_0_0`. -/
-@[expose] noncomputable def b_5400b_H_LL_0_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLL0At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, 54,
       ⟨(737426122657 : Int), 62499999999⟩, ⟨(11798817962513 : Int), 999999999999⟩, ⟨(11647101792077
       : Int), 999999999999⟩, ⟨(1194860788837 : Int), 99999999999⟩⟩,
@@ -798,39 +798,39 @@ theorem ok_8328_H_HH_6_0 : checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_6 root2_H_HH
       Int), 499999999999⟩, ⟨(9482144997 : Int), 799999999⟩⟩,
   ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 54, ⟨(11648568635461 : Int), 999999999999⟩, ⟨(5824284317731 : Int), 499999999999⟩, ⟨(1441816843293 : Int), 124999999999⟩, ⟨(2352299391621 : Int), 199999999999⟩⟩
 ]
-theorem ok_5400b_H_LL_0_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LL_0 root2_H_LL b_5400b_H_LL_0_0 = true := by decide +kernel
+theorem ok_5400b_H_LL_0_0 : checkLeaf2DBatchAnalytic56 cfg5400bHLL0 root2HLL b5400bHLL0At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LL_1_0`. -/
-@[expose] noncomputable def b_5400b_H_LL_1_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLL1At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 38, ⟨(14168000668173 : Int), 999999999999⟩, ⟨(7084000334087 : Int), 499999999999⟩, ⟨(7059232943249 : Int), 499999999999⟩, ⟨(444292589579 : Int), 31249999999⟩⟩
 ]
-theorem ok_5400b_H_LL_1_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LL_1 root2_H_LL b_5400b_H_LL_1_0 = true := by decide +kernel
+theorem ok_5400b_H_LL_1_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LL_1 root2HLL b5400bHLL1At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LL_2_0`. -/
-@[expose] noncomputable def b_5400b_H_LL_2_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLL2At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 34, ⟨(3292619254409 : Int), 199999999999⟩, ⟨(8231548136023 : Int), 499999999999⟩, ⟨(2048730209189 : Int), 124999999999⟩, ⟨(3307205271177 : Int), 199999999999⟩⟩
 ]
-theorem ok_5400b_H_LL_2_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LL_2 root2_H_LL b_5400b_H_LL_2_0 = true := by decide +kernel
+theorem ok_5400b_H_LL_2_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LL_2 root2HLL b5400bHLL2At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LL_3_0`. -/
-@[expose] noncomputable def b_5400b_H_LL_3_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLL3At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 6, ⟨(3292619254409 : Int), 199999999999⟩, ⟨(8231548136023 : Int), 499999999999⟩, ⟨(3277934135083 : Int), 199999999999⟩, ⟨(8268097920271 : Int), 499999999999⟩⟩
 ]
-theorem ok_5400b_H_LL_3_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LL_3 root2_H_LL b_5400b_H_LL_3_0 = true := by decide +kernel
+theorem ok_5400b_H_LL_3_0 : checkLeaf2DBatchAnalytic56 cfg5400bHLL3 root2HLL b5400bHLL3At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LL_4_0`. -/
-@[expose] noncomputable def b_5400b_H_LL_4_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLL4At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 36, ⟨(4066355846163 : Int), 249999999999⟩, ⟨(16265423384653 : Int), 999999999999⟩, ⟨(16135667074879 : Int), 999999999999⟩, ⟨(8197076366191 : Int), 499999999999⟩⟩
 ]
-theorem ok_5400b_H_LL_4_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LL_4 root2_H_LL b_5400b_H_LL_4_0 = true := by decide +kernel
+theorem ok_5400b_H_LL_4_0 : checkLeaf2DBatchAnalytic56 cfg5400bHLL4 root2HLL b5400bHLL4At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LL_5_0`. -/
-@[expose] noncomputable def b_5400b_H_LL_5_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLL5At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 4, ⟨(18745356981287 : Int), 999999999999⟩, ⟨(2343169622661 : Int), 124999999999⟩, ⟨(4642352380517 : Int), 249999999999⟩, ⟨(945983412531 : Int), 49999999999⟩⟩
 ]
-theorem ok_5400b_H_LL_5_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LL_5 root2_H_LL b_5400b_H_LL_5_0 = true := by decide +kernel
+theorem ok_5400b_H_LL_5_0 : checkLeaf2DBatchAnalytic56 cfg5400bHLL5 root2HLL b5400bHLL5At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LL_6_0`. -/
-@[expose] noncomputable def b_5400b_H_LL_6_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLL6At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 0, ⟨(1336276306633 : Int), 62499999999⟩, ⟨(21380420906129 : Int), 999999999999⟩, ⟨(5285611135071 : Int), 249999999999⟩, ⟨(21615777457853 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_LL_6_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LL_6 root2_H_LL b_5400b_H_LL_6_0 = true := by decide +kernel
+theorem ok_5400b_H_LL_6_0 : checkLeaf2DBatchAnalytic56 cfg5400bHLL6 root2HLL b5400bHLL6At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HL_0_0`. -/
-@[expose] noncomputable def b_5400b_H_HL_0_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHL0At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(25527 : Int), 9999⟩, ⟨(9967 : Int), 3999⟩, 54,
       ⟨(5817740742501 : Int), 499999999999⟩, ⟨(11635481485003 : Int), 999999999999⟩, ⟨(5755281385841
       : Int), 499999999999⟩, ⟨(1469884154953 : Int), 124999999999⟩⟩,
@@ -848,39 +848,39 @@ theorem ok_5400b_H_LL_6_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LL_6 root2_H_
       Int), 499999999999⟩, ⟨(1150515369779 : Int), 99999999999⟩⟩,
   ⟨⟨(26181 : Int), 9999⟩, ⟨(4927 : Int), 1999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 54, ⟨(1385453694233 : Int), 124999999999⟩, ⟨(2216725910773 : Int), 199999999999⟩, ⟨(10817850881617 : Int), 999999999999⟩, ⟨(11343182555071 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_HL_0_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HL_0 root2_H_HL b_5400b_H_HL_0_0 = true := by decide +kernel
+theorem ok_5400b_H_HL_0_0 : checkLeaf2DBatchAnalytic56 cfg5400bHHL0 root2HHL b5400bHHL0At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HL_1_0`. -/
-@[expose] noncomputable def b_5400b_H_HL_1_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHL1At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 38, ⟨(1405996758309 : Int), 99999999999⟩, ⟨(14059967583091 : Int), 999999999999⟩, ⟨(6928950371733 : Int), 499999999999⟩, ⟨(445599100601 : Int), 31249999999⟩⟩
 ]
-theorem ok_5400b_H_HL_1_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HL_1 root2_H_HL b_5400b_H_HL_1_0 = true := by decide +kernel
+theorem ok_5400b_H_HL_1_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HL_1 root2HHL b5400bHHL1At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HL_2_0`. -/
-@[expose] noncomputable def b_5400b_H_HL_2_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHL2At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 34, ⟨(3298827035541 : Int), 199999999999⟩, ⟨(8247067588853 : Int), 499999999999⟩, ⟨(16415253908511 : Int), 999999999999⟩, ⟨(16572640997739 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_HL_2_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HL_2 root2_H_HL b_5400b_H_HL_2_0 = true := by decide +kernel
+theorem ok_5400b_H_HL_2_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HL_2 root2HHL b5400bHHL2At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HL_3_0`. -/
-@[expose] noncomputable def b_5400b_H_HL_3_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHL3At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 6, ⟨(64670768229 : Int), 3906249999⟩, ⟨(132445733333 : Int), 7999999999⟩, ⟨(1029176370761 : Int), 62499999999⟩, ⟨(1664413662961 : Int), 99999999999⟩⟩
 ]
-theorem ok_5400b_H_HL_3_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HL_3 root2_H_HL b_5400b_H_HL_3_0 = true := by decide +kernel
+theorem ok_5400b_H_HL_3_0 : checkLeaf2DBatchAnalytic56 cfg5400bHHL3 root2HHL b5400bHHL3At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HL_4_0`. -/
-@[expose] noncomputable def b_5400b_H_HL_4_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHL4At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 36, ⟨(16421250635991 : Int), 999999999999⟩, ⟨(2052656329499 : Int), 124999999999⟩, ⟨(8126275814471 : Int), 499999999999⟩, ⟨(16588234096753 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_HL_4_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HL_4 root2_H_HL b_5400b_H_HL_4_0 = true := by decide +kernel
+theorem ok_5400b_H_HL_4_0 : checkLeaf2DBatchAnalytic56 cfg5400bHHL4 root2HHL b5400bHHL4At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HL_5_0`. -/
-@[expose] noncomputable def b_5400b_H_HL_5_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHL5At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 4, ⟨(9494134950293 : Int), 499999999999⟩, ⟨(18988269900587 : Int), 999999999999⟩, ⟨(18732288660869 : Int), 999999999999⟩, ⟨(4810211463393 : Int), 249999999999⟩⟩
 ]
-theorem ok_5400b_H_HL_5_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HL_5 root2_H_HL b_5400b_H_HL_5_0 = true := by decide +kernel
+theorem ok_5400b_H_HL_5_0 : checkLeaf2DBatchAnalytic56 cfg5400bHHL5 root2HHL b5400bHHL5At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HL_6_0`. -/
-@[expose] noncomputable def b_5400b_H_HL_6_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHL6At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 0, ⟨(21734676293047 : Int), 999999999999⟩, ⟨(2716834536631 : Int), 124999999999⟩, ⟨(10684327054069 : Int), 499999999999⟩, ⟨(2209463574567 : Int), 99999999999⟩⟩
 ]
-theorem ok_5400b_H_HL_6_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HL_6 root2_H_HL b_5400b_H_HL_6_0 = true := by decide +kernel
+theorem ok_5400b_H_HL_6_0 : checkLeaf2DBatchAnalytic56 cfg5400bHHL6 root2HHL b5400bHHL6At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LH_0_0`. -/
-@[expose] noncomputable def b_5400b_H_LH_0_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLH0At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(9967 : Int), 3999⟩, ⟨(25527 : Int), 9999⟩, 54,
       ⟨(5817740742501 : Int), 499999999999⟩, ⟨(11635481485003 : Int), 999999999999⟩,
       ⟨(11510577415329 : Int), 999999999999⟩, ⟨(1469882363179 : Int), 124999999999⟩⟩,
@@ -898,39 +898,39 @@ theorem ok_5400b_H_HL_6_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HL_6 root2_H_
       : Int), 999999999999⟩, ⟨(11505210306097 : Int), 999999999999⟩⟩,
   ⟨⟨(4927 : Int), 1999⟩, ⟨(26181 : Int), 9999⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 54, ⟨(1385453694233 : Int), 124999999999⟩, ⟨(2216725910773 : Int), 199999999999⟩, ⟨(1081780773259 : Int), 99999999999⟩, ⟨(110773669 : Int), 9765624⟩⟩
 ]
-theorem ok_5400b_H_LH_0_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LH_0 root2_H_LH_neg b_5400b_H_LH_0_0 = true := by decide +kernel
+theorem ok_5400b_H_LH_0_0 : checkLeaf2DBatchAnalytic56 cfg5400bHLH0 root2HLHNeg b5400bHLH0At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LH_1_0`. -/
-@[expose] noncomputable def b_5400b_H_LH_1_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLH1At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 38, ⟨(1405996758309 : Int), 99999999999⟩, ⟨(14059967583091 : Int), 999999999999⟩, ⟨(6930361541857 : Int), 499999999999⟩, ⟨(14256427759847 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_LH_1_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LH_1 root2_H_LH_neg b_5400b_H_LH_1_0 = true := by decide +kernel
+theorem ok_5400b_H_LH_1_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LH_1 root2HLHNeg b5400bHLH1At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LH_2_0`. -/
-@[expose] noncomputable def b_5400b_H_LH_2_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLH2At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 34, ⟨(64670768229 : Int), 3906249999⟩, ⟨(132445733333 : Int), 7999999999⟩, ⟨(1029421827191 : Int), 62499999999⟩, ⟨(16640250248329 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_LH_2_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LH_2 root2_H_LH_neg b_5400b_H_LH_2_0 = true := by decide +kernel
+theorem ok_5400b_H_LH_2_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LH_2 root2HLHNeg b5400bHLH2At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LH_3_0`. -/
-@[expose] noncomputable def b_5400b_H_LH_3_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLH3At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 6, ⟨(3298827035541 : Int), 199999999999⟩, ⟨(8247067588853 : Int), 499999999999⟩, ⟨(3283468801011 : Int), 199999999999⟩, ⟨(1657057048929 : Int), 99999999999⟩⟩
 ]
-theorem ok_5400b_H_LH_3_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LH_3 root2_H_LH_neg b_5400b_H_LH_3_0 = true := by decide +kernel
+theorem ok_5400b_H_LH_3_0 : checkLeaf2DBatchAnalytic56 cfg5400bHLH3 root2HLHNeg b5400bHLH3At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LH_4_0`. -/
-@[expose] noncomputable def b_5400b_H_LH_4_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLH4At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 36, ⟨(16421250635991 : Int), 999999999999⟩, ⟨(2052656329499 : Int), 124999999999⟩, ⟨(16254958192473 : Int), 999999999999⟩, ⟨(414646897267 : Int), 24999999999⟩⟩
 ]
-theorem ok_5400b_H_LH_4_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LH_4 root2_H_LH_neg b_5400b_H_LH_4_0 = true := by decide +kernel
+theorem ok_5400b_H_LH_4_0 : checkLeaf2DBatchAnalytic56 cfg5400bHLH4 root2HLHNeg b5400bHLH4At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LH_5_0`. -/
-@[expose] noncomputable def b_5400b_H_LH_5_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLH5At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 4, ⟨(9494134950293 : Int), 499999999999⟩, ⟨(18988269900587 : Int), 999999999999⟩, ⟨(18735484680253 : Int), 999999999999⟩, ⟨(19237733791459 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_LH_5_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LH_5 root2_H_LH_neg b_5400b_H_LH_5_0 = true := by decide +kernel
+theorem ok_5400b_H_LH_5_0 : checkLeaf2DBatchAnalytic56 cfg5400bHLH5 root2HLHNeg b5400bHLH5At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_LH_6_0`. -/
-@[expose] noncomputable def b_5400b_H_LH_6_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHLH6At0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, 0, ⟨(21734676293047 : Int), 999999999999⟩, ⟨(2716834536631 : Int), 124999999999⟩, ⟨(10685727936401 : Int), 499999999999⟩, ⟨(441838513941 : Int), 19999999999⟩⟩
 ]
-theorem ok_5400b_H_LH_6_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LH_6 root2_H_LH_neg b_5400b_H_LH_6_0 = true := by decide +kernel
+theorem ok_5400b_H_LH_6_0 : checkLeaf2DBatchAnalytic56 cfg5400bHLH6 root2HLHNeg b5400bHLH6At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HH_0_0`. -/
-@[expose] noncomputable def b_5400b_H_HH_0_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHH0At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(50727 : Int), 19999⟩, ⟨(25527 : Int), 9999⟩, 54,
       ⟨(571315432853 : Int), 49999999999⟩, ⟨(11426308657061 : Int), 999999999999⟩, ⟨(2261683715201 :
       Int), 199999999999⟩, ⟨(5771497387219 : Int), 499999999999⟩⟩,
@@ -981,47 +981,47 @@ theorem ok_5400b_H_LH_6_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_LH_6 root2_H_
       : Int), 249999999999⟩, ⟨(10638383210109 : Int), 999999999999⟩⟩,
   ⟨⟨(26181 : Int), 9999⟩, ⟨(26181 : Int), 9999⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 54, ⟨(2525927622323 : Int), 249999999999⟩, ⟨(10103710489293 : Int), 999999999999⟩, ⟨(9803262416989 : Int), 999999999999⟩, ⟨(10395478694439 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_HH_0_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HH_0 root2_H_HH_neg b_5400b_H_HH_0_0 = true := by decide +kernel
+theorem ok_5400b_H_HH_0_0 : checkLeaf2DBatchAnalytic56 cfg5400bHHH0 root2HHHNeg b5400bHHH0At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HH_1_0`. -/
-@[expose] noncomputable def b_5400b_H_HH_1_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHH1At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(12927 : Int), 4999⟩, ⟨(6627 : Int), 2499⟩, 38,
       ⟨(13961656418629 : Int), 999999999999⟩, ⟨(1396165641863 : Int), 99999999999⟩, ⟨(855629086083 :
       Int), 62499999999⟩, ⟨(3557016041117 : Int), 249999999999⟩⟩,
   ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 54, ⟨(1724992932889 : Int), 124999999999⟩, ⟨(13799943463113 : Int), 999999999999⟩, ⟨(13453239982233 : Int), 999999999999⟩, ⟨(3534536861021 : Int), 249999999999⟩⟩
 ]
-theorem ok_5400b_H_HH_1_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HH_1 root2_H_HH_neg b_5400b_H_HH_1_0 = true := by decide +kernel
+theorem ok_5400b_H_HH_1_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HH_1 root2HHHNeg b5400bHHH1At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HH_2_0`. -/
-@[expose] noncomputable def b_5400b_H_HH_2_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHH2At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 34, ⟨(3309608730363 : Int), 199999999999⟩, ⟨(2068505456477 : Int), 124999999999⟩, ⟨(8208991690923 : Int), 499999999999⟩, ⟨(667083585861 : Int), 39999999999⟩⟩
 ]
-theorem ok_5400b_H_HH_2_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HH_2 root2_H_HH_neg b_5400b_H_HH_2_0 = true := by decide +kernel
+theorem ok_5400b_H_HH_2_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HH_2 root2HHHNeg b5400bHHH2At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HH_3_0`. -/
-@[expose] noncomputable def b_5400b_H_HH_3_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHH3At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 6, ⟨(3309608730363 : Int), 199999999999⟩, ⟨(2068505456477 : Int), 124999999999⟩, ⟨(1025985808109 : Int), 62499999999⟩, ⟨(16679265467157 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_HH_3_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HH_3 root2_H_HH_neg b_5400b_H_HH_3_0 = true := by decide +kernel
+theorem ok_5400b_H_HH_3_0 : checkLeaf2DBatchAnalytic56 cfg5400bHHH3 root2HHHNeg b5400bHHH3At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HH_4_0`. -/
-@[expose] noncomputable def b_5400b_H_HH_4_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHH4At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 36, ⟨(2067131107421 : Int), 124999999999⟩, ⟨(16537048859369 : Int), 999999999999⟩, ⟨(654106557497 : Int), 39999999999⟩, ⟨(16719400470829 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_HH_4_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HH_4 root2_H_HH_neg b_5400b_H_HH_4_0 = true := by decide +kernel
+theorem ok_5400b_H_HH_4_0 : checkLeaf2DBatchAnalytic56 cfg5400bHHH4 root2HHHNeg b5400bHHH4At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HH_5_0`. -/
-@[expose] noncomputable def b_5400b_H_HH_5_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHH5At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 4, ⟨(19207060004369 : Int), 999999999999⟩, ⟨(1920706000437 : Int), 99999999999⟩, ⟨(1888524268361 : Int), 99999999999⟩, ⟨(3904714672311 : Int), 199999999999⟩⟩
 ]
-theorem ok_5400b_H_HH_5_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HH_5 root2_H_HH_neg b_5400b_H_HH_5_0 = true := by decide +kernel
+theorem ok_5400b_H_HH_5_0 : checkLeaf2DBatchAnalytic56 cfg5400bHHH5 root2HHHNeg b5400bHHH5At0 = true := by decide +kernel
 /-- Batch of two-variable interval certificate leaves for upstream entry `b_5400b_H_HH_6_0`. -/
-@[expose] noncomputable def b_5400b_H_HH_6_0 : List Leaf2D := [
+@[expose] noncomputable def b5400bHHH6At0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(6627 : Int), 2499⟩, ⟨(6627 : Int), 2499⟩, 0, ⟨(22075516313541 : Int), 999999999999⟩, ⟨(11037758156771 : Int), 499999999999⟩, ⟨(10794551833047 : Int), 499999999999⟩, ⟨(22551439952107 : Int), 999999999999⟩⟩
 ]
-theorem ok_5400b_H_HH_6_0 : checkLeaf2DBatchAnalytic56 cfg_5400b_H_HH_6 root2_H_HH_neg b_5400b_H_HH_6_0 = true := by decide +kernel
+theorem ok_5400b_H_HH_6_0 : checkLeaf2DBatchAnalytic56 cfg5400bHHH6 root2HHHNeg b5400bHHH6At0 = true := by decide +kernel
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_LH_0`. -/
-@[expose] noncomputable def batches_8328_H_LH_0 : List (List Leaf2D) := [b_8328_H_LH_0_0]
-theorem hroot_8328_H_LH_0 : checkCornerRoot2DB cfg_8328_H_LH_0 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches8328HLH0 : List (List Leaf2D) := [b8328HLH0At0]
+theorem hroot_8328_H_LH_0 : checkCornerRoot2DB cfg8328HLH0 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_LH_0`. -/
-@[expose] noncomputable def tree_8328_H_LH_0 : Tree2DS :=
+@[expose] noncomputable def tree8328HLH0 : Tree2DS :=
   (.node 1 ⟨(25527 : Int), 9999⟩
   .cert
   (.node 1 ⟨(12927 : Int), 4999⟩
@@ -1029,89 +1029,89 @@ theorem hroot_8328_H_LH_0 : checkCornerRoot2DB cfg_8328_H_LH_0 root2_H_LH_neg = 
     (.node 1 ⟨(26181 : Int), 9999⟩
       .cert
       .cert)))
-theorem htree_8328_H_LH_0 : checkTree2DStream batches_8328_H_LH_0 root2_H_LH_neg tree_8328_H_LH_0 = true := by decide +kernel
-theorem hbatches_8328_H_LH_0 : ∀ b ∈ batches_8328_H_LH_0, checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_0
-    root2_H_LH_neg b = true :=
+theorem htree_8328_H_LH_0 : checkTree2DStream batches8328HLH0 root2HLHNeg tree8328HLH0 = true := by decide +kernel
+theorem hbatches_8328_H_LH_0 : ∀ b ∈ batches8328HLH0, checkLeaf2DBatchAnalytic56 cfg8328HLH0
+    root2HLHNeg b = true :=
   (oxForallMem_cons ok_8328_H_LH_0_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_LH_1`. -/
-@[expose] noncomputable def batches_8328_H_LH_1 : List (List Leaf2D) := [b_8328_H_LH_1_0]
-theorem hroot_8328_H_LH_1 : checkCornerRoot2DB cfg_8328_H_LH_1 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches_8328_H_LH_1 : List (List Leaf2D) := [b8328HLH1At0]
+theorem hroot_8328_H_LH_1 : checkCornerRoot2DB cfg_8328_H_LH_1 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_LH_1`. -/
 @[expose] noncomputable def tree_8328_H_LH_1 : Tree2DS :=
   .cert
-theorem htree_8328_H_LH_1 : checkTree2DStream batches_8328_H_LH_1 root2_H_LH_neg tree_8328_H_LH_1 = true := by decide +kernel
+theorem htree_8328_H_LH_1 : checkTree2DStream batches_8328_H_LH_1 root2HLHNeg tree_8328_H_LH_1 = true := by decide +kernel
 theorem hbatches_8328_H_LH_1 : ∀ b ∈ batches_8328_H_LH_1, checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_1
-    root2_H_LH_neg b = true :=
+    root2HLHNeg b = true :=
   (oxForallMem_cons ok_8328_H_LH_1_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_LH_2`. -/
-@[expose] noncomputable def batches_8328_H_LH_2 : List (List Leaf2D) := [b_8328_H_LH_2_0]
-theorem hroot_8328_H_LH_2 : checkCornerRoot2DB cfg_8328_H_LH_2 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches_8328_H_LH_2 : List (List Leaf2D) := [b8328HLH2At0]
+theorem hroot_8328_H_LH_2 : checkCornerRoot2DB cfg_8328_H_LH_2 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_LH_2`. -/
 @[expose] noncomputable def tree_8328_H_LH_2 : Tree2DS :=
   .cert
-theorem htree_8328_H_LH_2 : checkTree2DStream batches_8328_H_LH_2 root2_H_LH_neg tree_8328_H_LH_2 = true := by decide +kernel
+theorem htree_8328_H_LH_2 : checkTree2DStream batches_8328_H_LH_2 root2HLHNeg tree_8328_H_LH_2 = true := by decide +kernel
 theorem hbatches_8328_H_LH_2 : ∀ b ∈ batches_8328_H_LH_2, checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_2
-    root2_H_LH_neg b = true :=
+    root2HLHNeg b = true :=
   (oxForallMem_cons ok_8328_H_LH_2_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_LH_3`. -/
-@[expose] noncomputable def batches_8328_H_LH_3 : List (List Leaf2D) := [b_8328_H_LH_3_0]
-theorem hroot_8328_H_LH_3 : checkCornerRoot2DB cfg_8328_H_LH_3 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches8328HLH3 : List (List Leaf2D) := [b8328HLH3At0]
+theorem hroot_8328_H_LH_3 : checkCornerRoot2DB cfg8328HLH3 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_LH_3`. -/
-@[expose] noncomputable def tree_8328_H_LH_3 : Tree2DS :=
+@[expose] noncomputable def tree8328HLH3 : Tree2DS :=
   .cert
-theorem htree_8328_H_LH_3 : checkTree2DStream batches_8328_H_LH_3 root2_H_LH_neg tree_8328_H_LH_3 = true := by decide +kernel
-theorem hbatches_8328_H_LH_3 : ∀ b ∈ batches_8328_H_LH_3, checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_3
-    root2_H_LH_neg b = true :=
+theorem htree_8328_H_LH_3 : checkTree2DStream batches8328HLH3 root2HLHNeg tree8328HLH3 = true := by decide +kernel
+theorem hbatches_8328_H_LH_3 : ∀ b ∈ batches8328HLH3, checkLeaf2DBatchAnalytic56 cfg8328HLH3
+    root2HLHNeg b = true :=
   (oxForallMem_cons ok_8328_H_LH_3_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_LH_4`. -/
-@[expose] noncomputable def batches_8328_H_LH_4 : List (List Leaf2D) := [b_8328_H_LH_4_0]
-theorem hroot_8328_H_LH_4 : checkCornerRoot2DB cfg_8328_H_LH_4 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches8328HLH4 : List (List Leaf2D) := [b8328HLH4At0]
+theorem hroot_8328_H_LH_4 : checkCornerRoot2DB cfg8328HLH4 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_LH_4`. -/
-@[expose] noncomputable def tree_8328_H_LH_4 : Tree2DS :=
+@[expose] noncomputable def tree8328HLH4 : Tree2DS :=
   .cert
-theorem htree_8328_H_LH_4 : checkTree2DStream batches_8328_H_LH_4 root2_H_LH_neg tree_8328_H_LH_4 = true := by decide +kernel
-theorem hbatches_8328_H_LH_4 : ∀ b ∈ batches_8328_H_LH_4, checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_4
-    root2_H_LH_neg b = true :=
+theorem htree_8328_H_LH_4 : checkTree2DStream batches8328HLH4 root2HLHNeg tree8328HLH4 = true := by decide +kernel
+theorem hbatches_8328_H_LH_4 : ∀ b ∈ batches8328HLH4, checkLeaf2DBatchAnalytic56 cfg8328HLH4
+    root2HLHNeg b = true :=
   (oxForallMem_cons ok_8328_H_LH_4_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_LH_5`. -/
-@[expose] noncomputable def batches_8328_H_LH_5 : List (List Leaf2D) := [b_8328_H_LH_5_0]
-theorem hroot_8328_H_LH_5 : checkCornerRoot2DB cfg_8328_H_LH_5 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches8328HLH5 : List (List Leaf2D) := [b8328HLH5At0]
+theorem hroot_8328_H_LH_5 : checkCornerRoot2DB cfg8328HLH5 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_LH_5`. -/
-@[expose] noncomputable def tree_8328_H_LH_5 : Tree2DS :=
+@[expose] noncomputable def tree8328HLH5 : Tree2DS :=
   .cert
-theorem htree_8328_H_LH_5 : checkTree2DStream batches_8328_H_LH_5 root2_H_LH_neg tree_8328_H_LH_5 = true := by decide +kernel
-theorem hbatches_8328_H_LH_5 : ∀ b ∈ batches_8328_H_LH_5, checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_5
-    root2_H_LH_neg b = true :=
+theorem htree_8328_H_LH_5 : checkTree2DStream batches8328HLH5 root2HLHNeg tree8328HLH5 = true := by decide +kernel
+theorem hbatches_8328_H_LH_5 : ∀ b ∈ batches8328HLH5, checkLeaf2DBatchAnalytic56 cfg8328HLH5
+    root2HLHNeg b = true :=
   (oxForallMem_cons ok_8328_H_LH_5_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_LH_6`. -/
-@[expose] noncomputable def batches_8328_H_LH_6 : List (List Leaf2D) := [b_8328_H_LH_6_0]
-theorem hroot_8328_H_LH_6 : checkCornerRoot2DB cfg_8328_H_LH_6 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches8328HLH6 : List (List Leaf2D) := [b8328HLH6At0]
+theorem hroot_8328_H_LH_6 : checkCornerRoot2DB cfg8328HLH6 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_LH_6`. -/
-@[expose] noncomputable def tree_8328_H_LH_6 : Tree2DS :=
+@[expose] noncomputable def tree8328HLH6 : Tree2DS :=
   .cert
-theorem htree_8328_H_LH_6 : checkTree2DStream batches_8328_H_LH_6 root2_H_LH_neg tree_8328_H_LH_6 = true := by decide +kernel
-theorem hbatches_8328_H_LH_6 : ∀ b ∈ batches_8328_H_LH_6, checkLeaf2DBatchAnalytic56 cfg_8328_H_LH_6
-    root2_H_LH_neg b = true :=
+theorem htree_8328_H_LH_6 : checkTree2DStream batches8328HLH6 root2HLHNeg tree8328HLH6 = true := by decide +kernel
+theorem hbatches_8328_H_LH_6 : ∀ b ∈ batches8328HLH6, checkLeaf2DBatchAnalytic56 cfg8328HLH6
+    root2HLHNeg b = true :=
   (oxForallMem_cons ok_8328_H_LH_6_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_HH_0`. -/
-@[expose] noncomputable def batches_8328_H_HH_0 : List (List Leaf2D) := [b_8328_H_HH_0_0]
-theorem hroot_8328_H_HH_0 : checkCornerRoot2DB cfg_8328_H_HH_0 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches8328HHH0 : List (List Leaf2D) := [b8328HHH0At0]
+theorem hroot_8328_H_HH_0 : checkCornerRoot2DB cfg8328HHH0 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_HH_0`. -/
-@[expose] noncomputable def tree_8328_H_HH_0 : Tree2DS :=
+@[expose] noncomputable def tree8328HHH0 : Tree2DS :=
   (.node 0 ⟨(12927 : Int), 4999⟩
   (.node 1 ⟨(25527 : Int), 9999⟩
     (.node 0 ⟨(25527 : Int), 9999⟩
@@ -1141,179 +1141,179 @@ theorem hroot_8328_H_HH_0 : checkCornerRoot2DB cfg_8328_H_HH_0 root2_H_HH_neg = 
         (.node 1 ⟨(26181 : Int), 9999⟩
           .cert
           .cert)))))
-theorem htree_8328_H_HH_0 : checkTree2DStream batches_8328_H_HH_0 root2_H_HH_neg tree_8328_H_HH_0 = true := by decide +kernel
-theorem hbatches_8328_H_HH_0 : ∀ b ∈ batches_8328_H_HH_0, checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_0
-    root2_H_HH_neg b = true :=
+theorem htree_8328_H_HH_0 : checkTree2DStream batches8328HHH0 root2HHHNeg tree8328HHH0 = true := by decide +kernel
+theorem hbatches_8328_H_HH_0 : ∀ b ∈ batches8328HHH0, checkLeaf2DBatchAnalytic56 cfg8328HHH0
+    root2HHHNeg b = true :=
   (oxForallMem_cons ok_8328_H_HH_0_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_HH_1`. -/
-@[expose] noncomputable def batches_8328_H_HH_1 : List (List Leaf2D) := [b_8328_H_HH_1_0]
-theorem hroot_8328_H_HH_1 : checkCornerRoot2DB cfg_8328_H_HH_1 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches_8328_H_HH_1 : List (List Leaf2D) := [b8328HHH1At0]
+theorem hroot_8328_H_HH_1 : checkCornerRoot2DB cfg_8328_H_HH_1 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_HH_1`. -/
 @[expose] noncomputable def tree_8328_H_HH_1 : Tree2DS :=
   (.node 1 ⟨(12927 : Int), 4999⟩
   .cert
   .cert)
-theorem htree_8328_H_HH_1 : checkTree2DStream batches_8328_H_HH_1 root2_H_HH_neg tree_8328_H_HH_1 = true := by decide +kernel
+theorem htree_8328_H_HH_1 : checkTree2DStream batches_8328_H_HH_1 root2HHHNeg tree_8328_H_HH_1 = true := by decide +kernel
 theorem hbatches_8328_H_HH_1 : ∀ b ∈ batches_8328_H_HH_1, checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_1
-    root2_H_HH_neg b = true :=
+    root2HHHNeg b = true :=
   (oxForallMem_cons ok_8328_H_HH_1_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_HH_2`. -/
-@[expose] noncomputable def batches_8328_H_HH_2 : List (List Leaf2D) := [b_8328_H_HH_2_0]
-theorem hroot_8328_H_HH_2 : checkCornerRoot2DB cfg_8328_H_HH_2 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches_8328_H_HH_2 : List (List Leaf2D) := [b8328HHH2At0]
+theorem hroot_8328_H_HH_2 : checkCornerRoot2DB cfg_8328_H_HH_2 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_HH_2`. -/
 @[expose] noncomputable def tree_8328_H_HH_2 : Tree2DS :=
   .cert
-theorem htree_8328_H_HH_2 : checkTree2DStream batches_8328_H_HH_2 root2_H_HH_neg tree_8328_H_HH_2 = true := by decide +kernel
+theorem htree_8328_H_HH_2 : checkTree2DStream batches_8328_H_HH_2 root2HHHNeg tree_8328_H_HH_2 = true := by decide +kernel
 theorem hbatches_8328_H_HH_2 : ∀ b ∈ batches_8328_H_HH_2, checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_2
-    root2_H_HH_neg b = true :=
+    root2HHHNeg b = true :=
   (oxForallMem_cons ok_8328_H_HH_2_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_HH_3`. -/
-@[expose] noncomputable def batches_8328_H_HH_3 : List (List Leaf2D) := [b_8328_H_HH_3_0]
-theorem hroot_8328_H_HH_3 : checkCornerRoot2DB cfg_8328_H_HH_3 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches8328HHH3 : List (List Leaf2D) := [b8328HHH3At0]
+theorem hroot_8328_H_HH_3 : checkCornerRoot2DB cfg8328HHH3 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_HH_3`. -/
-@[expose] noncomputable def tree_8328_H_HH_3 : Tree2DS :=
+@[expose] noncomputable def tree8328HHH3 : Tree2DS :=
   .cert
-theorem htree_8328_H_HH_3 : checkTree2DStream batches_8328_H_HH_3 root2_H_HH_neg tree_8328_H_HH_3 = true := by decide +kernel
-theorem hbatches_8328_H_HH_3 : ∀ b ∈ batches_8328_H_HH_3, checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_3
-    root2_H_HH_neg b = true :=
+theorem htree_8328_H_HH_3 : checkTree2DStream batches8328HHH3 root2HHHNeg tree8328HHH3 = true := by decide +kernel
+theorem hbatches_8328_H_HH_3 : ∀ b ∈ batches8328HHH3, checkLeaf2DBatchAnalytic56 cfg8328HHH3
+    root2HHHNeg b = true :=
   (oxForallMem_cons ok_8328_H_HH_3_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_HH_4`. -/
-@[expose] noncomputable def batches_8328_H_HH_4 : List (List Leaf2D) := [b_8328_H_HH_4_0]
-theorem hroot_8328_H_HH_4 : checkCornerRoot2DB cfg_8328_H_HH_4 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches8328HHH4 : List (List Leaf2D) := [b8328HHH4At0]
+theorem hroot_8328_H_HH_4 : checkCornerRoot2DB cfg8328HHH4 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_HH_4`. -/
-@[expose] noncomputable def tree_8328_H_HH_4 : Tree2DS :=
+@[expose] noncomputable def tree8328HHH4 : Tree2DS :=
   .cert
-theorem htree_8328_H_HH_4 : checkTree2DStream batches_8328_H_HH_4 root2_H_HH_neg tree_8328_H_HH_4 = true := by decide +kernel
-theorem hbatches_8328_H_HH_4 : ∀ b ∈ batches_8328_H_HH_4, checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_4
-    root2_H_HH_neg b = true :=
+theorem htree_8328_H_HH_4 : checkTree2DStream batches8328HHH4 root2HHHNeg tree8328HHH4 = true := by decide +kernel
+theorem hbatches_8328_H_HH_4 : ∀ b ∈ batches8328HHH4, checkLeaf2DBatchAnalytic56 cfg8328HHH4
+    root2HHHNeg b = true :=
   (oxForallMem_cons ok_8328_H_HH_4_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_HH_5`. -/
-@[expose] noncomputable def batches_8328_H_HH_5 : List (List Leaf2D) := [b_8328_H_HH_5_0]
-theorem hroot_8328_H_HH_5 : checkCornerRoot2DB cfg_8328_H_HH_5 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches8328HHH5 : List (List Leaf2D) := [b8328HHH5At0]
+theorem hroot_8328_H_HH_5 : checkCornerRoot2DB cfg8328HHH5 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_HH_5`. -/
-@[expose] noncomputable def tree_8328_H_HH_5 : Tree2DS :=
+@[expose] noncomputable def tree8328HHH5 : Tree2DS :=
   .cert
-theorem htree_8328_H_HH_5 : checkTree2DStream batches_8328_H_HH_5 root2_H_HH_neg tree_8328_H_HH_5 = true := by decide +kernel
-theorem hbatches_8328_H_HH_5 : ∀ b ∈ batches_8328_H_HH_5, checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_5
-    root2_H_HH_neg b = true :=
+theorem htree_8328_H_HH_5 : checkTree2DStream batches8328HHH5 root2HHHNeg tree8328HHH5 = true := by decide +kernel
+theorem hbatches_8328_H_HH_5 : ∀ b ∈ batches8328HHH5, checkLeaf2DBatchAnalytic56 cfg8328HHH5
+    root2HHHNeg b = true :=
   (oxForallMem_cons ok_8328_H_HH_5_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_8328_H_HH_6`. -/
-@[expose] noncomputable def batches_8328_H_HH_6 : List (List Leaf2D) := [b_8328_H_HH_6_0]
-theorem hroot_8328_H_HH_6 : checkCornerRoot2DB cfg_8328_H_HH_6 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches8328HHH6 : List (List Leaf2D) := [b8328HHH6At0]
+theorem hroot_8328_H_HH_6 : checkCornerRoot2DB cfg8328HHH6 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_8328_H_HH_6`. -/
-@[expose] noncomputable def tree_8328_H_HH_6 : Tree2DS :=
+@[expose] noncomputable def tree8328HHH6 : Tree2DS :=
   .cert
-theorem htree_8328_H_HH_6 : checkTree2DStream batches_8328_H_HH_6 root2_H_HH_neg tree_8328_H_HH_6 = true := by decide +kernel
-theorem hbatches_8328_H_HH_6 : ∀ b ∈ batches_8328_H_HH_6, checkLeaf2DBatchAnalytic56 cfg_8328_H_HH_6
-    root2_H_HH_neg b = true :=
+theorem htree_8328_H_HH_6 : checkTree2DStream batches8328HHH6 root2HHHNeg tree8328HHH6 = true := by decide +kernel
+theorem hbatches_8328_H_HH_6 : ∀ b ∈ batches8328HHH6, checkLeaf2DBatchAnalytic56 cfg8328HHH6
+    root2HHHNeg b = true :=
   (oxForallMem_cons ok_8328_H_HH_6_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LL_0`. -/
-@[expose] noncomputable def batches_5400b_H_LL_0 : List (List Leaf2D) := [b_5400b_H_LL_0_0]
-theorem hroot_5400b_H_LL_0 : checkCornerRoot2DB cfg_5400b_H_LL_0 root2_H_LL = true := by decide +kernel
+@[expose] noncomputable def batches5400bHLL0 : List (List Leaf2D) := [b5400bHLL0At0]
+theorem hroot_5400b_H_LL_0 : checkCornerRoot2DB cfg5400bHLL0 root2HLL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LL_0`. -/
-@[expose] noncomputable def tree_5400b_H_LL_0 : Tree2DS :=
+@[expose] noncomputable def tree5400bHLL0 : Tree2DS :=
   (.node 0 ⟨(9967 : Int), 3999⟩
   .cert
   (.node 1 ⟨(9967 : Int), 3999⟩
     .cert
     .cert))
-theorem htree_5400b_H_LL_0 : checkTree2DStream batches_5400b_H_LL_0 root2_H_LL tree_5400b_H_LL_0 = true := by decide +kernel
-theorem hbatches_5400b_H_LL_0 : ∀ b ∈ batches_5400b_H_LL_0, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LL_0 root2_H_LL b = true :=
+theorem htree_5400b_H_LL_0 : checkTree2DStream batches5400bHLL0 root2HLL tree5400bHLL0 = true := by decide +kernel
+theorem hbatches_5400b_H_LL_0 : ∀ b ∈ batches5400bHLL0, checkLeaf2DBatchAnalytic56
+    cfg5400bHLL0 root2HLL b = true :=
   (oxForallMem_cons ok_5400b_H_LL_0_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LL_1`. -/
-@[expose] noncomputable def batches_5400b_H_LL_1 : List (List Leaf2D) := [b_5400b_H_LL_1_0]
-theorem hroot_5400b_H_LL_1 : checkCornerRoot2DB cfg_5400b_H_LL_1 root2_H_LL = true := by decide +kernel
+@[expose] noncomputable def batches_5400b_H_LL_1 : List (List Leaf2D) := [b5400bHLL1At0]
+theorem hroot_5400b_H_LL_1 : checkCornerRoot2DB cfg_5400b_H_LL_1 root2HLL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LL_1`. -/
 @[expose] noncomputable def tree_5400b_H_LL_1 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LL_1 : checkTree2DStream batches_5400b_H_LL_1 root2_H_LL tree_5400b_H_LL_1 = true := by decide +kernel
+theorem htree_5400b_H_LL_1 : checkTree2DStream batches_5400b_H_LL_1 root2HLL tree_5400b_H_LL_1 = true := by decide +kernel
 theorem hbatches_5400b_H_LL_1 : ∀ b ∈ batches_5400b_H_LL_1, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LL_1 root2_H_LL b = true :=
+    cfg_5400b_H_LL_1 root2HLL b = true :=
   (oxForallMem_cons ok_5400b_H_LL_1_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LL_2`. -/
-@[expose] noncomputable def batches_5400b_H_LL_2 : List (List Leaf2D) := [b_5400b_H_LL_2_0]
-theorem hroot_5400b_H_LL_2 : checkCornerRoot2DB cfg_5400b_H_LL_2 root2_H_LL = true := by decide +kernel
+@[expose] noncomputable def batches_5400b_H_LL_2 : List (List Leaf2D) := [b5400bHLL2At0]
+theorem hroot_5400b_H_LL_2 : checkCornerRoot2DB cfg_5400b_H_LL_2 root2HLL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LL_2`. -/
 @[expose] noncomputable def tree_5400b_H_LL_2 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LL_2 : checkTree2DStream batches_5400b_H_LL_2 root2_H_LL tree_5400b_H_LL_2 = true := by decide +kernel
+theorem htree_5400b_H_LL_2 : checkTree2DStream batches_5400b_H_LL_2 root2HLL tree_5400b_H_LL_2 = true := by decide +kernel
 theorem hbatches_5400b_H_LL_2 : ∀ b ∈ batches_5400b_H_LL_2, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LL_2 root2_H_LL b = true :=
+    cfg_5400b_H_LL_2 root2HLL b = true :=
   (oxForallMem_cons ok_5400b_H_LL_2_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LL_3`. -/
-@[expose] noncomputable def batches_5400b_H_LL_3 : List (List Leaf2D) := [b_5400b_H_LL_3_0]
-theorem hroot_5400b_H_LL_3 : checkCornerRoot2DB cfg_5400b_H_LL_3 root2_H_LL = true := by decide +kernel
+@[expose] noncomputable def batches5400bHLL3 : List (List Leaf2D) := [b5400bHLL3At0]
+theorem hroot_5400b_H_LL_3 : checkCornerRoot2DB cfg5400bHLL3 root2HLL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LL_3`. -/
-@[expose] noncomputable def tree_5400b_H_LL_3 : Tree2DS :=
+@[expose] noncomputable def tree5400bHLL3 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LL_3 : checkTree2DStream batches_5400b_H_LL_3 root2_H_LL tree_5400b_H_LL_3 = true := by decide +kernel
-theorem hbatches_5400b_H_LL_3 : ∀ b ∈ batches_5400b_H_LL_3, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LL_3 root2_H_LL b = true :=
+theorem htree_5400b_H_LL_3 : checkTree2DStream batches5400bHLL3 root2HLL tree5400bHLL3 = true := by decide +kernel
+theorem hbatches_5400b_H_LL_3 : ∀ b ∈ batches5400bHLL3, checkLeaf2DBatchAnalytic56
+    cfg5400bHLL3 root2HLL b = true :=
   (oxForallMem_cons ok_5400b_H_LL_3_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LL_4`. -/
-@[expose] noncomputable def batches_5400b_H_LL_4 : List (List Leaf2D) := [b_5400b_H_LL_4_0]
-theorem hroot_5400b_H_LL_4 : checkCornerRoot2DB cfg_5400b_H_LL_4 root2_H_LL = true := by decide +kernel
+@[expose] noncomputable def batches5400bHLL4 : List (List Leaf2D) := [b5400bHLL4At0]
+theorem hroot_5400b_H_LL_4 : checkCornerRoot2DB cfg5400bHLL4 root2HLL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LL_4`. -/
-@[expose] noncomputable def tree_5400b_H_LL_4 : Tree2DS :=
+@[expose] noncomputable def tree5400bHLL4 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LL_4 : checkTree2DStream batches_5400b_H_LL_4 root2_H_LL tree_5400b_H_LL_4 = true := by decide +kernel
-theorem hbatches_5400b_H_LL_4 : ∀ b ∈ batches_5400b_H_LL_4, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LL_4 root2_H_LL b = true :=
+theorem htree_5400b_H_LL_4 : checkTree2DStream batches5400bHLL4 root2HLL tree5400bHLL4 = true := by decide +kernel
+theorem hbatches_5400b_H_LL_4 : ∀ b ∈ batches5400bHLL4, checkLeaf2DBatchAnalytic56
+    cfg5400bHLL4 root2HLL b = true :=
   (oxForallMem_cons ok_5400b_H_LL_4_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LL_5`. -/
-@[expose] noncomputable def batches_5400b_H_LL_5 : List (List Leaf2D) := [b_5400b_H_LL_5_0]
-theorem hroot_5400b_H_LL_5 : checkCornerRoot2DB cfg_5400b_H_LL_5 root2_H_LL = true := by decide +kernel
+@[expose] noncomputable def batches5400bHLL5 : List (List Leaf2D) := [b5400bHLL5At0]
+theorem hroot_5400b_H_LL_5 : checkCornerRoot2DB cfg5400bHLL5 root2HLL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LL_5`. -/
-@[expose] noncomputable def tree_5400b_H_LL_5 : Tree2DS :=
+@[expose] noncomputable def tree5400bHLL5 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LL_5 : checkTree2DStream batches_5400b_H_LL_5 root2_H_LL tree_5400b_H_LL_5 = true := by decide +kernel
-theorem hbatches_5400b_H_LL_5 : ∀ b ∈ batches_5400b_H_LL_5, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LL_5 root2_H_LL b = true :=
+theorem htree_5400b_H_LL_5 : checkTree2DStream batches5400bHLL5 root2HLL tree5400bHLL5 = true := by decide +kernel
+theorem hbatches_5400b_H_LL_5 : ∀ b ∈ batches5400bHLL5, checkLeaf2DBatchAnalytic56
+    cfg5400bHLL5 root2HLL b = true :=
   (oxForallMem_cons ok_5400b_H_LL_5_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LL_6`. -/
-@[expose] noncomputable def batches_5400b_H_LL_6 : List (List Leaf2D) := [b_5400b_H_LL_6_0]
-theorem hroot_5400b_H_LL_6 : checkCornerRoot2DB cfg_5400b_H_LL_6 root2_H_LL = true := by decide +kernel
+@[expose] noncomputable def batches5400bHLL6 : List (List Leaf2D) := [b5400bHLL6At0]
+theorem hroot_5400b_H_LL_6 : checkCornerRoot2DB cfg5400bHLL6 root2HLL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LL_6`. -/
-@[expose] noncomputable def tree_5400b_H_LL_6 : Tree2DS :=
+@[expose] noncomputable def tree5400bHLL6 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LL_6 : checkTree2DStream batches_5400b_H_LL_6 root2_H_LL tree_5400b_H_LL_6 = true := by decide +kernel
-theorem hbatches_5400b_H_LL_6 : ∀ b ∈ batches_5400b_H_LL_6, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LL_6 root2_H_LL b = true :=
+theorem htree_5400b_H_LL_6 : checkTree2DStream batches5400bHLL6 root2HLL tree5400bHLL6 = true := by decide +kernel
+theorem hbatches_5400b_H_LL_6 : ∀ b ∈ batches5400bHLL6, checkLeaf2DBatchAnalytic56
+    cfg5400bHLL6 root2HLL b = true :=
   (oxForallMem_cons ok_5400b_H_LL_6_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HL_0`. -/
-@[expose] noncomputable def batches_5400b_H_HL_0 : List (List Leaf2D) := [b_5400b_H_HL_0_0]
-theorem hroot_5400b_H_HL_0 : checkCornerRoot2DB cfg_5400b_H_HL_0 root2_H_HL = true := by decide +kernel
+@[expose] noncomputable def batches5400bHHL0 : List (List Leaf2D) := [b5400bHHL0At0]
+theorem hroot_5400b_H_HL_0 : checkCornerRoot2DB cfg5400bHHL0 root2HHL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HL_0`. -/
-@[expose] noncomputable def tree_5400b_H_HL_0 : Tree2DS :=
+@[expose] noncomputable def tree5400bHHL0 : Tree2DS :=
   (.node 0 ⟨(25527 : Int), 9999⟩
   (.node 1 ⟨(9967 : Int), 3999⟩
     .cert
@@ -1325,89 +1325,89 @@ theorem hroot_5400b_H_HL_0 : checkCornerRoot2DB cfg_5400b_H_HL_0 root2_H_HL = tr
     (.node 0 ⟨(26181 : Int), 9999⟩
       .cert
       .cert)))
-theorem htree_5400b_H_HL_0 : checkTree2DStream batches_5400b_H_HL_0 root2_H_HL tree_5400b_H_HL_0 = true := by decide +kernel
-theorem hbatches_5400b_H_HL_0 : ∀ b ∈ batches_5400b_H_HL_0, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HL_0 root2_H_HL b = true :=
+theorem htree_5400b_H_HL_0 : checkTree2DStream batches5400bHHL0 root2HHL tree5400bHHL0 = true := by decide +kernel
+theorem hbatches_5400b_H_HL_0 : ∀ b ∈ batches5400bHHL0, checkLeaf2DBatchAnalytic56
+    cfg5400bHHL0 root2HHL b = true :=
   (oxForallMem_cons ok_5400b_H_HL_0_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HL_1`. -/
-@[expose] noncomputable def batches_5400b_H_HL_1 : List (List Leaf2D) := [b_5400b_H_HL_1_0]
-theorem hroot_5400b_H_HL_1 : checkCornerRoot2DB cfg_5400b_H_HL_1 root2_H_HL = true := by decide +kernel
+@[expose] noncomputable def batches_5400b_H_HL_1 : List (List Leaf2D) := [b5400bHHL1At0]
+theorem hroot_5400b_H_HL_1 : checkCornerRoot2DB cfg_5400b_H_HL_1 root2HHL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HL_1`. -/
 @[expose] noncomputable def tree_5400b_H_HL_1 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HL_1 : checkTree2DStream batches_5400b_H_HL_1 root2_H_HL tree_5400b_H_HL_1 = true := by decide +kernel
+theorem htree_5400b_H_HL_1 : checkTree2DStream batches_5400b_H_HL_1 root2HHL tree_5400b_H_HL_1 = true := by decide +kernel
 theorem hbatches_5400b_H_HL_1 : ∀ b ∈ batches_5400b_H_HL_1, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HL_1 root2_H_HL b = true :=
+    cfg_5400b_H_HL_1 root2HHL b = true :=
   (oxForallMem_cons ok_5400b_H_HL_1_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HL_2`. -/
-@[expose] noncomputable def batches_5400b_H_HL_2 : List (List Leaf2D) := [b_5400b_H_HL_2_0]
-theorem hroot_5400b_H_HL_2 : checkCornerRoot2DB cfg_5400b_H_HL_2 root2_H_HL = true := by decide +kernel
+@[expose] noncomputable def batches_5400b_H_HL_2 : List (List Leaf2D) := [b5400bHHL2At0]
+theorem hroot_5400b_H_HL_2 : checkCornerRoot2DB cfg_5400b_H_HL_2 root2HHL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HL_2`. -/
 @[expose] noncomputable def tree_5400b_H_HL_2 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HL_2 : checkTree2DStream batches_5400b_H_HL_2 root2_H_HL tree_5400b_H_HL_2 = true := by decide +kernel
+theorem htree_5400b_H_HL_2 : checkTree2DStream batches_5400b_H_HL_2 root2HHL tree_5400b_H_HL_2 = true := by decide +kernel
 theorem hbatches_5400b_H_HL_2 : ∀ b ∈ batches_5400b_H_HL_2, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HL_2 root2_H_HL b = true :=
+    cfg_5400b_H_HL_2 root2HHL b = true :=
   (oxForallMem_cons ok_5400b_H_HL_2_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HL_3`. -/
-@[expose] noncomputable def batches_5400b_H_HL_3 : List (List Leaf2D) := [b_5400b_H_HL_3_0]
-theorem hroot_5400b_H_HL_3 : checkCornerRoot2DB cfg_5400b_H_HL_3 root2_H_HL = true := by decide +kernel
+@[expose] noncomputable def batches5400bHHL3 : List (List Leaf2D) := [b5400bHHL3At0]
+theorem hroot_5400b_H_HL_3 : checkCornerRoot2DB cfg5400bHHL3 root2HHL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HL_3`. -/
-@[expose] noncomputable def tree_5400b_H_HL_3 : Tree2DS :=
+@[expose] noncomputable def tree5400bHHL3 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HL_3 : checkTree2DStream batches_5400b_H_HL_3 root2_H_HL tree_5400b_H_HL_3 = true := by decide +kernel
-theorem hbatches_5400b_H_HL_3 : ∀ b ∈ batches_5400b_H_HL_3, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HL_3 root2_H_HL b = true :=
+theorem htree_5400b_H_HL_3 : checkTree2DStream batches5400bHHL3 root2HHL tree5400bHHL3 = true := by decide +kernel
+theorem hbatches_5400b_H_HL_3 : ∀ b ∈ batches5400bHHL3, checkLeaf2DBatchAnalytic56
+    cfg5400bHHL3 root2HHL b = true :=
   (oxForallMem_cons ok_5400b_H_HL_3_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HL_4`. -/
-@[expose] noncomputable def batches_5400b_H_HL_4 : List (List Leaf2D) := [b_5400b_H_HL_4_0]
-theorem hroot_5400b_H_HL_4 : checkCornerRoot2DB cfg_5400b_H_HL_4 root2_H_HL = true := by decide +kernel
+@[expose] noncomputable def batches5400bHHL4 : List (List Leaf2D) := [b5400bHHL4At0]
+theorem hroot_5400b_H_HL_4 : checkCornerRoot2DB cfg5400bHHL4 root2HHL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HL_4`. -/
-@[expose] noncomputable def tree_5400b_H_HL_4 : Tree2DS :=
+@[expose] noncomputable def tree5400bHHL4 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HL_4 : checkTree2DStream batches_5400b_H_HL_4 root2_H_HL tree_5400b_H_HL_4 = true := by decide +kernel
-theorem hbatches_5400b_H_HL_4 : ∀ b ∈ batches_5400b_H_HL_4, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HL_4 root2_H_HL b = true :=
+theorem htree_5400b_H_HL_4 : checkTree2DStream batches5400bHHL4 root2HHL tree5400bHHL4 = true := by decide +kernel
+theorem hbatches_5400b_H_HL_4 : ∀ b ∈ batches5400bHHL4, checkLeaf2DBatchAnalytic56
+    cfg5400bHHL4 root2HHL b = true :=
   (oxForallMem_cons ok_5400b_H_HL_4_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HL_5`. -/
-@[expose] noncomputable def batches_5400b_H_HL_5 : List (List Leaf2D) := [b_5400b_H_HL_5_0]
-theorem hroot_5400b_H_HL_5 : checkCornerRoot2DB cfg_5400b_H_HL_5 root2_H_HL = true := by decide +kernel
+@[expose] noncomputable def batches5400bHHL5 : List (List Leaf2D) := [b5400bHHL5At0]
+theorem hroot_5400b_H_HL_5 : checkCornerRoot2DB cfg5400bHHL5 root2HHL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HL_5`. -/
-@[expose] noncomputable def tree_5400b_H_HL_5 : Tree2DS :=
+@[expose] noncomputable def tree5400bHHL5 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HL_5 : checkTree2DStream batches_5400b_H_HL_5 root2_H_HL tree_5400b_H_HL_5 = true := by decide +kernel
-theorem hbatches_5400b_H_HL_5 : ∀ b ∈ batches_5400b_H_HL_5, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HL_5 root2_H_HL b = true :=
+theorem htree_5400b_H_HL_5 : checkTree2DStream batches5400bHHL5 root2HHL tree5400bHHL5 = true := by decide +kernel
+theorem hbatches_5400b_H_HL_5 : ∀ b ∈ batches5400bHHL5, checkLeaf2DBatchAnalytic56
+    cfg5400bHHL5 root2HHL b = true :=
   (oxForallMem_cons ok_5400b_H_HL_5_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HL_6`. -/
-@[expose] noncomputable def batches_5400b_H_HL_6 : List (List Leaf2D) := [b_5400b_H_HL_6_0]
-theorem hroot_5400b_H_HL_6 : checkCornerRoot2DB cfg_5400b_H_HL_6 root2_H_HL = true := by decide +kernel
+@[expose] noncomputable def batches5400bHHL6 : List (List Leaf2D) := [b5400bHHL6At0]
+theorem hroot_5400b_H_HL_6 : checkCornerRoot2DB cfg5400bHHL6 root2HHL = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HL_6`. -/
-@[expose] noncomputable def tree_5400b_H_HL_6 : Tree2DS :=
+@[expose] noncomputable def tree5400bHHL6 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HL_6 : checkTree2DStream batches_5400b_H_HL_6 root2_H_HL tree_5400b_H_HL_6 = true := by decide +kernel
-theorem hbatches_5400b_H_HL_6 : ∀ b ∈ batches_5400b_H_HL_6, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HL_6 root2_H_HL b = true :=
+theorem htree_5400b_H_HL_6 : checkTree2DStream batches5400bHHL6 root2HHL tree5400bHHL6 = true := by decide +kernel
+theorem hbatches_5400b_H_HL_6 : ∀ b ∈ batches5400bHHL6, checkLeaf2DBatchAnalytic56
+    cfg5400bHHL6 root2HHL b = true :=
   (oxForallMem_cons ok_5400b_H_HL_6_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LH_0`. -/
-@[expose] noncomputable def batches_5400b_H_LH_0 : List (List Leaf2D) := [b_5400b_H_LH_0_0]
-theorem hroot_5400b_H_LH_0 : checkCornerRoot2DB cfg_5400b_H_LH_0 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches5400bHLH0 : List (List Leaf2D) := [b5400bHLH0At0]
+theorem hroot_5400b_H_LH_0 : checkCornerRoot2DB cfg5400bHLH0 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LH_0`. -/
-@[expose] noncomputable def tree_5400b_H_LH_0 : Tree2DS :=
+@[expose] noncomputable def tree5400bHLH0 : Tree2DS :=
   (.node 1 ⟨(25527 : Int), 9999⟩
   (.node 0 ⟨(9967 : Int), 3999⟩
     .cert
@@ -1419,89 +1419,89 @@ theorem hroot_5400b_H_LH_0 : checkCornerRoot2DB cfg_5400b_H_LH_0 root2_H_LH_neg 
     (.node 1 ⟨(26181 : Int), 9999⟩
       .cert
       .cert)))
-theorem htree_5400b_H_LH_0 : checkTree2DStream batches_5400b_H_LH_0 root2_H_LH_neg tree_5400b_H_LH_0 = true := by decide +kernel
-theorem hbatches_5400b_H_LH_0 : ∀ b ∈ batches_5400b_H_LH_0, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LH_0 root2_H_LH_neg b = true :=
+theorem htree_5400b_H_LH_0 : checkTree2DStream batches5400bHLH0 root2HLHNeg tree5400bHLH0 = true := by decide +kernel
+theorem hbatches_5400b_H_LH_0 : ∀ b ∈ batches5400bHLH0, checkLeaf2DBatchAnalytic56
+    cfg5400bHLH0 root2HLHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_LH_0_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LH_1`. -/
-@[expose] noncomputable def batches_5400b_H_LH_1 : List (List Leaf2D) := [b_5400b_H_LH_1_0]
-theorem hroot_5400b_H_LH_1 : checkCornerRoot2DB cfg_5400b_H_LH_1 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches_5400b_H_LH_1 : List (List Leaf2D) := [b5400bHLH1At0]
+theorem hroot_5400b_H_LH_1 : checkCornerRoot2DB cfg_5400b_H_LH_1 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LH_1`. -/
 @[expose] noncomputable def tree_5400b_H_LH_1 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LH_1 : checkTree2DStream batches_5400b_H_LH_1 root2_H_LH_neg tree_5400b_H_LH_1 = true := by decide +kernel
+theorem htree_5400b_H_LH_1 : checkTree2DStream batches_5400b_H_LH_1 root2HLHNeg tree_5400b_H_LH_1 = true := by decide +kernel
 theorem hbatches_5400b_H_LH_1 : ∀ b ∈ batches_5400b_H_LH_1, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LH_1 root2_H_LH_neg b = true :=
+    cfg_5400b_H_LH_1 root2HLHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_LH_1_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LH_2`. -/
-@[expose] noncomputable def batches_5400b_H_LH_2 : List (List Leaf2D) := [b_5400b_H_LH_2_0]
-theorem hroot_5400b_H_LH_2 : checkCornerRoot2DB cfg_5400b_H_LH_2 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches_5400b_H_LH_2 : List (List Leaf2D) := [b5400bHLH2At0]
+theorem hroot_5400b_H_LH_2 : checkCornerRoot2DB cfg_5400b_H_LH_2 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LH_2`. -/
 @[expose] noncomputable def tree_5400b_H_LH_2 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LH_2 : checkTree2DStream batches_5400b_H_LH_2 root2_H_LH_neg tree_5400b_H_LH_2 = true := by decide +kernel
+theorem htree_5400b_H_LH_2 : checkTree2DStream batches_5400b_H_LH_2 root2HLHNeg tree_5400b_H_LH_2 = true := by decide +kernel
 theorem hbatches_5400b_H_LH_2 : ∀ b ∈ batches_5400b_H_LH_2, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LH_2 root2_H_LH_neg b = true :=
+    cfg_5400b_H_LH_2 root2HLHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_LH_2_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LH_3`. -/
-@[expose] noncomputable def batches_5400b_H_LH_3 : List (List Leaf2D) := [b_5400b_H_LH_3_0]
-theorem hroot_5400b_H_LH_3 : checkCornerRoot2DB cfg_5400b_H_LH_3 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches5400bHLH3 : List (List Leaf2D) := [b5400bHLH3At0]
+theorem hroot_5400b_H_LH_3 : checkCornerRoot2DB cfg5400bHLH3 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LH_3`. -/
-@[expose] noncomputable def tree_5400b_H_LH_3 : Tree2DS :=
+@[expose] noncomputable def tree5400bHLH3 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LH_3 : checkTree2DStream batches_5400b_H_LH_3 root2_H_LH_neg tree_5400b_H_LH_3 = true := by decide +kernel
-theorem hbatches_5400b_H_LH_3 : ∀ b ∈ batches_5400b_H_LH_3, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LH_3 root2_H_LH_neg b = true :=
+theorem htree_5400b_H_LH_3 : checkTree2DStream batches5400bHLH3 root2HLHNeg tree5400bHLH3 = true := by decide +kernel
+theorem hbatches_5400b_H_LH_3 : ∀ b ∈ batches5400bHLH3, checkLeaf2DBatchAnalytic56
+    cfg5400bHLH3 root2HLHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_LH_3_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LH_4`. -/
-@[expose] noncomputable def batches_5400b_H_LH_4 : List (List Leaf2D) := [b_5400b_H_LH_4_0]
-theorem hroot_5400b_H_LH_4 : checkCornerRoot2DB cfg_5400b_H_LH_4 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches5400bHLH4 : List (List Leaf2D) := [b5400bHLH4At0]
+theorem hroot_5400b_H_LH_4 : checkCornerRoot2DB cfg5400bHLH4 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LH_4`. -/
-@[expose] noncomputable def tree_5400b_H_LH_4 : Tree2DS :=
+@[expose] noncomputable def tree5400bHLH4 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LH_4 : checkTree2DStream batches_5400b_H_LH_4 root2_H_LH_neg tree_5400b_H_LH_4 = true := by decide +kernel
-theorem hbatches_5400b_H_LH_4 : ∀ b ∈ batches_5400b_H_LH_4, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LH_4 root2_H_LH_neg b = true :=
+theorem htree_5400b_H_LH_4 : checkTree2DStream batches5400bHLH4 root2HLHNeg tree5400bHLH4 = true := by decide +kernel
+theorem hbatches_5400b_H_LH_4 : ∀ b ∈ batches5400bHLH4, checkLeaf2DBatchAnalytic56
+    cfg5400bHLH4 root2HLHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_LH_4_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LH_5`. -/
-@[expose] noncomputable def batches_5400b_H_LH_5 : List (List Leaf2D) := [b_5400b_H_LH_5_0]
-theorem hroot_5400b_H_LH_5 : checkCornerRoot2DB cfg_5400b_H_LH_5 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches5400bHLH5 : List (List Leaf2D) := [b5400bHLH5At0]
+theorem hroot_5400b_H_LH_5 : checkCornerRoot2DB cfg5400bHLH5 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LH_5`. -/
-@[expose] noncomputable def tree_5400b_H_LH_5 : Tree2DS :=
+@[expose] noncomputable def tree5400bHLH5 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LH_5 : checkTree2DStream batches_5400b_H_LH_5 root2_H_LH_neg tree_5400b_H_LH_5 = true := by decide +kernel
-theorem hbatches_5400b_H_LH_5 : ∀ b ∈ batches_5400b_H_LH_5, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LH_5 root2_H_LH_neg b = true :=
+theorem htree_5400b_H_LH_5 : checkTree2DStream batches5400bHLH5 root2HLHNeg tree5400bHLH5 = true := by decide +kernel
+theorem hbatches_5400b_H_LH_5 : ∀ b ∈ batches5400bHLH5, checkLeaf2DBatchAnalytic56
+    cfg5400bHLH5 root2HLHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_LH_5_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_LH_6`. -/
-@[expose] noncomputable def batches_5400b_H_LH_6 : List (List Leaf2D) := [b_5400b_H_LH_6_0]
-theorem hroot_5400b_H_LH_6 : checkCornerRoot2DB cfg_5400b_H_LH_6 root2_H_LH_neg = true := by decide +kernel
+@[expose] noncomputable def batches5400bHLH6 : List (List Leaf2D) := [b5400bHLH6At0]
+theorem hroot_5400b_H_LH_6 : checkCornerRoot2DB cfg5400bHLH6 root2HLHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_LH_6`. -/
-@[expose] noncomputable def tree_5400b_H_LH_6 : Tree2DS :=
+@[expose] noncomputable def tree5400bHLH6 : Tree2DS :=
   .cert
-theorem htree_5400b_H_LH_6 : checkTree2DStream batches_5400b_H_LH_6 root2_H_LH_neg tree_5400b_H_LH_6 = true := by decide +kernel
-theorem hbatches_5400b_H_LH_6 : ∀ b ∈ batches_5400b_H_LH_6, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_LH_6 root2_H_LH_neg b = true :=
+theorem htree_5400b_H_LH_6 : checkTree2DStream batches5400bHLH6 root2HLHNeg tree5400bHLH6 = true := by decide +kernel
+theorem hbatches_5400b_H_LH_6 : ∀ b ∈ batches5400bHLH6, checkLeaf2DBatchAnalytic56
+    cfg5400bHLH6 root2HLHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_LH_6_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HH_0`. -/
-@[expose] noncomputable def batches_5400b_H_HH_0 : List (List Leaf2D) := [b_5400b_H_HH_0_0]
-theorem hroot_5400b_H_HH_0 : checkCornerRoot2DB cfg_5400b_H_HH_0 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches5400bHHH0 : List (List Leaf2D) := [b5400bHHH0At0]
+theorem hroot_5400b_H_HH_0 : checkCornerRoot2DB cfg5400bHHH0 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HH_0`. -/
-@[expose] noncomputable def tree_5400b_H_HH_0 : Tree2DS :=
+@[expose] noncomputable def tree5400bHHH0 : Tree2DS :=
   (.node 0 ⟨(25527 : Int), 9999⟩
   (.node 1 ⟨(25527 : Int), 9999⟩
     (.node 0 ⟨(50727 : Int), 19999⟩
@@ -1535,86 +1535,86 @@ theorem hroot_5400b_H_HH_0 : checkCornerRoot2DB cfg_5400b_H_HH_0 root2_H_HH_neg 
           (.node 1 ⟨(26181 : Int), 9999⟩
             .cert
             .cert))))))
-theorem htree_5400b_H_HH_0 : checkTree2DStream batches_5400b_H_HH_0 root2_H_HH_neg tree_5400b_H_HH_0 = true := by decide +kernel
-theorem hbatches_5400b_H_HH_0 : ∀ b ∈ batches_5400b_H_HH_0, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HH_0 root2_H_HH_neg b = true :=
+theorem htree_5400b_H_HH_0 : checkTree2DStream batches5400bHHH0 root2HHHNeg tree5400bHHH0 = true := by decide +kernel
+theorem hbatches_5400b_H_HH_0 : ∀ b ∈ batches5400bHHH0, checkLeaf2DBatchAnalytic56
+    cfg5400bHHH0 root2HHHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_HH_0_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HH_1`. -/
-@[expose] noncomputable def batches_5400b_H_HH_1 : List (List Leaf2D) := [b_5400b_H_HH_1_0]
-theorem hroot_5400b_H_HH_1 : checkCornerRoot2DB cfg_5400b_H_HH_1 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches_5400b_H_HH_1 : List (List Leaf2D) := [b5400bHHH1At0]
+theorem hroot_5400b_H_HH_1 : checkCornerRoot2DB cfg_5400b_H_HH_1 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HH_1`. -/
 @[expose] noncomputable def tree_5400b_H_HH_1 : Tree2DS :=
   (.node 0 ⟨(12927 : Int), 4999⟩
   .cert
   .cert)
-theorem htree_5400b_H_HH_1 : checkTree2DStream batches_5400b_H_HH_1 root2_H_HH_neg tree_5400b_H_HH_1 = true := by decide +kernel
+theorem htree_5400b_H_HH_1 : checkTree2DStream batches_5400b_H_HH_1 root2HHHNeg tree_5400b_H_HH_1 = true := by decide +kernel
 theorem hbatches_5400b_H_HH_1 : ∀ b ∈ batches_5400b_H_HH_1, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HH_1 root2_H_HH_neg b = true :=
+    cfg_5400b_H_HH_1 root2HHHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_HH_1_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HH_2`. -/
-@[expose] noncomputable def batches_5400b_H_HH_2 : List (List Leaf2D) := [b_5400b_H_HH_2_0]
-theorem hroot_5400b_H_HH_2 : checkCornerRoot2DB cfg_5400b_H_HH_2 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches_5400b_H_HH_2 : List (List Leaf2D) := [b5400bHHH2At0]
+theorem hroot_5400b_H_HH_2 : checkCornerRoot2DB cfg_5400b_H_HH_2 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HH_2`. -/
 @[expose] noncomputable def tree_5400b_H_HH_2 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HH_2 : checkTree2DStream batches_5400b_H_HH_2 root2_H_HH_neg tree_5400b_H_HH_2 = true := by decide +kernel
+theorem htree_5400b_H_HH_2 : checkTree2DStream batches_5400b_H_HH_2 root2HHHNeg tree_5400b_H_HH_2 = true := by decide +kernel
 theorem hbatches_5400b_H_HH_2 : ∀ b ∈ batches_5400b_H_HH_2, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HH_2 root2_H_HH_neg b = true :=
+    cfg_5400b_H_HH_2 root2HHHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_HH_2_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HH_3`. -/
-@[expose] noncomputable def batches_5400b_H_HH_3 : List (List Leaf2D) := [b_5400b_H_HH_3_0]
-theorem hroot_5400b_H_HH_3 : checkCornerRoot2DB cfg_5400b_H_HH_3 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches5400bHHH3 : List (List Leaf2D) := [b5400bHHH3At0]
+theorem hroot_5400b_H_HH_3 : checkCornerRoot2DB cfg5400bHHH3 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HH_3`. -/
-@[expose] noncomputable def tree_5400b_H_HH_3 : Tree2DS :=
+@[expose] noncomputable def tree5400bHHH3 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HH_3 : checkTree2DStream batches_5400b_H_HH_3 root2_H_HH_neg tree_5400b_H_HH_3 = true := by decide +kernel
-theorem hbatches_5400b_H_HH_3 : ∀ b ∈ batches_5400b_H_HH_3, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HH_3 root2_H_HH_neg b = true :=
+theorem htree_5400b_H_HH_3 : checkTree2DStream batches5400bHHH3 root2HHHNeg tree5400bHHH3 = true := by decide +kernel
+theorem hbatches_5400b_H_HH_3 : ∀ b ∈ batches5400bHHH3, checkLeaf2DBatchAnalytic56
+    cfg5400bHHH3 root2HHHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_HH_3_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HH_4`. -/
-@[expose] noncomputable def batches_5400b_H_HH_4 : List (List Leaf2D) := [b_5400b_H_HH_4_0]
-theorem hroot_5400b_H_HH_4 : checkCornerRoot2DB cfg_5400b_H_HH_4 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches5400bHHH4 : List (List Leaf2D) := [b5400bHHH4At0]
+theorem hroot_5400b_H_HH_4 : checkCornerRoot2DB cfg5400bHHH4 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HH_4`. -/
-@[expose] noncomputable def tree_5400b_H_HH_4 : Tree2DS :=
+@[expose] noncomputable def tree5400bHHH4 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HH_4 : checkTree2DStream batches_5400b_H_HH_4 root2_H_HH_neg tree_5400b_H_HH_4 = true := by decide +kernel
-theorem hbatches_5400b_H_HH_4 : ∀ b ∈ batches_5400b_H_HH_4, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HH_4 root2_H_HH_neg b = true :=
+theorem htree_5400b_H_HH_4 : checkTree2DStream batches5400bHHH4 root2HHHNeg tree5400bHHH4 = true := by decide +kernel
+theorem hbatches_5400b_H_HH_4 : ∀ b ∈ batches5400bHHH4, checkLeaf2DBatchAnalytic56
+    cfg5400bHHH4 root2HHHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_HH_4_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HH_5`. -/
-@[expose] noncomputable def batches_5400b_H_HH_5 : List (List Leaf2D) := [b_5400b_H_HH_5_0]
-theorem hroot_5400b_H_HH_5 : checkCornerRoot2DB cfg_5400b_H_HH_5 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches5400bHHH5 : List (List Leaf2D) := [b5400bHHH5At0]
+theorem hroot_5400b_H_HH_5 : checkCornerRoot2DB cfg5400bHHH5 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HH_5`. -/
-@[expose] noncomputable def tree_5400b_H_HH_5 : Tree2DS :=
+@[expose] noncomputable def tree5400bHHH5 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HH_5 : checkTree2DStream batches_5400b_H_HH_5 root2_H_HH_neg tree_5400b_H_HH_5 = true := by decide +kernel
-theorem hbatches_5400b_H_HH_5 : ∀ b ∈ batches_5400b_H_HH_5, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HH_5 root2_H_HH_neg b = true :=
+theorem htree_5400b_H_HH_5 : checkTree2DStream batches5400bHHH5 root2HHHNeg tree5400bHHH5 = true := by decide +kernel
+theorem hbatches_5400b_H_HH_5 : ∀ b ∈ batches5400bHHH5, checkLeaf2DBatchAnalytic56
+    cfg5400bHHH5 root2HHHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_HH_5_0 oxForallMem_nil)
 
 /-- Batches of interval leaves in certificate order for upstream entry `batches_5400b_H_HH_6`. -/
-@[expose] noncomputable def batches_5400b_H_HH_6 : List (List Leaf2D) := [b_5400b_H_HH_6_0]
-theorem hroot_5400b_H_HH_6 : checkCornerRoot2DB cfg_5400b_H_HH_6 root2_H_HH_neg = true := by decide +kernel
+@[expose] noncomputable def batches5400bHHH6 : List (List Leaf2D) := [b5400bHHH6At0]
+theorem hroot_5400b_H_HH_6 : checkCornerRoot2DB cfg5400bHHH6 root2HHHNeg = true := by decide +kernel
 /-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
 `tree_5400b_H_HH_6`. -/
-@[expose] noncomputable def tree_5400b_H_HH_6 : Tree2DS :=
+@[expose] noncomputable def tree5400bHHH6 : Tree2DS :=
   .cert
-theorem htree_5400b_H_HH_6 : checkTree2DStream batches_5400b_H_HH_6 root2_H_HH_neg tree_5400b_H_HH_6 = true := by decide +kernel
-theorem hbatches_5400b_H_HH_6 : ∀ b ∈ batches_5400b_H_HH_6, checkLeaf2DBatchAnalytic56
-    cfg_5400b_H_HH_6 root2_H_HH_neg b = true :=
+theorem htree_5400b_H_HH_6 : checkTree2DStream batches5400bHHH6 root2HHHNeg tree5400bHHH6 = true := by decide +kernel
+theorem hbatches_5400b_H_HH_6 : ∀ b ∈ batches5400bHHH6, checkLeaf2DBatchAnalytic56
+    cfg5400bHHH6 root2HHHNeg b = true :=
   (oxForallMem_cons ok_5400b_H_HH_6_0 oxForallMem_nil)
 
-end Kepler.Nli.Masters.Shards.RM2_M2D_Tree
+end Kepler.Nli.Masters.Shards.RM2M2DTree
 
 namespace Kepler.Nli.Masters.Shards.RM2_Bern
 
@@ -1622,7 +1622,7 @@ open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 
 
-theorem bern_8328_H_LL : checkSlice7Corners cdLo_H_LL cdHi_H_LL pLo_H_LL pHi_H_LL true dZero dZero dZero dZero ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ = true := by decide +kernel
-theorem bern_8328_H_HL : checkSlice7Corners cdLo_H_HL cdHi_H_HL pLo_H_HL pHi_H_HL true dZero dZero dZero dZero ⟨(63 : Int), 24⟩ ⟨(6627 : Int), 2499⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ = true := by decide +kernel
+theorem bern_8328_H_LL : checkSlice7Corners cdLoHLL cdHiHLL pLoHLL pHiHLL true dZero dZero dZero dZero ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ = true := by decide +kernel
+theorem bern_8328_H_HL : checkSlice7Corners cdLoHHL cdHiHHL pLoHHL pHiHHL true dZero dZero dZero dZero ⟨(63 : Int), 24⟩ ⟨(6627 : Int), 2499⟩ ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩ = true := by decide +kernel
 
 end Kepler.Nli.Masters.Shards.RM2_Bern

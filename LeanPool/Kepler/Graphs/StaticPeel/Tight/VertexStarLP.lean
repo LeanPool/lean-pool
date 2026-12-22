@@ -1800,11 +1800,11 @@ private theorem faceMeeting_ncard_eq_node {V : Set V3} (hfan : FAN 0 V (ESTD V))
   exact ⟨hbij_node, by omega, hE_card⟩
 
 private theorem tri_4_0_1_floor (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {d : V3 × V3} (hd : d ∈ dartOfFan V (ESTD V))
     (htype : typeOfNode (kcH V hfan) d = (4, 0, 1)) :
     535 ≤ nsum (setOfTrianglesMeetingNode (kcH V hfan) d)
-      (wtFloorUnif (fun f => tauVEF_p2 V (ESTD V) f)) := by
+      (wtFloorUnif (fun f => tauVEFP2 V (ESTD V) f)) := by
   have h9 : Tame9a (kcH V hfan) := kcTame9a V hfan hc
   obtain ⟨_, hdeg, hE⟩ := faceMeeting_ncard_eq_node hfan hc hd h9
   unfold typeOfNode at htype
@@ -1817,7 +1817,7 @@ private theorem tri_4_0_1_floor (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Con
   obtain ⟨S0, hsum0, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain
     d hd
   clear hsum0 hsumTQ
-  have hreal : (0.0539 : ℝ) ≤ setSum (setOfTrianglesMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2
+  have hreal : (0.0539 : ℝ) ≤ setSum (setOfTrianglesMeetingNode (kcH V hfan) d) (fun f => tauVEFP2
     V (ESTD V) f) := by
     rw [← hsum3]
     clear hsum3
@@ -1842,9 +1842,9 @@ private theorem star_tot_floor (V : Set V3) (hfan : FAN 0 V (ESTD V))
     {d : V3 × V3}
     {k B : ℕ} (hk : (setOfFaceMeetingNode (kcH V hfan) d).ncard = k)
     (hreal : ((B + k : ℕ) : ℝ) / 10000 ≤
-      setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f)) :
+      setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEFP2 V (ESTD V) f)) :
     B ≤ nsum (setOfFaceMeetingNode (kcH V hfan) d)
-      (wtFloorUnif (fun f => tauVEF_p2 V (ESTD V) f)) := by
+      (wtFloorUnif (fun f => tauVEFP2 V (ESTD V) f)) := by
   exact floor_sum_transfer (finiteSetOfFaceMeetingNode (kcH V hfan) d) _
     (by rw [hk]; push_cast at hreal ⊢; linarith)
 
@@ -2010,7 +2010,7 @@ private theorem sc_squanderVertexS7_eq (t q r5 r6 : Nat) :
       simp only [h3iff', hbool]
 
 private theorem node_tot_floor_case (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {d : V3 × V3} (hd : d ∈ dartOfFan V (ESTD V))
     (h9 : Tame9a (kcH V hfan))
     {k t q r5 r6 B : ℕ}
@@ -2027,13 +2027,13 @@ private theorem node_tot_floor_case (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc :
       (Finset.univ.filter (fun i => S.flen i = 6)).card = r6 →
       R ≤ ∑ i : Fin k, S.t i) :
     B ≤ nsum (setOfFaceMeetingNode (kcH V hfan) d)
-      (wtFloorUnif (fun f => tauVEF_p2 V (ESTD V) f)) := by
+      (wtFloorUnif (fun f => tauVEFP2 V (ESTD V) f)) := by
   obtain ⟨hFnode, hdeg, _⟩ := faceMeeting_ncard_eq_node hfan hc hd h9
   obtain ⟨S0, hsum, hsum3, hsumTQ, hc3, hc4, hc5, hc6⟩ := starData_of_node V hfan hc hlpineq hmain d
     hd
   have hk_node : ((kcH V hfan).node d).ncard = k := by omega
   have hreal : ((B + k : ℕ) : ℝ) / 10000 ≤
-      setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f) := by
+      setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEFP2 V (ESTD V) f) := by
     rw [← hsum]; refine le_trans hR ?_
     clear hsum hsum3 hsumTQ
     revert S0 hc3 hc4 hc5 hc6; rw [hk_node]
@@ -2042,7 +2042,7 @@ private theorem node_tot_floor_case (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc :
   exact star_tot_floor V hfan (by omega) hreal
 
 private theorem node_tot_false_case (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {d : V3 × V3} (hd : d ∈ dartOfFan V (ESTD V))
     (h9 : Tame9a (kcH V hfan))
     {k t q r5 r6 : ℕ}
@@ -2067,10 +2067,10 @@ private theorem node_tot_false_case (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc :
 
 private theorem realVertexBoundWithoutExceptional (V : Set V3) (hfan : FAN 0 V (ESTD V))
     (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     letI : DecidableEq (V3 × V3) := Kepler.Text.dartDecEq3
     let H := kcH V hfan
-    let wR : Set (V3 × V3) → ℝ := fun f => tauVEF_p2 V (ESTD V) f
+    let wR : Set (V3 × V3) → ℝ := fun f => tauVEFP2 V (ESTD V) f
     (Tame9a H) →
     (∀ x ∈ H.darts, 3 ≤ (H.node x).ncard) →
     (∀ {d : V3 × V3}, d ∈ H.darts → d ∈ dartOfFan V (ESTD V)) →
@@ -2119,10 +2119,10 @@ private theorem realVertexBoundWithoutExceptional (V : Set V3) (hfan : FAN 0 V (
 
 private theorem realTriangleWeightForType501 (V : Set V3) (hfan : FAN 0 V (ESTD V))
     (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     letI : DecidableEq (V3 × V3) := Kepler.Text.dartDecEq3
     let H := kcH V hfan
-    let wR : Set (V3 × V3) → ℝ := fun f => tauVEF_p2 V (ESTD V) f
+    let wR : Set (V3 × V3) → ℝ := fun f => tauVEFP2 V (ESTD V) f
     (Tame9a H) →
     (∀ {d : V3 × V3}, d ∈ H.darts → d ∈ dartOfFan V (ESTD V)) →
     ∀ d ∈ H.darts, typeOfNode H d = (5, 0, 1) → (0.6366 : ℝ) ≤ setSum (setOfTrianglesMeetingNode H
@@ -2144,7 +2144,7 @@ private theorem floorVertexBoundWithoutExceptional (V : Set V3) (hfan : FAN 0 V 
     (hc : Contravening V) :
     letI : DecidableEq (V3 × V3) := Kepler.Text.dartDecEq3
     let H := kcH V hfan
-    let wR : Set (V3 × V3) → ℝ := fun f => tauVEF_p2 V (ESTD V) f
+    let wR : Set (V3 × V3) → ℝ := fun f => tauVEFP2 V (ESTD V) f
     let w := wtFloorUnif wR
     (Tame9a H) →
     (∀ {d : V3 × V3}, d ∈ H.darts → d ∈ dartOfFan V (ESTD V)) →
@@ -2195,10 +2195,10 @@ private theorem floorVertexBoundWithoutExceptional (V : Set V3) (hfan : FAN 0 V 
 
 private theorem totalFloorVertexBound (V : Set V3) (hfan : FAN 0 V (ESTD V))
     (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     letI : DecidableEq (V3 × V3) := Kepler.Text.dartDecEq3
     let H := kcH V hfan
-    let wR : Set (V3 × V3) → ℝ := fun f => tauVEF_p2 V (ESTD V) f
+    let wR : Set (V3 × V3) → ℝ := fun f => tauVEFP2 V (ESTD V) f
     let w := wtFloorUnif wR
     (Tame9a H) →
     (∀ x ∈ H.darts, 3 ≤ (H.node x).ncard) →
@@ -2417,13 +2417,13 @@ witness `∃ wH, AdmissibleS7Hypermap (kcH V hfan) wH`, with ZERO `KcblrqcIneqDe
 ZERO `TameLp.TamePlanarHypermap`, and ZERO `TameLp.MQMSMAB'`! -/
 theorem contravening_staticTame_and_s7_tau
     (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     @StaticTamePlanarHypermap (V3 × V3) Kepler.Text.dartDecEq3 (kcH V hfan) ∧
     @AdmissibleS7Hypermap (V3 × V3) Kepler.Text.dartDecEq3 (kcH V hfan)
-      (wtFloorUnif (fun f => tauVEF_p2 V (ESTD V) f)) := by
+      (wtFloorUnif (fun f => tauVEFP2 V (ESTD V) f)) := by
   let : DecidableEq (V3 × V3) := Kepler.Text.dartDecEq3
   set H := kcH V hfan
-  set wR : Set (V3 × V3) → ℝ := fun f => tauVEF_p2 V (ESTD V) f
+  set wR : Set (V3 × V3) → ℝ := fun f => tauVEFP2 V (ESTD V) f
   set w := wtFloorUnif wR
   have hlpfan : LpFan V (ESTD V) := contravening_lp_fan_of_fan V hfan hc
   have h9 : Tame9a H := kcTame9a V hfan hc
@@ -2615,7 +2615,7 @@ theorem contravening_staticTame_and_s7_tau
 
 theorem contravening_staticTame_and_s7
     (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     @StaticTamePlanarHypermap (V3 × V3) Kepler.Text.dartDecEq3 (kcH V hfan) ∧
     ∃ wH : Set (V3 × V3) → ℕ,
       @AdmissibleS7Hypermap (V3 × V3) Kepler.Text.dartDecEq3 (kcH V hfan) wH :=

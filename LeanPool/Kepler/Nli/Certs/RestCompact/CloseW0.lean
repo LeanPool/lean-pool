@@ -32,19 +32,19 @@ open Kepler.Text
 export Kepler.Nli.RestCompact.SharedW0 (sh_D1_M0_MSSSSS sh_GAMMA3F_0090)
 
 /-! ## All 23 W0 `Rest` Debts (exact `bank_*` types) -/
-theorem nliRestFHBVYXZb : bank_FHBVYXZb := CloseW0A2.nliRestFHBVYXZb
-theorem nliRestQITNPEA2134082733 : bank_QITNPEA2134082733 := CloseW0A2.nliRestQITNPEA2134082733
-theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := CloseW0B.nliRestQITNPEA1_1_1
-theorem nliRestQITNPEA9939613598 : bank_QITNPEA9939613598 := CloseW0A1.nliRestQITNPEA9939613598
-theorem nliRestBIXPCGW7274157868a : bank_BIXPCGW7274157868a := CloseW0A2.nliRestBIXPCGW7274157868a
-theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := CloseW0C1.nliRestZTGIJCF4_1_1_0_0
-theorem nliRestZTGIJCF4_1_0_0_1 : bank_ZTGIJCF4_1_0_0_1 := CloseW0C2.nliRestZTGIJCF4_1_0_0_1
-theorem nliRestZTGIJCF4_1_0_0_0 : bank_ZTGIJCF4_1_0_0_0 := CloseW0B.nliRestZTGIJCF4_1_0_0_0
-theorem nliRestZTGIJCF4_0_1_1_0 : bank_ZTGIJCF4_0_1_1_0 := CloseW0C1.nliRestZTGIJCF4_0_1_1_0
+theorem nliRestFHBVYXZb : bankFHBVYXZb := CloseW0A2.nliRestFHBVYXZb
+theorem nliRestQITNPEA2134082733 : bankQITNPEA2134082733 := CloseW0A2.nliRestQITNPEA2134082733
+theorem nliRestQITNPEA1At1At1 : bank_QITNPEA1_1_1 := CloseW0B.nliRestQITNPEA1At1At1
+theorem nliRestQITNPEA9939613598 : bankQITNPEA9939613598 := CloseW0A1.nliRestQITNPEA9939613598
+theorem nliRestBIXPCGW7274157868a : bankBIXPCGW7274157868a := CloseW0A2.nliRestBIXPCGW7274157868a
+theorem nliRestZTGIJCF4At1At1At0At0 : bankZTGIJCF4At1At1At0At0 := CloseW0C1.nliRestZTGIJCF4At1At1At0At0
+theorem nliRestZTGIJCF4At1At0At0At1 : bank_ZTGIJCF4_1_0_0_1 := CloseW0C2.nliRestZTGIJCF4At1At0At0At1
+theorem nliRestZTGIJCF4At1At0At0At0 : bankZTGIJCF4At1At0At0At0 := CloseW0B.nliRestZTGIJCF4At1At0At0At0
+theorem nliRestZTGIJCF4_0_1_1_0 : bankZTGIJCF4At0At1At1At0 := CloseW0C1.nliRestZTGIJCF4_0_1_1_0
 theorem nliRestZTGIJCF4_0_1_0_1 : bank_ZTGIJCF4_0_1_0_1 := CloseW0C1.nliRestZTGIJCF4_0_1_0_1
-theorem nliRestZTGIJCF4_0_1_0_0 : bank_ZTGIJCF4_0_1_0_0 := CloseW0A2.nliRestZTGIJCF4_0_1_0_0
-theorem nliRestZTGIJCF4_0_0_1_1 : bank_ZTGIJCF4_0_0_1_1 := CloseW0C2.nliRestZTGIJCF4_0_0_1_1
-theorem nliRestZTGIJCF4_0_0_1_0 : bank_ZTGIJCF4_0_0_1_0 := CloseW0C1.nliRestZTGIJCF4_0_0_1_0
+theorem nliRestZTGIJCF4_0_1_0_0 : bankZTGIJCF4At0At1At0At0 := CloseW0A2.nliRestZTGIJCF4_0_1_0_0
+theorem nliRestZTGIJCF4At0At0At1At1 : bank_ZTGIJCF4_0_0_1_1 := CloseW0C2.nliRestZTGIJCF4At0At0At1At1
+theorem nliRestZTGIJCF4_0_0_1_0 : bankZTGIJCF4At0At0At1At0 := CloseW0C1.nliRestZTGIJCF4_0_0_1_0
 theorem nliRestZTGIJCF4_0_0_0_1 : bank_ZTGIJCF4_0_0_0_1 := CloseW0C1.nliRestZTGIJCF4_0_0_0_1
 
 end Kepler.Nli.RestCompact.CloseW0

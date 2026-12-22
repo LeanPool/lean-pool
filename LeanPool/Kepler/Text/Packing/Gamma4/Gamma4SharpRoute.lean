@@ -399,7 +399,7 @@ theorem bank_TSKAJXYRIBCYXUsharp_of_mono
       y1 ≤ y1' → y2 ≤ y2' → y3 ≤ y3' → y4 ≤ y4' → y5 ≤ y5' → y6 ≤ y6' →
       gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun ≤
         gamma4fgcy y1' y2' y3' y4' y5' y6' lmfun)
-    : bank_TSKAJXYRIBCYXUsharp := by
+    : bankTSKAJXYRIBCYXUsharp := by
   intro y1 y2 y3 y4 y5 y6 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
   have key := hmono 2 2 2 2 2 2 y1 y2 y3 y4 y5 y6 g4sInBox_corner
     ⟨h1, h1', h2, h2', h3, h3', h4, h4', h5, h5', h6, h6'⟩ h1 h2 h3 h4 h5 h6
@@ -435,7 +435,7 @@ theorem bank_TSKAJXYIYOUOBFsharpv2_of_reduce
         gamma4fgcy y1 y2' y3' y4 y5' y6' lmfun)
     (h2d : ∀ y1 y4 : ℝ, 2 * hplus ≤ y1 → y1 ≤ Real.sqrt 8 →
       2 ≤ y4 → y4 ≤ 2 * hminus → 0 ≤ gamma4fgcy y1 2 2 y4 2 2 lmfun)
-    : bank_TSKAJXYIYOUOBFsharpv2 := by
+    : bankTSKAJXYIYOUOBFsharpv2 := by
   intro y1 y2 y3 y4 y5 y6 h1 h1' h2 h2' h3 h3' h4 h4' h5 h5' h6 h6'
   have s0 : 0 ≤ gamma4fgcy y1 2 2 y4 2 2 lmfun := h2d y1 y4 h1 h1' h4 h4'
   have s1 : gamma4fgcy y1 2 2 y4 2 2 lmfun ≤

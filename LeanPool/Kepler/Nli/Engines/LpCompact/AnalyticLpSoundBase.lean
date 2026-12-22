@@ -73,16 +73,16 @@ theorem lOne_mem : siMem lOne 1 := AnalyticBase56.siOne_mem
 theorem lTwo_mem : siMem lTwo 2 := AnalyticBase56.siTwo_mem
 
 /-- Reuse the shared analytic operation `AnalyticBase56.siMem_addK` in the certificate checker. -/
-abbrev siMem_addK := @AnalyticBase56.siMem_addK
+abbrev siMemAddK := @AnalyticBase56.siMemAddK
 /-- Reuse the shared analytic operation `AnalyticBase56.siMem_subK` in the certificate checker. -/
-abbrev siMem_subK := @AnalyticBase56.siMem_subK
+abbrev siMemSubK := @AnalyticBase56.siMemSubK
 /-- Reuse the shared analytic operation `AnalyticBase56.siMem_negK` in the certificate checker. -/
-abbrev siMem_negK := @AnalyticBase56.siMem_negK
+abbrev siMemNegK := @AnalyticBase56.siMemNegK
 /-- Reuse the shared analytic operation `AnalyticBase56.siMem_dblK` in the certificate checker. -/
-abbrev siMem_dblK := @AnalyticBase56.siMem_dblK
+abbrev siMemDblK := @AnalyticBase56.siMemDblK
 /-- Reuse the shared analytic operation `AnalyticBase56.siMem_mul56K` in the certificate
 checker. -/
-abbrev siMem_mul56K := @AnalyticBase56.siMem_mul56K
+abbrev siMemMul56K := @AnalyticBase56.siMemMul56K
 
 theorem siMem_packQR56K (q : QR) : siMem (siPackQR56K q) (OxCompact.qrToQ q : ℝ) := by
   have hq : (OxCompact.qrToQ q : ℝ) = (V2Sound.qrToQ q : ℝ) := by
@@ -122,32 +122,32 @@ theorem lInv11_mem : siMem lInv11 (1 / 39916800 : ℝ) := by
 
 /-- Reuse the shared analytic operation `AnalyticBase56.siAtanValue56K_eq` in the certificate
 checker. -/
-abbrev siAtanValue56K_eq_lp := @AnalyticBase56.siAtanValue56K_eq
+abbrev siAtanValue56KEqLp := @AnalyticBase56.siAtanValue56K_eq
 /-- Reuse the shared analytic operation `AnalyticBase56.siAtanFirst56K_eq` in the certificate
 checker. -/
-abbrev siAtanFirst56K_eq_lp := @AnalyticBase56.siAtanFirst56K_eq
+abbrev siAtanFirst56KEqLp := @AnalyticBase56.siAtanFirst56K_eq
 /-- Reuse the shared analytic operation `AnalyticBase56.siCapTight56K_eq` in the certificate
 checker. -/
-abbrev siCapTight56K_eq_lp := @AnalyticBase56.siCapTight56K_eq
+abbrev siCapTight56KEqLp := @AnalyticBase56.siCapTight56K_eq
 theorem ziAbsL_eq (a : SI) : ziAbsL a = siAbs a := AnalyticBase56.ziAbs_eq a
 theorem ziInfL_eq (v : SI) (r : Nat) : ziInfL v r = siInflate v r := AnalyticBase56.ziInf_eq v r
 theorem siMem_ziInfL {I : SI} {c v : ℝ} {r : Nat}
     (hc : siMem I c) (hbd : |v - c| ≤ (r : ℝ) / (pSNat56 : ℝ)) :
     siMem (ziInfL I r) v := AnalyticBase56.siMem_ziInf hc hbd
 /-- Reuse the shared analytic operation `AnalyticBase56.ztMul_ge` in the certificate checker. -/
-abbrev ztMulL_ge := @AnalyticBase56.ztMul_ge
+abbrev ztMulLGe := @AnalyticBase56.ztMul_ge
 /-- Reuse the shared analytic operation `AnalyticBase56.shiftRight1_add1_ge` in the certificate
 checker. -/
-abbrev shiftRight1_add1_ge_lp := @AnalyticBase56.shiftRight1_add1_ge
+abbrev shiftRight1Add1GeLp := @AnalyticBase56.shiftRight1Add1Ge
 /-- Reuse the shared analytic operation `AnalyticBase56.ztSum6_bound` in the certificate
 checker. -/
-abbrev ztSum6_bound_lp := @AnalyticBase56.ztSum6_bound
+abbrev ztSum6BoundLp := @AnalyticBase56.ztSum6Bound
 
 theorem aCalcVBPBL_mem {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A)
     {x : Fin 6 → ℝ} (hx : boxMemV2 b x) :
     siMem (aCalcVBPBL (mkSBox56 b) A).1 (f x) ∧
     (∀ i : Fin 6, siMem (afgGet (aCalcVBPBL (mkSBox56 b) A).2 i) (partial1 i f x)) :=
-  AnalyticBase56.aCalcVBPB_mem hA.toBase hx
+  AnalyticBase56.aCalcVBPBMem hA.toBase hx
 
 /-! ## 3. Core `AJ` Combinator Soundness (forwarded from `AnalyticBase56.SoundBase`) -/
 
@@ -155,33 +155,33 @@ theorem aEncl_of_ev {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hf : AEncl b f A) (hev : ∀ x, boxMemV2 b x → f =ᶠ[𝓝 x] g) : AEncl b g A :=
   .ofBase (AnalyticBase56.aEncl_of_ev hf.toBase hev)
 
-theorem aEncl_const_add {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
+theorem aEnclConstAdd {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hA : AEncl b f A) {cI : SI} {cR : ℝ} (hc : siMem cI cR) :
     AEncl b (fun x => cR + f x) ⟨siAddK cI A.v, A.g, A.h⟩ :=
-  .ofBase (AnalyticBase56.aEncl_const_add hA.toBase hc)
+  .ofBase (AnalyticBase56.aEnclConstAdd hA.toBase hc)
 
 theorem aNegL_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A) :
     AEncl b (fun x => -f x) (aNegL A) :=
-  .ofBase (AnalyticBase56.aNeg_encl hA.toBase)
+  .ofBase (AnalyticBase56.aNegEncl hA.toBase)
 
 theorem aAddL_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
     (hA : AEncl b f A) (hB : AEncl b g B) :
     AEncl b (fun x => f x + g x) (aAddL A B) :=
-  .ofBase (AnalyticBase56.aAdd_encl hA.toBase hB.toBase)
+  .ofBase (AnalyticBase56.aAddEncl hA.toBase hB.toBase)
 
 theorem aSubL_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
     (hA : AEncl b f A) (hB : AEncl b g B) :
     AEncl b (fun x => f x - g x) (aSubL A B) :=
-  .ofBase (AnalyticBase56.aSub_encl hA.toBase hB.toBase)
+  .ofBase (AnalyticBase56.aSubEncl hA.toBase hB.toBase)
 
 theorem aMulKL_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     (hA : AEncl b f A) {kI : SI} {kR : ℝ} (hk : siMem kI kR) :
     AEncl b (fun x => f x * kR) (aMulKL A kI) :=
-  .ofBase (AnalyticBase56.aMulK_encl hA.toBase hk)
+  .ofBase (AnalyticBase56.aMulKEncl hA.toBase hk)
 
 theorem aDblL_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A) :
     AEncl b (fun x => f x + f x) (aDblL A) :=
-  .ofBase (AnalyticBase56.aDbl_encl hA.toBase)
+  .ofBase (AnalyticBase56.aDblEncl hA.toBase)
 
 theorem aMulWithL_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
     {VA VB : SI} {PA PB : AFG}
@@ -220,16 +220,16 @@ theorem aUnaryL_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {u : ℝ → ℝ}
 theorem aInvPosL_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A R : AJ}
     (hA : AEncl b f A) (hok : aInvPosL (mkSBox56 b) A = some R) :
     (∀ x, boxMemV2 b x → 0 < f x) ∧ AEncl b (fun x => (f x)⁻¹) R :=
-  let ⟨hp, hr⟩ := AnalyticBase56.aInvPos_encl hA.toBase hok; ⟨hp, .ofBase hr⟩
+  let ⟨hp, hr⟩ := AnalyticBase56.aInvPosEncl hA.toBase hok; ⟨hp, .ofBase hr⟩
 
 theorem aSqrtL_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {p0 p1 p2 p3 : QR} {A R : AJ}
     (hA : AEncl b f A) (hok : aSqrtL (mkSBox56 b) p0 p1 p2 p3 A = some R) :
     (∀ x, boxMemV2 b x → 0 < f x) ∧ AEncl b (fun x => Real.sqrt (f x)) R :=
-  let ⟨hp, hr⟩ := AnalyticBase56.aSqrt_encl hA.toBase hok; ⟨hp, .ofBase hr⟩
+  let ⟨hp, hr⟩ := AnalyticBase56.aSqrtEncl hA.toBase hok; ⟨hp, .ofBase hr⟩
 
 theorem aAtanL_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A) :
     AEncl b (fun x => Real.arctan (f x)) (aAtanL (mkSBox56 b) A) :=
-  .ofBase (AnalyticBase56.aAtan_encl hA.toBase)
+  .ofBase (AnalyticBase56.aAtanEncl hA.toBase)
 
 theorem aMulByLin1_encl {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ}
     {VA : SI} {PA : AFG} (k : Fin 6) {c0 c1 : ℝ} {bv bg bVB : SI}

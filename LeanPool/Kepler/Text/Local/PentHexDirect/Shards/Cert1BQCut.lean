@@ -22,9 +22,9 @@ open Kepler.Nli.Engines.LpCompact
 
 
 /-- Six-coordinate rational domain for upstream entry `cqpp_x0`. -/
-noncomputable def cqpp_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def cqppX0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqpp_t0`. -/
-noncomputable def cqpp_t0 : LpTreeL2Plus :=
+noncomputable def cqppT0 : LpTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ (
    .bisect 1 ⟨(93 : Int), 39⟩ (
     .bisect 1 ⟨(173 : Int), 79⟩ (
@@ -58,11 +58,11 @@ noncomputable def cqpp_t0 : LpTreeL2Plus :=
     .bisect 0 ⟨(839 : Int), 399⟩ (
      .k2t 0 [⟨(21394111 : Int), 1048575⟩, ⟨(334283 : Int), 16383⟩, ⟨(1225283 : Int), 65535⟩, ⟨(23045141 : Int), 1048575⟩]) (
      .k2t 0 [⟨(5545677 : Int), 262143⟩, ⟨(22182709 : Int), 1048575⟩, ⟨(5022135 : Int), 262143⟩, ⟨(376493 : Int), 16383⟩])))
-private theorem cqpp_h0 : checkPhTree3 [evPh3_1BQCutPP] [(1, 2)] cqpp_x0 cqpp_t0 = true := by decide +kernel
+private theorem cqpp_h0 : checkPhTree3 [evPh3At1BQCutPP] [(1, 2)] cqppX0 cqppT0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqpp_x1`. -/
-noncomputable def cqpp_x1 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def cqppX1 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqpp_t1`. -/
-noncomputable def cqpp_t1 : LpTreeL2Plus :=
+noncomputable def cqppT1 : LpTreeL2Plus :=
   .bisect 1 ⟨(113 : Int), 49⟩ (
    .bisect 2 ⟨(113 : Int), 49⟩ (
     .bisect 1 ⟨(173 : Int), 79⟩ (
@@ -86,21 +86,21 @@ noncomputable def cqpp_t1 : LpTreeL2Plus :=
       .k2t 0 [⟨(21753119 : Int), 1048575⟩, ⟨(679785 : Int), 32767⟩, ⟨(5000827 : Int), 262143⟩, ⟨(23372293 : Int), 1048575⟩]) (
       .symPrune 1 2)) (
      .quad 0 [⟨(5823661 : Int), 262143⟩, ⟨(23294645 : Int), 1048575⟩, ⟨(10486073 : Int), 524287⟩, ⟨(6351427 : Int), 262143⟩])))
-private theorem cqpp_h1 : checkPhTree3 [evPh3_1BQCutPP] [(1, 2)] cqpp_x1 cqpp_t1 = true := by decide +kernel
+private theorem cqpp_h1 : checkPhTree3 [evPh3At1BQCutPP] [(1, 2)] cqppX1 cqppT1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `boxPh1BQCutPPPin`. -/
 noncomputable def boxPh1BQCutPPPin : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `treePh1BQCutPPPin`. -/
-noncomputable def treePh1BQCutPPPin : LpTreeL2Plus := .bisect 0 ⟨(113 : Int), 49⟩ cqpp_t0 cqpp_t1
-theorem certPh1BQCutPPPin : checkPhTree3 [evPh3_1BQCutPP] [(1, 2)] boxPh1BQCutPPPin
+noncomputable def treePh1BQCutPPPin : LpTreeL2Plus := .bisect 0 ⟨(113 : Int), 49⟩ cqppT0 cqppT1
+theorem certPh1BQCutPPPin : checkPhTree3 [evPh3At1BQCutPP] [(1, 2)] boxPh1BQCutPPPin
     treePh1BQCutPPPin = true :=
 
-  checkPhTree3_bisect_eq cqpp_x0 cqpp_x1 (by decide +kernel) cqpp_h0 cqpp_h1
+  checkPhTree3_bisect_eq cqppX0 cqppX1 (by decide +kernel) cqpp_h0 cqpp_h1
 
 /-- Six-coordinate rational domain for upstream entry `cq3d_x0`. -/
-noncomputable def cq3d_x0 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
+noncomputable def cq3dX0 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cq3d_t0`. -/
-noncomputable def cq3d_t0 : LpTreeL2Plus :=
+noncomputable def cq3dT0 : LpTreeL2Plus :=
   .bisect 0 ⟨(239 : Int), 99⟩ (
    .bisect 2 ⟨(333 : Int), 159⟩ (
     .bisect 1 ⟨(83 : Int), 39⟩ (
@@ -130,11 +130,11 @@ noncomputable def cq3d_t0 : LpTreeL2Plus :=
     .bisect 1 ⟨(839 : Int), 399⟩ (
      .dualChol 4 [⟨(2126025 : Int), 131071⟩, ⟨(17008201 : Int), 1048575⟩, ⟨(16253639 : Int), 1048575⟩, ⟨(8865339 : Int), 524287⟩] (vec6Nat 1892 2059 4427 0 0 0)) (
      .quad 4 [⟨(556969 : Int), 32767⟩, ⟨(17823009 : Int), 1048575⟩, ⟨(17083401 : Int), 1048575⟩, ⟨(18533123 : Int), 1048575⟩])))
-private theorem cq3d_h0 : checkPhTree3 [evPh3_1BQCutSP3D] [] cq3d_x0 cq3d_t0 = true := by decide +kernel
+private theorem cq3d_h0 : checkPhTree3 [evPh3At1BQCutSP3D] [] cq3dX0 cq3dT0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cq3d_x1`. -/
-noncomputable def cq3d_x1 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
+noncomputable def cq3dX1 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cq3d_t1`. -/
-noncomputable def cq3d_t1 : LpTreeL2Plus :=
+noncomputable def cq3dT1 : LpTreeL2Plus :=
   .bisect 0 ⟨(969 : Int), 399⟩ (
    .bisect 1 ⟨(679 : Int), 319⟩ (
     .bisect 0 ⟨(117 : Int), 49⟩ (
@@ -154,17 +154,17 @@ noncomputable def cq3d_t1 : LpTreeL2Plus :=
     .bisect 2 ⟨(109 : Int), 49⟩ (
      .k2t 4 [⟨(1132863 : Int), 65535⟩, ⟨(18125809 : Int), 1048575⟩, ⟨(8660575 : Int), 524287⟩, ⟨(18896233 : Int), 1048575⟩]) (
      .k2t 4 [⟨(9292777 : Int), 524287⟩, ⟨(18585555 : Int), 1048575⟩, ⟨(17654047 : Int), 1048575⟩, ⟨(2434069 : Int), 131071⟩])))
-private theorem cq3d_h1 : checkPhTree3 [evPh3_1BQCutSP3D] [] cq3d_x1 cq3d_t1 = true := by decide +kernel
+private theorem cq3d_h1 : checkPhTree3 [evPh3At1BQCutSP3D] [] cq3dX1 cq3dT1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cq3d_x2`. -/
-noncomputable def cq3d_x2 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
+noncomputable def cq3dX2 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cq3d_t2`. -/
-noncomputable def cq3d_t2 : LpTreeL2Plus := .bisect 2 ⟨(213 : Int), 99⟩ cq3d_t0 cq3d_t1
-private theorem cq3d_h2 : checkPhTree3 [evPh3_1BQCutSP3D] [] cq3d_x2 cq3d_t2 = true :=
-  checkPhTree3_bisect_eq cq3d_x0 cq3d_x1 (by decide +kernel) cq3d_h0 cq3d_h1
+noncomputable def cq3dT2 : LpTreeL2Plus := .bisect 2 ⟨(213 : Int), 99⟩ cq3dT0 cq3dT1
+private theorem cq3d_h2 : checkPhTree3 [evPh3At1BQCutSP3D] [] cq3dX2 cq3dT2 = true :=
+  checkPhTree3_bisect_eq cq3dX0 cq3dX1 (by decide +kernel) cq3d_h0 cq3d_h1
 /-- Six-coordinate rational domain for upstream entry `cq3d_x3`. -/
-noncomputable def cq3d_x3 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
+noncomputable def cq3dX3 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cq3d_t3`. -/
-noncomputable def cq3d_t3 : LpTreeL2Plus :=
+noncomputable def cq3dT3 : LpTreeL2Plus :=
   .bisect 0 ⟨(239 : Int), 99⟩ (
    .bisect 2 ⟨(969 : Int), 399⟩ (
     .bisect 1 ⟨(83 : Int), 39⟩ (
@@ -190,17 +190,17 @@ noncomputable def cq3d_t3 : LpTreeL2Plus :=
     .bisect 1 ⟨(83 : Int), 39⟩ (
      .quad 4 [⟨(19016697 : Int), 1048575⟩, ⟨(9508349 : Int), 524287⟩, ⟨(18037071 : Int), 1048575⟩, ⟨(9974137 : Int), 524287⟩]) (
      .k2t 4 [⟨(9910633 : Int), 524287⟩, ⟨(19821267 : Int), 1048575⟩, ⟨(582867 : Int), 32767⟩, ⟨(10462763 : Int), 524287⟩])))
-private theorem cq3d_h3 : checkPhTree3 [evPh3_1BQCutSP3D] [] cq3d_x3 cq3d_t3 = true := by decide +kernel
+private theorem cq3d_h3 : checkPhTree3 [evPh3At1BQCutSP3D] [] cq3dX3 cq3dT3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cq3d_x4`. -/
-noncomputable def cq3d_x4 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
+noncomputable def cq3dX4 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cq3d_t4`. -/
-noncomputable def cq3d_t4 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ cq3d_t2 cq3d_t3
-private theorem cq3d_h4 : checkPhTree3 [evPh3_1BQCutSP3D] [] cq3d_x4 cq3d_t4 = true :=
-  checkPhTree3_bisect_eq cq3d_x2 cq3d_x3 (by decide +kernel) cq3d_h2 cq3d_h3
+noncomputable def cq3dT4 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ cq3dT2 cq3dT3
+private theorem cq3d_h4 : checkPhTree3 [evPh3At1BQCutSP3D] [] cq3dX4 cq3dT4 = true :=
+  checkPhTree3_bisect_eq cq3dX2 cq3dX3 (by decide +kernel) cq3d_h2 cq3d_h3
 /-- Six-coordinate rational domain for upstream entry `cq3d_x5`. -/
-noncomputable def cq3d_x5 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(943 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
+noncomputable def cq3dX5 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(943 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cq3d_t5`. -/
-noncomputable def cq3d_t5 : LpTreeL2Plus :=
+noncomputable def cq3dT5 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(969 : Int), 399⟩ (
     .bisect 2 ⟨(333 : Int), 159⟩ (
@@ -230,11 +230,11 @@ noncomputable def cq3d_t5 : LpTreeL2Plus :=
     .bisect 1 ⟨(451 : Int), 199⟩ (
      .quad 4 [⟨(19095329 : Int), 1048575⟩, ⟨(9547665 : Int), 524287⟩, ⟨(9083943 : Int), 524287⟩, ⟨(19979767 : Int), 1048575⟩]) (
      .quad 4 [⟨(9854277 : Int), 524287⟩, ⟨(19708555 : Int), 1048575⟩, ⟨(18613647 : Int), 1048575⟩, ⟨(20745757 : Int), 1048575⟩])))
-private theorem cq3d_h5 : checkPhTree3 [evPh3_1BQCutSP3D] [] cq3d_x5 cq3d_t5 = true := by decide +kernel
+private theorem cq3d_h5 : checkPhTree3 [evPh3At1BQCutSP3D] [] cq3dX5 cq3dT5 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cq3d_x6`. -/
-noncomputable def cq3d_x6 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(943 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
+noncomputable def cq3dX6 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(943 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cq3d_t6`. -/
-noncomputable def cq3d_t6 : LpTreeL2Plus :=
+noncomputable def cq3dT6 : LpTreeL2Plus :=
   .bisect 2 ⟨(173 : Int), 79⟩ (
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .bisect 2 ⟨(333 : Int), 159⟩ (
@@ -250,17 +250,17 @@ noncomputable def cq3d_t6 : LpTreeL2Plus :=
    .bisect 0 ⟨(943 : Int), 399⟩ (
     .k2t 4 [⟨(20267159 : Int), 1048575⟩, ⟨(2533395 : Int), 131071⟩, ⟨(9579645 : Int), 524287⟩, ⟨(10658765 : Int), 524287⟩]) (
     .k2t 4 [⟨(20712513 : Int), 1048575⟩, ⟨(10356257 : Int), 524287⟩, ⟨(19464853 : Int), 1048575⟩, ⟨(10944587 : Int), 524287⟩]))
-private theorem cq3d_h6 : checkPhTree3 [evPh3_1BQCutSP3D] [] cq3d_x6 cq3d_t6 = true := by decide +kernel
+private theorem cq3d_h6 : checkPhTree3 [evPh3At1BQCutSP3D] [] cq3dX6 cq3dT6 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cq3d_x7`. -/
-noncomputable def cq3d_x7 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
+noncomputable def cq3dX7 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cq3d_t7`. -/
-noncomputable def cq3d_t7 : LpTreeL2Plus := .bisect 1 ⟨(943 : Int), 399⟩ cq3d_t5 cq3d_t6
-private theorem cq3d_h7 : checkPhTree3 [evPh3_1BQCutSP3D] [] cq3d_x7 cq3d_t7 = true :=
-  checkPhTree3_bisect_eq cq3d_x5 cq3d_x6 (by decide +kernel) cq3d_h5 cq3d_h6
+noncomputable def cq3dT7 : LpTreeL2Plus := .bisect 1 ⟨(943 : Int), 399⟩ cq3dT5 cq3dT6
+private theorem cq3d_h7 : checkPhTree3 [evPh3At1BQCutSP3D] [] cq3dX7 cq3dT7 = true :=
+  checkPhTree3_bisect_eq cq3dX5 cq3dX6 (by decide +kernel) cq3d_h5 cq3d_h6
 /-- Six-coordinate rational domain for upstream entry `cq3d_x8`. -/
-noncomputable def cq3d_x8 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
+noncomputable def cq3dX8 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cq3d_t8`. -/
-noncomputable def cq3d_t8 : LpTreeL2Plus :=
+noncomputable def cq3dT8 : LpTreeL2Plus :=
   .bisect 1 ⟨(12 : Int), 4⟩ (
    .bisect 2 ⟨(969 : Int), 399⟩ (
     .bisect 0 ⟨(239 : Int), 99⟩ (
@@ -276,27 +276,27 @@ noncomputable def cq3d_t8 : LpTreeL2Plus :=
    .bisect 2 ⟨(943 : Int), 399⟩ (
     .k2t 4 [⟨(21266701 : Int), 1048575⟩, ⟨(10633351 : Int), 524287⟩, ⟨(19851409 : Int), 1048575⟩, ⟨(11296755 : Int), 524287⟩]) (
     .k2t 4 [⟨(21878903 : Int), 1048575⟩, ⟨(2734863 : Int), 131071⟩, ⟨(20178449 : Int), 1048575⟩, ⟨(23456407 : Int), 1048575⟩]))
-private theorem cq3d_h8 : checkPhTree3 [evPh3_1BQCutSP3D] [] cq3d_x8 cq3d_t8 = true := by decide +kernel
+private theorem cq3d_h8 : checkPhTree3 [evPh3At1BQCutSP3D] [] cq3dX8 cq3dT8 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cq3d_x9`. -/
-noncomputable def cq3d_x9 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
+noncomputable def cq3dX9 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cq3d_t9`. -/
-noncomputable def cq3d_t9 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ cq3d_t7 cq3d_t8
-private theorem cq3d_h9 : checkPhTree3 [evPh3_1BQCutSP3D] [] cq3d_x9 cq3d_t9 = true :=
-  checkPhTree3_bisect_eq cq3d_x7 cq3d_x8 (by decide +kernel) cq3d_h7 cq3d_h8
+noncomputable def cq3dT9 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ cq3dT7 cq3dT8
+private theorem cq3d_h9 : checkPhTree3 [evPh3At1BQCutSP3D] [] cq3dX9 cq3dT9 = true :=
+  checkPhTree3_bisect_eq cq3dX7 cq3dX8 (by decide +kernel) cq3d_h7 cq3d_h8
 /-- Six-coordinate rational domain for upstream entry `boxPh1BQCutSP3D`. -/
 noncomputable def boxPh1BQCutSP3D : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `treePh1BQCutSP3D`. -/
-noncomputable def treePh1BQCutSP3D : LpTreeL2Plus := .bisect 1 ⟨(439 : Int), 199⟩ cq3d_t4 cq3d_t9
-theorem certPh1BQCutSP3D : checkPhTree3 [evPh3_1BQCutSP3D] [] boxPh1BQCutSP3D treePh1BQCutSP3D =
+noncomputable def treePh1BQCutSP3D : LpTreeL2Plus := .bisect 1 ⟨(439 : Int), 199⟩ cq3dT4 cq3dT9
+theorem certPh1BQCutSP3D : checkPhTree3 [evPh3At1BQCutSP3D] [] boxPh1BQCutSP3D treePh1BQCutSP3D =
     true :=
 
-  checkPhTree3_bisect_eq cq3d_x4 cq3d_x9 (by decide +kernel) cq3d_h4 cq3d_h9
+  checkPhTree3_bisect_eq cq3dX4 cq3dX9 (by decide +kernel) cq3d_h4 cq3d_h9
 
 /-- Six-coordinate rational domain for upstream entry `cqhl_x0`. -/
-noncomputable def cqhl_x0 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(513 : Int), 199⟩⟩
+noncomputable def cqhlX0 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(513 : Int), 199⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t0`. -/
-noncomputable def cqhl_t0 : LpTreeL2Plus :=
+noncomputable def cqhlT0 : LpTreeL2Plus :=
   .bisect 1 ⟨(839 : Int), 399⟩ (
    .bisect 2 ⟨(173 : Int), 79⟩ (
     .bisect 2 ⟨(269 : Int), 127⟩ (
@@ -326,11 +326,11 @@ noncomputable def cqhl_t0 : LpTreeL2Plus :=
      .bisect 0 ⟨(493 : Int), 199⟩ (
       .k2t 4 [⟨(17708681 : Int), 1048575⟩, ⟨(8854341 : Int), 524287⟩, ⟨(1956315 : Int), 131071⟩, ⟨(9775685 : Int), 524287⟩]) (
       .k2t 4 [⟨(17664105 : Int), 1048575⟩, ⟨(8832053 : Int), 524287⟩, ⟨(15475137 : Int), 1048575⟩, ⟨(19610237 : Int), 1048575⟩]))))
-private theorem cqhl_h0 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x0 cqhl_t0 = true := by decide +kernel
+private theorem cqhl_h0 : checkPhTree5 [evPh5At1BQCut] [] cqhlX0 cqhlT0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqhl_x1`. -/
-noncomputable def cqhl_x1 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(513 : Int), 199⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(839 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX1 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(513 : Int), 199⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(839 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t1`. -/
-noncomputable def cqhl_t1 : LpTreeL2Plus :=
+noncomputable def cqhlT1 : LpTreeL2Plus :=
   .bisect 2 ⟨(173 : Int), 79⟩ (
    .bisect 2 ⟨(269 : Int), 127⟩ (
     .bisect 4 ⟨(839 : Int), 399⟩ (
@@ -346,11 +346,11 @@ noncomputable def cqhl_t1 : LpTreeL2Plus :=
    .bisect 4 ⟨(83 : Int), 39⟩ (
     .k2t 4 [⟨(16384683 : Int), 1048575⟩, ⟨(4096171 : Int), 262143⟩, ⟨(14761949 : Int), 1048575⟩, ⟨(8930293 : Int), 524287⟩]) (
     .k2t 4 [⟨(4282413 : Int), 262143⟩, ⟨(17129653 : Int), 1048575⟩, ⟨(15360841 : Int), 1048575⟩, ⟨(18732179 : Int), 1048575⟩]))
-private theorem cqhl_h1 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x1 cqhl_t1 = true := by decide +kernel
+private theorem cqhl_h1 : checkPhTree5 [evPh5At1BQCut] [] cqhlX1 cqhlT1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqhl_x2`. -/
-noncomputable def cqhl_x2 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(839 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(513 : Int), 199⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX2 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(839 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(513 : Int), 199⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t2`. -/
-noncomputable def cqhl_t2 : LpTreeL2Plus :=
+noncomputable def cqhlT2 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(11 : Int), 4⟩ (
     .bisect 4 ⟨(839 : Int), 399⟩ (
@@ -368,23 +368,23 @@ noncomputable def cqhl_t2 : LpTreeL2Plus :=
      .quad 4 [⟨(17081939 : Int), 1048575⟩, ⟨(4270485 : Int), 262143⟩, ⟨(3829575 : Int), 262143⟩, ⟨(9339901 : Int), 524287⟩]) (
      .quad 4 [⟨(17842137 : Int), 1048575⟩, ⟨(8921069 : Int), 524287⟩, ⟨(995363 : Int), 65535⟩, ⟨(4892931 : Int), 262143⟩])) (
     .quad 4 [⟨(18203301 : Int), 1048575⟩, ⟨(9101651 : Int), 524287⟩, ⟨(16151411 : Int), 1048575⟩, ⟨(10023127 : Int), 524287⟩]))
-private theorem cqhl_h2 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x2 cqhl_t2 = true := by decide +kernel
+private theorem cqhl_h2 : checkPhTree5 [evPh5At1BQCut] [] cqhlX2 cqhlT2 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqhl_x3`. -/
-noncomputable def cqhl_x3 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(513 : Int), 199⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX3 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(513 : Int), 199⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t3`. -/
-noncomputable def cqhl_t3 : LpTreeL2Plus := .bisect 1 ⟨(839 : Int), 399⟩ cqhl_t1 cqhl_t2
-private theorem cqhl_h3 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x3 cqhl_t3 = true :=
-  checkPhTree5_bisect_eq cqhl_x1 cqhl_x2 (by decide +kernel) cqhl_h1 cqhl_h2
+noncomputable def cqhlT3 : LpTreeL2Plus := .bisect 1 ⟨(839 : Int), 399⟩ cqhlT1 cqhlT2
+private theorem cqhl_h3 : checkPhTree5 [evPh5At1BQCut] [] cqhlX3 cqhlT3 = true :=
+  checkPhTree5_bisect_eq cqhlX1 cqhlX2 (by decide +kernel) cqhl_h1 cqhl_h2
 /-- Six-coordinate rational domain for upstream entry `cqhl_x4`. -/
-noncomputable def cqhl_x4 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX4 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t4`. -/
-noncomputable def cqhl_t4 : LpTreeL2Plus := .bisect 5 ⟨(513 : Int), 199⟩ cqhl_t0 cqhl_t3
-private theorem cqhl_h4 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x4 cqhl_t4 = true :=
-  checkPhTree5_bisect_eq cqhl_x0 cqhl_x3 (by decide +kernel) cqhl_h0 cqhl_h3
+noncomputable def cqhlT4 : LpTreeL2Plus := .bisect 5 ⟨(513 : Int), 199⟩ cqhlT0 cqhlT3
+private theorem cqhl_h4 : checkPhTree5 [evPh5At1BQCut] [] cqhlX4 cqhlT4 = true :=
+  checkPhTree5_bisect_eq cqhlX0 cqhlX3 (by decide +kernel) cqhl_h0 cqhl_h3
 /-- Six-coordinate rational domain for upstream entry `cqhl_x5`. -/
-noncomputable def cqhl_x5 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX5 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t5`. -/
-noncomputable def cqhl_t5 : LpTreeL2Plus :=
+noncomputable def cqhlT5 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 4 ⟨(12 : Int), 4⟩ (
     .bisect 4 ⟨(93 : Int), 39⟩ (
@@ -406,11 +406,11 @@ noncomputable def cqhl_t5 : LpTreeL2Plus :=
       .k2t 4 [⟨(17790285 : Int), 1048575⟩, ⟨(8895143 : Int), 524287⟩, ⟨(15646013 : Int), 1048575⟩, ⟨(19702559 : Int), 1048575⟩])) (
      .dualChol 0 [⟨(18494929 : Int), 1048575⟩, ⟨(9247465 : Int), 524287⟩, ⟨(16400719 : Int), 1048575⟩, ⟨(20375015 : Int), 1048575⟩] (vec6Nat 8646 5266 5124 0 4406 3564))) (
     .quad 0 [⟨(2397579 : Int), 131071⟩, ⟨(19180633 : Int), 1048575⟩, ⟨(8513689 : Int), 524287⟩, ⟨(10557719 : Int), 524287⟩]))
-private theorem cqhl_h5 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x5 cqhl_t5 = true := by decide +kernel
+private theorem cqhl_h5 : checkPhTree5 [evPh5At1BQCut] [] cqhlX5 cqhlT5 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqhl_x6`. -/
-noncomputable def cqhl_x6 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX6 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t6`. -/
-noncomputable def cqhl_t6 : LpTreeL2Plus :=
+noncomputable def cqhlT6 : LpTreeL2Plus :=
   .bisect 2 ⟨(173 : Int), 79⟩ (
    .bisect 4 ⟨(12 : Int), 4⟩ (
     .bisect 2 ⟨(269 : Int), 127⟩ (
@@ -424,23 +424,23 @@ noncomputable def cqhl_t6 : LpTreeL2Plus :=
    .bisect 4 ⟨(463 : Int), 199⟩ (
     .k2t 0 [⟨(1193801 : Int), 65535⟩, ⟨(19100817 : Int), 1048575⟩, ⟨(17136831 : Int), 1048575⟩, ⟨(20880885 : Int), 1048575⟩]) (
     .k2t 0 [⟨(5044647 : Int), 262143⟩, ⟨(20178589 : Int), 1048575⟩, ⟨(17875435 : Int), 1048575⟩, ⟨(22244543 : Int), 1048575⟩]))
-private theorem cqhl_h6 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x6 cqhl_t6 = true := by decide +kernel
+private theorem cqhl_h6 : checkPhTree5 [evPh5At1BQCut] [] cqhlX6 cqhlT6 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqhl_x7`. -/
-noncomputable def cqhl_x7 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX7 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t7`. -/
-noncomputable def cqhl_t7 : LpTreeL2Plus := .bisect 1 ⟨(213 : Int), 99⟩ cqhl_t5 cqhl_t6
-private theorem cqhl_h7 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x7 cqhl_t7 = true :=
-  checkPhTree5_bisect_eq cqhl_x5 cqhl_x6 (by decide +kernel) cqhl_h5 cqhl_h6
+noncomputable def cqhlT7 : LpTreeL2Plus := .bisect 1 ⟨(213 : Int), 99⟩ cqhlT5 cqhlT6
+private theorem cqhl_h7 : checkPhTree5 [evPh5At1BQCut] [] cqhlX7 cqhlT7 = true :=
+  checkPhTree5_bisect_eq cqhlX5 cqhlX6 (by decide +kernel) cqhl_h5 cqhl_h6
 /-- Six-coordinate rational domain for upstream entry `cqhl_x8`. -/
-noncomputable def cqhl_x8 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX8 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t8`. -/
-noncomputable def cqhl_t8 : LpTreeL2Plus := .bisect 4 ⟨(439 : Int), 199⟩ cqhl_t4 cqhl_t7
-private theorem cqhl_h8 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x8 cqhl_t8 = true :=
-  checkPhTree5_bisect_eq cqhl_x4 cqhl_x7 (by decide +kernel) cqhl_h4 cqhl_h7
+noncomputable def cqhlT8 : LpTreeL2Plus := .bisect 4 ⟨(439 : Int), 199⟩ cqhlT4 cqhlT7
+private theorem cqhl_h8 : checkPhTree5 [evPh5At1BQCut] [] cqhlX8 cqhlT8 = true :=
+  checkPhTree5_bisect_eq cqhlX4 cqhlX7 (by decide +kernel) cqhl_h4 cqhl_h7
 /-- Six-coordinate rational domain for upstream entry `cqhl_x9`. -/
-noncomputable def cqhl_x9 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX9 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t9`. -/
-noncomputable def cqhl_t9 : LpTreeL2Plus :=
+noncomputable def cqhlT9 : LpTreeL2Plus :=
   .bisect 4 ⟨(439 : Int), 199⟩ (
    .bisect 2 ⟨(969 : Int), 399⟩ (
     .bisect 2 ⟨(117 : Int), 49⟩ (
@@ -462,11 +462,11 @@ noncomputable def cqhl_t9 : LpTreeL2Plus :=
     .bisect 4 ⟨(463 : Int), 199⟩ (
      .k2t 4 [⟨(4970867 : Int), 262143⟩, ⟨(19883469 : Int), 1048575⟩, ⟨(8989033 : Int), 524287⟩, ⟨(21621605 : Int), 1048575⟩]) (
      .k2t 0 [⟨(20963137 : Int), 1048575⟩, ⟨(10481569 : Int), 524287⟩, ⟨(18705185 : Int), 1048575⟩, ⟨(23000485 : Int), 1048575⟩])))
-private theorem cqhl_h9 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x9 cqhl_t9 = true := by decide +kernel
+private theorem cqhl_h9 : checkPhTree5 [evPh5At1BQCut] [] cqhlX9 cqhlT9 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqhl_x10`. -/
-noncomputable def cqhl_x10 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX10 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t10`. -/
-noncomputable def cqhl_t10 : LpTreeL2Plus :=
+noncomputable def cqhlT10 : LpTreeL2Plus :=
   .bisect 4 ⟨(439 : Int), 199⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
     .bisect 4 ⟨(83 : Int), 39⟩ (
@@ -478,23 +478,23 @@ noncomputable def cqhl_t10 : LpTreeL2Plus :=
      .k2t 0 [⟨(20078359 : Int), 1048575⟩, ⟨(2509795 : Int), 131071⟩, ⟨(4461879 : Int), 262143⟩, ⟨(2760625 : Int), 131071⟩]) (
      .dualChol 0 [⟨(10584393 : Int), 524287⟩, ⟨(21168787 : Int), 1048575⟩, ⟨(145089 : Int), 8191⟩, ⟨(5870149 : Int), 262143⟩] (vec6Nat 7686 5443 4271 0 2270 3526))) (
     .k2t 0 [⟨(21645221 : Int), 1048575⟩, ⟨(10822611 : Int), 524287⟩, ⟨(18800205 : Int), 1048575⟩, ⟨(24157473 : Int), 1048575⟩]))
-private theorem cqhl_h10 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x10 cqhl_t10 = true := by decide +kernel
+private theorem cqhl_h10 : checkPhTree5 [evPh5At1BQCut] [] cqhlX10 cqhlT10 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqhl_x11`. -/
-noncomputable def cqhl_x11 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX11 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t11`. -/
-noncomputable def cqhl_t11 : LpTreeL2Plus := .bisect 1 ⟨(213 : Int), 99⟩ cqhl_t9 cqhl_t10
-private theorem cqhl_h11 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x11 cqhl_t11 = true :=
-  checkPhTree5_bisect_eq cqhl_x9 cqhl_x10 (by decide +kernel) cqhl_h9 cqhl_h10
+noncomputable def cqhlT11 : LpTreeL2Plus := .bisect 1 ⟨(213 : Int), 99⟩ cqhlT9 cqhlT10
+private theorem cqhl_h11 : checkPhTree5 [evPh5At1BQCut] [] cqhlX11 cqhlT11 = true :=
+  checkPhTree5_bisect_eq cqhlX9 cqhlX10 (by decide +kernel) cqhl_h9 cqhl_h10
 /-- Six-coordinate rational domain for upstream entry `cqhl_x12`. -/
-noncomputable def cqhl_x12 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX12 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t12`. -/
-noncomputable def cqhl_t12 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ cqhl_t8 cqhl_t11
-private theorem cqhl_h12 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x12 cqhl_t12 = true :=
-  checkPhTree5_bisect_eq cqhl_x8 cqhl_x11 (by decide +kernel) cqhl_h8 cqhl_h11
+noncomputable def cqhlT12 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ cqhlT8 cqhlT11
+private theorem cqhl_h12 : checkPhTree5 [evPh5At1BQCut] [] cqhlX12 cqhlT12 = true :=
+  checkPhTree5_bisect_eq cqhlX8 cqhlX11 (by decide +kernel) cqhl_h8 cqhl_h11
 /-- Six-coordinate rational domain for upstream entry `cqhl_x13`. -/
-noncomputable def cqhl_x13 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(239 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX13 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(239 : Int), 99⟩ ⟨(439 : Int), 199⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t13`. -/
-noncomputable def cqhl_t13 : LpTreeL2Plus :=
+noncomputable def cqhlT13 : LpTreeL2Plus :=
   .bisect 4 ⟨(439 : Int), 199⟩ (
    .bisect 2 ⟨(679 : Int), 319⟩ (
     .bisect 4 ⟨(839 : Int), 399⟩ (
@@ -514,11 +514,11 @@ noncomputable def cqhl_t13 : LpTreeL2Plus :=
       .k2t 0 [⟨(19243507 : Int), 1048575⟩, ⟨(4810877 : Int), 262143⟩, ⟨(8572107 : Int), 524287⟩, ⟨(21135305 : Int), 1048575⟩])) (
      .quad 0 [⟨(19885491 : Int), 1048575⟩, ⟨(4971373 : Int), 262143⟩, ⟨(8774755 : Int), 524287⟩, ⟨(21974537 : Int), 1048575⟩])) (
     .dualChol 0 [⟨(20516675 : Int), 1048575⟩, ⟨(5129169 : Int), 262143⟩, ⟨(4513025 : Int), 262143⟩, ⟨(22715405 : Int), 1048575⟩] (vec6Nat 8001 5253 3915 0 4277 3660)))
-private theorem cqhl_h13 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x13 cqhl_t13 = true := by decide +kernel
+private theorem cqhl_h13 : checkPhTree5 [evPh5At1BQCut] [] cqhlX13 cqhlT13 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqhl_x14`. -/
-noncomputable def cqhl_x14 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX14 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t14`. -/
-noncomputable def cqhl_t14 : LpTreeL2Plus :=
+noncomputable def cqhlT14 : LpTreeL2Plus :=
   .bisect 4 ⟨(93 : Int), 39⟩ (
    .bisect 4 ⟨(141 : Int), 63⟩ (
     .bisect 2 ⟨(679 : Int), 319⟩ (
@@ -532,17 +532,17 @@ noncomputable def cqhl_t14 : LpTreeL2Plus :=
    .bisect 1 ⟨(61 : Int), 24⟩ (
     .k2t 0 [⟨(20948069 : Int), 1048575⟩, ⟨(10474035 : Int), 524287⟩, ⟨(18566287 : Int), 1048575⟩, ⟨(5771353 : Int), 262143⟩]) (
     .k2t 0 [⟨(10694613 : Int), 524287⟩, ⟨(21389227 : Int), 1048575⟩, ⟨(589899 : Int), 32767⟩, ⟨(23636109 : Int), 1048575⟩]))
-private theorem cqhl_h14 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x14 cqhl_t14 = true := by decide +kernel
+private theorem cqhl_h14 : checkPhTree5 [evPh5At1BQCut] [] cqhlX14 cqhlT14 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqhl_x15`. -/
-noncomputable def cqhl_x15 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX15 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(439 : Int), 199⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t15`. -/
-noncomputable def cqhl_t15 : LpTreeL2Plus := .bisect 1 ⟨(239 : Int), 99⟩ cqhl_t13 cqhl_t14
-private theorem cqhl_h15 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x15 cqhl_t15 = true :=
-  checkPhTree5_bisect_eq cqhl_x13 cqhl_x14 (by decide +kernel) cqhl_h13 cqhl_h14
+noncomputable def cqhlT15 : LpTreeL2Plus := .bisect 1 ⟨(239 : Int), 99⟩ cqhlT13 cqhlT14
+private theorem cqhl_h15 : checkPhTree5 [evPh5At1BQCut] [] cqhlX15 cqhlT15 = true :=
+  checkPhTree5_bisect_eq cqhlX13 cqhlX14 (by decide +kernel) cqhl_h13 cqhl_h14
 /-- Six-coordinate rational domain for upstream entry `cqhl_x16`. -/
-noncomputable def cqhl_x16 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX16 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(439 : Int), 199⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t16`. -/
-noncomputable def cqhl_t16 : LpTreeL2Plus :=
+noncomputable def cqhlT16 : LpTreeL2Plus :=
   .bisect 2 ⟨(943 : Int), 399⟩ (
    .bisect 4 ⟨(439 : Int), 199⟩ (
     .bisect 1 ⟨(969 : Int), 399⟩ (
@@ -566,21 +566,21 @@ noncomputable def cqhl_t16 : LpTreeL2Plus :=
       .k2t 0 [⟨(22104041 : Int), 1048575⟩, ⟨(11052021 : Int), 524287⟩, ⟨(303365 : Int), 16383⟩, ⟨(12249705 : Int), 524287⟩]) (
       .k2t 0 [⟨(11312485 : Int), 524287⟩, ⟨(22624971 : Int), 1048575⟩, ⟨(617483 : Int), 32767⟩, ⟨(3145787 : Int), 131071⟩])) (
      .k2t 0 [⟨(23332519 : Int), 1048575⟩, ⟨(2916565 : Int), 131071⟩, ⟨(20166323 : Int), 1048575⟩, ⟨(26117663 : Int), 1048575⟩])))
-private theorem cqhl_h16 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x16 cqhl_t16 = true := by decide +kernel
+private theorem cqhl_h16 : checkPhTree5 [evPh5At1BQCut] [] cqhlX16 cqhlT16 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `cqhl_x17`. -/
-noncomputable def cqhl_x17 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
+noncomputable def cqhlX17 : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `cqhl_t17`. -/
-noncomputable def cqhl_t17 : LpTreeL2Plus := .bisect 2 ⟨(439 : Int), 199⟩ cqhl_t15 cqhl_t16
-private theorem cqhl_h17 : checkPhTree5 [evPh5_1BQCut] [] cqhl_x17 cqhl_t17 = true :=
-  checkPhTree5_bisect_eq cqhl_x15 cqhl_x16 (by decide +kernel) cqhl_h15 cqhl_h16
+noncomputable def cqhlT17 : LpTreeL2Plus := .bisect 2 ⟨(439 : Int), 199⟩ cqhlT15 cqhlT16
+private theorem cqhl_h17 : checkPhTree5 [evPh5At1BQCut] [] cqhlX17 cqhlT17 = true :=
+  checkPhTree5_bisect_eq cqhlX15 cqhlX16 (by decide +kernel) cqhl_h15 cqhl_h16
 /-- Six-coordinate rational domain for upstream entry `boxPh1BQCutSPHiLo`. -/
 noncomputable def boxPh1BQCutSPHiLo : CBox6 := ⟨vec6 ⟨(243 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(66 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `treePh1BQCutSPHiLo`. -/
-noncomputable def treePh1BQCutSPHiLo : LpTreeL2Plus := .bisect 1 ⟨(113 : Int), 49⟩ cqhl_t12 cqhl_t17
-theorem certPh1BQCutSPHiLo : checkPhTree5 [evPh5_1BQCut] [] boxPh1BQCutSPHiLo treePh1BQCutSPHiLo =
+noncomputable def treePh1BQCutSPHiLo : LpTreeL2Plus := .bisect 1 ⟨(113 : Int), 49⟩ cqhlT12 cqhlT17
+theorem certPh1BQCutSPHiLo : checkPhTree5 [evPh5At1BQCut] [] boxPh1BQCutSPHiLo treePh1BQCutSPHiLo =
     true :=
 
-  checkPhTree5_bisect_eq cqhl_x12 cqhl_x17 (by decide +kernel) cqhl_h12 cqhl_h17
+  checkPhTree5_bisect_eq cqhlX12 cqhlX17 (by decide +kernel) cqhl_h12 cqhl_h17
 
 end Kepler.Text.Local.PentHexDirect

@@ -582,9 +582,9 @@ def UntouchedFaceInv (st0 st : LpGeoState) (fL : List Nat) : Prop :=
     sigmaFan 0 st.ctx.V st.ctx.E (st.ctx.h d.1) (st.ctx.h d.2) =
       sigmaFan 0 st0.ctx.V st0.ctx.E (st0.ctx.h d.1) (st0.ctx.h d.2) ∧
     azimDart st.ctx.V st.ctx.E (st.ctx.g d) = azimDart st0.ctx.V st0.ctx.E (st0.ctx.g d) ∧
-    tauVEF_p2 st.ctx.V st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d))
+    tauVEFP2 st.ctx.V st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d))
       =
-      tauVEF_p2 st0.ctx.V st0.ctx.E ((hypermapOfFanTl st0.ctx.V st0.ctx.E st0.ctx.hfan).face
+      tauVEFP2 st0.ctx.V st0.ctx.E ((hypermapOfFanTl st0.ctx.V st0.ctx.E st0.ctx.hfan).face
         (st0.ctx.g d)))
 
 /-- Exact geometric invariant of a `quad2/3` split `(v0, v1, v2, v3)` cut along `(v1, v2)`
@@ -884,9 +884,9 @@ theorem step1_untouched_and_quad23
         sigmaFan 0 st'.ctx.V st'.ctx.E (st'.ctx.h d.1) (st'.ctx.h d.2) =
           sigmaFan 0 st.ctx.V st.ctx.E (st.ctx.h d.1) (st.ctx.h d.2) ∧
         azimDart st'.ctx.V st'.ctx.E (st'.ctx.g d) = azimDart st.ctx.V st.ctx.E (st.ctx.g d) ∧
-        tauVEF_p2 st'.ctx.V st'.ctx.E ((hypermapOfFanTl st'.ctx.V st'.ctx.E st'.ctx.hfan).face
+        tauVEFP2 st'.ctx.V st'.ctx.E ((hypermapOfFanTl st'.ctx.V st'.ctx.E st'.ctx.hfan).face
           (st'.ctx.g d)) =
-          tauVEF_p2 st.ctx.V st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
+          tauVEFP2 st.ctx.V st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
             (st.ctx.g d))) ∧
     (∀ q, Quad23Inv st q → Quad23Inv st' q) := by
   have hds1 : st.ctx.g ds ∈ dart1OfFan st.ctx.V st.ctx.E := st.ctx.g_mem_dart1 hds
@@ -933,9 +933,9 @@ theorem step1_untouched_and_quad23
       := by
       rw [hV, hadd, hg_eq]
       exact azim_split_fan_face_not_in_face st.ctx.hfan st.ctx.hlpfan.2.1 hds_fan hd_fan hnotface
-    have htau : tauVEF_p2 st'.ctx.V st'.ctx.E ((hypermapOfFanTl st'.ctx.V st'.ctx.E
+    have htau : tauVEFP2 st'.ctx.V st'.ctx.E ((hypermapOfFanTl st'.ctx.V st'.ctx.E
       st'.ctx.hfan).face (st'.ctx.g d)) =
-        tauVEF_p2 st.ctx.V st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g
+        tauVEFP2 st.ctx.V st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g
           d)) := by
       -- First show the face set of `g d` is unchanged across `addDiag`!
       have hf_ne : (hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d) ∉
@@ -1609,8 +1609,8 @@ private theorem unchangedFace_after_cut
         sigmaFan 0 cB.V cB.E (cB.h d.1) (cB.h d.2) = sigmaFan 0 cA.V cA.E (cA.h d.1) (cA.h d.2)
           ∧
         azimDart cB.V cB.E (cB.g d) = azimDart cA.V cA.E (cA.g d) ∧
-        tauVEF_p2 cB.V cB.E ((hypermapOfFanTl cB.V cB.E cB.hfan).face (cB.g d)) =
-          tauVEF_p2 cA.V cA.E ((hypermapOfFanTl cA.V cA.E cA.hfan).face (cA.g d)) := by
+        tauVEFP2 cB.V cB.E ((hypermapOfFanTl cB.V cB.E cB.hfan).face (cB.g d)) =
+          tauVEFP2 cA.V cA.E ((hypermapOfFanTl cA.V cA.E cA.hfan).face (cA.g d)) := by
   intro fL hfL hnds
   have hds1 : cA.g ds ∈ dart1OfFan cA.V cA.E := cA.g_mem_dart1 hds
   have hds_fan : cA.g ds ∈ dartOfFan cA.V cA.E := Or.inr hds1
@@ -1673,8 +1673,8 @@ private theorem unchangedFace_after_cut
       ({(hypermapOfFanTl cA.V cA.E cA.hfan).face (cA.g ds)} : Set (Set (V3 × V3))) := by
     intro heq; simp only [Set.mem_singleton_iff] at heq
     exact hnotface (heq ▸ Hypermap.mem_face_self _ _)
-  have htau : tauVEF_p2 cB.V cB.E ((hypermapOfFanTl cB.V cB.E cB.hfan).face (cB.g d)) =
-      tauVEF_p2 cA.V cA.E ((hypermapOfFanTl cA.V cA.E cA.hfan).face (cA.g d)) := by
+  have htau : tauVEFP2 cB.V cB.E ((hypermapOfFanTl cB.V cB.E cB.hfan).face (cB.g d)) =
+      tauVEFP2 cA.V cA.E ((hypermapOfFanTl cA.V cA.E cA.hfan).face (cA.g d)) := by
     rw [hface_eq, hVc, hadd]
     exact tau_split_fan_face_eq cA.hfan cA.hlpfan.2.1 hds_fan ⟨cA.g d, cA.g_mem_dartsTl hdL,
       rfl⟩ hf_ne

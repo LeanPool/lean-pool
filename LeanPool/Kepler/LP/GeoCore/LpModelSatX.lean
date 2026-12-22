@@ -59,7 +59,7 @@ theorem ModelSatR.hpre {g : GraphData} {std : Bool} {P : LpPointX}
 holds unconditionally across ALL 225 non-`main` families. -/
 theorem modelSatR_of_ctx (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
     (hc : Kepler.Assembly.Contravening ctx.V)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ModelSatR ctx.gdata true ctx.P := by
   intro f i hi hg
   by_cases h97 : isClosedRootFam97 f = true
@@ -70,7 +70,7 @@ theorem modelSatR_of_ctx (ctx : LpGeoCtx) (hE : ctx.E = ESTD ctx.V)
     · exact mSatRX_stdExactHead ctx hE hc hmain h2 hi
     · exact mSatRX_uncondOrbit ctx h3 hi
     · have hlptau : ∀ f' ∈ (hypermapOfFanTl ctx.V ctx.E ctx.hfan).faceSet,
-          0 ≤ tauVEF_p2 ctx.V ctx.E f' := by
+          0 ≤ tauVEFP2 ctx.V ctx.E f' := by
         rcases ctx with ⟨V, E, hfan, L, hL, hnodes, g, h, hlpfan, hgBij, hcomm, hbijH, hgdec, hiff⟩
         dsimp only at hE hc ⊢; subst hE
         exact lp_tau_estd hlpfan hc hmain
@@ -136,7 +136,7 @@ theorem lpGraphCertifiedR_of_treeOKR (bc cg) (g t)
 /-- **R-version Geometric Core (`LpGeoCoreR`)**: mirror of `LpGeoCoreX` with
 the satisfiable guarded `ModelSatR ⟨L⟩ true P`. -/
 def LpGeoCoreR : Prop :=
-  Kepler.Assembly.LpIneqs → lp_main_estimate →
+  Kepler.Assembly.LpIneqs → lpMainEstimate →
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →
@@ -154,7 +154,7 @@ def LpArchiveCertifiedR : Prop :=
 `LpGeoCoreR` + `LpArchiveCertifiedR` ⟹ frozen `lpArchiveCertificatesDebt`
 statement byte-for-byte. -/
 theorem lpCoverBridgeR (hgeo : LpGeoCoreR) (hcert : LpArchiveCertifiedR)
-    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : Kepler.Assembly.LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),
       L ∈ Kepler.Assembly.tameArchiveLists →
       Kepler.Assembly.FanHypermapIsoList V hfan L →

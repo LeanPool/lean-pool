@@ -692,7 +692,7 @@ noncomputable def azStepFace78C (nf fTbl rfB64 kind arg mult c aP aN tP tN gp gn
        (k (Nat.add aP rng) (Nat.add aN (Nat.shiftLeft c (Nat.shiftLeft arg 6))) (Nat.add tP tr) (Nat.add tN c) (Nat.add gp (Nat.mul mult (Nat.mul (Nat.sub fk 2) 3692878000000))) gn))
 
 /-- Apply a face-dart certificate row with kind between nine and fifteen. -/
-noncomputable def azStepDart9_15C (fTbl afB64 rfB64 yB64 eB64 kind arg mult c aP aN tP tN gp gn : Nat)
+noncomputable def azStepDart9At15C (fTbl afB64 rfB64 yB64 eB64 kind arg mult c aP aN tP tN gp gn : Nat)
     (k : Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
   let fi := Nat.shiftRight arg 3; let j := Nat.land arg 7
   let fe := Nat.land (Nat.shiftRight fTbl (Nat.shiftLeft fi 6)) azMask64
@@ -740,7 +740,7 @@ noncomputable def azStepDart9_15C (fTbl afB64 rfB64 yB64 eB64 kind arg mult c aP
        (Bool.casesOn (Nat.beq fk 3) false (k (Nat.add (Nat.add aP (Nat.shiftLeft c (Nat.shiftLeft fi 6))) (Nat.shiftLeft (Nat.mul mult 626000) ac64)) aN (Nat.add tP (Nat.mul mult 1626000)) tN (Nat.add gp (Nat.mul mult 770000000000)) gn)))
 
 /-- Apply a face-dart certificate row with kind between sixteen and eighteen. -/
-noncomputable def azStepDart16_18C (fTbl afB64 yB64 eB64 kind arg mult c aP aN tP tN gp gn : Nat)
+noncomputable def azStepDart16At18C (fTbl afB64 yB64 eB64 kind arg mult c aP aN tP tN gp gn : Nat)
     (k : Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
   let fi := Nat.shiftRight arg 3; let j := Nat.land arg 7
   let fe := Nat.land (Nat.shiftRight fTbl (Nat.shiftLeft fi 6)) azMask64
@@ -784,9 +784,9 @@ noncomputable def azRunStreamClosed (nf nv : Nat)
               (Bool.casesOn (Nat.ble 7 kind && Nat.ble kind 8)
                 (Bool.casesOn (Nat.ble 16 kind && Nat.ble kind 18)
                   (azStepVertC nf nv sF maskF sT maskT fTbl vcPack afB64 rfB64 yB64 fM aC tM tC kind arg mult c aP aN tP tN gp gn k)
-                  (azStepDart16_18C fTbl afB64 yB64 eB64 kind arg mult c aP aN tP tN gp gn k))
+                  (azStepDart16At18C fTbl afB64 yB64 eB64 kind arg mult c aP aN tP tN gp gn k))
                 (azStepFace78C nf fTbl rfB64 kind arg mult c aP aN tP tN gp gn k))
-              (azStepDart9_15C fTbl afB64 rfB64 yB64 eB64 kind arg mult c aP aN tP tN gp gn k))
+              (azStepDart9At15C fTbl afB64 rfB64 yB64 eB64 kind arg mult c aP aN tP tN gp gn k))
            false)
         (azFinishClosed D dSh nf nv ne fTbl aP aN tP tN gp gn))
     fuel st0 0 0 0 0 0 0

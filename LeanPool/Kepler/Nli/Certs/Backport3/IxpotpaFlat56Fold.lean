@@ -102,8 +102,8 @@ private theorem ix_eta_gradient_mem : ∀ {ya xa xb xc : SI} {yar xar xbr xcr : 
                                        (siMul56K ixC8978 (siSubK (siAddK xb xc) xa)))))
       (2 * yar * (2500 * (xbr * xcr) - 8978 * (xbr + xcr - xar))) :=
   fun hy ha hb' hc => siMem_eq_ix
-    (siMem_dblK (siMem_mul56K hy (siMem_subK (siMem_mul56K ixC2500_mem (siMem_mul56K hb' hc))
-      (siMem_mul56K ixC8978_mem (siMem_subK (siMem_addK hb' hc) ha))))) (by ring)
+    (siMemDblK (siMemMul56K hy (siMemSubK (siMemMul56K ixC2500_mem (siMemMul56K hb' hc))
+      (siMemMul56K ixC8978_mem (siMemSubK (siMemAddK hb' hc) ha))))) (by ring)
 
 private theorem ix_eta_diagonal_mem : ∀ {Xa Xb Xc : SI} {xar xbr xcr : ℝ},
     siMem Xa xar → siMem Xb xbr → siMem Xc xcr →
@@ -111,8 +111,8 @@ private theorem ix_eta_diagonal_mem : ∀ {Xa Xb Xc : SI} {xar xbr xcr : ℝ},
                           (siMul56K ixC8978 (siSubK (siAddK Xb Xc) (siMul56K ixC3 Xa)))))
       (2 * (2500 * (xbr * xcr) - 8978 * (xbr + xcr - 3 * xar))) :=
   fun ha hb' hc => siMem_eq_ix
-    (siMem_dblK (siMem_subK (siMem_mul56K ixC2500_mem (siMem_mul56K hb' hc))
-      (siMem_mul56K ixC8978_mem (siMem_subK (siMem_addK hb' hc) (siMem_mul56K ixC3_mem ha))))) (by
+    (siMemDblK (siMemSubK (siMemMul56K ixC2500_mem (siMemMul56K hb' hc))
+      (siMemMul56K ixC8978_mem (siMemSubK (siMemAddK hb' hc) (siMemMul56K ixC3_mem ha))))) (by
         ring)
 
 private theorem ix_eta_mixed_mem : ∀ {Ya Yb Xc : SI} {yar ybr xcr : ℝ},
@@ -120,21 +120,21 @@ private theorem ix_eta_mixed_mem : ∀ {Ya Yb Xc : SI} {yar ybr xcr : ℝ},
     siMem (siMul56K (siMul56K ixC4 (siMul56K Ya Yb)) (siSubK (siMul56K ixC2500 Xc) ixC8978))
       (4 * yar * ybr * (2500 * xcr - 8978)) :=
   fun ha hb' hc => siMem_eq_ix
-    (siMem_mul56K (siMem_mul56K ixC4_mem (siMem_mul56K ha hb'))
-      (siMem_subK (siMem_mul56K ixC2500_mem hc) ixC8978_mem)) (by ring)
+    (siMemMul56K (siMemMul56K ixC4_mem (siMemMul56K ha hb'))
+      (siMemSubK (siMemMul56K ixC2500_mem hc) ixC8978_mem)) (by ring)
 
 private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     SActiveEncl (mkSBox56 b) b ixEtaTarget (evalIxEtaAJ (mkSBox56 b)) := by
   have hb := mkSBox56_ok hv
   have hY : ∀ (k : Fin 6) x, boxMemV2 b x →
       siMem (ziInfA ((mkSBox56 b).c.get k) ((mkSBox56 b).w.get k)) (x k) :=
-    fun k x hx => siMem_ziInfA (hb.c_mem k) (sBoxOk_delta_bound hb hx k)
+    fun k x hx => siMemZiInfA (hb.c_mem k) (sBoxOk_delta_bound hb hx k)
   have hX : ∀ (k : Fin 6) x, boxMemV2 b x →
       siMem (siMul56K (ziInfA ((mkSBox56 b).c.get k) ((mkSBox56 b).w.get k))
                       (ziInfA ((mkSBox56 b).c.get k) ((mkSBox56 b).w.get k))) (x k * x k) :=
-    fun k x hx => siMem_mul56K (hY k x hx) (hY k x hx)
+    fun k x hx => siMemMul56K (hY k x hx) (hY k x hx)
   have hx : ∀ k : Fin 6, siMem (siMul56K ((mkSBox56 b).c.get k) ((mkSBox56 b).c.get k))
-      (boxMidV2 b k * boxMidV2 b k) := fun k => siMem_mul56K (hb.c_mem k) (hb.c_mem k)
+      (boxMidV2 b k * boxMidV2 b k) := fun k => siMemMul56K (hb.c_mem k) (hb.c_mem k)
   have hA : AEncl b ixEtaTarget
       ⟨siSubK (siMul56K ixC2500 (siMul56K (siMul56K (siMul56K (mkSBox56 b).c.c0 (mkSBox56 b).c.c0)
         (siMul56K (mkSBox56 b).c.c1 (mkSBox56 b).c.c1)) (siMul56K (mkSBox56 b).c.c5 (mkSBox56
@@ -200,11 +200,11 @@ private theorem evalIxEtaAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     refine ⟨hv, fun x _ => by unfold ixEtaTarget; fun_prop, ?_, ?_, ?_⟩
     · unfold ixEtaTarget
       exact siMem_eq_ix
-        (siMem_subK (siMem_mul56K ixC2500_mem (siMem_mul56K (siMem_mul56K (hx 0) (hx 1)) (hx 5)))
-          (siMem_mul56K ixC4489_mem (siMem_subK (siMem_dblK (siMem_addK (siMem_addK (siMem_mul56K
-            (hx 0) (hx 1)) (siMem_mul56K (hx 0) (hx 5))) (siMem_mul56K (hx 1) (hx 5))))
-            (siMem_addK (siMem_addK (siMem_mul56K (hx 0) (hx 0)) (siMem_mul56K (hx 1) (hx 1)))
-              (siMem_mul56K (hx 5) (hx 5)))))) (by ring)
+        (siMemSubK (siMemMul56K ixC2500_mem (siMemMul56K (siMemMul56K (hx 0) (hx 1)) (hx 5)))
+          (siMemMul56K ixC4489_mem (siMemSubK (siMemDblK (siMemAddK (siMemAddK (siMemMul56K
+            (hx 0) (hx 1)) (siMemMul56K (hx 0) (hx 5))) (siMemMul56K (hx 1) (hx 5))))
+            (siMemAddK (siMemAddK (siMemMul56K (hx 0) (hx 0)) (siMemMul56K (hx 1) (hx 1)))
+              (siMemMul56K (hx 5) (hx 5)))))) (by ring)
     · intro i; rw [ixEta_p1 i (boxMidV2 b)]
       fin_cases i
       · exact ix_eta_gradient_mem (hb.c_mem 0) (hx 0) (hx 1) (hx 5)
@@ -402,52 +402,52 @@ theorem disj2_of_ixTree (m1 : Bool) (cC : OxI.QR) (symPairs : List (Fin 6 × Fin
     | _ => intro _ _ hc; simp [checkIxDisjTree] at hc
   exact go tree root (fun _ h => h) hchk
 
-theorem zone_disj_m1_z0 (x : Fin 6 → ℝ) (hx : (tBox box_m1_z0).mem x) (hle : x 1 ≤ x 5) :
+theorem zone_disj_m1_z0 (x : Fin 6 → ℝ) (hx : (tBox boxM1Z0).mem x) (hle : x 1 ≤ x 5) :
     0 < gamma3fTarget true (qrToQ ⟨1, 124⟩ : ℝ) (qrToQ (⟨(1 : Int), 999⟩) : ℝ) x ∨ 0 < ixEtaTarget x
       :=
-  disj2_of_ixTree true (⟨(1 : Int), 999⟩) ixSymPairs box_m1_z0 tree_m1_z0
+  disj2_of_ixTree true (⟨(1 : Int), 999⟩) ixSymPairs boxM1Z0 treeM1Z0
     (fun y hy => by
       have h0 := (hy 0).1; have h1 := (hy 1).1; have h5 := (hy 5).1
-      simp only [tBox, box_m1_z0, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
+      simp only [tBox, boxM1Z0, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
       exact ⟨by linarith, by linarith, by linarith⟩)
     cert_m1_z0 x hx (fun p hp => by
       simp only [ixSymPairs, List.mem_singleton] at hp
       subst hp
       exact hle)
 
-theorem zone_disj_m1_z1 (x : Fin 6 → ℝ) (hx : (tBox box_m1_z1).mem x) (hle : x 1 ≤ x 5) :
+theorem zone_disj_m1_z1 (x : Fin 6 → ℝ) (hx : (tBox boxM1Z1).mem x) (hle : x 1 ≤ x 5) :
     0 < gamma3fTarget true (qrToQ ⟨1, 124⟩ : ℝ) (qrToQ (⟨(-13 : Int), 4999⟩) : ℝ) x ∨ 0 <
       ixEtaTarget x :=
-  disj2_of_ixTree true (⟨(-13 : Int), 4999⟩) ixSymPairs box_m1_z1 tree_m1_z1
+  disj2_of_ixTree true (⟨(-13 : Int), 4999⟩) ixSymPairs boxM1Z1 treeM1Z1
     (fun y hy => by
       have h0 := (hy 0).1; have h1 := (hy 1).1; have h5 := (hy 5).1
-      simp only [tBox, box_m1_z1, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
+      simp only [tBox, boxM1Z1, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
       exact ⟨by linarith, by linarith, by linarith⟩)
     cert_m1_z1 x hx (fun p hp => by
       simp only [ixSymPairs, List.mem_singleton] at hp
       subst hp
       exact hle)
 
-theorem zone_disj_m0_z0 (x : Fin 6 → ℝ) (hx : (tBox box_m0_z0).mem x) (hle : x 1 ≤ x 5) :
+theorem zone_disj_m0_z0 (x : Fin 6 → ℝ) (hx : (tBox boxM0Z0).mem x) (hle : x 1 ≤ x 5) :
     0 < gamma3fTarget false (qrToQ ⟨1, 124⟩ : ℝ) (qrToQ (⟨(7 : Int), 1999⟩) : ℝ) x ∨ 0 < ixEtaTarget
       x :=
-  disj2_of_ixTree false (⟨(7 : Int), 1999⟩) ixSymPairs box_m0_z0 tree_m0_z0
+  disj2_of_ixTree false (⟨(7 : Int), 1999⟩) ixSymPairs boxM0Z0 treeM0Z0
     (fun y hy => by
       have h0 := (hy 0).1; have h1 := (hy 1).1; have h5 := (hy 5).1
-      simp only [tBox, box_m0_z0, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
+      simp only [tBox, boxM0Z0, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
       exact ⟨by linarith, by linarith, by linarith⟩)
     cert_m0_z0 x hx (fun p hp => by
       simp only [ixSymPairs, List.mem_singleton] at hp
       subst hp
       exact hle)
 
-theorem zone_disj_m0_z1 (x : Fin 6 → ℝ) (hx : (tBox box_m0_z1).mem x) (hle : x 1 ≤ x 5) :
+theorem zone_disj_m0_z1 (x : Fin 6 → ℝ) (hx : (tBox boxM0Z1).mem x) (hle : x 1 ≤ x 5) :
     0 < gamma3fTarget false (qrToQ ⟨1, 124⟩ : ℝ) (qrToQ (⟨(-51 : Int), 9999⟩) : ℝ) x ∨ 0 <
       ixEtaTarget x :=
-  disj2_of_ixTree false (⟨(-51 : Int), 9999⟩) ixSymPairs box_m0_z1 tree_m0_z1
+  disj2_of_ixTree false (⟨(-51 : Int), 9999⟩) ixSymPairs boxM0Z1 treeM0Z1
     (fun y hy => by
       have h0 := (hy 0).1; have h1 := (hy 1).1; have h5 := (hy 5).1
-      simp only [tBox, box_m0_z1, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
+      simp only [tBox, boxM0Z1, vec6, qrToQ_def] at h0 h1 h5; norm_num at h0 h1 h5
       exact ⟨by linarith, by linarith, by linarith⟩)
     cert_m0_z1 x hx (fun p hp => by
       simp only [ixSymPairs, List.mem_singleton] at hp

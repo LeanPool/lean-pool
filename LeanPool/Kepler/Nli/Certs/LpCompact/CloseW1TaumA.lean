@@ -22,8 +22,8 @@ namespace Kepler.Nli.LpCompact.CloseW1
 open OxI
 open Kepler.Text
 open Kepler.Nli.Kc
-open Kepler.Assembly (lpIneqStatement_051 lpIneqStatement_117 lpIneqStatement_059
-  lpIneqStatement_116 lpIneqStatement_107 lpIneqStatement_097 lpIneqStatement_069)
+open Kepler.Assembly (lpIneqStatement051 lpIneqStatement117 lpIneqStatement059
+  lpIneqStatement116 lpIneqStatement107 lpIneqStatement097 lpIneqStatement069)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrToQ_def vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact
@@ -126,7 +126,7 @@ private theorem qrS8Lo_eq : (qrToQ qrS8Lo : ℝ) = 1414213562373 / 500000000000 
 
 /-! ## 3. `nliLp_1642527039` (`lpIneqStatement_059`) -/
 
-theorem lpW1_1642527039 : lpIneqStatement_059 := by
+theorem lpW1_1642527039 : lpIneqStatement059 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have hf1 : (2.0 : ℝ) = 2 := (by norm_num); have hf2 : (2.52 : ℝ) = 63 / 25 := (by norm_num); have
     hf3 : (3.0 : ℝ) = 3 := by norm_num
@@ -146,8 +146,8 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
       (fun q hq => upsX_pos_tri (by linarith) (by linarith) (by linarith [hq.1]) (by linarith [hq.2,
         b5.2, b1.1, b3.1]) (by linarith [hq.1, b1.1, b3.2]) (by linarith [hq.1, b1.2, b3.1]))
       (fun q hq => by
-        have hmem : (tBox box_nliLp_1642527039_s1_clean_y5).mem (vec6 a1 a2 a3 y4 q a6) := by
-          have hm := memVec6_qr box_nliLp_1642527039_s1_clean_y5 a1 a2 a3 y4 q a6
+        have hmem : (tBox boxNliLp1642527039S1CleanY5).mem (vec6 a1 a2 a3 y4 q a6) := by
+          have hm := memVec6_qr boxNliLp1642527039S1CleanY5 a1 a2 a3 y4 q a6
             qr2 qr2 qr2 qrS8Lo qr2 qr2 qr252 qr252 qr252 qr3 qr252 qr252 (by decide +kernel)
           simp only [qr2_eq, qr252_eq, qr3_eq, qrS8Lo_eq] at hm
           exact hm b1 b2 b3 hy4' ⟨hq.1, le_trans hq.2 b5.2⟩ b6
@@ -175,16 +175,16 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
     have hm := memBox_qr b qr2 qr2 qr2 qrS8Lo qr2 qr2 qr252 qr252 qr252 qr3 qr2 qr2 hchk hx
     simpa only [qr2_eq, qr252_eq, qr3_eq, qrS8Lo_eq] using hm
   have hs2 : taum 2 y2 y3 y4 2 2 ≤ taum y1 y2 y3 y4 2 2 := by
-    have hbox : ∀ x, (tBox box_nliLp_1642527039_s2_dirty_y1).mem x →
+    have hbox : ∀ x, (tBox boxNliLp1642527039S2DirtyY1).mem x →
         (2 ≤ x 0 ∧ x 0 ≤ 63 / 25) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
         (1414213562373 / 500000000000 ≤ x 3 ∧ x 3 ≤ 3) ∧ (2 ≤ x 4 ∧ x 4 ≤ 2) ∧ (2 ≤ x 5 ∧ x 5 ≤ 2)
           :=
       fun x hx => hmem23 _ x (by decide +kernel) hx
     have hev := checkLpTreeExt_1_sound (.dirtyDeriv 0 false ⟨0, 0⟩) _ none
-      box_nliLp_1642527039_s2_dirty_y1
+      boxNliLp1642527039S2DirtyY1
       (specExt_dirtyDeriv 0 false ⟨0, 0⟩ _ fun x hx => by
         obtain ⟨h0, h1', h2', _, _, _⟩ := hbox x hx; exact ⟨by linarith, by linarith, by linarith⟩)
-      [(1, 2)] tree_nliLp_1642527039_s2_dirty_y1 cert_nliLp_1642527039_s2_dirty_y1
+      [(1, 2)] treeNliLp1642527039S2DirtyY1 cert_nliLp_1642527039_s2_dirty_y1
     have hm : ∀ a2 a3, (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) → a2 ≤ a3 → taumCombo 0 2
       a2 a3 y4 2 2 ≤ taumCombo 0 y1 a2 a3 y4 2 2 := fun a2 a3 b2 b3 h23 =>
       tc_mono_y1 0 2 y1 a2 a3 y4 2 2 (by norm_num) (by linarith) (by linarith) hy1.1
@@ -195,8 +195,8 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
         (fun q hq => upsX_pos_tri (by linarith [hq.1]) (by linarith) (by norm_num) (by linarith
           [hq.1, b3.1]) (by linarith [hq.2, hy1.2, b3.1]) (by linarith [hq.1, b3.2]))
         (fun q hq => by
-          have hmem : (tBox box_nliLp_1642527039_s2_dirty_y1).mem (vec6 q a2 a3 y4 2 2) := by
-            have hm' := memVec6_qr box_nliLp_1642527039_s2_dirty_y1 q a2 a3 y4 2 2
+          have hmem : (tBox boxNliLp1642527039S2DirtyY1).mem (vec6 q a2 a3 y4 2 2) := by
+            have hm' := memVec6_qr boxNliLp1642527039S2DirtyY1 q a2 a3 y4 2 2
               qr2 qr2 qr2 qrS8Lo qr2 qr2 qr252 qr252 qr252 qr3 qr2 qr2 (by decide +kernel)
             simp only [qr2_eq, qr252_eq, qr3_eq, qrS8Lo_eq] at hm'
             exact hm' ⟨hq.1, le_trans hq.2 hy1.2⟩ b2 b3 hy4' ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩
@@ -211,18 +211,18 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
     · rw [taum_swap23 2 y2 y3 y4 2 2, taum_swap23 y1 y2 y3 y4 2 2]
       simpa [taumCombo] using hm y3 y2 hy3 hy2 (le_of_not_ge h23)
   have hs3 : taum 2 2 2 y4 2 2 ≤ taum 2 y2 y3 y4 2 2 := by
-    have hbox : ∀ x, (tBox box_nliLp_1642527039_s3_dirty_y2).mem x →
+    have hbox : ∀ x, (tBox boxNliLp1642527039S3DirtyY2).mem x →
         (2 ≤ x 0 ∧ x 0 ≤ 2) ∧ (2 ≤ x 1 ∧ x 1 ≤ 63 / 25) ∧ (2 ≤ x 2 ∧ x 2 ≤ 63 / 25) ∧
         (1414213562373 / 500000000000 ≤ x 3 ∧ x 3 ≤ 3) ∧ (2 ≤ x 4 ∧ x 4 ≤ 2) ∧ (2 ≤ x 5 ∧ x 5 ≤ 2)
           := fun x hx => by
-      have hm := memBox_qr box_nliLp_1642527039_s3_dirty_y2 qr2 qr2 qr2 qrS8Lo qr2 qr2 qr2 qr252
+      have hm := memBox_qr boxNliLp1642527039S3DirtyY2 qr2 qr2 qr2 qrS8Lo qr2 qr2 qr2 qr252
         qr252 qr3 qr2 qr2 (by decide +kernel) hx
       simpa only [qr2_eq, qr252_eq, qr3_eq, qrS8Lo_eq] using hm
     have hev := checkLpTreeExt_1_sound (.dirtyDeriv 1 false ⟨0, 0⟩) _ none
-      box_nliLp_1642527039_s3_dirty_y2
+      boxNliLp1642527039S3DirtyY2
       (specExt_dirtyDeriv 1 false ⟨0, 0⟩ _ fun x hx => by
         obtain ⟨h0, h1', h2', _, _, _⟩ := hbox x hx; exact ⟨by linarith, by linarith, by linarith⟩)
-      [] tree_nliLp_1642527039_s3_dirty_y2 cert_nliLp_1642527039_s3_dirty_y2
+      [] treeNliLp1642527039S3DirtyY2 cert_nliLp_1642527039_s3_dirty_y2
     have hstep : ∀ a2 a3, (2 ≤ a2 ∧ a2 ≤ 63 / 25) → (2 ≤ a3 ∧ a3 ≤ 63 / 25) → taum 2 2 a3 y4 2 2 ≤
       taum 2 a2 a3 y4 2 2 := fun a2 a3 b2 b3 => by
       simpa [taumCombo] using tc_mono_y2 0 2 2 a2 a3 y4 2 2 (by norm_num) (by norm_num) (by
@@ -235,8 +235,8 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
         (fun q hq => upsX_pos_tri (by linarith [hq.1]) (by norm_num) (by norm_num) (by linarith
           [hq.1]) (by linarith [hq.2, b2.2]) (by linarith [hq.1]))
         (fun q hq => by
-          have hmem : (tBox box_nliLp_1642527039_s3_dirty_y2).mem (vec6 2 q a3 y4 2 2) := by
-            have hm' := memVec6_qr box_nliLp_1642527039_s3_dirty_y2 2 q a3 y4 2 2
+          have hmem : (tBox boxNliLp1642527039S3DirtyY2).mem (vec6 2 q a3 y4 2 2) := by
+            have hm' := memVec6_qr boxNliLp1642527039S3DirtyY2 2 q a3 y4 2 2
               qr2 qr2 qr2 qrS8Lo qr2 qr2 qr2 qr252 qr252 qr3 qr2 qr2 (by decide +kernel)
             simp only [qr2_eq, qr252_eq, qr3_eq, qrS8Lo_eq] at hm'
             exact hm' ⟨le_rfl, le_rfl⟩ ⟨hq.1, le_trans hq.2 b2.2⟩ b3 hy4' ⟨le_rfl, le_rfl⟩ ⟨le_rfl,
@@ -251,16 +251,16 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
     linarith
   have hs4 : 0 < taum 2 2 2 y4 2 2 + 583 / 8000 * y4 - 53 / 1000 * 2 - 53 / 1000 * 2 -
     976973013727501 / 8000000000000000 := by
-    have hmem : ∀ x, (tBox box_nliLp_1642527039_s4_euler_1d).mem x → x 0 = 2 ∧ x 1 = 2 ∧ x 2 = 2 ∧
+    have hmem : ∀ x, (tBox boxNliLp1642527039S4Euler1d).mem x → x 0 = 2 ∧ x 1 = 2 ∧ x 2 = 2 ∧
       (1414213562373 / 500000000000 ≤ x 3 ∧ x 3 ≤ 3) ∧ x 4 = 2 ∧ x 5 = 2 := fun x hx => by
-      have hm := memBox_qr box_nliLp_1642527039_s4_euler_1d qr2 qr2 qr2 qrS8Lo qr2 qr2 qr2 qr2 qr2
+      have hm := memBox_qr boxNliLp1642527039S4Euler1d qr2 qr2 qr2 qrS8Lo qr2 qr2 qr2 qr2 qr2
         qr3 qr2 qr2 (by decide +kernel) hx
       simp only [qr2_eq, qr3_eq, qrS8Lo_eq] at hm
       exact ⟨le_antisymm hm.1.2 hm.1.1, le_antisymm hm.2.1.2 hm.2.1.1, le_antisymm hm.2.2.1.2
         hm.2.2.1.1,
         hm.2.2.2.1, le_antisymm hm.2.2.2.2.1.2 hm.2.2.2.2.1.1, le_antisymm hm.2.2.2.2.2.2
           hm.2.2.2.2.2.1⟩
-    have hcnd : LpDeltaTagCond box_nliLp_1642527039_s4_euler_1d (fun k => k = 1 ∨ k = 2) (fun _ =>
+    have hcnd : LpDeltaTagCond boxNliLp1642527039S4Euler1d (fun k => k = 1 ∨ k = 2) (fun _ =>
       False) :=
       ⟨fun x hx i => by
         have ⟨h0,h1',h2',h3',h4',h5'⟩ := hmem x hx
@@ -300,7 +300,7 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
            := 40000) (by norm_num) (by decide +kernel) (sq_box_2_2 hb2) (sq_box_2_2 hb0) (sq_box_2_2
            hb1) (sq_box_2_2 hb5) (sq_box_s8_3 h3') (sq_box_2_2 hb4)),
        fun _ h => False.elim h⟩
-    have haux : ∀ x, (tBox box_nliLp_1642527039_s4_euler_1d).mem x →
+    have haux : ∀ x, (tBox boxNliLp1642527039S4Euler1d).mem x →
         0 < upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5) ∧
         0 < upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) ∧
         0 < upsX (x 0 * x 0) (x 2 * x 2) (x 4 * x 4) ∧
@@ -309,8 +309,8 @@ theorem lpW1_1642527039 : lpIneqStatement_059 := by
       exact eulerAux_y4_wide ⟨by linarith [h0], by linarith [h0]⟩ ⟨by linarith [h1'], by linarith
         [h1']⟩ ⟨by linarith [h2'], by linarith [h2']⟩ ⟨by linarith [h3'.1], h3'.2⟩ ⟨by linarith
         [h4'], by linarith [h4']⟩ ⟨by linarith [h5'], by linarith [h5']⟩
-    have hmem_pt : (tBox box_nliLp_1642527039_s4_euler_1d).mem (vec6 2 2 2 y4 2 2) := by
-      have hm' := memVec6_qr box_nliLp_1642527039_s4_euler_1d 2 2 2 y4 2 2
+    have hmem_pt : (tBox boxNliLp1642527039S4Euler1d).mem (vec6 2 2 2 y4 2 2) := by
+      have hm' := memVec6_qr boxNliLp1642527039S4Euler1d 2 2 2 y4 2 2
         qr2 qr2 qr2 qrS8Lo qr2 qr2 qr2 qr2 qr2 qr3 qr2 qr2 (by decide +kernel)
       simp only [qr2_eq, qr3_eq, qrS8Lo_eq] at hm'
       exact hm' ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩ ⟨le_rfl, le_rfl⟩ hy4' ⟨le_rfl, le_rfl⟩ ⟨le_rfl,

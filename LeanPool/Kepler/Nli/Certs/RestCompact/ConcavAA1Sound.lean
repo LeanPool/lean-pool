@@ -39,8 +39,8 @@ open Kepler.Nli.Engines.LpCompact.V2Sound (siMem siMem_invPos56 siMem_atanValue5
 open Kepler.Nli.Engines.RestCompact (RestFormulaCfg restGamma4Target restDerivCoef
   aPi2 a8Mm1 a4Mm1Pi aGchi0 aGchi1
   aPi2_mem a8Mm1_mem a4Mm1Pi_mem aGchi0_mem aGchi1_mem
-  siMem_addK siMem_subK siMem_negK siMem_dblK siMem_mul56K siMem_packQR56K
-  siAtanValue56K_eq_pub)
+  siMemAddK siMemSubK siMemNegK siMemDblK siMemMul56K siMem_packQR56K
+  siAtanValue56KEqPub)
 
 
 /-! ## 1. Generalized `gamma4` Target, First Derivative, and `-√Δ · ∂²F/∂y₁²` -/
@@ -967,9 +967,9 @@ private theorem siDX4_mem {x0 x1 x2 x3 x4 x5 : SI} {v0 v1 v2 v3 v4 v5 : ℝ}
     (h3 : siMem x3 v3) (h4 : siMem x4 v4) (h5 : siMem x5 v5) :
     siMem (siDX4 x0 x1 x2 x3 x4 x5) (deltaX4 v0 v1 v2 v3 v4 v5) := by
   unfold siDX4
-  have hs := siMem_addK (siMem_addK (siMem_addK h0 h1) h2) (siMem_addK (siMem_addK h3 h4) h5)
-  have h := siMem_addK (siMem_mul56K (siMem_subK h4 h2) (siMem_subK h1 h5))
-    (siMem_mul56K h0 (siMem_subK (siMem_subK hs (siMem_dblK h0)) (siMem_addK (siMem_dblK h3) h3)))
+  have hs := siMemAddK (siMemAddK (siMemAddK h0 h1) h2) (siMemAddK (siMemAddK h3 h4) h5)
+  have h := siMemAddK (siMemMul56K (siMemSubK h4 h2) (siMemSubK h1 h5))
+    (siMemMul56K h0 (siMemSubK (siMemSubK hs (siMemDblK h0)) (siMemAddK (siMemDblK h3) h3)))
   convert h using 1; unfold deltaX4; ring
 
 private theorem siDihPerm56_mem {d yk inv2sD res : SI} {dv yv D : ℝ}
@@ -985,9 +985,9 @@ private theorem siDihPerm56_mem {d yk inv2sD res : SI} {dv yv D : ℝ}
     rw [siInvPos56K_eq] at hiy
     obtain ⟨hy_pos, hinvY⟩ := siMem_invPos56 hiy hy
     have hpi : siMem cPi2 (Real.pi / 2) := aPi2_mem
-    have ht := siMem_mul56K (siMem_negK hd) (siMem_mul56K hinvD hinvY)
-    have hat := siAtanValue56K_eq_pub _ ▸ siMem_atanValue56 ht
-    have hfin := siMem_addK hpi hat
+    have ht := siMemMul56K (siMemNegK hd) (siMemMul56K hinvD hinvY)
+    have hat := siAtanValue56KEqPub _ ▸ siMem_atanValue56 ht
+    have hfin := siMemAddK hpi hat
     convert hfin using 1
     rw [sqrt_4_sq_mul_c hy_pos]
     have h1 : (Real.sqrt D + Real.sqrt D)⁻¹ = (2 * Real.sqrt D)⁻¹ := by ring_nf
@@ -1023,19 +1023,19 @@ private theorem checkCornerG4_sound (gQ : QR) (lm : Fin 6 → Bool) (cB cC : QR)
         i).1 (hx i).2
     have hy0 := hmy 0 y0 hy0e; have hy1 := hmy 1 y1 hy1e; have hy2 := hmy 2 y2 hy2e
     have hy3 := hmy 3 y3 hy3e; have hy4 := hmy 4 y4 hy4e; have hy5 := hmy 5 y5 hy5e
-    have hx0 := siMem_mul56K hy0 hy0; have hx1 := siMem_mul56K hy1 hy1; have hx2 := siMem_mul56K hy2
+    have hx0 := siMemMul56K hy0 hy0; have hx1 := siMemMul56K hy1 hy1; have hx2 := siMemMul56K hy2
       hy2
-    have hx3 := siMem_mul56K hy3 hy3; have hx4 := siMem_mul56K hy4 hy4; have hx5 := siMem_mul56K hy5
+    have hx3 := siMemMul56K hy3 hy3; have hx4 := siMemMul56K hy4 hy4; have hx5 := siMemMul56K hy5
       hy5
-    have ha1 := siMem_subK (siMem_addK hx1 hx2) hx3
-    have ha2 := siMem_subK (siMem_addK hx0 hx2) hx4
-    have ha3 := siMem_subK (siMem_addK hx0 hx1) hx5
-    have hDm0 := siMem_addK (siMem_subK (siMem_subK (siMem_subK
-      (siMem_dblK (siMem_dblK (siMem_mul56K hx0 (siMem_mul56K hx1 hx2))))
-      (siMem_mul56K hx0 (siMem_mul56K ha1 ha1)))
-      (siMem_mul56K hx1 (siMem_mul56K ha2 ha2)))
-      (siMem_mul56K hx2 (siMem_mul56K ha3 ha3)))
-      (siMem_mul56K (siMem_mul56K ha1 ha2) ha3)
+    have ha1 := siMemSubK (siMemAddK hx1 hx2) hx3
+    have ha2 := siMemSubK (siMemAddK hx0 hx2) hx4
+    have ha3 := siMemSubK (siMemAddK hx0 hx1) hx5
+    have hDm0 := siMemAddK (siMemSubK (siMemSubK (siMemSubK
+      (siMemDblK (siMemDblK (siMemMul56K hx0 (siMemMul56K hx1 hx2))))
+      (siMemMul56K hx0 (siMemMul56K ha1 ha1)))
+      (siMemMul56K hx1 (siMemMul56K ha2 ha2)))
+      (siMemMul56K hx2 (siMemMul56K ha3 ha3)))
+      (siMemMul56K (siMemMul56K ha1 ha2) ha3)
     let sx0 := siMul56K y0 y0; let sx1 := siMul56K y1 y1; let sx2 := siMul56K y2 y2
     let sx3 := siMul56K y3 y3; let sx4 := siMul56K y4 y4; let sx5 := siMul56K y5 y5
     let sa1 := siSubK (siAddK sx1 sx2) sx3
@@ -1051,7 +1051,7 @@ private theorem checkCornerG4_sound (gQ : QR) (lm : Fin 6 → Bool) (cB cC : QR)
     have hDm : siMem sD0 (deltaXY x) := siEq hDm0 (by unfold deltaXY deltaX; ring)
     obtain ⟨hD_pos, hsD⟩ := siSqrtAuto56_sound hsDe hDm
     rw [siInvPos56K_eq] at hinvDe
-    obtain ⟨_, hinvD⟩ := siMem_invPos56 hinvDe (siMem_dblK hsD)
+    obtain ⟨_, hinvD⟩ := siMem_invPos56 hinvDe (siMemDblK hsD)
     have hdih0 := siDihPerm56_mem hd0e (siDX4_mem hx0 hx1 hx2 hx3 hx4 hx5) hy0 hinvD hD_pos
     have hdih1 := siDihPerm56_mem hd1e (siDX4_mem hx1 hx2 hx0 hx4 hx5 hx3) hy1 hinvD hD_pos
     have hdih2 := siDihPerm56_mem hd2e (siDX4_mem hx2 hx0 hx1 hx5 hx3 hx4) hy2 hinvD hD_pos
@@ -1059,7 +1059,7 @@ private theorem checkCornerG4_sound (gQ : QR) (lm : Fin 6 → Bool) (cB cC : QR)
     have hdih4 := siDihPerm56_mem hd4e (siDX4_mem hx4 hx0 hx5 hx1 hx3 hx2) hy4 hinvD hD_pos
     have hdih5 := siDihPerm56_mem hd5e (siDX4_mem hx5 hx0 hx4 hx2 hx3 hx1) hy5 hinvD hD_pos
     have hgS : siMem (siPackQR56K gQ) (qrVal gQ : ℝ) := siMem_packQR56K gQ
-    have hnegG := siMem_negK hgS
+    have hnegG := siMemNegK hgS
     have hcBS : siMem (siPackQR56K cB) (qrVal cB : ℝ) := siMem_packQR56K cB
     have hcCS : siMem (siPackQR56K cC) (qrVal cC : ℝ) := siMem_packQR56K cC
     have hc4m : siMem c4Mm1Pi (4 * mm1 / Real.pi) := a4Mm1Pi_mem
@@ -1079,18 +1079,18 @@ private theorem checkCornerG4_sound (gQ : QR) (lm : Fin 6 → Bool) (cB cC : QR)
           (if lm k then (gchi0R + x k * gchi1R) * -(qrVal gQ : ℝ) else (4 * mm1 / Real.pi) * -(qrVal
             gQ : ℝ)) := by
         cases hlk : lm k <;> simp only [Bool.false_eq_true, ↓reduceIte]
-        · exact siMem_mul56K hc4m hnegG
-        · exact siMem_mul56K (siMem_addK hcg0 (siMem_mul56K hyk hcg1)) hnegG
+        · exact siMemMul56K hc4m hnegG
+        · exact siMemMul56K (siMemAddK hcg0 (siMemMul56K hyk hcg1)) hnegG
       unfold caaCoef
       by_cases hk0 : k = 0
-      · subst hk0; simp only [decide_true, ↓reduceIte]; exact siMem_addK hbase hcBS
+      · subst hk0; simp only [decide_true, ↓reduceIte]; exact siMemAddK hbase hcBS
       · simp only [hk0, decide_false, ↓reduceIte, add_zero]; exact hbase
     have hvol : siMem (siMul56K sD (siMul56K (siPackQR56K gQ) (siPackQR56K ⟨1, 11⟩)))
         (Real.sqrt (deltaXY x) * ((qrVal gQ : ℝ) / 12)) :=
-      siEq (siMem_mul56K hsD (siMem_mul56K hgS (siMem_packQR56K ⟨1, 11⟩))) (by
+      siEq (siMemMul56K hsD (siMemMul56K hgS (siMem_packQR56K ⟨1, 11⟩))) (by
         have h12 : (qrToQ ⟨1, 11⟩ : ℝ) = 1 / 12 := by rw [qrToQ_def]; norm_num
         rw [h12]; ring)
-    have hbase := siMem_addK (siMem_addK hvol (siMem_mul56K hc8m hgS)) hcCS
+    have hbase := siMemAddK (siMemAddK hvol (siMemMul56K hc8m hgS)) hcCS
     have hatn : ∀ {a b : ℝ}, 0 < a → atn2 a b = Real.arctan (b / a) := fun {a b} ha => by
       rw [atn2]; split_ifs with h1 h2 h3
       · rfl
@@ -1127,13 +1127,13 @@ private theorem checkCornerG4_sound (gQ : QR) (lm : Fin 6 → Bool) (cB cC : QR)
     dsimp only [vec6] at e0 e1 e2 e3 e4 e5
     rw [e0] at hdih0; rw [e1] at hdih1; rw [e2] at hdih2; rw [e3] at hdih3; rw [e4] at hdih4; rw
       [e5] at hdih5
-    have hfin := siMem_addK (siMem_addK (siMem_addK (siMem_addK (siMem_addK (siMem_addK hbase
-      (siMem_mul56K hdih0 (hcoef 0 y0 hy0)))
-      (siMem_mul56K hdih1 (hcoef 1 y1 hy1)))
-      (siMem_mul56K hdih2 (hcoef 2 y2 hy2)))
-      (siMem_mul56K hdih3 (hcoef 3 y3 hy3)))
-      (siMem_mul56K hdih4 (hcoef 4 y4 hy4)))
-      (siMem_mul56K hdih5 (hcoef 5 y5 hy5))
+    have hfin := siMemAddK (siMemAddK (siMemAddK (siMemAddK (siMemAddK (siMemAddK hbase
+      (siMemMul56K hdih0 (hcoef 0 y0 hy0)))
+      (siMemMul56K hdih1 (hcoef 1 y1 hy1)))
+      (siMemMul56K hdih2 (hcoef 2 y2 hy2)))
+      (siMemMul56K hdih3 (hcoef 3 y3 hy3)))
+      (siMemMul56K hdih4 (hcoef 4 y4 hy4)))
+      (siMemMul56K hdih5 (hcoef 5 y5 hy5))
     have hposF := siPosB_sound hfin hpos
     unfold caaF; simp only [dihYPerm]; linarith
 

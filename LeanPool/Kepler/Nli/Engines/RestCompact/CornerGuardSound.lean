@@ -246,7 +246,7 @@ theorem eta_y_sq_eq {y1 y2 y3 : ℝ}
     (h1l : (2 : ℝ) ≤ y1) (h1h : y1 ≤ Real.sqrt 8)
     (h2l : (2 : ℝ) ≤ y2) (h2h : y2 ≤ Real.sqrt 8)
     (h3l : (2 : ℝ) ≤ y3) (h3h : y3 ≤ Real.sqrt 8) :
-    eta_y y1 y2 y3 ^ 2 = (y1 * y1) * (y2 * y2) * (y3 * y3) / upsX (y1 * y1) (y2 * y2) (y3 * y3) :=
+    etaAtEdgeLengths y1 y2 y3 ^ 2 = (y1 * y1) * (y2 * y2) * (y3 * y3) / upsX (y1 * y1) (y2 * y2) (y3 * y3) :=
       by
   have hs8 : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
   have hx1 : (4 : ℝ) ≤ y1 * y1 ∧ y1 * y1 ≤ 8 := ⟨by nlinarith, by nlinarith [Real.sqrt_nonneg 8]⟩
@@ -254,7 +254,7 @@ theorem eta_y_sq_eq {y1 y2 y3 : ℝ}
   have hx3 : (4 : ℝ) ≤ y3 * y3 ∧ y3 * y3 ≤ 8 := ⟨by nlinarith, by nlinarith [Real.sqrt_nonneg 8]⟩
   have hu : 0 < upsX (y1 * y1) (y2 * y2) (y3 * y3) :=
     upsX_pos_4_8 hx1.1 hx1.2 hx2.1 hx2.2 hx3.1 hx3.2
-  unfold eta_y etaY etaX
+  unfold etaAtEdgeLengths etaY etaX
   exact Real.sq_sqrt (div_nonneg (by positivity) (le_of_lt hu))
 
 /-! ## 3. Soundness of `checkCornerGuardB` & `checkOrdGuardB` -/
@@ -264,10 +264,10 @@ def cornerGuardProp (cg : CornerGuardKind) (x : Fin 6 → ℝ) : Prop :=
   match cg with
   | .rad2Gt2   => yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2
   | .rad2Lt2   => yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) < 2
-  | .eta126Gt  => eta_y (x 0) (x 1) (x 5) ^ 2 > 1.34 ^ 2
-  | .eta126Lt  => eta_y (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2
-  | .eta126Gt2 => eta_y (x 0) (x 1) (x 5) ^ 2 > 2
-  | .eta135Gt  => eta_y (x 0) (x 2) (x 4) ^ 2 > 1.34 ^ 2
+  | .eta126Gt  => etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 > 1.34 ^ 2
+  | .eta126Lt  => etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2
+  | .eta126Gt2 => etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 > 2
+  | .eta135Gt  => etaAtEdgeLengths (x 0) (x 2) (x 4) ^ 2 > 1.34 ^ 2
 
 /-- Standard physical domain hypothesis for corner guards on any `Rest` box
 (satisfied automatically via `nb17_two_hminus_bounds`, `w1_two_hplus`, and `nliRestFWGKMBZ`). -/
@@ -394,7 +394,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (lt_div_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hlo_ge4 0) (hlo_le 0) (hsq_x 0).2
       (hlo_ge4 1) (hlo_le 1) (hsq_x 1).2 (hlo_ge4 5) (hlo_le 5) (hsq_x 5).2
-    change eta_y (x 0) (x 1) (x 5) ^ 2 > 1.34 ^ 2
+    change etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 > 1.34 ^ 2
     rw [eta_y_sq_eq (hx_rng 0).1 (hx_rng 0).2 (hx_rng 1).1 (hx_rng 1).2 (hx_rng 5).1 (hx_rng 5).2]
     linarith
   | eta126Lt =>
@@ -421,7 +421,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (div_lt_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hsq_x 0).1 (hhi_ge 0) (min_le_left _ _)
       (hsq_x 1).1 (hhi_ge 1) (min_le_left _ _) (hsq_x 5).1 (hhi_ge 5) (min_le_left _ _)
-    change eta_y (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2
+    change etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2
     rw [eta_y_sq_eq (hx_rng 0).1 (hx_rng 0).2 (hx_rng 1).1 (hx_rng 1).2 (hx_rng 5).1 (hx_rng 5).2]
     linarith
   | eta126Gt2 =>
@@ -444,7 +444,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (lt_div_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hlo_ge4 0) (hlo_le 0) (hsq_x 0).2
       (hlo_ge4 1) (hlo_le 1) (hsq_x 1).2 (hlo_ge4 5) (hlo_le 5) (hsq_x 5).2
-    change eta_y (x 0) (x 1) (x 5) ^ 2 > 2
+    change etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 > 2
     rw [eta_y_sq_eq (hx_rng 0).1 (hx_rng 0).2 (hx_rng 1).1 (hx_rng 1).2 (hx_rng 5).1 (hx_rng 5).2]
     linarith
   | eta135Gt =>
@@ -467,7 +467,7 @@ theorem checkCornerGuardB_sound (cg : CornerGuardKind) (cur : CBox6) (x : Fin 6 
       (lt_div_iff₀ hu).mpr (by linarith)
     have hmono := etaX_sq_mono_all (hlo_ge4 0) (hlo_le 0) (hsq_x 0).2
       (hlo_ge4 2) (hlo_le 2) (hsq_x 2).2 (hlo_ge4 4) (hlo_le 4) (hsq_x 4).2
-    change eta_y (x 0) (x 2) (x 4) ^ 2 > 1.34 ^ 2
+    change etaAtEdgeLengths (x 0) (x 2) (x 4) ^ 2 > 1.34 ^ 2
     rw [eta_y_sq_eq (hx_rng 0).1 (hx_rng 0).2 (hx_rng 2).1 (hx_rng 2).2 (hx_rng 4).1 (hx_rng 4).2]
     linarith
 

@@ -21,494 +21,494 @@ open Kepler.Nli.Engines.FermatPoly
 
 /-- Exact rational parameter for certificate replay for upstream entry
 `cLin_R3_C1_std6_uy2_6d_S1`. -/
-noncomputable def cLin_R3_C1_std6_uy2_6d_S1 : QR := ⟨(-171 : Int), 999⟩
+noncomputable def cLinR3C1Std6Uy2At6dS1 : QR := ⟨(-171 : Int), 999⟩
 /-- Coordinate pairs whose ordering is required by the certificate for upstream entry
 `sym_R3_C1_std6_uy2_6d_S1`. -/
-noncomputable def sym_R3_C1_std6_uy2_6d_S1 : List (Fin 6 × Fin 6) := [(1, 2)]
+noncomputable def symR3C1Std6Uy2At6dS1 : List (Fin 6 × Fin 6) := [(1, 2)]
 /-- Six-coordinate rational domain for upstream entry `box_R3_C1_std6_uy2_6d_S1`. -/
-noncomputable def box_R3_C1_std6_uy2_6d_S1 : CBox6 :=
+noncomputable def boxR3C1Std6Uy2At6dS1 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 :
     Int), 24⟩⟩
 
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_5`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_5`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_5 : FermatTree := (.leaf ⟨(57 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_5 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_5 t_C1_std6_uy2_6d_S1_5 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At5 : FermatTree := (.leaf ⟨(57 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_5 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At5 tC1Std6Uy2At6dS1At5 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_6`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_6`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_6 : FermatTree :=
+noncomputable def tC1Std6Uy2At6dS1At6 : FermatTree :=
   (.bisect 2 ⟨(53 : Int), 24⟩ (.symPrune 1 2) (.leaf ⟨(61 : Int), 3⟩ false))
-private theorem c_C1_std6_uy2_6d_S1_6 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_6 t_C1_std6_uy2_6d_S1_6 = true := by decide +kernel
+private theorem c_C1_std6_uy2_6d_S1_6 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At6 tC1Std6Uy2At6dS1At6 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_4`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_4`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_4 : FermatTree :=
-  .bisect 1 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_5 t_C1_std6_uy2_6d_S1_6
-private theorem c_C1_std6_uy2_6d_S1_4 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_4 t_C1_std6_uy2_6d_S1_4 = true :=
+noncomputable def tC1Std6Uy2At6dS1At4 : FermatTree :=
+  .bisect 1 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At5 tC1Std6Uy2At6dS1At6
+private theorem c_C1_std6_uy2_6d_S1_4 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At4 tC1Std6Uy2At6dS1At4 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_5 b_C1_std6_uy2_6d_S1_6 (by decide +kernel) c_C1_std6_uy2_6d_S1_5 c_C1_std6_uy2_6d_S1_6
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At5 bC1Std6Uy2At6dS1At6 (by decide +kernel) c_C1_std6_uy2_6d_S1_5 c_C1_std6_uy2_6d_S1_6
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_8`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_8`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_8 : FermatTree := (.leaf ⟨(29 : Int), 1⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_8 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_8 t_C1_std6_uy2_6d_S1_8 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At8 : FermatTree := (.leaf ⟨(29 : Int), 1⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_8 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At8 tC1Std6Uy2At6dS1At8 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_9`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_9`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_9 : FermatTree := (.leaf ⟨(61 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_9 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_9 t_C1_std6_uy2_6d_S1_9 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At9 : FermatTree := (.leaf ⟨(61 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_9 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At9 tC1Std6Uy2At6dS1At9 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_7`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_7`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_7 : FermatTree :=
-  .bisect 1 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_8 t_C1_std6_uy2_6d_S1_9
-private theorem c_C1_std6_uy2_6d_S1_7 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_7 t_C1_std6_uy2_6d_S1_7 = true :=
+noncomputable def tC1Std6Uy2At6dS1At7 : FermatTree :=
+  .bisect 1 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At8 tC1Std6Uy2At6dS1At9
+private theorem c_C1_std6_uy2_6d_S1_7 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At7 tC1Std6Uy2At6dS1At7 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_8 b_C1_std6_uy2_6d_S1_9 (by decide +kernel) c_C1_std6_uy2_6d_S1_8 c_C1_std6_uy2_6d_S1_9
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At8 bC1Std6Uy2At6dS1At9 (by decide +kernel) c_C1_std6_uy2_6d_S1_8 c_C1_std6_uy2_6d_S1_9
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_3`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_3`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_3 : FermatTree :=
-  .bisect 3 ⟨(11 : Int), 4⟩ t_C1_std6_uy2_6d_S1_4 t_C1_std6_uy2_6d_S1_7
-private theorem c_C1_std6_uy2_6d_S1_3 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_3 t_C1_std6_uy2_6d_S1_3 = true :=
+noncomputable def tC1Std6Uy2At6dS1At3 : FermatTree :=
+  .bisect 3 ⟨(11 : Int), 4⟩ tC1Std6Uy2At6dS1At4 tC1Std6Uy2At6dS1At7
+private theorem c_C1_std6_uy2_6d_S1_3 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At3 tC1Std6Uy2At6dS1At3 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_4 b_C1_std6_uy2_6d_S1_7 (by decide +kernel) c_C1_std6_uy2_6d_S1_4 c_C1_std6_uy2_6d_S1_7
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At4 bC1Std6Uy2At6dS1At7 (by decide +kernel) c_C1_std6_uy2_6d_S1_4 c_C1_std6_uy2_6d_S1_7
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_12`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_12 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At12 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_12`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_12 : FermatTree := (.leaf ⟨(59 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_12 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_12 t_C1_std6_uy2_6d_S1_12 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At12 : FermatTree := (.leaf ⟨(59 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_12 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At12 tC1Std6Uy2At6dS1At12 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_13`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_13 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At13 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_13`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_13 : FermatTree := (.leaf ⟨(31 : Int), 1⟩ true)
-private theorem c_C1_std6_uy2_6d_S1_13 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_13 t_C1_std6_uy2_6d_S1_13 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At13 : FermatTree := (.leaf ⟨(31 : Int), 1⟩ true)
+private theorem c_C1_std6_uy2_6d_S1_13 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At13 tC1Std6Uy2At6dS1At13 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_11`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_11 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At11 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_11`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_11 : FermatTree :=
-  .bisect 1 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_12 t_C1_std6_uy2_6d_S1_13
-private theorem c_C1_std6_uy2_6d_S1_11 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_11 t_C1_std6_uy2_6d_S1_11 = true :=
+noncomputable def tC1Std6Uy2At6dS1At11 : FermatTree :=
+  .bisect 1 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At12 tC1Std6Uy2At6dS1At13
+private theorem c_C1_std6_uy2_6d_S1_11 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At11 tC1Std6Uy2At6dS1At11 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_12 b_C1_std6_uy2_6d_S1_13 (by decide +kernel) c_C1_std6_uy2_6d_S1_12 c_C1_std6_uy2_6d_S1_13
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At12 bC1Std6Uy2At6dS1At13 (by decide +kernel) c_C1_std6_uy2_6d_S1_12 c_C1_std6_uy2_6d_S1_13
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_15`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_15 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At15 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_15`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_15 : FermatTree := (.leaf ⟨(15 : Int), 0⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_15 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_15 t_C1_std6_uy2_6d_S1_15 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At15 : FermatTree := (.leaf ⟨(15 : Int), 0⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_15 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At15 tC1Std6Uy2At6dS1At15 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_16`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_16 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At16 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_16`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_16 : FermatTree := (.leaf ⟨(63 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_16 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_16 t_C1_std6_uy2_6d_S1_16 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At16 : FermatTree := (.leaf ⟨(63 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_16 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At16 tC1Std6Uy2At6dS1At16 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_14`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_14 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At14 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_14`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_14 : FermatTree :=
-  .bisect 1 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_15 t_C1_std6_uy2_6d_S1_16
-private theorem c_C1_std6_uy2_6d_S1_14 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_14 t_C1_std6_uy2_6d_S1_14 = true :=
+noncomputable def tC1Std6Uy2At6dS1At14 : FermatTree :=
+  .bisect 1 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At15 tC1Std6Uy2At6dS1At16
+private theorem c_C1_std6_uy2_6d_S1_14 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At14 tC1Std6Uy2At6dS1At14 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_15 b_C1_std6_uy2_6d_S1_16 (by decide +kernel) c_C1_std6_uy2_6d_S1_15 c_C1_std6_uy2_6d_S1_16
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At15 bC1Std6Uy2At6dS1At16 (by decide +kernel) c_C1_std6_uy2_6d_S1_15 c_C1_std6_uy2_6d_S1_16
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_10`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_10 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At10 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_10`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_10 : FermatTree :=
-  .bisect 3 ⟨(11 : Int), 4⟩ t_C1_std6_uy2_6d_S1_11 t_C1_std6_uy2_6d_S1_14
-private theorem c_C1_std6_uy2_6d_S1_10 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_10 t_C1_std6_uy2_6d_S1_10 = true :=
+noncomputable def tC1Std6Uy2At6dS1At10 : FermatTree :=
+  .bisect 3 ⟨(11 : Int), 4⟩ tC1Std6Uy2At6dS1At11 tC1Std6Uy2At6dS1At14
+private theorem c_C1_std6_uy2_6d_S1_10 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At10 tC1Std6Uy2At6dS1At10 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_11 b_C1_std6_uy2_6d_S1_14 (by decide +kernel) c_C1_std6_uy2_6d_S1_11 c_C1_std6_uy2_6d_S1_14
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At11 bC1Std6Uy2At6dS1At14 (by decide +kernel) c_C1_std6_uy2_6d_S1_11 c_C1_std6_uy2_6d_S1_14
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_2`. -/
 noncomputable def b_C1_std6_uy2_6d_S1_2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_2`. -/
 noncomputable def t_C1_std6_uy2_6d_S1_2 : FermatTree :=
-  .bisect 0 ⟨(53 : Int), 24⟩ t_C1_std6_uy2_6d_S1_3 t_C1_std6_uy2_6d_S1_10
-private theorem c_C1_std6_uy2_6d_S1_2 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_2 t_C1_std6_uy2_6d_S1_2 = true :=
+  .bisect 0 ⟨(53 : Int), 24⟩ tC1Std6Uy2At6dS1At3 tC1Std6Uy2At6dS1At10
+private theorem c_C1_std6_uy2_6d_S1_2 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 b_C1_std6_uy2_6d_S1_2 t_C1_std6_uy2_6d_S1_2 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_3 b_C1_std6_uy2_6d_S1_10 (by decide +kernel) c_C1_std6_uy2_6d_S1_3 c_C1_std6_uy2_6d_S1_10
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At3 bC1Std6Uy2At6dS1At10 (by decide +kernel) c_C1_std6_uy2_6d_S1_3 c_C1_std6_uy2_6d_S1_10
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_22`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_22 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At22 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_22`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_22 : FermatTree := (.leaf ⟨(57 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_22 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_22 t_C1_std6_uy2_6d_S1_22 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At22 : FermatTree := (.leaf ⟨(57 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_22 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At22 tC1Std6Uy2At6dS1At22 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_23`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_23 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At23 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_23`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_23 : FermatTree := (.leaf ⟨(15 : Int), 0⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_23 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_23 t_C1_std6_uy2_6d_S1_23 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At23 : FermatTree := (.leaf ⟨(15 : Int), 0⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_23 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At23 tC1Std6Uy2At6dS1At23 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_21`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_21 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At21 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_21`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_21 : FermatTree :=
-  .bisect 5 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_22 t_C1_std6_uy2_6d_S1_23
-private theorem c_C1_std6_uy2_6d_S1_21 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_21 t_C1_std6_uy2_6d_S1_21 = true :=
+noncomputable def tC1Std6Uy2At6dS1At21 : FermatTree :=
+  .bisect 5 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At22 tC1Std6Uy2At6dS1At23
+private theorem c_C1_std6_uy2_6d_S1_21 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At21 tC1Std6Uy2At6dS1At21 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_22 b_C1_std6_uy2_6d_S1_23 (by decide +kernel) c_C1_std6_uy2_6d_S1_22 c_C1_std6_uy2_6d_S1_23
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At22 bC1Std6Uy2At6dS1At23 (by decide +kernel) c_C1_std6_uy2_6d_S1_22 c_C1_std6_uy2_6d_S1_23
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_24`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_24 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At24 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_24`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_24 : FermatTree := (.leaf ⟨(61 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_24 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_24 t_C1_std6_uy2_6d_S1_24 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At24 : FermatTree := (.leaf ⟨(61 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_24 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At24 tC1Std6Uy2At6dS1At24 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_20`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_20`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_20 : FermatTree :=
-  .bisect 1 ⟨(53 : Int), 24⟩ t_C1_std6_uy2_6d_S1_21 t_C1_std6_uy2_6d_S1_24
-private theorem c_C1_std6_uy2_6d_S1_20 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_20 t_C1_std6_uy2_6d_S1_20 = true :=
+noncomputable def tC1Std6Uy2At6dS1At20 : FermatTree :=
+  .bisect 1 ⟨(53 : Int), 24⟩ tC1Std6Uy2At6dS1At21 tC1Std6Uy2At6dS1At24
+private theorem c_C1_std6_uy2_6d_S1_20 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At20 tC1Std6Uy2At6dS1At20 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_21 b_C1_std6_uy2_6d_S1_24 (by decide +kernel) c_C1_std6_uy2_6d_S1_21 c_C1_std6_uy2_6d_S1_24
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At21 bC1Std6Uy2At6dS1At24 (by decide +kernel) c_C1_std6_uy2_6d_S1_21 c_C1_std6_uy2_6d_S1_24
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_25`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_25 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At25 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_25`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_25 : FermatTree := (.leaf ⟨(61 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_25 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_25 t_C1_std6_uy2_6d_S1_25 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At25 : FermatTree := (.leaf ⟨(61 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_25 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At25 tC1Std6Uy2At6dS1At25 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_19`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_19`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_19 : FermatTree :=
-  .bisect 3 ⟨(11 : Int), 4⟩ t_C1_std6_uy2_6d_S1_20 t_C1_std6_uy2_6d_S1_25
-private theorem c_C1_std6_uy2_6d_S1_19 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_19 t_C1_std6_uy2_6d_S1_19 = true :=
+noncomputable def tC1Std6Uy2At6dS1At19 : FermatTree :=
+  .bisect 3 ⟨(11 : Int), 4⟩ tC1Std6Uy2At6dS1At20 tC1Std6Uy2At6dS1At25
+private theorem c_C1_std6_uy2_6d_S1_19 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At19 tC1Std6Uy2At6dS1At19 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_20 b_C1_std6_uy2_6d_S1_25 (by decide +kernel) c_C1_std6_uy2_6d_S1_20 c_C1_std6_uy2_6d_S1_25
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At20 bC1Std6Uy2At6dS1At25 (by decide +kernel) c_C1_std6_uy2_6d_S1_20 c_C1_std6_uy2_6d_S1_25
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_27`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_27 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At27 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_27`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_27 : FermatTree := (.leaf ⟨(31 : Int), 1⟩ true)
-private theorem c_C1_std6_uy2_6d_S1_27 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_27 t_C1_std6_uy2_6d_S1_27 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At27 : FermatTree := (.leaf ⟨(31 : Int), 1⟩ true)
+private theorem c_C1_std6_uy2_6d_S1_27 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At27 tC1Std6Uy2At6dS1At27 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_28`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_28 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At28 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_28`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_28 : FermatTree := (.leaf ⟨(63 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_28 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_28 t_C1_std6_uy2_6d_S1_28 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At28 : FermatTree := (.leaf ⟨(63 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_28 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At28 tC1Std6Uy2At6dS1At28 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_26`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_26 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At26 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_26`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_26 : FermatTree :=
-  .bisect 3 ⟨(11 : Int), 4⟩ t_C1_std6_uy2_6d_S1_27 t_C1_std6_uy2_6d_S1_28
-private theorem c_C1_std6_uy2_6d_S1_26 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_26 t_C1_std6_uy2_6d_S1_26 = true :=
+noncomputable def tC1Std6Uy2At6dS1At26 : FermatTree :=
+  .bisect 3 ⟨(11 : Int), 4⟩ tC1Std6Uy2At6dS1At27 tC1Std6Uy2At6dS1At28
+private theorem c_C1_std6_uy2_6d_S1_26 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At26 tC1Std6Uy2At6dS1At26 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_27 b_C1_std6_uy2_6d_S1_28 (by decide +kernel) c_C1_std6_uy2_6d_S1_27 c_C1_std6_uy2_6d_S1_28
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At27 bC1Std6Uy2At6dS1At28 (by decide +kernel) c_C1_std6_uy2_6d_S1_27 c_C1_std6_uy2_6d_S1_28
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_18`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_18`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_18 : FermatTree :=
-  .bisect 0 ⟨(53 : Int), 24⟩ t_C1_std6_uy2_6d_S1_19 t_C1_std6_uy2_6d_S1_26
-private theorem c_C1_std6_uy2_6d_S1_18 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_18 t_C1_std6_uy2_6d_S1_18 = true :=
+noncomputable def tC1Std6Uy2At6dS1At18 : FermatTree :=
+  .bisect 0 ⟨(53 : Int), 24⟩ tC1Std6Uy2At6dS1At19 tC1Std6Uy2At6dS1At26
+private theorem c_C1_std6_uy2_6d_S1_18 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At18 tC1Std6Uy2At6dS1At18 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_19 b_C1_std6_uy2_6d_S1_26 (by decide +kernel) c_C1_std6_uy2_6d_S1_19 c_C1_std6_uy2_6d_S1_26
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At19 bC1Std6Uy2At6dS1At26 (by decide +kernel) c_C1_std6_uy2_6d_S1_19 c_C1_std6_uy2_6d_S1_26
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_31`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_31 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At31 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_31`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_31 : FermatTree := (.leaf ⟨(16 : Int), 0⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_31 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_31 t_C1_std6_uy2_6d_S1_31 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At31 : FermatTree := (.leaf ⟨(16 : Int), 0⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_31 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At31 tC1Std6Uy2At6dS1At31 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_32`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_32 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At32 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_32`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_32 : FermatTree := (.leaf ⟨(65 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_32 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_32 t_C1_std6_uy2_6d_S1_32 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At32 : FermatTree := (.leaf ⟨(65 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_32 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At32 tC1Std6Uy2At6dS1At32 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_30`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_30 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At30 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_30`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_30 : FermatTree :=
-  .bisect 3 ⟨(11 : Int), 4⟩ t_C1_std6_uy2_6d_S1_31 t_C1_std6_uy2_6d_S1_32
-private theorem c_C1_std6_uy2_6d_S1_30 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_30 t_C1_std6_uy2_6d_S1_30 = true :=
+noncomputable def tC1Std6Uy2At6dS1At30 : FermatTree :=
+  .bisect 3 ⟨(11 : Int), 4⟩ tC1Std6Uy2At6dS1At31 tC1Std6Uy2At6dS1At32
+private theorem c_C1_std6_uy2_6d_S1_30 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At30 tC1Std6Uy2At6dS1At30 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_31 b_C1_std6_uy2_6d_S1_32 (by decide +kernel) c_C1_std6_uy2_6d_S1_31 c_C1_std6_uy2_6d_S1_32
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At31 bC1Std6Uy2At6dS1At32 (by decide +kernel) c_C1_std6_uy2_6d_S1_31 c_C1_std6_uy2_6d_S1_32
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_33`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_33 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At33 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_33`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_33 : FermatTree := (.leaf ⟨(33 : Int), 1⟩ true)
-private theorem c_C1_std6_uy2_6d_S1_33 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_33 t_C1_std6_uy2_6d_S1_33 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At33 : FermatTree := (.leaf ⟨(33 : Int), 1⟩ true)
+private theorem c_C1_std6_uy2_6d_S1_33 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At33 tC1Std6Uy2At6dS1At33 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_29`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_29 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At29 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_29`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_29 : FermatTree :=
-  .bisect 0 ⟨(53 : Int), 24⟩ t_C1_std6_uy2_6d_S1_30 t_C1_std6_uy2_6d_S1_33
-private theorem c_C1_std6_uy2_6d_S1_29 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_29 t_C1_std6_uy2_6d_S1_29 = true :=
+noncomputable def tC1Std6Uy2At6dS1At29 : FermatTree :=
+  .bisect 0 ⟨(53 : Int), 24⟩ tC1Std6Uy2At6dS1At30 tC1Std6Uy2At6dS1At33
+private theorem c_C1_std6_uy2_6d_S1_29 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At29 tC1Std6Uy2At6dS1At29 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_30 b_C1_std6_uy2_6d_S1_33 (by decide +kernel) c_C1_std6_uy2_6d_S1_30 c_C1_std6_uy2_6d_S1_33
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At30 bC1Std6Uy2At6dS1At33 (by decide +kernel) c_C1_std6_uy2_6d_S1_30 c_C1_std6_uy2_6d_S1_33
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_17`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_17`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_17 : FermatTree :=
-  .bisect 1 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_18 t_C1_std6_uy2_6d_S1_29
-private theorem c_C1_std6_uy2_6d_S1_17 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_17 t_C1_std6_uy2_6d_S1_17 = true :=
+noncomputable def tC1Std6Uy2At6dS1At17 : FermatTree :=
+  .bisect 1 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At18 tC1Std6Uy2At6dS1At29
+private theorem c_C1_std6_uy2_6d_S1_17 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At17 tC1Std6Uy2At6dS1At17 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_18 b_C1_std6_uy2_6d_S1_29 (by decide +kernel) c_C1_std6_uy2_6d_S1_18 c_C1_std6_uy2_6d_S1_29
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At18 bC1Std6Uy2At6dS1At29 (by decide +kernel) c_C1_std6_uy2_6d_S1_18 c_C1_std6_uy2_6d_S1_29
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_1`. -/
 noncomputable def b_C1_std6_uy2_6d_S1_1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_1`. -/
 noncomputable def t_C1_std6_uy2_6d_S1_1 : FermatTree :=
-  .bisect 2 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_2 t_C1_std6_uy2_6d_S1_17
-private theorem c_C1_std6_uy2_6d_S1_1 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_1 t_C1_std6_uy2_6d_S1_1 = true :=
+  .bisect 2 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_2 tC1Std6Uy2At6dS1At17
+private theorem c_C1_std6_uy2_6d_S1_1 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 b_C1_std6_uy2_6d_S1_1 t_C1_std6_uy2_6d_S1_1 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_2 b_C1_std6_uy2_6d_S1_17 (by decide +kernel) c_C1_std6_uy2_6d_S1_2 c_C1_std6_uy2_6d_S1_17
+  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_2 bC1Std6Uy2At6dS1At17 (by decide +kernel) c_C1_std6_uy2_6d_S1_2 c_C1_std6_uy2_6d_S1_17
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_38`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_38 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At38 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_38`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_38 : FermatTree := (.leaf ⟨(61 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_38 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_38 t_C1_std6_uy2_6d_S1_38 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At38 : FermatTree := (.leaf ⟨(61 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_38 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At38 tC1Std6Uy2At6dS1At38 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_39`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_39 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At39 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_39`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_39 : FermatTree := (.leaf ⟨(16 : Int), 0⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_39 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_39 t_C1_std6_uy2_6d_S1_39 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At39 : FermatTree := (.leaf ⟨(16 : Int), 0⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_39 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At39 tC1Std6Uy2At6dS1At39 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_37`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_37 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At37 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_37`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_37 : FermatTree :=
-  .bisect 1 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_38 t_C1_std6_uy2_6d_S1_39
-private theorem c_C1_std6_uy2_6d_S1_37 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_37 t_C1_std6_uy2_6d_S1_37 = true :=
+noncomputable def tC1Std6Uy2At6dS1At37 : FermatTree :=
+  .bisect 1 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At38 tC1Std6Uy2At6dS1At39
+private theorem c_C1_std6_uy2_6d_S1_37 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At37 tC1Std6Uy2At6dS1At37 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_38 b_C1_std6_uy2_6d_S1_39 (by decide +kernel) c_C1_std6_uy2_6d_S1_38 c_C1_std6_uy2_6d_S1_39
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At38 bC1Std6Uy2At6dS1At39 (by decide +kernel) c_C1_std6_uy2_6d_S1_38 c_C1_std6_uy2_6d_S1_39
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_41`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_41 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At41 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_41`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_41 : FermatTree := (.leaf ⟨(31 : Int), 1⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_41 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_41 t_C1_std6_uy2_6d_S1_41 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At41 : FermatTree := (.leaf ⟨(31 : Int), 1⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_41 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At41 tC1Std6Uy2At6dS1At41 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_42`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_42 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At42 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_42`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_42 : FermatTree := (.leaf ⟨(33 : Int), 1⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_42 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_42 t_C1_std6_uy2_6d_S1_42 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At42 : FermatTree := (.leaf ⟨(33 : Int), 1⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_42 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At42 tC1Std6Uy2At6dS1At42 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_40`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_40 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At40 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_40`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_40 : FermatTree :=
-  .bisect 1 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_41 t_C1_std6_uy2_6d_S1_42
-private theorem c_C1_std6_uy2_6d_S1_40 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_40 t_C1_std6_uy2_6d_S1_40 = true :=
+noncomputable def tC1Std6Uy2At6dS1At40 : FermatTree :=
+  .bisect 1 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At41 tC1Std6Uy2At6dS1At42
+private theorem c_C1_std6_uy2_6d_S1_40 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At40 tC1Std6Uy2At6dS1At40 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_41 b_C1_std6_uy2_6d_S1_42 (by decide +kernel) c_C1_std6_uy2_6d_S1_41 c_C1_std6_uy2_6d_S1_42
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At41 bC1Std6Uy2At6dS1At42 (by decide +kernel) c_C1_std6_uy2_6d_S1_41 c_C1_std6_uy2_6d_S1_42
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_36`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_36 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At36 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_36`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_36 : FermatTree :=
-  .bisect 0 ⟨(12 : Int), 4⟩ t_C1_std6_uy2_6d_S1_37 t_C1_std6_uy2_6d_S1_40
-private theorem c_C1_std6_uy2_6d_S1_36 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_36 t_C1_std6_uy2_6d_S1_36 = true :=
+noncomputable def tC1Std6Uy2At6dS1At36 : FermatTree :=
+  .bisect 0 ⟨(12 : Int), 4⟩ tC1Std6Uy2At6dS1At37 tC1Std6Uy2At6dS1At40
+private theorem c_C1_std6_uy2_6d_S1_36 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At36 tC1Std6Uy2At6dS1At36 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_37 b_C1_std6_uy2_6d_S1_40 (by decide +kernel) c_C1_std6_uy2_6d_S1_37 c_C1_std6_uy2_6d_S1_40
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At37 bC1Std6Uy2At6dS1At40 (by decide +kernel) c_C1_std6_uy2_6d_S1_37 c_C1_std6_uy2_6d_S1_40
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_45`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_45 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At45 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_45`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_45 : FermatTree := (.leaf ⟨(31 : Int), 1⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_45 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_45 t_C1_std6_uy2_6d_S1_45 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At45 : FermatTree := (.leaf ⟨(31 : Int), 1⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_45 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At45 tC1Std6Uy2At6dS1At45 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_46`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_46 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At46 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_46`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_46 : FermatTree := (.leaf ⟨(65 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_46 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_46 t_C1_std6_uy2_6d_S1_46 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At46 : FermatTree := (.leaf ⟨(65 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_46 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At46 tC1Std6Uy2At6dS1At46 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_44`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_44 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At44 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_44`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_44 : FermatTree :=
-  .bisect 1 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_45 t_C1_std6_uy2_6d_S1_46
-private theorem c_C1_std6_uy2_6d_S1_44 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_44 t_C1_std6_uy2_6d_S1_44 = true :=
+noncomputable def tC1Std6Uy2At6dS1At44 : FermatTree :=
+  .bisect 1 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At45 tC1Std6Uy2At6dS1At46
+private theorem c_C1_std6_uy2_6d_S1_44 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At44 tC1Std6Uy2At6dS1At44 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_45 b_C1_std6_uy2_6d_S1_46 (by decide +kernel) c_C1_std6_uy2_6d_S1_45 c_C1_std6_uy2_6d_S1_46
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At45 bC1Std6Uy2At6dS1At46 (by decide +kernel) c_C1_std6_uy2_6d_S1_45 c_C1_std6_uy2_6d_S1_46
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_47`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_47 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At47 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_47`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_47 : FermatTree := (.leaf ⟨(65 : Int), 3⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_47 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_47 t_C1_std6_uy2_6d_S1_47 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At47 : FermatTree := (.leaf ⟨(65 : Int), 3⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_47 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At47 tC1Std6Uy2At6dS1At47 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_43`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_43 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At43 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_43`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_43 : FermatTree :=
-  .bisect 0 ⟨(12 : Int), 4⟩ t_C1_std6_uy2_6d_S1_44 t_C1_std6_uy2_6d_S1_47
-private theorem c_C1_std6_uy2_6d_S1_43 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_43 t_C1_std6_uy2_6d_S1_43 = true :=
+noncomputable def tC1Std6Uy2At6dS1At43 : FermatTree :=
+  .bisect 0 ⟨(12 : Int), 4⟩ tC1Std6Uy2At6dS1At44 tC1Std6Uy2At6dS1At47
+private theorem c_C1_std6_uy2_6d_S1_43 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At43 tC1Std6Uy2At6dS1At43 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_44 b_C1_std6_uy2_6d_S1_47 (by decide +kernel) c_C1_std6_uy2_6d_S1_44 c_C1_std6_uy2_6d_S1_47
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At44 bC1Std6Uy2At6dS1At47 (by decide +kernel) c_C1_std6_uy2_6d_S1_44 c_C1_std6_uy2_6d_S1_47
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_35`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_35 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At35 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_35`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_35 : FermatTree :=
-  .bisect 3 ⟨(11 : Int), 4⟩ t_C1_std6_uy2_6d_S1_36 t_C1_std6_uy2_6d_S1_43
-private theorem c_C1_std6_uy2_6d_S1_35 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_35 t_C1_std6_uy2_6d_S1_35 = true :=
+noncomputable def tC1Std6Uy2At6dS1At35 : FermatTree :=
+  .bisect 3 ⟨(11 : Int), 4⟩ tC1Std6Uy2At6dS1At36 tC1Std6Uy2At6dS1At43
+private theorem c_C1_std6_uy2_6d_S1_35 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At35 tC1Std6Uy2At6dS1At35 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_36 b_C1_std6_uy2_6d_S1_43 (by decide +kernel) c_C1_std6_uy2_6d_S1_36 c_C1_std6_uy2_6d_S1_43
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At36 bC1Std6Uy2At6dS1At43 (by decide +kernel) c_C1_std6_uy2_6d_S1_36 c_C1_std6_uy2_6d_S1_43
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_51`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_51 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At51 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_51`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_51 : FermatTree := (.leaf ⟨(16 : Int), 0⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_51 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_51 t_C1_std6_uy2_6d_S1_51 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At51 : FermatTree := (.leaf ⟨(16 : Int), 0⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_51 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At51 tC1Std6Uy2At6dS1At51 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_52`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_52 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At52 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_52`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_52 : FermatTree := (.leaf ⟨(33 : Int), 1⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_52 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_52 t_C1_std6_uy2_6d_S1_52 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At52 : FermatTree := (.leaf ⟨(33 : Int), 1⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_52 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At52 tC1Std6Uy2At6dS1At52 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_50`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_50 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At50 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_50`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_50 : FermatTree :=
-  .bisect 0 ⟨(12 : Int), 4⟩ t_C1_std6_uy2_6d_S1_51 t_C1_std6_uy2_6d_S1_52
-private theorem c_C1_std6_uy2_6d_S1_50 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_50 t_C1_std6_uy2_6d_S1_50 = true :=
+noncomputable def tC1Std6Uy2At6dS1At50 : FermatTree :=
+  .bisect 0 ⟨(12 : Int), 4⟩ tC1Std6Uy2At6dS1At51 tC1Std6Uy2At6dS1At52
+private theorem c_C1_std6_uy2_6d_S1_50 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At50 tC1Std6Uy2At6dS1At50 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_51 b_C1_std6_uy2_6d_S1_52 (by decide +kernel) c_C1_std6_uy2_6d_S1_51 c_C1_std6_uy2_6d_S1_52
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At51 bC1Std6Uy2At6dS1At52 (by decide +kernel) c_C1_std6_uy2_6d_S1_51 c_C1_std6_uy2_6d_S1_52
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_53`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_53 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At53 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_53`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_53 : FermatTree := (.leaf ⟨(33 : Int), 1⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_53 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_53 t_C1_std6_uy2_6d_S1_53 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At53 : FermatTree := (.leaf ⟨(33 : Int), 1⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_53 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At53 tC1Std6Uy2At6dS1At53 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_49`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_49 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At49 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_49`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_49 : FermatTree :=
-  .bisect 3 ⟨(11 : Int), 4⟩ t_C1_std6_uy2_6d_S1_50 t_C1_std6_uy2_6d_S1_53
-private theorem c_C1_std6_uy2_6d_S1_49 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_49 t_C1_std6_uy2_6d_S1_49 = true :=
+noncomputable def tC1Std6Uy2At6dS1At49 : FermatTree :=
+  .bisect 3 ⟨(11 : Int), 4⟩ tC1Std6Uy2At6dS1At50 tC1Std6Uy2At6dS1At53
+private theorem c_C1_std6_uy2_6d_S1_49 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At49 tC1Std6Uy2At6dS1At49 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_50 b_C1_std6_uy2_6d_S1_53 (by decide +kernel) c_C1_std6_uy2_6d_S1_50 c_C1_std6_uy2_6d_S1_53
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At50 bC1Std6Uy2At6dS1At53 (by decide +kernel) c_C1_std6_uy2_6d_S1_50 c_C1_std6_uy2_6d_S1_53
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_56`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_56 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At56 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_56`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_56 : FermatTree := (.leaf ⟨(17 : Int), 0⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_56 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_56 t_C1_std6_uy2_6d_S1_56 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At56 : FermatTree := (.leaf ⟨(17 : Int), 0⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_56 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At56 tC1Std6Uy2At6dS1At56 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_57`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_57 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At57 : CBox6 := ⟨vec6 ⟨(12 : Int), 4⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_57`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_57 : FermatTree := (.leaf ⟨(35 : Int), 1⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_57 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_57 t_C1_std6_uy2_6d_S1_57 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At57 : FermatTree := (.leaf ⟨(35 : Int), 1⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_57 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At57 tC1Std6Uy2At6dS1At57 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_55`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_55 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At55 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_55`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_55 : FermatTree :=
-  .bisect 0 ⟨(12 : Int), 4⟩ t_C1_std6_uy2_6d_S1_56 t_C1_std6_uy2_6d_S1_57
-private theorem c_C1_std6_uy2_6d_S1_55 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_55 t_C1_std6_uy2_6d_S1_55 = true :=
+noncomputable def tC1Std6Uy2At6dS1At55 : FermatTree :=
+  .bisect 0 ⟨(12 : Int), 4⟩ tC1Std6Uy2At6dS1At56 tC1Std6Uy2At6dS1At57
+private theorem c_C1_std6_uy2_6d_S1_55 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At55 tC1Std6Uy2At6dS1At55 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_56 b_C1_std6_uy2_6d_S1_57 (by decide +kernel) c_C1_std6_uy2_6d_S1_56 c_C1_std6_uy2_6d_S1_57
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At56 bC1Std6Uy2At6dS1At57 (by decide +kernel) c_C1_std6_uy2_6d_S1_56 c_C1_std6_uy2_6d_S1_57
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_58`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_58 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At58 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(11 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_58`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_58 : FermatTree := (.leaf ⟨(35 : Int), 1⟩ false)
-private theorem c_C1_std6_uy2_6d_S1_58 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1 sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_58 t_C1_std6_uy2_6d_S1_58 = true := by decide +kernel
+noncomputable def tC1Std6Uy2At6dS1At58 : FermatTree := (.leaf ⟨(35 : Int), 1⟩ false)
+private theorem c_C1_std6_uy2_6d_S1_58 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1 symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At58 tC1Std6Uy2At6dS1At58 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_54`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_54 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At54 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_54`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_54 : FermatTree :=
-  .bisect 3 ⟨(11 : Int), 4⟩ t_C1_std6_uy2_6d_S1_55 t_C1_std6_uy2_6d_S1_58
-private theorem c_C1_std6_uy2_6d_S1_54 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_54 t_C1_std6_uy2_6d_S1_54 = true :=
+noncomputable def tC1Std6Uy2At6dS1At54 : FermatTree :=
+  .bisect 3 ⟨(11 : Int), 4⟩ tC1Std6Uy2At6dS1At55 tC1Std6Uy2At6dS1At58
+private theorem c_C1_std6_uy2_6d_S1_54 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At54 tC1Std6Uy2At6dS1At54 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_55 b_C1_std6_uy2_6d_S1_58 (by decide +kernel) c_C1_std6_uy2_6d_S1_55 c_C1_std6_uy2_6d_S1_58
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At55 bC1Std6Uy2At6dS1At58 (by decide +kernel) c_C1_std6_uy2_6d_S1_55 c_C1_std6_uy2_6d_S1_58
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_48`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_48 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At48 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_48`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_48 : FermatTree :=
-  .bisect 1 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_49 t_C1_std6_uy2_6d_S1_54
-private theorem c_C1_std6_uy2_6d_S1_48 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_48 t_C1_std6_uy2_6d_S1_48 = true :=
+noncomputable def tC1Std6Uy2At6dS1At48 : FermatTree :=
+  .bisect 1 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At49 tC1Std6Uy2At6dS1At54
+private theorem c_C1_std6_uy2_6d_S1_48 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At48 tC1Std6Uy2At6dS1At48 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_49 b_C1_std6_uy2_6d_S1_54 (by decide +kernel) c_C1_std6_uy2_6d_S1_49 c_C1_std6_uy2_6d_S1_54
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At49 bC1Std6Uy2At6dS1At54 (by decide +kernel) c_C1_std6_uy2_6d_S1_49 c_C1_std6_uy2_6d_S1_54
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_34`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_34 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At34 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_34`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_34 : FermatTree :=
-  .bisect 2 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_35 t_C1_std6_uy2_6d_S1_48
-private theorem c_C1_std6_uy2_6d_S1_34 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_34 t_C1_std6_uy2_6d_S1_34 = true :=
+noncomputable def tC1Std6Uy2At6dS1At34 : FermatTree :=
+  .bisect 2 ⟨(56 : Int), 24⟩ tC1Std6Uy2At6dS1At35 tC1Std6Uy2At6dS1At48
+private theorem c_C1_std6_uy2_6d_S1_34 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At34 tC1Std6Uy2At6dS1At34 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_35 b_C1_std6_uy2_6d_S1_48 (by decide +kernel) c_C1_std6_uy2_6d_S1_35 c_C1_std6_uy2_6d_S1_48
+  checkFermatTree_bisect_eq bC1Std6Uy2At6dS1At35 bC1Std6Uy2At6dS1At48 (by decide +kernel) c_C1_std6_uy2_6d_S1_35 c_C1_std6_uy2_6d_S1_48
 /-- Six-coordinate rational domain for upstream entry `b_C1_std6_uy2_6d_S1_0`. -/
-noncomputable def b_C1_std6_uy2_6d_S1_0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def bC1Std6Uy2At6dS1At0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `t_C1_std6_uy2_6d_S1_0`. -/
-noncomputable def t_C1_std6_uy2_6d_S1_0 : FermatTree :=
-  .bisect 0 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_1 t_C1_std6_uy2_6d_S1_34
-private theorem c_C1_std6_uy2_6d_S1_0 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d_S1
-    sym_R3_C1_std6_uy2_6d_S1 b_C1_std6_uy2_6d_S1_0 t_C1_std6_uy2_6d_S1_0 = true :=
+noncomputable def tC1Std6Uy2At6dS1At0 : FermatTree :=
+  .bisect 0 ⟨(56 : Int), 24⟩ t_C1_std6_uy2_6d_S1_1 tC1Std6Uy2At6dS1At34
+private theorem c_C1_std6_uy2_6d_S1_0 : checkFermatTree 0 cLinR3C1Std6Uy2At6dS1
+    symR3C1Std6Uy2At6dS1 bC1Std6Uy2At6dS1At0 tC1Std6Uy2At6dS1At0 = true :=
 
-  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_1 b_C1_std6_uy2_6d_S1_34 (by decide +kernel) c_C1_std6_uy2_6d_S1_1 c_C1_std6_uy2_6d_S1_34
+  checkFermatTree_bisect_eq b_C1_std6_uy2_6d_S1_1 bC1Std6Uy2At6dS1At34 (by decide +kernel) c_C1_std6_uy2_6d_S1_1 c_C1_std6_uy2_6d_S1_34
 
 /-- Certificate tree for the boundary and stationary-point cases for upstream entry
 `tree_R3_C1_std6_uy2_6d_S1`. -/
-noncomputable def tree_R3_C1_std6_uy2_6d_S1 : FermatTree := t_C1_std6_uy2_6d_S1_0
+noncomputable def treeR3C1Std6Uy2At6dS1 : FermatTree := tC1Std6Uy2At6dS1At0
 -- Verified 30 leaves, pure kernel `decide +kernel`.
 theorem cert_R3_C1_std6_uy2_6d_S1 : checkFermatTree 0 (⟨(-171 : Int), 999⟩) ([(1, 2)])
-    box_R3_C1_std6_uy2_6d_S1 tree_R3_C1_std6_uy2_6d_S1 = true :=
+    boxR3C1Std6Uy2At6dS1 treeR3C1Std6Uy2At6dS1 = true :=
 
   c_C1_std6_uy2_6d_S1_0
 

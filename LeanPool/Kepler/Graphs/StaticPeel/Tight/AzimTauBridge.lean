@@ -66,14 +66,14 @@ private theorem az_ybox6 {V : Set V3} (hlpfan : LpFan V (ESTD V)) {y : V3 × V3}
     ⟨by linarith [y6_lo hfan hpack hy1], by linarith [y6_hi_std2 rfl hy1, az_two_mul_h0_eq]⟩⟩
 
 private theorem az_dart3_tau_eq_taum {V : Set V3} (hlpfan : LpFan V (ESTD V))
-    (hmain : lp_main_estimate) {y : V3 × V3} (hy3 : y ∈ dartsK 3 (hypermapOfFanTl V (ESTD V)
+    (hmain : lpMainEstimate) {y : V3 × V3} (hy3 : y ∈ dartsK 3 (hypermapOfFanTl V (ESTD V)
       hlpfan.1)) :
-    tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face y) =
+    tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face y) =
       taum (y1Fan y) (y2Fan y) (y3Fan V (ESTD V) y) (y4Fan V (ESTD V) y)
         (y5Fan V (ESTD V) y) (y6Fan y) := by
   have hnn := ineq_tau3_tauVEF_std V hlpfan hmain.2.1 y hy3
   have h1 := dart3_tauFan_eq_taum hlpfan.1 hlpfan.2.1 hlpfan.2.2.2.1 hy3 hnn
-  have h2 : tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face y) =
+  have h2 : tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face y) =
       lptauFan V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face y) := by
     unfold lptauFan
     exact (abs_of_nonneg hnn).symm
@@ -86,7 +86,7 @@ private theorem az_per_dart_ineq106 {V : Set V3} (hlpfan : LpFan V (ESTD V))
       0.402 * (y2Fan y + y3Fan V (ESTD V) y + y5Fan V (ESTD V) y + y6Fan y) - 0.315 * y1Fan y := by
   obtain ⟨b1, b2, b3, _, b5, b6⟩ := az_ybox6 hlpfan hy1
   have hy4p := y4pFan_ge_252_of_card_gt_3 hlpfan hy1 hgt
-  have hst : Kepler.Assembly.lpIneqStatement_079 := hlpineq "3020140039" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement079 := hlpineq "3020140039" (by decide)
   have h79 := hst _ _ _ 2.52 _ _ (az_up02 b1) (az_up02 b2) (az_up02 b3)
     ⟨le_refl _, le_refl _⟩ (az_up02 b5) (az_up02 b6)
   have hd_pos := deltaY_pos_of_Icc_252 b1 b2 b3 b5 b6
@@ -152,7 +152,7 @@ private abbrev FaceDartTransport (L : fgraph ℕ) [DecidableEq (V3 × V3)]
 private abbrev FaceSquanderTransport (V : Set V3) (L : fgraph ℕ) [DecidableEq (V3 × V3)]
     (H : Hypermap (V3 × V3)) (dInv : ℕ × ℕ → V3 × V3) (τFn : List ℕ → ℝ) : Prop :=
   ∀ {F : List ℕ}, F ∈ L → ∀ {d : ℕ × ℕ}, d ∈ listPairs F →
-    τFn F = tauVEF_p2 V (ESTD V) (H.face (dInv d))
+    τFn F = tauVEFP2 V (ESTD V) (H.face (dInv d))
 
 private abbrev FaceNodePredecessor (L : fgraph ℕ) (hL : GoodList L) : Prop :=
   ∀ {F : List ℕ}, F ∈ L → ∀ {j : ℕ} (hj : j < F.length),
@@ -190,7 +190,7 @@ private noncomputable def pulledBackSquander (V : Set V3)
     (dInv : ℕ × ℕ → V3 × V3) (F : List ℕ) : ℝ := by
   classical
   exact if h : ∃ d ∈ listPairs F, True then
-    tauVEF_p2 V (ESTD V) (H.face (dInv h.choose))
+    tauVEFP2 V (ESTD V) (H.face (dInv h.choose))
   else 0
 
 private theorem pullbackFirstVertex :
@@ -322,7 +322,7 @@ private theorem transportFaceSquander :
   let : DecidableEq (V3 × V3) := Kepler.Text.dartDecEq3
   intro V hfan L hL hUniq H f hbij hf vMap dInv hd_to_H τFn F hFL d hdF
   have hex : ∃ d' ∈ listPairs F, True := ⟨d, hdF, trivial⟩
-  change (if h : ∃ d' ∈ listPairs F, True then tauVEF_p2 V (ESTD V) (H.face (dInv h.choose)) else 0)
+  change (if h : ∃ d' ∈ listPairs F, True then tauVEFP2 V (ESTD V) (H.face (dInv h.choose)) else 0)
     = _
   rw [dite_eq_left hex]
   obtain ⟨hd'F, _⟩ := hex.choose_spec
@@ -389,7 +389,7 @@ private theorem faceSquanderNonnegative :
     letI : DecidableEq (V3 × V3) := Kepler.Text.dartDecEq3
     ∀ (V : Set V3),
     ∀ (hfan : FAN 0 V (ESTD V)),
-    lp_main_estimate →
+    lpMainEstimate →
     ∀ (L : fgraph ℕ),
     GoodList L →
     let H : Hypermap (V3 × V3) := kcH V hfan
@@ -415,13 +415,13 @@ private theorem faceSquanderNonnegative :
       (H.face (dInv d)).ncard = 5 ∨ (H.face (dInv d)).ncard = 6 := by omega
   rcases h3456 with h3 | h4 | h5 | h6
   · exact ineq_tau3_tauVEF_std V hlpfan hmain.2.1 (dInv d) ⟨hx, h3⟩
-  · have h : 0.206 ≤ tauVEF_p2 V (ESTD V) (H.face (dInv d)) :=
+  · have h : 0.206 ≤ tauVEFP2 V (ESTD V) (H.face (dInv d)) :=
       ineq_tau4_tauVEF_std V hlpfan hmain.1 (dInv d) ⟨hx, h4⟩
     norm_num at h; linarith
-  · have h : 0.4819 ≤ tauVEF_p2 V (ESTD V) (H.face (dInv d)) :=
+  · have h : 0.4819 ≤ tauVEFP2 V (ESTD V) (H.face (dInv d)) :=
       ineq_tau5_tauVEF_std V hlpfan hmain.1 (dInv d) ⟨hx, h5⟩
     norm_num at h; linarith
-  · have h : 0.712 ≤ tauVEF_p2 V (ESTD V) (H.face (dInv d)) :=
+  · have h : 0.712 ≤ tauVEFP2 V (ESTD V) (H.face (dInv d)) :=
       ineq_tau6_tauVEF_std V hlpfan hmain.1 (dInv d) ⟨hx, h6⟩
     norm_num at h; linarith
 
@@ -556,7 +556,7 @@ private theorem totalFaceSquanderBound :
     have hpw := (List.nodup_flatten.mp hL.1).2
     have hdj := List.pairwise_iff_getElem.mp hpw i j (by simpa using hi) (by simpa using hj) hij
     exact hdj (by simpa using hd) (by simpa [← heq'] using hd)
-  have hsum_eq : (L.map τFn).sum = setSum H.faceSet (fun G => tauVEF_p2 V (ESTD V) G) := by
+  have hsum_eq : (L.map τFn).sum = setSum H.faceSet (fun G => tauVEFP2 V (ESTD V) G) := by
     have hfinFS : H.faceSet.Finite := H.faceSet_finite
     simp only [setSum, hfinFS, ↓reduceDIte]
     rw [← List.sum_toFinset _ hnodupL]
@@ -664,19 +664,19 @@ private theorem faceSquanderEqWeightedAzimuthSum :
   obtain ⟨d0, hd0F⟩ := List.exists_mem_of_ne_nil _ hlp_ne
   obtain ⟨hx0, hfx0, _, _, hfc0⟩ := hd_to_H hFL hd0F
   rw [hτ_eq_face hFL hd0F]
-  unfold tauVEF_p2
+  unfold tauVEFP2
   have hfl := face_HL_eq_listPairs hL hFL (hUniq F hFL) hd0F
   have hfi : (HL L hL).face (f (dInv d0)) = f '' H.face (dInv d0) := iso_orbit_image
     H.faceMap_permutes hf hx0
   have hfinF : (H.face (dInv d0)).Finite := H.face_finite (dInv d0)
   have hsum_eq : setSum (H.face (dInv d0)) (fun x => azimDart V (ESTD V) x * (1 + sol0 / Real.pi
-    * (1 - lmfun (hDart_p2 x)))) =
+    * (1 - lmfun (hDartP2 x)))) =
       ((listPairs F).map rFn).sum := by
     have hnd_lp : (listPairs F).Nodup :=
       Kepler.Text.Tame.Static.flatten_nodup_mem hL.1 (List.mem_map.mpr ⟨F, hFL, rfl⟩)
     simp only [setSum, hfinF, ↓reduceDIte]
     have hbij_f : ∑ x ∈ hfinF.toFinset, azimDart V (ESTD V) x * (1 + sol0 / Real.pi * (1 - lmfun
-      (hDart_p2 x))) =
+      (hDartP2 x))) =
         ∑ d ∈ (listPairs F).toFinset, rFn d := by
       refine Finset.sum_bij (fun x _ => f x) ?_ ?_ ?_ ?_
       · intro x hx
@@ -771,7 +771,7 @@ private theorem triangleAzimuthSquanderLower :
     ∀ (V : Set V3),
     ∀ (hfan : FAN 0 V (ESTD V)),
     LpIneqs →
-    lp_main_estimate →
+    lpMainEstimate →
     ∀ (L : fgraph ℕ),
     let H : Hypermap (V3 × V3) := kcH V hfan
     LpFan V (ESTD V) →
@@ -804,7 +804,7 @@ private theorem triangleAzimuthSquanderLower :
   rw [show y4pFan V (ESTD V) x = y4Fan V (ESTD V) x from y4p_eq_y4 hfan ⟨hx, hfc3⟩] at haz
   have hlp := hlpineq "3296257235" (by decide) _ _ _ _ _ _
     (az_up02 b1) (az_up02 b2) (az_up02 b3) (az_up02 b4) (az_up02 b5) (az_up02 b6)
-  have htau' : tauVEF_p2 V (ESTD V) (H.face x) =
+  have htau' : tauVEFP2 V (ESTD V) (H.face x) =
       taum (y1Fan x) (y2Fan x) (y3Fan V (ESTD V) x) (y4Fan V (ESTD V) x) (y5Fan V (ESTD V) x)
         (y6Fan x) := htau
   rw [hτ_eq_face hFL hdF, htau']; change (0.77 : ℝ) ≤ _ + 0.626 * azimDart V (ESTD V) x
@@ -815,7 +815,7 @@ private theorem triangleAzimuthSquanderUpper :
     ∀ (V : Set V3),
     ∀ (hfan : FAN 0 V (ESTD V)),
     LpIneqs →
-    lp_main_estimate →
+    lpMainEstimate →
     ∀ (L : fgraph ℕ),
     let H : Hypermap (V3 × V3) := kcH V hfan
     LpFan V (ESTD V) →
@@ -848,7 +848,7 @@ private theorem triangleAzimuthSquanderUpper :
   rw [show y4pFan V (ESTD V) x = y4Fan V (ESTD V) x from y4p_eq_y4 hfan ⟨hx, hfc3⟩] at haz
   have hlp := hlpineq "8519146937" (by decide) _ _ _ _ _ _
     (az_up02 b1) (az_up02 b2) (az_up02 b3) (az_up02 b4) (az_up02 b5) (az_up02 b6)
-  have htau' : tauVEF_p2 V (ESTD V) (H.face x) =
+  have htau' : tauVEFP2 V (ESTD V) (H.face x) =
       taum (y1Fan x) (y2Fan x) (y3Fan V (ESTD V) x) (y4Fan V (ESTD V) x) (y5Fan V (ESTD V) x)
         (y6Fan x) := htau
   rw [hτ_eq_face hFL hdF, htau']; change (-0.32 : ℝ) ≤ _ - 0.259 * azimDart V (ESTD V) x
@@ -859,7 +859,7 @@ private theorem triangleAzimuthSquanderWideUpper :
     ∀ (V : Set V3),
     ∀ (hfan : FAN 0 V (ESTD V)),
     LpIneqs →
-    lp_main_estimate →
+    lpMainEstimate →
     ∀ (L : fgraph ℕ),
     let H : Hypermap (V3 × V3) := kcH V hfan
     LpFan V (ESTD V) →
@@ -892,7 +892,7 @@ private theorem triangleAzimuthSquanderWideUpper :
   rw [show y4pFan V (ESTD V) x = y4Fan V (ESTD V) x from y4p_eq_y4 hfan ⟨hx, hfc3⟩] at haz
   have hlp := hlpineq "4667071578" (by decide) _ _ _ _ _ _
     (az_up02 b1) (az_up02 b2) (az_up02 b3) (az_up02 b4) (az_up02 b5) (az_up02 b6)
-  have htau' : tauVEF_p2 V (ESTD V) (H.face x) =
+  have htau' : tauVEFP2 V (ESTD V) (H.face x) =
       taum (y1Fan x) (y2Fan x) (y3Fan V (ESTD V) x) (y4Fan V (ESTD V) x) (y5Fan V (ESTD V) x)
         (y6Fan x) := htau
   rw [hτ_eq_face hFL hdF, htau']; change (-0.724 : ℝ) ≤ _ - 0.507 * azimDart V (ESTD V) x
@@ -903,7 +903,7 @@ private theorem triangleFaceSquanderBound112 :
     ∀ (V : Set V3),
     ∀ (hfan : FAN 0 V (ESTD V)),
     LpIneqs →
-    lp_main_estimate →
+    lpMainEstimate →
     ∀ (L : fgraph ℕ),
     let H : Hypermap (V3 × V3) := kcH V hfan
     LpFan V (ESTD V) →
@@ -938,7 +938,7 @@ private theorem triangleFaceSquanderBound112 :
   have hgt := hlpineq "1395142356" (by decide) _ _ _ _ _ _
     (az_up02 b1) (az_up02 b2) (az_up02 b3) (az_up02 b4) (az_up02 b5) (az_up02 b6)
   dsimp only
-  have htau' : tauVEF_p2 V (ESTD V) (H.face (dInv (F[j]'hj, F[(j + 1) % F.length]'(Nat.mod_lt _
+  have htau' : tauVEFP2 V (ESTD V) (H.face (dInv (F[j]'hj, F[(j + 1) % F.length]'(Nat.mod_lt _
     (by omega))))) = _ := htau
   rw [hτ_eq_face hFL hd_n, htau']
   rw [hy1, hy2, hy3, hy6, hy5] at hgt ⊢
@@ -1080,10 +1080,10 @@ builds an `AzimTauWitness L` directly reusing `StarAgg` / `PentCut3Way` / `Verte
 `Jgtdebu`. -/
 theorem azimTauWitness_of_contravening
     (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (htp : @StaticTamePlanarHypermap (V3 × V3) Kepler.Text.dartDecEq3 (kcH V hfan))
     (hS7 : @AdmissibleS7Hypermap (V3 × V3) Kepler.Text.dartDecEq3 (kcH V hfan)
-      (wtFloorUnif (fun f => tauVEF_p2 V (ESTD V) f)))
+      (wtFloorUnif (fun f => tauVEFP2 V (ESTD V) f)))
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hGN : GoodListNodesStatic L hL)
     (hiso : @Hypermap.Iso (V3 × V3) Kepler.Text.dartDecEq3 (ℕ × ℕ) _ (kcH V hfan) (HL L hL)) :
     Nonempty (AzimTauWitness L) := by
@@ -1158,7 +1158,7 @@ theorem azimTauWitness_of_contravening
       obtain ⟨d, hdF⟩ := List.exists_mem_of_ne_nil _ hlp_ne
       obtain ⟨hx, hfx, _, _, _⟩ := hd_to_H hFL hdF
       rw [hw_eq F hFL (dInv d) hx (by rw [hfx]; exact hdF), hτ_eq_face hFL hdF]
-      have hnn : 0 ≤ tauVEF_p2 V (ESTD V) (H.face (dInv d)) := by
+      have hnn : 0 ≤ tauVEFP2 V (ESTD V) (H.face (dInv d)) := by
         rw [← hτ_eq_face hFL hdF]; exact hτ_nn F hFL
       exact az_nfloor_le 10000 _ (mul_nonneg (by norm_num) hnn)
     hτ_nn := hτ_nn
@@ -1169,7 +1169,7 @@ theorem azimTauWitness_of_contravening
       obtain ⟨hx, _, _, _, hfc⟩ := hd_to_H hFL hdF
       rw [hτ_eq_face hFL hdF]
       have h := ineq_tau4_tauVEF_std V hlpfan hmain.1 (dInv d) ⟨hx, hfc.trans h4⟩
-      have h' : (0.206 : ℝ) ≤ tauVEF_p2 V (ESTD V) (H.face (dInv d)) := h
+      have h' : (0.206 : ℝ) ≤ tauVEFP2 V (ESTD V) (H.face (dInv d)) := h
       norm_num at h' ⊢; linarith
     hτ_pent := fun F hFL h5 => by
       have hlp_ne : listPairs F ≠ [] :=

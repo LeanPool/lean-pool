@@ -96,7 +96,7 @@ def tqExcessS7 (c : VCountP) : Nat :=
 /-! ## §2 Exact `minVertexWeightS7` Over Valid Unplaced Completions -/
 
 /-- Minimize the vertex score over possible final triangle counts, subject to the degree bounds. -/
-def minVWeightS7_T (q' r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
+def minVWeightS7T (q' r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, t', best =>
     let d := t' + q' + r5' + r6'
@@ -104,41 +104,41 @@ def minVWeightS7_T (q' r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
       if Nat.ble 3 d && Nat.ble d 7 && Nat.ble minDeg d then
         natMin best (squanderVertexS7Exact t' q' r5' r6')
       else best
-    minVWeightS7_T q' r5' r6' minDeg fuel (t' + 1) best'
+    minVWeightS7T q' r5' r6' minDeg fuel (t' + 1) best'
 
 /-- Minimize the vertex score over possible quadrilateral counts and compatible triangle counts. -/
-def minVWeightS7_Q (t r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
+def minVWeightS7Q (t r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, q', best =>
     let used := t + q' + r5' + r6'
     let best' :=
       if Nat.ble used 7 then
-        minVWeightS7_T q' r5' r6' minDeg (8 - used) t best
+        minVWeightS7T q' r5' r6' minDeg (8 - used) t best
       else best
-    minVWeightS7_Q t r5' r6' minDeg fuel (q' + 1) best'
+    minVWeightS7Q t r5' r6' minDeg fuel (q' + 1) best'
 
 /-- Minimize the vertex score over pentagon counts and compatible triangle and quadrilateral
 counts. -/
-def minVWeightS7_R5 (t q r6' minDeg qMax : Nat) : Nat → Nat → Nat → Nat
+def minVWeightS7R5 (t q r6' minDeg qMax : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, r5', best =>
     let used := t + q + r5' + r6'
     let best' :=
       if Nat.ble used 7 && Nat.ble q qMax then
-        minVWeightS7_Q t r5' r6' minDeg (natMin (7 - used) (qMax - q) + 1) q best
+        minVWeightS7Q t r5' r6' minDeg (natMin (7 - used) (qMax - q) + 1) q best
       else best
-    minVWeightS7_R5 t q r6' minDeg qMax fuel (r5' + 1) best'
+    minVWeightS7R5 t q r6' minDeg qMax fuel (r5' + 1) best'
 
 /-- Minimize the vertex score over hexagon counts and compatible smaller-face counts. -/
-def minVWeightS7_R6 (t q r5 minDeg qMax r5Max : Nat) : Nat → Nat → Nat → Nat
+def minVWeightS7R6 (t q r5 minDeg qMax r5Max : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, r6', best =>
     let used := t + q + r5 + r6'
     let best' :=
       if Nat.ble used 7 && Nat.ble r5 r5Max then
-        minVWeightS7_R5 t q r6' minDeg qMax (natMin (7 - used) (r5Max - r5) + 1) r5 best
+        minVWeightS7R5 t q r6' minDeg qMax (natMin (7 - used) (r5Max - r5) + 1) r5 best
       else best
-    minVWeightS7_R6 t q r5 minDeg qMax r5Max fuel (r6' + 1) best'
+    minVWeightS7R6 t q r5 minDeg qMax r5Max fuel (r6' + 1) best'
 
 /-- Enumerate the permitted completions of a vertex profile and take the smallest score bound. -/
 def minVertexWeightS7Loop (effMaxFace : Nat) (c : VCountP) (hOcc : Nat) : Nat :=
@@ -150,17 +150,17 @@ def minVertexWeightS7Loop (effMaxFace : Nat) (c : VCountP) (hOcc : Nat) : Nat :=
   else
     let minDeg := deg0 + hOcc
     if Nat.ble effMaxFace 3 then
-      minVWeightS7_T c.q c.r5 c.r6 minDeg (8 - deg0) c.t squanderTarget
+      minVWeightS7T c.q c.r5 c.r6 minDeg (8 - deg0) c.t squanderTarget
     else if Nat.ble effMaxFace 4 then
       if Nat.beq c.r5 0 && Nat.beq c.r6 0 then
-        minVWeightTQ_Q c.t minDeg (8 - deg0) c.q squanderTarget
+        minVWeightTQQ c.t minDeg (8 - deg0) c.q squanderTarget
       else
-        minVWeightS7_Q c.t c.r5 c.r6 minDeg (8 - deg0) c.q squanderTarget
+        minVWeightS7Q c.t c.r5 c.r6 minDeg (8 - deg0) c.q squanderTarget
     else
       let r5Max := if Nat.ble 5 effMaxFace then 3 else c.r5
       let r6Max := if Nat.ble 6 effMaxFace then 2 else c.r6
       if Nat.blt r6Max c.r6 || Nat.blt r5Max c.r5 then squanderTarget
-      else minVWeightS7_R6 c.t c.q c.r5 minDeg 7 r5Max (natMin (7 - deg0) (r6Max - c.r6) + 1) c.r6 squanderTarget
+      else minVWeightS7R6 c.t c.q c.r5 minDeg 7 r5Max (natMin (7 - deg0) (r6Max - c.r6) + 1) c.r6 squanderTarget
 
 /-- O(1) exact lookup table for `minVertexWeightS7` when `hOcc > 0` and `minDeg ≤ 7` (`≤ 6` if `r5 + r6 > 0`).
 Proved bit-for-bit equal to `minVertexWeightS7Loop` in `SoundS7Base.lean` via `by decide +kernel`. -/

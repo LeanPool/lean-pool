@@ -280,7 +280,7 @@ theorem eta_y_sq_gt2_of_corner {y4 y5 y6 c4 c5 c6 : ℝ}
     (h5l : 2 ≤ c5) (hc5 : c5 ≤ y5) (h5h : y5 ≤ Real.sqrt 8)
     (h6l : 2 ≤ c6) (hc6 : c6 ≤ y6) (h6h : y6 ≤ Real.sqrt 8)
     (hcut : 2 * upsX (c4 * c4) (c5 * c5) (c6 * c6) < (c4 * c4) * (c5 * c5) * (c6 * c6)) :
-    eta_y y4 y5 y6 ^ 2 > 2 := by
+    etaAtEdgeLengths y4 y5 y6 ^ 2 > 2 := by
   have hs8 : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
   have hys8 : ∀ y : ℝ, 2 ≤ y → y ≤ Real.sqrt 8 → y * y ≤ 8 := fun y hy hy' => by
     have := mul_le_mul hy' hy' (by linarith) (Real.sqrt_nonneg 8); linarith [hs8]
@@ -327,8 +327,8 @@ theorem eta_y_sq_gt2_of_corner {y4 y5 y6 c4 c5 c6 : ℝ}
     rw [hsym13 c0 b a, hsym13 c b a] at h
     simpa only [show c0 * b * a = a * b * c0 by ring, show c * b * a = a * b * c by ring] using h
   have hcorner : (2 : ℝ) < a0 * b0 * c0 / upsX a0 b0 c0 := (lt_div_iff₀ hu000).mpr hcut
-  have heq : eta_y y4 y5 y6 ^ 2 = a * b * c / upsX a b c := by
-    have huns : eta_y y4 y5 y6 = Real.sqrt (a * b * c / upsX a b c) := rfl
+  have heq : etaAtEdgeLengths y4 y5 y6 ^ 2 = a * b * c / upsX a b c := by
+    have huns : etaAtEdgeLengths y4 y5 y6 = Real.sqrt (a * b * c / upsX a b c) := rfl
     rw [huns, Real.sq_sqrt (div_nonneg (mul_nonneg (by nlinarith only [ha0, ha0a, hb0, hb0b]) (by
       linarith)) huabc.le)]
   linarith
@@ -454,29 +454,29 @@ private theorem wt0_corner_zero : wt2ATargetFun true true false (vec6 1 1 1 2 2 
 
 /-- **1-leaf `FlatCoreV2` `2^-56` `SI` `matan` closure of `bank_QZECFICwt0corner`
 (`nliCell3QZECFICwt0corner`)**. -/
-theorem nliCell3QZECFICwt0corner : bank_QZECFICwt0corner := by
+theorem nliCell3QZECFICwt0corner : bankQZECFICwt0corner := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hchk := Shards.wt0corner_mono_ok
   unfold checkWt2AAll3MonoFlat56 at hchk
   split at hchk
   · rename_i hv
-    cases hr : evalWt2AFlat56 true true false (mkSBox56 (cbox3dOf6 Shards.box_wt0corner)) with
+    cases hr : evalWt2AFlat56 true true false (mkSBox56 (cbox3dOf6 Shards.boxWt0corner)) with
     | none => simp [hr] at hchk
     | some r =>
       simp only [hr, Bool.and_eq_true] at hchk
       obtain ⟨⟨hd0, hd1⟩, hd2⟩ := hchk
       have hE := evalWt2AFlat56_sound hv hr
       have hv3 := Kepler.Nli.Tier1Diet.W64b5b.cbox3dOf6_valid hv
-      have hlo0 : (qrToQ ((cbox3dOf6 Shards.box_wt0corner).lo 0) : ℝ) = 2 := by simp [cbox3dOf6,
-        Shards.box_wt0corner, vec6, qrToQ_def]
-      have hlo1 : (qrToQ ((cbox3dOf6 Shards.box_wt0corner).lo 1) : ℝ) = 2 := by simp [cbox3dOf6,
-        Shards.box_wt0corner, vec6, qrToQ_def]
-      have hlo2 : (qrToQ ((cbox3dOf6 Shards.box_wt0corner).lo 2) : ℝ) = 2 := by simp [cbox3dOf6,
-        Shards.box_wt0corner, vec6, qrToQ_def]
+      have hlo0 : (qrToQ ((cbox3dOf6 Shards.boxWt0corner).lo 0) : ℝ) = 2 := by simp [cbox3dOf6,
+        Shards.boxWt0corner, vec6, qrToQ_def]
+      have hlo1 : (qrToQ ((cbox3dOf6 Shards.boxWt0corner).lo 1) : ℝ) = 2 := by simp [cbox3dOf6,
+        Shards.boxWt0corner, vec6, qrToQ_def]
+      have hlo2 : (qrToQ ((cbox3dOf6 Shards.boxWt0corner).lo 2) : ℝ) = 2 := by simp [cbox3dOf6,
+        Shards.boxWt0corner, vec6, qrToQ_def]
       have hmem3 : ∀ a b c : ℝ, 2 ≤ a → a ≤ 2.01 → 2 ≤ b → b ≤ 2.01 → 2 ≤ c → c ≤ 2.01 →
-          (tBox (cbox3dOf6 Shards.box_wt0corner)).mem (vec6 a b c 0 0 0) := fun a b c ha ha' hb hb'
+          (tBox (cbox3dOf6 Shards.boxWt0corner)).mem (vec6 a b c 0 0 0) := fun a b c ha ha' hb hb'
             hc hc' i => by
-        fin_cases i <;> simp only [tBox, cbox3dOf6, Shards.box_wt0corner, vec6, qrToQ_def] <;>
+        fin_cases i <;> simp only [tBox, cbox3dOf6, Shards.boxWt0corner, vec6, qrToQ_def] <;>
           norm_num <;>
           exact ⟨by linarith, by linarith⟩
       have s0 := sCheckMonoDir56_sound hv3 hE 0 false hd0 (vec6 y4 y5 y6 0 0 0) (hmem3 y4 y5 y6 h4l
@@ -485,13 +485,13 @@ theorem nliCell3QZECFICwt0corner : bank_QZECFICwt0corner := by
         (by norm_num) h5l h5h h6l h6h)
       have s2 := sCheckMonoDir56_sound hv3 hE 2 false hd2 (vec6 2 2 y6 0 0 0) (hmem3 2 2 y6 le_rfl
         (by norm_num) le_rfl (by norm_num) h6l h6h)
-      have u0 : Function.update (vec6 y4 y5 y6 0 0 0) 0 (qrToQ ((cbox3dOf6 Shards.box_wt0corner).lo
+      have u0 : Function.update (vec6 y4 y5 y6 0 0 0) 0 (qrToQ ((cbox3dOf6 Shards.boxWt0corner).lo
         0) : ℝ) = vec6 2 y5 y6 0 0 0 := by
         rw [hlo0]; funext i; fin_cases i <;> rfl
-      have u1 : Function.update (vec6 2 y5 y6 0 0 0) 1 (qrToQ ((cbox3dOf6 Shards.box_wt0corner).lo
+      have u1 : Function.update (vec6 2 y5 y6 0 0 0) 1 (qrToQ ((cbox3dOf6 Shards.boxWt0corner).lo
         1) : ℝ) = vec6 2 2 y6 0 0 0 := by
         rw [hlo1]; funext i; fin_cases i <;> rfl
-      have u2 : Function.update (vec6 2 2 y6 0 0 0) 2 (qrToQ ((cbox3dOf6 Shards.box_wt0corner).lo 2)
+      have u2 : Function.update (vec6 2 2 y6 0 0 0) 2 (qrToQ ((cbox3dOf6 Shards.boxWt0corner).lo 2)
         : ℝ) = vec6 2 2 2 0 0 0 := by
         rw [hlo2]; funext i; fin_cases i <;> rfl
       simp only [Bool.false_eq_true, ↓reduceIte, u0, u1, u2] at s0 s1 s2

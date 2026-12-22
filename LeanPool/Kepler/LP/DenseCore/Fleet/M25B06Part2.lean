@@ -20,7 +20,7 @@ open Kepler.Text.LP.DenseCore.Core
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_M25_121444100512`. -/
-@[expose] noncomputable def L_M25_121444100512 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6, 8], [5, 3, 9], [9, 3, 2], [9, 2, 10], [10, 2, 11], [11, 2, 1], [11, 1, 7], [8, 6, 12], [12, 6, 5], [12, 5, 9], [11, 7, 8], [12, 9, 10], [10, 11, 8], [8, 12, 10]]
+@[expose] noncomputable def LM25At121444100512 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6, 8], [5, 3, 9], [9, 3, 2], [9, 2, 10], [10, 2, 11], [11, 2, 1], [11, 1, 7], [8, 6, 12], [12, 6, 5], [12, 5, 9], [11, 7, 8], [12, 9, 10], [10, 11, 8], [8, 12, 10]]
 private noncomputable def lf_M25_121444100512_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 571, .r18 0 370, .r22 0 3589, .r20 1 807, .r18 1 110, .r22 1 5072, .r20 2
     571, .r18 2 370, .r22 2 3589, .r2 3 388, .r20 3 620, .r18 3 185, .r22 3 3896, .r3 4 112, .r20 4
@@ -1586,67 +1586,67 @@ private noncomputable def lf_M25_121444100512_60 : DenseTreeCertC :=
     36 1007, .r9 36 1007, .r6 37 141, .r5 38 866, .r7 39 1007, .r13 41 7946, .r5 42 919, .r9 42
     1119, .r13 42 5767, .r5 43 372, .r7 43 331, .r13 44 899, .other 0x9768410, .r17 7 4403, .other
     0x12100021, .other 0x2e70230, .other 0x12100032]
-private theorem sp_M25_121444100512_0 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 0) lf_M25_121444100512_0 = true := by decide +kernel
-private theorem sp_M25_121444100512_1 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 1) lf_M25_121444100512_1 = true := by decide +kernel
-private theorem sp_M25_121444100512_2 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 2) lf_M25_121444100512_2 = true := by decide +kernel
-private theorem sp_M25_121444100512_3 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 3) lf_M25_121444100512_3 = true := by decide +kernel
-private theorem sp_M25_121444100512_4 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 4) lf_M25_121444100512_4 = true := by decide +kernel
-private theorem sp_M25_121444100512_5 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 5) lf_M25_121444100512_5 = true := by decide +kernel
-private theorem sp_M25_121444100512_6 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 6) lf_M25_121444100512_6 = true := by decide +kernel
-private theorem sp_M25_121444100512_7 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 7) lf_M25_121444100512_7 = true := by decide +kernel
-private theorem sp_M25_121444100512_8 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 8) lf_M25_121444100512_8 = true := by decide +kernel
-private theorem sp_M25_121444100512_9 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 9) lf_M25_121444100512_9 = true := by decide +kernel
-private theorem sp_M25_121444100512_10 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 10) lf_M25_121444100512_10 = true := by decide +kernel
-private theorem sp_M25_121444100512_11 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 1) lf_M25_121444100512_11 = true := by decide +kernel
-private theorem sp_M25_121444100512_12 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 2) lf_M25_121444100512_12 = true := by decide +kernel
-private theorem sp_M25_121444100512_13 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 3) lf_M25_121444100512_13 = true := by decide +kernel
-private theorem sp_M25_121444100512_14 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 4) lf_M25_121444100512_14 = true := by decide +kernel
-private theorem sp_M25_121444100512_15 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 0) lf_M25_121444100512_15 = true := by decide +kernel
-private theorem sp_M25_121444100512_16 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 1) lf_M25_121444100512_16 = true := by decide +kernel
-private theorem sp_M25_121444100512_17 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 2) lf_M25_121444100512_17 = true := by decide +kernel
-private theorem sp_M25_121444100512_18 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 3) lf_M25_121444100512_18 = true := by decide +kernel
-private theorem sp_M25_121444100512_19 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 4) lf_M25_121444100512_19 = true := by decide +kernel
-private theorem sp_M25_121444100512_20 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 5) lf_M25_121444100512_20 = true := by decide +kernel
-private theorem sp_M25_121444100512_21 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 6) lf_M25_121444100512_21 = true := by decide +kernel
-private theorem sp_M25_121444100512_22 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 7) lf_M25_121444100512_22 = true := by decide +kernel
-private theorem sp_M25_121444100512_23 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 8) lf_M25_121444100512_23 = true := by decide +kernel
-private theorem sp_M25_121444100512_24 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 9) lf_M25_121444100512_24 = true := by decide +kernel
-private theorem sp_M25_121444100512_25 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 10) lf_M25_121444100512_25 = true := by decide +kernel
-private theorem sp_M25_121444100512_26 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 1) lf_M25_121444100512_26 = true := by decide +kernel
-private theorem sp_M25_121444100512_27 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 2) lf_M25_121444100512_27 = true := by decide +kernel
-private theorem sp_M25_121444100512_28 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 3) lf_M25_121444100512_28 = true := by decide +kernel
-private theorem sp_M25_121444100512_29 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 4) lf_M25_121444100512_29 = true := by decide +kernel
-private theorem sp_M25_121444100512_30 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 0) lf_M25_121444100512_30 = true := by decide +kernel
-private theorem sp_M25_121444100512_31 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 1) lf_M25_121444100512_31 = true := by decide +kernel
-private theorem sp_M25_121444100512_32 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 2) lf_M25_121444100512_32 = true := by decide +kernel
-private theorem sp_M25_121444100512_33 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 3) lf_M25_121444100512_33 = true := by decide +kernel
-private theorem sp_M25_121444100512_34 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 4) lf_M25_121444100512_34 = true := by decide +kernel
-private theorem sp_M25_121444100512_35 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 5) lf_M25_121444100512_35 = true := by decide +kernel
-private theorem sp_M25_121444100512_36 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 6) lf_M25_121444100512_36 = true := by decide +kernel
-private theorem sp_M25_121444100512_37 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 7) lf_M25_121444100512_37 = true := by decide +kernel
-private theorem sp_M25_121444100512_38 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 8) lf_M25_121444100512_38 = true := by decide +kernel
-private theorem sp_M25_121444100512_39 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 9) lf_M25_121444100512_39 = true := by decide +kernel
-private theorem sp_M25_121444100512_40 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 10) lf_M25_121444100512_40 = true := by decide +kernel
-private theorem sp_M25_121444100512_41 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 1) lf_M25_121444100512_41 = true := by decide +kernel
-private theorem sp_M25_121444100512_42 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 2) lf_M25_121444100512_42 = true := by decide +kernel
-private theorem sp_M25_121444100512_43 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 3) lf_M25_121444100512_43 = true := by decide +kernel
-private theorem sp_M25_121444100512_44 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 4) lf_M25_121444100512_44 = true := by decide +kernel
-private theorem sp_M25_121444100512_45 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 0) lf_M25_121444100512_45 = true := by decide +kernel
-private theorem sp_M25_121444100512_46 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 1) lf_M25_121444100512_46 = true := by decide +kernel
-private theorem sp_M25_121444100512_47 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 2) lf_M25_121444100512_47 = true := by decide +kernel
-private theorem sp_M25_121444100512_48 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 3) lf_M25_121444100512_48 = true := by decide +kernel
-private theorem sp_M25_121444100512_49 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 4) lf_M25_121444100512_49 = true := by decide +kernel
-private theorem sp_M25_121444100512_50 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 5) lf_M25_121444100512_50 = true := by decide +kernel
-private theorem sp_M25_121444100512_51 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 6) lf_M25_121444100512_51 = true := by decide +kernel
-private theorem sp_M25_121444100512_52 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 7) lf_M25_121444100512_52 = true := by decide +kernel
-private theorem sp_M25_121444100512_53 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 8) lf_M25_121444100512_53 = true := by decide +kernel
-private theorem sp_M25_121444100512_54 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 9) lf_M25_121444100512_54 = true := by decide +kernel
-private theorem sp_M25_121444100512_55 : checkDenseFaceC ((((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 10) lf_M25_121444100512_55 = true := by decide +kernel
-private theorem sp_M25_121444100512_56 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 1) lf_M25_121444100512_56 = true := by decide +kernel
-private theorem sp_M25_121444100512_57 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 2) lf_M25_121444100512_57 = true := by decide +kernel
-private theorem sp_M25_121444100512_58 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 3) lf_M25_121444100512_58 = true := by decide +kernel
-private theorem sp_M25_121444100512_59 : checkDenseFaceC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 4) lf_M25_121444100512_59 = true := by decide +kernel
-private theorem sp_M25_121444100512_60 : checkDenseFaceC ((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 4) lf_M25_121444100512_60 = true := by decide +kernel
+private theorem sp_M25_121444100512_0 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 0) lf_M25_121444100512_0 = true := by decide +kernel
+private theorem sp_M25_121444100512_1 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 1) lf_M25_121444100512_1 = true := by decide +kernel
+private theorem sp_M25_121444100512_2 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 2) lf_M25_121444100512_2 = true := by decide +kernel
+private theorem sp_M25_121444100512_3 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 3) lf_M25_121444100512_3 = true := by decide +kernel
+private theorem sp_M25_121444100512_4 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 4) lf_M25_121444100512_4 = true := by decide +kernel
+private theorem sp_M25_121444100512_5 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 5) lf_M25_121444100512_5 = true := by decide +kernel
+private theorem sp_M25_121444100512_6 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 6) lf_M25_121444100512_6 = true := by decide +kernel
+private theorem sp_M25_121444100512_7 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 7) lf_M25_121444100512_7 = true := by decide +kernel
+private theorem sp_M25_121444100512_8 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 8) lf_M25_121444100512_8 = true := by decide +kernel
+private theorem sp_M25_121444100512_9 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 9) lf_M25_121444100512_9 = true := by decide +kernel
+private theorem sp_M25_121444100512_10 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 10) lf_M25_121444100512_10 = true := by decide +kernel
+private theorem sp_M25_121444100512_11 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 1) lf_M25_121444100512_11 = true := by decide +kernel
+private theorem sp_M25_121444100512_12 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 2) lf_M25_121444100512_12 = true := by decide +kernel
+private theorem sp_M25_121444100512_13 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 3) lf_M25_121444100512_13 = true := by decide +kernel
+private theorem sp_M25_121444100512_14 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 4) lf_M25_121444100512_14 = true := by decide +kernel
+private theorem sp_M25_121444100512_15 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 0) lf_M25_121444100512_15 = true := by decide +kernel
+private theorem sp_M25_121444100512_16 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 1) lf_M25_121444100512_16 = true := by decide +kernel
+private theorem sp_M25_121444100512_17 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 2) lf_M25_121444100512_17 = true := by decide +kernel
+private theorem sp_M25_121444100512_18 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 3) lf_M25_121444100512_18 = true := by decide +kernel
+private theorem sp_M25_121444100512_19 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 4) lf_M25_121444100512_19 = true := by decide +kernel
+private theorem sp_M25_121444100512_20 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 5) lf_M25_121444100512_20 = true := by decide +kernel
+private theorem sp_M25_121444100512_21 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 6) lf_M25_121444100512_21 = true := by decide +kernel
+private theorem sp_M25_121444100512_22 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 7) lf_M25_121444100512_22 = true := by decide +kernel
+private theorem sp_M25_121444100512_23 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 8) lf_M25_121444100512_23 = true := by decide +kernel
+private theorem sp_M25_121444100512_24 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 9) lf_M25_121444100512_24 = true := by decide +kernel
+private theorem sp_M25_121444100512_25 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 10) lf_M25_121444100512_25 = true := by decide +kernel
+private theorem sp_M25_121444100512_26 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 1) lf_M25_121444100512_26 = true := by decide +kernel
+private theorem sp_M25_121444100512_27 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 2) lf_M25_121444100512_27 = true := by decide +kernel
+private theorem sp_M25_121444100512_28 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 3) lf_M25_121444100512_28 = true := by decide +kernel
+private theorem sp_M25_121444100512_29 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1).stepQuad 7 0 6 8 4) lf_M25_121444100512_29 = true := by decide +kernel
+private theorem sp_M25_121444100512_30 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 0) lf_M25_121444100512_30 = true := by decide +kernel
+private theorem sp_M25_121444100512_31 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 1) lf_M25_121444100512_31 = true := by decide +kernel
+private theorem sp_M25_121444100512_32 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 2) lf_M25_121444100512_32 = true := by decide +kernel
+private theorem sp_M25_121444100512_33 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 3) lf_M25_121444100512_33 = true := by decide +kernel
+private theorem sp_M25_121444100512_34 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 4) lf_M25_121444100512_34 = true := by decide +kernel
+private theorem sp_M25_121444100512_35 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 5) lf_M25_121444100512_35 = true := by decide +kernel
+private theorem sp_M25_121444100512_36 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 6) lf_M25_121444100512_36 = true := by decide +kernel
+private theorem sp_M25_121444100512_37 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 7) lf_M25_121444100512_37 = true := by decide +kernel
+private theorem sp_M25_121444100512_38 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 8) lf_M25_121444100512_38 = true := by decide +kernel
+private theorem sp_M25_121444100512_39 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 9) lf_M25_121444100512_39 = true := by decide +kernel
+private theorem sp_M25_121444100512_40 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 10) lf_M25_121444100512_40 = true := by decide +kernel
+private theorem sp_M25_121444100512_41 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 1) lf_M25_121444100512_41 = true := by decide +kernel
+private theorem sp_M25_121444100512_42 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 2) lf_M25_121444100512_42 = true := by decide +kernel
+private theorem sp_M25_121444100512_43 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 3) lf_M25_121444100512_43 = true := by decide +kernel
+private theorem sp_M25_121444100512_44 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8 4) lf_M25_121444100512_44 = true := by decide +kernel
+private theorem sp_M25_121444100512_45 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 0) lf_M25_121444100512_45 = true := by decide +kernel
+private theorem sp_M25_121444100512_46 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 1) lf_M25_121444100512_46 = true := by decide +kernel
+private theorem sp_M25_121444100512_47 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 2) lf_M25_121444100512_47 = true := by decide +kernel
+private theorem sp_M25_121444100512_48 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 3) lf_M25_121444100512_48 = true := by decide +kernel
+private theorem sp_M25_121444100512_49 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 4) lf_M25_121444100512_49 = true := by decide +kernel
+private theorem sp_M25_121444100512_50 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 5) lf_M25_121444100512_50 = true := by decide +kernel
+private theorem sp_M25_121444100512_51 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 6) lf_M25_121444100512_51 = true := by decide +kernel
+private theorem sp_M25_121444100512_52 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 7) lf_M25_121444100512_52 = true := by decide +kernel
+private theorem sp_M25_121444100512_53 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 8) lf_M25_121444100512_53 = true := by decide +kernel
+private theorem sp_M25_121444100512_54 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 9) lf_M25_121444100512_54 = true := by decide +kernel
+private theorem sp_M25_121444100512_55 : checkDenseFaceC ((((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0).stepPent 0 1 2 3 4 10) lf_M25_121444100512_55 = true := by decide +kernel
+private theorem sp_M25_121444100512_56 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 1) lf_M25_121444100512_56 = true := by decide +kernel
+private theorem sp_M25_121444100512_57 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 2) lf_M25_121444100512_57 = true := by decide +kernel
+private theorem sp_M25_121444100512_58 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 3) lf_M25_121444100512_58 = true := by decide +kernel
+private theorem sp_M25_121444100512_59 : checkDenseFaceC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 4) lf_M25_121444100512_59 = true := by decide +kernel
+private theorem sp_M25_121444100512_60 : checkDenseFaceC ((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 4) lf_M25_121444100512_60 = true := by decide +kernel
 private noncomputable def certC_M25_121444100512 : DenseTreeCertC :=
   (.quad 0 4 5 6 (.quad 7 0 6 8 (.pent 0 1 2 3 4 lf_M25_121444100512_0 lf_M25_121444100512_1
     lf_M25_121444100512_2 lf_M25_121444100512_3 lf_M25_121444100512_4 lf_M25_121444100512_5
@@ -1666,9 +1666,9 @@ private noncomputable def certC_M25_121444100512 : DenseTreeCertC :=
     lf_M25_121444100512_52 lf_M25_121444100512_53 lf_M25_121444100512_54 lf_M25_121444100512_55)
     lf_M25_121444100512_56 lf_M25_121444100512_57 lf_M25_121444100512_58 lf_M25_121444100512_59)
     lf_M25_121444100512_60)
-private theorem okC_M25_121444100512 : checkDenseTreeC L_M25_121444100512 certC_M25_121444100512 =
+private theorem okC_M25_121444100512 : checkDenseTreeC LM25At121444100512 certC_M25_121444100512 =
     true :=
-  (face_quad_okC (DenseFaceState.root L_M25_121444100512) 0 4 5 6 (.quad 7 0 6 8 (.pent 0 1 2 3 4
+  (face_quad_okC (DenseFaceState.root LM25At121444100512) 0 4 5 6 (.quad 7 0 6 8 (.pent 0 1 2 3 4
     lf_M25_121444100512_0 lf_M25_121444100512_1 lf_M25_121444100512_2 lf_M25_121444100512_3
     lf_M25_121444100512_4 lf_M25_121444100512_5 lf_M25_121444100512_6 lf_M25_121444100512_7
     lf_M25_121444100512_8 lf_M25_121444100512_9 lf_M25_121444100512_10) lf_M25_121444100512_11
@@ -1686,13 +1686,13 @@ private theorem okC_M25_121444100512 : checkDenseTreeC L_M25_121444100512 certC_
     lf_M25_121444100512_50 lf_M25_121444100512_51 lf_M25_121444100512_52 lf_M25_121444100512_53
     lf_M25_121444100512_54 lf_M25_121444100512_55) lf_M25_121444100512_56 lf_M25_121444100512_57
     lf_M25_121444100512_58 lf_M25_121444100512_59) lf_M25_121444100512_60 (by decide +kernel) (by
-    decide +kernel) (face_quad_okC ((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 0) 7 0
+    decide +kernel) (face_quad_okC ((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 0) 7 0
     6 8 (.pent 0 1 2 3 4 lf_M25_121444100512_0 lf_M25_121444100512_1 lf_M25_121444100512_2
     lf_M25_121444100512_3 lf_M25_121444100512_4 lf_M25_121444100512_5 lf_M25_121444100512_6
     lf_M25_121444100512_7 lf_M25_121444100512_8 lf_M25_121444100512_9 lf_M25_121444100512_10)
     lf_M25_121444100512_11 lf_M25_121444100512_12 lf_M25_121444100512_13 lf_M25_121444100512_14 (by
     decide +kernel) (by decide +kernel) (face_pent_okC (((DenseFaceState.root
-    L_M25_121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0) 0 1 2 3 4 lf_M25_121444100512_0
+    LM25At121444100512).stepQuad 0 4 5 6 0).stepQuad 7 0 6 8 0) 0 1 2 3 4 lf_M25_121444100512_0
     lf_M25_121444100512_1 lf_M25_121444100512_2 lf_M25_121444100512_3 lf_M25_121444100512_4
     lf_M25_121444100512_5 lf_M25_121444100512_6 lf_M25_121444100512_7 lf_M25_121444100512_8
     lf_M25_121444100512_9 lf_M25_121444100512_10 (by decide +kernel) (by decide +kernel)
@@ -1700,12 +1700,12 @@ private theorem okC_M25_121444100512 : checkDenseTreeC L_M25_121444100512 certC_
     sp_M25_121444100512_4 sp_M25_121444100512_5 sp_M25_121444100512_6 sp_M25_121444100512_7
     sp_M25_121444100512_8 sp_M25_121444100512_9 sp_M25_121444100512_10) sp_M25_121444100512_11
     sp_M25_121444100512_12 sp_M25_121444100512_13 sp_M25_121444100512_14) (face_quad_okC
-    ((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 1) 7 0 6 8 (.pent 0 1 2 3 4
+    ((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 1) 7 0 6 8 (.pent 0 1 2 3 4
     lf_M25_121444100512_15 lf_M25_121444100512_16 lf_M25_121444100512_17 lf_M25_121444100512_18
     lf_M25_121444100512_19 lf_M25_121444100512_20 lf_M25_121444100512_21 lf_M25_121444100512_22
     lf_M25_121444100512_23 lf_M25_121444100512_24 lf_M25_121444100512_25) lf_M25_121444100512_26
     lf_M25_121444100512_27 lf_M25_121444100512_28 lf_M25_121444100512_29 (by decide +kernel) (by
-    decide +kernel) (face_pent_okC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6
+    decide +kernel) (face_pent_okC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6
     1).stepQuad 7 0 6 8 0) 0 1 2 3 4 lf_M25_121444100512_15 lf_M25_121444100512_16
     lf_M25_121444100512_17 lf_M25_121444100512_18 lf_M25_121444100512_19 lf_M25_121444100512_20
     lf_M25_121444100512_21 lf_M25_121444100512_22 lf_M25_121444100512_23 lf_M25_121444100512_24
@@ -1714,12 +1714,12 @@ private theorem okC_M25_121444100512 : checkDenseTreeC L_M25_121444100512 certC_
     sp_M25_121444100512_20 sp_M25_121444100512_21 sp_M25_121444100512_22 sp_M25_121444100512_23
     sp_M25_121444100512_24 sp_M25_121444100512_25) sp_M25_121444100512_26 sp_M25_121444100512_27
     sp_M25_121444100512_28 sp_M25_121444100512_29) (face_quad_okC ((DenseFaceState.root
-    L_M25_121444100512).stepQuad 0 4 5 6 2) 7 0 6 8 (.pent 0 1 2 3 4 lf_M25_121444100512_30
+    LM25At121444100512).stepQuad 0 4 5 6 2) 7 0 6 8 (.pent 0 1 2 3 4 lf_M25_121444100512_30
     lf_M25_121444100512_31 lf_M25_121444100512_32 lf_M25_121444100512_33 lf_M25_121444100512_34
     lf_M25_121444100512_35 lf_M25_121444100512_36 lf_M25_121444100512_37 lf_M25_121444100512_38
     lf_M25_121444100512_39 lf_M25_121444100512_40) lf_M25_121444100512_41 lf_M25_121444100512_42
     lf_M25_121444100512_43 lf_M25_121444100512_44 (by decide +kernel) (by decide +kernel)
-    (face_pent_okC (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8
+    (face_pent_okC (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 2).stepQuad 7 0 6 8
     0) 0 1 2 3 4 lf_M25_121444100512_30 lf_M25_121444100512_31 lf_M25_121444100512_32
     lf_M25_121444100512_33 lf_M25_121444100512_34 lf_M25_121444100512_35 lf_M25_121444100512_36
     lf_M25_121444100512_37 lf_M25_121444100512_38 lf_M25_121444100512_39 lf_M25_121444100512_40 (by
@@ -1727,13 +1727,13 @@ private theorem okC_M25_121444100512 : checkDenseTreeC L_M25_121444100512 certC_
     sp_M25_121444100512_32 sp_M25_121444100512_33 sp_M25_121444100512_34 sp_M25_121444100512_35
     sp_M25_121444100512_36 sp_M25_121444100512_37 sp_M25_121444100512_38 sp_M25_121444100512_39
     sp_M25_121444100512_40) sp_M25_121444100512_41 sp_M25_121444100512_42 sp_M25_121444100512_43
-    sp_M25_121444100512_44) (face_quad_okC ((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5
+    sp_M25_121444100512_44) (face_quad_okC ((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5
     6 3) 7 0 6 8 (.pent 0 1 2 3 4 lf_M25_121444100512_45 lf_M25_121444100512_46
     lf_M25_121444100512_47 lf_M25_121444100512_48 lf_M25_121444100512_49 lf_M25_121444100512_50
     lf_M25_121444100512_51 lf_M25_121444100512_52 lf_M25_121444100512_53 lf_M25_121444100512_54
     lf_M25_121444100512_55) lf_M25_121444100512_56 lf_M25_121444100512_57 lf_M25_121444100512_58
     lf_M25_121444100512_59 (by decide +kernel) (by decide +kernel) (face_pent_okC
-    (((DenseFaceState.root L_M25_121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0) 0 1 2 3 4
+    (((DenseFaceState.root LM25At121444100512).stepQuad 0 4 5 6 3).stepQuad 7 0 6 8 0) 0 1 2 3 4
     lf_M25_121444100512_45 lf_M25_121444100512_46 lf_M25_121444100512_47 lf_M25_121444100512_48
     lf_M25_121444100512_49 lf_M25_121444100512_50 lf_M25_121444100512_51 lf_M25_121444100512_52
     lf_M25_121444100512_53 lf_M25_121444100512_54 lf_M25_121444100512_55 (by decide +kernel) (by
@@ -1744,13 +1744,13 @@ private theorem okC_M25_121444100512 : checkDenseTreeC L_M25_121444100512 certC_
     sp_M25_121444100512_60)
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_M25_121444100512`. -/
-noncomputable def cert_M25_121444100512 : DenseTreeCert := certC_M25_121444100512.toDenseTreeCert
-theorem ok_M25_121444100512 : checkDenseTree L_M25_121444100512 cert_M25_121444100512 = true :=
-  checkDenseTreeC_sound L_M25_121444100512 certC_M25_121444100512 okC_M25_121444100512
+noncomputable def certM25At121444100512 : DenseTreeCert := certC_M25_121444100512.toDenseTreeCert
+theorem ok_M25_121444100512 : checkDenseTree LM25At121444100512 certM25At121444100512 = true :=
+  checkDenseTreeC_sound LM25At121444100512 certC_M25_121444100512 okC_M25_121444100512
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_M25_30633095151`. -/
-@[expose] noncomputable def L_M25_30633095151 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 7], [7, 4, 3], [1, 0, 8], [8, 0, 6, 9], [7, 3, 10], [10, 3, 2], [10, 2, 11], [11, 2, 1, 8], [11, 8, 9], [9, 6, 5, 12], [12, 5, 7], [12, 7, 10], [11, 9, 12], [12, 10, 11]]
+@[expose] noncomputable def LM25At30633095151 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 7], [7, 4, 3], [1, 0, 8], [8, 0, 6, 9], [7, 3, 10], [10, 3, 2], [10, 2, 11], [11, 2, 1, 8], [11, 8, 9], [9, 6, 5, 12], [12, 5, 7], [12, 7, 10], [11, 9, 12], [12, 10, 11]]
 private noncomputable def lf_M25_30633095151_0 : DenseTreeCertC :=
   .leaf false 4 [.r3 1 197, .r3 2 384, .r3 4 1629, .r3 8 1109, .r3 11 263, .r2 10 154, .r2 12 4187,
     .r20 0 9070, .r20 1 9266, .r20 2 9454, .r20 3 9070, .r20 4 9070, .r20 5 9070, .r20 6 9070, .r20
@@ -1845,16 +1845,16 @@ private noncomputable def lf_M25_30633095151_4 : DenseTreeCertC :=
 private noncomputable def certC_M25_30633095151 : DenseTreeCertC :=
   (.quad 11 2 1 8 lf_M25_30633095151_0 lf_M25_30633095151_1 lf_M25_30633095151_2
     lf_M25_30633095151_3 lf_M25_30633095151_4)
-private theorem okC_M25_30633095151 : checkDenseTreeC L_M25_30633095151 certC_M25_30633095151 = true := by decide +kernel
+private theorem okC_M25_30633095151 : checkDenseTreeC LM25At30633095151 certC_M25_30633095151 = true := by decide +kernel
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_M25_30633095151`. -/
-noncomputable def cert_M25_30633095151 : DenseTreeCert := certC_M25_30633095151.toDenseTreeCert
-theorem ok_M25_30633095151 : checkDenseTree L_M25_30633095151 cert_M25_30633095151 = true :=
-  checkDenseTreeC_sound L_M25_30633095151 certC_M25_30633095151 okC_M25_30633095151
+noncomputable def certM25At30633095151 : DenseTreeCert := certC_M25_30633095151.toDenseTreeCert
+theorem ok_M25_30633095151 : checkDenseTree LM25At30633095151 certM25At30633095151 = true :=
+  checkDenseTreeC_sound LM25At30633095151 certC_M25_30633095151 okC_M25_30633095151
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_M25_28186909322`. -/
-@[expose] noncomputable def L_M25_28186909322 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 6], [6, 4, 3], [6, 3, 7], [7, 3, 2], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 10], [10, 1, 0], [10, 0, 5, 11], [11, 5, 12], [12, 5, 6], [9, 10, 11], [12, 6, 7], [12, 7, 8, 9], [9, 11, 12]]
+@[expose] noncomputable def LM25At28186909322 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 6], [6, 4, 3], [6, 3, 7], [7, 3, 2], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 10], [10, 1, 0], [10, 0, 5, 11], [11, 5, 12], [12, 5, 6], [9, 10, 11], [12, 6, 7], [12, 7, 8, 9], [9, 11, 12]]
 private noncomputable def lf_M25_28186909322_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 968, .r19 0 67, .r22 0 6079, .r20 1 968, .r19 1 67, .r22 1 6079, .r20 2 968,
     .r19 2 105, .r22 2 6079, .r20 3 968, .r19 3 141, .r22 3 6079, .r20 4 968, .r19 4 67, .r22 4
@@ -1974,16 +1974,16 @@ private noncomputable def lf_M25_28186909322_4 : DenseTreeCertC :=
 private noncomputable def certC_M25_28186909322 : DenseTreeCertC :=
   (.quad 10 0 5 11 lf_M25_28186909322_0 lf_M25_28186909322_1 lf_M25_28186909322_2
     lf_M25_28186909322_3 lf_M25_28186909322_4)
-private theorem okC_M25_28186909322 : checkDenseTreeC L_M25_28186909322 certC_M25_28186909322 = true := by decide +kernel
+private theorem okC_M25_28186909322 : checkDenseTreeC LM25At28186909322 certC_M25_28186909322 = true := by decide +kernel
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_M25_28186909322`. -/
-noncomputable def cert_M25_28186909322 : DenseTreeCert := certC_M25_28186909322.toDenseTreeCert
-theorem ok_M25_28186909322 : checkDenseTree L_M25_28186909322 cert_M25_28186909322 = true :=
-  checkDenseTreeC_sound L_M25_28186909322 certC_M25_28186909322 okC_M25_28186909322
+noncomputable def certM25At28186909322 : DenseTreeCert := certC_M25_28186909322.toDenseTreeCert
+theorem ok_M25_28186909322 : checkDenseTree LM25At28186909322 certM25At28186909322 = true :=
+  checkDenseTreeC_sound LM25At28186909322 certC_M25_28186909322 okC_M25_28186909322
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_M25_240922261950`. -/
-@[expose] noncomputable def L_M25_240922261950 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6], [5, 3, 8], [8, 3, 9], [9, 3, 2], [9, 2, 10], [10, 2, 1], [10, 1, 7], [6, 5, 8, 11], [7, 6, 11, 12], [10, 7, 12], [12, 11, 8], [12, 8, 9], [9, 10, 12]]
+@[expose] noncomputable def LM25At240922261950 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6], [5, 3, 8], [8, 3, 9], [9, 3, 2], [9, 2, 10], [10, 2, 1], [10, 1, 7], [6, 5, 8, 11], [7, 6, 11, 12], [10, 7, 12], [12, 11, 8], [12, 8, 9], [9, 10, 12]]
 private noncomputable def lf_M25_240922261950_0 : DenseTreeCertC :=
   .leaf false 4 [.r20 0 8602, .r18 0 515, .r22 0 54051, .r20 1 8602, .r22 1 54051, .r2 2 2107, .r20
     2 8602, .r18 2 515, .r22 2 54051, .r20 3 8602, .r18 3 515, .r22 3 54051, .r20 4 8602, .r18 4
@@ -2072,7 +2072,7 @@ private noncomputable def lf_M25_240922261950_3 : DenseTreeCertC :=
     4195, .r5 35 878, .r7 35 1680, .r9 35 668, .r12 35 800, .r10 36 4403, .r13 36 4414, .r6 37 60,
     .r5 38 412, .other 0x12070020, .other 0x12070710, .other 0x12070a10, .other 0x12070021, .other
     0x2b9a759, .other 0x2b9aa59]
-private noncomputable def fs_M25_240922261950_0 : DenseFaceState := (DenseFaceState.root L_M25_240922261950)
+private noncomputable def fs_M25_240922261950_0 : DenseFaceState := (DenseFaceState.root LM25At240922261950)
 private noncomputable def m_M25_240922261950_0 : DenseCacheMeta := ⟨13,28,17,56,39,12,5,0,213,13,26,39,67,84,101,157,0x1fff,[4,0,3,2,1,5,6,7,11,8,9,10,12],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],0xc708c551290706d10806f6916b06e6314a06d5b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010806e5f0000000000000000000000000a608b4d000000000ec08c53000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e706d5d000000000000000018c0706b0000000002106a47000000000000000000000000000000001290683904206941000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014a0706f000000000420683b0000000018c06f67000000000000000000000000000000001080662d0630673500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000012906f6518c06e61000000000630662f0000000000000000000000000cb08b4b000000000a5065270000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016608c570000000018c06d59000000000000000000000000000064230000000000000000000000000000000014a06a450210631b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010508b4f00000000000000000000000018b08c51000000000800810f000000000000000000000000000000000e7064210000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000063065290000000016808b49000000000060810d08406217000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006306213000000000400a00700000000000000000c50810b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000042067311290662b0000000000000000108065250a506215000000000240a00500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000210693d14a06837000000000000000000000000000000000000000012906733000000000030a003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e706a4300000000000000000000631d0000000000000000000000000000000014a0693f000000000820a0010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c60641f0a408111000000000610a00900000000000000000e70631900000000,0x181a1c1b19000000000000000000000000000000000000000000000000000018000000160017000000000000000000000000000000000000000000000000001a000013001500000000121400000000000000000000000000000000000000001c00130010000000000f110000000000000000000000000000000000000000001b1600100000000e000d000000000000000000000000000000000000000000001900150000000c000000000b0a0000000000000000000000000000000000000000170000000c0007000000000800000000000000000000000000000000000000000000000e00070006090000000000000000000000000000000000000000000000000000000000060004000005000000000000000000000000000000000000000000000f0d000009040003000000000000000000000000000000000000000000000012110000000000030002000000000000000000000000000000000000000000001400000b000000000200010000000000000000000000000000000000000000000000000a08000500000100⟩
 private noncomputable def pdc_M25_240922261950_0 : PackedDgc := ⟨0x9720824c8536a26d349c21100720b05031b65252590010000000000000000000911d81cc85369a69389b200e4840a0602d949b4b150010000000000000000000801b80cc85369271369a1c908800c0582926d9629300100000000000000000009a1c82cc65268a612e99210d8820906029b3da4312f0100000000000000000007a19808c6526825d32981b104840c05024f69b6250f010000000000000000000941f020c65267a653097209086c0a04831a6cf4a18f010000000000000000000981b028c451672552896208f07c0806025a5575b10e0100000000000000000008c1e818c45166a512c951e0f8820c0482155da6216e010000000000000000000901f81cc451662592a941f104780904031769542d8e0100000000000000000009c21028c25065a492293200fc76070583196143a98d0100000000000000000008d19018c2506524526921f8ec800b0601d8519530ed010000000000000000000861d010c25064a4d24911d9007e0c0382d465861d4d010000000000000000000921f830bc4d6021d0c881d8c474040581d42930a8ea0100000000000000000007113804bc4d5fa191087188e8760b03810a4d451c2a010000000000000000000831c00cbc4d5f2210e861d0ec62070202d350a3854a010000000000000000000871881cba4c5ea1106851d0a07003058113051128290100000000000000000006714808ba4c5e20d0a84140e0740b0200c145350449010000000000000000000821c828ba4c5da1508831c0e850040182d14c1089490100000000000000000009b20030b84b5d20500821c8e06e030502d2450125480100000000000000000008414010b84b5ca0104811c0dc720a0580d14124a8480100000000000000000007d1a808b84b5c20902801b8e4700b01829049150928010000000000000000000811c02cb64a5b9f8fa7f1b8a46a020500d008e1a4470100000000000000000006815000b64a5b1f4fe7e148d46e0a018082390488670100000000000000000007c1b024b64a5a9fcfc7d1a8dc520301028e40210d270100000000000000000009921030b4495a1ecf47c1b0d4660204828f38c1a1260100000000000000000007e1480cb449599e8f87b1a8cc6c0905008e30f42466010000000000000000000791a014b449591f0f67a198d86a0a01024c3ce48d060100000000000000000008b1e020b248589e0ee791a0cc5e0202824d308195050100000000000000000007b1a828b248581dcf278198bc680504808c20d2a0650100000000000000000006e16000b248579e4f077178d0660901014834c40ca50100000000000000000008e1e820b047571d4e876190b8600103818b1c901cc40100000000000000000006a15800b047569d0ec75170c0640703004724b398040100000000000000000007318810b047561d8ea74180c85c060081c92c7300e4010000000000000000000881d82cae46559c8e273188c04e010201ca240004e30100000000000000000007517018ae46551c4e6721809c620403804900a09c03010000000000000000000661400cae46549cce471138c46007008100289380230100000000000000000007819824ac45541bcdc70178a858000280880c5214620100000000000000000006915804ac45539b8e06f150b05e0501000314828c820100000000000000000006c16818ac45531c0de6e160bc5402000145203190a201,0x30240643f1f0f47e3e0401c1801000003023c7e3e1e8c87c3d03030100100000302387c3d190fc7a32038200c0100000302347a321f8f8643f060180e01000002fa305a3d1e0d07a3c048181001000002fa2c7a3c1a0b47834028201201000002fa287834168f4682d030240a01000002fa24682d1e8f05a3d040140c01000002a9b4562e168b05c2d028040c01000002a9b05c2d160ac5a2c000180a01000002a9ac5a2c158b8582b008140001000002a9a8582b170b4562e030000201,0xd44e108800b050301b01000000000000d34d900720a0602c1a81000000000000d24d0e4840c058281a41000000000000d14c9086c09060281a41000000000000d04c0d8820c050241a01000000000000cf4b904840a048301b01000000000000ce4b1047808060241a01000000000000cd4a8f07c0c048201ac1000000000000cc4a0f88209040301b01000000000000cb499007e07058301b01000000000000ca490fc760b0601c19c1000000000000c9488ec800c0382c1a81000000000000c8480fc7c08038302301000000000000c7478f87a060602022c1000000000000c6470f46407040182181000000000000c5468c87e0c0301c21c1000000000000c4460f478090302022c1000000000000c3458f06805040242201000000000000c2450d05a06048142141000000000000c1448b47a08028182181000000000000c0440ec62040581c19c1000000000000bf438c4740b038101841000000000000be430e876070202c1a81000000000000bd428e85003058101841000000000000bc420a0700b0200c1881000000000000bb418e074040182c1a81000000000000ba410e470030502c1a81000000000000b9408e06e0a0580c1881000000000000b8400dc720b018281a41000000000000b73f8dc52020500c1881000000000000b63f0a46a0a0180818c1000000000000b53e8d46e03010281a41000000000000b43e0d86a02048281a41000000000000b33d8d466090500818c1000000000000b23d0cc6c0a010241a01000000000000b13c8d06602028241a01000000000000b03c0cc5e050480818c1000000000000af3b8bc6809010141941000000000000ae3b0c85c01038181981000000000000ad3a8b86007030041801000000000000ac3a0c064060081c19c1000000000000ab398c460010201c19c1000000000000aa390c04e04038041801000000000000a93889c6207008101841000000000000a8380bc54000280818c1000000000000a7378a85805010001901000000000000a6370b05e02000141941000000000000a5368b85a05008182181000000000000a4360b45800030142141000000000000a3358b05601028002101000000000000a2350ac5c06000042001000000000000a1348ac5402008002901000000000000a0340a852030000828c10000000000009f338a450040100c28810000000000009e330a04e010181028410000000000009d3289c5600020042801,0x3764bd72b50000000000000000000000365884f1d5000000000000000000000035686cc1750000000000000000000000336298a94500000000000000000000000000c1527300000000000000000000002d508c78e5000000000000000000000000529088840000000000000000000000004a484874000000000000000000000000448060140000000000000000000000003e70d0240000000000000000000000192c4c58350000000000000000000000002034280400000000000000000000000000283043,0x1a831903178316031404120410830f030d830c030a83090307830603048302840005,0x1510151015101510151,0x0⟩
 private theorem hc_M25_240922261950_0 : packedCacheEqK (buildPackedCacheK fs_M25_240922261950_0) m_M25_240922261950_0 pdc_M25_240922261950_0 = true := by decide +kernel
@@ -2089,13 +2089,13 @@ private theorem fp_M25_240922261950_0 : checkDenseFace fs_M25_240922261950_0
 private noncomputable def certC_M25_240922261950 : DenseTreeCertC := sc_M25_240922261950_1
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_M25_240922261950`. -/
-noncomputable def cert_M25_240922261950 : DenseTreeCert := certC_M25_240922261950.toDenseTreeCert
-theorem ok_M25_240922261950 : checkDenseTree L_M25_240922261950 cert_M25_240922261950 = true :=
+noncomputable def certM25At240922261950 : DenseTreeCert := certC_M25_240922261950.toDenseTreeCert
+theorem ok_M25_240922261950 : checkDenseTree LM25At240922261950 certM25At240922261950 = true :=
   fp_M25_240922261950_0
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_M25_25843054493`. -/
-@[expose] noncomputable def L_M25_25843054493 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 6], [6, 4, 3], [6, 3, 7], [7, 3, 2], [7, 2, 8], [8, 2, 9], [9, 2, 1], [9, 1, 10], [10, 1, 0], [10, 0, 5, 11], [11, 5, 6, 12], [12, 6, 7], [8, 9, 10, 11], [12, 7, 8], [8, 11, 12]]
+@[expose] noncomputable def LM25At25843054493 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 6], [6, 4, 3], [6, 3, 7], [7, 3, 2], [7, 2, 8], [8, 2, 9], [9, 2, 1], [9, 1, 10], [10, 1, 0], [10, 0, 5, 11], [11, 5, 6, 12], [12, 6, 7], [8, 9, 10, 11], [12, 7, 8], [8, 11, 12]]
 private noncomputable def lf_M25_25843054493_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 951, .r19 0 48, .r22 0 5973, .r20 1 951, .r19 1 48, .r22 1 5973, .r20 2 951,
     .r19 2 48, .r22 2 5973, .r20 3 951, .r19 3 75, .r22 3 5973, .r20 4 951, .r19 4 48, .r22 4 5973,
@@ -2285,32 +2285,32 @@ private noncomputable def lf_M25_25843054493_8 : DenseTreeCertC :=
     32 70, .r7 32 5, .r10 33 254, .r13 34 119, .r13 35 565, .r10 36 374, .r13 36 565, .other
     0x1a78020, .r17 1 92, .other 0x5a0820, .r17 8 467, .other 0x920910, .other 0x1f80021, .other
     0x6c8630, .other 0x1d58432]
-private theorem sp_M25_25843054493_0 : checkDenseFaceC ((DenseFaceState.root L_M25_25843054493).stepQuad 11 5 6 12 0) lf_M25_25843054493_0 = true := by decide +kernel
+private theorem sp_M25_25843054493_0 : checkDenseFaceC ((DenseFaceState.root LM25At25843054493).stepQuad 11 5 6 12 0) lf_M25_25843054493_0 = true := by decide +kernel
 private noncomputable def sc_M25_25843054493_1 : DenseTreeCertC :=
   (.quad 8 9 10 11 lf_M25_25843054493_1 lf_M25_25843054493_2 lf_M25_25843054493_3
     lf_M25_25843054493_4 lf_M25_25843054493_5)
-private theorem sp_M25_25843054493_1 : checkDenseFaceC ((DenseFaceState.root L_M25_25843054493).stepQuad 11 5 6 12 1) sc_M25_25843054493_1 = true := by decide +kernel
-private theorem sp_M25_25843054493_2 : checkDenseFaceC ((DenseFaceState.root L_M25_25843054493).stepQuad 11 5 6 12 2) lf_M25_25843054493_6 = true := by decide +kernel
-private theorem sp_M25_25843054493_3 : checkDenseFaceC ((DenseFaceState.root L_M25_25843054493).stepQuad 11 5 6 12 3) lf_M25_25843054493_7 = true := by decide +kernel
-private theorem sp_M25_25843054493_4 : checkDenseFaceC ((DenseFaceState.root L_M25_25843054493).stepQuad 11 5 6 12 4) lf_M25_25843054493_8 = true := by decide +kernel
+private theorem sp_M25_25843054493_1 : checkDenseFaceC ((DenseFaceState.root LM25At25843054493).stepQuad 11 5 6 12 1) sc_M25_25843054493_1 = true := by decide +kernel
+private theorem sp_M25_25843054493_2 : checkDenseFaceC ((DenseFaceState.root LM25At25843054493).stepQuad 11 5 6 12 2) lf_M25_25843054493_6 = true := by decide +kernel
+private theorem sp_M25_25843054493_3 : checkDenseFaceC ((DenseFaceState.root LM25At25843054493).stepQuad 11 5 6 12 3) lf_M25_25843054493_7 = true := by decide +kernel
+private theorem sp_M25_25843054493_4 : checkDenseFaceC ((DenseFaceState.root LM25At25843054493).stepQuad 11 5 6 12 4) lf_M25_25843054493_8 = true := by decide +kernel
 private noncomputable def certC_M25_25843054493 : DenseTreeCertC :=
   (.quad 11 5 6 12 lf_M25_25843054493_0 sc_M25_25843054493_1 lf_M25_25843054493_6
     lf_M25_25843054493_7 lf_M25_25843054493_8)
-private theorem okC_M25_25843054493 : checkDenseTreeC L_M25_25843054493 certC_M25_25843054493 = true
+private theorem okC_M25_25843054493 : checkDenseTreeC LM25At25843054493 certC_M25_25843054493 = true
     :=
-  (face_quad_okC (DenseFaceState.root L_M25_25843054493) 11 5 6 12 lf_M25_25843054493_0
+  (face_quad_okC (DenseFaceState.root LM25At25843054493) 11 5 6 12 lf_M25_25843054493_0
     sc_M25_25843054493_1 lf_M25_25843054493_6 lf_M25_25843054493_7 lf_M25_25843054493_8
       (by decide +kernel) (by decide +kernel) sp_M25_25843054493_0 sp_M25_25843054493_1 sp_M25_25843054493_2
     sp_M25_25843054493_3 sp_M25_25843054493_4)
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_M25_25843054493`. -/
-noncomputable def cert_M25_25843054493 : DenseTreeCert := certC_M25_25843054493.toDenseTreeCert
-theorem ok_M25_25843054493 : checkDenseTree L_M25_25843054493 cert_M25_25843054493 = true :=
-  checkDenseTreeC_sound L_M25_25843054493 certC_M25_25843054493 okC_M25_25843054493
+noncomputable def certM25At25843054493 : DenseTreeCert := certC_M25_25843054493.toDenseTreeCert
+theorem ok_M25_25843054493 : checkDenseTree LM25At25843054493 certM25At25843054493 = true :=
+  checkDenseTreeC_sound LM25At25843054493 certC_M25_25843054493 okC_M25_25843054493
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_M25_222331490807`. -/
-@[expose] noncomputable def L_M25_222331490807 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 7], [7, 4, 3], [1, 0, 8], [8, 0, 6], [7, 3, 9, 10], [9, 3, 2], [9, 2, 11], [11, 2, 1], [11, 1, 8], [5, 7, 10], [10, 9, 12], [12, 9, 11], [6, 5, 10, 12], [12, 11, 8], [8, 6, 12]]
+@[expose] noncomputable def LM25At222331490807 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 7], [7, 4, 3], [1, 0, 8], [8, 0, 6], [7, 3, 9, 10], [9, 3, 2], [9, 2, 11], [11, 2, 1], [11, 1, 8], [5, 7, 10], [10, 9, 12], [12, 9, 11], [6, 5, 10, 12], [12, 11, 8], [8, 6, 12]]
 private noncomputable def lf_M25_222331490807_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 972, .r19 0 71, .r22 0 6106, .r20 1 972, .r19 1 71, .r22 1 6106, .r20 2 972,
     .r19 2 71, .r22 2 6106, .r20 3 972, .r19 3 71, .r22 3 6106, .r20 4 972, .r19 4 71, .r22 4 6106,
@@ -2427,16 +2427,16 @@ private noncomputable def lf_M25_222331490807_4 : DenseTreeCertC :=
 private noncomputable def certC_M25_222331490807 : DenseTreeCertC :=
   (.quad 7 3 9 10 lf_M25_222331490807_0 lf_M25_222331490807_1 lf_M25_222331490807_2
     lf_M25_222331490807_3 lf_M25_222331490807_4)
-private theorem okC_M25_222331490807 : checkDenseTreeC L_M25_222331490807 certC_M25_222331490807 = true := by decide +kernel
+private theorem okC_M25_222331490807 : checkDenseTreeC LM25At222331490807 certC_M25_222331490807 = true := by decide +kernel
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_M25_222331490807`. -/
-noncomputable def cert_M25_222331490807 : DenseTreeCert := certC_M25_222331490807.toDenseTreeCert
-theorem ok_M25_222331490807 : checkDenseTree L_M25_222331490807 cert_M25_222331490807 = true :=
-  checkDenseTreeC_sound L_M25_222331490807 certC_M25_222331490807 okC_M25_222331490807
+noncomputable def certM25At222331490807 : DenseTreeCert := certC_M25_222331490807.toDenseTreeCert
+theorem ok_M25_222331490807 : checkDenseTree LM25At222331490807 certM25At222331490807 = true :=
+  checkDenseTreeC_sound LM25At222331490807 certC_M25_222331490807 okC_M25_222331490807
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_M25_133663871154`. -/
-@[expose] noncomputable def L_M25_133663871154 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 3], [5, 3, 6], [6, 3, 2], [6, 2, 7], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 0], [9, 0, 10], [10, 0, 5], [10, 5, 6, 11], [11, 6, 7], [9, 10, 12], [12, 10, 11], [8, 9, 12], [7, 8, 12], [12, 11, 7]]
+@[expose] noncomputable def LM25At133663871154 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 3], [5, 3, 6], [6, 3, 2], [6, 2, 7], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 0], [9, 0, 10], [10, 0, 5], [10, 5, 6, 11], [11, 6, 7], [9, 10, 12], [12, 10, 11], [8, 9, 12], [7, 8, 12], [12, 11, 7]]
 private noncomputable def lf_M25_133663871154_0 : DenseTreeCertC :=
   .leaf false 3 [.r2 4 448, .r2 5 97, .r2 6 35, .r2 7 317, .r2 8 230, .r2 9 85, .r3 0 202, .r3 1
     173, .r3 2 118, .r3 10 15, .r3 12 168, .r20 0 621, .r20 1 794, .r20 2 763, .r20 3 621, .r20 4
@@ -2574,16 +2574,16 @@ private noncomputable def lf_M25_133663871154_4 : DenseTreeCertC :=
 private noncomputable def certC_M25_133663871154 : DenseTreeCertC :=
   (.quad 10 5 6 11 lf_M25_133663871154_0 lf_M25_133663871154_1 lf_M25_133663871154_2
     lf_M25_133663871154_3 lf_M25_133663871154_4)
-private theorem okC_M25_133663871154 : checkDenseTreeC L_M25_133663871154 certC_M25_133663871154 = true := by decide +kernel
+private theorem okC_M25_133663871154 : checkDenseTreeC LM25At133663871154 certC_M25_133663871154 = true := by decide +kernel
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_M25_133663871154`. -/
-noncomputable def cert_M25_133663871154 : DenseTreeCert := certC_M25_133663871154.toDenseTreeCert
-theorem ok_M25_133663871154 : checkDenseTree L_M25_133663871154 cert_M25_133663871154 = true :=
-  checkDenseTreeC_sound L_M25_133663871154 certC_M25_133663871154 okC_M25_133663871154
+noncomputable def certM25At133663871154 : DenseTreeCert := certC_M25_133663871154.toDenseTreeCert
+theorem ok_M25_133663871154 : checkDenseTree LM25At133663871154 certM25At133663871154 = true :=
+  checkDenseTreeC_sound LM25At133663871154 certC_M25_133663871154 okC_M25_133663871154
 
 /-- Graph face cycles in the order used by the certificate for upstream entry
 `L_M25_111261201750`. -/
-@[expose] noncomputable def L_M25_111261201750 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 6], [6, 4, 3], [6, 3, 7, 8], [7, 3, 2], [7, 2, 9], [9, 2, 1], [9, 1, 10], [10, 1, 0], [10, 0, 5, 11], [11, 5, 8], [5, 6, 8], [8, 7, 12], [12, 7, 9], [12, 9, 10, 11], [11, 8, 12]]
+@[expose] noncomputable def LM25At111261201750 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 6], [6, 4, 3], [6, 3, 7, 8], [7, 3, 2], [7, 2, 9], [9, 2, 1], [9, 1, 10], [10, 1, 0], [10, 0, 5, 11], [11, 5, 8], [5, 6, 8], [8, 7, 12], [12, 7, 9], [12, 9, 10, 11], [11, 8, 12]]
 private noncomputable def lf_M25_111261201750_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 956, .r19 0 106, .r22 0 6007, .r20 1 956, .r19 1 54, .r22 1 6007, .r20 2
     956, .r19 2 54, .r22 2 6007, .r20 3 956, .r19 3 90, .r22 3 6007, .r3 4 22, .r20 4 978, .r19 4
@@ -2686,11 +2686,11 @@ private noncomputable def lf_M25_111261201750_4 : DenseTreeCertC :=
 private noncomputable def certC_M25_111261201750 : DenseTreeCertC :=
   (.quad 6 3 7 8 lf_M25_111261201750_0 lf_M25_111261201750_1 lf_M25_111261201750_2
     lf_M25_111261201750_3 lf_M25_111261201750_4)
-private theorem okC_M25_111261201750 : checkDenseTreeC L_M25_111261201750 certC_M25_111261201750 = true := by decide +kernel
+private theorem okC_M25_111261201750 : checkDenseTreeC LM25At111261201750 certC_M25_111261201750 = true := by decide +kernel
 /-- Exact linear-programming certificate for infeasibility for upstream entry
 `cert_M25_111261201750`. -/
-noncomputable def cert_M25_111261201750 : DenseTreeCert := certC_M25_111261201750.toDenseTreeCert
-theorem ok_M25_111261201750 : checkDenseTree L_M25_111261201750 cert_M25_111261201750 = true :=
-  checkDenseTreeC_sound L_M25_111261201750 certC_M25_111261201750 okC_M25_111261201750
+noncomputable def certM25At111261201750 : DenseTreeCert := certC_M25_111261201750.toDenseTreeCert
+theorem ok_M25_111261201750 : checkDenseTree LM25At111261201750 certM25At111261201750 = true :=
+  checkDenseTreeC_sound LM25At111261201750 certC_M25_111261201750 okC_M25_111261201750
 
 end Kepler.Text.LP.DenseCore.Fleet.M25B06

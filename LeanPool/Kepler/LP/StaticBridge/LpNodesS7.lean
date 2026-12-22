@@ -707,7 +707,7 @@ open Kepler.Text.LP.DenseCore.Fleet.Waves
 /-- **Master Unified DenseCore hLP S7 Theorem (StaticPeel S2b 576-Graph Bridge)**:
 Closes ALL `576 / 576` surviving S2b graphs (`151` M3 + `409` M2.5 + `16` Mixed16;
 `8,666` leaves) in True Standard Three with ZERO `ArchiveData` / legacy graph imports. -/
-theorem lpArchiveCertificatesTightS7Static (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+theorem lpArchiveCertificatesTightS7Static (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     ∀ (V : Set V3) (hfan : FAN 0 V (ESTD V)) (L : fgraph ℕ),
       L ∈ tameArchiveListsS7 → FanHypermapIsoList V hfan L → ¬Kepler.Assembly.Contravening V := by
   intro V hfan L hL hiso

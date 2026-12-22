@@ -46,7 +46,7 @@ private theorem cw_f_suc_pre {n : ℕ} {f : ℕ → V3} (hn : 1 < n) (hper : per
   rw [show i + (n - 1) + 1 = i + n - 1 + 1 by omega]; exact F_SUC_PRE (by omega) hper i
 
 private theorem cw_f_ne_shift {V : Set V3} {u0 u1 w0 : V3} {n d : ℕ} {f : ℕ → V3}
-    (hp : Packing V) (hs : saturated V) (hr : leaf_rank V [u0, u1] w0 n f)
+    (hp : Packing V) (hs : saturated V) (hr : leafRank V [u0, u1] w0 n f)
     (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (hd0 : 0 < d) (hdn : d < n) (i : ℕ) :
     f (i + d) ≠ f i := by
   intro heq
@@ -56,7 +56,7 @@ private theorem cw_f_ne_shift {V : Set V3} {u0 u1 w0 : V3} {n d : ℕ} {f : ℕ 
 
 theorem LEAF_RANK4_CHI_MSB (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
     (f : ℕ → V3) (i : ℕ) (hp : Packing V) (hs : saturated V) (hb : barV V 3 ul)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n) (_hi : i < n)
     (hnn : ¬ nullSet (mcell4 V ul))
     (hw : mcell4 V ul ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) :
@@ -79,7 +79,7 @@ theorem LEAF_RANK4_CHI_MSB (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
 
 theorem LEAF_RANK4_CHI_MSB_ALT (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
     (f : ℕ → V3) (i : ℕ) (hp : Packing V) (hs : saturated V) (hb : barV V 3 ul)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hnn : ¬ nullSet (mcell4 V ul))
     (hw : mcell4 V ul ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) :
@@ -91,7 +91,7 @@ theorem LEAF_RANK4_CHI_MSB_ALT (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
 
 theorem CC_CELL_WEDGE_MATCH_UH (V : Set V3) (ul : List V3) (u0 u1 w0 : V3) (n : ℕ)
     (f : ℕ → V3) (i j : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (he : ({u0, u1} : Set V3) = {elV ul 0, elV ul 1})
     (hw : ccCell V [u0, u1, f j] ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1)))
@@ -116,7 +116,7 @@ theorem CC_CELL_WEDGE_MATCH_UH (V : Set V3) (ul : List V3) (u0 u1 w0 : V3) (n : 
   have hv0' : elV vl 0 = elV ul 0 := hv0.symm
   have hv1' : elV vl 1 = elV ul 1 := hv1.symm
   have hnn : ¬ nullSet (mcell4 V vl) := hcarr ▸ hnncc
-  have hr' : leaf_rank V [elV vl 0, elV vl 1] w0 n f := by rw [hv0', hv1']; exact hr
+  have hr' : leafRank V [elV vl 0, elV vl 1] w0 n f := by rw [hv0', hv1']; exact hr
   have hnc0 : ¬ Collinear3 (elV vl 0) (elV vl 1) w0 := by rw [hv0', hv1']; exact hnc
   have hwvl : mcell4 V vl ⊆ wedgeGe (elV vl 0) (elV vl 1) (f i) (f (i + 1)) := by
     rw [hv0', hv1', ← hcarr, ← hcc]; exact hw
@@ -147,7 +147,7 @@ theorem CC_CELL_WEDGE_MATCH_UH (V : Set V3) (ul : List V3) (u0 u1 w0 : V3) (n : 
 
 theorem K4_CC_WI_ALT (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hk : ccKe V [elV ul 0, elV ul 1, f i] = 4) :
     ccCell V [elV ul 0, elV ul 1, f i] ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1)) := by
@@ -179,7 +179,7 @@ theorem K4_CC_WI_ALT (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ �
 
 theorem K4_CC_WIM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hk : ccKe V [elV ul 1, elV ul 0, f i] = 4) :
     ccCell V [elV ul 1, elV ul 0, f i] ⊆
@@ -225,7 +225,7 @@ theorem K4_CC_WIM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V
 
 theorem K3_CC_WI_ALT (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hk : ccKe V [elV ul 0, elV ul 1, f i] = 3) :
     ccCell V [elV ul 0, elV ul 1, f i] ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1)) := by
@@ -243,7 +243,7 @@ theorem K3_CC_WI_ALT (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ �
 
 theorem K3_CC_WIM_ALT (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hk : ccKe V [elV ul 1, elV ul 0, f i] = 3) :
     ccCell V [elV ul 1, elV ul 0, f i] ⊆
@@ -261,7 +261,7 @@ theorem K3_CC_WIM_ALT (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ �
 
 theorem NO_4CELL_IMP_K3 (V : Set V3) (W : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
     (f : ℕ → V3) (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0)
     (hW : W = wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) (hn : 1 < n)
     (hno4 : ¬ ∃ vl, barV V 3 vl ∧ {elV ul 0, elV ul 1} ∈ edgeX V (mcell4 V vl) ∧
@@ -304,7 +304,7 @@ theorem NO_4CELL_IMP_K3 (V : Set V3) (W : Set V3) (ul : List V3) (w0 : V3) (n : 
 
 /-- HOL `JSPEVYT`: a non-collinear triangle with `hl ≤ 1.34`, `dist u0 u1 ≥ 2*hminus`, and `dist u0
 u2 ≥ 2` satisfies `dist u1 u2 < 2*hminus`. -/
-theorem JSPEVYT_EXPLICIT (u0 u1 u2 : V3) (hnl : pack_nonlinear_non_ox3q1h)
+theorem JSPEVYT_EXPLICIT (u0 u1 u2 : V3) (hnl : packNonlinearNonOx3q1h)
     (hnc : ¬ Collinear3 u0 u1 u2) (hhl : hl [u0, u1, u2] ≤ 1.34)
     (h1 : 2 * hminus ≤ dist u0 u1) (h2 : 2 ≤ dist u0 u2) :
     dist u1 u2 < 2 * hminus := by
@@ -312,7 +312,7 @@ theorem JSPEVYT_EXPLICIT (u0 u1 u2 : V3) (hnl : pack_nonlinear_non_ox3q1h)
     p25_not_affdep3 (ne₁₂_of_not_collinear hnc) (ne₁₃_of_not_collinear hnc)
       (ne₂₃_of_not_collinear hnc) hnc
   have hset : ([u0, u1, u2].toFinset : Set V3) = ({u0, u1, u2} : Set V3) := by ext x; simp
-  have heta : eta_y (dist u0 u1) (dist u0 u2) (dist u1 u2) ≤ 1.34 := by
+  have heta : etaAtEdgeLengths (dist u0 u1) (dist u0 u2) (dist u1 u2) ≤ 1.34 := by
     rw [← RADV_ETAY u0 u1 u2 hnc, ← hset]; exact hhl
   have hsqrt8 : (2.68 : ℝ) ≤ Real.sqrt 8 := by
     rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2.68)]; exact Real.sqrt_le_sqrt (by norm_num)
@@ -327,7 +327,7 @@ theorem JSPEVYT_EXPLICIT (u0 u1 u2 : V3) (hnl : pack_nonlinear_non_ox3q1h)
     h1 (hupper u0 u1 (by simp) (by simp)) hcon (hupper u1 u2 (by simp) (by simp))
     h2 (hupper u0 u2 (by simp) (by simp))
   rw [(mi_eta_y_sym (dist u0 u1) (dist u1 u2) (dist u0 u2)).2] at hbank
-  have hnn : 0 ≤ eta_y (dist u0 u1) (dist u0 u2) (dist u1 u2) := Real.sqrt_nonneg _
+  have hnn : 0 ≤ etaAtEdgeLengths (dist u0 u1) (dist u0 u2) (dist u1 u2) := Real.sqrt_nonneg _
   nlinarith
 
 theorem CELL_CLUSTER_ESTIMATE_REDUCE (V : Set V3) (_hp : Packing V) (_hs : saturated V)
@@ -355,45 +355,45 @@ theorem CELL_CLUSTER_ESTIMATE_REDUCE (V : Set V3) (_hp : Packing V) (_hs : satur
     rw [hset]; exact hedge u v huv hlo hhi
 
 theorem cc_card_data (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) :
-    cc_card_v11 (cc_data_v8 V f u0 u1) = Set.ncard (s_leaf V [u0, u1]) :=
+    ccCardV11 (ccDataV8 V f u0 u1) = Set.ncard (sLeaf V [u0, u1]) :=
   rfl
 
 theorem cc_real_data (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) :
-    cc_azim_v11 (cc_data_v8 V f u0 u1) = azim_mcell V f u0 u1 ∧
-      cc_gg_v11 (cc_data_v8 V f u0 u1) = gg_mcell V f u0 u1 ∧
-        cc_gg3a_v11 (cc_data_v8 V f u0 u1) =
+    ccAzimV11 (ccDataV8 V f u0 u1) = azimMcell V f u0 u1 ∧
+      ccGgV11 (ccDataV8 V f u0 u1) = ggMcell V f u0 u1 ∧
+        ccGg3aV11 (ccDataV8 V f u0 u1) =
             (fun i => gammaX V (ccCell V [u0, u1, f i]) lmfun *
               criticalWeight V (ccCell V [u0, u1, f i])) ∧
-          cc_gg3b_v11 (cc_data_v8 V f u0 u1) =
+          ccGg3bV11 (ccDataV8 V f u0 u1) =
             (fun i => gammaX V (ccCell V [u1, u0, f (i + 1)]) lmfun *
               criticalWeight V (ccCell V [u1, u0, f (i + 1)])) :=
   ⟨rfl, rfl, rfl, rfl⟩
 
 theorem cc_bool_data (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) :
-    cc_subcrit_v11 (cc_data_v8 V f u0 u1) =
+    ccSubcritV11 (ccDataV8 V f u0 u1) =
         (fun i => dist (f i) (f (i + 1)) < 2 * hminus) ∧
-      cc_crit_v11 (cc_data_v8 V f u0 u1) =
+      ccCritV11 (ccDataV8 V f u0 u1) =
         (fun i => 2 * hminus ≤ dist (f i) (f (i + 1)) ∧
           dist (f i) (f (i + 1)) ≤ 2 * hplus) ∧
-      cc_supercrit_v11 (cc_data_v8 V f u0 u1) =
+      ccSupercritV11 (ccDataV8 V f u0 u1) =
         (fun i => 2 * hplus < dist (f i) (f (i + 1))) ∧
-      cc_small_v11 (cc_data_v8 V f u0 u1) =
+      ccSmallV11 (ccDataV8 V f u0 u1) =
         (fun i => dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
-      cc_small_eta_v11 (cc_data_v8 V f u0 u1) =
+      ccSmallEtaV11 (ccDataV8 V f u0 u1) =
         (fun i => hl [u0, u1, f i] < 1.34) ∧
-      cc_4cell_v11 (cc_data_v8 V f u0 u1) =
+      cc4cellV11 (ccDataV8 V f u0 u1) =
         (fun i => ∃ ul, barV V 3 ul ∧ {u0, u1} ∈ edgeX V (mcell4 V ul) ∧
           mcell4 V ul ⊆ wedgeGe u0 u1 (f i) (f (i + 1))) :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 theorem cc_bool_model_data (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (u0 u1 : V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V)
-    (hs : saturated V) (hsize : HasSizeP25 (s_leaf V [u0, u1]) n)
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V)
+    (hs : saturated V) (hsize : HasSizeP25 (sLeaf V [u0, u1]) n)
     (h0 : u0 ∈ V) (h1 : u1 ∈ V) (_hnc : ¬ Collinear3 u0 u1 w0)
-    (hcey : criticalEdgeY (dist u0 u1)) (hr : leaf_rank V [u0, u1] w0 n f) :
-    cc_bool_model_v11 (cc_data_v8 V f u0 u1) := by
+    (hcey : criticalEdgeY (dist u0 u1)) (hr : leafRank V [u0, u1] w0 n f) :
+    ccBoolModelV11 (ccDataV8 V f u0 u1) := by
   obtain ⟨hsub, hcrit, hsuper, hsmall, heta, h4c⟩ := cc_bool_data V f u0 u1
-  have hcard : cc_card_v11 (cc_data_v8 V f u0 u1) = n := hsize.2
+  have hcard : ccCardV11 (ccDataV8 V f u0 u1) = n := hsize.2
   have hper : ∀ i, f (i + n) = f i := hr.2.1
   have hstep : ∀ i, f (i + n + 1) = f (i + 1) := fun i => by
     rw [show i + n + 1 = (i + 1) + n by omega, hper]
@@ -439,15 +439,15 @@ theorem cc_bool_model_data (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (u0
 
 theorem cc_prep_model_data (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (u0 u1 : V3)
     (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hnc : ¬ Collinear3 u0 u1 w0) (hr : leaf_rank V [u0, u1] w0 n f) :
-    cc_bool_prep_v11 (cc_data_v8 V f u0 u1) := by
+    (hnc : ¬ Collinear3 u0 u1 w0) (hr : leafRank V [u0, u1] w0 n f) :
+    ccBoolPrepV11 (ccDataV8 V f u0 u1) := by
   intro i hqy hnext
-  rw [cc_qy_v11] at hqy hnext
+  rw [ccQyV11] at hqy hnext
   have hper := LEAF_RANK_PERIODIC V [u0, u1] w0 n f hr
   have hleaf : leaf V [u0, u1, f (i + 1)] :=
     s_leaf_leaf V _ _ (LEAF_RANK_S_LEAF V [u0, u1] w0 n f (i + 1) hr)
   rcases CC_KE_34 V [u0, u1, f (i + 1)] with hk3 | hk4
-  · have hmem' : f (i + 1) ∈ s_leaf V [u1, u0] :=
+  · have hmem' : f (i + 1) ∈ sLeaf V [u1, u0] :=
       S_LEAF_SYM V u0 u1 hp hs ▸ LEAF_RANK_S_LEAF V [u0, u1] w0 n f (i + 1) hr
     rw [S_LEAF_SET, Set.mem_ofPred_eq] at hmem'
     have hk4b : ccKe V [u1, u0, f (i + 1)] = 4 :=
@@ -478,7 +478,7 @@ theorem LEAF_DOMAIN (V : Set V3) (ul : List V3) (hs : saturated V) (hp : Packing
       dist (elV ul 1) (elV ul 2) < 2 * Real.sqrt 2 ∧
       dist (elV ul 0) (elV ul 2) < 2 * Real.sqrt 2 ∧
       dist (elV ul 0) (elV ul 1) < 2 * Real.sqrt 2 ∧
-      eta_y (dist (elV ul 0) (elV ul 1)) (dist (elV ul 0) (elV ul 2))
+      etaAtEdgeLengths (dist (elV ul 0) (elV ul 1)) (dist (elV ul 0) (elV ul 2))
           (dist (elV ul 1) (elV ul 2)) < Real.sqrt 2 := by
   rcases ul with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, t⟩⟩⟩⟩
   · exact absurd hl'.1.1 (by simp)
@@ -509,9 +509,9 @@ theorem LEAF_DOMAIN (V : Set V3) (ul : List V3) (hs : saturated V) (hp : Packing
       by rw [← RADV_ETAY a b c hnc]; exact hrad⟩
   · exact absurd hl'.1.1 (by simp)
 
-theorem CELL_CLUSTER_N_LE_1 (V : Set V3) (u0 u1 : V3) (hnl : pack_nonlinear_non_ox3q1h)
+theorem CELL_CLUSTER_N_LE_1 (V : Set V3) (u0 u1 : V3) (hnl : packNonlinearNonOx3q1h)
     (hp : Packing V) (hs : saturated V) (hlo : hminus ≤ hl [u0, u1])
-    (hhi : hl [u0, u1] ≤ hplus) (hcard : Set.ncard (s_leaf V [u0, u1]) ≤ 1) :
+    (hhi : hl [u0, u1] ≤ hplus) (hcard : Set.ncard (sLeaf V [u0, u1]) ≤ 1) :
     0 ≤ setSum {X | {u0, u1} ∈ edgeX V X ∧ X ∈ mcellSet V} fun X =>
       gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X := by
   have hnn_of_edge : ∀ {X}, {u0, u1} ∈ edgeX V X → ¬ nullSet X := fun ⟨_, _, _, ha, _, _⟩ hnull =>
@@ -587,7 +587,7 @@ theorem NOT_COPLANAR_AFF_3 (s : Set V3) (hnc : ¬ Coplanar s) : affDim s = 3 := 
   exact AffineSubspace.vadd_mem_of_mem_direction (hdir (hspan hqp)) (mem_affineSpan ℝ (by simp))
 
 theorem LEAF_RANK_LEAF (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hr : leaf_rank V [u0, u1] w0 n f) : leaf V [u0, u1, f i] :=
+    (hr : leafRank V [u0, u1] w0 n f) : leaf V [u0, u1, f i] :=
   (LEAF_RANK_S_LEAF V [u0, u1] w0 n f i hr).1
 
 end Kepler.Text
@@ -871,7 +871,7 @@ private theorem p25rpi_barV3_of_ncop (V : Set V3) (hp : Packing V) (u0 u1 w1 w2 
 
 theorem RAD_PI_IMP_WEDGE4 (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (i : ℕ)
     (u0 u1 : V3) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hnc : ¬ Collinear3 u0 u1 w0) (hr : leaf_rank V [u0, u1] w0 n f)
+    (hnc : ¬ Collinear3 u0 u1 w0) (hr : leafRank V [u0, u1] w0 n f)
     (hapi : azim u0 u1 (f i) (f (i + 1)) < Real.pi)
     (hrad : radV {u0, u1, f i, f (i + 1)} < Real.sqrt 2) :
     ∃ ul, mcell4 V ul ⊆ wedgeGe u0 u1 (f i) (f (i + 1)) ∧ barV V 3 ul ∧
@@ -905,7 +905,7 @@ theorem RAD_PI_IMP_WEDGE4 (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (i :
     exact ⟨hu0u1, by rintro x (rfl | rfl) <;> simp⟩
 
 theorem LEAF_RANK_SUC_INJ (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hp : Packing V) (hs : saturated V) (hr : leaf_rank V [u0, u1] w0 n f)
+    (hp : Packing V) (hs : saturated V) (hr : leafRank V [u0, u1] w0 n f)
     (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) : f i ≠ f (i + 1) := by
   let _ := hp; let _ := hs; let _ := hnc
   intro heq
@@ -919,8 +919,8 @@ theorem LEAF_RANK_SUC_INJ (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3
   · have := hr.2.2 _ _ h4 h3 hgt; rw [← h1, ← h2, heq] at this; linarith
 
 theorem DIST_I_SUCI (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n) (hp : Packing V)
-    (hs : saturated V) (hnc : ¬ Collinear3 u0 u1 w0) (hr : leaf_rank V [u0, u1] w0 n f) :
+    (hnl : packNonlinearNonOx3q1h) (hn : 1 < n) (hp : Packing V)
+    (hs : saturated V) (hnc : ¬ Collinear3 u0 u1 w0) (hr : leafRank V [u0, u1] w0 n f) :
     2 ≤ dist (f i) (f (i + 1)) := by
   let _ := hnl
   have hmem : ∀ k : ℕ, f k ∈ V := fun k =>
@@ -1043,9 +1043,9 @@ theorem RAD2_Y_SQRT8 {y1 y2 y3 y5 y6 : ℝ} (h5 : 2 ≤ y5) (h6 : 2 ≤ y6)
     h6')]
 
 theorem WEDGE3_Y4 (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (i : ℕ) (u0 u1 : V3)
-    (y1 y2 y3 y5 y6 : ℝ) (hnl : pack_nonlinear_non_ox3q1h) (hn : 1 < n)
+    (y1 y2 y3 y5 y6 : ℝ) (hnl : packNonlinearNonOx3q1h) (hn : 1 < n)
     (hp : Packing V) (hs : saturated V) (hnc : ¬ Collinear3 u0 u1 w0)
-    (hr : leaf_rank V [u0, u1] w0 n f) (hcey : criticalEdgeY (dist u0 u1))
+    (hr : leafRank V [u0, u1] w0 n f) (hcey : criticalEdgeY (dist u0 u1))
     (hno4 : ¬ ∃ vl, barV V 3 vl ∧ {u0, u1} ∈ edgeX V (mcell4 V vl) ∧
       mcell4 V vl ⊆ wedgeGe u0 u1 (f i) (f (i + 1)))
     (hy1 : y1 = dist u0 u1) (hy2 : y2 = dist u0 (f i))
@@ -1105,9 +1105,9 @@ theorem WEDGE3_Y4 (V : Set V3) (f : ℕ → V3) (w0 : V3) (n : ℕ) (i : ℕ) (u
         fun _ hle2 => by linarith⟩
 
 theorem cc_4_cc_ke4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hp : Packing V) (hs : saturated V) (hr : leaf_rank V [u0, u1] w0 n f)
+    (hp : Packing V) (hs : saturated V) (hr : leafRank V [u0, u1] w0 n f)
     (hnc : ¬ Collinear3 u0 u1 w0) (hper : periodic f n) (hn : 1 < n)
-    (hl' : leaf V [u0, u1, f i]) (h4 : cc_4 V u0 u1 f i) :
+    (hl' : leaf V [u0, u1, f i]) (h4 : cc4 V u0 u1 f i) :
     ccKe V [u0, u1, f i] = 4 := by
   obtain ⟨ul, hbarU, hedge, hwedge⟩ := h4
   obtain ⟨vl, hbarV, hv0, hv1, hswap⟩ := MCELL4_EDGE_FIRST hs hp hbarU hedge
@@ -1143,9 +1143,9 @@ theorem cc_4_cc_ke4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i :
 
 theorem cc_4_cc_cell (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
     (hp : Packing V) (hs : saturated V) (hper : periodic f n)
-    (hl' : leaf V [u0, u1, f i]) (hr : leaf_rank V [u0, u1] w0 n f)
-    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc_4 V u0 u1 f i) :
-    gg_mcell V f u0 u1 i =
+    (hl' : leaf V [u0, u1, f i]) (hr : leafRank V [u0, u1] w0 n f)
+    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc4 V u0 u1 f i) :
+    ggMcell V f u0 u1 i =
       gammaX V (ccCell V [u0, u1, f i]) lmfun * criticalWeight V (ccCell V [u0, u1, f i]) +
         betaBumpV1 V {u0, u1} (ccCell V [u0, u1, f i]) := by
   have hk4 := cc_4_cc_ke4 V u0 u1 w0 n f i hp hs hr hnc hper hn hl' h4
@@ -1162,29 +1162,29 @@ theorem cc_4_cc_cell (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i 
   simp only [elV, e0, e1, hmcc] at hgg; exact hgg
 
 theorem cc_real_dat_def (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) :
-    cc_qx_v11 (cc_data_v8 V f u0 u1) =
-        (fun i => cc_4 V u0 u1 f i ∧ ¬ (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus ∧
+    ccQxV11 (ccDataV8 V f u0 u1) =
+        (fun i => cc4 V u0 u1 f i ∧ ¬ (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus ∧
           dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
           dist (f i) (f (i + 1)) < 2 * hminus)) ∧
-      cc_qy_v11 (cc_data_v8 V f u0 u1) = (fun i => ¬ cc_4 V u0 u1 f i) ∧
-      cc_qu_v11 (cc_data_v8 V f u0 u1) =
-        (fun i => cc_4 V u0 u1 f i ∧ (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
+      ccQyV11 (ccDataV8 V f u0 u1) = (fun i => ¬ cc4 V u0 u1 f i) ∧
+      ccQuV11 (ccDataV8 V f u0 u1) =
+        (fun i => cc4 V u0 u1 f i ∧ (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
           dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus ∧
           dist (f i) (f (i + 1)) < 2 * hminus) ∧
-      cc_hassmall_v11 (cc_data_v8 V f u0 u1) =
+      ccHassmallV11 (ccDataV8 V f u0 u1) =
         (fun i => (dist u0 (f i) < 2 * hminus ∧ dist u1 (f i) < 2 * hminus) ∧
           dist u0 (f (i + 1)) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus) := by
-  have h4 : cc_4cell_v11 (cc_data_v8 V f u0 u1) = fun i => cc_4 V u0 u1 f i := rfl
-  have hsm : cc_small_v11 (cc_data_v8 V f u0 u1) = fun i => dist u0 (f i) < 2 * hminus ∧ dist u1 (f
+  have h4 : cc4cellV11 (ccDataV8 V f u0 u1) = fun i => cc4 V u0 u1 f i := rfl
+  have hsm : ccSmallV11 (ccDataV8 V f u0 u1) = fun i => dist u0 (f i) < 2 * hminus ∧ dist u1 (f
     i) < 2 * hminus := rfl
-  have hsc : cc_subcrit_v11 (cc_data_v8 V f u0 u1) = fun i => dist (f i) (f (i + 1)) < 2 * hminus :=
+  have hsc : ccSubcritV11 (ccDataV8 V f u0 u1) = fun i => dist (f i) (f (i + 1)) < 2 * hminus :=
     rfl
   refine ⟨funext fun i => propext ?_, rfl, funext fun i => propext ?_, rfl⟩ <;>
-    (simp only [cc_qx_v11, cc_qu_v11, cc_hassmall_v11, h4, hsm, hsc]; tauto)
+    (simp only [ccQxV11, ccQuV11, ccHassmallV11, h4, hsm, hsc]; tauto)
 
 theorem real_periodic_data (V : Set V3) (u0 u1 : V3) (f : ℕ → V3) (n : ℕ)
     (hper : periodic f n) :
-    periodic (azim_mcell V f u0 u1) n ∧ periodic (gg_mcell V f u0 u1) n ∧
+    periodic (azimMcell V f u0 u1) n ∧ periodic (ggMcell V f u0 u1) n ∧
       periodic (fun i => gammaX V (ccCell V [u0, u1, f i]) lmfun) n ∧
       periodic (fun i => gammaX V (ccCell V [u1, u0, f (i + 1)]) lmfun) n ∧
       periodic (fun i => gammaX V (ccCell V [u0, u1, f i]) lmfun *
@@ -1195,12 +1195,12 @@ theorem real_periodic_data (V : Set V3) (u0 u1 : V3) (f : ℕ → V3) (n : ℕ)
     hper]
   refine ⟨fun i => ?_, fun i => ?_, fun i => by simp [hper i], fun i => by simp [hadd i],
     fun i => by simp [hper i], fun i => by simp [hadd i]⟩
-  · unfold azim_mcell; congr 1; ext X; simp [hper i, hadd i]
-  · unfold gg_mcell; congr 1; ext X; simp [hper i, hadd i]
+  · unfold azimMcell; congr 1; ext X; simp [hper i, hadd i]
+  · unfold ggMcell; congr 1; ext X; simp [hper i, hadd i]
 
 theorem cc_4_UL (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hp : Packing V) (hs : saturated V) (hr : leaf_rank V [u0, u1] w0 n f)
-    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc_4 V u0 u1 f i) :
+    (hp : Packing V) (hs : saturated V) (hr : leafRank V [u0, u1] w0 n f)
+    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc4 V u0 u1 f i) :
     ccCell V [u0, u1, f i] = mcell4 V [u0, u1, f i, f (i + 1)] := by
   have hl' := LEAF_RANK_LEAF V u0 u1 w0 n f i hr
   have hk4 := cc_4_cc_ke4 V u0 u1 w0 n f i hp hs hr hnc (LEAF_RANK_PERIODIC V _ w0 n f hr) hn hl' h4
@@ -1225,8 +1225,8 @@ private theorem p25m_coplanar_hull_null {t : Set V3} (hcop : Coplanar t) :
     (Measure.addHaar_affineSubspace volume _ (p25_affineSpan_three_ne_top u v w))
 
 theorem CC_4_PROPS (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hp : Packing V) (hs : saturated V) (hr : leaf_rank V [u0, u1] w0 n f)
-    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc_4 V u0 u1 f i) :
+    (hp : Packing V) (hs : saturated V) (hr : leafRank V [u0, u1] w0 n f)
+    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc4 V u0 u1 f i) :
     ccKe V [u0, u1, f i] = 4 ∧ hl [u0, u1, f i, f (i + 1)] < Real.sqrt 2 ∧
       convexHull ℝ ({u0, u1, f i, f (i + 1)} : Set V3) = ccCell V [u0, u1, f i] ∧
       ¬ Coplanar ({u0, u1, f i, f (i + 1)} : Set V3) ∧
@@ -1265,8 +1265,8 @@ theorem CC_4_PROPS (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : 
 
 open Classical in
 theorem p25w3_betaBumpV1_cc4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hp : Packing V) (hs : saturated V) (hr : leaf_rank V [u0, u1] w0 n f)
-    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc_4 V u0 u1 f i) :
+    (hp : Packing V) (hs : saturated V) (hr : leafRank V [u0, u1] w0 n f)
+    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc4 V u0 u1 f i) :
     betaBumpV1 V {u0, u1} (ccCell V [u0, u1, f i]) =
       if criticalEdgeY (dist u0 u1) ∧ criticalEdgeY (dist (f i) (f (i + 1))) ∧
           dist u0 (f i) < 2 * hminus ∧ dist u0 (f (i + 1)) < 2 * hminus ∧
@@ -1380,8 +1380,8 @@ theorem p25w3_betaBumpV1_cc4 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ →
     hS]
 
 theorem CC_4_BETA_BUMP_0 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
-    (hp : Packing V) (hs : saturated V) (hr : leaf_rank V [u0, u1] w0 n f)
-    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc_4 V u0 u1 f i)
+    (hp : Packing V) (hs : saturated V) (hr : leafRank V [u0, u1] w0 n f)
+    (hnc : ¬ Collinear3 u0 u1 w0) (hn : 1 < n) (h4 : cc4 V u0 u1 f i)
     (hnot : ¬ (criticalEdgeY (dist u0 u1) ∧ criticalEdgeY (dist (f i) (f (i + 1))) ∧
       dist u0 (f i) < 2 * hminus ∧ dist u0 (f (i + 1)) < 2 * hminus ∧
       dist u1 (f i) < 2 * hminus ∧ dist u1 (f (i + 1)) < 2 * hminus)) :

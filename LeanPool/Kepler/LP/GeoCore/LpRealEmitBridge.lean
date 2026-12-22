@@ -86,7 +86,7 @@ HOL `tau_fan`(lp_ineqs_defs.hl:31):`abs (tauVEF (V,E,f))`;
 The Lean carrier is in `tauVEF_p2` (localization of TameLp).
 -/
 noncomputable def lptauFan (V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
-  |tauVEF_p2 V E f|
+  |tauVEFP2 V E f|
 
 /-! ## §2 The list-side composition — the X point -/
 
@@ -195,7 +195,7 @@ theorem nonnegX_lpGeoPoint (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
       change 0 ≤ |1 + lpConst1 * (1 - lmfun (‖h x‖ / 2))|
       exact abs_nonneg _
   | .inl (.tau i) =>
-      change 0 ≤ |tauVEF_p2 V E (lpFanFace V E hfan g gdata i)|
+      change 0 ≤ |tauVEFP2 V E (lpFanFace V E hfan g gdata i)|
       exact abs_nonneg _
   | .inl (.ln x) =>
       change 0 ≤ lmfun (‖h x‖ / 2)

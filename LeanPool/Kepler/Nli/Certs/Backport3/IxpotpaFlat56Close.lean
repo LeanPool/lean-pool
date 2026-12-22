@@ -569,9 +569,9 @@ private theorem g3_m1_z0 {y1 a b : ℝ}
   · exact Or.inl heta
   have heta' : ¬ (etaY y1 u v ^ 2 > 1.34 ^ 2) := by rwa [show (1.34 : ℝ) ^ 2 = 4489 / 2500 by
     norm_num]
-  have hmem : (tBox box_m1_z0).mem ![y1, u, 2, 2, 2, v] := by
+  have hmem : (tBox boxM1Z0).mem ![y1, u, 2, 2, 2, v] := by
     refine box_mem_3d ?_ ?_ ?_ ?_ ?_ ?_ <;>
-      (simp only [box_m1_z0, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
+      (simp only [boxM1Z0, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
   rcases zone_disj_m1_z0 ![y1, u, 2, 2, 2, v] hmem hle with hg | he
   · right
     rw [ix_subdih_value] at hg
@@ -595,9 +595,9 @@ private theorem g3_m1_z1 {y1 a b : ℝ}
   · exact Or.inl heta
   have heta' : ¬ (etaY y1 u v ^ 2 > 1.34 ^ 2) := by rwa [show (1.34 : ℝ) ^ 2 = 4489 / 2500 by
     norm_num]
-  have hmem : (tBox box_m1_z1).mem ![y1, u, 2, 2, 2, v] := by
+  have hmem : (tBox boxM1Z1).mem ![y1, u, 2, 2, 2, v] := by
     refine box_mem_3d ?_ ?_ ?_ ?_ ?_ ?_ <;>
-      (simp only [box_m1_z1, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
+      (simp only [boxM1Z1, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
   rcases zone_disj_m1_z1 ![y1, u, 2, 2, 2, v] hmem hle with hg | he
   · right
     rw [ix_subdih_value] at hg
@@ -620,9 +620,9 @@ private theorem g3_m0_z0 {y1 a b : ℝ}
   · exact Or.inl heta
   have heta' : ¬ (etaY y1 u v ^ 2 > 1.34 ^ 2) := by rwa [show (1.34 : ℝ) ^ 2 = 4489 / 2500 by
     norm_num]
-  have hmem : (tBox box_m0_z0).mem ![y1, u, 2, 2, 2, v] := by
+  have hmem : (tBox boxM0Z0).mem ![y1, u, 2, 2, 2, v] := by
     refine box_mem_3d ?_ ?_ ?_ ?_ ?_ ?_ <;>
-      (simp only [box_m0_z0, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
+      (simp only [boxM0Z0, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
   rcases zone_disj_m0_z0 ![y1, u, 2, 2, 2, v] hmem hle with hg | he
   · right
     rw [ix_subdih_value] at hg
@@ -646,9 +646,9 @@ private theorem g3_m0_z1 {y1 a b : ℝ}
   · exact Or.inl heta
   have heta' : ¬ (etaY y1 u v ^ 2 > 1.34 ^ 2) := by rwa [show (1.34 : ℝ) ^ 2 = 4489 / 2500 by
     norm_num]
-  have hmem : (tBox box_m0_z1).mem ![y1, u, 2, 2, 2, v] := by
+  have hmem : (tBox boxM0Z1).mem ![y1, u, 2, 2, 2, v] := by
     refine box_mem_3d ?_ ?_ ?_ ?_ ?_ ?_ <;>
-      (simp only [box_m0_z1, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
+      (simp only [boxM0Z1, vec6, qrToQ_def]; constructor <;> norm_num <;> linarith)
   rcases zone_disj_m0_z1 ![y1, u, 2, 2, 2, v] hmem hle with hg | he
   · right
     rw [ix_subdih_value] at hg
@@ -783,7 +783,7 @@ private theorem bank_proj_slab (y1 y2 y6 : ℝ)
   refine ⟨?_, ?_, h2, ?_, h6, ?_⟩ <;> linarith
 
 /-- **Complete zero-legacy `FlatCore (flat56)` proof of `bank_IXPOTPA`.** -/
-theorem nliRestIXPOTPA : bank_IXPOTPA := by
+theorem nliRestIXPOTPA : bankIXPOTPA := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l _h4h h5l h5h h6l h6h
   have hs126 := bank_proj_slab y1 y2 y6 h1l h1h h2l h2h h6l h6h
   have hs135 := bank_proj_slab y1 y3 y5 h1l h1h h3l h3h h5l h5h
@@ -801,9 +801,9 @@ theorem nliRestIXPOTPA : bank_IXPOTPA := by
   · exact Or.inr (Or.inr (Or.inl hb3))
   by_cases hb4 : 4 * yOfX x1DeltaX y1 y2 y3 y4 y5 y6 > 6.45 * yOfX delta4SquaredX y1 y2 y3 y4 y5 y6
   · exact Or.inr (Or.inr (Or.inr (Or.inl hb4)))
-  by_cases hb5 : eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2
+  by_cases hb5 : etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hb5))))
-  by_cases hb6 : eta_y y1 y3 y5 ^ 2 > 1.34 ^ 2
+  by_cases hb6 : etaAtEdgeLengths y1 y3 y5 ^ 2 > 1.34 ^ 2
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hb6)))))
   refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ?_)))))
   have he5 : ¬ (etaY y1 y2 y6 ^ 2 > 1.34 ^ 2) := hb5

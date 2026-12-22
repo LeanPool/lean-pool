@@ -2076,11 +2076,11 @@ private theorem j4_geom_sound (pin5 : Bool) {b : CBox6} (hb : V2Sound.SBoxOk (mk
       b).a delta))
     (hEA2 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tEulerA2Y (j4ToSJet pin5
       (mkSBox56 b).a eA2))
-    (hD4_0 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4_0Y (j4ToSJet pin5 (mkSBox56
+    (hD4_0 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4At0Y (j4ToSJet pin5 (mkSBox56
       b).a d4_0))
-    (hD4_1 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4_1Y (j4ToSJet pin5 (mkSBox56
+    (hD4_1 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4At1Y (j4ToSJet pin5 (mkSBox56
       b).a d4_1))
-    (hD4_2 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4_2Y (j4ToSJet pin5 (mkSBox56
+    (hD4_2 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4At2Y (j4ToSJet pin5 (mkSBox56
       b).a d4_2)) :
     let box := mkSBox56 b
     let w3 := Bool.casesOn pin5 box.w.w3 box.w.w5
@@ -2094,11 +2094,11 @@ private theorem j4_geom_sound (pin5 : Bool) {b : CBox6} (hb : V2Sound.SBoxOk (mk
       (∀ x, V2Sound.boxMemV2 b x → 0 < AnalyticTetra56Sound.tDeltaY x) ∧
       (∀ x, V2Sound.boxMemV2 b x → fSol x = Real.arctan (Real.sqrt (AnalyticTetra56Sound.tDeltaY x)
         * (AnalyticTetra56Sound.tEulerA2Y x)⁻¹) * 2) ∧
-      (∀ x, V2Sound.boxMemV2 b x → fD0 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_0Y
+      (∀ x, V2Sound.boxMemV2 b x → fD0 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At0Y
         x) * (x 0 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY x) * 2))⁻¹)) ∧
-      (∀ x, V2Sound.boxMemV2 b x → fD1 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_1Y
+      (∀ x, V2Sound.boxMemV2 b x → fD1 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At1Y
         x) * (x 1 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY x) * 2))⁻¹)) ∧
-      (∀ x, V2Sound.boxMemV2 b x → fD2 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4_2Y
+      (∀ x, V2Sound.boxMemV2 b x → fD2 x = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At2Y
         x) * (x 2 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY x) * 2))⁻¹)) := by
   intro box w3 sol
   have haw := fj_w_zero_of_a_false b

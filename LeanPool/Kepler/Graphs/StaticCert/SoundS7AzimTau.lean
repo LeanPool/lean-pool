@@ -105,7 +105,7 @@ Every `CertifiedS7` trivially implies `CertifiedS7Azim`. -/
 def CertifiedS7Azim (maxFace : ℕ) (arch : List (List (List ℕ))) (P : PeelState) : Prop :=
   ∀ (L : fgraph ℕ) (hL : GoodList L),
     AllUniq L → GoodListNodesStatic L hL → StaticIsRestricted (HL L hL) →
-    tameTightS7_fgraph L → (∀ F ∈ L, F.length ≤ maxFace) →
+    tameTightS7Fgraph L → (∀ F ∈ L, F.length ≤ maxFace) →
     AzimTauWitness L →
     ∀ (φ : ℕ → ℕ), Embeds P L hL φ → inIso L {a | a ∈ arch}
 

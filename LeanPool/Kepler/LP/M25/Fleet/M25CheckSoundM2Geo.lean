@@ -384,7 +384,7 @@ theorem mSatRX_ineq104_gen (hlpineq : LpIneqs)
   have h5 := hb.2.2.2.2.2.2.1 hc5; have h6 := hb.2.2.2.2.2.2.2.2.2.1 hc6
   have h3_le : (3 : ℝ) ≤ y4pFan st.ctx.V st.ctx.E (st.ctx.g (dk st.ctx.gdata 4 i)) := by
     rw [y4pFan_eq_dist_prev st.ctx hdL]; exact ge3_of_inPairs' hpv hge3
-  have hst : Kepler.Assembly.lpIneqStatement_077 := hlpineq "9995621667" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement077 := hlpineq "9995621667" (by decide)
   have hineq := hst (y1Fan (st.ctx.g (dk st.ctx.gdata 4 i)))
     (y2Fan (st.ctx.g (dk st.ctx.gdata 4 i))) (y3Fan st.ctx.V st.ctx.E (st.ctx.g (dk st.ctx.gdata 4
       i)))
@@ -423,7 +423,7 @@ theorem mSatRX_ineq73_gen (hlpineq : LpIneqs)
   have h5 := hb.2.2.2.2.2.2.2.1 hc5; have h6 := hb.2.2.2.2.2.2.2.2.2.1 hc6
   have h8_le : sqrt8 ≤ y4pFan st.ctx.V st.ctx.E (st.ctx.g (dk st.ctx.gdata 4 i)) := by
     rw [y4pFan_eq_dist_prev st.ctx hdL]; exact geS8_of_inPairs' hpv hge8
-  have hst : Kepler.Assembly.lpIneqStatement_046 := hlpineq "181212899 3" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement046 := hlpineq "181212899 3" (by decide)
   have hineq := hst (y1Fan (st.ctx.g (dk st.ctx.gdata 4 i)))
     (y2Fan (st.ctx.g (dk st.ctx.gdata 4 i))) (y3Fan st.ctx.V st.ctx.E (st.ctx.g (dk st.ctx.gdata 4
       i)))
@@ -465,7 +465,7 @@ theorem mSatRX_ineq74_gen (hlpineq : LpIneqs)
   have h5 := hb.2.2.2.2.2.2.1 hc5; have h6 := hb.2.2.2.2.2.2.2.2.2.2.1 hc6
   have h8_le : sqrt8 ≤ y4pFan st.ctx.V st.ctx.E (st.ctx.g (dk st.ctx.gdata 4 i)) := by
     rw [y4pFan_eq_dist_prev st.ctx hdL]; exact geS8_of_inPairs' hpv hge8
-  have hst : Kepler.Assembly.lpIneqStatement_047 := hlpineq "181212899 2" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement047 := hlpineq "181212899 2" (by decide)
   have hineq := hst (y1Fan (st.ctx.g (dk st.ctx.gdata 4 i)))
     (y2Fan (st.ctx.g (dk st.ctx.gdata 4 i))) (y3Fan st.ctx.V st.ctx.E (st.ctx.g (dk st.ctx.gdata 4
       i)))
@@ -507,7 +507,7 @@ theorem mSatRX_ineq105_gen (hlpineq : LpIneqs)
   have h5 := hb.2.2.2.2.2.2.1 hc5; have h6 := hb.2.2.2.2.2.2.2.2.2.1 hc6
   have h8_le : sqrt8 ≤ y4pFan st.ctx.V st.ctx.E (st.ctx.g (dr st.ctx.gdata i)) := by
     rw [y4pFan_eq_dist_prev st.ctx hdL]; exact geS8_of_inPairs' hpv hge8
-  have hst : Kepler.Assembly.lpIneqStatement_078 := hlpineq "9414951439" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement078 := hlpineq "9414951439" (by decide)
   have hineq := hst (y1Fan (st.ctx.g (dr st.ctx.gdata i)))
     (y2Fan (st.ctx.g (dr st.ctx.gdata i))) (y3Fan st.ctx.V st.ctx.E (st.ctx.g (dr st.ctx.gdata i)))
     sqrt8 (y5Fan st.ctx.V st.ctx.E (st.ctx.g (dr st.ctx.gdata i))) (y6Fan (st.ctx.g (dr st.ctx.gdata
@@ -666,7 +666,7 @@ private theorem nextEl_prevEl_of_nodup' {s : List (Nat × Nat)} (hnd : s.Nodup)
     rw [heq1, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hlt, Option.getD_some]
     exact List.getElem_idxOf hlt
 
-theorem mSatRX_ineq118_gen (hmain : lp_main_estimate)
+theorem mSatRX_ineq118_gen (hmain : lpMainEstimate)
     {st0 : LpGeoState} {ps : PathState} {st : LpGeoState} (hpv : PathStateValid st0 ps st)
     {i : Nat} (hi : i ∈ dartKIdx st.ctx.gdata 4)
     (hquad : isQuad4Face ps (st.ctx.gdata.faces.getD (st.ctx.gdata.faceOf (dk st.ctx.gdata 4 i)) [])
@@ -687,7 +687,7 @@ theorem mSatRX_ineq118_gen (hmain : lp_main_estimate)
       hx⟩
   have h2h0 : (2 : ℝ) * h0 = 2.52 := by unfold h0; norm_num
   have hstd : ∀ v w : V3,
-      ({v, w} : Set V3) ∈ ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
+      ({v, w} : Set V3) ∈ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
         (st.ctx.g d)) →
       2 ≤ dist v w ∧ dist v w ≤ 2 * h0 := by
     intro v w he'
@@ -707,9 +707,9 @@ theorem mSatRX_ineq118_gen (hmain : lp_main_estimate)
     · exact (hpv.edgeClass_bounds (hmem_L _ (by simp)) |>.1 hce0).2
     · exact (hpv.edgeClass_bounds (hmem_L _ (by simp)) |>.1 hea0).2
   have hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) →
-      w ∈ vPrime_p2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) →
-      {v, w} ∉ ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g
+      v ∈ vPrimeP2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) →
+      w ∈ vPrimeP2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) →
+      {v, w} ∉ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g
         d)) →
       (3 : ℝ) ≤ dist v w := by
     intro v w hne hv hw hneE
@@ -718,7 +718,7 @@ theorem mSatRX_ineq118_gen (hmain : lp_main_estimate)
     obtain ⟨_, ⟨y, hy, rfl⟩, rfl⟩ := hw
     have hedge_in : ∀ p ∈ [(a, b), (b, c), (c, e), (e, a)],
         ({st.ctx.h p.1, st.ctx.h p.2} : Set V3) ∈
-          ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) :=
+          ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) :=
             by
       intro p hp
       refine ⟨st.ctx.h p.1, st.ctx.h p.2, rfl, ?_, ?_⟩
@@ -753,12 +753,12 @@ theorem mSatRX_ineq118_gen (hmain : lp_main_estimate)
     rw [hlp]
     exact ⟨st.ctx.g d, (st.ctx.g_dk_mem_dartsK (k := 4) hi).1, rfl⟩)
   unpack_row
-  change -|tauVEF_p2 st.ctx.V st.ctx.E
+  change -|tauVEFP2 st.ctx.V st.ctx.E
     (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi)| ≤ _
   rw [hlp, abs_of_nonneg (by rw [← hlp]; exact hnn)]
   norm_num; linarith
 
-theorem mSatRX_tauB4h_gen (hmain : lp_main_estimate)
+theorem mSatRX_tauB4h_gen (hmain : lpMainEstimate)
     {st0 : LpGeoState} {ps : PathState} {st : LpGeoState} (hpv : PathStateValid st0 ps st)
     {i : Nat} (hi : i ∈ dartKIdx st.ctx.gdata 4)
     (hp1 : isPent1Face ps (dk st.ctx.gdata 4 i)
@@ -891,7 +891,7 @@ theorem mSatRX_tauB4h_gen (hmain : lp_main_estimate)
       · exact hc_prev
       · exact hc_d
   have hstd : ∀ v w : V3,
-      ({v, w} : Set V3) ∈ ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
+      ({v, w} : Set V3) ∈ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
         (st.ctx.g d_ex)) →
       ({v, w} : Set V3) ≠ ({(st.ctx.g d_ex).1, (st.ctx.g d_ex).2} : Set V3) →
       2 ≤ dist v w ∧ dist v w ≤ 2 * h0 := by
@@ -912,11 +912,11 @@ theorem mSatRX_tauB4h_gen (hmain : lp_main_estimate)
     rw [hdist, h2h0]
     exact (hpv.edgeClass_bounds (hmem_L x hx') |>.1 (h3std x hx' hx_ne)).2
   have hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d_ex))
+      v ∈ vPrimeP2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d_ex))
         →
-      w ∈ vPrime_p2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d_ex))
+      w ∈ vPrimeP2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d_ex))
         →
-      {v, w} ∉ ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g
+      {v, w} ∉ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g
         d_ex)) →
       Real.sqrt 8 ≤ dist v w := by
     intro v w hne hv hw hneE
@@ -926,7 +926,7 @@ theorem mSatRX_tauB4h_gen (hmain : lp_main_estimate)
     obtain ⟨_, ⟨y, hy, rfl⟩, rfl⟩ := hw
     have hedge_in : ∀ p ∈ [(a, b), (b, c), (c, e), (e, a)],
         ({st.ctx.h p.1, st.ctx.h p.2} : Set V3) ∈
-          ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) :=
+          ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) :=
             by
       intro p hp
       refine ⟨st.ctx.h p.1, st.ctx.h p.2, rfl, ?_, ?_⟩
@@ -961,12 +961,12 @@ theorem mSatRX_tauB4h_gen (hmain : lp_main_estimate)
     rw [hlp]
     exact ⟨st.ctx.g d, (st.ctx.g_dk_mem_dartsK (k := 4) hi).1, rfl⟩)
   unpack_row
-  change -|tauVEF_p2 st.ctx.V st.ctx.E
+  change -|tauVEFP2 st.ctx.V st.ctx.E
     (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi)| ≤ _
   rw [hlp, abs_of_nonneg (by rw [← hlp]; exact hnn)]
   norm_num; linarith
 
-theorem mSatRX_tau5h_gen (hmain : lp_main_estimate)
+theorem mSatRX_tau5h_gen (hmain : lpMainEstimate)
     {st0 : LpGeoState} {ps : PathState} {st : LpGeoState} (hpv : PathStateValid st0 ps st)
     {i : Nat} (hi : i ∈ dartKIdx st.ctx.gdata 5)
     (hp0 : isPent0Face ps (st.ctx.gdata.faces.getD (st.ctx.gdata.faceOf (dk st.ctx.gdata 5 i)) []) =
@@ -988,7 +988,7 @@ theorem mSatRX_tau5h_gen (hmain : lp_main_estimate)
       hx⟩
   have h2h0 : (2 : ℝ) * h0 = 2.52 := by unfold h0; norm_num
   have hstd : ∀ v w : V3,
-      ({v, w} : Set V3) ∈ ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
+      ({v, w} : Set V3) ∈ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
         (st.ctx.g d)) →
       2 ≤ dist v w ∧ dist v w ≤ 2 * h0 := by
     intro v w he'
@@ -1009,9 +1009,9 @@ theorem mSatRX_tau5h_gen (hmain : lp_main_estimate)
     · exact (hpv.edgeClass_bounds (hmem_L _ (by simp)) |>.1 heg0).2
     · exact (hpv.edgeClass_bounds (hmem_L _ (by simp)) |>.1 hga0).2
   have hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) →
-      w ∈ vPrime_p2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) →
-      {v, w} ∉ ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g
+      v ∈ vPrimeP2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) →
+      w ∈ vPrimeP2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) →
+      {v, w} ∉ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g
         d)) →
       Real.sqrt 8 ≤ dist v w := by
     intro v w hne hv hw hneE
@@ -1020,7 +1020,7 @@ theorem mSatRX_tau5h_gen (hmain : lp_main_estimate)
     obtain ⟨_, ⟨y, hy, rfl⟩, rfl⟩ := hw
     have hedge_in : ∀ p ∈ [(a, b), (b, c), (c, e), (e, g), (g, a)],
         ({st.ctx.h p.1, st.ctx.h p.2} : Set V3) ∈
-          ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) :=
+          ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d)) :=
             by
       intro p hp
       refine ⟨st.ctx.h p.1, st.ctx.h p.2, rfl, ?_, ?_⟩
@@ -1068,7 +1068,7 @@ theorem mSatRX_tau5h_gen (hmain : lp_main_estimate)
     rw [hlp]
     exact ⟨st.ctx.g d, (st.ctx.g_dk_mem_dartsK (k := 5) hi).1, rfl⟩)
   unpack_row
-  change -|tauVEF_p2 st.ctx.V st.ctx.E
+  change -|tauVEFP2 st.ctx.V st.ctx.E
     (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi)| ≤ _
   rw [hlp, abs_of_nonneg (by rw [← hlp]; exact hnn)]
   norm_num; linarith
@@ -1130,7 +1130,7 @@ theorem mSatRX_perimZ_gen
       z1 ∈ (hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face d →
       z2 ∈ (hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face d →
       z1.1 ≠ z2.1 →
-      ({z1.1, z2.1} : Set V3) ∉ ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E
+      ({z1.1, z2.1} : Set V3) ∉ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E
         st.ctx.hfan).face d) →
       (3 : ℝ) ≤ dist z1.1 z2.1 := by
     intro z1 z2 hz1 hz2 hne hneE
@@ -1139,7 +1139,7 @@ theorem mSatRX_perimZ_gen
     obtain ⟨y, hy, rfl⟩ := hz2
     have hedge_in : ∀ p ∈ [(a, b), (b, c), (c, e), (e, a)],
         ({st.ctx.h p.1, st.ctx.h p.2} : Set V3) ∈
-          ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face d) := by
+          ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face d) := by
       intro p hp
       refine ⟨st.ctx.h p.1, st.ctx.h p.2, rfl, ?_, ?_⟩
       · have := st.ctx.g_mem_dart1 (hmem_L p hp); rwa [st.ctx.hgdec] at this
@@ -1178,9 +1178,9 @@ theorem mSatRX_perimZ_gen
     rw [hFace]; simp
   -- Distinctness of `d.2, w'` and `d.1, u` and non-edge in `ePrime_p2`:
   have h4dist : d.1 ≠ u ∧ d.2 ≠ w' ∧
-      ({d.1, u} : Set V3) ∉ ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
+      ({d.1, u} : Set V3) ∉ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
         d) ∧
-      ({d.2, w'} : Set V3) ∉ ePrime_p2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E
+      ({d.2, w'} : Set V3) ∉ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E
         st.ctx.hfan).face d) := by
     have hinj := fst_injOn_face_gen st.ctx.hfan st.ctx.hlpfan.2.1 hd1
     have h4card : ({d, (d.2, u), (u, w'), (w', d.1)} : Set (V3 × V3)).ncard = 4 := by

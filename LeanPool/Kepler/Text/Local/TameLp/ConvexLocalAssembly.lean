@@ -271,13 +271,13 @@ private theorem yk10_closure_wedge_subset_wedgeGe (u0 u1 u2 u3 : V3)
 private theorem yk10_one_lt_ee_ePrime {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hfs : FullySurrounded V E)
     {b : V3 × V3} (hb : b ∈ dart1OfFan V E) {f : Set (V3 × V3)}
-    (hf : f = yk2_faceOrbit 0 V E hfan b) {e : V3 × V3} (he : e ∈ f) :
-    1 < (ee e.1 (ePrime_p2 E f)).ncard := by
+    (hf : f = yk2FaceOrbit 0 V E hfan b) {e : V3 × V3} (he : e ∈ f) :
+    1 < (ee e.1 (ePrimeP2 E f)).ncard := by
   have hd1 : e ∈ dart1OfFan V E := yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ he)
   let fm := @Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b') (hypermapOfFan 0 V E
     hfan)
   have hco : (⇑fm) = fFanPairExt 0 V E := funext fun z => yk2_apply_faceMap hfan z
-  have hsymm_mem' : fm.symm e ∈ yk2_faceOrbit 0 V E hfan b := yk2_faceOrbit_symm_closure hfan (hf ▸
+  have hsymm_mem' : fm.symm e ∈ yk2FaceOrbit 0 V E hfan b := yk2_faceOrbit_symm_closure hfan (hf ▸
     he)
   have hinv : fm.symm e = Function.invFun (fFanPairExt 0 V E) e := by
     have h0 : fm (Function.invFun (⇑fm) e) = e := Function.invFun_eq ⟨fm.symm e, fm.apply_symm_apply
@@ -286,30 +286,30 @@ private theorem yk10_one_lt_ee_ePrime {V : Set V3} {E : Set (Set V3)}
   rw [hinv, yk_invFunFFanPairExt_apply hfan e, ite_eq_left hd1] at hsymm_mem'
   have hsig_dart : (sigmaFan 0 V E e.1 e.2, e.1) ∈ dart1OfFan V E :=
     yk2_faceOrbit_subset_dart1 hfan b hb hsymm_mem'
-  have hN'e : e.2 ∈ ee e.1 (ePrime_p2 E f) := (yk6_in_ePrime f e.1 e.2).mpr ⟨hd1, Or.inl he⟩
-  have hN'σ : sigmaFan 0 V E e.1 e.2 ∈ ee e.1 (ePrime_p2 E f) :=
+  have hN'e : e.2 ∈ ee e.1 (ePrimeP2 E f) := (yk6_in_ePrime f e.1 e.2).mpr ⟨hd1, Or.inl he⟩
+  have hN'σ : sigmaFan 0 V E e.1 e.2 ∈ ee e.1 (ePrimeP2 E f) :=
     (yk6_in_ePrime f e.1 _).mpr ⟨Set.pair_comm e.1 _ ▸ hsig_dart, Or.inr (hf ▸ hsymm_mem')⟩
   have hsigne : sigmaFan 0 V E e.1 e.2 ≠ e.2 := by
     by_cases hsoe1 : setOfEdge e.1 V E = {e.2}
     · exact absurd (yk6_fs_ncard_gt1 hfan hfs hd1) (by rw [hsoe1]; simp)
     · exact (SIGMA_FAN hsoe1 hfan (FAN_in_setOfEdge 0 V E e.1 e.2 hfan hd1).2.2.1).2.1
-  have hfinN' : (ee e.1 (ePrime_p2 E f)).Finite :=
+  have hfinN' : (ee e.1 (ePrimeP2 E f)).Finite :=
     (remark_finite_fan1 e.1 V E hfan.2.2.1.1).subset fun z hz =>
       ⟨yk6_ePrime_subset f hz, FAN_EDGE_EL_V hfan (yk6_ePrime_subset f hz)⟩
-  have hpair2 : ({e.2, sigmaFan 0 V E e.1 e.2} : Set V3) ⊆ ee e.1 (ePrime_p2 E f) := by
+  have hpair2 : ({e.2, sigmaFan 0 V E e.1 e.2} : Set V3) ⊆ ee e.1 (ePrimeP2 E f) := by
     rintro _ (rfl | rfl); exacts [hN'e, hN'σ]
   have := Set.ncard_le_ncard hpair2 hfinN'
   rw [Set.ncard_pair hsigne.symm] at this; omega
 
 private theorem yk10_vPrime_subset_wedgeInFanGe (V : Set V3) (hlpfan : LpFan V (ESTD V))
     {b : V3 × V3} (hb : b ∈ dart1OfFan V (ESTD V)) {f : Set (V3 × V3)}
-    (hf : f = yk2_faceOrbit 0 V (ESTD V) hlpfan.1 b) {x : V3 × V3} (hx : x ∈ f) :
-    vPrime_p2 V f ⊆ wedgeInFanGe x (ePrime_p2 (ESTD V) f) := by
+    (hf : f = yk2FaceOrbit 0 V (ESTD V) hlpfan.1 b) {x : V3 × V3} (hx : x ∈ f) :
+    vPrimeP2 V f ⊆ wedgeInFanGe x (ePrimeP2 (ESTD V) f) := by
   have hfan : FAN 0 V (ESTD V) := hlpfan.1
   have hfs : FullySurrounded V (ESTD V) := hlpfan.2.1
   have hconf := p6g_fullySurrounded_conforming V (ESTD V) hfan hfs
   have hx1 : x ∈ dart1OfFan V (ESTD V) := yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ hx)
-  have hbr : 1 < (ee x.1 (ePrime_p2 (ESTD V) f)).ncard := yk10_one_lt_ee_ePrime hfan hfs hb hf hx
+  have hbr : 1 < (ee x.1 (ePrimeP2 (ESTD V) f)).ncard := yk10_one_lt_ee_ePrime hfan hfs hb hf hx
   have hncard1 : 1 < (setOfEdge x.1 V (ESTD V)).ncard := yk6_fs_ncard_gt1 hfan hfs hx1
   have hfullE : 1 < (ee x.1 (ESTD V)).ncard := by rwa [wk_ee_eq_setOfEdge hfan x.1]
   have hπ : azim 0 x.1 x.2 (sigmaFan 0 V (ESTD V) x.1 x.2) < Real.pi := by
@@ -324,14 +324,14 @@ private theorem yk10_vPrime_subset_wedgeInFanGe (V : Set V3) (hlpfan : LpFan V (
     by_cases hsoe1 : setOfEdge x.1 V (ESTD V) = {x.2}
     · exact absurd hncard1 (by rw [hsoe1]; simp)
     · exact (SIGMA_FAN hsoe1 hfan (FAN_in_setOfEdge 0 V (ESTD V) x.1 x.2 hfan hx1).2.2.1).2.1
-  have hσeq : azim 0 x.1 x.2 (sigmaFan 0 Set.univ (ePrime_p2 (ESTD V) f) x.1 x.2) =
+  have hσeq : azim 0 x.1 x.2 (sigmaFan 0 Set.univ (ePrimeP2 (ESTD V) f) x.1 x.2) =
       azim 0 x.1 x.2 (sigmaFan 0 V (ESTD V) x.1 x.2) := by
     have h := yk6_azimInFan_ePrime_eq hfan hfs b hb f hf hx
     unfold azimInFan at h
     simpa [hbr, hfullE, wk_sigmaFan_congr hfan] using h
   intro z hz
   unfold wedgeInFanGe; rw [ite_eq_left_iff.mpr fun h => absurd hbr h]
-  rw [show wedgeGe 0 x.1 x.2 (sigmaFan 0 Set.univ (ePrime_p2 (ESTD V) f) x.1 x.2) =
+  rw [show wedgeGe 0 x.1 x.2 (sigmaFan 0 Set.univ (ePrimeP2 (ESTD V) f) x.1 x.2) =
     wedgeGe 0 x.1 x.2 (sigmaFan 0 V (ESTD V) x.1 x.2) by unfold wedgeGe; rw [hσeq]]
   obtain ⟨w, hwf⟩ := hz.2
   have hzw : (z, w) ∈ dart1OfFan V (ESTD V) := yk2_faceOrbit_subset_dart1 hfan b hb (hf ▸ hwf)
@@ -394,16 +394,16 @@ private theorem yk10TwoLe {V : Set V3} {E : Set (Set V3)} {b : V3 × V3} {f : Se
     (hfan : FAN 0 V E) (hb : b ∈ dart1OfFan V E)
     (hf : f = orbitMap (@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
       (hypermapOfFan 0 V E hfan)) b)
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
     (hFF : orbitMap (@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
-      (hypermapOfFan 0 (vPrime_p2 V f) (ePrime_p2 E f) hfan')) b = f)
+      (hypermapOfFan 0 (vPrimeP2 V f) (ePrimeP2 E f) hfan')) b = f)
     (hD : @Dih2k (V3 × V3) (fun a b' => instDecidableEqProd a b')
-      (hypermapOfFan 0 (vPrime_p2 V f) (ePrime_p2 E f) hfan') f.ncard) :
-    ∀ v ∈ vPrime_p2 V f, 2 ≤ (ee v (ePrime_p2 E f)).ncard := by
+      (hypermapOfFan 0 (vPrimeP2 V f) (ePrimeP2 E f) hfan') f.ncard) :
+    ∀ v ∈ vPrimeP2 V f, 2 ≤ (ee v (ePrimeP2 E f)).ncard := by
   intro v hv
-  let D' : Set (V3 × V3) := ↑(yk10sdarts (vPrime_p2 V f) (ePrime_p2 E f) hfan')
-  let nn := yk10snn (vPrime_p2 V f) (ePrime_p2 E f) hfan'
-  have hD' : D' = dart1OfFan (vPrime_p2 V f) (ePrime_p2 E f) := yk10sdarts_coe hfan'
+  let D' : Set (V3 × V3) := ↑(yk10sdarts (vPrimeP2 V f) (ePrimeP2 E f) hfan')
+  let nn := yk10snn (vPrimeP2 V f) (ePrimeP2 E f) hfan'
+  have hD' : D' = dart1OfFan (vPrimeP2 V f) (ePrimeP2 E f) := yk10sdarts_coe hfan'
   have hfdart1 : ∀ d ∈ f, d ∈ dart1OfFan V E := fun d hd => by
     rw [← yk10sdarts_coe hfan]
     have hd' : d ∈ orbitMap (@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')
@@ -411,7 +411,7 @@ private theorem yk10TwoLe {V : Set V3} {E : Set (Set V3)} {b : V3 × V3} {f : Se
     exact @Hypermap.face_subset_darts (V3 × V3) (fun a b' => instDecidableEqProd a b')
       (hypermapOfFan 0 V E hfan) (x := b) ((Set.Finite.mem_toFinset _).mpr hb) d hd'
   have hbF : b ∈ f := hFF ▸ mem_orbitMap_self _ _
-  have hb' : b ∈ yk10sdarts (vPrime_p2 V f) (ePrime_p2 E f) hfan' :=
+  have hb' : b ∈ yk10sdarts (vPrimeP2 V f) (ePrimeP2 E f) hfan' :=
     Finset.mem_coe.mp (show b ∈ D' by rw [hD']; exact ⟨b.1, b.2, rfl, hb, hbF⟩)
   have hbelt : D' = f ∪ nn '' f := by have h2 := hD.2.1 b hb'; rw [hFF] at h2; exact h2.symm
   have hFFsub : f ⊆ D' := hbelt ▸ Set.subset_union_left
@@ -420,11 +420,11 @@ private theorem yk10TwoLe {V : Set V3} {E : Set (Set V3)} {b : V3 × V3} {f : Se
     have hun := Set.ncard_union_add_ncard_inter f (nn '' f) hfinF (hfinF.image nn)
     have hcardU : (f ∪ nn '' f).ncard = (yk10sdarts _ _ hfan').card := by
       rw [← hbelt, Set.ncard_coe_finset]
-    have hcardD : (yk10sdarts (vPrime_p2 V f) (ePrime_p2 E f) hfan').card = 2 * f.ncard := hD.1
+    have hcardD : (yk10sdarts (vPrimeP2 V f) (ePrimeP2 E f) hfan').card = 2 * f.ncard := hD.1
     rw [hcardU, hcardD, Set.InjOn.ncard_image (fun _ _ _ _ hc => nn.injective hc)] at hun
     exact (Set.ncard_eq_zero (hfinF.subset Set.inter_subset_left)).mp (by omega)
-  have hcardSv : {d : V3 × V3 | d ∈ D' ∧ d.1 = v}.ncard = (ee v (ePrime_p2 E f)).ncard := by
-    have hSvimg : {d : V3 × V3 | d ∈ D' ∧ d.1 = v} = (fun w : V3 => (v, w)) '' ee v (ePrime_p2 E f)
+  have hcardSv : {d : V3 × V3 | d ∈ D' ∧ d.1 = v}.ncard = (ee v (ePrimeP2 E f)).ncard := by
+    have hSvimg : {d : V3 × V3 | d ∈ D' ∧ d.1 = v} = (fun w : V3 => (v, w)) '' ee v (ePrimeP2 E f)
       := by
       ext ⟨dv, dw⟩; simp only [Set.mem_ofPred_eq, Set.mem_image, Prod.mk.injEq]
       constructor
@@ -460,37 +460,37 @@ private theorem yk10TwoLe {V : Set V3} {E : Set (Set V3)} {b : V3 × V3} {f : Se
   have := (Set.ncard_pos hTvfin).mpr hTvne; omega
 
 private theorem yk10SigmaBnd {V : Set V3} {E : Set (Set V3)} {f : Set (V3 × V3)}
-    (hfan' : FAN 0 (vPrime_p2 V f) (ePrime_p2 E f))
+    (hfan' : FAN 0 (vPrimeP2 V f) (ePrimeP2 E f))
     (hD : @Dih2k (V3 × V3) (fun a b' => instDecidableEqProd a b')
-      (hypermapOfFan 0 (vPrime_p2 V f) (ePrime_p2 E f) hfan') f.ncard) :
-    ∀ v ∈ vPrime_p2 V f, (ee v (ePrime_p2 E f)).ncard ≤ 2 := by
+      (hypermapOfFan 0 (vPrimeP2 V f) (ePrimeP2 E f) hfan') f.ncard) :
+    ∀ v ∈ vPrimeP2 V f, (ee v (ePrimeP2 E f)).ncard ≤ 2 := by
   intro v _
-  have hEEsoe : ee v (ePrime_p2 E f) = Fan.setOfEdge v (vPrime_p2 V f) (ePrime_p2 E f) :=
+  have hEEsoe : ee v (ePrimeP2 E f) = Fan.setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f) :=
     Set.ext fun w => properties_of_setOfEdge_fan 0 _ _ v w hfan'
   have hnnSq : ∀ d : V3 × V3, yk10snn _ _ hfan' (yk10snn _ _ hfan' d) = d := fun d => by
     have h := hD.2.2.2.2.2; rw [pow_succ, pow_one] at h
     exact congrArg (fun p : Equiv.Perm (V3 × V3) => p d) h
-  by_cases hEu : ee v (ePrime_p2 E f) = ∅
+  by_cases hEu : ee v (ePrimeP2 E f) = ∅
   · rw [hEu, Set.ncard_empty]; exact zero_le
   · obtain ⟨u0, hu0⟩ := Set.nonempty_iff_ne_empty.mpr hEu
-    have hu0soe : u0 ∈ Fan.setOfEdge v (vPrime_p2 V f) (ePrime_p2 E f) := hEEsoe ▸ hu0
-    by_cases hcA : ee v (ePrime_p2 E f) ⊆ {u0}
+    have hu0soe : u0 ∈ Fan.setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f) := hEEsoe ▸ hu0
+    by_cases hcA : ee v (ePrimeP2 E f) ⊆ {u0}
     · exact (Set.ncard_le_ncard hcA (Set.finite_singleton u0)).trans (by simp)
-    · have hneU : Fan.setOfEdge v (vPrime_p2 V f) (ePrime_p2 E f) ≠ {u0} := fun he =>
+    · have hneU : Fan.setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f) ≠ {u0} := fun he =>
         hcA fun q hq => by have hqS : q ∈ Fan.setOfEdge v _ _ := hEEsoe ▸ hq; simpa [he] using hqS
       obtain ⟨hsm, hsne, hsmin⟩ := Fan.SIGMA_FAN hneU hfan' hu0soe
-      set s : V3 := Fan.sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) v u0
-      have hstep1 : yk10snn (vPrime_p2 V f) (ePrime_p2 E f) hfan' (v, u0) = (v, s) := by
+      set s : V3 := Fan.sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) v u0
+      have hstep1 : yk10snn (vPrimeP2 V f) (ePrimeP2 E f) hfan' (v, u0) = (v, s) := by
         rw [yk10snn_apply hfan' hu0]; rfl
       have key := hnnSq (v, u0)
       rw [hstep1, yk10snn_apply hfan' hsm.1] at key
-      have hz : Fan.sigmaFan 0 (vPrime_p2 V f) (ePrime_p2 E f) v s = u0 := congrArg Prod.snd key
-      have hneS : Fan.setOfEdge v (vPrime_p2 V f) (ePrime_p2 E f) ≠ {s} := fun he =>
+      have hz : Fan.sigmaFan 0 (vPrimeP2 V f) (ePrimeP2 E f) v s = u0 := congrArg Prod.snd key
+      have hneS : Fan.setOfEdge v (vPrimeP2 V f) (ePrimeP2 E f) ≠ {s} := fun he =>
         hsne (show u0 = s by simpa [he] using hu0soe).symm
       obtain ⟨-, -, hsmin2⟩ := Fan.SIGMA_FAN hneS hfan'
         ((properties_of_setOfEdge_fan 0 _ _ v s hfan').mp hsm.1)
       rw [hz] at hsmin2
-      have hsub2 : ee v (ePrime_p2 E f) ⊆ {u0, s} := fun q hq => by
+      have hsub2 : ee v (ePrimeP2 E f) ⊆ {u0, s} := fun q hq => by
         by_cases hqu : q = u0; · exact hqu ▸ Set.mem_insert u0 {s}
         by_cases hqs : q = s; · exact hqs ▸ Set.mem_insert_of_mem u0 rfl
         exact (yk10_azim3 hfan' hu0 hsm.1 hq (hsmin q (hEEsoe ▸ hq) hqu)
@@ -499,8 +499,8 @@ private theorem yk10SigmaBnd {V : Set V3} {E : Set (Set V3)} {f : Set (V3 × V3)
 
 private theorem yk10_convexLocalFan (V : Set V3) (hlpfan : LpFan V (ESTD V))
     {b : V3 × V3} (hb : b ∈ dart1OfFan V (ESTD V)) {f : Set (V3 × V3)}
-    (hf : f = yk2_faceOrbit 0 V (ESTD V) hlpfan.1 b) (hk : 2 < f.ncard) :
-    ConvexLocalFan (vPrime_p2 V f) (ePrime_p2 (ESTD V) f) f := by
+    (hf : f = yk2FaceOrbit 0 V (ESTD V) hlpfan.1 b) (hk : 2 < f.ncard) :
+    ConvexLocalFan (vPrimeP2 V f) (ePrimeP2 (ESTD V) f) f := by
   have hfan := hlpfan.1; have hfs := hlpfan.2.1
   have hconf := p6g_fullySurrounded_conforming V (ESTD V) hfan hfs
   have hV := yk10_packingFinite hlpfan.2.2.2.2 hlpfan.2.2.2.1
@@ -518,9 +518,9 @@ private theorem yk10_convexLocalFan (V : Set V3) (hlpfan : LpFan V (ESTD V))
 
 private theorem yk10_diag (V : Set V3) (hlpfan : LpFan V (ESTD V))
     {b : V3 × V3} (hb : b ∈ dart1OfFan V (ESTD V)) {f : Set (V3 × V3)}
-    (hf : f = yk2_faceOrbit 0 V (ESTD V) hlpfan.1 b)
-    {a c : V3} (ha : a ∈ vPrime_p2 V f) (hc : c ∈ vPrime_p2 V f) (hac : a ≠ c)
-    (hne' : {a, c} ∉ ePrime_p2 (ESTD V) f) :
+    (hf : f = yk2FaceOrbit 0 V (ESTD V) hlpfan.1 b)
+    {a c : V3} (ha : a ∈ vPrimeP2 V f) (hc : c ∈ vPrimeP2 V f) (hac : a ≠ c)
+    (hne' : {a, c} ∉ ePrimeP2 (ESTD V) f) :
     2 * h0 ≤ dist a c := by
   by_cases hE : {a, c} ∈ ESTD V
   · exfalso
@@ -554,15 +554,15 @@ private theorem yk10_face_ctx (V : Set V3) (hlpfan : LpFan V (ESTD V)) {k : ℕ}
     {d : V3 × V3} (hd1 : d ∈ dart1OfFan V (ESTD V))
     (hcard : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d).ncard = k) :
     let f := (hypermapOfFanTl V (ESTD V) hlpfan.1).face d
-    ConvexLocalFan (vPrime_p2 V f) (ePrime_p2 (ESTD V) f) f ∧
-    Packing (vPrime_p2 V f) ∧
-    vPrime_p2 V f ⊆ ballAnnulus ∧
-    (vPrime_p2 V f).ncard = k ∧
-    (∀ v w : V3, {v, w} ∈ ePrime_p2 (ESTD V) f → 2 ≤ dist v w ∧ dist v w ≤ 2 * h0) ∧
-    tauVEF_p2 V (ESTD V) f = tauFun (vPrime_p2 V f) (ePrime_p2 (ESTD V) f) f := by
+    ConvexLocalFan (vPrimeP2 V f) (ePrimeP2 (ESTD V) f) f ∧
+    Packing (vPrimeP2 V f) ∧
+    vPrimeP2 V f ⊆ ballAnnulus ∧
+    (vPrimeP2 V f).ncard = k ∧
+    (∀ v w : V3, {v, w} ∈ ePrimeP2 (ESTD V) f → 2 ≤ dist v w ∧ dist v w ≤ 2 * h0) ∧
+    tauVEFP2 V (ESTD V) f = tauFun (vPrimeP2 V f) (ePrimeP2 (ESTD V) f) f := by
   have hfan := hlpfan.1; have hconf := p6g_fullySurrounded_conforming V (ESTD V) hfan hlpfan.2.1
   have hV := yk10_packingFinite hlpfan.2.2.2.2 hlpfan.2.2.2.1
-  have hfo : (hypermapOfFanTl V (ESTD V) hfan).face d = yk2_faceOrbit 0 V (ESTD V) hfan d := rfl
+  have hfo : (hypermapOfFanTl V (ESTD V) hfan).face d = yk2FaceOrbit 0 V (ESTD V) hfan d := rfl
   exact ⟨yk10_convexLocalFan V hlpfan hd1 hfo (hcard ▸ hk2),
     yk6_packing_vPrime _ hlpfan.2.2.2.2, yk6_vPrime_sub_ballAnnulus _ hlpfan.2.2.2.1,
     (yk8_ncard_vPrime_eq hfan hconf hV d hd1 _ hfo).trans hcard,
@@ -570,10 +570,10 @@ private theorem yk10_face_ctx (V : Set V3) (hlpfan : LpFan V (ESTD V)) {k : ℕ}
     yk6_tauVEF_eq_tauFun_ePrime hlpfan d hd1 _ hfo⟩
 
 private theorem yk10_tauK_aux (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hineq : JEJTVGB_std_concl) {k : ℕ} (hk4 : 4 ≤ k) (hk6 : k ≤ 6)
+    (hineq : JEJTVGBStdConcl) {k : ℕ} (hk4 : 4 ≤ k) (hk6 : k ≤ 6)
     {d : V3 × V3} (hd1 : d ∈ dart1OfFan V (ESTD V))
     (hcard : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d).ncard = k) :
-    dTame k ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+    dTame k ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
   obtain ⟨hcl, hpk, hba, hnc, hstd, htau⟩ := yk10_face_ctx V hlpfan (by omega) hd1 hcard
   have hkey := hineq _ _ _ hcl hpk hba (hnc ▸ hk4) (hnc ▸ hk6)
     (fun v w hvw hv hw hne => yk10_diag V hlpfan hd1 rfl hv hw hvw hne) hstd
@@ -581,33 +581,33 @@ private theorem yk10_tauK_aux (V : Set V3) (hlpfan : LpFan V (ESTD V))
 
 /-- HOL `ineq_tau4_tauVEF_std` (`lp_main_estimate-compiled.hl:796-817`). -/
 theorem ineq_tau4_tauVEF_std (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hineq : JEJTVGB_std_concl) (d : V3 × V3)
+    (hineq : JEJTVGBStdConcl) (d : V3 × V3)
     (hd : d ∈ dartsK 4 (hypermapOfFanTl V (ESTD V) hlpfan.1)) :
-    0.206 ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+    0.206 ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
   rw [← wk_dtame4]
   exact yk10_tauK_aux V hlpfan hineq le_rfl (by omega) (dartsTl_mem hd.1) hd.2
 
 /-- HOL `ineq_tau5_tauVEF_std` (`lp_main_estimate-compiled.hl:889-915`). -/
 theorem ineq_tau5_tauVEF_std (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hineq : JEJTVGB_std_concl) (d : V3 × V3)
+    (hineq : JEJTVGBStdConcl) (d : V3 × V3)
     (hd : d ∈ dartsK 5 (hypermapOfFanTl V (ESTD V) hlpfan.1)) :
-    0.4819 ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+    0.4819 ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
   rw [← wk_dtame5]
   exact yk10_tauK_aux V hlpfan hineq (by omega) (by omega) (dartsTl_mem hd.1) hd.2
 
 /-- HOL `ineq_tau6_tauVEF_std` (`lp_main_estimate-compiled.hl:988-1015`). -/
 theorem ineq_tau6_tauVEF_std (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hineq : JEJTVGB_std_concl) (d : V3 × V3)
+    (hineq : JEJTVGBStdConcl) (d : V3 × V3)
     (hd : d ∈ dartsK 6 (hypermapOfFanTl V (ESTD V) hlpfan.1)) :
-    0.712 ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+    0.712 ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
   rw [← wk_dtame6]
   exact yk10_tauK_aux V hlpfan hineq (by omega) le_rfl (dartsTl_mem hd.1) hd.2
 
 /-- HOL `MQMSMAB` `adm_1` (`MQMSMAB-compiled.hl`). -/
 theorem MQMSMAB_adm1 (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hmain : lp_main_estimate)
+    (hmain : lpMainEstimate)
     (h9a : Tame9a (hypermapOfFanTl V (ESTD V) hlpfan.1)) :
-    Adm1 (hypermapOfFanTl V (ESTD V) hlpfan.1) (fun f => tauVEF_p2 V (ESTD V) f) := by
+    Adm1 (hypermapOfFanTl V (ESTD V) hlpfan.1) (fun f => tauVEFP2 V (ESTD V) f) := by
   intro d hd
   obtain ⟨h3, h6⟩ := h9a d hd
   have hc : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d).ncard = 3 ∨
@@ -622,28 +622,28 @@ theorem MQMSMAB_adm1 (V : Set V3) (hlpfan : LpFan V (ESTD V))
 
 /-- HOL `ineq_tau4_diag3_tauVEF` (`lp_main_estimate-compiled.hl:1234`). -/
 theorem ineq_tau4_diag3_tauVEF (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hineq : JEJTVGB_quad_diag_concl) (d : V3 × V3)
+    (hineq : JEJTVGBQuadDiagConcl) (d : V3 × V3)
     (hd : d ∈ dartsK 4 (hypermapOfFanTl V (ESTD V) hlpfan.1))
     (hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
-      w ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
-      {v, w} ∉ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      v ∈ vPrimeP2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      w ∈ vPrimeP2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      {v, w} ∉ ePrimeP2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
       (3 : ℝ) ≤ dist v w) :
-    (0.467 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+    (0.467 : ℝ) ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
   obtain ⟨hcl, hpk, hba, hnc, hstd, htau⟩ := yk10_face_ctx V hlpfan (by omega) (dartsTl_mem hd.1)
     hd.2
   rw [htau]; exact hineq _ _ _ hcl hpk hba hnc hnonedge hstd
 
 /-- HOL `ineq_tau5_diags_tauVEF` (`lp_main_estimate-compiled.hl:1329`). -/
 theorem ineq_tau5_diags_tauVEF (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hineq : JEJTVGB_pent_diag_concl) (d : V3 × V3)
+    (hineq : JEJTVGBPentDiagConcl) (d : V3 × V3)
     (hd : d ∈ dartsK 5 (hypermapOfFanTl V (ESTD V) hlpfan.1))
     (hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
-      w ∈ vPrime_p2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
-      {v, w} ∉ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      v ∈ vPrimeP2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      w ∈ vPrimeP2 V ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
+      {v, w} ∉ ePrimeP2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) →
       Real.sqrt 8 ≤ dist v w) :
-    (0.616 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+    (0.616 : ℝ) ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
   obtain ⟨hcl, hpk, hba, hnc, hstd, htau⟩ := yk10_face_ctx V hlpfan (by omega) (dartsTl_mem hd.1)
     hd.2
   rw [htau]; exact hineq _ _ _ hcl hpk hba hnc hnonedge hstd

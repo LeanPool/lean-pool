@@ -405,10 +405,10 @@ private theorem setSum_image_injOn_aux {α β : Type*} {s : Set α}
 
 theorem perimFaceEqImageRhoNode1 (V : Set V3) (E : Set (Set V3))
     (f : Set (V3 × V3))
-    (hloc : LocalFan (vPrime_p2 V f) (ePrime_p2 E f) f)
-    (hhedge : ∀ v ∈ vPrime_p2 V f, ∃ w, {v, w} ∈ ePrime_p2 E f) :
-    f = (fun v : V3 => (v, rhoNode1 f v)) '' vPrime_p2 V f := by
-  obtain ⟨hmapsto, hinj, -⟩ := WRGCVDR_BIJ (localFan_p2.of_LocalFan_noIso hloc hhedge)
+    (hloc : LocalFan (vPrimeP2 V f) (ePrimeP2 E f) f)
+    (hhedge : ∀ v ∈ vPrimeP2 V f, ∃ w, {v, w} ∈ ePrimeP2 E f) :
+    f = (fun v : V3 => (v, rhoNode1 f v)) '' vPrimeP2 V f := by
+  obtain ⟨hmapsto, hinj, -⟩ := WRGCVDR_BIJ (localFanP2.of_LocalFan_noIso hloc hhedge)
   ext ⟨v, w⟩; constructor
   · intro hw
     have hmem : (v, rhoNode1 f v) ∈ f :=
@@ -421,12 +421,12 @@ theorem perimFaceEqImageRhoNode1 (V : Set V3) (E : Set (Set V3))
 
 theorem perimSumFaceArc (V : Set V3) (E : Set (Set V3))
     (f : Set (V3 × V3))
-    (hloc : LocalFan (vPrime_p2 V f) (ePrime_p2 E f) f)
-    (hhedge : ∀ v ∈ vPrime_p2 V f, ∃ w, {v, w} ∈ ePrime_p2 E f)
+    (hloc : LocalFan (vPrimeP2 V f) (ePrimeP2 E f) f)
+    (hhedge : ∀ v ∈ vPrimeP2 V f, ∃ w, {v, w} ∈ ePrimeP2 E f)
     (hfin : f.Finite) :
     setSum f (fun d => arcV 0 d.1 d.2)
-      = setSum (vPrime_p2 V f) (fun v => arcV 0 v (rhoNode1 f v)) := by
-  have hfinV : (vPrime_p2 V f).Finite :=
+      = setSum (vPrimeP2 V f) (fun v => arcV 0 v (rhoNode1 f v)) := by
+  have hfinV : (vPrimeP2 V f).Finite :=
     (hfin.image Prod.fst).subset fun v hv => by obtain ⟨w, hw⟩ := hv.2; exact ⟨(v, w), hw, rfl⟩
   conv_lhs => rw [perimFaceEqImageRhoNode1 V E f hloc hhedge]
   exact setSum_image_injOn_aux hfinV (fun _ _ _ _ h => congrArg Prod.fst h) _
@@ -512,8 +512,8 @@ private theorem p6g_node_sum_azim {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 
 private theorem p6g_node_sum_azim_lmfun {V : Set V3} {E : Set (Set V3)} (hfan : FAN 0 V E)
     {d : V3 × V3} (hd : d ∈ dart1OfFan V E) :
     setSum ((hypermapOfFanTl V E hfan).node d)
-        (fun y => azimDart V E y * lmfun (hDart_p2 y))
-      = 2 * Real.pi * lmfun (hDart_p2 d) := by
+        (fun y => azimDart V E y * lmfun (hDartP2 y))
+      = 2 * Real.pi * lmfun (hDartP2 d) := by
   have hfin : ((hypermapOfFanTl V E hfan).node d).Finite :=
     orbitMap_finite (hypermapOfFanTl V E hfan).nodeMap_permutes d
   rw [← p6g_node_sum_azim hfan hd]
@@ -526,7 +526,7 @@ private theorem p6g_node_sum_azim_lmfun {V : Set V3} {E : Set (Set V3)} (hfan : 
 private theorem p6g_hrxefdm (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
     (hns : ∀ v ∈ V, (setOfEdge v V E).Nonempty) :
     setSum (hypermapOfFanTl V E hfan).faceSet
-        (fun o => setSum o (fun x => azimDart V E x * lmfun (hDart_p2 x)))
+        (fun o => setSum o (fun x => azimDart V E x * lmfun (hDartP2 x)))
       = 2 * Real.pi * scriptL V := by
   classical
   set H := hypermapOfFanTl V E hfan
@@ -554,13 +554,13 @@ private theorem p6g_hrxefdm (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
     rw [nodeTl_eq_image hfan (hdd w hw)] at hmem
     obtain ⟨_, _, hprod⟩ := hmem
     exact (hddfst v hv).symm.trans ((congrArg Prod.fst hprod).symm.trans (hddfst w hw))
-  calc setSum H.faceSet (fun o => setSum o (fun x => azimDart V E x * lmfun (hDart_p2 x)))
-      = setSum (↑H.darts : Set (V3 × V3)) (fun x => azimDart V E x * lmfun (hDart_p2 x)) :=
+  calc setSum H.faceSet (fun o => setSum o (fun x => azimDart V E x * lmfun (hDartP2 x)))
+      = setSum (↑H.darts : Set (V3 × V3)) (fun x => azimDart V E x * lmfun (hDartP2 x)) :=
         p6g_orbit_partition H.darts H.faceMap H.faceMap_permutes _
-    _ = setSum H.nodeSet (fun o => setSum o (fun x => azimDart V E x * lmfun (hDart_p2 x))) :=
+    _ = setSum H.nodeSet (fun o => setSum o (fun x => azimDart V E x * lmfun (hDartP2 x))) :=
         (p6g_orbit_partition H.darts H.nodeMap H.nodeMap_permutes _).symm
     _ = setSum V (fun v => setSum (H.node (dd v))
-          (fun x => azimDart V E x * lmfun (hDart_p2 x))) := by
+          (fun x => azimDart V E x * lmfun (hDartP2 x))) := by
         rw [himg, setSum_image_injOn_aux hVfin hinj]
     _ = 2 * Real.pi * scriptL V := by
         rw [scriptL, setSum]
@@ -600,9 +600,9 @@ theorem p6g_fullySurrounded_conforming (V : Set V3) (E : Set (Set V3))
 private theorem p6g_face_tauVEF (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E)
     (hsurr : FullySurrounded V E) (hconf : conformingFan 0 V E hfan)
     {f : Set (V3 × V3)} (hf : f ∈ (hypermapOfFanTl V E hfan).faceSet) :
-    tauVEF_p2 V E f =
+    tauVEFP2 V E f =
       (1 + sol0 / Real.pi) * sol 0 (dartsetLeadsIntoFan 0 V E f)
-        - sol0 / Real.pi * setSum f (fun x => azimDart V E x * lmfun (hDart_p2 x)) := by
+        - sol0 / Real.pi * setSum f (fun x => azimDart V E x * lmfun (hDartP2 x)) := by
   set H := hypermapOfFanTl V E hfan
   obtain ⟨d, hd, hfd⟩ := hf
   have hfin : f.Finite := hfd ▸ H.face_finite d
@@ -626,14 +626,14 @@ private theorem p6g_face_tauVEF (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V 
       Finset.sum_congr rfl fun x hx => (hA x (hfin.mem_toFinset.mp hx)).symm] at h6
     exact h6
   have hsplit : setSum f
-        (fun x => azimDart V E x * (1 + sol0 / Real.pi * (1 - lmfun (hDart_p2 x)))) =
+        (fun x => azimDart V E x * (1 + sol0 / Real.pi * (1 - lmfun (hDartP2 x)))) =
       (∑ x ∈ hfin.toFinset, azimDart V E x) + sol0 / Real.pi *
         ((∑ x ∈ hfin.toFinset, azimDart V E x) -
-          ∑ x ∈ hfin.toFinset, azimDart V E x * lmfun (hDart_p2 x)) := by
+          ∑ x ∈ hfin.toFinset, azimDart V E x * lmfun (hDartP2 x)) := by
     simp only [setSum, hfin, dite_true]
     rw [Finset.sum_congr rfl (fun x _ => show
-        azimDart V E x * (1 + sol0 / Real.pi * (1 - lmfun (hDart_p2 x))) =
-          azimDart V E x + sol0 / Real.pi * (azimDart V E x - azimDart V E x * lmfun (hDart_p2 x))
+        azimDart V E x * (1 + sol0 / Real.pi * (1 - lmfun (hDartP2 x))) =
+          azimDart V E x + sol0 / Real.pi * (azimDart V E x - azimDart V E x * lmfun (hDartP2 x))
         by ring),
       Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_sub_distrib]
   change setSum f _ + (Real.pi + sol0) * (2 - (f.ncard : ℝ)) = _
@@ -645,7 +645,7 @@ private theorem p6g_face_tauVEF (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V 
 theorem sum_tauVEF_upper_bound (V : Set V3) (E : Set (Set V3))
     (hfan : FAN 0 V E) (hsurr : FullySurrounded V E)
     (hscript : 12 ≤ scriptL V) :
-    setSum (hypermapOfFanTl V E hfan).faceSet (fun f => tauVEF_p2 V E f)
+    setSum (hypermapOfFanTl V E hfan).faceSet (fun f => tauVEFP2 V E f)
       ≤ 4 * Real.pi - 20 * sol0 := by
   set H := hypermapOfFanTl V E hfan
   have hconf := p6g_fullySurrounded_conforming V E hfan hsurr
@@ -653,10 +653,10 @@ theorem sum_tauVEF_upper_bound (V : Set V3) (E : Set (Set V3))
   have hns : ∀ v ∈ V, (setOfEdge v V E).Nonempty := fun v hv => by
     have h3 := SURROUNDED_IMP_CARD_SET_OF_EDGE_GE_3_TL hfan hv (fun d hd _ => hsurr d hd)
     exact (Set.ncard_pos (remark_finite_fan1 v V E hfan.2.2.1.1)).mp (by omega)
-  have key : setSum H.faceSet (fun f => tauVEF_p2 V E f) =
+  have key : setSum H.faceSet (fun f => tauVEFP2 V E f) =
       (1 + sol0 / Real.pi) * setSum H.faceSet (fun f => sol 0 (dartsetLeadsIntoFan 0 V E f))
         - sol0 / Real.pi * setSum H.faceSet
-            (fun f => setSum f (fun x => azimDart V E x * lmfun (hDart_p2 x))) := by
+            (fun f => setSum f (fun x => azimDart V E x * lmfun (hDartP2 x))) := by
     simp only [setSum, hfinFS, dite_true, Finset.mul_sum, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun f hf =>
       p6g_face_tauVEF V E hfan hsurr hconf (hfinFS.mem_toFinset.mp hf)
@@ -794,7 +794,7 @@ private theorem wk_card_face_ge2 (hfan : FAN 0 V E) {x : V3 × V3}
 theorem wk_f_surr_tauFun_eq_tauVEF (hfan : FAN 0 V E)
     (hfs : FullySurrounded V E) (hsub : V ⊆ ballAnnulus) {f : Set (V3 × V3)}
     (hf : f ∈ (hypermapOfFanTl V E hfan).faceSet) :
-    tauFun V E f = tauVEF_p2 V E f := by
+    tauFun V E f = tauVEFP2 V E f := by
   have _ := hfs
   obtain ⟨x, hx, hxeq⟩ := Hypermap.face_representation (hypermapOfFanTl V E hfan) hf
   have hn2 : 2 ≤ f.ncard := hxeq ▸ wk_card_face_ge2 hfan hx
@@ -804,7 +804,7 @@ theorem wk_f_surr_tauFun_eq_tauVEF (hfan : FAN 0 V E)
       dartsTl_coe ▸ (hypermapOfFanTl V E hfan).face_subset_darts hx (hxeq ▸ he)
     have hnb := wk_norm_bounds hsub (FAN_in_setOfEdge 0 V E e.1 e.2 hfan he2).1
     rw [wk_rho_eq hnb.2, wk_azimInFan_eq_azimDart hfan he2, mul_comm]
-  unfold tauFun tauVEF_p2 hDart_p2
+  unfold tauFun tauVEFP2 hDartP2
   rw [wk_setSum_congr hE, Nat.cast_sub hn2]; ring
 
 theorem wk_face_mem_faceSet {x : V3 × V3}
@@ -944,9 +944,9 @@ private theorem wk_tau3_eq_tauFun (hfan : FAN 0 V E) (hfs : FullySurrounded V E)
 end W2Kit
 
 theorem ineq_tau3_tauVEF_std (V : Set V3) (hlpfan : LpFan V (ESTD V))
-    (hineq : JEJTVGB_std3_concl) (d : V3 × V3)
+    (hineq : JEJTVGBStd3Concl) (d : V3 × V3)
     (hd : d ∈ dartsK 3 (hypermapOfFanTl V (ESTD V) hlpfan.1)) :
-    0 ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
+    0 ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d) := by
   obtain ⟨hdarts, hcard3⟩ := hd
   obtain ⟨v, w⟩ := d
   have hfan := hlpfan.1

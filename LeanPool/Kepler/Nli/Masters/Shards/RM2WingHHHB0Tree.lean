@@ -18,20 +18,20 @@ public import LeanPool.Kepler.Nli.Masters.Shards.RM2WingHHHB0S00
 
 public section
 
-namespace Kepler.Nli.Masters.Shards.RM2_Wing_H_HH_B0_Tree
+namespace Kepler.Nli.Masters.Shards.RM2WingHHHB0Tree
 
 open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.Engines.FlatJet56
-open Kepler.Nli.Masters.Shards.RM2_Cfg
+open Kepler.Nli.Masters.Shards.RM2Cfg
 
 
 /-- Batches of two-variable interval leaves in certificate order for upstream entry `batches`. -/
-@[expose] noncomputable def batches : List (List LeafD2) := [Kepler.Nli.Masters.Shards.RM2_Wing_H_HH_B0_S00.leaves]
+@[expose] noncomputable def batches : List (List LeafD2) := [Kepler.Nli.Masters.Shards.RM2WingHHHB0S00.leaves]
 /-- Interval leaf domains in the order indexed by the certificate tree for upstream entry
 `boxArr`. -/
 noncomputable def boxArr : Array CBox6 := (batches.flatten.map fun lf => CBox6.mk lf.lo lf.hi).toArray
 /-- First stored subtree of the H–HH branch-zero residual certificate. -/
-noncomputable def subT_0 : CompactTree :=
+noncomputable def subT0 : CompactTree :=
   (.node 2 ⟨(52897 : Int), 24999⟩
           (.node 4 ⟨(52897 : Int), 24999⟩
             (.node 1 ⟨(102897 : Int), 49999⟩ (.node 5 ⟨(52897 : Int), 24999⟩ (.node 0 ⟨(12927 : Int), 4999⟩ (.node 2 ⟨(102897 : Int), 49999⟩ (.node 3 ⟨(12927 : Int), 4999⟩ (.cert 0) (.node 4 ⟨(102897 : Int), 49999⟩ (.node 5 ⟨(102897 : Int), 49999⟩ (.cert 1) (.cert 2)) (.cert 3))) (.node 3 ⟨(12927 : Int), 4999⟩ (.cert 4) (.node 4 ⟨(102897 : Int), 49999⟩ (.cert 5) (.cert 6)))) (.node 2 ⟨(102897 : Int), 49999⟩ (.node 3 ⟨(12927 : Int), 4999⟩ (.node 4 ⟨(102897 : Int), 49999⟩ (.node 5 ⟨(102897 : Int), 49999⟩ (.cert 7) (.cert 8)) (.cert 9)) (.node 4 ⟨(102897 : Int), 49999⟩ (.node 0 ⟨(26181 : Int), 9999⟩ (.node 5 ⟨(102897 : Int), 49999⟩ (.cert 10) (.cert 14)) (.node 5 ⟨(102897 : Int), 49999⟩ (.node 3 ⟨(26181 : Int), 9999⟩ (.cert 11) (.node 1 ⟨(202897 : Int), 99999⟩ (.cert 12) (.cert 13))) (.cert 15))) (.node 5 ⟨(102897 : Int), 49999⟩ (.node 0 ⟨(26181 : Int), 9999⟩ (.cert 16) (.cert 17)) (.cert 18)))) (.node 3 ⟨(12927 : Int), 4999⟩ (.node 4 ⟨(102897 : Int), 49999⟩ (.cert 19) (.cert 23)) (.node 4 ⟨(102897 : Int), 49999⟩ (.node 5 ⟨(102897 : Int), 49999⟩ (.node 0 ⟨(26181 : Int), 9999⟩ (.cert 20) (.cert 21)) (.cert 22)) (.cert 24))))) (.node 5 ⟨(27897 : Int), 12499⟩ (.node 0 ⟨(12927 : Int), 4999⟩ (.node 2 ⟨(102897 : Int), 49999⟩ (.node 3 ⟨(12927 : Int), 4999⟩ (.cert 35) (.cert 36)) (.cert 40)) (.node 2 ⟨(102897 : Int), 49999⟩ (.node 4 ⟨(102897 : Int), 49999⟩ (.node 3 ⟨(12927 : Int), 4999⟩ (.cert 37) (.cert 38)) (.cert 39)) (.node 3 ⟨(12927 : Int), 4999⟩ (.cert 41) (.cert 42)))) (.node 5 ⟨(58691 : Int), 24999⟩ (.node 0 ⟨(12927 : Int), 4999⟩ (.cert 162) (.node 2 ⟨(102897 : Int), 49999⟩ (.cert 163) (.cert 164))) (.node 2 ⟨(102897 : Int), 49999⟩ (.cert 167) (.cert 168))))) (.node 5 ⟨(52897 : Int), 24999⟩ (.node 0 ⟨(12927 : Int), 4999⟩ (.node 2 ⟨(102897 : Int), 49999⟩ (.node 3 ⟨(12927 : Int), 4999⟩ (.cert 25) (.cert 26)) (.cert 27)) (.node 2 ⟨(102897 : Int), 49999⟩ (.node 3 ⟨(12927 : Int), 4999⟩ (.cert 28) (.node 4 ⟨(102897 : Int), 49999⟩ (.node 5 ⟨(102897 : Int), 49999⟩ (.cert 29) (.cert 30)) (.cert 31))) (.node 4 ⟨(102897 : Int), 49999⟩ (.node 3 ⟨(12927 : Int), 4999⟩ (.cert 32) (.cert 33)) (.cert 34)))) (.node 5 ⟨(27897 : Int), 12499⟩ (.node 0 ⟨(12927 : Int), 4999⟩ (.node 2 ⟨(102897 : Int), 49999⟩ (.cert 43) (.cert 46)) (.node 2 ⟨(102897 : Int), 49999⟩ (.node 3 ⟨(12927 : Int), 4999⟩ (.cert 44) (.cert 45)) (.cert 47))) (.node 5 ⟨(58691 : Int), 24999⟩ (.node 2 ⟨(102897 : Int), 49999⟩ (.cert 165) (.cert 166)) (.cert 169)))))
@@ -51,18 +51,18 @@ noncomputable def subT_1 : CompactTree :=
 /-- Assembled residual certificate for the H–HH branch-zero box. -/
 @[expose] noncomputable def tree : CompactTree :=
   (.node 1 ⟨(52897 : Int), 24999⟩
-  subT_0
+  subT0
   subT_1)
-private theorem hsub_0 : checkPlainTree boxArr ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩ subT_0 = true := by decide +kernel
+private theorem hsub_0 : checkPlainTree boxArr ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩ subT0 = true := by decide +kernel
 private theorem hsub_1 : checkPlainTree boxArr ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩ subT_1 = true := by decide +kernel
 theorem htree : checkPlainTree ((batches.flatten.map fun lf => CBox6.mk lf.lo lf.hi).toArray)
-    root_H_HH_B0 tree = true :=
+    rootHHHB0 tree = true :=
 
   (checkPlainTree_node_eq ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩ ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
   hsub_0
   hsub_1)
-theorem hbatches : ∀ b ∈ batches, checkD2WingBatchAA1 cfg_H_HH_B0 root_H_HH_B0 b = true :=
-  (fj56ForallMem_cons Kepler.Nli.Masters.Shards.RM2_Wing_H_HH_B0_S00.ok fj56ForallMem_nil)
-theorem hrootB : checkD2WingRootB cfg_H_HH_B0 root_H_HH_B0 = true := by decide +kernel
+theorem hbatches : ∀ b ∈ batches, checkD2WingBatchAA1 cfgHHHB0 rootHHHB0 b = true :=
+  (fj56ForallMem_cons Kepler.Nli.Masters.Shards.RM2WingHHHB0S00.ok fj56ForallMem_nil)
+theorem hrootB : checkD2WingRootB cfgHHHB0 rootHHHB0 = true := by decide +kernel
 
-end Kepler.Nli.Masters.Shards.RM2_Wing_H_HH_B0_Tree
+end Kepler.Nli.Masters.Shards.RM2WingHHHB0Tree

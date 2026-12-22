@@ -184,7 +184,7 @@ theorem dihY_gt_corner {y1 y2 y3 y4 y5 y6 : ℝ}
   exact this
 
 /-- **`nliRestRQWUDDU`, closed.**  `bank_RQWUDDU` holds. -/
-theorem rqwudduClosed : bank_RQWUDDU := by
+theorem rqwudduClosed : bankRQWUDDU := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hm : (1.23175 : ℝ) ≤ hminus := Kepler.NliBanks7.hminus_ge_123175
   have hy1l : (2.4635 : ℝ) ≤ y1 := by linarith
@@ -193,26 +193,26 @@ theorem rqwudduClosed : bank_RQWUDDU := by
   by_cases hA : (2.726 : ℝ) ≤ y6
   · refine Or.inr (Or.inl ?_)
     have h := etaY_sq_gt_two_of_cell (y1 := y1) (ya := y2) (yb := y6) hy1l hy1h h2l h2h hA h6h
-    unfold eta_y
+    unfold etaAtEdgeLengths
     linarith
   · push Not at hA
     by_cases hB : (2.726 : ℝ) ≤ y2
     · refine Or.inr (Or.inl ?_)
       have h := etaY_sq_gt_two_of_cell (y1 := y1) (ya := y6) (yb := y2) hy1l hy1h h6l h6h hB h2h
-      unfold eta_y
+      unfold etaAtEdgeLengths
       rw [etaY_comm y1 y2 y6]
       linarith
     · push Not at hB
       by_cases hC : (2.726 : ℝ) ≤ y5
       · refine Or.inr (Or.inr ?_)
         have h := etaY_sq_gt_two_of_cell (y1 := y1) (ya := y3) (yb := y5) hy1l hy1h h3l h3h hC h5h
-        unfold eta_y
+        unfold etaAtEdgeLengths
         linarith
       · push Not at hC
         by_cases hD : (2.726 : ℝ) ≤ y3
         · refine Or.inr (Or.inr ?_)
           have h := etaY_sq_gt_two_of_cell (y1 := y1) (ya := y5) (yb := y3) hy1l hy1h h5l h5h hD h3h
-          unfold eta_y
+          unfold etaAtEdgeLengths
           rw [etaY_comm y1 y3 y5]
           linarith
         · push Not at hD

@@ -705,8 +705,8 @@ theorem staticIsRestricted_reverse {L : fgraph ℕ} (hL : GoodList L) (hUniq : A
     rw [HL_rev_face_eq hL hUniq, (Set.injOn_of_injective H1.edgeMap.injective).ncard_image]
     exact hRest.2.2.2.2.2.2.2.2 _ (H1.edgeMap_permutes.apply_mem (hdarts ▸ hd))
 
-theorem tameTightS7_fgraph_reverse {L : fgraph ℕ} (ht : tameTightS7_fgraph L) :
-    tameTightS7_fgraph (L.map List.reverse) := by
+theorem tameTightS7_fgraph_reverse {L : fgraph ℕ} (ht : tameTightS7Fgraph L) :
+    tameTightS7Fgraph (L.map List.reverse) := by
   have hverts_mem : ∀ v, v ∈ vertsF (L.map List.reverse) ↔ v ∈ vertsF L := fun v => by
     simp only [vertsF, List.mem_eraseDups, List.mem_flatten, List.mem_map]
     constructor
@@ -814,9 +814,9 @@ theorem tameTightS7_fgraph_reverse {L : fgraph ℕ} (ht : tameTightS7_fgraph L) 
         congr 1; ext f; simp [Function.comp]
       rw [hmap]; exact hSum
 
-theorem iso_fgraph_reverse_left {L a : fgraph ℕ} (h : iso_fgraph (L.map List.reverse) a) :
-    iso_fgraph L a := by
-  have hrev : iso_fgraph L (L.map List.reverse) := by
+theorem iso_fgraph_reverse_left {L a : fgraph ℕ} (h : isoFgraph (L.map List.reverse) a) :
+    isoFgraph L a := by
+  have hrev : isoFgraph L (L.map List.reverse) := by
     refine ⟨id, Or.inr ⟨⟨?_, ?_⟩, Set.injOn_id _⟩⟩
     · intro F hF
       exact ⟨F.reverse.reverse, ⟨F.reverse, List.mem_map_of_mem hF, rfl⟩, by
@@ -990,11 +990,11 @@ theorem natNodupMaskLt_sound {n mask : ℕ} {xs : List ℕ}
           by_contra hge
           have hble : Nat.ble n x = true := Nat.ble_eq.mpr (by omega)
           exact hlt hble
-        have hpow_eq : pow2_16 x = 2 ^ x := by
+        have hpow_eq : vertexMaskBit x = 2 ^ x := by
           match x with
           | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 => norm_num
-            [pow2_16]
-          | k + 16 => simp [pow2_16]
+            [vertexMaskBit]
+          | k + 16 => simp [vertexMaskBit]
         have hx0 : (mask / 2 ^ x) % 2 = 0 := by
           have hne1 : (mask / 2 ^ x) % 2 ≠ 1 := fun h1 => hbit (by
             rw [hpow_eq]; exact Nat.beq_eq.mpr h1)
@@ -1842,7 +1842,7 @@ theorem iso_fgraph_of_checkArchLeaf {arch : ArchTree} {archDepth : ℕ} {P : Pee
     (hcheck : checkArchLeaf arch archDepth P archIdx perm fmF mir = true)
     {L : fgraph ℕ} {hL : GoodList L} (hUniq : AllUniq L) (hRest : StaticIsRestricted (HL L hL))
     {φ : ℕ → ℕ} (hemb : Embeds P L hL φ) :
-    ∃ a, arch.getAt archDepth archIdx = some a ∧ iso_fgraph L a := by
+    ∃ a, arch.getAt archDepth archIdx = some a ∧ isoFgraph L a := by
   unfold checkArchLeaf at hcheck
   cases hholes : P.holes with
   | cons _ _ => rw [hholes] at hcheck; exact Bool.noConfusion hcheck
@@ -1860,7 +1860,7 @@ theorem iso_fgraph_of_checkArchLeaf {arch : ArchTree} {archDepth : ℕ} {P : Pee
       obtain ⟨hfm_len, hfm_nd, hfm_lt, hfm_surj⟩ := isPermOfRange_sound hfm_b
       obtain ⟨_, hCF⟩ := checkFacesMap_sound hCF_b
       -- Step 1: `iso_fgraph P.finals a` via `natGet perm`!
-      have hiso_Pa : iso_fgraph P.finals a := by
+      have hiso_Pa : isoFgraph P.finals a := by
         have hinj : Set.InjOn (natGet perm) (⋃ F ∈ {F | F ∈ P.finals}, {v | v ∈ F}) := by
           intro v₁ hv₁ v₂ hv₂ heq
           simp only [Set.mem_iUnion, Set.mem_ofPred_eq] at hv₁ hv₂
@@ -1898,12 +1898,12 @@ theorem iso_fgraph_of_checkArchLeaf {arch : ArchTree} {archDepth : ℕ} {P : Pee
             subst this
             exact ⟨P.finals[i]'(by omega), List.getElem_mem _, by simpa using hc⟩
       -- Step 2: `iso_fgraph L P.finals` (symmetry of `embeds_holes_nil_iso`)!
-      have hiso_PL : iso_fgraph P.finals L := embeds_holes_nil_iso hUniq hRest hemb hholes
-      have hiso_LP : iso_fgraph L P.finals := by
+      have hiso_PL : isoFgraph P.finals L := embeds_holes_nil_iso hUniq hRest hemb hholes
+      have hiso_LP : isoFgraph L P.finals := by
         obtain ⟨ψ, hψ⟩ := hiso_PL
         -- Since `ψ` is injective on `V(P.finals)` and maps `V(P.finals)` onto `V(L)`, its inverse
         -- gives `iso_fgraph L P.finals`!
-        have hsymm_pr : ∀ {A B : Fgraph ℕ} {g : ℕ → ℕ}, is_pr_Iso g A B → ∃ g', is_pr_Iso g' B A :=
+        have hsymm_pr : ∀ {A B : Fgraph ℕ} {g : ℕ → ℕ}, isProperIso g A B → ∃ g', isProperIso g' B A :=
           by
           intro A B g ⟨⟨hAB, hBA⟩, hinj⟩
           let VA := ⋃ F ∈ A, {v | v ∈ F}
@@ -1937,7 +1937,7 @@ theorem iso_fgraph_of_checkArchLeaf {arch : ArchTree} {archDepth : ℕ} {P : Pee
         · obtain ⟨ψ', hψ'⟩ := hsymm_pr hpr
           exact ⟨ψ', Or.inl hψ'⟩
         · obtain ⟨ψ', hψ'⟩ := hsymm_pr hrev
-          have hH : is_pr_Hom ψ' {F | F ∈ L} (List.reverse '' {F | F ∈ P.finals}) := by
+          have hH : isProperHom ψ' {F | F ∈ L} (List.reverse '' {F | F ∈ P.finals}) := by
             have := is_pr_Hom_rev hψ'.1
             rwa [reverse_image_reverse_image] at this
           have hinj' : Set.InjOn ψ' (⋃ F ∈ {F | F ∈ L}, {v | v ∈ F}) := by

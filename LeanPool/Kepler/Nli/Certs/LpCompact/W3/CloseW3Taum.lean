@@ -20,7 +20,7 @@ namespace Kepler.Nli.LpCompact.W3
 
 open OxI
 open Kepler.Text
-open Kepler.Assembly (lpIneqStatement_058 lpIneqStatement_060 lpIneqStatement_061)
+open Kepler.Assembly (lpIneqStatement058 lpIneqStatement060 lpIneqStatement061)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact
@@ -31,7 +31,7 @@ open scoped Topology BigOperators
 
 /-! ## 5. Final Wave W3 Taum Closures (`7863247282`, `5451229371`, `4840774900`) -/
 
-theorem lpW3_7863247282 : lpIneqStatement_058 := by
+theorem lpW3_7863247282 : lpIneqStatement058 := by
   intro y1 y2 y3 y4 y5 y6 hy1 hy2 hy3 hy4 hy5 hy6
   have hf1 : (2.0 : ℝ) = 2 := (by norm_num); have hf2 : (2.52 : ℝ) = 63 / 25 := by norm_num
   have hf3 : (3.0 : ℝ) = 3 := (by norm_num); have hf4 : (0.053 : ℝ) = 53 / 1000 := by norm_num

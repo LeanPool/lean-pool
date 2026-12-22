@@ -1112,7 +1112,7 @@ theorem framesInv_mapTodoSlow (fs : List StaticDagFrame) :
       · exact ih h
 
 private theorem addEdgeAdjS7A_eq (adj u v : Nat) :
-    addEdgeAdjS7A adj u v = Nat.lor adj (Nat.lor (pow2_256 u v) (pow2_256 v u)) := by
+    addEdgeAdjS7A adj u v = Nat.lor adj (Nat.lor (adjacencyPairBit u v) (adjacencyPairBit v u)) := by
   unfold addEdgeAdjS7A
   rw [shiftLeft_4_eq_mul16, shiftLeft_4_eq_mul16, pow2_256_eq_shift, pow2_256_eq_shift, nat_shiftLeft_eq, nat_shiftLeft_eq, Nat.one_mul, Nat.one_mul]
 
@@ -1126,7 +1126,7 @@ private theorem shiftLeft_lor_nat (x y s : Nat) :
   · simp [h]
 
 private theorem shiftLeft_1_row_bit (u v : Nat) :
-    Nat.shiftLeft (Nat.shiftLeft 1 v) (Nat.mul 16 u) = pow2_256 u v := by
+    Nat.shiftLeft (Nat.shiftLeft 1 v) (Nat.mul 16 u) = adjacencyPairBit u v := by
   rw [pow2_256_eq_shift, nat_shiftLeft_eq, nat_shiftLeft_eq, nat_shiftLeft_eq, Nat.one_mul, Nat.one_mul, ← Nat.pow_add, Nat.add_comm v]; rfl
 
 private theorem fmaskDisjointS7A_iff (fm a b : Nat) :
@@ -1501,7 +1501,7 @@ theorem scanFinalsGmpAdjAux_inv (vcl : Nat) (fs : List (List Nat))
     let r := scanFinalsGmpAdjAux vcl fs fsq acc adj0
     (r.1, r.2.1) = scanFinalsGmp fs fsq acc ∧
     ∀ u < 16, Nat.testBit r.2.2 u = (Nat.testBit adj0 u || !(noListContainsBoth vcl u fs)) := by
-  have hpow : ∀ z u, Nat.testBit (pow2_16 z) u = Nat.beq u z := fun z u => by
+  have hpow : ∀ z u, Nat.testBit (vertexMaskBit z) u = Nat.beq u z := fun z u => by
     rw [pow2_16_eq_shift, nat_shiftLeft_eq, Nat.one_mul, Nat.testBit_two_pow]
     cases hb : Nat.beq u z
     · exact decide_eq_false fun h => by subst h; simp at hb
@@ -1528,16 +1528,16 @@ theorem scanFinalsGmpAdjAux_inv (vcl : Nat) (fs : List (List Nat))
       rw [heq]; have hrec := ih hr fsq' acc' (if natContains vcl f = true then Nat.lor adj0 m else adj0)
       exact ⟨hsc, fun u hu => by rw [hrec.2 u hu]; exact hnc_step adj0 f rest _ _ u m rfl rfl (hm u)⟩
     rcases f with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨g, _ | _⟩⟩⟩⟩⟩⟩ <;> try (simp [AllFacesValid36] at h36)
-    · exact hstep fsq (acc + pow16v a + pow16v b + pow16v c) (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (pow2_16 c))) h36.2.2
+    · exact hstep fsq (acc + pow16v a + pow16v b + pow16v c) (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (vertexMaskBit c))) h36.2.2
         (by change scanFinalsGmpAdjAux vcl rest fsq (acc + pow16v a + pow16v b + pow16v c) (if (Nat.beq vcl a || Nat.beq vcl b || Nat.beq vcl c) = true then _ else adj0) = _; simp only [natContains_cons, natContains_nil, Bool.or_false, Bool.or_assoc])
         (fun u => by simp only [testBit_lor_nat, hpow, natContains_cons, natContains_nil, Bool.or_false]) (ih h36.2.2 fsq _ _).1
-    · exact hstep (fsq + 2058) (acc + 16 * (pow16v a + pow16v b + pow16v c + pow16v d)) (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (Nat.lor (pow2_16 c) (pow2_16 d)))) h36.2.2
+    · exact hstep (fsq + 2058) (acc + 16 * (pow16v a + pow16v b + pow16v c + pow16v d)) (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor (vertexMaskBit c) (vertexMaskBit d)))) h36.2.2
         (by change scanFinalsGmpAdjAux vcl rest (fsq + 2058) (acc + 16 * (pow16v a + pow16v b + pow16v c + pow16v d)) (if (Nat.beq vcl a || Nat.beq vcl b || Nat.beq vcl c || Nat.beq vcl d) = true then _ else adj0) = _; simp only [natContains_cons, natContains_nil, Bool.or_false, Bool.or_assoc])
         (fun u => by simp only [testBit_lor_nat, hpow, natContains_cons, natContains_nil, Bool.or_false]) (ih h36.2.2 (fsq + 2058) _ _).1
-    · exact hstep (fsq + 4819) (acc + 256 * (pow16v a + pow16v b + pow16v c + pow16v d + pow16v e)) (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (Nat.lor (pow2_16 c) (Nat.lor (pow2_16 d) (pow2_16 e))))) h36.2.2
+    · exact hstep (fsq + 4819) (acc + 256 * (pow16v a + pow16v b + pow16v c + pow16v d + pow16v e)) (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor (vertexMaskBit c) (Nat.lor (vertexMaskBit d) (vertexMaskBit e))))) h36.2.2
         (by change scanFinalsGmpAdjAux vcl rest (fsq + 4819) (acc + 256 * (pow16v a + pow16v b + pow16v c + pow16v d + pow16v e)) (if (Nat.beq vcl a || Nat.beq vcl b || Nat.beq vcl c || Nat.beq vcl d || Nat.beq vcl e) = true then _ else adj0) = _; simp only [natContains_cons, natContains_nil, Bool.or_false, Bool.or_assoc])
         (fun u => by simp only [testBit_lor_nat, hpow, natContains_cons, natContains_nil, Bool.or_false]) (ih h36.2.2 (fsq + 4819) _ _).1
-    · exact hstep (fsq + 7120) (acc + 4096 * (pow16v a + pow16v b + pow16v c + pow16v d + pow16v e + pow16v g)) (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (Nat.lor (pow2_16 c) (Nat.lor (pow2_16 d) (Nat.lor (pow2_16 e) (pow2_16 g)))))) h36.2.2
+    · exact hstep (fsq + 7120) (acc + 4096 * (pow16v a + pow16v b + pow16v c + pow16v d + pow16v e + pow16v g)) (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor (vertexMaskBit c) (Nat.lor (vertexMaskBit d) (Nat.lor (vertexMaskBit e) (vertexMaskBit g)))))) h36.2.2
         (by change scanFinalsGmpAdjAux vcl rest (fsq + 7120) (acc + 4096 * (pow16v a + pow16v b + pow16v c + pow16v d + pow16v e + pow16v g)) (if (Nat.beq vcl a || Nat.beq vcl b || Nat.beq vcl c || Nat.beq vcl d || Nat.beq vcl e || Nat.beq vcl g) = true then _ else adj0) = _; simp only [natContains_cons, natContains_nil, Bool.or_false, Bool.or_assoc])
         (fun u => by simp only [testBit_lor_nat, hpow, natContains_cons, natContains_nil, Bool.or_false]) (ih h36.2.2 (fsq + 7120) _ _).1
 

@@ -23,62 +23,62 @@ open Kepler.Nli.Tier1Diet.W64b5b
 
 
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x0`. -/
-noncomputable def wt0_main_x0 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def wt0MainX0 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t0`. -/
-noncomputable def wt0_main_t0 : MatanTree :=
+noncomputable def wt0MainT0 : MatanTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (
    .bisect 3 ⟨(206669 : Int), 99999⟩ (
     .monoPin 4 false (
      .k2t)) (
     .k2t)) (
    .k2t)
-private theorem wt0_main_h0 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x0 wt0_main_t0 = true := by decide +kernel
+private theorem wt0_main_h0 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX0 wt0MainT0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x1`. -/
-noncomputable def wt0_main_x1 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def wt0MainX1 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t1`. -/
-noncomputable def wt0_main_t1 : MatanTree :=
+noncomputable def wt0MainT1 : MatanTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (
    .k2t) (
    .k2t)
-private theorem wt0_main_h1 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x1 wt0_main_t1 = true := by decide +kernel
+private theorem wt0_main_h1 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX1 wt0MainT1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x2`. -/
-noncomputable def wt0_main_x2 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def wt0MainX2 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t2`. -/
-noncomputable def wt0_main_t2 : MatanTree :=
-  .bisect 5 ⟨(102897 : Int), 49999⟩ wt0_main_t0 wt0_main_t1
-private theorem wt0_main_h2 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x2 wt0_main_t2 = true
+noncomputable def wt0MainT2 : MatanTree :=
+  .bisect 5 ⟨(102897 : Int), 49999⟩ wt0MainT0 wt0MainT1
+private theorem wt0_main_h2 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX2 wt0MainT2 = true
     :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x0 wt0_main_x1 (by decide +kernel) wt0_main_h0 wt0_main_h1
+  checkWtTreeFlat56_bisect_eq wt0MainX0 wt0MainX1 (by decide +kernel) wt0_main_h0 wt0_main_h1
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x3`. -/
-noncomputable def wt0_main_x3 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def wt0MainX3 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t3`. -/
-noncomputable def wt0_main_t3 : MatanTree :=
+noncomputable def wt0MainT3 : MatanTree :=
   .bisect 5 ⟨(102897 : Int), 49999⟩ (
    .bisect 4 ⟨(102897 : Int), 49999⟩ (
     .k2t) (
     .k2t)) (
    .k2t)
-private theorem wt0_main_h3 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x3 wt0_main_t3 = true := by decide +kernel
+private theorem wt0_main_h3 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX3 wt0MainT3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x4`. -/
-noncomputable def wt0_main_x4 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def wt0MainX4 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t4`. -/
-noncomputable def wt0_main_t4 : MatanTree :=
-  .bisect 3 ⟨(106169 : Int), 49999⟩ wt0_main_t2 wt0_main_t3
-private theorem wt0_main_h4 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x4 wt0_main_t4 = true
+noncomputable def wt0MainT4 : MatanTree :=
+  .bisect 3 ⟨(106169 : Int), 49999⟩ wt0MainT2 wt0MainT3
+private theorem wt0_main_h4 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX4 wt0MainT4 = true
     :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x2 wt0_main_x3 (by decide +kernel) wt0_main_h2 wt0_main_h3
+  checkWtTreeFlat56_bisect_eq wt0MainX2 wt0MainX3 (by decide +kernel) wt0_main_h2 wt0_main_h3
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x5`. -/
-noncomputable def wt0_main_x5 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX5 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t5`. -/
-noncomputable def wt0_main_t5 : MatanTree :=
+noncomputable def wt0MainT5 : MatanTree :=
   .bisect 5 ⟨(108691 : Int), 49999⟩ (
    .bisect 4 ⟨(102897 : Int), 49999⟩ (
     .k2t) (
@@ -86,41 +86,41 @@ noncomputable def wt0_main_t5 : MatanTree :=
    .bisect 4 ⟨(102897 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h5 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x5 wt0_main_t5 = true := by decide +kernel
+private theorem wt0_main_h5 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX5 wt0MainT5 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x6`. -/
-noncomputable def wt0_main_x6 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX6 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t6`. -/
-noncomputable def wt0_main_t6 : MatanTree :=
+noncomputable def wt0MainT6 : MatanTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (
    .k2t) (
    .k2t)
-private theorem wt0_main_h6 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x6 wt0_main_t6 = true := by decide +kernel
+private theorem wt0_main_h6 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX6 wt0MainT6 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x7`. -/
-noncomputable def wt0_main_x7 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX7 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t7`. -/
-noncomputable def wt0_main_t7 : MatanTree :=
-  .bisect 3 ⟨(106169 : Int), 49999⟩ wt0_main_t5 wt0_main_t6
-private theorem wt0_main_h7 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x7 wt0_main_t7 = true
+noncomputable def wt0MainT7 : MatanTree :=
+  .bisect 3 ⟨(106169 : Int), 49999⟩ wt0MainT5 wt0MainT6
+private theorem wt0_main_h7 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX7 wt0MainT7 = true
     :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x5 wt0_main_x6 (by decide +kernel) wt0_main_h5 wt0_main_h6
+  checkWtTreeFlat56_bisect_eq wt0MainX5 wt0MainX6 (by decide +kernel) wt0_main_h5 wt0_main_h6
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x8`. -/
-noncomputable def wt0_main_x8 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX8 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t8`. -/
-noncomputable def wt0_main_t8 : MatanTree :=
-  .bisect 5 ⟨(52897 : Int), 24999⟩ wt0_main_t4 wt0_main_t7
-private theorem wt0_main_h8 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x8 wt0_main_t8 = true
+noncomputable def wt0MainT8 : MatanTree :=
+  .bisect 5 ⟨(52897 : Int), 24999⟩ wt0MainT4 wt0MainT7
+private theorem wt0_main_h8 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX8 wt0MainT8 = true
     :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x4 wt0_main_x7 (by decide +kernel) wt0_main_h4 wt0_main_h7
+  checkWtTreeFlat56_bisect_eq wt0MainX4 wt0MainX7 (by decide +kernel) wt0_main_h4 wt0_main_h7
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x9`. -/
-noncomputable def wt0_main_x9 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX9 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t9`. -/
-noncomputable def wt0_main_t9 : MatanTree :=
+noncomputable def wt0MainT9 : MatanTree :=
   .bisect 5 ⟨(52897 : Int), 24999⟩ (
    .bisect 3 ⟨(106169 : Int), 49999⟩ (
     .bisect 4 ⟨(108691 : Int), 49999⟩ (
@@ -136,22 +136,22 @@ noncomputable def wt0_main_t9 : MatanTree :=
      .k2t) (
      .k2t)) (
     .k2t))
-private theorem wt0_main_h9 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x9 wt0_main_t9 = true := by decide +kernel
+private theorem wt0_main_h9 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX9 wt0MainT9 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x10`. -/
-noncomputable def wt0_main_x10 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX10 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t10`. -/
-noncomputable def wt0_main_t10 : MatanTree :=
-  .bisect 4 ⟨(52897 : Int), 24999⟩ wt0_main_t8 wt0_main_t9
-private theorem wt0_main_h10 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x10 wt0_main_t10 =
+noncomputable def wt0MainT10 : MatanTree :=
+  .bisect 4 ⟨(52897 : Int), 24999⟩ wt0MainT8 wt0MainT9
+private theorem wt0_main_h10 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX10 wt0MainT10 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x8 wt0_main_x9 (by decide +kernel) wt0_main_h8 wt0_main_h9
+  checkWtTreeFlat56_bisect_eq wt0MainX8 wt0MainX9 (by decide +kernel) wt0_main_h8 wt0_main_h9
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x11`. -/
-noncomputable def wt0_main_x11 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(117507 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def wt0MainX11 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(117507 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t11`. -/
-noncomputable def wt0_main_t11 : MatanTree :=
+noncomputable def wt0MainT11 : MatanTree :=
   .bisect 3 ⟨(45869 : Int), 19999⟩ (
    .bisect 5 ⟨(102897 : Int), 49999⟩ (
     .k2t) (
@@ -159,12 +159,12 @@ noncomputable def wt0_main_t11 : MatanTree :=
    .bisect 5 ⟨(102897 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h11 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x11 wt0_main_t11 = true := by decide +kernel
+private theorem wt0_main_h11 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX11 wt0MainT11 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x12`. -/
-noncomputable def wt0_main_x12 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(117507 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def wt0MainX12 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(117507 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(102897 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t12`. -/
-noncomputable def wt0_main_t12 : MatanTree :=
+noncomputable def wt0MainT12 : MatanTree :=
   .bisect 3 ⟨(240683 : Int), 99999⟩ (
    .bisect 5 ⟨(102897 : Int), 49999⟩ (
     .k2t) (
@@ -172,41 +172,41 @@ noncomputable def wt0_main_t12 : MatanTree :=
    .bisect 5 ⟨(102897 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h12 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x12 wt0_main_t12 = true := by decide +kernel
+private theorem wt0_main_h12 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX12 wt0MainT12 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x13`. -/
-noncomputable def wt0_main_x13 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(117507 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def wt0MainX13 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(117507 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t13`. -/
-noncomputable def wt0_main_t13 : MatanTree :=
+noncomputable def wt0MainT13 : MatanTree :=
   .bisect 3 ⟨(240683 : Int), 99999⟩ (
    .k2t) (
    .k2t)
-private theorem wt0_main_h13 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x13 wt0_main_t13 = true := by decide +kernel
+private theorem wt0_main_h13 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX13 wt0MainT13 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x14`. -/
-noncomputable def wt0_main_x14 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(117507 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def wt0MainX14 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(117507 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t14`. -/
-noncomputable def wt0_main_t14 : MatanTree :=
-  .bisect 4 ⟨(102897 : Int), 49999⟩ wt0_main_t12 wt0_main_t13
-private theorem wt0_main_h14 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x14 wt0_main_t14 =
+noncomputable def wt0MainT14 : MatanTree :=
+  .bisect 4 ⟨(102897 : Int), 49999⟩ wt0MainT12 wt0MainT13
+private theorem wt0_main_h14 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX14 wt0MainT14 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x12 wt0_main_x13 (by decide +kernel) wt0_main_h12 wt0_main_h13
+  checkWtTreeFlat56_bisect_eq wt0MainX12 wt0MainX13 (by decide +kernel) wt0_main_h12 wt0_main_h13
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x15`. -/
-noncomputable def wt0_main_x15 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def wt0MainX15 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t15`. -/
-noncomputable def wt0_main_t15 : MatanTree :=
-  .bisect 3 ⟨(117507 : Int), 49999⟩ wt0_main_t11 wt0_main_t14
-private theorem wt0_main_h15 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x15 wt0_main_t15 =
+noncomputable def wt0MainT15 : MatanTree :=
+  .bisect 3 ⟨(117507 : Int), 49999⟩ wt0MainT11 wt0MainT14
+private theorem wt0_main_h15 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX15 wt0MainT15 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x11 wt0_main_x14 (by decide +kernel) wt0_main_h11 wt0_main_h14
+  checkWtTreeFlat56_bisect_eq wt0MainX11 wt0MainX14 (by decide +kernel) wt0_main_h11 wt0_main_h14
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x16`. -/
-noncomputable def wt0_main_x16 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX16 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t16`. -/
-noncomputable def wt0_main_t16 : MatanTree :=
+noncomputable def wt0MainT16 : MatanTree :=
   .bisect 3 ⟨(117507 : Int), 49999⟩ (
    .bisect 3 ⟨(45869 : Int), 19999⟩ (
     .k2t) (
@@ -216,22 +216,22 @@ noncomputable def wt0_main_t16 : MatanTree :=
     .bisect 5 ⟨(108691 : Int), 49999⟩ (
      .k2t) (
      .k2t)))
-private theorem wt0_main_h16 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x16 wt0_main_t16 = true := by decide +kernel
+private theorem wt0_main_h16 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX16 wt0MainT16 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x17`. -/
-noncomputable def wt0_main_x17 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX17 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t17`. -/
-noncomputable def wt0_main_t17 : MatanTree :=
-  .bisect 5 ⟨(52897 : Int), 24999⟩ wt0_main_t15 wt0_main_t16
-private theorem wt0_main_h17 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x17 wt0_main_t17 =
+noncomputable def wt0MainT17 : MatanTree :=
+  .bisect 5 ⟨(52897 : Int), 24999⟩ wt0MainT15 wt0MainT16
+private theorem wt0_main_h17 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX17 wt0MainT17 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x15 wt0_main_x16 (by decide +kernel) wt0_main_h15 wt0_main_h16
+  checkWtTreeFlat56_bisect_eq wt0MainX15 wt0MainX16 (by decide +kernel) wt0_main_h15 wt0_main_h16
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x18`. -/
-noncomputable def wt0_main_x18 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def wt0MainX18 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t18`. -/
-noncomputable def wt0_main_t18 : MatanTree :=
+noncomputable def wt0MainT18 : MatanTree :=
   .bisect 3 ⟨(117507 : Int), 49999⟩ (
    .bisect 3 ⟨(45869 : Int), 19999⟩ (
     .k2t) (
@@ -241,53 +241,53 @@ noncomputable def wt0_main_t18 : MatanTree :=
     .bisect 4 ⟨(108691 : Int), 49999⟩ (
      .k2t) (
      .symPrune 4 5)))
-private theorem wt0_main_h18 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x18 wt0_main_t18 = true := by decide +kernel
+private theorem wt0_main_h18 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX18 wt0MainT18 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x19`. -/
-noncomputable def wt0_main_x19 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX19 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t19`. -/
-noncomputable def wt0_main_t19 : MatanTree :=
+noncomputable def wt0MainT19 : MatanTree :=
   .bisect 3 ⟨(117507 : Int), 49999⟩ (
    .k2t) (
    .bisect 3 ⟨(240683 : Int), 99999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h19 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x19 wt0_main_t19 = true := by decide +kernel
+private theorem wt0_main_h19 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX19 wt0MainT19 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x20`. -/
-noncomputable def wt0_main_x20 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX20 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t20`. -/
-noncomputable def wt0_main_t20 : MatanTree :=
-  .bisect 5 ⟨(52897 : Int), 24999⟩ wt0_main_t18 wt0_main_t19
-private theorem wt0_main_h20 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x20 wt0_main_t20 =
+noncomputable def wt0MainT20 : MatanTree :=
+  .bisect 5 ⟨(52897 : Int), 24999⟩ wt0MainT18 wt0MainT19
+private theorem wt0_main_h20 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX20 wt0MainT20 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x18 wt0_main_x19 (by decide +kernel) wt0_main_h18 wt0_main_h19
+  checkWtTreeFlat56_bisect_eq wt0MainX18 wt0MainX19 (by decide +kernel) wt0_main_h18 wt0_main_h19
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x21`. -/
-noncomputable def wt0_main_x21 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX21 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t21`. -/
-noncomputable def wt0_main_t21 : MatanTree :=
-  .bisect 4 ⟨(52897 : Int), 24999⟩ wt0_main_t17 wt0_main_t20
-private theorem wt0_main_h21 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x21 wt0_main_t21 =
+noncomputable def wt0MainT21 : MatanTree :=
+  .bisect 4 ⟨(52897 : Int), 24999⟩ wt0MainT17 wt0MainT20
+private theorem wt0_main_h21 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX21 wt0MainT21 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x17 wt0_main_x20 (by decide +kernel) wt0_main_h17 wt0_main_h20
+  checkWtTreeFlat56_bisect_eq wt0MainX17 wt0MainX20 (by decide +kernel) wt0_main_h17 wt0_main_h20
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x22`. -/
-noncomputable def wt0_main_x22 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX22 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t22`. -/
-noncomputable def wt0_main_t22 : MatanTree :=
-  .bisect 3 ⟨(55919 : Int), 24999⟩ wt0_main_t10 wt0_main_t21
-private theorem wt0_main_h22 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x22 wt0_main_t22 =
+noncomputable def wt0MainT22 : MatanTree :=
+  .bisect 3 ⟨(55919 : Int), 24999⟩ wt0MainT10 wt0MainT21
+private theorem wt0_main_h22 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX22 wt0MainT22 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x10 wt0_main_x21 (by decide +kernel) wt0_main_h10 wt0_main_h21
+  checkWtTreeFlat56_bisect_eq wt0MainX10 wt0MainX21 (by decide +kernel) wt0_main_h10 wt0_main_h21
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x23`. -/
-noncomputable def wt0_main_x23 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
+noncomputable def wt0MainX23 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t23`. -/
-noncomputable def wt0_main_t23 : MatanTree :=
+noncomputable def wt0MainT23 : MatanTree :=
   .bisect 5 ⟨(22897 : Int), 9999⟩ (
    .bisect 4 ⟨(102897 : Int), 49999⟩ (
     .k2t) (
@@ -295,31 +295,31 @@ noncomputable def wt0_main_t23 : MatanTree :=
    .bisect 4 ⟨(102897 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h23 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x23 wt0_main_t23 = true := by decide +kernel
+private theorem wt0_main_h23 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX23 wt0MainT23 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x24`. -/
-noncomputable def wt0_main_x24 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
+noncomputable def wt0MainX24 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t24`. -/
-noncomputable def wt0_main_t24 : MatanTree :=
+noncomputable def wt0MainT24 : MatanTree :=
   .bisect 5 ⟨(22897 : Int), 9999⟩ (
    .k2t) (
    .k2t)
-private theorem wt0_main_h24 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x24 wt0_main_t24 = true := by decide +kernel
+private theorem wt0_main_h24 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX24 wt0MainT24 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x25`. -/
-noncomputable def wt0_main_x25 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
+noncomputable def wt0MainX25 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t25`. -/
-noncomputable def wt0_main_t25 : MatanTree :=
-  .bisect 3 ⟨(106169 : Int), 49999⟩ wt0_main_t23 wt0_main_t24
-private theorem wt0_main_h25 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x25 wt0_main_t25 =
+noncomputable def wt0MainT25 : MatanTree :=
+  .bisect 3 ⟨(106169 : Int), 49999⟩ wt0MainT23 wt0MainT24
+private theorem wt0_main_h25 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX25 wt0MainT25 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x23 wt0_main_x24 (by decide +kernel) wt0_main_h23 wt0_main_h24
+  checkWtTreeFlat56_bisect_eq wt0MainX23 wt0MainX24 (by decide +kernel) wt0_main_h23 wt0_main_h24
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x26`. -/
-noncomputable def wt0_main_x26 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX26 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t26`. -/
-noncomputable def wt0_main_t26 : MatanTree :=
+noncomputable def wt0MainT26 : MatanTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (
    .bisect 5 ⟨(120279 : Int), 49999⟩ (
     .k2t) (
@@ -329,54 +329,54 @@ noncomputable def wt0_main_t26 : MatanTree :=
    .bisect 5 ⟨(120279 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h26 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x26 wt0_main_t26 = true := by decide +kernel
+private theorem wt0_main_h26 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX26 wt0MainT26 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x27`. -/
-noncomputable def wt0_main_x27 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX27 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(106169 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t27`. -/
-noncomputable def wt0_main_t27 : MatanTree :=
+noncomputable def wt0MainT27 : MatanTree :=
   .bisect 5 ⟨(120279 : Int), 49999⟩ (
    .k2t) (
    .bisect 4 ⟨(102897 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h27 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x27 wt0_main_t27 = true := by decide +kernel
+private theorem wt0_main_h27 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX27 wt0MainT27 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x28`. -/
-noncomputable def wt0_main_x28 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX28 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t28`. -/
-noncomputable def wt0_main_t28 : MatanTree :=
-  .bisect 3 ⟨(106169 : Int), 49999⟩ wt0_main_t26 wt0_main_t27
-private theorem wt0_main_h28 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x28 wt0_main_t28 =
+noncomputable def wt0MainT28 : MatanTree :=
+  .bisect 3 ⟨(106169 : Int), 49999⟩ wt0MainT26 wt0MainT27
+private theorem wt0_main_h28 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX28 wt0MainT28 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x26 wt0_main_x27 (by decide +kernel) wt0_main_h26 wt0_main_h27
+  checkWtTreeFlat56_bisect_eq wt0MainX26 wt0MainX27 (by decide +kernel) wt0_main_h26 wt0_main_h27
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x29`. -/
-noncomputable def wt0_main_x29 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX29 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t29`. -/
-noncomputable def wt0_main_t29 : MatanTree :=
-  .bisect 5 ⟨(58691 : Int), 24999⟩ wt0_main_t25 wt0_main_t28
-private theorem wt0_main_h29 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x29 wt0_main_t29 =
+noncomputable def wt0MainT29 : MatanTree :=
+  .bisect 5 ⟨(58691 : Int), 24999⟩ wt0MainT25 wt0MainT28
+private theorem wt0_main_h29 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX29 wt0MainT29 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x25 wt0_main_x28 (by decide +kernel) wt0_main_h25 wt0_main_h28
+  checkWtTreeFlat56_bisect_eq wt0MainX25 wt0MainX28 (by decide +kernel) wt0_main_h25 wt0_main_h28
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x30`. -/
-noncomputable def wt0_main_x30 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩
+noncomputable def wt0MainX30 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(58691 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t30`. -/
-noncomputable def wt0_main_t30 : MatanTree :=
+noncomputable def wt0MainT30 : MatanTree :=
   .bisect 3 ⟨(106169 : Int), 49999⟩ (
    .bisect 5 ⟨(22897 : Int), 9999⟩ (
     .k2t) (
     .k2t)) (
    .k2t)
-private theorem wt0_main_h30 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x30 wt0_main_t30 = true := by decide +kernel
+private theorem wt0_main_h30 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX30 wt0MainT30 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x31`. -/
-noncomputable def wt0_main_x31 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX31 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t31`. -/
-noncomputable def wt0_main_t31 : MatanTree :=
+noncomputable def wt0MainT31 : MatanTree :=
   .bisect 3 ⟨(106169 : Int), 49999⟩ (
    .bisect 5 ⟨(120279 : Int), 49999⟩ (
     .k2t) (
@@ -386,64 +386,64 @@ noncomputable def wt0_main_t31 : MatanTree :=
    .bisect 5 ⟨(120279 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h31 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x31 wt0_main_t31 = true := by decide +kernel
+private theorem wt0_main_h31 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX31 wt0MainT31 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x32`. -/
-noncomputable def wt0_main_x32 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX32 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t32`. -/
-noncomputable def wt0_main_t32 : MatanTree :=
-  .bisect 5 ⟨(58691 : Int), 24999⟩ wt0_main_t30 wt0_main_t31
-private theorem wt0_main_h32 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x32 wt0_main_t32 =
+noncomputable def wt0MainT32 : MatanTree :=
+  .bisect 5 ⟨(58691 : Int), 24999⟩ wt0MainT30 wt0MainT31
+private theorem wt0_main_h32 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX32 wt0MainT32 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x30 wt0_main_x31 (by decide +kernel) wt0_main_h30 wt0_main_h31
+  checkWtTreeFlat56_bisect_eq wt0MainX30 wt0MainX31 (by decide +kernel) wt0_main_h30 wt0_main_h31
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x33`. -/
-noncomputable def wt0_main_x33 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX33 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t33`. -/
-noncomputable def wt0_main_t33 : MatanTree :=
-  .bisect 4 ⟨(52897 : Int), 24999⟩ wt0_main_t29 wt0_main_t32
-private theorem wt0_main_h33 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x33 wt0_main_t33 =
+noncomputable def wt0MainT33 : MatanTree :=
+  .bisect 4 ⟨(52897 : Int), 24999⟩ wt0MainT29 wt0MainT32
+private theorem wt0_main_h33 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX33 wt0MainT33 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x29 wt0_main_x32 (by decide +kernel) wt0_main_h29 wt0_main_h32
+  checkWtTreeFlat56_bisect_eq wt0MainX29 wt0MainX32 (by decide +kernel) wt0_main_h29 wt0_main_h32
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x34`. -/
-noncomputable def wt0_main_x34 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
+noncomputable def wt0MainX34 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t34`. -/
-noncomputable def wt0_main_t34 : MatanTree :=
+noncomputable def wt0MainT34 : MatanTree :=
   .bisect 3 ⟨(117507 : Int), 49999⟩ (
    .dualChol (vec6Nat 0 0 0 1719 1563 1670)) (
    .bisect 3 ⟨(240683 : Int), 99999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h34 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x34 wt0_main_t34 = true := by decide +kernel
+private theorem wt0_main_h34 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX34 wt0MainT34 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x35`. -/
-noncomputable def wt0_main_x35 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX35 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t35`. -/
-noncomputable def wt0_main_t35 : MatanTree :=
+noncomputable def wt0MainT35 : MatanTree :=
   .bisect 3 ⟨(117507 : Int), 49999⟩ (
    .bisect 5 ⟨(120279 : Int), 49999⟩ (
     .k2t) (
     .k2t)) (
    .k2t)
-private theorem wt0_main_h35 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x35 wt0_main_t35 = true := by decide +kernel
+private theorem wt0_main_h35 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX35 wt0MainT35 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x36`. -/
-noncomputable def wt0_main_x36 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX36 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t36`. -/
-noncomputable def wt0_main_t36 : MatanTree :=
-  .bisect 5 ⟨(58691 : Int), 24999⟩ wt0_main_t34 wt0_main_t35
-private theorem wt0_main_h36 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x36 wt0_main_t36 =
+noncomputable def wt0MainT36 : MatanTree :=
+  .bisect 5 ⟨(58691 : Int), 24999⟩ wt0MainT34 wt0MainT35
+private theorem wt0_main_h36 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX36 wt0MainT36 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x34 wt0_main_x35 (by decide +kernel) wt0_main_h34 wt0_main_h35
+  checkWtTreeFlat56_bisect_eq wt0MainX34 wt0MainX35 (by decide +kernel) wt0_main_h34 wt0_main_h35
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x37`. -/
-noncomputable def wt0_main_x37 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX37 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t37`. -/
-noncomputable def wt0_main_t37 : MatanTree :=
+noncomputable def wt0MainT37 : MatanTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
    .bisect 3 ⟨(117507 : Int), 49999⟩ (
     .k2t) (
@@ -451,42 +451,42 @@ noncomputable def wt0_main_t37 : MatanTree :=
    .bisect 3 ⟨(117507 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h37 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x37 wt0_main_t37 = true := by decide +kernel
+private theorem wt0_main_h37 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX37 wt0MainT37 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x38`. -/
-noncomputable def wt0_main_x38 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX38 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t38`. -/
-noncomputable def wt0_main_t38 : MatanTree :=
-  .bisect 4 ⟨(52897 : Int), 24999⟩ wt0_main_t36 wt0_main_t37
-private theorem wt0_main_h38 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x38 wt0_main_t38 =
+noncomputable def wt0MainT38 : MatanTree :=
+  .bisect 4 ⟨(52897 : Int), 24999⟩ wt0MainT36 wt0MainT37
+private theorem wt0_main_h38 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX38 wt0MainT38 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x36 wt0_main_x37 (by decide +kernel) wt0_main_h36 wt0_main_h37
+  checkWtTreeFlat56_bisect_eq wt0MainX36 wt0MainX37 (by decide +kernel) wt0_main_h36 wt0_main_h37
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x39`. -/
-noncomputable def wt0_main_x39 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX39 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t39`. -/
-noncomputable def wt0_main_t39 : MatanTree :=
-  .bisect 3 ⟨(55919 : Int), 24999⟩ wt0_main_t33 wt0_main_t38
-private theorem wt0_main_h39 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x39 wt0_main_t39 =
+noncomputable def wt0MainT39 : MatanTree :=
+  .bisect 3 ⟨(55919 : Int), 24999⟩ wt0MainT33 wt0MainT38
+private theorem wt0_main_h39 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX39 wt0MainT39 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x33 wt0_main_x38 (by decide +kernel) wt0_main_h33 wt0_main_h38
+  checkWtTreeFlat56_bisect_eq wt0MainX33 wt0MainX38 (by decide +kernel) wt0_main_h33 wt0_main_h38
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x40`. -/
-noncomputable def wt0_main_x40 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX40 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t40`. -/
-noncomputable def wt0_main_t40 : MatanTree :=
-  .bisect 5 ⟨(27897 : Int), 12499⟩ wt0_main_t22 wt0_main_t39
-private theorem wt0_main_h40 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x40 wt0_main_t40 =
+noncomputable def wt0MainT40 : MatanTree :=
+  .bisect 5 ⟨(27897 : Int), 12499⟩ wt0MainT22 wt0MainT39
+private theorem wt0_main_h40 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX40 wt0MainT40 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x22 wt0_main_x39 (by decide +kernel) wt0_main_h22 wt0_main_h39
+  checkWtTreeFlat56_bisect_eq wt0MainX22 wt0MainX39 (by decide +kernel) wt0_main_h22 wt0_main_h39
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x41`. -/
-noncomputable def wt0_main_x41 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
+noncomputable def wt0MainX41 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t41`. -/
-noncomputable def wt0_main_t41 : MatanTree :=
+noncomputable def wt0MainT41 : MatanTree :=
   .bisect 3 ⟨(55919 : Int), 24999⟩ (
    .bisect 4 ⟨(58691 : Int), 24999⟩ (
     .bisect 5 ⟨(52897 : Int), 24999⟩ (
@@ -504,12 +504,12 @@ noncomputable def wt0_main_t41 : MatanTree :=
       .k2t) (
       .k2t))) (
     .symPrune 4 5))
-private theorem wt0_main_h41 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x41 wt0_main_t41 = true := by decide +kernel
+private theorem wt0_main_h41 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX41 wt0MainT41 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x42`. -/
-noncomputable def wt0_main_x42 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX42 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t42`. -/
-noncomputable def wt0_main_t42 : MatanTree :=
+noncomputable def wt0MainT42 : MatanTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
    .bisect 3 ⟨(106169 : Int), 49999⟩ (
     .k2t) (
@@ -519,12 +519,12 @@ noncomputable def wt0_main_t42 : MatanTree :=
      .k2t) (
      .k2t)) (
     .k2t))
-private theorem wt0_main_h42 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x42 wt0_main_t42 = true := by decide +kernel
+private theorem wt0_main_h42 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX42 wt0MainT42 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x43`. -/
-noncomputable def wt0_main_x43 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX43 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t43`. -/
-noncomputable def wt0_main_t43 : MatanTree :=
+noncomputable def wt0MainT43 : MatanTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
    .bisect 3 ⟨(106169 : Int), 49999⟩ (
     .bisect 4 ⟨(120279 : Int), 49999⟩ (
@@ -534,22 +534,22 @@ noncomputable def wt0_main_t43 : MatanTree :=
    .bisect 3 ⟨(106169 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h43 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x43 wt0_main_t43 = true := by decide +kernel
+private theorem wt0_main_h43 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX43 wt0MainT43 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x44`. -/
-noncomputable def wt0_main_x44 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX44 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t44`. -/
-noncomputable def wt0_main_t44 : MatanTree :=
-  .bisect 4 ⟨(58691 : Int), 24999⟩ wt0_main_t42 wt0_main_t43
-private theorem wt0_main_h44 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x44 wt0_main_t44 =
+noncomputable def wt0MainT44 : MatanTree :=
+  .bisect 4 ⟨(58691 : Int), 24999⟩ wt0MainT42 wt0MainT43
+private theorem wt0_main_h44 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX44 wt0MainT44 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x42 wt0_main_x43 (by decide +kernel) wt0_main_h42 wt0_main_h43
+  checkWtTreeFlat56_bisect_eq wt0MainX42 wt0MainX43 (by decide +kernel) wt0_main_h42 wt0_main_h43
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x45`. -/
-noncomputable def wt0_main_x45 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX45 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(58691 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t45`. -/
-noncomputable def wt0_main_t45 : MatanTree :=
+noncomputable def wt0MainT45 : MatanTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
    .bisect 3 ⟨(117507 : Int), 49999⟩ (
     .k2t) (
@@ -557,12 +557,12 @@ noncomputable def wt0_main_t45 : MatanTree :=
    .bisect 3 ⟨(117507 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h45 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x45 wt0_main_t45 = true := by decide +kernel
+private theorem wt0_main_h45 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX45 wt0MainT45 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x46`. -/
-noncomputable def wt0_main_x46 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX46 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(58691 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t46`. -/
-noncomputable def wt0_main_t46 : MatanTree :=
+noncomputable def wt0MainT46 : MatanTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ (
    .bisect 3 ⟨(117507 : Int), 49999⟩ (
     .k2t) (
@@ -570,44 +570,44 @@ noncomputable def wt0_main_t46 : MatanTree :=
    .bisect 3 ⟨(117507 : Int), 49999⟩ (
     .k2t) (
     .k2t))
-private theorem wt0_main_h46 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x46 wt0_main_t46 = true := by decide +kernel
+private theorem wt0_main_h46 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX46 wt0MainT46 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x47`. -/
-noncomputable def wt0_main_x47 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX47 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(55919 : Int), 24999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t47`. -/
-noncomputable def wt0_main_t47 : MatanTree :=
-  .bisect 4 ⟨(58691 : Int), 24999⟩ wt0_main_t45 wt0_main_t46
-private theorem wt0_main_h47 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x47 wt0_main_t47 =
+noncomputable def wt0MainT47 : MatanTree :=
+  .bisect 4 ⟨(58691 : Int), 24999⟩ wt0MainT45 wt0MainT46
+private theorem wt0_main_h47 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX47 wt0MainT47 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x45 wt0_main_x46 (by decide +kernel) wt0_main_h45 wt0_main_h46
+  checkWtTreeFlat56_bisect_eq wt0MainX45 wt0MainX46 (by decide +kernel) wt0_main_h45 wt0_main_h46
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x48`. -/
-noncomputable def wt0_main_x48 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX48 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t48`. -/
-noncomputable def wt0_main_t48 : MatanTree :=
-  .bisect 3 ⟨(55919 : Int), 24999⟩ wt0_main_t44 wt0_main_t47
-private theorem wt0_main_h48 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x48 wt0_main_t48 =
+noncomputable def wt0MainT48 : MatanTree :=
+  .bisect 3 ⟨(55919 : Int), 24999⟩ wt0MainT44 wt0MainT47
+private theorem wt0_main_h48 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX48 wt0MainT48 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x44 wt0_main_x47 (by decide +kernel) wt0_main_h44 wt0_main_h47
+  checkWtTreeFlat56_bisect_eq wt0MainX44 wt0MainX47 (by decide +kernel) wt0_main_h44 wt0_main_h47
 /-- Six-coordinate rational domain for upstream entry `wt0_main_x49`. -/
-noncomputable def wt0_main_x49 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def wt0MainX49 : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `wt0_main_t49`. -/
-noncomputable def wt0_main_t49 : MatanTree :=
-  .bisect 5 ⟨(27897 : Int), 12499⟩ wt0_main_t41 wt0_main_t48
-private theorem wt0_main_h49 : checkWtTreeFlat56 true false [(4, 5)] wt0_main_x49 wt0_main_t49 =
+noncomputable def wt0MainT49 : MatanTree :=
+  .bisect 5 ⟨(27897 : Int), 12499⟩ wt0MainT41 wt0MainT48
+private theorem wt0_main_h49 : checkWtTreeFlat56 true false [(4, 5)] wt0MainX49 wt0MainT49 =
     true :=
 
-  checkWtTreeFlat56_bisect_eq wt0_main_x41 wt0_main_x48 (by decide +kernel) wt0_main_h41 wt0_main_h48
+  checkWtTreeFlat56_bisect_eq wt0MainX41 wt0MainX48 (by decide +kernel) wt0_main_h41 wt0_main_h48
 /-- Six-coordinate rational domain for upstream entry `box_wt0_main`. -/
-@[expose] noncomputable def box_wt0_main : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+@[expose] noncomputable def boxWt0Main : CBox6 := ⟨vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(201 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(1 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Subdivision certificate for a bound involving the modified arctangent for upstream entry
 `tree_wt0_main`. -/
-noncomputable def tree_wt0_main : MatanTree :=
-  .bisect 4 ⟨(27897 : Int), 12499⟩ wt0_main_t40 wt0_main_t49
-theorem cert_wt0_main : checkWtTreeFlat56 true false [(4, 5)] box_wt0_main tree_wt0_main = true :=
-  checkWtTreeFlat56_bisect_eq wt0_main_x40 wt0_main_x49 (by decide +kernel) wt0_main_h40 wt0_main_h49
+noncomputable def treeWt0Main : MatanTree :=
+  .bisect 4 ⟨(27897 : Int), 12499⟩ wt0MainT40 wt0MainT49
+theorem cert_wt0_main : checkWtTreeFlat56 true false [(4, 5)] boxWt0Main treeWt0Main = true :=
+  checkWtTreeFlat56_bisect_eq wt0MainX40 wt0MainX49 (by decide +kernel) wt0_main_h40 wt0_main_h49
 
 end Kepler.Nli.Tier1Diet.W64b5b.Shards

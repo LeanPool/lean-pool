@@ -185,7 +185,7 @@ theorem on3_linearIndependent {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) :
       h11, h22, h33, h12, h13, h23, h21, h31, h32] using hdot
 
 /-- The Euclidean basis determined by an orthonormal frame of three vectors. -/
-noncomputable def on3_basis {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) : Module.Basis (Fin 3) ℝ V3
+noncomputable def on3Basis {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) : Module.Basis (Fin 3) ℝ V3
   :=
   basisOfLinearIndependentOfCardEqFinrank (on3_linearIndependent h) (by simp)
 
@@ -196,12 +196,12 @@ theorem on3_expand {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) (u : V3) :
   have h21 : (e2 : Fin 3 → ℝ) ⬝ᵥ e1 = 0 := by rwa [dotProduct_comm]
   have h31 : (e3 : Fin 3 → ℝ) ⬝ᵥ e1 = 0 := by rwa [dotProduct_comm]
   have h32 : (e3 : Fin 3 → ℝ) ⬝ᵥ e2 = 0 := by rwa [dotProduct_comm]
-  have hb : ((on3_basis hcopy : Module.Basis (Fin 3) ℝ V3) : Fin 3 → V3) =
+  have hb : ((on3Basis hcopy : Module.Basis (Fin 3) ℝ V3) : Fin 3 → V3) =
       (![e1, e2, e3] : Fin 3 → V3) := coe_basisOfLinearIndependentOfCardEqFinrank _ _
-  have hsum : ∑ i, ((on3_basis hcopy).repr u i) • (![e1, e2, e3] : Fin 3 → V3) i = u := by
-    have hs := (on3_basis hcopy).sum_repr u
+  have hsum : ∑ i, ((on3Basis hcopy).repr u i) • (![e1, e2, e3] : Fin 3 → V3) i = u := by
+    have hs := (on3Basis hcopy).sum_repr u
     rwa [hb] at hs
-  have hrep : ∀ j : Fin 3, ((on3_basis hcopy).repr u) j =
+  have hrep : ∀ j : Fin 3, ((on3Basis hcopy).repr u) j =
       u ⬝ᵥ (![e1, e2, e3] : Fin 3 → V3) j := by
     intro j
     have hcong := congrArg (fun x : V3 => x ⬝ᵥ (![e1, e2, e3] : Fin 3 → V3) j) hsum

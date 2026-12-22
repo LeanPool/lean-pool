@@ -43,15 +43,15 @@ open Kepler.Nli.RestCompact.CloseW0B (BoxOK BoxLmOK)
 
 /-! ## 1. `eta_y^2` Monotonicity & Exact Soundness of `checkEta126LtAt` / `checkInnerSkip` -/
 
-private theorem eta_symm_fhb (a b c : ℝ) : eta_y a c b ^ 2 = eta_y a b c ^ 2 := by
-  unfold eta_y etaY etaX upsX; ring_nf
+private theorem eta_symm_fhb (a b c : ℝ) : etaAtEdgeLengths a c b ^ 2 = etaAtEdgeLengths a b c ^ 2 := by
+  unfold etaAtEdgeLengths etaY etaX upsX; ring_nf
 
 /-- Monotonicity of `eta_y y1 y2 y6 ^ 2` in the first argument `y1` on `[2, √8]^3`. -/
 theorem eta_y_sq_mono_first {y1 y1Hi y2 y6 : ℝ}
     (h1l : (2 : ℝ) ≤ y1) (h1le : y1 ≤ y1Hi) (h1h : y1Hi ≤ Real.sqrt 8)
     (h2l : (2 : ℝ) ≤ y2) (h2h : y2 ≤ Real.sqrt 8)
     (h6l : (2 : ℝ) ≤ y6) (h6h : y6 ≤ Real.sqrt 8) :
-    eta_y y1 y2 y6 ^ 2 ≤ eta_y y1Hi y2 y6 ^ 2 := by
+    etaAtEdgeLengths y1 y2 y6 ^ 2 ≤ etaAtEdgeLengths y1Hi y2 y6 ^ 2 := by
   have hs8 : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
   rw [eta_y_sq_eq h1l (le_trans h1le h1h) h2l h2h h6l h6h,
       eta_y_sq_eq (le_trans h1l h1le) h1h h2l h2h h6l h6h]
@@ -65,7 +65,7 @@ theorem eta_y_inner_lt_134 {y1 y2 y6 : ℝ}
     (h1l : (2 : ℝ) ≤ y1) (h1h : y1 ≤ 521 / 200)
     (h2l : (2 : ℝ) ≤ y2) (h2h : y2 ≤ 421 / 200)
     (h6l : (2 : ℝ) ≤ y6) (h6h : y6 ≤ 421 / 200) :
-    eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
+    etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
   have hs8_ge : (2.8284 : ℝ) ≤ Real.sqrt 8 := le_of_lt Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1
   have hs8 : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
   rw [eta_y_sq_eq h1l (by linarith) h2l (by linarith) h6l (by linarith)]
@@ -90,7 +90,7 @@ theorem checkEta126LtAt_sound (y1Hi : OxI.QR) (cur : CBox6) (x : Fin 6 → ℝ)
     (hy1l : (2 : ℝ) ≤ (qrToQ y1Hi : ℝ)) (hy1h : (qrToQ y1Hi : ℝ) ≤ Real.sqrt 8)
     (hdom : RestCornerDom x) (hx : (tBox cur).mem x)
     (hchk : checkEta126LtAt y1Hi cur = true) :
-    eta_y (qrToQ y1Hi : ℝ) (x 1) (x 5) ^ 2 < 1.34 ^ 2 := by
+    etaAtEdgeLengths (qrToQ y1Hi : ℝ) (x 1) (x 5) ^ 2 < 1.34 ^ 2 := by
   have hs8 : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
   have h2b := hdom.2.2.1 1
   have h6b := hdom.2.2.1 5
@@ -249,7 +249,7 @@ private theorem boxSplitPair_sub' {cur : CBox6} (hv : boxValidB cur.lo cur.hi = 
 /-- Optional circumradius bound on the substituted first length and the two current lengths. -/
 def fhbEtaProp (etaY1Hi : Option OxI.QR) (x : Fin 6 → ℝ) : Prop :=
   match etaY1Hi with
-  | some q => eta_y (qrToQ q : ℝ) (x 1) (x 5) ^ 2 < 1.34 ^ 2
+  | some q => etaAtEdgeLengths (qrToQ q : ℝ) (x 1) (x 5) ^ 2 < 1.34 ^ 2
   | none => False
 
 /-- Optional upper cutoff on both inner coordinates. -/
@@ -291,8 +291,8 @@ private theorem fhbLeafGoal_perm (cfg : RestFormulaCfg) (S : Finset (Fin 6))
     | none => rw [hq] at hE; exact hE
     | some q =>
       rw [hq] at hE
-      have heq : eta_y (qrToQ q : ℝ) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
-          eta_y (qrToQ q : ℝ) (z 1) (z 5) ^ 2 := by
+      have heq : etaAtEdgeLengths (qrToQ q : ℝ) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
+          etaAtEdgeLengths (qrToQ q : ℝ) (z 1) (z 5) ^ 2 := by
         unfold permAct cOxIdx3 vec6; exact eta_symm_fhb _ _ _
       linarith
   · refine Or.inr (Or.inr (Or.inr (Or.inr ?_)))
@@ -541,9 +541,9 @@ theorem pin_y1_m0_down (cfg : RestFormulaCfg)
       0 < restDerivTarget 0 cfg (vec6 t y2 y3 y4 y5 y6) ∨
       yOfX rad2X t y2 y3 y4 y5 y6 > 2)
     (hface : 0 < restGamma4F cfg (vec6 y1c y2 y3 y4 y5 y6) ∨
-      yOfX rad2X y1c y2 y3 y4 y5 y6 > 2 ∨ eta_y (2 * hplus) y2 y6 ^ 2 < 1.34 ^ 2) :
+      yOfX rad2X y1c y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths (2 * hplus) y2 y6 ^ 2 < 1.34 ^ 2) :
     0 < restGamma4F cfg (vec6 y1 y2 y3 y4 y5 y6) ∨
-      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ eta_y y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 < 1.34 ^ 2 := by
   have hdom_t : ∀ t : ℝ, y1c ≤ t → t ≤ y1 → RestCornerDom (vec6 t y2 y3 y4 y5 y6) := by
     intro t htl hth
     exact restCornerDom_of_bounds (by simp [vec6]; linarith [two_h0_rat]) (by simp [vec6]; linarith
@@ -621,17 +621,17 @@ theorem pin_axis_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (k : Fin 6) (hk : k =
       → 2 * h0 < z k)
     (hface : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, a i ≤ z i ∧ z i ≤ b i) → z k = a k →
       0 < restGamma4F cfg z ∨ yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨
-        eta_y y1Hi (z 1) (z 5) ^ 2 < 1.34 ^ 2)
+        etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 < 1.34 ^ 2)
     (hbulk : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, a i ≤ z i ∧ z i ≤ b i) → a k < z k →
       0 < restGamma4F cfg z ∨ 0 < restDerivTarget k cfg z ∨
-        yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ eta_y y1Hi (z 1) (z 5) ^ 2 < 1.34 ^ 2)
+        yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 < 1.34 ^ 2)
     (x : Fin 6 → ℝ) (hx : ∀ i : Fin 6, a i ≤ x i ∧ x i ≤ b i) :
     0 < restGamma4F cfg x ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 ∨
-      eta_y y1Hi (x 1) (x 5) ^ 2 < 1.34 ^ 2 := by
+      etaAtEdgeLengths y1Hi (x 1) (x 5) ^ 2 < 1.34 ^ 2 := by
   have hk1 : (1 : Fin 6) ≠ k := by rcases hk with rfl | rfl | rfl <;> decide
   have hk5 : (5 : Fin 6) ≠ k := by rcases hk with rfl | rfl | rfl <;> decide
   have hres := pin_axis_down_left k cfg (c_const := 0) (a := a) (b := b)
-    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ eta_y y1Hi (z 1) (z 5) ^ 2 <
+    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 <
       1.34 ^ 2)
     (fun z hz i => by linarith [((hdom z hz).2.2.1 i).1])
     (fun z hz => (hdom z hz).2.2.2) hlm hgt
@@ -672,23 +672,23 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
     (hgt4 : ∀ b4 : ℝ, lo4 < b4 → b4 ≤ y4 → cfg.lmMask 3 = false → 2 * h0 < b4)
     (hface4 : ∀ a2 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus → P a2 a6 →
       0 < restGamma4F cfg (vec6 y1c a2 2 lo4 2 a6) ∨
-      yOfX rad2X y1c a2 2 lo4 2 a6 > 2 ∨ eta_y y1Hi a2 a6 ^ 2 < 1.34 ^ 2)
+      yOfX rad2X y1c a2 2 lo4 2 a6 > 2 ∨ etaAtEdgeLengths y1Hi a2 a6 ^ 2 < 1.34 ^ 2)
     (hs3 : ∀ a2 b4 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → lo4 < b4 → b4 ≤ y4 → 2 ≤ a6 → a6 ≤ 2 * hminus
       → P a2 a6 →
       0 < restGamma4F cfg (vec6 y1c a2 2 b4 2 a6) ∨ 0 < restDerivTarget 3 cfg (vec6 y1c a2 2 b4 2
         a6) ∨
-      yOfX rad2X y1c a2 2 b4 2 a6 > 2 ∨ eta_y y1Hi a2 a6 ^ 2 < 1.34 ^ 2)
+      yOfX rad2X y1c a2 2 b4 2 a6 > 2 ∨ etaAtEdgeLengths y1Hi a2 a6 ^ 2 < 1.34 ^ 2)
     (hs2 : ∀ a2 b5 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 < b5 → b5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 *
       hminus → P a2 a6 →
       0 < restGamma4F cfg (vec6 y1c a2 2 y4 b5 a6) ∨ 0 < restDerivTarget 4 cfg (vec6 y1c a2 2 y4 b5
         a6) ∨
-      yOfX rad2X y1c a2 2 y4 b5 a6 > 2 ∨ eta_y y1Hi a2 a6 ^ 2 < 1.34 ^ 2)
+      yOfX rad2X y1c a2 2 y4 b5 a6 > 2 ∨ etaAtEdgeLengths y1Hi a2 a6 ^ 2 < 1.34 ^ 2)
     (hs1 : ∀ b3 b5 : ℝ, 2 < b3 → b3 ≤ y3 → 2 < b5 → b5 ≤ y5 →
       0 < restGamma4F cfg (vec6 y1c y2 b3 y4 b5 y6) ∨
       (∃ k ∈ ({2, 4} : Finset (Fin 6)), 0 < restDerivTarget k cfg (vec6 y1c y2 b3 y4 b5 y6)) ∨
-      yOfX rad2X y1c y2 b3 y4 b5 y6 > 2 ∨ eta_y y1Hi y2 y6 ^ 2 < 1.34 ^ 2) :
+      yOfX rad2X y1c y2 b3 y4 b5 y6 > 2 ∨ etaAtEdgeLengths y1Hi y2 y6 ^ 2 < 1.34 ^ 2) :
     0 < restGamma4F cfg (vec6 y1c y2 y3 y4 y5 y6) ∨
-      yOfX rad2X y1c y2 y3 y4 y5 y6 > 2 ∨ eta_y y1Hi y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1c y2 y3 y4 y5 y6 > 2 ∨ etaAtEdgeLengths y1Hi y2 y6 ^ 2 < 1.34 ^ 2 := by
   have hdom_mk : ∀ a2 a3 a4 a5 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a3 → a3 ≤ 2 * hminus →
       lo4 ≤ a4 → a4 ≤ y4 → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       RestCornerDom (vec6 y1c a2 a3 a4 a5 a6) := fun a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l ha4h
@@ -699,7 +699,7 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
   -- Step A: y3 = 2, y5 = 2 for any (a2, a6) satisfying P a2 a6
   have hA : ∀ a2 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus → P a2 a6 →
       0 < restGamma4F cfg (vec6 y1c a2 2 y4 2 a6) ∨
-      yOfX rad2X y1c a2 2 y4 2 a6 > 2 ∨ eta_y y1Hi a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1c a2 2 y4 2 a6 > 2 ∨ etaAtEdgeLengths y1Hi a2 a6 ^ 2 < 1.34 ^ 2 := by
     intro a2 a6 ha2l ha2h ha6l ha6h hPa
     have hEqz : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, vec6 y1c a2 2 lo4 2 a6 i ≤ z i ∧ z i ≤ vec6 y1c a2 2
       y4 2 a6 i) →
@@ -724,7 +724,7 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
   have hB : ∀ a2 b5 a6 : ℝ, 2 ≤ a2 → a2 ≤ 2 * hminus → 2 ≤ b5 → b5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 *
     hminus → P a2 a6 →
       0 < restGamma4F cfg (vec6 y1c a2 2 y4 b5 a6) ∨
-      yOfX rad2X y1c a2 2 y4 b5 a6 > 2 ∨ eta_y y1Hi a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1c a2 2 y4 b5 a6 > 2 ∨ etaAtEdgeLengths y1Hi a2 a6 ^ 2 < 1.34 ^ 2 := by
     intro a2 b5 a6 ha2l ha2h hb5l hb5h ha6l ha6h hPa
     have hEqz : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, vec6 y1c a2 2 y4 2 a6 i ≤ z i ∧ z i ≤ vec6 y1c a2 2
       y4 b5 a6 i) →
@@ -746,7 +746,7 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
   -- Step B': y5 = 2, arbitrary b3 ∈ [2, 2*hminus] by cOxIdx3 mirror of hB!
   have hB' : ∀ b3 : ℝ, 2 ≤ b3 → b3 ≤ 2 * hminus →
       0 < restGamma4F cfg (vec6 y1c y2 b3 y4 2 y6) ∨
-      yOfX rad2X y1c y2 b3 y4 2 y6 > 2 ∨ eta_y y1Hi y2 y6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X y1c y2 b3 y4 2 y6 > 2 ∨ etaAtEdgeLengths y1Hi y2 y6 ^ 2 < 1.34 ^ 2 := by
     intro b3 hb3l hb3h
     have heq : permAct cOxIdx3 (vec6 y1c y2 b3 y4 2 y6) = vec6 y1c y6 2 y4 b3 y2 := by
       funext i; fin_cases i <;> rfl
@@ -763,7 +763,7 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
     funext i; have hzi := hz i; rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> first
       | rfl | (simp only [lo, hi, vec6] at hzi; exact le_antisymm hzi.2 hzi.1)
   exact pos_of_downward_fermat_left (S := {2, 4}) (a := lo) (b := hi)
-    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ eta_y y1Hi (z 1) (z 5) ^ 2 <
+    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 <
       1.34 ^ 2)
     (restGamma4F_continuousOn cfg
       (fun z hz i => by

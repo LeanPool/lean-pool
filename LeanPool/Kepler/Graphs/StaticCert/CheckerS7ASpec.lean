@@ -41,25 +41,25 @@ def scanFinalsGmpAdjAux (vcl : Nat) : List (List Nat) → Nat → Nat → Nat �
   | [a, b, c] :: fs, fsq, acc, adj =>
     let adj' :=
       if Nat.beq vcl a || Nat.beq vcl b || Nat.beq vcl c then
-        Nat.lor adj (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (pow2_16 c)))
+        Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (vertexMaskBit c)))
       else adj
     scanFinalsGmpAdjAux vcl fs fsq (acc + pow16v a + pow16v b + pow16v c) adj'
   | [a, b, c, d] :: fs, fsq, acc, adj =>
     let adj' :=
       if Nat.beq vcl a || Nat.beq vcl b || Nat.beq vcl c || Nat.beq vcl d then
-        Nat.lor adj (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (Nat.lor (pow2_16 c) (pow2_16 d))))
+        Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor (vertexMaskBit c) (vertexMaskBit d))))
       else adj
     scanFinalsGmpAdjAux vcl fs (fsq + 2058) (acc + 16 * (pow16v a + pow16v b + pow16v c + pow16v d)) adj'
   | [a, b, c, d, e] :: fs, fsq, acc, adj =>
     let adj' :=
       if Nat.beq vcl a || Nat.beq vcl b || Nat.beq vcl c || Nat.beq vcl d || Nat.beq vcl e then
-        Nat.lor adj (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (Nat.lor (pow2_16 c) (Nat.lor (pow2_16 d) (pow2_16 e)))))
+        Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor (vertexMaskBit c) (Nat.lor (vertexMaskBit d) (vertexMaskBit e)))))
       else adj
     scanFinalsGmpAdjAux vcl fs (fsq + 4819) (acc + 256 * (pow16v a + pow16v b + pow16v c + pow16v d + pow16v e)) adj'
   | [a, b, c, d, e, g] :: fs, fsq, acc, adj =>
     let adj' :=
       if Nat.beq vcl a || Nat.beq vcl b || Nat.beq vcl c || Nat.beq vcl d || Nat.beq vcl e || Nat.beq vcl g then
-        Nat.lor adj (Nat.lor (pow2_16 a) (Nat.lor (pow2_16 b) (Nat.lor (pow2_16 c) (Nat.lor (pow2_16 d) (Nat.lor (pow2_16 e) (pow2_16 g))))))
+        Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor (vertexMaskBit c) (Nat.lor (vertexMaskBit d) (Nat.lor (vertexMaskBit e) (vertexMaskBit g))))))
       else adj
     scanFinalsGmpAdjAux vcl fs (fsq + 7120) (acc + 4096 * (pow16v a + pow16v b + pow16v c + pow16v d + pow16v e + pow16v g)) adj'
   | f :: fs, fsq, acc, adj =>

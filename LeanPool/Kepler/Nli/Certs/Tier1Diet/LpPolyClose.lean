@@ -91,7 +91,7 @@ private theorem evalPoly_pScale {n : Nat} (k : Nat) (p : Poly n) (t : Fin n → 
       simp only [List.map_cons, evalPoly, Kepler.Nli.Engines.BernPoly.evalListPoly, ih a] at iha ⊢
       rw [iha]; ring
 
-theorem LP3253650737_proved : lpIneqStatement_104 := by
+theorem LP3253650737_proved : lpIneqStatement104 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
   have hx1 : (40000 : ℝ) / 10000 ≤ y1 * y1 ∧ y1 * y1 ≤ (63504 : ℝ) / 10000 := sq_mem (by norm_num
     [h0, hplus]) h1l h1h (by norm_num [h0, hplus]) (by norm_num [h0, hplus])
@@ -110,13 +110,13 @@ theorem LP3253650737_proved : lpIneqStatement_104 := by
     23504, ((10000 : ℝ) * (y5 * y5) - 90601) / 61499, ((10000 : ℝ) * (y6 * y6) - 40000) / 23504]
   have ht : ∀ i : Fin 6, 0 ≤ t i ∧ t i ≤ 1 := by
     intro i; fin_cases i <;> dsimp [t] <;> constructor <;> linarith
-  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound ps_LP3253650737 degs_LP3253650737 tree_LP3253650737
+  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound psLP3253650737 degsLP3253650737 treeLP3253650737
     hdegs_LP3253650737 hcert_LP3253650737 t ht
-  simp only [ps_LP3253650737, List.mem_cons, List.not_mem_nil, or_false] at hp
+  simp only [psLP3253650737, List.mem_cons, List.not_mem_nil, or_false] at hp
   subst hp
-  have heval : evalPoly p_LP3253650737_0 t = (10000^4 : ℝ) * ((38.0 : ℝ) * delta4SquaredY y1 y2 y3
+  have heval : evalPoly pLP3253650737At0 t = (10000^4 : ℝ) * ((38.0 : ℝ) * delta4SquaredY y1 y2 y3
     y4 y5 y6 - 4 * x1DeltaY y1 y2 y3 y4 y5 y6) := by
-    simp only [p_LP3253650737_0, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
+    simp only [pLP3253650737At0, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
       c_evalPoly_pLin, c_evalPoly_pDeltaX, c_evalPoly_pDeltaX4, t, yOfX, deltaX, deltaX4, x1DeltaY,
       x1DeltaX, delta4SquaredY, delta4SquaredX, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val]
@@ -125,7 +125,7 @@ theorem LP3253650737_proved : lpIneqStatement_104 := by
   have hpos' := (mul_pos_iff_of_pos_left (by positivity : (0 : ℝ) < (10000^4 : ℝ))).mp hpos
   linarith
 
-theorem LP8425800388_proved : lpIneqStatement_105 := by
+theorem LP8425800388_proved : lpIneqStatement105 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
   have hx1 : (10000 : ℝ) / 2500 ≤ y1 * y1 ∧ y1 * y1 ≤ (15876 : ℝ) / 2500 := sq_mem (by norm_num [h0,
     hplus]) h1l h1h (by norm_num [h0, hplus]) (by norm_num [h0, hplus])
@@ -144,14 +144,14 @@ theorem LP8425800388_proved : lpIneqStatement_105 := by
     ℝ) * (y5 * y5) - 38025) / 25479, ((2500 : ℝ) * (y6 * y6) - 10000) / 5876]
   have ht : ∀ i : Fin 6, 0 ≤ t i ∧ t i ≤ 1 := by
     intro i; fin_cases i <;> dsimp [t] <;> constructor <;> linarith
-  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound ps_LP8425800388 degs_LP8425800388 tree_LP8425800388
+  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound psLP8425800388 degsLP8425800388 treeLP8425800388
     hdegs_LP8425800388 hcert_LP8425800388 t ht
-  simp only [ps_LP8425800388, List.mem_cons, List.not_mem_nil, or_false] at hp
+  simp only [psLP8425800388, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
   · left
-    have heval : evalPoly p_LP8425800388_0 t = (500 * 2500^4 : ℝ) * ((3.418 : ℝ) * delta4SquaredY y1
+    have heval : evalPoly pLP8425800388At0 t = (500 * 2500^4 : ℝ) * ((3.418 : ℝ) * delta4SquaredY y1
       y2 y3 y4 y5 y6 - 4 * x1DeltaY y1 y2 y3 y4 y5 y6) := by
-      simp only [p_LP8425800388_0, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
+      simp only [pLP8425800388At0, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
         c_evalPoly_pLin, c_evalPoly_pDeltaX, c_evalPoly_pDeltaX4, t, yOfX, deltaX, deltaX4,
         x1DeltaY, x1DeltaX, delta4SquaredY, delta4SquaredX, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val]
@@ -168,7 +168,7 @@ theorem LP8425800388_proved : lpIneqStatement_105 := by
     have hpos' := (mul_pos_iff_of_pos_left (by positivity : (0 : ℝ) < (2500^3 : ℝ))).mp hpos
     linarith
 
-theorem LP8384429938_proved : lpIneqStatement_114 := by
+theorem LP8384429938_proved : lpIneqStatement114 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
   have hx1 : (40000 : ℝ) / 10000 ≤ y1 * y1 ∧ y1 * y1 ≤ (63504 : ℝ) / 10000 := sq_mem (by norm_num
     [h0, hplus]) h1l h1h (by norm_num [h0, hplus]) (by norm_num [h0, hplus])
@@ -187,14 +187,14 @@ theorem LP8384429938_proved : lpIneqStatement_114 := by
     22295, ((10000 : ℝ) * (y5 * y5) - 40000) / 23504, ((10000 : ℝ) * (y6 * y6) - 40000) / 23504]
   have ht : ∀ i : Fin 6, 0 ≤ t i ∧ t i ≤ 1 := by
     intro i; fin_cases i <;> dsimp [t] <;> constructor <;> linarith
-  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound ps_LP8384429938 degs_LP8384429938 tree_LP8384429938
+  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound psLP8384429938 degsLP8384429938 treeLP8384429938
     hdegs_LP8384429938 hcert_LP8384429938 t ht
-  simp only [ps_LP8384429938, List.mem_cons, List.not_mem_nil, or_false] at hp
+  simp only [psLP8384429938, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
   · left
-    have heval : evalPoly p_LP8384429938_0 t = (10000^3 : ℝ) * (yOfX (delta234X (((2 : ℝ) * h0) ^ (2
+    have heval : evalPoly pLP8384429938At0 t = (10000^3 : ℝ) * (yOfX (delta234X (((2 : ℝ) * h0) ^ (2
       : ℕ)) 4 4) y1 y2 y3 y4 y5 y6 - 98) := by
-      simp only [p_LP8384429938_0, c_evalPoly_sub, c_evalPoly_const, c_evalPoly_pLin,
+      simp only [pLP8384429938At0, c_evalPoly_sub, c_evalPoly_const, c_evalPoly_pLin,
         c_evalPoly_pDeltaX, t, yOfX, deltaX, delta234X, h0, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val]
       norm_num; ring
@@ -210,7 +210,7 @@ theorem LP8384429938_proved : lpIneqStatement_114 := by
     have hpos' := (mul_pos_iff_of_pos_left (by positivity : (0 : ℝ) < (10000^2 : ℝ))).mp hpos
     linarith
 
-theorem LP6078657299_proved : lpIneqStatement_115 := by
+theorem LP6078657299_proved : lpIneqStatement115 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
   have hx1 : (2500 : ℝ) / 625 ≤ y1 * y1 ∧ y1 * y1 ≤ (3969 : ℝ) / 625 := sq_mem (by norm_num [h0,
     hplus]) h1l h1h (by norm_num [h0, hplus]) (by norm_num [h0, hplus])
@@ -229,14 +229,14 @@ theorem LP6078657299_proved : lpIneqStatement_115 := by
     (y5 * y5) - 2500) / 1469, ((625 : ℝ) * (y6 * y6) - 2500) / 1469]
   have ht : ∀ i : Fin 6, 0 ≤ t i ∧ t i ≤ 1 := by
     intro i; fin_cases i <;> dsimp [t] <;> constructor <;> linarith
-  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound ps_LP6078657299 degs_LP6078657299 tree_LP6078657299
+  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound psLP6078657299 degsLP6078657299 treeLP6078657299
     hdegs_LP6078657299 hcert_LP6078657299 t ht
-  simp only [ps_LP6078657299, List.mem_cons, List.not_mem_nil, or_false] at hp
+  simp only [psLP6078657299, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
   · left
-    have heval : evalPoly p_LP6078657299_0 t = (100 * 625^4 : ℝ) * ((396.09 : ℝ) * delta4SquaredY y1
+    have heval : evalPoly pLP6078657299At0 t = (100 * 625^4 : ℝ) * ((396.09 : ℝ) * delta4SquaredY y1
       y2 y3 y4 y5 y6 - 4 * x1DeltaY y1 y2 y3 y4 y5 y6) := by
-      simp only [p_LP6078657299_0, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
+      simp only [pLP6078657299At0, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
         c_evalPoly_pLin, c_evalPoly_pDeltaX, c_evalPoly_pDeltaX4, t, yOfX, deltaX, deltaX4,
         x1DeltaY, x1DeltaX, delta4SquaredY, delta4SquaredX, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val]
@@ -253,7 +253,7 @@ theorem LP6078657299_proved : lpIneqStatement_115 := by
     have hpos' := (mul_pos_iff_of_pos_left (by positivity : (0 : ℝ) < (625^3 : ℝ))).mp hpos
     linarith
 
-theorem LP3287695934_proved : lpIneqStatement_122 := by
+theorem LP3287695934_proved : lpIneqStatement122 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
   have hx1 : (190969 : ℝ) / 10000 ≤ y1 * y1 ∧ y1 * y1 ≤ (254016 : ℝ) / 10000 := sq_mem (by norm_num
     [h0, hplus]) h1l h1h (by norm_num [h0, hplus]) (by norm_num [h0, hplus])
@@ -272,19 +272,19 @@ theorem LP3287695934_proved : lpIneqStatement_122 := by
     190512, ((10000 : ℝ) * (y5 * y5) - 40000) / 23504, ((10000 : ℝ) * (y6 * y6) - 40000) / 23504]
   have ht : ∀ i : Fin 6, 0 ≤ t i ∧ t i ≤ 1 := by
     intro i; fin_cases i <;> dsimp [t] <;> constructor <;> linarith
-  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound ps_LP3287695934 degs_LP3287695934 tree_LP3287695934
+  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound psLP3287695934 degsLP3287695934 treeLP3287695934
     hdegs_LP3287695934 hcert_LP3287695934 t ht
-  simp only [ps_LP3287695934, List.mem_cons, List.not_mem_nil, or_false] at hp
+  simp only [psLP3287695934, List.mem_cons, List.not_mem_nil, or_false] at hp
   subst hp
-  have heval : evalPoly p_LP3287695934_0 t = (10000^3 : ℝ) * (-(deltaY y1 y2 y3 y4 y5 y6)) := by
-    simp only [p_LP3287695934_0, c_evalPoly_neg, c_evalPoly_pLin, c_evalPoly_pDeltaX, t, deltaY,
+  have heval : evalPoly pLP3287695934At0 t = (10000^3 : ℝ) * (-(deltaY y1 y2 y3 y4 y5 y6)) := by
+    simp only [pLP3287695934At0, c_evalPoly_neg, c_evalPoly_pLin, c_evalPoly_pDeltaX, t, deltaY,
       deltaX, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     norm_num; ring
   rw [heval] at hpos
   have hpos' := (mul_pos_iff_of_pos_left (by positivity : (0 : ℝ) < (10000^3 : ℝ))).mp hpos
   linarith
 
-theorem LP2570626711_proved : lpIneqStatement_123 := by
+theorem LP2570626711_proved : lpIneqStatement123 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
   have hx1 : (2500 : ℝ) / 625 ≤ y1 * y1 ∧ y1 * y1 ≤ (3969 : ℝ) / 625 := sq_mem (by norm_num [h0,
     hplus]) h1l h1h (by norm_num [h0, hplus]) (by norm_num [h0, hplus])
@@ -306,12 +306,12 @@ theorem LP2570626711_proved : lpIneqStatement_123 := by
     intro i; fin_cases i <;> dsimp [t] <;> constructor <;> linarith
   have htan : delta4Y y1 y2 y3 y4 y5 y6 * delta4Y y1 y2 y3 y4 y5 y6 < (799 / 4000 : ℝ) * (4 * (y1 *
     y1) * deltaY y1 y2 y3 y4 y5 y6) := by
-    obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound ps_LP2570626711 degs_LP2570626711 tree_LP2570626711
+    obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound psLP2570626711 degsLP2570626711 treeLP2570626711
       hdegs_LP2570626711 hcert_LP2570626711 t ht
-    simp only [ps_LP2570626711, List.mem_cons, List.not_mem_nil, or_false] at hp; subst hp
-    have heval : evalPoly p_LP2570626711_0 t = (4000 * 625^4 : ℝ) * ((799 / 4000 : ℝ) * (4 * (y1 *
+    simp only [psLP2570626711, List.mem_cons, List.not_mem_nil, or_false] at hp; subst hp
+    have heval : evalPoly pLP2570626711At0 t = (4000 * 625^4 : ℝ) * ((799 / 4000 : ℝ) * (4 * (y1 *
       y1) * deltaY y1 y2 y3 y4 y5 y6) - delta4Y y1 y2 y3 y4 y5 y6 * delta4Y y1 y2 y3 y4 y5 y6) := by
-      simp only [p_LP2570626711_0, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
+      simp only [pLP2570626711At0, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
         c_evalPoly_pLin, c_evalPoly_pDeltaX, c_evalPoly_pDeltaX4, t, deltaY, delta4Y, yOfX, deltaX,
         deltaX4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, hx4]
       norm_num; ring
@@ -321,7 +321,7 @@ theorem LP2570626711_proved : lpIneqStatement_123 := by
   exact dihY_gt_of_tan2_lt (c := 799 / 4000) (q := 223467 / 500000) (by linarith) (by norm_num) htan
     (by norm_num) (by norm_num) (by have := Real.pi_gt_d20; linarith)
 
-theorem LP9893763499_proved : lpIneqStatement_113 := by
+theorem LP9893763499_proved : lpIneqStatement113 := by
   intro y1 y2 y3 y4 y5 y6 ⟨h1l, h1h⟩ ⟨h2l, h2h⟩ ⟨h3l, h3h⟩ ⟨h4l, h4h⟩ ⟨h5l, h5h⟩ ⟨h6l, h6h⟩
   have hx1 : (40000 : ℝ) / 10000 ≤ y1 * y1 ∧ y1 * y1 ≤ (63504 : ℝ) / 10000 := sq_mem (by norm_num
     [h0, hplus]) h1l h1h (by norm_num [h0, hplus]) (by norm_num [h0, hplus])
@@ -352,18 +352,18 @@ theorem LP9893763499_proved : lpIneqStatement_113 := by
       obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound [Lp989Shard00.q1] Lp989Shard00.d1 (.leaf [(0, 1)])
         Lp989Shard00.h1_deg Lp989Shard00.h1_ok t4 ht4
       simp only [List.mem_singleton] at hp; subst hp
-      have hsc : (16 : ℝ) * evalPoly Lp989Shard00.q1 t4 = evalPoly Lp989Shard00.q1_ast t4 := by
+      have hsc : (16 : ℝ) * evalPoly Lp989Shard00.q1 t4 = evalPoly Lp989Shard00.q1Ast t4 := by
         rw [show (16 : ℝ) = ((16 : ℕ) : ℝ) by norm_num, ← evalPoly_pScale 16, ← Lp989Shard00.hq1_eq,
           evalPoly_pTrim]
-      have hev : evalPoly Lp989Shard00.q1_ast t4 = (10000^3 : ℝ) * (-10 * deltaX4 (y1 * y1) (y2 *
+      have hev : evalPoly Lp989Shard00.q1Ast t4 = (10000^3 : ℝ) * (-10 * deltaX4 (y1 * y1) (y2 *
         y2) (y3 * y3) (y4 * y4) (63504 / 10000) (63504 / 10000) +
           (yOfX (delta234X (((2 : ℝ) * h0) ^ (2 : ℕ)) 4 4) y1 y2 y3 y4 y5 y6 - 98)) := by
-        simp only [Lp989Shard00.q1_ast, c_evalPoly_add, c_evalPoly_sub, c_evalPoly_mul,
+        simp only [Lp989Shard00.q1Ast, c_evalPoly_add, c_evalPoly_sub, c_evalPoly_mul,
           c_evalPoly_const, c_evalPoly_pLin, c_evalPoly_pDeltaX, c_evalPoly_pDeltaX4, t4, yOfX,
           deltaX, deltaX4, delta234X, h0, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.cons_val]
         norm_num; ring
-      have hpos' : 0 < evalPoly Lp989Shard00.q1_ast t4 := by rw [← hsc]; positivity
+      have hpos' : 0 < evalPoly Lp989Shard00.q1Ast t4 := by rw [← hsc]; positivity
       rw [hev] at hpos'
       exact (mul_pos_iff_of_pos_left (by positivity : (0 : ℝ) < (10000^3 : ℝ))).mp hpos'
     have hd4c_neg : deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (63504 / 10000) (63504 / 10000)
@@ -376,32 +376,32 @@ theorem LP9893763499_proved : lpIneqStatement_113 := by
         Lp989Shard00.h01_deg Lp989Shard00.h01_ok t4 ht4
       simp only [Lp989Shard00.ps01, List.mem_cons, List.not_mem_nil, or_false] at hp
       rcases hp with rfl | rfl
-      · have hsc : (1024 : ℝ) * evalPoly Lp989Shard00.p0d t4 = evalPoly Lp989Shard00.p0c_ast t4 :=
+      · have hsc : (1024 : ℝ) * evalPoly Lp989Shard00.p0d t4 = evalPoly Lp989Shard00.p0cAst t4 :=
         by
           rw [show (1024 : ℝ) = ((1024 : ℕ) : ℝ) by norm_num, ← evalPoly_pScale 1024, ←
             Lp989Shard00.hp0c_eq, evalPoly_pTrim]
-        have hev : evalPoly Lp989Shard00.p0c_ast t4 = (100 * 10000^4 : ℝ) * ((396.09 : ℝ) * (deltaX4
+        have hev : evalPoly Lp989Shard00.p0cAst t4 = (100 * 10000^4 : ℝ) * ((396.09 : ℝ) * (deltaX4
           (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (63504 / 10000) (63504 / 10000)) ^ 2 -
             4 * (y1 * y1) * deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (63504 / 10000) (63504 /
               10000)) := by
-          simp only [Lp989Shard00.p0c_ast, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const,
+          simp only [Lp989Shard00.p0cAst, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const,
             c_evalPoly_pSq, c_evalPoly_pLin, c_evalPoly_pDeltaX, c_evalPoly_pDeltaX4, t4, deltaX,
             deltaX4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
           norm_num; ring
-        have hpos' : 0 < evalPoly Lp989Shard00.p0c_ast t4 := by rw [← hsc]; positivity
+        have hpos' : 0 < evalPoly Lp989Shard00.p0cAst t4 := by rw [← hsc]; positivity
         rw [hev] at hpos'
         exact (mul_pos_iff_of_pos_left (by positivity : (0 : ℝ) < (100 * 10000^4 : ℝ))).mp hpos'
       · exfalso
-        have hsc : (16 : ℝ) * evalPoly Lp989Shard00.p1d t4 = evalPoly Lp989Shard00.p1_ast t4 := by
+        have hsc : (16 : ℝ) * evalPoly Lp989Shard00.p1d t4 = evalPoly Lp989Shard00.p1Ast t4 := by
           rw [show (16 : ℝ) = ((16 : ℕ) : ℝ) by norm_num, ← evalPoly_pScale 16, ←
             Lp989Shard00.hp1_eq, evalPoly_pTrim]
-        have hev : evalPoly Lp989Shard00.p1_ast t4 = (10000^3 : ℝ) * (yOfX (delta234X (((2 : ℝ) *
+        have hev : evalPoly Lp989Shard00.p1Ast t4 = (10000^3 : ℝ) * (yOfX (delta234X (((2 : ℝ) *
           h0) ^ (2 : ℕ)) 4 4) y1 y2 y3 y4 y5 y6 - 98) := by
-          simp only [Lp989Shard00.p1_ast, c_evalPoly_sub, c_evalPoly_const, c_evalPoly_pLin,
+          simp only [Lp989Shard00.p1Ast, c_evalPoly_sub, c_evalPoly_const, c_evalPoly_pLin,
             c_evalPoly_pDeltaX, t4, yOfX, deltaX, delta234X, h0, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val]
           norm_num; ring
-        have hpos' : 0 < evalPoly Lp989Shard00.p1_ast t4 := by rw [← hsc]; positivity
+        have hpos' : 0 < evalPoly Lp989Shard00.p1Ast t4 := by rw [← hsc]; positivity
         rw [hev] at hpos'
         have := (mul_pos_iff_of_pos_left (by positivity : (0 : ℝ) < (10000^3 : ℝ))).mp hpos'
         linarith

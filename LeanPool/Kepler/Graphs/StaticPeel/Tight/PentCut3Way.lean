@@ -281,10 +281,10 @@ private theorem pent5_ineq105 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2
 
 /-- Case 0 (`flat_free`): all 5 diagonals `≥ √8` ⟹ `tau ≥ 0.616 ≥ 0.580`. -/
 private theorem pent5_flat_free_tau {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 v3 v4 : V3}
-    (P : Pent5 V hlpfan v0 v1 v2 v3 v4) (hmain : lp_main_estimate)
+    (P : Pent5 V hlpfan v0 v1 v2 v3 v4) (hmain : lpMainEstimate)
     (h0 : sqrt8 ≤ dist v4 v1) (h1 : sqrt8 ≤ dist v0 v2) (h2 : sqrt8 ≤ dist v1 v3)
     (h3 : sqrt8 ≤ dist v2 v4) (h4 : sqrt8 ≤ dist v3 v0) :
-    (0.616 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1)) := by
+    (0.616 : ℝ) ≤ tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1)) := by
   refine ineq_tau5_diags_tauVEF_gen hlpfan hmain.2.2.1 ⟨mem_dartsTl P.hd0, P.hcard⟩ ?_ ?_
   · intro u w huw
     obtain ⟨a, b, hab, _, hmem⟩ := huw
@@ -305,14 +305,14 @@ private theorem pent5_flat_free_tau {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0
     simp only [Set.mem_image, Set.mem_insert_iff, Set.mem_singleton_iff] at hu hw
     have hmE : ∀ {a b : V3}, (a, b) ∈ dart1OfFan V (ESTD V) →
         (a, b) ∈ (hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1) →
-        ({a, b} : Set V3) ∈ ePrime_p2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1))
+        ({a, b} : Set V3) ∈ ePrimeP2 (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1))
           :=
       fun {a b} h1 h2 => ⟨a, b, rfl, h1, h2⟩
-    have he0' : ({v0, v1} : Set V3) ∈ ePrime_p2 (ESTD V) _ := hmE P.hd0 (by rw [P.hface]; simp)
-    have he1' : ({v1, v2} : Set V3) ∈ ePrime_p2 (ESTD V) _ := hmE P.hd1 (by rw [P.hface]; simp)
-    have he2' : ({v2, v3} : Set V3) ∈ ePrime_p2 (ESTD V) _ := hmE P.hd2 (by rw [P.hface]; simp)
-    have he3' : ({v3, v4} : Set V3) ∈ ePrime_p2 (ESTD V) _ := hmE P.hd3 (by rw [P.hface]; simp)
-    have he4' : ({v4, v0} : Set V3) ∈ ePrime_p2 (ESTD V) _ := hmE P.hd4 (by rw [P.hface]; simp)
+    have he0' : ({v0, v1} : Set V3) ∈ ePrimeP2 (ESTD V) _ := hmE P.hd0 (by rw [P.hface]; simp)
+    have he1' : ({v1, v2} : Set V3) ∈ ePrimeP2 (ESTD V) _ := hmE P.hd1 (by rw [P.hface]; simp)
+    have he2' : ({v2, v3} : Set V3) ∈ ePrimeP2 (ESTD V) _ := hmE P.hd2 (by rw [P.hface]; simp)
+    have he3' : ({v3, v4} : Set V3) ∈ ePrimeP2 (ESTD V) _ := hmE P.hd3 (by rw [P.hface]; simp)
+    have he4' : ({v4, v0} : Set V3) ∈ ePrimeP2 (ESTD V) _ := hmE P.hd4 (by rw [P.hface]; simp)
     rcases hu with ⟨_, rfl | rfl | rfl | rfl | rfl, rfl⟩ <;>
     rcases hw with ⟨_, rfl | rfl | rfl | rfl | rfl, rfl⟩ <;>
     first
@@ -338,10 +338,10 @@ and `√8 ≤ dist v2 v4`, splitting along `(v0, v1)` yields:
 4. At `v4`: `azimDart (v4, v0) = dih2Y ‖v0‖ ‖v4‖ ‖v1‖ (dist v4 v1) (dist v0 v1) (dist v4 v0) + ab4`
    with `ab4` satisfying `ineq74` (`y1=‖v4‖, y2=‖v1‖, y3=‖v3‖, y5=dist v3 v4, y6=dist v4 v1`). -/
 private theorem pent5_split1 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 v3 v4 : V3}
-    (P : Pent5 V hlpfan v0 v1 v2 v3 v4) (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (P : Pent5 V hlpfan v0 v1 v2 v3 v4) (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (hd0 : dist v4 v1 ≤ sqrt8) (hd2 : sqrt8 ≤ dist v1 v3) (hd3 : sqrt8 ≤ dist v2 v4) :
     (taum ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1) + 0.477 ≤
-      tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1))) ∧
+      tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1))) ∧
     (azimDart V (ESTD V) (v0, v1) = dihY ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1)) ∧
     (∃ ab1 : ℝ, azimDart V (ESTD V) (v1, v2) =
       dih2Y ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1) + ab1 ∧
@@ -375,7 +375,7 @@ private theorem pent5_split1 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 
   have hd12_1 : (v1, v2) ∈ dart1OfFan V E1 := dart1_subset_splitFanEdge v0 v1 P.hd1
   have hd40_1 : (v4, v0) ∈ dart1OfFan V E1 := dart1_subset_splitFanEdge v0 v1 P.hd4
   -- 1. Triangle tau = taum
-  have hT_tau : tauVEF_p2 V E1 ((hypermapOfFanTl V E1 hfan1).face (v0, v1)) =
+  have hT_tau : tauVEFP2 V E1 ((hypermapOfFanTl V E1 hfan1).face (v0, v1)) =
       taum ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1) := by
     rw [dart3_tauVEF_eq_taum hfan1 hfs1 hsub ⟨mem_dartsTl hd01_1, hexpl.2.2.1⟩]
     have hσ0' : sigmaFan 0 V E1 v0 v1 = v4 := (sigmaFan_split_vw hfan hfs P.hd0 h3).trans P.hσ0
@@ -393,7 +393,7 @@ private theorem pent5_split1 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 
   have hσ12_1 : sigmaFan 0 V E1 v1 v2 = v4 := congrArg Prod.snd hn_sp.2.2.1
   have hσ14_1 : sigmaFan 0 V E1 v1 v4 = v0 := congrArg Prod.snd hn_sp.2.2.2.1
   have hσ40_1 : sigmaFan 0 V E1 v4 v0 = v1 := congrArg Prod.snd hn_sp.2.1
-  have hQ_tau : (0.477 : ℝ) ≤ tauVEF_p2 V E1 ((hypermapOfFanTl V E1 hfan1).face (v4, v1)) := by
+  have hQ_tau : (0.477 : ℝ) ≤ tauVEFP2 V E1 ((hypermapOfFanTl V E1 hfan1).face (v4, v1)) := by
     have hf41_e : fFanPairExt 0 V E1 (v4, v1) = (v1, v2) := by
       unfold fFanPairExt; simp only [hd41_1, ↓reduceIte]; exact hf_sp.2.2.1
     have hu_eq : inverse1SigmaFan 0 V E1 v1 v4 = v2 := by
@@ -481,7 +481,7 @@ splitting sequentially along `(v0, v1)` then `(v2, v3)` yields the exact 3-trian
 private theorem pent5_split2 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 v3 v4 : V3}
     (P : Pent5 V hlpfan v0 v1 v2 v3 v4)
     (_hd0 : dist v4 v1 ≤ sqrt8) (_hd2 : dist v1 v3 ≤ sqrt8) :
-    (tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1)) =
+    (tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face (v0, v1)) =
       taum ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1) +
       taum ‖v2‖ ‖v3‖ ‖v1‖ (dist v1 v3) (dist v1 v2) (dist v2 v3) +
       taum ‖v1‖ ‖v3‖ ‖v4‖ (dist v3 v4) (dist v4 v1) (dist v1 v3)) ∧
@@ -591,24 +591,24 @@ private theorem pent5_split2 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 
       (fun h => P.hne.2.2.2.2.2.2.2.2.2 (congrArg Prod.fst h).symm)
     exact (congrArg Prod.snd h).trans hσ41_1
   -- Tau of all 3 triangles!
-  have hT1_tau : tauVEF_p2 V E1 ((hypermapOfFanTl V E1 hfan1).face (v0, v1)) =
+  have hT1_tau : tauVEFP2 V E1 ((hypermapOfFanTl V E1 hfan1).face (v0, v1)) =
       taum ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1) := by
     rw [dart3_tauVEF_eq_taum hfan1 hfs1 hsub ⟨mem_dartsTl hd01_1, hexpl1.2.2.1⟩]
     obtain ⟨e1, e2, e3, e4, e5, e6⟩ := ys_eq_alt hfan1 hd01_1
     rw [e1, e2, e3, e4, e5, e6, hσ01_1, dist_comm v1 v4, dist_comm v0 v4]
-  have hT2_tau : tauVEF_p2 V E2 ((hypermapOfFanTl V E2 hfan2).face (v2, v3)) =
+  have hT2_tau : tauVEFP2 V E2 ((hypermapOfFanTl V E2 hfan2).face (v2, v3)) =
       taum ‖v2‖ ‖v3‖ ‖v1‖ (dist v1 v3) (dist v1 v2) (dist v2 v3) := by
     rw [dart3_tauVEF_eq_taum hfan2 hfs2 hsub ⟨mem_dartsTl hd23_2, hexpl2.2.2.1⟩]
     obtain ⟨e1, e2, e3, e4, e5, e6⟩ := ys_eq_alt hfan2 hd23_2
     rw [e1, e2, e3, e4, e5, e6, hσ23_2, dist_comm v3 v1, dist_comm v2 v1]
   have hTA_card : ((hypermapOfFanTl V E2 hfan2).face (v1, v3)).ncard = 3 := by
     rw [hexpl2.2.2.2.1, hQ_card]
-  have hTA_tau : tauVEF_p2 V E2 ((hypermapOfFanTl V E2 hfan2).face (v1, v3)) =
+  have hTA_tau : tauVEFP2 V E2 ((hypermapOfFanTl V E2 hfan2).face (v1, v3)) =
       taum ‖v1‖ ‖v3‖ ‖v4‖ (dist v3 v4) (dist v4 v1) (dist v1 v3) := by
     rw [dart3_tauVEF_eq_taum hfan2 hfs2 hsub ⟨mem_dartsTl hd13_2, hTA_card⟩]
     obtain ⟨e1, e2, e3, e4, e5, e6⟩ := ys_eq_alt hfan2 hd13_2
     rw [e1, e2, e3, e4, e5, e6, hσ13_2, dist_comm v1 v4]
-  have htau_tot : tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face (v0, v1)) =
+  have htau_tot : tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hfan).face (v0, v1)) =
       taum ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1) +
       taum ‖v2‖ ‖v3‖ ‖v1‖ (dist v1 v3) (dist v1 v2) (dist v2 v3) +
       taum ‖v1‖ ‖v3‖ ‖v4‖ (dist v3 v4) (dist v4 v1) (dist v1 v3) := by
@@ -704,7 +704,7 @@ private theorem taum_flat_gt_0103 (hlpineq : LpIneqs) {y1 y2 y3 y4 y5 y6 : ℝ}
     (h1 : 2 ≤ y1 ∧ y1 ≤ 2.52) (h2 : 2 ≤ y2 ∧ y2 ≤ 2.52) (h3 : 2 ≤ y3 ∧ y3 ≤ 2.52)
     (h4 : 2.52 ≤ y4 ∧ y4 ≤ sqrt8) (h5 : 2 ≤ y5 ∧ y5 ≤ 2.52) (h6 : 2 ≤ y6 ∧ y6 ≤ 2.52) :
     (0.103 : ℝ) < taum y1 y2 y3 y4 y5 y6 :=
-  (lpIneq_get' hlpineq "6988401556" (by decide) : Kepler.Assembly.lpIneqStatement_076)
+  (lpIneq_get' hlpineq "6988401556" (by decide) : Kepler.Assembly.lpIneqStatement076)
     y1 y2 y3 y4 y5 y6 ⟨by linarith [h1.1], h1.2⟩ ⟨by linarith [h2.1], h2.2⟩
     ⟨by linarith [h3.1], h3.2⟩ h4 ⟨by linarith [h5.1], h5.2⟩ ⟨by linarith [h6.1], h6.2⟩
 
@@ -712,7 +712,7 @@ private theorem taum_apexA_gt_02759 (hlpineq : LpIneqs) {y1 y2 y3 y4 y5 y6 : ℝ
     (h1 : 2 ≤ y1 ∧ y1 ≤ 2.52) (h2 : 2 ≤ y2 ∧ y2 ≤ 2.52) (h3 : 2 ≤ y3 ∧ y3 ≤ 2.52)
     (h4 : 2 ≤ y4 ∧ y4 ≤ 2.52) (h5 : 2.52 ≤ y5 ∧ y5 ≤ sqrt8) (h6 : 2.52 ≤ y6 ∧ y6 ≤ sqrt8) :
     (0.2759 : ℝ) < taum y1 y2 y3 y4 y5 y6 :=
-  (lpIneq_get' hlpineq "8082208587" (by decide) : Kepler.Assembly.lpIneqStatement_069)
+  (lpIneq_get' hlpineq "8082208587" (by decide) : Kepler.Assembly.lpIneqStatement069)
     y1 y2 y3 y4 y5 y6 ⟨by linarith [h1.1], h1.2⟩ ⟨by linarith [h2.1], h2.2⟩
     ⟨by linarith [h3.1], h3.2⟩ ⟨by linarith [h4.1], h4.2⟩ h5 h6
 
@@ -720,12 +720,12 @@ private theorem taum_apexA_gt_02759 (hlpineq : LpIneqs) {y1 y2 y3 y4 y5 y6 : ℝ
 For any dart `d = (v, w) ∈ dart1OfFan V (ESTD V)` of a 5-face of a contravening fan
 `(V, ESTD V)`, `PentCut3WayProp` (`Opp ∨ Apex ∨ Base`) holds with ZERO new NLI. -/
 theorem pent_cut_3way {V : Set V3} (hlpfan : LpFan V (ESTD V))
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {d : V3 × V3} (hd : d ∈ dart1OfFan V (ESTD V))
     (h5 : ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d).ncard = 5) :
     PentCut3WayProp (y1Fan d) (y2Fan d) (y3Fan V (ESTD V) d)
       (y6Fan d) (y5Fan V (ESTD V) d) (azimDart V (ESTD V) d)
-      (tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d)) := by
+      (tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face d)) := by
   rcases d with ⟨v0, v1⟩
   obtain ⟨v2, v3, v4, P⟩ := pent5_of_dart5 hlpfan hd h5
   obtain ⟨e1, e2, e3, _, e5, e6⟩ := ys_eq_alt hlpfan.1 hd
@@ -759,7 +759,7 @@ theorem pent_cut_3way {V : Set V3} (hlpfan : LpFan V (ESTD V))
   · -- Case 2: `a1 ≤ √8, √8 ≤ a3, √8 ≤ a4` (`1B_base` mirror at `P1`) → `Base`
     obtain ⟨htau, -, -, ⟨ab4, haz, hab4⟩⟩ := pent5_split1 P1 hlpineq hmain h1 h3 h4
     rw [hF1] at htau
-    have hbase := pent_base_of_1B (t := tauVEF_p2 V (ESTD V) F) hlpineq
+    have hbase := pent_base_of_1B (t := tauVEFP2 V (ESTD V) F) hlpineq
       P.hn0 P.hn4 P.hn1 P.hn2 P.he4 P.he0 P.he1 ⟨P.hdiag1, h1⟩
       haz rfl (by simpa [dist_comm] using hab4)
       (by
@@ -792,7 +792,7 @@ theorem pent_cut_3way {V : Set V3} (hlpfan : LpFan V (ESTD V))
     obtain ⟨htau, -, -, haz, -, -⟩ := pent5_split2 P1 h1 h3
     rw [hF1] at htau
     have ht2 := taum_flat_gt_0103 hlpineq P1.hn2 P1.hn3 P1.hn1 ⟨P1.hdiag2, h3⟩ P1.he1 P1.he2
-    have hbase := pent_base_of_2B (t := tauVEF_p2 V (ESTD V) F) hlpineq
+    have hbase := pent_base_of_2B (t := tauVEFP2 V (ESTD V) F) hlpineq
       P.hn0 P.hn4 P.hn1 P.hn2 P.he4 P.he0 P.he1 ⟨P.hdiag1, h1⟩ ⟨P.hdiag3, h3⟩
       haz rfl (by rw [dihY_sym23_local])
       (by
@@ -805,20 +805,20 @@ theorem pent_cut_3way {V : Set V3} (hlpfan : LpFan V (ESTD V))
         rw [hts1, htsA]
         have hge : taum ‖v1‖ ‖v2‖ ‖v0‖ (dist v0 v2) (dist v0 v1) (dist v1 v2) +
             taum ‖v2‖ ‖v4‖ ‖v0‖ (dist v4 v0) (dist v0 v2) (dist v2 v4) + 0.103 ≤
-            tauVEF_p2 V (ESTD V) F := by linarith
+            tauVEFP2 V (ESTD V) F := by linarith
         simpa [dist_comm] using hge)
     exact pentCut3Way_sym hbase
   · -- Case 8: `a2 ≤ √8, a4 ≤ √8` (`2B_base` direct at `P2`: `v0` is `P2`'s `v3`!) → `Base`
     obtain ⟨htau, -, -, -, haz, -⟩ := pent5_split2 P2 h2 h4
     rw [hF2] at htau
     have ht1 := taum_flat_gt_0103 hlpineq P2.hn0 P2.hn1 P2.hn4 ⟨P2.hdiag0, h2⟩ P2.he4 P2.he0
-    exact pent_base_of_2B (t := tauVEF_p2 V (ESTD V) F) hlpineq
+    exact pent_base_of_2B (t := tauVEFP2 V (ESTD V) F) hlpineq
       P.hn0 P.hn1 P.hn4 P.hn3 P.he0 P.he4 P.he3 ⟨P.hdiag4, h4⟩ ⟨P.hdiag2, h2⟩
       haz rfl (by simp [dist_comm])
       (by
         have hge : taum ‖v4‖ ‖v0‖ ‖v3‖ (dist v3 v0) (dist v3 v4) (dist v4 v0) +
             taum ‖v3‖ ‖v0‖ ‖v1‖ (dist v0 v1) (dist v1 v3) (dist v3 v0) + 0.103 ≤
-            tauVEF_p2 V (ESTD V) F := by linarith
+            tauVEFP2 V (ESTD V) F := by linarith
         simpa [dist_comm] using hge)
   · -- Case 9: `a3 ≤ √8, a0 ≤ √8` (`2A_apex` at `P3`: `v0` is `P3`'s `v2`!) → `Apex`
     obtain ⟨htau, -, haz, -, -, -⟩ := pent5_split2 P3 h3 h0
@@ -826,17 +826,17 @@ theorem pent_cut_3way {V : Set V3} (hlpfan : LpFan V (ESTD V))
     have ht1 := taum_flat_gt_0103 hlpineq P3.hn0 P3.hn1 P3.hn4 ⟨P3.hdiag0, h3⟩ P3.he4 P3.he0
     have htA := taum_apexA_gt_02759 hlpineq P3.hn1 P3.hn3 P3.hn4 P3.he3 ⟨P3.hdiag0, h3⟩ ⟨P3.hdiag2,
       h0⟩
-    exact pent_apex_of_flat1 (t := tauVEF_p2 V (ESTD V) F) hlpineq
+    exact pent_apex_of_flat1 (t := tauVEFP2 V (ESTD V) F) hlpineq
       P.hn0 P.hn1 P.hn4 P.he0 P.he4 ⟨P.hdiag0, h0⟩
       (by simpa [dist_comm] using haz)
       (by
         have hge : taum ‖v0‖ ‖v1‖ ‖v4‖ (dist v4 v1) (dist v4 v0) (dist v0 v1) + 0.3789 ≤
-            tauVEF_p2 V (ESTD V) F := by linarith
+            tauVEFP2 V (ESTD V) F := by linarith
         simpa [dist_comm] using hge)
   · -- Case 10: `a4 ≤ √8, a1 ≤ √8` (`2C_pivot` at `P4`: `v0` is `P4`'s `v1`!) → `Base`
     obtain ⟨htau, -, -, -, -, haz⟩ := pent5_split2 P4 h4 h1
     rw [hF4] at htau
-    exact pent_base_of_2C (t := tauVEF_p2 V (ESTD V) F)
+    exact pent_base_of_2C (t := tauVEFP2 V (ESTD V) F)
       (af1 := dih2Y ‖v1‖ ‖v0‖ ‖v2‖ (dist v0 v2) (dist v1 v2) (dist v0 v1))
       (aA := dihY ‖v0‖ ‖v2‖ ‖v3‖ (dist v2 v3) (dist v3 v0) (dist v0 v2))
       (af2 := dih2Y ‖v4‖ ‖v0‖ ‖v3‖ (dist v3 v0) (dist v3 v4) (dist v4 v0))
@@ -853,7 +853,7 @@ theorem pent_cut_3way {V : Set V3} (hlpfan : LpFan V (ESTD V))
         have hge : taum ‖v1‖ ‖v0‖ ‖v2‖ (dist v0 v2) (dist v1 v2) (dist v0 v1) +
             taum ‖v0‖ ‖v2‖ ‖v3‖ (dist v2 v3) (dist v3 v0) (dist v0 v2) +
             taum ‖v4‖ ‖v0‖ ‖v3‖ (dist v3 v0) (dist v3 v4) (dist v4 v0) ≤
-            tauVEF_p2 V (ESTD V) F := by rw [hts1, htau]; linarith
+            tauVEFP2 V (ESTD V) F := by rw [hts1, htau]; linarith
         simpa [dist_comm] using hge)
 
 end Kepler.Text.Tame.Tight
@@ -1211,7 +1211,7 @@ theorem kcAzimTriLo (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
     (hlpineq : LpIneqs) {y : V3 × V3} (hy : y ∈ dartOfFan V (ESTD V))
     (h3 : ((kcH V hfan).face y).ncard = 3) :
     (0.852 : ℝ) < azimDart V (ESTD V) y := by
-  have h573 : Kepler.Assembly.lpIneqStatement_090 := lpIneq_get_sa hlpineq "5735387903" (by decide)
+  have h573 : Kepler.Assembly.lpIneqStatement090 := lpIneq_get_sa hlpineq "5735387903" (by decide)
   exact Kepler.Nli.Kc.kcAzimTriLo_of_lp573 h573 V hfan y hc hy h3
 
 theorem kcAzimTriHi (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
@@ -1229,8 +1229,8 @@ theorem kcAzimNontri (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V
 /-! ## §2 Total Node Tau Upper Bound (`≤ 1.541`) -/
 
 theorem kcTausumHi (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hmain : lp_main_estimate) (d : V3 × V3) :
-    setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f) ≤ 1.541 := by
+    (hmain : lpMainEstimate) (d : V3 × V3) :
+    setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEFP2 V (ESTD V) f) ≤ 1.541 := by
   have hlpfan : LpFan V (ESTD V) := contravening_lp_fan_of_fan V hfan hc
   have hfinF : (kcH V hfan).faceSet.Finite := (kcH V hfan).faceSet_finite
   have hfinN : (setOfFaceMeetingNode (kcH V hfan) d).Finite :=
@@ -1238,10 +1238,10 @@ theorem kcTausumHi (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
   have hsub : setOfFaceMeetingNode (kcH V hfan) d ⊆ (kcH V hfan).faceSet := by
     rintro f ⟨y, hy, rfl, _⟩
     exact ((kcH V hfan).mem_darts_iff_face_mem y).mp hy
-  have hnn : ∀ f ∈ (kcH V hfan).faceSet, 0 ≤ tauVEF_p2 V (ESTD V) f :=
+  have hnn : ∀ f ∈ (kcH V hfan).faceSet, 0 ≤ tauVEFP2 V (ESTD V) f :=
     lp_tau_estd hlpfan hc hmain
-  have hle : setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f) ≤
-      setSum (kcH V hfan).faceSet (fun f => tauVEF_p2 V (ESTD V) f) := by
+  have hle : setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEFP2 V (ESTD V) f) ≤
+      setSum (kcH V hfan).faceSet (fun f => tauVEFP2 V (ESTD V) f) := by
     simp only [setSum, hfinN, hfinF, ↓reduceDIte]
     exact Finset.sum_le_sum_of_subset_of_nonneg
       (fun x hx => hfinF.mem_toFinset.mpr (hsub (hfinN.mem_toFinset.mp hx)))
@@ -1265,10 +1265,10 @@ private theorem dart4Box252_sa {V : Set V3} (hfan : FAN 0 V (ESTD V))
 
 /-- Per-dart `Q3` (`1.433 ≤ tauVEF + 0.7573 * azimDart`) directly from `ineq120TauVEF`. -/
 theorem kcQ3_per_dart (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {y : V3 × V3} (hyd : y ∈ dart1OfFan V (ESTD V))
     (h4 : ((kcH V hfan).face y).ncard = 4) :
-    (1.433 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((kcH V hfan).face y) +
+    (1.433 : ℝ) ≤ tauVEFP2 V (ESTD V) ((kcH V hfan).face y) +
       0.7573 * azimDart V (ESTD V) y := by
   have hlpfan := contravening_lp_fan_of_fan V hfan hc
   obtain ⟨hb5, hb6, hb8, hb9⟩ := dart4Box252_sa hfan hyd
@@ -1279,10 +1279,10 @@ theorem kcQ3_per_dart (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening 
 
 /-- Per-dart `Q4` (`-0.777 ≤ tauVEF - 0.453 * azimDart`) directly from `ineq119TauVEF`. -/
 theorem kcQ4_per_dart (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {y : V3 × V3} (hyd : y ∈ dart1OfFan V (ESTD V))
     (h4 : ((kcH V hfan).face y).ncard = 4) :
-    (-0.777 : ℝ) ≤ tauVEF_p2 V (ESTD V) ((kcH V hfan).face y) -
+    (-0.777 : ℝ) ≤ tauVEFP2 V (ESTD V) ((kcH V hfan).face y) -
       0.453 * azimDart V (ESTD V) y := by
   have hlpfan := contravening_lp_fan_of_fan V hfan hc
   obtain ⟨hb5, hb6, hb8, hb9⟩ := dart4Box252_sa hfan hyd
@@ -1326,11 +1326,11 @@ private theorem ybox6_sa {V : Set V3} (hlpfan : LpFan V (ESTD V)) {y : V3 × V3}
 /-- Direct `(5, 0, 0)` node tau lower bound (`0.04 ≤ setSum (setOfFaceMeetingNode H d) tauVEF`)
 via `2.1771` bisection on LP #125 (`4652969746 1`) and LP #124 (`4652969746 2`). -/
 theorem kcCase50_sum (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {d : V3 × V3} (hd : d ∈ (kcH V hfan).darts)
     (h5 : ((kcH V hfan).node d).ncard = 5)
     (hall3 : ∀ y ∈ (kcH V hfan).node d, ((kcH V hfan).face y).ncard = 3) :
-    (0.04 : ℝ) ≤ setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f) :=
+    (0.04 : ℝ) ≤ setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEFP2 V (ESTD V) f) :=
       by
   set H := kcH V hfan
   have hlpfan := contravening_lp_fan_of_fan V hfan hc
@@ -1339,8 +1339,8 @@ theorem kcCase50_sum (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V
   have hsimple : H.Simple := JGTDEBU4 V hc hfan
   have hfinN : (H.node d).Finite := orbitMap_finite H.nodeMap_permutes d
   have hfinF : (setOfFaceMeetingNode H d).Finite := finiteSetOfFaceMeetingNode H d
-  have hsum_eq : setSum (setOfFaceMeetingNode H d) (fun f => tauVEF_p2 V (ESTD V) f) =
-      ∑ y ∈ hfinN.toFinset, tauVEF_p2 V (ESTD V) (H.face y) := by
+  have hsum_eq : setSum (setOfFaceMeetingNode H d) (fun f => tauVEFP2 V (ESTD V) f) =
+      ∑ y ∈ hfinN.toFinset, tauVEFP2 V (ESTD V) (H.face y) := by
     simp only [setSum, hfinF, ↓reduceDIte]
     symm
     refine Finset.sum_bij (fun y _ => H.face y) ?_ ?_ ?_ ?_
@@ -1355,14 +1355,14 @@ theorem kcCase50_sum (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V
       obtain ⟨y, _, rfl, hyn⟩ := hfinF.mem_toFinset.mp hf
       exact ⟨y, hfinN.mem_toFinset.mpr hyn, rfl⟩
     · intro _ _; rfl
-  have htau_eq : ∀ y ∈ H.node d, tauVEF_p2 V (ESTD V) (H.face y) =
+  have htau_eq : ∀ y ∈ H.node d, tauVEFP2 V (ESTD V) (H.face y) =
       taum (y1Fan y) (y2Fan y) (y3Fan V (ESTD V) y) (y4Fan V (ESTD V) y)
         (y5Fan V (ESTD V) y) (y6Fan y) := by
     intro y hyn
     have hyk : y ∈ dartsK 3 H := ⟨node_mem_darts H hd hyn, hall3 y hyn⟩
     have hnn := ineq_tau3_tauVEF_std V hlpfan hmain.2.1 y hyk
     have h1 := dart3_tauFan_eq_taum hfan hfs hsub hyk hnn
-    have h2 : tauVEF_p2 V (ESTD V) (H.face y) =
+    have h2 : tauVEFP2 V (ESTD V) (H.face y) =
         Kepler.Text.LP.GeoCore.Point.lptauFan V (ESTD V) (H.face y) := by
       unfold Kepler.Text.LP.GeoCore.Point.lptauFan; rw [abs_of_nonneg hnn]
     rw [h2]; exact h1
@@ -1378,23 +1378,23 @@ theorem kcCase50_sum (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V
   · obtain ⟨y0, hy0n, hy0gt⟩ := hex
     have hy0d1 : y0 ∈ dart1OfFan V (ESTD V) := dartsTl_mem (node_mem_darts H hd hy0n)
     obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_sa hlpfan hy0d1
-    have h125 : Kepler.Assembly.lpIneqStatement_125 := lpIneq_get_sa hlpineq "4652969746 1" (by
+    have h125 : Kepler.Assembly.lpIneqStatement125 := lpIneq_get_sa hlpineq "4652969746 1" (by
       decide)
     have hlp := h125 _ _ _ _ _ _ b1 b2 b3 ⟨le_of_lt hy0gt, b4.2⟩ b5 b6
     rw [← htau_eq y0 hy0n] at hlp
-    have hnn : ∀ y ∈ hfinN.toFinset, 0 ≤ tauVEF_p2 V (ESTD V) (H.face y) := fun y hy => by
+    have hnn : ∀ y ∈ hfinN.toFinset, 0 ≤ tauVEFP2 V (ESTD V) (H.face y) := fun y hy => by
       have hyn := hfinN.mem_toFinset.mp hy
       exact ineq_tau3_tauVEF_std V hlpfan hmain.2.1 y ⟨node_mem_darts H hd hyn, hall3 y hyn⟩
-    have hge : tauVEF_p2 V (ESTD V) (H.face y0) ≤
-        ∑ y ∈ hfinN.toFinset, tauVEF_p2 V (ESTD V) (H.face y) :=
+    have hge : tauVEFP2 V (ESTD V) (H.face y0) ≤
+        ∑ y ∈ hfinN.toFinset, tauVEFP2 V (ESTD V) (H.face y) :=
       Finset.single_le_sum hnn (hfinN.mem_toFinset.mpr hy0n)
     linarith
   · push Not at hex
-    have h124 : Kepler.Assembly.lpIneqStatement_124 := lpIneq_get_sa hlpineq "4652969746 2" (by
+    have h124 : Kepler.Assembly.lpIneqStatement124 := lpIneq_get_sa hlpineq "4652969746 2" (by
       decide)
     have hpt : ∀ y ∈ hfinN.toFinset,
         (0.04 : ℝ) / 5 + 0.312 * (azimDart V (ESTD V) y - 2 * Real.pi / 5) ≤
-          tauVEF_p2 V (ESTD V) (H.face y) := by
+          tauVEFP2 V (ESTD V) (H.face y) := by
       intro y hy
       have hyn := hfinN.mem_toFinset.mp hy
       have hyd1 : y ∈ dart1OfFan V (ESTD V) := dartsTl_mem (node_mem_darts H hd hyn)

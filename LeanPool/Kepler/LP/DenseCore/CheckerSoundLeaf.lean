@@ -42,7 +42,7 @@ private def slot64 (x k : Nat) : Nat :=
   Nat.land (Nat.shiftRight x (Nat.shiftLeft k 6)) MASK64
 
 private def slot128 (x k : Nat) : Nat :=
-  Nat.land (Nat.shiftRight x (Nat.shiftLeft k 7)) PN_MASK
+  Nat.land (Nat.shiftRight x (Nat.shiftLeft k 7)) PNMASK
 
 private theorem slot64_eq_div_mod (x k : Nat) :
     slot64 x k = (x / 2 ^ (64 * k)) % 2 ^ 64 := by
@@ -54,7 +54,7 @@ private theorem slot64_eq_div_mod (x k : Nat) :
 
 private theorem slot128_eq_div_mod (x k : Nat) :
     slot128 x k = (x / 2 ^ (128 * k)) % 2 ^ 128 := by
-  unfold slot128 PN_MASK
+  unfold slot128 PNMASK
   rw [nat_land_def, nat_shr_def, nat_shl_def, Nat.shiftRight_eq_div_pow, Nat.shiftLeft_eq]
   have h1 : k * 2 ^ 7 = 128 * k := by omega
   have h2 : (340282366920938463463374607431768211455 : Nat) = 2 ^ 128 - 1 := by decide
@@ -141,7 +141,7 @@ private theorem slotMatch_add {a64 a128 tot k d : Nat}
     rw [heq]
 
 private theorem slot_shift_eq (p64 p128 : Nat) (h : ∀ k, slot64 p64 k = slot128 p128 k) :
-    Nat.land p64 MASK64 = Nat.land p128 PN_MASK ∧
+    Nat.land p64 MASK64 = Nat.land p128 PNMASK ∧
     (∀ k, slot64 (Nat.shiftRight p64 64) k = slot128 (Nat.shiftRight p128 128) k) := by
   refine ⟨?_, fun k => ?_⟩
   · have h0 := h 0; simpa [slot64, slot128] using h0
@@ -223,7 +223,7 @@ private theorem closeYn64_eq (dps : DenseDynState) (c200 c218 c236 c252 : Nat)
     obtain ⟨hn0, hns⟩ := slot_shift_eq n64 n128 hn
     rw [closeYn64_cons, hp0, hn0]
     simp only [closeSeqYn, closeSlot]
-    cases Nat.ble (Nat.land n128 PN_MASK) (Nat.land p128 PN_MASK) <;>
+    cases Nat.ble (Nat.land n128 PNMASK) (Nat.land p128 PNMASK) <;>
       exact ih _ _ _ _ _ _ hps hns
 
 private theorem closeLn64_eq (sBnd sRowSub : Nat) (k : Nat)
@@ -244,7 +244,7 @@ private theorem closeLn64_eq (sBnd sRowSub : Nat) (k : Nat)
     obtain ⟨hn0, hns⟩ := slot_shift_eq n64 n128 hn
     simp only [closeLn64, closeSeqLn]
     simp only [hp0, hn0, ble_succ_eq_blt]
-    cases Nat.blt (Nat.land p128 PN_MASK) (Nat.add (Nat.land n128 PN_MASK) sRowSub) <;>
+    cases Nat.blt (Nat.land p128 PNMASK) (Nat.add (Nat.land n128 PNMASK) sRowSub) <;>
       exact ih _ _ _ _ _ hps hns
 
 private theorem closeConst64_eq (lo hi : Nat) (k : Nat)
@@ -265,7 +265,7 @@ private theorem closeConst64_eq (lo hi : Nat) (k : Nat)
     obtain ⟨hn0, hns⟩ := slot_shift_eq n64 n128 hn
     simp only [closeConst64, closeSeqConst, closeSlot]
     simp only [hp0, hn0]
-    cases Nat.ble (Nat.land n128 PN_MASK) (Nat.land p128 PN_MASK) <;>
+    cases Nat.ble (Nat.land n128 PNMASK) (Nat.land p128 PNMASK) <;>
       exact ih _ _ _ _ _ _ hps hns
 
 private theorem closeYe64_cons (dps : DenseDynState) (c200 c225 c252 c300 s8Lo s8Hi ec : Nat)
@@ -307,7 +307,7 @@ private theorem closeYe64_eq (dps : DenseDynState) (c200 c225 c252 c300 s8Lo s8H
     rw [closeYe64_cons, hp0, hn0]
     simp only [closeSeqYe, closeSlot]
     cases Nat.beq ec 2 <;> cases Nat.beq ec 1 <;>
-      cases Nat.ble (Nat.land n128 PN_MASK) (Nat.land p128 PN_MASK) <;>
+      cases Nat.ble (Nat.land n128 PNMASK) (Nat.land p128 PNMASK) <;>
       exact ih (Nat.succ ei) _ _ _ _ _ _ hps hns
 
 private theorem closeZLo64_eq (hi : Nat) (k : Nat)
@@ -333,7 +333,7 @@ private theorem closeZLo64_eq (hi : Nat) (k : Nat)
     cases hp128 : Nat.beq p128 0 with
     | false =>
       simp only [hp0, hn0, ble_succ_eq_blt, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
-      cases Nat.blt (Nat.land p128 PN_MASK) (Nat.land n128 PN_MASK) <;>
+      cases Nat.blt (Nat.land p128 PNMASK) (Nat.land n128 PNMASK) <;>
         exact ih _ _ _ _ _ hps hns
     | true =>
       have hp128_eq : p128 = 0 := Nat.beq_eq.mp hp128
@@ -350,19 +350,19 @@ private theorem closeZLo64_eq (hi : Nat) (k : Nat)
       | false =>
         simp only [hn0, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
         have hneg_if :
-            Bool.rec (motive := fun _ => Nat) (Nat.add gp (Nat.mul (Nat.land n128 PN_MASK) hi)) gp
-              (Nat.beq (Nat.land n128 PN_MASK) 0) =
-            if Nat.blt (Nat.land 0 PN_MASK) (Nat.land n128 PN_MASK) = true then
-              Nat.add gp (Nat.mul (Nat.sub (Nat.land n128 PN_MASK) (Nat.land 0 PN_MASK)) hi)
+            Bool.rec (motive := fun _ => Nat) (Nat.add gp (Nat.mul (Nat.land n128 PNMASK) hi)) gp
+              (Nat.beq (Nat.land n128 PNMASK) 0) =
+            if Nat.blt (Nat.land 0 PNMASK) (Nat.land n128 PNMASK) = true then
+              Nat.add gp (Nat.mul (Nat.sub (Nat.land n128 PNMASK) (Nat.land 0 PNMASK)) hi)
             else gp := by
-          have hz0 : Nat.land 0 PN_MASK = 0 := rfl
+          have hz0 : Nat.land 0 PNMASK = 0 := rfl
           rw [hz0]
-          cases hne : Nat.beq (Nat.land n128 PN_MASK) 0
-          · have hgt : Nat.blt 0 (Nat.land n128 PN_MASK) = true := by
-              rw [Nat.blt_eq]; have : Nat.land n128 PN_MASK ≠ 0 := fun hz => by rw [hz] at hne; cases hne
+          cases hne : Nat.beq (Nat.land n128 PNMASK) 0
+          · have hgt : Nat.blt 0 (Nat.land n128 PNMASK) = true := by
+              rw [Nat.blt_eq]; have : Nat.land n128 PNMASK ≠ 0 := fun hz => by rw [hz] at hne; cases hne
               omega
             rw [hgt]; rfl
-          · have hz : Nat.land n128 PN_MASK = 0 := Nat.beq_eq.mp hne
+          · have hz : Nat.land n128 PNMASK = 0 := Nat.beq_eq.mp hne
             rw [hz]; rfl
         rw [hneg_if]
         exact ih 0 _ 0 _ _ hps hns
@@ -448,10 +448,10 @@ private theorem finish64_eq (dgc : DenseGraphCache) (dps : DenseDynState)
       have hsP := (hmP hP).2
       have hsN := (hmN hN).2
       have hpr_ok : (Nat.blt (prToNat pr) 3 || Nat.blt 7 (prToNat pr)) = false := by cases pr <;> rfl
-      have hlimP : Nat.blt t1.totP PN_LIMIT = true := by
-        rw [Nat.blt_eq, ← htP]; have : LIM64 < PN_LIMIT := (by decide); omega
-      have hlimN : Nat.blt t1.totN PN_LIMIT = true := by
-        rw [Nat.blt_eq, ← htN]; have : LIM64 < PN_LIMIT := (by decide); omega
+      have hlimP : Nat.blt t1.totP PNLIMIT = true := by
+        rw [Nat.blt_eq, ← htP]; have : LIM64 < PNLIMIT := (by decide); omega
+      have hlimN : Nat.blt t1.totN PNLIMIT = true := by
+        rw [Nat.blt_eq, ← htN]; have : LIM64 < PNLIMIT := (by decide); omega
       unfold checkDenseLeafSpec
       rw [hpr_ok, hrun]
       simp only [Bool.false_eq_true, ↓reduceIte]
@@ -709,103 +709,103 @@ local macro "row_tac" rk:ident : tactic => `(tactic| (
        intro aN' tN' hNF
        with_reducible exact row_cont_inv hcont hall (by sinvP hP0) hNF)))
 
-private theorem rowK_0_spec : RowStepSpec rowK_0 (DenseFam.m3 DenseFamM3.RHA) := by row_tac rowK_0
+private theorem rowK_0_spec : RowStepSpec rowK0 (DenseFam.m3 DenseFamM3.RHA) := by row_tac rowK0
 private theorem rowK_1_spec : RowStepSpec rowK_1 (DenseFam.m3 DenseFamM3.RHB) := by row_tac rowK_1
 private theorem rowK_2_spec : RowStepSpec rowK_2 (DenseFam.m3 DenseFamM3.azim_sum) := by row_tac rowK_2
-private theorem rowK_3_spec : RowStepSpec rowK_3 (DenseFam.m3 DenseFamM3.azim_sum_neg) := by row_tac rowK_3
-private theorem rowK_4_spec : RowStepSpec rowK_4 (DenseFam.m3 DenseFamM3.ineq106) := by row_tac rowK_4
-private theorem rowK_5_spec : RowStepSpec rowK_5 (DenseFam.m3 DenseFamM3.ineq107) := by row_tac rowK_5
-private theorem rowK_6_spec : RowStepSpec rowK_6 (DenseFam.m3 DenseFamM3.ineq108) := by row_tac rowK_6
-private theorem rowK_7_spec : RowStepSpec rowK_7 (DenseFam.m3 DenseFamM3.ineq109) := by row_tac rowK_7
-private theorem rowK_9_spec : RowStepSpec rowK_9 (DenseFam.m3 DenseFamM3.ineq111) := by row_tac rowK_9
-private theorem rowK_10_spec : RowStepSpec rowK_10 (DenseFam.m3 DenseFamM3.ineq112) := by row_tac rowK_10
-private theorem rowK_11_spec : RowStepSpec rowK_11 (DenseFam.m3 DenseFamM3.ineq113) := by row_tac rowK_11
-private theorem rowK_12_spec : RowStepSpec rowK_12 (DenseFam.m3 DenseFamM3.ineq114) := by row_tac rowK_12
-private theorem rowK_13_spec : RowStepSpec rowK_13 (DenseFam.m3 DenseFamM3.ineq115) := by row_tac rowK_13
-private theorem rowK_15_spec : RowStepSpec rowK_15 (DenseFam.m3 DenseFamM3.ineq117) := by row_tac rowK_15
-private theorem rowK_16_spec : RowStepSpec rowK_16 (DenseFam.m3 DenseFamM3.ineq119) := by row_tac rowK_16
-private theorem rowK_17_spec : RowStepSpec rowK_17 (DenseFam.m3 DenseFamM3.ineq120) := by row_tac rowK_17
-private theorem rowK_18_spec : RowStepSpec rowK_18 (DenseFam.m3 DenseFamM3.ln_def) := by row_tac rowK_18
-private theorem rowK_19_spec : RowStepSpec rowK_19 (DenseFam.m3 DenseFamM3.ln_def_neg) := by row_tac rowK_19
-private theorem rowK_20_spec : RowStepSpec rowK_20 (DenseFam.m3 DenseFamM3.rhazim_sum) := by row_tac rowK_20
-private theorem rowK_21_spec : RowStepSpec rowK_21 (DenseFam.m3 DenseFamM3.rhazim_sum_neg) := by row_tac rowK_21
-private theorem rowK_22_spec : RowStepSpec rowK_22 (DenseFam.m3 DenseFamM3.rho_def) := by row_tac rowK_22
-private theorem rowK_23_spec : RowStepSpec rowK_23 (DenseFam.m3 DenseFamM3.rho_def_neg) := by row_tac rowK_23
-private theorem rowK_25_spec : RowStepSpec rowK_25 (DenseFam.m3 DenseFamM3.sol_sum3_neg) := by row_tac rowK_25
-private theorem rowK_32_spec : RowStepSpec rowK_32 (DenseFam.m3 DenseFamM3.tau4) := by row_tac rowK_32
-private theorem rowK_33_spec : RowStepSpec rowK_33 (DenseFam.m3 DenseFamM3.tau5) := by row_tac rowK_33
-private theorem rowK_34_spec : RowStepSpec rowK_34 (DenseFam.m3 DenseFamM3.tau6) := by row_tac rowK_34
-private theorem rowK_36_spec : RowStepSpec rowK_36 (DenseFam.m3 DenseFamM3.tau_sum3_neg) := by row_tac rowK_36
-private theorem rowK_38_spec : RowStepSpec rowK_38 (DenseFam.m3 DenseFamM3.tau_sum4_neg) := by row_tac rowK_38
-private theorem rowK_40_spec : RowStepSpec rowK_40 (DenseFam.m3 DenseFamM3.tau_sum5_neg) := by row_tac rowK_40
-private theorem rowK_42_spec : RowStepSpec rowK_42 (DenseFam.m3 DenseFamM3.tau_sum6_neg) := by row_tac rowK_42
-private theorem rowK_43_spec : RowStepSpec rowK_43 (DenseFam.m2 DenseFamM2.crossdiag) := by row_tac rowK_43
-private theorem rowK_44_spec : RowStepSpec rowK_44 (DenseFam.m2 DenseFamM2.ineq100) := by row_tac rowK_44
-private theorem rowK_45_spec : RowStepSpec rowK_45 (DenseFam.m2 DenseFamM2.ineq101) := by row_tac rowK_45
-private theorem rowK_46_spec : RowStepSpec rowK_46 (DenseFam.m2 DenseFamM2.ineq102) := by row_tac rowK_46
-private theorem rowK_47_spec : RowStepSpec rowK_47 (DenseFam.m2 DenseFamM2.ineq103) := by row_tac rowK_47
-private theorem rowK_48_spec : RowStepSpec rowK_48 (DenseFam.m2 DenseFamM2.ineq104) := by row_tac rowK_48
-private theorem rowK_49_spec : RowStepSpec rowK_49 (DenseFam.m2 DenseFamM2.ineq105) := by row_tac rowK_49
-private theorem rowK_50_spec : RowStepSpec rowK_50 (DenseFam.m2 DenseFamM2.ineq118) := by row_tac rowK_50
-private theorem rowK_52_spec : RowStepSpec rowK_52 (DenseFam.m2 DenseFamM2.ineq17) := by row_tac rowK_52
-private theorem rowK_54_spec : RowStepSpec rowK_54 (DenseFam.m2 DenseFamM2.ineq21) := by row_tac rowK_54
-private theorem rowK_55_spec : RowStepSpec rowK_55 (DenseFam.m2 DenseFamM2.ineq3) := by row_tac rowK_55
-private theorem rowK_57_spec : RowStepSpec rowK_57 (DenseFam.m2 DenseFamM2.ineq31) := by row_tac rowK_57
-private theorem rowK_58_spec : RowStepSpec rowK_58 (DenseFam.m2 DenseFamM2.ineq35) := by row_tac rowK_58
-private theorem rowK_59_spec : RowStepSpec rowK_59 (DenseFam.m2 DenseFamM2.ineq38) := by row_tac rowK_59
-private theorem rowK_62_spec : RowStepSpec rowK_62 (DenseFam.m2 DenseFamM2.ineq49) := by row_tac rowK_62
-private theorem rowK_64_spec : RowStepSpec rowK_64 (DenseFam.m2 DenseFamM2.ineq53) := by row_tac rowK_64
-private theorem rowK_65_spec : RowStepSpec rowK_65 (DenseFam.m2 DenseFamM2.ineq6) := by row_tac rowK_65
-private theorem rowK_67_spec : RowStepSpec rowK_67 (DenseFam.m2 DenseFamM2.ineq73) := by row_tac rowK_67
-private theorem rowK_68_spec : RowStepSpec rowK_68 (DenseFam.m2 DenseFamM2.ineq74) := by row_tac rowK_68
-private theorem rowK_69_spec : RowStepSpec rowK_69 (DenseFam.m2 DenseFamM2.ineq75) := by row_tac rowK_69
-private theorem rowK_70_spec : RowStepSpec rowK_70 (DenseFam.m2 DenseFamM2.ineq76) := by row_tac rowK_70
-private theorem rowK_71_spec : RowStepSpec rowK_71 (DenseFam.m2 DenseFamM2.ineq82) := by row_tac rowK_71
-private theorem rowK_74_spec : RowStepSpec rowK_74 (DenseFam.m2 DenseFamM2.ineq85) := by row_tac rowK_74
-private theorem rowK_75_spec : RowStepSpec rowK_75 (DenseFam.m2 DenseFamM2.ineq86) := by row_tac rowK_75
-private theorem rowK_79_spec : RowStepSpec rowK_79 (DenseFam.m2 DenseFamM2.ineq95) := by row_tac rowK_79
-private theorem rowK_80_spec : RowStepSpec rowK_80 (DenseFam.m2 DenseFamM2.ineq96) := by row_tac rowK_80
-private theorem rowK_82_spec : RowStepSpec rowK_82 (DenseFam.m2 DenseFamM2.ineq98) := by row_tac rowK_82
-private theorem rowK_83_spec : RowStepSpec rowK_83 (DenseFam.m2 DenseFamM2.ineq99) := by row_tac rowK_83
-private theorem rowK_84_spec : RowStepSpec rowK_84 (DenseFam.m2 DenseFamM2.perimZ) := by row_tac rowK_84
-private theorem rowK_85_spec : RowStepSpec rowK_85 (DenseFam.m2 DenseFamM2.tau5h) := by row_tac rowK_85
-private theorem rowK_86_spec : RowStepSpec rowK_86 (DenseFam.m2 DenseFamM2.tauB4h) := by row_tac rowK_86
-private theorem rowK_88_spec : RowStepSpec rowK_88 (DenseFam.mx DenseFamMX.RHBHI) := by row_tac rowK_88
-private theorem rowK_89_spec : RowStepSpec rowK_89 (DenseFam.mx DenseFamMX.RHBLO) := by row_tac rowK_89
-private theorem rowK_90_spec : RowStepSpec rowK_90 (DenseFam.mx DenseFamMX.ineq0) := by row_tac rowK_90
-private theorem rowK_91_spec : RowStepSpec rowK_91 (DenseFam.mx DenseFamMX.ineq1) := by row_tac rowK_91
-private theorem rowK_92_spec : RowStepSpec rowK_92 (DenseFam.mx DenseFamMX.ineq10) := by row_tac rowK_92
-private theorem rowK_93_spec : RowStepSpec rowK_93 (DenseFam.mx DenseFamMX.ineq11) := by row_tac rowK_93
-private theorem rowK_94_spec : RowStepSpec rowK_94 (DenseFam.mx DenseFamMX.ineq13) := by row_tac rowK_94
-private theorem rowK_96_spec : RowStepSpec rowK_96 (DenseFam.mx DenseFamMX.ineq15) := by row_tac rowK_96
-private theorem rowK_97_spec : RowStepSpec rowK_97 (DenseFam.mx DenseFamMX.ineq16) := by row_tac rowK_97
-private theorem rowK_98_spec : RowStepSpec rowK_98 (DenseFam.mx DenseFamMX.ineq18) := by row_tac rowK_98
-private theorem rowK_101_spec : RowStepSpec rowK_101 (DenseFam.mx DenseFamMX.ineq22) := by row_tac rowK_101
-private theorem rowK_102_spec : RowStepSpec rowK_102 (DenseFam.mx DenseFamMX.ineq23) := by row_tac rowK_102
-private theorem rowK_104_spec : RowStepSpec rowK_104 (DenseFam.mx DenseFamMX.ineq25) := by row_tac rowK_104
-private theorem rowK_106_spec : RowStepSpec rowK_106 (DenseFam.mx DenseFamMX.ineq27) := by row_tac rowK_106
-private theorem rowK_109_spec : RowStepSpec rowK_109 (DenseFam.mx DenseFamMX.ineq32) := by row_tac rowK_109
-private theorem rowK_110_spec : RowStepSpec rowK_110 (DenseFam.mx DenseFamMX.ineq33) := by row_tac rowK_110
-private theorem rowK_115_spec : RowStepSpec rowK_115 (DenseFam.mx DenseFamMX.ineq40) := by row_tac rowK_115
-private theorem rowK_117_spec : RowStepSpec rowK_117 (DenseFam.mx DenseFamMX.ineq42) := by row_tac rowK_117
-private theorem rowK_118_spec : RowStepSpec rowK_118 (DenseFam.mx DenseFamMX.ineq43) := by row_tac rowK_118
-private theorem rowK_119_spec : RowStepSpec rowK_119 (DenseFam.mx DenseFamMX.ineq45) := by row_tac rowK_119
-private theorem rowK_121_spec : RowStepSpec rowK_121 (DenseFam.mx DenseFamMX.ineq47) := by row_tac rowK_121
-private theorem rowK_122_spec : RowStepSpec rowK_122 (DenseFam.mx DenseFamMX.ineq48) := by row_tac rowK_122
-private theorem rowK_124_spec : RowStepSpec rowK_124 (DenseFam.mx DenseFamMX.ineq50) := by row_tac rowK_124
-private theorem rowK_126_spec : RowStepSpec rowK_126 (DenseFam.mx DenseFamMX.ineq54) := by row_tac rowK_126
-private theorem rowK_127_spec : RowStepSpec rowK_127 (DenseFam.mx DenseFamMX.ineq55) := by row_tac rowK_127
-private theorem rowK_129_spec : RowStepSpec rowK_129 (DenseFam.mx DenseFamMX.ineq57) := by row_tac rowK_129
-private theorem rowK_133_spec : RowStepSpec rowK_133 (DenseFam.mx DenseFamMX.ineq61) := by row_tac rowK_133
-private theorem rowK_135_spec : RowStepSpec rowK_135 (DenseFam.mx DenseFamMX.ineq63) := by row_tac rowK_135
-private theorem rowK_140_spec : RowStepSpec rowK_140 (DenseFam.mx DenseFamMX.ineq68) := by row_tac rowK_140
-private theorem rowK_141_spec : RowStepSpec rowK_141 (DenseFam.mx DenseFamMX.ineq69) := by row_tac rowK_141
-private theorem rowK_145_spec : RowStepSpec rowK_145 (DenseFam.mx DenseFamMX.ineq79) := by row_tac rowK_145
-private theorem rowK_146_spec : RowStepSpec rowK_146 (DenseFam.mx DenseFamMX.ineq8) := by row_tac rowK_146
-private theorem rowK_147_spec : RowStepSpec rowK_147 (DenseFam.mx DenseFamMX.ineq80) := by row_tac rowK_147
-private theorem rowK_148_spec : RowStepSpec rowK_148 (DenseFam.mx DenseFamMX.ineq81) := by row_tac rowK_148
-private theorem rowK_154_spec : RowStepSpec rowK_154 (DenseFam.mx DenseFamMX.yy1) := by row_tac rowK_154
-private theorem rowK_155_spec : RowStepSpec rowK_155 (DenseFam.mx DenseFamMX.yy2) := by row_tac rowK_155
+private theorem rowK_3_spec : RowStepSpec rowK3 (DenseFam.m3 DenseFamM3.azim_sum_neg) := by row_tac rowK3
+private theorem rowK_4_spec : RowStepSpec rowK4 (DenseFam.m3 DenseFamM3.ineq106) := by row_tac rowK4
+private theorem rowK_5_spec : RowStepSpec rowK5 (DenseFam.m3 DenseFamM3.ineq107) := by row_tac rowK5
+private theorem rowK_6_spec : RowStepSpec rowK6 (DenseFam.m3 DenseFamM3.ineq108) := by row_tac rowK6
+private theorem rowK_7_spec : RowStepSpec rowK7 (DenseFam.m3 DenseFamM3.ineq109) := by row_tac rowK7
+private theorem rowK_9_spec : RowStepSpec rowK9 (DenseFam.m3 DenseFamM3.ineq111) := by row_tac rowK9
+private theorem rowK_10_spec : RowStepSpec rowK10 (DenseFam.m3 DenseFamM3.ineq112) := by row_tac rowK10
+private theorem rowK_11_spec : RowStepSpec rowK11 (DenseFam.m3 DenseFamM3.ineq113) := by row_tac rowK11
+private theorem rowK_12_spec : RowStepSpec rowK12 (DenseFam.m3 DenseFamM3.ineq114) := by row_tac rowK12
+private theorem rowK_13_spec : RowStepSpec rowK13 (DenseFam.m3 DenseFamM3.ineq115) := by row_tac rowK13
+private theorem rowK_15_spec : RowStepSpec rowK15 (DenseFam.m3 DenseFamM3.ineq117) := by row_tac rowK15
+private theorem rowK_16_spec : RowStepSpec rowK16 (DenseFam.m3 DenseFamM3.ineq119) := by row_tac rowK16
+private theorem rowK_17_spec : RowStepSpec rowK17 (DenseFam.m3 DenseFamM3.ineq120) := by row_tac rowK17
+private theorem rowK_18_spec : RowStepSpec rowK18 (DenseFam.m3 DenseFamM3.ln_def) := by row_tac rowK18
+private theorem rowK_19_spec : RowStepSpec rowK19 (DenseFam.m3 DenseFamM3.ln_def_neg) := by row_tac rowK19
+private theorem rowK_20_spec : RowStepSpec rowK20 (DenseFam.m3 DenseFamM3.rhazim_sum) := by row_tac rowK20
+private theorem rowK_21_spec : RowStepSpec rowK21 (DenseFam.m3 DenseFamM3.rhazim_sum_neg) := by row_tac rowK21
+private theorem rowK_22_spec : RowStepSpec rowK22 (DenseFam.m3 DenseFamM3.rho_def) := by row_tac rowK22
+private theorem rowK_23_spec : RowStepSpec rowK23 (DenseFam.m3 DenseFamM3.rho_def_neg) := by row_tac rowK23
+private theorem rowK_25_spec : RowStepSpec rowK25 (DenseFam.m3 DenseFamM3.sol_sum3_neg) := by row_tac rowK25
+private theorem rowK_32_spec : RowStepSpec rowK32 (DenseFam.m3 DenseFamM3.tau4) := by row_tac rowK32
+private theorem rowK_33_spec : RowStepSpec rowK33 (DenseFam.m3 DenseFamM3.tau5) := by row_tac rowK33
+private theorem rowK_34_spec : RowStepSpec rowK34 (DenseFam.m3 DenseFamM3.tau6) := by row_tac rowK34
+private theorem rowK_36_spec : RowStepSpec rowK36 (DenseFam.m3 DenseFamM3.tau_sum3_neg) := by row_tac rowK36
+private theorem rowK_38_spec : RowStepSpec rowK38 (DenseFam.m3 DenseFamM3.tau_sum4_neg) := by row_tac rowK38
+private theorem rowK_40_spec : RowStepSpec rowK40 (DenseFam.m3 DenseFamM3.tau_sum5_neg) := by row_tac rowK40
+private theorem rowK_42_spec : RowStepSpec rowK42 (DenseFam.m3 DenseFamM3.tau_sum6_neg) := by row_tac rowK42
+private theorem rowK_43_spec : RowStepSpec rowK43 (DenseFam.m2 DenseFamM2.crossdiag) := by row_tac rowK43
+private theorem rowK_44_spec : RowStepSpec rowK44 (DenseFam.m2 DenseFamM2.ineq100) := by row_tac rowK44
+private theorem rowK_45_spec : RowStepSpec rowK45 (DenseFam.m2 DenseFamM2.ineq101) := by row_tac rowK45
+private theorem rowK_46_spec : RowStepSpec rowK46 (DenseFam.m2 DenseFamM2.ineq102) := by row_tac rowK46
+private theorem rowK_47_spec : RowStepSpec rowK47 (DenseFam.m2 DenseFamM2.ineq103) := by row_tac rowK47
+private theorem rowK_48_spec : RowStepSpec rowK48 (DenseFam.m2 DenseFamM2.ineq104) := by row_tac rowK48
+private theorem rowK_49_spec : RowStepSpec rowK49 (DenseFam.m2 DenseFamM2.ineq105) := by row_tac rowK49
+private theorem rowK_50_spec : RowStepSpec rowK50 (DenseFam.m2 DenseFamM2.ineq118) := by row_tac rowK50
+private theorem rowK_52_spec : RowStepSpec rowK52 (DenseFam.m2 DenseFamM2.ineq17) := by row_tac rowK52
+private theorem rowK_54_spec : RowStepSpec rowK54 (DenseFam.m2 DenseFamM2.ineq21) := by row_tac rowK54
+private theorem rowK_55_spec : RowStepSpec rowK55 (DenseFam.m2 DenseFamM2.ineq3) := by row_tac rowK55
+private theorem rowK_57_spec : RowStepSpec rowK57 (DenseFam.m2 DenseFamM2.ineq31) := by row_tac rowK57
+private theorem rowK_58_spec : RowStepSpec rowK58 (DenseFam.m2 DenseFamM2.ineq35) := by row_tac rowK58
+private theorem rowK_59_spec : RowStepSpec rowK59 (DenseFam.m2 DenseFamM2.ineq38) := by row_tac rowK59
+private theorem rowK_62_spec : RowStepSpec rowK62 (DenseFam.m2 DenseFamM2.ineq49) := by row_tac rowK62
+private theorem rowK_64_spec : RowStepSpec rowK64 (DenseFam.m2 DenseFamM2.ineq53) := by row_tac rowK64
+private theorem rowK_65_spec : RowStepSpec rowK65 (DenseFam.m2 DenseFamM2.ineq6) := by row_tac rowK65
+private theorem rowK_67_spec : RowStepSpec rowK67 (DenseFam.m2 DenseFamM2.ineq73) := by row_tac rowK67
+private theorem rowK_68_spec : RowStepSpec rowK68 (DenseFam.m2 DenseFamM2.ineq74) := by row_tac rowK68
+private theorem rowK_69_spec : RowStepSpec rowK69 (DenseFam.m2 DenseFamM2.ineq75) := by row_tac rowK69
+private theorem rowK_70_spec : RowStepSpec rowK70 (DenseFam.m2 DenseFamM2.ineq76) := by row_tac rowK70
+private theorem rowK_71_spec : RowStepSpec rowK71 (DenseFam.m2 DenseFamM2.ineq82) := by row_tac rowK71
+private theorem rowK_74_spec : RowStepSpec rowK74 (DenseFam.m2 DenseFamM2.ineq85) := by row_tac rowK74
+private theorem rowK_75_spec : RowStepSpec rowK75 (DenseFam.m2 DenseFamM2.ineq86) := by row_tac rowK75
+private theorem rowK_79_spec : RowStepSpec rowK79 (DenseFam.m2 DenseFamM2.ineq95) := by row_tac rowK79
+private theorem rowK_80_spec : RowStepSpec rowK80 (DenseFam.m2 DenseFamM2.ineq96) := by row_tac rowK80
+private theorem rowK_82_spec : RowStepSpec rowK82 (DenseFam.m2 DenseFamM2.ineq98) := by row_tac rowK82
+private theorem rowK_83_spec : RowStepSpec rowK83 (DenseFam.m2 DenseFamM2.ineq99) := by row_tac rowK83
+private theorem rowK_84_spec : RowStepSpec rowK84 (DenseFam.m2 DenseFamM2.perimZ) := by row_tac rowK84
+private theorem rowK_85_spec : RowStepSpec rowK85 (DenseFam.m2 DenseFamM2.tau5h) := by row_tac rowK85
+private theorem rowK_86_spec : RowStepSpec rowK86 (DenseFam.m2 DenseFamM2.tauB4h) := by row_tac rowK86
+private theorem rowK_88_spec : RowStepSpec rowK88 (DenseFam.mx DenseFamMX.RHBHI) := by row_tac rowK88
+private theorem rowK_89_spec : RowStepSpec rowK89 (DenseFam.mx DenseFamMX.RHBLO) := by row_tac rowK89
+private theorem rowK_90_spec : RowStepSpec rowK90 (DenseFam.mx DenseFamMX.ineq0) := by row_tac rowK90
+private theorem rowK_91_spec : RowStepSpec rowK91 (DenseFam.mx DenseFamMX.ineq1) := by row_tac rowK91
+private theorem rowK_92_spec : RowStepSpec rowK92 (DenseFam.mx DenseFamMX.ineq10) := by row_tac rowK92
+private theorem rowK_93_spec : RowStepSpec rowK93 (DenseFam.mx DenseFamMX.ineq11) := by row_tac rowK93
+private theorem rowK_94_spec : RowStepSpec rowK94 (DenseFam.mx DenseFamMX.ineq13) := by row_tac rowK94
+private theorem rowK_96_spec : RowStepSpec rowK96 (DenseFam.mx DenseFamMX.ineq15) := by row_tac rowK96
+private theorem rowK_97_spec : RowStepSpec rowK97 (DenseFam.mx DenseFamMX.ineq16) := by row_tac rowK97
+private theorem rowK_98_spec : RowStepSpec rowK98 (DenseFam.mx DenseFamMX.ineq18) := by row_tac rowK98
+private theorem rowK_101_spec : RowStepSpec rowK101 (DenseFam.mx DenseFamMX.ineq22) := by row_tac rowK101
+private theorem rowK_102_spec : RowStepSpec rowK102 (DenseFam.mx DenseFamMX.ineq23) := by row_tac rowK102
+private theorem rowK_104_spec : RowStepSpec rowK104 (DenseFam.mx DenseFamMX.ineq25) := by row_tac rowK104
+private theorem rowK_106_spec : RowStepSpec rowK106 (DenseFam.mx DenseFamMX.ineq27) := by row_tac rowK106
+private theorem rowK_109_spec : RowStepSpec rowK109 (DenseFam.mx DenseFamMX.ineq32) := by row_tac rowK109
+private theorem rowK_110_spec : RowStepSpec rowK110 (DenseFam.mx DenseFamMX.ineq33) := by row_tac rowK110
+private theorem rowK_115_spec : RowStepSpec rowK115 (DenseFam.mx DenseFamMX.ineq40) := by row_tac rowK115
+private theorem rowK_117_spec : RowStepSpec rowK117 (DenseFam.mx DenseFamMX.ineq42) := by row_tac rowK117
+private theorem rowK_118_spec : RowStepSpec rowK118 (DenseFam.mx DenseFamMX.ineq43) := by row_tac rowK118
+private theorem rowK_119_spec : RowStepSpec rowK119 (DenseFam.mx DenseFamMX.ineq45) := by row_tac rowK119
+private theorem rowK_121_spec : RowStepSpec rowK121 (DenseFam.mx DenseFamMX.ineq47) := by row_tac rowK121
+private theorem rowK_122_spec : RowStepSpec rowK122 (DenseFam.mx DenseFamMX.ineq48) := by row_tac rowK122
+private theorem rowK_124_spec : RowStepSpec rowK124 (DenseFam.mx DenseFamMX.ineq50) := by row_tac rowK124
+private theorem rowK_126_spec : RowStepSpec rowK126 (DenseFam.mx DenseFamMX.ineq54) := by row_tac rowK126
+private theorem rowK_127_spec : RowStepSpec rowK127 (DenseFam.mx DenseFamMX.ineq55) := by row_tac rowK127
+private theorem rowK_129_spec : RowStepSpec rowK129 (DenseFam.mx DenseFamMX.ineq57) := by row_tac rowK129
+private theorem rowK_133_spec : RowStepSpec rowK133 (DenseFam.mx DenseFamMX.ineq61) := by row_tac rowK133
+private theorem rowK_135_spec : RowStepSpec rowK135 (DenseFam.mx DenseFamMX.ineq63) := by row_tac rowK135
+private theorem rowK_140_spec : RowStepSpec rowK140 (DenseFam.mx DenseFamMX.ineq68) := by row_tac rowK140
+private theorem rowK_141_spec : RowStepSpec rowK141 (DenseFam.mx DenseFamMX.ineq69) := by row_tac rowK141
+private theorem rowK_145_spec : RowStepSpec rowK145 (DenseFam.mx DenseFamMX.ineq79) := by row_tac rowK145
+private theorem rowK_146_spec : RowStepSpec rowK146 (DenseFam.mx DenseFamMX.ineq8) := by row_tac rowK146
+private theorem rowK_147_spec : RowStepSpec rowK147 (DenseFam.mx DenseFamMX.ineq80) := by row_tac rowK147
+private theorem rowK_148_spec : RowStepSpec rowK148 (DenseFam.mx DenseFamMX.ineq81) := by row_tac rowK148
+private theorem rowK_154_spec : RowStepSpec rowK154 (DenseFam.mx DenseFamMX.yy1) := by row_tac rowK154
+private theorem rowK_155_spec : RowStepSpec rowK155 (DenseFam.mx DenseFamMX.yy2) := by row_tac rowK155
 
 private abbrev GrpStepSpec
     (gf : DenseGraphCache → DenseDynState → Prec → Nat → Nat → Nat → Nat →
@@ -831,7 +831,7 @@ private abbrev GrpStepSpec
            | some fam => match denseRowStep dgc dps (prToNat pr) fam i mult t gp gn with
              | none => none | some (t', gp', gn') => runDenseRows dgc dps (prToNat pr) rest t' gp' gn')
 
-private theorem grpK_0_spec : GrpStepSpec grpK_0 0 := by
+private theorem grpK_0_spec : GrpStepSpec grpK0 0 := by
   intro dgc dps pr s1 lo i mult hlo hcode allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   match lo with
   | 0 => exact rowK_0_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
@@ -891,7 +891,7 @@ private theorem grpK_2_spec : GrpStepSpec grpK_2 32 := by
   | 14 => exact rowK_46_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   | 15 => exact rowK_47_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   | n + 16 => omega
-private theorem grpK_3_spec : GrpStepSpec grpK_3 48 := by
+private theorem grpK_3_spec : GrpStepSpec grpK3 48 := by
   intro dgc dps pr s1 lo i mult hlo hcode allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   match lo with
   | 0 => exact rowK_48_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
@@ -911,7 +911,7 @@ private theorem grpK_3_spec : GrpStepSpec grpK_3 48 := by
   | 14 => exact rowK_62_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   | 15 => exact hnone.symm
   | n + 16 => omega
-private theorem grpK_4_spec : GrpStepSpec grpK_4 64 := by
+private theorem grpK_4_spec : GrpStepSpec grpK4 64 := by
   intro dgc dps pr s1 lo i mult hlo hcode allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   match lo with
   | 0 => exact rowK_64_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
@@ -931,7 +931,7 @@ private theorem grpK_4_spec : GrpStepSpec grpK_4 64 := by
   | 14 => exact hnone.symm
   | 15 => exact rowK_79_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   | n + 16 => omega
-private theorem grpK_5_spec : GrpStepSpec grpK_5 80 := by
+private theorem grpK_5_spec : GrpStepSpec grpK5 80 := by
   intro dgc dps pr s1 lo i mult hlo hcode allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   match lo with
   | 0 => exact rowK_80_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
@@ -951,7 +951,7 @@ private theorem grpK_5_spec : GrpStepSpec grpK_5 80 := by
   | 14 => exact rowK_94_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   | 15 => exact hnone.symm
   | n + 16 => omega
-private theorem grpK_6_spec : GrpStepSpec grpK_6 96 := by
+private theorem grpK_6_spec : GrpStepSpec grpK6 96 := by
   intro dgc dps pr s1 lo i mult hlo hcode allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   match lo with
   | 0 => exact rowK_96_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
@@ -971,7 +971,7 @@ private theorem grpK_6_spec : GrpStepSpec grpK_6 96 := by
   | 14 => exact rowK_110_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   | 15 => exact hnone.symm
   | n + 16 => omega
-private theorem grpK_7_spec : GrpStepSpec grpK_7 112 := by
+private theorem grpK_7_spec : GrpStepSpec grpK7 112 := by
   intro dgc dps pr s1 lo i mult hlo hcode allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   match lo with
   | 0 => exact hnone.symm
@@ -991,7 +991,7 @@ private theorem grpK_7_spec : GrpStepSpec grpK_7 112 := by
   | 14 => exact rowK_126_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   | 15 => exact rowK_127_spec dgc dps pr s1 i mult allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   | n + 16 => omega
-private theorem grpK_8_spec : GrpStepSpec grpK_8 128 := by
+private theorem grpK_8_spec : GrpStepSpec grpK8 128 := by
   intro dgc dps pr s1 lo i mult hlo hcode allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   match lo with
   | 0 => exact hnone.symm
@@ -1011,7 +1011,7 @@ private theorem grpK_8_spec : GrpStepSpec grpK_8 128 := by
   | 14 => exact hnone.symm
   | 15 => exact hnone.symm
   | n + 16 => omega
-private theorem grpK_9_spec : GrpStepSpec grpK_9 144 := by
+private theorem grpK_9_spec : GrpStepSpec grpK9 144 := by
   intro dgc dps pr s1 lo i mult hlo hcode allRows rest cont ret hs1 hnone hcont aP aN tP tN gp gn t hall htP htN hmP hmN
   match lo with
   | 0 => exact hnone.symm
@@ -1240,30 +1240,30 @@ private theorem stepRowCmdK_eq (dgc : DenseGraphCache) (dps : DenseDynState)
     (pr : Prec) (s1 : Nat) (hdims : dimsOkK dgc = true) (cmd : RowCmd)
     (aP aN tP tN gp gn : Nat) (cont : Nat → Nat → Nat → Nat → Nat → Nat → Bool) :
     (match cmd with
-      | .r0 i m => rowK_0 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r13 i m => rowK_13 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r36 i m => rowK_36 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r22 i m => rowK_22 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r20 i m => rowK_20 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r5 i m => rowK_5 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r18 i m => rowK_18 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r6 i m => rowK_6 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r25 i m => rowK_25 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r9 i m => rowK_9 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r7 i m => rowK_7 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r10 i m => rowK_10 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r0 i m => rowK0 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r13 i m => rowK13 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r36 i m => rowK36 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r22 i m => rowK22 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r20 i m => rowK20 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r5 i m => rowK5 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r18 i m => rowK18 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r6 i m => rowK6 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r25 i m => rowK25 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r9 i m => rowK9 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r7 i m => rowK7 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r10 i m => rowK10 dgc dps pr s1 i m aP aN tP tN gp gn cont
       | .r2 i m => rowK_2 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r19 i m => rowK_19 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r3 i m => rowK_3 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r12 i m => rowK_12 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r46 i m => rowK_46 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r38 i m => rowK_38 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r148 i m => rowK_148 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r145 i m => rowK_145 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r74 i m => rowK_74 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r17 i m => rowK_17 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r45 i m => rowK_45 dgc dps pr s1 i m aP aN tP tN gp gn cont
-      | .r147 i m => rowK_147 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r19 i m => rowK19 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r3 i m => rowK3 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r12 i m => rowK12 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r46 i m => rowK46 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r38 i m => rowK38 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r148 i m => rowK148 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r145 i m => rowK145 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r74 i m => rowK74 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r17 i m => rowK17 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r45 i m => rowK45 dgc dps pr s1 i m aP aN tP tN gp gn cont
+      | .r147 i m => rowK147 dgc dps pr s1 i m aP aN tP tN gp gn cont
       | .other w => stepRowK dgc dps pr s1 w aP aN tP tN gp gn cont) =
     stepRowK dgc dps pr s1 cmd.toWord aP aN tP tN gp gn cont := by
   have hd := dimsOkK_spec hdims
@@ -1272,16 +1272,16 @@ private theorem stepRowCmdK_eq (dgc : DenseGraphCache) (dps : DenseDynState)
       (let hi := Nat.shiftRight fc 4
        let lo := Nat.land fc 15
        Bool.casesOn (Nat.beq (Nat.land hi 8) 0)
-         (Bool.casesOn (Nat.beq (Nat.land hi 4) 0) rowK_fail
-           (Bool.casesOn (Nat.beq (Nat.land hi 2) 0) rowK_fail
-             (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpK_9 dgc dps pr s1 lo i m) (grpK_8 dgc dps pr s1 lo i m))))
+         (Bool.casesOn (Nat.beq (Nat.land hi 4) 0) rowKFail
+           (Bool.casesOn (Nat.beq (Nat.land hi 2) 0) rowKFail
+             (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpK9 dgc dps pr s1 lo i m) (grpK8 dgc dps pr s1 lo i m))))
          (Bool.casesOn (Nat.beq (Nat.land hi 4) 0)
            (Bool.casesOn (Nat.beq (Nat.land hi 2) 0)
-             (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpK_7 dgc dps pr s1 lo i m) (grpK_6 dgc dps pr s1 lo i m))
-             (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpK_5 dgc dps pr s1 lo i m) (grpK_4 dgc dps pr s1 lo i m)))
+             (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpK7 dgc dps pr s1 lo i m) (grpK6 dgc dps pr s1 lo i m))
+             (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpK5 dgc dps pr s1 lo i m) (grpK4 dgc dps pr s1 lo i m)))
            (Bool.casesOn (Nat.beq (Nat.land hi 2) 0)
-             (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpK_3 dgc dps pr s1 lo i m) (grpK_2 dgc dps pr s1 lo i m))
-             (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpK_1 dgc dps pr s1 lo i m) (grpK_0 dgc dps pr s1 lo i m))))
+             (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpK3 dgc dps pr s1 lo i m) (grpK_2 dgc dps pr s1 lo i m))
+             (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpK_1 dgc dps pr s1 lo i m) (grpK0 dgc dps pr s1 lo i m))))
          aP aN tP tN gp gn cont) := by
     intro fc i m hle hi
     have hfc : fc < 256 := by omega
@@ -1291,53 +1291,53 @@ private theorem stepRowCmdK_eq (dgc : DenseGraphCache) (dps : DenseDynState)
     simp only [hble]
   cases cmd with
   | r0 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 0 i m (by decide) hi]; rfl
-              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_0; rw [ble_succ_false_of_ge hd.2.2.1 hi]
+              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK0; rw [ble_succ_false_of_ge hd.2.2.1 hi]
   | r13 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 13 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_13; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK13; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r36 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 36 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_36; rw [ble_succ_false_of_ge hd.2.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK36; rw [ble_succ_false_of_ge hd.2.1 hi]
   | r22 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 22 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_22; rw [ble_succ_false_of_ge hd.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK22; rw [ble_succ_false_of_ge hd.1 hi]
   | r20 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 20 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_20; rw [ble_succ_false_of_ge hd.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK20; rw [ble_succ_false_of_ge hd.1 hi]
   | r5 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 5 i m (by decide) hi]; rfl
-              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_5; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK5; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r18 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 18 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_18; rw [ble_succ_false_of_ge hd.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK18; rw [ble_succ_false_of_ge hd.1 hi]
   | r6 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 6 i m (by decide) hi]; rfl
-              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_6; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK6; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r25 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 25 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_25; rw [ble_succ_false_of_ge hd.2.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK25; rw [ble_succ_false_of_ge hd.2.1 hi]
   | r9 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 9 i m (by decide) hi]; rfl
-              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_9; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK9; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r7 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 7 i m (by decide) hi]; rfl
-              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_7; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK7; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r10 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 10 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_10; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK10; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r2 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 2 i m (by decide) hi]; rfl
               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_2; rw [ble_succ_false_of_ge hd.1 hi]
   | r19 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 19 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_19; rw [ble_succ_false_of_ge hd.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK19; rw [ble_succ_false_of_ge hd.1 hi]
   | r3 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 3 i m (by decide) hi]; rfl
-              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_3; rw [ble_succ_false_of_ge hd.1 hi]
+              · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK3; rw [ble_succ_false_of_ge hd.1 hi]
   | r12 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 12 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_12; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK12; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r46 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 46 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_46; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK46; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r38 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 38 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_38; rw [ble_succ_false_of_ge hd.2.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK38; rw [ble_succ_false_of_ge hd.2.1 hi]
   | r148 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 148 i m (by decide) hi]; rfl
-                · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_148; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+                · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK148; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r145 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 145 i m (by decide) hi]; rfl
-                · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_145; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+                · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK145; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r74 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 74 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_74; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK74; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r17 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 17 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_17; rw [ble_succ_false_of_ge hd.2.2.2.2.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK17; rw [ble_succ_false_of_ge hd.2.2.2.2.1 hi]
   | r45 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 45 i m (by decide) hi]; rfl
-               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_45; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+               · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK45; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | r147 i m => dsimp only; by_cases hi : i < 128; · rw [RowCmd.toWord, step_lt 147 i m (by decide) hi]; rfl
-                · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK_147; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
+                · rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowK_156]; unfold rowK147; rw [ble_succ_false_of_ge hd.2.2.2.1 hi]
   | other w => rfl
 
 private theorem runDenseRowsCmdK_eq (dgc : DenseGraphCache) (dps : DenseDynState)
@@ -1507,21 +1507,21 @@ private theorem guard_peel_p {p : Prop} [Decidable p] {b : Bool} {ret : Option (
   · rw [ite_eq_right hp] at hb; cases hb
 private theorem mul_64_comm (j : Nat) : j * 2 ^ 6 = 64 * j := Nat.mul_comm j 64
 private theorem mul_128_comm (j : Nat) : j * 2 ^ 7 = 128 * j := Nat.mul_comm j 128
-private theorem k3_eq : K3_64 = 1 + 2 ^ 64 + 2 ^ 128 := by rw [K3_64]
-private theorem k4_eq : K4_64 = 1 + 2 ^ 64 + 2 ^ 128 + 2 ^ 192 := by rw [K4_64]
-private theorem k5_eq : K5_64 = 1 + 2 ^ 64 + 2 ^ 128 + 2 ^ 192 + 2 ^ 256 := by rw [K5_64]
-private theorem k6_eq : K6_64 = 1 + 2 ^ 64 + 2 ^ 128 + 2 ^ 192 + 2 ^ 256 + 2 ^ 320 := by rw [K6_64]
+private theorem k3_eq : K3At64 = 1 + 2 ^ 64 + 2 ^ 128 := by rw [K3At64]
+private theorem k4_eq : K4At64 = 1 + 2 ^ 64 + 2 ^ 128 + 2 ^ 192 := by rw [K4At64]
+private theorem k5_eq : K5At64 = 1 + 2 ^ 64 + 2 ^ 128 + 2 ^ 192 + 2 ^ 256 := by rw [K5At64]
+private theorem k6_eq : K6At64 = 1 + 2 ^ 64 + 2 ^ 128 + 2 ^ 192 + 2 ^ 256 + 2 ^ 320 := by rw [K6At64]
 private theorem add_shift_pow (d e m : Nat) : d * 2 ^ m * 2 ^ e = d * 2 ^ (m + e) := by rw [Nat.mul_assoc, ← Nat.pow_add]
 private theorem slotMatch_addK_aux {a64 a128 tot d j : Nat} (hm : SlotMatch a64 a128 tot) (hlim : tot + d < LIM64) :
     SlotMatch (a64 + d * 2 ^ (64 * j)) (a128 + d * 2 ^ (128 * j)) (tot + d) := by
   simpa only [nat_add_def, nat_shl_def, Nat.shiftLeft_eq, mul_64_comm, mul_128_comm] using slotMatch_add (k := j) (d := d) hm hlim
 private theorem si_addK3N {aN tN k d : Nat} {t : PNTree8} (h0 : SInv aN tN t.accN t.totN) :
-    SInv (Nat.add aN (Nat.shiftLeft (Nat.mul d K3_64) (Nat.shiftLeft k 6))) (Nat.add tN (Nat.mul 3 d))
+    SInv (Nat.add aN (Nat.shiftLeft (Nat.mul d K3At64) (Nat.shiftLeft k 6))) (Nat.add tN (Nat.mul 3 d))
       (addNList [k, Nat.add k 1, Nat.add k 2] d t).accN (addNList [k, Nat.add k 1, Nat.add k 2] d t).totN := by
   refine ⟨by change _ = (addAccList [k, Nat.add k 1, Nat.add k 2] d t.accN t.totN).2; simp only [addAccList, nat_add_def, nat_mul_def]; rw [h0.1]; omega, fun hlim => ?_⟩
   rw [nat_add_def, nat_mul_def] at hlim
   have s := slotMatch_addK_aux (j := k+2) (d := d) (slotMatch_addK_aux (j := k+1) (d := d) (slotMatch_addK_aux (j := k) (d := d) (h0.2 (by omega)) (by omega)) (by omega)) (by omega)
-  have ha : Nat.add aN (Nat.shiftLeft (Nat.mul d K3_64) (Nat.shiftLeft k 6)) = aN + d * 2^(64*k) + d * 2^(64*(k+1)) + d * 2^(64*(k+2)) := by
+  have ha : Nat.add aN (Nat.shiftLeft (Nat.mul d K3At64) (Nat.shiftLeft k 6)) = aN + d * 2^(64*k) + d * 2^(64*(k+1)) + d * 2^(64*(k+2)) := by
     rw [nat_add_def, nat_shl_def, nat_mul_def, k3_eq, Nat.shiftLeft_eq, nat_shl_def, Nat.shiftLeft_eq, mul_64_comm]
     simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one, add_shift_pow]; simp only [show ∀ j, 64 + 64 * j = 64 * j + 64 from fun j => Nat.add_comm _ _, show ∀ j, 128 + 64 * j = 64 * j + 64 * 2 from fun j => by omega]; omega
   have hb : (addNList [k, Nat.add k 1, Nat.add k 2] d t).accN = t.accN + d * 2^(128*k) + d * 2^(128*(k+1)) + d * 2^(128*(k+2)) := by
@@ -1530,12 +1530,12 @@ private theorem si_addK3N {aN tN k d : Nat} {t : PNTree8} (h0 : SInv aN tN t.acc
   have ht : Nat.add tN (Nat.mul 3 d) = tN + d + d + d := by rw [nat_add_def, nat_mul_def]; omega
   rw [ha, hb, ht]; exact s
 private theorem si_addK4N {aN tN k d : Nat} {t : PNTree8} (h0 : SInv aN tN t.accN t.totN) :
-    SInv (Nat.add aN (Nat.shiftLeft (Nat.mul d K4_64) (Nat.shiftLeft k 6))) (Nat.add tN (Nat.mul 4 d))
+    SInv (Nat.add aN (Nat.shiftLeft (Nat.mul d K4At64) (Nat.shiftLeft k 6))) (Nat.add tN (Nat.mul 4 d))
       (addNList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3] d t).accN (addNList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3] d t).totN := by
   refine ⟨by change _ = (addAccList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3] d t.accN t.totN).2; simp only [addAccList, nat_add_def, nat_mul_def]; rw [h0.1]; omega, fun hlim => ?_⟩
   rw [nat_add_def, nat_mul_def] at hlim
   have s := slotMatch_addK_aux (j := k+3) (d := d) (slotMatch_addK_aux (j := k+2) (d := d) (slotMatch_addK_aux (j := k+1) (d := d) (slotMatch_addK_aux (j := k) (d := d) (h0.2 (by omega)) (by omega)) (by omega)) (by omega)) (by omega)
-  have ha : Nat.add aN (Nat.shiftLeft (Nat.mul d K4_64) (Nat.shiftLeft k 6)) = aN + d * 2^(64*k) + d * 2^(64*(k+1)) + d * 2^(64*(k+2)) + d * 2^(64*(k+3)) := by
+  have ha : Nat.add aN (Nat.shiftLeft (Nat.mul d K4At64) (Nat.shiftLeft k 6)) = aN + d * 2^(64*k) + d * 2^(64*(k+1)) + d * 2^(64*(k+2)) + d * 2^(64*(k+3)) := by
     rw [nat_add_def, nat_shl_def, nat_mul_def, k4_eq, Nat.shiftLeft_eq, nat_shl_def, Nat.shiftLeft_eq, mul_64_comm]
     simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one, add_shift_pow]; simp only [show ∀ j, 64 + 64 * j = 64 * j + 64 from fun j => Nat.add_comm _ _, show ∀ j, 128 + 64 * j = 64 * j + 64 * 2 from fun j => by omega, show ∀ j, 192 + 64 * j = 64 * j + 64 * 3 from fun j => by omega]; omega
   have hb : (addNList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3] d t).accN = t.accN + d * 2^(128*k) + d * 2^(128*(k+1)) + d * 2^(128*(k+2)) + d * 2^(128*(k+3)) := by
@@ -1544,12 +1544,12 @@ private theorem si_addK4N {aN tN k d : Nat} {t : PNTree8} (h0 : SInv aN tN t.acc
   have ht : Nat.add tN (Nat.mul 4 d) = tN + d + d + d + d := by rw [nat_add_def, nat_mul_def]; omega
   rw [ha, hb, ht]; exact s
 private theorem si_addK5N {aN tN k d : Nat} {t : PNTree8} (h0 : SInv aN tN t.accN t.totN) :
-    SInv (Nat.add aN (Nat.shiftLeft (Nat.mul d K5_64) (Nat.shiftLeft k 6))) (Nat.add tN (Nat.mul 5 d))
+    SInv (Nat.add aN (Nat.shiftLeft (Nat.mul d K5At64) (Nat.shiftLeft k 6))) (Nat.add tN (Nat.mul 5 d))
       (addNList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3, Nat.add k 4] d t).accN (addNList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3, Nat.add k 4] d t).totN := by
   refine ⟨by change _ = (addAccList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3, Nat.add k 4] d t.accN t.totN).2; simp only [addAccList, nat_add_def, nat_mul_def]; rw [h0.1]; omega, fun hlim => ?_⟩
   rw [nat_add_def, nat_mul_def] at hlim
   have s := slotMatch_addK_aux (j := k+4) (d := d) (slotMatch_addK_aux (j := k+3) (d := d) (slotMatch_addK_aux (j := k+2) (d := d) (slotMatch_addK_aux (j := k+1) (d := d) (slotMatch_addK_aux (j := k) (d := d) (h0.2 (by omega)) (by omega)) (by omega)) (by omega)) (by omega)) (by omega)
-  have ha : Nat.add aN (Nat.shiftLeft (Nat.mul d K5_64) (Nat.shiftLeft k 6)) = aN + d * 2^(64*k) + d * 2^(64*(k+1)) + d * 2^(64*(k+2)) + d * 2^(64*(k+3)) + d * 2^(64*(k+4)) := by
+  have ha : Nat.add aN (Nat.shiftLeft (Nat.mul d K5At64) (Nat.shiftLeft k 6)) = aN + d * 2^(64*k) + d * 2^(64*(k+1)) + d * 2^(64*(k+2)) + d * 2^(64*(k+3)) + d * 2^(64*(k+4)) := by
     rw [nat_add_def, nat_shl_def, nat_mul_def, k5_eq, Nat.shiftLeft_eq, nat_shl_def, Nat.shiftLeft_eq, mul_64_comm]
     simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one, add_shift_pow]; simp only [show ∀ j, 64 + 64 * j = 64 * j + 64 from fun j => Nat.add_comm _ _, show ∀ j, 128 + 64 * j = 64 * j + 64 * 2 from fun j => by omega, show ∀ j, 192 + 64 * j = 64 * j + 64 * 3 from fun j => by omega, show ∀ j, 256 + 64 * j = 64 * j + 64 * 4 from fun j => by omega]; omega
   have hb : (addNList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3, Nat.add k 4] d t).accN = t.accN + d * 2^(128*k) + d * 2^(128*(k+1)) + d * 2^(128*(k+2)) + d * 2^(128*(k+3)) + d * 2^(128*(k+4)) := by
@@ -1557,12 +1557,12 @@ private theorem si_addK5N {aN tN k d : Nat} {t : PNTree8} (h0 : SInv aN tN t.acc
   have ht : Nat.add tN (Nat.mul 5 d) = tN + d + d + d + d + d := by rw [nat_add_def, nat_mul_def]; omega
   rw [ha, hb, ht]; exact s
 private theorem si_addK6N {aN tN k d : Nat} {t : PNTree8} (h0 : SInv aN tN t.accN t.totN) :
-    SInv (Nat.add aN (Nat.shiftLeft (Nat.mul d K6_64) (Nat.shiftLeft k 6))) (Nat.add tN (Nat.mul 6 d))
+    SInv (Nat.add aN (Nat.shiftLeft (Nat.mul d K6At64) (Nat.shiftLeft k 6))) (Nat.add tN (Nat.mul 6 d))
       (addNList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3, Nat.add k 4, Nat.add k 5] d t).accN (addNList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3, Nat.add k 4, Nat.add k 5] d t).totN := by
   refine ⟨by change _ = (addAccList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3, Nat.add k 4, Nat.add k 5] d t.accN t.totN).2; simp only [addAccList, nat_add_def, nat_mul_def]; rw [h0.1]; omega, fun hlim => ?_⟩
   rw [nat_add_def, nat_mul_def] at hlim
   have s := slotMatch_addK_aux (j := k+5) (d := d) (slotMatch_addK_aux (j := k+4) (d := d) (slotMatch_addK_aux (j := k+3) (d := d) (slotMatch_addK_aux (j := k+2) (d := d) (slotMatch_addK_aux (j := k+1) (d := d) (slotMatch_addK_aux (j := k) (d := d) (h0.2 (by omega)) (by omega)) (by omega)) (by omega)) (by omega)) (by omega)) (by omega)
-  have ha : Nat.add aN (Nat.shiftLeft (Nat.mul d K6_64) (Nat.shiftLeft k 6)) = aN + d * 2^(64*k) + d * 2^(64*(k+1)) + d * 2^(64*(k+2)) + d * 2^(64*(k+3)) + d * 2^(64*(k+4)) + d * 2^(64*(k+5)) := by
+  have ha : Nat.add aN (Nat.shiftLeft (Nat.mul d K6At64) (Nat.shiftLeft k 6)) = aN + d * 2^(64*k) + d * 2^(64*(k+1)) + d * 2^(64*(k+2)) + d * 2^(64*(k+3)) + d * 2^(64*(k+4)) + d * 2^(64*(k+5)) := by
     rw [nat_add_def, nat_shl_def, nat_mul_def, k6_eq, Nat.shiftLeft_eq, nat_shl_def, Nat.shiftLeft_eq, mul_64_comm]
     simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one, add_shift_pow]; simp only [show ∀ j, 64 + 64 * j = 64 * j + 64 from fun j => Nat.add_comm _ _, show ∀ j, 128 + 64 * j = 64 * j + 64 * 2 from fun j => by omega, show ∀ j, 192 + 64 * j = 64 * j + 64 * 3 from fun j => by omega, show ∀ j, 256 + 64 * j = 64 * j + 64 * 4 from fun j => by omega, show ∀ j, 320 + 64 * j = 64 * j + 64 * 5 from fun j => by omega]; omega
   have hb : (addNList [k, Nat.add k 1, Nat.add k 2, Nat.add k 3, Nat.add k 4, Nat.add k 5] d t).accN = t.accN + d * 2^(128*k) + d * 2^(128*(k+1)) + d * 2^(128*(k+2)) + d * 2^(128*(k+3)) + d * 2^(128*(k+4)) + d * 2^(128*(k+5)) := by
@@ -1659,113 +1659,113 @@ local macro "row_tac_pd4" rp:ident : tactic => `(tactic| row_tac_pcore $rp:ident
 local macro "row_tac_pdi" rp:ident : tactic => `(tactic| row_tac_pcore $rp:ident nD di)
 local macro "row_tac_pd5" rp:ident : tactic => `(tactic| row_tac_pcore $rp:ident nD5 d5)
 local macro "row_tac_pd6" rp:ident : tactic => `(tactic| row_tac_pcore $rp:ident nD6 d6)
-private theorem rowP_0_spec : RowStepSpecP rowP_0 (DenseFam.m3 DenseFamM3.RHA) := by row_tac_pz rowP_0
+private theorem rowP_0_spec : RowStepSpecP rowP0 (DenseFam.m3 DenseFamM3.RHA) := by row_tac_pz rowP0
 private theorem rowP_1_spec : RowStepSpecP rowP_1 (DenseFam.m3 DenseFamM3.RHB) := by row_tac_pz rowP_1
 private theorem rowP_2_spec : RowStepSpecP rowP_2 (DenseFam.m3 DenseFamM3.azim_sum) := by row_tac_pn rowP_2
-private theorem rowP_3_spec : RowStepSpecP rowP_3 (DenseFam.m3 DenseFamM3.azim_sum_neg) := by row_tac_pn rowP_3
-private theorem rowP_4_spec : RowStepSpecP rowP_4 (DenseFam.m3 DenseFamM3.ineq106) := by row_tac_pdi rowP_4
-private theorem rowP_5_spec : RowStepSpecP rowP_5 (DenseFam.m3 DenseFamM3.ineq107) := by row_tac_pd3 rowP_5
-private theorem rowP_6_spec : RowStepSpecP rowP_6 (DenseFam.m3 DenseFamM3.ineq108) := by row_tac_pd3 rowP_6
-private theorem rowP_7_spec : RowStepSpecP rowP_7 (DenseFam.m3 DenseFamM3.ineq109) := by row_tac_pd3 rowP_7
-private theorem rowP_9_spec : RowStepSpecP rowP_9 (DenseFam.m3 DenseFamM3.ineq111) := by row_tac_pd3 rowP_9
-private theorem rowP_10_spec : RowStepSpecP rowP_10 (DenseFam.m3 DenseFamM3.ineq112) := by row_tac_pd3 rowP_10
-private theorem rowP_11_spec : RowStepSpecP rowP_11 (DenseFam.m3 DenseFamM3.ineq113) := by row_tac_pd3 rowP_11
-private theorem rowP_12_spec : RowStepSpecP rowP_12 (DenseFam.m3 DenseFamM3.ineq114) := by row_tac_pd3 rowP_12
-private theorem rowP_13_spec : RowStepSpecP rowP_13 (DenseFam.m3 DenseFamM3.ineq115) := by row_tac_pd3 rowP_13
-private theorem rowP_15_spec : RowStepSpecP rowP_15 (DenseFam.m3 DenseFamM3.ineq117) := by row_tac_pd3 rowP_15
-private theorem rowP_16_spec : RowStepSpecP rowP_16 (DenseFam.m3 DenseFamM3.ineq119) := by row_tac_pd4 rowP_16
-private theorem rowP_17_spec : RowStepSpecP rowP_17 (DenseFam.m3 DenseFamM3.ineq120) := by row_tac_pd4 rowP_17
-private theorem rowP_18_spec : RowStepSpecP rowP_18 (DenseFam.m3 DenseFamM3.ln_def) := by row_tac_pz rowP_18
-private theorem rowP_19_spec : RowStepSpecP rowP_19 (DenseFam.m3 DenseFamM3.ln_def_neg) := by row_tac_pz rowP_19
-private theorem rowP_20_spec : RowStepSpecP rowP_20 (DenseFam.m3 DenseFamM3.rhazim_sum) := by row_tac_pn rowP_20
-private theorem rowP_21_spec : RowStepSpecP rowP_21 (DenseFam.m3 DenseFamM3.rhazim_sum_neg) := by row_tac_pn rowP_21
-private theorem rowP_22_spec : RowStepSpecP rowP_22 (DenseFam.m3 DenseFamM3.rho_def) := by row_tac_pz rowP_22
-private theorem rowP_23_spec : RowStepSpecP rowP_23 (DenseFam.m3 DenseFamM3.rho_def_neg) := by row_tac_pz rowP_23
-private theorem rowP_25_spec : RowStepSpecP rowP_25 (DenseFam.m3 DenseFamM3.sol_sum3_neg) := by row_tac_pf rowP_25
-private theorem rowP_32_spec : RowStepSpecP rowP_32 (DenseFam.m3 DenseFamM3.tau4) := by row_tac_pd4 rowP_32
-private theorem rowP_33_spec : RowStepSpecP rowP_33 (DenseFam.m3 DenseFamM3.tau5) := by row_tac_pd5 rowP_33
-private theorem rowP_34_spec : RowStepSpecP rowP_34 (DenseFam.m3 DenseFamM3.tau6) := by row_tac_pd6 rowP_34
-private theorem rowP_36_spec : RowStepSpecP rowP_36 (DenseFam.m3 DenseFamM3.tau_sum3_neg) := by row_tac_pf rowP_36
-private theorem rowP_38_spec : RowStepSpecP rowP_38 (DenseFam.m3 DenseFamM3.tau_sum4_neg) := by row_tac_pf rowP_38
-private theorem rowP_40_spec : RowStepSpecP rowP_40 (DenseFam.m3 DenseFamM3.tau_sum5_neg) := by row_tac_pf rowP_40
-private theorem rowP_42_spec : RowStepSpecP rowP_42 (DenseFam.m3 DenseFamM3.tau_sum6_neg) := by row_tac_pf rowP_42
-private theorem rowP_43_spec : RowStepSpecP rowP_43 (DenseFam.m2 DenseFamM2.crossdiag) := by row_tac_pd3 rowP_43
-private theorem rowP_44_spec : RowStepSpecP rowP_44 (DenseFam.m2 DenseFamM2.ineq100) := by row_tac_pd3 rowP_44
-private theorem rowP_45_spec : RowStepSpecP rowP_45 (DenseFam.m2 DenseFamM2.ineq101) := by row_tac_pd3 rowP_45
-private theorem rowP_46_spec : RowStepSpecP rowP_46 (DenseFam.m2 DenseFamM2.ineq102) := by row_tac_pd3 rowP_46
-private theorem rowP_47_spec : RowStepSpecP rowP_47 (DenseFam.m2 DenseFamM2.ineq103) := by row_tac_pd3 rowP_47
-private theorem rowP_48_spec : RowStepSpecP rowP_48 (DenseFam.m2 DenseFamM2.ineq104) := by row_tac_pd4 rowP_48
-private theorem rowP_49_spec : RowStepSpecP rowP_49 (DenseFam.m2 DenseFamM2.ineq105) := by row_tac_pdi rowP_49
-private theorem rowP_50_spec : RowStepSpecP rowP_50 (DenseFam.m2 DenseFamM2.ineq118) := by row_tac_pd4 rowP_50
-private theorem rowP_52_spec : RowStepSpecP rowP_52 (DenseFam.m2 DenseFamM2.ineq17) := by row_tac_pd3 rowP_52
-private theorem rowP_54_spec : RowStepSpecP rowP_54 (DenseFam.m2 DenseFamM2.ineq21) := by row_tac_pd3 rowP_54
-private theorem rowP_55_spec : RowStepSpecP rowP_55 (DenseFam.m2 DenseFamM2.ineq3) := by row_tac_pd3 rowP_55
-private theorem rowP_57_spec : RowStepSpecP rowP_57 (DenseFam.m2 DenseFamM2.ineq31) := by row_tac_pd3 rowP_57
-private theorem rowP_58_spec : RowStepSpecP rowP_58 (DenseFam.m2 DenseFamM2.ineq35) := by row_tac_pd3 rowP_58
-private theorem rowP_59_spec : RowStepSpecP rowP_59 (DenseFam.m2 DenseFamM2.ineq38) := by row_tac_pd3 rowP_59
-private theorem rowP_62_spec : RowStepSpecP rowP_62 (DenseFam.m2 DenseFamM2.ineq49) := by row_tac_pd3 rowP_62
-private theorem rowP_64_spec : RowStepSpecP rowP_64 (DenseFam.m2 DenseFamM2.ineq53) := by row_tac_pd3 rowP_64
-private theorem rowP_65_spec : RowStepSpecP rowP_65 (DenseFam.m2 DenseFamM2.ineq6) := by row_tac_pd3 rowP_65
-private theorem rowP_67_spec : RowStepSpecP rowP_67 (DenseFam.m2 DenseFamM2.ineq73) := by row_tac_pd4 rowP_67
-private theorem rowP_68_spec : RowStepSpecP rowP_68 (DenseFam.m2 DenseFamM2.ineq74) := by row_tac_pd4 rowP_68
-private theorem rowP_69_spec : RowStepSpecP rowP_69 (DenseFam.m2 DenseFamM2.ineq75) := by row_tac_pd3 rowP_69
-private theorem rowP_70_spec : RowStepSpecP rowP_70 (DenseFam.m2 DenseFamM2.ineq76) := by row_tac_pd3 rowP_70
-private theorem rowP_71_spec : RowStepSpecP rowP_71 (DenseFam.m2 DenseFamM2.ineq82) := by row_tac_pd3 rowP_71
-private theorem rowP_74_spec : RowStepSpecP rowP_74 (DenseFam.m2 DenseFamM2.ineq85) := by row_tac_pd3 rowP_74
-private theorem rowP_75_spec : RowStepSpecP rowP_75 (DenseFam.m2 DenseFamM2.ineq86) := by row_tac_pd3 rowP_75
-private theorem rowP_79_spec : RowStepSpecP rowP_79 (DenseFam.m2 DenseFamM2.ineq95) := by row_tac_pd3 rowP_79
-private theorem rowP_80_spec : RowStepSpecP rowP_80 (DenseFam.m2 DenseFamM2.ineq96) := by row_tac_pd3 rowP_80
-private theorem rowP_82_spec : RowStepSpecP rowP_82 (DenseFam.m2 DenseFamM2.ineq98) := by row_tac_pd3 rowP_82
-private theorem rowP_83_spec : RowStepSpecP rowP_83 (DenseFam.m2 DenseFamM2.ineq99) := by row_tac_pd3 rowP_83
-private theorem rowP_84_spec : RowStepSpecP rowP_84 (DenseFam.m2 DenseFamM2.perimZ) := by row_tac_pd4 rowP_84
-private theorem rowP_85_spec : RowStepSpecP rowP_85 (DenseFam.m2 DenseFamM2.tau5h) := by row_tac_pd5 rowP_85
-private theorem rowP_86_spec : RowStepSpecP rowP_86 (DenseFam.m2 DenseFamM2.tauB4h) := by row_tac_pd4 rowP_86
-private theorem rowP_88_spec : RowStepSpecP rowP_88 (DenseFam.mx DenseFamMX.RHBHI) := by row_tac_pdi rowP_88
-private theorem rowP_89_spec : RowStepSpecP rowP_89 (DenseFam.mx DenseFamMX.RHBLO) := by row_tac_pdi rowP_89
-private theorem rowP_90_spec : RowStepSpecP rowP_90 (DenseFam.mx DenseFamMX.ineq0) := by row_tac_pd3 rowP_90
-private theorem rowP_91_spec : RowStepSpecP rowP_91 (DenseFam.mx DenseFamMX.ineq1) := by row_tac_pd3 rowP_91
-private theorem rowP_92_spec : RowStepSpecP rowP_92 (DenseFam.mx DenseFamMX.ineq10) := by row_tac_pd3 rowP_92
-private theorem rowP_93_spec : RowStepSpecP rowP_93 (DenseFam.mx DenseFamMX.ineq11) := by row_tac_pd3 rowP_93
-private theorem rowP_94_spec : RowStepSpecP rowP_94 (DenseFam.mx DenseFamMX.ineq13) := by row_tac_pd3 rowP_94
-private theorem rowP_96_spec : RowStepSpecP rowP_96 (DenseFam.mx DenseFamMX.ineq15) := by row_tac_pd3 rowP_96
-private theorem rowP_97_spec : RowStepSpecP rowP_97 (DenseFam.mx DenseFamMX.ineq16) := by row_tac_pd3 rowP_97
-private theorem rowP_98_spec : RowStepSpecP rowP_98 (DenseFam.mx DenseFamMX.ineq18) := by row_tac_pd3 rowP_98
-private theorem rowP_101_spec : RowStepSpecP rowP_101 (DenseFam.mx DenseFamMX.ineq22) := by row_tac_pd3 rowP_101
-private theorem rowP_102_spec : RowStepSpecP rowP_102 (DenseFam.mx DenseFamMX.ineq23) := by row_tac_pd3 rowP_102
-private theorem rowP_104_spec : RowStepSpecP rowP_104 (DenseFam.mx DenseFamMX.ineq25) := by row_tac_pd3 rowP_104
-private theorem rowP_106_spec : RowStepSpecP rowP_106 (DenseFam.mx DenseFamMX.ineq27) := by row_tac_pd3 rowP_106
-private theorem rowP_109_spec : RowStepSpecP rowP_109 (DenseFam.mx DenseFamMX.ineq32) := by row_tac_pd3 rowP_109
-private theorem rowP_110_spec : RowStepSpecP rowP_110 (DenseFam.mx DenseFamMX.ineq33) := by row_tac_pd3 rowP_110
-private theorem rowP_115_spec : RowStepSpecP rowP_115 (DenseFam.mx DenseFamMX.ineq40) := by row_tac_pd3 rowP_115
-private theorem rowP_117_spec : RowStepSpecP rowP_117 (DenseFam.mx DenseFamMX.ineq42) := by row_tac_pd3 rowP_117
-private theorem rowP_118_spec : RowStepSpecP rowP_118 (DenseFam.mx DenseFamMX.ineq43) := by row_tac_pd3 rowP_118
-private theorem rowP_119_spec : RowStepSpecP rowP_119 (DenseFam.mx DenseFamMX.ineq45) := by row_tac_pd3 rowP_119
-private theorem rowP_121_spec : RowStepSpecP rowP_121 (DenseFam.mx DenseFamMX.ineq47) := by row_tac_pd3 rowP_121
-private theorem rowP_122_spec : RowStepSpecP rowP_122 (DenseFam.mx DenseFamMX.ineq48) := by row_tac_pd3 rowP_122
-private theorem rowP_124_spec : RowStepSpecP rowP_124 (DenseFam.mx DenseFamMX.ineq50) := by row_tac_pd3 rowP_124
-private theorem rowP_126_spec : RowStepSpecP rowP_126 (DenseFam.mx DenseFamMX.ineq54) := by row_tac_pd3 rowP_126
-private theorem rowP_127_spec : RowStepSpecP rowP_127 (DenseFam.mx DenseFamMX.ineq55) := by row_tac_pd3 rowP_127
-private theorem rowP_129_spec : RowStepSpecP rowP_129 (DenseFam.mx DenseFamMX.ineq57) := by row_tac_pd3 rowP_129
-private theorem rowP_133_spec : RowStepSpecP rowP_133 (DenseFam.mx DenseFamMX.ineq61) := by row_tac_pd3 rowP_133
-private theorem rowP_135_spec : RowStepSpecP rowP_135 (DenseFam.mx DenseFamMX.ineq63) := by row_tac_pd3 rowP_135
-private theorem rowP_140_spec : RowStepSpecP rowP_140 (DenseFam.mx DenseFamMX.ineq68) := by row_tac_pd3 rowP_140
-private theorem rowP_141_spec : RowStepSpecP rowP_141 (DenseFam.mx DenseFamMX.ineq69) := by row_tac_pd3 rowP_141
-private theorem rowP_145_spec : RowStepSpecP rowP_145 (DenseFam.mx DenseFamMX.ineq79) := by row_tac_pd3 rowP_145
-private theorem rowP_146_spec : RowStepSpecP rowP_146 (DenseFam.mx DenseFamMX.ineq8) := by row_tac_pd3 rowP_146
-private theorem rowP_147_spec : RowStepSpecP rowP_147 (DenseFam.mx DenseFamMX.ineq80) := by row_tac_pd3 rowP_147
-private theorem rowP_148_spec : RowStepSpecP rowP_148 (DenseFam.mx DenseFamMX.ineq81) := by row_tac_pd3 rowP_148
-private theorem rowP_154_spec : RowStepSpecP rowP_154 (DenseFam.mx DenseFamMX.yy1) := by row_tac_pd3 rowP_154
-private theorem rowP_155_spec : RowStepSpecP rowP_155 (DenseFam.mx DenseFamMX.yy2) := by row_tac_pd3 rowP_155
-private theorem grpP_0_spec : GrpStepSpecP grpP_0 0 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_0_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 1 => exact rowP_1_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_2_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 3 => exact rowP_3_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_4_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_5_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_6_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_7_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 9 => exact rowP_9_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_10_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_11_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 12 => exact rowP_12_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 13 => exact rowP_13_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 15 => exact rowP_15_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
+private theorem rowP_3_spec : RowStepSpecP rowP3 (DenseFam.m3 DenseFamM3.azim_sum_neg) := by row_tac_pn rowP3
+private theorem rowP_4_spec : RowStepSpecP rowP4 (DenseFam.m3 DenseFamM3.ineq106) := by row_tac_pdi rowP4
+private theorem rowP_5_spec : RowStepSpecP rowP5 (DenseFam.m3 DenseFamM3.ineq107) := by row_tac_pd3 rowP5
+private theorem rowP_6_spec : RowStepSpecP rowP6 (DenseFam.m3 DenseFamM3.ineq108) := by row_tac_pd3 rowP6
+private theorem rowP_7_spec : RowStepSpecP rowP7 (DenseFam.m3 DenseFamM3.ineq109) := by row_tac_pd3 rowP7
+private theorem rowP_9_spec : RowStepSpecP rowP9 (DenseFam.m3 DenseFamM3.ineq111) := by row_tac_pd3 rowP9
+private theorem rowP_10_spec : RowStepSpecP rowP10 (DenseFam.m3 DenseFamM3.ineq112) := by row_tac_pd3 rowP10
+private theorem rowP_11_spec : RowStepSpecP rowP11 (DenseFam.m3 DenseFamM3.ineq113) := by row_tac_pd3 rowP11
+private theorem rowP_12_spec : RowStepSpecP rowP12 (DenseFam.m3 DenseFamM3.ineq114) := by row_tac_pd3 rowP12
+private theorem rowP_13_spec : RowStepSpecP rowP13 (DenseFam.m3 DenseFamM3.ineq115) := by row_tac_pd3 rowP13
+private theorem rowP_15_spec : RowStepSpecP rowP15 (DenseFam.m3 DenseFamM3.ineq117) := by row_tac_pd3 rowP15
+private theorem rowP_16_spec : RowStepSpecP rowP16 (DenseFam.m3 DenseFamM3.ineq119) := by row_tac_pd4 rowP16
+private theorem rowP_17_spec : RowStepSpecP rowP17 (DenseFam.m3 DenseFamM3.ineq120) := by row_tac_pd4 rowP17
+private theorem rowP_18_spec : RowStepSpecP rowP18 (DenseFam.m3 DenseFamM3.ln_def) := by row_tac_pz rowP18
+private theorem rowP_19_spec : RowStepSpecP rowP19 (DenseFam.m3 DenseFamM3.ln_def_neg) := by row_tac_pz rowP19
+private theorem rowP_20_spec : RowStepSpecP rowP20 (DenseFam.m3 DenseFamM3.rhazim_sum) := by row_tac_pn rowP20
+private theorem rowP_21_spec : RowStepSpecP rowP21 (DenseFam.m3 DenseFamM3.rhazim_sum_neg) := by row_tac_pn rowP21
+private theorem rowP_22_spec : RowStepSpecP rowP22 (DenseFam.m3 DenseFamM3.rho_def) := by row_tac_pz rowP22
+private theorem rowP_23_spec : RowStepSpecP rowP23 (DenseFam.m3 DenseFamM3.rho_def_neg) := by row_tac_pz rowP23
+private theorem rowP_25_spec : RowStepSpecP rowP25 (DenseFam.m3 DenseFamM3.sol_sum3_neg) := by row_tac_pf rowP25
+private theorem rowP_32_spec : RowStepSpecP rowP32 (DenseFam.m3 DenseFamM3.tau4) := by row_tac_pd4 rowP32
+private theorem rowP_33_spec : RowStepSpecP rowP33 (DenseFam.m3 DenseFamM3.tau5) := by row_tac_pd5 rowP33
+private theorem rowP_34_spec : RowStepSpecP rowP34 (DenseFam.m3 DenseFamM3.tau6) := by row_tac_pd6 rowP34
+private theorem rowP_36_spec : RowStepSpecP rowP36 (DenseFam.m3 DenseFamM3.tau_sum3_neg) := by row_tac_pf rowP36
+private theorem rowP_38_spec : RowStepSpecP rowP38 (DenseFam.m3 DenseFamM3.tau_sum4_neg) := by row_tac_pf rowP38
+private theorem rowP_40_spec : RowStepSpecP rowP40 (DenseFam.m3 DenseFamM3.tau_sum5_neg) := by row_tac_pf rowP40
+private theorem rowP_42_spec : RowStepSpecP rowP42 (DenseFam.m3 DenseFamM3.tau_sum6_neg) := by row_tac_pf rowP42
+private theorem rowP_43_spec : RowStepSpecP rowP43 (DenseFam.m2 DenseFamM2.crossdiag) := by row_tac_pd3 rowP43
+private theorem rowP_44_spec : RowStepSpecP rowP44 (DenseFam.m2 DenseFamM2.ineq100) := by row_tac_pd3 rowP44
+private theorem rowP_45_spec : RowStepSpecP rowP45 (DenseFam.m2 DenseFamM2.ineq101) := by row_tac_pd3 rowP45
+private theorem rowP_46_spec : RowStepSpecP rowP46 (DenseFam.m2 DenseFamM2.ineq102) := by row_tac_pd3 rowP46
+private theorem rowP_47_spec : RowStepSpecP rowP47 (DenseFam.m2 DenseFamM2.ineq103) := by row_tac_pd3 rowP47
+private theorem rowP_48_spec : RowStepSpecP rowP48 (DenseFam.m2 DenseFamM2.ineq104) := by row_tac_pd4 rowP48
+private theorem rowP_49_spec : RowStepSpecP rowP49 (DenseFam.m2 DenseFamM2.ineq105) := by row_tac_pdi rowP49
+private theorem rowP_50_spec : RowStepSpecP rowP50 (DenseFam.m2 DenseFamM2.ineq118) := by row_tac_pd4 rowP50
+private theorem rowP_52_spec : RowStepSpecP rowP52 (DenseFam.m2 DenseFamM2.ineq17) := by row_tac_pd3 rowP52
+private theorem rowP_54_spec : RowStepSpecP rowP54 (DenseFam.m2 DenseFamM2.ineq21) := by row_tac_pd3 rowP54
+private theorem rowP_55_spec : RowStepSpecP rowP55 (DenseFam.m2 DenseFamM2.ineq3) := by row_tac_pd3 rowP55
+private theorem rowP_57_spec : RowStepSpecP rowP57 (DenseFam.m2 DenseFamM2.ineq31) := by row_tac_pd3 rowP57
+private theorem rowP_58_spec : RowStepSpecP rowP58 (DenseFam.m2 DenseFamM2.ineq35) := by row_tac_pd3 rowP58
+private theorem rowP_59_spec : RowStepSpecP rowP59 (DenseFam.m2 DenseFamM2.ineq38) := by row_tac_pd3 rowP59
+private theorem rowP_62_spec : RowStepSpecP rowP62 (DenseFam.m2 DenseFamM2.ineq49) := by row_tac_pd3 rowP62
+private theorem rowP_64_spec : RowStepSpecP rowP64 (DenseFam.m2 DenseFamM2.ineq53) := by row_tac_pd3 rowP64
+private theorem rowP_65_spec : RowStepSpecP rowP65 (DenseFam.m2 DenseFamM2.ineq6) := by row_tac_pd3 rowP65
+private theorem rowP_67_spec : RowStepSpecP rowP67 (DenseFam.m2 DenseFamM2.ineq73) := by row_tac_pd4 rowP67
+private theorem rowP_68_spec : RowStepSpecP rowP68 (DenseFam.m2 DenseFamM2.ineq74) := by row_tac_pd4 rowP68
+private theorem rowP_69_spec : RowStepSpecP rowP69 (DenseFam.m2 DenseFamM2.ineq75) := by row_tac_pd3 rowP69
+private theorem rowP_70_spec : RowStepSpecP rowP70 (DenseFam.m2 DenseFamM2.ineq76) := by row_tac_pd3 rowP70
+private theorem rowP_71_spec : RowStepSpecP rowP71 (DenseFam.m2 DenseFamM2.ineq82) := by row_tac_pd3 rowP71
+private theorem rowP_74_spec : RowStepSpecP rowP74 (DenseFam.m2 DenseFamM2.ineq85) := by row_tac_pd3 rowP74
+private theorem rowP_75_spec : RowStepSpecP rowP75 (DenseFam.m2 DenseFamM2.ineq86) := by row_tac_pd3 rowP75
+private theorem rowP_79_spec : RowStepSpecP rowP79 (DenseFam.m2 DenseFamM2.ineq95) := by row_tac_pd3 rowP79
+private theorem rowP_80_spec : RowStepSpecP rowP80 (DenseFam.m2 DenseFamM2.ineq96) := by row_tac_pd3 rowP80
+private theorem rowP_82_spec : RowStepSpecP rowP82 (DenseFam.m2 DenseFamM2.ineq98) := by row_tac_pd3 rowP82
+private theorem rowP_83_spec : RowStepSpecP rowP83 (DenseFam.m2 DenseFamM2.ineq99) := by row_tac_pd3 rowP83
+private theorem rowP_84_spec : RowStepSpecP rowP84 (DenseFam.m2 DenseFamM2.perimZ) := by row_tac_pd4 rowP84
+private theorem rowP_85_spec : RowStepSpecP rowP85 (DenseFam.m2 DenseFamM2.tau5h) := by row_tac_pd5 rowP85
+private theorem rowP_86_spec : RowStepSpecP rowP86 (DenseFam.m2 DenseFamM2.tauB4h) := by row_tac_pd4 rowP86
+private theorem rowP_88_spec : RowStepSpecP rowP88 (DenseFam.mx DenseFamMX.RHBHI) := by row_tac_pdi rowP88
+private theorem rowP_89_spec : RowStepSpecP rowP89 (DenseFam.mx DenseFamMX.RHBLO) := by row_tac_pdi rowP89
+private theorem rowP_90_spec : RowStepSpecP rowP90 (DenseFam.mx DenseFamMX.ineq0) := by row_tac_pd3 rowP90
+private theorem rowP_91_spec : RowStepSpecP rowP91 (DenseFam.mx DenseFamMX.ineq1) := by row_tac_pd3 rowP91
+private theorem rowP_92_spec : RowStepSpecP rowP92 (DenseFam.mx DenseFamMX.ineq10) := by row_tac_pd3 rowP92
+private theorem rowP_93_spec : RowStepSpecP rowP93 (DenseFam.mx DenseFamMX.ineq11) := by row_tac_pd3 rowP93
+private theorem rowP_94_spec : RowStepSpecP rowP94 (DenseFam.mx DenseFamMX.ineq13) := by row_tac_pd3 rowP94
+private theorem rowP_96_spec : RowStepSpecP rowP96 (DenseFam.mx DenseFamMX.ineq15) := by row_tac_pd3 rowP96
+private theorem rowP_97_spec : RowStepSpecP rowP97 (DenseFam.mx DenseFamMX.ineq16) := by row_tac_pd3 rowP97
+private theorem rowP_98_spec : RowStepSpecP rowP98 (DenseFam.mx DenseFamMX.ineq18) := by row_tac_pd3 rowP98
+private theorem rowP_101_spec : RowStepSpecP rowP101 (DenseFam.mx DenseFamMX.ineq22) := by row_tac_pd3 rowP101
+private theorem rowP_102_spec : RowStepSpecP rowP102 (DenseFam.mx DenseFamMX.ineq23) := by row_tac_pd3 rowP102
+private theorem rowP_104_spec : RowStepSpecP rowP104 (DenseFam.mx DenseFamMX.ineq25) := by row_tac_pd3 rowP104
+private theorem rowP_106_spec : RowStepSpecP rowP106 (DenseFam.mx DenseFamMX.ineq27) := by row_tac_pd3 rowP106
+private theorem rowP_109_spec : RowStepSpecP rowP109 (DenseFam.mx DenseFamMX.ineq32) := by row_tac_pd3 rowP109
+private theorem rowP_110_spec : RowStepSpecP rowP110 (DenseFam.mx DenseFamMX.ineq33) := by row_tac_pd3 rowP110
+private theorem rowP_115_spec : RowStepSpecP rowP115 (DenseFam.mx DenseFamMX.ineq40) := by row_tac_pd3 rowP115
+private theorem rowP_117_spec : RowStepSpecP rowP117 (DenseFam.mx DenseFamMX.ineq42) := by row_tac_pd3 rowP117
+private theorem rowP_118_spec : RowStepSpecP rowP118 (DenseFam.mx DenseFamMX.ineq43) := by row_tac_pd3 rowP118
+private theorem rowP_119_spec : RowStepSpecP rowP119 (DenseFam.mx DenseFamMX.ineq45) := by row_tac_pd3 rowP119
+private theorem rowP_121_spec : RowStepSpecP rowP121 (DenseFam.mx DenseFamMX.ineq47) := by row_tac_pd3 rowP121
+private theorem rowP_122_spec : RowStepSpecP rowP122 (DenseFam.mx DenseFamMX.ineq48) := by row_tac_pd3 rowP122
+private theorem rowP_124_spec : RowStepSpecP rowP124 (DenseFam.mx DenseFamMX.ineq50) := by row_tac_pd3 rowP124
+private theorem rowP_126_spec : RowStepSpecP rowP126 (DenseFam.mx DenseFamMX.ineq54) := by row_tac_pd3 rowP126
+private theorem rowP_127_spec : RowStepSpecP rowP127 (DenseFam.mx DenseFamMX.ineq55) := by row_tac_pd3 rowP127
+private theorem rowP_129_spec : RowStepSpecP rowP129 (DenseFam.mx DenseFamMX.ineq57) := by row_tac_pd3 rowP129
+private theorem rowP_133_spec : RowStepSpecP rowP133 (DenseFam.mx DenseFamMX.ineq61) := by row_tac_pd3 rowP133
+private theorem rowP_135_spec : RowStepSpecP rowP135 (DenseFam.mx DenseFamMX.ineq63) := by row_tac_pd3 rowP135
+private theorem rowP_140_spec : RowStepSpecP rowP140 (DenseFam.mx DenseFamMX.ineq68) := by row_tac_pd3 rowP140
+private theorem rowP_141_spec : RowStepSpecP rowP141 (DenseFam.mx DenseFamMX.ineq69) := by row_tac_pd3 rowP141
+private theorem rowP_145_spec : RowStepSpecP rowP145 (DenseFam.mx DenseFamMX.ineq79) := by row_tac_pd3 rowP145
+private theorem rowP_146_spec : RowStepSpecP rowP146 (DenseFam.mx DenseFamMX.ineq8) := by row_tac_pd3 rowP146
+private theorem rowP_147_spec : RowStepSpecP rowP147 (DenseFam.mx DenseFamMX.ineq80) := by row_tac_pd3 rowP147
+private theorem rowP_148_spec : RowStepSpecP rowP148 (DenseFam.mx DenseFamMX.ineq81) := by row_tac_pd3 rowP148
+private theorem rowP_154_spec : RowStepSpecP rowP154 (DenseFam.mx DenseFamMX.yy1) := by row_tac_pd3 rowP154
+private theorem rowP_155_spec : RowStepSpecP rowP155 (DenseFam.mx DenseFamMX.yy2) := by row_tac_pd3 rowP155
+private theorem grpP_0_spec : GrpStepSpecP grpP0 0 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_0_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 1 => exact rowP_1_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_2_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 3 => exact rowP_3_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_4_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_5_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_6_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_7_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 9 => exact rowP_9_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_10_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_11_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 12 => exact rowP_12_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 13 => exact rowP_13_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 15 => exact rowP_15_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
 private theorem grpP_1_spec : GrpStepSpecP grpP_1 16 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_16_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 1 => exact rowP_17_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_18_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 3 => exact rowP_19_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_20_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_21_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_22_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_23_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 9 => exact rowP_25_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
 private theorem grpP_2_spec : GrpStepSpecP grpP_2 32 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_32_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 1 => exact rowP_33_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_34_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_36_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_38_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 8 => exact rowP_40_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_42_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_43_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 12 => exact rowP_44_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 13 => exact rowP_45_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 14 => exact rowP_46_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 15 => exact rowP_47_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
-private theorem grpP_3_spec : GrpStepSpecP grpP_3 48 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_48_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 1 => exact rowP_49_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_50_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_52_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_54_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_55_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 9 => exact rowP_57_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_58_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_59_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 14 => exact rowP_62_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
-private theorem grpP_4_spec : GrpStepSpecP grpP_4 64 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_64_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 1 => exact rowP_65_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 3 => exact rowP_67_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_68_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_69_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_70_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_71_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_74_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_75_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 15 => exact rowP_79_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
-private theorem grpP_5_spec : GrpStepSpecP grpP_5 80 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_80_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_82_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 3 => exact rowP_83_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_84_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_85_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_86_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 8 => exact rowP_88_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 9 => exact rowP_89_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_90_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_91_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 12 => exact rowP_92_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 13 => exact rowP_93_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 14 => exact rowP_94_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
-private theorem grpP_6_spec : GrpStepSpecP grpP_6 96 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_96_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 1 => exact rowP_97_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_98_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_101_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_102_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 8 => exact rowP_104_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_106_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 13 => exact rowP_109_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 14 => exact rowP_110_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
-private theorem grpP_7_spec : GrpStepSpecP grpP_7 112 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 3 => exact rowP_115_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_117_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_118_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_119_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 9 => exact rowP_121_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_122_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 12 => exact rowP_124_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 14 => exact rowP_126_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 15 => exact rowP_127_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
-private theorem grpP_8_spec : GrpStepSpecP grpP_8 128 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 1 => exact rowP_129_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_133_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_135_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 12 => exact rowP_140_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 13 => exact rowP_141_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
-private theorem grpP_9_spec : GrpStepSpecP grpP_9 144 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 1 => exact rowP_145_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_146_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 3 => exact rowP_147_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_148_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_154_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_155_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
+private theorem grpP_3_spec : GrpStepSpecP grpP3 48 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_48_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 1 => exact rowP_49_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_50_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_52_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_54_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_55_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 9 => exact rowP_57_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_58_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_59_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 14 => exact rowP_62_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
+private theorem grpP_4_spec : GrpStepSpecP grpP4 64 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_64_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 1 => exact rowP_65_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 3 => exact rowP_67_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_68_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_69_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_70_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_71_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_74_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_75_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 15 => exact rowP_79_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
+private theorem grpP_5_spec : GrpStepSpecP grpP5 80 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_80_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_82_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 3 => exact rowP_83_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_84_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_85_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_86_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 8 => exact rowP_88_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 9 => exact rowP_89_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_90_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_91_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 12 => exact rowP_92_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 13 => exact rowP_93_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 14 => exact rowP_94_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
+private theorem grpP_6_spec : GrpStepSpecP grpP6 96 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 0 => exact rowP_96_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 1 => exact rowP_97_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_98_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_101_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_102_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 8 => exact rowP_104_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_106_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 13 => exact rowP_109_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 14 => exact rowP_110_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
+private theorem grpP_7_spec : GrpStepSpecP grpP7 112 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 3 => exact rowP_115_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_117_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 6 => exact rowP_118_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_119_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 9 => exact rowP_121_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_122_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 12 => exact rowP_124_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 14 => exact rowP_126_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 15 => exact rowP_127_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
+private theorem grpP_8_spec : GrpStepSpecP grpP8 128 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 1 => exact rowP_129_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 5 => exact rowP_133_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 7 => exact rowP_135_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 12 => exact rowP_140_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 13 => exact rowP_141_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
+private theorem grpP_9_spec : GrpStepSpecP grpP9 144 := by intro _ _ _ _ _ _ lo _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun; match lo with | 1 => exact rowP_145_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 2 => exact rowP_146_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 3 => exact rowP_147_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 4 => exact rowP_148_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 10 => exact rowP_154_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | 11 => exact rowP_155_spec _ _ _ _ _ _ _ _ _ _ _ _ hm hv hs1 hnone hcont _ _ _ _ _ _ _ hall htP htN hmP hmN hrun | n + 16 => omega
 private theorem stepRowP_spec dgc m pdc dps pr s1 word allRows rest cont ret (hm : CacheMetaOk dgc m) (hv : PackedValid dgc pdc)
     (hs1 : s1 = selP (prToNat pr) 1000 10000 100000 1000000 10000000) (hnone : ret none = false) (hcont : RowContOkP dgc dps (prToNat pr) allRows rest cont ret)
     aP aN tP tN gp gn t (hall : runDenseRows dgc dps (prToNat pr) allRows .e 0 0 = runDenseRows dgc dps (prToNat pr) (word :: rest) t gp gn)
@@ -1818,50 +1818,50 @@ private theorem runDenseRowsP_sound dgc m pdc dps infeas pr allRows s1 (hm : Cac
 private theorem stepRowP_156 m pdc dps pr s1 aP aN tP tN gp gn cont : stepRowP m pdc dps pr s1 156 aP aN tP tN gp gn cont = false := rfl
 private theorem stepRowCmdP_eq m pdc dps pr s1 (hdims : dimsOkP m = true) (cmd : RowCmd) aP aN tP tN gp gn cont :
     (match cmd with
-      | .r0 i k => rowP_0 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r13 i k => rowP_13 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r36 i k => rowP_36 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r22 i k => rowP_22 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r20 i k => rowP_20 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r5 i k => rowP_5 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r18 i k => rowP_18 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r6 i k => rowP_6 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r25 i k => rowP_25 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r9 i k => rowP_9 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r7 i k => rowP_7 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r10 i k => rowP_10 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r2 i k => rowP_2 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r19 i k => rowP_19 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r3 i k => rowP_3 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r12 i k => rowP_12 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r46 i k => rowP_46 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r38 i k => rowP_38 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r148 i k => rowP_148 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r145 i k => rowP_145 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r74 i k => rowP_74 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r17 i k => rowP_17 m pdc dps pr s1 i k aP aN tP tN gp gn cont
-      | .r45 i k => rowP_45 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r147 i k => rowP_147 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r0 i k => rowP0 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r13 i k => rowP13 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r36 i k => rowP36 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r22 i k => rowP22 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r20 i k => rowP20 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r5 i k => rowP5 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r18 i k => rowP18 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r6 i k => rowP6 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r25 i k => rowP25 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r9 i k => rowP9 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r7 i k => rowP7 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r10 i k => rowP10 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r2 i k => rowP_2 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r19 i k => rowP19 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r3 i k => rowP3 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r12 i k => rowP12 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r46 i k => rowP46 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r38 i k => rowP38 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r148 i k => rowP148 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r145 i k => rowP145 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r74 i k => rowP74 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r17 i k => rowP17 m pdc dps pr s1 i k aP aN tP tN gp gn cont
+      | .r45 i k => rowP45 m pdc dps pr s1 i k aP aN tP tN gp gn cont | .r147 i k => rowP147 m pdc dps pr s1 i k aP aN tP tN gp gn cont
       | .other w => stepRowP m pdc dps pr s1 w aP aN tP tN gp gn cont) = stepRowP m pdc dps pr s1 cmd.toWord aP aN tP tN gp gn cont := by
   have hd : m.nE ≤ 128 ∧ m.nF ≤ 128 ∧ m.nD ≤ 128 ∧ m.nD3 ≤ 128 ∧ m.nD4 ≤ 128 ∧ m.nD5 ≤ 128 ∧ m.nD6 ≤ 128 := by unfold dimsOkP at hdims; simp only [Bool.and_eq_true, Nat.ble_eq] at hdims; omega
   have step_lt : ∀ fc i k, fc ≤ 155 → i < 128 → stepRowP m pdc dps pr s1 (packRowCmd fc i k) aP aN tP tN gp gn cont =
       (let hi := Nat.shiftRight fc 4; let lo := Nat.land fc 15
-       Bool.casesOn (Nat.beq (Nat.land hi 8) 0) (Bool.casesOn (Nat.beq (Nat.land hi 4) 0) rowK_fail (Bool.casesOn (Nat.beq (Nat.land hi 2) 0) rowK_fail (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpP_9 m pdc dps pr s1 lo i k) (grpP_8 m pdc dps pr s1 lo i k))))
-         (Bool.casesOn (Nat.beq (Nat.land hi 4) 0) (Bool.casesOn (Nat.beq (Nat.land hi 2) 0) (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpP_7 m pdc dps pr s1 lo i k) (grpP_6 m pdc dps pr s1 lo i k)) (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpP_5 m pdc dps pr s1 lo i k) (grpP_4 m pdc dps pr s1 lo i k))) (Bool.casesOn (Nat.beq (Nat.land hi 2) 0) (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpP_3 m pdc dps pr s1 lo i k) (grpP_2 m pdc dps pr s1 lo i k)) (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpP_1 m pdc dps pr s1 lo i k) (grpP_0 m pdc dps pr s1 lo i k)))) aP aN tP tN gp gn cont) := by
+       Bool.casesOn (Nat.beq (Nat.land hi 8) 0) (Bool.casesOn (Nat.beq (Nat.land hi 4) 0) rowKFail (Bool.casesOn (Nat.beq (Nat.land hi 2) 0) rowKFail (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpP9 m pdc dps pr s1 lo i k) (grpP8 m pdc dps pr s1 lo i k))))
+         (Bool.casesOn (Nat.beq (Nat.land hi 4) 0) (Bool.casesOn (Nat.beq (Nat.land hi 2) 0) (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpP7 m pdc dps pr s1 lo i k) (grpP6 m pdc dps pr s1 lo i k)) (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpP5 m pdc dps pr s1 lo i k) (grpP4 m pdc dps pr s1 lo i k))) (Bool.casesOn (Nat.beq (Nat.land hi 2) 0) (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpP3 m pdc dps pr s1 lo i k) (grpP_2 m pdc dps pr s1 lo i k)) (Bool.casesOn (Nat.beq (Nat.land hi 1) 0) (grpP_1 m pdc dps pr s1 lo i k) (grpP0 m pdc dps pr s1 lo i k)))) aP aN tP tN gp gn cont) := by
     intro fc i k hle hi; unfold stepRowP; rw [packRowCmd_fcode fc i k (by omega) hi, packRowCmd_i fc i k (by omega) hi, packRowCmd_mult fc i k (by omega) hi]; simp only [Nat.ble_eq.mpr hle]
   cases cmd with
-  | r0 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 0 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_0; rw [ble_succ_false_of_ge hd.2.2.1 hi])
-  | r13 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 13 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_13; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r36 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 36 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_36; rw [ble_succ_false_of_ge hd.2.1 hi])
-  | r22 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 22 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_22; rw [ble_succ_false_of_ge hd.1 hi])
-  | r20 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 20 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_20; rw [ble_succ_false_of_ge hd.1 hi])
-  | r5 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 5 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_5; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r18 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 18 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_18; rw [ble_succ_false_of_ge hd.1 hi])
-  | r6 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 6 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_6; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r25 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 25 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_25; rw [ble_succ_false_of_ge hd.2.1 hi])
-  | r9 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 9 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_9; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r7 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 7 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_7; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r10 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 10 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_10; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r0 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 0 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP0; rw [ble_succ_false_of_ge hd.2.2.1 hi])
+  | r13 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 13 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP13; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r36 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 36 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP36; rw [ble_succ_false_of_ge hd.2.1 hi])
+  | r22 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 22 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP22; rw [ble_succ_false_of_ge hd.1 hi])
+  | r20 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 20 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP20; rw [ble_succ_false_of_ge hd.1 hi])
+  | r5 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 5 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP5; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r18 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 18 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP18; rw [ble_succ_false_of_ge hd.1 hi])
+  | r6 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 6 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP6; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r25 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 25 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP25; rw [ble_succ_false_of_ge hd.2.1 hi])
+  | r9 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 9 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP9; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r7 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 7 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP7; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r10 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 10 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP10; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
   | r2 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 2 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_2; rw [ble_succ_false_of_ge hd.1 hi])
-  | r19 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 19 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_19; rw [ble_succ_false_of_ge hd.1 hi])
-  | r3 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 3 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_3; rw [ble_succ_false_of_ge hd.1 hi])
-  | r12 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 12 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_12; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r46 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 46 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_46; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r38 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 38 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_38; rw [ble_succ_false_of_ge hd.2.1 hi])
-  | r148 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 148 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_148; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r145 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 145 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_145; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r74 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 74 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_74; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r17 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 17 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_17; rw [ble_succ_false_of_ge hd.2.2.2.2.1 hi])
-  | r45 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 45 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_45; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
-  | r147 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 147 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP_147; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r19 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 19 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP19; rw [ble_succ_false_of_ge hd.1 hi])
+  | r3 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 3 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP3; rw [ble_succ_false_of_ge hd.1 hi])
+  | r12 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 12 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP12; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r46 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 46 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP46; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r38 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 38 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP38; rw [ble_succ_false_of_ge hd.2.1 hi])
+  | r148 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 148 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP148; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r145 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 145 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP145; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r74 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 74 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP74; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r17 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 17 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP17; rw [ble_succ_false_of_ge hd.2.2.2.2.1 hi])
+  | r45 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 45 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP45; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
+  | r147 i k => by_cases hi : i < 128 <;> first | (rw [RowCmd.toWord, step_lt 147 i k (by decide) hi]; rfl) | (rw [RowCmd.toWord, packRowCmd_eq_of_ge hi, stepRowP_156]; dsimp only; unfold rowP147; rw [ble_succ_false_of_ge hd.2.2.2.1 hi])
   | other w => rfl
 private theorem runDenseRowsCmdP_eq m pdc dps infeas pr s1 (hdims : dimsOkP m = true) :
     ∀ cmds aP aN tP tN gp gn, runDenseRowsCmdP m pdc dps infeas pr s1 cmds aP aN tP tN gp gn = runDenseRowsP m pdc dps infeas pr s1 (cmds.map RowCmd.toWord) aP aN tP tN gp gn := by

@@ -410,7 +410,7 @@ theorem deltaY_pos_of_s8 {y1 y2 y3 y4 y5 y6 : ℝ}
 
 /-! ## 3. LP #090 `5735387903` (1-leaf 6D BernPoly!) -/
 
-theorem lpStmt_5735387903 : lpIneqStatement_090 := by
+theorem lpStmt_5735387903 : lpIneqStatement090 := by
   intro y1 y2 y3 y4 y5 y6 h1 h2 h3 h4 h5 h6
   have h20 : (2.0 : ℝ) = 2 := by norm_num
   have h252 : (2.52 : ℝ) = 63 / 25 := by norm_num
@@ -432,14 +432,14 @@ theorem lpStmt_5735387903 : lpIneqStatement_090 := by
     (unit_box_mem (by norm_num) (by linarith [hx4.1]) (by linarith [hx4.2]))
     (unit_box_mem (by norm_num) (by linarith [hx5.1]) (by linarith [hx5.2]))
     (unit_box_mem (by norm_num) (by linarith [hx6.1]) (by linarith [hx6.2]))
-  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound ps_LP5735 degs_LP5735 tree_LP5735 hdegs_LP5735
+  obtain ⟨p, hp, hpos⟩ := checkBoxTree_sound psLP5735 degsLP5735 treeLP5735 hdegs_LP5735
     hcert_LP5735 t ht
-  simp only [ps_LP5735, List.mem_singleton] at hp; subst hp
-  have hev : evalPoly p_LP5735_0 t =
+  simp only [psLP5735, List.mem_singleton] at hp; subst hp
+  have hev : evalPoly pLP5735At0 t =
       (10000 * 625 ^ 4 : ℝ) *
         ((7643 / 10000 : ℝ) * (4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6) -
           delta4Y y1 y2 y3 y4 y5 y6 * delta4Y y1 y2 y3 y4 y5 y6) := by
-    simp only [p_LP5735_0, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
+    simp only [pLP5735At0, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
       c_evalPoly_pLin, c_evalPoly_pDeltaX, c_evalPoly_pDeltaX4, t, deltaY, delta4Y, yOfX,
       deltaX, deltaX4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     norm_num; ring
@@ -478,7 +478,7 @@ private theorem bix_delta_pos {y1 y2 y3 y4 y5 y6 : ℝ}
     ⟨by push_cast; linarith [hx5.1], by push_cast; linarith [hx5.2]⟩ ⟨by push_cast; linarith
       [hx6.1], by push_cast; linarith [hx6.2]⟩
 
-theorem nliRestBIXPCGW6652007036a2 : bank_BIXPCGW6652007036a2 := by
+theorem nliRestBIXPCGW6652007036a2 : bankBIXPCGW6652007036a2 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hm := Kepler.NliBanks17.nb17_two_hminus_bounds
   have hx1 := sq_bounds_hmp h1l h1h
@@ -498,14 +498,14 @@ theorem nliRestBIXPCGW6652007036a2 : bank_BIXPCGW6652007036a2 := by
     (unit_box_mem (by norm_num) (by linarith [hx4.1]) (by linarith [hx4.2]))
     (unit_box_mem (by norm_num) (by linarith [hx5.1]) (by linarith [hx5.2]))
     (unit_box_mem (by norm_num) (by linarith [hx6.1]) (by linarith [hx6.2]))
-  obtain ⟨p, hp', hpos⟩ := checkBoxTree_sound ps_BIX6652_dih degs_BIX6652_dih tree_BIX6652_dih
+  obtain ⟨p, hp', hpos⟩ := checkBoxTree_sound psBIX6652Dih degsBIX6652Dih treeBIX6652Dih
     hdegs_BIX6652_dih hcert_BIX6652_dih t ht
-  simp only [ps_BIX6652_dih, List.mem_singleton] at hp'; subst hp'
-  have hev : evalPoly p_BIX6652_dih t =
+  simp only [psBIX6652Dih, List.mem_singleton] at hp'; subst hp'
+  have hev : evalPoly pBIX6652Dih t =
       (1000 ^ 4 : ℝ) *
         (4 * (4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6) -
           delta4Y y1 y2 y3 y4 y5 y6 * delta4Y y1 y2 y3 y4 y5 y6) := by
-    simp only [p_BIX6652_dih, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
+    simp only [pBIX6652Dih, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
       c_evalPoly_pLin, c_evalPoly_pDeltaX, c_evalPoly_pDeltaX4, t, deltaY, delta4Y, yOfX,
       deltaX, deltaX4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     norm_num; ring
@@ -519,7 +519,7 @@ theorem nliRestBIXPCGW6652007036a2 : bank_BIXPCGW6652007036a2 := by
     (by linarith) hd (Or.inr htan) (by norm_num) (by norm_num) (by norm_num) (by linarith) (by
       linarith)
 
-theorem nliRestBIXPCGW1738910218a2 : bank_BIXPCGW1738910218a2 := by
+theorem nliRestBIXPCGW1738910218a2 : bankBIXPCGW1738910218a2 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hm := Kepler.NliBanks17.nb17_two_hminus_bounds
   have hp : 2 * hplus = (2.6508 : ℝ) := by unfold hplus; norm_num
@@ -544,26 +544,26 @@ theorem nliRestBIXPCGW1738910218a2 : bank_BIXPCGW1738910218a2 := by
     (unit_box_mem (by norm_num) (by linarith [hx4.1]) (by linarith [hx4.2]))
     (unit_box_mem (by norm_num) (by linarith [hx5.1]) (by linarith [hx5.2]))
     (unit_box_mem (by norm_num) (by linarith [hx6.1]) (by linarith [hx6.2]))
-  obtain ⟨p, hp', hpos⟩ := checkBoxTree_sound ps_BIX1738 degs_BIX1738 tree_BIX1738 hdegs_BIX1738
+  obtain ⟨p, hp', hpos⟩ := checkBoxTree_sound psBIX1738 degsBIX1738 treeBIX1738 hdegs_BIX1738
     hcert_BIX1738 t ht
-  simp only [ps_BIX1738, List.mem_cons, List.not_mem_nil, or_false] at hp'
+  simp only [psBIX1738, List.mem_cons, List.not_mem_nil, or_false] at hp'
   have hdisj : 0 < delta4Y y1 y2 y3 y4 y5 y6 ∨
       delta4Y y1 y2 y3 y4 y5 y6 * delta4Y y1 y2 y3 y4 y5 y6 <
         (73 / 100 : ℝ) * (4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6) := by
     rcases hp' with rfl | rfl
     · left
-      have hev : evalPoly p_BIX1738_d4 t = (1000 ^ 4 : ℝ) * delta4Y y1 y2 y3 y4 y5 y6 := by
-        simp only [p_BIX1738_d4, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pLin,
+      have hev : evalPoly pBIX1738D4 t = (1000 ^ 4 : ℝ) * delta4Y y1 y2 y3 y4 y5 y6 := by
+        simp only [pBIX1738D4, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pLin,
           c_evalPoly_pDeltaX4,
           t, delta4Y, yOfX, deltaX4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
         norm_num; ring
       rw [hev] at hpos; exact (mul_pos_iff_of_pos_left (by norm_num)).mp hpos
     · right
-      have hev : evalPoly p_BIX1738_tan t =
+      have hev : evalPoly pBIX1738Tan t =
           (100 * 1000 ^ 4 : ℝ) *
             ((73 / 100 : ℝ) * (4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6) -
               delta4Y y1 y2 y3 y4 y5 y6 * delta4Y y1 y2 y3 y4 y5 y6) := by
-        simp only [p_BIX1738_tan, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
+        simp only [pBIX1738Tan, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
           c_evalPoly_pLin, c_evalPoly_pDeltaX, c_evalPoly_pDeltaX4, t, deltaY, delta4Y, yOfX,
           deltaX, deltaX4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
         norm_num; ring
@@ -573,7 +573,7 @@ theorem nliRestBIXPCGW1738910218a2 : bank_BIXPCGW1738910218a2 := by
   exact dihY_lt_of_d4_pos_or_tan2_half (c := 73 / 100) (r := 37 / 100) (θ := (2.3 : ℝ))
     (by linarith) hd hdisj (by norm_num) (by norm_num) (by norm_num) (by linarith) (by linarith)
 
-theorem nliRestBIXPCGW7080972881a2 : bank_BIXPCGW7080972881a2 := by
+theorem nliRestBIXPCGW7080972881a2 : bankBIXPCGW7080972881a2 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hm := Kepler.NliBanks17.nb17_two_hminus_bounds
   have hs8sq : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
@@ -596,26 +596,26 @@ theorem nliRestBIXPCGW7080972881a2 : bank_BIXPCGW7080972881a2 := by
     (unit_box_mem (by norm_num) (by linarith [hx4.1]) (by linarith [hx4.2]))
     (unit_box_mem (by norm_num) (by linarith [hx5.1]) (by linarith [hx5.2]))
     (unit_box_mem (by norm_num) (by linarith [hx6.1]) (by linarith [hx6.2]))
-  obtain ⟨p, hp', hpos⟩ := checkBoxTree_sound ps_BIX7080 degs_BIX7080 tree_BIX7080 hdegs_BIX7080
+  obtain ⟨p, hp', hpos⟩ := checkBoxTree_sound psBIX7080 degsBIX7080 treeBIX7080 hdegs_BIX7080
     hcert_BIX7080 t ht
-  simp only [ps_BIX7080, List.mem_cons, List.not_mem_nil, or_false] at hp'
+  simp only [psBIX7080, List.mem_cons, List.not_mem_nil, or_false] at hp'
   have hdisj : 0 < delta4Y y1 y2 y3 y4 y5 y6 ∨
       delta4Y y1 y2 y3 y4 y5 y6 * delta4Y y1 y2 y3 y4 y5 y6 <
         (73 / 100 : ℝ) * (4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6) := by
     rcases hp' with rfl | rfl
     · left
-      have hev : evalPoly p_BIX7080_d4 t = (1000 ^ 4 : ℝ) * delta4Y y1 y2 y3 y4 y5 y6 := by
-        simp only [p_BIX7080_d4, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pLin,
+      have hev : evalPoly pBIX7080D4 t = (1000 ^ 4 : ℝ) * delta4Y y1 y2 y3 y4 y5 y6 := by
+        simp only [pBIX7080D4, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pLin,
           c_evalPoly_pDeltaX4,
           t, delta4Y, yOfX, deltaX4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
         norm_num; ring
       rw [hev] at hpos; exact (mul_pos_iff_of_pos_left (by norm_num)).mp hpos
     · right
-      have hev : evalPoly p_BIX7080_tan t =
+      have hev : evalPoly pBIX7080Tan t =
           (100 * 1000 ^ 4 : ℝ) *
             ((73 / 100 : ℝ) * (4 * (y1 * y1) * deltaY y1 y2 y3 y4 y5 y6) -
               delta4Y y1 y2 y3 y4 y5 y6 * delta4Y y1 y2 y3 y4 y5 y6) := by
-        simp only [p_BIX7080_tan, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
+        simp only [pBIX7080Tan, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pSq,
           c_evalPoly_pLin, c_evalPoly_pDeltaX, c_evalPoly_pDeltaX4, t, deltaY, delta4Y, yOfX,
           deltaX, deltaX4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
         norm_num; ring
@@ -625,7 +625,7 @@ theorem nliRestBIXPCGW7080972881a2 : bank_BIXPCGW7080972881a2 := by
   exact dihY_lt_of_d4_pos_or_tan2_half (c := 73 / 100) (r := 37 / 100) (θ := (2.3 : ℝ))
     (by linarith) hd hdisj (by norm_num) (by norm_num) (by norm_num) (by linarith) (by linarith)
 
-theorem nliTskTADIAMB : bank_TSKAJXYTADIAMB := by
+theorem nliTskTADIAMB : bankTSKAJXYTADIAMB := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hp : 2 * hplus = (2.6508 : ℝ) := by unfold hplus; norm_num
   have hs8sq : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
@@ -660,14 +660,14 @@ theorem nliTskTADIAMB : bank_TSKAJXYTADIAMB := by
         [hx6.1], by push_cast; linarith [hx6.2]⟩
   have hrho : 8 * deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) <
       rhoX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
-    obtain ⟨p, hp', hpos⟩ := checkBoxTree_sound ps_TADIAMB_rad2 degs_TADIAMB_rad2 tree_TADIAMB_rad2
+    obtain ⟨p, hp', hpos⟩ := checkBoxTree_sound psTADIAMBRad2 degsTADIAMBRad2 treeTADIAMBRad2
       hdegs_TADIAMB_rad2 hcert_TADIAMB_rad2 t ht
-    simp only [ps_TADIAMB_rad2, List.mem_singleton] at hp'; subst hp'
-    have hev : evalPoly p_TADIAMB_rad2 t =
+    simp only [psTADIAMBRad2, List.mem_singleton] at hp'; subst hp'
+    have hev : evalPoly pTADIAMBRad2 t =
         (1000 ^ 4 : ℝ) *
           (rhoX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) -
             8 * deltaX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)) := by
-      simp only [p_TADIAMB_rad2, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pRhoX,
+      simp only [pTADIAMBRad2, c_evalPoly_sub, c_evalPoly_mul, c_evalPoly_const, c_evalPoly_pRhoX,
         c_evalPoly_pDeltaX, c_evalPoly_pLin, t, rhoX, deltaX,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
       norm_num; ring

@@ -920,7 +920,7 @@ def localAnnulusInequality (V : Set V3) : Prop :=
 
 /-- HOL `TSKAJXY_statement` (pack_concl.hl:224-231, a `new_definition` of a
 proposition). -/
-def TSKAJXY_statement : Prop :=
+def TSKAJXYStatement : Prop :=
   ∀ (V : Set V3) (X : Set V3), saturated V → Packing V → X ∈ mcellSet V →
     criticalEdgeX V X = ∅ → gammaX V X lmfun ≥ 0
 

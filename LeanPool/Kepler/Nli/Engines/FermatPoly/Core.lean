@@ -492,11 +492,11 @@ noncomputable def mulLinS3Aux (a b : Nat) : S3 → S3
   | r :: rs => mapSc2 a r :: mulLinS3Step a b r rs
 
 /-- Lift the affine polynomial multiplication through four levels of coefficient nesting. -/
-noncomputable def mulLinS3_4 (a b : Nat) : S4 → S4 | [] => [] | p :: ps => mulLinS3Aux a b p :: mulLinS3_4 a b ps
+noncomputable def mulLinS3At4 (a b : Nat) : S4 → S4 | [] => [] | p :: ps => mulLinS3Aux a b p :: mulLinS3At4 a b ps
 /-- Lift the affine polynomial multiplication through five levels of coefficient nesting. -/
-noncomputable def mulLinS3_5 (a b : Nat) : S5 → S5 | [] => [] | p :: ps => mulLinS3_4 a b p :: mulLinS3_5 a b ps
+noncomputable def mulLinS3At5 (a b : Nat) : S5 → S5 | [] => [] | p :: ps => mulLinS3At4 a b p :: mulLinS3At5 a b ps
 /-- Multiply by the scaled affine factor in the third edge-coordinate direction. -/
-noncomputable def mulLinS3 (a b : Nat) : S6 → S6 | [] => [] | p :: ps => mulLinS3_5 a b p :: mulLinS3 a b ps
+noncomputable def mulLinS3 (a b : Nat) : S6 → S6 | [] => [] | p :: ps => mulLinS3At5 a b p :: mulLinS3 a b ps
 
 /-! ### Fused Translation Horner (`sh1T..sh6T`) & Zero-Width Scalar Collapse (`eval1T`/`eval2T`) -/
 
@@ -557,30 +557,30 @@ noncomputable def sh1Axis (c5 w5 : Nat) (p : S1) : S1 :=
 /-- Shift coordinate 1 within the coefficient nesting of a 2-variable polynomial. -/
 noncomputable def mapSh1_2 (c5 w5 : Nat) : S2 → S2 | [] => [] | p :: ps => sh1Axis c5 w5 p :: mapSh1_2 c5 w5 ps
 /-- Shift coordinate 1 within the coefficient nesting of a 3-variable polynomial. -/
-noncomputable def mapSh1_3 (c5 w5 : Nat) : S3 → S3 | [] => [] | p :: ps => mapSh1_2 c5 w5 p :: mapSh1_3 c5 w5 ps
+noncomputable def mapSh1At3 (c5 w5 : Nat) : S3 → S3 | [] => [] | p :: ps => mapSh1_2 c5 w5 p :: mapSh1At3 c5 w5 ps
 /-- Shift coordinate 1 within the coefficient nesting of a 4-variable polynomial. -/
-noncomputable def mapSh1_4 (c5 w5 : Nat) : S4 → S4 | [] => [] | p :: ps => mapSh1_3 c5 w5 p :: mapSh1_4 c5 w5 ps
+noncomputable def mapSh1At4 (c5 w5 : Nat) : S4 → S4 | [] => [] | p :: ps => mapSh1At3 c5 w5 p :: mapSh1At4 c5 w5 ps
 /-- Shift coordinate 1 within the coefficient nesting of a 5-variable polynomial. -/
-noncomputable def mapSh1_5 (c5 w5 : Nat) : S5 → S5 | [] => [] | p :: ps => mapSh1_4 c5 w5 p :: mapSh1_5 c5 w5 ps
+noncomputable def mapSh1At5 (c5 w5 : Nat) : S5 → S5 | [] => [] | p :: ps => mapSh1At4 c5 w5 p :: mapSh1At5 c5 w5 ps
 /-- Shift coordinate 1 within the coefficient nesting of a 6-variable polynomial. -/
-noncomputable def mapSh1_6 (c5 w5 : Nat) : S6 → S6 | [] => [] | p :: ps => mapSh1_5 c5 w5 p :: mapSh1_6 c5 w5 ps
+noncomputable def mapSh1At6 (c5 w5 : Nat) : S6 → S6 | [] => [] | p :: ps => mapSh1At5 c5 w5 p :: mapSh1At6 c5 w5 ps
 
 /-- Remaining 5 axes (`x4, x3, x2, x1, x0`) shifted inner-to-outer with `w4 == 0` collapse. -/
 noncomputable def sh2Axis (c4 w4 : Nat) (p : S2) : S2 :=
   if Nat.beq w4 0 then (match p with | [] => [] | _ => [eval2T c4 p]) else sh2T c4 p
 
 /-- Shift coordinate 2 within the coefficient nesting of a 3-variable polynomial. -/
-noncomputable def mapSh2_3 (c4 w4 : Nat) : S3 → S3 | [] => [] | p :: ps => sh2Axis c4 w4 p :: mapSh2_3 c4 w4 ps
+noncomputable def mapSh2At3 (c4 w4 : Nat) : S3 → S3 | [] => [] | p :: ps => sh2Axis c4 w4 p :: mapSh2At3 c4 w4 ps
 /-- Translate coordinate 3 in a coefficient list with 4 nested dimensions. -/
-noncomputable def mapSh3_4 (c3 c4 w4 : Nat) : S4 → S4 | [] => [] | p :: ps => sh3T c3 (mapSh2_3 c4 w4 p) :: mapSh3_4 c3 c4 w4 ps
+noncomputable def mapSh3At4 (c3 c4 w4 : Nat) : S4 → S4 | [] => [] | p :: ps => sh3T c3 (mapSh2At3 c4 w4 p) :: mapSh3At4 c3 c4 w4 ps
 /-- Translate coordinate 4 in a coefficient list with 5 nested dimensions. -/
-noncomputable def mapSh4_5 (c2 c3 c4 w4 : Nat) : S5 → S5 | [] => [] | p :: ps => sh4T c2 (mapSh3_4 c3 c4 w4 p) :: mapSh4_5 c2 c3 c4 w4 ps
+noncomputable def mapSh4At5 (c2 c3 c4 w4 : Nat) : S5 → S5 | [] => [] | p :: ps => sh4T c2 (mapSh3At4 c3 c4 w4 p) :: mapSh4At5 c2 c3 c4 w4 ps
 /-- Translate coordinate 5 in a coefficient list with 6 nested dimensions. -/
-noncomputable def mapSh5_6 (c1 c2 c3 c4 w4 : Nat) : S6 → S6 | [] => [] | p :: ps => sh5T c1 (mapSh4_5 c2 c3 c4 w4 p) :: mapSh5_6 c1 c2 c3 c4 w4 ps
+noncomputable def mapSh5At6 (c1 c2 c3 c4 w4 : Nat) : S6 → S6 | [] => [] | p :: ps => sh5T c1 (mapSh4At5 c2 c3 c4 w4 p) :: mapSh5At6 c1 c2 c3 c4 w4 ps
 
 /-- Translate the coefficient array using the pinned-coordinate path. -/
 noncomputable def shift5Only (c0 c1 c2 c3 c4 w4 : Nat) (ps : S6) : S6 :=
-  sh6T c0 (mapSh5_6 c1 c2 c3 c4 w4 ps)
+  sh6T c0 (mapSh5At6 c1 c2 c3 c4 w4 ps)
 
 /-! ### Tiny-`w5` 5D Head/Tail Split (collapses 7863 narrow-`y4` leaves 3× faster!) -/
 
@@ -863,7 +863,7 @@ noncomputable def boxEY (a b : QR) : IQ × IQ :=
   boxEYAdd ⟨0, 0⟩ a b
 
 /-- Exact floor lower bound `(l4A, l4B)` at `2^48` for `L4(x4) = (a*b)/(a+b) + (1/(a+b)) * x4`. -/
-noncomputable def boxL4_48 (a b : QR) : Nat × Nat :=
+noncomputable def boxL4At48 (a b : QR) : Nat × Nat :=
   let da := qrDen a; let db := qrDen b
   let sumN := a.n * db + b.n * da
   ((iFlDiv (a.n * b.n * pS48I) sumN).toNat, (iFlDiv (da * db * pS48I) sumN).toNat)
@@ -936,7 +936,7 @@ noncomputable def checkUy2Core (add1 add2 add3 cLin s0 : QR) (useQuad : Bool)
   let m2B := snOfInt (iqMid ey2B * pSh16I); let r2B := iqRad ey2B
   let m3A := snOfInt (iqMid ey3A * pSh16I); let r3A := iqRad ey3A
   let m3B := snOfInt (iqMid ey3B * pSh16I); let r3B := iqRad ey3B
-  let (l4A, l4B) := boxL4_48 a4 b4
+  let (l4A, l4B) := boxL4At48 a4 b4
   if !(Nat.blt 0 l4A || Nat.blt 0 l4B) then false
   else
     let pin := addS6 (addS6 (mulLinZS0 m1A m1B zC1) (mulLinZS1 m2A m2B zC2)) (mulLinZS2 m3A m3B zC3)
@@ -967,7 +967,7 @@ noncomputable def checkUy2Core (add1 add2 add3 cLin s0 : QR) (useQuad : Bool)
     let eps32 := pCl32 (l4Hi * (pCl32 (d1 * ac1) + pCl32 (d2 * ac2) + pCl32 (d3 * ac3)))
     let maxDeg := if isZeroC then 7 else 8
     let baseErr : Nat := Nat.add (Nat.mul eps32.toNat pSh16N) (totalRoundErr X maxDeg)
-    let tot1 := mapSh1_6 c6 w6 tot
+    let tot1 := mapSh1At6 c6 w6 tot
     let testSh (err : Nat) (w6Eff : Nat) (sh : S6) : Bool :=
       if useQuad then checkQuadS6 err w1 w2 w3 w4 w5 w6Eff sh
       else checkBound0S6 err w1 w2 w3 w4 w5 w6Eff sh
@@ -1111,11 +1111,11 @@ noncomputable def mulLinS3StepK (a b : Nat) (prev : S2) (xs : S3) : S3 :=
 noncomputable def mulLinS3AuxK (a b : Nat) (xs : S3) : S3 :=
   List.casesOn xs [] (fun r rs => mapSc2K a r :: mulLinS3StepK a b r rs)
 /-- Lift the affine polynomial multiplication through four levels of coefficient nesting. -/
-noncomputable def mulLinS3_4K (a b : Nat) : S4 → S4 := List.rec [] (fun p _ ih => mulLinS3AuxK a b p :: ih)
+noncomputable def mulLinS3At4K (a b : Nat) : S4 → S4 := List.rec [] (fun p _ ih => mulLinS3AuxK a b p :: ih)
 /-- Lift the affine polynomial multiplication through five levels of coefficient nesting. -/
-noncomputable def mulLinS3_5K (a b : Nat) : S5 → S5 := List.rec [] (fun p _ ih => mulLinS3_4K a b p :: ih)
+noncomputable def mulLinS3At5K (a b : Nat) : S5 → S5 := List.rec [] (fun p _ ih => mulLinS3At4K a b p :: ih)
 /-- Multiply by the scaled affine factor in the third edge-coordinate direction. -/
-noncomputable def mulLinS3K (a b : Nat) : S6 → S6 := List.rec [] (fun p _ ih => mulLinS3_5K a b p :: ih)
+noncomputable def mulLinS3K (a b : Nat) : S6 → S6 := List.rec [] (fun p _ ih => mulLinS3At5K a b p :: ih)
 
 /-- Evaluate the polynomial along coordinate 1. -/
 noncomputable def eval1TK (c : Nat) : S1 → SN :=
@@ -1167,52 +1167,52 @@ noncomputable def sh6TK (c : Nat) : S6 → S6 :=
   List.rec [] (fun a qs ih => List.casesOn qs [a] (fun _ _ => sh6StepK c a ih))
 
 /-- Evaluate coordinate 1 within the coefficient nesting of a 2-variable polynomial. -/
-noncomputable def mapEval1_2K (c5 : Nat) : S2 → S2 := List.rec [] (fun p _ ih => List.casesOn p [] (fun _ _ => [eval1TK c5 p]) :: ih)
+noncomputable def mapEval1At2K (c5 : Nat) : S2 → S2 := List.rec [] (fun p _ ih => List.casesOn p [] (fun _ _ => [eval1TK c5 p]) :: ih)
 /-- Evaluate coordinate 1 within the coefficient nesting of a 3-variable polynomial. -/
-noncomputable def mapEval1_3K (c5 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => mapEval1_2K c5 p :: ih)
+noncomputable def mapEval1At3K (c5 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => mapEval1At2K c5 p :: ih)
 /-- Evaluate coordinate 1 within the coefficient nesting of a 4-variable polynomial. -/
-noncomputable def mapEval1_4K (c5 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => mapEval1_3K c5 p :: ih)
+noncomputable def mapEval1At4K (c5 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => mapEval1At3K c5 p :: ih)
 /-- Evaluate coordinate 1 within the coefficient nesting of a 5-variable polynomial. -/
-noncomputable def mapEval1_5K (c5 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => mapEval1_4K c5 p :: ih)
+noncomputable def mapEval1At5K (c5 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => mapEval1At4K c5 p :: ih)
 /-- Evaluate coordinate 1 within the coefficient nesting of a 6-variable polynomial. -/
-noncomputable def mapEval1_6K (c5 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => mapEval1_5K c5 p :: ih)
+noncomputable def mapEval1At6K (c5 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => mapEval1At5K c5 p :: ih)
 
 /-- Shift coordinate 1 within the coefficient nesting of a 2-variable polynomial. -/
-noncomputable def mapSh1Only_2K (c5 : Nat) : S2 → S2 := List.rec [] (fun p _ ih => sh1TK c5 p :: ih)
+noncomputable def mapSh1Only2K (c5 : Nat) : S2 → S2 := List.rec [] (fun p _ ih => sh1TK c5 p :: ih)
 /-- Shift coordinate 1 within the coefficient nesting of a 3-variable polynomial. -/
-noncomputable def mapSh1Only_3K (c5 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => mapSh1Only_2K c5 p :: ih)
+noncomputable def mapSh1Only3K (c5 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => mapSh1Only2K c5 p :: ih)
 /-- Shift coordinate 1 within the coefficient nesting of a 4-variable polynomial. -/
-noncomputable def mapSh1Only_4K (c5 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => mapSh1Only_3K c5 p :: ih)
+noncomputable def mapSh1Only4K (c5 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => mapSh1Only3K c5 p :: ih)
 /-- Shift coordinate 1 within the coefficient nesting of a 5-variable polynomial. -/
-noncomputable def mapSh1Only_5K (c5 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => mapSh1Only_4K c5 p :: ih)
+noncomputable def mapSh1Only5K (c5 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => mapSh1Only4K c5 p :: ih)
 /-- Shift coordinate 1 within the coefficient nesting of a 6-variable polynomial. -/
-noncomputable def mapSh1Only_6K (c5 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => mapSh1Only_5K c5 p :: ih)
+noncomputable def mapSh1Only6K (c5 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => mapSh1Only5K c5 p :: ih)
 
 /-- Shift coordinate 1 within the coefficient nesting of a 6-variable polynomial. -/
-@[inline] noncomputable def mapSh1_6K (c5 w5 : Nat) (p : S6) : S6 :=
-  Bool.casesOn (Nat.beq w5 0) (mapSh1Only_6K c5 p) (mapEval1_6K c5 p)
+@[inline] noncomputable def mapSh1At6K (c5 w5 : Nat) (p : S6) : S6 :=
+  Bool.casesOn (Nat.beq w5 0) (mapSh1Only6K c5 p) (mapEval1At6K c5 p)
 
 /-- Evaluate coordinate 2 within the coefficient nesting of a 3-variable polynomial. -/
-noncomputable def mapEval2_3K (c4 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => List.casesOn p [] (fun _ _ => [eval2TK c4 p]) :: ih)
+noncomputable def mapEval2At3K (c4 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => List.casesOn p [] (fun _ _ => [eval2TK c4 p]) :: ih)
 /-- Evaluate coordinate 2 within the coefficient nesting of a 4-variable polynomial. -/
-noncomputable def mapEval2_4K (c3 c4 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => sh3TK c3 (mapEval2_3K c4 p) :: ih)
+noncomputable def mapEval2At4K (c3 c4 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => sh3TK c3 (mapEval2At3K c4 p) :: ih)
 /-- Evaluate coordinate 2 within the coefficient nesting of a 5-variable polynomial. -/
-noncomputable def mapEval2_5K (c2 c3 c4 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => sh4TK c2 (mapEval2_4K c3 c4 p) :: ih)
+noncomputable def mapEval2At5K (c2 c3 c4 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => sh4TK c2 (mapEval2At4K c3 c4 p) :: ih)
 /-- Evaluate coordinate 2 within the coefficient nesting of a 6-variable polynomial. -/
-noncomputable def mapEval2_6K (c1 c2 c3 c4 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => sh5TK c1 (mapEval2_5K c2 c3 c4 p) :: ih)
+noncomputable def mapEval2At6K (c1 c2 c3 c4 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => sh5TK c1 (mapEval2At5K c2 c3 c4 p) :: ih)
 
 /-- Shift coordinate 2 within the coefficient nesting of a 3-variable polynomial. -/
-noncomputable def mapSh2Only_3K (c4 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => sh2TK c4 p :: ih)
+noncomputable def mapSh2Only3K (c4 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => sh2TK c4 p :: ih)
 /-- Shift coordinate 2 within the coefficient nesting of a 4-variable polynomial. -/
-noncomputable def mapSh2Only_4K (c3 c4 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => sh3TK c3 (mapSh2Only_3K c4 p) :: ih)
+noncomputable def mapSh2Only4K (c3 c4 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => sh3TK c3 (mapSh2Only3K c4 p) :: ih)
 /-- Shift coordinate 2 within the coefficient nesting of a 5-variable polynomial. -/
-noncomputable def mapSh2Only_5K (c2 c3 c4 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => sh4TK c2 (mapSh2Only_4K c3 c4 p) :: ih)
+noncomputable def mapSh2Only5K (c2 c3 c4 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => sh4TK c2 (mapSh2Only4K c3 c4 p) :: ih)
 /-- Shift coordinate 2 within the coefficient nesting of a 6-variable polynomial. -/
-noncomputable def mapSh2Only_6K (c1 c2 c3 c4 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => sh5TK c1 (mapSh2Only_5K c2 c3 c4 p) :: ih)
+noncomputable def mapSh2Only6K (c1 c2 c3 c4 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => sh5TK c1 (mapSh2Only5K c2 c3 c4 p) :: ih)
 
 /-- Translate the coefficient array using the pinned-coordinate path. -/
 @[inline] noncomputable def shift5OnlyK (c0 c1 c2 c3 c4 w4 : Nat) (ps : S6) : S6 :=
-  sh6TK c0 (Bool.casesOn (Nat.beq w4 0) (mapSh2Only_6K c1 c2 c3 c4 ps) (mapEval2_6K c1 c2 c3 c4 ps))
+  sh6TK c0 (Bool.casesOn (Nat.beq w4 0) (mapSh2Only6K c1 c2 c3 c4 ps) (mapEval2At6K c1 c2 c3 c4 ps))
 
 /-- Bound the remaining one-coordinate terms by magnitudes weighted with powers of the radius. -/
 noncomputable def sumTail1K (w5 : Nat) (xs : S1) (curW acc : Nat) : Nat :=
@@ -1391,7 +1391,7 @@ noncomputable def checkUy2CoreK (add1 add2 add3 cLin s0 : QR) (useQuad : Bool)
   let m2B := snOfInt (iqMid ey2B * pSh16I); let r2B := iqRad ey2B
   let m3A := snOfInt (iqMid ey3A * pSh16I); let r3A := iqRad ey3A
   let m3B := snOfInt (iqMid ey3B * pSh16I); let r3B := iqRad ey3B
-  let (l4A, l4B) := boxL4_48 a4 b4
+  let (l4A, l4B) := boxL4At48 a4 b4
   Bool.casesOn (Bool.casesOn (Nat.blt 0 l4A) (Nat.blt 0 l4B) true) false (
     let pin := addS6K (addS6K (mulLinZS0K m1A m1B zC1) (mulLinZS1K m2A m2B zC2)) (mulLinZS2K m3A m3B zC3)
     let p := mulLinS3K l4A l4B pin
@@ -1421,7 +1421,7 @@ noncomputable def checkUy2CoreK (add1 add2 add3 cLin s0 : QR) (useQuad : Bool)
     let eps32 := pCl32 (l4Hi * (pCl32 (d1 * ac1) + pCl32 (d2 * ac2) + pCl32 (d3 * ac3)))
     let maxDeg := Bool.casesOn isZeroC 8 7
     let baseErr : Nat := Nat.add (Nat.mul eps32.toNat pSh16N) (totalRoundErr X maxDeg)
-    let tot1 := mapSh1_6K c6 w6 tot
+    let tot1 := mapSh1At6K c6 w6 tot
     let testSh (err : Nat) (w6Eff : Nat) (sh : S6) : Bool :=
       Bool.casesOn useQuad
         (checkBound0S6K err w1 w2 w3 w4 w5 w6Eff sh)

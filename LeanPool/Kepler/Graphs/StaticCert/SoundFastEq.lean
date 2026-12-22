@@ -956,18 +956,18 @@ theorem pow4v_eq (n : ℕ) : pow4v n = 16 ^ n := by
   | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 => norm_num [pow4v]
   | k + 17 => simp [pow4v]
 
-theorem pow2_16_eq (n : ℕ) : pow2_16 n = 2 ^ n := by
+theorem pow2_16_eq (n : ℕ) : vertexMaskBit n = 2 ^ n := by
   match n with
-  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 => norm_num [pow2_16]
-  | k + 16 => simp [pow2_16]
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 => norm_num [vertexMaskBit]
+  | k + 16 => simp [vertexMaskBit]
 
 private theorem testBit_natLor (a b k : ℕ) :
     Nat.testBit (Nat.lor a b) k = (Nat.testBit a k || Nat.testBit b k) :=
   show (a ||| b).testBit k = (a.testBit k || b.testBit k) from Nat.testBit_or a b k
 
 private theorem testBit_pow2_256 {a b u v : ℕ} (hb : b < 16) (hv : v < 16) :
-    Nat.testBit (pow2_256 a b) (16 * u + v) = (Nat.beq a u && Nat.beq b v) := by
-  unfold pow2_256
+    Nat.testBit (adjacencyPairBit a b) (16 * u + v) = (Nat.beq a u && Nat.beq b v) := by
+  unfold adjacencyPairBit
   rw [Nat.pow_eq, Nat.testBit_two_pow]
   apply Bool.eq_iff_iff.mpr
   simp only [decide_eq_true_eq, Bool.and_eq_true, Nat.beq_eq]
@@ -1383,7 +1383,7 @@ theorem isPermBitsAux_eq (bound mask n code : ℕ) :
     by_cases h1 : Nat.ble bound (Nat.mod code 16) = true
     · rw [ite_eq_left h1, ite_eq_left h1]
     · rw [ite_eq_right h1, ite_eq_right h1]
-      by_cases h2 : Nat.beq (Nat.mod (Nat.div mask (pow2_16 (Nat.mod code 16))) 2) 1 = true
+      by_cases h2 : Nat.beq (Nat.mod (Nat.div mask (vertexMaskBit (Nat.mod code 16))) 2) 1 = true
       · rw [ite_eq_left h2, ite_eq_left h2]
       · rw [ite_eq_right h2, ite_eq_right h2]; exact ih _ _
 

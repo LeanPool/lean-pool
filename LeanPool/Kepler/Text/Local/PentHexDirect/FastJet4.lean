@@ -775,20 +775,20 @@ theorem checkPhTree4_concaveSplit_eq
 /-! ## Pre-Packed Shards Aliases -/
 
 /-- Evaluate the four-variable Euler ear target at the ordinary score threshold. -/
-noncomputable def evPh4_1AEar : SBox56 → Nat → List QR → Option J4 :=
+noncomputable def evPh4At1AEar : SBox56 → Nat → List QR → Option J4 :=
   evPh4Ear c0EffPh1AEar
 
 /-- Evaluate the four-variable Euler ear target at the diagonal score threshold. -/
-noncomputable def evPh4_1AEarDiag : SBox56 → Nat → List QR → Option J4 :=
+noncomputable def evPh4At1AEarDiag : SBox56 → Nat → List QR → Option J4 :=
   evPh4Ear c0EffPh1AEarDiag
 
 /-- Evaluate the cut Lagrange target in the four-coordinate slice with the fourth edge fixed. -/
-noncomputable def evPh4_1BQCutSP : SBox56 → Nat → List QR → Option J4 :=
+noncomputable def evPh4At1BQCutSP : SBox56 → Nat → List QR → Option J4 :=
   evPh4LagrangePin4 cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
 
 /-- Evaluate the standard Lagrange target in the four-coordinate slice with the fourth edge
 fixed. -/
-noncomputable def evPh4_1BQStdPin4 : SBox56 → Nat → List QR → Option J4 :=
+noncomputable def evPh4At1BQStdPin4 : SBox56 → Nat → List QR → Option J4 :=
   evPh4LagrangePin4 cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQStd
 
 end Kepler.Text.Local.PentHexDirect

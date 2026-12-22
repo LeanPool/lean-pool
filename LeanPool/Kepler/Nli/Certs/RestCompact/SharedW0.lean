@@ -395,7 +395,7 @@ theorem v4_fermat_cascade_4 (cfg : RestFormulaCfg) (useRad2 : Bool)
 /-! ## 2. Shared Lemma 1: `SH_D1_M0_MSSSSS` -/
 
 /-- Residual formula settings for the first derivative on the upper spine branch. -/
-noncomputable def sh_D1_M0_cfg : RestFormulaCfg :=
+noncomputable def shD1M0Cfg : RestFormulaCfg :=
   ⟨⟨(1 : Int), 0⟩, vec6 false true true true true true, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, false⟩
 
 theorem sh_D1_M0_MSSSSS_deriv (x : Fin 6 → ℝ)
@@ -405,28 +405,28 @@ theorem sh_D1_M0_MSSSSS_deriv (x : Fin 6 → ℝ)
     (h3l : 2 ≤ x 3) (h3h : x 3 ≤ 2 * hminus)
     (h4l : 2 ≤ x 4) (h4h : x 4 ≤ 2 * hminus)
     (h5l : 2 ≤ x 5) (h5h : x 5 ≤ 2 * hminus) :
-    0 < restDerivTarget 0 sh_D1_M0_cfg x := by
-  open Kepler.Nli.RestCompact.Shards.SH_D1_M0_MSSSSS
+    0 < restDerivTarget 0 shD1M0Cfg x := by
+  open Kepler.Nli.RestCompact.Shards.SHD1M0MSSSSS
        Kepler.Nli.RestCompact.Shards.SH_D1_M0_MSSSSS_S00 in
-  have hgoal := restDeriv_tree_sound_analytic 0 sh_D1_M0_cfg [] [] .v4
-    d1_m0_msssss_box d1_m0_msssss_tree d1_m0_msssss_ok (fun h => absurd rfl h)
+  have hgoal := restDeriv_tree_sound_analytic 0 shD1M0Cfg [] [] .v4
+    d1M0MsssssBox d1M0MsssssTree d1_m0_msssss_ok (fun h => absurd rfl h)
     (tBox_pos_of_ge2 fun i => by
-      fin_cases i <;> norm_num [d1_m0_msssss_box, vec6, qrToQ_toR])
+      fin_cases i <;> norm_num [d1M0MsssssBox, vec6, qrToQ_toR])
     (tBox_del_of_wide8001
-      (by simp [d1_m0_msssss_box, vec6, qrToQ_toR]; norm_num)
-      (by simp [d1_m0_msssss_box, vec6, qrToQ_toR]; norm_num)
-      (fun i => by (fin_cases i <;> simp [d1_m0_msssss_box, vec6, qrToQ_toR]); norm_num)
-      (fun i => by fin_cases i <;> (simp [d1_m0_msssss_box, vec6, qrToQ_toR]; norm_num)))
+      (by simp [d1M0MsssssBox, vec6, qrToQ_toR]; norm_num)
+      (by simp [d1M0MsssssBox, vec6, qrToQ_toR]; norm_num)
+      (fun i => by (fin_cases i <;> simp [d1M0MsssssBox, vec6, qrToQ_toR]); norm_num)
+      (fun i => by fin_cases i <;> (simp [d1M0MsssssBox, vec6, qrToQ_toR]; norm_num)))
     (by
       refine ⟨?_, ?_, ?_⟩ <;> (
         intro y hy; rcases hy with ⟨F, hFm, hFp⟩ | ⟨_, hc, _⟩ | ⟨_, ho, _⟩
         · simp only [List.mem_singleton] at hFm; subst hFm
           exact Or.inl ⟨_, List.mem_singleton.mpr rfl, by
-            rwa [restDerivTarget_perm_V4 0 (Or.inl rfl) sh_D1_M0_cfg ⟨rfl, rfl, rfl⟩ _ (by simp) y]
+            rwa [restDerivTarget_perm_V4 0 (Or.inl rfl) shD1M0Cfg ⟨rfl, rfl, rfl⟩ _ (by simp) y]
               at hFp⟩
         · cases hc
         · cases ho))
-    x (fun i => by fin_cases i <;> simp [d1_m0_msssss_box, tBox, vec6] <;>
+    x (fun i => by fin_cases i <;> simp [d1M0MsssssBox, tBox, vec6] <;>
         constructor <;> linarith [two_h0_rat, two_hplus_rat, two_hminus_hi_rat])
     (fun h => absurd rfl h)
   rcases hgoal with ⟨F, hFm, hFp⟩ | ⟨_, hc, _⟩ | ⟨_, ho, _⟩
@@ -442,9 +442,9 @@ theorem sh_D1_M0_MSSSSS (y1 y2 y3 y4 y5 y6 : ℝ)
     (h5l : 2 ≤ y5) (h5h : y5 ≤ 2 * hminus)
     (h6l : 2 ≤ y6) (h6h : y6 ≤ 2 * hminus) :
     gamma4fgcy (2 * h0) y2 y3 y4 y5 y6 lmfun ≤ gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun := by
-  have hF_eq : ∀ t, restGamma4F sh_D1_M0_cfg (vec6 t y2 y3 y4 y5 y6) = gamma4fgcy t y2 y3 y4 y5 y6
+  have hF_eq : ∀ t, restGamma4F shD1M0Cfg (vec6 t y2 y3 y4 y5 y6) = gamma4fgcy t y2 y3 y4 y5 y6
     lmfun := fun _ => by
-    unfold restGamma4F sh_D1_M0_cfg; simp [vec6, qrToQ_toR]
+    unfold restGamma4F shD1M0Cfg; simp [vec6, qrToQ_toR]
   have h2hm : 2 * hminus ≤ (2.46352 : ℝ) := by linarith [two_hminus_hi_rat]
   have h2h0_l : (2.4635 : ℝ) ≤ 2 * h0 := by linarith [two_h0_eq]
   have h2hp_h : 2 * hplus ≤ (2.6508 : ℝ) := by linarith [two_hplus_eq]
@@ -461,7 +461,7 @@ theorem sh_D1_M0_MSSSSS (y1 y2 y3 y4 y5 y6 : ℝ)
      le_antisymm (hy 3).2 (hy 3).1, le_antisymm (hy 4).2 (hy 4).1,
      le_antisymm (hy 5).2 (hy 5).1⟩
   refine le_of_forall_pos_le_add fun ε hε => ?_
-  have hpin := pin_axis_down_left 0 sh_D1_M0_cfg (G := fun _ => False)
+  have hpin := pin_axis_down_left 0 shD1M0Cfg (G := fun _ => False)
     (a := vec6 (2 * h0) y2 y3 y4 y5 y6) (b := vec6 (2 * hplus) y2 y3 y4 y5 y6)
     (c_const := -gamma4fgcy (2 * h0) y2 y3 y4 y5 y6 lmfun + ε)
     (fun y hy i => by
@@ -538,15 +538,15 @@ private theorem gamma3fTarget_perm_z2_15_24 (lmY1 : Bool) (cC : ℝ) (x : Fin 6 
         Real.sqrt 2) rfl (by unfold deltaX; ring) (by unfold deltaX4; ring)]
   cases lmY1 <;> simp only [↓reduceIte, Bool.false_eq_true] <;> ring
 
-private theorem eta_y_swap23 (a b c : ℝ) : eta_y a c b = eta_y a b c := by
-  unfold eta_y etaY etaX upsX; ring_nf
+private theorem eta_y_swap23 (a b c : ℝ) : etaAtEdgeLengths a c b = etaAtEdgeLengths a b c := by
+  unfold etaAtEdgeLengths etaY etaX upsX; ring_nf
 
 theorem sh_GAMMA3F_0090 (y1 y2 y6 : ℝ)
     (h1l : 2 * hminus ≤ y1) (h1h : y1 ≤ 2 * hplus)
     (h2l : 2 ≤ y2) (h2h : y2 ≤ 2 * hminus)
     (h6l : 2 ≤ y6) (h6h : y6 ≤ 2 * hminus) :
-    gamma3f y1 y2 y6 (Real.sqrt 2) lmfun > 0.009 ∨ eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
-  open Kepler.Nli.RestCompact.Shards.SH_GAMMA3F_0090 in
+    gamma3f y1 y2 y6 (Real.sqrt 2) lmfun > 0.009 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
+  open Kepler.Nli.RestCompact.Shards.SHGAMMA3F0090 in
   let x : Fin 6 → ℝ := vec6 y1 y2 2 2 2 y6
   have hdom : RestCornerDom x := restCornerDom_of_hminus h1l h1h fun i => by
     fin_cases i <;> simp only [x, vec6]
@@ -563,7 +563,7 @@ theorem sh_GAMMA3F_0090 (y1 y2 y6 : ℝ)
       RestBoxDom box →
       (∀ z, (tBox box).mem z → (2 ≤ z 0 ∧ z 0 ≤ 2.6508) ∧ (2 ≤ z 1 ∧ z 1 ≤ 2.46352) ∧ (2 ≤ z 5 ∧ z 5
         ≤ 2.46352)) →
-      gamma3f y1 y2 y6 (Real.sqrt 2) lmfun > 0.009 ∨ eta_y y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
+      gamma3f y1 y2 y6 (Real.sqrt 2) lmfun > 0.009 ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
     intro lmY1 box tree hok hlm hmem hbd hzb
     have hsym : SymInvariant .z2_15_24
         (RestTreeGoal [gamma3fTarget lmY1 (qrToQ ⟨0, 0⟩ : ℝ) (qrToQ ⟨-9, 999⟩ : ℝ)] [.eta126Gt] [])
@@ -576,8 +576,8 @@ theorem sh_GAMMA3F_0090 (y1 y2 y6 : ℝ)
           at hFp⟩
       · simp only [List.mem_singleton] at hcg; subst hcg
         exact Or.inr (Or.inl ⟨.eta126Gt, List.mem_singleton.mpr rfl, by
-          change eta_y (z 0) (z 1) (z 5) ^ 2 > 1.34 ^ 2
-          change eta_y (z 0) (z 5) (z 1) ^ 2 > 1.34 ^ 2 at hcgp
+          change etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 > 1.34 ^ 2
+          change etaAtEdgeLengths (z 0) (z 5) (z 1) ^ 2 > 1.34 ^ 2 at hcgp
           rwa [eta_y_swap23] at hcgp⟩)
       · cases ho
     have hg := gamma3f_tree_sound_g3analytic lmY1 ⟨0, 0⟩ ⟨-9, 999⟩ [.eta126Gt] [] .z2_15_24 box tree
@@ -587,7 +587,7 @@ theorem sh_GAMMA3F_0090 (y1 y2 y6 : ℝ)
         linarith, by linarith⟩)
       (fun z hz hact => by
         obtain ⟨h0, h1, h5⟩ := hzb z hz
-        have hle : eta_y (z 0) (z 1) (z 5) ^ 2 ≤ (1.34 : ℝ) ^ 2 :=
+        have hle : etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 ≤ (1.34 : ℝ) ^ 2 :=
           le_of_not_gt (hact.1 .eta126Gt (List.mem_singleton.mpr rfl))
         have hs8 : (2.6508 : ℝ) ≤ Real.sqrt 8 := by linarith
           [Kepler.Nli.Engines.RestCompact.sqrt8_bounds.1]
@@ -612,31 +612,31 @@ theorem sh_GAMMA3F_0090 (y1 y2 y6 : ℝ)
     · simp only [List.mem_singleton] at hcg; subst hcg; exact Or.inr hcgp
     · cases ho
   by_cases hy1 : y1 ≤ 2 * h0
-  · exact hband true gamma3f_0090_m1_box gamma3f_0090_m1_tree gamma3f_0090_m1_ok_any (by simpa using
+  · exact hband true gamma3f0090M1Box gamma3f0090M1Tree gamma3f_0090_m1_ok_any (by simpa using
     hy1)
-      (fun i => by fin_cases i <;> norm_num [gamma3f_0090_m1_box, tBox, x, vec6, qrToQ_toR]
+      (fun i => by fin_cases i <;> norm_num [gamma3f0090M1Box, tBox, x, vec6, qrToQ_toR]
         <;>
         first | exact ⟨by linarith [two_hminus_lo_rat], by linarith [two_h0_rat]⟩
               | exact ⟨by linarith, by linarith [two_hminus_hi_rat]⟩)
-      (restBoxDom_of_rat (by simp [gamma3f_0090_m1_box, vec6, qrToQ_toR]; norm_num)
-        fun i => by (fin_cases i <;> simp [gamma3f_0090_m1_box, vec6, qrToQ_toR]); norm_num)
+      (restBoxDom_of_rat (by simp [gamma3f0090M1Box, vec6, qrToQ_toR]; norm_num)
+        fun i => by (fin_cases i <;> simp [gamma3f0090M1Box, vec6, qrToQ_toR]); norm_num)
       (fun z hz => by
         have h0 := hz 0; have h1 := hz 1; have h5 := hz 5
-        simp only [gamma3f_0090_m1_box, tBox, vec6, qrToQ_toR] at h0 h1 h5
+        simp only [gamma3f0090M1Box, tBox, vec6, qrToQ_toR] at h0 h1 h5
         exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩,
             ⟨by linarith, by linarith⟩⟩)
   · exact
-      hband false gamma3f_0090_m0_box gamma3f_0090_m0_tree gamma3f_0090_m0_ok_any
+      hband false gamma3f0090M0Box gamma3f0090M0Tree gamma3f_0090_m0_ok_any
         (by simpa using le_of_not_ge hy1)
-        (fun i => by fin_cases i <;> norm_num [gamma3f_0090_m0_box, tBox, x, vec6, qrToQ_toR]
+        (fun i => by fin_cases i <;> norm_num [gamma3f0090M0Box, tBox, x, vec6, qrToQ_toR]
           <;>
           first | exact ⟨by linarith [two_h0_rat], by linarith [two_hplus_rat]⟩
                 | exact ⟨by linarith, by linarith [two_hminus_hi_rat]⟩)
-        (restBoxDom_of_rat (by simp [gamma3f_0090_m0_box, vec6, qrToQ_toR]; norm_num)
-          fun i => by (fin_cases i <;> simp [gamma3f_0090_m0_box, vec6, qrToQ_toR]); norm_num)
+        (restBoxDom_of_rat (by simp [gamma3f0090M0Box, vec6, qrToQ_toR]; norm_num)
+          fun i => by (fin_cases i <;> simp [gamma3f0090M0Box, vec6, qrToQ_toR]); norm_num)
         (fun z hz => by
           have h0 := hz 0; have h1 := hz 1; have h5 := hz 5
-          simp only [gamma3f_0090_m0_box, tBox, vec6, qrToQ_toR] at h0 h1 h5
+          simp only [gamma3f0090M0Box, tBox, vec6, qrToQ_toR] at h0 h1 h5
           exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩,
             ⟨by linarith, by linarith⟩⟩)
 

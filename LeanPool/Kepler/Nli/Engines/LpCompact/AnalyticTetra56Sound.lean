@@ -69,15 +69,15 @@ def tEulerA2Y (y : Fin 6 → ℝ) : ℝ :=
   tTwoEulerAY (y 0) (y 1) (y 2) (y 3) (y 4) (y 5)
 
 /-- Discriminant derivative polynomial for the dihedral angle at coordinate zero. -/
-def tD4_0Y (y : Fin 6 → ℝ) : ℝ :=
+def tD4At0Y (y : Fin 6 → ℝ) : ℝ :=
   tDeltaX4 (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (y 4 * y 4) (y 5 * y 5)
 
 /-- Discriminant derivative polynomial for the dihedral angle at coordinate one. -/
-def tD4_1Y (y : Fin 6 → ℝ) : ℝ :=
+def tD4At1Y (y : Fin 6 → ℝ) : ℝ :=
   tDeltaX4 (y 1 * y 1) (y 2 * y 2) (y 0 * y 0) (y 4 * y 4) (y 5 * y 5) (y 3 * y 3)
 
 /-- Discriminant derivative polynomial for the dihedral angle at coordinate two. -/
-def tD4_2Y (y : Fin 6 → ℝ) : ℝ :=
+def tD4At2Y (y : Fin 6 → ℝ) : ℝ :=
   tDeltaX4 (y 2 * y 2) (y 0 * y 0) (y 1 * y 1) (y 5 * y 5) (y 3 * y 3) (y 4 * y 4)
 
 /-! ## 2. Basic `SI` Helpers & Partial-Derivative Utilities -/
@@ -94,7 +94,7 @@ private abbrev option_casesOn_eq_match := @AnalyticBase56.option_casesOn_eq_matc
 
 private theorem contDiffAt_coord (k : Fin 6) (x : Fin 6 → ℝ) :
     ContDiffAt ℝ 2 (fun y : Fin 6 → ℝ => y k) x :=
-  (AnalyticBase56.contDiff_coord6 k).contDiffAt
+  (AnalyticBase56.contDiffCoord6 k).contDiffAt
 
 private theorem t_linCoord_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) (k : Fin 3) :
     let kf : Fin 6 := ⟨k.val, by omega⟩
@@ -254,18 +254,18 @@ private theorem contDiffAt_tEulerA2Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 tEul
   have h := fun k : Fin 6 => contDiffAt_coord k x
   fun_prop
 
-private theorem contDiffAt_tD4_0Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 tD4_0Y x := by
-  unfold tD4_0Y tDeltaX4
+private theorem contDiffAt_tD4_0Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 tD4At0Y x := by
+  unfold tD4At0Y tDeltaX4
   have h := fun k : Fin 6 => contDiffAt_coord k x
   fun_prop
 
-private theorem contDiffAt_tD4_1Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 tD4_1Y x := by
-  unfold tD4_1Y tDeltaX4
+private theorem contDiffAt_tD4_1Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 tD4At1Y x := by
+  unfold tD4At1Y tDeltaX4
   have h := fun k : Fin 6 => contDiffAt_coord k x
   fun_prop
 
-private theorem contDiffAt_tD4_2Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 tD4_2Y x := by
-  unfold tD4_2Y tDeltaX4
+private theorem contDiffAt_tD4_2Y (x : Fin 6 → ℝ) : ContDiffAt ℝ 2 tD4At2Y x := by
+  unfold tD4At2Y tDeltaX4
   have h := fun k : Fin 6 => contDiffAt_coord k x
   fun_prop
 
@@ -398,134 +398,134 @@ private theorem euler_p1_5 (x : Fin 6 → ℝ) : partial1 5 tEulerA2Y x = -(2 * 
     (a1 := 0) (a2 := -(x 2)) (a3 := 0) (a4 := 0)
     (fun t => by unfold tEulerA2Y tTwoEulerAY; simp [Function.update]; ring) (by ring)
 
-private theorem d4_0_p1_0 (x : Fin 6 → ℝ) : partial1 0 tD4_0Y x = 2 * (x 0 * (x 1 * x 1 + x 2 * x 2
+private theorem d4_0_p1_0 (x : Fin 6 → ℝ) : partial1 0 tD4At0Y x = 2 * (x 0 * (x 1 * x 1 + x 2 * x 2
   + (x 4 * x 4 + x 5 * x 5) - 2 * (x 0 * x 0) - 2 * (x 3 * x 3))) :=
   partial1_of_poly4 ((contDiffAt_tD4_0Y x).differentiableAt (by norm_num))
     (a0 := -(x 1 * x 1) * (x 2 * x 2) + x 1 * x 1 * (x 4 * x 4) + x 2 * x 2 * (x 5 * x 5) - x 4 * x
       4 * (x 5 * x 5))
     (a1 := 0) (a2 := x 1 * x 1 + x 2 * x 2 + x 4 * x 4 + x 5 * x 5 - 2 * (x 3 * x 3)) (a3 := 0) (a4
       := -1)
-    (fun t => by unfold tD4_0Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_0_p1_1 (x : Fin 6 → ℝ) : partial1 1 tD4_0Y x = 2 * (x 1 * (x 0 * x 0 - x 2 * x 2
+    (fun t => by unfold tD4At0Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_0_p1_1 (x : Fin 6 → ℝ) : partial1 1 tD4At0Y x = 2 * (x 1 * (x 0 * x 0 - x 2 * x 2
   + x 4 * x 4)) :=
   partial1_of_poly4 ((contDiffAt_tD4_0Y x).differentiableAt (by norm_num))
     (a0 := -(x 0 * x 0) * (x 3 * x 3) + x 2 * x 2 * (x 5 * x 5) - x 4 * x 4 * (x 5 * x 5) + x 0 * x
       0 * (-(x 0 * x 0) + x 2 * x 2 - x 3 * x 3 + x 4 * x 4 + x 5 * x 5))
     (a1 := 0) (a2 := x 0 * x 0 - x 2 * x 2 + x 4 * x 4) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_0Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_0_p1_2 (x : Fin 6 → ℝ) : partial1 2 tD4_0Y x = 2 * (x 2 * (x 0 * x 0 - x 1 * x 1
+    (fun t => by unfold tD4At0Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_0_p1_2 (x : Fin 6 → ℝ) : partial1 2 tD4At0Y x = 2 * (x 2 * (x 0 * x 0 - x 1 * x 1
   + x 5 * x 5)) :=
   partial1_of_poly4 ((contDiffAt_tD4_0Y x).differentiableAt (by norm_num))
     (a0 := -(x 0 * x 0) * (x 3 * x 3) + x 1 * x 1 * (x 4 * x 4) - x 4 * x 4 * (x 5 * x 5) + x 0 * x
       0 * (-(x 0 * x 0) + x 1 * x 1 - x 3 * x 3 + x 4 * x 4 + x 5 * x 5))
     (a1 := 0) (a2 := x 0 * x 0 - x 1 * x 1 + x 5 * x 5) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_0Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_0_p1_3 (x : Fin 6 → ℝ) : partial1 3 tD4_0Y x = -(4 * (x 3 * (x 0 * x 0))) :=
+    (fun t => by unfold tD4At0Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_0_p1_3 (x : Fin 6 → ℝ) : partial1 3 tD4At0Y x = -(4 * (x 3 * (x 0 * x 0))) :=
   partial1_of_poly4 ((contDiffAt_tD4_0Y x).differentiableAt (by norm_num))
     (a0 := -(x 1 * x 1) * (x 2 * x 2) + x 1 * x 1 * (x 4 * x 4) + x 2 * x 2 * (x 5 * x 5) - x 4 * x
       4 * (x 5 * x 5) + x 0 * x 0 * (-(x 0 * x 0) + x 1 * x 1 + x 2 * x 2 + x 4 * x 4 + x 5 * x 5))
     (a1 := 0) (a2 := -(2 * (x 0 * x 0))) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_0Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_0_p1_4 (x : Fin 6 → ℝ) : partial1 4 tD4_0Y x = 2 * (x 4 * (x 0 * x 0 + x 1 * x 1
+    (fun t => by unfold tD4At0Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_0_p1_4 (x : Fin 6 → ℝ) : partial1 4 tD4At0Y x = 2 * (x 4 * (x 0 * x 0 + x 1 * x 1
   - x 5 * x 5)) :=
   partial1_of_poly4 ((contDiffAt_tD4_0Y x).differentiableAt (by norm_num))
     (a0 := -(x 1 * x 1) * (x 2 * x 2) - x 0 * x 0 * (x 3 * x 3) + x 2 * x 2 * (x 5 * x 5) + x 0 * x
       0 * (-(x 0 * x 0) + x 1 * x 1 + x 2 * x 2 - x 3 * x 3 + x 5 * x 5))
     (a1 := 0) (a2 := x 0 * x 0 + x 1 * x 1 - x 5 * x 5) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_0Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_0_p1_5 (x : Fin 6 → ℝ) : partial1 5 tD4_0Y x = 2 * (x 5 * (x 0 * x 0 + x 2 * x 2
+    (fun t => by unfold tD4At0Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_0_p1_5 (x : Fin 6 → ℝ) : partial1 5 tD4At0Y x = 2 * (x 5 * (x 0 * x 0 + x 2 * x 2
   - x 4 * x 4)) :=
   partial1_of_poly4 ((contDiffAt_tD4_0Y x).differentiableAt (by norm_num))
     (a0 := -(x 1 * x 1) * (x 2 * x 2) - x 0 * x 0 * (x 3 * x 3) + x 1 * x 1 * (x 4 * x 4) + x 0 * x
       0 * (-(x 0 * x 0) + x 1 * x 1 + x 2 * x 2 - x 3 * x 3 + x 4 * x 4))
     (a1 := 0) (a2 := x 0 * x 0 + x 2 * x 2 - x 4 * x 4) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_0Y tDeltaX4; simp [Function.update]; ring) (by ring)
+    (fun t => by unfold tD4At0Y tDeltaX4; simp [Function.update]; ring) (by ring)
 
-private theorem d4_1_p1_0 (x : Fin 6 → ℝ) : partial1 0 tD4_1Y x = 2 * (x 0 * (x 1 * x 1 - x 2 * x 2
+private theorem d4_1_p1_0 (x : Fin 6 → ℝ) : partial1 0 tD4At1Y x = 2 * (x 0 * (x 1 * x 1 - x 2 * x 2
   + x 3 * x 3)) :=
   partial1_of_poly4 ((contDiffAt_tD4_1Y x).differentiableAt (by norm_num))
     (a0 := -(x 1 * x 1) * (x 4 * x 4) + x 2 * x 2 * (x 5 * x 5) - x 3 * x 3 * (x 5 * x 5) + x 1 * x
       1 * (-(x 1 * x 1) + x 2 * x 2 + x 3 * x 3 - x 4 * x 4 + x 5 * x 5))
     (a1 := 0) (a2 := x 1 * x 1 - x 2 * x 2 + x 3 * x 3) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_1Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_1_p1_1 (x : Fin 6 → ℝ) : partial1 1 tD4_1Y x = 2 * (x 1 * (x 0 * x 0 + x 2 * x 2
+    (fun t => by unfold tD4At1Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_1_p1_1 (x : Fin 6 → ℝ) : partial1 1 tD4At1Y x = 2 * (x 1 * (x 0 * x 0 + x 2 * x 2
   + (x 3 * x 3 + x 5 * x 5) - 2 * (x 1 * x 1) - 2 * (x 4 * x 4))) :=
   partial1_of_poly4 ((contDiffAt_tD4_1Y x).differentiableAt (by norm_num))
     (a0 := -(x 2 * x 2) * (x 0 * x 0) + x 2 * x 2 * (x 5 * x 5) + x 0 * x 0 * (x 3 * x 3) - x 5 * x
       5 * (x 3 * x 3))
     (a1 := 0) (a2 := x 0 * x 0 + x 2 * x 2 + x 3 * x 3 + x 5 * x 5 - 2 * (x 4 * x 4)) (a3 := 0) (a4
       := -1)
-    (fun t => by unfold tD4_1Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_1_p1_2 (x : Fin 6 → ℝ) : partial1 2 tD4_1Y x = 2 * (x 2 * (x 1 * x 1 - x 0 * x 0
+    (fun t => by unfold tD4At1Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_1_p1_2 (x : Fin 6 → ℝ) : partial1 2 tD4At1Y x = 2 * (x 2 * (x 1 * x 1 - x 0 * x 0
   + x 5 * x 5)) :=
   partial1_of_poly4 ((contDiffAt_tD4_1Y x).differentiableAt (by norm_num))
     (a0 := -(x 1 * x 1) * (x 4 * x 4) + x 0 * x 0 * (x 3 * x 3) - x 3 * x 3 * (x 5 * x 5) + x 1 * x
       1 * (x 0 * x 0 - x 1 * x 1 + x 3 * x 3 - x 4 * x 4 + x 5 * x 5))
     (a1 := 0) (a2 := x 1 * x 1 - x 0 * x 0 + x 5 * x 5) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_1Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_1_p1_3 (x : Fin 6 → ℝ) : partial1 3 tD4_1Y x = 2 * (x 3 * (x 0 * x 0 + x 1 * x 1
+    (fun t => by unfold tD4At1Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_1_p1_3 (x : Fin 6 → ℝ) : partial1 3 tD4At1Y x = 2 * (x 3 * (x 0 * x 0 + x 1 * x 1
   - x 5 * x 5)) :=
   partial1_of_poly4 ((contDiffAt_tD4_1Y x).differentiableAt (by norm_num))
     (a0 := -(x 2 * x 2) * (x 0 * x 0) - x 1 * x 1 * (x 4 * x 4) + x 2 * x 2 * (x 5 * x 5) + x 1 * x
       1 * (x 0 * x 0 - x 1 * x 1 + x 2 * x 2 - x 4 * x 4 + x 5 * x 5))
     (a1 := 0) (a2 := x 0 * x 0 + x 1 * x 1 - x 5 * x 5) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_1Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_1_p1_4 (x : Fin 6 → ℝ) : partial1 4 tD4_1Y x = -(4 * (x 4 * (x 1 * x 1))) :=
+    (fun t => by unfold tD4At1Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_1_p1_4 (x : Fin 6 → ℝ) : partial1 4 tD4At1Y x = -(4 * (x 4 * (x 1 * x 1))) :=
   partial1_of_poly4 ((contDiffAt_tD4_1Y x).differentiableAt (by norm_num))
     (a0 := -(x 2 * x 2) * (x 0 * x 0) + x 2 * x 2 * (x 5 * x 5) + x 0 * x 0 * (x 3 * x 3) - x 3 * x
       3 * (x 5 * x 5) + x 1 * x 1 * (x 0 * x 0 - x 1 * x 1 + x 2 * x 2 + x 3 * x 3 + x 5 * x 5))
     (a1 := 0) (a2 := -(2 * (x 1 * x 1))) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_1Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_1_p1_5 (x : Fin 6 → ℝ) : partial1 5 tD4_1Y x = 2 * (x 5 * (x 1 * x 1 + x 2 * x 2
+    (fun t => by unfold tD4At1Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_1_p1_5 (x : Fin 6 → ℝ) : partial1 5 tD4At1Y x = 2 * (x 5 * (x 1 * x 1 + x 2 * x 2
   - x 3 * x 3)) :=
   partial1_of_poly4 ((contDiffAt_tD4_1Y x).differentiableAt (by norm_num))
     (a0 := -(x 2 * x 2) * (x 0 * x 0) - x 1 * x 1 * (x 4 * x 4) + x 0 * x 0 * (x 3 * x 3) + x 1 * x
       1 * (x 0 * x 0 - x 1 * x 1 + x 2 * x 2 + x 3 * x 3 - x 4 * x 4))
     (a1 := 0) (a2 := x 1 * x 1 + x 2 * x 2 - x 3 * x 3) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_1Y tDeltaX4; simp [Function.update]; ring) (by ring)
+    (fun t => by unfold tD4At1Y tDeltaX4; simp [Function.update]; ring) (by ring)
 
-private theorem d4_2_p1_0 (x : Fin 6 → ℝ) : partial1 0 tD4_2Y x = 2 * (x 0 * (x 2 * x 2 - x 1 * x 1
+private theorem d4_2_p1_0 (x : Fin 6 → ℝ) : partial1 0 tD4At2Y x = 2 * (x 0 * (x 2 * x 2 - x 1 * x 1
   + x 3 * x 3)) :=
   partial1_of_poly4 ((contDiffAt_tD4_2Y x).differentiableAt (by norm_num))
     (a0 := -(x 2 * x 2) * (x 5 * x 5) + x 1 * x 1 * (x 4 * x 4) - x 3 * x 3 * (x 4 * x 4) + x 2 * x
       2 * (x 1 * x 1 - x 2 * x 2 + x 3 * x 3 + x 4 * x 4 - x 5 * x 5))
     (a1 := 0) (a2 := x 2 * x 2 - x 1 * x 1 + x 3 * x 3) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_2Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_2_p1_1 (x : Fin 6 → ℝ) : partial1 1 tD4_2Y x = 2 * (x 1 * (x 2 * x 2 - x 0 * x 0
+    (fun t => by unfold tD4At2Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_2_p1_1 (x : Fin 6 → ℝ) : partial1 1 tD4At2Y x = 2 * (x 1 * (x 2 * x 2 - x 0 * x 0
   + x 4 * x 4)) :=
   partial1_of_poly4 ((contDiffAt_tD4_2Y x).differentiableAt (by norm_num))
     (a0 := -(x 2 * x 2) * (x 5 * x 5) + x 0 * x 0 * (x 3 * x 3) - x 3 * x 3 * (x 4 * x 4) + x 2 * x
       2 * (x 0 * x 0 - x 2 * x 2 + x 3 * x 3 + x 4 * x 4 - x 5 * x 5))
     (a1 := 0) (a2 := x 2 * x 2 - x 0 * x 0 + x 4 * x 4) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_2Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_2_p1_2 (x : Fin 6 → ℝ) : partial1 2 tD4_2Y x = 2 * (x 2 * (x 0 * x 0 + x 1 * x 1
+    (fun t => by unfold tD4At2Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_2_p1_2 (x : Fin 6 → ℝ) : partial1 2 tD4At2Y x = 2 * (x 2 * (x 0 * x 0 + x 1 * x 1
   + (x 3 * x 3 + x 4 * x 4) - 2 * (x 2 * x 2) - 2 * (x 5 * x 5))) :=
   partial1_of_poly4 ((contDiffAt_tD4_2Y x).differentiableAt (by norm_num))
     (a0 := -(x 0 * x 0) * (x 1 * x 1) + x 0 * x 0 * (x 3 * x 3) + x 1 * x 1 * (x 4 * x 4) - x 3 * x
       3 * (x 4 * x 4))
     (a1 := 0) (a2 := x 0 * x 0 + x 1 * x 1 + x 3 * x 3 + x 4 * x 4 - 2 * (x 5 * x 5)) (a3 := 0) (a4
       := -1)
-    (fun t => by unfold tD4_2Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_2_p1_3 (x : Fin 6 → ℝ) : partial1 3 tD4_2Y x = 2 * (x 3 * (x 0 * x 0 + x 2 * x 2
+    (fun t => by unfold tD4At2Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_2_p1_3 (x : Fin 6 → ℝ) : partial1 3 tD4At2Y x = 2 * (x 3 * (x 0 * x 0 + x 2 * x 2
   - x 4 * x 4)) :=
   partial1_of_poly4 ((contDiffAt_tD4_2Y x).differentiableAt (by norm_num))
     (a0 := -(x 0 * x 0) * (x 1 * x 1) - x 2 * x 2 * (x 5 * x 5) + x 1 * x 1 * (x 4 * x 4) + x 2 * x
       2 * (x 0 * x 0 + x 1 * x 1 - x 2 * x 2 + x 4 * x 4 - x 5 * x 5))
     (a1 := 0) (a2 := x 0 * x 0 + x 2 * x 2 - x 4 * x 4) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_2Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_2_p1_4 (x : Fin 6 → ℝ) : partial1 4 tD4_2Y x = 2 * (x 4 * (x 1 * x 1 + x 2 * x 2
+    (fun t => by unfold tD4At2Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_2_p1_4 (x : Fin 6 → ℝ) : partial1 4 tD4At2Y x = 2 * (x 4 * (x 1 * x 1 + x 2 * x 2
   - x 3 * x 3)) :=
   partial1_of_poly4 ((contDiffAt_tD4_2Y x).differentiableAt (by norm_num))
     (a0 := -(x 0 * x 0) * (x 1 * x 1) - x 2 * x 2 * (x 5 * x 5) + x 0 * x 0 * (x 3 * x 3) + x 2 * x
       2 * (x 0 * x 0 + x 1 * x 1 - x 2 * x 2 + x 3 * x 3 - x 5 * x 5))
     (a1 := 0) (a2 := x 1 * x 1 + x 2 * x 2 - x 3 * x 3) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_2Y tDeltaX4; simp [Function.update]; ring) (by ring)
-private theorem d4_2_p1_5 (x : Fin 6 → ℝ) : partial1 5 tD4_2Y x = -(4 * (x 5 * (x 2 * x 2))) :=
+    (fun t => by unfold tD4At2Y tDeltaX4; simp [Function.update]; ring) (by ring)
+private theorem d4_2_p1_5 (x : Fin 6 → ℝ) : partial1 5 tD4At2Y x = -(4 * (x 5 * (x 2 * x 2))) :=
   partial1_of_poly4 ((contDiffAt_tD4_2Y x).differentiableAt (by norm_num))
     (a0 := -(x 0 * x 0) * (x 1 * x 1) + x 0 * x 0 * (x 3 * x 3) + x 1 * x 1 * (x 4 * x 4) - x 3 * x
       3 * (x 4 * x 4) + x 2 * x 2 * (x 0 * x 0 + x 1 * x 1 - x 2 * x 2 + x 3 * x 3 + x 4 * x 4))
     (a1 := 0) (a2 := -(2 * (x 2 * x 2))) (a3 := 0) (a4 := 0)
-    (fun t => by unfold tD4_2Y tDeltaX4; simp [Function.update]; ring) (by ring)
+    (fun t => by unfold tD4At2Y tDeltaX4; simp [Function.update]; ring) (by ring)
 
 /-! ## 4. `TetraPre56` Invariant & Analytic Jet Soundness Theorems -/
 
@@ -580,9 +580,9 @@ private structure PreOk (box : SBox56) (b : CBox6) (p : TetraPre56) : Prop where
     boxMidV2 b 4)
   a3c : siMem p.a3c (boxMidV2 b 0 * boxMidV2 b 0 + boxMidV2 b 1 * boxMidV2 b 1 - boxMidV2 b 5 *
     boxMidV2 b 5)
-  dx3c : siMem p.dx3c (tD4_0Y (boxMidV2 b))
-  dx4c : siMem p.dx4c (tD4_1Y (boxMidV2 b))
-  dx5c : siMem p.dx5c (tD4_2Y (boxMidV2 b))
+  dx3c : siMem p.dx3c (tD4At0Y (boxMidV2 b))
+  dx4c : siMem p.dx4c (tD4At1Y (boxMidV2 b))
+  dx5c : siMem p.dx5c (tD4At2Y (boxMidV2 b))
   u0b : ∀ (ξ : Fin 6 → ℝ), boxMemV2 b ξ → siMem p.u0b (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 0 * ξ 0 - ξ 3 * ξ 3
     + (ξ 4 * ξ 4 + ξ 5 * ξ 5))
   u1b : ∀ (ξ : Fin 6 → ℝ), boxMemV2 b ξ → siMem p.u1b (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 1 * ξ 1 - ξ 4 * ξ 4
@@ -646,7 +646,7 @@ private theorem mkTetraPre56_ok {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
       1) (hcx 5)) (siMem_sub (hcx 4) (hcx 2)))
     convert h using 1
     · simp only [SBoxC.get]
-    · unfold tD4_0Y tDeltaX4; ring
+    · unfold tD4At0Y tDeltaX4; ring
   · dsimp only [mkTetraPre56]; simp only [siSubK_eq, siAddK_eq, siMul56K_eq]
     have hu1 := siMem_add (siMem_sub (siMem_sub (siMem_add (hcx 0) (hcx 2)) (hcx 1)) (hcx 4))
       (siMem_add (hcx 3) (hcx 5))
@@ -654,7 +654,7 @@ private theorem mkTetraPre56_ok {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
       2) (hcx 3)) (siMem_sub (hcx 5) (hcx 0)))
     convert h using 1
     · simp only [SBoxC.get]
-    · unfold tD4_1Y tDeltaX4; ring
+    · unfold tD4At1Y tDeltaX4; ring
   · dsimp only [mkTetraPre56]; simp only [siSubK_eq, siAddK_eq, siMul56K_eq]
     have hu2 := siMem_add (siMem_sub (siMem_sub (siMem_add (hcx 0) (hcx 1)) (hcx 2)) (hcx 5))
       (siMem_add (hcx 3) (hcx 4))
@@ -662,7 +662,7 @@ private theorem mkTetraPre56_ok {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
       0) (hcx 4)) (siMem_sub (hcx 3) (hcx 1)))
     convert h using 1
     · simp only [SBoxC.get]
-    · unfold tD4_2Y tDeltaX4; ring
+    · unfold tD4At2Y tDeltaX4; ring
   · intro ξ hξ; dsimp only [mkTetraPre56]; simp only [bool_casesOn_eq_ite, siInflateK_eq, siSubK_eq,
     siAddK_eq, siMul56K_eq]
     exact siMem_add (siMem_sub (siMem_sub (siMem_add (hbx ξ hξ 1) (hbx ξ hξ 2)) (hbx ξ hξ 0)) (hbx ξ
@@ -1324,7 +1324,7 @@ theorem mkEulerA2Jet56_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     · rw [p55]; exact siMem_neg (siMem_dbl' (hy 2))
 
 theorem mkD4Jet0_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
-    SActiveEncl box b tD4_0Y (mkD4Jet0 box.a (mkTetraPre56 box)) := by
+    SActiveEncl box b tD4At0Y (mkD4Jet0 box.a (mkTetraPre56 box)) := by
   have hp := mkTetraPre56_ok hb
   have hc := fun i : Fin 6 => hp.c_mem i
   have hcx := fun i : Fin 6 => hp.cx_mem i
@@ -1366,9 +1366,9 @@ theorem mkD4Jet0_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     have hd := contDiffAt_tD4_0Y ξ
     have hy := fun k => hp.by_mem ξ hξ k; have hx := fun k => hp.bx_mem ξ hξ k
     dsimp only [mkTetraPre56] at hy hx
-    have hsw : ∀ a b : Fin 6, partial2 b a tD4_0Y ξ = partial2 a b tD4_0Y ξ := fun a b =>
+    have hsw : ∀ a b : Fin 6, partial2 b a tD4At0Y ξ = partial2 a b tD4At0Y ξ := fun a b =>
       partial2_comm hd a b
-    have p00 : partial2 0 0 tD4_0Y ξ = 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 0 * ξ 0 - ξ 3 * ξ 3 + (ξ 4 * ξ
+    have p00 : partial2 0 0 tD4At0Y ξ = 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 0 * ξ 0 - ξ 3 * ξ 3 + (ξ 4 * ξ
       4 + ξ 5 * ξ 5) - ξ 0 * ξ 0 - ξ 3 * ξ 3) - 4 * (2 * (ξ 0 * ξ 0)) :=
       p2_poly hd (a0 := 0) (a1 := 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 + ξ 4 * ξ 4 + ξ 5 * ξ 5 - 2 * (ξ 3 * ξ
         3))) (a2 := 0) (a3 := -4) (fun t => by
@@ -1376,88 +1376,88 @@ theorem mkD4Jet0_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
           simp [Function.update]
           ring) (by
         ring)
-    have p10 : partial2 1 0 tD4_0Y ξ = 4 * (ξ 1 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_0Y
+    have p10 : partial2 1 0 tD4At0Y ξ = 4 * (ξ 1 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4At0Y
       (Function.update ξ 1 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
         rw [d4_0_p1_0, d4_0_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p11 : partial2 1 1 tD4_0Y ξ = 2 * (ξ 0 * ξ 0 - ξ 2 * ξ 2 + ξ 4 * ξ 4) := p2_poly hd (a0 :=
+    have p11 : partial2 1 1 tD4At0Y ξ = 2 * (ξ 0 * ξ 0 - ξ 2 * ξ 2 + ξ 4 * ξ 4) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 0 * ξ 0 - ξ 2 * ξ 2 + ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_0_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p20 : partial2 2 0 tD4_0Y ξ = 4 * (ξ 2 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_0Y
+    have p20 : partial2 2 0 tD4At0Y ξ = 4 * (ξ 2 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4At0Y
       (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
         rw [d4_0_p1_0, d4_0_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p21 : partial2 2 1 tD4_0Y ξ = -(4 * (ξ 2 * ξ 1)) := p2_poly hd (a0 := partial1 1 tD4_0Y
+    have p21 : partial2 2 1 tD4At0Y ξ = -(4 * (ξ 2 * ξ 1)) := p2_poly hd (a0 := partial1 1 tD4At0Y
       (Function.update ξ 2 0)) (a1 := 0) (a2 := -(2 * ξ 1)) (a3 := 0) (fun t => by
         rw [d4_0_p1_1, d4_0_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p22 : partial2 2 2 tD4_0Y ξ = 2 * (ξ 0 * ξ 0 - ξ 1 * ξ 1 + ξ 5 * ξ 5) := p2_poly hd (a0 :=
+    have p22 : partial2 2 2 tD4At0Y ξ = 2 * (ξ 0 * ξ 0 - ξ 1 * ξ 1 + ξ 5 * ξ 5) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 0 * ξ 0 - ξ 1 * ξ 1 + ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_0_p1_2]
         simp [Function.update]
         ring) (by ring)
-    have p30 : partial2 3 0 tD4_0Y ξ = -(2 * (4 * (ξ 3 * ξ 0))) := p2_poly hd (a0 := partial1 0
-      tD4_0Y (Function.update ξ 3 0)) (a1 := 0) (a2 := -(4 * ξ 0)) (a3 := 0) (fun t => by
+    have p30 : partial2 3 0 tD4At0Y ξ = -(2 * (4 * (ξ 3 * ξ 0))) := p2_poly hd (a0 := partial1 0
+      tD4At0Y (Function.update ξ 3 0)) (a1 := 0) (a2 := -(4 * ξ 0)) (a3 := 0) (fun t => by
         rw [d4_0_p1_0, d4_0_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p33 : partial2 3 3 tD4_0Y ξ = -(4 * (ξ 0 * ξ 0)) := p2_poly hd (a0 := 0) (a1 := -(4 * (ξ 0
+    have p33 : partial2 3 3 tD4At0Y ξ = -(4 * (ξ 0 * ξ 0)) := p2_poly hd (a0 := 0) (a1 := -(4 * (ξ 0
       * ξ 0))) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_0_p1_3]
         simp [Function.update]
         ring) (by
       ring)
-    have p40 : partial2 4 0 tD4_0Y ξ = 4 * (ξ 4 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_0Y
+    have p40 : partial2 4 0 tD4At0Y ξ = 4 * (ξ 4 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4At0Y
       (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
         rw [d4_0_p1_0, d4_0_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p41 : partial2 4 1 tD4_0Y ξ = 4 * (ξ 4 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_0Y
+    have p41 : partial2 4 1 tD4At0Y ξ = 4 * (ξ 4 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4At0Y
       (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
         rw [d4_0_p1_1, d4_0_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p44 : partial2 4 4 tD4_0Y ξ = 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5) := p2_poly hd (a0 :=
+    have p44 : partial2 4 4 tD4At0Y ξ = 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_0_p1_4]
         simp [Function.update]
         ring) (by ring)
-    have p50 : partial2 5 0 tD4_0Y ξ = 4 * (ξ 5 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_0Y
+    have p50 : partial2 5 0 tD4At0Y ξ = 4 * (ξ 5 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4At0Y
       (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
         rw [d4_0_p1_0, d4_0_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p52 : partial2 5 2 tD4_0Y ξ = 4 * (ξ 5 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4_0Y
+    have p52 : partial2 5 2 tD4At0Y ξ = 4 * (ξ 5 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4At0Y
       (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by
         rw [d4_0_p1_2, d4_0_p1_2]
         simp [Function.update]
         ring) (by ring)
-    have p54 : partial2 5 4 tD4_0Y ξ = -(4 * (ξ 5 * ξ 4)) := p2_poly hd (a0 := partial1 4 tD4_0Y
+    have p54 : partial2 5 4 tD4At0Y ξ = -(4 * (ξ 5 * ξ 4)) := p2_poly hd (a0 := partial1 4 tD4At0Y
       (Function.update ξ 5 0)) (a1 := 0) (a2 := -(2 * ξ 4)) (a3 := 0) (fun t => by
         rw [d4_0_p1_4, d4_0_p1_4]
         simp [Function.update]
         ring) (by ring)
-    have p55 : partial2 5 5 tD4_0Y ξ = 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4) := p2_poly hd (a0 :=
+    have p55 : partial2 5 5 tD4At0Y ξ = 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_0_p1_5]
         simp [Function.update]
         ring) (by ring)
-    have z31 : partial2 1 3 tD4_0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_3, d4_0_p1_3]; simp
+    have z31 : partial2 1 3 tD4At0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_3, d4_0_p1_3]; simp
       [Function.update])
-    have z32 : partial2 2 3 tD4_0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_3, d4_0_p1_3]; simp
+    have z32 : partial2 2 3 tD4At0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_3, d4_0_p1_3]; simp
       [Function.update])
-    have z42 : partial2 2 4 tD4_0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_4, d4_0_p1_4]; simp
+    have z42 : partial2 2 4 tD4At0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_4, d4_0_p1_4]; simp
       [Function.update])
-    have z43 : partial2 3 4 tD4_0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_4, d4_0_p1_4]; simp
+    have z43 : partial2 3 4 tD4At0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_4, d4_0_p1_4]; simp
       [Function.update])
-    have z51 : partial2 1 5 tD4_0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_5, d4_0_p1_5]; simp
+    have z51 : partial2 1 5 tD4At0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_5, d4_0_p1_5]; simp
       [Function.update])
-    have z53 : partial2 3 5 tD4_0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_5, d4_0_p1_5]; simp
+    have z53 : partial2 3 5 tD4At0Y ξ = 0 := p2_zero hd (fun t => by rw [d4_0_p1_5, d4_0_p1_5]; simp
       [Function.update])
     fin_cases i <;> fin_cases j <;>
       (simp only [SBoxA.get] at hi hj; dsimp only [mkD4Jet0, SJet56.getE, SHess6.get];
@@ -1504,7 +1504,7 @@ theorem mkD4Jet0_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     · rw [p55]; exact siMem_dbl' (hp.a2b ξ hξ)
 
 theorem mkD4Jet1_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
-    SActiveEncl box b tD4_1Y (mkD4Jet1 box.a (mkTetraPre56 box)) := by
+    SActiveEncl box b tD4At1Y (mkD4Jet1 box.a (mkTetraPre56 box)) := by
   have hp := mkTetraPre56_ok hb
   have hc := fun i : Fin 6 => hp.c_mem i
   have hcx := fun i : Fin 6 => hp.cx_mem i
@@ -1546,19 +1546,19 @@ theorem mkD4Jet1_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     have hd := contDiffAt_tD4_1Y ξ
     have hy := fun k => hp.by_mem ξ hξ k; have hx := fun k => hp.bx_mem ξ hξ k
     dsimp only [mkTetraPre56] at hy hx
-    have hsw : ∀ a b : Fin 6, partial2 b a tD4_1Y ξ = partial2 a b tD4_1Y ξ := fun a b =>
+    have hsw : ∀ a b : Fin 6, partial2 b a tD4At1Y ξ = partial2 a b tD4At1Y ξ := fun a b =>
       partial2_comm hd a b
-    have p00 : partial2 0 0 tD4_1Y ξ = 2 * (ξ 1 * ξ 1 - ξ 2 * ξ 2 + ξ 3 * ξ 3) := p2_poly hd (a0 :=
+    have p00 : partial2 0 0 tD4At1Y ξ = 2 * (ξ 1 * ξ 1 - ξ 2 * ξ 2 + ξ 3 * ξ 3) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 1 * ξ 1 - ξ 2 * ξ 2 + ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_1_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p10 : partial2 1 0 tD4_1Y ξ = 4 * (ξ 1 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_1Y
+    have p10 : partial2 1 0 tD4At1Y ξ = 4 * (ξ 1 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4At1Y
       (Function.update ξ 1 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
         rw [d4_1_p1_0, d4_1_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p11 : partial2 1 1 tD4_1Y ξ = 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 1 * ξ 1 - ξ 4 * ξ 4 + (ξ 3 * ξ
+    have p11 : partial2 1 1 tD4At1Y ξ = 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 1 * ξ 1 - ξ 4 * ξ 4 + (ξ 3 * ξ
       3 + ξ 5 * ξ 5) - ξ 1 * ξ 1 - ξ 4 * ξ 4) - 4 * (2 * (ξ 1 * ξ 1)) :=
       p2_poly hd (a0 := 0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 + ξ 3 * ξ 3 + ξ 5 * ξ 5 - 2 * (ξ 4 * ξ
         4))) (a2 := 0) (a3 := -4) (fun t => by
@@ -1566,78 +1566,78 @@ theorem mkD4Jet1_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
           simp [Function.update]
           ring) (by
         ring)
-    have p20 : partial2 2 0 tD4_1Y ξ = -(4 * (ξ 2 * ξ 0)) := p2_poly hd (a0 := partial1 0 tD4_1Y
+    have p20 : partial2 2 0 tD4At1Y ξ = -(4 * (ξ 2 * ξ 0)) := p2_poly hd (a0 := partial1 0 tD4At1Y
       (Function.update ξ 2 0)) (a1 := 0) (a2 := -(2 * ξ 0)) (a3 := 0) (fun t => by
         rw [d4_1_p1_0, d4_1_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p21 : partial2 2 1 tD4_1Y ξ = 4 * (ξ 2 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_1Y
+    have p21 : partial2 2 1 tD4At1Y ξ = 4 * (ξ 2 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4At1Y
       (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
         rw [d4_1_p1_1, d4_1_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p22 : partial2 2 2 tD4_1Y ξ = 2 * (ξ 1 * ξ 1 - ξ 0 * ξ 0 + ξ 5 * ξ 5) := p2_poly hd (a0 :=
+    have p22 : partial2 2 2 tD4At1Y ξ = 2 * (ξ 1 * ξ 1 - ξ 0 * ξ 0 + ξ 5 * ξ 5) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 1 * ξ 1 - ξ 0 * ξ 0 + ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_1_p1_2]
         simp [Function.update]
         ring) (by ring)
-    have p30 : partial2 3 0 tD4_1Y ξ = 4 * (ξ 3 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_1Y
+    have p30 : partial2 3 0 tD4At1Y ξ = 4 * (ξ 3 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4At1Y
       (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
         rw [d4_1_p1_0, d4_1_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p31 : partial2 3 1 tD4_1Y ξ = 4 * (ξ 3 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_1Y
+    have p31 : partial2 3 1 tD4At1Y ξ = 4 * (ξ 3 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4At1Y
       (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
         rw [d4_1_p1_1, d4_1_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p33 : partial2 3 3 tD4_1Y ξ = 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5) := p2_poly hd (a0 :=
+    have p33 : partial2 3 3 tD4At1Y ξ = 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 5 * ξ 5)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_1_p1_3]
         simp [Function.update]
         ring) (by ring)
-    have p41 : partial2 4 1 tD4_1Y ξ = -(2 * (4 * (ξ 4 * ξ 1))) := p2_poly hd (a0 := partial1 1
-      tD4_1Y (Function.update ξ 4 0)) (a1 := 0) (a2 := -(4 * ξ 1)) (a3 := 0) (fun t => by
+    have p41 : partial2 4 1 tD4At1Y ξ = -(2 * (4 * (ξ 4 * ξ 1))) := p2_poly hd (a0 := partial1 1
+      tD4At1Y (Function.update ξ 4 0)) (a1 := 0) (a2 := -(4 * ξ 1)) (a3 := 0) (fun t => by
         rw [d4_1_p1_1, d4_1_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p44 : partial2 4 4 tD4_1Y ξ = -(4 * (ξ 1 * ξ 1)) := p2_poly hd (a0 := 0) (a1 := -(4 * (ξ 1
+    have p44 : partial2 4 4 tD4At1Y ξ = -(4 * (ξ 1 * ξ 1)) := p2_poly hd (a0 := 0) (a1 := -(4 * (ξ 1
       * ξ 1))) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_1_p1_4]
         simp [Function.update]
         ring) (by
       ring)
-    have p51 : partial2 5 1 tD4_1Y ξ = 4 * (ξ 5 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_1Y
+    have p51 : partial2 5 1 tD4At1Y ξ = 4 * (ξ 5 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4At1Y
       (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
         rw [d4_1_p1_1, d4_1_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p52 : partial2 5 2 tD4_1Y ξ = 4 * (ξ 5 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4_1Y
+    have p52 : partial2 5 2 tD4At1Y ξ = 4 * (ξ 5 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4At1Y
       (Function.update ξ 5 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by
         rw [d4_1_p1_2, d4_1_p1_2]
         simp [Function.update]
         ring) (by ring)
-    have p53 : partial2 5 3 tD4_1Y ξ = -(4 * (ξ 5 * ξ 3)) := p2_poly hd (a0 := partial1 3 tD4_1Y
+    have p53 : partial2 5 3 tD4At1Y ξ = -(4 * (ξ 5 * ξ 3)) := p2_poly hd (a0 := partial1 3 tD4At1Y
       (Function.update ξ 5 0)) (a1 := 0) (a2 := -(2 * ξ 3)) (a3 := 0) (fun t => by
         rw [d4_1_p1_3, d4_1_p1_3]
         simp [Function.update]
         ring) (by ring)
-    have p55 : partial2 5 5 tD4_1Y ξ = 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3) := p2_poly hd (a0 :=
+    have p55 : partial2 5 5 tD4At1Y ξ = 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_1_p1_5]
         simp [Function.update]
         ring) (by ring)
-    have z32 : partial2 2 3 tD4_1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_3, d4_1_p1_3]; simp
+    have z32 : partial2 2 3 tD4At1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_3, d4_1_p1_3]; simp
       [Function.update])
-    have z40 : partial2 0 4 tD4_1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_4, d4_1_p1_4]; simp
+    have z40 : partial2 0 4 tD4At1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_4, d4_1_p1_4]; simp
       [Function.update])
-    have z42 : partial2 2 4 tD4_1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_4, d4_1_p1_4]; simp
+    have z42 : partial2 2 4 tD4At1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_4, d4_1_p1_4]; simp
       [Function.update])
-    have z43 : partial2 3 4 tD4_1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_4, d4_1_p1_4]; simp
+    have z43 : partial2 3 4 tD4At1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_4, d4_1_p1_4]; simp
       [Function.update])
-    have z50 : partial2 0 5 tD4_1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_5, d4_1_p1_5]; simp
+    have z50 : partial2 0 5 tD4At1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_5, d4_1_p1_5]; simp
       [Function.update])
-    have z54 : partial2 4 5 tD4_1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_5, d4_1_p1_5]; simp
+    have z54 : partial2 4 5 tD4At1Y ξ = 0 := p2_zero hd (fun t => by rw [d4_1_p1_5, d4_1_p1_5]; simp
       [Function.update])
     fin_cases i <;> fin_cases j <;>
       (simp only [SBoxA.get] at hi hj; dsimp only [mkD4Jet1, SJet56.getE, SHess6.get];
@@ -1684,7 +1684,7 @@ theorem mkD4Jet1_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     · rw [p55]; exact siMem_dbl' (hp.a1b ξ hξ)
 
 theorem mkD4Jet2_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
-    SActiveEncl box b tD4_2Y (mkD4Jet2 box.a (mkTetraPre56 box)) := by
+    SActiveEncl box b tD4At2Y (mkD4Jet2 box.a (mkTetraPre56 box)) := by
   have hp := mkTetraPre56_ok hb
   have hc := fun i : Fin 6 => hp.c_mem i
   have hcx := fun i : Fin 6 => hp.cx_mem i
@@ -1726,34 +1726,34 @@ theorem mkD4Jet2_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     have hd := contDiffAt_tD4_2Y ξ
     have hy := fun k => hp.by_mem ξ hξ k; have hx := fun k => hp.bx_mem ξ hξ k
     dsimp only [mkTetraPre56] at hy hx
-    have hsw : ∀ a b : Fin 6, partial2 b a tD4_2Y ξ = partial2 a b tD4_2Y ξ := fun a b =>
+    have hsw : ∀ a b : Fin 6, partial2 b a tD4At2Y ξ = partial2 a b tD4At2Y ξ := fun a b =>
       partial2_comm hd a b
-    have p00 : partial2 0 0 tD4_2Y ξ = 2 * (ξ 2 * ξ 2 - ξ 1 * ξ 1 + ξ 3 * ξ 3) := p2_poly hd (a0 :=
+    have p00 : partial2 0 0 tD4At2Y ξ = 2 * (ξ 2 * ξ 2 - ξ 1 * ξ 1 + ξ 3 * ξ 3) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 2 * ξ 2 - ξ 1 * ξ 1 + ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_2_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p10 : partial2 1 0 tD4_2Y ξ = -(4 * (ξ 1 * ξ 0)) := p2_poly hd (a0 := partial1 0 tD4_2Y
+    have p10 : partial2 1 0 tD4At2Y ξ = -(4 * (ξ 1 * ξ 0)) := p2_poly hd (a0 := partial1 0 tD4At2Y
       (Function.update ξ 1 0)) (a1 := 0) (a2 := -(2 * ξ 0)) (a3 := 0) (fun t => by
         rw [d4_2_p1_0, d4_2_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p11 : partial2 1 1 tD4_2Y ξ = 2 * (ξ 2 * ξ 2 - ξ 0 * ξ 0 + ξ 4 * ξ 4) := p2_poly hd (a0 :=
+    have p11 : partial2 1 1 tD4At2Y ξ = 2 * (ξ 2 * ξ 2 - ξ 0 * ξ 0 + ξ 4 * ξ 4) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 2 * ξ 2 - ξ 0 * ξ 0 + ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_2_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p20 : partial2 2 0 tD4_2Y ξ = 4 * (ξ 2 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_2Y
+    have p20 : partial2 2 0 tD4At2Y ξ = 4 * (ξ 2 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4At2Y
       (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
         rw [d4_2_p1_0, d4_2_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p21 : partial2 2 1 tD4_2Y ξ = 4 * (ξ 2 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_2Y
+    have p21 : partial2 2 1 tD4At2Y ξ = 4 * (ξ 2 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4At2Y
       (Function.update ξ 2 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
         rw [d4_2_p1_1, d4_2_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p22 : partial2 2 2 tD4_2Y ξ = 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 2 * ξ 2 - ξ 5 * ξ 5 + (ξ 3 * ξ
+    have p22 : partial2 2 2 tD4At2Y ξ = 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 2 * ξ 2 - ξ 5 * ξ 5 + (ξ 3 * ξ
       3 + ξ 4 * ξ 4) - ξ 2 * ξ 2 - ξ 5 * ξ 5) - 4 * (2 * (ξ 2 * ξ 2)) :=
       p2_poly hd (a0 := 0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 + ξ 3 * ξ 3 + ξ 4 * ξ 4 - 2 * (ξ 5 * ξ
         5))) (a2 := 0) (a3 := -4) (fun t => by
@@ -1761,63 +1761,63 @@ theorem mkD4Jet2_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
           simp [Function.update]
           ring) (by
         ring)
-    have p30 : partial2 3 0 tD4_2Y ξ = 4 * (ξ 3 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4_2Y
+    have p30 : partial2 3 0 tD4At2Y ξ = 4 * (ξ 3 * ξ 0) := p2_poly hd (a0 := partial1 0 tD4At2Y
       (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 0) (a3 := 0) (fun t => by
         rw [d4_2_p1_0, d4_2_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p32 : partial2 3 2 tD4_2Y ξ = 4 * (ξ 3 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4_2Y
+    have p32 : partial2 3 2 tD4At2Y ξ = 4 * (ξ 3 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4At2Y
       (Function.update ξ 3 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by
         rw [d4_2_p1_2, d4_2_p1_2]
         simp [Function.update]
         ring) (by ring)
-    have p33 : partial2 3 3 tD4_2Y ξ = 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4) := p2_poly hd (a0 :=
+    have p33 : partial2 3 3 tD4At2Y ξ = 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 4 * ξ 4)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_2_p1_3]
         simp [Function.update]
         ring) (by ring)
-    have p41 : partial2 4 1 tD4_2Y ξ = 4 * (ξ 4 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4_2Y
+    have p41 : partial2 4 1 tD4At2Y ξ = 4 * (ξ 4 * ξ 1) := p2_poly hd (a0 := partial1 1 tD4At2Y
       (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 1) (a3 := 0) (fun t => by
         rw [d4_2_p1_1, d4_2_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p42 : partial2 4 2 tD4_2Y ξ = 4 * (ξ 4 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4_2Y
+    have p42 : partial2 4 2 tD4At2Y ξ = 4 * (ξ 4 * ξ 2) := p2_poly hd (a0 := partial1 2 tD4At2Y
       (Function.update ξ 4 0)) (a1 := 0) (a2 := 2 * ξ 2) (a3 := 0) (fun t => by
         rw [d4_2_p1_2, d4_2_p1_2]
         simp [Function.update]
         ring) (by ring)
-    have p43 : partial2 4 3 tD4_2Y ξ = -(4 * (ξ 4 * ξ 3)) := p2_poly hd (a0 := partial1 3 tD4_2Y
+    have p43 : partial2 4 3 tD4At2Y ξ = -(4 * (ξ 4 * ξ 3)) := p2_poly hd (a0 := partial1 3 tD4At2Y
       (Function.update ξ 4 0)) (a1 := 0) (a2 := -(2 * ξ 3)) (a3 := 0) (fun t => by
         rw [d4_2_p1_3, d4_2_p1_3]
         simp [Function.update]
         ring) (by ring)
-    have p44 : partial2 4 4 tD4_2Y ξ = 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3) := p2_poly hd (a0 :=
+    have p44 : partial2 4 4 tD4At2Y ξ = 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3) := p2_poly hd (a0 :=
       0) (a1 := 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 3 * ξ 3)) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_2_p1_4]
         simp [Function.update]
         ring) (by ring)
-    have p52 : partial2 5 2 tD4_2Y ξ = -(2 * (4 * (ξ 5 * ξ 2))) := p2_poly hd (a0 := partial1 2
-      tD4_2Y (Function.update ξ 5 0)) (a1 := 0) (a2 := -(4 * ξ 2)) (a3 := 0) (fun t => by
+    have p52 : partial2 5 2 tD4At2Y ξ = -(2 * (4 * (ξ 5 * ξ 2))) := p2_poly hd (a0 := partial1 2
+      tD4At2Y (Function.update ξ 5 0)) (a1 := 0) (a2 := -(4 * ξ 2)) (a3 := 0) (fun t => by
         rw [d4_2_p1_2, d4_2_p1_2]
         simp [Function.update]
         ring) (by ring)
-    have p55 : partial2 5 5 tD4_2Y ξ = -(4 * (ξ 2 * ξ 2)) := p2_poly hd (a0 := 0) (a1 := -(4 * (ξ 2
+    have p55 : partial2 5 5 tD4At2Y ξ = -(4 * (ξ 2 * ξ 2)) := p2_poly hd (a0 := 0) (a1 := -(4 * (ξ 2
       * ξ 2))) (a2 := 0) (a3 := 0) (fun t => by
         rw [d4_2_p1_5]
         simp [Function.update]
         ring) (by
       ring)
-    have z31 : partial2 1 3 tD4_2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_3, d4_2_p1_3]; simp
+    have z31 : partial2 1 3 tD4At2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_3, d4_2_p1_3]; simp
       [Function.update])
-    have z40 : partial2 0 4 tD4_2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_4, d4_2_p1_4]; simp
+    have z40 : partial2 0 4 tD4At2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_4, d4_2_p1_4]; simp
       [Function.update])
-    have z50 : partial2 0 5 tD4_2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_5, d4_2_p1_5]; simp
+    have z50 : partial2 0 5 tD4At2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_5, d4_2_p1_5]; simp
       [Function.update])
-    have z51 : partial2 1 5 tD4_2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_5, d4_2_p1_5]; simp
+    have z51 : partial2 1 5 tD4At2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_5, d4_2_p1_5]; simp
       [Function.update])
-    have z53 : partial2 3 5 tD4_2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_5, d4_2_p1_5]; simp
+    have z53 : partial2 3 5 tD4At2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_5, d4_2_p1_5]; simp
       [Function.update])
-    have z54 : partial2 4 5 tD4_2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_5, d4_2_p1_5]; simp
+    have z54 : partial2 4 5 tD4At2Y ξ = 0 := p2_zero hd (fun t => by rw [d4_2_p1_5, d4_2_p1_5]; simp
       [Function.update])
     fin_cases i <;> fin_cases j <;>
       (simp only [SBoxA.get] at hi hj; dsimp only [mkD4Jet2, SJet56.getE, SHess6.get];
@@ -2031,11 +2031,11 @@ theorem evalTetraGeomAnalytic56K_sound {box : SBox56} {b : CBox6} (hb : SBoxOk b
       SActiveEncl box b fD2 dih2 ∧
       (∀ x, boxMemV2 b x → 0 < tDeltaY x) ∧
       (∀ x, boxMemV2 b x → fSol x = Real.arctan (Real.sqrt (tDeltaY x) * (tEulerA2Y x)⁻¹) * 2) ∧
-      (∀ x, boxMemV2 b x → fD0 x = Real.pi / 2 + Real.arctan (-(tD4_0Y x) * (x 0 * (Real.sqrt
+      (∀ x, boxMemV2 b x → fD0 x = Real.pi / 2 + Real.arctan (-(tD4At0Y x) * (x 0 * (Real.sqrt
         (tDeltaY x) * 2))⁻¹)) ∧
-      (∀ x, boxMemV2 b x → fD1 x = Real.pi / 2 + Real.arctan (-(tD4_1Y x) * (x 1 * (Real.sqrt
+      (∀ x, boxMemV2 b x → fD1 x = Real.pi / 2 + Real.arctan (-(tD4At1Y x) * (x 1 * (Real.sqrt
         (tDeltaY x) * 2))⁻¹)) ∧
-      (∀ x, boxMemV2 b x → fD2 x = Real.pi / 2 + Real.arctan (-(tD4_2Y x) * (x 2 * (Real.sqrt
+      (∀ x, boxMemV2 b x → fD2 x = Real.pi / 2 + Real.arctan (-(tD4At2Y x) * (x 2 * (Real.sqrt
         (tDeltaY x) * 2))⁻¹)) := by
   unfold evalTetraGeomAnalytic56K at hev
   simp only [sSqrtJet56K_eq, sMulJetK56K_eq, sInvJet56K_eq, sAtanJet56K_eq, sMulJetS56K_eq,

@@ -445,8 +445,8 @@ noncomputable def twoEulerAY (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
 
 theorem twoEulerAY_eq (y1 y2 y3 y4 y5 y6 : ℝ) (hy1 : 0 ≤ y1) (hy2 : 0 ≤ y2) (hy3 : 0 ≤ y3) :
     twoEulerAY y1 y2 y3 y4 y5 y6 =
-      2 * ea1_eulerAX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
-  unfold twoEulerAY ea1_eulerAX
+      2 * ea1EulerAX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
+  unfold twoEulerAY ea1EulerAX
   rw [Real.sqrt_mul_self hy1, Real.sqrt_mul_self hy2, Real.sqrt_mul_self hy3]
   ring
 
@@ -474,7 +474,7 @@ theorem solY_eq_two_arctan_eulerA (y1 y2 y3 y4 y5 y6 : ℝ)
       Real.arctan (Real.sqrt (deltaY y1 y2 y3 y4 y5 y6) * (twoEulerAY y1 y2 y3 y4 y5 y6)⁻¹) * 2 :=
         by
   have he2 := twoEulerAY_eq y1 y2 y3 y4 y5 y6 (le_of_lt hy1) (le_of_lt hy2) (le_of_lt hy3)
-  have heA : 0 < ea1_eulerAX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
+  have heA : 0 < ea1EulerAX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := by
     linarith
   have hsol : solY y1 y2 y3 y4 y5 y6 =
       solX (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6) := rfl

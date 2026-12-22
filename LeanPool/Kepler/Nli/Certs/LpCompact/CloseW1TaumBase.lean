@@ -17,8 +17,8 @@ namespace Kepler.Nli.LpCompact.CloseW1
 open OxI
 open Kepler.Text
 open Kepler.Nli.Kc
-open Kepler.Assembly (lpIneqStatement_051 lpIneqStatement_117 lpIneqStatement_059
-  lpIneqStatement_116 lpIneqStatement_107 lpIneqStatement_097 lpIneqStatement_069)
+open Kepler.Assembly (lpIneqStatement051 lpIneqStatement117 lpIneqStatement059
+  lpIneqStatement116 lpIneqStatement107 lpIneqStatement097 lpIneqStatement069)
 open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ vec6 deltaXY)
 open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.LpCompact

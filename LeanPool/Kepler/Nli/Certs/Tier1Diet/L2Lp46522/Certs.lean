@@ -15,7 +15,7 @@ public import LeanPool.Kepler.Nli.Certs.Tier1Diet.AnalyticExtCore
 @[expose] public section
 
 
-namespace Kepler.Nli.Tier1Diet.L2Lp_4652_2
+namespace Kepler.Nli.Tier1Diet.L2Lp4652At2
 
 open OxI
 open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
@@ -25,13 +25,13 @@ open Kepler.Nli.Engines.FlatJet56
 /-! ### Stage `Pin0` (packed) -/
 
 /-- Compiled formulas evaluated at each interval leaf for upstream entry `Pin0_dags`. -/
-noncomputable def Pin0_dags : List (Nat → List QR → List (NNode 6)) :=
+noncomputable def Pin0Dags : List (Nat → List QR → List (NNode 6)) :=
   [mkCleanDerivAdapter 1 false ⟨(-39 : Int), 124⟩]
 
 /-- Six-coordinate rational domain for upstream entry `Pin0_s0_x0`. -/
-noncomputable def Pin0_s0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def Pin0S0X0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `Pin0_s0_t0`. -/
-noncomputable def Pin0_s0_t0 : LpTreeL2Plus :=
+noncomputable def Pin0S0T0 : LpTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ (
    .monoPin 3 false 0 [] (
     .bisect 1 ⟨(113 : Int), 49⟩ (
@@ -49,11 +49,11 @@ noncomputable def Pin0_s0_t0 : LpTreeL2Plus :=
      .concaveSplit 4 0 [] (
       .k2t 0 []) (
       .k2t 0 []))))
-private theorem Pin0_s0_h0 : checkLpTreeFlat56 Pin0_dags (none) [] Pin0_s0_x0 Pin0_s0_t0 = true := by decide +kernel
+private theorem Pin0_s0_h0 : checkLpTreeFlat56 Pin0Dags (none) [] Pin0S0X0 Pin0S0T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `Pin0_s0_x1`. -/
-noncomputable def Pin0_s0_x1 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def Pin0S0X1 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `Pin0_s0_t1`. -/
-noncomputable def Pin0_s0_t1 : LpTreeL2Plus :=
+noncomputable def Pin0S0T1 : LpTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ (
    .bisect 1 ⟨(113 : Int), 49⟩ (
     .monoPin 3 false 0 [] (
@@ -65,20 +65,20 @@ noncomputable def Pin0_s0_t1 : LpTreeL2Plus :=
       .k2t 0 []) (
       .dualChol 0 [] (vec6Nat 1050155 800421 2796744 0 389311 249995))) (
      .dualChol 0 [] (vec6Nat 1262136 774024 1517171 0 469420 268461))))
-private theorem Pin0_s0_h1 : checkLpTreeFlat56 Pin0_dags (none) [] Pin0_s0_x1 Pin0_s0_t1 = true := by decide +kernel
+private theorem Pin0_s0_h1 : checkLpTreeFlat56 Pin0Dags (none) [] Pin0S0X1 Pin0S0T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `box_Pin0`. -/
-noncomputable def box_Pin0 : CBox6 :=
+noncomputable def boxPin0 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `tree_Pin0`. -/
-noncomputable def tree_Pin0 : LpTreeL2Plus := .bisect 0 ⟨(113 : Int), 49⟩ Pin0_s0_t0 Pin0_s0_t1
-theorem cert_Pin0 : checkLpTreeFlat56 Pin0_dags (none) [] box_Pin0 tree_Pin0 = true :=
-  checkLpTreeFlat56_bisect_eq Pin0_s0_x0 Pin0_s0_x1 (by decide +kernel) Pin0_s0_h0 Pin0_s0_h1
+noncomputable def treePin0 : LpTreeL2Plus := .bisect 0 ⟨(113 : Int), 49⟩ Pin0S0T0 Pin0S0T1
+theorem cert_Pin0 : checkLpTreeFlat56 Pin0Dags (none) [] boxPin0 treePin0 = true :=
+  checkLpTreeFlat56_bisect_eq Pin0S0X0 Pin0S0X1 (by decide +kernel) Pin0_s0_h0 Pin0_s0_h1
 
-end Kepler.Nli.Tier1Diet.L2Lp_4652_2
+end Kepler.Nli.Tier1Diet.L2Lp4652At2
 
-namespace Kepler.Nli.Tier1Diet.L2Lp_4652_2
+namespace Kepler.Nli.Tier1Diet.L2Lp4652At2
 
 open OxI
 open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
@@ -88,16 +88,16 @@ open Kepler.Nli.Engines.FlatJet56
 /-! ### Stage `Pin1` (packed) -/
 
 /-- Compiled formulas evaluated at each interval leaf for upstream entry `Pin1_dags`. -/
-noncomputable def Pin1_dags : List (Nat → List QR → List (NNode 6)) :=
+noncomputable def Pin1Dags : List (Nat → List QR → List (NNode 6)) :=
   [mkCleanDerivAdapter 2 false ⟨(-39 : Int), 124⟩]
 
 /-- Six-coordinate rational domain for upstream entry `box_Pin1`. -/
-noncomputable def box_Pin1 : CBox6 :=
+noncomputable def boxPin1 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int), 0⟩
     ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `tree_Pin1`. -/
-noncomputable def tree_Pin1 : LpTreeL2Plus :=
+noncomputable def treePin1 : LpTreeL2Plus :=
   .bisect 1 ⟨(113 : Int), 49⟩ (
    .bisect 0 ⟨(113 : Int), 49⟩ (
     .monoPin 3 false 0 [] (
@@ -116,11 +116,11 @@ noncomputable def tree_Pin1 : LpTreeL2Plus :=
      .concaveSplit 5 0 [] (
       .k2t 0 []) (
       .k2t 0 []))))
-theorem cert_Pin1 : checkLpTreeFlat56 Pin1_dags (none) [] box_Pin1 tree_Pin1 = true := by decide +kernel
+theorem cert_Pin1 : checkLpTreeFlat56 Pin1Dags (none) [] boxPin1 treePin1 = true := by decide +kernel
 
-end Kepler.Nli.Tier1Diet.L2Lp_4652_2
+end Kepler.Nli.Tier1Diet.L2Lp4652At2
 
-namespace Kepler.Nli.Tier1Diet.L2Lp_4652_2
+namespace Kepler.Nli.Tier1Diet.L2Lp4652At2
 
 open OxI
 open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
@@ -130,16 +130,16 @@ open Kepler.Nli.Tier1Diet.AnalyticExt
 /-! ### Stage `MainCert` (packed) -/
 
 /-- Ordered formulas for the extended analytic evaluator for upstream entry `Main_dags`. -/
-abbrev Main_dags : List ExtAnalyticSpec := [ExtAnalyticSpec.eulerTaum ⟨(-39 : Int), 124⟩ ⟨(38407 : Int), 99999⟩ (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)]
+abbrev MainDags : List ExtAnalyticSpec := [ExtAnalyticSpec.eulerTaum ⟨(-39 : Int), 124⟩ ⟨(38407 : Int), 99999⟩ (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)]
 
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x0`. -/
-noncomputable def MainCert_s0_x0 : CBox6 :=
+noncomputable def MainCertS0X0 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int), 0⟩
     ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t0`. -/
-noncomputable def MainCert_s0_t0 : LpTreeL2Plus :=
+noncomputable def MainCertS0T0 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
     .bisect 2 ⟨(413 : Int), 199⟩ (
@@ -164,15 +164,15 @@ noncomputable def MainCert_s0_t0 : LpTreeL2Plus :=
      .k2t 0 [⟨(12271913973057 : Int), 999999999999⟩, ⟨(6135956986529 : Int), 499999999999⟩, ⟨(2874105615157 : Int), 249999999999⟩, ⟨(6500615657979 : Int), 499999999999⟩]) (
      .k2t 0 [⟨(12477343637701 : Int), 999999999999⟩, ⟨(6238671818851 : Int), 499999999999⟩, ⟨(5844772473259 : Int), 499999999999⟩, ⟨(6609136620049 : Int), 499999999999⟩])) (
     .k2t 0 [⟨(156577782523 : Int), 12499999999⟩, ⟨(12526222601841 : Int), 999999999999⟩, ⟨(2307919946477 : Int), 199999999999⟩, ⟨(13440615438219 : Int), 999999999999⟩]))
-private theorem MainCert_s0_h0 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x0 MainCert_s0_t0 = true := by decide +kernel
+private theorem MainCert_s0_h0 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X0 MainCertS0T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x1`. -/
-noncomputable def MainCert_s0_x1 : CBox6 :=
+noncomputable def MainCertS0X1 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int),
     0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t1`. -/
-noncomputable def MainCert_s0_t1 : LpTreeL2Plus :=
+noncomputable def MainCertS0T1 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(439 : Int), 199⟩ (
     .bisect 2 ⟨(413 : Int), 199⟩ (
@@ -180,28 +180,28 @@ noncomputable def MainCert_s0_t1 : LpTreeL2Plus :=
      .k2t 0 [⟨(12477343637701 : Int), 999999999999⟩, ⟨(6238671818851 : Int), 499999999999⟩, ⟨(11689542564547 : Int), 999999999999⟩, ⟨(3304568836647 : Int), 249999999999⟩])) (
     .symPrune 1 2)) (
    .dualChol 0 [⟨(12832364757361 : Int), 999999999999⟩, ⟨(6416182378681 : Int), 499999999999⟩, ⟨(1456764802039 : Int), 124999999999⟩, ⟨(695558578537 : Int), 49999999999⟩] (vec6Nat 11211 11740 11715 4060 0 0))
-private theorem MainCert_s0_h1 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x1 MainCert_s0_t1 = true := by decide +kernel
+private theorem MainCert_s0_h1 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X1 MainCertS0T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x2`. -/
-noncomputable def MainCert_s0_x2 : CBox6 :=
+noncomputable def MainCertS0X2 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int), 0⟩
     ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t2`. -/
-noncomputable def MainCert_s0_t2 : LpTreeL2Plus :=
-  .bisect 1 ⟨(213 : Int), 99⟩ MainCert_s0_t0 MainCert_s0_t1
-private theorem MainCert_s0_h2 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x2
-    MainCert_s0_t2 = true :=
+noncomputable def MainCertS0T2 : LpTreeL2Plus :=
+  .bisect 1 ⟨(213 : Int), 99⟩ MainCertS0T0 MainCertS0T1
+private theorem MainCert_s0_h2 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X2
+    MainCertS0T2 = true :=
 
-  checkLpTreeExt_bisect_eq MainCert_s0_x0 MainCert_s0_x1 (by decide +kernel) MainCert_s0_h0 MainCert_s0_h1
+  checkLpTreeExt_bisect_eq MainCertS0X0 MainCertS0X1 (by decide +kernel) MainCert_s0_h0 MainCert_s0_h1
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x3`. -/
-noncomputable def MainCert_s0_x3 : CBox6 :=
+noncomputable def MainCertS0X3 : CBox6 :=
   ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int),
     0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t3`. -/
-noncomputable def MainCert_s0_t3 : LpTreeL2Plus :=
+noncomputable def MainCertS0T3 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -220,28 +220,28 @@ noncomputable def MainCert_s0_t3 : LpTreeL2Plus :=
      .k2t 0 [⟨(1589222234957 : Int), 124999999999⟩, ⟨(12713777879657 : Int), 999999999999⟩, ⟨(11763218845037 : Int), 999999999999⟩, ⟨(13598050534921 : Int), 999999999999⟩]) (
      .symPrune 1 2)) (
     .k2t 0 [⟨(3305257274129 : Int), 249999999999⟩, ⟨(13221029096517 : Int), 999999999999⟩, ⟨(6019998528159 : Int), 499999999999⟩, ⟨(3576220872179 : Int), 249999999999⟩]))
-private theorem MainCert_s0_h3 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x3 MainCert_s0_t3 = true := by decide +kernel
+private theorem MainCert_s0_h3 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X3 MainCertS0T3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x4`. -/
-noncomputable def MainCert_s0_x4 : CBox6 :=
+noncomputable def MainCertS0X4 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int), 0⟩
     ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t4`. -/
-noncomputable def MainCert_s0_t4 : LpTreeL2Plus :=
-  .bisect 0 ⟨(213 : Int), 99⟩ MainCert_s0_t2 MainCert_s0_t3
-private theorem MainCert_s0_h4 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x4
-    MainCert_s0_t4 = true :=
+noncomputable def MainCertS0T4 : LpTreeL2Plus :=
+  .bisect 0 ⟨(213 : Int), 99⟩ MainCertS0T2 MainCertS0T3
+private theorem MainCert_s0_h4 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X4
+    MainCertS0T4 = true :=
 
-  checkLpTreeExt_bisect_eq MainCert_s0_x2 MainCert_s0_x3 (by decide +kernel) MainCert_s0_h2 MainCert_s0_h3
+  checkLpTreeExt_bisect_eq MainCertS0X2 MainCertS0X3 (by decide +kernel) MainCert_s0_h2 MainCert_s0_h3
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x5`. -/
-noncomputable def MainCert_s0_x5 : CBox6 :=
+noncomputable def MainCertS0X5 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int),
     0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t5`. -/
-noncomputable def MainCert_s0_t5 : LpTreeL2Plus :=
+noncomputable def MainCertS0T5 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(213 : Int), 99⟩ (
     .bisect 2 ⟨(239 : Int), 99⟩ (
@@ -257,28 +257,28 @@ noncomputable def MainCert_s0_t5 : LpTreeL2Plus :=
     .bisect 2 ⟨(239 : Int), 99⟩ (
      .k2t 0 [⟨(135523819581 : Int), 9999999999⟩, ⟨(13552381958101 : Int), 999999999999⟩, ⟨(12349239776429 : Int), 999999999999⟩, ⟨(7328546759433 : Int), 499999999999⟩]) (
      .k2t 0 [⟨(13785634448317 : Int), 999999999999⟩, ⟨(6892817224159 : Int), 499999999999⟩, ⟨(1255261582943 : Int), 99999999999⟩, ⟨(1864634976527 : Int), 124999999999⟩])))
-private theorem MainCert_s0_h5 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x5 MainCert_s0_t5 = true := by decide +kernel
+private theorem MainCert_s0_h5 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X5 MainCertS0T5 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x6`. -/
-noncomputable def MainCert_s0_x6 : CBox6 :=
+noncomputable def MainCertS0X6 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int), 0⟩
     ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t6`. -/
-noncomputable def MainCert_s0_t6 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ MainCert_s0_t4 MainCert_s0_t5
-private theorem MainCert_s0_h6 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x6
-    MainCert_s0_t6 = true :=
+noncomputable def MainCertS0T6 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ MainCertS0T4 MainCertS0T5
+private theorem MainCert_s0_h6 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X6
+    MainCertS0T6 = true :=
 
-  checkLpTreeExt_bisect_eq MainCert_s0_x4 MainCert_s0_x5 (by decide +kernel) MainCert_s0_h4 MainCert_s0_h5
+  checkLpTreeExt_bisect_eq MainCertS0X4 MainCertS0X5 (by decide +kernel) MainCert_s0_h4 MainCert_s0_h5
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x7`. -/
-noncomputable def MainCert_s0_x7 : CBox6 :=
+noncomputable def MainCertS0X7 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int),
     0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t7`. -/
-noncomputable def MainCert_s0_t7 : LpTreeL2Plus :=
+noncomputable def MainCertS0T7 : LpTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
     .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -306,28 +306,28 @@ noncomputable def MainCert_s0_t7 : LpTreeL2Plus :=
      .bisect 2 ⟨(239 : Int), 99⟩ (
       .k2t 0 [⟨(14195055479623 : Int), 999999999999⟩, ⟨(1774381934953 : Int), 124999999999⟩, ⟨(6474411918403 : Int), 499999999999⟩, ⟨(15340376833133 : Int), 999999999999⟩]) (
       .k2t 0 [⟨(7256193205007 : Int), 499999999999⟩, ⟨(2902477282003 : Int), 199999999999⟩, ⟨(13249418123301 : Int), 999999999999⟩, ⟨(3918478962087 : Int), 249999999999⟩]))))
-private theorem MainCert_s0_h7 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x7 MainCert_s0_t7 = true := by decide +kernel
+private theorem MainCert_s0_h7 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X7 MainCertS0T7 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x8`. -/
-noncomputable def MainCert_s0_x8 : CBox6 :=
+noncomputable def MainCertS0X8 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int), 0⟩
     ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t8`. -/
-noncomputable def MainCert_s0_t8 : LpTreeL2Plus :=
-  .bisect 1 ⟨(113 : Int), 49⟩ MainCert_s0_t6 MainCert_s0_t7
-private theorem MainCert_s0_h8 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x8
-    MainCert_s0_t8 = true :=
+noncomputable def MainCertS0T8 : LpTreeL2Plus :=
+  .bisect 1 ⟨(113 : Int), 49⟩ MainCertS0T6 MainCertS0T7
+private theorem MainCert_s0_h8 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X8
+    MainCertS0T8 = true :=
 
-  checkLpTreeExt_bisect_eq MainCert_s0_x6 MainCert_s0_x7 (by decide +kernel) MainCert_s0_h6 MainCert_s0_h7
+  checkLpTreeExt_bisect_eq MainCertS0X6 MainCertS0X7 (by decide +kernel) MainCert_s0_h6 MainCert_s0_h7
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x9`. -/
-noncomputable def MainCert_s0_x9 : CBox6 :=
+noncomputable def MainCertS0X9 : CBox6 :=
   ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int),
     0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t9`. -/
-noncomputable def MainCert_s0_t9 : LpTreeL2Plus :=
+noncomputable def MainCertS0T9 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .bisect 0 ⟨(239 : Int), 99⟩ (
@@ -349,15 +349,15 @@ noncomputable def MainCert_s0_t9 : LpTreeL2Plus :=
     .bisect 0 ⟨(239 : Int), 99⟩ (
      .k2t 0 [⟨(2702695640259 : Int), 199999999999⟩, ⟨(844592387581 : Int), 62499999999⟩, ⟨(12332383726123 : Int), 999999999999⟩, ⟨(912458256377 : Int), 62499999999⟩]) (
      .k2t 0 [⟨(13696905840169 : Int), 999999999999⟩, ⟨(1369690584017 : Int), 99999999999⟩, ⟨(12522198975681 : Int), 999999999999⟩, ⟨(7389265728109 : Int), 499999999999⟩])))
-private theorem MainCert_s0_h9 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x9 MainCert_s0_t9 = true := by decide +kernel
+private theorem MainCert_s0_h9 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X9 MainCertS0T9 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x10`. -/
-noncomputable def MainCert_s0_x10 : CBox6 :=
+noncomputable def MainCertS0X10 : CBox6 :=
   ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int),
     0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t10`. -/
-noncomputable def MainCert_s0_t10 : LpTreeL2Plus :=
+noncomputable def MainCertS0T10 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(239 : Int), 99⟩ (
     .bisect 2 ⟨(239 : Int), 99⟩ (
@@ -373,28 +373,28 @@ noncomputable def MainCert_s0_t10 : LpTreeL2Plus :=
     .bisect 2 ⟨(239 : Int), 99⟩ (
      .k2t 0 [⟨(2825423908741 : Int), 199999999999⟩, ⟨(7063559771853 : Int), 499999999999⟩, ⟨(1292236140607 : Int), 99999999999⟩, ⟨(15236915333991 : Int), 999999999999⟩]) (
      .k2t 0 [⟨(578590354523 : Int), 39999999999⟩, ⟨(3616189715769 : Int), 249999999999⟩, ⟨(13226730390103 : Int), 999999999999⟩, ⟨(15604874274449 : Int), 999999999999⟩])))
-private theorem MainCert_s0_h10 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x10 MainCert_s0_t10 = true := by decide +kernel
+private theorem MainCert_s0_h10 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X10 MainCertS0T10 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x11`. -/
-noncomputable def MainCert_s0_x11 : CBox6 :=
+noncomputable def MainCertS0X11 : CBox6 :=
   ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int),
     0⟩ ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t11`. -/
-noncomputable def MainCert_s0_t11 : LpTreeL2Plus :=
-  .bisect 2 ⟨(113 : Int), 49⟩ MainCert_s0_t9 MainCert_s0_t10
-private theorem MainCert_s0_h11 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x11
-    MainCert_s0_t11 = true :=
+noncomputable def MainCertS0T11 : LpTreeL2Plus :=
+  .bisect 2 ⟨(113 : Int), 49⟩ MainCertS0T9 MainCertS0T10
+private theorem MainCert_s0_h11 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X11
+    MainCertS0T11 = true :=
 
-  checkLpTreeExt_bisect_eq MainCert_s0_x9 MainCert_s0_x10 (by decide +kernel) MainCert_s0_h9 MainCert_s0_h10
+  checkLpTreeExt_bisect_eq MainCertS0X9 MainCertS0X10 (by decide +kernel) MainCert_s0_h9 MainCert_s0_h10
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x12`. -/
-noncomputable def MainCert_s0_x12 : CBox6 :=
+noncomputable def MainCertS0X12 : CBox6 :=
   ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int), 0⟩
     ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t12`. -/
-noncomputable def MainCert_s0_t12 : LpTreeL2Plus :=
+noncomputable def MainCertS0T12 : LpTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
     .symPrune 1 2) (
@@ -414,37 +414,37 @@ noncomputable def MainCert_s0_t12 : LpTreeL2Plus :=
     .bisect 1 ⟨(239 : Int), 99⟩ (
      .k2t 0 [⟨(924079602269 : Int), 62499999999⟩, ⟨(2957054727261 : Int), 199999999999⟩, ⟨(2593741334817 : Int), 199999999999⟩, ⟨(3280373638489 : Int), 199999999999⟩]) (
      .k2t 0 [⟨(7587477010497 : Int), 499999999999⟩, ⟨(3034990804199 : Int), 199999999999⟩, ⟨(6655845592991 : Int), 499999999999⟩, ⟨(16833221226123 : Int), 999999999999⟩])))
-private theorem MainCert_s0_h12 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x12 MainCert_s0_t12 = true := by decide +kernel
+private theorem MainCert_s0_h12 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X12 MainCertS0T12 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `MainCert_s0_x13`. -/
-noncomputable def MainCert_s0_x13 : CBox6 :=
+noncomputable def MainCertS0X13 : CBox6 :=
   ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int), 0⟩
     ⟨(2 : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `MainCert_s0_t13`. -/
-noncomputable def MainCert_s0_t13 : LpTreeL2Plus :=
-  .bisect 1 ⟨(113 : Int), 49⟩ MainCert_s0_t11 MainCert_s0_t12
-private theorem MainCert_s0_h13 : checkLpTreeExt Main_dags (none) [(1, 2)] MainCert_s0_x13
-    MainCert_s0_t13 = true :=
+noncomputable def MainCertS0T13 : LpTreeL2Plus :=
+  .bisect 1 ⟨(113 : Int), 49⟩ MainCertS0T11 MainCertS0T12
+private theorem MainCert_s0_h13 : checkLpTreeExt MainDags (none) [(1, 2)] MainCertS0X13
+    MainCertS0T13 = true :=
 
-  checkLpTreeExt_bisect_eq MainCert_s0_x11 MainCert_s0_x12 (by decide +kernel) MainCert_s0_h11 MainCert_s0_h12
+  checkLpTreeExt_bisect_eq MainCertS0X11 MainCertS0X12 (by decide +kernel) MainCert_s0_h11 MainCert_s0_h12
 /-- Six-coordinate rational domain for upstream entry `box_MainCert`. -/
-noncomputable def box_MainCert : CBox6 :=
+noncomputable def boxMainCert : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(21771 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2
     : Int), 0⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `tree_MainCert`. -/
-noncomputable def tree_MainCert : LpTreeL2Plus :=
-  .bisect 0 ⟨(113 : Int), 49⟩ MainCert_s0_t8 MainCert_s0_t13
-theorem cert_MainCert : checkLpTreeExt Main_dags (none) [(1, 2)] box_MainCert tree_MainCert = true
+noncomputable def treeMainCert : LpTreeL2Plus :=
+  .bisect 0 ⟨(113 : Int), 49⟩ MainCertS0T8 MainCertS0T13
+theorem cert_MainCert : checkLpTreeExt MainDags (none) [(1, 2)] boxMainCert treeMainCert = true
     :=
 
-  checkLpTreeExt_bisect_eq MainCert_s0_x8 MainCert_s0_x13 (by decide +kernel) MainCert_s0_h8 MainCert_s0_h13
+  checkLpTreeExt_bisect_eq MainCertS0X8 MainCertS0X13 (by decide +kernel) MainCert_s0_h8 MainCert_s0_h13
 
-end Kepler.Nli.Tier1Diet.L2Lp_4652_2
+end Kepler.Nli.Tier1Diet.L2Lp4652At2
 
-namespace Kepler.Nli.Tier1Diet.L2Lp_8519
+namespace Kepler.Nli.Tier1Diet.L2Lp8519
 
 open OxI
 open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
@@ -454,13 +454,13 @@ open Kepler.Nli.Engines.FlatJet56
 /-! ### Stage `Pin0` (packed) -/
 
 /-- Compiled formulas evaluated at each interval leaf for upstream entry `Pin0_dags`. -/
-noncomputable def Pin0_dags : List (Nat → List QR → List (NNode 6)) :=
+noncomputable def Pin0Dags : List (Nat → List QR → List (NNode 6)) :=
   [mkCleanDerivAdapter 1 false ⟨(-259 : Int), 999⟩]
 
 /-- Six-coordinate rational domain for upstream entry `Pin0_s0_x0`. -/
-noncomputable def Pin0_s0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def Pin0S0X0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `Pin0_s0_t0`. -/
-noncomputable def Pin0_s0_t0 : LpTreeL2Plus :=
+noncomputable def Pin0S0T0 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ (
    .bisect 3 ⟨(113 : Int), 49⟩ (
     .monoPin 3 false 0 [] (
@@ -476,11 +476,11 @@ noncomputable def Pin0_s0_t0 : LpTreeL2Plus :=
      .bisect 5 ⟨(113 : Int), 49⟩ (
       .k2t 0 []) (
       .k2t 0 []))))
-private theorem Pin0_s0_h0 : checkLpTreeFlat56 Pin0_dags (none) [] Pin0_s0_x0 Pin0_s0_t0 = true := by decide +kernel
+private theorem Pin0_s0_h0 : checkLpTreeFlat56 Pin0Dags (none) [] Pin0S0X0 Pin0S0T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `Pin0_s0_x1`. -/
-noncomputable def Pin0_s0_x1 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def Pin0S0X1 : CBox6 := ⟨vec6 ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `Pin0_s0_t1`. -/
-noncomputable def Pin0_s0_t1 : LpTreeL2Plus :=
+noncomputable def Pin0S0T1 : LpTreeL2Plus :=
   .bisect 3 ⟨(113 : Int), 49⟩ (
    .bisect 1 ⟨(113 : Int), 49⟩ (
     .monoPin 3 false 0 [] (
@@ -494,17 +494,17 @@ noncomputable def Pin0_s0_t1 : LpTreeL2Plus :=
      .quad 0 [])) (
     .monoPin 3 false 0 [] (
      .dualChol 0 [] (vec6Nat 2192500 581429 2227482 0 1076547 404125))))
-private theorem Pin0_s0_h1 : checkLpTreeFlat56 Pin0_dags (none) [] Pin0_s0_x1 Pin0_s0_t1 = true := by decide +kernel
+private theorem Pin0_s0_h1 : checkLpTreeFlat56 Pin0Dags (none) [] Pin0S0X1 Pin0S0T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `Pin0_s0_x2`. -/
-noncomputable def Pin0_s0_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def Pin0S0X2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `Pin0_s0_t2`. -/
-noncomputable def Pin0_s0_t2 : LpTreeL2Plus := .bisect 0 ⟨(113 : Int), 49⟩ Pin0_s0_t0 Pin0_s0_t1
-private theorem Pin0_s0_h2 : checkLpTreeFlat56 Pin0_dags (none) [] Pin0_s0_x2 Pin0_s0_t2 = true :=
-  checkLpTreeFlat56_bisect_eq Pin0_s0_x0 Pin0_s0_x1 (by decide +kernel) Pin0_s0_h0 Pin0_s0_h1
+noncomputable def Pin0S0T2 : LpTreeL2Plus := .bisect 0 ⟨(113 : Int), 49⟩ Pin0S0T0 Pin0S0T1
+private theorem Pin0_s0_h2 : checkLpTreeFlat56 Pin0Dags (none) [] Pin0S0X2 Pin0S0T2 = true :=
+  checkLpTreeFlat56_bisect_eq Pin0S0X0 Pin0S0X1 (by decide +kernel) Pin0_s0_h0 Pin0_s0_h1
 /-- Six-coordinate rational domain for upstream entry `Pin0_s0_x3`. -/
-noncomputable def Pin0_s0_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def Pin0S0X3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `Pin0_s0_t3`. -/
-noncomputable def Pin0_s0_t3 : LpTreeL2Plus :=
+noncomputable def Pin0S0T3 : LpTreeL2Plus :=
   .bisect 0 ⟨(113 : Int), 49⟩ (
    .bisect 1 ⟨(113 : Int), 49⟩ (
     .monoPin 3 false 0 [] (
@@ -524,20 +524,20 @@ noncomputable def Pin0_s0_t3 : LpTreeL2Plus :=
       .k2t 0 []))) (
     .monoPin 3 false 0 [] (
      .dualChol 0 [] (vec6Nat 1034524 696881 1204218 0 408285 215325))))
-private theorem Pin0_s0_h3 : checkLpTreeFlat56 Pin0_dags (none) [] Pin0_s0_x3 Pin0_s0_t3 = true := by decide +kernel
+private theorem Pin0_s0_h3 : checkLpTreeFlat56 Pin0Dags (none) [] Pin0S0X3 Pin0S0T3 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `box_Pin0`. -/
-noncomputable def box_Pin0 : CBox6 :=
+noncomputable def boxPin0 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 :
     Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `tree_Pin0`. -/
-noncomputable def tree_Pin0 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ Pin0_s0_t2 Pin0_s0_t3
-theorem cert_Pin0 : checkLpTreeFlat56 Pin0_dags (none) [] box_Pin0 tree_Pin0 = true :=
-  checkLpTreeFlat56_bisect_eq Pin0_s0_x2 Pin0_s0_x3 (by decide +kernel) Pin0_s0_h2 Pin0_s0_h3
+noncomputable def treePin0 : LpTreeL2Plus := .bisect 2 ⟨(113 : Int), 49⟩ Pin0S0T2 Pin0S0T3
+theorem cert_Pin0 : checkLpTreeFlat56 Pin0Dags (none) [] boxPin0 treePin0 = true :=
+  checkLpTreeFlat56_bisect_eq Pin0S0X2 Pin0S0X3 (by decide +kernel) Pin0_s0_h2 Pin0_s0_h3
 
-end Kepler.Nli.Tier1Diet.L2Lp_8519
+end Kepler.Nli.Tier1Diet.L2Lp8519
 
-namespace Kepler.Nli.Tier1Diet.L2Lp_8519
+namespace Kepler.Nli.Tier1Diet.L2Lp8519
 
 open OxI
 open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
@@ -547,13 +547,13 @@ open Kepler.Nli.Engines.FlatJet56
 /-! ### Stage `Pin1` (packed) -/
 
 /-- Compiled formulas evaluated at each interval leaf for upstream entry `Pin1_dags`. -/
-noncomputable def Pin1_dags : List (Nat → List QR → List (NNode 6)) :=
+noncomputable def Pin1Dags : List (Nat → List QR → List (NNode 6)) :=
   [mkCleanDerivAdapter 2 false ⟨(-259 : Int), 999⟩]
 
 /-- Six-coordinate rational domain for upstream entry `Pin1_s0_x0`. -/
-noncomputable def Pin1_s0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def Pin1S0X0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `Pin1_s0_t0`. -/
-noncomputable def Pin1_s0_t0 : LpTreeL2Plus :=
+noncomputable def Pin1S0T0 : LpTreeL2Plus :=
   .bisect 0 ⟨(113 : Int), 49⟩ (
    .bisect 3 ⟨(113 : Int), 49⟩ (
     .concaveSplit 5 0 [] (
@@ -569,11 +569,11 @@ noncomputable def Pin1_s0_t0 : LpTreeL2Plus :=
     .bisect 1 ⟨(213 : Int), 99⟩ (
      .k2t 0 []) (
      .k2t 0 [])))
-private theorem Pin1_s0_h0 : checkLpTreeFlat56 Pin1_dags (none) [] Pin1_s0_x0 Pin1_s0_t0 = true := by decide +kernel
+private theorem Pin1_s0_h0 : checkLpTreeFlat56 Pin1Dags (none) [] Pin1S0X0 Pin1S0T0 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `Pin1_s0_x1`. -/
-noncomputable def Pin1_s0_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def Pin1S0X1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `Pin1_s0_t1`. -/
-noncomputable def Pin1_s0_t1 : LpTreeL2Plus :=
+noncomputable def Pin1S0T1 : LpTreeL2Plus :=
   .bisect 0 ⟨(113 : Int), 49⟩ (
    .bisect 3 ⟨(113 : Int), 49⟩ (
     .monoPin 3 false 0 [] (
@@ -591,15 +591,15 @@ noncomputable def Pin1_s0_t1 : LpTreeL2Plus :=
       .k2t 0 []))) (
     .monoPin 3 false 0 [] (
      .quad 0 [])))
-private theorem Pin1_s0_h1 : checkLpTreeFlat56 Pin1_dags (none) [] Pin1_s0_x1 Pin1_s0_t1 = true := by decide +kernel
+private theorem Pin1_s0_h1 : checkLpTreeFlat56 Pin1Dags (none) [] Pin1S0X1 Pin1S0T1 = true := by decide +kernel
 /-- Six-coordinate rational domain for upstream entry `box_Pin1`. -/
-noncomputable def box_Pin1 : CBox6 :=
+noncomputable def boxPin1 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 :
     Int), 24⟩⟩
 /-- Interval proof tree for the linear-programming inequality for upstream entry `tree_Pin1`. -/
-noncomputable def tree_Pin1 : LpTreeL2Plus := .bisect 1 ⟨(113 : Int), 49⟩ Pin1_s0_t0 Pin1_s0_t1
-theorem cert_Pin1 : checkLpTreeFlat56 Pin1_dags (none) [] box_Pin1 tree_Pin1 = true :=
-  checkLpTreeFlat56_bisect_eq Pin1_s0_x0 Pin1_s0_x1 (by decide +kernel) Pin1_s0_h0 Pin1_s0_h1
+noncomputable def treePin1 : LpTreeL2Plus := .bisect 1 ⟨(113 : Int), 49⟩ Pin1S0T0 Pin1S0T1
+theorem cert_Pin1 : checkLpTreeFlat56 Pin1Dags (none) [] boxPin1 treePin1 = true :=
+  checkLpTreeFlat56_bisect_eq Pin1S0X0 Pin1S0X1 (by decide +kernel) Pin1_s0_h0 Pin1_s0_h1
 
-end Kepler.Nli.Tier1Diet.L2Lp_8519
+end Kepler.Nli.Tier1Diet.L2Lp8519

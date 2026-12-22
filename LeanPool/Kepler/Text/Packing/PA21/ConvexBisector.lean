@@ -112,14 +112,14 @@ theorem mi_p21e_dihalg (a d d4 D : ℝ) (ha : 0 < a) (hd : 0 < d) (hd4 : 0 < d4)
 
 private theorem mi_p21e_tri (y4 y5 y6 : ℝ) (h4 : 2 ≤ y4) (h4' : y4 ≤ Real.sqrt 8)
     (h5 : 2 ≤ y5) (h5' : y5 ≤ Real.sqrt 8) (h6 : 2 ≤ y6) (h6' : y6 ≤ Real.sqrt 8)
-    (het : eta_y y4 y5 y6 < Real.sqrt 2) : y4 * y4 < y5 * y5 + y6 * y6 := by
+    (het : etaAtEdgeLengths y4 y5 y6 < Real.sqrt 2) : y4 * y4 < y5 * y5 + y6 * y6 := by
   obtain ⟨hlt4, -, -⟩ := mi_ETA_Y_LE_IMP_LT_ALL y4 y5 y6 h4 h4' h5 h5' h6 h6' het
   have h8 : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
   nlinarith
 
 private theorem mi_p21e_sol_bridge (y1 y2 y3 : ℝ) (hy1 : 2 ≤ y1) (hy1' : y1 ≤ Real.sqrt 8)
     (hy2 : 2 ≤ y2) (hy2' : y2 ≤ Real.sqrt 8) (hy3 : 2 ≤ y3) (hy3' : y3 ≤ Real.sqrt 8)
-    (het : eta_y y1 y2 y3 < Real.sqrt 2) :
+    (het : etaAtEdgeLengths y1 y2 y3 < Real.sqrt 2) :
     solY y1 y2 (Real.sqrt 2) (Real.sqrt 2) (Real.sqrt 2) y3
       = Real.sqrt (deltaX 2 2 2 (y1 * y1) (y2 * y2) (y3 * y3))
         * solEulerXDivSqrtdelta (y1 * y1) (y2 * y2) 2 2 2 (y3 * y3) := by
@@ -132,11 +132,11 @@ private theorem mi_p21e_sol_bridge (y1 y2 y3 : ℝ) (hy1 : 2 ≤ y1) (hy1' : y1 
   have hups_2 : ∀ {y : ℝ}, 2 ≤ y → y < Real.sqrt 8 → 0 < upsX (y * y) 2 2 := fun {y} hy hlt => by
     rw [show upsX (y * y) 2 2 = (y * y) * (8 - y * y) by simp only [upsX]; ring]
     exact mul_pos (by nlinarith) (by nlinarith)
-  have heta312 : eta_y y3 y1 y2 < Real.sqrt 2 := by
+  have heta312 : etaAtEdgeLengths y3 y1 y2 < Real.sqrt 2 := by
     rwa [(mi_eta_y_sym y1 y2 y3).2, (mi_eta_y_sym y1 y3 y2).1] at het
   have htri3 := mi_p21e_tri y3 y1 y2 hy3 hy3' hy1 hy1' hy2 hy2' heta312
-  have heuler_pos : 0 < ea1_eulerAX (y1 * y1) (y2 * y2) 2 2 2 (y3 * y3) := by
-    unfold ea1_eulerAX
+  have heuler_pos : 0 < ea1EulerAX (y1 * y1) (y2 * y2) 2 2 2 (y3 * y3) := by
+    unfold ea1EulerAX
     rw [Real.sqrt_mul_self (by linarith), Real.sqrt_mul_self (by linarith)]
     have h1 : 0 < y1 * y2 * Real.sqrt 2 := by positivity
     have h2 : 0 < y1 * (y2 * y2 + 2 - 2) / 2 := div_pos (mul_pos (by linarith) (by nlinarith))
@@ -153,7 +153,7 @@ private theorem mi_p21e_sol_bridge (y1 y2 y3 : ℝ) (hy1 : 2 ≤ y1) (hy1' : y1 
 
 private theorem mi_p21e_dih_bridge (y4 y5 y6 : ℝ) (hy4 : 2 ≤ y4) (hy4' : y4 ≤ Real.sqrt 8)
     (hy5 : 2 ≤ y5) (hy5' : y5 ≤ Real.sqrt 8) (hy6 : 2 ≤ y6) (hy6' : y6 ≤ Real.sqrt 8)
-    (het : eta_y y4 y5 y6 < Real.sqrt 2) :
+    (het : etaAtEdgeLengths y4 y5 y6 < Real.sqrt 2) :
     dihY y4 y5 (Real.sqrt 2) (Real.sqrt 2) (Real.sqrt 2) y6
       = Real.sqrt (deltaX 2 2 2 (y4 * y4) (y5 * y5) (y6 * y6))
         * dihXDivSqrtdeltaPosbranch (y4 * y4) 2 (y6 * y6) 2 (y5 * y5) 2 := by
@@ -206,7 +206,7 @@ theorem mi_gamma3fXDivSqrtdelta_unfold (m4 m5 m6 x1 x2 x3 x4 x5 x6 : ℝ) :
 theorem mi_gamma3f_gamma3f_x_div_sqrtdelta (a b c y4 y5 y6 : ℝ)
     (h4 : 2 ≤ y4) (h5 : 2 ≤ y5) (h6 : 2 ≤ y6) (h4' : y4 ≤ 2 * Real.sqrt 2)
     (h5' : y5 ≤ 2 * Real.sqrt 2) (h6' : y6 ≤ 2 * Real.sqrt 2)
-    (het : eta_y y4 y5 y6 < Real.sqrt 2) :
+    (het : etaAtEdgeLengths y4 y5 y6 < Real.sqrt 2) :
     gamma3f y4 y5 y6 (Real.sqrt 2) lmfun
       = gamma3fXDivSqrtdelta (h0cut y4) (h0cut y5) (h0cut y6) a b c
           (y4 * y4) (y5 * y5) (y6 * y6)
@@ -215,9 +215,9 @@ theorem mi_gamma3f_gamma3f_x_div_sqrtdelta (a b c y4 y5 y6 : ℝ)
   have h8a : y4 ≤ Real.sqrt 8 := mi_sqrt8_eq.symm ▸ h4'
   have h8b : y5 ≤ Real.sqrt 8 := mi_sqrt8_eq.symm ▸ h5'
   have h8c : y6 ≤ Real.sqrt 8 := mi_sqrt8_eq.symm ▸ h6'
-  have heta234 : eta_y y5 y6 y4 < Real.sqrt 2 := by
+  have heta234 : etaAtEdgeLengths y5 y6 y4 < Real.sqrt 2 := by
     rwa [(mi_eta_y_sym y4 y5 y6).1, (mi_eta_y_sym y5 y4 y6).2] at het
-  have heta342 : eta_y y6 y4 y5 < Real.sqrt 2 := by
+  have heta342 : etaAtEdgeLengths y6 y4 y5 < Real.sqrt 2 := by
     rwa [(mi_eta_y_sym y4 y5 y6).2, (mi_eta_y_sym y4 y6 y5).1] at het
   have hDc2 : deltaX 2 2 2 (y5 * y5) (y6 * y6) (y4 * y4) =
       deltaX 2 2 2 (y4 * y4) (y5 * y5) (y6 * y6) := by simp only [deltaX]; ring
@@ -359,112 +359,112 @@ theorem mi_lindihpi_gt_y {a y1 y2 y3 y4 y5 y6 : ℝ} (hy1 : 0 < y1) (ha : 0 < a)
 
 /-! ## `pack_nonlinear_non_ox3q1h` Bank Projections -/
 
-theorem proj_bank_IXPOTPA (h : pack_nonlinear_non_ox3q1h) : bank_IXPOTPA := h.2.2.2.2.2.2.2.2.1
-theorem proj_bank_TXQTPVC (h : pack_nonlinear_non_ox3q1h) : bank_TXQTPVC := h.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_TEWNSCJ (h : pack_nonlinear_non_ox3q1h) : bank_TEWNSCJ :=
+theorem proj_bank_IXPOTPA (h : packNonlinearNonOx3q1h) : bankIXPOTPA := h.2.2.2.2.2.2.2.2.1
+theorem proj_bank_TXQTPVC (h : packNonlinearNonOx3q1h) : bankTXQTPVC := h.2.2.2.2.2.2.2.2.2.1
+theorem proj_bank_TEWNSCJ (h : packNonlinearNonOx3q1h) : bankTEWNSCJ :=
   h.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_6096597438b (h : pack_nonlinear_non_ox3q1h) : bank_6096597438b := h.2.2.2.1
-theorem proj_bank_6096597438a (h : pack_nonlinear_non_ox3q1h) : bank_6096597438a := h.2.2.2.2.1
-theorem proj_bank_1965189142a (h : pack_nonlinear_non_ox3q1h) : bank_1965189142a := h.2.2.2.2.2.1
-theorem proj_bank_1965189142x34 (h : pack_nonlinear_non_ox3q1h) : bank_1965189142x34 :=
+theorem proj_bank_6096597438b (h : packNonlinearNonOx3q1h) : bank6096597438b := h.2.2.2.1
+theorem proj_bank_6096597438a (h : packNonlinearNonOx3q1h) : bank6096597438a := h.2.2.2.2.1
+theorem proj_bank_1965189142a (h : packNonlinearNonOx3q1h) : bank1965189142a := h.2.2.2.2.2.1
+theorem proj_bank_1965189142x34 (h : packNonlinearNonOx3q1h) : bank1965189142x34 :=
   h.2.2.2.2.2.2.1
-theorem proj_bank_JSPEVYT (h : pack_nonlinear_non_ox3q1h) : bank_JSPEVYT := h.2.2.2.2.2.2.2.1
-theorem proj_bank_PEMKWU (h : pack_nonlinear_non_ox3q1h) : bank_PEMKWU := h.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA5400790175b (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA5400790175b :=
+theorem proj_bank_JSPEVYT (h : packNonlinearNonOx3q1h) : bankJSPEVYT := h.2.2.2.2.2.2.2.1
+theorem proj_bank_PEMKWU (h : packNonlinearNonOx3q1h) : bankPEMKWU := h.2.2.2.2.2.2.2.2.2.2.1
+theorem proj_bank_QITNPEA5400790175b (h : packNonlinearNonOx3q1h) : bankQITNPEA5400790175b :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA5400790175a (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA5400790175a :=
+theorem proj_bank_QITNPEA5400790175a (h : packNonlinearNonOx3q1h) : bankQITNPEA5400790175a :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA3848804089 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA3848804089 :=
+theorem proj_bank_QITNPEA3848804089 (h : packNonlinearNonOx3q1h) : bankQITNPEA3848804089 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA6206775865 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA6206775865 :=
+theorem proj_bank_QITNPEA6206775865 (h : packNonlinearNonOx3q1h) : bankQITNPEA6206775865 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA5653753305 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA5653753305 :=
+theorem proj_bank_QITNPEA5653753305 (h : packNonlinearNonOx3q1h) : bankQITNPEA5653753305 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_BIXPCGW9455898160 (h : pack_nonlinear_non_ox3q1h) : bank_BIXPCGW9455898160 :=
+theorem proj_bank_BIXPCGW9455898160 (h : packNonlinearNonOx3q1h) : bankBIXPCGW9455898160 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_FWGKMBZ (h : pack_nonlinear_non_ox3q1h) : bank_FWGKMBZ :=
+theorem proj_bank_FWGKMBZ (h : packNonlinearNonOx3q1h) : bankFWGKMBZ :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_FHBVYXZb (h : pack_nonlinear_non_ox3q1h) : bank_FHBVYXZb :=
+theorem proj_bank_FHBVYXZb (h : packNonlinearNonOx3q1h) : bankFHBVYXZb :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_FHBVYXZa (h : pack_nonlinear_non_ox3q1h) : bank_FHBVYXZa :=
+theorem proj_bank_FHBVYXZa (h : packNonlinearNonOx3q1h) : bankFHBVYXZa :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_FHBVYXZv2a (h : pack_nonlinear_non_ox3q1h) : bank_FHBVYXZv2a :=
+theorem proj_bank_FHBVYXZv2a (h : packNonlinearNonOx3q1h) : bankFHBVYXZv2a :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA2134082733 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA2134082733 :=
+theorem proj_bank_QITNPEA2134082733 (h : packNonlinearNonOx3q1h) : bankQITNPEA2134082733 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA1_2_2 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA1_2_2 :=
+theorem proj_bank_QITNPEA1_2_2 (h : packNonlinearNonOx3q1h) : bank_QITNPEA1_2_2 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA1_2_1 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA1_2_1 :=
+theorem proj_bank_QITNPEA1_2_1 (h : packNonlinearNonOx3q1h) : bank_QITNPEA1_2_1 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA1_2_0 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA1_2_0 :=
+theorem proj_bank_QITNPEA1_2_0 (h : packNonlinearNonOx3q1h) : bankQITNPEA1At2At0 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA1_1_2 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA1_1_2 :=
+theorem proj_bank_QITNPEA1_1_2 (h : packNonlinearNonOx3q1h) : bank_QITNPEA1_1_2 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA1_1_1 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA1_1_1 :=
+theorem proj_bank_QITNPEA1_1_1 (h : packNonlinearNonOx3q1h) : bank_QITNPEA1_1_1 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA1_1_0 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA1_1_0 :=
+theorem proj_bank_QITNPEA1_1_0 (h : packNonlinearNonOx3q1h) : bankQITNPEA1At1At0 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_QITNPEA9939613598 (h : pack_nonlinear_non_ox3q1h) : bank_QITNPEA9939613598 :=
+theorem proj_bank_QITNPEA9939613598 (h : packNonlinearNonOx3q1h) : bankQITNPEA9939613598 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_BIXPCGW7274157868a (h : pack_nonlinear_non_ox3q1h) : bank_BIXPCGW7274157868a :=
+theorem proj_bank_BIXPCGW7274157868a (h : packNonlinearNonOx3q1h) : bankBIXPCGW7274157868a :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_BIXPCGW1738910218a2 (h : pack_nonlinear_non_ox3q1h) : bank_BIXPCGW1738910218a2 :=
+theorem proj_bank_BIXPCGW1738910218a2 (h : packNonlinearNonOx3q1h) : bankBIXPCGW1738910218a2 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_BIXPCGW7080972881a2 (h : pack_nonlinear_non_ox3q1h) : bank_BIXPCGW7080972881a2 :=
+theorem proj_bank_BIXPCGW7080972881a2 (h : packNonlinearNonOx3q1h) : bankBIXPCGW7080972881a2 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_BIXPCGW6652007036a2 (h : pack_nonlinear_non_ox3q1h) : bank_BIXPCGW6652007036a2 :=
+theorem proj_bank_BIXPCGW6652007036a2 (h : packNonlinearNonOx3q1h) : bankBIXPCGW6652007036a2 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_GLFVCVK4y4supercrit (h : pack_nonlinear_non_ox3q1h) : bank_GLFVCVK4y4supercrit :=
+theorem proj_bank_GLFVCVK4y4supercrit (h : packNonlinearNonOx3q1h) : bankGLFVCVK4y4supercrit :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_GLFVCVK4a8328676778 (h : pack_nonlinear_non_ox3q1h) : bank_GLFVCVK4a8328676778 :=
+theorem proj_bank_GLFVCVK4a8328676778 (h : packNonlinearNonOx3q1h) : bankGLFVCVK4a8328676778 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_GLFVCVK4 (h : pack_nonlinear_non_ox3q1h) : bank_GLFVCVK4 :=
+theorem proj_bank_GLFVCVK4 (h : packNonlinearNonOx3q1h) : bankGLFVCVK4 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_MKFKQWU (h : pack_nonlinear_non_ox3q1h) : bank_MKFKQWU :=
+theorem proj_bank_MKFKQWU (h : packNonlinearNonOx3q1h) : bankMKFKQWU :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_1_1_1_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_1_1_1_1 :=
+theorem proj_bank_ZTGIJCF4_1_1_1_1 (h : packNonlinearNonOx3q1h) : bank_ZTGIJCF4_1_1_1_1 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_1_1_1_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_1_1_1_0 :=
+theorem proj_bank_ZTGIJCF4_1_1_1_0 (h : packNonlinearNonOx3q1h) : bankZTGIJCF4At1At1At1At0 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_1_1_0_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_1_1_0_1 :=
+theorem proj_bank_ZTGIJCF4_1_1_0_1 (h : packNonlinearNonOx3q1h) : bank_ZTGIJCF4_1_1_0_1 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_1_1_0_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_1_1_0_0 :=
+theorem proj_bank_ZTGIJCF4_1_1_0_0 (h : packNonlinearNonOx3q1h) : bankZTGIJCF4At1At1At0At0 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_1_0_1_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_1_0_1_1 :=
+theorem proj_bank_ZTGIJCF4_1_0_1_1 (h : packNonlinearNonOx3q1h) : bank_ZTGIJCF4_1_0_1_1 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_1_0_1_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_1_0_1_0 :=
+theorem proj_bank_ZTGIJCF4_1_0_1_0 (h : packNonlinearNonOx3q1h) : bankZTGIJCF4At1At0At1At0 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_1_0_0_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_1_0_0_1 :=
+theorem proj_bank_ZTGIJCF4_1_0_0_1 (h : packNonlinearNonOx3q1h) : bank_ZTGIJCF4_1_0_0_1 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_1_0_0_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_1_0_0_0 :=
+theorem proj_bank_ZTGIJCF4_1_0_0_0 (h : packNonlinearNonOx3q1h) : bankZTGIJCF4At1At0At0At0 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_1_1_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_1_1 :=
+theorem proj_bank_ZTGIJCF4_0_1_1_1 (h : packNonlinearNonOx3q1h) : bank_ZTGIJCF4_0_1_1_1 :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_1_1_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_1_0 := by
+theorem proj_bank_ZTGIJCF4_0_1_1_0 (h : packNonlinearNonOx3q1h) : bankZTGIJCF4At0At1At1At0 := by
   have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_1_0_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_0_1 := by
+theorem proj_bank_ZTGIJCF4_0_1_0_1 (h : packNonlinearNonOx3q1h) : bank_ZTGIJCF4_0_1_0_1 := by
   have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_1_0_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_1_0_0 := by
+theorem proj_bank_ZTGIJCF4_0_1_0_0 (h : packNonlinearNonOx3q1h) : bankZTGIJCF4At0At1At0At0 := by
   have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_0_1_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_1_1 := by
+theorem proj_bank_ZTGIJCF4_0_0_1_1 (h : packNonlinearNonOx3q1h) : bank_ZTGIJCF4_0_0_1_1 := by
   have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_0_1_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_1_0 := by
+theorem proj_bank_ZTGIJCF4_0_0_1_0 (h : packNonlinearNonOx3q1h) : bankZTGIJCF4At0At0At1At0 := by
   have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_0_0_1 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_0_1 := by
+theorem proj_bank_ZTGIJCF4_0_0_0_1 (h : packNonlinearNonOx3q1h) : bank_ZTGIJCF4_0_0_0_1 := by
   have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_ZTGIJCF4_0_0_0_0 (h : pack_nonlinear_non_ox3q1h) : bank_ZTGIJCF4_0_0_0_0 := by
+theorem proj_bank_ZTGIJCF4_0_0_0_0 (h : packNonlinearNonOx3q1h) : bankZTGIJCF4At0At0At0At0 := by
   have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_GCKBQEA (h : pack_nonlinear_non_ox3q1h) : bank_GCKBQEA := by
+theorem proj_bank_GCKBQEA (h : packNonlinearNonOx3q1h) : bankGCKBQEA := by
   have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem proj_bank_RQWUDDU (h : pack_nonlinear_non_ox3q1h) : bank_RQWUDDU := by
+theorem proj_bank_RQWUDDU (h : packNonlinearNonOx3q1h) : bankRQWUDDU := by
   have htail := h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   exact htail.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
 
@@ -499,12 +499,12 @@ theorem mi_gamma3_x_gamma3f (a b c y4 y5 y6 : ℝ)
     mi_dihY_rot, mi_dihY_rot, mi_dihY_rot,
     mi_lmfun_h0cut y4, mi_lmfun_h0cut y5, mi_lmfun_h0cut y6, hc5, hc6, mul_one, mul_one]
 
-private theorem p21_cell3_core (h_wt0 : bank_QZECFICwt0) (h_corner : bank_QZECFICwt0corner)
-    (h_sqrt8 : bank_QZECFICwt0sqrt8) (h_wt1 : bank_QZECFICwt1) (h_wt2 : bank_QZECFICwt2A)
-    (h_ciht : bank_CIHTIUM)
+private theorem p21_cell3_core (h_wt0 : bankQZECFICwt0) (h_corner : bankQZECFICwt0corner)
+    (h_sqrt8 : bankQZECFICwt0sqrt8) (h_wt1 : bankQZECFICwt1) (h_wt2 : bankQZECFICwt2A)
+    (h_ciht : bankCIHTIUM)
     (y4 y5 y6 : ℝ) (h4 : 2 ≤ y4) (h5 : 2 ≤ y5) (h6 : 2 ≤ y6)
     (h4' : y4 ≤ 2 * Real.sqrt 2) (h5' : y5 ≤ 2 * Real.sqrt 2) (h6' : y6 ≤ 2 * Real.sqrt 2)
-    (het : eta_y y4 y5 y6 < Real.sqrt 2) (h65 : y6 ≤ y5) (h54 : y5 ≤ y4) :
+    (het : etaAtEdgeLengths y4 y5 y6 < Real.sqrt 2) (h65 : y6 ≤ y5) (h54 : y5 ≤ y4) :
     0 ≤ gamma3fXDivSqrtdelta (h0cut y4) (h0cut y5) (h0cut y6) 1 1 1
       (y4 * y4) (y5 * y5) (y6 * y6) := by
   have b4 : y4 ≤ Real.sqrt 8 := mi_sqrt8_eq.symm ▸ h4'
@@ -513,8 +513,8 @@ private theorem p21_cell3_core (h_wt0 : bank_QZECFICwt0) (h_corner : bank_QZECFI
   have hups := (mi_ETA_Y_BOUNDS y4 y5 y6 h4 b4 h5 b5 h6 b6 het).1
   have hq0 : 0 ≤ (y4 * y4) * (y5 * y5) * (y6 * y6) / upsX (y4 * y4) (y5 * y5) (y6 * y6) :=
     div_nonneg (by positivity) hups.le
-  have het2 : eta_y y4 y5 y6 ^ 2 < 2 := by
-    rw [show eta_y y4 y5 y6 ^ 2 = (y4 * y4) * (y5 * y5) * (y6 * y6) /
+  have het2 : etaAtEdgeLengths y4 y5 y6 ^ 2 < 2 := by
+    rw [show etaAtEdgeLengths y4 y5 y6 ^ 2 = (y4 * y4) * (y5 * y5) * (y6 * y6) /
       upsX (y4 * y4) (y5 * y5) (y6 * y6) from Real.sq_sqrt hq0]
     exact (mi_sqrt_lt_sqrt2 hq0).1 het
   have hdih := mi_dih_y_div_sqrtdelta_pos y4 y5 y6 h4 h5 h6 h4' h5' h6' het
@@ -553,11 +553,11 @@ private theorem p21_cell3_core (h_wt0 : bank_QZECFICwt0) (h_corner : bank_QZECFI
         · rw [← hproj _ 1 1 (Real.sqrt 2) (Real.sqrt 2) (Real.sqrt 2)]; linarith
         · linarith
 
-theorem cell3_from_ineq_thm : cell3_bank → cell3_from_ineq := by
+theorem cell3_from_ineq_thm : cell3Bank → cell3FromIneq := by
   rintro ⟨h_wt0, h_corner, h_sqrt8, h_wt1, h_wt2, h_ciht⟩ y4 y5 y6 h4 h5 h6 h4' h5' h6' het
   let P : ℝ → ℝ → ℝ → Prop := fun a b c =>
     2 ≤ a → 2 ≤ b → 2 ≤ c → a ≤ 2 * Real.sqrt 2 → b ≤ 2 * Real.sqrt 2 →
-      c ≤ 2 * Real.sqrt 2 → eta_y a b c < Real.sqrt 2 → 0 ≤ gamma3f a b c (Real.sqrt 2) lmfun
+      c ≤ 2 * Real.sqrt 2 → etaAtEdgeLengths a b c < Real.sqrt 2 → 0 ≤ gamma3f a b c (Real.sqrt 2) lmfun
   have h1 : ∀ a b c, P a b c ↔ P a c b := fun a b c => by
     constructor <;> intro h ha hb hc ha' hb' hc' heta
     · rw [← (mi_gamma3f_sym a b c).1]
@@ -565,7 +565,7 @@ theorem cell3_from_ineq_thm : cell3_bank → cell3_from_ineq := by
     · rw [← (mi_gamma3f_sym a c b).1]
       exact h ha hc hb ha' hc' hb' ((mi_eta_y_sym a b c).2.symm ▸ heta)
   have h2 : ∀ a b c, P a b c ↔ P b c a := fun a b c => by
-    have heta_cyc : eta_y a b c = eta_y b c a :=
+    have heta_cyc : etaAtEdgeLengths a b c = etaAtEdgeLengths b c a :=
       (mi_eta_y_sym a b c).1.trans (mi_eta_y_sym b a c).2
     constructor <;> intro h ha hb hc ha' hb' hc' heta
     · rw [← (mi_gamma3f_sym a b c).2]; exact h hc ha hb hc' ha' hb' (heta_cyc.symm ▸ heta)
@@ -577,7 +577,7 @@ theorem cell3_from_ineq_thm : cell3_bank → cell3_from_ineq := by
     y4 y5 y6 h4 h5 h6 h4' h5' h6' het
 
 /-- HOL `TSKAJXY_statement_special_case` (TSKAJXY2.hl:80-88). -/
-def TSKAJXY_statement_special_case : Prop :=
+def TSKAJXYStatementSpecialCase : Prop :=
   ∀ (V X : Set V3), saturated V → Packing V → X ∈ mcellSet V →
     ¬(∃ i ul, barV V 3 ul ∧ (i = 1 ∨ i = 2) ∧ X = mcell i V ul) →
     criticalEdgeX V X = ∅ → gammaX V X lmfun ≥ 0

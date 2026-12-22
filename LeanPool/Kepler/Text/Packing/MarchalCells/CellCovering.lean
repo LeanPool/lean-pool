@@ -118,7 +118,7 @@ theorem REAL_LE_DIV_SIMPLIFY_KY_LEMMA (a b c : ℝ) (ha : 0 < a) (hb : b ≤ c /
 /-- HOL `EVENTUALLY_RADIAL_CONVEX_HULL_4_sub1` (marchal2.hl:697). -/
 theorem EVENTUALLY_RADIAL_CONVEX_HULL_4_sub1 (a b c d : V3)
     (ha : a ∉ convexHull ℝ {b, c, d}) :
-    eventuallyRadial_p12 a (convexHull ℝ {a, b, c, d}) := by
+    eventuallyRadialP12 a (convexHull ℝ {a, b, c, d}) := by
   have hc : IsClosed (convexHull ℝ ({b, c, d} : Set V3)) :=
     ((((Set.finite_singleton d).insert c).insert b).isCompact_convexHull ℝ).isClosed
   obtain ⟨f, u, hseple, hfau⟩ := geometric_hahn_banach_closed_point
@@ -172,14 +172,14 @@ theorem U0_NOT_IN_CONVEX_HULL_FROM_ROGERS (V : Set V3) (ul : List V3)
 
 /-- HOL `RADIAL_VS_RADIAL_NORM` (marchal2.hl:1151). -/
 theorem RADIAL_VS_RADIAL_NORM (r : ℝ) (x : V3) (C : Set V3) :
-    radial_p12 r x C ↔ radialNorm_p12 r x C :=
+    radialP12 r x C ↔ radialNormP12 r x C :=
   ⟨fun ⟨hr0, h⟩ => ⟨hr0, fun ε hε => let ⟨u, h1, h2, h3⟩ := h ε hε; ⟨u, ⟨h1, h2⟩, h3⟩⟩,
    fun ⟨hr0, h⟩ => ⟨hr0, fun ε hε => let ⟨u, h1, h3⟩ := h ε hε; ⟨u, h1.1, h1.2, h3⟩⟩⟩
 
 /-- HOL `EVENTUALLY_RADIAL_INTER` (marchal2.hl:1161). -/
 theorem EVENTUALLY_RADIAL_INTER (x : V3) (C C' : Set V3)
-    (h : eventuallyRadial_p12 x C) (_h' : eventuallyRadial_p12 x C') :
-    eventuallyRadial_p12 x (C ∩ C') :=
+    (h : eventuallyRadialP12 x C) (_h' : eventuallyRadialP12 x C') :
+    eventuallyRadialP12 x (C ∩ C') :=
   let ⟨r, hr0, hr⟩ := h
   ⟨r, hr0, fun ε hε => let ⟨u, h1, h2, h3⟩ := hr ε hε; ⟨u, h1, h2, fun hm => h3 hm.1⟩⟩
 
@@ -731,26 +731,26 @@ theorem CLOSED_MCELL (V : Set V3) (ul : List V3)
 /-! ## `proj_point`, Projections, and Affine-Hull Lemmas -/
 
 /-- Orthogonal projection of a point onto the line spanned by the direction vector. -/
-def proj_point (e x : V3) : V3 := x - projHL e x
+def projPoint (e x : V3) : V3 := x - projHL e x
 
-theorem PRO_EXP (e x : V3) : proj_point e x = ((x ⬝ᵥ e) / (e ⬝ᵥ e)) • e := by
-  rw [proj_point, projHL, projection, sub_sub_cancel]
+theorem PRO_EXP (e x : V3) : projPoint e x = ((x ⬝ᵥ e) / (e ⬝ᵥ e)) • e := by
+  rw [projPoint, projHL, projection, sub_sub_cancel]
 
-theorem projection_proj_point (e x : V3) : projHL e x = x - proj_point e x := by
-  rw [proj_point, sub_sub_cancel]
+theorem projection_proj_point (e x : V3) : projHL e x = x - projPoint e x := by
+  rw [projPoint, sub_sub_cancel]
 
 private theorem p12_proj_point_add (e u v : V3) :
-    proj_point e (u + v) = proj_point e u + proj_point e v := by
+    projPoint e (u + v) = projPoint e u + projPoint e v := by
   rw [PRO_EXP, PRO_EXP, PRO_EXP, WithLp.ofLp_add, add_dotProduct, add_div, add_smul]
 
 private theorem p12_proj_point_smul (e : V3) (c : ℝ) (v : V3) :
-    proj_point e (c • v) = c • proj_point e v := by
+    projPoint e (c • v) = c • projPoint e v := by
   rw [PRO_EXP, PRO_EXP, WithLp.ofLp_smul, smul_dotProduct, smul_eq_mul, smul_smul, mul_div_assoc']
 
 theorem BETWEEN_PROJ_POINT (a b x e : V3) (hx : x ∈ segment ℝ a b) :
-    proj_point e x ∈ segment ℝ (proj_point e a) (proj_point e b) := by
+    projPoint e x ∈ segment ℝ (projPoint e a) (projPoint e b) := by
   rw [← p12_hull_pair] at hx ⊢
-  have h2 : proj_point e x ∈ convexHull ℝ ((proj_point e) '' ({a, b} : Set V3)) := by
+  have h2 : projPoint e x ∈ convexHull ℝ ((projPoint e) '' ({a, b} : Set V3)) := by
     rw [← IsLinearMap.image_convexHull ⟨p12_proj_point_add e, p12_proj_point_smul e⟩]
     exact Set.mem_image_of_mem _ hx
   simpa [Set.image_pair] using h2

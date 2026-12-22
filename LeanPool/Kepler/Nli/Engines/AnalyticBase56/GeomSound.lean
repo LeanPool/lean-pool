@@ -135,8 +135,8 @@ theorem siRhoSlope_mem : siMem siRhoSlope ((25 / 13 : ℝ) * const1) := by
   exact ⟨by rw [le_div_iff₀ (by positivity)]; norm_num [siRhoSlope, pSNat56]; nlinarith,
          by rw [div_le_iff₀ (by positivity)]; norm_num [siRhoSlope, pSNat56]; nlinarith⟩
 
-theorem contDiff_dXPartY (m : Nat) : ContDiff ℝ 2 (dXPartY m) := by
-  have h := contDiff_sq6
+theorem contDiffDXPartY (m : Nat) : ContDiff ℝ 2 (dXPartY m) := by
+  have h := contDiffSq6
   match m with
   | 0 => change ContDiff ℝ 2 (fun x => g4dDX1 _ _ _ _ _ _); unfold g4dDX1; fun_prop
   | 1 => change ContDiff ℝ 2 (fun x => g4dDX2 _ _ _ _ _ _); unfold g4dDX2; fun_prop
@@ -145,7 +145,7 @@ theorem contDiff_dXPartY (m : Nat) : ContDiff ℝ 2 (dXPartY m) := by
   | 4 => change ContDiff ℝ 2 (fun x => deltaX5 _ _ _ _ _ _); unfold deltaX5; fun_prop
   | _ + 5 => change ContDiff ℝ 2 (fun x => g4dDX6 _ _ _ _ _ _); unfold g4dDX6; fun_prop
 
-theorem contDiff_deltaXY : ContDiff ℝ 2 deltaXY := by
+theorem contDiffDeltaXY : ContDiff ℝ 2 deltaXY := by
   unfold deltaXY deltaX; fun_prop
 
 theorem dihYPerm_eq_atn (k : Fin 6) {x : Fin 6 → ℝ}
@@ -201,13 +201,13 @@ theorem evalDihMobiusFromDen_dihYPerm_encl {b : CBox6} (k : Fin 6)
       (hpos x hx))
     (by
       have h1 : Continuous fun x : Fin 6 → ℝ => Real.sqrt (deltaXY x) :=
-        Real.continuous_sqrt.comp contDiff_deltaXY.continuous
-      exact (h1.add h1).mul (contDiff_coord6 k).continuous)
+        Real.continuous_sqrt.comp contDiffDeltaXY.continuous
+      exact (h1.add h1).mul (contDiffCoord6 k).continuous)
     (fun x hx => by
       have ho : ∀ᶠ y in 𝓝 x, 0 < y k ∧ 0 < deltaXY y :=
-        ((contDiff_coord6 k).continuous.continuousAt.eventually (isOpen_Ioi.mem_nhds (hpos x
+        ((contDiffCoord6 k).continuous.continuousAt.eventually (isOpen_Ioi.mem_nhds (hpos x
           hx))).and
-        (contDiff_deltaXY.continuous.continuousAt.eventually (isOpen_Ioi.mem_nhds (hdel x hx)))
+        (contDiffDeltaXY.continuous.continuousAt.eventually (isOpen_Ioi.mem_nhds (hdel x hx)))
       filter_upwards [ho] with y ⟨hyk, hyd⟩
       exact ⟨mul_pos (add_pos (Real.sqrt_pos.mpr hyd) (Real.sqrt_pos.mpr hyd)) hyk,
              dihYPerm_eq_atn k hyk hyd⟩)

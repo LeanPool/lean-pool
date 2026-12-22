@@ -246,14 +246,14 @@ private theorem rad2X_gt2_wide {x1 x2 x3 x4 x5 x6 : ℝ}
 /-- W3-1: `nliRestZTGIJCF4_0_1_1_1` (rad2 branch; `y3` subcritical). -/
 theorem nliRestZTGIJCF4_0_1_1_1 : bank_ZTGIJCF4_0_1_1_1 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
-  have h3l' : (2 : ℝ) ≤ y3 := by simpa [bank_ZTGIJCF4lo] using h3l
-  have h3h' : y3 ≤ 2 * hminus := by simpa [bank_ZTGIJCF4hi] using h3h
-  have h4l' : 2 * hminus ≤ y4 := by simpa [bank_ZTGIJCF4lo] using h4l
-  have h4h' : y4 ≤ Real.sqrt 8 := by simpa [bank_ZTGIJCF4hi] using h4h
-  have h5l' : 2 * hminus ≤ y5 := by simpa [bank_ZTGIJCF4lo] using h5l
-  have h5h' : y5 ≤ Real.sqrt 8 := by simpa [bank_ZTGIJCF4hi] using h5h
-  have h6l' : 2 * hminus ≤ y6 := by simpa [bank_ZTGIJCF4lo] using h6l
-  have h6h' : y6 ≤ Real.sqrt 8 := by simpa [bank_ZTGIJCF4hi] using h6h
+  have h3l' : (2 : ℝ) ≤ y3 := by simpa [bankZTGIJCF4lo] using h3l
+  have h3h' : y3 ≤ 2 * hminus := by simpa [bankZTGIJCF4hi] using h3h
+  have h4l' : 2 * hminus ≤ y4 := by simpa [bankZTGIJCF4lo] using h4l
+  have h4h' : y4 ≤ Real.sqrt 8 := by simpa [bankZTGIJCF4hi] using h4h
+  have h5l' : 2 * hminus ≤ y5 := by simpa [bankZTGIJCF4lo] using h5l
+  have h5h' : y5 ≤ Real.sqrt 8 := by simpa [bankZTGIJCF4hi] using h5h
+  have h6l' : 2 * hminus ≤ y6 := by simpa [bankZTGIJCF4lo] using h6l
+  have h6h' : y6 ≤ Real.sqrt 8 := by simpa [bankZTGIJCF4hi] using h6h
   right
   have hx1l : (6.0650528 : ℝ) ≤ y1*y1 := sq_ge_hminus y1 h1l
   have hx1h : y1*y1 ≤ 7.02674064 := sq_le_hplus y1 (by linarith [mi_hminus_prop.1, h1l]) h1h

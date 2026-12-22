@@ -240,11 +240,11 @@ private def snWitnessY (g0 y1 y2 y3 y4 y5 : SN) : Fin 6 → Int
 private def cholPairRes (fb : FlatBox56) (root : FlatJet6)
     (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i j : Fin 6) : Int :=
   max 0 (max
-    (cholHMid_56 root i j - (List.finRange 6).foldl (fun a k =>
+    (cholHMid56 root i j - (List.finRange 6).foldl (fun a k =>
       if k.val ≤ min i.val j.val && fb.getA k then a + pFloorDiv (L i k * L j k * D k) pS56 else a) 0)
     ((List.finRange 6).foldl (fun a k =>
       if k.val ≤ min i.val j.val && fb.getA k then a + fCeilDiv (L i k * L j k * D k) pS56 else a) 0 -
-      cholHMid_56 root i j))
+      cholHMid56 root i j))
 
 private theorem sJetToFlatJet6_getE_symm (r : SJet56) (i j : Fin 6) :
     (sJetToFlatJet6 r).getE j i = (sJetToFlatJet6 r).getE i j := by
@@ -261,7 +261,7 @@ private theorem sJetToFlatJet6_getE_symm (r : SJet56) (i j : Fin 6) :
 private theorem cholPairRes_symm (fb : FlatBox56) (r : SJet56)
     (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i j : Fin 6) :
     cholPairRes fb (sJetToFlatJet6 r) L D j i = cholPairRes fb (sJetToFlatJet6 r) L D i j := by
-  unfold cholPairRes cholHMid_56
+  unfold cholPairRes cholHMid56
   rw [Nat.min_comm, sJetToFlatJet6_getE_symm]
   have hmul : ∀ k : Fin 6, L j k * L i k * D k = L i k * L j k * D k := fun k => by
     rw [Int.mul_comm (L j k) (L i k)]
@@ -271,7 +271,7 @@ private theorem cholRes_j0 (fb : FlatBox56) (root : FlatJet6)
     (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i : Fin 6)
     (_hi : fb.getA i = true) (h0 : fb.getA 0 = true)
     (ai0 li0 : SN) (d0 : Nat)
-    (hai : snToInt ai0 = cholHMid_56 root i 0)
+    (hai : snToInt ai0 = cholHMid56 root i 0)
     (hL0 : L i 0 = snToInt li0) (hL00 : L 0 0 = cholSL56) (hD0 : D 0 = (d0 : Int)) :
     (let (lo, hi) := snFloorCeil28 (snMulNat li0 d0); snBracketRes ai0 lo hi : Int) =
       cholPairRes fb root L D i 0 := by
@@ -287,7 +287,7 @@ private theorem cholRes_j1 (fb : FlatBox56) (root : FlatJet6)
     (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i : Fin 6) (hgt : 1 ≤ i.val)
     (_hi : fb.getA i = true) (h1 : fb.getA 1 = true)
     (ai1 li0 l10 li1 : SN) (d0 d1 : Nat)
-    (hai : snToInt ai1 = cholHMid_56 root i 1)
+    (hai : snToInt ai1 = cholHMid56 root i 1)
     (hLi0 : L i 0 = snToInt li0) (hL10 : L 1 0 = snToInt l10) (hD0 : D 0 = (d0 : Int))
     (hLi1 : L i 1 = snToInt li1) (hL11 : L 1 1 = cholSL56) (hD1 : D 1 = (d1 : Int)) :
     (let p0 : SN × SN := Bool.casesOn (fb.getA 0) (snZero, snZero) (snFloorCeil56 (snMulNat (snMul li0 l10) d0))
@@ -308,7 +308,7 @@ private theorem cholRes_j2 (fb : FlatBox56) (root : FlatJet6)
     (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i : Fin 6) (hgt : 2 ≤ i.val)
     (_hi : fb.getA i = true) (h2 : fb.getA 2 = true)
     (ai2 li0 l20 li1 l21 li2 : SN) (d0 d1 d2 : Nat)
-    (hai : snToInt ai2 = cholHMid_56 root i 2)
+    (hai : snToInt ai2 = cholHMid56 root i 2)
     (hLi0 : L i 0 = snToInt li0) (hL20 : L 2 0 = snToInt l20) (hD0 : D 0 = (d0 : Int))
     (hLi1 : L i 1 = snToInt li1) (hL21 : L 2 1 = snToInt l21) (hD1 : D 1 = (d1 : Int))
     (hLi2 : L i 2 = snToInt li2) (hL22 : L 2 2 = cholSL56) (hD2 : D 2 = (d2 : Int)) :
@@ -333,7 +333,7 @@ private theorem cholRes_j3 (fb : FlatBox56) (root : FlatJet6)
     (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i : Fin 6) (hgt : 3 ≤ i.val)
     (_hi : fb.getA i = true) (h3 : fb.getA 3 = true)
     (ai3 li0 l30 li1 l31 li2 l32 li3 : SN) (d0 d1 d2 d3 : Nat)
-    (hai : snToInt ai3 = cholHMid_56 root i 3)
+    (hai : snToInt ai3 = cholHMid56 root i 3)
     (hLi0 : L i 0 = snToInt li0) (hL30 : L 3 0 = snToInt l30) (hD0 : D 0 = (d0 : Int))
     (hLi1 : L i 1 = snToInt li1) (hL31 : L 3 1 = snToInt l31) (hD1 : D 1 = (d1 : Int))
     (hLi2 : L i 2 = snToInt li2) (hL32 : L 3 2 = snToInt l32) (hD2 : D 2 = (d2 : Int))
@@ -361,7 +361,7 @@ private theorem cholRes_j4 (fb : FlatBox56) (root : FlatJet6)
     (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int)
     (_h5 : fb.getA 5 = true) (h4 : fb.getA 4 = true)
     (a54 l50 l40 l51 l41 l52 l42 l53 l43 l54 : SN) (d0 d1 d2 d3 d4 : Nat)
-    (hai : snToInt a54 = cholHMid_56 root 5 4)
+    (hai : snToInt a54 = cholHMid56 root 5 4)
     (hL50 : L 5 0 = snToInt l50) (hL40 : L 4 0 = snToInt l40) (hD0 : D 0 = (d0 : Int))
     (hL51 : L 5 1 = snToInt l51) (hL41 : L 4 1 = snToInt l41) (hD1 : D 1 = (d1 : Int))
     (hL52 : L 5 2 = snToInt l52) (hL42 : L 4 2 = snToInt l42) (hD2 : D 2 = (d2 : Int))
@@ -394,12 +394,12 @@ private theorem sCholLinearCosts_eq (sb : SBox56) (fb : FlatBox56) (hm : SBoxMat
     (g0 g1 g2 g3 g4 g5 y1 y2 y3 y4 y5 : SN)
     (rg0 rg1 rg2 rg3 rg4 rg5 : Nat)
     (p10L p10H p20L p20H p21L p21H p30L p30H p31L p31H p32L p32H p40L p40H p41L p41H p42L p42H p43L p43H p50L p50H p51L p51H p52L p52H p53L p53H p54L p54H : SN)
-    (hg0 : sb.a.a0 = true → snToInt g0 = cholG0_56 (sJetToFlatJet6 root) 0 ∧ (rg0 : Int) = cholRg_56 (sJetToFlatJet6 root) 0)
-    (hg1 : sb.a.a1 = true → snToInt g1 = cholG0_56 (sJetToFlatJet6 root) 1 ∧ (rg1 : Int) = cholRg_56 (sJetToFlatJet6 root) 1)
-    (hg2 : sb.a.a2 = true → snToInt g2 = cholG0_56 (sJetToFlatJet6 root) 2 ∧ (rg2 : Int) = cholRg_56 (sJetToFlatJet6 root) 2)
-    (hg3 : sb.a.a3 = true → snToInt g3 = cholG0_56 (sJetToFlatJet6 root) 3 ∧ (rg3 : Int) = cholRg_56 (sJetToFlatJet6 root) 3)
-    (hg4 : sb.a.a4 = true → snToInt g4 = cholG0_56 (sJetToFlatJet6 root) 4 ∧ (rg4 : Int) = cholRg_56 (sJetToFlatJet6 root) 4)
-    (hg5 : sb.a.a5 = true → snToInt g5 = cholG0_56 (sJetToFlatJet6 root) 5 ∧ (rg5 : Int) = cholRg_56 (sJetToFlatJet6 root) 5)
+    (hg0 : sb.a.a0 = true → snToInt g0 = cholG0At56 (sJetToFlatJet6 root) 0 ∧ (rg0 : Int) = cholRg56 (sJetToFlatJet6 root) 0)
+    (hg1 : sb.a.a1 = true → snToInt g1 = cholG0At56 (sJetToFlatJet6 root) 1 ∧ (rg1 : Int) = cholRg56 (sJetToFlatJet6 root) 1)
+    (hg2 : sb.a.a2 = true → snToInt g2 = cholG0At56 (sJetToFlatJet6 root) 2 ∧ (rg2 : Int) = cholRg56 (sJetToFlatJet6 root) 2)
+    (hg3 : sb.a.a3 = true → snToInt g3 = cholG0At56 (sJetToFlatJet6 root) 3 ∧ (rg3 : Int) = cholRg56 (sJetToFlatJet6 root) 3)
+    (hg4 : sb.a.a4 = true → snToInt g4 = cholG0At56 (sJetToFlatJet6 root) 4 ∧ (rg4 : Int) = cholRg56 (sJetToFlatJet6 root) 4)
+    (hg5 : sb.a.a5 = true → snToInt g5 = cholG0At56 (sJetToFlatJet6 root) 5 ∧ (rg5 : Int) = cholRg56 (sJetToFlatJet6 root) 5)
     (hp10 : sb.a.a1 = true → (snToInt p10L = if sb.a.a0 then pFloorDiv (snToInt l10 * snToInt g0) cholSL56 else 0) ∧
                              (snToInt p10H = if sb.a.a0 then fCeilDiv (snToInt l10 * snToInt g0) cholSL56 else 0))
     (hp20 : sb.a.a2 = true → (snToInt p20L = if sb.a.a0 then pFloorDiv (snToInt l20 * snToInt g0) cholSL56 else 0) ∧
@@ -473,8 +473,8 @@ private theorem sCholLinearCosts_eq (sb : SBox56) (fb : FlatBox56) (hm : SBoxMat
       simp only [↓reduceIte, L, y, snWitnessL_diag, snWitnessY]
       rw [pFloorDiv_cholSL56_mul, fCeilDiv_cholSL56_mul, (hg0 ha0).1, ← (hg0 ha0).2]
       rw [snNatCeilShift56_eq, hmulN, Int.natCast_mul]
-      have hzero : max (0 : Int) (max (cholG0_56 (sJetToFlatJet6 root) 0 - cholG0_56 (sJetToFlatJet6 root) 0)
-          (cholG0_56 (sJetToFlatJet6 root) 0 - cholG0_56 (sJetToFlatJet6 root) 0)) = 0 := by omega
+      have hzero : max (0 : Int) (max (cholG0At56 (sJetToFlatJet6 root) 0 - cholG0At56 (sJetToFlatJet6 root) 0)
+          (cholG0At56 (sJetToFlatJet6 root) 0 - cholG0At56 (sJetToFlatJet6 root) 0)) = 0 := by omega
       rw [hzero, Int.zero_add]
   have hlin1 : (Nat.cast lin1 : Int) = cholCostLinCoord56 fb (sJetToFlatJet6 root) L y 1 := by
     unfold cholCostLinCoord56; rw [hfbA1, hfbW1]
@@ -628,9 +628,9 @@ private theorem sCholShiftCosts0To2_eq (sb : SBox56) (fb : FlatBox56) (hm : SBox
     (d0 d1 d2 d3 d4 d5 : Nat)
     (a00 a11 a22 : SN)
     (r10 r20 r21 r30 r31 r32 r40 r41 r42 r50 r51 r52 : Nat)
-    (ha00 : sb.a.a0 = true → snToInt a00 = cholA_56 fb (sJetToFlatJet6 root) lam1024 0 0)
-    (ha11 : sb.a.a1 = true → snToInt a11 = cholA_56 fb (sJetToFlatJet6 root) lam1024 1 1)
-    (ha22 : sb.a.a2 = true → snToInt a22 = cholA_56 fb (sJetToFlatJet6 root) lam1024 2 2)
+    (ha00 : sb.a.a0 = true → snToInt a00 = cholA56 fb (sJetToFlatJet6 root) lam1024 0 0)
+    (ha11 : sb.a.a1 = true → snToInt a11 = cholA56 fb (sJetToFlatJet6 root) lam1024 1 1)
+    (ha22 : sb.a.a2 = true → snToInt a22 = cholA56 fb (sJetToFlatJet6 root) lam1024 2 2)
     (hr10_zero : sb.a.a1 = false ∨ sb.a.a0 = false → r10 = 0)
     (hr20_zero : sb.a.a2 = false ∨ sb.a.a0 = false → r20 = 0)
     (hr21_zero : sb.a.a2 = false ∨ sb.a.a1 = false → r21 = 0)
@@ -781,9 +781,9 @@ private theorem sCholShiftCosts3To5_eq (sb : SBox56) (fb : FlatBox56) (hm : SBox
     (d0 d1 d2 d3 d4 d5 : Nat)
     (a33 a44 a55 : SN)
     (r30 r31 r32 r40 r41 r42 r43 r50 r51 r52 r53 r54 : Nat)
-    (ha33 : sb.a.a3 = true → snToInt a33 = cholA_56 fb (sJetToFlatJet6 root) lam1024 3 3)
-    (ha44 : sb.a.a4 = true → snToInt a44 = cholA_56 fb (sJetToFlatJet6 root) lam1024 4 4)
-    (ha55 : sb.a.a5 = true → snToInt a55 = cholA_56 fb (sJetToFlatJet6 root) lam1024 5 5)
+    (ha33 : sb.a.a3 = true → snToInt a33 = cholA56 fb (sJetToFlatJet6 root) lam1024 3 3)
+    (ha44 : sb.a.a4 = true → snToInt a44 = cholA56 fb (sJetToFlatJet6 root) lam1024 4 4)
+    (ha55 : sb.a.a5 = true → snToInt a55 = cholA56 fb (sJetToFlatJet6 root) lam1024 5 5)
     (hr30_zero : sb.a.a3 = false ∨ sb.a.a0 = false → r30 = 0)
     (hr31_zero : sb.a.a3 = false ∨ sb.a.a1 = false → r31 = 0)
     (hr32_zero : sb.a.a3 = false ∨ sb.a.a2 = false → r32 = 0)
@@ -969,33 +969,33 @@ private theorem sCholCheckCosts_imp
      p40L p40H p41L p41H p42L p42H p43L p43H
      p50L p50H p51L p51H p52L p52H p53L p53H p54L p54H : SN)
     (hd0 : 0 < d0) (hd1 : 0 < d1) (hd2 : 0 < d2) (hd3 : 0 < d3) (hd4 : 0 < d4) (hd5 : 0 < d5)
-    (hg0 : sb.a.a0 = true → snToInt g0 = cholG0_56 (sJetToFlatJet6 root) 0 ∧ (rg0 : Int) = cholRg_56 (sJetToFlatJet6 root) 0)
-    (hg1 : sb.a.a1 = true → snToInt g1 = cholG0_56 (sJetToFlatJet6 root) 1 ∧ (rg1 : Int) = cholRg_56 (sJetToFlatJet6 root) 1)
-    (hg2 : sb.a.a2 = true → snToInt g2 = cholG0_56 (sJetToFlatJet6 root) 2 ∧ (rg2 : Int) = cholRg_56 (sJetToFlatJet6 root) 2)
-    (hg3 : sb.a.a3 = true → snToInt g3 = cholG0_56 (sJetToFlatJet6 root) 3 ∧ (rg3 : Int) = cholRg_56 (sJetToFlatJet6 root) 3)
-    (hg4 : sb.a.a4 = true → snToInt g4 = cholG0_56 (sJetToFlatJet6 root) 4 ∧ (rg4 : Int) = cholRg_56 (sJetToFlatJet6 root) 4)
-    (hg5 : sb.a.a5 = true → snToInt g5 = cholG0_56 (sJetToFlatJet6 root) 5 ∧ (rg5 : Int) = cholRg_56 (sJetToFlatJet6 root) 5)
-    (ha00 : sb.a.a0 = true → snToInt a00 = cholA_56 fb (sJetToFlatJet6 root) lam1024 0 0)
-    (ha11 : sb.a.a1 = true → snToInt a11 = cholA_56 fb (sJetToFlatJet6 root) lam1024 1 1)
-    (ha22 : sb.a.a2 = true → snToInt a22 = cholA_56 fb (sJetToFlatJet6 root) lam1024 2 2)
-    (ha33 : sb.a.a3 = true → snToInt a33 = cholA_56 fb (sJetToFlatJet6 root) lam1024 3 3)
-    (ha44 : sb.a.a4 = true → snToInt a44 = cholA_56 fb (sJetToFlatJet6 root) lam1024 4 4)
-    (ha55 : sb.a.a5 = true → snToInt a55 = cholA_56 fb (sJetToFlatJet6 root) lam1024 5 5)
-    (ha10 : sb.a.a1 = true → sb.a.a0 = true → snToInt a10 = cholHMid_56 (sJetToFlatJet6 root) 1 0)
-    (ha20 : sb.a.a2 = true → sb.a.a0 = true → snToInt a20 = cholHMid_56 (sJetToFlatJet6 root) 2 0)
-    (ha21 : sb.a.a2 = true → sb.a.a1 = true → snToInt a21 = cholHMid_56 (sJetToFlatJet6 root) 2 1)
-    (ha30 : sb.a.a3 = true → sb.a.a0 = true → snToInt a30 = cholHMid_56 (sJetToFlatJet6 root) 3 0)
-    (ha31 : sb.a.a3 = true → sb.a.a1 = true → snToInt a31 = cholHMid_56 (sJetToFlatJet6 root) 3 1)
-    (ha32 : sb.a.a3 = true → sb.a.a2 = true → snToInt a32 = cholHMid_56 (sJetToFlatJet6 root) 3 2)
-    (ha40 : sb.a.a4 = true → sb.a.a0 = true → snToInt a40 = cholHMid_56 (sJetToFlatJet6 root) 4 0)
-    (ha41 : sb.a.a4 = true → sb.a.a1 = true → snToInt a41 = cholHMid_56 (sJetToFlatJet6 root) 4 1)
-    (ha42 : sb.a.a4 = true → sb.a.a2 = true → snToInt a42 = cholHMid_56 (sJetToFlatJet6 root) 4 2)
-    (ha43 : sb.a.a4 = true → sb.a.a3 = true → snToInt a43 = cholHMid_56 (sJetToFlatJet6 root) 4 3)
-    (ha50 : sb.a.a5 = true → sb.a.a0 = true → snToInt a50 = cholHMid_56 (sJetToFlatJet6 root) 5 0)
-    (ha51 : sb.a.a5 = true → sb.a.a1 = true → snToInt a51 = cholHMid_56 (sJetToFlatJet6 root) 5 1)
-    (ha52 : sb.a.a5 = true → sb.a.a2 = true → snToInt a52 = cholHMid_56 (sJetToFlatJet6 root) 5 2)
-    (ha53 : sb.a.a5 = true → sb.a.a3 = true → snToInt a53 = cholHMid_56 (sJetToFlatJet6 root) 5 3)
-    (ha54 : sb.a.a5 = true → sb.a.a4 = true → snToInt a54 = cholHMid_56 (sJetToFlatJet6 root) 5 4)
+    (hg0 : sb.a.a0 = true → snToInt g0 = cholG0At56 (sJetToFlatJet6 root) 0 ∧ (rg0 : Int) = cholRg56 (sJetToFlatJet6 root) 0)
+    (hg1 : sb.a.a1 = true → snToInt g1 = cholG0At56 (sJetToFlatJet6 root) 1 ∧ (rg1 : Int) = cholRg56 (sJetToFlatJet6 root) 1)
+    (hg2 : sb.a.a2 = true → snToInt g2 = cholG0At56 (sJetToFlatJet6 root) 2 ∧ (rg2 : Int) = cholRg56 (sJetToFlatJet6 root) 2)
+    (hg3 : sb.a.a3 = true → snToInt g3 = cholG0At56 (sJetToFlatJet6 root) 3 ∧ (rg3 : Int) = cholRg56 (sJetToFlatJet6 root) 3)
+    (hg4 : sb.a.a4 = true → snToInt g4 = cholG0At56 (sJetToFlatJet6 root) 4 ∧ (rg4 : Int) = cholRg56 (sJetToFlatJet6 root) 4)
+    (hg5 : sb.a.a5 = true → snToInt g5 = cholG0At56 (sJetToFlatJet6 root) 5 ∧ (rg5 : Int) = cholRg56 (sJetToFlatJet6 root) 5)
+    (ha00 : sb.a.a0 = true → snToInt a00 = cholA56 fb (sJetToFlatJet6 root) lam1024 0 0)
+    (ha11 : sb.a.a1 = true → snToInt a11 = cholA56 fb (sJetToFlatJet6 root) lam1024 1 1)
+    (ha22 : sb.a.a2 = true → snToInt a22 = cholA56 fb (sJetToFlatJet6 root) lam1024 2 2)
+    (ha33 : sb.a.a3 = true → snToInt a33 = cholA56 fb (sJetToFlatJet6 root) lam1024 3 3)
+    (ha44 : sb.a.a4 = true → snToInt a44 = cholA56 fb (sJetToFlatJet6 root) lam1024 4 4)
+    (ha55 : sb.a.a5 = true → snToInt a55 = cholA56 fb (sJetToFlatJet6 root) lam1024 5 5)
+    (ha10 : sb.a.a1 = true → sb.a.a0 = true → snToInt a10 = cholHMid56 (sJetToFlatJet6 root) 1 0)
+    (ha20 : sb.a.a2 = true → sb.a.a0 = true → snToInt a20 = cholHMid56 (sJetToFlatJet6 root) 2 0)
+    (ha21 : sb.a.a2 = true → sb.a.a1 = true → snToInt a21 = cholHMid56 (sJetToFlatJet6 root) 2 1)
+    (ha30 : sb.a.a3 = true → sb.a.a0 = true → snToInt a30 = cholHMid56 (sJetToFlatJet6 root) 3 0)
+    (ha31 : sb.a.a3 = true → sb.a.a1 = true → snToInt a31 = cholHMid56 (sJetToFlatJet6 root) 3 1)
+    (ha32 : sb.a.a3 = true → sb.a.a2 = true → snToInt a32 = cholHMid56 (sJetToFlatJet6 root) 3 2)
+    (ha40 : sb.a.a4 = true → sb.a.a0 = true → snToInt a40 = cholHMid56 (sJetToFlatJet6 root) 4 0)
+    (ha41 : sb.a.a4 = true → sb.a.a1 = true → snToInt a41 = cholHMid56 (sJetToFlatJet6 root) 4 1)
+    (ha42 : sb.a.a4 = true → sb.a.a2 = true → snToInt a42 = cholHMid56 (sJetToFlatJet6 root) 4 2)
+    (ha43 : sb.a.a4 = true → sb.a.a3 = true → snToInt a43 = cholHMid56 (sJetToFlatJet6 root) 4 3)
+    (ha50 : sb.a.a5 = true → sb.a.a0 = true → snToInt a50 = cholHMid56 (sJetToFlatJet6 root) 5 0)
+    (ha51 : sb.a.a5 = true → sb.a.a1 = true → snToInt a51 = cholHMid56 (sJetToFlatJet6 root) 5 1)
+    (ha52 : sb.a.a5 = true → sb.a.a2 = true → snToInt a52 = cholHMid56 (sJetToFlatJet6 root) 5 2)
+    (ha53 : sb.a.a5 = true → sb.a.a3 = true → snToInt a53 = cholHMid56 (sJetToFlatJet6 root) 5 3)
+    (ha54 : sb.a.a5 = true → sb.a.a4 = true → snToInt a54 = cholHMid56 (sJetToFlatJet6 root) 5 4)
     (hp10 : sb.a.a1 = true → (snToInt p10L = if sb.a.a0 then pFloorDiv (snToInt l10 * snToInt g0) cholSL56 else 0) ∧
                              (snToInt p10H = if sb.a.a0 then fCeilDiv (snToInt l10 * snToInt g0) cholSL56 else 0))
     (hp20 : sb.a.a2 = true → (snToInt p20L = if sb.a.a0 then pFloorDiv (snToInt l20 * snToInt g0) cholSL56 else 0) ∧
@@ -1262,10 +1262,10 @@ private theorem p_pair_eq (actj : Bool) (l y : SN) :
 private theorem chol_midRadius_from_projection {root : SJet56} {i j : Fin 6} {I : SI}
     (hproj : (sJetToFlatJet6 root).getE i j = siToFQI I)
     (hbound : ((sJetToFlatJet6 root).getE i j).lo ≤ ((sJetToFlatJet6 root).getE i j).hi) :
-    snToInt (siMidRad I).1 = cholHMid_56 (sJetToFlatJet6 root) i j ∧
-      ((siMidRad I).2 : Int) = cholHRad_56 (sJetToFlatJet6 root) i j := by
+    snToInt (siMidRad I).1 = cholHMid56 (sJetToFlatJet6 root) i j ∧
+      ((siMidRad I).2 : Int) = cholHRad56 (sJetToFlatJet6 root) i j := by
   have hvalid := siValid_of_fqi_le (by rwa [← hproj])
-  unfold cholHMid_56 cholHRad_56
+  unfold cholHMid56 cholHRad56
   rw [hproj]
   exact siMidRad_eq I hvalid
 
@@ -1364,8 +1364,8 @@ private theorem sCheckDualChol56_imp_aux (sb : SBox56) (fb : FlatBox56)
       chol_midRadius_from_projection (sJetE_53 root) (hE 5 3 (by rw [hfbA5, h5]) (by rw [hfbA3, h3]))
     have hmr54 (h5 : sb.a.a5 = true) (h4 : sb.a.a4 = true) :=
       chol_midRadius_from_projection (sJetE_54 root) (hE 5 4 (by rw [hfbA5, h5]) (by rw [hfbA4, h4]))
-    have hrad_symm : ∀ i j : Fin 6, cholHRad_56 (sJetToFlatJet6 root) j i = cholHRad_56 (sJetToFlatJet6 root) i j :=
-      fun i j => by unfold cholHRad_56; rw [sJetToFlatJet6_getE_symm]
+    have hrad_symm : ∀ i j : Fin 6, cholHRad56 (sJetToFlatJet6 root) j i = cholHRad56 (sJetToFlatJet6 root) i j :=
+      fun i j => by unfold cholHRad56; rw [sJetToFlatJet6_getE_symm]
     -- Apply `sCholCheckCosts_imp` to instantiate the witness `(L, D, y)`
     refine ⟨_, _, _, sCholCheckCosts_imp sb fb hm root vLo hvlo lam1024
       _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
@@ -1374,13 +1374,13 @@ private theorem sCheckDualChol56_imp_aux (sb : SBox56) (fb : FlatBox56)
       hd0 hd1 hd2 hd3 hd4 hd5 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
       ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
       ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ hok⟩
-    · intro h0; simp only [h0]; have hv := siValid_of_fqi_le (by rw [hgF0]; exact hG 0 (by rw [hfbA0, h0])); unfold cholG0_56 cholRg_56; rw [← hgF0]; exact siMidRad_eq (sJetG root).p0 hv
-    · intro h1; simp only [h1]; have hv := siValid_of_fqi_le (by rw [hgF1]; exact hG 1 (by rw [hfbA1, h1])); unfold cholG0_56 cholRg_56; rw [← hgF1]; exact siMidRad_eq (sJetG root).p1 hv
-    · intro h2; simp only [h2]; have hv := siValid_of_fqi_le (by rw [hgF2]; exact hG 2 (by rw [hfbA2, h2])); unfold cholG0_56 cholRg_56; rw [← hgF2]; exact siMidRad_eq (sJetG root).p2 hv
-    · intro h3; simp only [h3]; have hv := siValid_of_fqi_le (by rw [hgF3]; exact hG 3 (by rw [hfbA3, h3])); unfold cholG0_56 cholRg_56; rw [← hgF3]; exact siMidRad_eq (sJetG root).p3 hv
-    · intro h4; simp only [h4]; have hv := siValid_of_fqi_le (by rw [hgF4]; exact hG 4 (by rw [hfbA4, h4])); unfold cholG0_56 cholRg_56; rw [← hgF4]; exact siMidRad_eq (sJetG root).p4 hv
-    · intro h5; simp only [h5]; have hv := siValid_of_fqi_le (by rw [hgF5]; exact hG 5 (by rw [hfbA5, h5])); unfold cholG0_56 cholRg_56; rw [← hgF5]; exact siMidRad_eq (sJetG root).p5 hv
-    · intro h0; unfold cholA_56 cholOffRad_56; simp only [h0, hfbA0, hfbW0, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
+    · intro h0; simp only [h0]; have hv := siValid_of_fqi_le (by rw [hgF0]; exact hG 0 (by rw [hfbA0, h0])); unfold cholG0At56 cholRg56; rw [← hgF0]; exact siMidRad_eq (sJetG root).p0 hv
+    · intro h1; simp only [h1]; have hv := siValid_of_fqi_le (by rw [hgF1]; exact hG 1 (by rw [hfbA1, h1])); unfold cholG0At56 cholRg56; rw [← hgF1]; exact siMidRad_eq (sJetG root).p1 hv
+    · intro h2; simp only [h2]; have hv := siValid_of_fqi_le (by rw [hgF2]; exact hG 2 (by rw [hfbA2, h2])); unfold cholG0At56 cholRg56; rw [← hgF2]; exact siMidRad_eq (sJetG root).p2 hv
+    · intro h3; simp only [h3]; have hv := siValid_of_fqi_le (by rw [hgF3]; exact hG 3 (by rw [hfbA3, h3])); unfold cholG0At56 cholRg56; rw [← hgF3]; exact siMidRad_eq (sJetG root).p3 hv
+    · intro h4; simp only [h4]; have hv := siValid_of_fqi_le (by rw [hgF4]; exact hG 4 (by rw [hfbA4, h4])); unfold cholG0At56 cholRg56; rw [← hgF4]; exact siMidRad_eq (sJetG root).p4 hv
+    · intro h5; simp only [h5]; have hv := siValid_of_fqi_le (by rw [hgF5]; exact hG 5 (by rw [hfbA5, h5])); unfold cholG0At56 cholRg56; rw [← hgF5]; exact siMidRad_eq (sJetG root).p5 hv
+    · intro h0; unfold cholA56 cholOffRad56; simp only [h0, hfbA0, hfbW0, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
       rw [foldl_fin6_off0, sJetE_00]; simp only [haddN, Int.natCast_add, hfbA1, hfbA2, hfbA3, hfbA4, hfbA5, hfbW1, hfbW2, hfbW3, hfbW4, hfbW5]
       have hw0 := hm.hw0 h0
       rw [cholOff_term_eq sb.a.a1 _ _ sb.w.w1 sb.w.w0 hw0 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr10 h h0).2.trans (hrad_symm 1 0)),
@@ -1389,7 +1389,7 @@ private theorem sCheckDualChol56_imp_aux (sb : SBox56) (fb : FlatBox56)
           cholOff_term_eq sb.a.a4 _ _ sb.w.w4 sb.w.w0 hw0 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr40 h h0).2.trans (hrad_symm 4 0)),
           cholOff_term_eq sb.a.a5 _ _ sb.w.w5 sb.w.w0 hw0 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr50 h h0).2.trans (hrad_symm 5 0))]
       rw [hmulN, Int.natCast_mul]; rfl
-    · intro h1; unfold cholA_56 cholOffRad_56; simp only [h1, hfbA1, hfbW1, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
+    · intro h1; unfold cholA56 cholOffRad56; simp only [h1, hfbA1, hfbW1, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
       rw [foldl_fin6_off1, sJetE_11]; simp only [haddN, Int.natCast_add, hfbA0, hfbA2, hfbA3, hfbA4, hfbA5, hfbW0, hfbW2, hfbW3, hfbW4, hfbW5]
       have hw1 := hm.hw1 h1
       rw [cholOff_term_eq sb.a.a0 _ _ sb.w.w0 sb.w.w1 hw1 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr10 h1 h).2),
@@ -1398,7 +1398,7 @@ private theorem sCheckDualChol56_imp_aux (sb : SBox56) (fb : FlatBox56)
           cholOff_term_eq sb.a.a4 _ _ sb.w.w4 sb.w.w1 hw1 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr41 h h1).2.trans (hrad_symm 4 1)),
           cholOff_term_eq sb.a.a5 _ _ sb.w.w5 sb.w.w1 hw1 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr51 h h1).2.trans (hrad_symm 5 1))]
       rw [hmulN, Int.natCast_mul]; rfl
-    · intro h2; unfold cholA_56 cholOffRad_56; simp only [h2, hfbA2, hfbW2, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
+    · intro h2; unfold cholA56 cholOffRad56; simp only [h2, hfbA2, hfbW2, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
       rw [foldl_fin6_off2, sJetE_22]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA3, hfbA4, hfbA5, hfbW0, hfbW1, hfbW3, hfbW4, hfbW5]
       have hw2 := hm.hw2 h2
       rw [cholOff_term_eq sb.a.a0 _ _ sb.w.w0 sb.w.w2 hw2 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr20 h2 h).2),
@@ -1407,7 +1407,7 @@ private theorem sCheckDualChol56_imp_aux (sb : SBox56) (fb : FlatBox56)
           cholOff_term_eq sb.a.a4 _ _ sb.w.w4 sb.w.w2 hw2 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr42 h h2).2.trans (hrad_symm 4 2)),
           cholOff_term_eq sb.a.a5 _ _ sb.w.w5 sb.w.w2 hw2 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr52 h h2).2.trans (hrad_symm 5 2))]
       rw [hmulN, Int.natCast_mul]; rfl
-    · intro h3; unfold cholA_56 cholOffRad_56; simp only [h3, hfbA3, hfbW3, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
+    · intro h3; unfold cholA56 cholOffRad56; simp only [h3, hfbA3, hfbW3, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
       rw [foldl_fin6_off3, sJetE_33]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA2, hfbA4, hfbA5, hfbW0, hfbW1, hfbW2, hfbW4, hfbW5]
       have hw3 := hm.hw3 h3
       rw [cholOff_term_eq sb.a.a0 _ _ sb.w.w0 sb.w.w3 hw3 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr30 h3 h).2),
@@ -1416,7 +1416,7 @@ private theorem sCheckDualChol56_imp_aux (sb : SBox56) (fb : FlatBox56)
           cholOff_term_eq sb.a.a4 _ _ sb.w.w4 sb.w.w3 hw3 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr43 h h3).2.trans (hrad_symm 4 3)),
           cholOff_term_eq sb.a.a5 _ _ sb.w.w5 sb.w.w3 hw3 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr53 h h3).2.trans (hrad_symm 5 3))]
       rw [hmulN, Int.natCast_mul]; rfl
-    · intro h4; unfold cholA_56 cholOffRad_56; simp only [h4, hfbA4, hfbW4, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
+    · intro h4; unfold cholA56 cholOffRad56; simp only [h4, hfbA4, hfbW4, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
       rw [foldl_fin6_off4, sJetE_44]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA2, hfbA3, hfbA5, hfbW0, hfbW1, hfbW2, hfbW3, hfbW5]
       have hw4 := hm.hw4 h4
       rw [cholOff_term_eq sb.a.a0 _ _ sb.w.w0 sb.w.w4 hw4 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr40 h4 h).2),
@@ -1425,7 +1425,7 @@ private theorem sCheckDualChol56_imp_aux (sb : SBox56) (fb : FlatBox56)
           cholOff_term_eq sb.a.a3 _ _ sb.w.w3 sb.w.w4 hw4 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr43 h4 h).2),
           cholOff_term_eq sb.a.a5 _ _ sb.w.w5 sb.w.w4 hw4 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr54 h h4).2.trans (hrad_symm 5 4))]
       rw [hmulN, Int.natCast_mul]; rfl
-    · intro h5; unfold cholA_56 cholOffRad_56; simp only [h5, hfbA5, hfbW5, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
+    · intro h5; unfold cholA56 cholOffRad56; simp only [h5, hfbA5, hfbW5, Bool.not_true, Bool.or_self, Bool.false_eq_true, beq_self_eq_true, ↓reduceIte, snToInt_add, snToInt_sub, siLoSN_eq]; dsimp only [snToInt]
       rw [foldl_fin6_off5, sJetE_55]; simp only [haddN, Int.natCast_add, hfbA0, hfbA1, hfbA2, hfbA3, hfbA4, hfbW0, hfbW1, hfbW2, hfbW3, hfbW4]
       have hw5 := hm.hw5 h5
       rw [cholOff_term_eq sb.a.a0 _ _ sb.w.w0 sb.w.w5 hw5 (fun h => by simp [h]) (fun h => by simp only [h]; exact (hmr50 h5 h).2),

@@ -68,43 +68,43 @@ theorem DELTA_Y_POS_4POINTS (v0 v1 v2 v3 : V3) :
   Kepler.Text.Local.PentHexDirect.DELTA_Y_POS_4POINTS v0 v1 v2 v3
 
 /-- Partial derivative of the tetrahedral determinant in its first squared edge length. -/
-noncomputable def deltaX1f_p11 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
+noncomputable def deltaX1fP11 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   x4 * (-x1 + x2 + x3 - x4 + x5 + x6) - x1 * x4 +
     x2 * x5 + x3 * x6 - x2 * x6 - x3 * x5
 
 /-- Larger quadratic root for the first squared edge length at a prescribed determinant. -/
-noncomputable def edge2FlatD_x1f_p11 (d x2 x3 x4 x5 x6 : ℝ) : ℝ :=
-  quadraticRootPlus x4 (-(deltaX1f_p11 0 x2 x3 x4 x5 x6))
+noncomputable def edge2FlatDX1fP11 (d x2 x3 x4 x5 x6 : ℝ) : ℝ :=
+  quadraticRootPlus x4 (-(deltaX1fP11 0 x2 x3 x4 x5 x6))
     (d - deltaX 0 x2 x3 x4 x5 x6)
 
 theorem delta_x1_decreasing_p11 {x1 x2 x3 x4 x5 x6 x1' : ℝ} (hle : x1 ≤ x1')
     (hx4 : 0 ≤ x4) :
-    deltaX1f_p11 x1' x2 x3 x4 x5 x6 ≤ deltaX1f_p11 x1 x2 x3 x4 x5 x6 :=
+    deltaX1fP11 x1' x2 x3 x4 x5 x6 ≤ deltaX1fP11 x1 x2 x3 x4 x5 x6 :=
   Kepler.Text.Local.PentHexDirect.delta_x1_decreasing_p11 hle hx4
 
 theorem edge2_flatD_x1_expanded_p11 (d x2 x3 x4 x5 x6 : ℝ) :
-    edge2FlatD_x1f_p11 d x2 x3 x4 x5 x6 =
-      (deltaX1f_p11 0 x2 x3 x4 x5 x6 +
+    edge2FlatDX1fP11 d x2 x3 x4 x5 x6 =
+      (deltaX1fP11 0 x2 x3 x4 x5 x6 +
         Real.sqrt (upsX x2 x3 x4 * upsX x4 x5 x6 - 4 * x4 * d)) /
         (2 * x4) :=
   Kepler.Text.Local.PentHexDirect.edge2_flatD_x1_expanded_p11 d x2 x3 x4 x5 x6
 
 theorem edge2_flatD_x1_continuous_p11 {x2 x3 x4 x5 x6 : ℝ}
     (h1 : 0 < upsX x2 x3 x4) (h2 : 0 < upsX x4 x5 x6) (hx4 : 0 < x4) :
-    ContinuousAt (fun q => edge2FlatD_x1f_p11 0 q x3 x4 x5 x6) x2 :=
+    ContinuousAt (fun q => edge2FlatDX1fP11 0 q x3 x4 x5 x6) x2 :=
   Kepler.Text.Local.PentHexDirect.edge2_flatD_x1_continuous_p11 h1 h2 hx4
 
 theorem edge2_flatD_x1_works_p11 {x2 x3 x4 x5 x6 : ℝ}
     (h1 : 0 ≤ upsX x2 x3 x4) (h2 : 0 ≤ upsX x4 x5 x6) (hx4 : x4 ≠ 0) :
-    deltaX (edge2FlatD_x1f_p11 0 x2 x3 x4 x5 x6) x2 x3 x4 x5 x6 = 0 :=
+    deltaX (edge2FlatDX1fP11 0 x2 x3 x4 x5 x6) x2 x3 x4 x5 x6 = 0 :=
   Kepler.Text.Local.PentHexDirect.edge2_flatD_x1_works_p11 h1 h2 hx4
 
 /-! ### Additional transitive `LocalAuto11/19/38` tiny utilities consumed by LP/Tame/Kc -/
 
 /-- Box implication that holds if a coordinate lies outside its interval or the target holds. -/
-def ineq_p11 : List (ℝ × ℝ × ℝ) → Prop → Prop
+def ineqP11 : List (ℝ × ℝ × ℝ) → Prop → Prop
   | [], u => u
-  | (p, x, q) :: t, u => x < p ∨ q < x ∨ ineq_p11 t u
+  | (p, x, q) :: t, u => x < p ∨ q < x ∨ ineqP11 t u
 
 theorem sol0Pos_p19 : 0 < sol0 := by
   have h2 : (1 / 2 : ℝ) = Real.cos (Real.pi / 3) := Real.cos_pi_div_three.symm

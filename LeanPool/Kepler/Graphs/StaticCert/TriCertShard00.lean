@@ -21,14 +21,14 @@ open Kepler.Graphs.StaticCert.TriArchTree
 
 
 /-- Previously checked peeling states used at graph root 0. -/
-@[expose] noncomputable def seeds_0 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds0 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 0. -/
-noncomputable def words_0 : List Nat := [
+noncomputable def words0 : List Nat := [
   1050881, 1051904, 1050752, 71699, 71699, 71699, 71699, 2138, 45941948323610184931934740, 1051656,
       1051008, 1562, 1050624, 1562, 1562, 1562,
   1562, 1562, 1051400, 3674, 1051272, 3162, 1051144, 2650, 2138, 1050888
 ]
-theorem ok_0 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_0 r0 words_0 = true := by decide +kernel
+theorem ok_0 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds0 r0 words0 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 1. -/
 @[expose] noncomputable def seeds_1 : List (Nat × PeelState) := []
@@ -50,37 +50,37 @@ noncomputable def words_2 : List Nat := [
 theorem ok_2 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_2 r2 words_2 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 3. -/
-@[expose] noncomputable def seeds_3 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds3 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 3. -/
-noncomputable def words_3 : List Nat := [
+noncomputable def words3 : List Nat := [
   1050753, 1051520, 1050752, 1051520, 55666014040595634936393688168739922358845964844, 71699, 71699, 2650, 752750360321829084556746097180, 12332447885857861978308914259755548, 752711672334418174988332859924, 2650
 ]
-theorem ok_3 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_3 r3 words_3 = true := by decide +kernel
+theorem ok_3 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds3 r3 words3 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 4. -/
-@[expose] noncomputable def seeds_4 : List (Nat × PeelState) := [(0, r3)]
+@[expose] noncomputable def seeds4 : List (Nat × PeelState) := [(0, r3)]
 /-- Packed checker instructions for graph root 4. -/
-noncomputable def words_4 : List Nat := [
+noncomputable def words4 : List Nat := [
   68159489, 1051648, 1051648, 2138, 2138, 2138, 2138, 2138, 2138,
       705657398253422428768480602322737929219404201990, 1051400, 1051008, 1562, 1050624, 1562, 1562,
   1562, 1051144, 3674, 1051016, 3162, 1050888, 2138
 ]
-theorem ok_4 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_4 r4 words_4 = true := by decide +kernel
+theorem ok_4 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds4 r4 words4 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 5. -/
-@[expose] noncomputable def seeds_5 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds5 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 5. -/
-noncomputable def words_5 : List Nat := [
+noncomputable def words5 : List Nat := [
   1050881, 1051776, 1050752, 1051776, 1050752, 1051648, 38931, 1050624, 1050624, 1050888, 1050624,
       1050896, 1050624, 2138, 2138, 1051144,
   38931, 38931, 38931, 38931, 1051016, 1050880, 1562, 1051400, 38931, 1051272, 38931, 1051144, 38931, 1050632, 2138, 1050888
 ]
-theorem ok_5 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_5 r5 words_5 = true := by decide +kernel
+theorem ok_5 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds5 r5 words5 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 6. -/
-@[expose] noncomputable def seeds_6 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds6 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 6. -/
-noncomputable def words_6 : List Nat := [
+noncomputable def words6 : List Nat := [
   1050753, 1051648, 1050752, 1051648, 1050752, 1050624, 1051528, 8779,
       772519924323769587871040700436, 1050880, 1051400, 44130810087957347243688468, 2138, 2138,
       155667, 1051520,
@@ -94,66 +94,66 @@ noncomputable def words_6 : List Nat := [
       675, 1051016, 1050632,
   2650, 1050632, 2138
 ]
-theorem ok_6 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_6 r6 words_6 = true := by decide +kernel
+theorem ok_6 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds6 r6 words6 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 7. -/
-@[expose] noncomputable def seeds_7 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds7 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 7. -/
-noncomputable def words_7 : List Nat := [
+noncomputable def words7 : List Nat := [
   1051009, 2693380018157693992980, 68159745, 1050624, 44128448906967712226378260
 ]
-theorem ok_7 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_7 r7 words_7 = true := by decide +kernel
+theorem ok_7 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds7 r7 words7 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 8. -/
-@[expose] noncomputable def seeds_8 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds8 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 8. -/
-noncomputable def words_8 : List Nat := [
+noncomputable def words8 : List Nat := [
   1051009, 68159489, 135268609
 ]
-theorem ok_8 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_8 r8 words_8 = true := by decide +kernel
+theorem ok_8 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds8 r8 words8 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 9. -/
-@[expose] noncomputable def seeds_9 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds9 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 9. -/
-noncomputable def words_9 : List Nat := [
+noncomputable def words9 : List Nat := [
   1050881, 1051520, 1050752, 1050624, 5091456747739935703060, 1051272, 38931, 1051392, 38931,
       1051392, 38931, 1050624, 137235, 1050624, 137235, 2586,
   1051016, 38931, 38931, 38931, 1050888
 ]
-theorem ok_9 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_9 r9 words_9 = true := by decide +kernel
+theorem ok_9 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds9 r9 words9 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 10. -/
-@[expose] noncomputable def seeds_10 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds10 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 10. -/
-noncomputable def words_10 : List Nat := [
+noncomputable def words10 : List Nat := [
   1050753, 1051392, 1050752, 1050624, 1051520, 1562, 1562, 1562, 1051392, 137235,
       5091456747739935703060, 1051016, 1051264, 68159489, 137235, 1050624,
   137235, 1050624, 137235, 1051264, 1050624, 71699, 1050624, 71699, 1050624, 71699, 1050624, 71699,
       2586, 1051144, 1050880, 3610,
   1051016, 1050632, 3098, 135268737, 3098, 1050624, 1050632, 2586
 ]
-theorem ok_10 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_10 r10 words_10 = true := by decide +kernel
+theorem ok_10 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds10 r10 words10 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 11. -/
-@[expose] noncomputable def seeds_11 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds11 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 11. -/
-noncomputable def words_11 : List Nat := [
+noncomputable def words11 : List Nat := [
   1050625, 1050624, 331, 1051008, 68159489, 71699, 1315, 1051008, 1050624, 38931, 675
 ]
-theorem ok_11 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_11 r11 words_11 = true := by decide +kernel
+theorem ok_11 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds11 r11 words11 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 12. -/
-@[expose] noncomputable def seeds_12 : List (Nat × PeelState) := [(0, r11)]
+@[expose] noncomputable def seeds12 : List (Nat × PeelState) := [(0, r11)]
 /-- Packed checker instructions for graph root 12. -/
-noncomputable def words_12 : List Nat := [
+noncomputable def words12 : List Nat := [
   68160129, 1051264, 2586, 2586, 2586, 2586, 1050752, 1505605224721741820001714870046629708040836743174, 44128448902463975151665172, 1050888, 2586, 135268353, 202377601, 675, 269486081
 ]
-theorem ok_12 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_12 r12 words_12 = true := by decide +kernel
+theorem ok_12 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds12 r12 words12 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 13. -/
-@[expose] noncomputable def seeds_13 : List (Nat × PeelState) := [(0, r9), (1, r10), (2, r12)]
+@[expose] noncomputable def seeds13 : List (Nat × PeelState) := [(0, r9), (1, r10), (2, r12)]
 /-- Packed checker instructions for graph root 13. -/
-noncomputable def words_13 : List Nat := [
+noncomputable def words13 : List Nat := [
   202377217, 1051520, 1051520, 1051520, 2138, 2138, 2138, 2138, 2138,
       705657398253422428768480602322737929219404201990, 1051272, 2138, 1051144, 1562, 2138, 1562,
   1562, 1051016, 2138, 2138, 44128448906967712226378260, 1050888, 2138,
@@ -161,12 +161,12 @@ noncomputable def words_13 : List Nat := [
       1050624, 3610, 2693384521894768706068,
   1051016, 1050632, 3098, 1050888, 2332179908899404397216106798068366112194598
 ]
-theorem ok_13 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_13 r13 words_13 = true := by decide +kernel
+theorem ok_13 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds13 r13 words13 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 14. -/
-@[expose] noncomputable def seeds_14 : List (Nat × PeelState) := [(0, r0), (1, r5), (2, r6), (3, r7), (4, r8), (5, r13)]
+@[expose] noncomputable def seeds14 : List (Nat × PeelState) := [(0, r0), (1, r5), (2, r6), (3, r7), (4, r8), (5, r13)]
 /-- Packed checker instructions for graph root 14. -/
-noncomputable def words_14 : List Nat := [
+noncomputable def words14 : List Nat := [
   403704705, 1051648, 1051776, 1051904, 324993052852348351961490868124224741368102125574, 1051528,
       1051400, 162138795540512788, 1051144, 2656491033884780167188, 1051016, 157635195913142292,
       1050888, 597038056678247525687333414687331846327369750, 1051528, 1051400,
@@ -196,85 +196,85 @@ noncomputable def words_14 : List Nat := [
       155383396099457044,
   1410336905, 2650, 1926260224817799418917486375617400143958
 ]
-theorem ok_14 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_14 r14 words_14 = true := by decide +kernel
+theorem ok_14 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds14 r14 words14 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 15. -/
-@[expose] noncomputable def seeds_15 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds15 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 15. -/
-noncomputable def words_15 : List Nat := [
+noncomputable def words15 : List Nat := [
   1051017, 1051144, 1051272, 1051400, 68157697, 732904633993239348118351282204,
       9856556877645819027507966519959127700384113265901812, 135268361, 1050880,
       46546300546196970575790612, 3098, 22547, 44732948708011374419149332, 1050896, 2650, 202377473,
   45337374726582341401084436, 1050896, 2650, 269486337, 44732911816775026813731348
 ]
-theorem ok_15 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_15 r15 words_15 = true := by decide +kernel
+theorem ok_15 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds15 r15 words15 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 16. -/
-@[expose] noncomputable def seeds_16 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds16 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 16. -/
-noncomputable def words_16 : List Nat := [
+noncomputable def words16 : List Nat := [
   1051145, 1051272, 1051400, 164391145110011924, 3610, 3610, 68159625, 1050880, 3610, 22547, 22547,
       22547, 1051024, 3610, 3610, 135268609,
   3610, 1050896, 3610, 202377473, 2767171498189606912532, 1051024, 14355, 1050896, 3610, 269486337, 2730278010042187809300, 1050896, 14355, 336595201, 3610
 ]
-theorem ok_16 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_16 r16 words_16 = true := by decide +kernel
+theorem ok_16 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds16 r16 words16 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 17. -/
-@[expose] noncomputable def seeds_17 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds17 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 17. -/
-noncomputable def words_17 : List Nat := [
+noncomputable def words17 : List Nat := [
   1051017, 1051144, 1051272, 157635195913142292, 3098, 68159625, 1051008, 3098, 1050752, 3098, 3098,
       3098, 22547, 22547, 1050896, 3098,
   135268737, 2767169246389793227284, 1050880, 157635333360484884, 2730275758242374124052, 1051016, 202377225, 22547, 1050896, 14355, 269486465, 3098, 1050752, 3098, 1050888, 157635333360484884
 ]
-theorem ok_17 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_17 r17 words_17 = true := by decide +kernel
+theorem ok_17 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds17 r17 words17 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 18. -/
-@[expose] noncomputable def seeds_18 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds18 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 18. -/
-noncomputable def words_18 : List Nat := [
+noncomputable def words18 : List Nat := [
   1050633, 2656491033884780167188, 1051136, 2656491033884780167188, 44128448906967849656942612, 1050880, 1050888, 742808756483044939966288265748, 1050760, 1050888, 3098, 1050760, 742808152020135132789131477012
 ]
-theorem ok_18 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_18 r18 words_18 = true := by decide +kernel
+theorem ok_18 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds18 r18 words18 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 19. -/
-@[expose] noncomputable def seeds_19 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds19 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 19. -/
-noncomputable def words_19 : List Nat := [
+noncomputable def words19 : List Nat := [
   1050881, 1051520, 165907, 165907, 1050752, 1050624, 1050624, 77843, 1050624, 1050880, 2170,
       1050624, 1051392, 165907, 1050752, 1050624,
   77843, 1050624, 1050624, 1050624, 1050624, 1050624, 77843, 1050624, 77843
 ]
-theorem ok_19 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_19 r19 words_19 = true := by decide +kernel
+theorem ok_19 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds19 r19 words19 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 20. -/
-@[expose] noncomputable def seeds_20 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds20 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 20. -/
-noncomputable def words_20 : List Nat := [
+noncomputable def words20 : List Nat := [
   1050753, 1051392, 1051520, 100371, 100371, 1050880, 100371, 1050624, 1050624, 77843, 100371,
       1050624, 100371, 100371, 100371, 1050752,
   1051392, 165907, 1050752, 1050624, 77843, 1050624, 1050624, 1050624, 1050624, 1050624, 77843,
       1050624, 77843, 1050624, 1051136, 1050880,
   100371, 1050624, 1051264, 1051392, 100371, 100371
 ]
-theorem ok_20 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_20 r20 words_20 = true := by decide +kernel
+theorem ok_20 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds20 r20 words20 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 21. -/
-@[expose] noncomputable def seeds_21 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds21 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 21. -/
-noncomputable def words_21 : List Nat := [
+noncomputable def words21 : List Nat := [
   1050625, 1051264, 1051392, 752711672334418174988324470804, 45075, 2693384521894768706068, 1050752,
       1051264, 1051392, 3194, 1050880, 1050624, 100371, 1050624, 100371, 1050624,
   100371, 1050752, 1050624, 165907, 1050624, 1050624, 1050624, 1051136, 1050752, 1050624, 1050624,
       1050624, 1051264, 1050752, 1050624, 1050624,
   1050624, 1051008, 2170, 1051016, 2170, 45337374726582341401084436, 2170, 68159489, 1051136, 1051264, 3194, 3194, 44128448904715912421081620
 ]
-theorem ok_21 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_21 r21 words_21 = true := by decide +kernel
+theorem ok_21 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds21 r21 words21 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 22. -/
-@[expose] noncomputable def seeds_22 : List (Nat × PeelState) := [(0, r19), (1, r20), (2, r21)]
+@[expose] noncomputable def seeds22 : List (Nat × PeelState) := [(0, r19), (1, r20), (2, r21)]
 /-- Packed checker instructions for graph root 22. -/
-noncomputable def words_22 : List Nat := [
+noncomputable def words22 : List Nat := [
   202377345, 1050624, 1051648, 1051776, 1051648, 762615192648696713313012187156, 100371, 100371,
       100371, 100371, 1051520, 13106345188856944905965311790855654717625641312714758, 1051400,
       2656486530010274889748, 1051272, 2656488781947544306196,
@@ -284,36 +284,36 @@ noncomputable def words_22 : List Nat := [
       44103587390838901798030037330346688384904200230, 1050624, 5165254983858534810132, 1050624,
   5165254983858534810132, 1050888, 33101625416479219390378199018930212, 1050632, 84632186228288859418984988
 ]
-theorem ok_22 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_22 r22 words_22 = true := by decide +kernel
+theorem ok_22 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds22 r22 words22 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 23. -/
-@[expose] noncomputable def seeds_23 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds23 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 23. -/
-noncomputable def words_23 : List Nat := [
+noncomputable def words23 : List Nat := [
   1051009, 1050624, 1051008, 68159745, 3226, 1050624, 1051016, 24045303766441721836920358906775131099403669995550, 1050624, 135268353, 1050624
 ]
-theorem ok_23 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_23 r23 words_23 = true := by decide +kernel
+theorem ok_23 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds23 r23 words23 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 24. -/
-@[expose] noncomputable def seeds_24 : List (Nat × PeelState) := [(0, r22), (1, r23)]
+@[expose] noncomputable def seeds24 : List (Nat × PeelState) := [(0, r22), (1, r23)]
 /-- Packed checker instructions for graph root 24. -/
-noncomputable def words_24 : List Nat := [
+noncomputable def words24 : List Nat := [
   135268481, 1051520, 37314878542390470355458023593526049086898182, 1051272, 202377473, 1050888, 1050624, 1050752, 1051144, 37314878542390470355459499333051945851027478, 1051016, 37230230736020407941083936590268978635472958, 1050632, 1050888
 ]
-theorem ok_24 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_24 r24 words_24 = true := by decide +kernel
+theorem ok_24 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds24 r24 words24 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 25. -/
-@[expose] noncomputable def seeds_25 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds25 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 25. -/
-noncomputable def words_25 : List Nat := [
+noncomputable def words25 : List Nat := [
   1050633, 1050888, 44732911814523089552703508, 1050888, 1050888, 2767173750264315281940, 1050888, 1050888, 2586, 1051008, 742808756519938428251137933332, 1050632
 ]
-theorem ok_25 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_25 r25 words_25 = true := by decide +kernel
+theorem ok_25 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds25 r25 words25 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 26. -/
-@[expose] noncomputable def seeds_26 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds26 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 26. -/
-noncomputable def words_26 : List Nat := [
+noncomputable def words26 : List Nat := [
   1050753, 1050624, 1051392, 1562, 1562, 1562, 1051264, 1050880, 1051264, 1051392, 3610, 1050880,
       83987, 1050624, 5387, 83987,
   1050752, 1050624, 331, 1050624, 331, 1050624, 1050624, 331, 1050624, 331, 2656486530010274889748,
@@ -322,42 +322,42 @@ noncomputable def words_26 : List Nat := [
       51219, 1051136, 135268353, 1051008, 3610,
   3610, 1050624, 1050888, 1562, 44732911814523089552703508, 1050632, 2586
 ]
-theorem ok_26 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_26 r26 words_26 = true := by decide +kernel
+theorem ok_26 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds26 r26 words26 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 27. -/
-@[expose] noncomputable def seeds_27 : List (Nat × PeelState) := [(0, r3), (1, r10), (2, r26)]
+@[expose] noncomputable def seeds27 : List (Nat × PeelState) := [(0, r3), (1, r10), (2, r26)]
 /-- Packed checker instructions for graph root 27. -/
-noncomputable def words_27 : List Nat := [
+noncomputable def words27 : List Nat := [
   202377985, 1051392, 1051520, 371773248888080835296961913885126650352537436166,
       2693386773694590779924, 1051016, 159887133174170132, 1050888,
       1102354960876050742497494999026404323974184990, 1051144, 1562, 44128448904715912421081620,
       1562, 1562, 1051016, 2693386774106916028948,
   1050888, 269486089, 3610, 1050888, 162139207882539540, 2332179908899404397216106798068366112194598
 ]
-theorem ok_27 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_27 r27 words_27 = true := by decide +kernel
+theorem ok_27 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds27 r27 words27 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 28. -/
-@[expose] noncomputable def seeds_28 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds28 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 28. -/
-noncomputable def words_28 : List Nat := [
+noncomputable def words28 : List Nat := [
   1051137, 1051136, 2586, 2586, 2586, 68159489, 135268737, 331, 202377217, 1050624, 1050888, 2586,
       1050624, 269486081, 1050880, 1562,
   2656488781947544306196
 ]
-theorem ok_28 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_28 r28 words_28 = true := by decide +kernel
+theorem ok_28 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds28 r28 words28 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 29. -/
-@[expose] noncomputable def seeds_29 : List (Nat × PeelState) := [(0, r27), (1, r28)]
+@[expose] noncomputable def seeds29 : List (Nat × PeelState) := [(0, r27), (1, r28)]
 /-- Packed checker instructions for graph root 29. -/
-noncomputable def words_29 : List Nat := [
+noncomputable def words29 : List Nat := [
   135268353, 1051392, 67260474673637984403885411002516896743430, 1051144, 202377473, 3610, 1051016, 269486089, 3098, 1050888, 4203779667102374025241608404719059861526
 ]
-theorem ok_29 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_29 r29 words_29 = true := by decide +kernel
+theorem ok_29 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds29 r29 words29 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 30. -/
-@[expose] noncomputable def seeds_30 : List (Nat × PeelState) := [(0, r1), (1, r6), (2, r18), (3, r24), (4, r25), (5, r29)]
+@[expose] noncomputable def seeds30 : List (Nat × PeelState) := [(0, r1), (1, r6), (2, r18), (3, r24), (4, r25), (5, r29)]
 /-- Packed checker instructions for graph root 30. -/
-noncomputable def words_30 : List Nat := [
+noncomputable def words30 : List Nat := [
   403704577, 1051520, 1051648, 1051776, 588711808200438151948123601415878366019452934, 1051400,
       162138795540512788, 1051144, 2656491033884780167188, 1051016, 157635195913142292, 1050888,
       1073522350829061516556527162837474163556382, 1051400, 1051272, 2656486530010274889748,
@@ -381,12 +381,12 @@ noncomputable def words_30 : List Nat := [
       1050888, 36791332344873913979649849524280782839873662, 1074792457, 1050888,
   1051136, 1050880, 2767173750264315281940, 1050888, 1050888, 155383396099457044, 1141901569, 1050752, 2804060482599951302676, 2693380018157693992980, 3419200422039866865578094233171001430
 ]
-theorem ok_30 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_30 r30 words_30 = true := by decide +kernel
+theorem ok_30 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds30 r30 words30 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 31. -/
-@[expose] noncomputable def seeds_31 : List (Nat × PeelState) := [(0, r0), (1, r1), (2, r2), (3, r4), (4, r14), (5, r15), (6, r16), (7, r17), (8, r30)]
+@[expose] noncomputable def seeds31 : List (Nat × PeelState) := [(0, r0), (1, r1), (2, r2), (3, r4), (4, r14), (5, r15), (6, r16), (7, r17), (8, r30)]
 /-- Packed checker instructions for graph root 31. -/
-noncomputable def words_31 : List Nat := [
+noncomputable def words31 : List Nat := [
   1051520, 1051648, 1051776, 1051648, 1051776, 1051904, 1052032, 1048960, 1049736, 4154, 1049480,
       4154, 1049352, 4154, 1049224, 4154,
   2138, 1048968, 4154, 7226, 1048840, 4154, 1051656, 1051528, 1051400, 162138795540512788, 1051144,
@@ -429,115 +429,115 @@ noncomputable def words_31 : List Nat := [
       157635333360484884,
   49535354899553160447697796875446911086, 96130432577577183318576582470140038
 ]
-theorem ok_31 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_31 r31 words_31 = true := by decide +kernel
+theorem ok_31 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds31 r31 words31 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 32. -/
-@[expose] noncomputable def seeds_32 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds32 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 32. -/
-noncomputable def words_32 : List Nat := [
+noncomputable def words32 : List Nat := [
   1051145, 1051272, 1051400, 157635195913142292, 45337374724330404140056596, 3098, 68159497,
       1050880, 3098, 1050880, 3098, 1050880, 3098, 1051152, 2656488781810088574996, 1050896,
   3098, 135268361, 1050880, 2804062734537212330516, 1050880, 742808756483042688166474580500, 1050896, 1050896, 3098, 202377473, 3098, 269486337, 3098
 ]
-theorem ok_32 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_32 r32 words_32 = true := by decide +kernel
+theorem ok_32 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds32 r32 words32 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 33. -/
-@[expose] noncomputable def seeds_33 : List (Nat × PeelState) := [(0, r25)]
+@[expose] noncomputable def seeds33 : List (Nat × PeelState) := [(0, r25)]
 /-- Packed checker instructions for graph root 33. -/
-noncomputable def words_33 : List Nat := [
+noncomputable def words33 : List Nat := [
   68159753, 1051016, 1051144, 1051272, 135266561, 2656486530010274889748, 202377225, 1050880,
       1050888, 3098, 1050760, 762615797111608772427413225492, 2586, 42921773581122601475932188,
       67095146926816344784633991414387795034126, 269486337,
   1050888, 3098, 1050752, 1050888, 2586, 1050752, 331
 ]
-theorem ok_33 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_33 r33 words_33 = true := by decide +kernel
+theorem ok_33 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds33 r33 words33 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 34. -/
-@[expose] noncomputable def seeds_34 : List (Nat × PeelState) := [(0, r18)]
+@[expose] noncomputable def seeds34 : List (Nat × PeelState) := [(0, r18)]
 /-- Packed checker instructions for graph root 34. -/
-noncomputable def words_34 : List Nat := [
+noncomputable def words34 : List Nat := [
   68159881, 1051144, 1051272, 155383396099457044, 45337374722078604326371348, 135268361, 1051008,
       2586, 2586, 1051008, 2586, 2586, 2586, 1050624, 762615192648696713313012187156, 1051008,
   2586, 2586, 1050760, 2586, 2586, 1051024, 2656486530010274889748, 1073522350829061516554146379930461024550926, 202377601, 2586, 2586, 1050880, 2586, 2586, 1050624, 732904631705847586715433205780
 ]
-theorem ok_34 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_34 r34 words_34 = true := by decide +kernel
+theorem ok_34 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds34 r34 words34 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 35. -/
-@[expose] noncomputable def seeds_35 : List (Nat × PeelState) := [(0, r7)]
+@[expose] noncomputable def seeds35 : List (Nat × PeelState) := [(0, r7)]
 /-- Packed checker instructions for graph root 35. -/
-noncomputable def words_35 : List Nat := [
+noncomputable def words35 : List Nat := [
   68159625, 1050888, 1051016, 1051144, 135266313, 1048968, 44128375113235880508162068, 5690,
       199406591871016483848614349551303688228, 1048960, 34059, 4154,
       37230230736015173785828971103614861467189262, 202377473, 1050880, 44732948708011374419149332,
   1050880, 2693384521894768706068
 ]
-theorem ok_35 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_35 r35 words_35 = true := by decide +kernel
+theorem ok_35 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds35 r35 words35 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 36. -/
-@[expose] noncomputable def seeds_36 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds36 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 36. -/
-noncomputable def words_36 : List Nat := [
+noncomputable def words36 : List Nat := [
   1050889, 1051016, 1051144, 1051272, 2656488781947535917588, 1050896, 68157449, 1049088,
       44732911814523227000046100, 33099, 1048584, 33355, 2656488781947535917588, 1050896, 135268361,
       1051136,
   44732911814523227000046100, 44732911814523227000046100, 44732911816775026813731348, 1050624, 2656488781947535917588, 2656488781947535917588
 ]
-theorem ok_36 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_36 r36 words_36 = true := by decide +kernel
+theorem ok_36 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds36 r36 words36 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 37. -/
-@[expose] noncomputable def seeds_37 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds37 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 37. -/
-noncomputable def words_37 : List Nat := [
+noncomputable def words37 : List Nat := [
   1048577, 1049216, 331, 331, 331, 131147, 1048576, 1048576, 65611, 32843, 131147
 ]
-theorem ok_37 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_37 r37 words_37 = true := by decide +kernel
+theorem ok_37 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds37 r37 words37 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 38. -/
-@[expose] noncomputable def seeds_38 : List (Nat × PeelState) := [(0, r37)]
+@[expose] noncomputable def seeds38 : List (Nat × PeelState) := [(0, r37)]
 /-- Packed checker instructions for graph root 38. -/
-noncomputable def words_38 : List Nat := [
+noncomputable def words38 : List Nat := [
   68157441, 1049224, 19475, 732904027206046543190687777300, 1048968, 12494707124001449116284433362616340, 752711067834612627589073764884, 8086422422901884272246313533747261387360633244067215441926
 ]
-theorem ok_38 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_38 r38 words_38 = true := by decide +kernel
+theorem ok_38 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds38 r38 words38 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 39. -/
-@[expose] noncomputable def seeds_39 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds39 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 39. -/
-noncomputable def words_39 : List Nat := [
+noncomputable def words39 : List Nat := [
   1048961, 1048968, 5178, 5178, 68157449, 12332447847776698662700032509116948, 1048584, 41123, 66059, 12332447847776698662700032509116948, 1048584, 1048840, 1048712, 19475, 19475
 ]
-theorem ok_39 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_39 r39 words_39 = true := by decide +kernel
+theorem ok_39 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds39 r39 words39 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 40. -/
-@[expose] noncomputable def seeds_40 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds40 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 40. -/
-noncomputable def words_40 : List Nat := [
+noncomputable def words40 : List Nat := [
   1048577, 1049224, 4619, 4619, 4619, 20499, 12307, 34835, 1048840, 68157441, 1049088, 4363, 4363,
       134163, 12307, 35339,
   4363, 4619
 ]
-theorem ok_40 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_40 r40 words_40 = true := by decide +kernel
+theorem ok_40 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds40 r40 words40 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 41. -/
-@[expose] noncomputable def seeds_41 : List (Nat × PeelState) := [(0, r40)]
+@[expose] noncomputable def seeds41 : List (Nat × PeelState) := [(0, r40)]
 /-- Packed checker instructions for graph root 41. -/
-noncomputable def words_41 : List Nat := [
+noncomputable def words41 : List Nat := [
   68157441, 4171, 4171, 4171, 4171, 4171, 240045253668533317451576754737678367232688938487172300806
 ]
-theorem ok_41 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_41 r41 words_41 = true := by decide +kernel
+theorem ok_41 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds41 r41 words41 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 42. -/
-@[expose] noncomputable def seeds_42 : List (Nat × PeelState) := [(0, r41)]
+@[expose] noncomputable def seeds42 : List (Nat × PeelState) := [(0, r41)]
 /-- Packed checker instructions for graph root 42. -/
-noncomputable def words_42 : List Nat := [
+noncomputable def words42 : List Nat := [
   68157697, 4171, 1048576, 1048576, 2138, 1048576, 4171, 20499, 12307, 1048968, 2804069490486434398228, 1048840, 7105931456918210981108006610831371322640591915264770054
 ]
-theorem ok_42 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_42 r42 words_42 = true := by decide +kernel
+theorem ok_42 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds42 r42 words42 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 43. -/
-@[expose] noncomputable def seeds_43 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds43 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 43. -/
-noncomputable def words_43 : List Nat := [
+noncomputable def words43 : List Nat := [
   1048705, 1049224, 68157961, 1048584, 5178, 1048832,
       912031974041116203410425924058196934559976090828828, 1048976, 1048848, 148499, 1048832,
       1048576, 5690, 5690, 131339, 1048960,
@@ -545,80 +545,80 @@ noncomputable def words_43 : List Nat := [
       1048840, 1048576, 65699, 143379, 163851, 1048576, 1049216, 1049088, 8867, 33443, 66211,
   131235, 8739, 33291, 66059, 1048576, 33035, 65803
 ]
-theorem ok_43 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_43 r43 words_43 = true := by decide +kernel
+theorem ok_43 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds43 r43 words43 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 44. -/
-@[expose] noncomputable def seeds_44 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds44 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 44. -/
-noncomputable def words_44 : List Nat := [
+noncomputable def words44 : List Nat := [
   1048577, 1049216, 2315, 2315, 2315, 1048576, 19475, 51219, 135243, 10259, 34827, 65611, 2315
 ]
-theorem ok_44 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_44 r44 words_44 = true := by decide +kernel
+theorem ok_44 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds44 r44 words44 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 45. -/
-@[expose] noncomputable def seeds_45 : List (Nat × PeelState) := [(0, r44)]
+@[expose] noncomputable def seeds45 : List (Nat × PeelState) := [(0, r44)]
 /-- Packed checker instructions for graph root 45. -/
-noncomputable def words_45 : List Nat := [
+noncomputable def words45 : List Nat := [
   68157569, 1049224, 19475, 10259, 34827, 762614588148895669788266758676, 8086422422901884272246313533747261387360633244067215441926
 ]
-theorem ok_45 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_45 r45 words_45 = true := by decide +kernel
+theorem ok_45 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds45 r45 words45 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 46. -/
-@[expose] noncomputable def seeds_46 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds46 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 46. -/
-noncomputable def words_46 : List Nat := [
+noncomputable def words46 : List Nat := [
   1048577, 1048576, 32843, 1049088, 331, 331, 65611, 1049088, 331, 331, 331, 65611, 1048576, 12332437943651847676118549571600404, 32843, 65611
 ]
-theorem ok_46 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_46 r46 words_46 = true := by decide +kernel
+theorem ok_46 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds46 r46 words46 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 47. -/
-@[expose] noncomputable def seeds_47 : List (Nat × PeelState) := [(0, r46)]
+@[expose] noncomputable def seeds47 : List (Nat × PeelState) := [(0, r46)]
 /-- Packed checker instructions for graph root 47. -/
-noncomputable def words_47 : List Nat := [
+noncomputable def words47 : List Nat := [
   68157441, 1049344, 1048704, 8867, 8739, 33291, 1048576, 33291, 135266305, 8867, 135243, 1049096, 752712881297129025690235076628, 732904631632058358620789702676, 32843, 15002828354283332340723547171104817356988417680171073542
 ]
-theorem ok_47 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_47 r47 words_47 = true := by decide +kernel
+theorem ok_47 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds47 r47 words47 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 48. -/
-@[expose] noncomputable def seeds_48 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds48 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 48. -/
-noncomputable def words_48 : List Nat := [
+noncomputable def words48 : List Nat := [
   1048577, 1049344, 2571, 2571, 2571, 2571, 1048704, 65699, 10259, 34827, 65803, 1049096, 2571,
       2571, 2571, 19475,
   10259, 34827, 1048576, 1048576, 33291, 1049088, 2315, 2315, 65699, 12495331083864699655312992312000540, 33291
 ]
-theorem ok_48 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_48 r48 words_48 = true := by decide +kernel
+theorem ok_48 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds48 r48 words48 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 49. -/
-@[expose] noncomputable def seeds_49 : List (Nat × PeelState) := [(0, r38), (1, r48)]
+@[expose] noncomputable def seeds49 : List (Nat × PeelState) := [(0, r38), (1, r48)]
 /-- Packed checker instructions for graph root 49. -/
-noncomputable def words_49 : List Nat := [
+noncomputable def words49 : List Nat := [
   135266305, 1049472, 166769724993449583557506253128321398107849901987627794438, 1049224, 2138, 1049096, 19475, 10259, 34835, 444120716057388186319250413176880112610396019426852886
 ]
-theorem ok_49 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_49 r49 words_49 = true := by decide +kernel
+theorem ok_49 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds49 r49 words49 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 50. -/
-@[expose] noncomputable def seeds_50 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds50 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 50. -/
-noncomputable def words_50 : List Nat := [
+noncomputable def words50 : List Nat := [
   1048577, 68157441, 1048576, 675, 1048960, 331, 331, 32843, 8867, 8739, 32843
 ]
-theorem ok_50 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_50 r50 words_50 = true := by decide +kernel
+theorem ok_50 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds50 r50 words50 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 51. -/
-@[expose] noncomputable def seeds_51 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds51 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 51. -/
-noncomputable def words_51 : List Nat := [
+noncomputable def words51 : List Nat := [
   1048577, 1048576, 69707, 1049088, 2315, 68157441, 19475, 133131, 1049088, 2315, 2315, 1048576,
       19475, 19475, 69707, 10259,
   2315
 ]
-theorem ok_51 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_51 r51 words_51 = true := by decide +kernel
+theorem ok_51 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds51 r51 words51 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 52. -/
-@[expose] noncomputable def seeds_52 : List (Nat × PeelState) := [(0, r42), (1, r43), (2, r45), (3, r47), (4, r49), (5, r50), (6, r39), (7, r40), (8, r48), (9, r51)]
+@[expose] noncomputable def seeds52 : List (Nat × PeelState) := [(0, r42), (1, r43), (2, r45), (3, r47), (4, r49), (5, r50), (6, r39), (7, r40), (8, r48), (9, r51)]
 /-- Packed checker instructions for graph root 52. -/
-noncomputable def words_52 : List Nat := [
+noncomputable def words52 : List Nat := [
   1048704, 1049600, 1049728, 209701523021711118495444988654979996356265865438560262, 1049480,
       1049352, 672137601, 1048576, 1048832, 4171, 2571, 1049224, 739246593, 1048576, 1048584,
       12007909484659681043383103176867860,
@@ -659,39 +659,39 @@ noncomputable def words_52 : List Nat := [
       4171, 4171, 1048576, 1049216,
   2571, 2571, 2571, 2571, 1048968, 2571, 2571, 10259
 ]
-theorem ok_52 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_52 r52 words_52 = true := by decide +kernel
+theorem ok_52 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds52 r52 words52 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 53. -/
-@[expose] noncomputable def seeds_53 : List (Nat × PeelState) := [(0, r51)]
+@[expose] noncomputable def seeds53 : List (Nat × PeelState) := [(0, r51)]
 /-- Packed checker instructions for graph root 53. -/
-noncomputable def words_53 : List Nat := [
+noncomputable def words53 : List Nat := [
   68157441, 4171, 4171, 4171, 4171, 14882886458005427904133592719359932077137476164169760782
 ]
-theorem ok_53 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_53 r53 words_53 = true := by decide +kernel
+theorem ok_53 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds53 r53 words53 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 54. -/
-@[expose] noncomputable def seeds_54 : List (Nat × PeelState) := [(0, r44), (1, r53)]
+@[expose] noncomputable def seeds54 : List (Nat × PeelState) := [(0, r44), (1, r53)]
 /-- Packed checker instructions for graph root 54. -/
-noncomputable def words_54 : List Nat := [
+noncomputable def words54 : List Nat := [
   135266561, 1048576, 4171, 4171, 4171, 4171, 1049344, 3091, 3091, 20499,
       12494687316356320742400561025941524,
       8025012172007597200701612311235361812843297604738842886158, 4171, 1048576, 4171, 1048576,
   4171, 2138, 20499, 66579, 444120716057388186319250413176880112610396019426852886
 ]
-theorem ok_54 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_54 r54 words_54 = true := by decide +kernel
+theorem ok_54 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds54 r54 words54 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 55. -/
-@[expose] noncomputable def seeds_55 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds55 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 55. -/
-noncomputable def words_55 : List Nat := [
+noncomputable def words55 : List Nat := [
   1049217, 8355, 752712276834214714776020353044, 4171, 8355, 68157441, 33811, 33811, 33811, 1048704, 1048704, 4363, 4171, 4363, 19475, 4427
 ]
-theorem ok_55 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_55 r55 words_55 = true := by decide +kernel
+theorem ok_55 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds55 r55 words55 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 56. -/
-@[expose] noncomputable def seeds_56 : List (Nat × PeelState) := [(0, r5), (1, r38), (2, r39), (3, r52), (4, r54), (5, r55), (6, r37), (7, r46)]
+@[expose] noncomputable def seeds56 : List (Nat × PeelState) := [(0, r5), (1, r38), (2, r39), (3, r52), (4, r54), (5, r55), (6, r37), (7, r46)]
 /-- Packed checker instructions for graph root 56. -/
-noncomputable def words_56 : List Nat := [
+noncomputable def words56 : List Nat := [
   1051648, 1051776, 588661317880145329557150138602658874349584398, 1051400, 537919497, 4666, 4666,
       4666, 1048960, 4666, 1048832, 1048832, 762615192611803225165593083924, 1051272, 605028865,
       4154,
@@ -767,70 +767,70 @@ noncomputable def words_56 : List Nat := [
       5178, 4171, 1049096, 5178, 5178, 5178, 4619, 1048968,
   5178, 5178, 4363, 44732948703507637352824852, 44016997948340665035086267043330028326608699774
 ]
-theorem ok_56 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_56 r56 words_56 = true := by decide +kernel
+theorem ok_56 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds56 r56 words56 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 57. -/
-@[expose] noncomputable def seeds_57 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds57 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 57. -/
-noncomputable def words_57 : List Nat := [
+noncomputable def words57 : List Nat := [
   1048961, 4154, 1048576, 4154, 4154, 4154, 1048584, 1048968, 1048968, 2138, 1048576, 1048584,
       19475, 1048584, 4171, 4171,
   68157705, 2138
 ]
-theorem ok_57 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_57 r57 words_57 = true := by decide +kernel
+theorem ok_57 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds57 r57 words57 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 58. -/
-@[expose] noncomputable def seeds_58 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds58 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 58. -/
-noncomputable def words_58 : List Nat := [
+noncomputable def words58 : List Nat := [
   1048585, 1049088, 68163585, 1054856, 44128375115487680321847316, 1054984, 2138
 ]
-theorem ok_58 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_58 r58 words_58 = true := by decide +kernel
+theorem ok_58 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds58 r58 words58 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 59. -/
-@[expose] noncomputable def seeds_59 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds59 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 59. -/
-noncomputable def words_59 : List Nat := [
+noncomputable def words59 : List Nat := [
   1050753, 1050880, 732904027206046543190687777300, 1051144, 1051016, 3162,
       204713281529543262635487198824632451604, 66579, 1050624, 32931, 1051016,
       12656966400226162674128474683245076, 66579, 1050624, 1050624, 66579,
   1051136, 2650, 2650, 132115, 1050624, 1051136, 8483, 66579, 132115, 16931, 66579, 132115
 ]
-theorem ok_59 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_59 r59 words_59 = true := by decide +kernel
+theorem ok_59 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds59 r59 words59 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 60. -/
-@[expose] noncomputable def seeds_60 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds60 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 60. -/
-noncomputable def words_60 : List Nat := [
+noncomputable def words60 : List Nat := [
   1050625, 1050624, 1219, 742807547520329585389880771092, 1050624, 2650, 1051008, 132115,
       742808756483044940103727219220, 66579, 1050624, 12170178666218208300911541459386900, 1347,
       1050624, 66755, 1051008,
   45941837636389793427390996, 1347, 66579, 1050888, 1050624, 66755, 12494707124605875130351525847663124, 66579
 ]
-theorem ok_60 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_60 r60 words_60 = true := by decide +kernel
+theorem ok_60 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds60 r60 words60 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 61. -/
-@[expose] noncomputable def seeds_61 : List (Nat × PeelState) := [(0, r60)]
+@[expose] noncomputable def seeds61 : List (Nat × PeelState) := [(0, r60)]
 /-- Packed checker instructions for graph root 61. -/
-noncomputable def words_61 : List Nat := [
+noncomputable def words61 : List Nat := [
   68159489, 1051392, 3162, 3162, 3162, 3162, 1050752, 17059, 1050624, 25123, 16931, 1050624, 675,
       33443, 1050624, 132115,
   732904027206046543190687777300, 1051016, 3162, 3162, 752711067834612627589073764884, 742807547520329585389880771092, 15002828354283332340723547171104817356988417680171073542
 ]
-theorem ok_61 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_61 r61 words_61 = true := by decide +kernel
+theorem ok_61 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds61 r61 words61 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 62. -/
-@[expose] noncomputable def seeds_62 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds62 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 62. -/
-noncomputable def words_62 : List Nat := [
+noncomputable def words62 : List Nat := [
   1050625, 1050624, 12170158897258706298811265667072540, 742808756446149200019055477268, 1050624, 199406591870940319271482597798966264348, 2650, 1050880, 742808756483044940103727219220, 66579, 16547, 1050624, 16547, 24595
 ]
-theorem ok_62 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_62 r62 words_62 = true := by decide +kernel
+theorem ok_62 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds62 r62 words62 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 63. -/
-@[expose] noncomputable def seeds_63 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds63 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 63. -/
-noncomputable def words_63 : List Nat := [
+noncomputable def words63 : List Nat := [
   1050753, 1051136, 12307, 723000506891761249054233755668,
       3310466271998760312890979663694040127308316, 1050752, 1050624, 1219,
       12170178666218208300911541459386900, 1219, 1050624, 742808756446149200019055477268,
@@ -838,20 +838,20 @@ noncomputable def words_63 : List Nat := [
       742808756446149200019055477268,
   12170178666218208300911541459386900, 3091, 3091, 12170178666218208300911541459386900, 1050624, 1050624, 4427, 12170178666218208300911541459386900, 637970595108372585881212835838702216444172907642355742, 1050624, 742808756446149200019055477268, 3091
 ]
-theorem ok_63 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_63 r63 words_63 = true := by decide +kernel
+theorem ok_63 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds63 r63 words63 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 64. -/
-@[expose] noncomputable def seeds_64 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds64 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 64. -/
-noncomputable def words_64 : List Nat := [
+noncomputable def words64 : List Nat := [
   1050753, 17059, 18451, 33315, 1050888, 1050624, 10259, 12332447846567735947345318662668820, 17059, 1050624, 10259, 10259, 133139
 ]
-theorem ok_64 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_64 r64 words_64 = true := by decide +kernel
+theorem ok_64 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds64 r64 words64 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 65. -/
-@[expose] noncomputable def seeds_65 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds65 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 65. -/
-noncomputable def words_65 : List Nat := [
+noncomputable def words65 : List Nat := [
   1050625, 1050624, 10259, 12332447846567735947345318662668820, 762616401574520831679261606420,
       1050624, 10259, 10259, 2650, 1051008, 18451, 752712881260237789617507566100, 68159489, 133139,
       18451, 1050624,
@@ -859,12 +859,12 @@ noncomputable def words_65 : List Nat := [
       752711067834612627589073764884, 10259, 1050624, 1051136, 2138, 2138,
   762615797111611024364674253332, 10259, 12332447846567735947345318662668820, 762615797111611024502113206804
 ]
-theorem ok_65 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_65 r65 words_65 = true := by decide +kernel
+theorem ok_65 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds65 r65 words65 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 66. -/
-@[expose] noncomputable def seeds_66 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds66 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 66. -/
-noncomputable def words_66 : List Nat := [
+noncomputable def words66 : List Nat := [
   1050625, 1050624, 1051264, 2138, 1050752, 32931, 2650, 1050888, 1050880, 32931, 1051136, 2138,
       2138, 1050880, 2767169246527248991252, 32931,
   1050624, 1051136, 1051008, 8483, 40979, 1051008, 2650, 1050880, 1051008, 68159873, 16675, 1050880,
@@ -876,12 +876,12 @@ noncomputable def words_66 : List Nat := [
       8584785938415571182270743746344066442532774360074860583641415685, 1050624, 1051008, 2138,
   2138, 40979
 ]
-theorem ok_66 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_66 r66 words_66 = true := by decide +kernel
+theorem ok_66 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds66 r66 words66 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 67. -/
-@[expose] noncomputable def seeds_67 : List (Nat × PeelState) := [(0, r43), (1, r59), (2, r64), (3, r65), (4, r66), (5, r47)]
+@[expose] noncomputable def seeds67 : List (Nat × PeelState) := [(0, r43), (1, r59), (2, r64), (3, r65), (4, r66), (5, r47)]
 /-- Packed checker instructions for graph root 67. -/
-noncomputable def words_67 : List Nat := [
+noncomputable def words67 : List Nat := [
   1050752, 1050624, 1051648, 1051528, 45941874529877803952799764, 4427, 4427, 4427, 4427, 1051520,
       1051400, 3162, 1051272, 1051008, 2650, 1050624,
   2650, 2650, 1050880, 1051144, 2138, 1051016, 1050888,
@@ -925,32 +925,32 @@ noncomputable def words_67 : List Nat := [
       1050624, 1050624, 752711067834612627589073764884,
   40979, 1050624, 10259, 2650, 1050880, 752712276797327982302920213012, 18451, 32931, 18451
 ]
-theorem ok_67 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_67 r67 words_67 = true := by decide +kernel
+theorem ok_67 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds67 r67 words67 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 68. -/
-@[expose] noncomputable def seeds_68 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds68 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 68. -/
-noncomputable def words_68 : List Nat := [
+noncomputable def words68 : List Nat := [
   1050753, 1050624, 10259, 17059, 17059, 1050624, 10259, 10259, 2650, 17059, 17059, 36883, 1050624,
       675, 10259, 17059,
   1050624, 10259, 10259, 67603
 ]
-theorem ok_68 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_68 r68 words_68 = true := by decide +kernel
+theorem ok_68 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds68 r68 words68 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 69. -/
-@[expose] noncomputable def seeds_69 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds69 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 69. -/
-noncomputable def words_69 : List Nat := [
+noncomputable def words69 : List Nat := [
   1050625, 1050624, 1051264, 2138, 1050752, 10259, 2650, 10259, 17059, 10259,
       752711672334418174850902295060, 1050624, 10259, 10259, 2650, 1050880,
   45337374726582478840037908, 68159745, 67603, 8572332156695691778231284637786759510481680828107340500437041157, 1050624, 10259, 10259, 17059, 1050624, 1051008, 2138, 12332437943651921469850381298205204, 10259, 36883
 ]
-theorem ok_69 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_69 r69 words_69 = true := by decide +kernel
+theorem ok_69 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds69 r69 words69 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 70. -/
-@[expose] noncomputable def seeds_70 : List (Nat × PeelState) := [(0, r45), (1, r67), (2, r49), (3, r61), (4, r68), (5, r69), (6, r50)]
+@[expose] noncomputable def seeds70 : List (Nat × PeelState) := [(0, r45), (1, r67), (2, r49), (3, r61), (4, r68), (5, r69), (6, r50)]
 /-- Packed checker instructions for graph root 70. -/
-noncomputable def words_70 : List Nat := [
+noncomputable def words70 : List Nat := [
   1050752, 1051520, 1051648, 1050880, 1050624, 308505920885785108, 12307, 1051272, 4730, 1051144,
       4730, 1050888, 470812929, 12307, 772521130851514724855234724372, 4291,
   1051016, 1050760, 1051520, 1051400, 71451869483419552949674748058722624360595606246291320864894,
@@ -1017,34 +1017,34 @@ noncomputable def words_70 : List Nat := [
       12307, 1050624, 1051264,
   4730, 4730, 4730, 4730, 539622615429490857869222823813864925194856947515494, 1051016, 2138, 4730, 2138, 10259, 1050624, 1051136, 45337374726582616278991380, 12332447885255723358254887075906076, 10259, 10259
 ]
-theorem ok_70 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_70 r70 words_70 = true := by decide +kernel
+theorem ok_70 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds70 r70 words70 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 71. -/
-@[expose] noncomputable def seeds_71 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds71 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 71. -/
-noncomputable def words_71 : List Nat := [
+noncomputable def words71 : List Nat := [
   1051009, 1050624, 69651, 33811, 1051016, 24595, 1051264, 10259, 10259, 10259, 1050752, 24867,
       35859, 24595, 25123, 1051264,
   10259, 10259, 10259, 10259, 1050624, 8739, 8739, 8739, 1050624, 8483, 69651, 24595, 8483, 69651, 33811, 10259
 ]
-theorem ok_71 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_71 r71 words_71 = true := by decide +kernel
+theorem ok_71 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds71 r71 words71 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 72. -/
-@[expose] noncomputable def seeds_72 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds72 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 72. -/
-noncomputable def words_72 : List Nat := [
+noncomputable def words72 : List Nat := [
   1051009, 1050624, 4291, 4291, 1051264, 3091, 3091, 1050752, 1051136, 69651,
       45337411617827485107913748, 1050624, 69651, 135187, 16547, 17059,
   4291, 1050624, 4291, 1050624, 4291, 69651, 1050624, 4291, 4291, 1050624, 1050624, 1051008, 16547,
       1051008, 3715, 69651,
   16547, 16547
 ]
-theorem ok_72 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_72 r72 words_72 = true := by decide +kernel
+theorem ok_72 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds72 r72 words72 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 73. -/
-@[expose] noncomputable def seeds_73 : List (Nat × PeelState) := [(0, r72)]
+@[expose] noncomputable def seeds73 : List (Nat × PeelState) := [(0, r72)]
 /-- Packed checker instructions for graph root 73. -/
-noncomputable def words_73 : List Nat := [
+noncomputable def words73 : List Nat := [
   68160257, 1051392, 2138, 2138, 2138, 2138, 2138,
       444120716057388186319250413176880112610396019426852870, 45941874527626003593855508, 3091,
       308505920885785108, 1050888, 2138, 1050880, 1050624, 1051392,
@@ -1062,85 +1062,85 @@ noncomputable def words_73 : List Nat := [
       35859, 742808756483044940103727219220, 35859,
   35859, 17427
 ]
-theorem ok_73 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_73 r73 words_73 = true := by decide +kernel
+theorem ok_73 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds73 r73 words73 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 74. -/
-@[expose] noncomputable def seeds_74 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds74 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 74. -/
-noncomputable def words_74 : List Nat := [
+noncomputable def words74 : List Nat := [
   1051137, 2650, 2650, 1050752, 1050624, 44128412008975965725163540,
       12332428038318107770166259197444116, 1050624, 675, 3091, 1050752, 3091, 36883, 1050624,
       12332428038318107770166259197444116, 1050624,
   12332428039527107379008983015653396
 ]
-theorem ok_74 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_74 r74 words_74 = true := by decide +kernel
+theorem ok_74 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds74 r74 words74 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 75. -/
-@[expose] noncomputable def seeds_75 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds75 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 75. -/
-noncomputable def words_75 : List Nat := [
+noncomputable def words75 : List Nat := [
   1050881, 1050624, 1051392, 3706, 3706, 3706, 1051264, 10259, 10259, 10259, 1050880, 74019, 73747,
       74275, 33811, 17427,
   1051136, 10259, 10259, 10259, 1050752, 1050624, 8483, 73747, 1051008, 68159489, 17427, 73747,
       74019, 8739, 1051136, 10259,
   10259, 10259, 1050624, 8739, 8739, 17427, 8483, 33811, 10259
 ]
-theorem ok_75 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_75 r75 words_75 = true := by decide +kernel
+theorem ok_75 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds75 r75 words75 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 76. -/
-@[expose] noncomputable def seeds_76 : List (Nat × PeelState) := [(0, r75)]
+@[expose] noncomputable def seeds76 : List (Nat × PeelState) := [(0, r75)]
 /-- Packed checker instructions for graph root 76. -/
-noncomputable def words_76 : List Nat := [
+noncomputable def words76 : List Nat := [
   68160257, 44732911816775026813731348, 10259, 12170178666220569623764427291525660, 732904027206046543190687777300, 819146574303559056622831986923441228936541628268550
 ]
-theorem ok_76 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_76 r76 words_76 = true := by decide +kernel
+theorem ok_76 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds76 r76 words76 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 77. -/
-@[expose] noncomputable def seeds_77 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds77 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 77. -/
-noncomputable def words_77 : List Nat := [
+noncomputable def words77 : List Nat := [
   1051137, 44732911816775164252684820, 12170178666218208300911541459386900,
       732904029567371647876333601308, 1050752, 1050624, 1051136, 2170, 1050752, 17603, 10259,
       204713281529543262635487198824632451604, 17603, 12170178666218208300911541459386900, 1050624,
       742808756446149200019055477268,
   10259, 12170178666218208300911541459386900, 1050624, 742808756446149200019055477268, 10259
 ]
-theorem ok_77 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_77 r77 words_77 = true := by decide +kernel
+theorem ok_77 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds77 r77 words77 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 78. -/
-@[expose] noncomputable def seeds_78 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds78 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 78. -/
-noncomputable def words_78 : List Nat := [
+noncomputable def words78 : List Nat := [
   1050881, 1050624, 1219, 1219, 1051136, 3091, 3091, 3091, 17427, 1051136, 3091, 3091, 3091, 17427,
       1050624, 1219,
   1050888, 3091, 1050624, 1219, 33811, 17427
 ]
-theorem ok_78 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_78 r78 words_78 = true := by decide +kernel
+theorem ok_78 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds78 r78 words78 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 79. -/
-@[expose] noncomputable def seeds_79 : List (Nat × PeelState) := [(0, r78)]
+@[expose] noncomputable def seeds79 : List (Nat × PeelState) := [(0, r78)]
 /-- Packed checker instructions for graph root 79. -/
-noncomputable def words_79 : List Nat := [
+noncomputable def words79 : List Nat := [
   68160129, 1051264, 2138, 2138, 2138, 2138, 819146574303559056622831986923441228936541628268550,
       1051136, 2138, 2138, 2138, 3091, 1051016, 2138, 2138, 3706,
   1050888, 2138, 1050752, 1050624, 1051264, 3706, 3706, 1051136, 3091, 3091, 3091, 17427, 1051008,
       3091, 3091, 17427,
   1051008, 3091, 3091, 17427, 1050624, 1050888, 3706, 2650, 17427
 ]
-theorem ok_79 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_79 r79 words_79 = true := by decide +kernel
+theorem ok_79 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds79 r79 words79 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 80. -/
-@[expose] noncomputable def seeds_80 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds80 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 80. -/
-noncomputable def words_80 : List Nat := [
+noncomputable def words80 : List Nat := [
   1050625, 1051136, 3706, 3706, 2138, 1051008, 17427, 1219, 8739, 17427, 2138, 68159745, 17427, 732904027206046543190687777300, 17427
 ]
-theorem ok_80 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_80 r80 words_80 = true := by decide +kernel
+theorem ok_80 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds80 r80 words80 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 81. -/
-@[expose] noncomputable def seeds_81 : List (Nat × PeelState) := [(0, r71), (1, r73), (2, r74), (3, r63), (4, r76), (5, r77), (6, r79), (7, r80)]
+@[expose] noncomputable def seeds81 : List (Nat × PeelState) := [(0, r71), (1, r73), (2, r74), (3, r63), (4, r76), (5, r77), (6, r79), (7, r80)]
 /-- Packed checker instructions for graph root 81. -/
-noncomputable def words_81 : List Nat := [
+noncomputable def words81 : List Nat := [
   1050624, 1051392, 1051520, 1051520, 1051520, 1051520, 45337448518062235866661396,
       44732948708011374419149332, 10259, 742808758881259029199725822492,
       742808756519936176313893683732, 444120716057388186319250413176880112610396019426852870, 3091,
@@ -1170,12 +1170,12 @@ noncomputable def words_81 : List Nat := [
       1050624, 3091, 3091,
   2730278010179626762772, 1050624, 3091, 3091, 3091, 1051008, 2138, 2138, 1074792449, 3706
 ]
-theorem ok_81 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_81 r81 words_81 = true := by decide +kernel
+theorem ok_81 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds81 r81 words81 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 82. -/
-@[expose] noncomputable def seeds_82 : List (Nat × PeelState) := [(0, r42), (1, r59), (2, r61), (3, r41), (4, r62), (5, r63), (6, r70), (7, r81)]
+@[expose] noncomputable def seeds82 : List (Nat × PeelState) := [(0, r42), (1, r59), (2, r61), (3, r41), (4, r62), (5, r63), (6, r70), (7, r81)]
 /-- Packed checker instructions for graph root 82. -/
-noncomputable def words_82 : List Nat := [
+noncomputable def words82 : List Nat := [
   537921665, 1051520, 1051648, 1050880, 1051648, 1051776,
       99195051386847105857414542137063734480347196829990926, 1051528, 3706, 1051400, 605030785,
       3162, 1050752, 1051144, 3162, 3162,
@@ -1225,12 +1225,12 @@ noncomputable def words_82 : List Nat := [
       1050888, 1054976, 1051016, 1051016, 11646565645000728744197261847279761501622108462,
   1050888, 1050632, 2650, 1410337281, 2650, 2650, 2650, 1477445633, 12307, 1544554753, 675, 1050632, 2138, 67260474673637984403885411002516896743542
 ]
-theorem ok_82 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_82 r82 words_82 = true := by decide +kernel
+theorem ok_82 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds82 r82 words82 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 83. -/
-@[expose] noncomputable def seeds_83 : List (Nat × PeelState) := [(0, r56), (1, r57), (2, r58), (3, r82)]
+@[expose] noncomputable def seeds83 : List (Nat × PeelState) := [(0, r56), (1, r57), (2, r58), (3, r82)]
 /-- Packed checker instructions for graph root 83. -/
-noncomputable def words_83 : List Nat := [
+noncomputable def words83 : List Nat := [
   1051520, 30820163597084790702994606442069694087174, 1051400, 1051400, 269484041, 4666, 1048832,
       4666, 4666, 4666, 1051272, 336592905, 1049096, 4154, 4154, 4154,
   1048832, 1048840, 4666, 1048840, 3091, 1048848, 1048832, 742808151909447912672563593236, 1048832,
@@ -1248,20 +1248,20 @@ noncomputable def words_83 : List Nat := [
       1073085844989807607332723674836330551967862, 1050888, 1050888,
   596855492698857843676742414573349563030044750, 1926260224817799418917486375617400143926
 ]
-theorem ok_83 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_83 r83 words_83 = true := by decide +kernel
+theorem ok_83 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds83 r83 words83 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 84. -/
-@[expose] noncomputable def seeds_84 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds84 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 84. -/
-noncomputable def words_84 : List Nat := [
+noncomputable def words84 : List Nat := [
   1051009, 68159489, 1054976, 1054984, 1054856, 3642, 3642, 1054856, 4154, 1054976, 202065210131690502906403613771175068196, 1054856, 3642
 ]
-theorem ok_84 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_84 r84 words_84 = true := by decide +kernel
+theorem ok_84 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds84 r84 words84 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 85. -/
-@[expose] noncomputable def seeds_85 : List (Nat × PeelState) := [(0, r54), (1, r44), (2, r65), (3, r69), (4, r53)]
+@[expose] noncomputable def seeds85 : List (Nat × PeelState) := [(0, r54), (1, r44), (2, r65), (3, r69), (4, r53)]
 /-- Packed checker instructions for graph root 85. -/
-noncomputable def words_85 : List Nat := [
+noncomputable def words85 : List Nat := [
   336595201, 1051392, 1051520, 6199714283565619205713427081126845968043822752464910,
       44128448906967574779035668, 1051144, 742808152020135132926570430484,
       44128412008975827732561940, 2767176002339032072724, 1050752, 1050624, 1051520, 1562, 1562,
@@ -1281,12 +1281,12 @@ noncomputable def words_85 : List Nat := [
       1051008, 3098, 3098,
   44732874921035079580942868, 1050880, 3098, 470812673, 732904027206044291253426749460, 1050624, 742808151983237140767207096340, 20499, 3091
 ]
-theorem ok_85 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_85 r85 words_85 = true := by decide +kernel
+theorem ok_85 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds85 r85 words85 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 86. -/
-@[expose] noncomputable def seeds_86 : List (Nat × PeelState) := [(0, r55)]
+@[expose] noncomputable def seeds86 : List (Nat × PeelState) := [(0, r55)]
 /-- Packed checker instructions for graph root 86. -/
-noncomputable def words_86 : List Nat := [
+noncomputable def words86 : List Nat := [
   68159617, 1051136, 1051264, 387482142722851200357089192570295420990745957367822,
       723000506891761249054233755668, 675, 1050752, 1050624, 1051264, 1562, 1562, 1050752,
       44732874921035079580942868, 675, 12494697219876635027694697479963156, 8267,
@@ -1294,12 +1294,12 @@ noncomputable def words_86 : List Nat := [
       8355, 135268353, 44732874921035079580942868, 675, 3091, 3091, 675, 1050624, 1050624,
   1051136, 1562, 1050752, 732904631632058358620789702676, 3091, 12332437943047421664303119469675028, 8267, 732904027206046543190687777300, 32904139627277831224677800880370124111595117215790, 1050624, 44732874921035079580942868, 3091
 ]
-theorem ok_86 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_86 r86 words_86 = true := by decide +kernel
+theorem ok_86 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds86 r86 words86 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 87. -/
-@[expose] noncomputable def seeds_87 : List (Nat × PeelState) := [(0, r86)]
+@[expose] noncomputable def seeds87 : List (Nat × PeelState) := [(0, r86)]
 /-- Packed checker instructions for graph root 87. -/
-noncomputable def words_87 : List Nat := [
+noncomputable def words87 : List Nat := [
   68160129, 1051264, 2586, 2586, 2586, 2586, 1050880, 1051264, 4363, 723000506891761249054233755668,
       4427, 4427, 1050752, 1050624, 4427, 4427,
   4427, 1050624, 675, 8867, 1051008, 3091, 3091, 135268353, 66579, 66579, 202377217, 17427,
@@ -1311,20 +1311,20 @@ noncomputable def words_87 : List Nat := [
       1050624, 4427, 1050880, 3091, 3091, 1051016, 2586, 2586, 3091, 43523949099168513145208852,
   80384788103756585392591120752337631383126022
 ]
-theorem ok_87 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_87 r87 words_87 = true := by decide +kernel
+theorem ok_87 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds87 r87 words87 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 88. -/
-@[expose] noncomputable def seeds_88 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds88 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 88. -/
-noncomputable def words_88 : List Nat := [
+noncomputable def words88 : List Nat := [
   1051009, 2586, 2586, 68159489, 10259
 ]
-theorem ok_88 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_88 r88 words_88 = true := by decide +kernel
+theorem ok_88 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds88 r88 words88 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 89. -/
-@[expose] noncomputable def seeds_89 : List (Nat × PeelState) := [(0, r73), (1, r74), (2, r37), (3, r46), (4, r60), (5, r66), (6, r88), (7, r62)]
+@[expose] noncomputable def seeds89 : List (Nat × PeelState) := [(0, r73), (1, r74), (2, r37), (3, r46), (4, r60), (5, r66), (6, r88), (7, r62)]
 /-- Packed checker instructions for graph root 89. -/
-noncomputable def words_89 : List Nat := [
+noncomputable def words89 : List Nat := [
   537921665, 1051264, 1051392, 10601643395186569507978861435439085344134216548366, 1051144, 1562,
       1051016, 1050632, 3098, 1051008, 3098, 605030657, 4427, 1050888,
       662602712199160594248678839969872079226929152030, 1050752,
@@ -1356,12 +1356,12 @@ noncomputable def words_89 : List Nat := [
       732904631632058358620789702676, 1050624,
   5054563259592516599828, 1050624, 1051008, 1562, 1562
 ]
-theorem ok_89 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_89 r89 words_89 = true := by decide +kernel
+theorem ok_89 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds89 r89 words89 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 90. -/
-@[expose] noncomputable def seeds_90 : List (Nat × PeelState) := [(0, r64), (1, r68), (2, r85), (3, r87), (4, r89)]
+@[expose] noncomputable def seeds90 : List (Nat × PeelState) := [(0, r64), (1, r68), (2, r85), (3, r87), (4, r89)]
 /-- Packed checker instructions for graph root 90. -/
-noncomputable def words_90 : List Nat := [
+noncomputable def words90 : List Nat := [
   1051392, 1051520, 1051520, 1051520, 2138, 2138, 2138, 2138, 2138, 2138, 1051008, 1051520, 1051648,
       336595329, 1051400, 4291,
   33811, 33811, 33811, 33811, 20499, 8355, 1051016, 4291, 132115, 1050888, 3091, 4291,
@@ -1385,113 +1385,113 @@ noncomputable def words_90 : List Nat := [
       2138,
   2138, 1050880, 1050624, 605030401, 4291, 1051016, 1562, 2138, 1562, 1050888, 2138, 2332179908899404397216106798068366112194630
 ]
-theorem ok_90 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_90 r90 words_90 = true := by decide +kernel
+theorem ok_90 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds90 r90 words90 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 91. -/
-@[expose] noncomputable def seeds_91 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds91 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 91. -/
-noncomputable def words_91 : List Nat := [
+noncomputable def words91 : List Nat := [
   1050625, 1050624, 331, 331, 1050624, 675, 675, 68159489, 44732911816775164252684820, 1050624, 675, 1050624, 331
 ]
-theorem ok_91 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_91 r91 words_91 = true := by decide +kernel
+theorem ok_91 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds91 r91 words91 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 92. -/
-@[expose] noncomputable def seeds_92 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds92 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 92. -/
-noncomputable def words_92 : List Nat := [
+noncomputable def words92 : List Nat := [
   1050625, 1050880, 68159489, 331
 ]
-theorem ok_92 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_92 r92 words_92 = true := by decide +kernel
+theorem ok_92 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds92 r92 words92 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 93. -/
-@[expose] noncomputable def seeds_93 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds93 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 93. -/
-noncomputable def words_93 : List Nat := [
+noncomputable def words93 : List Nat := [
   1050625, 1051008, 68159489, 1050624, 1051136, 135268353, 4291, 675,
       12170178666822597419238824142209044, 675, 1050624, 4171, 4291, 675, 1050624, 4171,
   202377473, 675
 ]
-theorem ok_93 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_93 r93 words_93 = true := by decide +kernel
+theorem ok_93 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds93 r93 words93 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 94. -/
-@[expose] noncomputable def seeds_94 : List (Nat × PeelState) := [(0, r63), (1, r91), (2, r92), (3, r93)]
+@[expose] noncomputable def seeds94 : List (Nat × PeelState) := [(0, r63), (1, r91), (2, r92), (3, r93)]
 /-- Packed checker instructions for graph root 94. -/
-noncomputable def words_94 : List Nat := [
+noncomputable def words94 : List Nat := [
   269486593, 1051136, 2586, 2586, 2586, 1050752, 1051136,
       191377678383436860380291680564527535671023239182, 722999297892152406330415546388,
       2756474211927431362376877313470141012100775958, 1051008, 2586, 2586,
       5024049256484786587036943817238163715260454, 1050888, 1562,
   145761244306212774826005445096334635827254
 ]
-theorem ok_94 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_94 r94 words_94 = true := by decide +kernel
+theorem ok_94 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds94 r94 words94 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 95. -/
-@[expose] noncomputable def seeds_95 : List (Nat × PeelState) := [(0, r87), (1, r94)]
+@[expose] noncomputable def seeds95 : List (Nat × PeelState) := [(0, r87), (1, r94)]
 /-- Packed checker instructions for graph root 95. -/
-noncomputable def words_95 : List Nat := [
+noncomputable def words95 : List Nat := [
   135268993, 1051264, 2138, 2138, 2138, 2138, 2331466768354913911098408308498478359642126, 1051136,
       2138, 2138, 2138, 202377601, 3091, 269486081, 1050880, 1562,
   722999297892152406330415546388, 3091, 1051016, 1562, 2138, 1562, 1050888, 2138, 4202386814476416054259653307549752492062
 ]
-theorem ok_95 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_95 r95 words_95 = true := by decide +kernel
+theorem ok_95 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds95 r95 words95 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 96. -/
-@[expose] noncomputable def seeds_96 : List (Nat × PeelState) := [(0, r90), (1, r94), (2, r95)]
+@[expose] noncomputable def seeds96 : List (Nat × PeelState) := [(0, r90), (1, r94), (2, r95)]
 /-- Packed checker instructions for graph root 96. -/
-noncomputable def words_96 : List Nat := [
+noncomputable def words96 : List Nat := [
   202377217, 1926260224817799418917486375617400143878, 1050880, 1562, 1051016, 1051016, 1051008,
       3098, 3098, 1050752, 3098, 1050624, 1050888, 12007909485868680652225826995077140, 1050888,
       269486465,
   675, 675, 336594945, 1050880, 723000506891761249054233755668, 1050632, 3098, 1050888, 1050888, 403703817, 2586, 4203779667102374025241608404719059861526, 120391264051112463681113115537841324070
 ]
-theorem ok_96 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_96 r96 words_96 = true := by decide +kernel
+theorem ok_96 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds96 r96 words96 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 97. -/
-@[expose] noncomputable def seeds_97 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds97 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 97. -/
-noncomputable def words_97 : List Nat := [
+noncomputable def words97 : List Nat := [
   1050881, 1050888, 1050880, 1061120, 1061128, 742806338520718490728801533972, 1061128, 1061128, 4154, 1061248, 82443, 3091, 1060872, 82443
 ]
-theorem ok_97 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_97 r97 words_97 = true := by decide +kernel
+theorem ok_97 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds97 r97 words97 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 98. -/
-@[expose] noncomputable def seeds_98 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds98 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 98. -/
-noncomputable def words_98 : List Nat := [
+noncomputable def words98 : List Nat := [
   1051009, 1050880, 1051008, 1058816, 16715, 1050880, 1051016, 1058952, 16715, 68167689, 16715,
       1050888, 164390870240494100, 1050632, 1050888, 2138,
   135268617
 ]
-theorem ok_98 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_98 r98 words_98 = true := by decide +kernel
+theorem ok_98 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds98 r98 words98 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 99. -/
-@[expose] noncomputable def seeds_99 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds99 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 99. -/
-noncomputable def words_99 : List Nat := [
+noncomputable def words99 : List Nat := [
   1048833, 1048840, 4154, 68157441, 1048832, 12333081671870211243035565112721436
 ]
-theorem ok_99 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_99 r99 words_99 = true := by decide +kernel
+theorem ok_99 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds99 r99 words99 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 100. -/
-@[expose] noncomputable def seeds_100 : List (Nat × PeelState) := [(0, r99)]
+@[expose] noncomputable def seeds100 : List (Nat × PeelState) := [(0, r99)]
 /-- Packed checker instructions for graph root 100. -/
-noncomputable def words_100 : List Nat := [
+noncomputable def words100 : List Nat := [
   68157449, 2619593041862855786516, 2332179908899404397216217478532808369504262
 ]
-theorem ok_100 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_100 r100 words_100 = true := by decide +kernel
+theorem ok_100 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds100 r100 words100 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 101. -/
-@[expose] noncomputable def seeds_101 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds101 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 101. -/
-noncomputable def words_101 : List Nat := [
+noncomputable def words101 : List Nat := [
   1048961, 1048576, 68163585, 1054976, 1054984, 2767315613377691157012, 1054856, 1054984, 3098, 1054856
 ]
-theorem ok_101 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_101 r101 words_101 = true := by decide +kernel
+theorem ok_101 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds101 r101 words101 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 102. -/
-@[expose] noncomputable def seeds_102 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds102 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 102. -/
-noncomputable def words_102 : List Nat := [
+noncomputable def words102 : List Nat := [
   1050753, 1051392, 1051520, 3802, 3802, 3802, 3802, 1050880, 1667, 1050624, 1051264, 1051136, 3770,
       3770, 12835, 1050888,
   1050624, 1050624, 12835, 33811, 1050624, 1667, 1050888, 1050624, 1667, 1667, 1667, 1050624,
@@ -1524,12 +1524,12 @@ noncomputable def words_102 : List Nat := [
       1051008, 3770, 3770,
   33811, 1050880, 3770, 8549433267726936421086518635631866399775229384666178230832594949, 33811, 1050888, 537921537, 1667, 12332437943651884574110434057028116, 33811
 ]
-theorem ok_102 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_102 r102 words_102 = true := by decide +kernel
+theorem ok_102 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds102 r102 words102 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 103. -/
-@[expose] noncomputable def seeds_103 : List (Nat × PeelState) := [(0, r102)]
+@[expose] noncomputable def seeds103 : List (Nat × PeelState) := [(0, r102)]
 /-- Packed checker instructions for graph root 103. -/
-noncomputable def words_103 : List Nat := [
+noncomputable def words103 : List Nat := [
   1050624, 1051648, 3706, 3706, 3706, 3706, 3706, 3706, 1051520, 1051648, 1051008, 6163, 1051272,
       1051144, 3802, 3802,
   1050624, 132739, 83987, 83987, 33811, 18451, 1051144, 1051016, 3802, 1050624,
@@ -1558,22 +1558,22 @@ noncomputable def words_103 : List Nat := [
       1050888,
   24089683595547869120027437925783266243714324889606
 ]
-theorem ok_103 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_103 r103 words_103 = true := by decide +kernel
+theorem ok_103 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds103 r103 words103 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 104. -/
-@[expose] noncomputable def seeds_104 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds104 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 104. -/
-noncomputable def words_104 : List Nat := [
+noncomputable def words104 : List Nat := [
   1050625, 1050624, 1219, 1219, 1050624, 1051136, 1051008, 1347, 33811, 66883, 12307, 2682, 1050880,
       1347, 33811, 68159489,
   33811, 8556262761311267794405583318457050197433607979108219593666068485, 1050624, 1051008, 1347, 1347, 1050624, 1219, 1050880, 1347, 1050624, 1219, 1219
 ]
-theorem ok_104 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_104 r104 words_104 = true := by decide +kernel
+theorem ok_104 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds104 r104 words104 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 105. -/
-@[expose] noncomputable def seeds_105 : List (Nat × PeelState) := [(0, r104)]
+@[expose] noncomputable def seeds105 : List (Nat × PeelState) := [(0, r104)]
 /-- Packed checker instructions for graph root 105. -/
-noncomputable def words_105 : List Nat := [
+noncomputable def words105 : List Nat := [
   68159489, 1051264, 3802, 3802, 3802, 3802, 1050752, 1050624, 1667, 1667, 1667, 1050624, 1051264,
       1051136, 66579, 132419,
   1050624, 135268609, 12307, 33811, 1051016, 33811, 2682, 1051008, 1347, 66579, 202377217, 66579,
@@ -1585,31 +1585,31 @@ noncomputable def words_105 : List Nat := [
       12007909485264180848930502444352532, 1050752, 1347, 33811, 1667, 1050624,
   1667, 1505605224721741820001714870046629708040836743174
 ]
-theorem ok_105 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_105 r105 words_105 = true := by decide +kernel
+theorem ok_105 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds105 r105 words105 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 106. -/
-@[expose] noncomputable def seeds_106 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds106 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 106. -/
-noncomputable def words_106 : List Nat := [
+noncomputable def words106 : List Nat := [
   1051009, 1050624, 68159873, 1061120, 35339, 1050624,
       419928741310553189465253701352383783240476917782, 1050880, 1050888, 3706, 1050880, 1050888,
       1050880, 6163, 1347, 135268609,
   6163
 ]
-theorem ok_106 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_106 r106 words_106 = true := by decide +kernel
+theorem ok_106 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds106 r106 words106 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 107. -/
-@[expose] noncomputable def seeds_107 : List (Nat × PeelState) := [(0, r11), (1, r91)]
+@[expose] noncomputable def seeds107 : List (Nat × PeelState) := [(0, r11), (1, r91)]
 /-- Packed checker instructions for graph root 107. -/
-noncomputable def words_107 : List Nat := [
+noncomputable def words107 : List Nat := [
   135268361, 1050888, 1051136, 1058944, 33099, 1051136, 1051136, 371389296337598545431098650991389099837555212302, 43523949099168513145208852, 725364104750317963400736511589285355575050270
 ]
-theorem ok_107 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_107 r107 words_107 = true := by decide +kernel
+theorem ok_107 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds107 r107 words107 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 108. -/
-@[expose] noncomputable def seeds_108 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds108 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 108. -/
-noncomputable def words_108 : List Nat := [
+noncomputable def words108 : List Nat := [
   1050881, 1051392, 1051520, 1051272, 2170, 1051144, 1051016, 44732911958638415075901460, 1050880,
       1050624, 1051264, 12170178665613708495364279647634452, 12332447847172198857152633250021908,
       1051016, 132291, 1050888,
@@ -1660,12 +1660,12 @@ noncomputable def words_108 : List Nat := [
       752711672334418174850902295060, 752712276834223722112722436628, 1050880,
   1050624, 40979, 8526562879548911584129985771565889992011748682990000249699238333757654166209112665267256927777954990168315789626692451178814831654551510535355865447476848730418591826639928023148359774362235009143127353910863582892974913566670423822845692627788605802675545660602238487840368209649350021388908366006710876695674749127495943888991454591294793051680964811351665135679645910199168086703842967000044472506222578321320172812104432548407199093926043647626729900974515255390282846789866842106491408585773487898740391941, 1051008, 2170, 2170, 8523, 1050888, 1050624, 4419, 8387, 1050624, 4419, 12332437943651921465346644215103508
 ]
-theorem ok_108 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_108 r108 words_108 = true := by decide +kernel
+theorem ok_108 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds108 r108 words108 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 109. -/
-@[expose] noncomputable def seeds_109 : List (Nat × PeelState) := [(0, r108)]
+@[expose] noncomputable def seeds109 : List (Nat × PeelState) := [(0, r108)]
 /-- Packed checker instructions for graph root 109. -/
-noncomputable def words_109 : List Nat := [
+noncomputable def words109 : List Nat := [
   1051392, 1051520, 1051008, 1051520, 306254395958395412, 6163, 1051144, 4314, 1051016, 4314,
       1050752, 66755, 1050632, 6163, 65867, 1050888,
   1050752, 1050624, 6163, 6163, 6163, 6163, 1051264, 2682, 2682, 2682,
@@ -1687,28 +1687,28 @@ noncomputable def words_109 : List Nat := [
       1050880, 1050888, 4314,
   1050624, 2691, 6163, 1051016, 2170, 1050888, 24089683595547869120027437925783266243714324889606
 ]
-theorem ok_109 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_109 r109 words_109 = true := by decide +kernel
+theorem ok_109 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds109 r109 words109 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 110. -/
-@[expose] noncomputable def seeds_110 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds110 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 110. -/
-noncomputable def words_110 : List Nat := [
+noncomputable def words110 : List Nat := [
   1050625, 1051008, 3226, 68159489, 20499, 135268353, 241343226444464200277834355515808564526885719772082352055772726037788424252974462023642865667226904820883528398870519808394020377280612664657257448867321684651229780907901279192239501189186591044006729143962625097255014949812591079633881528659154104607510844707721458565500737904740751219941123585321120327537680281440222796254823519664206571043741214385624131401422373596436209375561583996923489335276327453155097489732893138111429567365682219747612741448058462646858745228187377242871006348198454751950137477952665095643478722160222541810603734374980533295613145205676922754804770747004566453123749528640386404425790983296867405529996874204359391068658171057705353728872345977718053730729569517708107217898926718472872264289398841349803185317376737101133821062146172715430216767087319845454935568023606288113675081331267163376082587326391060528652744147036288542480470961789954426229381880904293756710914975154363425227880913700108374044564997867665451399818650495165733617671694201120642475744058303061044145086515898164089799710660357894762142963358258162852352362479688380313085960559206146299087523041847414652771568267334850922696980421927587104573412775283543805072893828314761436109683556357
 ]
-theorem ok_110 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_110 r110 words_110 = true := by decide +kernel
+theorem ok_110 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds110 r110 words110 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 111. -/
-@[expose] noncomputable def seeds_111 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds111 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 111. -/
-noncomputable def words_111 : List Nat := [
+noncomputable def words111 : List Nat := [
   1050753, 20499, 68159489, 36883, 8575546027037348192156601348263767843548613272719238761176629253, 20499
 ]
-theorem ok_111 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_111 r111 words_111 = true := by decide +kernel
+theorem ok_111 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds111 r111 words111 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 112. -/
-@[expose] noncomputable def seeds_112 : List (Nat × PeelState) := [(0, r110), (1, r111)]
+@[expose] noncomputable def seeds112 : List (Nat × PeelState) := [(0, r110), (1, r111)]
 /-- Packed checker instructions for graph root 112. -/
-noncomputable def words_112 : List Nat := [
+noncomputable def words112 : List Nat := [
   135268481, 1051264, 1051392, 1051520, 44732911958638415075901460, 1051144,
       752711672297522434903661117972, 1051016, 1050888, 1061120, 133643, 1061128, 133643, 202387457,
       269496321, 5178,
@@ -1769,12 +1769,12 @@ noncomputable def words_112 : List Nat := [
       8523, 20499, 1050880, 1050880, 1050880, 742808756446146948081794449428, 1050624, 1050888,
   3226, 1643956657013630915875212916687589719487074072003070, 48356351828799263322228282541572009236533822357998
 ]
-theorem ok_112 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_112 r112 words_112 = true := by decide +kernel
+theorem ok_112 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds112 r112 words112 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 113. -/
-@[expose] noncomputable def seeds_113 : List (Nat × PeelState) := [(0, r19), (1, r109), (2, r102), (3, r112)]
+@[expose] noncomputable def seeds113 : List (Nat × PeelState) := [(0, r19), (1, r109), (2, r102), (3, r112)]
 /-- Packed checker instructions for graph root 113. -/
-noncomputable def words_113 : List Nat := [
+noncomputable def words113 : List Nat := [
   1050624, 1051520, 1051648, 1055616, 1055744, 4154, 4154, 4154, 4154, 1055232, 1055240, 1055112,
       4314, 1054720, 1055112, 1054984,
   5690, 1054984, 1054720, 8523, 8523, 8523, 1055496, 4154, 4154, 4154,
@@ -1788,12 +1788,12 @@ noncomputable def words_113 : List Nat := [
       1050880, 1058816, 65867, 1050624, 1051008, 1058944, 65867, 1058816, 34835, 1050880,
   1050624, 2691, 1051016, 1050632, 6163, 1050888, 44103587390838901798030037330346688384904200246
 ]
-theorem ok_113 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_113 r113 words_113 = true := by decide +kernel
+theorem ok_113 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds113 r113 words113 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 114. -/
-@[expose] noncomputable def seeds_114 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds114 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 114. -/
-noncomputable def words_114 : List Nat := [
+noncomputable def words114 : List Nat := [
   1050625, 1050624, 1051264, 2170, 2170, 2170, 1050752, 6163, 6163, 2682, 6163, 1050880, 1051136,
       2682, 68159489, 34835,
   135268353, 1050624, 67603, 8387, 67603, 34835, 6163, 45337374726582341409473044, 1050624, 6163,
@@ -1802,22 +1802,22 @@ noncomputable def words_114 : List Nat := [
       1050624, 6163, 6163, 1050880, 2682, 1050624, 2730280261842009883156, 6163, 1050624, 1051008,
   2170, 2170, 742808152020135132651709301268, 6163, 1050624, 6163
 ]
-theorem ok_114 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_114 r114 words_114 = true := by decide +kernel
+theorem ok_114 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds114 r114 words114 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 115. -/
-@[expose] noncomputable def seeds_115 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds115 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 115. -/
-noncomputable def words_115 : List Nat := [
+noncomputable def words115 : List Nat := [
   1050625, 1050624, 1051136, 2170, 1050752, 8387, 1050624, 2682, 8387, 8387, 1051008, 1050624,
       1051008, 68159489, 4419, 1050624,
   2682, 1050752, 1050880, 2682, 1050624, 1050880, 732904631705847586715433205780, 1050624, 1050880, 2170
 ]
-theorem ok_115 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_115 r115 words_115 = true := by decide +kernel
+theorem ok_115 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds115 r115 words115 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 116. -/
-@[expose] noncomputable def seeds_116 : List (Nat × PeelState) := [(0, r115)]
+@[expose] noncomputable def seeds116 : List (Nat × PeelState) := [(0, r115)]
 /-- Packed checker instructions for graph root 116. -/
-noncomputable def words_116 : List Nat := [
+noncomputable def words116 : List Nat := [
   68159489, 1051136, 1051264, 1061120, 1060864, 1060864, 1061248, 44732838025295132356543508, 8523,
       135278721, 5178, 5178, 1061128, 752711672260626694818989375508, 1060864, 1060864,
   742808756446149200019055477268, 1051016, 2170, 1050888, 202387841, 4666, 1060864, 1060864,
@@ -1835,12 +1835,12 @@ noncomputable def words_116 : List Nat := [
       732904631632060610558050731028, 742808152020135132926595596820, 8387, 1050880, 1050624,
   1050880, 12170178666822708101955066204815380, 1050888, 336595201, 2756474211927431362376877313470141012100775942
 ]
-theorem ok_116 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_116 r116 words_116 = true := by decide +kernel
+theorem ok_116 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds116 r116 words116 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 117. -/
-@[expose] noncomputable def seeds_117 : List (Nat × PeelState) := [(0, r111), (1, r114), (2, r116)]
+@[expose] noncomputable def seeds117 : List (Nat × PeelState) := [(0, r111), (1, r114), (2, r116)]
 /-- Packed checker instructions for graph root 117. -/
-noncomputable def words_117 : List Nat := [
+noncomputable def words117 : List Nat := [
   1051264, 1051264, 1050752, 1051264, 1051392, 1061120, 1060864, 8867, 1060864, 5690, 1061128,
       139787, 1060864, 8867, 2656488781947535917588, 6163,
   44732911814523227000046100, 1050752, 1050624, 1051392, 2170, 2170, 2170, 1050752, 6163, 6163,
@@ -1859,12 +1859,12 @@ noncomputable def words_117 : List Nat := [
       1050880, 2170, 732904631705849838652694233620,
   1051016, 2170, 1050888, 80384788103756585392591120752337631383126054
 ]
-theorem ok_117 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_117 r117 words_117 = true := by decide +kernel
+theorem ok_117 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds117 r117 words117 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 118. -/
-@[expose] noncomputable def seeds_118 : List (Nat × PeelState) := []
+@[expose] noncomputable def seeds118 : List (Nat × PeelState) := []
 /-- Packed checker instructions for graph root 118. -/
-noncomputable def words_118 : List Nat := [
+noncomputable def words118 : List Nat := [
   1050625, 1051136, 1051264, 4314, 4314, 4314, 1050880, 1050624, 2691, 2691, 2691, 1050624, 6163,
       1050624, 6163, 1050888,
   34835, 1050624, 2691, 2691, 1050624, 6163, 1051016, 4250, 4314, 4250, 6163, 1050752, 1050624,
@@ -1873,12 +1873,12 @@ noncomputable def words_118 : List Nat := [
       1050752, 6163, 1050624, 6163,
   1050624, 1050624, 1051136, 3226, 1050752, 6163, 1050624, 6163, 1050624
 ]
-theorem ok_118 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_118 r118 words_118 = true := by decide +kernel
+theorem ok_118 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds118 r118 words118 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 119. -/
-@[expose] noncomputable def seeds_119 : List (Nat × PeelState) := [(0, r110), (1, r118)]
+@[expose] noncomputable def seeds119 : List (Nat × PeelState) := [(0, r110), (1, r118)]
 /-- Packed checker instructions for graph root 119. -/
-noncomputable def words_119 : List Nat := [
+noncomputable def words119 : List Nat := [
   135268353, 1051264, 1051392, 1054976, 1055488, 1055616, 5178, 4314, 1054976, 5178, 66755, 18451,
       66755, 5178, 1054984, 4314,
   1054848, 1054720, 66755, 5178, 66755, 18451, 5178, 1054984, 65867, 1054720, 1054720, 1054720,
@@ -1904,12 +1904,12 @@ noncomputable def words_119 : List Nat := [
       6163, 1050880, 1050624, 1051008, 2170, 18451, 1050880, 18451, 1051016,
   4250, 2656491033747357991444, 4250, 6163, 80384788103756585392591120752337631383126038
 ]
-theorem ok_119 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_119 r119 words_119 = true := by decide +kernel
+theorem ok_119 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds119 r119 words119 = true := by decide +kernel
 
 /-- Previously checked peeling states used at graph root 120. -/
-@[expose] noncomputable def seeds_120 : List (Nat × PeelState) := [(0, r113), (1, r117), (2, r119)]
+@[expose] noncomputable def seeds120 : List (Nat × PeelState) := [(0, r113), (1, r117), (2, r119)]
 /-- Packed checker instructions for graph root 120. -/
-noncomputable def words_120 : List Nat := [
+noncomputable def words120 : List Nat := [
   202377345, 37314878542390470355458023593526049086898182,
       2332179908899404397216106798068366112194582, 1050624, 1050888, 1051016, 1055112, 73803,
       1054720, 742808756446146948081794449428, 742808756446146948081794449428, 1055112, 4154,
@@ -1918,6 +1918,6 @@ noncomputable def words_120 : List Nat := [
       45941948460969286329991700, 1054984, 1050624, 1051008, 8867,
   1050888, 1050632, 2332179908899404397216106798068366112194598
 ]
-theorem ok_120 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds_120 r120 words_120 = true := by decide +kernel
+theorem ok_120 : checkPackedStaticDagS7A 3 triArchTree triArchDepth seeds120 r120 words120 = true := by decide +kernel
 
 end Kepler.Graphs.StaticCert.TriCert

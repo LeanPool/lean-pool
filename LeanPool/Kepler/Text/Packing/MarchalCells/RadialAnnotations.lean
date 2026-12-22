@@ -641,15 +641,15 @@ open Kepler.Geom Set MeasureTheory
 /-! ## Reconstructed radial annotations (defining file absent from export) -/
 
 /-- HOL `radial r x C` (reconstruction; see file header). -/
-def radial_p12 (r : ℝ) (x : V3) (C : Set V3) : Prop :=
+def radialP12 (r : ℝ) (x : V3) (C : Set V3) : Prop :=
   0 ≤ r ∧ ∀ ε : ℝ, 0 < ε → ∃ u : V3, r ≤ dist u x ∧ dist u x ≤ r + ε ∧ u ∉ C
 
 /-- HOL `radial_norm r x C` (reconstruction; see file header). -/
-def radialNorm_p12 (r : ℝ) (x : V3) (C : Set V3) : Prop :=
+def radialNormP12 (r : ℝ) (x : V3) (C : Set V3) : Prop :=
   0 ≤ r ∧ ∀ ε : ℝ, 0 < ε → ∃ u : V3, dist u x ∈ Icc r (r + ε) ∧ u ∉ C
 
 /-- HOL `eventually_radial x C` (reconstruction; see file header). -/
-def eventuallyRadial_p12 (x : V3) (C : Set V3) : Prop := ∃ r, radial_p12 r x C
+def eventuallyRadialP12 (x : V3) (C : Set V3) : Prop := ∃ r, radialP12 r x C
 
 /-! ## Helper kit -/
 
@@ -847,12 +847,12 @@ theorem MCELL_EXPLICIT (k : ℕ) (V : Set V3) (ul : List V3) :
 /-! ## marchal2.hl:291 / :306 EVENTUALLY_RADIAL_* -/
 
 /-- HOL `EVENTUALLY_RADIAL_EMPTY` (marchal2.hl:291). -/
-theorem EVENTUALLY_RADIAL_EMPTY (v : V3) : eventuallyRadial_p12 v ∅ :=
+theorem EVENTUALLY_RADIAL_EMPTY (v : V3) : eventuallyRadialP12 v ∅ :=
   ⟨0, le_rfl, fun ε hε => ⟨v, by simp, by simpa using hε.le, by simp⟩⟩
 
 /-- HOL `EVENTUALLY_RADIAL_NOT_IN_CLOSED_SET` (marchal2.hl:306). -/
 theorem EVENTUALLY_RADIAL_NOT_IN_CLOSED_SET (v : V3) (S : Set V3) (hS : v ∉ S)
-    (hc : IsClosed S) : eventuallyRadial_p12 v S := by
+    (hc : IsClosed S) : eventuallyRadialP12 v S := by
   obtain ⟨e, he, hsub⟩ := Metric.isOpen_iff.1 hc.isOpen_compl v hS
   refine ⟨0, le_rfl, fun ε hε => ?_⟩
   have hpos : 0 ≤ min e ε / 2 := by positivity

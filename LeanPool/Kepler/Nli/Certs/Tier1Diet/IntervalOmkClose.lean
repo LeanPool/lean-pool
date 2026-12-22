@@ -386,7 +386,7 @@ private theorem taum_y1_ge_2 {y1 y2 y3 : ℝ}
   have hle := hmon ⟨by norm_num, by norm_num⟩ h1 h1.1
   simpa using hle
 
-theorem mainEstimate_OMKYNLT_3336871894_proved : mainEstimate_OMKYNLT_3336871894 := by
+theorem mainEstimate_OMKYNLT_3336871894_proved : mainEstimateOMKYNLT3336871894 := by
   intro y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   have hy4 : y4 = 2 := by linarith
   have hy5 : y5 = 2 := by linarith

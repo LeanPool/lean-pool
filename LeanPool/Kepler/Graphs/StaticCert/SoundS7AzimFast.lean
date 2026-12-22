@@ -1598,10 +1598,10 @@ private theorem az_k9_15_eq (P : PeelState) (m : AzMeta) (fFn : Nat → Nat) (fT
     (hFT : ∀ i (hi : i < P.finals.length), fFn i = azFaceEntry (P.finals[i]'hi) ((P.finals.take i |>.map List.length).sum))
     (hFTz : ∀ j, P.finals.length ≤ j → fFn j = 0) (hfoff : m.fOff = (azBuildOff P.finals 0).2)
     (kind arg mult aP aN tP tN gp gn : Nat) (hk1 : 9 ≤ kind) (hk2 : kind ≤ 15) (hm : Nat.beq mult 0 = false) (cont : Nat → Nat → Nat → Nat → Nat → Nat → Bool) :
-    azStepDart9_15C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.rfBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6)
+    azStepDart9At15C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.rfBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6)
       kind arg mult (Nat.mul mult 1000000) aP aN tP tN gp gn cont =
     azApplyRow P m kind arg mult aP aN tP tN gp gn cont := by
-  unfold azStepDart9_15C; dsimp only; let fi := Nat.shiftRight arg 3; let j := Nat.land arg 7
+  unfold azStepDart9At15C; dsimp only; let fi := Nat.shiftRight arg 3; let j := Nat.land arg 7
   rw [azFTbl_entry_eq hrFT fi]
   have hne : ∀ a b : Nat, a ≠ b → Nat.beq a b = false := fun _ _ h => az_beq_false_of_ne h
   have hkc : kind = 9 ∨ kind = 10 ∨ kind = 11 ∨ kind = 12 ∨ kind = 13 ∨ kind = 14 ∨ kind = 15 := by omega
@@ -1644,10 +1644,10 @@ private theorem az_k16_18_eq (P : PeelState) (m : AzMeta) (fFn : Nat → Nat) (f
     (hFT : ∀ i (hi : i < P.finals.length), fFn i = azFaceEntry (P.finals[i]'hi) ((P.finals.take i |>.map List.length).sum))
     (hFTz : ∀ j, P.finals.length ≤ j → fFn j = 0) (hfoff : m.fOff = (azBuildOff P.finals 0).2)
     (kind arg mult aP aN tP tN gp gn : Nat) (hk1 : 16 ≤ kind) (hk2 : kind ≤ 18) (hm : Nat.beq mult 0 = false) (cont : Nat → Nat → Nat → Nat → Nat → Nat → Bool) :
-    azStepDart16_18C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6)
+    azStepDart16At18C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6)
       kind arg mult (Nat.mul mult 1000000) aP aN tP tN gp gn cont =
     azApplyRow P m kind arg mult aP aN tP tN gp gn cont := by
-  unfold azStepDart16_18C; dsimp only; let fi := Nat.shiftRight arg 3; let j := Nat.land arg 7
+  unfold azStepDart16At18C; dsimp only; let fi := Nat.shiftRight arg 3; let j := Nat.land arg 7
   rw [azFTbl_entry_eq hrFT fi]
   have hne : ∀ a b : Nat, a ≠ b → Nat.beq a b = false := fun _ _ h => az_beq_false_of_ne h
   have hkc : kind = 16 ∨ kind = 17 ∨ kind = 18 := by omega
@@ -1744,9 +1744,9 @@ theorem azRunStreamClosed_eq (P : PeelState) (m : AzMeta) (sF sT : Nat) (fD fC f
                   (Bool.casesOn (Nat.ble 7 kind && Nat.ble kind 8)
                     (Bool.casesOn (Nat.ble 16 kind && Nat.ble kind 18)
                       (azStepVertC m.nf m.nv sF (Nat.sub (Nat.shiftLeft 1 sF) 1) sT (Nat.sub (Nat.shiftLeft 1 sT) 1) fTbl vcPack (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.rfBase 6) (Nat.shiftLeft m.yBase 6) fM aC tM tC kind arg mult c aP aN tP tN gp gn k)
-                      (azStepDart16_18C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6) kind arg mult c aP aN tP tN gp gn k))
+                      (azStepDart16At18C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6) kind arg mult c aP aN tP tN gp gn k))
                     (azStepFace78C m.nf fTbl (Nat.shiftLeft m.rfBase 6) kind arg mult c aP aN tP tN gp gn k))
-                  (azStepDart9_15C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.rfBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6) kind arg mult c aP aN tP tN gp gn k))
+                  (azStepDart9At15C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.rfBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6) kind arg mult c aP aN tP tN gp gn k))
                false)
             (azFinishClosed D (Nat.mul D azSC) m.nf m.nv m.ne fTbl aP aN tP tN gp gn))
         fuel stream aP aN tP tN gp gn =
@@ -1786,9 +1786,9 @@ theorem azRunStreamClosed_eq (P : PeelState) (m : AzMeta) (sF sT : Nat) (fD fC f
       Bool.rec (motive := fun _ => Bool) (let c := Nat.mul mult 1000000; let k := ih (Nat.shiftRight st (Nat.add 13 mb))
         Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool)
           (azStepVertC m.nf m.nv sF (Nat.sub (Nat.shiftLeft 1 sF) 1) sT (Nat.sub (Nat.shiftLeft 1 sT) 1) fTbl vcPack (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.rfBase 6) (Nat.shiftLeft m.yBase 6) fM aC tM tC kind arg mult c aP aN tP tN gp gn k)
-          (azStepDart16_18C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6) kind arg mult c aP aN tP tN gp gn k) (Nat.ble 16 kind && Nat.ble kind 18))
+          (azStepDart16At18C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6) kind arg mult c aP aN tP tN gp gn k) (Nat.ble 16 kind && Nat.ble kind 18))
           (azStepFace78C m.nf fTbl (Nat.shiftLeft m.rfBase 6) kind arg mult c aP aN tP tN gp gn k) (Nat.ble 7 kind && Nat.ble kind 8))
-          (azStepDart9_15C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.rfBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6) kind arg mult c aP aN tP tN gp gn k) (Nat.ble 9 kind && Nat.ble kind 15)) false (Nat.beq mult 0))
+          (azStepDart9At15C fTbl (Nat.shiftLeft m.afBase 6) (Nat.shiftLeft m.rfBase 6) (Nat.shiftLeft m.yBase 6) (Nat.shiftLeft m.eBase 6) kind arg mult c aP aN tP tN gp gn k) (Nat.ble 9 kind && Nat.ble kind 15)) false (Nat.beq mult 0))
       (azFinishClosed D (Nat.mul D azSC) m.nf m.nv m.ne fTbl aP aN tP tN gp gn) (Nat.beq st 0)
   change ∀ stream aP aN tP tN gp gn, Nat.rec (motive := fun _ => Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool) baseFn (fun _ ih => stepFn ih) fuel stream aP aN tP tN gp gn = _
   induction fuel with

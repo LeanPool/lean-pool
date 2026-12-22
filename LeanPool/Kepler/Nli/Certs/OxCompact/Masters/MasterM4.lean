@@ -44,247 +44,247 @@ private theorem rootB_of_coreB {cfg1 cfg2 : OxDebtCfg} {root : CBox6}
   rw [checkDerivRootB_congr_lmMask hlm, ← checkDerivRootCoreB_eq]
   exact h
 
-theorem d4_H_pos_L : ∀ x, (tBox root_H_pos_y4pin_L).mem x → 0 < oxDerivTarget .d4Full
-  cfg_H_pos_y4pin_L x :=
-  oxD4Full_pos_of_aa1_tree cfg_H_pos_y4pin_L root_H_pos_y4pin_L
-    Shards.Wing_H_pos_All_Tree.tree_H_pos_y4pin_L Shards.Wing_H_pos_All_Tree.htree_H_pos_y4pin_L
+theorem d4_H_pos_L : ∀ x, (tBox rootHPosY4pinL).mem x → 0 < oxDerivTarget .d4Full
+  cfgHPosY4pinL x :=
+  oxD4Full_pos_of_aa1_tree cfgHPosY4pinL rootHPosY4pinL
+    Shards.WingHPosAllTree.treeHPosY4pinL Shards.WingHPosAllTree.htree_H_pos_y4pin_L
 
-theorem d4_H_pos_H : ∀ x, (tBox root_H_pos_y4pin_H).mem x → 0 < oxDerivTarget .d4Full
-  cfg_H_pos_y4pin_H x :=
-  oxD4Full_pos_of_aa1_tree cfg_H_pos_y4pin_H root_H_pos_y4pin_H
-    Shards.Wing_H_pos_All_Tree.tree_H_pos_y4pin_H Shards.Wing_H_pos_All_Tree.htree_H_pos_y4pin_H
+theorem d4_H_pos_H : ∀ x, (tBox rootHPosY4pinH).mem x → 0 < oxDerivTarget .d4Full
+  cfgHPosY4pinH x :=
+  oxD4Full_pos_of_aa1_tree cfgHPosY4pinH rootHPosY4pinH
+    Shards.WingHPosAllTree.treeHPosY4pinH Shards.WingHPosAllTree.htree_H_pos_y4pin_H
 
-theorem d2_H_pos_252_L : ∀ x, (tBox root_H_pos_252_L_d2).mem x → 0 < oxD2WingTarget
-  cfg_H_pos_252_L_d2 x :=
-  oxD2Wing_pos_of_aa1_tree cfg_H_pos_252_L_d2 root_H_pos_252_L_d2
-    Shards.Wing_H_pos_All_Tree.tree_H_pos_252_L_d2 Shards.Wing_H_pos_All_Tree.htree_H_pos_252_L_d2
+theorem d2_H_pos_252_L : ∀ x, (tBox rootHPos252LD2).mem x → 0 < oxD2WingTarget
+  cfgHPos252LD2 x :=
+  oxD2Wing_pos_of_aa1_tree cfgHPos252LD2 rootHPos252LD2
+    Shards.WingHPosAllTree.treeHPos252LD2 Shards.WingHPosAllTree.htree_H_pos_252_L_d2
 
-theorem d1_H_pos_252_H : ∀ x, (tBox root_H_pos_252_H_d1).mem x → 0 < oxDerivTarget .d2
-  cfg_H_pos_252_H_d1 x :=
-  oxD2Deriv_pos_of_aa1_tree cfg_H_pos_252_H_d1 root_H_pos_252_H_d1
-    Shards.Wing_H_pos_All_Tree.tree_H_pos_252_H_d1 Shards.Wing_H_pos_All_Tree.htree_H_pos_252_H_d1
+theorem d1_H_pos_252_H : ∀ x, (tBox rootHPos252HD1).mem x → 0 < oxDerivTarget .d2
+  cfgHPos252HD1 x :=
+  oxD2Deriv_pos_of_aa1_tree cfgHPos252HD1 rootHPos252HD1
+    Shards.WingHPosAllTree.treeHPos252HD1 Shards.WingHPosAllTree.htree_H_pos_252_H_d1
 
-theorem d2_H_pos_252_H : ∀ x, (tBox root_H_pos_252_H_d2).mem x → 0 < oxD2WingTarget
-  cfg_H_pos_252_H_d2 x :=
-  oxD2Wing_pos_of_aa1_tree cfg_H_pos_252_H_d2 root_H_pos_252_H_d2
-    Shards.Wing_H_pos_All_Tree.tree_H_pos_252_H_d2 Shards.Wing_H_pos_All_Tree.htree_H_pos_252_H_d2
+theorem d2_H_pos_252_H : ∀ x, (tBox rootHPos252HD2).mem x → 0 < oxD2WingTarget
+  cfgHPos252HD2 x :=
+  oxD2Wing_pos_of_aa1_tree cfgHPos252HD2 rootHPos252HD2
+    Shards.WingHPosAllTree.treeHPos252HD2 Shards.WingHPosAllTree.htree_H_pos_252_H_d2
 
-theorem d1_H_pos_258_H : ∀ x, (tBox root_H_pos_258_H_d1).mem x → 0 < oxDerivTarget .d2
-  cfg_H_pos_258_H_d1 x :=
-  oxD2Deriv_pos_of_aa1_tree cfg_H_pos_258_H_d1 root_H_pos_258_H_d1
-    Shards.Wing_H_pos_All_Tree.tree_H_pos_258_H_d1 Shards.Wing_H_pos_All_Tree.htree_H_pos_258_H_d1
+theorem d1_H_pos_258_H : ∀ x, (tBox rootHPos258HD1).mem x → 0 < oxDerivTarget .d2
+  cfgHPos258HD1 x :=
+  oxD2Deriv_pos_of_aa1_tree cfgHPos258HD1 rootHPos258HD1
+    Shards.WingHPosAllTree.treeHPos258HD1 Shards.WingHPosAllTree.htree_H_pos_258_H_d1
 
-theorem d2_H_pos_258_H : ∀ x, (tBox root_H_pos_258_H_d2).mem x → 0 < oxD2WingTarget
-  cfg_H_pos_258_H_d2 x :=
-  oxD2Wing_pos_of_aa1_tree cfg_H_pos_258_H_d2 root_H_pos_258_H_d2
-    Shards.Wing_H_pos_All_Tree.tree_H_pos_258_H_d2 Shards.Wing_H_pos_All_Tree.htree_H_pos_258_H_d2
+theorem d2_H_pos_258_H : ∀ x, (tBox rootHPos258HD2).mem x → 0 < oxD2WingTarget
+  cfgHPos258HD2 x :=
+  oxD2Wing_pos_of_aa1_tree cfgHPos258HD2 rootHPos258HD2
+    Shards.WingHPosAllTree.treeHPos258HD2 Shards.WingHPosAllTree.htree_H_pos_258_H_d2
 
 private theorem m2d_H_pos_252_L_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
-    (qrToQ (root2_H_pos_252_L.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_pos_252_L.hi 0) : ℝ) →
-    (qrToQ (root2_H_pos_252_L.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2_H_pos_252_L.hi 1) : ℝ) →
+    (qrToQ (root2HPos252L.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2HPos252L.hi 0) : ℝ) →
+    (qrToQ (root2HPos252L.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2HPos252L.hi 1) : ℝ) →
     let w := cornerWingsQR k
-    evalPoly2D (pLo_H_pos_252_L k) y1 y4 <
-      oxGenFCfg (cornerOxCfg ⟨true, true, true, cdLo_H_pos_252_L, w.1, w.2.1, w.2.2.1, w.2.2.2,
-        pLo_H_pos_252_L k⟩) (cornerVec6 k y1 y4) := by
+    evalPoly2D (pLoHPos252L k) y1 y4 <
+      oxGenFCfg (cornerOxCfg ⟨true, true, true, cdLoHPos252L, w.1, w.2.1, w.2.2.1, w.2.2.2,
+        pLoHPos252L k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_0 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_lo_0 Shards.M2D_H_pos_252_L_Tree.tree_lo_0
-      Shards.M2D_H_pos_252_L_Tree.hroot_lo_0 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_0
-      Shards.M2D_H_pos_252_L_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_1 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_lo_1 Shards.M2D_H_pos_252_L_Tree.tree_lo_1
-      Shards.M2D_H_pos_252_L_Tree.hroot_lo_1 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_1
-      Shards.M2D_H_pos_252_L_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_2 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_lo_2 Shards.M2D_H_pos_252_L_Tree.tree_lo_2
-      Shards.M2D_H_pos_252_L_Tree.hroot_lo_2 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_2
-      Shards.M2D_H_pos_252_L_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_3 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_lo_3 Shards.M2D_H_pos_252_L_Tree.tree_lo_3
-      Shards.M2D_H_pos_252_L_Tree.hroot_lo_3 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_3
-      Shards.M2D_H_pos_252_L_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_4 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_lo_4 Shards.M2D_H_pos_252_L_Tree.tree_lo_4
-      Shards.M2D_H_pos_252_L_Tree.hroot_lo_4 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_4
-      Shards.M2D_H_pos_252_L_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_5 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_lo_5 Shards.M2D_H_pos_252_L_Tree.tree_lo_5
-      Shards.M2D_H_pos_252_L_Tree.hroot_lo_5 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_5
-      Shards.M2D_H_pos_252_L_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_6 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_lo_6 Shards.M2D_H_pos_252_L_Tree.tree_lo_6
-      Shards.M2D_H_pos_252_L_Tree.hroot_lo_6 Shards.M2D_H_pos_252_L_Tree.hbatches_lo_6
-      Shards.M2D_H_pos_252_L_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos252L0 root2HPos252L
+      Shards.M2DHPos252LTree.batchesLo0 Shards.M2DHPos252LTree.treeLo0
+      Shards.M2DHPos252LTree.hroot_lo_0 Shards.M2DHPos252LTree.hbatches_lo_0
+      Shards.M2DHPos252LTree.htree_lo_0 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_1 root2HPos252L
+      Shards.M2DHPos252LTree.batches_lo_1 Shards.M2DHPos252LTree.tree_lo_1
+      Shards.M2DHPos252LTree.hroot_lo_1 Shards.M2DHPos252LTree.hbatches_lo_1
+      Shards.M2DHPos252LTree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_L_2 root2HPos252L
+      Shards.M2DHPos252LTree.batches_lo_2 Shards.M2DHPos252LTree.tree_lo_2
+      Shards.M2DHPos252LTree.hroot_lo_2 Shards.M2DHPos252LTree.hbatches_lo_2
+      Shards.M2DHPos252LTree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos252L3 root2HPos252L
+      Shards.M2DHPos252LTree.batchesLo3 Shards.M2DHPos252LTree.treeLo3
+      Shards.M2DHPos252LTree.hroot_lo_3 Shards.M2DHPos252LTree.hbatches_lo_3
+      Shards.M2DHPos252LTree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos252L4 root2HPos252L
+      Shards.M2DHPos252LTree.batchesLo4 Shards.M2DHPos252LTree.treeLo4
+      Shards.M2DHPos252LTree.hroot_lo_4 Shards.M2DHPos252LTree.hbatches_lo_4
+      Shards.M2DHPos252LTree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos252L5 root2HPos252L
+      Shards.M2DHPos252LTree.batchesLo5 Shards.M2DHPos252LTree.treeLo5
+      Shards.M2DHPos252LTree.hroot_lo_5 Shards.M2DHPos252LTree.hbatches_lo_5
+      Shards.M2DHPos252LTree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos252L6 root2HPos252L
+      Shards.M2DHPos252LTree.batchesLo6 Shards.M2DHPos252LTree.treeLo6
+      Shards.M2DHPos252LTree.hroot_lo_6 Shards.M2DHPos252LTree.hbatches_lo_6
+      Shards.M2DHPos252LTree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_pos_252_L_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
-    (qrToQ (root2_H_pos_252_L.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_pos_252_L.hi 0) : ℝ) →
-    (qrToQ (root2_H_pos_252_L.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2_H_pos_252_L.hi 1) : ℝ) →
+    (qrToQ (root2HPos252L.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2HPos252L.hi 0) : ℝ) →
+    (qrToQ (root2HPos252L.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2HPos252L.hi 1) : ℝ) →
     let w := cornerWingsQR k
-    evalPoly2D (pHi_H_pos_252_L k) y1 y4 <
-      oxGenFCfg (cornerOxCfg ⟨true, true, true, cdHi_H_pos_252_L, w.1, w.2.1, w.2.2.1, w.2.2.2,
-        pHi_H_pos_252_L k⟩) (cornerVec6 k y1 y4) := by
+    evalPoly2D (pHiHPos252L k) y1 y4 <
+      oxGenFCfg (cornerOxCfg ⟨true, true, true, cdHiHPos252L, w.1, w.2.1, w.2.2.1, w.2.2.2,
+        pHiHPos252L k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_0 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_hi_0 Shards.M2D_H_pos_252_L_Tree.tree_hi_0
-      Shards.M2D_H_pos_252_L_Tree.hroot_hi_0 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_0
-      Shards.M2D_H_pos_252_L_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_1 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_hi_1 Shards.M2D_H_pos_252_L_Tree.tree_hi_1
-      Shards.M2D_H_pos_252_L_Tree.hroot_hi_1 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_1
-      Shards.M2D_H_pos_252_L_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_2 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_hi_2 Shards.M2D_H_pos_252_L_Tree.tree_hi_2
-      Shards.M2D_H_pos_252_L_Tree.hroot_hi_2 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_2
-      Shards.M2D_H_pos_252_L_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_3 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_hi_3 Shards.M2D_H_pos_252_L_Tree.tree_hi_3
-      Shards.M2D_H_pos_252_L_Tree.hroot_hi_3 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_3
-      Shards.M2D_H_pos_252_L_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_4 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_hi_4 Shards.M2D_H_pos_252_L_Tree.tree_hi_4
-      Shards.M2D_H_pos_252_L_Tree.hroot_hi_4 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_4
-      Shards.M2D_H_pos_252_L_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_5 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_hi_5 Shards.M2D_H_pos_252_L_Tree.tree_hi_5
-      Shards.M2D_H_pos_252_L_Tree.hroot_hi_5 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_5
-      Shards.M2D_H_pos_252_L_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_6 root2_H_pos_252_L
-      Shards.M2D_H_pos_252_L_Tree.batches_hi_6 Shards.M2D_H_pos_252_L_Tree.tree_hi_6
-      Shards.M2D_H_pos_252_L_Tree.hroot_hi_6 Shards.M2D_H_pos_252_L_Tree.hbatches_hi_6
-      Shards.M2D_H_pos_252_L_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiHPos252L0 root2HPos252L
+      Shards.M2DHPos252LTree.batchesHi0 Shards.M2DHPos252LTree.treeHi0
+      Shards.M2DHPos252LTree.hroot_hi_0 Shards.M2DHPos252LTree.hbatches_hi_0
+      Shards.M2DHPos252LTree.htree_hi_0 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_1 root2HPos252L
+      Shards.M2DHPos252LTree.batches_hi_1 Shards.M2DHPos252LTree.tree_hi_1
+      Shards.M2DHPos252LTree.hroot_hi_1 Shards.M2DHPos252LTree.hbatches_hi_1
+      Shards.M2DHPos252LTree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_L_2 root2HPos252L
+      Shards.M2DHPos252LTree.batches_hi_2 Shards.M2DHPos252LTree.tree_hi_2
+      Shards.M2DHPos252LTree.hroot_hi_2 Shards.M2DHPos252LTree.hbatches_hi_2
+      Shards.M2DHPos252LTree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiHPos252L3 root2HPos252L
+      Shards.M2DHPos252LTree.batchesHi3 Shards.M2DHPos252LTree.treeHi3
+      Shards.M2DHPos252LTree.hroot_hi_3 Shards.M2DHPos252LTree.hbatches_hi_3
+      Shards.M2DHPos252LTree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiHPos252L4 root2HPos252L
+      Shards.M2DHPos252LTree.batchesHi4 Shards.M2DHPos252LTree.treeHi4
+      Shards.M2DHPos252LTree.hroot_hi_4 Shards.M2DHPos252LTree.hbatches_hi_4
+      Shards.M2DHPos252LTree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiHPos252L5 root2HPos252L
+      Shards.M2DHPos252LTree.batchesHi5 Shards.M2DHPos252LTree.treeHi5
+      Shards.M2DHPos252LTree.hroot_hi_5 Shards.M2DHPos252LTree.hbatches_hi_5
+      Shards.M2DHPos252LTree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiHPos252L6 root2HPos252L
+      Shards.M2DHPos252LTree.batchesHi6 Shards.M2DHPos252LTree.treeHi6
+      Shards.M2DHPos252LTree.hroot_hi_6 Shards.M2DHPos252LTree.hbatches_hi_6
+      Shards.M2DHPos252LTree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_pos_252_H_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
-    (qrToQ (root2_H_pos_252_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_pos_252_H.hi 0) : ℝ) →
-    (qrToQ (root2_H_pos_252_H.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2_H_pos_252_H.hi 1) : ℝ) →
+    (qrToQ (root2HPos252H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2HPos252H.hi 0) : ℝ) →
+    (qrToQ (root2HPos252H.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2HPos252H.hi 1) : ℝ) →
     let w := cornerWingsQR k
-    evalPoly2D (pLo_H_pos_252_H k) y1 y4 <
-      oxGenFCfg (cornerOxCfg ⟨true, false, true, cdLo_H_pos_252_H, w.1, w.2.1, w.2.2.1, w.2.2.2,
-        pLo_H_pos_252_H k⟩) (cornerVec6 k y1 y4) := by
+    evalPoly2D (pLoHPos252H k) y1 y4 <
+      oxGenFCfg (cornerOxCfg ⟨true, false, true, cdLoHPos252H, w.1, w.2.1, w.2.2.1, w.2.2.2,
+        pLoHPos252H k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_0 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_lo_0 Shards.M2D_H_pos_252_H_Tree.tree_lo_0
-      Shards.M2D_H_pos_252_H_Tree.hroot_lo_0 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_0
-      Shards.M2D_H_pos_252_H_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_1 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_lo_1 Shards.M2D_H_pos_252_H_Tree.tree_lo_1
-      Shards.M2D_H_pos_252_H_Tree.hroot_lo_1 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_1
-      Shards.M2D_H_pos_252_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_2 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_lo_2 Shards.M2D_H_pos_252_H_Tree.tree_lo_2
-      Shards.M2D_H_pos_252_H_Tree.hroot_lo_2 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_2
-      Shards.M2D_H_pos_252_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_3 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_lo_3 Shards.M2D_H_pos_252_H_Tree.tree_lo_3
-      Shards.M2D_H_pos_252_H_Tree.hroot_lo_3 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_3
-      Shards.M2D_H_pos_252_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_4 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_lo_4 Shards.M2D_H_pos_252_H_Tree.tree_lo_4
-      Shards.M2D_H_pos_252_H_Tree.hroot_lo_4 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_4
-      Shards.M2D_H_pos_252_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_5 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_lo_5 Shards.M2D_H_pos_252_H_Tree.tree_lo_5
-      Shards.M2D_H_pos_252_H_Tree.hroot_lo_5 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_5
-      Shards.M2D_H_pos_252_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_6 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_lo_6 Shards.M2D_H_pos_252_H_Tree.tree_lo_6
-      Shards.M2D_H_pos_252_H_Tree.hroot_lo_6 Shards.M2D_H_pos_252_H_Tree.hbatches_lo_6
-      Shards.M2D_H_pos_252_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos252H0 root2HPos252H
+      Shards.M2DHPos252HTree.batchesLo0 Shards.M2DHPos252HTree.treeLo0
+      Shards.M2DHPos252HTree.hroot_lo_0 Shards.M2DHPos252HTree.hbatches_lo_0
+      Shards.M2DHPos252HTree.htree_lo_0 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_1 root2HPos252H
+      Shards.M2DHPos252HTree.batches_lo_1 Shards.M2DHPos252HTree.tree_lo_1
+      Shards.M2DHPos252HTree.hroot_lo_1 Shards.M2DHPos252HTree.hbatches_lo_1
+      Shards.M2DHPos252HTree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_252_H_2 root2HPos252H
+      Shards.M2DHPos252HTree.batches_lo_2 Shards.M2DHPos252HTree.tree_lo_2
+      Shards.M2DHPos252HTree.hroot_lo_2 Shards.M2DHPos252HTree.hbatches_lo_2
+      Shards.M2DHPos252HTree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos252H3 root2HPos252H
+      Shards.M2DHPos252HTree.batchesLo3 Shards.M2DHPos252HTree.treeLo3
+      Shards.M2DHPos252HTree.hroot_lo_3 Shards.M2DHPos252HTree.hbatches_lo_3
+      Shards.M2DHPos252HTree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos252H4 root2HPos252H
+      Shards.M2DHPos252HTree.batchesLo4 Shards.M2DHPos252HTree.treeLo4
+      Shards.M2DHPos252HTree.hroot_lo_4 Shards.M2DHPos252HTree.hbatches_lo_4
+      Shards.M2DHPos252HTree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos252H5 root2HPos252H
+      Shards.M2DHPos252HTree.batchesLo5 Shards.M2DHPos252HTree.treeLo5
+      Shards.M2DHPos252HTree.hroot_lo_5 Shards.M2DHPos252HTree.hbatches_lo_5
+      Shards.M2DHPos252HTree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos252H6 root2HPos252H
+      Shards.M2DHPos252HTree.batchesLo6 Shards.M2DHPos252HTree.treeLo6
+      Shards.M2DHPos252HTree.hroot_lo_6 Shards.M2DHPos252HTree.hbatches_lo_6
+      Shards.M2DHPos252HTree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_pos_252_H_hi : ∀ (k : Fin 7) (y1 y4 : ℝ),
-    (qrToQ (root2_H_pos_252_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_pos_252_H.hi 0) : ℝ) →
-    (qrToQ (root2_H_pos_252_H.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2_H_pos_252_H.hi 1) : ℝ) →
+    (qrToQ (root2HPos252H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2HPos252H.hi 0) : ℝ) →
+    (qrToQ (root2HPos252H.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2HPos252H.hi 1) : ℝ) →
     let w := cornerWingsQR k
-    evalPoly2D (pHi_H_pos_252_H k) y1 y4 <
-      oxGenFCfg (cornerOxCfg ⟨true, false, true, cdHi_H_pos_252_H, w.1, w.2.1, w.2.2.1, w.2.2.2,
-        pHi_H_pos_252_H k⟩) (cornerVec6 k y1 y4) := by
+    evalPoly2D (pHiHPos252H k) y1 y4 <
+      oxGenFCfg (cornerOxCfg ⟨true, false, true, cdHiHPos252H, w.1, w.2.1, w.2.2.1, w.2.2.2,
+        pHiHPos252H k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_0 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_hi_0 Shards.M2D_H_pos_252_H_Tree.tree_hi_0
-      Shards.M2D_H_pos_252_H_Tree.hroot_hi_0 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_0
-      Shards.M2D_H_pos_252_H_Tree.htree_hi_0 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_1 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_hi_1 Shards.M2D_H_pos_252_H_Tree.tree_hi_1
-      Shards.M2D_H_pos_252_H_Tree.hroot_hi_1 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_1
-      Shards.M2D_H_pos_252_H_Tree.htree_hi_1 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_2 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_hi_2 Shards.M2D_H_pos_252_H_Tree.tree_hi_2
-      Shards.M2D_H_pos_252_H_Tree.hroot_hi_2 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_2
-      Shards.M2D_H_pos_252_H_Tree.htree_hi_2 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_3 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_hi_3 Shards.M2D_H_pos_252_H_Tree.tree_hi_3
-      Shards.M2D_H_pos_252_H_Tree.hroot_hi_3 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_3
-      Shards.M2D_H_pos_252_H_Tree.htree_hi_3 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_4 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_hi_4 Shards.M2D_H_pos_252_H_Tree.tree_hi_4
-      Shards.M2D_H_pos_252_H_Tree.hroot_hi_4 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_4
-      Shards.M2D_H_pos_252_H_Tree.htree_hi_4 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_5 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_hi_5 Shards.M2D_H_pos_252_H_Tree.tree_hi_5
-      Shards.M2D_H_pos_252_H_Tree.hroot_hi_5 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_5
-      Shards.M2D_H_pos_252_H_Tree.htree_hi_5 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_6 root2_H_pos_252_H
-      Shards.M2D_H_pos_252_H_Tree.batches_hi_6 Shards.M2D_H_pos_252_H_Tree.tree_hi_6
-      Shards.M2D_H_pos_252_H_Tree.hroot_hi_6 Shards.M2D_H_pos_252_H_Tree.hbatches_hi_6
-      Shards.M2D_H_pos_252_H_Tree.htree_hi_6 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiHPos252H0 root2HPos252H
+      Shards.M2DHPos252HTree.batchesHi0 Shards.M2DHPos252HTree.treeHi0
+      Shards.M2DHPos252HTree.hroot_hi_0 Shards.M2DHPos252HTree.hbatches_hi_0
+      Shards.M2DHPos252HTree.htree_hi_0 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_1 root2HPos252H
+      Shards.M2DHPos252HTree.batches_hi_1 Shards.M2DHPos252HTree.tree_hi_1
+      Shards.M2DHPos252HTree.hroot_hi_1 Shards.M2DHPos252HTree.hbatches_hi_1
+      Shards.M2DHPos252HTree.htree_hi_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHi_H_pos_252_H_2 root2HPos252H
+      Shards.M2DHPos252HTree.batches_hi_2 Shards.M2DHPos252HTree.tree_hi_2
+      Shards.M2DHPos252HTree.hroot_hi_2 Shards.M2DHPos252HTree.hbatches_hi_2
+      Shards.M2DHPos252HTree.htree_hi_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiHPos252H3 root2HPos252H
+      Shards.M2DHPos252HTree.batchesHi3 Shards.M2DHPos252HTree.treeHi3
+      Shards.M2DHPos252HTree.hroot_hi_3 Shards.M2DHPos252HTree.hbatches_hi_3
+      Shards.M2DHPos252HTree.htree_hi_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiHPos252H4 root2HPos252H
+      Shards.M2DHPos252HTree.batchesHi4 Shards.M2DHPos252HTree.treeHi4
+      Shards.M2DHPos252HTree.hroot_hi_4 Shards.M2DHPos252HTree.hbatches_hi_4
+      Shards.M2DHPos252HTree.htree_hi_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiHPos252H5 root2HPos252H
+      Shards.M2DHPos252HTree.batchesHi5 Shards.M2DHPos252HTree.treeHi5
+      Shards.M2DHPos252HTree.hroot_hi_5 Shards.M2DHPos252HTree.hbatches_hi_5
+      Shards.M2DHPos252HTree.htree_hi_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgHiHPos252H6 root2HPos252H
+      Shards.M2DHPos252HTree.batchesHi6 Shards.M2DHPos252HTree.treeHi6
+      Shards.M2DHPos252HTree.hroot_hi_6 Shards.M2DHPos252HTree.hbatches_hi_6
+      Shards.M2DHPos252HTree.htree_hi_6 y1 y4 h1l h1h h4l h4h
 
 private theorem m2d_H_pos_258_H_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
-    (qrToQ (root2_H_pos_258_H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2_H_pos_258_H.hi 0) : ℝ) →
-    (qrToQ (root2_H_pos_258_H.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2_H_pos_258_H.hi 1) : ℝ) →
+    (qrToQ (root2HPos258H.lo 0) : ℝ) ≤ y1 → y1 ≤ (qrToQ (root2HPos258H.hi 0) : ℝ) →
+    (qrToQ (root2HPos258H.lo 1) : ℝ) ≤ y4 → y4 ≤ (qrToQ (root2HPos258H.hi 1) : ℝ) →
     let w := cornerWingsQR k
-    evalPoly2D (pLo_H_pos_258_H k) y1 y4 <
-      oxGenFCfg (cornerOxCfg ⟨true, false, false, cdLo_H_pos_258_H, w.1, w.2.1, w.2.2.1, w.2.2.2,
-        pLo_H_pos_258_H k⟩) (cornerVec6 k y1 y4) := by
+    evalPoly2D (pLoHPos258H k) y1 y4 <
+      oxGenFCfg (cornerOxCfg ⟨true, false, false, cdLoHPos258H, w.1, w.2.1, w.2.2.1, w.2.2.2,
+        pLoHPos258H k⟩) (cornerVec6 k y1 y4) := by
   intro k y1 y4 h1l h1h h4l h4h
   fin_cases k
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_0 root2_H_pos_258_H
-      Shards.M2D_H_pos_258_H_Tree.batches_lo_0 Shards.M2D_H_pos_258_H_Tree.tree_lo_0
-      Shards.M2D_H_pos_258_H_Tree.hroot_lo_0 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_0
-      Shards.M2D_H_pos_258_H_Tree.htree_lo_0 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_1 root2_H_pos_258_H
-      Shards.M2D_H_pos_258_H_Tree.batches_lo_1 Shards.M2D_H_pos_258_H_Tree.tree_lo_1
-      Shards.M2D_H_pos_258_H_Tree.hroot_lo_1 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_1
-      Shards.M2D_H_pos_258_H_Tree.htree_lo_1 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_2 root2_H_pos_258_H
-      Shards.M2D_H_pos_258_H_Tree.batches_lo_2 Shards.M2D_H_pos_258_H_Tree.tree_lo_2
-      Shards.M2D_H_pos_258_H_Tree.hroot_lo_2 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_2
-      Shards.M2D_H_pos_258_H_Tree.htree_lo_2 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_3 root2_H_pos_258_H
-      Shards.M2D_H_pos_258_H_Tree.batches_lo_3 Shards.M2D_H_pos_258_H_Tree.tree_lo_3
-      Shards.M2D_H_pos_258_H_Tree.hroot_lo_3 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_3
-      Shards.M2D_H_pos_258_H_Tree.htree_lo_3 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_4 root2_H_pos_258_H
-      Shards.M2D_H_pos_258_H_Tree.batches_lo_4 Shards.M2D_H_pos_258_H_Tree.tree_lo_4
-      Shards.M2D_H_pos_258_H_Tree.hroot_lo_4 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_4
-      Shards.M2D_H_pos_258_H_Tree.htree_lo_4 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_5 root2_H_pos_258_H
-      Shards.M2D_H_pos_258_H_Tree.batches_lo_5 Shards.M2D_H_pos_258_H_Tree.tree_lo_5
-      Shards.M2D_H_pos_258_H_Tree.hroot_lo_5 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_5
-      Shards.M2D_H_pos_258_H_Tree.htree_lo_5 y1 y4 h1l h1h h4l h4h
-  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_6 root2_H_pos_258_H
-      Shards.M2D_H_pos_258_H_Tree.batches_lo_6 Shards.M2D_H_pos_258_H_Tree.tree_lo_6
-      Shards.M2D_H_pos_258_H_Tree.hroot_lo_6 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_6
-      Shards.M2D_H_pos_258_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos258H0 root2HPos258H
+      Shards.M2DHPos258HTree.batchesLo0 Shards.M2DHPos258HTree.treeLo0
+      Shards.M2DHPos258HTree.hroot_lo_0 Shards.M2DHPos258HTree.hbatches_lo_0
+      Shards.M2DHPos258HTree.htree_lo_0 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_1 root2HPos258H
+      Shards.M2DHPos258HTree.batches_lo_1 Shards.M2DHPos258HTree.tree_lo_1
+      Shards.M2DHPos258HTree.hroot_lo_1 Shards.M2DHPos258HTree.hbatches_lo_1
+      Shards.M2DHPos258HTree.htree_lo_1 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLo_H_pos_258_H_2 root2HPos258H
+      Shards.M2DHPos258HTree.batches_lo_2 Shards.M2DHPos258HTree.tree_lo_2
+      Shards.M2DHPos258HTree.hroot_lo_2 Shards.M2DHPos258HTree.hbatches_lo_2
+      Shards.M2DHPos258HTree.htree_lo_2 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos258H3 root2HPos258H
+      Shards.M2DHPos258HTree.batchesLo3 Shards.M2DHPos258HTree.treeLo3
+      Shards.M2DHPos258HTree.hroot_lo_3 Shards.M2DHPos258HTree.hbatches_lo_3
+      Shards.M2DHPos258HTree.htree_lo_3 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos258H4 root2HPos258H
+      Shards.M2DHPos258HTree.batchesLo4 Shards.M2DHPos258HTree.treeLo4
+      Shards.M2DHPos258HTree.hroot_lo_4 Shards.M2DHPos258HTree.hbatches_lo_4
+      Shards.M2DHPos258HTree.htree_lo_4 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos258H5 root2HPos258H
+      Shards.M2DHPos258HTree.batchesLo5 Shards.M2DHPos258HTree.treeLo5
+      Shards.M2DHPos258HTree.hroot_lo_5 Shards.M2DHPos258HTree.hbatches_lo_5
+      Shards.M2DHPos258HTree.htree_lo_5 y1 y4 h1l h1h h4l h4h
+  · exact oxCorner2D_gt_poly_analytic56 cfgLoHPos258H6 root2HPos258H
+      Shards.M2DHPos258HTree.batchesLo6 Shards.M2DHPos258HTree.treeLo6
+      Shards.M2DHPos258HTree.hroot_lo_6 Shards.M2DHPos258HTree.hbatches_lo_6
+      Shards.M2DHPos258HTree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
 /-- Six-coordinate rational domain for upstream entry `root_H_pos_252_H_face`. -/
-noncomputable def root_H_pos_252_H_face : CBox6 :=
+noncomputable def rootHPos252HFace : CBox6 :=
   ⟨vec6 ⟨(63 : Int), 24⟩ wLoQR wLoQR ⟨(63 : Int), 24⟩ wLoQR wLoQR,
    vec6 ⟨(6627 : Int), 2499⟩ wHiQR wHiQR ⟨(63 : Int), 24⟩ wHiQR wHiQR⟩
 
-theorem hrootB_H_pos_252_H_face : checkDerivRootCoreB cfg_H_pos_252_H_d2 root_H_pos_252_H_face =
+theorem hrootB_H_pos_252_H_face : checkDerivRootCoreB cfgHPos252HD2 rootHPos252HFace =
     true :=
   by
   decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `root_H_pos_258_H_face`. -/
-noncomputable def root_H_pos_258_H_face : CBox6 :=
+noncomputable def rootHPos258HFace : CBox6 :=
   ⟨vec6 ⟨(12927 : Int), 4999⟩ wLoQR wLoQR ⟨(12927 : Int), 4999⟩ wLoQR wLoQR,
    vec6 ⟨(6627 : Int), 2499⟩ wHiQR wHiQR ⟨(12927 : Int), 4999⟩ wHiQR wHiQR⟩
 
-theorem hrootB_H_pos_258_H_face : checkDerivRootCoreB cfg_H_pos_258_H_d2 root_H_pos_258_H_face =
+theorem hrootB_H_pos_258_H_face : checkDerivRootCoreB cfgHPos258HD2 rootHPos258HFace =
     true :=
   by
   decide +kernel
@@ -292,10 +292,10 @@ theorem hrootB_H_pos_258_H_face : checkDerivRootCoreB cfg_H_pos_258_H_d2 root_H_
 /-- **Master Theorem M4a (`H_pos_252_L`)**: covers `nliOx3q1h_n1_i{0,1,2}` (`y4`-pin + pure `d2`
 wing collapse). -/
 theorem master_H_pos_252_L {cB cA cBb cC a1 b1 : QR}
-    (hbern : checkSlice7Corners cdLo_H_pos_252_L cdHi_H_pos_252_L pLo_H_pos_252_L pHi_H_pos_252_L
+    (hbern : checkSlice7Corners cdLoHPos252L cdHiHPos252L pLoHPos252L pHiHPos252L
       true cB cA cBb cC a1 b1 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ = true)
-    (hsub1 : (qrToQ (root2_H_pos_252_L.lo 0) : ℝ) ≤ (qrToQ a1 : ℝ) ∧ (qrToQ b1 : ℝ) ≤ (qrToQ
-      (root2_H_pos_252_L.hi 0) : ℝ))
+    (hsub1 : (qrToQ (root2HPos252L.lo 0) : ℝ) ≤ (qrToQ a1 : ℝ) ∧ (qrToQ b1 : ℝ) ≤ (qrToQ
+      (root2HPos252L.hi 0) : ℝ))
     {x : Fin 6 → ℝ}
     (hx0 : (qrToQ a1 : ℝ) ≤ x 0 ∧ x 0 ≤ (qrToQ b1 : ℝ))
     (hx1 : (qrToQ wLoQR : ℝ) ≤ x 1 ∧ x 1 ≤ (qrToQ wHiQR : ℝ))
@@ -307,45 +307,45 @@ theorem master_H_pos_252_L {cB cA cBb cC a1 b1 : QR}
     0 < oxGenFCfg ⟨true, true, vec6 true true true false true true, cB, cA, cBb, cC⟩ x := by
   set cfgHi : OxDebtCfg := ⟨true, true, vec6 true true true false true true, cB, cA, cBb, cC⟩
   have hB_bounds := checkSlice7Corners_sound hbern
-  have hx_pin : (tBox root_H_pos_y4pin_L).mem x := by
+  have hx_pin : (tBox rootHPosY4pinL).mem x := by
     intro i; match i with
-    | 0 => dsimp [tBox, root_H_pos_y4pin_L, vec6]; exact ⟨le_trans hsub1.1 hx0.1, le_trans hx0.2
+    | 0 => dsimp [tBox, rootHPosY4pinL, vec6]; exact ⟨le_trans hsub1.1 hx0.1, le_trans hx0.2
       hsub1.2⟩
     | 1 => exact hx1
     | 2 => exact hx2
     | 3 => exact hx3
     | 4 => exact hx4
     | 5 => exact hx5
-  have hroot_pin : DerivRootCond cfgHi root_H_pos_y4pin_L :=
-    derivRootCond_of_checkDerivRootB cfgHi root_H_pos_y4pin_L
+  have hroot_pin : DerivRootCond cfgHi rootHPosY4pinL :=
+    derivRootCond_of_checkDerivRootB cfgHi rootHPosY4pinL
       (rootB_of_coreB rfl
-        Kepler.Nli.OxCompact.Masters.Shards.Wing_H_pos_All_Tree.hrootB_H_pos_y4pin_L)
-  have hd4_slice : ∀ y, (tBox root_H_pos_y4pin_L).mem y → 0 < oxDerivTarget .d4Full cfgHi y := by
+        Kepler.Nli.OxCompact.Masters.Shards.WingHPosAllTree.hrootB_H_pos_y4pin_L)
+  have hd4_slice : ∀ y, (tBox rootHPosY4pinL).mem y → 0 < oxDerivTarget .d4Full cfgHi y := by
     intro y hy
-    refine oxDerivTarget_d4Full_mono_B (cfg0 := cfg_H_pos_y4pin_L) rfl rfl rfl ?_
+    refine oxDerivTarget_d4Full_mono_B (cfg0 := cfgHPosY4pinL) rfl rfl rfl ?_
       (hroot_pin.coord_pos y hy 0) (hroot_pin.coord_pos y hy 3) (d4_H_pos_L y hy)
-    have h0 : (qrToQ cfg_H_pos_y4pin_L.cB : ℝ) ≤ (qrToQ cdLo_H_pos_252_L : ℝ) := by
-      dsimp [cfg_H_pos_y4pin_L, cdLo_H_pos_252_L]; simp only [qrToQ_eq_div]; norm_num
-    have h1 : (qrToQ cdLo_H_pos_252_L : ℝ) ≤ (qrToQ cB : ℝ) := hB_bounds.1
+    have h0 : (qrToQ cfgHPosY4pinL.cB : ℝ) ≤ (qrToQ cdLoHPos252L : ℝ) := by
+      dsimp [cfgHPosY4pinL, cdLoHPos252L]; simp only [qrToQ_eq_div]; norm_num
+    have h1 : (qrToQ cdLoHPos252L : ℝ) ≤ (qrToQ cB : ℝ) := hB_bounds.1
     linarith
-  refine oxDebt_pin_y4_sub cfgHi root_H_pos_y4pin_L hroot_pin rfl hd4_slice
+  refine oxDebt_pin_y4_sub cfgHi rootHPosY4pinL hroot_pin rfl hd4_slice
     a1 b1 ⟨(63 : Int), 24⟩ hsub1.1 hsub1.2 le_rfl
-    (by dsimp [root_H_pos_y4pin_L, vec6]; simp only [qrToQ_eq_div]; norm_num) ?_ hx_pin hx0 hx3.1
+    (by dsimp [rootHPosY4pinL, vec6]; simp only [qrToQ_eq_div]; norm_num) ?_ hx_pin hx0 hx3.1
   intro y hy hy0l hy0h hy3eq
-  refine master_d2_regime_close true true true root_H_pos_252_L_d2 root2_H_pos_252_L
-    cdLo_H_pos_252_L cdHi_H_pos_252_L pLo_H_pos_252_L pHi_H_pos_252_L cfgH_LL_d2_lo
-      cfg_H_pos_252_L_d2
-    (rootB_of_d2 rfl Kepler.Nli.OxCompact.Masters.Shards.Wing_H_pos_All_Tree.hrootB_H_pos_252_L_d2)
+  refine master_d2_regime_close true true true rootHPos252LD2 root2HPos252L
+    cdLoHPos252L cdHiHPos252L pLoHPos252L pHiHPos252L cfgHLLD2Lo
+      cfgHPos252LD2
+    (rootB_of_d2 rfl Kepler.Nli.OxCompact.Masters.Shards.WingHPosAllTree.hrootB_H_pos_252_L_d2)
     ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩ rfl rfl rfl rfl
-    (by dsimp [cfgH_LL_d2_lo, cdLo_H_pos_252_L]; simp only [qrToQ_eq_div]; norm_num)
-    (by dsimp [cfg_H_pos_252_L_d2, cdHi_H_pos_252_L]; simp only [qrToQ_eq_div]; norm_num)
+    (by dsimp [cfgHLLD2Lo, cdLoHPos252L]; simp only [qrToQ_eq_div]; norm_num)
+    (by dsimp [cfgHPos252LD2, cdHiHPos252L]; simp only [qrToQ_eq_div]; norm_num)
     ⟨rfl, rfl, le_rfl, le_rfl⟩
     (fun z hz => d2_H_LL_lo z (fun i => by
       match i with
       | 0 => exact hz 0
       | 1 => exact hz 1
       | 2 => exact hz 2
-      | 3 => have h3 := hz 3; simp only [tBox, root_H_pos_252_L_d2, root_QH_L_merged_d2_lo, vec6,
+      | 3 => have h3 := hz 3; simp only [tBox, rootHPos252LD2, rootQHLMergedD2Lo, vec6,
         qrToQ_eq_div] at h3 ⊢; constructor <;> linarith
       | 4 => exact hz 4
       | 5 => exact hz 5))
@@ -356,11 +356,11 @@ theorem master_H_pos_252_L {cB cA cBb cC a1 b1 : QR}
 /-- **Master Theorem M4b (`H_pos_252_H`)**: covers `nliOx3q1h_n1_i{8..13,15}` (`y4`-pin + 2-piece
 `d1+d2` wing collapse). -/
 theorem master_H_pos_252_H {cB cA cBb cC a1 b1 : QR}
-    (hbern : checkSlice7Corners cdLo_H_pos_252_H cdHi_H_pos_252_H pLo_H_pos_252_H pHi_H_pos_252_H
+    (hbern : checkSlice7Corners cdLoHPos252H cdHiHPos252H pLoHPos252H pHiHPos252H
       true cB cA cBb cC a1 b1 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ = true)
-    (hBb : (qrToQ cfg_H_pos_252_H_d1.cBb : ℝ) ≤ (qrToQ cBb : ℝ))
-    (hsub1 : (qrToQ (root2_H_pos_252_H.lo 0) : ℝ) ≤ (qrToQ a1 : ℝ) ∧ (qrToQ b1 : ℝ) ≤ (qrToQ
-      (root2_H_pos_252_H.hi 0) : ℝ))
+    (hBb : (qrToQ cfgHPos252HD1.cBb : ℝ) ≤ (qrToQ cBb : ℝ))
+    (hsub1 : (qrToQ (root2HPos252H.lo 0) : ℝ) ≤ (qrToQ a1 : ℝ) ∧ (qrToQ b1 : ℝ) ≤ (qrToQ
+      (root2HPos252H.hi 0) : ℝ))
     {x : Fin 6 → ℝ}
     (hx0 : (qrToQ a1 : ℝ) ≤ x 0 ∧ x 0 ≤ (qrToQ b1 : ℝ))
     (hx1 : (qrToQ wLoQR : ℝ) ≤ x 1 ∧ x 1 ≤ (qrToQ wHiQR : ℝ))
@@ -372,43 +372,43 @@ theorem master_H_pos_252_H {cB cA cBb cC a1 b1 : QR}
     0 < oxGenFCfg ⟨true, true, vec6 false true true false true true, cB, cA, cBb, cC⟩ x := by
   set cfgHi : OxDebtCfg := ⟨true, true, vec6 false true true false true true, cB, cA, cBb, cC⟩
   have hB_bounds := checkSlice7Corners_sound hbern
-  have hx_pin : (tBox root_H_pos_y4pin_H).mem x := by
+  have hx_pin : (tBox rootHPosY4pinH).mem x := by
     intro i; match i with
-    | 0 => dsimp [tBox, root_H_pos_y4pin_H, vec6]; exact ⟨le_trans hsub1.1 hx0.1, le_trans hx0.2
+    | 0 => dsimp [tBox, rootHPosY4pinH, vec6]; exact ⟨le_trans hsub1.1 hx0.1, le_trans hx0.2
       hsub1.2⟩
     | 1 => exact hx1
     | 2 => exact hx2
     | 3 => exact hx3
     | 4 => exact hx4
     | 5 => exact hx5
-  have hroot_pin : DerivRootCond cfgHi root_H_pos_y4pin_H :=
-    derivRootCond_of_checkDerivRootB cfgHi root_H_pos_y4pin_H
+  have hroot_pin : DerivRootCond cfgHi rootHPosY4pinH :=
+    derivRootCond_of_checkDerivRootB cfgHi rootHPosY4pinH
       (rootB_of_coreB rfl
-        Kepler.Nli.OxCompact.Masters.Shards.Wing_H_pos_All_Tree.hrootB_H_pos_y4pin_H)
-  have hd4_slice : ∀ y, (tBox root_H_pos_y4pin_H).mem y → 0 < oxDerivTarget .d4Full cfgHi y := fun y
+        Kepler.Nli.OxCompact.Masters.Shards.WingHPosAllTree.hrootB_H_pos_y4pin_H)
+  have hd4_slice : ∀ y, (tBox rootHPosY4pinH).mem y → 0 < oxDerivTarget .d4Full cfgHi y := fun y
     hy =>
-    oxDerivTarget_d4Full_mono_B (cfg0 := cfg_H_pos_y4pin_H) rfl rfl rfl hB_bounds.1
+    oxDerivTarget_d4Full_mono_B (cfg0 := cfgHPosY4pinH) rfl rfl rfl hB_bounds.1
       (hroot_pin.coord_pos y hy 0) (hroot_pin.coord_pos y hy 3) (d4_H_pos_H y hy)
-  refine oxDebt_pin_y4_sub cfgHi root_H_pos_y4pin_H hroot_pin rfl hd4_slice
+  refine oxDebt_pin_y4_sub cfgHi rootHPosY4pinH hroot_pin rfl hd4_slice
     a1 b1 ⟨(63 : Int), 24⟩ hsub1.1 hsub1.2 le_rfl
-    (by dsimp [root_H_pos_y4pin_H, vec6]; simp only [qrToQ_eq_div]; norm_num) ?_ hx_pin hx0 hx3.1
+    (by dsimp [rootHPosY4pinH, vec6]; simp only [qrToQ_eq_div]; norm_num) ?_ hx_pin hx0 hx3.1
   intro y hy hy0l hy0h hy3eq
   set cfgF : OxDebtCfg := ⟨true, true, vec6 false true true true true true, cB, cA, cBb, cC⟩
-  have hrootF_B : checkDerivRootB cfgF root_H_pos_252_H_face = true :=
-    rootB_of_coreB (cfg2 := cfg_H_pos_252_H_d2) rfl hrootB_H_pos_252_H_face
-  have hy_face : (tBox root_H_pos_252_H_face).mem y := by
+  have hrootF_B : checkDerivRootB cfgF rootHPos252HFace = true :=
+    rootB_of_coreB (cfg2 := cfgHPos252HD2) rfl hrootB_H_pos_252_H_face
+  have hy_face : (tBox rootHPos252HFace).mem y := by
     intro i; match i with
     | 0 => exact hy 0
     | 1 => exact hy 1
     | 2 => exact hy 2
-    | 3 => dsimp [tBox, root_H_pos_252_H_face, vec6]; rw [hy3eq]; exact ⟨le_rfl, le_rfl⟩
+    | 3 => dsimp [tBox, rootHPos252HFace, vec6]; rw [hy3eq]; exact ⟨le_rfl, le_rfl⟩
     | 4 => exact hy 4
     | 5 => exact hy 5
-  have hd1_face : ∀ z, (tBox root_H_pos_252_H_face).mem z →
+  have hd1_face : ∀ z, (tBox rootHPos252HFace).mem z →
       (qrToQ wLoQR : ℝ) < z 1 → z 1 < (qrToQ (⟨(43 : Int), 19⟩ : QR) : ℝ) → 0 ≤ oxDerivTarget .d2
         cfgF z := by
     intro z hz _ hlt
-    have hz_d1 : (tBox root_H_pos_252_H_d1).mem z := by
+    have hz_d1 : (tBox rootHPos252HD1).mem z := by
       intro i; match i with
       | 0 => exact hz 0
       | 1 => exact ⟨(hz 1).1, le_of_lt hlt⟩
@@ -418,8 +418,8 @@ theorem master_H_pos_252_H {cB cA cBb cC a1 b1 : QR}
       | 5 => exact hz 5
     have h0 := hz 0; have h1 := hz 1; have h2 := hz 2; have h3 := hz 3; have h4 := hz 4; have h5 :=
       hz 5
-    simp only [tBox, root_H_pos_252_H_face, vec6, wLoQR, wHiQR, qrToQ_eq_div] at h0 h1 h2 h3 h4 h5
-    refine le_of_lt (oxDerivTarget_d2_mono_B_Bb (cfg0 := cfg_H_pos_252_H_d1) rfl rfl hB_bounds.2.1
+    simp only [tBox, rootHPos252HFace, vec6, wLoQR, wHiQR, qrToQ_eq_div] at h0 h1 h2 h3 h4 h5
+    refine le_of_lt (oxDerivTarget_d2_mono_B_Bb (cfg0 := cfgHPos252HD1) rfl rfl hB_bounds.2.1
       hBb (by linarith) (by linarith) ?_ ?_ (d1_H_pos_252_H z hz_d1))
     · exact
         upsX_pos_of_bounds (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
@@ -427,10 +427,10 @@ theorem master_H_pos_252_H {cB cA cBb cC a1 b1 : QR}
     · exact dXPartY2_pos (by linarith) (by linarith) (by linarith) (by linarith)
         (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by
           linarith) (by linarith)
-  have hd2_face : ∀ z, (tBox root_H_pos_252_H_face).mem z →
+  have hd2_face : ∀ z, (tBox rootHPos252HFace).mem z →
       (qrToQ (⟨(43 : Int), 19⟩ : QR) : ℝ) ≤ z 1 → 0 ≤ oxD2WingTarget cfgF z := by
     intro z hz hge
-    have hz_d2 : (tBox root_H_pos_252_H_d2).mem z := by
+    have hz_d2 : (tBox rootHPos252HD2).mem z := by
       intro i; match i with
       | 0 => exact hz 0
       | 1 => exact ⟨hge, (hz 1).2⟩
@@ -438,32 +438,32 @@ theorem master_H_pos_252_H {cB cA cBb cC a1 b1 : QR}
       | 3 => exact hz 3
       | 4 => exact hz 4
       | 5 => exact hz 5
-    have hz_qh : (tBox root_QH_H_merged_d2_lo).mem z := by
+    have hz_qh : (tBox rootQHHMergedD2Lo).mem z := by
       intro i; match i with
       | 0 => exact hz 0
       | 1 => exact hz 1
       | 2 => exact hz 2
-      | 3 => have h3 := hz 3; simp only [tBox, root_H_pos_252_H_face, root_QH_H_merged_d2_lo, vec6,
+      | 3 => have h3 := hz 3; simp only [tBox, rootHPos252HFace, rootQHHMergedD2Lo, vec6,
         qrToQ_eq_div] at h3 ⊢; constructor <;> linarith
       | 4 => exact hz 4
       | 5 => exact hz 5
-    refine le_of_lt (oxD2WingTarget_pos_of_endpoints (cfgLo := cfgH_HL_d2_lo) (cfgHi :=
-      cfg_H_pos_252_H_d2) rfl rfl rfl rfl ?_ hB_bounds.2.1 (d2_H_HL_lo z hz_qh) (d2_H_pos_252_H z
+    refine le_of_lt (oxD2WingTarget_pos_of_endpoints (cfgLo := cfgHHLD2Lo) (cfgHi :=
+      cfgHPos252HD2) rfl rfl rfl rfl ?_ hB_bounds.2.1 (d2_H_HL_lo z hz_qh) (d2_H_pos_252_H z
       hz_d2))
-    have h0 : (qrVal cfgH_HL_d2_lo.cB : ℝ) ≤ (qrVal cdLo_H_pos_252_H : ℝ) := by
-      dsimp [cfgH_HL_d2_lo, cdLo_H_pos_252_H]; simp only [qrVal_eq_div]; norm_num
+    have h0 : (qrVal cfgHHLD2Lo.cB : ℝ) ≤ (qrVal cdLoHPos252H : ℝ) := by
+      dsimp [cfgHHLD2Lo, cdLoHPos252H]; simp only [qrVal_eq_div]; norm_num
     linarith [hB_bounds.1]
   have hcorners : ∀ k : Fin 7, 0 < oxGenFCfg cfgF (cornerVec6 k (y 0) (y 3)) := by
     rw [hy3eq]
     exact oxGenFCfg_corner_pos_of_bern true true false true
-      cdLo_H_pos_252_H cdHi_H_pos_252_H pLo_H_pos_252_H pHi_H_pos_252_H
+      cdLoHPos252H cdHiHPos252H pLoHPos252H pHiHPos252H
       cB cA cBb cC a1 b1 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩
       hbern (y 0) _ hy0l hy0h le_rfl le_rfl
       (fun k => m2d_H_pos_252_H_lo k (y 0) _ (le_trans hsub1.1 hy0l) (le_trans hy0h hsub1.2) le_rfl
         le_rfl)
       (fun k => m2d_H_pos_252_H_hi k (y 0) _ (le_trans hsub1.1 hy0l) (le_trans hy0h hsub1.2) le_rfl
         le_rfl)
-  exact ox_wing_collapse_7corners_pt cfgF root_H_pos_252_H_face hrootF_B rfl
+  exact ox_wing_collapse_7corners_pt cfgF rootHPos252HFace hrootF_B rfl
     ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩
     (qrToQ (⟨(43 : Int), 19⟩ : QR) : ℝ)
     (by dsimp [wLoQR]; simp only [qrVal_eq_div, qrToQ_eq_div]; norm_num)
@@ -473,7 +473,7 @@ theorem master_H_pos_252_H {cB cA cBb cC a1 b1 : QR}
 /-- **Master Theorem M4c (`H_pos_258_H`)**: covers `nliOx3q1h_n1_i14` (`y4`-pin to `2.5854` +
 2-piece `d1+d2` wing collapse). -/
 theorem master_H_pos_258_H {cA cC : QR}
-    (hbern : checkSlice7Corners cdLo_H_pos_258_H cdHi_H_pos_258_H pLo_H_pos_258_H pHi_H_pos_258_H
+    (hbern : checkSlice7Corners cdLoHPos258H cdHiHPos258H pLoHPos258H pHiHPos258H
       true ⟨(63583 : Int), 499999⟩ cA ⟨(947 : Int), 249999⟩ cC
       ⟨(12927 : Int), 4999⟩ ⟨(6627 : Int), 2499⟩ ⟨(12927 : Int), 4999⟩ ⟨(12927 : Int), 4999⟩ = true)
     {x : Fin 6 → ℝ}
@@ -492,42 +492,42 @@ theorem master_H_pos_258_H {cA cC : QR}
   have h252_le_258 : (qrToQ (⟨(63 : Int), 24⟩ : QR) : ℝ) ≤ (qrToQ (⟨(12927 : Int), 4999⟩ : QR) : ℝ)
     := by
     simp only [qrToQ_eq_div]; norm_num
-  have hx_pin : (tBox root_H_pos_y4pin_H).mem x := by
+  have hx_pin : (tBox rootHPosY4pinH).mem x := by
     intro i; match i with
-    | 0 => dsimp [tBox, root_H_pos_y4pin_H, vec6]; exact ⟨le_trans h252_le_258 hx0.1, hx0.2⟩
+    | 0 => dsimp [tBox, rootHPosY4pinH, vec6]; exact ⟨le_trans h252_le_258 hx0.1, hx0.2⟩
     | 1 => exact hx1
     | 2 => exact hx2
-    | 3 => dsimp [tBox, root_H_pos_y4pin_H, vec6]; exact ⟨le_trans h252_le_258 hx3.1, hx3.2⟩
+    | 3 => dsimp [tBox, rootHPosY4pinH, vec6]; exact ⟨le_trans h252_le_258 hx3.1, hx3.2⟩
     | 4 => exact hx4
     | 5 => exact hx5
-  have hroot_pin : DerivRootCond cfgS root_H_pos_y4pin_H :=
-    derivRootCond_of_checkDerivRootB cfgS root_H_pos_y4pin_H
+  have hroot_pin : DerivRootCond cfgS rootHPosY4pinH :=
+    derivRootCond_of_checkDerivRootB cfgS rootHPosY4pinH
       (rootB_of_coreB rfl
-        Kepler.Nli.OxCompact.Masters.Shards.Wing_H_pos_All_Tree.hrootB_H_pos_y4pin_H)
-  have hd4_slice : ∀ y, (tBox root_H_pos_y4pin_H).mem y → 0 < oxDerivTarget .d4Full cfgS y := fun y
+        Kepler.Nli.OxCompact.Masters.Shards.WingHPosAllTree.hrootB_H_pos_y4pin_H)
+  have hd4_slice : ∀ y, (tBox rootHPosY4pinH).mem y → 0 < oxDerivTarget .d4Full cfgS y := fun y
     hy =>
-    oxDerivTarget_d4Full_mono_B (cfg0 := cfg_H_pos_y4pin_H) rfl rfl rfl
-      (by dsimp [cfg_H_pos_y4pin_H, cfgS]; simp only [qrToQ_eq_div]; norm_num)
+    oxDerivTarget_d4Full_mono_B (cfg0 := cfgHPosY4pinH) rfl rfl rfl
+      (by dsimp [cfgHPosY4pinH, cfgS]; simp only [qrToQ_eq_div]; norm_num)
       (hroot_pin.coord_pos y hy 0) (hroot_pin.coord_pos y hy 3) (d4_H_pos_H y hy)
-  refine oxDebt_pin_y4_sub cfgS root_H_pos_y4pin_H hroot_pin rfl hd4_slice
+  refine oxDebt_pin_y4_sub cfgS rootHPosY4pinH hroot_pin rfl hd4_slice
     ⟨(12927 : Int), 4999⟩ ⟨(6627 : Int), 2499⟩ ⟨(12927 : Int), 4999⟩ h252_le_258 le_rfl h252_le_258
-    (by dsimp [root_H_pos_y4pin_H, vec6]; simp only [qrToQ_eq_div]; norm_num) ?_ hx_pin hx0 hx3.1
+    (by dsimp [rootHPosY4pinH, vec6]; simp only [qrToQ_eq_div]; norm_num) ?_ hx_pin hx0 hx3.1
   intro y hy hy0l hy0h hy3eq
-  have hrootF_B : checkDerivRootB cfgS root_H_pos_258_H_face = true :=
-    rootB_of_coreB (cfg2 := cfg_H_pos_258_H_d2) rfl hrootB_H_pos_258_H_face
-  have hy_face : (tBox root_H_pos_258_H_face).mem y := by
+  have hrootF_B : checkDerivRootB cfgS rootHPos258HFace = true :=
+    rootB_of_coreB (cfg2 := cfgHPos258HD2) rfl hrootB_H_pos_258_H_face
+  have hy_face : (tBox rootHPos258HFace).mem y := by
     intro i; match i with
     | 0 => exact ⟨hy0l, hy0h⟩
     | 1 => exact hy 1
     | 2 => exact hy 2
-    | 3 => dsimp [tBox, root_H_pos_258_H_face, vec6]; rw [hy3eq]; exact ⟨le_rfl, le_rfl⟩
+    | 3 => dsimp [tBox, rootHPos258HFace, vec6]; rw [hy3eq]; exact ⟨le_rfl, le_rfl⟩
     | 4 => exact hy 4
     | 5 => exact hy 5
-  have hd1_face : ∀ z, (tBox root_H_pos_258_H_face).mem z →
+  have hd1_face : ∀ z, (tBox rootHPos258HFace).mem z →
       (qrToQ wLoQR : ℝ) < z 1 → z 1 < (qrToQ (⟨(43 : Int), 19⟩ : QR) : ℝ) → 0 ≤ oxDerivTarget .d2
         cfgS z := by
     intro z hz _ hlt
-    have hz_d1 : (tBox root_H_pos_258_H_d1).mem z := by
+    have hz_d1 : (tBox rootHPos258HD1).mem z := by
       intro i; match i with
       | 0 => exact hz 0
       | 1 => exact ⟨(hz 1).1, le_of_lt hlt⟩
@@ -535,12 +535,12 @@ theorem master_H_pos_258_H {cA cC : QR}
       | 3 => exact hz 3
       | 4 => exact hz 4
       | 5 => exact hz 5
-    exact le_of_lt (by simpa [oxDerivTarget, oxDerivAlg2, oxDerivCoef, cfgS, cfg_H_pos_258_H_d1]
+    exact le_of_lt (by simpa [oxDerivTarget, oxDerivAlg2, oxDerivCoef, cfgS, cfgHPos258HD1]
       using d1_H_pos_258_H z hz_d1)
-  have hd2_face : ∀ z, (tBox root_H_pos_258_H_face).mem z →
+  have hd2_face : ∀ z, (tBox rootHPos258HFace).mem z →
       (qrToQ (⟨(43 : Int), 19⟩ : QR) : ℝ) ≤ z 1 → 0 ≤ oxD2WingTarget cfgS z := by
     intro z hz hge
-    have hz_d2 : (tBox root_H_pos_258_H_d2).mem z := by
+    have hz_d2 : (tBox rootHPos258HD2).mem z := by
       intro i; match i with
       | 0 => exact hz 0
       | 1 => exact ⟨hge, (hz 1).2⟩
@@ -548,18 +548,18 @@ theorem master_H_pos_258_H {cA cC : QR}
       | 3 => exact hz 3
       | 4 => exact hz 4
       | 5 => exact hz 5
-    rw [oxD2WingTarget_congr (cfg1 := cfgS) (cfg2 := cfg_H_pos_258_H_d2) rfl rfl rfl]
+    rw [oxD2WingTarget_congr (cfg1 := cfgS) (cfg2 := cfgHPos258HD2) rfl rfl rfl]
     exact le_of_lt (d2_H_pos_258_H z hz_d2)
   have hcorners : ∀ k : Fin 7, 0 < oxGenFCfg cfgS (cornerVec6 k (y 0) (y 3)) := by
     rw [hy3eq]
     exact oxGenFCfg_corner_pos_of_bern true true false false
-      cdLo_H_pos_258_H cdHi_H_pos_258_H pLo_H_pos_258_H pHi_H_pos_258_H
+      cdLoHPos258H cdHiHPos258H pLoHPos258H pHiHPos258H
       ⟨(63583 : Int), 499999⟩ cA ⟨(947 : Int), 249999⟩ cC
       ⟨(12927 : Int), 4999⟩ ⟨(6627 : Int), 2499⟩ ⟨(12927 : Int), 4999⟩ ⟨(12927 : Int), 4999⟩
       hbern (y 0) _ hy0l hy0h le_rfl le_rfl
       (fun k => m2d_H_pos_258_H_lo k (y 0) _ hy0l hy0h le_rfl le_rfl)
       (fun k => m2d_H_pos_258_H_lo k (y 0) _ hy0l hy0h le_rfl le_rfl)
-  exact ox_wing_collapse_7corners_pt cfgS root_H_pos_258_H_face hrootF_B rfl
+  exact ox_wing_collapse_7corners_pt cfgS rootHPos258HFace hrootF_B rfl
     ⟨rfl, rfl, rfl, rfl⟩ ⟨rfl, rfl, rfl, rfl⟩
     (qrToQ (⟨(43 : Int), 19⟩ : QR) : ℝ)
     (by dsimp [wLoQR]; simp only [qrVal_eq_div, qrToQ_eq_div]; norm_num)

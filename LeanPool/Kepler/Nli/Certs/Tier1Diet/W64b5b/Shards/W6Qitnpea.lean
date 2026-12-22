@@ -22,21 +22,21 @@ open Kepler.Nli.Engines.RestCompact
 
 
 /-- Residual score configuration for the QITNPEA branch with the first length enabled. -/
-noncomputable def cfg_qit_b11 : RestFormulaCfg :=
+noncomputable def cfgQitB11 : RestFormulaCfg :=
   ⟨⟨1, 1⟩, vec6 true true true false true true, ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩
 
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `specs_qit_b11`. -/
-noncomputable def specs_qit_b11 : List RestAnalyticSpec := [.gamma4 cfg_qit_b11]
+noncomputable def specsQitB11 : List RestAnalyticSpec := [.gamma4 cfgQitB11]
 
 /-- Six-coordinate rational domain for upstream entry `root_qit_b11`. -/
-noncomputable def root_qit_b11 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def rootQitB11 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Six-coordinate rational domain for upstream entry `qit_b11_b2`. -/
-noncomputable def qit_b11_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB11B2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b11_t2`. -/
-noncomputable def qit_b11_t2 : RestTree :=
+noncomputable def qitB11T2 : RestTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (.bisect 3 ⟨(86246617 : Int), 31999999⟩ (.bisect 5 ⟨(202897 :
     Int), 99999⟩ (.k2t 1300 [⟨(452750817193 : Int), 31249999999⟩, ⟨(14488026150177 : Int),
     999999999999⟩, ⟨(13688330297259 : Int), 999999999999⟩, ⟨(762291638957 : Int), 49999999999⟩])
@@ -52,13 +52,13 @@ noncomputable def qit_b11_t2 : RestTree :=
     ⟨(3719580006641 : Int), 249999999999⟩, ⟨(2787629548811 : Int), 199999999999⟩, ⟨(7881257055359 :
     Int), 499999999999⟩]))
 
-theorem qit_b11_ok2 : checkRestTreeAnalytic56 specs_qit_b11 [] [] .id qit_b11_b2 qit_b11_t2 = true := by decide +kernel
+theorem qit_b11_ok2 : checkRestTreeAnalytic56 specsQitB11 [] [] .id qitB11B2 qitB11T2 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b11_b3`. -/
-noncomputable def qit_b11_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB11B3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b11_t3`. -/
-noncomputable def qit_b11_t3 : RestTree :=
+noncomputable def qitB11T3 : RestTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (.bisect 3 ⟨(86246617 : Int), 31999999⟩ (.k2t 1300
     [⟨(14959329895277 : Int), 999999999999⟩, ⟨(7479664947639 : Int), 499999999999⟩, ⟨(219934683631 :
     Int), 15624999999⟩, ⟨(3158698466963 : Int), 199999999999⟩]) (.k2t 1300 [⟨(14858598067403 : Int),
@@ -69,24 +69,24 @@ noncomputable def qit_b11_t3 : RestTree :=
     499999999999⟩, ⟨(15260541183019 : Int), 999999999999⟩, ⟨(224193044013 : Int), 15624999999⟩,
     ⟨(16121195627109 : Int), 999999999999⟩]))
 
-theorem qit_b11_ok3 : checkRestTreeAnalytic56 specs_qit_b11 [] [] .id qit_b11_b3 qit_b11_t3 = true := by decide +kernel
+theorem qit_b11_ok3 : checkRestTreeAnalytic56 specsQitB11 [] [] .id qitB11B3 qitB11T3 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b11_b1`. -/
-noncomputable def qit_b11_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB11B1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b11_t1`. -/
-noncomputable def qit_b11_t1 : RestTree := .bisect 1 ⟨(102897 : Int), 49999⟩ qit_b11_t2 qit_b11_t3
+noncomputable def qitB11T1 : RestTree := .bisect 1 ⟨(102897 : Int), 49999⟩ qitB11T2 qitB11T3
 
-theorem qit_b11_ok1 : checkRestTreeAnalytic56 specs_qit_b11 [] [] .id qit_b11_b1 qit_b11_t1 = true
+theorem qit_b11_ok1 : checkRestTreeAnalytic56 specsQitB11 [] [] .id qitB11B1 qitB11T1 = true
     :=
-  checkRestTreeAnalytic56_bisect_eq qit_b11_b2 qit_b11_b3 (by decide +kernel) qit_b11_ok2
+  checkRestTreeAnalytic56_bisect_eq qitB11B2 qitB11B3 (by decide +kernel) qit_b11_ok2
     qit_b11_ok3
 
 /-- Six-coordinate rational domain for upstream entry `qit_b11_b4`. -/
-noncomputable def qit_b11_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB11B4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b11_t4`. -/
-noncomputable def qit_b11_t4 : RestTree :=
+noncomputable def qitB11T4 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ (.bisect 4 ⟨(102897 : Int), 49999⟩ (.bisect 3 ⟨(86246617 : Int),
     31999999⟩ (.k2t 1300 [⟨(14987672602217 : Int), 999999999999⟩, ⟨(7493836301109 : Int),
     499999999999⟩, ⟨(1765118286583 : Int), 124999999999⟩, ⟨(7903472905347 : Int), 499999999999⟩])
@@ -104,42 +104,42 @@ noncomputable def qit_b11_t4 : RestTree :=
     3124999999⟩, ⟨(15706394665921 : Int), 999999999999⟩, ⟨(14791253711983 : Int), 999999999999⟩,
     ⟨(16571073605263 : Int), 999999999999⟩]))
 
-theorem qit_b11_ok4 : checkRestTreeAnalytic56 specs_qit_b11 [] [] .id qit_b11_b4 qit_b11_t4 = true := by decide +kernel
+theorem qit_b11_ok4 : checkRestTreeAnalytic56 specsQitB11 [] [] .id qitB11B4 qitB11T4 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b11_b0`. -/
-noncomputable def qit_b11_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB11B0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b11_t0`. -/
-noncomputable def qit_b11_t0 : RestTree := .bisect 5 ⟨(102897 : Int), 49999⟩ qit_b11_t1 qit_b11_t4
+noncomputable def qitB11T0 : RestTree := .bisect 5 ⟨(102897 : Int), 49999⟩ qitB11T1 qitB11T4
 
-theorem qit_b11_ok0 : checkRestTreeAnalytic56 specs_qit_b11 [] [] .id qit_b11_b0 qit_b11_t0 = true
+theorem qit_b11_ok0 : checkRestTreeAnalytic56 specsQitB11 [] [] .id qitB11B0 qitB11T0 = true
     :=
-  checkRestTreeAnalytic56_bisect_eq qit_b11_b1 qit_b11_b4 (by decide +kernel) qit_b11_ok1
+  checkRestTreeAnalytic56_bisect_eq qitB11B1 qitB11B4 (by decide +kernel) qit_b11_ok1
     qit_b11_ok4
 
 /-- Interval proof tree for the residual inequality for upstream entry `tree_qit_b11`. -/
-noncomputable abbrev tree_qit_b11 : RestTree := qit_b11_t0
+noncomputable abbrev treeQitB11 : RestTree := qitB11T0
 
-theorem tree_qit_b11_ok : checkRestTreeAnalytic56 specs_qit_b11 [] [] .id root_qit_b11 tree_qit_b11
+theorem tree_qit_b11_ok : checkRestTreeAnalytic56 specsQitB11 [] [] .id rootQitB11 treeQitB11
     = true :=
   qit_b11_ok0
 
 /-- Residual score configuration for the QITNPEA branch with the first length disabled. -/
-noncomputable def cfg_qit_b01 : RestFormulaCfg :=
+noncomputable def cfgQitB01 : RestFormulaCfg :=
   ⟨⟨1, 1⟩, vec6 false true true false true true, ⟨0, 0⟩, ⟨(-57 : Int), 9999⟩, false⟩
 
 /-- Ordered target expressions for the residual inequality checker for upstream entry
 `specs_qit_b01`. -/
-noncomputable def specs_qit_b01 : List RestAnalyticSpec := [.gamma4 cfg_qit_b01]
+noncomputable def specsQitB01 : List RestAnalyticSpec := [.gamma4 cfgQitB01]
 
 /-- Six-coordinate rational domain for upstream entry `root_qit_b01`. -/
-noncomputable def root_qit_b01 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def rootQitB01 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b4`. -/
-noncomputable def qit_b01_b4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB01B4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t4`. -/
-noncomputable def qit_b01_t4 : RestTree :=
+noncomputable def qitB01T4 : RestTree :=
   .bisect 3 ⟨(86246617 : Int), 31999999⟩ (.bisect 0 ⟨(25527 : Int), 9999⟩ (.k2t 1300
     [⟨(14523295888091 : Int), 999999999999⟩, ⟨(3630823972023 : Int), 249999999999⟩, ⟨(6798366534147
     : Int), 499999999999⟩, ⟨(15394190357913 : Int), 999999999999⟩]) (.k2t 1300 [⟨(14456654814839 :
@@ -154,13 +154,13 @@ noncomputable def qit_b01_t4 : RestTree :=
     249999999999⟩]) (.k2t 1300 [⟨(14430489334777 : Int), 999999999999⟩, ⟨(7215244667389 : Int),
     499999999999⟩, ⟨(2708668665287 : Int), 199999999999⟩, ⟨(15266168360939 : Int), 999999999999⟩])))
 
-theorem qit_b01_ok4 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b4 qit_b01_t4 = true := by decide +kernel
+theorem qit_b01_ok4 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B4 qitB01T4 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b5`. -/
-noncomputable def qit_b01_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB01B5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t5`. -/
-noncomputable def qit_b01_t5 : RestTree :=
+noncomputable def qitB01T5 : RestTree :=
   .bisect 3 ⟨(86246617 : Int), 31999999⟩ (.bisect 0 ⟨(25527 : Int), 9999⟩ (.k2t 1300
     [⟨(7459079061749 : Int), 499999999999⟩, ⟨(14918158123499 : Int), 999999999999⟩, ⟨(3504295078929
     : Int), 249999999999⟩, ⟨(98548358131 : Int), 6249999999⟩]) (.k2t 1300 [⟨(14860058982617 : Int),
@@ -171,24 +171,24 @@ noncomputable def qit_b01_t5 : RestTree :=
     Int), 999999999999⟩, ⟨(3683895704183 : Int), 249999999999⟩, ⟨(2747181295283 : Int),
     199999999999⟩, ⟨(3917905013913 : Int), 249999999999⟩]))
 
-theorem qit_b01_ok5 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b5 qit_b01_t5 = true := by decide +kernel
+theorem qit_b01_ok5 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B5 qitB01T5 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b3`. -/
-noncomputable def qit_b01_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB01B3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t3`. -/
-noncomputable def qit_b01_t3 : RestTree := .bisect 4 ⟨(102897 : Int), 49999⟩ qit_b01_t4 qit_b01_t5
+noncomputable def qitB01T3 : RestTree := .bisect 4 ⟨(102897 : Int), 49999⟩ qitB01T4 qitB01T5
 
-theorem qit_b01_ok3 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b3 qit_b01_t3 = true
+theorem qit_b01_ok3 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B3 qitB01T3 = true
     :=
-  checkRestTreeAnalytic56_bisect_eq qit_b01_b4 qit_b01_b5 (by decide +kernel) qit_b01_ok4
+  checkRestTreeAnalytic56_bisect_eq qitB01B4 qitB01B5 (by decide +kernel) qit_b01_ok4
     qit_b01_ok5
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b6`. -/
-noncomputable def qit_b01_b6 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B6 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t6`. -/
-noncomputable def qit_b01_t6 : RestTree :=
+noncomputable def qitB01T6 : RestTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (.bisect 3 ⟨(86246617 : Int), 31999999⟩ (.bisect 0 ⟨(25527 :
     Int), 9999⟩ (.k2t 1300 [⟨(298768767103 : Int), 19999999999⟩, ⟨(14938438355151 : Int),
     999999999999⟩, ⟨(3512977043111 : Int), 249999999999⟩, ⟨(15775226074273 : Int), 999999999999⟩])
@@ -203,24 +203,24 @@ noncomputable def qit_b01_t6 : RestTree :=
     999999999999⟩]) (.k2t 1300 [⟨(15208718839101 : Int), 999999999999⟩, ⟨(7604359419551 : Int),
     499999999999⟩, ⟨(1421266859193 : Int), 99999999999⟩, ⟨(16143429280969 : Int), 999999999999⟩]))
 
-theorem qit_b01_ok6 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b6 qit_b01_t6 = true := by decide +kernel
+theorem qit_b01_ok6 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B6 qitB01T6 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b2`. -/
-noncomputable def qit_b01_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t2`. -/
-noncomputable def qit_b01_t2 : RestTree := .bisect 5 ⟨(102897 : Int), 49999⟩ qit_b01_t3 qit_b01_t6
+noncomputable def qitB01T2 : RestTree := .bisect 5 ⟨(102897 : Int), 49999⟩ qitB01T3 qitB01T6
 
-theorem qit_b01_ok2 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b2 qit_b01_t2 = true
+theorem qit_b01_ok2 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B2 qitB01T2 = true
     :=
-  checkRestTreeAnalytic56_bisect_eq qit_b01_b3 qit_b01_b6 (by decide +kernel) qit_b01_ok3
+  checkRestTreeAnalytic56_bisect_eq qitB01B3 qitB01B6 (by decide +kernel) qit_b01_ok3
     qit_b01_ok6
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b8`. -/
-noncomputable def qit_b01_b8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB01B8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t8`. -/
-noncomputable def qit_b01_t8 : RestTree :=
+noncomputable def qitB01T8 : RestTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (.bisect 3 ⟨(86246617 : Int), 31999999⟩ (.bisect 0 ⟨(25527 :
     Int), 9999⟩ (.k2t 1300 [⟨(14906249658379 : Int), 999999999999⟩, ⟨(745312482919 : Int),
     49999999999⟩, ⟨(7001918892649 : Int), 499999999999⟩, ⟨(1575706460731 : Int), 99999999999⟩])
@@ -236,13 +236,13 @@ noncomputable def qit_b01_t8 : RestTree :=
     Int), 999999999999⟩, ⟨(2832790770227 : Int), 199999999999⟩, ⟨(8062325589939 : Int),
     499999999999⟩]))
 
-theorem qit_b01_ok8 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b8 qit_b01_t8 = true := by decide +kernel
+theorem qit_b01_ok8 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B8 qitB01T8 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b9`. -/
-noncomputable def qit_b01_b9 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B9 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t9`. -/
-noncomputable def qit_b01_t9 : RestTree :=
+noncomputable def qitB01T9 : RestTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (.bisect 3 ⟨(86246617 : Int), 31999999⟩ (.k2t 1300
     [⟨(7649445015183 : Int), 499999999999⟩, ⟨(15298890030367 : Int), 999999999999⟩, ⟨(14364208836851
     : Int), 999999999999⟩, ⟨(16179665534671 : Int), 999999999999⟩]) (.k2t 1300 [⟨(15196098799489 :
@@ -253,35 +253,35 @@ noncomputable def qit_b01_t9 : RestTree :=
     Int), 999999999999⟩, ⟨(7804068562239 : Int), 499999999999⟩, ⟨(14642669365013 : Int),
     999999999999⟩, ⟨(16517267415039 : Int), 999999999999⟩]))
 
-theorem qit_b01_ok9 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b9 qit_b01_t9 = true := by decide +kernel
+theorem qit_b01_ok9 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B9 qitB01T9 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b7`. -/
-noncomputable def qit_b01_b7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t7`. -/
-noncomputable def qit_b01_t7 : RestTree := .bisect 5 ⟨(102897 : Int), 49999⟩ qit_b01_t8 qit_b01_t9
+noncomputable def qitB01T7 : RestTree := .bisect 5 ⟨(102897 : Int), 49999⟩ qitB01T8 qitB01T9
 
-theorem qit_b01_ok7 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b7 qit_b01_t7 = true
+theorem qit_b01_ok7 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B7 qitB01T7 = true
     :=
-  checkRestTreeAnalytic56_bisect_eq qit_b01_b8 qit_b01_b9 (by decide +kernel) qit_b01_ok8
+  checkRestTreeAnalytic56_bisect_eq qitB01B8 qitB01B9 (by decide +kernel) qit_b01_ok8
     qit_b01_ok9
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b1`. -/
-noncomputable def qit_b01_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t1`. -/
-noncomputable def qit_b01_t1 : RestTree := .bisect 1 ⟨(102897 : Int), 49999⟩ qit_b01_t2 qit_b01_t7
+noncomputable def qitB01T1 : RestTree := .bisect 1 ⟨(102897 : Int), 49999⟩ qitB01T2 qitB01T7
 
-theorem qit_b01_ok1 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b1 qit_b01_t1 = true
+theorem qit_b01_ok1 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B1 qitB01T1 = true
     :=
-  checkRestTreeAnalytic56_bisect_eq qit_b01_b2 qit_b01_b7 (by decide +kernel) qit_b01_ok2
+  checkRestTreeAnalytic56_bisect_eq qitB01B2 qitB01B7 (by decide +kernel) qit_b01_ok2
     qit_b01_ok7
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b13`. -/
-noncomputable def qit_b01_b13 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB01B13 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(102897 : Int), 49999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t13`. -/
-noncomputable def qit_b01_t13 : RestTree :=
+noncomputable def qitB01T13 : RestTree :=
   .bisect 3 ⟨(86246617 : Int), 31999999⟩ (.bisect 0 ⟨(26181 : Int), 9999⟩ (.bisect 5 ⟨(202897 :
     Int), 99999⟩ (.k2t 1300 [⟨(14259705401309 : Int), 999999999999⟩, ⟨(1425970540131 : Int),
     99999999999⟩, ⟨(167116429987 : Int), 12499999999⟩, ⟨(15097676270407 : Int), 999999999999⟩])
@@ -301,13 +301,13 @@ noncomputable def qit_b01_t13 : RestTree :=
     Int), 249999999999⟩, ⟨(14229701541253 : Int), 999999999999⟩, ⟨(6627671706379 : Int),
     499999999999⟩, ⟨(1514148879457 : Int), 99999999999⟩])))
 
-theorem qit_b01_ok13 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b13 qit_b01_t13 = true := by decide +kernel
+theorem qit_b01_ok13 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B13 qitB01T13 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b14`. -/
-noncomputable def qit_b01_b14 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB01B14 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t14`. -/
-noncomputable def qit_b01_t14 : RestTree :=
+noncomputable def qitB01T14 : RestTree :=
   .bisect 3 ⟨(86246617 : Int), 31999999⟩ (.bisect 0 ⟨(26181 : Int), 9999⟩ (.k2t 1300 [⟨(591490510883
     : Int), 39999999999⟩, ⟨(3696815693019 : Int), 249999999999⟩, ⟨(13805052920609 : Int),
     999999999999⟩, ⟨(7854088018987 : Int), 499999999999⟩]) (.k2t 1300 [⟨(14699023845113 : Int),
@@ -318,25 +318,25 @@ noncomputable def qit_b01_t14 : RestTree :=
     Int), 499999999999⟩, ⟨(14547234766103 : Int), 999999999999⟩, ⟨(1681753857751 : Int),
     124999999999⟩, ⟨(15563840536459 : Int), 999999999999⟩]))
 
-theorem qit_b01_ok14 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b14 qit_b01_t14 = true := by decide +kernel
+theorem qit_b01_ok14 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B14 qitB01T14 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b12`. -/
-noncomputable def qit_b01_b12 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB01B12 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t12`. -/
-noncomputable def qit_b01_t12 : RestTree :=
-  .bisect 4 ⟨(102897 : Int), 49999⟩ qit_b01_t13 qit_b01_t14
+noncomputable def qitB01T12 : RestTree :=
+  .bisect 4 ⟨(102897 : Int), 49999⟩ qitB01T13 qitB01T14
 
-theorem qit_b01_ok12 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b12 qit_b01_t12 =
+theorem qit_b01_ok12 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B12 qitB01T12 =
     true :=
-  checkRestTreeAnalytic56_bisect_eq qit_b01_b13 qit_b01_b14 (by decide +kernel) qit_b01_ok13
+  checkRestTreeAnalytic56_bisect_eq qitB01B13 qitB01B14 (by decide +kernel) qit_b01_ok13
     qit_b01_ok14
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b15`. -/
-noncomputable def qit_b01_b15 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B15 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t15`. -/
-noncomputable def qit_b01_t15 : RestTree :=
+noncomputable def qitB01T15 : RestTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (.bisect 3 ⟨(86246617 : Int), 31999999⟩ (.bisect 0 ⟨(26181 :
     Int), 9999⟩ (.k2t 1300 [⟨(14819039749011 : Int), 999999999999⟩, ⟨(3704759937253 : Int),
     249999999999⟩, ⟨(3463044680219 : Int), 249999999999⟩, ⟨(3145314120087 : Int), 199999999999⟩])
@@ -351,25 +351,25 @@ noncomputable def qit_b01_t15 : RestTree :=
     999999999999⟩]) (.k2t 1300 [⟨(7533462327171 : Int), 499999999999⟩, ⟨(15066924654343 : Int),
     999999999999⟩, ⟨(13967769942159 : Int), 999999999999⟩, ⟨(16091172732967 : Int), 999999999999⟩]))
 
-theorem qit_b01_ok15 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b15 qit_b01_t15 = true := by decide +kernel
+theorem qit_b01_ok15 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B15 qitB01T15 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b11`. -/
-noncomputable def qit_b01_b11 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B11 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t11`. -/
-noncomputable def qit_b01_t11 : RestTree :=
-  .bisect 5 ⟨(102897 : Int), 49999⟩ qit_b01_t12 qit_b01_t15
+noncomputable def qitB01T11 : RestTree :=
+  .bisect 5 ⟨(102897 : Int), 49999⟩ qitB01T12 qitB01T15
 
-theorem qit_b01_ok11 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b11 qit_b01_t11 =
+theorem qit_b01_ok11 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B11 qitB01T11 =
     true :=
-  checkRestTreeAnalytic56_bisect_eq qit_b01_b12 qit_b01_b15 (by decide +kernel) qit_b01_ok12
+  checkRestTreeAnalytic56_bisect_eq qitB01B12 qitB01B15 (by decide +kernel) qit_b01_ok12
     qit_b01_ok15
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b17`. -/
-noncomputable def qit_b01_b17 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
+noncomputable def qitB01B17 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(102897 : Int), 49999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t17`. -/
-noncomputable def qit_b01_t17 : RestTree :=
+noncomputable def qitB01T17 : RestTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (.bisect 3 ⟨(86246617 : Int), 31999999⟩ (.bisect 0 ⟨(26181 :
     Int), 9999⟩ (.k2t 1300 [⟨(14780921061299 : Int), 999999999999⟩, ⟨(147809210613 : Int),
     9999999999⟩, ⟨(13797450046309 : Int), 999999999999⟩, ⟨(15702917788117 : Int), 999999999999⟩])
@@ -387,13 +387,13 @@ noncomputable def qit_b01_t17 : RestTree :=
     499999999999⟩, ⟨(14982373456823 : Int), 999999999999⟩, ⟨(2784596304997 : Int), 199999999999⟩,
     ⟨(15971650329703 : Int), 999999999999⟩])))
 
-theorem qit_b01_ok17 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b17 qit_b01_t17 = true := by decide +kernel
+theorem qit_b01_ok17 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B17 qitB01T17 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b18`. -/
-noncomputable def qit_b01_b18 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B18 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t18`. -/
-noncomputable def qit_b01_t18 : RestTree :=
+noncomputable def qitB01T18 : RestTree :=
   .bisect 4 ⟨(102897 : Int), 49999⟩ (.bisect 3 ⟨(86246617 : Int), 31999999⟩ (.k2t 1300
     [⟨(7593255904573 : Int), 499999999999⟩, ⟨(15186511809147 : Int), 999999999999⟩, ⟨(14156195078769
     : Int), 999999999999⟩, ⟨(646049438047 : Int), 39999999999⟩]) (.bisect 0 ⟨(26181 : Int), 9999⟩
@@ -406,47 +406,47 @@ noncomputable def qit_b01_t18 : RestTree :=
     (.k2t 1300 [⟨(15489239542083 : Int), 999999999999⟩, ⟨(3872309885521 : Int), 249999999999⟩,
     ⟨(7213016645059 : Int), 499999999999⟩, ⟨(2060501481347 : Int), 124999999999⟩]))
 
-theorem qit_b01_ok18 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b18 qit_b01_t18 = true := by decide +kernel
+theorem qit_b01_ok18 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B18 qitB01T18 = true := by decide +kernel
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b16`. -/
-noncomputable def qit_b01_b16 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B16 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t16`. -/
-noncomputable def qit_b01_t16 : RestTree :=
-  .bisect 5 ⟨(102897 : Int), 49999⟩ qit_b01_t17 qit_b01_t18
+noncomputable def qitB01T16 : RestTree :=
+  .bisect 5 ⟨(102897 : Int), 49999⟩ qitB01T17 qitB01T18
 
-theorem qit_b01_ok16 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b16 qit_b01_t16 =
+theorem qit_b01_ok16 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B16 qitB01T16 =
     true :=
-  checkRestTreeAnalytic56_bisect_eq qit_b01_b17 qit_b01_b18 (by decide +kernel) qit_b01_ok17
+  checkRestTreeAnalytic56_bisect_eq qitB01B17 qitB01B18 (by decide +kernel) qit_b01_ok17
     qit_b01_ok18
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b10`. -/
-noncomputable def qit_b01_b10 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B10 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t10`. -/
-noncomputable def qit_b01_t10 : RestTree :=
-  .bisect 1 ⟨(102897 : Int), 49999⟩ qit_b01_t11 qit_b01_t16
+noncomputable def qitB01T10 : RestTree :=
+  .bisect 1 ⟨(102897 : Int), 49999⟩ qitB01T11 qitB01T16
 
-theorem qit_b01_ok10 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b10 qit_b01_t10 =
+theorem qit_b01_ok10 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B10 qitB01T10 =
     true :=
-  checkRestTreeAnalytic56_bisect_eq qit_b01_b11 qit_b01_b16 (by decide +kernel) qit_b01_ok11
+  checkRestTreeAnalytic56_bisect_eq qitB01B11 qitB01B16 (by decide +kernel) qit_b01_ok11
     qit_b01_ok16
 
 /-- Six-coordinate rational domain for upstream entry `qit_b01_b0`. -/
-noncomputable def qit_b01_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
+noncomputable def qitB01B0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(43833817 : Int), 15999999⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩⟩
 
 /-- Interval proof tree for the residual inequality for upstream entry `qit_b01_t0`. -/
-noncomputable def qit_b01_t0 : RestTree := .bisect 0 ⟨(12927 : Int), 4999⟩ qit_b01_t1 qit_b01_t10
+noncomputable def qitB01T0 : RestTree := .bisect 0 ⟨(12927 : Int), 4999⟩ qitB01T1 qitB01T10
 
-theorem qit_b01_ok0 : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id qit_b01_b0 qit_b01_t0 = true
+theorem qit_b01_ok0 : checkRestTreeAnalytic56 specsQitB01 [] [] .id qitB01B0 qitB01T0 = true
     :=
-  checkRestTreeAnalytic56_bisect_eq qit_b01_b1 qit_b01_b10 (by decide +kernel) qit_b01_ok1
+  checkRestTreeAnalytic56_bisect_eq qitB01B1 qitB01B10 (by decide +kernel) qit_b01_ok1
     qit_b01_ok10
 
 /-- Interval proof tree for the residual inequality for upstream entry `tree_qit_b01`. -/
-noncomputable abbrev tree_qit_b01 : RestTree := qit_b01_t0
+noncomputable abbrev treeQitB01 : RestTree := qitB01T0
 
-theorem tree_qit_b01_ok : checkRestTreeAnalytic56 specs_qit_b01 [] [] .id root_qit_b01 tree_qit_b01
+theorem tree_qit_b01_ok : checkRestTreeAnalytic56 specsQitB01 [] [] .id rootQitB01 treeQitB01
     = true :=
   qit_b01_ok0
 

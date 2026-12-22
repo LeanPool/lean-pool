@@ -29,14 +29,14 @@ open scoped Pointwise
 
 theorem LEAF_RANKING_LEMMA (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
     (hn : 0 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V ul) n) (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) :
-    ∃ f : ℕ → V3, f '' (univ : Set ℕ) = s_leaf V ul ∧ (∀ i, f (i + n) = f i) ∧
+    (hsize : HasSizeP25 (sLeaf V ul) n) (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) :
+    ∃ f : ℕ → V3, f '' (univ : Set ℕ) = sLeaf V ul ∧ (∀ i, f (i + n) = f i) ∧
       (∀ i j, i < n → j < n → i < j →
         azim (elV ul 0) (elV ul 1) w0 (f i) < azim (elV ul 0) (elV ul 1) w0 (f j)) := by
   classical
   obtain ⟨g, himg, hmono⟩ := STRICT_SORT_FINITE (α := V3)
     (lt := fun v w => azim (elV ul 0) (elV ul 1) w0 v ≤ azim (elV ul 0) (elV ul 1) w0 w)
-    (s_leaf V ul) n
+    (sLeaf V ul) n
     (fun x y hx hy h1 h2 => p25_leaf_azim_inj V ul w0 x y hp hs hnc hx hy (le_antisymm h1 h2))
     (fun _ _ _ _ _ _ => le_trans) hsize
   refine ⟨fun i => g (i % n + 1), ?_, fun i => by simp [Nat.add_mod_right], fun i j hi hj hij => ?_⟩
@@ -50,16 +50,16 @@ theorem LEAF_RANKING_LEMMA (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
       not_le.mp (hmono (i + 1) (j + 1) ⟨by omega, by omega⟩ ⟨by omega, by omega⟩ (by omega))
 
 theorem S_LEAF_SET (V : Set V3) (ul : List V3) :
-    s_leaf V ul = {u | leaf V [elV ul 0, elV ul 1, u] ∧
+    sLeaf V ul = {u | leaf V [elV ul 0, elV ul 1, u] ∧
       (ccKe V [elV ul 0, elV ul 1, u] = 4 ∨ ccKe V [elV ul 1, elV ul 0, u] = 4)} := rfl
 
 theorem LEAF_RANK_COLLINEAR (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (k : ℕ) (hp : Packing V) (hs : saturated V) (hr : leaf_rank V ul w0 n f) :
+    (k : ℕ) (hp : Packing V) (hs : saturated V) (hr : leafRank V ul w0 n f) :
     ¬ Collinear3 (elV ul 0) (elV ul 1) (f k) :=
   s_leaf_collinear V ul (f k) hp hs (hr.1 ▸ ⟨k, Set.mem_univ _, rfl⟩)
 
 theorem S_LEAF_SUBSET_PACKING (V : Set V3) (ul : List V3) (hp : Packing V)
-    (hs : saturated V) : s_leaf V ul ⊆ V := by
+    (hs : saturated V) : sLeaf V ul ⊆ V := by
   let _ := hp; let _ := hs
   intro x hx
   exact (hx.1.1.2 [elV ul 0, elV ul 1, x] ⟨⟨[], rfl⟩, by simp⟩).2.1 (by simp)
@@ -87,7 +87,7 @@ theorem p25_not_affdep3 {a b x : V3} (hab : a ≠ b) (hax : a ≠ x) (_hbx : b �
       rw [hc.symm, smul_smul, inv_mul_cancel₀ hc0, one_smul]⟩)
 
 theorem S_LEAF_BOUNDED (V : Set V3) (ul : List V3) (hp : Packing V) (hs : saturated V) :
-    s_leaf V ul ⊆ Metric.ball (elV ul 0) (2 * Real.sqrt 2) := by
+    sLeaf V ul ⊆ Metric.ball (elV ul 0) (2 * Real.sqrt 2) := by
   intro x hx
   have hnc := s_leaf_collinear V ul x hp hs hx
   have haff := p25_not_affdep3 (ne₁₂_of_not_collinear hnc) (ne₁₃_of_not_collinear hnc)
@@ -103,7 +103,7 @@ theorem S_LEAF_BOUNDED (V : Set V3) (ul : List V3) (hp : Packing V) (hs : satura
   rw [Metric.mem_ball, dist_comm]; linarith
 
 theorem S_LEAF_FINITE (V : Set V3) (ul : List V3) (hp : Packing V) (hs : saturated V) :
-    (s_leaf V ul).Finite :=
+    (sLeaf V ul).Finite :=
   (hp.finite_inter_ball (2 * Real.sqrt 2 + ‖(elV ul 0 : V3)‖ + 1)).subset fun x hx => by
     have hbc := S_LEAF_BOUNDED V ul hp hs hx
     simp only [Metric.mem_ball, dist_eq_norm] at hbc
@@ -113,7 +113,7 @@ theorem S_LEAF_FINITE (V : Set V3) (ul : List V3) (hp : Packing V) (hs : saturat
     simp only [Metric.mem_ball, dist_zero_right]; linarith
 
 theorem S_LEAF_SYM (V : Set V3) (u0 u1 : V3) (hp : Packing V) (hs : saturated V) :
-    s_leaf V [u1, u0] = s_leaf V [u0, u1] := by
+    sLeaf V [u1, u0] = sLeaf V [u0, u1] := by
   ext u
   change (leaf V [u1, u0, u] ∧ (ccKe V [u1, u0, u] = 4 ∨ ccKe V [u0, u1, u] = 4)) ↔
     (leaf V [u0, u1, u] ∧ (ccKe V [u0, u1, u] = 4 ∨ ccKe V [u1, u0, u] = 4))
@@ -122,7 +122,7 @@ theorem S_LEAF_SYM (V : Set V3) (u0 u1 : V3) (hp : Packing V) (hs : saturated V)
 
 theorem MCELL_AVOID_LEAVES (V : Set V3) (ul : List V3) (X : Set V3) (hp : Packing V)
     (hs : saturated V) (hn : ¬ nullSet X) (hm : X ∈ mcellSet V) :
-    ∃ v, v ∈ X ∧ ∀ u, u ∈ s_leaf V ul → ¬ v ∈ affGe {elV ul 0, elV ul 1} {u} := by
+    ∃ v, v ∈ X ∧ ∀ u, u ∈ sLeaf V ul → ¬ v ∈ affGe {elV ul 0, elV ul 1} {u} := by
   let _ := hm
   by_contra hcon; push Not at hcon
   apply hn
@@ -194,7 +194,7 @@ private theorem p25w3_wedge_disjoint_aux (x y z : V3) (n : ℕ) (g : ℕ → V3)
 
 private theorem p25w3_wedge_disjoint_leaves (V : Set V3) (ul : List V3) (w0 : V3)
     (n : ℕ) (f : ℕ → V3) (hp : Packing V) (hs : saturated V)
-    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leaf_rank V ul w0 n f) :
+    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leafRank V ul w0 n f) :
     ∀ i j, i < n → j < n → i ≠ j →
       (wedge (elV ul 0) (elV ul 1) (f i) (f (i + 1)) ∩
         wedge (elV ul 0) (elV ul 1) (f j) (f (j + 1))) = ∅ := by
@@ -217,8 +217,8 @@ private theorem p25w3_wedge_disjoint_leaves (V : Set V3) (ul : List V3) (w0 : V3
     simpa [g] using p25w3_wedge_disjoint_aux _ _ w0 n g hnc h2 h3 h4 (by omega) hj' hi'
 
 theorem MCELL_WEDGE_UNIQUE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (X : Set V3) (hp : Packing V) (hs : saturated V) (hsize : HasSizeP25 (s_leaf V ul) n)
-    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leaf_rank V ul w0 n f)
+    (X : Set V3) (hp : Packing V) (hs : saturated V) (hsize : HasSizeP25 (sLeaf V ul) n)
+    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leafRank V ul w0 n f)
     (hm : X ∈ mcellSet V) (hn : ¬ nullSet X) (he : {elV ul 0, elV ul 1} ∈ edgeX V X) :
     ∀ i j, i < n → j < n →
       X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1)) →
@@ -247,11 +247,11 @@ theorem MCELL_WEDGE_UNIQUE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : 
       _)
 
 theorem LEAF_RANK_PERIODIC (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hr : leaf_rank V ul w0 n f) : periodic f n := hr.2.1
+    (hr : leafRank V ul w0 n f) : periodic f n := hr.2.1
 
 theorem LEAF_RANK_AZIM_INJ (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i j : ℕ) (hs : saturated V) (hp : Packing V) (hn : n ≠ 0)
-    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leaf_rank V ul w0 n f) :
+    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leafRank V ul w0 n f) :
     (azim (elV ul 0) (elV ul 1) (f i) (f j) = 0 ↔ i % n = j % n) := by
   have hper := LEAF_RANK_PERIODIC V ul w0 n f hr
   have hcol := fun k => LEAF_RANK_COLLINEAR V ul w0 n f k hp hs hr
@@ -272,7 +272,7 @@ theorem LEAF_RANK_AZIM_INJ (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : 
     linarith
 
 theorem LEAF_RANK_AZIM_NZ (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (i : ℕ) (hs : saturated V) (hp : Packing V) (hr : leaf_rank V ul w0 n f)
+    (i : ℕ) (hs : saturated V) (hp : Packing V) (hr : leafRank V ul w0 n f)
     (hn : 1 < n) (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) :
     ¬ (azim (elV ul 0) (elV ul 1) (f i) (f (i + 1)) = 0) := by
   rw [LEAF_RANK_AZIM_INJ V ul w0 n f i (i + 1) hs hp (by omega) hnc hr]
@@ -299,13 +299,13 @@ theorem p25w5_affGt_le_affGe (s t : Set V3) : affGt s t ⊆ affGe s t :=
 
 theorem MCELL_IN_WEDGE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (X : Set V3) (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V ul) n) (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0)
-    (hr : leaf_rank V ul w0 n f) (hm : X ∈ mcellSet V) (hnn : ¬ nullSet X)
+    (hsize : HasSizeP25 (sLeaf V ul) n) (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0)
+    (hr : leafRank V ul w0 n f) (hm : X ∈ mcellSet V) (hnn : ¬ nullSet X)
     (he : {elV ul 0, elV ul 1} ∈ edgeX V X) :
     ∃ i, i < n ∧ X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1)) := by
   classical
   let _ := hsize
-  have hfleaf : ∀ j, f j ∈ s_leaf V ul := fun j => hr.1 ▸ ⟨j, Set.mem_univ _, rfl⟩
+  have hfleaf : ∀ j, f j ∈ sLeaf V ul := fun j => hr.1 ▸ ⟨j, Set.mem_univ _, rfl⟩
   have hleaf : ∀ j, leaf V [elV ul 0, elV ul 1, f j] := fun j => s_leaf_leaf V ul (f j) (hfleaf j)
   have hcol : ∀ j, ¬ Collinear3 (elV ul 0) (elV ul 1) (f j) := fun j =>
     LEAF_RANK_COLLINEAR V ul w0 n f j hp hs hr
@@ -376,12 +376,12 @@ theorem MCELL_IN_WEDGE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ 
     (LEAF_RANK_AZIM_NZ V ul w0 n f i hs hp hr hn hnc) ⟨v, hvX, hvw⟩⟩
 
 theorem LEAF_RANK_REUHADY (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (i : ℕ) (hn : 1 < n) (hp : Packing V) (hs : saturated V) (hsize : HasSizeP25 (s_leaf V ul) n)
-    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leaf_rank V ul w0 n f) :
-    azim_mcell V f (elV ul 0) (elV ul 1) i = azim (elV ul 0) (elV ul 1) (f i) (f (i + 1)) := by
+    (i : ℕ) (hn : 1 < n) (hp : Packing V) (hs : saturated V) (hsize : HasSizeP25 (sLeaf V ul) n)
+    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leafRank V ul w0 n f) :
+    azimMcell V f (elV ul 0) (elV ul 1) i = azim (elV ul 0) (elV ul 1) (f i) (f (i + 1)) := by
   let _ := hsize
   have hleaf : ∀ j, leaf V [elV ul 0, elV ul 1, f j] := fun j =>
-    (show f j ∈ s_leaf V ul from hr.1 ▸ ⟨j, Set.mem_univ _, rfl⟩).1
+    (show f j ∈ sLeaf V ul from hr.1 ▸ ⟨j, Set.mem_univ _, rfl⟩).1
   have hvne : f i ≠ f (i + 1) := fun h => by
     have := LEAF_RANK_AZIM_NZ V ul w0 n f i hs hp hr hn hnc; rw [h] at this; exact this (azim_self _
       _ _)
@@ -389,9 +389,9 @@ theorem LEAF_RANK_REUHADY (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
 
 theorem LEAF_RANK_GG_SUM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (hn : 1 < n) (hp : Packing V) (hs : saturated V)
-    (hsize : HasSizeP25 (s_leaf V ul) n) (h0 : elV ul 0 ∈ V) (h1 : elV ul 1 ∈ V)
-    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leaf_rank V ul w0 n f) :
-    ∑ i ∈ Finset.Icc 0 (n - 1), gg_mcell V f (elV ul 0) (elV ul 1) i =
+    (hsize : HasSizeP25 (sLeaf V ul) n) (h0 : elV ul 0 ∈ V) (h1 : elV ul 1 ∈ V)
+    (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hr : leafRank V ul w0 n f) :
+    ∑ i ∈ Finset.Icc 0 (n - 1), ggMcell V f (elV ul 0) (elV ul 1) i =
       setSum {X | X ∈ mcellSet V ∧ {elV ul 0, elV ul 1} ∈ edgeX V X} fun X =>
         gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {elV ul 0, elV ul 1} X := by
   classical
@@ -586,7 +586,7 @@ theorem MCELL3_DOMAIN (V : Set V3) (ul : List V3) (hs : saturated V) (hp : Packi
         1) ∧
       dist (elV ul 1) (elV ul 2) < 2 * Real.sqrt 2 ∧ dist (elV ul 0) (elV ul 2) < 2 * Real.sqrt 2 ∧
       dist (elV ul 0) (elV ul 1) < 2 * Real.sqrt 2 ∧
-      eta_y (dist (elV ul 0) (elV ul 1)) (dist (elV ul 0) (elV ul 2)) (dist (elV ul 1) (elV ul 2)) <
+      etaAtEdgeLengths (dist (elV ul 0) (elV ul 1)) (dist (elV ul 0) (elV ul 2)) (dist (elV ul 1) (elV ul 2)) <
         Real.sqrt 2 := by
   have hmc : hl (truncateSimplex 2 ul) < Real.sqrt 2 ∧ Real.sqrt 2 ≤ hl ul := by
     by_contra h; exact hn (by simp [mcell3, h, nullSet])
@@ -618,7 +618,7 @@ theorem MCELL3_DOMAIN (V : Set V3) (ul : List V3) (hs : saturated V) (hp : Packi
 
 /-- HOL `TSKAJXY_3`: nonnegativity `gammaX V X lmfun ≥ 0` on non-null 3-cells `mcell3 V ul`. -/
 theorem TSKAJXY_3 (V : Set V3) (X : Set V3) (ul : List V3)
-    (hnl : pack_nonlinear_non_ox3q1h) (hs : saturated V) (hp : Packing V)
+    (hnl : packNonlinearNonOx3q1h) (hs : saturated V) (hp : Packing V)
     (hb : barV V 3 ul) (hX : X = mcell3 V ul) (hn : ¬ nullSet X) :
     gammaX V X lmfun ≥ 0 := by
   let _ := hn
@@ -688,7 +688,7 @@ theorem p25m_card4_ne {a b c d : V3} (h : Set.ncard ({a, b, c, d} : Set V3) = 4)
 theorem MCELL4_LEAF_S_LEAF (V : Set V3) (ul : List V3) (u : V3) (hp : Packing V)
     (hs : saturated V) (hb : barV V 3 ul) (hn : ¬ nullSet (mcell4 V ul))
     (hl' : leaf V [elV ul 0, elV ul 1, u]) (hu : u ∈ ({elV ul 2, elV ul 3} : Set V3)) :
-    u ∈ s_leaf V [elV ul 0, elV ul 1] := by
+    u ∈ sLeaf V [elV ul 0, elV ul 1] := by
   have hne' : mcell4 V ul ≠ ∅ := fun h0 => hn (h0 ▸ measure_empty)
   have htr : ((truncateSimplex 3 ul).toFinset : Set V3) = ({elV ul 0, elV ul 1, elV ul 2, elV ul 3}
     : Set V3) := by
@@ -731,9 +731,9 @@ theorem MCELL4_LEAF_S_LEAF (V : Set V3) (ul : List V3) (u : V3) (hp : Packing V)
 
 theorem S_LEAF_CARD2 (V : Set V3) (ul : List V3) (hp : Packing V) (hs : saturated V)
     (hb : barV V 3 ul) (hn : ¬ nullSet (mcell4 V ul)) :
-    2 ≤ Set.ncard (s_leaf V [elV ul 0, elV ul 1]) := by
+    2 ≤ Set.ncard (sLeaf V [elV ul 0, elV ul 1]) := by
   have h23 := (p25m_card4_ne (MCELL4_CARD4 V ul hp hs hb hn)).2.2.2.2.2
-  have hsub : ({elV ul 2, elV ul 3} : Set V3) ⊆ s_leaf V [elV ul 0, elV ul 1] := by
+  have hsub : ({elV ul 2, elV ul 3} : Set V3) ⊆ sLeaf V [elV ul 0, elV ul 1] := by
     rintro x (rfl | rfl)
     · exact MCELL4_LEAF_S_LEAF V ul _ hp hs hb hn (MCELL4_LEAF2 V ul hp hs hb hn) (by simp)
     · exact MCELL4_LEAF_S_LEAF V ul _ hp hs hb hn (MCELL4_LEAF3 V ul hp hs hb hn) (by simp)
@@ -779,7 +779,7 @@ private theorem p25_elV_mem {ul : List V3} {j : ℕ} (hj : j < ul.length) :
 
 theorem LEAF_RANK_ONTO (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (u : V3) (hp : Packing V) (hs : saturated V) (hb : barV V 3 ul)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hn : n ≠ 0)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f) (hn : n ≠ 0)
     (hnn : ¬ nullSet (mcell4 V ul)) (hu : u ∈ ({elV ul 2, elV ul 3} : Set V3)) :
     ∃ i, i < n ∧ u = f i := by
   have hleaf : leaf V [elV ul 0, elV ul 1, u] := by
@@ -793,7 +793,7 @@ theorem LEAF_RANK_ONTO (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ 
 
 theorem S_LEAF_IN_WEDGE_GE (V : Set V3) (ul : List V3) (u w0 : V3) (n : ℕ)
     (f : ℕ → V3) (j i' : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f)
     (_hl' : leaf V [elV ul 0, elV ul 1, u])
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hu : u = f i') (hi' : i' < n)
@@ -852,7 +852,7 @@ theorem S_LEAF_IN_WEDGE_GE (V : Set V3) (ul : List V3) (u w0 : V3) (n : ℕ)
 
 theorem LEAF_IN_WEDGE_GE (V : Set V3) (ul : List V3) (u w0 : V3) (n : ℕ)
     (f : ℕ → V3) (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f)
     (hl' : leaf V [elV ul 0, elV ul 1, u]) (hb : barV V 3 ul)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hnn : ¬ nullSet (mcell4 V ul)) (hu : u ∈ ({elV ul 2, elV ul 3} : Set V3))
@@ -863,7 +863,7 @@ theorem LEAF_IN_WEDGE_GE (V : Set V3) (ul : List V3) (u w0 : V3) (n : ℕ)
 
 theorem MCELL4_FI_EL (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hnn : ¬ nullSet (mcell4 V ul))
     (hw : mcell4 V ul ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) :
@@ -886,7 +886,7 @@ theorem MCELL4_FI_EL (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ �
 
 theorem MCELL4_FI (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hnn : ¬ nullSet (mcell4 V ul))
     (hw : mcell4 V ul ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) :
@@ -904,7 +904,7 @@ private theorem p25_list4_eq (ul : List V3) (h : ul.length = 4) :
 
 theorem MCELL4_BARV_FI (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hnn : ¬ nullSet (mcell4 V ul))
     (hw : mcell4 V ul ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) :
@@ -1049,7 +1049,7 @@ private theorem p25h4_wedge_ge_almost_disjoint (u0 u1 v1 v2 : V3)
 
 theorem MCELL4_AZIM_LT_PI (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hnn : ¬ nullSet (mcell4 V ul))
     (hw : mcell4 V ul ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) :
@@ -1079,7 +1079,7 @@ theorem MCELL4_AZIM_LT_PI (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
 
 theorem MCELL4_DIHX_AZIM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
     (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hnn : ¬ nullSet (mcell4 V ul))
     (hw : mcell4 V ul ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) :
@@ -1099,10 +1099,10 @@ theorem MCELL4_DIHX_AZIM (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : �
   rw [hD1, ← DIHV_EQ_DIH_Y_4PT_B _ _ _ _ hnc1 hnc2, ← azim_dihv_same hnc1 hnc2 hlt]
 
 theorem LEAF_RANK_HAS_SIZE (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (hn : n ≠ 0) (_hp : Packing V) (_hs : saturated V) (hr : leaf_rank V ul w0 n f)
+    (hn : n ≠ 0) (_hp : Packing V) (_hs : saturated V) (hr : leafRank V ul w0 n f)
     (_hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) :
-    HasSizeP25 (s_leaf V ul) n := by
-  have himg : f '' {i : ℕ | i < n} = s_leaf V ul :=
+    HasSizeP25 (sLeaf V ul) n := by
+  have himg : f '' {i : ℕ | i < n} = sLeaf V ul :=
     (PERIODIC_IMAGE hn (LEAF_RANK_PERIODIC V ul w0 n f hr)).trans hr.1
   have hinj : Set.InjOn f {i : ℕ | i < n} := fun i hi j hj hij => by
     rcases lt_trichotomy i j with hlt | rfl | hgt
@@ -1130,7 +1130,7 @@ private theorem p25_setSum_pair {α : Type*} {a b : α} (hab : a ≠ b) (f : α 
 
 theorem MCELL4_FULL_WEDGE (V : Set V3) (X : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
     (f : ℕ → V3) (i : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (hnn : ¬ nullSet (mcell4 V ul)) (hm : X ∈ mcellSet V)
     (hX : X ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1)))
@@ -1292,11 +1292,11 @@ theorem p25w3_dist_of_pair {a b c d : V3}
 
 theorem MCELL4_GG (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3) (i : ℕ)
     (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f) (hb : barV V 3 ul)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) (hn : 1 < n)
     (_hX : mcell4 V ul = mcell4 V ul) (hnn : ¬ nullSet (mcell4 V ul))
     (hw : mcell4 V ul ⊆ wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1))) :
-    gg_mcell V f (elV ul 0) (elV ul 1) i =
+    ggMcell V f (elV ul 0) (elV ul 1) i =
       gammaX V (mcell4 V ul) lmfun * criticalWeight V (mcell4 V ul) +
         betaBumpV1 V {elV ul 0, elV ul 1} (mcell4 V ul) := by
   have he4 : ({elV ul 0, elV ul 1} : Set V3) ∈ edgeX V (mcell4 V ul) :=
@@ -1310,18 +1310,18 @@ theorem MCELL4_GG (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V
     ext Y; exact ⟨fun ⟨hm, he, hsub⟩ => MCELL4_FULL_WEDGE V Y ul w0 n f i hp hs hr hb hnc hn hnn hm
       hsub he hw,
       fun h => h ▸ ⟨⟨4, ul, BumpP4.MCELL4 V ul, hb⟩, he4, hw⟩⟩
-  unfold gg_mcell
+  unfold ggMcell
   rw [hset]
   have hfin := Set.finite_singleton (mcell4 V ul)
   simp [setSum, hfin]
 
 theorem LEAF_RANK_S_LEAF (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3)
-    (i : ℕ) (hr : leaf_rank V ul w0 n f) : f i ∈ s_leaf V ul :=
+    (i : ℕ) (hr : leafRank V ul w0 n f) : f i ∈ sLeaf V ul :=
   hr.1 ▸ ⟨i, Set.mem_univ _, rfl⟩
 
 theorem CC_CELL_SUBSET_WEDGE (V : Set V3) (ul : List V3) (u0 u1 w0 : V3) (n : ℕ)
     (f : ℕ → V3) (j : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hn : 1 < n)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f) (hn : 1 < n)
     (he : ({u0, u1} : Set V3) = {elV ul 0, elV ul 1})
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) :
     ccCell V [u0, u1, f j] ⊆ wedgeGe (elV ul 0) (elV ul 1) (f j) (f (j + 1)) ∨
@@ -1375,7 +1375,7 @@ theorem CC_CELL_SUBSET_WEDGE (V : Set V3) (ul : List V3) (u0 u1 w0 : V3) (n : �
 
 theorem WEDGE_UNIQUE_CC_CELL (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ)
     (f : ℕ → V3) (i j : ℕ) (hp : Packing V) (hs : saturated V)
-    (hr : leaf_rank V [elV ul 0, elV ul 1] w0 n f) (hn : 1 < n)
+    (hr : leafRank V [elV ul 0, elV ul 1] w0 n f) (hn : 1 < n)
     (hnc : ¬ Collinear3 (elV ul 0) (elV ul 1) w0) :
     ¬ (ccCell V [elV ul 0, elV ul 1, f j] ⊆
           wedgeGe (elV ul 0) (elV ul 1) (f i) (f (i + 1)) ∧

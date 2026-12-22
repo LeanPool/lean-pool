@@ -34,19 +34,19 @@ namespace Kepler.Nli.Tier1Diet.IntervalClose
 open Kepler.Text
 
 -- 3 live polynomial Interval/Cases replacements
-theorem mainEstimate_6184614449_proved : mainEstimate_6184614449 :=
+theorem mainEstimate_6184614449_proved : mainEstimate6184614449 :=
   IntervalPolyClose.mainEstimate_6184614449_proved
-theorem nliLp_JNTEFVP_1_proved : Kepler.Assembly.lpIneqStatement_126 :=
+theorem nliLp_JNTEFVP_1_proved : Kepler.Assembly.lpIneqStatement126 :=
   IntervalPolyClose.nliLp_JNTEFVP_1_proved
-theorem bank_FWGKMBZ_proved : bank_FWGKMBZ := IntervalPolyClose.bank_FWGKMBZ_proved
+theorem bank_FWGKMBZ_proved : bankFWGKMBZ := IntervalPolyClose.bank_FWGKMBZ_proved
 
 -- 3 live 1D/2D transcendental Interval/Cases replacements
-theorem packIneqAWAZLDCD_proved : WAZLDCD_bank := IntervalTrans1D2DClose.packIneqAWAZLDCD_proved
-theorem bank_6096597438b_proved : bank_6096597438b := IntervalTrans1D2DClose.bank_6096597438b_proved
-theorem bank_1965189142a_proved : bank_1965189142a := IntervalTrans1D2DClose.bank_1965189142a_proved
+theorem packIneqAWAZLDCD_proved : WAZLDCDBank := IntervalTrans1D2DClose.packIneqAWAZLDCD_proved
+theorem bank_6096597438b_proved : bank6096597438b := IntervalTrans1D2DClose.bank_6096597438b_proved
+theorem bank_1965189142a_proved : bank1965189142a := IntervalTrans1D2DClose.bank_1965189142a_proved
 
 -- Retained LpCompact L2+ Interval/Cases replacement (active peer reuse)
-theorem mainEstimate_OMKYNLT_3336871894_proved : mainEstimate_OMKYNLT_3336871894 :=
+theorem mainEstimate_OMKYNLT_3336871894_proved : mainEstimateOMKYNLT3336871894 :=
   IntervalOmkClose.mainEstimate_OMKYNLT_3336871894_proved
 
 end Kepler.Nli.Tier1Diet.IntervalClose

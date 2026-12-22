@@ -598,7 +598,7 @@ theorem TreeOKGeo.splitQuad_mixed (hlpineq : LpIneqs)
 
 /-- Unconditional 11-way pentagon combinator under `mixedSplitStep`
 (reusing `split5_cases` + `lpTau_split5_one_diag_ctx` + `lpTau_split5_two_diags_ctx`). -/
-theorem TreeOKGeo.splitPentUncond_mixed (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+theorem TreeOKGeo.splitPentUncond_mixed (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     {g : GraphData} {acc : LpGeoState → Prop}
     {v0 v1 v2 v3 v4 : ℕ} {cs : List LpCaseTree} (hlen : cs.length = 11)
     (h01 : (v0, v1) ∈ listOfDarts g.faces) (h12 : (v1, v2) ∈ listOfDarts g.faces)

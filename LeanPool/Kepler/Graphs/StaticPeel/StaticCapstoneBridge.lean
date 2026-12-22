@@ -87,11 +87,11 @@ theorem kcH_iso_to_fanHypermapIso
 /-- Direct `fgraph`-level S7 classification corollary for any contravening fan. -/
 theorem contravening_staticFgraph_s7
     (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate) :
     ∃ (L : fgraph ℕ) (hL : Kepler.Assembly.GoodList L),
       IsHypermapOfList L (HL L hL) ∧
       HypermapIso (hypermapOfFan 0 V (ESTD V) hfan) (HL L hL) ∧
-      Kepler.Graphs.StaticCert.tameTightS7_fgraph L ∧
+      Kepler.Graphs.StaticCert.tameTightS7Fgraph L ∧
       inIso L {y | y ∈ tameArchiveListsS7} := by
   let : DecidableEq (V3 × V3) := Kepler.Text.dartDecEq3
   obtain ⟨hstp, hS7⟩ := contravening_staticTame_and_s7_tau V hfan hc hlpineq hmain

@@ -20,21 +20,21 @@ open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 
 
 /-- Exact rational parameter for certificate replay for upstream entry `cdLo_Q_L`. -/
-noncomputable def cdLo_Q_L : QR := ⟨(-1149 : Int), 9999⟩
+noncomputable def cdLoQL : QR := ⟨(-1149 : Int), 9999⟩
 /-- Exact rational parameter for certificate replay for upstream entry `cdHi_Q_L`. -/
-noncomputable def cdHi_Q_L : QR := ⟨(13 : Int), 99⟩
+noncomputable def cdHiQL : QR := ⟨(13 : Int), 99⟩
 /-- Two-coordinate quarter-cell root box with the spine on the lower cutoff branch. -/
-noncomputable def root2_Q_L : CBox2 := ⟨vec2 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec2 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def root2QL : CBox2 := ⟨vec2 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩, vec2 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_L_0`. -/
-noncomputable def polyLo_Q_L_0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-162091 : Int), 999999⟩, ⟨(-148583 : Int), 999999⟩, ⟨(-70353 : Int), 999999⟩, ⟨(-12167 : Int), 62499⟩, ⟨(-20423 : Int), 499999⟩, ⟨(-28487 : Int), 39999⟩, ⟨(-11147 : Int), 249999⟩, ⟨(561407 : Int), 999999⟩, ⟨(-122821 : Int), 499999⟩, ⟨(-394703 : Int), 199999⟩, ⟨(-42781 : Int), 999999⟩, ⟨(-16727 : Int), 99999⟩, ⟨(1600781 : Int), 499999⟩, ⟨(-285651 : Int), 999999⟩, ⟨(5130731 : Int), 999999⟩, ⟨(1 : Int), 999999⟩, ⟨(13 : Int), 499999⟩, ⟨(803 : Int), 199999⟩, ⟨(-34459 : Int), 999999⟩, ⟨(-3087 : Int), 249999⟩, ⟨(26114299 : Int), 999999⟩⟩
+noncomputable def polyLoQL0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-162091 : Int), 999999⟩, ⟨(-148583 : Int), 999999⟩, ⟨(-70353 : Int), 999999⟩, ⟨(-12167 : Int), 62499⟩, ⟨(-20423 : Int), 499999⟩, ⟨(-28487 : Int), 39999⟩, ⟨(-11147 : Int), 249999⟩, ⟨(561407 : Int), 999999⟩, ⟨(-122821 : Int), 499999⟩, ⟨(-394703 : Int), 199999⟩, ⟨(-42781 : Int), 999999⟩, ⟨(-16727 : Int), 99999⟩, ⟨(1600781 : Int), 499999⟩, ⟨(-285651 : Int), 999999⟩, ⟨(5130731 : Int), 999999⟩, ⟨(1 : Int), 999999⟩, ⟨(13 : Int), 499999⟩, ⟨(803 : Int), 199999⟩, ⟨(-34459 : Int), 999999⟩, ⟨(-3087 : Int), 249999⟩, ⟨(26114299 : Int), 999999⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_Q_L_0`. -/
-noncomputable def cfgLo_Q_L_0 : Poly2DCfg := ⟨false, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_Q_L_0⟩
+noncomputable def cfgLoQL0 : Poly2DCfg := ⟨false, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoQL0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_Q_L_0`. -/
-noncomputable def polyHi_Q_L_0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(113041 : Int), 499999⟩, ⟨(-543 : Int), 24999⟩, ⟨(79203 : Int), 499999⟩, ⟨(-65411 : Int), 499999⟩, ⟨(67169 : Int), 999999⟩, ⟨(-149313 : Int), 249999⟩, ⟨(-1267 : Int), 999999⟩, ⟨(83179 : Int), 999999⟩, ⟨(-7587 : Int), 39999⟩, ⟨(140907 : Int), 999999⟩, ⟨(-1631 : Int), 999999⟩, ⟨(-537 : Int), 124999⟩, ⟨(50439 : Int), 124999⟩, ⟨(-10613 : Int), 249999⟩, ⟨(3195621 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(1 : Int), 249999⟩, ⟨(13 : Int), 124999⟩, ⟨(6799 : Int), 999999⟩, ⟨(237947 : Int), 499999⟩, ⟨(-473333 : Int), 99999⟩⟩
+noncomputable def polyHiQL0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(113041 : Int), 499999⟩, ⟨(-543 : Int), 24999⟩, ⟨(79203 : Int), 499999⟩, ⟨(-65411 : Int), 499999⟩, ⟨(67169 : Int), 999999⟩, ⟨(-149313 : Int), 249999⟩, ⟨(-1267 : Int), 999999⟩, ⟨(83179 : Int), 999999⟩, ⟨(-7587 : Int), 39999⟩, ⟨(140907 : Int), 999999⟩, ⟨(-1631 : Int), 999999⟩, ⟨(-537 : Int), 124999⟩, ⟨(50439 : Int), 124999⟩, ⟨(-10613 : Int), 249999⟩, ⟨(3195621 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(1 : Int), 249999⟩, ⟨(13 : Int), 124999⟩, ⟨(6799 : Int), 999999⟩, ⟨(237947 : Int), 499999⟩, ⟨(-473333 : Int), 99999⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_Q_L_0`. -/
-noncomputable def cfgHi_Q_L_0 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_Q_L_0⟩
+noncomputable def cfgHiQL0 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiQL0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_L_1`. -/
 noncomputable def polyLo_Q_L_1 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-3503 : Int), 31249⟩, ⟨(-19009 : Int), 249999⟩, ⟨(-2319 : Int), 49999⟩, ⟨(-204271 : Int), 999999⟩, ⟨(-4569 : Int), 499999⟩, ⟨(-352077 : Int), 499999⟩, ⟨(-3021 : Int), 124999⟩, ⟨(-182951 : Int), 999999⟩, ⟨(-378091 : Int), 999999⟩, ⟨(-318911 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
@@ -56,80 +56,80 @@ noncomputable def polyHi_Q_L_2 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(2789
 `cfgHi_Q_L_2`. -/
 noncomputable def cfgHi_Q_L_2 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, polyHi_Q_L_2⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_L_3`. -/
-noncomputable def polyLo_Q_L_3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-16091 : Int), 499999⟩, ⟨(153 : Int), 6249⟩, ⟨(-22 : Int), 3124⟩, ⟨(-220751 : Int), 999999⟩, ⟨(44381 : Int), 499999⟩, ⟨(-191707 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoQL3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-16091 : Int), 499999⟩, ⟨(153 : Int), 6249⟩, ⟨(-22 : Int), 3124⟩, ⟨(-220751 : Int), 999999⟩, ⟨(44381 : Int), 499999⟩, ⟨(-191707 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_Q_L_3`. -/
-noncomputable def cfgLo_Q_L_3 : Poly2DCfg := ⟨false, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_Q_L_3⟩
+noncomputable def cfgLoQL3 : Poly2DCfg := ⟨false, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoQL3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_Q_L_3`. -/
-noncomputable def polyHi_Q_L_3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(36439 : Int), 124999⟩, ⟨(42991 : Int), 499999⟩, ⟨(13071 : Int), 62499⟩, ⟨(-200559 : Int), 999999⟩, ⟨(4361 : Int), 39999⟩, ⟨(-214391 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiQL3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(36439 : Int), 124999⟩, ⟨(42991 : Int), 499999⟩, ⟨(13071 : Int), 62499⟩, ⟨(-200559 : Int), 999999⟩, ⟨(4361 : Int), 39999⟩, ⟨(-214391 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_Q_L_3`. -/
-noncomputable def cfgHi_Q_L_3 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_Q_L_3⟩
+noncomputable def cfgHiQL3 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiQL3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_L_4`. -/
-noncomputable def polyLo_Q_L_4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-43051 : Int), 999999⟩, ⟨(-6027 : Int), 199999⟩, ⟨(-31707 : Int), 999999⟩, ⟨(-28299 : Int), 249999⟩, ⟨(23941 : Int), 249999⟩, ⟨(-463531 : Int), 999999⟩, ⟨(-78799 : Int), 999999⟩, ⟨(23723 : Int), 199999⟩, ⟨(522079 : Int), 999999⟩, ⟨(281153 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoQL4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-43051 : Int), 999999⟩, ⟨(-6027 : Int), 199999⟩, ⟨(-31707 : Int), 999999⟩, ⟨(-28299 : Int), 249999⟩, ⟨(23941 : Int), 249999⟩, ⟨(-463531 : Int), 999999⟩, ⟨(-78799 : Int), 999999⟩, ⟨(23723 : Int), 199999⟩, ⟨(522079 : Int), 999999⟩, ⟨(281153 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_Q_L_4`. -/
-noncomputable def cfgLo_Q_L_4 : Poly2DCfg := ⟨false, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_Q_L_4⟩
+noncomputable def cfgLoQL4 : Poly2DCfg := ⟨false, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoQL4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_Q_L_4`. -/
-noncomputable def polyHi_Q_L_4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(129891 : Int), 499999⟩, ⟨(13303 : Int), 249999⟩, ⟨(28399 : Int), 99999⟩, ⟨(-33417 : Int), 249999⟩, ⟨(4597 : Int), 62499⟩, ⟨(-212367 : Int), 999999⟩, ⟨(-15323 : Int), 249999⟩, ⟨(-53457 : Int), 999999⟩, ⟨(64347 : Int), 999999⟩, ⟨(-1245607 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiQL4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(129891 : Int), 499999⟩, ⟨(13303 : Int), 249999⟩, ⟨(28399 : Int), 99999⟩, ⟨(-33417 : Int), 249999⟩, ⟨(4597 : Int), 62499⟩, ⟨(-212367 : Int), 999999⟩, ⟨(-15323 : Int), 249999⟩, ⟨(-53457 : Int), 999999⟩, ⟨(64347 : Int), 999999⟩, ⟨(-1245607 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_Q_L_4`. -/
-noncomputable def cfgHi_Q_L_4 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_Q_L_4⟩
+noncomputable def cfgHiQL4 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiQL4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_L_5`. -/
-noncomputable def polyLo_Q_L_5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(15761 : Int), 249999⟩, ⟨(12427 : Int), 199999⟩, ⟨(132113 : Int), 999999⟩, ⟨(-201039 : Int), 999999⟩, ⟨(27647 : Int), 199999⟩, ⟨(-10167 : Int), 39999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoQL5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(15761 : Int), 249999⟩, ⟨(12427 : Int), 199999⟩, ⟨(132113 : Int), 999999⟩, ⟨(-201039 : Int), 999999⟩, ⟨(27647 : Int), 199999⟩, ⟨(-10167 : Int), 39999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_Q_L_5`. -/
-noncomputable def cfgLo_Q_L_5 : Poly2DCfg := ⟨false, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_Q_L_5⟩
+noncomputable def cfgLoQL5 : Poly2DCfg := ⟨false, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoQL5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_Q_L_5`. -/
-noncomputable def polyHi_Q_L_5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(348923 : Int), 999999⟩, ⟨(111503 : Int), 999999⟩, ⟨(154707 : Int), 499999⟩, ⟨(-92651 : Int), 499999⟩, ⟨(125161 : Int), 999999⟩, ⟨(-190191 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiQL5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(348923 : Int), 999999⟩, ⟨(111503 : Int), 999999⟩, ⟨(154707 : Int), 499999⟩, ⟨(-92651 : Int), 499999⟩, ⟨(125161 : Int), 999999⟩, ⟨(-190191 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_Q_L_5`. -/
-noncomputable def cfgHi_Q_L_5 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_Q_L_5⟩
+noncomputable def cfgHiQL5 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiQL5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_L_6`. -/
-noncomputable def polyLo_Q_L_6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(189999 : Int), 999999⟩, ⟨(67281 : Int), 499999⟩, ⟨(227457 : Int), 999999⟩, ⟨(-185371 : Int), 999999⟩, ⟨(46151 : Int), 249999⟩, ⟨(-74589 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoQL6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(189999 : Int), 999999⟩, ⟨(67281 : Int), 499999⟩, ⟨(227457 : Int), 999999⟩, ⟨(-185371 : Int), 999999⟩, ⟨(46151 : Int), 249999⟩, ⟨(-74589 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_Q_L_6`. -/
-noncomputable def cfgLo_Q_L_6 : Poly2DCfg := ⟨false, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLo_Q_L_6⟩
+noncomputable def cfgLoQL6 : Poly2DCfg := ⟨false, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLoQL6⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_Q_L_6`. -/
-noncomputable def polyHi_Q_L_6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(28751 : Int), 62499⟩, ⟨(23149 : Int), 124999⟩, ⟨(375611 : Int), 999999⟩, ⟨(-91611 : Int), 499999⟩, ⟨(4201 : Int), 24999⟩, ⟨(-180569 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiQL6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(28751 : Int), 62499⟩, ⟨(23149 : Int), 124999⟩, ⟨(375611 : Int), 999999⟩, ⟨(-91611 : Int), 499999⟩, ⟨(4201 : Int), 24999⟩, ⟨(-180569 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_Q_L_6`. -/
-noncomputable def cfgHi_Q_L_6 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHi_Q_L_6⟩
+noncomputable def cfgHiQL6 : Poly2DCfg := ⟨false, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHiQL6⟩
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry `pLo_Q_L`. -/
-noncomputable def pLo_Q_L : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyLo_Q_L_0
+noncomputable def pLoQL : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyLoQL0
   | ⟨1, _⟩ => polyLo_Q_L_1
   | ⟨2, _⟩ => polyLo_Q_L_2
-  | ⟨3, _⟩ => polyLo_Q_L_3
-  | ⟨4, _⟩ => polyLo_Q_L_4
-  | ⟨5, _⟩ => polyLo_Q_L_5
-  | ⟨6, _⟩ => polyLo_Q_L_6
+  | ⟨3, _⟩ => polyLoQL3
+  | ⟨4, _⟩ => polyLoQL4
+  | ⟨5, _⟩ => polyLoQL5
+  | ⟨6, _⟩ => polyLoQL6
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry `pHi_Q_L`. -/
-noncomputable def pHi_Q_L : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyHi_Q_L_0
+noncomputable def pHiQL : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyHiQL0
   | ⟨1, _⟩ => polyHi_Q_L_1
   | ⟨2, _⟩ => polyHi_Q_L_2
-  | ⟨3, _⟩ => polyHi_Q_L_3
-  | ⟨4, _⟩ => polyHi_Q_L_4
-  | ⟨5, _⟩ => polyHi_Q_L_5
-  | ⟨6, _⟩ => polyHi_Q_L_6
+  | ⟨3, _⟩ => polyHiQL3
+  | ⟨4, _⟩ => polyHiQL4
+  | ⟨5, _⟩ => polyHiQL5
+  | ⟨6, _⟩ => polyHiQL6
 
 /-- Exact rational parameter for certificate replay for upstream entry `cdLo_Q_H`. -/
-noncomputable def cdLo_Q_H : QR := ⟨(-443 : Int), 2499⟩
+noncomputable def cdLoQH : QR := ⟨(-443 : Int), 2499⟩
 /-- Exact rational parameter for certificate replay for upstream entry `cdHi_Q_H`. -/
-noncomputable def cdHi_Q_H : QR := ⟨(13 : Int), 99⟩
+noncomputable def cdHiQH : QR := ⟨(13 : Int), 99⟩
 /-- Two-coordinate quarter-cell root box with the spine on the upper cutoff branch. -/
-noncomputable def root2_Q_H : CBox2 := ⟨vec2 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec2 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩⟩
+noncomputable def root2QH : CBox2 := ⟨vec2 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩, vec2 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_H_0`. -/
-noncomputable def polyLo_Q_H_0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-66941 : Int), 249999⟩, ⟨(-17583 : Int), 499999⟩, ⟨(-123181 : Int), 999999⟩, ⟨(-37861 : Int), 62499⟩, ⟨(-158817 : Int), 999999⟩, ⟨(-206709 : Int), 499999⟩, ⟨(-7650547 : Int), 999999⟩, ⟨(-2667383 : Int), 999999⟩, ⟨(-1122393 : Int), 999999⟩, ⟨(-9093 : Int), 7999⟩, ⟨(-42641293 : Int), 999999⟩, ⟨(-2070753 : Int), 99999⟩, ⟨(-2499249 : Int), 499999⟩, ⟨(445097 : Int), 249999⟩, ⟨(-1019323 : Int), 249999⟩, ⟨(453261 : Int), 249999⟩, ⟨(2960829 : Int), 999999⟩, ⟨(3867247 : Int), 999999⟩, ⟨(-131987 : Int), 19999⟩, ⟨(2810411 : Int), 199999⟩, ⟨(-2593219 : Int), 499999⟩⟩
+noncomputable def polyLoQH0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-66941 : Int), 249999⟩, ⟨(-17583 : Int), 499999⟩, ⟨(-123181 : Int), 999999⟩, ⟨(-37861 : Int), 62499⟩, ⟨(-158817 : Int), 999999⟩, ⟨(-206709 : Int), 499999⟩, ⟨(-7650547 : Int), 999999⟩, ⟨(-2667383 : Int), 999999⟩, ⟨(-1122393 : Int), 999999⟩, ⟨(-9093 : Int), 7999⟩, ⟨(-42641293 : Int), 999999⟩, ⟨(-2070753 : Int), 99999⟩, ⟨(-2499249 : Int), 499999⟩, ⟨(445097 : Int), 249999⟩, ⟨(-1019323 : Int), 249999⟩, ⟨(453261 : Int), 249999⟩, ⟨(2960829 : Int), 999999⟩, ⟨(3867247 : Int), 999999⟩, ⟨(-131987 : Int), 19999⟩, ⟨(2810411 : Int), 199999⟩, ⟨(-2593219 : Int), 499999⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_Q_H_0`. -/
-noncomputable def cfgLo_Q_H_0 : Poly2DCfg := ⟨false, false, true, ⟨(-443 : Int), 2499⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_Q_H_0⟩
+noncomputable def cfgLoQH0 : Poly2DCfg := ⟨false, false, true, ⟨(-443 : Int), 2499⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoQH0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_Q_H_0`. -/
-noncomputable def polyHi_Q_H_0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(235539 : Int), 999999⟩, ⟨(151079 : Int), 999999⟩, ⟨(166143 : Int), 999999⟩, ⟨(-28827 : Int), 499999⟩, ⟨(21391 : Int), 199999⟩, ⟨(-455263 : Int), 999999⟩, ⟨(791 : Int), 39999⟩, ⟨(-134761 : Int), 999999⟩, ⟨(-402971 : Int), 499999⟩, ⟨(-250339 : Int), 499999⟩, ⟨(-4249029 : Int), 999999⟩, ⟨(312053 : Int), 249999⟩, ⟨(-743127 : Int), 999999⟩, ⟨(229117 : Int), 199999⟩, ⟨(3517729 : Int), 999999⟩, ⟨(26669 : Int), 124999⟩, ⟨(236089 : Int), 499999⟩, ⟨(-191177 : Int), 499999⟩, ⟨(1502427 : Int), 499999⟩, ⟨(12452693 : Int), 999999⟩, ⟨(8435637 : Int), 999999⟩⟩
+noncomputable def polyHiQH0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(235539 : Int), 999999⟩, ⟨(151079 : Int), 999999⟩, ⟨(166143 : Int), 999999⟩, ⟨(-28827 : Int), 499999⟩, ⟨(21391 : Int), 199999⟩, ⟨(-455263 : Int), 999999⟩, ⟨(791 : Int), 39999⟩, ⟨(-134761 : Int), 999999⟩, ⟨(-402971 : Int), 499999⟩, ⟨(-250339 : Int), 499999⟩, ⟨(-4249029 : Int), 999999⟩, ⟨(312053 : Int), 249999⟩, ⟨(-743127 : Int), 999999⟩, ⟨(229117 : Int), 199999⟩, ⟨(3517729 : Int), 999999⟩, ⟨(26669 : Int), 124999⟩, ⟨(236089 : Int), 499999⟩, ⟨(-191177 : Int), 499999⟩, ⟨(1502427 : Int), 499999⟩, ⟨(12452693 : Int), 999999⟩, ⟨(8435637 : Int), 999999⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_Q_H_0`. -/
-noncomputable def cfgHi_Q_H_0 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_Q_H_0⟩
+noncomputable def cfgHiQH0 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiQH0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_H_1`. -/
 noncomputable def polyLo_Q_H_1 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-204977 : Int), 999999⟩, ⟨(-56029 : Int), 499999⟩, ⟨(-155787 : Int), 999999⟩, ⟨(-2103117 : Int), 999999⟩, ⟨(-582941 : Int), 999999⟩, ⟨(-742407 : Int), 999999⟩, ⟨(-5403483 : Int), 999999⟩, ⟨(-7295447 : Int), 999999⟩, ⟨(-90457 : Int), 199999⟩, ⟨(-231769 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
@@ -151,80 +151,80 @@ noncomputable def polyHi_Q_H_2 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(278
 `cfgHi_Q_H_2`. -/
 noncomputable def cfgHi_Q_H_2 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, polyHi_Q_H_2⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_H_3`. -/
-noncomputable def polyLo_Q_H_3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-111933 : Int), 999999⟩, ⟨(5883 : Int), 49999⟩, ⟨(3909 : Int), 999999⟩, ⟨(-292389 : Int), 999999⟩, ⟨(39233 : Int), 124999⟩, ⟨(-27619 : Int), 124999⟩, ⟨(1782853 : Int), 999999⟩, ⟨(875253 : Int), 999999⟩, ⟨(-145257 : Int), 199999⟩, ⟨(-180873 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoQH3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-111933 : Int), 999999⟩, ⟨(5883 : Int), 49999⟩, ⟨(3909 : Int), 999999⟩, ⟨(-292389 : Int), 999999⟩, ⟨(39233 : Int), 124999⟩, ⟨(-27619 : Int), 124999⟩, ⟨(1782853 : Int), 999999⟩, ⟨(875253 : Int), 999999⟩, ⟨(-145257 : Int), 199999⟩, ⟨(-180873 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_Q_H_3`. -/
-noncomputable def cfgLo_Q_H_3 : Poly2DCfg := ⟨false, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_Q_H_3⟩
+noncomputable def cfgLoQH3 : Poly2DCfg := ⟨false, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoQH3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_Q_H_3`. -/
-noncomputable def polyHi_Q_H_3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(12073 : Int), 39999⟩, ⟨(11519 : Int), 49999⟩, ⟨(46957 : Int), 199999⟩, ⟨(-11839 : Int), 62499⟩, ⟨(189799 : Int), 999999⟩, ⟨(-215817 : Int), 999999⟩, ⟨(-232859 : Int), 124999⟩, ⟨(-3317 : Int), 49999⟩, ⟨(-55501 : Int), 249999⟩, ⟨(-5122 : Int), 15624⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiQH3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(12073 : Int), 39999⟩, ⟨(11519 : Int), 49999⟩, ⟨(46957 : Int), 199999⟩, ⟨(-11839 : Int), 62499⟩, ⟨(189799 : Int), 999999⟩, ⟨(-215817 : Int), 999999⟩, ⟨(-232859 : Int), 124999⟩, ⟨(-3317 : Int), 49999⟩, ⟨(-55501 : Int), 249999⟩, ⟨(-5122 : Int), 15624⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_Q_H_3`. -/
-noncomputable def cfgHi_Q_H_3 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_Q_H_3⟩
+noncomputable def cfgHiQH3 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiQH3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_H_4`. -/
-noncomputable def polyLo_Q_H_4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-12527 : Int), 124999⟩, ⟨(371 : Int), 3999⟩, ⟨(58151 : Int), 999999⟩, ⟨(-63601 : Int), 199999⟩, ⟨(153593 : Int), 499999⟩, ⟨(-185143 : Int), 999999⟩, ⟨(6647 : Int), 39999⟩, ⟨(693563 : Int), 499999⟩, ⟨(-408321 : Int), 499999⟩, ⟨(-149557 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoQH4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-12527 : Int), 124999⟩, ⟨(371 : Int), 3999⟩, ⟨(58151 : Int), 999999⟩, ⟨(-63601 : Int), 199999⟩, ⟨(153593 : Int), 499999⟩, ⟨(-185143 : Int), 999999⟩, ⟨(6647 : Int), 39999⟩, ⟨(693563 : Int), 499999⟩, ⟨(-408321 : Int), 499999⟩, ⟨(-149557 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_Q_H_4`. -/
-noncomputable def cfgLo_Q_H_4 : Poly2DCfg := ⟨false, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_Q_H_4⟩
+noncomputable def cfgLoQH4 : Poly2DCfg := ⟨false, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoQH4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_Q_H_4`. -/
-noncomputable def polyHi_Q_H_4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(284727 : Int), 999999⟩, ⟨(45651 : Int), 199999⟩, ⟨(8991 : Int), 31249⟩, ⟨(-168089 : Int), 999999⟩, ⟨(74889 : Int), 499999⟩, ⟨(-101733 : Int), 499999⟩, ⟨(-2018277 : Int), 499999⟩, ⟨(-30841 : Int), 999999⟩, ⟨(-280391 : Int), 499999⟩, ⟨(-433337 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiQH4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(284727 : Int), 999999⟩, ⟨(45651 : Int), 199999⟩, ⟨(8991 : Int), 31249⟩, ⟨(-168089 : Int), 999999⟩, ⟨(74889 : Int), 499999⟩, ⟨(-101733 : Int), 499999⟩, ⟨(-2018277 : Int), 499999⟩, ⟨(-30841 : Int), 999999⟩, ⟨(-280391 : Int), 499999⟩, ⟨(-433337 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_Q_H_4`. -/
-noncomputable def cfgHi_Q_H_4 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_Q_H_4⟩
+noncomputable def cfgHiQH4 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiQH4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_H_5`. -/
-noncomputable def polyLo_Q_H_5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-17867 : Int), 499999⟩, ⟨(381 : Int), 3124⟩, ⟨(92399 : Int), 999999⟩, ⟨(-267077 : Int), 249999⟩, ⟨(9459 : Int), 12499⟩, ⟨(-30723 : Int), 999999⟩, ⟨(-9926331 : Int), 999999⟩, ⟨(10019387 : Int), 999999⟩, ⟨(-212199 : Int), 199999⟩, ⟨(-341391 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoQH5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-17867 : Int), 499999⟩, ⟨(381 : Int), 3124⟩, ⟨(92399 : Int), 999999⟩, ⟨(-267077 : Int), 249999⟩, ⟨(9459 : Int), 12499⟩, ⟨(-30723 : Int), 999999⟩, ⟨(-9926331 : Int), 999999⟩, ⟨(10019387 : Int), 999999⟩, ⟨(-212199 : Int), 199999⟩, ⟨(-341391 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_Q_H_5`. -/
-noncomputable def cfgLo_Q_H_5 : Poly2DCfg := ⟨false, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_Q_H_5⟩
+noncomputable def cfgLoQH5 : Poly2DCfg := ⟨false, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoQH5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_Q_H_5`. -/
-noncomputable def polyHi_Q_H_5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(334357 : Int), 999999⟩, ⟨(134233 : Int), 499999⟩, ⟨(6309 : Int), 19999⟩, ⟨(-161667 : Int), 999999⟩, ⟨(173063 : Int), 999999⟩, ⟨(-6493 : Int), 39999⟩, ⟨(-7945283 : Int), 999999⟩, ⟨(79829 : Int), 999999⟩, ⟨(-823681 : Int), 999999⟩, ⟨(-120303 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiQH5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(334357 : Int), 999999⟩, ⟨(134233 : Int), 499999⟩, ⟨(6309 : Int), 19999⟩, ⟨(-161667 : Int), 999999⟩, ⟨(173063 : Int), 999999⟩, ⟨(-6493 : Int), 39999⟩, ⟨(-7945283 : Int), 999999⟩, ⟨(79829 : Int), 999999⟩, ⟨(-823681 : Int), 999999⟩, ⟨(-120303 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_Q_H_5`. -/
-noncomputable def cfgHi_Q_H_5 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_Q_H_5⟩
+noncomputable def cfgHiQH5 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiQH5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_Q_H_6`. -/
-noncomputable def polyLo_Q_H_6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(140213 : Int), 999999⟩, ⟨(225151 : Int), 999999⟩, ⟨(107983 : Int), 499999⟩, ⟨(-165541 : Int), 999999⟩, ⟨(128469 : Int), 499999⟩, ⟨(-180873 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoQH6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(140213 : Int), 999999⟩, ⟨(225151 : Int), 999999⟩, ⟨(107983 : Int), 499999⟩, ⟨(-165541 : Int), 999999⟩, ⟨(128469 : Int), 499999⟩, ⟨(-180873 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_Q_H_6`. -/
-noncomputable def cfgLo_Q_H_6 : Poly2DCfg := ⟨false, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLo_Q_H_6⟩
+noncomputable def cfgLoQH6 : Poly2DCfg := ⟨false, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLoQH6⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_Q_H_6`. -/
-noncomputable def polyHi_Q_H_6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(485243 : Int), 999999⟩, ⟨(290443 : Int), 999999⟩, ⟨(39389 : Int), 99999⟩, ⟨(-7037 : Int), 39999⟩, ⟨(100959 : Int), 499999⟩, ⟨(-40323 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiQH6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(485243 : Int), 999999⟩, ⟨(290443 : Int), 999999⟩, ⟨(39389 : Int), 99999⟩, ⟨(-7037 : Int), 39999⟩, ⟨(100959 : Int), 499999⟩, ⟨(-40323 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_Q_H_6`. -/
-noncomputable def cfgHi_Q_H_6 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHi_Q_H_6⟩
+noncomputable def cfgHiQH6 : Poly2DCfg := ⟨false, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHiQH6⟩
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry `pLo_Q_H`. -/
-noncomputable def pLo_Q_H : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyLo_Q_H_0
+noncomputable def pLoQH : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyLoQH0
   | ⟨1, _⟩ => polyLo_Q_H_1
   | ⟨2, _⟩ => polyLo_Q_H_2
-  | ⟨3, _⟩ => polyLo_Q_H_3
-  | ⟨4, _⟩ => polyLo_Q_H_4
-  | ⟨5, _⟩ => polyLo_Q_H_5
-  | ⟨6, _⟩ => polyLo_Q_H_6
+  | ⟨3, _⟩ => polyLoQH3
+  | ⟨4, _⟩ => polyLoQH4
+  | ⟨5, _⟩ => polyLoQH5
+  | ⟨6, _⟩ => polyLoQH6
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry `pHi_Q_H`. -/
-noncomputable def pHi_Q_H : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyHi_Q_H_0
+noncomputable def pHiQH : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyHiQH0
   | ⟨1, _⟩ => polyHi_Q_H_1
   | ⟨2, _⟩ => polyHi_Q_H_2
-  | ⟨3, _⟩ => polyHi_Q_H_3
-  | ⟨4, _⟩ => polyHi_Q_H_4
-  | ⟨5, _⟩ => polyHi_Q_H_5
-  | ⟨6, _⟩ => polyHi_Q_H_6
+  | ⟨3, _⟩ => polyHiQH3
+  | ⟨4, _⟩ => polyHiQH4
+  | ⟨5, _⟩ => polyHiQH5
+  | ⟨6, _⟩ => polyHiQH6
 
 /-- Exact rational parameter for certificate replay for upstream entry `cdLo_H_LL`. -/
-noncomputable def cdLo_H_LL : QR := ⟨(-1149 : Int), 9999⟩
+noncomputable def cdLoHLL : QR := ⟨(-1149 : Int), 9999⟩
 /-- Exact rational parameter for certificate replay for upstream entry `cdHi_H_LL`. -/
-noncomputable def cdHi_H_LL : QR := ⟨(163 : Int), 2499⟩
+noncomputable def cdHiHLL : QR := ⟨(163 : Int), 2499⟩
 /-- Root box with both half-cell spine coordinates in their lower ranges. -/
-noncomputable def root2_H_LL : CBox2 := ⟨vec2 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩, vec2 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def root2HLL : CBox2 := ⟨vec2 ⟨(4927 : Int), 1999⟩ ⟨(4927 : Int), 1999⟩, vec2 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LL_0`. -/
-noncomputable def polyLo_H_LL_0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-20743 : Int), 99999⟩, ⟨(-32521 : Int), 249999⟩, ⟨(-115801 : Int), 999999⟩, ⟨(-6233 : Int), 99999⟩, ⟨(-1614 : Int), 15624⟩, ⟨(-112723 : Int), 499999⟩, ⟨(-13107 : Int), 199999⟩, ⟨(-189721 : Int), 999999⟩, ⟨(-88319 : Int), 499999⟩, ⟨(-1267 : Int), 24999⟩, ⟨(-909 : Int), 999999⟩, ⟨(-3017 : Int), 999999⟩, ⟨(-571 : Int), 124999⟩, ⟨(-1409 : Int), 499999⟩, ⟨(-87 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(-1 : Int), 999999⟩, ⟨(-1 : Int), 249999⟩, ⟨(-3 : Int), 499999⟩, ⟨(-3 : Int), 999999⟩, ⟨(-1 : Int), 999999⟩⟩
+noncomputable def polyLoHLL0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-20743 : Int), 99999⟩, ⟨(-32521 : Int), 249999⟩, ⟨(-115801 : Int), 999999⟩, ⟨(-6233 : Int), 99999⟩, ⟨(-1614 : Int), 15624⟩, ⟨(-112723 : Int), 499999⟩, ⟨(-13107 : Int), 199999⟩, ⟨(-189721 : Int), 999999⟩, ⟨(-88319 : Int), 499999⟩, ⟨(-1267 : Int), 24999⟩, ⟨(-909 : Int), 999999⟩, ⟨(-3017 : Int), 999999⟩, ⟨(-571 : Int), 124999⟩, ⟨(-1409 : Int), 499999⟩, ⟨(-87 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(-1 : Int), 999999⟩, ⟨(-1 : Int), 249999⟩, ⟨(-3 : Int), 499999⟩, ⟨(-3 : Int), 999999⟩, ⟨(-1 : Int), 999999⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_LL_0`. -/
-noncomputable def cfgLo_H_LL_0 : Poly2DCfg := ⟨true, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_LL_0⟩
+noncomputable def cfgLoHLL0 : Poly2DCfg := ⟨true, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHLL0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_LL_0`. -/
-noncomputable def polyHi_H_LL_0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(15737 : Int), 124999⟩, ⟨(-3977 : Int), 499999⟩, ⟨(4247 : Int), 249999⟩, ⟨(5409 : Int), 999999⟩, ⟨(-10799 : Int), 999999⟩, ⟨(-35841 : Int), 199999⟩, ⟨(-2357 : Int), 499999⟩, ⟨(-71281 : Int), 999999⟩, ⟨(-19501 : Int), 249999⟩, ⟨(-11839 : Int), 999999⟩, ⟨(107 : Int), 124999⟩, ⟨(-2483 : Int), 999999⟩, ⟨(-1591 : Int), 249999⟩, ⟨(-337 : Int), 99999⟩, ⟨(37 : Int), 99999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHLL0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(15737 : Int), 124999⟩, ⟨(-3977 : Int), 499999⟩, ⟨(4247 : Int), 249999⟩, ⟨(5409 : Int), 999999⟩, ⟨(-10799 : Int), 999999⟩, ⟨(-35841 : Int), 199999⟩, ⟨(-2357 : Int), 499999⟩, ⟨(-71281 : Int), 999999⟩, ⟨(-19501 : Int), 249999⟩, ⟨(-11839 : Int), 999999⟩, ⟨(107 : Int), 124999⟩, ⟨(-2483 : Int), 999999⟩, ⟨(-1591 : Int), 249999⟩, ⟨(-337 : Int), 99999⟩, ⟨(37 : Int), 99999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_LL_0`. -/
-noncomputable def cfgHi_H_LL_0 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_LL_0⟩
+noncomputable def cfgHiHLL0 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHLL0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LL_1`. -/
 noncomputable def polyLo_H_LL_1 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-38783 : Int), 249999⟩, ⟨(-69301 : Int), 999999⟩, ⟨(-17129 : Int), 124999⟩, ⟨(82897 : Int), 499999⟩, ⟨(-1393 : Int), 19999⟩, ⟨(-15013 : Int), 49999⟩, ⟨(-54851 : Int), 999999⟩, ⟨(-4091 : Int), 49999⟩, ⟨(-33303 : Int), 499999⟩, ⟨(-13217 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
@@ -246,82 +246,82 @@ noncomputable def polyHi_H_LL_2 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(996
 `cfgHi_H_LL_2`. -/
 noncomputable def cfgHi_H_LL_2 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_LL_2⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LL_3`. -/
-noncomputable def polyLo_H_LL_3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-119151 : Int), 999999⟩, ⟨(-6919 : Int), 249999⟩, ⟨(-26031 : Int), 249999⟩, ⟨(251069 : Int), 999999⟩, ⟨(431267 : Int), 999999⟩, ⟨(36409 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHLL3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-119151 : Int), 999999⟩, ⟨(-6919 : Int), 249999⟩, ⟨(-26031 : Int), 249999⟩, ⟨(251069 : Int), 999999⟩, ⟨(431267 : Int), 999999⟩, ⟨(36409 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_LL_3`. -/
-noncomputable def cfgLo_H_LL_3 : Poly2DCfg := ⟨true, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_LL_3⟩
+noncomputable def cfgLoHLL3 : Poly2DCfg := ⟨true, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHLL3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_LL_3`. -/
-noncomputable def polyHi_H_LL_3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(2107 : Int), 12499⟩, ⟨(56433 : Int), 999999⟩, ⟨(8201 : Int), 199999⟩, ⟨(-91987 : Int), 999999⟩, ⟨(4111 : Int), 199999⟩, ⟨(-37869 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHLL3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(2107 : Int), 12499⟩, ⟨(56433 : Int), 999999⟩, ⟨(8201 : Int), 199999⟩, ⟨(-91987 : Int), 999999⟩, ⟨(4111 : Int), 199999⟩, ⟨(-37869 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_LL_3`. -/
-noncomputable def cfgHi_H_LL_3 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_LL_3⟩
+noncomputable def cfgHiHLL3 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHLL3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LL_4`. -/
-noncomputable def polyLo_H_LL_4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-100359 : Int), 999999⟩, ⟨(-9123 : Int), 199999⟩, ⟨(-109661 : Int), 999999⟩, ⟨(48313 : Int), 249999⟩, ⟨(-1103 : Int), 31249⟩, ⟨(-281967 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHLL4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-100359 : Int), 999999⟩, ⟨(-9123 : Int), 199999⟩, ⟨(-109661 : Int), 999999⟩, ⟨(48313 : Int), 249999⟩, ⟨(-1103 : Int), 31249⟩, ⟨(-281967 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_LL_4`. -/
-noncomputable def cfgLo_H_LL_4 : Poly2DCfg := ⟨true, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_LL_4⟩
+noncomputable def cfgLoHLL4 : Poly2DCfg := ⟨true, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHLL4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_LL_4`. -/
-noncomputable def polyHi_H_LL_4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(168241 : Int), 999999⟩, ⟨(12749 : Int), 249999⟩, ⟨(9321 : Int), 124999⟩, ⟨(-16529 : Int), 199999⟩, ⟨(2741 : Int), 249999⟩, ⟨(-17877 : Int), 124999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHLL4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(168241 : Int), 999999⟩, ⟨(12749 : Int), 249999⟩, ⟨(9321 : Int), 124999⟩, ⟨(-16529 : Int), 199999⟩, ⟨(2741 : Int), 249999⟩, ⟨(-17877 : Int), 124999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_LL_4`. -/
-noncomputable def cfgHi_H_LL_4 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_LL_4⟩
+noncomputable def cfgHiHLL4 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHLL4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LL_5`. -/
-noncomputable def polyLo_H_LL_5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-22833 : Int), 499999⟩, ⟨(6179 : Int), 199999⟩, ⟨(-15507 : Int), 999999⟩, ⟨(-143953 : Int), 999999⟩, ⟨(787 : Int), 249999⟩, ⟨(-6979 : Int), 49999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHLL5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-22833 : Int), 499999⟩, ⟨(6179 : Int), 199999⟩, ⟨(-15507 : Int), 999999⟩, ⟨(-143953 : Int), 999999⟩, ⟨(787 : Int), 249999⟩, ⟨(-6979 : Int), 49999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_LL_5`. -/
-noncomputable def cfgLo_H_LL_5 : Poly2DCfg := ⟨true, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_LL_5⟩
+noncomputable def cfgLoHLL5 : Poly2DCfg := ⟨true, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHLL5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_LL_5`. -/
-noncomputable def polyHi_H_LL_5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(42417 : Int), 199999⟩, ⟨(35559 : Int), 499999⟩, ⟨(47583 : Int), 499999⟩, ⟨(-407 : Int), 4999⟩, ⟨(91 : Int), 3124⟩, ⟨(-141541 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHLL5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(42417 : Int), 199999⟩, ⟨(35559 : Int), 499999⟩, ⟨(47583 : Int), 499999⟩, ⟨(-407 : Int), 4999⟩, ⟨(91 : Int), 3124⟩, ⟨(-141541 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_LL_5`. -/
-noncomputable def cfgHi_H_LL_5 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_LL_5⟩
+noncomputable def cfgHiHLL5 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHLL5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LL_6`. -/
-noncomputable def polyLo_H_LL_6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(17863 : Int), 499999⟩, ⟨(36879 : Int), 499999⟩, ⟨(14979 : Int), 499999⟩, ⟨(-12817 : Int), 99999⟩, ⟨(20001 : Int), 999999⟩, ⟨(-62503 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHLL6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(17863 : Int), 499999⟩, ⟨(36879 : Int), 499999⟩, ⟨(14979 : Int), 499999⟩, ⟨(-12817 : Int), 99999⟩, ⟨(20001 : Int), 999999⟩, ⟨(-62503 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_LL_6`. -/
-noncomputable def cfgLo_H_LL_6 : Poly2DCfg := ⟨true, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLo_H_LL_6⟩
+noncomputable def cfgLoHLL6 : Poly2DCfg := ⟨true, true, true, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLoHLL6⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_LL_6`. -/
-noncomputable def polyHi_H_LL_6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(272979 : Int), 999999⟩, ⟨(100159 : Int), 999999⟩, ⟨(30719 : Int), 249999⟩, ⟨(-4507 : Int), 62499⟩, ⟨(37879 : Int), 999999⟩, ⟨(-131629 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHLL6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, ⟨(272979 : Int), 999999⟩, ⟨(100159 : Int), 999999⟩, ⟨(30719 : Int), 249999⟩, ⟨(-4507 : Int), 62499⟩, ⟨(37879 : Int), 999999⟩, ⟨(-131629 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_LL_6`. -/
-noncomputable def cfgHi_H_LL_6 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_LL_6⟩
+noncomputable def cfgHiHLL6 : Poly2DCfg := ⟨true, true, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHiHLL6⟩
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pLo_H_LL`. -/
-noncomputable def pLo_H_LL : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyLo_H_LL_0
+noncomputable def pLoHLL : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyLoHLL0
   | ⟨1, _⟩ => polyLo_H_LL_1
   | ⟨2, _⟩ => polyLo_H_LL_2
-  | ⟨3, _⟩ => polyLo_H_LL_3
-  | ⟨4, _⟩ => polyLo_H_LL_4
-  | ⟨5, _⟩ => polyLo_H_LL_5
-  | ⟨6, _⟩ => polyLo_H_LL_6
+  | ⟨3, _⟩ => polyLoHLL3
+  | ⟨4, _⟩ => polyLoHLL4
+  | ⟨5, _⟩ => polyLoHLL5
+  | ⟨6, _⟩ => polyLoHLL6
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pHi_H_LL`. -/
-noncomputable def pHi_H_LL : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyHi_H_LL_0
+noncomputable def pHiHLL : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyHiHLL0
   | ⟨1, _⟩ => polyHi_H_LL_1
   | ⟨2, _⟩ => polyHi_H_LL_2
-  | ⟨3, _⟩ => polyHi_H_LL_3
-  | ⟨4, _⟩ => polyHi_H_LL_4
-  | ⟨5, _⟩ => polyHi_H_LL_5
-  | ⟨6, _⟩ => polyHi_H_LL_6
+  | ⟨3, _⟩ => polyHiHLL3
+  | ⟨4, _⟩ => polyHiHLL4
+  | ⟨5, _⟩ => polyHiHLL5
+  | ⟨6, _⟩ => polyHiHLL6
 
 /-- Exact rational parameter for certificate replay for upstream entry `cdLo_H_HL`. -/
-noncomputable def cdLo_H_HL : QR := ⟨(-443 : Int), 2499⟩
+noncomputable def cdLoHHL : QR := ⟨(-443 : Int), 2499⟩
 /-- Exact rational parameter for certificate replay for upstream entry `cdHi_H_HL`. -/
-noncomputable def cdHi_H_HL : QR := ⟨(163 : Int), 2499⟩
+noncomputable def cdHiHHL : QR := ⟨(163 : Int), 2499⟩
 /-- Root box with the first half-cell spine coordinate high and the second low. -/
-noncomputable def root2_H_HL : CBox2 := ⟨vec2 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩, vec2 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def root2HHL : CBox2 := ⟨vec2 ⟨(63 : Int), 24⟩ ⟨(4927 : Int), 1999⟩, vec2 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HL_0`. -/
-noncomputable def polyLo_H_HL_0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-333243 : Int), 999999⟩, ⟨(-85971 : Int), 999999⟩, ⟨(-10369 : Int), 62499⟩, ⟨(-132017 : Int), 499999⟩, ⟨(-333551 : Int), 999999⟩, ⟨(26591 : Int), 499999⟩, ⟨(-7049929 : Int), 999999⟩, ⟨(-2539833 : Int), 499999⟩, ⟨(10631241 : Int), 999999⟩, ⟨(-8070243 : Int), 999999⟩, ⟨(-35056669 : Int), 999999⟩, ⟨(-6243031 : Int), 199999⟩, ⟨(6188847 : Int), 499999⟩, ⟨(-25761 : Int), 999999⟩, ⟨(-2761 : Int), 1999⟩, ⟨(73419 : Int), 499999⟩, ⟨(-204241 : Int), 999999⟩, ⟨(-13963 : Int), 499999⟩, ⟨(28607 : Int), 999999⟩, ⟨(-487 : Int), 99999⟩, ⟨(-3493 : Int), 999999⟩⟩
+noncomputable def polyLoHHL0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-333243 : Int), 999999⟩, ⟨(-85971 : Int), 999999⟩, ⟨(-10369 : Int), 62499⟩, ⟨(-132017 : Int), 499999⟩, ⟨(-333551 : Int), 999999⟩, ⟨(26591 : Int), 499999⟩, ⟨(-7049929 : Int), 999999⟩, ⟨(-2539833 : Int), 499999⟩, ⟨(10631241 : Int), 999999⟩, ⟨(-8070243 : Int), 999999⟩, ⟨(-35056669 : Int), 999999⟩, ⟨(-6243031 : Int), 199999⟩, ⟨(6188847 : Int), 499999⟩, ⟨(-25761 : Int), 999999⟩, ⟨(-2761 : Int), 1999⟩, ⟨(73419 : Int), 499999⟩, ⟨(-204241 : Int), 999999⟩, ⟨(-13963 : Int), 499999⟩, ⟨(28607 : Int), 999999⟩, ⟨(-487 : Int), 99999⟩, ⟨(-3493 : Int), 999999⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_HL_0`. -/
-noncomputable def cfgLo_H_HL_0 : Poly2DCfg := ⟨true, false, true, ⟨(-443 : Int), 2499⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_HL_0⟩
+noncomputable def cfgLoHHL0 : Poly2DCfg := ⟨true, false, true, ⟨(-443 : Int), 2499⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHHL0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_HL_0`. -/
-noncomputable def polyHi_H_HL_0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(26391 : Int), 199999⟩, ⟨(113041 : Int), 999999⟩, ⟨(2389 : Int), 99999⟩, ⟨(-123441 : Int), 999999⟩, ⟨(-113923 : Int), 999999⟩, ⟨(3563 : Int), 499999⟩, ⟨(-4255853 : Int), 999999⟩, ⟨(-254587 : Int), 99999⟩, ⟨(-400771 : Int), 124999⟩, ⟨(5911829 : Int), 999999⟩, ⟨(7976117 : Int), 249999⟩, ⟨(27339197 : Int), 499999⟩, ⟨(-32727863 : Int), 999999⟩, ⟨(-843117 : Int), 24999⟩, ⟨(34727807 : Int), 999999⟩, ⟨(1552081 : Int), 499999⟩, ⟨(1067913 : Int), 999999⟩, ⟨(301687 : Int), 999999⟩, ⟨(-233259 : Int), 999999⟩, ⟨(3383 : Int), 62499⟩, ⟨(51751 : Int), 999999⟩⟩
+noncomputable def polyHiHHL0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(26391 : Int), 199999⟩, ⟨(113041 : Int), 999999⟩, ⟨(2389 : Int), 99999⟩, ⟨(-123441 : Int), 999999⟩, ⟨(-113923 : Int), 999999⟩, ⟨(3563 : Int), 499999⟩, ⟨(-4255853 : Int), 999999⟩, ⟨(-254587 : Int), 99999⟩, ⟨(-400771 : Int), 124999⟩, ⟨(5911829 : Int), 999999⟩, ⟨(7976117 : Int), 249999⟩, ⟨(27339197 : Int), 499999⟩, ⟨(-32727863 : Int), 999999⟩, ⟨(-843117 : Int), 24999⟩, ⟨(34727807 : Int), 999999⟩, ⟨(1552081 : Int), 499999⟩, ⟨(1067913 : Int), 999999⟩, ⟨(301687 : Int), 999999⟩, ⟨(-233259 : Int), 999999⟩, ⟨(3383 : Int), 62499⟩, ⟨(51751 : Int), 999999⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_HL_0`. -/
-noncomputable def cfgHi_H_HL_0 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_HL_0⟩
+noncomputable def cfgHiHHL0 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHHL0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HL_1`. -/
 noncomputable def polyLo_H_HL_1 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-65083 : Int), 249999⟩, ⟨(-11167 : Int), 499999⟩, ⟨(-6373 : Int), 39999⟩, ⟨(-143251 : Int), 499999⟩, ⟨(-189007 : Int), 499999⟩, ⟨(-101427 : Int), 499999⟩, ⟨(-1007729 : Int), 249999⟩, ⟨(-3245717 : Int), 499999⟩, ⟨(15917 : Int), 249999⟩, ⟨(-132497 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
@@ -343,83 +343,83 @@ noncomputable def polyHi_H_HL_2 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(99
 `cfgHi_H_HL_2`. -/
 noncomputable def cfgHi_H_HL_2 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_HL_2⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HL_3`. -/
-noncomputable def polyLo_H_HL_3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-197229 : Int), 999999⟩, ⟨(-27191 : Int), 999999⟩, ⟨(-31303 : Int), 249999⟩, ⟨(-378501 : Int), 249999⟩, ⟨(3 : Int), 319⟩, ⟨(-48323 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHHL3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-197229 : Int), 999999⟩, ⟨(-27191 : Int), 999999⟩, ⟨(-31303 : Int), 249999⟩, ⟨(-378501 : Int), 249999⟩, ⟨(3 : Int), 319⟩, ⟨(-48323 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_HL_3`. -/
-noncomputable def cfgLo_H_HL_3 : Poly2DCfg := ⟨true, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_HL_3⟩
+noncomputable def cfgLoHHL3 : Poly2DCfg := ⟨true, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHHL3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_HL_3`. -/
-noncomputable def polyHi_H_HL_3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(8921 : Int), 49999⟩, ⟨(13007 : Int), 99999⟩, ⟨(44997 : Int), 999999⟩, ⟨(-55821 : Int), 999999⟩, ⟨(50951 : Int), 999999⟩, ⟨(-158143 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHHL3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(8921 : Int), 49999⟩, ⟨(13007 : Int), 99999⟩, ⟨(44997 : Int), 999999⟩, ⟨(-55821 : Int), 999999⟩, ⟨(50951 : Int), 999999⟩, ⟨(-158143 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_HL_3`. -/
-noncomputable def cfgHi_H_HL_3 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_HL_3⟩
+noncomputable def cfgHiHHL3 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHHL3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HL_4`. -/
-noncomputable def polyLo_H_HL_4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-88169 : Int), 499999⟩, ⟨(-27647 : Int), 499999⟩, ⟨(-1931 : Int), 19999⟩, ⟨(-430419 : Int), 249999⟩, ⟨(-38591 : Int), 999999⟩, ⟨(-44753 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHHL4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-88169 : Int), 499999⟩, ⟨(-27647 : Int), 499999⟩, ⟨(-1931 : Int), 19999⟩, ⟨(-430419 : Int), 249999⟩, ⟨(-38591 : Int), 999999⟩, ⟨(-44753 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_HL_4`. -/
-noncomputable def cfgLo_H_HL_4 : Poly2DCfg := ⟨true, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_HL_4⟩
+noncomputable def cfgLoHHL4 : Poly2DCfg := ⟨true, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHHL4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_HL_4`. -/
-noncomputable def polyHi_H_HL_4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(1773 : Int), 9999⟩, ⟨(120487 : Int), 999999⟩, ⟨(7773 : Int), 99999⟩, ⟨(-50079 : Int), 999999⟩, ⟨(42401 : Int), 999999⟩, ⟨(-37603 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHHL4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(1773 : Int), 9999⟩, ⟨(120487 : Int), 999999⟩, ⟨(7773 : Int), 99999⟩, ⟨(-50079 : Int), 999999⟩, ⟨(42401 : Int), 999999⟩, ⟨(-37603 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_HL_4`. -/
-noncomputable def cfgHi_H_HL_4 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_HL_4⟩
+noncomputable def cfgHiHHL4 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHHL4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HL_5`. -/
-noncomputable def polyLo_H_HL_5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-27891 : Int), 249999⟩, ⟨(-9439 : Int), 499999⟩, ⟨(-51457 : Int), 999999⟩, ⟨(-182737 : Int), 99999⟩, ⟨(-2591 : Int), 499999⟩, ⟨(-84117 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHHL5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-27891 : Int), 249999⟩, ⟨(-9439 : Int), 499999⟩, ⟨(-51457 : Int), 999999⟩, ⟨(-182737 : Int), 99999⟩, ⟨(-2591 : Int), 499999⟩, ⟨(-84117 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_HL_5`. -/
-noncomputable def cfgLo_H_HL_5 : Poly2DCfg := ⟨true, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_HL_5⟩
+noncomputable def cfgLoHHL5 : Poly2DCfg := ⟨true, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHHL5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_HL_5`. -/
-noncomputable def polyHi_H_HL_5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(222549 : Int), 999999⟩, ⟨(135879 : Int), 999999⟩, ⟨(9973 : Int), 99999⟩, ⟨(-29551 : Int), 499999⟩, ⟨(55773 : Int), 999999⟩, ⟨(-147929 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHHL5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(222549 : Int), 999999⟩, ⟨(135879 : Int), 999999⟩, ⟨(9973 : Int), 99999⟩, ⟨(-29551 : Int), 499999⟩, ⟨(55773 : Int), 999999⟩, ⟨(-147929 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_HL_5`. -/
-noncomputable def cfgHi_H_HL_5 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_HL_5⟩
+noncomputable def cfgHiHHL5 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHHL5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HL_6`. -/
-noncomputable def polyLo_H_HL_6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-5257 : Int), 199999⟩, ⟨(58871 : Int), 999999⟩, ⟨(-1677 : Int), 499999⟩, ⟨(-1223697 : Int), 999999⟩, ⟨(29861 : Int), 499999⟩, ⟨(-150859 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHHL6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(-5257 : Int), 199999⟩, ⟨(58871 : Int), 999999⟩, ⟨(-1677 : Int), 499999⟩, ⟨(-1223697 : Int), 999999⟩, ⟨(29861 : Int), 499999⟩, ⟨(-150859 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_HL_6`. -/
-noncomputable def cfgLo_H_HL_6 : Poly2DCfg := ⟨true, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLo_H_HL_6⟩
+noncomputable def cfgLoHHL6 : Poly2DCfg := ⟨true, false, true, ⟨(-443 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLoHHL6⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_HL_6`. -/
-noncomputable def polyHi_H_HL_6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(35713 : Int), 124999⟩, ⟨(160861 : Int), 999999⟩, ⟨(64007 : Int), 499999⟩, ⟨(-31167 : Int), 499999⟩, ⟨(60549 : Int), 999999⟩, ⟨(-68567 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHHL6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(9967 : Int), 3999⟩, ⟨(35713 : Int), 124999⟩, ⟨(160861 : Int), 999999⟩, ⟨(64007 : Int), 499999⟩, ⟨(-31167 : Int), 499999⟩, ⟨(60549 : Int), 999999⟩, ⟨(-68567 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_HL_6`. -/
-noncomputable def cfgHi_H_HL_6 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_HL_6⟩
+noncomputable def cfgHiHHL6 : Poly2DCfg := ⟨true, false, true, ⟨(163 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHiHHL6⟩
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pLo_H_HL`. -/
-noncomputable def pLo_H_HL : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyLo_H_HL_0
+noncomputable def pLoHHL : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyLoHHL0
   | ⟨1, _⟩ => polyLo_H_HL_1
   | ⟨2, _⟩ => polyLo_H_HL_2
-  | ⟨3, _⟩ => polyLo_H_HL_3
-  | ⟨4, _⟩ => polyLo_H_HL_4
-  | ⟨5, _⟩ => polyLo_H_HL_5
-  | ⟨6, _⟩ => polyLo_H_HL_6
+  | ⟨3, _⟩ => polyLoHHL3
+  | ⟨4, _⟩ => polyLoHHL4
+  | ⟨5, _⟩ => polyLoHHL5
+  | ⟨6, _⟩ => polyLoHHL6
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pHi_H_HL`. -/
-noncomputable def pHi_H_HL : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyHi_H_HL_0
+noncomputable def pHiHHL : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyHiHHL0
   | ⟨1, _⟩ => polyHi_H_HL_1
   | ⟨2, _⟩ => polyHi_H_HL_2
-  | ⟨3, _⟩ => polyHi_H_HL_3
-  | ⟨4, _⟩ => polyHi_H_HL_4
-  | ⟨5, _⟩ => polyHi_H_HL_5
-  | ⟨6, _⟩ => polyHi_H_HL_6
+  | ⟨3, _⟩ => polyHiHHL3
+  | ⟨4, _⟩ => polyHiHHL4
+  | ⟨5, _⟩ => polyHiHHL5
+  | ⟨6, _⟩ => polyHiHHL6
 
 /-- Exact rational parameter for certificate replay for upstream entry `cdLo_H_LH_neg`. -/
-noncomputable def cdLo_H_LH_neg : QR := ⟨(-1149 : Int), 9999⟩
+noncomputable def cdLoHLHNeg : QR := ⟨(-1149 : Int), 9999⟩
 /-- Exact rational parameter for certificate replay for upstream entry `cdHi_H_LH_neg`. -/
-noncomputable def cdHi_H_LH_neg : QR := ⟨(-369 : Int), 9999⟩
+noncomputable def cdHiHLHNeg : QR := ⟨(-369 : Int), 9999⟩
 /-- Root box for the negative-sign half-cell target with a low first and high second spine
 coordinate. -/
-noncomputable def root2_H_LH_neg : CBox2 := ⟨vec2 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩, vec2 ⟨(63 : Int), 24⟩ ⟨(6627 : Int), 2499⟩⟩
+noncomputable def root2HLHNeg : CBox2 := ⟨vec2 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩, vec2 ⟨(63 : Int), 24⟩ ⟨(6627 : Int), 2499⟩⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LH_neg_0`. -/
-noncomputable def polyLo_H_LH_neg_0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-43277 : Int), 199999⟩, ⟨(-143301 : Int), 999999⟩, ⟨(-9287 : Int), 124999⟩, ⟨(-40547 : Int), 499999⟩, ⟨(-44487 : Int), 499999⟩, ⟨(-51351 : Int), 249999⟩, ⟨(-46369 : Int), 499999⟩, ⟨(-230611 : Int), 999999⟩, ⟨(-189983 : Int), 999999⟩, ⟨(-3381 : Int), 99999⟩, ⟨(-3453 : Int), 199999⟩, ⟨(-49717 : Int), 499999⟩, ⟨(-146087 : Int), 499999⟩, ⟨(-205003 : Int), 999999⟩, ⟨(-12139 : Int), 499999⟩, ⟨(-7 : Int), 999999⟩, ⟨(-89 : Int), 999999⟩, ⟨(-227 : Int), 499999⟩, ⟨(-1411 : Int), 999999⟩, ⟨(-359 : Int), 249999⟩, ⟨(-229 : Int), 499999⟩⟩
+noncomputable def polyLoHLHNeg0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-43277 : Int), 199999⟩, ⟨(-143301 : Int), 999999⟩, ⟨(-9287 : Int), 124999⟩, ⟨(-40547 : Int), 499999⟩, ⟨(-44487 : Int), 499999⟩, ⟨(-51351 : Int), 249999⟩, ⟨(-46369 : Int), 499999⟩, ⟨(-230611 : Int), 999999⟩, ⟨(-189983 : Int), 999999⟩, ⟨(-3381 : Int), 99999⟩, ⟨(-3453 : Int), 199999⟩, ⟨(-49717 : Int), 499999⟩, ⟨(-146087 : Int), 499999⟩, ⟨(-205003 : Int), 999999⟩, ⟨(-12139 : Int), 499999⟩, ⟨(-7 : Int), 999999⟩, ⟨(-89 : Int), 999999⟩, ⟨(-227 : Int), 499999⟩, ⟨(-1411 : Int), 999999⟩, ⟨(-359 : Int), 249999⟩, ⟨(-229 : Int), 499999⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_LH_neg_0`. -/
-noncomputable def cfgLo_H_LH_neg_0 : Poly2DCfg := ⟨true, true, false, ⟨(-1149 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_LH_neg_0⟩
+noncomputable def cfgLoHLHNeg0 : Poly2DCfg := ⟨true, true, false, ⟨(-1149 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHLHNeg0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_LH_neg_0`. -/
-noncomputable def polyHi_H_LH_neg_0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-82379 : Int), 999999⟩, ⟨(-65577 : Int), 499999⟩, ⟨(51789 : Int), 199999⟩, ⟨(501201 : Int), 199999⟩, ⟨(147301 : Int), 249999⟩, ⟨(-757457 : Int), 999999⟩, ⟨(312349 : Int), 499999⟩, ⟨(30337 : Int), 19999⟩, ⟨(155059 : Int), 124999⟩, ⟨(47351 : Int), 199999⟩, ⟨(707 : Int), 999999⟩, ⟨(3879 : Int), 999999⟩, ⟨(6499 : Int), 249999⟩, ⟨(14969 : Int), 199999⟩, ⟨(34853 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(1 : Int), 249999⟩, ⟨(19 : Int), 999999⟩, ⟨(53 : Int), 499999⟩, ⟨(317 : Int), 999999⟩, ⟨(77 : Int), 499999⟩⟩
+noncomputable def polyHiHLHNeg0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-82379 : Int), 999999⟩, ⟨(-65577 : Int), 499999⟩, ⟨(51789 : Int), 199999⟩, ⟨(501201 : Int), 199999⟩, ⟨(147301 : Int), 249999⟩, ⟨(-757457 : Int), 999999⟩, ⟨(312349 : Int), 499999⟩, ⟨(30337 : Int), 19999⟩, ⟨(155059 : Int), 124999⟩, ⟨(47351 : Int), 199999⟩, ⟨(707 : Int), 999999⟩, ⟨(3879 : Int), 999999⟩, ⟨(6499 : Int), 249999⟩, ⟨(14969 : Int), 199999⟩, ⟨(34853 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(1 : Int), 249999⟩, ⟨(19 : Int), 999999⟩, ⟨(53 : Int), 499999⟩, ⟨(317 : Int), 999999⟩, ⟨(77 : Int), 499999⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_LH_neg_0`. -/
-noncomputable def cfgHi_H_LH_neg_0 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_LH_neg_0⟩
+noncomputable def cfgHiHLHNeg0 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHLHNeg0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LH_neg_1`. -/
 noncomputable def polyLo_H_LH_neg_1 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-80117 : Int), 499999⟩, ⟨(-4037 : Int), 49999⟩, ⟨(-8877 : Int), 199999⟩, ⟨(-150853 : Int), 999999⟩, ⟨(-17713 : Int), 499999⟩, ⟨(-167453 : Int), 999999⟩, ⟨(-12097 : Int), 199999⟩, ⟨(-79591 : Int), 499999⟩, ⟨(-133573 : Int), 999999⟩, ⟨(-7597 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
@@ -441,82 +441,82 @@ noncomputable def polyHi_H_LH_neg_2 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨
 `cfgHi_H_LH_neg_2`. -/
 noncomputable def cfgHi_H_LH_neg_2 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_LH_neg_2⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LH_neg_3`. -/
-noncomputable def polyLo_H_LH_neg_3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-108831 : Int), 999999⟩, ⟨(-10567 : Int), 999999⟩, ⟨(-30077 : Int), 999999⟩, ⟨(-16833 : Int), 124999⟩, ⟨(841 : Int), 99999⟩, ⟨(-162821 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHLHNeg3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-108831 : Int), 999999⟩, ⟨(-10567 : Int), 999999⟩, ⟨(-30077 : Int), 999999⟩, ⟨(-16833 : Int), 124999⟩, ⟨(841 : Int), 99999⟩, ⟨(-162821 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_LH_neg_3`. -/
-noncomputable def cfgLo_H_LH_neg_3 : Poly2DCfg := ⟨true, true, false, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_LH_neg_3⟩
+noncomputable def cfgLoHLHNeg3 : Poly2DCfg := ⟨true, true, false, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHLHNeg3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_LH_neg_3`. -/
-noncomputable def polyHi_H_LH_neg_3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-2093 : Int), 499999⟩, ⟨(15571 : Int), 499999⟩, ⟨(7943 : Int), 249999⟩, ⟨(-16493 : Int), 99999⟩, ⟨(29669 : Int), 999999⟩, ⟨(-68397 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHLHNeg3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-2093 : Int), 499999⟩, ⟨(15571 : Int), 499999⟩, ⟨(7943 : Int), 249999⟩, ⟨(-16493 : Int), 99999⟩, ⟨(29669 : Int), 999999⟩, ⟨(-68397 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_LH_neg_3`. -/
-noncomputable def cfgHi_H_LH_neg_3 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_LH_neg_3⟩
+noncomputable def cfgHiHLHNeg3 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHLHNeg3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LH_neg_4`. -/
-noncomputable def polyLo_H_LH_neg_4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-89193 : Int), 999999⟩, ⟨(-12579 : Int), 499999⟩, ⟨(909 : Int), 499999⟩, ⟨(-23251 : Int), 199999⟩, ⟨(59 : Int), 24999⟩, ⟨(-147613 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHLHNeg4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-89193 : Int), 999999⟩, ⟨(-12579 : Int), 499999⟩, ⟨(909 : Int), 499999⟩, ⟨(-23251 : Int), 199999⟩, ⟨(59 : Int), 24999⟩, ⟨(-147613 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_LH_neg_4`. -/
-noncomputable def cfgLo_H_LH_neg_4 : Poly2DCfg := ⟨true, true, false, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_LH_neg_4⟩
+noncomputable def cfgLoHLHNeg4 : Poly2DCfg := ⟨true, true, false, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHLHNeg4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_LH_neg_4`. -/
-noncomputable def polyHi_H_LH_neg_4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(2369 : Int), 249999⟩, ⟨(4721 : Int), 249999⟩, ⟨(67441 : Int), 999999⟩, ⟨(-148673 : Int), 999999⟩, ⟨(20557 : Int), 999999⟩, ⟨(-61167 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHLHNeg4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(2369 : Int), 249999⟩, ⟨(4721 : Int), 249999⟩, ⟨(67441 : Int), 999999⟩, ⟨(-148673 : Int), 999999⟩, ⟨(20557 : Int), 999999⟩, ⟨(-61167 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_LH_neg_4`. -/
-noncomputable def cfgHi_H_LH_neg_4 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_LH_neg_4⟩
+noncomputable def cfgHiHLHNeg4 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHLHNeg4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LH_neg_5`. -/
-noncomputable def polyLo_H_LH_neg_5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-577 : Int), 19999⟩, ⟨(7459 : Int), 499999⟩, ⟨(8819 : Int), 249999⟩, ⟨(-27101 : Int), 249999⟩, ⟨(13069 : Int), 499999⟩, ⟨(-146777 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHLHNeg5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-577 : Int), 19999⟩, ⟨(7459 : Int), 499999⟩, ⟨(8819 : Int), 249999⟩, ⟨(-27101 : Int), 249999⟩, ⟨(13069 : Int), 499999⟩, ⟨(-146777 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_LH_neg_5`. -/
-noncomputable def cfgLo_H_LH_neg_5 : Poly2DCfg := ⟨true, true, false, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_LH_neg_5⟩
+noncomputable def cfgLoHLHNeg5 : Poly2DCfg := ⟨true, true, false, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHLHNeg5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_LH_neg_5`. -/
-noncomputable def polyHi_H_LH_neg_5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(66377 : Int), 999999⟩, ⟨(2723 : Int), 49999⟩, ⟨(19259 : Int), 199999⟩, ⟨(-35663 : Int), 249999⟩, ⟨(4239 : Int), 99999⟩, ⟨(-123801 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHLHNeg5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(66377 : Int), 999999⟩, ⟨(2723 : Int), 49999⟩, ⟨(19259 : Int), 199999⟩, ⟨(-35663 : Int), 249999⟩, ⟨(4239 : Int), 99999⟩, ⟨(-123801 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_LH_neg_5`. -/
-noncomputable def cfgHi_H_LH_neg_5 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_LH_neg_5⟩
+noncomputable def cfgHiHLHNeg5 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHLHNeg5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_LH_neg_6`. -/
-noncomputable def polyLo_H_LH_neg_6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(51819 : Int), 999999⟩, ⟨(27393 : Int), 499999⟩, ⟨(7353 : Int), 99999⟩, ⟨(-3709 : Int), 39999⟩, ⟨(39083 : Int), 999999⟩, ⟨(-136119 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHLHNeg6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(51819 : Int), 999999⟩, ⟨(27393 : Int), 499999⟩, ⟨(7353 : Int), 99999⟩, ⟨(-3709 : Int), 39999⟩, ⟨(39083 : Int), 999999⟩, ⟨(-136119 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_LH_neg_6`. -/
-noncomputable def cfgLo_H_LH_neg_6 : Poly2DCfg := ⟨true, true, false, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLo_H_LH_neg_6⟩
+noncomputable def cfgLoHLHNeg6 : Poly2DCfg := ⟨true, true, false, ⟨(-1149 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLoHLHNeg6⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_LH_neg_6`. -/
-noncomputable def polyHi_H_LH_neg_6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(36149 : Int), 249999⟩, ⟨(93797 : Int), 999999⟩, ⟨(132061 : Int), 999999⟩, ⟨(-25577 : Int), 199999⟩, ⟨(13323 : Int), 249999⟩, ⟨(-113819 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHLHNeg6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(12927 : Int), 4999⟩, ⟨(36149 : Int), 249999⟩, ⟨(93797 : Int), 999999⟩, ⟨(132061 : Int), 999999⟩, ⟨(-25577 : Int), 199999⟩, ⟨(13323 : Int), 249999⟩, ⟨(-113819 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_LH_neg_6`. -/
-noncomputable def cfgHi_H_LH_neg_6 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_LH_neg_6⟩
+noncomputable def cfgHiHLHNeg6 : Poly2DCfg := ⟨true, true, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHiHLHNeg6⟩
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pLo_H_LH_neg`. -/
-noncomputable def pLo_H_LH_neg : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyLo_H_LH_neg_0
+noncomputable def pLoHLHNeg : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyLoHLHNeg0
   | ⟨1, _⟩ => polyLo_H_LH_neg_1
   | ⟨2, _⟩ => polyLo_H_LH_neg_2
-  | ⟨3, _⟩ => polyLo_H_LH_neg_3
-  | ⟨4, _⟩ => polyLo_H_LH_neg_4
-  | ⟨5, _⟩ => polyLo_H_LH_neg_5
-  | ⟨6, _⟩ => polyLo_H_LH_neg_6
+  | ⟨3, _⟩ => polyLoHLHNeg3
+  | ⟨4, _⟩ => polyLoHLHNeg4
+  | ⟨5, _⟩ => polyLoHLHNeg5
+  | ⟨6, _⟩ => polyLoHLHNeg6
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pHi_H_LH_neg`. -/
-noncomputable def pHi_H_LH_neg : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyHi_H_LH_neg_0
+noncomputable def pHiHLHNeg : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyHiHLHNeg0
   | ⟨1, _⟩ => polyHi_H_LH_neg_1
   | ⟨2, _⟩ => polyHi_H_LH_neg_2
-  | ⟨3, _⟩ => polyHi_H_LH_neg_3
-  | ⟨4, _⟩ => polyHi_H_LH_neg_4
-  | ⟨5, _⟩ => polyHi_H_LH_neg_5
-  | ⟨6, _⟩ => polyHi_H_LH_neg_6
+  | ⟨3, _⟩ => polyHiHLHNeg3
+  | ⟨4, _⟩ => polyHiHLHNeg4
+  | ⟨5, _⟩ => polyHiHLHNeg5
+  | ⟨6, _⟩ => polyHiHLHNeg6
 
 /-- Exact rational parameter for certificate replay for upstream entry `cdLo_H_HH_neg`. -/
-noncomputable def cdLo_H_HH_neg : QR := ⟨(-861 : Int), 4999⟩
+noncomputable def cdLoHHHNeg : QR := ⟨(-861 : Int), 4999⟩
 /-- Exact rational parameter for certificate replay for upstream entry `cdHi_H_HH_neg`. -/
-noncomputable def cdHi_H_HH_neg : QR := ⟨(-369 : Int), 9999⟩
+noncomputable def cdHiHHHNeg : QR := ⟨(-369 : Int), 9999⟩
 /-- Root box for the negative-sign half-cell target with both spine coordinates high. -/
-noncomputable def root2_H_HH_neg : CBox2 := ⟨vec2 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec2 ⟨(6627 : Int), 2499⟩ ⟨(6627 : Int), 2499⟩⟩
+noncomputable def root2HHHNeg : CBox2 := ⟨vec2 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec2 ⟨(6627 : Int), 2499⟩ ⟨(6627 : Int), 2499⟩⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HH_neg_0`. -/
-noncomputable def polyLo_H_HH_neg_0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-42323 : Int), 124999⟩, ⟨(-61357 : Int), 499999⟩, ⟨(-33447 : Int), 199999⟩, ⟨(-270669 : Int), 249999⟩, ⟨(-10997 : Int), 15624⟩, ⟨(-211929 : Int), 499999⟩, ⟨(-488899 : Int), 49999⟩, ⟨(-1527877 : Int), 249999⟩, ⟨(-52189 : Int), 499999⟩, ⟨(114349 : Int), 99999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHHHNeg0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-42323 : Int), 124999⟩, ⟨(-61357 : Int), 499999⟩, ⟨(-33447 : Int), 199999⟩, ⟨(-270669 : Int), 249999⟩, ⟨(-10997 : Int), 15624⟩, ⟨(-211929 : Int), 499999⟩, ⟨(-488899 : Int), 49999⟩, ⟨(-1527877 : Int), 249999⟩, ⟨(-52189 : Int), 499999⟩, ⟨(114349 : Int), 99999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_HH_neg_0`. -/
-noncomputable def cfgLo_H_HH_neg_0 : Poly2DCfg := ⟨true, false, false, ⟨(-861 : Int), 4999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_HH_neg_0⟩
+noncomputable def cfgLoHHHNeg0 : Poly2DCfg := ⟨true, false, false, ⟨(-861 : Int), 4999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHHHNeg0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_HH_neg_0`. -/
-noncomputable def polyHi_H_HH_neg_0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-12991 : Int), 199999⟩, ⟨(5681 : Int), 999999⟩, ⟨(-307 : Int), 62499⟩, ⟨(-5218 : Int), 15624⟩, ⟨(-3087 : Int), 24999⟩, ⟨(-14433 : Int), 99999⟩, ⟨(-467869 : Int), 249999⟩, ⟨(-70823 : Int), 499999⟩, ⟨(171189 : Int), 124999⟩, ⟨(220777 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHHHNeg0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-12991 : Int), 199999⟩, ⟨(5681 : Int), 999999⟩, ⟨(-307 : Int), 62499⟩, ⟨(-5218 : Int), 15624⟩, ⟨(-3087 : Int), 24999⟩, ⟨(-14433 : Int), 99999⟩, ⟨(-467869 : Int), 249999⟩, ⟨(-70823 : Int), 499999⟩, ⟨(171189 : Int), 124999⟩, ⟨(220777 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_HH_neg_0`. -/
-noncomputable def cfgHi_H_HH_neg_0 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_HH_neg_0⟩
+noncomputable def cfgHiHHHNeg0 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHHHNeg0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HH_neg_1`. -/
 noncomputable def polyLo_H_HH_neg_1 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-274269 : Int), 999999⟩, ⟨(-104109 : Int), 499999⟩, ⟨(-4163 : Int), 39999⟩, ⟨(413209 : Int), 999999⟩, ⟨(-51039 : Int), 499999⟩, ⟨(-148729 : Int), 249999⟩, ⟨(4457179 : Int), 199999⟩, ⟨(15310257 : Int), 999999⟩, ⟨(1301627 : Int), 124999⟩, ⟨(-12720819 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
@@ -538,85 +538,85 @@ noncomputable def polyHi_H_HH_neg_2 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, �
 `cfgHi_H_HH_neg_2`. -/
 noncomputable def cfgHi_H_HH_neg_2 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_HH_neg_2⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HH_neg_3`. -/
-noncomputable def polyLo_H_HH_neg_3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-41231 : Int), 199999⟩, ⟨(-26551 : Int), 249999⟩, ⟨(-84301 : Int), 999999⟩, ⟨(-285157 : Int), 999999⟩, ⟨(-242247 : Int), 499999⟩, ⟨(-1199297 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHHHNeg3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-41231 : Int), 199999⟩, ⟨(-26551 : Int), 249999⟩, ⟨(-84301 : Int), 999999⟩, ⟨(-285157 : Int), 999999⟩, ⟨(-242247 : Int), 499999⟩, ⟨(-1199297 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_HH_neg_3`. -/
-noncomputable def cfgLo_H_HH_neg_3 : Poly2DCfg := ⟨true, false, false, ⟨(-861 : Int), 4999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_HH_neg_3⟩
+noncomputable def cfgLoHHHNeg3 : Poly2DCfg := ⟨true, false, false, ⟨(-861 : Int), 4999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHHHNeg3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_HH_neg_3`. -/
-noncomputable def polyHi_H_HH_neg_3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(837 : Int), 39999⟩, ⟨(1249 : Int), 99999⟩, ⟨(-12453 : Int), 999999⟩, ⟨(-1282217 : Int), 999999⟩, ⟨(-573541 : Int), 499999⟩, ⟨(-22191 : Int), 49999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHHHNeg3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(837 : Int), 39999⟩, ⟨(1249 : Int), 99999⟩, ⟨(-12453 : Int), 999999⟩, ⟨(-1282217 : Int), 999999⟩, ⟨(-573541 : Int), 499999⟩, ⟨(-22191 : Int), 49999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_HH_neg_3`. -/
-noncomputable def cfgHi_H_HH_neg_3 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_HH_neg_3⟩
+noncomputable def cfgHiHHHNeg3 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHHHNeg3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HH_neg_4`. -/
-noncomputable def polyLo_H_HH_neg_4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-183807 : Int), 999999⟩, ⟨(-20447 : Int), 249999⟩, ⟨(-42341 : Int), 999999⟩, ⟨(479497 : Int), 999999⟩, ⟨(-164829 : Int), 499999⟩, ⟨(-1270151 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHHHNeg4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-183807 : Int), 999999⟩, ⟨(-20447 : Int), 249999⟩, ⟨(-42341 : Int), 999999⟩, ⟨(479497 : Int), 999999⟩, ⟨(-164829 : Int), 499999⟩, ⟨(-1270151 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_HH_neg_4`. -/
-noncomputable def cfgLo_H_HH_neg_4 : Poly2DCfg := ⟨true, false, false, ⟨(-861 : Int), 4999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_HH_neg_4⟩
+noncomputable def cfgLoHHHNeg4 : Poly2DCfg := ⟨true, false, false, ⟨(-861 : Int), 4999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHHHNeg4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_HH_neg_4`. -/
-noncomputable def polyHi_H_HH_neg_4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(3147 : Int), 99999⟩, ⟨(-339 : Int), 199999⟩, ⟨(12027 : Int), 999999⟩, ⟨(-1418699 : Int), 999999⟩, ⟨(-1217903 : Int), 999999⟩, ⟨(-484739 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHHHNeg4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(3147 : Int), 99999⟩, ⟨(-339 : Int), 199999⟩, ⟨(12027 : Int), 999999⟩, ⟨(-1418699 : Int), 999999⟩, ⟨(-1217903 : Int), 999999⟩, ⟨(-484739 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_HH_neg_4`. -/
-noncomputable def cfgHi_H_HH_neg_4 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_HH_neg_4⟩
+noncomputable def cfgHiHHHNeg4 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHHHNeg4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HH_neg_5`. -/
-noncomputable def polyLo_H_HH_neg_5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-114491 : Int), 999999⟩, ⟨(2421 : Int), 199999⟩, ⟨(29429 : Int), 999999⟩, ⟨(157253 : Int), 199999⟩, ⟨(-628169 : Int), 999999⟩, ⟨(-711661 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHHHNeg5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-114491 : Int), 999999⟩, ⟨(2421 : Int), 199999⟩, ⟨(29429 : Int), 999999⟩, ⟨(157253 : Int), 199999⟩, ⟨(-628169 : Int), 999999⟩, ⟨(-711661 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_HH_neg_5`. -/
-noncomputable def cfgLo_H_HH_neg_5 : Poly2DCfg := ⟨true, false, false, ⟨(-861 : Int), 4999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_HH_neg_5⟩
+noncomputable def cfgLoHHHNeg5 : Poly2DCfg := ⟨true, false, false, ⟨(-861 : Int), 4999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHHHNeg5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_HH_neg_5`. -/
-noncomputable def polyHi_H_HH_neg_5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(21837 : Int), 249999⟩, ⟨(5909 : Int), 199999⟩, ⟨(23419 : Int), 499999⟩, ⟨(-647937 : Int), 499999⟩, ⟨(-515573 : Int), 499999⟩, ⟨(-73173 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHHHNeg5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(21837 : Int), 249999⟩, ⟨(5909 : Int), 199999⟩, ⟨(23419 : Int), 499999⟩, ⟨(-647937 : Int), 499999⟩, ⟨(-515573 : Int), 499999⟩, ⟨(-73173 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_HH_neg_5`. -/
-noncomputable def cfgHi_H_HH_neg_5 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_HH_neg_5⟩
+noncomputable def cfgHiHHHNeg5 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHHHNeg5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_H_HH_neg_6`. -/
-noncomputable def polyLo_H_HH_neg_6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-4209 : Int), 199999⟩, ⟨(45773 : Int), 499999⟩, ⟨(33321 : Int), 499999⟩, ⟨(371141 : Int), 999999⟩, ⟨(-65391 : Int), 249999⟩, ⟨(-142441 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHHHNeg6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(-4209 : Int), 199999⟩, ⟨(45773 : Int), 499999⟩, ⟨(33321 : Int), 499999⟩, ⟨(371141 : Int), 999999⟩, ⟨(-65391 : Int), 249999⟩, ⟨(-142441 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_HH_neg_6`. -/
-noncomputable def cfgLo_H_HH_neg_6 : Poly2DCfg := ⟨true, false, false, ⟨(-861 : Int), 4999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLo_H_HH_neg_6⟩
+noncomputable def cfgLoHHHNeg6 : Poly2DCfg := ⟨true, false, false, ⟨(-861 : Int), 4999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLoHHHNeg6⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_H_HH_neg_6`. -/
-noncomputable def polyHi_H_HH_neg_6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(162763 : Int), 999999⟩, ⟨(109333 : Int), 999999⟩, ⟨(102893 : Int), 999999⟩, ⟨(-649247 : Int), 999999⟩, ⟨(-42041 : Int), 99999⟩, ⟨(-50243 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHHHNeg6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(12927 : Int), 4999⟩, ⟨(162763 : Int), 999999⟩, ⟨(109333 : Int), 999999⟩, ⟨(102893 : Int), 999999⟩, ⟨(-649247 : Int), 999999⟩, ⟨(-42041 : Int), 99999⟩, ⟨(-50243 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_HH_neg_6`. -/
-noncomputable def cfgHi_H_HH_neg_6 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_HH_neg_6⟩
+noncomputable def cfgHiHHHNeg6 : Poly2DCfg := ⟨true, false, false, ⟨(-369 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHiHHHNeg6⟩
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pLo_H_HH_neg`. -/
-noncomputable def pLo_H_HH_neg : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyLo_H_HH_neg_0
+noncomputable def pLoHHHNeg : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyLoHHHNeg0
   | ⟨1, _⟩ => polyLo_H_HH_neg_1
   | ⟨2, _⟩ => polyLo_H_HH_neg_2
-  | ⟨3, _⟩ => polyLo_H_HH_neg_3
-  | ⟨4, _⟩ => polyLo_H_HH_neg_4
-  | ⟨5, _⟩ => polyLo_H_HH_neg_5
-  | ⟨6, _⟩ => polyLo_H_HH_neg_6
+  | ⟨3, _⟩ => polyLoHHHNeg3
+  | ⟨4, _⟩ => polyLoHHHNeg4
+  | ⟨5, _⟩ => polyLoHHHNeg5
+  | ⟨6, _⟩ => polyLoHHHNeg6
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pHi_H_HH_neg`. -/
-noncomputable def pHi_H_HH_neg : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyHi_H_HH_neg_0
+noncomputable def pHiHHHNeg : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyHiHHHNeg0
   | ⟨1, _⟩ => polyHi_H_HH_neg_1
   | ⟨2, _⟩ => polyHi_H_HH_neg_2
-  | ⟨3, _⟩ => polyHi_H_HH_neg_3
-  | ⟨4, _⟩ => polyHi_H_HH_neg_4
-  | ⟨5, _⟩ => polyHi_H_HH_neg_5
-  | ⟨6, _⟩ => polyHi_H_HH_neg_6
+  | ⟨3, _⟩ => polyHiHHHNeg3
+  | ⟨4, _⟩ => polyHiHHHNeg4
+  | ⟨5, _⟩ => polyHiHHHNeg5
+  | ⟨6, _⟩ => polyHiHHHNeg6
 
 /-- Exact rational parameter for certificate replay for upstream entry `cdLo_H_pos_252_L`. -/
-noncomputable def cdLo_H_pos_252_L : QR := ⟨(81 : Int), 624⟩
+noncomputable def cdLoHPos252L : QR := ⟨(81 : Int), 624⟩
 /-- Exact rational parameter for certificate replay for upstream entry `cdHi_H_pos_252_L`. -/
-noncomputable def cdHi_H_pos_252_L : QR := ⟨(13 : Int), 99⟩
+noncomputable def cdHiHPos252L : QR := ⟨(13 : Int), 99⟩
 /-- Root box for the positive-sign half-cell target with the second coordinate fixed at 2.52 and
 the first low. -/
-noncomputable def root2_H_pos_252_L : CBox2 := ⟨vec2 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩, vec2 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def root2HPos252L : CBox2 := ⟨vec2 ⟨(4927 : Int), 1999⟩ ⟨(63 : Int), 24⟩, vec2 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_L_0`. -/
-noncomputable def polyLo_H_pos_252_L_0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(49461 : Int), 199999⟩, ⟨(3697 : Int), 99999⟩, ⟨(0 : Int), 0⟩, ⟨(-35881 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(10447 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos252L0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(49461 : Int), 199999⟩, ⟨(3697 : Int), 99999⟩, ⟨(0 : Int), 0⟩, ⟨(-35881 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(10447 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_252_L_0`. -/
-noncomputable def cfgLo_H_pos_252_L_0 : Poly2DCfg := ⟨true, true, true, ⟨(81 : Int), 624⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_252_L_0⟩
+noncomputable def cfgLoHPos252L0 : Poly2DCfg := ⟨true, true, true, ⟨(81 : Int), 624⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHPos252L0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_252_L_0`. -/
-noncomputable def polyHi_H_pos_252_L_0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(248071 : Int), 999999⟩, ⟨(18601 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(-4697 : Int), 124999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(21201 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHPos252L0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(248071 : Int), 999999⟩, ⟨(18601 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(-4697 : Int), 124999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(21201 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_252_L_0`. -/
-noncomputable def cfgHi_H_pos_252_L_0 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_pos_252_L_0⟩
+noncomputable def cfgHiHPos252L0 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHPos252L0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_L_1`. -/
 noncomputable def polyLo_H_pos_252_L_1 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(246107 : Int), 999999⟩, ⟨(5471 : Int), 124999⟩, ⟨(0 : Int), 0⟩, ⟨(-953 : Int), 15624⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(-4617 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
@@ -643,92 +643,92 @@ noncomputable def polyHi_H_pos_252_L_2 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, 
 noncomputable def cfgHi_H_pos_252_L_2 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_pos_252_L_2⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_L_3`. -/
-noncomputable def polyLo_H_pos_252_L_3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(26671 : Int), 99999⟩, ⟨(619 : Int), 7999⟩, ⟨(0 : Int), 0⟩, ⟨(-69161 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos252L3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(26671 : Int), 99999⟩, ⟨(619 : Int), 7999⟩, ⟨(0 : Int), 0⟩, ⟨(-69161 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_252_L_3`. -/
-noncomputable def cfgLo_H_pos_252_L_3 : Poly2DCfg := ⟨true, true, true, ⟨(81 : Int), 624⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_252_L_3⟩
+noncomputable def cfgLoHPos252L3 : Poly2DCfg := ⟨true, true, true, ⟨(81 : Int), 624⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHPos252L3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_252_L_3`. -/
-noncomputable def polyHi_H_pos_252_L_3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(267461 : Int), 999999⟩, ⟨(77703 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-4449 : Int), 62499⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHPos252L3 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(267461 : Int), 999999⟩, ⟨(77703 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-4449 : Int), 62499⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_252_L_3`. -/
-noncomputable def cfgHi_H_pos_252_L_3 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_pos_252_L_3⟩
+noncomputable def cfgHiHPos252L3 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHPos252L3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_L_4`. -/
-noncomputable def polyLo_H_pos_252_L_4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(261473 : Int), 999999⟩, ⟨(187 : Int), 2499⟩, ⟨(0 : Int), 0⟩, ⟨(-62893 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos252L4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(261473 : Int), 999999⟩, ⟨(187 : Int), 2499⟩, ⟨(0 : Int), 0⟩, ⟨(-62893 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_252_L_4`. -/
-noncomputable def cfgLo_H_pos_252_L_4 : Poly2DCfg := ⟨true, true, true, ⟨(81 : Int), 624⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_252_L_4⟩
+noncomputable def cfgLoHPos252L4 : Poly2DCfg := ⟨true, true, true, ⟨(81 : Int), 624⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHPos252L4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_252_L_4`. -/
-noncomputable def polyHi_H_pos_252_L_4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(131077 : Int), 499999⟩, ⟨(18783 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(-64899 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHPos252L4 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(131077 : Int), 499999⟩, ⟨(18783 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(-64899 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_252_L_4`. -/
-noncomputable def cfgHi_H_pos_252_L_4 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_pos_252_L_4⟩
+noncomputable def cfgHiHPos252L4 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHPos252L4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_L_5`. -/
-noncomputable def polyLo_H_pos_252_L_5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(299059 : Int), 999999⟩, ⟨(2213 : Int), 24999⟩, ⟨(0 : Int), 0⟩, ⟨(-7873 : Int), 124999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos252L5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(299059 : Int), 999999⟩, ⟨(2213 : Int), 24999⟩, ⟨(0 : Int), 0⟩, ⟨(-7873 : Int), 124999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_252_L_5`. -/
-noncomputable def cfgLo_H_pos_252_L_5 : Poly2DCfg := ⟨true, true, true, ⟨(81 : Int), 624⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_252_L_5⟩
+noncomputable def cfgLoHPos252L5 : Poly2DCfg := ⟨true, true, true, ⟨(81 : Int), 624⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHPos252L5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_252_L_5`. -/
-noncomputable def polyHi_H_pos_252_L_5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(299933 : Int), 999999⟩, ⟨(88891 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-32501 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHPos252L5 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(299933 : Int), 999999⟩, ⟨(88891 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-32501 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_252_L_5`. -/
-noncomputable def cfgHi_H_pos_252_L_5 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_pos_252_L_5⟩
+noncomputable def cfgHiHPos252L5 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHPos252L5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_L_6`. -/
-noncomputable def polyLo_H_pos_252_L_6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(352317 : Int), 999999⟩, ⟨(22679 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(-27767 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos252L6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(352317 : Int), 999999⟩, ⟨(22679 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(-27767 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_252_L_6`. -/
-noncomputable def cfgLo_H_pos_252_L_6 : Poly2DCfg := ⟨true, true, true, ⟨(81 : Int), 624⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLo_H_pos_252_L_6⟩
+noncomputable def cfgLoHPos252L6 : Poly2DCfg := ⟨true, true, true, ⟨(81 : Int), 624⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLoHPos252L6⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_252_L_6`. -/
-noncomputable def polyHi_H_pos_252_L_6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(353467 : Int), 999999⟩, ⟨(3559 : Int), 31249⟩, ⟨(0 : Int), 0⟩, ⟨(-719 : Int), 12499⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHPos252L6 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(63 : Int), 24⟩, ⟨(353467 : Int), 999999⟩, ⟨(3559 : Int), 31249⟩, ⟨(0 : Int), 0⟩, ⟨(-719 : Int), 12499⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_252_L_6`. -/
-noncomputable def cfgHi_H_pos_252_L_6 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_pos_252_L_6⟩
+noncomputable def cfgHiHPos252L6 : Poly2DCfg := ⟨true, true, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHiHPos252L6⟩
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pLo_H_pos_252_L`. -/
-noncomputable def pLo_H_pos_252_L : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyLo_H_pos_252_L_0
+noncomputable def pLoHPos252L : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyLoHPos252L0
   | ⟨1, _⟩ => polyLo_H_pos_252_L_1
   | ⟨2, _⟩ => polyLo_H_pos_252_L_2
-  | ⟨3, _⟩ => polyLo_H_pos_252_L_3
-  | ⟨4, _⟩ => polyLo_H_pos_252_L_4
-  | ⟨5, _⟩ => polyLo_H_pos_252_L_5
-  | ⟨6, _⟩ => polyLo_H_pos_252_L_6
+  | ⟨3, _⟩ => polyLoHPos252L3
+  | ⟨4, _⟩ => polyLoHPos252L4
+  | ⟨5, _⟩ => polyLoHPos252L5
+  | ⟨6, _⟩ => polyLoHPos252L6
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pHi_H_pos_252_L`. -/
-noncomputable def pHi_H_pos_252_L : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyHi_H_pos_252_L_0
+noncomputable def pHiHPos252L : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyHiHPos252L0
   | ⟨1, _⟩ => polyHi_H_pos_252_L_1
   | ⟨2, _⟩ => polyHi_H_pos_252_L_2
-  | ⟨3, _⟩ => polyHi_H_pos_252_L_3
-  | ⟨4, _⟩ => polyHi_H_pos_252_L_4
-  | ⟨5, _⟩ => polyHi_H_pos_252_L_5
-  | ⟨6, _⟩ => polyHi_H_pos_252_L_6
+  | ⟨3, _⟩ => polyHiHPos252L3
+  | ⟨4, _⟩ => polyHiHPos252L4
+  | ⟨5, _⟩ => polyHiHPos252L5
+  | ⟨6, _⟩ => polyHiHPos252L6
 
 /-- Exact rational parameter for certificate replay for upstream entry `cdLo_H_pos_252_H`. -/
-noncomputable def cdLo_H_pos_252_H : QR := ⟨(1267 : Int), 9999⟩
+noncomputable def cdLoHPos252H : QR := ⟨(1267 : Int), 9999⟩
 /-- Exact rational parameter for certificate replay for upstream entry `cdHi_H_pos_252_H`. -/
-noncomputable def cdHi_H_pos_252_H : QR := ⟨(13 : Int), 99⟩
+noncomputable def cdHiHPos252H : QR := ⟨(13 : Int), 99⟩
 /-- Root box for the positive-sign half-cell target with the second coordinate fixed at 2.52 and
 the first high. -/
-noncomputable def root2_H_pos_252_H : CBox2 := ⟨vec2 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec2 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩⟩
+noncomputable def root2HPos252H : CBox2 := ⟨vec2 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec2 ⟨(6627 : Int), 2499⟩ ⟨(63 : Int), 24⟩⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_H_0`. -/
-noncomputable def polyLo_H_pos_252_H_0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(251263 : Int), 999999⟩, ⟨(1851 : Int), 9999⟩, ⟨(0 : Int), 0⟩, ⟨(-6027 : Int), 62499⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(-979429 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos252H0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(251263 : Int), 999999⟩, ⟨(1851 : Int), 9999⟩, ⟨(0 : Int), 0⟩, ⟨(-6027 : Int), 62499⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(-979429 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_252_H_0`. -/
-noncomputable def cfgLo_H_pos_252_H_0 : Poly2DCfg := ⟨true, false, true, ⟨(1267 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_252_H_0⟩
+noncomputable def cfgLoHPos252H0 : Poly2DCfg := ⟨true, false, true, ⟨(1267 : Int), 9999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHPos252H0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_252_H_0`. -/
-noncomputable def polyHi_H_pos_252_H_0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(12927 : Int), 49999⟩, ⟨(35921 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(10621 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(88053 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHPos252H0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(12927 : Int), 49999⟩, ⟨(35921 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(10621 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(88053 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_252_H_0`. -/
-noncomputable def cfgHi_H_pos_252_H_0 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_pos_252_H_0⟩
+noncomputable def cfgHiHPos252H0 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHPos252H0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_H_1`. -/
 noncomputable def polyLo_H_pos_252_H_1 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(250311 : Int), 999999⟩, ⟨(166107 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-45391 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(-1786061 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
@@ -755,91 +755,91 @@ noncomputable def polyHi_H_pos_252_H_2 : Poly2D := ⟨⟨(12927 : Int), 4999⟩,
 noncomputable def cfgHi_H_pos_252_H_2 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_pos_252_H_2⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_H_3`. -/
-noncomputable def polyLo_H_pos_252_H_3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(134627 : Int), 499999⟩, ⟨(368769 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-887121 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos252H3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(134627 : Int), 499999⟩, ⟨(368769 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-887121 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_252_H_3`. -/
-noncomputable def cfgLo_H_pos_252_H_3 : Poly2DCfg := ⟨true, false, true, ⟨(1267 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_252_H_3⟩
+noncomputable def cfgLoHPos252H3 : Poly2DCfg := ⟨true, false, true, ⟨(1267 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHPos252H3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_252_H_3`. -/
-noncomputable def polyHi_H_pos_252_H_3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(140359 : Int), 499999⟩, ⟨(154811 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-64627 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHPos252H3 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(140359 : Int), 499999⟩, ⟨(154811 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-64627 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_252_H_3`. -/
-noncomputable def cfgHi_H_pos_252_H_3 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHi_H_pos_252_H_3⟩
+noncomputable def cfgHiHPos252H3 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyHiHPos252H3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_H_4`. -/
-noncomputable def polyLo_H_pos_252_H_4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(66139 : Int), 249999⟩, ⟨(167003 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(-403919 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos252H4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(66139 : Int), 249999⟩, ⟨(167003 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(-403919 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_252_H_4`. -/
-noncomputable def cfgLo_H_pos_252_H_4 : Poly2DCfg := ⟨true, false, true, ⟨(1267 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_252_H_4⟩
+noncomputable def cfgLoHPos252H4 : Poly2DCfg := ⟨true, false, true, ⟨(1267 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHPos252H4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_252_H_4`. -/
-noncomputable def polyHi_H_pos_252_H_4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(2747 : Int), 9999⟩, ⟨(7391 : Int), 49999⟩, ⟨(0 : Int), 0⟩, ⟨(-28467 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHPos252H4 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(2747 : Int), 9999⟩, ⟨(7391 : Int), 49999⟩, ⟨(0 : Int), 0⟩, ⟨(-28467 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_252_H_4`. -/
-noncomputable def cfgHi_H_pos_252_H_4 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_pos_252_H_4⟩
+noncomputable def cfgHiHPos252H4 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHPos252H4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_H_5`. -/
-noncomputable def polyLo_H_pos_252_H_5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(150609 : Int), 499999⟩, ⟨(160329 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(101 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos252H5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(150609 : Int), 499999⟩, ⟨(160329 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(101 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_252_H_5`. -/
-noncomputable def cfgLo_H_pos_252_H_5 : Poly2DCfg := ⟨true, false, true, ⟨(1267 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_252_H_5⟩
+noncomputable def cfgLoHPos252H5 : Poly2DCfg := ⟨true, false, true, ⟨(1267 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHPos252H5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_252_H_5`. -/
-noncomputable def polyHi_H_pos_252_H_5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(62923 : Int), 199999⟩, ⟨(9813 : Int), 62499⟩, ⟨(0 : Int), 0⟩, ⟨(-32047 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHPos252H5 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(62923 : Int), 199999⟩, ⟨(9813 : Int), 62499⟩, ⟨(0 : Int), 0⟩, ⟨(-32047 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_252_H_5`. -/
-noncomputable def cfgHi_H_pos_252_H_5 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHi_H_pos_252_H_5⟩
+noncomputable def cfgHiHPos252H5 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyHiHPos252H5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_252_H_6`. -/
-noncomputable def polyLo_H_pos_252_H_6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(360047 : Int), 999999⟩, ⟨(32983 : Int), 124999⟩, ⟨(0 : Int), 0⟩, ⟨(920441 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos252H6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(360047 : Int), 999999⟩, ⟨(32983 : Int), 124999⟩, ⟨(0 : Int), 0⟩, ⟨(920441 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_252_H_6`. -/
-noncomputable def cfgLo_H_pos_252_H_6 : Poly2DCfg := ⟨true, false, true, ⟨(1267 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLo_H_pos_252_H_6⟩
+noncomputable def cfgLoHPos252H6 : Poly2DCfg := ⟨true, false, true, ⟨(1267 : Int), 9999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLoHPos252H6⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_252_H_6`. -/
-noncomputable def polyHi_H_pos_252_H_6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(371839 : Int), 999999⟩, ⟨(35747 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(-60201 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyHiHPos252H6 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, ⟨(371839 : Int), 999999⟩, ⟨(35747 : Int), 199999⟩, ⟨(0 : Int), 0⟩, ⟨(-60201 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_252_H_6`. -/
-noncomputable def cfgHi_H_pos_252_H_6 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHi_H_pos_252_H_6⟩
+noncomputable def cfgHiHPos252H6 : Poly2DCfg := ⟨true, false, true, ⟨(13 : Int), 99⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyHiHPos252H6⟩
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pLo_H_pos_252_H`. -/
-noncomputable def pLo_H_pos_252_H : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyLo_H_pos_252_H_0
+noncomputable def pLoHPos252H : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyLoHPos252H0
   | ⟨1, _⟩ => polyLo_H_pos_252_H_1
   | ⟨2, _⟩ => polyLo_H_pos_252_H_2
-  | ⟨3, _⟩ => polyLo_H_pos_252_H_3
-  | ⟨4, _⟩ => polyLo_H_pos_252_H_4
-  | ⟨5, _⟩ => polyLo_H_pos_252_H_5
-  | ⟨6, _⟩ => polyLo_H_pos_252_H_6
+  | ⟨3, _⟩ => polyLoHPos252H3
+  | ⟨4, _⟩ => polyLoHPos252H4
+  | ⟨5, _⟩ => polyLoHPos252H5
+  | ⟨6, _⟩ => polyLoHPos252H6
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pHi_H_pos_252_H`. -/
-noncomputable def pHi_H_pos_252_H : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyHi_H_pos_252_H_0
+noncomputable def pHiHPos252H : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyHiHPos252H0
   | ⟨1, _⟩ => polyHi_H_pos_252_H_1
   | ⟨2, _⟩ => polyHi_H_pos_252_H_2
-  | ⟨3, _⟩ => polyHi_H_pos_252_H_3
-  | ⟨4, _⟩ => polyHi_H_pos_252_H_4
-  | ⟨5, _⟩ => polyHi_H_pos_252_H_5
-  | ⟨6, _⟩ => polyHi_H_pos_252_H_6
+  | ⟨3, _⟩ => polyHiHPos252H3
+  | ⟨4, _⟩ => polyHiHPos252H4
+  | ⟨5, _⟩ => polyHiHPos252H5
+  | ⟨6, _⟩ => polyHiHPos252H6
 
 /-- Exact rational parameter for certificate replay for upstream entry `cdLo_H_pos_258_H`. -/
-noncomputable def cdLo_H_pos_258_H : QR := ⟨(63583 : Int), 499999⟩
+noncomputable def cdLoHPos258H : QR := ⟨(63583 : Int), 499999⟩
 /-- Exact rational parameter for certificate replay for upstream entry `cdHi_H_pos_258_H`. -/
-noncomputable def cdHi_H_pos_258_H : QR := ⟨(63583 : Int), 499999⟩
+noncomputable def cdHiHPos258H : QR := ⟨(63583 : Int), 499999⟩
 /-- Root box for the positive-sign half-cell target above the 2.5854 spine threshold. -/
-noncomputable def root2_H_pos_258_H : CBox2 := ⟨vec2 ⟨(12927 : Int), 4999⟩ ⟨(12927 : Int), 4999⟩, vec2 ⟨(6627 : Int), 2499⟩ ⟨(12927 : Int), 4999⟩⟩
+noncomputable def root2HPos258H : CBox2 := ⟨vec2 ⟨(12927 : Int), 4999⟩ ⟨(12927 : Int), 4999⟩, vec2 ⟨(6627 : Int), 2499⟩ ⟨(12927 : Int), 4999⟩⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_258_H_0`. -/
-noncomputable def polyLo_H_pos_258_H_0 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(271317 : Int), 999999⟩, ⟨(2332 : Int), 15624⟩, ⟨(0 : Int), 0⟩, ⟨(48031 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(28509 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos258H0 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(271317 : Int), 999999⟩, ⟨(2332 : Int), 15624⟩, ⟨(0 : Int), 0⟩, ⟨(48031 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(28509 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_258_H_0`. -/
-noncomputable def cfgLo_H_pos_258_H_0 : Poly2DCfg := ⟨true, false, false, ⟨(63583 : Int), 499999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_258_H_0⟩
+noncomputable def cfgLoHPos258H0 : Poly2DCfg := ⟨true, false, false, ⟨(63583 : Int), 499999⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHPos258H0⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_258_H_0`. -/
-noncomputable abbrev polyHi_H_pos_258_H_0 : Poly2D := polyLo_H_pos_258_H_0
+noncomputable abbrev polyHiHPos258H0 : Poly2D := polyLoHPos258H0
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_258_H_0`. -/
-noncomputable abbrev cfgHi_H_pos_258_H_0 : Poly2DCfg := cfgLo_H_pos_258_H_0
+noncomputable abbrev cfgHiHPos258H0 : Poly2DCfg := cfgLoHPos258H0
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_258_H_1`. -/
 noncomputable def polyLo_H_pos_258_H_1 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(269017 : Int), 999999⟩, ⟨(130629 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-793 : Int), 49999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(763 : Int), 39999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
@@ -866,71 +866,71 @@ noncomputable abbrev polyHi_H_pos_258_H_2 : Poly2D := polyLo_H_pos_258_H_2
 noncomputable abbrev cfgHi_H_pos_258_H_2 : Poly2DCfg := cfgLo_H_pos_258_H_2
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_258_H_3`. -/
-noncomputable def polyLo_H_pos_258_H_3 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(290863 : Int), 999999⟩, ⟨(152083 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-18881 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos258H3 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(290863 : Int), 999999⟩, ⟨(152083 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(-18881 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_258_H_3`. -/
-noncomputable def cfgLo_H_pos_258_H_3 : Poly2DCfg := ⟨true, false, false, ⟨(63583 : Int), 499999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_258_H_3⟩
+noncomputable def cfgLoHPos258H3 : Poly2DCfg := ⟨true, false, false, ⟨(63583 : Int), 499999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, polyLoHPos258H3⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_258_H_3`. -/
-noncomputable abbrev polyHi_H_pos_258_H_3 : Poly2D := polyLo_H_pos_258_H_3
+noncomputable abbrev polyHiHPos258H3 : Poly2D := polyLoHPos258H3
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_258_H_3`. -/
-noncomputable abbrev cfgHi_H_pos_258_H_3 : Poly2DCfg := cfgLo_H_pos_258_H_3
+noncomputable abbrev cfgHiHPos258H3 : Poly2DCfg := cfgLoHPos258H3
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_258_H_4`. -/
-noncomputable def polyLo_H_pos_258_H_4 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(143613 : Int), 499999⟩, ⟨(72719 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(-30889 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos258H4 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(143613 : Int), 499999⟩, ⟨(72719 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(-30889 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_258_H_4`. -/
-noncomputable def cfgLo_H_pos_258_H_4 : Poly2DCfg := ⟨true, false, false, ⟨(63583 : Int), 499999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_258_H_4⟩
+noncomputable def cfgLoHPos258H4 : Poly2DCfg := ⟨true, false, false, ⟨(63583 : Int), 499999⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHPos258H4⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_258_H_4`. -/
-noncomputable abbrev polyHi_H_pos_258_H_4 : Poly2D := polyLo_H_pos_258_H_4
+noncomputable abbrev polyHiHPos258H4 : Poly2D := polyLoHPos258H4
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_258_H_4`. -/
-noncomputable abbrev cfgHi_H_pos_258_H_4 : Poly2DCfg := cfgLo_H_pos_258_H_4
+noncomputable abbrev cfgHiHPos258H4 : Poly2DCfg := cfgLoHPos258H4
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_258_H_5`. -/
-noncomputable def polyLo_H_pos_258_H_5 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(64919 : Int), 199999⟩, ⟨(38497 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(-18827 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos258H5 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(64919 : Int), 199999⟩, ⟨(38497 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(-18827 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_258_H_5`. -/
-noncomputable def cfgLo_H_pos_258_H_5 : Poly2DCfg := ⟨true, false, false, ⟨(63583 : Int), 499999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLo_H_pos_258_H_5⟩
+noncomputable def cfgLoHPos258H5 : Poly2DCfg := ⟨true, false, false, ⟨(63583 : Int), 499999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, polyLoHPos258H5⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_258_H_5`. -/
-noncomputable abbrev polyHi_H_pos_258_H_5 : Poly2D := polyLo_H_pos_258_H_5
+noncomputable abbrev polyHiHPos258H5 : Poly2D := polyLoHPos258H5
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_258_H_5`. -/
-noncomputable abbrev cfgHi_H_pos_258_H_5 : Poly2DCfg := cfgLo_H_pos_258_H_5
+noncomputable abbrev cfgHiHPos258H5 : Poly2DCfg := cfgLoHPos258H5
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyLo_H_pos_258_H_6`. -/
-noncomputable def polyLo_H_pos_258_H_6 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(381713 : Int), 999999⟩, ⟨(91847 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(-105643 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+noncomputable def polyLoHPos258H6 : Poly2D := ⟨⟨(26181 : Int), 9999⟩, ⟨(12927 : Int), 4999⟩, ⟨(381713 : Int), 999999⟩, ⟨(91847 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(-105643 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgLo_H_pos_258_H_6`. -/
-noncomputable def cfgLo_H_pos_258_H_6 : Poly2DCfg := ⟨true, false, false, ⟨(63583 : Int), 499999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLo_H_pos_258_H_6⟩
+noncomputable def cfgLoHPos258H6 : Poly2DCfg := ⟨true, false, false, ⟨(63583 : Int), 499999⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, polyLoHPos258H6⟩
 /-- Two-variable polynomial for exact enclosure checking for upstream entry
 `polyHi_H_pos_258_H_6`. -/
-noncomputable abbrev polyHi_H_pos_258_H_6 : Poly2D := polyLo_H_pos_258_H_6
+noncomputable abbrev polyHiHPos258H6 : Poly2D := polyLoHPos258H6
 /-- Coordinate and polynomial settings for the two-variable checker for upstream entry
 `cfgHi_H_pos_258_H_6`. -/
-noncomputable abbrev cfgHi_H_pos_258_H_6 : Poly2DCfg := cfgLo_H_pos_258_H_6
+noncomputable abbrev cfgHiHPos258H6 : Poly2DCfg := cfgLoHPos258H6
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pLo_H_pos_258_H`. -/
-noncomputable def pLo_H_pos_258_H : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyLo_H_pos_258_H_0
+noncomputable def pLoHPos258H : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyLoHPos258H0
   | ⟨1, _⟩ => polyLo_H_pos_258_H_1
   | ⟨2, _⟩ => polyLo_H_pos_258_H_2
-  | ⟨3, _⟩ => polyLo_H_pos_258_H_3
-  | ⟨4, _⟩ => polyLo_H_pos_258_H_4
-  | ⟨5, _⟩ => polyLo_H_pos_258_H_5
-  | ⟨6, _⟩ => polyLo_H_pos_258_H_6
+  | ⟨3, _⟩ => polyLoHPos258H3
+  | ⟨4, _⟩ => polyLoHPos258H4
+  | ⟨5, _⟩ => polyLoHPos258H5
+  | ⟨6, _⟩ => polyLoHPos258H6
 /-- Indexed two-variable polynomial targets for certificate replay for upstream entry
 `pHi_H_pos_258_H`. -/
-noncomputable def pHi_H_pos_258_H : Fin 7 → Poly2D
-  | ⟨0, _⟩ => polyHi_H_pos_258_H_0
+noncomputable def pHiHPos258H : Fin 7 → Poly2D
+  | ⟨0, _⟩ => polyHiHPos258H0
   | ⟨1, _⟩ => polyHi_H_pos_258_H_1
   | ⟨2, _⟩ => polyHi_H_pos_258_H_2
-  | ⟨3, _⟩ => polyHi_H_pos_258_H_3
-  | ⟨4, _⟩ => polyHi_H_pos_258_H_4
-  | ⟨5, _⟩ => polyHi_H_pos_258_H_5
-  | ⟨6, _⟩ => polyHi_H_pos_258_H_6
+  | ⟨3, _⟩ => polyHiHPos258H3
+  | ⟨4, _⟩ => polyHiHPos258H4
+  | ⟨5, _⟩ => polyHiHPos258H5
+  | ⟨6, _⟩ => polyHiHPos258H6
 
 end Kepler.Nli.OxCompact.Masters.Shards.M2DCfg

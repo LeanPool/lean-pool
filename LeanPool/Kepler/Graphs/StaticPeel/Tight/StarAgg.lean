@@ -282,14 +282,14 @@ private theorem up02_ns {y : ℝ} (h : (2 : ℝ) ≤ y ∧ y ≤ 2.52) : (2.0 : 
   ⟨two_eq_two0_ns ▸ h.1, h.2⟩
 
 private theorem dart3_tau_eq_taum_ns {V : Set V3} (hlpfan : LpFan V (ESTD V))
-    (hmain : lp_main_estimate) {y : V3 × V3} (hy3 : y ∈ dartsK 3 (hypermapOfFanTl V (ESTD V)
+    (hmain : lpMainEstimate) {y : V3 × V3} (hy3 : y ∈ dartsK 3 (hypermapOfFanTl V (ESTD V)
       hlpfan.1)) :
-    tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face y) =
+    tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face y) =
       taum (y1Fan y) (y2Fan y) (y3Fan V (ESTD V) y) (y4Fan V (ESTD V) y)
         (y5Fan V (ESTD V) y) (y6Fan y) := by
   have hnn := ineq_tau3_tauVEF_std V hlpfan hmain.2.1 y hy3
   have h1 := dart3_tauFan_eq_taum hlpfan.1 hlpfan.2.1 hlpfan.2.2.2.1 hy3 hnn
-  have h2 : tauVEF_p2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face y) =
+  have h2 : tauVEFP2 V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face y) =
       lptauFan V (ESTD V) ((hypermapOfFanTl V (ESTD V) hlpfan.1).face y) := by
     unfold lptauFan; rw [abs_of_nonneg hnn]
   rw [h2]; exact h1
@@ -301,7 +301,7 @@ private theorem per_dart_ineq106 {V : Set V3} (hlpfan : LpFan V (ESTD V))
       0.402 * (y2Fan y + y3Fan V (ESTD V) y + y5Fan V (ESTD V) y + y6Fan y) - 0.315 * y1Fan y := by
   obtain ⟨b1, b2, b3, _, b5, b6⟩ := ybox6_ns hlpfan hy1
   have hy4p := y4pFan_ge_252_of_card_gt_3 hlpfan hy1 hgt
-  have hst : Kepler.Assembly.lpIneqStatement_079 := lpIneq_get_ns hlpineq "3020140039" (by decide)
+  have hst : Kepler.Assembly.lpIneqStatement079 := lpIneq_get_ns hlpineq "3020140039" (by decide)
   have h79 := hst _ _ _ 2.52 _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3)
     ⟨le_refl _, le_refl _⟩ (up02_ns b5) (up02_ns b6)
   have hd_pos := deltaY_pos_of_Icc_252 b1 b2 b3 b5 b6
@@ -431,8 +431,8 @@ private theorem starFaceClasses {V : Set V3} {E : Set (Set V3)} (H : Hypermap (V
       (Finset.univ.filter (fun i : Fin k => P (H.face (ds i)).ncard)).card =
         ({f | f ∈ setOfFaceMeetingNode H d ∧ P f.ncard}).ncard ∧
       ∑ i ∈ Finset.univ.filter (fun i : Fin k => P (H.face (ds i)).ncard),
-          tauVEF_p2 V E (H.face (ds i)) =
-        setSum {f | f ∈ setOfFaceMeetingNode H d ∧ P f.ncard} (fun f => tauVEF_p2 V E f) := by
+          tauVEFP2 V E (H.face (ds i)) =
+        setSum {f | f ∈ setOfFaceMeetingNode H d ∧ P f.ncard} (fun f => tauVEFP2 V E f) := by
   have hface_inj : ∀ i j : Fin k, H.face (ds i) = H.face (ds j) → i = j := by
     intro i j hfeq
     apply hds_inj
@@ -461,8 +461,8 @@ private theorem starFaceClasses {V : Set V3} {E : Set (Set V3)} (H : Hypermap (V
       refine ⟨i, ?_, by rw [hi]⟩
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rw [hi]; exact hP⟩
   have hsum_eq : ∑ i ∈ Finset.univ.filter (fun i : Fin k => P (H.face (ds i)).ncard),
-        tauVEF_p2 V E (H.face (ds i)) =
-      ∑ f ∈ hfinS.toFinset, tauVEF_p2 V E f := by
+        tauVEFP2 V E (H.face (ds i)) =
+      ∑ f ∈ hfinS.toFinset, tauVEFP2 V E f := by
     refine Finset.sum_bij (fun i _ => H.face (ds i)) ?_ ?_ ?_ ?_
     · intro i hi
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
@@ -483,15 +483,15 @@ private theorem starFaceClasses {V : Set V3} {E : Set (Set V3)} (H : Hypermap (V
 of a contravening fan `(V, ESTD V)`, linked identically to `setSum` and face-class
 cardinalities on `kcH V hfan`. -/
 theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     (d : V3 × V3) (hd : d ∈ dartOfFan V (ESTD V)) :
     ∃ S : StarData ((kcH V hfan).node d).ncard,
-      (∑ i, S.t i = setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f))
+      (∑ i, S.t i = setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEFP2 V (ESTD V) f))
         ∧
       (∑ i ∈ Finset.univ.filter (fun i => S.flen i = 3), S.t i =
-        setSum (setOfTrianglesMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f)) ∧
+        setSum (setOfTrianglesMeetingNode (kcH V hfan) d) (fun f => tauVEFP2 V (ESTD V) f)) ∧
       (∑ i ∈ Finset.univ.filter (fun i => S.flen i ≤ 4), S.t i =
-        setSum (setOfTQMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f)) ∧
+        setSum (setOfTQMeetingNode (kcH V hfan) d) (fun f => tauVEFP2 V (ESTD V) f)) ∧
       ((Finset.univ.filter (fun i => S.flen i = 3)).card =
         (setOfTrianglesMeetingNode (kcH V hfan) d).ncard) ∧
       ((Finset.univ.filter (fun i => S.flen i = 4)).card =
@@ -549,8 +549,8 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
   obtain ⟨hsum_r_lo', hsum_r_hi'⟩ := two_pi_rho_bounds hy1_b
   have hclass_bij := starFaceClasses (V := V) (E := ESTD V) H hsimple d ds
     hds_node hds_darts hds_inj hds_iff
-  have hsum_t_all : ∑ i : Fin k, tauVEF_p2 V (ESTD V) (H.face (ds i)) =
-      setSum (setOfFaceMeetingNode H d) (fun f => tauVEF_p2 V (ESTD V) f) := by
+  have hsum_t_all : ∑ i : Fin k, tauVEFP2 V (ESTD V) (H.face (ds i)) =
+      setSum (setOfFaceMeetingNode H d) (fun f => tauVEFP2 V (ESTD V) f) := by
     have hall := (hclass_bij (fun _ => True)).2
     simp only [Finset.filter_true, and_true] at hall
     exact hall
@@ -560,7 +560,7 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
     u := fun i => ‖(ds i).2‖
     e := fun i => dist d.1 (ds i).2
     a := fun i => azimDart V (ESTD V) (ds i)
-    t := fun i => tauVEF_p2 V (ESTD V) (H.face (ds i))
+    t := fun i => tauVEFP2 V (ESTD V) (H.face (ds i))
     r := fun i => lprhazimFan V (ESTD V) (ds i)
     flen := fun i => (H.face (ds i)).ncard
     hy1 := hy1_b
@@ -601,7 +601,7 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
             (y4pFan V (ESTD V) (ds i)) (y5Fan V (ESTD V) (ds i)) (y6Fan (ds i)) :=
         azimDart_eq_dihY_clean hfan hfs (hds_dart1 i)
       rw [y4p_eq_y4 hfan ⟨hds_darts i, h3⟩] at haz
-      have hst : Kepler.Assembly.lpIneqStatement_088 := lpIneq_get_ns hlpineq "3296257235" (by
+      have hst : Kepler.Assembly.lpIneqStatement088 := lpIneq_get_ns hlpineq "3296257235" (by
         decide)
       have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
         (up02_ns b6)
@@ -614,7 +614,7 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
             (y4pFan V (ESTD V) (ds i)) (y5Fan V (ESTD V) (ds i)) (y6Fan (ds i)) :=
         azimDart_eq_dihY_clean hfan hfs (hds_dart1 i)
       rw [y4p_eq_y4 hfan ⟨hds_darts i, h3⟩] at haz
-      have hst : Kepler.Assembly.lpIneqStatement_087 := lpIneq_get_ns hlpineq "8519146937" (by
+      have hst : Kepler.Assembly.lpIneqStatement087 := lpIneq_get_ns hlpineq "8519146937" (by
         decide)
       have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
         (up02_ns b6)
@@ -627,7 +627,7 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
             (y4pFan V (ESTD V) (ds i)) (y5Fan V (ESTD V) (ds i)) (y6Fan (ds i)) :=
         azimDart_eq_dihY_clean hfan hfs (hds_dart1 i)
       rw [y4p_eq_y4 hfan ⟨hds_darts i, h3⟩] at haz
-      have hst : Kepler.Assembly.lpIneqStatement_086 := lpIneq_get_ns hlpineq "4667071578" (by
+      have hst : Kepler.Assembly.lpIneqStatement086 := lpIneq_get_ns hlpineq "4667071578" (by
         decide)
       have hlp := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
         (up02_ns b6)
@@ -635,7 +635,7 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
     htri_112 := fun i h3 => by
       obtain ⟨b1, b2, b3, b4, b5, b6⟩ := ybox6_ns hlpfan (hds_dart1 i)
       have htau := dart3_tau_eq_taum_ns hlpfan hmain ⟨hds_darts i, h3⟩
-      have hst : Kepler.Assembly.lpIneqStatement_085 := lpIneq_get_ns hlpineq "1395142356" (by
+      have hst : Kepler.Assembly.lpIneqStatement085 := lpIneq_get_ns hlpineq "1395142356" (by
         decide)
       have hgt := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
         (up02_ns b6)
@@ -648,7 +648,7 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
             (y4pFan V (ESTD V) (ds i)) (y5Fan V (ESTD V) (ds i)) (y6Fan (ds i)) :=
         rhazimFan_eq_rhazim_clean hfan hfs hsub (hds_dart1 i)
       rw [y4p_eq_y4 hfan ⟨hds_darts i, h3⟩] at hrh
-      have hst : Kepler.Assembly.lpIneqStatement_080 := lpIneq_get_ns hlpineq "5957966880" (by
+      have hst : Kepler.Assembly.lpIneqStatement080 := lpIneq_get_ns hlpineq "5957966880" (by
         decide)
       have hgt := hst _ _ _ _ _ _ (up02_ns b1) (up02_ns b2) (up02_ns b3) (up02_ns b4) (up02_ns b5)
         (up02_ns b6)

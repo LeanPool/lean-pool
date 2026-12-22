@@ -1152,7 +1152,7 @@ theorem pSlackOk_pos {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
 /-! ## 4. Per-Rule Soundness (`tags {0..7, 11}`) -/
 
 /-- Enclose a constant function with zero gradient and Hessian. -/
-noncomputable def jetEncl_const {n : Nat} {c wR : Fin n → ℝ} {v : ℝ} {X : PJet n}
+noncomputable def jetEnclConst {n : Nat} {c wR : Fin n → ℝ} {v : ℝ} {X : PJet n}
     (hv : pqiMem X.v v) (hg : ∀ i, pqiMem (X.g i) 0) (he : ∀ i j, pqiMem (X.eL i j) 0) :
     JetEncl96 c wR (fun _ => v) X :=
   { g := fun _ _ => 0
@@ -1165,9 +1165,9 @@ noncomputable def jetEncl_const {n : Nat} {c wR : Fin n → ℝ} {v : ℝ} {X : 
     hd2 := fun _ _ _ _ t _ _ => by simpa using hasDerivAt_const t (0 : ℝ) }
 
 /-- Enclose the constant function taking the given exact rational value. -/
-noncomputable def jetEncl_dRat {n : Nat} {c wR : Fin n → ℝ} (q : QR) :
+noncomputable def jetEnclDRat {n : Nat} {c wR : Fin n → ℝ} (q : QR) :
     JetEncl96 c wR (fun _ => (qrVal q : ℝ)) (packJet (dRat (n := n) q)) := by
-  refine jetEncl_const ?_ ?_ ?_
+  refine jetEnclConst ?_ ?_ ?_
   · exact pqiMem_packQI (qiMem_roundQI ⟨le_rfl, le_rfl⟩)
   · intro i
     refine pqiMem_packQI (qiMem_roundQI ?_)
@@ -1180,7 +1180,7 @@ noncomputable def jetEncl_dRat {n : Nat} {c wR : Fin n → ℝ} (q : QR) :
     unfold PJet.eL; split_ifs <;> exact h0
 
 /-- Enclose a coordinate projection with its unit gradient. -/
-noncomputable def jetEncl_coord {n : Nat} {c wR : Fin n → ℝ} (cq : QR) (a : Fin n)
+noncomputable def jetEnclCoord {n : Nat} {c wR : Fin n → ℝ} (cq : QR) (a : Fin n)
     (hc : c a = (qrVal cq : ℝ)) :
     JetEncl96 c wR (fun x => x a)
       (packJet (dCoordK (n := n) cq (fun m => if m.val = a.val then QI.const dOne else dZeroI))) :=
@@ -1209,7 +1209,7 @@ noncomputable def jetEncl_coord {n : Nat} {c wR : Fin n → ℝ} (cq : QR) (a : 
       hd2 := fun _ _ _ _ t _ i => by simpa using hasDerivAt_const t (if i = a then (1 : ℝ) else 0) }
 
 /-- Lift the sum rule to the packed value and derivative enclosures. -/
-noncomputable def jetEncl_add {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
+noncomputable def jetEnclAdd {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
     (hA : JetEncl96 c wR fA A) (hB : JetEncl96 c wR fB B) :
     JetEncl96 c wR (fun x => fA x + fB x) (pAddJet A B) :=
   { g := fun x i => hA.g x i + hB.g x i
@@ -1228,7 +1228,7 @@ noncomputable def jetEncl_add {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n �
       exact h.congr_deriv (by simp only [← Finset.sum_add_distrib, add_mul]) }
 
 /-- Lift the difference rule to the packed value and derivative enclosures. -/
-noncomputable def jetEncl_sub {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
+noncomputable def jetEnclSub {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
     (hA : JetEncl96 c wR fA A) (hB : JetEncl96 c wR fB B) :
     JetEncl96 c wR (fun x => fA x - fB x) (pSubJet A B) :=
   { g := fun x i => hA.g x i - hB.g x i
@@ -1300,7 +1300,7 @@ theorem const_of_pjConstB {n : Nat} {c wR : Fin n → ℝ} {f : (Fin n → ℝ) 
   exact ⟨hg_all, hf_all⟩
 
 /-- Enclose the product when the second jet is a certified constant. -/
-noncomputable def jetEncl_mulK {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
+noncomputable def jetEnclMulK {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
     (hA : JetEncl96 c wR fA A) (hB : JetEncl96 c wR fB B) (hCB : pjConstB B = true) :
     JetEncl96 c wR (fun x => fA x * fB x) (pMulJetK A B) := by
   have hconst := const_of_pjConstB hB hCB
@@ -1335,7 +1335,7 @@ noncomputable def jetEncl_mulK {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n 
           }
 
 /-- Enclose the product of two jets with the box widths bounded by fixed-point values. -/
-noncomputable def jetEncl_mulS {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
+noncomputable def jetEnclMulS {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))
     {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
     (hA : JetEncl96 c wR fA A) (hB : JetEncl96 c wR fB B) :
@@ -1380,7 +1380,7 @@ noncomputable def jetEncl_mulS {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → 
       refine Finset.sum_congr rfl fun j _ => by ring }
 
 /-- Generic 1D unary chain rule `ψ ∘ f` for `JetEncl96`. -/
-noncomputable def jetEncl_comp_unary {n : Nat} {c wR : Fin n → ℝ}
+noncomputable def jetEnclCompUnary {n : Nat} {c wR : Fin n → ℝ}
     {f : (Fin n → ℝ) → ℝ} {A R : PJet n}
     (hA : JetEncl96 c wR f A)
     (ψ ψ' ψ'' : ℝ → ℝ)
@@ -1414,14 +1414,14 @@ noncomputable def jetEncl_comp_unary {n : Nat} {c wR : Fin n → ℝ}
 
 /-- Lift reciprocal differentiation to the packed enclosures when the argument is in its
 verified domain. -/
-noncomputable def jetEncl_inv {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
+noncomputable def jetEnclInv {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))
     {f : (Fin n → ℝ) → ℝ} {A : PJet n} (hA : JetEncl96 c wR f A)
     (hok1 : dInvOK A.toJet.v = true) (hok2 : dInvOK (pVB wp A).toQI = true) :
     JetEncl96 c wR (fun x => (f x)⁻¹) (pInvJetS wp A) := by
   have hfc := pqiMem_pInv hok1 hA.hval
   have hfc1 := pqiMem_pInvFirst hok1 hA.hval
-  refine jetEncl_comp_unary hA (fun y => y⁻¹) (fun y => -(y ^ 2)⁻¹) (fun y => 2 * (y ^ 3)⁻¹) ?_ ?_
+  refine jetEnclCompUnary hA (fun y => y⁻¹) (fun y => -(y ^ 2)⁻¹) (fun y => 2 * (y ^ 3)⁻¹) ?_ ?_
     ?_ ?_ ?_
   · intro x hx
     have hne := (pqiMem_pInv hok2 (pVB_mem hw0 hwp hA hx)).1
@@ -1449,7 +1449,7 @@ noncomputable def jetEncl_inv {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → P
       convert hstep using 1; ring
 
 /-- Lift square-root differentiation to the packed enclosures using the verified root bound. -/
-noncomputable def jetEncl_sqrt {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
+noncomputable def jetEnclSqrt {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))
     {f : (Fin n → ℝ) → ℝ} {A : PJet n} {V1 V2 : QI} (hA : JetEncl96 c wR f A)
     (hok1 : dSqrtOK A.toJet.v V1 = true) (hok2 : dSqrtOK (pVB wp A).toQI V2 = true)
@@ -1458,7 +1458,7 @@ noncomputable def jetEncl_sqrt {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → 
     JetEncl96 c wR (fun x => Real.sqrt (f x)) (pSqrtJetS wp V1 V2 A) := by
   have hfc := sqrt_sound hok1 ((pqiMem_iff_qiMem_toQI A.v (f c)).mp hA.hval)
   have hfc1 := pqiMem_pSqFactor hs1 hfc.2
-  refine jetEncl_comp_unary hA Real.sqrt (fun y => (2 * Real.sqrt y)⁻¹)
+  refine jetEnclCompUnary hA Real.sqrt (fun y => (2 * Real.sqrt y)⁻¹)
       (fun y => -((2 * Real.sqrt y)⁻¹ * (2 * y)⁻¹)) ?_ ?_ ?_ ?_ ?_
   · intro x hx
     have hpos := (sqrt_sound hok2 ((pqiMem_iff_qiMem_toQI _ _).mp (pVB_mem hw0 hwp hA hx))).1
@@ -1493,12 +1493,12 @@ noncomputable def jetEncl_sqrt {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → 
       convert hstep using 1; ring
 
 /-- Enclose the arctangent of a function and its first two derivatives. -/
-noncomputable def jetEncl_atan {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
+noncomputable def jetEnclAtan {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))
     {f : (Fin n → ℝ) → ℝ} {A : PJet n} (hA : JetEncl96 c wR f A) :
     JetEncl96 c wR (fun x => Real.arctan (f x)) (pAtanNativeJetSX wp A) := by
   have hfc1 := pqiMem_atanFirstRaw ((pqiMem_iff_qiMem_toQI A.v (f c)).mp hA.hval)
-  refine jetEncl_comp_unary hA Real.arctan (fun y => (1 + y ^ 2)⁻¹)
+  refine jetEnclCompUnary hA Real.arctan (fun y => (1 + y ^ 2)⁻¹)
       (fun y => -(2 * y) / (1 + y ^ 2) ^ 2) ?_ ?_ ?_ ?_ ?_
   · intro x _
     exact (Real.hasDerivAt_arctan (f x)).congr_deriv (by rw [one_div])
@@ -1604,14 +1604,14 @@ theorem pRuleSymK2_sound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
   · -- op = 0 (const)
     simp only [h0, pRuleXWith, pRuleWith, Nat.reduceEqDiff, ↓reduceIte, Option.some.injEq] at hR
     subst hR
-    exact ⟨fun _ => (qrVal nd.p0 : ℝ), by simp [evalNodeFunI, h0], ⟨jetEncl_dRat nd.p0⟩⟩
+    exact ⟨fun _ => (qrVal nd.p0 : ℝ), by simp [evalNodeFunI, h0], ⟨jetEnclDRat nd.p0⟩⟩
   · -- op = 1 (coord)
     simp only [h1, pRuleXWith, pRuleWith, Nat.reduceEqDiff, ↓reduceIte] at hR
     split at hR
     · rename_i ha
       cases hR
       exact ⟨fun x => x ⟨nd.a, ha⟩, by simp [evalNodeFunI, h1, ha],
-        ⟨jetEncl_coord (cert.cq ⟨nd.a, ha⟩) ⟨nd.a, ha⟩ (hc ⟨nd.a, ha⟩)⟩⟩
+        ⟨jetEnclCoord (cert.cq ⟨nd.a, ha⟩) ⟨nd.a, ha⟩ (hc ⟨nd.a, ha⟩)⟩⟩
     · cases hR
   · -- op = 2 (add)
     simp only [h2, pRuleXWith, pRuleWith, Nat.reduceEqDiff, ↓reduceIte] at hR
@@ -1628,7 +1628,7 @@ theorem pRuleSymK2_sound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
         obtain ⟨hEA⟩ := hS.2 nd.a fA A hfA hA
         obtain ⟨hEB⟩ := hS.2 nd.b fB B hfB hB
         exact ⟨fun x => fA x + fB x, by simp [evalNodeFunI, h2, hfA, hfB],
-          ⟨jetEncl_add hEA hEB⟩⟩
+          ⟨jetEnclAdd hEA hEB⟩⟩
   · -- op = 3 (sub)
     simp only [h3, pRuleXWith, pRuleWith, Nat.reduceEqDiff, ↓reduceIte] at hR
     unfold pKidsOK at hkids; simp only [h3, Bool.and_eq_true, decide_eq_true_eq] at hkids
@@ -1644,7 +1644,7 @@ theorem pRuleSymK2_sound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
         obtain ⟨hEA⟩ := hS.2 nd.a fA A hfA hA
         obtain ⟨hEB⟩ := hS.2 nd.b fB B hfB hB
         exact ⟨fun x => fA x - fB x, by simp [evalNodeFunI, h3, hfA, hfB],
-          ⟨jetEncl_sub hEA hEB⟩⟩
+          ⟨jetEnclSub hEA hEB⟩⟩
   · -- op = 4 (mul)
     simp only [h4, Nat.reduceEqDiff, ↓reduceIte] at hR
     unfold pKidsOK at hkids; simp only [h4, Bool.and_eq_true, decide_eq_true_eq] at hkids
@@ -1661,11 +1661,11 @@ theorem pRuleSymK2_sound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
         obtain ⟨hEB⟩ := hS.2 nd.b fB B hfB hB
         refine ⟨fun x => fA x * fB x, by simp [evalNodeFunI, h4, hfA, hfB], ?_⟩
         split_ifs with hCB hCA
-        · exact ⟨jetEncl_mulK hEA hEB hCB⟩
-        · have h := jetEncl_mulK hEB hEA hCA
+        · exact ⟨jetEnclMulK hEA hEB hCB⟩
+        · have h := jetEnclMulK hEB hEA hCA
           have heq : (fun x => fB x * fA x) = (fun x => fA x * fB x) := by funext x; ring
           rw [heq] at h; exact ⟨h⟩
-        · exact ⟨jetEncl_mulS hw0 hwp hEA hEB⟩
+        · exact ⟨jetEnclMulS hw0 hwp hEA hEB⟩
   · -- op = 5 (inv)
     simp only [h5, Nat.reduceEqDiff, ↓reduceIte] at hR
     unfold pKidsOK at hkids; simp only [h5, decide_eq_true_eq] at hkids
@@ -1679,7 +1679,7 @@ theorem pRuleSymK2_sound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
         simp only [Bool.and_eq_true] at hok
         obtain ⟨hEA⟩ := hS.2 nd.a fA A hfA hA
         exact ⟨fun x => (fA x)⁻¹, by simp [evalNodeFunI, h5, hfA],
-          ⟨jetEncl_inv hw0 hwp hEA hok.1 hok.2⟩⟩
+          ⟨jetEnclInv hw0 hwp hEA hok.1 hok.2⟩⟩
   · -- op = 6 (sqrt)
     simp only [h6, Nat.reduceEqDiff, ↓reduceIte] at hR
     unfold pKidsOK at hkids; simp only [h6, decide_eq_true_eq] at hkids
@@ -1693,11 +1693,11 @@ theorem pRuleSymK2_sound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
         simp only [Bool.and_eq_true] at hok1 hok2
         obtain ⟨hEA⟩ := hS.2 nd.a fA A hfA hA
         exact ⟨fun x => Real.sqrt (fA x), by simp [evalNodeFunI, h6, hfA],
-          ⟨jetEncl_sqrt hw0 hwp hEA hok1.1 hok1.2 hok2.1.1 hok2.1.2 hok2.2⟩⟩
+          ⟨jetEnclSqrt hw0 hwp hEA hok1.1 hok1.2 hok2.1.1 hok2.1.2 hok2.2⟩⟩
   · -- op = 7 (lit7)
     simp only [h7, pRuleXWith, pRuleWith, Nat.reduceEqDiff, ↓reduceIte] at hR
     obtain ⟨v, hvR, hv, hg, he⟩ := hLit nd R h7 hR
-    exact ⟨fun _ => v, by simp [evalNodeFunI, h7, hvR], ⟨jetEncl_const hv hg he⟩⟩
+    exact ⟨fun _ => v, by simp [evalNodeFunI, h7, hvR], ⟨jetEnclConst hv hg he⟩⟩
   · -- op = 11 (atan)
     simp only [h11, ↓reduceIte] at hR
     unfold pKidsOK at hkids; simp only [h11, Bool.and_eq_true, decide_eq_true_eq] at hkids
@@ -1710,7 +1710,7 @@ theorem pRuleSymK2_sound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
       · cases hR
         obtain ⟨hEA⟩ := hS.2 nd.a fA A hfA hA
         exact ⟨fun x => Real.arctan (fA x), by simp [evalNodeFunI, h11, hfA],
-          ⟨jetEncl_atan hw0 hwp hEA⟩⟩
+          ⟨jetEnclAtan hw0 hwp hEA⟩⟩
 
 theorem pFuseNodesSymK2S_sound {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))

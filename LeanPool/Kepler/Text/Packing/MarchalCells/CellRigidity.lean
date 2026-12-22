@@ -596,11 +596,11 @@ theorem FINITE_MCELL_SET_lemma1 (V : Set V3) (ul : List V3) (i : ℕ) (r : ℝ) 
   linarith [dist_triangle u (hdV ul) 0]
 
 /-- Finiteness of the Marchal cells contained in a bounded ball of a saturated packing. -/
-def FINITE_MCELL_SET_LEMMA_concl : Prop :=
+def FINITEMCELLSETLEMMAConcl : Prop :=
   ∀ (V : Set V3) (r : ℝ), Packing V → saturated V →
     {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}.Finite
 
-theorem FINITE_MCELL_SET_LEMMA : FINITE_MCELL_SET_LEMMA_concl := by
+theorem FINITE_MCELL_SET_LEMMA : FINITEMCELLSETLEMMAConcl := by
   intro V r hp hs
   set B := V ∩ Metric.ball 0 (r + 6)
   have hB : B.Finite := hp.finite_inter_ball (r + 6)
@@ -921,7 +921,7 @@ open Kepler.Geom Set MeasureTheory
 
 /-- Equivalence that identifies `Fin n` with the initial segment of the natural numbers and
 shifts the tail by `n`. -/
-noncomputable def p15_natEquiv (n : ℕ) : Fin n ⊕ ℕ ≃ ℕ :=
+noncomputable def p15NatEquiv (n : ℕ) : Fin n ⊕ ℕ ≃ ℕ :=
   Equiv.ofBijective (Sum.elim (fun i : Fin n => (i : ℕ)) (fun k : ℕ => n + k)) <| by
     constructor
     · rintro (i | i) (j | j) h
@@ -935,32 +935,32 @@ noncomputable def p15_natEquiv (n : ℕ) : Fin n ⊕ ℕ ≃ ℕ :=
       · exact ⟨Sum.inr (m - n), by simp [Sum.elim]; omega⟩
 
 private theorem p15_natEquiv_symm_apply_lt (n : ℕ) (i : Fin n) :
-    (p15_natEquiv n).symm (i : ℕ) = Sum.inl i :=
-  (p15_natEquiv n).symm_apply_apply (Sum.inl i)
+    (p15NatEquiv n).symm (i : ℕ) = Sum.inl i :=
+  (p15NatEquiv n).symm_apply_apply (Sum.inl i)
 
 private theorem p15_natEquiv_symm_apply_ge (n : ℕ) {j : ℕ} (hj : n ≤ j) :
-    (p15_natEquiv n).symm j = Sum.inr (j - n) := by
-  have h : p15_natEquiv n (Sum.inr (j - n)) = j := by
-    simp [p15_natEquiv]; omega
-  exact (congrArg (p15_natEquiv n).symm h.symm).trans ((p15_natEquiv n).symm_apply_apply _)
+    (p15NatEquiv n).symm j = Sum.inr (j - n) := by
+  have h : p15NatEquiv n (Sum.inr (j - n)) = j := by
+    simp [p15NatEquiv]; omega
+  exact (congrArg (p15NatEquiv n).symm h.symm).trans ((p15NatEquiv n).symm_apply_apply _)
 
 /-- Extend a permutation of the initial natural-number segment by fixing its tail. -/
-noncomputable def p15_natPerm {n : ℕ} (σ : Equiv.Perm (Fin n)) : Equiv.Perm ℕ :=
-  ((p15_natEquiv n).symm.trans (σ.sumCongr (Equiv.refl ℕ))).trans (p15_natEquiv n)
+noncomputable def p15NatPerm {n : ℕ} (σ : Equiv.Perm (Fin n)) : Equiv.Perm ℕ :=
+  ((p15NatEquiv n).symm.trans (σ.sumCongr (Equiv.refl ℕ))).trans (p15NatEquiv n)
 
 theorem p15_natPerm_apply_lt {n : ℕ} (σ : Equiv.Perm (Fin n)) (i : Fin n) :
-    p15_natPerm σ (i : ℕ) = (σ i : ℕ) := by
-  simp only [p15_natPerm, Equiv.trans_apply, p15_natEquiv_symm_apply_lt,
+    p15NatPerm σ (i : ℕ) = (σ i : ℕ) := by
+  simp only [p15NatPerm, Equiv.trans_apply, p15_natEquiv_symm_apply_lt,
     Equiv.sumCongr_apply, Sum.map_inl]; rfl
 
 theorem p15_natPerm_apply_ge {n : ℕ} (σ : Equiv.Perm (Fin n)) {j : ℕ}
-    (hj : n ≤ j) : p15_natPerm σ j = j := by
-  simp only [p15_natPerm, Equiv.trans_apply, p15_natEquiv_symm_apply_ge n hj,
+    (hj : n ≤ j) : p15NatPerm σ j = j := by
+  simp only [p15NatPerm, Equiv.trans_apply, p15_natEquiv_symm_apply_ge n hj,
     Equiv.sumCongr_apply, Sum.map_inr, Equiv.refl_apply]
   change n + (j - n) = j; omega
 
 theorem p15_natPerm_permutes {n : ℕ} (σ : Equiv.Perm (Fin n)) :
-    permutes (p15_natPerm σ) {j : ℕ | j < n} := fun j => by
+    permutes (p15NatPerm σ) {j : ℕ | j < n} := fun j => by
   constructor
   · intro hj; rw [p15_natPerm_apply_lt σ ⟨j, hj⟩]; exact (σ ⟨j, hj⟩).isLt
   · intro hj; by_contra hcon
@@ -973,7 +973,7 @@ theorem p15_Icc_eq_Iio (n : ℕ) (hn : 1 ≤ n) :
 
 private theorem p15_finite_tailfix_perms (n : ℕ) (hn : 1 ≤ n) :
     {p : Equiv.Perm ℕ | permutes p (Set.Icc 0 (n - 1)) ∧ ∀ j : ℕ, n ≤ j → p j = j}.Finite := by
-  refine (Set.finite_range (fun σ : Equiv.Perm (Fin n) => p15_natPerm σ)).subset ?_
+  refine (Set.finite_range (fun σ : Equiv.Perm (Fin n) => p15NatPerm σ)).subset ?_
   rintro p ⟨hp, hfix⟩
   have hp' : permutes p {j : ℕ | j < n} := p15_Icc_eq_Iio n hn ▸ hp
   let f : Fin n → Fin n := fun i => ⟨p i, (hp' i).1 i.isLt⟩
