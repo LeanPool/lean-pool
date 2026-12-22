@@ -91,7 +91,7 @@ def diffTwo (f : Mass) : Mass := shift 2 f - f
 theorem diffTwo_stretch (c : ℤ) (f : Mass) :
     diffTwo (stretch c f) = stretch c (diff f) := by
   ext x
-  simp only [diffTwo, lp.coeFn_sub, Pi.sub_apply, shift_apply]
+  simp only [diffTwo, FunLike.coe_sub, Pi.sub_apply, shift_apply]
   change stretchFun c f (x - 2) - stretchFun c f x = stretchFun c (diff f) x
   have hm : (x - 2 - c) % 2 = (x - c) % 2 := by omega
   have hd : (x - 2 - c) / 2 = (x - c) / 2 - 1 := by omega

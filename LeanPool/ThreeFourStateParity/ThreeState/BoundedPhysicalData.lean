@@ -127,7 +127,7 @@ theorem coordinates_in_domain (B : ℝ) (m : PhysicalThree) (hS : diagonalTotal 
   · intro c _
     rcases c with ⟨i,j,r⟩ | j
     · exact ⟨(eraseSilent m).rates_nonneg i j r,
-      (erased_rate_le_diagonalTotal m i j r r.2).trans hS⟩
+      (erased_rate_le_diagonalTotal m i j r r.property).trans hS⟩
     · exact ⟨m.preparation_nonneg j, preparation_le_one m j⟩
   · exact m.preparation_sum
 
