@@ -94,6 +94,15 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   analogue of the transport inequality of Ma, Shen, Wang and Wu. A generalization of Pólya's theorem
   to monotone functions along arbitrary filters gives uniform convergence of distribution functions
   under weak convergence to a law without atoms.
+  Files on point processes with a stochastic intensity define the predictable intensity λ of a
+  marked point process for a filtration that may be larger than the natural one, derive it from the
+  compensator λ dt ν(dz), and construct processes whose intensity depends on the whole past
+  through measurable factors bounded above and away from zero, for a finite measure ν on the
+  marks. For C¹ functions they prove the change of variables formula along a path in a Banach space
+  with integrable velocity and finitely many jumps, and Dynkin's formula for processes with
+  predictable jumps and drift in a separable Banach space. Rio's inequality bounds the square of the
+  L^p norm of a real martingale, p ≥ 2, by that of its initial value plus p - 1 times the sum of the
+  squares of the L^p norms of its increments.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -184,6 +193,11 @@ main_declarations:
 - ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le
 - ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le
 - MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
+- ProbabilityTheory.MarkedPointProcess.hasPredictableIntensity_of_mppCompensator
+- ProbabilityTheory.MarkedPointProcess.exists_hasPredictableIntensity
+- ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path
+- MeasureTheory.apply_eq_add_sum_jump_add_integral
+- ProbabilityTheory.eLpNorm_martingale_sq_le
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -766,6 +780,46 @@ main_results:
     Momentenproblem, Math. Z. 8 (1920), Satz I, p. 173, doi:10.1007/BF01206525.
     The Lean result is a weak-convergence corollary of the generalization to bounded monotone
     functions along arbitrary filters.'
+- declaration: ProbabilityTheory.MarkedPointProcess.hasPredictableIntensity_of_mppCompensator
+  informal: 'Let the points T_n of a marked point process increase strictly while finite, and let λ be
+    predictable for its natural filtration. If the compensator equals λ dt ν(dz) on (0, τ] almost
+    surely, then E ∑_{n ≥ 1, T_n ≤ τ} H(T_n, Z_n) = E ∫_0^τ ∫ H λ dν dt for every predictable H ≥ 0.'
+  source_ref: 'J. Jacod, Multivariate point processes: predictable projection, Radon–Nikodym
+    derivatives, representation of martingales, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31
+    (1975), 235–253, doi:10.1007/BF00536010.'
+- declaration: ProbabilityTheory.MarkedPointProcess.exists_hasPredictableIntensity
+  informal: 'Let ν be a finite measure on a nonempty standard Borel space, 0 < ε ≤ C, and let y_n be
+    measurable functions of the first n + 1 pairs (T_i, Z_i) and of (t, z) with ε ≤ y_n ≤ C. There is
+    a marked point process with T_0 = 0 whose predictable intensity with respect to ν equals
+    y_n((T_i, Z_i)_{i ≤ n}, t, z) for T_n < t ≤ T_{n+1}.'
+  source_ref: 'J. Jacod, Multivariate point processes: predictable projection, Radon–Nikodym
+    derivatives, representation of martingales, Z. Wahrscheinlichkeitstheorie verw. Gebiete 31
+    (1975), 235–253, doi:10.1007/BF00536010. The bounds on the factors and the finite measure ν
+    are assumptions of the Lean statement.'
+- declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path
+  informal: 'Let the points (T_n, Z_n) have predictable intensity λ on [0, τ] with respect to an s-finite
+    measure ν, and let X_t = x₀ + ∑_{T_n ≤ t} c(T_n, Z_n) + ∫_0^t β ds with predictable c and β in a
+    separable Banach space, where E ∫∫ λ, E ∫∫ ‖c‖ λ and E ∫ ‖β‖ are finite. For a C¹ function f with
+    bounded derivative, f(X_τ) is integrable and E f(X_τ) = f(x₀) + E ∫_0^τ f''(X_{s-}) β_s ds
+    + E ∫_0^τ ∫ (f(X_{s-} + c(s, z)) - f(X_{s-})) λ(s, z) ν(dz) ds.'
+  source_ref: 'E. B. Dynkin, Markov Processes, Vol. I, Springer 1965, Chapter V,
+    doi:10.1007/978-3-662-00031-1, for Markov processes. The Lean statement concerns pure jump
+    processes with drift whose coefficients are predictable and need not be Markov, as in
+    P. Brémaud, Point Processes and Queues, Springer 1981, doi:10.1007/978-1-4684-9477-8.'
+- declaration: MeasureTheory.apply_eq_add_sum_jump_add_integral
+  informal: 'Let a path in a Banach space have integrable velocity b on [0, τ] and jumps j_i at finitely
+    many times t_i, with left limits x(s-). If f is C¹ on an open set containing the left limits
+    and the values x(t_i-) + j_i, then s ↦ f''(x(s-)) b(s) is integrable and
+    f(x(τ)) = f(x(0)) + ∑_i (f(x(t_i-) + j_i) - f(x(t_i-))) + ∫_0^τ f''(x(s-)) b(s) ds.'
+  source_ref: 'P. Protter, Stochastic Integration and Differential Equations, 2nd ed., Springer
+    2005, Chapter II, Theorem 31, doi:10.1007/978-3-662-10061-5, for real processes of finite
+    variation. The Lean statement treats finitely many jumps and an absolutely continuous part, in a
+    Banach space.'
+- declaration: ProbabilityTheory.eLpNorm_martingale_sq_le
+  informal: 'For real p ≥ 2 and a real martingale M in L^p,
+    ‖M_n‖_p² ≤ ‖M_0‖_p² + (p - 1) ∑_{i < n} ‖M_{i+1} - M_i‖_p².'
+  source_ref: 'E. Rio, Moment inequalities for sums of dependent random variables under projective
+    conditions, J. Theoret. Probab. 22 (2009), 146–163, doi:10.1007/s10959-008-0155-9.'
 tags:
 - malliavin-calculus
 - steins-method

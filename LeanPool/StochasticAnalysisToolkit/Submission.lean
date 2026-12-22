@@ -48,6 +48,10 @@ public import LeanPool.StochasticAnalysisToolkit.PoissonSteinChen
 public import LeanPool.StochasticAnalysisToolkit.PoissonLocalDependence
 public import LeanPool.StochasticAnalysisToolkit.PoissonRandomMeasureBennett
 public import LeanPool.StochasticAnalysisToolkit.PolyaUniformConvergence
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessIntensityExistence
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessDynkin
+public import LeanPool.StochasticAnalysisToolkit.JumpPathCalculus
+public import LeanPool.StochasticAnalysisToolkit.RioMartingaleMoments
 meta import LeanPoolLinters.Challenge
 
 /-! # Main theorem statements -/
@@ -859,3 +863,86 @@ public theorem problem_tendstoUniformly_cdf_of_tendsto :
       [NullSingletonClass (μ : Measure ℝ)] (_h : Filter.Tendsto μs l (nhds μ)),
       TendstoUniformly (fun i => cdf (μs i : Measure ℝ)) (cdf (μ : Measure ℝ)) l :=
   _root_.MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
+
+public theorem problem_hasPredictableIntensity_of_mppCompensator :
+    ∀ {E : Type*} [MeasurableSpace E] {ν : Measure E} [StandardBorelSpace E] [Nonempty E]
+      {Ω : Type*} {_mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsFiniteMeasure P]
+      {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} [SFinite ν] (hT : ∀ n, Measurable (T n))
+      (hZ : ∀ n, Measurable (Z n)) (_hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤) {τ : ℝ}
+      (_hτ : 0 ≤ τ) {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0}
+      (_hlam : Measurable[MarkedPointProcess.predictableMark
+        (MarkedPointProcess.mppFiltration hT hZ)] lam)
+      (_hcomp : ∀ᵐ ω ∂P, ∀ g : ℝ≥0∞ × E → ℝ≥0∞, Measurable g →
+        ∫⁻ q in Set.Iic (ENNReal.ofReal τ) ×ˢ Set.univ, g q
+            ∂(MarkedPointProcess.mppCompensator T Z P ω) =
+          ∫⁻ q in Set.Ioc 0 (ENNReal.ofReal τ) ×ˢ Set.univ, g q * lam ((q.1, ω), q.2)
+            ∂(MarkedPointProcess.ennvolume.prod ν)),
+      MarkedPointProcess.HasPredictableIntensity P (MarkedPointProcess.mppFiltration hT hZ)
+        (fun n => T (n + 1)) (fun n => Z (n + 1)) ν lam τ :=
+  _root_.ProbabilityTheory.MarkedPointProcess.hasPredictableIntensity_of_mppCompensator
+
+public theorem problem_exists_hasPredictableIntensity :
+    ∀ {E : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E] (ν : Measure E)
+      [IsFiniteMeasure ν] {y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0}
+      (_hy : ∀ n, Measurable (y n)) {ε C : ℝ≥0} (_hε : 0 < ε) (_hyε : ∀ n p, ε ≤ y n p)
+      (_hyC : ∀ n p, y n p ≤ C),
+      ∃ (P : Measure (ℕ → ℝ≥0∞ × E)) (𝓕 : Filtration ℝ≥0∞ inferInstance)
+        (T : ℕ → (ℕ → ℝ≥0∞ × E) → ℝ≥0∞) (Z : ℕ → (ℕ → ℝ≥0∞ × E) → E)
+        (lam : (ℝ≥0∞ × (ℕ → ℝ≥0∞ × E)) × E → ℝ≥0), IsProbabilityMeasure P ∧
+        (∀ τ, 0 ≤ τ → MarkedPointProcess.HasPredictableIntensity P 𝓕 (fun n => T (n + 1))
+          (fun n => Z (n + 1)) ν lam τ) ∧
+        (∀ ω, T 0 ω = 0) ∧ (∀ x, ε ≤ lam x ∧ lam x ≤ C) ∧
+        ∀ n ω t z, T n ω < t → t ≤ T (n + 1) ω →
+          lam ((t, ω), z) = y n (MarkedPointProcess.mppHist T Z n ω, (t, z)) :=
+  _root_.ProbabilityTheory.MarkedPointProcess.exists_hasPredictableIntensity
+
+public theorem problem_integral_apply_path :
+    ∀ {Ω E V : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] [NormedAddCommGroup V]
+      [NormedSpace ℝ V] [CompleteSpace V] [MeasurableSpace V] [BorelSpace V]
+      [SecondCountableTopology V] {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞}
+      {Z : ℕ → Ω → E} {ν : Measure E} {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
+      (_H : MarkedPointProcess.HasPredictableIntensity P 𝓕 T Z ν lam τ)
+      {c : (ℝ≥0∞ × Ω) × E → V} (_hc : Measurable[MarkedPointProcess.predictableMark 𝓕] c)
+      {β : ℝ≥0∞ × Ω → V} (_hβ : Measurable[𝓕.predictable] β) [IsProbabilityMeasure P] [SFinite ν]
+      (_hτ : 0 ≤ τ)
+      (_hfin : ∫⁻ ω, ∫⁻ q, lam ((ENNReal.ofReal q.1, ω), q.2)
+        ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P ≠ ⊤)
+      (_hcfin : ∫⁻ ω, ∫⁻ q, ‖c ((ENNReal.ofReal q.1, ω), q.2)‖ₑ *
+        lam ((ENNReal.ofReal q.1, ω), q.2) ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P ≠ ⊤)
+      (_hβfin : ∫⁻ ω, (∫⁻ s in Set.Ioc 0 τ, ‖β (ENNReal.ofReal s, ω)‖ₑ) ∂P ≠ ⊤) (x₀ : V)
+      {f : V → ℝ} {f' : V → V →L[ℝ] ℝ} (_hf : ∀ x, HasFDerivAt f (f' x) x) (_hf' : Continuous f')
+      {L : ℝ} (_hL : ∀ x, ‖f' x‖ ≤ L),
+      Integrable (fun ω => f (MarkedPointProcess.pathAt T Z c β x₀ τ ω)) P ∧
+      ∫ ω, f (MarkedPointProcess.pathAt T Z c β x₀ τ ω) ∂P = f x₀ +
+        (∫ ω, (∫ s in 0..τ, f' (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal s, ω))
+          (β (ENNReal.ofReal s, ω))) ∂P) +
+        ∫ ω, ∫ q, (f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal q.1, ω) +
+              c ((ENNReal.ofReal q.1, ω), q.2)) -
+            f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal q.1, ω))) *
+              lam ((ENNReal.ofReal q.1, ω), q.2)
+          ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P :=
+  _root_.ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path
+
+public theorem problem_apply_eq_add_sum_jump_add_integral :
+    ∀ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {f : V → ℝ}
+      {f' : V → V →L[ℝ] ℝ} {U : Set V} (_hU : IsOpen U) (_hf : ∀ x ∈ U, HasFDerivAt f (f' x) x)
+      (_hf' : ContinuousOn f' U) {b : ℝ → V} {τ : ℝ} (_hb : IntervalIntegrable b volume 0 τ)
+      (_h0τ : 0 ≤ τ) (x₀ : V) (t : ℕ → ℝ) (j : ℕ → V) (N : ℕ) (_ht0 : ∀ i < N, 0 ≤ t i)
+      (_htτ : ∀ i < N, t i ≤ τ) (_hmono : ∀ i k, i < k → k < N → t i < t k) {x : ℝ → V}
+      (_hx : ∀ s, x s = x₀ + ∑ i ∈ Finset.range N, (if t i < s then j i else 0) +
+        ∫ r in 0..s, b r)
+      (_hxU : ∀ s ∈ Set.Icc 0 τ, x s ∈ U) (_hjU : ∀ i < N, x (t i) + j i ∈ U),
+      IntervalIntegrable (fun s => f' (x s) (b s)) volume 0 τ ∧
+      f (x₀ + ∑ i ∈ Finset.range N, j i + ∫ r in 0..τ, b r) =
+        f x₀ + ∑ i ∈ Finset.range N, (f (x (t i) + j i) - f (x (t i))) +
+          ∫ s in 0..τ, f' (x s) (b s) :=
+  _root_.MeasureTheory.apply_eq_add_sum_jump_add_integral
+
+public theorem problem_eLpNorm_martingale_sq_le :
+    ∀ {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {ℱ : Filtration ℕ mΩ}
+      [SigmaFiniteFiltration μ ℱ] {M : ℕ → Ω → ℝ} (_hM : Martingale M ℱ μ) {p : ℝ} (_hp : 2 ≤ p)
+      (_hLp : ∀ n, MemLp (M n) (ENNReal.ofReal p) μ) (n : ℕ),
+      eLpNorm (M n) (ENNReal.ofReal p) μ ^ 2 ≤ eLpNorm (M 0) (ENNReal.ofReal p) μ ^ 2 +
+        ENNReal.ofReal (p - 1) *
+          ∑ i ∈ Finset.range n, eLpNorm (M (i + 1) - M i) (ENNReal.ofReal p) μ ^ 2 :=
+  _root_.ProbabilityTheory.eLpNorm_martingale_sq_le
