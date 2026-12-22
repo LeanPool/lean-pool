@@ -23,7 +23,11 @@ related_formalizations:
 - name: VanGogh7777/c153-lean
   id: https://github.com/VanGogh7777/c153-lean/tree/cdcb959121450835868f13a864d6088c8fc7905c/original-theorems-5-6
   relationship: adapts
-  note: 'Source revision recorded on import: cdcb959121450835868f13a864d6088c8fc7905c.'
+  note: Earlier package containing the standalone companion proofs and challenge submitted to Palomar.
+- name: Lean Pool port source snapshot
+  id: https://github.com/VanGogh7777/c153-lean/tree/f560f73d3d6cb2976c99164c44f28c2a426f09a3/original-theorems-5-6-lean-pool
+  relationship: adapts
+  note: Exact port snapshot pinned by the Lean Pool project card.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
