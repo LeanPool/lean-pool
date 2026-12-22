@@ -304,32 +304,32 @@ theorem lift {C E D : GlobularTheory.{v}} (P : C.CellularPresentation)
     let : Unique (Morphism (P.stage 0) D) := (P.initial D).some
     exact ⟨⟨default, Subsingleton.elim _ _⟩⟩
   have next (r : ℕ) (a : StageLift r) :
-      ∃ b : StageLift (r + 1), (P.step r).comp b.1 = a.1 := by
+      ∃ b : StageLift (r + 1), (P.step r).comp b.val = a.val := by
     let z (g : P.generators r) := f.map ((P.inclusion (r + 1)).map (P.filler r g))
-    have hz (g : P.generators r) : Fills (a.1.comp p) (P.pair r g) (z g) := by
+    have hz (g : P.generators r) : Fills (a.val.comp p) (P.pair r g) (z g) := by
       have h := ((P.free r).1 g).map ((P.inclusion (r + 1)).comp f)
-      rw [a.2, ← Morphism.comp_assoc, P.compatible] at *
+      rw [a.property, ← Morphism.comp_assoc, P.compatible] at *
       exact h
     have hw (g : P.generators r) :
-        ∃ w, Fills a.1 (P.pair r g) w ∧ p.map w = z g := by
-      obtain ⟨w, hw, he⟩ := hp (a.1.mapPair (P.pair r g)) (z g) (hz g)
+        ∃ w, Fills a.val (P.pair r g) w ∧ p.map w = z g := by
+      obtain ⟨w, hw, he⟩ := hp (a.val.mapPair (P.pair r g)) (z g) (hz g)
       exact ⟨w, hw, he⟩
     choose w hw he using hw
-    obtain ⟨b, ⟨hb, hbg⟩, _⟩ := (P.free r).2 E a.1 w hw
+    obtain ⟨b, ⟨hb, hbg⟩, _⟩ := (P.free r).2 E a.val w hw
     have hbp : b.comp p = (P.inclusion (r + 1)).comp f := by
       apply (P.free r).hom_ext
-      · rw [← Morphism.comp_assoc, hb, a.2, ← Morphism.comp_assoc, P.compatible]
+      · rw [← Morphism.comp_assoc, hb, a.property, ← Morphism.comp_assoc, P.compatible]
       · intro g
         change p.map (b.map (P.filler r g)) = z g
         rw [hbg, he]
     exact ⟨⟨b, hbp⟩, hb⟩
   let a : (r : ℕ) → StageLift r := fun r => Nat.rec initial.some
     (fun r a => (next r a).choose) r
-  have ha (r : ℕ) : (P.step r).comp (a (r + 1)).1 = (a r).1 :=
+  have ha (r : ℕ) : (P.step r).comp (a (r + 1)).val = (a r).val :=
     (next r (a r)).choose_spec
-  obtain ⟨b, hb, _⟩ := P.colimit E (fun r => (a r).1) ha
+  obtain ⟨b, hb, _⟩ := P.colimit E (fun r => (a r).val) ha
   refine ⟨b, P.hom_ext _ _ (fun r => ?_)⟩
-  rw [← Morphism.comp_assoc, hb, (a r).2]
+  rw [← Morphism.comp_assoc, hb, (a r).property]
 
 end CellularPresentation
 end GlobularTheory

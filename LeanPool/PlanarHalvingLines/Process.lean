@@ -335,7 +335,7 @@ open Classical in
 /-- The numerical σloc used in the proc estimate. -/
 def σloc (prev : Fin N → C → List (SegRec N)) (l : ℕ) (h : C × List (SegRec N)) (c : C)
     (v : ℤ) (q : {p // p ∈ π.locSet h c v}) : ℝ :=
-  if 0 < π.σZ prev l h c v then π.σraw prev l h c v q.1 / π.σZ prev l h c v
+  if 0 < π.σZ prev l h c v then π.σraw prev l h c v q.val / π.σZ prev l h c v
   else 1 / (π.locSet h c v).card
 
 open Classical in
@@ -387,11 +387,11 @@ open Classical in
 omit [DecidableEq C] in
 theorem hroot (l : ℕ) {h : C × List (SegRec N)} {c : C} {v : ℤ} {p : Fin N}
     (hg : π.Good h c v p) (q : {q // q ∈ π.locSet h c v}) :
-    0 ≤ π.x q.1 - π.rootX l h ∧ π.x q.1 - π.rootX l h < rootW h ∧
-      0 ≤ (π.y q.1 - π.sc c * π.x q.1) - π.rootY l h c v ∧
-      (π.y q.1 - π.sc c * π.x q.1) - π.rootY l h c v < π.rootH h c := by
+    0 ≤ π.x q.val - π.rootX l h ∧ π.x q.val - π.rootX l h < rootW h ∧
+      0 ≤ (π.y q.val - π.sc c * π.x q.val) - π.rootY l h c v ∧
+      (π.y q.val - π.sc c * π.x q.val) - π.rootY l h c v < π.rootH h c := by
   obtain ⟨-, hρ0, hH0⟩ := hg
-  obtain ⟨-, hs, hx1, hx2⟩ := π.mem_locSet.1 q.2
+  obtain ⟨-, hs, hx1, hx2⟩ := π.mem_locSet.1 q.property
   rw [mem_strip] at hs
   obtain ⟨hs1, hs2⟩ := hs
   have f1 := frac_nonneg π.J (π.θ l h).1 (π.tail l 0)
@@ -406,7 +406,7 @@ open Classical in
 /-- The tree data in the proc construction. -/
 def tree (prev : Fin N → C → List (SegRec N)) (l : ℕ) (h : C × List (SegRec N)) (c : C)
     (v : ℤ) (p : Fin N) (hg : π.Good h c v p) : Rectangles.Tree {q // q ∈ π.locSet h c v} (ℤ × ℤ) :=
-  Rectangles.dyadicTree (fun q => (π.x q.1, π.y q.1)) (π.xy_inj.comp Subtype.val_injective)
+  Rectangles.dyadicTree (fun q => (π.x q.val, π.y q.val)) (π.xy_inj.comp Subtype.val_injective)
     (π.σloc prev l h c v) (π.σloc_nonneg prev l h c v) (π.σloc_sum prev l h c v hg.1)
     (π.sc c) (π.rootX l h) (π.rootY l h c v) (rootW h) (π.rootH h c)
     (π.rootW_pos hg) (π.rootH_pos hg) (π.hroot l hg)
@@ -462,7 +462,7 @@ The centre given by `((π.tree prev l h c v p hg).cen (π.scale l h) (π.lvl pre
 def centre (prev : Fin N → C → List (SegRec N)) (l : ℕ) (h : C × List (SegRec N)) (c : C)
     (v : ℤ) (p : Fin N) (hg : π.Good h c v p) : Fin N :=
   ((π.tree prev l h c v p hg).cen (π.scale l h) (π.lvl prev l h c v p hg - 1)
-    ⟨p, hg.1⟩).1
+    ⟨p, hg.1⟩).val
 
 open Classical in
 /-- The numerical sel recursion used in the proc estimate. -/
@@ -926,25 +926,25 @@ theorem rr_ang_eq5_1 (hH : π.Hyp) {q Cq : ℝ} (h10 : R_eq5_1 π.r q Cq) (l : �
     (hinj : Set.InjOn (π.model.obs (3 * l + 1)) R) :
     ∑ g' ∈ R, π.rr (3 * l + 1) g' ^ q ≤ Cq * π.rr (3 * l) g ^ q := by
   have hh : ∀ g' ∈ R, π.hist l g' = π.hist l g := fun g' hg' => (π.obs3_eq l g' g).1 (hR g' hg')
-  have key : ∑ i : {x // x ∈ R}, π.r (π.Icell (π.cOf l i.1)) (Usp (π.hist l g).2) ^ q ≤
+  have key : ∑ i : {x // x ∈ R}, π.r (π.Icell (π.cOf l i.val)) (Usp (π.hist l g).2) ^ q ≤
       Cq * π.r (π.Icell (π.hist l g).1) (Usp (π.hist l g).2) ^ q := by
     refine h10 _ _ (by unfold Icell; exact Set.ordConnected_Ico) {x // x ∈ R}
-      (fun i => π.Icell (π.cOf l i.1)) (fun i => by unfold Icell; exact Set.ordConnected_Ico)
+      (fun i => π.Icell (π.cOf l i.val)) (fun i => by unfold Icell; exact Set.ordConnected_Ico)
       (fun i => ?_) ?_
-    · have := hH.cell_nest l i.1
-      rw [← hh i.1 i.2]
+    · have := hH.cell_nest l i.val
+      rw [← hh i.val i.property]
       exact this
     · intro i i' hii'
-      have hne : i.1 ≠ i'.1 := fun e => hii' (Subtype.ext e)
-      have hobs : π.obs (3 * l + 1) i.1 ≠ π.obs (3 * l + 1) i'.1 :=
-        fun e => hne (hinj i.2 i'.2 e)
-      have hc : π.cOf l i.1 ≠ π.cOf l i'.1 := by
+      have hne : i.val ≠ i'.val := fun e => hii' (Subtype.ext e)
+      have hobs : π.obs (3 * l + 1) i.val ≠ π.obs (3 * l + 1) i'.val :=
+        fun e => hne (hinj i.property i'.property e)
+      have hc : π.cOf l i.val ≠ π.cOf l i'.val := by
         intro e; apply hobs
-        exact (π.obs31_eq l i.1 i'.1).2 ⟨(hh i.1 i.2).trans (hh i'.1 i'.2).symm, e⟩
-      exact hH.cell_disj (l + 1) i.1 i'.1 hc
+        exact (π.obs31_eq l i.val i'.val).2 ⟨(hh i.val i.property).trans (hh i'.val i'.property).symm, e⟩
+      exact hH.cell_disj (l + 1) i.val i'.val hc
   rw [← Finset.sum_coe_sort R, rr_three]
   refine le_trans (le_of_eq (Finset.sum_congr rfl fun i _ => ?_)) key
-  rw [rr_three1, hh i.1 i.2]
+  rw [rr_three1, hh i.val i.property]
 
 open Classical in
 variable (π) in
@@ -1200,7 +1200,7 @@ def ptOf (hH : π.Hyp) (l : ℕ) (g : Φ) : {q // q ∈ π.locOf l g} :=
 open Classical in
 theorem sigmaE_eq (hH : π.Hyp) (l : ℕ) (g : Φ) (hs : π.selected l g) (q : {q // q ∈ π.locOf l g}) :
     (treeOf hH l g).σ q =
-      (∑ g' ∈ (π.atom l g).filter (fun g' => π.P g' = q.1), π.μ g') / ∑ g' ∈ π.atom l g,
+      (∑ g' ∈ (π.atom l g).filter (fun g' => π.P g' = q.val), π.μ g') / ∑ g' ∈ π.atom l g,
           π.μ g' := by
   have hZ : π.σZ (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) = ∑ g' ∈ π.atom l g, π.μ g' :=
     Finset.sum_fiberwise_of_maps_to (fun g' hg' => atom_sub_loc hH l g g' hg') _
@@ -1464,9 +1464,9 @@ theorem card_records (hH : π.Hyp) (hδ : 0 ≤ π.δK) (hC : 1 ≤ π.Cc) (hb :
   set D := π.scale l (π.hist l g) with hD
   have hD0 : 0 ≤ D := π.Dsc_nonneg hδ l g
   let X := {q // q ∈ π.locSet (π.hist l g) (π.cOf l g) (π.vOf l g)}
-  let gq : ∀ q : X, π.Good (π.hist l g) (π.cOf l g) (π.vOf l g) q.1 := fun q => ⟨q.2, hg0.2⟩
+  let gq : ∀ q : X, π.Good (π.hist l g) (π.cOf l g) (π.vOf l g) q.val := fun q => ⟨q.property, hg0.2⟩
   let recq : X → SegRec N := fun q =>
-    π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.1 (gq q)
+    π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.val (gq q)
   let RS : Finset (SegRec N) :=
     insert (π.recUnsel (π.hist l g) (π.cOf l g) (π.vOf l g)) (univ.image recq)
   have hmem : ∀ g' ∈ T, π.recOf l g' ∈ RS := by
@@ -1495,45 +1495,45 @@ theorem card_records (hH : π.Hyp) (hδ : 0 ≤ π.δK) (hC : 1 ≤ π.Cc) (hb :
   have hTRS : T.card ≤ RS.card := card_le_card_of_injOn (π.recOf l) hmem hrinj
   let lv : X → ℕ := fun q => T0.leafLevel D q
   let SReg := univ.filter fun q : X =>
-    π.Reg (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.1 (gq q)
+    π.Reg (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.val (gq q)
   let SOver := univ.filter fun q : X =>
-    ¬ π.Reg (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.1 (gq q) ∧
+    ¬ π.Reg (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.val (gq q) ∧
       T0.mass (lv q) q ≤ 2 ^ (-D)
   let pairq : X → ℕ × (ℤ × ℤ) := fun q => (lv q, T0.cell (lv q + π.b0) q)
   let cenX : X → X := fun q => T0.cen D (lv q - 1) q
   let A' := (SReg.image pairq).image (π.recReg l (π.hist l g) (π.cOf l g) (π.vOf l g))
   let B' := ((SOver.image cenX) ×ˢ (univ : Finset (Bool × Bool))).image
-    (fun a => π.recOver (π.hist l g) (π.cOf l g) (π.vOf l g) (a.1.1, a.2))
+    (fun a => π.recOver (π.hist l g) (π.cOf l g) (π.vOf l g) (a.1.val, a.2))
   let rS := π.recSingle (π.hist l g) (π.cOf l g) (π.vOf l g)
   have hsub : univ.image recq ⊆ A' ∪ B' ∪ {rS} := by
     intro r hr
     obtain ⟨q, -, rfl⟩ := mem_image.1 hr
-    by_cases hreg : π.Reg (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.1 (gq q)
+    by_cases hreg : π.Reg (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.val (gq q)
     · apply mem_union_left; apply mem_union_left
       refine mem_image.2 ⟨pairq q, mem_image_of_mem _ (mem_filter.2 ⟨mem_univ _, hreg⟩), ?_⟩
-      change _ = π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.1 (gq q)
+      change _ = π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.val (gq q)
       unfold selRec
       rw [ite_eq_left hreg]
       rfl
     · by_cases hle : T0.mass (lv q) q ≤ 2 ^ (-D)
       · apply mem_union_left; apply mem_union_right
         refine mem_image.2 ⟨(cenX q,
-          (π.farX l (π.hist l g) (π.cOf l g) (π.vOf l g) (lv q - 1) q.1,
-           π.farY l (π.hist l g) (π.cOf l g) (π.vOf l g) (lv q - 1) q.1)),
+          (π.farX l (π.hist l g) (π.cOf l g) (π.vOf l g) (lv q - 1) q.val,
+           π.farY l (π.hist l g) (π.cOf l g) (π.vOf l g) (lv q - 1) q.val)),
           mem_product.2 ⟨mem_image_of_mem _ (mem_filter.2 ⟨mem_univ _, hreg, hle⟩), mem_univ _⟩, ?_⟩
-        change _ = π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.1 (gq q)
+        change _ = π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.val (gq q)
         unfold selRec
         rw [ite_eq_right hreg, ite_eq_left (show π.lmass (π.RecF l) l (π.hist l g) (π.cOf l g)
-            (π.vOf l g) q.1
+            (π.vOf l g) q.val
           (gq q) ≤ 2 ^ (-π.scale l (π.hist l g)) from hle)]
         rfl
       · apply mem_union_right
         rw [mem_singleton]
-        change π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.1 (gq q) = _
+        change π.selRec (π.RecF l) l (π.hist l g) (π.cOf l g) (π.vOf l g) q.val (gq q) = _
         unfold selRec
         rw [ite_eq_right hreg, ite_eq_right (show ¬ π.lmass (π.RecF l) l (π.hist l g)
             (π.cOf l g) (π.vOf l g)
-          q.1 (gq q) ≤ 2 ^ (-π.scale l (π.hist l g)) from hle)]
+          q.val (gq q) ≤ 2 ^ (-π.scale l (π.hist l g)) from hle)]
         rfl
   have hA : (A'.card : ℝ) ≤ 2 ^ (π.Cc * D) * 4 ^ π.b0 := by
     have h1 : A'.card ≤ (SReg.image pairq).card := card_image_le
