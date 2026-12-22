@@ -247,7 +247,7 @@ theorem exists_auxSpec (U : Finset (Fin N)) {I : Set ℝ} (h : (S.exSteps I).Non
         obtain ⟨j, hj⟩ := h
         have := ((S.mem_exSteps).mp hj).1
         have hM := (S.ex_facts this).1
-        exact absurd (S.out j).2 (by omega)
+        exact absurd (S.out j).isLt (by omega)
       · exact hN⟩)
     simp only [X]; split_ifs
     · rw [abs_neg, abs_of_pos (by positivity)]
@@ -288,17 +288,17 @@ theorem exists_auxSpec (U : Finset (Fin N)) {I : Set ℝ} (h : (S.exSteps I).Non
 
 /-- The aux x given by `Sum.elim (fun i => S.x i.1) (fun j => (L j.1).1)`. -/
 def auxX (U : Finset (Fin N)) (I : Set ℝ) (L : ℕ → ℝ × ℝ) : S.AuxPt U I → ℝ :=
-  Sum.elim (fun i => S.x i.1) (fun j => (L j.1).1)
+  Sum.elim (fun i => S.x i.val) (fun j => (L j.val).1)
 
 /-- The aux y given by `Sum.elim (fun i => S.y i.1) (fun j => (L j.1).2)`. -/
 def auxY (U : Finset (Fin N)) (I : Set ℝ) (L : ℕ → ℝ × ℝ) : S.AuxPt U I → ℝ :=
-  Sum.elim (fun i => S.y i.1) (fun j => (L j.1).2)
+  Sum.elim (fun i => S.y i.val) (fun j => (L j.val).2)
 
 variable {S}
 
 theorem aux_mem_inl {U : Finset (Fin N)} {I : Set ℝ} {L : ℕ → ℝ × ℝ} {α : ℕ}
     (i : {i // i ∈ U}) :
-    Sum.inl i ∈ thrSet (S.auxX U I L) (S.auxY U I L) S.σ S.θ α ↔ i.1 ∈ S.M α := by
+    Sum.inl i ∈ thrSet (S.auxX U I L) (S.auxY U I L) S.σ S.θ α ↔ i.val ∈ S.M α := by
   rw [mem_thrSet, S.mem_M]; rfl
 
 theorem auxX_injective {U : Finset (Fin N)} {I : Set ℝ} {L : ℕ → ℝ × ℝ}
@@ -309,16 +309,16 @@ theorem auxX_injective {U : Finset (Fin N)} {I : Set ℝ} {L : ℕ → ℝ × �
   · simp only [auxX, Sum.elim_inl] at he
     exact congrArg Sum.inl (Subtype.ext (S.hx he))
   · simp only [auxX, Sum.elim_inl, Sum.elim_inr] at he
-    exact absurd (congrArg abs he) (h1 j'.1 j'.2 i.1).ne
+    exact absurd (congrArg abs he) (h1 j'.val j'.property i.val).ne
   · simp only [auxX, Sum.elim_inl, Sum.elim_inr] at he
-    exact absurd (congrArg abs he).symm (h1 j.1 j.2 i'.1).ne
+    exact absurd (congrArg abs he).symm (h1 j.val j.property i'.val).ne
   · simp only [auxX, Sum.elim_inr] at he
-    exact congrArg Sum.inr (Subtype.ext (h2 j.1 j.2 j'.1 j'.2 he))
+    exact congrArg Sum.inr (Subtype.ext (h2 j.val j.property j'.val j'.property he))
 
 theorem aux_mem_inr {U : Finset (Fin N)} {I : Set ℝ} {L : ℕ → ℝ × ℝ} {a b α : ℕ}
     (hL : S.AuxSpec U I a b L) (ha : a ≤ α) (hb : α ≤ b) (j : {j // j ∈ S.crossSteps I U}) :
-    Sum.inr j ∈ thrSet (S.auxX U I L) (S.auxY U I L) S.σ S.θ α ↔ (S.inn j.1 ∈ U ↔ α ≤ j.1) := by
-  rw [mem_thrSet]; exact (hL j.1 j.2 α ha hb).1
+    Sum.inr j ∈ thrSet (S.auxX U I L) (S.auxY U I L) S.σ S.θ α ↔ (S.inn j.val ∈ U ↔ α ≤ j.val) := by
+  rw [mem_thrSet]; exact (hL j.val j.property α ha hb).1
 
 end StepSys
 

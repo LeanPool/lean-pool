@@ -309,7 +309,7 @@ theorem ctrOf_congr {k : ℕ} {x y : X} (he : T.cell k x = T.cell k y) :
     T.ctrOf k x = T.ctrOf k y := by
   let rep := fun a (h : ∃ p, T.CtrSpec k a p) => h.choose
   change rep (T.cell k x) _ = rep (T.cell k y) _
-  exact congrArg (fun a : {a // ∃ p, T.CtrSpec k a p} => rep a.1 a.2)
+  exact congrArg (fun a : {a // ∃ p, T.CtrSpec k a p} => rep a.val a.property)
     (show (⟨T.cell k x, T.exists_ctrSpec k x⟩ : {a // ∃ p, T.CtrSpec k a p}) =
       ⟨T.cell k y, T.exists_ctrSpec k y⟩ from Subtype.ext he)
 

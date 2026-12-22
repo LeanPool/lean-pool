@@ -145,7 +145,7 @@ theorem chains_eq5_3 :
             C * ∑ k, if (∃ P ∈ ch k, F.x P ∈ X ∧ F.y P - sI * F.x P ∈ Y) then w k else 0) := by
   refine ⟨3, by norm_num, fun N F I hI sI θ hθ U => ?_⟩
   obtain ⟨fam, hgood, hw, hcov⟩ := main_eq5_3 F hI hθ U
-  refine ⟨Fin fam.length, inferInstance, fun k => fam[k.1].1, fun k => fam[k.1].2,
+  refine ⟨Fin fam.length, inferInstance, fun k => fam[k.val].1, fun k => fam[k.val].2,
     fun k => (hgood _ (List.getElem_mem _)).1, ?_,
         fun k P hP => (hgood _ (List.getElem_mem _)).2.1 P hP,
     fun k => (hgood _ (List.getElem_mem _)).2.2, ?_⟩
@@ -161,9 +161,9 @@ theorem chains_eq5_3 :
     rw [← Fin.sum_univ_fun_getElem]
     apply sum_congr rfl
     intro k _
-    by_cases h : ∃ P ∈ fam[k.1].2, F.x P ∈ X ∧ F.y P - sI * F.x P ∈ Y
-    · rw [ite_eq_left h, ite_eq_left (show ∃ P ∈ fam[k.1].2, rect F sI X Y P from h)]
-    · rw [ite_eq_right h, ite_eq_right (show ¬ ∃ P ∈ fam[k.1].2, rect F sI X Y P from h)]
+    by_cases h : ∃ P ∈ fam[k.val].2, F.x P ∈ X ∧ F.y P - sI * F.x P ∈ Y
+    · rw [ite_eq_left h, ite_eq_left (show ∃ P ∈ fam[k.val].2, rect F sI X Y P from h)]
+    · rw [ite_eq_right h, ite_eq_right (show ¬ ∃ P ∈ fam[k.val].2, rect F sI X Y P from h)]
 
 open Classical in
 theorem chains_eq5_3_pw :

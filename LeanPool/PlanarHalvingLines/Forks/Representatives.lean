@@ -250,7 +250,7 @@ theorem sum_choices_card (p : Φ → Prop) [DecidablePred p] :
         rw [Finset.card_filter]; push_cast; rfl
 
 /-- The of choice given by `C.withRep x.1 (C.mem_choices.mp x.2)`. -/
-noncomputable def ofChoice (x : C.choices) : FlagConfig Φ := C.withRep x.1 (C.mem_choices.mp x.2)
+noncomputable def ofChoice (x : C.choices) : FlagConfig Φ := C.withRep x.val (C.mem_choices.mp x.property)
 
 /--
 The sum over `t ∈ cellSet C.θ (C.ofChoice x).r n k` of `(if (C.ofChoice x).repTree.rare l' n
@@ -391,12 +391,12 @@ theorem transfer_choice {l l' τ c X : ℝ} (hc0 : 0 < c) (hc1 : c ≤ 1)
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro n _
-    exact sum_by_cells C.θ (C.ofChoice x).r n (U n) (fun t => hUS n (x.1 t)) _
+    exact sum_by_cells C.θ (C.ofChoice x).r n (U n) (fun t => hUS n (x.val t)) _
   have htot : ∑ x ∈ C.choices.attach, (C.ofChoice x).repTree.rareSum l' ≤
       (C.F : ℝ) ^ C.m * X := by
     calc ∑ x ∈ C.choices.attach, (C.ofChoice x).repTree.rareSum l'
         ≤ ∑ x ∈ C.choices.attach, X :=
-          Finset.sum_le_sum (fun x _ => hX x.1 (C.mem_choices.mp x.2))
+          Finset.sum_le_sum (fun x _ => hX x.val (C.mem_choices.mp x.property))
       _ = (C.F : ℝ) ^ C.m * X := by
           rw [Finset.sum_const, Finset.card_attach, nsmul_eq_mul, C.card_choices]
   have hmain : C.RR l τ * (C.F : ℝ) ^ (C.m - 1) ≤
