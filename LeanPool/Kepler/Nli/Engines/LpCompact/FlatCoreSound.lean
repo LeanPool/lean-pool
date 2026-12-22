@@ -580,7 +580,8 @@ private theorem f56_chol_stepA (box : FlatBox56) (root : FlatJet6)
       have htri := abs_add_le (g i - (cholG0At56 root i : ℝ) / (pS56 : ℝ))
         ((cholG0At56 root i : ℝ) / (pS56 : ℝ) - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k)
       have heq : (g i - (cholG0At56 root i : ℝ) / (pS56 : ℝ)) +
-          ((cholG0At56 root i : ℝ) / (pS56 : ℝ) - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k)
+          ((cholG0At56 root i : ℝ) / (pS56 : ℝ) - ∑ k : Fin 6, cholLR56 box L i k *
+            cholYR56 box y k)
             =
           g i - ∑ k : Fin 6, cholLR56 box L i k * cholYR56 box y k := by ring
       rw [heq] at htri; rw [Int.cast_add, add_div]; linarith

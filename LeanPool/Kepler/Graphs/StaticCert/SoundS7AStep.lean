@@ -121,7 +121,8 @@ private theorem scanFinalsGmpAdjAux_adj_sound {vcl v : ℕ} {fs : List (List ℕ
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
           rcases hu with rfl | rfl | rfl <;> simp
         simp only [scanFinalsGmpAdjAux, hcond, ↓reduceIte] at h
-        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (vertexMaskBit
+        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a)
+          (Nat.lor (vertexMaskBit b) (vertexMaskBit
           c)))) v = true := by
           simp only [Nat.lor_eq, Nat.testBit_or, testBit_pow2_16]
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
@@ -132,7 +133,8 @@ private theorem scanFinalsGmpAdjAux_adj_sound {vcl v : ℕ} {fs : List (List ℕ
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
           rcases hu with rfl | rfl | rfl | rfl <;> simp
         simp only [scanFinalsGmpAdjAux, hcond, ↓reduceIte] at h
-        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor
+        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a)
+          (Nat.lor (vertexMaskBit b) (Nat.lor
           (vertexMaskBit c) (vertexMaskBit d))))) v = true := by
           simp only [Nat.lor_eq, Nat.testBit_or, testBit_pow2_16]
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
@@ -144,7 +146,8 @@ private theorem scanFinalsGmpAdjAux_adj_sound {vcl v : ℕ} {fs : List (List ℕ
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
           rcases hu with rfl | rfl | rfl | rfl | rfl <;> simp
         simp only [scanFinalsGmpAdjAux, hcond, ↓reduceIte] at h
-        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor
+        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a)
+          (Nat.lor (vertexMaskBit b) (Nat.lor
           (vertexMaskBit c) (Nat.lor (vertexMaskBit d) (vertexMaskBit e)))))) v = true := by
           simp only [Nat.lor_eq, Nat.testBit_or, testBit_pow2_16]
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
@@ -156,8 +159,10 @@ private theorem scanFinalsGmpAdjAux_adj_sound {vcl v : ℕ} {fs : List (List ℕ
           simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
           rcases hu with rfl | rfl | rfl | rfl | rfl | rfl <;> simp
         simp only [scanFinalsGmpAdjAux, hcond, ↓reduceIte] at h
-        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor
-          (vertexMaskBit c) (Nat.lor (vertexMaskBit d) (Nat.lor (vertexMaskBit e) (vertexMaskBit g'))))))) v = true := by
+        have hbit : Nat.testBit (Nat.lor adj (Nat.lor (vertexMaskBit a)
+          (Nat.lor (vertexMaskBit b) (Nat.lor
+          (vertexMaskBit c) (Nat.lor (vertexMaskBit d)
+            (Nat.lor (vertexMaskBit e) (vertexMaskBit g'))))))) v = true := by
           simp only [Nat.lor_eq, Nat.testBit_or, testBit_pow2_16]; simp only [List.mem_cons,
           List.not_mem_nil, or_false] at hv; rcases hv with rfl | rfl | rfl | rfl | rfl | rfl <;>
           simp

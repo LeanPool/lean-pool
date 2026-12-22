@@ -2076,11 +2076,14 @@ private theorem j4_geom_sound (pin5 : Bool) {b : CBox6} (hb : V2Sound.SBoxOk (mk
       b).a delta))
     (hEA2 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tEulerA2Y (j4ToSJet pin5
       (mkSBox56 b).a eA2))
-    (hD4_0 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4At0Y (j4ToSJet pin5 (mkSBox56
+    (hD4_0 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4At0Y
+      (j4ToSJet pin5 (mkSBox56
       b).a d4_0))
-    (hD4_1 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4At1Y (j4ToSJet pin5 (mkSBox56
+    (hD4_1 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4At1Y
+      (j4ToSJet pin5 (mkSBox56
       b).a d4_1))
-    (hD4_2 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4At2Y (j4ToSJet pin5 (mkSBox56
+    (hD4_2 : V2Sound.SActiveEncl (mkSBox56 b) b AnalyticTetra56Sound.tD4At2Y
+      (j4ToSJet pin5 (mkSBox56
       b).a d4_2)) :
     let box := mkSBox56 b
     let w3 := Bool.casesOn pin5 box.w.w3 box.w.w5

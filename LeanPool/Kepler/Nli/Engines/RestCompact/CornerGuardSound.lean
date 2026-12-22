@@ -246,7 +246,8 @@ theorem eta_y_sq_eq {y1 y2 y3 : ℝ}
     (h1l : (2 : ℝ) ≤ y1) (h1h : y1 ≤ Real.sqrt 8)
     (h2l : (2 : ℝ) ≤ y2) (h2h : y2 ≤ Real.sqrt 8)
     (h3l : (2 : ℝ) ≤ y3) (h3h : y3 ≤ Real.sqrt 8) :
-    etaAtEdgeLengths y1 y2 y3 ^ 2 = (y1 * y1) * (y2 * y2) * (y3 * y3) / upsX (y1 * y1) (y2 * y2) (y3 * y3) :=
+    etaAtEdgeLengths y1 y2 y3 ^ 2 =
+      (y1 * y1) * (y2 * y2) * (y3 * y3) / upsX (y1 * y1) (y2 * y2) (y3 * y3) :=
       by
   have hs8 : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
   have hx1 : (4 : ℝ) ≤ y1 * y1 ∧ y1 * y1 ≤ 8 := ⟨by nlinarith, by nlinarith [Real.sqrt_nonneg 8]⟩

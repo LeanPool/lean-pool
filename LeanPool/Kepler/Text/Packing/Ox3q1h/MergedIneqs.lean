@@ -803,7 +803,8 @@ theorem CC_2_PROPS (V : Set V3) (X : Set V3) (u0 u1 : V3) (vl : List V3)
     (hb : barV V 3 vl) :
     ¬ nullSet X ∧
       gammaX V X lmfun =
-        gamma2DivAzimuthAtSquaredLength (h0cut (dist u0 u1)) (dist u0 u1 * dist u0 u1) * dihX V X (u0, u1) ∧
+        gamma2DivAzimuthAtSquaredLength (h0cut (dist u0 u1)) (dist u0 u1 *
+          dist u0 u1) * dihX V X (u0, u1) ∧
       0 < dihX V X (u0, u1) ∧ 0.008 * dihX V X (u0, u1) < gammaX V X lmfun := by
   let _ := hnl; subst hX
   have hnu : ¬ nullSet (mcell2 V vl) := fun hnull => by
@@ -827,7 +828,8 @@ theorem CC_2_PROPS (V : Set V3) (X : Set V3) (u0 u1 : V3) (vl : List V3)
     · exact DIHX_SYM V _ _ _ hp hs ⟨2, vl, (BumpP4.MCELL2 V vl).symm, hb⟩ he'
   have hpos : 0 < dihX V (mcell2 V vl) (u0, u1) :=
     hdihu ▸ MCELL2_DIHX_POS V (mcell2 V vl) vl hs hp hb rfl he'
-  have h008 : (0.008 : ℝ) < gamma2DivAzimuthAtSquaredLength (h0cut (dist u0 u1)) (dist u0 u1 * dist u0 u1) :=
+  have h008 : (0.008 : ℝ) <
+    gamma2DivAzimuthAtSquaredLength (h0cut (dist u0 u1)) (dist u0 u1 * dist u0 u1) :=
     bank_GRKIBMPAV2_proof (dist u0 u1) 1 1 1 1 1 (mi_two_le_two_hminus.trans hcey.1) hcey.2
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)

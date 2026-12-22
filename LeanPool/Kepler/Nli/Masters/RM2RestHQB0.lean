@@ -758,7 +758,8 @@ private theorem g3f_sym26 (y1 y2 y6 : ℝ) :
       hdih_sw (Real.sqrt 2) y2 y1 y6 (Real.sqrt 2) (Real.sqrt 2)]
   ring
 
-private theorem eta_y_sym26 (y1 y2 y6 : ℝ) : etaAtEdgeLengths y1 y6 y2 = etaAtEdgeLengths y1 y2 y6 := by
+private theorem eta_y_sym26 (y1 y2 y6 : ℝ) : etaAtEdgeLengths y1 y6 y2 =
+    etaAtEdgeLengths y1 y2 y6 := by
   unfold etaAtEdgeLengths etaY etaX
   have h1 : y1 * y1 * (y6 * y6) * (y2 * y2) = y1 * y1 * (y2 * y2) * (y6 * y6) := by ring
   have h2 : upsX (y1 * y1) (y6 * y6) (y2 * y2) = upsX (y1 * y1) (y2 * y2) (y6 * y6) := by
@@ -874,7 +875,8 @@ private theorem rm2_5400b_g3f_ord (y1 y2 y6 : ℝ)
     (h2l : 2 ≤ y2) (h2h : y2 ≤ 2 * hminus)
     (h6l : 2 ≤ y6) (h6h : y6 ≤ 2 * hminus)
     (hord : y2 ≤ y6) :
-    (0.009 : ℝ) < gamma3f y1 y2 y6 (Real.sqrt 2) lmfun ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
+    (0.009 : ℝ) < gamma3f y1 y2 y6 (Real.sqrt 2) lmfun ∨
+      etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
   have hmn := Kepler.NliBanks17.nb17_two_hminus_bounds
   have hp : hplus = (1.3254 : ℝ) := rfl
   norm_num at hmn hp
@@ -892,7 +894,8 @@ private theorem rm2_5400b_g3f_ord (y1 y2 y6 : ℝ)
   have hfinish : ∀ (lm1 : Bool),
       (if lm1 then y1 ≤ 2 * h0 else 2 * h0 ≤ y1) →
       (0 < eta126GtTarget x ∨ 0 < gamma3fTotal lm1 (-(9 / 1000 : ℝ)) x) →
-      (0.009 : ℝ) < gamma3f y1 y2 y6 (Real.sqrt 2) lmfun ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
+      (0.009 : ℝ) < gamma3f y1 y2 y6 (Real.sqrt 2) lmfun ∨
+        etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
     intro lm1 hlm1 hdisj
     rcases hdisj with he | hg
     · exact Or.inr (heta_iff he)
@@ -1041,7 +1044,8 @@ private theorem rm2_5400b_g3f (y1 y2 y6 : ℝ)
     (h1l : 2 * hminus ≤ y1) (h1h : y1 ≤ 2 * hplus)
     (h2l : 2 ≤ y2) (h2h : y2 ≤ 2 * hminus)
     (h6l : 2 ≤ y6) (h6h : y6 ≤ 2 * hminus) :
-    (0.009 : ℝ) < gamma3f y1 y2 y6 (Real.sqrt 2) lmfun ∨ etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
+    (0.009 : ℝ) < gamma3f y1 y2 y6 (Real.sqrt 2) lmfun ∨
+      etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 := by
   by_cases hord : y2 ≤ y6
   · exact rm2_5400b_g3f_ord y1 y2 y6 h1l h1h h2l h2h h6l h6h hord
   · rcases rm2_5400b_g3f_ord y1 y6 y2 h1l h1h h6l h6h h2l h2h (le_of_not_ge hord) with h1 | h2

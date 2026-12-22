@@ -505,7 +505,8 @@ noncomputable def boxPh1AMidPro3D : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : 
 /-- Interval proof tree for the linear-programming inequality for upstream entry
 `treePh1AMidPro3D`. -/
 noncomputable def treePh1AMidPro3D : LpTreeL2Plus := .bisect 0 ⟨(113 : Int), 49⟩ c1ampT2 c1ampT3
-theorem certPh1AMidPro3D : checkPhTree3 [evPh3At1AMidPro] [(1, 2)] boxPh1AMidPro3D treePh1AMidPro3D =
+theorem certPh1AMidPro3D : checkPhTree3 [evPh3At1AMidPro] [(1, 2)]
+    boxPh1AMidPro3D treePh1AMidPro3D =
     true :=
 
   checkPhTree3_bisect_eq c1ampX2 c1ampX3 (by decide +kernel) c1amp_h2 c1amp_h3

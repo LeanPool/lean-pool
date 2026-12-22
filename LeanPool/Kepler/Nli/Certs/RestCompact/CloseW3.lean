@@ -126,7 +126,8 @@ private theorem bnd_eqHmLo_w3 {v : ℝ} (h : v = 4927 / 2000) :
     (qrToQ qHmLo : ℝ) ≤ v ∧ v ≤ (qrToQ qHmLo : ℝ) := by
   simp only [qHmLo, qrToQ_toR]; norm_num; exact ⟨le_of_eq h.symm, le_of_eq h⟩
 
-private theorem eta_symm_w3 (a b c : ℝ) : etaAtEdgeLengths a c b ^ 2 = etaAtEdgeLengths a b c ^ 2 := by
+private theorem eta_symm_w3 (a b c : ℝ) : etaAtEdgeLengths a c b ^ 2 =
+    etaAtEdgeLengths a b c ^ 2 := by
   unfold etaAtEdgeLengths etaY etaX upsX; ring_nf
 
 /-- Single-axis downward pin for `k ∈ {2, 3, 4}` with guard `rad2 > 2 ∨ eta126^2 < 1.34^2`
@@ -143,7 +144,8 @@ theorem pin_axis_rad2_eta (cfg : RestFormulaCfg) (k : Fin 6) (hk : k = 2 ∨ k =
         etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2)
     (hbulk : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, a i ≤ z i ∧ z i ≤ b i) → a k < z k →
       0 < restGamma4F cfg z ∨ 0 < restDerivTarget k cfg z ∨
-        yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2)
+        yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨
+          etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2)
     (x : Fin 6 → ℝ) (hx : ∀ i : Fin 6, a i ≤ x i ∧ x i ≤ b i) :
     0 < restGamma4F cfg x ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 ∨
       etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 := by
@@ -151,7 +153,8 @@ theorem pin_axis_rad2_eta (cfg : RestFormulaCfg) (k : Fin 6) (hk : k = 2 ∨ k =
   have hk1 : (1 : Fin 6) ≠ k := by rcases hk with rfl | rfl | rfl <;> decide
   have hk5 : (5 : Fin 6) ≠ k := by rcases hk with rfl | rfl | rfl <;> decide
   have hres := pin_axis_down_left k cfg (c_const := 0) (a := a) (b := b)
-    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2
+    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨
+      etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2
       < 1.34 ^ 2)
     (fun z hz i => by linarith [((hdom z hz).2.2.1 i).1])
     (fun z hz => (hdom z hz).2.2.2) hlm hgt
@@ -371,7 +374,8 @@ theorem close_z2_35_4_rad2_eta (cfg : RestFormulaCfg)
     funext i; have hzi := hz i; rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> first
       | rfl | (simp only [lo, hi, vec6] at hzi; exact le_antisymm hzi.2 hzi.1)
   exact pos_of_downward_fermat_left (S := {2, 4}) (a := lo) (b := hi)
-    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2
+    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨
+      etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2
       < 1.34 ^ 2)
     (restGamma4F_continuousOn cfg
       (fun z hz i => by
@@ -455,11 +459,13 @@ private theorem eval_rad2_eta_tree_analytic (cfg : RestFormulaCfg) (S : Finset (
     (hb : BoxOK b) (hlm : BoxLmOK cfg b)
     (x : Fin 6 → ℝ) (hx : (tBox b).mem x) (hdom : RestCornerDom x) :
     0 < restGamma4F cfg x ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg x) ∨
-      yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 ∨ etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 :=
+      yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 ∨
+        etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 :=
         by
   let Goal : (Fin 6 → ℝ) → Prop := fun z =>
     0 < restGamma4F cfg z ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg z) ∨
-      yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2
+      yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨
+        etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2
   have hsymOn : SymInvariantOn sym (tBox b).mem Goal := by
     rcases hsym with rfl | rfl
     · trivial
@@ -472,8 +478,10 @@ private theorem eval_rad2_eta_tree_analytic (cfg : RestFormulaCfg) (S : Finset (
       · exact Or.inr (Or.inr (Or.inl (by rwa [(v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl))
         z).2.1] at hR)))
       · exact Or.inr (Or.inr (Or.inr (by
-          have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
-              etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm_w3 _ _ _
+          have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1)
+            (permAct cOxIdx3 z 5) ^ 2 =
+              etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 := by
+                unfold permAct cOxIdx3 vec6; exact eta_symm_w3 _ _ _
           linarith [hE])))
   exact restSpec_tree_sound_goal_analytic specs [.rad2Gt2, .eta126Lt] [] sym b t Goal hok
     (fun _ => restBoxDom_of_rat hb.1 hb.2.2.1) (tBox_pos_of_ge2 hb.2.2.1)

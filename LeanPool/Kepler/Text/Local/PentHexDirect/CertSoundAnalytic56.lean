@@ -271,7 +271,8 @@ theorem deltaX_gt_of_allCorners5 (D c l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ)
 
 private theorem allCorners6_5_affine1_lt {D B l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ}
     {gZ : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ} {G : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ} (hD : 0 < D)
-    (hchk : allCorners6At5 (fun a1 a2 a3 a4 a5 a6 => decide (gZ a1 a2 a3 a4 a5 a6 < B * D * D)) l1 h1
+    (hchk : allCorners6At5 (fun a1 a2 a3 a4 a5 a6 =>
+      decide (gZ a1 a2 a3 a4 a5 a6 < B * D * D)) l1 h1
       l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 = true)
     (hhom : ∀ a1 a2 a3 a4 a5 a6 : ℤ, G ((a1 : ℝ) / D) ((a2 : ℝ) / D) ((a3 : ℝ) / D) ((a4 : ℝ) / D)
       ((a5 : ℝ) / D) ((a6 : ℝ) / D) = (gZ a1 a2 a3 a4 a5 a6 : ℝ) / (D : ℝ) ^ 2)

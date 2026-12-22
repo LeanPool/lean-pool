@@ -1368,7 +1368,8 @@ theorem mkD4Jet0_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
     dsimp only [mkTetraPre56] at hy hx
     have hsw : ∀ a b : Fin 6, partial2 b a tD4At0Y ξ = partial2 a b tD4At0Y ξ := fun a b =>
       partial2_comm hd a b
-    have p00 : partial2 0 0 tD4At0Y ξ = 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 0 * ξ 0 - ξ 3 * ξ 3 + (ξ 4 * ξ
+    have p00 : partial2 0 0 tD4At0Y ξ =
+      2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 - ξ 0 * ξ 0 - ξ 3 * ξ 3 + (ξ 4 * ξ
       4 + ξ 5 * ξ 5) - ξ 0 * ξ 0 - ξ 3 * ξ 3) - 4 * (2 * (ξ 0 * ξ 0)) :=
       p2_poly hd (a0 := 0) (a1 := 2 * (ξ 1 * ξ 1 + ξ 2 * ξ 2 + ξ 4 * ξ 4 + ξ 5 * ξ 5 - 2 * (ξ 3 * ξ
         3))) (a2 := 0) (a3 := -4) (fun t => by
@@ -1558,7 +1559,8 @@ theorem mkD4Jet1_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
         rw [d4_1_p1_0, d4_1_p1_0]
         simp [Function.update]
         ring) (by ring)
-    have p11 : partial2 1 1 tD4At1Y ξ = 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 1 * ξ 1 - ξ 4 * ξ 4 + (ξ 3 * ξ
+    have p11 : partial2 1 1 tD4At1Y ξ =
+      2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 - ξ 1 * ξ 1 - ξ 4 * ξ 4 + (ξ 3 * ξ
       3 + ξ 5 * ξ 5) - ξ 1 * ξ 1 - ξ 4 * ξ 4) - 4 * (2 * (ξ 1 * ξ 1)) :=
       p2_poly hd (a0 := 0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 2 * ξ 2 + ξ 3 * ξ 3 + ξ 5 * ξ 5 - 2 * (ξ 4 * ξ
         4))) (a2 := 0) (a3 := -4) (fun t => by
@@ -1753,7 +1755,8 @@ theorem mkD4Jet2_encl {box : SBox56} {b : CBox6} (hb : SBoxOk box b) :
         rw [d4_2_p1_1, d4_2_p1_1]
         simp [Function.update]
         ring) (by ring)
-    have p22 : partial2 2 2 tD4At2Y ξ = 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 2 * ξ 2 - ξ 5 * ξ 5 + (ξ 3 * ξ
+    have p22 : partial2 2 2 tD4At2Y ξ =
+      2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 - ξ 2 * ξ 2 - ξ 5 * ξ 5 + (ξ 3 * ξ
       3 + ξ 4 * ξ 4) - ξ 2 * ξ 2 - ξ 5 * ξ 5) - 4 * (2 * (ξ 2 * ξ 2)) :=
       p2_poly hd (a0 := 0) (a1 := 2 * (ξ 0 * ξ 0 + ξ 1 * ξ 1 + ξ 3 * ξ 3 + ξ 4 * ξ 4 - 2 * (ξ 5 * ξ
         5))) (a2 := 0) (a3 := -4) (fun t => by

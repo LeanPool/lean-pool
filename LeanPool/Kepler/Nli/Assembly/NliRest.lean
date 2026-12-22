@@ -341,7 +341,8 @@ theorem nliRestJSPEVYT : bankJSPEVYT := by
     div_nonneg (mul_nonneg (mul_nonneg (mul_self_nonneg y4) (mul_self_nonneg y5)) (mul_self_nonneg
       y6))
       (w2bupsPos _ _ _ (hA6.le.trans b4) b4u (hA6.le.trans b5) b5u b6 b6u).le
-  have heq : etaAtEdgeLengths y4 y5 y6 ^ 2 = (y4 * y4) * (y5 * y5) * (y6 * y6) / upsX (y4 * y4) (y5 * y5) (y6 *
+  have heq : etaAtEdgeLengths y4 y5 y6 ^ 2 =
+    (y4 * y4) * (y5 * y5) * (y6 * y6) / upsX (y4 * y4) (y5 * y5) (y6 *
     y6) := by
     change Real.sqrt _ ^ 2 = _
     exact Real.sq_sqrt hpos

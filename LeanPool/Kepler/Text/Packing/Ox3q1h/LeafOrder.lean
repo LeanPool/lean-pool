@@ -586,7 +586,8 @@ theorem MCELL3_DOMAIN (V : Set V3) (ul : List V3) (hs : saturated V) (hp : Packi
         1) ∧
       dist (elV ul 1) (elV ul 2) < 2 * Real.sqrt 2 ∧ dist (elV ul 0) (elV ul 2) < 2 * Real.sqrt 2 ∧
       dist (elV ul 0) (elV ul 1) < 2 * Real.sqrt 2 ∧
-      etaAtEdgeLengths (dist (elV ul 0) (elV ul 1)) (dist (elV ul 0) (elV ul 2)) (dist (elV ul 1) (elV ul 2)) <
+      etaAtEdgeLengths (dist (elV ul 0) (elV ul 1)) (dist (elV ul 0) (elV ul 2))
+        (dist (elV ul 1) (elV ul 2)) <
         Real.sqrt 2 := by
   have hmc : hl (truncateSimplex 2 ul) < Real.sqrt 2 ∧ Real.sqrt 2 ≤ hl ul := by
     by_contra h; exact hn (by simp [mcell3, h, nullSet])

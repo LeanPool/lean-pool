@@ -1510,7 +1510,8 @@ private theorem mul_128_comm (j : Nat) : j * 2 ^ 7 = 128 * j := Nat.mul_comm j 1
 private theorem k3_eq : K3At64 = 1 + 2 ^ 64 + 2 ^ 128 := by rw [K3At64]
 private theorem k4_eq : K4At64 = 1 + 2 ^ 64 + 2 ^ 128 + 2 ^ 192 := by rw [K4At64]
 private theorem k5_eq : K5At64 = 1 + 2 ^ 64 + 2 ^ 128 + 2 ^ 192 + 2 ^ 256 := by rw [K5At64]
-private theorem k6_eq : K6At64 = 1 + 2 ^ 64 + 2 ^ 128 + 2 ^ 192 + 2 ^ 256 + 2 ^ 320 := by rw [K6At64]
+private theorem k6_eq : K6At64 = 1 + 2 ^ 64 + 2 ^ 128 + 2 ^ 192 + 2 ^ 256 + 2 ^ 320 := by
+  rw [K6At64]
 private theorem add_shift_pow (d e m : Nat) : d * 2 ^ m * 2 ^ e = d * 2 ^ (m + e) := by rw [Nat.mul_assoc, ← Nat.pow_add]
 private theorem slotMatch_addK_aux {a64 a128 tot d j : Nat} (hm : SlotMatch a64 a128 tot) (hlim : tot + d < LIM64) :
     SlotMatch (a64 + d * 2 ^ (64 * j)) (a128 + d * 2 ^ (128 * j)) (tot + d) := by

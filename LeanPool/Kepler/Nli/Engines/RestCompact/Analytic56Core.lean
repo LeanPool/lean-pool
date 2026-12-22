@@ -147,7 +147,8 @@ noncomputable def invUps3 (wa wb wc : Nat) (ya yb yc Ya Yb Yc xa xb xc Xa Xb Xc 
         ziInfA j.ga ria, ziInfA j.gb rib, ziInfA j.gc ric)
 
 /-- Multiply analytic jets using the product rule in active coordinates 0, 1, 5. -/
-noncomputable def mulAJ3At015 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
+noncomputable def mulAJ3At015 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI)
+    (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
    ⟨siAddK (siMul56K B.ga av) (siMul56K ag.g0 bv), siAddK (siMul56K B.gb av) (siMul56K ag.g1 bv),
@@ -176,7 +177,8 @@ noncomputable def mulAJ3At015 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (p
     siAddK (siAddK (siMul56K ah.h55 VB) (siMul56K B.hcc VA)) (siDblK (siMul56K pc PA.g5))⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 0, 2, 4. -/
-noncomputable def mulAJ3At024 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
+noncomputable def mulAJ3At024 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI)
+    (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
    ⟨siAddK (siMul56K B.ga av) (siMul56K ag.g0 bv), siMul56K ag.g1 bv, siAddK (siMul56K B.gb av)
@@ -205,7 +207,8 @@ noncomputable def mulAJ3At024 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (p
     siMul56K ah.h55 VB⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 1, 2, 3. -/
-noncomputable def mulAJ3At123 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
+noncomputable def mulAJ3At123 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI)
+    (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
    ⟨siMul56K ag.g0 bv, siAddK (siMul56K B.ga av) (siMul56K ag.g1 bv), siAddK (siMul56K B.gb av)
@@ -234,7 +237,8 @@ noncomputable def mulAJ3At123 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (p
     siMul56K ah.h55 VB⟩⟩
 
 /-- Multiply analytic jets using the product rule in active coordinates 3, 4, 5. -/
-noncomputable def mulAJ3At345 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
+noncomputable def mulAJ3At345 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI)
+    (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
    ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siAddK (siMul56K B.ga av) (siMul56K

@@ -557,7 +557,8 @@ theorem cell3_from_ineq_thm : cell3Bank → cell3FromIneq := by
   rintro ⟨h_wt0, h_corner, h_sqrt8, h_wt1, h_wt2, h_ciht⟩ y4 y5 y6 h4 h5 h6 h4' h5' h6' het
   let P : ℝ → ℝ → ℝ → Prop := fun a b c =>
     2 ≤ a → 2 ≤ b → 2 ≤ c → a ≤ 2 * Real.sqrt 2 → b ≤ 2 * Real.sqrt 2 →
-      c ≤ 2 * Real.sqrt 2 → etaAtEdgeLengths a b c < Real.sqrt 2 → 0 ≤ gamma3f a b c (Real.sqrt 2) lmfun
+      c ≤ 2 * Real.sqrt 2 → etaAtEdgeLengths a b c < Real.sqrt 2 →
+        0 ≤ gamma3f a b c (Real.sqrt 2) lmfun
   have h1 : ∀ a b c, P a b c ↔ P a c b := fun a b c => by
     constructor <;> intro h ha hb hc ha' hb' hc' heta
     · rw [← (mi_gamma3f_sym a b c).1]

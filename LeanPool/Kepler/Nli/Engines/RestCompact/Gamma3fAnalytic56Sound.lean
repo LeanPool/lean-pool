@@ -64,8 +64,9 @@ private theorem g3Inv2s2_mem : siMem g3Inv2s2 ((2 * Real.sqrt 2)⁻¹) := by
   exact ⟨by have h := Real.sqrt_le_sqrt hlo; rw [Real.sqrt_sq (by positivity)] at h; linarith,
          by have h := Real.sqrt_le_sqrt hhi; rw [Real.sqrt_sq (by positivity)] at h; linarith⟩
 
-private theorem g3C1_12_mem : siMem g3C1At12 (1 / 12 : ℝ) := by unfold g3C1At12 siMem; constructor <;>
-  norm_num [pSNat56]
+private theorem g3C1_12_mem : siMem g3C1At12 (1 / 12 : ℝ) := by
+  unfold g3C1At12 siMem
+  constructor <;> norm_num [pSNat56]
 private theorem g3C6Mm1_mem : siMem g3C6Mm1 ((8 * mm1) * (3 / 4 : ℝ)) := by
   have hm := a8Mm1_mem; simp only [a8Mm1, AnalyticBase56.si8Mm1, g3C6Mm1, siMem] at hm ⊢;
     constructor <;> (norm_num [pSNat56] at hm ⊢; linarith)

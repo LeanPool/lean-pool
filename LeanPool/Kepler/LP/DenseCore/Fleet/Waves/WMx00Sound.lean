@@ -47,7 +47,8 @@ theorem sound (hlpineq : LpIneqs) (hmain : lpMainEstimate)
   unfold Kepler.Text.LP.DenseCore.Fleet.S7Partition.wMx00 at hL
   simp only [List.mem_append, or_assoc] at hL
   rcases hL with h0 | h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8 | h9 | h10
-  · simp only [Kepler.Text.LP.DenseCore.Fleet.MxGG00At161847242261.graphs, List.mem_singleton] at h0;
+  · simp only [Kepler.Text.LP.DenseCore.Fleet.MxGG00At161847242261.graphs,
+      List.mem_singleton] at h0;
     subst h0
     exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
       Kepler.Text.LP.DenseCore.Fleet.MxGG00At161847242261.certG00At161847242261
@@ -60,7 +61,8 @@ theorem sound (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
       Kepler.Text.LP.DenseCore.Fleet.MxB01.certG02At88089363170
       Kepler.Text.LP.DenseCore.Fleet.MxB01.ok_G02_88089363170
-  · simp only [Kepler.Text.LP.DenseCore.Fleet.MxGG03At154005963125.graphs, List.mem_singleton] at h3;
+  · simp only [Kepler.Text.LP.DenseCore.Fleet.MxGG03At154005963125.graphs,
+      List.mem_singleton] at h3;
     subst h3
     exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
       Kepler.Text.LP.DenseCore.Fleet.MxGG03At154005963125.certG03At154005963125
@@ -69,7 +71,8 @@ theorem sound (hlpineq : LpIneqs) (hmain : lpMainEstimate)
     exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
       Kepler.Text.LP.DenseCore.Fleet.MxB02.certG04At50803004532
       Kepler.Text.LP.DenseCore.Fleet.MxB02.ok_G04_50803004532
-  · simp only [Kepler.Text.LP.DenseCore.Fleet.MxGG05At223336279535.graphs, List.mem_singleton] at h5;
+  · simp only [Kepler.Text.LP.DenseCore.Fleet.MxGG05At223336279535.graphs,
+      List.mem_singleton] at h5;
     subst h5
     exact not_contravening_of_checkDenseTree hlpineq hmain hL' hnodes
       Kepler.Text.LP.DenseCore.Fleet.MxGG05At223336279535.certG05At223336279535

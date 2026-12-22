@@ -2106,13 +2106,16 @@ private lemma j3Pre_core_encl {cur : CBox6} {d3 d4 d5 : SI} {s0 s1 s2 s3 : OxI.Q
       (j3ToSJet (mkSBox56 cur).a (j3MulK (j3Atan (mkSBox56 cur).w (j3Mul (mkSBox56 cur).w sqrtD
         invEA2)) phSiTwo)) ∧
     (∃ fD0, V2Sound.SActiveEncl (mkSBox56 cur) cur fD0 (j3ToSJet (mkSBox56 cur).a dih0) ∧
-      ∀ y, V2Sound.boxMemV2 cur y → fD0 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At0Y
+      ∀ y, V2Sound.boxMemV2 cur y →
+        fD0 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At0Y
         y) * (y 0 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY y) * 2))⁻¹)) ∧
     (∃ fD1, V2Sound.SActiveEncl (mkSBox56 cur) cur fD1 (j3ToSJet (mkSBox56 cur).a dih1) ∧
-      ∀ y, V2Sound.boxMemV2 cur y → fD1 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At1Y
+      ∀ y, V2Sound.boxMemV2 cur y →
+        fD1 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At1Y
         y) * (y 1 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY y) * 2))⁻¹)) ∧
     (∃ fD2, V2Sound.SActiveEncl (mkSBox56 cur) cur fD2 (j3ToSJet (mkSBox56 cur).a dih2) ∧
-      ∀ y, V2Sound.boxMemV2 cur y → fD2 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At2Y
+      ∀ y, V2Sound.boxMemV2 cur y →
+        fD2 y = Real.pi / 2 + Real.arctan (-(AnalyticTetra56Sound.tD4At2Y
         y) * (y 2 * (Real.sqrt (AnalyticTetra56Sound.tDeltaY y) * 2))⁻¹)) := by
   have hb := V2Sound.mkSBox56_ok hv
   have haw := fj_w_zero_of_a_false cur

@@ -98,7 +98,8 @@ theorem nliRestTXQTPVC : bankTXQTPVC := by
       rcases sh_g3fun_pos y1 y2 y6 h1l h1h h2l h2h h6l h6h with hg126 | he126
       · rcases sh_g3fun_pos y1 y3 y5 h1l h1h h3l h3h h5l h5h with hg135 | he135
         · have hbig : g3Fun y1 y2 y6 > 0.0026 ∨ g3Fun y1 y3 y5 > 0.0026 ∨
-              etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 ∨ etaAtEdgeLengths y1 y3 y5 ^ 2 > 1.34 ^ 2 := by
+              etaAtEdgeLengths y1 y2 y6 ^ 2 > 1.34 ^ 2 ∨
+                etaAtEdgeLengths y1 y3 y5 ^ 2 > 1.34 ^ 2 := by
             by_cases h2 : 2.02 ≤ y2
             · rcases sh_g3fun_ge202 y1 y2 y6 h1l h1h h2 h2h h6l h6h with h | h
               · exact Or.inl h
@@ -270,7 +271,8 @@ private theorem pem_eval_cos (ang : ℝ) (hang0 : 0 ≤ ang) (hangpi : ang ≤ R
     (x : Fin 6 → ℝ) (hx : (tBox box).mem x) (hdom : RestCornerDom x) :
     dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > ang ∨
       yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) < 2 ∨
-      etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 > 2 ∨ etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 ∨
+      etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 > 2 ∨
+        etaAtEdgeLengths (x 0) (x 1) (x 5) ^ 2 < 1.34 ^ 2 ∨
       etaAtEdgeLengths (x 0) (x 2) (x 4) ^ 2 > 1.34 ^ 2 := by
   have hsymG : SymInvariant sym (RestTreeGoal ([RestDagSpec.cosDih thr true].map RestDagSpec.target)
       [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] []) := by
@@ -288,18 +290,24 @@ private theorem pem_eval_cos (ang : ℝ) (hang0 : 0 ≤ ang) (hangpi : ang ≤ R
           [(v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) z).2.1] at hcgp⟩)
         · exact Or.inr (Or.inl ⟨.eta126Gt2, by simp, by
             change etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 > 2
-            have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
-                etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
+            have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1)
+              (permAct cOxIdx3 z 5) ^ 2 =
+                etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 := by
+                  unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
         · exact Or.inr (Or.inl ⟨.eta126Lt, by simp, by
             change etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 < 1.34 ^ 2
-            have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
-                etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
+            have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 1)
+              (permAct cOxIdx3 z 5) ^ 2 =
+                etaAtEdgeLengths (z 0) (z 1) (z 5) ^ 2 := by
+                  unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
         · exact Or.inr (Or.inl ⟨.eta135Gt, by simp, by
             change etaAtEdgeLengths (z 0) (z 2) (z 4) ^ 2 > 1.34 ^ 2
-            have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 2) (permAct cOxIdx3 z 4) ^ 2 =
-                etaAtEdgeLengths (z 0) (z 2) (z 4) ^ 2 := by unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
+            have : etaAtEdgeLengths (permAct cOxIdx3 z 0) (permAct cOxIdx3 z 2)
+              (permAct cOxIdx3 z 4) ^ 2 =
+                etaAtEdgeLengths (z 0) (z 2) (z 4) ^ 2 := by
+                  unfold permAct cOxIdx3 vec6; exact eta_symm _ _ _
             dsimp only [cornerGuardProp] at hcgp; linarith [hcgp]⟩)
       · cases ho
   have hr := eval_cosDih_gt_tree ang hang0 hangpi thr hcos

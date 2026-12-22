@@ -1903,7 +1903,8 @@ theorem iso_fgraph_of_checkArchLeaf {arch : ArchTree} {archDepth : ℕ} {P : Pee
         obtain ⟨ψ, hψ⟩ := hiso_PL
         -- Since `ψ` is injective on `V(P.finals)` and maps `V(P.finals)` onto `V(L)`, its inverse
         -- gives `iso_fgraph L P.finals`!
-        have hsymm_pr : ∀ {A B : Fgraph ℕ} {g : ℕ → ℕ}, isProperIso g A B → ∃ g', isProperIso g' B A :=
+        have hsymm_pr : ∀ {A B : Fgraph ℕ} {g : ℕ → ℕ}, isProperIso g A B →
+          ∃ g', isProperIso g' B A :=
           by
           intro A B g ⟨⟨hAB, hBA⟩, hinj⟩
           let VA := ⋃ F ∈ A, {v | v ∈ F}

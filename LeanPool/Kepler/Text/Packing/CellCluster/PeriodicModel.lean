@@ -779,9 +779,11 @@ def ccRealModelV11 (cc : CcV11) : Prop :=
   (∀ i, ccQyV11 cc i → (0 : ℝ) ≤ ccGg3bV11 cc i) ∧
   (∀ i, ccQyV11 cc i → (0.008 : ℝ) * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
   (∀ i, ccQyV11 cc i ∧ ccSmallEtaV11 cc i ∧ ¬ccSmallEtaV11 cc (i + 1) ∧
-    ccAzimV11 cc i < 1.074 → spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+    ccAzimV11 cc i < 1.074 →
+      spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
   (∀ i, ccQyV11 cc i ∧ ¬ccSmallEtaV11 cc i ∧ ccSmallEtaV11 cc (i + 1) ∧
-    ccAzimV11 cc i < 1.074 → spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
+    ccAzimV11 cc i < 1.074 →
+      spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
   (∀ i, ccQyV11 cc i ∧ ccSmallEtaV11 cc i ∧ ccSmallEtaV11 cc (i + 1) →
     spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i ≤ ccGgV11 cc i) ∧
   (∀ i, ccQyV11 cc i ∧ ccSmallEtaV11 cc i ∧ ccSmallEtaV11 cc (i + 1) ∧
@@ -1020,7 +1022,8 @@ private lemma cc_case_a (cc : CcV11) (hb : ccBoolModelV11 cc) (hr : ccRealModelV
       ∑ i ∈ (@Finset.filter ℕ (ccQyV11 cc) (fun _ => Classical.propDecidable _)
         (Finset.range (ccCardV11 cc))),
       ccAzimV11 cc i = az_qy →
-      4 * spine5CoefficientA + spine5CoefficientB * (2 * Real.pi) + (0.008 - spine5CoefficientB) * az_qy < 0) : False := by
+      4 * spine5CoefficientA + spine5CoefficientB * (2 * Real.pi) + (0.008 -
+        spine5CoefficientB) * az_qy < 0) : False := by
   classical
   let n := ccCardV11 cc
   have hn0 := hb.1
@@ -1048,7 +1051,8 @@ private lemma cc_case_a (cc : CcV11) (hb : ccBoolModelV11 cc) (hr : ccRealModelV
     by_contra hge; push Not at hge
     norm_num [spine5CoefficientA, spine5CoefficientB] at hspine_k
     nlinarith [hpi.2]
-  have hno_sp : ¬(spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc k ≤ ccGgV11 cc k) := fun hsp0 => by
+  have hno_sp : ¬(spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc k ≤ ccGgV11 cc k) :=
+    fun hsp0 => by
     have hsp := hr.2.2.2.2.2.2.2.2.2.2.2.2.2.1
     have h1' := hsp (k + 1) (hc4_off 1 (by omega) (by omega))
     have h2' := hsp (k + 2) (hc4_off 2 (by omega) (by omega))
@@ -1384,7 +1388,8 @@ theorem GRHIDFA_concl (cc : CcV11) (hb : ccBoolModelV11 cc) (hp : ccBoolPrepV11 
       rw [hSy_not]
       exact (Finset.sum_filter_add_sum_filter_not (Finset.range n) (cc4cellV11 cc) (ccAzimV11
         cc)).symm
-    have h4_le : (S4.card : ℝ) * spine5CoefficientA + spine5CoefficientB * (∑ i ∈ S4, ccAzimV11 cc i) ≤
+    have h4_le : (S4.card : ℝ) * spine5CoefficientA + spine5CoefficientB *
+      (∑ i ∈ S4, ccAzimV11 cc i) ≤
         ∑ i ∈ S4, ccGgV11 cc i := by
       calc (S4.card : ℝ) * spine5CoefficientA + spine5CoefficientB * (∑ i ∈ S4, ccAzimV11 cc i)
           = ∑ i ∈ S4, (spine5CoefficientA + spine5CoefficientB * ccAzimV11 cc i) := by

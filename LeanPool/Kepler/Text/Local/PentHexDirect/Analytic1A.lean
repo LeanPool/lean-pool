@@ -104,7 +104,8 @@ lemma shift_lo_of_neg_d4_lt_ph {y d4 D B : ℝ} (hy : 0 < y) (hD : 0 < D) (hnd4 
 
 private lemma deltaY_pos_corners_ph (cD l3 h3 l4 h4 l5 h5 : ℤ) (hcD : 0 < cD) (hl3 : 0 ≤ l3) (hl4 :
   0 ≤ l4) (hl5 : 0 ≤ l5)
-    (hchk : allCorners6At5 (fun a1 a2 a3 a4 a5 a6 => decide (cD * 10000 * 10000 * 10000 < deltaXZ5 a1
+    (hchk : allCorners6At5 (fun a1 a2 a3 a4 a5 a6 =>
+      decide (cD * 10000 * 10000 * 10000 < deltaXZ5 a1
       a2 a3 a4 a5 a6))
       40000 63504 40000 63504 40000 63504 l3 h3 l4 h4 l5 h5 = true)
     {y1 y2 y3 y4 y5 y6 : ℝ} (hy1 : 2 ≤ y1 ∧ y1 ≤ 63 / 25) (hy2 : 2 ≤ y2 ∧ y2 ≤ 63 / 25) (hy3 : 2 ≤

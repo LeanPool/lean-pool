@@ -1064,7 +1064,8 @@ theorem mi_eta_y_nn (y4 y5 y6 : ℝ) (_h : 0 ≤ upsX (y4 * y4) (y5 * y5) (y6 * 
     0 ≤ etaAtEdgeLengths y4 y5 y6 := Real.sqrt_nonneg _
 
 theorem mi_eta_y_sym (y1 y2 y3 : ℝ) :
-    etaAtEdgeLengths y1 y2 y3 = etaAtEdgeLengths y2 y1 y3 ∧ etaAtEdgeLengths y1 y2 y3 = etaAtEdgeLengths y1 y3 y2 := by
+    etaAtEdgeLengths y1 y2 y3 = etaAtEdgeLengths y2 y1 y3 ∧
+      etaAtEdgeLengths y1 y2 y3 = etaAtEdgeLengths y1 y3 y2 := by
   constructor <;> (change etaX _ _ _ = etaX _ _ _; simp only [etaX, upsX]; congr 1; ring)
 
 theorem mi_UPS_X_POS (y1 y2 y3 : ℝ) (h1 : 2 ≤ y1) (h1' : y1 < 4) (h2 : 2 ≤ y2)

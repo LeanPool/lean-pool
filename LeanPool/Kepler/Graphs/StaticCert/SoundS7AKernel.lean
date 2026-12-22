@@ -1112,7 +1112,8 @@ theorem framesInv_mapTodoSlow (fs : List StaticDagFrame) :
       · exact ih h
 
 private theorem addEdgeAdjS7A_eq (adj u v : Nat) :
-    addEdgeAdjS7A adj u v = Nat.lor adj (Nat.lor (adjacencyPairBit u v) (adjacencyPairBit v u)) := by
+    addEdgeAdjS7A adj u v =
+      Nat.lor adj (Nat.lor (adjacencyPairBit u v) (adjacencyPairBit v u)) := by
   unfold addEdgeAdjS7A
   rw [shiftLeft_4_eq_mul16, shiftLeft_4_eq_mul16, pow2_256_eq_shift, pow2_256_eq_shift, nat_shiftLeft_eq, nat_shiftLeft_eq, Nat.one_mul, Nat.one_mul]
 

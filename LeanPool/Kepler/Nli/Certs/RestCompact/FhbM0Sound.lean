@@ -43,7 +43,8 @@ open Kepler.Nli.RestCompact.CloseW0B (BoxOK BoxLmOK)
 
 /-! ## 1. `eta_y^2` Monotonicity & Exact Soundness of `checkEta126LtAt` / `checkInnerSkip` -/
 
-private theorem eta_symm_fhb (a b c : ℝ) : etaAtEdgeLengths a c b ^ 2 = etaAtEdgeLengths a b c ^ 2 := by
+private theorem eta_symm_fhb (a b c : ℝ) : etaAtEdgeLengths a c b ^ 2 =
+    etaAtEdgeLengths a b c ^ 2 := by
   unfold etaAtEdgeLengths etaY etaX upsX; ring_nf
 
 /-- Monotonicity of `eta_y y1 y2 y6 ^ 2` in the first argument `y1` on `[2, √8]^3`. -/
@@ -624,14 +625,16 @@ theorem pin_axis_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (k : Fin 6) (hk : k =
         etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 < 1.34 ^ 2)
     (hbulk : ∀ z : Fin 6 → ℝ, (∀ i : Fin 6, a i ≤ z i ∧ z i ≤ b i) → a k < z k →
       0 < restGamma4F cfg z ∨ 0 < restDerivTarget k cfg z ∨
-        yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 < 1.34 ^ 2)
+        yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨
+          etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 < 1.34 ^ 2)
     (x : Fin 6 → ℝ) (hx : ∀ i : Fin 6, a i ≤ x i ∧ x i ≤ b i) :
     0 < restGamma4F cfg x ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 ∨
       etaAtEdgeLengths y1Hi (x 1) (x 5) ^ 2 < 1.34 ^ 2 := by
   have hk1 : (1 : Fin 6) ≠ k := by rcases hk with rfl | rfl | rfl <;> decide
   have hk5 : (5 : Fin 6) ≠ k := by rcases hk with rfl | rfl | rfl <;> decide
   have hres := pin_axis_down_left k cfg (c_const := 0) (a := a) (b := b)
-    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 <
+    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨
+      etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 <
       1.34 ^ 2)
     (fun z hz i => by linarith [((hdom z hz).2.2.1 i).1])
     (fun z hz => (hdom z hz).2.2.2) hlm hgt
@@ -763,7 +766,8 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
     funext i; have hzi := hz i; rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> first
       | rfl | (simp only [lo, hi, vec6] at hzi; exact le_antisymm hzi.2 hzi.1)
   exact pos_of_downward_fermat_left (S := {2, 4}) (a := lo) (b := hi)
-    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨ etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 <
+    (G := fun z => yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2 ∨
+      etaAtEdgeLengths y1Hi (z 1) (z 5) ^ 2 <
       1.34 ^ 2)
     (restGamma4F_continuousOn cfg
       (fun z hz i => by

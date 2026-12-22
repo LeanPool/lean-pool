@@ -47,7 +47,8 @@ def scanFinalsGmpAdjAux (vcl : Nat) : List (List Nat) → Nat → Nat → Nat �
   | [a, b, c, d] :: fs, fsq, acc, adj =>
     let adj' :=
       if Nat.beq vcl a || Nat.beq vcl b || Nat.beq vcl c || Nat.beq vcl d then
-        Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b) (Nat.lor (vertexMaskBit c) (vertexMaskBit d))))
+        Nat.lor adj (Nat.lor (vertexMaskBit a) (Nat.lor (vertexMaskBit b)
+          (Nat.lor (vertexMaskBit c) (vertexMaskBit d))))
       else adj
     scanFinalsGmpAdjAux vcl fs (fsq + 2058) (acc + 16 * (pow16v a + pow16v b + pow16v c + pow16v d)) adj'
   | [a, b, c, d, e] :: fs, fsq, acc, adj =>

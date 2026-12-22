@@ -136,7 +136,8 @@ theorem IXPOTPA_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : packNonlinearNonOx3q1h)
     (hd : 0 < deltaY y1 y2 y3 y4 y5 y6)
     (hdi1 : dihY y1 y2 y3 y4 y5 y6 ≤ 2.089)
     (hdi2 : 1.946 ≤ dihY y1 y2 y3 y4 y5 y6)
-    (he1 : etaAtEdgeLengths y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : etaAtEdgeLengths y1 y3 y5 ^ 2 ≤ 1.34 ^ 2) :
+    (he1 : etaAtEdgeLengths y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : etaAtEdgeLengths y1 y3 y5 ^ 2 ≤
+      1.34 ^ 2) :
     3 * 0.0057 ≤ gamma3f y1 y2 y6 (Real.sqrt 2) lmfun +
       gamma3f y1 y3 y5 (Real.sqrt 2) lmfun +
       (dihY y1 y2 y3 y4 y5 y6 -
@@ -179,7 +180,8 @@ theorem TXQTPVC_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : packNonlinearNonOx3q1h)
     (hd : 0 < deltaY y1 y2 y3 y4 y5 y6)
     (hdi1 : dihY y1 y2 y3 y4 y5 y6 ≤ 2.089)
     (hdi2 : 1.946 ≤ dihY y1 y2 y3 y4 y5 y6)
-    (he1 : etaAtEdgeLengths y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : etaAtEdgeLengths y1 y3 y5 ^ 2 ≤ 1.34 ^ 2) :
+    (he1 : etaAtEdgeLengths y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : etaAtEdgeLengths y1 y3 y5 ^ 2 ≤
+      1.34 ^ 2) :
     3 * 0.0057 ≤ gamma3f y1 y2 y6 (Real.sqrt 2) lmfun +
       gamma3f y1 y3 y5 (Real.sqrt 2) lmfun +
       (dihY y1 y2 y3 y4 y5 y6 -
@@ -208,7 +210,8 @@ theorem TEWNSCJ_MERGED (y1 y2 y3 y4 y5 y6 : ℝ) (hnl : packNonlinearNonOx3q1h)
     (hb4 : 2 ≤ y4) (hb4' : y4 ≤ Real.sqrt 8)
     (hrad : 2 ≤ rad2YP25 y1 y2 y3 y4 y5 y6)
     (hb5 : 2 ≤ y5) (hb5' : y5 ≤ 2 * hminus) (hb6 : 2 ≤ y6) (hb6' : y6 ≤ 2 * hminus)
-    (he1 : etaAtEdgeLengths y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : etaAtEdgeLengths y1 y3 y5 ^ 2 ≤ 1.34 ^ 2) :
+    (he1 : etaAtEdgeLengths y1 y2 y6 ^ 2 ≤ 1.34 ^ 2) (he2 : etaAtEdgeLengths y1 y3 y5 ^ 2 ≤
+      1.34 ^ 2) :
     spine5CoefficientA + spine5CoefficientB * dihY y1 y2 y3 y4 y5 y6 ≤
       gamma3f y1 y2 y6 (Real.sqrt 2) lmfun +
         gamma3f y1 y3 y5 (Real.sqrt 2) lmfun +

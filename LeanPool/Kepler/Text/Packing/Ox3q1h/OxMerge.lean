@@ -483,7 +483,8 @@ theorem real_model_fhbv2 (V : Set V3) (u0 u1 w0 : V3) (n : ℕ) (f : ℕ → V3)
   have hbox := MCELL4_DOMAIN V u0 u1 w0 n f i hnl hn hp hs hsize h0 h1 hper hnc hcey hr h4
   obtain ⟨-, -, -, -, -, -, -, hcolB, -, -, -, -⟩ :=
     CC_4_PROPS V u0 u1 w0 n f i hp hs hr hnc hn h4
-  have hETAge : (1.34 : ℝ) ≤ etaAtEdgeLengths (dist u0 u1) (dist u0 (f (i + 1))) (dist u1 (f (i + 1))) := by
+  have hETAge : (1.34 : ℝ) ≤
+    etaAtEdgeLengths (dist u0 u1) (dist u0 (f (i + 1))) (dist u1 (f (i + 1))) := by
     rw [← RADV_ETAY u0 u1 (f (i + 1)) hcolB, ← show ([u0, u1, f (i + 1)].toFinset : Set V3) = {u0,
       u1, f (i + 1)} by
       ext; simp]

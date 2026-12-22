@@ -1727,13 +1727,16 @@ private theorem mapEval2_4K_eq (c3 c4 : Nat) : mapEval2At4K c3 c4 = mapSh3At4 c3
     rw [sh3TK_eq, mapEval2_3K_eq, ih]
 private theorem mapEval2_5K_eq (c2 c3 c4 : Nat) : mapEval2At5K c2 c3 c4 = mapSh4At5 c2 c3 c4 0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change sh4TK c2 (mapEval2At4K c3 c4 p) :: mapEval2At5K c2 c3 c4 ps = sh4T c2 (mapSh3At4 c3 c4 0 p)
+    change sh4TK c2 (mapEval2At4K c3 c4 p) :: mapEval2At5K c2 c3 c4 ps =
+      sh4T c2 (mapSh3At4 c3 c4 0 p)
       :: mapSh4At5 c2 c3 c4 0 ps
     rw [sh4TK_eq, mapEval2_4K_eq, ih]
-private theorem mapEval2_6K_eq (c1 c2 c3 c4 : Nat) : mapEval2At6K c1 c2 c3 c4 = mapSh5At6 c1 c2 c3 c4
+private theorem mapEval2_6K_eq (c1 c2 c3 c4 : Nat) : mapEval2At6K c1 c2 c3 c4 =
+    mapSh5At6 c1 c2 c3 c4
   0 := by
   funext xs; induction xs with | nil => rfl | cons p ps ih =>
-    change sh5TK c1 (mapEval2At5K c2 c3 c4 p) :: mapEval2At6K c1 c2 c3 c4 ps = sh5T c1 (mapSh4At5 c2 c3
+    change sh5TK c1 (mapEval2At5K c2 c3 c4 p) :: mapEval2At6K c1 c2 c3 c4 ps =
+      sh5T c1 (mapSh4At5 c2 c3
       c4 0 p) :: mapSh5At6 c1 c2 c3 c4 0 ps
     rw [sh5TK_eq, mapEval2_5K_eq, ih]
 

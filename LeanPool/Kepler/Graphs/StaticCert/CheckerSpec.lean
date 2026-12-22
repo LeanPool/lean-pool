@@ -365,11 +365,13 @@ def buildAdjGmp : List (List Nat) → Nat → Nat
   | [], m => m
   | [a, b, c] :: fs, m =>
     buildAdjGmp fs (Nat.lor m (Nat.lor (adjacencyPairBit a b) (Nat.lor (adjacencyPairBit b a)
-      (Nat.lor (adjacencyPairBit b c) (Nat.lor (adjacencyPairBit c b) (Nat.lor (adjacencyPairBit c a) (adjacencyPairBit a c)))))))
+      (Nat.lor (adjacencyPairBit b c) (Nat.lor (adjacencyPairBit c b)
+        (Nat.lor (adjacencyPairBit c a) (adjacencyPairBit a c)))))))
   | [a, b, c, d] :: fs, m =>
     buildAdjGmp fs (Nat.lor m (Nat.lor (adjacencyPairBit a b) (Nat.lor (adjacencyPairBit b a)
       (Nat.lor (adjacencyPairBit b c) (Nat.lor (adjacencyPairBit c b)
-      (Nat.lor (adjacencyPairBit c d) (Nat.lor (adjacencyPairBit d c) (Nat.lor (adjacencyPairBit d a) (adjacencyPairBit a d)))))))))
+      (Nat.lor (adjacencyPairBit c d) (Nat.lor (adjacencyPairBit d c)
+        (Nat.lor (adjacencyPairBit d a) (adjacencyPairBit a d)))))))))
   | [a, b, c, d, e] :: fs, m =>
     buildAdjGmp fs (Nat.lor m (Nat.lor (adjacencyPairBit a b) (Nat.lor (adjacencyPairBit b a)
       (Nat.lor (adjacencyPairBit b c) (Nat.lor (adjacencyPairBit c b)

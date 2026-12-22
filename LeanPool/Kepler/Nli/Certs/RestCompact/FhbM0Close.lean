@@ -424,7 +424,8 @@ private theorem fhbInnerFace
     (ha4l : 2 ≤ a4) (ha4h : a4 ≤ 2 * hminus) (ha5l : 2 ≤ a5) (ha5h : a5 ≤ 2 * hminus)
     (ha6l : 2 ≤ a6) (ha6h : a6 ≤ 2 * hminus) (hin : a2 ≤ 421 / 200 ∧ a6 ≤ 421 / 200) :
     0 < restGamma4F cfgFhbM0 (vec6 (521 / 200) a2 a3 a4 a5 a6) ∨
-      yOfX rad2X (521 / 200) a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X (521 / 200) a2 a3 a4 a5 a6 > 2 ∨
+        etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
   exact run_face_4 cfgFhbM0 rfl rfl rfl rfl (fun i => by fin_cases i <;> rfl)
     (fun x y => x ≤ 421 / 200 ∧ y ≤ 421 / 200) (fun _ _ h => ⟨h.2, h.1⟩) none (fun _ _ _ h =>
       h)
@@ -539,7 +540,8 @@ theorem fhb_m0_close (a1 a2 a3 a4 a5 a6 : ℝ)
       · exact Or.inr (Or.inl hR)
       · exact Or.inr (Or.inr hE)
   · have hface : 0 < restGamma4F cfgFhbM0 (vec6 (2 * h0) a2 a3 a4 a5 a6) ∨
-        yOfX rad2X (2 * h0) a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 :=
+        yOfX rad2X (2 * h0) a2 a3 a4 a5 a6 > 2 ∨
+          etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 :=
       run_face_4 cfgFhbM0 rfl rfl rfl rfl (fun i => by fin_cases i <;> rfl)
         (fun x y => ¬ (x ≤ 421 / 200 ∧ y ≤ 421 / 200)) (fun _ _ h h' => h ⟨h'.2, h'.1⟩)
         (some ⟨421, 199⟩) (fun _ _ h h' => h (by norm_num [qrToQ_def] at h'; exact h'))
@@ -790,7 +792,8 @@ private theorem q5400InnerFace : ∀ a2 a3 a4 a5 a6 : ℝ,
       2 * hminus ≤ a4 → a4 ≤ 2 * h0 → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       a2 ≤ 421 / 200 ∧ a6 ≤ 421 / 200 →
       0 < restGamma4F (cfg54M0 true) (vec6 (521 / 200) a2 a3 a4 a5 a6) ∨
-      yOfX rad2X (521 / 200) a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X (521 / 200) a2 a3 a4 a5 a6 > 2 ∨
+        etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
     intro a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h hPa
     exact run_face_4 (cfg54M0 true) rfl rfl rfl rfl (fun i => by fin_cases i <;> rfl)
       (fun x y => x ≤ 421 / 200 ∧ y ≤ 421 / 200) (fun _ _ h => ⟨h.2, h.1⟩) none (fun _ _ _ h =>
@@ -879,7 +882,8 @@ private theorem q5400OuterFace : ∀ a2 a3 a4 a5 a6 : ℝ,
       2 * hminus ≤ a4 → a4 ≤ 2 * h0 → 2 ≤ a5 → a5 ≤ 2 * hminus → 2 ≤ a6 → a6 ≤ 2 * hminus →
       ¬ (a2 ≤ 421 / 200 ∧ a6 ≤ 421 / 200) →
       0 < restGamma4F (cfg54M0 true) (vec6 (2 * h0) a2 a3 a4 a5 a6) ∨
-      yOfX rad2X (2 * h0) a2 a3 a4 a5 a6 > 2 ∨ etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
+      yOfX rad2X (2 * h0) a2 a3 a4 a5 a6 > 2 ∨
+        etaAtEdgeLengths (2 * hplus) a2 a6 ^ 2 < 1.34 ^ 2 := by
     intro a2 a3 a4 a5 a6 ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h hPa
     exact run_face_4 (cfg54M0 true) rfl rfl rfl rfl (fun i => by fin_cases i <;> rfl)
       (fun x y => ¬ (x ≤ 421 / 200 ∧ y ≤ 421 / 200)) (fun _ _ h h' => h ⟨h'.2, h'.1⟩)

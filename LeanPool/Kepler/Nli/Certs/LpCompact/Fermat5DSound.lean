@@ -274,12 +274,14 @@ private theorem embS5_2_add (a b : S2) : embS5_2 (addS2 a b) = addS3 (embS5_2 a)
   | nil => rfl | cons x xs ih => cases b with | nil => rfl | cons y ys =>
     change embS5_1 (addS1 x y) :: embS5_2 (addS2 xs ys) = addS2 (embS5_1 x) (embS5_1 y) :: addS3
       (embS5_2 xs) (embS5_2 ys); rw [embS5_1_add, ih]
-private theorem embS5_3_add (a b : S3) : embS5At3 (addS3 a b) = addS4 (embS5At3 a) (embS5At3 b) := by
+private theorem embS5_3_add (a b : S3) : embS5At3 (addS3 a b) =
+    addS4 (embS5At3 a) (embS5At3 b) := by
   induction a generalizing b with
   | nil => rfl | cons x xs ih => cases b with | nil => rfl | cons y ys =>
     change embS5_2 (addS2 x y) :: embS5At3 (addS3 xs ys) = addS3 (embS5_2 x) (embS5_2 y) :: addS4
       (embS5At3 xs) (embS5At3 ys); rw [embS5_2_add, ih]
-private theorem embS5_4_add (a b : S4) : embS5At4 (addS4 a b) = addS5 (embS5At4 a) (embS5At4 b) := by
+private theorem embS5_4_add (a b : S4) : embS5At4 (addS4 a b) =
+    addS5 (embS5At4 a) (embS5At4 b) := by
   induction a generalizing b with
   | nil => rfl | cons x xs ih => cases b with | nil => rfl | cons y ys =>
     change embS5At3 (addS3 x y) :: embS5At4 (addS4 xs ys) = addS4 (embS5At3 x) (embS5At3 y) :: addS5
@@ -300,11 +302,13 @@ private theorem embS5_scZS (s : SN) (p : ZP5) : embS5 (scZS5K s p) = scZS6 s (em
         as); rw [h1, ih]
   have h3 : ∀ q : ZP3, embS5At3 (scZS3K s q) = scZS4 s (embZ5At3 q) := by
     intro q; induction q with | nil => rfl | cons a as ih =>
-      change embS5_2 (scZS2K s a) :: embS5At3 (scZS3K s as) = scZS3 s (embZ5_2 a) :: scZS4 s (embZ5At3
+      change embS5_2 (scZS2K s a) :: embS5At3 (scZS3K s as) =
+        scZS3 s (embZ5_2 a) :: scZS4 s (embZ5At3
         as); rw [h2, ih]
   have h4 : ∀ q : ZP4, embS5At4 (scZS4K s q) = scZS5 s (embZ5At4 q) := by
     intro q; induction q with | nil => rfl | cons a as ih =>
-      change embS5At3 (scZS3K s a) :: embS5At4 (scZS4K s as) = scZS4 s (embZ5At3 a) :: scZS5 s (embZ5At4
+      change embS5At3 (scZS3K s a) :: embS5At4 (scZS4K s as) =
+        scZS4 s (embZ5At3 a) :: scZS5 s (embZ5At4
         as); rw [h3, ih]
   induction p with | nil => rfl | cons a as ih =>
     change embS5At4 (scZS4K s a) :: embS5 (scZS5K s as) = scZS5 s (embZ5At4 a) :: scZS6 s (embZ5 as)
@@ -317,14 +321,16 @@ private theorem embS5_addSh1 (x y : S5) : embS5 (addSh2AuxK x y) = addSh1 (embS5
   induction x generalizing y with
   | nil =>
     induction y with | nil => rfl | cons p4 ps ih =>
-      change ([] :: embS5At4 p4) :: embS5 (List.rec [] (fun p4 _ ih => ([] :: p4) :: ih) ps) = ([] ::
+      change ([] :: embS5At4 p4) :: embS5 (List.rec [] (fun p4 _ ih =>
+        ([] :: p4) :: ih) ps) = ([] ::
         embS5At4 p4) :: addSh1 [] (embS5 ps)
       exact congrArg (List.cons ([] :: embS5At4 p4)) ih
   | cons p4 ps ih =>
     cases y with
     | nil => rfl
     | cons q4 qs =>
-      change embS5At4 (addS4K p4 ([] :: q4)) :: embS5 (addSh2AuxK ps qs) = addS5 (embS5At4 p4) ([] ::
+      change embS5At4 (addS4K p4 ([] :: q4)) :: embS5 (addSh2AuxK ps qs) =
+        addS5 (embS5At4 p4) ([] ::
         embS5At4 q4) :: addSh1 (embS5 ps) (embS5 qs)
       rw [addS4K_eq', embS5_4_add, ih]; rfl
 private theorem embS5_addSh2 (x y : S5) : embS5 (addSh2At5K x y) = addSh2 (embS5 x) (embS5 y) := by
@@ -339,7 +345,8 @@ private theorem embS5_addSh2 (x y : S5) : embS5 (addSh2At5K x y) = addSh2 (embS5
       cases v with
       | nil => rfl
       | cons q3 qs =>
-        change embS5At3 (addS3K p3 ([] :: q3)) :: embS5At4 (addSh2At5AuxK ps qs) = addS4 (embS5At3 p3)
+        change embS5At3 (addS3K p3 ([] :: q3)) :: embS5At4 (addSh2At5AuxK ps qs) =
+          addS4 (embS5At3 p3)
           ([] :: embS5At3 q3) :: addSh2Aux (embS5At4 ps) (embS5At4 qs)
         rw [addS3K_eq', embS5_3_add, ih]; rfl
   induction x generalizing y with
@@ -348,7 +355,8 @@ private theorem embS5_addSh2 (x y : S5) : embS5 (addSh2At5K x y) = addSh2 (embS5
       have hm : ∀ q4 : S4, embS5At4 (List.rec [] (fun p3 _ ih3 => ([] :: p3) :: ih3) q4) = (embS5At4
         q4).map (fun r4 => [] :: r4) := by
         intro q4; induction q4 with | nil => rfl | cons p3 p3s ih3 =>
-          change ([] :: embS5At3 p3) :: embS5At4 (List.rec [] (fun p3 _ ih3 => ([] :: p3) :: ih3) p3s)
+          change ([] :: embS5At3 p3) :: embS5At4 (List.rec [] (fun p3 _ ih3 =>
+            ([] :: p3) :: ih3) p3s)
             = _
           rw [ih3]; rfl
       change embS5At4 (List.rec [] (fun p3 _ ih3 => ([] :: p3) :: ih3) p4) :: embS5 (List.rec [] _
@@ -388,7 +396,8 @@ private theorem embS5_2_addSc (c : Nat) (x y : S2) : embS5_2 (addSc2K c x y) = a
   | cons a as ih => cases y with | nil => rfl | cons b bs =>
       change embS5_1 (addSc1K c a b) :: embS5_2 (addSc2K c as bs) = addSc2 c (embS5_1 a) (embS5_1 b)
         :: addSc3 c (embS5_2 as) (embS5_2 bs); rw [embS5_1_addSc, ih]
-private theorem embS5_3_addSc (c : Nat) (x y : S3) : embS5At3 (addSc3K c x y) = addSc4 c (embS5At3 x)
+private theorem embS5_3_addSc (c : Nat) (x y : S3) : embS5At3 (addSc3K c x y) =
+    addSc4 c (embS5At3 x)
   (embS5At3 y) := by
   induction x generalizing y with
   | nil => induction y with | nil => rfl | cons a as ih =>
@@ -398,9 +407,11 @@ private theorem embS5_3_addSc (c : Nat) (x y : S3) : embS5At3 (addSc3K c x y) = 
             (embS5_2 us); rw [embS5_1_mapSc, ihu]
       exact congrArg₂ List.cons (hm a) ih
   | cons a as ih => cases y with | nil => rfl | cons b bs =>
-      change embS5_2 (addSc2K c a b) :: embS5At3 (addSc3K c as bs) = addSc3 c (embS5_2 a) (embS5_2 b)
+      change embS5_2 (addSc2K c a b) :: embS5At3 (addSc3K c as bs) =
+        addSc3 c (embS5_2 a) (embS5_2 b)
         :: addSc4 c (embS5At3 as) (embS5At3 bs); rw [embS5_2_addSc, ih]
-private theorem embS5_4_addSc (c : Nat) (x y : S4) : embS5At4 (addSc4K c x y) = addSc5 c (embS5At4 x)
+private theorem embS5_4_addSc (c : Nat) (x y : S4) : embS5At4 (addSc4K c x y) =
+    addSc5 c (embS5At4 x)
   (embS5At4 y) := by
   induction x generalizing y with
   | nil => induction y with | nil => rfl | cons a as ih =>
@@ -414,7 +425,8 @@ private theorem embS5_4_addSc (c : Nat) (x y : S4) : embS5At4 (addSc4K c x y) = 
             (embS5At3 us); rw [hm2, ihu]
       exact congrArg₂ List.cons (hm a) ih
   | cons a as ih => cases y with | nil => rfl | cons b bs =>
-      change embS5At3 (addSc3K c a b) :: embS5At4 (addSc4K c as bs) = addSc4 c (embS5At3 a) (embS5At3 b)
+      change embS5At3 (addSc3K c a b) :: embS5At4 (addSc4K c as bs) =
+        addSc4 c (embS5At3 a) (embS5At3 b)
         :: addSc5 c (embS5At4 as) (embS5At4 bs); rw [embS5_3_addSc, ih]
 private theorem embS5_mulLinS2 (a b : Nat) (p : S5) : embS5 (mulLinS2At5K a b p) = mulLinS3 a b
   (embS5 p) := by
@@ -433,14 +445,17 @@ private theorem embS5_mulLinS2 (a b : Nat) (p : S5) : embS5 (mulLinS2At5K a b p)
       rw [embS5_1_mapSc, hst]
   have h3 : ∀ xs : S3, embS5At3 (mulLinS2At3K a b xs) = mulLinS3At4 a b (embS5At3 xs) := by
     intro xs; induction xs with | nil => rfl | cons q qs ih =>
-      change embS5_2 (mulLinS2AuxK a b q) :: embS5At3 (mulLinS2At3K a b qs) = mulLinS3Aux a b (embS5_2
+      change embS5_2 (mulLinS2AuxK a b q) :: embS5At3 (mulLinS2At3K a b qs) =
+        mulLinS3Aux a b (embS5_2
         q) :: mulLinS3At4 a b (embS5At3 qs); rw [hax, ih]
   have h4 : ∀ xs : S4, embS5At4 (mulLinS2At4K a b xs) = mulLinS3At5 a b (embS5At4 xs) := by
     intro xs; induction xs with | nil => rfl | cons q qs ih =>
-      change embS5At3 (mulLinS2At3K a b q) :: embS5At4 (mulLinS2At4K a b qs) = mulLinS3At4 a b (embS5At3
+      change embS5At3 (mulLinS2At3K a b q) :: embS5At4 (mulLinS2At4K a b qs) =
+        mulLinS3At4 a b (embS5At3
         q) :: mulLinS3At5 a b (embS5At4 qs); rw [h3, ih]
   induction p with | nil => rfl | cons q qs ih =>
-    change embS5At4 (mulLinS2At4K a b q) :: embS5 (mulLinS2At5K a b qs) = mulLinS3At5 a b (embS5At4 q) ::
+    change embS5At4 (mulLinS2At4K a b q) :: embS5 (mulLinS2At5K a b qs) =
+      mulLinS3At5 a b (embS5At4 q) ::
       mulLinS3 a b (embS5 qs); rw [h4, ih]
 private theorem embS5_sh1 (c : Nat) (x : S1) : embS5_1 (sh1TK c x) = sh2T c (embS5_1 x) := by
   have hst : ∀ (prev : SN) (xs : S1), embS5_1 (sh1StepK c prev xs) = sh2Step c [prev] (embS5_1 xs)
@@ -572,10 +587,13 @@ private theorem mapSh1_6_zero_embS5 (p : S5) : mapSh1At6 0 0 (embS5 p) = embS5 p
         [h2, ih]
   have h4 : ∀ q : S4, mapSh1At5 0 0 (embS5At4 q) = embS5At4 q := by
     intro q; induction q with | nil => rfl | cons a as ih =>
-      change mapSh1At4 0 0 (embS5At3 a) :: mapSh1At5 0 0 (embS5At4 as) = embS5At3 a :: embS5At4 as; rw
-        [h3, ih]
+      change mapSh1At4 0 0 (embS5At3 a) :: mapSh1At5 0 0 (embS5At4 as) =
+        embS5At3 a :: embS5At4 as
+      rw [h3, ih]
   induction p with | nil => rfl | cons a as ih =>
-    change mapSh1At5 0 0 (embS5At4 a) :: mapSh1At6 0 0 (embS5 as) = embS5At4 a :: embS5 as; rw [h4, ih]
+    change mapSh1At5 0 0 (embS5At4 a) :: mapSh1At6 0 0 (embS5 as) =
+      embS5At4 a :: embS5 as
+    rw [h4, ih]
 private theorem getSLK_emb {α β : Type} (z1 : α) (z2 : β) (f : α → β) (hf : f z1 = z2) :
     ∀ (n : Nat) (xs : List α), f (getSLK z1 n xs) = getSL z2 n (xs.map f)
   | 0, [] => hf
@@ -1242,7 +1260,8 @@ private theorem boxL4_48_sound' {a b : QR} (hab : qrPosIccB a b = true)
   have hBeq : (((boxL4At48 a b).2 : Nat) : ℝ) = (iFlDiv (qrDen a * qrDen b * pS48I) sumN : ℝ) := by
     unfold boxL4At48; exact_mod_cast Int.toNat_of_nonneg (Int.ediv_nonneg (mul_nonneg (mul_nonneg
       (le_of_lt hda) (le_of_lt hdb)) (by decide)) (le_of_lt hsum_pos))
-  have hp := pS48_pos; have hAle : ((boxL4At48 a b).1 : ℝ) / pS48N ≤ (qrToQ a : ℝ) * qrToQ b / (qrToQ
+  have hp := pS48_pos; have hAle : ((boxL4At48 a b).1 : ℝ) / pS48N ≤
+    (qrToQ a : ℝ) * qrToQ b / (qrToQ
     a + qrToQ b) := by
     rw [hAeq, div_le_iff₀ hp, qrToQ_eq_div', qrToQ_eq_div']; push_cast at hflA
     rw [pS48I_eq] at hflA
@@ -2090,7 +2109,8 @@ private theorem check_uy2_slice_eight
           ((ey1Hi : ℝ) / pS32) * (|x6 - 8| * (mvtC1At79 : ℝ)) +
           ((ey2Hi : ℝ) / pS32) * (|x6 - 8| * (mvtC2At79 : ℝ)) +
           ((ey3Hi : ℝ) / pS32) * (|x6 - 8| * (mvtC3At79 : ℝ)) =
-          |x6 - 8| * (((ey1Hi : ℝ) * mvtC1At79 + ey2Hi * mvtC2At79 + ey3Hi * mvtC3At79) / pS32) := by
+          |x6 - 8| * (((ey1Hi : ℝ) * mvtC1At79 + ey2Hi * mvtC2At79 + ey3Hi *
+            mvtC3At79) / pS32) := by
             ring
       linarith only [ht1, ht2, h1, h2, h3, hsum_eq]
     rw [abs_mul, abs_of_pos hL4_pos]
@@ -2204,7 +2224,8 @@ private theorem check_uy2_exact_slices (mode : Nat)
       ↓reduceIte, Bool.false_eq_true] at hchk
     set pin := addS5K (addS5K (mulLinZS0At5K m1A m1B zC1At9) (mulLinZS1At5K m2A m2B zC2At9))
       (mulLinZS2At5K m3A m3B zC3At9)
-    have hpin_deg := hasDegS6_emb_pin5 m1A m1B m2A m2B m3A m3B zC1At9 zC2At9 zC3At9 hasDegZ6_emb_9_C1
+    have hpin_deg :=
+      hasDegS6_emb_pin5 m1A m1B m2A m2B m3A m3B zC1At9 zC2At9 zC3At9 hasDegZ6_emb_9_C1
       hasDegZ6_emb_9_C2 hasDegZ6_emb_9_C3
     have htot_deg := hasDegS6_emb_tot l4.1 l4.2 pin q0s q1s zQ0At9 zQ1At9 (cLin.n == 0) hpin_deg
       hasDegZ6_emb_9_Q0 hasDegZ6_emb_9_Q1
@@ -2216,7 +2237,8 @@ private theorem check_uy2_exact_slices (mode : Nat)
             x2 x3 x4 x5).2.2.1,
         m1A, m1B, m2A, m2B, m3A, m3B, hm_eq]
       dsimp [Pmid]; rw [show x6 = 9 from hm9]
-    have hp_err : |evalS6 x1 x2 x3 x4 x5 0 (embS5 (mulLinS2At5K l4.1 l4.2 pin)) - L4 * Pmid| ≤ (((1 +
+    have hp_err : |evalS6 x1 x2 x3 x4 x5 0 (embS5 (mulLinS2At5K l4.1 l4.2 pin)) - L4 * Pmid| ≤
+      (((1 +
       X) * degErr6 X 6 : Nat) : ℝ) / pS48N := by
       rw [embS5_mulLinS2, ← hpin_ev]; exact evalS6_mulLinS3_err l4.1 l4.2 X 6 hx1X hx2X hx3X hx4X
         hx5X h0X _ hpin_deg
@@ -2254,9 +2276,11 @@ private theorem check_uy2_exact_slices (mode : Nat)
       linear_combination ((iqMid ey1.1 : ℝ) / pS32 + (iqMid ey1.2 : ℝ) / pS32 * x1) * hs.1 +
         ((iqMid ey2.1 : ℝ) / pS32 + (iqMid ey2.2 : ℝ) / pS32 * x2) * hs.2.1 +
         ((iqMid ey3.1 : ℝ) / pS32 + (iqMid ey3.2 : ℝ) / pS32 * x3) * hs.2.2.1
-    have hp_err : |evalS6 x1 x2 x3 x4 x5 0 (embS5 (mulLinS2At5K l4.1 l4.2 pin)) - (s625At4N : ℝ) * (L4
+    have hp_err : |evalS6 x1 x2 x3 x4 x5 0 (embS5 (mulLinS2At5K l4.1 l4.2 pin)) -
+      (s625At4N : ℝ) * (L4
       * Pmid)| ≤ (((1 + X) * degErr6 X 6 : Nat) : ℝ) / pS48N := by
-      rw [embS5_mulLinS2, show (s625At4N : ℝ) * (L4 * Pmid) = L4 * ((s625At4N : ℝ) * Pmid) by ring, ←
+      rw [embS5_mulLinS2, show (s625At4N : ℝ) * (L4 * Pmid) =
+        L4 * ((s625At4N : ℝ) * Pmid) by ring, ←
         hpin_ev]
       exact evalS6_mulLinS3_err l4.1 l4.2 X 6 hx1X hx2X hx3X hx4X hx5X h0X _ hpin_deg
     have hLPsc : |(s625At4N : ℝ) * (L4 * (Ptrue - Pmid))| ≤ ((Nat.mul s625At4N (Nat.mul eps32.toNat
@@ -2264,7 +2288,8 @@ private theorem check_uy2_exact_slices (mode : Nat)
       rw [abs_mul, abs_of_pos hsc_pos, nat_mul_eq, Nat.cast_mul, mul_div_assoc]
       exact mul_le_mul_of_nonneg_left hLPdiff (le_of_lt hsc_pos)
     rw [embS5_mulLinS2] at hp_err
-    have h_lps : (s625At4N : ℝ) * (L4 * (Ptrue - Pmid)) = (s625At4N : ℝ) * (L4 * Ptrue) - (s625At4N :
+    have h_lps : (s625At4N : ℝ) * (L4 * (Ptrue - Pmid)) =
+      (s625At4N : ℝ) * (L4 * Ptrue) - (s625At4N :
       ℝ) * (L4 * Pmid) := by ring
     refine hfin (s625At4N : ℝ) hsc_pos ?_
     simp only [nat_add_eq, Nat.add_zero, Nat.cast_add, add_div, hsum_err] at hgt
@@ -2276,12 +2301,14 @@ private theorem check_uy2_exact_slices (mode : Nat)
         evalS6_add, evalS6_scZS, evalZ6_embZ5, snMulIntK_eq', snVal_mulInt] at hgt ⊢
       have hqev : (s625_2 : ℝ) * snVal q0s * evalZ5 x1 x2 x3 x4 x5 zQ0At252 + snVal q1s * evalZ5 x1
         x2 x3 x4 x5 zQ1At252 =
-          (s625At4N : ℝ) * (snVal q0s * evalZ6 x1 x2 x3 x4 x5 x6 zQ0 + snVal q1s * evalZ6 x1 x2 x3 x4
+          (s625At4N : ℝ) * (snVal q0s * evalZ6 x1 x2 x3 x4 x5 x6 zQ0 + snVal q1s *
+            evalZ6 x1 x2 x3 x4
             x5 x6 zQ1) := by
         linear_combination snVal q0s * hs.2.2.2.1 + snVal q1s * hs.2.2.2.2
       have hdist : (s625At4N : ℝ) * (L4 * Ptrue + (snVal q0s * evalZ6 x1 x2 x3 x4 x5 x6 zQ0 + snVal
         q1s * evalZ6 x1 x2 x3 x4 x5 x6 zQ1)) =
-          (s625At4N : ℝ) * (L4 * Ptrue) + (s625At4N : ℝ) * (snVal q0s * evalZ6 x1 x2 x3 x4 x5 x6 zQ0 +
+          (s625At4N : ℝ) * (L4 * Ptrue) + (s625At4N : ℝ) * (snVal q0s *
+            evalZ6 x1 x2 x3 x4 x5 x6 zQ0 +
             snVal q1s * evalZ6 x1 x2 x3 x4 x5 x6 zQ1) := by ring
       linarith only [hgt, h_lps, hdist, hqev, (abs_le.mp hp_err).2, (abs_le.mp hLPsc).1]
 
