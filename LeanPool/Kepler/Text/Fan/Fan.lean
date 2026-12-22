@@ -23,78 +23,100 @@ variable {x y v u w : V3} {V : Set V3} {E : Set (Set V3)}
 
 /-! ## Fan Axioms (`fan_defs.hl:36-52`) -/
 
+/-- The edge sets each have exactly two distinct endpoints. -/
 def Graph (E : Set (Set V3)) : Prop :=
   ∀ e ∈ E, ∃ h : e.Finite, h.toFinset.card = 2
 
+/-- Finiteness and nonemptiness of the vertex set. -/
 def fan1 (_x : V3) (V : Set V3) (_E : Set (Set V3)) : Prop := V.Finite ∧ V ≠ ∅
+/-- The apex is not a vertex of the fan. -/
 def fan2 (x : V3) (V : Set V3) (_E : Set (Set V3)) : Prop := x ∉ V
 
+/-- The apex and either edge's endpoints form a noncollinear triple. -/
 def fan6 (x : V3) (_V : Set V3) (E : Set (Set V3)) : Prop :=
   ∀ e ∈ E, ¬ Collinear ℝ (insert x e)
 
+/-- Cones over faces intersect along the cone over their common face. -/
 def fan7 (x : V3) (V : Set V3) (E : Set (Set V3)) : Prop :=
   ∀ e1 ∈ E ∪ {s | ∃ v ∈ V, s = {v}}, ∀ e2 ∈ E ∪ {s | ∃ v ∈ V, s = {v}},
     affGe {x} e1 ∩ affGe {x} e2 = affGe {x} (e1 ∩ e2)
 
+/-- A finite embedded graph whose cones at the apex meet along common faces. -/
 def FAN (x : V3) (V : Set V3) (E : Set (Set V3)) : Prop :=
   (⋃₀ E) ⊆ V ∧ Graph E ∧ fan1 x V E ∧ fan2 x V E ∧ fan6 x V E ∧ fan7 x V E
 
 /-! ## Incident Edges and the `sigmaFan` Map (`fan_defs.hl:55-85`) -/
 
+/-- Vertices neighboring the chosen vertex along fan edges. -/
 def setOfEdge (v : V3) (V : Set V3) (E : Set (Set V3)) : Set V3 :=
   {w | {v, w} ∈ E ∧ w ∈ V}
 
 open Classical in
+/-- Next neighbor in the azimuth ordering about the apex–vertex axis. -/
 noncomputable def sigmaFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3) : V3 :=
   if setOfEdge v V E = {u} then u
   else Classical.epsilon (fun w => w ∈ setOfEdge v V E ∧ w ≠ u ∧
     ∀ w1 ∈ setOfEdge v V E, w1 ≠ u → azim x v u w ≤ azim x v u w1)
 
 open Classical in
+/-- Azimuth successor extended by the identity outside the fan neighbors. -/
 noncomputable def extensionSigmaFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3) : V3 :=
   if u ∉ setOfEdge v V E then u else sigmaFan x V E v u
 
+/-- Inverse of the azimuth successor on its neighbor set. -/
 noncomputable def inverseSigmaFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v : V3) : V3 → V3 :=
   Function.invFun (extensionSigmaFan x V E v)
 
 /-! ## Fan Darts and Edge/Node/Face Maps (`fan_defs.hl:88-150`) -/
 
+/-- The oriented versions of the graph edges. -/
 def dart1OfFan (_V : Set V3) (E : Set (Set V3)) : Set (V3 × V3) := {d | {d.1, d.2} ∈ E}
 
+/-- All oriented edges together with a self-dart for each isolated vertex. -/
 def dartOfFan (V : Set V3) (E : Set (Set V3)) : Set (V3 × V3) :=
   {d | d.1 = d.2 ∧ d.1 ∈ V ∧ setOfEdge d.1 V E = ∅} ∪ dart1OfFan V E
 
+/-- Reverse the endpoints of the oriented edge. -/
 def eFanPair (_V : Set V3) (_E : Set (Set V3)) (d : V3 × V3) : V3 × V3 := (d.2, d.1)
 
+/-- Advance the neighbor endpoint around the first vertex of the dart. -/
 noncomputable def nFanPair (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : V3 × V3 :=
   (d.1, sigmaFan x V E d.1 d.2)
 
+/-- Advance the dart using the fan's face operation. -/
 noncomputable def fFanPair (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : V3 × V3 :=
   (d.2, inverseSigmaFan x V E d.2 d.1)
 
 open Classical in
+/-- Extend a function by the identity on the complement of the specified set. -/
 noncomputable def res {α : Type*} (f : α → α) (s : Set α) : α → α :=
   fun a => if a ∈ s then f a else a
 
 open Classical in
+/-- Edge reversal on the oriented fan edges and the identity everywhere else. -/
 noncomputable def eFanPairExt (V : Set V3) (E : Set (Set V3)) : V3 × V3 → V3 × V3 :=
   fun d => if d ∈ dart1OfFan V E then eFanPair V E d else d
 
 open Classical in
+/-- Fan node operation on oriented edges and the identity everywhere else. -/
 noncomputable def nFanPairExt (x : V3) (V : Set V3) (E : Set (Set V3)) : V3 × V3 → V3 × V3 :=
   fun d => if d ∈ dart1OfFan V E then nFanPair x V E d else d
 
 open Classical in
+/-- Fan face operation on oriented edges and the identity everywhere else. -/
 noncomputable def fFanPairExt (x : V3) (V : Set V3) (E : Set (Set V3)) : V3 × V3 → V3 × V3 :=
   fun d => if d ∈ dart1OfFan V E then fFanPair x V E d else d
 
 /-! ## `xfan`/`yfan` Regions, Wedges, and Components (`fan_defs.hl:155-275`) -/
 
+/-- Union of all cones with the fan apex and one edge as generators. -/
 def xfan (x : V3) (_V : Set V3) (E : Set (Set V3)) : Set V3 := {v | ∃ e ∈ E, v ∈ affGe {x} e}
 
+/-- Complement in space of the edge cones of the fan. -/
 def yfan (x : V3) (V : Set V3) (E : Set (Set V3)) : Set V3 := Set.univ \ xfan x V E
 
 open Classical in
+/-- Open azimuth sector of the dart, with special cases for low valence. -/
 noncomputable def wDartFan (x : V3) (V : Set V3) (E : Set (Set V3))
     (p : V3 × V3 × V3 × V3) : Set V3 :=
   if (setOfEdge p.2.1 V E).ncard > 1 then
@@ -105,32 +127,41 @@ noncomputable def wDartFan (x : V3) (V : Set V3) (E : Set (Set V3))
     Set.univ \ (affineSpan ℝ ({x, p.2.1} : Set V3) : Set V3)
   else ∅
 
+/-- Azimuth angle from a neighbor to its successor about the fan axis. -/
 noncomputable def azimFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v w : V3) : ℝ :=
   if (setOfEdge v V E).ncard > 1 then azim x v w (sigmaFan x V E v w) else 2 * Real.pi
 
 open Classical in
+/-- Azimuth angle associated with a dart in a fan based at the origin. -/
 noncomputable def azimDart (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
   if d.1 = d.2 then 2 * Real.pi else azimFan 0 V E d.1 d.2
 
+/-- Open circular cone with apex `x`, axial direction `v - x` and cosine cutoff `h`. -/
 def rconeFan (x v : V3) (h : ℝ) : Set V3 :=
   {b | ((b - x : V3) : Fin 3 → ℝ) ⬝ᵥ ((v - x : V3) : Fin 3 → ℝ) > dist b x * dist v x * h}
 
+/-- Dart sector intersected with the circular cone about its fan axis. -/
 noncomputable def rwDartFan (x : V3) (V : Set V3) (E : Set (Set V3))
     (p : V3 × V3 × V3 × V3) (h : ℝ) : Set V3 := wDartFan x V E p ∩ rconeFan x p.2.1 h
 
+/-- Connected components of the complement of the fan cones. -/
 def topologicalComponentYfan (x : V3) (V : Set V3) (E : Set (Set V3)) : Set (Set V3) :=
   {connectedComponentIn (yfan x V E) b | b ∈ yfan x V E}
 
+/-- Condition that the neighboring fan edges surround the vertex. -/
 def surroundedNode (V : Set V3) (E : Set (Set V3)) (v : V3) : Prop :=
   ∀ d ∈ dartOfFan V E, d.1 = v → azimDart V E d < Real.pi
 
+/-- Every vertex of the fan is surrounded by its neighbors. -/
 def fullySurrounded (V : Set V3) (E : Set (Set V3)) : Prop :=
   ∀ d ∈ dartOfFan V E, azimDart V E d < Real.pi
 
+/-- All successive neighbor azimuth angles are strictly between zero and π. -/
 def fan80 (x : V3) (V : Set V3) (E : Set (Set V3)) : Prop :=
   ∀ v u : V3, {v, u} ∈ E →
     0 < azim x v u (sigmaFan x V E v u) ∧ azim x v u (sigmaFan x V E v u) < Real.pi
 
+/-- Predecessor map for the azimuth ordering at a fan vertex. -/
 noncomputable def inverse1SigmaFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v : V3) : V3 → V3 :=
   Classical.epsilon (fun g => (∀ w : V3, {v, w} ∈ E → {v, g w} ∈ E) ∧
     (∀ w : V3, {v, w} ∈ E → sigmaFan x V E v (g w) = w) ∧
@@ -555,6 +586,7 @@ theorem bijOn_res {α : Type*} {f : α → α} {s : Set α}
     fun a ha b hb h => by simpa [res, ha, hb] using hf.2.1 ha hb (by simpa [res, ha, hb] using h),
     fun y hy => let ⟨x, hx, hfx⟩ := hf.2.2 hy; ⟨x, hx, by simpa [res, hx] using hfx⟩⟩
 
+/-- Extend a bijection of a finite subset by the identity to make a permutation. -/
 noncomputable def extendPerm {α : Type*} [DecidableEq α] (s : Finset α) (f : α → α)
     (hf : Set.BijOn (res f ↑s) ↑s ↑s) : Equiv.Perm α :=
   Equiv.ofBijective (res f ↑s) (show Function.Bijective (res f ↑s) from ⟨fun a b h => by
@@ -585,6 +617,7 @@ theorem extendPerm_permutes {α : Type*} [DecidableEq α] {s : Finset α} {f : �
   fun _ hx => apply_extendPerm_of_not_mem (fun h => hx (Finset.mem_coe.mp h))
 
 open Classical in
+/-- The edge, vertex and face permutations on the oriented fan edges. -/
 noncomputable def hypermapOfFan (x : V3) (V : Set V3) (E : Set (Set V3))
     (hfan : FAN x V E) : Hypermap (V3 × V3) :=
   have hD := finite_dart1_fan hfan

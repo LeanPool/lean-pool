@@ -394,6 +394,7 @@ theorem v4_fermat_cascade_4 (cfg : RestFormulaCfg) (useRad2 : Bool)
 
 /-! ## 2. Shared Lemma 1: `SH_D1_M0_MSSSSS` -/
 
+/-- Residual formula settings for the first derivative on the upper spine branch. -/
 noncomputable def sh_D1_M0_cfg : RestFormulaCfg :=
   ⟨⟨(1 : Int), 0⟩, vec6 false true true true true true, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, false⟩
 

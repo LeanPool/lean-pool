@@ -177,12 +177,15 @@ noncomputable def validIneq (pat : List Nat) (brs : List Nat) : StarIneq → Boo
 
 /-! ## §2 Pure-Kernel Farkas Checker & Pattern/Branch Exhaustion -/
 
+/-- Add all terms of an integer row with the specified variable index. -/
 noncomputable def termCoeff (ts : List (Nat × Int)) (v : Nat) : Int :=
   ts.foldr (fun p acc => if p.1 == v then p.2 + acc else acc) 0
 
+/-- Coefficient at the specified variable in the certificate's weighted row sum. -/
 noncomputable def certCoeff (k : Nat) (cert : List (StarIneq × Nat)) (v : Nat) : Int :=
   cert.foldr (fun p acc => (p.2 : Int) * termCoeff (rowTerms k p.1) v + acc) 0
 
+/-- Right-hand side of the certificate's weighted row sum. -/
 noncomputable def certRhs (cert : List (StarIneq × Nat)) : Int :=
   cert.foldr (fun p acc => (p.2 : Int) * rowRhs p.1 + acc) 0
 
@@ -317,12 +320,15 @@ private theorem evalVar_r {k : Nat} (S : StarData k) (i : Fin k) :
   dsimp only
   omega
 
+/-- Evaluate an integer row on the real coordinates of a vertex star. -/
 noncomputable def evalTerms {k : Nat} (S : StarData k) (ts : List (Nat × Int)) : ℝ :=
   (ts.map (fun p => (p.2 : ℝ) * evalVar S p.1)).sum
 
+/-- Face lengths of the vertex star in cyclic index order. -/
 noncomputable def patList {k : Nat} (S : StarData k) : List Nat :=
   (List.finRange k).map S.flen
 
+/-- Pentagon branch choices in the same order as the face lengths. -/
 noncomputable def brsList {k : Nat} (brs : Fin k → Nat) : List Nat :=
   (List.finRange k).map brs
 

@@ -36,22 +36,27 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 
 namespace Kepler.Nli.Engines.LpCompact
 
+/-- Read the fixed-point center interval of an edge coordinate. -/
 def SBoxC.get (c : SBoxC) : Fin 6 → SI
   | ⟨0, _⟩ => c.c0 | ⟨1, _⟩ => c.c1 | ⟨2, _⟩ => c.c2
   | ⟨3, _⟩ => c.c3 | ⟨4, _⟩ => c.c4 | ⟨5, _⟩ => c.c5
 
+/-- Read the fixed-point radius of an edge coordinate. -/
 def SBoxW.get (w : SBoxW) : Fin 6 → Nat
   | ⟨0, _⟩ => w.w0 | ⟨1, _⟩ => w.w1 | ⟨2, _⟩ => w.w2
   | ⟨3, _⟩ => w.w3 | ⟨4, _⟩ => w.w4 | ⟨5, _⟩ => w.w5
 
+/-- Test whether an edge coordinate is active. -/
 def SBoxA.get (a : SBoxA) : Fin 6 → Bool
   | ⟨0, _⟩ => a.a0 | ⟨1, _⟩ => a.a1 | ⟨2, _⟩ => a.a2
   | ⟨3, _⟩ => a.a3 | ⟨4, _⟩ => a.a4 | ⟨5, _⟩ => a.a5
 
+/-- Read a component of the stored six-coordinate vector. -/
 def SVec6.get (g : SVec6) : Fin 6 → SI
   | ⟨0, _⟩ => g.p0 | ⟨1, _⟩ => g.p1 | ⟨2, _⟩ => g.p2
   | ⟨3, _⟩ => g.p3 | ⟨4, _⟩ => g.p4 | ⟨5, _⟩ => g.p5
 
+/-- Read a symmetric Hessian enclosure given its two coordinate indices. -/
 def SHess6.get (e : SHess6) (i j : Fin 6) : SI :=
   match i.val, j.val with
   | 0, 0 => e.r012.e00
@@ -67,11 +72,13 @@ def SHess6.get (e : SHess6) (i j : Fin 6) : SI :=
   | 5, 4 | 4, 5 => (e.r5.getD sRow5Zero).e54 | 5, 5 => (e.r5.getD sRow5Zero).e55
   | _, _ => .zero
 
+/-- Read a gradient enclosure from the interval jet. -/
 def SJet56.getG : SJet56 → Fin 6 → SI
   | .const _, _    => .zero
   | .lin _ g, i    => g.get i
   | .full _ g _, i => g.get i
 
+/-- Read a second-derivative enclosure from the interval jet. -/
 def SJet56.getE : SJet56 → Fin 6 → Fin 6 → SI
   | .const _, _, _    => .zero
   | .lin _ _, _, _    => .zero
@@ -91,6 +98,7 @@ open scoped Topology BigOperators
 
 /-! ## 1. Accessors & `SBoxOk` -/
 
+/-- The fixed-point box data encloses the given rational certificate domain. -/
 structure SBoxOk (box : SBox56) (b : CBox6) : Prop where
   valid : boxValidB b.lo b.hi = true
   c_mem : ∀ i : Fin 6, siMem (box.c.get i) (boxMidV2 b i)
@@ -145,6 +153,7 @@ theorem sBoxOk_inactive_delta_zero {box : SBox56} {b : CBox6} (hb : SBoxOk box b
 
 /-! ## 2. `SActiveEncl` Invariant & Box-Inflation Bounds -/
 
+/-- The interval jet encloses the real function and its derivatives on the active coordinates. -/
 structure SActiveEncl (box : SBox56) (b : CBox6) (f : (Fin 6 → ℝ) → ℝ) (X : SJet56) : Prop where
   diff2 : ∀ x, boxMemV2 b x → ContDiffAt ℝ 2 f x
   v_mem : siMem X.val (f (boxMidV2 b))
@@ -1722,6 +1731,8 @@ noncomputable def evalV2Fun (evalLit7 : NNode 6 → Option ((Fin 6 → ℝ) → 
       | none => none
   | _ => none
 
+/-- Interpret the interval evaluation nodes as real functions using the supplied literal
+interpreter. -/
 noncomputable def foldV2 (evalLit7 : NNode 6 → Option ((Fin 6 → ℝ) → ℝ)) :
     List (NNode 6) → List ((Fin 6 → ℝ) → ℝ) → Option (List ((Fin 6 → ℝ) → ℝ))
   | [], acc => some acc

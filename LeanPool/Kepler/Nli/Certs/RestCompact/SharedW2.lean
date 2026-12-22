@@ -40,6 +40,7 @@ open Kepler.Nli.RestCompact.Shards.SH_GAMMA23_KIT
 
 /-! ## 1. `g3Fun` Definition, Symmetry & Exact `gamma23` Decomposition -/
 
+/-- Real gamma-three target for the residual interval checker. -/
 noncomputable def g3Fun (y1 y2 y6 : ℝ) : ℝ :=
   gamma3X (h0cut y1) 0 0 0 (y1 * y1) (y2 * y2) (y6 * y6) -
     0.008 * dihXf (y1 * y1) (y2 * y2) 2 2 2 (y6 * y6)

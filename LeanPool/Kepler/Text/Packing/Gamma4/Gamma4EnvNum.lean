@@ -21,31 +21,37 @@ namespace Kepler.Text
 
 /-! ## The six `solY` slot derivative values -/
 
+/-- Partial derivative of the solid angle in edge coordinate y1. -/
 noncomputable def g4dDSolY1 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   g4dDDihY1 y1 y2 y3 y4 y5 y6
     + g4dDDihY3 y2 y3 y1 y5 y6 y4
     + g4dDDihY2 y3 y1 y2 y6 y4 y5
 
+/-- Partial derivative of the solid angle in edge coordinate y2. -/
 noncomputable def g4dDSolY2 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   g4dDDihY2 y1 y2 y3 y4 y5 y6
     + g4dDDihY1 y2 y3 y1 y5 y6 y4
     + g4dDDihY3 y3 y1 y2 y6 y4 y5
 
+/-- Partial derivative of the solid angle in edge coordinate y3. -/
 noncomputable def g4dDSolY3 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   g4dDDihY3 y1 y2 y3 y4 y5 y6
     + g4dDDihY2 y2 y3 y1 y5 y6 y4
     + g4dDDihY1 y3 y1 y2 y6 y4 y5
 
+/-- Partial derivative of the solid angle in edge coordinate y4. -/
 noncomputable def g4dDSolY4 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   g4dDDihY4 y1 y2 y3 y4 y5 y6
     + g4dDDihY6 y2 y3 y1 y5 y6 y4
     + g4dDDihY5 y3 y1 y2 y6 y4 y5
 
+/-- Partial derivative of the solid angle in edge coordinate y5. -/
 noncomputable def g4dDSolY5 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   g4dDDihY5 y1 y2 y3 y4 y5 y6
     + g4dDDihY4 y2 y3 y1 y5 y6 y4
     + g4dDDihY6 y3 y1 y2 y6 y4 y5
 
+/-- Partial derivative of the solid angle in edge coordinate y6. -/
 noncomputable def g4dDSolY6 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   g4dDDihY6 y1 y2 y3 y4 y5 y6
     + g4dDDihY5 y2 y3 y1 y5 y6 y4
@@ -192,6 +198,7 @@ theorem g4d_hasDerivAt_lmfun_div2 {L x : ℝ} (hf : HasDerivAt lmfun L (x / 2)) 
     hf hdiv
   convert h using 1; rfl
 
+/-- Partial derivative of the weighted four-face volume term in edge coordinate y1. -/
 noncomputable def g4dDVol4f1 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
   (2 * mm1 / Real.pi) *
     (g4dDSolY1 y1 y2 y3 y4 y5 y6
@@ -207,6 +214,7 @@ noncomputable def g4dDVol4f1 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
      + lmfun (y6 / 2) * g4dDDihY2 y6 y1 y5 y3 y4 y2
      + (L / 2) * dihY y1 y2 y3 y4 y5 y6)
 
+/-- Partial derivative of the weighted four-face volume term in edge coordinate y2. -/
 noncomputable def g4dDVol4f2 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
   (2 * mm1 / Real.pi) *
     (g4dDSolY2 y1 y2 y3 y4 y5 y6
@@ -222,6 +230,7 @@ noncomputable def g4dDVol4f2 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
      + lmfun (y6 / 2) * g4dDDihY6 y6 y1 y5 y3 y4 y2
      + (L / 2) * dihY y2 y3 y1 y5 y6 y4)
 
+/-- Partial derivative of the weighted four-face volume term in edge coordinate y3. -/
 noncomputable def g4dDVol4f3 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
   (2 * mm1 / Real.pi) *
     (g4dDSolY3 y1 y2 y3 y4 y5 y6
@@ -333,6 +342,7 @@ namespace Kepler.Text
 
 /-! ## The three remaining derivative values -/
 
+/-- Partial derivative of the weighted four-face volume term in edge coordinate y4. -/
 noncomputable def g4dDVol4f4 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
   (2 * mm1 / Real.pi) *
     (g4dDSolY4 y1 y2 y3 y4 y5 y6
@@ -348,6 +358,7 @@ noncomputable def g4dDVol4f4 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
      + lmfun (y6 / 2) * g4dDDihY5 y6 y1 y5 y3 y4 y2
      + (L / 2) * dihY y4 y3 y5 y1 y6 y2)
 
+/-- Partial derivative of the weighted four-face volume term in edge coordinate y5. -/
 noncomputable def g4dDVol4f5 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
   (2 * mm1 / Real.pi) *
     (g4dDSolY5 y1 y2 y3 y4 y5 y6
@@ -363,6 +374,7 @@ noncomputable def g4dDVol4f5 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
      + lmfun (y6 / 2) * g4dDDihY3 y6 y1 y5 y3 y4 y2
      + (L / 2) * dihY y5 y1 y6 y2 y4 y3)
 
+/-- Partial derivative of the weighted four-face volume term in edge coordinate y6. -/
 noncomputable def g4dDVol4f6 (y1 y2 y3 y4 y5 y6 : ℝ) (L : ℝ) : ℝ :=
   (2 * mm1 / Real.pi) *
     (g4dDSolY6 y1 y2 y3 y4 y5 y6
@@ -477,26 +489,32 @@ namespace Kepler.Text
 `∂volY/∂yᵢ = yᵢ·Δᵢ / (12·√Δ)` (definitionally the values of
 `volY_hasDerivAt_y1..y6`). -/
 
+/-- Partial derivative of the tetrahedron volume in edge coordinate y1. -/
 noncomputable def g4dDVolY1 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   y1 * g4dDX1 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
     / (12 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))
 
+/-- Partial derivative of the tetrahedron volume in edge coordinate y2. -/
 noncomputable def g4dDVolY2 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   y2 * g4dDX2 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
     / (12 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))
 
+/-- Partial derivative of the tetrahedron volume in edge coordinate y3. -/
 noncomputable def g4dDVolY3 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   y3 * g4dDX3 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
     / (12 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))
 
+/-- Partial derivative of the tetrahedron volume in edge coordinate y4. -/
 noncomputable def g4dDVolY4 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   y4 * deltaX4 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
     / (12 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))
 
+/-- Partial derivative of the tetrahedron volume in edge coordinate y5. -/
 noncomputable def g4dDVolY5 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   y5 * deltaX5 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
     / (12 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))
 
+/-- Partial derivative of the tetrahedron volume in edge coordinate y6. -/
 noncomputable def g4dDVolY6 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   y6 * g4dDX6 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
     / (12 * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))

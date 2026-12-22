@@ -329,12 +329,16 @@ theorem ph_5T1_mid_dih_le {y1 y2 y3 d1 d2 : ℝ} (h1 : 2 ≤ y1 ∧ y1 ≤ 63 / 
 
 /-! ## 3. `5T1` Ear 1 & Ear 2 Piecewise-Linear Lower Bounds -/
 
+/-- First affine term in the minimum bounding the pentagon ear score in case A. -/
 noncomputable def ph5A1 (y1 y2 d : ℝ) : ℝ := 80 / 1000 + (14 / 100) * (y1 + y2 - 4) - (30 / 100) *
   (d - 301 / 100)
+/-- Second affine term in the minimum bounding the pentagon ear score in case A. -/
 noncomputable def ph5A2 (y1 y2 d : ℝ) : ℝ := 90 / 1000 + (46 / 100) * (y1 + y2 - 4) - (94 / 100) *
   (d - 301 / 100)
+/-- First affine term in the minimum bounding the pentagon ear score in case B. -/
 noncomputable def ph5B1 (y1 y2 d : ℝ) : ℝ := 15 / 1000 + (14 / 100) * (y1 + y2 - 4) - (10 / 100) *
   (d - 301 / 100)
+/-- Second affine term in the minimum bounding the pentagon ear score in case B. -/
 noncomputable def ph5B2 (y1 y2 d : ℝ) : ℝ := 65 / 1000 + (64 / 100) * (y1 + y2 - 4) - (110 / 100) *
   (d - 301 / 100)
 

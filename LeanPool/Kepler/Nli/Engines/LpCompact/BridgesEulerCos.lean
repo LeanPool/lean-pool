@@ -385,6 +385,7 @@ theorem fold_mkEulerTaumNodes {root : CBox6} (hcond : LpDeltaCond root)
 
 /-! ### DAG 4: `mkCosElimNodes` (0-`atan`, 0-`inv`, 0-`Delta` `-sin(L - pi/2)`) -/
 
+/-- Target after bounding a dihedral cosine using the linear angle estimate. -/
 noncomputable def cosElimTarget (dihSlot : Fin 3) (negSign : Bool) (Lc0 : ℝ) (Ly : Fin 6 → ℝ)
     (rem : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   let L := Lc0 + ∑ i : Fin 6, x i * Ly i

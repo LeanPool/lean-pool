@@ -35,31 +35,39 @@ open Kepler.Nli.Engines.LpCompact (SI siAddK siAtanValue56K)
 
 /-! ## 1. Self-Verifying Pure-`Nat` `sqrt` and `atan` Upper Bound for `AA6` -/
 
+/-- Numerical parameter for exact certificate evaluation for upstream entry `aaPSSqNat`. -/
 def aaPSSqNat : Nat := 5192296858534827628530496329220096
+/-- Signed fixed-scale interval enclosure of pi divided by two. -/
 def aaPi2SI : SI := .pos 113187804032455044 113187804032455045
 
+/-- One integer Newton update toward the square root of a natural number. -/
 def wdNatSqrtStep (n x : Nat) : Nat :=
   Nat.shiftRight (Nat.add x (Nat.div n x)) 1
 
+/-- Run the bounded integer square-root iteration. -/
 def wdNatSqrtLoop (n : Nat) : Nat → Nat → Nat
   | 0, x => x
   | fuel + 1, x =>
       let y := wdNatSqrtStep n x
       Bool.casesOn (Nat.ble x y) (wdNatSqrtLoop n fuel y) x
 
+/-- Initial power-of-two estimate for the integer square-root iteration. -/
 def wdNatSqrtGuess (n : Nat) : Nat → Nat → Nat
   | 0, g => g
   | fuel + 1, g =>
       Bool.casesOn (Nat.ble (Nat.mul g g) n) g (wdNatSqrtGuess n fuel (Nat.shiftLeft g 4))
 
+/-- Compute the integer floor of the square root. -/
 def wdNatIsqrt (n : Nat) : Nat :=
   Bool.casesOn (Nat.beq n 0) (wdNatSqrtLoop n 40 (wdNatSqrtGuess n 32 1)) 0
 
+/-- Multiply by a positive natural coefficient and truncate at scale 2⁵⁶. -/
 @[inline] def aaMulPosNatTrunc56 (k : Nat) (x : AASN) : AASN :=
   AASN.casesOn x
     (fun a => .pos (Nat.shiftRight (Nat.mul k a) 56))
     (fun a => .neg (Nat.shiftRight (Nat.mul k a) 56))
 
+/-- Round a nonnegative quotient upward at the squared affine scale. -/
 @[inline] def aaCeilDivPSSq (a : Nat) : Nat :=
   Nat.div (Nat.sub (Nat.add a aaPSSqNat) (Nat.succ Nat.zero)) aaPSSqNat
 
@@ -78,6 +86,7 @@ def aaSqrtConst (X : AA6) : Option AA6 :=
     some (.const (.pos mid) (Nat.sub sHi mid))
   else none
 
+/-- Compute a fixed-scale square-root enclosure of positive endpoints. -/
 def aaSqrtPosFin (c a0 a1 a2 a3 a4 a5 : AASN) (e k gLo gHi : Nat) : Option AA6 :=
   if Nat.ble gLo gHi then
     let mid := Nat.shiftRight (Nat.add gLo gHi) 1
@@ -93,6 +102,7 @@ def aaSqrtPosFin (c a0 a1 a2 a3 a4 a5 : AASN) (e k gLo gHi : Nat) : Option AA6 :
     some (.aff c1 b0 b1 b2 b3 b4 b5 ea)
   else none
 
+/-- Compute the affine square-root enclosure with positivity checks. -/
 def aaSqrtPosK (c a0 a1 a2 a3 a4 a5 : AASN) (e sLo sHi k : Nat) : Option AA6 :=
   let cLo := aaCeilDivPSSq (Nat.mul k (Nat.mul sLo sLo))
   let cHi := aaCeilDivPSSq (Nat.mul k (Nat.mul sHi sHi))
@@ -104,6 +114,7 @@ def aaSqrtPosK (c a0 a1 a2 a3 a4 a5 : AASN) (e sLo sHi k : Nat) : Option AA6 :=
       (aaCeilDiv aaPSSqNat (Nat.shiftLeft k 2))
   else none
 
+/-- Compute the square-root enclosure for a signed input interval. -/
 def aaSqrtPosS (c a0 a1 a2 a3 a4 a5 : AASN) (e l r sLo sHi : Nat) : Option AA6 :=
   if Nat.ble (Nat.mul sLo sLo) (Nat.shiftLeft l 56) &&
       Nat.ble (Nat.shiftLeft (Nat.add l (Nat.add r r)) 56) (Nat.mul sHi sHi) &&
@@ -145,23 +156,40 @@ def aaDihHiConst (T : AA6) : AA6 :=
 
 /-! ## 2. Pre-Packed `WingDerivAA1Cfg` & Flat Evaluators -/
 
+/-- Edge weighting flags and packed coefficients for the wing derivative evaluator. -/
 structure WingDerivAA1Cfg where
+  /-- Whether edge coordinate 0 uses affine dihedral weighting. -/
   lm0 : Bool
+  /-- Whether edge coordinate 1 uses affine dihedral weighting. -/
   lm1 : Bool
+  /-- Whether edge coordinate 2 uses affine dihedral weighting. -/
   lm2 : Bool
+  /-- Whether edge coordinate 3 uses affine dihedral weighting. -/
   lm3 : Bool
+  /-- Whether edge coordinate 4 uses affine dihedral weighting. -/
   lm4 : Bool
+  /-- Whether edge coordinate 5 uses affine dihedral weighting. -/
   lm5 : Bool
+  /-- Whether the piecewise affine bump term is active. -/
   hasBump : Bool
+  /-- Intercept of the negated and scaled affine dihedral weight. -/
   ng0 : AA6
+  /-- Slope of the negated and scaled affine dihedral weight. -/
   dc1 : AA6
+  /-- Packed azimuth coefficient from the negated gamma-four scale. -/
   cm : AA6
+  /-- Coefficient of the first dihedral term in the checker target. -/
   cB : AA6
+  /-- Packed coefficient of the sum of the four wing edge lengths. -/
   cBb : AA6
+  /-- Packed coefficient of the tetrahedron volume term. -/
   cVol : AA6
+  /-- Slope of the affine bump on its active length interval. -/
   bSlope : AA6
+  /-- Intercept of the affine bump on its active length interval. -/
   bInter : AA6
 
+/-- Precompute affine arithmetic constants for the wing derivative certificate. -/
 def packWingDerivAA1Cfg (cfg : OxDebtCfg) : WingDerivAA1Cfg :=
   let negG := Bool.casesOn cfg.gHalf aaNegOne aaNegHalf
   let ng0 := aaMul aaGchi0 negG
@@ -285,6 +313,7 @@ noncomputable def evalD2DerivAA1Flat (p : WingDerivAA1Cfg)
 
 /-! ## 3. Explicit `WingSplitTree` Checkers -/
 
+/-- Replay the full fourth-axis derivative certificate on one box branch. -/
 noncomputable def checkD4FullTreeAux (p : WingDerivAA1Cfg) :
     WingSplitTree → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → Bool
   | .leaf, l0, l1, l2, l3, l4, l5, h0, h1, h2, h3, h4, h5 =>
@@ -304,11 +333,13 @@ noncomputable def checkD4FullTreeAux (p : WingDerivAA1Cfg) :
       | _ => checkD4FullTreeAux p tl l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 mid &&
              checkD4FullTreeAux p tr l0 l1 l2 l3 l4 mid h0 h1 h2 h3 h4 h5
 
+/-- Verify the full fourth-axis derivative certificate at its root box. -/
 noncomputable def checkD4FullTree (cfg : OxDebtCfg) (t : WingSplitTree) (root : CBox6) : Bool :=
   checkD4FullTreeAux (packWingDerivAA1Cfg cfg) t
     (root.lo 0) (root.lo 1) (root.lo 2) (root.lo 3) (root.lo 4) (root.lo 5)
     (root.hi 0) (root.hi 1) (root.hi 2) (root.hi 3) (root.hi 4) (root.hi 5)
 
+/-- Replay the second-axis derivative certificate on one box branch. -/
 noncomputable def checkD2DerivTreeAux (p : WingDerivAA1Cfg) :
     WingSplitTree → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → Bool
   | .leaf, l0, l1, l2, l3, l4, l5, h0, h1, h2, h3, h4, h5 =>
@@ -328,6 +359,7 @@ noncomputable def checkD2DerivTreeAux (p : WingDerivAA1Cfg) :
       | _ => checkD2DerivTreeAux p tl l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 mid &&
              checkD2DerivTreeAux p tr l0 l1 l2 l3 l4 mid h0 h1 h2 h3 h4 h5
 
+/-- Verify the second-axis derivative certificate at its root box. -/
 noncomputable def checkD2DerivTree (cfg : OxDebtCfg) (t : WingSplitTree) (root : CBox6) : Bool :=
   checkD2DerivTreeAux (packWingDerivAA1Cfg cfg) t
     (root.lo 0) (root.lo 1) (root.lo 2) (root.lo 3) (root.lo 4) (root.lo 5)

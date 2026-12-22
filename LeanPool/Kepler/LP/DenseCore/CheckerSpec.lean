@@ -29,15 +29,19 @@ namespace Kepler.Text.LP.DenseCore.Core
 
 /-! ## §1 Pure-Init Bit Helpers & Precision Selector -/
 
+/-- Test whether the indexed bit is set in the mask. -/
 @[inline] noncomputable def bitTest (mask i : Nat) : Bool :=
   !Nat.beq (Nat.land mask (Nat.shiftLeft 1 i)) 0
 
+/-- Set the indexed bit of a natural-number mask. -/
 @[inline] noncomputable def setBit (mask i : Nat) : Nat :=
   Nat.lor mask (Nat.shiftLeft 1 i)
 
+/-- Clear one bit in a 32-slot mask. -/
 @[inline] noncomputable def clearBit32 (mask v : Nat) : Nat :=
   Nat.land mask (Nat.xor 4294967295 (Nat.shiftLeft 1 v))
 
+/-- Select a coefficient word for the requested precision. -/
 @[inline] noncomputable def selP (p v3 v4 v5 v6 v7 : Nat) : Nat :=
   if Nat.beq p 3 then v3
   else if Nat.beq p 4 then v4
@@ -45,63 +49,84 @@ namespace Kepler.Text.LP.DenseCore.Core
   else if Nat.beq p 6 then v6
   else v7
 
+/-- Encode a pair of vertex labels as a lookup index. -/
 @[inline] def pairKey (u v : Nat) : Nat :=
   Nat.add u (Nat.mul 32 v)
 
+/-- Order the endpoints to represent an undirected edge. -/
 @[inline] noncomputable def canonPair (d : Nat × Nat) : Nat × Nat :=
   if Nat.ble d.1 d.2 then d else (d.2, d.1)
 
+/-- Reverse the orientation of the dart. -/
 @[inline] noncomputable def oppDart (d : Nat × Nat) : Nat × Nat := (d.2, d.1)
 
+/-- Test equality of ordered endpoint pairs. -/
 @[inline] noncomputable def pairEq (a b : Nat × Nat) : Bool :=
   Nat.beq a.1 b.1 && Nat.beq a.2 b.2
 
+/-- Test equality of endpoint pairs as undirected edges. -/
 @[inline] noncomputable def uPairEq (a b : Nat × Nat) : Bool :=
   (Nat.beq a.1 b.1 && Nat.beq a.2 b.2) || (Nat.beq a.1 b.2 && Nat.beq a.2 b.1)
 
 /-! ## §2 128-Bit Limb-Aligned `BigNat` Accumulator (`PNTree8`, 512 × 128-bit slots) -/
 
+/-- Mask selecting the low 128 bits of one packed coefficient slot. -/
 def PN_MASK : Nat := 340282366920938463463374607431768211455
+/-- Exclusive upper bound for values stored in a 128-bit coefficient slot. -/
 def PN_LIMIT : Nat := 340282366920938463463374607431768211456
 
+/-- Packed positive and negative coefficient rows with separate total magnitudes. -/
 structure PNTree8 where
+  /-- Packed positive coefficient magnitudes. -/
   accP : Nat
+  /-- Packed negative coefficient magnitudes. -/
   accN : Nat
+  /-- Sum of positive magnitudes before subtraction. -/
   totP : Nat
+  /-- Sum of negative magnitudes before subtraction. -/
   totN : Nat
 
+/-- Coefficient accumulator with all slots and totals zero. -/
 noncomputable def PNTree8.e : PNTree8 := ⟨0, 0, 0, 0⟩
 
+/-- Add a positive coefficient to the indexed slot and update the positive total. -/
 @[inline] noncomputable def PNTree8.addP (k d : Nat) (t : PNTree8) : PNTree8 :=
   ⟨Nat.add t.accP (Nat.shiftLeft d (Nat.shiftLeft k 7)), t.accN, Nat.add t.totP d, t.totN⟩
 
+/-- Add a negative coefficient's magnitude and update the negative total. -/
 @[inline] noncomputable def PNTree8.addN (k d : Nat) (t : PNTree8) : PNTree8 :=
   ⟨t.accP, Nat.add t.accN (Nat.shiftLeft d (Nat.shiftLeft k 7)), t.totP, Nat.add t.totN d⟩
 
+/-- Read the positive and negative magnitudes at one coefficient index. -/
 @[inline] noncomputable def PNTree8.get3 (k : Nat) (t : PNTree8) : Nat × Nat :=
   let sh := Nat.shiftLeft k 7
   (Nat.land (Nat.shiftRight t.accP sh) PN_MASK, Nat.land (Nat.shiftRight t.accN sh) PN_MASK)
 
+/-- Add the same magnitude at each slot in the supplied list. -/
 noncomputable def addAccList : List Nat → Nat → Nat → Nat → Nat × Nat
   | [], _, acc, tot => (acc, tot)
   | k :: ks, d, acc, tot =>
       addAccList ks d (Nat.add acc (Nat.shiftLeft d (Nat.shiftLeft k 7))) (Nat.add tot d)
 
+/-- Add a positive coefficient to every listed slot. -/
 @[inline] noncomputable def addPList (ks : List Nat) (d : Nat) (t : PNTree8) : PNTree8 :=
   let pr := addAccList ks d t.accP t.totP
   ⟨pr.1, t.accN, pr.2, t.totN⟩
 
+/-- Add the same negative coefficient magnitude to every listed slot. -/
 @[inline] noncomputable def addNList (ks : List Nat) (d : Nat) (t : PNTree8) : PNTree8 :=
   let pr := addAccList ks d t.accN t.totN
   ⟨t.accP, pr.1, t.totP, pr.2⟩
 
 /-! ## §3 Non-Recursive Bottom-Up Base-8 Lookup Tree (`L8`) -/
 
+/-- Eight-way tree for indexing the certificate's fixed-depth lookup tables. -/
 inductive L8 (α : Type) where
   | e : L8 α
   | l (v : α) : L8 α
   | n (c0 c1 c2 c3 c4 c5 c6 c7 : L8 α) : L8 α
 
+/-- Pack the first eight entries and return the remaining list. -/
 noncomputable def L8.take8 {α : Type} : List α → L8 α × List α
   | [] => (.e, [])
   | [a0] => (.n (.l a0) .e .e .e .e .e .e .e, [])
@@ -114,6 +139,7 @@ noncomputable def L8.take8 {α : Type} : List α → L8 α × List α
   | a0 :: a1 :: a2 :: a3 :: a4 :: a5 :: a6 :: a7 :: rest =>
       (.n (.l a0) (.l a1) (.l a2) (.l a3) (.l a4) (.l a5) (.l a6) (.l a7), rest)
 
+/-- Pack the first 64 entries into eight-entry blocks and return the remainder. -/
 noncomputable def L8.take64 {α : Type} (xs : List α) : L8 α × List α :=
   match xs with
   | [] => (.e, [])
@@ -149,6 +175,7 @@ noncomputable def L8.take64 {α : Type} (xs : List α) : L8 α × List α :=
                   let (c7, r7) := take8 r6
                   (.n c0 c1 c2 c3 c4 c5 c6 c7, r7)
 
+/-- Construct a lookup tree from an ordered list at the requested depth. -/
 noncomputable def L8.ofList {α : Type} (d : Nat) (l : List α) : L8 α :=
   match d with
   | 2 => (take64 l).1
@@ -188,6 +215,7 @@ noncomputable def L8.ofList {α : Type} (d : Nat) (l : List α) : L8 α :=
                       .n c0 c1 c2 c3 c4 c5 c6 c7
   | _ => .e
 
+/-- Read one entry of an eight-way node or return the supplied default. -/
 @[inline] noncomputable def L8.get1D {α : Type} (i : Nat) (defv : α) : L8 α → α
   | .n c0 c1 c2 c3 c4 c5 c6 c7 =>
       match (match i with
@@ -197,6 +225,7 @@ noncomputable def L8.ofList {α : Type} (d : Nat) (l : List α) : L8 α :=
       | _ => defv
   | _ => defv
 
+/-- Use two successive eight-way indices to retrieve an entry. -/
 @[inline] noncomputable def L8.get2D {α : Type} (i1 i2 : Nat) (defv : α) : L8 α → α
   | .n c0 c1 c2 c3 c4 c5 c6 c7 =>
       (match i1 with
@@ -204,6 +233,7 @@ noncomputable def L8.ofList {α : Type} (d : Nat) (l : List α) : L8 α :=
         | 4 => c4 | 5 => c5 | 6 => c6 | _ => c7).get1D i2 defv
   | _ => defv
 
+/-- Decode an index at the supplied depth and read the corresponding entry. -/
 @[inline] noncomputable def L8.getD {α : Type} (d k : Nat) (defv : α) (t : L8 α) : α :=
   match d with
   | 2 => t.get2D (Nat.shiftRight k 3) (Nat.land k 7) defv
@@ -220,28 +250,36 @@ noncomputable def L8.ofList {α : Type} (d : Nat) (l : List α) : L8 α :=
 
 /-! ## §4 Pure-Init Face-Split State (`DenseFaceState`, mirrors `M25.PathState` field-for-field) -/
 
+/-- Rotate the face cycle forward by one vertex. -/
 noncomputable def rot1 : List Nat → List Nat
   | [] => []
   | x :: t => t ++ [x]
 
+/-- Pair each vertex in the cycle with its successor. -/
 noncomputable def listPairs (f : List Nat) : List (Nat × Nat) := f.zip (rot1 f)
 
+/-- Remove duplicate vertex labels while retaining their last occurrences. -/
 noncomputable def elementsGo : List Nat → List Nat
   | [] => []
   | x :: t => if t.contains x then elementsGo t else x :: elementsGo t
 
+/-- List the distinct vertices appearing on the face boundaries. -/
 noncomputable def elementsOfFaces (faces : List (List Nat)) : List Nat :=
   elementsGo faces.flatten
 
+/-- Test whether the oriented pair occurs in the dart list. -/
 noncomputable def inDarts (ds : List (Nat × Nat)) (d : Nat × Nat) : Bool :=
   ds.any (fun p => pairEq p d)
 
+/-- Test whether the pair occurs in the pair list. -/
 noncomputable def inPairs (ps : List (Nat × Nat)) (d : Nat × Nat) : Bool :=
   ps.any (fun p => uPairEq p d)
 
+/-- List the oriented edges along the face cycles. -/
 noncomputable def listOfDartsCore (L : List (List Nat)) : List (Nat × Nat) :=
   (L.map listPairs).flatten
 
+/-- Rotate the boundary by the supplied index modulo its length. -/
 noncomputable def u2rotLCore (l : List Nat) (k : Nat) : List Nat :=
   match l with
   | [] => []
@@ -249,26 +287,32 @@ noncomputable def u2rotLCore (l : List Nat) (k : Nat) : List Nat :=
       let m := Nat.mod k l.length
       l.drop m ++ l.take m
 
+/-- Read the first index of the dart, offset by the starting index. -/
 noncomputable def idxOfDartAux (d : Nat × Nat) : Nat → List (Nat × Nat) → Nat
   | i, [] => i
   | i, x :: xs => if pairEq x d then i else idxOfDartAux d (Nat.add i 1) xs
 
+/-- Return the boundary darts of the face containing the given dart. -/
 noncomputable def findFaceDartsCore (L : List (List Nat)) (d : Nat × Nat) : List (Nat × Nat) :=
   listPairs ((L.find? fun l => inDarts (listPairs l) d).getD [])
 
+/-- Read the predecessor of an entry in its cyclic list. -/
 noncomputable def prevElCore (s : List (Nat × Nat)) (x : Nat × Nat) : Nat × Nat :=
   if !inDarts s x then x
   else
     let i := idxOfDartAux x 0 s
     if Nat.beq i 0 then s.getLastD x else s.getD (Nat.sub i 1) x
 
+/-- Read the successor of an entry in its cyclic list. -/
 noncomputable def nextElCore (s : List (Nat × Nat)) (x : Nat × Nat) : Nat × Nat :=
   let i := idxOfDartAux x 0 s
   if Nat.beq i (Nat.sub s.length 1) then s.headD x else s.getD (Nat.add i 1) x
 
+/-- Read the successor of the given dart in its incident face. -/
 noncomputable def fListCore (L : List (List Nat)) (d : Nat × Nat) : Nat × Nat :=
   nextElCore (findFaceDartsCore L d) d
 
+/-- Cut the incident face along the diagonal determined by the dart. -/
 noncomputable def u2splitFacesAtCore : List (List Nat) → Nat × Nat → List (List Nat)
   | [], _ => []
   | f :: rest, d =>
@@ -280,6 +324,7 @@ noncomputable def u2splitFacesAtCore : List (List Nat) → Nat × Nat → List (
         else rf.take 3 :: (rf.headD 0 :: rf.drop 2) :: rest
       else f :: u2splitFacesAtCore rest d
 
+/-- Mark the face or faces produced by the cut as new. -/
 noncomputable def splitOldFlagsCore : List (List Nat) → List Bool → Nat × Nat → List Bool
   | [], _, _ => []
   | f :: rest, b :: bs, d =>
@@ -290,38 +335,54 @@ noncomputable def splitOldFlagsCore : List (List Nat) → List Bool → Nat × N
       else b :: splitOldFlagsCore rest bs d
   | _, [], _ => []
 
+/-- Faces and diagonal constraints after graph splitting. -/
 structure DenseFaceState where
+  /-- Boundary cycles in their current split order. -/
   faces     : List (List Nat)
+  /-- Flags recording the old faces in face-list order. -/
   oldFlags  : List Bool
+  /-- Pairs of vertices carrying a flat edge constraint. -/
   flatEdges : List (Nat × Nat)
+  /-- Pairs of vertices carrying a superflat edge constraint. -/
   supEdges  : List (Nat × Nat)
+  /-- Pairs with a distance lower bound of three. -/
   ge3Pairs  : List (Nat × Nat)
+  /-- Pairs with a distance lower bound of the square root of eight. -/
   geS8Pairs : List (Nat × Nat)
+  /-- Quadrilaterals recorded in the type-two and type-three split branches. -/
   quad23s   : List (Nat × Nat × Nat × Nat)
 
+/-- Initial face state with every face original and no added edge constraints. -/
 noncomputable def DenseFaceState.root (faces : List (List Nat)) : DenseFaceState :=
   ⟨faces, faces.map (fun _ => true), [], [], [], [], []⟩
 
+/-- Encode a pair as ordinary, flat or superflat using the current split constraints. -/
 noncomputable def edgeClass (fs : DenseFaceState) (d : Nat × Nat) : Nat :=
   if inPairs fs.supEdges d then 2
   else if inPairs fs.flatEdges d then 1
   else 0
 
+/-- Check whether the dart belongs to a face unchanged by splitting. -/
 noncomputable def isOldFaceAtDart (fs : DenseFaceState) (d : Nat × Nat) : Bool :=
-  let rec go : List (List Nat) → List Bool → Bool
+  let rec
+    /-- Walk the face and old-flag lists together until the specified dart is found. -/
+    go : List (List Nat) → List Bool → Bool
     | [], _ => false
     | f :: fs', b :: bs => if inDarts (listPairs f) d then b else go fs' bs
     | _, [] => false
   go fs.faces fs.oldFlags
 
+/-- Test whether the given pair is the diagonal of a type-two or type-three quadrilateral split. -/
 noncomputable def isQuad23Diag (fs : DenseFaceState) (d : Nat × Nat) : Bool :=
   fs.quad23s.any (fun q => uPairEq (q.1, q.2.2.1) d)
 
+/-- Test whether the two darts form the distinguished corner of a quadrilateral split. -/
 noncomputable def isQuad23Apex (fs : DenseFaceState) (d nextD : Nat × Nat) : Bool :=
   fs.quad23s.any (fun q =>
     (pairEq d (q.2.1, q.2.2.1) && pairEq nextD (q.2.2.1, q.1)) ||
     (pairEq d (q.2.2.2, q.1) && pairEq nextD (q.1, q.2.2.1)))
 
+/-- Recognize an ordinary-edge quadrilateral with both diagonals at least three. -/
 noncomputable def isQuad4Face (fs : DenseFaceState) (f : List Nat) : Bool :=
   match f with
   | [a, b, c, e] =>
@@ -333,6 +394,7 @@ noncomputable def isQuad4Face (fs : DenseFaceState) (f : List Nat) : Bool :=
       inPairs fs.ge3Pairs (b, e)
   | _ => false
 
+/-- Recognize the quadrilateral left by the specified one-diagonal pentagon branch. -/
 noncomputable def isPent1Face (fs : DenseFaceState) (d prevD nextD : Nat × Nat) (f : List Nat) : Bool :=
   match f with
   | [a, b, c, e] =>
@@ -344,6 +406,7 @@ noncomputable def isPent1Face (fs : DenseFaceState) (d prevD nextD : Nat × Nat)
       Nat.beq (edgeClass fs (nextD.2, prevD.1)) 0
   | _ => false
 
+/-- Recognize a pentagon with ordinary edges and diagonals at least the square root of eight. -/
 noncomputable def isPent0Face (fs : DenseFaceState) (f : List Nat) : Bool :=
   match f with
   | [a, b, c, e, g] =>
@@ -359,6 +422,7 @@ noncomputable def isPent0Face (fs : DenseFaceState) (f : List Nat) : Bool :=
       inPairs fs.geS8Pairs (g, b)
   | _ => false
 
+/-- Apply the quadrilateral branch's face update and distance constraints. -/
 noncomputable def DenseFaceState.stepQuad (fs : DenseFaceState) (v0 v1 v2 v3 kid : Nat) : DenseFaceState :=
   match kid with
   | 0 => { fs with
@@ -385,6 +449,7 @@ noncomputable def DenseFaceState.stepQuad (fs : DenseFaceState) (v0 v1 v2 v3 kid
       ge3Pairs := (v0, v2) :: (v1, v3) :: fs.ge3Pairs
       geS8Pairs := (v0, v2) :: (v1, v3) :: fs.geS8Pairs }
 
+/-- Apply the pentagon branch's face update and distance constraints. -/
 noncomputable def DenseFaceState.stepPent (fs : DenseFaceState) (v0 v1 v2 v3 v4 kid : Nat) : DenseFaceState :=
   match kid with
   | 0 => { fs with
@@ -450,6 +515,7 @@ noncomputable def DenseFaceState.stepPent (fs : DenseFaceState) (v0 v1 v2 v3 v4 
         oldFlags := splitOldFlagsCore f1 o1 (v2, v3)
         flatEdges := (v4, v1) :: (v1, v3) :: fs.flatEdges }
 
+/-- Check dart order and unchanged face status for a quadrilateral split. -/
 noncomputable def checkQuadNode (fs : DenseFaceState) (v0 v1 v2 v3 : Nat) : Bool :=
   let L := fs.faces
   let ds := listOfDartsCore L
@@ -468,6 +534,7 @@ noncomputable def checkQuadNode (fs : DenseFaceState) (v0 v1 v2 v3 : Nat) : Bool
   isOldFaceAtDart fs (v2, v3) &&
   isOldFaceAtDart fs (v3, v0)
 
+/-- Check that the first cut exposes the four-cycle for the second pentagon cut. -/
 noncomputable def checkPentCut2 (L : List (List Nat)) (d1 d2 p1 p2 p3 : Nat × Nat) : Bool :=
   let L1 := u2splitFacesAtCore L d1
   let f2 := findFaceDartsCore L1 d2
@@ -479,6 +546,7 @@ noncomputable def checkPentCut2 (L : List (List Nat)) (d1 d2 p1 p2 p3 : Nat × N
   pairEq (prevElCore fp1 p1) p2 &&
   pairEq (prevElCore fp2 p2) p3
 
+/-- Check dart order and the recorded secondary cuts for a pentagon split. -/
 noncomputable def checkPentNode (fs : DenseFaceState) (v0 v1 v2 v3 v4 : Nat) : Bool :=
   let L := fs.faces
   let ds := listOfDartsCore L
@@ -507,56 +575,77 @@ noncomputable def checkPentNode (fs : DenseFaceState) (v0 v1 v2 v3 v4 : Nat) : B
 
 /-! ## §5 8-Bitmask Dynamic State (`DenseDynState`, O(1) Guards & Updates) -/
 
+/-- Bit masks recording the bounds introduced along the current proof branch. -/
 structure DenseDynState where
+  /-- Bit mask of entries with vertex radius at least 2.18. -/
   ynGe218  : Nat
+  /-- Bit mask of entries with vertex radius at most 2.18. -/
   ynLe218  : Nat
+  /-- Bit mask of entries with vertex radius at least 2.36. -/
   ynGe236  : Nat
+  /-- Bit mask of entries with vertex radius at most 2.36. -/
   ynLe236  : Nat
+  /-- Bit mask of entries with edge length at least 2.25. -/
   yeGe225  : Nat
+  /-- Bit mask of entries with edge length at most 2.25. -/
   yeLe225  : Nat
+  /-- Bit mask of triangles classified as large. -/
   triBig   : Nat
+  /-- Bit mask of triangles classified as small. -/
   triSmall : Nat
 
+/-- Dynamic bound state with none of its refinement bits set. -/
 noncomputable def DenseDynState.empty : DenseDynState := ⟨0, 0, 0, 0, 0, 0, 0, 0⟩
 
+/-- Check that all refinement masks are clear. -/
 noncomputable def DenseDynState.isEmpty (s : DenseDynState) : Bool :=
   Nat.beq s.ynGe218 0 && Nat.beq s.ynLe218 0 &&
   Nat.beq s.ynGe236 0 && Nat.beq s.ynLe236 0 &&
   Nat.beq s.yeGe225 0 && Nat.beq s.yeLe225 0 &&
   Nat.beq s.triBig 0 && Nat.beq s.triSmall 0
 
+/-- Record the vertex radius lower bound 2.18 in the branch state. -/
 noncomputable def DenseDynState.addYnGe218 (s : DenseDynState) (v : Nat) : DenseDynState :=
   { s with ynGe218 := setBit s.ynGe218 v }
 
+/-- Record the vertex radius upper bound 2.18 in the branch state. -/
 noncomputable def DenseDynState.addYnLe218 (s : DenseDynState) (v : Nat) : DenseDynState :=
   { s with ynLe218 := setBit s.ynLe218 v, ynLe236 := setBit s.ynLe236 v }
 
+/-- Record the vertex radius upper bound 2.36 in the branch state. -/
 noncomputable def DenseDynState.addYnLe236 (s : DenseDynState) (v : Nat) : DenseDynState :=
   { s with ynLe236 := setBit s.ynLe236 v }
 
+/-- Record the vertex radius lower bound 2.36 in the branch state. -/
 noncomputable def DenseDynState.addYnGe236 (s : DenseDynState) (v : Nat) : DenseDynState :=
   { s with ynGe236 := setBit s.ynGe236 v, ynGe218 := setBit s.ynGe218 v }
 
+/-- Record the edge length lower bound 2.25 in the branch state. -/
 noncomputable def DenseDynState.addYeGe225 (s : DenseDynState) (ei : Nat) : DenseDynState :=
   { s with yeGe225 := setBit s.yeGe225 ei }
 
+/-- Record the edge length upper bound 2.25 in the branch state. -/
 noncomputable def DenseDynState.addYeLe225 (s : DenseDynState) (ei : Nat) : DenseDynState :=
   { s with yeLe225 := setBit s.yeLe225 ei }
 
+/-- Set the bit for a triangle in the large-edge branch. -/
 noncomputable def DenseDynState.addTriBig (s : DenseDynState) (fi : Nat) : DenseDynState :=
   { s with triBig := setBit s.triBig fi }
 
+/-- Set the small-triangle bit and tighten its three edge upper bounds. -/
 noncomputable def DenseDynState.addTriSmall (s : DenseDynState) (fi e01 e12 e20 : Nat) : DenseDynState :=
   { s with
     triSmall := setBit s.triSmall fi
     yeLe225 := setBit (setBit (setBit s.yeLe225 e01) e12) e20 }
 
+/-- Cap all vertex lengths at 2.36 and the remaining vertices at 2.18. -/
 noncomputable def DenseDynState.addMid (s : DenseDynState) (elemMask vi vj : Nat) : DenseDynState :=
   let others := clearBit32 (clearBit32 elemMask vi) vj
   { s with
     ynLe236 := Nat.lor s.ynLe236 elemMask
     ynLe218 := Nat.lor s.ynLe218 others }
 
+/-- Cap every vertex other than the selected one at 2.18. -/
 noncomputable def DenseDynState.addHigh (s : DenseDynState) (elemMask vi : Nat) : DenseDynState :=
   let others := clearBit32 elemMask vi
   { s with
@@ -565,168 +654,309 @@ noncomputable def DenseDynState.addHigh (s : DenseDynState) (elemMask vi : Nat) 
 
 /-! ## §6 Shared `DenseGraphCache` (Single-Pass Bit-Packed Precomputation) -/
 
+/-- Oriented edge with its face index and boundary neighbors. -/
 structure RawDart where
+  /-- Starting and ending vertices of the oriented dart. -/
   d      : Nat × Nat
+  /-- Index of the oriented dart. -/
   di     : Nat
+  /-- Index of the incident face. -/
   fi     : Nat
+  /-- Length of the face boundary cycle. -/
   flen   : Nat
+  /-- Next oriented dart in the face cycle. -/
   nextD  : Nat × Nat
+  /-- Previous oriented dart in the face cycle. -/
   prevD  : Nat × Nat
+  /-- Index of the next dart on the face boundary. -/
   nextDi : Nat
+  /-- Index of the previous dart on the face boundary. -/
   prevDi : Nat
 
+/-- Fallback dart entry for an absent index in a packed table. -/
 noncomputable def defaultRawDart : RawDart := ⟨(0, 0), 0, 0, 0, (0, 0), (0, 0), 0, 0⟩
 
+/-- Variable indices for the linear rows at a graph vertex. -/
 structure DenseNodeInfo where
+  /-- Vertex label in the face lists. -/
   v         : Nat
+  /-- Linear-program variable for the radius at this vertex. -/
   ynId      : Nat
+  /-- Linear-program variable for the cutoff value at this vertex. -/
   lnId      : Nat
+  /-- Linear-program variable for the radial weight at this vertex. -/
   rhoId     : Nat
+  /-- Azimuth variable indices of the incident darts. -/
   azimIds   : List Nat
+  /-- Weighted azimuth variable indices of the incident darts. -/
   rhazimIds : List Nat
 
+/-- Fallback record for an absent node entry in the graph index. -/
 noncomputable def defaultNodeInfo : DenseNodeInfo := ⟨0, 0, 0, 0, [], []⟩
 
+/-- Variable indices and flags for the linear rows at a graph face. -/
 structure DenseFaceInfo where
+  /-- Length of the face boundary cycle. -/
   flen      : Nat
+  /-- Whether the incident face is marked old in the splitting history. -/
   isOld     : Bool
+  /-- Linear-program variable for the solid angle of this face. -/
   solId     : Nat
+  /-- Linear-program variable for the score of this face. -/
   tauId     : Nat
+  /-- Azimuth variable indices of the incident darts. -/
   azimIds   : List Nat
+  /-- Weighted azimuth variable indices of the incident darts. -/
   rhazimIds : List Nat
 
+/-- Fallback record for an absent face entry in the graph index. -/
 noncomputable def defaultFaceInfo : DenseFaceInfo := ⟨0, false, 0, 0, [], []⟩
 
+/-- Variables and edge classes in the local configuration of a dart. -/
 structure DenseDartInfo where
+  /-- Starting and ending vertices of the oriented dart. -/
   d        : Nat × Nat
+  /-- Index of the incident face. -/
   fi       : Nat
+  /-- Length of the face boundary cycle. -/
   flen     : Nat
+  /-- Whether the incident face is marked old in the splitting history. -/
   isOld    : Bool
+  /-- Vertex index at position 1 in the local configuration. -/
   v1       : Nat
+  /-- Linear-program variable for edge-length slot 1. -/
   y1Id     : Nat
+  /-- Linear-program variable for edge-length slot 2. -/
   y2Id     : Nat
+  /-- Linear-program variable for edge-length slot 3. -/
   y3Id     : Nat
+  /-- Linear-program variable for edge-length slot 5. -/
   y5Id     : Nat
+  /-- Linear-program variable for edge-length slot 6. -/
   y6Id     : Nat
+  /-- The edge class for edge-length slot 5. -/
   e5Cls    : Nat
+  /-- The edge class for edge-length slot 6. -/
   e6Cls    : Nat
+  /-- Linear-program variable for the azimuth. -/
   azId     : Nat
+  /-- Linear-program variable for the weighted azimuth. -/
   rhId     : Nat
+  /-- Whether the splitting path requires diagonal length at least the square root of eight. -/
   diagGeS8 : Bool
 
+/-- Fallback record for an absent dart entry in the graph index. -/
 noncomputable def defaultDartInfo : DenseDartInfo := ⟨(0, 0), 0, 0, false, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false⟩
 
+/-- Variable indices and graph flags for a dart on a face of size 3. -/
 structure DenseD3Info where
+  /-- Index of the incident face. -/
   fi           : Nat
+  /-- Whether the incident face is marked old in the splitting history. -/
   isOld        : Bool
+  /-- Vertex index at position 1 in the local configuration. -/
   v1           : Nat
+  /-- Vertex index at position 2 in the local configuration. -/
   v2           : Nat
+  /-- Vertex index at position 3 in the local configuration. -/
   v3           : Nat
+  /-- Linear-program variable for edge-length slot 1. -/
   y1Id         : Nat
+  /-- Linear-program variable for edge-length slot 2. -/
   y2Id         : Nat
+  /-- Linear-program variable for edge-length slot 3. -/
   y3Id         : Nat
+  /-- Linear-program variable for edge-length slot 4. -/
   y4Id         : Nat
+  /-- Linear-program variable for edge-length slot 5. -/
   y5Id         : Nat
+  /-- Linear-program variable for edge-length slot 6. -/
   y6Id         : Nat
+  /-- The graph edge index for edge-length slot 4. -/
   e4i          : Nat
+  /-- The graph edge index for edge-length slot 5. -/
   e5i          : Nat
+  /-- The graph edge index for edge-length slot 6. -/
   e6i          : Nat
+  /-- The edge class for edge-length slot 4. -/
   e4Cls        : Nat
+  /-- The edge class for edge-length slot 5. -/
   e5Cls        : Nat
+  /-- The edge class for edge-length slot 6. -/
   e6Cls        : Nat
+  /-- Linear-program variable for the azimuth at slot 1. -/
   az1Id        : Nat
+  /-- Linear-program variable for the azimuth at slot 2. -/
   az2Id        : Nat
+  /-- Linear-program variable for the azimuth at slot 3. -/
   az3Id        : Nat
+  /-- Linear-program variable for the weighted azimuth at slot 1. -/
   rh1Id        : Nat
+  /-- Linear-program variable for the weighted azimuth at slot 2. -/
   rh2Id        : Nat
+  /-- Linear-program variable for the weighted azimuth at slot 3. -/
   rh3Id        : Nat
+  /-- Linear-program variable for the solid angle of this face. -/
   solId        : Nat
+  /-- Linear-program variable for the score of this face. -/
   tauId        : Nat
+  /-- Linear-program variable at length position y₂ of the opposite successor dart. -/
   oppNextY2Id  : Nat
+  /-- Linear-program variable at length position y₆ of the opposite successor dart. -/
   oppNextY6Id  : Nat
+  /-- Azimuth variable index for the opposite successor dart. -/
   oppNextAzId  : Nat
+  /-- Length variable y₅ at the distinguished corner of the quadrilateral split. -/
   yapexY5Id    : Nat
+  /-- Length variable y₆ at the distinguished corner of the quadrilateral split. -/
   yapexY6Id    : Nat
+  /-- Whether this dart represents a recorded quadrilateral split diagonal. -/
   isQuad23Diag : Bool
+  /-- Whether the successor pair of darts forms a recorded split corner. -/
   isQuad23Apex : Bool
 
+/-- Fallback record for an absent d3 entry in the graph index. -/
 noncomputable def defaultD3Info : DenseD3Info :=
   ⟨0, false, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false, false⟩
 
+/-- Variable indices and graph flags for a dart on a face of size 4. -/
 structure DenseD4Info where
+  /-- Index of the incident face. -/
   fi       : Nat
+  /-- Whether the incident face is marked old in the splitting history. -/
   isOld    : Bool
+  /-- Linear-program variable for edge-length slot 1. -/
   y1Id     : Nat
+  /-- Linear-program variable for edge-length slot 2. -/
   y2Id     : Nat
+  /-- Linear-program variable for edge-length slot 3. -/
   y3Id     : Nat
+  /-- Linear-program variable for edge-length slot 5. -/
   y5Id     : Nat
+  /-- Linear-program variable for edge-length slot 6. -/
   y6Id     : Nat
+  /-- Linear-program variable for edge-length slot 5 at the previous dart. -/
   y5PrevId : Nat
+  /-- Linear-program variable for edge-length slot 6 at the previous dart. -/
   y6PrevId : Nat
+  /-- Linear-program variable for edge-length slot 5 at the next dart. -/
   y5NextId : Nat
+  /-- Linear-program variable for edge-length slot 6 at the next dart. -/
   y6NextId : Nat
+  /-- Linear-program variable for the azimuth. -/
   azId     : Nat
+  /-- Linear-program variable for the score of this face. -/
   tauId    : Nat
+  /-- The edge class for edge-length slot 5. -/
   e5Cls    : Nat
+  /-- The edge class for edge-length slot 6. -/
   e6Cls    : Nat
+  /-- Whether the splitting path requires diagonal length at least three. -/
   diagGe3  : Bool
+  /-- Whether the splitting path requires diagonal length at least the square root of eight. -/
   diagGeS8 : Bool
+  /-- Whether the quadrilateral lies in the branch with both diagonals at least three. -/
   isQuad4  : Bool
+  /-- Whether the quadrilateral is the recorded remnant of a pentagon split. -/
   isPent1  : Bool
 
+/-- Fallback record for an absent d4 entry in the graph index. -/
 noncomputable def defaultD4Info : DenseD4Info :=
   ⟨0, false, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false, false, false, false⟩
 
+/-- Variable indices and graph flags for a dart on a face of size 5. -/
 structure DenseD5Info where
+  /-- Index of the incident face. -/
   fi      : Nat
+  /-- Whether the incident face is marked old in the splitting history. -/
   isOld   : Bool
+  /-- Linear-program variable for the score of this face. -/
   tauId   : Nat
+  /-- Whether the pentagon is in the branch with all five diagonals at least √8. -/
   isPent0 : Bool
 
+/-- Fallback record for an absent d5 entry in the graph index. -/
 noncomputable def defaultD5Info : DenseD5Info := ⟨0, false, 0, false⟩
 
+/-- Variable indices and graph flags for a dart on a face of size 6. -/
 structure DenseD6Info where
+  /-- Index of the incident face. -/
   fi    : Nat
+  /-- Whether the incident face is marked old in the splitting history. -/
   isOld : Bool
+  /-- Linear-program variable for the score of this face. -/
   tauId : Nat
 
+/-- Fallback record for an absent d6 entry in the graph index. -/
 noncomputable def defaultD6Info : DenseD6Info := ⟨0, false, 0⟩
 
+/-- Indexed graph and variable data reused across linear-programming steps. -/
 structure DenseGraphCache where
+  /-- Number of vertices in the element list. -/
   nE           : Nat
+  /-- Number of undirected edges. -/
   nEd          : Nat
+  /-- Number of faces. -/
   nF           : Nat
+  /-- Number of oriented darts. -/
   nD           : Nat
+  /-- Number of darts belonging to triangular faces. -/
   nD3          : Nat
+  /-- Number of darts belonging to quadrilateral faces. -/
   nD4          : Nat
+  /-- Number of darts belonging to pentagonal faces. -/
   nD5          : Nat
+  /-- Number of darts belonging to hexagonal faces. -/
   nD6          : Nat
+  /-- Number of variables in the indexed linear program. -/
   nVars        : Nat
+  /-- First variable index reserved for linear cutoff entries. -/
   baseLn       : Nat
+  /-- First variable index reserved for radial weight entries. -/
   baseRho      : Nat
+  /-- First variable index reserved for edge length entries. -/
   baseYe       : Nat
+  /-- First variable index reserved for solid angle entries. -/
   baseSol      : Nat
+  /-- First variable index reserved for face score entries. -/
   baseTau      : Nat
+  /-- First variable index reserved for azimuth entries. -/
   baseAz       : Nat
+  /-- First variable index reserved for weighted azimuth entries. -/
   baseRh       : Nat
+  /-- Bit mask of vertices present in the graph. -/
   elemMask     : Nat
+  /-- Vertices present in the graph, in the order used by the checker. -/
   elems        : List Nat
+  /-- Undirected graph edges represented by pairs of vertex indices. -/
   edges        : List (Nat × Nat)
+  /-- Edge classes in the order used by the linear program. -/
   edgeClasses  : List Nat
+  /-- Packed pairs of endpoints for the oriented darts. -/
   rawPairNat   : Nat
+  /-- Packed lookup from dart endpoint pairs to edge indices. -/
   edgeIdxNat   : Nat
+  /-- Indexed vertex information for the linear program. -/
   nodeInfoTree : L8 DenseNodeInfo
+  /-- Indexed face information for the linear program. -/
   faceInfoTree : L8 DenseFaceInfo
+  /-- Indexed oriented-dart information for the linear program. -/
   dartInfoTree : L8 DenseDartInfo
+  /-- Indexed data for darts incident to faces of size 3. -/
   dk3Tree      : L8 DenseD3Info
+  /-- Indexed data for darts incident to faces of size 4. -/
   dk4Tree      : L8 DenseD4Info
+  /-- Indexed data for darts incident to faces of size 5. -/
   dk5Tree      : L8 DenseD5Info
+  /-- Indexed data for darts incident to faces of size 6. -/
   dk6Tree      : L8 DenseD6Info
 
+/-- Check the face-size and vertex-label bounds of the dense representation. -/
 noncomputable def facesBoundOk (faces : List (List Nat)) : Bool :=
   Nat.blt faces.length 32 &&
   faces.all (fun f => Nat.blt 0 f.length && f.all (fun x => Nat.blt x 32))
 
+/-- Check that no oriented dart occurs twice using a bit mask of seen darts. -/
 noncomputable def checkNodupDartsNat : List RawDart → Nat → Bool
   | [], _ => true
   | rd :: rds, seen =>
@@ -734,6 +964,7 @@ noncomputable def checkNodupDartsNat : List RawDart → Nat → Bool
       if !Nat.beq (Nat.land seen b) 0 then false
       else checkNodupDartsNat rds (Nat.lor seen b)
 
+/-- Assign indices and cyclic neighbors to the oriented darts of one face. -/
 noncomputable def buildRawDartsFace (fi flen : Nat) (prs : List (Nat × Nat)) (startIdx : Nat) :
     List RawDart :=
   match prs with
@@ -741,7 +972,9 @@ noncomputable def buildRawDartsFace (fi flen : Nat) (prs : List (Nat × Nat)) (s
   | first :: _ =>
       let last := prs.getLastD first
       let lastDi := Nat.sub (Nat.add startIdx flen) 1
-      let rec go (prev : Nat × Nat) (prevDi di : Nat) : List (Nat × Nat) → List RawDart
+      let rec
+        /-- Build each indexed dart with its cyclic neighbors and advance the previous-dart state. -/
+        go (prev : Nat × Nat) (prevDi di : Nat) : List (Nat × Nat) → List RawDart
         | [] => []
         | [d] => [⟨d, di, fi, flen, first, prev, startIdx, prevDi⟩]
         | d :: nxt :: rest =>
@@ -749,6 +982,7 @@ noncomputable def buildRawDartsFace (fi flen : Nat) (prs : List (Nat × Nat)) (s
             ⟨d, di, fi, flen, nxt, prev, nextDi, prevDi⟩ :: go d di nextDi (nxt :: rest)
       go last lastDi startIdx prs
 
+/-- Index the oriented darts across all face boundary cycles. -/
 noncomputable def buildRawDartsAll : Nat → Nat → List (List Nat) → List RawDart
   | _, _, [] => []
   | fi, di, [a, b, c] :: fs =>
@@ -783,6 +1017,7 @@ noncomputable def buildRawDartsAll : Nat → Nat → List (List Nat) → List Ra
       let rds := buildRawDartsFace fi f.length prs di
       rds ++ buildRawDartsAll (Nat.add fi 1) (Nat.add di prs.length) fs
 
+/-- Accumulate distinct vertices using the packed mask of labels already seen. -/
 noncomputable def elementsGoFast : List Nat → Nat → List Nat → List Nat
   | [], _, acc => acc
   | x :: xs, seen, acc =>
@@ -790,13 +1025,16 @@ noncomputable def elementsGoFast : List Nat → Nat → List Nat → List Nat
       if !Nat.beq (Nat.land seen b) 0 then elementsGoFast xs seen acc
       else elementsGoFast xs (Nat.lor seen b) (x :: acc)
 
+/-- Flatten the boundary cycles in reverse order onto the accumulator. -/
 noncomputable def flattenRev : List (List Nat) → List Nat → List Nat
   | [], acc => acc
   | f :: fs, acc => flattenRev fs (f.reverseAux acc)
 
+/-- List face vertices in the same last-occurrence order using a bit mask. -/
 noncomputable def elementsOfFacesFast (faces : List (List Nat)) : List Nat :=
   elementsGoFast (flattenRev faces []) 0 []
 
+/-- Enumerate undirected edges and build their lookup by canonical vertex pair. -/
 noncomputable def dedupEdgesAndIdx : List RawDart → Nat → Nat → Nat → List (Nat × Nat) × Nat × Nat
   | [], _, ei, idxNat => ([], ei, idxNat)
   | rd :: rds, seen, ei, idxNat =>
@@ -813,6 +1051,7 @@ noncomputable def dedupEdgesAndIdx : List RawDart → Nat → Nat → Nat → Li
         let res := dedupEdgesAndIdx rds (Nat.lor seen b) v idx2
         (e :: res.1, res.2.1, res.2.2)
 
+/-- Build the vertex lookup and mask of vertices appearing in the graph. -/
 noncomputable def buildNodeIdxAndMask : Nat → List Nat → Nat → Nat → Nat × Nat
   | _, [], idxNat, m => (idxNat, m)
   | ni, v :: vs, idxNat, m =>
@@ -820,6 +1059,7 @@ noncomputable def buildNodeIdxAndMask : Nat → List Nat → Nat → Nat → Nat
         (Nat.lor idxNat (Nat.shiftLeft ni (Nat.shiftLeft v 3)))
         (setBit m v)
 
+/-- Encode a list of vertex pairs as a membership mask. -/
 noncomputable def buildPairListMask : List (Nat × Nat) → Nat → Nat
   | [], m => m
   | p :: ps, m =>
@@ -828,11 +1068,13 @@ noncomputable def buildPairListMask : List (Nat × Nat) → Nat → Nat
         buildPairListMask ps (setBit m1 (pairKey p.2 p.1))
       else buildPairListMask ps m
 
+/-- Pack Boolean flags as a natural-number bit mask. -/
 noncomputable def buildBoolMask : Nat → List Bool → Nat → Nat
   | _, [], m => m
   | i, b :: bs, m =>
       buildBoolMask (Nat.add i 1) bs (if b then setBit m i else m)
 
+/-- Pack the two endpoint labels of an oriented dart into one word. -/
 @[inline] noncomputable def packRawDart (rd : RawDart) : Nat :=
   Nat.add 1
     (Nat.add (Nat.shiftLeft rd.di 1)
@@ -841,19 +1083,23 @@ noncomputable def buildBoolMask : Nat → List Bool → Nat → Nat
           (Nat.add (Nat.shiftLeft rd.nextD.2 20)
                    (Nat.shiftLeft rd.prevD.1 25)))))
 
+/-- Pack the oriented endpoint words in dart-index order. -/
 noncomputable def buildRawPairNat : List RawDart → Nat → Nat
   | [], acc => acc
   | rd :: rds, acc =>
       let sh := Nat.shiftLeft (pairKey rd.d.1 rd.d.2) 5
       buildRawPairNat rds (Nat.add acc (Nat.shiftLeft (packRawDart rd) sh))
 
+/-- Read the packed pair of endpoints at one dart index. -/
 @[inline] def getRawPairWord (rawPairNat u v : Nat) : Nat :=
   Nat.land (Nat.shiftRight rawPairNat (Nat.shiftLeft (pairKey u v) 5)) 4294967295
 
+/-- Add a common coefficient to the indicated range of slots. -/
 noncomputable def rangeAdd (base : Nat) : Nat → List Nat
   | 0 => []
   | k + 1 => base :: rangeAdd (Nat.add base 1) k
 
+/-- Build the indexed face records for the row checker. -/
 noncomputable def buildFaceInfosAux (oldMask baseSol baseTau baseAz baseRh : Nat) :
     Nat → Nat → List (List Nat) → List DenseFaceInfo
   | _, _, [] => []
@@ -877,6 +1123,7 @@ noncomputable def buildFaceInfosAux (oldMask baseSol baseTau baseAz baseRh : Nat
       ⟨fl, isOld, Nat.add baseSol fi, Nat.add baseTau fi, azs, rhs⟩ ::
         buildFaceInfosAux oldMask baseSol baseTau baseAz baseRh (Nat.add fi 1) (Nat.add di fl) fs
 
+/-- Collect incoming and outgoing oriented darts at one vertex. -/
 noncomputable def collectNodeDarts (v baseAz baseRh : Nat) : List RawDart → List Nat × List Nat
   | [] => ([], [])
   | rd :: rds =>
@@ -885,6 +1132,7 @@ noncomputable def collectNodeDarts (v baseAz baseRh : Nat) : List RawDart → Li
         (Nat.add baseAz rd.di :: pr.1, Nat.add baseRh rd.di :: pr.2)
       else pr
 
+/-- Build the indexed vertex records from the incident darts. -/
 noncomputable def buildNodeInfosAux (rawDarts : List RawDart) (baseLn baseRho baseAz baseRh : Nat) :
     Nat → List Nat → List DenseNodeInfo
   | _, [] => []
@@ -1014,6 +1262,7 @@ noncomputable abbrev assembleDenseCache (fs : DenseFaceState) (rawDarts : List R
         L8.ofList 2 nodeInfos, L8.ofList 2 faceInfos, L8.ofList 3 dartInfos,
         L8.ofList 3 d3Infos, L8.ofList 3 d4Infos, L8.ofList 3 d5Infos, L8.ofList 3 d6Infos⟩
 
+/-- Construct the reference graph indices for dense row evaluation. -/
 noncomputable def buildDenseCacheSpec (fs : DenseFaceState) : Option DenseGraphCache :=
   if !facesBoundOk fs.faces then none
   else
@@ -1040,6 +1289,7 @@ noncomputable def buildDenseCacheSpec (fs : DenseFaceState) : Option DenseGraphC
 
 /-! ## §7 The 156 Kept Non-Alias Non-Bound Families & Direct-Accumulate Row Dispatch -/
 
+/-- Tags for rows belonging to the dense M3 graph-level certificate. -/
 inductive DenseFamM3 where
   | RHA
   | RHB
@@ -1072,6 +1322,7 @@ inductive DenseFamM3 where
   | tau_sum5_neg
   | tau_sum6_neg
 
+/-- Tags for rows belonging to the dense M2 face-level certificate. -/
 inductive DenseFamM2 where
   | crossdiag
   | ineq100
@@ -1105,6 +1356,7 @@ inductive DenseFamM2 where
   | tau5h
   | tauB4h
 
+/-- Tags for rows shared by the mixed dense certificate. -/
 inductive DenseFamMX where
   | RHBHI
   | RHBLO
@@ -1143,11 +1395,13 @@ inductive DenseFamMX where
   | yy1
   | yy2
 
+/-- Certificate row family used to interpret a row opcode. -/
 inductive DenseFam where
   | m3 (f : DenseFamM3)
   | m2 (f : DenseFamM2)
   | mx (f : DenseFamMX)
 
+/-- Decode the packed instruction to its linear-row family. -/
 noncomputable def decodeDenseFam (code : Nat) : Option DenseFam :=
   if Nat.blt code 156 then
     let lo := Nat.land code 15
@@ -1164,6 +1418,7 @@ noncomputable def decodeDenseFam (code : Nat) : Option DenseFam :=
     | _ => match lo with | 0 => none | 1 => some (DenseFam.mx DenseFamMX.ineq79) | 2 => some (DenseFam.mx DenseFamMX.ineq8) | 3 => some (DenseFam.mx DenseFamMX.ineq80) | 4 => some (DenseFam.mx DenseFamMX.ineq81) | 5 => none | 6 => none | 7 => none | 8 => none | 9 => none | 10 => some (DenseFam.mx DenseFamMX.yy1) | 11 => some (DenseFam.mx DenseFamMX.yy2) | 12 => none | 13 => none | 14 => none | _ => none
   else none
 
+/-- Replay one packed row of the M3 dense certificate. -/
 noncomputable def denseRowStepM3 (dgc : DenseGraphCache) (_dps : DenseDynState) (p : Nat)
     (fam : DenseFamM3) (i mult : Nat) (t : PNTree8) (gp gn : Nat) :
     Option (PNTree8 × Nat × Nat) :=
@@ -1199,6 +1454,7 @@ noncomputable def denseRowStepM3 (dgc : DenseGraphCache) (_dps : DenseDynState) 
   | .tau_sum5_neg => if Nat.blt i dgc.nF then let fi := dgc.faceInfoTree.getD 2 i defaultFaceInfo; if Nat.beq fi.flen 5 then let t1 := PNTree8.addP fi.tauId (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t; let _c0 := Nat.mul mult (selP p 1000 10000 100000 1000000 10000000); let t' := addNList fi.rhazimIds _c0 t1; some (t', gp, Nat.add gn (Nat.mul mult (selP p 11078634 1107863475 110786347560 11078634756066 1107863475606697))) else none else none
   | .tau_sum6_neg => if Nat.blt i dgc.nF then let fi := dgc.faceInfoTree.getD 2 i defaultFaceInfo; if Nat.beq fi.flen 6 then let t1 := PNTree8.addP fi.tauId (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t; let _c0 := Nat.mul mult (selP p 1000 10000 100000 1000000 10000000); let t' := addNList fi.rhazimIds _c0 t1; some (t', gp, Nat.add gn (Nat.mul mult (selP p 14771513 1477151300 147715130080 14771513008089 1477151300808929))) else none else none
 
+/-- Replay one packed row of the M2 dense certificate. -/
 noncomputable def denseRowStepM2 (dgc : DenseGraphCache) (_dps : DenseDynState) (p : Nat)
     (fam : DenseFamM2) (i mult : Nat) (t : PNTree8) (gp gn : Nat) :
     Option (PNTree8 × Nat × Nat) :=
@@ -1235,6 +1491,7 @@ noncomputable def denseRowStepM2 (dgc : DenseGraphCache) (_dps : DenseDynState) 
   | .tau5h => if Nat.blt i dgc.nD5 then let d5 := dgc.dk5Tree.getD 3 i defaultD5Info; if d5.isPent0 then let t' := PNTree8.addN d5.tauId (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) (t); some (t', gp, Nat.add gn (Nat.mul mult (selP p 616000 61600000 6160000000 616000000000 61600000000000))) else none else none
   | .tauB4h => if Nat.blt i dgc.nD4 then let d4 := dgc.dk4Tree.getD 3 i defaultD4Info; if d4.isPent1 then let t' := PNTree8.addN d4.tauId (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) (t); some (t', gp, Nat.add gn (Nat.mul mult (selP p 477000 47700000 4770000000 477000000000 47700000000000))) else none else none
 
+/-- Replay one packed row of the mixed dense certificate. -/
 noncomputable def denseRowStepMX (dgc : DenseGraphCache) (dps : DenseDynState) (p : Nat)
     (fam : DenseFamMX) (i mult : Nat) (t : PNTree8) (gp gn : Nat) :
     Option (PNTree8 × Nat × Nat) :=
@@ -1276,6 +1533,7 @@ noncomputable def denseRowStepMX (dgc : DenseGraphCache) (dps : DenseDynState) (
   | .yy1 => if Nat.blt i dgc.nD3 then let d3 := dgc.dk3Tree.getD 3 i defaultD3Info; if bitTest dps.triBig d3.fi then let _c0 := Nat.mul mult (selP p 1000 10000 100000 1000000 10000000); let t' := PNTree8.addN d3.y6Id _c0 (PNTree8.addN d3.y5Id _c0 (PNTree8.addN d3.y4Id _c0 (t))); some (t', gp, Nat.add gn (Nat.mul mult (selP p 6250000 625000000 62500000000 6250000000000 625000000000000))) else none else none
   | .yy2 => if Nat.blt i dgc.nD3 then let d3 := dgc.dk3Tree.getD 3 i defaultD3Info; if bitTest dps.triSmall d3.fi then let _c0 := Nat.mul mult (selP p 1000 10000 100000 1000000 10000000); let t' := PNTree8.addP d3.y6Id _c0 (PNTree8.addP d3.y5Id _c0 (PNTree8.addP d3.y4Id _c0 (t))); some (t', Nat.add gp (Nat.mul mult (selP p 6250000 625000000 62500000000 6250000000000 625000000000000)), gn) else none else none
 
+/-- Dispatch one packed row to the selected family checker. -/
 noncomputable def denseRowStep (dgc : DenseGraphCache) (dps : DenseDynState) (p : Nat)
     (fam : DenseFam) (i mult : Nat) (t : PNTree8) (gp gn : Nat) :
     Option (PNTree8 × Nat × Nat) :=
@@ -1284,6 +1542,7 @@ noncomputable def denseRowStep (dgc : DenseGraphCache) (dps : DenseDynState) (p 
   | .m2 f => denseRowStepM2 dgc dps p f i mult t gp gn
   | .mx f => denseRowStepMX dgc dps p f i mult t gp gn
 
+/-- Evaluate and accumulate the listed dense linear-programming rows. -/
 noncomputable def runDenseRows (dgc : DenseGraphCache) (dps : DenseDynState) (p : Nat) :
     List Nat → PNTree8 → Nat → Nat → Option (PNTree8 × Nat × Nat)
   | [], t, gp, gn => some (t, gp, gn)
@@ -1300,12 +1559,14 @@ noncomputable def runDenseRows (dgc : DenseGraphCache) (dps : DenseDynState) (p 
 
 /-! ## §8 Zero-Certificate Linear-Sweep `autoCloseBounds` + Leaf Checker -/
 
+/-- Eliminate one signed coefficient with the bound selected by its sign. -/
 @[inline] noncomputable def closeSlot (pos neg lo hi gp gn : Nat) : Nat × Nat :=
   if Nat.ble neg pos then
     (gp, Nat.add gn (Nat.mul (Nat.sub pos neg) lo))
   else
     (Nat.add gp (Nat.mul (Nat.sub neg pos) hi), gn)
 
+/-- Eliminate vertex length coefficients using the current refined bounds. -/
 noncomputable def closeSeqYn (dps : DenseDynState) (c200 c218 c236 c252 : Nat) :
     List Nat → Nat → Nat → Nat → Nat → Nat × Nat × Nat × Nat
   | [], p, n, gp, gn => (p, n, gp, gn)
@@ -1317,6 +1578,7 @@ noncomputable def closeSeqYn (dps : DenseDynState) (c200 c218 c236 c252 : Nat) :
       let pr := closeSlot pos neg loYn hiYn gp gn
       closeSeqYn dps c200 c218 c236 c252 vs (Nat.shiftRight p 128) (Nat.shiftRight n 128) pr.1 pr.2
 
+/-- Eliminate normalized length columns after subtracting the target row coefficient. -/
 noncomputable def closeSeqLn (sBnd sRowSub : Nat) : Nat → Nat → Nat → Nat → Nat × Nat × Nat
   | 0, p, n, gp => (p, n, gp)
   | k + 1, p, n, gp =>
@@ -1325,6 +1587,7 @@ noncomputable def closeSeqLn (sBnd sRowSub : Nat) : Nat → Nat → Nat → Nat 
       let gp' := if Nat.blt pos neg then Nat.add gp (Nat.mul (Nat.sub neg pos) sBnd) else gp
       closeSeqLn sBnd sRowSub k (Nat.shiftRight p 128) (Nat.shiftRight n 128) gp'
 
+/-- Eliminate consecutive coefficients with one common lower and upper bound. -/
 noncomputable def closeSeqConst (lo hi : Nat) : Nat → Nat → Nat → Nat → Nat → Nat × Nat × Nat × Nat
   | 0, p, n, gp, gn => (p, n, gp, gn)
   | k + 1, p, n, gp, gn =>
@@ -1333,6 +1596,7 @@ noncomputable def closeSeqConst (lo hi : Nat) : Nat → Nat → Nat → Nat → 
       let pr := closeSlot pos neg lo hi gp gn
       closeSeqConst lo hi k (Nat.shiftRight p 128) (Nat.shiftRight n 128) pr.1 pr.2
 
+/-- Eliminate edge length coefficients using edge classes and branch refinements. -/
 noncomputable def closeSeqYe (dps : DenseDynState) (c200 c225 c252 c300 s8Lo s8Hi : Nat) :
     Nat → List Nat → Nat → Nat → Nat → Nat → Nat × Nat × Nat × Nat
   | _, [], p, n, gp, gn => (p, n, gp, gn)
@@ -1350,6 +1614,7 @@ noncomputable def closeSeqYe (dps : DenseDynState) (c200 c225 c252 c300 s8Lo s8H
       closeSeqYe dps c200 c225 c252 c300 s8Lo s8Hi (Nat.add ei 1) ecs
         (Nat.shiftRight p 128) (Nat.shiftRight n 128) pr.1 pr.2
 
+/-- Eliminate a block of coefficients with zero lower bound. -/
 noncomputable def closeSeqZeroLo (hi : Nat) : Nat → Nat → Nat → Nat → Nat × Nat × Nat
   | 0, p, n, gp => (p, n, gp)
   | k + 1, p, n, gp =>
@@ -1360,6 +1625,7 @@ noncomputable def closeSeqZeroLo (hi : Nat) : Nat → Nat → Nat → Nat → Na
         let gp' := if Nat.blt pos neg then Nat.add gp (Nat.mul (Nat.sub neg pos) hi) else gp
         closeSeqZeroLo hi k (Nat.shiftRight p 128) (Nat.shiftRight n 128) gp'
 
+/-- Close the dense tableau by applying bounds to the remaining variable blocks. -/
 noncomputable def autoCloseBounds (dgc : DenseGraphCache) (dps : DenseDynState) (p sRowSub : Nat)
     (t : PNTree8) (gp gn : Nat) : Nat × Nat :=
   let sBnd := selP p 1000 10000 100000 1000000 10000000
@@ -1386,6 +1652,7 @@ noncomputable def autoCloseBounds (dgc : DenseGraphCache) (dps : DenseDynState) 
   let (_, _, gp8) := closeSeqZeroLo rhazimHi dgc.nD p7 n7 gp7
   (gp8, gn4)
 
+/-- Check the exact contradiction certified at a dense proof leaf. -/
 noncomputable def checkDenseLeafSpec (dgc : DenseGraphCache) (dps : DenseDynState)
     (infeas : Bool) (p : Nat) (rows : List Nat) : Bool :=
   if Nat.blt p 3 || Nat.blt 7 p then false

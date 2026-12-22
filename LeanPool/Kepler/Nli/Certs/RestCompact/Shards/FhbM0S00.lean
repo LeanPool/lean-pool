@@ -658,7 +658,9 @@ private noncomputable def y1deriv_y4le252_t63 : RestTree :=
     .disj 0 (.k2t 0 [])) (
     .corner .rad2Gt2))
 private theorem y1deriv_y4le252_h63 : checkRestTreeAnalytic56 y1deriv_y4le252_dags [.rad2Gt2] [] .v4 y1deriv_y4le252_b63 y1deriv_y4le252_t63 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `y1deriv_y4le252_box`. -/
 @[expose] noncomputable def y1deriv_y4le252_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `y1deriv_y4le252_tree`. -/
 noncomputable def y1deriv_y4le252_tree : RestTree :=
   .v4Split y1deriv_y4le252_t17 y1deriv_y4le252_t34 y1deriv_y4le252_t39 y1deriv_y4le252_t46
     y1deriv_y4le252_t59 y1deriv_y4le252_t62 y1deriv_y4le252_t63
@@ -931,7 +933,9 @@ private noncomputable def y1deriv_y4ge252_b25 : CBox6 := ⟨vec6 ⟨(63 : Int), 
 private noncomputable def y1deriv_y4ge252_t25 : RestTree :=
   .corner .rad2Gt2
 private theorem y1deriv_y4ge252_h25 : checkRestTreeAnalytic56 y1deriv_y4ge252_dags [.rad2Gt2] [] .v4 y1deriv_y4ge252_b25 y1deriv_y4ge252_t25 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `y1deriv_y4ge252_box`. -/
 @[expose] noncomputable def y1deriv_y4ge252_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `y1deriv_y4ge252_tree`. -/
 noncomputable def y1deriv_y4ge252_tree : RestTree :=
   .v4Split y1deriv_y4ge252_t15 y1deriv_y4ge252_t20 y1deriv_y4ge252_t21 y1deriv_y4ge252_t22
     y1deriv_y4ge252_t23 y1deriv_y4ge252_t24 y1deriv_y4ge252_t25
@@ -1008,7 +1012,9 @@ private noncomputable def m54_out_s1_t5 : FhbM0Tree :=
     .leaf 0 (.k2t 0 [⟨(18429429439283 : Int), 999999999999⟩, ⟨(4607357359823 : Int), 249999999999⟩, ⟨(3931002585951 : Int), 249999999999⟩, ⟨(20785649800363 : Int), 999999999999⟩]))) (
    .rad2Gt2)
 private theorem m54_out_s1_h5 : checkFhbM0TreeAnalytic56 m54_out_s1_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 m54_out_s1_b5 m54_out_s1_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `m54_out_s1_box`. -/
 @[expose] noncomputable def m54_out_s1_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Subdivision tree for the first gamma4 bound for upstream entry `m54_out_s1_tree`. -/
 noncomputable def m54_out_s1_tree : FhbM0Tree :=
   .z2Split .p15 m54_out_s1_t3 m54_out_s1_t4 m54_out_s1_t5
 theorem m54_out_s1_ok : checkFhbM0TreeAnalytic56 m54_out_s1_dags true (some ⟨(6627 : Int), 2499⟩)

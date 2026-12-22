@@ -668,41 +668,71 @@ noncomputable def BoxDartStd3Big200218 : Dart3Box :=
 /-- A `dart4` box on the five P-visible edge lengths (`y4'` = quad other
 diagonal is carried by the split path, not by `LpVarX`). -/
 structure Dart4Box where
+  /-- Lower bound on edge length y1 in the guarded dart domain. -/
   lo1 : ℝ
+  /-- Upper bound on edge length y1 in the guarded dart domain. -/
   hi1 : ℝ
+  /-- Lower bound on edge length y2 in the guarded dart domain. -/
   lo2 : ℝ
+  /-- Upper bound on edge length y2 in the guarded dart domain. -/
   hi2 : ℝ
+  /-- Lower bound on edge length y3 in the guarded dart domain. -/
   lo3 : ℝ
+  /-- Upper bound on edge length y3 in the guarded dart domain. -/
   hi3 : ℝ
+  /-- Lower bound on edge length y5 in the guarded dart domain. -/
   lo5 : ℝ
+  /-- Upper bound on edge length y5 in the guarded dart domain. -/
   hi5 : ℝ
+  /-- Lower bound on edge length y6 in the guarded dart domain. -/
   lo6 : ℝ
+  /-- Upper bound on edge length y6 in the guarded dart domain. -/
   hi6 : ℝ
 
 /-- A `dart`-class box (any dart) on the five P-visible edge lengths. -/
 structure DartBox where
+  /-- Lower bound on edge length y1 in the guarded dart domain. -/
   lo1 : ℝ
+  /-- Upper bound on edge length y1 in the guarded dart domain. -/
   hi1 : ℝ
+  /-- Lower bound on edge length y2 in the guarded dart domain. -/
   lo2 : ℝ
+  /-- Upper bound on edge length y2 in the guarded dart domain. -/
   hi2 : ℝ
+  /-- Lower bound on edge length y3 in the guarded dart domain. -/
   lo3 : ℝ
+  /-- Upper bound on edge length y3 in the guarded dart domain. -/
   hi3 : ℝ
+  /-- Lower bound on edge length y5 in the guarded dart domain. -/
   lo5 : ℝ
+  /-- Upper bound on edge length y5 in the guarded dart domain. -/
   hi5 : ℝ
+  /-- Lower bound on edge length y6 in the guarded dart domain. -/
   lo6 : ℝ
+  /-- Upper bound on edge length y6 in the guarded dart domain. -/
   hi6 : ℝ
 
 /-- A `dart5` box on the five P-visible edge lengths. -/
 structure Dart5Box where
+  /-- Lower bound on edge length y1 in the guarded dart domain. -/
   lo1 : ℝ
+  /-- Upper bound on edge length y1 in the guarded dart domain. -/
   hi1 : ℝ
+  /-- Lower bound on edge length y2 in the guarded dart domain. -/
   lo2 : ℝ
+  /-- Upper bound on edge length y2 in the guarded dart domain. -/
   hi2 : ℝ
+  /-- Lower bound on edge length y3 in the guarded dart domain. -/
   lo3 : ℝ
+  /-- Upper bound on edge length y3 in the guarded dart domain. -/
   hi3 : ℝ
+  /-- Lower bound on edge length y5 in the guarded dart domain. -/
   lo5 : ℝ
+  /-- Upper bound on edge length y5 in the guarded dart domain. -/
   hi5 : ℝ
+  /-- Lower bound on edge length y6 in the guarded dart domain. -/
   lo6 : ℝ
+  /-- Upper bound on edge length y6 in the guarded dart domain. -/
   hi6 : ℝ
 
 /-- Satisfaction of a `Dart4Box` at `dk g 4 i`. -/

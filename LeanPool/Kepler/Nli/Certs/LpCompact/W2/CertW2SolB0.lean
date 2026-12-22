@@ -22,11 +22,20 @@ open Kepler.Nli.Engines.LpCompact
 
 /-! ### Consolidated member: `Cert_nliLp_7394240696_sol_tan_S0` -/
 
+/-- Target expression for the linear-programming inequality checker for upstream entry
+`nliLp_7394240696_sol_tan_s0_dag0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_dag0 : LpAnalyticSpec := LpAnalyticSpec.solTan0 ⟨(6621 : Int), 7999⟩ (vec6 ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩) ⟨(3 : Int), 999999999999⟩
+/-- Ordered target expressions for the linear-programming inequality checker for upstream entry
+`nliLp_7394240696_sol_tan_s0_dags`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_dags : List LpAnalyticSpec := [nliLp_7394240696_sol_tan_s0_dag0]
+/-- Optional domain guard for the interval proof for upstream entry
+`nliLp_7394240696_sol_tan_s0_guard`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_guard : Option LpGuard := none
 
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t0 : LpTreeL2Plus :=
   .monoPin 0 false 0 [⟨(6167555539353 : Int), 499999999999⟩, ⟨(12335111078707 : Int), 999999999999⟩, ⟨(1367710098157 : Int), 124999999999⟩, ⟨(13586373770863 : Int), 999999999999⟩] (
    .monoPin 1 false 0 [⟨(12228910924267 : Int), 999999999999⟩, ⟨(3057227731067 : Int), 249999999999⟩, ⟨(689767347661 : Int), 62499999999⟩, ⟨(6657572799999 : Int), 499999999999⟩] (
@@ -37,7 +46,10 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t0 : LpTreeL2Plus :=
         .k2t 0 [⟨(1414213562373 : Int), 124999999999⟩, ⟨(2262741699797 : Int), 199999999999⟩, ⟨(1414213562373 : Int), 124999999999⟩, ⟨(2262741699797 : Int), 199999999999⟩]) (
         .k2t 0 [⟨(5933264046037 : Int), 499999999999⟩, ⟨(474661123683 : Int), 39999999999⟩, ⟨(5933264046037 : Int), 499999999999⟩, ⟨(474661123683 : Int), 39999999999⟩]))))))
 private theorem nliLp_7394240696_sol_tan_s0_h0 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x0 nliLp_7394240696_sol_tan_s0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x1`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t1`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t1 : LpTreeL2Plus :=
   .concaveSplit 3 0 [⟨(2537186051437 : Int), 199999999999⟩, ⟨(6342965128593 : Int), 499999999999⟩, ⟨(5634718561699 : Int), 499999999999⟩, ⟨(13959421187933 : Int), 999999999999⟩] (
    .monoPin 0 false 0 [⟨(12521725037321 : Int), 999999999999⟩, ⟨(6260862518661 : Int), 499999999999⟩, ⟨(11410067596801 : Int), 999999999999⟩, ⟨(3385608819483 : Int), 249999999999⟩] (
@@ -46,7 +58,10 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t1 : LpTreeL2Plus :=
    .monoPin 5 false 0 [⟨(12826292175217 : Int), 999999999999⟩, ⟨(6413146087609 : Int), 499999999999⟩, ⟨(5821114918449 : Int), 499999999999⟩, ⟨(3477481365451 : Int), 249999999999⟩] (
     .dualChol 0 [⟨(393554906383 : Int), 31249999999⟩, ⟨(12593757004257 : Int), 999999999999⟩, ⟨(11735135486103 : Int), 999999999999⟩, ⟨(3349365854973 : Int), 249999999999⟩] (vec6Nat 127707 152110 143327 0 20032 0)))
 private theorem nliLp_7394240696_sol_tan_s0_h1 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x1 nliLp_7394240696_sol_tan_s0_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x2`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t2`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t2 : LpTreeL2Plus :=
   .bisect 3 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s0_t0 nliLp_7394240696_sol_tan_s0_t1
 private theorem nliLp_7394240696_sol_tan_s0_h2 : checkLpTreeAnalytic
@@ -54,14 +69,20 @@ private theorem nliLp_7394240696_sol_tan_s0_h2 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s0_x2 nliLp_7394240696_sol_tan_s0_t2 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s0_x0 nliLp_7394240696_sol_tan_s0_x1 (by decide +kernel) nliLp_7394240696_sol_tan_s0_h0 nliLp_7394240696_sol_tan_s0_h1
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x3`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t3`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t3 : LpTreeL2Plus :=
   .bisect 3 ⟨(213 : Int), 99⟩ (
    .monoPin 0 false 0 [⟨(12531607766763 : Int), 999999999999⟩, ⟨(3132901941691 : Int), 249999999999⟩, ⟨(11112365755423 : Int), 999999999999⟩, ⟨(13805713083999 : Int), 999999999999⟩] (
     .dualChol 0 [⟨(2484287095943 : Int), 199999999999⟩, ⟨(3105358869929 : Int), 249999999999⟩, ⟨(11206022299309 : Int), 999999999999⟩, ⟨(270561773339 : Int), 19999999999⟩] (vec6Nat 0 158055 141709 32203 15477 31358))) (
    .dualChol 0 [⟨(3149820999 : Int), 244140624⟩, ⟨(2580333362381 : Int), 199999999999⟩, ⟨(11460123101663 : Int), 999999999999⟩, ⟨(1419759104727 : Int), 99999999999⟩] (vec6Nat 163603 174944 158767 28253 21152 41120))
 private theorem nliLp_7394240696_sol_tan_s0_h3 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x3 nliLp_7394240696_sol_tan_s0_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x4`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t4`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t4 : LpTreeL2Plus :=
   .bisect 2 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s0_t2 nliLp_7394240696_sol_tan_s0_t3
 private theorem nliLp_7394240696_sol_tan_s0_h4 : checkLpTreeAnalytic
@@ -69,7 +90,10 @@ private theorem nliLp_7394240696_sol_tan_s0_h4 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s0_x4 nliLp_7394240696_sol_tan_s0_t4 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s0_x2 nliLp_7394240696_sol_tan_s0_x3 (by decide +kernel) nliLp_7394240696_sol_tan_s0_h2 nliLp_7394240696_sol_tan_s0_h3
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x5`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t5`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t5 : LpTreeL2Plus :=
   .bisect 2 ⟨(413 : Int), 199⟩ (
    .bisect 3 ⟨(213 : Int), 99⟩ (
@@ -80,7 +104,10 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t5 : LpTreeL2Plus :=
     .dualChol 0 [⟨(12724096232137 : Int), 999999999999⟩, ⟨(6362048116069 : Int), 499999999999⟩, ⟨(11286180422387 : Int), 999999999999⟩, ⟨(3503813826771 : Int), 249999999999⟩] (vec6Nat 233818 228414 221113 46427 21865 46212)) (
     .k2t 0 [⟨(3278233313177 : Int), 249999999999⟩, ⟨(13112933252709 : Int), 999999999999⟩, ⟨(11652793243327 : Int), 999999999999⟩, ⟨(225406775639 : Int), 15624999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s0_h5 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x5 nliLp_7394240696_sol_tan_s0_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x6`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t6`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t6 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s0_t4 nliLp_7394240696_sol_tan_s0_t5
 private theorem nliLp_7394240696_sol_tan_s0_h6 : checkLpTreeAnalytic
@@ -88,7 +115,10 @@ private theorem nliLp_7394240696_sol_tan_s0_h6 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s0_x6 nliLp_7394240696_sol_tan_s0_t6 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s0_x4 nliLp_7394240696_sol_tan_s0_x5 (by decide +kernel) nliLp_7394240696_sol_tan_s0_h4 nliLp_7394240696_sol_tan_s0_h5
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x7`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t7`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t7 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 3 ⟨(213 : Int), 99⟩ (
@@ -102,7 +132,10 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t7 : LpTreeL2Plus :=
     .dualChol 0 [⟨(3149820999 : Int), 244140624⟩, ⟨(2580333362381 : Int), 199999999999⟩, ⟨(5730049663819 : Int), 499999999999⟩, ⟨(7098805118671 : Int), 499999999999⟩] (vec6Nat 174960 159053 163298 21149 41027 28340)) (
     .k2t 0 [⟨(1637381164089 : Int), 124999999999⟩, ⟨(13099049312713 : Int), 999999999999⟩, ⟨(2907203942599 : Int), 249999999999⟩, ⟨(14420153590441 : Int), 999999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s0_h7 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x7 nliLp_7394240696_sol_tan_s0_t7 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x8`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t8`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t8 : LpTreeL2Plus :=
   .bisect 3 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -110,7 +143,10 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t8 : LpTreeL2Plus :=
     .dualChol 0 [⟨(1646011801827 : Int), 124999999999⟩, ⟨(13168094414617 : Int), 999999999999⟩, ⟨(11850187460143 : Int), 999999999999⟩, ⟨(2873120103191 : Int), 199999999999⟩] (vec6Nat 212390 197653 95127 52274 41569 45003))) (
    .dualChol 0 [⟨(13488577507177 : Int), 999999999999⟩, ⟨(6744288753589 : Int), 499999999999⟩, ⟨(11953845989429 : Int), 999999999999⟩, ⟨(14865699189587 : Int), 999999999999⟩] (vec6Nat 219364 100371 100112 54486 56297 56383))
 private theorem nliLp_7394240696_sol_tan_s0_h8 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x8 nliLp_7394240696_sol_tan_s0_t8 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x9`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t9`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t9 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s0_t7 nliLp_7394240696_sol_tan_s0_t8
 private theorem nliLp_7394240696_sol_tan_s0_h9 : checkLpTreeAnalytic
@@ -118,7 +154,10 @@ private theorem nliLp_7394240696_sol_tan_s0_h9 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s0_x9 nliLp_7394240696_sol_tan_s0_t9 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s0_x7 nliLp_7394240696_sol_tan_s0_x8 (by decide +kernel) nliLp_7394240696_sol_tan_s0_h7 nliLp_7394240696_sol_tan_s0_h8
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x10`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t10`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t10 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s0_t6 nliLp_7394240696_sol_tan_s0_t9
 private theorem nliLp_7394240696_sol_tan_s0_h10 : checkLpTreeAnalytic
@@ -126,7 +165,10 @@ private theorem nliLp_7394240696_sol_tan_s0_h10 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s0_x10 nliLp_7394240696_sol_tan_s0_t10 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s0_x6 nliLp_7394240696_sol_tan_s0_x9 (by decide +kernel) nliLp_7394240696_sol_tan_s0_h6 nliLp_7394240696_sol_tan_s0_h9
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x11`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x11 : CBox6 := ⟨vec6 ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t11`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t11 : LpTreeL2Plus :=
   .bisect 2 ⟨(413 : Int), 199⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
@@ -142,7 +184,10 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t11 : LpTreeL2Plus :=
      .dualChol 0 [⟨(12798914804467 : Int), 999999999999⟩, ⟨(3199728701117 : Int), 249999999999⟩, ⟨(2245543807691 : Int), 199999999999⟩, ⟨(14197280216209 : Int), 999999999999⟩] (vec6Nat 178704 0 178385 17975 38893 19916))) (
     .dualChol 0 [⟨(1665471137401 : Int), 124999999999⟩, ⟨(13323769099209 : Int), 999999999999⟩, ⟨(11487614330057 : Int), 999999999999⟩, ⟨(14935875033687 : Int), 999999999999⟩] (vec6Nat 198224 200316 197848 23663 35206 23691)))
 private theorem nliLp_7394240696_sol_tan_s0_h11 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x11 nliLp_7394240696_sol_tan_s0_t11 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x12`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x12 : CBox6 := ⟨vec6 ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t12`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t12 : LpTreeL2Plus :=
   .bisect 2 ⟨(413 : Int), 199⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
@@ -153,7 +198,10 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t12 : LpTreeL2Plus :=
     .k2t 0 [⟨(13141017101101 : Int), 999999999999⟩, ⟨(6570508550551 : Int), 499999999999⟩, ⟨(2825057270299 : Int), 249999999999⟩, ⟨(14753897234811 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(1692697783153 : Int), 124999999999⟩, ⟨(541663290609 : Int), 39999999999⟩, ⟨(11666127369319 : Int), 999999999999⟩, ⟨(15187177904223 : Int), 999999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s0_h12 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x12 nliLp_7394240696_sol_tan_s0_t12 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x13`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x13 : CBox6 := ⟨vec6 ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t13`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t13 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s0_t11 nliLp_7394240696_sol_tan_s0_t12
 private theorem nliLp_7394240696_sol_tan_s0_h13 : checkLpTreeAnalytic
@@ -161,7 +209,10 @@ private theorem nliLp_7394240696_sol_tan_s0_h13 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s0_x13 nliLp_7394240696_sol_tan_s0_t13 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s0_x11 nliLp_7394240696_sol_tan_s0_x12 (by decide +kernel) nliLp_7394240696_sol_tan_s0_h11 nliLp_7394240696_sol_tan_s0_h12
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x14`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x14 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t14`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t14 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s0_t10 nliLp_7394240696_sol_tan_s0_t13
 private theorem nliLp_7394240696_sol_tan_s0_h14 : checkLpTreeAnalytic
@@ -169,7 +220,10 @@ private theorem nliLp_7394240696_sol_tan_s0_h14 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s0_x14 nliLp_7394240696_sol_tan_s0_t14 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s0_x10 nliLp_7394240696_sol_tan_s0_x13 (by decide +kernel) nliLp_7394240696_sol_tan_s0_h10 nliLp_7394240696_sol_tan_s0_h13
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x15`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t15`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t15 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 2 ⟨(439 : Int), 199⟩ (
@@ -186,7 +240,10 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t15 : LpTreeL2Plus :=
      .k2t 0 [⟨(270458535919 : Int), 19999999999⟩, ⟨(13522926795951 : Int), 999999999999⟩, ⟨(11654133393769 : Int), 999999999999⟩, ⟨(15163122142143 : Int), 999999999999⟩])) (
     .dualChol 0 [⟨(6743284717523 : Int), 499999999999⟩, ⟨(13486569435047 : Int), 999999999999⟩, ⟨(11165368871363 : Int), 999999999999⟩, ⟨(241612042249 : Int), 15624999999⟩] (vec6Nat 337900 324707 294898 34692 35137 34353)))
 private theorem nliLp_7394240696_sol_tan_s0_h15 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x15 nliLp_7394240696_sol_tan_s0_t15 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x16`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x16 : CBox6 := ⟨vec6 ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t16`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t16 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 2 ⟨(439 : Int), 199⟩ (
@@ -198,7 +255,10 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t16 : LpTreeL2Plus :=
     .dualChol 0 [⟨(2710260482239 : Int), 199999999999⟩, ⟨(3387825602799 : Int), 249999999999⟩, ⟨(5619935211797 : Int), 499999999999⟩, ⟨(15522271320273 : Int), 999999999999⟩] (vec6Nat 322394 322362 307801 34352 34352 34313)) (
     .k2t 0 [⟨(13726795711863 : Int), 999999999999⟩, ⟨(1715849463983 : Int), 124999999999⟩, ⟨(11370934052309 : Int), 999999999999⟩, ⟨(15733775764531 : Int), 999999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s0_h16 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x16 nliLp_7394240696_sol_tan_s0_t16 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x17`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t17`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t17 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s0_t15 nliLp_7394240696_sol_tan_s0_t16
 private theorem nliLp_7394240696_sol_tan_s0_h17 : checkLpTreeAnalytic
@@ -206,7 +266,10 @@ private theorem nliLp_7394240696_sol_tan_s0_h17 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s0_x17 nliLp_7394240696_sol_tan_s0_t17 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s0_x15 nliLp_7394240696_sol_tan_s0_x16 (by decide +kernel) nliLp_7394240696_sol_tan_s0_h15 nliLp_7394240696_sol_tan_s0_h16
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x18`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t18`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t18 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s0_t14 nliLp_7394240696_sol_tan_s0_t17
 private theorem nliLp_7394240696_sol_tan_s0_h18 : checkLpTreeAnalytic
@@ -214,7 +277,10 @@ private theorem nliLp_7394240696_sol_tan_s0_h18 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s0_x18 nliLp_7394240696_sol_tan_s0_t18 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s0_x14 nliLp_7394240696_sol_tan_s0_x17 (by decide +kernel) nliLp_7394240696_sol_tan_s0_h14 nliLp_7394240696_sol_tan_s0_h17
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x19`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t19`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t19 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -240,7 +306,10 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t19 : LpTreeL2Plus :=
      .dualChol 0 [⟨(6927904790349 : Int), 499999999999⟩, ⟨(13855809580699 : Int), 999999999999⟩, ⟨(11229000166957 : Int), 999999999999⟩, ⟨(16058532732589 : Int), 999999999999⟩] (vec6Nat 410709 396463 186837 37581 37700 39450)) (
      .k2t 0 [⟨(877924574177 : Int), 62499999999⟩, ⟨(14046793186833 : Int), 999999999999⟩, ⟨(2843337671133 : Int), 249999999999⟩, ⟨(16287163407849 : Int), 999999999999⟩])))
 private theorem nliLp_7394240696_sol_tan_s0_h19 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x19 nliLp_7394240696_sol_tan_s0_t19 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x20`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t20`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t20 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s0_t18 nliLp_7394240696_sol_tan_s0_t19
 private theorem nliLp_7394240696_sol_tan_s0_h20 : checkLpTreeAnalytic
@@ -248,7 +317,10 @@ private theorem nliLp_7394240696_sol_tan_s0_h20 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s0_x20 nliLp_7394240696_sol_tan_s0_t20 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s0_x18 nliLp_7394240696_sol_tan_s0_x19 (by decide +kernel) nliLp_7394240696_sol_tan_s0_h18 nliLp_7394240696_sol_tan_s0_h19
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s0_x21`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_x21 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s0_t21`. -/
 noncomputable def nliLp_7394240696_sol_tan_s0_t21 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
@@ -276,10 +348,13 @@ noncomputable def nliLp_7394240696_sol_tan_s0_t21 : LpTreeL2Plus :=
      .dualChol 0 [⟨(2836362426137 : Int), 199999999999⟩, ⟨(7090906065343 : Int), 499999999999⟩, ⟨(11190855671081 : Int), 999999999999⟩, ⟨(1664368769141 : Int), 99999999999⟩] (vec6Nat 498997 238463 237553 44045 46844 46978)) (
      .k2t 0 [⟨(7193652605399 : Int), 499999999999⟩, ⟨(14387305210799 : Int), 999999999999⟩, ⟨(11348671822587 : Int), 999999999999⟩, ⟨(4221942313087 : Int), 249999999999⟩])))
 private theorem nliLp_7394240696_sol_tan_s0_h21 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags (nliLp_7394240696_sol_tan_s0_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s0_x21 nliLp_7394240696_sol_tan_s0_t21 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `box_nliLp_7394240696_sol_tan_s0`. -/
 noncomputable def box_nliLp_7394240696_sol_tan_s0 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩
     ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_nliLp_7394240696_sol_tan_s0`. -/
 noncomputable def tree_nliLp_7394240696_sol_tan_s0 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s0_t20 nliLp_7394240696_sol_tan_s0_t21
 theorem cert_nliLp_7394240696_sol_tan_s0 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s0_dags
@@ -290,11 +365,20 @@ theorem cert_nliLp_7394240696_sol_tan_s0 : checkLpTreeAnalytic nliLp_7394240696_
 
 /-! ### Consolidated member: `Cert_nliLp_7394240696_sol_tan_S1` -/
 
+/-- Target expression for the linear-programming inequality checker for upstream entry
+`nliLp_7394240696_sol_tan_s1_dag0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_dag0 : LpAnalyticSpec := LpAnalyticSpec.solTan0 ⟨(6621 : Int), 7999⟩ (vec6 ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩) ⟨(3 : Int), 999999999999⟩
+/-- Ordered target expressions for the linear-programming inequality checker for upstream entry
+`nliLp_7394240696_sol_tan_s1_dags`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_dags : List LpAnalyticSpec := [nliLp_7394240696_sol_tan_s1_dag0]
+/-- Optional domain guard for the interval proof for upstream entry
+`nliLp_7394240696_sol_tan_s1_guard`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_guard : Option LpGuard := none
 
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t0 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(12799870775999 : Int), 999999999999⟩, ⟨(1599983847 : Int), 124999999⟩, ⟨(5739054899567 : Int), 499999999999⟩, ⟨(3499342609723 : Int), 249999999999⟩] (
    .monoPin 4 false 0 [⟨(12550472209063 : Int), 999999999999⟩, ⟨(1568809026133 : Int), 124999999999⟩, ⟨(1161533893703 : Int), 99999999999⟩, ⟨(13420603813497 : Int), 999999999999⟩] (
@@ -303,7 +387,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t0 : LpTreeL2Plus :=
       .monoPin 2 false 0 [⟨(753333947693 : Int), 62499999999⟩, ⟨(12053343163089 : Int), 999999999999⟩, ⟨(1479647156419 : Int), 124999999999⟩, ⟨(490628001703 : Int), 39999999999⟩] (
        .k2t 0 [⟨(2397235527519 : Int), 199999999999⟩, ⟨(2996544409399 : Int), 249999999999⟩, ⟨(5926059475739 : Int), 499999999999⟩, ⟨(12118753445797 : Int), 999999999999⟩])))))
 private theorem nliLp_7394240696_sol_tan_s1_h0 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x0 nliLp_7394240696_sol_tan_s1_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x1`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t1`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t1 : LpTreeL2Plus :=
   .monoPin 0 false 0 [⟨(1618948711207 : Int), 124999999999⟩, ⟨(12951589689657 : Int), 999999999999⟩, ⟨(580729680651 : Int), 49999999999⟩, ⟨(7081464646929 : Int), 499999999999⟩] (
    .monoPin 3 false 0 [⟨(12817068491931 : Int), 999999999999⟩, ⟨(3204267122983 : Int), 249999999999⟩, ⟨(11714060426673 : Int), 999999999999⟩, ⟨(6916199783371 : Int), 499999999999⟩] (
@@ -311,7 +398,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t1 : LpTreeL2Plus :=
      .monoPin 1 false 0 [⟨(6148223353199 : Int), 499999999999⟩, ⟨(12296446706399 : Int), 999999999999⟩, ⟨(745856814633 : Int), 62499999999⟩, ⟨(395274568209 : Int), 31249999999⟩] (
       .dualChol 0 [⟨(6082306429423 : Int), 499999999999⟩, ⟨(12164612858847 : Int), 999999999999⟩, ⟨(11984353346699 : Int), 999999999999⟩, ⟨(3085559986379 : Int), 249999999999⟩] (vec6Nat 0 0 53922 0 0 15174)))))
 private theorem nliLp_7394240696_sol_tan_s1_h1 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x1 nliLp_7394240696_sol_tan_s1_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x2`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t2`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t2 : LpTreeL2Plus :=
   .bisect 2 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s1_t0 nliLp_7394240696_sol_tan_s1_t1
 private theorem nliLp_7394240696_sol_tan_s1_h2 : checkLpTreeAnalytic
@@ -319,7 +409,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h2 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x2 nliLp_7394240696_sol_tan_s1_t2 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x0 nliLp_7394240696_sol_tan_s1_x1 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h0 nliLp_7394240696_sol_tan_s1_h1
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x3`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t3`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t3 : LpTreeL2Plus :=
   .bisect 2 ⟨(413 : Int), 199⟩ (
    .monoPin 0 false 0 [⟨(13041020201117 : Int), 999999999999⟩, ⟨(6520510100559 : Int), 499999999999⟩, ⟨(5845788430821 : Int), 499999999999⟩, ⟨(14263360272399 : Int), 999999999999⟩] (
@@ -327,7 +420,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t3 : LpTreeL2Plus :=
    .monoPin 0 false 0 [⟨(1650695101117 : Int), 124999999999⟩, ⟨(13205560808937 : Int), 999999999999⟩, ⟨(185008937689 : Int), 15624999999⟩, ⟨(3610527376501 : Int), 249999999999⟩] (
     .dualChol 0 [⟨(13069863065417 : Int), 999999999999⟩, ⟨(6534931532709 : Int), 499999999999⟩, ⟨(2387756657693 : Int), 199999999999⟩, ⟨(14110566774181 : Int), 999999999999⟩] (vec6Nat 0 168061 152321 57858 59947 22942)))
 private theorem nliLp_7394240696_sol_tan_s1_h3 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x3 nliLp_7394240696_sol_tan_s1_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x4`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t4`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t4 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s1_t2 nliLp_7394240696_sol_tan_s1_t3
 private theorem nliLp_7394240696_sol_tan_s1_h4 : checkLpTreeAnalytic
@@ -335,7 +431,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h4 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x4 nliLp_7394240696_sol_tan_s1_t4 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x2 nliLp_7394240696_sol_tan_s1_x3 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h2 nliLp_7394240696_sol_tan_s1_h3
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x5`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x5 : CBox6 := ⟨vec6 ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t5`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t5 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 2 ⟨(413 : Int), 199⟩ (
@@ -347,7 +446,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t5 : LpTreeL2Plus :=
     .dualChol 0 [⟨(13285431317273 : Int), 999999999999⟩, ⟨(6642715658637 : Int), 499999999999⟩, ⟨(11909682771499 : Int), 999999999999⟩, ⟨(14531511513061 : Int), 999999999999⟩] (vec6Nat 198809 198784 207103 61175 61175 23160)) (
     .k2t 0 [⟨(6731139548103 : Int), 499999999999⟩, ⟨(13462279096207 : Int), 999999999999⟩, ⟨(6035335798787 : Int), 499999999999⟩, ⟨(3680733657437 : Int), 249999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s1_h5 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x5 nliLp_7394240696_sol_tan_s1_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x6`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t6`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t6 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s1_t4 nliLp_7394240696_sol_tan_s1_t5
 private theorem nliLp_7394240696_sol_tan_s1_h6 : checkLpTreeAnalytic
@@ -355,7 +457,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h6 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x6 nliLp_7394240696_sol_tan_s1_t6 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x4 nliLp_7394240696_sol_tan_s1_x5 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h4 nliLp_7394240696_sol_tan_s1_h5
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x7`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t7`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t7 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -366,7 +471,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t7 : LpTreeL2Plus :=
     .dualChol 0 [⟨(13591491424697 : Int), 999999999999⟩, ⟨(6795745712349 : Int), 499999999999⟩, ⟨(12002428392139 : Int), 999999999999⟩, ⟨(3753323452179 : Int), 249999999999⟩] (vec6Nat 169719 176703 78038 61490 52959 20325)) (
     .k2t 0 [⟨(13839076455671 : Int), 999999999999⟩, ⟨(1729884556959 : Int), 124999999999⟩, ⟨(6108105518223 : Int), 499999999999⟩, ⟨(152906593123 : Int), 9999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s1_h7 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x7 nliLp_7394240696_sol_tan_s1_t7 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x8`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t8`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t8 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s1_t6 nliLp_7394240696_sol_tan_s1_t7
 private theorem nliLp_7394240696_sol_tan_s1_h8 : checkLpTreeAnalytic
@@ -374,7 +482,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h8 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x8 nliLp_7394240696_sol_tan_s1_t8 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x6 nliLp_7394240696_sol_tan_s1_x7 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h6 nliLp_7394240696_sol_tan_s1_h7
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x9`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t9`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t9 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -389,7 +500,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t9 : LpTreeL2Plus :=
     .dualChol 0 [⟨(13926330780431 : Int), 999999999999⟩, ⟨(870395673777 : Int), 62499999999⟩, ⟨(12065654314303 : Int), 999999999999⟩, ⟨(15566160861937 : Int), 999999999999⟩] (vec6Nat 178265 86022 81547 61945 63442 23378)) (
     .dualChol 0 [⟨(14189009128573 : Int), 999999999999⟩, ⟨(7094504564287 : Int), 499999999999⟩, ⟨(245858469001 : Int), 19999999999⟩, ⟨(3965003098617 : Int), 249999999999⟩] (vec6Nat 239951 116748 118995 72661 74941 32063)))
 private theorem nliLp_7394240696_sol_tan_s1_h9 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x9 nliLp_7394240696_sol_tan_s1_t9 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x10`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t10`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t10 : LpTreeL2Plus :=
   .bisect 3 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s1_t8 nliLp_7394240696_sol_tan_s1_t9
 private theorem nliLp_7394240696_sol_tan_s1_h10 : checkLpTreeAnalytic
@@ -397,7 +511,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h10 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x10 nliLp_7394240696_sol_tan_s1_t10 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x8 nliLp_7394240696_sol_tan_s1_x9 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h8 nliLp_7394240696_sol_tan_s1_h9
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x11`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t11`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t11 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .concaveSplit 5 0 [⟨(20503456783 : Int), 1562499999⟩, ⟨(13122212341121 : Int), 999999999999⟩, ⟨(5795234867831 : Int), 499999999999⟩, ⟨(7246480607123 : Int), 499999999999⟩] (
@@ -408,7 +525,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t11 : LpTreeL2Plus :=
    .monoPin 0 false 0 [⟨(107175334389 : Int), 7999999999⟩, ⟨(6698458399313 : Int), 499999999999⟩, ⟨(2366150782429 : Int), 199999999999⟩, ⟨(462445120571 : Int), 31249999999⟩] (
     .dualChol 0 [⟨(1326209168249 : Int), 99999999999⟩, ⟨(13262091682491 : Int), 999999999999⟩, ⟨(5981230932407 : Int), 499999999999⟩, ⟨(7222632098523 : Int), 499999999999⟩] (vec6Nat 0 214522 63922 58166 58801 28047)))
 private theorem nliLp_7394240696_sol_tan_s1_h11 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x11 nliLp_7394240696_sol_tan_s1_t11 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x12`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t12`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t12 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .concaveSplit 5 0 [⟨(3407210884657 : Int), 249999999999⟩, ⟨(13628843538629 : Int), 999999999999⟩, ⟨(12062158036157 : Int), 999999999999⟩, ⟨(3006626653987 : Int), 199999999999⟩] (
@@ -416,7 +536,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t12 : LpTreeL2Plus :=
     .k2t 0 [⟨(6839470799169 : Int), 499999999999⟩, ⟨(13678941598339 : Int), 999999999999⟩, ⟨(623945022049 : Int), 49999999999⟩, ⟨(1847734805299 : Int), 124999999999⟩])) (
    .quad 0 [⟨(6956330234421 : Int), 499999999999⟩, ⟨(13912660468843 : Int), 999999999999⟩, ⟨(307827392157 : Int), 24999999999⟩, ⟨(613855901349 : Int), 39999999999⟩])
 private theorem nliLp_7394240696_sol_tan_s1_h12 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x12 nliLp_7394240696_sol_tan_s1_t12 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x13`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t13`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t13 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s1_t11 nliLp_7394240696_sol_tan_s1_t12
 private theorem nliLp_7394240696_sol_tan_s1_h13 : checkLpTreeAnalytic
@@ -424,7 +547,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h13 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x13 nliLp_7394240696_sol_tan_s1_t13 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x11 nliLp_7394240696_sol_tan_s1_x12 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h11 nliLp_7394240696_sol_tan_s1_h12
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x14`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x14 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t14`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t14 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .bisect 4 ⟨(213 : Int), 99⟩ (
@@ -435,7 +561,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t14 : LpTreeL2Plus :=
     .dualChol 0 [⟨(3418381050379 : Int), 249999999999⟩, ⟨(13673524201517 : Int), 999999999999⟩, ⟨(6037295411903 : Int), 499999999999⟩, ⟨(3776032843943 : Int), 249999999999⟩] (vec6Nat 299713 299643 126153 66840 66840 39203)) (
     .k2t 0 [⟨(3546874114071 : Int), 249999999999⟩, ⟨(2837499291257 : Int), 199999999999⟩, ⟨(3138314396143 : Int), 249999999999⟩, ⟨(7826011682357 : Int), 499999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s1_h14 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x14 nliLp_7394240696_sol_tan_s1_t14 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x15`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t15`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t15 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s1_t13 nliLp_7394240696_sol_tan_s1_t14
 private theorem nliLp_7394240696_sol_tan_s1_h15 : checkLpTreeAnalytic
@@ -443,7 +572,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h15 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x15 nliLp_7394240696_sol_tan_s1_t15 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x13 nliLp_7394240696_sol_tan_s1_x14 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h13 nliLp_7394240696_sol_tan_s1_h14
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x16`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t16`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t16 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -457,7 +589,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t16 : LpTreeL2Plus :=
     .dualChol 0 [⟨(357231043221 : Int), 24999999999⟩, ⟨(14289241728841 : Int), 999999999999⟩, ⟨(1549801752731 : Int), 124999999999⟩, ⟨(15957574631293 : Int), 999999999999⟩] (vec6Nat 279310 131320 118241 75127 77481 30757)) (
     .k2t 0 [⟨(14574529991909 : Int), 999999999999⟩, ⟨(1457452999191 : Int), 99999999999⟩, ⟨(12648084934997 : Int), 999999999999⟩, ⟨(16274513708471 : Int), 999999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s1_h16 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x16 nliLp_7394240696_sol_tan_s1_t16 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x17`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t17`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t17 : LpTreeL2Plus :=
   .bisect 3 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s1_t15 nliLp_7394240696_sol_tan_s1_t16
 private theorem nliLp_7394240696_sol_tan_s1_h17 : checkLpTreeAnalytic
@@ -465,7 +600,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h17 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x17 nliLp_7394240696_sol_tan_s1_t17 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x15 nliLp_7394240696_sol_tan_s1_x16 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h15 nliLp_7394240696_sol_tan_s1_h16
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x18`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t18`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t18 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s1_t10 nliLp_7394240696_sol_tan_s1_t17
 private theorem nliLp_7394240696_sol_tan_s1_h18 : checkLpTreeAnalytic
@@ -473,7 +611,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h18 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x18 nliLp_7394240696_sol_tan_s1_t18 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x10 nliLp_7394240696_sol_tan_s1_x17 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h10 nliLp_7394240696_sol_tan_s1_h17
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x19`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t19`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t19 : LpTreeL2Plus :=
   .bisect 3 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -491,7 +632,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t19 : LpTreeL2Plus :=
      .dualChol 0 [⟨(7100414816559 : Int), 499999999999⟩, ⟨(14200829633119 : Int), 999999999999⟩, ⟨(12285952317067 : Int), 999999999999⟩, ⟨(15886550922099 : Int), 999999999999⟩] (vec6Nat 297220 135647 147821 65285 75079 29744))) (
     .dualChol 0 [⟨(14541546163961 : Int), 999999999999⟩, ⟨(7270773081981 : Int), 499999999999⟩, ⟨(2462908727851 : Int), 199999999999⟩, ⟨(16470128859063 : Int), 999999999999⟩] (vec6Nat 116990 106879 114111 72255 66891 32828)))
 private theorem nliLp_7394240696_sol_tan_s1_h19 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x19 nliLp_7394240696_sol_tan_s1_t19 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x20`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t20`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t20 : LpTreeL2Plus :=
   .bisect 0 ⟨(413 : Int), 199⟩ (
    .bisect 1 ⟨(439 : Int), 199⟩ (
@@ -509,7 +653,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t20 : LpTreeL2Plus :=
      .k2t 0 [⟨(3636986224083 : Int), 249999999999⟩, ⟨(14547944896333 : Int), 999999999999⟩, ⟨(12144354199373 : Int), 999999999999⟩, ⟨(8303614611927 : Int), 499999999999⟩])) (
     .dualChol 0 [⟨(7356142130771 : Int), 499999999999⟩, ⟨(14712284261543 : Int), 999999999999⟩, ⟨(12032277468237 : Int), 999999999999⟩, ⟨(16974301614859 : Int), 999999999999⟩] (vec6Nat 410817 388650 181006 44055 45035 50555)))
 private theorem nliLp_7394240696_sol_tan_s1_h20 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x20 nliLp_7394240696_sol_tan_s1_t20 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x21`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x21 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t21`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t21 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s1_t19 nliLp_7394240696_sol_tan_s1_t20
 private theorem nliLp_7394240696_sol_tan_s1_h21 : checkLpTreeAnalytic
@@ -517,7 +664,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h21 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x21 nliLp_7394240696_sol_tan_s1_t21 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x19 nliLp_7394240696_sol_tan_s1_x20 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h19 nliLp_7394240696_sol_tan_s1_h20
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x22`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x22 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t22`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t22 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s1_t18 nliLp_7394240696_sol_tan_s1_t21
 private theorem nliLp_7394240696_sol_tan_s1_h22 : checkLpTreeAnalytic
@@ -525,7 +675,10 @@ private theorem nliLp_7394240696_sol_tan_s1_h22 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x22 nliLp_7394240696_sol_tan_s1_t22 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x18 nliLp_7394240696_sol_tan_s1_x21 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h18 nliLp_7394240696_sol_tan_s1_h21
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x23`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x23 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t23`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t23 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 4 ⟨(213 : Int), 99⟩ (
@@ -549,7 +702,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t23 : LpTreeL2Plus :=
       .k2t 0 [⟨(3636986224083 : Int), 249999999999⟩, ⟨(14547944896333 : Int), 999999999999⟩, ⟨(3036088523629 : Int), 249999999999⟩, ⟨(4151807325133 : Int), 249999999999⟩])) (
      .symPrune 0 1)))
 private theorem nliLp_7394240696_sol_tan_s1_h23 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x23 nliLp_7394240696_sol_tan_s1_t23 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x24`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x24 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t24`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t24 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(413 : Int), 199⟩ (
@@ -563,7 +719,10 @@ noncomputable def nliLp_7394240696_sol_tan_s1_t24 : LpTreeL2Plus :=
      .k2t 0 [⟨(14982146372259 : Int), 999999999999⟩, ⟨(749107318613 : Int), 49999999999⟩, ⟨(2452088355513 : Int), 199999999999⟩, ⟨(17280364210819 : Int), 999999999999⟩])) (
     .dualChol 0 [⟨(151094080267 : Int), 9999999999⟩, ⟨(15109408026701 : Int), 999999999999⟩, ⟨(12037967954321 : Int), 999999999999⟩, ⟨(17654340808011 : Int), 999999999999⟩] (vec6Nat 482496 237526 231766 49151 50421 58673)))
 private theorem nliLp_7394240696_sol_tan_s1_h24 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags (nliLp_7394240696_sol_tan_s1_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s1_x24 nliLp_7394240696_sol_tan_s1_t24 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s1_x25`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_x25 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s1_t25`. -/
 noncomputable def nliLp_7394240696_sol_tan_s1_t25 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s1_t23 nliLp_7394240696_sol_tan_s1_t24
 private theorem nliLp_7394240696_sol_tan_s1_h25 : checkLpTreeAnalytic
@@ -571,10 +730,13 @@ private theorem nliLp_7394240696_sol_tan_s1_h25 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s1_x25 nliLp_7394240696_sol_tan_s1_t25 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s1_x23 nliLp_7394240696_sol_tan_s1_x24 (by decide +kernel) nliLp_7394240696_sol_tan_s1_h23 nliLp_7394240696_sol_tan_s1_h24
+/-- Six-coordinate rational domain for upstream entry `box_nliLp_7394240696_sol_tan_s1`. -/
 noncomputable def box_nliLp_7394240696_sol_tan_s1 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int),
     49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int),
     49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_nliLp_7394240696_sol_tan_s1`. -/
 noncomputable def tree_nliLp_7394240696_sol_tan_s1 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s1_t22 nliLp_7394240696_sol_tan_s1_t25
 theorem cert_nliLp_7394240696_sol_tan_s1 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s1_dags
@@ -585,11 +747,20 @@ theorem cert_nliLp_7394240696_sol_tan_s1 : checkLpTreeAnalytic nliLp_7394240696_
 
 /-! ### Consolidated member: `Cert_nliLp_7394240696_sol_tan_S3` -/
 
+/-- Target expression for the linear-programming inequality checker for upstream entry
+`nliLp_7394240696_sol_tan_s3_dag0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_dag0 : LpAnalyticSpec := LpAnalyticSpec.solTan0 ⟨(6621 : Int), 7999⟩ (vec6 ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩) ⟨(3 : Int), 999999999999⟩
+/-- Ordered target expressions for the linear-programming inequality checker for upstream entry
+`nliLp_7394240696_sol_tan_s3_dags`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_dags : List LpAnalyticSpec := [nliLp_7394240696_sol_tan_s3_dag0]
+/-- Optional domain guard for the interval proof for upstream entry
+`nliLp_7394240696_sol_tan_s3_guard`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_guard : Option LpGuard := none
 
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(413 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t0 : LpTreeL2Plus :=
   .concaveSplit 3 0 [⟨(160991903909 : Int), 12499999999⟩, ⟨(12879352312721 : Int), 999999999999⟩, ⟨(2270324944273 : Int), 199999999999⟩, ⟨(7122079193881 : Int), 499999999999⟩] (
    .monoPin 0 false 0 [⟨(6353919964931 : Int), 499999999999⟩, ⟨(12707839929863 : Int), 999999999999⟩, ⟨(5825301034127 : Int), 499999999999⟩, ⟨(13683634853839 : Int), 999999999999⟩] (
@@ -599,13 +770,19 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t0 : LpTreeL2Plus :=
      .monoPin 1 false 0 [⟨(1236213005239 : Int), 99999999999⟩, ⟨(12362130052391 : Int), 999999999999⟩, ⟨(5953493242881 : Int), 499999999999⟩, ⟨(12801101190613 : Int), 999999999999⟩] (
       .dualChol 0 [⟨(6109698991309 : Int), 499999999999⟩, ⟨(12219397982619 : Int), 999999999999⟩, ⟨(11948246880227 : Int), 999999999999⟩, ⟨(2496932282657 : Int), 199999999999⟩] (vec6Nat 15300 0 92991 0 0 0)))))
 private theorem nliLp_7394240696_sol_tan_s3_h0 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x0 nliLp_7394240696_sol_tan_s3_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x1`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t1`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t1 : LpTreeL2Plus :=
   .concaveSplit 3 0 [⟨(13126821196463 : Int), 999999999999⟩, ⟨(820426324779 : Int), 62499999999⟩, ⟨(2313167027111 : Int), 199999999999⟩, ⟨(14520961643949 : Int), 999999999999⟩] (
    .k2t 0 [⟨(808188836513 : Int), 62499999999⟩, ⟨(12931021384209 : Int), 999999999999⟩, ⟨(5931604683611 : Int), 499999999999⟩, ⟨(695857190067 : Int), 49999999999⟩]) (
    .dualChol 0 [⟨(13202958536179 : Int), 999999999999⟩, ⟨(660147926809 : Int), 49999999999⟩, ⟨(1501640555561 : Int), 124999999999⟩, ⟨(14294092111687 : Int), 999999999999⟩] (vec6Nat 46520 154451 147687 0 55014 55326))
 private theorem nliLp_7394240696_sol_tan_s3_h1 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x1 nliLp_7394240696_sol_tan_s3_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x2`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t2`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t2 : LpTreeL2Plus :=
   .bisect 2 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s3_t0 nliLp_7394240696_sol_tan_s3_t1
 private theorem nliLp_7394240696_sol_tan_s3_h2 : checkLpTreeAnalytic
@@ -613,7 +790,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h2 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x2 nliLp_7394240696_sol_tan_s3_t2 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x0 nliLp_7394240696_sol_tan_s3_x1 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h0 nliLp_7394240696_sol_tan_s3_h1
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x3`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t3`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t3 : LpTreeL2Plus :=
   .bisect 2 ⟨(413 : Int), 199⟩ (
    .concaveSplit 3 0 [⟨(13126821196463 : Int), 999999999999⟩, ⟨(820426324779 : Int), 62499999999⟩, ⟨(11565822561561 : Int), 999999999999⟩, ⟨(1452097165903 : Int), 99999999999⟩] (
@@ -623,7 +803,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t3 : LpTreeL2Plus :=
     .k2t 0 [⟨(411243300343 : Int), 31249999999⟩, ⟨(13159785610977 : Int), 999999999999⟩, ⟨(1208029482007 : Int), 99999999999⟩, ⟨(3539300705241 : Int), 249999999999⟩]) (
     .k2t 0 [⟨(13478289783779 : Int), 999999999999⟩, ⟨(673914489189 : Int), 49999999999⟩, ⟨(12277451278643 : Int), 999999999999⟩, ⟨(14580561755009 : Int), 999999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s3_h3 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x3 nliLp_7394240696_sol_tan_s3_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x4`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t4`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t4 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ nliLp_7394240696_sol_tan_s3_t2 nliLp_7394240696_sol_tan_s3_t3
 private theorem nliLp_7394240696_sol_tan_s3_h4 : checkLpTreeAnalytic
@@ -631,7 +814,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h4 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x4 nliLp_7394240696_sol_tan_s3_t4 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x2 nliLp_7394240696_sol_tan_s3_x3 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h2 nliLp_7394240696_sol_tan_s3_h3
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x5`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t5`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t5 : LpTreeL2Plus :=
   .bisect 2 ⟨(413 : Int), 199⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -643,7 +829,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t5 : LpTreeL2Plus :=
     .dualChol 0 [⟨(13591491424697 : Int), 999999999999⟩, ⟨(6795745712349 : Int), 499999999999⟩, ⟨(3000340536827 : Int), 249999999999⟩, ⟨(7507073079843 : Int), 499999999999⟩] (vec6Nat 78329 176925 169432 19535 52990 61638)) (
     .k2t 0 [⟨(13839076455671 : Int), 999999999999⟩, ⟨(1729884556959 : Int), 124999999999⟩, ⟨(12215151090891 : Int), 999999999999⟩, ⟨(1529150607751 : Int), 99999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s3_h5 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x5 nliLp_7394240696_sol_tan_s3_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x6`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t6`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t6 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t4 nliLp_7394240696_sol_tan_s3_t5
 private theorem nliLp_7394240696_sol_tan_s3_h6 : checkLpTreeAnalytic
@@ -651,7 +840,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h6 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x6 nliLp_7394240696_sol_tan_s3_t6 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x4 nliLp_7394240696_sol_tan_s3_x5 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h4 nliLp_7394240696_sol_tan_s3_h5
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x7`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t7`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t7 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -666,7 +858,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t7 : LpTreeL2Plus :=
     .dualChol 0 [⟨(13926330780431 : Int), 999999999999⟩, ⟨(870395673777 : Int), 62499999999⟩, ⟨(6032255509279 : Int), 499999999999⟩, ⟨(15567046986987 : Int), 999999999999⟩] (vec6Nat 81974 178388 85858 23370 61976 63668)) (
     .dualChol 0 [⟨(14189009128573 : Int), 999999999999⟩, ⟨(7094504564287 : Int), 499999999999⟩, ⟨(12291788325691 : Int), 999999999999⟩, ⟨(991305759501 : Int), 62499999999⟩] (vec6Nat 119531 240115 116526 32046 72694 75158)))
 private theorem nliLp_7394240696_sol_tan_s3_h7 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x7 nliLp_7394240696_sol_tan_s3_t7 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x8`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t8`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t8 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t6 nliLp_7394240696_sol_tan_s3_t7
 private theorem nliLp_7394240696_sol_tan_s3_h8 : checkLpTreeAnalytic
@@ -674,7 +869,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h8 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x8 nliLp_7394240696_sol_tan_s3_t8 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x6 nliLp_7394240696_sol_tan_s3_x7 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h6 nliLp_7394240696_sol_tan_s3_h7
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x9`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x9 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t9`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t9 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -697,7 +895,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t9 : LpTreeL2Plus :=
      .symPrune 0 1) (
      .k2t 0 [⟨(14574529991909 : Int), 999999999999⟩, ⟨(1457452999191 : Int), 99999999999⟩, ⟨(12646922455381 : Int), 999999999999⟩, ⟨(2034427135959 : Int), 124999999999⟩])))
 private theorem nliLp_7394240696_sol_tan_s3_h9 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x9 nliLp_7394240696_sol_tan_s3_t9 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x10`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t10`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t10 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t8 nliLp_7394240696_sol_tan_s3_t9
 private theorem nliLp_7394240696_sol_tan_s3_h10 : checkLpTreeAnalytic
@@ -705,7 +906,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h10 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x10 nliLp_7394240696_sol_tan_s3_t10 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x8 nliLp_7394240696_sol_tan_s3_x9 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h8 nliLp_7394240696_sol_tan_s3_h9
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x11`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t11`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t11 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
@@ -721,7 +925,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t11 : LpTreeL2Plus :=
      .k2t 0 [⟨(14053569635429 : Int), 999999999999⟩, ⟨(1405356963543 : Int), 99999999999⟩, ⟨(6203266323473 : Int), 499999999999⟩, ⟨(15526866608431 : Int), 999999999999⟩])) (
     .dualChol 0 [⟨(1405356100289 : Int), 99999999999⟩, ⟨(14053561002891 : Int), 999999999999⟩, ⟨(239163380049 : Int), 19999999999⟩, ⟨(15874739299679 : Int), 999999999999⟩] (vec6Nat 314589 312273 145230 35616 74502 39973)))
 private theorem nliLp_7394240696_sol_tan_s3_h11 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x11 nliLp_7394240696_sol_tan_s3_t11 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x12`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t12`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t12 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(413 : Int), 199⟩ (
@@ -729,7 +936,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t12 : LpTreeL2Plus :=
     .dualChol 0 [⟨(7100414816559 : Int), 499999999999⟩, ⟨(14200829633119 : Int), 999999999999⟩, ⟨(12284877388321 : Int), 999999999999⟩, ⟨(15887382166097 : Int), 999999999999⟩] (vec6Nat 148372 297389 135407 29727 65317 75284))) (
    .dualChol 0 [⟨(14541546163961 : Int), 999999999999⟩, ⟨(7270773081981 : Int), 499999999999⟩, ⟨(769585725253 : Int), 62499999999⟩, ⟨(16471005112557 : Int), 999999999999⟩] (vec6Nat 114938 117222 106635 32466 74580 67338))
 private theorem nliLp_7394240696_sol_tan_s3_h12 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x12 nliLp_7394240696_sol_tan_s3_t12 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x13`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t13`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t13 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t11 nliLp_7394240696_sol_tan_s3_t12
 private theorem nliLp_7394240696_sol_tan_s3_h13 : checkLpTreeAnalytic
@@ -737,7 +947,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h13 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x13 nliLp_7394240696_sol_tan_s3_t13 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x11 nliLp_7394240696_sol_tan_s3_x12 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h11 nliLp_7394240696_sol_tan_s3_h12
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x14`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x14 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t14`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t14 : LpTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ (
    .symPrune 0 1) (
@@ -747,7 +960,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t14 : LpTreeL2Plus :=
      .symPrune 0 1)) (
     .dualChol 0 [⟨(7356142130771 : Int), 499999999999⟩, ⟨(14712284261543 : Int), 999999999999⟩, ⟨(6015934565963 : Int), 499999999999⟩, ⟨(16974591057727 : Int), 999999999999⟩] (vec6Nat 181686 410686 387577 50423 44055 45123)))
 private theorem nliLp_7394240696_sol_tan_s3_h14 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x14 nliLp_7394240696_sol_tan_s3_t14 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x15`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t15`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t15 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t13 nliLp_7394240696_sol_tan_s3_t14
 private theorem nliLp_7394240696_sol_tan_s3_h15 : checkLpTreeAnalytic
@@ -755,7 +971,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h15 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x15 nliLp_7394240696_sol_tan_s3_t15 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x13 nliLp_7394240696_sol_tan_s3_x14 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h13 nliLp_7394240696_sol_tan_s3_h14
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x16`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t16`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t16 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t10 nliLp_7394240696_sol_tan_s3_t15
 private theorem nliLp_7394240696_sol_tan_s3_h16 : checkLpTreeAnalytic
@@ -763,7 +982,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h16 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x16 nliLp_7394240696_sol_tan_s3_t16 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x10 nliLp_7394240696_sol_tan_s3_x15 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h10 nliLp_7394240696_sol_tan_s3_h15
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x17`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t17`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t17 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
@@ -787,7 +1009,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t17 : LpTreeL2Plus :=
       .k2t 0 [⟨(3636986224083 : Int), 249999999999⟩, ⟨(14547944896333 : Int), 999999999999⟩, ⟨(6072292714657 : Int), 499999999999⟩, ⟨(16607060130063 : Int), 999999999999⟩])) (
      .symPrune 1 2)))
 private theorem nliLp_7394240696_sol_tan_s3_h17 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x17 nliLp_7394240696_sol_tan_s3_t17 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x18`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t18`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t18 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -805,7 +1030,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t18 : LpTreeL2Plus :=
      .k2t 0 [⟨(14982146372259 : Int), 999999999999⟩, ⟨(749107318613 : Int), 49999999999⟩, ⟨(6130019660091 : Int), 499999999999⟩, ⟨(17280649747831 : Int), 999999999999⟩])) (
     .dualChol 0 [⟨(151094080267 : Int), 9999999999⟩, ⟨(15109408026701 : Int), 999999999999⟩, ⟨(6019121524303 : Int), 499999999999⟩, ⟨(1765415322629 : Int), 99999999999⟩] (vec6Nat 232713 482374 236718 58503 49139 50532)))
 private theorem nliLp_7394240696_sol_tan_s3_h18 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x18 nliLp_7394240696_sol_tan_s3_t18 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x19`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t19`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t19 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t17 nliLp_7394240696_sol_tan_s3_t18
 private theorem nliLp_7394240696_sol_tan_s3_h19 : checkLpTreeAnalytic
@@ -813,7 +1041,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h19 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x19 nliLp_7394240696_sol_tan_s3_t19 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x17 nliLp_7394240696_sol_tan_s3_x18 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h17 nliLp_7394240696_sol_tan_s3_h18
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x20`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t20`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t20 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t16 nliLp_7394240696_sol_tan_s3_t19
 private theorem nliLp_7394240696_sol_tan_s3_h20 : checkLpTreeAnalytic
@@ -821,7 +1052,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h20 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x20 nliLp_7394240696_sol_tan_s3_t20 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x16 nliLp_7394240696_sol_tan_s3_x19 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h16 nliLp_7394240696_sol_tan_s3_h19
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x21`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x21 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t21`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t21 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(239 : Int), 99⟩ (
@@ -837,7 +1071,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t21 : LpTreeL2Plus :=
     .dualChol 0 [⟨(57782285267 : Int), 3999999999⟩, ⟨(14445571316751 : Int), 999999999999⟩, ⟨(12236311154877 : Int), 999999999999⟩, ⟨(16359148836529 : Int), 999999999999⟩] (vec6Nat 97966 98918 94817 31124 73386 62026)) (
     .dualChol 0 [⟨(2946754612171 : Int), 199999999999⟩, ⟨(1841721632607 : Int), 124999999999⟩, ⟨(12479316588257 : Int), 999999999999⟩, ⟨(8343182766601 : Int), 499999999999⟩] (vec6Nat 125780 120800 116044 43074 91135 75302)))
 private theorem nliLp_7394240696_sol_tan_s3_h21 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x21 nliLp_7394240696_sol_tan_s3_t21 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x22`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x22 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t22`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t22 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -851,7 +1088,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t22 : LpTreeL2Plus :=
     .dualChol 0 [⟨(14872603087083 : Int), 999999999999⟩, ⟨(3718150771771 : Int), 249999999999⟩, ⟨(12619173170353 : Int), 999999999999⟩, ⟨(16826916344611 : Int), 999999999999⟩] (vec6Nat 149295 149345 141079 79664 86961 37947)) (
     .k2t 0 [⟨(15217410194917 : Int), 999999999999⟩, ⟨(7608705097459 : Int), 499999999999⟩, ⟨(12920262150197 : Int), 999999999999⟩, ⟨(17210635434257 : Int), 999999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s3_h22 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x22 nliLp_7394240696_sol_tan_s3_t22 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x23`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x23 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t23`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t23 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t21 nliLp_7394240696_sol_tan_s3_t22
 private theorem nliLp_7394240696_sol_tan_s3_h23 : checkLpTreeAnalytic
@@ -859,7 +1099,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h23 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x23 nliLp_7394240696_sol_tan_s3_t23 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x21 nliLp_7394240696_sol_tan_s3_x22 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h21 nliLp_7394240696_sol_tan_s3_h22
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x24`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x24 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t24`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t24 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 4 ⟨(213 : Int), 99⟩ (
@@ -877,7 +1120,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t24 : LpTreeL2Plus :=
      .k2t 0 [⟨(3784474900473 : Int), 249999999999⟩, ⟨(15137899601893 : Int), 999999999999⟩, ⟨(3180355138647 : Int), 249999999999⟩, ⟨(8609260534263 : Int), 499999999999⟩])) (
     .dualChol 0 [⟨(15564007632223 : Int), 999999999999⟩, ⟨(486375238507 : Int), 31249999999⟩, ⟨(12789958462689 : Int), 999999999999⟩, ⟨(179135041149 : Int), 9999999999⟩] (vec6Nat 143897 156932 143292 32745 80718 38409)))
 private theorem nliLp_7394240696_sol_tan_s3_h24 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x24 nliLp_7394240696_sol_tan_s3_t24 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x25`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x25 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t25`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t25 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t23 nliLp_7394240696_sol_tan_s3_t24
 private theorem nliLp_7394240696_sol_tan_s3_h25 : checkLpTreeAnalytic
@@ -885,7 +1131,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h25 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x25 nliLp_7394240696_sol_tan_s3_t25 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x23 nliLp_7394240696_sol_tan_s3_x24 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h23 nliLp_7394240696_sol_tan_s3_h24
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x26`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x26 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t26`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t26 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 4 ⟨(213 : Int), 99⟩ (
@@ -903,7 +1152,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t26 : LpTreeL2Plus :=
      .k2t 0 [⟨(1901834473851 : Int), 124999999999⟩, ⟨(15214675790809 : Int), 999999999999⟩, ⟨(12803312510037 : Int), 999999999999⟩, ⟨(135101575739 : Int), 7812499999⟩])) (
     .dualChol 0 [⟨(15631689497561 : Int), 999999999999⟩, ⟨(7815844748781 : Int), 499999999999⟩, ⟨(1287266292167 : Int), 99999999999⟩, ⟨(17972033340761 : Int), 999999999999⟩] (vec6Nat 193740 176868 179722 45352 97215 45103)))
 private theorem nliLp_7394240696_sol_tan_s3_h26 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x26 nliLp_7394240696_sol_tan_s3_t26 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x27`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x27 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t27`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t27 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 4 ⟨(213 : Int), 99⟩ (
@@ -915,7 +1167,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t27 : LpTreeL2Plus :=
     .dualChol 0 [⟨(7869604298241 : Int), 499999999999⟩, ⟨(15739208596483 : Int), 999999999999⟩, ⟨(6361841166447 : Int), 499999999999⟩, ⟨(18263441142863 : Int), 999999999999⟩] (vec6Nat 202137 426425 201285 45788 52418 45938)) (
     .k2t 0 [⟨(16019871453267 : Int), 999999999999⟩, ⟨(4004967863317 : Int), 249999999999⟩, ⟨(12960724728659 : Int), 999999999999⟩, ⟨(18582039104101 : Int), 999999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s3_h27 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x27 nliLp_7394240696_sol_tan_s3_t27 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x28`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x28 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t28`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t28 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t26 nliLp_7394240696_sol_tan_s3_t27
 private theorem nliLp_7394240696_sol_tan_s3_h28 : checkLpTreeAnalytic
@@ -923,7 +1178,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h28 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x28 nliLp_7394240696_sol_tan_s3_t28 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x26 nliLp_7394240696_sol_tan_s3_x27 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h26 nliLp_7394240696_sol_tan_s3_h27
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x29`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x29 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t29`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t29 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t25 nliLp_7394240696_sol_tan_s3_t28
 private theorem nliLp_7394240696_sol_tan_s3_h29 : checkLpTreeAnalytic
@@ -931,7 +1189,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h29 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x29 nliLp_7394240696_sol_tan_s3_t29 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x25 nliLp_7394240696_sol_tan_s3_x28 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h25 nliLp_7394240696_sol_tan_s3_h28
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x30`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x30 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t30`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t30 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s3_t20 nliLp_7394240696_sol_tan_s3_t29
 private theorem nliLp_7394240696_sol_tan_s3_h30 : checkLpTreeAnalytic
@@ -939,7 +1200,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h30 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x30 nliLp_7394240696_sol_tan_s3_t30 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x20 nliLp_7394240696_sol_tan_s3_x29 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h20 nliLp_7394240696_sol_tan_s3_h29
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x31`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x31 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t31`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t31 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 3 ⟨(239 : Int), 99⟩ (
@@ -955,7 +1219,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t31 : LpTreeL2Plus :=
     .dualChol 0 [⟨(57782285267 : Int), 3999999999⟩, ⟨(14445571316751 : Int), 999999999999⟩, ⟨(12236164198041 : Int), 999999999999⟩, ⟨(16359258756229 : Int), 999999999999⟩] (vec6Nat 95317 97863 98537 61798 31127 73627)) (
     .dualChol 0 [⟨(2946754612171 : Int), 199999999999⟩, ⟨(1841721632607 : Int), 124999999999⟩, ⟨(3119797906067 : Int), 249999999999⟩, ⟨(16686458989923 : Int), 999999999999⟩] (vec6Nat 116635 125682 120333 75041 43070 91345)))
 private theorem nliLp_7394240696_sol_tan_s3_h31 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x31 nliLp_7394240696_sol_tan_s3_t31 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x32`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x32 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t32`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t32 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ (
    .bisect 0 ⟨(413 : Int), 199⟩ (
@@ -969,7 +1236,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t32 : LpTreeL2Plus :=
     .dualChol 0 [⟨(14872603087083 : Int), 999999999999⟩, ⟨(3718150771771 : Int), 249999999999⟩, ⟨(788607906533 : Int), 62499999999⟩, ⟨(16828001159639 : Int), 999999999999⟩] (vec6Nat 149524 141729 149095 79710 37925 87228)) (
     .k2t 0 [⟨(15217410194917 : Int), 999999999999⟩, ⟨(7608705097459 : Int), 499999999999⟩, ⟨(6459439692967 : Int), 499999999999⟩, ⟨(17211673407673 : Int), 999999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s3_h32 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x32 nliLp_7394240696_sol_tan_s3_t32 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x33`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x33 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t33`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t33 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t31 nliLp_7394240696_sol_tan_s3_t32
 private theorem nliLp_7394240696_sol_tan_s3_h33 : checkLpTreeAnalytic
@@ -977,7 +1247,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h33 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x33 nliLp_7394240696_sol_tan_s3_t33 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x31 nliLp_7394240696_sol_tan_s3_x32 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h31 nliLp_7394240696_sol_tan_s3_h32
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x34`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x34 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t34`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t34 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
@@ -995,7 +1268,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t34 : LpTreeL2Plus :=
      .k2t 0 [⟨(3784474900473 : Int), 249999999999⟩, ⟨(15137899601893 : Int), 999999999999⟩, ⟨(12719304512191 : Int), 999999999999⟩, ⟨(17220084246023 : Int), 999999999999⟩])) (
     .dualChol 0 [⟨(15564007632223 : Int), 999999999999⟩, ⟨(486375238507 : Int), 31249999999⟩, ⟨(6393939961083 : Int), 499999999999⟩, ⟨(3582997595579 : Int), 199999999999⟩] (vec6Nat 137844 141708 151183 36785 36078 82408)))
 private theorem nliLp_7394240696_sol_tan_s3_h34 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x34 nliLp_7394240696_sol_tan_s3_t34 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x35`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x35 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t35`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t35 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t33 nliLp_7394240696_sol_tan_s3_t34
 private theorem nliLp_7394240696_sol_tan_s3_h35 : checkLpTreeAnalytic
@@ -1003,7 +1279,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h35 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x35 nliLp_7394240696_sol_tan_s3_t35 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x33 nliLp_7394240696_sol_tan_s3_x34 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h33 nliLp_7394240696_sol_tan_s3_h34
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x36`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x36 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t36`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t36 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
@@ -1021,7 +1300,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t36 : LpTreeL2Plus :=
      .k2t 0 [⟨(1901834473851 : Int), 124999999999⟩, ⟨(15214675790809 : Int), 999999999999⟩, ⟨(800107108321 : Int), 62499999999⟩, ⟨(17294185275221 : Int), 999999999999⟩])) (
     .dualChol 0 [⟨(15631689497561 : Int), 999999999999⟩, ⟨(7815844748781 : Int), 499999999999⟩, ⟨(12870477682601 : Int), 999999999999⟩, ⟨(3594719668169 : Int), 199999999999⟩] (vec6Nat 194126 180717 176460 45388 45046 97650)))
 private theorem nliLp_7394240696_sol_tan_s3_h36 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x36 nliLp_7394240696_sol_tan_s3_t36 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x37`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x37 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t37`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t37 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(213 : Int), 99⟩ (
@@ -1033,7 +1315,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t37 : LpTreeL2Plus :=
     .dualChol 0 [⟨(7869604298241 : Int), 499999999999⟩, ⟨(15739208596483 : Int), 999999999999⟩, ⟨(2544635533571 : Int), 199999999999⟩, ⟨(2282974090001 : Int), 124999999999⟩] (vec6Nat 202075 202019 425281 45790 45790 52517)) (
     .k2t 0 [⟨(16019871453267 : Int), 999999999999⟩, ⟨(4004967863317 : Int), 249999999999⟩, ⟨(3240065164251 : Int), 249999999999⟩, ⟨(4645590694821 : Int), 249999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s3_h37 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x37 nliLp_7394240696_sol_tan_s3_t37 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x38`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x38 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t38`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t38 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t36 nliLp_7394240696_sol_tan_s3_t37
 private theorem nliLp_7394240696_sol_tan_s3_h38 : checkLpTreeAnalytic
@@ -1041,7 +1326,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h38 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x38 nliLp_7394240696_sol_tan_s3_t38 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x36 nliLp_7394240696_sol_tan_s3_x37 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h36 nliLp_7394240696_sol_tan_s3_h37
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x39`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x39 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t39`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t39 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t35 nliLp_7394240696_sol_tan_s3_t38
 private theorem nliLp_7394240696_sol_tan_s3_h39 : checkLpTreeAnalytic
@@ -1049,7 +1337,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h39 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x39 nliLp_7394240696_sol_tan_s3_t39 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x35 nliLp_7394240696_sol_tan_s3_x38 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h35 nliLp_7394240696_sol_tan_s3_h38
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x40`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x40 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t40`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t40 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(239 : Int), 99⟩ (
@@ -1061,7 +1352,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t40 : LpTreeL2Plus :=
     .dualChol 0 [⟨(3881388397957 : Int), 249999999999⟩, ⟨(15525553591829 : Int), 999999999999⟩, ⟨(12801115830193 : Int), 999999999999⟩, ⟨(4459659895717 : Int), 249999999999⟩] (vec6Nat 126087 129693 110791 76941 39477 36715)) (
     .k2t 0 [⟨(795271600563 : Int), 49999999999⟩, ⟨(15905432011261 : Int), 999999999999⟩, ⟨(13142740776687 : Int), 999999999999⟩, ⟨(9127347640559 : Int), 499999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s3_h40 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x40 nliLp_7394240696_sol_tan_s3_t40 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x41`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x41 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t41`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t41 : LpTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ (
    .bisect 5 ⟨(239 : Int), 99⟩ (
@@ -1071,7 +1365,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t41 : LpTreeL2Plus :=
     .k2t 0 [⟨(1606974647307 : Int), 99999999999⟩, ⟨(16069746473071 : Int), 999999999999⟩, ⟨(530956220887 : Int), 39999999999⟩, ⟨(18446596857033 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(8245481147707 : Int), 499999999999⟩, ⟨(3298192459083 : Int), 199999999999⟩, ⟨(13665981514653 : Int), 999999999999⟩, ⟨(9449135199831 : Int), 499999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s3_h41 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x41 nliLp_7394240696_sol_tan_s3_t41 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x42`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x42 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t42`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t42 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t40 nliLp_7394240696_sol_tan_s3_t41
 private theorem nliLp_7394240696_sol_tan_s3_h42 : checkLpTreeAnalytic
@@ -1079,7 +1376,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h42 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x42 nliLp_7394240696_sol_tan_s3_t42 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x40 nliLp_7394240696_sol_tan_s3_x41 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h40 nliLp_7394240696_sol_tan_s3_h41
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x43`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x43 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t43`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t43 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
@@ -1095,7 +1395,10 @@ noncomputable def nliLp_7394240696_sol_tan_s3_t43 : LpTreeL2Plus :=
      .k2t 0 [⟨(8245481147707 : Int), 499999999999⟩, ⟨(3298192459083 : Int), 199999999999⟩, ⟨(13663884321753 : Int), 999999999999⟩, ⟨(2362473346739 : Int), 124999999999⟩])) (
     .dualChol 0 [⟨(1055554348757 : Int), 62499999999⟩, ⟨(16888869580113 : Int), 999999999999⟩, ⟨(13508818009307 : Int), 999999999999⟩, ⟨(9848599740313 : Int), 499999999999⟩] (vec6Nat 217557 217435 216581 53914 53914 54070)))
 private theorem nliLp_7394240696_sol_tan_s3_h43 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags (nliLp_7394240696_sol_tan_s3_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s3_x43 nliLp_7394240696_sol_tan_s3_t43 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x44`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x44 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t44`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t44 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s3_t42 nliLp_7394240696_sol_tan_s3_t43
 private theorem nliLp_7394240696_sol_tan_s3_h44 : checkLpTreeAnalytic
@@ -1103,7 +1406,10 @@ private theorem nliLp_7394240696_sol_tan_s3_h44 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x44 nliLp_7394240696_sol_tan_s3_t44 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x42 nliLp_7394240696_sol_tan_s3_x43 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h42 nliLp_7394240696_sol_tan_s3_h43
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s3_x45`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_x45 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s3_t45`. -/
 noncomputable def nliLp_7394240696_sol_tan_s3_t45 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s3_t39 nliLp_7394240696_sol_tan_s3_t44
 private theorem nliLp_7394240696_sol_tan_s3_h45 : checkLpTreeAnalytic
@@ -1111,10 +1417,13 @@ private theorem nliLp_7394240696_sol_tan_s3_h45 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s3_x45 nliLp_7394240696_sol_tan_s3_t45 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s3_x39 nliLp_7394240696_sol_tan_s3_x44 (by decide +kernel) nliLp_7394240696_sol_tan_s3_h39 nliLp_7394240696_sol_tan_s3_h44
+/-- Six-coordinate rational domain for upstream entry `box_nliLp_7394240696_sol_tan_s3`. -/
 noncomputable def box_nliLp_7394240696_sol_tan_s3 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_nliLp_7394240696_sol_tan_s3`. -/
 noncomputable def tree_nliLp_7394240696_sol_tan_s3 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s3_t30 nliLp_7394240696_sol_tan_s3_t45
 theorem cert_nliLp_7394240696_sol_tan_s3 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s3_dags
@@ -1125,11 +1434,20 @@ theorem cert_nliLp_7394240696_sol_tan_s3 : checkLpTreeAnalytic nliLp_7394240696_
 
 /-! ### Consolidated member: `Cert_nliLp_7394240696_sol_tan_S6` -/
 
+/-- Target expression for the linear-programming inequality checker for upstream entry
+`nliLp_7394240696_sol_tan_s6_dag0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_dag0 : LpAnalyticSpec := LpAnalyticSpec.solTan0 ⟨(6621 : Int), 7999⟩ (vec6 ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(-19 : Int), 99⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩ ⟨(49 : Int), 499⟩) ⟨(3 : Int), 999999999999⟩
+/-- Ordered target expressions for the linear-programming inequality checker for upstream entry
+`nliLp_7394240696_sol_tan_s6_dags`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_dags : List LpAnalyticSpec := [nliLp_7394240696_sol_tan_s6_dag0]
+/-- Optional domain guard for the interval proof for upstream entry
+`nliLp_7394240696_sol_tan_s6_guard`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_guard : Option LpGuard := none
 
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t0`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t0 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
@@ -1163,7 +1481,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t0 : LpTreeL2Plus :=
        .k2t 0 [⟨(15564043267683 : Int), 999999999999⟩, ⟨(3891010816921 : Int), 249999999999⟩, ⟨(12428965571681 : Int), 999999999999⟩, ⟨(18165893880969 : Int), 999999999999⟩])) (
       .symPrune 1 2))))
 private theorem nliLp_7394240696_sol_tan_s6_h0 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x0 nliLp_7394240696_sol_tan_s6_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x1`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t1`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t1 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
@@ -1199,7 +1520,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t1 : LpTreeL2Plus :=
       .dualChol 0 [⟨(651759940373 : Int), 39999999999⟩, ⟨(8146999254663 : Int), 499999999999⟩, ⟨(12774692354021 : Int), 999999999999⟩, ⟨(1917800850203 : Int), 99999999999⟩] (vec6Nat 274237 258051 274631 60221 60701 53694)) (
       .symPrune 1 2))))
 private theorem nliLp_7394240696_sol_tan_s6_h1 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x1 nliLp_7394240696_sol_tan_s6_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x2`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t2`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t2 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t0 nliLp_7394240696_sol_tan_s6_t1
 private theorem nliLp_7394240696_sol_tan_s6_h2 : checkLpTreeAnalytic
@@ -1207,7 +1531,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h2 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x2 nliLp_7394240696_sol_tan_s6_t2 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x0 nliLp_7394240696_sol_tan_s6_x1 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h0 nliLp_7394240696_sol_tan_s6_h1
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x3`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t3`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t3 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
@@ -1241,7 +1568,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t3 : LpTreeL2Plus :=
       .dualChol 0 [⟨(8201114225947 : Int), 499999999999⟩, ⟨(3280445690379 : Int), 199999999999⟩, ⟨(12915706136213 : Int), 999999999999⟩, ⟨(3853573569451 : Int), 199999999999⟩] (vec6Nat 267214 256537 266154 52581 58737 52756)) (
       .symPrune 1 2))))
 private theorem nliLp_7394240696_sol_tan_s6_h3 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x3 nliLp_7394240696_sol_tan_s6_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x4`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t4`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t4 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ (
    .bisect 0 ⟨(213 : Int), 99⟩ (
@@ -1271,7 +1601,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t4 : LpTreeL2Plus :=
       .k2t 0 [⟨(8695313982601 : Int), 499999999999⟩, ⟨(17390627965203 : Int), 999999999999⟩, ⟨(3476509363801 : Int), 249999999999⟩, ⟨(20285216398713 : Int), 999999999999⟩]) (
       .symPrune 1 2))))
 private theorem nliLp_7394240696_sol_tan_s6_h4 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x4 nliLp_7394240696_sol_tan_s6_t4 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x5`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t5`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t5 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t3 nliLp_7394240696_sol_tan_s6_t4
 private theorem nliLp_7394240696_sol_tan_s6_h5 : checkLpTreeAnalytic
@@ -1279,7 +1612,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h5 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x5 nliLp_7394240696_sol_tan_s6_t5 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x3 nliLp_7394240696_sol_tan_s6_x4 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h3 nliLp_7394240696_sol_tan_s6_h4
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x6`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t6`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t6 : LpTreeL2Plus :=
   .bisect 3 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t2 nliLp_7394240696_sol_tan_s6_t5
 private theorem nliLp_7394240696_sol_tan_s6_h6 : checkLpTreeAnalytic
@@ -1287,7 +1623,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h6 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x6 nliLp_7394240696_sol_tan_s6_t6 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x2 nliLp_7394240696_sol_tan_s6_x5 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h2 nliLp_7394240696_sol_tan_s6_h5
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x7`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t7`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t7 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -1303,7 +1642,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t7 : LpTreeL2Plus :=
      .k2t 0 [⟨(15366688545031 : Int), 999999999999⟩, ⟨(1920836068129 : Int), 124999999999⟩, ⟨(586072970217 : Int), 49999999999⟩, ⟨(4574915457637 : Int), 249999999999⟩])) (
     .dualChol 0 [⟨(7779207756213 : Int), 499999999999⟩, ⟨(15558415512427 : Int), 999999999999⟩, ⟨(10940691341661 : Int), 999999999999⟩, ⟨(19090046083787 : Int), 999999999999⟩] (vec6Nat 435035 396878 203956 78092 84108 87767)))
 private theorem nliLp_7394240696_sol_tan_s6_h7 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x7 nliLp_7394240696_sol_tan_s6_t7 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x8`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t8`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t8 : LpTreeL2Plus :=
   .bisect 1 ⟨(239 : Int), 99⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
@@ -1317,7 +1659,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t8 : LpTreeL2Plus :=
     .dualChol 0 [⟨(7792291411021 : Int), 499999999999⟩, ⟨(15584582822043 : Int), 999999999999⟩, ⟨(746774086943 : Int), 62499999999⟩, ⟨(18520111501291 : Int), 999999999999⟩] (vec6Nat 351066 311413 317115 55504 64263 80448)) (
     .k2t 0 [⟨(15835408874847 : Int), 999999999999⟩, ⟨(494856527339 : Int), 31249999999⟩, ⟨(12087389190559 : Int), 999999999999⟩, ⟨(18852463261419 : Int), 999999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s6_h8 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x8 nliLp_7394240696_sol_tan_s6_t8 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x9`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x9 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t9`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t9 : LpTreeL2Plus :=
   .bisect 1 ⟨(239 : Int), 99⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
@@ -1327,7 +1672,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t9 : LpTreeL2Plus :=
     .k2t 0 [⟨(4052253337813 : Int), 249999999999⟩, ⟨(16209013351253 : Int), 999999999999⟩, ⟨(1252475906403 : Int), 99999999999⟩, ⟨(479970466559 : Int), 24999999999⟩]) (
     .k2t 0 [⟨(8254979994381 : Int), 499999999999⟩, ⟨(16509959988763 : Int), 999999999999⟩, ⟨(6360726014727 : Int), 499999999999⟩, ⟨(9789308146179 : Int), 499999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s6_h9 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x9 nliLp_7394240696_sol_tan_s6_t9 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x10`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t10`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t10 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s6_t8 nliLp_7394240696_sol_tan_s6_t9
 private theorem nliLp_7394240696_sol_tan_s6_h10 : checkLpTreeAnalytic
@@ -1335,7 +1683,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h10 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x10 nliLp_7394240696_sol_tan_s6_t10 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x8 nliLp_7394240696_sol_tan_s6_x9 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h8 nliLp_7394240696_sol_tan_s6_h9
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x11`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t11`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t11 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t7 nliLp_7394240696_sol_tan_s6_t10
 private theorem nliLp_7394240696_sol_tan_s6_h11 : checkLpTreeAnalytic
@@ -1343,7 +1694,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h11 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x11 nliLp_7394240696_sol_tan_s6_t11 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x7 nliLp_7394240696_sol_tan_s6_x10 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h7 nliLp_7394240696_sol_tan_s6_h10
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x12`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t12`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t12 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -1357,7 +1711,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t12 : LpTreeL2Plus :=
     .dualChol 0 [⟨(7792291411021 : Int), 499999999999⟩, ⟨(15584582822043 : Int), 999999999999⟩, ⟨(5974318003129 : Int), 499999999999⟩, ⟨(462998745317 : Int), 24999999999⟩] (vec6Nat 351087 318307 310254 55486 80234 64402)) (
     .k2t 0 [⟨(15835408874847 : Int), 999999999999⟩, ⟨(494856527339 : Int), 31249999999⟩, ⟨(3868018269 : Int), 319999999⟩, ⟨(9426177805029 : Int), 499999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s6_h12 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x12 nliLp_7394240696_sol_tan_s6_t12 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x13`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x13 : CBox6 := ⟨vec6 ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t13`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t13 : LpTreeL2Plus :=
   .bisect 2 ⟨(239 : Int), 99⟩ (
    .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -1367,7 +1724,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t13 : LpTreeL2Plus :=
     .k2t 0 [⟨(4052253337813 : Int), 249999999999⟩, ⟨(16209013351253 : Int), 999999999999⟩, ⟨(6262498013437 : Int), 499999999999⟩, ⟨(19198664072507 : Int), 999999999999⟩]) (
     .k2t 0 [⟨(8254979994381 : Int), 499999999999⟩, ⟨(16509959988763 : Int), 999999999999⟩, ⟨(6360804642321 : Int), 499999999999⟩, ⟨(9789257056463 : Int), 499999999999⟩]))
 private theorem nliLp_7394240696_sol_tan_s6_h13 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x13 nliLp_7394240696_sol_tan_s6_t13 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x14`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x14 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t14`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t14 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ nliLp_7394240696_sol_tan_s6_t12 nliLp_7394240696_sol_tan_s6_t13
 private theorem nliLp_7394240696_sol_tan_s6_h14 : checkLpTreeAnalytic
@@ -1375,7 +1735,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h14 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x14 nliLp_7394240696_sol_tan_s6_t14 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x12 nliLp_7394240696_sol_tan_s6_x13 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h12 nliLp_7394240696_sol_tan_s6_h13
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x15`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t15`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t15 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -1393,7 +1756,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t15 : LpTreeL2Plus :=
      .k2t 0 [⟨(17128030359079 : Int), 999999999999⟩, ⟨(428200758977 : Int), 24999999999⟩, ⟨(6707133197091 : Int), 499999999999⟩, ⟨(2521148997323 : Int), 124999999999⟩]) (
      .k2t 0 [⟨(17557629558251 : Int), 999999999999⟩, ⟨(4389407389563 : Int), 249999999999⟩, ⟨(13750000837027 : Int), 999999999999⟩, ⟨(20675545661273 : Int), 999999999999⟩])))
 private theorem nliLp_7394240696_sol_tan_s6_h15 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x15 nliLp_7394240696_sol_tan_s6_t15 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x16`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t16`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t16 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t14 nliLp_7394240696_sol_tan_s6_t15
 private theorem nliLp_7394240696_sol_tan_s6_h16 : checkLpTreeAnalytic
@@ -1401,7 +1767,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h16 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x16 nliLp_7394240696_sol_tan_s6_t16 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x14 nliLp_7394240696_sol_tan_s6_x15 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h14 nliLp_7394240696_sol_tan_s6_h15
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x17`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t17`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t17 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t11 nliLp_7394240696_sol_tan_s6_t16
 private theorem nliLp_7394240696_sol_tan_s6_h17 : checkLpTreeAnalytic
@@ -1409,7 +1778,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h17 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x17 nliLp_7394240696_sol_tan_s6_t17 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x11 nliLp_7394240696_sol_tan_s6_x16 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h11 nliLp_7394240696_sol_tan_s6_h16
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x18`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t18`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t18 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -1427,7 +1799,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t18 : LpTreeL2Plus :=
      .k2t 0 [⟨(1629148894759 : Int), 99999999999⟩, ⟨(16291488947591 : Int), 999999999999⟩, ⟨(3159456987173 : Int), 249999999999⟩, ⟨(770569170417 : Int), 39999999999⟩])) (
     .dualChol 0 [⟨(16508797544327 : Int), 999999999999⟩, ⟨(2063599693041 : Int), 124999999999⟩, ⟨(5958867613069 : Int), 499999999999⟩, ⟨(20076064848443 : Int), 999999999999⟩] (vec6Nat 393864 362635 185225 65064 76734 79784)))
 private theorem nliLp_7394240696_sol_tan_s6_h18 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x18 nliLp_7394240696_sol_tan_s6_t18 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x19`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t19`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t19 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -1443,7 +1818,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t19 : LpTreeL2Plus :=
      .k2t 0 [⟨(4295625615411 : Int), 249999999999⟩, ⟨(3436500492329 : Int), 199999999999⟩, ⟨(6743200100107 : Int), 499999999999⟩, ⟨(4042740611657 : Int), 199999999999⟩])) (
     .dualChol 0 [⟨(17518365402137 : Int), 999999999999⟩, ⟨(8759182701069 : Int), 499999999999⟩, ⟨(6461841653433 : Int), 499999999999⟩, ⟨(21136808238461 : Int), 999999999999⟩] (vec6Nat 369440 342781 167144 63884 70134 75017)))
 private theorem nliLp_7394240696_sol_tan_s6_h19 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x19 nliLp_7394240696_sol_tan_s6_t19 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x20`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t20`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t20 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t18 nliLp_7394240696_sol_tan_s6_t19
 private theorem nliLp_7394240696_sol_tan_s6_h20 : checkLpTreeAnalytic
@@ -1451,7 +1829,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h20 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x20 nliLp_7394240696_sol_tan_s6_t20 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x18 nliLp_7394240696_sol_tan_s6_x19 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h18 nliLp_7394240696_sol_tan_s6_h19
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x21`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x21 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t21`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t21 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
@@ -1467,7 +1848,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t21 : LpTreeL2Plus :=
      .k2t 0 [⟨(4295625615411 : Int), 249999999999⟩, ⟨(3436500492329 : Int), 199999999999⟩, ⟨(6743329163823 : Int), 499999999999⟩, ⟨(20213530835611 : Int), 999999999999⟩])) (
     .dualChol 0 [⟨(17518365402137 : Int), 999999999999⟩, ⟨(8759182701069 : Int), 499999999999⟩, ⟨(6460618314437 : Int), 499999999999⟩, ⟨(21138304016791 : Int), 999999999999⟩] (vec6Nat 369215 168159 340797 63933 74184 70829)))
 private theorem nliLp_7394240696_sol_tan_s6_h21 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x21 nliLp_7394240696_sol_tan_s6_t21 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x22`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x22 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t22`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t22 : LpTreeL2Plus :=
   .bisect 0 ⟨(213 : Int), 99⟩ (
    .bisect 1 ⟨(239 : Int), 99⟩ (
@@ -1481,7 +1865,10 @@ noncomputable def nliLp_7394240696_sol_tan_s6_t22 : LpTreeL2Plus :=
     .dualChol 0 [⟨(18167022747749 : Int), 999999999999⟩, ⟨(72668090991 : Int), 3999999999⟩, ⟨(3419663202501 : Int), 249999999999⟩, ⟨(5437002209041 : Int), 249999999999⟩] (vec6Nat 311881 293192 141548 57232 59660 66232)) (
     .dualChol 0 [⟨(18630949972601 : Int), 999999999999⟩, ⟨(9315474986301 : Int), 499999999999⟩, ⟨(1401081025793 : Int), 99999999999⟩, ⟨(22314161191483 : Int), 999999999999⟩] (vec6Nat 422444 391148 189589 69783 79530 81736)))
 private theorem nliLp_7394240696_sol_tan_s6_h22 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags (nliLp_7394240696_sol_tan_s6_guard) [(0, 1), (1, 2)] nliLp_7394240696_sol_tan_s6_x22 nliLp_7394240696_sol_tan_s6_t22 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x23`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x23 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t23`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t23 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t21 nliLp_7394240696_sol_tan_s6_t22
 private theorem nliLp_7394240696_sol_tan_s6_h23 : checkLpTreeAnalytic
@@ -1489,7 +1876,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h23 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x23 nliLp_7394240696_sol_tan_s6_t23 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x21 nliLp_7394240696_sol_tan_s6_x22 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h21 nliLp_7394240696_sol_tan_s6_h22
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x24`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x24 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t24`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t24 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t20 nliLp_7394240696_sol_tan_s6_t23
 private theorem nliLp_7394240696_sol_tan_s6_h24 : checkLpTreeAnalytic
@@ -1497,7 +1887,10 @@ private theorem nliLp_7394240696_sol_tan_s6_h24 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x24 nliLp_7394240696_sol_tan_s6_t24 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x20 nliLp_7394240696_sol_tan_s6_x23 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h20 nliLp_7394240696_sol_tan_s6_h23
+/-- Six-coordinate rational domain for upstream entry `nliLp_7394240696_sol_tan_s6_x25`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_x25 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7394240696_sol_tan_s6_t25`. -/
 noncomputable def nliLp_7394240696_sol_tan_s6_t25 : LpTreeL2Plus :=
   .bisect 3 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t17 nliLp_7394240696_sol_tan_s6_t24
 private theorem nliLp_7394240696_sol_tan_s6_h25 : checkLpTreeAnalytic
@@ -1505,10 +1898,13 @@ private theorem nliLp_7394240696_sol_tan_s6_h25 : checkLpTreeAnalytic
     nliLp_7394240696_sol_tan_s6_x25 nliLp_7394240696_sol_tan_s6_t25 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7394240696_sol_tan_s6_x17 nliLp_7394240696_sol_tan_s6_x24 (by decide +kernel) nliLp_7394240696_sol_tan_s6_h17 nliLp_7394240696_sol_tan_s6_h24
+/-- Six-coordinate rational domain for upstream entry `box_nliLp_7394240696_sol_tan_s6`. -/
 noncomputable def box_nliLp_7394240696_sol_tan_s6 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_nliLp_7394240696_sol_tan_s6`. -/
 noncomputable def tree_nliLp_7394240696_sol_tan_s6 : LpTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ nliLp_7394240696_sol_tan_s6_t6 nliLp_7394240696_sol_tan_s6_t25
 theorem cert_nliLp_7394240696_sol_tan_s6 : checkLpTreeAnalytic nliLp_7394240696_sol_tan_s6_dags

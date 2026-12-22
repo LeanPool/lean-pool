@@ -48,24 +48,31 @@ open Kepler.Text.LP.GeoCore.SplitTauPent
 
 /-! ## §1 Node abbreviations and full `mixedSplitStep` relation -/
 
+/-- Branch on the perimeter of the labeled triangular face. -/
 abbrev triSplitNode (v0 v1 v2 : ℕ) : LpSplitNode :=
   ⟨.tri, [(v0 : Int), (v1 : Int), (v2 : Int)]⟩
 
+/-- Branch on the radial length of a vertex at 2.18. -/
 abbrev s218SplitNode (v : ℕ) : LpSplitNode :=
   ⟨.s218, [(v : Int)]⟩
 
+/-- Branch on the radial length of a vertex at 2.36. -/
 abbrev s236SplitNode (v : ℕ) : LpSplitNode :=
   ⟨.s236, [(v : Int)]⟩
 
+/-- Branch on the distance of the two labeled vertices at 2.25. -/
 abbrev edgeSplitNode (v0 v1 v2 : ℕ) : LpSplitNode :=
   ⟨.edge, [(v0 : Int), (v1 : Int), (v2 : Int)]⟩
 
+/-- Record a triangle with perimeter at least 6.25. -/
 abbrev addBigSplitNode (v0 v1 v2 : ℕ) : LpSplitNode :=
   ⟨.addBig, [(v0 : Int), (v1 : Int), (v2 : Int)]⟩
 
+/-- Record the radial bounds following the two distinguished mid-length vertices. -/
 abbrev midSplitNode (vi vj : ℕ) : LpSplitNode :=
   ⟨.mid, [(vi : Int), (vj : Int)]⟩
 
+/-- Record the radial bounds following one distinguished high-length vertex. -/
 abbrev highSplitNode (vi : ℕ) : LpSplitNode :=
   ⟨.high, [(vi : Int)]⟩
 

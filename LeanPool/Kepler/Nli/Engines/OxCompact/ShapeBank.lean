@@ -59,12 +59,15 @@ theorem dX4_S_eq (x1 x2 x3 x4 x5 x6 : ℝ) :
     = deltaX4 x1 x2 x3 x4 x5 x6 := by
   unfold deltaX4; ring
 
+/-- Tetrahedral discriminant evaluated at the squared ordinary edge lengths. -/
 noncomputable def deltaXY (x : Fin 6 → ℝ) : ℝ :=
   deltaX (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5)
 
+/-- Sum the six squared edge coordinates. -/
 noncomputable def sumX (x : Fin 6 → ℝ) : ℝ :=
   x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + x 3 * x 3 + x 4 * x 4 + x 5 * x 5
 
+/-- Dihedral angle after applying the supplied edge-coordinate permutation. -/
 noncomputable def dihYPerm (k : Nat) (x : Fin 6 → ℝ) : ℝ :=
   match k with
   | 0 => dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)

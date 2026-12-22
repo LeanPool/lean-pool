@@ -67,10 +67,12 @@ theorem DELTA_Y_POS_4POINTS (v0 v1 v2 v3 : V3) :
       (dist v1 v3) (dist v1 v2) :=
   Kepler.Text.Local.PentHexDirect.DELTA_Y_POS_4POINTS v0 v1 v2 v3
 
+/-- Partial derivative of the tetrahedral determinant in its first squared edge length. -/
 noncomputable def deltaX1f_p11 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   x4 * (-x1 + x2 + x3 - x4 + x5 + x6) - x1 * x4 +
     x2 * x5 + x3 * x6 - x2 * x6 - x3 * x5
 
+/-- Larger quadratic root for the first squared edge length at a prescribed determinant. -/
 noncomputable def edge2FlatD_x1f_p11 (d x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   quadraticRootPlus x4 (-(deltaX1f_p11 0 x2 x3 x4 x5 x6))
     (d - deltaX 0 x2 x3 x4 x5 x6)
@@ -99,6 +101,7 @@ theorem edge2_flatD_x1_works_p11 {x2 x3 x4 x5 x6 : ℝ}
 
 /-! ### Additional transitive `LocalAuto11/19/38` tiny utilities consumed by LP/Tame/Kc -/
 
+/-- Box implication that holds if a coordinate lies outside its interval or the target holds. -/
 def ineq_p11 : List (ℝ × ℝ × ℝ) → Prop → Prop
   | [], u => u
   | (p, x, q) :: t, u => x < p ∨ q < x ∨ ineq_p11 t u

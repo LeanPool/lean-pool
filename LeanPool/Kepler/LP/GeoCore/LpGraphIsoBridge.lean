@@ -165,13 +165,18 @@ theorem mem_dartsK_spec {L : fgraph ℕ} (hL : GoodList L) {k : Nat} {d : ℕ ×
 /-- Bundled `lp_cond` geometric context (extracted from `Contravening V` +
 `FanHypermapIsoList` via `contraveningLpCondOfFanIso`). -/
 structure LpGeoCtx where
+  /-- Vertices of the geometric fan. -/
   V : Set V3
+  /-- Undirected edges of the geometric fan. -/
   E : Set (Set V3)
   hfan : FAN 0 V E
+  /-- Face cycles of the labeled graph isomorphic to the fan hypermap. -/
   L : fgraph ℕ
   hL : GoodList L
   hnodes : Kepler.Text.TameLp.GoodListNodesTl L hL
+  /-- Map each labeled dart to its corresponding pair of geometric vertices. -/
   g : ℕ × ℕ → V3 × V3
+  /-- Map each graph vertex label to the corresponding point of the fan. -/
   h : ℕ → V3
   hlpfan : LpFan V E
   hgBij : Set.BijOn g ↑(hypermapOfList L hL).darts ↑(hypermapOfFanTl V E hfan).darts
@@ -185,8 +190,10 @@ structure LpGeoCtx where
 
 namespace LpGeoCtx
 
+/-- Construct the indexed graph data from the listed face cycles. -/
 def gdata (ctx : LpGeoCtx) : GraphData := ⟨ctx.L⟩
 
+/-- Real assignment to linear-programming variables derived from the fan geometry. -/
 noncomputable def P (ctx : LpGeoCtx) : LpPointX :=
   lpGeoPoint ctx.V ctx.E ctx.hfan ctx.g ctx.h ctx.gdata
 

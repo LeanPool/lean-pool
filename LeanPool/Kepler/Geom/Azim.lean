@@ -184,6 +184,7 @@ theorem on3_linearIndependent {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) :
     simpa [WithLp.ofLp_add, WithLp.ofLp_smul, add_dotProduct, smul_dotProduct,
       h11, h22, h33, h12, h13, h23, h21, h31, h32] using hdot
 
+/-- The Euclidean basis determined by an orthonormal frame of three vectors. -/
 noncomputable def on3_basis {e1 e2 e3 : V3} (h : Orthonormal3 e1 e2 e3) : Module.Basis (Fin 3) ℝ V3
   :=
   basisOfLinearIndependentOfCardEqFinrank (on3_linearIndependent h) (by simp)

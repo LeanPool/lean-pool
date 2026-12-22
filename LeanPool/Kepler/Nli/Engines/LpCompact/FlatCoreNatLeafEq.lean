@@ -34,16 +34,20 @@ open Kepler.Nli.Engines.OxCompact (CBox6 qrRad boxValidB)
 
 /-! ## 1. `SN` / `SI` Semantics & Pure `Nat`/`Int` Homomorphisms -/
 
+/-- Interpret a signed natural encoding as an integer. -/
 def snToInt : SN → Int
   | .pos n => (n : Int)
   | .neg n => -(n : Int)
 
+/-- The fixed-point interval's lower endpoint is at most its upper endpoint. -/
 def siValid : SI → Prop
   | .zero => True
   | .pos a b => a ≤ b
   | .neg a b => b ≤ a
   | .mix _ _ => True
 
+/-- The structured box and flat arithmetic inputs agree on centers, widths and active
+coordinates. -/
 structure SBoxMatchesFlat (s : SBox56) (f : FlatBox56) : Prop where
   w0 : (s.w.w0 : Int) = f.w0
   w1 : (s.w.w1 : Int) = f.w1
@@ -64,12 +68,15 @@ structure SBoxMatchesFlat (s : SBox56) (f : FlatBox56) : Prop where
   hw4 : s.a.a4 = true → 0 < s.w.w4
   hw5 : s.a.a5 = true → 0 < s.w.w5
 
+/-- Read the gradient from the interval jet, using zero when no gradient is stored. -/
 def sJetG (root : SJet56) : SVec6 :=
   SJet56.casesOn root (fun _ => sVecZeroN) (fun _ g => g) (fun _ g _ => g)
 
+/-- Read the Hessian from a second-order jet, using zero at lower orders. -/
 def sJetE (root : SJet56) : SHess6 :=
   SJet56.casesOn root (fun _ => sHessZero) (fun _ _ => sHessZero) (fun _ _ e => e)
 
+/-- All stored first-derivative intervals in the active coordinates are valid. -/
 def sJetValidG (a : SBoxA) (root : SJet56) : Prop :=
   let g := sJetG root
   (a.a0 = true → siValid g.p0) ∧
@@ -79,6 +86,7 @@ def sJetValidG (a : SBoxA) (root : SJet56) : Prop :=
   (a.a4 = true → siValid g.p4) ∧
   (a.a5 = true → siValid g.p5)
 
+/-- All stored second-derivative intervals in the active coordinates are valid. -/
 def sJetValidE (a : SBoxA) (root : SJet56) : Prop :=
   let e := sJetE root
   let r3 := e.r3.getD sRow3Zero

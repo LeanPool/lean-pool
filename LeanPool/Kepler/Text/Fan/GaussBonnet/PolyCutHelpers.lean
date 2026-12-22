@@ -24,9 +24,11 @@ open scoped Topology BigOperators
 
 /-! ## Section 1: 3D Vector Algebra & `azim` ↔ `crossV` Orientation Bridge -/
 
+/-- Euclidean dot product of two three-dimensional vectors. -/
 noncomputable def dotV (a b : V3) : ℝ :=
   a 0 * b 0 + a 1 * b 1 + a 2 * b 2
 
+/-- Oriented cross product of two three-dimensional vectors. -/
 noncomputable def crossV (a b : V3) : V3 :=
   WithLp.toLp 2 ![a 1 * b 2 - a 2 * b 1, a 2 * b 0 - a 0 * b 2, a 0 * b 1 - a 1 * b 0]
 

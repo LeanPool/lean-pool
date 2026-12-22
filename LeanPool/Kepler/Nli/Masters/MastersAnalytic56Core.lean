@@ -54,12 +54,14 @@ noncomputable def evalDeltaPosAJ (box : SBox56) : AJ :=
     dx0v dx1v dx2v dx3v dx4v dx5v
     y10 y20 y21 y30 y31 y32 y40 y41 y42 y43 y50 y51 y52 y53 y54
 
+/-- Select one of the real-valued master score or geometry inequalities for interval evaluation. -/
 inductive MastersAnalyticSpec where
   | rad2Gt2
   | deltaPos
   | deriv (axis : Fin 6) (cfg : RestFormulaCfg)
   | gamma4 (cfg : RestFormulaCfg)
 
+/-- Evaluate the selected master formula as a fixed-point interval jet. -/
 noncomputable def MastersAnalyticSpec.eval (sp : MastersAnalyticSpec) (tags : Nat) (sqrts : List QR) (box : SBox56) :
     Option AJ :=
   match sp with
@@ -68,6 +70,7 @@ noncomputable def MastersAnalyticSpec.eval (sp : MastersAnalyticSpec) (tags : Na
   | .deriv axis cfg => evalRestDerivAJ axis cfg tags sqrts box
   | .gamma4 cfg => evalRestGamma4AJ cfg tags sqrts box
 
+/-- Verify a terminal master inequality using the prescribed interval evaluator. -/
 noncomputable def checkMastersLeaf (sp : MastersAnalyticSpec) (cur : CBox6) : RestTree → Bool
   | .k2t tags sqrts =>
       Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -89,6 +92,7 @@ noncomputable def checkMastersLeaf (sp : MastersAnalyticSpec) (cur : CBox6) : Re
          | none => false)
   | _ => false
 
+/-- Replay the master interval certificate, selecting a formula at each leaf. -/
 noncomputable def checkMastersTree (specs : List MastersAnalyticSpec) : CBox6 → RestTree → Bool
   | cur, .k2t tags sqrts =>
       match specs[0]? with

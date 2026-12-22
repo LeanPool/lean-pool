@@ -453,12 +453,15 @@ private theorem mSatRX_m3_std_tau6 (hlpineq : LpIneqs) (hmain : lp_main_estimate
 
 /-! ## §2 Unified Active-Arm `denseRowStep_sound` -/
 
+/-- Mark the M3 row families supported by the geometric checker. -/
 def activeDenseM3 : DenseFamM3 → Bool
   | _ => true
 
+/-- Mark the M2 row families supported by the geometric checker. -/
 def activeDenseM2 : DenseFamM2 → Bool
   | _ => true
 
+/-- Dispatch the supported-row test to its row family. -/
 def activeDenseFam : DenseFam → Bool
   | .m3 f => activeDenseM3 f
   | .m2 f => activeDenseM2 f

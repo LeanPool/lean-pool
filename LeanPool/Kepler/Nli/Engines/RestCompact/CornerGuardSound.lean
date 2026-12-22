@@ -39,6 +39,7 @@ open Kepler.NliBanks5 (HW_1 HW_2 HW_3 HW_4 HW_5 HW_6)
 
 /-! ## 1. Real Value & Faithfulness of `QNorm` -/
 
+/-- Interpret the encoded numerator and positive denominator as a real quotient. -/
 noncomputable def QNorm.toR (q : QNorm) : ℝ :=
   (q.n : ℝ) / ((q.d + 1 : Nat) : ℝ)
 

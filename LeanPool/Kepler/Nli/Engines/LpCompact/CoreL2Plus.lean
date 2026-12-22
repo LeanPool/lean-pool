@@ -100,42 +100,72 @@ def cholA (wp : Fin 6 → PInt) (root : PJet 6) (lam1024 : Fin 6 → Nat) (i j :
 
 /-- Flat storage for fixed-point `LDL^T` witness (`L` at scale `2^48`, `D, y` at scale `2^96`). -/
 structure DualCholWitness where
+  /-- Diagonal coefficient 0 of the factorization witness. -/
   d0 : Int
+  /-- Diagonal coefficient 1 of the factorization witness. -/
   d1 : Int
+  /-- Diagonal coefficient 2 of the factorization witness. -/
   d2 : Int
+  /-- Diagonal coefficient 3 of the factorization witness. -/
   d3 : Int
+  /-- Diagonal coefficient 4 of the factorization witness. -/
   d4 : Int
+  /-- Diagonal coefficient 5 of the factorization witness. -/
   d5 : Int
+  /-- Strict lower-triangular factor entry at row 1, column 0. -/
   l10 : Int
+  /-- Strict lower-triangular factor entry at row 2, column 0. -/
   l20 : Int
+  /-- Strict lower-triangular factor entry at row 2, column 1. -/
   l21 : Int
+  /-- Strict lower-triangular factor entry at row 3, column 0. -/
   l30 : Int
+  /-- Strict lower-triangular factor entry at row 3, column 1. -/
   l31 : Int
+  /-- Strict lower-triangular factor entry at row 3, column 2. -/
   l32 : Int
+  /-- Strict lower-triangular factor entry at row 4, column 0. -/
   l40 : Int
+  /-- Strict lower-triangular factor entry at row 4, column 1. -/
   l41 : Int
+  /-- Strict lower-triangular factor entry at row 4, column 2. -/
   l42 : Int
+  /-- Strict lower-triangular factor entry at row 4, column 3. -/
   l43 : Int
+  /-- Strict lower-triangular factor entry at row 5, column 0. -/
   l50 : Int
+  /-- Strict lower-triangular factor entry at row 5, column 1. -/
   l51 : Int
+  /-- Strict lower-triangular factor entry at row 5, column 2. -/
   l52 : Int
+  /-- Strict lower-triangular factor entry at row 5, column 3. -/
   l53 : Int
+  /-- Strict lower-triangular factor entry at row 5, column 4. -/
   l54 : Int
+  /-- y-coordinate component at index 0. -/
   y0 : Int
+  /-- y-coordinate component at index 1. -/
   y1 : Int
+  /-- y-coordinate component at index 2. -/
   y2 : Int
+  /-- y-coordinate component at index 3. -/
   y3 : Int
+  /-- y-coordinate component at index 4. -/
   y4 : Int
+  /-- y-coordinate component at index 5. -/
   y5 : Int
 
+/-- Read the diagonal coefficient at the specified index. -/
 def DualCholWitness.getD (w : DualCholWitness) : Fin 6 → Int
   | ⟨0, _⟩ => w.d0 | ⟨1, _⟩ => w.d1 | ⟨2, _⟩ => w.d2
   | ⟨3, _⟩ => w.d3 | ⟨4, _⟩ => w.d4 | ⟨5, _⟩ => w.d5
 
+/-- Read the dual coefficient at the specified index. -/
 def DualCholWitness.getY (w : DualCholWitness) : Fin 6 → Int
   | ⟨0, _⟩ => w.y0 | ⟨1, _⟩ => w.y1 | ⟨2, _⟩ => w.y2
   | ⟨3, _⟩ => w.y3 | ⟨4, _⟩ => w.y4 | ⟨5, _⟩ => w.y5
 
+/-- Read the lower-triangular factor at the specified row and column. -/
 def DualCholWitness.getL (w : DualCholWitness) (i k : Fin 6) : Int :=
   if k == i then cholSL
   else match i.val, k.val with
@@ -275,7 +305,9 @@ def pCheckDualChol (wp : Fin 6 → PInt) (root : PJet 6) (lam1024 : Fin 6 → Na
 
 /-- Affine guard `c0 + ∑ cy_i * y_i > 0` pruning inactive regions (e.g. `6.25 - (y4+y5+y6) > 0`). -/
 structure LpGuard where
+  /-- Constant term of the affine guard. -/
   c0 : QR
+  /-- Coefficients of the affine guard in edge-coordinate order. -/
   cy : Fin 6 → QR
 
 /-- Exact rational interval `[lo_v, hi_v]` enclosing `g.c0 + ∑ g.cy i * y i` on box `b`. -/
@@ -512,17 +544,29 @@ def deltaFromABlock (x1 x2 x3 a1 a2 a3 base : Nat) : List (NNode 6) := [
 
 /-- Output indices produced by `mMpBlock slot aDih` appended directly after `lpPreludeNodes` (`base = 24`). -/
 structure MMpLayout where
+  /-- Expression instructions for the shared M and M-prime calculation. -/
   nodes : List (NNode 6)
+  /-- Instruction index of the first law-of-cosines numerator. -/
   a1 : Nat
+  /-- Instruction index of the second law-of-cosines numerator. -/
   a2 : Nat
+  /-- Instruction index of the third law-of-cosines numerator. -/
   a3 : Nat
+  /-- Instruction index of the sum of squared edges. -/
   idxS : Nat
+  /-- Instruction index of the second cyclic determinant derivative. -/
   d42 : Nat
+  /-- Instruction index of the third cyclic determinant derivative. -/
   d43 : Nat
+  /-- Instruction index of the U expression. -/
   u : Nat
+  /-- Instruction index of the U-prime expression. -/
   up : Nat
+  /-- Instruction index of the M expression. -/
   idxM : Nat
+  /-- Instruction index of the M-prime expression. -/
   idxMp : Nat
+  /-- First unallocated instruction index after this block. -/
   nextBase : Nat
 
 /-- Shared `(a1, a2, a3, S, d4_2, d4_3, u, up, M, Mp)` block matching `_build_M_Mp_block`
@@ -1094,40 +1138,48 @@ def mkSimplexConcNodes : List (NNode 6) :=
 
 /-! ## 5. Standard `mkNodes` Adapters for `checkLpTreeL2Plus` -/
 
+/-- Build the common evaluator adapter for the weighted-azimuth cosine target. -/
 def mkRhazimCosAdapter (rhSlot : Fin 3) (negSign : Bool) (Lc0 : QR) (Ly : Fin 6 → QR) (remQ : QR) :
     Nat → List QR → List (NNode 6)
   | _, [u0, u1, u2, u3, v0, v1, v2, v3] =>
       mkRhazimCosNodes rhSlot negSign Lc0 Ly remQ u0 u1 u2 u3 v0 v1 v2 v3
   | _, _ => []
 
+/-- Build the common evaluator adapter for the solid-angle tangent target. -/
 def mkSolTanAdapter (negSign useSq : Bool) (uc0 : QR) (uy : Fin 6 → QR) (remQ : QR) :
     Nat → List QR → List (NNode 6)
   | _, [] => if useSq then mkSolTanNodes negSign true uc0 uy remQ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ else []
   | _, [s0, s1, s2, s3] => if !useSq then mkSolTanNodes negSign false uc0 uy remQ s0 s1 s2 s3 else []
   | _, _ => []
 
+/-- Build the common evaluator adapter for the M expression target. -/
 def mkMOnlyAdapter (slot : Fin 3) : Nat → List QR → List (NNode 6) :=
   fun _ _ => mkMOnlyNodes slot
 
+/-- Build the common evaluator adapter for the mu expression target. -/
 def mkMuAdapter (slot : Fin 3) (cLin : QR) : Nat → List QR → List (NNode 6)
   | _, [] => if cLin.n == 0 then mkMuNodes slot cLin ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ else []
   | _, [s0, s1, s2, s3] => if cLin.n != 0 then mkMuNodes slot cLin s0 s1 s2 s3 else []
   | _, _ => []
 
+/-- Build the common evaluator adapter for the edge-square derivative target. -/
 def mkUy2Adapter (slot : Fin 3) (cLin : QR) : Nat → List QR → List (NNode 6)
   | _, [] => if cLin.n == 0 then mkUy2Nodes slot cLin ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ else []
   | _, [s0, s1, s2, s3] => if cLin.n != 0 then mkUy2Nodes slot cLin s0 s1 s2 s3 else []
   | _, _ => []
 
+/-- Build the common evaluator adapter for the linear combination of clean derivatives target. -/
 def mkCleanDerivLinAdapter (slot : Fin 3) (negate : Bool) (cLin aDih : QR) :
     Nat → List QR → List (NNode 6)
   | _, [] => if cLin.n == 0 then mkCleanDerivLinNodes slot negate cLin aDih ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ else []
   | _, [s0, s1, s2, s3] => if cLin.n != 0 then mkCleanDerivLinNodes slot negate cLin aDih s0 s1 s2 s3 else []
   | _, _ => []
 
+/-- Build the common evaluator adapter for the pure concavity target. -/
 def mkPureConcAdapter (slot : Fin 3) : Nat → List QR → List (NNode 6) :=
   fun _ _ => mkPureConcNodes slot
 
+/-- Build the common evaluator adapter for the simplex concavity target. -/
 def mkSimplexConcAdapter : Nat → List QR → List (NNode 6) :=
   fun _ _ => mkSimplexConcNodes
 

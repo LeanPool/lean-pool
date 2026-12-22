@@ -21,17 +21,23 @@ open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
 open Kepler.Nli.Backport3.IyouAnalytic
 
 
+/-- Six-coordinate rational domain for upstream entry `box_hS1`. -/
 @[expose] noncomputable def box_hS1 : CBox6 := ⟨vec6 ⟨(14 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(41 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the IYOUOBF derivative inequality on the `hS1` box. -/
 @[expose] noncomputable def tree_hS1 : IyouTree :=
   .k2t []
 theorem cert_hS1 : checkIyouTree .hS1 box_hS1 tree_hS1 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_hS4`. -/
 @[expose] noncomputable def box_hS4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(41 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the IYOUOBF derivative inequality on the `hS4` box. -/
 @[expose] noncomputable def tree_hS4 : IyouTree :=
   .k2t [⟨(987341759473 : Int), 499999999999⟩, ⟨(1974683518947 : Int), 999999999999⟩, ⟨(194871752699 : Int), 99999999999⟩, ⟨(200031247559 : Int), 99999999999⟩]
 theorem cert_hS4 : checkIyouTree .hS4 box_hS4 tree_hS4 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_hS2`. -/
 @[expose] noncomputable def box_hS2 : CBox6 := ⟨vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2001 : Int), 999⟩ ⟨(2001 : Int), 999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2001 : Int), 999⟩ ⟨(2001 : Int), 999⟩⟩
+/-- Interval proof tree for the IYOUOBF derivative inequality on the `hS2` box. -/
 @[expose] noncomputable def tree_hS2 : IyouTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
@@ -42,7 +48,9 @@ theorem cert_hS4 : checkIyouTree .hS4 box_hS4 tree_hS4 = true := by decide +kern
    .k2t [⟨(10860511487233 : Int), 999999999999⟩, ⟨(5430255743617 : Int), 499999999999⟩, ⟨(15089592733 : Int), 1562499999⟩, ⟨(11943082358613 : Int), 999999999999⟩]))
 theorem cert_hS2 : checkIyouTree .hS2 box_hS2 tree_hS2 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_hL1`. -/
 @[expose] noncomputable def box_hL1 : CBox6 := ⟨vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(14 : Int), 4⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(41 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the IYOUOBF derivative inequality on the `hL1` box. -/
 @[expose] noncomputable def tree_hL1 : IyouTree :=
   .bisect 0 ⟨(13627 : Int), 4999⟩ (
   .bisect 3 ⟨(81 : Int), 39⟩ (
@@ -75,7 +83,9 @@ theorem cert_hS2 : checkIyouTree .hS2 box_hS2 tree_hS2 = true := by decide +kern
    .k2t [⟨(128331882669 : Int), 62499999999⟩, ⟨(410662024541 : Int), 199999999999⟩, ⟨(1989346626407 : Int), 999999999999⟩, ⟨(211534037923 : Int), 99999999999⟩, ⟨(9957056514477 : Int), 999999999999⟩, ⟨(4978528257239 : Int), 499999999999⟩, ⟨(4905257129279 : Int), 499999999999⟩, ⟨(10101473102851 : Int), 999999999999⟩]))
 theorem cert_hL1 : checkIyouTree .hSlice box_hL1 tree_hL1 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_hL23`. -/
 @[expose] noncomputable def box_hL23 : CBox6 := ⟨vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(41 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2828427124747 : Int), 999999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the IYOUOBF derivative inequality on the `hL23` box. -/
 @[expose] noncomputable def tree_hL23 : IyouTree :=
   .bisect 3 ⟨(56419 : Int), 24999⟩ (
   .bisect 3 ⟨(107669 : Int), 49999⟩ (

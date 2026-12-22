@@ -60,6 +60,8 @@ private theorem qrToQ_cast_r (q : OxI.QR) : (OxCompact.qrToQ q : ℝ) = (q.n : �
 
 /-! ## 1. Möbius-Cancelled Dihedral Soundness (`evalDihMobius_encl`) -/
 
+/-- Reuse the shared analytic operation `AnalyticBase56.aEncl_const_add` in the certificate
+checker. -/
 abbrev aEncl_const_add := @AnalyticBase56.aEncl_const_add
 private abbrev aEncl_of_ev := @AnalyticBase56.aEncl_of_ev
 
@@ -100,6 +102,7 @@ theorem evalDihMobius_encl {b : CBox6} (k : Fin 6)
 
 /-! ## 2. Exact 2-Var `diffC * y_k` Soundness (`mulDxBy2Term_encl`, `mkOppTermAJ_encl`) -/
 
+/-- Difference of derivative coefficients cross-multiplied by the selected edge lengths. -/
 noncomputable def diffCFun (cfg : RestFormulaCfg) (axis k : Fin 6) (x : Fin 6 → ℝ) : ℝ :=
   restDerivCoef cfg k x * x axis - restDerivCoef cfg axis x * x k
 

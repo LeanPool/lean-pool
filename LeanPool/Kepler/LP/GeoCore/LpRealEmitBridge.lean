@@ -623,14 +623,23 @@ theorem trig_taylor_bounds (k : ℕ) :
 
 /-- Exact rational endpoints (20-digit `π` from Mathlib, 18-digit derived). -/
 def piLoQ : ℚ := 3.14159265358979323846
+/-- Rational upper bound on π. -/
 def piHiQ : ℚ := 3.14159265358979323847
+/-- Rational lower bound on the solid-angle reference value. -/
 def sol0LoQ : ℚ := 0.551285598432530805
+/-- Rational upper bound on the solid-angle reference value. -/
 def sol0HiQ : ℚ := 0.551285598432530811
+/-- Rational lower bound on the ratio of the solid-angle reference value to π. -/
 def spiLoQ : ℚ := 0.175479656091821808
+/-- Rational upper bound on the ratio of the solid-angle reference value to π. -/
 def spiHiQ : ℚ := 0.175479656091821813
+/-- Rational lower bound on the radial LP weight at edge length 2.18. -/
 def r218LoQ : ℚ := 1.060742957877938318
+/-- Rational upper bound on the radial LP weight at edge length 2.18. -/
 def r218HiQ : ℚ := 1.060742957877938320
+/-- Rational lower bound on the square root of eight. -/
 def s8LoQ : ℚ := 2.828427124746190097
+/-- Rational upper bound on the square root of eight. -/
 def s8HiQ : ℚ := 2.828427124746190098
 
 /-- True real `rho(2.18) = 1 + (sol0 / π) * (9 / 26)`. -/

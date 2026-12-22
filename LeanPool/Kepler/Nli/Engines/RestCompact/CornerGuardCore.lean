@@ -40,7 +40,9 @@ open Kepler.Nli.Engines.OxCompact (CBox6)
 
 /-- Pure-`Init` rational `n / (d + 1)` kept reduced via `Nat.gcd`. -/
 structure QNorm where
+  /-- Signed numerator of the normalized rational. -/
   n : Int
+  /-- Denominator minus one of the normalized rational. -/
   d : Nat
   deriving DecidableEq
 
@@ -54,25 +56,31 @@ def mkRed (num : Int) (den : Nat) : QNorm :=
   else
     ⟨num / (g : Int), (den / g) - 1⟩
 
+/-- Normalize a certificate rational by removing the common numerator and denominator factor. -/
 def ofQR (q : QR) : QNorm :=
   mkRed q.n (q.d + 1)
 
+/-- Embed an integer with denominator one. -/
 def ofInt (k : Int) : QNorm :=
   ⟨k, 0⟩
 
+/-- Add rationals and reduce the resulting numerator and denominator. -/
 def add (a b : QNorm) : QNorm :=
   let da := a.d + 1
   let db := b.d + 1
   mkRed (a.n * (db : Int) + b.n * (da : Int)) (da * db)
 
+/-- Subtract rationals and reduce the resulting numerator and denominator. -/
 def sub (a b : QNorm) : QNorm :=
   let da := a.d + 1
   let db := b.d + 1
   mkRed (a.n * (db : Int) - b.n * (da : Int)) (da * db)
 
+/-- Multiply rationals and reduce the resulting numerator and denominator. -/
 def mul (a b : QNorm) : QNorm :=
   mkRed (a.n * b.n) ((a.d + 1) * (b.d + 1))
 
+/-- Square the normalized rational. -/
 def sq (a : QNorm) : QNorm :=
   mul a a
 
@@ -81,7 +89,9 @@ def sqMin8 (q : QNorm) : QNorm :=
   let s := sq q
   if decide (8 * ((s.d + 1 : Nat) : Int) < s.n) then ⟨8, 0⟩ else s
 
+/-- Test strict positivity from the signed numerator. -/
 def isPos (a : QNorm) : Bool := decide (0 < a.n)
+/-- Test strict negativity from the signed numerator. -/
 def isNeg (a : QNorm) : Bool := decide (a.n < 0)
 
 end QNorm

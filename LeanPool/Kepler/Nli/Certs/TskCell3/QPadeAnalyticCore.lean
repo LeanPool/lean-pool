@@ -29,9 +29,13 @@ open Kepler.Nli.Engines.LpCompact (SBox56 SI siAddK siSubK siMul56K siDblK siPac
 open Kepler.Nli.Engines.RestCompact
 
 
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `qpCFive`. -/
 noncomputable def qpCFive : SI := siPackQR56K ⟨5, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `qpCTwelve`. -/
 noncomputable def qpCTwelve : SI := siPackQR56K ⟨12, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `qpC8_9`. -/
 noncomputable def qpC8_9 : SI := siPackQR56K ⟨8, 8⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `qpC50_9`. -/
 noncomputable def qpC50_9 : SI := siPackQR56K ⟨50, 8⟩
 
 /-- Exact pure-rational analytic `SJet56` evaluator for `qPadeCFTarget`:

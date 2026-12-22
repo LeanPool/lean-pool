@@ -530,6 +530,7 @@ private theorem evalListUB_listToUBBoxDegFast {α : Type} (evP evU : α → ℝ)
         simp only [List.length_cons] at hdeg ⊢; omega
       rw [hsum]
 
+/-- Scale a Bernstein coordinate box to the corresponding real interval domain. -/
 noncomputable def boxScale : {n : Nat} → (Fin n → Nat × Nat) → (Fin n → Nat) → ℝ
   | 0, _, _ => 1
   | n + 1, box, degs =>

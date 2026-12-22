@@ -951,6 +951,8 @@ theorem nliRestQITNPEA1_1_1 : bank_QITNPEA1_1_1 := by
 
 /-! ## 2. `nliRestZTGIJCF4_1_0_0_0` (4 bands × 4 sequential 1D pins `d4 → d2 → d5 → d6 → 2D_F`) -/
 
+/-- Configure the W0B residual at coefficient one over the given denominator and the selected
+length branches. -/
 noncomputable def cfgZ (d : Nat) (lm : Fin 6 → Bool) : RestFormulaCfg :=
   ⟨⟨1, d⟩, lm, ⟨445813, 9999999⟩, ⟨-112061, 1999999⟩, false⟩
 

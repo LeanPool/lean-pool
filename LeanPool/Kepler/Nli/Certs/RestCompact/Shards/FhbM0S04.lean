@@ -165,7 +165,9 @@ private theorem l54_in_s3_h15 : checkFhbM0TreeAnalytic56 l54_in_s3_dags true (so
     2499⟩) none .z2_15_24 l54_in_s3_b15 l54_in_s3_t15 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq l54_in_s3_b5 l54_in_s3_b14 (by decide +kernel) l54_in_s3_h5 l54_in_s3_h14
+/-- Six-coordinate rational domain for upstream entry `l54_in_s3_box`. -/
 @[expose] noncomputable def l54_in_s3_box : CBox6 := ⟨vec6 ⟨(521 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(521 : Int), 199⟩ ⟨(421 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(421 : Int), 199⟩⟩
+/-- Subdivision tree for the first gamma4 bound for upstream entry `l54_in_s3_tree`. -/
 noncomputable def l54_in_s3_tree : FhbM0Tree :=
   .bisect 3 ⟨(42787417 : Int), 15999999⟩ l54_in_s3_t0 l54_in_s3_t15
 theorem l54_in_s3_ok : checkFhbM0TreeAnalytic56 l54_in_s3_dags true (some ⟨(6627 : Int), 2499⟩) none
@@ -335,7 +337,9 @@ private noncomputable def fhb_in_s4_b17 : CBox6 := ⟨vec6 ⟨(521 : Int), 199�
 private noncomputable def fhb_in_s4_t17 : FhbM0Tree :=
   .leaf 0 (.k2t 272 [⟨(6290190701643 : Int), 499999999999⟩, ⟨(2516076280659 : Int), 199999999999⟩, ⟨(12358205767849 : Int), 999999999999⟩, ⟨(12798700820943 : Int), 999999999999⟩])
 private theorem fhb_in_s4_h17 : checkFhbM0TreeAnalytic56 fhb_in_s4_dags true (some ⟨(6627 : Int), 2499⟩) none .z2_15_24 fhb_in_s4_b17 fhb_in_s4_t17 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `fhb_in_s4_box`. -/
 @[expose] noncomputable def fhb_in_s4_box : CBox6 := ⟨vec6 ⟨(521 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(521 : Int), 199⟩ ⟨(421 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(421 : Int), 199⟩⟩
+/-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_in_s4_tree`. -/
 noncomputable def fhb_in_s4_tree : FhbM0Tree :=
   .z2Split .p15 fhb_in_s4_t5 fhb_in_s4_t16 fhb_in_s4_t17
 theorem fhb_in_s4_ok : checkFhbM0TreeAnalytic56 fhb_in_s4_dags true (some ⟨(6627 : Int), 2499⟩) none
@@ -437,7 +441,9 @@ private theorem fhb_in_s1_h7 : checkFhbM0TreeAnalytic56 fhb_in_s1_dags true (som
     2499⟩) none .z2_15_24 fhb_in_s1_b7 fhb_in_s1_t7 = true :=
 
   checkFhbM0TreeAnalytic56_bisect_eq fhb_in_s1_b5 fhb_in_s1_b6 (by decide +kernel) fhb_in_s1_h5 fhb_in_s1_h6
+/-- Six-coordinate rational domain for upstream entry `fhb_in_s1_box`. -/
 @[expose] noncomputable def fhb_in_s1_box : CBox6 := ⟨vec6 ⟨(521 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(521 : Int), 199⟩ ⟨(421 : Int), 199⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(421 : Int), 199⟩⟩
+/-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_in_s1_tree`. -/
 noncomputable def fhb_in_s1_tree : FhbM0Tree := .z2Split .p24 fhb_in_s1_t0 fhb_in_s1_t1 fhb_in_s1_t7
 theorem fhb_in_s1_ok : checkFhbM0TreeAnalytic56 fhb_in_s1_dags true (some ⟨(6627 : Int), 2499⟩) none
     .z2_15_24 fhb_in_s1_box fhb_in_s1_tree = true :=
@@ -508,7 +514,9 @@ private noncomputable def m54_in_s3_t4 : FhbM0Tree :=
    .leaf 1 (.k2t 1430 [⟨(12416513351331 : Int), 999999999999⟩, ⟨(620825667567 : Int), 49999999999⟩, ⟨(6003853831949 : Int), 499999999999⟩, ⟨(6406140887191 : Int), 499999999999⟩])) (
    .leaf 1 (.k2t 1430 [⟨(12317568417733 : Int), 999999999999⟩, ⟨(6158784208871 : Int), 499999999999⟩, ⟨(1486290328659 : Int), 124999999999⟩, ⟨(12730483542391 : Int), 999999999999⟩]))
 private theorem m54_in_s3_h4 : checkFhbM0TreeAnalytic56 m54_in_s3_dags true (some ⟨(6627 : Int), 2499⟩) none .z2_15_24 m54_in_s3_b4 m54_in_s3_t4 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `m54_in_s3_box`. -/
 @[expose] noncomputable def m54_in_s3_box : CBox6 := ⟨vec6 ⟨(521 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(521 : Int), 199⟩ ⟨(421 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(421 : Int), 199⟩⟩
+/-- Subdivision tree for the first gamma4 bound for upstream entry `m54_in_s3_tree`. -/
 noncomputable def m54_in_s3_tree : FhbM0Tree := .z2Split .p15 m54_in_s3_t2 m54_in_s3_t3 m54_in_s3_t4
 theorem m54_in_s3_ok : checkFhbM0TreeAnalytic56 m54_in_s3_dags true (some ⟨(6627 : Int), 2499⟩) none
     .z2_15_24 m54_in_s3_box m54_in_s3_tree = true :=

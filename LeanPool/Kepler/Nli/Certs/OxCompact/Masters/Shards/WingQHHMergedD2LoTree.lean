@@ -21,7 +21,9 @@ open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.WingCfg
 
 
+/-- Packed affine arithmetic bounds for the lower Q–HH second-derivative box. -/
 noncomputable def p : WingAA1Cfg := packWingAA1Cfg cfg_QH_H_merged_d2_lo
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `subT_0`. -/
 noncomputable def subT_0 : WingSplitTree :=
   (.node 3 ⟨(213 : Int), 99⟩ (.node 4 ⟨(52897 : Int), 24999⟩ (.node 5 ⟨(52897 : Int), 24999⟩ .leaf
     (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))) (.node 4
@@ -54,6 +56,7 @@ noncomputable def subT_0 : WingSplitTree :=
     (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))) (.node 5
     ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int),
     24999⟩ .leaf .leaf)))))))))
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `subT_1`. -/
 noncomputable def subT_1 : WingSplitTree :=
   (.node 2 ⟨(27897 : Int), 12499⟩ (.node 3 ⟨(213 : Int), 99⟩ (.node 4 ⟨(52897 : Int), 24999⟩ (.node
     5 ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int),
@@ -123,6 +126,7 @@ noncomputable def subT_1 : WingSplitTree :=
     24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int), 24999⟩ .leaf
     .leaf))) (.node 5 ⟨(52897 : Int), 24999⟩ (.node 4 ⟨(58691 : Int), 24999⟩ .leaf .leaf) (.node 5
     ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))))))))))
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `subT_2`. -/
 noncomputable def subT_2 : WingSplitTree :=
   (.node 2 ⟨(52897 : Int), 24999⟩ (.node 3 ⟨(213 : Int), 99⟩ (.node 4 ⟨(27897 : Int), 12499⟩ (.node
     5 ⟨(52897 : Int), 24999⟩ (.node 4 ⟨(52897 : Int), 24999⟩ .leaf .leaf) (.node 5 ⟨(27897 : Int),
@@ -193,6 +197,7 @@ noncomputable def subT_2 : WingSplitTree :=
     ⟨(52897 : Int), 24999⟩ .leaf .leaf) (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))) (.node 5
     ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int),
     24999⟩ .leaf .leaf))))))))))
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `subT_3`. -/
 noncomputable def subT_3 : WingSplitTree :=
   (.node 2 ⟨(52897 : Int), 24999⟩ (.node 3 ⟨(213 : Int), 99⟩ (.node 4 ⟨(27897 : Int), 12499⟩ (.node
     5 ⟨(52897 : Int), 24999⟩ (.node 4 ⟨(52897 : Int), 24999⟩ .leaf .leaf) (.node 5 ⟨(27897 : Int),
@@ -252,6 +257,7 @@ noncomputable def subT_3 : WingSplitTree :=
     (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))) (.node 5
     ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int),
     24999⟩ .leaf .leaf))))))))))
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `subT_4`. -/
 noncomputable def subT_4 : WingSplitTree :=
   (.node 2 ⟨(52897 : Int), 24999⟩ (.node 3 ⟨(213 : Int), 99⟩ (.node 4 ⟨(52897 : Int), 24999⟩ (.node
     5 ⟨(27897 : Int), 12499⟩ .leaf .leaf) (.node 4 ⟨(27897 : Int), 12499⟩ (.node 5 ⟨(27897 : Int),
@@ -300,6 +306,7 @@ noncomputable def subT_4 : WingSplitTree :=
     .leaf .leaf))) (.node 4 ⟨(27897 : Int), 12499⟩ (.node 5 ⟨(52897 : Int), 24999⟩ .leaf (.node 5
     ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))) (.node 5 ⟨(52897 :
     Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf .leaf)))))))))
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry `tree`. -/
 noncomputable def tree : WingSplitTree := (.node 1 ⟨(52897 : Int), 24999⟩ (.node 2 ⟨(52897 : Int), 24999⟩ subT_0 subT_1) (.node 1 ⟨(27897 : Int), 12499⟩ subT_2 (.node 1 ⟨(58691 : Int), 24999⟩ subT_3 subT_4)))  -- 662 leaves
 private theorem hsub_0 : checkD2WingTreeAux p subT_0 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
 private theorem hsub_1 : checkD2WingTreeAux p subT_1 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel

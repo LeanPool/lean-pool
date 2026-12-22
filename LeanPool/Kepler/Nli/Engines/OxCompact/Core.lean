@@ -21,23 +21,37 @@ open OxI
 
 /-- Parameter tuple characterizing ANY of the 103 open Ox `gamma4fgcy` debts. -/
 structure OxDebtCfg where
+  /-- Whether the gamma-four coefficient uses the half-weight branch. -/
   gHalf : Bool           -- false => gcoef = 1 (n=2,3,4), true => gcoef = 1/2 (n=1)
+  /-- Whether the geometric target includes the Flyspeck bump contribution. -/
   hasBump : Bool         -- true => + (bump (y0/2) - bump (y3/2)) (n=1)
+  /-- Flags selecting the affine edge-weight branch at each of the six edges. -/
   lmMask : Fin 6 → Bool  -- false => zero branch (y_i >= 2*h0), true => linear branch (y_i <= 2*h0)
+  /-- Rational coefficient of the dihedral term in the certificate target. -/
   cB : QR                -- coefficient on `dihY`
+  /-- Rational coefficient of the first edge length in the target. -/
   cA : QR                -- coefficient on `y0`
+  /-- Rational coefficient of the sum of the four wing edge lengths. -/
   cBb : QR               -- coefficient on `y1 + y2 + y4 + y5`
+  /-- Rational constant term of the configured geometric target. -/
   cC : QR                -- constant term
 
 /-- Compact per-leaf payload: ONLY 16 rationals + 6-bit dihedral signature.
 Midpoint `cq` and radius `wq` are derived on the fly from `(lo, hi)` with zero storage. -/
 structure CompactLeaf where
+  /-- Lower endpoint of the interval. -/
   lo : Fin 6 → QR
+  /-- Upper endpoint of the interval. -/
   hi : Fin 6 → QR
+  /-- Six bits selecting the arctangent branch for the corresponding dihedral angles. -/
   sig : Nat
+  /-- Lower square-root enclosure endpoint for the center value. -/
   s0 : QR
+  /-- Upper square-root enclosure endpoint for the center value. -/
   s1 : QR
+  /-- Lower square-root enclosure endpoint over the entire box. -/
   s2 : QR
+  /-- Upper square-root enclosure endpoint over the entire box. -/
   s3 : QR
 
 /-! ## 2. Zero-Mathlib `SymK2` executable mirrors (tags `{0..7, 11}`) -/
@@ -233,15 +247,23 @@ noncomputable abbrev pCheckFuseSymK2S := @SymK2.pCheckFuseSymK2S
 
 /-! ## 3. Six pre-packed `2^-96` Ox constants (tag-7 literals) -/
 
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `pPi2`. -/
 def pPi2 : PQI := ⟨⟨124451306655252223495945759180⟩, ⟨124451306656916014908745310271⟩⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `pPi4`. -/
 def pPi4 : PQI := ⟨⟨62225653327229970935401557902⟩, ⟨62225653328893762348201108992⟩⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `p8Mm1`. -/
 def p8Mm1 : PQI := ⟨⟨641482436764437969594622718926⟩, ⟨641482475239218249771670341104⟩⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `p4Mm1Pi`. -/
 def p4Mm1Pi : PQI := ⟨⟨102095100714315126907495758233⟩, ⟨102095106848159468761840774726⟩⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `pGchi0`. -/
 def pGchi0 : PQI := ⟨⟨77246689473637395805984618552⟩, ⟨77246700829251472650463597161⟩⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `pGchi1`. -/
 def pGchi1 : PQI := ⟨⟨9860478578138205273617914954⟩, ⟨9860480651856130921972687128⟩⟩
 
+/-- Lift a packed interval to a constant Taylor enclosure in six variables. -/
 def pCst6 (v : PQI) : PJet 6 := ⟨v, fun _ => ⟨⟨0⟩, ⟨0⟩⟩, fun _ _ => ⟨⟨0⟩, ⟨0⟩⟩⟩
 
+/-- Decode the fixed Flyspeck constants used by the OX certificate evaluator. -/
 def oxLit7P (nd : NNode 6) : Option (PJet 6) :=
   match nd.a with
   | 0 => some (pCst6 pPi2)
@@ -254,12 +276,16 @@ def oxLit7P (nd : NNode 6) : Option (PJet 6) :=
 
 /-! ## 4. Parametric 6-dihedral factored DAG builder -/
 
+/-- Build a binary arithmetic node with two predecessor indices. -/
 def mk2 (op a b : Nat) : NNode 6 :=
   ⟨op, a, b, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩
+/-- Build a node containing a rational constant. -/
 def mkc (q : QR) : NNode 6 :=
   ⟨0, 0, 0, q, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩
+/-- Build a square-root node with its input and witness bounds. -/
 def mks (a : Nat) (p0 p1 p2 p3 : QR) : NNode 6 :=
   ⟨6, a, 0, p0, p1, p2, p3, 0, 0, dZeroJet 6⟩
+/-- Build a literal-table node with its geometric constant index. -/
 def mk7 (a : Nat) : NNode 6 :=
   ⟨7, a, 0, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 6⟩
 
@@ -356,6 +382,7 @@ def dihNodes (k : Nat) (shifted : Bool) (base : Nat) : List (NNode 6) :=
       mk2 2 44 (base+17)         -- base+18: pi/4 + atan(u)
     ]
 
+/-- Read the bit choosing the arctangent form for one dihedral angle. -/
 def sigBit (sig k : Nat) : Bool := (sig / (2 ^ k)) % 2 == 1
 
 /-- Bump tail for `n=1` debts: `bump(y0/2) - bump(y3/2) = KB * ((y3/2 - h0)^2 - (y0/2 - h0)^2)`,
@@ -453,20 +480,24 @@ def mkOxNodes (cfg : OxDebtCfg) (sig : Nat) (s0 s1 s2 s3 : QR) : List (NNode 6) 
   ]
   n0 ++ d0 ++ d1 ++ d2 ++ d3 ++ d4 ++ d5 ++ tHead ++ a0 ++ a1 ++ a2 ++ a3 ++ a4 ++ a5 ++ tBump ++ tLin
 
+/-- Assemble the OX arithmetic DAG and Taylor box from a leaf witness. -/
 def mkOxCert (cfg : OxDebtCfg) (lf : CompactLeaf) : NLICert 6 :=
   ⟨lf.lo, lf.hi, fun i => qrMid (lf.lo i) (lf.hi i), fun i => qrRad (lf.lo i) (lf.hi i),
    mkOxNodes cfg lf.sig lf.s0 lf.s1 lf.s2 lf.s3⟩
 
+/-- Round the radii of the leaf box upward for the packed Taylor evaluator. -/
 def wpOfLeaf (lf : CompactLeaf) : Fin 6 → PInt :=
   fun i => packQRup (qrRad (lf.lo i) (lf.hi i))
 
 /-! ## 5. Batch leaf checker -/
 
+/-- Check one OX certificate leaf against the expected root box. -/
 noncomputable def checkCompactLeaf (cfg : OxDebtCfg) (root : CBox6) (lf : CompactLeaf) : Bool :=
   boxSubB ⟨lf.lo, lf.hi⟩ root &&
   boxValidB lf.lo lf.hi &&
   SymK2.pCheckFuseSymK2S oxLit7P (wpOfLeaf lf) (mkOxCert cfg lf)
 
+/-- Check each leaf of the OX certificate batch with the shared parameters. -/
 noncomputable def checkLeafBatch (cfg : OxDebtCfg) (root : CBox6) (leaves : List CompactLeaf) : Bool :=
   leaves.all (checkCompactLeaf cfg root)
 
@@ -524,19 +555,25 @@ inductive CompactTree where
   | mirror (perm : Fin 3) (idx : Nat) : CompactTree
   | node (dim : Fin 6) (cut : QR) (l r : CompactTree) : CompactTree
 
+/-- Tetrahedral relabeling exchanging axes one and two and axes four and five. -/
 def cOxIdx1 : Fin 6 → Fin 6 := vec6 0 2 1 3 5 4
+/-- Tetrahedral relabeling exchanging axes one and four and axes two and five. -/
 def cOxIdx2 : Fin 6 → Fin 6 := vec6 0 4 5 3 1 2
+/-- Tetrahedral relabeling exchanging axes one and five and axes two and four. -/
 def cOxIdx3 : Fin 6 → Fin 6 := vec6 0 5 4 3 2 1
 
+/-- Retrieve the coordinate permutation encoded by the OX symmetry index. -/
 def oxIdxOf : Fin 3 → Fin 6 → Fin 6
   | ⟨0, _⟩ => cOxIdx1
   | ⟨1, _⟩ => cOxIdx2
   | ⟨2, _⟩ => cOxIdx3
 
+/-- Check containment of the permuted coordinate box. -/
 def cBoxPermSubB (p : Fin 6 → Fin 6) (bSub bSup : CBox6) : Bool :=
   (List.finRange 6).all fun i =>
     (bSup.lo i).le (bSub.lo (p i)) && (bSub.hi (p i)).le (bSup.hi i)
 
+/-- Check leaf coverage and bisection nodes in the compact OX certificate. -/
 def checkCompactTree (certBoxes : Array CBox6) : CBox6 → CompactTree → Bool
   | cur, .cert idx =>
       match certBoxes[idx]? with
@@ -562,6 +599,7 @@ open OxI
 
 /-! ## 1. Derivative modes & shared prelude (`0..102`) -/
 
+/-- Derivative expressions supported by the OX checker. -/
 inductive OxDerivMode where
   | d4Alg   -- pure rational `sqrt(Delta) * ∂(F - bump)/∂y4` (0 sqrt, 0 atan)
   | d4Full  -- `sqrt(Delta) * ∂F/∂y4` with bump' term (1 sqrt, 0 atan)
@@ -820,10 +858,12 @@ def mkOxDerivNodes (mode : OxDerivMode) (cfg : OxDebtCfg) (s0 s1 s2 s3 : QR) : L
 
 /-! ## 2. Batch derivative leaf checker & plain (non-V4) cover tree checker -/
 
+/-- Construct the Taylor certificate DAG for the chosen derivative. -/
 def mkOxDerivCert (mode : OxDerivMode) (cfg : OxDebtCfg) (lf : CompactLeaf) : NLICert 6 :=
   ⟨lf.lo, lf.hi, fun i => qrMid (lf.lo i) (lf.hi i), fun i => qrRad (lf.lo i) (lf.hi i),
    mkOxDerivNodes mode cfg lf.s0 lf.s1 lf.s2 lf.s3⟩
 
+/-- Verify the chosen OX derivative inequality on a certificate leaf. -/
 noncomputable def checkDerivLeaf (mode : OxDerivMode) (cfg : OxDebtCfg) (root : CBox6)
     (lf : CompactLeaf) : Bool :=
   boxSubB ⟨lf.lo, lf.hi⟩ root &&

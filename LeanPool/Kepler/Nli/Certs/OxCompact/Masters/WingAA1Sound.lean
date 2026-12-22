@@ -243,6 +243,7 @@ theorem aaSubPosOpt_spec {c : AASN} {r l : Nat} (h : aaSubPosOpt c r = some l) :
 
 /-! ## 2. Affine Enclosure Semantics `aaMem` -/
 
+/-- Affine form and remainder bound containing a real value at the normalized coordinates. -/
 def aaMem (u : Fin 6 → ℝ) (X : AA6) (v : ℝ) : Prop :=
   match X with
   | .const c e => |v * (aaPS56 : ℝ) - aaSVal c| ≤ (e : ℝ)
@@ -261,10 +262,12 @@ def aaMem (u : Fin 6 → ℝ) (X : AA6) (v : ℝ) : Prop :=
         (aaSVal c + aaSVal a0 * u 0 + aaSVal a1 * u 1 + aaSVal a2 * u 2 +
           aaSVal a3 * u 3 + aaSVal a4 * u 4 + aaSVal a5 * u 5)| ≤ (e : ℝ) := Iff.rfl
 
+/-- Evaluate the linear part of a six-coordinate affine form. -/
 def aaLin (u : Fin 6 → ℝ) (a0 a1 a2 a3 a4 a5 : AASN) : ℝ :=
   aaSVal a0 * u 0 + aaSVal a1 * u 1 + aaSVal a2 * u 2 +
   aaSVal a3 * u 3 + aaSVal a4 * u 4 + aaSVal a5 * u 5
 
+/-- Sum of the absolute values of the six scaled integer affine coefficients. -/
 def aaLinAbs (a0 a1 a2 a3 a4 a5 : AASN) : Nat :=
   Nat.add (Nat.add (aaAbs a0) (aaAbs a1))
     (Nat.add (Nat.add (aaAbs a2) (aaAbs a3)) (Nat.add (aaAbs a4) (aaAbs a5)))
@@ -503,6 +506,7 @@ private theorem qrRad_val_R (lo hi : QR) : (qrVal (qrRad lo hi) : ℝ) = ((qrVal
   ℝ)) / 2 := by
   have hq := qrRad_toQ lo hi; exact_mod_cast hq
 
+/-- Normalize a box coordinate using its midpoint and outward-rounded radius. -/
 noncomputable def boxU (b : CBox6) (x : Fin 6 → ℝ) (i : Fin 6) : ℝ :=
   let m := ((qrVal (b.lo i) : ℝ) + (qrVal (b.hi i) : ℝ)) / 2
   let w := (aaPackQRUp (qrRad (b.lo i) (b.hi i)) : ℝ) / (aaPS56 : ℝ)

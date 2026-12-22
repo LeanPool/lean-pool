@@ -29,61 +29,109 @@ open Kepler.Nli.Engines.LpCompact (SBox56 SJet56 SI siOne56
 
 /-! ## 1. Flat Zero-`Option` Jet Structures (`FG`, `FH`, `AJ`, `J3`) -/
 
+/-- Six midpoint first-derivative enclosures in edge-coordinate order. -/
 structure FG where
+  /-- First-derivative enclosure in coordinate 0. -/
   g0 : SI
+  /-- First-derivative enclosure in coordinate 1. -/
   g1 : SI
+  /-- First-derivative enclosure in coordinate 2. -/
   g2 : SI
+  /-- First-derivative enclosure in coordinate 3. -/
   g3 : SI
+  /-- First-derivative enclosure in coordinate 4. -/
   g4 : SI
+  /-- First-derivative enclosure in coordinate 5. -/
   g5 : SI
 
+/-- Lower-triangular second-derivative enclosures for six coordinates. -/
 structure FH where
+  /-- Second-derivative enclosure for coordinates (0, 0). -/
   h00 : SI
+  /-- Second-derivative enclosure for coordinates (1, 0). -/
   h10 : SI
+  /-- Second-derivative enclosure for coordinates (1, 1). -/
   h11 : SI
+  /-- Second-derivative enclosure for coordinates (2, 0). -/
   h20 : SI
+  /-- Second-derivative enclosure for coordinates (2, 1). -/
   h21 : SI
+  /-- Second-derivative enclosure for coordinates (2, 2). -/
   h22 : SI
+  /-- Second-derivative enclosure for coordinates (3, 0). -/
   h30 : SI
+  /-- Second-derivative enclosure for coordinates (3, 1). -/
   h31 : SI
+  /-- Second-derivative enclosure for coordinates (3, 2). -/
   h32 : SI
+  /-- Second-derivative enclosure for coordinates (3, 3). -/
   h33 : SI
+  /-- Second-derivative enclosure for coordinates (4, 0). -/
   h40 : SI
+  /-- Second-derivative enclosure for coordinates (4, 1). -/
   h41 : SI
+  /-- Second-derivative enclosure for coordinates (4, 2). -/
   h42 : SI
+  /-- Second-derivative enclosure for coordinates (4, 3). -/
   h43 : SI
+  /-- Second-derivative enclosure for coordinates (4, 4). -/
   h44 : SI
+  /-- Second-derivative enclosure for coordinates (5, 0). -/
   h50 : SI
+  /-- Second-derivative enclosure for coordinates (5, 1). -/
   h51 : SI
+  /-- Second-derivative enclosure for coordinates (5, 2). -/
   h52 : SI
+  /-- Second-derivative enclosure for coordinates (5, 3). -/
   h53 : SI
+  /-- Second-derivative enclosure for coordinates (5, 4). -/
   h54 : SI
+  /-- Second-derivative enclosure for coordinates (5, 5). -/
   h55 : SI
 
+/-- Value, first derivatives and second derivatives of an analytic jet. -/
 structure AJ where
+  /-- Midpoint value enclosure. -/
   v : SI
+  /-- Coordinate first-derivative enclosures at the midpoint. -/
   g : FG
+  /-- Enclosures of the second derivatives throughout the box. -/
   h : FH
 
+/-- Value and derivatives for three active coordinates in the tetrahedral computation. -/
 structure J3 where
+  /-- Midpoint value enclosure. -/
   v : SI
+  /-- First-derivative enclosure in coordinate a. -/
   ga : SI
+  /-- First-derivative enclosure in coordinate b. -/
   gb : SI
+  /-- First-derivative enclosure in coordinate c. -/
   gc : SI
+  /-- Second-derivative enclosure for coordinates (a, a). -/
   haa : SI
+  /-- Second-derivative enclosure for coordinates (b, a). -/
   hba : SI
+  /-- Second-derivative enclosure for coordinates (b, b). -/
   hbb : SI
+  /-- Second-derivative enclosure for coordinates (c, a). -/
   hca : SI
+  /-- Second-derivative enclosure for coordinates (c, b). -/
   hcb : SI
+  /-- Second-derivative enclosure for coordinates (c, c). -/
   hcc : SI
 
+/-- Gradient with all six components zero. -/
 def fgZero : FG := ⟨.zero, .zero, .zero, .zero, .zero, .zero⟩
+/-- Hessian enclosure with every entry zero. -/
 def fhZero : FH := ⟨.zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero,
                     .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero⟩
 
+/-- Read a first derivative enclosure at the given edge-coordinate index. -/
 @[inline] def fgGet (g : FG) (i : Fin 6) : SI :=
   match i.val with | 0 => g.g0 | 1 => g.g1 | 2 => g.g2 | 3 => g.g3 | 4 => g.g4 | _ => g.g5
 
+/-- Read a symmetric second-derivative enclosure by its two indices. -/
 @[inline] def fhGet (h : FH) (i j : Fin 6) : SI :=
   match i.val, j.val with
   | 0, 0 => h.h00
@@ -104,15 +152,25 @@ def ajToSJet (box : SBox56) (A : AJ) : SJet56 :=
 
 /-! ## 2. Exact `2^56` Shared `SI` Constants -/
 
+/-- Fixed-point enclosure of half of π. -/
 def siPi2 : SI := .pos halfPiLo56 halfPiHi56
+/-- Fixed-point enclosure of a quarter of π. -/
 def siPi4 : SI := .pos qtrPiLo56 qtrPiHi56
+/-- Fixed-point enclosure of eight times the packing constant mm1. -/
 def si8Mm1 : SI := .pos 583424877518364384 583424912509532049
+/-- Fixed-point enclosure of four times mm1 divided by π. -/
 def si4Mm1Pi : SI := .pos 92854953177363685 92854958754621464
+/-- Fixed-point enclosure of the constant coefficient in the cutoff function. -/
 def siGchi0 : SI := .pos 70255454806503499 70255465132911015
+/-- Fixed-point enclosure of the linear coefficient in the cutoff function. -/
 def siGchi1 : SI := .pos 8968053024488273 8968054909071502
+/-- Fixed-point enclosure of the solid angle reference value. -/
 def siSol0 : SI := .pos 39724313675525148 39724313963755525
+/-- Fixed-point enclosure of the radial weight slope. -/
 def siRhoSlope : SI := .pos 24316618734433944 24316619011578537
+/-- Singleton fixed-point interval for one. -/
 def siOne : SI := siOne56
+/-- Singleton fixed-point interval for two. -/
 def siTwo : SI := .pos 144115188075855872 144115188075855872
 
 /-- Multiply an `SI` enclosure by `4` via two exact doublings (`siDblK`). -/
@@ -120,9 +178,11 @@ def siTwo : SI := .pos 144115188075855872 144115188075855872
 
 /-! ## 3. Exact Zero-Skipping Inflation & Core `AJ` Combinators -/
 
+/-- Upper bound on the norm of a signed fixed-point interval. -/
 @[inline] def ziAbs (a : SI) : Nat :=
   SI.casesOn a 0 (fun _ b => b) (fun a _ => a) (fun a b => Bool.casesOn (Nat.ble a b) a b)
 
+/-- Enlarge both endpoints by the fixed-point error bound. -/
 @[inline] def ziInf (v : SI) (r : Nat) : SI :=
   Bool.casesOn (Nat.beq r 0)
     (SI.casesOn v (.mix r r)
@@ -131,23 +191,29 @@ def siTwo : SI := .pos 144115188075855872 144115188075855872
       (fun a b => .mix (Nat.add a r) (Nat.add b r)))
     v
 
+/-- Round a product of nonnegative fixed-point bounds up. -/
 @[inline] def ztMul (a w : Nat) : Nat :=
   Bool.casesOn (Nat.beq a 0) (Nat.add (Nat.shiftRight (Nat.mul a w) 56) 1) 0
 
+/-- Negate all entries in a gradient enclosure. -/
 @[inline] def fgNeg (g : FG) : FG :=
   ⟨siNegK g.g0, siNegK g.g1, siNegK g.g2, siNegK g.g3, siNegK g.g4, siNegK g.g5⟩
 
+/-- Double all entries in a gradient enclosure. -/
 @[inline] def fgDbl (g : FG) : FG :=
   ⟨siDblK g.g0, siDblK g.g1, siDblK g.g2, siDblK g.g3, siDblK g.g4, siDblK g.g5⟩
 
+/-- Negate all entries in a Hessian enclosure. -/
 @[inline] def fhNeg (h : FH) : FH :=
   ⟨siNegK h.h00, siNegK h.h10, siNegK h.h11, siNegK h.h20, siNegK h.h21, siNegK h.h22,
    siNegK h.h30, siNegK h.h31, siNegK h.h32, siNegK h.h33,
    siNegK h.h40, siNegK h.h41, siNegK h.h42, siNegK h.h43, siNegK h.h44,
    siNegK h.h50, siNegK h.h51, siNegK h.h52, siNegK h.h53, siNegK h.h54, siNegK h.h55⟩
 
+/-- Negate an analytic jet componentwise. -/
 def aNeg (A : AJ) : AJ := ⟨siNegK A.v, fgNeg A.g, fhNeg A.h⟩
 
+/-- Enclose the sum by adding value and derivative enclosures. -/
 def aAdd (A B : AJ) : AJ :=
   let ag := A.g; let bg := B.g; let ah := A.h; let bh := B.h
   ⟨siAddK A.v B.v,
@@ -159,6 +225,7 @@ def aAdd (A B : AJ) : AJ :=
     siAddK ah.h40 bh.h40, siAddK ah.h41 bh.h41, siAddK ah.h42 bh.h42, siAddK ah.h43 bh.h43, siAddK ah.h44 bh.h44,
     siAddK ah.h50 bh.h50, siAddK ah.h51 bh.h51, siAddK ah.h52 bh.h52, siAddK ah.h53 bh.h53, siAddK ah.h54 bh.h54, siAddK ah.h55 bh.h55⟩⟩
 
+/-- Enclose the difference by subtracting value and derivative enclosures. -/
 def aSub (A B : AJ) : AJ :=
   let ag := A.g; let bg := B.g; let ah := A.h; let bh := B.h
   ⟨siSubK A.v B.v,
@@ -170,6 +237,7 @@ def aSub (A B : AJ) : AJ :=
     siSubK ah.h40 bh.h40, siSubK ah.h41 bh.h41, siSubK ah.h42 bh.h42, siSubK ah.h43 bh.h43, siSubK ah.h44 bh.h44,
     siSubK ah.h50 bh.h50, siSubK ah.h51 bh.h51, siSubK ah.h52 bh.h52, siSubK ah.h53 bh.h53, siSubK ah.h54 bh.h54, siSubK ah.h55 bh.h55⟩⟩
 
+/-- Multiply each jet component by the fixed-point coefficient. -/
 def aMulK (A : AJ) (k : SI) : AJ :=
   let ag := A.g; let ah := A.h
   ⟨siMul56K A.v k,
@@ -181,6 +249,7 @@ def aMulK (A : AJ) (k : SI) : AJ :=
     siMul56K ah.h40 k, siMul56K ah.h41 k, siMul56K ah.h42 k, siMul56K ah.h43 k, siMul56K ah.h44 k,
     siMul56K ah.h50 k, siMul56K ah.h51 k, siMul56K ah.h52 k, siMul56K ah.h53 k, siMul56K ah.h54 k, siMul56K ah.h55 k⟩⟩
 
+/-- Double an analytic jet componentwise. -/
 @[inline] def aDbl (A : AJ) : AJ :=
   let ag := A.g; let ah := A.h
   ⟨siDblK A.v, fgDbl ag,
@@ -189,6 +258,7 @@ def aMulK (A : AJ) (k : SI) : AJ :=
     siDblK ah.h40, siDblK ah.h41, siDblK ah.h42, siDblK ah.h43, siDblK ah.h44,
     siDblK ah.h50, siDblK ah.h51, siDblK ah.h52, siDblK ah.h53, siDblK ah.h54, siDblK ah.h55⟩⟩
 
+/-- Enclose the value and gradient over the full box using midpoint derivatives. -/
 def aCalcVBPB (box : SBox56) (A : AJ) : SI × FG :=
   let w0 := box.w.w0; let w1 := box.w.w1; let w2 := box.w.w2
   let w3 := box.w.w3; let w4 := box.w.w4; let w5 := box.w.w5
@@ -209,9 +279,11 @@ def aCalcVBPB (box : SBox56) (A : AJ) : SI × FG :=
   (ziInf A.v (Nat.add gl (Nat.shiftRight (Nat.add q 1) 1)),
    ⟨ziInf g.g0 r0, ziInf g.g1 r1, ziInf g.g2 r2, ziInf g.g3 r3, ziInf g.g4 r4, ziInf g.g5 r5⟩)
 
+/-- Calculate one second-derivative entry in the product rule for two analytic jets. -/
 @[inline] def meF (VA VB ae be pai paj pbi pbj : SI) : SI :=
   siAddK (siAddK (siMul56K be VA) (siMul56K pbi paj)) (siAddK (siMul56K ae VB) (siMul56K pai pbj))
 
+/-- Enclose a product jet given whole-box input values and gradient bounds. -/
 def aMulWith (A B : AJ) (VA : SI) (PA : FG) (VB : SI) (PB : FG) : AJ :=
   let av := A.v; let bv := B.v; let ag := A.g; let bg := B.g; let ah := A.h; let bh := B.h
   ⟨siMul56K av bv,
@@ -225,6 +297,7 @@ def aMulWith (A B : AJ) (VA : SI) (PA : FG) (VB : SI) (PB : FG) : AJ :=
     meF VA VB ah.h40 bh.h40 PA.g4 PA.g0 PB.g4 PB.g0, meF VA VB ah.h41 bh.h41 PA.g4 PA.g1 PB.g4 PB.g1, meF VA VB ah.h42 bh.h42 PA.g4 PA.g2 PB.g4 PB.g2, meF VA VB ah.h43 bh.h43 PA.g4 PA.g3 PB.g4 PB.g3, meF VA VB ah.h44 bh.h44 PA.g4 PA.g4 PB.g4 PB.g4,
     meF VA VB ah.h50 bh.h50 PA.g5 PA.g0 PB.g5 PB.g0, meF VA VB ah.h51 bh.h51 PA.g5 PA.g1 PB.g5 PB.g1, meF VA VB ah.h52 bh.h52 PA.g5 PA.g2 PB.g5 PB.g2, meF VA VB ah.h53 bh.h53 PA.g5 PA.g3 PB.g5 PB.g3, meF VA VB ah.h54 bh.h54 PA.g5 PA.g4 PB.g5 PB.g4, meF VA VB ah.h55 bh.h55 PA.g5 PA.g5 PB.g5 PB.g5⟩⟩
 
+/-- Compose a jet with a scalar function using its first and second derivative enclosures. -/
 def aUnary (A : AJ) (PA : FG) (uV uFv uFb uSb : SI) : AJ :=
   let g := A.g; let h := A.h
   let s0 := siMul56K PA.g0 uSb; let s1 := siMul56K PA.g1 uSb; let s2 := siMul56K PA.g2 uSb
@@ -239,6 +312,7 @@ def aUnary (A : AJ) (PA : FG) (uV uFv uFb uSb : SI) : AJ :=
     siAddK (siMul56K s0 PA.g4) (siMul56K h.h40 uFb), siAddK (siMul56K s1 PA.g4) (siMul56K h.h41 uFb), siAddK (siMul56K s2 PA.g4) (siMul56K h.h42 uFb), siAddK (siMul56K s3 PA.g4) (siMul56K h.h43 uFb), siAddK (siMul56K s4 PA.g4) (siMul56K h.h44 uFb),
     siAddK (siMul56K s0 PA.g5) (siMul56K h.h50 uFb), siAddK (siMul56K s1 PA.g5) (siMul56K h.h51 uFb), siAddK (siMul56K s2 PA.g5) (siMul56K h.h52 uFb), siAddK (siMul56K s3 PA.g5) (siMul56K h.h53 uFb), siAddK (siMul56K s4 PA.g5) (siMul56K h.h54 uFb), siAddK (siMul56K s5 PA.g5) (siMul56K h.h55 uFb)⟩⟩
 
+/-- Enclose the reciprocal jet on a strictly positive input range. -/
 def aInvPos (box : SBox56) (A : AJ) : Option AJ :=
   let (VB, PA) := aCalcVBPB box A
   Option.casesOn (siInvPos56K A.v) none fun iv =>
@@ -246,6 +320,7 @@ def aInvPos (box : SBox56) (A : AJ) : Option AJ :=
   let ib2 := siMul56K ib ib
   some (aUnary A PA iv (siNegK (siMul56K iv iv)) (siNegK ib2) (siDblK (siMul56K ib2 ib)))
 
+/-- Enclose the square-root jet if the required interval bounds are available. -/
 def aSqrt (box : SBox56) (p0 p1 p2 p3 : QR) (A : AJ) : Option AJ :=
   let (VB, PA) := aCalcVBPB box A
   Option.casesOn (siSqrtBr56K A.v p0 p1) none fun uV =>
@@ -255,10 +330,12 @@ def aSqrt (box : SBox56) (p0 p1 p2 p3 : QR) (A : AJ) : Option AJ :=
   Option.casesOn (siInvPos56K (siDblK VB)) none fun i2VB =>
   some (aUnary A PA uV uFv uFb (siNegK (siMul56K uFb i2VB)))
 
+/-- Enclose the arctangent jet by the second-order chain rule. -/
 def aAtan (box : SBox56) (A : AJ) : AJ :=
   let (VB, PA) := aCalcVBPB box A
   aUnary A PA (siAtanValue56K A.v) (siAtanFirst56K A.v) (siAtanFirst56K VB) (siCapTight56K VB)
 
+/-- Multiply a jet by an affine expression in one coordinate. -/
 def aMulByLin1 (A : AJ) (_VA : SI) (PA : FG) (k : Nat) (bv bg bVB : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   let pAk := match k with | 0 => PA.g0 | 1 => PA.g1 | 2 => PA.g2 | 3 => PA.g3 | 4 => PA.g4 | _ => PA.g5

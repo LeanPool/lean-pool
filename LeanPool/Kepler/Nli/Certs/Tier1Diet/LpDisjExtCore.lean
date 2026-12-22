@@ -42,6 +42,7 @@ def mkDeltaLtNodes (thresh : QR) : List (NNode 6) :=
     mk2 3 45 44      -- 46: thresh - dx
   ]
 
+/-- Adapt the upper discriminant bound to the disjunction checker's leaf formulas. -/
 def mkDeltaLtAdapter (thresh : QR) : Nat → List QR → List (NNode 6) :=
   fun _ _ => mkDeltaLtNodes thresh
 
@@ -63,6 +64,7 @@ def mkD234LtNodes (thresh : QR) : List (NNode 6) :=
     mk2 3 48 47      -- 49: thresh - d234
   ]
 
+/-- Adapt the joint derivative upper bound to the disjunction checker's leaf formulas. -/
 def mkD234LtAdapter (thresh : QR) : Nat → List QR → List (NNode 6) :=
   fun _ _ => mkD234LtNodes thresh
 

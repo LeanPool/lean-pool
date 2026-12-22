@@ -28,17 +28,39 @@ open Kepler.Nli.Engines.OxCompact (CBox6 tBox qrToQ qrVal_le qrVal_lt vec6 boxSp
 open Kepler.Nli.Engines.LpCompact (uy2Core uy2Target mPolyCore mpPolyCore mem_qConst1 qrToQ_eq_real)
 open Kepler.Nli.Engines.FermatPoly
 /-! ## 1. `ZP5` Slice Evaluation & `S5 → S6` Embedding -/
+/-- Embed a integer coefficient as a constant univariate polynomial. -/
 def embZ1 (k : Int) : ZP1 := [k]
+/-- Embed the 1-variable coefficient array into 2 variables with zero degree in the added
+coordinate. -/
 def embZ5_1 : ZP1 → ZP2 := List.map embZ1
+/-- Embed the 2-variable coefficient array into 3 variables with zero degree in the added
+coordinate. -/
 def embZ5_2 : ZP2 → ZP3 := List.map embZ5_1
+/-- Embed the 3-variable coefficient array into 4 variables with zero degree in the added
+coordinate. -/
 def embZ5_3 : ZP3 → ZP4 := List.map embZ5_2
+/-- Embed the 4-variable coefficient array into 5 variables with zero degree in the added
+coordinate. -/
 def embZ5_4 : ZP4 → ZP5 := List.map embZ5_3
+/-- Embed the 5-variable coefficient array into 6 variables with zero degree in the added
+coordinate. -/
 def embZ5 : ZP5 → ZP6 := List.map embZ5_4
+/-- Embed a packed signed coefficient as a constant univariate polynomial. -/
 def embS1 (v : SN) : S1 := [v]
+/-- Embed the 1-variable coefficient array into 2 variables with zero degree in the added
+coordinate. -/
 def embS5_1 : S1 → S2 := List.map embS1
+/-- Embed the 2-variable coefficient array into 3 variables with zero degree in the added
+coordinate. -/
 def embS5_2 : S2 → S3 := List.map embS5_1
+/-- Embed the 3-variable coefficient array into 4 variables with zero degree in the added
+coordinate. -/
 def embS5_3 : S3 → S4 := List.map embS5_2
+/-- Embed the 4-variable coefficient array into 5 variables with zero degree in the added
+coordinate. -/
 def embS5_4 : S4 → S5 := List.map embS5_3
+/-- Embed the 5-variable coefficient array into 6 variables with zero degree in the added
+coordinate. -/
 def embS5 : S5 → S6 := List.map embS5_4
 private theorem evalZ1_emb (k : Int) (x6 : ℝ) : evalZ1 x6 (embZ1 k) = (k : ℝ) := by
   simp [evalZ1, evalL, embZ1]

@@ -23,21 +23,36 @@ open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 
 
+/-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_RM1_Q_L_0`. -/
 noncomputable def polyHi_RM1_Q_L_0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(226739 : Int), 999999⟩, ⟨(-21751 : Int), 999999⟩, ⟨(79877 : Int), 499999⟩, ⟨(-49813 : Int), 249999⟩, ⟨(997 : Int), 15624⟩, ⟨(-234659 : Int), 999999⟩, ⟨(-5003 : Int), 999999⟩, ⟨(-134141 : Int), 999999⟩, ⟨(-32223 : Int), 199999⟩, ⟨(-20439 : Int), 499999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfgHi_RM1_Q_L_0`. -/
 noncomputable def cfgHi_RM1_Q_L_0 : Poly2DCfg := ⟨false, true, true, cdHi_Q_L, wLoQR, wLoQR, wLoQR, wLoQR, polyHi_RM1_Q_L_0⟩
+/-- Two-variable polynomial for exact enclosure checking for upstream entry `polyHi_RM1_Q_H_0`. -/
 noncomputable def polyHi_RM1_Q_H_0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(236421 : Int), 999999⟩, ⟨(75297 : Int), 499999⟩, ⟨(173457 : Int), 999999⟩, ⟨(-29489 : Int), 249999⟩, ⟨(40883 : Int), 249999⟩, ⟨(-61821 : Int), 249999⟩, ⟨(20021 : Int), 249999⟩, ⟨(-29901 : Int), 499999⟩, ⟨(-36389 : Int), 249999⟩, ⟨(-11737 : Int), 249999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfgHi_RM1_Q_H_0`. -/
 noncomputable def cfgHi_RM1_Q_H_0 : Poly2DCfg := ⟨false, false, true, cdHi_Q_H, wLoQR, wLoQR, wLoQR, wLoQR, polyHi_RM1_Q_H_0⟩
 
+/-- Indexed two-variable polynomial targets for certificate replay for upstream entry
+`pHi_RM1_Q_L`. -/
 noncomputable def pHi_RM1_Q_L : Fin 7 → Poly2D
   | ⟨0, _⟩ => polyHi_RM1_Q_L_0
   | k => pHi_Q_L k
 
+/-- Indexed two-variable polynomial targets for certificate replay for upstream entry
+`pHi_RM1_Q_H`. -/
 noncomputable def pHi_RM1_Q_H : Fin 7 → Poly2D
   | ⟨0, _⟩ => polyHi_RM1_Q_H_0
   | k => pHi_Q_H k
 
+/-- Two-variable polynomial for exact enclosure checking for upstream entry `poly_3848_0`. -/
 noncomputable def poly_3848_0 : Poly2D := ⟨⟨(63 : Int), 24⟩, ⟨(2 : Int), 0⟩, ⟨(161517 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_3848_Q_L_0`. -/
 noncomputable def cfg_3848_Q_L_0 : Poly2DCfg := ⟨false, true, true, ⟨(59741 : Int), 499999⟩, wLoQR, wLoQR, wLoQR, wLoQR, poly_3848_0⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_3848_Q_H_0`. -/
 noncomputable def cfg_3848_Q_H_0 : Poly2DCfg := ⟨false, false, true, ⟨(59741 : Int), 499999⟩, wLoQR, wLoQR, wLoQR, wLoQR, poly_3848_0⟩
 
 /-- Check the 6 non-`c0` corners (`k = 1..6`) via exact rational 2D Bernstein positivity. -/
@@ -62,15 +77,25 @@ open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 open Kepler.Nli.Masters.Shards.RM1_Cfg
 
 
+/-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_RM1_Q_L_0`. -/
 noncomputable def polyLo_RM1_Q_L_0 : Poly2D := ⟨⟨(9967 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-80987 : Int), 499999⟩, ⟨(-148493 : Int), 999999⟩, ⟨(-30803 : Int), 499999⟩, ⟨(-1857 : Int), 6249⟩, ⟨(-55197 : Int), 999999⟩, ⟨(-141969 : Int), 499999⟩, ⟨(-41769 : Int), 499999⟩, ⟨(-128469 : Int), 499999⟩, ⟨(-15439 : Int), 62499⟩, ⟨(-9187 : Int), 124999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfgLo_RM1_Q_L_0`. -/
 noncomputable def cfgLo_RM1_Q_L_0 : Poly2DCfg := ⟨false, true, true, cdLo_Q_L, wLoQR, wLoQR, wLoQR, wLoQR, polyLo_RM1_Q_L_0⟩
+/-- Two-variable polynomial for exact enclosure checking for upstream entry `polyLo_RM1_Q_H_0`. -/
 noncomputable def polyLo_RM1_Q_H_0 : Poly2D := ⟨⟨(12927 : Int), 4999⟩, ⟨(27897 : Int), 12499⟩, ⟨(-267289 : Int), 999999⟩, ⟨(-31873 : Int), 999999⟩, ⟨(-60197 : Int), 499999⟩, ⟨(-268367 : Int), 999999⟩, ⟨(-9879 : Int), 499999⟩, ⟨(-162231 : Int), 499999⟩, ⟨(-32731 : Int), 499999⟩, ⟨(-65761 : Int), 249999⟩, ⟨(-74193 : Int), 249999⟩, ⟨(-99683 : Int), 999999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfgLo_RM1_Q_H_0`. -/
 noncomputable def cfgLo_RM1_Q_H_0 : Poly2DCfg := ⟨false, false, true, cdLo_Q_H, wLoQR, wLoQR, wLoQR, wLoQR, polyLo_RM1_Q_H_0⟩
 
+/-- Indexed two-variable polynomial targets for certificate replay for upstream entry
+`pLo_RM1_Q_L`. -/
 noncomputable def pLo_RM1_Q_L : Fin 7 → Poly2D
   | ⟨0, _⟩ => polyLo_RM1_Q_L_0
   | k => pLo_Q_L k
 
+/-- Indexed two-variable polynomial targets for certificate replay for upstream entry
+`pLo_RM1_Q_H`. -/
 noncomputable def pLo_RM1_Q_H : Fin 7 → Poly2D
   | ⟨0, _⟩ => polyLo_RM1_Q_H_0
   | k => pLo_Q_H k
@@ -83,56 +108,146 @@ open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 
 
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry `cfg_H_LH_B0`. -/
 noncomputable def cfg_H_LH_B0 : OxDebtCfg := ⟨true, false, vec6 true true true false true true, dZero, dZero, dZero, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_LH_B0`. -/
 noncomputable def root_H_LH_B0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry `cfg_H_HH_B0`. -/
 noncomputable def cfg_H_HH_B0 : OxDebtCfg := ⟨true, false, vec6 false true true false true true, dZero, dZero, dZero, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_HH_B0`. -/
 noncomputable def root_H_HH_B0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
+/-- Two-variable polynomial for exact enclosure checking for upstream entry `poly_8328`. -/
 noncomputable def poly_8328 : Poly2D := ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(31250 : Int), 106928⟩, ⟨(0 : Int), 0⟩, ⟨(-31250 : Int), 106928⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
+/-- Two-variable polynomial for exact enclosure checking for upstream entry `poly_5400b`. -/
 noncomputable def poly_5400b : Poly2D := ⟨⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, ⟨(17 : Int), 9999⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩, ⟨(0 : Int), 0⟩⟩
 
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_LH_0`. -/
 noncomputable def cfg_8328_H_LH_0 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_LH_1`. -/
 noncomputable def cfg_8328_H_LH_1 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_LH_2`. -/
 noncomputable def cfg_8328_H_LH_2 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_LH_3`. -/
 noncomputable def cfg_8328_H_LH_3 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_LH_4`. -/
 noncomputable def cfg_8328_H_LH_4 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_LH_5`. -/
 noncomputable def cfg_8328_H_LH_5 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_LH_6`. -/
 noncomputable def cfg_8328_H_LH_6 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_HH_0`. -/
 noncomputable def cfg_8328_H_HH_0 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_HH_1`. -/
 noncomputable def cfg_8328_H_HH_1 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_HH_2`. -/
 noncomputable def cfg_8328_H_HH_2 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_HH_3`. -/
 noncomputable def cfg_8328_H_HH_3 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_HH_4`. -/
 noncomputable def cfg_8328_H_HH_4 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_HH_5`. -/
 noncomputable def cfg_8328_H_HH_5 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_8328⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_8328_H_HH_6`. -/
 noncomputable def cfg_8328_H_HH_6 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, poly_8328⟩
 
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LL_0`. -/
 noncomputable def cfg_5400b_H_LL_0 : Poly2DCfg := ⟨true, true, true, dZero, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LL_1`. -/
 noncomputable def cfg_5400b_H_LL_1 : Poly2DCfg := ⟨true, true, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LL_2`. -/
 noncomputable def cfg_5400b_H_LL_2 : Poly2DCfg := ⟨true, true, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LL_3`. -/
 noncomputable def cfg_5400b_H_LL_3 : Poly2DCfg := ⟨true, true, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LL_4`. -/
 noncomputable def cfg_5400b_H_LL_4 : Poly2DCfg := ⟨true, true, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LL_5`. -/
 noncomputable def cfg_5400b_H_LL_5 : Poly2DCfg := ⟨true, true, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LL_6`. -/
 noncomputable def cfg_5400b_H_LL_6 : Poly2DCfg := ⟨true, true, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HL_0`. -/
 noncomputable def cfg_5400b_H_HL_0 : Poly2DCfg := ⟨true, false, true, dZero, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HL_1`. -/
 noncomputable def cfg_5400b_H_HL_1 : Poly2DCfg := ⟨true, false, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HL_2`. -/
 noncomputable def cfg_5400b_H_HL_2 : Poly2DCfg := ⟨true, false, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HL_3`. -/
 noncomputable def cfg_5400b_H_HL_3 : Poly2DCfg := ⟨true, false, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HL_4`. -/
 noncomputable def cfg_5400b_H_HL_4 : Poly2DCfg := ⟨true, false, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HL_5`. -/
 noncomputable def cfg_5400b_H_HL_5 : Poly2DCfg := ⟨true, false, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HL_6`. -/
 noncomputable def cfg_5400b_H_HL_6 : Poly2DCfg := ⟨true, false, true, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LH_0`. -/
 noncomputable def cfg_5400b_H_LH_0 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LH_1`. -/
 noncomputable def cfg_5400b_H_LH_1 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LH_2`. -/
 noncomputable def cfg_5400b_H_LH_2 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LH_3`. -/
 noncomputable def cfg_5400b_H_LH_3 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LH_4`. -/
 noncomputable def cfg_5400b_H_LH_4 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LH_5`. -/
 noncomputable def cfg_5400b_H_LH_5 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_LH_6`. -/
 noncomputable def cfg_5400b_H_LH_6 : Poly2DCfg := ⟨true, true, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HH_0`. -/
 noncomputable def cfg_5400b_H_HH_0 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HH_1`. -/
 noncomputable def cfg_5400b_H_HH_1 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HH_2`. -/
 noncomputable def cfg_5400b_H_HH_2 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HH_3`. -/
 noncomputable def cfg_5400b_H_HH_3 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HH_4`. -/
 noncomputable def cfg_5400b_H_HH_4 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HH_5`. -/
 noncomputable def cfg_5400b_H_HH_5 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(2 : Int), 0⟩, poly_5400b⟩
+/-- Coordinate and polynomial settings for the two-variable checker for upstream entry
+`cfg_5400b_H_HH_6`. -/
 noncomputable def cfg_5400b_H_HH_6 : Poly2DCfg := ⟨true, false, false, dZero, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, ⟨(15397 : Int), 6249⟩, poly_5400b⟩
 
 end Kepler.Nli.Masters.Shards.RM2_Cfg

@@ -283,6 +283,7 @@ theorem TSKAJXY_2 (V X : Set V3) (ul : List V3) (hnl : pack_nonlinear_non_ox3q1h
     rw [hprod]
     exact mul_nonneg (GRKIBMP (proj_grk_bank hnl) _ hy2 hy8) hy1n
 
+/-- Identifiers of the nonlinear inequalities required by the cell-score argument. -/
 def tsk_required_ineq : List String :=
   let cell3Hyp := ["QZECFIC wt0", "QZECFIC wt0 corner", "QZECFIC wt0 sqrt8",
     "QZECFIC wt1", "QZECFIC wt2 A", "CIHTIUM", "CJFZZDW"]
@@ -863,6 +864,7 @@ end TSKAJXY034W2
 
 namespace TSKAJXY034W3
 
+/-- Nonnegativity of the tetrahedral score for a cell without critical edges. -/
 def cell4_from_ineq : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ,
     2 ≤ y1 → y1 ≤ Real.sqrt 8 → 2 ≤ y2 → y2 ≤ Real.sqrt 8 →
@@ -1054,6 +1056,8 @@ private theorem p21k_dih_bridge (x1 x2 x3 x4 x5 x6 : ℝ) (hx1 : 0 < x1)
   rw [mi_p21e_dih_atn x1 x2 x3 x4 x5 x6 hx1 hd]
   exact mi_p21e_dihalg x1 _ _ _ hx1 hd hd4 rfl
 
+/-- Factorization of the solid angle into the square root of the determinant and the normalized
+Euler term. -/
 def p21k_euler_anchor : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ,
     0 < x1 → 0 < upsX x1 x2 x6 → 0 < upsX x2 x3 x4 → 0 < upsX x1 x3 x5 →
@@ -1061,6 +1065,7 @@ def p21k_euler_anchor : Prop :=
     solX x1 x2 x3 x4 x5 x6 =
       Real.sqrt (deltaX x1 x2 x3 x4 x5 x6) * solEulerXDivSqrtdelta x1 x2 x3 x4 x5 x6
 
+/-- Normalized solid-angle and dihedral-angle certificate target on the two-long-edge box. -/
 def p21k_glsa_correct : Prop :=
   ∀ x1 x2 x3 x4 x5 x6 : ℝ,
     (2.8 : ℝ) ^ 2 ≤ x1 → x1 ≤ 8 → 4 ≤ x2 → x2 ≤ 2.01 ^ 2 → 4 ≤ x3 → x3 ≤ 2.01 ^ 2 →

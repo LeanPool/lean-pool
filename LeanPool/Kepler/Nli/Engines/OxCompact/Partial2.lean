@@ -39,11 +39,14 @@ open Filter
 open scoped Topology BigOperators
 
 
+/-- The real coordinate projection selected by its finite index. -/
 noncomputable def coord {n : ℕ} (i : Fin n) : Fin n → ℝ := Pi.single i 1
 
+/-- First derivative in the selected coordinate direction. -/
 noncomputable def partial1 {n : ℕ} (i : Fin n) (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : ℝ :=
   fderiv ℝ f x (coord i)
 
+/-- Second coordinate derivative obtained by differentiating a first partial derivative. -/
 noncomputable def partial2 {n : ℕ} (j i : Fin n) (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : ℝ :=
   fderiv ℝ (fun y => partial1 i f y) x (coord j)
 

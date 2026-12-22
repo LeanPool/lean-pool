@@ -29,52 +29,75 @@ open Kepler.Nli.Engines.AnalyticBase56
 
 /-! ## 1. Verified `2^56` Constants -/
 
+/-- Fixed-point enclosure of the coefficient of the solid-angle term in the IYOU inequalities. -/
 def siC1Iyou : SI := .pos 46427476589915645 46427479374424295
+/-- Fixed-point enclosure of the coefficient of the weighted dihedral term in the IYOU
+inequalities. -/
 def siC2Iyou : SI := .pos 4663387595400033 4663388531215132
+/-- Fixed-point enclosure of the square root of eight. -/
 def siSqrt8Iyou : SI := .pos 203809653520824722 203809653520824723
+/-- Fixed-point enclosure of four times π. -/
 def si4PiIyou : SI := .pos 905502432259640355 905502432259640356
+/-- Fixed-point enclosure of the dihedral coefficient times the radial-weight slope and π/2. -/
 def siC2SlopePi2 : SI := .pos 14086984817837033 14086987644711880
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `si63_13`. -/
 def si63_13 : SI := siPackQR56K ⟨63, 12⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `si25_13`. -/
 def si25_13 : SI := siPackQR56K ⟨25, 12⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `si50_13`. -/
 def si50_13 : SI := siPackQR56K ⟨50, 12⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `si1_12`. -/
 def si1_12 : SI := siPackQR56K ⟨1, 11⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `si8`. -/
 def si8 : SI := siPackQR56K ⟨8, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `si16`. -/
 def si16 : SI := siPackQR56K ⟨16, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `si32`. -/
 def si32 : SI := siPackQR56K ⟨32, 0⟩
 
 /-! ## 2. Compact `AJ` Helpers -/
 
+/-- Build the jet of a constant with zero first and second derivatives. -/
 @[inline] def iyConst (v : SI) : AJ := ⟨v, fgZero, fhZero⟩
 
+/-- Build a gradient whose only potentially nonzero component is the selected edge. -/
 @[inline] def iyFgSet (i : Nat) (v : SI) : FG :=
   ⟨if i == 0 then v else .zero, if i == 1 then v else .zero, if i == 2 then v else .zero,
    if i == 3 then v else .zero, if i == 4 then v else .zero, if i == 5 then v else .zero⟩
 
+/-- Build the jet of an edge coordinate with unit derivative in that coordinate. -/
 @[inline] def iyCoord (i : Nat) (yi : SI) : AJ := ⟨yi, iyFgSet i siOne, fhZero⟩
 
+/-- Add a constant enclosure to the value of a jet while retaining its derivatives. -/
 @[inline] def iyAddC (A : AJ) (c : SI) : AJ := ⟨siAddK A.v c, A.g, A.h⟩
 
+/-- Multiply analytic jets using inflated value and gradient enclosures over the working box. -/
 @[inline] def iyMul (box : SBox56) (A B : AJ) : AJ :=
   let (va, pa) := aCalcVBPB box A
   let (vb, pb) := aCalcVBPB box B
   aMulWith A B va pa vb pb
 
+/-- Multiply every component of the jet by four. -/
 @[inline] def iyQuad (A : AJ) : AJ := aDbl (aDbl A)
 
+/-- Evaluate the analytic jet of the first partial derivative of the tetrahedral discriminant. -/
 @[inline] def iyDx1 (box : SBox56) (a1 a2 a3 a4 a5 a6 : AJ) : AJ :=
   let m := iyMul box
   let t1 := m a4 (aSub (aAdd (aAdd (aAdd (aSub a2 (aDbl a1)) a3) a5) a6) a4)
   aSub (aSub (aAdd (aAdd t1 (m a2 a5)) (m a3 a6)) (m a3 a5)) (m a2 a6)
 
+/-- Evaluate the analytic jet of the fourth partial derivative of the tetrahedral discriminant. -/
 @[inline] def iyDx4 (box : SBox56) (a1 a2 a3 a4 a5 a6 : AJ) : AJ :=
   let m := iyMul box
   let t1 := m a1 (aSub (aAdd (aAdd (aAdd (aSub a2 a1) a3) a5) a6) (aDbl a4))
   aSub (aSub (aAdd (aAdd t1 (m a2 a5)) (m a3 a6)) (m a2 a3)) (m a5 a6)
 
+/-- Evaluate the jet of the triangular discriminant on three squared edge lengths. -/
 @[inline] def iyUps (box : SBox56) (a b c : AJ) : AJ :=
   let m := iyMul box
   aSub (aSub (aSub (aDbl (aAdd (aAdd (m a b) (m a c)) (m b c))) (m a a)) (m b b)) (m c c)
 
+/-- Evaluate the jet of the tetrahedral discriminant on the six squared edge lengths. -/
 @[inline] def iyDelta (box : SBox56) (x1 x2 x3 x4 x5 x6 : AJ) : AJ :=
   let m := iyMul box
   let t1 := m (m x1 x4) (aSub (aAdd (aAdd (aAdd (aSub x2 x1) x3) x5) x6) x4)
@@ -86,6 +109,7 @@ def si32 : SI := siPackQR56K ⟨32, 0⟩
   let s4 := m (m x4 x5) x6
   aSub (aSub (aSub (aSub (aAdd (aAdd t1 t2) t3) s1) s2) s3) s4
 
+/-- Evaluate the jet of the affine Marchal edge weight. -/
 @[inline] def iyLm (y : AJ) : AJ := iyAddC (aMulK (aNeg y) si25_13) si63_13
 
 /-! ## 3. Exact Closed-Form Evaluators for All 4 `IyouSharpV2` Slots -/
@@ -183,9 +207,12 @@ noncomputable def evalIyouHS2AJ (sq : List QR) (box : SBox56) : Option AJ :=
 
 /-! ## 4. `IyouSpec` & Minimal Pure-Kernel Cover Tree Checker -/
 
+/-- Select one of the four analytic IYOU inequality statements. -/
 inductive IyouSpec where
   | hS1 | hS4 | hSlice | hS2
 
+/-- Evaluate the selected IYOU inequality with the supplied root witnesses and return its
+interval jet. -/
 noncomputable def IyouSpec.eval (sp : IyouSpec) (sqrts : List QR) (box : SBox56) : Option SJet56 :=
   match sp with
   | .hS1 => some (ajToSJet box (evalIyouHS1AJ box))
@@ -193,10 +220,12 @@ noncomputable def IyouSpec.eval (sp : IyouSpec) (sqrts : List QR) (box : SBox56)
   | .hSlice => Option.map (ajToSJet box) (evalIyouHSliceAJ sqrts box)
   | .hS2 => Option.map (ajToSJet box) (evalIyouHS2AJ sqrts box)
 
+/-- Certificate tree for the IYOU inequalities with square-root witnesses at the terminal boxes. -/
 inductive IyouTree where
   | k2t (sqrts : List QR) : IyouTree
   | bisect (dim : Fin 6) (cut : QR) (l r : IyouTree) : IyouTree
 
+/-- Check the subdivision and interval slack for the selected IYOU inequality. -/
 noncomputable def checkIyouTree (sp : IyouSpec) : CBox6 → IyouTree → Bool
   | cur, .k2t sqrts =>
       Bool.casesOn (boxValidB cur.lo cur.hi) false

@@ -20,6 +20,7 @@ open Kepler.Nli.T11Direct.BernBoxCore
 open Kepler.Nli.Tier1Diet.BernPolyHelpersCore
 
 
+/-- Construct the scaled discriminant comparison for the LP989 quad case on the unit box. -/
 noncomputable def q1_ast : Poly 4 :=
   let x1 : Poly 4 := pLin 40000 23504 0
   let x2 : Poly 4 := pLin 40000 23504 1
@@ -29,6 +30,7 @@ noncomputable def q1_ast : Poly 4 :=
   let f : Poly 4 := pConst 40000
   pAdd (pMul (pConst (-100000)) (pDeltaX4 x1 x2 x3 x4 c c)) (pSub (pDeltaX c x2 x3 x4 f f) (pConst (98 * 10000^3)))
 
+/-- Construct the squared-discriminant derivative inequality for the first dihedral bound. -/
 noncomputable def p0c_ast : Poly 4 :=
   let x1 : Poly 4 := pLin 40000 23504 0
   let x2 : Poly 4 := pLin 40000 23504 1
@@ -37,18 +39,27 @@ noncomputable def p0c_ast : Poly 4 :=
   let c : Poly 4 := pConst 63504
   pSub (pMul (pConst 39609) (pSq (pDeltaX4 x1 x2 x3 x4 c c))) (pMul (pConst 400) (pMul x1 (pDeltaX x1 x2 x3 x4 c c)))
 
+/-- Construct the polynomial for the complementary dihedral case on the same unit-box
+parameters. -/
 noncomputable def p1_ast : Poly 4 :=
   let x2 : Poly 4 := pLin 40000 23504 1
   let x3 : Poly 4 := pLin 40000 23504 2
   let x4 : Poly 4 := pLin 90601 22295 3
   pSub (pDeltaX (pConst 63504) x2 x3 x4 (pConst 40000) (pConst 40000)) (pConst (98 * 10000^3))
 
+/-- Expanded integer coefficient array for the LP989 discriminant comparison. -/
 noncomputable def q1 : Poly 4 := [[[[2996052300255, 3651963048370, -1972859022225], [-876808047024, 2079842047920], [-1381095040000]], [[-876808047024, 2079842047920], [3086712887024, -769787847920]], [[-1381095040000]]], [[[7961098600000, 6550271000000], [-3452737600000]], [[-3452737600000]]], [[[3452737600000]]]]
+/-- Expanded coefficient array for the first polynomial in the LP989 disjunction. -/
 noncomputable def p0d : Poly 4 := [[[[44993643119990844496, 154957018683075700000, 123362715598281250000], [-131461535829438988992, -206471119702138200000], [86722829081605394496]], [[-131461535829438988992, -206471119702138200000], [219909367312235857984, 76418764132638200000], [-63789666840048868992]], [[86722829081605394496], [-63789666840048868992], [11804865279419474496]]], [[[107091266770673879512, 267254178121512356320, 144975863371100125000], [-196980003933104623504, -197741194069614606320], [64111763670769406592]], [[-196980003933104623504, -197741194069614606320], [181832461442342097296, 44903665804338206320], [-23609730558838948992]], [[64111763670769406592], [-23609730558838948992]]], [[[110704090214919334133, 179954726717743065270, 42593908658429216725], [-118686988263734303504, -44903665804338206320], [11804865279419474496]], [[-118686988263734303504, -44903665804338206320], [47219461117677897984]], [[11804865279419474496]]], [[[54897321423685434512, 44903665804338206320], [-23609730558838948992]], [[-23609730558838948992]]], [[[11804865279419474496]]]]
+/-- Expanded coefficient array for the second polynomial in the LP989 disjunction. -/
 noncomputable def p1d : Poly 4 := [[[[-4005185299745, -7495536951630, -1972859022225], [8451929552976, 2079842047920], [-1381095040000]], [[8451929552976, 2079842047920], [-366024712976, -769787847920]], [[-1381095040000]]]]
+/-- Coordinate degree bounds for the discriminant comparison alone. -/
 noncomputable def d1 : List (Fin 4 → Nat) := [fin4 2 2 2 2]
+/-- The two expanded polynomials checked together on the LP989 unit box. -/
 noncomputable def ps01 : List (Poly 4) := [p0d, p1d]
+/-- Degree bounds for the two polynomials in the LP989 disjunction. -/
 noncomputable def d01 : List (Fin 4 → Nat) := [fin4 4 2 2 2, fin4 4 2 2 2]
+/-- Subdivision tree and leaf combinations certifying the LP989 polynomial disjunction. -/
 noncomputable def t01 : BernTree 4 :=
   .split 3 (.split 2 (.split 1 (.split 2 (.split 0 (.split 3 (.split 1 (.leaf [(0, 1)]) (.split 2
     (.leaf [(0, 1), (1, 3561721)]) (.leaf [(0, 1), (1, 4211181)]))) (.leaf [(0, 1)])) (.leaf [(0,
@@ -128,9 +139,11 @@ namespace Kepler.Nli.Tier1Diet.L2Omk
 open Kepler.Nli.T11Direct.BernBoxCore
 open Kepler.Nli.Tier1Diet.BernPolyHelpersCore
 
+/-- Collect three coordinate values into a function on the three-variable box. -/
 def fin3Omk {α : Type} (a0 a1 a2 : α) : Fin 3 → α
   | ⟨0, _⟩ => a0 | ⟨1, _⟩ => a1 | ⟨2, _⟩ => a2
 
+/-- Collect two coordinate values into a function on the two-variable box. -/
 def fin2Omk {α : Type} (a0 a1 : α) : Fin 2 → α
   | ⟨0, _⟩ => a0 | ⟨1, _⟩ => a1
 
@@ -148,6 +161,7 @@ def polyOmkQ : Poly 3 :=
   let D4 := pDeltaX4 X1 X2 X3 C4 C4 C4
   pSub (pMul (pConst 36) (pMul X1 D)) (pMul (pConst 25) (pSq D4))
 
+/-- Coordinate degree bounds for the OMK quadrilateral polynomial. -/
 def degOmkQ : Fin 3 → Nat := fin3Omk 8 4 4
 
 theorem cert_omkQ : allDegsOK [polyOmkQ] [degOmkQ] = true ∧
@@ -178,6 +192,7 @@ def polyOmkH (x3Num : Int) : Poly 2 :=
     (pMul (pAdd (pMul (pConst 6) (pSub X2 X3)) (pConst 3750)) (pMul Y2 U126))
   pAdd (pMul (pConst 4) (pAdd (pAdd t1 t2) t3)) t4
 
+/-- Coordinate degree bounds for the two-variable OMK polynomial. -/
 def degOmkH : Fin 2 → Nat := fin2Omk 7 7
 
 theorem cert_omkH_lo : allDegsOK [polyOmkH 2500] [degOmkH] = true ∧

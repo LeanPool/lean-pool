@@ -33,6 +33,7 @@ variable {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
 
 /-! ## Definitions (`IsHypOn_p10`, `BIJ_p10`) -/
 
+/-- Compatibility of a hypermap with the darts and permutations of a geometric fan. -/
 def IsHypOn_p10 (x : V3) (V : Set V3) (E : Set (Set V3)) (HS : Hypermap (V3 × V3)) :
     Prop :=
   (↑HS.darts : Set (V3 × V3)) = dartsOfHyp_p3 E V ∧
@@ -40,6 +41,7 @@ def IsHypOn_p10 (x : V3) (V : Set V3) (E : Set (Set V3)) (HS : Hypermap (V3 × V
     (HS.nodeMap : V3 × V3 → V3 × V3) = nnOfHyp_p3 x V E ∧
     (HS.faceMap : V3 × V3 → V3 × V3) = ffOfHyp_p3 x V E
 
+/-- Injectivity on the source set and existence of a source preimage at each target point. -/
 def BIJ_p10 {α β : Type*} (f : α → β) (s : Set α) (t : Set β) : Prop :=
   Set.InjOn f s ∧ ∀ y ∈ t, ∃ x ∈ s, f x = y
 

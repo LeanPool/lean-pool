@@ -24,121 +24,161 @@ open Kepler.Nli.Engines.RestCompact
 open Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_Defs
 
 
+/-- Six-coordinate rational domain for upstream entry `b11_d4F_box`. -/
 @[expose] noncomputable def b11_d4F_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b11_d4F_tree`. -/
 noncomputable abbrev b11_d4F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b11_d4F_p0_t0
 theorem b11_d4F_ok : checkRestTreeAnalytic56 b11_d4F_dags [.rad2Gt2] [] .id b11_d4F_box b11_d4F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b11_d4F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b11_d2F_box`. -/
 @[expose] noncomputable def b11_d2F_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b11_d2F_tree`. -/
 noncomputable abbrev b11_d2F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b11_d2F_p0_t0
 theorem b11_d2F_ok : checkRestTreeAnalytic56 b11_d2F_dags [.rad2Gt2] [] .id b11_d2F_box b11_d2F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b11_d2F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b11_d5F_box`. -/
 @[expose] noncomputable def b11_d5F_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b11_d5F_tree`. -/
 noncomputable abbrev b11_d5F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b11_d5F_p0_t0
 theorem b11_d5F_ok : checkRestTreeAnalytic56 b11_d5F_dags [.rad2Gt2] [] .id b11_d5F_box b11_d5F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b11_d5F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b11_d6F_box`. -/
 @[expose] noncomputable def b11_d6F_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b11_d6F_tree`. -/
 noncomputable abbrev b11_d6F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b11_d6F_p0_t0
 theorem b11_d6F_ok : checkRestTreeAnalytic56 b11_d6F_dags [.rad2Gt2] [] .id b11_d6F_box b11_d6F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b11_d6F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b11_2D_F_box`. -/
 @[expose] noncomputable def b11_2D_F_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b11_2D_F_tree`. -/
 noncomputable abbrev b11_2D_F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b11_2D_F_p0_t0
 theorem b11_2D_F_ok : checkRestTreeAnalytic56 b11_2D_F_dags [.rad2Gt2] [] .id b11_2D_F_box
     b11_2D_F_tree = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b11_2D_F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b10_d4F_box`. -/
 @[expose] noncomputable def b10_d4F_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b10_d4F_tree`. -/
 noncomputable abbrev b10_d4F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b10_d4F_p0_t0
 theorem b10_d4F_ok : checkRestTreeAnalytic56 b10_d4F_dags [.rad2Gt2] [] .id b10_d4F_box b10_d4F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b10_d4F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b10_d2F_box`. -/
 @[expose] noncomputable def b10_d2F_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b10_d2F_tree`. -/
 noncomputable abbrev b10_d2F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b10_d2F_p0_t0
 theorem b10_d2F_ok : checkRestTreeAnalytic56 b10_d2F_dags [.rad2Gt2] [] .id b10_d2F_box b10_d2F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b10_d2F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b10_d5F_box`. -/
 @[expose] noncomputable def b10_d5F_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b10_d5F_tree`. -/
 noncomputable abbrev b10_d5F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b10_d5F_p0_t0
 theorem b10_d5F_ok : checkRestTreeAnalytic56 b10_d5F_dags [.rad2Gt2] [] .id b10_d5F_box b10_d5F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b10_d5F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b10_d6F_box`. -/
 @[expose] noncomputable def b10_d6F_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b10_d6F_tree`. -/
 noncomputable abbrev b10_d6F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b10_d6F_p0_t0
 theorem b10_d6F_ok : checkRestTreeAnalytic56 b10_d6F_dags [.rad2Gt2] [] .id b10_d6F_box b10_d6F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b10_d6F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b10_2D_F_box`. -/
 @[expose] noncomputable def b10_2D_F_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b10_2D_F_tree`. -/
 noncomputable abbrev b10_2D_F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b10_2D_F_p0_t0
 theorem b10_2D_F_ok : checkRestTreeAnalytic56 b10_2D_F_dags [.rad2Gt2] [] .id b10_2D_F_box
     b10_2D_F_tree = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b10_2D_F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b01_d4F_box`. -/
 @[expose] noncomputable def b01_d4F_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b01_d4F_tree`. -/
 noncomputable abbrev b01_d4F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b01_d4F_p0_t0
 theorem b01_d4F_ok : checkRestTreeAnalytic56 b01_d4F_dags [.rad2Gt2] [] .id b01_d4F_box b01_d4F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b01_d4F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b01_d2F_box`. -/
 @[expose] noncomputable def b01_d2F_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b01_d2F_tree`. -/
 noncomputable abbrev b01_d2F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b01_d2F_p0_t0
 theorem b01_d2F_ok : checkRestTreeAnalytic56 b01_d2F_dags [.rad2Gt2] [] .id b01_d2F_box b01_d2F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b01_d2F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b01_d5F_box`. -/
 @[expose] noncomputable def b01_d5F_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b01_d5F_tree`. -/
 noncomputable abbrev b01_d5F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b01_d5F_p0_t0
 theorem b01_d5F_ok : checkRestTreeAnalytic56 b01_d5F_dags [.rad2Gt2] [] .id b01_d5F_box b01_d5F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b01_d5F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b01_d6F_box`. -/
 @[expose] noncomputable def b01_d6F_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b01_d6F_tree`. -/
 noncomputable abbrev b01_d6F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b01_d6F_p0_t0
 theorem b01_d6F_ok : checkRestTreeAnalytic56 b01_d6F_dags [.rad2Gt2] [] .id b01_d6F_box b01_d6F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b01_d6F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b01_2D_F_box`. -/
 @[expose] noncomputable def b01_2D_F_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b01_2D_F_tree`. -/
 noncomputable abbrev b01_2D_F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b01_2D_F_p0_t0
 theorem b01_2D_F_ok : checkRestTreeAnalytic56 b01_2D_F_dags [.rad2Gt2] [] .id b01_2D_F_box
     b01_2D_F_tree = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S00.b01_2D_F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b00_d4F_box`. -/
 @[expose] noncomputable def b00_d4F_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b00_d4F_tree`. -/
 noncomputable abbrev b00_d4F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S01.b00_d4F_p0_t0
 theorem b00_d4F_ok : checkRestTreeAnalytic56 b00_d4F_dags [.rad2Gt2] [] .id b00_d4F_box b00_d4F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S01.b00_d4F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b00_d2F_box`. -/
 @[expose] noncomputable def b00_d2F_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b00_d2F_tree`. -/
 noncomputable abbrev b00_d2F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S01.b00_d2F_p0_t0
 theorem b00_d2F_ok : checkRestTreeAnalytic56 b00_d2F_dags [.rad2Gt2] [] .id b00_d2F_box b00_d2F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S01.b00_d2F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b00_d5F_box`. -/
 @[expose] noncomputable def b00_d5F_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b00_d5F_tree`. -/
 noncomputable abbrev b00_d5F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S01.b00_d5F_p0_t0
 theorem b00_d5F_ok : checkRestTreeAnalytic56 b00_d5F_dags [.rad2Gt2] [] .id b00_d5F_box b00_d5F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S01.b00_d5F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b00_d6F_box`. -/
 @[expose] noncomputable def b00_d6F_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b00_d6F_tree`. -/
 noncomputable abbrev b00_d6F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S01.b00_d6F_p0_t0
 theorem b00_d6F_ok : checkRestTreeAnalytic56 b00_d6F_dags [.rad2Gt2] [] .id b00_d6F_box b00_d6F_tree
     = true :=
   Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S01.b00_d6F_p0_ok0
 
+/-- Six-coordinate rational domain for upstream entry `b00_2D_F_box`. -/
 @[expose] noncomputable def b00_2D_F_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b00_2D_F_tree`. -/
 noncomputable abbrev b00_2D_F_tree : RestTree := Kepler.Nli.RestCompact.Shards.nliRestZTGIJCF4_1_0_0_0_S01.b00_2D_F_p0_t0
 theorem b00_2D_F_ok : checkRestTreeAnalytic56 b00_2D_F_dags [.rad2Gt2] [] .id b00_2D_F_box
     b00_2D_F_tree = true :=

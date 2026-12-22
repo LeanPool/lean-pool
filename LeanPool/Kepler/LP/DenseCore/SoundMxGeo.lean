@@ -730,6 +730,7 @@ theorem denseBoxSat_dartStd3Small {st0 : LpGeoState} {fs : DenseFaceState} {st :
 
 /-! ## §4 48-arm Active Mixed16 DenseRowStep Soundness Dispatcher -/
 
+/-- Mark the mixed row families supported by the geometric checker. -/
 def activeDenseMX : DenseFamMX → Bool
   | _ => true
 

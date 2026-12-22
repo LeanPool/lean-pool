@@ -22,10 +22,16 @@ open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Backport3.IxpotpaFlat56Core
 
 
+/-- Coordinate pairs whose ordering is required by the certificate for upstream entry
+`ixSymPairs`. -/
 @[expose] def ixSymPairs : List (Fin 6 × Fin 6) := [(1, 5)]
 
+/-- Exact rational parameter for certificate replay for upstream entry `cTgt_m1_z0`. -/
 @[expose] def cTgt_m1_z0 : QR := ⟨(-1 : Int), 999⟩
+/-- Six-coordinate rational domain for upstream entry `box_m1_z0`. -/
 @[expose] noncomputable def box_m1_z0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2047 : Int), 999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2047 : Int), 999⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m1_z0_b0`. -/
 noncomputable def tree_m1_z0_b0 : LpTreeL2Plus :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ (
   .bisect 5 ⟨(4047 : Int), 1999⟩ (
@@ -38,6 +44,7 @@ noncomputable def tree_m1_z0_b0 : LpTreeL2Plus :=
      .disj 0 (.k2t 0 [⟨(4611817666713 : Int), 999999999999⟩, ⟨(2305908833357 : Int), 499999999999⟩, ⟨(455926406301 : Int), 99999999999⟩, ⟨(2331889554941 : Int), 499999999999⟩]))) (
     .disj 0 (.k2t 0 [⟨(464202446179 : Int), 99999999999⟩, ⟨(4642024461791 : Int), 999999999999⟩, ⟨(4543847658477 : Int), 999999999999⟩, ⟨(4738167437341 : Int), 999999999999⟩]))) (
    .disj 0 (.k2t 0 [⟨(1159730081333 : Int), 249999999999⟩, ⟨(4638920325333 : Int), 999999999999⟩, ⟨(4520712969691 : Int), 999999999999⟩, ⟨(4754189501401 : Int), 999999999999⟩])))
+/-- Interval proof tree for the linear-programming inequality for upstream entry `tree_m1_z0`. -/
 noncomputable def tree_m1_z0 : LpTreeL2Plus :=
   tree_m1_z0_b0
 private theorem cert_m1_z0_b0 : checkIxDisjTree true (⟨(1 : Int), 999⟩) ixSymPairs box_m1_z0 tree_m1_z0_b0 = true := by decide +kernel
@@ -46,8 +53,12 @@ theorem cert_m1_z0 : checkIxDisjTree true (⟨(1 : Int), 999⟩) ixSymPairs box_
 
   cert_m1_z0_b0
 
+/-- Exact rational parameter for certificate replay for upstream entry `cTgt_m1_z1`. -/
 @[expose] def cTgt_m1_z1 : QR := ⟨(13 : Int), 4999⟩
+/-- Six-coordinate rational domain for upstream entry `box_m1_z1`. -/
 @[expose] noncomputable def box_m1_z1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2047 : Int), 999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m1_z1_b0`. -/
 noncomputable def tree_m1_z1_b0 : LpTreeL2Plus :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ (
   .bisect 5 ⟨(419813 : Int), 199999⟩ (
@@ -72,6 +83,8 @@ noncomputable def tree_m1_z1_b0 : LpTreeL2Plus :=
    .bisect 0 ⟨(9967 : Int), 3999⟩ (
     .disj 0 (.k2t 0 [⟨(931142225201 : Int), 199999999999⟩, ⟨(2327855563003 : Int), 499999999999⟩, ⟨(4444235836091 : Int), 999999999999⟩, ⟨(4857989297109 : Int), 999999999999⟩])) (
     .disj 0 (.k2t 0 [⟨(2258642571607 : Int), 499999999999⟩, ⟨(903457028643 : Int), 199999999999⟩, ⟨(2145484567413 : Int), 499999999999⟩, ⟨(4732791355447 : Int), 999999999999⟩]))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m1_z1_b1`. -/
 noncomputable def tree_m1_z1_b1 : LpTreeL2Plus :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ (
   .bisect 5 ⟨(440639 : Int), 199999⟩ (
@@ -88,6 +101,8 @@ noncomputable def tree_m1_z1_b1 : LpTreeL2Plus :=
    .bisect 0 ⟨(9967 : Int), 3999⟩ (
     .disj 0 (.k2t 0 [⟨(178814434019 : Int), 39999999999⟩, ⟨(1117590212619 : Int), 249999999999⟩, ⟨(4203401717173 : Int), 999999999999⟩, ⟨(4722252245591 : Int), 999999999999⟩])) (
     .disj 0 (.k2t 0 [⟨(172935464609 : Int), 39999999999⟩, ⟨(2161693307613 : Int), 499999999999⟩, ⟨(4037142874867 : Int), 999999999999⟩, ⟨(2295910552337 : Int), 499999999999⟩]))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m1_z1_b2`. -/
 noncomputable def tree_m1_z1_b2 : LpTreeL2Plus :=
   .bisect 5 ⟨(215113 : Int), 99999⟩ (
   .bisect 1 ⟨(108691 : Int), 49999⟩ (
@@ -112,6 +127,8 @@ noncomputable def tree_m1_z1_b2 : LpTreeL2Plus :=
     .bisect 0 ⟨(9967 : Int), 3999⟩ (
      .disj 0 (.k2t 0 [⟨(842687532733 : Int), 199999999999⟩, ⟨(2106718831833 : Int), 499999999999⟩, ⟨(1933826920311 : Int), 499999999999⟩, ⟨(2266460216963 : Int), 499999999999⟩])) (
      .disj 0 (.k2t 0 [⟨(809759418881 : Int), 199999999999⟩, ⟨(2024398547203 : Int), 499999999999⟩, ⟨(735143729633 : Int), 199999999999⟩, ⟨(4390285667569 : Int), 999999999999⟩])))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m1_z1_b3`. -/
 noncomputable def tree_m1_z1_b3 : LpTreeL2Plus :=
   .bisect 5 ⟨(92293 : Int), 39999⟩ (
   .bisect 1 ⟨(102897 : Int), 49999⟩ (
@@ -130,6 +147,8 @@ noncomputable def tree_m1_z1_b3 : LpTreeL2Plus :=
     .bisect 5 ⟨(933343 : Int), 399999⟩ (
      .disj 0 (.k2t 0 [⟨(810059826187 : Int), 199999999999⟩, ⟨(506287391367 : Int), 124999999999⟩, ⟨(1890256084759 : Int), 499999999999⟩, ⟨(2151602532779 : Int), 499999999999⟩])) (
      .disj 0 (.k2t 0 [⟨(493781743601 : Int), 124999999999⟩, ⟨(3950253948809 : Int), 999999999999⟩, ⟨(2861522357 : Int), 781249999⟩, ⟨(210910437681 : Int), 49999999999⟩])))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m1_z1_b4`. -/
 noncomputable def tree_m1_z1_b4 : LpTreeL2Plus :=
   .bisect 1 ⟨(108691 : Int), 49999⟩ (
   .bisect 5 ⟨(92293 : Int), 39999⟩ (
@@ -152,6 +171,8 @@ noncomputable def tree_m1_z1_b4 : LpTreeL2Plus :=
    .bisect 0 ⟨(9967 : Int), 3999⟩ (
     .disj 1 (.k2t 0 [])) (
     .disj 1 (.k2t 0 []))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m1_z1_b5`. -/
 noncomputable def tree_m1_z1_b5 : LpTreeL2Plus :=
   .bisect 1 ⟨(52897 : Int), 24999⟩ (
   .bisect 5 ⟨(482291 : Int), 199999⟩ (
@@ -180,6 +201,8 @@ noncomputable def tree_m1_z1_b5 : LpTreeL2Plus :=
     .disj 1 (.k2t 0 [])) (
     .disj 1 (.k2t 0 []))) (
    .disj 1 (.k2t 0 [])))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m1_z1_b6`. -/
 noncomputable def tree_m1_z1_b6 : LpTreeL2Plus :=
   .bisect 5 ⟨(112763 : Int), 49999⟩ (
   .bisect 1 ⟨(58691 : Int), 24999⟩ (
@@ -206,6 +229,7 @@ noncomputable def tree_m1_z1_b6 : LpTreeL2Plus :=
      .disj 1 (.k2t 0 []))) (
     .disj 1 (.k2t 0 []))) (
    .disj 1 (.k2t 0 [])))
+/-- Interval proof tree for the linear-programming inequality for upstream entry `tree_m1_z1`. -/
 noncomputable def tree_m1_z1 : LpTreeL2Plus :=
   (.bisect 1 ⟨(27897 : Int), 12499⟩ (.bisect 5 ⟨(112763 : Int), 49999⟩ (.bisect 1 ⟨(52897 : Int), 24999⟩ (.bisect 5 ⟨(215113 : Int), 99999⟩ tree_m1_z1_b0 tree_m1_z1_b1) tree_m1_z1_b2) (.bisect 5 ⟨(235939 : Int), 99999⟩ (.bisect 1 ⟨(52897 : Int), 24999⟩ tree_m1_z1_b3 tree_m1_z1_b4) tree_m1_z1_b5)) tree_m1_z1_b6)
 private theorem cert_m1_z1_b0 : checkIxDisjTree true (⟨(-13 : Int), 4999⟩) ixSymPairs (boxSplitLeft (boxSplitLeft (boxSplitLeft (boxSplitLeft box_m1_z1 1 ⟨(27897 : Int), 12499⟩) 5 ⟨(112763 : Int), 49999⟩) 1 ⟨(52897 : Int), 24999⟩) 5 ⟨(215113 : Int), 99999⟩) tree_m1_z1_b0 = true := by decide +kernel
@@ -220,8 +244,12 @@ theorem cert_m1_z1 : checkIxDisjTree true (⟨(-13 : Int), 4999⟩) ixSymPairs b
 
   (checkIx_bisect_eq (by decide +kernel) (checkIx_bisect_eq (by decide +kernel) (checkIx_bisect_eq (by decide +kernel) (checkIx_bisect_eq (by decide +kernel) cert_m1_z1_b0 cert_m1_z1_b1) cert_m1_z1_b2) (checkIx_bisect_eq (by decide +kernel) (checkIx_bisect_eq (by decide +kernel) cert_m1_z1_b3 cert_m1_z1_b4) cert_m1_z1_b5)) cert_m1_z1_b6)
 
+/-- Exact rational parameter for certificate replay for upstream entry `cTgt_m0_z0`. -/
 @[expose] def cTgt_m0_z0 : QR := ⟨(-7 : Int), 1999⟩
+/-- Six-coordinate rational domain for upstream entry `box_m0_z0`. -/
 @[expose] noncomputable def box_m0_z0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(258 : Int), 124⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(258 : Int), 124⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z0_b0`. -/
 noncomputable def tree_m0_z0_b0 : LpTreeL2Plus :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ (
   .bisect 5 ⟨(254 : Int), 124⟩ (
@@ -242,6 +270,8 @@ noncomputable def tree_m0_z0_b0 : LpTreeL2Plus :=
    .bisect 1 ⟨(254 : Int), 124⟩ (
     .disj 0 (.k2t 0 [⟨(85705510487 : Int), 19999999999⟩, ⟨(4285275524351 : Int), 999999999999⟩, ⟨(4127739094093 : Int), 999999999999⟩, ⟨(443722239811 : Int), 99999999999⟩])) (
     .disj 0 (.k2t 0 [⟨(2134867469207 : Int), 499999999999⟩, ⟨(853946987683 : Int), 199999999999⟩, ⟨(2051878995959 : Int), 499999999999⟩, ⟨(2214748475133 : Int), 499999999999⟩]))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z0_b1`. -/
 noncomputable def tree_m0_z0_b1 : LpTreeL2Plus :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ (
   .bisect 5 ⟨(254 : Int), 124⟩ (
@@ -262,6 +292,7 @@ noncomputable def tree_m0_z0_b1 : LpTreeL2Plus :=
    .bisect 1 ⟨(254 : Int), 124⟩ (
     .disj 0 (.k2t 0 [⟨(3819486912047 : Int), 999999999999⟩, ⟨(238717932003 : Int), 62499999999⟩, ⟨(1810260866891 : Int), 499999999999⟩, ⟨(2004294322063 : Int), 499999999999⟩])) (
     .disj 0 (.k2t 0 [⟨(1900455944151 : Int), 499999999999⟩, ⟨(3800911888303 : Int), 999999999999⟩, ⟨(1795759888157 : Int), 499999999999⟩, ⟨(1999677977927 : Int), 499999999999⟩]))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry `tree_m0_z0`. -/
 noncomputable def tree_m0_z0 : LpTreeL2Plus :=
   (.bisect 0 ⟨(12927 : Int), 4999⟩ tree_m0_z0_b0 tree_m0_z0_b1)
 private theorem cert_m0_z0_b0 : checkIxDisjTree false (⟨(7 : Int), 1999⟩) ixSymPairs (boxSplitLeft box_m0_z0 0 ⟨(12927 : Int), 4999⟩) tree_m0_z0_b0 = true := by decide +kernel
@@ -271,8 +302,12 @@ theorem cert_m0_z0 : checkIxDisjTree false (⟨(7 : Int), 1999⟩) ixSymPairs bo
 
   (checkIx_bisect_eq (by decide +kernel) cert_m0_z0_b0 cert_m0_z0_b1)
 
+/-- Exact rational parameter for certificate replay for upstream entry `cTgt_m0_z1`. -/
 @[expose] def cTgt_m0_z1 : QR := ⟨(51 : Int), 9999⟩
+/-- Six-coordinate rational domain for upstream entry `box_m0_z1`. -/
 @[expose] noncomputable def box_m0_z1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(258 : Int), 124⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b0`. -/
 noncomputable def tree_m0_z1_b0 : LpTreeL2Plus :=
   .bisect 5 ⟨(105697 : Int), 49999⟩ (
   .bisect 0 ⟨(25527 : Int), 9999⟩ (
@@ -299,6 +334,8 @@ noncomputable def tree_m0_z1_b0 : LpTreeL2Plus :=
    .bisect 1 ⟨(202897 : Int), 99999⟩ (
     .disj 0 (.k2t 0 [⟨(4210109658447 : Int), 999999999999⟩, ⟨(263131853653 : Int), 62499999999⟩, ⟨(1000689969097 : Int), 249999999999⟩, ⟨(881543193367 : Int), 199999999999⟩])) (
     .disj 0 (.k2t 0 [⟨(4182619713057 : Int), 999999999999⟩, ⟨(2091309856529 : Int), 499999999999⟩, ⟨(991131233577 : Int), 249999999999⟩, ⟨(4389892638023 : Int), 999999999999⟩]))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b1`. -/
 noncomputable def tree_m0_z1_b1 : LpTreeL2Plus :=
   .bisect 5 ⟨(105697 : Int), 49999⟩ (
   .bisect 0 ⟨(25527 : Int), 9999⟩ (
@@ -315,6 +352,8 @@ noncomputable def tree_m0_z1_b1 : LpTreeL2Plus :=
    .bisect 1 ⟨(208691 : Int), 99999⟩ (
     .disj 0 (.k2t 0 [⟨(4147749773747 : Int), 999999999999⟩, ⟨(1036937443437 : Int), 249999999999⟩, ⟨(3918071067607 : Int), 999999999999⟩, ⟨(4365360864857 : Int), 999999999999⟩])) (
     .disj 0 (.k2t 0 [⟨(1026254817197 : Int), 249999999999⟩, ⟨(4105019268789 : Int), 999999999999⟩, ⟨(3862788737157 : Int), 999999999999⟩, ⟨(541716449791 : Int), 124999999999⟩]))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b2`. -/
 noncomputable def tree_m0_z1_b2 : LpTreeL2Plus :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ (
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
@@ -335,6 +374,8 @@ noncomputable def tree_m0_z1_b2 : LpTreeL2Plus :=
    .bisect 5 ⟨(208897 : Int), 99999⟩ (
     .disj 0 (.k2t 0 [⟨(3780436569463 : Int), 999999999999⟩, ⟨(472554571183 : Int), 124999999999⟩, ⟨(3577236985063 : Int), 999999999999⟩, ⟨(397325771429 : Int), 99999999999⟩])) (
     .disj 0 (.k2t 0 [⟨(375312254589 : Int), 99999999999⟩, ⟨(3753122545891 : Int), 999999999999⟩, ⟨(221366600457 : Int), 62499999999⟩, ⟨(494138228837 : Int), 124999999999⟩]))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b3`. -/
 noncomputable def tree_m0_z1_b3 : LpTreeL2Plus :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ (
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
@@ -349,6 +390,8 @@ noncomputable def tree_m0_z1_b3 : LpTreeL2Plus :=
    .bisect 5 ⟨(213891 : Int), 99999⟩ (
     .disj 0 (.k2t 0 [⟨(3719325267303 : Int), 999999999999⟩, ⟨(464915658413 : Int), 124999999999⟩, ⟨(3499311733971 : Int), 999999999999⟩, ⟨(1963515869333 : Int), 499999999999⟩])) (
     .disj 0 (.k2t 0 [⟨(1839325671279 : Int), 499999999999⟩, ⟨(3678651342559 : Int), 999999999999⟩, ⟨(344907918969 : Int), 99999999999⟩, ⟨(973678724717 : Int), 249999999999⟩]))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b4`. -/
 noncomputable def tree_m0_z1_b4 : LpTreeL2Plus :=
   .bisect 5 ⟨(105697 : Int), 49999⟩ (
   .bisect 0 ⟨(26181 : Int), 9999⟩ (
@@ -371,6 +414,8 @@ noncomputable def tree_m0_z1_b4 : LpTreeL2Plus :=
      .disj 0 (.k2t 0 [⟨(735886994639 : Int), 199999999999⟩, ⟨(919858743299 : Int), 249999999999⟩, ⟨(3448403329963 : Int), 999999999999⟩, ⟨(1948396643259 : Int), 499999999999⟩])) (
      .disj 1 (.k2t 0 []))) (
     .disj 1 (.k2t 0 []))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b5`. -/
 noncomputable def tree_m0_z1_b5 : LpTreeL2Plus :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ (
   .bisect 5 ⟨(110691 : Int), 49999⟩ (
@@ -401,6 +446,8 @@ noncomputable def tree_m0_z1_b5 : LpTreeL2Plus :=
     .bisect 1 ⟨(208691 : Int), 99999⟩ (
      .disj 0 (.k2t 0 [⟨(3934539959247 : Int), 999999999999⟩, ⟨(245908747453 : Int), 62499999999⟩, ⟨(3648715264377 : Int), 999999999999⟩, ⟨(4200962544623 : Int), 999999999999⟩])) (
      .disj 0 (.k2t 0 [⟨(120992387291 : Int), 31249999999⟩, ⟨(3871756393313 : Int), 999999999999⟩, ⟨(1784535746109 : Int), 499999999999⟩, ⟨(4152435890143 : Int), 999999999999⟩])))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b6`. -/
 noncomputable def tree_m0_z1_b6 : LpTreeL2Plus :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ (
   .bisect 5 ⟨(110691 : Int), 49999⟩ (
@@ -425,6 +472,8 @@ noncomputable def tree_m0_z1_b6 : LpTreeL2Plus :=
      .disj 0 (.k2t 0 [⟨(3762410239547 : Int), 999999999999⟩, ⟨(940602559887 : Int), 249999999999⟩, ⟨(138430684017 : Int), 39999999999⟩, ⟨(1010400684689 : Int), 249999999999⟩]))) (
     .disj 1 (.k2t 0 []))) (
    .disj 1 (.k2t 0 [])))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b7`. -/
 noncomputable def tree_m0_z1_b7 : LpTreeL2Plus :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ (
   .bisect 1 ⟨(108691 : Int), 49999⟩ (
@@ -445,6 +494,8 @@ noncomputable def tree_m0_z1_b7 : LpTreeL2Plus :=
       .disj 0 (.k2t 0 [⟨(468866946023 : Int), 124999999999⟩, ⟨(750187113637 : Int), 199999999999⟩, ⟨(3447485666177 : Int), 999999999999⟩, ⟨(2015804917077 : Int), 499999999999⟩]))) (
      .disj 1 (.k2t 0 [])))) (
    .symPrune 1 5))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b8`. -/
 noncomputable def tree_m0_z1_b8 : LpTreeL2Plus :=
   .bisect 1 ⟨(108691 : Int), 49999⟩ (
   .bisect 5 ⟨(110691 : Int), 49999⟩ (
@@ -473,12 +524,16 @@ noncomputable def tree_m0_z1_b8 : LpTreeL2Plus :=
      .disj 0 (.k2t 0 [⟨(386328807461 : Int), 99999999999⟩, ⟨(3863288074611 : Int), 999999999999⟩, ⟨(442063856651 : Int), 124999999999⟩, ⟨(2082251214431 : Int), 499999999999⟩])) (
      .disj 1 (.k2t 0 []))) (
     .disj 1 (.k2t 0 []))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b9`. -/
 noncomputable def tree_m0_z1_b9 : LpTreeL2Plus :=
   .bisect 1 ⟨(108691 : Int), 49999⟩ (
   .bisect 5 ⟨(110691 : Int), 49999⟩ (
    .disj 1 (.k2t 0 [])) (
    .disj 1 (.k2t 0 []))) (
   .disj 1 (.k2t 0 []))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b10`. -/
 noncomputable def tree_m0_z1_b10 : LpTreeL2Plus :=
   .bisect 5 ⟨(23137 : Int), 9999⟩ (
   .bisect 1 ⟨(102897 : Int), 49999⟩ (
@@ -511,12 +566,16 @@ noncomputable def tree_m0_z1_b10 : LpTreeL2Plus :=
      .disj 0 (.k2t 0 [⟨(479352924381 : Int), 124999999999⟩, ⟨(3834823395049 : Int), 999999999999⟩, ⟨(3514776788367 : Int), 999999999999⟩, ⟨(4130143468499 : Int), 999999999999⟩])) (
      .disj 1 (.k2t 0 []))) (
     .disj 1 (.k2t 0 []))))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b11`. -/
 noncomputable def tree_m0_z1_b11 : LpTreeL2Plus :=
   .bisect 5 ⟨(23137 : Int), 9999⟩ (
   .bisect 1 ⟨(102897 : Int), 49999⟩ (
    .disj 1 (.k2t 0 [])) (
    .disj 1 (.k2t 0 []))) (
   .disj 1 (.k2t 0 []))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b12`. -/
 noncomputable def tree_m0_z1_b12 : LpTreeL2Plus :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ (
   .bisect 5 ⟨(120679 : Int), 49999⟩ (
@@ -529,6 +588,8 @@ noncomputable def tree_m0_z1_b12 : LpTreeL2Plus :=
     .disj 1 (.k2t 0 []))) (
    .disj 1 (.k2t 0 []))) (
   .disj 1 (.k2t 0 []))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b13`. -/
 noncomputable def tree_m0_z1_b13 : LpTreeL2Plus :=
   .bisect 5 ⟨(59091 : Int), 24999⟩ (
   .bisect 0 ⟨(12927 : Int), 4999⟩ (
@@ -543,6 +604,8 @@ noncomputable def tree_m0_z1_b13 : LpTreeL2Plus :=
     .disj 1 (.k2t 0 []))) (
    .disj 1 (.k2t 0 []))) (
   .disj 1 (.k2t 0 []))
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_m0_z1_b14`. -/
 noncomputable def tree_m0_z1_b14 : LpTreeL2Plus :=
   .bisect 5 ⟨(28297 : Int), 12499⟩ (
   .bisect 1 ⟨(58691 : Int), 24999⟩ (
@@ -559,6 +622,7 @@ noncomputable def tree_m0_z1_b14 : LpTreeL2Plus :=
   .bisect 1 ⟨(58691 : Int), 24999⟩ (
    .disj 1 (.k2t 0 [])) (
    .disj 1 (.k2t 0 [])))
+/-- Interval proof tree for the linear-programming inequality for upstream entry `tree_m0_z1`. -/
 noncomputable def tree_m0_z1 : LpTreeL2Plus :=
   (.bisect 1 ⟨(27897 : Int), 12499⟩ (.bisect 5 ⟨(28297 : Int), 12499⟩ (.bisect 1 ⟨(52897 : Int), 24999⟩ (.bisect 5 ⟨(54097 : Int), 24999⟩ (.bisect 0 ⟨(12927 : Int), 4999⟩ (.bisect 1 ⟨(102897 : Int), 49999⟩ tree_m0_z1_b0 tree_m0_z1_b1) (.bisect 1 ⟨(102897 : Int), 49999⟩ (.bisect 5 ⟨(105697 : Int), 49999⟩ tree_m0_z1_b2 tree_m0_z1_b3) tree_m0_z1_b4)) (.bisect 0 ⟨(12927 : Int), 4999⟩ tree_m0_z1_b5 tree_m0_z1_b6)) (.bisect 5 ⟨(54097 : Int), 24999⟩ tree_m0_z1_b7 (.bisect 0 ⟨(12927 : Int), 4999⟩ tree_m0_z1_b8 tree_m0_z1_b9))) (.bisect 1 ⟨(52897 : Int), 24999⟩ (.bisect 5 ⟨(59091 : Int), 24999⟩ (.bisect 0 ⟨(12927 : Int), 4999⟩ tree_m0_z1_b10 tree_m0_z1_b11) tree_m0_z1_b12) tree_m0_z1_b13)) tree_m0_z1_b14)
 private theorem cert_m0_z1_b0 : checkIxDisjTree false (⟨(-51 : Int), 9999⟩) ixSymPairs (boxSplitLeft (boxSplitLeft (boxSplitLeft (boxSplitLeft (boxSplitLeft (boxSplitLeft box_m0_z1 1 ⟨(27897 : Int), 12499⟩) 5 ⟨(28297 : Int), 12499⟩) 1 ⟨(52897 : Int), 24999⟩) 5 ⟨(54097 : Int), 24999⟩) 0 ⟨(12927 : Int), 4999⟩) 1 ⟨(102897 : Int), 49999⟩) tree_m0_z1_b0 = true := by decide +kernel

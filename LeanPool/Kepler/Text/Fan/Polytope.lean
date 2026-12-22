@@ -54,22 +54,29 @@ namespace PolytopeInternal
 end PolytopeInternal
 open PolytopeInternal
 
+/-- Affine dimension, with value negative one for the empty set. -/
 noncomputable def affDim (s : Set V3) : ℤ :=
   if s = ∅ then -1 else (Module.finrank ℝ (vectorSpan ℝ s) : ℤ)
 
+/-- Convex subset containing the endpoints of every ambient segment that meets its relative open
+segment. -/
 def FaceOf (t s : Set V3) : Prop :=
   t ⊆ s ∧ Convex ℝ t ∧
     ∀ a b x : V3, a ∈ s → b ∈ s → x ∈ t → x ∈ openSegment ℝ a b → a ∈ t ∧ b ∈ t
 
+/-- Nonempty face whose affine dimension is one below the ambient set. -/
 def FacetOf (f s : Set V3) : Prop :=
   FaceOf f s ∧ f ≠ ∅ ∧ affDim f = affDim s - 1
 
+/-- One-dimensional face of the ambient set. -/
 def edgeOf (e s : Set V3) : Prop :=
   FaceOf e s ∧ affDim e = 1
 
+/-- Pairs of endpoints whose segments are one-dimensional faces. -/
 def edges (s : Set V3) : Set (Set V3) :=
   {e : Set V3 | ∃ v w : V3, e = {v, w} ∧ edgeOf (segment ℝ v w) s}
 
+/-- A finite intersection of closed affine half-spaces with nonzero normals. -/
 def polyhedron (s : Set V3) : Prop :=
   ∃ F : Set (Set V3), F.Finite ∧ s = ⋂₀ F ∧
     ∀ h ∈ F, ∃ a : V3, ∃ b : ℝ, a ≠ 0 ∧ h = {x : V3 | a ⬝ᵥ x ≤ b}
@@ -148,6 +155,7 @@ theorem affDim_segment (v w : V3) : affDim (segment ℝ v w) = 1 ↔ v ≠ w := 
     rw [vectorSpan_segment, finrank_span_singleton (sub_ne_zero.2 h.symm)]
     norm_cast
 
+/-- The linear functional obtained by taking the dot product with a fixed vector. -/
 def PolytopeInternal.dotRight (a : V3) : V3 →ₗ[ℝ] ℝ where
   toFun x := a ⬝ᵥ x
   map_add' x y := dotProduct_add a.ofLp x.ofLp y.ofLp

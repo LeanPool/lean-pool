@@ -18,6 +18,7 @@ namespace Kepler.Text.LP.DenseCore.Fleet.MxGG05_223336279535_S01
 
 open Kepler.Text.LP.DenseCore.Core
 
+/-- Graph face cycles in the order used by the certificate for upstream entry `L0`. -/
 @[expose] noncomputable def L0 : List (List Nat) := [[0, 1, 2, 3], [0, 3, 4], [4, 3, 5], [5, 3, 2], [5, 2, 6], [6, 2, 1], [6, 1, 7], [7, 1, 8], [8, 1, 0], [8, 0, 9], [9, 0, 4], [9, 4, 10], [10, 4, 5], [10, 5, 11], [11, 5, 6], [11, 6, 7], [11, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 10], [10, 11, 12]]
 
 private noncomputable def fs_sh_0 : DenseFaceState := ((DenseFaceState.root L0).stepQuad 0 1 2 3 1)
@@ -5235,6 +5236,7 @@ private theorem nd_p_q1_0 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps_q1_0_
     nd_c_q1_1 (by decide +kernel) rfl rfl sp_q1_1 nd_p_q1_1
 private theorem fp_q1_0 : checkDenseFaceP fs_sh_0 nd_c_q1_0 = true :=
   face_from_dyn_okP fs_sh_0 m_sh_0 pdc_sh_0 nd_c_q1_0 hc_sh_0 nd_p_q1_0
+/-- Compressed exact linear-programming certificate for upstream entry `certC_q1`. -/
 noncomputable def certC_q1 : DenseTreeCertC := nd_c_q1_0
 theorem okP_q1 : checkDenseFaceP ((DenseFaceState.root L0).stepQuad 0 1 2 3 1) certC_q1 = true :=
   fp_q1_0
@@ -6549,6 +6551,7 @@ private theorem nd_p_q2_0 : checkDenseTreeAuxP fs_sh_1 m_sh_1 pdc_sh_1 dps_q2_0_
     rfl rfl rfl sp_q2_1 nd_p_q2_1
 private theorem fp_q2_0 : checkDenseFaceP fs_sh_1 nd_c_q2_0 = true :=
   face_from_dyn_okP fs_sh_1 m_sh_1 pdc_sh_1 nd_c_q2_0 hc_sh_1 nd_p_q2_0
+/-- Compressed exact linear-programming certificate for upstream entry `certC_q2`. -/
 noncomputable def certC_q2 : DenseTreeCertC := nd_c_q2_0
 theorem okP_q2 : checkDenseFaceP ((DenseFaceState.root L0).stepQuad 0 1 2 3 2) certC_q2 = true :=
   fp_q2_0
@@ -7857,6 +7860,7 @@ private theorem nd_p_q3_0 : checkDenseTreeAuxP fs_sh_2 m_sh_2 pdc_sh_2 dps_q3_0_
     rfl rfl rfl sp_q3_1 nd_p_q3_1
 private theorem fp_q3_0 : checkDenseFaceP fs_sh_2 nd_c_q3_0 = true :=
   face_from_dyn_okP fs_sh_2 m_sh_2 pdc_sh_2 nd_c_q3_0 hc_sh_2 nd_p_q3_0
+/-- Compressed exact linear-programming certificate for upstream entry `certC_q3`. -/
 noncomputable def certC_q3 : DenseTreeCertC := nd_c_q3_0
 theorem okP_q3 : checkDenseFaceP ((DenseFaceState.root L0).stepQuad 0 1 2 3 3) certC_q3 = true :=
   fp_q3_0
@@ -8429,6 +8433,7 @@ private noncomputable def lf_q4_18 : DenseTreeCertC :=
     .other 0x22da8030, .other 0x22da8130, .other 0xab370032, .r145 19 37391, .r145 22 101702, .r145
     26 8264, .r145 47 64574, .r145 55 64574, .r145 59 64574, .r147 47 35131, .r147 48 33379, .r147
     51 33379, .r147 54 35131, .r147 59 29788, .r148 45 28131, .r148 56 28131]
+/-- Compressed exact linear-programming certificate for upstream entry `certC_q4`. -/
 noncomputable def certC_q4 : DenseTreeCertC :=
   (.s218 8 lf_q4_0 (.s218 11 lf_q4_1 (.s218 10 lf_q4_2 (.s218 12 lf_q4_3 (.tri 10 11 12 lf_q4_4
     (.s218 7 lf_q4_5 (.tri 12 7 8 lf_q4_6 (.tri 11 7 12 lf_q4_7 (.s218 1 lf_q4_8 (.tri 7 1 8 lf_q4_9

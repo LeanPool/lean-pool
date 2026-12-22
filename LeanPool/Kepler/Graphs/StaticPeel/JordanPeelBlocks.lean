@@ -160,6 +160,7 @@ theorem mem_validPeelSpecsAux {maxFace maxVerts : ℕ} {P : PeelState} {C : List
 
 /-! ## §2 Contact Extraction & Fresh-Index Algebra -/
 
+/-- Find shared vertices of the rotated face and current hole, recording both positions. -/
 def extractContactsAux (hc F_rot : List ℕ) : ℕ → List (ℕ × ℕ)
   | 0 => []
   | j + 1 =>
@@ -220,6 +221,8 @@ theorem extractContactsAux_fst_strict {hc F_rot : List ℕ} :
       · exact ih
     · exact ih
 
+/-- Convert successive face contacts into hole positions and counts of intervening fresh
+vertices. -/
 def buildSpecContacts : ℕ → List (ℕ × ℕ) → List (ℕ × ℕ)
   | _, [] => []
   | prevJ, (j, ci) :: rest => (ci, j - prevJ - 1) :: buildSpecContacts j rest
@@ -250,6 +253,7 @@ theorem buildSpecContacts_getElem :
       | zero => simp
       | succ i'' => simp
 
+/-- Encode the contacts and the number of fresh vertices after the final contact. -/
 def buildPeelSpec (k : ℕ) (cs : List (ℕ × ℕ)) : PeelSpec :=
   let lastJ := if h : cs = [] then 1 else (cs.getLast h).1
   ⟨buildSpecContacts 1 cs, k - lastJ - 1⟩
@@ -258,6 +262,7 @@ def buildPeelSpec (k : ℕ) (cs : List (ℕ × ℕ)) : PeelSpec :=
 def freshIndices (cs : List (ℕ × ℕ)) (n : ℕ) : List ℕ :=
   (List.range n).filter fun t => decide (2 ≤ t) && !(cs.map Prod.fst).contains t
 
+/-- Read the rotated face vertices at the indices that do not contact the current hole. -/
 def freshVertList (F_rot : List ℕ) (cs : List (ℕ × ℕ)) : List ℕ :=
   (freshIndices cs F_rot.length).map fun t => F_rot.getD t 0
 
@@ -382,14 +387,22 @@ theorem freshIndices_len_step_contact {cs : List (ℕ × ℕ)} {j : ℕ} (hj : j
 
 /-! ## §3 Exact Sub-Hole Interval Accounting (`SubHoleRec`) -/
 
+/-- The endpoints, fresh-vertex allocation and boundary of one hole created by peeling a face. -/
 structure SubHoleRec where
+  /-- Position of the first contact on the previous hole boundary. -/
   iStart : ℕ
+  /-- Position of the final contact on the previous hole boundary. -/
   iEnd : ℕ
+  /-- Position of the first contact on the rotated inserted face. -/
   jStart : ℕ
+  /-- Position of the final contact on the rotated inserted face. -/
   jEnd : ℕ
+  /-- First vertex index reserved for the fresh segment of this hole. -/
   vStart : ℕ
+  /-- Boundary cycle formed from the old hole arc and the reversed fresh segment. -/
   hole : List ℕ
 
+/-- Construct the holes between successive contacts and advance the fresh-vertex index. -/
 def buildIntervalsAux (C : List ℕ) :
     List (ℕ × ℕ) → ℕ → ℕ → ℕ → List SubHoleRec
   | [], _, _, _ => []
@@ -401,6 +414,7 @@ def buildIntervalsAux (C : List ℕ) :
       else [⟨lastCi, ci, lastJ, j, nextV, arcSlice C lastCi ci ++ fresh.reverse⟩]
     rec1 ++ buildIntervalsAux C rest j ci (nextV + p)
 
+/-- Construct the holes between contacts and the closing hole after the last contact. -/
 def allIntervals (C : List ℕ) (k : ℕ) (nv : ℕ) (cs : List (ℕ × ℕ)) : List SubHoleRec :=
   let init := buildIntervalsAux C cs 1 1 nv
   let lastJ := if h : cs = [] then 1 else (cs.getLast h).1

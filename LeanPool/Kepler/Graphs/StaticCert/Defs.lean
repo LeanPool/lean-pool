@@ -25,8 +25,11 @@ namespace Kepler.Graphs.StaticCert
 /-- Minimal static face-peeling state: vertex counter `nv`, placed final faces `finals`,
 and open boundary holes `holes` (each a simple cyclic vertex list of length `≥ 3`). -/
 structure PeelState where
+  /-- Number of vertices. -/
   nv : Nat
+  /-- Boundary cycles of faces that have already been closed. -/
   finals : List (List Nat)
+  /-- Boundary cycles of faces still to be filled. -/
   holes : List (List Nat)
   deriving DecidableEq, Repr
 
@@ -68,7 +71,9 @@ def freshRange (start count : Nat) : List Nat :=
 - `contacts`: intermediate `(nextCi, p)` pairs with `1 < i_2 < ... < i_s < m`,
 - `pClose`: fresh vertices between the last contact and `m` (wrapping to `C[0]`). -/
 structure PeelSpec where
+  /-- Boundary positions and fresh-vertex counts for the successive contacts. -/
   contacts : List (Nat × Nat)
+  /-- Number of fresh vertices used when closing the peeled face. -/
   pClose : Nat
   deriving DecidableEq, Repr
 
@@ -147,9 +152,12 @@ def staticPeelSuccs (maxFace maxVerts : Nat) (P : PeelState) (holeIdx rot : Nat)
 
 /-! ## §2 Pure `fgraph`-Level `S7` Tameness Predicates (Zero `Graph`, Zero `PlaneGraphs`) -/
 
+/-- Scaled strict threshold for the total weight of a tame graph. -/
 def squanderTarget : Nat := 15410
+/-- Required triangle weight at a vertex of type five triangles and one exceptional face. -/
 def excessTCount : Nat := 6295
 
+/-- Lower bound for the weight of a face, indexed by its number of sides. -/
 def squanderFace (n : Nat) : Nat :=
   if Nat.beq n 3 then 0
   else if Nat.beq n 4 then 2058
@@ -157,6 +165,7 @@ def squanderFace (n : Nat) : Nat :=
   else if Nat.beq n 6 then 7120
   else squanderTarget
 
+/-- Lower bound for the total incident weight at triangle-quadrilateral vertices. -/
 def squanderVertex (p q : Nat) : Nat :=
   if Nat.beq p 0 && Nat.beq q 3 then 6177
   else if Nat.beq p 0 && Nat.beq q 4 then 9696
@@ -175,6 +184,7 @@ def squanderVertex (p q : Nat) : Nat :=
   else if Nat.beq p 7 && Nat.beq q 0 then 14493
   else squanderTarget
 
+/-- Lower bound for incident weight at a vertex with the four permitted face sizes. -/
 def squanderVertexS7 (t q r5 r6 : Nat) : Nat :=
   let r := r5 + r6
   let deg := t + q + r
@@ -209,60 +219,77 @@ def vertsF (L : List (List Nat)) : List Nat := L.flatten.eraseDups
 def facesAtF (L : List (List Nat)) (v : Nat) : List (List Nat) :=
   L.filter fun f => f.contains v
 
+/-- Number of triangular faces incident to the vertex. -/
 def triF (L : List (List Nat)) (v : Nat) : Nat :=
   ((facesAtF L v).filter fun f => Nat.beq f.length 3).length
 
+/-- Number of quadrilateral faces incident to the vertex. -/
 def quadF (L : List (List Nat)) (v : Nat) : Nat :=
   ((facesAtF L v).filter fun f => Nat.beq f.length 4).length
 
+/-- Number of pentagonal faces incident to the vertex. -/
 def pentF (L : List (List Nat)) (v : Nat) : Nat :=
   ((facesAtF L v).filter fun f => Nat.beq f.length 5).length
 
+/-- Number of hexagonal faces incident to the vertex. -/
 def hexF (L : List (List Nat)) (v : Nat) : Nat :=
   ((facesAtF L v).filter fun f => Nat.beq f.length 6).length
 
+/-- Number of incident faces with at least five sides. -/
 def exceptF (L : List (List Nat)) (v : Nat) : Nat :=
   ((facesAtF L v).filter fun f => Nat.ble 5 f.length).length
 
+/-- Number of faces incident to the selected vertex. -/
 def degF (L : List (List Nat)) (v : Nat) : Nat :=
   (facesAtF L v).length
 
+/-- Counts of triangles, quadrilaterals and exceptional faces at the vertex. -/
 def vertextypeF (L : List (List Nat)) (v : Nat) : Nat × Nat × Nat :=
   (triF L v, quadF L v, exceptF L v)
 
+/-- Require every face to have between three and six sides. -/
 def tame9aF (L : List (List Nat)) : Prop :=
   ∀ f ∈ L, 3 ≤ f.length ∧ f.length ≤ 6
 
+/-- Require between thirteen and fifteen vertices. -/
 def tame10F (L : List (List Nat)) : Prop :=
   13 ≤ (vertsF L).length ∧ (vertsF L).length ≤ 15
 
+/-- Require a minimum incident-face degree of three. -/
 def tame11aF (L : List (List Nat)) : Prop :=
   ∀ v ∈ vertsF L, 3 ≤ degF L v
 
+/-- Require a maximum incident-face degree of seven. -/
 def tame11bF (L : List (List Nat)) : Prop :=
   ∀ v ∈ vertsF L, degF L v ≤ 7
 
+/-- Restrict the degree and type of vertices incident to an exceptional face. -/
 def tame12oF (L : List (List Nat)) : Prop :=
   ∀ v ∈ vertsF L, exceptF L v ≠ 0 →
     degF L v ≤ 6 ∧ (degF L v = 6 → vertextypeF L v = (5, 0, 1))
 
+/-- Require each face weight to dominate the bound for its size. -/
 def admissible1F (w : List Nat → Nat) (L : List (List Nat)) : Prop :=
   ∀ f ∈ L, squanderFace f.length ≤ w f
 
+/-- Require the incident weight bound at triangle-quadrilateral vertices. -/
 def admissible2F (w : List Nat → Nat) (L : List (List Nat)) : Prop :=
   ∀ v ∈ vertsF L, exceptF L v = 0 →
     squanderVertex (triF L v) (quadF L v) ≤ ((facesAtF L v).map w).sum
 
+/-- Require the excess triangle weight at the vertex type with five triangles. -/
 def admissible3F (w : List Nat → Nat) (L : List (List Nat)) : Prop :=
   ∀ v ∈ vertsF L, vertextypeF L v = (5, 0, 1) →
     excessTCount ≤ (((facesAtF L v).filter fun f => Nat.beq f.length 3).map w).sum
 
+/-- Require the additional triangle weight bounds for two exceptional vertex types. -/
 def admissibleTriS7F (w : List Nat → Nat) (L : List (List Nat)) : Prop :=
   (∀ v ∈ vertsF L, vertextypeF L v = (2, 0, 1) →
     1734 ≤ (((facesAtF L v).filter fun f => Nat.beq f.length 3).map w).sum) ∧
   (∀ v ∈ vertsF L, vertextypeF L v = (4, 0, 1) →
     535 ≤ (((facesAtF L v).filter fun f => Nat.beq f.length 3).map w).sum)
 
+/-- Require the additional triangle-quadrilateral weights for three exceptional types. -/
 def admissibleTQS7F (w : List Nat → Nat) (L : List (List Nat)) : Prop :=
   (∀ v ∈ vertsF L, vertextypeF L v = (3, 1, 1) →
     3164 ≤ (((facesAtF L v).filter fun f => Nat.ble f.length 4).map w).sum) ∧
@@ -271,14 +298,17 @@ def admissibleTQS7F (w : List Nat → Nat) (L : List (List Nat)) : Prop :=
   (∀ v ∈ vertsF L, vertextypeF L v = (2, 1, 2) →
     2664 ≤ (((facesAtF L v).filter fun f => Nat.ble f.length 4).map w).sum)
 
+/-- Require the total incident weight bound for every permitted vertex type. -/
 def admissibleTotS7F (w : List Nat → Nat) (L : List (List Nat)) : Prop :=
   ∀ v ∈ vertsF L,
     squanderVertexS7 (triF L v) (quadF L v) (pentF L v) (hexF L v) ≤ ((facesAtF L v).map w).sum
 
+/-- Conjunction of the face and vertex constraints on a tame weight assignment. -/
 def admissibleS7F (w : List Nat → Nat) (L : List (List Nat)) : Prop :=
   admissible1F w L ∧ admissible2F w L ∧ admissible3F w L ∧
     admissibleTriS7F w L ∧ admissibleTQS7F w L ∧ admissibleTotS7F w L
 
+/-- Existence of an admissible weight assignment below the tame threshold. -/
 def tame13aS7F (L : List (List Nat)) : Prop :=
   ∃ w : List Nat → Nat, admissibleS7F w L ∧ (L.map w).sum < squanderTarget
 

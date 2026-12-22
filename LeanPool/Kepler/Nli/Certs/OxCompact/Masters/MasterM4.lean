@@ -269,6 +269,7 @@ private theorem m2d_H_pos_258_H_lo : ∀ (k : Fin 7) (y1 y4 : ℝ),
       Shards.M2D_H_pos_258_H_Tree.hroot_lo_6 Shards.M2D_H_pos_258_H_Tree.hbatches_lo_6
       Shards.M2D_H_pos_258_H_Tree.htree_lo_6 y1 y4 h1l h1h h4l h4h
 
+/-- Six-coordinate rational domain for upstream entry `root_H_pos_252_H_face`. -/
 noncomputable def root_H_pos_252_H_face : CBox6 :=
   ⟨vec6 ⟨(63 : Int), 24⟩ wLoQR wLoQR ⟨(63 : Int), 24⟩ wLoQR wLoQR,
    vec6 ⟨(6627 : Int), 2499⟩ wHiQR wHiQR ⟨(63 : Int), 24⟩ wHiQR wHiQR⟩
@@ -278,6 +279,7 @@ theorem hrootB_H_pos_252_H_face : checkDerivRootCoreB cfg_H_pos_252_H_d2 root_H_
   by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `root_H_pos_258_H_face`. -/
 noncomputable def root_H_pos_258_H_face : CBox6 :=
   ⟨vec6 ⟨(12927 : Int), 4999⟩ wLoQR wLoQR ⟨(12927 : Int), 4999⟩ wLoQR wLoQR,
    vec6 ⟨(6627 : Int), 2499⟩ wHiQR wHiQR ⟨(12927 : Int), 4999⟩ wHiQR wHiQR⟩

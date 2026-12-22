@@ -51,10 +51,15 @@ def qrMidRed (a b : QR) : QR :=
 
 /-- Parameter tuple for ANY `Rest + Tsk` `gamma4` formula (`w = 1, 2, 3`, `lmMask`, `cB`, `cC`, `hasBump`). -/
 structure RestFormulaCfg where
+  /-- Reciprocal of the weight divisor used on the gamma-four score. -/
   gQ : QR                -- `1 / w` (`1`, `1/2`, or `1/3`)
+  /-- For each edge, select the affine cutoff branch when true, and the zero branch otherwise. -/
   lmMask : Fin 6 → Bool  -- `true` => linear `lmfun`, `false` => zero branch (`y_i ≥ 2.52`)
+  /-- Coefficient of the extra dihedral term. -/
   cB : QR                -- coefficient on `dihY`
+  /-- Constant term added to the target. -/
   cC : QR                -- constant term
+  /-- Include the difference of the two opposite-edge bump terms. -/
   hasBump : Bool         -- `true` => `+ (bump(y0/2) - bump(y3/2))`
 
 /-- 50-node 6-variable prelude (`0..49`):
@@ -424,16 +429,19 @@ inductive Z2SplitMode where
   | p24  -- perm `cOxIdx3`, split pair `(2, 4)`
   deriving DecidableEq
 
+/-- Coordinate permutation implementing the selected order-two symmetry. -/
 def Z2SplitMode.perm : Z2SplitMode → (Fin 6 → Fin 6)
   | .p12 | .p45 => cOxIdx1
   | .p14 | .p25 => cOxIdx2
   | .p15 | .p24 => cOxIdx3
 
+/-- Coordinates divided together by the selected order-two split. -/
 def Z2SplitMode.pair : Z2SplitMode → Fin 6 × Fin 6
   | .p12 => (1, 2) | .p45 => (4, 5)
   | .p14 => (1, 4) | .p25 => (2, 5)
   | .p15 => (1, 5) | .p24 => (2, 4)
 
+/-- Test whether the selected split permutation belongs to the given symmetry group. -/
 def Z2SplitMode.allowedIn (m : Z2SplitMode) (g : SymGroupKind) : Bool :=
   match g, m with
   | .v4, _ => true
@@ -452,6 +460,7 @@ def boxV4SymB (b : CBox6) : Bool :=
 
 /-- Half-interval selector along coordinate `i` of `b` with midpoint `m`. -/
 def halfLo (lo m : QR) (isHi : Bool) : QR := if isHi then m else lo
+/-- Upper endpoint of the selected half of the coordinate interval. -/
 def halfHi (hi m : QR) (isHi : Bool) : QR := if isHi then hi else m
 
 /-- One of the 7 canonical sub-boxes of `split_v4_16_to_7` on axes `(1, 2, 4, 5)`. -/

@@ -2414,17 +2414,21 @@ private theorem w3jMulK_encl {sb : SBox56} {b : CBox6} (hb : V2Sound.SBoxOk sb b
   rw [w3jToSJet_mulK _ hne]
   exact V2Sound.sActiveEncl_mulK hb ha (V2Sound.sActiveEncl_const _ hk)
 
+/-- Tetrahedral determinant with the first three squared lengths fixed at two. -/
 noncomputable def wtDelta3d (x4 x5 x6 : ℝ) : ℝ :=
   4 * (x4 * x5 + x4 * x6 + x5 * x6) - 2 * (x4 * x4 + x5 * x5 + x6 * x6) - x4 * x5 * x6
 
+/-- Normalized solid-angle term for the three-variable weight estimate. -/
 noncomputable def wtSolTerm3d (ya yb xa xb xc d : ℝ) : ℝ :=
   let A := ya * yb * (Real.sqrt 2 + (ya + yb) * (1 / 2)) + (xa + xb - xc) * (Real.sqrt 2 * (1 / 2))
   matan (d * ((A⁻¹ * A⁻¹) * (1 / 4))) * A⁻¹
 
+/-- Normalized dihedral-angle term for the three-variable weight estimate. -/
 noncomputable def wtDihTerm3d (ya xa xb xc d : ℝ) : ℝ :=
   let f := ya * (xb + xc - xa)
   (f⁻¹ * 2) * matan ((d * 4) * (f⁻¹ * f⁻¹))
 
+/-- Reduced one-critical-edge score target for the three free lengths. -/
 noncomputable def wtTargetFun3d (m4 sub008 : Bool) (z : Fin 6 → ℝ) : ℝ :=
   let y4 := z 0; let y5 := z 1; let y6 := z 2
   let x4 := y4 * y4; let x5 := y5 * y5; let x6 := y6 * y6
@@ -2804,6 +2808,7 @@ theorem checkWtTreeFlat56_sound (m4 sub008 : Bool) :
 
 /-! ## 5. Direct 3D Evaluator `evalWt2AFlat56` & `checkWt2ATreeFlat56` Soundness (Cell3) -/
 
+/-- Reduced two-critical-edge score target for the three free lengths. -/
 noncomputable def wt2ATargetFun3d (m4 m5 sub016 : Bool) (z : Fin 6 → ℝ) : ℝ :=
   let y4 := z 0; let y5 := z 1; let y6 := z 2
   let x4 := y4 * y4; let x5 := y5 * y5; let x6 := y6 * y6

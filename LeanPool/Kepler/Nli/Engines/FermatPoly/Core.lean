@@ -55,12 +55,17 @@ def pS32 : Int := 4294967296
 
 /-- `2^-32`-scaled closed integer interval `[lo / 2^32, hi / 2^32]`. -/
 structure IQ where
+  /-- Lower endpoint of the interval. -/
   lo : Int
+  /-- Upper endpoint of the interval. -/
   hi : Int
   deriving DecidableEq, Repr
 
+/-- The interval containing only zero. -/
 @[inline] noncomputable def iq0 : IQ := ⟨0, 0⟩
+/-- Test whether both integer endpoints are zero. -/
 @[inline] noncomputable def iqIsZero (a : IQ) : Bool := a.lo == 0 && a.hi == 0
+/-- Embed an integer as a singleton interval at the fixed scale. -/
 @[inline] noncomputable def iqInt (k : Int) : IQ := ⟨k * pS32, k * pS32⟩
 
 /-- Exact outward `2^-32` enclosure of rational `num / den` (requires `den > 0`). -/
@@ -77,11 +82,13 @@ noncomputable def iqRhoSlope : IQ := ⟨1449383421, 1449383439⟩
 /-- Outward `2^-32` enclosure of `r0 = 1 - 2 * rhoSlope` (`> 0`). -/
 noncomputable def iqR0 : IQ := ⟨pS32 - 2 * iqRhoSlope.hi, pS32 - 2 * iqRhoSlope.lo⟩
 
+/-- Enclose the sum by adding the respective endpoints. -/
 @[inline] noncomputable def iqAdd (a b : IQ) : IQ :=
   if a.lo == 0 && a.hi == 0 then b
   else if b.lo == 0 && b.hi == 0 then a
   else ⟨a.lo + b.lo, a.hi + b.hi⟩
 
+/-- Enclose all products using the extremal endpoint products. -/
 @[inline] noncomputable def iqMul (a b : IQ) : IQ :=
   if (a.lo == 0 && a.hi == 0) || (b.lo == 0 && b.hi == 0) then iq0
   else if 0 ≤ b.lo then
@@ -97,40 +104,54 @@ noncomputable def iqR0 : IQ := ⟨pS32 - 2 * iqRhoSlope.hi, pS32 - 2 * iqRhoSlop
     else if a.hi ≤ 0 then ⟨pFl32 (a.lo * b.hi), pCl32 (a.lo * b.lo)⟩
     else ⟨pFl32 (min (a.lo * b.hi) (a.hi * b.lo)), pCl32 (max (a.lo * b.lo) (a.hi * b.hi))⟩
 
+/-- Multiply intervals using the nonnegative factor bounds. -/
 @[inline] noncomputable def iqMulNN (a : IQ) (s : IQ) : IQ :=
   if (a.lo == 0 && a.hi == 0) || (s.lo == 0 && s.hi == 0) then iq0
   else if 0 ≤ a.lo then ⟨pFl32 (a.lo * s.lo), pCl32 (a.hi * s.hi)⟩
   else if a.hi ≤ 0 then ⟨pFl32 (a.lo * s.hi), pCl32 (a.hi * s.lo)⟩
   else ⟨pFl32 (a.lo * s.hi), pCl32 (a.hi * s.hi)⟩
 
+/-- Multiply an interval by an integer with endpoints ordered according to its sign. -/
 @[inline] noncomputable def iqMulInt (k : Int) (s : IQ) : IQ :=
   if k == 0 then iq0
   else if 0 ≤ k then ⟨k * s.lo, k * s.hi⟩
   else ⟨k * s.hi, k * s.lo⟩
 
+/-- Enclose a difference by subtracting opposite endpoints. -/
 @[inline] noncomputable def iqSub (a b : IQ) : IQ :=
   ⟨a.lo - b.hi, a.hi - b.lo⟩
 
+/-- Integer midpoint of the scaled endpoints. -/
 @[inline] noncomputable def iqMid (a : IQ) : Int :=
   Int.ediv (a.lo + a.hi) 2
 
+/-- Radius bound in scaled integer units. -/
 @[inline] noncomputable def iqRad (a : IQ) : Int :=
   let m := iqMid a
   max (m - a.lo) (a.hi - m)
 
+/-- Upper bound on the absolute values of the scaled endpoints. -/
 @[inline] noncomputable def iqAbs (a : IQ) : Int :=
   max (if a.lo < 0 then -a.lo else a.lo) (if a.hi < 0 then -a.hi else a.hi)
 
 /-! ## 2. Exact Integer `ZP6` Base Polynomials `zC1, zC2, zC3, zQ0, zQ1` -/
 
+/-- Exact integer coefficients for polynomials in 0 coordinates. -/
 abbrev ZP0 := Int
+/-- Exact integer coefficients for polynomials in 1 coordinates. -/
 abbrev ZP1 := List ZP0
+/-- Exact integer coefficients for polynomials in 2 coordinates. -/
 abbrev ZP2 := List ZP1
+/-- Exact integer coefficients for polynomials in 3 coordinates. -/
 abbrev ZP3 := List ZP2
+/-- Exact integer coefficients for polynomials in 4 coordinates. -/
 abbrev ZP4 := List ZP3
+/-- Exact integer coefficients for polynomials in 5 coordinates. -/
 abbrev ZP5 := List ZP4
+/-- Exact integer coefficients for polynomials in 6 coordinates. -/
 abbrev ZP6 := List ZP5
 
+/-- Add coefficient lists and trim trailing zero coefficients. -/
 noncomputable def addLT {α} (isZ : α → Bool) (add : α → α → α) : List α → List α → List α
   | [], ys => ys
   | xs, [] => xs
@@ -141,6 +162,7 @@ noncomputable def addLT {α} (isZ : α → Bool) (add : α → α → α) : List
       | [] => if isZ s then [] else [s]
       | _ => s :: r
 
+/-- Scale the coefficient list and trim trailing zeros. -/
 noncomputable def scLT {α} (isZ : α → Bool) (sc : α → α) : List α → List α
   | [] => []
   | x :: xs =>
@@ -150,6 +172,7 @@ noncomputable def scLT {α} (isZ : α → Bool) (sc : α → α) : List α → L
       | [] => if isZ s then [] else [s]
       | _ => s :: r
 
+/-- Convolve coefficient lists while omitting contributions from zero coefficients. -/
 noncomputable def mulLT {α} (zero : α) (isZ : α → Bool) (add mul : α → α → α) : List α → List α → List α
   | [], _ => []
   | _, [] => []
@@ -160,38 +183,66 @@ noncomputable def mulLT {α} (zero : α) (isZ : α → Bool) (add mul : α → �
       | [] => headTerm
       | _ => addLT isZ add headTerm (zero :: tailTerm)
 
+/-- Decide whether the integer coefficient is zero. -/
 noncomputable def isZInt (k : Int) : Bool := k == 0
+/-- Test whether the normalized coefficient list is empty. -/
 noncomputable def isZL {α} : List α → Bool | [] => true | _ => false
 
+/-- Add exact integer polynomials in 1 coordinates coefficientwise. -/
 noncomputable def addZ1 := addLT isZInt Int.add
+/-- Add exact integer polynomials in 2 coordinates coefficientwise. -/
 noncomputable def addZ2 := addLT isZL addZ1
+/-- Add exact integer polynomials in 3 coordinates coefficientwise. -/
 noncomputable def addZ3 := addLT isZL addZ2
+/-- Add exact integer polynomials in 4 coordinates coefficientwise. -/
 noncomputable def addZ4 := addLT isZL addZ3
+/-- Add exact integer polynomials in 5 coordinates coefficientwise. -/
 noncomputable def addZ5 := addLT isZL addZ4
+/-- Add exact integer polynomials in 6 coordinates coefficientwise. -/
 noncomputable def addZ6 := addLT isZL addZ5
 
+/-- Negate every coefficient of an integer polynomial in 1 coordinates. -/
 noncomputable def negZ1 : ZP1 → ZP1 := scLT isZInt Int.neg
+/-- Negate every coefficient of an integer polynomial in 2 coordinates. -/
 noncomputable def negZ2 : ZP2 → ZP2 := scLT isZL negZ1
+/-- Negate every coefficient of an integer polynomial in 3 coordinates. -/
 noncomputable def negZ3 : ZP3 → ZP3 := scLT isZL negZ2
+/-- Negate every coefficient of an integer polynomial in 4 coordinates. -/
 noncomputable def negZ4 : ZP4 → ZP4 := scLT isZL negZ3
+/-- Negate every coefficient of an integer polynomial in 5 coordinates. -/
 noncomputable def negZ5 : ZP5 → ZP5 := scLT isZL negZ4
+/-- Negate every coefficient of an integer polynomial in 6 coordinates. -/
 noncomputable def negZ6 : ZP6 → ZP6 := scLT isZL negZ5
 
+/-- Subtract exact six-variable polynomials by coefficient operations. -/
 noncomputable def subZ6 (a b : ZP6) : ZP6 := addZ6 a (negZ6 b)
 
+/-- Multiply integer polynomials in 1 coordinates by coefficient convolution. -/
 noncomputable def mulZ1 := mulLT (0 : Int) isZInt Int.add Int.mul
+/-- Multiply integer polynomials in 2 coordinates by coefficient convolution. -/
 noncomputable def mulZ2 := mulLT ([] : ZP1) isZL addZ1 mulZ1
+/-- Multiply integer polynomials in 3 coordinates by coefficient convolution. -/
 noncomputable def mulZ3 := mulLT ([] : ZP2) isZL addZ2 mulZ2
+/-- Multiply integer polynomials in 4 coordinates by coefficient convolution. -/
 noncomputable def mulZ4 := mulLT ([] : ZP3) isZL addZ3 mulZ3
+/-- Multiply integer polynomials in 5 coordinates by coefficient convolution. -/
 noncomputable def mulZ5 := mulLT ([] : ZP4) isZL addZ4 mulZ4
+/-- Multiply integer polynomials in 6 coordinates by coefficient convolution. -/
 noncomputable def mulZ6 := mulLT ([] : ZP5) isZL addZ5 mulZ5
 
+/-- Embed a constant integer polynomial in the six-variable representation. -/
 noncomputable def zConst (k : Int) : ZP6 := if k == 0 then [] else [[[[[[k]]]]]]
+/-- Coordinate polynomial for edge variable 1. -/
 noncomputable def zX1 : ZP6 := [[], [[[[[1]]]]]]
+/-- Coordinate polynomial for edge variable 2. -/
 noncomputable def zX2 : ZP6 := [[[], [[[[1]]]]]]
+/-- Coordinate polynomial for edge variable 3. -/
 noncomputable def zX3 : ZP6 := [[[[], [[[1]]]]]]
+/-- Coordinate polynomial for edge variable 4. -/
 noncomputable def zX4 : ZP6 := [[[[[], [[1]]]]]]
+/-- Coordinate polynomial for edge variable 5. -/
 noncomputable def zX5 : ZP6 := [[[[[[], [1]]]]]]
+/-- Coordinate polynomial for edge variable 6. -/
 noncomputable def zX6 : ZP6 := [[[[[[0, 1]]]]]]
 
 /-- Algebraic construction of `C1, C2, C3, Q0, Q1` in `ZP6` directly from `zX1..zX6`. -/
@@ -227,10 +278,18 @@ noncomputable def buildBaseZP6 : ZP6 × ZP6 × ZP6 × ZP6 × ZP6 :=
   let Q1 := mulZ6 Q0 D
   (C1, C2, C3, Q0, Q1)
 
+/-- Integer coefficients of the polynomial in the free edge coordinates for upstream entry
+`zC1`. -/
 noncomputable def zC1 : ZP6 := [[[[[], [], [], [[], [0, (-2)]]], [[], [], [[0, 0, (-3)], [0, 3]], [[0, 2]]], [[], [[0, 0, 2]], [[0, (-3)]]], [[[0, 0, 1], [0, (-1)]]], [[[0, 1]]]], [[[], [], [[], [0, 3], [(-3)]], [[], [2]]], [[], [[0, 0, 2], [0, (-8)], [2]], [[0, 3], [3]], [[(-2)]]], [[[0, 0, (-2)], [0, 1], [1]], [[0, 4], [(-4)]]], [[[0, (-3)], [(-1)]], [[2]]]], [[[], [[], [], [2]], [[], [(-3)]]], [[[0, 0, 1], [0, 1], [(-2)]], [[0, (-4)], [4]]], [[[0, 3], [3]], [[(-4)]]]], [[[[], [0, (-1)], [1]]], [[[0, (-1)], [(-3)]], [[2]]]], [[[[], [1]]]]], [[[[], [], [], [[0, 2], [2]], [[(-1)]]], [[], [], [[0, 3], [(-3)]]], [[], [[0, (-4)]], [[3]]], [[[0, (-1)], [1]], [[(-2)]]]], [[[], [], [[0, (-3)], [3]]], [[], [[0, 4], [4]], [[(-6)]]], [[[0, 3], [(-3)]], [[2]]]], [[[], [[], [(-4)]], [[3]]], [[[0, (-3)], [3]], [[2]]]], [[[[0, 1], [(-1)]], [[(-2)]]]]], [[[[], [], [], [[(-2)]]], [], [[], [[2]]]], [[], [[], [[(-4)]]]], [[[], [[2]]]]]]
+/-- Integer coefficients of the polynomial in the free edge coordinates for upstream entry
+`zC2`. -/
 noncomputable def zC2 : ZP6 := [[[[], [[], [[], [0, 0, (-3)], [0, 1]]], [[[0, 0, 0, (-2)], [0, 0, 3], [0, (-1)]], [[0, 0, 3], [0, (-2)]]], [[[0, 0, (-3)], [0, 2]], [[0, 1]]], [[[0, (-1)]]]], [[[], [[], [], [0, 1], [1]]], [[[], [0, 0, 3], [0, (-4)], [1]], [[], [0, 4], [(-4)]]], [[[0, 0, 3], [0, 2], [(-2)]], [[0, (-5)], [5]]], [[[0, 2], [1]], [[(-2)]]]], [[[[], [], [0, (-1)], [1]], [[], [], [(-1)]]], [[[], [0, (-4)], [1]], [[], [(-1)]]], [[[0, (-1)], [(-2)]], [[2]]]], [[[[], [], [1]]], [[[], [1]]]]], [[[[], [], [], [[], [(-1)]]], [[], [[0, 0, 3], [0, 4], [(-1)]], [[0, (-6)], [3]], [[1]]], [[[0, 0, 3], [0, (-4)], [1]], [[0, 4], [(-1)]], [[(-3)]]], [[[0, 2], [(-1)]], [[2]]]], [[[], [[], [0, (-2)], [(-4)]], [[], [3]]], [[[0, 0, (-3)], [0, 2], [1]], [[0, 4], [(-6)]], [[3]]], [[[0, (-4)], [1]], [[2]]]], [[[[], [0, 2], [(-2)]], [[], [(-1)]]], [[[0, 2], [1]], [[(-4)]]]], [[[[], [(-1)]]]]], [[[[], [], [], [[1]]], [[], [[0, (-5)], [(-1)]], [[3]]], [[[0, (-1)], [1]], [[(-4)]]]], [[[], [[0, 1], [5]], [[(-3)]]], [[[0, 2], [(-2)]], [[2]]]], [[[[0, (-1)], [1]], [[2]]]]], [[[], [[], [[2]]]], [[[], [[(-2)]]]]]]
+/-- Integer coefficients of the polynomial in the free edge coordinates for upstream entry
+`zC3`. -/
 noncomputable def zC3 : ZP6 := [[[[], [[], [[0, 0, 0, 1], [0, 0, 1]]], [[[0, 0, 0, 1], [0, 0, (-1)]], [[0, 0, (-1)]]], [[[0, 0, 1]]]], [[[], [[], [0, 0, 1], [0, (-3)]]], [[[0, 0, 0, 1], [0, 0, (-4)], [0, 3]], [[0, 0, (-4)], [0, 4]]], [[[0, 0, 1], [0, (-4)]], [[0, (-1)]]], [[[0, 1]]]], [[[[], [0, 0, (-1)], [0, 3], [(-2)]], [[], [0, (-2)], [3]]], [[[0, 0, (-2)], [0, 2], [3]], [[0, 5], [(-5)]]], [[[0, (-2)], [(-1)]], [[2]]]], [[[[], [0, 2], [(-3)]], [[], [1]]], [[[0, 1], [2]], [[(-2)]]]], [[[[], [(-1)]]]]], [[[[], [], [], [[0, (-1)]]], [[], [[0, 0, (-4)], [0, (-2)]], [[0, 3]]], [[[0, 0, (-2)], [0, 2]], [[0, (-1)]]], [[[0, (-1)]]]], [[[], [[0, 0, (-1)], [0, 4], [3]], [[0, 3], [(-6)]], [[1]]], [[[0, 0, 1], [0, 2], [(-3)]], [[0, (-6)], [4]], [[3]]], [[[0, 1], [2]], [[(-4)]]]], [[[[0, 0, 1], [0, (-4)], [3]], [[0, (-1)], [4]], [[(-3)]]], [[[0, 1], [(-4)]], [[2]]]], [[[[0, (-1)], [2]], [[2]]]]], [[[[], [], [], [[1]]], [[], [[0, 5], [1]], [[(-3)]]], [[[0, 1], [(-1)]], [[2]]]], [[[], [[0, (-1)], [(-5)]], [[3]]], [[[0, (-2)], [2]], [[2]]]], [[[[0, 1], [(-1)]], [[(-4)]]]]], [[[], [[], [[(-2)]]]], [[[], [[2]]]]]]
+/-- Exact coefficient array for the first squared-edge polynomial used by the target builder. -/
 noncomputable def zQ0 : ZP6 := [[[[[], [], [], [[], [0, (-1)]]], [[], [], [[0, 0, (-1)], [0, 1]], [[0, 1]]], [[], [[], [0, 1]], [[0, (-1)]]], [[[0, 0, 1], [0, (-1)]], [[0, (-1)]]], [[[0, 1]]]], [[[], [], [[], [0, 1], [(-1)]], [[], [1]]], [[], [[], [0, (-2)]], [[0, 1], [1]], [[(-1)]]], [[[0, 0, (-2)], [0, 1], [1]], [[0, 2], [(-1)]]], [[[0, (-3)], [(-1)]], [[1]]]], [[[], [[], [0, 1]], [[], [(-1)]]], [[[0, 0, 1], [0, 1], [(-2)]], [[0, (-1)], [2]]], [[[0, 3], [3]], [[(-2)]]]], [[[[], [0, (-1)], [1]], [[], [(-1)]]], [[[0, (-1)], [(-3)]], [[1]]]], [[[[], [1]]]]], [[[[], [], [], [[0, 1], [1]], [[(-1)]]], [[], [], [[0, 1], [(-1)]], [[1]]], [[], [[0, (-1)], [(-1)]], [[1]]], [[[0, (-1)], [1]], [[(-1)]]]], [[[], [], [[0, (-1)], [1]], [[1]]], [[], [[0, 2], [2]], [[(-2)]]], [[[0, 3], [(-3)]], [[1]]]], [[[], [[0, (-1)], [(-1)]], [[1]]], [[[0, (-3)], [3]], [[1]]]], [[[[0, 1], [(-1)]], [[(-1)]]]]], [[[[], [], [], [[(-1)]]], [], [[], [[1]]]], [[], [[], [[(-2)]]]], [[[], [[1]]]]]]
+/-- Exact coefficient array for the second squared-edge polynomial used by the target builder. -/
 noncomputable def zQ1 : ZP6 := [[[[[], [], [], [], [[], [], [0, 0, 1]]], [[], [], [], [[], [0, 0, 0, 2], [0, 0, (-2)]], [[], [0, 0, (-2)]]], [[], [], [[0, 0, 0, 0, 1], [0, 0, 0, (-2)]], [[0, 0, 0, (-2)], [0, 0, 4]], [[0, 0, 1]]], [[], [[], [0, 0, 0, (-2)], [0, 0, 2]], [[0, 0, 0, 2]], [[0, 0, (-2)]]], [[[0, 0, 0, 0, (-1)], [0, 0, 0, 2], [0, 0, (-1)]], [[0, 0, 0, 2], [0, 0, (-4)]]], [[[0, 0, 0, (-2)], [0, 0, 2]], [[0, 0, 2]]], [[[0, 0, (-1)]]]], [[[], [], [], [[], [], [0, 0, (-2)], [0, 2]], [[], [], [0, (-2)]]], [[], [], [[], [0, 0, 0, (-2)], [0, 0, 6], [0, (-2)]], [[], [0, 0, (-2)], [0, (-2)]], [[], [0, 4]]], [[], [[], [0, 0, 0, 4], [0, 0, (-2)], [0, (-2)]], [[0, 0, 0, (-2)], [0, 0, (-6)], [0, 6]], [[0, 0, 4], [0, (-2)]], [[0, (-2)]]], [[[0, 0, 0, 0, 2], [0, 0, 0, (-2)], [0, 0, (-2)], [0, 2]], [[0, 0, 0, (-4)], [0, 0, 10], [0, 2]], [[], [0, (-6)]], [[0, 2]]], [[[0, 0, 0, 6], [0, 0, (-2)], [0, (-4)]], [[0, 0, (-8)], [0, 2]], [[0, 2]]], [[[0, 0, 4], [0, 2]], [[0, (-2)]]]], [[[], [], [[], [], [], [0, (-2)], [1]], [[], [], [0, 4], [(-2)]], [[], [], [1]]], [[], [[], [0, 0, 0, (-2)], [0, 0, (-2)], [0, 4]], [[], [0, 0, 6], [0, (-6)], [(-2)]], [[], [0, (-2)], [4]], [[], [(-2)]]], [[[0, 0, 0, 0, (-1)], [0, 0, 0, (-2)], [0, 0, 6], [0, (-2)], [(-1)]], [[0, 0, 0, 2], [0, 0, (-8)], [0, (-8)], [2]], [[], [0, 12]], [[0, (-2)], [(-2)]], [[1]]], [[[0, 0, 0, (-6)], [0, 0, (-6)], [0, 10], [2]], [[0, 0, 10], [0, (-2)], [(-4)]], [[0, (-4)], [2]]], [[[0, 0, (-6)], [0, (-8)], [(-1)]], [[0, 6], [2]], [[(-1)]]]], [[[], [[], [], [0, 0, 2], [0, (-2)]], [[], [], [], [2]], [[], [], [(-2)]]], [[[], [0, 0, 0, 2], [0, 0, (-2)], [0, (-2)], [2]], [[], [0, 0, 2], [0, 10], [(-4)]], [[], [0, (-6)]], [[], [2]]], [[[0, 0, 0, 2], [0, 0, 10], [0, (-6)], [(-6)]], [[0, 0, (-4)], [0, (-2)], [10]], [[0, 2], [(-4)]]], [[[0, 0, 4], [0, 12], [4]], [[0, (-6)], [(-6)]], [[2]]]], [[[[], [], [0, 0, (-1)], [0, 2], [(-1)]], [[], [], [0, (-4)], [2]]], [[[], [0, 0, (-4)], [0, (-2)], [6]], [[], [0, 2], [(-8)]], [[], [2]]], [[[0, 0, (-1)], [0, (-8)], [(-6)]], [[0, 2], [6]], [[(-1)]]]], [[[[], [], [0, 2], [(-2)]], [[], [], [2]]], [[[], [0, 2], [4]], [[], [(-2)]]]], [[[[], [], [(-1)]]]]], [[[[], [], [], [], [[], [0, 0, (-2)], [0, (-2)]], [[], [0, 2]]], [[], [], [], [[0, 0, 0, (-2)], [0, 0, (-2)], [0, 4]], [[0, 0, 4], [0, (-2)]], [[0, (-2)]]], [[], [], [[0, 0, 0, (-2)], [0, 0, 6]], [[0, 0, (-2)], [0, (-4)]], [[0, 4]]], [[], [[0, 0, 0, 2], [0, 0, 2], [0, (-4)]], [[0, 0, (-6)], [0, 4]]], [[[0, 0, 0, 2], [0, 0, (-4)], [0, 2]], [[0, 0, 2], [0, 2]], [[0, (-4)]]], [[[0, 0, 2], [0, (-2)]], [[0, 2]]]], [[[], [], [], [[], [0, 0, 4], [0, (-2)], [(-2)]], [[], [0, (-2)], [4]], [[], [(-2)]]], [[], [], [[0, 0, 0, 2], [0, 0, (-6)], [0, (-6)], [2]], [[0, 0, (-2)], [0, 16], [(-2)]], [[0, (-2)], [(-2)]], [[2]]], [[], [[0, 0, 0, (-4)], [0, 0, (-8)], [0, 10], [2]], [[0, 0, 12], [0, (-4)], [(-6)]], [[0, (-6)], [6]], [[(-2)]]], [[[0, 0, 0, (-6)], [0, 0, 10], [0, (-2)], [(-2)]], [[0, 0, (-2)], [0, (-16)], [2]], [[0, 10], [2]], [[(-2)]]], [[[0, 0, (-8)], [0, 6], [2]], [[0, (-2)], [(-4)]], [[2]]]], [[[], [], [[], [], [0, 6], [(-2)]], [[], [0, (-4)], [(-2)]], [[], [4]]], [[], [[0, 0, 0, 2], [0, 0, 10], [0, (-8)], [(-4)]], [[0, 0, (-6)], [0, (-4)], [12]], [[0, 6], [(-6)]], [[(-2)]]], [[[0, 0, 0, 6], [0, 0, (-6)], [0, (-6)], [6]], [[0, 0, (-2)], [0, 28], [(-2)]], [[0, (-8)], [(-8)]], [[4]]], [[[0, 0, 12], [0, (-4)], [(-8)]], [[0, (-6)], [10]], [[(-2)]]]], [[[], [[], [0, 0, (-4)], [0, 2], [2]], [[], [0, 4], [(-6)]]], [[[0, 0, 0, (-2)], [0, 0, (-2)], [0, 10], [(-6)]], [[0, 0, 2], [0, (-16)], [(-2)]], [[0, 2], [10]], [[(-2)]]], [[[0, 0, (-8)], [0, (-4)], [12]], [[0, 10], [(-6)]], [[(-2)]]]], [[[[], [0, 0, 2], [0, (-4)], [2]], [[], [0, 2], [2]], [[], [(-4)]]], [[[0, 0, 2], [0, 6], [(-8)]], [[0, (-4)], [(-2)]], [[2]]]], [[[[], [0, (-2)], [2]], [[], [2]]]]], [[[[], [], [], [], [[0, 0, 1], [0, 4], [1]], [[0, (-2)], [(-2)]], [[1]]], [[], [], [], [[0, 0, 4], [0, (-2)], [(-2)]], [[0, (-2)], [4]], [[(-2)]]], [[], [], [[], [0, (-6)]], [[0, 6]]], [[], [[0, 0, (-4)], [0, 2], [2]], [[0, 2], [(-4)]], [[2]]], [[[0, 0, (-1)], [0, 2], [(-1)]], [[0, (-4)], [2]], [[(-1)]]]], [[[], [], [], [[0, 0, (-2)], [0, (-2)], [4]], [[0, 4], [(-2)]], [[(-2)]]], [[], [], [[], [0, 12]], [[0, (-6)], [(-6)]], [[6]]], [[], [[0, 0, 10], [0, (-2)], [(-8)]], [[0, (-8)], [10]], [[(-2)]]], [[[0, 0, 4], [0, (-8)], [4]], [[0, 10], [(-2)]], [[(-2)]]]], [[[], [], [[], [0, (-6)]], [[], [6]]], [[], [[0, 0, (-8)], [0, (-2)], [10]], [[0, 10], [(-8)]], [[(-2)]]], [[[0, 0, (-6)], [0, 12], [(-6)]], [[0, (-6)], [(-6)]], [[6]]]], [[[], [[0, 0, 2], [0, 2], [(-4)]], [[0, (-4)], [2]], [[2]]], [[[0, 0, 4], [0, (-8)], [4]], [[0, (-2)], [10]], [[(-2)]]]], [[[[0, 0, (-1)], [0, 2], [(-1)]], [[0, 2], [(-4)]], [[(-1)]]]]], [[[[], [], [], [], [[0, (-2)], [(-2)]], [[2]]], [[], [], [], [[0, (-2)], [2]], [[(-2)]]], [[], [], [[0, 2], [2]], [[(-2)]]], [[], [[0, 2], [(-2)]], [[2]]]], [[[], [], [], [[0, 2], [(-2)]], [[(-2)]]], [[], [], [[0, (-4)], [(-4)]], [[4]]], [[], [[0, (-6)], [6]], [[(-2)]]]], [[[], [], [[0, 2], [2]], [[(-2)]]], [[], [[0, 6], [(-6)]], [[(-2)]]]], [[[], [[0, (-2)], [2]], [[2]]]]], [[[[], [], [], [], [[1]]], [], [[], [], [[(-1)]]]], [[], [[], [], [[2]]]], [[[], [], [[(-1)]]]]]]
 
 theorem zC1_eq : buildBaseZP6.1 = zC1 := by decide +kernel
@@ -245,11 +304,17 @@ def hasDegL {α} (hd : Nat → α → Bool) : Nat → List α → Bool
   | 0, x :: xs => hd 0 x && xs.isEmpty
   | d + 1, x :: xs => hd (d + 1) x && hasDegL hd d xs
 
+/-- Check the coordinate degree bounds of the integer polynomial in 1 coordinates. -/
 noncomputable def hasDegZ1 (d : Nat) (p : ZP1) : Bool := hasDegL (fun _ _ => true) d p
+/-- Check the coordinate degree bounds of the integer polynomial in 2 coordinates. -/
 noncomputable def hasDegZ2 (d : Nat) (p : ZP2) : Bool := hasDegL hasDegZ1 d p
+/-- Check the coordinate degree bounds of the integer polynomial in 3 coordinates. -/
 noncomputable def hasDegZ3 (d : Nat) (p : ZP3) : Bool := hasDegL hasDegZ2 d p
+/-- Check the coordinate degree bounds of the integer polynomial in 4 coordinates. -/
 noncomputable def hasDegZ4 (d : Nat) (p : ZP4) : Bool := hasDegL hasDegZ3 d p
+/-- Check the coordinate degree bounds of the integer polynomial in 5 coordinates. -/
 noncomputable def hasDegZ5 (d : Nat) (p : ZP5) : Bool := hasDegL hasDegZ4 d p
+/-- Check the coordinate degree bounds of the integer polynomial in 6 coordinates. -/
 noncomputable def hasDegZ6 (d : Nat) (p : ZP6) : Bool := hasDegL hasDegZ5 d p
 
 theorem zC1_deg : hasDegZ6 5 zC1 = true := by decide +kernel
@@ -262,9 +327,13 @@ theorem zQ1_deg : hasDegZ6 8 zQ1 = true := by decide +kernel
 
 /-- Scale `pS48 = 2^48` (`= 2^32 * 2^16`). -/
 noncomputable def pS48N : Nat := 281474976710656
+/-- Integer coefficient scale equal to two to the power 48. -/
 noncomputable def pS48I : Int := 281474976710656
+/-- One less than the coefficient scale, used to round up. -/
 noncomputable def pS48M1 : Nat := 281474976710655
+/-- Integer power-of-two scaling factor for the shift computation. -/
 noncomputable def pSh16I : Int := 65536
+/-- Natural power-of-two scaling factor for the shift computation. -/
 noncomputable def pSh16N : Nat := 65536
 
 /-- Sign-magnitude fixed-point number (`pos n ↦ n / 2^48`, `neg n ↦ -n / 2^48`). -/
@@ -273,12 +342,15 @@ inductive SN where
   | neg (n : Nat)
   deriving DecidableEq, Repr
 
+/-- Zero in the signed fixed-point coefficient representation. -/
 @[inline] noncomputable def sn0 : SN := .pos 0
 
+/-- Encode an integer in the signed-magnitude coefficient representation. -/
 @[inline] noncomputable def snOfInt : Int → SN
   | .ofNat n => .pos n
   | .negSucc n => .neg (Nat.succ n)
 
+/-- Read the magnitude of the signed fixed-point coefficient. -/
 @[inline] noncomputable def snAbs : SN → Nat
   | .pos n => n
   | .neg n => n
@@ -312,66 +384,100 @@ inductive SN where
 @[inline] noncomputable def mulFl48 (a b : Nat) : Nat :=
   Nat.div (Nat.mul a b) pS48N
 
+/-- Nested coefficient lists for a polynomial in 1 coordinates. -/
 abbrev S1 := List SN
+/-- Nested coefficient lists for a polynomial in 2 coordinates. -/
 abbrev S2 := List S1
+/-- Nested coefficient lists for a polynomial in 3 coordinates. -/
 abbrev S3 := List S2
+/-- Nested coefficient lists for a polynomial in 4 coordinates. -/
 abbrev S4 := List S3
+/-- Nested coefficient lists for a polynomial in 5 coordinates. -/
 abbrev S5 := List S4
+/-- Nested coefficient lists for a polynomial in 6 coordinates. -/
 abbrev S6 := List S5
 
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS1 : S1 → S1 → S1
   | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => snAdd x y :: addS1 xs ys
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS2 : S2 → S2 → S2
   | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => addS1 x y :: addS2 xs ys
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS3 : S3 → S3 → S3
   | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => addS2 x y :: addS3 xs ys
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS4 : S4 → S4 → S4
   | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => addS3 x y :: addS4 xs ys
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS5 : S5 → S5 → S5
   | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => addS4 x y :: addS5 xs ys
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS6 : S6 → S6 → S6
   | [], ys => ys | xs, [] => xs | x :: xs, y :: ys => addS5 x y :: addS6 xs ys
 
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS1 (s : SN) : ZP1 → S1 | [] => [] | k :: ks => snMulInt k s :: scZS1 s ks
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS2 (s : SN) : ZP2 → S2 | [] => [] | p :: ps => scZS1 s p :: scZS2 s ps
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS3 (s : SN) : ZP3 → S3 | [] => [] | p :: ps => scZS2 s p :: scZS3 s ps
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS4 (s : SN) : ZP4 → S4 | [] => [] | p :: ps => scZS3 s p :: scZS4 s ps
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS5 (s : SN) : ZP5 → S5 | [] => [] | p :: ps => scZS4 s p :: scZS5 s ps
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS6 (s : SN) : ZP6 → S6 | [] => [] | p :: ps => scZS5 s p :: scZS6 s ps
 
+/-- Add two coefficient tensors after shifting the second along the first inner index. -/
 noncomputable def addSh1 : S6 → S6 → S6
   | [], ys => ys.map (fun p5 => [] :: p5)
   | xs, [] => xs
   | x :: xs, y :: ys => addS5 x ([] :: y) :: addSh1 xs ys
 
+/-- Add two inner coefficient lists with the second shifted to the next power. -/
 noncomputable def addSh2Aux : S5 → S5 → S5
   | [], ys => ys.map (fun p4 => [] :: p4)
   | xs, [] => xs
   | x :: xs, y :: ys => addS4 x ([] :: y) :: addSh2Aux xs ys
 
+/-- Add the second coefficient tensor after shifting along the next inner index. -/
 noncomputable def addSh2 : S6 → S6 → S6
   | [], ys => ys.map (fun p5 => p5.map (fun p4 => [] :: p4))
   | xs, [] => xs
   | x :: xs, y :: ys => addSh2Aux x y :: addSh2 xs ys
 
+/-- Multiply the integer polynomial by an affine factor in coordinate 0. -/
 noncomputable def mulLinZS0 (a b : SN) (p : ZP6) : S6 := addS6 (scZS6 a p) ([] :: scZS6 b p)
+/-- Multiply the integer polynomial by an affine factor in coordinate 1. -/
 noncomputable def mulLinZS1 (a b : SN) (p : ZP6) : S6 := addSh1 (scZS6 a p) (scZS6 b p)
+/-- Multiply the integer polynomial by an affine factor in coordinate 2. -/
 noncomputable def mulLinZS2 (a b : SN) (p : ZP6) : S6 := addSh2 (scZS6 a p) (scZS6 b p)
 
+/-- Multiply each fixed-point coefficient by a nonnegative scaled factor. -/
 noncomputable def mapSc1 (c : Nat) : S1 → S1 | [] => [] | y :: ys => snMulC c y :: mapSc1 c ys
+/-- Multiply each fixed-point coefficient by a nonnegative scaled factor. -/
 noncomputable def mapSc2 (c : Nat) : S2 → S2 | [] => [] | y :: ys => mapSc1 c y :: mapSc2 c ys
+/-- Multiply each fixed-point coefficient by a nonnegative scaled factor. -/
 noncomputable def mapSc3 (c : Nat) : S3 → S3 | [] => [] | y :: ys => mapSc2 c y :: mapSc3 c ys
+/-- Multiply each fixed-point coefficient by a nonnegative scaled factor. -/
 noncomputable def mapSc4 (c : Nat) : S4 → S4 | [] => [] | y :: ys => mapSc3 c y :: mapSc4 c ys
+/-- Multiply each fixed-point coefficient by a nonnegative scaled factor. -/
 noncomputable def mapSc5 (c : Nat) : S5 → S5 | [] => [] | y :: ys => mapSc4 c y :: mapSc5 c ys
 
+/-- Add the first polynomial to a scaled copy of the second. -/
 noncomputable def addSc1 (c : Nat) : S1 → S1 → S1
   | [], ys => mapSc1 c ys | xs, [] => xs | x :: xs, y :: ys => snAdd x (snMulC c y) :: addSc1 c xs ys
+/-- Add the first polynomial to a scaled copy of the second. -/
 noncomputable def addSc2 (c : Nat) : S2 → S2 → S2
   | [], ys => mapSc2 c ys | xs, [] => xs | x :: xs, y :: ys => addSc1 c x y :: addSc2 c xs ys
+/-- Add the first polynomial to a scaled copy of the second. -/
 noncomputable def addSc3 (c : Nat) : S3 → S3 → S3
   | [], ys => mapSc3 c ys | xs, [] => xs | x :: xs, y :: ys => addSc2 c x y :: addSc3 c xs ys
+/-- Add the first polynomial to a scaled copy of the second. -/
 noncomputable def addSc4 (c : Nat) : S4 → S4 → S4
   | [], ys => mapSc4 c ys | xs, [] => xs | x :: xs, y :: ys => addSc3 c x y :: addSc4 c xs ys
+/-- Add the first polynomial to a scaled copy of the second. -/
 noncomputable def addSc5 (c : Nat) : S5 → S5 → S5
   | [], ys => mapSc5 c ys | xs, [] => xs | x :: xs, y :: ys => addSc4 c x y :: addSc5 c xs ys
 
@@ -380,49 +486,67 @@ noncomputable def mulLinS3Step (a b : Nat) (prev : S2) : S3 → S3
   | [] => [mapSc2 b prev]
   | r :: rs => addSc2 b (mapSc2 a r) prev :: mulLinS3Step a b r rs
 
+/-- Multiply the inner coefficient slices by the affine factor. -/
 noncomputable def mulLinS3Aux (a b : Nat) : S3 → S3
   | [] => []
   | r :: rs => mapSc2 a r :: mulLinS3Step a b r rs
 
+/-- Lift the affine polynomial multiplication through four levels of coefficient nesting. -/
 noncomputable def mulLinS3_4 (a b : Nat) : S4 → S4 | [] => [] | p :: ps => mulLinS3Aux a b p :: mulLinS3_4 a b ps
+/-- Lift the affine polynomial multiplication through five levels of coefficient nesting. -/
 noncomputable def mulLinS3_5 (a b : Nat) : S5 → S5 | [] => [] | p :: ps => mulLinS3_4 a b p :: mulLinS3_5 a b ps
+/-- Multiply by the scaled affine factor in the third edge-coordinate direction. -/
 noncomputable def mulLinS3 (a b : Nat) : S6 → S6 | [] => [] | p :: ps => mulLinS3_5 a b p :: mulLinS3 a b ps
 
 /-! ### Fused Translation Horner (`sh1T..sh6T`) & Zero-Width Scalar Collapse (`eval1T`/`eval2T`) -/
 
+/-- Evaluate the polynomial along coordinate 1. -/
 noncomputable def eval1T (c : Nat) : S1 → SN
   | [] => sn0 | [a] => a | a :: qs => snAdd a (snMulC c (eval1T c qs))
 
+/-- Evaluate the polynomial along coordinate 2. -/
 noncomputable def eval2T (c : Nat) : S2 → S1
   | [] => [] | [a] => a | a :: qs => addSc1 c a (eval2T c qs)
 
+/-- Translate polynomial coefficients along coordinate 1. -/
 noncomputable def sh1Step (c : Nat) (prev : SN) : S1 → S1
   | [] => [prev] | r :: rs => snAdd prev (snMulC c r) :: sh1Step c r rs
+/-- Translate polynomial coefficients along coordinate 1. -/
 noncomputable def sh1T (c : Nat) : S1 → S1
   | [] => [] | [a] => [a] | [a, b] => [snAdd a (snMulC c b), b] | a :: qs => sh1Step c a (sh1T c qs)
 
+/-- Translate polynomial coefficients along coordinate 2. -/
 noncomputable def sh2Step (c : Nat) (prev : S1) : S2 → S2
   | [] => [prev] | r :: rs => addSc1 c prev r :: sh2Step c r rs
+/-- Translate polynomial coefficients along coordinate 2. -/
 noncomputable def sh2T (c : Nat) : S2 → S2
   | [] => [] | [a] => [a] | [a, b] => [addSc1 c a b, b] | a :: qs => sh2Step c a (sh2T c qs)
 
+/-- Translate polynomial coefficients along coordinate 3. -/
 noncomputable def sh3Step (c : Nat) (prev : S2) : S3 → S3
   | [] => [prev] | r :: rs => addSc2 c prev r :: sh3Step c r rs
+/-- Translate polynomial coefficients along coordinate 3. -/
 noncomputable def sh3T (c : Nat) : S3 → S3
   | [] => [] | [a] => [a] | [a, b] => [addSc2 c a b, b] | a :: qs => sh3Step c a (sh3T c qs)
 
+/-- Translate polynomial coefficients along coordinate 4. -/
 noncomputable def sh4Step (c : Nat) (prev : S3) : S4 → S4
   | [] => [prev] | r :: rs => addSc3 c prev r :: sh4Step c r rs
+/-- Translate polynomial coefficients along coordinate 4. -/
 noncomputable def sh4T (c : Nat) : S4 → S4
   | [] => [] | [a] => [a] | [a, b] => [addSc3 c a b, b] | a :: qs => sh4Step c a (sh4T c qs)
 
+/-- Translate polynomial coefficients along coordinate 5. -/
 noncomputable def sh5Step (c : Nat) (prev : S4) : S5 → S5
   | [] => [prev] | r :: rs => addSc4 c prev r :: sh5Step c r rs
+/-- Translate polynomial coefficients along coordinate 5. -/
 noncomputable def sh5T (c : Nat) : S5 → S5
   | [] => [] | [a] => [a] | [a, b] => [addSc4 c a b, b] | a :: qs => sh5Step c a (sh5T c qs)
 
+/-- Translate polynomial coefficients along coordinate 6. -/
 noncomputable def sh6Step (c : Nat) (prev : S5) : S6 → S6
   | [] => [prev] | r :: rs => addSc5 c prev r :: sh6Step c r rs
+/-- Translate polynomial coefficients along coordinate 6. -/
 noncomputable def sh6T (c : Nat) : S6 → S6
   | [] => [] | [a] => [a] | [a, b] => [addSc5 c a b, b] | a :: qs => sh6Step c a (sh6T c qs)
 
@@ -430,26 +554,37 @@ noncomputable def sh6T (c : Nat) : S6 → S6
 noncomputable def sh1Axis (c5 w5 : Nat) (p : S1) : S1 :=
   if Nat.beq w5 0 then (match p with | [] => [] | _ => [eval1T c5 p]) else sh1T c5 p
 
+/-- Shift coordinate 1 within the coefficient nesting of a 2-variable polynomial. -/
 noncomputable def mapSh1_2 (c5 w5 : Nat) : S2 → S2 | [] => [] | p :: ps => sh1Axis c5 w5 p :: mapSh1_2 c5 w5 ps
+/-- Shift coordinate 1 within the coefficient nesting of a 3-variable polynomial. -/
 noncomputable def mapSh1_3 (c5 w5 : Nat) : S3 → S3 | [] => [] | p :: ps => mapSh1_2 c5 w5 p :: mapSh1_3 c5 w5 ps
+/-- Shift coordinate 1 within the coefficient nesting of a 4-variable polynomial. -/
 noncomputable def mapSh1_4 (c5 w5 : Nat) : S4 → S4 | [] => [] | p :: ps => mapSh1_3 c5 w5 p :: mapSh1_4 c5 w5 ps
+/-- Shift coordinate 1 within the coefficient nesting of a 5-variable polynomial. -/
 noncomputable def mapSh1_5 (c5 w5 : Nat) : S5 → S5 | [] => [] | p :: ps => mapSh1_4 c5 w5 p :: mapSh1_5 c5 w5 ps
+/-- Shift coordinate 1 within the coefficient nesting of a 6-variable polynomial. -/
 noncomputable def mapSh1_6 (c5 w5 : Nat) : S6 → S6 | [] => [] | p :: ps => mapSh1_5 c5 w5 p :: mapSh1_6 c5 w5 ps
 
 /-- Remaining 5 axes (`x4, x3, x2, x1, x0`) shifted inner-to-outer with `w4 == 0` collapse. -/
 noncomputable def sh2Axis (c4 w4 : Nat) (p : S2) : S2 :=
   if Nat.beq w4 0 then (match p with | [] => [] | _ => [eval2T c4 p]) else sh2T c4 p
 
+/-- Shift coordinate 2 within the coefficient nesting of a 3-variable polynomial. -/
 noncomputable def mapSh2_3 (c4 w4 : Nat) : S3 → S3 | [] => [] | p :: ps => sh2Axis c4 w4 p :: mapSh2_3 c4 w4 ps
+/-- Translate coordinate 3 in a coefficient list with 4 nested dimensions. -/
 noncomputable def mapSh3_4 (c3 c4 w4 : Nat) : S4 → S4 | [] => [] | p :: ps => sh3T c3 (mapSh2_3 c4 w4 p) :: mapSh3_4 c3 c4 w4 ps
+/-- Translate coordinate 4 in a coefficient list with 5 nested dimensions. -/
 noncomputable def mapSh4_5 (c2 c3 c4 w4 : Nat) : S5 → S5 | [] => [] | p :: ps => sh4T c2 (mapSh3_4 c3 c4 w4 p) :: mapSh4_5 c2 c3 c4 w4 ps
+/-- Translate coordinate 5 in a coefficient list with 6 nested dimensions. -/
 noncomputable def mapSh5_6 (c1 c2 c3 c4 w4 : Nat) : S6 → S6 | [] => [] | p :: ps => sh5T c1 (mapSh4_5 c2 c3 c4 w4 p) :: mapSh5_6 c1 c2 c3 c4 w4 ps
 
+/-- Translate the coefficient array using the pinned-coordinate path. -/
 noncomputable def shift5Only (c0 c1 c2 c3 c4 w4 : Nat) (ps : S6) : S6 :=
   sh6T c0 (mapSh5_6 c1 c2 c3 c4 w4 ps)
 
 /-! ### Tiny-`w5` 5D Head/Tail Split (collapses 7863 narrow-`y4` leaves 3× faster!) -/
 
+/-- Bound the remaining one-coordinate terms by magnitudes weighted with powers of the radius. -/
 noncomputable def sumTail1 (w5 : Nat) : S1 → Nat → Nat → Nat
   | [], _, acc => acc
   | v :: vs, curW, acc =>
@@ -458,10 +593,12 @@ noncomputable def sumTail1 (w5 : Nat) : S1 → Nat → Nat → Nat
       | [] => acc'
       | _ => sumTail1 w5 vs (mulCeil48 curW w5) acc'
 
+/-- Separate constant and positive-degree terms in 1 coordinates. -/
 noncomputable def splitHT1 (w5 : Nat) : S1 → Nat → S1 × Nat
   | [], _ => ([], 0)
   | b0 :: bs, xProd => ([b0], sumTail1 w5 bs (mulCeil48 xProd w5) 0)
 
+/-- Separate constant and positive-degree terms in 2 coordinates. -/
 noncomputable def splitHT2 (x4 w5 : Nat) : S2 → Nat → S2 × Nat
   | [], _ => ([], 0)
   | p :: ps, xProd =>
@@ -472,6 +609,7 @@ noncomputable def splitHT2 (x4 w5 : Nat) : S2 → Nat → S2 × Nat
           let (hs, e2) := splitHT2 x4 w5 ps (mulCeil48 xProd x4)
           (h :: hs, Nat.add e1 e2)
 
+/-- Separate constant and positive-degree terms in 3 coordinates. -/
 noncomputable def splitHT3 (x3 x4 w5 : Nat) : S3 → Nat → S3 × Nat
   | [], _ => ([], 0)
   | p :: ps, xProd =>
@@ -482,6 +620,7 @@ noncomputable def splitHT3 (x3 x4 w5 : Nat) : S3 → Nat → S3 × Nat
           let (hs, e2) := splitHT3 x3 x4 w5 ps (mulCeil48 xProd x3)
           (h :: hs, Nat.add e1 e2)
 
+/-- Separate constant and positive-degree terms in 4 coordinates. -/
 noncomputable def splitHT4 (x2 x3 x4 w5 : Nat) : S4 → Nat → S4 × Nat
   | [], _ => ([], 0)
   | p :: ps, xProd =>
@@ -492,6 +631,7 @@ noncomputable def splitHT4 (x2 x3 x4 w5 : Nat) : S4 → Nat → S4 × Nat
           let (hs, e2) := splitHT4 x2 x3 x4 w5 ps (mulCeil48 xProd x2)
           (h :: hs, Nat.add e1 e2)
 
+/-- Separate constant and positive-degree terms in 5 coordinates. -/
 noncomputable def splitHT5 (x1 x2 x3 x4 w5 : Nat) : S5 → Nat → S5 × Nat
   | [], _ => ([], 0)
   | p :: ps, xProd =>
@@ -502,6 +642,7 @@ noncomputable def splitHT5 (x1 x2 x3 x4 w5 : Nat) : S5 → Nat → S5 × Nat
           let (hs, e2) := splitHT5 x1 x2 x3 x4 w5 ps (mulCeil48 xProd x1)
           (h :: hs, Nat.add e1 e2)
 
+/-- Separate constant and positive-degree terms in 6 coordinates. -/
 noncomputable def splitHT6 (x0 x1 x2 x3 x4 w5 : Nat) : S6 → Nat → S6 × Nat
   | [], _ => ([], 0)
   | p :: ps, xProd =>
@@ -514,26 +655,40 @@ noncomputable def splitHT6 (x0 x1 x2 x3 x4 w5 : Nat) : S6 → Nat → S6 × Nat
 
 /-! ### Closed-Form Total-Degree Rounding Error Bound (100% structural `Nat.rec`, ≤ 2×10⁻⁴ at 2⁴⁸) -/
 
+/-- Bound the Taylor contribution of coefficients outside the retained degrees. -/
 def degErr1 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => 1 + X * degErr1 X d
+/-- Bound the Taylor contribution of coefficients outside the retained degrees. -/
 def degErr2 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => degErr1 X (d + 1) + X * degErr2 X d
+/-- Bound the Taylor contribution of coefficients outside the retained degrees. -/
 def degErr3 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => degErr2 X (d + 1) + X * degErr3 X d
+/-- Bound the Taylor contribution of coefficients outside the retained degrees. -/
 def degErr4 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => degErr3 X (d + 1) + X * degErr4 X d
+/-- Bound the Taylor contribution of coefficients outside the retained degrees. -/
 def degErr5 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => degErr4 X (d + 1) + X * degErr5 X d
+/-- Bound the Taylor contribution of coefficients outside the retained degrees. -/
 def degErr6 (X : Nat) : Nat → Nat | 0 => 1 | d + 1 => degErr5 X (d + 1) + X * degErr6 X d
 
+/-- Accumulate the errors introduced while translating the polynomial coefficients. -/
 def shErrAux (de : Nat → Nat) (X : Nat) : Nat → Nat
   | 0 => 0
   | d + 1 => X * shErrAux de X d + de d
 
+/-- Bound the change in weighted terms due to coefficient translation. -/
 def sumShiftSub (f : Nat → Nat) (X : Nat) : Nat → Nat
   | 0 => f 0
   | d + 1 => f (d + 1) + X * sumShiftSub f X d
 
+/-- Shift coefficients and accumulate the truncation error bound. -/
 def shiftAllErr1 (X d : Nat) : Nat := shErrAux (degErr1 X) X d
+/-- Shift coefficients and accumulate the truncation error bound. -/
 noncomputable def shiftAllErr2 (X d : Nat) : Nat := shErrAux (degErr2 X) X d + sumShiftSub (shiftAllErr1 X) X d
+/-- Shift coefficients and accumulate the truncation error bound. -/
 noncomputable def shiftAllErr3 (X d : Nat) : Nat := shErrAux (degErr3 X) X d + sumShiftSub (shiftAllErr2 X) X d
+/-- Shift coefficients and accumulate the truncation error bound. -/
 noncomputable def shiftAllErr4 (X d : Nat) : Nat := shErrAux (degErr4 X) X d + sumShiftSub (shiftAllErr3 X) X d
+/-- Shift coefficients and accumulate the truncation error bound. -/
 noncomputable def shiftAllErr5 (X d : Nat) : Nat := shErrAux (degErr5 X) X d + sumShiftSub (shiftAllErr4 X) X d
+/-- Shift coefficients and accumulate the truncation error bound. -/
 noncomputable def shiftAllErr6 (X d : Nat) : Nat := shErrAux (degErr6 X) X d + sumShiftSub (shiftAllErr5 X) X d
 
 /-- Total rounding error (in `2^-48` ULPs) of `mulLinS3` (deg ≤ 6) + 6D shift (deg ≤ `maxDeg`). -/
@@ -542,14 +697,17 @@ noncomputable def totalRoundErr (X maxDeg : Nat) : Nat :=
 
 /-! ## 4. On-the-Fly `w`-Scaled Order-0 & Gershgorin `QuadCert` Bounds on `S6` -/
 
+/-- Read the indexed coefficient, falling back to the supplied zero element. -/
 noncomputable def getSL {α} (z : α) : Nat → List α → α
   | _, [] => z
   | 0, x :: _ => x
   | n + 1, _ :: xs => getSL z n xs
 
+/-- Read an exact coefficient using its six exponent indices. -/
 noncomputable def getCoefS6 (p : S6) (i0 i1 i2 i3 i4 i5 : Nat) : SN :=
   getSL sn0 i5 (getSL [] i4 (getSL [] i3 (getSL [] i2 (getSL [] i1 (getSL [] i0 p)))))
 
+/-- Sum the coefficient contributions with weighted degree in 1 coordinates. -/
 noncomputable def sumW1 (minDeg w5 : Nat) : S1 → Nat → Bool → Bool → Nat → Nat → Nat
   | [], _, _, _, _, acc => acc
   | v :: vs, deg, ev, curEv, wp, acc =>
@@ -561,6 +719,7 @@ noncomputable def sumW1 (minDeg w5 : Nat) : S1 → Nat → Bool → Bool → Nat
       | [] => acc'
       | _ => sumW1 minDeg w5 vs (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w5) acc'
 
+/-- Sum the coefficient contributions with weighted degree in 2 coordinates. -/
 noncomputable def sumW2 (minDeg w4 w5 : Nat) : S2 → Nat → Bool → Bool → Nat → Nat → Nat
   | [], _, _, _, _, acc => acc
   | p :: ps, deg, ev, curEv, wp, acc =>
@@ -569,6 +728,7 @@ noncomputable def sumW2 (minDeg w4 w5 : Nat) : S2 → Nat → Bool → Bool → 
       | [] => acc'
       | _ => sumW2 minDeg w4 w5 ps (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w4) acc'
 
+/-- Sum the coefficient contributions with weighted degree in 3 coordinates. -/
 noncomputable def sumW3 (minDeg w3 w4 w5 : Nat) : S3 → Nat → Bool → Bool → Nat → Nat → Nat
   | [], _, _, _, _, acc => acc
   | p :: ps, deg, ev, curEv, wp, acc =>
@@ -577,6 +737,7 @@ noncomputable def sumW3 (minDeg w3 w4 w5 : Nat) : S3 → Nat → Bool → Bool �
       | [] => acc'
       | _ => sumW3 minDeg w3 w4 w5 ps (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w3) acc'
 
+/-- Sum the coefficient contributions with weighted degree in 4 coordinates. -/
 noncomputable def sumW4 (minDeg w2 w3 w4 w5 : Nat) : S4 → Nat → Bool → Bool → Nat → Nat → Nat
   | [], _, _, _, _, acc => acc
   | p :: ps, deg, ev, curEv, wp, acc =>
@@ -585,6 +746,7 @@ noncomputable def sumW4 (minDeg w2 w3 w4 w5 : Nat) : S4 → Nat → Bool → Boo
       | [] => acc'
       | _ => sumW4 minDeg w2 w3 w4 w5 ps (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w2) acc'
 
+/-- Sum the coefficient contributions with weighted degree in 5 coordinates. -/
 noncomputable def sumW5 (minDeg w1 w2 w3 w4 w5 : Nat) : S5 → Nat → Bool → Bool → Nat → Nat → Nat
   | [], _, _, _, _, acc => acc
   | p :: ps, deg, ev, curEv, wp, acc =>
@@ -593,6 +755,7 @@ noncomputable def sumW5 (minDeg w1 w2 w3 w4 w5 : Nat) : S5 → Nat → Bool → 
       | [] => acc'
       | _ => sumW5 minDeg w1 w2 w3 w4 w5 ps (Nat.add deg 1) ev (!curEv) (mulCeil48 wp w1) acc'
 
+/-- Sum the coefficient contributions with weighted degree in 6 coordinates. -/
 noncomputable def sumW6 (minDeg w0 w1 w2 w3 w4 w5 : Nat) : S6 → Nat → Bool → Bool → Nat → Nat → Nat
   | [], _, _, _, _, acc => acc
   | p :: ps, deg, ev, curEv, wp, acc =>
@@ -607,10 +770,12 @@ noncomputable def checkBound0S6 (epsErr : Nat) (w0 w1 w2 w3 w4 w5 : Nat) (p : S6
   | .pos a0 => Nat.blt (Nat.add (sumW6 1 w0 w1 w2 w3 w4 w5 p 0 true true pS48N 0) epsErr) a0
   | .neg _ => false
 
+/-- Read the weighted contribution of the indexed polynomial coefficient. -/
 noncomputable def getW6 (w0 w1 w2 w3 w4 w5 : Nat) (i : Fin 6) : Nat :=
   match i.val with
   | 0 => w0 | 1 => w1 | 2 => w2 | 3 => w3 | 4 => w4 | _ => w5
 
+/-- Read the linear coefficient of the specified coordinate. -/
 noncomputable def getGS6 (p : S6) (i : Fin 6) : SN :=
   match i.val with
   | 0 => getCoefS6 p 1 0 0 0 0 0
@@ -620,6 +785,7 @@ noncomputable def getGS6 (p : S6) (i : Fin 6) : SN :=
   | 4 => getCoefS6 p 0 0 0 0 1 0
   | _ => getCoefS6 p 0 0 0 0 0 1
 
+/-- Read the quadratic coefficient of the square of the specified coordinate. -/
 noncomputable def getQDiagS6 (p : S6) (i : Fin 6) : SN :=
   match i.val with
   | 0 => getCoefS6 p 2 0 0 0 0 0
@@ -629,10 +795,12 @@ noncomputable def getQDiagS6 (p : S6) (i : Fin 6) : SN :=
   | 4 => getCoefS6 p 0 0 0 0 2 0
   | _ => getCoefS6 p 0 0 0 0 0 2
 
+/-- Read the quadratic coefficient of the product of two specified coordinates. -/
 noncomputable def getHOffS6 (p : S6) (i j : Fin 6) : SN :=
   let e (k : Nat) : Nat := (if i.val == k then 1 else 0) + (if j.val == k then 1 else 0)
   getCoefS6 p (e 0) (e 1) (e 2) (e 3) (e 4) (e 5)
 
+/-- Bound the loss from the linear and quadratic terms involving the chosen coordinate. -/
 noncomputable def quadCostCoordS6 (w0 w1 w2 w3 w4 w5 : Nat) (p : S6) (i : Fin 6) : Int :=
   let wi := getW6 w0 w1 w2 w3 w4 w5 i
   let gi : Int := (mulCeil48 (snAbs (getGS6 p i)) wi : Int)
@@ -745,6 +913,7 @@ noncomputable def coarseAbsC123 (x1 x2 x3 x4 x5 x6 : IQ) : Int × Int × Int :=
   let C3 := iqAdd (iqMul K3 Dpx) (iqMul (iqMulInt 2 x4D) a3)
   (iqAbs C1, iqAbs C2, iqAbs C3)
 where
+  /-- Form the discriminant term used in the coarse absolute coefficient bounds. -/
   addD (x1 x2 x3 a1 a2 a3 x23 a1s : IQ) : IQ :=
     iqAdd (iqSub (iqSub (iqSub (iqMulInt 4 (iqMul x1 x23)) (iqMul x1 a1s))
                         (iqMul x2 (iqMul a2 a2)))
@@ -813,6 +982,7 @@ noncomputable def checkUy2Core (add1 add2 add3 cLin s0 : QR) (useQuad : Bool)
 
 /-! ### Kernel Twin for `checkUy2Core` (`List.rec` + `Bool.casesOn` + `SN.casesOn` + `Nat.shiftRight`) -/
 
+/-- Add signed fixed-point coefficients. -/
 @[inline] noncomputable def snAddK (x y : SN) : SN :=
   SN.casesOn x
     (fun a => SN.casesOn y (fun b => .pos (Nat.add a b))
@@ -821,11 +991,13 @@ noncomputable def checkUy2Core (add1 add2 add3 cLin s0 : QR) (useQuad : Bool)
       (fun b => Bool.casesOn (Nat.ble a b) (.neg (Nat.sub a b)) (.pos (Nat.sub b a)))
       (fun b => .neg (Nat.add a b)))
 
+/-- Multiply a signed coefficient by the supplied scaled nonnegative factor. -/
 @[inline] noncomputable def snMulCK (c : Nat) (s : SN) : SN :=
   SN.casesOn s
     (fun m => .pos (Nat.shiftRight (Nat.mul m c) 48))
     (fun m => .neg (Nat.shiftRight (Nat.mul m c) 48))
 
+/-- Multiply a signed fixed-point coefficient by an exact integer. -/
 @[inline] noncomputable def snMulIntK (k : Int) (s : SN) : SN :=
   Int.casesOn k
     (fun m => Nat.casesOn m (.pos 0) (fun m' =>
@@ -833,143 +1005,216 @@ noncomputable def checkUy2Core (add1 add2 add3 cLin s0 : QR) (useQuad : Bool)
     (fun m =>
       SN.casesOn s (fun n => .neg (Nat.mul (Nat.succ m) n)) (fun n => .pos (Nat.mul (Nat.succ m) n)))
 
+/-- Read the magnitude of the signed fixed-point coefficient. -/
 @[inline] noncomputable def snAbsK (s : SN) : Nat :=
   SN.casesOn s (fun n => n) (fun n => n)
 
+/-- Product with rounding up at the 48-bit fixed-point scale. -/
 @[inline] noncomputable def mulCeil48K (a b : Nat) : Nat :=
   Nat.shiftRight (Nat.add pS48M1 (Nat.mul a b)) 48
 
+/-- Product with rounding down at the 48-bit fixed-point scale. -/
 @[inline] noncomputable def mulFl48K (a b : Nat) : Nat :=
   Nat.shiftRight (Nat.mul a b) 48
 
+/-- Encode the coordinate bound at the 48-bit fixed-point scale. -/
 @[inline] noncomputable def xBound48K (c w : Nat) : Nat :=
   Nat.shiftRight (Nat.add pS48M1 (Nat.add c w)) 48
 
+/-- Larger of the two natural numbers. -/
 @[inline] noncomputable def natMaxK (a b : Nat) : Nat :=
   Bool.casesOn (Nat.ble a b) a b
 
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS1K (xs ys : S1) : S1 :=
   List.rec (fun ys => ys) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => snAddK x y :: ih ys) ys) xs ys
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS2K (xs ys : S2) : S2 :=
   List.rec (fun ys => ys) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addS1K x y :: ih ys) ys) xs ys
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS3K (xs ys : S3) : S3 :=
   List.rec (fun ys => ys) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addS2K x y :: ih ys) ys) xs ys
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS4K (xs ys : S4) : S4 :=
   List.rec (fun ys => ys) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addS3K x y :: ih ys) ys) xs ys
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS5K (xs ys : S5) : S5 :=
   List.rec (fun ys => ys) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addS4K x y :: ih ys) ys) xs ys
+/-- Add the scaled polynomial coefficients in order. -/
 noncomputable def addS6K (xs ys : S6) : S6 :=
   List.rec (fun ys => ys) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addS5K x y :: ih ys) ys) xs ys
 
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS1K (s : SN) : ZP1 → S1 := List.rec [] (fun k _ ih => snMulIntK k s :: ih)
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS2K (s : SN) : ZP2 → S2 := List.rec [] (fun p _ ih => scZS1K s p :: ih)
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS3K (s : SN) : ZP3 → S3 := List.rec [] (fun p _ ih => scZS2K s p :: ih)
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS4K (s : SN) : ZP4 → S4 := List.rec [] (fun p _ ih => scZS3K s p :: ih)
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS5K (s : SN) : ZP5 → S5 := List.rec [] (fun p _ ih => scZS4K s p :: ih)
+/-- Scale the exact integer coefficients into the signed fixed-point representation. -/
 noncomputable def scZS6K (s : SN) : ZP6 → S6 := List.rec [] (fun p _ ih => scZS5K s p :: ih)
 
+/-- Add two coefficient tensors after shifting the second along the first inner index. -/
 noncomputable def addSh1K (xs ys : S6) : S6 :=
   List.rec (List.rec [] (fun p5 _ ih => ([] :: p5) :: ih))
     (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addS5K x ([] :: y) :: ih ys) ys) xs ys
+/-- Add two inner coefficient lists with the second shifted to the next power. -/
 noncomputable def addSh2AuxK (xs ys : S5) : S5 :=
   List.rec (List.rec [] (fun p4 _ ih => ([] :: p4) :: ih))
     (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addS4K x ([] :: y) :: ih ys) ys) xs ys
+/-- Add the second coefficient tensor after shifting along the next inner index. -/
 noncomputable def addSh2K (xs ys : S6) : S6 :=
   List.rec (List.rec [] (fun p5 _ ih => (List.rec [] (fun p4 _ ih4 => ([] :: p4) :: ih4) p5) :: ih))
     (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addSh2AuxK x y :: ih ys) ys) xs ys
 
+/-- Multiply the integer polynomial by an affine factor in coordinate 0. -/
 @[inline] noncomputable def mulLinZS0K (a b : SN) (p : ZP6) : S6 := addS6K (scZS6K a p) ([] :: scZS6K b p)
+/-- Multiply the integer polynomial by an affine factor in coordinate 1. -/
 @[inline] noncomputable def mulLinZS1K (a b : SN) (p : ZP6) : S6 := addSh1K (scZS6K a p) (scZS6K b p)
+/-- Multiply the integer polynomial by an affine factor in coordinate 2. -/
 @[inline] noncomputable def mulLinZS2K (a b : SN) (p : ZP6) : S6 := addSh2K (scZS6K a p) (scZS6K b p)
 
+/-- Multiply each fixed-point coefficient by a nonnegative scaled factor. -/
 noncomputable def mapSc1K (c : Nat) : S1 → S1 := List.rec [] (fun y _ ih => snMulCK c y :: ih)
+/-- Multiply each fixed-point coefficient by a nonnegative scaled factor. -/
 noncomputable def mapSc2K (c : Nat) : S2 → S2 := List.rec [] (fun y _ ih => mapSc1K c y :: ih)
+/-- Multiply each fixed-point coefficient by a nonnegative scaled factor. -/
 noncomputable def mapSc3K (c : Nat) : S3 → S3 := List.rec [] (fun y _ ih => mapSc2K c y :: ih)
+/-- Multiply each fixed-point coefficient by a nonnegative scaled factor. -/
 noncomputable def mapSc4K (c : Nat) : S4 → S4 := List.rec [] (fun y _ ih => mapSc3K c y :: ih)
+/-- Multiply each fixed-point coefficient by a nonnegative scaled factor. -/
 noncomputable def mapSc5K (c : Nat) : S5 → S5 := List.rec [] (fun y _ ih => mapSc4K c y :: ih)
 
+/-- Add the first polynomial to a scaled copy of the second. -/
 noncomputable def addSc1K (c : Nat) (xs ys : S1) : S1 :=
   List.rec (mapSc1K c) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => snAddK x (snMulCK c y) :: ih ys) ys) xs ys
+/-- Add the first polynomial to a scaled copy of the second. -/
 noncomputable def addSc2K (c : Nat) (xs ys : S2) : S2 :=
   List.rec (mapSc2K c) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addSc1K c x y :: ih ys) ys) xs ys
+/-- Add the first polynomial to a scaled copy of the second. -/
 noncomputable def addSc3K (c : Nat) (xs ys : S3) : S3 :=
   List.rec (mapSc3K c) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addSc2K c x y :: ih ys) ys) xs ys
+/-- Add the first polynomial to a scaled copy of the second. -/
 noncomputable def addSc4K (c : Nat) (xs ys : S4) : S4 :=
   List.rec (mapSc4K c) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addSc3K c x y :: ih ys) ys) xs ys
+/-- Add the first polynomial to a scaled copy of the second. -/
 noncomputable def addSc5K (c : Nat) (xs ys : S5) : S5 :=
   List.rec (mapSc5K c) (fun x xs ih ys => List.rec (x :: xs) (fun y ys _ => addSc4K c x y :: ih ys) ys) xs ys
 
+/-- Process one coefficient slice of the fused affine multiplication. -/
 noncomputable def mulLinS3StepK (a b : Nat) (prev : S2) (xs : S3) : S3 :=
   List.rec (fun p => [mapSc2K b p]) (fun r _ ih p => addSc2K b (mapSc2K a r) p :: ih r) xs prev
+/-- Multiply the inner coefficient slices by the affine factor. -/
 noncomputable def mulLinS3AuxK (a b : Nat) (xs : S3) : S3 :=
   List.casesOn xs [] (fun r rs => mapSc2K a r :: mulLinS3StepK a b r rs)
+/-- Lift the affine polynomial multiplication through four levels of coefficient nesting. -/
 noncomputable def mulLinS3_4K (a b : Nat) : S4 → S4 := List.rec [] (fun p _ ih => mulLinS3AuxK a b p :: ih)
+/-- Lift the affine polynomial multiplication through five levels of coefficient nesting. -/
 noncomputable def mulLinS3_5K (a b : Nat) : S5 → S5 := List.rec [] (fun p _ ih => mulLinS3_4K a b p :: ih)
+/-- Multiply by the scaled affine factor in the third edge-coordinate direction. -/
 noncomputable def mulLinS3K (a b : Nat) : S6 → S6 := List.rec [] (fun p _ ih => mulLinS3_5K a b p :: ih)
 
+/-- Evaluate the polynomial along coordinate 1. -/
 noncomputable def eval1TK (c : Nat) : S1 → SN :=
   List.rec sn0 (fun a qs ih => List.casesOn qs a (fun _ _ => snAddK a (snMulCK c ih)))
+/-- Evaluate the polynomial along coordinate 2. -/
 noncomputable def eval2TK (c : Nat) : S2 → S1 :=
   List.rec [] (fun a qs ih => List.casesOn qs a (fun _ _ => addSc1K c a ih))
 
+/-- Translate polynomial coefficients along coordinate 1. -/
 noncomputable def sh1StepK (c : Nat) (prev : SN) (xs : S1) : S1 :=
   List.rec (fun p => [p]) (fun r _ ih p => snAddK p (snMulCK c r) :: ih r) xs prev
+/-- Translate polynomial coefficients along coordinate 1. -/
 noncomputable def sh1TK (c : Nat) : S1 → S1 :=
   List.rec [] (fun a qs ih => List.casesOn qs [a] (fun _ _ => sh1StepK c a ih))
 
+/-- Translate polynomial coefficients along coordinate 2. -/
 noncomputable def sh2StepK (c : Nat) (prev : S1) (xs : S2) : S2 :=
   List.rec (fun p => [p]) (fun r _ ih p => addSc1K c p r :: ih r) xs prev
+/-- Translate polynomial coefficients along coordinate 2. -/
 noncomputable def sh2TK (c : Nat) : S2 → S2 :=
   List.rec [] (fun a qs ih => List.casesOn qs [a] (fun _ _ => sh2StepK c a ih))
 
+/-- Translate polynomial coefficients along coordinate 3. -/
 noncomputable def sh3StepK (c : Nat) (prev : S2) (xs : S3) : S3 :=
   List.rec (fun p => [p]) (fun r _ ih p => addSc2K c p r :: ih r) xs prev
+/-- Translate polynomial coefficients along coordinate 3. -/
 noncomputable def sh3TK (c : Nat) : S3 → S3 :=
   List.rec [] (fun a qs ih => List.casesOn qs [a] (fun _ _ => sh3StepK c a ih))
 
+/-- Translate polynomial coefficients along coordinate 4. -/
 noncomputable def sh4StepK (c : Nat) (prev : S3) (xs : S4) : S4 :=
   List.rec (fun p => [p]) (fun r _ ih p => addSc3K c p r :: ih r) xs prev
+/-- Translate polynomial coefficients along coordinate 4. -/
 noncomputable def sh4TK (c : Nat) : S4 → S4 :=
   List.rec [] (fun a qs ih => List.casesOn qs [a] (fun _ _ => sh4StepK c a ih))
 
+/-- Translate polynomial coefficients along coordinate 5. -/
 noncomputable def sh5StepK (c : Nat) (prev : S4) (xs : S5) : S5 :=
   List.rec (fun p => [p]) (fun r _ ih p => addSc4K c p r :: ih r) xs prev
+/-- Translate polynomial coefficients along coordinate 5. -/
 noncomputable def sh5TK (c : Nat) : S5 → S5 :=
   List.rec [] (fun a qs ih => List.casesOn qs [a] (fun _ _ => sh5StepK c a ih))
 
+/-- Translate polynomial coefficients along coordinate 6. -/
 noncomputable def sh6StepK (c : Nat) (prev : S5) (xs : S6) : S6 :=
   List.rec (fun p => [p]) (fun r _ ih p => addSc5K c p r :: ih r) xs prev
+/-- Translate polynomial coefficients along coordinate 6. -/
 noncomputable def sh6TK (c : Nat) : S6 → S6 :=
   List.rec [] (fun a qs ih => List.casesOn qs [a] (fun _ _ => sh6StepK c a ih))
 
+/-- Evaluate coordinate 1 within the coefficient nesting of a 2-variable polynomial. -/
 noncomputable def mapEval1_2K (c5 : Nat) : S2 → S2 := List.rec [] (fun p _ ih => List.casesOn p [] (fun _ _ => [eval1TK c5 p]) :: ih)
+/-- Evaluate coordinate 1 within the coefficient nesting of a 3-variable polynomial. -/
 noncomputable def mapEval1_3K (c5 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => mapEval1_2K c5 p :: ih)
+/-- Evaluate coordinate 1 within the coefficient nesting of a 4-variable polynomial. -/
 noncomputable def mapEval1_4K (c5 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => mapEval1_3K c5 p :: ih)
+/-- Evaluate coordinate 1 within the coefficient nesting of a 5-variable polynomial. -/
 noncomputable def mapEval1_5K (c5 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => mapEval1_4K c5 p :: ih)
+/-- Evaluate coordinate 1 within the coefficient nesting of a 6-variable polynomial. -/
 noncomputable def mapEval1_6K (c5 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => mapEval1_5K c5 p :: ih)
 
+/-- Shift coordinate 1 within the coefficient nesting of a 2-variable polynomial. -/
 noncomputable def mapSh1Only_2K (c5 : Nat) : S2 → S2 := List.rec [] (fun p _ ih => sh1TK c5 p :: ih)
+/-- Shift coordinate 1 within the coefficient nesting of a 3-variable polynomial. -/
 noncomputable def mapSh1Only_3K (c5 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => mapSh1Only_2K c5 p :: ih)
+/-- Shift coordinate 1 within the coefficient nesting of a 4-variable polynomial. -/
 noncomputable def mapSh1Only_4K (c5 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => mapSh1Only_3K c5 p :: ih)
+/-- Shift coordinate 1 within the coefficient nesting of a 5-variable polynomial. -/
 noncomputable def mapSh1Only_5K (c5 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => mapSh1Only_4K c5 p :: ih)
+/-- Shift coordinate 1 within the coefficient nesting of a 6-variable polynomial. -/
 noncomputable def mapSh1Only_6K (c5 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => mapSh1Only_5K c5 p :: ih)
 
+/-- Shift coordinate 1 within the coefficient nesting of a 6-variable polynomial. -/
 @[inline] noncomputable def mapSh1_6K (c5 w5 : Nat) (p : S6) : S6 :=
   Bool.casesOn (Nat.beq w5 0) (mapSh1Only_6K c5 p) (mapEval1_6K c5 p)
 
+/-- Evaluate coordinate 2 within the coefficient nesting of a 3-variable polynomial. -/
 noncomputable def mapEval2_3K (c4 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => List.casesOn p [] (fun _ _ => [eval2TK c4 p]) :: ih)
+/-- Evaluate coordinate 2 within the coefficient nesting of a 4-variable polynomial. -/
 noncomputable def mapEval2_4K (c3 c4 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => sh3TK c3 (mapEval2_3K c4 p) :: ih)
+/-- Evaluate coordinate 2 within the coefficient nesting of a 5-variable polynomial. -/
 noncomputable def mapEval2_5K (c2 c3 c4 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => sh4TK c2 (mapEval2_4K c3 c4 p) :: ih)
+/-- Evaluate coordinate 2 within the coefficient nesting of a 6-variable polynomial. -/
 noncomputable def mapEval2_6K (c1 c2 c3 c4 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => sh5TK c1 (mapEval2_5K c2 c3 c4 p) :: ih)
 
+/-- Shift coordinate 2 within the coefficient nesting of a 3-variable polynomial. -/
 noncomputable def mapSh2Only_3K (c4 : Nat) : S3 → S3 := List.rec [] (fun p _ ih => sh2TK c4 p :: ih)
+/-- Shift coordinate 2 within the coefficient nesting of a 4-variable polynomial. -/
 noncomputable def mapSh2Only_4K (c3 c4 : Nat) : S4 → S4 := List.rec [] (fun p _ ih => sh3TK c3 (mapSh2Only_3K c4 p) :: ih)
+/-- Shift coordinate 2 within the coefficient nesting of a 5-variable polynomial. -/
 noncomputable def mapSh2Only_5K (c2 c3 c4 : Nat) : S5 → S5 := List.rec [] (fun p _ ih => sh4TK c2 (mapSh2Only_4K c3 c4 p) :: ih)
+/-- Shift coordinate 2 within the coefficient nesting of a 6-variable polynomial. -/
 noncomputable def mapSh2Only_6K (c1 c2 c3 c4 : Nat) : S6 → S6 := List.rec [] (fun p _ ih => sh5TK c1 (mapSh2Only_5K c2 c3 c4 p) :: ih)
 
+/-- Translate the coefficient array using the pinned-coordinate path. -/
 @[inline] noncomputable def shift5OnlyK (c0 c1 c2 c3 c4 w4 : Nat) (ps : S6) : S6 :=
   sh6TK c0 (Bool.casesOn (Nat.beq w4 0) (mapSh2Only_6K c1 c2 c3 c4 ps) (mapEval2_6K c1 c2 c3 c4 ps))
 
+/-- Bound the remaining one-coordinate terms by magnitudes weighted with powers of the radius. -/
 noncomputable def sumTail1K (w5 : Nat) (xs : S1) (curW acc : Nat) : Nat :=
   List.rec (fun _ acc => acc)
     (fun v vs ih curW acc =>
@@ -977,9 +1222,11 @@ noncomputable def sumTail1K (w5 : Nat) (xs : S1) (curW acc : Nat) : Nat :=
       List.casesOn vs acc' (fun _ _ => ih (mulCeil48K curW w5) acc'))
     xs curW acc
 
+/-- Separate constant and positive-degree terms in 1 coordinates. -/
 noncomputable def splitHT1K (w5 : Nat) (xs : S1) (xProd : Nat) : S1 × Nat :=
   List.casesOn xs ([], 0) (fun b0 bs => ([b0], sumTail1K w5 bs (mulCeil48K xProd w5) 0))
 
+/-- Separate constant and positive-degree terms in 2 coordinates. -/
 noncomputable def splitHT2K (x4 w5 : Nat) (xs : S2) (xProd : Nat) : S2 × Nat :=
   List.rec (fun _ => ([], 0))
     (fun p ps ih xProd =>
@@ -990,6 +1237,7 @@ noncomputable def splitHT2K (x4 w5 : Nat) (xs : S2) (xProd : Nat) : S2 × Nat :=
           (he1.1 :: he2.1, Nat.add he1.2 he2.2)))
     xs xProd
 
+/-- Separate constant and positive-degree terms in 3 coordinates. -/
 noncomputable def splitHT3K (x3 x4 w5 : Nat) (xs : S3) (xProd : Nat) : S3 × Nat :=
   List.rec (fun _ => ([], 0))
     (fun p ps ih xProd =>
@@ -1000,6 +1248,7 @@ noncomputable def splitHT3K (x3 x4 w5 : Nat) (xs : S3) (xProd : Nat) : S3 × Nat
           (he1.1 :: he2.1, Nat.add he1.2 he2.2)))
     xs xProd
 
+/-- Separate constant and positive-degree terms in 4 coordinates. -/
 noncomputable def splitHT4K (x2 x3 x4 w5 : Nat) (xs : S4) (xProd : Nat) : S4 × Nat :=
   List.rec (fun _ => ([], 0))
     (fun p ps ih xProd =>
@@ -1010,6 +1259,7 @@ noncomputable def splitHT4K (x2 x3 x4 w5 : Nat) (xs : S4) (xProd : Nat) : S4 × 
           (he1.1 :: he2.1, Nat.add he1.2 he2.2)))
     xs xProd
 
+/-- Separate constant and positive-degree terms in 5 coordinates. -/
 noncomputable def splitHT5K (x1 x2 x3 x4 w5 : Nat) (xs : S5) (xProd : Nat) : S5 × Nat :=
   List.rec (fun _ => ([], 0))
     (fun p ps ih xProd =>
@@ -1020,6 +1270,7 @@ noncomputable def splitHT5K (x1 x2 x3 x4 w5 : Nat) (xs : S5) (xProd : Nat) : S5 
           (he1.1 :: he2.1, Nat.add he1.2 he2.2)))
     xs xProd
 
+/-- Separate constant and positive-degree terms in 6 coordinates. -/
 noncomputable def splitHT6K (x0 x1 x2 x3 x4 w5 : Nat) (xs : S6) (xProd : Nat) : S6 × Nat :=
   List.rec (fun _ => ([], 0))
     (fun p ps ih xProd =>
@@ -1030,6 +1281,7 @@ noncomputable def splitHT6K (x0 x1 x2 x3 x4 w5 : Nat) (xs : S6) (xProd : Nat) : 
           (he1.1 :: he2.1, Nat.add he1.2 he2.2)))
     xs xProd
 
+/-- Sum the coefficient contributions with weighted degree in 1 coordinates. -/
 noncomputable def sumW1K (minDeg w5 : Nat) (xs : S1) (deg : Nat) (ev curEv : Bool) (wp acc : Nat) : Nat :=
   List.rec (fun _ _ _ acc => acc)
     (fun v vs ih deg curEv wp acc =>
@@ -1042,6 +1294,7 @@ noncomputable def sumW1K (minDeg w5 : Nat) (xs : S1) (deg : Nat) (ev curEv : Boo
       List.casesOn vs acc' (fun _ _ => ih (Nat.add deg 1) (Bool.casesOn curEv true false) (mulCeil48K wp w5) acc'))
     xs deg curEv wp acc
 
+/-- Sum the coefficient contributions with weighted degree in 2 coordinates. -/
 noncomputable def sumW2K (minDeg w4 w5 : Nat) (xs : S2) (deg : Nat) (ev curEv : Bool) (wp acc : Nat) : Nat :=
   List.rec (fun _ _ _ acc => acc)
     (fun p ps ih deg curEv wp acc =>
@@ -1049,6 +1302,7 @@ noncomputable def sumW2K (minDeg w4 w5 : Nat) (xs : S2) (deg : Nat) (ev curEv : 
       List.casesOn ps acc' (fun _ _ => ih (Nat.add deg 1) (Bool.casesOn curEv true false) (mulCeil48K wp w4) acc'))
     xs deg curEv wp acc
 
+/-- Sum the coefficient contributions with weighted degree in 3 coordinates. -/
 noncomputable def sumW3K (minDeg w3 w4 w5 : Nat) (xs : S3) (deg : Nat) (ev curEv : Bool) (wp acc : Nat) : Nat :=
   List.rec (fun _ _ _ acc => acc)
     (fun p ps ih deg curEv wp acc =>
@@ -1056,6 +1310,7 @@ noncomputable def sumW3K (minDeg w3 w4 w5 : Nat) (xs : S3) (deg : Nat) (ev curEv
       List.casesOn ps acc' (fun _ _ => ih (Nat.add deg 1) (Bool.casesOn curEv true false) (mulCeil48K wp w3) acc'))
     xs deg curEv wp acc
 
+/-- Sum the coefficient contributions with weighted degree in 4 coordinates. -/
 noncomputable def sumW4K (minDeg w2 w3 w4 w5 : Nat) (xs : S4) (deg : Nat) (ev curEv : Bool) (wp acc : Nat) : Nat :=
   List.rec (fun _ _ _ acc => acc)
     (fun p ps ih deg curEv wp acc =>
@@ -1063,6 +1318,7 @@ noncomputable def sumW4K (minDeg w2 w3 w4 w5 : Nat) (xs : S4) (deg : Nat) (ev cu
       List.casesOn ps acc' (fun _ _ => ih (Nat.add deg 1) (Bool.casesOn curEv true false) (mulCeil48K wp w2) acc'))
     xs deg curEv wp acc
 
+/-- Sum the coefficient contributions with weighted degree in 5 coordinates. -/
 noncomputable def sumW5K (minDeg w1 w2 w3 w4 w5 : Nat) (xs : S5) (deg : Nat) (ev curEv : Bool) (wp acc : Nat) : Nat :=
   List.rec (fun _ _ _ acc => acc)
     (fun p ps ih deg curEv wp acc =>
@@ -1070,6 +1326,7 @@ noncomputable def sumW5K (minDeg w1 w2 w3 w4 w5 : Nat) (xs : S5) (deg : Nat) (ev
       List.casesOn ps acc' (fun _ _ => ih (Nat.add deg 1) (Bool.casesOn curEv true false) (mulCeil48K wp w1) acc'))
     xs deg curEv wp acc
 
+/-- Sum the coefficient contributions with weighted degree in 6 coordinates. -/
 noncomputable def sumW6K (minDeg w0 w1 w2 w3 w4 w5 : Nat) (xs : S6) (deg : Nat) (ev curEv : Bool) (wp acc : Nat) : Nat :=
   List.rec (fun _ _ _ acc => acc)
     (fun p ps ih deg curEv wp acc =>
@@ -1077,17 +1334,21 @@ noncomputable def sumW6K (minDeg w0 w1 w2 w3 w4 w5 : Nat) (xs : S6) (deg : Nat) 
       List.casesOn ps acc' (fun _ _ => ih (Nat.add deg 1) (Bool.casesOn curEv true false) (mulCeil48K wp w0) acc'))
     xs deg curEv wp acc
 
+/-- Read the indexed coefficient, falling back to the supplied zero element. -/
 noncomputable def getSLK {α} (z : α) (n : Nat) (xs : List α) : α :=
   Nat.rec (fun l => List.casesOn l z (fun x _ => x)) (fun _ ih l => List.casesOn l z (fun _ tl => ih tl)) n xs
 
+/-- Read an exact coefficient using its six exponent indices. -/
 @[inline] noncomputable def getCoefS6K (p : S6) (i0 i1 i2 i3 i4 i5 : Nat) : SN :=
   getSLK sn0 i5 (getSLK [] i4 (getSLK [] i3 (getSLK [] i2 (getSLK [] i1 (getSLK [] i0 p)))))
 
+/-- Check the constant term against the accumulated error and remaining monomials. -/
 noncomputable def checkBound0S6K (epsErr w0 w1 w2 w3 w4 w5 : Nat) (p : S6) : Bool :=
   SN.casesOn (getCoefS6K p 0 0 0 0 0 0)
     (fun a0 => Nat.blt (Nat.add (sumW6K 1 w0 w1 w2 w3 w4 w5 p 0 true true pS48N 0) epsErr) a0)
     (fun _ => false)
 
+/-- Bound the loss from the linear and quadratic terms involving the chosen coordinate. -/
 noncomputable def quadCostCoordS6K (w0 w1 w2 w3 w4 w5 : Nat) (p : S6) (i : Fin 6) : Int :=
   let wi := getW6 w0 w1 w2 w3 w4 w5 i
   let gi : Int := (mulCeil48K (snAbsK (getGS6 p i)) wi : Int)
@@ -1103,6 +1364,7 @@ noncomputable def quadCostCoordS6K (w0 w1 w2 w3 w4 w5 : Nat) (p : S6) (i : Fin 6
   let di : Int := 2 * qlo - (off : Int)
   Bool.casesOn (decide (0 < di && gi ≤ di)) (gi - iFlDiv di 2) (iClDiv (gi * gi) (2 * di))
 
+/-- Check the polynomial bound using its quadratic and higher-degree terms. -/
 noncomputable def checkQuadS6K (epsErr w0 w1 w2 w3 w4 w5 : Nat) (p : S6) : Bool :=
   SN.casesOn (getCoefS6K p 0 0 0 0 0 0)
     (fun a0 =>
@@ -1198,6 +1460,7 @@ inductive FermatTree where
   | symPrune (a b : Fin 6) : FermatTree
   deriving Repr
 
+/-- Check membership of the ordered pair in the certificate symmetry constraints. -/
 noncomputable def memSymPair (pairs : List (Fin 6 × Fin 6)) (a b : Fin 6) : Bool :=
   pairs.any (fun p => p.1 == a && p.2 == b)
 

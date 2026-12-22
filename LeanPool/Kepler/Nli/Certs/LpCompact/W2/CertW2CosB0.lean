@@ -22,11 +22,20 @@ open Kepler.Nli.Engines.LpCompact
 
 /-! ### Consolidated member: `Cert_nliLp_1550635295_cos_elim` -/
 
+/-- Target expression for the linear-programming inequality checker for upstream entry
+`nliLp_1550635295_cos_elim_dag0`. -/
 noncomputable def nliLp_1550635295_cos_elim_dag0 : LpAnalyticSpec := LpAnalyticSpec.cosElim 0 true ⟨(371 : Int), 499⟩ (vec6 ⟨(261 : Int), 999⟩ ⟨(-203 : Int), 999⟩ ⟨(-203 : Int), 999⟩ ⟨(193 : Int), 249⟩ ⟨(-191 : Int), 999⟩ ⟨(-191 : Int), 999⟩) ⟨(1 : Int), 999999999999⟩
+/-- Ordered target expressions for the linear-programming inequality checker for upstream entry
+`nliLp_1550635295_cos_elim_dags`. -/
 noncomputable def nliLp_1550635295_cos_elim_dags : List LpAnalyticSpec := [nliLp_1550635295_cos_elim_dag0]
+/-- Optional domain guard for the interval proof for upstream entry
+`nliLp_1550635295_cos_elim_guard`. -/
 noncomputable def nliLp_1550635295_cos_elim_guard : Option LpGuard := none
 
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x0`. -/
 noncomputable def nliLp_1550635295_cos_elim_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(209 : Int), 99⟩ ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(33 : Int), 15⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t0`. -/
 noncomputable def nliLp_1550635295_cos_elim_t0 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(3642253792531 : Int), 499999999999⟩, ⟨(7284507585063 : Int), 999999999999⟩, ⟨(6888294116909 : Int), 999999999999⟩, ⟨(957531866903 : Int), 124999999999⟩, ⟨(1847507071403 : Int), 249999999999⟩, ⟨(7390028285613 : Int), 999999999999⟩, ⟨(6859540163259 : Int), 999999999999⟩, ⟨(246403316947 : Int), 31249999999⟩] (
    .bisect 2 ⟨(209 : Int), 99⟩ (
@@ -42,7 +51,10 @@ noncomputable def nliLp_1550635295_cos_elim_t0 : LpTreeL2Plus :=
      .dualChol 0 [⟨(3605414883923 : Int), 499999999999⟩, ⟨(7210829767847 : Int), 999999999999⟩, ⟨(1380652153683 : Int), 199999999999⟩, ⟨(3752902964539 : Int), 499999999999⟩, ⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩] (vec6Nat 112731 53961 67016 0 46607 131320)) (
      .dualChol 0 [⟨(7356279988683 : Int), 999999999999⟩, ⟨(1839069997171 : Int), 249999999999⟩, ⟨(880482338441 : Int), 124999999999⟩, ⟨(1531192542461 : Int), 199999999999⟩, ⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩] (vec6Nat 149262 100571 117471 0 45240 195118))))
 private theorem nliLp_1550635295_cos_elim_h0 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x0 nliLp_1550635295_cos_elim_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x1`. -/
 noncomputable def nliLp_1550635295_cos_elim_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(33 : Int), 15⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t1`. -/
 noncomputable def nliLp_1550635295_cos_elim_t1 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩, ⟨(1847507071403 : Int), 249999999999⟩, ⟨(7390028285613 : Int), 999999999999⟩, ⟨(6859540163259 : Int), 999999999999⟩, ⟨(246403316947 : Int), 31249999999⟩] (
    .bisect 2 ⟨(209 : Int), 99⟩ (
@@ -56,7 +68,10 @@ noncomputable def nliLp_1550635295_cos_elim_t1 : LpTreeL2Plus :=
        .quad 0 [⟨(7375936557373 : Int), 999999999999⟩, ⟨(3687968278687 : Int), 499999999999⟩, ⟨(7112993748599 : Int), 999999999999⟩, ⟨(953727884157 : Int), 124999999999⟩, ⟨(3725106864363 : Int), 499999999999⟩, ⟨(7450213728727 : Int), 999999999999⟩, ⟨(3635121476617 : Int), 499999999999⟩, ⟨(3812969204189 : Int), 499999999999⟩]))) (
      .dualChol 0 [⟨(3773972058223 : Int), 499999999999⟩, ⟨(7547944116447 : Int), 999999999999⟩, ⟨(11264890893 : Int), 1562499999⟩, ⟨(1967955720347 : Int), 249999999999⟩, ⟨(3773972058223 : Int), 499999999999⟩, ⟨(7547944116447 : Int), 999999999999⟩, ⟨(11264890893 : Int), 1562499999⟩, ⟨(1967955720347 : Int), 249999999999⟩] (vec6Nat 303799 77744 77744 0 74888 74888))))
 private theorem nliLp_1550635295_cos_elim_h1 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x1 nliLp_1550635295_cos_elim_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x2`. -/
 noncomputable def nliLp_1550635295_cos_elim_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(33 : Int), 15⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t2`. -/
 noncomputable def nliLp_1550635295_cos_elim_t2 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ nliLp_1550635295_cos_elim_t0 nliLp_1550635295_cos_elim_t1
 private theorem nliLp_1550635295_cos_elim_h2 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -64,7 +79,10 @@ private theorem nliLp_1550635295_cos_elim_h2 : checkLpTreeAnalytic nliLp_1550635
     nliLp_1550635295_cos_elim_t2 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x0 nliLp_1550635295_cos_elim_x1 (by decide +kernel) nliLp_1550635295_cos_elim_h0 nliLp_1550635295_cos_elim_h1
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x3`. -/
 noncomputable def nliLp_1550635295_cos_elim_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(33 : Int), 15⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t3`. -/
 noncomputable def nliLp_1550635295_cos_elim_t3 : LpTreeL2Plus :=
   .concaveSplit 3 0 [⟨(1847507071403 : Int), 249999999999⟩, ⟨(7390028285613 : Int), 999999999999⟩, ⟨(6859540163259 : Int), 999999999999⟩, ⟨(246403316947 : Int), 31249999999⟩, ⟨(1847507071403 : Int), 249999999999⟩, ⟨(7390028285613 : Int), 999999999999⟩, ⟨(6859540163259 : Int), 999999999999⟩, ⟨(246403316947 : Int), 31249999999⟩] (
    .bisect 1 ⟨(209 : Int), 99⟩ (
@@ -76,7 +94,10 @@ noncomputable def nliLp_1550635295_cos_elim_t3 : LpTreeL2Plus :=
     .dualChol 0 [⟨(3642253792531 : Int), 499999999999⟩, ⟨(7284507585063 : Int), 999999999999⟩, ⟨(6888294116909 : Int), 999999999999⟩, ⟨(957531866903 : Int), 124999999999⟩, ⟨(1847507071403 : Int), 249999999999⟩, ⟨(7390028285613 : Int), 999999999999⟩, ⟨(6859540163259 : Int), 999999999999⟩, ⟨(246403316947 : Int), 31249999999⟩] (vec6Nat 105064 105868 57958 0 86665 95036)) (
     .dualChol 0 [⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩, ⟨(1847507071403 : Int), 249999999999⟩, ⟨(7390028285613 : Int), 999999999999⟩, ⟨(6859540163259 : Int), 999999999999⟩, ⟨(246403316947 : Int), 31249999999⟩] (vec6Nat 187387 156771 48680 0 123001 107522)))
 private theorem nliLp_1550635295_cos_elim_h3 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x3 nliLp_1550635295_cos_elim_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x4`. -/
 noncomputable def nliLp_1550635295_cos_elim_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t4`. -/
 noncomputable def nliLp_1550635295_cos_elim_t4 : LpTreeL2Plus :=
   .bisect 3 ⟨(33 : Int), 15⟩ nliLp_1550635295_cos_elim_t2 nliLp_1550635295_cos_elim_t3
 private theorem nliLp_1550635295_cos_elim_h4 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -84,7 +105,10 @@ private theorem nliLp_1550635295_cos_elim_h4 : checkLpTreeAnalytic nliLp_1550635
     nliLp_1550635295_cos_elim_t4 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x2 nliLp_1550635295_cos_elim_x3 (by decide +kernel) nliLp_1550635295_cos_elim_h2 nliLp_1550635295_cos_elim_h3
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x5`. -/
 noncomputable def nliLp_1550635295_cos_elim_x5 : CBox6 := ⟨vec6 ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t5`. -/
 noncomputable def nliLp_1550635295_cos_elim_t5 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ (
    .bisect 2 ⟨(209 : Int), 99⟩ (
@@ -100,7 +124,10 @@ noncomputable def nliLp_1550635295_cos_elim_t5 : LpTreeL2Plus :=
     .dualChol 0 [⟨(963922073499 : Int), 124999999999⟩, ⟨(7711376587993 : Int), 999999999999⟩, ⟨(7301250596031 : Int), 999999999999⟩, ⟨(8100765241483 : Int), 999999999999⟩, ⟨(117551295079 : Int), 15624999999⟩, ⟨(7523282885057 : Int), 999999999999⟩, ⟨(1416442749727 : Int), 199999999999⟩, ⟨(7939887855369 : Int), 999999999999⟩] (vec6Nat 116699 83576 25717 0 165380 73509)) (
     .dualChol 0 [⟨(963922073499 : Int), 124999999999⟩, ⟨(7711376587993 : Int), 999999999999⟩, ⟨(7301250596031 : Int), 999999999999⟩, ⟨(8100765241483 : Int), 999999999999⟩, ⟨(1536339776827 : Int), 199999999999⟩, ⟨(960212360517 : Int), 124999999999⟩, ⟨(904004889621 : Int), 124999999999⟩, ⟨(8106454570507 : Int), 999999999999⟩] (vec6Nat 173567 144305 43059 0 235290 67904)))
 private theorem nliLp_1550635295_cos_elim_h5 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x5 nliLp_1550635295_cos_elim_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x6`. -/
 noncomputable def nliLp_1550635295_cos_elim_x6 : CBox6 := ⟨vec6 ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t6`. -/
 noncomputable def nliLp_1550635295_cos_elim_t6 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ (
    .bisect 2 ⟨(209 : Int), 99⟩ (
@@ -108,7 +135,10 @@ noncomputable def nliLp_1550635295_cos_elim_t6 : LpTreeL2Plus :=
     .k2t 0 [⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩, ⟨(963922073499 : Int), 124999999999⟩, ⟨(7711376587993 : Int), 999999999999⟩, ⟨(7301250596031 : Int), 999999999999⟩, ⟨(8100765241483 : Int), 999999999999⟩])) (
    .quad 0 [⟨(963922073499 : Int), 124999999999⟩, ⟨(7711376587993 : Int), 999999999999⟩, ⟨(7301250596031 : Int), 999999999999⟩, ⟨(8100765241483 : Int), 999999999999⟩, ⟨(7603396182933 : Int), 999999999999⟩, ⟨(3801698091467 : Int), 499999999999⟩, ⟨(7059797737461 : Int), 999999999999⟩, ⟨(811064257229 : Int), 99999999999⟩])
 private theorem nliLp_1550635295_cos_elim_h6 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x6 nliLp_1550635295_cos_elim_t6 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x7`. -/
 noncomputable def nliLp_1550635295_cos_elim_x7 : CBox6 := ⟨vec6 ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t7`. -/
 noncomputable def nliLp_1550635295_cos_elim_t7 : LpTreeL2Plus :=
   .concaveSplit 3 0 [⟨(7603396182933 : Int), 999999999999⟩, ⟨(3801698091467 : Int), 499999999999⟩,
     ⟨(7059797737461 : Int), 999999999999⟩, ⟨(811064257229 : Int), 99999999999⟩, ⟨(7603396182933 :
@@ -120,7 +150,10 @@ private theorem nliLp_1550635295_cos_elim_h7 : checkLpTreeAnalytic nliLp_1550635
     nliLp_1550635295_cos_elim_t7 = true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_1550635295_cos_elim_x5 nliLp_1550635295_cos_elim_x6 (by decide +kernel) nliLp_1550635295_cos_elim_h5 nliLp_1550635295_cos_elim_h6
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x8`. -/
 noncomputable def nliLp_1550635295_cos_elim_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t8`. -/
 noncomputable def nliLp_1550635295_cos_elim_t8 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ nliLp_1550635295_cos_elim_t4 nliLp_1550635295_cos_elim_t7
 private theorem nliLp_1550635295_cos_elim_h8 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -128,7 +161,10 @@ private theorem nliLp_1550635295_cos_elim_h8 : checkLpTreeAnalytic nliLp_1550635
     nliLp_1550635295_cos_elim_t8 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x4 nliLp_1550635295_cos_elim_x7 (by decide +kernel) nliLp_1550635295_cos_elim_h4 nliLp_1550635295_cos_elim_h7
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x9`. -/
 noncomputable def nliLp_1550635295_cos_elim_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩, vec6 ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t9`. -/
 noncomputable def nliLp_1550635295_cos_elim_t9 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(7674309344919 : Int), 999999999999⟩, ⟨(191857733623 : Int), 24999999999⟩, ⟨(3566380707103 : Int), 499999999999⟩, ⟨(8180083278981 : Int), 999999999999⟩, ⟨(1847507071403 : Int), 249999999999⟩, ⟨(7390028285613 : Int), 999999999999⟩, ⟨(6859540163259 : Int), 999999999999⟩, ⟨(246403316947 : Int), 31249999999⟩] (
    .bisect 2 ⟨(209 : Int), 99⟩ (
@@ -141,7 +177,10 @@ noncomputable def nliLp_1550635295_cos_elim_t9 : LpTreeL2Plus :=
      .dualChol 0 [⟨(3779842983799 : Int), 499999999999⟩, ⟨(7559685967599 : Int), 999999999999⟩, ⟨(3580641668897 : Int), 499999999999⟩, ⟨(7938118468079 : Int), 999999999999⟩, ⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩] (vec6Nat 153205 92679 104809 0 68918 78331)) (
      .dualChol 0 [⟨(486568328687 : Int), 62499999999⟩, ⟨(7785093258993 : Int), 999999999999⟩, ⟨(7379535333723 : Int), 999999999999⟩, ⟨(8170545413909 : Int), 999999999999⟩, ⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩] (vec6Nat 167220 83352 53754 0 57623 65338))))
 private theorem nliLp_1550635295_cos_elim_h9 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x9 nliLp_1550635295_cos_elim_t9 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x10`. -/
 noncomputable def nliLp_1550635295_cos_elim_x10 : CBox6 := ⟨vec6 ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t10`. -/
 noncomputable def nliLp_1550635295_cos_elim_t10 : LpTreeL2Plus :=
   .bisect 2 ⟨(209 : Int), 99⟩ (
    .concaveSplit 3 0 [⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩, ⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩] (
@@ -149,7 +188,10 @@ noncomputable def nliLp_1550635295_cos_elim_t10 : LpTreeL2Plus :=
     .k2t 0 [⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩, ⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩])) (
    .dualChol 0 [⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩, ⟨(963922073499 : Int), 124999999999⟩, ⟨(7711376587993 : Int), 999999999999⟩, ⟨(7301250596031 : Int), 999999999999⟩, ⟨(8100765241483 : Int), 999999999999⟩] (vec6Nat 190320 42653 136024 172765 63360 113002))
 private theorem nliLp_1550635295_cos_elim_h10 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x10 nliLp_1550635295_cos_elim_t10 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x11`. -/
 noncomputable def nliLp_1550635295_cos_elim_x11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t11`. -/
 noncomputable def nliLp_1550635295_cos_elim_t11 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ nliLp_1550635295_cos_elim_t9 nliLp_1550635295_cos_elim_t10
 private theorem nliLp_1550635295_cos_elim_h11 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -157,7 +199,10 @@ private theorem nliLp_1550635295_cos_elim_h11 : checkLpTreeAnalytic nliLp_155063
     nliLp_1550635295_cos_elim_t11 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x9 nliLp_1550635295_cos_elim_x10 (by decide +kernel) nliLp_1550635295_cos_elim_h9 nliLp_1550635295_cos_elim_h10
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x12`. -/
 noncomputable def nliLp_1550635295_cos_elim_x12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t12`. -/
 noncomputable def nliLp_1550635295_cos_elim_t12 : LpTreeL2Plus :=
   .bisect 5 ⟨(17 : Int), 7⟩ nliLp_1550635295_cos_elim_t8 nliLp_1550635295_cos_elim_t11
 private theorem nliLp_1550635295_cos_elim_h12 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -165,7 +210,10 @@ private theorem nliLp_1550635295_cos_elim_h12 : checkLpTreeAnalytic nliLp_155063
     nliLp_1550635295_cos_elim_t12 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x8 nliLp_1550635295_cos_elim_x11 (by decide +kernel) nliLp_1550635295_cos_elim_h8 nliLp_1550635295_cos_elim_h11
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x13`. -/
 noncomputable def nliLp_1550635295_cos_elim_x13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t13`. -/
 noncomputable def nliLp_1550635295_cos_elim_t13 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(1847507071403 : Int), 249999999999⟩, ⟨(7390028285613 : Int), 999999999999⟩, ⟨(6859540163259 : Int), 999999999999⟩, ⟨(246403316947 : Int), 31249999999⟩, ⟨(7674309344919 : Int), 999999999999⟩, ⟨(191857733623 : Int), 24999999999⟩, ⟨(3566380707103 : Int), 499999999999⟩, ⟨(8180083278981 : Int), 999999999999⟩] (
    .bisect 1 ⟨(209 : Int), 99⟩ (
@@ -176,7 +224,10 @@ noncomputable def nliLp_1550635295_cos_elim_t13 : LpTreeL2Plus :=
      .dualChol 0 [⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩, ⟨(3779842983799 : Int), 499999999999⟩, ⟨(7559685967599 : Int), 999999999999⟩, ⟨(3580641668897 : Int), 499999999999⟩, ⟨(7938118468079 : Int), 999999999999⟩] (vec6Nat 153205 104809 92679 0 78331 68918)) (
      .dualChol 0 [⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩, ⟨(486568328687 : Int), 62499999999⟩, ⟨(7785093258993 : Int), 999999999999⟩, ⟨(7379535333723 : Int), 999999999999⟩, ⟨(8170545413909 : Int), 999999999999⟩] (vec6Nat 167220 53754 83352 0 65338 57623))))
 private theorem nliLp_1550635295_cos_elim_h13 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x13 nliLp_1550635295_cos_elim_t13 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x14`. -/
 noncomputable def nliLp_1550635295_cos_elim_x14 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩, vec6 ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t14`. -/
 noncomputable def nliLp_1550635295_cos_elim_t14 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ (
    .bisect 2 ⟨(209 : Int), 99⟩ (
@@ -191,7 +242,10 @@ noncomputable def nliLp_1550635295_cos_elim_t14 : LpTreeL2Plus :=
      .dualChol 0 [⟨(1532260450547 : Int), 199999999999⟩, ⟨(119707847699 : Int), 15624999999⟩, ⟨(7404106281871 : Int), 999999999999⟩, ⟨(7910139985001 : Int), 999999999999⟩, ⟨(3720674760553 : Int), 499999999999⟩, ⟨(7441349521107 : Int), 999999999999⟩, ⟨(7186167370423 : Int), 999999999999⟩, ⟨(3844033165661 : Int), 499999999999⟩] (vec6Nat 0 65672 63117 0 31411 56523)) (
      .dualChol 0 [⟨(1532260450547 : Int), 199999999999⟩, ⟨(119707847699 : Int), 15624999999⟩, ⟨(7404106281871 : Int), 999999999999⟩, ⟨(7910139985001 : Int), 999999999999⟩, ⟨(1532260450547 : Int), 199999999999⟩, ⟨(119707847699 : Int), 15624999999⟩, ⟨(7404106281871 : Int), 999999999999⟩, ⟨(7910139985001 : Int), 999999999999⟩] (vec6Nat 0 53939 53939 0 44353 44353))))
 private theorem nliLp_1550635295_cos_elim_h14 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x14 nliLp_1550635295_cos_elim_t14 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x15`. -/
 noncomputable def nliLp_1550635295_cos_elim_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩, vec6 ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t15`. -/
 noncomputable def nliLp_1550635295_cos_elim_t15 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(7674309344919 : Int), 999999999999⟩, ⟨(191857733623 : Int), 24999999999⟩,
     ⟨(3566380707103 : Int), 499999999999⟩, ⟨(8180083278981 : Int), 999999999999⟩, ⟨(7674309344919 :
@@ -202,7 +256,10 @@ private theorem nliLp_1550635295_cos_elim_h15 : checkLpTreeAnalytic nliLp_155063
     nliLp_1550635295_cos_elim_t15 = true :=
 
   checkLpTreeAnalytic_monoPin_eq nliLp_1550635295_cos_elim_x14 (by decide +kernel) nliLp_1550635295_cos_elim_h14
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x16`. -/
 noncomputable def nliLp_1550635295_cos_elim_x16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t16`. -/
 noncomputable def nliLp_1550635295_cos_elim_t16 : LpTreeL2Plus :=
   .bisect 5 ⟨(17 : Int), 7⟩ nliLp_1550635295_cos_elim_t13 nliLp_1550635295_cos_elim_t15
 private theorem nliLp_1550635295_cos_elim_h16 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -210,7 +267,10 @@ private theorem nliLp_1550635295_cos_elim_h16 : checkLpTreeAnalytic nliLp_155063
     nliLp_1550635295_cos_elim_t16 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x13 nliLp_1550635295_cos_elim_x15 (by decide +kernel) nliLp_1550635295_cos_elim_h13 nliLp_1550635295_cos_elim_h15
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x17`. -/
 noncomputable def nliLp_1550635295_cos_elim_x17 : CBox6 := ⟨vec6 ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(33 : Int), 15⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t17`. -/
 noncomputable def nliLp_1550635295_cos_elim_t17 : LpTreeL2Plus :=
   .bisect 5 ⟨(17 : Int), 7⟩ (
    .monoPin 3 false 0 [⟨(7603396182933 : Int), 999999999999⟩, ⟨(3801698091467 : Int), 499999999999⟩, ⟨(7059797737461 : Int), 999999999999⟩, ⟨(811064257229 : Int), 99999999999⟩, ⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩] (
@@ -222,7 +282,10 @@ noncomputable def nliLp_1550635295_cos_elim_t17 : LpTreeL2Plus :=
      .dualChol 0 [⟨(486568328687 : Int), 62499999999⟩, ⟨(7785093258993 : Int), 999999999999⟩, ⟨(7379535333723 : Int), 999999999999⟩, ⟨(8170545413909 : Int), 999999999999⟩, ⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩] (vec6Nat 173237 86569 49773 0 47613 51310)) (
      .dualChol 0 [⟨(8021817440811 : Int), 999999999999⟩, ⟨(2005454360203 : Int), 249999999999⟩, ⟨(3804662837203 : Int), 499999999999⟩, ⟨(841411153291 : Int), 99999999999⟩, ⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩] (vec6Nat 222682 152158 50591 0 83558 83543))))
 private theorem nliLp_1550635295_cos_elim_h17 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x17 nliLp_1550635295_cos_elim_t17 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x18`. -/
 noncomputable def nliLp_1550635295_cos_elim_x18 : CBox6 := ⟨vec6 ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(33 : Int), 15⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t18`. -/
 noncomputable def nliLp_1550635295_cos_elim_t18 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ (
    .concaveSplit 3 0 [⟨(955273089487 : Int), 124999999999⟩, ⟨(7642184715897 : Int), 999999999999⟩, ⟨(1763330839267 : Int), 249999999999⟩, ⟨(8188809686663 : Int), 999999999999⟩, ⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩] (
@@ -231,7 +294,10 @@ noncomputable def nliLp_1550635295_cos_elim_t18 : LpTreeL2Plus :=
    .monoPin 3 false 0 [⟨(3935164225349 : Int), 499999999999⟩, ⟨(7870328450699 : Int), 999999999999⟩, ⟨(1453345518717 : Int), 199999999999⟩, ⟨(8430824984803 : Int), 999999999999⟩, ⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩] (
     .dualChol 0 [⟨(3935164225349 : Int), 499999999999⟩, ⟨(7870328450699 : Int), 999999999999⟩, ⟨(1453345518717 : Int), 199999999999⟩, ⟨(8430824984803 : Int), 999999999999⟩, ⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩] (vec6Nat 253198 214985 63416 0 158228 45330)))
 private theorem nliLp_1550635295_cos_elim_h18 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x18 nliLp_1550635295_cos_elim_t18 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x19`. -/
 noncomputable def nliLp_1550635295_cos_elim_x19 : CBox6 := ⟨vec6 ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t19`. -/
 noncomputable def nliLp_1550635295_cos_elim_t19 : LpTreeL2Plus :=
   .bisect 3 ⟨(33 : Int), 15⟩ nliLp_1550635295_cos_elim_t17 nliLp_1550635295_cos_elim_t18
 private theorem nliLp_1550635295_cos_elim_h19 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -239,7 +305,10 @@ private theorem nliLp_1550635295_cos_elim_h19 : checkLpTreeAnalytic nliLp_155063
     nliLp_1550635295_cos_elim_t19 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x17 nliLp_1550635295_cos_elim_x18 (by decide +kernel) nliLp_1550635295_cos_elim_h17 nliLp_1550635295_cos_elim_h18
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x20`. -/
 noncomputable def nliLp_1550635295_cos_elim_x20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t20`. -/
 noncomputable def nliLp_1550635295_cos_elim_t20 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ nliLp_1550635295_cos_elim_t16 nliLp_1550635295_cos_elim_t19
 private theorem nliLp_1550635295_cos_elim_h20 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -247,7 +316,10 @@ private theorem nliLp_1550635295_cos_elim_h20 : checkLpTreeAnalytic nliLp_155063
     nliLp_1550635295_cos_elim_t20 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x16 nliLp_1550635295_cos_elim_x19 (by decide +kernel) nliLp_1550635295_cos_elim_h16 nliLp_1550635295_cos_elim_h19
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x21`. -/
 noncomputable def nliLp_1550635295_cos_elim_x21 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t21`. -/
 noncomputable def nliLp_1550635295_cos_elim_t21 : LpTreeL2Plus :=
   .bisect 4 ⟨(17 : Int), 7⟩ nliLp_1550635295_cos_elim_t12 nliLp_1550635295_cos_elim_t20
 private theorem nliLp_1550635295_cos_elim_h21 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -255,7 +327,10 @@ private theorem nliLp_1550635295_cos_elim_h21 : checkLpTreeAnalytic nliLp_155063
     nliLp_1550635295_cos_elim_t21 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x12 nliLp_1550635295_cos_elim_x20 (by decide +kernel) nliLp_1550635295_cos_elim_h12 nliLp_1550635295_cos_elim_h20
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x22`. -/
 noncomputable def nliLp_1550635295_cos_elim_x22 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t22`. -/
 noncomputable def nliLp_1550635295_cos_elim_t22 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ (
    .bisect 1 ⟨(209 : Int), 99⟩ (
@@ -267,7 +342,10 @@ noncomputable def nliLp_1550635295_cos_elim_t22 : LpTreeL2Plus :=
      .k2t 0 [⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩, ⟨(963922073499 : Int), 124999999999⟩, ⟨(7711376587993 : Int), 999999999999⟩, ⟨(7301250596031 : Int), 999999999999⟩, ⟨(8100765241483 : Int), 999999999999⟩])) (
     .quad 0 [⟨(963922073499 : Int), 124999999999⟩, ⟨(7711376587993 : Int), 999999999999⟩, ⟨(7301250596031 : Int), 999999999999⟩, ⟨(8100765241483 : Int), 999999999999⟩, ⟨(7603396182933 : Int), 999999999999⟩, ⟨(3801698091467 : Int), 499999999999⟩, ⟨(7059797737461 : Int), 999999999999⟩, ⟨(811064257229 : Int), 99999999999⟩]))
 private theorem nliLp_1550635295_cos_elim_h22 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x22 nliLp_1550635295_cos_elim_t22 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x23`. -/
 noncomputable def nliLp_1550635295_cos_elim_x23 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t23`. -/
 noncomputable def nliLp_1550635295_cos_elim_t23 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ (
    .bisect 2 ⟨(209 : Int), 99⟩ (
@@ -282,7 +360,10 @@ noncomputable def nliLp_1550635295_cos_elim_t23 : LpTreeL2Plus :=
     .k2t 0 [⟨(468221215827 : Int), 62499999999⟩, ⟨(7491539453233 : Int), 999999999999⟩, ⟨(1417646805993 : Int), 199999999999⟩, ⟨(787421520503 : Int), 99999999999⟩, ⟨(1847507071403 : Int), 249999999999⟩, ⟨(7390028285613 : Int), 999999999999⟩, ⟨(6859540163259 : Int), 999999999999⟩, ⟨(246403316947 : Int), 31249999999⟩]) (
     .k2t 0 [⟨(963922073499 : Int), 124999999999⟩, ⟨(7711376587993 : Int), 999999999999⟩, ⟨(7301250596031 : Int), 999999999999⟩, ⟨(8100765241483 : Int), 999999999999⟩, ⟨(7603396182933 : Int), 999999999999⟩, ⟨(3801698091467 : Int), 499999999999⟩, ⟨(7059797737461 : Int), 999999999999⟩, ⟨(811064257229 : Int), 99999999999⟩]))
 private theorem nliLp_1550635295_cos_elim_h23 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x23 nliLp_1550635295_cos_elim_t23 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x24`. -/
 noncomputable def nliLp_1550635295_cos_elim_x24 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t24`. -/
 noncomputable def nliLp_1550635295_cos_elim_t24 : LpTreeL2Plus :=
   .concaveSplit 3 0 [⟨(3749341048061 : Int), 499999999999⟩, ⟨(7498682096123 : Int), 999999999999⟩,
     ⟨(3408523664577 : Int), 499999999999⟩, ⟨(4061660130707 : Int), 499999999999⟩, ⟨(3749341048061 :
@@ -294,7 +375,10 @@ private theorem nliLp_1550635295_cos_elim_h24 : checkLpTreeAnalytic nliLp_155063
     nliLp_1550635295_cos_elim_t24 = true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_1550635295_cos_elim_x22 nliLp_1550635295_cos_elim_x23 (by decide +kernel) nliLp_1550635295_cos_elim_h22 nliLp_1550635295_cos_elim_h23
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x25`. -/
 noncomputable def nliLp_1550635295_cos_elim_x25 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t25`. -/
 noncomputable def nliLp_1550635295_cos_elim_t25 : LpTreeL2Plus :=
   .bisect 2 ⟨(209 : Int), 99⟩ (
    .concaveSplit 3 0 [⟨(779169068467 : Int), 99999999999⟩, ⟨(7791690684671 : Int), 999999999999⟩, ⟨(1418206464039 : Int), 199999999999⟩, ⟨(4217171685061 : Int), 499999999999⟩, ⟨(1847507071403 : Int), 249999999999⟩, ⟨(7390028285613 : Int), 999999999999⟩, ⟨(6859540163259 : Int), 999999999999⟩, ⟨(246403316947 : Int), 31249999999⟩] (
@@ -304,7 +388,10 @@ noncomputable def nliLp_1550635295_cos_elim_t25 : LpTreeL2Plus :=
     .dualChol 0 [⟨(779169068467 : Int), 99999999999⟩, ⟨(7791690684671 : Int), 999999999999⟩, ⟨(1418206464039 : Int), 199999999999⟩, ⟨(4217171685061 : Int), 499999999999⟩, ⟨(7603396182933 : Int), 999999999999⟩, ⟨(3801698091467 : Int), 499999999999⟩, ⟨(7059797737461 : Int), 999999999999⟩, ⟨(811064257229 : Int), 99999999999⟩] (vec6Nat 129273 66746 229676 0 102157 169102)) (
     .k2t 0 [⟨(779169068467 : Int), 99999999999⟩, ⟨(7791690684671 : Int), 999999999999⟩, ⟨(1418206464039 : Int), 199999999999⟩, ⟨(4217171685061 : Int), 499999999999⟩, ⟨(7603396182933 : Int), 999999999999⟩, ⟨(3801698091467 : Int), 499999999999⟩, ⟨(7059797737461 : Int), 999999999999⟩, ⟨(811064257229 : Int), 99999999999⟩]))
 private theorem nliLp_1550635295_cos_elim_h25 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x25 nliLp_1550635295_cos_elim_t25 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x26`. -/
 noncomputable def nliLp_1550635295_cos_elim_x26 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(17 : Int), 7⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t26`. -/
 noncomputable def nliLp_1550635295_cos_elim_t26 : LpTreeL2Plus :=
   .bisect 5 ⟨(17 : Int), 7⟩ nliLp_1550635295_cos_elim_t24 nliLp_1550635295_cos_elim_t25
 private theorem nliLp_1550635295_cos_elim_h26 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -312,7 +399,10 @@ private theorem nliLp_1550635295_cos_elim_h26 : checkLpTreeAnalytic nliLp_155063
     nliLp_1550635295_cos_elim_t26 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x24 nliLp_1550635295_cos_elim_x25 (by decide +kernel) nliLp_1550635295_cos_elim_h24 nliLp_1550635295_cos_elim_h25
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x27`. -/
 noncomputable def nliLp_1550635295_cos_elim_x27 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t27`. -/
 noncomputable def nliLp_1550635295_cos_elim_t27 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ (
    .bisect 1 ⟨(209 : Int), 99⟩ (
@@ -324,7 +414,10 @@ noncomputable def nliLp_1550635295_cos_elim_t27 : LpTreeL2Plus :=
     .dualChol 0 [⟨(7758147717077 : Int), 999999999999⟩, ⟨(3879073858539 : Int), 499999999999⟩, ⟨(1752145836271 : Int), 249999999999⟩, ⟨(4220707034817 : Int), 499999999999⟩, ⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩] (vec6Nat 184171 89329 72341 0 127219 38049)) (
     .dualChol 0 [⟨(7758147717077 : Int), 999999999999⟩, ⟨(3879073858539 : Int), 499999999999⟩, ⟨(1752145836271 : Int), 249999999999⟩, ⟨(4220707034817 : Int), 499999999999⟩, ⟨(7905305299229 : Int), 999999999999⟩, ⟨(790530529923 : Int), 99999999999⟩, ⟨(7351383210627 : Int), 999999999999⟩, ⟨(1684575538687 : Int), 199999999999⟩] (vec6Nat 269051 132980 117882 0 197269 69332)))
 private theorem nliLp_1550635295_cos_elim_h27 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags (nliLp_1550635295_cos_elim_guard) [(1, 2)] nliLp_1550635295_cos_elim_x27 nliLp_1550635295_cos_elim_t27 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_1550635295_cos_elim_x28`. -/
 noncomputable def nliLp_1550635295_cos_elim_x28 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(17 : Int), 7⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_1550635295_cos_elim_t28`. -/
 noncomputable def nliLp_1550635295_cos_elim_t28 : LpTreeL2Plus :=
   .bisect 4 ⟨(17 : Int), 7⟩ nliLp_1550635295_cos_elim_t26 nliLp_1550635295_cos_elim_t27
 private theorem nliLp_1550635295_cos_elim_h28 : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -332,10 +425,13 @@ private theorem nliLp_1550635295_cos_elim_h28 : checkLpTreeAnalytic nliLp_155063
     nliLp_1550635295_cos_elim_t28 = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_1550635295_cos_elim_x26 nliLp_1550635295_cos_elim_x27 (by decide +kernel) nliLp_1550635295_cos_elim_h26 nliLp_1550635295_cos_elim_h27
+/-- Six-coordinate rational domain for upstream entry `box_nliLp_1550635295_cos_elim`. -/
 noncomputable def box_nliLp_1550635295_cos_elim : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(9 : Int), 3⟩ ⟨(9 :
     Int), 3⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_nliLp_1550635295_cos_elim`. -/
 noncomputable def tree_nliLp_1550635295_cos_elim : LpTreeL2Plus :=
   .bisect 3 ⟨(17 : Int), 7⟩ nliLp_1550635295_cos_elim_t21 nliLp_1550635295_cos_elim_t28
 theorem cert_nliLp_1550635295_cos_elim : checkLpTreeAnalytic nliLp_1550635295_cos_elim_dags
@@ -346,11 +442,20 @@ theorem cert_nliLp_1550635295_cos_elim : checkLpTreeAnalytic nliLp_1550635295_co
 
 /-! ### Consolidated member: `Cert_nliLp_4306175952_cos_elim` -/
 
+/-- Target expression for the linear-programming inequality checker for upstream entry
+`nliLp_4306175952_cos_elim_dag0`. -/
 noncomputable def nliLp_4306175952_cos_elim_dag0 : LpAnalyticSpec := LpAnalyticSpec.cosElim 1 false ⟨(1408719161 : Int), 1999999999⟩ (vec6 ⟨(-111089 : Int), 499999⟩ ⟨(33157 : Int), 249999⟩ ⟨(-54821 : Int), 249999⟩ ⟨(563427 : Int), 99999999⟩ ⟨(7387 : Int), 12499⟩ ⟨(-385787 : Int), 4999999⟩) ⟨(1 : Int), 999999999999⟩
+/-- Ordered target expressions for the linear-programming inequality checker for upstream entry
+`nliLp_4306175952_cos_elim_dags`. -/
 noncomputable def nliLp_4306175952_cos_elim_dags : List LpAnalyticSpec := [nliLp_4306175952_cos_elim_dag0]
+/-- Optional domain guard for the interval proof for upstream entry
+`nliLp_4306175952_cos_elim_guard`. -/
 noncomputable def nliLp_4306175952_cos_elim_guard : Option LpGuard := none
 
+/-- Six-coordinate rational domain for upstream entry `nliLp_4306175952_cos_elim_x0`. -/
 noncomputable def nliLp_4306175952_cos_elim_x0 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_4306175952_cos_elim_t0`. -/
 noncomputable def nliLp_4306175952_cos_elim_t0 : LpTreeL2Plus :=
   .concaveSplit 5 0 [⟨(2099931998899 : Int), 249999999999⟩, ⟨(8399727995597 : Int), 999999999999⟩, ⟨(1732633273373 : Int), 249999999999⟩, ⟨(9647723661051 : Int), 999999999999⟩, ⟨(3670476808263 : Int), 499999999999⟩, ⟨(7340953616527 : Int), 999999999999⟩, ⟨(3438223675097 : Int), 499999999999⟩, ⟨(7777767792883 : Int), 999999999999⟩] (
    .k2t 0 [⟨(241156249919 : Int), 31249999999⟩, ⟨(7716999997409 : Int), 999999999999⟩, ⟨(7258344736921 : Int), 999999999999⟩, ⟨(1629976804743 : Int), 199999999999⟩, ⟨(3670476808263 : Int), 499999999999⟩, ⟨(7340953616527 : Int), 999999999999⟩, ⟨(3438223675097 : Int), 499999999999⟩, ⟨(7777767792883 : Int), 999999999999⟩]) (
@@ -363,7 +468,10 @@ noncomputable def nliLp_4306175952_cos_elim_t0 : LpTreeL2Plus :=
      .dualChol 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩, ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(3670476808263 : Int), 499999999999⟩, ⟨(7340953616527 : Int), 999999999999⟩, ⟨(3438223675097 : Int), 499999999999⟩, ⟨(7777767792883 : Int), 999999999999⟩] (vec6Nat 110241 124372 112692 0 132864 0)) (
      .k2t 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩, ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(3670476808263 : Int), 499999999999⟩, ⟨(7340953616527 : Int), 999999999999⟩, ⟨(3438223675097 : Int), 499999999999⟩, ⟨(7777767792883 : Int), 999999999999⟩])))
 private theorem nliLp_4306175952_cos_elim_h0 : checkLpTreeAnalytic nliLp_4306175952_cos_elim_dags (nliLp_4306175952_cos_elim_guard) [] nliLp_4306175952_cos_elim_x0 nliLp_4306175952_cos_elim_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_4306175952_cos_elim_x1`. -/
 noncomputable def nliLp_4306175952_cos_elim_x1 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_4306175952_cos_elim_t1`. -/
 noncomputable def nliLp_4306175952_cos_elim_t1 : LpTreeL2Plus :=
   .concaveSplit 0 0 [⟨(241156249919 : Int), 31249999999⟩, ⟨(7716999997409 : Int), 999999999999⟩, ⟨(7258344736921 : Int), 999999999999⟩, ⟨(1629976804743 : Int), 199999999999⟩, ⟨(792622979417 : Int), 99999999999⟩, ⟨(7926229794171 : Int), 999999999999⟩, ⟨(92412646177 : Int), 12499999999⟩, ⟨(4212885459813 : Int), 499999999999⟩] (
    .dualChol 0 [⟨(188441492097 : Int), 24999999999⟩, ⟨(7537659683881 : Int), 999999999999⟩, ⟨(36547362569 : Int), 4999999999⟩, ⟨(3879569518323 : Int), 499999999999⟩, ⟨(792622979417 : Int), 99999999999⟩, ⟨(7926229794171 : Int), 999999999999⟩, ⟨(92412646177 : Int), 12499999999⟩, ⟨(4212885459813 : Int), 499999999999⟩] (vec6Nat 0 198659 118537 0 34612 0)) (
@@ -372,7 +480,10 @@ noncomputable def nliLp_4306175952_cos_elim_t1 : LpTreeL2Plus :=
      .dualChol 0 [⟨(7877689873941 : Int), 999999999999⟩, ⟨(3938844936971 : Int), 499999999999⟩, ⟨(3810132872683 : Int), 499999999999⟩, ⟨(406348204961 : Int), 49999999999⟩, ⟨(7678711391893 : Int), 999999999999⟩, ⟨(3839355695947 : Int), 499999999999⟩, ⟨(7439515302759 : Int), 999999999999⟩, ⟨(7910678184581 : Int), 999999999999⟩] (vec6Nat 0 77654 0 0 35250 0)) (
      .k2t 0 [⟨(7877689873941 : Int), 999999999999⟩, ⟨(3938844936971 : Int), 499999999999⟩, ⟨(3810132872683 : Int), 499999999999⟩, ⟨(406348204961 : Int), 49999999999⟩, ⟨(7678711391893 : Int), 999999999999⟩, ⟨(3839355695947 : Int), 499999999999⟩, ⟨(7439515302759 : Int), 999999999999⟩, ⟨(7910678184581 : Int), 999999999999⟩])))
 private theorem nliLp_4306175952_cos_elim_h1 : checkLpTreeAnalytic nliLp_4306175952_cos_elim_dags (nliLp_4306175952_cos_elim_guard) [] nliLp_4306175952_cos_elim_x1 nliLp_4306175952_cos_elim_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_4306175952_cos_elim_x2`. -/
 noncomputable def nliLp_4306175952_cos_elim_x2 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_4306175952_cos_elim_t2`. -/
 noncomputable def nliLp_4306175952_cos_elim_t2 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(8681150830967 : Int), 999999999999⟩, ⟨(1085143853871 : Int), 124999999999⟩, ⟨(8381174749997 : Int), 999999999999⟩, ⟨(2242775475137 : Int), 249999999999⟩, ⟨(792622979417 : Int), 99999999999⟩, ⟨(7926229794171 : Int), 999999999999⟩, ⟨(92412646177 : Int), 12499999999⟩, ⟨(4212885459813 : Int), 499999999999⟩] (
    .dualChol 0 [⟨(8681150830967 : Int), 999999999999⟩, ⟨(1085143853871 : Int), 124999999999⟩, ⟨(8381174749997 : Int), 999999999999⟩, ⟨(2242775475137 : Int), 249999999999⟩, ⟨(7678711391893 : Int), 999999999999⟩, ⟨(3839355695947 : Int), 499999999999⟩, ⟨(7439515302759 : Int), 999999999999⟩, ⟨(7910678184581 : Int), 999999999999⟩] (vec6Nat 0 34417 0 0 14389 0)) (
@@ -380,7 +491,10 @@ noncomputable def nliLp_4306175952_cos_elim_t2 : LpTreeL2Plus :=
     .quad 0 [⟨(8533547752217 : Int), 999999999999⟩, ⟨(4266773876109 : Int), 499999999999⟩, ⟨(8382469438469 : Int), 999999999999⟩, ⟨(2170499375027 : Int), 249999999999⟩, ⟨(501975858617 : Int), 62499999999⟩, ⟨(8031613737873 : Int), 999999999999⟩, ⟨(7900635156547 : Int), 999999999999⟩, ⟨(4080245170081 : Int), 499999999999⟩]) (
     .quad 0 [⟨(4412683478037 : Int), 499999999999⟩, ⟨(353014678243 : Int), 39999999999⟩, ⟨(4340485180739 : Int), 499999999999⟩, ⟨(4483719365713 : Int), 499999999999⟩, ⟨(4141360523559 : Int), 499999999999⟩, ⟨(8282721047119 : Int), 999999999999⟩, ⟨(815875826501 : Int), 99999999999⟩, ⟨(420242785369 : Int), 49999999999⟩]))
 private theorem nliLp_4306175952_cos_elim_h2 : checkLpTreeAnalytic nliLp_4306175952_cos_elim_dags (nliLp_4306175952_cos_elim_guard) [] nliLp_4306175952_cos_elim_x2 nliLp_4306175952_cos_elim_t2 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_4306175952_cos_elim_x3`. -/
 noncomputable def nliLp_4306175952_cos_elim_x3 : CBox6 := ⟨vec6 ⟨(59 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_4306175952_cos_elim_t3`. -/
 noncomputable def nliLp_4306175952_cos_elim_t3 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(4594713205141 : Int), 499999999999⟩, ⟨(9189426410283 : Int), 999999999999⟩, ⟨(554546709421 : Int), 62499999999⟩, ⟨(9495550007767 : Int), 999999999999⟩, ⟨(792622979417 : Int), 99999999999⟩, ⟨(7926229794171 : Int), 999999999999⟩, ⟨(92412646177 : Int), 12499999999⟩, ⟨(4212885459813 : Int), 499999999999⟩] (
    .bisect 1 ⟨(209 : Int), 99⟩ (
@@ -388,7 +502,10 @@ noncomputable def nliLp_4306175952_cos_elim_t3 : LpTreeL2Plus :=
     .quad 0 [⟨(9342431172311 : Int), 999999999999⟩, ⟨(1167803896539 : Int), 124999999999⟩, ⟨(9189255922917 : Int), 999999999999⟩, ⟨(1186641900503 : Int), 124999999999⟩, ⟨(7791758897987 : Int), 999999999999⟩, ⟨(1947939724497 : Int), 249999999999⟩, ⟨(7678507361907 : Int), 999999999999⟩, ⟨(1975846940901 : Int), 249999999999⟩])) (
    .k2t 0 [⟨(4594713205141 : Int), 499999999999⟩, ⟨(9189426410283 : Int), 999999999999⟩, ⟨(554546709421 : Int), 62499999999⟩, ⟨(9495550007767 : Int), 999999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩])
 private theorem nliLp_4306175952_cos_elim_h3 : checkLpTreeAnalytic nliLp_4306175952_cos_elim_dags (nliLp_4306175952_cos_elim_guard) [] nliLp_4306175952_cos_elim_x3 nliLp_4306175952_cos_elim_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_4306175952_cos_elim_x4`. -/
 noncomputable def nliLp_4306175952_cos_elim_x4 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_4306175952_cos_elim_t4`. -/
 noncomputable def nliLp_4306175952_cos_elim_t4 : LpTreeL2Plus :=
   .concaveSplit 0 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩,
     ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(792622979417 :
@@ -399,7 +516,10 @@ private theorem nliLp_4306175952_cos_elim_h4 : checkLpTreeAnalytic nliLp_4306175
     true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_4306175952_cos_elim_x2 nliLp_4306175952_cos_elim_x3 (by decide +kernel) nliLp_4306175952_cos_elim_h2 nliLp_4306175952_cos_elim_h3
+/-- Six-coordinate rational domain for upstream entry `nliLp_4306175952_cos_elim_x5`. -/
 noncomputable def nliLp_4306175952_cos_elim_x5 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_4306175952_cos_elim_t5`. -/
 noncomputable def nliLp_4306175952_cos_elim_t5 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(4395760372631 : Int), 499999999999⟩, ⟨(8791520745263 : Int), 999999999999⟩, ⟨(2090166334019 : Int), 249999999999⟩, ⟨(9202225229089 : Int), 999999999999⟩, ⟨(3902130362679 : Int), 499999999999⟩, ⟨(7804260725359 : Int), 999999999999⟩, ⟨(7418222480613 : Int), 999999999999⟩, ⟨(8172083343119 : Int), 999999999999⟩] (
    .concaveSplit 0 0 [⟨(4395760372631 : Int), 499999999999⟩, ⟨(8791520745263 : Int), 999999999999⟩, ⟨(2090166334019 : Int), 249999999999⟩, ⟨(9202225229089 : Int), 999999999999⟩, ⟨(756180955687 : Int), 99999999999⟩, ⟨(7561809556871 : Int), 999999999999⟩, ⟨(7440973836593 : Int), 999999999999⟩, ⟨(1920186122357 : Int), 249999999999⟩] (
@@ -409,7 +529,10 @@ noncomputable def nliLp_4306175952_cos_elim_t5 : LpTreeL2Plus :=
     .dualChol 0 [⟨(8533547752217 : Int), 999999999999⟩, ⟨(4266773876109 : Int), 499999999999⟩, ⟨(8382469438469 : Int), 999999999999⟩, ⟨(2170499375027 : Int), 249999999999⟩, ⟨(501975858617 : Int), 62499999999⟩, ⟨(8031613737873 : Int), 999999999999⟩, ⟨(7900635156547 : Int), 999999999999⟩, ⟨(4080245170081 : Int), 499999999999⟩] (vec6Nat 0 82225 0 0 9744 0)) (
     .k2t 0 [⟨(9033299190183 : Int), 999999999999⟩, ⟨(1129162398773 : Int), 124999999999⟩, ⟨(8873970320373 : Int), 999999999999⟩, ⟨(9189866118279 : Int), 999999999999⟩, ⟨(501975858617 : Int), 62499999999⟩, ⟨(8031613737873 : Int), 999999999999⟩, ⟨(7900635156547 : Int), 999999999999⟩, ⟨(4080245170081 : Int), 499999999999⟩]))
 private theorem nliLp_4306175952_cos_elim_h5 : checkLpTreeAnalytic nliLp_4306175952_cos_elim_dags (nliLp_4306175952_cos_elim_guard) [] nliLp_4306175952_cos_elim_x5 nliLp_4306175952_cos_elim_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_4306175952_cos_elim_x6`. -/
 noncomputable def nliLp_4306175952_cos_elim_x6 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_4306175952_cos_elim_t6`. -/
 noncomputable def nliLp_4306175952_cos_elim_t6 : LpTreeL2Plus :=
   .bisect 4 ⟨(239 : Int), 99⟩ (
    .concaveSplit 0 0 [⟨(1818327120013 : Int), 199999999999⟩, ⟨(4545817800033 : Int), 499999999999⟩, ⟨(8659092850401 : Int), 999999999999⟩, ⟨(9504514021079 : Int), 999999999999⟩, ⟨(20111251027 : Int), 2499999999⟩, ⟨(8044500410801 : Int), 999999999999⟩, ⟨(7655597285769 : Int), 999999999999⟩, ⟨(841545030981 : Int), 99999999999⟩] (
@@ -417,7 +540,10 @@ noncomputable def nliLp_4306175952_cos_elim_t6 : LpTreeL2Plus :=
     .k2t 0 [⟨(9342431172311 : Int), 999999999999⟩, ⟨(1167803896539 : Int), 124999999999⟩, ⟨(9189255922917 : Int), 999999999999⟩, ⟨(1186641900503 : Int), 124999999999⟩, ⟨(20111251027 : Int), 2499999999⟩, ⟨(8044500410801 : Int), 999999999999⟩, ⟨(7655597285769 : Int), 999999999999⟩, ⟨(841545030981 : Int), 99999999999⟩])) (
    .dualChol 0 [⟨(1818327120013 : Int), 199999999999⟩, ⟨(4545817800033 : Int), 499999999999⟩, ⟨(8659092850401 : Int), 999999999999⟩, ⟨(9504514021079 : Int), 999999999999⟩, ⟨(20111251027 : Int), 2499999999⟩, ⟨(8044500410801 : Int), 999999999999⟩, ⟨(7655597285769 : Int), 999999999999⟩, ⟨(841545030981 : Int), 99999999999⟩] (vec6Nat 52117 165786 67827 0 70657 0))
 private theorem nliLp_4306175952_cos_elim_h6 : checkLpTreeAnalytic nliLp_4306175952_cos_elim_dags (nliLp_4306175952_cos_elim_guard) [] nliLp_4306175952_cos_elim_x6 nliLp_4306175952_cos_elim_t6 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_4306175952_cos_elim_x7`. -/
 noncomputable def nliLp_4306175952_cos_elim_x7 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_4306175952_cos_elim_t7`. -/
 noncomputable def nliLp_4306175952_cos_elim_t7 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ nliLp_4306175952_cos_elim_t5 nliLp_4306175952_cos_elim_t6
 private theorem nliLp_4306175952_cos_elim_h7 : checkLpTreeAnalytic nliLp_4306175952_cos_elim_dags
@@ -425,7 +551,10 @@ private theorem nliLp_4306175952_cos_elim_h7 : checkLpTreeAnalytic nliLp_4306175
     true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_4306175952_cos_elim_x5 nliLp_4306175952_cos_elim_x6 (by decide +kernel) nliLp_4306175952_cos_elim_h5 nliLp_4306175952_cos_elim_h6
+/-- Six-coordinate rational domain for upstream entry `nliLp_4306175952_cos_elim_x8`. -/
 noncomputable def nliLp_4306175952_cos_elim_x8 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_4306175952_cos_elim_t8`. -/
 noncomputable def nliLp_4306175952_cos_elim_t8 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_4306175952_cos_elim_t4 nliLp_4306175952_cos_elim_t7
 private theorem nliLp_4306175952_cos_elim_h8 : checkLpTreeAnalytic nliLp_4306175952_cos_elim_dags
@@ -433,7 +562,10 @@ private theorem nliLp_4306175952_cos_elim_h8 : checkLpTreeAnalytic nliLp_4306175
     true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_4306175952_cos_elim_x4 nliLp_4306175952_cos_elim_x7 (by decide +kernel) nliLp_4306175952_cos_elim_h4 nliLp_4306175952_cos_elim_h7
+/-- Six-coordinate rational domain for upstream entry `nliLp_4306175952_cos_elim_x9`. -/
 noncomputable def nliLp_4306175952_cos_elim_x9 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_4306175952_cos_elim_t9`. -/
 noncomputable def nliLp_4306175952_cos_elim_t9 : LpTreeL2Plus :=
   .concaveSplit 5 0 [⟨(2099931998899 : Int), 249999999999⟩, ⟨(8399727995597 : Int), 999999999999⟩,
     ⟨(1732633273373 : Int), 249999999999⟩, ⟨(9647723661051 : Int), 999999999999⟩, ⟨(792622979417 :
@@ -444,10 +576,13 @@ private theorem nliLp_4306175952_cos_elim_h9 : checkLpTreeAnalytic nliLp_4306175
     true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_4306175952_cos_elim_x1 nliLp_4306175952_cos_elim_x8 (by decide +kernel) nliLp_4306175952_cos_elim_h1 nliLp_4306175952_cos_elim_h8
+/-- Six-coordinate rational domain for upstream entry `box_nliLp_4306175952_cos_elim`. -/
 noncomputable def box_nliLp_4306175952_cos_elim : CBox6 :=
   ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_nliLp_4306175952_cos_elim`. -/
 noncomputable def tree_nliLp_4306175952_cos_elim : LpTreeL2Plus :=
   .concaveSplit 3 0 [⟨(2099931998899 : Int), 249999999999⟩, ⟨(8399727995597 : Int), 999999999999⟩,
     ⟨(1732633273373 : Int), 249999999999⟩, ⟨(9647723661051 : Int), 999999999999⟩, ⟨(3824524058931 :
@@ -461,11 +596,20 @@ theorem cert_nliLp_4306175952_cos_elim : checkLpTreeAnalytic nliLp_4306175952_co
 
 /-! ### Consolidated member: `Cert_nliLp_6410081357_cos_elim` -/
 
+/-- Target expression for the linear-programming inequality checker for upstream entry
+`nliLp_6410081357_cos_elim_dag0`. -/
 noncomputable def nliLp_6410081357_cos_elim_dag0 : LpAnalyticSpec := LpAnalyticSpec.cosElim 2 true ⟨(105300697 : Int), 99999999⟩ (vec6 ⟨(-436647 : Int), 999999⟩ ⟨(-16129 : Int), 499999⟩ ⟨(289629 : Int), 999999⟩ ⟨(-397053 : Int), 999999⟩ ⟨(210289 : Int), 9999999⟩ ⟨(683341 : Int), 999999⟩) ⟨(1 : Int), 999999999999⟩
+/-- Ordered target expressions for the linear-programming inequality checker for upstream entry
+`nliLp_6410081357_cos_elim_dags`. -/
 noncomputable def nliLp_6410081357_cos_elim_dags : List LpAnalyticSpec := [nliLp_6410081357_cos_elim_dag0]
+/-- Optional domain guard for the interval proof for upstream entry
+`nliLp_6410081357_cos_elim_guard`. -/
 noncomputable def nliLp_6410081357_cos_elim_guard : Option LpGuard := none
 
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x0`. -/
 noncomputable def nliLp_6410081357_cos_elim_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t0`. -/
 noncomputable def nliLp_6410081357_cos_elim_t0 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ (
    .monoPin 1 false 0 [⟨(7396017495923 : Int), 999999999999⟩, ⟨(1849004373981 : Int), 249999999999⟩, ⟨(1714410109283 : Int), 249999999999⟩, ⟨(987222407463 : Int), 124999999999⟩, ⟨(1586971277571 : Int), 199999999999⟩, ⟨(495928524241 : Int), 62499999999⟩, ⟨(7368437075679 : Int), 999999999999⟩, ⟨(8463452419289 : Int), 999999999999⟩] (
@@ -476,7 +620,10 @@ noncomputable def nliLp_6410081357_cos_elim_t0 : LpTreeL2Plus :=
     .dualChol 0 [⟨(152194551913 : Int), 19999999999⟩, ⟨(7609727595651 : Int), 999999999999⟩, ⟨(3528963382673 : Int), 499999999999⟩, ⟨(4062067759621 : Int), 499999999999⟩, ⟨(1586971277571 : Int), 199999999999⟩, ⟨(495928524241 : Int), 62499999999⟩, ⟨(7368437075679 : Int), 999999999999⟩, ⟨(8463452419289 : Int), 999999999999⟩] (vec6Nat 186274 87942 109917 93540 56071 0)) (
     .dualChol 0 [⟨(152194551913 : Int), 19999999999⟩, ⟨(7609727595651 : Int), 999999999999⟩, ⟨(3528963382673 : Int), 499999999999⟩, ⟨(4062067759621 : Int), 499999999999⟩, ⟨(1586971277571 : Int), 199999999999⟩, ⟨(495928524241 : Int), 62499999999⟩, ⟨(7368437075679 : Int), 999999999999⟩, ⟨(8463452419289 : Int), 999999999999⟩] (vec6Nat 204914 261600 103092 114161 178980 0)))
 private theorem nliLp_6410081357_cos_elim_h0 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x0 nliLp_6410081357_cos_elim_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x1`. -/
 noncomputable def nliLp_6410081357_cos_elim_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t1`. -/
 noncomputable def nliLp_6410081357_cos_elim_t1 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ (
    .dualChol 0 [⟨(7396017495923 : Int), 999999999999⟩, ⟨(1849004373981 : Int), 249999999999⟩, ⟨(1714410109283 : Int), 249999999999⟩, ⟨(987222407463 : Int), 124999999999⟩, ⟨(818543932287 : Int), 99999999999⟩, ⟨(8185439322871 : Int), 999999999999⟩, ⟨(3803344764833 : Int), 499999999999⟩, ⟨(8725887245207 : Int), 999999999999⟩] (vec6Nat 351671 323889 169721 182276 203368 58749)) (
@@ -485,7 +632,10 @@ noncomputable def nliLp_6410081357_cos_elim_t1 : LpTreeL2Plus :=
      .dualChol 0 [⟨(3797626047941 : Int), 499999999999⟩, ⟨(7595252095883 : Int), 999999999999⟩, ⟨(57003359889 : Int), 7812499999⟩, ⟨(7882754410421 : Int), 999999999999⟩, ⟨(8055885577519 : Int), 999999999999⟩, ⟨(100698569719 : Int), 12499999999⟩, ⟨(381799185397 : Int), 49999999999⟩, ⟨(4227479677309 : Int), 499999999999⟩] (vec6Nat 0 189924 253256 135954 145185 49492)) (
      .dualChol 0 [⟨(7822012592677 : Int), 999999999999⟩, ⟨(3911006296339 : Int), 499999999999⟩, ⟨(1880693773003 : Int), 249999999999⟩, ⟨(4055108411467 : Int), 499999999999⟩, ⟨(8311426682621 : Int), 999999999999⟩, ⟨(4155713341311 : Int), 499999999999⟩, ⟨(7883771534641 : Int), 999999999999⟩, ⟨(4359064503731 : Int), 499999999999⟩] (vec6Nat 0 308171 304443 175567 240466 63975))))
 private theorem nliLp_6410081357_cos_elim_h1 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x1 nliLp_6410081357_cos_elim_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x2`. -/
 noncomputable def nliLp_6410081357_cos_elim_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t2`. -/
 noncomputable def nliLp_6410081357_cos_elim_t2 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ nliLp_6410081357_cos_elim_t0 nliLp_6410081357_cos_elim_t1
 private theorem nliLp_6410081357_cos_elim_h2 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -493,7 +643,10 @@ private theorem nliLp_6410081357_cos_elim_h2 : checkLpTreeAnalytic nliLp_6410081
     true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x0 nliLp_6410081357_cos_elim_x1 (by decide +kernel) nliLp_6410081357_cos_elim_h0 nliLp_6410081357_cos_elim_h1
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x3`. -/
 noncomputable def nliLp_6410081357_cos_elim_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t3`. -/
 noncomputable def nliLp_6410081357_cos_elim_t3 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ (
    .bisect 2 ⟨(209 : Int), 99⟩ (
@@ -503,7 +656,10 @@ noncomputable def nliLp_6410081357_cos_elim_t3 : LpTreeL2Plus :=
    .monoPin 3 true 0 [⟨(1952067735591 : Int), 249999999999⟩, ⟨(1561654188473 : Int), 199999999999⟩, ⟨(1419743337887 : Int), 199999999999⟩, ⟨(1691702238361 : Int), 199999999999⟩, ⟨(818543932287 : Int), 99999999999⟩, ⟨(8185439322871 : Int), 999999999999⟩, ⟨(3803344764833 : Int), 499999999999⟩, ⟨(8725887245207 : Int), 999999999999⟩] (
     .dualChol 0 [⟨(1952067735591 : Int), 249999999999⟩, ⟨(1561654188473 : Int), 199999999999⟩, ⟨(1419743337887 : Int), 199999999999⟩, ⟨(1691702238361 : Int), 199999999999⟩, ⟨(2079029804981 : Int), 249999999999⟩, ⟨(332644768797 : Int), 39999999999⟩, ⟨(987052360141 : Int), 124999999999⟩, ⟨(1743126462581 : Int), 199999999999⟩] (vec6Nat 171890 184080 176157 0 122302 72290)))
 private theorem nliLp_6410081357_cos_elim_h3 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x3 nliLp_6410081357_cos_elim_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x4`. -/
 noncomputable def nliLp_6410081357_cos_elim_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t4`. -/
 noncomputable def nliLp_6410081357_cos_elim_t4 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ nliLp_6410081357_cos_elim_t2 nliLp_6410081357_cos_elim_t3
 private theorem nliLp_6410081357_cos_elim_h4 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -511,7 +667,10 @@ private theorem nliLp_6410081357_cos_elim_h4 : checkLpTreeAnalytic nliLp_6410081
     true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x2 nliLp_6410081357_cos_elim_x3 (by decide +kernel) nliLp_6410081357_cos_elim_h2 nliLp_6410081357_cos_elim_h3
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x5`. -/
 noncomputable def nliLp_6410081357_cos_elim_x5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(209 : Int), 99⟩ ⟨(209 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t5`. -/
 noncomputable def nliLp_6410081357_cos_elim_t5 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ (
    .concaveSplit 5 0 [⟨(7290320114499 : Int), 999999999999⟩, ⟨(14580640229 : Int), 1999999999⟩, ⟨(107609913297 : Int), 15624999999⟩, ⟨(7672437110487 : Int), 999999999999⟩, ⟨(8027337745399 : Int), 999999999999⟩, ⟨(40136688727 : Int), 4999999999⟩, ⟨(237972765701 : Int), 31249999999⟩, ⟨(420969477661 : Int), 49999999999⟩] (
@@ -525,13 +684,19 @@ noncomputable def nliLp_6410081357_cos_elim_t5 : LpTreeL2Plus :=
        .dualChol 0 [⟨(1476389704651 : Int), 199999999999⟩, ⟨(922743565407 : Int), 124999999999⟩, ⟨(7112322684257 : Int), 999999999999⟩, ⟨(7642067392729 : Int), 999999999999⟩, ⟨(1982896491037 : Int), 249999999999⟩, ⟨(7931585964149 : Int), 999999999999⟩, ⟨(967668660073 : Int), 124999999999⟩, ⟨(4058682764437 : Int), 499999999999⟩] (vec6Nat 135516 66382 0 147323 28841 63487))))) (
     .dualChol 0 [⟨(1499541847657 : Int), 199999999999⟩, ⟨(3748854619143 : Int), 499999999999⟩, ⟨(283479394297 : Int), 39999999999⟩, ⟨(3943536904683 : Int), 499999999999⟩, ⟨(8027337745399 : Int), 999999999999⟩, ⟨(40136688727 : Int), 4999999999⟩, ⟨(237972765701 : Int), 31249999999⟩, ⟨(420969477661 : Int), 49999999999⟩] (vec6Nat 152357 132875 196841 82111 52308 63238)))
 private theorem nliLp_6410081357_cos_elim_h5 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x5 nliLp_6410081357_cos_elim_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x6`. -/
 noncomputable def nliLp_6410081357_cos_elim_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(209 : Int), 99⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t6`. -/
 noncomputable def nliLp_6410081357_cos_elim_t6 : LpTreeL2Plus :=
   .concaveSplit 5 0 [⟨(152194551913 : Int), 19999999999⟩, ⟨(7609727595651 : Int), 999999999999⟩, ⟨(3528963382673 : Int), 499999999999⟩, ⟨(4062067759621 : Int), 499999999999⟩, ⟨(4147955142031 : Int), 499999999999⟩, ⟨(8295910284063 : Int), 999999999999⟩, ⟨(3937801544201 : Int), 499999999999⟩, ⟨(8695926108033 : Int), 999999999999⟩] (
    .dualChol 0 [⟨(152194551913 : Int), 19999999999⟩, ⟨(7609727595651 : Int), 999999999999⟩, ⟨(3528963382673 : Int), 499999999999⟩, ⟨(4062067759621 : Int), 499999999999⟩, ⟨(4147955142031 : Int), 499999999999⟩, ⟨(8295910284063 : Int), 999999999999⟩, ⟨(3937801544201 : Int), 499999999999⟩, ⟨(8695926108033 : Int), 999999999999⟩] (vec6Nat 97003 129482 218565 93708 45523 0)) (
    .dualChol 0 [⟨(152194551913 : Int), 19999999999⟩, ⟨(7609727595651 : Int), 999999999999⟩, ⟨(3528963382673 : Int), 499999999999⟩, ⟨(4062067759621 : Int), 499999999999⟩, ⟨(4147955142031 : Int), 499999999999⟩, ⟨(8295910284063 : Int), 999999999999⟩, ⟨(3937801544201 : Int), 499999999999⟩, ⟨(8695926108033 : Int), 999999999999⟩] (vec6Nat 89023 275899 189940 102713 140502 0))
 private theorem nliLp_6410081357_cos_elim_h6 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x6 nliLp_6410081357_cos_elim_t6 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x7`. -/
 noncomputable def nliLp_6410081357_cos_elim_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t7`. -/
 noncomputable def nliLp_6410081357_cos_elim_t7 : LpTreeL2Plus :=
   .bisect 2 ⟨(209 : Int), 99⟩ nliLp_6410081357_cos_elim_t5 nliLp_6410081357_cos_elim_t6
 private theorem nliLp_6410081357_cos_elim_h7 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -539,7 +704,10 @@ private theorem nliLp_6410081357_cos_elim_h7 : checkLpTreeAnalytic nliLp_6410081
     true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x5 nliLp_6410081357_cos_elim_x6 (by decide +kernel) nliLp_6410081357_cos_elim_h5 nliLp_6410081357_cos_elim_h6
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x8`. -/
 noncomputable def nliLp_6410081357_cos_elim_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t8`. -/
 noncomputable def nliLp_6410081357_cos_elim_t8 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ (
    .bisect 2 ⟨(209 : Int), 99⟩ (
@@ -551,7 +719,10 @@ noncomputable def nliLp_6410081357_cos_elim_t8 : LpTreeL2Plus :=
       .dualChol 0 [⟨(747627481901 : Int), 99999999999⟩, ⟨(7476274819011 : Int), 999999999999⟩, ⟨(1827633910567 : Int), 249999999999⟩, ⟨(1527683723313 : Int), 199999999999⟩, ⟨(8152445444023 : Int), 999999999999⟩, ⟨(1019055680503 : Int), 124999999999⟩, ⟨(158027564621 : Int), 19999999999⟩, ⟨(262375259583 : Int), 31249999999⟩] (vec6Nat 0 86984 0 87474 33438 41456)))) (
     .dualChol 0 [⟨(1929468403989 : Int), 249999999999⟩, ⟨(7717873615957 : Int), 999999999999⟩, ⟨(7300013560903 : Int), 999999999999⟩, ⟨(405712177271 : Int), 49999999999⟩, ⟨(4286290834851 : Int), 499999999999⟩, ⟨(8572581669703 : Int), 999999999999⟩, ⟨(509023263081 : Int), 62499999999⟩, ⟨(112254951369 : Int), 12499999999⟩] (vec6Nat 265190 159134 271630 119968 74001 53698)))
 private theorem nliLp_6410081357_cos_elim_h8 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x8 nliLp_6410081357_cos_elim_t8 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x9`. -/
 noncomputable def nliLp_6410081357_cos_elim_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t9`. -/
 noncomputable def nliLp_6410081357_cos_elim_t9 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ nliLp_6410081357_cos_elim_t7 nliLp_6410081357_cos_elim_t8
 private theorem nliLp_6410081357_cos_elim_h9 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -559,7 +730,10 @@ private theorem nliLp_6410081357_cos_elim_h9 : checkLpTreeAnalytic nliLp_6410081
     true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x7 nliLp_6410081357_cos_elim_x8 (by decide +kernel) nliLp_6410081357_cos_elim_h7 nliLp_6410081357_cos_elim_h8
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x10`. -/
 noncomputable def nliLp_6410081357_cos_elim_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(209 : Int), 99⟩ ⟨(209 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t10`. -/
 noncomputable def nliLp_6410081357_cos_elim_t10 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ (
    .monoPin 3 true 0 [⟨(3787579672491 : Int), 499999999999⟩, ⟨(7575159344983 : Int), 999999999999⟩, ⟨(7170247789259 : Int), 999999999999⟩, ⟨(31837996129 : Int), 3999999999⟩, ⟨(8027337745399 : Int), 999999999999⟩, ⟨(40136688727 : Int), 4999999999⟩, ⟨(237972765701 : Int), 31249999999⟩, ⟨(420969477661 : Int), 49999999999⟩] (
@@ -569,14 +743,20 @@ noncomputable def nliLp_6410081357_cos_elim_t10 : LpTreeL2Plus :=
      .monoPin 5 false 0 [⟨(7909100674539 : Int), 999999999999⟩, ⟨(395455033727 : Int), 49999999999⟩, ⟨(7618373010361 : Int), 999999999999⟩, ⟨(2047378501203 : Int), 249999999999⟩, ⟨(1623607662953 : Int), 199999999999⟩, ⟨(4059019157383 : Int), 499999999999⟩, ⟨(7818267157753 : Int), 999999999999⟩, ⟨(4203563690787 : Int), 499999999999⟩] (
       .dualChol 0 [⟨(7909100674539 : Int), 999999999999⟩, ⟨(395455033727 : Int), 49999999999⟩, ⟨(7618373010361 : Int), 999999999999⟩, ⟨(2047378501203 : Int), 249999999999⟩, ⟨(1623607662953 : Int), 199999999999⟩, ⟨(4059019157383 : Int), 499999999999⟩, ⟨(7818267157753 : Int), 999999999999⟩, ⟨(4203563690787 : Int), 499999999999⟩] (vec6Nat 0 64516 181668 0 9137 0)))))
 private theorem nliLp_6410081357_cos_elim_h10 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x10 nliLp_6410081357_cos_elim_t10 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x11`. -/
 noncomputable def nliLp_6410081357_cos_elim_x11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(209 : Int), 99⟩ ⟨(477 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t11`. -/
 noncomputable def nliLp_6410081357_cos_elim_t11 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ (
    .dualChol 0 [⟨(3900852300199 : Int), 499999999999⟩, ⟨(7801704600399 : Int), 999999999999⟩, ⟨(7389268057079 : Int), 999999999999⟩, ⟨(8193406307781 : Int), 999999999999⟩, ⟨(4147955142031 : Int), 499999999999⟩, ⟨(8295910284063 : Int), 999999999999⟩, ⟨(3937801544201 : Int), 499999999999⟩, ⟨(8695926108033 : Int), 999999999999⟩] (vec6Nat 277004 311364 306458 190179 145119 54360)) (
    .monoPin 3 true 0 [⟨(8039477789127 : Int), 999999999999⟩, ⟨(1004934723641 : Int), 124999999999⟩, ⟨(7619766680113 : Int), 999999999999⟩, ⟨(4219169408319 : Int), 499999999999⟩, ⟨(4147955142031 : Int), 499999999999⟩, ⟨(8295910284063 : Int), 999999999999⟩, ⟨(3937801544201 : Int), 499999999999⟩, ⟨(8695926108033 : Int), 999999999999⟩] (
     .dualChol 0 [⟨(8039477789127 : Int), 999999999999⟩, ⟨(1004934723641 : Int), 124999999999⟩, ⟨(7619766680113 : Int), 999999999999⟩, ⟨(4219169408319 : Int), 499999999999⟩, ⟨(8398753514659 : Int), 999999999999⟩, ⟨(419937675733 : Int), 49999999999⟩, ⟨(810300014439 : Int), 99999999999⟩, ⟨(868444067629 : Int), 99999999999⟩] (vec6Nat 226868 208114 262436 0 84828 52648)))
 private theorem nliLp_6410081357_cos_elim_h11 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x11 nliLp_6410081357_cos_elim_t11 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x12`. -/
 noncomputable def nliLp_6410081357_cos_elim_x12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(209 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t12`. -/
 noncomputable def nliLp_6410081357_cos_elim_t12 : LpTreeL2Plus :=
   .bisect 2 ⟨(209 : Int), 99⟩ nliLp_6410081357_cos_elim_t10 nliLp_6410081357_cos_elim_t11
 private theorem nliLp_6410081357_cos_elim_h12 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -584,7 +764,10 @@ private theorem nliLp_6410081357_cos_elim_h12 : checkLpTreeAnalytic nliLp_641008
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x10 nliLp_6410081357_cos_elim_x11 (by decide +kernel) nliLp_6410081357_cos_elim_h10 nliLp_6410081357_cos_elim_h11
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x13`. -/
 noncomputable def nliLp_6410081357_cos_elim_x13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(209 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t13`. -/
 noncomputable def nliLp_6410081357_cos_elim_t13 : LpTreeL2Plus :=
   .bisect 0 ⟨(209 : Int), 99⟩ (
    .monoPin 3 true 0 [⟨(961293425547 : Int), 124999999999⟩, ⟨(7690347404377 : Int), 999999999999⟩, ⟨(3570540651813 : Int), 499999999999⟩, ⟨(1025364601427 : Int), 124999999999⟩, ⟨(8435988258883 : Int), 999999999999⟩, ⟨(2108997064721 : Int), 249999999999⟩, ⟨(7846282675023 : Int), 999999999999⟩, ⟨(8987082062143 : Int), 999999999999⟩] (
@@ -595,7 +778,10 @@ noncomputable def nliLp_6410081357_cos_elim_t13 : LpTreeL2Plus :=
       .dualChol 0 [⟨(3900852300199 : Int), 499999999999⟩, ⟨(7801704600399 : Int), 999999999999⟩, ⟨(7389268057079 : Int), 999999999999⟩, ⟨(8193406307781 : Int), 999999999999⟩, ⟨(8398753514659 : Int), 999999999999⟩, ⟨(419937675733 : Int), 49999999999⟩, ⟨(810300014439 : Int), 99999999999⟩, ⟨(868444067629 : Int), 99999999999⟩] (vec6Nat 247548 140103 239558 0 45805 0)))) (
     .dualChol 0 [⟨(8039477789127 : Int), 999999999999⟩, ⟨(1004934723641 : Int), 124999999999⟩, ⟨(7619766680113 : Int), 999999999999⟩, ⟨(4219169408319 : Int), 499999999999⟩, ⟨(4286290834851 : Int), 499999999999⟩, ⟨(8572581669703 : Int), 999999999999⟩, ⟨(509023263081 : Int), 62499999999⟩, ⟨(112254951369 : Int), 12499999999⟩] (vec6Nat 305355 201336 313029 179976 100811 66790)))
 private theorem nliLp_6410081357_cos_elim_h13 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x13 nliLp_6410081357_cos_elim_t13 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x14`. -/
 noncomputable def nliLp_6410081357_cos_elim_x14 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t14`. -/
 noncomputable def nliLp_6410081357_cos_elim_t14 : LpTreeL2Plus :=
   .bisect 1 ⟨(209 : Int), 99⟩ nliLp_6410081357_cos_elim_t12 nliLp_6410081357_cos_elim_t13
 private theorem nliLp_6410081357_cos_elim_h14 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -603,7 +789,10 @@ private theorem nliLp_6410081357_cos_elim_h14 : checkLpTreeAnalytic nliLp_641008
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x12 nliLp_6410081357_cos_elim_x13 (by decide +kernel) nliLp_6410081357_cos_elim_h12 nliLp_6410081357_cos_elim_h13
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x15`. -/
 noncomputable def nliLp_6410081357_cos_elim_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t15`. -/
 noncomputable def nliLp_6410081357_cos_elim_t15 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ nliLp_6410081357_cos_elim_t9 nliLp_6410081357_cos_elim_t14
 private theorem nliLp_6410081357_cos_elim_h15 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -611,7 +800,10 @@ private theorem nliLp_6410081357_cos_elim_h15 : checkLpTreeAnalytic nliLp_641008
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x9 nliLp_6410081357_cos_elim_x14 (by decide +kernel) nliLp_6410081357_cos_elim_h9 nliLp_6410081357_cos_elim_h14
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x16`. -/
 noncomputable def nliLp_6410081357_cos_elim_x16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t16`. -/
 noncomputable def nliLp_6410081357_cos_elim_t16 : LpTreeL2Plus :=
   .bisect 3 ⟨(477 : Int), 199⟩ nliLp_6410081357_cos_elim_t4 nliLp_6410081357_cos_elim_t15
 private theorem nliLp_6410081357_cos_elim_h16 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -619,7 +811,10 @@ private theorem nliLp_6410081357_cos_elim_h16 : checkLpTreeAnalytic nliLp_641008
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x4 nliLp_6410081357_cos_elim_x15 (by decide +kernel) nliLp_6410081357_cos_elim_h4 nliLp_6410081357_cos_elim_h15
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x17`. -/
 noncomputable def nliLp_6410081357_cos_elim_x17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t17`. -/
 noncomputable def nliLp_6410081357_cos_elim_t17 : LpTreeL2Plus :=
   .bisect 4 ⟨(213 : Int), 99⟩ (
    .bisect 3 ⟨(477 : Int), 199⟩ (
@@ -634,7 +829,10 @@ noncomputable def nliLp_6410081357_cos_elim_t17 : LpTreeL2Plus :=
     .monoPin 1 false 0 [⟨(1952067735591 : Int), 249999999999⟩, ⟨(1561654188473 : Int), 199999999999⟩, ⟨(1419743337887 : Int), 199999999999⟩, ⟨(1691702238361 : Int), 199999999999⟩, ⟨(8301501933721 : Int), 999999999999⟩, ⟨(4150750966861 : Int), 499999999999⟩, ⟨(7542970987311 : Int), 999999999999⟩, ⟨(1124537803637 : Int), 124999999999⟩] (
      .dualChol 0 [⟨(1952067735591 : Int), 249999999999⟩, ⟨(1561654188473 : Int), 199999999999⟩, ⟨(1419743337887 : Int), 199999999999⟩, ⟨(1691702238361 : Int), 199999999999⟩, ⟨(8021930764743 : Int), 999999999999⟩, ⟨(1002741345593 : Int), 124999999999⟩, ⟨(1524499891429 : Int), 199999999999⟩, ⟨(1680479079483 : Int), 199999999999⟩] (vec6Nat 96072 0 132816 161405 134609 0))))
 private theorem nliLp_6410081357_cos_elim_h17 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x17 nliLp_6410081357_cos_elim_t17 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x18`. -/
 noncomputable def nliLp_6410081357_cos_elim_x18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t18`. -/
 noncomputable def nliLp_6410081357_cos_elim_t18 : LpTreeL2Plus :=
   .monoPin 1 false 0 [⟨(1915187163667 : Int), 249999999999⟩, ⟨(7660748654669 : Int), 999999999999⟩, ⟨(674180454107 : Int), 99999999999⟩, ⟨(8480696400061 : Int), 999999999999⟩, ⟨(1637449710243 : Int), 199999999999⟩, ⟨(511703034451 : Int), 62499999999⟩, ⟨(7247229124077 : Int), 999999999999⟩, ⟨(2257484048973 : Int), 249999999999⟩] (
    .monoPin 4 false 0 [⟨(1915187163667 : Int), 249999999999⟩, ⟨(7660748654669 : Int), 999999999999⟩, ⟨(674180454107 : Int), 99999999999⟩, ⟨(8480696400061 : Int), 999999999999⟩, ⟨(7918830089373 : Int), 999999999999⟩, ⟨(3959415044687 : Int), 499999999999⟩, ⟨(460262610339 : Int), 62499999999⟩, ⟨(8437077238409 : Int), 999999999999⟩] (
@@ -642,7 +840,10 @@ noncomputable def nliLp_6410081357_cos_elim_t18 : LpTreeL2Plus :=
      .dualChol 0 [⟨(3670476808263 : Int), 499999999999⟩, ⟨(7340953616527 : Int), 999999999999⟩, ⟨(3438223675097 : Int), 499999999999⟩, ⟨(7777767792883 : Int), 999999999999⟩, ⟨(3902109371103 : Int), 499999999999⟩, ⟨(7804218742207 : Int), 999999999999⟩, ⟨(925730920223 : Int), 124999999999⟩, ⟨(8183219733477 : Int), 999999999999⟩] (vec6Nat 59867 0 69187 70036 0 0)) (
      .quad 0 [⟨(3670476808263 : Int), 499999999999⟩, ⟨(7340953616527 : Int), 999999999999⟩, ⟨(3438223675097 : Int), 499999999999⟩, ⟨(7777767792883 : Int), 999999999999⟩, ⟨(8021930764743 : Int), 999999999999⟩, ⟨(1002741345593 : Int), 124999999999⟩, ⟨(1524499891429 : Int), 199999999999⟩, ⟨(1680479079483 : Int), 199999999999⟩])))
 private theorem nliLp_6410081357_cos_elim_h18 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x18 nliLp_6410081357_cos_elim_t18 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x19`. -/
 noncomputable def nliLp_6410081357_cos_elim_x19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t19`. -/
 noncomputable def nliLp_6410081357_cos_elim_t19 : LpTreeL2Plus :=
   .concaveSplit 5 0 [⟨(1915187163667 : Int), 249999999999⟩, ⟨(7660748654669 : Int), 999999999999⟩,
     ⟨(674180454107 : Int), 99999999999⟩, ⟨(8480696400061 : Int), 999999999999⟩, ⟨(1637449710243 :
@@ -654,7 +855,10 @@ private theorem nliLp_6410081357_cos_elim_h19 : checkLpTreeAnalytic nliLp_641008
     = true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_6410081357_cos_elim_x17 nliLp_6410081357_cos_elim_x18 (by decide +kernel) nliLp_6410081357_cos_elim_h17 nliLp_6410081357_cos_elim_h18
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x20`. -/
 noncomputable def nliLp_6410081357_cos_elim_x20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t20`. -/
 noncomputable def nliLp_6410081357_cos_elim_t20 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ nliLp_6410081357_cos_elim_t16 nliLp_6410081357_cos_elim_t19
 private theorem nliLp_6410081357_cos_elim_h20 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -662,7 +866,10 @@ private theorem nliLp_6410081357_cos_elim_h20 : checkLpTreeAnalytic nliLp_641008
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x16 nliLp_6410081357_cos_elim_x19 (by decide +kernel) nliLp_6410081357_cos_elim_h16 nliLp_6410081357_cos_elim_h19
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x21`. -/
 noncomputable def nliLp_6410081357_cos_elim_x21 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t21`. -/
 noncomputable def nliLp_6410081357_cos_elim_t21 : LpTreeL2Plus :=
   .monoPin 3 true 0 [⟨(512256076213 : Int), 62499999999⟩, ⟨(8196097219409 : Int), 999999999999⟩, ⟨(3635552975477 : Int), 499999999999⟩, ⟨(1805359105663 : Int), 199999999999⟩, ⟨(4030983606623 : Int), 499999999999⟩, ⟨(8061967213247 : Int), 999999999999⟩, ⟨(3662939528483 : Int), 499999999999⟩, ⟨(68251981149 : Int), 7812499999⟩] (
    .bisect 4 ⟨(239 : Int), 99⟩ (
@@ -670,7 +877,10 @@ noncomputable def nliLp_6410081357_cos_elim_t21 : LpTreeL2Plus :=
      .dualChol 0 [⟨(4038206922923 : Int), 499999999999⟩, ⟨(8076413845847 : Int), 999999999999⟩, ⟨(7346178183713 : Int), 999999999999⟩, ⟨(174917794763 : Int), 19999999999⟩, ⟨(7918830089373 : Int), 999999999999⟩, ⟨(3959415044687 : Int), 499999999999⟩, ⟨(1914271900413 : Int), 249999999999⟩, ⟨(4086096836511 : Int), 499999999999⟩] (vec6Nat 170064 0 202162 0 229331 78498))) (
     .dualChol 0 [⟨(8305513907 : Int), 999999999⟩, ⟨(8305513907001 : Int), 999999999999⟩, ⟨(3776416842619 : Int), 499999999999⟩, ⟨(4497716805277 : Int), 499999999999⟩, ⟨(1637449710243 : Int), 199999999999⟩, ⟨(511703034451 : Int), 62499999999⟩, ⟨(3805956663881 : Int), 499999999999⟩, ⟨(8724726538373 : Int), 999999999999⟩] (vec6Nat 220804 206765 244776 0 235614 96945)))
 private theorem nliLp_6410081357_cos_elim_h21 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x21 nliLp_6410081357_cos_elim_t21 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x22`. -/
 noncomputable def nliLp_6410081357_cos_elim_x22 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t22`. -/
 noncomputable def nliLp_6410081357_cos_elim_t22 : LpTreeL2Plus :=
   .monoPin 3 true 0 [⟨(4038206922923 : Int), 499999999999⟩, ⟨(8076413845847 : Int), 999999999999⟩, ⟨(7346178183713 : Int), 999999999999⟩, ⟨(174917794763 : Int), 19999999999⟩, ⟨(8301501933721 : Int), 999999999999⟩, ⟨(4150750966861 : Int), 499999999999⟩, ⟨(7542970987311 : Int), 999999999999⟩, ⟨(1124537803637 : Int), 124999999999⟩] (
    .bisect 2 ⟨(209 : Int), 99⟩ (
@@ -681,7 +891,10 @@ noncomputable def nliLp_6410081357_cos_elim_t22 : LpTreeL2Plus :=
     .monoPin 1 false 0 [⟨(2050118929477 : Int), 249999999999⟩, ⟨(8200475717909 : Int), 999999999999⟩, ⟨(1906967739059 : Int), 249999999999⟩, ⟨(8735627549009 : Int), 999999999999⟩, ⟨(4272228367151 : Int), 499999999999⟩, ⟨(8544456734303 : Int), 999999999999⟩, ⟨(4045492796677 : Int), 499999999999⟩, ⟨(448752253189 : Int), 49999999999⟩] (
      .dualChol 0 [⟨(2050118929477 : Int), 249999999999⟩, ⟨(8200475717909 : Int), 999999999999⟩, ⟨(1906967739059 : Int), 249999999999⟩, ⟨(8735627549009 : Int), 999999999999⟩, ⟨(8249673252279 : Int), 999999999999⟩, ⟨(206241831307 : Int), 24999999999⟩, ⟨(4056333115539 : Int), 499999999999⟩, ⟨(8384441791907 : Int), 999999999999⟩] (vec6Nat 137140 0 349525 0 157072 69229))))
 private theorem nliLp_6410081357_cos_elim_h22 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x22 nliLp_6410081357_cos_elim_t22 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x23`. -/
 noncomputable def nliLp_6410081357_cos_elim_x23 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(239 : Int), 99⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t23`. -/
 noncomputable def nliLp_6410081357_cos_elim_t23 : LpTreeL2Plus :=
   .monoPin 3 true 0 [⟨(8305513907 : Int), 999999999⟩, ⟨(8305513907001 : Int), 999999999999⟩, ⟨(3776416842619 : Int), 499999999999⟩, ⟨(4497716805277 : Int), 499999999999⟩, ⟨(8301501933721 : Int), 999999999999⟩, ⟨(4150750966861 : Int), 499999999999⟩, ⟨(7542970987311 : Int), 999999999999⟩, ⟨(1124537803637 : Int), 124999999999⟩] (
    .monoPin 1 false 0 [⟨(8305513907 : Int), 999999999⟩, ⟨(8305513907001 : Int), 999999999999⟩, ⟨(3776416842619 : Int), 499999999999⟩, ⟨(4497716805277 : Int), 499999999999⟩, ⟨(8404114992073 : Int), 999999999999⟩, ⟨(4202057496037 : Int), 499999999999⟩, ⟨(7782309939857 : Int), 999999999999⟩, ⟨(4491490554371 : Int), 499999999999⟩] (
@@ -689,7 +902,10 @@ noncomputable def nliLp_6410081357_cos_elim_t23 : LpTreeL2Plus :=
      .monoPin 5 false 0 [⟨(8571245311177 : Int), 999999999999⟩, ⟨(4285622655589 : Int), 499999999999⟩, ⟨(2035036229743 : Int), 249999999999⟩, ⟨(4490838815491 : Int), 499999999999⟩, ⟨(4056429671213 : Int), 499999999999⟩, ⟨(8112859342427 : Int), 999999999999⟩, ⟨(7826500752571 : Int), 999999999999⟩, ⟨(8389449290031 : Int), 999999999999⟩] (
       .dualChol 0 [⟨(8571245311177 : Int), 999999999999⟩, ⟨(4285622655589 : Int), 499999999999⟩, ⟨(2035036229743 : Int), 249999999999⟩, ⟨(4490838815491 : Int), 499999999999⟩, ⟨(4056429671213 : Int), 499999999999⟩, ⟨(8112859342427 : Int), 999999999999⟩, ⟨(7826500752571 : Int), 999999999999⟩, ⟨(8389449290031 : Int), 999999999999⟩] (vec6Nat 0 0 144192 0 85848 0)))))
 private theorem nliLp_6410081357_cos_elim_h23 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x23 nliLp_6410081357_cos_elim_t23 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x24`. -/
 noncomputable def nliLp_6410081357_cos_elim_x24 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t24`. -/
 noncomputable def nliLp_6410081357_cos_elim_t24 : LpTreeL2Plus :=
   .bisect 4 ⟨(239 : Int), 99⟩ nliLp_6410081357_cos_elim_t22 nliLp_6410081357_cos_elim_t23
 private theorem nliLp_6410081357_cos_elim_h24 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -697,7 +913,10 @@ private theorem nliLp_6410081357_cos_elim_h24 : checkLpTreeAnalytic nliLp_641008
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x22 nliLp_6410081357_cos_elim_x23 (by decide +kernel) nliLp_6410081357_cos_elim_h22 nliLp_6410081357_cos_elim_h23
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x25`. -/
 noncomputable def nliLp_6410081357_cos_elim_x25 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t25`. -/
 noncomputable def nliLp_6410081357_cos_elim_t25 : LpTreeL2Plus :=
   .bisect 3 ⟨(477 : Int), 199⟩ nliLp_6410081357_cos_elim_t21 nliLp_6410081357_cos_elim_t24
 private theorem nliLp_6410081357_cos_elim_h25 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -705,7 +924,10 @@ private theorem nliLp_6410081357_cos_elim_h25 : checkLpTreeAnalytic nliLp_641008
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x21 nliLp_6410081357_cos_elim_x24 (by decide +kernel) nliLp_6410081357_cos_elim_h21 nliLp_6410081357_cos_elim_h24
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x26`. -/
 noncomputable def nliLp_6410081357_cos_elim_x26 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t26`. -/
 noncomputable def nliLp_6410081357_cos_elim_t26 : LpTreeL2Plus :=
   .concaveSplit 5 0 [⟨(512256076213 : Int), 62499999999⟩, ⟨(8196097219409 : Int), 999999999999⟩, ⟨(3635552975477 : Int), 499999999999⟩, ⟨(1805359105663 : Int), 199999999999⟩, ⟨(1637449710243 : Int), 199999999999⟩, ⟨(511703034451 : Int), 62499999999⟩, ⟨(7247229124077 : Int), 999999999999⟩, ⟨(2257484048973 : Int), 249999999999⟩] (
    .monoPin 1 false 0 [⟨(512256076213 : Int), 62499999999⟩, ⟨(8196097219409 : Int), 999999999999⟩, ⟨(3635552975477 : Int), 499999999999⟩, ⟨(1805359105663 : Int), 199999999999⟩, ⟨(1637449710243 : Int), 199999999999⟩, ⟨(511703034451 : Int), 62499999999⟩, ⟨(7247229124077 : Int), 999999999999⟩, ⟨(2257484048973 : Int), 249999999999⟩] (
@@ -714,7 +936,10 @@ noncomputable def nliLp_6410081357_cos_elim_t26 : LpTreeL2Plus :=
    .monoPin 4 false 0 [⟨(512256076213 : Int), 62499999999⟩, ⟨(8196097219409 : Int), 999999999999⟩, ⟨(3635552975477 : Int), 499999999999⟩, ⟨(1805359105663 : Int), 199999999999⟩, ⟨(1637449710243 : Int), 199999999999⟩, ⟨(511703034451 : Int), 62499999999⟩, ⟨(7247229124077 : Int), 999999999999⟩, ⟨(2257484048973 : Int), 249999999999⟩] (
     .dualChol 0 [⟨(3973488784431 : Int), 499999999999⟩, ⟨(7946977568863 : Int), 999999999999⟩, ⟨(3705386295651 : Int), 499999999999⟩, ⟨(844922212751 : Int), 99999999999⟩, ⟨(1637449710243 : Int), 199999999999⟩, ⟨(511703034451 : Int), 62499999999⟩, ⟨(7247229124077 : Int), 999999999999⟩, ⟨(2257484048973 : Int), 249999999999⟩] (vec6Nat 174686 294311 200610 128454 0 0)))
 private theorem nliLp_6410081357_cos_elim_h26 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags (nliLp_6410081357_cos_elim_guard) [] nliLp_6410081357_cos_elim_x26 nliLp_6410081357_cos_elim_t26 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6410081357_cos_elim_x27`. -/
 noncomputable def nliLp_6410081357_cos_elim_x27 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6410081357_cos_elim_t27`. -/
 noncomputable def nliLp_6410081357_cos_elim_t27 : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ nliLp_6410081357_cos_elim_t25 nliLp_6410081357_cos_elim_t26
 private theorem nliLp_6410081357_cos_elim_h27 : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -722,10 +947,13 @@ private theorem nliLp_6410081357_cos_elim_h27 : checkLpTreeAnalytic nliLp_641008
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6410081357_cos_elim_x25 nliLp_6410081357_cos_elim_x26 (by decide +kernel) nliLp_6410081357_cos_elim_h25 nliLp_6410081357_cos_elim_h26
+/-- Six-coordinate rational domain for upstream entry `box_nliLp_6410081357_cos_elim`. -/
 noncomputable def box_nliLp_6410081357_cos_elim : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_nliLp_6410081357_cos_elim`. -/
 noncomputable def tree_nliLp_6410081357_cos_elim : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_6410081357_cos_elim_t20 nliLp_6410081357_cos_elim_t27
 theorem cert_nliLp_6410081357_cos_elim : checkLpTreeAnalytic nliLp_6410081357_cos_elim_dags
@@ -736,11 +964,20 @@ theorem cert_nliLp_6410081357_cos_elim : checkLpTreeAnalytic nliLp_6410081357_co
 
 /-! ### Consolidated member: `Cert_nliLp_6987934000_cos_elim` -/
 
+/-- Target expression for the linear-programming inequality checker for upstream entry
+`nliLp_6987934000_cos_elim_dag0`. -/
 noncomputable def nliLp_6987934000_cos_elim_dag0 : LpAnalyticSpec := LpAnalyticSpec.cosElim 1 false ⟨(140186037 : Int), 249999999⟩ (vec6 ⟨(-268837 : Int), 999999⟩ ⟨(130607 : Int), 999999⟩ ⟨(-168729 : Int), 999999⟩ ⟨(-207941 : Int), 2499999⟩ ⟨(72519 : Int), 124999⟩ ⟨(164153 : Int), 2499999⟩) ⟨(1 : Int), 999999999999⟩
+/-- Ordered target expressions for the linear-programming inequality checker for upstream entry
+`nliLp_6987934000_cos_elim_dags`. -/
 noncomputable def nliLp_6987934000_cos_elim_dags : List LpAnalyticSpec := [nliLp_6987934000_cos_elim_dag0]
+/-- Optional domain guard for the interval proof for upstream entry
+`nliLp_6987934000_cos_elim_guard`. -/
 noncomputable def nliLp_6987934000_cos_elim_guard : Option LpGuard := none
 
+/-- Six-coordinate rational domain for upstream entry `nliLp_6987934000_cos_elim_x0`. -/
 noncomputable def nliLp_6987934000_cos_elim_x0 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6987934000_cos_elim_t0`. -/
 noncomputable def nliLp_6987934000_cos_elim_t0 : LpTreeL2Plus :=
   .monoPin 3 true 0 [⟨(241156249919 : Int), 31249999999⟩, ⟨(7716999997409 : Int), 999999999999⟩, ⟨(7258344736921 : Int), 999999999999⟩, ⟨(1629976804743 : Int), 199999999999⟩, ⟨(1637449710243 : Int), 199999999999⟩, ⟨(511703034451 : Int), 62499999999⟩, ⟨(7247229124077 : Int), 999999999999⟩, ⟨(2257484048973 : Int), 249999999999⟩] (
    .concaveSplit 0 0 [⟨(241156249919 : Int), 31249999999⟩, ⟨(7716999997409 : Int), 999999999999⟩, ⟨(7258344736921 : Int), 999999999999⟩, ⟨(1629976804743 : Int), 199999999999⟩, ⟨(8404114992073 : Int), 999999999999⟩, ⟨(4202057496037 : Int), 499999999999⟩, ⟨(7782309939857 : Int), 999999999999⟩, ⟨(4491490554371 : Int), 499999999999⟩] (
@@ -749,7 +986,10 @@ noncomputable def nliLp_6987934000_cos_elim_t0 : LpTreeL2Plus :=
      .monoPin 4 false 0 [⟨(7877689873941 : Int), 999999999999⟩, ⟨(3938844936971 : Int), 499999999999⟩, ⟨(3810132872683 : Int), 499999999999⟩, ⟨(406348204961 : Int), 49999999999⟩, ⟨(4056429671213 : Int), 499999999999⟩, ⟨(8112859342427 : Int), 999999999999⟩, ⟨(7826500752571 : Int), 999999999999⟩, ⟨(8389449290031 : Int), 999999999999⟩] (
       .k2t 0 [⟨(7877689873941 : Int), 999999999999⟩, ⟨(3938844936971 : Int), 499999999999⟩, ⟨(3810132872683 : Int), 499999999999⟩, ⟨(406348204961 : Int), 49999999999⟩, ⟨(4056429671213 : Int), 499999999999⟩, ⟨(8112859342427 : Int), 999999999999⟩, ⟨(7826500752571 : Int), 999999999999⟩, ⟨(8389449290031 : Int), 999999999999⟩]))))
 private theorem nliLp_6987934000_cos_elim_h0 : checkLpTreeAnalytic nliLp_6987934000_cos_elim_dags (nliLp_6987934000_cos_elim_guard) [] nliLp_6987934000_cos_elim_x0 nliLp_6987934000_cos_elim_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6987934000_cos_elim_x1`. -/
 noncomputable def nliLp_6987934000_cos_elim_x1 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6987934000_cos_elim_t1`. -/
 noncomputable def nliLp_6987934000_cos_elim_t1 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩, ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(792622979417 : Int), 99999999999⟩, ⟨(7926229794171 : Int), 999999999999⟩, ⟨(92412646177 : Int), 12499999999⟩, ⟨(4212885459813 : Int), 499999999999⟩] (
    .bisect 4 ⟨(113 : Int), 49⟩ (
@@ -761,13 +1001,19 @@ noncomputable def nliLp_6987934000_cos_elim_t1 : LpTreeL2Plus :=
     .monoPin 0 false 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩, ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
      .dualChol 0 [⟨(8681150830967 : Int), 999999999999⟩, ⟨(1085143853871 : Int), 124999999999⟩, ⟨(8381174749997 : Int), 999999999999⟩, ⟨(2242775475137 : Int), 249999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (vec6Nat 0 70935 0 0 28693 0))))
 private theorem nliLp_6987934000_cos_elim_h1 : checkLpTreeAnalytic nliLp_6987934000_cos_elim_dags (nliLp_6987934000_cos_elim_guard) [] nliLp_6987934000_cos_elim_x1 nliLp_6987934000_cos_elim_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6987934000_cos_elim_x2`. -/
 noncomputable def nliLp_6987934000_cos_elim_x2 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6987934000_cos_elim_t2`. -/
 noncomputable def nliLp_6987934000_cos_elim_t2 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(8681150830967 : Int), 999999999999⟩, ⟨(1085143853871 : Int), 124999999999⟩, ⟨(8381174749997 : Int), 999999999999⟩, ⟨(2242775475137 : Int), 249999999999⟩, ⟨(8404114992073 : Int), 999999999999⟩, ⟨(4202057496037 : Int), 499999999999⟩, ⟨(7782309939857 : Int), 999999999999⟩, ⟨(4491490554371 : Int), 499999999999⟩] (
    .k2t 0 [⟨(8681150830967 : Int), 999999999999⟩, ⟨(1085143853871 : Int), 124999999999⟩, ⟨(8381174749997 : Int), 999999999999⟩, ⟨(2242775475137 : Int), 249999999999⟩, ⟨(4056429671213 : Int), 499999999999⟩, ⟨(8112859342427 : Int), 999999999999⟩, ⟨(7826500752571 : Int), 999999999999⟩, ⟨(8389449290031 : Int), 999999999999⟩]) (
    .quad 0 [⟨(8681150830967 : Int), 999999999999⟩, ⟨(1085143853871 : Int), 124999999999⟩, ⟨(8381174749997 : Int), 999999999999⟩, ⟨(2242775475137 : Int), 249999999999⟩, ⟨(8681150830967 : Int), 999999999999⟩, ⟨(1085143853871 : Int), 124999999999⟩, ⟨(8381174749997 : Int), 999999999999⟩, ⟨(2242775475137 : Int), 249999999999⟩])
 private theorem nliLp_6987934000_cos_elim_h2 : checkLpTreeAnalytic nliLp_6987934000_cos_elim_dags (nliLp_6987934000_cos_elim_guard) [] nliLp_6987934000_cos_elim_x2 nliLp_6987934000_cos_elim_t2 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6987934000_cos_elim_x3`. -/
 noncomputable def nliLp_6987934000_cos_elim_x3 : CBox6 := ⟨vec6 ⟨(59 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6987934000_cos_elim_t3`. -/
 noncomputable def nliLp_6987934000_cos_elim_t3 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(4594713205141 : Int), 499999999999⟩, ⟨(9189426410283 : Int), 999999999999⟩, ⟨(554546709421 : Int), 62499999999⟩, ⟨(9495550007767 : Int), 999999999999⟩, ⟨(8404114992073 : Int), 999999999999⟩, ⟨(4202057496037 : Int), 499999999999⟩, ⟨(7782309939857 : Int), 999999999999⟩, ⟨(4491490554371 : Int), 499999999999⟩] (
    .bisect 1 ⟨(209 : Int), 99⟩ (
@@ -777,7 +1023,10 @@ noncomputable def nliLp_6987934000_cos_elim_t3 : LpTreeL2Plus :=
     .quad 0 [⟨(9342431172311 : Int), 999999999999⟩, ⟨(1167803896539 : Int), 124999999999⟩, ⟨(9189255922917 : Int), 999999999999⟩, ⟨(1186641900503 : Int), 124999999999⟩, ⟨(8249673252279 : Int), 999999999999⟩, ⟨(206241831307 : Int), 24999999999⟩, ⟨(4056333115539 : Int), 499999999999⟩, ⟨(8384441791907 : Int), 999999999999⟩])) (
    .k2t 0 [⟨(4594713205141 : Int), 499999999999⟩, ⟨(9189426410283 : Int), 999999999999⟩, ⟨(554546709421 : Int), 62499999999⟩, ⟨(9495550007767 : Int), 999999999999⟩, ⟨(8681150830967 : Int), 999999999999⟩, ⟨(1085143853871 : Int), 124999999999⟩, ⟨(8381174749997 : Int), 999999999999⟩, ⟨(2242775475137 : Int), 249999999999⟩])
 private theorem nliLp_6987934000_cos_elim_h3 : checkLpTreeAnalytic nliLp_6987934000_cos_elim_dags (nliLp_6987934000_cos_elim_guard) [] nliLp_6987934000_cos_elim_x3 nliLp_6987934000_cos_elim_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6987934000_cos_elim_x4`. -/
 noncomputable def nliLp_6987934000_cos_elim_x4 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6987934000_cos_elim_t4`. -/
 noncomputable def nliLp_6987934000_cos_elim_t4 : LpTreeL2Plus :=
   .concaveSplit 0 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩,
     ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(8404114992073 :
@@ -789,7 +1038,10 @@ private theorem nliLp_6987934000_cos_elim_h4 : checkLpTreeAnalytic nliLp_6987934
     true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_6987934000_cos_elim_x2 nliLp_6987934000_cos_elim_x3 (by decide +kernel) nliLp_6987934000_cos_elim_h2 nliLp_6987934000_cos_elim_h3
+/-- Six-coordinate rational domain for upstream entry `nliLp_6987934000_cos_elim_x5`. -/
 noncomputable def nliLp_6987934000_cos_elim_x5 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(209 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6987934000_cos_elim_t5`. -/
 noncomputable def nliLp_6987934000_cos_elim_t5 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩, ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(4130109669681 : Int), 499999999999⟩, ⟨(8260219339363 : Int), 999999999999⟩, ⟨(7806263566001 : Int), 999999999999⟩, ⟨(8690494589313 : Int), 999999999999⟩] (
    .concaveSplit 0 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩, ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(4056429671213 : Int), 499999999999⟩, ⟨(8112859342427 : Int), 999999999999⟩, ⟨(7826500752571 : Int), 999999999999⟩, ⟨(8389449290031 : Int), 999999999999⟩] (
@@ -801,7 +1053,10 @@ noncomputable def nliLp_6987934000_cos_elim_t5 : LpTreeL2Plus :=
     .dualChol 0 [⟨(4395760372631 : Int), 499999999999⟩, ⟨(8791520745263 : Int), 999999999999⟩, ⟨(2090166334019 : Int), 249999999999⟩, ⟨(9202225229089 : Int), 999999999999⟩, ⟨(4130109669681 : Int), 499999999999⟩, ⟨(8260219339363 : Int), 999999999999⟩, ⟨(8112674318427 : Int), 999999999999⟩, ⟨(1681034948737 : Int), 199999999999⟩] (vec6Nat 58079 89529 0 0 14185 0)) (
     .dualChol 0 [⟨(1818327120013 : Int), 199999999999⟩, ⟨(4545817800033 : Int), 499999999999⟩, ⟨(8659092850401 : Int), 999999999999⟩, ⟨(9504514021079 : Int), 999999999999⟩, ⟨(4272228367151 : Int), 499999999999⟩, ⟨(8544456734303 : Int), 999999999999⟩, ⟨(8403928573403 : Int), 999999999999⟩, ⟨(8682710769217 : Int), 999999999999⟩] (vec6Nat 59373 120223 0 0 19829 0)))
 private theorem nliLp_6987934000_cos_elim_h5 : checkLpTreeAnalytic nliLp_6987934000_cos_elim_dags (nliLp_6987934000_cos_elim_guard) [] nliLp_6987934000_cos_elim_x5 nliLp_6987934000_cos_elim_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6987934000_cos_elim_x6`. -/
 noncomputable def nliLp_6987934000_cos_elim_x6 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(209 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6987934000_cos_elim_t6`. -/
 noncomputable def nliLp_6987934000_cos_elim_t6 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩, ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(4272228367151 : Int), 499999999999⟩, ⟨(8544456734303 : Int), 999999999999⟩, ⟨(4045492796677 : Int), 499999999999⟩, ⟨(448752253189 : Int), 49999999999⟩] (
    .bisect 1 ⟨(209 : Int), 99⟩ (
@@ -813,7 +1068,10 @@ noncomputable def nliLp_6987934000_cos_elim_t6 : LpTreeL2Plus :=
      .k2t 0 [⟨(9033299190183 : Int), 999999999999⟩, ⟨(1129162398773 : Int), 124999999999⟩, ⟨(8873970320373 : Int), 999999999999⟩, ⟨(9189866118279 : Int), 999999999999⟩, ⟨(8533547752217 : Int), 999999999999⟩, ⟨(4266773876109 : Int), 499999999999⟩, ⟨(8382469438469 : Int), 999999999999⟩, ⟨(2170499375027 : Int), 249999999999⟩])) (
     .dualChol 0 [⟨(1818327120013 : Int), 199999999999⟩, ⟨(4545817800033 : Int), 499999999999⟩, ⟨(8659092850401 : Int), 999999999999⟩, ⟨(9504514021079 : Int), 999999999999⟩, ⟨(4412683478037 : Int), 499999999999⟩, ⟨(353014678243 : Int), 39999999999⟩, ⟨(4340485180739 : Int), 499999999999⟩, ⟨(4483719365713 : Int), 499999999999⟩] (vec6Nat 55966 109558 0 0 11537 0)))
 private theorem nliLp_6987934000_cos_elim_h6 : checkLpTreeAnalytic nliLp_6987934000_cos_elim_dags (nliLp_6987934000_cos_elim_guard) [] nliLp_6987934000_cos_elim_x6 nliLp_6987934000_cos_elim_t6 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_6987934000_cos_elim_x7`. -/
 noncomputable def nliLp_6987934000_cos_elim_x7 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6987934000_cos_elim_t7`. -/
 noncomputable def nliLp_6987934000_cos_elim_t7 : LpTreeL2Plus :=
   .bisect 2 ⟨(209 : Int), 99⟩ nliLp_6987934000_cos_elim_t5 nliLp_6987934000_cos_elim_t6
 private theorem nliLp_6987934000_cos_elim_h7 : checkLpTreeAnalytic nliLp_6987934000_cos_elim_dags
@@ -821,7 +1079,10 @@ private theorem nliLp_6987934000_cos_elim_h7 : checkLpTreeAnalytic nliLp_6987934
     true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6987934000_cos_elim_x5 nliLp_6987934000_cos_elim_x6 (by decide +kernel) nliLp_6987934000_cos_elim_h5 nliLp_6987934000_cos_elim_h6
+/-- Six-coordinate rational domain for upstream entry `nliLp_6987934000_cos_elim_x8`. -/
 noncomputable def nliLp_6987934000_cos_elim_x8 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6987934000_cos_elim_t8`. -/
 noncomputable def nliLp_6987934000_cos_elim_t8 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_6987934000_cos_elim_t4 nliLp_6987934000_cos_elim_t7
 private theorem nliLp_6987934000_cos_elim_h8 : checkLpTreeAnalytic nliLp_6987934000_cos_elim_dags
@@ -829,7 +1090,10 @@ private theorem nliLp_6987934000_cos_elim_h8 : checkLpTreeAnalytic nliLp_6987934
     true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_6987934000_cos_elim_x4 nliLp_6987934000_cos_elim_x7 (by decide +kernel) nliLp_6987934000_cos_elim_h4 nliLp_6987934000_cos_elim_h7
+/-- Six-coordinate rational domain for upstream entry `nliLp_6987934000_cos_elim_x9`. -/
 noncomputable def nliLp_6987934000_cos_elim_x9 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_6987934000_cos_elim_t9`. -/
 noncomputable def nliLp_6987934000_cos_elim_t9 : LpTreeL2Plus :=
   .concaveSplit 3 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩,
     ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(1637449710243 :
@@ -840,10 +1104,13 @@ private theorem nliLp_6987934000_cos_elim_h9 : checkLpTreeAnalytic nliLp_6987934
     true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_6987934000_cos_elim_x1 nliLp_6987934000_cos_elim_x8 (by decide +kernel) nliLp_6987934000_cos_elim_h1 nliLp_6987934000_cos_elim_h8
+/-- Six-coordinate rational domain for upstream entry `box_nliLp_6987934000_cos_elim`. -/
 noncomputable def box_nliLp_6987934000_cos_elim : CBox6 :=
   ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_nliLp_6987934000_cos_elim`. -/
 noncomputable def tree_nliLp_6987934000_cos_elim : LpTreeL2Plus :=
   .concaveSplit 5 0 [⟨(2099931998899 : Int), 249999999999⟩, ⟨(8399727995597 : Int), 999999999999⟩,
     ⟨(1732633273373 : Int), 249999999999⟩, ⟨(9647723661051 : Int), 999999999999⟩, ⟨(1637449710243 :
@@ -857,16 +1124,28 @@ theorem cert_nliLp_6987934000_cos_elim : checkLpTreeAnalytic nliLp_6987934000_co
 
 /-! ### Consolidated member: `Cert_nliLp_7409690040_cos_elim` -/
 
+/-- Target expression for the linear-programming inequality checker for upstream entry
+`nliLp_7409690040_cos_elim_dag0`. -/
 noncomputable def nliLp_7409690040_cos_elim_dag0 : LpAnalyticSpec := LpAnalyticSpec.cosElim 1 false ⟨(77570029 : Int), 49999999⟩ (vec6 ⟨(-297823 : Int), 999999⟩ ⟨(6729 : Int), 31249⟩ ⟨(-792439 : Int), 9999999⟩ ⟨(-211337 : Int), 499999⟩ ⟨(80927 : Int), 124999⟩ ⟨(-207561 : Int), 999999⟩) ⟨(1 : Int), 199999999999⟩
+/-- Ordered target expressions for the linear-programming inequality checker for upstream entry
+`nliLp_7409690040_cos_elim_dags`. -/
 noncomputable def nliLp_7409690040_cos_elim_dags : List LpAnalyticSpec := [nliLp_7409690040_cos_elim_dag0]
+/-- Optional domain guard for the interval proof for upstream entry
+`nliLp_7409690040_cos_elim_guard`. -/
 noncomputable def nliLp_7409690040_cos_elim_guard : Option LpGuard := none
 
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x0`. -/
 noncomputable def nliLp_7409690040_cos_elim_x0 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t0`. -/
 noncomputable def nliLp_7409690040_cos_elim_t0 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(953130408391 : Int), 124999999999⟩, ⟨(7625043267129 : Int), 999999999999⟩, ⟨(1823843365367 : Int), 249999999999⟩, ⟨(3970519352329 : Int), 499999999999⟩, ⟨(3902109371103 : Int), 499999999999⟩, ⟨(7804218742207 : Int), 999999999999⟩, ⟨(925730920223 : Int), 124999999999⟩, ⟨(8183219733477 : Int), 999999999999⟩] (
    .quad 0 [⟨(953130408391 : Int), 124999999999⟩, ⟨(7625043267129 : Int), 999999999999⟩, ⟨(1823843365367 : Int), 249999999999⟩, ⟨(3970519352329 : Int), 499999999999⟩, ⟨(7678711391893 : Int), 999999999999⟩, ⟨(3839355695947 : Int), 499999999999⟩, ⟨(7439515302759 : Int), 999999999999⟩, ⟨(7910678184581 : Int), 999999999999⟩])
 private theorem nliLp_7409690040_cos_elim_h0 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x0 nliLp_7409690040_cos_elim_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x1`. -/
 noncomputable def nliLp_7409690040_cos_elim_x1 : CBox6 := ⟨vec6 ⟨(59 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t1`. -/
 noncomputable def nliLp_7409690040_cos_elim_t1 : LpTreeL2Plus :=
   .monoPin 5 false 0 [⟨(398739160983 : Int), 49999999999⟩, ⟨(7974783219661 : Int), 999999999999⟩, ⟨(950842846031 : Int), 124999999999⟩, ⟨(8326571879163 : Int), 999999999999⟩, ⟨(3902109371103 : Int), 499999999999⟩, ⟨(7804218742207 : Int), 999999999999⟩, ⟨(925730920223 : Int), 124999999999⟩, ⟨(8183219733477 : Int), 999999999999⟩] (
    .concaveSplit 3 0 [⟨(7877689873941 : Int), 999999999999⟩, ⟨(3938844936971 : Int), 499999999999⟩, ⟨(3810132872683 : Int), 499999999999⟩, ⟨(406348204961 : Int), 49999999999⟩, ⟨(3902109371103 : Int), 499999999999⟩, ⟨(7804218742207 : Int), 999999999999⟩, ⟨(925730920223 : Int), 124999999999⟩, ⟨(8183219733477 : Int), 999999999999⟩] (
@@ -877,7 +1156,10 @@ noncomputable def nliLp_7409690040_cos_elim_t1 : LpTreeL2Plus :=
      .dualChol 0 [⟨(7877689873941 : Int), 999999999999⟩, ⟨(3938844936971 : Int), 499999999999⟩, ⟨(3810132872683 : Int), 499999999999⟩, ⟨(406348204961 : Int), 49999999999⟩, ⟨(7678711391893 : Int), 999999999999⟩, ⟨(3839355695947 : Int), 499999999999⟩, ⟨(7439515302759 : Int), 999999999999⟩, ⟨(7910678184581 : Int), 999999999999⟩] (vec6Nat 0 28841 0 0 34915 0))) (
     .dualChol 0 [⟨(7877689873941 : Int), 999999999999⟩, ⟨(3938844936971 : Int), 499999999999⟩, ⟨(3810132872683 : Int), 499999999999⟩, ⟨(406348204961 : Int), 49999999999⟩, ⟨(7918830089373 : Int), 999999999999⟩, ⟨(3959415044687 : Int), 499999999999⟩, ⟨(1914271900413 : Int), 249999999999⟩, ⟨(4086096836511 : Int), 499999999999⟩] (vec6Nat 0 43043 0 0 15168 0)))
 private theorem nliLp_7409690040_cos_elim_h1 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x1 nliLp_7409690040_cos_elim_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x2`. -/
 noncomputable def nliLp_7409690040_cos_elim_x2 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t2`. -/
 noncomputable def nliLp_7409690040_cos_elim_t2 : LpTreeL2Plus :=
   .concaveSplit 0 0 [⟨(122017181019 : Int), 15624999999⟩, ⟨(7809099585217 : Int), 999999999999⟩,
     ⟨(7228803677203 : Int), 999999999999⟩, ⟨(2087289960393 : Int), 249999999999⟩, ⟨(3902109371103 :
@@ -889,14 +1171,20 @@ private theorem nliLp_7409690040_cos_elim_h2 : checkLpTreeAnalytic nliLp_7409690
     true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_7409690040_cos_elim_x0 nliLp_7409690040_cos_elim_x1 (by decide +kernel) nliLp_7409690040_cos_elim_h0 nliLp_7409690040_cos_elim_h1
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x3`. -/
 noncomputable def nliLp_7409690040_cos_elim_x3 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t3`. -/
 noncomputable def nliLp_7409690040_cos_elim_t3 : LpTreeL2Plus :=
   .concaveSplit 0 0 [⟨(7987730073601 : Int), 999999999999⟩, ⟨(3993865036801 : Int), 499999999999⟩, ⟨(1478967490267 : Int), 199999999999⟩, ⟨(8539557513463 : Int), 999999999999⟩, ⟨(3902109371103 : Int), 499999999999⟩, ⟨(7804218742207 : Int), 999999999999⟩, ⟨(925730920223 : Int), 124999999999⟩, ⟨(8183219733477 : Int), 999999999999⟩] (
    .quad 0 [⟨(7794103654203 : Int), 999999999999⟩, ⟨(1948525913551 : Int), 249999999999⟩, ⟨(7460397744117 : Int), 999999999999⟩, ⟨(8114096933393 : Int), 999999999999⟩, ⟨(3902109371103 : Int), 499999999999⟩, ⟨(7804218742207 : Int), 999999999999⟩, ⟨(925730920223 : Int), 124999999999⟩, ⟨(8183219733477 : Int), 999999999999⟩]) (
    .monoPin 5 false 0 [⟨(1632699470539 : Int), 199999999999⟩, ⟨(1020437169087 : Int), 124999999999⟩, ⟨(1558581989379 : Int), 199999999999⟩, ⟨(8517977025943 : Int), 999999999999⟩, ⟨(3902109371103 : Int), 499999999999⟩, ⟨(7804218742207 : Int), 999999999999⟩, ⟨(925730920223 : Int), 124999999999⟩, ⟨(8183219733477 : Int), 999999999999⟩] (
     .quad 0 [⟨(2017516425961 : Int), 249999999999⟩, ⟨(1614013140769 : Int), 199999999999⟩, ⟨(3903264348573 : Int), 499999999999⟩, ⟨(104065807477 : Int), 12499999999⟩, ⟨(3902109371103 : Int), 499999999999⟩, ⟨(7804218742207 : Int), 999999999999⟩, ⟨(925730920223 : Int), 124999999999⟩, ⟨(8183219733477 : Int), 999999999999⟩]))
 private theorem nliLp_7409690040_cos_elim_h3 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x3 nliLp_7409690040_cos_elim_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x4`. -/
 noncomputable def nliLp_7409690040_cos_elim_x4 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t4`. -/
 noncomputable def nliLp_7409690040_cos_elim_t4 : LpTreeL2Plus :=
   .bisect 5 ⟨(413 : Int), 199⟩ nliLp_7409690040_cos_elim_t2 nliLp_7409690040_cos_elim_t3
 private theorem nliLp_7409690040_cos_elim_h4 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -904,7 +1192,10 @@ private theorem nliLp_7409690040_cos_elim_h4 : checkLpTreeAnalytic nliLp_7409690
     true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x2 nliLp_7409690040_cos_elim_x3 (by decide +kernel) nliLp_7409690040_cos_elim_h2 nliLp_7409690040_cos_elim_h3
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x5`. -/
 noncomputable def nliLp_7409690040_cos_elim_x5 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(227 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t5`. -/
 noncomputable def nliLp_7409690040_cos_elim_t5 : LpTreeL2Plus :=
   .concaveSplit 0 0 [⟨(1543857418161 : Int), 199999999999⟩, ⟨(3859643545403 : Int), 499999999999⟩, ⟨(908050821381 : Int), 124999999999⟩, ⟨(8148814855613 : Int), 999999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
    .monoPin 5 false 0 [⟨(953130408391 : Int), 124999999999⟩, ⟨(7625043267129 : Int), 999999999999⟩, ⟨(1823843365367 : Int), 249999999999⟩, ⟨(3970519352329 : Int), 499999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
@@ -916,14 +1207,20 @@ noncomputable def nliLp_7409690040_cos_elim_t5 : LpTreeL2Plus :=
    .monoPin 5 false 0 [⟨(122017181019 : Int), 15624999999⟩, ⟨(7809099585217 : Int), 999999999999⟩, ⟨(1492158185881 : Int), 199999999999⟩, ⟨(4071261210343 : Int), 499999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
     .quad 0 [⟨(241156249919 : Int), 31249999999⟩, ⟨(7716999997409 : Int), 999999999999⟩, ⟨(7474577966681 : Int), 999999999999⟩, ⟨(7952035094239 : Int), 999999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩]))
 private theorem nliLp_7409690040_cos_elim_h5 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x5 nliLp_7409690040_cos_elim_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x6`. -/
 noncomputable def nliLp_7409690040_cos_elim_x6 : CBox6 := ⟨vec6 ⟨(227 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t6`. -/
 noncomputable def nliLp_7409690040_cos_elim_t6 : LpTreeL2Plus :=
   .monoPin 5 false 0 [⟨(3947160339021 : Int), 499999999999⟩, ⟨(7894320678043 : Int), 999999999999⟩, ⟨(928665420543 : Int), 124999999999⟩, ⟨(8333411803311 : Int), 999999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
    .concaveSplit 0 0 [⟨(77997609729 : Int), 9999999999⟩, ⟨(7799760972901 : Int), 999999999999⟩, ⟨(1862673532719 : Int), 249999999999⟩, ⟨(1626772257409 : Int), 199999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
     .quad 0 [⟨(241156249919 : Int), 31249999999⟩, ⟨(7716999997409 : Int), 999999999999⟩, ⟨(7474577966681 : Int), 999999999999⟩, ⟨(7952035094239 : Int), 999999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩]) (
     .k2t 0 [⟨(7877689873941 : Int), 999999999999⟩, ⟨(3938844936971 : Int), 499999999999⟩, ⟨(3810132872683 : Int), 499999999999⟩, ⟨(406348204961 : Int), 49999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩]))
 private theorem nliLp_7409690040_cos_elim_h6 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x6 nliLp_7409690040_cos_elim_t6 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x7`. -/
 noncomputable def nliLp_7409690040_cos_elim_x7 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t7`. -/
 noncomputable def nliLp_7409690040_cos_elim_t7 : LpTreeL2Plus :=
   .bisect 0 ⟨(227 : Int), 99⟩ nliLp_7409690040_cos_elim_t5 nliLp_7409690040_cos_elim_t6
 private theorem nliLp_7409690040_cos_elim_h7 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -931,7 +1228,10 @@ private theorem nliLp_7409690040_cos_elim_h7 : checkLpTreeAnalytic nliLp_7409690
     true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x5 nliLp_7409690040_cos_elim_x6 (by decide +kernel) nliLp_7409690040_cos_elim_h5 nliLp_7409690040_cos_elim_h6
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x8`. -/
 noncomputable def nliLp_7409690040_cos_elim_x8 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(927 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(413 : Int), 199⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t8`. -/
 noncomputable def nliLp_7409690040_cos_elim_t8 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(122017181019 : Int), 15624999999⟩, ⟨(7809099585217 : Int), 999999999999⟩,
     ⟨(7228803677203 : Int), 999999999999⟩, ⟨(2087289960393 : Int), 249999999999⟩, ⟨(4116640577823 :
@@ -942,7 +1242,10 @@ private theorem nliLp_7409690040_cos_elim_h8 : checkLpTreeAnalytic nliLp_7409690
     true :=
 
   checkLpTreeAnalytic_monoPin_eq nliLp_7409690040_cos_elim_x7 (by decide +kernel) nliLp_7409690040_cos_elim_h7
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x9`. -/
 noncomputable def nliLp_7409690040_cos_elim_x9 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(927 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t9`. -/
 noncomputable def nliLp_7409690040_cos_elim_t9 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(7987730073601 : Int), 999999999999⟩, ⟨(3993865036801 : Int), 499999999999⟩, ⟨(1478967490267 : Int), 199999999999⟩, ⟨(8539557513463 : Int), 999999999999⟩, ⟨(4116640577823 : Int), 499999999999⟩, ⟨(8233281155647 : Int), 999999999999⟩, ⟨(7884041701921 : Int), 999999999999⟩, ⟨(21420743979 : Int), 2499999999⟩] (
    .bisect 0 ⟨(227 : Int), 99⟩ (
@@ -956,7 +1259,10 @@ noncomputable def nliLp_7409690040_cos_elim_t9 : LpTreeL2Plus :=
     .monoPin 5 false 0 [⟨(1615584974641 : Int), 199999999999⟩, ⟨(4038962436603 : Int), 499999999999⟩, ⟨(7605129525367 : Int), 999999999999⟩, ⟨(266391807557 : Int), 31249999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
      .quad 0 [⟨(3993527929037 : Int), 499999999999⟩, ⟨(319482234323 : Int), 39999999999⟩, ⟨(190666721969 : Int), 24999999999⟩, ⟨(8331869200471 : Int), 999999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩])))
 private theorem nliLp_7409690040_cos_elim_h9 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x9 nliLp_7409690040_cos_elim_t9 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x10`. -/
 noncomputable def nliLp_7409690040_cos_elim_x10 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(927 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t10`. -/
 noncomputable def nliLp_7409690040_cos_elim_t10 : LpTreeL2Plus :=
   .bisect 5 ⟨(413 : Int), 199⟩ nliLp_7409690040_cos_elim_t8 nliLp_7409690040_cos_elim_t9
 private theorem nliLp_7409690040_cos_elim_h10 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -964,7 +1270,10 @@ private theorem nliLp_7409690040_cos_elim_h10 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x8 nliLp_7409690040_cos_elim_x9 (by decide +kernel) nliLp_7409690040_cos_elim_h8 nliLp_7409690040_cos_elim_h9
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x11`. -/
 noncomputable def nliLp_7409690040_cos_elim_x11 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(927 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t11`. -/
 noncomputable def nliLp_7409690040_cos_elim_t11 : LpTreeL2Plus :=
   .bisect 5 ⟨(413 : Int), 199⟩ (
    .monoPin 5 false 0 [⟨(122017181019 : Int), 15624999999⟩, ⟨(7809099585217 : Int), 999999999999⟩, ⟨(7228803677203 : Int), 999999999999⟩, ⟨(2087289960393 : Int), 249999999999⟩, ⟨(1674902778907 : Int), 199999999999⟩, ⟨(1046814236817 : Int), 124999999999⟩, ⟨(8020676647969 : Int), 999999999999⟩, ⟨(4356997591469 : Int), 499999999999⟩] (
@@ -975,7 +1284,10 @@ noncomputable def nliLp_7409690040_cos_elim_t11 : LpTreeL2Plus :=
    .monoPin 3 false 0 [⟨(7987730073601 : Int), 999999999999⟩, ⟨(3993865036801 : Int), 499999999999⟩, ⟨(1478967490267 : Int), 199999999999⟩, ⟨(8539557513463 : Int), 999999999999⟩, ⟨(1674902778907 : Int), 199999999999⟩, ⟨(1046814236817 : Int), 124999999999⟩, ⟨(8020676647969 : Int), 999999999999⟩, ⟨(4356997591469 : Int), 499999999999⟩] (
     .dualChol 0 [⟨(7987730073601 : Int), 999999999999⟩, ⟨(3993865036801 : Int), 499999999999⟩, ⟨(1478967490267 : Int), 199999999999⟩, ⟨(8539557513463 : Int), 999999999999⟩, ⟨(1661031372867 : Int), 199999999999⟩, ⟨(519072304021 : Int), 62499999999⟩, ⟨(2009019006567 : Int), 249999999999⟩, ⟨(8565789116157 : Int), 999999999999⟩] (vec6Nat 100194 75824 0 0 36297 389349)))
 private theorem nliLp_7409690040_cos_elim_h11 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x11 nliLp_7409690040_cos_elim_t11 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x12`. -/
 noncomputable def nliLp_7409690040_cos_elim_x12 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t12`. -/
 noncomputable def nliLp_7409690040_cos_elim_t12 : LpTreeL2Plus :=
   .bisect 3 ⟨(927 : Int), 399⟩ nliLp_7409690040_cos_elim_t10 nliLp_7409690040_cos_elim_t11
 private theorem nliLp_7409690040_cos_elim_h12 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -983,7 +1295,10 @@ private theorem nliLp_7409690040_cos_elim_h12 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x10 nliLp_7409690040_cos_elim_x11 (by decide +kernel) nliLp_7409690040_cos_elim_h10 nliLp_7409690040_cos_elim_h11
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x13`. -/
 noncomputable def nliLp_7409690040_cos_elim_x13 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t13`. -/
 noncomputable def nliLp_7409690040_cos_elim_t13 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(1974839337759 : Int), 249999999999⟩, ⟨(7899357351037 : Int), 999999999999⟩,
     ⟨(7197226570483 : Int), 999999999999⟩, ⟨(1067997709003 : Int), 124999999999⟩, ⟨(4030983606623 :
@@ -995,7 +1310,10 @@ private theorem nliLp_7409690040_cos_elim_h13 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_7409690040_cos_elim_x4 nliLp_7409690040_cos_elim_x12 (by decide +kernel) nliLp_7409690040_cos_elim_h4 nliLp_7409690040_cos_elim_h12
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x14`. -/
 noncomputable def nliLp_7409690040_cos_elim_x14 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t14`. -/
 noncomputable def nliLp_7409690040_cos_elim_t14 : LpTreeL2Plus :=
   .bisect 4 ⟨(239 : Int), 99⟩ (
    .bisect 0 ⟨(227 : Int), 99⟩ (
@@ -1007,7 +1325,10 @@ noncomputable def nliLp_7409690040_cos_elim_t14 : LpTreeL2Plus :=
     .dualChol 0 [⟨(3888644622487 : Int), 499999999999⟩, ⟨(311091569799 : Int), 39999999999⟩, ⟨(362001332059 : Int), 49999999999⟩, ⟨(165595253839 : Int), 19999999999⟩, ⟨(7681760809843 : Int), 999999999999⟩, ⟨(1920440202461 : Int), 249999999999⟩, ⟨(1484860087173 : Int), 199999999999⟩, ⟨(396543381351 : Int), 49999999999⟩] (vec6Nat 94833 158665 0 103587 83621 150404)) (
     .dualChol 0 [⟨(8017704833679 : Int), 999999999999⟩, ⟨(100221310421 : Int), 12499999999⟩, ⟨(3733562331909 : Int), 499999999999⟩, ⟨(8532832522381 : Int), 999999999999⟩, ⟨(1980718962147 : Int), 249999999999⟩, ⟨(7922875848589 : Int), 999999999999⟩, ⟨(1532335945731 : Int), 199999999999⟩, ⟨(8175731597833 : Int), 999999999999⟩] (vec6Nat 119674 231473 0 159493 128495 175404)))
 private theorem nliLp_7409690040_cos_elim_h14 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x14 nliLp_7409690040_cos_elim_t14 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x15`. -/
 noncomputable def nliLp_7409690040_cos_elim_x15 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(927 : Int), 399⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t15`. -/
 noncomputable def nliLp_7409690040_cos_elim_t15 : LpTreeL2Plus :=
   .bisect 4 ⟨(239 : Int), 99⟩ (
    .monoPin 3 false 0 [⟨(1974839337759 : Int), 249999999999⟩, ⟨(7899357351037 : Int), 999999999999⟩, ⟨(7197226570483 : Int), 999999999999⟩, ⟨(1067997709003 : Int), 124999999999⟩, ⟨(4116640577823 : Int), 499999999999⟩, ⟨(8233281155647 : Int), 999999999999⟩, ⟨(7884041701921 : Int), 999999999999⟩, ⟨(21420743979 : Int), 2499999999⟩] (
@@ -1021,7 +1342,10 @@ noncomputable def nliLp_7409690040_cos_elim_t15 : LpTreeL2Plus :=
      .dualChol 0 [⟨(3888644622487 : Int), 499999999999⟩, ⟨(311091569799 : Int), 39999999999⟩, ⟨(362001332059 : Int), 49999999999⟩, ⟨(165595253839 : Int), 19999999999⟩, ⟨(501975858617 : Int), 62499999999⟩, ⟨(8031613737873 : Int), 999999999999⟩, ⟨(7900635156547 : Int), 999999999999⟩, ⟨(4080245170081 : Int), 499999999999⟩] (vec6Nat 55060 101647 0 0 63292 82722))) (
     .dualChol 0 [⟨(8017704833679 : Int), 999999999999⟩, ⟨(100221310421 : Int), 12499999999⟩, ⟨(3733562331909 : Int), 499999999999⟩, ⟨(8532832522381 : Int), 999999999999⟩, ⟨(8359431820977 : Int), 999999999999⟩, ⟨(4179715910489 : Int), 499999999999⟩, ⟨(2037818789649 : Int), 249999999999⟩, ⟨(4281264825609 : Int), 499999999999⟩] (vec6Nat 70749 106563 0 338766 56809 87597)))
 private theorem nliLp_7409690040_cos_elim_h15 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x15 nliLp_7409690040_cos_elim_t15 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x16`. -/
 noncomputable def nliLp_7409690040_cos_elim_x16 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(927 : Int), 399⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t16`. -/
 noncomputable def nliLp_7409690040_cos_elim_t16 : LpTreeL2Plus :=
   .bisect 5 ⟨(413 : Int), 199⟩ (
    .bisect 4 ⟨(239 : Int), 99⟩ (
@@ -1030,7 +1354,10 @@ noncomputable def nliLp_7409690040_cos_elim_t16 : LpTreeL2Plus :=
    .monoPin 3 false 0 [⟨(7987730073601 : Int), 999999999999⟩, ⟨(3993865036801 : Int), 499999999999⟩, ⟨(1478967490267 : Int), 199999999999⟩, ⟨(8539557513463 : Int), 999999999999⟩, ⟨(1674902778907 : Int), 199999999999⟩, ⟨(1046814236817 : Int), 124999999999⟩, ⟨(8020676647969 : Int), 999999999999⟩, ⟨(4356997591469 : Int), 499999999999⟩] (
     .quad 0 [⟨(7987730073601 : Int), 999999999999⟩, ⟨(3993865036801 : Int), 499999999999⟩, ⟨(1478967490267 : Int), 199999999999⟩, ⟨(8539557513463 : Int), 999999999999⟩, ⟨(1661031372867 : Int), 199999999999⟩, ⟨(519072304021 : Int), 62499999999⟩, ⟨(2009019006567 : Int), 249999999999⟩, ⟨(8565789116157 : Int), 999999999999⟩]))
 private theorem nliLp_7409690040_cos_elim_h16 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x16 nliLp_7409690040_cos_elim_t16 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x17`. -/
 noncomputable def nliLp_7409690040_cos_elim_x17 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t17`. -/
 noncomputable def nliLp_7409690040_cos_elim_t17 : LpTreeL2Plus :=
   .bisect 3 ⟨(927 : Int), 399⟩ nliLp_7409690040_cos_elim_t15 nliLp_7409690040_cos_elim_t16
 private theorem nliLp_7409690040_cos_elim_h17 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1038,7 +1365,10 @@ private theorem nliLp_7409690040_cos_elim_h17 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x15 nliLp_7409690040_cos_elim_x16 (by decide +kernel) nliLp_7409690040_cos_elim_h15 nliLp_7409690040_cos_elim_h16
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x18`. -/
 noncomputable def nliLp_7409690040_cos_elim_x18 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t18`. -/
 noncomputable def nliLp_7409690040_cos_elim_t18 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(1974839337759 : Int), 249999999999⟩, ⟨(7899357351037 : Int), 999999999999⟩,
     ⟨(7197226570483 : Int), 999999999999⟩, ⟨(1067997709003 : Int), 124999999999⟩, ⟨(4030983606623 :
@@ -1050,7 +1380,10 @@ private theorem nliLp_7409690040_cos_elim_h18 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_7409690040_cos_elim_x14 nliLp_7409690040_cos_elim_x17 (by decide +kernel) nliLp_7409690040_cos_elim_h14 nliLp_7409690040_cos_elim_h17
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x19`. -/
 noncomputable def nliLp_7409690040_cos_elim_x19 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t19`. -/
 noncomputable def nliLp_7409690040_cos_elim_t19 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_7409690040_cos_elim_t13 nliLp_7409690040_cos_elim_t18
 private theorem nliLp_7409690040_cos_elim_h19 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1058,7 +1391,10 @@ private theorem nliLp_7409690040_cos_elim_h19 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x13 nliLp_7409690040_cos_elim_x18 (by decide +kernel) nliLp_7409690040_cos_elim_h13 nliLp_7409690040_cos_elim_h18
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x20`. -/
 noncomputable def nliLp_7409690040_cos_elim_x20 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t20`. -/
 noncomputable def nliLp_7409690040_cos_elim_t20 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ (
    .bisect 3 ⟨(927 : Int), 399⟩ (
@@ -1069,7 +1405,10 @@ noncomputable def nliLp_7409690040_cos_elim_t20 : LpTreeL2Plus :=
     .dualChol 0 [⟨(2060272374429 : Int), 249999999999⟩, ⟨(8241089497717 : Int), 999999999999⟩, ⟨(752065269753 : Int), 99999999999⟩, ⟨(4451710211309 : Int), 499999999999⟩, ⟨(7742790317881 : Int), 999999999999⟩, ⟨(3871395158941 : Int), 499999999999⟩, ⟨(7423352970029 : Int), 999999999999⟩, ⟨(201239028421 : Int), 24999999999⟩] (vec6Nat 82010 87337 0 394327 35940 153131)) (
     .dualChol 0 [⟨(2060272374429 : Int), 249999999999⟩, ⟨(8241089497717 : Int), 999999999999⟩, ⟨(752065269753 : Int), 99999999999⟩, ⟨(4451710211309 : Int), 499999999999⟩, ⟨(7862923807243 : Int), 999999999999⟩, ⟨(1965730951811 : Int), 249999999999⟩, ⟨(942199640521 : Int), 124999999999⟩, ⟨(8175314745669 : Int), 999999999999⟩] (vec6Nat 122084 120361 0 496113 49379 225297)))
 private theorem nliLp_7409690040_cos_elim_h20 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x20 nliLp_7409690040_cos_elim_t20 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x21`. -/
 noncomputable def nliLp_7409690040_cos_elim_x21 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t21`. -/
 noncomputable def nliLp_7409690040_cos_elim_t21 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(2060272374429 : Int), 249999999999⟩, ⟨(8241089497717 : Int), 999999999999⟩, ⟨(752065269753 : Int), 99999999999⟩, ⟨(4451710211309 : Int), 499999999999⟩, ⟨(1661031372867 : Int), 199999999999⟩, ⟨(519072304021 : Int), 62499999999⟩, ⟨(491722575597 : Int), 62499999999⟩, ⟨(8720822306203 : Int), 999999999999⟩] (
    .bisect 0 ⟨(227 : Int), 99⟩ (
@@ -1078,7 +1417,10 @@ noncomputable def nliLp_7409690040_cos_elim_t21 : LpTreeL2Plus :=
      .quad 0 [⟨(8292510264351 : Int), 999999999999⟩, ⟨(259140945761 : Int), 31249999999⟩, ⟨(7898482402453 : Int), 999999999999⟩, ⟨(2167161575467 : Int), 249999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩])) (
     .dualChol 0 [⟨(8338902589669 : Int), 999999999999⟩, ⟨(833890258967 : Int), 99999999999⟩, ⟨(1549952147971 : Int), 199999999999⟩, ⟨(4444541632019 : Int), 499999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (vec6Nat 171459 56845 0 0 31300 112477)))
 private theorem nliLp_7409690040_cos_elim_h21 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x21 nliLp_7409690040_cos_elim_t21 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x22`. -/
 noncomputable def nliLp_7409690040_cos_elim_x22 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t22`. -/
 noncomputable def nliLp_7409690040_cos_elim_t22 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(2060272374429 : Int), 249999999999⟩, ⟨(8241089497717 : Int), 999999999999⟩, ⟨(752065269753 : Int), 99999999999⟩, ⟨(4451710211309 : Int), 499999999999⟩, ⟨(1661031372867 : Int), 199999999999⟩, ⟨(519072304021 : Int), 62499999999⟩, ⟨(491722575597 : Int), 62499999999⟩, ⟨(8720822306203 : Int), 999999999999⟩] (
    .bisect 0 ⟨(227 : Int), 99⟩ (
@@ -1087,7 +1429,10 @@ noncomputable def nliLp_7409690040_cos_elim_t22 : LpTreeL2Plus :=
      .quad 0 [⟨(2034745066341 : Int), 249999999999⟩, ⟨(1627796053073 : Int), 199999999999⟩, ⟨(7563766215649 : Int), 999999999999⟩, ⟨(8676142008693 : Int), 999999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩])) (
     .dualChol 0 [⟨(8338902589669 : Int), 999999999999⟩, ⟨(833890258967 : Int), 99999999999⟩, ⟨(1549952147971 : Int), 199999999999⟩, ⟨(4444541632019 : Int), 499999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (vec6Nat 174843 58302 0 0 26428 111687)))
 private theorem nliLp_7409690040_cos_elim_h22 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x22 nliLp_7409690040_cos_elim_t22 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x23`. -/
 noncomputable def nliLp_7409690040_cos_elim_x23 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t23`. -/
 noncomputable def nliLp_7409690040_cos_elim_t23 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_7409690040_cos_elim_t21 nliLp_7409690040_cos_elim_t22
 private theorem nliLp_7409690040_cos_elim_h23 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1095,7 +1440,10 @@ private theorem nliLp_7409690040_cos_elim_h23 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x21 nliLp_7409690040_cos_elim_x22 (by decide +kernel) nliLp_7409690040_cos_elim_h21 nliLp_7409690040_cos_elim_h22
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x24`. -/
 noncomputable def nliLp_7409690040_cos_elim_x24 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t24`. -/
 noncomputable def nliLp_7409690040_cos_elim_t24 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(2060272374429 : Int), 249999999999⟩, ⟨(8241089497717 : Int), 999999999999⟩,
     ⟨(752065269753 : Int), 99999999999⟩, ⟨(4451710211309 : Int), 499999999999⟩, ⟨(4030983606623 :
@@ -1107,7 +1455,10 @@ private theorem nliLp_7409690040_cos_elim_h24 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_7409690040_cos_elim_x20 nliLp_7409690040_cos_elim_x23 (by decide +kernel) nliLp_7409690040_cos_elim_h20 nliLp_7409690040_cos_elim_h23
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x25`. -/
 noncomputable def nliLp_7409690040_cos_elim_x25 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t25`. -/
 noncomputable def nliLp_7409690040_cos_elim_t25 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ nliLp_7409690040_cos_elim_t19 nliLp_7409690040_cos_elim_t24
 private theorem nliLp_7409690040_cos_elim_h25 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1115,7 +1466,10 @@ private theorem nliLp_7409690040_cos_elim_h25 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x19 nliLp_7409690040_cos_elim_x24 (by decide +kernel) nliLp_7409690040_cos_elim_h19 nliLp_7409690040_cos_elim_h24
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x26`. -/
 noncomputable def nliLp_7409690040_cos_elim_x26 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t26`. -/
 noncomputable def nliLp_7409690040_cos_elim_t26 : LpTreeL2Plus :=
   .monoPin 5 false 0 [⟨(1974839337759 : Int), 249999999999⟩, ⟨(7899357351037 : Int), 999999999999⟩, ⟨(7197226570483 : Int), 999999999999⟩, ⟨(1067997709003 : Int), 124999999999⟩, ⟨(8021930764743 : Int), 999999999999⟩, ⟨(1002741345593 : Int), 124999999999⟩, ⟨(1524499891429 : Int), 199999999999⟩, ⟨(1680479079483 : Int), 199999999999⟩] (
    .concaveSplit 0 0 [⟨(241156249919 : Int), 31249999999⟩, ⟨(7716999997409 : Int), 999999999999⟩, ⟨(7258344736921 : Int), 999999999999⟩, ⟨(1629976804743 : Int), 199999999999⟩, ⟨(8021930764743 : Int), 999999999999⟩, ⟨(1002741345593 : Int), 124999999999⟩, ⟨(1524499891429 : Int), 199999999999⟩, ⟨(1680479079483 : Int), 199999999999⟩] (
@@ -1127,14 +1481,20 @@ noncomputable def nliLp_7409690040_cos_elim_t26 : LpTreeL2Plus :=
        .quad 0 [⟨(3810943316293 : Int), 499999999999⟩, ⟨(7621886632587 : Int), 999999999999⟩, ⟨(3810943316293 : Int), 499999999999⟩, ⟨(7621886632587 : Int), 999999999999⟩, ⟨(31312315747 : Int), 3999999999⟩, ⟨(7828078936751 : Int), 999999999999⟩, ⟨(31312315747 : Int), 3999999999⟩, ⟨(7828078936751 : Int), 999999999999⟩])) (
       .k2t 0 [⟨(3999991269033 : Int), 499999999999⟩, ⟨(7999982538067 : Int), 999999999999⟩, ⟨(3938745498787 : Int), 499999999999⟩, ⟨(1015078328273 : Int), 124999999999⟩, ⟨(8249673252279 : Int), 999999999999⟩, ⟨(206241831307 : Int), 24999999999⟩, ⟨(4056333115539 : Int), 499999999999⟩, ⟨(8384441791907 : Int), 999999999999⟩]))))
 private theorem nliLp_7409690040_cos_elim_h26 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x26 nliLp_7409690040_cos_elim_t26 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x27`. -/
 noncomputable def nliLp_7409690040_cos_elim_x27 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t27`. -/
 noncomputable def nliLp_7409690040_cos_elim_t27 : LpTreeL2Plus :=
   .monoPin 5 false 0 [⟨(1974839337759 : Int), 249999999999⟩, ⟨(7899357351037 : Int), 999999999999⟩, ⟨(7197226570483 : Int), 999999999999⟩, ⟨(1067997709003 : Int), 124999999999⟩, ⟨(2141701857159 : Int), 249999999999⟩, ⟨(8566807428637 : Int), 999999999999⟩, ⟨(4064973345367 : Int), 499999999999⟩, ⟨(898244654003 : Int), 99999999999⟩] (
    .concaveSplit 0 0 [⟨(241156249919 : Int), 31249999999⟩, ⟨(7716999997409 : Int), 999999999999⟩, ⟨(7258344736921 : Int), 999999999999⟩, ⟨(1629976804743 : Int), 199999999999⟩, ⟨(2141701857159 : Int), 249999999999⟩, ⟨(8566807428637 : Int), 999999999999⟩, ⟨(4064973345367 : Int), 499999999999⟩, ⟨(898244654003 : Int), 99999999999⟩] (
     .k2t 0 [⟨(188441492097 : Int), 24999999999⟩, ⟨(7537659683881 : Int), 999999999999⟩, ⟨(36547362569 : Int), 4999999999⟩, ⟨(3879569518323 : Int), 499999999999⟩, ⟨(2141701857159 : Int), 249999999999⟩, ⟨(8566807428637 : Int), 999999999999⟩, ⟨(4064973345367 : Int), 499999999999⟩, ⟨(898244654003 : Int), 99999999999⟩]) (
     .k2t 0 [⟨(7877689873941 : Int), 999999999999⟩, ⟨(3938844936971 : Int), 499999999999⟩, ⟨(3810132872683 : Int), 499999999999⟩, ⟨(406348204961 : Int), 49999999999⟩, ⟨(2141701857159 : Int), 249999999999⟩, ⟨(8566807428637 : Int), 999999999999⟩, ⟨(4064973345367 : Int), 499999999999⟩, ⟨(898244654003 : Int), 99999999999⟩]))
 private theorem nliLp_7409690040_cos_elim_h27 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x27 nliLp_7409690040_cos_elim_t27 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x28`. -/
 noncomputable def nliLp_7409690040_cos_elim_x28 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t28`. -/
 noncomputable def nliLp_7409690040_cos_elim_t28 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(1974839337759 : Int), 249999999999⟩, ⟨(7899357351037 : Int), 999999999999⟩,
     ⟨(7197226570483 : Int), 999999999999⟩, ⟨(1067997709003 : Int), 124999999999⟩, ⟨(8301501933721 :
@@ -1146,7 +1506,10 @@ private theorem nliLp_7409690040_cos_elim_h28 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_7409690040_cos_elim_x26 nliLp_7409690040_cos_elim_x27 (by decide +kernel) nliLp_7409690040_cos_elim_h26 nliLp_7409690040_cos_elim_h27
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x29`. -/
 noncomputable def nliLp_7409690040_cos_elim_x29 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t29`. -/
 noncomputable def nliLp_7409690040_cos_elim_t29 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(1974839337759 : Int), 249999999999⟩, ⟨(7899357351037 : Int), 999999999999⟩, ⟨(7197226570483 : Int), 999999999999⟩, ⟨(1067997709003 : Int), 124999999999⟩, ⟨(8301501933721 : Int), 999999999999⟩, ⟨(4150750966861 : Int), 499999999999⟩, ⟨(7542970987311 : Int), 999999999999⟩, ⟨(1124537803637 : Int), 124999999999⟩] (
    .bisect 0 ⟨(227 : Int), 99⟩ (
@@ -1160,7 +1523,10 @@ noncomputable def nliLp_7409690040_cos_elim_t29 : LpTreeL2Plus :=
      .dualChol 0 [⟨(3962800245889 : Int), 499999999999⟩, ⟨(7925600491779 : Int), 999999999999⟩, ⟨(1498094737151 : Int), 199999999999⟩, ⟨(26056408587 : Int), 3124999999⟩, ⟨(8705589189869 : Int), 999999999999⟩, ⟨(870558918987 : Int), 99999999999⟩, ⟨(33699668853 : Int), 3999999999⟩, ⟨(8977490531069 : Int), 999999999999⟩] (vec6Nat 88855 189655 0 173769 32568 507127))) (
     .dualChol 0 [⟨(7987730073601 : Int), 999999999999⟩, ⟨(3993865036801 : Int), 499999999999⟩, ⟨(1478967490267 : Int), 199999999999⟩, ⟨(8539557513463 : Int), 999999999999⟩, ⟨(2141701857159 : Int), 249999999999⟩, ⟨(8566807428637 : Int), 999999999999⟩, ⟨(4064973345367 : Int), 499999999999⟩, ⟨(898244654003 : Int), 99999999999⟩] (vec6Nat 98852 112474 0 230355 35691 545338)))
 private theorem nliLp_7409690040_cos_elim_h29 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x29 nliLp_7409690040_cos_elim_t29 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x30`. -/
 noncomputable def nliLp_7409690040_cos_elim_x30 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(213 : Int), 99⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t30`. -/
 noncomputable def nliLp_7409690040_cos_elim_t30 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_7409690040_cos_elim_t28 nliLp_7409690040_cos_elim_t29
 private theorem nliLp_7409690040_cos_elim_h30 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1168,7 +1534,10 @@ private theorem nliLp_7409690040_cos_elim_h30 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x28 nliLp_7409690040_cos_elim_x29 (by decide +kernel) nliLp_7409690040_cos_elim_h28 nliLp_7409690040_cos_elim_h29
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x31`. -/
 noncomputable def nliLp_7409690040_cos_elim_x31 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t31`. -/
 noncomputable def nliLp_7409690040_cos_elim_t31 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(2060272374429 : Int), 249999999999⟩, ⟨(8241089497717 : Int), 999999999999⟩, ⟨(752065269753 : Int), 99999999999⟩, ⟨(4451710211309 : Int), 499999999999⟩, ⟨(8301501933721 : Int), 999999999999⟩, ⟨(4150750966861 : Int), 499999999999⟩, ⟨(7542970987311 : Int), 999999999999⟩, ⟨(1124537803637 : Int), 124999999999⟩] (
    .bisect 4 ⟨(113 : Int), 49⟩ (
@@ -1178,7 +1547,10 @@ noncomputable def nliLp_7409690040_cos_elim_t31 : LpTreeL2Plus :=
     .dualChol 0 [⟨(2060272374429 : Int), 249999999999⟩, ⟨(8241089497717 : Int), 999999999999⟩, ⟨(752065269753 : Int), 99999999999⟩, ⟨(4451710211309 : Int), 499999999999⟩, ⟨(2141701857159 : Int), 249999999999⟩, ⟨(8566807428637 : Int), 999999999999⟩, ⟨(4064973345367 : Int), 499999999999⟩, ⟨(898244654003 : Int), 99999999999⟩] (vec6Nat 146197 122887 0 322801 59983 319485)) (
     .dualChol 0 [⟨(2060272374429 : Int), 249999999999⟩, ⟨(8241089497717 : Int), 999999999999⟩, ⟨(752065269753 : Int), 99999999999⟩, ⟨(4451710211309 : Int), 499999999999⟩, ⟨(2141701857159 : Int), 249999999999⟩, ⟨(8566807428637 : Int), 999999999999⟩, ⟨(4064973345367 : Int), 499999999999⟩, ⟨(898244654003 : Int), 99999999999⟩] (vec6Nat 119765 123126 0 306680 50271 283287)))
 private theorem nliLp_7409690040_cos_elim_h31 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x31 nliLp_7409690040_cos_elim_t31 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x32`. -/
 noncomputable def nliLp_7409690040_cos_elim_x32 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t32`. -/
 noncomputable def nliLp_7409690040_cos_elim_t32 : LpTreeL2Plus :=
   .bisect 5 ⟨(213 : Int), 99⟩ nliLp_7409690040_cos_elim_t30 nliLp_7409690040_cos_elim_t31
 private theorem nliLp_7409690040_cos_elim_h32 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1186,7 +1558,10 @@ private theorem nliLp_7409690040_cos_elim_h32 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x30 nliLp_7409690040_cos_elim_x31 (by decide +kernel) nliLp_7409690040_cos_elim_h30 nliLp_7409690040_cos_elim_h31
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x33`. -/
 noncomputable def nliLp_7409690040_cos_elim_x33 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t33`. -/
 noncomputable def nliLp_7409690040_cos_elim_t33 : LpTreeL2Plus :=
   .bisect 3 ⟨(477 : Int), 199⟩ nliLp_7409690040_cos_elim_t25 nliLp_7409690040_cos_elim_t32
 private theorem nliLp_7409690040_cos_elim_h33 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1194,7 +1569,10 @@ private theorem nliLp_7409690040_cos_elim_h33 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x25 nliLp_7409690040_cos_elim_x32 (by decide +kernel) nliLp_7409690040_cos_elim_h25 nliLp_7409690040_cos_elim_h32
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x34`. -/
 noncomputable def nliLp_7409690040_cos_elim_x34 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t34`. -/
 noncomputable def nliLp_7409690040_cos_elim_t34 : LpTreeL2Plus :=
   .bisect 3 ⟨(477 : Int), 199⟩ (
    .bisect 5 ⟨(239 : Int), 99⟩ (
@@ -1207,7 +1585,10 @@ noncomputable def nliLp_7409690040_cos_elim_t34 : LpTreeL2Plus :=
     .dualChol 0 [⟨(8549691138829 : Int), 999999999999⟩, ⟨(854969113883 : Int), 99999999999⟩, ⟨(7809697266019 : Int), 999999999999⟩, ⟨(4615275337179 : Int), 499999999999⟩, ⟨(8021930764743 : Int), 999999999999⟩, ⟨(1002741345593 : Int), 124999999999⟩, ⟨(1524499891429 : Int), 199999999999⟩, ⟨(1680479079483 : Int), 199999999999⟩] (vec6Nat 175186 201138 0 380997 30585 356982)) (
     .k2t 0 [⟨(4410942888413 : Int), 499999999999⟩, ⟨(8821885776827 : Int), 999999999999⟩, ⟨(8060880567089 : Int), 999999999999⟩, ⟨(2380566395339 : Int), 249999999999⟩, ⟨(8021930764743 : Int), 999999999999⟩, ⟨(1002741345593 : Int), 124999999999⟩, ⟨(1524499891429 : Int), 199999999999⟩, ⟨(1680479079483 : Int), 199999999999⟩]))
 private theorem nliLp_7409690040_cos_elim_h34 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x34 nliLp_7409690040_cos_elim_t34 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x35`. -/
 noncomputable def nliLp_7409690040_cos_elim_x35 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t35`. -/
 noncomputable def nliLp_7409690040_cos_elim_t35 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(8690558713339 : Int), 999999999999⟩, ⟨(434527935667 : Int), 49999999999⟩, ⟨(1547268751187 : Int), 199999999999⟩, ⟨(596868804909 : Int), 62499999999⟩, ⟨(1661031372867 : Int), 199999999999⟩, ⟨(519072304021 : Int), 62499999999⟩, ⟨(491722575597 : Int), 62499999999⟩, ⟨(8720822306203 : Int), 999999999999⟩] (
    .concaveSplit 5 0 [⟨(8690558713339 : Int), 999999999999⟩, ⟨(434527935667 : Int), 49999999999⟩, ⟨(1547268751187 : Int), 199999999999⟩, ⟨(596868804909 : Int), 62499999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
@@ -1216,14 +1597,20 @@ noncomputable def nliLp_7409690040_cos_elim_t35 : LpTreeL2Plus :=
     .monoPin 4 true 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩, ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
      .k2t 0 [⟨(4471599982109 : Int), 499999999999⟩, ⟨(8943199964219 : Int), 999999999999⟩, ⟨(8336622222459 : Int), 999999999999⟩, ⟨(1188896423159 : Int), 124999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩])))
 private theorem nliLp_7409690040_cos_elim_h35 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x35 nliLp_7409690040_cos_elim_t35 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x36`. -/
 noncomputable def nliLp_7409690040_cos_elim_x36 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(227 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(239 : Int), 99⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t36`. -/
 noncomputable def nliLp_7409690040_cos_elim_t36 : LpTreeL2Plus :=
   .monoPin 0 false 0 [⟨(342908865699 : Int), 39999999999⟩, ⟨(2143180410619 : Int), 249999999999⟩, ⟨(7797514252431 : Int), 999999999999⟩, ⟨(74267358839 : Int), 7999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
    .concaveSplit 5 0 [⟨(169019103299 : Int), 19999999999⟩, ⟨(8450955164951 : Int), 999999999999⟩, ⟨(981557453107 : Int), 124999999999⟩, ⟨(4504890793349 : Int), 499999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (
     .k2t 0 [⟨(4090613259341 : Int), 499999999999⟩, ⟨(8181226518683 : Int), 999999999999⟩, ⟨(7920172166689 : Int), 999999999999⟩, ⟨(1686840923739 : Int), 199999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩]) (
     .dualChol 0 [⟨(8681150830967 : Int), 999999999999⟩, ⟨(1085143853871 : Int), 124999999999⟩, ⟨(8381174749997 : Int), 999999999999⟩, ⟨(2242775475137 : Int), 249999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (vec6Nat 0 38139 0 0 47796 0)))
 private theorem nliLp_7409690040_cos_elim_h36 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x36 nliLp_7409690040_cos_elim_t36 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x37`. -/
 noncomputable def nliLp_7409690040_cos_elim_x37 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(239 : Int), 99⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(227 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t37`. -/
 noncomputable def nliLp_7409690040_cos_elim_t37 : LpTreeL2Plus :=
   .bisect 5 ⟨(239 : Int), 99⟩ (
    .quad 0 [⟨(4218617920599 : Int), 499999999999⟩, ⟨(8437235841199 : Int), 999999999999⟩, ⟨(1963036692299 : Int), 249999999999⟩, ⟨(2246075583031 : Int), 249999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩]) (
@@ -1234,7 +1621,10 @@ noncomputable def nliLp_7409690040_cos_elim_t37 : LpTreeL2Plus :=
       .quad 0 [⟨(8533547752217 : Int), 999999999999⟩, ⟨(4266773876109 : Int), 499999999999⟩, ⟨(8382469438469 : Int), 999999999999⟩, ⟨(2170499375027 : Int), 249999999999⟩, ⟨(501975858617 : Int), 62499999999⟩, ⟨(8031613737873 : Int), 999999999999⟩, ⟨(7900635156547 : Int), 999999999999⟩, ⟨(4080245170081 : Int), 499999999999⟩]) (
       .dualChol 0 [⟨(4412683478037 : Int), 499999999999⟩, ⟨(353014678243 : Int), 39999999999⟩, ⟨(4340485180739 : Int), 499999999999⟩, ⟨(4483719365713 : Int), 499999999999⟩, ⟨(4141360523559 : Int), 499999999999⟩, ⟨(8282721047119 : Int), 999999999999⟩, ⟨(815875826501 : Int), 99999999999⟩, ⟨(420242785369 : Int), 49999999999⟩] (vec6Nat 0 32771 0 0 14619 0)))))
 private theorem nliLp_7409690040_cos_elim_h37 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x37 nliLp_7409690040_cos_elim_t37 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x38`. -/
 noncomputable def nliLp_7409690040_cos_elim_x38 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(227 : Int), 99⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t38`. -/
 noncomputable def nliLp_7409690040_cos_elim_t38 : LpTreeL2Plus :=
   .bisect 4 ⟨(239 : Int), 99⟩ nliLp_7409690040_cos_elim_t36 nliLp_7409690040_cos_elim_t37
 private theorem nliLp_7409690040_cos_elim_h38 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1242,7 +1632,10 @@ private theorem nliLp_7409690040_cos_elim_h38 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x36 nliLp_7409690040_cos_elim_x37 (by decide +kernel) nliLp_7409690040_cos_elim_h36 nliLp_7409690040_cos_elim_h37
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x39`. -/
 noncomputable def nliLp_7409690040_cos_elim_x39 : CBox6 := ⟨vec6 ⟨(227 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t39`. -/
 noncomputable def nliLp_7409690040_cos_elim_t39 : LpTreeL2Plus :=
   .bisect 4 ⟨(239 : Int), 99⟩ (
    .dualChol 0 [⟨(1760869002389 : Int), 199999999999⟩, ⟨(4402172505973 : Int), 499999999999⟩, ⟨(8005953577611 : Int), 999999999999⟩, ⟨(9536125496861 : Int), 999999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩] (vec6Nat 221821 62094 0 0 77044 44990)) (
@@ -1250,7 +1643,10 @@ noncomputable def nliLp_7409690040_cos_elim_t39 : LpTreeL2Plus :=
     .k2t 0 [⟨(1082253378373 : Int), 124999999999⟩, ⟨(1731605405397 : Int), 199999999999⟩, ⟨(8059840208403 : Int), 999999999999⟩, ⟨(4608737349183 : Int), 499999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩]) (
     .k2t 0 [⟨(8941269641387 : Int), 999999999999⟩, ⟨(2235317410347 : Int), 249999999999⟩, ⟨(4166701344739 : Int), 499999999999⟩, ⟨(9510363043281 : Int), 999999999999⟩, ⟨(4079475142711 : Int), 499999999999⟩, ⟨(8158950285423 : Int), 999999999999⟩, ⟨(7899261495861 : Int), 999999999999⟩, ⟨(1051328083753 : Int), 124999999999⟩]))
 private theorem nliLp_7409690040_cos_elim_h39 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x39 nliLp_7409690040_cos_elim_t39 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x40`. -/
 noncomputable def nliLp_7409690040_cos_elim_x40 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t40`. -/
 noncomputable def nliLp_7409690040_cos_elim_t40 : LpTreeL2Plus :=
   .bisect 0 ⟨(227 : Int), 99⟩ nliLp_7409690040_cos_elim_t38 nliLp_7409690040_cos_elim_t39
 private theorem nliLp_7409690040_cos_elim_h40 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1258,7 +1654,10 @@ private theorem nliLp_7409690040_cos_elim_h40 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x38 nliLp_7409690040_cos_elim_x39 (by decide +kernel) nliLp_7409690040_cos_elim_h38 nliLp_7409690040_cos_elim_h39
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x41`. -/
 noncomputable def nliLp_7409690040_cos_elim_x41 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t41`. -/
 noncomputable def nliLp_7409690040_cos_elim_t41 : LpTreeL2Plus :=
   .monoPin 3 false 0 [⟨(8690558713339 : Int), 999999999999⟩, ⟨(434527935667 : Int), 49999999999⟩,
     ⟨(1547268751187 : Int), 199999999999⟩, ⟨(596868804909 : Int), 62499999999⟩, ⟨(1661031372867 :
@@ -1269,7 +1668,10 @@ private theorem nliLp_7409690040_cos_elim_h41 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_monoPin_eq nliLp_7409690040_cos_elim_x40 (by decide +kernel) nliLp_7409690040_cos_elim_h40
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x42`. -/
 noncomputable def nliLp_7409690040_cos_elim_x42 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t42`. -/
 noncomputable def nliLp_7409690040_cos_elim_t42 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ nliLp_7409690040_cos_elim_t35 nliLp_7409690040_cos_elim_t41
 private theorem nliLp_7409690040_cos_elim_h42 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1277,13 +1679,19 @@ private theorem nliLp_7409690040_cos_elim_h42 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x35 nliLp_7409690040_cos_elim_x41 (by decide +kernel) nliLp_7409690040_cos_elim_h35 nliLp_7409690040_cos_elim_h41
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x43`. -/
 noncomputable def nliLp_7409690040_cos_elim_x43 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(477 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t43`. -/
 noncomputable def nliLp_7409690040_cos_elim_t43 : LpTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ (
    .dualChol 0 [⟨(8690558713339 : Int), 999999999999⟩, ⟨(434527935667 : Int), 49999999999⟩, ⟨(1547268751187 : Int), 199999999999⟩, ⟨(596868804909 : Int), 62499999999⟩, ⟨(2141701857159 : Int), 249999999999⟩, ⟨(8566807428637 : Int), 999999999999⟩, ⟨(4064973345367 : Int), 499999999999⟩, ⟨(898244654003 : Int), 99999999999⟩] (vec6Nat 165474 162845 0 407329 69971 123912)) (
    .dualChol 0 [⟨(8690558713339 : Int), 999999999999⟩, ⟨(434527935667 : Int), 49999999999⟩, ⟨(1547268751187 : Int), 199999999999⟩, ⟨(596868804909 : Int), 62499999999⟩, ⟨(2141701857159 : Int), 249999999999⟩, ⟨(8566807428637 : Int), 999999999999⟩, ⟨(4064973345367 : Int), 499999999999⟩, ⟨(898244654003 : Int), 99999999999⟩] (vec6Nat 129848 143380 0 387599 55393 106072))
 private theorem nliLp_7409690040_cos_elim_h43 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags (nliLp_7409690040_cos_elim_guard) [] nliLp_7409690040_cos_elim_x43 nliLp_7409690040_cos_elim_t43 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x44`. -/
 noncomputable def nliLp_7409690040_cos_elim_x44 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(109 : Int), 49⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t44`. -/
 noncomputable def nliLp_7409690040_cos_elim_t44 : LpTreeL2Plus :=
   .bisect 3 ⟨(477 : Int), 199⟩ nliLp_7409690040_cos_elim_t42 nliLp_7409690040_cos_elim_t43
 private theorem nliLp_7409690040_cos_elim_h44 : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags
@@ -1291,7 +1699,10 @@ private theorem nliLp_7409690040_cos_elim_h44 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_bisect_eq nliLp_7409690040_cos_elim_x42 nliLp_7409690040_cos_elim_x43 (by decide +kernel) nliLp_7409690040_cos_elim_h42 nliLp_7409690040_cos_elim_h43
+/-- Six-coordinate rational domain for upstream entry `nliLp_7409690040_cos_elim_x45`. -/
 noncomputable def nliLp_7409690040_cos_elim_x45 : CBox6 := ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`nliLp_7409690040_cos_elim_t45`. -/
 noncomputable def nliLp_7409690040_cos_elim_t45 : LpTreeL2Plus :=
   .concaveSplit 2 0 [⟨(8690558713339 : Int), 999999999999⟩, ⟨(434527935667 : Int), 49999999999⟩,
     ⟨(1547268751187 : Int), 199999999999⟩, ⟨(596868804909 : Int), 62499999999⟩, ⟨(1637449710243 :
@@ -1303,10 +1714,13 @@ private theorem nliLp_7409690040_cos_elim_h45 : checkLpTreeAnalytic nliLp_740969
     = true :=
 
   checkLpTreeAnalytic_concaveSplit_eq nliLp_7409690040_cos_elim_x34 nliLp_7409690040_cos_elim_x44 (by decide +kernel) nliLp_7409690040_cos_elim_h34 nliLp_7409690040_cos_elim_h44
+/-- Six-coordinate rational domain for upstream entry `box_nliLp_7409690040_cos_elim`. -/
 noncomputable def box_nliLp_7409690040_cos_elim : CBox6 :=
   ⟨vec6 ⟨(109 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(9 : Int), 3⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(59 : Int), 24⟩ ⟨(109 : Int), 49⟩ ⟨(109 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_nliLp_7409690040_cos_elim`. -/
 noncomputable def tree_nliLp_7409690040_cos_elim : LpTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ nliLp_7409690040_cos_elim_t33 nliLp_7409690040_cos_elim_t45
 theorem cert_nliLp_7409690040_cos_elim : checkLpTreeAnalytic nliLp_7409690040_cos_elim_dags

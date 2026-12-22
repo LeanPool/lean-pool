@@ -18,6 +18,8 @@ namespace Kepler.Text.LP.DenseCore.Fleet.M25B05
 
 open Kepler.Text.LP.DenseCore.Core
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_118374966151`. -/
 @[expose] noncomputable def L_M25_118374966151 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6, 7], [5, 4, 3], [1, 0, 7, 8], [2, 1, 8], [5, 3, 9], [9, 3, 10], [10, 3, 2], [10, 2, 11], [11, 2, 8], [11, 8, 7], [11, 7, 12], [12, 7, 6], [6, 5, 9], [10, 11, 12], [9, 10, 12], [12, 6, 9]]
 private noncomputable def lf_M25_118374966151_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 947, .r19 0 44, .r22 0 5948, .r20 1 947, .r19 1 44, .r22 1 5948, .r3 2 246,
@@ -149,10 +151,14 @@ private noncomputable def certC_M25_118374966151 : DenseTreeCertC :=
   (.quad 1 0 7 8 lf_M25_118374966151_0 lf_M25_118374966151_1 lf_M25_118374966151_2
     lf_M25_118374966151_3 lf_M25_118374966151_4)
 private theorem okC_M25_118374966151 : checkDenseTreeC L_M25_118374966151 certC_M25_118374966151 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_118374966151`. -/
 noncomputable def cert_M25_118374966151 : DenseTreeCert := certC_M25_118374966151.toDenseTreeCert
 theorem ok_M25_118374966151 : checkDenseTree L_M25_118374966151 cert_M25_118374966151 = true :=
   checkDenseTreeC_sound L_M25_118374966151 certC_M25_118374966151 okC_M25_118374966151
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_141508359990`. -/
 @[expose] noncomputable def L_M25_141508359990 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6, 7], [5, 4, 3], [1, 0, 7, 8], [2, 1, 9], [9, 1, 8], [5, 3, 10], [10, 3, 2], [10, 2, 11], [11, 2, 9], [8, 7, 12], [12, 7, 6], [6, 5, 10], [9, 8, 12], [6, 10, 11], [11, 9, 12], [12, 6, 11]]
 private noncomputable def lf_M25_141508359990_0 : DenseTreeCertC :=
   .leaf false 3 [.r3 7 32, .r3 9 17, .r3 10 17, .r3 12 92, .r2 8 223, .r20 0 981, .r20 1 981, .r20 2
@@ -278,10 +284,14 @@ private noncomputable def certC_M25_141508359990 : DenseTreeCertC :=
   (.quad 1 0 7 8 lf_M25_141508359990_0 lf_M25_141508359990_1 lf_M25_141508359990_2
     lf_M25_141508359990_3 lf_M25_141508359990_4)
 private theorem okC_M25_141508359990 : checkDenseTreeC L_M25_141508359990 certC_M25_141508359990 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_141508359990`. -/
 noncomputable def cert_M25_141508359990 : DenseTreeCert := certC_M25_141508359990.toDenseTreeCert
 theorem ok_M25_141508359990 : checkDenseTree L_M25_141508359990 cert_M25_141508359990 = true :=
   checkDenseTreeC_sound L_M25_141508359990 certC_M25_141508359990 okC_M25_141508359990
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_59534542075`. -/
 @[expose] noncomputable def L_M25_59534542075 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 6], [6, 4, 3], [6, 3, 7], [7, 3, 2], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 0], [9, 0, 10], [10, 0, 5], [10, 5, 6, 11], [11, 6, 7], [9, 10, 12], [12, 10, 11], [12, 11, 7, 8], [8, 9, 12]]
 private noncomputable def lf_M25_59534542075_0 : DenseTreeCertC :=
   .leaf false 4 [.r20 0 7842, .r19 0 168, .r22 0 49272, .r3 1 730, .r20 1 8572, .r18 1 549, .r22 1
@@ -519,10 +529,14 @@ private theorem okC_M25_59534542075 : checkDenseTreeC L_M25_59534542075 certC_M2
     sc_M25_59534542075_1 lf_M25_59534542075_6 lf_M25_59534542075_7 lf_M25_59534542075_8
       (by decide +kernel) (by decide +kernel) sp_M25_59534542075_0 sp_M25_59534542075_1 sp_M25_59534542075_2
     sp_M25_59534542075_3 sp_M25_59534542075_4)
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_59534542075`. -/
 noncomputable def cert_M25_59534542075 : DenseTreeCert := certC_M25_59534542075.toDenseTreeCert
 theorem ok_M25_59534542075 : checkDenseTree L_M25_59534542075 cert_M25_59534542075 = true :=
   checkDenseTreeC_sound L_M25_59534542075 certC_M25_59534542075 okC_M25_59534542075
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_126416502686`. -/
 @[expose] noncomputable def L_M25_126416502686 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6, 8], [5, 3, 9], [9, 3, 10], [10, 3, 2], [10, 2, 11], [11, 2, 1], [11, 1, 7], [8, 6, 5], [8, 5, 9], [11, 7, 12], [12, 7, 8], [10, 11, 12], [9, 10, 12], [12, 8, 9]]
 private noncomputable def lf_M25_126416502686_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 905, .r18 0 2, .r22 0 5685, .r20 1 905, .r18 1 2, .r22 1 5685, .r2 2 304,
@@ -1167,10 +1181,14 @@ private theorem okC_M25_126416502686 : checkDenseTreeC L_M25_126416502686 certC_
     sc_M25_126416502686_1 sc_M25_126416502686_2 sc_M25_126416502686_3 sc_M25_126416502686_4 (by
     decide +kernel) (by decide +kernel) sp_M25_126416502686_0 sp_M25_126416502686_1
     sp_M25_126416502686_2 sp_M25_126416502686_3 sp_M25_126416502686_4)
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_126416502686`. -/
 noncomputable def cert_M25_126416502686 : DenseTreeCert := certC_M25_126416502686.toDenseTreeCert
 theorem ok_M25_126416502686 : checkDenseTree L_M25_126416502686 cert_M25_126416502686 = true :=
   checkDenseTreeC_sound L_M25_126416502686 certC_M25_126416502686 okC_M25_126416502686
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_43294392725`. -/
 @[expose] noncomputable def L_M25_43294392725 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 7], [7, 4, 3], [1, 0, 8], [8, 0, 6], [7, 3, 9], [9, 3, 2], [9, 2, 10], [10, 2, 11], [11, 2, 1], [11, 1, 8], [8, 6, 12], [12, 6, 5], [12, 5, 13], [13, 5, 7], [13, 7, 9], [13, 9, 10], [10, 11, 8, 12], [12, 13, 10]]
 private noncomputable def lf_M25_43294392725_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 1148, .r19 0 265, .r22 0 7211, .r20 1 1148, .r19 1 265, .r22 1 7211, .r20 2
@@ -1293,10 +1311,14 @@ private noncomputable def certC_M25_43294392725 : DenseTreeCertC :=
   (.quad 0 4 5 6 lf_M25_43294392725_0 lf_M25_43294392725_1 lf_M25_43294392725_2 lf_M25_43294392725_3
     lf_M25_43294392725_4)
 private theorem okC_M25_43294392725 : checkDenseTreeC L_M25_43294392725 certC_M25_43294392725 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_43294392725`. -/
 noncomputable def cert_M25_43294392725 : DenseTreeCert := certC_M25_43294392725.toDenseTreeCert
 theorem ok_M25_43294392725 : checkDenseTree L_M25_43294392725 cert_M25_43294392725 = true :=
   checkDenseTreeC_sound L_M25_43294392725 certC_M25_43294392725 okC_M25_43294392725
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_5877308286`. -/
 @[expose] noncomputable def L_M25_5877308286 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6, 8], [5, 3, 9], [9, 3, 2], [9, 2, 10, 11], [10, 2, 1], [10, 1, 7], [8, 6, 12], [12, 6, 5], [12, 5, 9], [12, 9, 11], [11, 10, 8], [10, 7, 8], [8, 12, 11]]
 private noncomputable def lf_M25_5877308286_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 874, .r18 0 37, .r22 0 5489, .r20 1 874, .r18 1 37, .r22 1 5489, .r20 2 874,
@@ -1497,10 +1519,14 @@ private theorem qp_M25_5877308286_6 : checkDenseFace fsq_M25_5877308286_6
     decide +kernel) fps_M25_5877308286_0 fp_M25_5877308286_1 fps_M25_5877308286_3
     fps_M25_5877308286_4 fps_M25_5877308286_5
 private noncomputable def certC_M25_5877308286 : DenseTreeCertC := qc_M25_5877308286_6
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_5877308286`. -/
 noncomputable def cert_M25_5877308286 : DenseTreeCert := certC_M25_5877308286.toDenseTreeCert
 theorem ok_M25_5877308286 : checkDenseTree L_M25_5877308286 cert_M25_5877308286 = true :=
   qp_M25_5877308286_6
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_77253061528`. -/
 @[expose] noncomputable def L_M25_77253061528 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6], [5, 3, 8], [8, 3, 9], [9, 3, 2], [9, 2, 1, 10], [10, 1, 7], [6, 5, 11], [11, 5, 8], [8, 9, 12], [12, 9, 10], [12, 10, 13], [13, 10, 7], [13, 7, 6], [13, 6, 11], [11, 8, 12], [12, 13, 11]]
 private noncomputable def lf_M25_77253061528_0 : DenseTreeCertC :=
   .leaf false 4 [.r3 2 64, .r3 4 603, .r3 8 1151, .r2 0 411, .r2 5 4576, .r2 6 3867, .r2 7 3204, .r2
@@ -1637,10 +1663,14 @@ private noncomputable def certC_M25_77253061528 : DenseTreeCertC :=
   (.quad 0 4 5 6 lf_M25_77253061528_0 lf_M25_77253061528_1 lf_M25_77253061528_2 lf_M25_77253061528_3
     lf_M25_77253061528_4)
 private theorem okC_M25_77253061528 : checkDenseTreeC L_M25_77253061528 certC_M25_77253061528 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_77253061528`. -/
 noncomputable def cert_M25_77253061528 : DenseTreeCert := certC_M25_77253061528.toDenseTreeCert
 theorem ok_M25_77253061528 : checkDenseTree L_M25_77253061528 cert_M25_77253061528 = true :=
   checkDenseTreeC_sound L_M25_77253061528 certC_M25_77253061528 okC_M25_77253061528
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_135058926737`. -/
 @[expose] noncomputable def L_M25_135058926737 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6, 7], [5, 4, 3], [1, 0, 8], [8, 0, 7], [5, 3, 9], [9, 3, 2], [9, 2, 10], [10, 2, 1, 8], [6, 5, 11], [11, 5, 9], [8, 7, 12], [10, 8, 12], [11, 9, 10], [11, 10, 12], [6, 11, 12], [12, 7, 6]]
 private noncomputable def lf_M25_135058926737_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 862, .r18 0 50, .r22 0 5416, .r20 1 862, .r19 1 5, .r22 1 5416, .r20 2 862,
@@ -1752,10 +1782,14 @@ private noncomputable def certC_M25_135058926737 : DenseTreeCertC :=
   (.quad 10 2 1 8 lf_M25_135058926737_0 lf_M25_135058926737_1 lf_M25_135058926737_2
     lf_M25_135058926737_3 lf_M25_135058926737_4)
 private theorem okC_M25_135058926737 : checkDenseTreeC L_M25_135058926737 certC_M25_135058926737 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_135058926737`. -/
 noncomputable def cert_M25_135058926737 : DenseTreeCert := certC_M25_135058926737.toDenseTreeCert
 theorem ok_M25_135058926737 : checkDenseTree L_M25_135058926737 cert_M25_135058926737 = true :=
   checkDenseTreeC_sound L_M25_135058926737 certC_M25_135058926737 okC_M25_135058926737
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_105582821738`. -/
 @[expose] noncomputable def L_M25_105582821738 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 8], [8, 0, 6], [5, 3, 9], [9, 3, 2, 10], [10, 2, 11], [11, 2, 1], [11, 1, 7], [6, 5, 9], [6, 9, 12], [12, 9, 10], [8, 6, 12], [12, 10, 13], [13, 10, 11], [13, 11, 7], [13, 7, 8], [8, 12, 13]]
 private noncomputable def lf_M25_105582821738_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 908, .r18 0 35, .r22 0 5704, .r2 1 367, .r20 1 1003, .r19 1 105, .r22 1
@@ -1882,10 +1916,14 @@ private noncomputable def certC_M25_105582821738 : DenseTreeCertC :=
   (.quad 0 4 5 6 lf_M25_105582821738_0 lf_M25_105582821738_1 lf_M25_105582821738_2
     lf_M25_105582821738_3 lf_M25_105582821738_4)
 private theorem okC_M25_105582821738 : checkDenseTreeC L_M25_105582821738 certC_M25_105582821738 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_105582821738`. -/
 noncomputable def cert_M25_105582821738 : DenseTreeCert := certC_M25_105582821738.toDenseTreeCert
 theorem ok_M25_105582821738 : checkDenseTree L_M25_105582821738 cert_M25_105582821738 = true :=
   checkDenseTreeC_sound L_M25_105582821738 certC_M25_105582821738 okC_M25_105582821738
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_71594162946`. -/
 @[expose] noncomputable def L_M25_71594162946 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 6], [6, 4, 3], [6, 3, 7], [7, 3, 2], [7, 2, 8], [8, 2, 9], [9, 2, 1], [9, 1, 10], [10, 1, 0], [10, 0, 5, 11], [11, 5, 12], [12, 5, 6], [8, 9, 10, 11], [7, 8, 11, 12], [12, 6, 7]]
 private noncomputable def lf_M25_71594162946_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 1002, .r19 0 105, .r22 0 6294, .r20 1 1002, .r19 1 105, .r22 1 6294, .r20 2
@@ -2003,10 +2041,14 @@ private noncomputable def certC_M25_71594162946 : DenseTreeCertC :=
   (.quad 10 0 5 11 lf_M25_71594162946_0 lf_M25_71594162946_1 lf_M25_71594162946_2
     lf_M25_71594162946_3 lf_M25_71594162946_4)
 private theorem okC_M25_71594162946 : checkDenseTreeC L_M25_71594162946 certC_M25_71594162946 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_71594162946`. -/
 noncomputable def cert_M25_71594162946 : DenseTreeCert := certC_M25_71594162946.toDenseTreeCert
 theorem ok_M25_71594162946 : checkDenseTree L_M25_71594162946 cert_M25_71594162946 = true :=
   checkDenseTreeC_sound L_M25_71594162946 certC_M25_71594162946 okC_M25_71594162946
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_58211170094`. -/
 @[expose] noncomputable def L_M25_58211170094 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 6], [6, 4, 3], [6, 3, 7], [7, 3, 2], [7, 2, 8], [8, 2, 9], [9, 2, 1], [9, 1, 10], [10, 1, 0], [10, 0, 11], [11, 0, 5], [11, 5, 6, 12], [12, 6, 7], [10, 11, 13], [13, 11, 12], [12, 7, 8], [9, 10, 13], [8, 9, 13], [13, 12, 8]]
 private noncomputable def lf_M25_58211170094_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 1099, .r19 0 213, .r22 0 6903, .r20 1 1099, .r19 1 211, .r22 1 6903, .r20 2
@@ -2132,10 +2174,14 @@ private noncomputable def certC_M25_58211170094 : DenseTreeCertC :=
   (.quad 11 5 6 12 lf_M25_58211170094_0 lf_M25_58211170094_1 lf_M25_58211170094_2
     lf_M25_58211170094_3 lf_M25_58211170094_4)
 private theorem okC_M25_58211170094 : checkDenseTreeC L_M25_58211170094 certC_M25_58211170094 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_58211170094`. -/
 noncomputable def cert_M25_58211170094 : DenseTreeCert := certC_M25_58211170094.toDenseTreeCert
 theorem ok_M25_58211170094 : checkDenseTree L_M25_58211170094 cert_M25_58211170094 = true :=
   checkDenseTreeC_sound L_M25_58211170094 certC_M25_58211170094 okC_M25_58211170094
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_71524073242`. -/
 @[expose] noncomputable def L_M25_71524073242 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 3, 6], [6, 3, 2], [6, 2, 7], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 0], [9, 0, 10], [10, 0, 5, 11], [11, 5, 6], [11, 6, 7], [9, 10, 12], [12, 10, 11], [8, 9, 12], [7, 8, 12], [12, 11, 7]]
 private noncomputable def lf_M25_71524073242_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 640, .r18 0 295, .r22 0 4019, .r20 1 640, .r18 1 295, .r22 1 4019, .r20 2
@@ -2386,10 +2432,14 @@ private theorem okC_M25_71524073242 : checkDenseTreeC L_M25_71524073242 certC_M2
     lf_M25_71524073242_5 lf_M25_71524073242_6 lf_M25_71524073242_7 lf_M25_71524073242_8
       (by decide +kernel) (by decide +kernel) sp_M25_71524073242_0 sp_M25_71524073242_1 sp_M25_71524073242_2
     sp_M25_71524073242_3 sp_M25_71524073242_4)
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_71524073242`. -/
 noncomputable def cert_M25_71524073242 : DenseTreeCert := certC_M25_71524073242.toDenseTreeCert
 theorem ok_M25_71524073242 : checkDenseTree L_M25_71524073242 cert_M25_71524073242 = true :=
   checkDenseTreeC_sound L_M25_71524073242 certC_M25_71524073242 okC_M25_71524073242
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_76214963351`. -/
 @[expose] noncomputable def L_M25_76214963351 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6], [5, 3, 8], [8, 3, 2], [8, 2, 9], [9, 2, 10], [10, 2, 1], [10, 1, 7, 11], [11, 7, 6, 12], [12, 6, 5], [12, 5, 8], [9, 10, 11], [12, 8, 9], [9, 11, 12]]
 private noncomputable def lf_M25_76214963351_0 : DenseTreeCertC :=
   .leaf false 4 [.r20 0 9487, .r19 0 460, .r22 0 59609, .r20 1 9487, .r19 1 1053, .r22 1 59609, .r20
@@ -2605,10 +2655,14 @@ private theorem okC_M25_76214963351 : checkDenseTreeC L_M25_76214963351 certC_M2
     sc_M25_76214963351_1 lf_M25_76214963351_6 lf_M25_76214963351_7 lf_M25_76214963351_8
       (by decide +kernel) (by decide +kernel) sp_M25_76214963351_0 sp_M25_76214963351_1 sp_M25_76214963351_2
     sp_M25_76214963351_3 sp_M25_76214963351_4)
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_76214963351`. -/
 noncomputable def cert_M25_76214963351 : DenseTreeCert := certC_M25_76214963351.toDenseTreeCert
 theorem ok_M25_76214963351 : checkDenseTree L_M25_76214963351 cert_M25_76214963351 = true :=
   checkDenseTreeC_sound L_M25_76214963351 certC_M25_76214963351 okC_M25_76214963351
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_185374424990`. -/
 @[expose] noncomputable def L_M25_185374424990 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 8], [8, 0, 6], [5, 3, 9], [9, 3, 10], [10, 3, 2], [10, 2, 11], [11, 2, 1], [11, 1, 7], [6, 5, 9], [8, 6, 12], [12, 6, 9], [12, 9, 10], [12, 10, 11], [11, 7, 8, 12]]
 private noncomputable def lf_M25_185374424990_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 782, .r18 0 138, .r22 0 4912, .r2 1 316, .r20 1 941, .r19 1 194, .r22 1
@@ -2731,10 +2785,14 @@ private noncomputable def certC_M25_185374424990 : DenseTreeCertC :=
   (.quad 0 4 5 6 lf_M25_185374424990_0 lf_M25_185374424990_1 lf_M25_185374424990_2
     lf_M25_185374424990_3 lf_M25_185374424990_4)
 private theorem okC_M25_185374424990 : checkDenseTreeC L_M25_185374424990 certC_M25_185374424990 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_185374424990`. -/
 noncomputable def cert_M25_185374424990 : DenseTreeCert := certC_M25_185374424990.toDenseTreeCert
 theorem ok_M25_185374424990 : checkDenseTree L_M25_185374424990 cert_M25_185374424990 = true :=
   checkDenseTreeC_sound L_M25_185374424990 certC_M25_185374424990 okC_M25_185374424990
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_175918863322`. -/
 @[expose] noncomputable def L_M25_175918863322 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 8], [8, 0, 6], [5, 3, 9], [9, 3, 2], [9, 2, 10], [10, 2, 11], [11, 2, 1, 7], [11, 7, 8], [6, 5, 12], [12, 5, 9], [10, 11, 13], [13, 11, 8], [13, 8, 6], [13, 6, 12], [12, 9, 10], [10, 13, 12]]
 private noncomputable def lf_M25_175918863322_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 802, .r18 0 238, .r22 0 5037, .r2 1 83, .r20 1 1077, .r19 1 187, .r22 1
@@ -2864,10 +2922,14 @@ private noncomputable def certC_M25_175918863322 : DenseTreeCertC :=
   (.quad 0 4 5 6 lf_M25_175918863322_0 lf_M25_175918863322_1 lf_M25_175918863322_2
     lf_M25_175918863322_3 lf_M25_175918863322_4)
 private theorem okC_M25_175918863322 : checkDenseTreeC L_M25_175918863322 certC_M25_175918863322 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_175918863322`. -/
 noncomputable def cert_M25_175918863322 : DenseTreeCert := certC_M25_175918863322.toDenseTreeCert
 theorem ok_M25_175918863322 : checkDenseTree L_M25_175918863322 cert_M25_175918863322 = true :=
   checkDenseTreeC_sound L_M25_175918863322 certC_M25_175918863322 okC_M25_175918863322
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_M25_100414090850`. -/
 @[expose] noncomputable def L_M25_100414090850 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6, 8], [5, 3, 9], [9, 3, 10], [10, 3, 2], [10, 2, 11], [11, 2, 1, 7], [11, 7, 8], [8, 6, 12], [12, 6, 5], [12, 5, 9], [10, 11, 13], [9, 10, 13], [13, 11, 8], [13, 8, 12], [12, 9, 13]]
 private noncomputable def lf_M25_100414090850_0 : DenseTreeCertC :=
   .leaf false 4 [.r3 1 505, .r3 8 1283, .r3 11 1283, .r3 13 170, .r2 7 1054, .r2 9 3102, .r2 10
@@ -2987,6 +3049,8 @@ private noncomputable def certC_M25_100414090850 : DenseTreeCertC :=
   (.quad 0 4 5 6 lf_M25_100414090850_0 lf_M25_100414090850_1 lf_M25_100414090850_2
     lf_M25_100414090850_3 lf_M25_100414090850_4)
 private theorem okC_M25_100414090850 : checkDenseTreeC L_M25_100414090850 certC_M25_100414090850 = true := by decide +kernel
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_M25_100414090850`. -/
 noncomputable def cert_M25_100414090850 : DenseTreeCert := certC_M25_100414090850.toDenseTreeCert
 theorem ok_M25_100414090850 : checkDenseTree L_M25_100414090850 cert_M25_100414090850 = true :=
   checkDenseTreeC_sound L_M25_100414090850 certC_M25_100414090850 okC_M25_100414090850

@@ -45,12 +45,14 @@ open Kepler.Nli.Engines.RestCompact (RestFormulaCfg restGamma4Target restDerivCo
 
 /-! ## 1. Generalized `gamma4` Target, First Derivative, and `-√Δ · ∂²F/∂y₁²` -/
 
+/-- Real coefficient of one dihedral term in the cutoff-masked concavity target. -/
 noncomputable def caaCoef (gQ : QR) (lm : Fin 6 → Bool) (bIdx : Fin 6) (cB : QR)
     (k : Fin 6) (x : Fin 6 → ℝ) : ℝ :=
   let gR : ℝ := (qrVal gQ : ℝ)
   (if lm k then (gchi0R + x k * gchi1R) * (-gR) else (4 * mm1 / Real.pi) * (-gR))
     + (if k = bIdx then (qrVal cB : ℝ) else 0)
 
+/-- Real score function checked by the affine-arithmetic concavity proof. -/
 noncomputable def caaF (gQ : QR) (lm : Fin 6 → Bool) (bIdx : Fin 6) (cB cC : QR)
     (x : Fin 6 → ℝ) : ℝ :=
   let gR : ℝ := (qrVal gQ : ℝ)
@@ -75,6 +77,7 @@ theorem caaF_eq_restGamma4Target (gQ : QR) (lm : Fin 6 → Bool) (cB cC : QR) (x
   rw [hc 0, hc 1, hc 2, hc 3, hc 4, hc 5]
   simp only [Bool.false_eq_true, ↓reduceIte, add_zero]; rfl
 
+/-- Algebraic contribution to the first-coordinate derivative with its square-root scaling. -/
 noncomputable def caaDerivAlg1 (gQ : QR) (lm : Fin 6 → Bool) (bIdx : Fin 6) (cB : QR)
     (x : Fin 6 → ℝ) : ℝ :=
   let gR : ℝ := (qrVal gQ : ℝ)
@@ -86,12 +89,14 @@ noncomputable def caaDerivAlg1 (gQ : QR) (lm : Fin 6 → Bool) (bIdx : Fin 6) (c
         - (cd 0 * x 0 * dXPartY 2 x + cd 5 * x 5 * dXPartY 3 x) * Ua⁻¹)
         - (cd 2 * x 2 * dXPartY 0 x + cd 3 * x 3 * dXPartY 5 x) * Ub⁻¹) * 2
 
+/-- First-coordinate derivative expression including both algebraic and dihedral terms. -/
 noncomputable def caaDeriv1 (gQ : QR) (lm : Fin 6 → Bool) (bIdx : Fin 6) (cB : QR)
     (x : Fin 6 → ℝ) : ℝ :=
   let gR : ℝ := (qrVal gQ : ℝ)
   caaDerivAlg1 gQ lm bIdx cB x / Real.sqrt (deltaXY x)
     + (if lm 1 then gchi1R * (-gR) * dihYPerm 1 x else 0)
 
+/-- Scaled second-derivative expression used to certify the target's concavity. -/
 noncomputable def caaD2Target (gQ : QR) (lm : Fin 6 → Bool) (bIdx : Fin 6) (cB : QR)
     (x : Fin 6 → ℝ) : ℝ :=
   let gR : ℝ := (qrVal gQ : ℝ)

@@ -28,12 +28,14 @@ namespace Kepler.Graphs.StaticCert
 
 /-! ## §1 Auxiliary Scans for `CheckerS7A` -/
 
+/-- Check that no listed boundary contains both vertices. -/
 def noListContainsBoth (u v : Nat) : List (List Nat) → Bool
   | [] => true
   | l :: ls =>
     if natContains u l && natContains v l then false
     else noListContainsBoth u v ls
 
+/-- Accumulate closed-face data and adjacency information. -/
 def scanFinalsGmpAdjAux (vcl : Nat) : List (List Nat) → Nat → Nat → Nat → Nat × Nat × Nat
   | [], fsq, acc, adj => (fsq, acc, adj)
   | [a, b, c] :: fs, fsq, acc, adj =>
@@ -63,6 +65,7 @@ def scanFinalsGmpAdjAux (vcl : Nat) : List (List Nat) → Nat → Nat → Nat �
   | f :: fs, fsq, acc, adj =>
     scanFinalsGmpAdjAux vcl fs (fsq + squanderFaceFast (listLenAux f 0)) acc adj
 
+/-- Accumulate closed-face data and adjacency information. -/
 def scanFinalsGmpAdj (vcl : Nat) (fs : List (List Nat)) : Nat × Nat × Nat :=
   if Nat.ble 16 vcl then
     let (fsq, vc) := scanFinalsGmp fs 0 0
@@ -70,10 +73,12 @@ def scanFinalsGmpAdj (vcl : Nat) (fs : List (List Nat)) : Nat × Nat × Nat :=
   else
     scanFinalsGmpAdjAux vcl fs 0 0 0
 
+/-- Accumulate incidences along a single open face. -/
 def scanHole1Gmp : List Nat → Nat → Nat
   | [], acc => acc
   | v :: vs, acc => scanHole1Gmp vs (acc + pow4v v)
 
+/-- Accumulate incident-open-face counts. -/
 def scanHolesGmp : List (List Nat) → Nat → Nat
   | [], acc => acc
   | [a, b, c] :: hs, acc => scanHolesGmp hs (acc + pow4v a + pow4v b + pow4v c)
@@ -84,15 +89,22 @@ def scanHolesGmp : List (List Nat) → Nat → Nat
 
 /-! ## §2 Pre-Extracted Contact Vertex Info & Contact Pre-Pruner -/
 
+/-- Face incidence and weight information for a potential contact vertex. -/
 structure CVertInfo where
+  /-- Whether the vertex can supply the score obstruction. -/
   ok : Bool
+  /-- Counts of closed incident faces by size. -/
   cnt : VCountP
+  /-- Number of incidences in the other open faces. -/
   hRest : Nat
+  /-- Additional lower-bound contribution for the classified vertex. -/
   boost : Nat
 
+/-- Test whether the vertex is absent from the packed adjacency row. -/
 def adjBitZero (adj v : Nat) : Bool :=
   Nat.beq (Nat.land (Nat.shiftRight adj v) 1) 0
 
+/-- Collect incidence counts and weight data for the listed contact vertices. -/
 def buildCInfoList (nv vc hRestGmp vclExc adjVcl : Nat) (vclOk : Bool) : List Nat → List CVertInfo
   | [] => []
   | v :: vs =>
@@ -103,11 +115,13 @@ def buildCInfoList (nv vc hRestGmp vclExc adjVcl : Nat) (vclOk : Bool) : List Na
       else ⟨false, ⟨0, 0, 0, 0⟩, 0, 0⟩
     info :: buildCInfoList nv vc hRestGmp vclExc adjVcl vclOk vs
 
+/-- Retrieve the incidence record for a contact vertex. -/
 def getCInfo : List CVertInfo → Nat → CVertInfo
   | [], _ => ⟨false, ⟨0, 0, 0, 0⟩, 0, 0⟩
   | x :: _, 0 => x
   | _ :: xs, n + 1 => getCInfo xs n
 
+/-- Increment the incident face count for the given size. -/
 def addFaceToVCount (k : Nat) (c : VCountP) : VCountP :=
   match k with
   | 3 => ⟨c.t + 1, c.q, c.r5, c.r6⟩
@@ -115,6 +129,7 @@ def addFaceToVCount (k : Nat) (c : VCountP) : VCountP :=
   | 5 => ⟨c.t, c.q, c.r5 + 1, c.r6⟩
   | _ => ⟨c.t, c.q, c.r5, c.r6 + 1⟩
 
+/-- Check that all proposed contacts are ruled out by the weight bounds. -/
 def checkContactsKilledS7A (cInfos : List CVertInfo) (m pClose k fsqk effk : Nat) :
     Nat → List (Nat × Nat) → Bool
   | _, [] => false
@@ -133,6 +148,7 @@ def checkContactsKilledS7A (cInfos : List CVertInfo) (m pClose k fsqk effk : Nat
     else
       checkContactsKilledS7A cInfos m pClose k fsqk effk ci rest
 
+/-- Add peeling options after discarding the contacts already ruled out. -/
 def pushSpecsPrePrunedS7A (maxFace : Nat) (P : PeelState) (C : List Nat) (m : Nat)
     (holesRest : List (List Nat)) (c0 c1 fsqP : Nat) (cInfos : List CVertInfo)
     (k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o
@@ -185,6 +201,7 @@ def pushSpecsPrePrunedS7A (maxFace : Nat) (P : PeelState) (C : List Nat) (m : Na
 
 /-! ## §3 Extended Split Engine & Main Loop (`CheckerS7ASpec`) -/
 
+/-- Test whether a completed split is ruled out by one- or two-vertex score bounds. -/
 def outKillS7A (maxFace fsqP : Nat) (vclOk : Bool) (vclExc : Nat)
     (veffOk : Bool) (veffCnt : VCountP) (veffH veffPl : Nat)
     (pairOk : Bool) (veff2Cnt : VCountP) (veff2H veff2Pl : Nat) (k : Nat) : Bool :=
@@ -273,6 +290,7 @@ def runSplitS7ABody (maxFace : Nat) (P : PeelState) (C : List Nat) (m : Nat)
       k3_0c k3_0o k3_1c k3_1o row4.1 row4.2.1 row4.2.2.1 row4.2.2.2.1
       row5.1 row5.2.1 row5.2.2.1 row5.2.2.2.1 row6.1 row6.2.1 row6.2.2.1 row6.2.2.2.1 specs tailFrames)
 
+/-- Replay the proposed split of an open face and update the certificate state. -/
 def runSplitS7A (maxFace : Nat) (P : PeelState) (holeIdx rot vcl veff veff2 : Nat)
     (tailFrames : List StaticDagFrame) : Option (List StaticDagFrame) :=
   if Nat.blt holeIdx (listLenAux P.holes 0) then
@@ -299,6 +317,7 @@ def runSplitS7A (maxFace : Nat) (P : PeelState) (holeIdx rot vcl veff veff2 : Na
       vclOk veffOk pairOk tailFrames
   else none
 
+/-- Check one packed peeling instruction and advance the current state. -/
 def checkPackedStaticStepS7A (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     (w : Nat) (P : PeelState) (rest : List StaticDagFrame) (tbl : StaticCertMap)
     (cont : List StaticDagFrame → StaticCertMap → Bool) : Bool :=
@@ -337,6 +356,7 @@ def checkPackedStaticStepS7A (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
   else
     checkPackedStaticStepS7 maxFace arch archDepth w P rest tbl cont
 
+/-- Replay a bounded sequence of packed peeling instructions. -/
 def checkPackedStaticLoopS7A (maxFace : Nat) (arch : ArchTree) (archDepth : Nat) :
     List Nat → List StaticDagFrame → StaticCertMap → Bool
   | [], st, tbl =>
@@ -355,6 +375,7 @@ def checkPackedStaticLoopS7A (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     | _ => false
   | _ :: _, [], _ => false
 
+/-- Replay the packed peeling proof against the indexed graph archive. -/
 def checkPackedStaticDagS7ASpec (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     (seedEntries : List (Nat × PeelState)) (root : PeelState) (ps : List Nat) : Bool :=
   checkPackedStaticLoopS7A maxFace arch archDepth ps [.todo root] (StaticCertMap.ofList seedEntries)

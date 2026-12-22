@@ -44,15 +44,22 @@ theorem pSh16_eq : (pSh16N : ℝ) = (pSh16I : ℝ) := by norm_num [pSh16N, pSh16
 
 /-! ## 1. Exact `ZP6` Polynomial Ring Evaluation & Base Identities -/
 
+/-- Evaluate the outer coefficient list by Horner's rule. -/
 def evalL {α} (ev : α → ℝ) (x : ℝ) : List α → ℝ
   | [] => 0
   | a :: ps => ev a + x * evalL ev x ps
 
+/-- Evaluate a 1-variable polynomial with integer coefficients as a real value. -/
 def evalZ1 (x6 : ℝ) : ZP1 → ℝ := evalL (fun k : Int => (k : ℝ)) x6
+/-- Evaluate a 2-variable polynomial with integer coefficients as a real value. -/
 def evalZ2 (x5 x6 : ℝ) : ZP2 → ℝ := evalL (evalZ1 x6) x5
+/-- Evaluate a 3-variable polynomial with integer coefficients as a real value. -/
 def evalZ3 (x4 x5 x6 : ℝ) : ZP3 → ℝ := evalL (evalZ2 x5 x6) x4
+/-- Evaluate a 4-variable polynomial with integer coefficients as a real value. -/
 def evalZ4 (x3 x4 x5 x6 : ℝ) : ZP4 → ℝ := evalL (evalZ3 x4 x5 x6) x3
+/-- Evaluate a 5-variable polynomial with integer coefficients as a real value. -/
 def evalZ5 (x2 x3 x4 x5 x6 : ℝ) : ZP5 → ℝ := evalL (evalZ4 x3 x4 x5 x6) x2
+/-- Evaluate a 6-variable polynomial with integer coefficients as a real value. -/
 def evalZ6 (x1 x2 x3 x4 x5 x6 : ℝ) : ZP6 → ℝ := evalL (evalZ5 x2 x3 x4 x5 x6) x1
 
 private theorem evalL_addLT {α} (ev : α → ℝ) (isZ : α → Bool) (add : α → α → α)
@@ -281,6 +288,7 @@ theorem evalZ6_zQ1 (x1 x2 x3 x4 x5 x6 : ℝ) :
 
 /-! ## 2. `2^48` Sign-Magnitude `SN` Arithmetic & Exact `S1..S6` Operations -/
 
+/-- Real value of a signed fixed-scale polynomial coefficient. -/
 noncomputable def snVal : SN → ℝ
   | .pos n => (n : ℝ) / (pS48N : ℝ)
   | .neg n => -(n : ℝ) / (pS48N : ℝ)
@@ -420,11 +428,17 @@ theorem le_mulCeil48 (a b : Nat) :
     _ ≤ ((mulCeil48 a b : Nat) : ℝ) * (pS48N : ℝ) / ((pS48N : ℝ) * (pS48N : ℝ)) := hdiv
     _ = (mulCeil48 a b : ℝ) / (pS48N : ℝ) := by field_simp [ne_of_gt hp]
 
+/-- Evaluate a 1-variable polynomial with scaled signed coefficients as a real value. -/
 noncomputable def evalS1 (u5 : ℝ) : S1 → ℝ := evalL snVal u5
+/-- Evaluate a 2-variable polynomial with scaled signed coefficients as a real value. -/
 noncomputable def evalS2 (u4 u5 : ℝ) : S2 → ℝ := evalL (evalS1 u5) u4
+/-- Evaluate a 3-variable polynomial with scaled signed coefficients as a real value. -/
 noncomputable def evalS3 (u3 u4 u5 : ℝ) : S3 → ℝ := evalL (evalS2 u4 u5) u3
+/-- Evaluate a 4-variable polynomial with scaled signed coefficients as a real value. -/
 noncomputable def evalS4 (u2 u3 u4 u5 : ℝ) : S4 → ℝ := evalL (evalS3 u3 u4 u5) u2
+/-- Evaluate a 5-variable polynomial with scaled signed coefficients as a real value. -/
 noncomputable def evalS5 (u1 u2 u3 u4 u5 : ℝ) : S5 → ℝ := evalL (evalS4 u2 u3 u4 u5) u1
+/-- Evaluate a 6-variable polynomial with scaled signed coefficients as a real value. -/
 noncomputable def evalS6 (u0 u1 u2 u3 u4 u5 : ℝ) : S6 → ℝ := evalL (evalS5 u1 u2 u3 u4 u5) u0
 
 private theorem evalL_zip_add {α} (ev : α → ℝ) (add : α → α → α)
@@ -564,11 +578,17 @@ theorem evalS6_mulLinZS2 (a b : SN) (p : ZP6) (x1 x2 x3 x4 x5 x6 : ℝ) :
 
 /-! ## 3. Total-Degree Invariants -/
 
+/-- Check the total degree bound for a 1-variable polynomial with scaled coefficients. -/
 def hasDegS1 (d : Nat) (p : S1) : Bool := hasDegL (fun _ _ => true) d p
+/-- Check the total degree bound for a 2-variable polynomial with scaled coefficients. -/
 def hasDegS2 (d : Nat) (p : S2) : Bool := hasDegL hasDegS1 d p
+/-- Check the total degree bound for a 3-variable polynomial with scaled coefficients. -/
 def hasDegS3 (d : Nat) (p : S3) : Bool := hasDegL hasDegS2 d p
+/-- Check the total degree bound for a 4-variable polynomial with scaled coefficients. -/
 def hasDegS4 (d : Nat) (p : S4) : Bool := hasDegL hasDegS3 d p
+/-- Check the total degree bound for a 5-variable polynomial with scaled coefficients. -/
 def hasDegS5 (d : Nat) (p : S5) : Bool := hasDegL hasDegS4 d p
+/-- Check the total degree bound for a 6-variable polynomial with scaled coefficients. -/
 def hasDegS6 (d : Nat) (p : S6) : Bool := hasDegL hasDegS5 d p
 
 private theorem hasDegL_nil {α} (hd : Nat → α → Bool) (d : Nat) : hasDegL hd d [] = true := by
@@ -1897,16 +1917,26 @@ private theorem sumShiftSub_add (f g : Nat → Nat) (X : Nat) :
   | 0 => rfl
   | d + 1 => by simp only [sumShiftSub, sumShiftSub_add f g X d]; ring
 
+/-- Propagate the rounding bound for simultaneous shifts in a 2-variable polynomial. -/
 def sh5Err2 (X d : Nat) : Nat := shErrAux (degErr2 X) X d
+/-- Propagate the rounding bound for simultaneous shifts in a 3-variable polynomial. -/
 def sh5Err3 (X d : Nat) : Nat := shErrAux (degErr3 X) X d + sumShiftSub (sh5Err2 X) X d
+/-- Propagate the rounding bound for simultaneous shifts in a 4-variable polynomial. -/
 def sh5Err4 (X d : Nat) : Nat := shErrAux (degErr4 X) X d + sumShiftSub (sh5Err3 X) X d
+/-- Propagate the rounding bound for simultaneous shifts in a 5-variable polynomial. -/
 def sh5Err5 (X d : Nat) : Nat := shErrAux (degErr5 X) X d + sumShiftSub (sh5Err4 X) X d
+/-- Propagate the rounding bound for simultaneous shifts in a 6-variable polynomial. -/
 def sh5Err6 (X d : Nat) : Nat := shErrAux (degErr6 X) X d + sumShiftSub (sh5Err5 X) X d
 
+/-- Propagate the rounding bound for the last-axis shift in a 2-variable polynomial. -/
 def ax5Err2 (X d : Nat) : Nat := sumShiftSub (shiftAllErr1 X) X d
+/-- Propagate the rounding bound for the last-axis shift in a 3-variable polynomial. -/
 def ax5Err3 (X d : Nat) : Nat := sumShiftSub (ax5Err2 X) X d
+/-- Propagate the rounding bound for the last-axis shift in a 4-variable polynomial. -/
 def ax5Err4 (X d : Nat) : Nat := sumShiftSub (ax5Err3 X) X d
+/-- Propagate the rounding bound for the last-axis shift in a 5-variable polynomial. -/
 def ax5Err5 (X d : Nat) : Nat := sumShiftSub (ax5Err4 X) X d
+/-- Propagate the rounding bound for the last-axis shift in a 6-variable polynomial. -/
 def ax5Err6 (X d : Nat) : Nat := sumShiftSub (ax5Err5 X) X d
 
 theorem sh5_add_ax5_eq (X : Nat) : ∀ d, sh5Err6 X d + ax5Err6 X d = shiftAllErr6 X d := by

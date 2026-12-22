@@ -397,6 +397,7 @@ theorem evalScoutTaumAJ_encl (cTan cTau : QR) (sig : Nat) {b : CBox6} {sq : List
 
 /-! ## 3. `W5bSpecSound` & `checkSimTreeW5b` Soundness -/
 
+/-- A checked W5b analytic leaf gives a valid enclosure within the root box. -/
 def W5bSpecSound (sp : W5bSpec) (root : CBox6) (F : (Fin 6 → ℝ) → ℝ) : Prop :=
   ∀ (tags : Nat) (sqrts : List QR) (b : CBox6) (out : SJet56),
     (∀ x, (tBox b).mem x → (tBox root).mem x) →

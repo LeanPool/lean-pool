@@ -780,6 +780,7 @@ theorem cf4_segment_mem_cone {v w x : V3} (hv : v ≠ 0) (hw : w ≠ 0) (hvw : v
   obtain ⟨a, b, ha, hb, -, hx'⟩ := hx
   exact (affGe_0_2_char hv hw hvw x).2 ⟨a, b, ha, hb, hx'.symm⟩
 
+/-- Cross product in the Euclidean coordinates used for the contravening fan. -/
 def cf4Cross (v w : V3) : V3 :=
   (WithLp.toLp 2 (crossProduct (v : Fin 3 → ℝ) (w : Fin 3 → ℝ)) : V3)
 

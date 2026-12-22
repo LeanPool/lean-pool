@@ -32,6 +32,7 @@ open Kepler.Assembly
 open Kepler.Graphs
 open Kepler.Text.Tame.Static
 
+/-- Every state stored in the S7A certificate table is backed by the soundness predicate. -/
 def AllCertTblS7A (maxFace : ℕ) (arch : List (List (List ℕ))) (tbl : TblS7A) : Prop :=
   Map4Wf 4 tbl.low ∧ ∀ slot Q, tblS7AGet tbl slot = some Q → CertifiedS7Azim maxFace arch Q
 

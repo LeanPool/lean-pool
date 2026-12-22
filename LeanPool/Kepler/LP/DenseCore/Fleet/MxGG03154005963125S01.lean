@@ -18,6 +18,7 @@ namespace Kepler.Text.LP.DenseCore.Fleet.MxGG03_154005963125_S01
 
 open Kepler.Text.LP.DenseCore.Core
 
+/-- Graph face cycles in the order used by the certificate for upstream entry `L0`. -/
 @[expose] noncomputable def L0 : List (List Nat) := [[0, 1, 2, 3], [0, 3, 4, 5], [4, 3, 2], [1, 0, 6], [6, 0, 5], [4, 2, 7], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 6], [5, 4, 10], [10, 4, 7], [6, 5, 11], [11, 5, 10], [9, 6, 11], [10, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 11], [11, 10, 12]]
 
 private noncomputable def fs_sh_0 : DenseFaceState := (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1)
@@ -54,6 +55,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_
     .r46 5 7916, .r46 7 7916, .r46 11 7916, .other 0x9ae0534, .other 0x80d8734, .other 0x36f8136,
     .other 0x36f8b36, .other 0x1a08137, .other 0x1a0873a, .other 0x80d813e, .other 0x9ae0b3e, .other
     0x36f8540, .other 0x36f8740, .r147 57 822]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e0 :
     DenseTreeCertC :=
   (.addBig 6 9 1 (.addBig 9 6 11
@@ -91,6 +94,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_
     0x9828734, .other 0x3500136, .other 0x3500b36, .other 0x21d0539, .other 0x982813e, .other
     0x4638b3e, .other 0x3500540, .other 0x3500740, .other 0x1110b53, .other 0x41a0560, .other
     0x40e0b79, .other 0x932178c, .other 0xf7c988c, .other 0xca8378c, .r145 57 3240, .r147 57 3035]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a0 :
     DenseTreeCertC :=
   lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a0_0
@@ -128,6 +133,8 @@ private noncomputable def
     843, .r45 5 3186, .r45 11 1655, .r46 1 7845, .r46 5 7845, .r46 7 7845, .r46 11 7845, .other
     0x9e00534, .other 0x9978734, .other 0x2290136, .other 0x2290b36, .other 0x4d70137, .other
     0x509813e, .other 0x9978b3e, .other 0x2290540, .other 0x2290740, .other 0x77e3e8c]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a0 :
     DenseTreeCertC :=
   lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a0_0
@@ -172,6 +179,8 @@ private noncomputable def
     0x3eae50534, .other 0x3b47c0734, .other 0xd13a0136, .other 0xd13a0b36, .other 0x193638137,
     .other 0x19e5c813e, .other 0x3b47c0b3e, .other 0xd13a0540, .other 0xd13a0740, .other 0xb9250153,
     .other 0x4e85965e, .r147 57 120318, .r148 58 63733, .r148 59 195850]
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e0 :
     DenseTreeCertC :=
@@ -213,6 +222,8 @@ private noncomputable def
     0x1af0540, .other 0x1af0740, .other 0x1b90552, .other 0x4a80b52, .other 0x4fe8153, .other
     0x3f58b53, .other 0x80a268c, .other 0x11f8278c, .other 0xb0faf8c, .other 0x74eb38c, .other
     0xc4a408c]
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a0 :
     DenseTreeCertC :=
@@ -254,6 +265,8 @@ private noncomputable def
     7944, .r46 7 7944, .r46 11 7944, .other 0x9c68534, .other 0x96c0734, .other 0x1e90136, .other
     0x1e90b36, .other 0x4f80137, .other 0x4ce813e, .other 0x96c0b3e, .other 0x1e90540, .other
     0x1e90740, .other 0x34db45e, .other 0x34dbf77, .r148 58 3354, .r148 59 1197]
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e0 :
     DenseTreeCertC :=
@@ -296,6 +309,8 @@ private noncomputable def
     0x3570b36, .other 0x265873a, .other 0x997813e, .other 0x9bb8b3e, .other 0x3570540, .other
     0x3570740, .other 0x5f0b52, .other 0x1d21d5e, .other 0x5578560, .other 0x1e9877, .r147 57 1818,
     .r147 65 1471]
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e0 :
     DenseTreeCertC :=
@@ -337,6 +352,8 @@ private noncomputable def
     7833, .r46 11 7833, .other 0x9d98534, .other 0x9938734, .other 0x2050136, .other 0x2050b36,
     .other 0x4ab0137, .other 0x52f013e, .other 0x9938b3e, .other 0x2050540, .other 0x2050740, .other
     0x5b0552, .r145 64 92, .r147 57 1565, .r147 65 1565, .r148 58 274, .r148 64 360]
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e0
     : DenseTreeCertC :=
@@ -382,6 +399,8 @@ private noncomputable def
     0x8e888739, .other 0x1a762073a, .other 0x3b6eb013e, .other 0x3e76a0b3e, .other 0xd1920540,
     .other 0xd1920740, .other 0x723e9a5e, .other 0x50e31577, .r147 57 115702, .r147 65 115702, .r148
     59 36590, .r148 63 19695, .r148 64 63717]
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e0
     : DenseTreeCertC :=
@@ -423,6 +442,8 @@ private noncomputable def
     .r7 64 70, .r9 64 505, .r13 64 3734, .r45 5 4349, .r45 11 4349, .r46 1 6755, .r46 5 6755, .r46 7
     6755, .r46 11 6755, .other 0xa1f8534, .other 0x5b28734, .other 0x46d0137, .other 0x46d073a,
     .other 0x5b2813e, .other 0xa1f8b3e]
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e0
     : DenseTreeCertC :=
@@ -464,6 +485,8 @@ private noncomputable def
     7833, .r46 11 7833, .other 0x9938534, .other 0x52f0734, .other 0x2050136, .other 0x2050b36,
     .other 0x4ab073a, .other 0x993813e, .other 0x9d98b3e, .other 0x2050540, .other 0x2050740, .other
     0x5b0b52, .r145 57 92, .r147 57 1565, .r147 65 1565, .r148 58 360, .r148 64 274]
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e0
     : DenseTreeCertC :=
@@ -506,6 +529,8 @@ private noncomputable def
     .r46 7 78479, .r46 11 78479, .other 0x62c30534, .other 0x5ff40734, .other 0x16450136, .other
     0x16450b36, .other 0x2ff50137, .other 0x32cd813e, .other 0x5ff40b3e, .other 0x16450540, .other
     0x16450740, .other 0x4eecbf9a, .r145 63 66528, .r147 65 24414, .r148 64 10842]
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t0
     : DenseTreeCertC :=
@@ -548,6 +573,8 @@ private noncomputable def
     0x16450136, .other 0x16450b36, .other 0x2ff5073a, .other 0x5ff4013e, .other 0x62c30b3e, .other
     0x16450540, .other 0x16450740, .other 0x4eecb99a, .r145 57 66528, .r147 57 24414, .r148 58
     10842]
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t0
     : DenseTreeCertC :=
@@ -1570,6 +1597,8 @@ private theorem
     rfl rfl rfl
     sp_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t1_a0_0
     nd_p_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t1_a0_1
+/-- Compressed linear-programming certificate for the branch identified by the replay path in
+this declaration's name. -/
 noncomputable def
     certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a1_e1_a1_a1_b0_e1_a1_e1_e1_e1_e1_e1_e1_t1_t1_a0
     : DenseTreeCertC :=

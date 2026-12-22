@@ -27,17 +27,22 @@ variable {x v u w : V3} {V : Set V3} {E : Set (Set V3)} {v1 w1 : V3}
 
 /-! ## `rconeFan` and the Orthonormal `e`-Frame -/
 
+/-- Open circular cone with apex `x`, axial direction `v - x` and cosine cutoff `h`. -/
 def rconeFan (x v : V3) (h : ℝ) : Set V3 :=
   {y | (y - x) ⬝ᵥ (v - x) > dist y x * dist v x * h}
 
+/-- Cross product in the Euclidean three-space representation. -/
 noncomputable def cross3 (a b : V3) : V3 :=
   WithLp.toLp 2 (crossProduct (a : Fin 3 → ℝ) (b : Fin 3 → ℝ))
 
+/-- Unit frame vector in the axial direction from `x` to `v`. -/
 noncomputable def e3Fan (x v _u : V3) : V3 := (‖v - x‖⁻¹ : ℝ) • (v - x)
 
+/-- Unit frame vector orthogonal to both the axis and the direction from `x` to `u`. -/
 noncomputable def e2Fan (x v u : V3) : V3 :=
   (‖cross3 (e3Fan x v u) (u - x)‖⁻¹ : ℝ) • cross3 (e3Fan x v u) (u - x)
 
+/-- Third oriented frame vector obtained from the other two by cross product. -/
 noncomputable def e1Fan (x v u : V3) : V3 := cross3 (e2Fan x v u) (e3Fan x v u)
 
 theorem TopologyInternal.coe_cross3 (a b : V3) :
@@ -293,6 +298,7 @@ theorem closed_halfline_fan {x v u : V3} (hnc : ¬ Collinear3 x v u) :
 
 /-! ## Unit Sphere and Compact–Closed Separation -/
 
+/-- The unit sphere centered at the selected point. -/
 def ballnormFan (x : V3) : Set V3 := {y | dist x y = 1}
 
 private theorem ballnormFan_eq_sphere (x : V3) : ballnormFan x = Metric.sphere x 1 := by
@@ -368,6 +374,7 @@ theorem exist_fan (hfan : FAN x V E) (hv : v ∉ ({v1, w1} : Set V3))
   exact ⟨h, hh0, fun y1 y2 hy1 hy2 =>
     (hh y2 hy2).trans (by rw [dist_comm]; exact Metric.infDist_le_dist_of_mem hy1)⟩
 
+/-- The union of open balls of the given radius centered on the set. -/
 def ballsetsFan (s : Set V3) (h : ℝ) : Set V3 := {y | ∃ x, dist x y < h ∧ x ∈ s}
 
 theorem exists_ballsets_fan (hfan : FAN x V E) (hv : v ∉ ({v1, w1} : Set V3))
@@ -382,6 +389,7 @@ theorem exists_ballsets_fan (hfan : FAN x V E) (hv : v ∉ ({v1, w1} : Set V3))
   rintro ⟨z, hzd, hzA⟩ hyA2 hyB2
   linarith [hh z y hzA ⟨hyA2, hyB2⟩]
 
+/-- The cone used in the fan topology with nonnegative conic coefficients. -/
 def coneGeFan (x : V3) (s : Set V3) : Set V3 :=
   {y | ∃ a : ℝ, ∃ z : V3, 0 ≤ a ∧ z ∈ s ∧ y = a • (z - x) + x}
 
@@ -501,6 +509,7 @@ theorem inter_is_empty (hfan : FAN x V E) (hv : v ∉ ({v1, w1} : Set V3))
   have hyx : y = x := ((Set.inter_subset_inter_left _ hsub).trans hh) hy
   exact origin_not_in_rcone_fan x v h1 (hyx ▸ hy.1)
 
+/-- Intersection of the dart's fan wedge and a circular cone around its incident vertex. -/
 noncomputable def rwDartFan (x : V3) (V : Set V3) (E : Set (Set V3))
     (p : V3 × V3 × V3 × V3) (h : ℝ) : Set V3 :=
   wDartFan x V E p ∩ rconeFan x p.2.1 h

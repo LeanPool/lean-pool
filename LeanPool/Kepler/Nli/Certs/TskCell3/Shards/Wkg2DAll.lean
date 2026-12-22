@@ -23,8 +23,10 @@ open Kepler.Nli.Engines.RestCompact (RestTree checkRestTreeAnalytic56
 open Kepler.Nli.TskCell3 (cfgXll)
 
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c00`. -/
 noncomputable def box_Wkg2DAll_c00 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨43833817, 15999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c00`. -/
 noncomputable def tree_Wkg2DAll_c00 : RestTree :=
   (.bisect 3 ⟨43833817, 15999999⟩
     (.bisect 0 ⟨86246617, 31999999⟩
@@ -58,8 +60,10 @@ noncomputable def tree_Wkg2DAll_c00 : RestTree :=
 private theorem ok_Wkg2DAll_c00 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c00 tree_Wkg2DAll_c00 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c01`. -/
 noncomputable def box_Wkg2DAll_c01 : CBox6 :=
   ⟨vec6 ⟨43833817, 15999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨89088651, 31999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨43833817, 15999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c01`. -/
 noncomputable def tree_Wkg2DAll_c01 : RestTree :=
   (.bisect 3 ⟨86246617, 31999999⟩
     (.bisect 0 ⟨35351257, 12799999⟩
@@ -81,8 +85,10 @@ noncomputable def tree_Wkg2DAll_c01 : RestTree :=
 private theorem ok_Wkg2DAll_c01 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c01 tree_Wkg2DAll_c01 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c02`. -/
 noncomputable def box_Wkg2DAll_c02 : CBox6 :=
   ⟨vec6 ⟨89088651, 31999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨43833817, 15999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c02`. -/
 noncomputable def tree_Wkg2DAll_c02 : RestTree :=
   (.bisect 3 ⟨86246617, 31999999⟩
     (.bisect 0 ⟨179598319, 63999999⟩
@@ -120,8 +126,10 @@ noncomputable def tree_Wkg2DAll_c02 : RestTree :=
 private theorem ok_Wkg2DAll_c02 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c02 tree_Wkg2DAll_c02 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c03`. -/
 noncomputable def box_Wkg2DAll_c03 : CBox6 :=
   ⟨vec6 ⟨43833817, 15999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨43833817, 15999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨89088651, 31999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c03`. -/
 noncomputable def tree_Wkg2DAll_c03 : RestTree :=
   (.bisect 3 ⟨89088651, 31999999⟩
     (.bisect 0 ⟨35351257, 12799999⟩
@@ -159,8 +167,10 @@ noncomputable def tree_Wkg2DAll_c03 : RestTree :=
 private theorem ok_Wkg2DAll_c03 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c03 tree_Wkg2DAll_c03 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c04`. -/
 noncomputable def box_Wkg2DAll_c04 : CBox6 :=
   ⟨vec6 ⟨89088651, 31999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨43833817, 15999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨179598319, 63999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨89088651, 31999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c04`. -/
 noncomputable def tree_Wkg2DAll_c04 : RestTree :=
   (.bisect 3 ⟨35351257, 12799999⟩
     (.bisect 0 ⟨357775621, 127999999⟩
@@ -186,8 +196,10 @@ noncomputable def tree_Wkg2DAll_c04 : RestTree :=
 private theorem ok_Wkg2DAll_c04 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c04 tree_Wkg2DAll_c04 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c05`. -/
 noncomputable def box_Wkg2DAll_c05 : CBox6 :=
   ⟨vec6 ⟨179598319, 63999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨43833817, 15999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨89088651, 31999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c05`. -/
 noncomputable def tree_Wkg2DAll_c05 : RestTree :=
   (.bisect 3 ⟨35351257, 12799999⟩
     (.bisect 0 ⟨72123531, 25599999⟩
@@ -229,8 +241,10 @@ noncomputable def tree_Wkg2DAll_c05 : RestTree :=
 private theorem ok_Wkg2DAll_c05 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c05 tree_Wkg2DAll_c05 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c06`. -/
 noncomputable def box_Wkg2DAll_c06 : CBox6 :=
   ⟨vec6 ⟨89088651, 31999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨89088651, 31999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨179598319, 63999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c06`. -/
 noncomputable def tree_Wkg2DAll_c06 : RestTree :=
   (.bisect 3 ⟨179598319, 63999999⟩
     (.bisect 0 ⟨357775621, 127999999⟩
@@ -268,8 +282,10 @@ noncomputable def tree_Wkg2DAll_c06 : RestTree :=
 private theorem ok_Wkg2DAll_c06 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c06 tree_Wkg2DAll_c06 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c07`. -/
 noncomputable def box_Wkg2DAll_c07 : CBox6 :=
   ⟨vec6 ⟨179598319, 63999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨89088651, 31999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨72123531, 25599999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨179598319, 63999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c07`. -/
 noncomputable def tree_Wkg2DAll_c07 : RestTree :=
   (.bisect 3 ⟨357775621, 127999999⟩
     (.bisect 0 ⟨719814293, 255999999⟩
@@ -295,8 +311,10 @@ noncomputable def tree_Wkg2DAll_c07 : RestTree :=
 private theorem ok_Wkg2DAll_c07 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c07 tree_Wkg2DAll_c07 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c08`. -/
 noncomputable def box_Wkg2DAll_c08 : CBox6 :=
   ⟨vec6 ⟨72123531, 25599999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨89088651, 31999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨179598319, 63999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c08`. -/
 noncomputable def tree_Wkg2DAll_c08 : RestTree :=
   (.bisect 3 ⟨357775621, 127999999⟩
     (.bisect 0 ⟨722656327, 255999999⟩
@@ -342,8 +360,10 @@ noncomputable def tree_Wkg2DAll_c08 : RestTree :=
 private theorem ok_Wkg2DAll_c08 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c08 tree_Wkg2DAll_c08 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c09`. -/
 noncomputable def box_Wkg2DAll_c09 : CBox6 :=
   ⟨vec6 ⟨179598319, 63999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨179598319, 63999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨72123531, 25599999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c09`. -/
 noncomputable def tree_Wkg2DAll_c09 : RestTree :=
   (.bisect 3 ⟨72123531, 25599999⟩
     (.bisect 0 ⟨719814293, 255999999⟩
@@ -385,8 +405,10 @@ noncomputable def tree_Wkg2DAll_c09 : RestTree :=
 private theorem ok_Wkg2DAll_c09 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c09 tree_Wkg2DAll_c09 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c10`. -/
 noncomputable def box_Wkg2DAll_c10 : CBox6 :=
   ⟨vec6 ⟨72123531, 25599999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨179598319, 63999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨722656327, 255999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨72123531, 25599999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c10`. -/
 noncomputable def tree_Wkg2DAll_c10 : RestTree :=
   (.bisect 3 ⟨719814293, 255999999⟩
     (.bisect 0 ⟨1443891637, 511999999⟩
@@ -412,8 +434,10 @@ noncomputable def tree_Wkg2DAll_c10 : RestTree :=
 private theorem ok_Wkg2DAll_c10 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c10 tree_Wkg2DAll_c10 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c11`. -/
 noncomputable def box_Wkg2DAll_c11 : CBox6 :=
   ⟨vec6 ⟨722656327, 255999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨179598319, 63999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨72123531, 25599999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c11`. -/
 noncomputable def tree_Wkg2DAll_c11 : RestTree :=
   (.bisect 3 ⟨719814293, 255999999⟩
     (.bisect 0 ⟨1446733671, 511999999⟩
@@ -455,8 +479,10 @@ noncomputable def tree_Wkg2DAll_c11 : RestTree :=
 private theorem ok_Wkg2DAll_c11 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c11 tree_Wkg2DAll_c11 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c12`. -/
 noncomputable def box_Wkg2DAll_c12 : CBox6 :=
   ⟨vec6 ⟨72123531, 25599999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨72123531, 25599999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨722656327, 255999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c12`. -/
 noncomputable def tree_Wkg2DAll_c12 : RestTree :=
   (.bisect 3 ⟨722656327, 255999999⟩
     (.bisect 0 ⟨1443891637, 511999999⟩
@@ -492,8 +518,10 @@ noncomputable def tree_Wkg2DAll_c12 : RestTree :=
 private theorem ok_Wkg2DAll_c12 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c12 tree_Wkg2DAll_c12 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c13`. -/
 noncomputable def box_Wkg2DAll_c13 : CBox6 :=
   ⟨vec6 ⟨722656327, 255999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨72123531, 25599999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨722656327, 255999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c13`. -/
 noncomputable def tree_Wkg2DAll_c13 : RestTree :=
   (.bisect 0 ⟨1446733671, 511999999⟩
     (.bisect 3 ⟨1443891637, 511999999⟩
@@ -535,8 +563,10 @@ noncomputable def tree_Wkg2DAll_c13 : RestTree :=
 private theorem ok_Wkg2DAll_c13 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c13 tree_Wkg2DAll_c13 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c14`. -/
 noncomputable def box_Wkg2DAll_c14 : CBox6 :=
   ⟨vec6 ⟨722656327, 255999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨722656327, 255999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨1446733671, 511999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c14`. -/
 noncomputable def tree_Wkg2DAll_c14 : RestTree :=
   (.bisect 3 ⟨1446733671, 511999999⟩
     (.bisect 0 ⟨115681853, 40959999⟩
@@ -562,8 +592,10 @@ noncomputable def tree_Wkg2DAll_c14 : RestTree :=
 private theorem ok_Wkg2DAll_c14 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c14 tree_Wkg2DAll_c14 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c15`. -/
 noncomputable def box_Wkg2DAll_c15 : CBox6 :=
   ⟨vec6 ⟨1446733671, 511999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨722656327, 255999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨1446733671, 511999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c15`. -/
 noncomputable def tree_Wkg2DAll_c15 : RestTree :=
   (.bisect 0 ⟨2894888359, 1023999999⟩
     (.bisect 3 ⟨115681853, 40959999⟩
@@ -591,8 +623,10 @@ noncomputable def tree_Wkg2DAll_c15 : RestTree :=
 private theorem ok_Wkg2DAll_c15 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c15 tree_Wkg2DAll_c15 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_c16`. -/
 noncomputable def box_Wkg2DAll_c16 : CBox6 :=
   ⟨vec6 ⟨1446733671, 511999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨1446733671, 511999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_c16`. -/
 noncomputable def tree_Wkg2DAll_c16 : RestTree :=
   (.bisect 0 ⟨2894888359, 1023999999⟩
     (.bisect 3 ⟨2894888359, 1023999999⟩
@@ -636,119 +670,153 @@ noncomputable def tree_Wkg2DAll_c16 : RestTree :=
 private theorem ok_Wkg2DAll_c16 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_c16 tree_Wkg2DAll_c16 = true := by
   decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n0`. -/
 noncomputable def box_Wkg2DAll_n0 : CBox6 :=
   ⟨vec6 ⟨6627, 2499⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩ ⟨201, 99⟩
     ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n1`. -/
 noncomputable def box_Wkg2DAll_n1 : CBox6 :=
   ⟨vec6 ⟨43833817, 15999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n2`. -/
 noncomputable def box_Wkg2DAll_n2 : CBox6 :=
   ⟨vec6 ⟨43833817, 15999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨6627, 2499⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417, 7999999⟩
     ⟨201, 99⟩ ⟨2, 0⟩ ⟨43833817, 15999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n2`. -/
 noncomputable def tree_Wkg2DAll_n2 : RestTree :=
   .bisect 0 ⟨89088651, 31999999⟩ tree_Wkg2DAll_c01 tree_Wkg2DAll_c02
 private theorem ok_Wkg2DAll_n2 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n2 tree_Wkg2DAll_n2 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c01 box_Wkg2DAll_c02 (by decide +kernel) ok_Wkg2DAll_c01 ok_Wkg2DAll_c02
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n3`. -/
 noncomputable def box_Wkg2DAll_n3 : CBox6 :=
   ⟨vec6 ⟨43833817, 15999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨43833817, 15999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n4`. -/
 noncomputable def box_Wkg2DAll_n4 : CBox6 :=
   ⟨vec6 ⟨89088651, 31999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨43833817, 15999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n5`. -/
 noncomputable def box_Wkg2DAll_n5 : CBox6 :=
   ⟨vec6 ⟨89088651, 31999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨43833817, 15999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨89088651, 31999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n5`. -/
 noncomputable def tree_Wkg2DAll_n5 : RestTree :=
   .bisect 0 ⟨179598319, 63999999⟩ tree_Wkg2DAll_c04 tree_Wkg2DAll_c05
 private theorem ok_Wkg2DAll_n5 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n5 tree_Wkg2DAll_n5 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c04 box_Wkg2DAll_c05 (by decide +kernel) ok_Wkg2DAll_c04 ok_Wkg2DAll_c05
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n6`. -/
 noncomputable def box_Wkg2DAll_n6 : CBox6 :=
   ⟨vec6 ⟨89088651, 31999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨89088651, 31999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n7`. -/
 noncomputable def box_Wkg2DAll_n7 : CBox6 :=
   ⟨vec6 ⟨179598319, 63999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨89088651, 31999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n8`. -/
 noncomputable def box_Wkg2DAll_n8 : CBox6 :=
   ⟨vec6 ⟨179598319, 63999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨89088651, 31999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨179598319, 63999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n8`. -/
 noncomputable def tree_Wkg2DAll_n8 : RestTree :=
   .bisect 0 ⟨72123531, 25599999⟩ tree_Wkg2DAll_c07 tree_Wkg2DAll_c08
 private theorem ok_Wkg2DAll_n8 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n8 tree_Wkg2DAll_n8 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c07 box_Wkg2DAll_c08 (by decide +kernel) ok_Wkg2DAll_c07 ok_Wkg2DAll_c08
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n9`. -/
 noncomputable def box_Wkg2DAll_n9 : CBox6 :=
   ⟨vec6 ⟨179598319, 63999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨179598319, 63999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n10`. -/
 noncomputable def box_Wkg2DAll_n10 : CBox6 :=
   ⟨vec6 ⟨72123531, 25599999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨179598319, 63999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n11`. -/
 noncomputable def box_Wkg2DAll_n11 : CBox6 :=
   ⟨vec6 ⟨72123531, 25599999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨179598319, 63999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨72123531, 25599999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n11`. -/
 noncomputable def tree_Wkg2DAll_n11 : RestTree :=
   .bisect 0 ⟨722656327, 255999999⟩ tree_Wkg2DAll_c10 tree_Wkg2DAll_c11
 private theorem ok_Wkg2DAll_n11 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n11 tree_Wkg2DAll_n11 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c10 box_Wkg2DAll_c11 (by decide +kernel) ok_Wkg2DAll_c10 ok_Wkg2DAll_c11
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n12`. -/
 noncomputable def box_Wkg2DAll_n12 : CBox6 :=
   ⟨vec6 ⟨72123531, 25599999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨72123531, 25599999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n13`. -/
 noncomputable def box_Wkg2DAll_n13 : CBox6 :=
   ⟨vec6 ⟨722656327, 255999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨72123531, 25599999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6 ⟨22627417,
     7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n14`. -/
 noncomputable def box_Wkg2DAll_n14 : CBox6 :=
   ⟨vec6 ⟨722656327, 255999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨722656327, 255999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6
     ⟨22627417, 7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll_n15`. -/
 noncomputable def box_Wkg2DAll_n15 : CBox6 :=
   ⟨vec6 ⟨1446733671, 511999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨722656327, 255999999⟩ ⟨2, 0⟩ ⟨2, 0⟩, vec6
     ⟨22627417, 7999999⟩ ⟨201, 99⟩ ⟨2, 0⟩ ⟨22627417, 7999999⟩ ⟨2, 0⟩ ⟨2, 0⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n15`. -/
 noncomputable def tree_Wkg2DAll_n15 : RestTree :=
   .bisect 3 ⟨1446733671, 511999999⟩ tree_Wkg2DAll_c15 tree_Wkg2DAll_c16
 private theorem ok_Wkg2DAll_n15 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n15 tree_Wkg2DAll_n15 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c15 box_Wkg2DAll_c16 (by decide +kernel) ok_Wkg2DAll_c15 ok_Wkg2DAll_c16
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n14`. -/
 noncomputable def tree_Wkg2DAll_n14 : RestTree :=
   .bisect 0 ⟨1446733671, 511999999⟩ tree_Wkg2DAll_c14 tree_Wkg2DAll_n15
 private theorem ok_Wkg2DAll_n14 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n14 tree_Wkg2DAll_n14 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c14 box_Wkg2DAll_n15 (by decide +kernel) ok_Wkg2DAll_c14 ok_Wkg2DAll_n15
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n13`. -/
 noncomputable def tree_Wkg2DAll_n13 : RestTree :=
   .bisect 3 ⟨722656327, 255999999⟩ tree_Wkg2DAll_c13 tree_Wkg2DAll_n14
 private theorem ok_Wkg2DAll_n13 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n13 tree_Wkg2DAll_n13 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c13 box_Wkg2DAll_n14 (by decide +kernel) ok_Wkg2DAll_c13 ok_Wkg2DAll_n14
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n12`. -/
 noncomputable def tree_Wkg2DAll_n12 : RestTree :=
   .bisect 0 ⟨722656327, 255999999⟩ tree_Wkg2DAll_c12 tree_Wkg2DAll_n13
 private theorem ok_Wkg2DAll_n12 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n12 tree_Wkg2DAll_n12 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c12 box_Wkg2DAll_n13 (by decide +kernel) ok_Wkg2DAll_c12 ok_Wkg2DAll_n13
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n10`. -/
 noncomputable def tree_Wkg2DAll_n10 : RestTree :=
   .bisect 3 ⟨72123531, 25599999⟩ tree_Wkg2DAll_n11 tree_Wkg2DAll_n12
 private theorem ok_Wkg2DAll_n10 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n10 tree_Wkg2DAll_n10 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_n11 box_Wkg2DAll_n12 (by decide +kernel) ok_Wkg2DAll_n11 ok_Wkg2DAll_n12
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n9`. -/
 noncomputable def tree_Wkg2DAll_n9 : RestTree :=
   .bisect 0 ⟨72123531, 25599999⟩ tree_Wkg2DAll_c09 tree_Wkg2DAll_n10
 private theorem ok_Wkg2DAll_n9 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n9 tree_Wkg2DAll_n9 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c09 box_Wkg2DAll_n10 (by decide +kernel) ok_Wkg2DAll_c09 ok_Wkg2DAll_n10
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n7`. -/
 noncomputable def tree_Wkg2DAll_n7 : RestTree :=
   .bisect 3 ⟨179598319, 63999999⟩ tree_Wkg2DAll_n8 tree_Wkg2DAll_n9
 private theorem ok_Wkg2DAll_n7 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n7 tree_Wkg2DAll_n7 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_n8 box_Wkg2DAll_n9 (by decide +kernel) ok_Wkg2DAll_n8 ok_Wkg2DAll_n9
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n6`. -/
 noncomputable def tree_Wkg2DAll_n6 : RestTree :=
   .bisect 0 ⟨179598319, 63999999⟩ tree_Wkg2DAll_c06 tree_Wkg2DAll_n7
 private theorem ok_Wkg2DAll_n6 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n6 tree_Wkg2DAll_n6 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c06 box_Wkg2DAll_n7 (by decide +kernel) ok_Wkg2DAll_c06 ok_Wkg2DAll_n7
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n4`. -/
 noncomputable def tree_Wkg2DAll_n4 : RestTree :=
   .bisect 3 ⟨89088651, 31999999⟩ tree_Wkg2DAll_n5 tree_Wkg2DAll_n6
 private theorem ok_Wkg2DAll_n4 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n4 tree_Wkg2DAll_n4 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_n5 box_Wkg2DAll_n6 (by decide +kernel) ok_Wkg2DAll_n5 ok_Wkg2DAll_n6
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n3`. -/
 noncomputable def tree_Wkg2DAll_n3 : RestTree :=
   .bisect 0 ⟨89088651, 31999999⟩ tree_Wkg2DAll_c03 tree_Wkg2DAll_n4
 private theorem ok_Wkg2DAll_n3 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n3 tree_Wkg2DAll_n3 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c03 box_Wkg2DAll_n4 (by decide +kernel) ok_Wkg2DAll_c03 ok_Wkg2DAll_n4
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n1`. -/
 noncomputable def tree_Wkg2DAll_n1 : RestTree :=
   .bisect 3 ⟨43833817, 15999999⟩ tree_Wkg2DAll_n2 tree_Wkg2DAll_n3
 private theorem ok_Wkg2DAll_n1 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n1 tree_Wkg2DAll_n1 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_n2 box_Wkg2DAll_n3 (by decide +kernel) ok_Wkg2DAll_n2 ok_Wkg2DAll_n3
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll_n0`. -/
 noncomputable def tree_Wkg2DAll_n0 : RestTree :=
   .bisect 0 ⟨43833817, 15999999⟩ tree_Wkg2DAll_c00 tree_Wkg2DAll_n1
 private theorem ok_Wkg2DAll_n0 : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll_n0 tree_Wkg2DAll_n0 = true :=
   checkRestTreeAnalytic56_bisect_eq box_Wkg2DAll_c00 box_Wkg2DAll_n1 (by decide +kernel) ok_Wkg2DAll_c00 ok_Wkg2DAll_n1
+/-- Six-coordinate rational domain for upstream entry `box_Wkg2DAll`. -/
 noncomputable def box_Wkg2DAll : CBox6 := box_Wkg2DAll_n0
+/-- Interval proof tree for the residual inequality for upstream entry `tree_Wkg2DAll`. -/
 noncomputable def tree_Wkg2DAll : RestTree := tree_Wkg2DAll_n0
 theorem ok_Wkg2DAll : checkRestTreeAnalytic56 [.gamma4 cfgXll] [] [(⟨0, by decide⟩, ⟨3, by decide⟩)] .id box_Wkg2DAll tree_Wkg2DAll = true :=
   ok_Wkg2DAll_n0

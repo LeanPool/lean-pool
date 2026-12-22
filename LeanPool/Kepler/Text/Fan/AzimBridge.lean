@@ -89,9 +89,11 @@ def finProdEquiv (m n : ℕ) : Fin m × Fin n ≃ Fin (m * n) where
 
 /-! ## `_p4` copies of external flyspeck defs -/
 
+/-- The kth iterate returns each point and no positive smaller iterate does. -/
 def hasOrders_p4 {α : Type*} (f : α → α) (k : ℕ) : Prop :=
   (∀ i, 0 < i → i < k → f^[i] ≠ id) ∧ f^[k] = id
 
+/-- Associate a hypermap to a valid fan, using an empty fallback when the fan conditions fail. -/
 noncomputable def hyp_p4 (x : V3) (V : Set V3) (E : Set (Set V3)) :
     Hypermap (V3 × V3) := by
   classical
@@ -102,9 +104,11 @@ noncomputable def hyp_p4 (x : V3) (V : Set V3) (E : Set (Set V3)) :
         edgeMap_permutes := fun x _ => rfl, nodeMap_permutes := fun x _ => rfl,
         faceMap_permutes := fun x _ => rfl, comp_eq_one := by simp }
 
+/-- The darts reached by nonnegative iterates of the face permutation from the given dart. -/
 noncomputable def face_p4 (H : Hypermap (V3 × V3)) (p : V3 × V3) : Set (V3 × V3) :=
   {y | y ∈ (H.darts : Set (V3 × V3)) ∧ ∃ n : ℕ, H.faceMap^[n] p = y}
 
+/-- The dart count and orbit conditions of a local dihedral hypermap with two faces of size k. -/
 def dih2k_p4 (H : Hypermap (V3 × V3)) (k : ℕ) : Prop :=
   H.darts.card = 2 * k ∧
     (∀ p ∈ H.darts, (↑H.darts : Set (V3 × V3))
@@ -113,6 +117,7 @@ def dih2k_p4 (H : Hypermap (V3 × V3)) (k : ℕ) : Prop :=
     hasOrders_p4 (H.edgeMap : V3 × V3 → V3 × V3) 2 ∧
     hasOrders_p4 (H.nodeMap : V3 × V3 → V3 × V3) 2
 
+/-- A local fan with the specified face and the corresponding dihedral hypermap structure. -/
 def localFan_p4 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) : Prop :=
   FAN 0 V E ∧
     (∃ p ∈ (hyp_p4 0 V E).darts, FF = face_p4 (hyp_p4 0 V E) p) ∧
@@ -120,6 +125,7 @@ def localFan_p4 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) : Prop :=
 
 /-! ## The section-1 definitions (dih2k.hl:42-124) -/
 
+/-- The cyclic successor of an index in a finite orbit. -/
 def finNext {m : ℕ} (i : Fin m) : Fin m :=
   ⟨(i.val + 1) % m, Nat.mod_lt _ (lt_of_le_of_lt (Nat.zero_le _) i.isLt)⟩
 

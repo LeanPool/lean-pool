@@ -1004,6 +1004,7 @@ namespace Kepler.Text
 open Kepler.Geom Set MeasureTheory
 
 open Classical in
+/-- Edge contribution to the Marchal cell score, weighted by its dihedral angle. -/
 noncomputable def gammaY (V : Set V3) (X : Set V3) (f : ℝ → ℝ) : Set V3 → ℝ :=
   fun e => if e ∈ edgeX V X then
     dihX V X (pairOf e) * f (hl [(pairOf e).1, (pairOf e).2])

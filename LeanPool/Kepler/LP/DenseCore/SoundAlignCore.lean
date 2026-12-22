@@ -33,20 +33,24 @@ open Kepler.Text.LP.DenseCore.Sound
 
 /-! ## §1 Precision dispatch & direct `mSatRX` / `PNTree8.StepBound` bridge -/
 
+/-- Sign and precision-dependent magnitudes of a row's right-hand side. -/
 inductive RhsMode where
   | zero : RhsMode
   | pos  : Nat → Nat → Nat → Nat → Nat → RhsMode
   | neg  : Nat → Nat → Nat → Nat → Nat → RhsMode
 
+/-- Signed right-hand side at the selected precision. -/
 @[inline] noncomputable def RhsMode.intRhs (p : Nat) : RhsMode → Int
   | .zero => 0
   | .pos v3 v4 v5 v6 v7 => (selP p v3 v4 v5 v6 v7 : Int)
   | .neg v3 v4 v5 v6 v7 => -(selP p v3 v4 v5 v6 v7 : Int)
 
+/-- Add a positive row right-hand side to the positive accumulator. -/
 @[inline] noncomputable def RhsMode.nextGp (p mult gp : Nat) : RhsMode → Nat
   | .pos v3 v4 v5 v6 v7 => Nat.add gp (Nat.mul mult (selP p v3 v4 v5 v6 v7))
   | _ => gp
 
+/-- Add the magnitude of a negative row right-hand side to the negative accumulator. -/
 @[inline] noncomputable def RhsMode.nextGn (p mult gn : Nat) : RhsMode → Nat
   | .neg v3 v4 v5 v6 v7 => Nat.add gn (Nat.mul mult (selP p v3 v4 v5 v6 v7))
   | _ => gn
@@ -65,18 +69,28 @@ theorem rhsMode_diff (p mult gp gn : Nat) (rm : RhsMode) :
       nat_add_eq, nat_mul_eq, Nat.cast_add, Nat.cast_mul, Int.cast_neg, Int.cast_natCast]
     ring
 
+/-- Apply the recorded sign to an unsigned coefficient. -/
 @[inline] def signedInt (isPos : Bool) (c : Nat) : Int :=
   if isPos then (c : Int) else -(c : Int)
 
+/-- Variable, coefficient sign, and five precision choices for one row term. -/
 structure AlignTermSpec (V : Type) where
+  /-- Variable selected by this term. -/
   var : V
+  /-- True for a nonnegative coefficient. -/
   isPos : Bool
+  /-- Unsigned coefficient at decimal precision 3. -/
   c3 : Nat
+  /-- Unsigned coefficient at decimal precision 4. -/
   c4 : Nat
+  /-- Unsigned coefficient at decimal precision 5. -/
   c5 : Nat
+  /-- Unsigned coefficient at decimal precision 6. -/
   c6 : Nat
+  /-- Unsigned coefficient at decimal precision 7. -/
   c7 : Nat
 
+/-- Accumulate the signed integer coefficients of a row into the dense tree. -/
 noncomputable def applySpec {V : Type} (idOf : V → Nat) (p mult : Nat) (t : PNTree8) :
     List (AlignTermSpec V) → PNTree8
   | [] => t
@@ -86,6 +100,7 @@ noncomputable def applySpec {V : Type} (idOf : V → Nat) (p mult : Nat) (t : PN
               else PNTree8.addN (idOf a.var) d t
     applySpec idOf p mult t1 rest
 
+/-- Evaluate the scaled signed terms against a real variable assignment. -/
 noncomputable def specSum {V : Type} (P : LpVarX → ℝ) (varOf : V → LpVarX) (p mult : Nat) :
     List (AlignTermSpec V) → ℝ
   | [] => 0
@@ -152,6 +167,7 @@ private theorem specSum_le_rhs_of_forall2 {V : Type} (P : LpVarX → ℝ) (hP : 
         rw [ha.1, hp2] <;> linarith
     linarith
 
+/-- Verify variable alignment and outward coefficient and right-hand-side bounds. -/
 def RowAlignOk {V : Type} (varOf : GraphData → Nat → V → LpVarX)
     (fam : FamX) (spec : List (AlignTermSpec V)) (rm : RhsMode) : Prop :=
   ∀ p, 3 ≤ p → p ≤ 7 → ∀ g i,
@@ -191,6 +207,7 @@ theorem stepBound_applySpec_of_mSatRX
 
 /-! ## §2 Variable tables & cache-table alignment wrappers -/
 
+/-- Variables addressable from an indexed dart in a triangular face. -/
 inductive Dk3Var where
   | y1 | y2 | y3 | y4 | y5 | y6 | y4prv
   | az1 | az2 | az3 | rh1 | rh2 | rh3
@@ -198,6 +215,7 @@ inductive Dk3Var where
   | oppNextY2 | oppNextY6 | oppNextAz
   | yapexY5 | yapexY6
 
+/-- Look up a cached variable index for the triangular dart. -/
 @[inline] def dk3Id (d3 : DenseD3Info) : Dk3Var → Nat
   | .y1 => d3.y1Id | .y2 => d3.y2Id | .y3 => d3.y3Id
   | .y4 => d3.y4Id | .y5 => d3.y5Id | .y6 => d3.y6Id | .y4prv => d3.y6Id
@@ -207,6 +225,7 @@ inductive Dk3Var where
   | .oppNextY2 => d3.oppNextY2Id | .oppNextY6 => d3.oppNextY6Id | .oppNextAz => d3.oppNextAzId
   | .yapexY5 => d3.yapexY5Id | .yapexY6 => d3.yapexY6Id
 
+/-- Interpret a triangular dart variable in the geometric LP model. -/
 @[inline] def dk3Var (g : GraphData) (i : Nat) : Dk3Var → LpVarX
   | .y1 => .inl (.y1 (dk g 3 i)) | .y2 => .inl (.y2 (dk g 3 i)) | .y3 => .inl (.y3 (dk g 3 i))
   | .y4 => .inl (.y4 (dk g 3 i)) | .y5 => .inl (.y5 (dk g 3 i)) | .y6 => .inl (.y6 (dk g 3 i))
@@ -253,15 +272,18 @@ theorem align_dk3 {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGraphCache
     · rw [ite_eq_right hgrd] at hstep; cases hstep
   · rw [ite_eq_right (by simp [Nat.blt_eq, hi])] at hstep; cases hstep
 
+/-- Variables addressable from an indexed dart in a quadrilateral face. -/
 inductive Dk4Var where
   | y1 | y2 | y3 | y5 | y6 | y5Prev | y6Prev | y5Next | y6Next | az | tau
 
+/-- Look up a cached variable index for the quadrilateral dart. -/
 @[inline] def dk4Id (d4 : DenseD4Info) : Dk4Var → Nat
   | .y1 => d4.y1Id | .y2 => d4.y2Id | .y3 => d4.y3Id | .y5 => d4.y5Id | .y6 => d4.y6Id
   | .y5Prev => d4.y5PrevId | .y6Prev => d4.y6PrevId | .y5Next => d4.y5NextId | .y6Next =>
     d4.y6NextId
   | .az => d4.azId | .tau => d4.tauId
 
+/-- Interpret a quadrilateral dart variable in the geometric LP model. -/
 @[inline] def dk4Var (g : GraphData) (i : Nat) : Dk4Var → LpVarX
   | .y1 => .inl (.y1 (dk g 4 i)) | .y2 => .inl (.y2 (dk g 4 i)) | .y3 => .inl (.y3 (dk g 4 i))
   | .y5 => .inl (.y5 (dk g 4 i)) | .y6 => .inl (.y6 (dk g 4 i))
@@ -300,12 +322,15 @@ theorem align_dk4 {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGraphCache
     · rw [ite_eq_right hgrd] at hstep; cases hstep
   · rw [ite_eq_right (by simp [Nat.blt_eq, hi])] at hstep; cases hstep
 
+/-- Length and angle variables addressable from a dart. -/
 inductive DartVar where | y1 | y2 | y3 | y5 | y6 | az | rh
 
+/-- Look up a cached variable index for the dart. -/
 @[inline] def dartId (di : DenseDartInfo) : DartVar → Nat
   | .y1 => di.y1Id | .y2 => di.y2Id | .y3 => di.y3Id | .y5 => di.y5Id | .y6 => di.y6Id
   | .az => di.azId | .rh => di.rhId
 
+/-- Interpret a dart variable in the geometric LP model. -/
 @[inline] def dartVar (g : GraphData) (i : Nat) : DartVar → LpVarX
   | .y1 => .inl (.y1 (dr g i)) | .y2 => .inl (.y2 (dr g i)) | .y3 => .inl (.y3 (dr g i))
   | .y5 => .inl (.y5 (dr g i)) | .y6 => .inl (.y6 (dr g i))
@@ -356,11 +381,14 @@ theorem align_dart_unguarded {st : LpGeoState} {fs : DenseFaceState} {dgc : Dens
   align_dart hcv p hp i mult t gp gn t' gp' gn' (grd := true) hok
     (by simpa only [↓reduceIte] using hstep) (fun hi _ => hreal hi)
 
+/-- Radial length, scale, and weight variables addressable from a node. -/
 inductive NodeVar where | yn | ln | rho
+/-- Look up a cached variable index for the node. -/
 @[inline] def nodeId (ni : DenseNodeInfo) : NodeVar → Nat
   | .yn => ni.ynId
   | .ln => ni.lnId
   | .rho => ni.rhoId
+/-- Interpret a node variable in the geometric LP model. -/
 @[inline] def nodeVar (g : GraphData) (i : Nat) : NodeVar → LpVarX
   | .yn => .inl (.yn (el g i)) | .ln => .inl (.ln (el g i)) | .rho => .inl (.rho (el g i))
 
@@ -390,8 +418,11 @@ theorem align_node {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGraphCach
       (fun a _ => nodeVar_spec hcv hi a.var) hok (hreal hi)
   · rw [ite_eq_right (by simp [Nat.blt_eq, hi])] at hstep; cases hstep
 
+/-- Variables addressable from an indexed dart in a pentagonal face. -/
 inductive Dk5Var where | tau
+/-- Look up a cached variable index for the pentagonal dart. -/
 @[inline] def dk5Id (d5 : DenseD5Info) : Dk5Var → Nat | .tau => d5.tauId
+/-- Interpret a pentagonal dart variable in the geometric LP model. -/
 @[inline] def dk5Var (g : GraphData) (i : Nat) : Dk5Var → LpVarX | .tau => .inl (.tau (g.faceOf (dk
   g 5 i)))
 
@@ -418,8 +449,11 @@ theorem align_dk5_tau {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGraphC
     · rw [ite_eq_right hgrd] at hstep; cases hstep
   · rw [ite_eq_right (by simp [Nat.blt_eq, hi])] at hstep; cases hstep
 
+/-- Variables addressable from an indexed dart in a hexagonal face. -/
 inductive Dk6Var where | tau
+/-- Look up a cached variable index for the hexagonal dart. -/
 @[inline] def dk6Id (d6 : DenseD6Info) : Dk6Var → Nat | .tau => d6.tauId
+/-- Interpret a hexagonal dart variable in the geometric LP model. -/
 @[inline] def dk6Var (g : GraphData) (i : Nat) : Dk6Var → LpVarX | .tau => .inl (.tau (g.faceOf (dk
   g 6 i)))
 
@@ -696,6 +730,7 @@ theorem align_tau_sum_neg {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGr
 
 /-! ## §4 Compact tactics & 88 scalar `RowAlignOk` proofs -/
 
+/-- Check a rational row's coefficient bounds at each supported precision. -/
 macro "prove_rat_row_ok" : tactic => `(tactic| (
   intro p h3 h7 g i
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
@@ -704,6 +739,7 @@ macro "prove_rat_row_ok" : tactic => `(tactic| (
       selP, signedInt, RhsMode.intRhs, dk3Var, dk4Var, dartVar, nodeVar, dk5Var, dk6Var] <;>
     norm_num))
 
+/-- Check a row involving square root of eight using its certified rational bounds. -/
 macro "prove_s8_row_ok" : tactic => `(tactic| (
   intro p h3 h7 g i
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega

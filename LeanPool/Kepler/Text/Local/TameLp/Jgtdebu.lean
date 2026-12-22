@@ -146,57 +146,81 @@ theorem faceInjOn_of_node {α : Type*} [DecidableEq α] {H : Hypermap α}
 
 /-! ## 1. Primitive Tame Definitions (`tame_defs.hl`) -/
 
+/-- Edges connecting distinct packing centers at distance at most twice h₀. -/
 def ESTD (V : Set V3) : Set (Set V3) :=
   {e | ∃ v w : V3, e = {v, w} ∧ v ∈ V ∧ w ∈ V ∧ v ≠ w ∧ dist v w ≤ 2 * h0}
+/-- Contact edges joining centers at distance exactly two. -/
 def ECTC (V : Set V3) : Set (Set V3) :=
   {e | ∃ v w : V3, e = {v, w} ∧ v ∈ V ∧ w ∈ V ∧ v ≠ w ∧ dist v w = 2}
 open Classical in
+/-- Sum of the radial weight over the packing centers of a finite vertex set. -/
 noncomputable def scriptL (V : Set V3) : ℝ :=
   if h : V.Finite then Finset.sum h.toFinset (fun v => lmfun (‖v‖ / 2)) else 0
+/-- Annular extremal packing violating the radial weight bound with the established surround
+constraints. -/
 def Contravening (V : Set V3) : Prop :=
   Packing V ∧ V ⊆ ballAnnulus ∧ scriptL V > 12 ∧
     (∀ W : Set V3, Packing W → W ⊆ ballAnnulus → scriptL W ≤ scriptL V) ∧
     (V.ncard = 13 ∨ V.ncard = 14 ∨ V.ncard = 15) ∧
     (∀ v ∈ V, surroundedNode V (ESTD V) v) ∧
     (∀ v ∈ V, surroundedNode V (ECTC V) v ∨ ‖v‖ = 2)
+/-- Require the azimuth of each dart of the fan to be strictly less than pi. -/
 def FullySurrounded (V : Set V3) (E : Set (Set V3)) : Prop :=
   ∀ x ∈ dartOfFan V E, azimDart V E x < Real.pi
+/-- Fan with the separation, annulus and surround constraints used by the linear program. -/
 def LpFan (V : Set V3) (E : Set (Set V3)) : Prop :=
   FAN 0 V E ∧ FullySurrounded V E ∧
     (∀ v w : V3, v ∈ V → w ∈ V → v ≠ w → {v, w} ∉ E → 2.52 ≤ dist v w) ∧
     V ⊆ ballAnnulus ∧ Packing V
+/-- Faces of the hypermap associated with the fan. -/
 noncomputable def faceSetOfFan (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E) :
     Set (Set (V3 × V3)) := (hypermapOfFanTl V E hfan).faceSet
+/-- Require each face perimeter measured by the spherical arcs to be at most twice pi. -/
 def PerimeterBound (V : Set V3) (E : Set (Set V3)) (hfan : FAN 0 V E) : Prop :=
   ∀ f ∈ faceSetOfFan V E hfan, setSum f (fun d => arcV 0 d.1 d.2) ≤ 2 * Real.pi
+/-- Darts whose incident face contains the given number of darts. -/
 def dartsK {α : Type*} [DecidableEq α] (k : ℕ) (H : Hypermap α) : Set α :=
   {d | d ∈ H.darts ∧ (H.face d).ncard = k}
+/-- Require the edge and node orbits of a dart to meet only at the dart. -/
 def NoLoops {α : Type*} [DecidableEq α] (H : Hypermap α) : Prop :=
   ∀ x y, x ∈ H.edge y → x ∈ H.node y → x = y
+/-- Predicate for faces having at least five darts. -/
 def ExceptionalFace {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Prop :=
   5 ≤ (H.face x).ncard
+/-- Triangular faces with a dart in the selected node orbit. -/
 def setOfTrianglesMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set α) :=
   {F | ∃ y ∈ H.darts, F = H.face y ∧ (H.face y).ncard = 3 ∧ y ∈ H.node x}
+/-- Quadrilateral faces with a dart in the selected node orbit. -/
 def setOfQuadrilateralsMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set
   α) :=
   {F | ∃ y ∈ H.darts, F = H.face y ∧ (H.face y).ncard = 4 ∧ y ∈ H.node x}
+/-- Faces of size at least five meeting the selected node orbit. -/
 def setOfExceptionalMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set α)
   :=
   {F | ∃ y ∈ H.darts, F = H.face y ∧ 5 ≤ (H.face y).ncard ∧ y ∈ H.node x}
+/-- All faces with a dart in the selected node orbit. -/
 def setOfFaceMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set α) :=
   {F | ∃ y ∈ H.darts, F = H.face y ∧ y ∈ H.node x}
+/-- Number of incident triangles, quadrilaterals and exceptional faces at the node. -/
 noncomputable def typeOfNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : ℕ × ℕ × ℕ :=
   ((setOfTrianglesMeetingNode H x).ncard, (setOfQuadrilateralsMeetingNode H x).ncard,
     (setOfExceptionalMeetingNode H x).ncard)
+/-- Require each face weight to dominate the lower bound for its face size. -/
 def Adm1 {α : Type*} [DecidableEq α] (H : Hypermap α) (w : Set α → ℝ) : Prop :=
   ∀ x ∈ H.darts, dTame (H.face x).ncard ≤ w (H.face x)
+/-- Tameness condition excluding loops. -/
 def Tame4 {α : Type*} [DecidableEq α] (H : Hypermap α) : Prop := NoLoops H
+/-- Tameness condition excluding double joins. -/
 def Tame5a {α : Type*} [DecidableEq α] (H : Hypermap α) : Prop := H.IsNoDoubleJoins
+/-- Tameness condition requiring at least three faces. -/
 def Tame8 {α : Type*} [DecidableEq α] (H : Hypermap α) : Prop := 3 ≤ H.numberOfFaces
+/-- Tameness condition restricting face sizes to three through six. -/
 def Tame9a {α : Type*} [DecidableEq α] (H : Hypermap α) : Prop :=
   ∀ x ∈ H.darts, 3 ≤ (H.face x).ncard ∧ (H.face x).ncard ≤ 6
+/-- Tameness condition restricting the number of nodes to thirteen through fifteen. -/
 def Tame10 {α : Type*} [DecidableEq α] (H : Hypermap α) : Prop :=
   H.numberOfNodes = 13 ∨ H.numberOfNodes = 14 ∨ H.numberOfNodes = 15
+/-- Tameness condition requiring at least three darts at every node. -/
 def Tame11a {α : Type*} [DecidableEq α] (H : Hypermap α) : Prop :=
   ∀ x ∈ H.darts, 3 ≤ (H.node x).ncard
 

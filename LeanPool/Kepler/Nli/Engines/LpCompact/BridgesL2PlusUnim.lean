@@ -44,6 +44,7 @@ private theorem fold_cons_app {α : Type} {d : Nat} {step : List α → OxI.NNod
 
 /-! ### L2+ DAG 3: `mkMOnlyNodes` (`-M'(x4) > 0`, pure polynomial) -/
 
+/-- Negative weighted dihedral polynomial with the specified cyclic edge ordering. -/
 noncomputable def mOnlyTarget (slot : Fin 3) (x : Fin 6 → ℝ) : ℝ :=
   match slot.val with
   | 0 => -mpPolyCore (rho (x 0)) (rho (x 1)) (rho (x 2)) (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
@@ -413,6 +414,7 @@ theorem mOnly_pos_of_treeL2Plus (slot : Fin 3)
 
 /-! ### L2+ DAG 4: `mkMuNodes` (`M/u` weighted unimodality) -/
 
+/-- Weighted dihedral correction polynomial with the specified cyclic edge ordering. -/
 noncomputable def muTarget (slot : Fin 3) (cLin : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   match slot.val with
   | 0 => muCore cLin (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
@@ -839,6 +841,7 @@ theorem mu_pos_of_treeL2Plus (slot : Fin 3) (cLin : OxI.QR)
 
 /-! ### L2+ DAG 5: `mkUy2Nodes` (`u/y4^2` weighted unimodality) -/
 
+/-- Triangle-discriminant derivative target with the specified cyclic edge ordering. -/
 noncomputable def uy2Target (slot : Fin 3) (cLin : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   match slot.val with
   | 0 => uy2Core cLin (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
@@ -1204,6 +1207,7 @@ theorem uy2_pos_of_treeL2Plus (slot : Fin 3) (cLin : OxI.QR)
 
 /-! ### L2+ DAG 6: `mkCleanDerivLinNodes` (`±(y4*M + cLin*y2*y3*u*sqrt(Delta))`) -/
 
+/-- Polynomial part of the derivative after substituting the linear comparison bound. -/
 noncomputable def cleanDerivLinCore (cLin e1 e2 e3 y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   let M := mPolyCore e1 e2 e3 y1 y2 y3 y4 y5 y6
   if cLin = 0 then M
@@ -1211,6 +1215,7 @@ noncomputable def cleanDerivLinCore (cLin e1 e2 e3 y1 y2 y3 y4 y5 y6 : ℝ) : �
     let u := upsX (y2 * y2) (y3 * y3) (y4 * y4)
     y4 * M + cLin * ((y2 * y3 * u) * Real.sqrt (deltaY y1 y2 y3 y4 y5 y6))
 
+/-- Signed derivative target after eliminating the selected dihedral term. -/
 noncomputable def cleanDerivLinTarget (slot : Fin 3) (negate : Bool) (cLin aDih : ℝ) (x : Fin 6 → ℝ)
   : ℝ :=
   let raw := match slot.val with
@@ -1420,6 +1425,7 @@ theorem cleanDerivLin_pos_of_treeL2Plus (slot : Fin 3) (negate : Bool) (cLin aDi
 
 /-! ### L2+ DAG 7: `mkPureConcNodes` (`M*(x4*(2*up/u + Dp/D) - 1) - 2*x4*Mp`) -/
 
+/-- Polynomial concavity target with the specified cyclic edge ordering. -/
 noncomputable def pureConcTarget (slot : Fin 3) (x : Fin 6 → ℝ) : ℝ :=
   match slot.val with
   | 0 => pureConcCore (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)

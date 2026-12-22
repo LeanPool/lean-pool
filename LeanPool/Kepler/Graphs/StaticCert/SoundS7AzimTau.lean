@@ -41,12 +41,19 @@ open Kepler.Text.Tame.Static
 Constructed in `StaticPeel` from `Contravening V`; ZERO `FAN`/`Text`/`ArchiveData` dependency here.
 -/
 structure AzimTauWitness (L : fgraph ℕ) where
+  /-- Azimuth assigned to each oriented dart. -/
   a : ℕ × ℕ → ℝ
+  /-- Radially weighted azimuth assigned to each oriented dart. -/
   r : ℕ × ℕ → ℝ
+  /-- Real excess score assigned to each face cycle. -/
   τ : List ℕ → ℝ
+  /-- Radial length at each vertex. -/
   y : ℕ → ℝ
+  /-- Symmetric length of the edge underlying each oriented dart. -/
   e : ℕ × ℕ → ℝ
+  /-- Solid-angle reference constant with the required rational bounds. -/
   s0 : ℝ
+  /-- Scaled natural weight assigned to each face cycle. -/
   w : List ℕ → ℕ
   hs0_lo : (0.551285598432530805 : ℝ) ≤ s0
   hs0_hi : s0 ≤ (0.551285598432530811 : ℝ)
@@ -947,6 +954,7 @@ theorem hole_partition_euler_of_embeds
 
 /-! ## §4 64-Bit-Stride Carry-Free Lane Arithmetic -/
 
+/-- Read the selected 64-bit coefficient from the packed azimuth accumulator. -/
 def azGet64 (a c : ℕ) : ℕ :=
   (a / 2 ^ (64 * c)) % 2 ^ 64
 
@@ -1072,13 +1080,17 @@ private theorem azAddSlot_spec {N : ℕ} {x : ℕ → ℝ} {a t col val : ℕ}
   obtain ⟨hz', hs'⟩ := sum_azGet64_add_slot hcol hsum hz
   exact ⟨hz', by rw [hs', hs], dot64_add_slot (x := x) hcol hsum⟩
 
+/-- Real dot product of the unpacked coefficients with the first N quantities. -/
 def azDot (N : ℕ) (x : ℕ → ℝ) (a : ℕ) : ℝ :=
   ∑ j ∈ Finset.range N, (azGet64 a j : ℝ) * x j
 
+/-- The packed coefficients vanish past the active columns and sum to the stored total. -/
 structure AzSlots (N : ℕ) (a t : ℕ) : Prop where
   z : ∀ j ≥ N, azGet64 a j = 0
   s : ∑ j ∈ Finset.range N, azGet64 a j = t
 
+/-- Positive and negative accumulators encode the coefficients and certify the scaled lower
+bound. -/
 structure AzInv (N : ℕ) (x : ℕ → ℝ) (aP aN tP tN gp gn : ℕ) : Prop where
   sP : AzSlots N aP tP
   sN : AzSlots N aN tN

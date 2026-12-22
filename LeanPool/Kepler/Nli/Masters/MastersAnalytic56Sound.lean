@@ -46,8 +46,10 @@ open Kepler.Nli.Engines.OxCompact (oxGenFCfg dihYPerm oxDerivTarget oxDerivAlg1 
 
 /-! ## 0. Hoisted Pure-Math Definitions & Bounds (retired legacy `RestDag*` / `BoxConcaveBounds`) -/
 
+/-- Exact rational parameter for certificate replay for upstream entry `qrZero`. -/
 def qrZero : QR := ⟨0, 0⟩
 
+/-- Reorder the six edge coordinates to make the chosen dihedral edge the first coordinate. -/
 def restDihPerm (k : Nat) : Fin 6 → Fin 6 :=
   match k with
   | 0 => vec6 0 1 2 3 4 5
@@ -108,22 +110,31 @@ theorem oxGenFCfg_eq_sum (cfg : OxDebtCfg) (x : Fin 6 → ℝ) :
   cases cfg.gHalf <;> cases cfg.hasBump <;> simp only [ite_true, Bool.false_eq_true, ite_false] <;>
     field_simp [hpi] <;> ring
 
+/-- Circumradius numerator minus eight times the tetrahedral discriminant in squared-edge
+coordinates. -/
 noncomputable def rhoSub8Delta (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   rhoX x1 x2 x3 x4 x5 x6 - 8 * deltaX x1 x2 x3 x4 x5 x6
 
+/-- The same discriminant expression evaluated at the squares of the ordinary edge lengths. -/
 noncomputable def rhoSub8DeltaY (x : Fin 6 → ℝ) : ℝ :=
   rhoSub8Delta (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5)
 
+/-- Polynomial testing the specified circumradius bound on the face with edge coordinates zero,
+one and five. -/
 noncomputable def eta126GtTarget (x : Fin 6 → ℝ) : ℝ :=
   x 0 * x 0 * (x 1 * x 1) * (x 5 * x 5) -
     (4489 / 2500 : ℝ) * upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5)
 
+/-- Gamma-four score divided by the weight parameter with the constant offset added. -/
 noncomputable def gamma4DivTarget (w : Nat) (cC : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   gamma4fgcy (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) lmfun / (w : ℝ) + cC
 
+/-- Gamma-three face score at radius √2 with the constant offset added. -/
 noncomputable def gamma3fTarget (cC : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   gamma3f (x 0) (x 1) (x 5) (Real.sqrt 2) lmfun + cC
 
+/-- Arctangent argument obtained from the opposite discriminant derivative and scaled
+discriminant root. -/
 noncomputable def dihRatio (k : Fin 6) (x : Fin 6 → ℝ) : ℝ :=
   let p := restDihPerm k.val
   let dx4 := deltaX4 (x (p 0) * x (p 0)) (x (p 1) * x (p 1)) (x (p 2) * x (p 2))
@@ -367,6 +378,7 @@ theorem downward_fermat_guarded {f f' H : ℝ → ℝ} {lo b : ℝ}
     have hmin_t1 : f t0 ≤ f t1 := ht0_min ht1_mem
     linarith
 
+/-- Evaluate the complete gamma-three target using the selected first-edge cutoff branch. -/
 noncomputable def gamma3fTotal (lm1 : Bool) (cC : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   let r : ℝ := (1 / 2 : ℝ) * Real.sqrt 8
   let ysT : Fin 6 → ℝ := vec6 r r r (x 0) (x 1) (x 5)
@@ -519,6 +531,7 @@ theorem gamma3fTotal_eq_gamma3f (lm1 : Bool) (cC : ℝ) (x : Fin 6 → ℝ)
   · simp only [↓reduceIte] at hlm0 ⊢
     rw [hlm_eq (x 0) hlm0]; ring
 
+/-- Half-weight gamma-four configuration with the supplied cutoff mask and all extra terms zero. -/
 def pureHalfCfg (lmMask : Fin 6 → Bool) : OxDebtCfg :=
   ⟨true, false, lmMask, qrZero, qrZero, qrZero, qrZero⟩
 
@@ -1929,6 +1942,7 @@ theorem evalDeltaPosAJ_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
       first | exact hdx0.v_mem | exact hdx1.v_mem | exact hdx2.v_mem |
         exact hdx3.v_mem | exact hdx4.v_mem | exact hdx5.v_mem) hY
 
+/-- Interpret a residual certificate DAG as the real function it bounds. -/
 noncomputable def MastersAnalyticSpec.target : MastersAnalyticSpec → (Fin 6 → ℝ) → ℝ
   | .rad2Gt2 => rhoSub8DeltaY
   | .deltaPos => deltaXY

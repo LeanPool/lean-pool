@@ -92,6 +92,7 @@ def restDihFromDx4Block (yEdge dx4Idx twoSD c0 c1 pPi2 pPi4 sm base : Nat) : Lis
 
 /-- Exact tight constant rational brackets for `sqrt 2` (`10^-12` width). -/
 def sqrt2LoQR : QR := ⟨1414213562373, 999999999999⟩
+/-- Exact rational parameter for certificate replay for upstream entry `sqrt2HiQR`. -/
 def sqrt2HiQR : QR := ⟨1414213562374, 999999999999⟩
 
 /-- Helper to unpack `[s0, s1, s2, s3]` from a `List QR`. -/

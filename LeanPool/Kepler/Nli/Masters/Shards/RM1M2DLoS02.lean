@@ -22,6 +22,7 @@ open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 open Kepler.Nli.Masters.Shards.RM1_Lo_Cfg
 
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p0`. -/
 noncomputable def b_QH_c0_lo_1_p0 : List Leaf2D := [
   ⟨⟨(12927 : Int), 4999⟩, ⟨(231867 : Int), 99999⟩, ⟨(103743 : Int), 39999⟩, ⟨(186073 : Int), 79999⟩,
       54, ⟨(11878108914953 : Int), 999999999999⟩, ⟨(5939054457477 : Int), 499999999999⟩,
@@ -113,6 +114,7 @@ noncomputable def b_QH_c0_lo_1_p0 : List Leaf2D := [
   ⟨⟨(103743 : Int), 39999⟩, ⟨(108691 : Int), 49999⟩, ⟨(10407 : Int), 3999⟩, ⟨(34897 : Int), 15999⟩, 54, ⟨(12013255927359 : Int), 999999999999⟩, ⟨(37541424773 : Int), 3124999999⟩, ⟨(6001294367783 : Int), 499999999999⟩, ⟨(12023913655601 : Int), 999999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p0 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p0 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p1`. -/
 noncomputable def b_QH_c0_lo_1_p1 : List Leaf2D := [
   ⟨⟨(103743 : Int), 39999⟩, ⟨(34897 : Int), 15999⟩, ⟨(10407 : Int), 3999⟩, ⟨(437661 : Int), 199999⟩,
       54, ⟨(12010931522781 : Int), 999999999999⟩, ⟨(6005465761391 : Int), 499999999999⟩,
@@ -204,6 +206,7 @@ noncomputable def b_QH_c0_lo_1_p1 : List Leaf2D := [
   ⟨⟨(103743 : Int), 39999⟩, ⟨(478219 : Int), 199999⟩, ⟨(10407 : Int), 3999⟩, ⟨(191867 : Int), 79999⟩, 54, ⟨(11666828876299 : Int), 999999999999⟩, ⟨(116668288763 : Int), 9999999999⟩, ⟨(5819224511597 : Int), 499999999999⟩, ⟨(584756993101 : Int), 49999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p1 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p1 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p2`. -/
 noncomputable def b_QH_c0_lo_1_p2 : List Leaf2D := [
   ⟨⟨(103743 : Int), 39999⟩, ⟨(191867 : Int), 79999⟩, ⟨(10407 : Int), 3999⟩, ⟨(120279 : Int), 49999⟩,
       54, ⟨(5822091568453 : Int), 499999999999⟩, ⟨(11644183136907 : Int), 999999999999⟩,
@@ -295,6 +298,7 @@ noncomputable def b_QH_c0_lo_1_p2 : List Leaf2D := [
   ⟨⟨(10407 : Int), 3999⟩, ⟨(889807 : Int), 399999⟩, ⟨(104397 : Int), 39999⟩, ⟨(27897 : Int), 12499⟩, 54, ⟨(11962690043401 : Int), 999999999999⟩, ⟨(5981345021701 : Int), 499999999999⟩, ⟨(11947842124557 : Int), 999999999999⟩, ⟨(2395503911211 : Int), 199999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p2 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p2 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p3`. -/
 noncomputable def b_QH_c0_lo_1_p3 : List Leaf2D := [
   ⟨⟨(10407 : Int), 3999⟩, ⟨(27897 : Int), 12499⟩, ⟨(104397 : Int), 39999⟩, ⟨(895601 : Int), 399999⟩,
       54, ⟨(2988947312109 : Int), 249999999999⟩, ⟨(11955789248437 : Int), 999999999999⟩,
@@ -386,6 +390,7 @@ noncomputable def b_QH_c0_lo_1_p3 : List Leaf2D := [
   ⟨⟨(10407 : Int), 3999⟩, ⟨(976717 : Int), 399999⟩, ⟨(104397 : Int), 39999⟩, ⟨(489807 : Int), 199999⟩, 54, ⟨(1431467658221 : Int), 124999999999⟩, ⟨(11451741265769 : Int), 999999999999⟩, ⟨(11417041311741 : Int), 999999999999⟩, ⟨(11486336392523 : Int), 999999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p3 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p3 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p4`. -/
 noncomputable def b_QH_c0_lo_1_p4 : List Leaf2D := [
   ⟨⟨(10407 : Int), 3999⟩, ⟨(489807 : Int), 199999⟩, ⟨(104397 : Int), 39999⟩, ⟨(982511 : Int),
       399999⟩, 54, ⟨(11422402745749 : Int), 999999999999⟩, ⟨(45689610983 : Int), 3999999999⟩,
@@ -477,6 +482,7 @@ noncomputable def b_QH_c0_lo_1_p4 : List Leaf2D := [
   ⟨⟨(104397 : Int), 39999⟩, ⟨(918777 : Int), 399999⟩, ⟨(26181 : Int), 9999⟩, ⟨(460837 : Int), 199999⟩, 54, ⟨(184952884279 : Int), 15624999999⟩, ⟨(11836984593857 : Int), 999999999999⟩, ⟨(11815683087163 : Int), 999999999999⟩, ⟨(11858247835753 : Int), 999999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p4 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p4 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p5`. -/
 noncomputable def b_QH_c0_lo_1_p5 : List Leaf2D := [
   ⟨⟨(104397 : Int), 39999⟩, ⟨(460837 : Int), 199999⟩, ⟨(26181 : Int), 9999⟩, ⟨(924571 : Int),
       399999⟩, 54, ⟨(2364598445479 : Int), 199999999999⟩, ⟨(2955748056849 : Int), 249999999999⟩,
@@ -568,6 +574,7 @@ noncomputable def b_QH_c0_lo_1_p5 : List Leaf2D := [
   ⟨⟨(26181 : Int), 9999⟩, ⟨(420279 : Int), 199999⟩, ⟨(105051 : Int), 39999⟩, ⟨(52897 : Int), 24999⟩, 54, ⟨(5979372330969 : Int), 499999999999⟩, ⟨(11958744661939 : Int), 999999999999⟩, ⟨(11947398312293 : Int), 999999999999⟩, ⟨(11970080256467 : Int), 999999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p5 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p5 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p6`. -/
 noncomputable def b_QH_c0_lo_1_p6 : List Leaf2D := [
   ⟨⟨(26181 : Int), 9999⟩, ⟨(52897 : Int), 24999⟩, ⟨(105051 : Int), 39999⟩, ⟨(426073 : Int), 199999⟩,
       54, ⟨(11961742316757 : Int), 999999999999⟩, ⟨(5980871158379 : Int), 499999999999⟩,
@@ -659,6 +666,7 @@ noncomputable def b_QH_c0_lo_1_p6 : List Leaf2D := [
   ⟨⟨(26181 : Int), 9999⟩, ⟨(58691 : Int), 24999⟩, ⟨(105051 : Int), 39999⟩, ⟨(941953 : Int), 399999⟩, 54, ⟨(5845565819067 : Int), 499999999999⟩, ⟨(2338226327627 : Int), 199999999999⟩, ⟨(5832220897259 : Int), 499999999999⟩, ⟨(11717760689769 : Int), 999999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p6 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p6 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p7`. -/
 noncomputable def b_QH_c0_lo_1_p7 : List Leaf2D := [
   ⟨⟨(26181 : Int), 9999⟩, ⟨(941953 : Int), 399999⟩, ⟨(105051 : Int), 39999⟩, ⟨(18897 : Int), 7999⟩,
       54, ⟨(2917846582903 : Int), 249999999999⟩, ⟨(11671386331613 : Int), 999999999999⟩,
@@ -750,6 +758,7 @@ noncomputable def b_QH_c0_lo_1_p7 : List Leaf2D := [
   ⟨⟨(105051 : Int), 39999⟩, ⟨(437661 : Int), 199999⟩, ⟨(52689 : Int), 19999⟩, ⟨(878219 : Int), 399999⟩, 54, ⟨(5961609489327 : Int), 499999999999⟩, ⟨(2384643795731 : Int), 199999999999⟩, ⟨(11909044444329 : Int), 999999999999⟩, ⟨(5968688341019 : Int), 499999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p7 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p7 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p8`. -/
 noncomputable def b_QH_c0_lo_1_p8 : List Leaf2D := [
   ⟨⟨(105051 : Int), 39999⟩, ⟨(878219 : Int), 399999⟩, ⟨(52689 : Int), 19999⟩, ⟨(220279 : Int),
       99999⟩, 54, ⟨(11918053491927 : Int), 999999999999⟩, ⟨(1489756686491 : Int), 124999999999⟩,
@@ -841,6 +850,7 @@ noncomputable def b_QH_c0_lo_1_p8 : List Leaf2D := [
   ⟨⟨(105051 : Int), 39999⟩, ⟨(120279 : Int), 49999⟩, ⟨(52689 : Int), 19999⟩, ⟨(965129 : Int), 399999⟩, 54, ⟨(11471576132379 : Int), 999999999999⟩, ⟨(573578806619 : Int), 49999999999⟩, ⟨(11438024090623 : Int), 999999999999⟩, ⟨(143812879087 : Int), 12499999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p8 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p8 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p9`. -/
 noncomputable def b_QH_c0_lo_1_p9 : List Leaf2D := [
   ⟨⟨(105051 : Int), 39999⟩, ⟨(965129 : Int), 399999⟩, ⟨(52689 : Int), 19999⟩, ⟨(484013 : Int),
       199999⟩, 54, ⟨(5722269615083 : Int), 499999999999⟩, ⟨(11444539230167 : Int), 999999999999⟩,
@@ -932,6 +942,7 @@ noncomputable def b_QH_c0_lo_1_p9 : List Leaf2D := [
   ⟨⟨(52689 : Int), 19999⟩, ⟨(27897 : Int), 12499⟩, ⟨(21141 : Int), 7999⟩, ⟨(895601 : Int), 399999⟩, 54, ⟨(5928427897821 : Int), 499999999999⟩, ⟨(11856855795643 : Int), 999999999999⟩, ⟨(11838714558363 : Int), 999999999999⟩, ⟨(11874969318821 : Int), 999999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p9 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p9 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p10`. -/
 noncomputable def b_QH_c0_lo_1_p10 : List Leaf2D := [
   ⟨⟨(52689 : Int), 19999⟩, ⟨(895601 : Int), 399999⟩, ⟨(21141 : Int), 7999⟩, ⟨(449249 : Int),
       199999⟩, 54, ⟨(2961860826569 : Int), 249999999999⟩, ⟨(11847443306277 : Int), 999999999999⟩,
@@ -1023,6 +1034,7 @@ noncomputable def b_QH_c0_lo_1_p10 : List Leaf2D := [
   ⟨⟨(52689 : Int), 19999⟩, ⟨(489807 : Int), 199999⟩, ⟨(21141 : Int), 7999⟩, ⟨(982511 : Int), 399999⟩, 54, ⟨(5625486619111 : Int), 499999999999⟩, ⟨(11250973238223 : Int), 999999999999⟩, ⟨(2242262717543 : Int), 199999999999⟩, ⟨(11290493578773 : Int), 999999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p10 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p10 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p11`. -/
 noncomputable def b_QH_c0_lo_1_p11 : List Leaf2D := [
   ⟨⟨(52689 : Int), 19999⟩, ⟨(982511 : Int), 399999⟩, ⟨(21141 : Int), 7999⟩, ⟨(15397 : Int), 6249⟩,
       54, ⟨(1121758638497 : Int), 99999999999⟩, ⟨(11217586384971 : Int), 999999999999⟩,
@@ -1114,6 +1126,7 @@ noncomputable def b_QH_c0_lo_1_p11 : List Leaf2D := [
   ⟨⟨(21141 : Int), 7999⟩, ⟨(912983 : Int), 399999⟩, ⟨(6627 : Int), 2499⟩, ⟨(22897 : Int), 9999⟩, 54, ⟨(5873094939649 : Int), 499999999999⟩, ⟨(11746189879299 : Int), 999999999999⟩, ⟨(11723057392859 : Int), 999999999999⟩, ⟨(11769276898977 : Int), 999999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p11 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p11 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1_p12`. -/
 noncomputable def b_QH_c0_lo_1_p12 : List Leaf2D := [
   ⟨⟨(21141 : Int), 7999⟩, ⟨(22897 : Int), 9999⟩, ⟨(6627 : Int), 2499⟩, ⟨(918777 : Int), 399999⟩, 54,
       ⟨(11731439355741 : Int), 999999999999⟩, ⟨(5865719677871 : Int), 499999999999⟩, ⟨(5853830908673
@@ -1190,6 +1203,7 @@ noncomputable def b_QH_c0_lo_1_p12 : List Leaf2D := [
   ⟨⟨(211737 : Int), 79999⟩, ⟨(982511 : Int), 399999⟩, ⟨(6627 : Int), 2499⟩, ⟨(15397 : Int), 6249⟩, 54, ⟨(5579360305679 : Int), 499999999999⟩, ⟨(11158720611359 : Int), 999999999999⟩, ⟨(11128993335531 : Int), 999999999999⟩, ⟨(5594184451339 : Int), 499999999999⟩⟩
 ]
 private theorem ok_QH_c0_lo_1_p12 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1_p12 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_QH_c0_lo_1`. -/
 noncomputable def b_QH_c0_lo_1 : List Leaf2D := (((b_QH_c0_lo_1_p0 ++ (b_QH_c0_lo_1_p1 ++ b_QH_c0_lo_1_p2)) ++ (b_QH_c0_lo_1_p3 ++ (b_QH_c0_lo_1_p4 ++ b_QH_c0_lo_1_p5))) ++ ((b_QH_c0_lo_1_p6 ++ (b_QH_c0_lo_1_p7 ++ b_QH_c0_lo_1_p8)) ++ ((b_QH_c0_lo_1_p9 ++ b_QH_c0_lo_1_p10) ++ (b_QH_c0_lo_1_p11 ++ b_QH_c0_lo_1_p12))))
 theorem ok_QH_c0_lo_1 : checkLeaf2DBatchAnalytic56 cfgLo_RM1_Q_H_0 root2_Q_H b_QH_c0_lo_1 = true :=
   checkLeaf2DBatchAnalytic56_append (checkLeaf2DBatchAnalytic56_append

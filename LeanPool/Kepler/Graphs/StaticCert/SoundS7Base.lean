@@ -54,12 +54,14 @@ theorem list_perm_filter_partition {α : Type*} (p : α → Bool) (l : List α) 
       simp only [List.filter_cons, hp, Bool.not_false, ↓reduceIte, Bool.false_eq_true]
       exact (ih.cons a).trans List.perm_middle.symm
 
+/-- Test whether the face agrees up to cyclic rotation with a relabeled closed face. -/
 noncomputable def isPlacedPred (P : PeelState) (φ : ℕ → ℕ) (F : List ℕ) : Bool :=
   @decide (∃ f ∈ P.finals, cong (f.map φ) F) (Classical.propDecidable _)
 
 private noncomputable def placedFaces (P : PeelState) (φ : ℕ → ℕ) (L : fgraph ℕ) : List (List ℕ) :=
   L.filter (isPlacedPred P φ)
 
+/-- Filter the archive graph to keep only faces absent from the current closed-face list. -/
 noncomputable def unplacedFaces (P : PeelState) (φ : ℕ → ℕ) (L : fgraph ℕ) : List (List ℕ) :=
   L.filter (fun F => !isPlacedPred P φ F)
 private theorem mem_placedFaces_iff {P : PeelState} {φ : ℕ → ℕ} {L : fgraph ℕ} {F : List ℕ} :
@@ -72,6 +74,7 @@ private theorem perm_placed_unplaced (P : PeelState) (φ : ℕ → ℕ) (L : fgr
     L.Perm (placedFaces P φ L ++ unplacedFaces P φ L) :=
   list_perm_filter_partition (isPlacedPred P φ) L
 
+/-- Choose the archive face matching the relabeled closed face, or the empty cycle if absent. -/
 noncomputable def faceOfFinal (_P : PeelState) (L : fgraph ℕ) (φ : ℕ → ℕ)
     (f : List ℕ) : List ℕ := by
   classical
@@ -2262,10 +2265,13 @@ theorem minVertexWeightS7_mono_hOcc (effMaxF : ℕ) (c : VCountP) {h1 h2 : ℕ}
       exact minVWeightS7Open_mono effMaxF c.t c.q c.r5 c.r6 _ _ (by omega) (by omega)
 
 /-! ### GMP Farkas S7 Soundness (`pruneFarkasGmpS7_sound`) -/
+/-- Sum all dual coefficients at the vertex for the triangular face column. -/
 def sumDual3 (duals : List (ℕ × ℕ × ℕ)) (v : ℕ) : ℕ :=
   ((duals.filter fun e => decide (e.2.1 = v)).map fun e => e.2.2).sum
+/-- Sum dual coefficients other than the triangle-only kind for the quadrilateral face column. -/
 def sumDual4 (duals : List (ℕ × ℕ × ℕ)) (v : ℕ) : ℕ :=
   ((duals.filter fun e => decide (e.1 ≠ 1 ∧ e.2.1 = v)).map fun e => e.2.2).sum
+/-- Sum coefficients of the dual constraints active on all face sizes. -/
 def sumDualA (duals : List (ℕ × ℕ × ℕ)) (v : ℕ) : ℕ :=
   ((duals.filter fun e => decide (e.1 = 0 ∧ e.2.1 = v)).map fun e => e.2.2).sum
 theorem buildDualGmpS7_eq_pack (duals : List (ℕ × ℕ × ℕ)) (y3 y4 yA : ℕ)

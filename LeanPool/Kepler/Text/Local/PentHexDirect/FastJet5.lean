@@ -28,38 +28,62 @@ open Kepler.Nli.Engines.LpCompact
 
 /-- Flat zero-`Option` 5D second-order jet (`dims 0, 1, 2, 4, 5`; `dim 3` pinned). -/
 structure J5 where
+  /-- Midpoint value enclosure. -/
   v : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 0. -/
   g0 : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 1. -/
   g1 : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 2. -/
   g2 : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 4. -/
   g4 : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 5. -/
   g5 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (0, 0). -/
   e00 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (1, 0). -/
   e10 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (1, 1). -/
   e11 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (2, 0). -/
   e20 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (2, 1). -/
   e21 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (2, 2). -/
   e22 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (4, 0). -/
   e40 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (4, 1). -/
   e41 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (4, 2). -/
   e42 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (4, 4). -/
   e44 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (5, 0). -/
   e50 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (5, 1). -/
   e51 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (5, 2). -/
   e52 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (5, 4). -/
   e54 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (5, 5). -/
   e55 : SI
 
+/-- Constant jet with zero derivatives. -/
 @[inline] def j5Const (v : SI) : J5 :=
   ⟨v, .zero, .zero, .zero, .zero, .zero,
    .zero, .zero, .zero, .zero, .zero, .zero,
    .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero⟩
 
+/-- Affine jet with the supplied first derivatives and zero second derivatives. -/
 @[inline] def j5Lin (v g0 g1 g2 g4 g5 : SI) : J5 :=
   ⟨v, g0, g1, g2, g4, g5,
    .zero, .zero, .zero, .zero, .zero, .zero,
    .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero⟩
 
+/-- Componentwise addition of value and derivative enclosures. -/
 @[inline] def j5Add (a b : J5) : J5 :=
   ⟨siAddK a.v b.v,
    siAddK a.g0 b.g0, siAddK a.g1 b.g1, siAddK a.g2 b.g2, siAddK a.g4 b.g4, siAddK a.g5 b.g5,
@@ -69,6 +93,7 @@ structure J5 where
    siAddK a.e40 b.e40, siAddK a.e41 b.e41, siAddK a.e42 b.e42, siAddK a.e44 b.e44,
    siAddK a.e50 b.e50, siAddK a.e51 b.e51, siAddK a.e52 b.e52, siAddK a.e54 b.e54, siAddK a.e55 b.e55⟩
 
+/-- Componentwise subtraction of value and derivative enclosures. -/
 @[inline] def j5Sub (a b : J5) : J5 :=
   ⟨siSubK a.v b.v,
    siSubK a.g0 b.g0, siSubK a.g1 b.g1, siSubK a.g2 b.g2, siSubK a.g4 b.g4, siSubK a.g5 b.g5,
@@ -78,6 +103,7 @@ structure J5 where
    siSubK a.e40 b.e40, siSubK a.e41 b.e41, siSubK a.e42 b.e42, siSubK a.e44 b.e44,
    siSubK a.e50 b.e50, siSubK a.e51 b.e51, siSubK a.e52 b.e52, siSubK a.e54 b.e54, siSubK a.e55 b.e55⟩
 
+/-- Negate the value and derivative enclosures. -/
 @[inline] def j5Neg (a : J5) : J5 :=
   ⟨siNegK a.v,
    siNegK a.g0, siNegK a.g1, siNegK a.g2, siNegK a.g4, siNegK a.g5,
@@ -87,6 +113,7 @@ structure J5 where
    siNegK a.e40, siNegK a.e41, siNegK a.e42, siNegK a.e44,
    siNegK a.e50, siNegK a.e51, siNegK a.e52, siNegK a.e54, siNegK a.e55⟩
 
+/-- Product-rule calculation shared by the kernel-oriented jet multiplication. -/
 @[inline] def j5MulKBody (a : J5) (c : SI) : J5 :=
   ⟨siMul56K a.v c,
    siMul56K a.g0 c, siMul56K a.g1 c, siMul56K a.g2 c, siMul56K a.g4 c, siMul56K a.g5 c,
@@ -96,28 +123,39 @@ structure J5 where
    siMul56K a.e40 c, siMul56K a.e41 c, siMul56K a.e42 c, siMul56K a.e44 c,
    siMul56K a.e50 c, siMul56K a.e51 c, siMul56K a.e52 c, siMul56K a.e54 c, siMul56K a.e55 c⟩
 
+/-- Kernel-oriented product of two jets. -/
 @[inline] def j5MulK (a : J5) (c : SI) : J5 :=
   SI.casesOn c (j5Const .zero) (fun _ _ => j5MulKBody a c) (fun _ _ => j5MulKBody a c) (fun _ _ => j5MulKBody a c)
 
+/-- Kernel-oriented addition of two jets. -/
 @[inline] def j5AddK (a : J5) (c : SI) : J5 :=
   ⟨siAddK a.v c, a.g0, a.g1, a.g2, a.g4, a.g5,
    a.e00, a.e10, a.e11, a.e20, a.e21, a.e22,
    a.e40, a.e41, a.e42, a.e44, a.e50, a.e51, a.e52, a.e54, a.e55⟩
 
+/-- Add an affine function using its midpoint value and constant gradient. -/
 @[inline] def j5AddLin (a : J5) (c0 g0 g1 g2 g4 g5 : SI) : J5 :=
   ⟨siAddK a.v c0,
    siAddK a.g0 g0, siAddK a.g1 g1, siAddK a.g2 g2, siAddK a.g4 g4, siAddK a.g5 g5,
    a.e00, a.e10, a.e11, a.e20, a.e21, a.e22,
    a.e40, a.e41, a.e42, a.e44, a.e50, a.e51, a.e52, a.e54, a.e55⟩
 
+/-- Value and first-derivative interval bounds over a box with 5 active coordinates. -/
 structure J5VBPB where
+  /-- Value enclosure across the entire input box. -/
   vb : SI
+  /-- First derivative enclosure across the box in coordinate 0. -/
   p0 : SI
+  /-- First derivative enclosure across the box in coordinate 1. -/
   p1 : SI
+  /-- First derivative enclosure across the box in coordinate 2. -/
   p2 : SI
+  /-- First derivative enclosure across the box in coordinate 4. -/
   p4 : SI
+  /-- First derivative enclosure across the box in coordinate 5. -/
   p5 : SI
 
+/-- Enclose the value and first derivatives over the whole box using the midpoint jet. -/
 @[inline] def j5VBPB (w : SBoxW) (x : J5) : J5VBPB :=
   let r0 := natCeilShift56K (Nat.add (Nat.add (Nat.add (Nat.add (wAbsK w.w0 x.e00) (wAbsK w.w1 x.e10)) (wAbsK w.w2 x.e20)) (wAbsK w.w4 x.e40)) (wAbsK w.w5 x.e50))
   let r1 := natCeilShift56K (Nat.add (Nat.add (Nat.add (Nat.add (wAbsK w.w0 x.e10) (wAbsK w.w1 x.e11)) (wAbsK w.w2 x.e21)) (wAbsK w.w4 x.e41)) (wAbsK w.w5 x.e51))
@@ -129,6 +167,7 @@ structure J5VBPB where
   ⟨siInflateK x.v (Nat.add gsum herr),
    siInflateK x.g0 r0, siInflateK x.g1 r1, siInflateK x.g2 r2, siInflateK x.g4 r4, siInflateK x.g5 r5⟩
 
+/-- First derivative enclosure over the full box. -/
 @[inline] def j5PB (w : SBoxW) (x : J5) : J5VBPB :=
   let r0 := natCeilShift56K (Nat.add (Nat.add (Nat.add (Nat.add (wAbsK w.w0 x.e00) (wAbsK w.w1 x.e10)) (wAbsK w.w2 x.e20)) (wAbsK w.w4 x.e40)) (wAbsK w.w5 x.e50))
   let r1 := natCeilShift56K (Nat.add (Nat.add (Nat.add (Nat.add (wAbsK w.w0 x.e10) (wAbsK w.w1 x.e11)) (wAbsK w.w2 x.e21)) (wAbsK w.w4 x.e41)) (wAbsK w.w5 x.e51))
@@ -137,6 +176,7 @@ structure J5VBPB where
   let r5 := natCeilShift56K (Nat.add (Nat.add (Nat.add (Nat.add (wAbsK w.w0 x.e50) (wAbsK w.w1 x.e51)) (wAbsK w.w2 x.e52)) (wAbsK w.w4 x.e54)) (wAbsK w.w5 x.e55))
   ⟨.zero, siInflateK x.g0 r0, siInflateK x.g1 r1, siInflateK x.g2 r2, siInflateK x.g4 r4, siInflateK x.g5 r5⟩
 
+/-- Enclose a product by the first- and second-order product rules. -/
 @[inline] def j5Mul (w : SBoxW) (a b : J5) : J5 :=
   let pa := j5VBPB w a
   let pb := j5VBPB w b
@@ -163,6 +203,7 @@ structure J5VBPB where
    sMulE56K va vb a.e54 b.e54 pa.p5 pa.p4 pb.p5 pb.p4,
    sMulE56K va vb a.e55 b.e55 pa.p5 pa.p5 pb.p5 pb.p5⟩
 
+/-- Multiply a jet by an affine factor whose only varying coordinate is 0. -/
 @[inline] def j5MulAff0 (w : SBoxW) (av s : SI) (b : J5) : J5 :=
   let va := siInflateK av (natCeilShift56K (wAbsK w.w0 s))
   let pb := j5PB w b
@@ -176,6 +217,7 @@ structure J5VBPB where
    siAddK (siMul56K b.e40 va) (siMul56K s pb.p4), siMul56K b.e41 va, siMul56K b.e42 va, siMul56K b.e44 va,
    siAddK (siMul56K b.e50 va) (siMul56K s pb.p5), siMul56K b.e51 va, siMul56K b.e52 va, siMul56K b.e54 va, siMul56K b.e55 va⟩
 
+/-- Multiply a jet by an affine factor whose only varying coordinate is 1. -/
 @[inline] def j5MulAff1 (w : SBoxW) (av s : SI) (b : J5) : J5 :=
   let va := siInflateK av (natCeilShift56K (wAbsK w.w1 s))
   let pb := j5PB w b
@@ -190,6 +232,7 @@ structure J5VBPB where
    siMul56K b.e40 va, siAddK (siMul56K b.e41 va) (siMul56K s pb.p4), siMul56K b.e42 va, siMul56K b.e44 va,
    siMul56K b.e50 va, siAddK (siMul56K b.e51 va) (siMul56K s pb.p5), siMul56K b.e52 va, siMul56K b.e54 va, siMul56K b.e55 va⟩
 
+/-- Multiply a jet by an affine factor whose only varying coordinate is 2. -/
 @[inline] def j5MulAff2 (w : SBoxW) (av s : SI) (b : J5) : J5 :=
   let va := siInflateK av (natCeilShift56K (wAbsK w.w2 s))
   let pb := j5PB w b
@@ -204,6 +247,7 @@ structure J5VBPB where
    siMul56K b.e40 va, siMul56K b.e41 va, siAddK (siMul56K b.e42 va) (siMul56K s pb.p4), siMul56K b.e44 va,
    siMul56K b.e50 va, siMul56K b.e51 va, siAddK (siMul56K b.e52 va) (siMul56K s pb.p5), siMul56K b.e54 va, siMul56K b.e55 va⟩
 
+/-- Apply the second-order chain rule using enclosures of the outer derivatives. -/
 @[inline] def j5Unary (x : J5) (pb : J5VBPB) (uV uFv uFb uSb : SI) : J5 :=
   let s0 := siMul56K pb.p0 uSb; let s1 := siMul56K pb.p1 uSb
   let s2 := siMul56K pb.p2 uSb; let s4 := siMul56K pb.p4 uSb; let s5 := siMul56K pb.p5 uSb
@@ -216,6 +260,7 @@ structure J5VBPB where
    sUEH56K uFb x.e50 pb.p5 s0, sUEH56K uFb x.e51 pb.p5 s1, sUEH56K uFb x.e52 pb.p5 s2,
    sUEH56K uFb x.e54 pb.p5 s4, sUEH56K uFb x.e55 pb.p5 s5⟩
 
+/-- Enclose the reciprocal jet on a strictly positive input range. -/
 @[inline] def j5InvPos (w : SBoxW) (x : J5) : Option J5 :=
   let pb := j5VBPB w x
   Option.casesOn (siInvPos56K x.v) none fun invV =>
@@ -223,6 +268,7 @@ structure J5VBPB where
       let invB2 := siMul56K invB invB
       some (j5Unary x pb invV (siNegK (siMul56K invV invV)) (siNegK invB2) (siDblK (siMul56K invB2 invB)))
 
+/-- Enclose the square-root jet when the input and derivative denominators are positive. -/
 @[inline] def j5Sqrt (w : SBoxW) (p0 p1 p2 p3 : QR) (x : J5) : Option J5 :=
   let pb := j5VBPB w x
   Option.casesOn (siSqrtBr56K x.v p0 p1) none fun uV =>
@@ -232,47 +278,83 @@ structure J5VBPB where
           Option.casesOn (siInvPos56K (siDblK pb.vb)) none fun inv2VB =>
             some (j5Unary x pb uV uFv uFb (siNegK (siMul56K uFb inv2VB)))
 
+/-- Enclose the arctangent jet using bounded first and second derivatives. -/
 @[inline] def j5Atan (w : SBoxW) (x : J5) : J5 :=
   let pb := j5VBPB w x
   j5Unary x pb (siAtanValue56K x.v) (siAtanFirst56K x.v) (siAtanFirst56K pb.vb) (siCapTight56K pb.vb)
 
 /-- Closed-form 5D `TetraPre` (`a3 = false`, `y3 = c3` pinned constant). -/
 structure J5Pre where
+  /-- Interval jet of the tetrahedral Cayley–Menger polynomial. -/
   delta : J5
+  /-- Midpoint enclosure of edge coordinate 0. -/
   c0 : SI
+  /-- Midpoint enclosure of edge coordinate 1. -/
   c1 : SI
+  /-- Midpoint enclosure of edge coordinate 2. -/
   c2 : SI
+  /-- Midpoint enclosure of edge coordinate 4. -/
   c4 : SI
+  /-- Midpoint enclosure of edge coordinate 5. -/
   c5 : SI
+  /-- Squared edge coordinate 0 at the midpoint. -/
   cx0 : SI
+  /-- Squared edge coordinate 1 at the midpoint. -/
   cx1 : SI
+  /-- Squared edge coordinate 2 at the midpoint. -/
   cx2 : SI
+  /-- Squared edge coordinate 3 at the midpoint. -/
   cx3 : SI
+  /-- Squared edge coordinate 4 at the midpoint. -/
   cx4 : SI
+  /-- Squared edge coordinate 5 at the midpoint. -/
   cx5 : SI
+  /-- Enclosure of edge coordinate 0 across the box. -/
   by0 : SI
+  /-- Enclosure of edge coordinate 1 across the box. -/
   by1 : SI
+  /-- Enclosure of edge coordinate 2 across the box. -/
   by2 : SI
+  /-- Enclosure of edge coordinate 4 across the box. -/
   by4 : SI
+  /-- Enclosure of edge coordinate 5 across the box. -/
   by5 : SI
+  /-- Enclosure of squared edge coordinate 0 across the box. -/
   bx0 : SI
+  /-- Enclosure of squared edge coordinate 1 across the box. -/
   bx1 : SI
+  /-- Enclosure of squared edge coordinate 2 across the box. -/
   bx2 : SI
+  /-- Enclosure of squared edge coordinate 4 across the box. -/
   bx4 : SI
+  /-- Enclosure of squared edge coordinate 5 across the box. -/
   bx5 : SI
+  /-- Law-of-cosines numerator for face slot 1 at the midpoint. -/
   a1c : SI
+  /-- Law-of-cosines numerator for face slot 2 at the midpoint. -/
   a2c : SI
+  /-- Law-of-cosines numerator for face slot 3 at the midpoint. -/
   a3c : SI
+  /-- Midpoint partial derivative of the determinant in squared coordinate 3. -/
   dx3c : SI
+  /-- Midpoint partial derivative of the determinant in squared coordinate 4. -/
   dx4c : SI
+  /-- Midpoint partial derivative of the determinant in squared coordinate 5. -/
   dx5c : SI
+  /-- Edge-square combination used in the determinant derivative at slot 0. -/
   u0b : SI
+  /-- Edge-square combination used in the determinant derivative at slot 1. -/
   u1b : SI
+  /-- Edge-square combination used in the determinant derivative at slot 2. -/
   u2b : SI
+  /-- Law-of-cosines numerator for face slot 1 across the box. -/
   a1b : SI
+  /-- Law-of-cosines numerator for face slot 2 across the box. -/
   a2b : SI
+  /-- Law-of-cosines numerator for face slot 3 across the box. -/
   a3b : SI
 
+/-- Precompute tetrahedral geometry and its jet on the box with 5 free coordinates. -/
 @[inline] def mkJ5Pre (box : SBox56) : J5Pre :=
   let a := box.a
   let c0 := box.c.c0; let c1 := box.c.c1; let c2 := box.c.c2
@@ -336,6 +418,7 @@ structure J5Pre where
    by0, by1, by2, by4, by5, bx0, bx1, bx2, bx4, bx5,
    a1c, a2c, a3c, dx3c, dx4c, dx5c, u0b, u1b, u2b, a1b, a2b, a3b⟩
 
+/-- Build the doubled Euler denominator jet from the precomputed incident-edge data. -/
 @[inline] def mkJ5EulerA2 (p : J5Pre) : J5 :=
   let v := siAddK (siDblK (siMul56K (siMul56K p.c0 p.c1) p.c2))
              (siAddK (siAddK (siMul56K p.c0 p.a1c) (siMul56K p.c1 p.a2c)) (siMul56K p.c2 p.a3c))
@@ -351,6 +434,7 @@ structure J5Pre where
    .zero, siNegK (siDblK p.by4), .zero, siNegK (siDblK p.by1),
    .zero, .zero, siNegK (siDblK p.by5), .zero, siNegK (siDblK p.by2)⟩
 
+/-- Construct the determinant partial-derivative jet for slot 0 on a 5-coordinate face. -/
 @[inline] def mkJ5D4_0 (p : J5Pre) : J5 :=
   ⟨p.dx3c,
    siDblK (siMul56K p.c0 (siSubK (siSubK (siAddK (siAddK p.cx1 p.cx2) (siAddK p.cx4 p.cx5)) (siDblK p.cx0)) (siDblK p.cx3))),
@@ -368,6 +452,7 @@ structure J5Pre where
    siQuadK (siMul56K p.by5 p.by0), .zero, siQuadK (siMul56K p.by5 p.by2),
    siNegK (siQuadK (siMul56K p.by5 p.by4)), siDblK p.a2b⟩
 
+/-- Construct the determinant partial-derivative jet for slot 1 on a 5-coordinate face. -/
 @[inline] def mkJ5D4_1 (p : J5Pre) : J5 :=
   ⟨p.dx4c,
    siDblK (siMul56K p.c0 (siAddK (siSubK p.cx1 p.cx2) p.cx3)),
@@ -385,6 +470,7 @@ structure J5Pre where
    siNegK (siDblK (siQuadK (siMul56K p.by4 p.by1))), .zero, siNegK (siQuadK p.bx1),
    .zero, siQuadK (siMul56K p.by5 p.by1), siQuadK (siMul56K p.by5 p.by2), .zero, siDblK p.a1b⟩
 
+/-- Construct the determinant partial-derivative jet for slot 2 on a 5-coordinate face. -/
 @[inline] def mkJ5D4_2 (p : J5Pre) : J5 :=
   ⟨p.dx5c,
    siDblK (siMul56K p.c0 (siAddK (siSubK p.cx2 p.cx1) p.cx3)),
@@ -401,6 +487,7 @@ structure J5Pre where
    .zero, siQuadK (siMul56K p.by4 p.by1), siQuadK (siMul56K p.by4 p.by2), siDblK p.a1b,
    .zero, .zero, siNegK (siDblK (siQuadK (siMul56K p.by5 p.by2))), .zero, siNegK (siQuadK p.bx2)⟩
 
+/-- Evaluate the selected dihedral-angle jet from the precomputed tetrahedral data. -/
 noncomputable def j5DihAnalytic (w : SBoxW) (tag : Nat) (d4 yTwoSqrtD : J5) : Option J5 :=
   Option.casesOn (j5InvPos w yTwoSqrtD) none fun invDen =>
     let t := j5Mul w (j5Neg d4) invDen
@@ -474,6 +561,7 @@ noncomputable def evPh5Linear (c0 c1 c2 c3 c5 c6 : SI)
 
 /-! ## Pure-`Nat` 5D Leaf Checkers & Tree Checker -/
 
+/-- Check the slack conditions for the quadratic interval certificate. -/
 def j5SlackOk (box : SBox56) (x : J5) : Bool :=
   SI.casesOn x.v false
     (fun lo _ =>
@@ -488,6 +576,7 @@ def j5SlackOk (box : SBox56) (x : J5) : Bool :=
       Nat.ble (Nat.add (Nat.add gsum herr) (Nat.succ Nat.zero)) lo)
     (fun _ _ => false) (fun _ _ => false)
 
+/-- Check the quadratic enclosure supplied for this leaf. -/
 def j5CheckQuadCert (box : SBox56) (r : J5) : Bool :=
   SI.casesOn r.v false
     (fun vLo _ =>
@@ -518,6 +607,7 @@ def j5CheckQuadCert (box : SBox56) (r : J5) : Bool :=
         (fun tot => Bool.casesOn (Nat.beq tot Nat.zero) true (Nat.ble (Nat.succ Nat.zero) vLo)))
     (fun _ _ => false) (fun _ _ => false)
 
+/-- Check the dual and Cholesky data that witness the quadratic bound. -/
 def j5CheckDualChol (box : SBox56) (r : J5) (lam1024 : Fin 6 → Nat) : Bool :=
   SI.casesOn r.v false
     (fun vLo _ =>
@@ -643,6 +733,7 @@ def j5CheckDualChol (box : SBox56) (r : J5) (lam1024 : Fin 6 → Nat) : Bool :=
                   false)
     (fun _ _ => false) (fun _ _ => false)
 
+/-- Check the derivative sign in the proposed monotone coordinate. -/
 def j5CheckMonoDir (box : SBox56) (root : J5) (dim : Fin 6) (toHi : Bool) : Bool :=
   let d := dim.val
   let act := Bool.casesOn (Nat.ble d 2)
@@ -657,6 +748,7 @@ def j5CheckMonoDir (box : SBox56) (root : J5) (dim : Fin 6) (toHi : Bool) : Bool
        (SI.casesOn p true (fun _ _ => true) (fun a _ => Nat.beq a Nat.zero) (fun a _ => Nat.beq a Nat.zero))
        (SI.casesOn p true (fun _ b => Nat.beq b Nat.zero) (fun _ _ => true) (fun _ b => Nat.beq b Nat.zero)))
 
+/-- Check the coordinate concavity condition used for a boundary reduction. -/
 def j5CheckConcave (box : SBox56) (root : J5) (dim : Fin 6) : Bool :=
   let d := dim.val
   let act := Bool.casesOn (Nat.ble d 2)
@@ -668,6 +760,7 @@ def j5CheckConcave (box : SBox56) (root : J5) (dim : Fin 6) : Bool :=
        (Bool.casesOn (Nat.beq d 0) (Bool.casesOn (Nat.beq d 1) root.e22 root.e11) root.e00)
      siNonPosK diag)
 
+/-- Check a terminal interval certificate on its assigned box. -/
 noncomputable def checkPhLeaf5 (evs : List (SBox56 → Nat → List QR → Option J5))
     (cur : CBox6) (idx : Nat) : LpTreeL2Plus → Bool
   | .k2t tags sqrts =>
@@ -687,16 +780,19 @@ noncomputable def checkPhLeaf5 (evs : List (SBox56 → Nat → List QR → Optio
          | none => false)
   | _ => false
 
+/-- Check a reduction to one face using the derivative sign. -/
 noncomputable def checkPhMonoStep5 (ev : SBox56 → Nat → List QR → Option J5)
     (cur : CBox6) (dim : Fin 6) (toHi : Bool) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
     (let box := mkSBox56 cur; match ev box tags sqrts with | some root => j5CheckMonoDir box root dim toHi | none => false)
 
+/-- Check a reduction to both faces using coordinate concavity. -/
 noncomputable def checkPhConcaveStep5 (ev : SBox56 → Nat → List QR → Option J5)
     (cur : CBox6) (dim : Fin 6) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
     (let box := mkSBox56 cur; match ev box tags sqrts with | some root => j5CheckConcave box root dim | none => false)
 
+/-- Recursively verify subdivisions and reductions in the proof tree. -/
 noncomputable def checkPhTree5 (evs : List (SBox56 → Nat → List QR → Option J5))
     (symPairs : List (Fin 6 × Fin 6)) : CBox6 → LpTreeL2Plus → Bool
   | cur, .k2t t s => checkPhLeaf5 evs cur 0 (.k2t t s)
@@ -778,27 +874,35 @@ theorem checkPhTree5_concaveSplit_eq
 
 /-! ## Pre-Packed Shards Aliases -/
 
+/-- Evaluate the five-coordinate Euler midpoint jet at the ordinary score threshold. -/
 noncomputable def evPh5_1AMid : SBox56 → Nat → List QR → Option J5 :=
   evPh5Euler c0EffPh1AMid .zero .zero .zero .zero .zero
 
+/-- Evaluate the five-coordinate Euler midpoint jet at the diagonal score threshold. -/
 noncomputable def evPh5_1AMidDiag : SBox56 → Nat → List QR → Option J5 :=
   evPh5Euler c0EffPh1AMidDiag .zero .zero .zero .zero .zero
 
+/-- Evaluate the five-coordinate Euler midpoint jet at the pro threshold of the target family. -/
 noncomputable def evPh5_1AMidPro : SBox56 → Nat → List QR → Option J5 :=
   evPh5Euler c0EffPh1AMidPro .zero .zero .zero .zero .zero
 
+/-- Evaluate the five-coordinate Lagrange jet at the standard score threshold. -/
 noncomputable def evPh5_1BQStd : SBox56 → Nat → List QR → Option J5 :=
   evPh5Lagrange cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQStd
 
+/-- Evaluate the five-coordinate Lagrange jet at the cut score threshold. -/
 noncomputable def evPh5_1BQCut : SBox56 → Nat → List QR → Option J5 :=
   evPh5Lagrange cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
 
+/-- Evaluate the five-coordinate Euler midpoint target with rational constant and linear
+coefficients. -/
 noncomputable def evPh5EulerMid5 (c0 cy0 cy1 cy2 cy4 cy5 : QR) :
     SBox56 → Nat → List QR → Option J5 :=
   evPh5Euler (siSubK (siPackQR56K c0) phSiSol0)
     (siPackQR56K cy0) (siPackQR56K cy1) (siPackQR56K cy2)
     (siPackQR56K cy4) (siPackQR56K cy5)
 
+/-- Evaluate the affine five-coordinate target with rational coefficients. -/
 noncomputable def evPh5LinearQR (c0 c1 c2 c3 c5 c6 : QR) :
     SBox56 → Nat → List QR → Option J5 :=
   evPh5Linear (siPackQR56K c0) (siPackQR56K c1) (siPackQR56K c2)

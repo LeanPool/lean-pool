@@ -34,12 +34,20 @@ private theorem rootB_of_d2 {cfg1 cfg2 : OxDebtCfg} {root : CBox6}
   unfold checkD2WingRootB at h
   exact ((Bool.and_eq_true _ _).mp h).2
 
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfgH_LL_d2_lo`. -/
 noncomputable def cfgH_LL_d2_lo : OxDebtCfg :=
   ⟨true, false, vec6 true true true true true true, ⟨(-23 : Int), 199⟩, dZero, dZero, dZero⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfgH_LL_d2_hi`. -/
 noncomputable def cfgH_LL_d2_hi : OxDebtCfg :=
   ⟨true, false, vec6 true true true true true true, ⟨(163 : Int), 2499⟩, dZero, dZero, dZero⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfgH_HL_d2_lo`. -/
 noncomputable def cfgH_HL_d2_lo : OxDebtCfg :=
   ⟨true, false, vec6 false true true true true true, ⟨(-443 : Int), 2499⟩, dZero, dZero, dZero⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfgH_HL_d2_hi`. -/
 noncomputable def cfgH_HL_d2_hi : OxDebtCfg :=
   ⟨true, false, vec6 false true true true true true, ⟨(163 : Int), 2499⟩, dZero, dZero, dZero⟩
 

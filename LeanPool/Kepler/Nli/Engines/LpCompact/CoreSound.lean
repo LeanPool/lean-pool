@@ -39,23 +39,33 @@ Trust: no `axiom` / `sorry` / `admit` / `native_decide`; Standard Three only.
 
 namespace Kepler.Text.TaylorSecond
 
+/-- Rational interval with lower and upper endpoints. -/
 structure QInterval where
+  /-- Lower endpoint of the interval. -/
   lo : ℚ
+  /-- Upper endpoint of the interval. -/
   hi : ℚ
 
+/-- Membership between the two rational endpoints. -/
 def QInterval.mem (I : QInterval) (x : ℝ) : Prop :=
   (I.lo : ℝ) ≤ x ∧ x ≤ (I.hi : ℝ)
 
 namespace Wt0Jet
 
+/-- Rational stored as an integer numerator and encoded natural denominator. -/
 abbrev QR := OxI.QR
 
+/-- Decode the stored rational as a Lean rational. -/
 def QR.toQ (q : QR) : ℚ := (q.n : ℚ) / ((q.d : ℚ) + 1)
 
+/-- Interval of rational endpoints in the encoded arithmetic representation. -/
 structure QI where
+  /-- Lower endpoint of the interval. -/
   lo : QR
+  /-- Upper endpoint of the interval. -/
   hi : QR
 
+/-- Translate an encoded rational interval into a rational interval. -/
 def QI.toQI (I : QI) : QInterval := ⟨I.lo.toQ, I.hi.toQ⟩
 
 end Wt0Jet
@@ -64,10 +74,14 @@ namespace NLI6
 
 export OxI (nthOptG idxGetG)
 
+/-- Rational coordinate intervals for the six edge lengths. -/
 structure Box6 where
+  /-- Lower endpoint of the interval. -/
   lo : Fin 6 → Wt0Jet.QR
+  /-- Upper endpoint of the interval. -/
   hi : Fin 6 → Wt0Jet.QR
 
+/-- Check all six coordinates against the rational box. -/
 def Box6.mem (b : Box6) (x : Fin 6 → ℝ) : Prop :=
   ∀ i : Fin 6, ((b.lo i).toQ : ℝ) ≤ x i ∧ x i ≤ ((b.hi i).toQ : ℝ)
 
@@ -77,8 +91,10 @@ end Kepler.Text.TaylorSecond
 
 namespace Kepler.OxIslandBridge
 
+/-- Translate the arithmetic checker's rational into the Taylor specification. -/
 abbrev tQR (q : OxI.QR) : Kepler.Text.TaylorSecond.Wt0Jet.QR := q
 
+/-- Translate an arithmetic DAG node into the Taylor specification. -/
 abbrev tNNode {n : Nat} (nd : OxI.NNode n) : OxI.NNode n := nd
 
 end Kepler.OxIslandBridge
@@ -168,6 +184,7 @@ noncomputable def evalOxFun (prev : List ((Fin 6 → ℝ) → ℝ)) (nd : OxI.NN
           | none => none
   | _ => none
 
+/-- Evaluate an OX arithmetic node as a real function over six edge lengths. -/
 noncomputable def evalOxFunI (prev : List ((Fin 6 → ℝ) → ℝ)) (nd : OxI.NNode 6) :
     Option ((Fin 6 → ℝ) → ℝ) :=
   evalOxFun prev nd
@@ -187,8 +204,10 @@ theorem evalOxFunI_eq_evalOxFun6I : evalOxFunI = evalOxFun6I := by
   | 8 | 9 | 10 | _ + 12 => rfl
 
 -- Retained Ox tag-7 rational intervals used by `TskCell3`
+/-- Rational interval enclosure of the Flyspeck constant 4 m₁ divided by pi. -/
 def q4Mm1Pi : Kepler.Text.TaylorSecond.Wt0Jet.QI :=
   ⟨⟨12886213371, 9999999999⟩, ⟨2577242829, 1999999999⟩⟩
+/-- Rational enclosure of the slope in the affine gamma weight. -/
 def qGchi1 : Kepler.Text.TaylorSecond.Wt0Jet.QI :=
   ⟨⟨80896879, 649999999⟩, ⟨632007, 5078124⟩⟩
 
@@ -227,14 +246,19 @@ open Kepler.Nli.Engines.OxCompact
 open Kepler.Nli.Engines.OxCompact.PJet96
 
 
+/-- Rational enclosure of the circle constant pi. -/
 def qPi : Kepler.Text.TaylorSecond.Wt0Jet.QI :=
   ⟨⟨157079632679489661923, 49999999999999999999⟩, ⟨314159265358979323847, 99999999999999999999⟩⟩
+/-- Rational enclosure of the reference solid angle. -/
 def qSol0 : Kepler.Text.TaylorSecond.Wt0Jet.QI :=
   ⟨⟨137821399, 249999999⟩, ⟨689107, 1249999⟩⟩
+/-- Rational enclosure of the constant in the LP scoring expression. -/
 def qConst1 : Kepler.Text.TaylorSecond.Wt0Jet.QI :=
   ⟨⟨35095931, 199999999⟩, ⟨175479657, 999999999⟩⟩
+/-- Rational enclosure of the slope in the edge-length weight rho. -/
 def qRhoSlope : Kepler.Text.TaylorSecond.Wt0Jet.QI :=
   ⟨⟨2699687, 7999999⟩, ⟨175479657, 519999999⟩⟩
+/-- Rational enclosure of the square root of eight. -/
 def qSqrt8 : Kepler.Text.TaylorSecond.Wt0Jet.QI :=
   ⟨⟨1414213562373, 499999999999⟩, ⟨2828427124747, 999999999999⟩⟩
 
@@ -467,9 +491,11 @@ theorem evalLpFunI_eq_evalNodeFunI : evalLpFunI = evalNodeFunI lpLit7R := by
 
 /-! ## 3. Box Center / Radius Helpers & Unified `pEvalRoot_sound` -/
 
+/-- Real midpoint of a rational box coordinate. -/
 noncomputable def boxMidR (b : CBox6) : Fin 6 → ℝ :=
   fun i => (qrVal (qrMid (b.lo i) (b.hi i)) : ℝ)
 
+/-- Real radius of a rational box coordinate. -/
 noncomputable def boxRadR (b : CBox6) : Fin 6 → ℝ :=
   fun i => (qrVal (qrRad (b.lo i) (b.hi i)) : ℝ)
 

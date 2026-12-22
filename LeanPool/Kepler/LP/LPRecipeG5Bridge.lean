@@ -153,7 +153,9 @@ def dartsK (g : GraphData) (k : Nat) : List (Nat × Nat) :=
 `undup (h :: t) = if MEM h t then undup t else h :: undup t`).  This is the
 index semantics of the node families (lp-r1-scale-w1 U-1). -/
 def elements (g : GraphData) : List Nat :=
-  let rec go : List Nat → List Nat
+  let rec
+    /-- Keep the last occurrence of each vertex while traversing the flattened faces. -/
+    go : List Nat → List Nat
     | [] => []
     | x :: t => if x ∈ t then go t else x :: go t
   go g.faces.flatten

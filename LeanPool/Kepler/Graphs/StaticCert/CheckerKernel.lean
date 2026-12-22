@@ -27,28 +27,33 @@ namespace Kepler.Graphs.StaticCert
 
 /-! ## §1 Raw `List.rec` / `Nat.rec` / `Bool.casesOn` Primitives -/
 
+/-- Tail-recursive list length starting from the supplied accumulator. -/
 noncomputable def listLenK {α : Type} (xs : List α) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun acc => acc)
     (fun _ _ ih acc => ih (Nat.add acc 1)) xs
 
+/-- Read a natural-number list entry, using zero outside its bounds. -/
 noncomputable def natGetK (xs : List Nat) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun _ => 0)
     (fun x _ ih n =>
       Bool.casesOn (Nat.beq n 0) (ih (Nat.sub n 1)) x) xs
 
+/-- Return the list element at the index, or none when it is out of range. -/
 noncomputable def listGetOptK {α : Type} (xs : List α) : Nat → Option α :=
   List.rec (motive := fun _ => Nat → Option α)
     (fun _ => none)
     (fun x _ ih n =>
       Bool.casesOn (Nat.beq n 0) (ih (Nat.sub n 1)) (some x)) xs
 
+/-- Test membership in a list of natural numbers. -/
 noncomputable def natContainsK (x : Nat) (xs : List Nat) : Bool :=
   List.rec (motive := fun _ => Bool)
     false
     (fun y _ ih => Bool.casesOn (Nat.beq x y) ih true) xs
 
+/-- Compare two lists of natural numbers in order. -/
 noncomputable def listEqNatK (xs : List Nat) : List Nat → Bool :=
   List.rec (motive := fun _ => List Nat → Bool)
     (fun ys => List.casesOn ys true (fun _ _ => false))
@@ -56,16 +61,19 @@ noncomputable def listEqNatK (xs : List Nat) : List Nat → Bool :=
       List.casesOn ys false (fun y ys' =>
         Bool.casesOn (Nat.beq x y) false (ih ys'))) xs
 
+/-- Append the second list to the first in the same order. -/
 noncomputable def appendK {α : Type} (xs : List α) (ys : List α) : List α :=
   List.rec (motive := fun _ => List α)
     ys
     (fun x _ ih => x :: ih) xs
 
+/-- Reverse the first list onto the accumulated suffix. -/
 noncomputable def revAccK {α : Type} (xs : List α) : List α → List α :=
   List.rec (motive := fun _ => List α → List α)
     (fun acc => acc)
     (fun x _ ih acc => ih (x :: acc)) xs
 
+/-- Reverse the list using an accumulator. -/
 noncomputable def revFastK (xs : List Nat) : List Nat :=
   List.casesOn xs [] fun a l1 =>
   List.casesOn l1 [a] fun b l2 =>
@@ -75,31 +83,37 @@ noncomputable def revFastK (xs : List Nat) : List Nat :=
   List.casesOn l5 [e, d, c, b, a] fun f l6 =>
   List.casesOn l6 [f, e, d, c, b, a] fun _ _ => revAccK xs []
 
+/-- Remove the specified number of leading elements. -/
 noncomputable def dropK {α : Type} (n : Nat) : List α → List α :=
   Nat.rec (motive := fun _ => List α → List α)
     (fun xs => xs)
     (fun _ ih xs => List.casesOn xs [] (fun _ xs' => ih xs')) n
 
+/-- Read the specified number of leading elements. -/
 noncomputable def takeK {α : Type} (n : Nat) : List α → List α :=
   Nat.rec (motive := fun _ => List α → List α)
     (fun _ => [])
     (fun _ ih xs => List.casesOn xs [] (fun x xs' => x :: ih xs')) n
 
+/-- Remove the entry at the natural-number index. -/
 noncomputable def eraseIdxK {α : Type} (xs : List α) : Nat → List α :=
   List.rec (motive := fun _ => Nat → List α)
     (fun _ => [])
     (fun x xs' ih n =>
       Bool.casesOn (Nat.beq n 0) (x :: ih (Nat.sub n 1)) xs') xs
 
+/-- Rotate the entries by the specified offset. -/
 noncomputable def rotateFastK (l : List Nat) (r : Nat) : List Nat :=
   List.casesOn l [] fun _ _ =>
     let m := listLenK l 0
     let k := Nat.mod r m
     Bool.casesOn (Nat.beq k 0) (appendK (dropK k l) (takeK k l)) l
 
+/-- Smaller of two natural numbers. -/
 noncomputable def natMinK (a b : Nat) : Nat :=
   Bool.casesOn (Nat.ble a b) b a
 
+/-- Lower bound on the face score determined by its size. -/
 noncomputable def squanderFaceFastK (k : Nat) : Nat :=
   Bool.casesOn (Nat.beq k 3)
     (Bool.casesOn (Nat.beq k 4)
@@ -111,6 +125,7 @@ noncomputable def squanderFaceFastK (k : Nat) : Nat :=
 
 /-! ## §2 Archive Tree & CertMap (`Nat.rec` + Bit Shifts + `casesOn`) -/
 
+/-- Read a graph from the archive tree with the supplied depth bound. -/
 noncomputable def archGetAtK (d : Nat) : ArchTree → Nat → Option (List (List Nat)) :=
   Nat.rec (motive := fun _ => ArchTree → Nat → Option (List (List Nat)))
     (fun t _ => ArchTree.casesOn t none (fun g => some g) (fun _ _ => none))
@@ -119,6 +134,7 @@ noncomputable def archGetAtK (d : Nat) : ArchTree → Nat → Option (List (List
         let half := Nat.shiftLeft 1 d
         Bool.casesOn (Nat.ble half idx) (ih l idx) (ih r (Nat.sub idx half)))) d
 
+/-- Look up a peeling state with a bound on the search depth. -/
 noncomputable def mapGetAuxK (fuel : Nat) : StaticCertMap → Nat → Option PeelState :=
   Nat.rec (motive := fun _ => StaticCertMap → Nat → Option PeelState)
     (fun _ _ => none)
@@ -129,6 +145,7 @@ noncomputable def mapGetAuxK (fuel : Nat) : StaticCertMap → Nat → Option Pee
            Bool.casesOn (Nat.beq (Nat.land k 1) 1) (ih r k') (ih l k'))
           v) fuel
 
+/-- Insert or replace a peeling state with a bound on the search depth. -/
 noncomputable def mapSetAuxK (fuel : Nat) : StaticCertMap → Nat → PeelState → StaticCertMap :=
   Nat.rec (motive := fun _ => StaticCertMap → Nat → PeelState → StaticCertMap)
     (fun m _ _ => m)
@@ -148,11 +165,13 @@ noncomputable def mapSetAuxK (fuel : Nat) : StaticCertMap → Nat → PeelState 
                (.node v (ih l k' P) r))
             (.node (some P) l r))) fuel
 
+/-- Insert the listed keys and peeling states into the certificate map. -/
 noncomputable def mapOfListK (xs : List (Nat × PeelState)) : StaticCertMap :=
   List.rec (motive := fun _ => StaticCertMap)
     .empty
     (fun p _ ih => mapSetAuxK 20 ih p.1 p.2) xs
 
+/-- Commit completed branches and resume the remaining pending branches. -/
 noncomputable def drainCommitsK (st : List StaticDagFrame) :
     StaticCertMap → List StaticDagFrame × StaticCertMap :=
   List.rec (motive := fun _ => StaticCertMap → List StaticDagFrame × StaticCertMap)
@@ -164,6 +183,7 @@ noncomputable def drainCommitsK (st : List StaticDagFrame) :
 
 /-! ## §3 Adjacency, Valid Specs, & Peel Application -/
 
+/-- Pack the adjacency relation of the closed faces into a natural number. -/
 noncomputable def buildAdjGmpK (fs : List (List Nat)) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun m => m)
@@ -202,14 +222,17 @@ noncomputable def buildAdjGmpK (fs : List (List Nat)) : Nat → Nat :=
          ih (Nat.lor m (Nat.lor (Nat.lor e1 e2) (Nat.lor (Nat.lor e3 e4) (Nat.lor e5 e6)))))
       fun _ _ => ih m) fs
 
+/-- Check for an edge in the packed adjacency relation. -/
 @[inline] def hasEdgeGmpK (adj u v : Nat) : Bool :=
   Nat.beq (Nat.land (Nat.shiftRight adj (Nat.add (Nat.mul 16 u) v)) 1) 1
 
+/-- Extend the remaining peeling options with the supplied contact. -/
 noncomputable def prependContactK (c : Nat × Nat) (sps : List PeelSpec) (tail : List PeelSpec) : List PeelSpec :=
   List.rec (motive := fun _ => List PeelSpec)
     tail
     (fun sp _ ih => ⟨c :: sp.contacts, sp.pClose⟩ :: ih) sps
 
+/-- Enumerate closing choices using the packed adjacency relation. -/
 noncomputable def closeLoopGmpK (adj : Nat) (C : List Nat) (m lastCi : Nat) (count : Nat) :
     Nat → List PeelSpec → List PeelSpec :=
   Nat.rec (motive := fun _ => Nat → List PeelSpec → List PeelSpec)
@@ -224,6 +247,7 @@ noncomputable def closeLoopGmpK (adj : Nat) (C : List Nat) (m lastCi : Nat) (cou
             tail)
           (⟨[], p⟩ :: tail))) count
 
+/-- Enumerate fresh-vertex counts for the next contact using packed adjacency. -/
 noncomputable def contPLoopGmpK (adj : Nat) (C : List Nat) (lastCi nextCi curLen curFresh : Nat)
     (rec : Nat → Nat → Nat → List PeelSpec → List PeelSpec) (count : Nat) :
     Nat → List PeelSpec → List PeelSpec :=
@@ -242,6 +266,7 @@ noncomputable def contPLoopGmpK (adj : Nat) (C : List Nat) (lastCi nextCi curLen
           (let subs := rec nextCi (Nat.add curLen 1) curFresh []
            prependContactK (nextCi, 0) subs tail1))) count
 
+/-- Enumerate next contact positions using packed adjacency. -/
 noncomputable def contCiLoopGmpK (adj : Nat) (C : List Nat) (lastCi curLen curFresh maxP2 : Nat)
     (rec : Nat → Nat → Nat → List PeelSpec → List PeelSpec) (count : Nat) :
     Nat → List PeelSpec → List PeelSpec :=
@@ -251,6 +276,7 @@ noncomputable def contCiLoopGmpK (adj : Nat) (C : List Nat) (lastCi curLen curFr
       let tail1 := ih (Nat.add nextCi 1) tail
       contPLoopGmpK adj C lastCi nextCi curLen curFresh rec (Nat.add maxP2 1) 0 tail1) count
 
+/-- Enumerate legal peeling options with the packed adjacency relation. -/
 noncomputable def validSpecsGmpK (maxFace maxVerts nv adj : Nat) (C : List Nat) (m : Nat) (fuel : Nat) :
     Nat → Nat → Nat → List PeelSpec → List PeelSpec :=
   Nat.rec (motive := fun _ => Nat → Nat → Nat → List PeelSpec → List PeelSpec)
@@ -275,20 +301,24 @@ noncomputable def validSpecsGmpK (maxFace maxVerts nv adj : Nat) (C : List Nat) 
            Bool.casesOn (Nat.ble minP maxP) tail1
              (closeLoopGmpK adj C m lastCi (Nat.add (Nat.sub maxP minP) 1) minP tail1)))) fuel
 
+/-- Produce the requested number of consecutive unused vertex labels. -/
 noncomputable def freshRangeK (count : Nat) : Nat → List Nat :=
   Nat.rec (motive := fun _ => Nat → List Nat)
     (fun _ => [])
     (fun _ ih start => start :: ih (Nat.add start 1)) count
 
+/-- Append fresh vertex labels to the accumulator in reverse order. -/
 noncomputable def freshRangeRevK (count : Nat) : Nat → List Nat → List Nat :=
   Nat.rec (motive := fun _ => Nat → List Nat → List Nat)
     (fun _ acc => acc)
     (fun _ ih start acc => ih (Nat.add start 1) (start :: acc)) count
 
+/-- Read the directed boundary arc between two positions of the active cycle. -/
 noncomputable def arcSliceK (C : List Nat) (iStart iEnd : Nat) : List Nat :=
   let ext := List.casesOn C [] (fun a _ => appendK C [a])
   takeK (Nat.add (Nat.sub iEnd iStart) 1) (dropK iStart ext)
 
+/-- Apply the contact positions and fresh vertices of a peeling choice. -/
 noncomputable def applyContactsK (C : List Nat) (cs : List (Nat × Nat)) :
     Nat → Nat → List Nat → List (List Nat) → (Nat × Nat × List Nat × List (List Nat)) :=
   List.rec (motive := fun _ => Nat → Nat → List Nat → List (List Nat) → (Nat × Nat × List Nat × List (List Nat)))
@@ -306,6 +336,7 @@ noncomputable def applyContactsK (C : List Nat) (cs : List (Nat × Nat)) :
             holesAcc)
       ih nextCi (Nat.add nextV p) faceAcc' holesAcc') cs
 
+/-- Apply the peeling option using the provided active boundary cycle. -/
 noncomputable def applyPeelSpecFastCK (P : PeelState) (C : List Nat) (m : Nat)
     (holesRest : List (List Nat)) (c0 c1 : Nat) (sp : PeelSpec) : PeelState :=
   let r := applyContactsK C sp.contacts 1 P.nv [c0, c1] []
@@ -327,6 +358,7 @@ noncomputable def applyPeelSpecFastCK (P : PeelState) (C : List Nat) (m : Nat)
 
 /-! ## §4 Permutation, Rotation & Isomorphism Checkers -/
 
+/-- Check vertex bounds and distinctness using a seen-vertex bit mask. -/
 noncomputable def natNodupMaskLtK (bound : Nat) (xs : List Nat) : Nat → Bool :=
   List.rec (motive := fun _ => Nat → Bool)
     (fun _ => true)
@@ -336,14 +368,17 @@ noncomputable def natNodupMaskLtK (bound : Nat) (xs : List Nat) : Nat → Bool :
          Bool.casesOn (Nat.beq (Nat.land mask b) 0) false (ih (Nat.add mask b)))
         false) xs
 
+/-- Check that the list permutes the natural numbers below the bound. -/
 noncomputable def isPermOfRangeK (xs : List Nat) (n : Nat) : Bool :=
   Bool.casesOn (Nat.beq (listLenK xs 0) n) false (natNodupMaskLtK n xs 0)
 
+/-- Check that the list of natural numbers has distinct entries. -/
 noncomputable def listNodupNatK (xs : List Nat) : Bool :=
   List.rec (motive := fun _ => Bool)
     true
     (fun x xs' ih => Bool.casesOn (natContainsK x xs') ih false) xs
 
+/-- Scan the candidate starts of a cyclic rotation of a face. -/
 noncomputable def isRotEqScanK (a0 : Nat) (a b : List Nat) (suf : List Nat) : Nat → Bool :=
   List.rec (motive := fun _ => Nat → Bool)
     (fun _ => false)
@@ -352,12 +387,14 @@ noncomputable def isRotEqScanK (a0 : Nat) (a b : List Nat) (suf : List Nat) : Na
         (ih (Nat.add k 1))
         (Bool.casesOn (listEqNatK a (appendK (x :: suf') (takeK k b))) (ih (Nat.add k 1)) true)) suf
 
+/-- Check equality of face cycles up to cyclic rotation. -/
 noncomputable def isRotEqK (a b : List Nat) : Bool :=
   List.casesOn a
     (List.casesOn b true (fun _ _ => false))
     (fun a0 _ =>
       Bool.casesOn (Nat.beq (listLenK a 0) (listLenK b 0)) false (isRotEqScanK a0 a b b 0))
 
+/-- Check equality of face cycles up to cyclic rotation. -/
 noncomputable def isRotEq3K (a b c x y z : Nat) : Bool :=
   Bool.casesOn (Nat.beq a x)
     (Bool.casesOn (Nat.beq a y)
@@ -365,6 +402,7 @@ noncomputable def isRotEq3K (a b c x y z : Nat) : Bool :=
       (Bool.casesOn (Nat.beq b z) false (Nat.beq c x)))
     (Bool.casesOn (Nat.beq b y) false (Nat.beq c z))
 
+/-- Check equality of face cycles up to cyclic rotation. -/
 noncomputable def isRotEq4K (a b c d x y z w : Nat) : Bool :=
   Bool.casesOn (Nat.beq a x)
     (Bool.casesOn (Nat.beq a y)
@@ -375,6 +413,7 @@ noncomputable def isRotEq4K (a b c d x y z w : Nat) : Bool :=
       (Bool.casesOn (Nat.beq b z) false (Bool.casesOn (Nat.beq c w) false (Nat.beq d x))))
     (Bool.casesOn (Nat.beq b y) false (Bool.casesOn (Nat.beq c z) false (Nat.beq d w)))
 
+/-- Check equality of face cycles up to cyclic rotation. -/
 noncomputable def isRotEq5K (a b c d e x y z w u : Nat) : Bool :=
   Bool.casesOn (Nat.beq a x)
     (Bool.casesOn (Nat.beq a y)
@@ -387,6 +426,7 @@ noncomputable def isRotEq5K (a b c d e x y z w u : Nat) : Bool :=
       (Bool.casesOn (Nat.beq b z) false (Bool.casesOn (Nat.beq c w) false (Bool.casesOn (Nat.beq d u) false (Nat.beq e x)))))
     (Bool.casesOn (Nat.beq b y) false (Bool.casesOn (Nat.beq c z) false (Bool.casesOn (Nat.beq d w) false (Nat.beq e u))))
 
+/-- Check equality of face cycles up to cyclic rotation. -/
 noncomputable def isRotEq6K (a b c d e g x y z w u q : Nat) : Bool :=
   Bool.casesOn (Nat.beq a x)
     (Bool.casesOn (Nat.beq a y)
@@ -401,6 +441,7 @@ noncomputable def isRotEq6K (a b c d e g x y z w u q : Nat) : Bool :=
       (Bool.casesOn (Nat.beq b z) false (Bool.casesOn (Nat.beq c w) false (Bool.casesOn (Nat.beq d u) false (Bool.casesOn (Nat.beq e q) false (Nat.beq g x))))))
     (Bool.casesOn (Nat.beq b y) false (Bool.casesOn (Nat.beq c z) false (Bool.casesOn (Nat.beq d w) false (Bool.casesOn (Nat.beq e u) false (Nat.beq g q)))))
 
+/-- Check equality of face cycles up to cyclic rotation. -/
 noncomputable def isRotEqFastK (l1 l2 : List Nat) : Bool :=
   List.casesOn l1 (isRotEqK l1 l2) fun a r1 =>
   List.casesOn r1 (isRotEqK l1 l2) fun b r2 =>
@@ -436,9 +477,11 @@ noncomputable def isRotEqFastK (l1 l2 : List Nat) : Bool :=
      List.casesOn s6 (isRotEq6K a b c d e g x y z w u q) fun _ _ => false)
   fun _ _ => isRotEqK l1 l2
 
+/-- Read the four-bit image of a vertex in the packed permutation. -/
 @[inline] def permBitsGetK (permBits v : Nat) : Nat :=
   Nat.land (Nat.shiftRight permBits (Nat.mul 4 v)) 15
 
+/-- Check each packed permutation entry for bounds and distinctness. -/
 noncomputable def isPermBitsK (bound : Nat) (n : Nat) : Nat → Nat → Bool :=
   Nat.rec (motive := fun _ => Nat → Nat → Bool)
     (fun _ _ => true)
@@ -450,11 +493,13 @@ noncomputable def isPermBitsK (bound : Nat) (n : Nat) : Nat → Nat → Bool :=
            (ih (Nat.add mask b) (Nat.shiftRight code 4)))
         false) n
 
+/-- Apply the packed vertex permutation to all labels of the cycle. -/
 noncomputable def mapPermBitsRecK (permBits : Nat) (vs : List Nat) : List Nat :=
   List.rec (motive := fun _ => List Nat)
     []
     (fun v _ ih => permBitsGetK permBits v :: ih) vs
 
+/-- Apply the packed vertex permutation to the face cycle. -/
 noncomputable def mapPermBitsK (permBits : Nat) (xs : List Nat) : List Nat :=
   List.casesOn xs [] fun a r1 =>
   List.casesOn r1 (mapPermBitsRecK permBits xs) fun b r2 =>
@@ -472,6 +517,7 @@ noncomputable def mapPermBitsK (permBits : Nat) (xs : List Nat) : List Nat :=
     [permBitsGetK permBits a, permBitsGetK permBits b, permBitsGetK permBits c, permBitsGetK permBits d, permBitsGetK permBits e, permBitsGetK permBits g]
   fun _ _ => mapPermBitsRecK permBits xs
 
+/-- Check that the vertex map sends the source face cycles to the target cycles. -/
 noncomputable def checkFacesMapBitsK (permBits : Nat) (fs₂ : List (List Nat)) (mir : Bool)
     (fs₁ : List (List Nat)) : List Nat → Bool :=
   List.rec (motive := fun _ => List Nat → Bool)
@@ -482,6 +528,7 @@ noncomputable def checkFacesMapBitsK (permBits : Nat) (fs₂ : List (List Nat)) 
           let target := Bool.casesOn mir f₂ (revFastK f₂)
           Bool.casesOn (isRotEqFastK (mapPermBitsK permBits f₁) target) false (ih restIdx)) fs₁
 
+/-- Verify the recorded isomorphism from the current peeling state. -/
 noncomputable def checkPeelIsoBitsK (P₁ P₂ : PeelState) (permBits : Nat) (fmF fmH : List Nat) (mir : Bool) : Bool :=
   Bool.casesOn (Nat.beq P₁.nv P₂.nv) false
     (Bool.casesOn (isPermBitsK P₁.nv P₁.nv 0 permBits) false
@@ -494,11 +541,13 @@ noncomputable def checkPeelIsoBitsK (P₁ P₂ : PeelState) (permBits : Nat) (fm
                 (Bool.casesOn (checkFacesMapBitsK permBits P₂.finals mir P₁.finals fmF) false
                   (checkFacesMapBitsK permBits P₂.holes mir P₁.holes fmH)))))))
 
+/-- Apply the vertex image table to a face boundary. -/
 noncomputable def mapNatGetK (perm : List Nat) (vs : List Nat) : List Nat :=
   List.rec (motive := fun _ => List Nat)
     []
     (fun v _ ih => natGetK perm v :: ih) vs
 
+/-- Check that the vertex map sends the source face cycles to the target cycles. -/
 noncomputable def checkFacesMapK (perm : List Nat) (fs₂ : List (List Nat)) (mir : Bool)
     (fs₁ : List (List Nat)) : List Nat → Bool :=
   List.rec (motive := fun _ => List Nat → Bool)
@@ -509,6 +558,7 @@ noncomputable def checkFacesMapK (perm : List Nat) (fs₂ : List (List Nat)) (mi
           let target := Bool.casesOn mir f₂ (revFastK f₂)
           Bool.casesOn (isRotEqFastK (mapNatGetK perm f₁) target) false (ih restIdx)) fs₁
 
+/-- Check that the terminal face list matches the indexed archive graph. -/
 noncomputable def checkArchLeafK (arch : ArchTree) (archDepth : Nat) (P : PeelState)
     (archIdx : Nat) (perm fmF : List Nat) (mir : Bool) : Bool :=
   List.casesOn P.holes
@@ -523,6 +573,7 @@ noncomputable def checkArchLeafK (arch : ArchTree) (archDepth : Nat) (P : PeelSt
 
 /-! ## §5 Shared Unboxed Scans Over Finals & Holes -/
 
+/-- Accumulate open face incidences at the selected vertex. -/
 noncomputable def vCountHolesAuxK (v : Nat) (hs : List (List Nat)) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun acc => acc)
@@ -572,6 +623,7 @@ noncomputable def vCountHolesAuxK (v : Nat) (hs : List (List Nat)) : Nat → Nat
           (ih (Nat.add acc 1)))
       fun _ _ => fb) hs
 
+/-- Accumulate the face-score lower bounds of the given cycles. -/
 noncomputable def faceSqSumAuxK (fs : List (List Nat)) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun acc => acc)
@@ -585,6 +637,7 @@ noncomputable def faceSqSumAuxK (fs : List (List Nat)) : Nat → Nat :=
       List.casesOn r5 (ih (Nat.add acc 4819)) fun _ r6 =>
       List.casesOn r6 (ih (Nat.add acc 7120)) fun _ _ => fb) fs
 
+/-- Accumulate closed-face incidences and score for one vertex. -/
 noncomputable def singleVScanFinalsK (v : Nat) (fs : List (List Nat)) :
     Nat → Nat → Nat → Nat → Nat → (Nat × Nat × Nat × Nat × Nat) :=
   List.rec (motive := fun _ => Nat → Nat → Nat → Nat → Nat → (Nat × Nat × Nat × Nat × Nat))
@@ -648,6 +701,7 @@ noncomputable def singleVScanFinalsK (v : Nat) (fs : List (List Nat)) :
            (ih fsq' t q r5 (Nat.add r6 1)))
       fun _ _ => fb) fs
 
+/-- Accumulate the closed-face counts for the two selected vertices. -/
 noncomputable def twoVScanFinalsK (u v : Nat) (fs : List (List Nat)) :
     Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat →
     (Nat × Nat × Nat × Nat × Nat × Nat × Nat × Nat × Nat) :=
@@ -694,6 +748,7 @@ noncomputable def twoVScanFinalsK (u v : Nat) (fs : List (List Nat)) :
          ih (Nat.add fsq 7120) tu qu r5u r6u' tv qv r5v r6v')
       fun _ _ => fb) fs
 
+/-- Count open incidences of two vertices while excluding a shared boundary. -/
 noncomputable def pairVScanHolesK (u v : Nat) (hs : List (List Nat)) : Nat → Nat → Option (Nat × Nat) :=
   List.rec (motive := fun _ => Nat → Nat → Option (Nat × Nat))
     (fun hu hv => some (hu, hv))
@@ -702,6 +757,7 @@ noncomputable def pairVScanHolesK (u v : Nat) (hs : List (List Nat)) : Nat → N
         (Bool.casesOn (natContainsK v h) (ih hu hv) (ih hu (Nat.add hv 1)))
         (Bool.casesOn (natContainsK v h) (ih (Nat.add hu 1) hv) none)) hs
 
+/-- Count closed incidences of two vertices while excluding a shared face. -/
 noncomputable def pairVScanFinalsK (u v : Nat) (fs : List (List Nat)) :
     Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat →
     Option (Nat × Nat × Nat × Nat × Nat × Nat × Nat × Nat × Nat) :=
@@ -759,6 +815,7 @@ noncomputable def pairVScanFinalsK (u v : Nat) (fs : List (List Nat)) :
            List.casesOn r6 (ih (Nat.add fsq 7120) tu qu r5u (Nat.add r6u 1) tv qv r5v r6v) fun _ _ => fb)
           none)) fs
 
+/-- Pack the incidence and adjacency information from the closed faces. -/
 noncomputable def scanFinalsGmpK (fs : List (List Nat)) : Nat → Nat → Nat × Nat :=
   List.rec (motive := fun _ => Nat → Nat → Nat × Nat)
     (fun fsq acc => (fsq, acc))
@@ -789,24 +846,29 @@ noncomputable def scanFinalsGmpK (fs : List (List Nat)) : Nat → Nat → Nat ×
          ih (Nat.add fsq 7120) (Nat.add acc (Nat.shiftLeft s 12)))
       fun _ _ => fb) fs
 
+/-- Retrieve a sixteen-bit coefficient from the packed dual table. -/
 @[inline] def getDual16K (tbl v : Nat) : Nat :=
   Nat.land (Nat.shiftRight tbl (Nat.mul 16 v)) 65535
 
+/-- Read the successive four-bit entries of the packed word. -/
 noncomputable def unpackNibbles4K (n : Nat) : Nat → List Nat :=
   Nat.rec (motive := fun _ => Nat → List Nat)
     (fun _ => [])
     (fun _ ih code => Nat.land code 15 :: ih (Nat.shiftRight code 4)) n
 
+/-- Read the successive five-bit entries of the packed word. -/
 noncomputable def unpackBits5K (n : Nat) : Nat → List Nat :=
   Nat.rec (motive := fun _ => Nat → List Nat)
     (fun _ => [])
     (fun _ ih code => Nat.land code 31 :: ih (Nat.shiftRight code 5)) n
 
+/-- Retrieve the last contact index and accumulated face length from the contact list. -/
 noncomputable def specInfoK (cs : List (Nat × Nat)) : Nat → Nat → Nat × Nat :=
   List.rec (motive := fun _ => Nat → Nat → Nat × Nat)
     (fun lastCi acc => (lastCi, acc))
     (fun p _ ih _ acc => ih p.1 (Nat.add (Nat.add acc p.2) 1)) cs
 
+/-- Determine whether the peeling option leaves the designated color-one side open. -/
 noncomputable def specC1OpenK (m : Nat) (sp : PeelSpec) : Bool :=
   List.casesOn sp.contacts
     (Bool.casesOn (Nat.beq sp.pClose 0) true (Bool.casesOn (Nat.beq m 2) true false))
@@ -814,6 +876,7 @@ noncomputable def specC1OpenK (m : Nat) (sp : PeelSpec) : Bool :=
 
 /-! ## §6 TQ (`maxFace ≤ 4`) Weights, Pruners, & Main Loop -/
 
+/-- Lower bound on the vertex score for the given incident-face type. -/
 noncomputable def squanderVertexFastK (t q : Nat) : Nat :=
   Bool.casesOn (Nat.beq q 0)
     (Bool.casesOn (Nat.beq q 1)
@@ -837,10 +900,12 @@ noncomputable def squanderVertexFastK (t q : Nat) : Nat :=
         3466)
       395)
 
+/-- Vertex score lower bound for the tame graph of maximal face size seven. -/
 noncomputable def squanderVertexS7FastK (t q r5 r6 : Nat) : Nat :=
   Bool.casesOn (Nat.beq r5 0) (squanderVertexS7Fast t q r5 r6)
     (Bool.casesOn (Nat.beq r6 0) (squanderVertexS7Fast t q r5 r6) (squanderVertexFastK t q))
 
+/-- Minimize the vertex score bound over the admissible number of triangular faces. -/
 noncomputable def minVWeightTQFastK (q minDeg : Nat) : Nat :=
   Bool.casesOn (Nat.beq q 0)
     (Bool.casesOn (Nat.beq q 1)
@@ -854,6 +919,7 @@ noncomputable def minVWeightTQFastK (q minDeg : Nat) : Nat :=
         3106))
     (Bool.casesOn (Nat.ble minDeg 5) (Bool.casesOn (Nat.beq minDeg 6) 14493 6854) 395)
 
+/-- Lower bound on the weight forced by the vertex's present incidences. -/
 noncomputable def minVertexWeightK (maxFace t q r5 r6 hOcc : Nat) (noMoreQuads : Bool) : Nat :=
   let deg0 := Nat.add (Nat.add (Nat.add t q) r5) r6
   let minDeg := Nat.add deg0 hOcc

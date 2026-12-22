@@ -72,10 +72,16 @@ theorem lRhoSlope_mem : siMem lRhoSlope ((25 / 13 : ℝ) * const1) := AnalyticBa
 theorem lOne_mem : siMem lOne 1 := AnalyticBase56.siOne_mem
 theorem lTwo_mem : siMem lTwo 2 := AnalyticBase56.siTwo_mem
 
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_addK` in the certificate checker. -/
 abbrev siMem_addK := @AnalyticBase56.siMem_addK
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_subK` in the certificate checker. -/
 abbrev siMem_subK := @AnalyticBase56.siMem_subK
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_negK` in the certificate checker. -/
 abbrev siMem_negK := @AnalyticBase56.siMem_negK
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_dblK` in the certificate checker. -/
 abbrev siMem_dblK := @AnalyticBase56.siMem_dblK
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_mul56K` in the certificate
+checker. -/
 abbrev siMem_mul56K := @AnalyticBase56.siMem_mul56K
 
 theorem siMem_packQR56K (q : QR) : siMem (siPackQR56K q) (OxCompact.qrToQ q : ℝ) := by
@@ -114,16 +120,27 @@ theorem lInv11_mem : siMem lInv11 (1 / 39916800 : ℝ) := by
   have h := siMem_packQR56K ⟨1, 39916799⟩; rwa [show (OxCompact.qrToQ ⟨1, 39916799⟩ : ℝ) = 1 /
     39916800 by norm_num [qrToQ_def]] at h
 
+/-- Reuse the shared analytic operation `AnalyticBase56.siAtanValue56K_eq` in the certificate
+checker. -/
 abbrev siAtanValue56K_eq_lp := @AnalyticBase56.siAtanValue56K_eq
+/-- Reuse the shared analytic operation `AnalyticBase56.siAtanFirst56K_eq` in the certificate
+checker. -/
 abbrev siAtanFirst56K_eq_lp := @AnalyticBase56.siAtanFirst56K_eq
+/-- Reuse the shared analytic operation `AnalyticBase56.siCapTight56K_eq` in the certificate
+checker. -/
 abbrev siCapTight56K_eq_lp := @AnalyticBase56.siCapTight56K_eq
 theorem ziAbsL_eq (a : SI) : ziAbsL a = siAbs a := AnalyticBase56.ziAbs_eq a
 theorem ziInfL_eq (v : SI) (r : Nat) : ziInfL v r = siInflate v r := AnalyticBase56.ziInf_eq v r
 theorem siMem_ziInfL {I : SI} {c v : ℝ} {r : Nat}
     (hc : siMem I c) (hbd : |v - c| ≤ (r : ℝ) / (pSNat56 : ℝ)) :
     siMem (ziInfL I r) v := AnalyticBase56.siMem_ziInf hc hbd
+/-- Reuse the shared analytic operation `AnalyticBase56.ztMul_ge` in the certificate checker. -/
 abbrev ztMulL_ge := @AnalyticBase56.ztMul_ge
+/-- Reuse the shared analytic operation `AnalyticBase56.shiftRight1_add1_ge` in the certificate
+checker. -/
 abbrev shiftRight1_add1_ge_lp := @AnalyticBase56.shiftRight1_add1_ge
+/-- Reuse the shared analytic operation `AnalyticBase56.ztSum6_bound` in the certificate
+checker. -/
 abbrev ztSum6_bound_lp := @AnalyticBase56.ztSum6_bound
 
 theorem aCalcVBPBL_mem {b : CBox6} {f : (Fin 6 → ℝ) → ℝ} {A : AJ} (hA : AEncl b f A)

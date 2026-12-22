@@ -24,8 +24,11 @@ open scoped BigOperators
 
 /-- Configuration of unit sphere centers `V'` with disjoint spherical caps of radii `theta v`. -/
 structure CapConfig where
+  /-- Finite set of packing centers defining the spherical caps. -/
   V : Finset V3
+  /-- Angular radius associated with each cap direction. -/
   theta : V3 → ℝ
+  /-- Weak-saturation radius in the annulus. -/
   r : ℝ
   hV : (V : Set V3) ⊆ ballAnnulus
   hP : Packing (V : Set V3)
@@ -39,14 +42,23 @@ namespace CapConfig
 
 variable (C : CapConfig)
 
+/-- Unit vector in the direction of the packing center. -/
 noncomputable def u (_C : CapConfig) (v : V3) : V3 := ‖v‖⁻¹ • v
+/-- Cap normal scaled so the corresponding supporting plane has equation dot equals one. -/
 noncomputable def a (v : V3) : V3 := (Real.cos (C.theta v))⁻¹ • C.u v
+/-- Orthogonal projection of the origin onto the supporting plane of this cap. -/
 noncomputable def center (v : V3) : V3 := Real.cos (C.theta v) • C.u v
+/-- Polytope cut out by all supporting halfspaces of the cap configuration. -/
 def poly : Set V3 := {p : V3 | ∀ v ∈ C.V, dotV (C.a v) p ≤ 1}
+/-- Intersection of the polytope with the chosen supporting plane. -/
 def face (v : V3) : Set V3 := {p ∈ C.poly | dotV (C.a v) p = 1}
+/-- Directions where the chosen supporting plane strictly dominates the others. -/
 def openCone (v : V3) : Set V3 := {x : V3 | ∀ w ∈ C.V, w ≠ v → dotV (C.a w) x < dotV (C.a v) x}
+/-- Extreme points of the full cap polytope. -/
 def verts : Set V3 := Set.extremePoints ℝ C.poly
+/-- Extreme points of the polygon in the chosen supporting plane. -/
 def faceVerts (v : V3) : Set V3 := Set.extremePoints ℝ (C.face v)
+/-- Cap directions whose supporting equality holds at the given point. -/
 noncomputable def active (p : V3) : Finset V3 := C.V.filter (fun v => dotV (C.a v) p = 1)
 
 lemma norm_ge_two {v : V3} (hv : v ∈ C.V) : 2 ≤ ‖v‖ := ((ckq_in_ball_annulus v).mp (C.hV hv)).1
@@ -460,6 +472,7 @@ variable (C : CapConfig)
 
 /-! ## Section 1: 2D Cross-Product & Angular Helpers -/
 
+/-- Oriented two-dimensional determinant of two complex vectors. -/
 def cross2 (z w : ℂ) : ℝ := z.re * w.im - z.im * w.re
 
 lemma cross2_cramer (a b c : ℂ) :
@@ -665,7 +678,9 @@ end PlanarFrame
 /-- Intermediate planar-coordinate & cyclic-vertex setup for face `v`. -/
 structure FaceSetup (C : CapConfig) (v : V3) where
   hv : v ∈ C.V
+  /-- First unit axis in the oriented coordinate frame of the face plane. -/
   e1 : V3
+  /-- Second unit axis in the oriented coordinate frame of the face plane. -/
   e2 : V3
   h11 : dotV e1 e1 = 1
   h22 : dotV e2 e2 = 1
@@ -676,9 +691,11 @@ structure FaceSetup (C : CapConfig) (v : V3) where
   hcr : crossV e1 e2 = C.u v
   hcr23 : crossV e2 (C.u v) = e1
   hcr31 : crossV (C.u v) e1 = e2
+  /-- Number of vertices in the cyclic list of polygon corners. -/
   k : ℕ
   hk : 3 ≤ k
   hk_eq : k = (C.faceVerts v).ncard
+  /-- Periodic traversal of the polygon vertices in azimuth order. -/
   p : ℕ → V3
   hper : ∀ i, p (i + k) = p i
   hmem : ∀ i, p i ∈ C.faceVerts v
@@ -717,7 +734,9 @@ private def toPlanarFrame : C.PlanarFrame v where
   h12 := S.h12; h13 := S.h13; h23 := S.h23
   hcr := S.hcr; hcr23 := S.hcr23; hcr31 := S.hcr31
 
+/-- Orthogonal coordinates of a point relative to the center of the face plane. -/
 noncomputable def Φ (q : V3) : ℂ := ⟨dotV (q - C.center v) S.e1, dotV (q - C.center v) S.e2⟩
+/-- Embed the planar coordinates into the oriented supporting plane. -/
 noncomputable def Ψ (z : ℂ) : V3 := C.center v + z.re • S.e1 + z.im • S.e2
 
 lemma hk_pos : 0 < S.k := by have := S.hk; omega

@@ -42,14 +42,23 @@ public import LeanPool.Kepler.LP.DenseCore.Fleet.MxB06
 
 namespace Kepler.Text.LP.DenseCore.Fleet.S7Partition
 
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry `wM3_00`. -/
 noncomputable def wM3_00 : List (List (List Nat)) := Kepler.Text.LP.DenseCore.Fleet.M3B00.graphs
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry `m3All`. -/
 noncomputable def m3All : List (List (List Nat)) := wM3_00
 
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry
+`wM25_00`. -/
 noncomputable def wM25_00 : List (List (List Nat)) := Kepler.Text.LP.DenseCore.Fleet.M25B00.graphs ++ Kepler.Text.LP.DenseCore.Fleet.M25B01.graphs ++ Kepler.Text.LP.DenseCore.Fleet.M25B02.graphs ++ Kepler.Text.LP.DenseCore.Fleet.M25B03.graphs ++ Kepler.Text.LP.DenseCore.Fleet.M25B04.graphs ++ Kepler.Text.LP.DenseCore.Fleet.M25B05.graphs
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry
+`wM25_01`. -/
 noncomputable def wM25_01 : List (List (List Nat)) := Kepler.Text.LP.DenseCore.Fleet.M25B06.graphs ++ Kepler.Text.LP.DenseCore.Fleet.M25B07.graphs ++ Kepler.Text.LP.DenseCore.Fleet.M25B08.graphs ++ Kepler.Text.LP.DenseCore.Fleet.M25B09.graphs ++ Kepler.Text.LP.DenseCore.Fleet.M25B10.graphs
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry `m25All`. -/
 noncomputable def m25All : List (List (List Nat)) := wM25_00 ++ wM25_01
 
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry `wMx_00`. -/
 noncomputable def wMx_00 : List (List (List Nat)) := Kepler.Text.LP.DenseCore.Fleet.MxGG00_161847242261.graphs ++ Kepler.Text.LP.DenseCore.Fleet.MxB00.graphs ++ Kepler.Text.LP.DenseCore.Fleet.MxB01.graphs ++ Kepler.Text.LP.DenseCore.Fleet.MxGG03_154005963125.graphs ++ Kepler.Text.LP.DenseCore.Fleet.MxB02.graphs ++ Kepler.Text.LP.DenseCore.Fleet.MxGG05_223336279535.graphs ++ Kepler.Text.LP.DenseCore.Fleet.MxB03.graphs ++ Kepler.Text.LP.DenseCore.Fleet.MxB04.graphs ++ Kepler.Text.LP.DenseCore.Fleet.MxB05.graphs ++ Kepler.Text.LP.DenseCore.Fleet.MxGG14_75641658977.graphs ++ Kepler.Text.LP.DenseCore.Fleet.MxB06.graphs
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry `mxAll`. -/
 noncomputable def mxAll : List (List (List Nat)) := wMx_00
 
 private def dropMatch (g : List (List Nat)) : List (List (List Nat)) → Option (List (List (List Nat)))

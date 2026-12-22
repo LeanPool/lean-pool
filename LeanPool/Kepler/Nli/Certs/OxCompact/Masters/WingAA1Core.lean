@@ -39,9 +39,13 @@ open Kepler.Nli.Engines.OxCompact (CBox6 OxDebtCfg qrMid qrRad boxValidB boxSubB
 
 /-! ## 1. Exact `2^56` Constants & Pure-`Nat` Sign-Magnitude `AASN` Primitives -/
 
+/-- Numerical parameter for exact certificate evaluation for upstream entry `aaPS56`. -/
 def aaPS56 : Nat := 72057594037927936
+/-- Numerical parameter for exact certificate evaluation for upstream entry `aaPSSq56`. -/
 def aaPSSq56 : Nat := 5192296858534827628530496329220096
+/-- Numerical parameter for exact certificate evaluation for upstream entry `aaFourPSSq56`. -/
 def aaFourPSSq56 : Nat := 20769187434139310514121985316880384
+/-- Numerical parameter for exact certificate evaluation for upstream entry `aaFourPCube56`. -/
 def aaFourPCube56 : Nat := 1496577676626844588240573268701473812127674924007424
 
 /-- Pure-`Nat` sign-magnitude integer (zero `Int` overhead in Lean 4.37 kernel). -/
@@ -49,12 +53,15 @@ inductive AASN where
   | pos (n : Nat)
   | neg (n : Nat)
 
+/-- Magnitude of a signed affine coefficient. -/
 @[inline] def aaAbs (x : AASN) : Nat :=
   AASN.casesOn x (fun m => m) (fun m => m)
 
+/-- Negate the signed affine coefficient. -/
 @[inline] def aaSNeg (x : AASN) : AASN :=
   AASN.casesOn x (fun m => .neg m) (fun m => .pos m)
 
+/-- Add two signed-magnitude coefficients exactly. -/
 @[inline] def aaSAdd (x y : AASN) : AASN :=
   AASN.casesOn x
     (fun a => AASN.casesOn y
@@ -64,6 +71,7 @@ inductive AASN where
       (fun b => Bool.casesOn (Nat.ble a b) (.neg (Nat.sub a b)) (.pos (Nat.sub b a)))
       (fun b => .neg (Nat.add a b)))
 
+/-- Subtract two signed-magnitude coefficients exactly. -/
 @[inline] def aaSSub (x y : AASN) : AASN :=
   AASN.casesOn x
     (fun a => AASN.casesOn y
@@ -73,20 +81,25 @@ inductive AASN where
       (fun b => .neg (Nat.add a b))
       (fun b => Bool.casesOn (Nat.ble a b) (.neg (Nat.sub a b)) (.pos (Nat.sub b a))))
 
+/-- Multiply two signed-magnitude coefficients exactly. -/
 @[inline] def aaSMul (x y : AASN) : AASN :=
   AASN.casesOn x
     (fun a => AASN.casesOn y (fun b => .pos (Nat.mul a b)) (fun b => .neg (Nat.mul a b)))
     (fun a => AASN.casesOn y (fun b => .neg (Nat.mul a b)) (fun b => .pos (Nat.mul a b)))
 
+/-- Double a signed-magnitude coefficient. -/
 @[inline] def aaSAdd2 (x : AASN) : AASN :=
   AASN.casesOn x (fun a => .pos (Nat.add a a)) (fun a => .neg (Nat.add a a))
 
+/-- Triple a signed-magnitude coefficient. -/
 @[inline] def aaSAdd3 (x : AASN) : AASN :=
   AASN.casesOn x (fun a => .pos (Nat.add a (Nat.add a a))) (fun a => .neg (Nat.add a (Nat.add a a)))
 
+/-- Multiply a signed-magnitude coefficient by four. -/
 @[inline] def aaSAdd4 (x : AASN) : AASN :=
   AASN.casesOn x (fun a => .pos (Nat.shiftLeft a 2)) (fun a => .neg (Nat.shiftLeft a 2))
 
+/-- Multiply a signed-magnitude coefficient by negative four. -/
 @[inline] def aaSNeg4 (x : AASN) : AASN :=
   AASN.casesOn x (fun a => .neg (Nat.shiftLeft a 2)) (fun a => .pos (Nat.shiftLeft a 2))
 
@@ -98,6 +111,7 @@ inductive AASN where
 @[inline] def aaTrunc57 (x : AASN) : AASN :=
   AASN.casesOn x (fun m => .pos (Nat.shiftRight m 57)) (fun m => .neg (Nat.shiftRight m 57))
 
+/-- Multiply the signed coefficients and truncate toward zero at the fixed-point scale. -/
 @[inline] def aaMulTrunc56 (x y : AASN) : AASN :=
   AASN.casesOn x
     (fun a => AASN.casesOn y
@@ -107,14 +121,17 @@ inductive AASN where
       (fun b => .neg (Nat.shiftRight (Nat.mul a b) 56))
       (fun b => .pos (Nat.shiftRight (Nat.mul a b) 56)))
 
+/-- Multiply by the negative natural-number factor and truncate toward zero. -/
 @[inline] def aaMulNegNatTrunc56 (k : Nat) (x : AASN) : AASN :=
   AASN.casesOn x
     (fun a => .neg (Nat.shiftRight (Nat.mul k a) 56))
     (fun a => .pos (Nat.shiftRight (Nat.mul k a) 56))
 
+/-- Add two products before truncating their sum at the fixed-point scale. -/
 @[inline] def aaMulAddTrunc56 (xc yk yc xk : AASN) : AASN :=
   aaTrunc56 (aaSAdd (aaSMul xc yk) (aaSMul yc xk))
 
+/-- Double the product before truncating at the fixed-point scale. -/
 @[inline] def aaMul2Trunc56 (c ak : AASN) : AASN :=
   AASN.casesOn c
     (fun a => AASN.casesOn ak
@@ -128,9 +145,11 @@ inductive AASN where
 @[inline] def aaCeilShift56 (n : Nat) : Nat :=
   Bool.casesOn (Nat.beq n Nat.zero) (Nat.add (Nat.shiftRight n 56) (Nat.succ Nat.zero)) Nat.zero
 
+/-- Natural-number division rounded up. -/
 @[inline] def aaCeilDiv (a b : Nat) : Nat :=
   Nat.div (Nat.sub (Nat.add a b) (Nat.succ Nat.zero)) b
 
+/-- Positive lower endpoint of a signed center minus the error allowance, if it exists. -/
 @[inline] def aaSubPosOpt (c : AASN) (r : Nat) : Option Nat :=
   AASN.casesOn c
     (fun m => Bool.casesOn (Nat.ble (Nat.succ r) m) none (some (Nat.sub m r)))
@@ -145,17 +164,35 @@ inductive AA6 where
 
 /-- Tag-7 constants (matching `RestCompact.Flat56SoundBase` exact enclosures!). -/
 def aa4Mm1Pi  : AA6 := .const (.pos 92854955965992574) 2788628890
+/-- Expression evaluated by the six-variable affine arithmetic checker for upstream entry
+`aaGchi0`. -/
 def aaGchi0   : AA6 := .const (.pos 70255459969707257) 5163203758
+/-- Expression evaluated by the six-variable affine arithmetic checker for upstream entry
+`aaGchi1`. -/
 def aaGchi1   : AA6 := .const (.pos 8968053966779887) 942291615
+/-- Expression evaluated by the six-variable affine arithmetic checker for upstream entry
+`aaTwo`. -/
 def aaTwo     : AA6 := .const (.pos (Nat.shiftLeft 2 56)) 0
+/-- Expression evaluated by the six-variable affine arithmetic checker for upstream entry
+`aaThree`. -/
 def aaThree   : AA6 := .const (.pos (Nat.shiftLeft 3 56)) 0
+/-- Expression evaluated by the six-variable affine arithmetic checker for upstream entry
+`aaFour`. -/
 def aaFour    : AA6 := .const (.pos (Nat.shiftLeft 4 56)) 0
+/-- Expression evaluated by the six-variable affine arithmetic checker for upstream entry
+`aaNegFour`. -/
 def aaNegFour : AA6 := .const (.neg (Nat.shiftLeft 4 56)) 0
+/-- Expression evaluated by the six-variable affine arithmetic checker for upstream entry
+`aaNegHalf`. -/
 def aaNegHalf : AA6 := .const (.neg (Nat.shiftLeft 1 55)) 0
+/-- Expression evaluated by the six-variable affine arithmetic checker for upstream entry
+`aaNegOne`. -/
 def aaNegOne  : AA6 := .const (.neg aaPS56) 0
 
+/-- The zero signed-magnitude coefficient. -/
 @[inline] def aaZeroS : AASN := .pos Nat.zero
 
+/-- Magnitude bound on the nonconstant part of the affine form. -/
 @[inline] def aaRad (X : AA6) : Nat :=
   AA6.casesOn X
     (fun _ e => e)
@@ -163,6 +200,7 @@ def aaNegOne  : AA6 := .const (.neg aaPS56) 0
       Nat.add e (Nat.add (Nat.add (aaAbs a0) (aaAbs a1))
         (Nat.add (Nat.add (aaAbs a2) (aaAbs a3)) (Nat.add (aaAbs a4) (aaAbs a5)))))
 
+/-- Test positivity after allowing for all affine coefficients and the remainder. -/
 @[inline] def aaPosB (X : AA6) : Bool :=
   AA6.casesOn X
     (fun c e => AASN.casesOn c (fun m => Nat.ble (Nat.succ e) m) (fun _ => false))
@@ -171,28 +209,33 @@ def aaNegOne  : AA6 := .const (.neg aaPS56) 0
                  (Nat.add (Nat.add (aaAbs a2) (aaAbs a3)) (Nat.add (aaAbs a4) (aaAbs a5))))
       AASN.casesOn c (fun m => Nat.ble (Nat.succ r) m) (fun _ => false))
 
+/-- Pack a nonnegative rational as a constant affine enclosure. -/
 def aaPackNatPos (n den : Nat) : AA6 :=
   let num := Nat.mul n aaPS56
   let q0 := Nat.div num den
   let r0 := Nat.mod num den
   .const (.pos q0) (Bool.casesOn (Nat.beq r0 Nat.zero) (Nat.succ Nat.zero) Nat.zero)
 
+/-- Pack a nonpositive rational as a constant affine enclosure. -/
 def aaPackNatNeg (n den : Nat) : AA6 :=
   let num := Nat.mul n aaPS56
   let q0 := Nat.div num den
   let r0 := Nat.mod num den
   .const (.neg q0) (Bool.casesOn (Nat.beq r0 Nat.zero) (Nat.succ Nat.zero) Nat.zero)
 
+/-- Pack an exact rational with a fixed-point rounding error allowance. -/
 def aaPackQR (q : QR) : AA6 :=
   let den := Nat.add q.d (Nat.succ Nat.zero)
   Int.casesOn q.n (fun n => aaPackNatPos n den) (fun n => aaPackNatNeg (Nat.succ n) den)
 
+/-- Round an exact nonnegative rational up to the affine fixed-point grid. -/
 def aaPackQRUp (q : QR) : Nat :=
   let den := Nat.add q.d (Nat.succ Nat.zero)
   Int.casesOn q.n
     (fun n => aaCeilDiv (Nat.shiftLeft n 56) den)
     (fun _ => Nat.zero)
 
+/-- Construct a form with only one nonzero coordinate coefficient. -/
 @[inline] def aaMkAxis (i : Nat) (c v : AASN) (e : Nat) : AA6 :=
   match i with
   | 0 => .aff c v aaZeroS aaZeroS aaZeroS aaZeroS aaZeroS e
@@ -202,6 +245,7 @@ def aaPackQRUp (q : QR) : Nat :=
   | 4 => .aff c aaZeroS aaZeroS aaZeroS aaZeroS v aaZeroS e
   | _ => .aff c aaZeroS aaZeroS aaZeroS aaZeroS aaZeroS v e
 
+/-- Enclose one coordinate with its midpoint and scaled half-width. -/
 def aaVar (i : Nat) (lo hi : QR) : AA6 :=
   let mid := aaPackQR (qrMid lo hi)
   let w := AASN.pos (aaPackQRUp (qrRad lo hi))
@@ -237,6 +281,7 @@ def aaVarAndSqr (i : Nat) (lo hi : QR) : AA6 × AA6 :=
       (aaMkAxis i c (.pos w) e, aaMkAxis i c2 lin err))
     (fun c _ _ _ _ _ _ e => (.const c e, .const c e))
 
+/-- Scale the affine form and remainder bound by two. -/
 @[inline] def aaScale2 (X : AA6) : AA6 :=
   AA6.casesOn X
     (fun c e => .const (aaSAdd2 c) (Nat.add e e))
@@ -244,6 +289,7 @@ def aaVarAndSqr (i : Nat) (lo hi : QR) : AA6 × AA6 :=
       .aff (aaSAdd2 c) (aaSAdd2 a0) (aaSAdd2 a1) (aaSAdd2 a2)
            (aaSAdd2 a3) (aaSAdd2 a4) (aaSAdd2 a5) (Nat.add e e))
 
+/-- Scale the affine form and remainder bound by three. -/
 @[inline] def aaScale3 (X : AA6) : AA6 :=
   AA6.casesOn X
     (fun c e => .const (aaSAdd3 c) (Nat.add e (Nat.add e e)))
@@ -251,6 +297,7 @@ def aaVarAndSqr (i : Nat) (lo hi : QR) : AA6 × AA6 :=
       .aff (aaSAdd3 c) (aaSAdd3 a0) (aaSAdd3 a1) (aaSAdd3 a2)
            (aaSAdd3 a3) (aaSAdd3 a4) (aaSAdd3 a5) (Nat.add e (Nat.add e e)))
 
+/-- Scale the affine form and remainder bound by four. -/
 @[inline] def aaScale4 (X : AA6) : AA6 :=
   AA6.casesOn X
     (fun c e => .const (aaSAdd4 c) (Nat.shiftLeft e 2))
@@ -258,6 +305,7 @@ def aaVarAndSqr (i : Nat) (lo hi : QR) : AA6 × AA6 :=
       .aff (aaSAdd4 c) (aaSAdd4 a0) (aaSAdd4 a1) (aaSAdd4 a2)
            (aaSAdd4 a3) (aaSAdd4 a4) (aaSAdd4 a5) (Nat.shiftLeft e 2))
 
+/-- Negate the affine form scaled by four, keeping a nonnegative error radius. -/
 @[inline] def aaScaleNeg4 (X : AA6) : AA6 :=
   AA6.casesOn X
     (fun c e => .const (aaSNeg4 c) (Nat.shiftLeft e 2))
@@ -265,6 +313,7 @@ def aaVarAndSqr (i : Nat) (lo hi : QR) : AA6 × AA6 :=
       .aff (aaSNeg4 c) (aaSNeg4 a0) (aaSNeg4 a1) (aaSNeg4 a2)
            (aaSNeg4 a3) (aaSNeg4 a4) (aaSNeg4 a5) (Nat.shiftLeft e 2))
 
+/-- Add two affine forms and add their remainder bounds. -/
 @[inline] def aaAdd (X Y : AA6) : AA6 :=
   AA6.casesOn X
     (fun xc xe =>
@@ -280,6 +329,7 @@ def aaVarAndSqr (i : Nat) (lo hi : QR) : AA6 × AA6 :=
             (aaSAdd x3 y3) (aaSAdd x4 y4) (aaSAdd x5 y5)
             (Nat.add xe ye)))
 
+/-- Subtract two affine forms and add their remainder bounds. -/
 @[inline] def aaSub (X Y : AA6) : AA6 :=
   AA6.casesOn X
     (fun xc xe =>
@@ -299,11 +349,13 @@ def aaVarAndSqr (i : Nat) (lo hi : QR) : AA6 × AA6 :=
             (aaSSub x3 y3) (aaSSub x4 y4) (aaSSub x5 y5)
             (Nat.add xe ye)))
 
+/-- Enclose the product of two constant affine forms. -/
 @[inline] def aaMulCC (xc : AASN) (xe : Nat) (yc : AASN) (ye : Nat) : AA6 :=
   let c := aaMulTrunc56 xc yc
   let nl := Nat.add (Nat.add (Nat.mul (aaAbs xc) ye) (Nat.mul (aaAbs yc) xe)) (Nat.mul xe ye)
   .const c (Nat.add 1 (aaCeilShift56 nl))
 
+/-- Enclose the product of a constant and a nonconstant affine form. -/
 @[inline] def aaMulCA (kc : AASN) (ke : Nat)
     (yc y0 y1 y2 y3 y4 y5 : AASN) (ye : Nat) : AA6 :=
   let c := aaMulTrunc56 kc yc
@@ -318,6 +370,7 @@ def aaVarAndSqr (i : Nat) (lo hi : QR) : AA6 × AA6 :=
   let nl := Nat.add (Nat.mul (aaAbs kc) ye) (Nat.mul ke (Nat.add (aaAbs yc) ry))
   .aff c a0 a1 a2 a3 a4 a5 (Nat.add 7 (aaCeilShift56 nl))
 
+/-- Enclose the affine product with the nonlinear terms absorbed into the remainder. -/
 def aaMul (X Y : AA6) : AA6 :=
   AA6.casesOn X
     (fun xc xe =>
@@ -402,19 +455,32 @@ def aaInvPos (X : AA6) : Option AA6 :=
 
 /-! ## 3. Pre-Packed `WingAA1Cfg` & Direct `oxD2WingTarget` Evaluator -/
 
+/-- Rational coefficients and cutoff choices for the Ox3q1h wing bound. -/
 structure WingAA1Cfg where
+  /-- Choose the low-edge weight formula on the first spine edge. -/
   lm0 : Bool
+  /-- Choose the low-edge weight formula on the opposite spine edge. -/
   lm3 : Bool
+  /-- All four wing edges use the low-edge weight formula. -/
   lmWingsOk : Bool
+  /-- Constant coefficient of the cutoff term after scaling by the negative score weight. -/
   ng0 : AA6
+  /-- Linear coefficient of the cutoff term after scaling by the negative score weight. -/
   dc1 : AA6
+  /-- Twice the scaled linear cutoff coefficient. -/
   twoDc1 : AA6
+  /-- Scaled four-times-mm1-over-π coefficient from the dihedral score. -/
   cm : AA6
+  /-- Constant offset converted from the rational certificate configuration. -/
   cB : AA6
+  /-- Scaled cutoff constant with the configured offset added. -/
   ng0B : AA6
+  /-- Scaled dihedral coefficient with the configured offset added. -/
   cmB : AA6
+  /-- Volume coefficient for the selected full or half score. -/
   cVol : AA6
 
+/-- Prepare fixed-point affine coefficients from the rational wing parameters. -/
 def packWingAA1Cfg (cfg : OxDebtCfg) : WingAA1Cfg :=
   let negG := Bool.casesOn cfg.gHalf aaNegOne aaNegHalf
   let ng0 := aaMul aaGchi0 negG
@@ -499,6 +565,7 @@ noncomputable def evalD2WingAA1 (p : WingAA1Cfg) (b : CBox6) : Option AA6 :=
       some (aaSub (aaMul alg1 (aaMul y1dX1 invD)) mAlg1)
   | _, _, _ => none
 
+/-- Choose an index of a largest entry of the six-coordinate vector. -/
 def maxIdx6 (m0 m1 m2 m3 m4 m5 : Nat) : Fin 6 :=
   let d1 : Fin 6 := if Nat.ble m0 m1 then 1 else 0
   let v1 := if Nat.ble m0 m1 then m1 else m0
@@ -510,6 +577,8 @@ def maxIdx6 (m0 m1 m2 m3 m4 m5 : Nat) : Fin 6 :=
   let v4 := if Nat.ble v3 m4 then m4 else v3
   if Nat.ble v4 m5 then 5 else d4
 
+/-- Choose the largest affine slope, or the widest box coordinate when an affine enclosure is
+unavailable. -/
 def pickSplitDimAA (rOpt : Option AA6) (b : CBox6) : Fin 6 :=
   match rOpt with
   | some (.aff _ a0 a1 a2 a3 a4 a5 _) =>
@@ -519,6 +588,7 @@ def pickSplitDimAA (rOpt : Option AA6) (b : CBox6) : Fin 6 :=
               (aaPackQRUp (qrRad (b.lo 2) (b.hi 2))) (aaPackQRUp (qrRad (b.lo 3) (b.hi 3)))
               (aaPackQRUp (qrRad (b.lo 4) (b.hi 4))) (aaPackQRUp (qrRad (b.lo 5) (b.hi 5)))
 
+/-- Check positivity by affine arithmetic with at most the supplied subdivision depth. -/
 noncomputable def checkD2WingBoxAA1Depth (p : WingAA1Cfg) : Nat → CBox6 → Bool
   | 0, b =>
       match evalD2WingAA1 p b with
@@ -540,6 +610,7 @@ noncomputable def checkD2WingBoxAA1Depth (p : WingAA1Cfg) : Nat → CBox6 → Bo
           checkD2WingBoxAA1Depth p d (boxSplitLeft b dim mid) &&
           checkD2WingBoxAA1Depth p d (boxSplitRight b dim mid)
 
+/-- Check the wing inequality on one terminal box using affine arithmetic. -/
 noncomputable def checkD2WingLeafAA1 (p : WingAA1Cfg) (root : CBox6) (lf : LeafD2) : Bool :=
   let b : CBox6 := ⟨lf.lo, lf.hi⟩
   p.lmWingsOk &&
@@ -547,6 +618,7 @@ noncomputable def checkD2WingLeafAA1 (p : WingAA1Cfg) (root : CBox6) (lf : LeafD
   boxValidB lf.lo lf.hi &&
   checkD2WingBoxAA1Depth p 4 b
 
+/-- Check each affine certificate in a batch of wing boxes. -/
 noncomputable def checkD2WingBatchAA1 (cfg : OxDebtCfg) (root : CBox6) (leaves : List LeafD2) : Bool :=
   let p := packWingAA1Cfg cfg
   p.lmWingsOk && leaves.all (checkD2WingLeafAA1 p root)
@@ -635,6 +707,7 @@ noncomputable def evalD2WingAA1Flat (p : WingAA1Cfg)
       some (aaSub (aaMul alg1 (aaMul y1dX1 invD)) mAlg1)
   | _, _, _ => none
 
+/-- Replay the wing subdivision tree from the current certificate position. -/
 noncomputable def checkD2WingTreeAux (p : WingAA1Cfg) :
     WingSplitTree → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → Bool
   | .leaf, l0, l1, l2, l3, l4, l5, h0, h1, h2, h3, h4, h5 =>
@@ -654,6 +727,7 @@ noncomputable def checkD2WingTreeAux (p : WingAA1Cfg) :
       | _ => checkD2WingTreeAux p tl l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 mid &&
              checkD2WingTreeAux p tr l0 l1 l2 l3 l4 mid h0 h1 h2 h3 h4 h5
 
+/-- Check an affine proof of the wing bound by subdivision. -/
 noncomputable def checkD2WingTree (cfg : OxDebtCfg) (t : WingSplitTree) (root : CBox6) : Bool :=
   let p := packWingAA1Cfg cfg
   p.lmWingsOk &&

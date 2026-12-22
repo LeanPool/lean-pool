@@ -43,12 +43,16 @@ noncomputable section
 theorem det3_of (a b c : Fin 3 → ℝ) :
     Matrix.det ![a, b, c] = Matrix.det (Matrix.of ![a, b, c]) := rfl
 
+/-- Two-dimensional packing simplex satisfying the strict square-root-of-two height bound. -/
 def leaf (V : Set V3) (ul : List V3) : Prop := barV V 2 ul ∧ hl ul < Real.sqrt 2
 
+/-- Set of vertices of the one-dimensional truncation of the simplex. -/
 def stem (ul : List V3) : Set V3 := ((truncateSimplex 1 ul).toFinset : Set V3)
 
+/-- Equivalence of real coefficients up to multiplication by a positive scalar. -/
 def reEqvl (a b : ℝ) : Prop := ∃ t : ℝ, 0 < t ∧ a = t * b
 
+/-- Positive affine hull on the supplied generating set. -/
 def conv0 (S : Set V3) : Set V3 := affGt ∅ S
 
 theorem FACET_OF_SEGMENT (a b : V3) (h : a ≠ b) :
@@ -292,9 +296,11 @@ theorem cc_pe_exists (V : Set V3) (ul : List V3) :
       exact ⟨q2, q1, fun _ _ _ => ⟨hv', hne.symm, by nlinarith⟩⟩
   · exact ⟨0, 0, fun hp hs hl' => absurd ⟨hp, hs, hl'⟩ hcond⟩
 
+/-- Voronoi segment endpoint where the leaf comparison function is positive. -/
 noncomputable def ccPe1 (V : Set V3) (ul : List V3) : V3 :=
   Classical.choose (cc_pe_exists V ul)
 
+/-- Other endpoint of the leaf's Voronoi segment. -/
 noncomputable def ccPe2 (V : Set V3) (ul : List V3) : V3 :=
   Classical.choose (Classical.choose_spec (cc_pe_exists V ul))
 
@@ -315,28 +321,37 @@ theorem cc_uh_exists (V : Set V3) (ul : List V3) :
     exact ⟨vl, fun _ _ _ => ⟨hbar, htr, hom⟩⟩
   · exact ⟨[0, 0, 0, 0], fun hp hs hl' => absurd ⟨hp, hs, hl'⟩ hx⟩
 
+/-- Choose the three-dimensional simplex extending the leaf at its selected endpoint. -/
 noncomputable def ccUh (V : Set V3) (ul : List V3) : List V3 :=
   Classical.choose (cc_uh_exists V ul)
 
+/-- Select the cell type using the height of the extending simplex. -/
 def ccKe (V : Set V3) (ul : List V3) : ℕ :=
   if hl (ccUh V ul) < Real.sqrt 2 then 4 else 3
 
+/-- Open affine side of the plane spanned by the simplex truncation. -/
 def ccA0 (ul : List V3) : Set V3 := affGt {ul[0]!, ul[1]!} {ul[2]!}
 
+/-- Marchal cell selected for the leaf and its extension. -/
 def ccCell (V : Set V3) (ul : List V3) : Set V3 := mcell (ccKe V ul) V (ccUh V ul)
 
+/-- Angle opposite the third side of a triangle with the supplied lengths. -/
 noncomputable def arcLength (a b c : ℝ) : ℝ :=
   Real.pi / 2 +
     atn2 (Real.sqrt (upsX (a * a) (b * b) (c * c))) (c * c - a * a - b * b)
 
 open Classical in
+/-- Choose a witness of the predicate when one exists, with a default otherwise. -/
 def selectd {α : Type*} [Nonempty α] (P : α → Prop) (d : α) : α :=
   if ∃ r, P r then Classical.epsilon P else d
 
+/-- Real Euclidean inner product under the complex-plane representation. -/
 def complexDot (z1 z2 : ℂ) : ℝ := z1.re * z2.re + z1.im * z2.im
 
+/-- Scale a vector by the inverse of its Euclidean norm. -/
 noncomputable def normalize (v : V3) : V3 := (‖v‖ : ℝ)⁻¹ • v
 
+/-- Quadratic lower bound on the total modified Marchal-cell score within a ball. -/
 def SUM_GAMMAX_LMFUN_ESTIMATE_concl : Prop :=
   ∀ V : Set V3, ∃ c : ℝ, ∀ r : ℝ, saturated V → Packing V → 1 ≤ r →
     cellClusterInequality V → TSKAJXY_statement →

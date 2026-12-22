@@ -287,8 +287,11 @@ def oxPerm2 (x : Fin 6 → ℝ) : Fin 6 → ℝ := ![x 0, x 4, x 5, x 3, x 1, x 
 /-- `(2 6)(3 5)` — verbatim `StmtBridge573.perm3`. -/
 def oxPerm3 (x : Fin 6 → ℝ) : Fin 6 → ℝ := ![x 0, x 5, x 4, x 3, x 2, x 1]
 
+/-- First nontrivial coordinate permutation of the Ox3q1h edge symmetry. -/
 def oxIdx1 : Fin 6 → Fin 6 := ![0, 2, 1, 3, 5, 4]
+/-- Second nontrivial coordinate permutation of the Ox3q1h edge symmetry. -/
 def oxIdx2 : Fin 6 → Fin 6 := ![0, 4, 5, 3, 1, 2]
+/-- Third nontrivial coordinate permutation of the Ox3q1h edge symmetry. -/
 def oxIdx3 : Fin 6 → Fin 6 := ![0, 5, 4, 3, 2, 1]
 
 theorem oxPerm1_eq (x : Fin 6 → ℝ) : oxPerm1 x = fun i => x (oxIdx1 i) := by

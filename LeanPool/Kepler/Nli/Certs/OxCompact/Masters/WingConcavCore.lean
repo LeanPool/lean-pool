@@ -29,7 +29,9 @@ open Kepler.Nli.Engines.OxCompact
 
 /-- Pure 6D box leaf for 0-`atan`, 0-`sqrt` `d2` wing-concavity certs. -/
 structure LeafD2 where
+  /-- Lower endpoint of the interval. -/
   lo : Fin 6 → QR
+  /-- Upper endpoint of the interval. -/
   hi : Fin 6 → QR
 
 /-! ## 2. Exact 0-`atan`, 0-`sqrt` DAG for `-sqrt(Delta) * ∂²(g*γ4 + B*dihY)/∂y₂² > 0` -/

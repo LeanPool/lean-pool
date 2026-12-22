@@ -69,6 +69,7 @@ lemma f6_53 (k : Fin 6) : k + 5 + 3 = k + 2 := by fin_cases k <;> decide
 lemma f6_54 (k : Fin 6) : k + 5 + 4 = k + 3 := by fin_cases k <;> decide
 lemma f6_55 (k : Fin 6) : k + 5 + 5 = k + 4 := by fin_cases k <;> decide
 
+/-- Three distinct hexagon indices occur in that cyclic order. -/
 def IsCyclic6 (a b c : Fin 6) : Prop := 0 < (b - a).val ∧ (b - a).val < (c - a).val
 
 lemma isCyclic6_shift (i a b : Fin 6) (h : 0 < a.val ∧ a.val < b.val) : IsCyclic6 i (i + a) (i + b)

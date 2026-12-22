@@ -20,6 +20,7 @@ public import LeanPool.Kepler.Graphs.StaticCert.CheckerS7AKernel
 
 namespace Kepler.Graphs.StaticCert
 
+/-- Replay the packed peeling certificate from the supplied root state. -/
 noncomputable def checkPackedStaticDagS7A (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     (seedEntries : List (Nat × PeelState)) (root : PeelState) (ps : List Nat) : Bool :=
   checkPackedStaticDagS7AK maxFace arch archDepth seedEntries root ps

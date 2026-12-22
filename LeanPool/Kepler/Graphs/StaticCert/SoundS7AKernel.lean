@@ -1037,11 +1037,13 @@ theorem checkPeelIsoBitsS7AFast_imp (P1 P2 : PeelState) (permBits : Nat) (fmF fm
 
 /-! ## §5b Incremental State Invariant, Fast Pruning & Split/Loop/Dag Soundness -/
 
+/-- Convert one optimized replay frame to the certificate specification's frame representation. -/
 def frameToSpec : DagFrameS7A → StaticDagFrame
   | .todo P _ _ _ _ _ => .todo P
   | .todoSlow P => .todo P
   | .commit slot P => .commit slot P
 
+/-- Convert the optimized replay stack to the specification's frame representation. -/
 def mapFrameToSpec (fs : List DagFrameS7A) : List StaticDagFrame :=
   fs.map frameToSpec
 
@@ -1060,6 +1062,8 @@ theorem mapFrameToSpec_mapTodoSlow (fs : List StaticDagFrame) :
     | todo P => exact congrArg (StaticDagFrame.todo P :: ·) ih
     | commit s P => exact congrArg (StaticDagFrame.commit s P :: ·) ih
 
+/-- Relate the packed face count, score, incidence data, adjacency and face mask to the explicit
+faces. -/
 def StateInvList (nv : Nat) (fs : List (List Nat)) (nf fsq vc adj fmask : Nat) : Prop :=
   nv < 16 ∧
   nf = fs.length ∧ nf < 32 ∧
@@ -1072,9 +1076,11 @@ def StateInvList (nv : Nat) (fs : List (List Nat)) (nf fsq vc adj fmask : Nat) :
   (∀ v i, i < 32 → Nat.testBit fmask (32 * v + i) = true → v < 16 ∧ i < nf) ∧
   (∀ u v, u < 16 → v < 16 → fmaskDisjointS7A fmask u v = noListContainsBoth u v fs)
 
+/-- Relate the packed replay data to the explicit faces of the peeling state. -/
 def StateInv (P : PeelState) (nf fsq vc adj fmask : Nat) : Prop :=
   StateInvList P.nv P.finals nf fsq vc adj fmask
 
+/-- Require the packed-state invariant of each applicable frame on the replay stack. -/
 def FramesInv (frames : List DagFrameS7A) : Prop :=
   ∀ fr ∈ frames, match fr with
     | .todo P nf fsq vc adj fmask => StateInv P nf fsq vc adj fmask

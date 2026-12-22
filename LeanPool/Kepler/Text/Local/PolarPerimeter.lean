@@ -26,6 +26,7 @@ open Kepler.Geom Kepler.Text.Fan Set
 
 /-! ## Section 0: Minimal Orbit & Perimeter Helpers -/
 
+/-- Sum the spherical arc lengths around the cyclic fan boundary. -/
 noncomputable def fanPerimeter (V : Set V3) (_E : Set (Set V3)) (FF : Set (V3 × V3)) : ℝ :=
   let v := Classical.epsilon (fun v : V3 => v ∈ V)
   ∑ i ∈ Finset.range ((FF.ncard - 1 : ℕ) + 1),
@@ -230,9 +231,11 @@ open Kepler.Geom Kepler.Text Kepler.Text.Fan Set
 
 /-! ## Section 1: 3D Vector Algebra (`dotV`, `crossV`, BAC-CAB, Lagrange) -/
 
+/-- Euclidean dot product of two three-dimensional vectors. -/
 noncomputable def dotV (a b : V3) : ℝ :=
   a 0 * b 0 + a 1 * b 1 + a 2 * b 2
 
+/-- Oriented cross product of two three-dimensional vectors. -/
 noncomputable def crossV (a b : V3) : V3 :=
   WithLp.toLp 2 ![a 1 * b 2 - a 2 * b 1, a 2 * b 0 - a 0 * b 2, a 0 * b 1 - a 1 * b 0]
 
@@ -531,6 +534,7 @@ private lemma dihV_triangle_sum_ge_pi {a b c : V3} (hdet : dotV (crossV a b) c �
 
 /-! ## Section 3: Pure S² Convex Spherical Polygon Perimeter Theorem -/
 
+/-- Normalized cross product giving the oriented normal to the spherical polygon edge. -/
 noncomputable def edgeNormal (w : ℕ → V3) (i : ℕ) : V3 :=
   ‖crossV (w i) (w (i + 1))‖⁻¹ • crossV (w i) (w (i + 1))
 

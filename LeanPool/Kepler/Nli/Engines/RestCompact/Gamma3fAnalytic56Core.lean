@@ -57,26 +57,39 @@ noncomputable def g3CThree : SI := .pos 216172782113783808 216172782113783808
 
 /-! ## 2. Tiny 4-`SI` 3-Variable 1-Jet (`G1` on `(y0, y1, y5)`) -/
 
+/-- Value and three first-derivative interval enclosures for the gamma-three expression. -/
 structure G1 where
+  /-- Interval enclosure for the expression's value. -/
   v : SI
+  /-- First-derivative enclosure in the first active edge coordinate. -/
   p0 : SI
+  /-- First-derivative enclosure in the second active edge coordinate. -/
   p1 : SI
+  /-- First-derivative enclosure in the third active edge coordinate. -/
   p2 : SI
 
+/-- Build a first-order jet for a constant with all derivatives zero. -/
 @[inline] noncomputable def g1Const (c : SI) : G1 := ⟨c, .zero, .zero, .zero⟩
+/-- Negate the value and first-derivative enclosures. -/
 @[inline] noncomputable def g1Neg (A : G1) : G1 := ⟨siNegK A.v, siNegK A.p0, siNegK A.p1, siNegK A.p2⟩
+/-- Double the value and first-derivative enclosures. -/
 @[inline] noncomputable def g1Dbl (A : G1) : G1 := ⟨siDblK A.v, siDblK A.p0, siDblK A.p1, siDblK A.p2⟩
+/-- Add the value and first-derivative enclosures of two jets. -/
 @[inline] noncomputable def g1Add (A B : G1) : G1 :=
   ⟨siAddK A.v B.v, siAddK A.p0 B.p0, siAddK A.p1 B.p1, siAddK A.p2 B.p2⟩
+/-- Subtract the value and first-derivative enclosures of two jets. -/
 @[inline] noncomputable def g1Sub (A B : G1) : G1 :=
   ⟨siSubK A.v B.v, siSubK A.p0 B.p0, siSubK A.p1 B.p1, siSubK A.p2 B.p2⟩
+/-- Multiply every enclosure of the jet by a constant interval. -/
 @[inline] noncomputable def g1MulK (A : G1) (k : SI) : G1 :=
   ⟨siMul56K A.v k, siMul56K A.p0 k, siMul56K A.p1 k, siMul56K A.p2 k⟩
+/-- Multiply two first-order jets using the product rule. -/
 @[inline] noncomputable def g1Mul (A B : G1) : G1 :=
   ⟨siMul56K A.v B.v,
    siAddK (siMul56K A.p0 B.v) (siMul56K A.v B.p0),
    siAddK (siMul56K A.p1 B.v) (siMul56K A.v B.p1),
    siAddK (siMul56K A.p2 B.v) (siMul56K A.v B.p2)⟩
+/-- Read the selected first derivative, using the third component for the final branch. -/
 @[inline] noncomputable def g1Get (A : G1) (j : Nat) : SI :=
   match j with | 0 => A.p0 | 1 => A.p1 | _ => A.p2
 
@@ -267,6 +280,8 @@ noncomputable def evalGamma3fAJ (lmY1 : Bool) (cSubDih cC : QR) (sq : List QR) (
 
 /-! ## 3. Standalone `checkGamma3fTree` (Zero Touch to `Analytic56Core`/`Flat56Core`) -/
 
+/-- Check the gamma-three inequality at a terminal box by interval slack, quadratic or dual
+Cholesky bounds. -/
 noncomputable def checkGamma3fLeaf (lmY1 : Bool) (cSubDih cC : QR) (cur : CBox6) : RestTree → Bool
   | .k2t _ sqrts =>
       Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -288,6 +303,8 @@ noncomputable def checkGamma3fLeaf (lmY1 : Bool) (cSubDih cC : QR) (cur : CBox6)
          | none => false)
   | _ => false
 
+/-- Verify the subdivisions, symmetry reductions, permitted guards and terminal boxes of the
+gamma-three certificate. -/
 noncomputable def checkGamma3fTree (lmY1 : Bool) (cSubDih cC : QR)
     (cgs : List CornerGuardKind) (ords : List (Fin 6 × Fin 6))
     (symGrp : SymGroupKind) : CBox6 → RestTree → Bool

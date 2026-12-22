@@ -222,6 +222,7 @@ def FoldI {α : Type} {n : Nat} (step : List α → OxI.NNode n → Option α) :
 
 /-- Real-value of the two linear `gchi` constants. -/
 noncomputable def gchi0R : ℝ := 4 * mm1 / Real.pi - 504 * (mm2 / Real.pi) / 13
+/-- Linear coefficient of the edge-length cutoff in the real score formula. -/
 noncomputable def gchi1R : ℝ := 200 * (mm2 / Real.pi) / 13
 
 /-- Direct `OxI.NNode n`-indexed real-function step for tags `{0..7, 11}` (parameterized by

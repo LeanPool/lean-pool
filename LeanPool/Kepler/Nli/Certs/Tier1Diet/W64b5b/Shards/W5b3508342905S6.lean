@@ -20,17 +20,25 @@ open Kepler.Nli.Tier1Diet.W64b5b
 open Kepler.Nli.Tier1Diet.AnalyticExt
 
 
+/-- Ordered formulas for the extended analytic evaluator for upstream entry
+`dags_W5b_3508342905_main4d`. -/
 abbrev dags_W5b_3508342905_main4d : List ExtAnalyticSpec :=
   [ExtAnalyticSpec.d234Lt ⟨(98 : Int), 0⟩, ExtAnalyticSpec.eulerTaum ⟨(7573 : Int), 9999⟩ ⟨(-1503 : Int), 999⟩ (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)]
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x0`. -/
 noncomputable def W5b_3508342905_main4d_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t0`. -/
 noncomputable def W5b_3508342905_main4d_t0 : SimTreeL2Plus := (.disj 0 (.k2t 0 []))
 
 private theorem W5b_3508342905_main4d_h0 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x0 W5b_3508342905_main4d_t0 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x1`. -/
 noncomputable def W5b_3508342905_main4d_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t1`. -/
 noncomputable def W5b_3508342905_main4d_t1 : SimTreeL2Plus :=
   (.bisect 2 ⟨(439 : Int), 199⟩ (.disj 0 (.k2t 0 [])) (.bisect 1 ⟨(813 : Int), 399⟩ (.bisect 2 ⟨(891
     : Int), 399⟩ (.disj 0 (.k2t 0 [])) (.bisect 4 ⟨(113 : Int), 49⟩ (.bisect 5 ⟨(113 : Int), 49⟩
@@ -63,8 +71,11 @@ noncomputable def W5b_3508342905_main4d_t1 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h1 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x1 W5b_3508342905_main4d_t1 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x2`. -/
 noncomputable def W5b_3508342905_main4d_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(413 : Int), 199⟩ ⟨(213 : Int), 99⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t2`. -/
 noncomputable def W5b_3508342905_main4d_t2 : SimTreeL2Plus :=
   (.bisect 5 ⟨(113 : Int), 49⟩ (.bisect 4 ⟨(113 : Int), 49⟩ (.bisect 5 ⟨(213 : Int), 99⟩ (.disj 1
     (.dualChol 0 [⟨(267442477911 : Int), 19999999999⟩, ⟨(13372123895551 : Int), 999999999999⟩,
@@ -85,8 +96,11 @@ noncomputable def W5b_3508342905_main4d_t2 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h2 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x2 W5b_3508342905_main4d_t2 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x3`. -/
 noncomputable def W5b_3508342905_main4d_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t3`. -/
 noncomputable def W5b_3508342905_main4d_t3 : SimTreeL2Plus :=
   .bisect 1 ⟨(413 : Int), 199⟩ W5b_3508342905_main4d_t1 W5b_3508342905_main4d_t2
 
@@ -95,8 +109,11 @@ private theorem W5b_3508342905_main4d_h3 : checkSimTreeExt dags_W5b_3508342905_m
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x1 W5b_3508342905_main4d_x2 (by decide +kernel) W5b_3508342905_main4d_h1 W5b_3508342905_main4d_h2
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x4`. -/
 noncomputable def W5b_3508342905_main4d_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t4`. -/
 noncomputable def W5b_3508342905_main4d_t4 : SimTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ W5b_3508342905_main4d_t0 W5b_3508342905_main4d_t3
 
@@ -105,8 +122,11 @@ private theorem W5b_3508342905_main4d_h4 : checkSimTreeExt dags_W5b_3508342905_m
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x0 W5b_3508342905_main4d_x3 (by decide +kernel) W5b_3508342905_main4d_h0 W5b_3508342905_main4d_h3
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x5`. -/
 noncomputable def W5b_3508342905_main4d_x5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(213 : Int), 99⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t5`. -/
 noncomputable def W5b_3508342905_main4d_t5 : SimTreeL2Plus :=
   (.bisect 2 ⟨(413 : Int), 199⟩ (.symPrune 1 2) (.bisect 4 ⟨(113 : Int), 49⟩ (.bisect 5 ⟨(113 :
     Int), 49⟩ (.bisect 4 ⟨(213 : Int), 99⟩ (.disj 1 (.dualChol 0 [⟨(267442477911 : Int),
@@ -128,8 +148,11 @@ noncomputable def W5b_3508342905_main4d_t5 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h5 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x5 W5b_3508342905_main4d_t5 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x6`. -/
 noncomputable def W5b_3508342905_main4d_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(213 : Int), 99⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t6`. -/
 noncomputable def W5b_3508342905_main4d_t6 : SimTreeL2Plus :=
   (.bisect 5 ⟨(113 : Int), 49⟩ (.bisect 4 ⟨(113 : Int), 49⟩ (.bisect 5 ⟨(213 : Int), 99⟩ (.bisect 4
     ⟨(213 : Int), 99⟩ (.disj 1 (.quad 0 [⟨(3374600119497 : Int), 249999999999⟩, ⟨(13498400477989 :
@@ -161,8 +184,11 @@ noncomputable def W5b_3508342905_main4d_t6 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h6 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x6 W5b_3508342905_main4d_t6 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x7`. -/
 noncomputable def W5b_3508342905_main4d_x7 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t7`. -/
 noncomputable def W5b_3508342905_main4d_t7 : SimTreeL2Plus :=
   .bisect 2 ⟨(213 : Int), 99⟩ W5b_3508342905_main4d_t5 W5b_3508342905_main4d_t6
 
@@ -171,8 +197,11 @@ private theorem W5b_3508342905_main4d_h7 : checkSimTreeExt dags_W5b_3508342905_m
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x5 W5b_3508342905_main4d_x6 (by decide +kernel) W5b_3508342905_main4d_h5 W5b_3508342905_main4d_h6
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x8`. -/
 noncomputable def W5b_3508342905_main4d_x8 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t8`. -/
 noncomputable def W5b_3508342905_main4d_t8 : SimTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ W5b_3508342905_main4d_t4 W5b_3508342905_main4d_t7
 
@@ -181,8 +210,11 @@ private theorem W5b_3508342905_main4d_h8 : checkSimTreeExt dags_W5b_3508342905_m
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x4 W5b_3508342905_main4d_x7 (by decide +kernel) W5b_3508342905_main4d_h4 W5b_3508342905_main4d_h7
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x9`. -/
 noncomputable def W5b_3508342905_main4d_x9 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t9`. -/
 noncomputable def W5b_3508342905_main4d_t9 : SimTreeL2Plus :=
   (.bisect 5 ⟨(113 : Int), 49⟩ (.bisect 2 ⟨(239 : Int), 99⟩ (.bisect 5 ⟨(213 : Int), 99⟩ (.bisect 4
     ⟨(213 : Int), 99⟩ (.disj 1 (.dualChol 4 [⟨(13440796728837 : Int), 999999999999⟩, ⟨(6720398364419
@@ -220,8 +252,11 @@ noncomputable def W5b_3508342905_main4d_t9 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h9 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x9 W5b_3508342905_main4d_t9 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x10`. -/
 noncomputable def W5b_3508342905_main4d_x10 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(213 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t10`. -/
 noncomputable def W5b_3508342905_main4d_t10 : SimTreeL2Plus :=
   (.bisect 5 ⟨(113 : Int), 49⟩ (.bisect 2 ⟨(239 : Int), 99⟩ (.bisect 5 ⟨(213 : Int), 99⟩ (.bisect 4
     ⟨(213 : Int), 99⟩ (.disj 1 (.dualChol 4 [⟨(1763701169907 : Int), 124999999999⟩, ⟨(14109609359257
@@ -259,8 +294,11 @@ noncomputable def W5b_3508342905_main4d_t10 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h10 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x10 W5b_3508342905_main4d_t10 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x11`. -/
 noncomputable def W5b_3508342905_main4d_x11 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t11`. -/
 noncomputable def W5b_3508342905_main4d_t11 : SimTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ W5b_3508342905_main4d_t9 W5b_3508342905_main4d_t10
 
@@ -269,8 +307,11 @@ private theorem W5b_3508342905_main4d_h11 : checkSimTreeExt dags_W5b_3508342905_
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x9 W5b_3508342905_main4d_x10 (by decide +kernel) W5b_3508342905_main4d_h9 W5b_3508342905_main4d_h10
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x12`. -/
 noncomputable def W5b_3508342905_main4d_x12 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t12`. -/
 noncomputable def W5b_3508342905_main4d_t12 : SimTreeL2Plus :=
   (.bisect 2 ⟨(239 : Int), 99⟩ (.bisect 1 ⟨(213 : Int), 99⟩ (.bisect 5 ⟨(213 : Int), 99⟩ (.bisect 4
     ⟨(239 : Int), 99⟩ (.disj 1 (.k2t 0 [⟨(14911875804203 : Int), 999999999999⟩, ⟨(3727968951051 :
@@ -302,8 +343,11 @@ noncomputable def W5b_3508342905_main4d_t12 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h12 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x12 W5b_3508342905_main4d_t12 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x13`. -/
 noncomputable def W5b_3508342905_main4d_x13 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t13`. -/
 noncomputable def W5b_3508342905_main4d_t13 : SimTreeL2Plus :=
   (.bisect 1 ⟨(213 : Int), 99⟩ (.bisect 2 ⟨(239 : Int), 99⟩ (.bisect 5 ⟨(239 : Int), 99⟩ (.disj 1
     (.k2t 0 [⟨(16474765509031 : Int), 999999999999⟩, ⟨(2059345688629 : Int), 124999999999⟩,
@@ -322,8 +366,11 @@ noncomputable def W5b_3508342905_main4d_t13 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h13 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x13 W5b_3508342905_main4d_t13 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x14`. -/
 noncomputable def W5b_3508342905_main4d_x14 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t14`. -/
 noncomputable def W5b_3508342905_main4d_t14 : SimTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ W5b_3508342905_main4d_t12 W5b_3508342905_main4d_t13
 
@@ -332,8 +379,11 @@ private theorem W5b_3508342905_main4d_h14 : checkSimTreeExt dags_W5b_3508342905_
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x12 W5b_3508342905_main4d_x13 (by decide +kernel) W5b_3508342905_main4d_h12 W5b_3508342905_main4d_h13
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x15`. -/
 noncomputable def W5b_3508342905_main4d_x15 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t15`. -/
 noncomputable def W5b_3508342905_main4d_t15 : SimTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ W5b_3508342905_main4d_t11 W5b_3508342905_main4d_t14
 
@@ -342,8 +392,11 @@ private theorem W5b_3508342905_main4d_h15 : checkSimTreeExt dags_W5b_3508342905_
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x11 W5b_3508342905_main4d_x14 (by decide +kernel) W5b_3508342905_main4d_h11 W5b_3508342905_main4d_h14
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x16`. -/
 noncomputable def W5b_3508342905_main4d_x16 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t16`. -/
 noncomputable def W5b_3508342905_main4d_t16 : SimTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ W5b_3508342905_main4d_t8 W5b_3508342905_main4d_t15
 
@@ -352,8 +405,11 @@ private theorem W5b_3508342905_main4d_h16 : checkSimTreeExt dags_W5b_3508342905_
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x8 W5b_3508342905_main4d_x15 (by decide +kernel) W5b_3508342905_main4d_h8 W5b_3508342905_main4d_h15
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x17`. -/
 noncomputable def W5b_3508342905_main4d_x17 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t17`. -/
 noncomputable def W5b_3508342905_main4d_t17 : SimTreeL2Plus :=
   (.bisect 4 ⟨(113 : Int), 49⟩ (.bisect 2 ⟨(213 : Int), 99⟩ (.symPrune 1 2) (.bisect 5 ⟨(113 : Int),
     49⟩ (.bisect 1 ⟨(239 : Int), 99⟩ (.bisect 4 ⟨(213 : Int), 99⟩ (.bisect 5 ⟨(213 : Int), 99⟩
@@ -387,8 +443,11 @@ noncomputable def W5b_3508342905_main4d_t17 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h17 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x17 W5b_3508342905_main4d_t17 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x18`. -/
 noncomputable def W5b_3508342905_main4d_x18 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t18`. -/
 noncomputable def W5b_3508342905_main4d_t18 : SimTreeL2Plus :=
   (.bisect 1 ⟨(239 : Int), 99⟩ (.bisect 2 ⟨(239 : Int), 99⟩ (.bisect 5 ⟨(213 : Int), 99⟩ (.bisect 4
     ⟨(213 : Int), 99⟩ (.disj 1 (.quad 0 [⟨(3672292985001 : Int), 249999999999⟩, ⟨(2937834388001 :
@@ -430,8 +489,11 @@ noncomputable def W5b_3508342905_main4d_t18 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h18 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x18 W5b_3508342905_main4d_t18 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x19`. -/
 noncomputable def W5b_3508342905_main4d_x19 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t19`. -/
 noncomputable def W5b_3508342905_main4d_t19 : SimTreeL2Plus :=
   (.bisect 1 ⟨(239 : Int), 99⟩ (.bisect 2 ⟨(239 : Int), 99⟩ (.bisect 4 ⟨(213 : Int), 99⟩ (.disj 1
     (.dualChol 0 [⟨(8244453664157 : Int), 499999999999⟩, ⟨(3297781465663 : Int), 199999999999⟩,
@@ -459,8 +521,11 @@ noncomputable def W5b_3508342905_main4d_t19 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h19 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x19 W5b_3508342905_main4d_t19 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x20`. -/
 noncomputable def W5b_3508342905_main4d_x20 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t20`. -/
 noncomputable def W5b_3508342905_main4d_t20 : SimTreeL2Plus :=
   .bisect 5 ⟨(113 : Int), 49⟩ W5b_3508342905_main4d_t18 W5b_3508342905_main4d_t19
 
@@ -469,8 +534,11 @@ private theorem W5b_3508342905_main4d_h20 : checkSimTreeExt dags_W5b_3508342905_
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x18 W5b_3508342905_main4d_x19 (by decide +kernel) W5b_3508342905_main4d_h18 W5b_3508342905_main4d_h19
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x21`. -/
 noncomputable def W5b_3508342905_main4d_x21 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t21`. -/
 noncomputable def W5b_3508342905_main4d_t21 : SimTreeL2Plus :=
   (.bisect 5 ⟨(113 : Int), 49⟩ (.bisect 2 ⟨(239 : Int), 99⟩ (.bisect 1 ⟨(239 : Int), 99⟩ (.bisect 5
     ⟨(213 : Int), 99⟩ (.disj 1 (.dualChol 0 [⟨(8244453664157 : Int), 499999999999⟩, ⟨(3297781465663
@@ -511,8 +579,11 @@ noncomputable def W5b_3508342905_main4d_t21 : SimTreeL2Plus :=
 
 private theorem W5b_3508342905_main4d_h21 : checkSimTreeExt dags_W5b_3508342905_main4d none [(1, 2)] W5b_3508342905_main4d_x21 W5b_3508342905_main4d_t21 = true := by decide +kernel
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x22`. -/
 noncomputable def W5b_3508342905_main4d_x22 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t22`. -/
 noncomputable def W5b_3508342905_main4d_t22 : SimTreeL2Plus :=
   .bisect 4 ⟨(113 : Int), 49⟩ W5b_3508342905_main4d_t20 W5b_3508342905_main4d_t21
 
@@ -521,8 +592,11 @@ private theorem W5b_3508342905_main4d_h22 : checkSimTreeExt dags_W5b_3508342905_
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x20 W5b_3508342905_main4d_x21 (by decide +kernel) W5b_3508342905_main4d_h20 W5b_3508342905_main4d_h21
 
+/-- Six-coordinate rational domain for upstream entry `W5b_3508342905_main4d_x23`. -/
 noncomputable def W5b_3508342905_main4d_x23 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`W5b_3508342905_main4d_t23`. -/
 noncomputable def W5b_3508342905_main4d_t23 : SimTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ W5b_3508342905_main4d_t17 W5b_3508342905_main4d_t22
 
@@ -531,11 +605,14 @@ private theorem W5b_3508342905_main4d_h23 : checkSimTreeExt dags_W5b_3508342905_
 
   checkSimTreeExt_bisect_eq W5b_3508342905_main4d_x17 W5b_3508342905_main4d_x22 (by decide +kernel) W5b_3508342905_main4d_h17 W5b_3508342905_main4d_h22
 
+/-- Six-coordinate rational domain for upstream entry `box_W5b_3508342905_main4d`. -/
 noncomputable def box_W5b_3508342905_main4d : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(301 : Int), 99⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int),
     0⟩, vec6 ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(301 : Int), 99⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
 
+/-- Interval tree checking the analytic inequalities and their alternatives for upstream entry
+`tree_W5b_3508342905_main4d`. -/
 noncomputable def tree_W5b_3508342905_main4d : SimTreeL2Plus :=
   .bisect 1 ⟨(113 : Int), 49⟩ W5b_3508342905_main4d_t16 W5b_3508342905_main4d_t23
 

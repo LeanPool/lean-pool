@@ -47,6 +47,7 @@ open Kepler.Text.LP.M25.Fleet.Sound (PathStateValid pathStateValid_root pathStat
 
 /-! ## §1 Zero-Overhead `toM25PS` Equivalence to `M25.Fleet.Core.PathState` -/
 
+/-- Interpret the dense face state as an M25 geometric split state. -/
 def toM25PS (fs : DenseFaceState) : Kepler.Text.LP.M25.Fleet.Core.PathState :=
   ⟨fs.faces, fs.oldFlags, fs.flatEdges, fs.supEdges, fs.ge3Pairs, fs.geS8Pairs, fs.quad23s⟩
 
@@ -505,6 +506,7 @@ abbrev CacheHexagonDartValid (st : LpGeoState) (fs : DenseFaceState)
   d6.tauId < dgc.nVars ∧
   denseVal st dgc d6.tauId = st.ctx.P (.inl (.tau (st.ctx.gdata.faceOf d)))
 
+/-- Relate the dense graph tables and variable indices to the geometric state. -/
 structure DenseCacheValid (st : LpGeoState) (fs : DenseFaceState) (dgc : DenseGraphCache) : Prop
   where
   faces_eq     : st.ctx.L = fs.faces

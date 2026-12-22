@@ -663,41 +663,63 @@ def b_spine5 : ℝ := -0.0445813
 
 /-- HOL type `cc_v11` (`OXLZLEZ1.hl:25-27`). -/
 structure CcV11 where
+  /-- Periodic real-valued data including angles and cell scores. -/
   ccReals : List (ℕ → ℝ)
+  /-- Periodic predicates classifying the cells and their neighboring edges. -/
   ccBools : List (ℕ → Prop)
+  /-- Number of cells in one full period. -/
   ccCard : ℕ
 
+/-- The real data, predicate data and period of the cell cluster as a tuple. -/
 def pair_of_cc_v11 (cc : CcV11) : List (ℕ → ℝ) × (List (ℕ → Prop) × ℕ) :=
   (cc.ccReals, cc.ccBools, cc.ccCard)
 
+/-- List of real-valued quantities indexed by the cell cycle. -/
 def cc_real_v11 (cc : CcV11) : List (ℕ → ℝ) := (pair_of_cc_v11 cc).1
+/-- List of predicates indexed by the cell cycle. -/
 def cc_bool_v11 (cc : CcV11) : List (ℕ → Prop) := (pair_of_cc_v11 cc).2.1
+/-- Length of the cell-cluster cycle. -/
 def cc_card_v11 (cc : CcV11) : ℕ := (pair_of_cc_v11 cc).2.2
 
+/-- Azimuth angle at the cycle index. -/
 def cc_azim_v11 (cc : CcV11) (i : ℕ) : ℝ := (cc_real_v11 cc).getD 0 (fun _ => 0) i
+/-- Score contribution assigned to the cell at the cycle index. -/
 def cc_gg_v11 (cc : CcV11) (i : ℕ) : ℝ := (cc_real_v11 cc).getD 1 (fun _ => 0) i
+/-- Score contribution used when a three-cell precedes the next cell in the cycle. -/
 def cc_gg3a_v11 (cc : CcV11) (i : ℕ) : ℝ := (cc_real_v11 cc).getD 2 (fun _ => 0) i
+/-- Score contribution used when a three-cell follows the previous cell in the cycle. -/
 def cc_gg3b_v11 (cc : CcV11) (i : ℕ) : ℝ := (cc_real_v11 cc).getD 3 (fun _ => 0) i
 
+/-- Subcritical classification at the given cycle index. -/
 def cc_subcrit_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 0 (fun _ => False) i
+/-- Critical classification at the given cycle index. -/
 def cc_crit_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 1 (fun _ => False) i
+/-- Supercritical classification at the given cycle index. -/
 def cc_supercrit_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 2 (fun _ => False) i
+/-- Small-edge condition at the given cycle index. -/
 def cc_small_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 3 (fun _ => False) i
+/-- Small circumradius condition strengthening the small-edge condition. -/
 def cc_small_eta_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 4 (fun _ => False) i
+/-- Predicate indicating that the indexed cell is a four-cell. -/
 def cc_4cell_v11 (cc : CcV11) (i : ℕ) : Prop := (cc_bool_v11 cc).getD 5 (fun _ => False) i
 
+/-- Require the small-edge condition at two consecutive indices. -/
 def cc_hassmall_v11 (cc : CcV11) (i : ℕ) : Prop :=
   cc_small_v11 cc i ∧ cc_small_v11 cc (i + 1)
 
+/-- Identify a subcritical four-cell with two consecutive small edges. -/
 def cc_qu_v11 (cc : CcV11) (i : ℕ) : Prop :=
   cc_hassmall_v11 cc i ∧ cc_4cell_v11 cc i ∧ cc_subcrit_v11 cc i
 
+/-- Identify a four-cell outside the subcritical two-small-edge class. -/
 def cc_qx_v11 (cc : CcV11) (i : ℕ) : Prop := cc_4cell_v11 cc i ∧ ¬cc_qu_v11 cc i
+/-- Identify a cell outside the four-cell class. -/
 def cc_qy_v11 (cc : CcV11) (i : ℕ) : Prop := ¬cc_4cell_v11 cc i
 
 /-- HOL `periodic` (`OXLZLEZ1.hl:59`). -/
 def periodic {α : Type*} (f : ℕ → α) (n : ℕ) : Prop := ∀ i, f (i + n) = f i
 
+/-- Periodicity and compatibility of the discrete cell classifications. -/
 def cc_bool_model_v11 (cc : CcV11) : Prop :=
   cc_card_v11 cc ≠ 0 ∧
   periodic (cc_subcrit_v11 cc) (cc_card_v11 cc) ∧
@@ -712,8 +734,10 @@ def cc_bool_model_v11 (cc : CcV11) : Prop :=
   (∀ i, cc_4cell_v11 cc i → cc_crit_v11 cc i ∨ cc_subcrit_v11 cc i ∨ cc_supercrit_v11 cc i) ∧
   (∀ i, cc_small_eta_v11 cc i → cc_small_v11 cc i)
 
+/-- Require every cell outside the four-cell class to be followed by a four-cell. -/
 def cc_bool_prep_v11 (cc : CcV11) : Prop := ∀ i, cc_qy_v11 cc i → ¬cc_qy_v11 cc (i + 1)
 
+/-- Periodicity, total angle and local score inequalities for the cell cluster. -/
 def cc_real_model_v11 (cc : CcV11) : Prop :=
   periodic (cc_azim_v11 cc) (cc_card_v11 cc) ∧
   periodic (cc_gg_v11 cc) (cc_card_v11 cc) ∧

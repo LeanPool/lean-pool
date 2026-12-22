@@ -53,6 +53,7 @@ private theorem hy_at {acc : List ((Fin 6 → ℝ) → ℝ)} (hinv : LpPreludeIn
 
 /-! ### L2+ DAG 8: `mkSimplexConcNodes` (`7761782916` 0-`atan`, 0-`sqrt` simplex concavity) -/
 
+/-- Polynomial concavity target after imposing the simplex constraint on the fourth length. -/
 noncomputable def simplexConcTarget (x : Fin 6 → ℝ) : ℝ :=
   let y1 := x 0; let y2 := x 1; let y3 := x 2
   let y4 := 25 / 4 - x 4 - x 5; let y5 := x 4; let y6 := x 5

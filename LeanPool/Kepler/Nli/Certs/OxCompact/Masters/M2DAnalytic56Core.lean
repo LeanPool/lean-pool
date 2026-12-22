@@ -40,90 +40,160 @@ open Kepler.Nli.Engines.LpCompact (SI siOne56 pSNat56
 
 /-! ## 1. Extra `SI` Small Integer Constants & Precomputed Analytic Config -/
 
+/-- Fixed-point interval enclosing 6. -/
 def siSix56 : SI := .pos (Nat.shiftLeft 6 56) (Nat.shiftLeft 6 56)
+/-- Fixed-point interval enclosing 5. -/
 def siFive56 : SI := .pos (Nat.shiftLeft 5 56) (Nat.shiftLeft 5 56)
+/-- Fixed-point interval enclosing 12. -/
 def siTwelve56 : SI := .pos (Nat.shiftLeft 12 56) (Nat.shiftLeft 12 56)
+/-- Fixed-point interval enclosing 20. -/
 def siTwenty56 : SI := .pos (Nat.shiftLeft 20 56) (Nat.shiftLeft 20 56)
 
+/-- Check whether the packed interval is the exact zero constructor. -/
 @[inline] noncomputable def siIsZeroK (a : SI) : Bool :=
   SI.casesOn a true (fun _ _ => false) (fun _ _ => false) (fun _ _ => false)
 
 /-- Precomputed exact analytic polynomial coefficients for `delta` and `d4_0..5`. -/
 structure AnalyticWingConsts where
+  /-- Constant term of the discriminant after fixing the four wing edge squares. -/
   K0 : SI
+  /-- Sum of the four squared wing lengths in the discriminant formula. -/
   K1 : SI
+  /-- Product of opposite wing-square differences in the discriminant. -/
   K2 : SI
+  /-- Negated product of wing-square differences used in the bilinear discriminant. -/
   K3 : SI
+  /-- First variable-square coefficient of the dihedral numerator at wing index 1. -/
   a1 : SI
+  /-- Second variable-square coefficient of the dihedral numerator at wing index 1. -/
   b1 : SI
+  /-- Constant coefficient of the dihedral numerator at wing index 1. -/
   c1 : SI
+  /-- First variable-square coefficient of the dihedral numerator at wing index 2. -/
   a2 : SI
+  /-- Second variable-square coefficient of the dihedral numerator at wing index 2. -/
   b2 : SI
+  /-- Constant coefficient of the dihedral numerator at wing index 2. -/
   c2 : SI
+  /-- First variable-square coefficient of the dihedral numerator at wing index 4. -/
   a4 : SI
+  /-- Second variable-square coefficient of the dihedral numerator at wing index 4. -/
   b4 : SI
+  /-- Constant coefficient of the dihedral numerator at wing index 4. -/
   c4 : SI
+  /-- First variable-square coefficient of the dihedral numerator at wing index 5. -/
   a5 : SI
+  /-- Second variable-square coefficient of the dihedral numerator at wing index 5. -/
   b5 : SI
+  /-- Constant coefficient of the dihedral numerator at wing index 5. -/
   c5 : SI
 
 /-- Precomputed negative reciprocals `-(y_k)⁻¹` for the 4 constant wing edges `y1, y2, y4, y5`. -/
 structure AnalyticWingInv where
+  /-- Negative reciprocal of fixed wing edge 1. -/
   negInvY1 : SI
+  /-- Negative reciprocal of fixed wing edge 2. -/
   negInvY2 : SI
+  /-- Negative reciprocal of fixed wing edge 4. -/
   negInvY4 : SI
+  /-- Negative reciprocal of fixed wing edge 5. -/
   negInvY5 : SI
 
 /-- Precomputed scaled polynomial constants + `isDeg3` fast-path flag. -/
 structure PackedPoly2DAnalytic where
+  /-- Packed polynomial in the original monomial coefficients. -/
   raw : PackedPoly2D
+  /-- Whether all degree-four and degree-five coefficients vanish. -/
   isDeg3 : Bool
+  /-- Coefficient of bidegree (2, 0) scaled by 2 for differentiation. -/
   c20_2 : SI
+  /-- Coefficient of bidegree (2, 1) scaled by 2 for differentiation. -/
   c21_2 : SI
+  /-- Coefficient of bidegree (2, 2) scaled by 2 for differentiation. -/
   c22_2 : SI
+  /-- Coefficient of bidegree (2, 3) scaled by 2 for differentiation. -/
   c23_2 : SI
+  /-- Coefficient of bidegree (3, 0) scaled by 3 for differentiation. -/
   c30_3 : SI
+  /-- Coefficient of bidegree (3, 1) scaled by 3 for differentiation. -/
   c31_3 : SI
+  /-- Coefficient of bidegree (3, 2) scaled by 3 for differentiation. -/
   c32_3 : SI
+  /-- Coefficient of bidegree (4, 0) scaled by 4 for differentiation. -/
   c40_4 : SI
+  /-- Coefficient of bidegree (4, 1) scaled by 4 for differentiation. -/
   c41_4 : SI
+  /-- Coefficient of bidegree (5, 0) scaled by 5 for differentiation. -/
   c50_5 : SI
+  /-- Coefficient of bidegree (0, 2) scaled by 2 for differentiation. -/
   c02_2 : SI
+  /-- Coefficient of bidegree (0, 3) scaled by 3 for differentiation. -/
   c03_3 : SI
+  /-- Coefficient of bidegree (0, 4) scaled by 4 for differentiation. -/
   c04_4 : SI
+  /-- Coefficient of bidegree (0, 5) scaled by 5 for differentiation. -/
   c05_5 : SI
+  /-- Coefficient of bidegree (1, 2) scaled by 2 for differentiation. -/
   c12_2 : SI
+  /-- Coefficient of bidegree (1, 3) scaled by 3 for differentiation. -/
   c13_3 : SI
+  /-- Coefficient of bidegree (1, 4) scaled by 4 for differentiation. -/
   c14_4 : SI
+  /-- Coefficient of bidegree (2, 2) scaled by 2 for differentiation. -/
   c22_2v : SI
+  /-- Coefficient of bidegree (2, 3) scaled by 3 for differentiation. -/
   c23_3 : SI
+  /-- Coefficient of bidegree (3, 2) scaled by 2 for differentiation. -/
   c32_2 : SI
+  /-- Coefficient of bidegree (3, 0) scaled by 6 for differentiation. -/
   c30_6 : SI
+  /-- Coefficient of bidegree (3, 1) scaled by 6 for differentiation. -/
   c31_6 : SI
+  /-- Coefficient of bidegree (3, 2) scaled by 6 for differentiation. -/
   c32_6 : SI
+  /-- Coefficient of bidegree (4, 0) scaled by 12 for differentiation. -/
   c40_12 : SI
+  /-- Coefficient of bidegree (4, 1) scaled by 12 for differentiation. -/
   c41_12 : SI
+  /-- Coefficient of bidegree (5, 0) scaled by 20 for differentiation. -/
   c50_20 : SI
+  /-- Coefficient of bidegree (0, 3) scaled by 6 for differentiation. -/
   c03_6 : SI
+  /-- Coefficient of bidegree (0, 4) scaled by 12 for differentiation. -/
   c04_12 : SI
+  /-- Coefficient of bidegree (0, 5) scaled by 20 for differentiation. -/
   c05_20 : SI
+  /-- Coefficient of bidegree (1, 3) scaled by 6 for differentiation. -/
   c13_6 : SI
+  /-- Coefficient of bidegree (1, 4) scaled by 12 for differentiation. -/
   c14_12 : SI
+  /-- Coefficient of bidegree (2, 3) scaled by 6 for differentiation. -/
   c23_6 : SI
 
 /-- Complete precomputed analytic 2D config (packed ONCE per batch!). -/
 structure PackedPoly2DAnalyticCfg where
+  /-- Packed two-dimensional certificate configuration shared with the flat checker. -/
   base : PackedPoly2DCfg
+  /-- Precomputed coefficients of the discriminant and dihedral numerators. -/
   aw : AnalyticWingConsts
+  /-- Negative reciprocals of the four fixed wing edge lengths. -/
   ainv : AnalyticWingInv
+  /-- Polynomial data with derivative coefficients precomputed. -/
   apoly : PackedPoly2DAnalytic
+  /-- Constant part of the dihedral weight on variable axis zero. -/
   w0Const : SI
+  /-- Constant part of the dihedral weight on variable axis three. -/
   w3Const : SI
+  /-- Linear coefficient of the variable-axis-zero dihedral weight. -/
   w0LinG : SI
+  /-- Constant coefficient of the affine variable-axis-zero dihedral weight. -/
   w0LinC : SI
+  /-- Linear coefficient of the variable-axis-three dihedral weight. -/
   w3LinG : SI
+  /-- Constant coefficient of the affine variable-axis-three dihedral weight. -/
   w3LinC : SI
 
+/-- Cache scaled first and second derivative coefficients of the input polynomial. -/
 noncomputable def packPoly2DAnalyticK (p : PackedPoly2D) : PackedPoly2DAnalytic :=
   let p23 := p.p23; let p34 := p.p34; let p5 := p.p5
   let isDeg3 :=
@@ -146,6 +216,7 @@ noncomputable def packPoly2DAnalyticK (p : PackedPoly2D) : PackedPoly2DAnalytic 
     c13_6 := siMul56K p34.c13 siSix56, c14_12 := siMul56K p5.c14 siTwelve56
     c23_6 := siMul56K p5.c23 siSix56 }
 
+/-- Prepare the fixed discriminant, dihedral, and polynomial data for the batch. -/
 noncomputable def packPoly2DAnalyticCfgK (cfg : Poly2DCfg) : Option PackedPoly2DAnalyticCfg :=
   let pk := packPoly2DCfgK cfg
   let wy := pk.wy; let wx := pk.wx; let sc := pk.sc
@@ -188,8 +259,10 @@ noncomputable def packPoly2DAnalyticCfgK (cfg : Poly2DCfg) : Option PackedPoly2D
 
 /-! ## 2. Analytic Scalar-Horner Polynomial Evaluator (with `isDeg3` Fast Path) -/
 
+/-- Horner step adding the constant coefficient to the scaled remainder. -/
 @[inline] noncomputable def hAddMul (c x acc : SI) : SI := siAddK c (siMul56K x acc)
 
+/-- Enclose the polynomial value, gradient and Hessian with nested Horner evaluation. -/
 noncomputable def evalPoly2DAnalyticK (sb : SBox2) (ap : PackedPoly2DAnalytic) : SJet2 :=
   let p := ap.raw
   let p01 := p.p01; let p23 := p.p23; let p34 := p.p34; let p5 := p.p5
@@ -240,17 +313,28 @@ noncomputable def evalPoly2DAnalyticK (sb : SBox2) (ap : PackedPoly2DAnalytic) :
 
 /-! ## 3. Pre-inflated `SJet2` Multiplier & Specialized 1D Multipliers -/
 
+/-- Taylor jet fields and their whole-box value and gradient enclosures. -/
 structure SJet2FullPre where
+  /-- Value enclosure at the midpoint. -/
   v : SI
+  /-- First derivative enclosure at the midpoint in coordinate 0. -/
   g0 : SI
+  /-- First derivative enclosure at the midpoint in coordinate 1. -/
   g1 : SI
+  /-- Second-derivative enclosure across the box for coordinates (0, 0). -/
   e00 : SI
+  /-- Second-derivative enclosure across the box for coordinates (1, 0). -/
   e10 : SI
+  /-- Second-derivative enclosure across the box for coordinates (1, 1). -/
   e11 : SI
+  /-- Value enclosure over the full box. -/
   VB : SI
+  /-- First derivative enclosure across the full box in coordinate 0. -/
   p0 : SI
+  /-- First derivative enclosure across the full box in coordinate 1. -/
   p1 : SI
 
+/-- Inflate a quadratic Taylor jet over the cell for reuse in multiple products. -/
 @[inline] noncomputable def preFullK (sb : SBox2) (B : SJet2) : Option SJet2FullPre :=
   SJet2.casesOn B (fun _ => none) (fun _ _ _ => none) fun v g0 g1 e00 e10 e11 =>
     let r0 := s2Row0K sb.w0 sb.w1 e00 e10
@@ -259,6 +343,7 @@ structure SJet2FullPre where
                                     (natCeilShift57K (Nat.add (Nat.mul sb.w0 r0) (Nat.mul sb.w1 r1))))
     some ⟨v, g0, g1, e00, e10, e11, VB, siInflateK g0 r0, siInflateK g1 r1⟩
 
+/-- Multiply a two-dimensional Taylor jet by a pre-inflated full jet. -/
 @[inline] noncomputable def s2MulPreFullK (sb : SBox2) (A : SJet2) (bp : SJet2FullPre) : SJet2 :=
   SJet2.casesOn A
     (fun av => s2MulKK (.full bp.v bp.g0 bp.g1 bp.e00 bp.e10 bp.e11) av)
@@ -323,28 +408,33 @@ structure SJet2FullPre where
 
 /-! ## 4. Analytic `d4` & `dih` Helpers + Main 2D Leaf Evaluator -/
 
+/-- Complete the dihedral jet from its arctangent argument using the selected branch. -/
 @[inline] noncomputable def finishDihFromTK (sb : SBox2) (t : SJet2) (shifted : Bool) : Option SJet2 :=
   Bool.casesOn shifted
     (some (s2AddCK (s2AtanK sb t) siPi2))
     (Option.casesOn (s2InvPosK sb (s2SubK (.const siOne56) t)) none fun inv1mt =>
       some (s2AddCK (s2AtanK sb (s2MulJetK sb (s2AddCK t siOne56) inv1mt)) siPi4))
 
+/-- Evaluate a dihedral jet whose leading edge length is fixed. -/
 @[inline] noncomputable def evalDihConstWingK (sb : SBox2) (d4 : SJet2)
     (inv2SqDPre : SJet2FullPre) (negInvY : SI) (shifted : Bool) : Option SJet2 :=
   finishDihFromTK sb (s2MulKK (s2MulPreFullK sb d4 inv2SqDPre) negInvY) shifted
 
+/-- Evaluate a dihedral jet with its leading edge on the first variable axis. -/
 @[inline] noncomputable def evalDihVar0K (sb : SBox2) (d4 twoSqD : SJet2) (y0 : SI) (shifted : Bool) : Option SJet2 :=
   let den := Bool.casesOn (Nat.ble (Nat.succ Nat.zero) sb.w0)
     (s2MulKK twoSqD y0) (s2MulLin0K sb twoSqD y0 siOne56)
   Option.casesOn (s2InvPosK sb den) none fun invDen =>
     finishDihFromTK sb (s2MulJetK sb (s2NegK d4) invDen) shifted
 
+/-- Evaluate a dihedral jet with its leading edge on the second variable axis. -/
 @[inline] noncomputable def evalDihVar1K (sb : SBox2) (d4 twoSqD : SJet2) (y3 : SI) (shifted : Bool) : Option SJet2 :=
   let den := Bool.casesOn (Nat.ble (Nat.succ Nat.zero) sb.w1)
     (s2MulKK twoSqD y3) (s2MulLin1K sb twoSqD y3 siOne56)
   Option.casesOn (s2InvPosK sb den) none fun invDen =>
     finishDihFromTK sb (s2MulJetK sb (s2NegK d4) invDen) shifted
 
+/-- Enclose the dihedral numerator and its derivatives from its bilinear formula. -/
 @[inline] noncomputable def mkBilinD4K (x0 x3 twoY0 twoY3 X0 X3 fourY0Y3 x0x3 a b c : SI) : SJet2 :=
   let v := siAddK (siAddK x0x3 (siMul56K a x0)) (siAddK (siMul56K b x3) c)
   let g0 := siMul56K twoY0 (siAddK x3 a)
@@ -353,6 +443,7 @@ structure SJet2FullPre where
   let e11 := siDblK (siAddK X0 b)
   .full v g0 g1 e00 fourY0Y3 e11
 
+/-- Evaluate the corner expression using analytic two-coordinate derivatives. -/
 noncomputable def evalOxCorner2DAnalyticK (pk : PackedPoly2DAnalyticCfg) (sb : SBox2) (lf : Leaf2D) : Option SJet2 :=
   let sc := pk.base.sc; let wd := pk.base.wd; let aw := pk.aw; let ainv := pk.ainv
   let y0 := sb.c0; let y3 := sb.c1
@@ -419,6 +510,7 @@ noncomputable def evalOxCorner2DAnalyticK (pk : PackedPoly2DAnalyticCfg) (sb : S
         let acc := s2AddK acc (s2MulKK d5 wd.w5)
         some (s2SubK acc (evalPoly2DAnalyticK sb pk.apoly))
 
+/-- Check a terminal interval inequality using the analytic evaluator. -/
 noncomputable def checkLeaf2DAnalyticPackedK (pk : PackedPoly2DAnalyticCfg) (root : CBox2) (lf : Leaf2D) : Bool :=
   let b := leaf2DBox lf
   Bool.casesOn (box2SubB b root) false
@@ -426,10 +518,12 @@ noncomputable def checkLeaf2DAnalyticPackedK (pk : PackedPoly2DAnalyticCfg) (roo
       (let sb := mkSBox2K b
        Option.casesOn (evalOxCorner2DAnalyticK pk sb lf) false (fun r => s2SlackOkK sb r)))
 
+/-- Check the batch of terminal boxes using the analytic two-coordinate evaluator. -/
 noncomputable def checkLeaf2DBatchAnalyticListK (pk : PackedPoly2DAnalyticCfg) (root : CBox2) : List Leaf2D → Bool
   | [] => true
   | lf :: rest => Bool.casesOn (checkLeaf2DAnalyticPackedK pk root lf) false (checkLeaf2DBatchAnalyticListK pk root rest)
 
+/-- Check a batch of analytic leaf certificates on one fixed root box. -/
 noncomputable def checkLeaf2DBatchAnalytic56 (cfg : Poly2DCfg) (root : CBox2) (leaves : List Leaf2D) : Bool :=
   Option.casesOn (packPoly2DAnalyticCfgK cfg) false fun pk =>
     checkLeaf2DBatchAnalyticListK pk root leaves
@@ -460,11 +554,13 @@ inductive Tree2DS where
   | cert : Tree2DS
   | node (dim : Fin 2) (cut : QR) (l r : Tree2DS)
 
+/-- Consume a leaf from the chunked stream after checking coverage of the current box. -/
 noncomputable def popLeaf2D (box : CBox2) : List Leaf2D → List (List Leaf2D) → Option (List Leaf2D × List (List Leaf2D))
   | lf :: xs, bs => Bool.casesOn (box2SubB box (leaf2DBox lf)) none (some (xs, bs))
   | [], b :: bs => popLeaf2D box b bs
   | [], [] => none
 
+/-- Traverse the bisection tree and consume the corresponding leaf stream. -/
 noncomputable def checkTree2DStreamGo (cur : List Leaf2D) (rest : List (List Leaf2D))
     (box : CBox2) : Tree2DS → Option (List Leaf2D × List (List Leaf2D))
   | .cert => popLeaf2D box cur rest
@@ -472,6 +568,7 @@ noncomputable def checkTree2DStreamGo (cur : List Leaf2D) (rest : List (List Lea
       Option.casesOn (checkTree2DStreamGo cur rest (box2SplitLeft box d c) l) none fun p =>
         checkTree2DStreamGo p.1 p.2 (box2SplitRight box d c) r
 
+/-- Replay the subdivision tree with certificate leaves supplied in stream order. -/
 noncomputable def checkTree2DStream (batches : List (List Leaf2D)) (root : CBox2) (t : Tree2DS) : Bool :=
   Option.casesOn (checkTree2DStreamGo [] batches root t) false (fun _ => true)
 

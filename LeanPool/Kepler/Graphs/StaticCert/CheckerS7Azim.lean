@@ -25,24 +25,35 @@ namespace Kepler.Graphs.StaticCert
 
 /-! ## §1 Fixed Integer-Scaled Constants (`SC = 10^6`) -/
 
+/-- Integer scaling factor for bounds in the azimuth and tame-score certificate. -/
 def azSC : Nat := 1000000
+/-- Lower integer enclosure of twice pi at scale one million. -/
 def azTwoPiLo : Nat := 6283185
+/-- Upper integer enclosure of twice pi at scale one million. -/
 def azTwoPiHi : Nat := 6283186
+/-- Lower enclosure of pi plus the Flyspeck constant s₀ at scale one million. -/
 def azPiS0Lo : Nat := 3692878
+/-- Upper enclosure of pi plus the Flyspeck constant s₀ at scale one million. -/
 def azPiS0Hi : Nat := 3692879
+/-- Upper integer enclosure of twice the Flyspeck constant s₀. -/
 def azTwoS0Hi : Nat := 1102572
+/-- Scaled strict score threshold used to prune a peeling state. -/
 def azTgtSC : Nat := 1540659
+/-- Exclusive upper bound for one unsigned packed coefficient. -/
 def azLim64 : Nat := 18446744073709551616
+/-- Mask selecting the low 64 bits of a packed coefficient accumulator. -/
 def azMask64 : Nat := 18446744073709551615
 
 /-! ## §2 Indexing, Validation & 64-Bit-Stride Accumulation Primitives -/
 
+/-- Triangular-table index of an unordered pair of distinct vertices. -/
 @[inline] def azEIdx (u v : Nat) : Nat :=
   if Nat.ble u v then
     Nat.add (Nat.div (Nat.mul v (Nat.sub v 1)) 2) u
   else
     Nat.add (Nat.div (Nat.mul u (Nat.sub u 1)) 2) v
 
+/-- Lower bound for excess triangle score at the supported closed vertex types. -/
 def azTriExcessS7 (t q r5 r6 : Nat) : Nat :=
   let r := Nat.add r5 r6
   if Nat.beq t 5 && Nat.beq q 0 && Nat.beq r 1 then excessTCount
@@ -50,6 +61,7 @@ def azTriExcessS7 (t q r5 r6 : Nat) : Nat :=
   else if Nat.beq t 4 && Nat.beq q 0 && Nat.beq r 1 then 535
   else 0
 
+/-- Lower bound for excess triangle and quadrilateral score at a closed vertex. -/
 def azTQExcessS7 (t q r5 r6 : Nat) : Nat :=
   let r := Nat.add r5 r6
   if Nat.beq t 3 && Nat.beq q 1 && Nat.beq r 1 then 3164
@@ -57,6 +69,7 @@ def azTQExcessS7 (t q r5 r6 : Nat) : Nat :=
   else if Nat.beq t 2 && Nat.beq q 1 && Nat.beq r 2 then 2664
   else 0
 
+/-- Scaled lower bound for the tame score of a face of the given size. -/
 def azFaceLoSC (k : Nat) : Nat :=
   match k with
   | 4 => 205800
@@ -64,15 +77,18 @@ def azFaceLoSC (k : Nat) : Nat :=
   | 6 => 712000
   | _ => 0
 
+/-- Check that every vertex index lies strictly below the bound. -/
 def azAllLt (nv : Nat) : List Nat → Bool
   | [] => true
   | v :: vs => Nat.blt v nv && azAllLt nv vs
 
+/-- Check that cyclically consecutive vertices of a face are distinct. -/
 def azNoAdjEq : List Nat → Nat → Bool
   | [], _ => true
   | [x], first => !Nat.beq x first
   | x :: y :: rest, first => !Nat.beq x y && azNoAdjEq (y :: rest) first
 
+/-- Check bounds and consecutive-vertex distinctness of closed face cycles. -/
 def azValidFinals (nv : Nat) : List (List Nat) → Bool
   | [] => true
   | f :: fs =>
@@ -82,41 +98,62 @@ def azValidFinals (nv : Nat) : List (List Nat) → Bool
       let k := listLenAux f 0
       Nat.ble 3 k && Nat.ble k 6 && azAllLt nv f && azNoAdjEq f first && azValidFinals nv fs
 
+/-- Check the allowed lengths and vertex indices of open face boundaries. -/
 def azValidHoles (nv : Nat) : List (List Nat) → Bool
   | [] => true
   | h :: hs =>
     let k := listLenAux h 0
     Nat.ble 2 k && Nat.ble k 15 && azAllLt nv h && azValidHoles nv hs
 
+/-- Check the size and boundary constraints needed by the packed checker. -/
 def azValidState (P : PeelState) : Bool :=
   Nat.blt 0 P.nv && Nat.ble P.nv 15 &&
   Nat.ble (listLenAux P.finals 0) 31 && Nat.ble (listLenAux P.holes 0) 15 &&
   azValidFinals P.nv P.finals && azValidHoles P.nv P.holes
 
+/-- Counts and column offsets for the azimuth and tame-score certificate tableau. -/
 structure AzMeta where
+  /-- Number of vertices. -/
   nv : Nat
+  /-- Number of faces. -/
   nf : Nat
+  /-- Number of unfilled faces. -/
   nh : Nat
+  /-- Number of undirected edges. -/
   ne : Nat
+  /-- Number of oriented darts. -/
   nd : Nat
+  /-- Number of darts on open boundary cycles. -/
   nhv : Nat
+  /-- First column carrying an open-face auxiliary variable. -/
   khBase : Nat
+  /-- First column carrying a vertex length variable. -/
   yBase : Nat
+  /-- First column carrying an unordered-edge length variable. -/
   eBase : Nat
+  /-- First column carrying a closed-face azimuth. -/
   afBase : Nat
+  /-- First column carrying a closed-face rhazimuth. -/
   rfBase : Nat
+  /-- First column carrying an open-face azimuth. -/
   ahBase : Nat
+  /-- First column carrying an open-face rhazimuth. -/
   rhBase : Nat
+  /-- Effective face-size bound after accounting for the placed faces. -/
   effMaxF : Nat
+  /-- Starting dart indices in closed-face order. -/
   fOff : List Nat
+  /-- Starting dart indices in open-face order. -/
   hOff : List Nat
 
+/-- Compute starting dart indices for successive cycles and their total dart count. -/
 def azBuildOff : List (List Nat) → Nat → Nat × List Nat
   | [], acc => (acc, [])
   | f :: fs, acc =>
     let (tot, rest) := azBuildOff fs (Nat.add acc (listLenAux f 0))
     (tot, acc :: rest)
 
+/-- Determine the column layout and effective maximum face size of a peeling state. -/
 def azBuildMeta (maxFace : Nat) (P : PeelState) : AzMeta :=
   let nv := P.nv
   let nf := listLenAux P.finals 0
@@ -134,19 +171,23 @@ def azBuildMeta (maxFace : Nat) (P : PeelState) : AzMeta :=
   let effMaxF := effSplitMaxFaceS7 maxFace (faceSqSum P.finals)
   ⟨nv, nf, nh, ne, nd, nhv, khBase, yBase, eBase, afBase, rfBase, ahBase, rhBase, effMaxF, fOff, hOff⟩
 
+/-- Add a coefficient to a 64-bit tableau slot and update the coefficient total. -/
 @[inline] def azAddSlot (a t col val : Nat) : Nat × Nat :=
   (Nat.add a (Nat.shiftLeft val (Nat.shiftLeft col 6)), Nat.add t val)
 
+/-- Read a row argument from a list, returning none for an out-of-range index. -/
 @[inline] def azGetOpt {α : Type} : List α → Nat → Option α
   | [], _ => none
   | x :: _, 0 => some x
   | _ :: xs, n + 1 => azGetOpt xs n
 
+/-- Read a natural-number row argument with zero as the fallback. -/
 @[inline] def azGetNat : List Nat → Nat → Nat
   | [], _ => 0
   | x :: _, 0 => x
   | _ :: xs, n + 1 => azGetNat xs n
 
+/-- Accumulate the coefficients of all darts at a vertex in one face. -/
 def azAddFaceVertSlot (v off : Nat) :
     Nat → Nat → List Nat → Nat → Nat → Bool → (Nat → Nat → Bool → Bool) → Bool
   | _, _, [], a, t, hit, cont => cont a t hit
@@ -194,6 +235,7 @@ def azAccumFinalsV (m : AzMeta) (mode v mult : Nat) :
       azAddFaceVertSlot v (Nat.add m.rfBase off) 0 mult f aN tN hit fun aN tN hit =>
         azAccumFinalsV m mode v mult fs offs (Nat.add fi 1) aP aN tP tN gp gn hit cont
 
+/-- Accumulate vertex-incident angle or score coefficients over the open faces. -/
 def azAccumHolesV (m : AzMeta) (mode v mult : Nat) :
     List (List Nat) → List Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool →
     (Nat → Nat → Nat → Nat → Nat → Nat → Bool → Bool) → Bool
@@ -218,6 +260,7 @@ def azAccumHolesV (m : AzMeta) (mode v mult : Nat) :
       azAddFaceVertSlot v (Nat.add m.rhBase off) 0 mult h aN tN hit fun aN tN hit =>
         azAccumHolesV m mode v mult hs offs (Nat.add hi 1) aP aN tP tN gp gn hit cont
 
+/-- Add a common coefficient to consecutive slots of the positive accumulator. -/
 def azAddRangeP (base c : Nat) : Nat → Nat → Nat → (Nat → Nat → Bool) → Bool
   | 0, a, t, cont => cont a t
   | n + 1, a, t, cont =>
@@ -313,6 +356,7 @@ def azApplyFaceRow (m : AzMeta) (kind k fi j off v vn vp mult : Nat)
       cont aP aN tP tN (Nat.add gp (Nat.mul mult 4215000000000)) gn
     else false
 
+/-- Dispatch a sparse certificate row and accumulate its coefficients and bound. -/
 def azApplyRow (P : PeelState) (m : AzMeta) (kind arg mult : Nat)
     (aP aN tP tN gp gn : Nat)
     (cont : Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
@@ -461,6 +505,7 @@ def azApplyRow (P : PeelState) (m : AzMeta) (kind arg mult : Nat)
 
 /-! ## §4 Column Closing (Exact Box Bounds & Zero Stray-Lane Check) -/
 
+/-- Eliminate one signed coefficient using the appropriate bound of its variable. -/
 @[inline] def azCloseOne (lo hi : Nat) (hasHi : Bool) (dShift : Nat)
     (aP aN gp gn : Nat) (cont : Nat → Nat → Nat → Nat → Bool) : Bool :=
   let pos := Nat.land aP azMask64
@@ -473,6 +518,7 @@ def azApplyRow (P : PeelState) (m : AzMeta) (kind arg mult : Nat)
     cont aP' aN' gp (Nat.add gn (Nat.mul (Nat.sub pos neg) hi))
   else false
 
+/-- Eliminate consecutive coefficients sharing the same variable bounds. -/
 def azCloseConst (n lo hi : Nat) (hasHi : Bool) (dShift : Nat) :
     Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Bool
   | aP, aN, gp, gn, cont =>
@@ -482,6 +528,7 @@ def azCloseConst (n lo hi : Nat) (hasHi : Bool) (dShift : Nat) :
       azCloseOne lo hi hasHi dShift aP aN gp gn fun aP' aN' gp' gn' =>
         azCloseConst n' lo hi hasHi dShift aP' aN' gp' gn' cont
 
+/-- Eliminate the tame-score coefficients using face size and the target score. -/
 def azCloseTauF (dShift : Nat) :
     List (List Nat) → Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Bool
   | [], aP, aN, gp, gn, cont => cont aP aN gp gn
@@ -489,6 +536,7 @@ def azCloseTauF (dShift : Nat) :
     azCloseOne (azFaceLoSC (listLenAux f 0)) azTgtSC true dShift aP aN gp gn fun aP' aN' gp' gn' =>
       azCloseTauF dShift fs aP' aN' gp' gn' cont
 
+/-- Eliminate dart coefficients using face-size bounds for the angle type. -/
 def azCloseFaceDarts (isR : Bool) :
     List (List Nat) → Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Bool
   | [], aP, aN, gp, gn, cont => cont aP aN gp gn
@@ -500,6 +548,7 @@ def azCloseFaceDarts (isR : Bool) :
     azCloseConst k lo hi true 0 aP aN gp gn fun aP' aN' gp' gn' =>
       azCloseFaceDarts isR fs aP' aN' gp' gn' cont
 
+/-- Eliminate the remaining columns and check the final score contradiction. -/
 def azFinish (P : PeelState) (m : AzMeta) (D : Nat) (aP aN tP tN gp gn : Nat) : Bool :=
   if Nat.ble (Nat.succ tP) azLim64 && Nat.ble (Nat.succ tN) azLim64 then
     let dShift := Nat.mul D azSC
@@ -518,6 +567,7 @@ def azFinish (P : PeelState) (m : AzMeta) (D : Nat) (aP aN tP tN gp gn : Nat) : 
 
 /-! ## §5 Packed Stream Decoder & Entrypoint (`tag = 5, D = 0`) -/
 
+/-- Replay the packed sparse row sequence and verify the resulting bound. -/
 def azRunStream (fuel : Nat) (P : PeelState) (m : AzMeta) (D mb mMask : Nat)
     (stream : Nat) (aP aN tP tN gp gn : Nat) : Bool :=
   if Nat.beq stream 0 then

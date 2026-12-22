@@ -817,6 +817,7 @@ theorem bijOn_nList {L : fgraph ℕ} (hL : GoodList L) :
 
 /-! ### 1g. `hypermapOfList` Structure Construction -/
 
+/-- Construct the hypermap on the oriented dart pairs of a well-formed face list. -/
 noncomputable def hypermapOfList (L : fgraph ℕ) (hL : GoodList L) : Hypermap (ℕ × ℕ) :=
   have hN : (listOfDarts L).Nodup := hL.1
   have hsd : ((listOfDarts L).toFinset : Set (ℕ × ℕ)) = {d | d ∈ listOfDarts L} :=
@@ -866,13 +867,17 @@ open Kepler.Graphs (fgraph)
 
 /-! ### 1i. `GoodGraphV4` and `GoodListNodes` Definitions (`tame_defs2.hl`:31–80) -/
 
+/-- List the distinct vertex labels appearing in the face cycles. -/
 def listOfElements (L : fgraph ℕ) : List ℕ := L.flatten.eraseDups
 
+/-- Set of vertex labels appearing in the face cycles. -/
 def elementsOfList (L : fgraph ℕ) : Set ℕ := {x | x ∈ listOfElements L}
 
+/-- Partition the oriented dart pairs by their common first vertex. -/
 def nodesOfListSet (L : fgraph ℕ) : Set (Set (ℕ × ℕ)) :=
   (fun x : ℕ => {d | d ∈ listOfDarts L ∧ d.1 = x}) '' {x | x ∈ listOfElements L}
 
+/-- The hypermap node orbits coincide with the first-vertex classes of the list darts. -/
 def GoodListNodesTl (L : fgraph ℕ) (hL : GoodList L) : Prop :=
   (hypermapOfList L hL).nodeSet = nodesOfListSet L
 
@@ -885,6 +890,7 @@ open Kepler.Graphs (fgraph)
 
 variable {α : Type*}
 
+/-- Rotate a face list forward by one entry. -/
 def la7RotOne {α : Type*} (l : List α) : List α := l.rotate 1
 
 theorem la7_eList_involutory (d : ℕ × ℕ) : eList (eList d) = d := by cases d; rfl
@@ -1185,6 +1191,7 @@ section HypermapTypeBridge
 open Kepler.Assembly (listOfDarts eList fList nList GoodList)
 open Kepler.Graphs (fgraph)
 
+/-- A hypermap with exactly the dart set and permutation actions specified by the face list. -/
 structure IsHypermapOfListTl (L : fgraph ℕ) (H : Hypermap (ℕ × ℕ)) : Prop where
   darts_eq : (↑H.darts : Set (ℕ × ℕ)) = {d | d ∈ listOfDarts L}
   edgeMap_eq : ∀ d ∈ H.darts, H.edgeMap d = eList d

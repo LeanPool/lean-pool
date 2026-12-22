@@ -159,6 +159,7 @@ theorem filter_listPairs_sum_eq_zipIdx {f : List ℕ} {φ : ℕ → ℕ} {F : Li
 
 /-! ## §2 Recursive Column Value Builders (Zero Index Inversion!) -/
 
+/-- Read a real dart quantity by its index in the concatenated face cycles. -/
 noncomputable def azDartValFrom (g : ℕ × ℕ → ℝ) (φ : ℕ → ℕ) : List (List ℕ) → ℕ → ℝ
   | [], _ => 0
   | f :: fs, idx =>
@@ -190,9 +191,12 @@ theorem azDartValFrom_off (g : ℕ × ℕ → ℝ) (φ : ℕ → ℕ) :
           ((fs.take fi').map List.length).sum + j by omega]
       simpa using ih fi' (by simpa using hfi) j (by simpa using hj)
 
+/-- Sum the given dart quantity over the listed faces and the darts starting at a selected
+vertex. -/
 noncomputable def azHoleDartSum (g : ℕ × ℕ → ℝ) (Fs : List (List ℕ)) (x : ℕ) : ℝ :=
   (((Fs.flatMap listPairs).filter (fun d => Nat.beq d.1 x)).map g).sum
 
+/-- Read the combined dart quantity for the indexed boundary entry of an open face. -/
 noncomputable def azHoleValFrom (g : ℕ × ℕ → ℝ) (φ : ℕ → ℕ) :
     List (List ℕ) → List (List (List ℕ)) → ℕ → ℝ
   | [], _, _ => 0
@@ -230,6 +234,7 @@ theorem azHoleValFrom_off (g : ℕ × ℕ → ℝ) (φ : ℕ → ℕ) :
         simpa using ih Fss (by simpa using hlen) hi' (by simpa using hhi) j (by simpa using hj)
 
 open Classical in
+/-- Recover an edge length from its undirected index and the relabeled witness. -/
 noncomputable def azEdgeVal {L : fgraph ℕ} (W : AzimTauWitness L) (φ : ℕ → ℕ) (nv idx : ℕ) : ℝ :=
   if h : ∃ u v, u < v ∧ v < nv ∧ azEIdx u v = idx then
     let u := h.choose
@@ -299,6 +304,7 @@ theorem azEdgeVal_eq {L : fgraph ℕ} (W : AzimTauWitness L) (φ : ℕ → ℕ) 
   rw [hval, ite_eq_left hb]
 
 open Classical in
+/-- Read the witness radial length at a relabeled vertex, using two outside the permitted range. -/
 noncomputable def azYVal {L : fgraph ℕ} (W : AzimTauWitness L) (φ : ℕ → ℕ) (v : ℕ) : ℝ :=
   if (2 : ℝ) ≤ W.y (φ v) ∧ W.y (φ v) ≤ (2.52 : ℝ) then W.y (φ v) else 2
 
@@ -309,6 +315,7 @@ theorem azYVal_bounds {L : fgraph ℕ} (W : AzimTauWitness L) (φ : ℕ → ℕ)
   · exact h
   · norm_num
 
+/-- Interpret an indexed azimuth-certificate column as its real witness value. -/
 noncomputable def azColVal {L : fgraph ℕ} (P : PeelState) (m : AzMeta)
     (H_faces : List (List (List ℕ))) (H_int : List (List ℕ))
     (W : AzimTauWitness L) (φ : ℕ → ℕ) (c : ℕ) : ℝ :=

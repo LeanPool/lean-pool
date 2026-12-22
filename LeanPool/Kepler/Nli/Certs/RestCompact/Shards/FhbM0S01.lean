@@ -593,7 +593,9 @@ private theorem fhb_out_s1_h54 : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (
     2499⟩) (some ⟨(421 : Int), 199⟩) .z2_15_24 fhb_out_s1_b54 fhb_out_s1_t54 = true :=
 
   checkFhbM0TreeAnalytic56_z2Split_eq fhb_out_s1_b51 fhb_out_s1_b52 fhb_out_s1_b53 (by decide +kernel) fhb_out_s1_h51 fhb_out_s1_h52 fhb_out_s1_h53
+/-- Six-coordinate rational domain for upstream entry `fhb_out_s1_box`. -/
 @[expose] noncomputable def fhb_out_s1_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Subdivision tree for the first gamma4 bound for upstream entry `fhb_out_s1_tree`. -/
 noncomputable def fhb_out_s1_tree : FhbM0Tree :=
   .z2Split .p15 fhb_out_s1_t29 fhb_out_s1_t50 fhb_out_s1_t54
 theorem fhb_out_s1_ok : checkFhbM0TreeAnalytic56 fhb_out_s1_dags true (some ⟨(6627 : Int), 2499⟩)
@@ -629,7 +631,9 @@ private noncomputable def m54_out_s2_t1 : FhbM0Tree :=
      .leaf 0 (.k2t 0 [⟨(8202212521497 : Int), 499999999999⟩, ⟨(16404425043003 : Int), 999999999999⟩, ⟨(918524169851 : Int), 62499999999⟩, ⟨(1121916850593 : Int), 62499999999⟩]))) (
     .leaf 0 (.k2t 0 [⟨(17373914168603 : Int), 999999999999⟩, ⟨(4343478542153 : Int), 249999999999⟩, ⟨(7668441842413 : Int), 499999999999⟩, ⟨(74984310891 : Int), 3906249999⟩])))
 private theorem m54_out_s2_h1 : checkFhbM0TreeAnalytic56 m54_out_s2_dags true (some ⟨(6627 : Int), 2499⟩) (some ⟨(421 : Int), 199⟩) .id m54_out_s2_b1 m54_out_s2_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `m54_out_s2_box`. -/
 @[expose] noncomputable def m54_out_s2_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Subdivision tree for the first gamma4 bound for upstream entry `m54_out_s2_tree`. -/
 noncomputable def m54_out_s2_tree : FhbM0Tree :=
   .bisect 1 ⟨(27897 : Int), 12499⟩ m54_out_s2_t0 m54_out_s2_t1
 theorem m54_out_s2_ok : checkFhbM0TreeAnalytic56 m54_out_s2_dags true (some ⟨(6627 : Int), 2499⟩)
@@ -637,7 +641,9 @@ theorem m54_out_s2_ok : checkFhbM0TreeAnalytic56 m54_out_s2_dags true (some ⟨(
 
   checkFhbM0TreeAnalytic56_bisect_eq m54_out_s2_b0 m54_out_s2_b1 (by decide +kernel) m54_out_s2_h0 m54_out_s2_h1
 
+/-- Six-coordinate rational domain for upstream entry `m54_in_s2_box`. -/
 @[expose] noncomputable def m54_in_s2_box : CBox6 := ⟨vec6 ⟨(521 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(521 : Int), 199⟩ ⟨(421 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(421 : Int), 199⟩⟩
+/-- Subdivision tree for the first gamma4 bound for upstream entry `m54_in_s2_tree`. -/
 noncomputable def m54_in_s2_tree : FhbM0Tree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .leaf 0 (.k2t 0 [⟨(800545540223 : Int), 62499999999⟩, ⟨(12808728643569 : Int), 999999999999⟩, ⟨(10999851577017 : Int), 999999999999⟩, ⟨(7196011468389 : Int), 499999999999⟩])) (

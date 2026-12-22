@@ -36,12 +36,15 @@ open Kepler.Nli.Engines.AnalyticBase56
 
 /-! ## 1. Exact Mathematical Targets (Matching `IyouSharpV2Close`) -/
 
+/-- Coefficient of the solid-angle derivative in the IYOU target expressions. -/
 noncomputable def c1_iyou : ℝ :=
   2 * (sol0 * Real.sqrt 8) * ((4 * Real.pi - 20 * sol0)⁻¹ * Real.pi⁻¹)
 
+/-- Coefficient of the weighted dihedral derivative in the IYOU target expressions. -/
 noncomputable def c2_iyou : ℝ :=
   (2 / 3 : ℝ) * ((6 * sol0 - Real.pi) * Real.sqrt 8) * ((4 * Real.pi - 20 * sol0)⁻¹ * Real.pi⁻¹)
 
+/-- Real target of the first IYOU interval check. -/
 noncomputable def target_hS1 (x : Fin 6 → ℝ) : ℝ :=
   let y1 := x 0; let y4 := x 3; let x1 := y1 * y1; let x4 := y4 * y4
   let m16x1 := 16 - x1
@@ -51,6 +54,7 @@ noncomputable def target_hS1 (x : Fin 6 → ℝ) : ℝ :=
   let ddh := 2 * (l4 * m16x1) - 16 * y4
   c1_iyou * ds - c2_iyou * ddh - dv
 
+/-- Real target of the fourth IYOU interval check. -/
 noncomputable def target_hS4 (x : Fin 6 → ℝ) : ℝ :=
   let y1 := Real.sqrt 8; let y4 := x 3; let x4 := y4 * y4
   let m16x4 := 16 - x4
@@ -61,6 +65,7 @@ noncomputable def target_hS4 (x : Fin 6 → ℝ) : ℝ :=
   let ddh := l4 * (2 * (y1 * y4)) - 16 * y1
   dv - c1_iyou * ds + c2_iyou * ddh - c2_iyou * (50 / 13 : ℝ) * (m16x4 * sq)
 
+/-- Real target of the IYOU interval check on its restricted slice. -/
 noncomputable def target_hSlice (x : Fin 6 → ℝ) : ℝ :=
   let y1 := x 0; let y4 := x 3; let x1 := y1 * y1; let x4 := y4 * y4
   let m16x1 := 16 - x1; let m16x4 := 16 - x4
@@ -78,12 +83,15 @@ noncomputable def target_hSlice (x : Fin 6 → ℝ) : ℝ :=
   let dh := l4 * dih4 + 4 * dih2
   vol - c1_iyou * s + c2_iyou * dh
 
+/-- First partial derivative of the discriminant in the squared-edge coordinates. -/
 noncomputable def dX1_iyou (a1 a2 a3 a4 a5 a6 : ℝ) : ℝ :=
   a4 * (a2 - 2 * a1 + a3 + a5 - a4 + a6) + a2 * a5 + a3 * a6 - a3 * a5 - a2 * a6
 
+/-- Fourth partial derivative of the discriminant in the squared-edge coordinates. -/
 noncomputable def dX4_iyou (a1 a2 a3 a4 a5 a6 : ℝ) : ℝ :=
   a1 * (a2 - a1 + a3 + a5 - 2 * a4 + a6) + a2 * a5 + a3 * a6 - a2 * a3 - a5 * a6
 
+/-- Real target of the second IYOU interval check. -/
 noncomputable def target_hS2 (x : Fin 6 → ℝ) : ℝ :=
   let y1 := x 0; let y2 := x 1; let y3 := x 2; let y4 := x 3; let y5 := x 4; let y6 := x 5
   let x1 := y1 * y1; let x2 := y2 * y2; let x3 := y3 * y3
@@ -417,6 +425,7 @@ theorem evalIyouHS2AJ_encl {b : CBox6} {sq : List QR} {R : AJ}
 
 /-! ## 5. `checkIyouTree` Soundness -/
 
+/-- Interpret a residual certificate DAG as the real function it bounds. -/
 noncomputable def IyouSpec.target : IyouSpec → (Fin 6 → ℝ) → ℝ
   | .hS1 => target_hS1
   | .hS4 => target_hS4

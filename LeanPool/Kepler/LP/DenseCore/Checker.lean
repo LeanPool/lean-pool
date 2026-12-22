@@ -15,15 +15,18 @@ public import LeanPool.Kepler.LP.DenseCore.CheckerKernel
 
 namespace Kepler.Text.LP.DenseCore.Core
 
+/-- Build the vertex, edge and dart lookup tables for a dense certificate. -/
 @[inline] noncomputable def buildDenseCache (fs : DenseFaceState) : Option DenseGraphCache :=
   buildDenseCacheK fs
 
+/-- Replay the natural-number row program at the current certificate leaf. -/
 @[inline] noncomputable def checkDenseLeaf (dgc : DenseGraphCache) (dps : DenseDynState)
     (infeas : Bool) (p : Nat) (rows : List Nat) : Bool :=
   checkDenseLeafK dgc dps infeas p rows
 
 /-! ## §9 Unified 9-Split-Type `DenseTreeCert` & Shared-Cache Tree Checker -/
 
+/-- Dense linear-program certificate with leaf rows and graph or bound splits. -/
 inductive DenseTreeCert where
   | leaf (infeas : Bool) (p : Nat) (rows : List Nat)
   | quad (v0 v1 v2 v3 : Nat) (k0 k1 k2 k3 k4 : DenseTreeCert)
@@ -37,6 +40,7 @@ inductive DenseTreeCert where
   | mid (vi vj : Nat) (k0 : DenseTreeCert)
   | high (vi : Nat) (k0 : DenseTreeCert)
 
+/-- Look up the triangular face given the three oriented vertex labels. -/
 def findTriFace (dgc : DenseGraphCache) (v0 v1 v2 : Nat) : Option Nat :=
   if Nat.blt v0 32 && Nat.blt v1 32 && Nat.blt v2 32 then
     let w := getRawPairWord dgc.rawPairNat v0 v1
@@ -48,12 +52,14 @@ def findTriFace (dgc : DenseGraphCache) (v0 v1 v2 : Nat) : Option Nat :=
     else none
   else none
 
+/-- Look up the edge variable index from the unordered endpoints. -/
 def findEdgeIdx (dgc : DenseGraphCache) (v0 v1 : Nat) : Option Nat :=
   if Nat.blt v0 32 && Nat.blt v1 32 then
     let v := Nat.land (Nat.shiftRight dgc.edgeIdxNat (Nat.shiftLeft (pairKey v0 v1) 3)) 255
     if Nat.beq v 0 then none else some (Nat.sub v 1)
   else none
 
+/-- Traverse the bound-and-face split tree with the current graph cache. -/
 noncomputable def checkDenseTreeAux (fs : DenseFaceState) (dgc : DenseGraphCache) (dps : DenseDynState) :
     DenseTreeCert → Bool
   | .leaf infeas p rows => checkDenseLeaf dgc dps infeas p rows
@@ -113,11 +119,13 @@ noncomputable def checkDenseTreeAux (fs : DenseFaceState) (dgc : DenseGraphCache
       bitTest dps.ynGe236 vi &&
       checkDenseTreeAux fs dgc (dps.addHigh dgc.elemMask vi) k0
 
+/-- Build a cache for a face state and validate its dense proof tree. -/
 noncomputable def checkDenseFace (fs : DenseFaceState) (cert : DenseTreeCert) : Bool :=
   match buildDenseCache fs with
   | none => false
   | some d => checkDenseTreeAux fs d DenseDynState.empty cert
 
+/-- Validate a dense proof tree from the initial graph face cycles. -/
 noncomputable def checkDenseTree (rootFaces : List (List Nat)) (cert : DenseTreeCert) : Bool :=
   checkDenseFace (DenseFaceState.root rootFaces) cert
 
@@ -125,6 +133,7 @@ noncomputable def checkDenseTree (rootFaces : List (List Nat)) (cert : DenseTree
 noncomputable def checkDenseM3Leaf (rootFaces : List (List Nat)) (p : Nat) (rows : List Nat) : Bool :=
   checkDenseTree rootFaces (.leaf false p rows)
 
+/-- Check all M3 row programs for the supplied graph face cycles. -/
 noncomputable def checkDenseM3Batch : List (List (List Nat) × Nat × List Nat) → Bool
   | [] => true
   | (faces, p, rows) :: rest => checkDenseM3Leaf faces p rows && checkDenseM3Batch rest
@@ -330,6 +339,7 @@ theorem dyn_high_ok (fs : DenseFaceState) (vi : Nat)
 
 /-! ## §11 Fast `RowCmd` Tree Cert & Combinators (mirrors §9–§10, zero `CheckerSoundLeaf` import) -/
 
+/-- Compressed dense proof tree storing typed compact row programs at leaves. -/
 inductive DenseTreeCertC where
   | leaf (infeas : Bool) (p : Nat) (rows : List RowCmd)
   | quad (v0 v1 v2 v3 : Nat) (k0 k1 k2 k3 k4 : DenseTreeCertC)
@@ -343,6 +353,7 @@ inductive DenseTreeCertC where
   | mid (vi vj : Nat) (k0 : DenseTreeCertC)
   | high (vi : Nat) (k0 : DenseTreeCertC)
 
+/-- Expand compact row commands to the natural-number row representation. -/
 def DenseTreeCertC.toDenseTreeCert : DenseTreeCertC → DenseTreeCert
   | .leaf infeas p rows => .leaf infeas p (rows.map RowCmd.toWord)
   | .quad v0 v1 v2 v3 k0 k1 k2 k3 k4 =>
@@ -359,10 +370,12 @@ def DenseTreeCertC.toDenseTreeCert : DenseTreeCertC → DenseTreeCert
   | .mid vi vj k0 => .mid vi vj k0.toDenseTreeCert
   | .high vi k0 => .high vi k0.toDenseTreeCert
 
+/-- Replay compact row commands using the dense graph cache. -/
 @[inline] noncomputable def checkDenseLeafC (dgc : DenseGraphCache) (dps : DenseDynState)
     (infeas : Bool) (p : Nat) (rows : List RowCmd) : Bool :=
   checkDenseLeafCmdK dgc dps infeas p rows
 
+/-- Traverse the compressed proof tree while updating the graph and bounds. -/
 noncomputable def checkDenseTreeAuxC (fs : DenseFaceState) (dgc : DenseGraphCache) (dps : DenseDynState) :
     DenseTreeCertC → Bool
   | .leaf infeas p rows => checkDenseLeafC dgc dps infeas p rows
@@ -422,17 +435,21 @@ noncomputable def checkDenseTreeAuxC (fs : DenseFaceState) (dgc : DenseGraphCach
       bitTest dps.ynGe236 vi &&
       checkDenseTreeAuxC fs dgc (dps.addHigh dgc.elemMask vi) k0
 
+/-- Verify a compressed dense certificate from the given face state. -/
 noncomputable def checkDenseFaceC (fs : DenseFaceState) (cert : DenseTreeCertC) : Bool :=
   match buildDenseCache fs with
   | none => false
   | some d => checkDenseTreeAuxC fs d DenseDynState.empty cert
 
+/-- Verify a compressed dense certificate rooted at the given face cycles. -/
 noncomputable def checkDenseTreeC (rootFaces : List (List Nat)) (cert : DenseTreeCertC) : Bool :=
   checkDenseFaceC (DenseFaceState.root rootFaces) cert
 
+/-- Check one compact M3 certificate for the supplied graph. -/
 noncomputable def checkDenseM3LeafC (rootFaces : List (List Nat)) (p : Nat) (rows : List RowCmd) : Bool :=
   checkDenseTreeC rootFaces (.leaf false p rows)
 
+/-- Check a batch of compact M3 certificates for the same graph. -/
 noncomputable def checkDenseM3BatchC : List (List (List Nat) × Nat × List RowCmd) → Bool
   | [] => true
   | (faces, p, rows) :: rest => checkDenseM3LeafC faces p rows && checkDenseM3BatchC rest
@@ -601,6 +618,8 @@ theorem dyn_high_okC (fs : DenseFaceState) (vi : Nat)
 
 /-! ## §12 Packed `DenseCacheMeta` & `PackedDgc` Tree Checker & Combinators -/
 
+/-- Read the triangle containing the oriented pair and specified third vertex from the packed
+table. -/
 def findTriFaceM (m : DenseCacheMeta) (v0 v1 v2 : Nat) : Option Nat :=
   if Nat.blt v0 32 && Nat.blt v1 32 && Nat.blt v2 32 then
     let w := getRawPairWord m.rawPairNat v0 v1
@@ -608,6 +627,7 @@ def findTriFaceM (m : DenseCacheMeta) (v0 v1 v2 : Nat) : Option Nat :=
        Nat.beq (Nat.land (Nat.shiftRight w 20) 31) v2 && Nat.beq (Nat.land (Nat.shiftRight w 25) 31) v2 then
       some (Nat.land (Nat.shiftRight w 8) 31) else none else none
 
+/-- Retrieve the edge index directly from the packed unordered-pair table. -/
 def findEdgeIdxM (m : DenseCacheMeta) (v0 v1 : Nat) : Option Nat :=
   if Nat.blt v0 32 && Nat.blt v1 32 then
     let v := Nat.land (Nat.shiftRight m.edgeIdxNat (Nat.shiftLeft (pairKey v0 v1) 3)) 255
@@ -638,10 +658,12 @@ theorem packedCacheEqK_eq (opt : Option (DenseCacheMeta × PackedDgc)) (m : Dens
     unfold packedCacheEqK at h; simp only [Bool.and_eq_true] at h
     rw [cacheMetaEqK_eq m' m h.1, packedDgcEqK_eq p' pdc h.2]
 
+/-- Replay compact row commands by reading the packed graph data. -/
 @[inline] noncomputable def checkDenseLeafP (m : DenseCacheMeta) (pdc : PackedDgc) (dps : DenseDynState)
     (infeas : Bool) (p : Nat) (rows : List RowCmd) : Bool :=
   checkDenseLeafCmdP m pdc dps infeas p rows
 
+/-- Traverse a proof tree with packed caches for the current face and bound states. -/
 noncomputable def checkDenseTreeAuxP (fs : DenseFaceState) (m : DenseCacheMeta) (pdc : PackedDgc) (dps : DenseDynState) :
     DenseTreeCertC → Bool
   | .leaf infeas p rows => checkDenseLeafP m pdc dps infeas p rows
@@ -685,15 +707,19 @@ noncomputable def checkDenseTreeAuxP (fs : DenseFaceState) (m : DenseCacheMeta) 
   | .high vi k0 =>
       Nat.beq m.nE 13 && bitTest m.elemMask vi && bitTest dps.ynGe236 vi && checkDenseTreeAuxP fs m pdc (dps.addHigh m.elemMask vi) k0
 
+/-- Initialize the packed face-state cache and verify a compressed proof tree. -/
 noncomputable def checkDenseFaceP (fs : DenseFaceState) (cert : DenseTreeCertC) : Bool :=
   match buildPackedCacheK fs with | none => false | some (m, pdc) => checkDenseTreeAuxP fs m pdc DenseDynState.empty cert
 
+/-- Verify a compressed proof tree from root cycles using packed graph tables. -/
 noncomputable def checkDenseTreeP (rootFaces : List (List Nat)) (cert : DenseTreeCertC) : Bool :=
   checkDenseFaceP (DenseFaceState.root rootFaces) cert
 
+/-- Check an M3 row program against the packed graph table. -/
 noncomputable def checkDenseM3LeafP (rootFaces : List (List Nat)) (p : Nat) (rows : List RowCmd) : Bool :=
   checkDenseTreeP rootFaces (.leaf false p rows)
 
+/-- Check a batch of M3 programs sharing the packed graph data. -/
 noncomputable def checkDenseM3BatchP : List (List (List Nat) × Nat × List RowCmd) → Bool
   | [] => true
   | (faces, p, rows) :: rest => checkDenseM3LeafP faces p rows && checkDenseM3BatchP rest

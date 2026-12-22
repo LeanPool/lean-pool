@@ -166,6 +166,7 @@ theorem ztg4w1_wlog4 (P : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop)
   · rcases le_total y3 y6 with h36 | h63 <;> [exact h23 _ _ _ _ _ _ (hmin _ _ _ _ _ _ h23l h36
     (h36.trans h65)); exact h26 _ _ _ _ _ _ (hmin _ _ _ _ _ _ h65 h63 (h63.trans h23l))]
 
+/-- Affine lower score bound for the tetrahedral cell with one marked critical edge. -/
 def ztg4w1_P (y1 y2 y3 y4 y5 y6 : ℝ) : Prop :=
   2 * hminus ≤ y1 → y1 ≤ 2 * hplus →
     2 ≤ y2 → y2 ≤ Real.sqrt 8 → 2 ≤ y3 → y3 ≤ Real.sqrt 8 →

@@ -19,7 +19,9 @@ namespace Kepler.Text.Fan.GaussBonnet
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Set
 open scoped Topology BigOperators
 
+/-- Open half-space on the positive side of the plane spanned by the dart endpoints. -/
 def halfSpace (d : V3 × V3) : Set V3 := {p : V3 | 0 < dotV (crossV d.1 d.2) p}
+/-- Intersect the open half-spaces of the oriented darts of a fan face. -/
 def faceCone (f : Set (V3 × V3)) : Set V3 := ⋂ d ∈ f, halfSpace d
 
 theorem isOpen_halfSpace (d : V3 × V3) : IsOpen (halfSpace d) :=
@@ -223,6 +225,7 @@ theorem exists_dart_collar_pt {V : Set V3} {E : Set (Set V3)}
       exact (mul_pos ht.1 (dotV_self_pos hcr_ne)).ne' h0⟩
   exact ⟨ε, hε, hmem ε ⟨hε, le_rfl⟩, hmem⟩
 
+/-- Choose the component attached to the face region incident to a dart. -/
 noncomputable def compOfDart {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (d : V3 × V3) : Set V3 := by
   classical

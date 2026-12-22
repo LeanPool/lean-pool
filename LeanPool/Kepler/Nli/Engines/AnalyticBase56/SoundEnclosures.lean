@@ -43,6 +43,8 @@ theorem option_casesOn_eq_match {α β : Type} (o : Option α) (n : β) (s : α 
 theorem qrToQ_real (q : QR) : (V2Sound.qrToQ q : ℝ) = (q.n : ℝ) / ((q.d + 1 : Nat) : ℝ) := by
   unfold V2Sound.qrToQ; push_cast; rfl
 
+/-- Second-order interval enclosure of a smooth six-coordinate function over the certificate
+box. -/
 structure AEncl (b : CBox6) (f : (Fin 6 → ℝ) → ℝ) (A : AJ) : Prop where
   valid : boxValidB b.lo b.hi = true
   diff2 : ∀ x, boxMemV2 b x → ContDiffAt ℝ 2 f x
@@ -50,6 +52,8 @@ structure AEncl (b : CBox6) (f : (Fin 6 → ℝ) → ℝ) (A : AJ) : Prop where
   g_mem : ∀ i : Fin 6, siMem (fgGet A.g i) (partial1 i f (boxMidV2 b))
   e_mem : ∀ i j : Fin 6, ∀ ξ, boxMemV2 b ξ → siMem (fhGet A.h i j) (partial2 j i f ξ)
 
+/-- Second-order interval enclosure of a smooth function depending on the three selected
+coordinates. -/
 structure J3Encl (b : CBox6) (i0 i1 i2 : Fin 6) (f : (Fin 6 → ℝ) → ℝ) (J : J3) : Prop where
   valid : boxValidB b.lo b.hi = true
   diff2 : ∀ x, boxMemV2 b x → ContDiffAt ℝ 2 f x
@@ -140,10 +144,13 @@ theorem siMul56_comm (a b : SI) : siMul56 a b = siMul56 b a := by
   cases a <;> cases b <;> simp [siMul56, siMulP56, siMulN56, siMulM56, Nat.mul_comm]
   split_ifs <;> congr 1 <;> omega
 
+/-- Convert the lower fixed-point endpoint to an integer in the working scale. -/
 def siLoI : SI → Int
   | .zero => 0 | .pos a _ => a | .neg a _ => -(a : Int) | .mix a _ => -(a : Int)
+/-- Convert the upper fixed-point endpoint to an integer in the working scale. -/
 def siHiI : SI → Int
   | .zero => 0 | .pos _ b => b | .neg _ b => -(b : Int) | .mix _ b => b
+/-- The integer endpoint ordering is consistent with the signed interval. -/
 def siValidI (I : SI) : Prop := siLoI I ≤ siHiI I
 
 theorem siMem_iff_loHi (I : SI) (v : ℝ) :

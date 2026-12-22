@@ -21,11 +21,23 @@ open Kepler.Nli.Engines.OxCompact (vec6 CBox6)
 open Kepler.Nli.Engines.RestCompact
 
 
+/-- Target expression for the residual inequality checker for upstream entry
+`pem_cos_bandA_dag0`. -/
 noncomputable def pem_cos_bandA_dag0 : RestAnalyticSpec := .dag (fun _ sqrts => mkCosDihCmpNodes ⟨(4836291807001 : Int), 9999999999999⟩ true sqrts)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`pem_cos_bandA_dags`. -/
 noncomputable def pem_cos_bandA_dags : List RestAnalyticSpec := [pem_cos_bandA_dag0]
+/-- Target expression for the residual inequality checker for upstream entry
+`pem_cos_bandB_dag0`. -/
 noncomputable def pem_cos_bandB_dag0 : RestAnalyticSpec := .dag (fun _ sqrts => mkCosDihCmpNodes ⟨(421076094101 : Int), 799999999999⟩ true sqrts)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`pem_cos_bandB_dags`. -/
 noncomputable def pem_cos_bandB_dags : List RestAnalyticSpec := [pem_cos_bandB_dag0]
+/-- Target expression for the residual inequality checker for upstream entry
+`pem_cos_bandC_dag0`. -/
 noncomputable def pem_cos_bandC_dag0 : RestAnalyticSpec := .dag (fun _ sqrts => mkCosDihCmpNodes ⟨(63328950148839 : Int), 99999999999999⟩ true sqrts)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`pem_cos_bandC_dags`. -/
 noncomputable def pem_cos_bandC_dags : List RestAnalyticSpec := [pem_cos_bandC_dag0]
 
 end Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_Defs
@@ -39,189 +51,251 @@ open Kepler.Nli.Engines.RestCompact
 open Kepler.Nli.RestCompact.Shards.nliRestPEMKWU_Defs
 
 
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b0`. -/
 noncomputable def pem_g3_ge208_m1_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(43 : Int), 19⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b1`. -/
 noncomputable def pem_g3_ge208_m1_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b2`. -/
 noncomputable def pem_g3_ge208_m1_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b3`. -/
 noncomputable def pem_g3_ge208_m1_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b4`. -/
 noncomputable def pem_g3_ge208_m1_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b5`. -/
 noncomputable def pem_g3_ge208_m1_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(323 : Int), 159⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t5`. -/
 noncomputable def pem_g3_ge208_m1_p0_t5 : RestTree :=
   .bisect 1 ⟨(839 : Int), 399⟩ (
    .k2t 1346 [⟨(4749442692577 : Int), 999999999999⟩, ⟨(2374721346289 : Int), 499999999999⟩, ⟨(4660246397897 : Int), 999999999999⟩, ⟨(4836994448109 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(4736450889499 : Int), 999999999999⟩, ⟨(9472901779 : Int), 1999999999⟩, ⟨(4645010202463 : Int), 999999999999⟩, ⟨(4826159371207 : Int), 999999999999⟩])
 theorem pem_g3_ge208_m1_p0_ok5 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b5 pem_g3_ge208_m1_p0_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b6`. -/
 noncomputable def pem_g3_ge208_m1_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(323 : Int), 159⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t6`. -/
 noncomputable def pem_g3_ge208_m1_p0_t6 : RestTree :=
   .k2t 1346 [⟨(473401366109 : Int), 99999999999⟩, ⟨(4734013661091 : Int), 999999999999⟩, ⟨(4624436073143 : Int), 999999999999⟩, ⟨(37821184511 : Int), 7812499999⟩]
 theorem pem_g3_ge208_m1_p0_ok6 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b6 pem_g3_ge208_m1_p0_t6 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t4`. -/
 noncomputable def pem_g3_ge208_m1_p0_t4 : RestTree :=
   .bisect 5 ⟨(323 : Int), 159⟩ pem_g3_ge208_m1_p0_t5 pem_g3_ge208_m1_p0_t6
 theorem pem_g3_ge208_m1_p0_ok4 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b4 pem_g3_ge208_m1_p0_t4 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b5 pem_g3_ge208_m1_p0_b6 (by decide +kernel) pem_g3_ge208_m1_p0_ok5 pem_g3_ge208_m1_p0_ok6
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b7`. -/
 noncomputable def pem_g3_ge208_m1_p0_b7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t7`. -/
 noncomputable def pem_g3_ge208_m1_p0_t7 : RestTree :=
   .k2t 1346 [⟨(941346510167 : Int), 199999999999⟩, ⟨(1176683137709 : Int), 249999999999⟩, ⟨(4571664777413 : Int), 999999999999⟩, ⟨(967606196201 : Int), 199999999999⟩]
 theorem pem_g3_ge208_m1_p0_ok7 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b7 pem_g3_ge208_m1_p0_t7 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t3`. -/
 noncomputable def pem_g3_ge208_m1_p0_t3 : RestTree :=
   .bisect 1 ⟨(423 : Int), 199⟩ pem_g3_ge208_m1_p0_t4 pem_g3_ge208_m1_p0_t7
 theorem pem_g3_ge208_m1_p0_ok3 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b3 pem_g3_ge208_m1_p0_t3 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b4 pem_g3_ge208_m1_p0_b7 (by decide +kernel) pem_g3_ge208_m1_p0_ok4 pem_g3_ge208_m1_p0_ok7
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b8`. -/
 noncomputable def pem_g3_ge208_m1_p0_b8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t8`. -/
 noncomputable def pem_g3_ge208_m1_p0_t8 : RestTree :=
   .bisect 1 ⟨(423 : Int), 199⟩ (
    .k2t 1346 [⟨(14735390837 : Int), 3124999999⟩, ⟨(4715325067841 : Int), 999999999999⟩, ⟨(2289894926631 : Int), 499999999999⟩, ⟨(4847071888343 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(935555945503 : Int), 199999999999⟩, ⟨(1169444931879 : Int), 249999999999⟩, ⟨(2266162415113 : Int), 499999999999⟩, ⟨(4818846126577 : Int), 999999999999⟩])
 theorem pem_g3_ge208_m1_p0_ok8 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b8 pem_g3_ge208_m1_p0_t8 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t2`. -/
 noncomputable def pem_g3_ge208_m1_p0_t2 : RestTree :=
   .bisect 5 ⟨(163 : Int), 79⟩ pem_g3_ge208_m1_p0_t3 pem_g3_ge208_m1_p0_t8
 theorem pem_g3_ge208_m1_p0_ok2 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b2 pem_g3_ge208_m1_p0_t2 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b3 pem_g3_ge208_m1_p0_b8 (by decide +kernel) pem_g3_ge208_m1_p0_ok3 pem_g3_ge208_m1_p0_ok8
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b9`. -/
 noncomputable def pem_g3_ge208_m1_p0_b9 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b10`. -/
 noncomputable def pem_g3_ge208_m1_p0_b10 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b11`. -/
 noncomputable def pem_g3_ge208_m1_p0_b11 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b12`. -/
 noncomputable def pem_g3_ge208_m1_p0_b12 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(323 : Int), 159⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b13`. -/
 noncomputable def pem_g3_ge208_m1_p0_b13 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(839 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(323 : Int), 159⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b14`. -/
 noncomputable def pem_g3_ge208_m1_p0_b14 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(20047 : Int), 7999⟩ ⟨(839 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(323 : Int), 159⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t14`. -/
 noncomputable def pem_g3_ge208_m1_p0_t14 : RestTree :=
   .k2t 1346 [⟨(2325487117393 : Int), 499999999999⟩, ⟨(4650974234787 : Int), 999999999999⟩, ⟨(4597034803943 : Int), 999999999999⟩, ⟨(294018452311 : Int), 62499999999⟩]
 theorem pem_g3_ge208_m1_p0_ok14 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b14 pem_g3_ge208_m1_p0_t14 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b15`. -/
 noncomputable def pem_g3_ge208_m1_p0_b15 : CBox6 := ⟨vec6 ⟨(20047 : Int), 7999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(839 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(323 : Int), 159⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b16`. -/
 noncomputable def pem_g3_ge208_m1_p0_b16 : CBox6 := ⟨vec6 ⟨(20047 : Int), 7999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(839 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(643 : Int), 319⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t16`. -/
 noncomputable def pem_g3_ge208_m1_p0_t16 : RestTree :=
   .bisect 1 ⟨(1671 : Int), 799⟩ (
    .k2t 1346 [⟨(458581389567 : Int), 99999999999⟩, ⟨(4585813895671 : Int), 999999999999⟩, ⟨(4541027450537 : Int), 999999999999⟩, ⟨(2315083576511 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(4579851613741 : Int), 999999999999⟩, ⟨(2289925806871 : Int), 499999999999⟩, ⟨(2267252611363 : Int), 499999999999⟩, ⟨(4624753398059 : Int), 999999999999⟩])
 theorem pem_g3_ge208_m1_p0_ok16 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b16 pem_g3_ge208_m1_p0_t16 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b17`. -/
 noncomputable def pem_g3_ge208_m1_p0_b17 : CBox6 := ⟨vec6 ⟨(20047 : Int), 7999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(643 : Int), 319⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(839 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(323 : Int), 159⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t17`. -/
 noncomputable def pem_g3_ge208_m1_p0_t17 : RestTree :=
   .k2t 1346 [⟨(4578836729713 : Int), 999999999999⟩, ⟨(2289418364857 : Int), 499999999999⟩, ⟨(565944014887 : Int), 124999999999⟩, ⟨(185182130471 : Int), 39999999999⟩]
 theorem pem_g3_ge208_m1_p0_ok17 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b17 pem_g3_ge208_m1_p0_t17 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t15`. -/
 noncomputable def pem_g3_ge208_m1_p0_t15 : RestTree :=
   .bisect 5 ⟨(643 : Int), 319⟩ pem_g3_ge208_m1_p0_t16 pem_g3_ge208_m1_p0_t17
 theorem pem_g3_ge208_m1_p0_ok15 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b15 pem_g3_ge208_m1_p0_t15 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b16 pem_g3_ge208_m1_p0_b17 (by decide +kernel) pem_g3_ge208_m1_p0_ok16 pem_g3_ge208_m1_p0_ok17
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t13`. -/
 noncomputable def pem_g3_ge208_m1_p0_t13 : RestTree :=
   .bisect 0 ⟨(20047 : Int), 7999⟩ pem_g3_ge208_m1_p0_t14 pem_g3_ge208_m1_p0_t15
 theorem pem_g3_ge208_m1_p0_ok13 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b13 pem_g3_ge208_m1_p0_t13 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b14 pem_g3_ge208_m1_p0_b15 (by decide +kernel) pem_g3_ge208_m1_p0_ok14 pem_g3_ge208_m1_p0_ok15
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b18`. -/
 noncomputable def pem_g3_ge208_m1_p0_b18 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(839 : Int), 399⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(323 : Int), 159⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t18`. -/
 noncomputable def pem_g3_ge208_m1_p0_t18 : RestTree :=
   .k2t 1346 [⟨(230150396857 : Int), 49999999999⟩, ⟨(4603007937141 : Int), 999999999999⟩, ⟨(4503171507847 : Int), 999999999999⟩, ⟨(4700724466471 : Int), 999999999999⟩]
 theorem pem_g3_ge208_m1_p0_ok18 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b18 pem_g3_ge208_m1_p0_t18 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t12`. -/
 noncomputable def pem_g3_ge208_m1_p0_t12 : RestTree :=
   .bisect 1 ⟨(839 : Int), 399⟩ pem_g3_ge208_m1_p0_t13 pem_g3_ge208_m1_p0_t18
 theorem pem_g3_ge208_m1_p0_ok12 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b12 pem_g3_ge208_m1_p0_t12 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b13 pem_g3_ge208_m1_p0_b18 (by decide +kernel) pem_g3_ge208_m1_p0_ok13 pem_g3_ge208_m1_p0_ok18
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b19`. -/
 noncomputable def pem_g3_ge208_m1_p0_b19 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(323 : Int), 159⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t19`. -/
 noncomputable def pem_g3_ge208_m1_p0_t19 : RestTree :=
   .bisect 1 ⟨(839 : Int), 399⟩ (
    .k2t 1346 [⟨(4607151831213 : Int), 999999999999⟩, ⟨(2303575915607 : Int), 499999999999⟩, ⟨(4507136108249 : Int), 999999999999⟩, ⟨(4705041986363 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(4592336301619 : Int), 999999999999⟩, ⟨(229616815081 : Int), 49999999999⟩, ⟨(4489824001667 : Int), 999999999999⟩, ⟨(2346304852763 : Int), 499999999999⟩])
 theorem pem_g3_ge208_m1_p0_ok19 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b19 pem_g3_ge208_m1_p0_t19 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t11`. -/
 noncomputable def pem_g3_ge208_m1_p0_t11 : RestTree :=
   .bisect 5 ⟨(323 : Int), 159⟩ pem_g3_ge208_m1_p0_t12 pem_g3_ge208_m1_p0_t19
 theorem pem_g3_ge208_m1_p0_ok11 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b11 pem_g3_ge208_m1_p0_t11 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b12 pem_g3_ge208_m1_p0_b19 (by decide +kernel) pem_g3_ge208_m1_p0_ok12 pem_g3_ge208_m1_p0_ok19
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b20`. -/
 noncomputable def pem_g3_ge208_m1_p0_b20 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t20`. -/
 noncomputable def pem_g3_ge208_m1_p0_t20 : RestTree :=
   .bisect 5 ⟨(323 : Int), 159⟩ (
    .k2t 1346 [⟨(18312491691 : Int), 3999999999⟩, ⟨(4578122922751 : Int), 999999999999⟩, ⟨(1113715099067 : Int), 249999999999⟩, ⟨(4698152598777 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(182611631801 : Int), 39999999999⟩, ⟨(2282645397513 : Int), 499999999999⟩, ⟨(138697084277 : Int), 31249999999⟩, ⟨(468883714271 : Int), 99999999999⟩])
 theorem pem_g3_ge208_m1_p0_ok20 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b20 pem_g3_ge208_m1_p0_t20 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t10`. -/
 noncomputable def pem_g3_ge208_m1_p0_t10 : RestTree :=
   .bisect 1 ⟨(423 : Int), 199⟩ pem_g3_ge208_m1_p0_t11 pem_g3_ge208_m1_p0_t20
 theorem pem_g3_ge208_m1_p0_ok10 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b10 pem_g3_ge208_m1_p0_t10 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b11 pem_g3_ge208_m1_p0_b20 (by decide +kernel) pem_g3_ge208_m1_p0_ok11 pem_g3_ge208_m1_p0_ok20
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b21`. -/
 noncomputable def pem_g3_ge208_m1_p0_b21 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b22`. -/
 noncomputable def pem_g3_ge208_m1_p0_b22 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t22`. -/
 noncomputable def pem_g3_ge208_m1_p0_t22 : RestTree :=
   .bisect 5 ⟨(329 : Int), 159⟩ (
    .k2t 1346 [⟨(458744572969 : Int), 99999999999⟩, ⟨(4587445729691 : Int), 999999999999⟩, ⟨(223254261379 : Int), 49999999999⟩, ⟨(1176656559817 : Int), 249999999999⟩]) (
    .k2t 1346 [⟨(2286046702673 : Int), 499999999999⟩, ⟨(4572093405347 : Int), 999999999999⟩, ⟨(2222987756619 : Int), 499999999999⟩, ⟨(93896491841 : Int), 19999999999⟩])
 theorem pem_g3_ge208_m1_p0_ok22 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b22 pem_g3_ge208_m1_p0_t22 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b23`. -/
 noncomputable def pem_g3_ge208_m1_p0_b23 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(423 : Int), 199⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(163 : Int), 79⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t23`. -/
 noncomputable def pem_g3_ge208_m1_p0_t23 : RestTree :=
   .k2t 1346 [⟨(2270465726289 : Int), 499999999999⟩, ⟨(4540931452579 : Int), 999999999999⟩, ⟨(2192077990033 : Int), 499999999999⟩, ⟨(2346235988583 : Int), 499999999999⟩]
 theorem pem_g3_ge208_m1_p0_ok23 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b23 pem_g3_ge208_m1_p0_t23 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t21`. -/
 noncomputable def pem_g3_ge208_m1_p0_t21 : RestTree :=
   .bisect 1 ⟨(423 : Int), 199⟩ pem_g3_ge208_m1_p0_t22 pem_g3_ge208_m1_p0_t23
 theorem pem_g3_ge208_m1_p0_ok21 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b21 pem_g3_ge208_m1_p0_t21 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b22 pem_g3_ge208_m1_p0_b23 (by decide +kernel) pem_g3_ge208_m1_p0_ok22 pem_g3_ge208_m1_p0_ok23
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t9`. -/
 noncomputable def pem_g3_ge208_m1_p0_t9 : RestTree :=
   .bisect 5 ⟨(163 : Int), 79⟩ pem_g3_ge208_m1_p0_t10 pem_g3_ge208_m1_p0_t21
 theorem pem_g3_ge208_m1_p0_ok9 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b9 pem_g3_ge208_m1_p0_t9 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b10 pem_g3_ge208_m1_p0_b21 (by decide +kernel) pem_g3_ge208_m1_p0_ok10 pem_g3_ge208_m1_p0_ok21
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t1`. -/
 noncomputable def pem_g3_ge208_m1_p0_t1 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ pem_g3_ge208_m1_p0_t2 pem_g3_ge208_m1_p0_t9
 theorem pem_g3_ge208_m1_p0_ok1 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b1 pem_g3_ge208_m1_p0_t1 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b2 pem_g3_ge208_m1_p0_b9 (by decide +kernel) pem_g3_ge208_m1_p0_ok2 pem_g3_ge208_m1_p0_ok9
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b24`. -/
 noncomputable def pem_g3_ge208_m1_p0_b24 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(43 : Int), 19⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b25`. -/
 noncomputable def pem_g3_ge208_m1_p0_b25 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(43 : Int), 19⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b26`. -/
 noncomputable def pem_g3_ge208_m1_p0_b26 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(169 : Int), 79⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t26`. -/
 noncomputable def pem_g3_ge208_m1_p0_t26 : RestTree :=
   .bisect 1 ⟨(423 : Int), 199⟩ (
    .k2t 1346 [⟨(1170225805421 : Int), 249999999999⟩, ⟨(936180644337 : Int), 199999999999⟩, ⟨(1133687195541 : Int), 249999999999⟩, ⟨(964526068579 : Int), 199999999999⟩]) (
    .k2t 1346 [⟨(2318885137209 : Int), 499999999999⟩, ⟨(4637770274419 : Int), 999999999999⟩, ⟨(28006416029 : Int), 6249999999⟩, ⟨(4789386929823 : Int), 999999999999⟩])
 theorem pem_g3_ge208_m1_p0_ok26 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b26 pem_g3_ge208_m1_p0_t26 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b27`. -/
 noncomputable def pem_g3_ge208_m1_p0_b27 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(169 : Int), 79⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(43 : Int), 19⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t27`. -/
 noncomputable def pem_g3_ge208_m1_p0_t27 : RestTree :=
   .bisect 1 ⟨(423 : Int), 199⟩ (
    .k2t 1346 [⟨(463487385709 : Int), 99999999999⟩, ⟨(4634873857091 : Int), 999999999999⟩, ⟨(447714495783 : Int), 99999999999⟩, ⟨(4787408941051 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(1146460552601 : Int), 249999999999⟩, ⟨(917168442081 : Int), 199999999999⟩, ⟨(2208376731409 : Int), 499999999999⟩, ⟨(296807139653 : Int), 62499999999⟩])
 theorem pem_g3_ge208_m1_p0_ok27 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b27 pem_g3_ge208_m1_p0_t27 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t25`. -/
 noncomputable def pem_g3_ge208_m1_p0_t25 : RestTree :=
   .bisect 5 ⟨(169 : Int), 79⟩ pem_g3_ge208_m1_p0_t26 pem_g3_ge208_m1_p0_t27
 theorem pem_g3_ge208_m1_p0_ok25 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b25 pem_g3_ge208_m1_p0_t25 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b26 pem_g3_ge208_m1_p0_b27 (by decide +kernel) pem_g3_ge208_m1_p0_ok26 pem_g3_ge208_m1_p0_ok27
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b28`. -/
 noncomputable def pem_g3_ge208_m1_p0_b28 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(43 : Int), 19⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b29`. -/
 noncomputable def pem_g3_ge208_m1_p0_b29 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83 : Int), 39⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(169 : Int), 79⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t29`. -/
 noncomputable def pem_g3_ge208_m1_p0_t29 : RestTree :=
   .bisect 1 ⟨(423 : Int), 199⟩ (
    .k2t 1346 [⟨(283981822329 : Int), 62499999999⟩, ⟨(908741831453 : Int), 199999999999⟩, ⟨(548274805651 : Int), 124999999999⟩, ⟨(4695939630241 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(4498372118629 : Int), 999999999999⟩, ⟨(449837211863 : Int), 99999999999⟩, ⟨(2164749682987 : Int), 499999999999⟩, ⟨(4661130622001 : Int), 999999999999⟩])
 theorem pem_g3_ge208_m1_p0_ok29 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b29 pem_g3_ge208_m1_p0_t29 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge208_m1_p0_b30`. -/
 noncomputable def pem_g3_ge208_m1_p0_b30 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(169 : Int), 79⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(43 : Int), 19⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t30`. -/
 noncomputable def pem_g3_ge208_m1_p0_t30 : RestTree :=
   .bisect 1 ⟨(423 : Int), 199⟩ (
    .k2t 1346 [⟨(4495284467239 : Int), 999999999999⟩, ⟨(112382111681 : Int), 24999999999⟩, ⟨(1081343443673 : Int), 249999999999⟩, ⟨(2329501373257 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(138857552249 : Int), 31249999999⟩, ⟨(4443441671969 : Int), 999999999999⟩, ⟨(4261283734417 : Int), 999999999999⟩, ⟨(4618420587079 : Int), 999999999999⟩])
 theorem pem_g3_ge208_m1_p0_ok30 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩ [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b30 pem_g3_ge208_m1_p0_t30 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t28`. -/
 noncomputable def pem_g3_ge208_m1_p0_t28 : RestTree :=
   .bisect 5 ⟨(169 : Int), 79⟩ pem_g3_ge208_m1_p0_t29 pem_g3_ge208_m1_p0_t30
 theorem pem_g3_ge208_m1_p0_ok28 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b28 pem_g3_ge208_m1_p0_t28 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b29 pem_g3_ge208_m1_p0_b30 (by decide +kernel) pem_g3_ge208_m1_p0_ok29 pem_g3_ge208_m1_p0_ok30
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t24`. -/
 noncomputable def pem_g3_ge208_m1_p0_t24 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ pem_g3_ge208_m1_p0_t25 pem_g3_ge208_m1_p0_t28
 theorem pem_g3_ge208_m1_p0_ok24 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
     [.eta126Gt] [] .id pem_g3_ge208_m1_p0_b24 pem_g3_ge208_m1_p0_t24 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b25 pem_g3_ge208_m1_p0_b28 (by decide +kernel) pem_g3_ge208_m1_p0_ok25 pem_g3_ge208_m1_p0_ok28
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge208_m1_p0_t0`. -/
 noncomputable def pem_g3_ge208_m1_p0_t0 : RestTree :=
   .bisect 5 ⟨(83 : Int), 39⟩ pem_g3_ge208_m1_p0_t1 pem_g3_ge208_m1_p0_t24
 theorem pem_g3_ge208_m1_p0_ok0 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(-19 : Int), 1999⟩
@@ -229,451 +303,600 @@ theorem pem_g3_ge208_m1_p0_ok0 : checkGamma3fTree true ⟨(1 : Int), 124⟩ ⟨(
 
   checkGamma3fTree_bisect_eq pem_g3_ge208_m1_p0_b1 pem_g3_ge208_m1_p0_b24 (by decide +kernel) pem_g3_ge208_m1_p0_ok1 pem_g3_ge208_m1_p0_ok24
 
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b0`. -/
 noncomputable def pem_g3_ge215_m0_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b1`. -/
 noncomputable def pem_g3_ge215_m0_p0_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b2`. -/
 noncomputable def pem_g3_ge215_m0_p0_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b3`. -/
 noncomputable def pem_g3_ge215_m0_p0_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b4`. -/
 noncomputable def pem_g3_ge215_m0_p0_b4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b5`. -/
 noncomputable def pem_g3_ge215_m0_p0_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b6`. -/
 noncomputable def pem_g3_ge215_m0_p0_b6 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b7`. -/
 noncomputable def pem_g3_ge215_m0_p0_b7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b8`. -/
 noncomputable def pem_g3_ge215_m0_p0_b8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b9`. -/
 noncomputable def pem_g3_ge215_m0_p0_b9 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b10`. -/
 noncomputable def pem_g3_ge215_m0_p0_b10 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b11`. -/
 noncomputable def pem_g3_ge215_m0_p0_b11 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b12`. -/
 noncomputable def pem_g3_ge215_m0_p0_b12 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t12`. -/
 noncomputable def pem_g3_ge215_m0_p0_t12 : RestTree :=
   .bisect 1 ⟨(863919 : Int), 399999⟩ (
    .k2t 1346 [⟨(443678603679 : Int), 99999999999⟩, ⟨(4436786036791 : Int), 999999999999⟩, ⟨(874608269669 : Int), 199999999999⟩, ⟨(35997022133 : Int), 7999999999⟩]) (
    .k2t 1346 [⟨(884750828283 : Int), 199999999999⟩, ⟨(552969267677 : Int), 124999999999⟩, ⟨(4359004877003 : Int), 999999999999⟩, ⟨(560946157867 : Int), 124999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok12 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b12 pem_g3_ge215_m0_p0_t12 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b13`. -/
 noncomputable def pem_g3_ge215_m0_p0_b13 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t13`. -/
 noncomputable def pem_g3_ge215_m0_p0_t13 : RestTree :=
   .k2t 1346 [⟨(276147673297 : Int), 62499999999⟩, ⟨(4418362772753 : Int), 999999999999⟩, ⟨(1085439444449 : Int), 249999999999⟩, ⟨(4493662045843 : Int), 999999999999⟩]
 theorem pem_g3_ge215_m0_p0_ok13 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b13 pem_g3_ge215_m0_p0_t13 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t11`. -/
 noncomputable def pem_g3_ge215_m0_p0_t11 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ pem_g3_ge215_m0_p0_t12 pem_g3_ge215_m0_p0_t13
 theorem pem_g3_ge215_m0_p0_ok11 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b11 pem_g3_ge215_m0_p0_t11 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b12 pem_g3_ge215_m0_p0_b13 (by decide +kernel) pem_g3_ge215_m0_p0_ok12 pem_g3_ge215_m0_p0_ok13
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b14`. -/
 noncomputable def pem_g3_ge215_m0_p0_b14 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t14`. -/
 noncomputable def pem_g3_ge215_m0_p0_t14 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(4338143815383 : Int), 999999999999⟩, ⟨(542267976923 : Int), 124999999999⟩, ⟨(4259699861443 : Int), 999999999999⟩, ⟨(4415194289759 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(540686880389 : Int), 124999999999⟩, ⟨(4325495043113 : Int), 999999999999⟩, ⟨(2122491147187 : Int), 499999999999⟩, ⟨(4404536304361 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok14 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b14 pem_g3_ge215_m0_p0_t14 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t10`. -/
 noncomputable def pem_g3_ge215_m0_p0_t10 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ pem_g3_ge215_m0_p0_t11 pem_g3_ge215_m0_p0_t14
 theorem pem_g3_ge215_m0_p0_ok10 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b10 pem_g3_ge215_m0_p0_t10 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b11 pem_g3_ge215_m0_p0_b14 (by decide +kernel) pem_g3_ge215_m0_p0_ok11 pem_g3_ge215_m0_p0_ok14
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b15`. -/
 noncomputable def pem_g3_ge215_m0_p0_b15 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t15`. -/
 noncomputable def pem_g3_ge215_m0_p0_t15 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1346 [⟨(4395969823363 : Int), 999999999999⟩, ⟨(1098992455841 : Int), 249999999999⟩, ⟨(430359131323 : Int), 99999999999⟩, ⟨(4486446610017 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(215137920933 : Int), 49999999999⟩, ⟨(4302758418661 : Int), 999999999999⟩, ⟨(2102904763819 : Int), 499999999999⟩, ⟨(1099392623109 : Int), 249999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok15 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b15 pem_g3_ge215_m0_p0_t15 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t9`. -/
 noncomputable def pem_g3_ge215_m0_p0_t9 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ pem_g3_ge215_m0_p0_t10 pem_g3_ge215_m0_p0_t15
 theorem pem_g3_ge215_m0_p0_ok9 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b9 pem_g3_ge215_m0_p0_t9 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b10 pem_g3_ge215_m0_p0_b15 (by decide +kernel) pem_g3_ge215_m0_p0_ok10 pem_g3_ge215_m0_p0_ok15
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b16`. -/
 noncomputable def pem_g3_ge215_m0_p0_b16 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b17`. -/
 noncomputable def pem_g3_ge215_m0_p0_b17 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t17`. -/
 noncomputable def pem_g3_ge215_m0_p0_t17 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1346 [⟨(2198580945731 : Int), 499999999999⟩, ⟨(4397161891463 : Int), 999999999999⟩, ⟨(268921154207 : Int), 62499999999⟩, ⟨(35916799039 : Int), 7999999999⟩]) (
    .k2t 1346 [⟨(430327095651 : Int), 99999999999⟩, ⟨(4303270956511 : Int), 999999999999⟩, ⟨(4204206751221 : Int), 999999999999⟩, ⟨(220005269501 : Int), 49999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok17 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b17 pem_g3_ge215_m0_p0_t17 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b18`. -/
 noncomputable def pem_g3_ge215_m0_p0_b18 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t18`. -/
 noncomputable def pem_g3_ge215_m0_p0_t18 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1346 [⟨(4365634625373 : Int), 999999999999⟩, ⟨(2182817312687 : Int), 499999999999⟩, ⟨(4267023404421 : Int), 999999999999⟩, ⟨(4462067080473 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(427090562019 : Int), 99999999999⟩, ⟨(4270905620191 : Int), 999999999999⟩, ⟨(4167446162993 : Int), 999999999999⟩, ⟨(4371917441091 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok18 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b18 pem_g3_ge215_m0_p0_t18 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t16`. -/
 noncomputable def pem_g3_ge215_m0_p0_t16 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ pem_g3_ge215_m0_p0_t17 pem_g3_ge215_m0_p0_t18
 theorem pem_g3_ge215_m0_p0_ok16 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b16 pem_g3_ge215_m0_p0_t16 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b17 pem_g3_ge215_m0_p0_b18 (by decide +kernel) pem_g3_ge215_m0_p0_ok17 pem_g3_ge215_m0_p0_ok18
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t8`. -/
 noncomputable def pem_g3_ge215_m0_p0_t8 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t9 pem_g3_ge215_m0_p0_t16
 theorem pem_g3_ge215_m0_p0_ok8 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b8 pem_g3_ge215_m0_p0_t8 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b9 pem_g3_ge215_m0_p0_b16 (by decide +kernel) pem_g3_ge215_m0_p0_ok9 pem_g3_ge215_m0_p0_ok16
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b19`. -/
 noncomputable def pem_g3_ge215_m0_p0_b19 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b20`. -/
 noncomputable def pem_g3_ge215_m0_p0_b20 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b21`. -/
 noncomputable def pem_g3_ge215_m0_p0_b21 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(441757 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t21`. -/
 noncomputable def pem_g3_ge215_m0_p0_t21 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1346 [⟨(2181776778191 : Int), 499999999999⟩, ⟨(4363553556383 : Int), 999999999999⟩, ⟨(4267006592049 : Int), 999999999999⟩, ⟨(557251262087 : Int), 124999999999⟩]) (
    .k2t 1346 [⟨(42695860673 : Int), 9999999999⟩, ⟨(4269586067301 : Int), 999999999999⟩, ⟨(1042066382647 : Int), 249999999999⟩, ⟨(873711458977 : Int), 199999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok21 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b21 pem_g3_ge215_m0_p0_t21 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b22`. -/
 noncomputable def pem_g3_ge215_m0_p0_b22 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(441757 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t22`. -/
 noncomputable def pem_g3_ge215_m0_p0_t22 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1346 [⟨(2163577352047 : Int), 499999999999⟩, ⟨(865430940819 : Int), 199999999999⟩, ⟨(2113107852249 : Int), 499999999999⟩, ⟨(177031687493 : Int), 39999999999⟩]) (
    .k2t 1346 [⟨(4232329843179 : Int), 999999999999⟩, ⟨(211616492159 : Int), 49999999999⟩, ⟨(4126395601483 : Int), 999999999999⟩, ⟨(4335676549629 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok22 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b22 pem_g3_ge215_m0_p0_t22 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t20`. -/
 noncomputable def pem_g3_ge215_m0_p0_t20 : RestTree :=
   .bisect 1 ⟨(441757 : Int), 199999⟩ pem_g3_ge215_m0_p0_t21 pem_g3_ge215_m0_p0_t22
 theorem pem_g3_ge215_m0_p0_ok20 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b20 pem_g3_ge215_m0_p0_t20 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b21 pem_g3_ge215_m0_p0_b22 (by decide +kernel) pem_g3_ge215_m0_p0_ok21 pem_g3_ge215_m0_p0_ok22
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b23`. -/
 noncomputable def pem_g3_ge215_m0_p0_b23 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t23`. -/
 noncomputable def pem_g3_ge215_m0_p0_t23 : RestTree :=
   .bisect 1 ⟨(441757 : Int), 199999⟩ (
    .k2t 1346 [⟨(4283118218427 : Int), 999999999999⟩, ⟨(1070779554607 : Int), 249999999999⟩, ⟨(411636101429 : Int), 99999999999⟩, ⟨(555452734067 : Int), 124999999999⟩]) (
    .k2t 1346 [⟨(4243088757469 : Int), 999999999999⟩, ⟨(424308875747 : Int), 99999999999⟩, ⟨(8141434703 : Int), 1999999999⟩, ⟨(2204362983479 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok23 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b23 pem_g3_ge215_m0_p0_t23 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t19`. -/
 noncomputable def pem_g3_ge215_m0_p0_t19 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t20 pem_g3_ge215_m0_p0_t23
 theorem pem_g3_ge215_m0_p0_ok19 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b19 pem_g3_ge215_m0_p0_t19 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b20 pem_g3_ge215_m0_p0_b23 (by decide +kernel) pem_g3_ge215_m0_p0_ok20 pem_g3_ge215_m0_p0_ok23
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t7`. -/
 noncomputable def pem_g3_ge215_m0_p0_t7 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ pem_g3_ge215_m0_p0_t8 pem_g3_ge215_m0_p0_t19
 theorem pem_g3_ge215_m0_p0_ok7 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b7 pem_g3_ge215_m0_p0_t7 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b8 pem_g3_ge215_m0_p0_b19 (by decide +kernel) pem_g3_ge215_m0_p0_ok8 pem_g3_ge215_m0_p0_ok19
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b24`. -/
 noncomputable def pem_g3_ge215_m0_p0_b24 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b25`. -/
 noncomputable def pem_g3_ge215_m0_p0_b25 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b26`. -/
 noncomputable def pem_g3_ge215_m0_p0_b26 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b27`. -/
 noncomputable def pem_g3_ge215_m0_p0_b27 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b28`. -/
 noncomputable def pem_g3_ge215_m0_p0_b28 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t28`. -/
 noncomputable def pem_g3_ge215_m0_p0_t28 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(4240010767639 : Int), 999999999999⟩, ⟨(106000269191 : Int), 24999999999⟩, ⟨(4157430712399 : Int), 999999999999⟩, ⟨(864202580209 : Int), 199999999999⟩]) (
    .k2t 1346 [⟨(1056671327963 : Int), 249999999999⟩, ⟨(4226685311853 : Int), 999999999999⟩, ⟨(4141930806203 : Int), 999999999999⟩, ⟨(4309773387023 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok28 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b28 pem_g3_ge215_m0_p0_t28 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b29`. -/
 noncomputable def pem_g3_ge215_m0_p0_b29 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t29`. -/
 noncomputable def pem_g3_ge215_m0_p0_t29 : RestTree :=
   .k2t 1346 [⟨(105088952373 : Int), 24999999999⟩, ⟨(4203558094921 : Int), 999999999999⟩, ⟨(1025410446651 : Int), 249999999999⟩, ⟨(4303061232323 : Int), 999999999999⟩]
 theorem pem_g3_ge215_m0_p0_ok29 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b29 pem_g3_ge215_m0_p0_t29 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t27`. -/
 noncomputable def pem_g3_ge215_m0_p0_t27 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ pem_g3_ge215_m0_p0_t28 pem_g3_ge215_m0_p0_t29
 theorem pem_g3_ge215_m0_p0_ok27 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b27 pem_g3_ge215_m0_p0_t27 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b28 pem_g3_ge215_m0_p0_b29 (by decide +kernel) pem_g3_ge215_m0_p0_ok28 pem_g3_ge215_m0_p0_ok29
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b30`. -/
 noncomputable def pem_g3_ge215_m0_p0_b30 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b31`. -/
 noncomputable def pem_g3_ge215_m0_p0_b31 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t31`. -/
 noncomputable def pem_g3_ge215_m0_p0_t31 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(2067749962831 : Int), 499999999999⟩, ⟨(4135499925663 : Int), 999999999999⟩, ⟨(4048407623457 : Int), 999999999999⟩, ⟨(4220795539309 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(4121441267449 : Int), 999999999999⟩, ⟨(82428825349 : Int), 19999999999⟩, ⟨(4032055519771 : Int), 999999999999⟩, ⟨(841785828523 : Int), 199999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok31 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b31 pem_g3_ge215_m0_p0_t31 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b32`. -/
 noncomputable def pem_g3_ge215_m0_p0_b32 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t32`. -/
 noncomputable def pem_g3_ge215_m0_p0_t32 : RestTree :=
   .k2t 1346 [⟨(512233575399 : Int), 124999999999⟩, ⟨(4097868603193 : Int), 999999999999⟩, ⟨(3117594313 : Int), 781249999⟩, ⟨(840495057837 : Int), 199999999999⟩]
 theorem pem_g3_ge215_m0_p0_ok32 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b32 pem_g3_ge215_m0_p0_t32 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t30`. -/
 noncomputable def pem_g3_ge215_m0_p0_t30 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ pem_g3_ge215_m0_p0_t31 pem_g3_ge215_m0_p0_t32
 theorem pem_g3_ge215_m0_p0_ok30 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b30 pem_g3_ge215_m0_p0_t30 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b31 pem_g3_ge215_m0_p0_b32 (by decide +kernel) pem_g3_ge215_m0_p0_ok31 pem_g3_ge215_m0_p0_ok32
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t26`. -/
 noncomputable def pem_g3_ge215_m0_p0_t26 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ pem_g3_ge215_m0_p0_t27 pem_g3_ge215_m0_p0_t30
 theorem pem_g3_ge215_m0_p0_ok26 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b26 pem_g3_ge215_m0_p0_t26 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b27 pem_g3_ge215_m0_p0_b30 (by decide +kernel) pem_g3_ge215_m0_p0_ok27 pem_g3_ge215_m0_p0_ok30
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b33`. -/
 noncomputable def pem_g3_ge215_m0_p0_b33 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b34`. -/
 noncomputable def pem_g3_ge215_m0_p0_b34 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t34`. -/
 noncomputable def pem_g3_ge215_m0_p0_t34 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ (
    .k2t 1346 [⟨(2101677980877 : Int), 499999999999⟩, ⟨(840671192351 : Int), 199999999999⟩, ⟨(512405586289 : Int), 124999999999⟩, ⟨(4304950133437 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(521258215673 : Int), 124999999999⟩, ⟨(834013145077 : Int), 199999999999⟩, ⟨(4061326394899 : Int), 999999999999⟩, ⟨(2138020359009 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok34 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b34 pem_g3_ge215_m0_p0_t34 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b35`. -/
 noncomputable def pem_g3_ge215_m0_p0_b35 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t35`. -/
 noncomputable def pem_g3_ge215_m0_p0_t35 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ (
    .k2t 1346 [⟨(2048455418419 : Int), 499999999999⟩, ⟨(4096910836839 : Int), 999999999999⟩, ⟨(3987277132607 : Int), 999999999999⟩, ⟨(2101843112473 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(4062594017579 : Int), 999999999999⟩, ⟨(203129700879 : Int), 49999999999⟩, ⟨(123377141767 : Int), 31249999999⟩, ⟨(4173978334167 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok35 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b35 pem_g3_ge215_m0_p0_t35 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t33`. -/
 noncomputable def pem_g3_ge215_m0_p0_t33 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ pem_g3_ge215_m0_p0_t34 pem_g3_ge215_m0_p0_t35
 theorem pem_g3_ge215_m0_p0_ok33 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b33 pem_g3_ge215_m0_p0_t33 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b34 pem_g3_ge215_m0_p0_b35 (by decide +kernel) pem_g3_ge215_m0_p0_ok34 pem_g3_ge215_m0_p0_ok35
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t25`. -/
 noncomputable def pem_g3_ge215_m0_p0_t25 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t26 pem_g3_ge215_m0_p0_t33
 theorem pem_g3_ge215_m0_p0_ok25 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b25 pem_g3_ge215_m0_p0_t25 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b26 pem_g3_ge215_m0_p0_b33 (by decide +kernel) pem_g3_ge215_m0_p0_ok26 pem_g3_ge215_m0_p0_ok33
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b36`. -/
 noncomputable def pem_g3_ge215_m0_p0_b36 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b37`. -/
 noncomputable def pem_g3_ge215_m0_p0_b37 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b38`. -/
 noncomputable def pem_g3_ge215_m0_p0_b38 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t38`. -/
 noncomputable def pem_g3_ge215_m0_p0_t38 : RestTree :=
   .bisect 1 ⟨(441757 : Int), 199999⟩ (
    .k2t 1346 [⟨(4169546665051 : Int), 999999999999⟩, ⟨(1042386666263 : Int), 249999999999⟩, ⟨(406303093543 : Int), 99999999999⟩, ⟨(4273408288687 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(1032834387071 : Int), 249999999999⟩, ⟨(826267509657 : Int), 199999999999⟩, ⟨(125623706707 : Int), 31249999999⟩, ⟨(4239791576533 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok38 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b38 pem_g3_ge215_m0_p0_t38 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b39`. -/
 noncomputable def pem_g3_ge215_m0_p0_b39 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t39`. -/
 noncomputable def pem_g3_ge215_m0_p0_t39 : RestTree :=
   .bisect 1 ⟨(441757 : Int), 199999⟩ (
    .k2t 1346 [⟨(253932559901 : Int), 62499999999⟩, ⟨(4062920958417 : Int), 999999999999⟩, ⟨(3950715953461 : Int), 999999999999⟩, ⟨(130378418893 : Int), 31249999999⟩]) (
    .k2t 1346 [⟨(2011823451463 : Int), 499999999999⟩, ⟨(4023646902927 : Int), 999999999999⟩, ⟨(781259028313 : Int), 199999999999⟩, ⟨(2068835848119 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok39 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b39 pem_g3_ge215_m0_p0_t39 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t37`. -/
 noncomputable def pem_g3_ge215_m0_p0_t37 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ pem_g3_ge215_m0_p0_t38 pem_g3_ge215_m0_p0_t39
 theorem pem_g3_ge215_m0_p0_ok37 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b37 pem_g3_ge215_m0_p0_t37 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b38 pem_g3_ge215_m0_p0_b39 (by decide +kernel) pem_g3_ge215_m0_p0_ok38 pem_g3_ge215_m0_p0_ok39
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b40`. -/
 noncomputable def pem_g3_ge215_m0_p0_b40 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b41`. -/
 noncomputable def pem_g3_ge215_m0_p0_b41 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t41`. -/
 noncomputable def pem_g3_ge215_m0_p0_t41 : RestTree :=
   .k2t 1346 [⟨(822469284929 : Int), 199999999999⟩, ⟨(2056173212323 : Int), 499999999999⟩, ⟨(1980384403623 : Int), 499999999999⟩, ⟨(4258532222273 : Int), 999999999999⟩]
 theorem pem_g3_ge215_m0_p0_ok41 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b41 pem_g3_ge215_m0_p0_t41 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b42`. -/
 noncomputable def pem_g3_ge215_m0_p0_b42 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t42`. -/
 noncomputable def pem_g3_ge215_m0_p0_t42 : RestTree :=
   .bisect 1 ⟨(441757 : Int), 199999⟩ (
    .k2t 1346 [⟨(1006007643061 : Int), 249999999999⟩, ⟨(804806114449 : Int), 199999999999⟩, ⟨(976080994477 : Int), 249999999999⟩, ⟨(2070138785701 : Int), 499999999999⟩]) (
    .k2t 1354 [⟨(1990498899921 : Int), 499999999999⟩, ⟨(3980997799843 : Int), 999999999999⟩, ⟨(3855786100507 : Int), 999999999999⟩, ⟨(4102389609953 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok42 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b42 pem_g3_ge215_m0_p0_t42 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t40`. -/
 noncomputable def pem_g3_ge215_m0_p0_t40 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ pem_g3_ge215_m0_p0_t41 pem_g3_ge215_m0_p0_t42
 theorem pem_g3_ge215_m0_p0_ok40 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b40 pem_g3_ge215_m0_p0_t40 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b41 pem_g3_ge215_m0_p0_b42 (by decide +kernel) pem_g3_ge215_m0_p0_ok41 pem_g3_ge215_m0_p0_ok42
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t36`. -/
 noncomputable def pem_g3_ge215_m0_p0_t36 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t37 pem_g3_ge215_m0_p0_t40
 theorem pem_g3_ge215_m0_p0_ok36 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b36 pem_g3_ge215_m0_p0_t36 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b37 pem_g3_ge215_m0_p0_b40 (by decide +kernel) pem_g3_ge215_m0_p0_ok37 pem_g3_ge215_m0_p0_ok40
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t24`. -/
 noncomputable def pem_g3_ge215_m0_p0_t24 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ pem_g3_ge215_m0_p0_t25 pem_g3_ge215_m0_p0_t36
 theorem pem_g3_ge215_m0_p0_ok24 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b24 pem_g3_ge215_m0_p0_t24 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b25 pem_g3_ge215_m0_p0_b36 (by decide +kernel) pem_g3_ge215_m0_p0_ok25 pem_g3_ge215_m0_p0_ok36
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t6`. -/
 noncomputable def pem_g3_ge215_m0_p0_t6 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ pem_g3_ge215_m0_p0_t7 pem_g3_ge215_m0_p0_t24
 theorem pem_g3_ge215_m0_p0_ok6 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b6 pem_g3_ge215_m0_p0_t6 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b7 pem_g3_ge215_m0_p0_b24 (by decide +kernel) pem_g3_ge215_m0_p0_ok7 pem_g3_ge215_m0_p0_ok24
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b43`. -/
 noncomputable def pem_g3_ge215_m0_p0_b43 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b44`. -/
 noncomputable def pem_g3_ge215_m0_p0_b44 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b45`. -/
 noncomputable def pem_g3_ge215_m0_p0_b45 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b46`. -/
 noncomputable def pem_g3_ge215_m0_p0_b46 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t46`. -/
 noncomputable def pem_g3_ge215_m0_p0_t46 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ (
    .k2t 1346 [⟨(4315738733119 : Int), 999999999999⟩, ⟨(13486683541 : Int), 3124999999⟩, ⟨(2075763725779 : Int), 499999999999⟩, ⟨(4473926848313 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(856131953409 : Int), 199999999999⟩, ⟨(2140329883523 : Int), 499999999999⟩, ⟨(164443963487 : Int), 39999999999⟩, ⟨(4443755211287 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok46 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b46 pem_g3_ge215_m0_p0_t46 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b47`. -/
 noncomputable def pem_g3_ge215_m0_p0_b47 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t47`. -/
 noncomputable def pem_g3_ge215_m0_p0_t47 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ (
    .k2t 1346 [⟨(4272955192653 : Int), 999999999999⟩, ⟨(2136477596327 : Int), 499999999999⟩, ⟨(4100400998699 : Int), 999999999999⟩, ⟨(22194032873 : Int), 4999999999⟩]) (
    .k2t 1346 [⟨(423456950061 : Int), 99999999999⟩, ⟨(4234569500611 : Int), 999999999999⟩, ⟨(4056236952071 : Int), 999999999999⟩, ⟨(176227577863 : Int), 39999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok47 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b47 pem_g3_ge215_m0_p0_t47 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t45`. -/
 noncomputable def pem_g3_ge215_m0_p0_t45 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ pem_g3_ge215_m0_p0_t46 pem_g3_ge215_m0_p0_t47
 theorem pem_g3_ge215_m0_p0_ok45 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b45 pem_g3_ge215_m0_p0_t45 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b46 pem_g3_ge215_m0_p0_b47 (by decide +kernel) pem_g3_ge215_m0_p0_ok46 pem_g3_ge215_m0_p0_ok47
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b48`. -/
 noncomputable def pem_g3_ge215_m0_p0_b48 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b49`. -/
 noncomputable def pem_g3_ge215_m0_p0_b49 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t49`. -/
 noncomputable def pem_g3_ge215_m0_p0_t49 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1346 [⟨(2134341272169 : Int), 499999999999⟩, ⟨(4268682544339 : Int), 999999999999⟩, ⟨(2060447007503 : Int), 499999999999⟩, ⟨(4411522848833 : Int), 999999999999⟩]) (
    .k2t 1354 [⟨(2085242797069 : Int), 499999999999⟩, ⟨(4170485594139 : Int), 999999999999⟩, ⟨(4016019704641 : Int), 999999999999⟩, ⟨(2159715601287 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok49 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b49 pem_g3_ge215_m0_p0_t49 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b50`. -/
 noncomputable def pem_g3_ge215_m0_p0_b50 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t50`. -/
 noncomputable def pem_g3_ge215_m0_p0_t50 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1354 [⟨(4218487324561 : Int), 999999999999⟩, ⟨(2109243662281 : Int), 499999999999⟩, ⟨(507602593739 : Int), 124999999999⟩, ⟨(2185234853057 : Int), 499999999999⟩]) (
    .k2t 1354 [⟨(4118024078873 : Int), 999999999999⟩, ⟨(2059012039437 : Int), 499999999999⟩, ⟨(3953114260239 : Int), 999999999999⟩, ⟨(4276579506317 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok50 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b50 pem_g3_ge215_m0_p0_t50 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t48`. -/
 noncomputable def pem_g3_ge215_m0_p0_t48 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ pem_g3_ge215_m0_p0_t49 pem_g3_ge215_m0_p0_t50
 theorem pem_g3_ge215_m0_p0_ok48 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b48 pem_g3_ge215_m0_p0_t48 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b49 pem_g3_ge215_m0_p0_b50 (by decide +kernel) pem_g3_ge215_m0_p0_ok49 pem_g3_ge215_m0_p0_ok50
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t44`. -/
 noncomputable def pem_g3_ge215_m0_p0_t44 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ pem_g3_ge215_m0_p0_t45 pem_g3_ge215_m0_p0_t48
 theorem pem_g3_ge215_m0_p0_ok44 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b44 pem_g3_ge215_m0_p0_t44 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b45 pem_g3_ge215_m0_p0_b48 (by decide +kernel) pem_g3_ge215_m0_p0_ok45 pem_g3_ge215_m0_p0_ok48
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b51`. -/
 noncomputable def pem_g3_ge215_m0_p0_b51 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b52`. -/
 noncomputable def pem_g3_ge215_m0_p0_b52 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b53`. -/
 noncomputable def pem_g3_ge215_m0_p0_b53 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b54`. -/
 noncomputable def pem_g3_ge215_m0_p0_b54 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t54`. -/
 noncomputable def pem_g3_ge215_m0_p0_t54 : RestTree :=
   .k2t 1346 [⟨(4147869849519 : Int), 999999999999⟩, ⟨(51848373119 : Int), 12499999999⟩, ⟨(4001798511081 : Int), 999999999999⟩, ⟨(171558770123 : Int), 39999999999⟩]
 theorem pem_g3_ge215_m0_p0_ok54 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b54 pem_g3_ge215_m0_p0_t54 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b55`. -/
 noncomputable def pem_g3_ge215_m0_p0_b55 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t55`. -/
 noncomputable def pem_g3_ge215_m0_p0_t55 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ (
    .k2t 1346 [⟨(4057465720821 : Int), 999999999999⟩, ⟨(2028732860411 : Int), 499999999999⟩, ⟨(3940416167883 : Int), 999999999999⟩, ⟨(2085616010629 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(2009740874757 : Int), 499999999999⟩, ⟨(803896349903 : Int), 199999999999⟩, ⟨(31177637803 : Int), 7999999999⟩, ⟨(1034536804501 : Int), 249999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok55 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b55 pem_g3_ge215_m0_p0_t55 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t53`. -/
 noncomputable def pem_g3_ge215_m0_p0_t53 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ pem_g3_ge215_m0_p0_t54 pem_g3_ge215_m0_p0_t55
 theorem pem_g3_ge215_m0_p0_ok53 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b53 pem_g3_ge215_m0_p0_t53 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b54 pem_g3_ge215_m0_p0_b55 (by decide +kernel) pem_g3_ge215_m0_p0_ok54 pem_g3_ge215_m0_p0_ok55
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b56`. -/
 noncomputable def pem_g3_ge215_m0_p0_b56 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t56`. -/
 noncomputable def pem_g3_ge215_m0_p0_t56 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1346 [⟨(4100512369819 : Int), 999999999999⟩, ⟨(205025618491 : Int), 49999999999⟩, ⟨(3944372103129 : Int), 999999999999⟩, ⟨(53136516549 : Int), 12499999999⟩]) (
    .k2t 1346 [⟨(3989459391709 : Int), 999999999999⟩, ⟨(398945939171 : Int), 99999999999⟩, ⟨(1912743816627 : Int), 499999999999⟩, ⟨(2073476358921 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok56 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b56 pem_g3_ge215_m0_p0_t56 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t52`. -/
 noncomputable def pem_g3_ge215_m0_p0_t52 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ pem_g3_ge215_m0_p0_t53 pem_g3_ge215_m0_p0_t56
 theorem pem_g3_ge215_m0_p0_ok52 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b52 pem_g3_ge215_m0_p0_t52 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b53 pem_g3_ge215_m0_p0_b56 (by decide +kernel) pem_g3_ge215_m0_p0_ok53 pem_g3_ge215_m0_p0_ok56
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b57`. -/
 noncomputable def pem_g3_ge215_m0_p0_b57 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b58`. -/
 noncomputable def pem_g3_ge215_m0_p0_b58 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t58`. -/
 noncomputable def pem_g3_ge215_m0_p0_t58 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1354 [⟨(4065848691899 : Int), 999999999999⟩, ⟨(40658486919 : Int), 9999999999⟩, ⟨(3904051940157 : Int), 999999999999⟩, ⟨(263840547397 : Int), 62499999999⟩]) (
    .k2t 1354 [⟨(3954192914479 : Int), 999999999999⟩, ⟨(49427411431 : Int), 12499999999⟩, ⟨(151371606717 : Int), 39999999999⟩, ⟨(4117090129543 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok58 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b58 pem_g3_ge215_m0_p0_t58 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b59`. -/
 noncomputable def pem_g3_ge215_m0_p0_b59 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t59`. -/
 noncomputable def pem_g3_ge215_m0_p0_t59 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1354 [⟨(401091368413 : Int), 99999999999⟩, ⟨(4010913684131 : Int), 999999999999⟩, ⟨(3838027764223 : Int), 999999999999⟩, ⟨(4176649380083 : Int), 999999999999⟩]) (
    .quad 1386 [⟨(974134826611 : Int), 249999999999⟩, ⟨(779307861289 : Int), 199999999999⟩, ⟨(3714803117023 : Int), 999999999999⟩, ⟨(50877111343 : Int), 12499999999⟩])
 theorem pem_g3_ge215_m0_p0_ok59 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b59 pem_g3_ge215_m0_p0_t59 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t57`. -/
 noncomputable def pem_g3_ge215_m0_p0_t57 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ pem_g3_ge215_m0_p0_t58 pem_g3_ge215_m0_p0_t59
 theorem pem_g3_ge215_m0_p0_ok57 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b57 pem_g3_ge215_m0_p0_t57 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b58 pem_g3_ge215_m0_p0_b59 (by decide +kernel) pem_g3_ge215_m0_p0_ok58 pem_g3_ge215_m0_p0_ok59
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t51`. -/
 noncomputable def pem_g3_ge215_m0_p0_t51 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ pem_g3_ge215_m0_p0_t52 pem_g3_ge215_m0_p0_t57
 theorem pem_g3_ge215_m0_p0_ok51 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b51 pem_g3_ge215_m0_p0_t51 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b52 pem_g3_ge215_m0_p0_b57 (by decide +kernel) pem_g3_ge215_m0_p0_ok52 pem_g3_ge215_m0_p0_ok57
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t43`. -/
 noncomputable def pem_g3_ge215_m0_p0_t43 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ pem_g3_ge215_m0_p0_t44 pem_g3_ge215_m0_p0_t51
 theorem pem_g3_ge215_m0_p0_ok43 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b43 pem_g3_ge215_m0_p0_t43 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b44 pem_g3_ge215_m0_p0_b51 (by decide +kernel) pem_g3_ge215_m0_p0_ok44 pem_g3_ge215_m0_p0_ok51
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t5`. -/
 noncomputable def pem_g3_ge215_m0_p0_t5 : RestTree :=
   .bisect 5 ⟨(102897 : Int), 49999⟩ pem_g3_ge215_m0_p0_t6 pem_g3_ge215_m0_p0_t43
 theorem pem_g3_ge215_m0_p0_ok5 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b5 pem_g3_ge215_m0_p0_t5 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b6 pem_g3_ge215_m0_p0_b43 (by decide +kernel) pem_g3_ge215_m0_p0_ok6 pem_g3_ge215_m0_p0_ok43
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b60`. -/
 noncomputable def pem_g3_ge215_m0_p0_b60 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b61`. -/
 noncomputable def pem_g3_ge215_m0_p0_b61 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b62`. -/
 noncomputable def pem_g3_ge215_m0_p0_b62 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b63`. -/
 noncomputable def pem_g3_ge215_m0_p0_b63 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b64`. -/
 noncomputable def pem_g3_ge215_m0_p0_b64 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b65`. -/
 noncomputable def pem_g3_ge215_m0_p0_b65 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b66`. -/
 noncomputable def pem_g3_ge215_m0_p0_b66 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t66`. -/
 noncomputable def pem_g3_ge215_m0_p0_t66 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(2012023717943 : Int), 499999999999⟩, ⟨(4024047435887 : Int), 999999999999⟩, ⟨(1966000044077 : Int), 499999999999⟩, ⟨(514254479187 : Int), 124999999999⟩]) (
    .k2t 1346 [⟨(4009189017961 : Int), 999999999999⟩, ⟨(2004594508981 : Int), 499999999999⟩, ⟨(782942570687 : Int), 199999999999⟩, ⟨(2050744769507 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok66 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b66 pem_g3_ge215_m0_p0_t66 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b67`. -/
 noncomputable def pem_g3_ge215_m0_p0_b67 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t67`. -/
 noncomputable def pem_g3_ge215_m0_p0_t67 : RestTree :=
   .k2t 1346 [⟨(3985106062739 : Int), 999999999999⟩, ⟨(199255303137 : Int), 49999999999⟩, ⟨(3871777876293 : Int), 999999999999⟩, ⟨(4095299346717 : Int), 999999999999⟩]
 theorem pem_g3_ge215_m0_p0_ok67 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b67 pem_g3_ge215_m0_p0_t67 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t65`. -/
 noncomputable def pem_g3_ge215_m0_p0_t65 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ pem_g3_ge215_m0_p0_t66 pem_g3_ge215_m0_p0_t67
 theorem pem_g3_ge215_m0_p0_ok65 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b65 pem_g3_ge215_m0_p0_t65 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b66 pem_g3_ge215_m0_p0_b67 (by decide +kernel) pem_g3_ge215_m0_p0_ok66 pem_g3_ge215_m0_p0_ok67
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b68`. -/
 noncomputable def pem_g3_ge215_m0_p0_b68 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b69`. -/
 noncomputable def pem_g3_ge215_m0_p0_b69 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t69`. -/
 noncomputable def pem_g3_ge215_m0_p0_t69 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(3904989539013 : Int), 999999999999⟩, ⟨(1952494769507 : Int), 499999999999⟩, ⟨(3807459419723 : Int), 999999999999⟩, ⟨(4000142418311 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(777850415037 : Int), 199999999999⟩, ⟨(1944626037593 : Int), 499999999999⟩, ⟨(1894568665691 : Int), 499999999999⟩, ⟨(1993426804061 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok69 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b69 pem_g3_ge215_m0_p0_t69 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b70`. -/
 noncomputable def pem_g3_ge215_m0_p0_b70 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t70`. -/
 noncomputable def pem_g3_ge215_m0_p0_t70 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(3873172998581 : Int), 999999999999⟩, ⟨(1936586499291 : Int), 499999999999⟩, ⟨(3771697180193 : Int), 999999999999⟩, ⟨(3972057216961 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(1927748393333 : Int), 499999999999⟩, ⟨(3855496786667 : Int), 999999999999⟩, ⟨(3751297285539 : Int), 999999999999⟩, ⟨(3956953325413 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok70 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b70 pem_g3_ge215_m0_p0_t70 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t68`. -/
 noncomputable def pem_g3_ge215_m0_p0_t68 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ pem_g3_ge215_m0_p0_t69 pem_g3_ge215_m0_p0_t70
 theorem pem_g3_ge215_m0_p0_ok68 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b68 pem_g3_ge215_m0_p0_t68 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b69 pem_g3_ge215_m0_p0_b70 (by decide +kernel) pem_g3_ge215_m0_p0_ok69 pem_g3_ge215_m0_p0_ok70
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t64`. -/
 noncomputable def pem_g3_ge215_m0_p0_t64 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ pem_g3_ge215_m0_p0_t65 pem_g3_ge215_m0_p0_t68
 theorem pem_g3_ge215_m0_p0_ok64 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b64 pem_g3_ge215_m0_p0_t64 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b65 pem_g3_ge215_m0_p0_b68 (by decide +kernel) pem_g3_ge215_m0_p0_ok65 pem_g3_ge215_m0_p0_ok68
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b71`. -/
 noncomputable def pem_g3_ge215_m0_p0_b71 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b72`. -/
 noncomputable def pem_g3_ge215_m0_p0_b72 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t72`. -/
 noncomputable def pem_g3_ge215_m0_p0_t72 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ (
    .k2t 1346 [⟨(3983344467083 : Int), 999999999999⟩, ⟨(995836116771 : Int), 249999999999⟩, ⟨(3867625812089 : Int), 999999999999⟩, ⟨(4095795022283 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(3947880676573 : Int), 999999999999⟩, ⟨(1973940338287 : Int), 499999999999⟩, ⟨(1913484131327 : Int), 499999999999⟩, ⟨(203259917283 : Int), 49999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok72 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b72 pem_g3_ge215_m0_p0_t72 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b73`. -/
 noncomputable def pem_g3_ge215_m0_p0_b73 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t73`. -/
 noncomputable def pem_g3_ge215_m0_p0_t73 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ (
    .k2t 1346 [⟨(3861958460849 : Int), 999999999999⟩, ⟨(77239169217 : Int), 19999999999⟩, ⟨(3739480496427 : Int), 999999999999⟩, ⟨(1990334891639 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(1912601683909 : Int), 499999999999⟩, ⟨(3825203367819 : Int), 999999999999⟩, ⟨(369718145483 : Int), 99999999999⟩, ⟨(3949077221377 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok73 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b73 pem_g3_ge215_m0_p0_t73 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t71`. -/
 noncomputable def pem_g3_ge215_m0_p0_t71 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ pem_g3_ge215_m0_p0_t72 pem_g3_ge215_m0_p0_t73
 theorem pem_g3_ge215_m0_p0_ok71 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b71 pem_g3_ge215_m0_p0_t71 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b72 pem_g3_ge215_m0_p0_b73 (by decide +kernel) pem_g3_ge215_m0_p0_ok72 pem_g3_ge215_m0_p0_ok73
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t63`. -/
 noncomputable def pem_g3_ge215_m0_p0_t63 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t64 pem_g3_ge215_m0_p0_t71
 theorem pem_g3_ge215_m0_p0_ok63 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b63 pem_g3_ge215_m0_p0_t63 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b64 pem_g3_ge215_m0_p0_b71 (by decide +kernel) pem_g3_ge215_m0_p0_ok64 pem_g3_ge215_m0_p0_ok71
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b74`. -/
 noncomputable def pem_g3_ge215_m0_p0_b74 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b75`. -/
 noncomputable def pem_g3_ge215_m0_p0_b75 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b76`. -/
 noncomputable def pem_g3_ge215_m0_p0_b76 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t76`. -/
 noncomputable def pem_g3_ge215_m0_p0_t76 : RestTree :=
   .bisect 1 ⟨(441757 : Int), 199999⟩ (
    .k2t 1346 [⟨(1974553631831 : Int), 499999999999⟩, ⟨(3949107263663 : Int), 999999999999⟩, ⟨(478828409593 : Int), 124999999999⟩, ⟨(812826944103 : Int), 199999999999⟩]) (
    .k2t 1346 [⟨(3908635351769 : Int), 999999999999⟩, ⟨(390863535177 : Int), 99999999999⟩, ⟨(1892341365939 : Int), 499999999999⟩, ⟨(2014388073661 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok76 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b76 pem_g3_ge215_m0_p0_t76 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b77`. -/
 noncomputable def pem_g3_ge215_m0_p0_b77 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t77`. -/
 noncomputable def pem_g3_ge215_m0_p0_t77 : RestTree :=
   .bisect 1 ⟨(441757 : Int), 199999⟩ (
    .k2t 1346 [⟨(1913696774933 : Int), 499999999999⟩, ⟨(3827393549867 : Int), 999999999999⟩, ⟨(740386996893 : Int), 199999999999⟩, ⟨(3948868210249 : Int), 999999999999⟩]) (
    .k2t 1354 [⟨(946391015769 : Int), 249999999999⟩, ⟨(3785564063077 : Int), 999999999999⟩, ⟨(1827126712141 : Int), 499999999999⟩, ⟨(3912470122881 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok77 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b77 pem_g3_ge215_m0_p0_t77 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t75`. -/
 noncomputable def pem_g3_ge215_m0_p0_t75 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ pem_g3_ge215_m0_p0_t76 pem_g3_ge215_m0_p0_t77
 theorem pem_g3_ge215_m0_p0_ok75 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b75 pem_g3_ge215_m0_p0_t75 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b76 pem_g3_ge215_m0_p0_b77 (by decide +kernel) pem_g3_ge215_m0_p0_ok76 pem_g3_ge215_m0_p0_ok77
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b78`. -/
 noncomputable def pem_g3_ge215_m0_p0_b78 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t78`. -/
 noncomputable def pem_g3_ge215_m0_p0_t78 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ (
    .bisect 1 ⟨(441757 : Int), 199999⟩ (
@@ -681,40 +904,52 @@ noncomputable def pem_g3_ge215_m0_p0_t78 : RestTree :=
     .k2t 1354 [⟨(772706278931 : Int), 199999999999⟩, ⟨(120735356083 : Int), 31249999999⟩, ⟨(932806993679 : Int), 249999999999⟩, ⟨(798290360099 : Int), 199999999999⟩])) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok78 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b78 pem_g3_ge215_m0_p0_t78 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t74`. -/
 noncomputable def pem_g3_ge215_m0_p0_t74 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t75 pem_g3_ge215_m0_p0_t78
 theorem pem_g3_ge215_m0_p0_ok74 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b74 pem_g3_ge215_m0_p0_t74 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b75 pem_g3_ge215_m0_p0_b78 (by decide +kernel) pem_g3_ge215_m0_p0_ok75 pem_g3_ge215_m0_p0_ok78
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t62`. -/
 noncomputable def pem_g3_ge215_m0_p0_t62 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ pem_g3_ge215_m0_p0_t63 pem_g3_ge215_m0_p0_t74
 theorem pem_g3_ge215_m0_p0_ok62 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b62 pem_g3_ge215_m0_p0_t62 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b63 pem_g3_ge215_m0_p0_b74 (by decide +kernel) pem_g3_ge215_m0_p0_ok63 pem_g3_ge215_m0_p0_ok74
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b79`. -/
 noncomputable def pem_g3_ge215_m0_p0_b79 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b80`. -/
 noncomputable def pem_g3_ge215_m0_p0_b80 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b81`. -/
 noncomputable def pem_g3_ge215_m0_p0_b81 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b82`. -/
 noncomputable def pem_g3_ge215_m0_p0_b82 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t82`. -/
 noncomputable def pem_g3_ge215_m0_p0_t82 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ (
    .k2t 1346 [⟨(3941913492197 : Int), 999999999999⟩, ⟨(1970956746099 : Int), 499999999999⟩, ⟨(954588251257 : Int), 249999999999⟩, ⟨(4061716913933 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(3902533442177 : Int), 999999999999⟩, ⟨(1951266721089 : Int), 499999999999⟩, ⟨(943350589033 : Int), 249999999999⟩, ⟨(2013763218043 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok82 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b82 pem_g3_ge215_m0_p0_t82 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b83`. -/
 noncomputable def pem_g3_ge215_m0_p0_b83 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t83`. -/
 noncomputable def pem_g3_ge215_m0_p0_t83 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ (
    .k2t 1346 [⟨(1909164004207 : Int), 499999999999⟩, ⟨(763665601683 : Int), 199999999999⟩, ⟨(3687512551047 : Int), 999999999999⟩, ⟨(1972403910559 : Int), 499999999999⟩]) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok83 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b83 pem_g3_ge215_m0_p0_t83 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t81`. -/
 noncomputable def pem_g3_ge215_m0_p0_t81 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ pem_g3_ge215_m0_p0_t82 pem_g3_ge215_m0_p0_t83
 theorem pem_g3_ge215_m0_p0_ok81 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b81 pem_g3_ge215_m0_p0_t81 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b82 pem_g3_ge215_m0_p0_b83 (by decide +kernel) pem_g3_ge215_m0_p0_ok82 pem_g3_ge215_m0_p0_ok83
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b84`. -/
 noncomputable def pem_g3_ge215_m0_p0_b84 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t84`. -/
 noncomputable def pem_g3_ge215_m0_p0_t84 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ (
    .bisect 1 ⟨(433919 : Int), 199999⟩ (
@@ -722,13 +957,16 @@ noncomputable def pem_g3_ge215_m0_p0_t84 : RestTree :=
     .k2t 1354 [⟨(1924232634073 : Int), 499999999999⟩, ⟨(3848465268147 : Int), 999999999999⟩, ⟨(3710375060383 : Int), 999999999999⟩, ⟨(62215145299 : Int), 15624999999⟩])) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok84 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b84 pem_g3_ge215_m0_p0_t84 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t80`. -/
 noncomputable def pem_g3_ge215_m0_p0_t80 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ pem_g3_ge215_m0_p0_t81 pem_g3_ge215_m0_p0_t84
 theorem pem_g3_ge215_m0_p0_ok80 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b80 pem_g3_ge215_m0_p0_t80 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b81 pem_g3_ge215_m0_p0_b84 (by decide +kernel) pem_g3_ge215_m0_p0_ok81 pem_g3_ge215_m0_p0_ok84
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b85`. -/
 noncomputable def pem_g3_ge215_m0_p0_b85 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t85`. -/
 noncomputable def pem_g3_ge215_m0_p0_t85 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .bisect 0 ⟨(10407 : Int), 3999⟩ (
@@ -738,289 +976,411 @@ noncomputable def pem_g3_ge215_m0_p0_t85 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok85 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b85 pem_g3_ge215_m0_p0_t85 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t79`. -/
 noncomputable def pem_g3_ge215_m0_p0_t79 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ pem_g3_ge215_m0_p0_t80 pem_g3_ge215_m0_p0_t85
 theorem pem_g3_ge215_m0_p0_ok79 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b79 pem_g3_ge215_m0_p0_t79 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b80 pem_g3_ge215_m0_p0_b85 (by decide +kernel) pem_g3_ge215_m0_p0_ok80 pem_g3_ge215_m0_p0_ok85
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t61`. -/
 noncomputable def pem_g3_ge215_m0_p0_t61 : RestTree :=
   .bisect 5 ⟨(102897 : Int), 49999⟩ pem_g3_ge215_m0_p0_t62 pem_g3_ge215_m0_p0_t79
 theorem pem_g3_ge215_m0_p0_ok61 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b61 pem_g3_ge215_m0_p0_t61 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b62 pem_g3_ge215_m0_p0_b79 (by decide +kernel) pem_g3_ge215_m0_p0_ok62 pem_g3_ge215_m0_p0_ok79
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b86`. -/
 noncomputable def pem_g3_ge215_m0_p0_b86 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b87`. -/
 noncomputable def pem_g3_ge215_m0_p0_b87 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b88`. -/
 noncomputable def pem_g3_ge215_m0_p0_b88 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b89`. -/
 noncomputable def pem_g3_ge215_m0_p0_b89 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b90`. -/
 noncomputable def pem_g3_ge215_m0_p0_b90 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b91`. -/
 noncomputable def pem_g3_ge215_m0_p0_b91 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b92`. -/
 noncomputable def pem_g3_ge215_m0_p0_b92 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t92`. -/
 noncomputable def pem_g3_ge215_m0_p0_t92 : RestTree :=
   .bisect 1 ⟨(863919 : Int), 399999⟩ (
    .k2t 1346 [⟨(3785083141221 : Int), 999999999999⟩, ⟨(1892541570611 : Int), 499999999999⟩, ⟨(923662987953 : Int), 249999999999⟩, ⟨(1936701817969 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(3769716657627 : Int), 999999999999⟩, ⟨(942429164407 : Int), 249999999999⟩, ⟨(919464102043 : Int), 249999999999⟩, ⟨(3859391091669 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok92 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b92 pem_g3_ge215_m0_p0_t92 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b93`. -/
 noncomputable def pem_g3_ge215_m0_p0_b93 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t93`. -/
 noncomputable def pem_g3_ge215_m0_p0_t93 : RestTree :=
   .k2t 1346 [⟨(376082273651 : Int), 99999999999⟩, ⟨(3760822736511 : Int), 999999999999⟩, ⟨(1827202721359 : Int), 499999999999⟩, ⟨(120759705271 : Int), 31249999999⟩]
 theorem pem_g3_ge215_m0_p0_ok93 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b93 pem_g3_ge215_m0_p0_t93 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t91`. -/
 noncomputable def pem_g3_ge215_m0_p0_t91 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ pem_g3_ge215_m0_p0_t92 pem_g3_ge215_m0_p0_t93
 theorem pem_g3_ge215_m0_p0_ok91 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b91 pem_g3_ge215_m0_p0_t91 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b92 pem_g3_ge215_m0_p0_b93 (by decide +kernel) pem_g3_ge215_m0_p0_ok92 pem_g3_ge215_m0_p0_ok93
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b94`. -/
 noncomputable def pem_g3_ge215_m0_p0_b94 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(433919 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t94`. -/
 noncomputable def pem_g3_ge215_m0_p0_t94 : RestTree :=
   .bisect 5 ⟨(402897 : Int), 199999⟩ (
    .k2t 1346 [⟨(3744607445011 : Int), 999999999999⟩, ⟨(936151861253 : Int), 249999999999⟩, ⟨(1818374724809 : Int), 499999999999⟩, ⟨(3849444541123 : Int), 999999999999⟩]) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok94 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b94 pem_g3_ge215_m0_p0_t94 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t90`. -/
 noncomputable def pem_g3_ge215_m0_p0_t90 : RestTree :=
   .bisect 1 ⟨(433919 : Int), 199999⟩ pem_g3_ge215_m0_p0_t91 pem_g3_ge215_m0_p0_t94
 theorem pem_g3_ge215_m0_p0_ok90 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b90 pem_g3_ge215_m0_p0_t90 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b91 pem_g3_ge215_m0_p0_b94 (by decide +kernel) pem_g3_ge215_m0_p0_ok91 pem_g3_ge215_m0_p0_ok94
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b95`. -/
 noncomputable def pem_g3_ge215_m0_p0_b95 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t95`. -/
 noncomputable def pem_g3_ge215_m0_p0_t95 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok95 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b95 pem_g3_ge215_m0_p0_t95 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t89`. -/
 noncomputable def pem_g3_ge215_m0_p0_t89 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t90 pem_g3_ge215_m0_p0_t95
 theorem pem_g3_ge215_m0_p0_ok89 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b89 pem_g3_ge215_m0_p0_t89 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b90 pem_g3_ge215_m0_p0_b95 (by decide +kernel) pem_g3_ge215_m0_p0_ok90 pem_g3_ge215_m0_p0_ok95
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b96`. -/
 noncomputable def pem_g3_ge215_m0_p0_b96 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t96`. -/
 noncomputable def pem_g3_ge215_m0_p0_t96 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok96 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b96 pem_g3_ge215_m0_p0_t96 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t88`. -/
 noncomputable def pem_g3_ge215_m0_p0_t88 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ pem_g3_ge215_m0_p0_t89 pem_g3_ge215_m0_p0_t96
 theorem pem_g3_ge215_m0_p0_ok88 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b88 pem_g3_ge215_m0_p0_t88 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b89 pem_g3_ge215_m0_p0_b96 (by decide +kernel) pem_g3_ge215_m0_p0_ok89 pem_g3_ge215_m0_p0_ok96
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b97`. -/
 noncomputable def pem_g3_ge215_m0_p0_b97 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t97`. -/
 noncomputable def pem_g3_ge215_m0_p0_t97 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok97 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b97 pem_g3_ge215_m0_p0_t97 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t87`. -/
 noncomputable def pem_g3_ge215_m0_p0_t87 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ pem_g3_ge215_m0_p0_t88 pem_g3_ge215_m0_p0_t97
 theorem pem_g3_ge215_m0_p0_ok87 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b87 pem_g3_ge215_m0_p0_t87 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b88 pem_g3_ge215_m0_p0_b97 (by decide +kernel) pem_g3_ge215_m0_p0_ok88 pem_g3_ge215_m0_p0_ok97
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b98`. -/
 noncomputable def pem_g3_ge215_m0_p0_b98 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t98`. -/
 noncomputable def pem_g3_ge215_m0_p0_t98 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok98 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b98 pem_g3_ge215_m0_p0_t98 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t86`. -/
 noncomputable def pem_g3_ge215_m0_p0_t86 : RestTree :=
   .bisect 5 ⟨(102897 : Int), 49999⟩ pem_g3_ge215_m0_p0_t87 pem_g3_ge215_m0_p0_t98
 theorem pem_g3_ge215_m0_p0_ok86 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b86 pem_g3_ge215_m0_p0_t86 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b87 pem_g3_ge215_m0_p0_b98 (by decide +kernel) pem_g3_ge215_m0_p0_ok87 pem_g3_ge215_m0_p0_ok98
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t60`. -/
 noncomputable def pem_g3_ge215_m0_p0_t60 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ pem_g3_ge215_m0_p0_t61 pem_g3_ge215_m0_p0_t86
 theorem pem_g3_ge215_m0_p0_ok60 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b60 pem_g3_ge215_m0_p0_t60 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b61 pem_g3_ge215_m0_p0_b86 (by decide +kernel) pem_g3_ge215_m0_p0_ok61 pem_g3_ge215_m0_p0_ok86
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t4`. -/
 noncomputable def pem_g3_ge215_m0_p0_t4 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ pem_g3_ge215_m0_p0_t5 pem_g3_ge215_m0_p0_t60
 theorem pem_g3_ge215_m0_p0_ok4 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b4 pem_g3_ge215_m0_p0_t4 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b5 pem_g3_ge215_m0_p0_b60 (by decide +kernel) pem_g3_ge215_m0_p0_ok5 pem_g3_ge215_m0_p0_ok60
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b99`. -/
 noncomputable def pem_g3_ge215_m0_p0_b99 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b100`. -/
 noncomputable def pem_g3_ge215_m0_p0_b100 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b101`. -/
 noncomputable def pem_g3_ge215_m0_p0_b101 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b102`. -/
 noncomputable def pem_g3_ge215_m0_p0_b102 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b103`. -/
 noncomputable def pem_g3_ge215_m0_p0_b103 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b104`. -/
 noncomputable def pem_g3_ge215_m0_p0_b104 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t104`. -/
 noncomputable def pem_g3_ge215_m0_p0_t104 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1354 [⟨(426465817339 : Int), 99999999999⟩, ⟨(4264658173391 : Int), 999999999999⟩, ⟨(1030048051503 : Int), 249999999999⟩, ⟨(550548517067 : Int), 124999999999⟩]) (
    .k2t 1354 [⟨(4168335908049 : Int), 999999999999⟩, ⟨(83366718161 : Int), 19999999999⟩, ⟨(4017473561313 : Int), 999999999999⟩, ⟨(172557026719 : Int), 39999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok104 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b104 pem_g3_ge215_m0_p0_t104 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b105`. -/
 noncomputable def pem_g3_ge215_m0_p0_b105 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t105`. -/
 noncomputable def pem_g3_ge215_m0_p0_t105 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1354 [⟨(4223286943543 : Int), 999999999999⟩, ⟨(527910867943 : Int), 124999999999⟩, ⟨(2034755422931 : Int), 499999999999⟩, ⟨(1092914300461 : Int), 249999999999⟩]) (
    .k2t 1354 [⟨(4124754149479 : Int), 999999999999⟩, ⟨(103118853737 : Int), 24999999999⟩, ⟨(3964058889709 : Int), 999999999999⟩, ⟨(4279419435649 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok105 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b105 pem_g3_ge215_m0_p0_t105 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t103`. -/
 noncomputable def pem_g3_ge215_m0_p0_t103 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t104 pem_g3_ge215_m0_p0_t105
 theorem pem_g3_ge215_m0_p0_ok103 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b103 pem_g3_ge215_m0_p0_t103 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b104 pem_g3_ge215_m0_p0_b105 (by decide +kernel) pem_g3_ge215_m0_p0_ok104 pem_g3_ge215_m0_p0_ok105
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b106`. -/
 noncomputable def pem_g3_ge215_m0_p0_b106 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b107`. -/
 noncomputable def pem_g3_ge215_m0_p0_b107 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t107`. -/
 noncomputable def pem_g3_ge215_m0_p0_t107 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1354 [⟨(83307929123 : Int), 19999999999⟩, ⟨(4165396456151 : Int), 999999999999⟩, ⟨(2002371344833 : Int), 499999999999⟩, ⟨(1080020001649 : Int), 249999999999⟩]) (
    .k2t 1354 [⟨(40666184189 : Int), 9999999999⟩, ⟨(4066618418901 : Int), 999999999999⟩, ⟨(3898757878313 : Int), 999999999999⟩, ⟨(4227819501371 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok107 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b107 pem_g3_ge215_m0_p0_t107 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b108`. -/
 noncomputable def pem_g3_ge215_m0_p0_b108 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t108`. -/
 noncomputable def pem_g3_ge215_m0_p0_t108 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1354 [⟨(411696484731 : Int), 99999999999⟩, ⟨(4116964847311 : Int), 999999999999⟩, ⟨(39460382743 : Int), 9999999999⟩, ⟨(1070268104429 : Int), 249999999999⟩]) (
    .k2t 1354 [⟨(1003875417061 : Int), 249999999999⟩, ⟨(803100333649 : Int), 199999999999⟩, ⟨(30693879691 : Int), 7999999999⟩, ⟨(261665131683 : Int), 62499999999⟩])
 theorem pem_g3_ge215_m0_p0_ok108 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b108 pem_g3_ge215_m0_p0_t108 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t106`. -/
 noncomputable def pem_g3_ge215_m0_p0_t106 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t107 pem_g3_ge215_m0_p0_t108
 theorem pem_g3_ge215_m0_p0_ok106 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b106 pem_g3_ge215_m0_p0_t106 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b107 pem_g3_ge215_m0_p0_b108 (by decide +kernel) pem_g3_ge215_m0_p0_ok107 pem_g3_ge215_m0_p0_ok108
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t102`. -/
 noncomputable def pem_g3_ge215_m0_p0_t102 : RestTree :=
   .bisect 1 ⟨(226757 : Int), 99999⟩ pem_g3_ge215_m0_p0_t103 pem_g3_ge215_m0_p0_t106
 theorem pem_g3_ge215_m0_p0_ok102 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b102 pem_g3_ge215_m0_p0_t102 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b103 pem_g3_ge215_m0_p0_b106 (by decide +kernel) pem_g3_ge215_m0_p0_ok103 pem_g3_ge215_m0_p0_ok106
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b109`. -/
 noncomputable def pem_g3_ge215_m0_p0_b109 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b110`. -/
 noncomputable def pem_g3_ge215_m0_p0_b110 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b111`. -/
 noncomputable def pem_g3_ge215_m0_p0_b111 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b112`. -/
 noncomputable def pem_g3_ge215_m0_p0_b112 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t112`. -/
 noncomputable def pem_g3_ge215_m0_p0_t112 : RestTree :=
   .bisect 1 ⟨(89919 : Int), 39999⟩ (
    .k2t 1354 [⟨(1022178880247 : Int), 249999999999⟩, ⟨(4088715520989 : Int), 999999999999⟩, ⟨(3972178843801 : Int), 999999999999⟩, ⟨(4202021472577 : Int), 999999999999⟩]) (
    .k2t 1354 [⟨(4041441407879 : Int), 999999999999⟩, ⟨(101036035197 : Int), 24999999999⟩, ⟨(489927044883 : Int), 124999999999⟩, ⟨(519986068187 : Int), 124999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok112 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b112 pem_g3_ge215_m0_p0_t112 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b113`. -/
 noncomputable def pem_g3_ge215_m0_p0_b113 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t113`. -/
 noncomputable def pem_g3_ge215_m0_p0_t113 : RestTree :=
   .bisect 1 ⟨(89919 : Int), 39999⟩ (
    .k2t 1354 [⟨(3979818144217 : Int), 999999999999⟩, ⟨(1989909072109 : Int), 499999999999⟩, ⟨(3856994939661 : Int), 999999999999⟩, ⟨(4098962668471 : Int), 999999999999⟩]) (
    .k2t 1354 [⟨(3931179993251 : Int), 999999999999⟩, ⟨(982794998313 : Int), 249999999999⟩, ⟨(380251928877 : Int), 99999999999⟩, ⟨(4055761252491 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok113 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b113 pem_g3_ge215_m0_p0_t113 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t111`. -/
 noncomputable def pem_g3_ge215_m0_p0_t111 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ pem_g3_ge215_m0_p0_t112 pem_g3_ge215_m0_p0_t113
 theorem pem_g3_ge215_m0_p0_ok111 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b111 pem_g3_ge215_m0_p0_t111 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b112 pem_g3_ge215_m0_p0_b113 (by decide +kernel) pem_g3_ge215_m0_p0_ok112 pem_g3_ge215_m0_p0_ok113
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b114`. -/
 noncomputable def pem_g3_ge215_m0_p0_b114 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b115`. -/
 noncomputable def pem_g3_ge215_m0_p0_b115 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t115`. -/
 noncomputable def pem_g3_ge215_m0_p0_t115 : RestTree :=
   .k2t 1354 [⟨(803939218063 : Int), 199999999999⟩, ⟨(1004924022579 : Int), 249999999999⟩, ⟨(1925695171689 : Int), 499999999999⟩, ⟨(2090616281143 : Int), 499999999999⟩]
 theorem pem_g3_ge215_m0_p0_ok115 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b115 pem_g3_ge215_m0_p0_t115 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b116`. -/
 noncomputable def pem_g3_ge215_m0_p0_b116 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t116`. -/
 noncomputable def pem_g3_ge215_m0_p0_t116 : RestTree :=
   .bisect 1 ⟨(89919 : Int), 39999⟩ (
    .k2t 1354 [⟨(1966623805941 : Int), 499999999999⟩, ⟨(3933247611883 : Int), 999999999999⟩, ⟨(3802165979133 : Int), 999999999999⟩, ⟨(507512429341 : Int), 124999999999⟩]) (
    .k2t 1354 [⟨(77610043599 : Int), 19999999999⟩, ⟨(3880502179951 : Int), 999999999999⟩, ⟨(467892156151 : Int), 124999999999⟩, ⟨(4013168059127 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok116 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b116 pem_g3_ge215_m0_p0_t116 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t114`. -/
 noncomputable def pem_g3_ge215_m0_p0_t114 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ pem_g3_ge215_m0_p0_t115 pem_g3_ge215_m0_p0_t116
 theorem pem_g3_ge215_m0_p0_ok114 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b114 pem_g3_ge215_m0_p0_t114 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b115 pem_g3_ge215_m0_p0_b116 (by decide +kernel) pem_g3_ge215_m0_p0_ok115 pem_g3_ge215_m0_p0_ok116
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t110`. -/
 noncomputable def pem_g3_ge215_m0_p0_t110 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t111 pem_g3_ge215_m0_p0_t114
 theorem pem_g3_ge215_m0_p0_ok110 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b110 pem_g3_ge215_m0_p0_t110 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b111 pem_g3_ge215_m0_p0_b114 (by decide +kernel) pem_g3_ge215_m0_p0_ok111 pem_g3_ge215_m0_p0_ok114
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b117`. -/
 noncomputable def pem_g3_ge215_m0_p0_b117 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b118`. -/
 noncomputable def pem_g3_ge215_m0_p0_b118 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b119`. -/
 noncomputable def pem_g3_ge215_m0_p0_b119 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t119`. -/
 noncomputable def pem_g3_ge215_m0_p0_t119 : RestTree :=
   .bisect 1 ⟨(457433 : Int), 199999⟩ (
    .k2t 1354 [⟨(1994624038931 : Int), 499999999999⟩, ⟨(3989248077863 : Int), 999999999999⟩, ⟨(965340334231 : Int), 249999999999⟩, ⟨(2056580236653 : Int), 499999999999⟩]) (
    .k2t 1354 [⟨(3931835502513 : Int), 999999999999⟩, ⟨(1965917751257 : Int), 499999999999⟩, ⟨(1898831394021 : Int), 499999999999⟩, ⟨(4061578287559 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok119 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b119 pem_g3_ge215_m0_p0_t119 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b120`. -/
 noncomputable def pem_g3_ge215_m0_p0_b120 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t120`. -/
 noncomputable def pem_g3_ge215_m0_p0_t120 : RestTree :=
   .bisect 1 ⟨(457433 : Int), 199999⟩ (
    .k2t 1354 [⟨(1938723394267 : Int), 499999999999⟩, ⟨(775489357707 : Int), 199999999999⟩, ⟨(9356333179 : Int), 2499999999⟩, ⟨(4007821341677 : Int), 999999999999⟩]) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok120 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b120 pem_g3_ge215_m0_p0_t120 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t118`. -/
 noncomputable def pem_g3_ge215_m0_p0_t118 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ pem_g3_ge215_m0_p0_t119 pem_g3_ge215_m0_p0_t120
 theorem pem_g3_ge215_m0_p0_ok118 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b118 pem_g3_ge215_m0_p0_t118 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b119 pem_g3_ge215_m0_p0_b120 (by decide +kernel) pem_g3_ge215_m0_p0_ok119 pem_g3_ge215_m0_p0_ok120
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b121`. -/
 noncomputable def pem_g3_ge215_m0_p0_b121 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t121`. -/
 noncomputable def pem_g3_ge215_m0_p0_t121 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1354 [⟨(19535868757 : Int), 4999999999⟩, ⟨(3907173751401 : Int), 999999999999⟩, ⟨(929933801451 : Int), 249999999999⟩, ⟨(1021505734381 : Int), 249999999999⟩]) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok121 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b121 pem_g3_ge215_m0_p0_t121 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t117`. -/
 noncomputable def pem_g3_ge215_m0_p0_t117 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t118 pem_g3_ge215_m0_p0_t121
 theorem pem_g3_ge215_m0_p0_ok117 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b117 pem_g3_ge215_m0_p0_t117 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b118 pem_g3_ge215_m0_p0_b121 (by decide +kernel) pem_g3_ge215_m0_p0_ok118 pem_g3_ge215_m0_p0_ok121
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t109`. -/
 noncomputable def pem_g3_ge215_m0_p0_t109 : RestTree :=
   .bisect 1 ⟨(226757 : Int), 99999⟩ pem_g3_ge215_m0_p0_t110 pem_g3_ge215_m0_p0_t117
 theorem pem_g3_ge215_m0_p0_ok109 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b109 pem_g3_ge215_m0_p0_t109 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b110 pem_g3_ge215_m0_p0_b117 (by decide +kernel) pem_g3_ge215_m0_p0_ok110 pem_g3_ge215_m0_p0_ok117
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t101`. -/
 noncomputable def pem_g3_ge215_m0_p0_t101 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ pem_g3_ge215_m0_p0_t102 pem_g3_ge215_m0_p0_t109
 theorem pem_g3_ge215_m0_p0_ok101 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b101 pem_g3_ge215_m0_p0_t101 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b102 pem_g3_ge215_m0_p0_b109 (by decide +kernel) pem_g3_ge215_m0_p0_ok102 pem_g3_ge215_m0_p0_ok109
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b122`. -/
 noncomputable def pem_g3_ge215_m0_p0_b122 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b123`. -/
 noncomputable def pem_g3_ge215_m0_p0_b123 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b124`. -/
 noncomputable def pem_g3_ge215_m0_p0_b124 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b125`. -/
 noncomputable def pem_g3_ge215_m0_p0_b125 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t125`. -/
 noncomputable def pem_g3_ge215_m0_p0_t125 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1354 [⟨(521768512993 : Int), 124999999999⟩, ⟨(834829620789 : Int), 199999999999⟩, ⟨(2005163739511 : Int), 499999999999⟩, ⟨(2165888864781 : Int), 499999999999⟩]) (
    .k2t 1354 [⟨(4073148562509 : Int), 999999999999⟩, ⟨(407314856251 : Int), 99999999999⟩, ⟨(1950906560407 : Int), 499999999999⟩, ⟨(1059390532181 : Int), 249999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok125 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b125 pem_g3_ge215_m0_p0_t125 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b126`. -/
 noncomputable def pem_g3_ge215_m0_p0_b126 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t126`. -/
 noncomputable def pem_g3_ge215_m0_p0_t126 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1386 [⟨(2058335917107 : Int), 499999999999⟩, ⟨(823334366843 : Int), 199999999999⟩, ⟨(3941952447631 : Int), 999999999999⟩, ⟨(535533975373 : Int), 124999999999⟩]) (
    .k2t 1386 [⟨(2006455194771 : Int), 499999999999⟩, ⟨(4012910389543 : Int), 999999999999⟩, ⟨(153199600279 : Int), 39999999999⟩, ⟨(261740539283 : Int), 62499999999⟩])
 theorem pem_g3_ge215_m0_p0_ok126 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b126 pem_g3_ge215_m0_p0_t126 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t124`. -/
 noncomputable def pem_g3_ge215_m0_p0_t124 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ pem_g3_ge215_m0_p0_t125 pem_g3_ge215_m0_p0_t126
 theorem pem_g3_ge215_m0_p0_ok124 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b124 pem_g3_ge215_m0_p0_t124 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b125 pem_g3_ge215_m0_p0_b126 (by decide +kernel) pem_g3_ge215_m0_p0_ok125 pem_g3_ge215_m0_p0_ok126
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b127`. -/
 noncomputable def pem_g3_ge215_m0_p0_b127 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b128`. -/
 noncomputable def pem_g3_ge215_m0_p0_b128 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t128`. -/
 noncomputable def pem_g3_ge215_m0_p0_t128 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1386 [⟨(1015076182041 : Int), 249999999999⟩, ⟨(812060945633 : Int), 199999999999⟩, ⟨(1939111466473 : Int), 499999999999⟩, ⟨(529320552889 : Int), 124999999999⟩]) (
    .k2t 1386 [⟨(1977925273793 : Int), 499999999999⟩, ⟨(3955850547587 : Int), 999999999999⟩, ⟨(3765197701167 : Int), 999999999999⟩, ⟨(4137728045777 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok128 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b128 pem_g3_ge215_m0_p0_t128 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b129`. -/
 noncomputable def pem_g3_ge215_m0_p0_b129 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t129`. -/
 noncomputable def pem_g3_ge215_m0_p0_t129 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1386 [⟨(3994765415877 : Int), 999999999999⟩, ⟨(1997382707939 : Int), 499999999999⟩, ⟨(1900245416271 : Int), 499999999999⟩, ⟨(1045005110261 : Int), 249999999999⟩]) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok129 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b129 pem_g3_ge215_m0_p0_t129 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t127`. -/
 noncomputable def pem_g3_ge215_m0_p0_t127 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ pem_g3_ge215_m0_p0_t128 pem_g3_ge215_m0_p0_t129
 theorem pem_g3_ge215_m0_p0_ok127 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b127 pem_g3_ge215_m0_p0_t127 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b128 pem_g3_ge215_m0_p0_b129 (by decide +kernel) pem_g3_ge215_m0_p0_ok128 pem_g3_ge215_m0_p0_ok129
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t123`. -/
 noncomputable def pem_g3_ge215_m0_p0_t123 : RestTree :=
   .bisect 1 ⟨(226757 : Int), 99999⟩ pem_g3_ge215_m0_p0_t124 pem_g3_ge215_m0_p0_t127
 theorem pem_g3_ge215_m0_p0_ok123 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b123 pem_g3_ge215_m0_p0_t123 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b124 pem_g3_ge215_m0_p0_b127 (by decide +kernel) pem_g3_ge215_m0_p0_ok124 pem_g3_ge215_m0_p0_ok127
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b130`. -/
 noncomputable def pem_g3_ge215_m0_p0_b130 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b131`. -/
 noncomputable def pem_g3_ge215_m0_p0_b131 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b132`. -/
 noncomputable def pem_g3_ge215_m0_p0_b132 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t132`. -/
 noncomputable def pem_g3_ge215_m0_p0_t132 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1354 [⟨(158616087741 : Int), 39999999999⟩, ⟨(1982701096763 : Int), 499999999999⟩, ⟨(151430996771 : Int), 39999999999⟩, ⟨(413723789181 : Int), 99999999999⟩]) (
@@ -1028,41 +1388,58 @@ noncomputable def pem_g3_ge215_m0_p0_t132 : RestTree :=
     .k2t 1386 [⟨(31025346801 : Int), 7999999999⟩, ⟨(1939084175063 : Int), 499999999999⟩, ⟨(186904500337 : Int), 49999999999⟩, ⟨(1003340128189 : Int), 249999999999⟩]) (
     .corner .eta126Gt))
 theorem pem_g3_ge215_m0_p0_ok132 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b132 pem_g3_ge215_m0_p0_t132 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b133`. -/
 noncomputable def pem_g3_ge215_m0_p0_b133 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t133`. -/
 noncomputable def pem_g3_ge215_m0_p0_t133 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1386 [⟨(487767443073 : Int), 124999999999⟩, ⟨(780427908917 : Int), 199999999999⟩, ⟨(927534041859 : Int), 249999999999⟩, ⟨(127660268717 : Int), 31249999999⟩]) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok133 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b133 pem_g3_ge215_m0_p0_t133 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t131`. -/
 noncomputable def pem_g3_ge215_m0_p0_t131 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ pem_g3_ge215_m0_p0_t132 pem_g3_ge215_m0_p0_t133
 theorem pem_g3_ge215_m0_p0_ok131 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b131 pem_g3_ge215_m0_p0_t131 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b132 pem_g3_ge215_m0_p0_b133 (by decide +kernel) pem_g3_ge215_m0_p0_ok132 pem_g3_ge215_m0_p0_ok133
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b134`. -/
 noncomputable def pem_g3_ge215_m0_p0_b134 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t134`. -/
 noncomputable def pem_g3_ge215_m0_p0_t134 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok134 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b134 pem_g3_ge215_m0_p0_t134 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t130`. -/
 noncomputable def pem_g3_ge215_m0_p0_t130 : RestTree :=
   .bisect 1 ⟨(226757 : Int), 99999⟩ pem_g3_ge215_m0_p0_t131 pem_g3_ge215_m0_p0_t134
 theorem pem_g3_ge215_m0_p0_ok130 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b130 pem_g3_ge215_m0_p0_t130 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b131 pem_g3_ge215_m0_p0_b134 (by decide +kernel) pem_g3_ge215_m0_p0_ok131 pem_g3_ge215_m0_p0_ok134
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t122`. -/
 noncomputable def pem_g3_ge215_m0_p0_t122 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ pem_g3_ge215_m0_p0_t123 pem_g3_ge215_m0_p0_t130
 theorem pem_g3_ge215_m0_p0_ok122 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b122 pem_g3_ge215_m0_p0_t122 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b123 pem_g3_ge215_m0_p0_b130 (by decide +kernel) pem_g3_ge215_m0_p0_ok123 pem_g3_ge215_m0_p0_ok130
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t100`. -/
 noncomputable def pem_g3_ge215_m0_p0_t100 : RestTree :=
   .bisect 5 ⟨(102897 : Int), 49999⟩ pem_g3_ge215_m0_p0_t101 pem_g3_ge215_m0_p0_t122
 theorem pem_g3_ge215_m0_p0_ok100 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b100 pem_g3_ge215_m0_p0_t100 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b101 pem_g3_ge215_m0_p0_b122 (by decide +kernel) pem_g3_ge215_m0_p0_ok101 pem_g3_ge215_m0_p0_ok122
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b135`. -/
 noncomputable def pem_g3_ge215_m0_p0_b135 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t135`. -/
 noncomputable def pem_g3_ge215_m0_p0_t135 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ (
    .bisect 5 ⟨(102897 : Int), 49999⟩ (
@@ -1078,88 +1455,128 @@ noncomputable def pem_g3_ge215_m0_p0_t135 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok135 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b135 pem_g3_ge215_m0_p0_t135 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t99`. -/
 noncomputable def pem_g3_ge215_m0_p0_t99 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ pem_g3_ge215_m0_p0_t100 pem_g3_ge215_m0_p0_t135
 theorem pem_g3_ge215_m0_p0_ok99 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b99 pem_g3_ge215_m0_p0_t99 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b100 pem_g3_ge215_m0_p0_b135 (by decide +kernel) pem_g3_ge215_m0_p0_ok100 pem_g3_ge215_m0_p0_ok135
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t3`. -/
 noncomputable def pem_g3_ge215_m0_p0_t3 : RestTree :=
   .bisect 1 ⟨(111419 : Int), 49999⟩ pem_g3_ge215_m0_p0_t4 pem_g3_ge215_m0_p0_t99
 theorem pem_g3_ge215_m0_p0_ok3 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b3 pem_g3_ge215_m0_p0_t3 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b4 pem_g3_ge215_m0_p0_b99 (by decide +kernel) pem_g3_ge215_m0_p0_ok4 pem_g3_ge215_m0_p0_ok99
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b136`. -/
 noncomputable def pem_g3_ge215_m0_p0_b136 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b137`. -/
 noncomputable def pem_g3_ge215_m0_p0_b137 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b138`. -/
 noncomputable def pem_g3_ge215_m0_p0_b138 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b139`. -/
 noncomputable def pem_g3_ge215_m0_p0_b139 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b140`. -/
 noncomputable def pem_g3_ge215_m0_p0_b140 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b141`. -/
 noncomputable def pem_g3_ge215_m0_p0_b141 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b142`. -/
 noncomputable def pem_g3_ge215_m0_p0_b142 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t142`. -/
 noncomputable def pem_g3_ge215_m0_p0_t142 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1346 [⟨(1062697318211 : Int), 249999999999⟩, ⟨(850157854569 : Int), 199999999999⟩, ⟨(4098451561757 : Int), 999999999999⟩, ⟨(4397853303623 : Int), 999999999999⟩]) (
    .k2t 1354 [⟨(4150954665023 : Int), 999999999999⟩, ⟨(64858666641 : Int), 15624999999⟩, ⟨(3991602050107 : Int), 999999999999⟩, ⟨(4304411961667 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok142 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b142 pem_g3_ge215_m0_p0_t142 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b143`. -/
 noncomputable def pem_g3_ge215_m0_p0_b143 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t143`. -/
 noncomputable def pem_g3_ge215_m0_p0_t143 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1386 [⟨(4190523250013 : Int), 999999999999⟩, ⟨(2095261625007 : Int), 499999999999⟩, ⟨(4027592311283 : Int), 999999999999⟩, ⟨(543419014089 : Int), 124999999999⟩]) (
    .k2t 1386 [⟨(4088326280913 : Int), 999999999999⟩, ⟨(2044163140457 : Int), 499999999999⟩, ⟨(3917756304799 : Int), 999999999999⟩, ⟨(1063014848633 : Int), 249999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok143 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b143 pem_g3_ge215_m0_p0_t143 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t141`. -/
 noncomputable def pem_g3_ge215_m0_p0_t141 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ pem_g3_ge215_m0_p0_t142 pem_g3_ge215_m0_p0_t143
 theorem pem_g3_ge215_m0_p0_ok141 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b141 pem_g3_ge215_m0_p0_t141 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b142 pem_g3_ge215_m0_p0_b143 (by decide +kernel) pem_g3_ge215_m0_p0_ok142 pem_g3_ge215_m0_p0_ok143
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b144`. -/
 noncomputable def pem_g3_ge215_m0_p0_b144 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b145`. -/
 noncomputable def pem_g3_ge215_m0_p0_b145 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t145`. -/
 noncomputable def pem_g3_ge215_m0_p0_t145 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1386 [⟨(4159807738009 : Int), 999999999999⟩, ⟨(415980773801 : Int), 99999999999⟩, ⟨(3991426408813 : Int), 999999999999⟩, ⟨(2160816747057 : Int), 499999999999⟩]) (
    .k2t 1386 [⟨(16227163731 : Int), 3999999999⟩, ⟨(4056790932751 : Int), 999999999999⟩, ⟨(1940257548169 : Int), 499999999999⟩, ⟨(1056429953049 : Int), 249999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok145 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b145 pem_g3_ge215_m0_p0_t145 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b146`. -/
 noncomputable def pem_g3_ge215_m0_p0_b146 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t146`. -/
 noncomputable def pem_g3_ge215_m0_p0_t146 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1386 [⟨(4091977110313 : Int), 999999999999⟩, ⟨(2045988555157 : Int), 499999999999⟩, ⟨(156475890019 : Int), 39999999999⟩, ⟨(533057414303 : Int), 124999999999⟩]) (
    .k2t 1386 [⟨(797214446491 : Int), 199999999999⟩, ⟨(498259029057 : Int), 124999999999⟩, ⟨(3797338965183 : Int), 999999999999⟩, ⟨(1041566142529 : Int), 249999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok146 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b146 pem_g3_ge215_m0_p0_t146 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t144`. -/
 noncomputable def pem_g3_ge215_m0_p0_t144 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ pem_g3_ge215_m0_p0_t145 pem_g3_ge215_m0_p0_t146
 theorem pem_g3_ge215_m0_p0_ok144 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b144 pem_g3_ge215_m0_p0_t144 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b145 pem_g3_ge215_m0_p0_b146 (by decide +kernel) pem_g3_ge215_m0_p0_ok145 pem_g3_ge215_m0_p0_ok146
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t140`. -/
 noncomputable def pem_g3_ge215_m0_p0_t140 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ pem_g3_ge215_m0_p0_t141 pem_g3_ge215_m0_p0_t144
 theorem pem_g3_ge215_m0_p0_ok140 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b140 pem_g3_ge215_m0_p0_t140 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b141 pem_g3_ge215_m0_p0_b144 (by decide +kernel) pem_g3_ge215_m0_p0_ok141 pem_g3_ge215_m0_p0_ok144
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b147`. -/
 noncomputable def pem_g3_ge215_m0_p0_b147 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b148`. -/
 noncomputable def pem_g3_ge215_m0_p0_b148 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b149`. -/
 noncomputable def pem_g3_ge215_m0_p0_b149 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t149`. -/
 noncomputable def pem_g3_ge215_m0_p0_t149 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1354 [⟨(2022279090669 : Int), 499999999999⟩, ⟨(4044558181339 : Int), 999999999999⟩, ⟨(1938746893679 : Int), 499999999999⟩, ⟨(4204990332149 : Int), 999999999999⟩]) (
    .quad 1386 [⟨(1965499469133 : Int), 499999999999⟩, ⟨(3930998938267 : Int), 999999999999⟩, ⟨(58678025601 : Int), 15624999999⟩, ⟨(2049544091103 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok149 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b149 pem_g3_ge215_m0_p0_t149 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b150`. -/
 noncomputable def pem_g3_ge215_m0_p0_b150 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t150`. -/
 noncomputable def pem_g3_ge215_m0_p0_t150 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1386 [⟨(248708402049 : Int), 62499999999⟩, ⟨(795866886557 : Int), 199999999999⟩, ⟨(950084385913 : Int), 249999999999⟩, ⟨(259413698997 : Int), 62499999999⟩]) (
    .quad 1386 [⟨(1931451643983 : Int), 499999999999⟩, ⟨(3862903287967 : Int), 999999999999⟩, ⟨(3674536095021 : Int), 999999999999⟩, ⟨(505312837983 : Int), 124999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok150 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b150 pem_g3_ge215_m0_p0_t150 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t148`. -/
 noncomputable def pem_g3_ge215_m0_p0_t148 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ pem_g3_ge215_m0_p0_t149 pem_g3_ge215_m0_p0_t150
 theorem pem_g3_ge215_m0_p0_ok148 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b148 pem_g3_ge215_m0_p0_t148 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b149 pem_g3_ge215_m0_p0_b150 (by decide +kernel) pem_g3_ge215_m0_p0_ok149 pem_g3_ge215_m0_p0_ok150
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b151`. -/
 noncomputable def pem_g3_ge215_m0_p0_b151 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t151`. -/
 noncomputable def pem_g3_ge215_m0_p0_t151 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ (
    .bisect 0 ⟨(51381 : Int), 19999⟩ (
@@ -1167,40 +1584,58 @@ noncomputable def pem_g3_ge215_m0_p0_t151 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok151 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b151 pem_g3_ge215_m0_p0_t151 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t147`. -/
 noncomputable def pem_g3_ge215_m0_p0_t147 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ pem_g3_ge215_m0_p0_t148 pem_g3_ge215_m0_p0_t151
 theorem pem_g3_ge215_m0_p0_ok147 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b147 pem_g3_ge215_m0_p0_t147 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b148 pem_g3_ge215_m0_p0_b151 (by decide +kernel) pem_g3_ge215_m0_p0_ok148 pem_g3_ge215_m0_p0_ok151
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t139`. -/
 noncomputable def pem_g3_ge215_m0_p0_t139 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ pem_g3_ge215_m0_p0_t140 pem_g3_ge215_m0_p0_t147
 theorem pem_g3_ge215_m0_p0_ok139 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b139 pem_g3_ge215_m0_p0_t139 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b140 pem_g3_ge215_m0_p0_b147 (by decide +kernel) pem_g3_ge215_m0_p0_ok140 pem_g3_ge215_m0_p0_ok147
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b152`. -/
 noncomputable def pem_g3_ge215_m0_p0_b152 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b153`. -/
 noncomputable def pem_g3_ge215_m0_p0_b153 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b154`. -/
 noncomputable def pem_g3_ge215_m0_p0_b154 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b155`. -/
 noncomputable def pem_g3_ge215_m0_p0_b155 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t155`. -/
 noncomputable def pem_g3_ge215_m0_p0_t155 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1386 [⟨(515113119041 : Int), 124999999999⟩, ⟨(4120904952329 : Int), 999999999999⟩, ⟨(197320280759 : Int), 49999999999⟩, ⟨(4288309453937 : Int), 999999999999⟩]) (
    .k2t 1386 [⟨(4016017596253 : Int), 999999999999⟩, ⟨(2008008798127 : Int), 499999999999⟩, ⟨(958287993333 : Int), 249999999999⟩, ⟨(4190911668859 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok155 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b155 pem_g3_ge215_m0_p0_t155 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b156`. -/
 noncomputable def pem_g3_ge215_m0_p0_b156 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t156`. -/
 noncomputable def pem_g3_ge215_m0_p0_t156 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1386 [⟨(4041137222757 : Int), 999999999999⟩, ⟨(2020568611379 : Int), 499999999999⟩, ⟨(3853907590963 : Int), 999999999999⟩, ⟨(4220068291703 : Int), 999999999999⟩]) (
    .k2t 1386 [⟨(3933172301473 : Int), 999999999999⟩, ⟨(157326892059 : Int), 39999999999⟩, ⟨(1868358359749 : Int), 499999999999⟩, ⟨(2060135727591 : Int), 499999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok156 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b156 pem_g3_ge215_m0_p0_t156 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t154`. -/
 noncomputable def pem_g3_ge215_m0_p0_t154 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ pem_g3_ge215_m0_p0_t155 pem_g3_ge215_m0_p0_t156
 theorem pem_g3_ge215_m0_p0_ok154 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b154 pem_g3_ge215_m0_p0_t154 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b155 pem_g3_ge215_m0_p0_b156 (by decide +kernel) pem_g3_ge215_m0_p0_ok155 pem_g3_ge215_m0_p0_ok156
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b157`. -/
 noncomputable def pem_g3_ge215_m0_p0_b157 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(218919 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t157`. -/
 noncomputable def pem_g3_ge215_m0_p0_t157 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .bisect 0 ⟨(50727 : Int), 19999⟩ (
@@ -1208,13 +1643,18 @@ noncomputable def pem_g3_ge215_m0_p0_t157 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok157 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b157 pem_g3_ge215_m0_p0_t157 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t153`. -/
 noncomputable def pem_g3_ge215_m0_p0_t153 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ pem_g3_ge215_m0_p0_t154 pem_g3_ge215_m0_p0_t157
 theorem pem_g3_ge215_m0_p0_ok153 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b153 pem_g3_ge215_m0_p0_t153 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b154 pem_g3_ge215_m0_p0_b157 (by decide +kernel) pem_g3_ge215_m0_p0_ok154 pem_g3_ge215_m0_p0_ok157
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b158`. -/
 noncomputable def pem_g3_ge215_m0_p0_b158 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t158`. -/
 noncomputable def pem_g3_ge215_m0_p0_t158 : RestTree :=
   .bisect 1 ⟨(218919 : Int), 99999⟩ (
    .bisect 5 ⟨(220279 : Int), 99999⟩ (
@@ -1224,117 +1664,175 @@ noncomputable def pem_g3_ge215_m0_p0_t158 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok158 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b158 pem_g3_ge215_m0_p0_t158 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t152`. -/
 noncomputable def pem_g3_ge215_m0_p0_t152 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ pem_g3_ge215_m0_p0_t153 pem_g3_ge215_m0_p0_t158
 theorem pem_g3_ge215_m0_p0_ok152 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b152 pem_g3_ge215_m0_p0_t152 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b153 pem_g3_ge215_m0_p0_b158 (by decide +kernel) pem_g3_ge215_m0_p0_ok153 pem_g3_ge215_m0_p0_ok158
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t138`. -/
 noncomputable def pem_g3_ge215_m0_p0_t138 : RestTree :=
   .bisect 5 ⟨(108691 : Int), 49999⟩ pem_g3_ge215_m0_p0_t139 pem_g3_ge215_m0_p0_t152
 theorem pem_g3_ge215_m0_p0_ok138 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b138 pem_g3_ge215_m0_p0_t138 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b139 pem_g3_ge215_m0_p0_b152 (by decide +kernel) pem_g3_ge215_m0_p0_ok139 pem_g3_ge215_m0_p0_ok152
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b159`. -/
 noncomputable def pem_g3_ge215_m0_p0_b159 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b160`. -/
 noncomputable def pem_g3_ge215_m0_p0_b160 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b161`. -/
 noncomputable def pem_g3_ge215_m0_p0_b161 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b162`. -/
 noncomputable def pem_g3_ge215_m0_p0_b162 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b163`. -/
 noncomputable def pem_g3_ge215_m0_p0_b163 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t163`. -/
 noncomputable def pem_g3_ge215_m0_p0_t163 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1386 [⟨(4050202573379 : Int), 999999999999⟩, ⟨(202510128669 : Int), 49999999999⟩, ⟨(1931790227883 : Int), 499999999999⟩, ⟨(845719287533 : Int), 199999999999⟩]) (
    .k2t 1386 [⟨(3943335266923 : Int), 999999999999⟩, ⟨(985833816731 : Int), 249999999999⟩, ⟨(936927956637 : Int), 249999999999⟩, ⟨(4129702425101 : Int), 999999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok163 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b163 pem_g3_ge215_m0_p0_t163 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b164`. -/
 noncomputable def pem_g3_ge215_m0_p0_b164 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t164`. -/
 noncomputable def pem_g3_ge215_m0_p0_t164 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1386 [⟨(3973978454379 : Int), 999999999999⟩, ⟨(198698922719 : Int), 49999999999⟩, ⟨(471782437587 : Int), 124999999999⟩, ⟨(2082064764431 : Int), 499999999999⟩]) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok164 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b164 pem_g3_ge215_m0_p0_t164 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t162`. -/
 noncomputable def pem_g3_ge215_m0_p0_t162 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ pem_g3_ge215_m0_p0_t163 pem_g3_ge215_m0_p0_t164
 theorem pem_g3_ge215_m0_p0_ok162 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b162 pem_g3_ge215_m0_p0_t162 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b163 pem_g3_ge215_m0_p0_b164 (by decide +kernel) pem_g3_ge215_m0_p0_ok163 pem_g3_ge215_m0_p0_ok164
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b165`. -/
 noncomputable def pem_g3_ge215_m0_p0_b165 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(226757 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t165`. -/
 noncomputable def pem_g3_ge215_m0_p0_t165 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok165 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b165 pem_g3_ge215_m0_p0_t165 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t161`. -/
 noncomputable def pem_g3_ge215_m0_p0_t161 : RestTree :=
   .bisect 1 ⟨(226757 : Int), 99999⟩ pem_g3_ge215_m0_p0_t162 pem_g3_ge215_m0_p0_t165
 theorem pem_g3_ge215_m0_p0_ok161 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b161 pem_g3_ge215_m0_p0_t161 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b162 pem_g3_ge215_m0_p0_b165 (by decide +kernel) pem_g3_ge215_m0_p0_ok162 pem_g3_ge215_m0_p0_ok165
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b166`. -/
 noncomputable def pem_g3_ge215_m0_p0_b166 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t166`. -/
 noncomputable def pem_g3_ge215_m0_p0_t166 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok166 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b166 pem_g3_ge215_m0_p0_t166 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t160`. -/
 noncomputable def pem_g3_ge215_m0_p0_t160 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ pem_g3_ge215_m0_p0_t161 pem_g3_ge215_m0_p0_t166
 theorem pem_g3_ge215_m0_p0_ok160 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b160 pem_g3_ge215_m0_p0_t160 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b161 pem_g3_ge215_m0_p0_b166 (by decide +kernel) pem_g3_ge215_m0_p0_ok161 pem_g3_ge215_m0_p0_ok166
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b167`. -/
 noncomputable def pem_g3_ge215_m0_p0_b167 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(111419 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t167`. -/
 noncomputable def pem_g3_ge215_m0_p0_t167 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok167 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b167 pem_g3_ge215_m0_p0_t167 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t159`. -/
 noncomputable def pem_g3_ge215_m0_p0_t159 : RestTree :=
   .bisect 5 ⟨(108691 : Int), 49999⟩ pem_g3_ge215_m0_p0_t160 pem_g3_ge215_m0_p0_t167
 theorem pem_g3_ge215_m0_p0_ok159 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b159 pem_g3_ge215_m0_p0_t159 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b160 pem_g3_ge215_m0_p0_b167 (by decide +kernel) pem_g3_ge215_m0_p0_ok160 pem_g3_ge215_m0_p0_ok167
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t137`. -/
 noncomputable def pem_g3_ge215_m0_p0_t137 : RestTree :=
   .bisect 1 ⟨(111419 : Int), 49999⟩ pem_g3_ge215_m0_p0_t138 pem_g3_ge215_m0_p0_t159
 theorem pem_g3_ge215_m0_p0_ok137 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b137 pem_g3_ge215_m0_p0_t137 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b138 pem_g3_ge215_m0_p0_b159 (by decide +kernel) pem_g3_ge215_m0_p0_ok138 pem_g3_ge215_m0_p0_ok159
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b168`. -/
 noncomputable def pem_g3_ge215_m0_p0_b168 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t168`. -/
 noncomputable def pem_g3_ge215_m0_p0_t168 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok168 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b168 pem_g3_ge215_m0_p0_t168 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t136`. -/
 noncomputable def pem_g3_ge215_m0_p0_t136 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ pem_g3_ge215_m0_p0_t137 pem_g3_ge215_m0_p0_t168
 theorem pem_g3_ge215_m0_p0_ok136 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b136 pem_g3_ge215_m0_p0_t136 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b137 pem_g3_ge215_m0_p0_b168 (by decide +kernel) pem_g3_ge215_m0_p0_ok137 pem_g3_ge215_m0_p0_ok168
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t2`. -/
 noncomputable def pem_g3_ge215_m0_p0_t2 : RestTree :=
   .bisect 5 ⟨(52897 : Int), 24999⟩ pem_g3_ge215_m0_p0_t3 pem_g3_ge215_m0_p0_t136
 theorem pem_g3_ge215_m0_p0_ok2 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b2 pem_g3_ge215_m0_p0_t2 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b3 pem_g3_ge215_m0_p0_b136 (by decide +kernel) pem_g3_ge215_m0_p0_ok3 pem_g3_ge215_m0_p0_ok136
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b169`. -/
 noncomputable def pem_g3_ge215_m0_p0_b169 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b170`. -/
 noncomputable def pem_g3_ge215_m0_p0_b170 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b171`. -/
 noncomputable def pem_g3_ge215_m0_p0_b171 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(119257 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b172`. -/
 noncomputable def pem_g3_ge215_m0_p0_b172 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(119257 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b173`. -/
 noncomputable def pem_g3_ge215_m0_p0_b173 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(119257 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b174`. -/
 noncomputable def pem_g3_ge215_m0_p0_b174 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(119257 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b175`. -/
 noncomputable def pem_g3_ge215_m0_p0_b175 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(46919 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b176`. -/
 noncomputable def pem_g3_ge215_m0_p0_b176 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(46919 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b177`. -/
 noncomputable def pem_g3_ge215_m0_p0_b177 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(46919 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t177`. -/
 noncomputable def pem_g3_ge215_m0_p0_t177 : RestTree :=
   .k2t 1354 [⟨(1011485127789 : Int), 249999999999⟩, ⟨(4045940511157 : Int), 999999999999⟩, ⟨(386678761477 : Int), 99999999999⟩, ⟨(210874505227 : Int), 49999999999⟩]
 theorem pem_g3_ge215_m0_p0_ok177 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b177 pem_g3_ge215_m0_p0_t177 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b178`. -/
 noncomputable def pem_g3_ge215_m0_p0_b178 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(46919 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t178`. -/
 noncomputable def pem_g3_ge215_m0_p0_t178 : RestTree :=
   .bisect 1 ⟨(465271 : Int), 199999⟩ (
    .k2t 1354 [⟨(1988399856907 : Int), 499999999999⟩, ⟨(795359942763 : Int), 199999999999⟩, ⟨(3843026996277 : Int), 999999999999⟩, ⟨(2053108340631 : Int), 499999999999⟩]) (
    .k2t 1354 [⟨(390984409953 : Int), 99999999999⟩, ⟨(3909844099531 : Int), 999999999999⟩, ⟨(471153546871 : Int), 124999999999⟩, ⟨(1011393816183 : Int), 249999999999⟩])
 theorem pem_g3_ge215_m0_p0_ok178 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b178 pem_g3_ge215_m0_p0_t178 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t176`. -/
 noncomputable def pem_g3_ge215_m0_p0_t176 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ pem_g3_ge215_m0_p0_t177 pem_g3_ge215_m0_p0_t178
 theorem pem_g3_ge215_m0_p0_ok176 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b176 pem_g3_ge215_m0_p0_t176 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b177 pem_g3_ge215_m0_p0_b178 (by decide +kernel) pem_g3_ge215_m0_p0_ok177 pem_g3_ge215_m0_p0_ok178
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b179`. -/
 noncomputable def pem_g3_ge215_m0_p0_b179 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(46919 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t179`. -/
 noncomputable def pem_g3_ge215_m0_p0_t179 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .quad 1386 [⟨(1994847834829 : Int), 499999999999⟩, ⟨(3989695669659 : Int), 999999999999⟩, ⟨(1899521969557 : Int), 499999999999⟩, ⟨(83432866957 : Int), 19999999999⟩]) (
@@ -1342,13 +1840,18 @@ noncomputable def pem_g3_ge215_m0_p0_t179 : RestTree :=
     .k2t 1386 [⟨(3919494817327 : Int), 999999999999⟩, ⟨(244968426083 : Int), 62499999999⟩, ⟨(188832092047 : Int), 49999999999⟩, ⟨(4057321240841 : Int), 999999999999⟩]) (
     .corner .eta126Gt))
 theorem pem_g3_ge215_m0_p0_ok179 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b179 pem_g3_ge215_m0_p0_t179 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t175`. -/
 noncomputable def pem_g3_ge215_m0_p0_t175 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ pem_g3_ge215_m0_p0_t176 pem_g3_ge215_m0_p0_t179
 theorem pem_g3_ge215_m0_p0_ok175 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b175 pem_g3_ge215_m0_p0_t175 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b176 pem_g3_ge215_m0_p0_b179 (by decide +kernel) pem_g3_ge215_m0_p0_ok176 pem_g3_ge215_m0_p0_ok179
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b180`. -/
 noncomputable def pem_g3_ge215_m0_p0_b180 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(46919 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(119257 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t180`. -/
 noncomputable def pem_g3_ge215_m0_p0_t180 : RestTree :=
   .bisect 5 ⟨(202897 : Int), 99999⟩ (
    .bisect 0 ⟨(50727 : Int), 19999⟩ (
@@ -1358,13 +1861,18 @@ noncomputable def pem_g3_ge215_m0_p0_t180 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok180 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b180 pem_g3_ge215_m0_p0_t180 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t174`. -/
 noncomputable def pem_g3_ge215_m0_p0_t174 : RestTree :=
   .bisect 1 ⟨(46919 : Int), 19999⟩ pem_g3_ge215_m0_p0_t175 pem_g3_ge215_m0_p0_t180
 theorem pem_g3_ge215_m0_p0_ok174 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b174 pem_g3_ge215_m0_p0_t174 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b175 pem_g3_ge215_m0_p0_b180 (by decide +kernel) pem_g3_ge215_m0_p0_ok175 pem_g3_ge215_m0_p0_ok180
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b181`. -/
 noncomputable def pem_g3_ge215_m0_p0_b181 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(119257 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t181`. -/
 noncomputable def pem_g3_ge215_m0_p0_t181 : RestTree :=
   .bisect 1 ⟨(46919 : Int), 19999⟩ (
    .bisect 5 ⟨(202897 : Int), 99999⟩ (
@@ -1376,13 +1884,18 @@ noncomputable def pem_g3_ge215_m0_p0_t181 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok181 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b181 pem_g3_ge215_m0_p0_t181 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t173`. -/
 noncomputable def pem_g3_ge215_m0_p0_t173 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ pem_g3_ge215_m0_p0_t174 pem_g3_ge215_m0_p0_t181
 theorem pem_g3_ge215_m0_p0_ok173 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b173 pem_g3_ge215_m0_p0_t173 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b174 pem_g3_ge215_m0_p0_b181 (by decide +kernel) pem_g3_ge215_m0_p0_ok174 pem_g3_ge215_m0_p0_ok181
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b182`. -/
 noncomputable def pem_g3_ge215_m0_p0_b182 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(119257 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t182`. -/
 noncomputable def pem_g3_ge215_m0_p0_t182 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ (
    .bisect 1 ⟨(46919 : Int), 19999⟩ (
@@ -1394,49 +1907,70 @@ noncomputable def pem_g3_ge215_m0_p0_t182 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok182 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b182 pem_g3_ge215_m0_p0_t182 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t172`. -/
 noncomputable def pem_g3_ge215_m0_p0_t172 : RestTree :=
   .bisect 5 ⟨(102897 : Int), 49999⟩ pem_g3_ge215_m0_p0_t173 pem_g3_ge215_m0_p0_t182
 theorem pem_g3_ge215_m0_p0_ok172 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b172 pem_g3_ge215_m0_p0_t172 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b173 pem_g3_ge215_m0_p0_b182 (by decide +kernel) pem_g3_ge215_m0_p0_ok173 pem_g3_ge215_m0_p0_ok182
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b183`. -/
 noncomputable def pem_g3_ge215_m0_p0_b183 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(119257 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t183`. -/
 noncomputable def pem_g3_ge215_m0_p0_t183 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok183 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b183 pem_g3_ge215_m0_p0_t183 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t171`. -/
 noncomputable def pem_g3_ge215_m0_p0_t171 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ pem_g3_ge215_m0_p0_t172 pem_g3_ge215_m0_p0_t183
 theorem pem_g3_ge215_m0_p0_ok171 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b171 pem_g3_ge215_m0_p0_t171 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b172 pem_g3_ge215_m0_p0_b183 (by decide +kernel) pem_g3_ge215_m0_p0_ok172 pem_g3_ge215_m0_p0_ok183
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b184`. -/
 noncomputable def pem_g3_ge215_m0_p0_b184 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(119257 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t184`. -/
 noncomputable def pem_g3_ge215_m0_p0_t184 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok184 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b184 pem_g3_ge215_m0_p0_t184 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t170`. -/
 noncomputable def pem_g3_ge215_m0_p0_t170 : RestTree :=
   .bisect 1 ⟨(119257 : Int), 49999⟩ pem_g3_ge215_m0_p0_t171 pem_g3_ge215_m0_p0_t184
 theorem pem_g3_ge215_m0_p0_ok170 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b170 pem_g3_ge215_m0_p0_t170 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b171 pem_g3_ge215_m0_p0_b184 (by decide +kernel) pem_g3_ge215_m0_p0_ok171 pem_g3_ge215_m0_p0_ok184
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b185`. -/
 noncomputable def pem_g3_ge215_m0_p0_b185 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(57669 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t185`. -/
 noncomputable def pem_g3_ge215_m0_p0_t185 : RestTree :=
   .corner .eta126Gt
 theorem pem_g3_ge215_m0_p0_ok185 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b185 pem_g3_ge215_m0_p0_t185 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t169`. -/
 noncomputable def pem_g3_ge215_m0_p0_t169 : RestTree :=
   .bisect 5 ⟨(52897 : Int), 24999⟩ pem_g3_ge215_m0_p0_t170 pem_g3_ge215_m0_p0_t185
 theorem pem_g3_ge215_m0_p0_ok169 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b169 pem_g3_ge215_m0_p0_t169 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b170 pem_g3_ge215_m0_p0_b185 (by decide +kernel) pem_g3_ge215_m0_p0_ok170 pem_g3_ge215_m0_p0_ok185
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t1`. -/
 noncomputable def pem_g3_ge215_m0_p0_t1 : RestTree :=
   .bisect 1 ⟨(57669 : Int), 24999⟩ pem_g3_ge215_m0_p0_t2 pem_g3_ge215_m0_p0_t169
 theorem pem_g3_ge215_m0_p0_ok1 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
     [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b1 pem_g3_ge215_m0_p0_t1 = true :=
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b2 pem_g3_ge215_m0_p0_b169 (by decide +kernel) pem_g3_ge215_m0_p0_ok2 pem_g3_ge215_m0_p0_ok169
+/-- Six-coordinate rational domain for upstream entry `pem_g3_ge215_m0_p0_b186`. -/
 noncomputable def pem_g3_ge215_m0_p0_b186 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`pem_g3_ge215_m0_p0_t186`. -/
 noncomputable def pem_g3_ge215_m0_p0_t186 : RestTree :=
   .bisect 1 ⟨(57669 : Int), 24999⟩ (
    .bisect 5 ⟨(58691 : Int), 24999⟩ (
@@ -1458,6 +1992,7 @@ noncomputable def pem_g3_ge215_m0_p0_t186 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem pem_g3_ge215_m0_p0_ok186 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩ [.eta126Gt] [] .id pem_g3_ge215_m0_p0_b186 pem_g3_ge215_m0_p0_t186 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_g3_ge215_m0_p0_t0`. -/
 noncomputable def pem_g3_ge215_m0_p0_t0 : RestTree :=
   .bisect 5 ⟨(27897 : Int), 12499⟩ pem_g3_ge215_m0_p0_t1 pem_g3_ge215_m0_p0_t186
 theorem pem_g3_ge215_m0_p0_ok0 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨(-161 : Int), 9999⟩
@@ -1465,15 +2000,23 @@ theorem pem_g3_ge215_m0_p0_ok0 : checkGamma3fTree false ⟨(1 : Int), 124⟩ ⟨
 
   checkGamma3fTree_bisect_eq pem_g3_ge215_m0_p0_b1 pem_g3_ge215_m0_p0_b186 (by decide +kernel) pem_g3_ge215_m0_p0_ok1 pem_g3_ge215_m0_p0_ok186
 
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandA_p0_b0`. -/
 noncomputable def pem_cos_bandA_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandA_p0_b1`. -/
 noncomputable def pem_cos_bandA_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(101 : Int), 49⟩ ⟨(38627417 : Int), 15999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandA_p0_t1`. -/
 noncomputable def pem_cos_bandA_p0_t1 : RestTree :=
   .dualChol 0 [⟨(36489963946943 : Int), 499999999999⟩, ⟨(72979927893887 : Int), 999999999999⟩, ⟨(13420509799437 : Int), 249999999999⟩, ⟨(88149749962011 : Int), 999999999999⟩] (vec6Nat 477461 159435 2705888 134433 2681184 155569)
 theorem pem_cos_bandA_p0_ok1 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .z2_15_24 pem_cos_bandA_p0_b1 pem_cos_bandA_p0_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandA_p0_b2`. -/
 noncomputable def pem_cos_bandA_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandA_p0_b3`. -/
 noncomputable def pem_cos_bandA_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandA_p0_b4`. -/
 noncomputable def pem_cos_bandA_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(70627417 : Int), 31999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandA_p0_b5`. -/
 noncomputable def pem_cos_bandA_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(70627417 : Int), 31999999⟩ ⟨(101 : Int), 49⟩ ⟨(83882251 : Int), 31999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandA_p0_t5`. -/
 noncomputable def pem_cos_bandA_p0_t5 : RestTree :=
   .bisect 3 ⟨(134627417 : Int), 63999999⟩ (
    .bisect 1 ⟨(70627417 : Int), 31999999⟩ (
@@ -1493,7 +2036,9 @@ noncomputable def pem_cos_bandA_p0_t5 : RestTree :=
      .k2t 0 [⟨(20699954119829 : Int), 249999999999⟩, ⟨(82799816479317 : Int), 999999999999⟩, ⟨(72199447182699 : Int), 999999999999⟩, ⟨(92189256665457 : Int), 999999999999⟩]))) (
    .k2t 0 [⟨(39994513635357 : Int), 499999999999⟩, ⟨(19997256817679 : Int), 249999999999⟩, ⟨(64988895515331 : Int), 999999999999⟩, ⟨(23147532842519 : Int), 249999999999⟩])
 theorem pem_cos_bandA_p0_ok5 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .z2_15_24 pem_cos_bandA_p0_b5 pem_cos_bandA_p0_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandA_p0_b6`. -/
 noncomputable def pem_cos_bandA_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83882251 : Int), 31999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(70627417 : Int), 31999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandA_p0_t6`. -/
 noncomputable def pem_cos_bandA_p0_t6 : RestTree :=
   .bisect 3 ⟨(134627417 : Int), 63999999⟩ (
    .bisect 1 ⟨(70627417 : Int), 31999999⟩ (
@@ -1521,33 +2066,42 @@ noncomputable def pem_cos_bandA_p0_t6 : RestTree :=
      .k2t 0 [⟨(85888713512957 : Int), 999999999999⟩, ⟨(42944356756479 : Int), 499999999999⟩, ⟨(38309754978141 : Int), 499999999999⟩, ⟨(47125345918839 : Int), 499999999999⟩]) (
      .corner .eta126Gt2)))
 theorem pem_cos_bandA_p0_ok6 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .z2_15_24 pem_cos_bandA_p0_b6 pem_cos_bandA_p0_t6 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandA_p0_t4`. -/
 noncomputable def pem_cos_bandA_p0_t4 : RestTree :=
   .bisect 5 ⟨(83882251 : Int), 31999999⟩ pem_cos_bandA_p0_t5 pem_cos_bandA_p0_t6
 theorem pem_cos_bandA_p0_ok4 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2,
     .eta126Lt, .eta135Gt] [] .z2_15_24 pem_cos_bandA_p0_b4 pem_cos_bandA_p0_t4 = true :=
 
   checkRestTreeAnalytic56_bisect_eq pem_cos_bandA_p0_b5 pem_cos_bandA_p0_b6 (by decide +kernel) pem_cos_bandA_p0_ok5 pem_cos_bandA_p0_ok6
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandA_p0_b7`. -/
 noncomputable def pem_cos_bandA_p0_b7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(70627417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandA_p0_t7`. -/
 noncomputable def pem_cos_bandA_p0_t7 : RestTree :=
   .dualChol 0 [⟨(1024695460217 : Int), 12499999999⟩, ⟨(81975636817361 : Int), 999999999999⟩, ⟨(7830038296881 : Int), 124999999999⟩, ⟨(24387755739899 : Int), 249999999999⟩] (vec6Nat 691679 156863 4166199 620272 2450160 206595)
 theorem pem_cos_bandA_p0_ok7 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .z2_15_24 pem_cos_bandA_p0_b7 pem_cos_bandA_p0_t7 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandA_p0_t3`. -/
 noncomputable def pem_cos_bandA_p0_t3 : RestTree :=
   .bisect 3 ⟨(70627417 : Int), 31999999⟩ pem_cos_bandA_p0_t4 pem_cos_bandA_p0_t7
 theorem pem_cos_bandA_p0_ok3 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2,
     .eta126Lt, .eta135Gt] [] .z2_15_24 pem_cos_bandA_p0_b3 pem_cos_bandA_p0_t3 = true :=
 
   checkRestTreeAnalytic56_bisect_eq pem_cos_bandA_p0_b4 pem_cos_bandA_p0_b7 (by decide +kernel) pem_cos_bandA_p0_ok4 pem_cos_bandA_p0_ok7
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandA_p0_b8`. -/
 noncomputable def pem_cos_bandA_p0_b8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandA_p0_t8`. -/
 noncomputable def pem_cos_bandA_p0_t8 : RestTree :=
   .k2t 0 [⟨(1024695460217 : Int), 12499999999⟩, ⟨(81975636817361 : Int), 999999999999⟩, ⟨(7830038296881 : Int), 124999999999⟩, ⟨(24387755739899 : Int), 249999999999⟩]
 theorem pem_cos_bandA_p0_ok8 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .z2_15_24 pem_cos_bandA_p0_b8 pem_cos_bandA_p0_t8 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandA_p0_t2`. -/
 noncomputable def pem_cos_bandA_p0_t2 : RestTree :=
   .bisect 3 ⟨(38627417 : Int), 15999999⟩ pem_cos_bandA_p0_t3 pem_cos_bandA_p0_t8
 theorem pem_cos_bandA_p0_ok2 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2,
     .eta126Lt, .eta135Gt] [] .z2_15_24 pem_cos_bandA_p0_b2 pem_cos_bandA_p0_t2 = true :=
 
   checkRestTreeAnalytic56_bisect_eq pem_cos_bandA_p0_b3 pem_cos_bandA_p0_b8 (by decide +kernel) pem_cos_bandA_p0_ok3 pem_cos_bandA_p0_ok8
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandA_p0_b9`. -/
 noncomputable def pem_cos_bandA_p0_b9 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(101 : Int), 49⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandA_p0_t9`. -/
 noncomputable def pem_cos_bandA_p0_t9 : RestTree :=
   .bisect 3 ⟨(38627417 : Int), 15999999⟩ (
    .z2Split .p15 (
@@ -1567,6 +2121,7 @@ noncomputable def pem_cos_bandA_p0_t9 : RestTree :=
     .corner .eta126Gt2)) (
    .k2t 0 [⟨(18565834495173 : Int), 199999999999⟩, ⟨(46414586237933 : Int), 499999999999⟩, ⟨(36570880535979 : Int), 499999999999⟩, ⟨(109017399126931 : Int), 999999999999⟩])
 theorem pem_cos_bandA_p0_ok9 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .z2_15_24 pem_cos_bandA_p0_b9 pem_cos_bandA_p0_t9 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandA_p0_t0`. -/
 noncomputable def pem_cos_bandA_p0_t0 : RestTree :=
   .z2Split .p15 pem_cos_bandA_p0_t1 pem_cos_bandA_p0_t2 pem_cos_bandA_p0_t9
 theorem pem_cos_bandA_p0_ok0 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2Lt2, .eta126Gt2,
@@ -1574,9 +2129,13 @@ theorem pem_cos_bandA_p0_ok0 : checkRestTreeAnalytic56 pem_cos_bandA_dags [.rad2
 
   checkRestTreeAnalytic56_z2Split_eq pem_cos_bandA_p0_b1 pem_cos_bandA_p0_b2 pem_cos_bandA_p0_b9 (by decide +kernel) pem_cos_bandA_p0_ok1 pem_cos_bandA_p0_ok2 pem_cos_bandA_p0_ok9
 
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b0`. -/
 noncomputable def pem_cos_bandB_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b1`. -/
 noncomputable def pem_cos_bandB_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b2`. -/
 noncomputable def pem_cos_bandB_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(38627417 : Int), 15999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t2`. -/
 noncomputable def pem_cos_bandB_p0_t2 : RestTree :=
   .bisect 3 ⟨(38627417 : Int), 15999999⟩ (
    .bisect 3 ⟨(70627417 : Int), 31999999⟩ (
@@ -1584,8 +2143,11 @@ noncomputable def pem_cos_bandB_p0_t2 : RestTree :=
     .k2t 0 [⟨(3004062042351 : Int), 39999999999⟩, ⟨(9387693882347 : Int), 124999999999⟩, ⟨(51370366001079 : Int), 999999999999⟩, ⟨(92960052924807 : Int), 999999999999⟩])) (
    .k2t 0 [⟨(3004062042351 : Int), 39999999999⟩, ⟨(9387693882347 : Int), 124999999999⟩, ⟨(51370366001079 : Int), 999999999999⟩, ⟨(92960052924807 : Int), 999999999999⟩])
 theorem pem_cos_bandB_p0_ok2 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_p0_b2 pem_cos_bandB_p0_t2 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b3`. -/
 noncomputable def pem_cos_bandB_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b4`. -/
 noncomputable def pem_cos_bandB_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(52 : Int), 24⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t4`. -/
 noncomputable def pem_cos_bandB_p0_t4 : RestTree :=
   .bisect 3 ⟨(70627417 : Int), 31999999⟩ (
    .bisect 5 ⟨(83882251 : Int), 31999999⟩ (
@@ -1611,25 +2173,33 @@ noncomputable def pem_cos_bandB_p0_t4 : RestTree :=
      .dualChol 0 [⟨(86202241692957 : Int), 999999999999⟩, ⟨(43101120846479 : Int), 499999999999⟩, ⟨(3340119727859 : Int), 49999999999⟩, ⟨(5098797168747 : Int), 49999999999⟩] (vec6Nat 371397 113792 1037672 1026306 362248 352079)))) (
    .dualChol 0 [⟨(527242357221 : Int), 6249999999⟩, ⟨(84358777155361 : Int), 999999999999⟩, ⟨(60447313310601 : Int), 999999999999⟩, ⟨(102853920099457 : Int), 999999999999⟩] (vec6Nat 843169 187403 1646830 620272 798229 237541))
 theorem pem_cos_bandB_p0_ok4 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_p0_b4 pem_cos_bandB_p0_t4 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b5`. -/
 noncomputable def pem_cos_bandB_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(101 : Int), 49⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t5`. -/
 noncomputable def pem_cos_bandB_p0_t5 : RestTree :=
   .k2t 0 [⟨(527242357221 : Int), 6249999999⟩, ⟨(84358777155361 : Int), 999999999999⟩, ⟨(60447313310601 : Int), 999999999999⟩, ⟨(102853920099457 : Int), 999999999999⟩]
 theorem pem_cos_bandB_p0_ok5 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_p0_b5 pem_cos_bandB_p0_t5 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t3`. -/
 noncomputable def pem_cos_bandB_p0_t3 : RestTree :=
   .bisect 3 ⟨(38627417 : Int), 15999999⟩ pem_cos_bandB_p0_t4 pem_cos_bandB_p0_t5
 theorem pem_cos_bandB_p0_ok3 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2,
     .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_p0_b3 pem_cos_bandB_p0_t3 = true :=
 
   checkRestTreeAnalytic56_bisect_eq pem_cos_bandB_p0_b4 pem_cos_bandB_p0_b5 (by decide +kernel) pem_cos_bandB_p0_ok4 pem_cos_bandB_p0_ok5
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t1`. -/
 noncomputable def pem_cos_bandB_p0_t1 : RestTree :=
   .bisect 5 ⟨(38627417 : Int), 15999999⟩ pem_cos_bandB_p0_t2 pem_cos_bandB_p0_t3
 theorem pem_cos_bandB_p0_ok1 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2,
     .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_p0_b1 pem_cos_bandB_p0_t1 = true :=
 
   checkRestTreeAnalytic56_bisect_eq pem_cos_bandB_p0_b2 pem_cos_bandB_p0_b3 (by decide +kernel) pem_cos_bandB_p0_ok2 pem_cos_bandB_p0_ok3
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b6`. -/
 noncomputable def pem_cos_bandB_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b7`. -/
 noncomputable def pem_cos_bandB_p0_b7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b8`. -/
 noncomputable def pem_cos_bandB_p0_b8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(52 : Int), 24⟩ ⟨(38627417 : Int), 15999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t8`. -/
 noncomputable def pem_cos_bandB_p0_t8 : RestTree :=
   .bisect 3 ⟨(70627417 : Int), 31999999⟩ (
    .bisect 1 ⟨(83882251 : Int), 31999999⟩ (
@@ -1655,7 +2225,9 @@ noncomputable def pem_cos_bandB_p0_t8 : RestTree :=
       .quad 0 [⟨(89348022209121 : Int), 999999999999⟩, ⟨(44674011104561 : Int), 499999999999⟩, ⟨(75187437979949 : Int), 999999999999⟩, ⟨(50776439702323 : Int), 499999999999⟩])))) (
    .dualChol 0 [⟨(527242357221 : Int), 6249999999⟩, ⟨(84358777155361 : Int), 999999999999⟩, ⟨(6043467389001 : Int), 99999999999⟩, ⟨(10286134725009 : Int), 99999999999⟩] (vec6Nat 844868 239961 1072572 620272 1231242 185043))
 theorem pem_cos_bandB_p0_ok8 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_p0_b8 pem_cos_bandB_p0_t8 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b9`. -/
 noncomputable def pem_cos_bandB_p0_b9 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(38627417 : Int), 15999999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t9`. -/
 noncomputable def pem_cos_bandB_p0_t9 : RestTree :=
   .bisect 3 ⟨(70627417 : Int), 31999999⟩ (
    .bisect 5 ⟨(83882251 : Int), 31999999⟩ (
@@ -1673,24 +2245,29 @@ noncomputable def pem_cos_bandB_p0_t9 : RestTree :=
     .dualChol 0 [⟨(23241938303389 : Int), 249999999999⟩, ⟨(92967753213557 : Int), 999999999999⟩, ⟨(18520220208321 : Int), 249999999999⟩, ⟨(54309366987009 : Int), 499999999999⟩] (vec6Nat 622602 196051 839347 620272 736280 333916)) (
     .corner .eta126Gt2))
 theorem pem_cos_bandB_p0_ok9 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_p0_b9 pem_cos_bandB_p0_t9 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t7`. -/
 noncomputable def pem_cos_bandB_p0_t7 : RestTree :=
   .bisect 5 ⟨(38627417 : Int), 15999999⟩ pem_cos_bandB_p0_t8 pem_cos_bandB_p0_t9
 theorem pem_cos_bandB_p0_ok7 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2,
     .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_p0_b7 pem_cos_bandB_p0_t7 = true :=
 
   checkRestTreeAnalytic56_bisect_eq pem_cos_bandB_p0_b8 pem_cos_bandB_p0_b9 (by decide +kernel) pem_cos_bandB_p0_ok8 pem_cos_bandB_p0_ok9
+/-- Six-coordinate rational domain for upstream entry `pem_cos_bandB_p0_b10`. -/
 noncomputable def pem_cos_bandB_p0_b10 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(101 : Int), 49⟩ ⟨(38627417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(52 : Int), 24⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t10`. -/
 noncomputable def pem_cos_bandB_p0_t10 : RestTree :=
   .bisect 5 ⟨(38627417 : Int), 15999999⟩ (
    .k2t 0 [⟨(527242357221 : Int), 6249999999⟩, ⟨(84358777155361 : Int), 999999999999⟩, ⟨(6043467389001 : Int), 99999999999⟩, ⟨(10286134725009 : Int), 99999999999⟩]) (
    .k2t 0 [⟨(95527839470831 : Int), 999999999999⟩, ⟨(5970489966927 : Int), 62499999999⟩, ⟨(7102888698983 : Int), 99999999999⟩, ⟨(22983501422469 : Int), 199999999999⟩])
 theorem pem_cos_bandB_p0_ok10 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2, .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_p0_b10 pem_cos_bandB_p0_t10 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t6`. -/
 noncomputable def pem_cos_bandB_p0_t6 : RestTree :=
   .bisect 3 ⟨(38627417 : Int), 15999999⟩ pem_cos_bandB_p0_t7 pem_cos_bandB_p0_t10
 theorem pem_cos_bandB_p0_ok6 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2,
     .eta126Lt, .eta135Gt] [] .id pem_cos_bandB_p0_b6 pem_cos_bandB_p0_t6 = true :=
 
   checkRestTreeAnalytic56_bisect_eq pem_cos_bandB_p0_b7 pem_cos_bandB_p0_b10 (by decide +kernel) pem_cos_bandB_p0_ok7 pem_cos_bandB_p0_ok10
+/-- Interval proof tree for the residual inequality for upstream entry `pem_cos_bandB_p0_t0`. -/
 noncomputable def pem_cos_bandB_p0_t0 : RestTree :=
   .bisect 1 ⟨(38627417 : Int), 15999999⟩ pem_cos_bandB_p0_t1 pem_cos_bandB_p0_t6
 theorem pem_cos_bandB_p0_ok0 : checkRestTreeAnalytic56 pem_cos_bandB_dags [.rad2Lt2, .eta126Gt2,

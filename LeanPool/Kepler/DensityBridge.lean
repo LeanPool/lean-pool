@@ -49,23 +49,30 @@ open scoped Pointwise
 
 namespace SpherePackingBridge
 
+/-- A Euclidean packing represented by its centers and a positive separation. -/
 structure SpherePacking (d : ℕ) where
+  /-- Centers of the packed balls. -/
   centers : Set (EuclideanSpace ℝ (Fin d))
+  /-- Minimum distance between distinct centers. -/
   separation : ℝ
   separation_pos : 0 < separation := by positivity
   centers_dist : Pairwise (separation ≤ dist · · : centers → centers → Prop)
 
+/-- Union of open balls of radius half the prescribed separation. -/
 noncomputable abbrev SpherePacking.balls {d : ℕ} (S : SpherePacking d) : Set (EuclideanSpace ℝ (Fin
   d)) :=
   ⋃ x : S.centers, Metric.ball (x : EuclideanSpace ℝ (Fin d)) (S.separation / 2)
 
+/-- Fraction of the radius-`R` ball covered by the packing, in extended reals. -/
 noncomputable def SpherePacking.finiteDensity {d : ℕ} (S : SpherePacking d) (R : ℝ) : ENNReal :=
   MeasureTheory.volume (S.balls ∩ Metric.ball 0 R) /
     (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) R))
 
+/-- Limit superior of the covered volume fraction as the sample radius tends to infinity. -/
 noncomputable def SpherePacking.density {d : ℕ} (S : SpherePacking d) : ENNReal :=
   Filter.limsup S.finiteDensity Filter.atTop
 
+/-- Supremum of packing densities in the given dimension. -/
 noncomputable def SpherePackingConstant (d : ℕ) : ENNReal :=
   ⨆ S : SpherePacking d, S.density
 
@@ -75,18 +82,23 @@ end SpherePackingBridge
 
 namespace LeanEvalBridge
 
+/-- Euclidean space of the specified dimension. -/
 abbrev E (d : ℕ) := EuclideanSpace ℝ (Fin d)
 
+/-- Pairwise disjointness of the open unit balls about the given centers. -/
 def IsPacking {d : ℕ} (X : Set (E d)) : Prop :=
   X.Pairwise (fun x y => Disjoint (Metric.ball x 1) (Metric.ball y 1))
 
+/-- Real volume fraction of the sample ball covered by the unit-ball packing. -/
 noncomputable def coveredFraction {d : ℕ} (X : Set (E d)) (R : ℝ) : ℝ :=
   (MeasureTheory.volume ((⋃ x ∈ X, Metric.ball x 1) ∩ Metric.ball (0 : E d) R)).toReal /
     (MeasureTheory.volume (Metric.ball (0 : E d) R)).toReal
 
+/-- Limit superior of the covered volume fraction as the sample radius tends to infinity. -/
 noncomputable def density {d : ℕ} (X : Set (E d)) : ℝ :=
   Filter.limsup (coveredFraction X) Filter.atTop
 
+/-- Supremum of real asymptotic densities of unit-ball packings. -/
 noncomputable def Δ (d : ℕ) : ℝ :=
   sSup {δ : ℝ | ∃ X : Set (E d), IsPacking X ∧ density X = δ}
 
@@ -163,6 +175,7 @@ lemma packing_of_spherePacking_sep_two (S : SpherePacking 3) (hsep : S.separatio
   rw [Subtype.dist_eq] at hge
   linarith
 
+/-- Convert the distance-two packing convention to a separated-center packing. -/
 def packingToSpherePacking (X : Set Kepler.Space3) (hX : Kepler.Packing X) :
     SpherePacking 3 where
   centers := X
@@ -180,6 +193,7 @@ lemma packingToSpherePacking_balls (X : Set Kepler.Space3) (hX : Kepler.Packing 
 
 /-! #### 3.2 Scaling invariance for `SpherePacking 3` -/
 
+/-- Rescale a positive-separation packing to separation two. -/
 noncomputable def rescaleSpherePacking (S : SpherePacking 3) : SpherePacking 3 where
   centers := ((2 / S.separation) • ·) '' S.centers
   separation := 2
@@ -480,6 +494,7 @@ theorem fcc_packing : Kepler.Packing fccCenters := by
     nlinarith [dist_nonneg (x := fccPoint a b c) (y := fccPoint a' b' c')]
   linarith
 
+/-- The separated-center packing associated with the face-centered cubic lattice. -/
 noncomputable def fccSpherePacking : SpherePacking 3 :=
   packingToSpherePacking fccCenters fcc_packing
 

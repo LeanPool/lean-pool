@@ -100,6 +100,8 @@ private theorem c3_gchi1_mul_lfun (y : ℝ) :
     (8 * mm2 / Real.pi) * lfun (y / 2) = gchi1R * ((63 / 25 : ℝ) - y) := by
   unfold lfun h0 gchi1R; ring
 
+/-- Normalized two-critical-edge score on the cell with three edges fixed at the square root of
+two. -/
 noncomputable def wt2ATargetFun (m4 m5 sub016 : Bool) (y : Fin 6 → ℝ) : ℝ :=
   yOfX (gamma3fXDivSqrtdelta (if m4 then 1 else 0) (if m5 then 1 else 0) 1)
     (Real.sqrt 2) (Real.sqrt 2) (Real.sqrt 2) (y 3) (y 4) (y 5) -

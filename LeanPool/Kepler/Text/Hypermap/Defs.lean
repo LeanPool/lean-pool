@@ -110,9 +110,13 @@ theorem gluePaths_apply_add {α : Type*} {p q : ℕ → α} {n : ℕ} (h : p n =
 
 /-- `hypermap.hl`:92 `hypermap`. -/
 structure Hypermap (α : Type*) [DecidableEq α] where
+  /-- Finite set on which the hypermap permutations act. -/
   darts : Finset α
+  /-- Permutation whose orbits are edges. -/
   edgeMap : Equiv.Perm α
+  /-- Permutation whose orbits are nodes. -/
   nodeMap : Equiv.Perm α
+  /-- Permutation whose orbits are faces. -/
   faceMap : Equiv.Perm α
   edgeMap_permutes : PermutesOn edgeMap darts
   nodeMap_permutes : PermutesOn nodeMap darts
@@ -155,8 +159,11 @@ theorem edgeMap_mul_nodeMap (H : Hypermap α) : H.edgeMap * H.nodeMap = H.faceMa
 theorem nodeMap_mul_faceMap (H : Hypermap α) : H.nodeMap * H.faceMap = H.edgeMap⁻¹ :=
   eq_inv_of_mul_eq_one_right (by rw [← mul_assoc]; exact H.comp_eq_one)
 
+/-- Darts in the edge orbit of the supplied dart. -/
 def edge (H : Hypermap α) (x : α) : Set α := orbitMap H.edgeMap x
+/-- Darts in the node orbit of the supplied dart. -/
 def node (H : Hypermap α) (x : α) : Set α := orbitMap H.nodeMap x
+/-- Darts in the face orbit of the supplied dart. -/
 def face (H : Hypermap α) (x : α) : Set α := orbitMap H.faceMap x
 
 theorem edge_subset_darts (H : Hypermap α) (hx : x ∈ H.darts) : H.edge x ⊆ ↑H.darts :=
@@ -181,9 +188,11 @@ theorem node_finite (H : Hypermap α) (x : α) : (H.node x).Finite :=
 theorem face_finite (H : Hypermap α) (x : α) : (H.face x).Finite :=
   orbitMap_finite H.faceMap_permutes x
 
+/-- A step along one of the hypermap permutations. -/
 def goOneStep (H : Hypermap α) (x y : α) : Prop :=
   y = H.edgeMap x ∨ y = H.nodeMap x ∨ y = H.faceMap x
 
+/-- A sequence of darts related by successive hypermap steps. -/
 def isPath (H : Hypermap α) (p : ℕ → α) : ℕ → Prop
   | 0 => True
   | n + 1 => isPath H p n ∧ goOneStep H (p n) (p (n + 1))
@@ -224,9 +233,11 @@ theorem isPath_gluePaths (H : Hypermap α) {p q : ℕ → α} {n m : ℕ}
     rw [gluePaths_apply_add h j, add_assoc, gluePaths_apply_add h (j + 1)]
     exact hq j (by omega)
 
+/-- Relation of lying in the same combinatorial component. -/
 def isInComponent (H : Hypermap α) (x y : α) : Prop :=
   ∃ p : ℕ → α, ∃ n : ℕ, p 0 = x ∧ p n = y ∧ H.isPath p n
 
+/-- Darts reachable from the chosen dart by a hypermap path. -/
 def combComponent (H : Hypermap α) (x : α) : Set α := {y | H.isInComponent x y}
 
 theorem isInComponent_refl (H : Hypermap α) (x : α) : H.isInComponent x x :=
@@ -248,6 +259,7 @@ section OrbitSets
 
 variable {α : Type*}
 
+/-- Orbits of a permutation that meet the chosen set. -/
 def setOfOrbits (D : Finset α) (f : Equiv.Perm α) : Set (Set α) := {orbitMap f x | x ∈ D}
 
 theorem setOfOrbits_finite (D : Finset α) (f : Equiv.Perm α) : (setOfOrbits D f).Finite :=
@@ -259,21 +271,29 @@ namespace Hypermap
 
 variable {α : Type*} [DecidableEq α]
 
+/-- Collection of the edge orbits of darts in the hypermap. -/
 def edgeSet (H : Hypermap α) : Set (Set α) := setOfOrbits H.darts H.edgeMap
+/-- Collection of the node orbits of darts in the hypermap. -/
 def nodeSet (H : Hypermap α) : Set (Set α) := setOfOrbits H.darts H.nodeMap
+/-- Collection of the face orbits of darts in the hypermap. -/
 def faceSet (H : Hypermap α) : Set (Set α) := setOfOrbits H.darts H.faceMap
 
 theorem edgeSet_finite (H : Hypermap α) : H.edgeSet.Finite := setOfOrbits_finite H.darts H.edgeMap
 theorem nodeSet_finite (H : Hypermap α) : H.nodeSet.Finite := setOfOrbits_finite H.darts H.nodeMap
 theorem faceSet_finite (H : Hypermap α) : H.faceSet.Finite := setOfOrbits_finite H.darts H.faceMap
 
+/-- Number of distinct edge orbits. -/
 noncomputable def numberOfEdges (H : Hypermap α) : ℕ := H.edgeSet.ncard
+/-- Number of distinct node orbits. -/
 noncomputable def numberOfNodes (H : Hypermap α) : ℕ := H.nodeSet.ncard
+/-- Number of distinct face orbits. -/
 noncomputable def numberOfFaces (H : Hypermap α) : ℕ := H.faceSet.ncard
 
+/-- Combinatorial components meeting the specified dart set. -/
 def setPartComponents (H : Hypermap α) (D : Finset α) : Set (Set α) :=
   {H.combComponent x | x ∈ D}
 
+/-- Collection of the combinatorial components of the hypermap. -/
 def setOfComponents (H : Hypermap α) : Set (Set α) := H.setPartComponents H.darts
 
 theorem setPartComponents_finite (H : Hypermap α) (D : Finset α) :
@@ -282,23 +302,31 @@ theorem setPartComponents_finite (H : Hypermap α) (D : Finset α) :
 theorem setOfComponents_finite (H : Hypermap α) : H.setOfComponents.Finite :=
   H.setPartComponents_finite H.darts
 
+/-- Number of combinatorial components of the hypermap. -/
 noncomputable def numberOfComponents (H : Hypermap α) : ℕ := H.setOfComponents.ncard
 
+/-- The edge permutation reverses a dart when applied a second time. -/
 def Plain (H : Hypermap α) : Prop := H.edgeMap * H.edgeMap = 1
 
+/-- Planarity in the combinatorial Euler-characteristic formulation. -/
 def Planar (H : Hypermap α) : Prop :=
   H.numberOfNodes + H.numberOfEdges + H.numberOfFaces =
     H.darts.card + 2 * H.numberOfComponents
 
+/-- Any face and any node share at most one dart. -/
 def Simple (H : Hypermap α) : Prop := ∀ x ∈ H.darts, H.node x ∩ H.face x = {x}
 
+/-- The dart is fixed by at least one of the hypermap permutations. -/
 def DartDegenerate (H : Hypermap α) (x : α) : Prop :=
   H.edgeMap x = x ∨ H.nodeMap x = x ∨ H.faceMap x = x
 
+/-- The chosen dart is moved by all three hypermap permutations. -/
 def DartNondegenerate (H : Hypermap α) (x : α) : Prop :=
   H.edgeMap x ≠ x ∧ H.nodeMap x ≠ x ∧ H.faceMap x ≠ x
 
+/-- No hypermap dart is fixed by the edge permutation. -/
 def EdgeNondegenerate (H : Hypermap α) : Prop := ∀ x ∈ H.darts, H.edgeMap x ≠ x
+/-- No hypermap dart is fixed by the node permutation. -/
 def NodeNondegenerate (H : Hypermap α) : Prop := ∀ x ∈ H.darts, H.nodeMap x ≠ x
 
 end Hypermap
@@ -424,8 +452,11 @@ theorem inverse2_hypermap_maps (H : Hypermap α) :
   exact ⟨by rw [← mul_inv_rev, ← h1, inv_inv], by rw [← mul_inv_rev, ← h2, inv_inv],
     by rw [← mul_inv_rev, ← h3, inv_inv]⟩
 
+/-- Sequence obtained by iterating the edge permutation from a dart. -/
 def edgePath (H : Hypermap α) (x : α) (i : ℕ) : α := (H.edgeMap ^ i) x
+/-- Sequence obtained by iterating the node permutation from a dart. -/
 def nodePath (H : Hypermap α) (x : α) (i : ℕ) : α := (H.nodeMap ^ i) x
+/-- Sequence obtained by iterating the face permutation from a dart. -/
 def facePath (H : Hypermap α) (x : α) (i : ℕ) : α := (H.faceMap ^ i) x
 
 theorem edgePath_zero (H : Hypermap α) (x : α) : H.edgePath x 0 = x := rfl
@@ -526,6 +557,7 @@ namespace Hypermap
 
 variable {α : Type*} [DecidableEq α]
 
+/-- Any two darts lie in the same combinatorial component. -/
 def Connected (H : Hypermap α) : Prop := H.numberOfComponents = 1
 
 end Hypermap

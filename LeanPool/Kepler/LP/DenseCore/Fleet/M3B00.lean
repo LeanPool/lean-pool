@@ -8415,6 +8415,7 @@ private theorem ok_b21 : checkDenseM3BatchC b21 = true := by decide +kernel
 private theorem ok_b22 : checkDenseM3BatchC b22 = true := by decide +kernel
 private theorem ok_b23 : checkDenseM3BatchC b23 = true := by decide +kernel
 
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry `graphs`. -/
 @[expose] noncomputable def graphs : List (List (List Nat)) := [
   [[0, 1, 2, 3], [0, 3, 4, 5], [4, 3, 6], [6, 3, 2], [1, 0, 7, 8], [7, 0, 5], [2, 1, 9], [9, 1, 8],
       [6, 2, 10], [10, 2, 9], [9, 8, 7, 11], [11, 7, 5], [10, 9, 11], [11, 5, 12], [12, 5, 4], [10,

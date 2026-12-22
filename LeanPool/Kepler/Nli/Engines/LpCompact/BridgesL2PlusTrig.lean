@@ -57,6 +57,7 @@ private theorem hy_at {acc : List ((Fin 6 → ℝ) → ℝ)} (hinv : LpPreludeIn
 
 /-! ### L2+ DAG 1: `mkRhazimCosNodes` -/
 
+/-- Azimuth score target after replacing the cosine term by its certified polynomial bound. -/
 noncomputable def rhazimCosTarget (rhSlot : Fin 3) (negSign : Bool) (Lc0 : ℝ) (Ly : Fin 6 → ℝ)
     (rem : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   let L := Lc0 + ∑ i : Fin 6, x i * Ly i
@@ -421,6 +422,7 @@ theorem rhazimCos_pos_of_treeL2Plus (rhSlot : Fin 3) (negSign : Bool) (Lc0 : OxI
 
 /-! ### L2+ DAG 2: `mkSolTanNodes` -/
 
+/-- Solid-angle comparison after inserting the certified tangent bound. -/
 noncomputable def solTanTarget (negSign useSq : Bool) (uc0 : ℝ) (uy : Fin 6 → ℝ) (rem : ℝ)
     (x : Fin 6 → ℝ) : ℝ :=
   let u := uc0 + ∑ i : Fin 6, x i * uy i

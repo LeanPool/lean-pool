@@ -21,10 +21,18 @@ open Kepler.Nli.Engines.LpCompact (vec6Nat)
 open Kepler.Nli.Engines.RestCompact
 
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b1_0_pnone_f245_dag0`. -/
 @[expose] noncomputable def b1_0_pnone_f245_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Target expression for the residual inequality checker for upstream entry
+`b1_0_pnone_f245_dag1`. -/
 @[expose] noncomputable def b1_0_pnone_f245_dag1 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_0_pnone_f245_dags`. -/
 @[expose] noncomputable def b1_0_pnone_f245_dags : List RestAnalyticSpec := [b1_0_pnone_f245_dag0, b1_0_pnone_f245_dag1]
+/-- Six-coordinate rational domain for upstream entry `b1_0_pnone_f245_p0_b0`. -/
 @[expose] noncomputable def b1_0_pnone_f245_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_pnone_f245_p0_t0`. -/
 @[expose] noncomputable def b1_0_pnone_f245_p0_t0 : RestTree :=
   .z2Split .p14 (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -37,87 +45,137 @@ open Kepler.Nli.Engines.RestCompact
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b1_0_pnone_f245_p0_ok0 : checkRestTreeAnalytic56 b1_0_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b1_0_pnone_f245_p0_b0 b1_0_pnone_f245_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_0_pnone_f245_box`. -/
 @[expose] noncomputable def b1_0_pnone_f245_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_pnone_f245_tree`. -/
 noncomputable abbrev b1_0_pnone_f245_tree : RestTree := b1_0_pnone_f245_p0_t0
 theorem b1_0_pnone_f245_ok : checkRestTreeAnalytic56 b1_0_pnone_f245_dags [.rad2Gt2] [] .z2_14_25
     b1_0_pnone_f245_box b1_0_pnone_f245_tree = true :=
   b1_0_pnone_f245_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_0_p2_f45_dag0`. -/
 @[expose] noncomputable def b1_0_p2_f45_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_0_p2_f45_dags`. -/
 @[expose] noncomputable def b1_0_p2_f45_dags : List RestAnalyticSpec := [b1_0_p2_f45_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_0_p2_f45_p0_b0`. -/
 @[expose] noncomputable def b1_0_p2_f45_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_p2_f45_p0_t0`. -/
 @[expose] noncomputable def b1_0_p2_f45_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(253271147273 : Int), 15624999999⟩, ⟨(16209353425473 : Int), 999999999999⟩, ⟨(1708100534547 : Int), 124999999999⟩, ⟨(1840541770871 : Int), 99999999999⟩]) (
    .k2t 0 [⟨(1080645722127 : Int), 62499999999⟩, ⟨(17290331554033 : Int), 999999999999⟩, ⟨(14842134259143 : Int), 999999999999⟩, ⟨(19432503213181 : Int), 999999999999⟩])
 theorem b1_0_p2_f45_p0_ok0 : checkRestTreeAnalytic56 b1_0_p2_f45_dags [.rad2Gt2] [] .z2_14_25 b1_0_p2_f45_p0_b0 b1_0_p2_f45_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_0_p2_f45_box`. -/
 @[expose] noncomputable def b1_0_p2_f45_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_p2_f45_tree`. -/
 noncomputable abbrev b1_0_p2_f45_tree : RestTree := b1_0_p2_f45_p0_t0
 theorem b1_0_p2_f45_ok : checkRestTreeAnalytic56 b1_0_p2_f45_dags [.rad2Gt2] [] .z2_14_25
     b1_0_p2_f45_box b1_0_p2_f45_tree = true :=
   b1_0_p2_f45_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_0_p4_f25_dag0`. -/
 @[expose] noncomputable def b1_0_p4_f25_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_0_p4_f25_dags`. -/
 @[expose] noncomputable def b1_0_p4_f25_dags : List RestAnalyticSpec := [b1_0_p4_f25_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_0_p4_f25_p0_b0`. -/
 @[expose] noncomputable def b1_0_p4_f25_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_p4_f25_p0_t0`. -/
 @[expose] noncomputable def b1_0_p4_f25_p0_t0 : RestTree :=
   .z2Split .p14 (
    .k2t 1 [⟨(1561242786337 : Int), 99999999999⟩, ⟨(15612427863371 : Int), 999999999999⟩, ⟨(13871511790047 : Int), 999999999999⟩, ⟨(8588902261589 : Int), 499999999999⟩]) (
    .k2t 1 [⟨(838963924369 : Int), 49999999999⟩, ⟨(16779278487381 : Int), 999999999999⟩, ⟨(7559406543439 : Int), 499999999999⟩, ⟨(1143100676269 : Int), 62499999999⟩]) (
    .corner .rad2Gt2)
 theorem b1_0_p4_f25_p0_ok0 : checkRestTreeAnalytic56 b1_0_p4_f25_dags [.rad2Gt2] [] .z2_14_25 b1_0_p4_f25_p0_b0 b1_0_p4_f25_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_0_p4_f25_box`. -/
 @[expose] noncomputable def b1_0_p4_f25_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_p4_f25_tree`. -/
 noncomputable abbrev b1_0_p4_f25_tree : RestTree := b1_0_p4_f25_p0_t0
 theorem b1_0_p4_f25_ok : checkRestTreeAnalytic56 b1_0_p4_f25_dags [.rad2Gt2] [] .z2_14_25
     b1_0_p4_f25_box b1_0_p4_f25_tree = true :=
   b1_0_p4_f25_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_0_p24_f5_dag0`. -/
 @[expose] noncomputable def b1_0_p24_f5_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_0_p24_f5_dags`. -/
 @[expose] noncomputable def b1_0_p24_f5_dags : List RestAnalyticSpec := [b1_0_p24_f5_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_0_p24_f5_p0_b0`. -/
 @[expose] noncomputable def b1_0_p24_f5_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_p24_f5_p0_t0`. -/
 @[expose] noncomputable def b1_0_p24_f5_p0_t0 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .k2t 1 [⟨(1493634357417 : Int), 99999999999⟩, ⟨(14936343574171 : Int), 999999999999⟩, ⟨(14090750651501 : Int), 999999999999⟩, ⟨(15736564580891 : Int), 999999999999⟩]) (
    .k2t 1 [⟨(16088430321787 : Int), 999999999999⟩, ⟨(4022107580447 : Int), 249999999999⟩, ⟨(15321841316131 : Int), 999999999999⟩, ⟨(2102514711309 : Int), 124999999999⟩])
 theorem b1_0_p24_f5_p0_ok0 : checkRestTreeAnalytic56 b1_0_p24_f5_dags [.rad2Gt2] [] .z2_14_25 b1_0_p24_f5_p0_b0 b1_0_p24_f5_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_0_p24_f5_box`. -/
 @[expose] noncomputable def b1_0_p24_f5_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_p24_f5_tree`. -/
 noncomputable abbrev b1_0_p24_f5_tree : RestTree := b1_0_p24_f5_p0_t0
 theorem b1_0_p24_f5_ok : checkRestTreeAnalytic56 b1_0_p24_f5_dags [.rad2Gt2] [] .z2_14_25
     b1_0_p24_f5_box b1_0_p24_f5_tree = true :=
   b1_0_p24_f5_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_0_p25_f4_dag0`. -/
 @[expose] noncomputable def b1_0_p25_f4_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_0_p25_f4_dags`. -/
 @[expose] noncomputable def b1_0_p25_f4_dags : List RestAnalyticSpec := [b1_0_p25_f4_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_0_p25_f4_p0_b0`. -/
 @[expose] noncomputable def b1_0_p25_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_p25_f4_p0_t0`. -/
 @[expose] noncomputable def b1_0_p25_f4_p0_t0 : RestTree :=
   .k2t 0 [⟨(15503274334729 : Int), 999999999999⟩, ⟨(1550327433473 : Int), 99999999999⟩, ⟨(13815056393617 : Int), 999999999999⟩, ⟨(4256225198437 : Int), 249999999999⟩]
 theorem b1_0_p25_f4_p0_ok0 : checkRestTreeAnalytic56 b1_0_p25_f4_dags [.rad2Gt2] [] .z2_14_25 b1_0_p25_f4_p0_b0 b1_0_p25_f4_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_0_p25_f4_box`. -/
 @[expose] noncomputable def b1_0_p25_f4_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_p25_f4_tree`. -/
 noncomputable abbrev b1_0_p25_f4_tree : RestTree := b1_0_p25_f4_p0_t0
 theorem b1_0_p25_f4_ok : checkRestTreeAnalytic56 b1_0_p25_f4_dags [.rad2Gt2] [] .z2_14_25
     b1_0_p25_f4_box b1_0_p25_f4_tree = true :=
   b1_0_p25_f4_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b1_0_p245_fbase_dag0`. -/
 @[expose] noncomputable def b1_0_p245_fbase_dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_0_p245_fbase_dags`. -/
 @[expose] noncomputable def b1_0_p245_fbase_dags : List RestAnalyticSpec := [b1_0_p245_fbase_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_0_p245_fbase_p0_b0`. -/
 @[expose] noncomputable def b1_0_p245_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_p245_fbase_p0_t0`. -/
 @[expose] noncomputable def b1_0_p245_fbase_p0_t0 : RestTree :=
   .k2t 325 [⟨(2854688816033 : Int), 199999999999⟩, ⟨(7136722040083 : Int), 499999999999⟩, ⟨(14117890263291 : Int), 999999999999⟩, ⟨(14427320830041 : Int), 999999999999⟩]
 theorem b1_0_p245_fbase_p0_ok0 : checkRestTreeAnalytic56 b1_0_p245_fbase_dags [.rad2Gt2] [] .z2_14_25 b1_0_p245_fbase_p0_b0 b1_0_p245_fbase_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_0_p245_fbase_box`. -/
 @[expose] noncomputable def b1_0_p245_fbase_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_0_p245_fbase_tree`. -/
 noncomputable abbrev b1_0_p245_fbase_tree : RestTree := b1_0_p245_fbase_p0_t0
 theorem b1_0_p245_fbase_ok : checkRestTreeAnalytic56 b1_0_p245_fbase_dags [.rad2Gt2] [] .z2_14_25
     b1_0_p245_fbase_box b1_0_p245_fbase_tree = true :=
   b1_0_p245_fbase_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b1_1_pnone_f245_dag0`. -/
 @[expose] noncomputable def b1_1_pnone_f245_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Target expression for the residual inequality checker for upstream entry
+`b1_1_pnone_f245_dag1`. -/
 @[expose] noncomputable def b1_1_pnone_f245_dag1 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_1_pnone_f245_dags`. -/
 @[expose] noncomputable def b1_1_pnone_f245_dags : List RestAnalyticSpec := [b1_1_pnone_f245_dag0, b1_1_pnone_f245_dag1]
+/-- Six-coordinate rational domain for upstream entry `b1_1_pnone_f245_p0_b0`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_1_pnone_f245_p0_b1`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_1_pnone_f245_p0_b2`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_1_pnone_f245_p0_b3`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_1_pnone_f245_p0_b4`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_pnone_f245_p0_t4`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_t4 : RestTree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
    .bisect 1 ⟨(52897 : Int), 24999⟩ (
@@ -127,7 +185,9 @@ theorem b1_0_p245_fbase_ok : checkRestTreeAnalytic56 b1_0_p245_fbase_dags [.rad2
     .disj 0 (.k2t 1 [⟨(3261795800903 : Int), 199999999999⟩, ⟨(4077244751129 : Int), 249999999999⟩, ⟨(2874447698937 : Int), 199999999999⟩, ⟨(1803896762543 : Int), 99999999999⟩])) (
     .disj 0 (.k2t 1 [⟨(16997817211741 : Int), 999999999999⟩, ⟨(8498908605871 : Int), 499999999999⟩, ⟨(3759459832677 : Int), 249999999999⟩, ⟨(4688516344427 : Int), 249999999999⟩])))
 theorem b1_1_pnone_f245_p0_ok4 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2Gt2] [] .id b1_1_pnone_f245_p0_b4 b1_1_pnone_f245_p0_t4 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_1_pnone_f245_p0_b5`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_pnone_f245_p0_t5`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_t5 : RestTree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
    .bisect 1 ⟨(52897 : Int), 24999⟩ (
@@ -137,12 +197,15 @@ theorem b1_1_pnone_f245_p0_ok4 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b1_1_pnone_f245_p0_ok5 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2Gt2] [] .id b1_1_pnone_f245_p0_b5 b1_1_pnone_f245_p0_t5 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_pnone_f245_p0_t3`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_t3 : RestTree := .bisect 5 ⟨(42787417 : Int), 15999999⟩ b1_1_pnone_f245_p0_t4 b1_1_pnone_f245_p0_t5
 theorem b1_1_pnone_f245_p0_ok3 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2Gt2] [] .id
     b1_1_pnone_f245_p0_b3 b1_1_pnone_f245_p0_t3 = true :=
 
   checkRestTreeAnalytic56_bisect_eq b1_1_pnone_f245_p0_b4 b1_1_pnone_f245_p0_b5 (by decide +kernel) b1_1_pnone_f245_p0_ok4 b1_1_pnone_f245_p0_ok5
+/-- Six-coordinate rational domain for upstream entry `b1_1_pnone_f245_p0_b6`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_pnone_f245_p0_t6`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_t6 : RestTree :=
   .bisect 5 ⟨(42787417 : Int), 15999999⟩ (
    .bisect 3 ⟨(58691 : Int), 24999⟩ (
@@ -150,12 +213,15 @@ theorem b1_1_pnone_f245_p0_ok3 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b1_1_pnone_f245_p0_ok6 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2Gt2] [] .id b1_1_pnone_f245_p0_b6 b1_1_pnone_f245_p0_t6 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_pnone_f245_p0_t2`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_t2 : RestTree := .bisect 3 ⟨(27897 : Int), 12499⟩ b1_1_pnone_f245_p0_t3 b1_1_pnone_f245_p0_t6
 theorem b1_1_pnone_f245_p0_ok2 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2Gt2] [] .id
     b1_1_pnone_f245_p0_b2 b1_1_pnone_f245_p0_t2 = true :=
 
   checkRestTreeAnalytic56_bisect_eq b1_1_pnone_f245_p0_b3 b1_1_pnone_f245_p0_b6 (by decide +kernel) b1_1_pnone_f245_p0_ok3 b1_1_pnone_f245_p0_ok6
+/-- Six-coordinate rational domain for upstream entry `b1_1_pnone_f245_p0_b7`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_b7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_pnone_f245_p0_t7`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_t7 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(42787417 : Int), 15999999⟩ (
@@ -165,12 +231,15 @@ theorem b1_1_pnone_f245_p0_ok2 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b1_1_pnone_f245_p0_ok7 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2Gt2] [] .id b1_1_pnone_f245_p0_b7 b1_1_pnone_f245_p0_t7 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_pnone_f245_p0_t1`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_t1 : RestTree := .bisect 4 ⟨(27897 : Int), 12499⟩ b1_1_pnone_f245_p0_t2 b1_1_pnone_f245_p0_t7
 theorem b1_1_pnone_f245_p0_ok1 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2Gt2] [] .id
     b1_1_pnone_f245_p0_b1 b1_1_pnone_f245_p0_t1 = true :=
 
   checkRestTreeAnalytic56_bisect_eq b1_1_pnone_f245_p0_b2 b1_1_pnone_f245_p0_b7 (by decide +kernel) b1_1_pnone_f245_p0_ok2 b1_1_pnone_f245_p0_ok7
+/-- Six-coordinate rational domain for upstream entry `b1_1_pnone_f245_p0_b8`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_b8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_pnone_f245_p0_t8`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_t8 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -182,20 +251,28 @@ theorem b1_1_pnone_f245_p0_ok1 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b1_1_pnone_f245_p0_ok8 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2Gt2] [] .id b1_1_pnone_f245_p0_b8 b1_1_pnone_f245_p0_t8 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_pnone_f245_p0_t0`. -/
 @[expose] noncomputable def b1_1_pnone_f245_p0_t0 : RestTree := .bisect 1 ⟨(27897 : Int), 12499⟩ b1_1_pnone_f245_p0_t1 b1_1_pnone_f245_p0_t8
 theorem b1_1_pnone_f245_p0_ok0 : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2Gt2] [] .id
     b1_1_pnone_f245_p0_b0 b1_1_pnone_f245_p0_t0 = true :=
 
   checkRestTreeAnalytic56_bisect_eq b1_1_pnone_f245_p0_b1 b1_1_pnone_f245_p0_b8 (by decide +kernel) b1_1_pnone_f245_p0_ok1 b1_1_pnone_f245_p0_ok8
+/-- Six-coordinate rational domain for upstream entry `b1_1_pnone_f245_box`. -/
 @[expose] noncomputable def b1_1_pnone_f245_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_pnone_f245_tree`. -/
 noncomputable abbrev b1_1_pnone_f245_tree : RestTree := b1_1_pnone_f245_p0_t0
 theorem b1_1_pnone_f245_ok : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2Gt2] [] .id
     b1_1_pnone_f245_box b1_1_pnone_f245_tree = true :=
   b1_1_pnone_f245_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_1_p2_f45_dag0`. -/
 @[expose] noncomputable def b1_1_p2_f45_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_1_p2_f45_dags`. -/
 @[expose] noncomputable def b1_1_p2_f45_dags : List RestAnalyticSpec := [b1_1_p2_f45_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_1_p2_f45_p0_b0`. -/
 @[expose] noncomputable def b1_1_p2_f45_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p2_f45_p0_t0`. -/
 @[expose] noncomputable def b1_1_p2_f45_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(27897 : Int), 12499⟩ (
@@ -213,16 +290,24 @@ theorem b1_1_pnone_f245_ok : checkRestTreeAnalytic56 b1_1_pnone_f245_dags [.rad2
      .corner .rad2Gt2)) (
     .corner .rad2Gt2))
 theorem b1_1_p2_f45_p0_ok0 : checkRestTreeAnalytic56 b1_1_p2_f45_dags [.rad2Gt2] [] .id b1_1_p2_f45_p0_b0 b1_1_p2_f45_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_1_p2_f45_box`. -/
 @[expose] noncomputable def b1_1_p2_f45_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p2_f45_tree`. -/
 noncomputable abbrev b1_1_p2_f45_tree : RestTree := b1_1_p2_f45_p0_t0
 theorem b1_1_p2_f45_ok : checkRestTreeAnalytic56 b1_1_p2_f45_dags [.rad2Gt2] [] .id b1_1_p2_f45_box
     b1_1_p2_f45_tree = true :=
   b1_1_p2_f45_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_1_p4_f25_dag0`. -/
 @[expose] noncomputable def b1_1_p4_f25_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_1_p4_f25_dags`. -/
 @[expose] noncomputable def b1_1_p4_f25_dags : List RestAnalyticSpec := [b1_1_p4_f25_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_1_p4_f25_p0_b0`. -/
 @[expose] noncomputable def b1_1_p4_f25_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_1_p4_f25_p0_b1`. -/
 @[expose] noncomputable def b1_1_p4_f25_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p4_f25_p0_t1`. -/
 @[expose] noncomputable def b1_1_p4_f25_p0_t1 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(42787417 : Int), 15999999⟩ (
@@ -238,7 +323,9 @@ theorem b1_1_p2_f45_ok : checkRestTreeAnalytic56 b1_1_p2_f45_dags [.rad2Gt2] [] 
      .corner .rad2Gt2)) (
     .corner .rad2Gt2))
 theorem b1_1_p4_f25_p0_ok1 : checkRestTreeAnalytic56 b1_1_p4_f25_dags [.rad2Gt2] [] .id b1_1_p4_f25_p0_b1 b1_1_p4_f25_p0_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_1_p4_f25_p0_b2`. -/
 @[expose] noncomputable def b1_1_p4_f25_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p4_f25_p0_t2`. -/
 @[expose] noncomputable def b1_1_p4_f25_p0_t2 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .bisect 1 ⟨(58691 : Int), 24999⟩ (
@@ -248,22 +335,32 @@ theorem b1_1_p4_f25_p0_ok1 : checkRestTreeAnalytic56 b1_1_p4_f25_dags [.rad2Gt2]
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b1_1_p4_f25_p0_ok2 : checkRestTreeAnalytic56 b1_1_p4_f25_dags [.rad2Gt2] [] .id b1_1_p4_f25_p0_b2 b1_1_p4_f25_p0_t2 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p4_f25_p0_t0`. -/
 @[expose] noncomputable def b1_1_p4_f25_p0_t0 : RestTree := .bisect 1 ⟨(27897 : Int), 12499⟩ b1_1_p4_f25_p0_t1 b1_1_p4_f25_p0_t2
 theorem b1_1_p4_f25_p0_ok0 : checkRestTreeAnalytic56 b1_1_p4_f25_dags [.rad2Gt2] [] .id
     b1_1_p4_f25_p0_b0 b1_1_p4_f25_p0_t0 = true :=
 
   checkRestTreeAnalytic56_bisect_eq b1_1_p4_f25_p0_b1 b1_1_p4_f25_p0_b2 (by decide +kernel) b1_1_p4_f25_p0_ok1 b1_1_p4_f25_p0_ok2
+/-- Six-coordinate rational domain for upstream entry `b1_1_p4_f25_box`. -/
 @[expose] noncomputable def b1_1_p4_f25_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p4_f25_tree`. -/
 noncomputable abbrev b1_1_p4_f25_tree : RestTree := b1_1_p4_f25_p0_t0
 theorem b1_1_p4_f25_ok : checkRestTreeAnalytic56 b1_1_p4_f25_dags [.rad2Gt2] [] .id b1_1_p4_f25_box
     b1_1_p4_f25_tree = true :=
   b1_1_p4_f25_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_1_p5_f24_dag0`. -/
 @[expose] noncomputable def b1_1_p5_f24_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Target expression for the residual inequality checker for upstream entry `b1_1_p5_f24_dag1`. -/
 @[expose] noncomputable def b1_1_p5_f24_dag1 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_1_p5_f24_dags`. -/
 @[expose] noncomputable def b1_1_p5_f24_dags : List RestAnalyticSpec := [b1_1_p5_f24_dag0, b1_1_p5_f24_dag1]
+/-- Six-coordinate rational domain for upstream entry `b1_1_p5_f24_p0_b0`. -/
 @[expose] noncomputable def b1_1_p5_f24_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_1_p5_f24_p0_b1`. -/
 @[expose] noncomputable def b1_1_p5_f24_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p5_f24_p0_t1`. -/
 @[expose] noncomputable def b1_1_p5_f24_p0_t1 : RestTree :=
   .bisect 1 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(42787417 : Int), 15999999⟩ (
@@ -277,26 +374,36 @@ theorem b1_1_p4_f25_ok : checkRestTreeAnalytic56 b1_1_p4_f25_dags [.rad2Gt2] [] 
     .disj 1 (.k2t 1 [⟨(1051859589369 : Int), 62499999999⟩, ⟨(3365950685981 : Int), 199999999999⟩, ⟨(7501720381743 : Int), 499999999999⟩, ⟨(4619104122279 : Int), 249999999999⟩])) (
     .corner .rad2Gt2))
 theorem b1_1_p5_f24_p0_ok1 : checkRestTreeAnalytic56 b1_1_p5_f24_dags [.rad2Gt2] [] .id b1_1_p5_f24_p0_b1 b1_1_p5_f24_p0_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_1_p5_f24_p0_b2`. -/
 @[expose] noncomputable def b1_1_p5_f24_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p5_f24_p0_t2`. -/
 @[expose] noncomputable def b1_1_p5_f24_p0_t2 : RestTree :=
   .bisect 1 ⟨(27897 : Int), 12499⟩ (
    .disj 1 (.quad 0 [⟨(8415202791931 : Int), 499999999999⟩, ⟨(16830405583863 : Int), 999999999999⟩, ⟨(1833376164057 : Int), 124999999999⟩, ⟨(9372885655749 : Int), 499999999999⟩])) (
    .corner .rad2Gt2)
 theorem b1_1_p5_f24_p0_ok2 : checkRestTreeAnalytic56 b1_1_p5_f24_dags [.rad2Gt2] [] .id b1_1_p5_f24_p0_b2 b1_1_p5_f24_p0_t2 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p5_f24_p0_t0`. -/
 @[expose] noncomputable def b1_1_p5_f24_p0_t0 : RestTree := .bisect 3 ⟨(27897 : Int), 12499⟩ b1_1_p5_f24_p0_t1 b1_1_p5_f24_p0_t2
 theorem b1_1_p5_f24_p0_ok0 : checkRestTreeAnalytic56 b1_1_p5_f24_dags [.rad2Gt2] [] .id
     b1_1_p5_f24_p0_b0 b1_1_p5_f24_p0_t0 = true :=
 
   checkRestTreeAnalytic56_bisect_eq b1_1_p5_f24_p0_b1 b1_1_p5_f24_p0_b2 (by decide +kernel) b1_1_p5_f24_p0_ok1 b1_1_p5_f24_p0_ok2
+/-- Six-coordinate rational domain for upstream entry `b1_1_p5_f24_box`. -/
 @[expose] noncomputable def b1_1_p5_f24_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p5_f24_tree`. -/
 noncomputable abbrev b1_1_p5_f24_tree : RestTree := b1_1_p5_f24_p0_t0
 theorem b1_1_p5_f24_ok : checkRestTreeAnalytic56 b1_1_p5_f24_dags [.rad2Gt2] [] .id b1_1_p5_f24_box
     b1_1_p5_f24_tree = true :=
   b1_1_p5_f24_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_1_p24_f5_dag0`. -/
 @[expose] noncomputable def b1_1_p24_f5_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_1_p24_f5_dags`. -/
 @[expose] noncomputable def b1_1_p24_f5_dags : List RestAnalyticSpec := [b1_1_p24_f5_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_1_p24_f5_p0_b0`. -/
 @[expose] noncomputable def b1_1_p24_f5_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p24_f5_p0_t0`. -/
 @[expose] noncomputable def b1_1_p24_f5_p0_t0 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(42787417 : Int), 15999999⟩ (
@@ -304,15 +411,22 @@ theorem b1_1_p5_f24_ok : checkRestTreeAnalytic56 b1_1_p5_f24_dags [.rad2Gt2] [] 
     .k2t 1 [⟨(7281753460667 : Int), 499999999999⟩, ⟨(2912701384267 : Int), 199999999999⟩, ⟨(13064755152099 : Int), 999999999999⟩, ⟨(1990224706657 : Int), 124999999999⟩])) (
    .k2t 1 [⟨(2014487936457 : Int), 124999999999⟩, ⟨(16115903491657 : Int), 999999999999⟩, ⟨(1478658775419 : Int), 99999999999⟩, ⟨(8671815168873 : Int), 499999999999⟩])
 theorem b1_1_p24_f5_p0_ok0 : checkRestTreeAnalytic56 b1_1_p24_f5_dags [.rad2Gt2] [] .id b1_1_p24_f5_p0_b0 b1_1_p24_f5_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_1_p24_f5_box`. -/
 @[expose] noncomputable def b1_1_p24_f5_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p24_f5_tree`. -/
 noncomputable abbrev b1_1_p24_f5_tree : RestTree := b1_1_p24_f5_p0_t0
 theorem b1_1_p24_f5_ok : checkRestTreeAnalytic56 b1_1_p24_f5_dags [.rad2Gt2] [] .id b1_1_p24_f5_box
     b1_1_p24_f5_tree = true :=
   b1_1_p24_f5_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_1_p25_f4_dag0`. -/
 @[expose] noncomputable def b1_1_p25_f4_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_1_p25_f4_dags`. -/
 @[expose] noncomputable def b1_1_p25_f4_dags : List RestAnalyticSpec := [b1_1_p25_f4_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_1_p25_f4_p0_b0`. -/
 @[expose] noncomputable def b1_1_p25_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p25_f4_p0_t0`. -/
 @[expose] noncomputable def b1_1_p25_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(42787417 : Int), 15999999⟩ (
@@ -320,15 +434,22 @@ theorem b1_1_p24_f5_ok : checkRestTreeAnalytic56 b1_1_p24_f5_dags [.rad2Gt2] [] 
     .k2t 1 [⟨(14610509710991 : Int), 999999999999⟩, ⟨(913156856937 : Int), 62499999999⟩, ⟨(6524486993141 : Int), 499999999999⟩, ⟨(16020557603757 : Int), 999999999999⟩])) (
    .k2t 0 [⟨(16100237553319 : Int), 999999999999⟩, ⟨(402505938833 : Int), 24999999999⟩, ⟨(14835812608239 : Int), 999999999999⟩, ⟨(4318086691463 : Int), 249999999999⟩])
 theorem b1_1_p25_f4_p0_ok0 : checkRestTreeAnalytic56 b1_1_p25_f4_dags [.rad2Gt2] [] .id b1_1_p25_f4_p0_b0 b1_1_p25_f4_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_1_p25_f4_box`. -/
 @[expose] noncomputable def b1_1_p25_f4_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p25_f4_tree`. -/
 noncomputable abbrev b1_1_p25_f4_tree : RestTree := b1_1_p25_f4_p0_t0
 theorem b1_1_p25_f4_ok : checkRestTreeAnalytic56 b1_1_p25_f4_dags [.rad2Gt2] [] .id b1_1_p25_f4_box
     b1_1_p25_f4_tree = true :=
   b1_1_p25_f4_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_1_p45_f2_dag0`. -/
 @[expose] noncomputable def b1_1_p45_f2_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_1_p45_f2_dags`. -/
 @[expose] noncomputable def b1_1_p45_f2_dags : List RestAnalyticSpec := [b1_1_p45_f2_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_1_p45_f2_p0_b0`. -/
 @[expose] noncomputable def b1_1_p45_f2_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p45_f2_p0_t0`. -/
 @[expose] noncomputable def b1_1_p45_f2_p0_t0 : RestTree :=
   .bisect 1 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(42787417 : Int), 15999999⟩ (
@@ -338,45 +459,69 @@ theorem b1_1_p25_f4_ok : checkRestTreeAnalytic56 b1_1_p25_f4_dags [.rad2Gt2] [] 
     .k2t 1 [⟨(1571946897637 : Int), 99999999999⟩, ⟨(15719468976371 : Int), 999999999999⟩, ⟨(14702218460323 : Int), 999999999999⟩, ⟨(8337388412193 : Int), 499999999999⟩]) (
     .corner .rad2Gt2))
 theorem b1_1_p45_f2_p0_ok0 : checkRestTreeAnalytic56 b1_1_p45_f2_dags [.rad2Gt2] [] .id b1_1_p45_f2_p0_b0 b1_1_p45_f2_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_1_p45_f2_box`. -/
 @[expose] noncomputable def b1_1_p45_f2_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p45_f2_tree`. -/
 noncomputable abbrev b1_1_p45_f2_tree : RestTree := b1_1_p45_f2_p0_t0
 theorem b1_1_p45_f2_ok : checkRestTreeAnalytic56 b1_1_p45_f2_dags [.rad2Gt2] [] .id b1_1_p45_f2_box
     b1_1_p45_f2_tree = true :=
   b1_1_p45_f2_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b1_1_p245_fbase_dag0`. -/
 @[expose] noncomputable def b1_1_p245_fbase_dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 2⟩, (vec6 true true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_1_p245_fbase_dags`. -/
 @[expose] noncomputable def b1_1_p245_fbase_dags : List RestAnalyticSpec := [b1_1_p245_fbase_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_1_p245_fbase_p0_b0`. -/
 @[expose] noncomputable def b1_1_p245_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_1_p245_fbase_p0_b1`. -/
 @[expose] noncomputable def b1_1_p245_fbase_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p245_fbase_p0_t1`. -/
 @[expose] noncomputable def b1_1_p245_fbase_p0_t1 : RestTree :=
   .bisect 5 ⟨(83107417 : Int), 31999999⟩ (
    .k2t 325 [⟨(7108967363469 : Int), 499999999999⟩, ⟨(14217934726939 : Int), 999999999999⟩, ⟨(13994296038841 : Int), 999999999999⟩, ⟨(2887621957087 : Int), 199999999999⟩]) (
    .k2t 325 [⟨(14086777179349 : Int), 999999999999⟩, ⟨(281735543587 : Int), 19999999999⟩, ⟨(3447967477141 : Int), 249999999999⟩, ⟨(898477242657 : Int), 62499999999⟩])
 theorem b1_1_p245_fbase_p0_ok1 : checkRestTreeAnalytic56 b1_1_p245_fbase_dags [.rad2Gt2] [] .id b1_1_p245_fbase_p0_b1 b1_1_p245_fbase_p0_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_1_p245_fbase_p0_b2`. -/
 @[expose] noncomputable def b1_1_p245_fbase_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p245_fbase_p0_t2`. -/
 @[expose] noncomputable def b1_1_p245_fbase_p0_t2 : RestTree :=
   .bisect 5 ⟨(88042251 : Int), 31999999⟩ (
    .k2t 325 [⟨(13875634361431 : Int), 999999999999⟩, ⟨(1734454295179 : Int), 124999999999⟩, ⟨(1349945454159 : Int), 99999999999⟩, ⟨(14241881369531 : Int), 999999999999⟩]) (
    .corner .rad2Gt2)
 theorem b1_1_p245_fbase_p0_ok2 : checkRestTreeAnalytic56 b1_1_p245_fbase_dags [.rad2Gt2] [] .id b1_1_p245_fbase_p0_b2 b1_1_p245_fbase_p0_t2 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p245_fbase_p0_t0`. -/
 @[expose] noncomputable def b1_1_p245_fbase_p0_t0 : RestTree := .bisect 5 ⟨(42787417 : Int), 15999999⟩ b1_1_p245_fbase_p0_t1 b1_1_p245_fbase_p0_t2
 theorem b1_1_p245_fbase_p0_ok0 : checkRestTreeAnalytic56 b1_1_p245_fbase_dags [.rad2Gt2] [] .id
     b1_1_p245_fbase_p0_b0 b1_1_p245_fbase_p0_t0 = true :=
 
   checkRestTreeAnalytic56_bisect_eq b1_1_p245_fbase_p0_b1 b1_1_p245_fbase_p0_b2 (by decide +kernel) b1_1_p245_fbase_p0_ok1 b1_1_p245_fbase_p0_ok2
+/-- Six-coordinate rational domain for upstream entry `b1_1_p245_fbase_box`. -/
 @[expose] noncomputable def b1_1_p245_fbase_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_1_p245_fbase_tree`. -/
 noncomputable abbrev b1_1_p245_fbase_tree : RestTree := b1_1_p245_fbase_p0_t0
 theorem b1_1_p245_fbase_ok : checkRestTreeAnalytic56 b1_1_p245_fbase_dags [.rad2Gt2] [] .id
     b1_1_p245_fbase_box b1_1_p245_fbase_tree = true :=
   b1_1_p245_fbase_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b1_2_pnone_f245_dag0`. -/
 @[expose] noncomputable def b1_2_pnone_f245_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_2_pnone_f245_dags`. -/
 @[expose] noncomputable def b1_2_pnone_f245_dags : List RestAnalyticSpec := [b1_2_pnone_f245_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b0`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b1`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b2`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b3`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b4`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(52897 : Int), 24999⟩ ⟨(42787417 : Int), 15999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t4`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t4 : RestTree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
    .z2Split .p25 (
@@ -385,35 +530,47 @@ theorem b1_1_p245_fbase_ok : checkRestTreeAnalytic56 b1_1_p245_fbase_dags [.rad2
     .k2t 1 [⟨(7513112772777 : Int), 499999999999⟩, ⟨(3005245109111 : Int), 199999999999⟩, ⟨(3283659719719 : Int), 249999999999⟩, ⟨(4176243600813 : Int), 249999999999⟩])) (
    .k2t 1 [⟨(7969315827871 : Int), 499999999999⟩, ⟨(15938631655743 : Int), 999999999999⟩, ⟨(3520973997033 : Int), 249999999999⟩, ⟨(879948623373 : Int), 49999999999⟩])
 theorem b1_2_pnone_f245_p0_ok4 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b1_2_pnone_f245_p0_b4 b1_2_pnone_f245_p0_t4 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b5`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t5`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t5 : RestTree :=
   .bisect 3 ⟨(52897 : Int), 24999⟩ (
    .k2t 1 [⟨(7956700385093 : Int), 499999999999⟩, ⟨(15913400770187 : Int), 999999999999⟩, ⟨(1747730554807 : Int), 124999999999⟩, ⟨(17634644148493 : Int), 999999999999⟩]) (
    .k2t 1 [⟨(3334008459741 : Int), 199999999999⟩, ⟨(8335021149353 : Int), 499999999999⟩, ⟨(2988037579979 : Int), 199999999999⟩, ⟨(18236540406477 : Int), 999999999999⟩])
 theorem b1_2_pnone_f245_p0_ok5 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b1_2_pnone_f245_p0_b5 b1_2_pnone_f245_p0_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b6`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t6`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t6 : RestTree :=
   .corner .rad2Gt2
 theorem b1_2_pnone_f245_p0_ok6 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b1_2_pnone_f245_p0_b6 b1_2_pnone_f245_p0_t6 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t3`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t3 : RestTree := .z2Split .p14 b1_2_pnone_f245_p0_t4 b1_2_pnone_f245_p0_t5 b1_2_pnone_f245_p0_t6
 theorem b1_2_pnone_f245_p0_ok3 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] []
     .z2_14_25 b1_2_pnone_f245_p0_b3 b1_2_pnone_f245_p0_t3 = true :=
 
   checkRestTreeAnalytic56_z2Split_eq b1_2_pnone_f245_p0_b4 b1_2_pnone_f245_p0_b5 b1_2_pnone_f245_p0_b6 (by decide +kernel) b1_2_pnone_f245_p0_ok4 b1_2_pnone_f245_p0_ok5 b1_2_pnone_f245_p0_ok6
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b7`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t7`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t7 : RestTree :=
   .corner .rad2Gt2
 theorem b1_2_pnone_f245_p0_ok7 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b1_2_pnone_f245_p0_b7 b1_2_pnone_f245_p0_t7 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b8`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(27897 : Int), 12499⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t8`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t8 : RestTree :=
   .corner .rad2Gt2
 theorem b1_2_pnone_f245_p0_ok8 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b1_2_pnone_f245_p0_b8 b1_2_pnone_f245_p0_t8 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t2`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t2 : RestTree := .z2Split .p25 b1_2_pnone_f245_p0_t3 b1_2_pnone_f245_p0_t7 b1_2_pnone_f245_p0_t8
 theorem b1_2_pnone_f245_p0_ok2 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] []
     .z2_14_25 b1_2_pnone_f245_p0_b2 b1_2_pnone_f245_p0_t2 = true :=
 
   checkRestTreeAnalytic56_z2Split_eq b1_2_pnone_f245_p0_b3 b1_2_pnone_f245_p0_b7 b1_2_pnone_f245_p0_b8 (by decide +kernel) b1_2_pnone_f245_p0_ok3 b1_2_pnone_f245_p0_ok7 b1_2_pnone_f245_p0_ok8
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b9`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b9 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t9`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t9 : RestTree :=
   .z2Split .p25 (
    .z2Split .p14 (
@@ -425,33 +582,46 @@ theorem b1_2_pnone_f245_p0_ok2 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.
    .corner .rad2Gt2) (
    .corner .rad2Gt2)
 theorem b1_2_pnone_f245_p0_ok9 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b1_2_pnone_f245_p0_b9 b1_2_pnone_f245_p0_t9 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t1`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t1 : RestTree := .bisect 3 ⟨(27897 : Int), 12499⟩ b1_2_pnone_f245_p0_t2 b1_2_pnone_f245_p0_t9
 theorem b1_2_pnone_f245_p0_ok1 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] []
     .z2_14_25 b1_2_pnone_f245_p0_b1 b1_2_pnone_f245_p0_t1 = true :=
 
   checkRestTreeAnalytic56_bisect_eq b1_2_pnone_f245_p0_b2 b1_2_pnone_f245_p0_b9 (by decide +kernel) b1_2_pnone_f245_p0_ok2 b1_2_pnone_f245_p0_ok9
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b10`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b10 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t10`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t10 : RestTree :=
   .corner .rad2Gt2
 theorem b1_2_pnone_f245_p0_ok10 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b1_2_pnone_f245_p0_b10 b1_2_pnone_f245_p0_t10 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_p0_b11`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_b11 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t11`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t11 : RestTree :=
   .corner .rad2Gt2
 theorem b1_2_pnone_f245_p0_ok11 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b1_2_pnone_f245_p0_b11 b1_2_pnone_f245_p0_t11 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_p0_t0`. -/
 @[expose] noncomputable def b1_2_pnone_f245_p0_t0 : RestTree := .z2Split .p14 b1_2_pnone_f245_p0_t1 b1_2_pnone_f245_p0_t10 b1_2_pnone_f245_p0_t11
 theorem b1_2_pnone_f245_p0_ok0 : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] []
     .z2_14_25 b1_2_pnone_f245_p0_b0 b1_2_pnone_f245_p0_t0 = true :=
 
   checkRestTreeAnalytic56_z2Split_eq b1_2_pnone_f245_p0_b1 b1_2_pnone_f245_p0_b10 b1_2_pnone_f245_p0_b11 (by decide +kernel) b1_2_pnone_f245_p0_ok1 b1_2_pnone_f245_p0_ok10 b1_2_pnone_f245_p0_ok11
+/-- Six-coordinate rational domain for upstream entry `b1_2_pnone_f245_box`. -/
 @[expose] noncomputable def b1_2_pnone_f245_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_pnone_f245_tree`. -/
 noncomputable abbrev b1_2_pnone_f245_tree : RestTree := b1_2_pnone_f245_p0_t0
 theorem b1_2_pnone_f245_ok : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25
     b1_2_pnone_f245_box b1_2_pnone_f245_tree = true :=
   b1_2_pnone_f245_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_2_p2_f45_dag0`. -/
 @[expose] noncomputable def b1_2_p2_f45_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_2_p2_f45_dags`. -/
 @[expose] noncomputable def b1_2_p2_f45_dags : List RestAnalyticSpec := [b1_2_p2_f45_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_2_p2_f45_p0_b0`. -/
 @[expose] noncomputable def b1_2_p2_f45_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p2_f45_p0_t0`. -/
 @[expose] noncomputable def b1_2_p2_f45_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(27897 : Int), 12499⟩ (
@@ -473,15 +643,22 @@ theorem b1_2_pnone_f245_ok : checkRestTreeAnalytic56 b1_2_pnone_f245_dags [.rad2
      .corner .rad2Gt2)) (
     .corner .rad2Gt2))
 theorem b1_2_p2_f45_p0_ok0 : checkRestTreeAnalytic56 b1_2_p2_f45_dags [.rad2Gt2] [] .z2_14_25 b1_2_p2_f45_p0_b0 b1_2_p2_f45_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_p2_f45_box`. -/
 @[expose] noncomputable def b1_2_p2_f45_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p2_f45_tree`. -/
 noncomputable abbrev b1_2_p2_f45_tree : RestTree := b1_2_p2_f45_p0_t0
 theorem b1_2_p2_f45_ok : checkRestTreeAnalytic56 b1_2_p2_f45_dags [.rad2Gt2] [] .z2_14_25
     b1_2_p2_f45_box b1_2_p2_f45_tree = true :=
   b1_2_p2_f45_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_2_p4_f25_dag0`. -/
 @[expose] noncomputable def b1_2_p4_f25_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_2_p4_f25_dags`. -/
 @[expose] noncomputable def b1_2_p4_f25_dags : List RestAnalyticSpec := [b1_2_p4_f25_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_2_p4_f25_p0_b0`. -/
 @[expose] noncomputable def b1_2_p4_f25_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p4_f25_p0_t0`. -/
 @[expose] noncomputable def b1_2_p4_f25_p0_t0 : RestTree :=
   .z2Split .p14 (
    .z2Split .p25 (
@@ -494,15 +671,22 @@ theorem b1_2_p2_f45_ok : checkRestTreeAnalytic56 b1_2_p2_f45_dags [.rad2Gt2] [] 
    .corner .rad2Gt2) (
    .corner .rad2Gt2)
 theorem b1_2_p4_f25_p0_ok0 : checkRestTreeAnalytic56 b1_2_p4_f25_dags [.rad2Gt2] [] .z2_14_25 b1_2_p4_f25_p0_b0 b1_2_p4_f25_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_p4_f25_box`. -/
 @[expose] noncomputable def b1_2_p4_f25_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p4_f25_tree`. -/
 noncomputable abbrev b1_2_p4_f25_tree : RestTree := b1_2_p4_f25_p0_t0
 theorem b1_2_p4_f25_ok : checkRestTreeAnalytic56 b1_2_p4_f25_dags [.rad2Gt2] [] .z2_14_25
     b1_2_p4_f25_box b1_2_p4_f25_tree = true :=
   b1_2_p4_f25_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_2_p24_f5_dag0`. -/
 @[expose] noncomputable def b1_2_p24_f5_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_2_p24_f5_dags`. -/
 @[expose] noncomputable def b1_2_p24_f5_dags : List RestAnalyticSpec := [b1_2_p24_f5_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_2_p24_f5_p0_b0`. -/
 @[expose] noncomputable def b1_2_p24_f5_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p24_f5_p0_t0`. -/
 @[expose] noncomputable def b1_2_p24_f5_p0_t0 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .bisect 2 ⟨(42787417 : Int), 15999999⟩ (
@@ -512,15 +696,22 @@ theorem b1_2_p4_f25_ok : checkRestTreeAnalytic56 b1_2_p4_f25_dags [.rad2Gt2] [] 
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b1_2_p24_f5_p0_ok0 : checkRestTreeAnalytic56 b1_2_p24_f5_dags [.rad2Gt2] [] .z2_14_25 b1_2_p24_f5_p0_b0 b1_2_p24_f5_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_p24_f5_box`. -/
 @[expose] noncomputable def b1_2_p24_f5_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p24_f5_tree`. -/
 noncomputable abbrev b1_2_p24_f5_tree : RestTree := b1_2_p24_f5_p0_t0
 theorem b1_2_p24_f5_ok : checkRestTreeAnalytic56 b1_2_p24_f5_dags [.rad2Gt2] [] .z2_14_25
     b1_2_p24_f5_box b1_2_p24_f5_tree = true :=
   b1_2_p24_f5_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b1_2_p25_f4_dag0`. -/
 @[expose] noncomputable def b1_2_p25_f4_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 true true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_2_p25_f4_dags`. -/
 @[expose] noncomputable def b1_2_p25_f4_dags : List RestAnalyticSpec := [b1_2_p25_f4_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_2_p25_f4_p0_b0`. -/
 @[expose] noncomputable def b1_2_p25_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p25_f4_p0_t0`. -/
 @[expose] noncomputable def b1_2_p25_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .z2Split .p25 (
@@ -532,58 +723,86 @@ theorem b1_2_p24_f5_ok : checkRestTreeAnalytic56 b1_2_p24_f5_dags [.rad2Gt2] [] 
     .corner .rad2Gt2) (
     .corner .rad2Gt2))
 theorem b1_2_p25_f4_p0_ok0 : checkRestTreeAnalytic56 b1_2_p25_f4_dags [.rad2Gt2] [] .z2_14_25 b1_2_p25_f4_p0_b0 b1_2_p25_f4_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_p25_f4_box`. -/
 @[expose] noncomputable def b1_2_p25_f4_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p25_f4_tree`. -/
 noncomputable abbrev b1_2_p25_f4_tree : RestTree := b1_2_p25_f4_p0_t0
 theorem b1_2_p25_f4_ok : checkRestTreeAnalytic56 b1_2_p25_f4_dags [.rad2Gt2] [] .z2_14_25
     b1_2_p25_f4_box b1_2_p25_f4_tree = true :=
   b1_2_p25_f4_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b1_2_p245_fbase_dag0`. -/
 @[expose] noncomputable def b1_2_p245_fbase_dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 2⟩, (vec6 true true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b1_2_p245_fbase_dags`. -/
 @[expose] noncomputable def b1_2_p245_fbase_dags : List RestAnalyticSpec := [b1_2_p245_fbase_dag0]
+/-- Six-coordinate rational domain for upstream entry `b1_2_p245_fbase_p0_b0`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_2_p245_fbase_p0_b1`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `b1_2_p245_fbase_p0_b2`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p245_fbase_p0_t2`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_t2 : RestTree :=
   .k2t 325 [⟨(1413283696593 : Int), 99999999999⟩, ⟨(14132836965931 : Int), 999999999999⟩, ⟨(6911799616543 : Int), 499999999999⟩, ⟨(2887090339107 : Int), 199999999999⟩]
 theorem b1_2_p245_fbase_p0_ok2 : checkRestTreeAnalytic56 b1_2_p245_fbase_dags [.rad2Gt2] [] .z2_14_25 b1_2_p245_fbase_p0_b2 b1_2_p245_fbase_p0_t2 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_p245_fbase_p0_b3`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p245_fbase_p0_t3`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_t3 : RestTree :=
   .dualChol 325 [⟨(3490508914673 : Int), 249999999999⟩, ⟨(13962035658693 : Int), 999999999999⟩, ⟨(67829644137 : Int), 4999999999⟩, ⟨(2869442137553 : Int), 199999999999⟩] (vec6Nat 8807 0 7289 0 0 6523)
 theorem b1_2_p245_fbase_p0_ok3 : checkRestTreeAnalytic56 b1_2_p245_fbase_dags [.rad2Gt2] [] .z2_14_25 b1_2_p245_fbase_p0_b3 b1_2_p245_fbase_p0_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_p245_fbase_p0_b4`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(83107417 : Int), 31999999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p245_fbase_p0_t4`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_t4 : RestTree :=
   .z2Split .p25 (
    .k2t 325 [⟨(554537028159 : Int), 39999999999⟩, ⟨(1732928212997 : Int), 124999999999⟩, ⟨(6788756206257 : Int), 499999999999⟩, ⟨(14143560414101 : Int), 999999999999⟩]) (
    .corner .rad2Gt2) (
    .corner .rad2Gt2)
 theorem b1_2_p245_fbase_p0_ok4 : checkRestTreeAnalytic56 b1_2_p245_fbase_dags [.rad2Gt2] [] .z2_14_25 b1_2_p245_fbase_p0_b4 b1_2_p245_fbase_p0_t4 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p245_fbase_p0_t1`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_t1 : RestTree := .z2Split .p25 b1_2_p245_fbase_p0_t2 b1_2_p245_fbase_p0_t3 b1_2_p245_fbase_p0_t4
 theorem b1_2_p245_fbase_p0_ok1 : checkRestTreeAnalytic56 b1_2_p245_fbase_dags [.rad2Gt2] []
     .z2_14_25 b1_2_p245_fbase_p0_b1 b1_2_p245_fbase_p0_t1 = true :=
 
   checkRestTreeAnalytic56_z2Split_eq b1_2_p245_fbase_p0_b2 b1_2_p245_fbase_p0_b3 b1_2_p245_fbase_p0_b4 (by decide +kernel) b1_2_p245_fbase_p0_ok2 b1_2_p245_fbase_p0_ok3 b1_2_p245_fbase_p0_ok4
+/-- Six-coordinate rational domain for upstream entry `b1_2_p245_fbase_p0_b5`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p245_fbase_p0_t5`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_t5 : RestTree :=
   .corner .rad2Gt2
 theorem b1_2_p245_fbase_p0_ok5 : checkRestTreeAnalytic56 b1_2_p245_fbase_dags [.rad2Gt2] [] .z2_14_25 b1_2_p245_fbase_p0_b5 b1_2_p245_fbase_p0_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b1_2_p245_fbase_p0_b6`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42787417 : Int), 15999999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p245_fbase_p0_t6`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_t6 : RestTree :=
   .corner .rad2Gt2
 theorem b1_2_p245_fbase_p0_ok6 : checkRestTreeAnalytic56 b1_2_p245_fbase_dags [.rad2Gt2] [] .z2_14_25 b1_2_p245_fbase_p0_b6 b1_2_p245_fbase_p0_t6 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p245_fbase_p0_t0`. -/
 @[expose] noncomputable def b1_2_p245_fbase_p0_t0 : RestTree := .z2Split .p25 b1_2_p245_fbase_p0_t1 b1_2_p245_fbase_p0_t5 b1_2_p245_fbase_p0_t6
 theorem b1_2_p245_fbase_p0_ok0 : checkRestTreeAnalytic56 b1_2_p245_fbase_dags [.rad2Gt2] []
     .z2_14_25 b1_2_p245_fbase_p0_b0 b1_2_p245_fbase_p0_t0 = true :=
 
   checkRestTreeAnalytic56_z2Split_eq b1_2_p245_fbase_p0_b1 b1_2_p245_fbase_p0_b5 b1_2_p245_fbase_p0_b6 (by decide +kernel) b1_2_p245_fbase_p0_ok1 b1_2_p245_fbase_p0_ok5 b1_2_p245_fbase_p0_ok6
+/-- Six-coordinate rational domain for upstream entry `b1_2_p245_fbase_box`. -/
 @[expose] noncomputable def b1_2_p245_fbase_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b1_2_p245_fbase_tree`. -/
 noncomputable abbrev b1_2_p245_fbase_tree : RestTree := b1_2_p245_fbase_p0_t0
 theorem b1_2_p245_fbase_ok : checkRestTreeAnalytic56 b1_2_p245_fbase_dags [.rad2Gt2] [] .z2_14_25
     b1_2_p245_fbase_box b1_2_p245_fbase_tree = true :=
   b1_2_p245_fbase_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b0_0_pnone_f245_dag0`. -/
 @[expose] noncomputable def b0_0_pnone_f245_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_0_pnone_f245_dags`. -/
 @[expose] noncomputable def b0_0_pnone_f245_dags : List RestAnalyticSpec := [b0_0_pnone_f245_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_0_pnone_f245_p0_b0`. -/
 @[expose] noncomputable def b0_0_pnone_f245_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_pnone_f245_p0_t0`. -/
 @[expose] noncomputable def b0_0_pnone_f245_p0_t0 : RestTree :=
   .z2Split .p14 (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -592,29 +811,43 @@ theorem b1_2_p245_fbase_ok : checkRestTreeAnalytic56 b1_2_p245_fbase_dags [.rad2
    .corner .rad2Gt2) (
    .corner .rad2Gt2)
 theorem b0_0_pnone_f245_p0_ok0 : checkRestTreeAnalytic56 b0_0_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b0_0_pnone_f245_p0_b0 b0_0_pnone_f245_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_0_pnone_f245_box`. -/
 @[expose] noncomputable def b0_0_pnone_f245_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_pnone_f245_tree`. -/
 noncomputable abbrev b0_0_pnone_f245_tree : RestTree := b0_0_pnone_f245_p0_t0
 theorem b0_0_pnone_f245_ok : checkRestTreeAnalytic56 b0_0_pnone_f245_dags [.rad2Gt2] [] .z2_14_25
     b0_0_pnone_f245_box b0_0_pnone_f245_tree = true :=
   b0_0_pnone_f245_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_0_p2_f45_dag0`. -/
 @[expose] noncomputable def b0_0_p2_f45_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_0_p2_f45_dags`. -/
 @[expose] noncomputable def b0_0_p2_f45_dags : List RestAnalyticSpec := [b0_0_p2_f45_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_0_p2_f45_p0_b0`. -/
 @[expose] noncomputable def b0_0_p2_f45_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_p2_f45_p0_t0`. -/
 @[expose] noncomputable def b0_0_p2_f45_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .k2t 0 [⟨(128990955373 : Int), 7812499999⟩, ⟨(3302168457549 : Int), 199999999999⟩, ⟨(214706614663 : Int), 15624999999⟩, ⟨(2359802054943 : Int), 124999999999⟩]) (
    .quad 0 [⟨(1755251737789 : Int), 99999999999⟩, ⟨(17552517377891 : Int), 999999999999⟩, ⟨(14874484705451 : Int), 999999999999⟩, ⟨(1987288195883 : Int), 99999999999⟩])
 theorem b0_0_p2_f45_p0_ok0 : checkRestTreeAnalytic56 b0_0_p2_f45_dags [.rad2Gt2] [] .z2_14_25 b0_0_p2_f45_p0_b0 b0_0_p2_f45_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_0_p2_f45_box`. -/
 @[expose] noncomputable def b0_0_p2_f45_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_p2_f45_tree`. -/
 noncomputable abbrev b0_0_p2_f45_tree : RestTree := b0_0_p2_f45_p0_t0
 theorem b0_0_p2_f45_ok : checkRestTreeAnalytic56 b0_0_p2_f45_dags [.rad2Gt2] [] .z2_14_25
     b0_0_p2_f45_box b0_0_p2_f45_tree = true :=
   b0_0_p2_f45_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_0_p4_f25_dag0`. -/
 @[expose] noncomputable def b0_0_p4_f25_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_0_p4_f25_dags`. -/
 @[expose] noncomputable def b0_0_p4_f25_dags : List RestAnalyticSpec := [b0_0_p4_f25_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_0_p4_f25_p0_b0`. -/
 @[expose] noncomputable def b0_0_p4_f25_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_p4_f25_p0_t0`. -/
 @[expose] noncomputable def b0_0_p4_f25_p0_t0 : RestTree :=
   .z2Split .p14 (
    .z2Split .p14 (
@@ -624,53 +857,83 @@ theorem b0_0_p2_f45_ok : checkRestTreeAnalytic56 b0_0_p2_f45_dags [.rad2Gt2] [] 
    .corner .rad2Gt2) (
    .corner .rad2Gt2)
 theorem b0_0_p4_f25_p0_ok0 : checkRestTreeAnalytic56 b0_0_p4_f25_dags [.rad2Gt2] [] .z2_14_25 b0_0_p4_f25_p0_b0 b0_0_p4_f25_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_0_p4_f25_box`. -/
 @[expose] noncomputable def b0_0_p4_f25_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_p4_f25_tree`. -/
 noncomputable abbrev b0_0_p4_f25_tree : RestTree := b0_0_p4_f25_p0_t0
 theorem b0_0_p4_f25_ok : checkRestTreeAnalytic56 b0_0_p4_f25_dags [.rad2Gt2] [] .z2_14_25
     b0_0_p4_f25_box b0_0_p4_f25_tree = true :=
   b0_0_p4_f25_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_0_p24_f5_dag0`. -/
 @[expose] noncomputable def b0_0_p24_f5_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_0_p24_f5_dags`. -/
 @[expose] noncomputable def b0_0_p24_f5_dags : List RestAnalyticSpec := [b0_0_p24_f5_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_0_p24_f5_p0_b0`. -/
 @[expose] noncomputable def b0_0_p24_f5_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_p24_f5_p0_t0`. -/
 @[expose] noncomputable def b0_0_p24_f5_p0_t0 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .k2t 1 [⟨(15248725786451 : Int), 999999999999⟩, ⟨(3812181446613 : Int), 249999999999⟩, ⟨(14248579058391 : Int), 999999999999⟩, ⟨(4046798665593 : Int), 249999999999⟩]) (
    .corner .rad2Gt2)
 theorem b0_0_p24_f5_p0_ok0 : checkRestTreeAnalytic56 b0_0_p24_f5_dags [.rad2Gt2] [] .z2_14_25 b0_0_p24_f5_p0_b0 b0_0_p24_f5_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_0_p24_f5_box`. -/
 @[expose] noncomputable def b0_0_p24_f5_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_p24_f5_tree`. -/
 noncomputable abbrev b0_0_p24_f5_tree : RestTree := b0_0_p24_f5_p0_t0
 theorem b0_0_p24_f5_ok : checkRestTreeAnalytic56 b0_0_p24_f5_dags [.rad2Gt2] [] .z2_14_25
     b0_0_p24_f5_box b0_0_p24_f5_tree = true :=
   b0_0_p24_f5_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_0_p25_f4_dag0`. -/
 @[expose] noncomputable def b0_0_p25_f4_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_0_p25_f4_dags`. -/
 @[expose] noncomputable def b0_0_p25_f4_dags : List RestAnalyticSpec := [b0_0_p25_f4_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_0_p25_f4_p0_b0`. -/
 @[expose] noncomputable def b0_0_p25_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_p25_f4_p0_t0`. -/
 @[expose] noncomputable def b0_0_p25_f4_p0_t0 : RestTree :=
   .k2t 0 [⟨(3942520781437 : Int), 249999999999⟩, ⟨(15770083125749 : Int), 999999999999⟩, ⟨(2777071391933 : Int), 199999999999⟩, ⟨(4363111745709 : Int), 249999999999⟩]
 theorem b0_0_p25_f4_p0_ok0 : checkRestTreeAnalytic56 b0_0_p25_f4_dags [.rad2Gt2] [] .z2_14_25 b0_0_p25_f4_p0_b0 b0_0_p25_f4_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_0_p25_f4_box`. -/
 @[expose] noncomputable def b0_0_p25_f4_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_p25_f4_tree`. -/
 noncomputable abbrev b0_0_p25_f4_tree : RestTree := b0_0_p25_f4_p0_t0
 theorem b0_0_p25_f4_ok : checkRestTreeAnalytic56 b0_0_p25_f4_dags [.rad2Gt2] [] .z2_14_25
     b0_0_p25_f4_box b0_0_p25_f4_tree = true :=
   b0_0_p25_f4_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b0_0_p245_fbase_dag0`. -/
 @[expose] noncomputable def b0_0_p245_fbase_dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true true), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_0_p245_fbase_dags`. -/
 @[expose] noncomputable def b0_0_p245_fbase_dags : List RestAnalyticSpec := [b0_0_p245_fbase_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_0_p245_fbase_p0_b0`. -/
 @[expose] noncomputable def b0_0_p245_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_p245_fbase_p0_t0`. -/
 @[expose] noncomputable def b0_0_p245_fbase_p0_t0 : RestTree :=
   .k2t 261 [⟨(14586099061243 : Int), 999999999999⟩, ⟨(3646524765311 : Int), 249999999999⟩, ⟨(14331789395763 : Int), 999999999999⟩, ⟨(14836050160481 : Int), 999999999999⟩]
 theorem b0_0_p245_fbase_p0_ok0 : checkRestTreeAnalytic56 b0_0_p245_fbase_dags [.rad2Gt2] [] .z2_14_25 b0_0_p245_fbase_p0_b0 b0_0_p245_fbase_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_0_p245_fbase_box`. -/
 @[expose] noncomputable def b0_0_p245_fbase_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_0_p245_fbase_tree`. -/
 noncomputable abbrev b0_0_p245_fbase_tree : RestTree := b0_0_p245_fbase_p0_t0
 theorem b0_0_p245_fbase_ok : checkRestTreeAnalytic56 b0_0_p245_fbase_dags [.rad2Gt2] [] .z2_14_25
     b0_0_p245_fbase_box b0_0_p245_fbase_tree = true :=
   b0_0_p245_fbase_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b0_1_pnone_f245_dag0`. -/
 @[expose] noncomputable def b0_1_pnone_f245_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_1_pnone_f245_dags`. -/
 @[expose] noncomputable def b0_1_pnone_f245_dags : List RestAnalyticSpec := [b0_1_pnone_f245_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_1_pnone_f245_p0_b0`. -/
 @[expose] noncomputable def b0_1_pnone_f245_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_pnone_f245_p0_t0`. -/
 @[expose] noncomputable def b0_1_pnone_f245_p0_t0 : RestTree :=
   .bisect 1 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -690,15 +953,22 @@ theorem b0_0_p245_fbase_ok : checkRestTreeAnalytic56 b0_0_p245_fbase_dags [.rad2
      .corner .rad2Gt2))) (
    .corner .rad2Gt2)
 theorem b0_1_pnone_f245_p0_ok0 : checkRestTreeAnalytic56 b0_1_pnone_f245_dags [.rad2Gt2] [] .id b0_1_pnone_f245_p0_b0 b0_1_pnone_f245_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_1_pnone_f245_box`. -/
 @[expose] noncomputable def b0_1_pnone_f245_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_pnone_f245_tree`. -/
 noncomputable abbrev b0_1_pnone_f245_tree : RestTree := b0_1_pnone_f245_p0_t0
 theorem b0_1_pnone_f245_ok : checkRestTreeAnalytic56 b0_1_pnone_f245_dags [.rad2Gt2] [] .id
     b0_1_pnone_f245_box b0_1_pnone_f245_tree = true :=
   b0_1_pnone_f245_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_1_p2_f45_dag0`. -/
 @[expose] noncomputable def b0_1_p2_f45_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_1_p2_f45_dags`. -/
 @[expose] noncomputable def b0_1_p2_f45_dags : List RestAnalyticSpec := [b0_1_p2_f45_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_1_p2_f45_p0_b0`. -/
 @[expose] noncomputable def b0_1_p2_f45_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p2_f45_p0_t0`. -/
 @[expose] noncomputable def b0_1_p2_f45_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(27897 : Int), 12499⟩ (
@@ -712,15 +982,22 @@ theorem b0_1_pnone_f245_ok : checkRestTreeAnalytic56 b0_1_pnone_f245_dags [.rad2
      .corner .rad2Gt2)) (
     .corner .rad2Gt2))
 theorem b0_1_p2_f45_p0_ok0 : checkRestTreeAnalytic56 b0_1_p2_f45_dags [.rad2Gt2] [] .id b0_1_p2_f45_p0_b0 b0_1_p2_f45_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_1_p2_f45_box`. -/
 @[expose] noncomputable def b0_1_p2_f45_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p2_f45_tree`. -/
 noncomputable abbrev b0_1_p2_f45_tree : RestTree := b0_1_p2_f45_p0_t0
 theorem b0_1_p2_f45_ok : checkRestTreeAnalytic56 b0_1_p2_f45_dags [.rad2Gt2] [] .id b0_1_p2_f45_box
     b0_1_p2_f45_tree = true :=
   b0_1_p2_f45_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_1_p4_f25_dag0`. -/
 @[expose] noncomputable def b0_1_p4_f25_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_1_p4_f25_dags`. -/
 @[expose] noncomputable def b0_1_p4_f25_dags : List RestAnalyticSpec := [b0_1_p4_f25_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_1_p4_f25_p0_b0`. -/
 @[expose] noncomputable def b0_1_p4_f25_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p4_f25_p0_t0`. -/
 @[expose] noncomputable def b0_1_p4_f25_p0_t0 : RestTree :=
   .bisect 1 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(27897 : Int), 12499⟩ (
@@ -734,15 +1011,22 @@ theorem b0_1_p2_f45_ok : checkRestTreeAnalytic56 b0_1_p2_f45_dags [.rad2Gt2] [] 
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b0_1_p4_f25_p0_ok0 : checkRestTreeAnalytic56 b0_1_p4_f25_dags [.rad2Gt2] [] .id b0_1_p4_f25_p0_b0 b0_1_p4_f25_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_1_p4_f25_box`. -/
 @[expose] noncomputable def b0_1_p4_f25_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p4_f25_tree`. -/
 noncomputable abbrev b0_1_p4_f25_tree : RestTree := b0_1_p4_f25_p0_t0
 theorem b0_1_p4_f25_ok : checkRestTreeAnalytic56 b0_1_p4_f25_dags [.rad2Gt2] [] .id b0_1_p4_f25_box
     b0_1_p4_f25_tree = true :=
   b0_1_p4_f25_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_1_p5_f24_dag0`. -/
 @[expose] noncomputable def b0_1_p5_f24_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_1_p5_f24_dags`. -/
 @[expose] noncomputable def b0_1_p5_f24_dags : List RestAnalyticSpec := [b0_1_p5_f24_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_1_p5_f24_p0_b0`. -/
 @[expose] noncomputable def b0_1_p5_f24_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p5_f24_p0_t0`. -/
 @[expose] noncomputable def b0_1_p5_f24_p0_t0 : RestTree :=
   .bisect 1 ⟨(27897 : Int), 12499⟩ (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -754,15 +1038,22 @@ theorem b0_1_p4_f25_ok : checkRestTreeAnalytic56 b0_1_p4_f25_dags [.rad2Gt2] [] 
      .corner .rad2Gt2))) (
    .corner .rad2Gt2)
 theorem b0_1_p5_f24_p0_ok0 : checkRestTreeAnalytic56 b0_1_p5_f24_dags [.rad2Gt2] [] .id b0_1_p5_f24_p0_b0 b0_1_p5_f24_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_1_p5_f24_box`. -/
 @[expose] noncomputable def b0_1_p5_f24_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p5_f24_tree`. -/
 noncomputable abbrev b0_1_p5_f24_tree : RestTree := b0_1_p5_f24_p0_t0
 theorem b0_1_p5_f24_ok : checkRestTreeAnalytic56 b0_1_p5_f24_dags [.rad2Gt2] [] .id b0_1_p5_f24_box
     b0_1_p5_f24_tree = true :=
   b0_1_p5_f24_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_1_p24_f5_dag0`. -/
 @[expose] noncomputable def b0_1_p24_f5_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_1_p24_f5_dags`. -/
 @[expose] noncomputable def b0_1_p24_f5_dags : List RestAnalyticSpec := [b0_1_p24_f5_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_1_p24_f5_p0_b0`. -/
 @[expose] noncomputable def b0_1_p24_f5_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p24_f5_p0_t0`. -/
 @[expose] noncomputable def b0_1_p24_f5_p0_t0 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(42787417 : Int), 15999999⟩ (
@@ -770,15 +1061,22 @@ theorem b0_1_p5_f24_ok : checkRestTreeAnalytic56 b0_1_p5_f24_dags [.rad2Gt2] [] 
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b0_1_p24_f5_p0_ok0 : checkRestTreeAnalytic56 b0_1_p24_f5_dags [.rad2Gt2] [] .id b0_1_p24_f5_p0_b0 b0_1_p24_f5_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_1_p24_f5_box`. -/
 @[expose] noncomputable def b0_1_p24_f5_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p24_f5_tree`. -/
 noncomputable abbrev b0_1_p24_f5_tree : RestTree := b0_1_p24_f5_p0_t0
 theorem b0_1_p24_f5_ok : checkRestTreeAnalytic56 b0_1_p24_f5_dags [.rad2Gt2] [] .id b0_1_p24_f5_box
     b0_1_p24_f5_tree = true :=
   b0_1_p24_f5_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_1_p25_f4_dag0`. -/
 @[expose] noncomputable def b0_1_p25_f4_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_1_p25_f4_dags`. -/
 @[expose] noncomputable def b0_1_p25_f4_dags : List RestAnalyticSpec := [b0_1_p25_f4_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_1_p25_f4_p0_b0`. -/
 @[expose] noncomputable def b0_1_p25_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p25_f4_p0_t0`. -/
 @[expose] noncomputable def b0_1_p25_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 5 ⟨(42787417 : Int), 15999999⟩ (
@@ -786,15 +1084,22 @@ theorem b0_1_p24_f5_ok : checkRestTreeAnalytic56 b0_1_p24_f5_dags [.rad2Gt2] [] 
     .corner .rad2Gt2)) (
    .k2t 0 [⟨(16439980174621 : Int), 999999999999⟩, ⟨(8219990087311 : Int), 499999999999⟩, ⟨(14954882472001 : Int), 999999999999⟩, ⟨(8900805954133 : Int), 499999999999⟩])
 theorem b0_1_p25_f4_p0_ok0 : checkRestTreeAnalytic56 b0_1_p25_f4_dags [.rad2Gt2] [] .id b0_1_p25_f4_p0_b0 b0_1_p25_f4_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_1_p25_f4_box`. -/
 @[expose] noncomputable def b0_1_p25_f4_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p25_f4_tree`. -/
 noncomputable abbrev b0_1_p25_f4_tree : RestTree := b0_1_p25_f4_p0_t0
 theorem b0_1_p25_f4_ok : checkRestTreeAnalytic56 b0_1_p25_f4_dags [.rad2Gt2] [] .id b0_1_p25_f4_box
     b0_1_p25_f4_tree = true :=
   b0_1_p25_f4_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_1_p45_f2_dag0`. -/
 @[expose] noncomputable def b0_1_p45_f2_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_1_p45_f2_dags`. -/
 @[expose] noncomputable def b0_1_p45_f2_dags : List RestAnalyticSpec := [b0_1_p45_f2_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_1_p45_f2_p0_b0`. -/
 @[expose] noncomputable def b0_1_p45_f2_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p45_f2_p0_t0`. -/
 @[expose] noncomputable def b0_1_p45_f2_p0_t0 : RestTree :=
   .bisect 1 ⟨(27897 : Int), 12499⟩ (
    .bisect 1 ⟨(52897 : Int), 24999⟩ (
@@ -802,15 +1107,23 @@ theorem b0_1_p25_f4_ok : checkRestTreeAnalytic56 b0_1_p25_f4_dags [.rad2Gt2] [] 
     .k2t 1 [⟨(3867627904647 : Int), 249999999999⟩, ⟨(15470511618589 : Int), 999999999999⟩, ⟨(14227125082293 : Int), 999999999999⟩, ⟨(16621142300533 : Int), 999999999999⟩])) (
    .corner .rad2Gt2)
 theorem b0_1_p45_f2_p0_ok0 : checkRestTreeAnalytic56 b0_1_p45_f2_dags [.rad2Gt2] [] .id b0_1_p45_f2_p0_b0 b0_1_p45_f2_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_1_p45_f2_box`. -/
 @[expose] noncomputable def b0_1_p45_f2_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p45_f2_tree`. -/
 noncomputable abbrev b0_1_p45_f2_tree : RestTree := b0_1_p45_f2_p0_t0
 theorem b0_1_p45_f2_ok : checkRestTreeAnalytic56 b0_1_p45_f2_dags [.rad2Gt2] [] .id b0_1_p45_f2_box
     b0_1_p45_f2_tree = true :=
   b0_1_p45_f2_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b0_1_p245_fbase_dag0`. -/
 @[expose] noncomputable def b0_1_p245_fbase_dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 2⟩, (vec6 false true true true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_1_p245_fbase_dags`. -/
 @[expose] noncomputable def b0_1_p245_fbase_dags : List RestAnalyticSpec := [b0_1_p245_fbase_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_1_p245_fbase_p0_b0`. -/
 @[expose] noncomputable def b0_1_p245_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p245_fbase_p0_t0`. -/
 @[expose] noncomputable def b0_1_p245_fbase_p0_t0 : RestTree :=
   .bisect 5 ⟨(42787417 : Int), 15999999⟩ (
    .bisect 5 ⟨(83107417 : Int), 31999999⟩ (
@@ -820,16 +1133,26 @@ theorem b0_1_p45_f2_ok : checkRestTreeAnalytic56 b0_1_p45_f2_dags [.rad2Gt2] [] 
      .corner .rad2Gt2))) (
    .corner .rad2Gt2)
 theorem b0_1_p245_fbase_p0_ok0 : checkRestTreeAnalytic56 b0_1_p245_fbase_dags [.rad2Gt2] [] .id b0_1_p245_fbase_p0_b0 b0_1_p245_fbase_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_1_p245_fbase_box`. -/
 @[expose] noncomputable def b0_1_p245_fbase_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_1_p245_fbase_tree`. -/
 noncomputable abbrev b0_1_p245_fbase_tree : RestTree := b0_1_p245_fbase_p0_t0
 theorem b0_1_p245_fbase_ok : checkRestTreeAnalytic56 b0_1_p245_fbase_dags [.rad2Gt2] [] .id
     b0_1_p245_fbase_box b0_1_p245_fbase_tree = true :=
   b0_1_p245_fbase_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b0_2_pnone_f245_dag0`. -/
 @[expose] noncomputable def b0_2_pnone_f245_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Target expression for the residual inequality checker for upstream entry
+`b0_2_pnone_f245_dag1`. -/
 @[expose] noncomputable def b0_2_pnone_f245_dag1 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_2_pnone_f245_dags`. -/
 @[expose] noncomputable def b0_2_pnone_f245_dags : List RestAnalyticSpec := [b0_2_pnone_f245_dag0, b0_2_pnone_f245_dag1]
+/-- Six-coordinate rational domain for upstream entry `b0_2_pnone_f245_p0_b0`. -/
 @[expose] noncomputable def b0_2_pnone_f245_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_pnone_f245_p0_t0`. -/
 @[expose] noncomputable def b0_2_pnone_f245_p0_t0 : RestTree :=
   .z2Split .p14 (
    .bisect 3 ⟨(27897 : Int), 12499⟩ (
@@ -849,15 +1172,22 @@ theorem b0_1_p245_fbase_ok : checkRestTreeAnalytic56 b0_1_p245_fbase_dags [.rad2
    .corner .rad2Gt2) (
    .corner .rad2Gt2)
 theorem b0_2_pnone_f245_p0_ok0 : checkRestTreeAnalytic56 b0_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25 b0_2_pnone_f245_p0_b0 b0_2_pnone_f245_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_2_pnone_f245_box`. -/
 @[expose] noncomputable def b0_2_pnone_f245_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_pnone_f245_tree`. -/
 noncomputable abbrev b0_2_pnone_f245_tree : RestTree := b0_2_pnone_f245_p0_t0
 theorem b0_2_pnone_f245_ok : checkRestTreeAnalytic56 b0_2_pnone_f245_dags [.rad2Gt2] [] .z2_14_25
     b0_2_pnone_f245_box b0_2_pnone_f245_tree = true :=
   b0_2_pnone_f245_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_2_p2_f45_dag0`. -/
 @[expose] noncomputable def b0_2_p2_f45_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_2_p2_f45_dags`. -/
 @[expose] noncomputable def b0_2_p2_f45_dags : List RestAnalyticSpec := [b0_2_p2_f45_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_2_p2_f45_p0_b0`. -/
 @[expose] noncomputable def b0_2_p2_f45_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_p2_f45_p0_t0`. -/
 @[expose] noncomputable def b0_2_p2_f45_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .bisect 4 ⟨(27897 : Int), 12499⟩ (
@@ -873,15 +1203,22 @@ theorem b0_2_pnone_f245_ok : checkRestTreeAnalytic56 b0_2_pnone_f245_dags [.rad2
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b0_2_p2_f45_p0_ok0 : checkRestTreeAnalytic56 b0_2_p2_f45_dags [.rad2Gt2] [] .z2_14_25 b0_2_p2_f45_p0_b0 b0_2_p2_f45_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_2_p2_f45_box`. -/
 @[expose] noncomputable def b0_2_p2_f45_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_p2_f45_tree`. -/
 noncomputable abbrev b0_2_p2_f45_tree : RestTree := b0_2_p2_f45_p0_t0
 theorem b0_2_p2_f45_ok : checkRestTreeAnalytic56 b0_2_p2_f45_dags [.rad2Gt2] [] .z2_14_25
     b0_2_p2_f45_box b0_2_p2_f45_tree = true :=
   b0_2_p2_f45_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_2_p4_f25_dag0`. -/
 @[expose] noncomputable def b0_2_p4_f25_dag0 : RestAnalyticSpec := .deriv ⟨1, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_2_p4_f25_dags`. -/
 @[expose] noncomputable def b0_2_p4_f25_dags : List RestAnalyticSpec := [b0_2_p4_f25_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_2_p4_f25_p0_b0`. -/
 @[expose] noncomputable def b0_2_p4_f25_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_p4_f25_p0_t0`. -/
 @[expose] noncomputable def b0_2_p4_f25_p0_t0 : RestTree :=
   .z2Split .p14 (
    .z2Split .p25 (
@@ -897,15 +1234,22 @@ theorem b0_2_p2_f45_ok : checkRestTreeAnalytic56 b0_2_p2_f45_dags [.rad2Gt2] [] 
    .corner .rad2Gt2) (
    .corner .rad2Gt2)
 theorem b0_2_p4_f25_p0_ok0 : checkRestTreeAnalytic56 b0_2_p4_f25_dags [.rad2Gt2] [] .z2_14_25 b0_2_p4_f25_p0_b0 b0_2_p4_f25_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_2_p4_f25_box`. -/
 @[expose] noncomputable def b0_2_p4_f25_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_p4_f25_tree`. -/
 noncomputable abbrev b0_2_p4_f25_tree : RestTree := b0_2_p4_f25_p0_t0
 theorem b0_2_p4_f25_ok : checkRestTreeAnalytic56 b0_2_p4_f25_dags [.rad2Gt2] [] .z2_14_25
     b0_2_p4_f25_box b0_2_p4_f25_tree = true :=
   b0_2_p4_f25_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_2_p24_f5_dag0`. -/
 @[expose] noncomputable def b0_2_p24_f5_dag0 : RestAnalyticSpec := .deriv ⟨4, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_2_p24_f5_dags`. -/
 @[expose] noncomputable def b0_2_p24_f5_dags : List RestAnalyticSpec := [b0_2_p24_f5_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_2_p24_f5_p0_b0`. -/
 @[expose] noncomputable def b0_2_p24_f5_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_p24_f5_p0_t0`. -/
 @[expose] noncomputable def b0_2_p24_f5_p0_t0 : RestTree :=
   .bisect 4 ⟨(27897 : Int), 12499⟩ (
    .bisect 2 ⟨(42787417 : Int), 15999999⟩ (
@@ -917,15 +1261,22 @@ theorem b0_2_p4_f25_ok : checkRestTreeAnalytic56 b0_2_p4_f25_dags [.rad2Gt2] [] 
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b0_2_p24_f5_p0_ok0 : checkRestTreeAnalytic56 b0_2_p24_f5_dags [.rad2Gt2] [] .z2_14_25 b0_2_p24_f5_p0_b0 b0_2_p24_f5_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_2_p24_f5_box`. -/
 @[expose] noncomputable def b0_2_p24_f5_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_p24_f5_tree`. -/
 noncomputable abbrev b0_2_p24_f5_tree : RestTree := b0_2_p24_f5_p0_t0
 theorem b0_2_p24_f5_ok : checkRestTreeAnalytic56 b0_2_p24_f5_dags [.rad2Gt2] [] .z2_14_25
     b0_2_p24_f5_box b0_2_p24_f5_tree = true :=
   b0_2_p24_f5_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry `b0_2_p25_f4_dag0`. -/
 @[expose] noncomputable def b0_2_p25_f4_dag0 : RestAnalyticSpec := .deriv ⟨3, by decide⟩ (⟨⟨(1 : Int), 2⟩, (vec6 false true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_2_p25_f4_dags`. -/
 @[expose] noncomputable def b0_2_p25_f4_dags : List RestAnalyticSpec := [b0_2_p25_f4_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_2_p25_f4_p0_b0`. -/
 @[expose] noncomputable def b0_2_p25_f4_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_p25_f4_p0_t0`. -/
 @[expose] noncomputable def b0_2_p25_f4_p0_t0 : RestTree :=
   .bisect 3 ⟨(27897 : Int), 12499⟩ (
    .z2Split .p25 (
@@ -936,15 +1287,23 @@ theorem b0_2_p24_f5_ok : checkRestTreeAnalytic56 b0_2_p24_f5_dags [.rad2Gt2] [] 
     .corner .rad2Gt2)) (
    .corner .rad2Gt2)
 theorem b0_2_p25_f4_p0_ok0 : checkRestTreeAnalytic56 b0_2_p25_f4_dags [.rad2Gt2] [] .z2_14_25 b0_2_p25_f4_p0_b0 b0_2_p25_f4_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_2_p25_f4_box`. -/
 @[expose] noncomputable def b0_2_p25_f4_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_p25_f4_tree`. -/
 noncomputable abbrev b0_2_p25_f4_tree : RestTree := b0_2_p25_f4_p0_t0
 theorem b0_2_p25_f4_ok : checkRestTreeAnalytic56 b0_2_p25_f4_dags [.rad2Gt2] [] .z2_14_25
     b0_2_p25_f4_box b0_2_p25_f4_tree = true :=
   b0_2_p25_f4_p0_ok0
 
+/-- Target expression for the residual inequality checker for upstream entry
+`b0_2_p245_fbase_dag0`. -/
 @[expose] noncomputable def b0_2_p245_fbase_dag0 : RestAnalyticSpec := .gamma4 (⟨⟨(1 : Int), 2⟩, (vec6 false true false true true false), ⟨(445813 : Int), 9999999⟩, ⟨(-112061 : Int), 1999999⟩, false⟩)
+/-- Ordered target expressions for the residual inequality checker for upstream entry
+`b0_2_p245_fbase_dags`. -/
 @[expose] noncomputable def b0_2_p245_fbase_dags : List RestAnalyticSpec := [b0_2_p245_fbase_dag0]
+/-- Six-coordinate rational domain for upstream entry `b0_2_p245_fbase_p0_b0`. -/
 @[expose] noncomputable def b0_2_p245_fbase_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_p245_fbase_p0_t0`. -/
 @[expose] noncomputable def b0_2_p245_fbase_p0_t0 : RestTree :=
   .z2Split .p25 (
    .z2Split .p25 (
@@ -958,7 +1317,9 @@ theorem b0_2_p25_f4_ok : checkRestTreeAnalytic56 b0_2_p25_f4_dags [.rad2Gt2] [] 
    .corner .rad2Gt2) (
    .corner .rad2Gt2)
 theorem b0_2_p245_fbase_p0_ok0 : checkRestTreeAnalytic56 b0_2_p245_fbase_dags [.rad2Gt2] [] .z2_14_25 b0_2_p245_fbase_p0_b0 b0_2_p245_fbase_p0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `b0_2_p245_fbase_box`. -/
 @[expose] noncomputable def b0_2_p245_fbase_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22627417 : Int), 7999999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `b0_2_p245_fbase_tree`. -/
 noncomputable abbrev b0_2_p245_fbase_tree : RestTree := b0_2_p245_fbase_p0_t0
 theorem b0_2_p245_fbase_ok : checkRestTreeAnalytic56 b0_2_p245_fbase_dags [.rad2Gt2] [] .z2_14_25
     b0_2_p245_fbase_box b0_2_p245_fbase_tree = true :=

@@ -26,16 +26,20 @@ public import LeanPool.Kepler.Nli.Engines.LpCompact.FlatCoreV2
 namespace Kepler.Nli.Engines.LpCompact
 
 
+/-- Packed zero vector for the natural-number interval leaf. -/
 def sVecZeroN : SVec6 := ⟨.zero, .zero, .zero, .zero, .zero, .zero⟩
 
 /-! ## 1. Pure-`Nat` Sign-Magnitude Integer `SN` -/
 
+/-- Signed magnitude used in the natural-number implementation of the leaf checker. -/
 inductive SN where
   | pos (n : Nat)
   | neg (n : Nat)
 
+/-- Zero in the signed-magnitude representation. -/
 @[inline] def snZero : SN := .pos Nat.zero
 
+/-- Add two signed magnitudes with exact cancellation. -/
 def snAdd (x y : SN) : SN :=
   SN.casesOn x
     (fun a => SN.casesOn y
@@ -45,6 +49,7 @@ def snAdd (x y : SN) : SN :=
       (fun b => Bool.casesOn (Nat.ble a b) (.neg (Nat.sub a b)) (.pos (Nat.sub b a)))
       (fun b => .neg (Nat.add a b)))
 
+/-- Subtract two signed magnitudes with exact cancellation. -/
 def snSub (x y : SN) : SN :=
   SN.casesOn x
     (fun a => SN.casesOn y
@@ -54,14 +59,17 @@ def snSub (x y : SN) : SN :=
       (fun b => .neg (Nat.add a b))
       (fun b => Bool.casesOn (Nat.ble a b) (.neg (Nat.sub a b)) (.pos (Nat.sub b a))))
 
+/-- Multiply signed magnitudes by combining their signs and magnitudes. -/
 def snMul (x y : SN) : SN :=
   SN.casesOn x
     (fun a => SN.casesOn y (fun b => .pos (Nat.mul a b)) (fun b => .neg (Nat.mul a b)))
     (fun a => SN.casesOn y (fun b => .neg (Nat.mul a b)) (fun b => .pos (Nat.mul a b)))
 
+/-- Multiply a signed magnitude by a natural scaling factor. -/
 def snMulNat (x : SN) (k : Nat) : SN :=
   SN.casesOn x (fun a => .pos (Nat.mul a k)) (fun a => .neg (Nat.mul a k))
 
+/-- Extract the magnitude of the signed value. -/
 @[inline] def snAbs (x : SN) : Nat :=
   SN.casesOn x (fun a => a) (fun a => a)
 
@@ -111,15 +119,19 @@ def snBracketRes (target sLo sHi : SN) : Nat :=
   let d2 := snSubPos sHi target
   Bool.casesOn (Nat.ble d1 d2) d1 d2
 
+/-- Round division of natural magnitudes upward. -/
 @[inline] def snNatCeilDiv (a b : Nat) : Nat :=
   Bool.casesOn (Nat.beq a Nat.zero) (Nat.div (Nat.add (Nat.sub a (Nat.succ Nat.zero)) b) b) Nat.zero
 
+/-- Round upward after division by two to the power 56. -/
 @[inline] def snNatCeilShift56 (a : Nat) : Nat :=
   Bool.casesOn (Nat.beq a Nat.zero) (Nat.add (Nat.shiftRight (Nat.sub a (Nat.succ Nat.zero)) 56) (Nat.succ Nat.zero)) Nat.zero
 
+/-- Round upward after division by two to the power 113. -/
 @[inline] def snNatCeilShift113 (a : Nat) : Nat :=
   Bool.casesOn (Nat.beq a Nat.zero) (Nat.add (Nat.shiftRight (Nat.sub a (Nat.succ Nat.zero)) 113) (Nat.succ Nat.zero)) Nat.zero
 
+/-- Extract the lower interval endpoint as a signed magnitude. -/
 @[inline] def siLoSN (I : SI) : SN :=
   SI.casesOn I (.pos Nat.zero) (fun a _ => .pos a) (fun a _ => .neg a) (fun a _ => .neg a)
 
@@ -140,9 +152,11 @@ def siMidRad (I : SI) : SN × Nat :=
         (.neg (Nat.shiftRight (Nat.add (Nat.sub a b) (Nat.succ Nat.zero)) (Nat.succ Nat.zero)), r)
         (.pos (Nat.shiftRight (Nat.sub b a) (Nat.succ Nat.zero)), r))
 
+/-- Round down a scaled signed product used in the factorization residual. -/
 def snSubT (a b : SN) (d : Nat) : SN :=
   snFloorShift56 (snMulNat (snMul a b) d)
 
+/-- Read the magnitude of a strictly positive signed integer. -/
 @[inline] def snToPosNat? (x : SN) : Option Nat :=
   SN.casesOn x
     (fun n => Bool.casesOn (Nat.beq n Nat.zero) (some n) none)
@@ -150,6 +164,7 @@ def snSubT (a b : SN) (d : Nat) : SN :=
 
 /-! ## 2. Pure-`Nat` `sCheckDualChol56` Directly on `SBox56` + `SJet56` -/
 
+/-- Compare factorization costs on active axes with the certified center value. -/
 def sCholCheckCosts
     (vLo : Nat)
     (act0 act1 act2 act3 act4 act5 : Bool)
@@ -304,6 +319,7 @@ def sCholCheckCosts
      Nat.ble (Nat.add (Nat.add (Nat.add totLin totSh) totQ) (Nat.succ Nat.zero)) vLo)
     false
 
+/-- Verify strict positivity using the natural-number factorization checker. -/
 def sCheckDualChol56 (box : SBox56) (root : SJet56) (lam1024 : Fin 6 → Nat) : Bool :=
   SI.casesOn root.val false
     (fun vLo _ =>
@@ -466,6 +482,7 @@ def sCheckDualChol56 (box : SBox56) (root : SJet56) (lam1024 : Fin 6 → Nat) : 
 
 /-! ## 3. Pure-`Nat` `sCheckQuadCert56` & `sCheckMonoDir56` -/
 
+/-- Bound the one-axis quadratic loss from the gradient and diagonal curvature. -/
 def sQuadCostOne (act : Bool) (wi : Nat) (gi eii : SI) (off : Nat) : SN :=
   Bool.casesOn act snZero
     (let Gi := siAbsK gi
@@ -480,6 +497,7 @@ def sQuadCostOne (act : Bool) (wi : Nat) (gi eii : SI) (off : Nat) : SN :=
        (fun d =>
          .pos (Nat.add (snNatCeilShift56 (Nat.mul Gi wi)) (snNatCeilShift113 (Nat.mul (Nat.mul d wi) wi)))))
 
+/-- Verify positivity by summing the separable quadratic loss bounds. -/
 def sCheckQuadCert56 (box : SBox56) (root : SJet56) : Bool :=
   SI.casesOn root.val false
     (fun vLo _ =>
@@ -526,6 +544,7 @@ def sCheckQuadCert56 (box : SBox56) (root : SJet56) : Bool :=
     (fun _ _ => false)
     (fun _ _ => false)
 
+/-- Check that the derivative sign permits restriction to the selected box face. -/
 def sCheckMonoDir56 (box : SBox56) (root : SJet56) (dim : Fin 6) (toHi : Bool) : Bool :=
   let d := dim.val
   let act : Bool :=

@@ -31,6 +31,7 @@ open Kepler.Nli.Backport3.IxpotpaFlat56Cert
 
 /-! ## Exact Target & Soundness of `evalIxEtaAJ` + `checkIxDisjTree` -/
 
+/-- Polynomial comparison for the triangle circumradius bound of 1.34. -/
 noncomputable def ixEtaTarget (x : Fin 6 → ℝ) : ℝ :=
   let x1 := x 0 * x 0; let y := x 1 * x 1; let z := x 5 * x 5
   let ups := 2 * (x1 * y + x1 * z + y * z) - (x1 * x1 + y * y + z * z)

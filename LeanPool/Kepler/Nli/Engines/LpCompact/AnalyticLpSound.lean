@@ -1818,6 +1818,7 @@ theorem evalUy2AJ_encl (slot : Fin 3) (cLin : QR) (sq : List QR) {b : CBox6} {R 
 
 /-! ## 3. Master Tree Checker Soundness & Drop-In `*_pos_of_analytic` Wrappers -/
 
+/-- An LP analytic specification has the required interval evaluation soundness property. -/
 def LpAnalyticSpecSound (sp : LpAnalyticSpec) (root : CBox6) (F : (Fin 6 → ℝ) → ℝ) : Prop :=
   ∀ tags sqrts cur out,
     (∀ x, (tBox cur).mem x → (tBox root).mem x) →

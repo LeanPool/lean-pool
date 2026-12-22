@@ -210,6 +210,7 @@ noncomputable def oxDerivAlg4 (cfg : OxDebtCfg) (x : Fin 6 → ℝ) : ℝ :=
     - ((c4 * x 3 - c3 * x 4) * x 4 * dXPartY 2 x + (c5 * x 3 - c3 * x 5) * x 5 * dXPartY 1 x) * Ub⁻¹
   (x 3 * dXPartY 3 x) * (gR / 12) + dsum * 2
 
+/-- Algebraic part of the scaled Ox3q1h derivative in the first edge coordinate. -/
 noncomputable def oxDerivAlg1 (cfg : OxDebtCfg) (x : Fin 6 → ℝ) : ℝ :=
   let gR : ℝ := if cfg.gHalf then (1 : ℝ) / 2 else 1
   let Ua := upsX (x 0 * x 0) (x 1 * x 1) (x 5 * x 5)
@@ -222,6 +223,7 @@ noncomputable def oxDerivAlg1 (cfg : OxDebtCfg) (x : Fin 6 → ℝ) : ℝ :=
     - ((c2 * x 0 - c0 * x 2) * x 2 * dXPartY 1 x + (c4 * x 0 - c0 * x 4) * x 4 * dXPartY 5 x) * Ub⁻¹
   (x 0 * dXPartY 0 x) * (gR / 12) + dsum * 2
 
+/-- Algebraic part of the scaled Ox3q1h derivative in the second edge coordinate. -/
 noncomputable def oxDerivAlg2 (cfg : OxDebtCfg) (x : Fin 6 → ℝ) : ℝ :=
   let gR : ℝ := if cfg.gHalf then (1 : ℝ) / 2 else 1
   let Ua := upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5)
@@ -1121,6 +1123,7 @@ theorem oxGenFCfg_hasDerivAt_y2 (cfg : OxDebtCfg) (x : Fin 6 → ℝ)
 
 /-! ## 3. Compositional `FoldI evalOxFun6I` soundness for `mkOxDerivNodes` -/
 
+/-- Relate the accumulated derivative prelude nodes to their real expressions. -/
 structure DerivPreludeInv (needSqrt : Bool) (acc : List ((Fin 6 → ℝ) → ℝ)) : Prop where
   hlen : 49 ≤ acc.length
   hy : ∀ i : Fin 6, OxI.idxGetG acc i.val = some (fun x => x i)

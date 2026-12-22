@@ -315,6 +315,7 @@ rational.  No certificates, no `sorry`/`axiom`/`native_decide`.
 namespace Kepler.NliBanks6
 open Kepler.Text
 
+/-- Polynomial obtained by squaring the dihedral comparison in the GCKB inequality. -/
 noncomputable def gckbP (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   4 * x1 * deltaX x1 x2 x3 x4 x5 x6 - (0.6936 : ℝ)^2 * (deltaX4 x1 x2 x3 x4 x5 x6)^2
 

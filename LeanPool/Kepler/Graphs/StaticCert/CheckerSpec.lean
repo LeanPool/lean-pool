@@ -21,16 +21,19 @@ namespace Kepler.Graphs.StaticCert
 
 /-! ## §1 Balanced Binary Archive Tree (`ArchTree`) & O(log N) `StaticCertMap` -/
 
+/-- Binary search tree storing indexed lists of graph face cycles. -/
 inductive ArchTree where
   | empty
   | leaf (g : List (List Nat))
   | node (l r : ArchTree)
 
+/-- Traverse the archive tree into a list while retaining the supplied suffix. -/
 def ArchTree.toListAux : ArchTree → List (List (List Nat)) → List (List (List Nat))
   | .empty, acc => acc
   | .leaf g, acc => g :: acc
   | .node l r, acc => l.toListAux (r.toListAux acc)
 
+/-- Read a graph's face list by its archive index. -/
 def ArchTree.getAt : Nat → ArchTree → Nat → Option (List (List Nat))
   | 0, .leaf g, _ => some g
   | d + 1, .node l r, idx =>
@@ -44,8 +47,10 @@ inductive StaticCertMap where
   | empty
   | node (val : Option PeelState) (left right : StaticCertMap)
 
+/-- Maximum recursion depth for the certificate's peeling-state map. -/
 def staticCertMapFuel : Nat := 20
 
+/-- Read a stored peeling state with an explicit depth bound. -/
 def StaticCertMap.getAux : Nat → StaticCertMap → Nat → Option PeelState
   | 0, _, _ => none
   | _, .empty, _ => none
@@ -55,6 +60,7 @@ def StaticCertMap.getAux : Nat → StaticCertMap → Nat → Option PeelState
       let k' := Nat.div (k - 1) 2
       if Nat.beq (Nat.mod k 2) 1 then l.getAux fuel k' else r.getAux fuel k'
 
+/-- Update a peeling state under its key with an explicit depth bound. -/
 def StaticCertMap.setAux : Nat → StaticCertMap → Nat → PeelState → StaticCertMap
   | 0, m, _, _ => m
   | fuel + 1, .empty, k, P =>
@@ -70,47 +76,58 @@ def StaticCertMap.setAux : Nat → StaticCertMap → Nat → PeelState → Stati
       if Nat.beq (Nat.mod k 2) 1 then .node v (l.setAux fuel k' P) r
       else .node v l (r.setAux fuel k' P)
 
+/-- Retrieve the peeling state associated with the stored key. -/
 def StaticCertMap.get (m : StaticCertMap) (k : Nat) : Option PeelState :=
   m.getAux staticCertMapFuel k
 
+/-- Insert or replace the peeling state associated with the key. -/
 def StaticCertMap.set (m : StaticCertMap) (k : Nat) (P : PeelState) : StaticCertMap :=
   m.setAux staticCertMapFuel k P
 
+/-- Construct a peeling-state map from the listed key-value entries. -/
 def StaticCertMap.ofList : List (Nat × PeelState) → StaticCertMap
   | [] => .empty
   | (k, P) :: rest => (StaticCertMap.ofList rest).set k P
 
 /-! ## §2 Fast Kernel-Friendly List & `StaticPeel` Primitives -/
 
+/-- Read a list entry using zero outside the list bounds. -/
 def natGet : List Nat → Nat → Nat
   | [], _ => 0
   | x :: _, 0 => x
   | _ :: xs, n + 1 => natGet xs n
 
+/-- Test whether the list contains the natural number. -/
 def natContains (x : Nat) : List Nat → Bool
   | [] => false
   | y :: ys => if Nat.beq x y then true else natContains x ys
 
+/-- Return the indexed entry if present. -/
 def listGetOpt {α : Type} : List α → Nat → Option α
   | [], _ => none
   | x :: _, 0 => some x
   | _ :: xs, n + 1 => listGetOpt xs n
 
+/-- Smaller of two natural numbers. -/
 def natMin (a b : Nat) : Nat := if Nat.ble a b then a else b
 
+/-- Compare lists of natural numbers entry by entry. -/
 def listEqNat : List Nat → List Nat → Bool
   | [], [] => true
   | x :: xs, y :: ys => if Nat.beq x y then listEqNat xs ys else false
   | _, _ => false
 
+/-- Compute the length of the list from the supplied accumulator. -/
 def listLenAux {α : Type} : List α → Nat → Nat
   | [], acc => acc
   | _ :: xs, acc => listLenAux xs (acc + 1)
 
+/-- Reverse a list onto the accumulating suffix. -/
 def revAcc {α : Type} : List α → List α → List α
   | [], acc => acc
   | x :: xs, acc => revAcc xs (x :: acc)
 
+/-- Reverse a list using an accumulator. -/
 def revFast : List Nat → List Nat
   | [] => []
   | [a] => [a]
@@ -121,25 +138,30 @@ def revFast : List Nat → List Nat
   | [a, b, c, d, e, f] => [f, e, d, c, b, a]
   | xs => revAcc xs []
 
+/-- Remove leading entries up to the requested count. -/
 def dropFast {α : Type} : Nat → List α → List α
   | 0, xs => xs
   | _, [] => []
   | n + 1, _ :: xs => dropFast n xs
 
+/-- Retain leading entries up to the requested count. -/
 def takeFast {α : Type} : Nat → List α → List α
   | 0, _ => []
   | _, [] => []
   | n + 1, x :: xs => x :: takeFast n xs
 
+/-- Concatenate the lists preserving the order of each. -/
 def appendFast {α : Type} : List α → List α → List α
   | [], ys => ys
   | x :: xs, ys => x :: appendFast xs ys
 
+/-- Remove the indexed entry from the list. -/
 def eraseIdxFast {α : Type} : List α → Nat → List α
   | [], _ => []
   | _ :: xs, 0 => xs
   | x :: xs, n + 1 => x :: eraseIdxFast xs n
 
+/-- Cyclically rotate the list by the supplied offset. -/
 def rotateFast (l : List Nat) (r : Nat) : List Nat :=
   match l with
   | [] => []
@@ -157,6 +179,7 @@ def faceHasEdgeAux (first u v : Nat) : List Nat → Bool
     if (Nat.beq a u && Nat.beq b v) || (Nat.beq a v && Nat.beq b u) then true
     else faceHasEdgeAux first u v (b :: rest)
 
+/-- Test whether the endpoints are consecutive along a face cycle. -/
 def faceHasEdgeFast (f : List Nat) (u v : Nat) : Bool :=
   match f with
   | [a, b, c] =>
@@ -184,21 +207,26 @@ def faceHasEdgeFast (f : List Nat) (u v : Nat) : Bool :=
   | [] => false
   | a :: _ => faceHasEdgeAux a u v f
 
+/-- Search the face cycles for an edge between the supplied endpoints. -/
 def hasEdgeFastAux (u v : Nat) : List (List Nat) → Bool
   | [] => false
   | f :: fs => if faceHasEdgeFast f u v then true else hasEdgeFastAux u v fs
 
+/-- Check whether the pair of vertices is an edge of the face lists. -/
 def hasEdgeFast (P : PeelState) (u v : Nat) : Bool :=
   hasEdgeFastAux u v P.finals
 
+/-- Read the directed arc of the active boundary cycle. -/
 def arcSliceFast (C : List Nat) (iStart iEnd : Nat) : List Nat :=
   let ext := match C with | [] => [] | a :: _ => appendFast C [a]
   takeFast (iEnd - iStart + 1) (dropFast iStart ext)
 
+/-- Allocate consecutive fresh vertex labels beginning at the supplied index. -/
 def freshRangeFastAux (start : Nat) : Nat → List Nat
   | 0 => []
   | n + 1 => start :: freshRangeFastAux (start + 1) n
 
+/-- Allocate consecutive fresh vertex labels onto a reversed accumulator. -/
 def freshRangeRevAux (start : Nat) : Nat → List Nat → List Nat
   | 0, acc => acc
   | n + 1, acc => freshRangeRevAux (start + 1) n (start :: acc)
@@ -216,6 +244,7 @@ def applyContactsFast (C : List Nat) :
       else appendFast holesAcc [appendFast (arcSliceFast C lastCi nextCi) (freshRangeRevAux nextV p [])]
     applyContactsFast C rest nextCi (nextV + p) faceAcc' holesAcc'
 
+/-- Apply the peeling option using the provided active boundary cycle. -/
 def applyPeelSpecFastC (P : PeelState) (C : List Nat) (m : Nat) (holesRest : List (List Nat))
     (c0 c1 : Nat) (sp : PeelSpec) : PeelState :=
   let (lastCi, nextV, faceAcc, holesAcc) :=
@@ -229,6 +258,7 @@ def applyPeelSpecFastC (P : PeelState) (C : List Nat) (m : Nat) (holesRest : Lis
     finals := newFace :: P.finals
     holes := appendFast holesRest subHoles }
 
+/-- Execute a peeling option and update the face lists and vertex count. -/
 def applyPeelSpecFast (P : PeelState) (holeIdx rot : Nat) (sp : PeelSpec) : PeelState :=
   let h0 := match listGetOpt P.holes holeIdx with | some h => h | none => []
   let C := rotateFast h0 rot
@@ -247,10 +277,12 @@ def closeLoopFast (P : PeelState) (C : List Nat) (m lastCi : Nat) :
     else
       ⟨[], p⟩ :: tail
 
+/-- Extend the remaining peeling options with the supplied contact. -/
 def prependContact (c : Nat × Nat) : List PeelSpec → List PeelSpec → List PeelSpec
   | [], tail => tail
   | sp :: sps, tail => ⟨c :: sp.contacts, sp.pClose⟩ :: prependContact c sps tail
 
+/-- Enumerate the admissible fresh-vertex counts for the next contact. -/
 def contPLoopFast (P : PeelState) (C : List Nat) (lastCi nextCi curLen curFresh : Nat)
     (rec : Nat → Nat → Nat → List PeelSpec → List PeelSpec) :
     Nat → Nat → List PeelSpec → List PeelSpec
@@ -263,6 +295,7 @@ def contPLoopFast (P : PeelState) (C : List Nat) (lastCi nextCi curLen curFresh 
       let subs := rec nextCi (curLen + p + 1) (curFresh + p) []
       prependContact (nextCi, p) subs tail1
 
+/-- Enumerate the admissible next contact positions along the active face. -/
 def contCiLoopFast (P : PeelState) (C : List Nat) (lastCi curLen curFresh maxP2 : Nat)
     (rec : Nat → Nat → Nat → List PeelSpec → List PeelSpec) :
     Nat → Nat → List PeelSpec → List PeelSpec
@@ -271,6 +304,7 @@ def contCiLoopFast (P : PeelState) (C : List Nat) (lastCi curLen curFresh maxP2 
     let tail1 := contCiLoopFast P C lastCi curLen curFresh maxP2 rec count (nextCi + 1) tail
     contPLoopFast P C lastCi nextCi curLen curFresh rec (maxP2 + 1) 0 tail1
 
+/-- Enumerate the legal peeling options under the face and vertex bounds. -/
 def validPeelSpecsFast (maxFace maxVerts : Nat) (P : PeelState) (C : List Nat) (m : Nat) :
     Nat → Nat → Nat → Nat → List PeelSpec → List PeelSpec
   | 0, _, _, _, tail => tail
@@ -294,6 +328,7 @@ def validPeelSpecsFast (maxFace maxVerts : Nat) (P : PeelState) (C : List Nat) (
       else tail1
     else tail1
 
+/-- Power of two at the bit offset for a sixteen-bit packed vertex entry. -/
 def pow16v : Nat → Nat
   | 0 => 1
   | 1 => 65536
@@ -313,6 +348,7 @@ def pow16v : Nat → Nat
   | 15 => 1766847064778384329583297500742918515827483896875618958121606201292619776
   | n => Nat.pow 65536 n
 
+/-- Power of two at the bit offset for a four-bit packed vertex entry. -/
 def pow4v : Nat → Nat
   | 0 => 1 | 1 => 16 | 2 => 256 | 3 => 4096 | 4 => 65536
   | 5 => 1048576 | 6 => 16777216 | 7 => 268435456 | 8 => 4294967296
@@ -321,8 +357,10 @@ def pow4v : Nat → Nat
   | 15 => 1152921504606846976 | 16 => 18446744073709551616
   | n => Nat.pow 16 n
 
+/-- Bit for the ordered pair in the sixteen-by-sixteen adjacency table. -/
 def pow2_256 (u v : Nat) : Nat := Nat.pow 2 (16 * u + v)
 
+/-- Pack the adjacency relation of the closed faces into a natural number. -/
 def buildAdjGmp : List (List Nat) → Nat → Nat
   | [], m => m
   | [a, b, c] :: fs, m =>
@@ -345,9 +383,11 @@ def buildAdjGmp : List (List Nat) → Nat → Nat
       (Nat.lor (pow2_256 e g) (Nat.lor (pow2_256 g e) (Nat.lor (pow2_256 g a) (pow2_256 a g)))))))))))))
   | _ :: fs, m => buildAdjGmp fs m
 
+/-- Check for an edge in the packed adjacency relation. -/
 def hasEdgeGmp (adj u v : Nat) : Bool :=
   Nat.testBit adj (16 * u + v)
 
+/-- Enumerate closing choices using the packed adjacency relation. -/
 def closeLoopGmp (adj : Nat) (C : List Nat) (m lastCi : Nat) :
     Nat → Nat → List PeelSpec → List PeelSpec
   | 0, _, acc => acc
@@ -358,6 +398,7 @@ def closeLoopGmp (adj : Nat) (C : List Nat) (m lastCi : Nat) :
     else
       ⟨[], p⟩ :: tail
 
+/-- Enumerate fresh-vertex counts for the next contact using packed adjacency. -/
 def contPLoopGmp (adj : Nat) (C : List Nat) (lastCi nextCi curLen curFresh : Nat)
     (rec : Nat → Nat → Nat → List PeelSpec → List PeelSpec) :
     Nat → Nat → List PeelSpec → List PeelSpec
@@ -370,6 +411,7 @@ def contPLoopGmp (adj : Nat) (C : List Nat) (lastCi nextCi curLen curFresh : Nat
       let subs := rec nextCi (curLen + p + 1) (curFresh + p) []
       prependContact (nextCi, p) subs tail1
 
+/-- Enumerate next contact positions using packed adjacency. -/
 def contCiLoopGmp (adj : Nat) (C : List Nat) (lastCi curLen curFresh maxP2 : Nat)
     (rec : Nat → Nat → Nat → List PeelSpec → List PeelSpec) :
     Nat → Nat → List PeelSpec → List PeelSpec
@@ -378,6 +420,7 @@ def contCiLoopGmp (adj : Nat) (C : List Nat) (lastCi curLen curFresh maxP2 : Nat
     let tail1 := contCiLoopGmp adj C lastCi curLen curFresh maxP2 rec count (nextCi + 1) tail
     contPLoopGmp adj C lastCi nextCi curLen curFresh rec (maxP2 + 1) 0 tail1
 
+/-- Enumerate legal peeling options with the packed adjacency relation. -/
 def validSpecsGmp (maxFace maxVerts nv adj : Nat) (C : List Nat) (m : Nat) :
     Nat → Nat → Nat → Nat → List PeelSpec → List PeelSpec
   | 0, _, _, _, tail => tail
@@ -401,11 +444,13 @@ def validSpecsGmp (maxFace maxVerts nv adj : Nat) (C : List Nat) (m : Nat) :
       else tail1
     else tail1
 
+/-- Apply each permitted peeling option to the same active boundary. -/
 def mapApplyPeelFastC (P : PeelState) (C : List Nat) (m : Nat) (holesRest : List (List Nat))
     (c0 c1 : Nat) : List PeelSpec → List PeelState
   | [] => []
   | sp :: sps => applyPeelSpecFastC P C m holesRest c0 c1 sp :: mapApplyPeelFastC P C m holesRest c0 c1 sps
 
+/-- Enumerate successor peeling states within the face and vertex bounds. -/
 def staticPeelSuccsFast (maxFace maxVerts : Nat) (P : PeelState) (holeIdx rot : Nat) : List PeelState :=
   let h0 := match listGetOpt P.holes holeIdx with | some h => h | none => []
   let C := rotateFast h0 rot
@@ -416,6 +461,7 @@ def staticPeelSuccsFast (maxFace maxVerts : Nat) (P : PeelState) (holeIdx rot : 
 
 /-! ## §3 Fast Permutation, Rotation & Isomorphism Checkers -/
 
+/-- Bit associated with the vertex in a sixteen-slot membership mask. -/
 def pow2_16 : Nat → Nat
   | 0 => 1 | 1 => 2 | 2 => 4 | 3 => 8
   | 4 => 16 | 5 => 32 | 6 => 64 | 7 => 128
@@ -433,18 +479,22 @@ def natNodupMaskLt (bound mask : Nat) : List Nat → Bool
       if Nat.beq (Nat.mod (Nat.div mask b) 2) 1 then false
       else natNodupMaskLt bound (mask + b) xs
 
+/-- Check that the list permutes the natural numbers below the bound. -/
 def isPermOfRange (xs : List Nat) (n : Nat) : Bool :=
   Nat.beq (listLenAux xs 0) n && natNodupMaskLt n 0 xs
 
+/-- Check that the list of natural numbers has distinct entries. -/
 def listNodupNat : List Nat → Bool
   | [] => true
   | x :: xs => if natContains x xs then false else listNodupNat xs
 
+/-- Rotate the entries of a list by a specified number of positions. -/
 def rotListFast : Nat → List Nat → List Nat
   | 0, xs => xs
   | _, [] => []
   | k + 1, x :: xs => rotListFast k (appendFast xs [x])
 
+/-- Cyclic rotation of the face list used by the isomorphism check. -/
 def rotFast (rot : Nat) (xs : List Nat) : List Nat :=
   match rot, xs with
   | 0, xs => xs
@@ -464,6 +514,7 @@ def rotFast (rot : Nat) (xs : List Nat) : List Nat :=
   | 5, [a, b, c, d, e, f] => [f, a, b, c, d, e]
   | k, xs => rotListFast k xs
 
+/-- Check equality of face cycles up to cyclic rotation. -/
 def isRotEqAux (a b : List Nat) : Nat → Bool
   | 0 => false
   | fuel + 1 =>
@@ -503,9 +554,11 @@ def isRotEqFast : List Nat → List Nat → Bool
     (Nat.beq a q && Nat.beq b x && Nat.beq c y && Nat.beq d z && Nat.beq e w && Nat.beq g u)
   | a, b => isRotEq a b
 
+/-- Read the four-bit image of a vertex in the packed permutation. -/
 def permBitsGet (permBits v : Nat) : Nat :=
   Nat.mod (Nat.div permBits (pow4v v)) 16
 
+/-- Check range membership and distinctness of the remaining packed images. -/
 def isPermBitsAux (bound mask : Nat) : Nat → Nat → Bool
   | 0, _ => true
   | n + 1, code =>
@@ -516,6 +569,7 @@ def isPermBitsAux (bound mask : Nat) : Nat → Nat → Bool
       if Nat.beq (Nat.mod (Nat.div mask b) 2) 1 then false
       else isPermBitsAux bound (mask + b) n (Nat.div code 16)
 
+/-- Apply the packed vertex permutation to the face cycle. -/
 def mapPermBits (permBits : Nat) : List Nat → List Nat
   | [a, b, c] => [permBitsGet permBits a, permBitsGet permBits b, permBitsGet permBits c]
   | [a, b, c, d] => [permBitsGet permBits a, permBitsGet permBits b, permBitsGet permBits c, permBitsGet permBits d]
@@ -524,6 +578,7 @@ def mapPermBits (permBits : Nat) : List Nat → List Nat
   | [] => []
   | v :: vs => permBitsGet permBits v :: mapPermBits permBits vs
 
+/-- Check that the vertex map sends the source face cycles to the target cycles. -/
 def checkFacesMapBits (permBits : Nat) (fs₂ : List (List Nat)) (mir : Bool) :
     List (List Nat) → List Nat → Bool
   | [], [] => true
@@ -537,6 +592,7 @@ def checkFacesMapBits (permBits : Nat) (fs₂ : List (List Nat)) (mir : Bool) :
       else false
   | _, _ => false
 
+/-- Verify the recorded isomorphism from the current peeling state. -/
 def checkPeelIsoBits (P₁ P₂ : PeelState) (permBits : Nat) (fmF fmH : List Nat) (mir : Bool) : Bool :=
   let nf := listLenAux P₁.finals 0
   let nh := listLenAux P₁.holes 0
@@ -549,10 +605,12 @@ def checkPeelIsoBits (P₁ P₂ : PeelState) (permBits : Nat) (fmF fmH : List Na
   checkFacesMapBits permBits P₂.finals mir P₁.finals fmF &&
   checkFacesMapBits permBits P₂.holes mir P₁.holes fmH
 
+/-- Apply the vertex image table to a face boundary. -/
 def mapNatGet (perm : List Nat) : List Nat → List Nat
   | [] => []
   | v :: vs => natGet perm v :: mapNatGet perm vs
 
+/-- Check that the vertex map sends the source face cycles to the target cycles. -/
 def checkFacesMap (perm : List Nat) (fs₂ : List (List Nat)) (mir : Bool) :
     List (List Nat) → List Nat → Bool
   | [], [] => true
@@ -566,6 +624,7 @@ def checkFacesMap (perm : List Nat) (fs₂ : List (List Nat)) (mir : Bool) :
       else false
   | _, _ => false
 
+/-- Verify the recorded isomorphism from the current peeling state. -/
 def checkPeelIso (P₁ P₂ : PeelState) (perm fmF fmH : List Nat) (mir : Bool) : Bool :=
   let nf := listLenAux P₁.finals 0
   let nh := listLenAux P₁.holes 0
@@ -578,6 +637,7 @@ def checkPeelIso (P₁ P₂ : PeelState) (perm fmF fmH : List Nat) (mir : Bool) 
   checkFacesMap perm P₂.finals mir P₁.finals fmF &&
   checkFacesMap perm P₂.holes mir P₁.holes fmH
 
+/-- Check that the terminal face list matches the indexed archive graph. -/
 def checkArchLeaf (arch : ArchTree) (archDepth : Nat) (P : PeelState)
     (archIdx : Nat) (perm fmF : List Nat) (mir : Bool) : Bool :=
   match P.holes with
@@ -595,6 +655,7 @@ def checkArchLeaf (arch : ArchTree) (archDepth : Nat) (P : PeelState)
 
 /-! ## §4 Fast Unified `S7` Vertex & Farkas LP Pruning Checkers on `PeelState` -/
 
+/-- Lower bound on the face score determined by its size. -/
 def squanderFaceFast : Nat → Nat
   | 3 => 0
   | 4 => 2058
@@ -602,6 +663,7 @@ def squanderFaceFast : Nat → Nat
   | 6 => 7120
   | _ => 15410
 
+/-- Lower bound on the vertex score for the given incident-face type. -/
 def squanderVertexFast : Nat → Nat → Nat
   | 0, 3 => 6177
   | 0, 4 => 9696
@@ -620,6 +682,7 @@ def squanderVertexFast : Nat → Nat → Nat
   | 7, 0 => 14493
   | _, _ => 15410
 
+/-- Vertex score lower bound for the tame graph of maximal face size seven. -/
 def squanderVertexS7Fast (t q r5 r6 : Nat) : Nat :=
   match r5, r6 with
   | 0, 0 => squanderVertexFast t q
@@ -647,6 +710,7 @@ def squanderVertexS7Fast (t q r5 r6 : Nat) : Nat :=
     if Nat.beq t 2 && Nat.beq q 1 then 15410 else 2058 * q + 14240
   | _, _ => 2058 * q + 4819 * r5 + 7120 * r6
 
+/-- Accumulate the face-score lower bounds of the given cycles. -/
 def faceSqSumAux : List (List Nat) → Nat → Nat
   | [], acc => acc
   | [_, _, _] :: fs, acc => faceSqSumAux fs acc
@@ -655,14 +719,21 @@ def faceSqSumAux : List (List Nat) → Nat → Nat
   | [_, _, _, _, _, _] :: fs, acc => faceSqSumAux fs (acc + 7120)
   | f :: fs, acc => faceSqSumAux fs (acc + squanderFaceFast (listLenAux f 0))
 
+/-- Sum the face-score lower bounds for the closed faces. -/
 def faceSqSum (fs : List (List Nat)) : Nat := faceSqSumAux fs 0
 
+/-- Counts of closed incident faces by size for one vertex. -/
 structure VCountP where
+  /-- Number of incident triangles. -/
   t : Nat
+  /-- Number of incident quadrilaterals. -/
   q : Nat
+  /-- Number of incident pentagons. -/
   r5 : Nat
+  /-- Number of incident hexagons. -/
   r6 : Nat
 
+/-- Accumulate the closed incident-face counts at the selected vertex. -/
 def vCountFinalsAux (v : Nat) : List (List Nat) → Nat → Nat → Nat → Nat → VCountP
   | [], t, q, r5, r6 => ⟨t, q, r5, r6⟩
   | [a, b, c] :: fs, t, q, r5, r6 =>
@@ -691,9 +762,11 @@ def vCountFinalsAux (v : Nat) : List (List Nat) → Nat → Nat → Nat → Nat 
       | _ => vCountFinalsAux v fs t q r5 r6
     else vCountFinalsAux v fs t q r5 r6
 
+/-- Count the closed incident faces of each size at the vertex. -/
 def vCountFinals (P : PeelState) (v : Nat) : VCountP :=
   vCountFinalsAux v P.finals 0 0 0 0
 
+/-- Accumulate open face incidences at the selected vertex. -/
 def vCountHolesAux (v : Nat) : List (List Nat) → Nat → Nat
   | [], acc => acc
   | [a, b, c] :: hs, acc =>
@@ -712,9 +785,11 @@ def vCountHolesAux (v : Nat) : List (List Nat) → Nat → Nat
     if natContains v h then vCountHolesAux v hs (acc + 1)
     else vCountHolesAux v hs acc
 
+/-- Count the open faces incident to the selected vertex. -/
 def vCountHoles (P : PeelState) (v : Nat) : Nat :=
   vCountHolesAux v P.holes 0
 
+/-- Contribution of the already closed incident faces to the score bound. -/
 def placedFaceSq (c : VCountP) : Nat :=
   2058 * c.q + 4819 * c.r5 + 7120 * c.r6
 
@@ -729,6 +804,7 @@ def minVWeightTQ_T (q' minDeg : Nat) : Nat → Nat → Nat → Nat
       else best
     minVWeightTQ_T q' minDeg fuel (t' + 1) best'
 
+/-- Search the allowable quadrilateral counts to bound the completed vertex score. -/
 def minVWeightTQ_Q (t minDeg : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, q', best =>
@@ -739,6 +815,7 @@ def minVWeightTQ_Q (t minDeg : Nat) : Nat → Nat → Nat → Nat
       else best
     minVWeightTQ_Q t minDeg fuel (q' + 1) best'
 
+/-- Minimize the vertex bound over admissible triangle counts. -/
 def minVWeightLoopT (q' r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, t', best =>
@@ -749,6 +826,7 @@ def minVWeightLoopT (q' r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
       else best
     minVWeightLoopT q' r5' r6' minDeg fuel (t' + 1) best'
 
+/-- Minimize the vertex bound over admissible quadrilateral counts. -/
 def minVWeightLoopQ (t r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, q', best =>
@@ -759,6 +837,7 @@ def minVWeightLoopQ (t r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
       else best
     minVWeightLoopQ t r5' r6' minDeg fuel (q' + 1) best'
 
+/-- Minimize the vertex bound over admissible pentagonal counts. -/
 def minVWeightLoopR5 (t q r6' minDeg qMax : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, r5', best =>
@@ -769,6 +848,7 @@ def minVWeightLoopR5 (t q r6' minDeg qMax : Nat) : Nat → Nat → Nat → Nat
       else best
     minVWeightLoopR5 t q r6' minDeg qMax fuel (r5' + 1) best'
 
+/-- Minimize the vertex bound over admissible hexagonal counts. -/
 def minVWeightLoopR6 (t q r5 minDeg qMax r5Max : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, r6', best =>
@@ -788,6 +868,7 @@ def minVWeightTQFast (q minDeg : Nat) : Nat :=
   | 3 => if Nat.ble minDeg 4 then 6176 else if Nat.beq minDeg 5 then 12846 else 15410
   | _ => 15410
 
+/-- Lower bound on the weight forced by the vertex's present incidences. -/
 def minVertexWeight (maxFace : Nat) (c : VCountP) (hOcc : Nat) (noMoreQuads : Bool) : Nat :=
   let deg0 := c.t + c.q + c.r5 + c.r6
   if Nat.blt 7 (deg0 + hOcc) then squanderTarget
@@ -874,6 +955,7 @@ def twoVScanFinals (u v : Nat) :
     let r6v' := if bv && Nat.beq k 6 then r6v + 1 else r6v
     twoVScanFinals u v fs fsq' tu' qu' r5u' r6u' tv' qv' r5v' r6v'
 
+/-- Rule out a peeling state whose single-vertex lower bound exceeds the target. -/
 def pruneSingleV (maxFace : Nat) (P : PeelState) (v : Nat) : Bool :=
   if Nat.ble P.nv v then false
   else
@@ -883,6 +965,7 @@ def pruneSingleV (maxFace : Nat) (P : PeelState) (v : Nat) : Bool :=
     let minW := minVertexWeight maxFace c hOcc noMoreQuads
     Nat.ble (squanderTarget + placedFaceSq c) (fsq + minW)
 
+/-- Test whether a face contains both specified vertices. -/
 def anyListContainsBoth (u v : Nat) : List (List Nat) → Bool
   | [] => false
   | l :: ls =>
@@ -960,6 +1043,7 @@ def pairVScanHoles (u v : Nat) : List (List Nat) → Nat → Nat → Option (Nat
     else if bv then pairVScanHoles u v hs hu (hv + 1)
     else pairVScanHoles u v hs hu hv
 
+/-- Rule out a peeling state using the lower bound supplied by two vertices. -/
 def prunePairV (maxFace : Nat) (P : PeelState) (u v : Nat) : Bool :=
   if Nat.ble P.nv u || Nat.ble P.nv v || Nat.beq u v then false
   else
@@ -974,12 +1058,14 @@ def prunePairV (maxFace : Nat) (P : PeelState) (u v : Nat) : Bool :=
         let wv := minVertexWeight maxFace cv hv noMoreQuads
         Nat.ble (squanderTarget + placedFaceSq cu + placedFaceSq cv) (fsq + wu + wv)
 
+/-- Accumulate dual coefficients belonging to vertices of the face. -/
 def dualSumOnList (l : List Nat) : List (Nat × Nat) → Nat → Nat
   | [], acc => acc
   | (v, y) :: rest, acc =>
     if natContains v l then dualSumOnList l rest (acc + y)
     else dualSumOnList l rest acc
 
+/-- Check the dual inequalities for closed faces and accumulate their contributions. -/
 def checkFinalsDual (D : Nat) (duals : List (Nat × Nat)) : List (List Nat) → Nat → Option Nat
   | [], acc => some acc
   | f :: fs, acc =>
@@ -987,6 +1073,7 @@ def checkFinalsDual (D : Nat) (duals : List (Nat × Nat)) : List (List Nat) → 
     if Nat.blt D cs then none
     else checkFinalsDual D duals fs (acc + (D - cs) * squanderFaceFast (listLenAux f 0))
 
+/-- Verify dual certificates for bounds on the remaining unfilled faces. -/
 def checkHolesDual (D : Nat) (duals : List (Nat × Nat)) : List (List Nat) → Bool
   | [] => true
   | h :: hs =>
@@ -996,18 +1083,22 @@ def checkHolesDual (D : Nat) (duals : List (Nat × Nat)) : List (List Nat) → B
 
 /-! ## §5 Packed Instruction Stream & Zero-Allocation Tail-Recursive Stack Machine -/
 
+/-- A peeling proof state and its pending branches during certificate replay. -/
 inductive StaticDagFrame where
   | todo (P : PeelState)
   | commit (slot : Nat) (P : PeelState)
 
+/-- Queue the unprocessed peeling obligations on the certificate work list. -/
 def pushTodos : List PeelState → List StaticDagFrame → List StaticDagFrame
   | [], st => st
   | P :: Ps, st => StaticDagFrame.todo P :: pushTodos Ps st
 
+/-- Commit completed branches and resume the remaining pending branches. -/
 def drainCommits : List StaticDagFrame → StaticCertMap → List StaticDagFrame × StaticCertMap
   | .commit slot P :: rest, tbl => drainCommits rest (tbl.set slot P)
   | st, tbl => (st, tbl)
 
+/-- Decode the dual coefficient rows from the packed peeling certificate. -/
 def unpackMaskDuals (v : Nat) : Nat → Nat → List (Nat × Nat)
   | 0, _ => []
   | fuel + 1, mask =>
@@ -1017,6 +1108,7 @@ def unpackMaskDuals (v : Nat) : Nat → Nat → List (Nat × Nat)
     else
       unpackMaskDuals (v + 1) fuel (Nat.div mask 2)
 
+/-- Decode the dual coefficient rows from the packed peeling certificate. -/
 def unpackSmallDuals : Nat → Nat → List (Nat × Nat)
   | 0, _ => []
   | fuel + 1, code =>
@@ -1025,6 +1117,7 @@ def unpackSmallDuals : Nat → Nat → List (Nat × Nat)
       let e := Nat.mod code 4096
       (Nat.mod e 16, Nat.div e 16) :: unpackSmallDuals fuel (Nat.div code 4096)
 
+/-- Decode the dual coefficient rows from the packed peeling certificate. -/
 def unpackLargeDuals : Nat → Nat → List (Nat × Nat)
   | 0, _ => []
   | fuel + 1, code =>
@@ -1033,14 +1126,17 @@ def unpackLargeDuals : Nat → Nat → List (Nat × Nat)
       let e := Nat.mod code 68719476736
       (Nat.mod e 16, Nat.div e 16) :: unpackLargeDuals fuel (Nat.div code 68719476736)
 
+/-- Read the successive four-bit entries of the packed word. -/
 def unpackNibbles4 : Nat → Nat → List Nat
   | 0, _ => []
   | n + 1, code => Nat.mod code 16 :: unpackNibbles4 n (Nat.div code 16)
 
+/-- Read the successive five-bit entries of the packed word. -/
 def unpackBits5 : Nat → Nat → List Nat
   | 0, _ => []
   | n + 1, code => Nat.mod code 32 :: unpackBits5 n (Nat.div code 32)
 
+/-- Pack the incidence and adjacency information from the closed faces. -/
 def scanFinalsGmp : List (List Nat) → Nat → Nat → Nat × Nat
   | [], fsq, acc => (fsq, acc)
   | [a, b, c] :: fs, fsq, acc =>
@@ -1054,17 +1150,21 @@ def scanFinalsGmp : List (List Nat) → Nat → Nat → Nat × Nat
   | f :: fs, fsq, acc =>
     scanFinalsGmp fs (fsq + squanderFaceFast (listLenAux f 0)) acc
 
+/-- Read the packed incident-face counters for a vertex. -/
 def getVCGmp (acc v : Nat) : VCountP :=
   let x := Nat.mod (Nat.div acc (pow16v v)) 65536
   ⟨Nat.mod x 16, Nat.mod (Nat.div x 16) 16, Nat.mod (Nat.div x 256) 16, Nat.div x 4096⟩
 
+/-- Retrieve a sixteen-bit coefficient from the packed dual table. -/
 def getDual16 (tbl v : Nat) : Nat :=
   Nat.mod (Nat.div tbl (pow16v v)) 65536
 
+/-- Retrieve the last contact index and accumulated face length from the contact list. -/
 def specInfo : List (Nat × Nat) → Nat → Nat → Nat × Nat
   | [], lastCi, acc => (lastCi, acc)
   | (ci, p) :: rest, _, acc => specInfo rest ci (acc + p + 1)
 
+/-- Determine whether the peeling option leaves the designated color-one side open. -/
 def specC1Open (m : Nat) (sp : PeelSpec) : Bool :=
   match sp.contacts with
   | (2, 0) :: _ => false

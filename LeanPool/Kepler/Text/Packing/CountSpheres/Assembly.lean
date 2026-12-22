@@ -24,9 +24,11 @@ namespace CapConfig
 
 /-- Complete cyclic polygon + triangulation + vertex-wedge structure for face `v`. -/
 structure FacePoly (C : CapConfig) (v : V3) where
+  /-- Number of vertices in the cyclic polygon. -/
   k : ℕ
   hk : 3 ≤ k
   hk_eq : k = (C.faceVerts v).ncard
+  /-- Vertex at a given index in the cyclic polygon. -/
   p : ℕ → V3
   hper : ∀ i, p (i + k) = p i
   hmem : ∀ i, p i ∈ C.faceVerts v
@@ -1196,6 +1198,7 @@ lemma sol_openCone_eq_girard (C : CapConfig) {v : V3} (hv : v ∈ C.V) (fp : C.F
 /-! ## Section 3: Vertex Angle Sum = `2π` & Euler Degree Bound `∑ k ≤ 6|V| - 12` -/
 
 open Classical in
+/-- Interior angle at a vertex of the spherical-cap face polygon. -/
 noncomputable def cornerAngle (C : CapConfig) (FP : ∀ v ∈ C.V, C.FacePoly v) (v p : V3) : ℝ :=
   if hv : v ∈ C.V then
     if hp : p ∈ C.faceVerts v then

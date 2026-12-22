@@ -18,6 +18,7 @@ namespace Kepler.Text.LP.DenseCore.Fleet.MxGG05_223336279535_S00
 
 open Kepler.Text.LP.DenseCore.Core
 
+/-- Graph face cycles in the order used by the certificate for upstream entry `L0`. -/
 @[expose] noncomputable def L0 : List (List Nat) := [[0, 1, 2, 3], [0, 3, 4], [4, 3, 5], [5, 3, 2], [5, 2, 6], [6, 2, 1], [6, 1, 7], [7, 1, 8], [8, 1, 0], [8, 0, 9], [9, 0, 4], [9, 4, 10], [10, 4, 5], [10, 5, 11], [11, 5, 6], [11, 6, 7], [11, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 10], [10, 11, 12]]
 
 private noncomputable def fs_sh_0 : DenseFaceState := ((DenseFaceState.root L0).stepQuad 0 1 2 3 0)
@@ -5432,6 +5433,7 @@ private theorem nd_p_q0_0 : checkDenseTreeAuxP fs_sh_0 m_sh_0 pdc_sh_0 dps_q0_0_
     nd_c_q0_1 (by decide +kernel) rfl rfl sp_q0_1 nd_p_q0_1
 private theorem fp_q0_0 : checkDenseFaceP fs_sh_0 nd_c_q0_0 = true :=
   face_from_dyn_okP fs_sh_0 m_sh_0 pdc_sh_0 nd_c_q0_0 hc_sh_0 nd_p_q0_0
+/-- Compressed exact linear-programming certificate for upstream entry `certC_q0`. -/
 noncomputable def certC_q0 : DenseTreeCertC := nd_c_q0_0
 theorem okP_q0 : checkDenseFaceP ((DenseFaceState.root L0).stepQuad 0 1 2 3 0) certC_q0 = true :=
   fp_q0_0

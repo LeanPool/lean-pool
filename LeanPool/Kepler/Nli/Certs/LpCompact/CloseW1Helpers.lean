@@ -504,12 +504,14 @@ theorem taumLin_monoOn_y5 (cLin y1 y2 y3 y4 p q y6 : ℝ)
 
 /-! ## 4. `Dm` 32-Corner Positivity & `checkC1MuDmPos` for `C1_std6_c171` -/
 
+/-- Polynomial form of the dihedral monotonicity condition in squared lengths. -/
 def dmPoly (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   x1 * (x4 * x4 - (x2 - x3) * (x2 - x3)) -
     x2 * (x1 + x3 - x5) * (x1 + x3 - x5) -
     x3 * (x1 + x2 - x6) * (x1 + x2 - x6) +
     (x2 + x3) * ((x1 + x3 - x5) * (x1 + x2 - x6))
 
+/-- Dihedral monotonicity polynomial after the edge permutation for the specified slot. -/
 def dmPolySlot (slot : Fin 3) (x : Fin 6 → ℝ) : ℝ :=
   match slot.val with
   | 0 => dmPoly (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5)
@@ -622,6 +624,7 @@ def dmPolyQ (x1 x2 x3 x4 x5 x6 : ℚ) : ℚ :=
     x3 * (x1 + x2 - x6) * (x1 + x2 - x6) +
     (x2 + x3) * ((x1 + x3 - x5) * (x1 + x2 - x6))
 
+/-- Check positivity of the selected dihedral monotonicity polynomial at box corners. -/
 def dmSlotCornersOkB (slot : Fin 3) (b : CBox6) : Bool :=
   let (i1, i2, i3, i4, i5, i6) : Fin 6 × Fin 6 × Fin 6 × Fin 6 × Fin 6 × Fin 6 :=
     match slot.val with

@@ -34,6 +34,7 @@ open Kepler.Nli.Tier1Diet.W64b5b (SimTreeL2Plus)
 
 /-! ## 1. Compact `AJ` Building Blocks (Coordinate, `xrr`, `ups`, `rho`, `y_a / y_b`) -/
 
+/-- Build the analytic jet of a constant with zero derivatives. -/
 @[inline] noncomputable def aConst (v : SI) : AJ :=
   ⟨v, ⟨.zero, .zero, .zero, .zero, .zero, .zero⟩,
    ⟨.zero, .zero, .zero, .zero, .zero, .zero,
@@ -41,10 +42,12 @@ open Kepler.Nli.Tier1Diet.W64b5b (SimTreeL2Plus)
     .zero, .zero, .zero, .zero, .zero,
     .zero, .zero, .zero, .zero, .zero, .zero⟩⟩
 
+/-- Build the gradient with one selected coordinate entry and zeros elsewhere. -/
 @[inline] noncomputable def afgSet (i : Nat) (v : SI) : AFG :=
   ⟨if i == 0 then v else .zero, if i == 1 then v else .zero, if i == 2 then v else .zero,
    if i == 3 then v else .zero, if i == 4 then v else .zero, if i == 5 then v else .zero⟩
 
+/-- Build a Hessian with one selected diagonal entry and zeros elsewhere. -/
 @[inline] noncomputable def afhDiag (i : Nat) (v : SI) : AFH :=
   ⟨if i == 0 then v else .zero, .zero, if i == 1 then v else .zero,
    .zero, .zero, if i == 2 then v else .zero,
@@ -52,6 +55,7 @@ open Kepler.Nli.Tier1Diet.W64b5b (SimTreeL2Plus)
    .zero, .zero, .zero, .zero, if i == 4 then v else .zero,
    .zero, .zero, .zero, .zero, .zero, if i == 5 then v else .zero⟩
 
+/-- Build the value and derivative enclosures for an edge coordinate. -/
 @[inline] noncomputable def mkCoordAJ (i : Nat) (yi : SI) : AJ :=
   ⟨yi, afgSet i lOne,
    ⟨.zero, .zero, .zero, .zero, .zero, .zero,
@@ -59,9 +63,11 @@ open Kepler.Nli.Tier1Diet.W64b5b (SimTreeL2Plus)
     .zero, .zero, .zero, .zero, .zero,
     .zero, .zero, .zero, .zero, .zero, .zero⟩⟩
 
+/-- Build the analytic jet of a squared edge coordinate. -/
 @[inline] noncomputable def mkSqCoordAJ (i : Nat) (yi xi : SI) : AJ :=
   ⟨xi, afgSet i (siDblK yi), afhDiag i lTwo⟩
 
+/-- Build the jet for the affine radial score weight with an extra constant term. -/
 @[inline] noncomputable def mkRhoAJ (i : Nat) (yi aS : SI) : AJ :=
   ⟨siAddK (siAddK lOne (siMul56K (siSubK yi lTwo) lRhoSlope)) aS,
    afgSet i lRhoSlope,
@@ -70,23 +76,30 @@ open Kepler.Nli.Tier1Diet.W64b5b (SimTreeL2Plus)
     .zero, .zero, .zero, .zero, .zero,
     .zero, .zero, .zero, .zero, .zero, .zero⟩⟩
 
+/-- Build the jet enclosing the reciprocal of an edge coordinate. -/
 @[inline] noncomputable def mkInvCoordAJ (i : Nat) (yi Yi : SI) : Option AJ :=
   Option.casesOn (siInvPos56K yi) none fun iv =>
   Option.casesOn (siInvPos56K Yi) none fun ib =>
   let ib2 := siMul56K ib ib
   some ⟨iv, afgSet i (siNegK (siMul56K iv iv)), afhDiag i (siDblK (siMul56K ib2 ib))⟩
 
+/-- Multiply analytic jets using inflated value and gradient enclosures over the working box. -/
 @[inline] noncomputable def aMulExt (box : SBox56) (A B : AJ) : AJ :=
   let (va, pa) := aCalcVBPBL box A
   let (vb, pb) := aCalcVBPBL box B
   aMulWithL A B va pa vb pb
 
+/-- Add a constant to the value of a jet while retaining its derivative enclosures. -/
 @[inline] noncomputable def aAddConst (A : AJ) (c : SI) : AJ :=
   ⟨siAddK A.v c, A.g, A.h⟩
 
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `eFour`. -/
 noncomputable def eFour : SI := siPackQR56K ⟨4, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `eEight`. -/
 noncomputable def eEight : SI := siPackQR56K ⟨8, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `eSixteen`. -/
 noncomputable def eSixteen : SI := siPackQR56K ⟨16, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `e3969_625`. -/
 noncomputable def e3969_625 : SI := siPackQR56K ⟨3969, 624⟩
 
 /-- Exact analytic `upsX(x_a, x_b, x_c)` for distinct indices `(i0, i1, i2)`. -/
@@ -164,6 +177,7 @@ noncomputable def evalD234LtAJ (thresh : QR) (box : SBox56) : AJ :=
      .zero, .zero, .zero, .zero, .zero,
      .zero, .zero, .zero, .zero, .zero, .zero⟩⟩) (siPackQR56K thresh)
 
+/-- Evaluate the jet for the upper bound on the tetrahedral discriminant. -/
 noncomputable def evalDeltaLtAJ (thresh : QR) (box : SBox56) : AJ :=
   let y0 := box.c.c0; let y1 := box.c.c1; let y2 := box.c.c2
   let y3 := box.c.c3; let y4 := box.c.c4; let y5 := box.c.c5
@@ -323,6 +337,7 @@ noncomputable def evalD1AlgQuadAJ (aDih c0 c1 c2 cSlope : QR) (box : SBox56) : O
   let term := mul (aMulKL (aNegL d41) slope) invY0
   some (aAddL (aAddL alg quad) term)
 
+/-- Evaluate the analytic jet of the selected cyclic μ₀ expression. -/
 noncomputable def evalMu0AJ (slot : Fin 3) (box : SBox56) : Option AJ :=
   let pb := permCycBox slot box
   let (_, (M, Mp, u, up, _)) := mkMMp0 pb
@@ -331,6 +346,8 @@ noncomputable def evalMu0AJ (slot : Fin 3) (box : SBox56) : Option AJ :=
 
 /-! ## 3. Spec Descriptor & Drop-In `checkLpTreeExt` / `checkSimTreeExt` -/
 
+/-- Formula parameters for the extended checker covering Euler scores and their related analytic
+bounds. -/
 inductive ExtAnalyticSpec where
   | eulerTaum (aDih c0 : QR) (cy : Fin 6 → QR)
   | cleanDeriv (slot : Fin 3) (negate : Bool) (aDih : QR)
@@ -341,6 +358,8 @@ inductive ExtAnalyticSpec where
   | mu0 (slot : Fin 3)
   | base (sp : LpAnalyticSpec)
 
+/-- Evaluate the requested extended formula as an interval jet using the supplied tags and root
+witnesses. -/
 noncomputable def ExtAnalyticSpec.eval (sp : ExtAnalyticSpec) (tags : Nat) (sqrts : List QR) (box : SBox56) :
     Option SJet56 :=
   match sp with
@@ -353,6 +372,7 @@ noncomputable def ExtAnalyticSpec.eval (sp : ExtAnalyticSpec) (tags : Nat) (sqrt
   | .mu0 slot => Option.map (ajToSJet box) (evalMu0AJ slot box)
   | .base b => b.eval tags sqrts box
 
+/-- Check a terminal interval box against the selected formula and certificate leaf. -/
 noncomputable def checkLeafExt (sp : ExtAnalyticSpec) (cur : CBox6) : LpTreeL2Plus → Bool
   | .k2t tags sqrts =>
       Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -374,6 +394,7 @@ noncomputable def checkLeafExt (sp : ExtAnalyticSpec) (cur : CBox6) : LpTreeL2Pl
          | none => false)
   | _ => false
 
+/-- Check the derivative sign in the specified coordinate and direction. -/
 noncomputable def checkMonoStepExt (sp : ExtAnalyticSpec)
     (cur : CBox6) (dim : Fin 6) (toHi : Bool) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -382,6 +403,7 @@ noncomputable def checkMonoStepExt (sp : ExtAnalyticSpec)
      | some root => sCheckMonoDir56 box root dim toHi
      | none => false)
 
+/-- Check that the selected second derivative gives a concave bound in the specified coordinate. -/
 noncomputable def checkConcaveStepExt (sp : ExtAnalyticSpec)
     (cur : CBox6) (dim : Fin 6) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -390,6 +412,7 @@ noncomputable def checkConcaveStepExt (sp : ExtAnalyticSpec)
      | some root => sCheckConcave56 box root dim
      | none => false)
 
+/-- Check the same monotonicity direction for all listed formulas with their own witnesses. -/
 noncomputable def checkSimMonoAllExt :
     List ExtAnalyticSpec → List Nat → List (List QR) → CBox6 → Fin 6 → Bool → Bool
   | [], [], [], _, _, _ => true
@@ -397,6 +420,8 @@ noncomputable def checkSimMonoAllExt :
       checkMonoStepExt sp cur dim toHi t sq && checkSimMonoAllExt sps ts sqs cur dim toHi
   | _, _, _, _, _, _ => false
 
+/-- Verify the extended interval certificate including splits, reductions and terminal
+inequalities. -/
 noncomputable def checkLpTreeExt
     (specs : List ExtAnalyticSpec) (guard : Option LpGuard)
     (symPairs : List (Fin 6 × Fin 6)) : CBox6 → LpTreeL2Plus → Bool
@@ -436,6 +461,7 @@ noncomputable def checkLpTreeExt
       | some g => boxValidB cur.lo cur.hi && guardPrunedB g cur
       | none => false
 
+/-- Verify a shared subdivision for the extended simultaneous interval inequalities. -/
 noncomputable def checkSimTreeExt
     (specs : List ExtAnalyticSpec) (guard : Option LpGuard)
     (symPairs : List (Fin 6 × Fin 6)) : CBox6 → SimTreeL2Plus → Bool

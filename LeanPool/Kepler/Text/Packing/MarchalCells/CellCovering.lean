@@ -730,6 +730,7 @@ theorem CLOSED_MCELL (V : Set V3) (ul : List V3)
 
 /-! ## `proj_point`, Projections, and Affine-Hull Lemmas -/
 
+/-- Orthogonal projection of a point onto the line spanned by the direction vector. -/
 def proj_point (e x : V3) : V3 := x - projHL e x
 
 theorem PRO_EXP (e x : V3) : proj_point e x = ((x ⬝ᵥ e) / (e ⬝ᵥ e)) • e := by

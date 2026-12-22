@@ -92,9 +92,11 @@ theorem pCheckFuseSymK2S_pos_2D {lo hi : Fin 2 → OxI.QR} {cert : OxI.NLICert 2
 
 /-! ## 2. Embedding `Fin 2 → ℝ` into `Fin 6 → ℝ` & `mkOxCorner2DNodes_eval` -/
 
+/-- Insert the two varying lengths into the six-edge vector of a fixed wing configuration. -/
 noncomputable def embedY (cfg : Poly2DCfg) (x : Fin 2 → ℝ) : Fin 6 → ℝ :=
   vec6 (x 0) (qrVal cfg.w2 : ℝ) (qrVal cfg.w3 : ℝ) (x 1) (qrVal cfg.w5 : ℝ) (qrVal cfg.w6 : ℝ)
 
+/-- Coordinatewise membership in a two-dimensional rational box. -/
 def box2Mem (b : CBox2) (x : Fin 2 → ℝ) : Prop :=
   ∀ i : Fin 2, (qrVal (b.lo i) : ℝ) ≤ x i ∧ x i ≤ (qrVal (b.hi i) : ℝ)
 

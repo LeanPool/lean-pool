@@ -582,17 +582,29 @@ open Kepler.Text.LP.GeoCore.Bridge Kepler.Text.LP.GeoCore.YBridge
 /-- A 6-dimensional real box `[lo_k, hi_k]` for a conditional 3-dart inequality
 (mirroring HOL `lp_body_ineqs.hl:159-186`). -/
 structure Dart3Box where
+  /-- Lower edge-length bound for coordinate 1 of the LP106 interval box. -/
   lo1 : ℝ
+  /-- Upper edge-length bound for coordinate 1 of the LP106 interval box. -/
   hi1 : ℝ
+  /-- Lower edge-length bound for coordinate 2 of the LP106 interval box. -/
   lo2 : ℝ
+  /-- Upper edge-length bound for coordinate 2 of the LP106 interval box. -/
   hi2 : ℝ
+  /-- Lower edge-length bound for coordinate 3 of the LP106 interval box. -/
   lo3 : ℝ
+  /-- Upper edge-length bound for coordinate 3 of the LP106 interval box. -/
   hi3 : ℝ
+  /-- Lower edge-length bound for coordinate 4 of the LP106 interval box. -/
   lo4 : ℝ
+  /-- Upper edge-length bound for coordinate 4 of the LP106 interval box. -/
   hi4 : ℝ
+  /-- Lower edge-length bound for coordinate 5 of the LP106 interval box. -/
   lo5 : ℝ
+  /-- Upper edge-length bound for coordinate 5 of the LP106 interval box. -/
   hi5 : ℝ
+  /-- Lower edge-length bound for coordinate 6 of the LP106 interval box. -/
   lo6 : ℝ
+  /-- Upper edge-length bound for coordinate 6 of the LP106 interval box. -/
   hi6 : ℝ
 
 /-- Satisfaction of a `Dart3Box` at an LP point `P` on 3-dart `dk g 3 i`. -/

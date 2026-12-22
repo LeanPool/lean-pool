@@ -314,10 +314,12 @@ theorem DELTA_Y_POS_4POINTS (v0 v1 v2 v3 : V3) :
 
 /-! ### 4. From LocalAuto11 (6 declarations): `deltaX1f_p11` & `edge2FlatD_x1f_p11` kit -/
 
+/-- Partial derivative of the tetrahedral determinant in its first squared edge length. -/
 noncomputable def deltaX1f_p11 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   x4 * (-x1 + x2 + x3 - x4 + x5 + x6) - x1 * x4 +
     x2 * x5 + x3 * x6 - x2 * x6 - x3 * x5
 
+/-- Larger quadratic root for the first squared edge length at a prescribed determinant. -/
 noncomputable def edge2FlatD_x1f_p11 (d x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   quadraticRootPlus x4 (-(deltaX1f_p11 0 x2 x3 x4 x5 x6))
     (d - deltaX 0 x2 x3 x4 x5 x6)

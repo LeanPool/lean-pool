@@ -1431,6 +1431,7 @@ theorem checkPeelIsoBits_eq_checkPeelIso (P₁ P₂ : PeelState) (permBits : ℕ
 
 /-! ### Radix-65536 Packing (`scanFinalsGmp`, `getVCGmp`, `getDual16`) -/
 
+/-- Pack an indexed sequence into a natural number with successive sixteen-bit slots. -/
 def pack16Val (a : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
   | n + 1 => pack16Val a n + a n * 65536 ^ n

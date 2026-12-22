@@ -32,6 +32,7 @@ open Kepler.Nli.Engines.OxCompact
 
 /-! ## 1. Real semantics of `RatQ` -/
 
+/-- Interpret the encoded numerator and positive denominator as a real quotient. -/
 noncomputable def RatQ.toR (q : RatQ) : ℝ :=
   (q.n : ℝ) / ((q.d : ℝ) + 1)
 
@@ -182,6 +183,7 @@ theorem RatQ.ne_of_eqB_false {a b : RatQ} (h : a.eqB b = false) : a.toR ≠ b.to
 
 /-! ## 2. Real semantics of `Poly2D` and `RPoly2D` -/
 
+/-- Evaluate a centered two-variable polynomial with encoded rational coefficients. -/
 noncomputable def evalPoly2D (p : Poly2D) (y1 y4 : ℝ) : ℝ :=
   let u1 := y1 - (qrVal p.m1 : ℝ)
   let u4 := y4 - (qrVal p.m4 : ℝ)
@@ -197,6 +199,7 @@ noncomputable def evalPoly2D (p : Poly2D) (y1 y4 : ℝ) : ℝ :=
     + (qrVal p.c32 : ℝ) * (u1 ^ 3 * u4 ^ 2) + (qrVal p.c23 : ℝ) * (u1 ^ 2 * u4 ^ 3)
     + (qrVal p.c14 : ℝ) * (u1 * u4 ^ 4) + (qrVal p.c05 : ℝ) * u4 ^ 5
 
+/-- Evaluate a centered two-variable polynomial after interpreting its coefficients as reals. -/
 noncomputable def evalRPoly2D (p : RPoly2D) (y1 y4 : ℝ) : ℝ :=
   let u1 := y1 - p.m1.toR
   let u4 := y4 - p.m4.toR

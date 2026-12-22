@@ -56,33 +56,49 @@ def tetPerm (ax : Fin 6) : Fin 6 → Fin 6 :=
   | 4 => vec6 0 4 5 3 1 2
   | _ => vec6 0 5 4 3 2 1
 
+/-- Apply the coordinate permutation to both endpoints of a certificate box. -/
 def permBox (p : Fin 6 → Fin 6) (b : CBox6) : CBox6 :=
   ⟨fun i => b.lo (p i), fun i => b.hi (p i)⟩
 
+/-- Fix the chosen certificate coordinate to the supplied value. -/
 def pinBox (b : CBox6) (dim : Fin 6) (toHi : Bool) : CBox6 :=
   let v := if toHi then b.hi dim else b.lo dim
   ⟨fun i => if i = dim then v else b.lo i,
    fun i => if i = dim then v else b.hi i⟩
 
+/-- Check whether a single coordinate interval has equal endpoints. -/
 def boxEqDim (b : CBox6) (dim : Fin 6) : Bool :=
   let l := b.lo dim; let h := b.hi dim
   (l.n == h.n) && (l.d == h.d)
 
 /-! ## 2. Pre-Packed `ConcavAA1Cfg` & General `axis = 1` Pure-`Nat` `AA6` Evaluator -/
 
+/-- Rational target parameters and precomputed affine enclosures for the concavity checker. -/
 structure ConcavAA1Cfg where
+  /-- Rational scale of the gamma-four contribution. -/
   gQ : QR
+  /-- Choice of affine edge weighting at each coordinate. -/
   lm : Fin 6 → Bool
+  /-- Coefficient of the first dihedral term in the checker target. -/
   cB : QR
+  /-- Rational constant offset of the target expression. -/
   cC : QR
+  /-- Whether the first dihedral coefficient is nonzero. -/
   hasB : Bool
+  /-- Intercept of the negated and scaled affine dihedral weight. -/
   ng0 : AA6
+  /-- Slope of the negated and scaled affine dihedral weight. -/
   dc1 : AA6
+  /-- Twice the slope of the affine dihedral weight for product differentiation. -/
   twoDc1 : AA6
+  /-- Packed azimuth coefficient from the negated gamma-four scale. -/
   cm : AA6
+  /-- Packed interval for the first dihedral coefficient. -/
   cBa : AA6
+  /-- Packed coefficient of the tetrahedron volume term. -/
   cVol : AA6
 
+/-- Precompute affine arithmetic constants for the concavity certificate. -/
 def packConcavAA1Cfg (gQ : QR) (lm : Fin 6 → Bool) (cB cC : QR) : ConcavAA1Cfg :=
   let negG := aaPackQR ⟨-gQ.n, gQ.d⟩
   let ng0 := aaMul aaGchi0 negG
@@ -181,6 +197,7 @@ noncomputable def evalD2Slot1AA1 (p : ConcavAA1Cfg) (lm : Fin 6 → Bool) (bIdx 
     (b.lo 0) (b.lo 1) (b.lo 2) (b.lo 3) (b.lo 4) (b.lo 5)
     (b.hi 0) (b.hi 1) (b.hi 2) (b.hi 3) (b.hi 4) (b.hi 5)
 
+/-- Exact rational midpoint used to choose a certificate split. -/
 def qrMidCompact (a b : QR) : QR :=
   let m := qrMid a b
   if Nat.ble m.d 262144 then m
@@ -199,6 +216,7 @@ inductive SplitTree where
   | leaf
   | node (dim : Nat) (mid : QR) (left right : SplitTree)
 
+/-- Replay the concavity certificate on a prescribed box branch. -/
 noncomputable def checkD2Slot1TreeAux (p : ConcavAA1Cfg)
     (lm0 lm1 lm2 lm3 lm4 lm5 : Bool) (bIdx : Nat) :
     SplitTree → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → QR → Bool
@@ -220,6 +238,7 @@ noncomputable def checkD2Slot1TreeAux (p : ConcavAA1Cfg)
       | _ => checkD2Slot1TreeAux p lm0 lm1 lm2 lm3 lm4 lm5 bIdx tl l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 mid &&
              checkD2Slot1TreeAux p lm0 lm1 lm2 lm3 lm4 lm5 bIdx tr l0 l1 l2 l3 l4 mid h0 h1 h2 h3 h4 h5
 
+/-- Check the pinned Hessian sign certificate on the root box. -/
 noncomputable def checkD2Slot1Tree (p : ConcavAA1Cfg) (lm : Fin 6 → Bool) (bIdx : Fin 6)
     (t : SplitTree) (b : CBox6) : Bool :=
   checkD2Slot1TreeAux p (lm 0) (lm 1) (lm 2) (lm 3) (lm 4) (lm 5) bIdx.val t
@@ -258,26 +277,35 @@ noncomputable def checkD2AxisAA1 (p : ConcavAA1Cfg) (ax : Fin 6) (fuel : Nat) (b
 
 /-! ## 3. Auto-`sqrt` Pure-`SI` Corner Evaluator for `restGamma4Target` -/
 
+/-- Integer-scaled interval enclosure of pi divided by two. -/
 def cPi2 : SI := .pos 113187804032455044 113187804032455045
+/-- Integer-scaled enclosure of eight times the Flyspeck constant m₁. -/
 def c8Mm1 : SI := .pos 583424877518364384 583424912509532049
+/-- Integer-scaled enclosure of four times m₁ divided by pi. -/
 def c4Mm1Pi : SI := .pos 92854953177363685 92854958754621464
+/-- Integer-scaled enclosure of the intercept of the affine dihedral weight. -/
 def cGchi0 : SI := .pos 70255454806503499 70255465132911015
+/-- Integer-scaled enclosure of the slope of the affine dihedral weight. -/
 def cGchi1 : SI := .pos 8968053024488273 8968054909071502
 
+/-- One integer Newton update toward the square root of a natural number. -/
 def natSqrtStep (n x : Nat) : Nat :=
   Nat.shiftRight (Nat.add x (Nat.div n x)) 1
 
+/-- Run the bounded integer square-root iteration. -/
 def natSqrtLoop (n : Nat) : Nat → Nat → Nat
   | 0, x => x
   | fuel + 1, x =>
       let y := natSqrtStep n x
       Bool.casesOn (Nat.ble x y) (natSqrtLoop n fuel y) x
 
+/-- Initial power-of-two estimate for the integer square-root iteration. -/
 def natSqrtGuess (n : Nat) : Nat → Nat → Nat
   | 0, g => g
   | fuel + 1, g =>
       Bool.casesOn (Nat.ble (Nat.mul g g) n) g (natSqrtGuess n fuel (Nat.shiftLeft g 4))
 
+/-- Compute the integer floor of the square root. -/
 def natIsqrt (n : Nat) : Nat :=
   Bool.casesOn (Nat.beq n 0) (natSqrtLoop n 40 (natSqrtGuess n 32 1)) 0
 
@@ -294,21 +322,25 @@ def siSqrtAuto56 (I : SI) : Option SI :=
       else none
   | _ => none
 
+/-- Check that the signed interval has strictly positive lower endpoint. -/
 def siPosB (I : SI) : Bool :=
   match I with
   | .pos lo _ => Nat.ble 1 lo
   | _ => false
 
+/-- Evaluate a fixed-scale dihedral enclosure after permuting edge coordinates. -/
 def siDihPerm56 (d : SI) (yk : SI) (inv2sD : SI) : Option SI :=
   Option.casesOn (siInvPos56K yk) none fun invY =>
     let t := siMul56K (siNegK d) (siMul56K inv2sD invY)
     some (siAddK cPi2 (siAtanValue56K t))
 
+/-- Evaluate a packed interval enclosure of the fourth partial of the discriminant. -/
 def siDX4 (x0 x1 x2 x3 x4 x5 : SI) : SI :=
   let s := siAddK (siAddK (siAddK x0 x1) x2) (siAddK (siAddK x3 x4) x5)
   siAddK (siMul56K (siSubK x4 x2) (siSubK x1 x5))
          (siMul56K x0 (siSubK (siSubK s (siDblK x0)) (siAddK (siDblK x3) x3)))
 
+/-- Form the interval hull of two nonnegative enclosures. -/
 def siHullPos (a b : SI) : Option SI :=
   match a, b with
   | .pos l _, .pos _ h => if Nat.ble l h then some (.pos l h) else none
@@ -368,6 +400,7 @@ noncomputable def checkCornerG4 (gQ : QR) (lm : Fin 6 → Bool) (cB cC : QR) (b 
 
 /-! ## 4. Full 6D -> 0D Recursive Concavity Closure Checker -/
 
+/-- Verify the endpoint values required by the corner concavity argument. -/
 noncomputable def checkCornersOnly (gQ : QR) (lm : Fin 6 → Bool) (cB cC : QR) : List (Fin 6) → CBox6 → Bool
   | [], b => checkCornerG4 gQ lm cB cC b
   | ax :: rest, b =>

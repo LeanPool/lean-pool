@@ -103,12 +103,14 @@ noncomputable def evalScoutTaumAJ (cTan cTau : QR) (sig : Nat) (sq : List QR) (b
 
 /-! ## 2. `W5bSpec` & Drop-In `checkSimTreeW5b` -/
 
+/-- Select a formula for the W5b interval checker and supply its coefficients. -/
 inductive W5bSpec where
   | ext (sp : ExtAnalyticSpec)
   | x4StarGt (inv1pCtan lbSq : QR)
   | x4StarLt (inv1pCtan ubSq : QR)
   | scoutTaum (cTan cTau : QR)
 
+/-- Evaluate the selected W5b formula as an interval jet using its certificate witnesses. -/
 noncomputable def W5bSpec.eval (sp : W5bSpec) (tags : Nat) (sqrts : List QR) (box : SBox56) : Option SJet56 :=
   match sp with
   | .ext e => e.eval tags sqrts box
@@ -116,6 +118,7 @@ noncomputable def W5bSpec.eval (sp : W5bSpec) (tags : Nat) (sqrts : List QR) (bo
   | .x4StarLt c ub => Option.map (ajToSJet box) (evalX4StarLtAJ c ub sqrts box)
   | .scoutTaum ct cu => Option.map (ajToSJet box) (evalScoutTaumAJ ct cu tags sqrts box)
 
+/-- Validate the terminal W5b interval certificate against the selected analytic target. -/
 noncomputable def checkLeafW5b (sp : W5bSpec) (cur : CBox6) : LpTreeL2Plus → Bool
   | .k2t tags sqrts =>
       Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -137,6 +140,7 @@ noncomputable def checkLeafW5b (sp : W5bSpec) (cur : CBox6) : LpTreeL2Plus → B
          | none => false)
   | _ => false
 
+/-- Verify the derivative direction for a W5b pinning step. -/
 noncomputable def checkMonoStepW5b (sp : W5bSpec)
     (cur : CBox6) (dim : Fin 6) (toHi : Bool) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -145,6 +149,7 @@ noncomputable def checkMonoStepW5b (sp : W5bSpec)
      | some root => sCheckMonoDir56 box root dim toHi
      | none => false)
 
+/-- Verify a W5b concavity reduction in the specified coordinate. -/
 noncomputable def checkConcaveStepW5b (sp : W5bSpec)
     (cur : CBox6) (dim : Fin 6) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -153,6 +158,7 @@ noncomputable def checkConcaveStepW5b (sp : W5bSpec)
      | some root => sCheckConcave56 box root dim
      | none => false)
 
+/-- Check a common monotonicity direction for all W5b targets with their individual witnesses. -/
 noncomputable def checkSimMonoAllW5b :
     List W5bSpec → List Nat → List (List QR) → CBox6 → Fin 6 → Bool → Bool
   | [], [], [], _, _, _ => true
@@ -160,6 +166,7 @@ noncomputable def checkSimMonoAllW5b :
       checkMonoStepW5b sp cur dim toHi t sq && checkSimMonoAllW5b sps ts sqs cur dim toHi
   | _, _, _, _, _, _ => false
 
+/-- Verify the W5b subdivision, guards and terminal inequalities for the list of targets. -/
 noncomputable def checkSimTreeW5b
     (specs : List W5bSpec) (guard : Option LpGuard)
     (symPairs : List (Fin 6 × Fin 6)) : CBox6 → SimTreeL2Plus → Bool

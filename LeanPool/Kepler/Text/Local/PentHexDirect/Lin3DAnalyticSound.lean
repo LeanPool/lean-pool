@@ -140,6 +140,7 @@ private theorem ph_natCeilShift56_zero {a n : Nat} (h : a ≤ n) (hz : natCeilSh
   | zero => omega
   | succ k => simp [natCeilShift56] at hz
 
+/-- Convert a rational to the certificate's numerator and denominator-minus-one representation. -/
 def phQToQR (q : ℚ) : OxI.QR := ⟨q.num, q.den - 1⟩
 
 private theorem ph_qrToQ_qToQR (q : ℚ) : qrToQ (phQToQR q) = q := by
@@ -172,12 +173,14 @@ private theorem ph_qr_le_qToQR {a b : ℚ} (h : a ≤ b) :
     Int)) = true
   exact decide_eq_true hm
 
+/-- Embed three free coordinates into six edge coordinates using the affine dependent edges. -/
 def phLin3DMap (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 : ℝ) (x : Fin 6 → ℝ) : Fin 6 → ℝ :=
   ![x 0, x 1, x 2,
     d3_0 + s3_0 * x 0 + s3_1 * (x 1 + x 2),
     d4_0 + s4 * (x 0 + x 2),
     d5_0 + s5 * (x 0 + x 1)]
 
+/-- Construct the six-coordinate rational bounding box for the affine three-coordinate slice. -/
 def phLin3DBox6C (cur : CBox6) (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 : OxI.QR) : CBox6 :=
   let m0 := qrToQ (qrMid (cur.lo 0) (cur.hi 0))
   let m1 := qrToQ (qrMid (cur.lo 1) (cur.hi 1))

@@ -27,12 +27,16 @@ namespace Kepler.Graphs.StaticCert
 
 /-! ## §1 Exact `S7` Vertex Weight & Cascading `effSplitMaxFaceS7` -/
 
+/-- Largest permitted split face after excluding sizes whose minimum score already exhausts the
+remaining budget. -/
 def effSplitMaxFaceS7 (maxFace fsq : Nat) : Nat :=
   if Nat.ble 4 maxFace && Nat.ble squanderTarget (fsq + 2058) then 3
   else if Nat.ble 5 maxFace && Nat.ble squanderTarget (fsq + 4819) then 4
   else if Nat.ble 6 maxFace && Nat.ble squanderTarget (fsq + 7120) then 5
   else maxFace
 
+/-- Lower bound on the vertex score for given counts of incident triangles, quadrilaterals,
+pentagons and hexagons. -/
 def squanderVertexS7Exact (t q r5 r6 : Nat) : Nat :=
   match r5, r6 with
   | 0, 0 => squanderVertexFast t q
@@ -67,6 +71,8 @@ def squanderVertexS7Exact (t q r5 r6 : Nat) : Nat :=
       | 0, 3, 1, 0 => 11555
       | _, _, _, _ => 2058 * q + 4819 * r5 + 7120 * r6
 
+/-- Extra vertex score for triangle-heavy profiles with one pentagon or hexagon and no
+quadrilaterals. -/
 def triExcessS7 (c : VCountP) : Nat :=
   let r := c.r5 + c.r6
   if Nat.beq c.q 0 && Nat.beq r 1 then
@@ -77,6 +83,8 @@ def triExcessS7 (c : VCountP) : Nat :=
     | _ => 0
   else 0
 
+/-- Extra vertex score for the designated mixed triangle, quadrilateral and larger-face
+profiles. -/
 def tqExcessS7 (c : VCountP) : Nat :=
   let r := c.r5 + c.r6
   match c.t, c.q, r with
@@ -87,6 +95,7 @@ def tqExcessS7 (c : VCountP) : Nat :=
 
 /-! ## §2 Exact `minVertexWeightS7` Over Valid Unplaced Completions -/
 
+/-- Minimize the vertex score over possible final triangle counts, subject to the degree bounds. -/
 def minVWeightS7_T (q' r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, t', best =>
@@ -97,6 +106,7 @@ def minVWeightS7_T (q' r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
       else best
     minVWeightS7_T q' r5' r6' minDeg fuel (t' + 1) best'
 
+/-- Minimize the vertex score over possible quadrilateral counts and compatible triangle counts. -/
 def minVWeightS7_Q (t r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, q', best =>
@@ -107,6 +117,8 @@ def minVWeightS7_Q (t r5' r6' minDeg : Nat) : Nat → Nat → Nat → Nat
       else best
     minVWeightS7_Q t r5' r6' minDeg fuel (q' + 1) best'
 
+/-- Minimize the vertex score over pentagon counts and compatible triangle and quadrilateral
+counts. -/
 def minVWeightS7_R5 (t q r6' minDeg qMax : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, r5', best =>
@@ -117,6 +129,7 @@ def minVWeightS7_R5 (t q r6' minDeg qMax : Nat) : Nat → Nat → Nat → Nat
       else best
     minVWeightS7_R5 t q r6' minDeg qMax fuel (r5' + 1) best'
 
+/-- Minimize the vertex score over hexagon counts and compatible smaller-face counts. -/
 def minVWeightS7_R6 (t q r5 minDeg qMax r5Max : Nat) : Nat → Nat → Nat → Nat
   | 0, _, best => best
   | fuel + 1, r6', best =>
@@ -127,6 +140,7 @@ def minVWeightS7_R6 (t q r5 minDeg qMax r5Max : Nat) : Nat → Nat → Nat → N
       else best
     minVWeightS7_R6 t q r5 minDeg qMax r5Max fuel (r6' + 1) best'
 
+/-- Enumerate the permitted completions of a vertex profile and take the smallest score bound. -/
 def minVertexWeightS7Loop (effMaxFace : Nat) (c : VCountP) (hOcc : Nat) : Nat :=
   let deg0 := c.t + c.q + c.r5 + c.r6
   if Nat.blt 7 (deg0 + hOcc) then squanderTarget
@@ -186,6 +200,7 @@ def minVWeightS7Open (effMaxFace t q r5 r6 minDeg : Nat) : Nat :=
     if Nat.beq q 0 && Nat.ble minDeg 4 then 14457 else 15410
   | _, _ => 15410
 
+/-- Lower bound on the weight forced by the vertex's present incidences. -/
 def minVertexWeightS7 (effMaxFace : Nat) (c : VCountP) (hOcc : Nat) : Nat :=
   let deg0 := c.t + c.q + c.r5 + c.r6
   let minDeg := deg0 + hOcc
@@ -198,6 +213,8 @@ def minVertexWeightS7 (effMaxFace : Nat) (c : VCountP) (hOcc : Nat) : Nat :=
 
 /-! ## §3 `S7` Single-Vertex, Disjoint-Pair, and Multi-Kind Farkas LP Pruners -/
 
+/-- Discard a state when the minimum additional score around one vertex reaches the global
+cutoff. -/
 def pruneSingleVS7 (maxFace : Nat) (P : PeelState) (v : Nat) : Bool :=
   if Nat.ble P.nv v then false
   else
@@ -207,6 +224,8 @@ def pruneSingleVS7 (maxFace : Nat) (P : PeelState) (v : Nat) : Bool :=
     let minW := minVertexWeightS7 effMaxF c hOcc
     Nat.ble (squanderTarget + placedFaceSq c) (fsq + minW)
 
+/-- Discard a state using the combined minimum additional scores of two vertices with disjoint
+incident faces. -/
 def prunePairVS7 (maxFace : Nat) (P : PeelState) (u v : Nat) : Bool :=
   if Nat.ble P.nv u || Nat.ble P.nv v || Nat.beq u v then false
   else
@@ -235,12 +254,15 @@ def dualSumOnFaceS7 (f : List Nat) (flen : Nat) : List (Nat × Nat × Nat) → N
     if active && natContains v f then dualSumOnFaceS7 f flen rest (acc + y)
     else dualSumOnFaceS7 f flen rest acc
 
+/-- Add the dual weights of the hole vertices coming from constraints active on every face size. -/
 def dualSumOnHoleS7 (h : List Nat) : List (Nat × Nat × Nat) → Nat → Nat
   | [], acc => acc
   | (kind, v, y) :: rest, acc =>
     if Nat.beq kind 0 && natContains v h then dualSumOnHoleS7 h rest (acc + y)
     else dualSumOnHoleS7 h rest acc
 
+/-- Verify the dual coefficient bound on each closed face and add its residual score
+contribution. -/
 def checkFinalsDualS7 (D : Nat) (duals : List (Nat × Nat × Nat)) : List (List Nat) → Nat → Option Nat
   | [], acc => some acc
   | f :: fs, acc =>
@@ -249,6 +271,7 @@ def checkFinalsDualS7 (D : Nat) (duals : List (Nat × Nat × Nat)) : List (List 
     if Nat.blt D cs then none
     else checkFinalsDualS7 D duals fs (acc + (D - cs) * squanderFaceFast flen)
 
+/-- Verify dual certificates for bounds on the remaining unfilled faces. -/
 def checkHolesDualS7 (D : Nat) (duals : List (Nat × Nat × Nat)) : List (List Nat) → Bool
   | [] => true
   | h :: hs =>
@@ -256,6 +279,7 @@ def checkHolesDualS7 (D : Nat) (duals : List (Nat × Nat × Nat)) : List (List N
     if Nat.blt D cs then false
     else checkHolesDualS7 D duals hs
 
+/-- Accumulate the weighted vertex bounds after checking the dual row kinds and vertex indices. -/
 def sumDualRhsS7 (effMaxF : Nat) (P : PeelState) :
     List (Nat × Nat × Nat) → Nat → Option Nat
   | [], acc => some acc
@@ -276,6 +300,7 @@ def sumDualRhsS7 (effMaxF : Nat) (P : PeelState) :
       else none
     else none
 
+/-- Use a verified dual contradiction to discard the current graph case. -/
 def pruneFarkasS7 (maxFace : Nat) (P : PeelState) (D : Nat) (duals : List (Nat × Nat × Nat)) : Bool :=
   if Nat.beq D 0 then false
   else
@@ -293,6 +318,7 @@ def pruneFarkasS7 (maxFace : Nat) (P : PeelState) (D : Nat) (duals : List (Nat �
 
 /-! ## §4 Packed S7 Instruction Stream & Tail-Recursive Stack Machine -/
 
+/-- Decode the dual coefficient rows from the packed peeling certificate. -/
 def unpackMaskDualsS7 (v : Nat) : Nat → Nat → List (Nat × Nat × Nat)
   | 0, _ => []
   | fuel + 1, mask =>
@@ -302,6 +328,7 @@ def unpackMaskDualsS7 (v : Nat) : Nat → Nat → List (Nat × Nat × Nat)
     else
       unpackMaskDualsS7 (v + 1) fuel (Nat.div mask 2)
 
+/-- Decode the dual coefficient rows from the packed peeling certificate. -/
 def unpackSmallDualsS7 : Nat → Nat → List (Nat × Nat × Nat)
   | 0, _ => []
   | fuel + 1, code =>
@@ -312,6 +339,7 @@ def unpackSmallDualsS7 : Nat → Nat → List (Nat × Nat × Nat)
       let y := Nat.div e 64
       (Nat.div vk 16, Nat.mod vk 16, y) :: unpackSmallDualsS7 fuel (Nat.div code 16384)
 
+/-- Decode the dual coefficient rows from the packed peeling certificate. -/
 def unpackLargeDualsS7 : Nat → Nat → List (Nat × Nat × Nat)
   | 0, _ => []
   | fuel + 1, code =>
@@ -322,6 +350,7 @@ def unpackLargeDualsS7 : Nat → Nat → List (Nat × Nat × Nat)
       let y := Nat.div e 64
       (Nat.div vk 16, Nat.mod vk 16, y) :: unpackLargeDualsS7 fuel (Nat.div code 274877906944)
 
+/-- Pack the per-vertex dual weights separately for triangles, quadrilaterals and larger faces. -/
 def buildDualGmpS7 : List (Nat × Nat × Nat) → Nat → Nat → Nat → Nat × Nat × Nat
   | [], y3, y4, yA => (y3, y4, yA)
   | (kind, v, y) :: rest, y3, y4, yA =>
@@ -330,6 +359,7 @@ def buildDualGmpS7 : List (Nat × Nat × Nat) → Nat → Nat → Nat → Nat ×
     else if Nat.beq kind 1 then buildDualGmpS7 rest (y3 + dy) y4 yA
     else buildDualGmpS7 rest (y3 + dy) (y4 + dy) yA
 
+/-- Check dual bounds associated with the closed faces. -/
 def checkFinalsDualGmpS7 (D y3 y4 yA : Nat) : List (List Nat) → Nat → Option Nat
   | [], acc => some acc
   | [a, b, c] :: fs, acc =>
@@ -349,6 +379,7 @@ def checkFinalsDualGmpS7 (D y3 y4 yA : Nat) : List (List Nat) → Nat → Option
     let cs := dualSumOnFaceS7 f flen [] 0
     if Nat.blt D cs then none else checkFinalsDualGmpS7 D y3 y4 yA fs (acc + (D - cs) * squanderFaceFast flen)
 
+/-- Accumulate weighted vertex bounds from packed face counts and reject invalid dual rows. -/
 def sumDualRhsGmpS7 (effMaxF : Nat) (P : PeelState) (vc : Nat) :
     List (Nat × Nat × Nat) → Nat → Option Nat
   | [], acc => some acc
@@ -365,6 +396,7 @@ def sumDualRhsGmpS7 (effMaxF : Nat) (P : PeelState) (vc : Nat) :
         if Nat.beq h 0 then sumDualRhsGmpS7 effMaxF P vc rest (acc + y * tqExcessS7 c) else none
       else none
 
+/-- Check a dual score contradiction using packed vertex counts and packed face coefficients. -/
 def pruneFarkasGmpS7 (maxFace : Nat) (P : PeelState) (D : Nat) (duals : List (Nat × Nat × Nat)) : Bool :=
   if Nat.beq D 0 then false
   else
@@ -381,10 +413,13 @@ def pruneFarkasGmpS7 (maxFace : Nat) (P : PeelState) (D : Nat) (duals : List (Na
           Nat.ble (squanderTarget * D) rhs
         else false
 
+/-- Check the single-vertex contradiction from a known incident face profile and open-incidence
+count. -/
 def checkPruneKnownS7 (effMaxF fsq : Nat) (c : VCountP) (hOcc : Nat) : Bool :=
   let minW := minVertexWeightS7 effMaxF c hOcc
   Nat.ble (squanderTarget + placedFaceSq c) (fsq + minW)
 
+/-- Check one packed peeling instruction and advance the current state. -/
 def checkPackedStaticStepS7 (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     (w : Nat) (P : PeelState) (rest : List StaticDagFrame) (tbl : StaticCertMap)
     (cont : List StaticDagFrame → StaticCertMap → Bool) : Bool :=

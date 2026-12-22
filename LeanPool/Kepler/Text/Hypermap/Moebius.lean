@@ -817,8 +817,11 @@ namespace Kepler.Text
 
 /-! ## Combinatorial Loop Theory (`hypermap.hl`:6699–6964) -/
 
+/-- A nonempty finite dart set together with a permutation acting as one cycle on it. -/
 structure Loop (α : Type*) [DecidableEq α] where
+  /-- The finite set of darts visited by the cyclic permutation. -/
   darts : Finset α
+  /-- The permutation taking each loop dart to its successor. -/
   map : Equiv.Perm α
   map_permutes : PermutesOn map darts
   cyclic : ∃ x ∈ darts, orbitMap map x = ↑darts
@@ -827,12 +830,16 @@ namespace Loop
 
 variable {α : Type*} [DecidableEq α] {L : Loop α} {x y : α}
 
+/-- The number of darts in the loop. -/
 def card (L : Loop α) : ℕ := L.darts.card
+/-- The last index when enumerating the loop from index zero. -/
 def preCard (L : Loop α) : ℕ := L.darts.card - 1
 
+/-- Each loop step follows a permitted contour step in the given hypermap. -/
 def IsLoopOf (H : Hypermap α) (L : Loop α) : Prop :=
   ∀ x ∈ L.darts, H.oneStepContour x (L.map x)
 
+/-- Follow the loop permutation for the requested number of steps from a starting dart. -/
 def pathOf (L : Loop α) (x : α) (k : ℕ) : α := (L.map ^ k) x
 
 theorem eq_orbitMap_of_mem (L : Loop α) (hx : x ∈ L.darts) :
@@ -907,18 +914,22 @@ theorem isInjContour_pathOf {H : Hypermap α} {L : Loop α} (hloop : IsLoopOf H 
     rwa [pow_succ', Equiv.Perm.mul_apply] at h1
   simpa [pathOf, hfix] using hstep
 
+/-- The path takes distinct values at the indices from zero through the given endpoint. -/
 def IsInjList (p : ℕ → α) (n : ℕ) : Prop :=
   ∀ i j : ℕ, i ≤ n → j ≤ n → p i = p j → i = j
 
+/-- The finite image of the path from index zero through the given endpoint. -/
 def pathSupport (p : ℕ → α) (n : ℕ) : Finset α := (Finset.range (n + 1)).image p
 
 theorem mem_pathSupport {p : ℕ → α} {n : ℕ} {y : α} :
     y ∈ pathSupport p n ↔ ∃ j ≤ n, p j = y := by
   simp [pathSupport]
 
+/-- Move each listed path element one step forward cyclically, fixing other elements. -/
 def samsara (p : ℕ → α) (n : ℕ) (y : α) : α :=
   if h : y ∈ pathSupport p n then p ((Nat.find (mem_pathSupport.mp h) + 1) % (n + 1)) else y
 
+/-- Move each listed path element one step backward cyclically, fixing other elements. -/
 def samsaraInv (p : ℕ → α) (n : ℕ) (y : α) : α :=
   if h : y ∈ pathSupport p n then p ((Nat.find (mem_pathSupport.mp h) + n) % (n + 1)) else y
 
@@ -957,6 +968,7 @@ theorem from_index' {n j : ℕ} (hj : j ≤ n) : ((j + 1) % (n + 1) + n) % (n + 
   · rw [Nat.mod_eq_of_lt (by omega : j + 1 < n + 1), show j + 1 + n = j + (n + 1) by omega,
       Nat.add_mod_right, Nat.mod_eq_of_lt (by omega : j < n + 1)]
 
+/-- The cycle permutation induced by a finite injective path. -/
 noncomputable def samsaraPerm {p : ℕ → α} {n : ℕ} (hinj : IsInjList p n) : Equiv.Perm α where
   toFun := samsara p n
   invFun := samsaraInv p n
@@ -992,6 +1004,7 @@ theorem samsaraPerm_pow_apply (p : ℕ → α) (n : ℕ) (hinj : IsInjList p n) 
   exact ⟨by rw [pow_succ', Equiv.Perm.mul_apply, key n le_rfl]; exact samsara_apply_last p n hinj,
     key⟩
 
+/-- Construct a loop on the support of a finite injective path. -/
 noncomputable def ofPath (p : ℕ → α) (n : ℕ) (hinj : IsInjList p n) : Loop α where
   darts := pathSupport p n
   map := samsaraPerm hinj
@@ -1037,6 +1050,7 @@ theorem PermutesOn.orbitMap_symm {α : Type*} {f : Equiv.Perm α} {s : Finset α
     fun ⟨n, hn⟩ => orbitMap_sym hp.symm ⟨n, ((pow_apply_iff_inv_pow_apply f n x y).mp
       hn.symm).symm⟩⟩
 
+/-- Choose the inverse value on the target of a restricted bijection and a default elsewhere. -/
 noncomputable def bijOnInvFun {α β : Type*} [Nonempty α] {f : α → β}
     {s : Set α} {t : Set β} (hf : Set.BijOn f s t) : β → α :=
   open Classical in

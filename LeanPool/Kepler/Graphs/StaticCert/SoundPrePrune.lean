@@ -958,6 +958,7 @@ theorem applyContactsFast_subholes_exact_contact
             · exact Or.inr (freshRangeRevAux_ge hnv hfr (fun _ h => by cases h)))
         ci p prevCi rest pref' htl_eq hprev' hvlt hci1
 
+/-- Pack an indexed sequence into a natural number with successive four-bit slots. -/
 def pack4Val (a : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
   | n + 1 => pack4Val a n + a n * 16 ^ n

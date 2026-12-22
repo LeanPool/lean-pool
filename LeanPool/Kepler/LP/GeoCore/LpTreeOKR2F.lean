@@ -71,7 +71,9 @@ open Kepler.Text.LP.GeoCore.SplitTau
 /-- Context-level state carried along the split tree (exact Lean mirror of
 HOL `lp_verification_arg`, `prove_flyspeck_lp.hl:700-713`). -/
 structure LpGeoState where
+  /-- Fan geometry and its correspondence with the indexed graph. -/
   ctx : LpGeoCtx
+  /-- Whether the current fan has exactly the standard edges of the packing. -/
   std : Bool
   hlptau : LpTau ctx.V ctx.E ctx.hfan
   hE_std : std = true → ctx.E = ESTD ctx.V
@@ -311,9 +313,11 @@ theorem quad_y4p_eq_ye (ctx : LpGeoCtx) {v0 v1 v2 v3 : ℕ}
     change dist (ctx.g (v0, v1)).2 (ctx.h v3) = dist (ctx.g (v1, v3)).1 (ctx.g (v1, v3)).2
     rw [ctx.hgdec, ctx.hgdec]
 
+/-- Case-tree split instruction for the four specified vertices of a quadrilateral. -/
 abbrev quadSplitNode (v0 v1 v2 v3 : ℕ) : LpSplitNode :=
   ⟨.quad, [(v0 : Int), (v1 : Int), (v2 : Int), (v3 : Int)]⟩
 
+/-- Case-tree split instruction for the five specified vertices of a pentagon. -/
 abbrev pentSplitNode (v0 v1 v2 v3 v4 : ℕ) : LpSplitNode :=
   ⟨.pent, [(v0 : Int), (v1 : Int), (v2 : Int), (v3 : Int), (v4 : Int)]⟩
 

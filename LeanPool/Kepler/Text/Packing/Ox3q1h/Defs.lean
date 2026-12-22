@@ -36,6 +36,8 @@ namespace Kepler.Text
 open Kepler.Geom Set MeasureTheory
 open scoped Pointwise
 
+/-- Linear and nonlinear inequalities used in the page-25 case with three quarter cells and one
+half-weight cell. -/
 def ox3q1hP25 : Prop :=
   (∀ y1 y12 y23 y34 y41 : ℝ, (2 * hminus) ≤ y1 → y1 ≤ (2 * h0) → (2) ≤ y12 → y12 ≤ (2 * hminus) →
     (2) ≤ y23 → y23 ≤ (2 * hminus) → (2) ≤ y34 → y34 ≤ (2 * hminus) → (2) ≤ y41 → y41 ≤ (2 * hminus)
@@ -1147,18 +1149,22 @@ def ox3q1hP25 : Prop :=
     → y6 ≤ (2 * hminus) → gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun + (-0.121189) * dihY y1 y2 y3 y4 y5 y6
     + (-0.016252) * y1 + 0.084657 * (y2 + y3 + y5 + y6) + (-0.45858) > 0)
 
+/-- Squared circumradius in the squared-edge coordinates used for the page-25 formulas. -/
 noncomputable def rad2XP25 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ := rad2X x1 x2 x3 x4 x5 x6
 
+/-- Squared circumradius evaluated from the six ordinary edge lengths. -/
 noncomputable def rad2YP25 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   rad2XP25 (y1 * y1) (y2 * y2) (y3 * y3) (y4 * y4) (y5 * y5) (y6 * y6)
 
 open Classical in
+/-- Difference of the bump weights at the first and opposite half-edge lengths. -/
 noncomputable def beta_bumpA_yP25 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   (if criticalEdgeY y1 then (1:ℝ) else 0) * (if y2 < 2 * hminus then (1:ℝ) else 0) *
   (if y3 < 2 * hminus then (1:ℝ) else 0) * (if criticalEdgeY y4 then (1:ℝ) else 0) *
   (if y5 < 2 * hminus then (1:ℝ) else 0) * (if y6 < 2 * hminus then (1:ℝ) else 0) *
   (bump (y1 / 2) - bump (y4 / 2))
 
+/-- Weighted solid-angle and edge terms subtracted from tetrahedral volume in the score. -/
 noncomputable def vol4fP25 (y1 y2 y3 y4 y5 y6 : ℝ) (f : ℝ → ℝ) : ℝ :=
   (2 * mm1 / Real.pi) * (solY y1 y2 y3 y4 y5 y6 + solY y1 y5 y6 y4 y2 y3 +
       solY y4 y5 y3 y1 y2 y6 + solY y4 y2 y6 y1 y5 y3) -
@@ -1167,24 +1173,31 @@ noncomputable def vol4fP25 (y1 y2 y3 y4 y5 y6 : ℝ) (f : ℝ → ℝ) : ℝ :=
       f (y4 / 2) * dihY y4 y3 y5 y1 y6 y2 + f (y5 / 2) * dihY y5 y1 y6 y2 y4 y3 +
       f (y6 / 2) * dihY y6 y1 y5 y3 y4 y2)
 
+/-- Tetrahedral volume minus the page-25 weighted score terms. -/
 noncomputable def gamma4fgcyP25 (y1 y2 y3 y4 y5 y6 : ℝ) (f : ℝ → ℝ) : ℝ :=
   volY y1 y2 y3 y4 y5 y6 - vol4fP25 y1 y2 y3 y4 y5 y6 f
 
+/-- Finiteness and exact cardinality of a set of vertices. -/
 def HasSizeP25 (s : Set V3) (n : ℕ) : Prop := s.Finite ∧ s.ncard = n
 
+/-- Leaf vertices adjacent to the first two vertices that give a four-cell in one orientation. -/
 def s_leaf (V : Set V3) (ul : List V3) : Set V3 :=
   {u | leaf V [elV ul 0, elV ul 1, u] ∧
     (ccKe V [elV ul 0, elV ul 1, u] = 4 ∨ ccKe V [elV ul 1, elV ul 0, u] = 4)}
 
+/-- Sum of the weighted scores and bump contributions for Marchal cells in the given wedge. -/
 noncomputable def gg_mcell (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) (i : ℕ) : ℝ :=
   setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
     X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} fun X =>
       gammaX V X lmfun * criticalWeight V X + betaBumpV1 V {u0, u1} X
 
+/-- Sum of dihedral angles of Marchal cells in the given wedge, measured about its spine. -/
 noncomputable def azim_mcell (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) (i : ℕ) : ℝ :=
   setSum {X | X ∈ mcellSet V ∧ {u0, u1} ∈ edgeX V X ∧
     X ⊆ wedgeGe u0 u1 (f i) (f (i + 1))} fun X => dihX V X (u0, u1)
 
+/-- Collect the azimuth and score sums for the cyclic wedges into the real entries of the
+cluster data. -/
 noncomputable def cc_data_v8 (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) : CcV11 where
   ccReals :=
     [azim_mcell V f u0 u1, gg_mcell V f u0 u1,
@@ -1201,11 +1214,13 @@ noncomputable def cc_data_v8 (V : Set V3) (f : ℕ → V3) (u0 u1 : V3) : CcV11 
        mcell4 V ul ⊆ wedgeGe u0 u1 (f i) (f (i + 1))]
   ccCard := (s_leaf V [u0, u1]).ncard
 
+/-- Cyclic enumeration of the leaf set ordered by azimuth from the starting direction. -/
 def leaf_rank (V : Set V3) (ul : List V3) (w0 : V3) (n : ℕ) (f : ℕ → V3) : Prop :=
   f '' (univ : Set ℕ) = s_leaf V ul ∧ (∀ i, f (i + n) = f i) ∧
     ∀ i j, i < n → j < n → i < j →
       azim (elV ul 0) (elV ul 1) w0 (f i) < azim (elV ul 0) (elV ul 1) w0 (f j)
 
+/-- Some Marchal four-cell with the prescribed spine lies inside the indexed wedge. -/
 def cc_4 (V : Set V3) (u0 u1 : V3) (f : ℕ → V3) (i : ℕ) : Prop :=
   ∃ ul, barV V 3 ul ∧ {u0, u1} ∈ edgeX V (mcell4 V ul) ∧
     mcell4 V ul ⊆ wedgeGe u0 u1 (f i) (f (i + 1))

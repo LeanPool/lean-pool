@@ -135,6 +135,7 @@ private theorem inv_hx5 {acc} (h : LpPreludeInv acc) : idxGetG acc 11 = some (fu
 
 /-! ## 1. `SimTreeL2Plus` Master Soundness (with `simMonoPin` & `simTreeTagOk`) -/
 
+/-- Check the allowed evaluator tags throughout the simultaneous certificate tree. -/
 def simTreeTagOk (tagOk : Nat → Nat → Bool) : SimTreeL2Plus → Bool
   | .k2t t _ | .quad t _ | .dualChol t _ _ => tagOk 0 t
   | .disj d (.k2t t _) | .disj d (.quad t _) | .disj d (.dualChol t _ _) => tagOk d t
@@ -142,7 +143,9 @@ def simTreeTagOk (tagOk : Nat → Nat → Bool) : SimTreeL2Plus → Bool
   | .bisect _ _ l r => simTreeTagOk tagOk l && simTreeTagOk tagOk r
   | .monoPin _ _ t _ ch => tagOk 0 t && simTreeTagOk tagOk ch
   | .simMonoPin _ _ ts _ ch =>
-      (let rec go : Nat → List Nat → Bool
+      (let rec
+        /-- Check all certificate tags in order, starting from the current formula index. -/
+        go : Nat → List Nat → Bool
         | _, [] => true
         | i, t :: rest => tagOk i t && go (i + 1) rest
        go 0 ts) && simTreeTagOk tagOk ch
@@ -510,10 +513,12 @@ theorem fold_mkDeltaGtNodes (sVal thresh : QR) (ia ib ic : Fin 6) (tags : Nat) (
   exact ⟨_, _, by unfold mkDeltaGtNodes; simpa only [List.append_assoc, List.cons_append] using
     fold_append_chain hpre hfT, fun x => by rw [hdx x]⟩
 
+/-- Real value of the μ expression used in the 2.22 score bound. -/
 noncomputable def mud222Val (ia ib ic : Fin 6) (x : Fin 6 → ℝ) : ℝ :=
   (247 / 2500 - (1 / 100 : ℝ) * (x ia + x ib)) * Real.sqrt (deltaX 4 (x ia * x ia) (x ib * x ib) (x
     ic * x ic) 4 4)
 
+/-- Real value of the second flat-edge correction term. -/
 noncomputable def flatTerm2Val (dVal : ℝ) (ia ib ic : Fin 6) (x : Fin 6 → ℝ) : ℝ :=
   sol0 * (25 / 13 : ℝ) *
     (Real.sqrt (((x ia * x ia + x ib * x ib - x ic * x ic + 8) * (1 / 2)) +
@@ -836,6 +841,7 @@ theorem vocab_mkD234LtNodes (thresh : QR) (tags : Nat) (sqrts : List QR) :
   refine vocab_list (vocab_list (vocab_list vocab_lpPrelude ?_) (vocab_deltaFromABlock _ _ _ _ _ _
     _)) ?_ <;> simp [mk2, mkc]
 
+/-- Real signed margin for the lower bound on the starred fourth squared edge. -/
 noncomputable def x4StarGtVal (inv1pCtan lbSq : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   let x1 := x 0 * x 0; let x2 := x 1 * x 1; let x3 := x 2 * x 2
   let x5 := x 4 * x 4; let x6 := x 5 * x 5
@@ -978,6 +984,7 @@ theorem fold_atanShiftedBlock {root : CBox6} (num den tag : Nat)
     rw [harg, Real.arctan_neg] at hsh; linarith
   | _ + 3 => omega
 
+/-- Real face-score expression of the scout certificate. -/
 noncomputable def scoutTaumVal (cTan cTau : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   let x1 := x 0 * x 0; let x2 := x 1 * x 1; let x3 := x 2 * x 2
   let x5 := x 4 * x 4; let x6 := x 5 * x 5

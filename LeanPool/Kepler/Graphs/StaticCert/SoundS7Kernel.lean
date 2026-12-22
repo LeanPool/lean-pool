@@ -642,6 +642,7 @@ theorem lor_assoc_nat (a b c : Nat) : Nat.lor (Nat.lor a b) c = Nat.lor a (Nat.l
   apply Nat.eq_of_testBit_eq; intro i
   rw [testBit_lor_nat, testBit_lor_nat, testBit_lor_nat, testBit_lor_nat, Bool.or_assoc]
 
+/-- Require distinct vertex indices below sixteen on faces of sizes three through six. -/
 def AllFacesValid36 : List (List Nat) → Prop
   | [] => True
   | f :: fs => 3 ≤ f.length ∧ f.length ≤ 6 ∧ (∀ v ∈ f, v < 16) ∧ f.Nodup ∧ AllFacesValid36 fs
@@ -803,6 +804,7 @@ theorem nibble_add_pow2 (vc idx j : Nat) (hidx : idx < 64) (hlt : (vc / 2 ^ (4 *
           rw [← Nat.pow_add]; exact congrArg (2 ^ ·) (by omega)
         rw [hpow, ← Nat.div_div_eq_div_mul, ← Nat.div_div_eq_div_mul, hdiv_x1]
 
+/-- Increment the vertex incidence count selected by the face-size code. -/
 def addKVCount (k : Nat) (c : VCountP) : VCountP :=
   match k with
   | 0 => ⟨c.t + 1, c.q, c.r5, c.r6⟩
@@ -1166,15 +1168,18 @@ theorem pairVScanFinals_eq_of_noBoth (u v : Nat) (fs : List (List Nat))
         exact ⟨by rcases hu with (((((rfl|rfl)|rfl)|rfl)|rfl)|rfl) <;> simp, by rcases hv with (((((rfl|rfl)|rfl)|rfl)|rfl)|rfl) <;> simp⟩
     · simp at hlen6
 
+/-- Sum the dual coefficients whose row kind is zero. -/
 def y0SumSpec : List (Nat × Nat × Nat) → Nat
   | [] => 0
   | (kind, _, y) :: rest => if Nat.beq kind 0 then y0SumSpec rest + y else y0SumSpec rest
 
+/-- Sum the kind-zero dual coefficients attached to one vertex. -/
 def laneY0Spec (v : Nat) : List (Nat × Nat × Nat) → Nat
   | [] => 0
   | (kind, u, y) :: rest =>
     if Nat.beq kind 0 && Nat.beq u v then laneY0Spec v rest + y else laneY0Spec v rest
 
+/-- Accumulate the kind-zero dual coefficients in the packed vertex-indexed word. -/
 def y0BuildSpec : List (Nat × Nat × Nat) → Nat → Nat
   | [], acc => acc
   | (kind, v, y) :: rest, acc =>

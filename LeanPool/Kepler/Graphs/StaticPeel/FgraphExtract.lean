@@ -450,17 +450,26 @@ section GenericListHypermap
 
 variable {α : Type*} [DecidableEq α]
 
+/-- List the oriented consecutive vertex pairs of all face cycles. -/
 def rxListOfDarts (L : List (List α)) : List (α × α) := (L.map listPairs).flatten
+/-- Reverse the direction of a dart by exchanging its endpoints. -/
 def rxESwap (d : α × α) : α × α := (d.2, d.1)
+/-- Return the dart cycle of the first face containing the given dart, or the empty list. -/
 def rxFindFace (L : List (List α)) (d : α × α) : List (α × α) :=
   listPairs ((L.find? fun l => decide (d ∈ listPairs l)).getD [])
+/-- Advance to the next dart in the incident face cycle. -/
 def rxFList (L : List (List α)) (d : α × α) : α × α := nextEl (rxFindFace L d) d
+/-- Advance around the node by reversing the preceding dart in the incident face. -/
 def rxNList (L : List (List α)) (d : α × α) : α × α := rxESwap (prevEl (rxFindFace L d) d)
+/-- Require nonempty face cycles and one occurrence of each dart together with its reverse. -/
 def rxGoodList (L : List (List α)) : Prop :=
   (rxListOfDarts L).Nodup ∧ (∀ l ∈ L, l ≠ []) ∧
     ∀ d ∈ rxListOfDarts L, (d.2, d.1) ∈ rxListOfDarts L
+/-- List the distinct vertices appearing in the face cycles. -/
 def rxListOfElements (L : List (List α)) : List α := L.flatten.dedup
+/-- Set of vertices appearing in the face cycles. -/
 def rxElementsOfList (L : List (List α)) : Set α := {x | x ∈ rxListOfElements L}
+/-- Partition the listed darts into sets with the same starting vertex. -/
 def rxNodesOfListSet (L : List (List α)) : Set (Set (α × α)) :=
   (fun x : α => {d | d ∈ rxListOfDarts L ∧ d.1 = x}) '' rxElementsOfList L
 
@@ -661,6 +670,7 @@ theorem faceMap_hypermapOfListG (L : List (List α)) (hL : rxGoodList L) {d : α
     (hypermapOfListG L hL).faceMap d = rxFList L d := by
   dsimp only [hypermapOfListG]; exact extendPerm_apply_of_mem _ hd
 
+/-- The hypermap nodes reconstructed from the list coincide with the starting-vertex classes. -/
 def rxGoodListNodes (L : List (List α)) (hL : rxGoodList L) : Prop :=
   (hypermapOfListG L hL).nodeSet = rxNodesOfListSet L
 
@@ -824,9 +834,13 @@ private theorem oneToOneDart (H : Hypermap α) (hr : StaticIsRestricted H) {x y 
   have m : H.nodeMap (H.faceMap y) ∈ H.node (H.nodeMap (H.faceMap y)) := H.mem_node_self _
   rwa [nodeNodeMapEq H (H.faceMap y), ← h2] at m
 
+/-- Face-cycle enumeration of a restricted hypermap with exactly one representative dart per
+face. -/
 structure RxOkData (H : Hypermap α) where
   hr : StaticIsRestricted H
+  /-- Cyclic list of incident nodes along the face of each dart. -/
   f : α → List (Set α)
+  /-- Finite set of representative darts, one for each face. -/
   S : Finset α
   hf : ∀ x ∈ H.darts,
     (∀ i < (H.face x).ncard, (f x)[i]? = some (H.node ((H.faceMap ^ i) x))) ∧
@@ -840,6 +854,7 @@ structure RxOkData (H : Hypermap α) where
 namespace RxOkData
 variable {H : Hypermap α}
 
+/-- List of face cycles obtained by enumerating the chosen face representatives. -/
 noncomputable def L (D : RxOkData H) : List (List (Set α)) := by
   classical exact (D.S.image D.f).toList
 
@@ -1034,6 +1049,7 @@ theorem goodList_L (D : RxOkData H) : rxGoodList D.L :=
     ha),
    fun _ hd => D.swapDart_mem hd⟩
 
+/-- Represent a hypermap dart by its node and the node of its face successor. -/
 def isoMap (_D : RxOkData H) (x : α) : Set α × Set α := (H.node x, H.node (H.faceMap x))
 
 theorem isoMap_pow (D : RxOkData H) (y : α) (i : ℕ) :

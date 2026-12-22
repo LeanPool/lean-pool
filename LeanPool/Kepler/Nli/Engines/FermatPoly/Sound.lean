@@ -42,6 +42,7 @@ open Kepler.Nli.Engines.LpCompact (uy2Core uy2Target mPolyCore mpPolyCore
 
 /-! ## 1. `2^32` Coarse Interval Soundness (`iqMem`) -/
 
+/-- Membership of a real value in the scaled integer interval. -/
 def iqMem (I : IQ) (r : ℝ) : Prop :=
   (I.lo : ℝ) / (pS32 : ℝ) ≤ r ∧ r ≤ (I.hi : ℝ) / (pS32 : ℝ)
 

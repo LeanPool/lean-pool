@@ -33,9 +33,11 @@ and shared helper definitions (`eulerAX_t11`, `cayleytr_t11`) referenced downstr
 section
 namespace Kepler.Text
 open Kepler.Geom Kepler.Text.Fan Set
+/-- Euler solid-angle denominator evaluated at squared tetrahedral edge lengths. -/
 noncomputable def eulerAX_t11 (x1 x2 x3 x4 x5 x6 : ℝ) : ℝ :=
   Real.sqrt x1 * Real.sqrt x2 * Real.sqrt x3 + Real.sqrt x1 * (x2 + x3 - x4) / 2 + Real.sqrt x2 *
     (x1 + x3 - x5) / 2 + Real.sqrt x3 * (x1 + x2 - x6) / 2
+/-- Truncated Cayley determinant polynomial used in the main estimate. -/
 noncomputable def cayleytr_t11 (x12 x13 x14 x15 x23 x24 x25 x34 x35 x45 : ℝ) : ℝ :=
   2 * x23 * x25 * x34 + 2 * x23 * x24 * x35 + -1 * x23 ^ 2 * x45 + -2 * x15 * x23 * x34 + -2 * x15 *
     x23 * x24 + 2 * x15 * x23 ^ 2 + -2 * x14 * x23 * x35 + -2 * x14 * x23 * x25 + 2 * x14 * x23 ^ 2
@@ -48,10 +50,12 @@ noncomputable def cayleytr_t11 (x12 x13 x14 x15 x23 x24 x25 x34 x35 x45 : ℝ) :
     x35 + 2 * x12 * x14 * x25 + -2 * x12 * x14 * x23 + 2 * x12 * x13 * x45 + -2 * x12 * x13 * x35 +
     -2 * x12 * x13 * x34 + -2 * x12 * x13 * x25 + -2 * x12 * x13 * x24 + 4 * x12 * x13 * x23 + -1 *
     x12 ^ 2 * x45 + 2 * x12 ^ 2 * x35 + 2 * x12 ^ 2 * x34
+/-- Nonnegativity of the tetrahedral score with three edges fixed at two. -/
 noncomputable def mainEstimate_OMKYNLT_3336871894 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, (2.0 : ℝ) ≤ y1 → y1 ≤ (2.52 : ℝ) → (2.0 : ℝ) ≤ y2 → y2 ≤ (2.52 : ℝ) →
     (2.0 : ℝ) ≤ y3 → y3 ≤ (2.52 : ℝ) → (2 : ℝ) ≤ y4 → y4 ≤ (2 : ℝ) → (2 : ℝ) ≤ y5 → y5 ≤ (2 : ℝ) →
     (2 : ℝ) ≤ y6 → y6 ≤ (2 : ℝ) → taum y1 y2 y3 y4 y5 y6 ≥ (0.0 : ℝ)
+/-- Negativity of the fourth determinant derivative on the main-estimate box. -/
 noncomputable def mainEstimate_6184614449 : Prop :=
   ∀ y1 y2 y3 y4 y5 y6 : ℝ, (2 : ℝ) ≤ y1 → y1 ≤ (2 : ℝ) * h0 → (2 : ℝ) ≤ y2 → y2 ≤ (2 : ℝ) * h0 → (2
     : ℝ) ≤ y3 → y3 ≤ (2 : ℝ) * h0 → (3.3 : ℝ) ≤ y4 → y4 ≤ (4 : ℝ) * h0 → (2 : ℝ) ≤ y5 → y5 ≤ (2 : ℝ)

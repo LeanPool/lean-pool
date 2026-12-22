@@ -36,9 +36,11 @@ variable {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
 noncomputable instance (priority := 0) dartDecEq2 : DecidableEq (V3 × V3) :=
   fun a b => instDecidableEqProd a b
 
+/-- Forward orbit of a point under a self-map. -/
 def orbitF_p2 {α : Type*} (f : α → α) (x : α) : Set α := {y | ∃ n : ℕ, f^[n] x = y}
 
 open Classical in
+/-- Next point in the cyclic azimuth order about the supplied axis. -/
 noncomputable def azimCycle_p2 (W : Set V3) (v w p : V3) : V3 :=
   if W ⊆ {p} then p
   else
@@ -47,15 +49,19 @@ noncomputable def azimCycle_p2 (W : Set V3) (v w p : V3) : V3 :=
         azim v w p u = azim v w p q ∧
           ‖projection (u - v) (w - v)‖ ≤ ‖projection (q - v) (w - v)‖
 
+/-- The given iterate is the identity and no smaller positive iterate is the identity. -/
 def hasOrders_p2 {α : Type*} (f : α → α) (k : ℕ) : Prop :=
   (∀ i, 0 < i → i < k → ¬(f^[i] = id)) ∧ f^[k] = id
 
+/-- A forward step count chosen to reach the second point with no smaller positive step count. -/
 noncomputable def order_p2 {α : Type*} (f : α → α) (x y : α) : ℕ :=
   Classical.epsilon fun n => f^[n] x = y ∧ ∀ i, 0 < i → i < n → ¬(f^[i] x = y)
 
+/-- Every point of the set has the same forward orbit as the set. -/
 def cyclicOn_p2 {α : Type*} (f : α → α) (S : Set α) : Prop :=
   ∀ x ∈ S, S = {z | ∃ n : ℕ, z = f^[n] x}
 
+/-- Combinatorial conditions for a two-sided cyclic hypermap. -/
 def dih2k_p2 {α : Type*} [DecidableEq α] (H : Hypermap α) (k : ℕ) : Prop :=
   H.darts.card = 2 * k ∧
     (∀ x ∈ H.darts, (↑H.darts : Set α) = H.face x ∪ (H.nodeMap : α → α) '' H.face x) ∧
@@ -63,44 +69,55 @@ def dih2k_p2 {α : Type*} [DecidableEq α] (H : Hypermap α) (k : ℕ) : Prop :=
     hasOrders_p2 (H.edgeMap : α → α) 2 ∧
     hasOrders_p2 (H.nodeMap : α → α) 2
 
+/-- Vertices joined by an edge to the specified vertex. -/
 def EE_p2 {α : Type*} (v : α) (S : Set (Set α)) : Set α := {w | {v, w} ∈ S}
 
+/-- Order each edge in both directions to form oriented pairs. -/
 def ordPairs_p2 {α : Type*} (E : Set (Set α)) : Set (α × α) := {p | {p.1, p.2} ∈ E}
 
+/-- Self-darts associated with isolated vertices. -/
 def selfPairs_p2 {α : Type*} (E : Set (Set α)) (V : Set α) : Set (α × α) :=
   {p | p.1 = p.2 ∧ p.1 ∈ V ∧ EE_p2 p.1 E = ∅}
 
+/-- Oriented edges and isolated self-darts of the graph. -/
 def dartsOfHyp_p2 {α : Type*} (E : Set (Set α)) (V : Set α) : Set (α × α) :=
   ordPairs_p2 E ∪ selfPairs_p2 E V
 
 open Classical in
+/-- Edge permutation for the fan hypermap including isolated darts. -/
 noncomputable def eeOfHyp_p2 (_x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     V3 × V3 :=
   if d ∈ dartsOfHyp_p2 E V then (d.2, d.1) else d
 
 open Classical in
+/-- Node permutation for the fan hypermap including isolated darts. -/
 noncomputable def nnOfHyp_p2 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     V3 × V3 :=
   if d ∈ dartsOfHyp_p2 E V then (d.1, azimCycle_p2 (EE_p2 d.1 E) x d.1 d.2) else d
 
+/-- Predecessor in the azimuth order about the supplied axis. -/
 noncomputable def ivsAzimCycle_p2 (W : Set V3) (v0 v w : V3) : V3 :=
   if W = ∅ then w else Classical.epsilon fun x => x ∈ W ∧ azimCycle_p2 W v0 v x = w
 
 open Classical in
+/-- Face permutation for the fan hypermap including isolated darts. -/
 noncomputable def ffOfHyp_p2 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     V3 × V3 :=
   if d ∈ dartsOfHyp_p2 E V then (d.2, ivsAzimCycle_p2 (EE_p2 d.2 E) x d.2 d.1) else d
 
+/-- Dart set and three maps for the hypermap associated with the fan. -/
 noncomputable def HYP_p2 (x : V3) (V : Set V3) (E : Set (Set V3)) :
     Set (V3 × V3) × ((V3 × V3 → V3 × V3) × ((V3 × V3 → V3 × V3) × (V3 × V3 → V3 × V3))) :=
   (dartsOfHyp_p2 E V, (eeOfHyp_p2 x V E, (nnOfHyp_p2 x V E, ffOfHyp_p2 x V E)))
 
+/-- Predicate identifying the hypermap induced by the fan. -/
 def IsHyp_p2 (x : V3) (V : Set V3) (E : Set (Set V3)) (HS : Hypermap (V3 × V3)) : Prop :=
   (↑HS.darts : Set (V3 × V3)) = dartsOfHyp_p2 E V ∧
     (HS.edgeMap : V3 × V3 → V3 × V3) = eeOfHyp_p2 x V E ∧
     (HS.nodeMap : V3 × V3 → V3 × V3) = nnOfHyp_p2 x V E ∧
     (HS.faceMap : V3 × V3 → V3 × V3) = ffOfHyp_p2 x V E
 
+/-- Conditions on the fan and the distinguished face orbit. -/
 def localFan_p2 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) : Prop :=
   ∃ HS : Hypermap (V3 × V3),
     (↑HS.darts : Set (V3 × V3)) = dartsOfHyp_p2 E V ∧
@@ -111,19 +128,24 @@ def localFan_p2 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) : Prop :=
     (∃ x ∈ HS.darts, FF = HS.face x) ∧
     dih2k_p2 HS FF.ncard
 
+/-- Successor of a vertex on the distinguished face. -/
 noncomputable def rhoNode1_p2 (FF : Set (V3 × V3)) (v : V3) : V3 :=
   Classical.epsilon fun w => (v, w) ∈ FF
 
+/-- Predecessor of a vertex on the distinguished face. -/
 noncomputable def ivsRhoNode1_p2 (FF : Set (V3 × V3)) (v : V3) : V3 :=
   Classical.epsilon fun a => (a, v) ∈ FF
 
+/-- Azimuth interior angle at the vertex along the face boundary. -/
 noncomputable def interiorAngle1_p2 (x : V3) (FF : Set (V3 × V3)) (v : V3) : ℝ :=
   azim x v (rhoNode1_p2 FF v) (ivsRhoNode1_p2 FF v)
 
+/-- Azimuth angle associated with the oriented fan edge. -/
 noncomputable def azimInFan_p2 (d : V3 × V3) (E : Set (Set V3)) : ℝ :=
   if 1 < (EE_p2 d.1 E).ncard then azim 0 d.1 d.2 (azimCycle_p2 (EE_p2 d.1 E) 0 d.1 d.2)
   else 2 * Real.pi
 
+/-- Open sector of space associated with a fan dart. -/
 noncomputable def wedgeInFanGt_p2 (d : V3 × V3) (E : Set (Set V3)) : Set V3 :=
   if 1 < (EE_p2 d.1 E).ncard then
     wedge 0 d.1 d.2 (azimCycle_p2 (EE_p2 d.1 E) 0 d.1 d.2)
@@ -132,62 +154,79 @@ noncomputable def wedgeInFanGt_p2 (d : V3 × V3) (E : Set (Set V3)) : Set V3 :=
   else
     {x | x ∉ affineSpan ℝ ({0, d.1} : Set V3)}
 
+/-- Closed sector defined by its axis and two boundary rays. -/
 def wedgeGe_p2 (v0 v1 w1 w2 : V3) : Set V3 :=
   {z | 0 ≤ azim v0 v1 w1 z ∧ azim v0 v1 w1 z ≤ azim v0 v1 w1 w2}
 
+/-- Closed sector of space associated with a fan dart. -/
 noncomputable def wedgeInFanGe_p2 (d : V3 × V3) (E : Set (Set V3)) : Set V3 :=
   if 1 < (EE_p2 d.1 E).ncard then
     wedgeGe_p2 0 d.1 d.2 (azimCycle_p2 (EE_p2 d.1 E) 0 d.1 d.2)
   else Set.univ
 
+/-- Local fan whose vertices lie in the closed sectors along its face. -/
 def convexLocalFan_p2 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) : Prop :=
   localFan_p2 V E FF ∧
     ∀ x ∈ FF, azimInFan_p2 x E ≤ Real.pi ∧ V ⊆ wedgeInFanGe_p2 x E
 
+/-- Vertices on the distinguished face. -/
 def vPrime_p2 (V : Set V3) (FF : Set (V3 × V3)) : Set V3 :=
   {v | v ∈ V ∧ ∃ w, (v, w) ∈ FF}
 
+/-- Edges on the distinguished face. -/
 def ePrime_p2 (E : Set (Set V3)) (FF : Set (V3 × V3)) : Set (Set V3) :=
   {e | ∃ v w, e = {v, w} ∧ {v, w} ∈ E ∧ (v, w) ∈ FF}
 
+/-- Edge cones are disjoint from the strictly negative rays of fan vertices. -/
 def generic_p2 (V : Set V3) (E : Set (Set V3)) : Prop :=
   ∀ v w u : V3, {v, w} ∈ E → u ∈ V → affGe ({0} : Set V3) {v, w} ∩ affLt ({0} : Set V3) {u} = ∅
 
+/-- Some positive edge cone meets a strictly negative vertex ray. -/
 def circular_p2 (V : Set V3) (E : Set (Set V3)) : Prop :=
   ∃ v w u : V3, {v, w} ∈ E ∧ u ∈ V ∧ ¬(affGt ({0} : Set V3) {v, w} ∩ affLt ({0} : Set V3) {u} = ∅)
 
+/-- The fan is noncircular and has the specified pair of collinear vertices. -/
 def lunar_p2 (v w : V3) (V : Set V3) (E : Set (Set V3)) : Prop :=
   ¬circular_p2 V E ∧ {v, w} ⊆ V ∧ v ≠ w ∧ Collinear ℝ ({0, v, w} : Set V3)
 
+/-- Solid angle of the local face from its azimuth angles. -/
 noncomputable def solLocal_p2 (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
   2 * Real.pi + setSum f (fun e => azimInFan_p2 e E - Real.pi)
 
+/-- Affine radial weight used in the local face score. -/
 noncomputable def rhoFun_p2 (y : ℝ) : ℝ :=
   1 + (1 / (2 * h0 - 2)) * (1 / Real.pi) * sol0 * (y - 2)
 
+/-- Weighted azimuth sum for the local face with its normalization subtracted. -/
 noncomputable def tauFun_p2 (_V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
   setSum f (fun e => rhoFun_p2 ‖e.1‖ * azimInFan_p2 e E) -
     (Real.pi + sol0) * ((f.ncard - 2 : ℕ) : ℝ)
 
+/-- Coordinatewise continuous family of vertex motions fixing the initial positions. -/
 def deformation_p2 (ff : V3 → ℝ → V3) (V : Set V3) (a b : ℝ) : Prop :=
   (0 : ℝ) ∈ Set.Ioo a b ∧
     (∀ v : V3, v ∈ V → ∀ r : ℝ, r ∈ Set.Ioo a b → ContinuousAt (ff v) r) ∧
     ∀ v ∈ V, ff v 0 = v
 
+/-- Vertices and edges belonging to the distinguished local face. -/
 def localization_p2 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) :
     Set V3 × Set (Set V3) :=
   (vPrime_p2 V FF, ePrime_p2 E FF)
 
+/-- Upper edge-length threshold used for the stabilized ear constraint. -/
 noncomputable def cstab_p2 : ℝ := 3.01
 
 open Classical in
+/-- Lower edge bounds for a triangle with the selected long-edge pairs. -/
 noncomputable def aEar0_p2 (J : Set (Set ℕ)) (i j : ℕ) : ℝ :=
   if i % 3 = j % 3 then 0 else if ({i % 3, j % 3} : Set ℕ) ∈ J then Real.sqrt 8 else 2
 
 open Classical in
+/-- Upper edge bounds for a triangle with the selected long-edge pairs. -/
 noncomputable def bEar0_p2 (J : Set (Set ℕ)) (i j : ℕ) : ℝ :=
   if i % 3 = j % 3 then 0 else if ({i % 3, j % 3} : Set ℕ) ∈ J then cstab_p2 else 2 * h0
 
+/-- Fan of cross products of successive vertices along the distinguished face. -/
 noncomputable def polarFan_p2 (V : Set V3) (FF : Set (V3 × V3)) :
     Set V3 × Set (Set V3) × Set (V3 × V3) :=
   let r := rhoNode1_p2 FF
@@ -196,30 +235,40 @@ noncomputable def polarFan_p2 (V : Set V3) (FF : Set (V3 × V3)) :
   (prime '' V, (fun v => {prime v, prime (r v)}) '' V,
     (fun v => (prime v, prime (r v))) '' V)
 
+/-- Vertices along the directed face arc between the specified vertices. -/
 def slicev_p2 (_E : Set (Set V3)) (FF : Set (V3 × V3)) (v w : V3) : Set V3 :=
   {u | ∃ n : ℕ, n ≤ order_p2 (rhoNode1_p2 FF) v w ∧ u = (rhoNode1_p2 FF)^[n] v}
 
+/-- Edges along the face arc together with the closing edge. -/
 def slicee_p2 (E : Set (Set V3)) (FF : Set (V3 × V3)) (v w : V3) : Set (Set V3) :=
   {e | ∃ u, u ∈ slicev_p2 E FF v w ∧ u ≠ w ∧ e = {u, rhoNode1_p2 FF u}} ∪ {{w, v}}
 
+/-- Directed face arc together with the closing dart. -/
 def slicef_p2 (E : Set (Set V3)) (FF : Set (V3 × V3)) (v w : V3) : Set (V3 × V3) :=
   {f | ∃ u, u ∈ slicev_p2 E FF v w ∧ u ≠ w ∧ f = (u, rhoNode1_p2 FF u)} ∪ {(w, v)}
 
+/-- Affine interpolation through two points in the plane. -/
 noncomputable def interp_p2 (x1 y1 x2 y2 x : ℝ) : ℝ :=
   y1 + (x - x1) * (y2 - y1) / (x2 - x1)
 
+/-- Affine cutoff interpolating from one at 2 to zero at 2.52. -/
 noncomputable def ly_p2 (y : ℝ) : ℝ := interp_p2 2 1 2.52 0 y
 
+/-- Radial weight expressed in terms of the affine cutoff. -/
 noncomputable def rho_p2 (y : ℝ) : ℝ := 1 + const1 - const1 * ly_p2 y
 
+/-- Half the norm of the initial vertex of a dart. -/
 noncomputable def hDart_p2 (x : V3 × V3) : ℝ := ‖x.1‖ / 2
 
+/-- Weighted face score using the linear cutoff at half the vertex norm. -/
 noncomputable def tauVEF_p2 (V : Set V3) (E : Set (Set V3)) (f : Set (V3 × V3)) : ℝ :=
   setSum f (fun x => azimDart V E x * (1 + (sol0 / Real.pi) * (1 - lmfun (hDart_p2 x)))) +
     (Real.pi + sol0) * (2 - (f.ncard : ℝ))
 
+/-- Vectors represented by strictly positive affine-sign combinations of the set. -/
 def conv0_p2 (S : Set V3) : Set V3 := {v | Affsign (fun x : ℝ => 0 < x) ∅ S v}
 
+/-- An affine plane spanned by a noncollinear triple. -/
 def plane_p2 (A : Set V3) : Prop :=
   ∃ u v w : V3, ¬ Collinear ℝ ({u, v, w} : Set V3) ∧ A = affineSpan ℝ ({u, v, w} : Set V3)
 

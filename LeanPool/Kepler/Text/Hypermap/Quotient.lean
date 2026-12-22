@@ -198,6 +198,7 @@ theorem not_exists_face_step_contour_meeting_node (H : Hypermap α) (L : Loop α
 
 variable {H : Hypermap α} {x y z : α} {β : Type*} [DecidableEq β] {γ : Type*} [DecidableEq γ]
 
+/-- A loop segment agrees at every intermediate step with the inverse node permutation. -/
 def IsNodeGoing (H : Hypermap α) (L : Loop α) (x y : α) : Prop :=
   ∃ k : ℕ, y = (L.map ^ k) x ∧ ∀ i ≤ k, (L.map ^ i) x = (H.nodeMap.symm ^ i) x
 

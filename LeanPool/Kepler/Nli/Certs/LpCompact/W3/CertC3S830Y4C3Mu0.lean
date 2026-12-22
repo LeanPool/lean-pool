@@ -21,11 +21,18 @@ open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Tier1Diet.AnalyticExt
 
 
+/-- Ordered arithmetic nodes for the first expression evaluated by this interval certificate. -/
 noncomputable def C3_s8_30_y4_c3_mu0_dag0 : ExtAnalyticSpec := ExtAnalyticSpec.mu0 0
+/-- Ordered formulas for the extended analytic evaluator for upstream entry
+`C3_s8_30_y4_c3_mu0_dags`. -/
 noncomputable def C3_s8_30_y4_c3_mu0_dags : List ExtAnalyticSpec := [C3_s8_30_y4_c3_mu0_dag0]
+/-- Optional domain guard for the interval proof for upstream entry `C3_s8_30_y4_c3_mu0_guard`. -/
 noncomputable def C3_s8_30_y4_c3_mu0_guard : Option LpGuard := none
 
+/-- Six-coordinate rational domain for upstream entry `C3_s8_30_y4_c3_mu0_x0`. -/
 noncomputable def C3_s8_30_y4_c3_mu0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(113 : Int), 49⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`C3_s8_30_y4_c3_mu0_t0`. -/
 noncomputable def C3_s8_30_y4_c3_mu0_t0 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
@@ -39,7 +46,10 @@ noncomputable def C3_s8_30_y4_c3_mu0_t0 : LpTreeL2Plus :=
     .monoPin 0 false 0 [] (
      .quad 0 [])))
 private theorem C3_s8_30_y4_c3_mu0_h0 : checkLpTreeExt C3_s8_30_y4_c3_mu0_dags (C3_s8_30_y4_c3_mu0_guard) [(1, 2)] C3_s8_30_y4_c3_mu0_x0 C3_s8_30_y4_c3_mu0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `C3_s8_30_y4_c3_mu0_x1`. -/
 noncomputable def C3_s8_30_y4_c3_mu0_x1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`C3_s8_30_y4_c3_mu0_t1`. -/
 noncomputable def C3_s8_30_y4_c3_mu0_t1 : LpTreeL2Plus :=
   .bisect 1 ⟨(213 : Int), 99⟩ (
    .bisect 2 ⟨(239 : Int), 99⟩ (
@@ -51,14 +61,20 @@ noncomputable def C3_s8_30_y4_c3_mu0_t1 : LpTreeL2Plus :=
     .dualChol 0 [] (vec6Nat 93437250 953713487 891107481 627936074 50070453 55860838)) (
     .dualChol 0 [] (vec6Nat 105444062 1146121926 993325201 735135125 53108761 66839455)))
 private theorem C3_s8_30_y4_c3_mu0_h1 : checkLpTreeExt C3_s8_30_y4_c3_mu0_dags (C3_s8_30_y4_c3_mu0_guard) [(1, 2)] C3_s8_30_y4_c3_mu0_x1 C3_s8_30_y4_c3_mu0_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `C3_s8_30_y4_c3_mu0_x2`. -/
 noncomputable def C3_s8_30_y4_c3_mu0_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(113 : Int), 49⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`C3_s8_30_y4_c3_mu0_t2`. -/
 noncomputable def C3_s8_30_y4_c3_mu0_t2 : LpTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ C3_s8_30_y4_c3_mu0_t0 C3_s8_30_y4_c3_mu0_t1
 private theorem C3_s8_30_y4_c3_mu0_h2 : checkLpTreeExt C3_s8_30_y4_c3_mu0_dags
     (C3_s8_30_y4_c3_mu0_guard) [(1, 2)] C3_s8_30_y4_c3_mu0_x2 C3_s8_30_y4_c3_mu0_t2 = true :=
 
   checkLpTreeExt_bisect_eq C3_s8_30_y4_c3_mu0_x0 C3_s8_30_y4_c3_mu0_x1 (by decide +kernel) C3_s8_30_y4_c3_mu0_h0 C3_s8_30_y4_c3_mu0_h1
+/-- Six-coordinate rational domain for upstream entry `C3_s8_30_y4_c3_mu0_x3`. -/
 noncomputable def C3_s8_30_y4_c3_mu0_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(113 : Int), 49⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`C3_s8_30_y4_c3_mu0_t3`. -/
 noncomputable def C3_s8_30_y4_c3_mu0_t3 : LpTreeL2Plus :=
   .bisect 2 ⟨(113 : Int), 49⟩ (
    .bisect 2 ⟨(213 : Int), 99⟩ (
@@ -74,10 +90,13 @@ noncomputable def C3_s8_30_y4_c3_mu0_t3 : LpTreeL2Plus :=
      .dualChol 0 [] (vec6Nat 120353069 1217267110 1310560486 861075230 72731788 64435173)) (
      .dualChol 0 [] (vec6Nat 136257674 1475959205 1475959205 1002118597 77904719 77904719))))
 private theorem C3_s8_30_y4_c3_mu0_h3 : checkLpTreeExt C3_s8_30_y4_c3_mu0_dags (C3_s8_30_y4_c3_mu0_guard) [(1, 2)] C3_s8_30_y4_c3_mu0_x3 C3_s8_30_y4_c3_mu0_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `box_C3_s8_30_y4_c3_mu0`. -/
 noncomputable def box_C3_s8_30_y4_c3_mu0 : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(1414213562373 : Int), 499999999999⟩ ⟨(2 :
     Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(3 : Int), 0⟩
     ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_C3_s8_30_y4_c3_mu0`. -/
 noncomputable def tree_C3_s8_30_y4_c3_mu0 : LpTreeL2Plus :=
   .bisect 1 ⟨(113 : Int), 49⟩ C3_s8_30_y4_c3_mu0_t2 C3_s8_30_y4_c3_mu0_t3
 theorem cert_C3_s8_30_y4_c3_mu0 : checkLpTreeExt C3_s8_30_y4_c3_mu0_dags (C3_s8_30_y4_c3_mu0_guard)

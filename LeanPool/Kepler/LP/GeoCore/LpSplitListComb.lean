@@ -134,6 +134,7 @@ theorem toySplitMiss : u2splitFacesAt toyFaces (1, 5) = toyFaces := rfl
 Quad dispatch: = son 0/2 = s13, = son 1/3 = s24, = son 4 = former.
 -/
 def toyQuad : LpSplitNode := ⟨.quad, [0, 1, 2, 3]⟩
+/-- Two-face graph used to illustrate a split of a quadrilateral. -/
 def toyG : GraphData := { faces := [[0, 1, 2, 3], [3, 2, 4]] }
 
 theorem toyQuadKid0 : cgU2 toyQuad 0 toyG = u2splitAt toyG (1, 2) := rfl

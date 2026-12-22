@@ -30,26 +30,43 @@ open Kepler.Nli.Engines.LpCompact
 
 /-- Flat zero-`Option` 4D second-order jet (slots `0, 1, 2, 3`). -/
 structure J4 where
+  /-- Midpoint value enclosure. -/
   v : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 0. -/
   g0 : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 1. -/
   g1 : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 2. -/
   g2 : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 3. -/
   g3 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (0, 0). -/
   e00 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (1, 0). -/
   e10 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (1, 1). -/
   e11 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (2, 0). -/
   e20 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (2, 1). -/
   e21 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (2, 2). -/
   e22 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (3, 0). -/
   e30 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (3, 1). -/
   e31 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (3, 2). -/
   e32 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (3, 3). -/
   e33 : SI
 
+/-- Constant jet with zero derivatives. -/
 @[inline] def j4Const (v : SI) : J4 :=
   ⟨v, .zero, .zero, .zero, .zero,
    .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero⟩
 
+/-- Componentwise addition of value and derivative enclosures. -/
 @[inline] def j4Add (a b : J4) : J4 :=
   ⟨siAddK a.v b.v,
    siAddK a.g0 b.g0, siAddK a.g1 b.g1, siAddK a.g2 b.g2, siAddK a.g3 b.g3,
@@ -58,6 +75,7 @@ structure J4 where
    siAddK a.e20 b.e20, siAddK a.e21 b.e21, siAddK a.e22 b.e22,
    siAddK a.e30 b.e30, siAddK a.e31 b.e31, siAddK a.e32 b.e32, siAddK a.e33 b.e33⟩
 
+/-- Negate the value and derivative enclosures. -/
 @[inline] def j4Neg (a : J4) : J4 :=
   ⟨siNegK a.v,
    siNegK a.g0, siNegK a.g1, siNegK a.g2, siNegK a.g3,
@@ -66,6 +84,7 @@ structure J4 where
    siNegK a.e20, siNegK a.e21, siNegK a.e22,
    siNegK a.e30, siNegK a.e31, siNegK a.e32, siNegK a.e33⟩
 
+/-- Product-rule calculation shared by the kernel-oriented jet multiplication. -/
 @[inline] def j4MulKBody (a : J4) (c : SI) : J4 :=
   ⟨siMul56K a.v c,
    siMul56K a.g0 c, siMul56K a.g1 c, siMul56K a.g2 c, siMul56K a.g3 c,
@@ -74,25 +93,35 @@ structure J4 where
    siMul56K a.e20 c, siMul56K a.e21 c, siMul56K a.e22 c,
    siMul56K a.e30 c, siMul56K a.e31 c, siMul56K a.e32 c, siMul56K a.e33 c⟩
 
+/-- Kernel-oriented product of two jets. -/
 @[inline] def j4MulK (a : J4) (c : SI) : J4 :=
   SI.casesOn c (j4Const .zero) (fun _ _ => j4MulKBody a c) (fun _ _ => j4MulKBody a c) (fun _ _ => j4MulKBody a c)
 
+/-- Kernel-oriented addition of two jets. -/
 @[inline] def j4AddK (a : J4) (c : SI) : J4 :=
   ⟨siAddK a.v c, a.g0, a.g1, a.g2, a.g3,
    a.e00, a.e10, a.e11, a.e20, a.e21, a.e22, a.e30, a.e31, a.e32, a.e33⟩
 
+/-- Add an affine function using its midpoint value and constant gradient. -/
 @[inline] def j4AddLin (a : J4) (c0 g0 g1 g2 g3 : SI) : J4 :=
   ⟨siAddK a.v c0,
    siAddK a.g0 g0, siAddK a.g1 g1, siAddK a.g2 g2, siAddK a.g3 g3,
    a.e00, a.e10, a.e11, a.e20, a.e21, a.e22, a.e30, a.e31, a.e32, a.e33⟩
 
+/-- Value and first-derivative interval bounds over a box with 4 active coordinates. -/
 structure J4VBPB where
+  /-- Value enclosure across the entire input box. -/
   vb : SI
+  /-- First derivative enclosure across the box in coordinate 0. -/
   p0 : SI
+  /-- First derivative enclosure across the box in coordinate 1. -/
   p1 : SI
+  /-- First derivative enclosure across the box in coordinate 2. -/
   p2 : SI
+  /-- First derivative enclosure across the box in coordinate 3. -/
   p3 : SI
 
+/-- Enclose the value and first derivatives over the whole box using the midpoint jet. -/
 @[inline] def j4VBPB (w0 w1 w2 w3 : Nat) (x : J4) : J4VBPB :=
   let r0 := natCeilShift56K (Nat.add (Nat.add (Nat.add (wAbsK w0 x.e00) (wAbsK w1 x.e10)) (wAbsK w2 x.e20)) (wAbsK w3 x.e30))
   let r1 := natCeilShift56K (Nat.add (Nat.add (Nat.add (wAbsK w0 x.e10) (wAbsK w1 x.e11)) (wAbsK w2 x.e21)) (wAbsK w3 x.e31))
@@ -103,6 +132,7 @@ structure J4VBPB where
   ⟨siInflateK x.v (Nat.add gsum herr),
    siInflateK x.g0 r0, siInflateK x.g1 r1, siInflateK x.g2 r2, siInflateK x.g3 r3⟩
 
+/-- First derivative enclosure over the full box. -/
 @[inline] def j4PB (w0 w1 w2 w3 : Nat) (x : J4) : J4VBPB :=
   let r0 := natCeilShift56K (Nat.add (Nat.add (Nat.add (wAbsK w0 x.e00) (wAbsK w1 x.e10)) (wAbsK w2 x.e20)) (wAbsK w3 x.e30))
   let r1 := natCeilShift56K (Nat.add (Nat.add (Nat.add (wAbsK w0 x.e10) (wAbsK w1 x.e11)) (wAbsK w2 x.e21)) (wAbsK w3 x.e31))
@@ -110,6 +140,7 @@ structure J4VBPB where
   let r3 := natCeilShift56K (Nat.add (Nat.add (Nat.add (wAbsK w0 x.e30) (wAbsK w1 x.e31)) (wAbsK w2 x.e32)) (wAbsK w3 x.e33))
   ⟨.zero, siInflateK x.g0 r0, siInflateK x.g1 r1, siInflateK x.g2 r2, siInflateK x.g3 r3⟩
 
+/-- Enclose a product by the first- and second-order product rules. -/
 @[inline] def j4Mul (w0 w1 w2 w3 : Nat) (a b : J4) : J4 :=
   let pa := j4VBPB w0 w1 w2 w3 a
   let pb := j4VBPB w0 w1 w2 w3 b
@@ -130,6 +161,7 @@ structure J4VBPB where
    sMulE56K va vb a.e32 b.e32 pa.p3 pa.p2 pb.p3 pb.p2,
    sMulE56K va vb a.e33 b.e33 pa.p3 pa.p3 pb.p3 pb.p3⟩
 
+/-- Multiply a jet by an affine factor whose only varying coordinate is 0. -/
 @[inline] def j4MulAff0 (w0 w1 w2 w3 : Nat) (av s : SI) (b : J4) : J4 :=
   let va := siInflateK av (natCeilShift56K (wAbsK w0 s))
   let pb := j4PB w0 w1 w2 w3 b
@@ -142,6 +174,7 @@ structure J4VBPB where
    siAddK (siMul56K b.e20 va) (siMul56K s pb.p2), siMul56K b.e21 va, siMul56K b.e22 va,
    siAddK (siMul56K b.e30 va) (siMul56K s pb.p3), siMul56K b.e31 va, siMul56K b.e32 va, siMul56K b.e33 va⟩
 
+/-- Multiply a jet by an affine factor whose only varying coordinate is 1. -/
 @[inline] def j4MulAff1 (w0 w1 w2 w3 : Nat) (av s : SI) (b : J4) : J4 :=
   let va := siInflateK av (natCeilShift56K (wAbsK w1 s))
   let pb := j4PB w0 w1 w2 w3 b
@@ -155,6 +188,7 @@ structure J4VBPB where
    siMul56K b.e20 va, siAddK (siMul56K b.e21 va) (siMul56K s pb.p2), siMul56K b.e22 va,
    siMul56K b.e30 va, siAddK (siMul56K b.e31 va) (siMul56K s pb.p3), siMul56K b.e32 va, siMul56K b.e33 va⟩
 
+/-- Multiply a jet by an affine factor whose only varying coordinate is 2. -/
 @[inline] def j4MulAff2 (w0 w1 w2 w3 : Nat) (av s : SI) (b : J4) : J4 :=
   let va := siInflateK av (natCeilShift56K (wAbsK w2 s))
   let pb := j4PB w0 w1 w2 w3 b
@@ -168,6 +202,7 @@ structure J4VBPB where
    siAddK (siAddK (siMul56K b.e22 va) sp2) sp2,
    siMul56K b.e30 va, siMul56K b.e31 va, siAddK (siMul56K b.e32 va) (siMul56K s pb.p3), siMul56K b.e33 va⟩
 
+/-- Apply the second-order chain rule using enclosures of the outer derivatives. -/
 @[inline] def j4Unary (x : J4) (pb : J4VBPB) (uV uFv uFb uSb : SI) : J4 :=
   let s0 := siMul56K pb.p0 uSb; let s1 := siMul56K pb.p1 uSb
   let s2 := siMul56K pb.p2 uSb; let s3 := siMul56K pb.p3 uSb
@@ -179,6 +214,7 @@ structure J4VBPB where
    sUEH56K uFb x.e30 pb.p3 s0, sUEH56K uFb x.e31 pb.p3 s1, sUEH56K uFb x.e32 pb.p3 s2,
    sUEH56K uFb x.e33 pb.p3 s3⟩
 
+/-- Enclose the reciprocal jet on a strictly positive input range. -/
 @[inline] def j4InvPos (w0 w1 w2 w3 : Nat) (x : J4) : Option J4 :=
   let pb := j4VBPB w0 w1 w2 w3 x
   Option.casesOn (siInvPos56K x.v) none fun invV =>
@@ -186,6 +222,7 @@ structure J4VBPB where
       let invB2 := siMul56K invB invB
       some (j4Unary x pb invV (siNegK (siMul56K invV invV)) (siNegK invB2) (siDblK (siMul56K invB2 invB)))
 
+/-- Enclose the square-root jet when the input and derivative denominators are positive. -/
 @[inline] def j4Sqrt (w0 w1 w2 w3 : Nat) (p0 p1 p2 p3 : QR) (x : J4) : Option J4 :=
   let pb := j4VBPB w0 w1 w2 w3 x
   Option.casesOn (siSqrtBr56K x.v p0 p1) none fun uV =>
@@ -195,10 +232,12 @@ structure J4VBPB where
           Option.casesOn (siInvPos56K (siDblK pb.vb)) none fun inv2VB =>
             some (j4Unary x pb uV uFv uFb (siNegK (siMul56K uFb inv2VB)))
 
+/-- Enclose the arctangent jet using bounded first and second derivatives. -/
 @[inline] def j4Atan (w0 w1 w2 w3 : Nat) (x : J4) : J4 :=
   let pb := j4VBPB w0 w1 w2 w3 x
   j4Unary x pb (siAtanValue56K x.v) (siAtanFirst56K x.v) (siAtanFirst56K pb.vb) (siCapTight56K pb.vb)
 
+/-- Evaluate the selected dihedral-angle jet from the precomputed tetrahedral data. -/
 noncomputable def j4DihAnalytic (w0 w1 w2 w3 : Nat) (tag : Nat) (d4 yTwoSqrtD : J4) : Option J4 :=
   Option.casesOn (j4InvPos w0 w1 w2 w3 yTwoSqrtD) none fun invDen =>
     let t := j4Mul w0 w1 w2 w3 (j4Neg d4) invDen
@@ -214,10 +253,15 @@ noncomputable def j4DihAnalytic (w0 w1 w2 w3 : Nat) (tag : Nat) (d4 yTwoSqrtD : 
 
 /-- Value, Euler term and dihedral numerator enclosures shared by a four-coordinate evaluator. -/
 structure J4TetraPre where
+  /-- Jet of the tetrahedral discriminant on the four active coordinates. -/
   delta : J4
+  /-- Jet of the doubled Euler denominator in the solid-angle formula. -/
   eulerA2 : J4
+  /-- Polynomial term for the dihedral angle at the first incident edge. -/
   dih0 : J4
+  /-- Polynomial term for the dihedral angle at the second incident edge. -/
   dih1 : J4
+  /-- Polynomial term for the dihedral angle at the third incident edge. -/
   dih2 : J4
 
 /-- Four-coordinate tetrahedral enclosures with coordinate 3 active. -/
@@ -311,6 +355,8 @@ structure J4TetraPre where
     siQuadK (siMul56K by3 by0), .zero, siQuadK (siMul56K by3 by2), siDblK a2b⟩
   ⟨delta, eA2, d4_0, d4_1, d4_2⟩
 
+/-- Evaluate the ear solid angle and three dihedrals, then combine their jets using the supplied
+target. -/
 noncomputable def mkJ4Ear (box : SBox56) (tags : Nat) (sqrts : List QR) (fn : J4 → J4 → J4 → J4 → J4) : Option J4 :=
   match sqrts with
   | [s0, s1, s2, s3] =>
@@ -466,6 +512,7 @@ noncomputable def evPh4LagrangePin4 (cHalfSub cTwoDih cR1 c0Eff : SI)
 
 /-! ## Pure-`Nat` 4D Leaf Checkers & Tree Checker -/
 
+/-- Check the slack conditions for the quadratic interval certificate. -/
 def j4SlackOk (w0 w1 w2 w3 : Nat) (root : J4) : Bool :=
   SI.casesOn root.v false
     (fun lo _ =>
@@ -478,6 +525,7 @@ def j4SlackOk (w0 w1 w2 w3 : Nat) (root : J4) : Bool :=
       Nat.ble (Nat.add (Nat.add gsum herr) (Nat.succ Nat.zero)) lo)
     (fun _ _ => false) (fun _ _ => false)
 
+/-- Check the quadratic enclosure supplied for this leaf. -/
 def j4CheckQuadCert (a0 a1 a2 a3 : Bool) (w0 w1 w2 w3 : Nat) (root : J4) : Bool :=
   SI.casesOn root.v false
     (fun vLo _ =>
@@ -500,6 +548,7 @@ def j4CheckQuadCert (a0 a1 a2 a3 : Bool) (w0 w1 w2 w3 : Nat) (root : J4) : Bool 
         (fun tot => Bool.casesOn (Nat.beq tot Nat.zero) true (Nat.ble (Nat.succ Nat.zero) vLo)))
     (fun _ _ => false) (fun _ _ => false)
 
+/-- Check the dual and Cholesky data that witness the quadratic bound. -/
 def j4CheckDualChol (a0 a1 a2 a3 : Bool) (w0 w1 w2 w3 : Nat) (root : J4) (l0 l1 l2 l3 : Nat) : Bool :=
   SI.casesOn root.v false
     (fun vLo _ =>
@@ -580,6 +629,7 @@ def j4CheckDualChol (a0 a1 a2 a3 : Bool) (w0 w1 w2 w3 : Nat) (root : J4) (l0 l1 
                 false)
     (fun _ _ => false) (fun _ _ => false)
 
+/-- Check the derivative sign in the proposed monotone coordinate. -/
 def j4CheckMonoDir (pin5 : Bool) (box : SBox56) (root : J4) (dim : Fin 6) (toHi : Bool) : Bool :=
   let d := dim.val
   let d3 := Bool.casesOn pin5 3 5
@@ -593,6 +643,7 @@ def j4CheckMonoDir (pin5 : Bool) (box : SBox56) (root : J4) (dim : Fin 6) (toHi 
        (SI.casesOn p true (fun _ _ => true) (fun a _ => Nat.beq a Nat.zero) (fun a _ => Nat.beq a Nat.zero))
        (SI.casesOn p true (fun _ b => Nat.beq b Nat.zero) (fun _ _ => true) (fun _ b => Nat.beq b Nat.zero)))
 
+/-- Check the coordinate concavity condition used for a boundary reduction. -/
 def j4CheckConcave (pin5 : Bool) (box : SBox56) (root : J4) (dim : Fin 6) : Bool :=
   let d := dim.val
   let d3 := Bool.casesOn pin5 3 5
@@ -602,6 +653,7 @@ def j4CheckConcave (pin5 : Bool) (box : SBox56) (root : J4) (dim : Fin 6) : Bool
     (let diag := Bool.casesOn (Nat.beq d 0) (Bool.casesOn (Nat.beq d 1) (Bool.casesOn (Nat.beq d 2) root.e33 root.e22) root.e11) root.e00
      siNonPosK diag)
 
+/-- Check a terminal interval certificate on its assigned box. -/
 noncomputable def checkPhLeaf4 (pin5 : Bool) (evs : List (SBox56 → Nat → List QR → Option J4))
     (cur : CBox6) (idx : Nat) : LpTreeL2Plus → Bool
   | .k2t tags sqrts =>
@@ -639,6 +691,7 @@ noncomputable def checkPhLeaf4 (pin5 : Bool) (evs : List (SBox56 → Nat → Lis
          | none => false)
   | _ => false
 
+/-- Recursively verify subdivisions and reductions in the proof tree. -/
 noncomputable def checkPhTree4 (pin5 : Bool) (evs : List (SBox56 → Nat → List QR → Option J4))
     (symPairs : List (Fin 6 × Fin 6)) : CBox6 → LpTreeL2Plus → Bool
   | cur, .k2t t s => checkPhLeaf4 pin5 evs cur 0 (.k2t t s)
@@ -721,15 +774,20 @@ theorem checkPhTree4_concaveSplit_eq
 
 /-! ## Pre-Packed Shards Aliases -/
 
+/-- Evaluate the four-variable Euler ear target at the ordinary score threshold. -/
 noncomputable def evPh4_1AEar : SBox56 → Nat → List QR → Option J4 :=
   evPh4Ear c0EffPh1AEar
 
+/-- Evaluate the four-variable Euler ear target at the diagonal score threshold. -/
 noncomputable def evPh4_1AEarDiag : SBox56 → Nat → List QR → Option J4 :=
   evPh4Ear c0EffPh1AEarDiag
 
+/-- Evaluate the cut Lagrange target in the four-coordinate slice with the fourth edge fixed. -/
 noncomputable def evPh4_1BQCutSP : SBox56 → Nat → List QR → Option J4 :=
   evPh4LagrangePin4 cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
 
+/-- Evaluate the standard Lagrange target in the four-coordinate slice with the fourth edge
+fixed. -/
 noncomputable def evPh4_1BQStdPin4 : SBox56 → Nat → List QR → Option J4 :=
   evPh4LagrangePin4 cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQStd
 

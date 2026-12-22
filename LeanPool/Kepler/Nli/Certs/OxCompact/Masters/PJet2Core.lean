@@ -34,66 +34,111 @@ def vec2 {α : Type} (a0 a1 : α) : Fin 2 → α
 
 /-- Pure-`Init` 2D rational box (`(y1, y4)` endpoints). -/
 structure CBox2 where
+  /-- Lower endpoint of the interval. -/
   lo : Fin 2 → QR
+  /-- Upper endpoint of the interval. -/
   hi : Fin 2 → QR
 
 /-- Exact rational degree <= 5 polynomial in centered coordinates `(u1 = y1 - m1, u4 = y4 - m4)`.
 Degree 4 and 5 coefficients default to `dZero` so existing degree-3 literals stay valid. -/
 structure Poly2D where
+  /-- Expansion center for the polynomial in the first variable edge length. -/
   m1  : QR
+  /-- Expansion center for the polynomial in the second variable edge length. -/
   m4  : QR
+  /-- Coefficient or derivative enclosure at bidegree (0, 0). -/
   c00 : QR
+  /-- Coefficient or derivative enclosure at bidegree (1, 0). -/
   c10 : QR
+  /-- Coefficient or derivative enclosure at bidegree (0, 1). -/
   c01 : QR
+  /-- Coefficient or derivative enclosure at bidegree (2, 0). -/
   c20 : QR
+  /-- Coefficient or derivative enclosure at bidegree (1, 1). -/
   c11 : QR
+  /-- Coefficient or derivative enclosure at bidegree (0, 2). -/
   c02 : QR
+  /-- Coefficient or derivative enclosure at bidegree (3, 0). -/
   c30 : QR
+  /-- Coefficient or derivative enclosure at bidegree (2, 1). -/
   c21 : QR
+  /-- Coefficient or derivative enclosure at bidegree (1, 2). -/
   c12 : QR
+  /-- Coefficient or derivative enclosure at bidegree (0, 3). -/
   c03 : QR
+  /-- Coefficient or derivative enclosure at bidegree (4, 0). -/
   c40 : QR := dZero
+  /-- Coefficient or derivative enclosure at bidegree (3, 1). -/
   c31 : QR := dZero
+  /-- Coefficient or derivative enclosure at bidegree (2, 2). -/
   c22 : QR := dZero
+  /-- Coefficient or derivative enclosure at bidegree (1, 3). -/
   c13 : QR := dZero
+  /-- Coefficient or derivative enclosure at bidegree (0, 4). -/
   c04 : QR := dZero
+  /-- Coefficient or derivative enclosure at bidegree (5, 0). -/
   c50 : QR := dZero
+  /-- Coefficient or derivative enclosure at bidegree (4, 1). -/
   c41 : QR := dZero
+  /-- Coefficient or derivative enclosure at bidegree (3, 2). -/
   c32 : QR := dZero
+  /-- Coefficient or derivative enclosure at bidegree (2, 3). -/
   c23 : QR := dZero
+  /-- Coefficient or derivative enclosure at bidegree (1, 4). -/
   c14 : QR := dZero
+  /-- Coefficient or derivative enclosure at bidegree (0, 5). -/
   c05 : QR := dZero
 
 /-- Configuration for a single 2D corner master certificate:
 `g*gamma4fgcy(y1, w2, w3, y4, w5, w6) + cB*dihY(...) - P(y1 - m1, y4 - m4) > 0`. -/
 structure Poly2DCfg where
+  /-- Whether to use the half-weight gamma-four formula. -/
   gHalf : Bool
+  /-- Whether the edge at axis zero uses the affine dihedral weighting branch. -/
   lm0   : Bool
+  /-- Whether the edge at axis three uses the affine dihedral weighting branch. -/
   lm3   : Bool
+  /-- Additional coefficient on the first dihedral term. -/
   cB    : QR
+  /-- Fixed wing edge length at position 2 of the tetrahedron. -/
   w2    : QR
+  /-- Fixed wing edge length at position 3 of the tetrahedron. -/
   w3    : QR
+  /-- Fixed wing edge length at position 5 of the tetrahedron. -/
   w5    : QR
+  /-- Fixed wing edge length at position 6 of the tetrahedron. -/
   w6    : QR
+  /-- Polynomial lower bound checked against the geometric target. -/
   poly  : Poly2D
 
 /-- Compact 2D leaf payload: `(lo0, lo1, hi0, hi1)`, 6-bit dihedral sig, and `sqrt(Delta)` witness. -/
 structure Leaf2D where
+  /-- Lower endpoint of the first variable edge in the leaf box. -/
   lo0 : QR
+  /-- Lower endpoint of the second variable edge in the leaf box. -/
   lo1 : QR
+  /-- Upper endpoint of the first variable edge in the leaf box. -/
   hi0 : QR
+  /-- Upper endpoint of the second variable edge in the leaf box. -/
   hi1 : QR
+  /-- Six bits selecting the arctangent branch for each dihedral angle. -/
   sig : Nat
+  /-- Lower square-root enclosure endpoint for the center value. -/
   s0  : QR
+  /-- Upper square-root enclosure endpoint for the center value. -/
   s1  : QR
+  /-- Lower square-root enclosure endpoint over the entire box. -/
   s2  : QR
+  /-- Upper square-root enclosure endpoint over the entire box. -/
   s3  : QR
 
 /-! ## 2. Pre-packed `2^-96` tag-7 Ox constants lifted to `PJet 2` -/
 
+/-- Lift a packed interval to a constant two-dimensional Taylor jet. -/
 def pCst2 (v : PQI) : PJet 2 :=
   ⟨v, fun _ => ⟨⟨0⟩, ⟨0⟩⟩, fun _ _ => ⟨⟨0⟩, ⟨0⟩⟩⟩
 
+/-- Decode the OX table of fixed geometric constants as a Taylor jet. -/
 def oxLit7P2 (nd : NNode 2) : Option (PJet 2) :=
   match nd.a with
   | 0 => some (pCst2 pPi2)
@@ -106,12 +151,16 @@ def oxLit7P2 (nd : NNode 2) : Option (PJet 2) :=
 
 /-! ## 3. 2-variable (`NNode 2`) DAG builder for `g*gamma4 + cB*dihY - P(y1, y4)` -/
 
+/-- Build a binary arithmetic node with two predecessor indices. -/
 def mk2_2 (op a b : Nat) : NNode 2 :=
   ⟨op, a, b, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 2⟩
+/-- Build a node containing a rational constant. -/
 def mkc_2 (q : QR) : NNode 2 :=
   ⟨0, 0, 0, q, dZero, dZero, dZero, 0, 0, dZeroJet 2⟩
+/-- Build a square-root node with its input and witness bounds. -/
 def mks_2 (a : Nat) (p0 p1 p2 p3 : QR) : NNode 2 :=
   ⟨6, a, 0, p0, p1, p2, p3, 0, 0, dZeroJet 2⟩
+/-- Build a literal-table node with its geometric constant index. -/
 def mk7_2 (a : Nat) : NNode 2 :=
   ⟨7, a, 0, dZero, dZero, dZero, dZero, 0, 0, dZeroJet 2⟩
 
@@ -307,33 +356,40 @@ def mkOxCorner2DNodes (cfg : Poly2DCfg) (sig : Nat) (s0 s1 s2 s3 : QR) : List (N
 
 /-! ## 4. 2D leaf checker, root-box checker, and 2D cover tree checker -/
 
+/-- Assemble the coordinate box from the stored leaf endpoints. -/
 def leaf2DBox (lf : Leaf2D) : CBox2 :=
   ⟨vec2 lf.lo0 lf.lo1, vec2 lf.hi0 lf.hi1⟩
 
+/-- Check containment of one rational coordinate box in another. -/
 def box2SubB (bSub bSup : CBox2) : Bool :=
   (bSup.lo 0).le (bSub.lo 0) && (bSub.hi 0).le (bSup.hi 0) &&
   (bSup.lo 1).le (bSub.lo 1) && (bSub.hi 1).le (bSup.hi 1)
 
+/-- Check the ordering of rational endpoints on both coordinates. -/
 def box2ValidB (b : CBox2) : Bool :=
   (b.lo 0).le (b.hi 0) && (b.lo 1).le (b.hi 1)
 
+/-- Assemble the geometric expression certificate for the fixed sides and leaf witness. -/
 def mkOxCorner2DCert (cfg : Poly2DCfg) (lf : Leaf2D) : NLICert 2 :=
   let lo := vec2 lf.lo0 lf.lo1
   let hi := vec2 lf.hi0 lf.hi1
   ⟨lo, hi, fun i => qrMid (lo i) (hi i), fun i => qrRad (lo i) (hi i),
    mkOxCorner2DNodes cfg lf.sig lf.s0 lf.s1 lf.s2 lf.s3⟩
 
+/-- Extract the widths used by the two-variable Taylor checker. -/
 def wpOfLeaf2D (lf : Leaf2D) : Fin 2 → PInt :=
   let lo := vec2 lf.lo0 lf.lo1
   let hi := vec2 lf.hi0 lf.hi1
   fun i => packQRup (qrRad (lo i) (hi i))
 
+/-- Verify one Taylor leaf and its coverage bounds. -/
 noncomputable def checkLeaf2D (cfg : Poly2DCfg) (root : CBox2) (lf : Leaf2D) : Bool :=
   let b := leaf2DBox lf
   box2SubB b root &&
   box2ValidB b &&
   SymK2.pCheckFuseSymK2S oxLit7P2 (wpOfLeaf2D lf) (mkOxCorner2DCert cfg lf)
 
+/-- Verify all Taylor leaves over the common root box. -/
 noncomputable def checkLeaf2DBatch (cfg : Poly2DCfg) (root : CBox2) (leaves : List Leaf2D) : Bool :=
   leaves.all (checkLeaf2D cfg root)
 
@@ -351,9 +407,11 @@ inductive Tree2D where
   | cert (idx : Nat) : Tree2D
   | node (dim : Fin 2) (cut : QR) (l r : Tree2D) : Tree2D
 
+/-- Lower half of the box along the indicated splitting coordinate. -/
 def box2SplitLeft (b : CBox2) (d : Fin 2) (c : QR) : CBox2 :=
   ⟨b.lo, fun i => if i = d then c else b.hi i⟩
 
+/-- Upper half of the box along the indicated splitting coordinate. -/
 def box2SplitRight (b : CBox2) (d : Fin 2) (c : QR) : CBox2 :=
   ⟨fun i => if i = d then c else b.lo i, b.hi⟩
 
@@ -371,6 +429,7 @@ def checkCornerRoot2DB (cfg : Poly2DCfg) (root : CBox2) : Bool :=
   checkOxRootB c (embedCornerBox6 cfg (box2SplitLeft bR 1 m1)) &&
   checkOxRootB c (embedCornerBox6 cfg (box2SplitRight bR 1 m1))
 
+/-- Check the two-variable bisection tree against its certified leaves. -/
 def checkTree2D (certBoxes : Array CBox2) : CBox2 → Tree2D → Bool
   | cur, .cert idx =>
       match certBoxes[idx]? with

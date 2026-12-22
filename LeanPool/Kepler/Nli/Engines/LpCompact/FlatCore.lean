@@ -68,36 +68,46 @@ def cholTwoPS2_56 : Int := 10384593717069655257060992658440192
 /-- Exact ceiling division `ceil(a / b)` for `b > 0`. -/
 @[inline] def fCeilDiv (a b : Int) : Int := (a + b - 1).ediv b
 
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `fqiOne`. -/
 def fqiOne : FQI := ⟨pS56, pS56⟩
 
+/-- Round the exact rational to a fixed-point interval containing it. -/
 def fPackQR56 (q : QR) : FQI :=
   let den : Int := (q.d : Int) + 1
   let num : Int := q.n * pS56
   ⟨Int.ediv num den, -Int.ediv (-num) den⟩
 
+/-- Round the rational lower endpoint down and upper endpoint up. -/
 def fPackQI56 (lo hi : QR) : FQI :=
   ⟨Int.ediv (lo.n * pS56) ((lo.d : Int) + 1),
    -Int.ediv (-(hi.n * pS56)) ((hi.d : Int) + 1)⟩
 
+/-- Round the rational up to an integer at scale 2^56. -/
 def fPackQRUp56 (q : QR) : Int :=
   -Int.ediv (-(q.n * pS56)) ((q.d : Int) + 1)
 
+/-- Add the two intervals, using a zero-interval short circuit. -/
 @[inline] def fAdd (I J : FQI) : FQI :=
   if I.lo == 0 && I.hi == 0 then J
   else if J.lo == 0 && J.hi == 0 then I
   else ⟨I.lo + J.lo, I.hi + J.hi⟩
 
+/-- Exact interval or rational coefficient for f neg. -/
 @[inline] def fNeg (I : FQI) : FQI := ⟨-I.hi, -I.lo⟩
 
+/-- Enclose a difference by subtracting opposite endpoints. -/
 @[inline] def fSub (I J : FQI) : FQI :=
   if J.lo == 0 && J.hi == 0 then I
   else if I.lo == 0 && I.hi == 0 then ⟨-J.hi, -J.lo⟩
   else ⟨I.lo - J.hi, I.hi - J.lo⟩
 
+/-- Exact interval or rational coefficient for f dbl. -/
 @[inline] def fDbl (I : FQI) : FQI := ⟨I.lo + I.lo, I.hi + I.hi⟩
 
+/-- Largest absolute endpoint of the fixed-point interval. -/
 @[inline] def fIabs (I : FQI) : Int := if I.hi ≤ -I.lo then -I.lo else I.hi
 
+/-- Multiply two scaled integers with upward rounding. -/
 @[inline] def fMulUp (w x : Int) : Int :=
   if w == 0 || x == 0 then 0 else pCeil56 (w * x)
 
@@ -118,8 +128,10 @@ def fMul (I J : FQI) : FQI :=
     else ⟨pFloor56 (min (I.lo * J.hi) (I.hi * J.lo)),
           pCeil56 (max (I.lo * J.lo) (I.hi * J.hi))⟩
 
+/-- Check that the denominator interval is strictly of one sign. -/
 @[inline] def fInvOK (I : FQI) : Bool := decide (0 < I.lo) || decide (I.hi < 0)
 
+/-- Compute outward reciprocal endpoints for an interval separated from zero. -/
 def fInv (I : FQI) : FQI :=
   if 0 < I.lo then ⟨Int.ediv pS56Sq I.hi, fCeilDiv pS56Sq I.lo⟩
   else ⟨Int.ediv (-pS56Sq) (-I.hi), fCeilDiv (-pS56Sq) (-I.lo)⟩
@@ -141,18 +153,29 @@ def fSqrtBracket56 (I : FQI) (lo hi : QR) : Option FQI :=
 
 /-! ## 2. Pre-Packed `2^56` Tag-7 Constants & Native `atan` Envelopes -/
 
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `fPi2`. -/
 def fPi2 : FQI := ⟨113187804032455044, 113187804032455045⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `fPi4`. -/
 def fPi4 : FQI := ⟨56593902016227522, 56593902016227523⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `fPi`. -/
 def fPi : FQI := ⟨226375608064910088, 226375608064910089⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `fSol0`. -/
 def fSol0 : FQI := ⟨39724313675525148, 39724313963755525⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `fConst1`. -/
 def fConst1 : FQI := ⟨12644641741905651, 12644641886020840⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `fRhoSlope`. -/
 def fRhoSlope : FQI := ⟨24316618734433944, 24316619011578537⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `fSqrt8`. -/
 def fSqrt8 : FQI := ⟨203809653520811024, 203809653520883082⟩
 
+/-- Lower fixed-point endpoint of half of π. -/
 def fHalfPiLo : Int := 113187804032455044
+/-- Upper fixed-point endpoint of half of π. -/
 def fHalfPiHi : Int := 113187804032455045
+/-- Fixed-scale cap for the squared argument of the flat arctangent enclosure. -/
 def fCap2 : Int := 46837436124653159
 
+/-- Interval coefficients of the small-argument arctangent approximation. -/
 def fAtanCoef (k : Nat) : FQI :=
   match k with
   | 0 => ⟨72057594037927936, 72057594037927936⟩
@@ -166,32 +189,39 @@ def fAtanCoef (k : Nat) : FQI :=
   | 8 => ⟨4238682002231055, 4238682002231056⟩
   | _ => ⟨3792504949364628, 3792504949364629⟩
 
+/-- Evaluate the arctangent approximation by interval operations. -/
 def fAtanPoly (k : Nat) : Nat → FQI → FQI
   | 0, _ => fqiZero
   | m + 1, U => fAdd (fAtanCoef k) (fMul (fNeg U) (fAtanPoly (k + 1) m U))
 
+/-- Lower polynomial bound on arctangent. -/
 def fAtanLoPoly (s : Int) : Int :=
   let S : FQI := ⟨s, s⟩
   (fMul S (fAtanPoly 0 10 (fMul S S))).lo
 
+/-- Upper polynomial bound on arctangent. -/
 def fAtanHiPoly (s : Int) : Int :=
   let S : FQI := ⟨s, s⟩
   (fMul S (fAtanPoly 0 9 (fMul S S))).hi
 
+/-- Round a pointwise lower arctangent bound down. -/
 def fAtanLoPt (q : Int) : Int :=
   if pS56 ≤ q then fHalfPiLo - fAtanHiPoly (fCeilDiv pS56Sq q)
   else if 0 ≤ q then fAtanLoPoly q
   else if -pS56 ≤ q then -(fAtanHiPoly (-q))
   else fAtanLoPoly (Int.ediv pS56Sq (-q)) - fHalfPiHi
 
+/-- Round a pointwise upper arctangent bound up. -/
 def fAtanHiPt (q : Int) : Int :=
   if pS56 ≤ q then fHalfPiHi - fAtanLoPoly (Int.ediv pS56Sq q)
   else if 0 ≤ q then fAtanHiPoly q
   else if -pS56 ≤ q then -(fAtanLoPoly (-q))
   else fAtanHiPoly (fCeilDiv pS56Sq (-q)) - fHalfPiLo
 
+/-- Exact interval or rational coefficient for f atan value px. -/
 def fAtanValuePX (V : FQI) : FQI := ⟨fAtanLoPt V.lo, fAtanHiPt V.hi⟩
 
+/-- Enclose the first derivative of arctangent. -/
 def fAtanFirst (V : FQI) : FQI :=
   let R := fIabs V
   let lo := Int.ediv pS56Cube (pS56Sq + R * R)
@@ -199,6 +229,7 @@ def fAtanFirst (V : FQI) : FQI :=
   let hi := fCeilDiv pS56Cube (pS56Sq + sqMin)
   ⟨lo, hi⟩
 
+/-- Bound the second derivative of arctangent on the interval. -/
 def fCapTight (VB : FQI) : FQI :=
   let R := fIabs VB
   let r2 := if VB.lo ≤ 0 && 0 ≤ VB.hi then 0
@@ -216,25 +247,44 @@ def fCapTight (VB : FQI) : FQI :=
 
 /-- Flat unboxed box metadata (midpoint intervals, upper-rounded radii, active flags). -/
 structure FlatBox56 where
+  /-- Midpoint enclosure for coordinate 0. -/
   c0 : FQI
+  /-- Midpoint enclosure for coordinate 1. -/
   c1 : FQI
+  /-- Midpoint enclosure for coordinate 2. -/
   c2 : FQI
+  /-- Midpoint enclosure for coordinate 3. -/
   c3 : FQI
+  /-- Midpoint enclosure for coordinate 4. -/
   c4 : FQI
+  /-- Midpoint enclosure for coordinate 5. -/
   c5 : FQI
+  /-- Half-width bound for coordinate 0. -/
   w0 : Int
+  /-- Half-width bound for coordinate 1. -/
   w1 : Int
+  /-- Half-width bound for coordinate 2. -/
   w2 : Int
+  /-- Half-width bound for coordinate 3. -/
   w3 : Int
+  /-- Half-width bound for coordinate 4. -/
   w4 : Int
+  /-- Half-width bound for coordinate 5. -/
   w5 : Int
+  /-- Positive-half-width flag for coordinate 0. -/
   a0 : Bool
+  /-- Positive-half-width flag for coordinate 1. -/
   a1 : Bool
+  /-- Positive-half-width flag for coordinate 2. -/
   a2 : Bool
+  /-- Positive-half-width flag for coordinate 3. -/
   a3 : Bool
+  /-- Positive-half-width flag for coordinate 4. -/
   a4 : Bool
+  /-- Positive-half-width flag for coordinate 5. -/
   a5 : Bool
 
+/-- Prepare midpoint intervals, half-widths and active-coordinate flags. -/
 def mkFlatBox56 (b : CBox6) : FlatBox56 :=
   let w0 := fPackQRUp56 (qrRad (b.lo 0) (b.hi 0))
   let w1 := fPackQRUp56 (qrRad (b.lo 1) (b.hi 1))
@@ -252,10 +302,12 @@ def mkFlatBox56 (b : CBox6) : FlatBox56 :=
     a0 := decide (0 < w0), a1 := decide (0 < w1), a2 := decide (0 < w2),
     a3 := decide (0 < w3), a4 := decide (0 < w4), a5 := decide (0 < w5) }
 
+/-- Read the half-width of the indexed coordinate. -/
 def FlatBox56.getW (box : FlatBox56) : Fin 6 → Int
   | ⟨0, _⟩ => box.w0 | ⟨1, _⟩ => box.w1 | ⟨2, _⟩ => box.w2
   | ⟨3, _⟩ => box.w3 | ⟨4, _⟩ => box.w4 | ⟨5, _⟩ => box.w5
 
+/-- Test whether the indexed coordinate has positive half-width. -/
 def FlatBox56.getA (box : FlatBox56) : Fin 6 → Bool
   | ⟨0, _⟩ => box.a0 | ⟨1, _⟩ => box.a1 | ⟨2, _⟩ => box.a2
   | ⟨3, _⟩ => box.a3 | ⟨4, _⟩ => box.a4 | ⟨5, _⟩ => box.a5
@@ -263,36 +315,66 @@ def FlatBox56.getA (box : FlatBox56) : Fin 6 → Bool
 /-- 28-field flat second-order Taylor jet (`v`, `g0..g5`, lower-triangular `e00..e55`)
 plus O(1) `isConst` flag. ZERO `Fin 6 →` closures! -/
 structure FlatJet6 where
+  /-- Value enclosure at the midpoint. -/
   v : FQI
+  /-- First derivative enclosure at the midpoint in coordinate 0. -/
   g0 : FQI
+  /-- First derivative enclosure at the midpoint in coordinate 1. -/
   g1 : FQI
+  /-- First derivative enclosure at the midpoint in coordinate 2. -/
   g2 : FQI
+  /-- First derivative enclosure at the midpoint in coordinate 3. -/
   g3 : FQI
+  /-- First derivative enclosure at the midpoint in coordinate 4. -/
   g4 : FQI
+  /-- First derivative enclosure at the midpoint in coordinate 5. -/
   g5 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (0, 0). -/
   e00 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (1, 0). -/
   e10 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (1, 1). -/
   e11 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (2, 0). -/
   e20 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (2, 1). -/
   e21 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (2, 2). -/
   e22 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (3, 0). -/
   e30 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (3, 1). -/
   e31 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (3, 2). -/
   e32 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (3, 3). -/
   e33 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (4, 0). -/
   e40 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (4, 1). -/
   e41 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (4, 2). -/
   e42 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (4, 3). -/
   e43 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (4, 4). -/
   e44 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (5, 0). -/
   e50 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (5, 1). -/
   e51 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (5, 2). -/
   e52 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (5, 3). -/
   e53 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (5, 4). -/
   e54 : FQI
+  /-- Second-derivative enclosure across the box for coordinates (5, 5). -/
   e55 : FQI
+  /-- Whether the evaluated expression is constant in every coordinate. -/
   isConst : Bool
 
+/-- Read the first-derivative enclosure at the coordinate index. -/
 def FlatJet6.getG (X : FlatJet6) : Fin 6 → FQI
   | ⟨0, _⟩ => X.g0 | ⟨1, _⟩ => X.g1 | ⟨2, _⟩ => X.g2
   | ⟨3, _⟩ => X.g3 | ⟨4, _⟩ => X.g4 | ⟨5, _⟩ => X.g5
@@ -308,6 +390,7 @@ def FlatJet6.getE (X : FlatJet6) (i j : Fin 6) : FQI :=
   | 5, 0 | 0, 5 => X.e50 | 5, 1 | 1, 5 => X.e51 | 5, 2 | 2, 5 => X.e52 | 5, 3 | 3, 5 => X.e53 | 5, 4 | 4, 5 => X.e54 | 5, 5 => X.e55
   | _, _ => fqiZero
 
+/-- Construct a constant six-coordinate jet with zero derivatives. -/
 def mkConstFlat6 (v : FQI) : FlatJet6 :=
   ⟨v, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero,
    fqiZero, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero,
@@ -318,6 +401,7 @@ def mkConstFlat6 (v : FQI) : FlatJet6 :=
 
 /-! ## 4. Active-Coordinate-Skipping Inflation (`fSum256`, `fErr56`, `fVB56`, `fPB56`) -/
 
+/-- Sum the weighted absolute gradient bounds along the active axes. -/
 def fSum256 (box : FlatBox56) (X : FlatJet6) : Int :=
   if X.isConst then 0
   else
@@ -328,6 +412,7 @@ def fSum256 (box : FlatBox56) (X : FlatJet6) : Int :=
     (if box.a4 then fMulUp box.w4 (fIabs X.g4) else 0) +
     (if box.a5 then fMulUp box.w5 (fIabs X.g5) else 0)
 
+/-- Bound the weighted contribution of one second-derivative row. -/
 def fRowSum56 (box : FlatBox56) (e0 e1 e2 e3 e4 e5 : FQI) : Int :=
   (if box.a0 then fMulUp box.w0 (fIabs e0) else 0) +
   (if box.a1 then fMulUp box.w1 (fIabs e1) else 0) +
@@ -336,6 +421,7 @@ def fRowSum56 (box : FlatBox56) (e0 e1 e2 e3 e4 e5 : FQI) : Int :=
   (if box.a4 then fMulUp box.w4 (fIabs e4) else 0) +
   (if box.a5 then fMulUp box.w5 (fIabs e5) else 0)
 
+/-- Bound the total second-order error across the box. -/
 def fErr56 (box : FlatBox56) (X : FlatJet6) : Int :=
   if X.isConst then 0
   else
@@ -346,15 +432,18 @@ def fErr56 (box : FlatBox56) (X : FlatJet6) : Int :=
     (if box.a4 then fMulUp box.w4 (fRowSum56 box X.e40 X.e41 X.e42 X.e43 X.e44 X.e54) else 0) +
     (if box.a5 then fMulUp box.w5 (fRowSum56 box X.e50 X.e51 X.e52 X.e53 X.e54 X.e55) else 0)
 
+/-- Enlarge the interval by the given error bound. -/
 def fInfl56 (box : FlatBox56) (X : FlatJet6) : Int :=
   if X.isConst then 0 else fSum256 box X + fCeilDiv (fErr56 box X) 2
 
+/-- Enclose the value over the full box. -/
 def fVB56 (box : FlatBox56) (X : FlatJet6) : FQI :=
   if X.isConst then X.v
   else
     let infl := fInfl56 box X
     ⟨X.v.lo - infl, X.v.hi + infl⟩
 
+/-- Enclose one partial derivative over the full box. -/
 def fPBCoord56 (box : FlatBox56) (X : FlatJet6) (i : Fin 6) : FQI :=
   let s :=
     match i.val with
@@ -367,11 +456,13 @@ def fPBCoord56 (box : FlatBox56) (X : FlatJet6) (i : Fin 6) : FQI :=
   let gi := X.getG i
   ⟨gi.lo - s, gi.hi + s⟩
 
+/-- Move the flat midpoint and radius fields into the indexed box container. -/
 def flatBox56ToSBox (box : FlatBox56) : SBox56 :=
   ⟨⟨fqiToSI box.c0, fqiToSI box.c1, fqiToSI box.c2, fqiToSI box.c3, fqiToSI box.c4, fqiToSI box.c5⟩,
    ⟨box.w0.toNat, box.w1.toNat, box.w2.toNat, box.w3.toNat, box.w4.toNat, box.w5.toNat⟩,
    ⟨box.a0, box.a1, box.a2, box.a3, box.a4, box.a5⟩⟩
 
+/-- Flatten the interval jet into value, gradient and lower-triangular fields. -/
 def sJetToFlatJet6 : SJet56 → FlatJet6
   | .const v =>
       ⟨siToFQI v, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero, fqiZero,
@@ -399,6 +490,7 @@ def sJetToFlatJet6 : SJet56 → FlatJet6
        siToFQI r5.e50, siToFQI r5.e51, siToFQI r5.e52, siToFQI r5.e53, siToFQI r5.e54, siToFQI r5.e55,
        false⟩
 
+/-- Evaluate the nonlinear expression at the root of the compiled instructions. -/
 def pEvalRootFlat56 (box : FlatBox56) (nodes : List (NNode 6)) : Option FlatJet6 :=
   match sEvalRoot56 false lpLit7S56 (flatBox56ToSBox box) nodes with
   | some root => some (sJetToFlatJet6 root)
@@ -406,9 +498,11 @@ def pEvalRootFlat56 (box : FlatBox56) (nodes : List (NNode 6)) : Option FlatJet6
 
 /-! ## 7. `2^56` Leaf Evaluators (`K2T`, `QuadCert`, `DualChol`, `MonoPin`, `ConcaveSplit`) -/
 
+/-- Check the requested slack against the computed interval bound. -/
 def pSlackOk56 (box : FlatBox56) (root : FlatJet6) : Bool :=
   decide (fInfl56 box root < root.v.lo)
 
+/-- Compute the quadratic certificate contribution of the selected coordinate. -/
 def pQuadCostCoord56 (box : FlatBox56) (root : FlatJet6) (i : Fin 6) : Int :=
   if !box.getA i then 0
   else
@@ -423,45 +517,54 @@ def pQuadCostCoord56 (box : FlatBox56) (root : FlatJet6) (i : Fin 6) : Int :=
     else
       fCeilDiv (Gi * wi) pS56 - pFloorDiv (di * wi * wi) cholTwoPS2_56
 
+/-- Check the quadratic certificate using the computed derivatives. -/
 def pCheckQuadCert56 (box : FlatBox56) (root : FlatJet6) : Bool :=
   let tot := (List.finRange 6).foldl (fun acc i => acc + pQuadCostCoord56 box root i) 0
   decide (tot < root.v.lo)
 
+/-- Check the sign of the directional derivative used for monotonicity. -/
 def pCheckMonoDir56 (box : FlatBox56) (root : FlatJet6) (dim : Fin 6) (toHi : Bool) : Bool :=
   if !box.getA dim then false
   else
     let pb := fPBCoord56 box root dim
     if toHi then decide (pb.hi ≤ 0) else decide (0 ≤ pb.lo)
 
+/-- Check coordinate concavity against the enclosed pure second derivative. -/
 def pCheckConcave56 (box : FlatBox56) (root : FlatJet6) (dim : Fin 6) : Bool :=
   if !box.getA dim then false
   else decide ((root.getE dim dim).hi ≤ 0)
 
 /-! ### `2^56` Dual-Shifted Cholesky (`S_L = 2^28`, `pS56 = 2^56`) -/
 
+/-- Rounded center of one interval gradient entry. -/
 def cholG0_56 (root : FlatJet6) (i : Fin 6) : Int :=
   let gi := root.getG i
   pFloorDiv (gi.lo + gi.hi) 2
 
+/-- Radius enclosing a gradient entry about its rounded center. -/
 def cholRg_56 (root : FlatJet6) (i : Fin 6) : Int :=
   let gi := root.getG i
   let g := pFloorDiv (gi.lo + gi.hi) 2
   max (g - gi.lo) (gi.hi - g)
 
+/-- Rounded midpoint of one interval Hessian entry. -/
 def cholHMid_56 (root : FlatJet6) (i j : Fin 6) : Int :=
   let e := root.getE i j
   pFloorDiv (e.lo + e.hi) 2
 
+/-- Radius enclosing a Hessian entry about its rounded midpoint. -/
 def cholHRad_56 (root : FlatJet6) (i j : Fin 6) : Int :=
   let e := root.getE i j
   let m := pFloorDiv (e.lo + e.hi) 2
   max (m - e.lo) (e.hi - m)
 
+/-- Weighted sum of off-diagonal Hessian uncertainty for one active axis. -/
 def cholOffRad_56 (box : FlatBox56) (root : FlatJet6) (i : Fin 6) : Int :=
   (List.finRange 6).foldl (fun acc j =>
     if j == i || !box.getA j then acc
     else acc + fCeilDiv (cholHRad_56 root i j * box.getW j) (box.getW i)) 0
 
+/-- Entry of the shifted Hessian lower-bound matrix on the active axes. -/
 def cholA_56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat) (i j : Fin 6) : Int :=
   if !box.getA i || !box.getA j then 0
   else if i == j then
@@ -469,6 +572,7 @@ def cholA_56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat) (i j 
   else
     cholHMid_56 root i j
 
+/-- Read a lower-triangular factor entry from the Cholesky witness. -/
 def DualCholWitness.getL56 (w : DualCholWitness) (i k : Fin 6) : Int :=
   if k == i then cholSL56
   else match i.val, k.val with
@@ -479,6 +583,7 @@ def DualCholWitness.getL56 (w : DualCholWitness) (i k : Fin 6) : Int :=
     | 5, 0 => w.l50 | 5, 1 => w.l51 | 5, 2 => w.l52 | 5, 3 => w.l53 | 5, 4 => w.l54
     | _, _ => 0
 
+/-- Construct a candidate weighted factorization witness for the Taylor cell. -/
 def computeDualCholWitness56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat) :
     Option DualCholWitness :=
   let act0 := box.a0; let act1 := box.a1; let act2 := box.a2
@@ -547,6 +652,7 @@ def computeDualCholWitness56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 
   let y5 := if act5 then g5 - (if act0 then ly l50 y0 else 0) - (if act1 then ly l51 y1 else 0) - (if act2 then ly l52 y2 else 0) - (if act3 then ly l53 y3 else 0) - (if act4 then ly l54 y4 else 0) else 0
   some ⟨d0, d1, d2, d3, d4, d5, l10, l20, l21, l30, l31, l32, l40, l41, l42, l43, l50, l51, l52, l53, l54, y0, y1, y2, y3, y4, y5⟩
 
+/-- Bound the linear residual and gradient uncertainty for the selected axis. -/
 def cholCostLinCoord56 (box : FlatBox56) (root : FlatJet6)
     (L : Fin 6 → Fin 6 → Int) (y : Fin 6 → Int) (i : Fin 6) : Int :=
   if !box.getA i then 0
@@ -559,6 +665,7 @@ def cholCostLinCoord56 (box : FlatBox56) (root : FlatJet6)
     let gres := max 0 (max (g0i - sumLo) (sumHi - g0i))
     fCeilDiv ((gres + cholRg_56 root i) * box.getW i) pS56
 
+/-- Bound the diagonal correction for the residual of the factorization. -/
 def cholDeficitCoord56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat)
     (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i : Fin 6) : Int :=
   if !box.getA i then 0
@@ -578,6 +685,7 @@ def cholDeficitCoord56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → 
         acc + fCeilDiv (r * box.getW j) (box.getW i)) 0
     max 0 (mHiDiag + mOff - cholA_56 box root lam1024 i i)
 
+/-- Bound the quadratic cost from the shift and diagonal correction. -/
 def cholCostShCoord56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat)
     (L : Fin 6 → Fin 6 → Int) (D : Fin 6 → Int) (i : Fin 6) : Int :=
   if !box.getA i then 0
@@ -585,10 +693,12 @@ def cholCostShCoord56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → N
     let defI := cholDeficitCoord56 box root lam1024 L D i
     fCeilDiv (((lam1024 i : Int) * cholLamScale56 + defI) * box.getW i * box.getW i) cholTwoPS2_56
 
+/-- Bound the completed-square term from the factorization witness. -/
 def cholCostQCoord56 (box : FlatBox56) (D y : Fin 6 → Int) (i : Fin 6) : Int :=
   if !box.getA i then 0
   else fCeilDiv (y i * y i) (2 * D i)
 
+/-- Check positive pivots and compare the total factorization cost to the center bound. -/
 def verifyDualCholWitness56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat)
     (L : Fin 6 → Fin 6 → Int) (D y : Fin 6 → Int) : Bool :=
   let dPos := (List.finRange 6).all (fun k => !box.getA k || decide (0 < D k))
@@ -599,6 +709,7 @@ def verifyDualCholWitness56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6
     let totQ := (List.finRange 6).foldl (fun acc i => acc + cholCostQCoord56 box D y i) 0
     decide (totLin + totSh + totQ < root.v.lo)
 
+/-- Check the dual witness using the Cholesky enclosure. -/
 def pCheckDualChol56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Nat) : Bool :=
   match computeDualCholWitness56 box root lam1024 with
   | none => false
@@ -606,6 +717,7 @@ def pCheckDualChol56 (box : FlatBox56) (root : FlatJet6) (lam1024 : Fin 6 → Na
 
 /-! ## 8. Top-Down `checkLpTreeFlat56` & Micro-Batching Composition Lemmas -/
 
+/-- Validate a monotone reduction to one face of the current box. -/
 def checkMonoStepFlat56 (mkNodes : Nat → List QR → List (NNode 6))
     (cur : CBox6) (dim : Fin 6) (toHi : Bool) (tags : Nat) (sqrts : List QR) : Bool :=
   if boxValidB cur.lo cur.hi then
@@ -615,6 +727,7 @@ def checkMonoStepFlat56 (mkNodes : Nat → List QR → List (NNode 6))
     | none => false
   else false
 
+/-- Validate a coordinate-concave reduction to both boundary faces. -/
 def checkConcaveStepFlat56 (mkNodes : Nat → List QR → List (NNode 6))
     (cur : CBox6) (dim : Fin 6) (tags : Nat) (sqrts : List QR) : Bool :=
   if boxValidB cur.lo cur.hi then
@@ -624,6 +737,7 @@ def checkConcaveStepFlat56 (mkNodes : Nat → List QR → List (NNode 6))
     | none => false
   else false
 
+/-- Verify the linear-programming inequality at a terminal interval box. -/
 def checkLpLeafFlat56 (mkNodes : Nat → List QR → List (NNode 6))
     (cur : CBox6) : LpTreeL2Plus → Bool
   | .k2t tags sqrts =>

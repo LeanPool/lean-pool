@@ -36,20 +36,40 @@ open scoped Topology BigOperators
 
 /-! ## 1. Elementary Helpers & Linear / Polynomial Enclosures -/
 
+/-- Reuse the shared analytic operation `AnalyticBase56.opt_some` in the certificate checker. -/
 abbrev opt_some_lp := @AnalyticBase56.opt_some
 
 theorem qrToQ_real_lp (q : QR) : (OxCompact.qrToQ q : ℝ) = (q.n : ℝ) / ((q.d + 1 : Nat) : ℝ) := by
   rw [OxCompact.qrToQ_def]; push_cast; rfl
 
+/-- Reuse the shared analytic operation `AnalyticBase56.fin6_cases` in the certificate checker. -/
 abbrev fin6_cases_lp := @AnalyticBase56.fin6_cases
+/-- Reuse the shared analytic operation `AnalyticBase56.hasFDerivAt_coord6` in the certificate
+checker. -/
 abbrev hasFDerivAt_coord6 := @AnalyticBase56.hasFDerivAt_coord6
+/-- Reuse the shared analytic operation `AnalyticBase56.hasFDerivAt_sq6` in the certificate
+checker. -/
 abbrev hasFDerivAt_sq6 := @AnalyticBase56.hasFDerivAt_sq6
+/-- Reuse the shared analytic operation `AnalyticBase56.partial1_coord6` in the certificate
+checker. -/
 abbrev partial1_coord6 := @AnalyticBase56.partial1_coord6
+/-- Reuse the shared analytic operation `AnalyticBase56.partial2_coord6` in the certificate
+checker. -/
 abbrev partial2_coord6 := @AnalyticBase56.partial2_coord6
+/-- Reuse the shared analytic operation `AnalyticBase56.contDiff_coord6` in the certificate
+checker. -/
 abbrev contDiff_coord6_lp := @AnalyticBase56.contDiff_coord6
+/-- Reuse the shared analytic operation `AnalyticBase56.partial1_const6` in the certificate
+checker. -/
 abbrev partial1_const_lp := @AnalyticBase56.partial1_const6
+/-- Reuse the shared analytic operation `AnalyticBase56.partial2_const6` in the certificate
+checker. -/
 abbrev partial2_const_lp := @AnalyticBase56.partial2_const6
+/-- Reuse the shared analytic operation `AnalyticBase56.partial1_sq_coord6` in the certificate
+checker. -/
 abbrev partial1_sq_coord6 := @AnalyticBase56.partial1_sq_coord6
+/-- Reuse the shared analytic operation `AnalyticBase56.partial2_sq_coord6` in the certificate
+checker. -/
 abbrev partial2_sq_coord6 := @AnalyticBase56.partial2_sq_coord6
 
 theorem siMem_sum6_lin {b : CBox6} (c0 : ℝ) (g : Fin 6 → ℝ) {c0I : SI} {gI : Fin 6 → SI}
@@ -2294,6 +2314,7 @@ def cycEquiv (slot : Fin 3) : Fin 6 ≃ Fin 6 :=
           fun | 0 => 1 | 1 => 2 | 2 => 0 | 3 => 4 | 4 => 5 | 5 => 3,
           by intro i; fin_cases i <;> rfl, by intro i; fin_cases i <;> rfl⟩
 
+/-- Reorder the endpoints of a rational certificate box by the coordinate map. -/
 def permCBox (p : Fin 6 ≃ Fin 6) (b : CBox6) : CBox6 :=
   ⟨fun k => b.lo (p k), fun k => b.hi (p k)⟩
 

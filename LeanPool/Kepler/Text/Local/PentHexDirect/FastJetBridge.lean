@@ -70,6 +70,7 @@ theorem fj_natCeilDiv_zero (d : Nat) : snNatCeilDiv 0 d = 0 := by
   | zero => rfl
   | succ n => simp [Nat.beq]
 
+/-- A signed integer is clean when it avoids the negative-zero representation. -/
 def snClean (x : SN) : Prop := x ≠ .neg 0
 
 theorem fj_snAdd_zero_l {x : SN} (hx : snClean x) : snAdd snZero x = x := by
@@ -176,6 +177,7 @@ def fjSnZ : SN → ℤ
   | .pos n => (n : ℤ)
   | .neg n => -(n : ℤ)
 
+/-- Equality of the integers represented by two signed encodings. -/
 def fjSnEq (x y : SN) : Prop := fjSnZ x = fjSnZ y
 
 theorem fj_snZ_snAdd (x y : SN) : fjSnZ (snAdd x y) = fjSnZ x + fjSnZ y := by

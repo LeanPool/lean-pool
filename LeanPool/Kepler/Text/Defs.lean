@@ -1371,6 +1371,8 @@ private theorem inv1FanNeg {V : Set V3} {E : Set (Set V3)} {v w : V3}
       hE'vw).trans
       hB.symm)
 
+/-- Dart map from a fan to its reflection, reversing the local successor at the reflected
+vertex. -/
 noncomputable def isoMapFanNeg (V : Set V3) (E : Set (Set V3)) :
     V3 × V3 → V3 × V3 :=
   fun d => (-d.1, inverse1SigmaFan 0 V E (-d.1) (-d.2))

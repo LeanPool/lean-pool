@@ -20,6 +20,7 @@ open Kepler.Nli.T11Direct.BernBoxCore
 open Kepler.Nli.Tier1Diet.BernPolyHelpersCore
 
 
+/-- Polynomial target in the six edge coordinates for upstream entry `p_LP3253650737_0`. -/
 noncomputable def p_LP3253650737_0 : Poly 6 :=
   let x1 : Poly 6 := pLin 40000 23504 0
   let x2 : Poly 6 := pLin 40000 23504 1
@@ -28,12 +29,19 @@ noncomputable def p_LP3253650737_0 : Poly 6 :=
   let x5 : Poly 6 := pLin 90601 61499 4
   let x6 : Poly 6 := pLin 40000 23504 5
   pSub (pMul (pConst 38) (pSq (pDeltaX4 x1 x2 x3 x4 x5 x6))) (pMul (pConst 4) (pMul x1 (pDeltaX x1 x2 x3 x4 x5 x6)))
+/-- Polynomial targets indexed by the Bernstein certificate for upstream entry
+`ps_LP3253650737`. -/
 noncomputable def ps_LP3253650737 : List (Poly 6) := [p_LP3253650737_0]
+/-- Multidegrees of the indexed Bernstein polynomial targets for upstream entry
+`degs_LP3253650737`. -/
 noncomputable def degs_LP3253650737 : List (Fin 6 → Nat) := [(fin6 4 2 2 2 2 2)]
+/-- Subdivision tree with Bernstein certificates for six coordinates for upstream entry
+`tree_LP3253650737`. -/
 noncomputable def tree_LP3253650737 : BernTree 6 := .leaf [(0, 1)]
 theorem hdegs_LP3253650737 : allDegsOK ps_LP3253650737 degs_LP3253650737 = true := by decide +kernel
 theorem hcert_LP3253650737 : checkBoxTree ps_LP3253650737 degs_LP3253650737 (unitBox 6) tree_LP3253650737 = true := by decide +kernel
 
+/-- Polynomial target in the six edge coordinates for upstream entry `p_LP8425800388_0`. -/
 noncomputable def p_LP8425800388_0 : Poly 6 :=
   let x1 : Poly 6 := pLin 10000 5876 0
   let x2 : Poly 6 := pLin 10000 5876 1
@@ -42,6 +50,7 @@ noncomputable def p_LP8425800388_0 : Poly 6 :=
   let x5 : Poly 6 := pLin 38025 25479 4
   let x6 : Poly 6 := pLin 10000 5876 5
   pSub (pMul (pConst 1709) (pSq (pDeltaX4 x1 x2 x3 x4 x5 x6))) (pMul (pConst 2000) (pMul x1 (pDeltaX x1 x2 x3 x4 x5 x6)))
+/-- Polynomial target in the six edge coordinates for upstream entry `p_LP8425800388_1`. -/
 noncomputable def p_LP8425800388_1 : Poly 6 :=
   let x1 : Poly 6 := pLin 10000 5876 0
   let x2 : Poly 6 := pLin 10000 5876 1
@@ -50,17 +59,25 @@ noncomputable def p_LP8425800388_1 : Poly 6 :=
   let x5 : Poly 6 := pLin 38025 25479 4
   let x6 : Poly 6 := pLin 10000 5876 5
   pNeg (pDeltaX x1 x2 x3 x4 x5 x6)
+/-- Polynomial targets indexed by the Bernstein certificate for upstream entry
+`ps_LP8425800388`. -/
 noncomputable def ps_LP8425800388 : List (Poly 6) := [p_LP8425800388_0, p_LP8425800388_1]
+/-- Multidegrees of the indexed Bernstein polynomial targets for upstream entry
+`degs_LP8425800388`. -/
 noncomputable def degs_LP8425800388 : List (Fin 6 → Nat) := [(fin6 4 2 2 2 2 2), (fin6 4 2 2 2 2 2)]
+/-- Subdivision tree with Bernstein certificates for six coordinates for upstream entry
+`tree_LP8425800388`. -/
 noncomputable def tree_LP8425800388 : BernTree 6 := .leaf [(0, 1)]
 theorem hdegs_LP8425800388 : allDegsOK ps_LP8425800388 degs_LP8425800388 = true := by decide +kernel
 theorem hcert_LP8425800388 : checkBoxTree ps_LP8425800388 degs_LP8425800388 (unitBox 6) tree_LP8425800388 = true := by decide +kernel
 
+/-- Polynomial target in the six edge coordinates for upstream entry `p_LP8384429938_0`. -/
 noncomputable def p_LP8384429938_0 : Poly 6 :=
   let x2 : Poly 6 := pLin 40000 23504 1
   let x3 : Poly 6 := pLin 40000 23504 2
   let x4 : Poly 6 := pLin 90601 22295 3
   pSub (pDeltaX (pConst 63504) x2 x3 x4 (pConst 40000) (pConst 40000)) (pConst (98 * 10000^3))
+/-- Polynomial target in the six edge coordinates for upstream entry `p_LP8384429938_1`. -/
 noncomputable def p_LP8384429938_1 : Poly 6 :=
   let x1 : Poly 6 := pLin 40000 23504 0
   let x2 : Poly 6 := pLin 40000 23504 1
@@ -69,12 +86,19 @@ noncomputable def p_LP8384429938_1 : Poly 6 :=
   let x5 : Poly 6 := pLin 40000 23504 4
   let x6 : Poly 6 := pLin 40000 23504 5
   pNeg (pDeltaX4 x1 x2 x3 x4 x5 x6)
+/-- Polynomial targets indexed by the Bernstein certificate for upstream entry
+`ps_LP8384429938`. -/
 noncomputable def ps_LP8384429938 : List (Poly 6) := [p_LP8384429938_0, p_LP8384429938_1]
+/-- Multidegrees of the indexed Bernstein polynomial targets for upstream entry
+`degs_LP8384429938`. -/
 noncomputable def degs_LP8384429938 : List (Fin 6 → Nat) := [(fin6 2 2 2 2 1 1), (fin6 2 2 2 2 1 1)]
+/-- Subdivision tree with Bernstein certificates for six coordinates for upstream entry
+`tree_LP8384429938`. -/
 noncomputable def tree_LP8384429938 : BernTree 6 := .leaf [(0, 397), (1, 36505625)]
 theorem hdegs_LP8384429938 : allDegsOK ps_LP8384429938 degs_LP8384429938 = true := by decide +kernel
 theorem hcert_LP8384429938 : checkBoxTree ps_LP8384429938 degs_LP8384429938 (unitBox 6) tree_LP8384429938 = true := by decide +kernel
 
+/-- Polynomial target in the six edge coordinates for upstream entry `p_LP6078657299_0`. -/
 noncomputable def p_LP6078657299_0 : Poly 6 :=
   let x1 : Poly 6 := pLin 2500 1469 0
   let x2 : Poly 6 := pLin 2500 1469 1
@@ -83,6 +107,7 @@ noncomputable def p_LP6078657299_0 : Poly 6 :=
   let x5 : Poly 6 := pLin 2500 1469 4
   let x6 : Poly 6 := pLin 2500 1469 5
   pSub (pMul (pConst 39609) (pSq (pDeltaX4 x1 x2 x3 x4 x5 x6))) (pMul (pConst 400) (pMul x1 (pDeltaX x1 x2 x3 x4 x5 x6)))
+/-- Polynomial target in the six edge coordinates for upstream entry `p_LP6078657299_1`. -/
 noncomputable def p_LP6078657299_1 : Poly 6 :=
   let x1 : Poly 6 := pLin 2500 1469 0
   let x2 : Poly 6 := pLin 2500 1469 1
@@ -91,12 +116,19 @@ noncomputable def p_LP6078657299_1 : Poly 6 :=
   let x5 : Poly 6 := pLin 2500 1469 4
   let x6 : Poly 6 := pLin 2500 1469 5
   pNeg (pDeltaX x1 x2 x3 x4 x5 x6)
+/-- Polynomial targets indexed by the Bernstein certificate for upstream entry
+`ps_LP6078657299`. -/
 noncomputable def ps_LP6078657299 : List (Poly 6) := [p_LP6078657299_0, p_LP6078657299_1]
+/-- Multidegrees of the indexed Bernstein polynomial targets for upstream entry
+`degs_LP6078657299`. -/
 noncomputable def degs_LP6078657299 : List (Fin 6 → Nat) := [(fin6 4 2 2 2 2 2), (fin6 4 2 2 2 2 2)]
+/-- Subdivision tree with Bernstein certificates for six coordinates for upstream entry
+`tree_LP6078657299`. -/
 noncomputable def tree_LP6078657299 : BernTree 6 := .leaf [(0, 1)]
 theorem hdegs_LP6078657299 : allDegsOK ps_LP6078657299 degs_LP6078657299 = true := by decide +kernel
 theorem hcert_LP6078657299 : checkBoxTree ps_LP6078657299 degs_LP6078657299 (unitBox 6) tree_LP6078657299 = true := by decide +kernel
 
+/-- Polynomial target in the six edge coordinates for upstream entry `p_LP3287695934_0`. -/
 noncomputable def p_LP3287695934_0 : Poly 6 :=
   let x1 : Poly 6 := pLin 190969 63047 0
   let x2 : Poly 6 := pLin 40000 23504 1
@@ -105,12 +137,19 @@ noncomputable def p_LP3287695934_0 : Poly 6 :=
   let x5 : Poly 6 := pLin 40000 23504 4
   let x6 : Poly 6 := pLin 40000 23504 5
   pNeg (pDeltaX x1 x2 x3 x4 x5 x6)
+/-- Polynomial targets indexed by the Bernstein certificate for upstream entry
+`ps_LP3287695934`. -/
 noncomputable def ps_LP3287695934 : List (Poly 6) := [p_LP3287695934_0]
+/-- Multidegrees of the indexed Bernstein polynomial targets for upstream entry
+`degs_LP3287695934`. -/
 noncomputable def degs_LP3287695934 : List (Fin 6 → Nat) := [(fin6 2 2 2 2 2 2)]
+/-- Subdivision tree with Bernstein certificates for six coordinates for upstream entry
+`tree_LP3287695934`. -/
 noncomputable def tree_LP3287695934 : BernTree 6 := .leaf [(0, 1)]
 theorem hdegs_LP3287695934 : allDegsOK ps_LP3287695934 degs_LP3287695934 = true := by decide +kernel
 theorem hcert_LP3287695934 : checkBoxTree ps_LP3287695934 degs_LP3287695934 (unitBox 6) tree_LP3287695934 = true := by decide +kernel
 
+/-- First normalized polynomial in the Bernstein certificate for LP2570626711. -/
 noncomputable def p_LP2570626711_0 : Poly 5 :=
   let x1 : Poly 5 := pLin 2500 1469 0
   let x2 : Poly 5 := pLin 2500 1469 1
@@ -119,12 +158,16 @@ noncomputable def p_LP2570626711_0 : Poly 5 :=
   let x5 : Poly 5 := pLin 2500 1469 3
   let x6 : Poly 5 := pLin 2500 1469 4
   pSub (pMul (pConst 3196) (pMul x1 (pDeltaX x1 x2 x3 x4 x5 x6))) (pMul (pConst 4000) (pSq (pDeltaX4 x1 x2 x3 x4 x5 x6)))
+/-- Polynomial list checked by the Bernstein certificate for LP2570626711. -/
 noncomputable def ps_LP2570626711 : List (Poly 5) := [p_LP2570626711_0]
+/-- Coordinatewise degree bounds for the LP2570626711 polynomial. -/
 noncomputable def degs_LP2570626711 : List (Fin 5 → Nat) := [(fin5 4 2 2 2 2)]
+/-- Single-leaf Bernstein certificate for LP2570626711. -/
 noncomputable def tree_LP2570626711 : BernTree 5 := .leaf [(0, 1)]
 theorem hdegs_LP2570626711 : allDegsOK ps_LP2570626711 degs_LP2570626711 = true := by decide +kernel
 theorem hcert_LP2570626711 : checkBoxTree ps_LP2570626711 degs_LP2570626711 (unitBox 5) tree_LP2570626711 = true := by decide +kernel
 
+/-- Polynomial target in the six edge coordinates for upstream entry `p_LP9893763499_0`. -/
 noncomputable def p_LP9893763499_0 : Poly 6 :=
   let x1 : Poly 6 := pLin 40000 23504 0
   let x2 : Poly 6 := pLin 40000 23504 1
@@ -133,13 +176,20 @@ noncomputable def p_LP9893763499_0 : Poly 6 :=
   let x5 : Poly 6 := pLin 40000 23504 4
   let x6 : Poly 6 := pLin 40000 23504 5
   pSub (pMul (pConst 39609) (pSq (pDeltaX4 x1 x2 x3 x4 x5 x6))) (pMul (pConst 400) (pMul x1 (pDeltaX x1 x2 x3 x4 x5 x6)))
+/-- Polynomial target in the six edge coordinates for upstream entry `p_LP9893763499_1`. -/
 noncomputable def p_LP9893763499_1 : Poly 6 :=
   let x2 : Poly 6 := pLin 40000 23504 1
   let x3 : Poly 6 := pLin 40000 23504 2
   let x4 : Poly 6 := pLin 90601 22295 3
   pSub (pDeltaX (pConst 63504) x2 x3 x4 (pConst 40000) (pConst 40000)) (pConst (98 * 10000^3))
+/-- Polynomial targets indexed by the Bernstein certificate for upstream entry
+`ps_LP9893763499`. -/
 noncomputable def ps_LP9893763499 : List (Poly 6) := [p_LP9893763499_0, p_LP9893763499_1]
+/-- Multidegrees of the indexed Bernstein polynomial targets for upstream entry
+`degs_LP9893763499`. -/
 noncomputable def degs_LP9893763499 : List (Fin 6 → Nat) := [(fin6 4 2 2 2 2 2), (fin6 4 2 2 2 2 2)]
+/-- Subdivision tree with Bernstein certificates for six coordinates for upstream entry
+`tree_LP9893763499`. -/
 noncomputable def tree_LP9893763499 : BernTree 6 :=
   .split 3 (.split 2 (.split 1 (.split 2 (.split 0 (.split 3 (.split 1 (.leaf [(0, 1)]) (.split 4
     (.leaf [(0, 1)]) (.split 2 (.leaf [(0, 257), (1, 73940000000)]) (.leaf [(0, 271), (1,

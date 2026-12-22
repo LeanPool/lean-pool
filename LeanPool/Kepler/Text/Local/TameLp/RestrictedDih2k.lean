@@ -42,19 +42,28 @@ theorem four_pi_sub_20_sol0_lt_tgt : 4 * Real.pi - 20 * sol0 < tgt := by
 
 /-! ## 2. `y_fan` Definition Layer and Geometric Bounds -/
 
+/-- Radial length of the starting vertex of the dart. -/
 noncomputable def y1Fan (d : V3 × V3) : ℝ := ‖d.1‖
+/-- Radial length of the ending vertex of the dart. -/
 noncomputable def y2Fan (d : V3 × V3) : ℝ := ‖d.2‖
+/-- Radial length of the starting vertex of the preceding face dart. -/
 noncomputable def y3Fan (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
   ‖(Function.invFun (fFanPairExt 0 V E) d).1‖
+/-- Length of the next edge in the face cycle. -/
 noncomputable def y4Fan (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
   dist (fFanPairExt 0 V E d).1 (fFanPairExt 0 V E d).2
+/-- Length of the preceding edge in the face cycle. -/
 noncomputable def y5Fan (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
   dist (Function.invFun (fFanPairExt 0 V E) d).1 (Function.invFun (fFanPairExt 0 V E) d).2
+/-- Length of the edge represented by this dart. -/
 noncomputable def y6Fan (d : V3 × V3) : ℝ := dist d.1 d.2
+/-- Length between the second vertex and the starting vertex of the preceding face dart. -/
 noncomputable def y4pFan (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
   dist d.2 (Function.invFun (fFanPairExt 0 V E) d).1
+/-- Length of the edge two steps back in the face cycle. -/
 noncomputable def y8Fan (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
   y5Fan V E (Function.invFun (fFanPairExt 0 V E) d)
+/-- Length of the successor edge used in the alternate angular inequality. -/
 noncomputable def y9Fan (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) : ℝ :=
   dist (fFanPairExt 0 V E d).1 (fFanPairExt 0 V E d).2
 
@@ -344,6 +353,7 @@ theorem yk2_edgeMap_involutive (hfan : FAN x V E) :
   · simp only [hd, ite_true, eFanPair, yk2_mem_dart1_pair_comm hd]
   · simp only [hd, ite_false]
 
+/-- The face orbit of a dart in the hypermap of the given fan. -/
 noncomputable def yk2_faceOrbit (x : V3) (V : Set V3) (E : Set (Set V3)) (hfan : FAN x V E)
     (b : V3 × V3) : Set (V3 × V3) :=
   orbitMap (@Hypermap.faceMap (V3 × V3) (fun a b' => instDecidableEqProd a b')

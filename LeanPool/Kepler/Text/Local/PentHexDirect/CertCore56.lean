@@ -31,6 +31,7 @@ open Kepler.Nli.Engines.LpCompact
 def mkQ (n : Int) (d : Nat) : QR := ⟨n, d - 1⟩
 
 -- 6T1_Mid 5-bucket specification: `(ear_lb, d0 - 4*sl, sl)` for buckets 0..4
+/-- Exact rational parameters for the selected six-triangle linear bound. -/
 def bk6Spec (b : Nat) : QR × QR × QR :=
   match b with
   | 0 => (mkQ 40 1000,   mkQ 301 100, mkQ 0 1)    -- 3.01
@@ -43,20 +44,32 @@ def bk6Spec (b : Nat) : QR × QR × QR :=
 
 /-- Exact `2^56`-scaled `SI` constants (`1/2, 2, 3, 4, 8, 16`). -/
 def phSiHalf : SI := .pos 36028797018963968 36028797018963968
+/-- Singleton fixed-point interval containing two. -/
 def phSiTwo : SI := .pos 144115188075855872 144115188075855872
+/-- Singleton fixed-point interval containing three. -/
 def phSiThree : SI := .pos 216172782113783808 216172782113783808
+/-- Singleton fixed-point interval containing four. -/
 def phSiFour : SI := .pos 288230376151711744 288230376151711744
+/-- Singleton fixed-point interval containing eight. -/
 def phSiEight : SI := .pos 576460752303423488 576460752303423488
+/-- Singleton fixed-point interval containing sixteen. -/
 def phSiSixteen : SI := .pos 1152921504606846976 1152921504606846976
 
 /-- Pre-packed `2^56`-scaled `SI` transcendental constants matching `lpLit7S56`. -/
 def phSiPi2 : SI := .pos 113187804032455044 113187804032455045
+/-- Fixed-point enclosure of one quarter of π. -/
 def phSiPi4 : SI := .pos 56593902016227522 56593902016227523
+/-- Fixed-point enclosure of three quarters of π. -/
 noncomputable def phSiThreePi4 : SI := siMul56 phSiThree phSiPi4
+/-- Fixed-point enclosure of π. -/
 def phSiPi : SI := .pos 226375608064910088 226375608064910089
+/-- Fixed-point enclosure of the solid-angle reference constant. -/
 def phSiSol0 : SI := .pos 39724313675525148 39724313963755525
+/-- Fixed-point enclosure of the radial score slope. -/
 def phSiRhoSlope : SI := .pos 24316618734433944 24316619011578537
+/-- Fixed-point enclosure of half the radial score slope. -/
 def phSiHalfRhoSlope : SI := .pos 12158309367216972 12158309505789269
+/-- Fixed-point enclosure of π plus the solid-angle reference constant. -/
 noncomputable def phSiPiPlusSol0 : SI := siAdd phSiPi phSiSol0
 
 /-- Fast multiplication of 1-variable affine jet `av + s * (y_0 - c_0)` by `B : SJet56`. -/
@@ -298,6 +311,7 @@ noncomputable def phMulAff0K (box : SBox56) (av s : SI) (B : SJet56) : SJet56 :=
            (let rb : SRow5 := Option.casesOn be.r5 sRow5Zero (fun r => r)
             some ⟨siAddK (siMul56K rb.e50 VA) (siMul56K s PB.p5), siMul56K rb.e51 VA, siMul56K rb.e52 VA, siMul56K rb.e53 VA, siMul56K rb.e54 VA, siMul56K rb.e55 VA⟩)⟩
 
+/-- Multiply the jet by an affine expression in the selected first coordinate. -/
 noncomputable def phMulAff1K (box : SBox56) (av s : SI) (B : SJet56) : SJet56 :=
   let VA := siInflateK av (natCeilShift56K (wAbsK box.w.w1 s))
   match B with
@@ -333,6 +347,7 @@ noncomputable def phMulAff1K (box : SBox56) (av s : SI) (B : SJet56) : SJet56 :=
            (let rb : SRow5 := Option.casesOn be.r5 sRow5Zero (fun r => r)
             some ⟨siMul56K rb.e50 VA, siAddK (siMul56K rb.e51 VA) (siMul56K s PB.p5), siMul56K rb.e52 VA, siMul56K rb.e53 VA, siMul56K rb.e54 VA, siMul56K rb.e55 VA⟩)⟩
 
+/-- Multiply the jet by an affine expression in the selected second coordinate. -/
 noncomputable def phMulAff2K (box : SBox56) (av s : SI) (B : SJet56) : SJet56 :=
   let VA := siInflateK av (natCeilShift56K (wAbsK box.w.w2 s))
   match B with
@@ -366,6 +381,7 @@ noncomputable def phMulAff2K (box : SBox56) (av s : SI) (B : SJet56) : SJet56 :=
            (let rb : SRow5 := Option.casesOn be.r5 sRow5Zero (fun r => r)
             some ⟨siMul56K rb.e50 VA, siMul56K rb.e51 VA, siAddK (siMul56K rb.e52 VA) (siMul56K s PB.p5), siMul56K rb.e53 VA, siMul56K rb.e54 VA, siMul56K rb.e55 VA⟩)⟩
 
+/-- Evaluate the tetrahedral determinant with its interval derivatives. -/
 noncomputable def evalPhDeltaDirect56K (box : SBox56) (x0 x1 x2 x3 x4 x5 : SJet56) :
     SJet56 × SJet56 × SJet56 × SJet56 :=
   let a1 := sSubJet56K (sAddJet56K x1 x2) x3
@@ -379,6 +395,7 @@ noncomputable def evalPhDeltaDirect56K (box : SBox56) (x0 x1 x2 x3 x4 x5 : SJet5
   let delta := sSubJet56K (sAddJet56K t4x ta123) (sAddJet56K (sAddJet56K xa1 xa2) xa3)
   (delta, a1, a2, a3)
 
+/-- Evaluate the solid-angle jet on the tetrahedral edge box. -/
 noncomputable def evalPhSolDirect56K (box : SBox56) (y2 a1 a2 a3 sqrtD : SJet56) :
     Option SJet56 :=
   let o0 := Bool.casesOn box.a.a0 .zero siOne56
@@ -396,6 +413,7 @@ noncomputable def evalPhSolDirect56K (box : SBox56) (y2 a1 a2 a3 sqrtD : SJet56)
     | none => none
     | some atSol => some (sMulJetK56K atSol phSiTwo)
 
+/-- Evaluate the selected dihedral-angle jet on the tetrahedral edge box. -/
 noncomputable def evalPhDihDirect56K (box : SBox56) (tag : Nat) (S yTwoSqrtD xk xb xc xd xe xf : SJet56) :
     Option SJet56 :=
   let d4 := sAddJet56K (sMulJetS56K box (sSubJet56K xe xc) (sSubJet56K xb xf))
@@ -422,6 +440,7 @@ noncomputable def evalPhDihDirect56K (box : SBox56) (tag : Nat) (S yTwoSqrtD xk 
        | none => none
        | some atT => some (sAddJet56K (.const phSiPi2) atT))
 
+/-- Compute the reusable tetrahedral geometry enclosures. -/
 noncomputable def evalPhTetraGeom56K (box : SBox56) (tags : Nat) (s0 s1 s2 s3 : QR) :
     Option (SJet56 × SJet56 × SJet56 × SJet56) :=
   evalTetraGeomAnalytic56K box phSiPi2 phSiPi4 phSiThreePi4 tags s0 s1 s2 s3
@@ -495,6 +514,7 @@ noncomputable def evalPhLagrangeDirect56Spec (cHalfSub cTwoDih cR1 c0Eff : SI)
       some (sAddJet56 (sAddJet56 main (.const c0Eff)) lin)
   | _ => none
 
+/-- Evaluate the three-term linearized dihedral expression with 3 active coordinates. -/
 @[inline] noncomputable def phLin3DJet3 (box : SBox56) (d3_0 s3_0 s3_1 : SI) : SJet56 :=
   match s3_0, s3_1 with
   | .zero, .zero => .const d3_0
@@ -503,6 +523,7 @@ noncomputable def evalPhLagrangeDirect56Spec (cHalfSub cTwoDih cR1 c0Eff : SI)
     .lin v3 ⟨if box.a.a0 then s3_0 else .zero, if box.a.a1 then s3_1 else .zero,
              if box.a.a2 then s3_1 else .zero, .zero, .zero, .zero⟩
 
+/-- Evaluate the three-term linearized dihedral expression with 4 active coordinates. -/
 @[inline] noncomputable def phLin3DJet4 (box : SBox56) (d4_0 s4 : SI) : SJet56 :=
   match s4 with
   | .zero => .const d4_0
@@ -510,6 +531,7 @@ noncomputable def evalPhLagrangeDirect56Spec (cHalfSub cTwoDih cR1 c0Eff : SI)
     let v4 := siAdd d4_0 (siMul56 s4 (siAdd box.c.c0 box.c.c2))
     .lin v4 ⟨if box.a.a0 then s4 else .zero, .zero, if box.a.a2 then s4 else .zero, .zero, .zero, .zero⟩
 
+/-- Evaluate the three-term linearized dihedral expression with 5 active coordinates. -/
 @[inline] noncomputable def phLin3DJet5 (box : SBox56) (d5_0 s5 : SI) : SJet56 :=
   match s5 with
   | .zero => .const d5_0
@@ -639,6 +661,7 @@ noncomputable def evalPhLagrangeDirect56 (cHalfSub cTwoDih cR1 c0Eff : SI)
       some (sAddJet56K (sAddJet56K main (.const c0Eff)) lin)
   | _ => none
 
+/-- Evaluate the three-term linearized dihedral expression with 3 active coordinates. -/
 @[inline] noncomputable def phLin3DJet3K (box : SBox56) (d3_0 s3_0 s3_1 : SI) : SJet56 :=
   match s3_0, s3_1 with
   | .zero, .zero => .const d3_0
@@ -647,6 +670,7 @@ noncomputable def evalPhLagrangeDirect56 (cHalfSub cTwoDih cR1 c0Eff : SI)
     .lin v3 ⟨Bool.casesOn box.a.a0 .zero s3_0, Bool.casesOn box.a.a1 .zero s3_1,
              Bool.casesOn box.a.a2 .zero s3_1, .zero, .zero, .zero⟩
 
+/-- Evaluate the three-term linearized dihedral expression with 4 active coordinates. -/
 @[inline] noncomputable def phLin3DJet4K (box : SBox56) (d4_0 s4 : SI) : SJet56 :=
   match s4 with
   | .zero => .const d4_0
@@ -654,6 +678,7 @@ noncomputable def evalPhLagrangeDirect56 (cHalfSub cTwoDih cR1 c0Eff : SI)
     let v4 := siAddK d4_0 (siMul56K s4 (siAddK box.c.c0 box.c.c2))
     .lin v4 ⟨Bool.casesOn box.a.a0 .zero s4, .zero, Bool.casesOn box.a.a2 .zero s4, .zero, .zero, .zero⟩
 
+/-- Evaluate the three-term linearized dihedral expression with 5 active coordinates. -/
 @[inline] noncomputable def phLin3DJet5K (box : SBox56) (d5_0 s5 : SI) : SJet56 :=
   match s5 with
   | .zero => .const d5_0
@@ -661,9 +686,11 @@ noncomputable def evalPhLagrangeDirect56 (cHalfSub cTwoDih cR1 c0Eff : SI)
     let v5 := siAddK d5_0 (siMul56K s5 (siAddK box.c.c0 box.c.c1))
     .lin v5 ⟨Bool.casesOn box.a.a0 .zero s5, Bool.casesOn box.a.a1 .zero s5, .zero, .zero, .zero, .zero⟩
 
+/-- Check whether the interval is exactly zero. -/
 @[inline] noncomputable def phIsZeroK (I : SI) : Bool :=
   SI.casesOn I true (fun _ _ => false) (fun _ _ => false) (fun _ _ => false)
 
+/-- Accumulate a fixed-point product into the current sum. -/
 @[inline] noncomputable def phMAK (acc s x : SI) : SI :=
   SI.casesOn s acc
     (fun a b => siAddK acc (siMul56K (.pos a b) x))
@@ -858,37 +885,57 @@ noncomputable def evalPhLinearDirect56 (c0 c1 c2 c3 c4 c5 c6 : SI)
 /-! ### Concrete Pre-Packed Direct Adapters for All `PentHexDirect` Transcendental Families -/
 
 -- 1A pre-packed `c0Eff` constants
+/-- Effective constant in the Euler target for the ear case. -/
 noncomputable def c0EffPh1AEar     : SI := siSub (siPackQR56 (mkQ (-103) 1000))  phSiSol0
+/-- Effective constant in the Euler target for the ear diagonal case. -/
 noncomputable def c0EffPh1AEarDiag : SI := siSub (siPackQR56 (mkQ (-1135) 10000)) phSiSol0
+/-- Effective constant in the Euler target for the middle case. -/
 noncomputable def c0EffPh1AMid     : SI := siSub (siPackQR56 (mkQ (-2759) 10000)) phSiSol0
+/-- Effective constant in the Euler target for the middle diagonal case. -/
 noncomputable def c0EffPh1AMidDiag : SI := siSub (siPackQR56 (mkQ (-43) 100))   phSiSol0
+/-- Effective constant in the Euler target for the middle protracted case. -/
 noncomputable def c0EffPh1AMidPro  : SI := siSub (siPackQR56 (mkQ (-44) 100))   phSiSol0
 
+/-- Evaluate the Euler inequality in the ear case. -/
 noncomputable def evPh1AEar     : SBox56 → Nat → List QR → Option SJet56 := evalPhEulerDirect56 c0EffPh1AEar     .zero .zero .zero .zero .zero .zero
+/-- Evaluate the Euler inequality in the ear diagonal case. -/
 noncomputable def evPh1AEarDiag : SBox56 → Nat → List QR → Option SJet56 := evalPhEulerDirect56 c0EffPh1AEarDiag .zero .zero .zero .zero .zero .zero
+/-- Evaluate the Euler inequality in the middle case. -/
 noncomputable def evPh1AMid     : SBox56 → Nat → List QR → Option SJet56 := evalPhEulerDirect56 c0EffPh1AMid     .zero .zero .zero .zero .zero .zero
+/-- Evaluate the Euler inequality in the middle diagonal case. -/
 noncomputable def evPh1AMidDiag : SBox56 → Nat → List QR → Option SJet56 := evalPhEulerDirect56 c0EffPh1AMidDiag .zero .zero .zero .zero .zero .zero
+/-- Evaluate the Euler inequality in the middle protracted case. -/
 noncomputable def evPh1AMidPro  : SBox56 → Nat → List QR → Option SJet56 := evalPhEulerDirect56 c0EffPh1AMidPro  .zero .zero .zero .zero .zero .zero
 
 -- 1B Unified Lagrange pre-packed constants (`cDih = 33/200, r1 = -11/100`)
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `cHalfSubPhLag`. -/
 noncomputable def cHalfSubPhLag : SI := siPackQR56 (mkQ 67 200)
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `cTwoDihPhLag`. -/
 noncomputable def cTwoDihPhLag  : SI := siPackQR56 (mkQ 33 100)
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `cR1PhLag`. -/
 noncomputable def cR1PhLag      : SI := siPackQR56 (mkQ (-11) 100)
+/-- Constant contribution shared by the two weights in the Lagrange inequality. -/
 noncomputable def cLagBasePh    : SI :=
   siSub (siSub .zero (siMul56 phSiSol0 (siPackQR56 (mkQ 1 2))))
         (siMul56 phSiPi (siPackQR56 (mkQ 33 200)))
+/-- Effective constant in the Lagrange target for the standard quadrilateral case. -/
 noncomputable def c0EffPh1BQStd : SI := siAdd cLagBasePh (siPackQR56 (mkQ (-471) 4000))
+/-- Effective constant in the Lagrange target for the cut quadrilateral case. -/
 noncomputable def c0EffPh1BQCut : SI := siAdd cLagBasePh (siPackQR56 (mkQ (-267) 2000))
 
+/-- Evaluate the Lagrange inequality in the standard quadrilateral case. -/
 noncomputable def evPh1BQStd : SBox56 → Nat → List QR → Option SJet56 := evalPhLagrangeDirect56 cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQStd
+/-- Evaluate the Lagrange inequality in the cut quadrilateral case. -/
 noncomputable def evPh1BQCut : SBox56 → Nat → List QR → Option SJet56 := evalPhLagrangeDirect56 cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
 
 -- Generic QR-parameterized direct adapters (`5T1_Mid`, `5T1_Ear`, `6T1_Ear`, `6T1_Mid`, linear guards)
+/-- Evaluate the pentagon Euler score with the supplied constant and linear coefficients. -/
 noncomputable def evPhEulerMid5 (c0 : QR) (cy : Fin 6 → QR) : SBox56 → Nat → List QR → Option SJet56 :=
   evalPhEulerDirect56 (siSubK (siPackQR56K c0) phSiSol0)
     (siPackQR56K (cy 0)) (siPackQR56K (cy 1)) (siPackQR56K (cy 2))
     (siPackQR56K (cy 3)) (siPackQR56K (cy 4)) (siPackQR56K (cy 5))
 
+/-- Evaluate the ear inequality with a three-slot linearized dihedral term. -/
 noncomputable def evPhEarLin3 (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : QR) :
     SBox56 → Nat → List QR → Option SJet56 :=
   evalPhLin3DDirect56
@@ -897,16 +944,19 @@ noncomputable def evPhEarLin3 (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : QR) :
     (siSubK (siPackQR56K c0) phSiPiPlusSol0)
     (siPackQR56K cy0) (siPackQR56K cy1) (siPackQR56K cy2) (siPackQR56K c3)
 
+/-- Evaluate the affine expression with the supplied coordinate coefficients. -/
 noncomputable def evPhLinear (c0 c1 c2 c3 c4 c5 c6 : QR) :
     SBox56 → Nat → List QR → Option SJet56 :=
   evalPhLinearDirect56
     (siPackQR56K c0) (siPackQR56K c1) (siPackQR56K c2) (siPackQR56K c3)
     (siPackQR56K c4) (siPackQR56K c5) (siPackQR56K c6)
 
+/-- Fixed-point break point and slope for the selected six-triangle linear bound. -/
 noncomputable def bk6SpecSI (b : Nat) : SI × SI :=
   let (_, d0, sl) := bk6Spec b
   (siPackQR56K d0, siPackQR56K sl)
 
+/-- Evaluate the central hexagon bound using three piecewise linear dihedral terms. -/
 noncomputable def evPh6T1Mid (b0 b1 b2 : Nat) (cGoal : QR) :
     SBox56 → Nat → List QR → Option SJet56 :=
   let (d3_0, s3_1) := bk6SpecSI b0
@@ -916,12 +966,16 @@ noncomputable def evPh6T1Mid (b0 b1 b2 : Nat) (cGoal : QR) :
     (siSubK (siPackQR56K cGoal) phSiPiPlusSol0) .zero .zero .zero .zero
 
 -- QuadDirect `quad_pro` (`y4 ∈ [7071/2500, 301/100]`) pre-packed direct adapters
+/-- Effective constant in the Euler target for the standard-edge case. -/
 noncomputable def c0EffPhQProStd : SI := siSub (siPackQR56 (mkQ (-159408) 1000000)) phSiSol0
+/-- Effective constant in the Euler target for the protracted-edge case. -/
 noncomputable def c0EffPhQProPro : SI := siSub (siPackQR56 (mkQ (-317592) 1000000)) phSiSol0
 
+/-- Evaluate the Euler inequality in the standard-edge case. -/
 noncomputable def evPhQProStd : SBox56 → Nat → List QR → Option SJet56 :=
   evalPhEulerDirect56 c0EffPhQProStd .zero (siPackQR56 (mkQ (-3) 40)) (siPackQR56 (mkQ (-3) 40)) (siPackQR56 (mkQ 3 25)) .zero .zero
 
+/-- Evaluate the Euler inequality in the protracted-edge case. -/
 noncomputable def evPhQProPro : SBox56 → Nat → List QR → Option SJet56 :=
   evalPhEulerDirect56 c0EffPhQProPro .zero (siPackQR56 (mkQ 3 40)) (siPackQR56 (mkQ 3 40)) (siPackQR56 (mkQ (-3) 25)) .zero .zero
 
@@ -973,8 +1027,11 @@ noncomputable def evPhCleanDeriv (slot : Fin 3) (box : SBox56) (_tags : Nat) (_s
         | 1 => some (phNum1JetK box r1 r2 r0 v w u)
         | _ => some (phNum1JetK box r2 r0 r1 w u v)
 
+/-- Evaluate the clean derivative associated with edge coordinate four. -/
 noncomputable def evPhDy4 : SBox56 → Nat → List QR → Option SJet56 := evPhCleanDeriv 0
+/-- Evaluate the clean derivative associated with edge coordinate five. -/
 noncomputable def evPhDy5 : SBox56 → Nat → List QR → Option SJet56 := evPhCleanDeriv 1
+/-- Evaluate the clean derivative associated with edge coordinate six. -/
 noncomputable def evPhDy6 : SBox56 → Nat → List QR → Option SJet56 := evPhCleanDeriv 2
 
 /-- Direct `SJet56` Lagrange `num1(0.5*rho0 + cDih, 0.5*rho1 - cDih, 0.5*rho2 - cDih, u, v, w)`. -/
@@ -1002,6 +1059,7 @@ noncomputable def evPhLagNum1Of (cDih : SI) (box : SBox56) (_tags : Nat) (_sqrts
       | none => none
       | some w => some (phNum1JetK box e0 e1 e2 u v w)
 
+/-- Evaluate the first Lagrange numerator using the fixed dihedral coefficient. -/
 noncomputable def evPhLagNum1 : SBox56 → Nat → List QR → Option SJet56 :=
   evPhLagNum1Of (siPackQR56 (mkQ 33 200))
 
@@ -1030,6 +1088,7 @@ noncomputable def evPhLagNum1Y5Of (cDih : SI) (box : SBox56) (_tags : Nat) (_sqr
       | none => none
       | some w => some (phNum1JetK box e1 e2 e0 v w u)
 
+/-- Evaluate the Lagrange derivative numerator in the fifth edge coordinate. -/
 noncomputable def evPhLagNum1Y5 : SBox56 → Nat → List QR → Option SJet56 :=
   evPhLagNum1Y5Of (siPackQR56 (mkQ 33 200))
 
@@ -1040,6 +1099,7 @@ noncomputable def evPhLagNum1Y5NegOf (cDih : SI) (box : SBox56) (tags : Nat) (sq
   | none => none
   | some j => some (sSubJet56K (.const .zero) j)
 
+/-- Evaluate the negated Lagrange derivative numerator in the fifth edge coordinate. -/
 noncomputable def evPhLagNum1Y5Neg : SBox56 → Nat → List QR → Option SJet56 :=
   evPhLagNum1Y5NegOf (siPackQR56 (mkQ 33 200))
 
@@ -1060,9 +1120,11 @@ noncomputable def evPhDihRatioPolyOf (fourRSq : SI) (box : SBox56) (_tags : Nat)
               (sMulJetS56K box x0 (sSubJet56K (sSubJet56K S (sMulJetK56K x0 phSiTwo)) (sMulJetK56K x3 phSiThree)))
   some (sSubJet56K (sSqrJet56K box d4) (sMulJetK56K (sMulJetS56K box x0 delta) fourRSq))
 
+/-- Evaluate the azimuth ratio target of the five-triangle certificate. -/
 noncomputable def evPh5T1AzRatio : SBox56 → Nat → List QR → Option SJet56 :=
   evPhDihRatioPolyOf (siMul56 phSiFour (siPackQR56 (mkQ 1369 40000)))
 
+/-- Evaluate the dihedral ratio target of the five-triangle middle case. -/
 noncomputable def evPh5T1MidDihRatio : SBox56 → Nat → List QR → Option SJet56 :=
   evPhDihRatioPolyOf (siMul56 phSiFour (siPackQR56 (mkQ 62001 250000)))
 
@@ -1083,6 +1145,7 @@ noncomputable def evPhLin3DDelta
 
 /-! ### Direct Multi-Evaluator Tree Checker (`checkPhTreeDirect`) -/
 
+/-- Check one terminal certificate using the direct interval evaluator. -/
 noncomputable def checkPhLeafDirect (evs : List (SBox56 → Nat → List QR → Option SJet56))
     (cur : CBox6) (idx : Nat) : LpTreeL2Plus → Bool
   | .k2t tags sqrts =>
@@ -1114,6 +1177,7 @@ noncomputable def checkPhLeafDirect (evs : List (SBox56 → Nat → List QR → 
          | none => false)
   | _ => false
 
+/-- Verify a derivative sign allowing reduction to one face of the box. -/
 noncomputable def checkPhMonoStepDirect (ev : SBox56 → Nat → List QR → Option SJet56)
     (cur : CBox6) (dim : Fin 6) (toHi : Bool) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -1122,6 +1186,7 @@ noncomputable def checkPhMonoStepDirect (ev : SBox56 → Nat → List QR → Opt
      | some root => sCheckMonoDir56 box root dim toHi
      | none => false)
 
+/-- Verify a concavity bound allowing reduction to both faces. -/
 noncomputable def checkPhConcaveStepDirect (ev : SBox56 → Nat → List QR → Option SJet56)
     (cur : CBox6) (dim : Fin 6) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -1130,6 +1195,7 @@ noncomputable def checkPhConcaveStepDirect (ev : SBox56 → Nat → List QR → 
      | some root => sCheckConcave56K box root dim
      | none => false)
 
+/-- Replay the full subdivision tree using the direct expressions. -/
 noncomputable def checkPhTreeDirect (evs : List (SBox56 → Nat → List QR → Option SJet56))
     (symPairs : List (Fin 6 × Fin 6)) : CBox6 → LpTreeL2Plus → Bool
   | cur, .k2t t s => checkPhLeafDirect evs cur 0 (.k2t t s)

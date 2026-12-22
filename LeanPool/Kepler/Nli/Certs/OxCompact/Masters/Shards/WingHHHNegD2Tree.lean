@@ -21,7 +21,10 @@ open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.WingCfg
 
 
+/-- Packed affine arithmetic bounds for the lower H–HH negative second-derivative box. -/
 noncomputable def p_H_HH_neg_d2_lo : WingAA1Cfg := packWingAA1Cfg cfg_H_HH_neg_d2_lo
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry
+`subT_H_HH_neg_d2_lo_0`. -/
 noncomputable def subT_H_HH_neg_d2_lo_0 : WingSplitTree :=
   (.node 2 ⟨(52897 : Int), 24999⟩ (.node 4 ⟨(52897 : Int), 24999⟩ (.node 1 ⟨(102897 : Int), 49999⟩
     (.node 5 ⟨(52897 : Int), 24999⟩ (.node 0 ⟨(12927 : Int), 4999⟩ (.node 2 ⟨(102897 : Int), 49999⟩
@@ -74,6 +77,8 @@ noncomputable def subT_H_HH_neg_d2_lo_0 : WingSplitTree :=
     (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))) (.node 5 ⟨(52897 : Int), 24999⟩ (.node 4 ⟨(58691
     : Int), 24999⟩ .leaf .leaf) (.node 5 ⟨(27897 : Int), 12499⟩ (.node 4 ⟨(58691 : Int), 24999⟩
     .leaf .leaf) (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))))))))
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry
+`subT_H_HH_neg_d2_lo_1`. -/
 noncomputable def subT_H_HH_neg_d2_lo_1 : WingSplitTree :=
   (.node 1 ⟨(27897 : Int), 12499⟩ (.node 2 ⟨(52897 : Int), 24999⟩ (.node 4 ⟨(52897 : Int), 24999⟩
     (.node 5 ⟨(52897 : Int), 24999⟩ (.node 0 ⟨(12927 : Int), 4999⟩ (.node 1 ⟨(108691 : Int), 49999⟩
@@ -139,6 +144,8 @@ noncomputable def subT_H_HH_neg_d2_lo_1 : WingSplitTree :=
     (.node 4 ⟨(27897 : Int), 12499⟩ (.node 5 ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int),
     12499⟩ .leaf (.node 5 ⟨(58691 : Int), 24999⟩ .leaf .leaf))) (.node 5 ⟨(52897 : Int), 24999⟩
     .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf .leaf))))))))
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry
+`tree_H_HH_neg_d2_lo`. -/
 noncomputable def tree_H_HH_neg_d2_lo : WingSplitTree := (.node 1 ⟨(52897 : Int), 24999⟩ subT_H_HH_neg_d2_lo_0 subT_H_HH_neg_d2_lo_1)  -- 278 leaves
 private theorem hsub_H_HH_neg_d2_lo_0 : checkD2WingTreeAux p_H_HH_neg_d2_lo subT_H_HH_neg_d2_lo_0 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
 private theorem hsub_H_HH_neg_d2_lo_1 : checkD2WingTreeAux p_H_HH_neg_d2_lo subT_H_HH_neg_d2_lo_1 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
@@ -146,7 +153,10 @@ private theorem hlm_H_HH_neg_d2_lo : p_H_HH_neg_d2_lo.lmWingsOk = true := by dec
 theorem htree_H_HH_neg_d2_lo : checkD2WingTree cfg_H_HH_neg_d2_lo tree_H_HH_neg_d2_lo root_H_HH_neg_d2_lo = true := by unfold checkD2WingTree; rw [tree_H_HH_neg_d2_lo]; exact (Bool.and_eq_true _ _).mpr ⟨hlm_H_HH_neg_d2_lo, (by rw [checkD2WingTreeAux]; exact (Bool.and_eq_true _ _).mpr ⟨hsub_H_HH_neg_d2_lo_0, hsub_H_HH_neg_d2_lo_1⟩)⟩
 theorem hrootB_H_HH_neg_d2_lo : checkD2WingRootB cfg_H_HH_neg_d2_lo root_H_HH_neg_d2_lo = true := by decide +kernel
 
+/-- Packed affine arithmetic bounds for the upper H–HH negative second-derivative box. -/
 noncomputable def p_H_HH_neg_d2_hi : WingAA1Cfg := packWingAA1Cfg cfg_H_HH_neg_d2_hi
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry
+`subT_H_HH_neg_d2_hi_0`. -/
 noncomputable def subT_H_HH_neg_d2_hi_0 : WingSplitTree :=
   (.node 2 ⟨(52897 : Int), 24999⟩ (.node 4 ⟨(52897 : Int), 24999⟩ (.node 1 ⟨(102897 : Int), 49999⟩
     (.node 2 ⟨(102897 : Int), 49999⟩ (.node 5 ⟨(52897 : Int), 24999⟩ (.node 0 ⟨(12927 : Int), 4999⟩
@@ -218,6 +228,8 @@ noncomputable def subT_H_HH_neg_d2_hi_0 : WingSplitTree :=
     ⟨(58691 : Int), 24999⟩ .leaf .leaf) (.node 5 ⟨(27897 : Int), 12499⟩ (.node 4 ⟨(58691 : Int),
     24999⟩ .leaf .leaf) (.node 5 ⟨(58691 : Int), 24999⟩ (.node 4 ⟨(58691 : Int), 24999⟩ .leaf .leaf)
     .leaf))))))))
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry
+`subT_H_HH_neg_d2_hi_1`. -/
 noncomputable def subT_H_HH_neg_d2_hi_1 : WingSplitTree :=
   (.node 1 ⟨(27897 : Int), 12499⟩ (.node 2 ⟨(52897 : Int), 24999⟩ (.node 4 ⟨(52897 : Int), 24999⟩
     (.node 1 ⟨(108691 : Int), 49999⟩ (.node 5 ⟨(52897 : Int), 24999⟩ (.node 0 ⟨(12927 : Int), 4999⟩
@@ -290,6 +302,8 @@ noncomputable def subT_H_HH_neg_d2_hi_1 : WingSplitTree :=
     (.node 5 ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int), 12499⟩ .leaf (.node 5 ⟨(58691 :
     Int), 24999⟩ .leaf .leaf))) (.node 5 ⟨(52897 : Int), 24999⟩ .leaf (.node 5 ⟨(27897 : Int),
     12499⟩ .leaf .leaf))))))))
+/-- Subdivision certificate for an Ox3q1h wing inequality for upstream entry
+`tree_H_HH_neg_d2_hi`. -/
 noncomputable def tree_H_HH_neg_d2_hi : WingSplitTree := (.node 1 ⟨(52897 : Int), 24999⟩ subT_H_HH_neg_d2_hi_0 subT_H_HH_neg_d2_hi_1)  -- 337 leaves
 private theorem hsub_H_HH_neg_d2_hi_0 : checkD2WingTreeAux p_H_HH_neg_d2_hi subT_H_HH_neg_d2_hi_0 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel
 private theorem hsub_H_HH_neg_d2_hi_1 : checkD2WingTreeAux p_H_HH_neg_d2_hi subT_H_HH_neg_d2_hi_1 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ = true := by decide +kernel

@@ -807,6 +807,8 @@ theorem min_at_endpoints_of_exp_concave {g g' g'' : ℝ → ℝ} {a b α : ℝ}
 
 /-! ## 5. Compositional `FoldI evalLpFunI` Invariants & Block Folds -/
 
+/-- The evaluated prelude stores the edge coordinates and their specified arithmetic
+expressions. -/
 structure LpPreludeInv (acc : List ((Fin 6 → ℝ) → ℝ)) : Prop where
   hlen : 24 ≤ acc.length
   hy : ∀ i : Fin 6, idxGetG acc i.val = some (fun x => x i)
@@ -874,6 +876,7 @@ theorem fin6_3 (h : 3 < 6) : (⟨3, h⟩ : Fin 6) = 3 := rfl
 theorem fin6_4 (h : 4 < 6) : (⟨4, h⟩ : Fin 6) = 4 := rfl
 theorem fin6_5 (h : 5 < 6) : (⟨5, h⟩ : Fin 6) = 5 := rfl
 
+/-- The evaluated prelude and its discriminant extension store the corresponding real functions. -/
 structure LpDeltaInv (acc : List ((Fin 6 → ℝ) → ℝ)) : Prop extends LpPreludeInv acc where
   hlen51 : 51 ≤ acc.length
   ha1 : idxGetG acc 25 = some (fun x => x 1 * x 1 + x 2 * x 2 - x 3 * x 3)
@@ -1237,6 +1240,7 @@ structure LpDeltaCond (root : CBox6) : Prop where
        i6)) *
        (p i1 * (Real.sqrt (deltaXY x) * 2))⁻¹)
 
+/-- Dihedral angle evaluated after cycling the incident edge coordinates. -/
 noncomputable def cycDihY (k : Nat) (x : Fin 6 → ℝ) : ℝ :=
   match k with
   | 0 => dihY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)

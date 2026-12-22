@@ -76,6 +76,7 @@ private theorem op_ok_of_allB {l : List (OxI.NNode 6)}
 
 /-! ## 1. Real target `-sqrt(Delta) * ∂²(g*γ4 + B*dihY)/∂y₂²` & algebraic properties -/
 
+/-- Second-derivative inequality target for a wing in the Ox debt estimate. -/
 noncomputable def oxD2WingTarget (cfg : OxDebtCfg) (x : Fin 6 → ℝ) : ℝ :=
   let gR : ℝ := if cfg.gHalf then (1 : ℝ) / 2 else 1
   let dc1 : ℝ := gchi1R * (-gR)
@@ -1326,6 +1327,7 @@ private theorem ox_wing_collapse_y2_gen (cfg : OxDebtCfg) (root : CBox6)
       rw [hlo1, hhi1] at h1
       exact h1)
 
+/-- Six-edge length vector at a wing corner with the first and fourth lengths free. -/
 noncomputable def cornerVec6 (k : Fin 7) (y1 y4 : ℝ) : Fin 6 → ℝ :=
   let w := cornerWingsQR k
   vec6 y1 (qrVal w.1 : ℝ) (qrVal w.2.1 : ℝ) y4 (qrVal w.2.2.1 : ℝ) (qrVal w.2.2.2 : ℝ)

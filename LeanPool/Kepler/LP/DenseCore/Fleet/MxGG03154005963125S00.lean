@@ -18,6 +18,7 @@ namespace Kepler.Text.LP.DenseCore.Fleet.MxGG03_154005963125_S00
 
 open Kepler.Text.LP.DenseCore.Core
 
+/-- Graph face cycles in the order used by the certificate for upstream entry `L0`. -/
 @[expose] noncomputable def L0 : List (List Nat) := [[0, 1, 2, 3], [0, 3, 4, 5], [4, 3, 2], [1, 0, 6], [6, 0, 5], [4, 2, 7], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 6], [5, 4, 10], [10, 4, 7], [6, 5, 11], [11, 5, 10], [9, 6, 11], [10, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 11], [11, 10, 12]]
 
 private noncomputable def fs_sh_0 : DenseFaceState := (((DenseFaceState.root L0).stepQuad 0 1 2 3 0).stepQuad 0 3 4 5 1)
@@ -4414,6 +4415,7 @@ private theorem nd_p_q0_38 : checkDenseTreeAuxP fs_sh_2 m_sh_2 pdc_sh_2 dps_q0_4
     lf_q0_122 rfl rfl rfl nd_p_q0_39 sp_q0_66
 private theorem fp_q0_44 : checkDenseFaceP fs_sh_2 nd_c_q0_38 = true :=
   face_from_dyn_okP fs_sh_2 m_sh_2 pdc_sh_2 nd_c_q0_38 hc_sh_2 nd_p_q0_38
+/-- Compressed exact linear-programming certificate for upstream entry `certC_q0`. -/
 noncomputable def certC_q0 : DenseTreeCertC :=
   (.quad 0 3 4 5 lf_q0_0 nd_c_q0_0 lf_q0_41 nd_c_q0_18 nd_c_q0_38)
 theorem okP_q0 : checkDenseFaceP ((DenseFaceState.root L0).stepQuad 0 1 2 3 0) certC_q0 = true :=
@@ -5851,6 +5853,7 @@ private theorem nd_p_q1_q0_0 : checkDenseTreeAuxP fs_sh_3 m_sh_3 pdc_sh_3 dps_q1
     nd_c_q1_q0_1 lf_q1_q0_39 rfl rfl rfl nd_p_q1_q0_1 sp_q1_q0_19
 private theorem fp_q1_q0_0 : checkDenseFaceP fs_sh_3 nd_c_q1_q0_0 = true :=
   face_from_dyn_okP fs_sh_3 m_sh_3 pdc_sh_3 nd_c_q1_q0_0 hc_sh_3 nd_p_q1_q0_0
+/-- Compressed exact linear-programming certificate for upstream entry `certC_q1_q0`. -/
 noncomputable def certC_q1_q0 : DenseTreeCertC := nd_c_q1_q0_0
 theorem okP_q1_q0 : checkDenseFaceP (((DenseFaceState.root L0).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5
     0) certC_q1_q0 = true :=
@@ -5890,6 +5893,7 @@ private noncomputable def lf_q1_q1_e0_0 : DenseTreeCertC :=
     0x9b80534, .other 0x7b58734, .other 0x3770136, .other 0x3770b36, .other 0x2028137, .other
     0x202873a, .other 0x7b5813e, .other 0x9b80b3e, .other 0x3770540, .other 0x3770740, .other
     0x4b0552, .other 0x4b0b52]
+/-- Compressed exact linear-programming certificate for upstream entry `certC_q1_q1_e0`. -/
 noncomputable def certC_q1_q1_e0 : DenseTreeCertC :=
   (.addBig 7 12 10 (.addBig 12 7 8 lf_q1_q1_e0_0))
 private noncomputable def dps0_q1_q1_e0 : DenseDynState := ⟨0x0,0x0,0x0,0x0,0x10000000,0x0,0x0,0x0⟩
@@ -5927,6 +5931,7 @@ private noncomputable def lf_q1_q1_e1_b0_e0_0 : DenseTreeCertC :=
     7797, .r46 11 7797, .other 0x9fb8534, .other 0x9ac8734, .other 0x2358136, .other 0x2358b36,
     .other 0x5468137, .other 0x4b5013e, .other 0x9ac8b3e, .other 0x2358540, .other 0x2358740, .other
     0x1f20552, .other 0x9f8b52]
+/-- Compressed exact linear-programming certificate for upstream entry `certC_q1_q1_e1_b0_e0`. -/
 noncomputable def certC_q1_q1_e1_b0_e0 : DenseTreeCertC :=
   (.addBig 9 12 8 (.addBig 12 9 11 lf_q1_q1_e1_b0_e0_0))
 private noncomputable def dps0_q1_q1_e1_b0_e0 : DenseDynState := ⟨0x0,0x0,0x0,0x80,0x80000000,0x10000000,0x0,0x0⟩
@@ -5963,6 +5968,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e0_0 : DenseTreeCertC :=
     64 2955, .r6 65 643, .r45 5 4032, .r45 11 2264, .r46 1 7725, .r46 5 7725, .r46 7 7725, .r46 11
     7725, .other 0x9ee0534, .other 0x99a8734, .other 0xe88136, .other 0xe88b36, .other 0x5960137,
     .other 0x458013e, .other 0x99a8b3e, .other 0xe88540, .other 0xe88740]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e0 : DenseTreeCertC :=
   (.addBig 4 10 5 (.addBig 10 4 7 lf_q1_q1_e1_b0_e1_e0_0))
 private noncomputable def dps0_q1_q1_e1_b0_e1_e0 : DenseDynState := ⟨0x0,0x0,0x0,0x80,0x200000,0x90000000,0x0,0x0⟩
@@ -6000,6 +6007,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e0_0 : DenseTreeCertC :=
     5007, .r45 5 1325, .r45 11 2589, .r46 1 7866, .r46 5 7866, .r46 7 7866, .r46 11 7866, .other
     0x99b8534, .other 0x5da0734, .other 0x2df0136, .other 0x2df0b36, .other 0x3fe073a, .other
     0x99b813e, .other 0x9d78b3e, .other 0x2df0540, .other 0x2df0740]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e0 : DenseTreeCertC :=
   (.addBig 9 8 1 (.addBig 8 9 12 lf_q1_q1_e1_b0_e1_e1_b0_e0_0))
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e0 : DenseDynState := ⟨0x0,0x0,0x0,0x82,0x80000,0x90200000,0x0,0x0⟩
@@ -6036,6 +6045,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a0_0 : DenseTreeCertC :=
     .r45 11 2799, .r46 1 7796, .r46 5 7796, .r46 7 7796, .r46 11 7796, .other 0x9880534, .other
     0x90a8734, .other 0x1b88136, .other 0x1b88b36, .other 0x737013e, .other 0x1b88540, .other
     0x1b88740, .other 0xa80552, .other 0x2510153, .other 0x90a8b6d]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a0 : DenseTreeCertC :=
   lf_q1_q1_e1_b0_e1_e1_b0_e1_a0_0
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a0 : DenseDynState := ⟨0x10,0x0,0x0,0x82,0x0,0x90280000,0x0,0x0⟩
@@ -6072,6 +6083,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a0_0 : DenseTreeCertC
     7221, .other 0xb670534, .other 0x79d0734, .other 0x1fc8136, .other 0x1fc8b36, .other 0xf873a,
     .other 0x57d013e, .other 0x1fc8540, .other 0x1fc8740, .other 0x2ee8b52, .other 0x5ea0153, .other
     0x7ac8b53]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a0 : DenseTreeCertC :=
   lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a0_0
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a0 : DenseDynState := ⟨0x20,0x10,0x0,0x93,0x0,0x90280000,0x0,0x0⟩
@@ -6106,6 +6119,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e0_0 : DenseTreeCe
     1558, .r46 1 7916, .r46 5 7916, .r46 7 7916, .r46 11 7916, .other 0x9ae0534, .other 0x80d8734,
     .other 0x36f8136, .other 0x36f8b36, .other 0x1a08137, .other 0x1a0873a, .other 0x80d813e, .other
     0x9ae0b3e, .other 0x36f8540, .other 0x36f8740]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e0 : DenseTreeCertC :=
   (.addBig 11 6 5 (.addBig 6 11 9 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e0_0))
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e0 : DenseDynState := ⟨0x0,0x30,0x0,0xb3,0x2000000,0x90280000,0x0,0x0⟩
@@ -6139,6 +6154,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e0_0 : DenseTre
     1 789, .r46 5 789, .r46 7 789, .r46 11 789, .other 0xf70534, .other 0xaf8734, .other 0x318136,
     .other 0x318b36, .other 0x3c8137, .other 0xb0739, .other 0x3c873a, .other 0xaf813e, .other
     0xf70b3e, .other 0x318540, .other 0x318740, .other 0x108552, .other 0x108b52, .other 0xb0153]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e0 : DenseTreeCertC :=
   lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e0_0
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e0 : DenseDynState := ⟨0x0,0x30,0x0,0xb3,0x1,0x92280000,0x0,0x0⟩
@@ -6174,6 +6191,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a0_0 : Dense
     3146, .r46 1 7847, .r46 5 7847, .r46 7 7847, .r46 11 7847, .other 0x9980534, .other 0x5178734,
     .other 0x2358136, .other 0x2358b36, .other 0x4c8073a, .other 0x998013e, .other 0x9df8b3e, .other
     0x2358540, .other 0x2358740]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a0 : DenseTreeCertC :=
   lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a0_0
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a0 : DenseDynState := ⟨0x200,0x30,0x0,0xb3,0x0,0x92280001,0x0,0x0⟩
@@ -6211,6 +6230,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e0_0 : De
     5 1321, .r45 11 2245, .r46 1 7797, .r46 5 7797, .r46 7 7797, .r46 11 7797, .other 0x9ac8534,
     .other 0x4b50734, .other 0x2358136, .other 0x2358b36, .other 0x546873a, .other 0x9ac813e, .other
     0x9fb8b3e, .other 0x2358540, .other 0x2358740, .other 0x9f8552, .other 0x1f20b52]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e0 : DenseTreeCertC :=
   (.addBig 11 12 9 (.addBig 12 11 10 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e0_0))
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e0 : DenseDynState := ⟨0x0,0x230,0x0,0x2b3,0x100000000,0x92280001,0x0,0x0⟩
@@ -6247,6 +6268,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e0_0 :
     7832, .r46 5 7832, .r46 7 7832, .r46 11 7832, .other 0x9938534, .other 0x4c40734, .other
     0x1ca0136, .other 0x1ca0b36, .other 0x51c073a, .other 0x993813e, .other 0x9e00b3e, .other
     0x1ca0540, .other 0x1ca0740]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e0 : DenseTreeCertC :=
   (.addBig 8 12 7 (.addBig 12 8 9 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e0_0))
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e0 : DenseDynState := ⟨0x0,0x230,0x0,0x2b3,0x40000000,0x192280001,0x0,0x0⟩
@@ -6285,6 +6308,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e0_
     .r45 11 1325, .r46 1 7866, .r46 5 7866, .r46 7 7866, .r46 11 7866, .other 0x9d78534, .other
     0x99b8734, .other 0x2df0136, .other 0x2df0b36, .other 0x3fe0137, .other 0x5da013e, .other
     0x99b8b3e, .other 0x2df0540, .other 0x2df0740]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e0 : DenseTreeCertC :=
   (.addBig 10 11 5 (.addBig 11 10 12 lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e0_0))
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e0 : DenseDynState := ⟨0x0,0x230,0x0,0x2b3,0x4000000,0x1d2280001,0x0,0x0⟩
@@ -6319,6 +6344,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_
     7678, .r46 5 7678, .r46 7 7678, .r46 11 7678, .other 0x40c8534, .other 0x9638734, .other
     0x1890136, .other 0x1890b36, .other 0x5570539, .other 0x963813e, .other 0x40c8b3e, .other
     0x1890540, .other 0x1890740, .other 0x5570b53, .other 0xd9c158]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a0 : DenseTreeCertC :=
   lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a0_0
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a0 : DenseDynState := ⟨0x1000,0x230,0x0,0x2b3,0x0,0x1d6280001,0x0,0x0⟩
@@ -6356,6 +6383,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_
     0x2f40534, .other 0x7188734, .other 0x2d60136, .other 0x2d60b36, .other 0x6298539, .other
     0x28b8739, .other 0x91d813e, .other 0x9a40b3e, .other 0x2d60540, .other 0x2d60740, .other
     0x2db8552, .other 0x1b40b52, .other 0x6323a87, .other 0x860ba8c]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a0 : DenseTreeCertC :=
   lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a0_0
 private noncomputable def dps0_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a0 : DenseDynState := ⟨0x100,0x1230,0x0,0x12b3,0x0,0x1d6280001,0x0,0x0⟩
@@ -6393,6 +6422,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_
     7218, .other 0x5c0534, .other 0x5888734, .other 0x2048136, .other 0x2048b36, .other 0x78c0539,
     .other 0x5cd0739, .other 0x7e8013e, .other 0xb558b3e, .other 0x2048540, .other 0x2048740, .other
     0x3068552, .other 0x10739f8c]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a0 : DenseTreeCertC
     :=
   lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a0_0
@@ -6432,6 +6463,8 @@ private noncomputable def lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_
     .other 0x1728b36, .other 0x31c0739, .other 0x93c013e, .other 0x9c28b3e, .other 0x1728540, .other
     0x1728740, .other 0x1328b52, .other 0x7cc8558, .other 0x93c055a, .other 0x65f9c8c, .r147 57
     1606]
+/-- Compressed exact linear-programming certificate for upstream entry
+`certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a0`. -/
 noncomputable def certC_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a0 :
     DenseTreeCertC :=
   lf_q1_q1_e1_b0_e1_e1_b0_e1_a1_b0_a1_e1_e1_a1_e1_e1_e1_a1_a1_a1_a0_0

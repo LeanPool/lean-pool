@@ -22,21 +22,31 @@ open Kepler.Nli.Engines.OxCompact (CBox6 vec6)
 open Kepler.Nli.Engines.FermatPoly
 
 
+/-- Exact rational parameter for certificate replay for upstream entry `cLin_R3_C1_std6_uy2_6d`. -/
 noncomputable def cLin_R3_C1_std6_uy2_6d : QR := ⟨(-171 : Int), 999⟩
+/-- Coordinate pairs whose ordering is required by the certificate for upstream entry
+`sym_R3_C1_std6_uy2_6d`. -/
 noncomputable def sym_R3_C1_std6_uy2_6d : List (Fin 6 × Fin 6) := [(1, 2)]
+/-- Six-coordinate rational domain for upstream entry `box_R3_C1_std6_uy2_6d`. -/
 noncomputable def box_R3_C1_std6_uy2_6d : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 :
     Int), 24⟩⟩
 
+/-- Six-coordinate rational domain for upstream entry `bu_C1_std6_uy2_6d_0`. -/
 noncomputable def bu_C1_std6_uy2_6d_0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Certificate tree for the boundary and stationary-point cases for upstream entry
+`tu_C1_std6_uy2_6d_0`. -/
 noncomputable def tu_C1_std6_uy2_6d_0 : FermatTree :=
   .bisect 3 ⟨(53 : Int), 24⟩ tree_R3_C1_std6_uy2_6d_S0 tree_R3_C1_std6_uy2_6d_S1
 private theorem cu_C1_std6_uy2_6d_0 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d sym_R3_C1_std6_uy2_6d
     bu_C1_std6_uy2_6d_0 tu_C1_std6_uy2_6d_0 = true :=
 
   checkFermatTree_bisect_eq box_R3_C1_std6_uy2_6d_S0 box_R3_C1_std6_uy2_6d_S1 (by decide +kernel) cert_R3_C1_std6_uy2_6d_S0 cert_R3_C1_std6_uy2_6d_S1
+/-- Six-coordinate rational domain for upstream entry `bu_C1_std6_uy2_6d_1`. -/
 noncomputable def bu_C1_std6_uy2_6d_1 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Certificate tree for the boundary and stationary-point cases for upstream entry
+`tu_C1_std6_uy2_6d_1`. -/
 noncomputable def tu_C1_std6_uy2_6d_1 : FermatTree :=
   .bisect 3 ⟨(56 : Int), 24⟩ tu_C1_std6_uy2_6d_0 tree_R3_C1_std6_uy2_6d_S2
 private theorem cu_C1_std6_uy2_6d_1 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d sym_R3_C1_std6_uy2_6d
@@ -44,6 +54,8 @@ private theorem cu_C1_std6_uy2_6d_1 : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d s
 
   checkFermatTree_bisect_eq bu_C1_std6_uy2_6d_0 box_R3_C1_std6_uy2_6d_S2 (by decide +kernel) cu_C1_std6_uy2_6d_0 cert_R3_C1_std6_uy2_6d_S2
 
+/-- Certificate tree for the boundary and stationary-point cases for upstream entry
+`tree_R3_C1_std6_uy2_6d`. -/
 noncomputable def tree_R3_C1_std6_uy2_6d : FermatTree := tu_C1_std6_uy2_6d_1
 -- Umbrella stitching 3 sub-shards (121 leaves total, <= 70L/file).
 theorem cert_R3_C1_std6_uy2_6d : checkFermatTree 0 cLin_R3_C1_std6_uy2_6d sym_R3_C1_std6_uy2_6d

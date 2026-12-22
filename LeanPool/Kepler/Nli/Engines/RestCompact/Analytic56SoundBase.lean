@@ -44,6 +44,8 @@ open scoped Topology BigOperators
 
 /-! ## 1. `AEncl` Invariant & `SActiveEncl` Bridge (re-exported from `AnalyticBase56`) -/
 
+/-- Second-order interval enclosure of a smooth six-coordinate function over the certificate
+box. -/
 abbrev AEncl := AnalyticBase56.AEncl
 theorem fhGet_comm (h : FH) (i j : Fin 6) : fhGet h j i = fhGet h i j := AnalyticBase56.fhGet_comm h
   i j
@@ -96,31 +98,57 @@ theorem aC2hMHi_mem : siMem aC2hMHi (15397 / 6250 : ℝ) := by
   have h := siMem_packQR56 ⟨15397, 6249⟩; rw [← siPackQR56K_eq] at h
   rwa [show (V2Sound.qrToQ ⟨15397, 6249⟩ : ℝ) = 15397 / 6250 by norm_num [V2Sound.qrToQ]] at h
 
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_addK` in the certificate checker. -/
 abbrev siMem_addK := @AnalyticBase56.siMem_addK
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_subK` in the certificate checker. -/
 abbrev siMem_subK := @AnalyticBase56.siMem_subK
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_negK` in the certificate checker. -/
 abbrev siMem_negK := @AnalyticBase56.siMem_negK
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_dblK` in the certificate checker. -/
 abbrev siMem_dblK := @AnalyticBase56.siMem_dblK
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_mul56K` in the certificate
+checker. -/
 abbrev siMem_mul56K := @AnalyticBase56.siMem_mul56K
 theorem siMem_packQR56K (q : QR) : siMem (siPackQR56K q) (OxCompact.qrToQ q : ℝ) := by
   have hq : (OxCompact.qrToQ q : ℝ) = (V2Sound.qrToQ q : ℝ) := rfl
   rw [hq]; exact AnalyticBase56.siMem_packQR56K q
+/-- Reuse the shared analytic operation `AnalyticBase56.siAtanValue56K_eq` in the certificate
+checker. -/
 abbrev siAtanValue56K_eq_pub := @AnalyticBase56.siAtanValue56K_eq
+/-- Reuse the shared analytic operation `AnalyticBase56.siAtanFirst56K_eq` in the certificate
+checker. -/
 abbrev siAtanFirst56K_eq_pub := @AnalyticBase56.siAtanFirst56K_eq
+/-- Reuse the shared analytic operation `AnalyticBase56.siCapTight56K_eq` in the certificate
+checker. -/
 abbrev siCapTight56K_eq_pub := @AnalyticBase56.siCapTight56K_eq
 theorem ziAbsA_eq (a : SI) : ziAbsA a = siAbs a := AnalyticBase56.ziAbs_eq a
+/-- Reuse the shared analytic operation `AnalyticBase56.ziInf_eq` in the certificate checker. -/
 abbrev ziInfA_eq := @AnalyticBase56.ziInf_eq
+/-- Reuse the shared analytic operation `AnalyticBase56.siMem_ziInf` in the certificate checker. -/
 abbrev siMem_ziInfA := @AnalyticBase56.siMem_ziInf
+/-- Reuse the shared analytic operation `AnalyticBase56.ztMul_ge` in the certificate checker. -/
 abbrev ztMulA_ge := @AnalyticBase56.ztMul_ge
+/-- Reuse the shared analytic operation `AnalyticBase56.shiftRight1_add1_ge` in the certificate
+checker. -/
 abbrev shiftRight1_add1_ge := @AnalyticBase56.shiftRight1_add1_ge
+/-- Reuse the shared analytic operation `AnalyticBase56.ztSum6_bound` in the certificate
+checker. -/
 abbrev ztSum6_bound := @AnalyticBase56.ztSum6_bound
+/-- Reuse the shared analytic operation `AnalyticBase56.aCalcVBPB_mem` in the certificate
+checker. -/
 abbrev aCalcVBPB_mem := @AnalyticBase56.aCalcVBPB_mem
 
 /-! ## 3. Core `AJ` Combinator Soundness (forwarded from `AnalyticBase56.SoundBase`) -/
 
+/-- Reuse the shared analytic operation `AnalyticBase56.aNeg_encl` in the certificate checker. -/
 abbrev aNeg_encl := @AnalyticBase56.aNeg_encl
+/-- Reuse the shared analytic operation `AnalyticBase56.aAdd_encl` in the certificate checker. -/
 abbrev aAdd_encl := @AnalyticBase56.aAdd_encl
+/-- Reuse the shared analytic operation `AnalyticBase56.aSub_encl` in the certificate checker. -/
 abbrev aSub_encl := @AnalyticBase56.aSub_encl
+/-- Reuse the shared analytic operation `AnalyticBase56.aMulK_encl` in the certificate checker. -/
 abbrev aMulK_encl := @AnalyticBase56.aMulK_encl
+/-- Reuse the shared analytic operation `AnalyticBase56.aDbl_encl` in the certificate checker. -/
 abbrev aDbl_encl := @AnalyticBase56.aDbl_encl
 
 theorem aMulWith_encl {b : CBox6} {f g : (Fin 6 → ℝ) → ℝ} {A B : AJ}
@@ -144,8 +172,12 @@ theorem aUnary_encl {b : CBox6} (u : ℝ → ℝ) {f : (Fin 6 → ℝ) → ℝ} 
     AEncl b (fun x => u (f x)) (aUnary A PA uV uFv uFb uSb) :=
   AnalyticBase56.aUnary_encl hA (fun i x hx => hPA x hx i) huC2 huV huFv huFb huSb
 
+/-- Reuse the shared analytic operation `AnalyticBase56.aInvPos_encl` in the certificate
+checker. -/
 abbrev aInvPos_encl := @AnalyticBase56.aInvPos_encl
+/-- Reuse the shared analytic operation `AnalyticBase56.aSqrt_encl` in the certificate checker. -/
 abbrev aSqrt_encl := @AnalyticBase56.aSqrt_encl
+/-- Reuse the shared analytic operation `AnalyticBase56.aAtan_encl` in the certificate checker. -/
 abbrev aAtan_encl := @AnalyticBase56.aAtan_encl
 
 /-! ## 4. Analytic `dx_0..dx_5` and `Delta` Soundness -/
@@ -163,12 +195,24 @@ private theorem deriv2_inv_a {t : ℝ} (ht : t ≠ 0) :
   have h2 : HasDerivAt (fun s : ℝ => -(s ^ 2)⁻¹) _ t := (h1.inv (pow_ne_zero 2 ht)).neg
   rw [h2.deriv]; field_simp [ht]; ring
 
+/-- Reuse the shared analytic operation `AnalyticBase56.partial1_eq_of_hd` in the certificate
+checker. -/
 abbrev partial1_eq_of_hd := @AnalyticBase56.partial1_eq_of_hd
+/-- Reuse the shared analytic operation `AnalyticBase56.contDiff_coord6` in the certificate
+checker. -/
 abbrev contDiff_coord6 := @AnalyticBase56.contDiff_coord6
+/-- Reuse the shared analytic operation `AnalyticBase56.contDiff_sq6` in the certificate
+checker. -/
 abbrev contDiff_sq6 := @AnalyticBase56.contDiff_sq6
+/-- Reuse the shared analytic operation `AnalyticBase56.contDiff_dXPartY` in the certificate
+checker. -/
 abbrev contDiff_dXPartY := @AnalyticBase56.contDiff_dXPartY
+/-- Reuse the shared analytic operation `AnalyticBase56.contDiff_deltaXY` in the certificate
+checker. -/
 abbrev contDiff_deltaXY := @AnalyticBase56.contDiff_deltaXY
+/-- Reuse the shared analytic operation `AnalyticBase56.hd_upd_sq` in the certificate checker. -/
 abbrev hd_upd_sq := @AnalyticBase56.hd_upd_sq
+/-- Reuse the shared analytic operation `AnalyticBase56.hd_upd_y` in the certificate checker. -/
 abbrev hd_upd_y := @AnalyticBase56.hd_upd_y
 
 private theorem val3_a : (3 : Fin 6).val = 3 := rfl
@@ -1918,6 +1962,7 @@ theorem mkDeltaA_encl {b : CBox6} (hv : boxValidB b.lo b.hi = true)
 
 /-! ## 5. `invUps3_encl` and Branch-Free `mulAJ3` / `mulAJ2` / `mulAJ1` / `mulByYk` -/
 
+/-- Triangular discriminant on the squares of the three selected edge coordinates. -/
 noncomputable def ups3Fun (i0 i1 i2 : Fin 6) (x : Fin 6 → ℝ) : ℝ :=
   upsX (x i0 * x i0) (x i1 * x i1) (x i2 * x i2)
 

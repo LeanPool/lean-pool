@@ -27,6 +27,8 @@ namespace Kepler.Graphs.StaticCert
 
 /-! ## §1 Unboxed S7 Weight Tables & Pruners (Zero `Nat.decEq`, Zero `.match_1`) -/
 
+/-- Largest permitted split face after excluding sizes whose minimum score already exhausts the
+remaining budget. -/
 noncomputable def effSplitMaxFaceS7K (maxFace fsq : Nat) : Nat :=
   Bool.rec (motive := fun _ => Nat) maxFace
     (Bool.rec (motive := fun _ => Nat)
@@ -42,6 +44,8 @@ noncomputable def effSplitMaxFaceS7K (maxFace fsq : Nat) : Nat :=
       (Nat.ble (nat_lit 15410) (Nat.add fsq (nat_lit 2058))))
     (Nat.ble (nat_lit 4) maxFace)
 
+/-- Lower bound on the vertex score for given counts of incident triangles, quadrilaterals,
+pentagons and hexagons. -/
 noncomputable def squanderVertexS7ExactK (t q r5 r6 : Nat) : Nat :=
   Bool.casesOn (Bool.casesOn (Nat.beq r5 0) false (Nat.beq r6 0))
     (let r := Nat.add r5 r6
@@ -89,6 +93,8 @@ noncomputable def squanderVertexS7ExactK (t q r5 r6 : Nat) : Nat :=
                  (Bool.casesOn (Nat.beq r6 0) 15410 12160)))))))
     (squanderVertexFastK t q)
 
+/-- Table lookup for the minimum vertex score over completions of the open incidences with the
+specified minimum degree. -/
 noncomputable def minVWeightS7OpenK (effMaxFace t q r5 r6 minDeg : Nat) : Nat :=
   Bool.casesOn (Nat.beq r6 0)
     (Bool.casesOn (Nat.beq r6 1)
@@ -137,15 +143,20 @@ noncomputable def minVWeightS7OpenK (effMaxFace t q r5 r6 minDeg : Nat) : Nat :=
         (Bool.casesOn (Nat.beq t 0) 15410
           (Bool.casesOn (Nat.beq minDeg 5) 15410 (Bool.casesOn (Nat.ble 5 effMaxFace) 15410 13051)))))
 
+/-- Packed 14-bit vertex score entries indexed by the counts of incident triangles and
+quadrilaterals. -/
 noncomputable def tblLegVS7 : Nat := nat_lit 496918679411621891368464633190623961267632408703592869416878428318679857311145378984973760037167218437205863013078476612312080658789732708530514077805772740172194668483106864516894415223096523748787483752877563589079073988922241027668169395840475198560742583409067211826
+/-- Packed score minima for completing triangle and quadrilateral incidences at an open vertex. -/
 noncomputable def tblTqOpenS7 : Nat := nat_lit 3549823656625767700545831416286957432035021001221391679095587960493829055391609589153800521056725825687748728225239523177576664291451687559168001876593604503721295921547
 
+/-- Read the vertex score bound for a triangle and quadrilateral profile from the packed table. -/
 noncomputable def squanderVertexFastS7K (t q : Nat) : Nat :=
   Bool.rec (motive := fun _ => Nat)
     (Nat.land (Nat.shiftRight tblLegVS7 (Nat.mul (nat_lit 14) (Nat.add (Nat.mul (nat_lit 8) t) q))) (nat_lit 16383))
     (nat_lit 15410)
     (Nat.ble (nat_lit 8) (Nat.add t q))
 
+/-- Minimize the vertex score bound over the admissible number of triangular faces. -/
 noncomputable def minVWeightTQFastS7K (q minDeg : Nat) : Nat :=
   Bool.rec (motive := fun _ => Nat)
     (Bool.rec (motive := fun _ => Nat)
@@ -155,6 +166,7 @@ noncomputable def minVWeightTQFastS7K (q minDeg : Nat) : Nat :=
     (nat_lit 15410)
     (Nat.ble (nat_lit 5) q)
 
+/-- Lower bound on the weight forced by the vertex's present incidences. -/
 noncomputable def minVertexWeightS7K (effMaxFace t q r5 r6 hOcc : Nat) : Nat :=
   let r := Nat.add r5 r6
   let minDeg := Nat.add (Nat.add (Nat.add t q) r) hOcc
@@ -182,13 +194,18 @@ noncomputable def minVertexWeightS7K (effMaxFace t q r5 r6 hOcc : Nat) : Nat :=
     (nat_lit 15410)
     (Nat.ble (nat_lit 8) minDeg)
 
+/-- Check the single-vertex contradiction with the score of its already placed faces supplied. -/
 noncomputable def checkPruneKnownPfsqS7K (effMaxF fsq t q r5 r6 hOcc pfsq : Nat) : Bool :=
   Nat.ble (Nat.add (nat_lit 15410) pfsq) (Nat.add fsq (minVertexWeightS7K effMaxF t q r5 r6 hOcc))
 
+/-- Check the single-vertex contradiction from a known incident face profile and open-incidence
+count. -/
 noncomputable def checkPruneKnownS7K (effMaxF fsq t q r5 r6 hOcc : Nat) : Bool :=
   let pfsq := Nat.add (Nat.add (Nat.mul (nat_lit 2058) q) (Nat.mul (nat_lit 4819) r5)) (Nat.mul (nat_lit 7120) r6)
   checkPruneKnownPfsqS7K effMaxF fsq t q r5 r6 hOcc pfsq
 
+/-- Extra vertex score for triangle-heavy profiles with one pentagon or hexagon and no
+quadrilaterals. -/
 noncomputable def triExcessS7K (t q r5 r6 : Nat) : Nat :=
   Bool.casesOn (Nat.beq q 0) 0
     (Bool.casesOn (Nat.beq (Nat.add r5 r6) 1) 0
@@ -196,6 +213,8 @@ noncomputable def triExcessS7K (t q r5 r6 : Nat) : Nat :=
         (Bool.casesOn (Nat.beq t 2) (Bool.casesOn (Nat.beq t 4) 0 535) 1734)
         6295))
 
+/-- Extra vertex score for the designated mixed triangle, quadrilateral and larger-face
+profiles. -/
 noncomputable def tqExcessS7K (t q r5 r6 : Nat) : Nat :=
   let r := Nat.add r5 r6
   Bool.casesOn (Nat.beq r 1)
@@ -205,6 +224,8 @@ noncomputable def tqExcessS7K (t q r5 r6 : Nat) : Nat :=
       (Bool.casesOn (Nat.beq t 2) 0 (Bool.casesOn (Nat.beq q 2) 0 7667))
       (Bool.casesOn (Nat.beq q 1) 0 3164))
 
+/-- Discard a state when the minimum additional score around one vertex reaches the global
+cutoff. -/
 noncomputable def pruneSingleVS7K (maxFace : Nat) (P : PeelState) (v : Nat) : Bool :=
   Bool.casesOn (Nat.ble P.nv v)
     (let r := singleVScanFinalsK v P.finals 0 0 0 0 0
@@ -218,6 +239,8 @@ noncomputable def pruneSingleVS7K (maxFace : Nat) (P : PeelState) (v : Nat) : Bo
      checkPruneKnownS7K effMaxF fsq t q r5 r6 hOcc)
     false
 
+/-- Discard a state using the combined minimum additional scores of two vertices with disjoint
+incident faces. -/
 noncomputable def prunePairVS7K (maxFace : Nat) (P : PeelState) (u v : Nat) : Bool :=
   Bool.casesOn (Nat.ble P.nv u)
     (Bool.casesOn (Nat.ble P.nv v)
@@ -247,6 +270,7 @@ noncomputable def prunePairVS7K (maxFace : Nat) (P : PeelState) (u v : Nat) : Bo
 
 /-! ## §2 Farkas GMP S7 Pruner -/
 
+/-- Pack the per-vertex dual weights separately for triangles, quadrilaterals and larger faces. -/
 noncomputable def buildDualGmpS7K (ds : List (Nat × Nat × Nat)) :
     Nat → Nat → Nat → Nat × Nat × Nat :=
   List.rec (motive := fun _ => Nat → Nat → Nat → Nat × Nat × Nat)
@@ -262,6 +286,7 @@ noncomputable def buildDualGmpS7K (ds : List (Nat × Nat × Nat)) :
           (ih (Nat.add y3 dy) y4 yA))
         (ih (Nat.add y3 dy) (Nat.add y4 dy) (Nat.add yA dy))) ds
 
+/-- Check dual bounds associated with the closed faces. -/
 noncomputable def checkFinalsDualGmpS7K (D y3 y4 yA : Nat) (fs : List (List Nat)) : Nat → Option Nat :=
   List.rec (motive := fun _ => Nat → Option Nat)
     (fun acc => some acc)
@@ -288,6 +313,7 @@ noncomputable def checkFinalsDualGmpS7K (D y3 y4 yA : Nat) (fs : List (List Nat)
          Bool.casesOn (Nat.ble cs D) none (ih (Nat.add acc (Nat.mul (Nat.sub D cs) 7120))))
       fun _ _ => fb) fs
 
+/-- Add the dual weights of the hole vertices coming from constraints active on every face size. -/
 noncomputable def dualSumOnHoleS7K (h : List Nat) (ds : List (Nat × Nat × Nat)) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun acc => acc)
@@ -295,11 +321,13 @@ noncomputable def dualSumOnHoleS7K (h : List Nat) (ds : List (Nat × Nat × Nat)
       Bool.casesOn (Nat.beq d.1 0) (ih acc)
         (Bool.casesOn (natContainsK d.2.1 h) (ih acc) (ih (Nat.add acc d.2.2)))) ds
 
+/-- Verify dual certificates for bounds on the remaining unfilled faces. -/
 noncomputable def checkHolesDualS7K (D : Nat) (duals : List (Nat × Nat × Nat)) (hs : List (List Nat)) : Bool :=
   List.rec (motive := fun _ => Bool)
     true
     (fun h _ ih => Bool.casesOn (Nat.ble (dualSumOnHoleS7K h duals 0) D) false ih) hs
 
+/-- Accumulate weighted vertex bounds from packed face counts and reject invalid dual rows. -/
 noncomputable def sumDualRhsGmpS7K (effMaxF : Nat) (P : PeelState) (vc : Nat)
     (ds : List (Nat × Nat × Nat)) : Nat → Option Nat :=
   List.rec (motive := fun _ => Nat → Option Nat)
@@ -323,6 +351,7 @@ noncomputable def sumDualRhsGmpS7K (effMaxF : Nat) (P : PeelState) (vc : Nat)
            (ih (Nat.add acc (Nat.mul y (minVertexWeightS7K effMaxF t q r5 r6 h)))))
         none) ds
 
+/-- Check a dual score contradiction using packed vertex counts and packed face coefficients. -/
 noncomputable def pruneFarkasGmpS7K (maxFace : Nat) (P : PeelState) (D : Nat)
     (duals : List (Nat × Nat × Nat)) : Bool :=
   Bool.casesOn (Nat.beq D 0)
@@ -338,6 +367,7 @@ noncomputable def pruneFarkasGmpS7K (maxFace : Nat) (P : PeelState) (D : Nat)
 
 /-! ## §3 S7 Unpackers, Pre-Pruning, & Main Loop -/
 
+/-- Decode the dual coefficient rows from the packed peeling certificate. -/
 noncomputable def unpackMaskDualsS7K (fuel : Nat) : Nat → Nat → List (Nat × Nat × Nat) :=
   Nat.rec (motive := fun _ => Nat → Nat → List (Nat × Nat × Nat))
     (fun _ _ => [])
@@ -348,6 +378,7 @@ noncomputable def unpackMaskDualsS7K (fuel : Nat) : Nat → Nat → List (Nat ×
           ((0, v, 1) :: ih (Nat.add v 1) (Nat.shiftRight mask 1)))
         []) fuel
 
+/-- Decode the dual coefficient rows from the packed peeling certificate. -/
 noncomputable def unpackSmallDualsS7K (fuel : Nat) : Nat → List (Nat × Nat × Nat) :=
   Nat.rec (motive := fun _ => Nat → List (Nat × Nat × Nat))
     (fun _ => [])
@@ -359,6 +390,7 @@ noncomputable def unpackSmallDualsS7K (fuel : Nat) : Nat → List (Nat × Nat ×
          (Nat.shiftRight vk 4, Nat.land vk 15, y) :: ih (Nat.shiftRight code 14))
         []) fuel
 
+/-- Decode the dual coefficient rows from the packed peeling certificate. -/
 noncomputable def unpackLargeDualsS7K (fuel : Nat) : Nat → List (Nat × Nat × Nat) :=
   Nat.rec (motive := fun _ => Nat → List (Nat × Nat × Nat))
     (fun _ => [])

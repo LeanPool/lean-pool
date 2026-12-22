@@ -708,6 +708,7 @@ private theorem packNodeDisAuxK_spec (dis : List Nat) :
       have := hget j' (by simp [List.length_cons] at hj; omega) r hr_lt; rw [nat_add_def] at this
       rwa [show sh + 7 + 7 * j' + r = sh + 7 * (j' + 1) + r by omega] at this
 
+/-- Check the count and every dart index of a packed vertex entry against its explicit list. -/
 public def NodeDartsMatch (entry : Nat) (dis : List Nat) : Prop :=
   dis.length ≤ 12 ∧ (∀ d ∈ dis, d < 128) ∧ Nat.land entry 15 = dis.length ∧
   ∀ (j : Nat) (hj : j < dis.length), Nat.land (Nat.shiftRight entry (4 + 7 * j)) 127 = dis[j]
@@ -725,6 +726,7 @@ private theorem collectNodeDartsK_eq_dis (v baseAz baseRh : Nat) (rds : List Raw
     collectNodeDartsK v baseAz baseRh rds = ((collectNodeDisK v rds).map (Nat.add baseAz), (collectNodeDisK v rds).map (Nat.add baseRh)) := by
   induction rds with | nil => rfl | cons rd rds ih => unfold collectNodeDartsK collectNodeDisK at ih ⊢; dsimp only at ih ⊢; rw [ih]; cases Nat.beq rd.d.1 v <;> rfl
 
+/-- Relate packed face lengths and dart offsets to the indexed face records and LP offsets. -/
 public def FaceInfosMatch (faceP fi0 baseSol baseTau baseAz baseRh : Nat) (fis : List DenseFaceInfo) : Prop :=
   ∀ (j : Nat) (hj : j < fis.length),
     let fi := fis[j]; let fw := Nat.shiftRight faceP (Nat.shiftLeft (fi0 + j) 4)
@@ -790,6 +792,8 @@ private theorem packFaceListAuxK_sound (oldMask baseSol baseTau baseAz baseRh : 
       have heq : fi + (j' + 1) = Nat.succ fi + j' := by omega
       simpa only [buildFaceInfosAuxK, List.getElem_cons_succ, listLenK_eq, heq] using hres
 
+/-- Relate the packed triangle-dart flags, edge classes and variable indices to the explicit
+entry. -/
 public def D3Match (w : Nat) (x : DenseD3Info) : Prop :=
   Nat.beq (Nat.land w 1) 0 = !x.isOld ∧ Nat.beq (Nat.land (Nat.shiftRight w 1) 1) 0 = !x.isQuad23Diag ∧ Nat.land (Nat.shiftRight w 2) 3 = x.e4Cls ∧ Nat.land (Nat.shiftRight w 4) 3 = x.e5Cls ∧ Nat.land (Nat.shiftRight w 6) 3 = x.e6Cls ∧ Nat.land (Nat.shiftRight w 8) 31 = x.fi ∧ Nat.land (Nat.shiftRight w 13) 31 = x.v1 ∧ Nat.land (Nat.shiftRight w 18) 31 = x.v2 ∧ Nat.land (Nat.shiftRight w 23) 31 = x.v3 ∧ Nat.land (Nat.shiftRight w 28) 63 = x.e4i ∧ Nat.land (Nat.shiftRight w 34) 63 = x.e5i ∧ Nat.land (Nat.shiftRight w 40) 63 = x.e6i ∧ Nat.land (Nat.shiftRight w 46) 511 = x.y1Id ∧ Nat.land (Nat.shiftRight w 55) 511 = x.y2Id ∧ Nat.land (Nat.shiftRight w 64) 511 = x.y3Id ∧ Nat.land (Nat.shiftRight w 73) 511 = x.y4Id ∧ Nat.land (Nat.shiftRight w 82) 511 = x.y5Id ∧ Nat.land (Nat.shiftRight w 91) 511 = x.y6Id ∧ Nat.land (Nat.shiftRight w 100) 511 = x.az1Id ∧ Nat.land (Nat.shiftRight w 109) 511 = x.az2Id ∧ Nat.land (Nat.shiftRight w 118) 511 = x.az3Id ∧ Nat.land (Nat.shiftRight w 127) 511 = x.rh1Id ∧ Nat.land (Nat.shiftRight w 136) 511 = x.solId ∧ Nat.land (Nat.shiftRight w 145) 511 = x.tauId ∧ Nat.land (Nat.shiftRight w 154) 511 = x.oppNextY2Id ∧ Nat.land (Nat.shiftRight w 163) 511 = x.oppNextY6Id ∧ Nat.land (Nat.shiftRight w 172) 511 = x.oppNextAzId
 
@@ -863,6 +867,7 @@ public theorem packD3Entry_spec {x : DenseD3Info} {v : Nat} (h : packD3Entry x =
     match_nat_of_tb_at (o := 163) (width := 9) (m := 511) (by decide) h_oppNextY6Id (hg 163 9 x.oppNextY6Id (by simp)),
     match_nat_of_tb_at (o := 172) (width := 9) (m := 511) (by decide) h_oppNextAzId (hg 172 9 x.oppNextAzId (by simp))⟩
 
+/-- Relate the packed quadrilateral-dart flags and indices to the explicit entry. -/
 public def D4Match (w : Nat) (x : DenseD4Info) : Prop :=
   Nat.beq (Nat.land w 1) 0 = !x.isOld ∧ Nat.beq (Nat.land (Nat.shiftRight w 1) 1) 0 = !x.diagGe3 ∧ Nat.beq (Nat.land (Nat.shiftRight w 2) 1) 0 = !x.diagGeS8 ∧ Nat.beq (Nat.land (Nat.shiftRight w 3) 1) 0 = !x.isQuad4 ∧ Nat.beq (Nat.land (Nat.shiftRight w 4) 1) 0 = !x.isPent1 ∧ Nat.land (Nat.shiftRight w 5) 3 = x.e5Cls ∧ Nat.land (Nat.shiftRight w 7) 3 = x.e6Cls ∧ Nat.land (Nat.shiftRight w 9) 511 = x.y1Id ∧ Nat.land (Nat.shiftRight w 18) 511 = x.y2Id ∧ Nat.land (Nat.shiftRight w 27) 511 = x.y3Id ∧ Nat.land (Nat.shiftRight w 36) 511 = x.y5Id ∧ Nat.land (Nat.shiftRight w 45) 511 = x.y6Id ∧ Nat.land (Nat.shiftRight w 54) 511 = x.y5PrevId ∧ Nat.land (Nat.shiftRight w 63) 511 = x.y6PrevId ∧ Nat.land (Nat.shiftRight w 72) 511 = x.y5NextId ∧ Nat.land (Nat.shiftRight w 81) 511 = x.y6NextId ∧ Nat.land (Nat.shiftRight w 90) 511 = x.azId ∧ Nat.land (Nat.shiftRight w 99) 511 = x.tauId
 
@@ -911,6 +916,7 @@ public theorem packD4Entry_spec {x : DenseD4Info} {v : Nat} (h : packD4Entry x =
     match_nat_of_tb_at (o := 90) (width := 9) (m := 511) (by decide) h_azId (hg 90 9 x.azId (by simp)),
     match_nat_of_tb_at (o := 99) (width := 9) (m := 511) (by decide) h_tauId (hg 99 9 x.tauId (by simp))⟩
 
+/-- Relate the common packed dart flags, edge classes and indices to the explicit entry. -/
 public def DartMatch (w : Nat) (x : DenseDartInfo) : Prop :=
   Nat.beq (Nat.land w 1) 0 = !x.isOld ∧ Nat.beq (Nat.land (Nat.shiftRight w 1) 1) 0 = !x.diagGeS8 ∧ Nat.land (Nat.shiftRight w 2) 3 = x.e5Cls ∧ Nat.land (Nat.shiftRight w 4) 3 = x.e6Cls ∧ Nat.land (Nat.shiftRight w 6) 31 = x.v1 ∧ Nat.land (Nat.shiftRight w 11) 127 = x.flen ∧ Nat.land (Nat.shiftRight w 18) 511 = x.y1Id ∧ Nat.land (Nat.shiftRight w 27) 511 = x.y2Id ∧ Nat.land (Nat.shiftRight w 36) 511 = x.y3Id ∧ Nat.land (Nat.shiftRight w 45) 511 = x.y5Id ∧ Nat.land (Nat.shiftRight w 54) 511 = x.y6Id ∧ Nat.land (Nat.shiftRight w 63) 511 = x.azId ∧ Nat.land (Nat.shiftRight w 72) 511 = x.rhId
 
@@ -956,6 +962,8 @@ public theorem packDartEntry_spec {x : DenseDartInfo} {v : Nat} (h : packDartEnt
     match_nat_of_tb_at (o := 63) (width := 9) (m := 511) (by decide) h_azId (hg 63 9 x.azId (by simp)),
     match_nat_of_tb_at (o := 72) (width := 9) (m := 511) (by decide) h_rhId (hg 72 9 x.rhId (by simp))⟩
 
+/-- Relate the packed pentagonal dart's status, face-class flag and score index to the explicit
+entry. -/
 public def D5Match (w : Nat) (x : DenseD5Info) : Prop :=
   Nat.beq (Nat.land w 1) 0 = !x.isOld ∧ Nat.beq (Nat.land (Nat.shiftRight w 1) 1) 0 = !x.isPent0 ∧ Nat.land (Nat.shiftRight w 2) 511 = x.tauId
 
@@ -975,6 +983,7 @@ public theorem packD5Entry_spec {x : DenseD5Info} {v : Nat} (h : packD5Entry x =
     match_bool_of_tb_at (o := 1) (by have h0 := hg 1 1 (Bool.casesOn x.isPent0 0 1) (by simp) 0 (by decide); rw [Nat.add_zero] at h0; cases hx : x.isPent0 <;> rw [hx] at h0 <;> exact h0),
     match_nat_of_tb_at (o := 2) (width := 9) (m := 511) (by decide) h_tauId (hg 2 9 x.tauId (by simp))⟩
 
+/-- Relate the packed hexagonal dart's status and score index to the explicit entry. -/
 public def D6Match (w : Nat) (x : DenseD6Info) : Prop :=
   Nat.beq (Nat.land w 1) 0 = !x.isOld ∧ Nat.land (Nat.shiftRight w 1) 511 = x.tauId
 
@@ -1281,6 +1290,7 @@ private theorem buildNodeInfosAuxK_spec (rawDarts : List RawDart) (baseLn baseRh
         rw [List.length_cons] at hj; omega
       simpa [buildNodeInfosAuxK, show ni + (j' + 1) = Nat.succ ni + j' by omega] using ih (Nat.succ ni) j' hj'
 
+/-- The packed cache metadata agrees with the indexed graph cache. -/
 public structure CacheMetaOk (dgc : DenseGraphCache) (m : DenseCacheMeta) : Prop where
   nE          : m.nE = dgc.nE
   nEd         : m.nEd = dgc.nEd
@@ -1304,6 +1314,7 @@ public structure CacheMetaOk (dgc : DenseGraphCache) (m : DenseCacheMeta) : Prop
   rawPairNat  : m.rawPairNat = dgc.rawPairNat
   edgeIdxNat  : m.edgeIdxNat = dgc.edgeIdxNat
 
+/-- The packed lookup words agree with the corresponding records in the indexed graph cache. -/
 public structure PackedValid (dgc : DenseGraphCache) (pdc : PackedDgc) : Prop where
   di_ids : ∀ i, i < dgc.nD →
     (L8.getD 3 i defaultDartInfo dgc.dartInfoTree).azId = Nat.add dgc.baseAz i ∧

@@ -27,8 +27,11 @@ open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 open Kepler.Nli.Masters.Shards.RM1_Cfg
 
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_QL_c0_hi`. -/
 @[expose] noncomputable def batches_QL_c0_hi : List (List Leaf2D) := [Kepler.Nli.Masters.Shards.RM1_M2D_S00.b_QL_c0_hi_0]
 theorem hroot_QL_c0_hi : checkCornerRoot2DB cfgHi_RM1_Q_L_0 root2_Q_L = true := by decide +kernel
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_QL_c0_hi`. -/
 @[expose] noncomputable def tree_QL_c0_hi : Tree2DS :=
   (.node 0 ⟨(9967 : Int), 3999⟩
   (.node 1 ⟨(402897 : Int), 199999⟩
@@ -96,8 +99,11 @@ theorem hbatches_QL_c0_hi : ∀ b ∈ batches_QL_c0_hi, checkLeaf2DBatchAnalytic
     root2_Q_L b = true :=
   (oxForallMem_cons Kepler.Nli.Masters.Shards.RM1_M2D_S00.ok_QL_c0_hi_0 oxForallMem_nil)
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_QH_c0_hi`. -/
 @[expose] noncomputable def batches_QH_c0_hi : List (List Leaf2D) := [Kepler.Nli.Masters.Shards.RM1_M2D_S00.b_QH_c0_hi_0, Kepler.Nli.Masters.Shards.RM1_M2D_S01.b_QH_c0_hi_1]
 theorem hroot_QH_c0_hi : checkCornerRoot2DB cfgHi_RM1_Q_H_0 root2_Q_H = true := by decide +kernel
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_QH_c0_hi`. -/
 @[expose] noncomputable def tree_QH_c0_hi : Tree2DS :=
   (.node 0 ⟨(50727 : Int), 19999⟩
   (.node 1 ⟨(402897 : Int), 199999⟩
@@ -168,8 +174,11 @@ theorem hbatches_QH_c0_hi : ∀ b ∈ batches_QH_c0_hi, checkLeaf2DBatchAnalytic
   (oxForallMem_cons Kepler.Nli.Masters.Shards.RM1_M2D_S00.ok_QH_c0_hi_0 (oxForallMem_cons
     Kepler.Nli.Masters.Shards.RM1_M2D_S01.ok_QH_c0_hi_1 oxForallMem_nil))
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_3848_QL`. -/
 @[expose] noncomputable def batches_3848_QL : List (List Leaf2D) := [Kepler.Nli.Masters.Shards.RM1_M2D_S01.b_3848_QL_0]
 theorem hroot_3848_QL : checkCornerRoot2DB cfg_3848_Q_L_0 root2_Q_L = true := by decide +kernel
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_3848_QL`. -/
 @[expose] noncomputable def tree_3848_QL : Tree2DS :=
   (.node 1 ⟨(202897 : Int), 99999⟩
   (.node 0 ⟨(9967 : Int), 3999⟩
@@ -195,8 +204,11 @@ theorem hbatches_3848_QL : ∀ b ∈ batches_3848_QL, checkLeaf2DBatchAnalytic56
     root2_Q_L b = true :=
   (oxForallMem_cons Kepler.Nli.Masters.Shards.RM1_M2D_S01.ok_3848_QL_0 oxForallMem_nil)
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_3848_QH`. -/
 @[expose] noncomputable def batches_3848_QH : List (List Leaf2D) := [Kepler.Nli.Masters.Shards.RM1_M2D_S01.b_3848_QH_0]
 theorem hroot_3848_QH : checkCornerRoot2DB cfg_3848_Q_H_0 root2_Q_H = true := by decide +kernel
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_3848_QH`. -/
 @[expose] noncomputable def tree_3848_QH : Tree2DS :=
   (.node 0 ⟨(12927 : Int), 4999⟩
   (.node 1 ⟨(102897 : Int), 49999⟩
@@ -239,8 +251,11 @@ open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 open Kepler.Nli.Masters.Shards.RM1_Lo_Cfg
 
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_QL_c0_lo`. -/
 @[expose] noncomputable def batches_QL_c0_lo : List (List Leaf2D) := [Kepler.Nli.Masters.Shards.RM1_M2D_Lo_S00.b_QL_c0_lo_0]
 theorem hroot_QL_c0_lo : checkCornerRoot2DB cfgLo_RM1_Q_L_0 root2_Q_L = true := by decide +kernel
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_QL_c0_lo`. -/
 @[expose] noncomputable def tree_QL_c0_lo : Tree2DS :=
   (.node 0 ⟨(19821 : Int), 7999⟩
   (.node 1 ⟨(402897 : Int), 199999⟩
@@ -284,8 +299,11 @@ theorem hbatches_QL_c0_lo : ∀ b ∈ batches_QL_c0_lo, checkLeaf2DBatchAnalytic
     root2_Q_L b = true :=
   (oxForallMem_cons Kepler.Nli.Masters.Shards.RM1_M2D_Lo_S00.ok_QL_c0_lo_0 oxForallMem_nil)
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_QH_c0_lo`. -/
 @[expose] noncomputable def batches_QH_c0_lo : List (List Leaf2D) := [Kepler.Nli.Masters.Shards.RM1_M2D_Lo_S01.b_QH_c0_lo_0, Kepler.Nli.Masters.Shards.RM1_M2D_Lo_S02.b_QH_c0_lo_1]
 theorem hroot_QH_c0_lo : checkCornerRoot2DB cfgLo_RM1_Q_H_0 root2_Q_H = true := by decide +kernel
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_QH_c0_lo`. -/
 @[expose] noncomputable def tree_QH_c0_lo : Tree2DS :=
   (.node 0 ⟨(50727 : Int), 19999⟩
   (.node 1 ⟨(402897 : Int), 199999⟩

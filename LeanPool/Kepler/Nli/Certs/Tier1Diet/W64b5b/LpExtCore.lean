@@ -34,6 +34,7 @@ open Kepler.Nli.Engines.LpCompact (LpGuard LpTreeL2Plus
 
 /-! ## 1. `SimTreeL2Plus` (Extends `LpTreeL2Plus` with `simMonoPin`) -/
 
+/-- Subdivision and reduction tree for a simultaneous family of interval inequalities. -/
 inductive SimTreeL2Plus where
   | k2t (tags : Nat) (sqrts : List QR) : SimTreeL2Plus
   | quad (tags : Nat) (sqrts : List QR) : SimTreeL2Plus

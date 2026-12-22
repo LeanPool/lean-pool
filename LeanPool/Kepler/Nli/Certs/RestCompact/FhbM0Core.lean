@@ -130,10 +130,12 @@ theorem checkFhbM0TreeAnalytic56_z2Split_eq
 
 /-! ## 4. Kernel Negative & Positive Self-Tests -/
 
+/-- Six-coordinate rational domain for upstream entry `testBoxInner`. -/
 noncomputable def testBoxInner : CBox6 :=
   ⟨vec6 ⟨521, 199⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩,
    vec6 ⟨521, 199⟩ ⟨421, 199⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨421, 199⟩⟩
 
+/-- Six-coordinate rational domain for upstream entry `testBoxOuter`. -/
 noncomputable def testBoxOuter : CBox6 :=
   ⟨vec6 ⟨63, 24⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩,
    vec6 ⟨63, 24⟩ ⟨12, 4⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨12, 4⟩⟩

@@ -459,6 +459,7 @@ private theorem checkContactsKilledS7A_exists {cInfos : List CVertInfo} {m pClos
 
 /-! ## §3 Stack Invariant & Split Soundness (`runSplitS7A_sound`) -/
 
+/-- Each replay frame satisfies the completion invariant with azimuth bounds enabled. -/
 def StackAllDoneS7Azim (maxFace : ℕ) (arch : List (List (List ℕ))) : List StaticDagFrame → Prop
   | [] => True
   | .todo P :: rest => CertifiedS7Azim maxFace arch P ∧ StackAllDoneS7Azim maxFace arch rest

@@ -48,6 +48,7 @@ noncomputable def facePerim3 (st : LpGeoState) (fi : Nat) : ℝ :=
     (st.ctx.h a)
   | _ => 0
 
+/-- Relate the dynamic branch flags and bounds to the geometric state. -/
 structure DenseDynValid (st : LpGeoState) (dgc : DenseGraphCache) (dps : DenseDynState) : Prop where
   ynGe218_spec  : ∀ v < 32, bitTest dps.ynGe218 v = true → (2.18 : ℝ) ≤ ‖st.ctx.h v‖
   ynLe218_spec  : ∀ v < 32, bitTest dps.ynLe218 v = true → ‖st.ctx.h v‖ ≤ (2.18 : ℝ)

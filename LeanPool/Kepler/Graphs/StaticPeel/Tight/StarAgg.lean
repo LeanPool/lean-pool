@@ -31,12 +31,19 @@ open Kepler.Text.LP.GeoCore.Ineq106 (deltaY_pos_of_Icc_252 y4pFan_ge_252_of_card
 /-- Pure real-arithmetic cyclic node-star data at a degree-`k` vertex of a contravening fan. -/
 structure StarData (k : ℕ) where
   hk : 1 ≤ k
+  /-- y-coordinate component at index 1. -/
   y1 : ℝ
+  /-- Radial length at the adjacent vertex in cyclic order. -/
   u : Fin k → ℝ
+  /-- Edge length from the central vertex to its neighbor in cyclic order. -/
   e : Fin k → ℝ
+  /-- Azimuth of the incident face at the central vertex. -/
   a : Fin k → ℝ
+  /-- Squander of the incident face. -/
   t : Fin k → ℝ
+  /-- Weighted azimuth of the incident face. -/
   r : Fin k → ℝ
+  /-- Length of the face boundary cycle. -/
   flen : Fin k → ℕ
   hy1 : 2 ≤ y1 ∧ y1 ≤ 2.52
   hu : ∀ i, 2 ≤ u i ∧ u i ≤ 2.52
@@ -708,14 +715,23 @@ def starBTame (p q : ℕ) : ℝ :=
 
 /-- Plain non-dependent scalar summary of a `StarData k`. -/
 structure StarAggData where
+  /-- Number of incident triangular faces. -/
   p : ℕ
+  /-- Number of incident quadrilateral faces. -/
   q : ℕ
+  /-- Number of incident pentagonal faces. -/
   r : ℕ
+  /-- Total squander over incident triangles. -/
   T3 : ℝ
+  /-- Total squander over incident quadrilaterals. -/
   T4 : ℝ
+  /-- Total squander over incident pentagons. -/
   T5 : ℝ
+  /-- Total azimuth over incident triangles. -/
   A3 : ℝ
+  /-- Total azimuth over incident quadrilaterals. -/
   A4 : ℝ
+  /-- Total azimuth over incident pentagons. -/
   A5 : ℝ
   hT3nn : 0 ≤ T3
   hT4nn : 0 ≤ T4

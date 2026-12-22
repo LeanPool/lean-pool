@@ -24,6 +24,8 @@ namespace Kepler.Text.LP.DenseCore.Fleet.MxGG03_154005963125
 
 open Kepler.Text.LP.DenseCore.Core
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_G03_154005963125`. -/
 @[expose] noncomputable def L_G03_154005963125 : List (List Nat) := [[0, 1, 2, 3], [0, 3, 4, 5], [4, 3, 2], [1, 0, 6], [6, 0, 5], [4, 2, 7], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 6], [5, 4, 10], [10, 4, 7], [6, 5, 11], [11, 5, 10], [9, 6, 11], [10, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 11], [11, 10, 12]]
 
 private noncomputable def fs_0 : DenseFaceState := (((DenseFaceState.root L_G03_154005963125).stepQuad 0 1 2 3 1).stepQuad 0 3 4 5 1)
@@ -477,9 +479,12 @@ private noncomputable def certC_G03_154005963125 : DenseTreeCertC := nd_c_37
 private theorem okC_G03_154005963125 : checkDenseTreeP L_G03_154005963125 certC_G03_154005963125 =
     true :=
   nd_p_37
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_G03_154005963125`. -/
 noncomputable def cert_G03_154005963125 : DenseTreeCert := certC_G03_154005963125.toDenseTreeCert
 theorem ok_G03_154005963125 : checkDenseTree L_G03_154005963125 cert_G03_154005963125 = true :=
   checkDenseTreeP_sound L_G03_154005963125 certC_G03_154005963125 okC_G03_154005963125
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry `graphs`. -/
 @[expose] noncomputable def graphs : List (List (List Nat)) := [L_G03_154005963125]
 
 end Kepler.Text.LP.DenseCore.Fleet.MxGG03_154005963125

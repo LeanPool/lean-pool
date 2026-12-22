@@ -35,32 +35,53 @@ open Kepler.Nli.Engines.LpCompact (SI siNeg siDbl wAbs siInflate siAdd siSub siM
 
 /-! ## 1. Exact `2^-56` `SI` Constants -/
 
+/-- Fixed-point enclosure of half of π. -/
 def siPi2 : SI := .pos 113187804032455044 113187804032455045
+/-- Fixed-point enclosure of a quarter of π. -/
 def siPi4 : SI := .pos 56593902016227522 56593902016227523
+/-- Fixed-point enclosure of eight times the packing constant mm1. -/
 def si8Mm1 : SI := .pos 583424877518364384 583424912509532049
+/-- Fixed-point enclosure of four times mm1 divided by π. -/
 def si4Mm1Pi : SI := .pos 92854953177363685 92854958754621464
+/-- Fixed-point enclosure of the constant coefficient in the cutoff function. -/
 def siGchi0 : SI := .pos 70255454806503499 70255465132911015
+/-- Fixed-point enclosure of the linear coefficient in the cutoff function. -/
 def siGchi1 : SI := .pos 8968053024488273 8968054909071502
+/-- Fixed-point interval enclosing 2. -/
 def siTwo56 : SI := .pos (Nat.shiftLeft 2 56) (Nat.shiftLeft 2 56)
+/-- Fixed-point interval enclosing 3. -/
 def siThree56 : SI := .pos (Nat.shiftLeft 3 56) (Nat.shiftLeft 3 56)
+/-- Fixed-point interval enclosing 4. -/
 def siFour56 : SI := .pos (Nat.shiftLeft 4 56) (Nat.shiftLeft 4 56)
+/-- Fixed-point interval enclosing one half. -/
 def siHalf56 : SI := .pos (Nat.shiftLeft 1 55) (Nat.shiftLeft 1 55)
+/-- Fixed-point interval enclosing negative one half. -/
 def siNegHalf56 : SI := .neg (Nat.shiftLeft 1 55) (Nat.shiftLeft 1 55)
+/-- Fixed-point interval enclosing negative one. -/
 def siNegOne56 : SI := .neg pSNat56 pSNat56
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `siOne12`. -/
 noncomputable def siOne12 : SI := siPackQR56 ⟨1, 11⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `siOne24`. -/
 noncomputable def siOne24 : SI := siPackQR56 ⟨1, 23⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `siOne12K`. -/
 noncomputable def siOne12K : SI := siPackQR56K ⟨1, 11⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `siOne24K`. -/
 noncomputable def siOne24K : SI := siPackQR56K ⟨1, 23⟩
 
 /-! ## 2. Flat 2D Box (`SBox2`) & 6-Field Flat 2D Taylor Jet (`SJet2`) -/
 
 /-- Flat 4-field 2D box (`c0, c1` midpoints, `w0, w1` radii at `2^-56`). -/
 structure SBox2 where
+  /-- Midpoint enclosure for coordinate 0. -/
   c0 : SI
+  /-- Midpoint enclosure for coordinate 1. -/
   c1 : SI
+  /-- Half-width bound for coordinate 0. -/
   w0 : Nat
+  /-- Half-width bound for coordinate 1. -/
   w1 : Nat
 
+/-- Prepare the midpoint and half-width data for the two-coordinate box. -/
 @[inline] noncomputable def mkSBox2 (b : CBox2) : SBox2 :=
   ⟨siPackQR56 (qrMid (b.lo 0) (b.hi 0)),
    siPackQR56 (qrMid (b.lo 1) (b.hi 1)),
@@ -73,17 +94,21 @@ inductive SJet2 where
   | lin   (v g0 g1 : SI)
   | full  (v g0 g1 e00 e10 e11 : SI)
 
+/-- Value enclosure at the midpoint. -/
 @[inline] def SJet2.val (A : SJet2) : SI :=
   SJet2.casesOn A (fun v => v) (fun v _ _ => v) (fun v _ _ _ _ _ => v)
 
 /-! ## 3. Spec Evaluator (`noncomputable`, used by `PJet2Flat56Sound`) -/
 
+/-- Half-width-weighted bound on the first second-derivative row. -/
 @[inline] noncomputable def s2Row0 (w0 w1 : Nat) (e00 e10 : SI) : Nat :=
   natCeilShift56 (wAbs w0 e00 + wAbs w1 e10)
 
+/-- Half-width-weighted bound on the second second-derivative row. -/
 @[inline] noncomputable def s2Row1 (w0 w1 : Nat) (e10 e11 : SI) : Nat :=
   natCeilShift56 (wAbs w0 e10 + wAbs w1 e11)
 
+/-- Enlarge the enclosure by an outward error allowance. -/
 @[inline] noncomputable def s2Infl (box : SBox2) : SJet2 → Nat
   | .const _ => 0
   | .lin _ g0 g1 => natCeilShift56 (wAbs box.w0 g0 + wAbs box.w1 g1)
@@ -92,18 +117,21 @@ inductive SJet2 where
       natCeilShift57 (box.w0 * s2Row0 box.w0 box.w1 e00 e10 +
                       box.w1 * s2Row1 box.w0 box.w1 e10 e11)
 
+/-- Add the constant to the midpoint enclosure. -/
 @[inline] noncomputable def s2AddC (A : SJet2) (c : SI) : SJet2 :=
   match A with
   | .const v => .const (siAdd v c)
   | .lin v g0 g1 => .lin (siAdd v c) g0 g1
   | .full v g0 g1 e00 e10 e11 => .full (siAdd v c) g0 g1 e00 e10 e11
 
+/-- Negate each value and derivative enclosure. -/
 @[inline] noncomputable def s2Neg (A : SJet2) : SJet2 :=
   match A with
   | .const v => .const (siNeg v)
   | .lin v g0 g1 => .lin (siNeg v) (siNeg g0) (siNeg g1)
   | .full v g0 g1 e00 e10 e11 => .full (siNeg v) (siNeg g0) (siNeg g1) (siNeg e00) (siNeg e10) (siNeg e11)
 
+/-- Add the value and derivative enclosures componentwise. -/
 noncomputable def s2Add : SJet2 → SJet2 → SJet2
   | .const av, .const bv => .const (siAdd av bv)
   | .const av, .lin bv bg0 bg1 => .lin (siAdd av bv) bg0 bg1
@@ -119,6 +147,7 @@ noncomputable def s2Add : SJet2 → SJet2 → SJet2
       .full (siAdd av bv) (siAdd ag0 bg0) (siAdd ag1 bg1)
         (siAdd a00 b00) (siAdd a10 b10) (siAdd a11 b11)
 
+/-- Subtract the value and derivative enclosures componentwise. -/
 noncomputable def s2Sub : SJet2 → SJet2 → SJet2
   | .const av, .const bv => .const (siSub av bv)
   | .const av, .lin bv bg0 bg1 => .lin (siSub av bv) (siNeg bg0) (siNeg bg1)
@@ -135,6 +164,7 @@ noncomputable def s2Sub : SJet2 → SJet2 → SJet2
       .full (siSub av bv) (siSub ag0 bg0) (siSub ag1 bg1)
         (siSub a00 b00) (siSub a10 b10) (siSub a11 b11)
 
+/-- Scale the jet by the constant interval factor. -/
 noncomputable def s2MulK (A : SJet2) (c : SI) : SJet2 :=
   match c with
   | .zero => .const .zero
@@ -146,9 +176,11 @@ noncomputable def s2MulK (A : SJet2) (c : SI) : SJet2 :=
         .full (siMul56 av c) (siMul56 g0 c) (siMul56 g1 c)
           (siMul56 e00 c) (siMul56 e10 c) (siMul56 e11 c)
 
+/-- Square a two-variable Taylor jet and enclose its Hessian terms. -/
 @[inline] noncomputable def s2SqE (VA ae pai paj : SI) : SI :=
   siDbl (siAdd (siMul56 ae VA) (siMul56 pai paj))
 
+/-- Compute a square with the differentiated square rule. -/
 noncomputable def s2Sqr (box : SBox2) : SJet2 → SJet2
   | .const v => .const (siMul56 v v)
   | .lin v g0 g1 =>
@@ -164,13 +196,16 @@ noncomputable def s2Sqr (box : SBox2) : SJet2 → SJet2
       .full (siMul56 v v) (siDbl (siMul56 g0 v)) (siDbl (siMul56 g1 v))
         (s2SqE VA e00 p0 p0) (s2SqE VA e10 p1 p0) (s2SqE VA e11 p1 p1)
 
+/-- Multiply two Taylor jets and bound the product-rule Hessian terms. -/
 @[inline] noncomputable def s2MulE (VA VB ae be pai paj pbi pbj : SI) : SI :=
   siAdd (siAdd (siMul56 be VA) (siMul56 pbi paj))
         (siAdd (siMul56 ae VB) (siMul56 pai pbj))
 
+/-- Multiply a Taylor jet by an affine jet using its zero Hessian. -/
 @[inline] noncomputable def s2MulELin (pai paj pbi pbj : SI) : SI :=
   siAdd (siMul56 pbi paj) (siMul56 pai pbj)
 
+/-- Multiply jets using interval enclosures of the product derivatives. -/
 noncomputable def s2Mul (box : SBox2) : SJet2 → SJet2 → SJet2
   | .const av, B => s2MulK B av
   | A, .const bv => s2MulK A bv
@@ -232,12 +267,14 @@ noncomputable def s2Mul (box : SBox2) : SJet2 → SJet2 → SJet2
     (siAdd (siMul56 s0 p1) (siMul56 e10 uFb))
     (siAdd (siMul56 s1 p1) (siMul56 e11 uFb))
 
+/-- Compose a jet with a scalar function when the input jet is affine. -/
 @[inline] noncomputable def s2UnaryLin (g0 g1 : SI) (uV uFv uSb : SI) : SJet2 :=
   let s0 := siMul56 g0 uSb
   let s1 := siMul56 g1 uSb
   .full uV (siMul56 g0 uFv) (siMul56 g1 uFv)
     (siMul56 s0 g0) (siMul56 s0 g1) (siMul56 s1 g1)
 
+/-- Enclose the reciprocal jet on the positive input domain. -/
 noncomputable def s2InvPos (box : SBox2) : SJet2 → Option SJet2
   | .const v => match siInvPos56 v with | some r => some (.const r) | none => none
   | .lin v g0 g1 =>
@@ -259,6 +296,7 @@ noncomputable def s2InvPos (box : SBox2) : SJet2 → Option SJet2
             (siNeg (siMul56 invV invV)) (siNeg invB2) (siDbl (siMul56 invB2 invB)))
       | _, _ => none
 
+/-- Enclose the square-root jet using the supplied root bounds. -/
 noncomputable def s2Sqrt (box : SBox2) (p0 p1 p2 p3 : QR) : SJet2 → Option SJet2
   | .const v =>
       match siSqrtBr56 v p0 p1, siSqrtBr56 v p2 p3 with
@@ -289,6 +327,7 @@ noncomputable def s2Sqrt (box : SBox2) (p0 p1 p2 p3 : QR) : SJet2 → Option SJe
           | _, _, _ => none
       | _, _ => none
 
+/-- Enclose the arctangent jet using interval derivative bounds. -/
 noncomputable def s2Atan (box : SBox2) : SJet2 → SJet2
   | .const v => .const (siAtanValue56 v)
   | .lin v g0 g1 =>
@@ -302,6 +341,7 @@ noncomputable def s2Atan (box : SBox2) : SJet2 → SJet2
       s2UnaryFull g0 g1 e00 e10 e11 r0 r1
         (siAtanValue56 v) (siAtanFirst56 v) (siAtanFirst56 VB) (siCapTight56 VB)
 
+/-- Check the slack requirement for the two-coordinate interval jet. -/
 @[inline] noncomputable def s2SlackOk (box : SBox2) (root : SJet2) : Bool :=
   match root.val with
   | .pos lo _ => decide (s2Infl box root < lo)
@@ -311,42 +351,74 @@ noncomputable def s2Atan (box : SBox2) : SJet2 → SJet2
 
 /-- Batch-prepacked `Poly2D` coefficients at `2^-56` (split into `≤ 6`-field structs). -/
 structure PackedPoly2D_01 where
+  /-- Expansion center for the polynomial in the first variable edge length. -/
   m1 : SI
+  /-- Expansion center for the polynomial in the second variable edge length. -/
   m4 : SI
+  /-- Coefficient or derivative enclosure at bidegree (0, 0). -/
   c00 : SI
+  /-- Coefficient or derivative enclosure at bidegree (1, 0). -/
   c10 : SI
+  /-- Coefficient or derivative enclosure at bidegree (0, 1). -/
   c01 : SI
 
+/-- Packed quadratic and cubic coefficient fields used by the polynomial evaluator. -/
 structure PackedPoly2D_23 where
+  /-- Coefficient or derivative enclosure at bidegree (2, 0). -/
   c20 : SI
+  /-- Coefficient or derivative enclosure at bidegree (1, 1). -/
   c11 : SI
+  /-- Coefficient or derivative enclosure at bidegree (0, 2). -/
   c02 : SI
+  /-- Coefficient or derivative enclosure at bidegree (3, 0). -/
   c30 : SI
+  /-- Coefficient or derivative enclosure at bidegree (2, 1). -/
   c21 : SI
+  /-- Coefficient or derivative enclosure at bidegree (1, 2). -/
   c12 : SI
 
+/-- Packed cubic and quartic coefficient fields used by the polynomial evaluator. -/
 structure PackedPoly2D_34 where
+  /-- Coefficient or derivative enclosure at bidegree (0, 3). -/
   c03 : SI
+  /-- Coefficient or derivative enclosure at bidegree (4, 0). -/
   c40 : SI
+  /-- Coefficient or derivative enclosure at bidegree (3, 1). -/
   c31 : SI
+  /-- Coefficient or derivative enclosure at bidegree (2, 2). -/
   c22 : SI
+  /-- Coefficient or derivative enclosure at bidegree (1, 3). -/
   c13 : SI
+  /-- Coefficient or derivative enclosure at bidegree (0, 4). -/
   c04 : SI
 
+/-- Packed coefficients of total degree five. -/
 structure PackedPoly2D_5 where
+  /-- Coefficient or derivative enclosure at bidegree (5, 0). -/
   c50 : SI
+  /-- Coefficient or derivative enclosure at bidegree (4, 1). -/
   c41 : SI
+  /-- Coefficient or derivative enclosure at bidegree (3, 2). -/
   c32 : SI
+  /-- Coefficient or derivative enclosure at bidegree (2, 3). -/
   c23 : SI
+  /-- Coefficient or derivative enclosure at bidegree (1, 4). -/
   c14 : SI
+  /-- Coefficient or derivative enclosure at bidegree (0, 5). -/
   c05 : SI
 
+/-- Packed expansion centers and coefficient blocks grouped by degree. -/
 structure PackedPoly2D where
+  /-- Expansion centers and constant and linear polynomial coefficients. -/
   p01 : PackedPoly2D_01
+  /-- Quadratic and leading cubic polynomial coefficients. -/
   p23 : PackedPoly2D_23
+  /-- Remaining cubic and quartic polynomial coefficients. -/
   p34 : PackedPoly2D_34
+  /-- Quintic polynomial coefficients. -/
   p5  : PackedPoly2D_5
 
+/-- Convert rational polynomial coefficients to packed fixed-scale intervals. -/
 noncomputable def packPoly2D (p : Poly2D) : PackedPoly2D :=
   ⟨⟨siPackQR56 p.m1, siPackQR56 p.m4, siPackQR56 p.c00, siPackQR56 p.c10, siPackQR56 p.c01⟩,
    ⟨siPackQR56 p.c20, siPackQR56 p.c11, siPackQR56 p.c02, siPackQR56 p.c30, siPackQR56 p.c21,
@@ -355,40 +427,68 @@ noncomputable def packPoly2D (p : Poly2D) : PackedPoly2D :=
        siPackQR56 p.c04⟩,
    ⟨siPackQR56 p.c50, siPackQR56 p.c41, siPackQR56 p.c32, siPackQR56 p.c23, siPackQR56 p.c14, siPackQR56 p.c05⟩⟩
 
+/-- Enclosures of the four edge lengths held fixed over the two-coordinate box. -/
 structure PackedWings where
+  /-- y-coordinate component at index 1. -/
   y1 : SI
+  /-- y-coordinate component at index 2. -/
   y2 : SI
+  /-- y-coordinate component at index 4. -/
   y4 : SI
+  /-- y-coordinate component at index 5. -/
   y5 : SI
 
+/-- Enclosures of the squared values of the four fixed side edges. -/
 structure PackedWingsSq where
+  /-- x-coordinate component at index 1. -/
   x1 : SI
+  /-- x-coordinate component at index 2. -/
   x2 : SI
+  /-- x-coordinate component at index 4. -/
   x4 : SI
+  /-- x-coordinate component at index 5. -/
   x5 : SI
 
+/-- Dihedral coefficients for the four fixed side edges. -/
 structure PackedDihW where
+  /-- Scaled dihedral weight for fixed edge at wing index 1. -/
   w1 : SI
+  /-- Scaled dihedral weight for fixed edge at wing index 2. -/
   w2 : SI
+  /-- Scaled dihedral weight for fixed edge at wing index 4. -/
   w4 : SI
+  /-- Scaled dihedral weight for fixed edge at wing index 5. -/
   w5 : SI
 
+/-- Weight factors and dihedral branch flags common to the entire box. -/
 structure PackedOxScalars where
+  /-- Whether the edge at axis zero uses the affine dihedral weighting branch. -/
   lm0 : Bool
+  /-- Whether the edge at axis three uses the affine dihedral weighting branch. -/
   lm3 : Bool
+  /-- Scaled multiplier of the tetrahedron's volume term. -/
   cVol : SI
+  /-- Scaled constant term of the gamma-four expression. -/
   cBase : SI
+  /-- Negative scale of the gamma-four expression. -/
   negG : SI
+  /-- Additive coefficient of the selected dihedral angle. -/
   cB : SI
 
 /-- Batch-prepacked `Poly2DCfg` (ALL nested structs `≤ 6` fields!). -/
 structure PackedPoly2DCfg where
+  /-- Scalar factors and branch flags for the fixed configuration. -/
   sc   : PackedOxScalars
+  /-- Packed fixed wing edge lengths. -/
   wy   : PackedWings
+  /-- Packed squares of the fixed wing edge lengths. -/
   wx   : PackedWingsSq
+  /-- Dihedral weights for the fixed wing edges. -/
   wd   : PackedDihW
+  /-- Packed polynomial to subtract from the target formula. -/
   poly : PackedPoly2D
 
+/-- Pack the rational checker configuration and fixed wing data once per batch. -/
 noncomputable def packPoly2DCfg (cfg : Poly2DCfg) : PackedPoly2DCfg :=
   let cVol := if cfg.gHalf then siOne24 else siOne12
   let cG := if cfg.gHalf then siHalf56 else siOne56
@@ -402,6 +502,7 @@ noncomputable def packPoly2DCfg (cfg : Poly2DCfg) : PackedPoly2DCfg :=
    ⟨mkW y1, mkW y2, mkW y4, mkW y5⟩,
    packPoly2D cfg.poly⟩
 
+/-- Evaluate the dihedral angle as a two-coordinate interval jet. -/
 @[inline] noncomputable def evalDih2D (sb : SBox2) (S twoSqD : SJet2)
     (y1 x1 x2 x3 x4 x5 x6 : SJet2) (shifted : Bool) : Option SJet2 :=
   let d4 := s2Add (s2Mul sb (s2Sub x5 x3) (s2Sub x2 x6))
@@ -418,6 +519,7 @@ noncomputable def packPoly2DCfg (cfg : Poly2DCfg) : PackedPoly2DCfg :=
         | some inv1mt =>
             some (s2AddC (s2Atan sb (s2Mul sb (s2AddC t siOne56) inv1mt)) siPi4)
 
+/-- Add a scaled monomial to the interval Taylor model. -/
 @[inline] noncomputable def addMonSI (acc mon : SJet2) (c : SI) : SJet2 :=
   match c with
   | .zero => acc
@@ -436,6 +538,7 @@ noncomputable def evalPoly2DS2 (sb : SBox2) (p : PackedPoly2D) (y0 y3 : SJet2) :
   let q0 : SJet2 := s2AddC (s2Mul sb u4 (s2AddC (s2Mul sb u4 (s2AddC (s2Mul sb u4 (s2AddC (s2Mul sb u4 (addMonSI (.const p34.c04) u4 p5.c05)) p34.c03)) p23.c02)) p01.c01)) p01.c00
   s2Add q0 (s2Mul sb u1 (s2Add q1 (s2Mul sb u1 (s2Add q2 (s2Mul sb u1 (s2Add q3 (s2Mul sb u1 (s2Add q4 (s2Mul sb u1 q5)))))))))
 
+/-- Evaluate the Ox3q1h corner expression with packed interval parameters. -/
 noncomputable def evalOxCorner2DPacked (pk : PackedPoly2DCfg) (sb : SBox2) (lf : Leaf2D) : Option SJet2 :=
   let sc := pk.sc; let wy := pk.wy; let wx := pk.wx; let wd := pk.wd
   let y0 : SJet2 := if 0 < sb.w0 then .lin sb.c0 siOne56 .zero else .const sb.c0
@@ -482,6 +585,7 @@ noncomputable def evalOxCorner2DPacked (pk : PackedPoly2DCfg) (sb : SBox2) (lf :
         some (s2Sub acc (evalPoly2DS2 sb pk.poly y0 y3))
     | _, _, _, _, _, _ => none
 
+/-- Check the interval inequality on a terminal two-coordinate box. -/
 noncomputable def checkLeaf2DPackedSpec (pk : PackedPoly2DCfg) (root : CBox2) (lf : Leaf2D) : Bool :=
   let b := leaf2DBox lf
   box2SubB b root &&
@@ -493,18 +597,22 @@ noncomputable def checkLeaf2DPackedSpec (pk : PackedPoly2DCfg) (root : CBox2) (l
 
 /-! ## 5. Kernel-Specialized 2D Evaluator (`FlatCoreV2Kernel`, Zero `match` / `if`) -/
 
+/-- Prepare the midpoint and half-width data for the two-coordinate box. -/
 @[inline] noncomputable def mkSBox2K (b : CBox2) : SBox2 :=
   ⟨siPackQR56K (qrMid (b.lo 0) (b.hi 0)),
    siPackQR56K (qrMid (b.lo 1) (b.hi 1)),
    packQRUpNat56K (qrRad (b.lo 0) (b.hi 0)),
    packQRUpNat56K (qrRad (b.lo 1) (b.hi 1))⟩
 
+/-- Half-width-weighted bound on the first second-derivative row. -/
 @[inline] noncomputable def s2Row0K (w0 w1 : Nat) (e00 e10 : SI) : Nat :=
   natCeilShift56K (Nat.add (wAbsK w0 e00) (wAbsK w1 e10))
 
+/-- Half-width-weighted bound on the second second-derivative row. -/
 @[inline] noncomputable def s2Row1K (w0 w1 : Nat) (e10 e11 : SI) : Nat :=
   natCeilShift56K (Nat.add (wAbsK w0 e10) (wAbsK w1 e11))
 
+/-- Enlarge the enclosure by an outward error allowance. -/
 @[inline] noncomputable def s2InflK (box : SBox2) (A : SJet2) : Nat :=
   SJet2.casesOn A
     (fun _ => Nat.zero)
@@ -514,18 +622,21 @@ noncomputable def checkLeaf2DPackedSpec (pk : PackedPoly2DCfg) (root : CBox2) (l
         (natCeilShift57K (Nat.add (Nat.mul box.w0 (s2Row0K box.w0 box.w1 e00 e10))
                                   (Nat.mul box.w1 (s2Row1K box.w0 box.w1 e10 e11)))))
 
+/-- Add the constant to the midpoint enclosure. -/
 @[inline] noncomputable def s2AddCK (A : SJet2) (c : SI) : SJet2 :=
   SJet2.casesOn A
     (fun v => .const (siAddK v c))
     (fun v g0 g1 => .lin (siAddK v c) g0 g1)
     (fun v g0 g1 e00 e10 e11 => .full (siAddK v c) g0 g1 e00 e10 e11)
 
+/-- Negate each value and derivative enclosure. -/
 @[inline] noncomputable def s2NegK (A : SJet2) : SJet2 :=
   SJet2.casesOn A
     (fun v => .const (siNegK v))
     (fun v g0 g1 => .lin (siNegK v) (siNegK g0) (siNegK g1))
     (fun v g0 g1 e00 e10 e11 => .full (siNegK v) (siNegK g0) (siNegK g1) (siNegK e00) (siNegK e10) (siNegK e11))
 
+/-- Add the value and derivative enclosures componentwise. -/
 noncomputable def s2AddK (A B : SJet2) : SJet2 :=
   SJet2.casesOn A
     (fun av => SJet2.casesOn B
@@ -543,6 +654,7 @@ noncomputable def s2AddK (A B : SJet2) : SJet2 :=
         .full (siAddK av bv) (siAddK ag0 bg0) (siAddK ag1 bg1)
           (siAddK a00 b00) (siAddK a10 b10) (siAddK a11 b11)))
 
+/-- Subtract the value and derivative enclosures componentwise. -/
 noncomputable def s2SubK (A B : SJet2) : SJet2 :=
   SJet2.casesOn A
     (fun av => SJet2.casesOn B
@@ -561,6 +673,7 @@ noncomputable def s2SubK (A B : SJet2) : SJet2 :=
         .full (siSubK av bv) (siSubK ag0 bg0) (siSubK ag1 bg1)
           (siSubK a00 b00) (siSubK a10 b10) (siSubK a11 b11)))
 
+/-- Scale the jet by the constant interval factor. -/
 noncomputable def s2MulKK (A : SJet2) (c : SI) : SJet2 :=
   SI.casesOn c (.const .zero)
     (fun _ _ => SJet2.casesOn A
@@ -582,9 +695,11 @@ noncomputable def s2MulKK (A : SJet2) (c : SI) : SJet2 :=
         .full (siMul56K av c) (siMul56K g0 c) (siMul56K g1 c)
           (siMul56K e00 c) (siMul56K e10 c) (siMul56K e11 c)))
 
+/-- Square a two-variable Taylor jet and enclose its Hessian terms. -/
 @[inline] noncomputable def s2SqEK (VA ae pai paj : SI) : SI :=
   siDblK (siAddK (siMul56K ae VA) (siMul56K pai paj))
 
+/-- Compute a square with the differentiated square rule. -/
 noncomputable def s2SqrK (box : SBox2) (A : SJet2) : SJet2 :=
   SJet2.casesOn A
     (fun v => .const (siMul56K v v))
@@ -601,13 +716,16 @@ noncomputable def s2SqrK (box : SBox2) (A : SJet2) : SJet2 :=
       .full (siMul56K v v) (siDblK (siMul56K g0 v)) (siDblK (siMul56K g1 v))
         (s2SqEK VA e00 p0 p0) (s2SqEK VA e10 p1 p0) (s2SqEK VA e11 p1 p1))
 
+/-- Multiply two Taylor jets and bound the product-rule Hessian terms. -/
 @[inline] noncomputable def s2MulEK (VA VB ae be pai paj pbi pbj : SI) : SI :=
   siAddK (siAddK (siMul56K be VA) (siMul56K pbi paj))
          (siAddK (siMul56K ae VB) (siMul56K pai pbj))
 
+/-- Multiply a Taylor jet by an affine jet using its zero Hessian. -/
 @[inline] noncomputable def s2MulELinK (pai paj pbi pbj : SI) : SI :=
   siAddK (siMul56K pbi paj) (siMul56K pai pbj)
 
+/-- Multiply jets using interval enclosures of the product derivatives. -/
 noncomputable def s2MulJetK (box : SBox2) (A B : SJet2) : SJet2 :=
   SJet2.casesOn A
     (fun av => s2MulKK B av)
@@ -662,6 +780,7 @@ noncomputable def s2MulJetK (box : SBox2) (A B : SJet2) : SJet2 :=
           (s2MulEK VA VB a10 b10 pa1 pa0 pb1 pb0)
           (s2MulEK VA VB a11 b11 pa1 pa1 pb1 pb1)))
 
+/-- Use the full second-order chain rule to compose the jet with a scalar function. -/
 @[inline] noncomputable def s2UnaryFullK (g0 g1 e00 e10 e11 : SI) (r0 r1 : Nat) (uV uFv uFb uSb : SI) : SJet2 :=
   let p0 := siInflateK g0 r0
   let p1 := siInflateK g1 r1
@@ -672,12 +791,14 @@ noncomputable def s2MulJetK (box : SBox2) (A B : SJet2) : SJet2 :=
     (siAddK (siMul56K s0 p1) (siMul56K e10 uFb))
     (siAddK (siMul56K s1 p1) (siMul56K e11 uFb))
 
+/-- Compose a jet with a scalar function when the input jet is affine. -/
 @[inline] noncomputable def s2UnaryLinK (g0 g1 : SI) (uV uFv uSb : SI) : SJet2 :=
   let s0 := siMul56K g0 uSb
   let s1 := siMul56K g1 uSb
   .full uV (siMul56K g0 uFv) (siMul56K g1 uFv)
     (siMul56K s0 g0) (siMul56K s0 g1) (siMul56K s1 g1)
 
+/-- Enclose the reciprocal jet on the positive input domain. -/
 noncomputable def s2InvPosK (box : SBox2) (A : SJet2) : Option SJet2 :=
   SJet2.casesOn A
     (fun v => Option.casesOn (siInvPos56K v) none (fun r => some (.const r)))
@@ -698,6 +819,7 @@ noncomputable def s2InvPosK (box : SBox2) (A : SJet2) : Option SJet2 :=
           some (s2UnaryFullK g0 g1 e00 e10 e11 r0 r1 invV
             (siNegK (siMul56K invV invV)) (siNegK invB2) (siDblK (siMul56K invB2 invB))))
 
+/-- Enclose the square-root jet using the supplied root bounds. -/
 noncomputable def s2SqrtK (box : SBox2) (p0 p1 p2 p3 : QR) (A : SJet2) : Option SJet2 :=
   SJet2.casesOn A
     (fun v =>
@@ -727,6 +849,7 @@ noncomputable def s2SqrtK (box : SBox2) (p0 p1 p2 p3 : QR) (A : SJet2) : Option 
               Option.casesOn (siInvPos56K (siDblK VB)) none fun inv2VB =>
                 some (s2UnaryFullK g0 g1 e00 e10 e11 r0 r1 uV uFv uFb (siNegK (siMul56K uFb inv2VB))))
 
+/-- Enclose the arctangent jet using interval derivative bounds. -/
 noncomputable def s2AtanK (box : SBox2) (A : SJet2) : SJet2 :=
   SJet2.casesOn A
     (fun v => .const (siAtanValue56K v))
@@ -741,12 +864,14 @@ noncomputable def s2AtanK (box : SBox2) (A : SJet2) : SJet2 :=
       s2UnaryFullK g0 g1 e00 e10 e11 r0 r1
         (siAtanValue56K v) (siAtanFirst56K v) (siAtanFirst56K VB) (siCapTight56K VB))
 
+/-- Check the slack requirement for the two-coordinate interval jet. -/
 @[inline] noncomputable def s2SlackOkK (box : SBox2) (root : SJet2) : Bool :=
   SI.casesOn root.val false
     (fun lo _ => Nat.ble (Nat.add (s2InflK box root) (Nat.succ Nat.zero)) lo)
     (fun _ _ => false)
     (fun _ _ => false)
 
+/-- Convert rational polynomial coefficients to packed fixed-scale intervals. -/
 noncomputable def packPoly2DK (p : Poly2D) : PackedPoly2D :=
   ⟨⟨siPackQR56K p.m1, siPackQR56K p.m4, siPackQR56K p.c00, siPackQR56K p.c10, siPackQR56K p.c01⟩,
    ⟨siPackQR56K p.c20, siPackQR56K p.c11, siPackQR56K p.c02, siPackQR56K p.c30, siPackQR56K p.c21,
@@ -755,6 +880,7 @@ noncomputable def packPoly2DK (p : Poly2D) : PackedPoly2D :=
        siPackQR56K p.c04⟩,
    ⟨siPackQR56K p.c50, siPackQR56K p.c41, siPackQR56K p.c32, siPackQR56K p.c23, siPackQR56K p.c14, siPackQR56K p.c05⟩⟩
 
+/-- Compute the checker-ready packed configuration for a leaf batch. -/
 noncomputable def packPoly2DCfgK (cfg : Poly2DCfg) : PackedPoly2DCfg :=
   let cVol := Bool.casesOn cfg.gHalf siOne12K siOne24K
   let cG := Bool.casesOn cfg.gHalf siOne56 siHalf56
@@ -768,6 +894,7 @@ noncomputable def packPoly2DCfgK (cfg : Poly2DCfg) : PackedPoly2DCfg :=
    ⟨mkW y1, mkW y2, mkW y4, mkW y5⟩,
    packPoly2DK cfg.poly⟩
 
+/-- Evaluate the dihedral angle as a two-coordinate interval jet. -/
 @[inline] noncomputable def evalDih2DK (sb : SBox2) (S twoSqD : SJet2)
     (y1 x1 x2 x3 x4 x5 x6 : SJet2) (shifted : Bool) : Option SJet2 :=
   let d4 := s2AddK (s2MulJetK sb (s2SubK x5 x3) (s2SubK x2 x6))
@@ -779,12 +906,14 @@ noncomputable def packPoly2DCfgK (cfg : Poly2DCfg) : PackedPoly2DCfg :=
       (Option.casesOn (s2InvPosK sb (s2SubK (.const siOne56) t)) none fun inv1mt =>
         some (s2AddCK (s2AtanK sb (s2MulJetK sb (s2AddCK t siOne56) inv1mt)) siPi4))
 
+/-- Add a scaled monomial to the interval Taylor model. -/
 @[inline] noncomputable def addMonSIK (acc mon : SJet2) (c : SI) : SJet2 :=
   SI.casesOn c acc
     (fun _ _ => s2AddK acc (s2MulKK mon c))
     (fun _ _ => s2AddK acc (s2MulKK mon c))
     (fun _ _ => s2AddK acc (s2MulKK mon c))
 
+/-- Evaluate the packed polynomial as a second-order two-variable Taylor jet. -/
 noncomputable def evalPoly2DS2K (sb : SBox2) (p : PackedPoly2D) (y0 y3 : SJet2) : SJet2 :=
   let p01 := p.p01; let p23 := p.p23; let p34 := p.p34; let p5 := p.p5
   let u1 := s2SubK y0 (.const p01.m1)
@@ -797,6 +926,7 @@ noncomputable def evalPoly2DS2K (sb : SBox2) (p : PackedPoly2D) (y0 y3 : SJet2) 
   let q0 : SJet2 := s2AddCK (s2MulJetK sb u4 (s2AddCK (s2MulJetK sb u4 (s2AddCK (s2MulJetK sb u4 (s2AddCK (s2MulJetK sb u4 (addMonSIK (.const p34.c04) u4 p5.c05)) p34.c03)) p23.c02)) p01.c01)) p01.c00
   s2AddK q0 (s2MulJetK sb u1 (s2AddK q1 (s2MulJetK sb u1 (s2AddK q2 (s2MulJetK sb u1 (s2AddK q3 (s2MulJetK sb u1 (s2AddK q4 (s2MulJetK sb u1 q5)))))))))
 
+/-- Evaluate the Ox3q1h corner expression with packed interval parameters. -/
 noncomputable def evalOxCorner2DPackedK (pk : PackedPoly2DCfg) (sb : SBox2) (lf : Leaf2D) : Option SJet2 :=
   let sc := pk.sc; let wy := pk.wy; let wx := pk.wx; let wd := pk.wd
   let y0 : SJet2 := Bool.casesOn (Nat.ble (Nat.succ Nat.zero) sb.w0) (.const sb.c0) (.lin sb.c0 siOne56 .zero)
@@ -841,6 +971,7 @@ noncomputable def evalOxCorner2DPackedK (pk : PackedPoly2DCfg) (sb : SBox2) (lf 
                 let acc := s2AddK acc (s2MulKK d5 wd.w5)
                 some (s2SubK acc (evalPoly2DS2K sb pk.poly y0 y3))
 
+/-- Check the interval inequality on a terminal two-coordinate box. -/
 noncomputable def checkLeaf2DPackedK (pk : PackedPoly2DCfg) (root : CBox2) (lf : Leaf2D) : Bool :=
   let b := leaf2DBox lf
   Bool.casesOn (box2SubB b root) false
@@ -848,18 +979,22 @@ noncomputable def checkLeaf2DPackedK (pk : PackedPoly2DCfg) (root : CBox2) (lf :
       (let sb := mkSBox2K b
        Option.casesOn (evalOxCorner2DPackedK pk sb lf) false (fun r => s2SlackOkK sb r)))
 
+/-- Check each terminal interval certificate in the supplied batch. -/
 noncomputable def checkLeaf2DBatchListK (pk : PackedPoly2DCfg) (root : CBox2) : List Leaf2D → Bool
   | [] => true
   | lf :: rest => Bool.casesOn (checkLeaf2DPackedK pk root lf) false (checkLeaf2DBatchListK pk root rest)
 
 /-! ## 6. Public 2D Leaf & Batch Checkers (Routed to Kernel Twins) -/
 
+/-- Check the interval inequality on a terminal two-coordinate box. -/
 noncomputable def checkLeaf2DPacked (pk : PackedPoly2DCfg) (root : CBox2) (lf : Leaf2D) : Bool :=
   checkLeaf2DPackedK pk root lf
 
+/-- Validate a two-dimensional leaf with the 56-bit fixed-scale Taylor evaluator. -/
 noncomputable def checkLeaf2DFlat56 (cfg : Poly2DCfg) (root : CBox2) (lf : Leaf2D) : Bool :=
   checkLeaf2DPackedK (packPoly2DCfgK cfg) root lf
 
+/-- Validate every leaf of the fixed-box batch with the packed Taylor evaluator. -/
 noncomputable def checkLeaf2DBatchFlat56 (cfg : Poly2DCfg) (root : CBox2) (leaves : List Leaf2D) : Bool :=
   checkLeaf2DBatchListK (packPoly2DCfgK cfg) root leaves
 

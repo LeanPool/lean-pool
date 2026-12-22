@@ -33,12 +33,15 @@ open Kepler.Nli.Engines.OxCompact
 
 /-- Exact rational `n / (d + 1)` with `gcd`-normalized arithmetic. -/
 structure RatQ where
+  /-- Integer numerator stored by the rational encoding. -/
   n : Int
+  /-- Natural denominator parameter stored by the rational encoding. -/
   d : Nat
   deriving DecidableEq, Repr
 
 namespace RatQ
 
+/-- Reduce numerator and denominator by their greatest common divisor. -/
 def norm (n : Int) (den : Nat) : RatQ :=
   if den == 0 then ⟨0, 0⟩
   else
@@ -46,22 +49,31 @@ def norm (n : Int) (den : Nat) : RatQ :=
     if g ≤ 1 then ⟨n, den - 1⟩
     else ⟨n / (g : Int), den / g - 1⟩
 
+/-- Convert the encoded rational to the reduced rational representation. -/
 def ofQR (q : QR) : RatQ := norm q.n (q.d + 1)
+/-- Exact interval or rational coefficient for of int. -/
 def ofInt (k : Int) : RatQ := ⟨k, 0⟩
+/-- Exact rational parameter for certificate replay for upstream entry `zero`. -/
 def zero : RatQ := ⟨0, 0⟩
+/-- Exact rational parameter for certificate replay for upstream entry `one`. -/
 def one : RatQ := ⟨1, 0⟩
 
+/-- Exact interval or rational coefficient for neg. -/
 def neg (a : RatQ) : RatQ := ⟨-a.n, a.d⟩
 
+/-- Add the rationals with a common denominator and reduce the result. -/
 def add (a b : RatQ) : RatQ :=
   norm (a.n * ((b.d : Int) + 1) + b.n * ((a.d : Int) + 1)) ((a.d + 1) * (b.d + 1))
 
+/-- Subtract the rationals with a common denominator and reduce the result. -/
 def sub (a b : RatQ) : RatQ :=
   norm (a.n * ((b.d : Int) + 1) - b.n * ((a.d : Int) + 1)) ((a.d + 1) * (b.d + 1))
 
+/-- Multiply numerators and denominators and normalize the rational product. -/
 def mul (a b : RatQ) : RatQ :=
   norm (a.n * b.n) ((a.d + 1) * (b.d + 1))
 
+/-- Divide the rationals, sending division by zero to zero. -/
 def div (a b : RatQ) : RatQ :=
   if b.n = 0 then ⟨0, 0⟩
   else if b.n < 0 then
@@ -69,8 +81,11 @@ def div (a b : RatQ) : RatQ :=
   else
     norm (a.n * ((b.d : Int) + 1)) ((a.d + 1) * b.n.natAbs)
 
+/-- Check positivity of the represented rational. -/
 def posB (a : RatQ) : Bool := decide (0 < a.n)
+/-- Compare two rationals by their cross products. -/
 def leB (a b : RatQ) : Bool := decide (a.n * ((b.d : Int) + 1) ≤ b.n * ((a.d : Int) + 1))
+/-- Check equality of the represented rationals by their cross products. -/
 def eqB (a b : RatQ) : Bool := decide (a.n * ((b.d : Int) + 1) = b.n * ((a.d : Int) + 1))
 
 end RatQ
@@ -79,30 +94,54 @@ end RatQ
 
 /-- Rational degree <= 5 polynomial in centered coordinates `(u1 = y1 - m1, u4 = y4 - m4)`. -/
 structure RPoly2D where
+  /-- Center for the variable associated with edge coordinate 1. -/
   m1  : RatQ
+  /-- Center for the variable associated with edge coordinate 4. -/
   m4  : RatQ
+  /-- Coefficient of the centered monomial of bidegree (0, 0). -/
   c00 : RatQ
+  /-- Coefficient of the centered monomial of bidegree (1, 0). -/
   c10 : RatQ
+  /-- Coefficient of the centered monomial of bidegree (0, 1). -/
   c01 : RatQ
+  /-- Coefficient of the centered monomial of bidegree (2, 0). -/
   c20 : RatQ
+  /-- Coefficient of the centered monomial of bidegree (1, 1). -/
   c11 : RatQ
+  /-- Coefficient of the centered monomial of bidegree (0, 2). -/
   c02 : RatQ
+  /-- Coefficient of the centered monomial of bidegree (3, 0). -/
   c30 : RatQ
+  /-- Coefficient of the centered monomial of bidegree (2, 1). -/
   c21 : RatQ
+  /-- Coefficient of the centered monomial of bidegree (1, 2). -/
   c12 : RatQ
+  /-- Coefficient of the centered monomial of bidegree (0, 3). -/
   c03 : RatQ
+  /-- Coefficient of the centered monomial of bidegree (4, 0). -/
   c40 : RatQ := RatQ.zero
+  /-- Coefficient of the centered monomial of bidegree (3, 1). -/
   c31 : RatQ := RatQ.zero
+  /-- Coefficient of the centered monomial of bidegree (2, 2). -/
   c22 : RatQ := RatQ.zero
+  /-- Coefficient of the centered monomial of bidegree (1, 3). -/
   c13 : RatQ := RatQ.zero
+  /-- Coefficient of the centered monomial of bidegree (0, 4). -/
   c04 : RatQ := RatQ.zero
+  /-- Coefficient of the centered monomial of bidegree (5, 0). -/
   c50 : RatQ := RatQ.zero
+  /-- Coefficient of the centered monomial of bidegree (4, 1). -/
   c41 : RatQ := RatQ.zero
+  /-- Coefficient of the centered monomial of bidegree (3, 2). -/
   c32 : RatQ := RatQ.zero
+  /-- Coefficient of the centered monomial of bidegree (2, 3). -/
   c23 : RatQ := RatQ.zero
+  /-- Coefficient of the centered monomial of bidegree (1, 4). -/
   c14 : RatQ := RatQ.zero
+  /-- Coefficient of the centered monomial of bidegree (0, 5). -/
   c05 : RatQ := RatQ.zero
 
+/-- Convert the centered bivariate coefficients to the reduced rational representation. -/
 def RPoly2D.ofPoly2D (p : Poly2D) : RPoly2D :=
   ⟨RatQ.ofQR p.m1, RatQ.ofQR p.m4,
    RatQ.ofQR p.c00, RatQ.ofQR p.c10, RatQ.ofQR p.c01,
@@ -208,6 +247,7 @@ def p2b5 (c0 c1 c2 c3 c4 c5 : RatQ) : RatQ × RatQ × RatQ × RatQ × RatQ × Ra
   let b5 := RatQ.add c0 (RatQ.add c1 (RatQ.add c2 (RatQ.add c3 (RatQ.add c4 c5))))
   (b0, b1, b2, b3, b4, b5)
 
+/-- Check positivity of the six coefficients. -/
 def allPos6 (q : RatQ × RatQ × RatQ × RatQ × RatQ × RatQ) : Bool :=
   q.1.posB && q.2.1.posB && q.2.2.1.posB && q.2.2.2.1.posB && q.2.2.2.2.1.posB && q.2.2.2.2.2.posB
 
@@ -323,6 +363,7 @@ def checkRPoly2DBern (p : RPoly2D) (a1 b1 a4 b4 : RatQ) : Bool :=
 
 /-- Canonical upper wing bound `2 * hminus_hi = 2.46352 = 15397 / 6250`. -/
 def wHiQR : QR := ⟨15397, 6249⟩
+/-- Exact rational parameter for certificate replay for upstream entry `wLoQR`. -/
 def wLoQR : QR := ⟨2, 0⟩
 
 /-- Wing sums `w2 + w3 + w5 + w6` for the 7 canonical V4 corners:
@@ -341,6 +382,7 @@ def cornerWSum (k : Fin 7) : RatQ :=
 
 /-! ## 4. Pure-`Nat` sign-tagged integer + rational kernel twin (`SZ`, `NRat`, `checkSlice7CornersK`) -/
 
+/-- Signed integer encoded by a natural magnitude and normalized zero. -/
 inductive SZ where
   | zero : SZ
   | pos (n : Nat) : SZ
@@ -351,14 +393,17 @@ namespace SZ
 @[inline] def ofNat (n : Nat) : SZ :=
   Nat.casesOn n .zero (fun m => .pos (Nat.succ m))
 
+/-- Represent the negative of a natural number with normalized zero. -/
 @[inline] def negOfNat (n : Nat) : SZ :=
   Nat.casesOn n .zero (fun m => .neg (Nat.succ m))
 
+/-- Change the sign, leaving zero at zero. -/
 @[inline] def flip : SZ → SZ
   | .zero => .zero
   | .pos n => .neg n
   | .neg n => .pos n
 
+/-- Add signed magnitudes with subtraction in the opposite-sign case. -/
 @[inline] def add : SZ → SZ → SZ
   | .zero, b => b
   | a, .zero => a
@@ -367,8 +412,10 @@ namespace SZ
   | .pos x, .neg y => Bool.casesOn (Nat.ble x y) (.pos (Nat.sub x y)) (negOfNat (Nat.sub y x))
   | .neg x, .pos y => Bool.casesOn (Nat.ble y x) (.pos (Nat.sub y x)) (negOfNat (Nat.sub x y))
 
+/-- Subtract signed magnitudes, retaining the sign of the difference. -/
 @[inline] def sub (a b : SZ) : SZ := add a b.flip
 
+/-- Multiply magnitudes and combine their signs. -/
 @[inline] def mul : SZ → SZ → SZ
   | .zero, _ => .zero
   | _, .zero => .zero
@@ -377,21 +424,25 @@ namespace SZ
   | .pos x, .neg y => .neg (Nat.mul x y)
   | .neg x, .pos y => .neg (Nat.mul x y)
 
+/-- Multiply a signed magnitude by the supplied nonnegative factor. -/
 @[inline] def mulPosNat (k : Nat) : SZ → SZ
   | .zero => .zero
   | .pos x => .pos (Nat.mul k x)
   | .neg x => .neg (Nat.mul k x)
 
+/-- Test positivity of the represented signed integer. -/
 @[inline] def posB : SZ → Bool
   | .pos n => Nat.ble 1 n
   | _ => false
 
+/-- Check whether the signed magnitude represents zero. -/
 @[inline] def isZero : SZ → Bool
   | .zero => true
   | _ => false
 
 end SZ
 
+/-- Exact rational encoded by sign, natural magnitude and denominator. -/
 inductive NRat where
   | zero : NRat
   | pos (n d : Nat) : NRat
@@ -399,39 +450,47 @@ inductive NRat where
 
 namespace NRat
 
+/-- Normalize a nonnegative rational numerator and its denominator. -/
 @[inline] def normPos (n d : Nat) : NRat :=
   let g := Nat.gcd n d
   Bool.casesOn (Nat.ble g 1) (.pos (Nat.div n g) (Nat.div d g)) (.pos n d)
 
+/-- Normalize a negative rational stored by numerator magnitude and denominator. -/
 @[inline] def normNeg (n d : Nat) : NRat :=
   let g := Nat.gcd n d
   Bool.casesOn (Nat.ble g 1) (.neg (Nat.div n g) (Nat.div d g)) (.neg n d)
 
+/-- Convert the encoded rational to the reduced rational representation. -/
 @[inline] def ofQR (q : QR) : NRat :=
   let d := Nat.succ q.d
   Int.casesOn q.n
     (fun k => Nat.casesOn k .zero (fun m => normPos (Nat.succ m) d))
     (fun m => normNeg (Nat.succ m) d)
 
+/-- Negate the encoded rational number. -/
 @[inline] def flip : NRat → NRat
   | .zero => .zero
   | .pos n d => .neg n d
   | .neg n d => .pos n d
 
+/-- Check whether the rational numerator is zero. -/
 @[inline] def isZero : NRat → Bool
   | .zero => true
   | _ => false
 
+/-- Read the positive denominator, using one for zero. -/
 @[inline] def den : NRat → Nat
   | .zero => 1
   | .pos _ d => d
   | .neg _ d => d
 
+/-- Read the numerator in the signed-magnitude representation. -/
 @[inline] def numSZ : NRat → SZ
   | .zero => .zero
   | .pos n _ => .pos n
   | .neg n _ => .neg n
 
+/-- Add the rationals with a common denominator and reduce the result. -/
 def add (a b : NRat) : NRat :=
   match a with
   | .zero => b
@@ -464,8 +523,10 @@ def add (a b : NRat) : NRat :=
         (Bool.casesOn (Nat.ble nb na) (.pos (Nat.sub nb na) da)
            (Nat.casesOn (Nat.sub na nb) .zero (fun m => .neg (Nat.succ m) da)))
 
+/-- Subtract the rationals with a common denominator and reduce the result. -/
 @[inline] def sub (a b : NRat) : NRat := add a b.flip
 
+/-- Multiply numerators and denominators and normalize the rational product. -/
 def mul (a b : NRat) : NRat :=
   match a with
   | .zero => .zero
@@ -480,6 +541,7 @@ def mul (a b : NRat) : NRat :=
     | .pos nb db => .neg (Nat.mul na nb) (Nat.mul da db)
     | .neg nb db => .pos (Nat.mul na nb) (Nat.mul da db)
 
+/-- Divide the rationals, sending division by zero to zero. -/
 def div (a b : NRat) : NRat :=
   match a with
   | .zero => .zero
@@ -494,6 +556,7 @@ def div (a b : NRat) : NRat :=
     | .pos nb db => .neg (Nat.mul na db) (Nat.mul da nb)
     | .neg nb db => .pos (Nat.mul na db) (Nat.mul da nb)
 
+/-- Compare two rationals by their cross products. -/
 @[inline] def leB (a b : NRat) : Bool :=
   match a with
   | .zero =>
@@ -509,6 +572,7 @@ def div (a b : NRat) : NRat :=
     | .neg nb db => Nat.ble (Nat.mul nb da) (Nat.mul na db)
     | _ => true
 
+/-- Check equality of the represented rationals by their cross products. -/
 @[inline] def eqB (a b : NRat) : Bool :=
   match a with
   | .zero => isZero b
@@ -523,9 +587,11 @@ def div (a b : NRat) : NRat :=
 
 end NRat
 
+/-- Linear interpolation of two rational values using encoded rational weights. -/
 @[inline] def mixK (s t : NRat) (a b : QR) : NRat :=
   NRat.add (NRat.mul s (NRat.ofQR a)) (NRat.mul t (NRat.ofQR b))
 
+/-- Signed numerators and a common denominator for two rational inputs. -/
 def common2Z (a b : NRat) : SZ × SZ × Nat :=
   match a with
   | .zero => (.zero, b.numSZ, b.den)
@@ -552,6 +618,7 @@ def common2Z (a b : NRat) : SZ × SZ × Nat :=
         (.neg (Nat.mul na db), .neg (Nat.mul nb da), Nat.mul da db)
         (.neg na, .neg nb, da)
 
+/-- Signed numerators and a common denominator for four rational inputs. -/
 def common4Z (a0 a1 a2 a3 : NRat) : SZ × SZ × SZ × SZ × Nat :=
   let (x0, x1, d01) := common2Z a0 a1
   let (x2, x3, d23) := common2Z a2 a3
@@ -559,6 +626,7 @@ def common4Z (a0 a1 a2 a3 : NRat) : SZ × SZ × SZ × SZ × Nat :=
     (x0.mulPosNat d23, x1.mulPosNat d23, x2.mulPosNat d01, x3.mulPosNat d01, Nat.mul d01 d23)
     (x0, x1, x2, x3, d01)
 
+/-- Signed numerators and a common denominator for six rational inputs. -/
 def common6Z (a0 a1 a2 a3 a4 a5 : NRat) : SZ × SZ × SZ × SZ × SZ × SZ × Nat :=
   let (x0, x1, d01) := common2Z a0 a1
   let (x2, x3, d23) := common2Z a2 a3
@@ -572,6 +640,7 @@ def common6Z (a0 a1 a2 a3 a4 a5 : NRat) : SZ × SZ × SZ × SZ × SZ × SZ × Na
      x4.mulPosNat d03, x5.mulPosNat d03, Nat.mul d03 d45)
     (y0, y1, y2, y3, x4, x5, d03)
 
+/-- Translate the degree-3 polynomial to the left endpoint of the interval. -/
 def shiftPoly3Z (a0 a1 a2 a3 r0 r1 : SZ) (Dr : Nat) : SZ × SZ × SZ × SZ :=
   let Dr2 := Nat.mul Dr Dr
   let Dr3 := Nat.mul Dr2 Dr
@@ -589,6 +658,7 @@ def shiftPoly3Z (a0 a1 a2 a3 r0 r1 : SZ) (Dr : Nat) : SZ × SZ × SZ × SZ :=
   let c3 := r1_3.mul a3
   (c0, c1, c2, c3)
 
+/-- Convert degree-3 power coefficients to scaled Bernstein coefficients. -/
 def p2b3Z (c0 c1 c2 c3 : SZ) : SZ × SZ × SZ × SZ :=
   let b0 := c0.mulPosNat 3
   let b1 := b0.add c1
@@ -596,12 +666,14 @@ def p2b3Z (c0 c1 c2 c3 : SZ) : SZ × SZ × SZ × SZ :=
   let b3 := (c0.add (c1.add (c2.add c3))).mulPosNat 3
   (b0, b1, b2, b3)
 
+/-- Check positivity of all the degree-3 Bernstein coefficients. -/
 def allPosP2B3Z (c0 c1 c2 c3 : SZ) : Bool :=
   c0.posB &&
   ((c0.mulPosNat 3).add c1).posB &&
   ((c0.mulPosNat 3).add ((c1.mulPosNat 2).add c2)).posB &&
   (c0.add (c1.add (c2.add c3))).posB
 
+/-- Translate the degree-5 polynomial to the left endpoint of the interval. -/
 def shiftPoly5Z (a0 a1 a2 a3 a4 a5 r0 r1 : SZ) (Dr : Nat) :
     SZ × SZ × SZ × SZ × SZ × SZ :=
   let Dr2 := Nat.mul Dr Dr
@@ -637,6 +709,7 @@ def shiftPoly5Z (a0 a1 a2 a3 a4 a5 r0 r1 : SZ) (Dr : Nat) :
   let c5 := r1_5.mul a5
   (c0, c1, c2, c3, c4, c5)
 
+/-- Convert degree-5 power coefficients to scaled Bernstein coefficients. -/
 def p2b5Z (c0 c1 c2 c3 c4 c5 : SZ) : SZ × SZ × SZ × SZ × SZ × SZ :=
   let c0_10 := c0.mulPosNat 10
   let c0_5 := c0.mulPosNat 5
@@ -648,6 +721,7 @@ def p2b5Z (c0 c1 c2 c3 c4 c5 : SZ) : SZ × SZ × SZ × SZ × SZ × SZ :=
   let b5 := (c0.add (c1.add (c2.add (c3.add (c4.add c5))))).mulPosNat 10
   (b0, b1, b2, b3, b4, b5)
 
+/-- Check positivity of all the degree-5 Bernstein coefficients. -/
 def allPosP2B5Z (c0 c1 c2 c3 c4 c5 : SZ) : Bool :=
   let c0_5 := c0.mulPosNat 5
   let c0_10 := c0.mulPosNat 10
@@ -658,6 +732,7 @@ def allPosP2B5Z (c0 c1 c2 c3 c4 c5 : SZ) : Bool :=
   (c0_5.add ((c1.mulPosNat 4).add ((c2.mulPosNat 3).add ((c3.mulPosNat 2).add c4)))).posB &&
   (c0.add (c1.add (c2.add (c3.add (c4.add c5))))).posB
 
+/-- Sum of the fixed edge lengths at each of the seven wing corners. -/
 def wSumK : Fin 7 → NRat
   | ⟨0, _⟩ => .pos 8 1
   | ⟨1, _⟩ => .pos 52897 6250
@@ -667,29 +742,52 @@ def wSumK : Fin 7 → NRat
   | ⟨5, _⟩ => .pos 58691 6250
   | ⟨6, _⟩ => .pos 30794 3125
 
+/-- Bivariate polynomial with exact signed rational coefficients. -/
 structure PolyNRat where
+  /-- Coefficient of the centered monomial of bidegree (0, 0). -/
   c00 : NRat
+  /-- Coefficient of the centered monomial of bidegree (1, 0). -/
   c10 : NRat
+  /-- Coefficient of the centered monomial of bidegree (0, 1). -/
   c01 : NRat
+  /-- Coefficient of the centered monomial of bidegree (2, 0). -/
   c20 : NRat
+  /-- Coefficient of the centered monomial of bidegree (1, 1). -/
   c11 : NRat
+  /-- Coefficient of the centered monomial of bidegree (0, 2). -/
   c02 : NRat
+  /-- Coefficient of the centered monomial of bidegree (3, 0). -/
   c30 : NRat
+  /-- Coefficient of the centered monomial of bidegree (2, 1). -/
   c21 : NRat
+  /-- Coefficient of the centered monomial of bidegree (1, 2). -/
   c12 : NRat
+  /-- Coefficient of the centered monomial of bidegree (0, 3). -/
   c03 : NRat
+  /-- Coefficient of the centered monomial of bidegree (4, 0). -/
   c40 : NRat
+  /-- Coefficient of the centered monomial of bidegree (3, 1). -/
   c31 : NRat
+  /-- Coefficient of the centered monomial of bidegree (2, 2). -/
   c22 : NRat
+  /-- Coefficient of the centered monomial of bidegree (1, 3). -/
   c13 : NRat
+  /-- Coefficient of the centered monomial of bidegree (0, 4). -/
   c04 : NRat
+  /-- Coefficient of the centered monomial of bidegree (5, 0). -/
   c50 : NRat
+  /-- Coefficient of the centered monomial of bidegree (4, 1). -/
   c41 : NRat
+  /-- Coefficient of the centered monomial of bidegree (3, 2). -/
   c32 : NRat
+  /-- Coefficient of the centered monomial of bidegree (2, 3). -/
   c23 : NRat
+  /-- Coefficient of the centered monomial of bidegree (1, 4). -/
   c14 : NRat
+  /-- Coefficient of the centered monomial of bidegree (0, 5). -/
   c05 : NRat
 
+/-- Build the rational polynomial for the selected corner inequality. -/
 def mkCornerPoly (s t : NRat) (pLo pHi : Poly2D) (hasBump : Bool)
     (rA rBb wsum rC : NRat) : PolyNRat :=
   let m1 := NRat.ofQR pLo.m1
@@ -727,6 +825,7 @@ def mkCornerPoly (s t : NRat) (pLo pHi : Poly2D) (hasBump : Bool)
       NRat.add c20b (.neg 31250 106929), c11, NRat.add c02b (.pos 31250 106929),
       c30, c21, c12, c03, c40, c31, c22, c13, c04, c50, c41, c32, c23, c14, c05⟩)
 
+/-- Check a corner polynomial using exact Bernstein arithmetic. -/
 def checkCornerK (s t : NRat) (pLo pHi : Poly2D) (hasBump : Bool)
     (rA rBb wsum rC ra1 rb1 ra4 rb4 : NRat) : Bool :=
   let m1 := NRat.ofQR pLo.m1
@@ -804,6 +903,7 @@ def checkCornerK (s t : NRat) (pLo pHi : Poly2D) (hasBump : Bool)
        chkCol b02 b12 b22 b32 &&
        chkCol b03 b13 b23 b33))
 
+/-- Check the corner certificate for each of the seven designated slice vertices. -/
 def checkSlice7CornersK (cdLo cdHi : QR)
     (pLo pHi : Fin 7 → Poly2D)
     (hasBump : Bool) (cB cA cBb cC a1 b1 a4 b4 : QR) : Bool :=

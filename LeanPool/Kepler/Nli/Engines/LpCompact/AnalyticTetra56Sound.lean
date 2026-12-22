@@ -41,34 +41,42 @@ open Kepler.Nli.Engines.LpCompact.V2Sound
 
 /-! ## 1. Pure-Mathlib Real Tetrahedron Polynomials -/
 
+/-- Tetrahedral discriminant as a polynomial of the six squared edge lengths. -/
 def tDeltaX (x0 x1 x2 x3 x4 x5 : ℝ) : ℝ :=
   x0 * x3 * (-x0 + x1 + x2 - x3 + x4 + x5) +
   x1 * x4 * (x0 - x1 + x2 + x3 - x4 + x5) +
   x2 * x5 * (x0 + x1 - x2 + x3 + x4 - x5) -
   x1 * x2 * x3 - x0 * x2 * x4 - x0 * x1 * x5 - x3 * x4 * x5
 
+/-- Discriminant partial derivative in the fourth squared-edge coordinate. -/
 def tDeltaX4 (x0 x1 x2 x3 x4 x5 : ℝ) : ℝ :=
   -x1 * x2 - x0 * x3 + x1 * x4 + x2 * x5 - x4 * x5 +
   x0 * (-x0 + x1 + x2 - x3 + x4 + x5)
 
+/-- Doubled Euler denominator in the solid-angle formula evaluated on ordinary edge lengths. -/
 def tTwoEulerAY (y0 y1 y2 y3 y4 y5 : ℝ) : ℝ :=
   2 * (y0 * y1 * y2) +
   (y0 * (y1 * y1 + y2 * y2 - y3 * y3) +
    y1 * (y0 * y0 + y2 * y2 - y4 * y4) +
    y2 * (y0 * y0 + y1 * y1 - y5 * y5))
 
+/-- Tetrahedral discriminant evaluated at the squares of the ordinary edge lengths. -/
 def tDeltaY (y : Fin 6 → ℝ) : ℝ :=
   tDeltaX (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (y 4 * y 4) (y 5 * y 5)
 
+/-- Doubled Euler denominator in the jet coordinate representation. -/
 def tEulerA2Y (y : Fin 6 → ℝ) : ℝ :=
   tTwoEulerAY (y 0) (y 1) (y 2) (y 3) (y 4) (y 5)
 
+/-- Discriminant derivative polynomial for the dihedral angle at coordinate zero. -/
 def tD4_0Y (y : Fin 6 → ℝ) : ℝ :=
   tDeltaX4 (y 0 * y 0) (y 1 * y 1) (y 2 * y 2) (y 3 * y 3) (y 4 * y 4) (y 5 * y 5)
 
+/-- Discriminant derivative polynomial for the dihedral angle at coordinate one. -/
 def tD4_1Y (y : Fin 6 → ℝ) : ℝ :=
   tDeltaX4 (y 1 * y 1) (y 2 * y 2) (y 0 * y 0) (y 4 * y 4) (y 5 * y 5) (y 3 * y 3)
 
+/-- Discriminant derivative polynomial for the dihedral angle at coordinate two. -/
 def tD4_2Y (y : Fin 6 → ℝ) : ℝ :=
   tDeltaX4 (y 2 * y 2) (y 0 * y 0) (y 1 * y 1) (y 5 * y 5) (y 3 * y 3) (y 4 * y 4)
 

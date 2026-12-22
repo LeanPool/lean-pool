@@ -36,14 +36,20 @@ open Kepler.Nli.Engines.OxCompact (CBox6 boxValidB boxSplitLeft boxSplitRight)
 
 /-! ## 1. Flat Zero-`Option` Jet Structures (`FG`, `FH`, `AJ`, `J3`) — Re-exported from `AnalyticBase56.Core` -/
 
+/-- Flat first-derivative enclosures in the six edge coordinates. -/
 abbrev AFG := AnalyticBase56.FG
+/-- Flat lower-triangular second-derivative enclosures in the six edge coordinates. -/
 abbrev AFH := AnalyticBase56.FH
+/-- Value, first derivatives and second derivatives of an analytic jet. -/
 abbrev AJ := AnalyticBase56.AJ
+/-- Value and derivatives for three active coordinates in the tetrahedral computation. -/
 abbrev J3 := AnalyticBase56.J3
 
+/-- Read a first-derivative enclosure by its coordinate index. -/
 @[inline] noncomputable def afgGet (g : AFG) (i : Fin 6) : SI :=
   match i.val with | 0 => g.g0 | 1 => g.g1 | 2 => g.g2 | 3 => g.g3 | 4 => g.g4 | _ => g.g5
 
+/-- Read a second-derivative enclosure using the symmetry of its indices. -/
 @[inline] noncomputable def afhGet (h : AFH) (i j : Fin 6) : SI :=
   match i.val, j.val with
   | 0, 0 => h.h00
@@ -52,49 +58,85 @@ abbrev J3 := AnalyticBase56.J3
   | 3, 0 | 0, 3 => h.h30 | 3, 1 | 1, 3 => h.h31 | 3, 2 | 2, 3 => h.h32 | 3, 3 => h.h33
   | 4, 0 | 0, 4 => h.h40 | 4, 1 | 1, 4 => h.h41 | 4, 2 | 2, 4 => h.h42 | 4, 3 | 3, 4 => h.h43 | 4, 4 => h.h44
   | 5, 0 | 0, 5 => h.h50 | 5, 1 | 1, 5 => h.h51 | 5, 2 | 2, 5 => h.h52 | 5, 3 | 3, 5 => h.h53 | 5, 4 | 4, 5 => h.h54 | _, _ => h.h55
+/-- Convert the analytic jet to the representation used by the flat interval checker. -/
 abbrev ajToSJet := AnalyticBase56.ajToSJet
 
 /-! ## 2. Zero-Skipping Inflation & Core `AJ` Combinators — Re-exported from `AnalyticBase56.Core` -/
 
+/-- Bound the absolute value of a signed interval, preserving exact zero. -/
 abbrev ziAbsL := AnalyticBase56.ziAbs
+/-- Inflate an interval by a symmetric radius with a fast path for zero radius. -/
 abbrev ziInfL := AnalyticBase56.ziInf
+/-- Multiply two fixed-point intervals with a fast path for exact zero. -/
 abbrev ztMulL := AnalyticBase56.ztMul
+/-- Negate the intervals of a flat gradient. -/
 abbrev afgNeg := AnalyticBase56.fgNeg
+/-- Negate the intervals of a flat Hessian. -/
 abbrev afhNeg := AnalyticBase56.fhNeg
+/-- Negate a jet including its value and derivative enclosures. -/
 abbrev aNegL := AnalyticBase56.aNeg
+/-- Add the value and derivative enclosures of two jets. -/
 abbrev aAddL := AnalyticBase56.aAdd
+/-- Double the value and derivative enclosures of a jet. -/
 abbrev aDblL := AnalyticBase56.aDbl
+/-- Multiply every enclosure of the jet by a fixed-point constant interval. -/
 abbrev aMulKL := AnalyticBase56.aMulK
+/-- Subtract the value and derivative enclosures of two jets. -/
 abbrev aSubL := AnalyticBase56.aSub
+/-- Inflate the value and gradient enclosures using the box widths and Hessian bounds. -/
 abbrev aCalcVBPBL := AnalyticBase56.aCalcVBPB
+/-- Accumulate Hessian error contributions with the corresponding coordinate widths. -/
 abbrev meFL := AnalyticBase56.meF
+/-- Apply the product rule with precomputed box-wide value and gradient enclosures. -/
 abbrev aMulWithL := AnalyticBase56.aMulWith
+/-- Apply the chain rule using enclosures for a unary function and its first two derivatives. -/
 abbrev aUnaryL := AnalyticBase56.aUnary
+/-- Evaluate a reciprocal jet subject to positivity checks. -/
 abbrev aInvPosL := AnalyticBase56.aInvPos
+/-- Evaluate a square-root jet with fixed-point bounds supplied for its argument. -/
 abbrev aSqrtL := AnalyticBase56.aSqrt
+/-- Evaluate an arctangent jet using fixed-point function and derivative bounds. -/
 abbrev aAtanL := AnalyticBase56.aAtan
+/-- Multiply a jet by an affine expression in one coordinate. -/
 abbrev aMulByLin1 := AnalyticBase56.aMulByLin1
+/-- Evaluate the product of analytic jets while skipping the fixed edge coordinate. -/
 abbrev aMulWithNo3 := AnalyticBase56.aMulWithNo3
 
 /-! ## 3. Exact `2^56` Constants & Scalar Horner Chain-Rule Evaluators -/
 
+/-- A fixed-point enclosure of half of π. -/
 abbrev lPi2 : SI := AnalyticBase56.siPi2
+/-- A fixed-point enclosure of a quarter of π. -/
 abbrev lPi4 : SI := AnalyticBase56.siPi4
+/-- A fixed-point enclosure of the solid angle normalization constant. -/
 abbrev lSol0 : SI := AnalyticBase56.siSol0
+/-- The fixed-point unit interval. -/
 abbrev lOne : SI := AnalyticBase56.siOne
+/-- An interval enclosure of the slope of the radial score weight. -/
 abbrev lRhoSlope : SI := AnalyticBase56.siRhoSlope
+/-- The fixed-point interval containing only two. -/
 abbrev lTwo : SI := AnalyticBase56.siTwo
 
 -- Exact `siPackQR56K` reciprocal factorials for degree-11 `-sin`, degree-10 `cos`, degree-9 `sin`
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `lInv2`. -/
 noncomputable def lInv2  : SI := siPackQR56K ⟨1, 1⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `lInv3`. -/
 noncomputable def lInv3  : SI := siPackQR56K ⟨1, 5⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `lInv4`. -/
 noncomputable def lInv4  : SI := siPackQR56K ⟨1, 23⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `lInv5`. -/
 noncomputable def lInv5  : SI := siPackQR56K ⟨1, 119⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `lInv6`. -/
 noncomputable def lInv6  : SI := siPackQR56K ⟨1, 719⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `lInv7`. -/
 noncomputable def lInv7  : SI := siPackQR56K ⟨1, 5039⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `lInv8`. -/
 noncomputable def lInv8  : SI := siPackQR56K ⟨1, 40319⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `lInv9`. -/
 noncomputable def lInv9  : SI := siPackQR56K ⟨1, 362879⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `lInv10`. -/
 noncomputable def lInv10 : SI := siPackQR56K ⟨1, 3628799⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `lInv11`. -/
 noncomputable def lInv11 : SI := siPackQR56K ⟨1, 39916799⟩
 
 /-- Returns `(p(t), p'(t))` for `negSinPoly11(t) = -t + t^3/3! - t^5/5! + t^7/7! - t^9/9! + t^11/11!`. -/
@@ -112,6 +154,7 @@ noncomputable def negSin11D2 (t : SI) : SI :=
   siMul56K t (siAddK lOne (siMul56K t2 (siAddK (siNegK lInv3) (siMul56K t2 (siAddK lInv5
     (siMul56K t2 (siAddK (siNegK lInv7) (siMul56K t2 lInv9))))))))
 
+/-- Enclose the first two derivatives of the degree-eleven negative sine polynomial. -/
 noncomputable def negSin11D12 (t : SI) : SI × SI :=
   let t2 := siMul56K t t
   let d1 := siAddK (siNegK lOne) (siMul56K t2 (siAddK lInv2 (siMul56K t2 (siAddK (siNegK lInv4)
@@ -218,6 +261,7 @@ noncomputable def evalNegSin11Rhazim0 (box : SBox56) (Lc0 : QR) (Ly : Fin 6 → 
 
 /-! ## 4. Analytic `J3` `sqrt(upsX)`, 5-var `su`, and `d4` (`deltaX4`) -/
 
+/-- Evaluate the square-root interval jet of the three-input triangle polynomial. -/
 noncomputable def sqrtUps3 (wa wb wc : Nat) (ya yb yc Ya Yb Yc xa xb xc Xa Xb Xc : SI)
     (p0 p1 p2 p3 : QR) : Option (J3 × SI × SI × SI × SI) :=
   let v := siSubK (siDblK (siDblK (siMul56K xa xb))) (let s := siSubK (siAddK xa xb) xc; siMul56K s s)
@@ -329,6 +373,7 @@ noncomputable def permCosVec {α : Type} (slot : Fin 3) (f : Fin 6 → α) : Fin
   | 1 => fun i => match i.val with | 0 => f 1 | 1 => f 0 | 2 => f 2 | 3 => f 4 | 4 => f 3 | _ => f 5
   | _ => fun i => match i.val with | 0 => f 2 | 1 => f 0 | 2 => f 1 | 3 => f 5 | 4 => f 3 | _ => f 4
 
+/-- Relabel the edge coordinates to place the cosine inequality in the reference slot. -/
 noncomputable def permCosBox (slot : Fin 3) (box : SBox56) : SBox56 :=
   let c := box.c; let w := box.w; let a := box.a
   match slot.val with
@@ -336,6 +381,7 @@ noncomputable def permCosBox (slot : Fin 3) (box : SBox56) : SBox56 :=
   | 1 => ⟨⟨c.c1, c.c0, c.c2, c.c4, c.c3, c.c5⟩, ⟨w.w1, w.w0, w.w2, w.w4, w.w3, w.w5⟩, ⟨a.a1, a.a0, a.a2, a.a4, a.a3, a.a5⟩⟩
   | _ => ⟨⟨c.c2, c.c0, c.c1, c.c5, c.c3, c.c4⟩, ⟨w.w2, w.w0, w.w1, w.w5, w.w3, w.w4⟩, ⟨a.a2, a.a0, a.a1, a.a5, a.a3, a.a4⟩⟩
 
+/-- Undo the cosine-slot relabeling on the interval derivatives. -/
 noncomputable def unpermCosAJ (slot : Fin 3) (A : AJ) : AJ :=
   let g := A.g; let h := A.h
   match slot.val with
@@ -351,10 +397,12 @@ noncomputable def unpermCosAJ (slot : Fin 3) (A : AJ) : AJ :=
            h.h51, h.h52, h.h50, h.h54, h.h55,
            h.h31, h.h32, h.h30, h.h43, h.h53, h.h33⟩⟩
 
+/-- Read and check the square-root brackets supplied with the analytic certificate. -/
 noncomputable def unpackSqrt8 : List QR → Option (QR × QR × QR × QR × QR × QR × QR × QR)
   | [u0, u1, u2, u3, v0, v1, v2, v3] => some (u0, u1, u2, u3, v0, v1, v2, v3)
   | _ => none
 
+/-- Evaluate the analytic jet of the cosine elimination inequality. -/
 noncomputable def evalCosElimAJ (dihSlot : Fin 3) (negSign : Bool) (Lc0 : QR) (Ly : Fin 6 → QR) (remQ : QR)
     (sq : List QR) (box : SBox56) : Option AJ :=
   Option.casesOn (unpackSqrt8 sq) none fun (u0, u1, u2, u3, v0, v1, v2, v3) =>
@@ -379,6 +427,7 @@ noncomputable def evalCosElimAJ (dihSlot : Fin 3) (negSign : Bool) (Lc0 : QR) (L
   let res0 := if negSign then aSubL d4 prod else aSubL prod d4
   some (unpermCosAJ dihSlot res0)
 
+/-- Evaluate the weighted-azimuth cosine target in its reference slot. -/
 noncomputable def evalRhazimCos0AJ (Lc0 : QR) (Ly : Fin 6 → QR) (remQ : QR)
     (sq : List QR) (box : SBox56) : Option AJ :=
   Option.casesOn (unpackSqrt8 sq) none fun (u0, u1, u2, u3, v0, v1, v2, v3) =>
@@ -612,6 +661,7 @@ noncomputable def evalEulerTaum0AJ (c0 : QR) (cy : Fin 6 → QR) (sig : Nat) (sq
       acc.h⟩
   | _ => none
 
+/-- Apply a cyclic relabeling to the tetrahedral edge box. -/
 def permCycBox (slot : Fin 3) (box : SBox56) : SBox56 :=
   let c := box.c; let w := box.w; let a := box.a
   match slot.val with
@@ -619,6 +669,7 @@ def permCycBox (slot : Fin 3) (box : SBox56) : SBox56 :=
   | 1 => ⟨⟨c.c1, c.c2, c.c0, c.c4, c.c5, c.c3⟩, ⟨w.w1, w.w2, w.w0, w.w4, w.w5, w.w3⟩, ⟨a.a1, a.a2, a.a0, a.a4, a.a5, a.a3⟩⟩
   | _ => ⟨⟨c.c2, c.c0, c.c1, c.c5, c.c3, c.c4⟩, ⟨w.w2, w.w0, w.w1, w.w5, w.w3, w.w4⟩, ⟨a.a2, a.a0, a.a1, a.a5, a.a3, a.a4⟩⟩
 
+/-- Undo the cyclic relabeling of a tetrahedral jet. -/
 def unpermCycAJ (slot : Fin 3) (A : AJ) : AJ :=
   let g := A.g; let h := A.h
   match slot.val with
@@ -634,14 +685,17 @@ def unpermCycAJ (slot : Fin 3) (A : AJ) : AJ :=
            h.h51, h.h52, h.h50, h.h54, h.h55,
            h.h31, h.h32, h.h30, h.h43, h.h53, h.h33⟩⟩
 
+/-- Embed a three-coordinate interval jet into the six-coordinate representation. -/
 def ajFrom3 (v g0 g1 g2 h00 h10 h11 h20 h21 h22 : SI) : AJ :=
   ⟨v, ⟨g0, g1, g2, .zero, .zero, .zero⟩,
    ⟨h00, h10, h11, h20, h21, h22, .zero, .zero, .zero, .zero,
     .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero⟩⟩
 
+/-- Construct the interval jets for the paired coordinates in the analytic formula. -/
 def mkY12 (y1 y2 _Y1 _Y2 : SI) : AJ :=
   ajFrom3 (siMul56K y1 y2) .zero y2 y1 .zero .zero .zero .zero lOne .zero
 
+/-- Evaluate the common M and M-prime expressions in the reference slot. -/
 def mkMMp0 (box : SBox56) :
     (SI × SI × SI × SI × SI × SI × SI × SI × SI × SI × SI × SI ×
      SI × SI × SI × SI × SI × SI × SI × SI × SI × SI × SI × SI) ×
@@ -782,6 +836,7 @@ noncomputable def evalUy2AJ (slot : Fin 3) (cLin : QR) (sq : List QR) (box : SBo
     some (unpermCycAJ slot (aAddL core ct))
   | _ => none
 
+/-- Formula, slot and coefficients selected for analytic interval evaluation. -/
 inductive LpAnalyticSpec where
   | cosElim (dihSlot : Fin 3) (negSign : Bool) (Lc0 : QR) (Ly : Fin 6 → QR) (remQ : QR)
   | rhazimCos0 (Lc0 : QR) (Ly : Fin 6 → QR) (remQ : QR)
@@ -792,6 +847,7 @@ inductive LpAnalyticSpec where
   | uy2 (slot : Fin 3) (cLin : QR)
   | dag (mk : Nat → List QR → List (NNode 6))
 
+/-- Evaluate the formula selected by the analytic certificate specification on the box. -/
 noncomputable def LpAnalyticSpec.eval (sp : LpAnalyticSpec) (tags : Nat) (sqrts : List QR) (box : SBox56) :
     Option SJet56 :=
   match sp with
@@ -811,6 +867,7 @@ noncomputable def LpAnalyticSpec.eval (sp : LpAnalyticSpec) (tags : Nat) (sqrts 
       Option.map (ajToSJet box) (evalUy2AJ slot cLin sqrts box)
   | .dag mk => sEvalRoot56 false lpLit7S56 box (mk tags sqrts)
 
+/-- Check the target inequality on a terminal interval box. -/
 noncomputable def checkLpLeafAnalytic (sp : LpAnalyticSpec) (cur : CBox6) : LpTreeL2Plus → Bool
   | .k2t tags sqrts =>
       Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -832,6 +889,7 @@ noncomputable def checkLpLeafAnalytic (sp : LpAnalyticSpec) (cur : CBox6) : LpTr
          | none => false)
   | _ => false
 
+/-- Check a monotonicity reduction using the derivative interval. -/
 noncomputable def checkMonoStepAnalytic (sp : LpAnalyticSpec)
     (cur : CBox6) (dim : Fin 6) (toHi : Bool) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -840,6 +898,7 @@ noncomputable def checkMonoStepAnalytic (sp : LpAnalyticSpec)
      | some root => sCheckMonoDir56 box root dim toHi
      | none => false)
 
+/-- Check a concavity reduction to the two boundary faces. -/
 noncomputable def checkConcaveStepAnalytic (sp : LpAnalyticSpec)
     (cur : CBox6) (dim : Fin 6) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -848,6 +907,7 @@ noncomputable def checkConcaveStepAnalytic (sp : LpAnalyticSpec)
      | some root => sCheckConcave56 box root dim
      | none => false)
 
+/-- Replay the analytic interval proof tree from its root box. -/
 noncomputable def checkLpTreeAnalytic
     (specs : List LpAnalyticSpec)
     (guard : Option LpGuard)

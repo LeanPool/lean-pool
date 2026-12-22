@@ -50,12 +50,18 @@ open Kepler.Nli.Engines.OxCompact.SymK2 (pFuseNodesSymK2S)
 
 /-! ## 1. Seven pre-packed `2^-96` LP constants (tag-7 literals) -/
 
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `pPi`. -/
 def pPi : PQI := ⟨⟨248902613304308268978886080462⟩, ⟨248902613320153901482531229607⟩⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `pSol0`. -/
 def pSol0 : PQI := ⟨⟨43677344783738257600375648653⟩, ⟨43677345116496540160285866547⟩⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `pConst1`. -/
 def pConst1 : PQI := ⟨⟨13902930616364222288292188872⟩, ⟨13902930790666179819673731579⟩⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `pRhoSlope`. -/
 def pRhoSlope : PQI := ⟨⟨26736405038783027094186302071⟩, ⟨26736405359352361574978929566⟩⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `pSqrt8`. -/
 def pSqrt8 : PQI := ⟨⟨224091083891206682339687358501⟩, ⟨224091083907131543005054490359⟩⟩
 
+/-- Interpret a code-seven literal of the LP checker as a fixed-point constant jet. -/
 def lpLit7P (nd : NNode 6) : Option (PJet 6) :=
   match nd.a with
   | 0 => some (pCst6 pPi2)
@@ -69,12 +75,15 @@ def lpLit7P (nd : NNode 6) : Option (PJet 6) :=
 
 /-! ## 2. Pure-`Int` root evaluators (`K2T`, `QuadCert`, `MonoPin`, `ConcaveSplit`) -/
 
+/-- Compute each box radius and round it upwards for packed jet evaluation. -/
 def wpOfBox (b : CBox6) : Fin 6 → PInt :=
   fun i => packQRup (qrRad (b.lo i) (b.hi i))
 
+/-- Pair the six-coordinate rational box with its ordered evaluation nodes. -/
 def mkLpCert (b : CBox6) (nodes : List (NNode 6)) : NLICert 6 :=
   ⟨b.lo, b.hi, fun i => qrMid (b.lo i) (b.hi i), fun i => qrRad (b.lo i) (b.hi i), nodes⟩
 
+/-- Evaluate the compiled LP expression and read its root jet. -/
 noncomputable def pEvalRoot (wp : Fin 6 → PInt) (cert : NLICert 6) : Option (PJet 6) :=
   match pFuseNodesSymK2S lpLit7P wp cert cert.nodes [] with
   | some (root :: _) => some root
@@ -584,20 +593,25 @@ def mkCosElimNodes (dihSlot : Fin 3) (negSign : Bool) (Lc0 : QR) (Ly : Fin 6 →
 
 /-! ## 9. Standard `mkNodes` adapters for `checkLpTree` -/
 
+/-- Adapt the clean dihedral-derivative formula to the checker evaluation interface. -/
 def mkCleanDerivAdapter (slot : Fin 3) (negate : Bool) (aDih : QR) :
     Nat → List QR → List (NNode 6) :=
   fun _ _ => mkCleanDerivNodes slot negate aDih
 
+/-- Adapt the derivative formula with a dihedral contribution to the checker evaluation
+interface. -/
 def mkDirtyDerivAdapter (kDirty : Fin 3) (negate : Bool) (aDih : QR) :
     Nat → List QR → List (NNode 6)
   | tag, [s0, s1, s2, s3] => mkDirtyDerivNodes kDirty negate aDih tag s0 s1 s2 s3
   | _, _ => []
 
+/-- Adapt the Euler score expression to the checker evaluation interface. -/
 def mkEulerTaumAdapter (aDih c0 : QR) (cy : Fin 6 → QR) :
     Nat → List QR → List (NNode 6)
   | sig, [s0, s1, s2, s3] => mkEulerTaumNodes aDih c0 cy sig s0 s1 s2 s3
   | _, _ => []
 
+/-- Adapt the cosine-elimination expression to the checker evaluation interface. -/
 def mkCosElimAdapter (dihSlot : Fin 3) (negSign : Bool) (Lc0 : QR) (Ly : Fin 6 → QR) (remQ : QR) :
     Nat → List QR → List (NNode 6)
   | _, [u0, u1, u2, u3, v0, v1, v2, v3] =>

@@ -507,6 +507,7 @@ lemma dihTri_reflectZ (a b c : V3) : dihTri (reflectZ a) (reflectZ b) (reflectZ 
   by
   unfold dihTri; rw [norm_reflectZ, norm_reflectZ, norm_reflectZ, dist_reflectZ, dist_reflectZ,
     dist_reflectZ]
+/-- Reverse the cyclic vertex order of a pentagon and reflect its points. -/
 noncomputable def revPoly5 (v : Fin 5 → V3) : Fin 5 → V3 := fun i => reflectZ (v (1 - i))
 lemma revPoly5_invol (v : Fin 5 → V3) : revPoly5 (revPoly5 v) = v := by
   funext i; unfold revPoly5 reflectZ; rw [show (1 : Fin 5) - (1 - i) = i by fin_cases i <;> decide];

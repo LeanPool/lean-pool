@@ -744,6 +744,7 @@ namespace Kepler.Text
 open Kepler.Geom Set
 
 open Classical in
+/-- Correction term for the paired critical edges of a nonnull Marchal cell. -/
 noncomputable def betaBump (V : Set V3) (e : Set V3) (X : Set V3) : ℝ :=
   let e' := VX V X \ e
   if X ∈ mcellSet V ∧ ¬nullSet X ∧ e ∈ criticalEdgeX V X ∧

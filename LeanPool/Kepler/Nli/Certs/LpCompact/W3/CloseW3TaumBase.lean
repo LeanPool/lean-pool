@@ -35,6 +35,7 @@ open scoped Topology BigOperators
 
 /-! ## 1. W3 Box & Tag Conditions + 5-DAG/9-DAG Fermat Helpers -/
 
+/-- Check the six coordinate bounds of the lower W3 certificate box. -/
 def boxW3_lo12_ok (b : CBox6) : Bool :=
   QR.le ⟨2, 0⟩ (b.lo 0) && QR.le (b.hi 0) ⟨63, 24⟩ &&
   QR.le ⟨2, 0⟩ (b.lo 1) && QR.le (b.hi 1) ⟨63, 24⟩ &&
@@ -43,13 +44,16 @@ def boxW3_lo12_ok (b : CBox6) : Bool :=
   QR.le ⟨2, 0⟩ (b.lo 4) && QR.le (b.hi 4) ⟨63, 24⟩ &&
   QR.le ⟨2, 0⟩ (b.lo 5) && QR.le (b.hi 5) ⟨63, 24⟩
 
+/-- Restrict the lower W3 box to the LL domain for inequality 5451. -/
 def boxW3_5451_LL_ok (b : CBox6) : Bool :=
   boxW3_lo12_ok b &&
   QR.le ⟨3, 0⟩ (b.lo 3) && QR.le (b.hi 4) ⟨2, 0⟩ && QR.le (b.hi 5) ⟨2, 0⟩
 
+/-- Accept the four branch signatures permitted on the lower W3 box. -/
 def okW3_lo12 (sig : Nat) : Bool :=
   sig == 0 || sig == 4 || sig == 16 || sig == 20
 
+/-- Accept the branch signatures permitted on the upper W3 box. -/
 def okW3_hi0 (sig : Nat) : Bool :=
   sig == 0 || sig == 4 || sig == 16 || sig == 20 || sig == 22
 
@@ -752,6 +756,7 @@ theorem c3_mu_nonneg_of_pos_c {c y1 y2 y3 y4 y5 y6 : ℝ} (hc : 0 < c)
 
 /-! ## 3. Target Functions & Sharded Stage Lemmas (`7863247282@√8` & `5451229371@3`) -/
 
+/-- The taum score shifted by the affine coefficients of the 78s8 inequality. -/
 noncomputable def F78s8 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   taum y1 y2 y3 y4 y5 y6 + (6154 / 3125 : ℝ) +
     (-(3533 / 25000 : ℝ)) * y1 + (-(3533 / 50000 : ℝ)) * y2 + (-(3533 / 50000 : ℝ)) * y3 +
@@ -761,6 +766,7 @@ theorem F78s8_sym (y1 y2 y3 y4 y5 y6 : ℝ) :
     F78s8 y1 y3 y2 y4 y6 y5 = F78s8 y1 y2 y3 y4 y5 y6 := by
   unfold F78s8; rw [taum_swap23]; ring
 
+/-- The taum score shifted by the affine coefficients of inequality 54. -/
 noncomputable def F54 (y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   taum y1 y2 y3 y4 y5 y6 + (24691 / 12500 : ℝ) +
     (-(3533 / 25000 : ℝ)) * y1 + (-(3533 / 50000 : ℝ)) * y2 + (-(3533 / 50000 : ℝ)) * y3 +

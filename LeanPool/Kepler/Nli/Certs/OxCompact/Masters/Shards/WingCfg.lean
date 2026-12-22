@@ -19,35 +19,80 @@ namespace Kepler.Nli.OxCompact.Masters.Shards.WingCfg
 open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 
 
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_QH_L_merged_d2_lo`. -/
 noncomputable def cfg_QH_L_merged_d2_lo : OxDebtCfg := ⟨false, false, vec6 true true true true true true, ⟨(-23 : Int), 99⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_QH_L_merged_d2_lo`. -/
 noncomputable def root_QH_L_merged_d2_lo : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_QH_L_merged_d2_hi`. -/
 noncomputable def cfg_QH_L_merged_d2_hi : OxDebtCfg := ⟨false, false, vec6 true true true true true true, ⟨(163 : Int), 1249⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_QH_L_merged_d2_hi`. -/
 noncomputable def root_QH_L_merged_d2_hi : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_QH_H_merged_d2_lo`. -/
 noncomputable def cfg_QH_H_merged_d2_lo : OxDebtCfg := ⟨false, false, vec6 false true true true true true, ⟨(-443 : Int), 1249⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_QH_H_merged_d2_lo`. -/
 noncomputable def root_QH_H_merged_d2_lo : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_QH_H_merged_d2_hi`. -/
 noncomputable def cfg_QH_H_merged_d2_hi : OxDebtCfg := ⟨false, false, vec6 false true true true true true, ⟨(163 : Int), 1249⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_QH_H_merged_d2_hi`. -/
 noncomputable def root_QH_H_merged_d2_hi : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_LH_neg_d2_lo`. -/
 noncomputable def cfg_H_LH_neg_d2_lo : OxDebtCfg := ⟨true, false, vec6 true true true false true true, ⟨(-1149 : Int), 9999⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_LH_neg_d2_lo`. -/
 noncomputable def root_H_LH_neg_d2_lo : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_LH_neg_d2_hi`. -/
 noncomputable def cfg_H_LH_neg_d2_hi : OxDebtCfg := ⟨true, false, vec6 true true true false true true, ⟨(-369 : Int), 9999⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_LH_neg_d2_hi`. -/
 noncomputable def root_H_LH_neg_d2_hi : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_HH_neg_d2_lo`. -/
 noncomputable def cfg_H_HH_neg_d2_lo : OxDebtCfg := ⟨true, false, vec6 false true true false true true, ⟨(-861 : Int), 4999⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_HH_neg_d2_lo`. -/
 noncomputable def root_H_HH_neg_d2_lo : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_HH_neg_d2_hi`. -/
 noncomputable def cfg_H_HH_neg_d2_hi : OxDebtCfg := ⟨true, false, vec6 false true true false true true, ⟨(-369 : Int), 9999⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_HH_neg_d2_hi`. -/
 noncomputable def root_H_HH_neg_d2_hi : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_pos_y4pin_L`. -/
 noncomputable def cfg_H_pos_y4pin_L : OxDebtCfg := ⟨true, true, vec6 true true true false true true, ⟨(1267 : Int), 9999⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_pos_y4pin_L`. -/
 noncomputable def root_H_pos_y4pin_L : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_pos_y4pin_H`. -/
 noncomputable def cfg_H_pos_y4pin_H : OxDebtCfg := ⟨true, true, vec6 false true true false true true, ⟨(1267 : Int), 9999⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_pos_y4pin_H`. -/
 noncomputable def root_H_pos_y4pin_H : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_pos_252_L_d2`. -/
 noncomputable def cfg_H_pos_252_L_d2 : OxDebtCfg := ⟨true, false, vec6 true true true true true true, ⟨(13 : Int), 99⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_pos_252_L_d2`. -/
 noncomputable def root_H_pos_252_L_d2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_pos_252_H_d1`. -/
 noncomputable def cfg_H_pos_252_H_d1 : OxDebtCfg := ⟨true, false, vec6 false true true true true true, ⟨(13 : Int), 99⟩, dZero, ⟨(23 : Int), 9999⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_pos_252_H_d1`. -/
 noncomputable def root_H_pos_252_H_d1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(43 : Int), 19⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_pos_252_H_d2`. -/
 noncomputable def cfg_H_pos_252_H_d2 : OxDebtCfg := ⟨true, false, vec6 false true true true true true, ⟨(13 : Int), 99⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_pos_252_H_d2`. -/
 noncomputable def root_H_pos_252_H_d2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_pos_258_H_d1`. -/
 noncomputable def cfg_H_pos_258_H_d1 : OxDebtCfg := ⟨true, false, vec6 false true true false true true, ⟨(63583 : Int), 499999⟩, dZero, ⟨(947 : Int), 249999⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_pos_258_H_d1`. -/
 noncomputable def root_H_pos_258_H_d1 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(43 : Int), 19⟩ ⟨(15397 : Int), 6249⟩ ⟨(12927 : Int), 4999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Rational parameters for checking an Ox3q1h debt inequality for upstream entry
+`cfg_H_pos_258_H_d2`. -/
 noncomputable def cfg_H_pos_258_H_d2 : OxDebtCfg := ⟨true, false, vec6 false true true false true true, ⟨(63583 : Int), 499999⟩, dZero, ⟨(0 : Int), 0⟩, dZero⟩
+/-- Six-coordinate rational domain for upstream entry `root_H_pos_258_H_d2`. -/
 noncomputable def root_H_pos_258_H_d2 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(43 : Int), 19⟩ ⟨(2 : Int), 0⟩ ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩ ⟨(12927 : Int), 4999⟩ ⟨(15397 : Int), 6249⟩ ⟨(15397 : Int), 6249⟩⟩
 
 end Kepler.Nli.OxCompact.Masters.Shards.WingCfg

@@ -196,6 +196,7 @@ theorem azAddRangeP_eq_rep (base c n a t : Nat) (cont : Nat → Nat → Bool) :
     · change t + c + c * n = t + c * (n + 1)
       rw [Nat.mul_succ]; omega
 
+/-- Relate a packed word to its bounded sequence of decoded entries. -/
 def PackedRep (s : Nat) (f : Nat → Nat) (p : Nat) : Prop :=
   (∀ v, f v < 2 ^ s) ∧
   (∀ v, (p / 2 ^ (v * s)) % 2 ^ s = f v)
@@ -741,23 +742,28 @@ private theorem azCloseConstSumD4_eq (n aP aN : Nat) (k : Nat → Nat → Bool) 
 
 /-! ## §3 Closed Face Table `fTbl` & Vertex Counter `vcPack` Specifications -/
 
+/-- Pack the oriented perimeter darts of a triangle for azimuth lookup. -/
 def azRing3 (a b c : Nat) : Nat :=
   Nat.add c (Nat.add (Nat.shiftLeft a 4) (Nat.add (Nat.shiftLeft b 8)
     (Nat.add (Nat.shiftLeft c 12) (Nat.shiftLeft a 16))))
 
+/-- Pack the oriented perimeter darts of a quadrilateral for azimuth lookup. -/
 def azRing4 (a b c d : Nat) : Nat :=
   Nat.add d (Nat.add (Nat.shiftLeft a 4) (Nat.add (Nat.shiftLeft b 8)
     (Nat.add (Nat.shiftLeft c 12) (Nat.add (Nat.shiftLeft d 16) (Nat.shiftLeft a 20)))))
 
+/-- Pack the oriented perimeter darts of a pentagon for azimuth lookup. -/
 def azRing5 (a b c d e : Nat) : Nat :=
   Nat.add e (Nat.add (Nat.shiftLeft a 4) (Nat.add (Nat.shiftLeft b 8)
     (Nat.add (Nat.shiftLeft c 12) (Nat.add (Nat.shiftLeft d 16) (Nat.add (Nat.shiftLeft e 20) (Nat.shiftLeft a 24))))))
 
+/-- Pack the oriented perimeter darts of a hexagon for azimuth lookup. -/
 def azRing6 (a b c d e g : Nat) : Nat :=
   Nat.add g (Nat.add (Nat.shiftLeft a 4) (Nat.add (Nat.shiftLeft b 8)
     (Nat.add (Nat.shiftLeft c 12) (Nat.add (Nat.shiftLeft d 16) (Nat.add (Nat.shiftLeft e 20)
       (Nat.add (Nat.shiftLeft g 24) (Nat.shiftLeft a 28)))))))
 
+/-- Pack the oriented perimeter darts of a supported face. -/
 def azRingOf : List Nat → Nat
   | [a, b, c] => azRing3 a b c
   | [a, b, c, d] => azRing4 a b c d
@@ -765,6 +771,7 @@ def azRingOf : List Nat → Nat
   | [a, b, c, d, e, g] => azRing6 a b c d e g
   | _ => 0
 
+/-- Encode one face and its offset for the packed azimuth tables. -/
 def azFaceEntry (f : List Nat) (off : Nat) : Nat :=
   Nat.add f.length (Nat.add (Nat.shiftLeft (Nat.shiftLeft off 6) 3) (Nat.shiftLeft (azRingOf f) 20))
 
@@ -925,6 +932,7 @@ theorem azFaceEntry_v (f : List Nat) (off j : Nat) (h3 : 3 ≤ f.length) (h6 : f
     show Nat.add 20 (Nat.shiftLeft j 2) + 4 = Nat.add 24 (Nat.shiftLeft j 2) by change 20 + _ + 4 = 24 + _; omega,
     ← az_shr_eq_div_pow] at h
 
+/-- Relate the packed incidence profile to the four face counts at each vertex. -/
 def VCPackRep (ct cq cr5 cr6 : Nat → Nat) (p : Nat) : Prop :=
   (∀ v, ct v + cq v + cr5 v + cr6 v ≤ 255) ∧
   PackedRep 32 (fun v => ct v + cq v * 2 ^ 8 + cr5 v * 2 ^ 16 + cr6 v * 2 ^ 24) p

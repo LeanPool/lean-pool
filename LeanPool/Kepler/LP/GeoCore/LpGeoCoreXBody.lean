@@ -126,6 +126,8 @@ certificate over the root path condition `MainSatX` — but stated with the
 two frozen LP hypotheses in scope so M2.5's per-graph proofs (whose L-family
 row supply, `mSatRX_ineqNN_guarded` and friends, consumes them) can be
 handed to the bridge without a bespoke wrapper. -/
+/-- Every tame archive graph has a certified case tree excluding assignments satisfying its main
+LP conditions. -/
 def LpArchiveCertifiedR2G (_ : Kepler.Assembly.LpIneqs) (_ : lp_main_estimate) : Prop :=
   ∀ L ∈ Kepler.Assembly.tameArchiveLists,
     ∃ (t : LpCaseTree) (bc : LpSplitNode → Nat → LpPointX → Prop)
@@ -156,6 +158,8 @@ switched from `ModelSatR2` to the canonical guarded `ModelX.ModelSatX`
 (the target of the M2.5 row supply).  The two frozen LP hypotheses stay
 bound outside the per-graph conclusion, matching `LpGeoCoreR2` and the
 frozen `Kepler.Assembly.lpArchiveCertificatesDebt` binder order. -/
+/-- Construct an assignment satisfying the nonnegativity and LP model constraints of a
+contravening fan. -/
 def LpGeoCoreX : Prop :=
   Kepler.Assembly.LpIneqs → lp_main_estimate →
     ∀ (V : Set V3) (hfan : FAN 0 V (Kepler.Assembly.ESTD V)) (L : fgraph ℕ),

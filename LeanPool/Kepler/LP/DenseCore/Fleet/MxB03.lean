@@ -18,6 +18,8 @@ namespace Kepler.Text.LP.DenseCore.Fleet.MxB03
 
 open Kepler.Text.LP.DenseCore.Core
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_G06_86506100695`. -/
 @[expose] noncomputable def L_G06_86506100695 : List (List Nat) := [[0, 1, 2, 3], [0, 3, 4, 5], [4, 3, 6], [6, 3, 2], [1, 0, 7], [7, 0, 5], [6, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 7], [7, 5, 10], [10, 5, 11], [11, 5, 4], [11, 4, 6], [11, 6, 12], [12, 6, 8], [12, 8, 9], [9, 7, 10], [12, 9, 10], [10, 11, 12]]
 private noncomputable def lf_G06_86506100695_0 : DenseTreeCertC :=
   .leaf false 4 [.r20 0 8956, .r18 0 125, .r22 0 56272, .r2 1 2491, .r20 1 9773, .r19 1 1769, .r22 1
@@ -1759,10 +1761,14 @@ private theorem qp_G06_86506100695_40 : checkDenseFace fsq_G06_86506100695_40
     (by decide +kernel) qp_G06_86506100695_35 fps_G06_86506100695_36 fps_G06_86506100695_37
     fps_G06_86506100695_38 fps_G06_86506100695_39
 private noncomputable def certC_G06_86506100695 : DenseTreeCertC := qc_G06_86506100695_40
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_G06_86506100695`. -/
 noncomputable def cert_G06_86506100695 : DenseTreeCert := certC_G06_86506100695.toDenseTreeCert
 theorem ok_G06_86506100695 : checkDenseTree L_G06_86506100695 cert_G06_86506100695 = true :=
   qp_G06_86506100695_40
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_G07_179189825656`. -/
 @[expose] noncomputable def L_G07_179189825656 : List (List Nat) := [[0, 1, 2, 3], [0, 3, 4], [4, 3, 2], [4, 2, 5], [5, 2, 6], [6, 2, 1], [6, 1, 7], [7, 1, 8], [8, 1, 0], [8, 0, 9], [9, 0, 4], [9, 4, 10], [10, 4, 5], [10, 5, 11], [11, 5, 6], [11, 6, 7], [11, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 10], [10, 11, 12]]
 private noncomputable def lf_G07_179189825656_0 : DenseTreeCertC :=
   .leaf true 3 [.r3 0 250, .r6 7 250, .r6 10 250, .other 0x7d052c]
@@ -2638,10 +2644,14 @@ private theorem qp_G07_179189825656_13 : checkDenseFace fsq_G07_179189825656_13
       (by decide +kernel) (by decide +kernel) fps_G07_179189825656_0 fp_G07_179189825656_1 fps_G07_179189825656_5
     fp_G07_179189825656_6 fp_G07_179189825656_8
 private noncomputable def certC_G07_179189825656 : DenseTreeCertC := qc_G07_179189825656_13
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_G07_179189825656`. -/
 noncomputable def cert_G07_179189825656 : DenseTreeCert := certC_G07_179189825656.toDenseTreeCert
 theorem ok_G07_179189825656 : checkDenseTree L_G07_179189825656 cert_G07_179189825656 = true :=
   qp_G07_179189825656_13
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_G08_164470574315`. -/
 @[expose] noncomputable def L_G08_164470574315 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 6], [6, 4, 3], [6, 3, 7], [7, 3, 2], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 0], [9, 0, 10], [10, 0, 5], [10, 5, 11], [11, 5, 6], [11, 6, 7], [11, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 10], [10, 11, 12]]
 private noncomputable def lf_G08_164470574315_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 998, .r19 0 100, .r22 0 6269, .r20 1 998, .r19 1 100, .r22 1 6269, .r20 2
@@ -4419,10 +4429,13 @@ private theorem qp_G08_164470574315_43 : checkDenseFace fsq_G08_164470574315_43
     fps_G08_164470574315_38 fps_G08_164470574315_39 fps_G08_164470574315_40 fps_G08_164470574315_41
     fps_G08_164470574315_42
 private noncomputable def certC_G08_164470574315 : DenseTreeCertC := qc_G08_164470574315_43
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_G08_164470574315`. -/
 noncomputable def cert_G08_164470574315 : DenseTreeCert := certC_G08_164470574315.toDenseTreeCert
 theorem ok_G08_164470574315 : checkDenseTree L_G08_164470574315 cert_G08_164470574315 = true :=
   qp_G08_164470574315_43
 
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry `graphs`. -/
 @[expose] noncomputable def graphs : List (List (List Nat)) := [L_G06_86506100695, L_G07_179189825656, L_G08_164470574315]
 
 end Kepler.Text.LP.DenseCore.Fleet.MxB03

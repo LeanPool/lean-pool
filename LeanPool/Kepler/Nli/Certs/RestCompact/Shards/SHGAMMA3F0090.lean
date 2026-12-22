@@ -21,482 +21,650 @@ open Kepler.Nli.Engines.LpCompact (vec6Nat)
 open Kepler.Nli.Engines.RestCompact
 
 
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b0`. -/
 noncomputable def gamma3f_0090_m1_p0_b0 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b1`. -/
 noncomputable def gamma3f_0090_m1_p0_b1 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b2`. -/
 noncomputable def gamma3f_0090_m1_p0_b2 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b3`. -/
 noncomputable def gamma3f_0090_m1_p0_b3 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b4`. -/
 noncomputable def gamma3f_0090_m1_p0_b4 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b5`. -/
 noncomputable def gamma3f_0090_m1_p0_b5 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b6`. -/
 noncomputable def gamma3f_0090_m1_p0_b6 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t6`. -/
 noncomputable def gamma3f_0090_m1_p0_t6 : RestTree :=
   .k2t 1346 [⟨(4779894366699 : Int), 999999999999⟩, ⟨(47798943667 : Int), 9999999999⟩, ⟨(4703738006351 : Int), 999999999999⟩, ⟨(2427428118463 : Int), 499999999999⟩]
 theorem gamma3f_0090_m1_p0_ok6 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b6 gamma3f_0090_m1_p0_t6 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b7`. -/
 noncomputable def gamma3f_0090_m1_p0_b7 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t7`. -/
 noncomputable def gamma3f_0090_m1_p0_t7 : RestTree :=
   .k2t 1346 [⟨(2389046945439 : Int), 499999999999⟩, ⟨(4778093890879 : Int), 999999999999⟩, ⟨(2350352797107 : Int), 499999999999⟩, ⟨(60678107379 : Int), 12499999999⟩]
 theorem gamma3f_0090_m1_p0_ok7 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b7 gamma3f_0090_m1_p0_t7 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b8`. -/
 noncomputable def gamma3f_0090_m1_p0_b8 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t8`. -/
 noncomputable def gamma3f_0090_m1_p0_t8 : RestTree :=
   .k2t 1346 [⟨(4775530177133 : Int), 999999999999⟩, ⟨(2387765088567 : Int), 499999999999⟩, ⟨(4696864341373 : Int), 999999999999⟩, ⟨(4852921007411 : Int), 999999999999⟩]
 theorem gamma3f_0090_m1_p0_ok8 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b8 gamma3f_0090_m1_p0_t8 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t5`. -/
 noncomputable def gamma3f_0090_m1_p0_t5 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t6 gamma3f_0090_m1_p0_t7 gamma3f_0090_m1_p0_t8
 theorem gamma3f_0090_m1_p0_ok5 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b5 gamma3f_0090_m1_p0_t5 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b6 gamma3f_0090_m1_p0_b7 gamma3f_0090_m1_p0_b8 (by decide +kernel) gamma3f_0090_m1_p0_ok6 gamma3f_0090_m1_p0_ok7 gamma3f_0090_m1_p0_ok8
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b9`. -/
 noncomputable def gamma3f_0090_m1_p0_b9 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b10`. -/
 noncomputable def gamma3f_0090_m1_p0_b10 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b11`. -/
 noncomputable def gamma3f_0090_m1_p0_b11 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(20047 : Int), 7999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t11`. -/
 noncomputable def gamma3f_0090_m1_p0_t11 : RestTree :=
   .k2t 1346 [⟨(4682210476003 : Int), 999999999999⟩, ⟨(1170552619001 : Int), 249999999999⟩, ⟨(2320152103113 : Int), 499999999999⟩, ⟨(2361872496393 : Int), 499999999999⟩]
 theorem gamma3f_0090_m1_p0_ok11 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b11 gamma3f_0090_m1_p0_t11 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b12`. -/
 noncomputable def gamma3f_0090_m1_p0_b12 : CBox6 := ⟨vec6 ⟨(20047 : Int), 7999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b13`. -/
 noncomputable def gamma3f_0090_m1_p0_b13 : CBox6 := ⟨vec6 ⟨(20047 : Int), 7999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(802897 : Int), 399999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t13`. -/
 noncomputable def gamma3f_0090_m1_p0_t13 : RestTree :=
   .k2t 1346 [⟨(230659740887 : Int), 49999999999⟩, ⟨(4613194817741 : Int), 999999999999⟩, ⟨(2287008524451 : Int), 499999999999⟩, ⟨(4652042657717 : Int), 999999999999⟩]
 theorem gamma3f_0090_m1_p0_ok13 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b13 gamma3f_0090_m1_p0_t13 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b14`. -/
 noncomputable def gamma3f_0090_m1_p0_b14 : CBox6 := ⟨vec6 ⟨(20047 : Int), 7999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(802897 : Int), 399999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t14`. -/
 noncomputable def gamma3f_0090_m1_p0_t14 : RestTree :=
   .k2t 1346 [⟨(144147594909 : Int), 31249999999⟩, ⟨(4612723037089 : Int), 999999999999⟩, ⟨(4573237634893 : Int), 999999999999⟩, ⟨(4651873296701 : Int), 999999999999⟩]
 theorem gamma3f_0090_m1_p0_ok14 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b14 gamma3f_0090_m1_p0_t14 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b15`. -/
 noncomputable def gamma3f_0090_m1_p0_b15 : CBox6 := ⟨vec6 ⟨(20047 : Int), 7999⟩ ⟨(802897 : Int), 399999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t15`. -/
 noncomputable def gamma3f_0090_m1_p0_t15 : RestTree :=
   .k2t 1346 [⟨(576504883221 : Int), 124999999999⟩, ⟨(4612039065769 : Int), 999999999999⟩, ⟨(457224000667 : Int), 99999999999⟩, ⟨(2325748804673 : Int), 499999999999⟩]
 theorem gamma3f_0090_m1_p0_ok15 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b15 gamma3f_0090_m1_p0_t15 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t12`. -/
 noncomputable def gamma3f_0090_m1_p0_t12 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t13 gamma3f_0090_m1_p0_t14 gamma3f_0090_m1_p0_t15
 theorem gamma3f_0090_m1_p0_ok12 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b12 gamma3f_0090_m1_p0_t12 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b13 gamma3f_0090_m1_p0_b14 gamma3f_0090_m1_p0_b15 (by decide +kernel) gamma3f_0090_m1_p0_ok13 gamma3f_0090_m1_p0_ok14 gamma3f_0090_m1_p0_ok15
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t10`. -/
 noncomputable def gamma3f_0090_m1_p0_t10 : RestTree :=
   .bisect 0 ⟨(20047 : Int), 7999⟩ gamma3f_0090_m1_p0_t11 gamma3f_0090_m1_p0_t12
 theorem gamma3f_0090_m1_p0_ok10 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b10 gamma3f_0090_m1_p0_t10 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b11 gamma3f_0090_m1_p0_b12 (by decide +kernel) gamma3f_0090_m1_p0_ok11 gamma3f_0090_m1_p0_ok12
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b16`. -/
 noncomputable def gamma3f_0090_m1_p0_b16 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t16`. -/
 noncomputable def gamma3f_0090_m1_p0_t16 : RestTree :=
   .k2t 1346 [⟨(580757156351 : Int), 124999999999⟩, ⟨(4646057250809 : Int), 999999999999⟩, ⟨(912216109019 : Int), 199999999999⟩, ⟨(2364753698419 : Int), 499999999999⟩]
 theorem gamma3f_0090_m1_p0_ok16 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b16 gamma3f_0090_m1_p0_t16 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b17`. -/
 noncomputable def gamma3f_0090_m1_p0_b17 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t17`. -/
 noncomputable def gamma3f_0090_m1_p0_t17 : RestTree :=
   .k2t 1346 [⟨(185733733203 : Int), 39999999999⟩, ⟨(1160835832519 : Int), 249999999999⟩, ⟨(4557014817309 : Int), 999999999999⟩, ⟨(4728095865859 : Int), 999999999999⟩]
 theorem gamma3f_0090_m1_p0_ok17 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b17 gamma3f_0090_m1_p0_t17 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t9`. -/
 noncomputable def gamma3f_0090_m1_p0_t9 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t10 gamma3f_0090_m1_p0_t16 gamma3f_0090_m1_p0_t17
 theorem gamma3f_0090_m1_p0_ok9 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b9 gamma3f_0090_m1_p0_t9 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b10 gamma3f_0090_m1_p0_b16 gamma3f_0090_m1_p0_b17 (by decide +kernel) gamma3f_0090_m1_p0_ok10 gamma3f_0090_m1_p0_ok16 gamma3f_0090_m1_p0_ok17
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t4`. -/
 noncomputable def gamma3f_0090_m1_p0_t4 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t5 gamma3f_0090_m1_p0_t9
 theorem gamma3f_0090_m1_p0_ok4 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b4 gamma3f_0090_m1_p0_t4 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b5 gamma3f_0090_m1_p0_b9 (by decide +kernel) gamma3f_0090_m1_p0_ok5 gamma3f_0090_m1_p0_ok9
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b18`. -/
 noncomputable def gamma3f_0090_m1_p0_b18 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t18`. -/
 noncomputable def gamma3f_0090_m1_p0_t18 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ (
    .k2t 1346 [⟨(954194946283 : Int), 199999999999⟩, ⟨(596371841427 : Int), 124999999999⟩, ⟨(2335634747971 : Int), 499999999999⟩, ⟨(1217159630859 : Int), 249999999999⟩]) (
    .k2t 1346 [⟨(2319309445893 : Int), 499999999999⟩, ⟨(4638618891787 : Int), 999999999999⟩, ⟨(4530287609373 : Int), 999999999999⟩, ⟨(4744477276037 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok18 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b18 gamma3f_0090_m1_p0_t18 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b19`. -/
 noncomputable def gamma3f_0090_m1_p0_b19 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t19`. -/
 noncomputable def gamma3f_0090_m1_p0_t19 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ (
    .k2t 1346 [⟨(297535714589 : Int), 62499999999⟩, ⟨(190422857337 : Int), 39999999999⟩, ⟨(46554533059 : Int), 9999999999⟩, ⟨(4863418063673 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(578450485061 : Int), 124999999999⟩, ⟨(4627603880489 : Int), 999999999999⟩, ⟨(564192236677 : Int), 124999999999⟩, ⟨(473892509269 : Int), 99999999999⟩])
 theorem gamma3f_0090_m1_p0_ok19 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b19 gamma3f_0090_m1_p0_t19 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t3`. -/
 noncomputable def gamma3f_0090_m1_p0_t3 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t4 gamma3f_0090_m1_p0_t18 gamma3f_0090_m1_p0_t19
 theorem gamma3f_0090_m1_p0_ok3 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b3 gamma3f_0090_m1_p0_t3 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b4 gamma3f_0090_m1_p0_b18 gamma3f_0090_m1_p0_b19 (by decide +kernel) gamma3f_0090_m1_p0_ok4 gamma3f_0090_m1_p0_ok18 gamma3f_0090_m1_p0_ok19
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b20`. -/
 noncomputable def gamma3f_0090_m1_p0_b20 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b21`. -/
 noncomputable def gamma3f_0090_m1_p0_b21 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t21`. -/
 noncomputable def gamma3f_0090_m1_p0_t21 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(474861045139 : Int), 99999999999⟩, ⟨(4748610451391 : Int), 999999999999⟩, ⟨(921997488151 : Int), 199999999999⟩, ⟨(4883299932853 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(2366696892233 : Int), 499999999999⟩, ⟨(4733393784467 : Int), 999999999999⟩, ⟨(4586891725941 : Int), 999999999999⟩, ⟨(4875495639641 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok21 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b21 gamma3f_0090_m1_p0_t21 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b22`. -/
 noncomputable def gamma3f_0090_m1_p0_b22 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b23`. -/
 noncomputable def gamma3f_0090_m1_p0_b23 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t23`. -/
 noncomputable def gamma3f_0090_m1_p0_t23 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .k2t 1346 [⟨(2312398212151 : Int), 499999999999⟩, ⟨(4624796424303 : Int), 999999999999⟩, ⟨(902132545211 : Int), 199999999999⟩, ⟨(4736180497433 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(4604434801771 : Int), 999999999999⟩, ⟨(1151108700443 : Int), 249999999999⟩, ⟨(4484117323153 : Int), 999999999999⟩, ⟨(236084367969 : Int), 49999999999⟩])
 theorem gamma3f_0090_m1_p0_ok23 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b23 gamma3f_0090_m1_p0_t23 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b24`. -/
 noncomputable def gamma3f_0090_m1_p0_b24 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t24`. -/
 noncomputable def gamma3f_0090_m1_p0_t24 : RestTree :=
   .k2t 1346 [⟨(143723686851 : Int), 31249999999⟩, ⟨(4599157979233 : Int), 999999999999⟩, ⟨(2220863319477 : Int), 499999999999⟩, ⟨(4751375874489 : Int), 999999999999⟩]
 theorem gamma3f_0090_m1_p0_ok24 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b24 gamma3f_0090_m1_p0_t24 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t22`. -/
 noncomputable def gamma3f_0090_m1_p0_t22 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ gamma3f_0090_m1_p0_t23 gamma3f_0090_m1_p0_t24
 theorem gamma3f_0090_m1_p0_ok22 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b22 gamma3f_0090_m1_p0_t22 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b23 gamma3f_0090_m1_p0_b24 (by decide +kernel) gamma3f_0090_m1_p0_ok23 gamma3f_0090_m1_p0_ok24
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t20`. -/
 noncomputable def gamma3f_0090_m1_p0_t20 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t21 gamma3f_0090_m1_p0_t22
 theorem gamma3f_0090_m1_p0_ok20 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b20 gamma3f_0090_m1_p0_t20 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b21 gamma3f_0090_m1_p0_b22 (by decide +kernel) gamma3f_0090_m1_p0_ok21 gamma3f_0090_m1_p0_ok22
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b25`. -/
 noncomputable def gamma3f_0090_m1_p0_b25 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b26`. -/
 noncomputable def gamma3f_0090_m1_p0_b26 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t26`. -/
 noncomputable def gamma3f_0090_m1_p0_t26 : RestTree :=
   .k2t 1346 [⟨(465855376753 : Int), 99999999999⟩, ⟨(4658553767531 : Int), 999999999999⟩, ⟨(4443173311157 : Int), 999999999999⟩, ⟨(121610179819 : Int), 24999999999⟩]
 theorem gamma3f_0090_m1_p0_ok26 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b26 gamma3f_0090_m1_p0_t26 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b27`. -/
 noncomputable def gamma3f_0090_m1_p0_b27 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t27`. -/
 noncomputable def gamma3f_0090_m1_p0_t27 : RestTree :=
   .k2t 1346 [⟨(4631571434399 : Int), 999999999999⟩, ⟨(5789464293 : Int), 1249999999⟩, ⟨(4408310892043 : Int), 999999999999⟩, ⟨(30278462193 : Int), 6249999999⟩]
 theorem gamma3f_0090_m1_p0_ok27 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b27 gamma3f_0090_m1_p0_t27 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b28`. -/
 noncomputable def gamma3f_0090_m1_p0_b28 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t28`. -/
 noncomputable def gamma3f_0090_m1_p0_t28 : RestTree :=
   .k2t 1346 [⟨(115023069727 : Int), 24999999999⟩, ⟨(4600922789081 : Int), 999999999999⟩, ⟨(873835780669 : Int), 199999999999⟩, ⟨(241077045427 : Int), 49999999999⟩]
 theorem gamma3f_0090_m1_p0_ok28 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b28 gamma3f_0090_m1_p0_t28 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t25`. -/
 noncomputable def gamma3f_0090_m1_p0_t25 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t26 gamma3f_0090_m1_p0_t27 gamma3f_0090_m1_p0_t28
 theorem gamma3f_0090_m1_p0_ok25 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b25 gamma3f_0090_m1_p0_t25 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b26 gamma3f_0090_m1_p0_b27 gamma3f_0090_m1_p0_b28 (by decide +kernel) gamma3f_0090_m1_p0_ok26 gamma3f_0090_m1_p0_ok27 gamma3f_0090_m1_p0_ok28
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t2`. -/
 noncomputable def gamma3f_0090_m1_p0_t2 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t3 gamma3f_0090_m1_p0_t20 gamma3f_0090_m1_p0_t25
 theorem gamma3f_0090_m1_p0_ok2 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b2 gamma3f_0090_m1_p0_t2 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b3 gamma3f_0090_m1_p0_b20 gamma3f_0090_m1_p0_b25 (by decide +kernel) gamma3f_0090_m1_p0_ok3 gamma3f_0090_m1_p0_ok20 gamma3f_0090_m1_p0_ok25
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b29`. -/
 noncomputable def gamma3f_0090_m1_p0_b29 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b30`. -/
 noncomputable def gamma3f_0090_m1_p0_b30 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b31`. -/
 noncomputable def gamma3f_0090_m1_p0_b31 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b32`. -/
 noncomputable def gamma3f_0090_m1_p0_b32 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t32`. -/
 noncomputable def gamma3f_0090_m1_p0_t32 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(234788298971 : Int), 49999999999⟩, ⟨(4695765979421 : Int), 999999999999⟩, ⟨(283526793899 : Int), 62499999999⟩, ⟨(2424935612297 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(2336893770303 : Int), 499999999999⟩, ⟨(4673787540607 : Int), 999999999999⟩, ⟨(4505738343497 : Int), 999999999999⟩, ⟨(604500076631 : Int), 124999999999⟩])
 theorem gamma3f_0090_m1_p0_ok32 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b32 gamma3f_0090_m1_p0_t32 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b33`. -/
 noncomputable def gamma3f_0090_m1_p0_b33 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t33`. -/
 noncomputable def gamma3f_0090_m1_p0_t33 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(570105895563 : Int), 124999999999⟩, ⟨(912169432901 : Int), 199999999999⟩, ⟨(439003349851 : Int), 99999999999⟩, ⟨(472549040819 : Int), 99999999999⟩]) (
    .k2t 1346 [⟨(4537120472099 : Int), 999999999999⟩, ⟨(45371204721 : Int), 9999999999⟩, ⟨(2178455499573 : Int), 499999999999⟩, ⟨(4710440627183 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok33 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b33 gamma3f_0090_m1_p0_t33 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t31`. -/
 noncomputable def gamma3f_0090_m1_p0_t31 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t32 gamma3f_0090_m1_p0_t33
 theorem gamma3f_0090_m1_p0_ok31 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b31 gamma3f_0090_m1_p0_t31 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b32 gamma3f_0090_m1_p0_b33 (by decide +kernel) gamma3f_0090_m1_p0_ok32 gamma3f_0090_m1_p0_ok33
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b34`. -/
 noncomputable def gamma3f_0090_m1_p0_b34 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b35`. -/
 noncomputable def gamma3f_0090_m1_p0_b35 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t35`. -/
 noncomputable def gamma3f_0090_m1_p0_t35 : RestTree :=
   .k2t 1346 [⟨(2314263111073 : Int), 499999999999⟩, ⟨(4628526222147 : Int), 999999999999⟩, ⟨(2198150915327 : Int), 499999999999⟩, ⟨(969928661129 : Int), 199999999999⟩]
 theorem gamma3f_0090_m1_p0_ok35 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b35 gamma3f_0090_m1_p0_t35 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b36`. -/
 noncomputable def gamma3f_0090_m1_p0_b36 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t36`. -/
 noncomputable def gamma3f_0090_m1_p0_t36 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ (
    .k2t 1346 [⟨(4510037949501 : Int), 999999999999⟩, ⟨(2255018974751 : Int), 499999999999⟩, ⟨(4323856218733 : Int), 999999999999⟩, ⟨(293052043237 : Int), 62499999999⟩]) (
    .k2t 1346 [⟨(178622637433 : Int), 39999999999⟩, ⟨(2232782967913 : Int), 499999999999⟩, ⟨(1067099177911 : Int), 249999999999⟩, ⟨(4654390160529 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok36 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b36 gamma3f_0090_m1_p0_t36 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t34`. -/
 noncomputable def gamma3f_0090_m1_p0_t34 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t35 gamma3f_0090_m1_p0_t36
 theorem gamma3f_0090_m1_p0_ok34 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b34 gamma3f_0090_m1_p0_t34 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b35 gamma3f_0090_m1_p0_b36 (by decide +kernel) gamma3f_0090_m1_p0_ok35 gamma3f_0090_m1_p0_ok36
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t30`. -/
 noncomputable def gamma3f_0090_m1_p0_t30 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m1_p0_t31 gamma3f_0090_m1_p0_t34
 theorem gamma3f_0090_m1_p0_ok30 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b30 gamma3f_0090_m1_p0_t30 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b31 gamma3f_0090_m1_p0_b34 (by decide +kernel) gamma3f_0090_m1_p0_ok31 gamma3f_0090_m1_p0_ok34
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b37`. -/
 noncomputable def gamma3f_0090_m1_p0_b37 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b38`. -/
 noncomputable def gamma3f_0090_m1_p0_b38 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b39`. -/
 noncomputable def gamma3f_0090_m1_p0_b39 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t39`. -/
 noncomputable def gamma3f_0090_m1_p0_t39 : RestTree :=
   .k2t 1346 [⟨(2299988728807 : Int), 499999999999⟩, ⟨(919995491523 : Int), 199999999999⟩, ⟨(2182667770169 : Int), 499999999999⟩, ⟨(964643578559 : Int), 199999999999⟩]
 theorem gamma3f_0090_m1_p0_ok39 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b39 gamma3f_0090_m1_p0_t39 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b40`. -/
 noncomputable def gamma3f_0090_m1_p0_b40 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t40`. -/
 noncomputable def gamma3f_0090_m1_p0_t40 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .k2t 1346 [⟨(2243183037723 : Int), 499999999999⟩, ⟨(4486366075447 : Int), 999999999999⟩, ⟨(4302660676189 : Int), 999999999999⟩, ⟨(4662839503071 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(177350774317 : Int), 39999999999⟩, ⟨(2216884678963 : Int), 499999999999⟩, ⟨(4238687588399 : Int), 999999999999⟩, ⟨(4620622140633 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok40 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b40 gamma3f_0090_m1_p0_t40 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t38`. -/
 noncomputable def gamma3f_0090_m1_p0_t38 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t39 gamma3f_0090_m1_p0_t40
 theorem gamma3f_0090_m1_p0_ok38 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b38 gamma3f_0090_m1_p0_t38 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b39 gamma3f_0090_m1_p0_b40 (by decide +kernel) gamma3f_0090_m1_p0_ok39 gamma3f_0090_m1_p0_ok40
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b41`. -/
 noncomputable def gamma3f_0090_m1_p0_b41 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b42`. -/
 noncomputable def gamma3f_0090_m1_p0_b42 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t42`. -/
 noncomputable def gamma3f_0090_m1_p0_t42 : RestTree :=
   .k2t 1346 [⟨(4527697453443 : Int), 999999999999⟩, ⟨(1131924363361 : Int), 249999999999⟩, ⟨(4262739826657 : Int), 999999999999⟩, ⟨(955596936581 : Int), 199999999999⟩]
 theorem gamma3f_0090_m1_p0_ok42 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b42 gamma3f_0090_m1_p0_t42 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b43`. -/
 noncomputable def gamma3f_0090_m1_p0_b43 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t43`. -/
 noncomputable def gamma3f_0090_m1_p0_t43 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .k2t 1346 [⟨(2206450351607 : Int), 499999999999⟩, ⟨(882580140643 : Int), 199999999999⟩, ⟨(2101931012367 : Int), 499999999999⟩, ⟨(2306237699689 : Int), 499999999999⟩]) (
    .k2t 1378 [⟨(543931662657 : Int), 124999999999⟩, ⟨(4351453301257 : Int), 999999999999⟩, ⟨(4129517533577 : Int), 999999999999⟩, ⟨(912521267827 : Int), 199999999999⟩])
 theorem gamma3f_0090_m1_p0_ok43 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b43 gamma3f_0090_m1_p0_t43 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t41`. -/
 noncomputable def gamma3f_0090_m1_p0_t41 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t42 gamma3f_0090_m1_p0_t43
 theorem gamma3f_0090_m1_p0_ok41 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b41 gamma3f_0090_m1_p0_t41 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b42 gamma3f_0090_m1_p0_b43 (by decide +kernel) gamma3f_0090_m1_p0_ok42 gamma3f_0090_m1_p0_ok43
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t37`. -/
 noncomputable def gamma3f_0090_m1_p0_t37 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m1_p0_t38 gamma3f_0090_m1_p0_t41
 theorem gamma3f_0090_m1_p0_ok37 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b37 gamma3f_0090_m1_p0_t37 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b38 gamma3f_0090_m1_p0_b41 (by decide +kernel) gamma3f_0090_m1_p0_ok38 gamma3f_0090_m1_p0_ok41
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t29`. -/
 noncomputable def gamma3f_0090_m1_p0_t29 : RestTree :=
   .bisect 5 ⟨(108691 : Int), 49999⟩ gamma3f_0090_m1_p0_t30 gamma3f_0090_m1_p0_t37
 theorem gamma3f_0090_m1_p0_ok29 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b29 gamma3f_0090_m1_p0_t29 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b30 gamma3f_0090_m1_p0_b37 (by decide +kernel) gamma3f_0090_m1_p0_ok30 gamma3f_0090_m1_p0_ok37
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b44`. -/
 noncomputable def gamma3f_0090_m1_p0_b44 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b45`. -/
 noncomputable def gamma3f_0090_m1_p0_b45 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b46`. -/
 noncomputable def gamma3f_0090_m1_p0_b46 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42897 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t46`. -/
 noncomputable def gamma3f_0090_m1_p0_t46 : RestTree :=
   .k2t 1346 [⟨(904258794319 : Int), 199999999999⟩, ⟨(1130323492899 : Int), 249999999999⟩, ⟨(1067603921003 : Int), 249999999999⟩, ⟨(4758965038841 : Int), 999999999999⟩]
 theorem gamma3f_0090_m1_p0_ok46 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b46 gamma3f_0090_m1_p0_t46 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b47`. -/
 noncomputable def gamma3f_0090_m1_p0_b47 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(42897 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t47`. -/
 noncomputable def gamma3f_0090_m1_p0_t47 : RestTree :=
   .k2t 1346 [⟨(4471660478967 : Int), 999999999999⟩, ⟨(558957559871 : Int), 124999999999⟩, ⟨(1052487618989 : Int), 249999999999⟩, ⟨(2359439121291 : Int), 499999999999⟩]
 theorem gamma3f_0090_m1_p0_ok47 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b47 gamma3f_0090_m1_p0_t47 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b48`. -/
 noncomputable def gamma3f_0090_m1_p0_b48 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(42897 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t48`. -/
 noncomputable def gamma3f_0090_m1_p0_t48 : RestTree :=
   .k2t 1346 [⟨(4417610600587 : Int), 999999999999⟩, ⟨(1104402650147 : Int), 249999999999⟩, ⟨(828832192699 : Int), 199999999999⟩, ⟨(2337546616941 : Int), 499999999999⟩]
 theorem gamma3f_0090_m1_p0_ok48 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b48 gamma3f_0090_m1_p0_t48 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t45`. -/
 noncomputable def gamma3f_0090_m1_p0_t45 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t46 gamma3f_0090_m1_p0_t47 gamma3f_0090_m1_p0_t48
 theorem gamma3f_0090_m1_p0_ok45 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b45 gamma3f_0090_m1_p0_t45 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b46 gamma3f_0090_m1_p0_b47 gamma3f_0090_m1_p0_b48 (by decide +kernel) gamma3f_0090_m1_p0_ok46 gamma3f_0090_m1_p0_ok47 gamma3f_0090_m1_p0_ok48
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b49`. -/
 noncomputable def gamma3f_0090_m1_p0_b49 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b50`. -/
 noncomputable def gamma3f_0090_m1_p0_b50 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t50`. -/
 noncomputable def gamma3f_0090_m1_p0_t50 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .k2t 1378 [⟨(4458134103183 : Int), 999999999999⟩, ⟨(278633381449 : Int), 62499999999⟩, ⟨(4236485635307 : Int), 999999999999⟩, ⟨(4669272836939 : Int), 999999999999⟩]) (
    .k2t 1386 [⟨(439042941731 : Int), 99999999999⟩, ⟨(4390429417311 : Int), 999999999999⟩, ⟨(4155281856823 : Int), 999999999999⟩, ⟨(4613607441811 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok50 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b50 gamma3f_0090_m1_p0_t50 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b51`. -/
 noncomputable def gamma3f_0090_m1_p0_b51 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t51`. -/
 noncomputable def gamma3f_0090_m1_p0_t51 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .k2t 1378 [⟨(3366119787 : Int), 781249999⟩, ⟨(4308633327361 : Int), 999999999999⟩, ⟨(508753804087 : Int), 124999999999⟩, ⟨(4534698951001 : Int), 999999999999⟩]) (
    .k2t 1386 [⟨(1059317119733 : Int), 249999999999⟩, ⟨(4237268478933 : Int), 999999999999⟩, ⟨(199188695127 : Int), 49999999999⟩, ⟨(895286184827 : Int), 199999999999⟩])
 theorem gamma3f_0090_m1_p0_ok51 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b51 gamma3f_0090_m1_p0_t51 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t49`. -/
 noncomputable def gamma3f_0090_m1_p0_t49 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t50 gamma3f_0090_m1_p0_t51
 theorem gamma3f_0090_m1_p0_ok49 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b49 gamma3f_0090_m1_p0_t49 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b50 gamma3f_0090_m1_p0_b51 (by decide +kernel) gamma3f_0090_m1_p0_ok50 gamma3f_0090_m1_p0_ok51
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b52`. -/
 noncomputable def gamma3f_0090_m1_p0_b52 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b53`. -/
 noncomputable def gamma3f_0090_m1_p0_b53 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(220279 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t53`. -/
 noncomputable def gamma3f_0090_m1_p0_t53 : RestTree :=
   .dualChol 1386 [⟨(4287222001467 : Int), 999999999999⟩, ⟨(1071805500367 : Int), 249999999999⟩, ⟨(1993400386283 : Int), 499999999999⟩, ⟨(456792782119 : Int), 99999999999⟩] (vec6Nat 53114 66713 0 0 0 66723)
 theorem gamma3f_0090_m1_p0_ok53 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b53 gamma3f_0090_m1_p0_t53 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b54`. -/
 noncomputable def gamma3f_0090_m1_p0_b54 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(220279 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t54`. -/
 noncomputable def gamma3f_0090_m1_p0_t54 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ (
    .k2t 1386 [⟨(2143814535169 : Int), 499999999999⟩, ⟨(4287629070339 : Int), 999999999999⟩, ⟨(1023549357969 : Int), 249999999999⟩, ⟨(2236351575583 : Int), 499999999999⟩]) (
    .k2t 1386 [⟨(4127716816893 : Int), 999999999999⟩, ⟨(2063858408447 : Int), 499999999999⟩, ⟨(1958979502433 : Int), 499999999999⟩, ⟨(4327318971041 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok54 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b54 gamma3f_0090_m1_p0_t54 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b55`. -/
 noncomputable def gamma3f_0090_m1_p0_b55 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(220279 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t55`. -/
 noncomputable def gamma3f_0090_m1_p0_t55 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ (
    .k2t 1386 [⟨(52586893769 : Int), 12499999999⟩, ⟨(4206951501521 : Int), 999999999999⟩, ⟨(4001275236341 : Int), 999999999999⟩, ⟨(11007576469 : Int), 2499999999⟩]) (
    .k2t 1386 [⟨(2020906949951 : Int), 499999999999⟩, ⟨(4041813899903 : Int), 999999999999⟩, ⟨(1909206999477 : Int), 499999999999⟩, ⟨(4253496648109 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok55 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b55 gamma3f_0090_m1_p0_t55 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t52`. -/
 noncomputable def gamma3f_0090_m1_p0_t52 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t53 gamma3f_0090_m1_p0_t54 gamma3f_0090_m1_p0_t55
 theorem gamma3f_0090_m1_p0_ok52 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b52 gamma3f_0090_m1_p0_t52 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b53 gamma3f_0090_m1_p0_b54 gamma3f_0090_m1_p0_b55 (by decide +kernel) gamma3f_0090_m1_p0_ok53 gamma3f_0090_m1_p0_ok54 gamma3f_0090_m1_p0_ok55
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t44`. -/
 noncomputable def gamma3f_0090_m1_p0_t44 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t45 gamma3f_0090_m1_p0_t49 gamma3f_0090_m1_p0_t52
 theorem gamma3f_0090_m1_p0_ok44 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b44 gamma3f_0090_m1_p0_t44 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b45 gamma3f_0090_m1_p0_b49 gamma3f_0090_m1_p0_b52 (by decide +kernel) gamma3f_0090_m1_p0_ok45 gamma3f_0090_m1_p0_ok49 gamma3f_0090_m1_p0_ok52
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t1`. -/
 noncomputable def gamma3f_0090_m1_p0_t1 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t2 gamma3f_0090_m1_p0_t29 gamma3f_0090_m1_p0_t44
 theorem gamma3f_0090_m1_p0_ok1 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b1 gamma3f_0090_m1_p0_t1 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b2 gamma3f_0090_m1_p0_b29 gamma3f_0090_m1_p0_b44 (by decide +kernel) gamma3f_0090_m1_p0_ok2 gamma3f_0090_m1_p0_ok29 gamma3f_0090_m1_p0_ok44
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b56`. -/
 noncomputable def gamma3f_0090_m1_p0_b56 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b57`. -/
 noncomputable def gamma3f_0090_m1_p0_b57 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b58`. -/
 noncomputable def gamma3f_0090_m1_p0_b58 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b59`. -/
 noncomputable def gamma3f_0090_m1_p0_b59 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b60`. -/
 noncomputable def gamma3f_0090_m1_p0_b60 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b61`. -/
 noncomputable def gamma3f_0090_m1_p0_b61 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t61`. -/
 noncomputable def gamma3f_0090_m1_p0_t61 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ (
    .k2t 1346 [⟨(2257082201263 : Int), 499999999999⟩, ⟨(4514164402527 : Int), 999999999999⟩, ⟨(2160882380847 : Int), 499999999999⟩, ⟨(1174673088849 : Int), 249999999999⟩]) (
    .k2t 1378 [⟨(55569243159 : Int), 12499999999⟩, ⟨(4445539452721 : Int), 999999999999⟩, ⟨(4240780024803 : Int), 999999999999⟩, ⟨(1160318567049 : Int), 249999999999⟩])
 theorem gamma3f_0090_m1_p0_ok61 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b61 gamma3f_0090_m1_p0_t61 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b62`. -/
 noncomputable def gamma3f_0090_m1_p0_b62 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t62`. -/
 noncomputable def gamma3f_0090_m1_p0_t62 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ (
    .k2t 1378 [⟨(2186122266949 : Int), 499999999999⟩, ⟨(4372244533899 : Int), 999999999999⟩, ⟨(832961863471 : Int), 199999999999⟩, ⟨(4570274376717 : Int), 999999999999⟩]) (
    .k2t 1378 [⟨(2150552873019 : Int), 499999999999⟩, ⟨(4301105746039 : Int), 999999999999⟩, ⟨(816033331779 : Int), 199999999999⟩, ⟨(4511237226399 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok62 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b62 gamma3f_0090_m1_p0_t62 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t60`. -/
 noncomputable def gamma3f_0090_m1_p0_t60 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t61 gamma3f_0090_m1_p0_t62
 theorem gamma3f_0090_m1_p0_ok60 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b60 gamma3f_0090_m1_p0_t60 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b61 gamma3f_0090_m1_p0_b62 (by decide +kernel) gamma3f_0090_m1_p0_ok61 gamma3f_0090_m1_p0_ok62
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b63`. -/
 noncomputable def gamma3f_0090_m1_p0_b63 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b64`. -/
 noncomputable def gamma3f_0090_m1_p0_b64 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t64`. -/
 noncomputable def gamma3f_0090_m1_p0_t64 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ (
    .k2t 1378 [⟨(2214685690007 : Int), 499999999999⟩, ⟨(885874276003 : Int), 199999999999⟩, ⟨(526310073041 : Int), 124999999999⟩, ⟨(2318971479621 : Int), 499999999999⟩]) (
    .k2t 1378 [⟨(2175871520179 : Int), 499999999999⟩, ⟨(4351743040359 : Int), 999999999999⟩, ⟨(2059380505081 : Int), 499999999999⟩, ⟨(1143217573337 : Int), 249999999999⟩])
 theorem gamma3f_0090_m1_p0_ok64 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b64 gamma3f_0090_m1_p0_t64 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b65`. -/
 noncomputable def gamma3f_0090_m1_p0_b65 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t65`. -/
 noncomputable def gamma3f_0090_m1_p0_t65 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ (
    .k2t 1378 [⟨(1070136323883 : Int), 249999999999⟩, ⟨(4280545295533 : Int), 999999999999⟩, ⟨(4044502471859 : Int), 999999999999⟩, ⟨(900847063809 : Int), 199999999999⟩]) (
    .k2t 1378 [⟨(2099693706211 : Int), 499999999999⟩, ⟨(4199387412423 : Int), 999999999999⟩, ⟨(986948897283 : Int), 249999999999⟩, ⟨(554591900433 : Int), 124999999999⟩])
 theorem gamma3f_0090_m1_p0_ok65 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b65 gamma3f_0090_m1_p0_t65 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t63`. -/
 noncomputable def gamma3f_0090_m1_p0_t63 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t64 gamma3f_0090_m1_p0_t65
 theorem gamma3f_0090_m1_p0_ok63 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b63 gamma3f_0090_m1_p0_t63 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b64 gamma3f_0090_m1_p0_b65 (by decide +kernel) gamma3f_0090_m1_p0_ok64 gamma3f_0090_m1_p0_ok65
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t59`. -/
 noncomputable def gamma3f_0090_m1_p0_t59 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m1_p0_t60 gamma3f_0090_m1_p0_t63
 theorem gamma3f_0090_m1_p0_ok59 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b59 gamma3f_0090_m1_p0_t59 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b60 gamma3f_0090_m1_p0_b63 (by decide +kernel) gamma3f_0090_m1_p0_ok60 gamma3f_0090_m1_p0_ok63
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b66`. -/
 noncomputable def gamma3f_0090_m1_p0_b66 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b67`. -/
 noncomputable def gamma3f_0090_m1_p0_b67 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b68`. -/
 noncomputable def gamma3f_0090_m1_p0_b68 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t68`. -/
 noncomputable def gamma3f_0090_m1_p0_t68 : RestTree :=
   .bisect 5 ⟨(231867 : Int), 99999⟩ (
    .k2t 1378 [⟨(4366935749621 : Int), 999999999999⟩, ⟨(2183467874811 : Int), 499999999999⟩, ⟨(4148631084949 : Int), 999999999999⟩, ⟨(2287417528767 : Int), 499999999999⟩]) (
    .k2t 1378 [⟨(855498182871 : Int), 199999999999⟩, ⟨(1069372728589 : Int), 249999999999⟩, ⟨(2022111245331 : Int), 499999999999⟩, ⟨(2249339986019 : Int), 499999999999⟩])
 theorem gamma3f_0090_m1_p0_ok68 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b68 gamma3f_0090_m1_p0_t68 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b69`. -/
 noncomputable def gamma3f_0090_m1_p0_b69 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t69`. -/
 noncomputable def gamma3f_0090_m1_p0_t69 : RestTree :=
   .bisect 5 ⟨(231867 : Int), 99999⟩ (
    .k2t 1378 [⟨(4219554179553 : Int), 999999999999⟩, ⟨(2109777089777 : Int), 499999999999⟩, ⟨(24898377161 : Int), 6249999999⟩, ⟨(1110717330319 : Int), 249999999999⟩]) (
    .k2t 1378 [⟨(825329766661 : Int), 199999999999⟩, ⟨(2063324416653 : Int), 499999999999⟩, ⟨(3874303692539 : Int), 999999999999⟩, ⟨(4364428036389 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok69 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b69 gamma3f_0090_m1_p0_t69 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t67`. -/
 noncomputable def gamma3f_0090_m1_p0_t67 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t68 gamma3f_0090_m1_p0_t69
 theorem gamma3f_0090_m1_p0_ok67 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b67 gamma3f_0090_m1_p0_t67 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b68 gamma3f_0090_m1_p0_b69 (by decide +kernel) gamma3f_0090_m1_p0_ok68 gamma3f_0090_m1_p0_ok69
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b70`. -/
 noncomputable def gamma3f_0090_m1_p0_b70 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b71`. -/
 noncomputable def gamma3f_0090_m1_p0_b71 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t71`. -/
 noncomputable def gamma3f_0090_m1_p0_t71 : RestTree :=
   .bisect 5 ⟨(231867 : Int), 99999⟩ (
    .k2t 1386 [⟨(4263486148911 : Int), 999999999999⟩, ⟨(266467884307 : Int), 62499999999⟩, ⟨(80298694351 : Int), 19999999999⟩, ⟨(2249162482889 : Int), 499999999999⟩]) (
    .k2t 1386 [⟨(166544161603 : Int), 39999999999⟩, ⟨(1040901010019 : Int), 249999999999⟩, ⟨(3897689475951 : Int), 999999999999⟩, ⟨(2206763124699 : Int), 499999999999⟩])
 theorem gamma3f_0090_m1_p0_ok71 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b71 gamma3f_0090_m1_p0_t71 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b72`. -/
 noncomputable def gamma3f_0090_m1_p0_b72 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b73`. -/
 noncomputable def gamma3f_0090_m1_p0_b73 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(231867 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t73`. -/
 noncomputable def gamma3f_0090_m1_p0_t73 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1386 [⟨(827671624421 : Int), 199999999999⟩, ⟨(2069179061053 : Int), 499999999999⟩, ⟨(1968854788337 : Int), 499999999999⟩, ⟨(4329718141331 : Int), 999999999999⟩]) (
    .k2t 1386 [⟨(2036741108973 : Int), 499999999999⟩, ⟨(4073482217947 : Int), 999999999999⟩, ⟨(772166877409 : Int), 199999999999⟩, ⟨(4275566932661 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok73 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b73 gamma3f_0090_m1_p0_t73 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b74`. -/
 noncomputable def gamma3f_0090_m1_p0_b74 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(231867 : Int), 99999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t74`. -/
 noncomputable def gamma3f_0090_m1_p0_t74 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1386 [⟨(100920834939 : Int), 24999999999⟩, ⟨(4036833397561 : Int), 999999999999⟩, ⟨(3822183416357 : Int), 999999999999⟩, ⟨(530079028469 : Int), 124999999999⟩]) (
    .k2t 1386 [⟨(3965633116723 : Int), 999999999999⟩, ⟨(991408279181 : Int), 249999999999⟩, ⟨(5980416979 : Int), 1599999999⟩, ⟨(1045276208749 : Int), 249999999999⟩])
 theorem gamma3f_0090_m1_p0_ok74 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b74 gamma3f_0090_m1_p0_t74 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t72`. -/
 noncomputable def gamma3f_0090_m1_p0_t72 : RestTree :=
   .bisect 5 ⟨(231867 : Int), 99999⟩ gamma3f_0090_m1_p0_t73 gamma3f_0090_m1_p0_t74
 theorem gamma3f_0090_m1_p0_ok72 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b72 gamma3f_0090_m1_p0_t72 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b73 gamma3f_0090_m1_p0_b74 (by decide +kernel) gamma3f_0090_m1_p0_ok73 gamma3f_0090_m1_p0_ok74
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t70`. -/
 noncomputable def gamma3f_0090_m1_p0_t70 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t71 gamma3f_0090_m1_p0_t72
 theorem gamma3f_0090_m1_p0_ok70 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b70 gamma3f_0090_m1_p0_t70 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b71 gamma3f_0090_m1_p0_b72 (by decide +kernel) gamma3f_0090_m1_p0_ok71 gamma3f_0090_m1_p0_ok72
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t66`. -/
 noncomputable def gamma3f_0090_m1_p0_t66 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m1_p0_t67 gamma3f_0090_m1_p0_t70
 theorem gamma3f_0090_m1_p0_ok66 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b66 gamma3f_0090_m1_p0_t66 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b67 gamma3f_0090_m1_p0_b70 (by decide +kernel) gamma3f_0090_m1_p0_ok67 gamma3f_0090_m1_p0_ok70
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t58`. -/
 noncomputable def gamma3f_0090_m1_p0_t58 : RestTree :=
   .bisect 5 ⟨(22897 : Int), 9999⟩ gamma3f_0090_m1_p0_t59 gamma3f_0090_m1_p0_t66
 theorem gamma3f_0090_m1_p0_ok58 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b58 gamma3f_0090_m1_p0_t58 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b59 gamma3f_0090_m1_p0_b66 (by decide +kernel) gamma3f_0090_m1_p0_ok59 gamma3f_0090_m1_p0_ok66
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b75`. -/
 noncomputable def gamma3f_0090_m1_p0_b75 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b76`. -/
 noncomputable def gamma3f_0090_m1_p0_b76 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b77`. -/
 noncomputable def gamma3f_0090_m1_p0_b77 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b78`. -/
 noncomputable def gamma3f_0090_m1_p0_b78 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t78`. -/
 noncomputable def gamma3f_0090_m1_p0_t78 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ (
    .k2t 1386 [⟨(1078264056491 : Int), 249999999999⟩, ⟨(862611245193 : Int), 199999999999⟩, ⟨(406309510901 : Int), 99999999999⟩, ⟨(2274651959741 : Int), 499999999999⟩]) (
    .k2t 1386 [⟨(4225175232193 : Int), 999999999999⟩, ⟨(2112587616097 : Int), 499999999999⟩, ⟨(791765438501 : Int), 199999999999⟩, ⟨(2237850461121 : Int), 499999999999⟩])
 theorem gamma3f_0090_m1_p0_ok78 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b78 gamma3f_0090_m1_p0_t78 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b79`. -/
 noncomputable def gamma3f_0090_m1_p0_b79 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b80`. -/
 noncomputable def gamma3f_0090_m1_p0_b80 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t80`. -/
 noncomputable def gamma3f_0090_m1_p0_t80 : RestTree :=
   .k2t 1386 [⟨(4155730748443 : Int), 999999999999⟩, ⟨(1038932687111 : Int), 249999999999⟩, ⟨(3885795451951 : Int), 999999999999⟩, ⟨(110229277567 : Int), 24999999999⟩]
 theorem gamma3f_0090_m1_p0_ok80 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b80 gamma3f_0090_m1_p0_t80 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b81`. -/
 noncomputable def gamma3f_0090_m1_p0_b81 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t81`. -/
 noncomputable def gamma3f_0090_m1_p0_t81 : RestTree :=
   .bisect 1 ⟨(42897 : Int), 19999⟩ (
    .k2t 1386 [⟨(4100708594459 : Int), 999999999999⟩, ⟨(205035429723 : Int), 49999999999⟩, ⟨(31116178167 : Int), 7999999999⟩, ⟨(430153908011 : Int), 99999999999⟩]) (
    .k2t 1386 [⟨(4022930338343 : Int), 999999999999⟩, ⟨(502866292293 : Int), 124999999999⟩, ⟨(379843947001 : Int), 99999999999⟩, ⟨(4235539470599 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok81 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b81 gamma3f_0090_m1_p0_t81 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t79`. -/
 noncomputable def gamma3f_0090_m1_p0_t79 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ gamma3f_0090_m1_p0_t80 gamma3f_0090_m1_p0_t81
 theorem gamma3f_0090_m1_p0_ok79 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b79 gamma3f_0090_m1_p0_t79 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b80 gamma3f_0090_m1_p0_b81 (by decide +kernel) gamma3f_0090_m1_p0_ok80 gamma3f_0090_m1_p0_ok81
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t77`. -/
 noncomputable def gamma3f_0090_m1_p0_t77 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t78 gamma3f_0090_m1_p0_t79
 theorem gamma3f_0090_m1_p0_ok77 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b77 gamma3f_0090_m1_p0_t77 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b78 gamma3f_0090_m1_p0_b79 (by decide +kernel) gamma3f_0090_m1_p0_ok78 gamma3f_0090_m1_p0_ok79
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b82`. -/
 noncomputable def gamma3f_0090_m1_p0_b82 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b83`. -/
 noncomputable def gamma3f_0090_m1_p0_b83 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b84`. -/
 noncomputable def gamma3f_0090_m1_p0_b84 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t84`. -/
 noncomputable def gamma3f_0090_m1_p0_t84 : RestTree :=
   .k2t 1386 [⟨(208010187457 : Int), 49999999999⟩, ⟨(4160203749141 : Int), 999999999999⟩, ⟨(3872907298887 : Int), 999999999999⟩, ⟨(2214451372403 : Int), 499999999999⟩]
 theorem gamma3f_0090_m1_p0_ok84 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b84 gamma3f_0090_m1_p0_t84 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b85`. -/
 noncomputable def gamma3f_0090_m1_p0_b85 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t85`. -/
 noncomputable def gamma3f_0090_m1_p0_t85 : RestTree :=
   .bisect 1 ⟨(220279 : Int), 99999⟩ (
    .k2t 1386 [⟨(4105505848281 : Int), 999999999999⟩, ⟨(2052752924141 : Int), 499999999999⟩, ⟨(3885662995201 : Int), 999999999999⟩, ⟨(431416036191 : Int), 99999999999⟩]) (
    .k2t 1386 [⟨(25077075051 : Int), 6249999999⟩, ⟨(4012332008161 : Int), 999999999999⟩, ⟨(3777793833017 : Int), 999999999999⟩, ⟨(105847443411 : Int), 24999999999⟩])
 theorem gamma3f_0090_m1_p0_ok85 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b85 gamma3f_0090_m1_p0_t85 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t83`. -/
 noncomputable def gamma3f_0090_m1_p0_t83 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ gamma3f_0090_m1_p0_t84 gamma3f_0090_m1_p0_t85
 theorem gamma3f_0090_m1_p0_ok83 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b83 gamma3f_0090_m1_p0_t83 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b84 gamma3f_0090_m1_p0_b85 (by decide +kernel) gamma3f_0090_m1_p0_ok84 gamma3f_0090_m1_p0_ok85
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b86`. -/
 noncomputable def gamma3f_0090_m1_p0_b86 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t86`. -/
 noncomputable def gamma3f_0090_m1_p0_t86 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ (
    .bisect 1 ⟨(220279 : Int), 99999⟩ (
@@ -504,38 +672,50 @@ noncomputable def gamma3f_0090_m1_p0_t86 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m1_p0_ok86 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b86 gamma3f_0090_m1_p0_t86 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t82`. -/
 noncomputable def gamma3f_0090_m1_p0_t82 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t83 gamma3f_0090_m1_p0_t86
 theorem gamma3f_0090_m1_p0_ok82 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b82 gamma3f_0090_m1_p0_t82 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b83 gamma3f_0090_m1_p0_b86 (by decide +kernel) gamma3f_0090_m1_p0_ok83 gamma3f_0090_m1_p0_ok86
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t76`. -/
 noncomputable def gamma3f_0090_m1_p0_t76 : RestTree :=
   .bisect 1 ⟨(108691 : Int), 49999⟩ gamma3f_0090_m1_p0_t77 gamma3f_0090_m1_p0_t82
 theorem gamma3f_0090_m1_p0_ok76 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b76 gamma3f_0090_m1_p0_t76 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b77 gamma3f_0090_m1_p0_b82 (by decide +kernel) gamma3f_0090_m1_p0_ok77 gamma3f_0090_m1_p0_ok82
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b87`. -/
 noncomputable def gamma3f_0090_m1_p0_b87 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b88`. -/
 noncomputable def gamma3f_0090_m1_p0_b88 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b89`. -/
 noncomputable def gamma3f_0090_m1_p0_b89 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b90`. -/
 noncomputable def gamma3f_0090_m1_p0_b90 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(231867 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t90`. -/
 noncomputable def gamma3f_0090_m1_p0_t90 : RestTree :=
   .quad 1386 [⟨(165031814161 : Int), 39999999999⟩, ⟨(2062897677013 : Int), 499999999999⟩, ⟨(1920574436367 : Int), 499999999999⟩, ⟨(4392032552713 : Int), 999999999999⟩]
 theorem gamma3f_0090_m1_p0_ok90 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b90 gamma3f_0090_m1_p0_t90 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b91`. -/
 noncomputable def gamma3f_0090_m1_p0_b91 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(231867 : Int), 99999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t91`. -/
 noncomputable def gamma3f_0090_m1_p0_t91 : RestTree :=
   .bisect 1 ⟨(42897 : Int), 19999⟩ (
    .k2t 1386 [⟨(4054906080563 : Int), 999999999999⟩, ⟨(1013726520141 : Int), 249999999999⟩, ⟨(958043598571 : Int), 249999999999⟩, ⟨(2133012309867 : Int), 499999999999⟩]) (
    .k2t 1386 [⟨(1984946003509 : Int), 499999999999⟩, ⟨(3969892007019 : Int), 999999999999⟩, ⟨(746539961927 : Int), 199999999999⟩, ⟨(419369016809 : Int), 99999999999⟩])
 theorem gamma3f_0090_m1_p0_ok91 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b91 gamma3f_0090_m1_p0_t91 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t89`. -/
 noncomputable def gamma3f_0090_m1_p0_t89 : RestTree :=
   .bisect 5 ⟨(231867 : Int), 99999⟩ gamma3f_0090_m1_p0_t90 gamma3f_0090_m1_p0_t91
 theorem gamma3f_0090_m1_p0_ok89 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b89 gamma3f_0090_m1_p0_t89 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b90 gamma3f_0090_m1_p0_b91 (by decide +kernel) gamma3f_0090_m1_p0_ok90 gamma3f_0090_m1_p0_ok91
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b92`. -/
 noncomputable def gamma3f_0090_m1_p0_b92 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t92`. -/
 noncomputable def gamma3f_0090_m1_p0_t92 : RestTree :=
   .bisect 5 ⟨(231867 : Int), 99999⟩ (
    .bisect 1 ⟨(42897 : Int), 19999⟩ (
@@ -543,13 +723,16 @@ noncomputable def gamma3f_0090_m1_p0_t92 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m1_p0_ok92 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b92 gamma3f_0090_m1_p0_t92 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t88`. -/
 noncomputable def gamma3f_0090_m1_p0_t88 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t89 gamma3f_0090_m1_p0_t92
 theorem gamma3f_0090_m1_p0_ok88 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b88 gamma3f_0090_m1_p0_t88 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b89 gamma3f_0090_m1_p0_b92 (by decide +kernel) gamma3f_0090_m1_p0_ok89 gamma3f_0090_m1_p0_ok92
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b93`. -/
 noncomputable def gamma3f_0090_m1_p0_b93 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t93`. -/
 noncomputable def gamma3f_0090_m1_p0_t93 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ (
    .bisect 5 ⟨(231867 : Int), 99999⟩ (
@@ -559,91 +742,128 @@ noncomputable def gamma3f_0090_m1_p0_t93 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m1_p0_ok93 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b93 gamma3f_0090_m1_p0_t93 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t87`. -/
 noncomputable def gamma3f_0090_m1_p0_t87 : RestTree :=
   .bisect 1 ⟨(108691 : Int), 49999⟩ gamma3f_0090_m1_p0_t88 gamma3f_0090_m1_p0_t93
 theorem gamma3f_0090_m1_p0_ok87 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b87 gamma3f_0090_m1_p0_t87 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b88 gamma3f_0090_m1_p0_b93 (by decide +kernel) gamma3f_0090_m1_p0_ok88 gamma3f_0090_m1_p0_ok93
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t75`. -/
 noncomputable def gamma3f_0090_m1_p0_t75 : RestTree :=
   .bisect 5 ⟨(22897 : Int), 9999⟩ gamma3f_0090_m1_p0_t76 gamma3f_0090_m1_p0_t87
 theorem gamma3f_0090_m1_p0_ok75 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b75 gamma3f_0090_m1_p0_t75 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b76 gamma3f_0090_m1_p0_b87 (by decide +kernel) gamma3f_0090_m1_p0_ok76 gamma3f_0090_m1_p0_ok87
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t57`. -/
 noncomputable def gamma3f_0090_m1_p0_t57 : RestTree :=
   .bisect 1 ⟨(52897 : Int), 24999⟩ gamma3f_0090_m1_p0_t58 gamma3f_0090_m1_p0_t75
 theorem gamma3f_0090_m1_p0_ok57 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b57 gamma3f_0090_m1_p0_t57 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b58 gamma3f_0090_m1_p0_b75 (by decide +kernel) gamma3f_0090_m1_p0_ok58 gamma3f_0090_m1_p0_ok75
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b94`. -/
 noncomputable def gamma3f_0090_m1_p0_b94 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b95`. -/
 noncomputable def gamma3f_0090_m1_p0_b95 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b96`. -/
 noncomputable def gamma3f_0090_m1_p0_b96 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b97`. -/
 noncomputable def gamma3f_0090_m1_p0_b97 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b98`. -/
 noncomputable def gamma3f_0090_m1_p0_b98 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b99`. -/
 noncomputable def gamma3f_0090_m1_p0_b99 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(237661 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t99`. -/
 noncomputable def gamma3f_0090_m1_p0_t99 : RestTree :=
   .k2t 1378 [⟨(835236902493 : Int), 199999999999⟩, ⟨(2088092256233 : Int), 499999999999⟩, ⟨(3926229661179 : Int), 999999999999⟩, ⟨(2206000612647 : Int), 499999999999⟩]
 theorem gamma3f_0090_m1_p0_ok99 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b99 gamma3f_0090_m1_p0_t99 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b100`. -/
 noncomputable def gamma3f_0090_m1_p0_b100 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(237661 : Int), 99999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t100`. -/
 noncomputable def gamma3f_0090_m1_p0_t100 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1378 [⟨(818138078379 : Int), 199999999999⟩, ⟨(511336298987 : Int), 124999999999⟩, ⟨(19437548057 : Int), 4999999999⟩, ⟨(4284246116409 : Int), 999999999999⟩]) (
    .k2t 1386 [⟨(2015378517583 : Int), 499999999999⟩, ⟨(4030757035167 : Int), 999999999999⟩, ⟨(3815632830839 : Int), 999999999999⟩, ⟨(1058741902369 : Int), 249999999999⟩])
 theorem gamma3f_0090_m1_p0_ok100 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b100 gamma3f_0090_m1_p0_t100 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t98`. -/
 noncomputable def gamma3f_0090_m1_p0_t98 : RestTree :=
   .bisect 5 ⟨(237661 : Int), 99999⟩ gamma3f_0090_m1_p0_t99 gamma3f_0090_m1_p0_t100
 theorem gamma3f_0090_m1_p0_ok98 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b98 gamma3f_0090_m1_p0_t98 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b99 gamma3f_0090_m1_p0_b100 (by decide +kernel) gamma3f_0090_m1_p0_ok99 gamma3f_0090_m1_p0_ok100
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b101`. -/
 noncomputable def gamma3f_0090_m1_p0_b101 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b102`. -/
 noncomputable def gamma3f_0090_m1_p0_b102 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(237661 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t102`. -/
 noncomputable def gamma3f_0090_m1_p0_t102 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1378 [⟨(4049932729511 : Int), 999999999999⟩, ⟨(506241591189 : Int), 124999999999⟩, ⟨(3844757567967 : Int), 999999999999⟩, ⟨(265325194563 : Int), 62499999999⟩]) (
    .k2t 1386 [⟨(798089866417 : Int), 199999999999⟩, ⟨(1995224666043 : Int), 499999999999⟩, ⟨(3773206301039 : Int), 999999999999⟩, ⟨(2098230561311 : Int), 499999999999⟩])
 theorem gamma3f_0090_m1_p0_ok102 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b102 gamma3f_0090_m1_p0_t102 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b103`. -/
 noncomputable def gamma3f_0090_m1_p0_b103 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(237661 : Int), 99999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t103`. -/
 noncomputable def gamma3f_0090_m1_p0_t103 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1386 [⟨(983479556277 : Int), 249999999999⟩, ⟨(3933918225109 : Int), 999999999999⟩, ⟨(3713422216479 : Int), 999999999999⟩, ⟨(1035673713273 : Int), 249999999999⟩]) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m1_p0_ok103 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b103 gamma3f_0090_m1_p0_t103 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t101`. -/
 noncomputable def gamma3f_0090_m1_p0_t101 : RestTree :=
   .bisect 5 ⟨(237661 : Int), 99999⟩ gamma3f_0090_m1_p0_t102 gamma3f_0090_m1_p0_t103
 theorem gamma3f_0090_m1_p0_ok101 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b101 gamma3f_0090_m1_p0_t101 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b102 gamma3f_0090_m1_p0_b103 (by decide +kernel) gamma3f_0090_m1_p0_ok102 gamma3f_0090_m1_p0_ok103
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t97`. -/
 noncomputable def gamma3f_0090_m1_p0_t97 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t98 gamma3f_0090_m1_p0_t101
 theorem gamma3f_0090_m1_p0_ok97 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b97 gamma3f_0090_m1_p0_t97 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b98 gamma3f_0090_m1_p0_b101 (by decide +kernel) gamma3f_0090_m1_p0_ok98 gamma3f_0090_m1_p0_ok101
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b104`. -/
 noncomputable def gamma3f_0090_m1_p0_b104 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b105`. -/
 noncomputable def gamma3f_0090_m1_p0_b105 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b106`. -/
 noncomputable def gamma3f_0090_m1_p0_b106 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(237661 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t106`. -/
 noncomputable def gamma3f_0090_m1_p0_t106 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1386 [⟨(2042773021303 : Int), 499999999999⟩, ⟨(4085546042607 : Int), 999999999999⟩, ⟨(3873456260989 : Int), 999999999999⟩, ⟨(1071789086257 : Int), 249999999999⟩]) (
    .k2t 1386 [⟨(4013889477451 : Int), 999999999999⟩, ⟨(1003472369363 : Int), 249999999999⟩, ⟨(378875675687 : Int), 99999999999⟩, ⟨(4227048581653 : Int), 999999999999⟩])
 theorem gamma3f_0090_m1_p0_ok106 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b106 gamma3f_0090_m1_p0_t106 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b107`. -/
 noncomputable def gamma3f_0090_m1_p0_b107 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(237661 : Int), 99999⟩, vec6 ⟨(9967 : Int), 3999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t107`. -/
 noncomputable def gamma3f_0090_m1_p0_t107 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1386 [⟨(3961923424649 : Int), 999999999999⟩, ⟨(79238468493 : Int), 19999999999⟩, ⟨(933417344463 : Int), 249999999999⟩, ⟨(522215643653 : Int), 124999999999⟩]) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m1_p0_ok107 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b107 gamma3f_0090_m1_p0_t107 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t105`. -/
 noncomputable def gamma3f_0090_m1_p0_t105 : RestTree :=
   .bisect 5 ⟨(237661 : Int), 99999⟩ gamma3f_0090_m1_p0_t106 gamma3f_0090_m1_p0_t107
 theorem gamma3f_0090_m1_p0_ok105 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b105 gamma3f_0090_m1_p0_t105 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b106 gamma3f_0090_m1_p0_b107 (by decide +kernel) gamma3f_0090_m1_p0_ok106 gamma3f_0090_m1_p0_ok107
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b108`. -/
 noncomputable def gamma3f_0090_m1_p0_b108 : CBox6 := ⟨vec6 ⟨(9967 : Int), 3999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t108`. -/
 noncomputable def gamma3f_0090_m1_p0_t108 : RestTree :=
   .bisect 5 ⟨(237661 : Int), 99999⟩ (
    .bisect 1 ⟨(208691 : Int), 99999⟩ (
@@ -651,19 +871,25 @@ noncomputable def gamma3f_0090_m1_p0_t108 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m1_p0_ok108 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b108 gamma3f_0090_m1_p0_t108 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t104`. -/
 noncomputable def gamma3f_0090_m1_p0_t104 : RestTree :=
   .bisect 0 ⟨(9967 : Int), 3999⟩ gamma3f_0090_m1_p0_t105 gamma3f_0090_m1_p0_t108
 theorem gamma3f_0090_m1_p0_ok104 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b104 gamma3f_0090_m1_p0_t104 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b105 gamma3f_0090_m1_p0_b108 (by decide +kernel) gamma3f_0090_m1_p0_ok105 gamma3f_0090_m1_p0_ok108
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t96`. -/
 noncomputable def gamma3f_0090_m1_p0_t96 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m1_p0_t97 gamma3f_0090_m1_p0_t104
 theorem gamma3f_0090_m1_p0_ok96 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b96 gamma3f_0090_m1_p0_t96 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b97 gamma3f_0090_m1_p0_b104 (by decide +kernel) gamma3f_0090_m1_p0_ok97 gamma3f_0090_m1_p0_ok104
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b109`. -/
 noncomputable def gamma3f_0090_m1_p0_b109 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(120279 : Int), 49999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t109`. -/
 noncomputable def gamma3f_0090_m1_p0_t109 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ (
    .bisect 0 ⟨(9967 : Int), 3999⟩ (
@@ -675,29 +901,38 @@ noncomputable def gamma3f_0090_m1_p0_t109 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m1_p0_ok109 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b109 gamma3f_0090_m1_p0_t109 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t95`. -/
 noncomputable def gamma3f_0090_m1_p0_t95 : RestTree :=
   .bisect 5 ⟨(120279 : Int), 49999⟩ gamma3f_0090_m1_p0_t96 gamma3f_0090_m1_p0_t109
 theorem gamma3f_0090_m1_p0_ok95 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b95 gamma3f_0090_m1_p0_t95 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b96 gamma3f_0090_m1_p0_b109 (by decide +kernel) gamma3f_0090_m1_p0_ok96 gamma3f_0090_m1_p0_ok109
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b110`. -/
 noncomputable def gamma3f_0090_m1_p0_b110 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t110`. -/
 noncomputable def gamma3f_0090_m1_p0_t110 : RestTree :=
   .corner .eta126Gt
 theorem gamma3f_0090_m1_p0_ok110 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b110 gamma3f_0090_m1_p0_t110 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t94`. -/
 noncomputable def gamma3f_0090_m1_p0_t94 : RestTree :=
   .bisect 1 ⟨(52897 : Int), 24999⟩ gamma3f_0090_m1_p0_t95 gamma3f_0090_m1_p0_t110
 theorem gamma3f_0090_m1_p0_ok94 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b94 gamma3f_0090_m1_p0_t94 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b95 gamma3f_0090_m1_p0_b110 (by decide +kernel) gamma3f_0090_m1_p0_ok95 gamma3f_0090_m1_p0_ok110
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t56`. -/
 noncomputable def gamma3f_0090_m1_p0_t56 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ gamma3f_0090_m1_p0_t57 gamma3f_0090_m1_p0_t94
 theorem gamma3f_0090_m1_p0_ok56 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b56 gamma3f_0090_m1_p0_t56 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m1_p0_b57 gamma3f_0090_m1_p0_b94 (by decide +kernel) gamma3f_0090_m1_p0_ok57 gamma3f_0090_m1_p0_ok94
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_p0_b111`. -/
 noncomputable def gamma3f_0090_m1_p0_b111 : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m1_p0_t111`. -/
 noncomputable def gamma3f_0090_m1_p0_t111 : RestTree :=
   .z2Split .p15 (
    .z2Split .p15 (
@@ -712,13 +947,16 @@ noncomputable def gamma3f_0090_m1_p0_t111 : RestTree :=
    .corner .eta126Gt) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m1_p0_ok111 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m1_p0_b111 gamma3f_0090_m1_p0_t111 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_p0_t0`. -/
 noncomputable def gamma3f_0090_m1_p0_t0 : RestTree :=
   .z2Split .p15 gamma3f_0090_m1_p0_t1 gamma3f_0090_m1_p0_t56 gamma3f_0090_m1_p0_t111
 theorem gamma3f_0090_m1_p0_ok0 : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m1_p0_b0 gamma3f_0090_m1_p0_t0 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m1_p0_b1 gamma3f_0090_m1_p0_b56 gamma3f_0090_m1_p0_b111 (by decide +kernel) gamma3f_0090_m1_p0_ok1 gamma3f_0090_m1_p0_ok56 gamma3f_0090_m1_p0_ok111
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m1_box`. -/
 noncomputable def gamma3f_0090_m1_box : CBox6 := ⟨vec6 ⟨(4927 : Int), 1999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m1_tree`. -/
 noncomputable abbrev gamma3f_0090_m1_tree : RestTree := gamma3f_0090_m1_p0_t0
 theorem gamma3f_0090_m1_ok : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] []
     .z2_15_24 gamma3f_0090_m1_box gamma3f_0090_m1_tree = true :=
@@ -727,749 +965,1039 @@ theorem gamma3f_0090_m1_ok_any : checkGamma3fTree true ⟨(0 : Int), 0⟩ ⟨(-9
     [] .z2_15_24 gamma3f_0090_m1_box gamma3f_0090_m1_tree = true :=
   gamma3f_0090_m1_ok
 
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b0`. -/
 noncomputable def gamma3f_0090_m0_p0_b0 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b1`. -/
 noncomputable def gamma3f_0090_m0_p0_b1 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b2`. -/
 noncomputable def gamma3f_0090_m0_p0_b2 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b3`. -/
 noncomputable def gamma3f_0090_m0_p0_b3 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b4`. -/
 noncomputable def gamma3f_0090_m0_p0_b4 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b5`. -/
 noncomputable def gamma3f_0090_m0_p0_b5 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b6`. -/
 noncomputable def gamma3f_0090_m0_p0_b6 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b7`. -/
 noncomputable def gamma3f_0090_m0_p0_b7 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b8`. -/
 noncomputable def gamma3f_0090_m0_p0_b8 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b9`. -/
 noncomputable def gamma3f_0090_m0_p0_b9 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t9`. -/
 noncomputable def gamma3f_0090_m0_p0_t9 : RestTree :=
   .bisect 1 ⟨(802897 : Int), 399999⟩ (
    .k2t 1346 [⟨(2267073935193 : Int), 499999999999⟩, ⟨(4534147870387 : Int), 999999999999⟩, ⟨(179451716243 : Int), 39999999999⟩, ⟨(2290751502343 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(906732858597 : Int), 199999999999⟩, ⟨(2266832146493 : Int), 499999999999⟩, ⟨(4485489621821 : Int), 999999999999⟩, ⟨(1145333103717 : Int), 249999999999⟩])
 theorem gamma3f_0090_m0_p0_ok9 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b9 gamma3f_0090_m0_p0_t9 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b10`. -/
 noncomputable def gamma3f_0090_m0_p0_b10 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(802897 : Int), 399999⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t10`. -/
 noncomputable def gamma3f_0090_m0_p0_t10 : RestTree :=
   .k2t 1346 [⟨(906671585359 : Int), 199999999999⟩, ⟨(1133339481699 : Int), 249999999999⟩, ⟨(2241399367491 : Int), 499999999999⟩, ⟨(916671886479 : Int), 199999999999⟩]
 theorem gamma3f_0090_m0_p0_ok10 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b10 gamma3f_0090_m0_p0_t10 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t8`. -/
 noncomputable def gamma3f_0090_m0_p0_t8 : RestTree :=
   .bisect 5 ⟨(802897 : Int), 399999⟩ gamma3f_0090_m0_p0_t9 gamma3f_0090_m0_p0_t10
 theorem gamma3f_0090_m0_p0_ok8 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m0_p0_b8 gamma3f_0090_m0_p0_t8 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b9 gamma3f_0090_m0_p0_b10 (by decide +kernel) gamma3f_0090_m0_p0_ok9 gamma3f_0090_m0_p0_ok10
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b11`. -/
 noncomputable def gamma3f_0090_m0_p0_b11 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t11`. -/
 noncomputable def gamma3f_0090_m0_p0_t11 : RestTree :=
   .k2t 1346 [⟨(226587837121 : Int), 49999999999⟩, ⟨(4531756742421 : Int), 999999999999⟩, ⟨(2238726858033 : Int), 499999999999⟩, ⟨(2292708363783 : Int), 499999999999⟩]
 theorem gamma3f_0090_m0_p0_ok11 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b11 gamma3f_0090_m0_p0_t11 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b12`. -/
 noncomputable def gamma3f_0090_m0_p0_b12 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(50727 : Int), 19999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t12`. -/
 noncomputable def gamma3f_0090_m0_p0_t12 : RestTree :=
   .k2t 1346 [⟨(4528911127367 : Int), 999999999999⟩, ⟨(566113890921 : Int), 124999999999⟩, ⟨(4473265673351 : Int), 999999999999⟩, ⟨(1145970282523 : Int), 249999999999⟩]
 theorem gamma3f_0090_m0_p0_ok12 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b12 gamma3f_0090_m0_p0_t12 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t7`. -/
 noncomputable def gamma3f_0090_m0_p0_t7 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t8 gamma3f_0090_m0_p0_t11 gamma3f_0090_m0_p0_t12
 theorem gamma3f_0090_m0_p0_ok7 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m0_p0_b7 gamma3f_0090_m0_p0_t7 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b8 gamma3f_0090_m0_p0_b11 gamma3f_0090_m0_p0_b12 (by decide +kernel) gamma3f_0090_m0_p0_ok8 gamma3f_0090_m0_p0_ok11 gamma3f_0090_m0_p0_ok12
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b13`. -/
 noncomputable def gamma3f_0090_m0_p0_b13 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b14`. -/
 noncomputable def gamma3f_0090_m0_p0_b14 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t14`. -/
 noncomputable def gamma3f_0090_m0_p0_t14 : RestTree :=
   .k2t 1346 [⟨(888756031833 : Int), 199999999999⟩, ⟨(2221890079583 : Int), 499999999999⟩, ⟨(4387759077977 : Int), 999999999999⟩, ⟨(562387967727 : Int), 124999999999⟩]
 theorem gamma3f_0090_m0_p0_ok14 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b14 gamma3f_0090_m0_p0_t14 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b15`. -/
 noncomputable def gamma3f_0090_m0_p0_b15 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t15`. -/
 noncomputable def gamma3f_0090_m0_p0_t15 : RestTree :=
   .k2t 1346 [⟨(888355877123 : Int), 199999999999⟩, ⟨(277611211601 : Int), 62499999999⟩, ⟨(876880987239 : Int), 199999999999⟩, ⟨(4498422120747 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok15 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b15 gamma3f_0090_m0_p0_t15 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b16`. -/
 noncomputable def gamma3f_0090_m0_p0_b16 : CBox6 := ⟨vec6 ⟨(50727 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t16`. -/
 noncomputable def gamma3f_0090_m0_p0_t16 : RestTree :=
   .k2t 1346 [⟨(443882844733 : Int), 99999999999⟩, ⟨(4438828447331 : Int), 999999999999⟩, ⟨(273753921981 : Int), 62499999999⟩, ⟨(2248413121563 : Int), 499999999999⟩]
 theorem gamma3f_0090_m0_p0_ok16 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b16 gamma3f_0090_m0_p0_t16 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t13`. -/
 noncomputable def gamma3f_0090_m0_p0_t13 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t14 gamma3f_0090_m0_p0_t15 gamma3f_0090_m0_p0_t16
 theorem gamma3f_0090_m0_p0_ok13 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b13 gamma3f_0090_m0_p0_t13 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b14 gamma3f_0090_m0_p0_b15 gamma3f_0090_m0_p0_b16 (by decide +kernel) gamma3f_0090_m0_p0_ok14 gamma3f_0090_m0_p0_ok15 gamma3f_0090_m0_p0_ok16
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t6`. -/
 noncomputable def gamma3f_0090_m0_p0_t6 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ gamma3f_0090_m0_p0_t7 gamma3f_0090_m0_p0_t13
 theorem gamma3f_0090_m0_p0_ok6 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m0_p0_b6 gamma3f_0090_m0_p0_t6 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b7 gamma3f_0090_m0_p0_b13 (by decide +kernel) gamma3f_0090_m0_p0_ok7 gamma3f_0090_m0_p0_ok13
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b17`. -/
 noncomputable def gamma3f_0090_m0_p0_b17 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t17`. -/
 noncomputable def gamma3f_0090_m0_p0_t17 : RestTree :=
   .bisect 0 ⟨(50727 : Int), 19999⟩ (
    .k2t 1346 [⟨(4524035158259 : Int), 999999999999⟩, ⟨(226201757913 : Int), 49999999999⟩, ⟨(278067213479 : Int), 62499999999⟩, ⟨(919554591573 : Int), 199999999999⟩]) (
    .k2t 1346 [⟨(443382926703 : Int), 99999999999⟩, ⟨(4433829267031 : Int), 999999999999⟩, ⟨(68049496659 : Int), 15624999999⟩, ⟨(1127779829261 : Int), 249999999999⟩])
 theorem gamma3f_0090_m0_p0_ok17 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b17 gamma3f_0090_m0_p0_t17 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b18`. -/
 noncomputable def gamma3f_0090_m0_p0_b18 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t18`. -/
 noncomputable def gamma3f_0090_m0_p0_t18 : RestTree :=
   .k2t 1346 [⟨(2233926865877 : Int), 499999999999⟩, ⟨(893570746351 : Int), 199999999999⟩, ⟨(108165394953 : Int), 24999999999⟩, ⟨(1151190407583 : Int), 249999999999⟩]
 theorem gamma3f_0090_m0_p0_ok18 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b18 gamma3f_0090_m0_p0_t18 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t5`. -/
 noncomputable def gamma3f_0090_m0_p0_t5 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t6 gamma3f_0090_m0_p0_t17 gamma3f_0090_m0_p0_t18
 theorem gamma3f_0090_m0_p0_ok5 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m0_p0_b5 gamma3f_0090_m0_p0_t5 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b6 gamma3f_0090_m0_p0_b17 gamma3f_0090_m0_p0_b18 (by decide +kernel) gamma3f_0090_m0_p0_ok6 gamma3f_0090_m0_p0_ok17 gamma3f_0090_m0_p0_ok18
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b19`. -/
 noncomputable def gamma3f_0090_m0_p0_b19 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b20`. -/
 noncomputable def gamma3f_0090_m0_p0_b20 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b21`. -/
 noncomputable def gamma3f_0090_m0_p0_b21 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b22`. -/
 noncomputable def gamma3f_0090_m0_p0_b22 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t22`. -/
 noncomputable def gamma3f_0090_m0_p0_t22 : RestTree :=
   .k2t 1346 [⟨(4348209022473 : Int), 999999999999⟩, ⟨(2174104511237 : Int), 499999999999⟩, ⟨(2144462327339 : Int), 499999999999⟩, ⟨(1101673973799 : Int), 249999999999⟩]
 theorem gamma3f_0090_m0_p0_ok22 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b22 gamma3f_0090_m0_p0_t22 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b23`. -/
 noncomputable def gamma3f_0090_m0_p0_b23 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t23`. -/
 noncomputable def gamma3f_0090_m0_p0_t23 : RestTree :=
   .k2t 1346 [⟨(4346147987423 : Int), 999999999999⟩, ⟨(135817124607 : Int), 31249999999⟩, ⟨(4285459635041 : Int), 999999999999⟩, ⟨(4406000496323 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok23 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b23 gamma3f_0090_m0_p0_t23 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b24`. -/
 noncomputable def gamma3f_0090_m0_p0_b24 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(51381 : Int), 19999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t24`. -/
 noncomputable def gamma3f_0090_m0_p0_t24 : RestTree :=
   .k2t 1346 [⟨(1085770766659 : Int), 249999999999⟩, ⟨(4343083066637 : Int), 999999999999⟩, ⟨(107023749547 : Int), 24999999999⟩, ⟨(4404339712153 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok24 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b24 gamma3f_0090_m0_p0_t24 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t21`. -/
 noncomputable def gamma3f_0090_m0_p0_t21 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t22 gamma3f_0090_m0_p0_t23 gamma3f_0090_m0_p0_t24
 theorem gamma3f_0090_m0_p0_ok21 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b21 gamma3f_0090_m0_p0_t21 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b22 gamma3f_0090_m0_p0_b23 gamma3f_0090_m0_p0_b24 (by decide +kernel) gamma3f_0090_m0_p0_ok22 gamma3f_0090_m0_p0_ok23 gamma3f_0090_m0_p0_ok24
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b25`. -/
 noncomputable def gamma3f_0090_m0_p0_b25 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b26`. -/
 noncomputable def gamma3f_0090_m0_p0_b26 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t26`. -/
 noncomputable def gamma3f_0090_m0_p0_t26 : RestTree :=
   .k2t 1346 [⟨(1061636117803 : Int), 249999999999⟩, ⟨(4246544471213 : Int), 999999999999⟩, ⟨(2091860834429 : Int), 499999999999⟩, ⟨(4308451333077 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok26 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b26 gamma3f_0090_m0_p0_t26 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b27`. -/
 noncomputable def gamma3f_0090_m0_p0_b27 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t27`. -/
 noncomputable def gamma3f_0090_m0_p0_t27 : RestTree :=
   .k2t 1346 [⟨(4244417307931 : Int), 999999999999⟩, ⟨(1061104326983 : Int), 249999999999⟩, ⟨(4180134858903 : Int), 999999999999⟩, ⟨(2153870303031 : Int), 499999999999⟩]
 theorem gamma3f_0090_m0_p0_ok27 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b27 gamma3f_0090_m0_p0_t27 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b28`. -/
 noncomputable def gamma3f_0090_m0_p0_b28 : CBox6 := ⟨vec6 ⟨(51381 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t28`. -/
 noncomputable def gamma3f_0090_m0_p0_t28 : RestTree :=
   .k2t 1346 [⟨(4241228368443 : Int), 999999999999⟩, ⟨(1060307092111 : Int), 249999999999⟩, ⟨(835088441833 : Int), 199999999999⟩, ⟨(538251197521 : Int), 124999999999⟩]
 theorem gamma3f_0090_m0_p0_ok28 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b28 gamma3f_0090_m0_p0_t28 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t25`. -/
 noncomputable def gamma3f_0090_m0_p0_t25 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t26 gamma3f_0090_m0_p0_t27 gamma3f_0090_m0_p0_t28
 theorem gamma3f_0090_m0_p0_ok25 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b25 gamma3f_0090_m0_p0_t25 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b26 gamma3f_0090_m0_p0_b27 gamma3f_0090_m0_p0_b28 (by decide +kernel) gamma3f_0090_m0_p0_ok26 gamma3f_0090_m0_p0_ok27 gamma3f_0090_m0_p0_ok28
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t20`. -/
 noncomputable def gamma3f_0090_m0_p0_t20 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ gamma3f_0090_m0_p0_t21 gamma3f_0090_m0_p0_t25
 theorem gamma3f_0090_m0_p0_ok20 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b20 gamma3f_0090_m0_p0_t20 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b21 gamma3f_0090_m0_p0_b25 (by decide +kernel) gamma3f_0090_m0_p0_ok21 gamma3f_0090_m0_p0_ok25
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b29`. -/
 noncomputable def gamma3f_0090_m0_p0_b29 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t29`. -/
 noncomputable def gamma3f_0090_m0_p0_t29 : RestTree :=
   .bisect 0 ⟨(51381 : Int), 19999⟩ (
    .k2t 1346 [⟨(867589741721 : Int), 199999999999⟩, ⟨(2168974354303 : Int), 499999999999⟩, ⟨(4255282732073 : Int), 999999999999⟩, ⟨(220953427599 : Int), 49999999999⟩]) (
    .k2t 1346 [⟨(4235944954573 : Int), 999999999999⟩, ⟨(2117972477287 : Int), 499999999999⟩, ⟨(4148923818131 : Int), 999999999999⟩, ⟨(4321214003923 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok29 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b29 gamma3f_0090_m0_p0_t29 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b30`. -/
 noncomputable def gamma3f_0090_m0_p0_b30 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t30`. -/
 noncomputable def gamma3f_0090_m0_p0_t30 : RestTree :=
   .k2t 1346 [⟨(1068762388543 : Int), 249999999999⟩, ⟨(4275049554173 : Int), 999999999999⟩, ⟨(4118197822227 : Int), 999999999999⟩, ⟨(1106586645903 : Int), 249999999999⟩]
 theorem gamma3f_0090_m0_p0_ok30 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b30 gamma3f_0090_m0_p0_t30 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t19`. -/
 noncomputable def gamma3f_0090_m0_p0_t19 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t20 gamma3f_0090_m0_p0_t29 gamma3f_0090_m0_p0_t30
 theorem gamma3f_0090_m0_p0_ok19 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b19 gamma3f_0090_m0_p0_t19 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b20 gamma3f_0090_m0_p0_b29 gamma3f_0090_m0_p0_b30 (by decide +kernel) gamma3f_0090_m0_p0_ok20 gamma3f_0090_m0_p0_ok29 gamma3f_0090_m0_p0_ok30
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t4`. -/
 noncomputable def gamma3f_0090_m0_p0_t4 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t5 gamma3f_0090_m0_p0_t19
 theorem gamma3f_0090_m0_p0_ok4 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m0_p0_b4 gamma3f_0090_m0_p0_t4 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b5 gamma3f_0090_m0_p0_b19 (by decide +kernel) gamma3f_0090_m0_p0_ok5 gamma3f_0090_m0_p0_ok19
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b31`. -/
 noncomputable def gamma3f_0090_m0_p0_b31 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b32`. -/
 noncomputable def gamma3f_0090_m0_p0_b32 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b33`. -/
 noncomputable def gamma3f_0090_m0_p0_b33 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t33`. -/
 noncomputable def gamma3f_0090_m0_p0_t33 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .k2t 1346 [⟨(178607278099 : Int), 39999999999⟩, ⟨(1116295488119 : Int), 249999999999⟩, ⟨(4323881724433 : Int), 999999999999⟩, ⟨(575268233231 : Int), 124999999999⟩]) (
    .k2t 1346 [⟨(4443967519751 : Int), 999999999999⟩, ⟨(555495939969 : Int), 124999999999⟩, ⟨(2147938587901 : Int), 499999999999⟩, ⟨(4587279577661 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok33 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b33 gamma3f_0090_m0_p0_t33 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b34`. -/
 noncomputable def gamma3f_0090_m0_p0_b34 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t34`. -/
 noncomputable def gamma3f_0090_m0_p0_t34 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ (
    .k2t 1346 [⟨(2224775444563 : Int), 499999999999⟩, ⟨(4449550889127 : Int), 999999999999⟩, ⟨(215080108767 : Int), 49999999999⟩, ⟨(45927361077 : Int), 9999999999⟩]) (
    .k2t 1346 [⟨(2212177394167 : Int), 499999999999⟩, ⟨(884870957667 : Int), 199999999999⟩, ⟨(1067300385649 : Int), 249999999999⟩, ⟨(571781054781 : Int), 124999999999⟩])
 theorem gamma3f_0090_m0_p0_ok34 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b34 gamma3f_0090_m0_p0_t34 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t32`. -/
 noncomputable def gamma3f_0090_m0_p0_t32 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ gamma3f_0090_m0_p0_t33 gamma3f_0090_m0_p0_t34
 theorem gamma3f_0090_m0_p0_ok32 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b32 gamma3f_0090_m0_p0_t32 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b33 gamma3f_0090_m0_p0_b34 (by decide +kernel) gamma3f_0090_m0_p0_ok33 gamma3f_0090_m0_p0_ok34
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b35`. -/
 noncomputable def gamma3f_0090_m0_p0_b35 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b36`. -/
 noncomputable def gamma3f_0090_m0_p0_b36 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t36`. -/
 noncomputable def gamma3f_0090_m0_p0_t36 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(213626265349 : Int), 49999999999⟩, ⟨(4272525306981 : Int), 999999999999⟩, ⟨(4115607452919 : Int), 999999999999⟩, ⟨(110597017057 : Int), 24999999999⟩]) (
    .k2t 1346 [⟨(212775334267 : Int), 49999999999⟩, ⟨(4255506685341 : Int), 999999999999⟩, ⟨(409132645207 : Int), 99999999999⟩, ⟨(2206791911381 : Int), 499999999999⟩])
 theorem gamma3f_0090_m0_p0_ok36 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b36 gamma3f_0090_m0_p0_t36 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b37`. -/
 noncomputable def gamma3f_0090_m0_p0_b37 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t37`. -/
 noncomputable def gamma3f_0090_m0_p0_t37 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(2125105650839 : Int), 499999999999⟩, ⟨(4250211301679 : Int), 999999999999⟩, ⟨(817175867639 : Int), 199999999999⟩, ⟨(4408421741569 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(4228735319369 : Int), 999999999999⟩, ⟨(422873531937 : Int), 99999999999⟩, ⟨(507081231547 : Int), 124999999999⟩, ⟨(4394086569219 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok37 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b37 gamma3f_0090_m0_p0_t37 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t35`. -/
 noncomputable def gamma3f_0090_m0_p0_t35 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ gamma3f_0090_m0_p0_t36 gamma3f_0090_m0_p0_t37
 theorem gamma3f_0090_m0_p0_ok35 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b35 gamma3f_0090_m0_p0_t35 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b36 gamma3f_0090_m0_p0_b37 (by decide +kernel) gamma3f_0090_m0_p0_ok36 gamma3f_0090_m0_p0_ok37
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t31`. -/
 noncomputable def gamma3f_0090_m0_p0_t31 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t32 gamma3f_0090_m0_p0_t35
 theorem gamma3f_0090_m0_p0_ok31 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b31 gamma3f_0090_m0_p0_t31 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b32 gamma3f_0090_m0_p0_b35 (by decide +kernel) gamma3f_0090_m0_p0_ok32 gamma3f_0090_m0_p0_ok35
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b38`. -/
 noncomputable def gamma3f_0090_m0_p0_b38 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b39`. -/
 noncomputable def gamma3f_0090_m0_p0_b39 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b40`. -/
 noncomputable def gamma3f_0090_m0_p0_b40 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t40`. -/
 noncomputable def gamma3f_0090_m0_p0_t40 : RestTree :=
   .k2t 1346 [⟨(2213633728551 : Int), 499999999999⟩, ⟨(4427267457103 : Int), 999999999999⟩, ⟨(267012144129 : Int), 62499999999⟩, ⟨(228854484797 : Int), 49999999999⟩]
 theorem gamma3f_0090_m0_p0_ok40 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b40 gamma3f_0090_m0_p0_t40 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b41`. -/
 noncomputable def gamma3f_0090_m0_p0_b41 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t41`. -/
 noncomputable def gamma3f_0090_m0_p0_t41 : RestTree :=
   .k2t 1346 [⟨(4397957506657 : Int), 999999999999⟩, ⟨(2198978753329 : Int), 499999999999⟩, ⟨(1058806028629 : Int), 249999999999⟩, ⟨(227744029343 : Int), 49999999999⟩]
 theorem gamma3f_0090_m0_p0_ok41 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b41 gamma3f_0090_m0_p0_t41 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b42`. -/
 noncomputable def gamma3f_0090_m0_p0_b42 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t42`. -/
 noncomputable def gamma3f_0090_m0_p0_t42 : RestTree :=
   .k2t 1346 [⟨(2182188719199 : Int), 499999999999⟩, ⟨(4364377438399 : Int), 999999999999⟩, ⟨(419347905299 : Int), 99999999999⟩, ⟨(4528831447707 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok42 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b42 gamma3f_0090_m0_p0_t42 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t39`. -/
 noncomputable def gamma3f_0090_m0_p0_t39 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t40 gamma3f_0090_m0_p0_t41 gamma3f_0090_m0_p0_t42
 theorem gamma3f_0090_m0_p0_ok39 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b39 gamma3f_0090_m0_p0_t39 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b40 gamma3f_0090_m0_p0_b41 gamma3f_0090_m0_p0_b42 (by decide +kernel) gamma3f_0090_m0_p0_ok40 gamma3f_0090_m0_p0_ok41 gamma3f_0090_m0_p0_ok42
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b43`. -/
 noncomputable def gamma3f_0090_m0_p0_b43 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b44`. -/
 noncomputable def gamma3f_0090_m0_p0_b44 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t44`. -/
 noncomputable def gamma3f_0090_m0_p0_t44 : RestTree :=
   .k2t 1346 [⟨(2115753998231 : Int), 499999999999⟩, ⟨(4231507996463 : Int), 999999999999⟩, ⟨(1014877272009 : Int), 249999999999⟩, ⟨(2198391787899 : Int), 499999999999⟩]
 theorem gamma3f_0090_m0_p0_ok44 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b44 gamma3f_0090_m0_p0_t44 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b45`. -/
 noncomputable def gamma3f_0090_m0_p0_b45 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t45`. -/
 noncomputable def gamma3f_0090_m0_p0_t45 : RestTree :=
   .k2t 1346 [⟨(4200123703001 : Int), 999999999999⟩, ⟨(2100061851501 : Int), 499999999999⟩, ⟨(1004918895779 : Int), 249999999999⟩, ⟨(4373132338213 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok45 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b45 gamma3f_0090_m0_p0_t45 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b46`. -/
 noncomputable def gamma3f_0090_m0_p0_b46 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t46`. -/
 noncomputable def gamma3f_0090_m0_p0_t46 : RestTree :=
   .k2t 1346 [⟨(4163940989359 : Int), 999999999999⟩, ⟨(52049262367 : Int), 12499999999⟩, ⟨(3974436144171 : Int), 999999999999⟩, ⟨(4345188886761 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok46 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b46 gamma3f_0090_m0_p0_t46 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t43`. -/
 noncomputable def gamma3f_0090_m0_p0_t43 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t44 gamma3f_0090_m0_p0_t45 gamma3f_0090_m0_p0_t46
 theorem gamma3f_0090_m0_p0_ok43 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b43 gamma3f_0090_m0_p0_t43 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b44 gamma3f_0090_m0_p0_b45 gamma3f_0090_m0_p0_b46 (by decide +kernel) gamma3f_0090_m0_p0_ok44 gamma3f_0090_m0_p0_ok45 gamma3f_0090_m0_p0_ok46
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t38`. -/
 noncomputable def gamma3f_0090_m0_p0_t38 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t39 gamma3f_0090_m0_p0_t43
 theorem gamma3f_0090_m0_p0_ok38 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b38 gamma3f_0090_m0_p0_t38 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b39 gamma3f_0090_m0_p0_b43 (by decide +kernel) gamma3f_0090_m0_p0_ok39 gamma3f_0090_m0_p0_ok43
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t3`. -/
 noncomputable def gamma3f_0090_m0_p0_t3 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t4 gamma3f_0090_m0_p0_t31 gamma3f_0090_m0_p0_t38
 theorem gamma3f_0090_m0_p0_ok3 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m0_p0_b3 gamma3f_0090_m0_p0_t3 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b4 gamma3f_0090_m0_p0_b31 gamma3f_0090_m0_p0_b38 (by decide +kernel) gamma3f_0090_m0_p0_ok4 gamma3f_0090_m0_p0_ok31 gamma3f_0090_m0_p0_ok38
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b47`. -/
 noncomputable def gamma3f_0090_m0_p0_b47 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b48`. -/
 noncomputable def gamma3f_0090_m0_p0_b48 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b49`. -/
 noncomputable def gamma3f_0090_m0_p0_b49 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b50`. -/
 noncomputable def gamma3f_0090_m0_p0_b50 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b51`. -/
 noncomputable def gamma3f_0090_m0_p0_b51 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b52`. -/
 noncomputable def gamma3f_0090_m0_p0_b52 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t52`. -/
 noncomputable def gamma3f_0090_m0_p0_t52 : RestTree :=
   .k2t 1346 [⟨(827654465547 : Int), 199999999999⟩, ⟨(517284040967 : Int), 124999999999⟩, ⟨(1017897525697 : Int), 249999999999⟩, ⟨(4203896972083 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok52 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b52 gamma3f_0090_m0_p0_t52 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b53`. -/
 noncomputable def gamma3f_0090_m0_p0_b53 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t53`. -/
 noncomputable def gamma3f_0090_m0_p0_t53 : RestTree :=
   .k2t 1346 [⟨(827214434189 : Int), 199999999999⟩, ⟨(2068036085473 : Int), 499999999999⟩, ⟨(813573731669 : Int), 199999999999⟩, ⟨(4203169112109 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok53 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b53 gamma3f_0090_m0_p0_t53 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b54`. -/
 noncomputable def gamma3f_0090_m0_p0_b54 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(10407 : Int), 3999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t54`. -/
 noncomputable def gamma3f_0090_m0_p0_t54 : RestTree :=
   .k2t 1346 [⟨(516593433897 : Int), 124999999999⟩, ⟨(4132747471177 : Int), 999999999999⟩, ⟨(406297473593 : Int), 99999999999⟩, ⟨(4201361638353 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok54 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b54 gamma3f_0090_m0_p0_t54 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t51`. -/
 noncomputable def gamma3f_0090_m0_p0_t51 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t52 gamma3f_0090_m0_p0_t53 gamma3f_0090_m0_p0_t54
 theorem gamma3f_0090_m0_p0_ok51 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b51 gamma3f_0090_m0_p0_t51 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b52 gamma3f_0090_m0_p0_b53 gamma3f_0090_m0_p0_b54 (by decide +kernel) gamma3f_0090_m0_p0_ok52 gamma3f_0090_m0_p0_ok53 gamma3f_0090_m0_p0_ok54
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b55`. -/
 noncomputable def gamma3f_0090_m0_p0_b55 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b56`. -/
 noncomputable def gamma3f_0090_m0_p0_b56 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t56`. -/
 noncomputable def gamma3f_0090_m0_p0_t56 : RestTree :=
   .k2t 1346 [⟨(2011395848501 : Int), 499999999999⟩, ⟨(4022791697003 : Int), 999999999999⟩, ⟨(1975935693739 : Int), 499999999999⟩, ⟨(4092483184057 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok56 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b56 gamma3f_0090_m0_p0_t56 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b57`. -/
 noncomputable def gamma3f_0090_m0_p0_b57 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t57`. -/
 noncomputable def gamma3f_0090_m0_p0_t57 : RestTree :=
   .k2t 1346 [⟨(16082041703 : Int), 3999999999⟩, ⟨(4020510425751 : Int), 999999999999⟩, ⟨(3948000014447 : Int), 999999999999⟩, ⟨(4091736068353 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok57 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b57 gamma3f_0090_m0_p0_t57 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b58`. -/
 noncomputable def gamma3f_0090_m0_p0_b58 : CBox6 := ⟨vec6 ⟨(10407 : Int), 3999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t58`. -/
 noncomputable def gamma3f_0090_m0_p0_t58 : RestTree :=
   .k2t 1346 [⟨(2008518040881 : Int), 499999999999⟩, ⟨(4017036081763 : Int), 999999999999⟩, ⟨(3942883059041 : Int), 999999999999⟩, ⟨(2044922428057 : Int), 499999999999⟩]
 theorem gamma3f_0090_m0_p0_ok58 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b58 gamma3f_0090_m0_p0_t58 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t55`. -/
 noncomputable def gamma3f_0090_m0_p0_t55 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t56 gamma3f_0090_m0_p0_t57 gamma3f_0090_m0_p0_t58
 theorem gamma3f_0090_m0_p0_ok55 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b55 gamma3f_0090_m0_p0_t55 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b56 gamma3f_0090_m0_p0_b57 gamma3f_0090_m0_p0_b58 (by decide +kernel) gamma3f_0090_m0_p0_ok56 gamma3f_0090_m0_p0_ok57 gamma3f_0090_m0_p0_ok58
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t50`. -/
 noncomputable def gamma3f_0090_m0_p0_t50 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ gamma3f_0090_m0_p0_t51 gamma3f_0090_m0_p0_t55
 theorem gamma3f_0090_m0_p0_ok50 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b50 gamma3f_0090_m0_p0_t50 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b51 gamma3f_0090_m0_p0_b55 (by decide +kernel) gamma3f_0090_m0_p0_ok51 gamma3f_0090_m0_p0_ok55
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b59`. -/
 noncomputable def gamma3f_0090_m0_p0_b59 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t59`. -/
 noncomputable def gamma3f_0090_m0_p0_t59 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ (
    .k2t 1346 [⟨(2063649375207 : Int), 499999999999⟩, ⟨(825459750083 : Int), 199999999999⟩, ⟨(2017756112241 : Int), 499999999999⟩, ⟨(2108543990317 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(4011402815259 : Int), 999999999999⟩, ⟨(200570140763 : Int), 49999999999⟩, ⟨(3914365492319 : Int), 999999999999⟩, ⟨(513268446531 : Int), 124999999999⟩])
 theorem gamma3f_0090_m0_p0_ok59 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b59 gamma3f_0090_m0_p0_t59 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b60`. -/
 noncomputable def gamma3f_0090_m0_p0_b60 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t60`. -/
 noncomputable def gamma3f_0090_m0_p0_t60 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ (
    .k2t 1346 [⟨(257112037899 : Int), 62499999999⟩, ⟨(822758521277 : Int), 199999999999⟩, ⟨(200765920911 : Int), 49999999999⟩, ⟨(1052491009967 : Int), 249999999999⟩]) (
    .k2t 1346 [⟨(3997285306707 : Int), 999999999999⟩, ⟨(999321326677 : Int), 249999999999⟩, ⟨(3893236782371 : Int), 999999999999⟩, ⟨(2049346664357 : Int), 499999999999⟩])
 theorem gamma3f_0090_m0_p0_ok60 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b60 gamma3f_0090_m0_p0_t60 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t49`. -/
 noncomputable def gamma3f_0090_m0_p0_t49 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t50 gamma3f_0090_m0_p0_t59 gamma3f_0090_m0_p0_t60
 theorem gamma3f_0090_m0_p0_ok49 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b49 gamma3f_0090_m0_p0_t49 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b50 gamma3f_0090_m0_p0_b59 gamma3f_0090_m0_p0_b60 (by decide +kernel) gamma3f_0090_m0_p0_ok50 gamma3f_0090_m0_p0_ok59 gamma3f_0090_m0_p0_ok60
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b61`. -/
 noncomputable def gamma3f_0090_m0_p0_b61 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b62`. -/
 noncomputable def gamma3f_0090_m0_p0_b62 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b63`. -/
 noncomputable def gamma3f_0090_m0_p0_b63 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b64`. -/
 noncomputable def gamma3f_0090_m0_p0_b64 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t64`. -/
 noncomputable def gamma3f_0090_m0_p0_t64 : RestTree :=
   .k2t 1346 [⟨(1949696107701 : Int), 499999999999⟩, ⟨(3899392215403 : Int), 999999999999⟩, ⟨(238986335483 : Int), 62499999999⟩, ⟨(3973564564833 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok64 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b64 gamma3f_0090_m0_p0_t64 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b65`. -/
 noncomputable def gamma3f_0090_m0_p0_b65 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t65`. -/
 noncomputable def gamma3f_0090_m0_p0_t65 : RestTree :=
   .k2t 1346 [⟨(1948510052027 : Int), 499999999999⟩, ⟨(487127513007 : Int), 124999999999⟩, ⟨(3819741610079 : Int), 999999999999⟩, ⟨(3972795667417 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok65 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b65 gamma3f_0090_m0_p0_t65 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b66`. -/
 noncomputable def gamma3f_0090_m0_p0_b66 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(52689 : Int), 19999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t66`. -/
 noncomputable def gamma3f_0090_m0_p0_t66 : RestTree :=
   .k2t 1346 [⟨(3893379496647 : Int), 999999999999⟩, ⟨(486672437081 : Int), 124999999999⟩, ⟨(238398460361 : Int), 62499999999⟩, ⟨(794162411067 : Int), 199999999999⟩]
 theorem gamma3f_0090_m0_p0_ok66 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b66 gamma3f_0090_m0_p0_t66 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t63`. -/
 noncomputable def gamma3f_0090_m0_p0_t63 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t64 gamma3f_0090_m0_p0_t65 gamma3f_0090_m0_p0_t66
 theorem gamma3f_0090_m0_p0_ok63 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b63 gamma3f_0090_m0_p0_t63 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b64 gamma3f_0090_m0_p0_b65 gamma3f_0090_m0_p0_b66 (by decide +kernel) gamma3f_0090_m0_p0_ok64 gamma3f_0090_m0_p0_ok65 gamma3f_0090_m0_p0_ok66
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b67`. -/
 noncomputable def gamma3f_0090_m0_p0_b67 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b68`. -/
 noncomputable def gamma3f_0090_m0_p0_b68 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t68`. -/
 noncomputable def gamma3f_0090_m0_p0_t68 : RestTree :=
   .k2t 1346 [⟨(3767222907023 : Int), 999999999999⟩, ⟨(235451431689 : Int), 62499999999⟩, ⟨(921593200713 : Int), 249999999999⟩, ⟨(3846373931483 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok68 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b68 gamma3f_0090_m0_p0_t68 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b69`. -/
 noncomputable def gamma3f_0090_m0_p0_b69 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t69`. -/
 noncomputable def gamma3f_0090_m0_p0_t69 : RestTree :=
   .k2t 1346 [⟨(235296758797 : Int), 62499999999⟩, ⟨(3764748140753 : Int), 999999999999⟩, ⟨(3682142040179 : Int), 999999999999⟩, ⟨(3845580206229 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok69 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b69 gamma3f_0090_m0_p0_t69 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b70`. -/
 noncomputable def gamma3f_0090_m0_p0_b70 : CBox6 := ⟨vec6 ⟨(52689 : Int), 19999⟩ ⟨(402897 : Int), 199999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(402897 : Int), 199999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t70`. -/
 noncomputable def gamma3f_0090_m0_p0_t70 : RestTree :=
   .k2t 1346 [⟨(3760921092661 : Int), 999999999999⟩, ⟨(1880460546331 : Int), 499999999999⟩, ⟨(1838247165613 : Int), 499999999999⟩, ⟨(480436721297 : Int), 124999999999⟩]
 theorem gamma3f_0090_m0_p0_ok70 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b70 gamma3f_0090_m0_p0_t70 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t67`. -/
 noncomputable def gamma3f_0090_m0_p0_t67 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t68 gamma3f_0090_m0_p0_t69 gamma3f_0090_m0_p0_t70
 theorem gamma3f_0090_m0_p0_ok67 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b67 gamma3f_0090_m0_p0_t67 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b68 gamma3f_0090_m0_p0_b69 gamma3f_0090_m0_p0_b70 (by decide +kernel) gamma3f_0090_m0_p0_ok68 gamma3f_0090_m0_p0_ok69 gamma3f_0090_m0_p0_ok70
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t62`. -/
 noncomputable def gamma3f_0090_m0_p0_t62 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ gamma3f_0090_m0_p0_t63 gamma3f_0090_m0_p0_t67
 theorem gamma3f_0090_m0_p0_ok62 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b62 gamma3f_0090_m0_p0_t62 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b63 gamma3f_0090_m0_p0_b67 (by decide +kernel) gamma3f_0090_m0_p0_ok63 gamma3f_0090_m0_p0_ok67
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b71`. -/
 noncomputable def gamma3f_0090_m0_p0_b71 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t71`. -/
 noncomputable def gamma3f_0090_m0_p0_t71 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(485942327759 : Int), 124999999999⟩, ⟨(3887538622073 : Int), 999999999999⟩, ⟨(151386742779 : Int), 39999999999⟩, ⟨(3987755872097 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(46935557029 : Int), 12499999999⟩, ⟨(3754844562321 : Int), 999999999999⟩, ⟨(3645433424891 : Int), 999999999999⟩, ⟨(1930578314849 : Int), 499999999999⟩])
 theorem gamma3f_0090_m0_p0_ok71 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b71 gamma3f_0090_m0_p0_t71 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b72`. -/
 noncomputable def gamma3f_0090_m0_p0_b72 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(202897 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t72`. -/
 noncomputable def gamma3f_0090_m0_p0_t72 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(387274133079 : Int), 99999999999⟩, ⟨(3872741330791 : Int), 999999999999⟩, ⟨(3762492397903 : Int), 999999999999⟩, ⟨(3979937409829 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(3739284305961 : Int), 999999999999⟩, ⟨(1869642152981 : Int), 499999999999⟩, ⟨(3622071261467 : Int), 999999999999⟩, ⟨(1926466585389 : Int), 499999999999⟩])
 theorem gamma3f_0090_m0_p0_ok72 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b72 gamma3f_0090_m0_p0_t72 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t61`. -/
 noncomputable def gamma3f_0090_m0_p0_t61 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t62 gamma3f_0090_m0_p0_t71 gamma3f_0090_m0_p0_t72
 theorem gamma3f_0090_m0_p0_ok61 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b61 gamma3f_0090_m0_p0_t61 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b62 gamma3f_0090_m0_p0_b71 gamma3f_0090_m0_p0_b72 (by decide +kernel) gamma3f_0090_m0_p0_ok62 gamma3f_0090_m0_p0_ok71 gamma3f_0090_m0_p0_ok72
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t48`. -/
 noncomputable def gamma3f_0090_m0_p0_t48 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ gamma3f_0090_m0_p0_t49 gamma3f_0090_m0_p0_t61
 theorem gamma3f_0090_m0_p0_ok48 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b48 gamma3f_0090_m0_p0_t48 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b49 gamma3f_0090_m0_p0_b61 (by decide +kernel) gamma3f_0090_m0_p0_ok49 gamma3f_0090_m0_p0_ok61
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b73`. -/
 noncomputable def gamma3f_0090_m0_p0_b73 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b74`. -/
 noncomputable def gamma3f_0090_m0_p0_b74 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b75`. -/
 noncomputable def gamma3f_0090_m0_p0_b75 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b76`. -/
 noncomputable def gamma3f_0090_m0_p0_b76 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t76`. -/
 noncomputable def gamma3f_0090_m0_p0_t76 : RestTree :=
   .bisect 0 ⟨(10407 : Int), 3999⟩ (
    .k2t 1346 [⟨(2055690325411 : Int), 499999999999⟩, ⟨(4111380650823 : Int), 999999999999⟩, ⟨(4012806841333 : Int), 999999999999⟩, ⟨(2103822887393 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(3994949127909 : Int), 999999999999⟩, ⟨(399494912791 : Int), 99999999999⟩, ⟨(3890798001563 : Int), 999999999999⟩, ⟨(2048226548761 : Int), 499999999999⟩])
 theorem gamma3f_0090_m0_p0_ok76 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b76 gamma3f_0090_m0_p0_t76 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b77`. -/
 noncomputable def gamma3f_0090_m0_p0_b77 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t77`. -/
 noncomputable def gamma3f_0090_m0_p0_t77 : RestTree :=
   .k2t 1346 [⟨(807091000161 : Int), 199999999999⟩, ⟨(2017727500403 : Int), 499999999999⟩, ⟨(770366239697 : Int), 199999999999⟩, ⟨(2105539749413 : Int), 499999999999⟩]
 theorem gamma3f_0090_m0_p0_ok77 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b77 gamma3f_0090_m0_p0_t77 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t75`. -/
 noncomputable def gamma3f_0090_m0_p0_t75 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ gamma3f_0090_m0_p0_t76 gamma3f_0090_m0_p0_t77
 theorem gamma3f_0090_m0_p0_ok75 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b75 gamma3f_0090_m0_p0_t75 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b76 gamma3f_0090_m0_p0_b77 (by decide +kernel) gamma3f_0090_m0_p0_ok76 gamma3f_0090_m0_p0_ok77
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b78`. -/
 noncomputable def gamma3f_0090_m0_p0_b78 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t78`. -/
 noncomputable def gamma3f_0090_m0_p0_t78 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(201522516711 : Int), 49999999999⟩, ⟨(4030450334221 : Int), 999999999999⟩, ⟨(1923330402623 : Int), 499999999999⟩, ⟨(2103108440061 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(2003382761357 : Int), 499999999999⟩, ⟨(801353104543 : Int), 199999999999⟩, ⟨(762867051021 : Int), 199999999999⟩, ⟨(4190368297619 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok78 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b78 gamma3f_0090_m0_p0_t78 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t74`. -/
 noncomputable def gamma3f_0090_m0_p0_t74 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ gamma3f_0090_m0_p0_t75 gamma3f_0090_m0_p0_t78
 theorem gamma3f_0090_m0_p0_ok74 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b74 gamma3f_0090_m0_p0_t74 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b75 gamma3f_0090_m0_p0_b78 (by decide +kernel) gamma3f_0090_m0_p0_ok75 gamma3f_0090_m0_p0_ok78
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b79`. -/
 noncomputable def gamma3f_0090_m0_p0_b79 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b80`. -/
 noncomputable def gamma3f_0090_m0_p0_b80 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b81`. -/
 noncomputable def gamma3f_0090_m0_p0_b81 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t81`. -/
 noncomputable def gamma3f_0090_m0_p0_t81 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(24190510897 : Int), 6249999999⟩, ⟨(3870481743521 : Int), 999999999999⟩, ⟨(1880063335301 : Int), 499999999999⟩, ⟨(49722205293 : Int), 12499999999⟩]) (
    .k2t 1346 [⟨(3737102188793 : Int), 999999999999⟩, ⟨(1868551094397 : Int), 499999999999⟩, ⟨(723955751059 : Int), 199999999999⟩, ⟨(3850852801873 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok81 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b81 gamma3f_0090_m0_p0_t81 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b82`. -/
 noncomputable def gamma3f_0090_m0_p0_b82 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t82`. -/
 noncomputable def gamma3f_0090_m0_p0_t82 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(3850348699339 : Int), 999999999999⟩, ⟨(192517434967 : Int), 49999999999⟩, ⟨(373220586649 : Int), 99999999999⟩, ⟨(3964972835107 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(1857922358537 : Int), 499999999999⟩, ⟨(148633788683 : Int), 39999999999⟩, ⟨(1795129532431 : Int), 499999999999⟩, ⟨(959330618517 : Int), 249999999999⟩])
 theorem gamma3f_0090_m0_p0_ok82 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b82 gamma3f_0090_m0_p0_t82 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t80`. -/
 noncomputable def gamma3f_0090_m0_p0_t80 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ gamma3f_0090_m0_p0_t81 gamma3f_0090_m0_p0_t82
 theorem gamma3f_0090_m0_p0_ok80 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b80 gamma3f_0090_m0_p0_t80 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b81 gamma3f_0090_m0_p0_b82 (by decide +kernel) gamma3f_0090_m0_p0_ok81 gamma3f_0090_m0_p0_ok82
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b83`. -/
 noncomputable def gamma3f_0090_m0_p0_b83 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b84`. -/
 noncomputable def gamma3f_0090_m0_p0_b84 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t84`. -/
 noncomputable def gamma3f_0090_m0_p0_t84 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(192278197793 : Int), 49999999999⟩, ⟨(3845563955861 : Int), 999999999999⟩, ⟨(3727188418301 : Int), 999999999999⟩, ⟨(158416114189 : Int), 39999999999⟩]) (
    .k2t 1346 [⟨(927801846647 : Int), 249999999999⟩, ⟨(3711207386589 : Int), 999999999999⟩, ⟨(56021539439 : Int), 15624999999⟩, ⟨(3832907691491 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok84 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b84 gamma3f_0090_m0_p0_t84 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b85`. -/
 noncomputable def gamma3f_0090_m0_p0_b85 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t85`. -/
 noncomputable def gamma3f_0090_m0_p0_t85 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(190995640711 : Int), 49999999999⟩, ⟨(3819912814221 : Int), 999999999999⟩, ⟨(3693282053839 : Int), 999999999999⟩, ⟨(492809792911 : Int), 124999999999⟩]) (
    .k2t 1346 [⟨(3684049471063 : Int), 999999999999⟩, ⟨(460506183883 : Int), 124999999999⟩, ⟨(1774714486617 : Int), 499999999999⟩, ⟨(953480301791 : Int), 249999999999⟩])
 theorem gamma3f_0090_m0_p0_ok85 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b85 gamma3f_0090_m0_p0_t85 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t83`. -/
 noncomputable def gamma3f_0090_m0_p0_t83 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ gamma3f_0090_m0_p0_t84 gamma3f_0090_m0_p0_t85
 theorem gamma3f_0090_m0_p0_ok83 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b83 gamma3f_0090_m0_p0_t83 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b84 gamma3f_0090_m0_p0_b85 (by decide +kernel) gamma3f_0090_m0_p0_ok84 gamma3f_0090_m0_p0_ok85
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t79`. -/
 noncomputable def gamma3f_0090_m0_p0_t79 : RestTree :=
   .bisect 5 ⟨(208691 : Int), 99999⟩ gamma3f_0090_m0_p0_t80 gamma3f_0090_m0_p0_t83
 theorem gamma3f_0090_m0_p0_ok79 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b79 gamma3f_0090_m0_p0_t79 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b80 gamma3f_0090_m0_p0_b83 (by decide +kernel) gamma3f_0090_m0_p0_ok80 gamma3f_0090_m0_p0_ok83
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t73`. -/
 noncomputable def gamma3f_0090_m0_p0_t73 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ gamma3f_0090_m0_p0_t74 gamma3f_0090_m0_p0_t79
 theorem gamma3f_0090_m0_p0_ok73 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b73 gamma3f_0090_m0_p0_t73 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b74 gamma3f_0090_m0_p0_b79 (by decide +kernel) gamma3f_0090_m0_p0_ok74 gamma3f_0090_m0_p0_ok79
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b86`. -/
 noncomputable def gamma3f_0090_m0_p0_b86 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b87`. -/
 noncomputable def gamma3f_0090_m0_p0_b87 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b88`. -/
 noncomputable def gamma3f_0090_m0_p0_b88 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t88`. -/
 noncomputable def gamma3f_0090_m0_p0_t88 : RestTree :=
   .k2t 1346 [⟨(1002349533021 : Int), 249999999999⟩, ⟨(801879626417 : Int), 199999999999⟩, ⟨(1908531706019 : Int), 499999999999⟩, ⟨(1048229867193 : Int), 249999999999⟩]
 theorem gamma3f_0090_m0_p0_ok88 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b88 gamma3f_0090_m0_p0_t88 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b89`. -/
 noncomputable def gamma3f_0090_m0_p0_b89 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t89`. -/
 noncomputable def gamma3f_0090_m0_p0_t89 : RestTree :=
   .k2t 1346 [⟨(3975502787253 : Int), 999999999999⟩, ⟨(1987751393627 : Int), 499999999999⟩, ⟨(1886846366727 : Int), 499999999999⟩, ⟨(520943974561 : Int), 124999999999⟩]
 theorem gamma3f_0090_m0_p0_ok89 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b89 gamma3f_0090_m0_p0_t89 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b90`. -/
 noncomputable def gamma3f_0090_m0_p0_b90 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t90`. -/
 noncomputable def gamma3f_0090_m0_p0_t90 : RestTree :=
   .k2t 1346 [⟨(3936176516017 : Int), 999999999999⟩, ⟨(1968088258009 : Int), 499999999999⟩, ⟨(3724136271249 : Int), 999999999999⟩, ⟨(4137363914821 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok90 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b90 gamma3f_0090_m0_p0_t90 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t87`. -/
 noncomputable def gamma3f_0090_m0_p0_t87 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t88 gamma3f_0090_m0_p0_t89 gamma3f_0090_m0_p0_t90
 theorem gamma3f_0090_m0_p0_ok87 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b87 gamma3f_0090_m0_p0_t87 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b88 gamma3f_0090_m0_p0_b89 gamma3f_0090_m0_p0_b90 (by decide +kernel) gamma3f_0090_m0_p0_ok88 gamma3f_0090_m0_p0_ok89 gamma3f_0090_m0_p0_ok90
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b91`. -/
 noncomputable def gamma3f_0090_m0_p0_b91 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b92`. -/
 noncomputable def gamma3f_0090_m0_p0_b92 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(102897 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t92`. -/
 noncomputable def gamma3f_0090_m0_p0_t92 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(3822440611027 : Int), 999999999999⟩, ⟨(955610152757 : Int), 249999999999⟩, ⟨(461992199337 : Int), 124999999999⟩, ⟨(3944889066347 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(3686507757123 : Int), 999999999999⟩, ⟨(921626939281 : Int), 249999999999⟩, ⟨(1776010734351 : Int), 499999999999⟩, ⟨(3816257639697 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok92 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b92 gamma3f_0090_m0_p0_t92 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b93`. -/
 noncomputable def gamma3f_0090_m0_p0_b93 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t93`. -/
 noncomputable def gamma3f_0090_m0_p0_t93 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(3786268423949 : Int), 999999999999⟩, ⟨(75725368479 : Int), 19999999999⟩, ⟨(3650741868811 : Int), 999999999999⟩, ⟨(1958554375279 : Int), 499999999999⟩]) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok93 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b93 gamma3f_0090_m0_p0_t93 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b94`. -/
 noncomputable def gamma3f_0090_m0_p0_b94 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(208691 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(208691 : Int), 99999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t94`. -/
 noncomputable def gamma3f_0090_m0_p0_t94 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(3744094609479 : Int), 999999999999⟩, ⟨(93602365237 : Int), 24999999999⟩, ⟨(3598925740777 : Int), 999999999999⟩, ⟨(1941920595817 : Int), 499999999999⟩]) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok94 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b94 gamma3f_0090_m0_p0_t94 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t91`. -/
 noncomputable def gamma3f_0090_m0_p0_t91 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t92 gamma3f_0090_m0_p0_t93 gamma3f_0090_m0_p0_t94
 theorem gamma3f_0090_m0_p0_ok91 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b91 gamma3f_0090_m0_p0_t91 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b92 gamma3f_0090_m0_p0_b93 gamma3f_0090_m0_p0_b94 (by decide +kernel) gamma3f_0090_m0_p0_ok92 gamma3f_0090_m0_p0_ok93 gamma3f_0090_m0_p0_ok94
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t86`. -/
 noncomputable def gamma3f_0090_m0_p0_t86 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ gamma3f_0090_m0_p0_t87 gamma3f_0090_m0_p0_t91
 theorem gamma3f_0090_m0_p0_ok86 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b86 gamma3f_0090_m0_p0_t86 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b87 gamma3f_0090_m0_p0_b91 (by decide +kernel) gamma3f_0090_m0_p0_ok87 gamma3f_0090_m0_p0_ok91
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t47`. -/
 noncomputable def gamma3f_0090_m0_p0_t47 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t48 gamma3f_0090_m0_p0_t73 gamma3f_0090_m0_p0_t86
 theorem gamma3f_0090_m0_p0_ok47 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b47 gamma3f_0090_m0_p0_t47 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b48 gamma3f_0090_m0_p0_b73 gamma3f_0090_m0_p0_b86 (by decide +kernel) gamma3f_0090_m0_p0_ok48 gamma3f_0090_m0_p0_ok73 gamma3f_0090_m0_p0_ok86
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t2`. -/
 noncomputable def gamma3f_0090_m0_p0_t2 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ gamma3f_0090_m0_p0_t3 gamma3f_0090_m0_p0_t47
 theorem gamma3f_0090_m0_p0_ok2 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m0_p0_b2 gamma3f_0090_m0_p0_t2 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b3 gamma3f_0090_m0_p0_b47 (by decide +kernel) gamma3f_0090_m0_p0_ok3 gamma3f_0090_m0_p0_ok47
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b95`. -/
 noncomputable def gamma3f_0090_m0_p0_b95 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b96`. -/
 noncomputable def gamma3f_0090_m0_p0_b96 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b97`. -/
 noncomputable def gamma3f_0090_m0_p0_b97 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b98`. -/
 noncomputable def gamma3f_0090_m0_p0_b98 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b99`. -/
 noncomputable def gamma3f_0090_m0_p0_b99 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t99`. -/
 noncomputable def gamma3f_0090_m0_p0_t99 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ (
    .dualChol 1346 [⟨(4404577121199 : Int), 999999999999⟩, ⟨(11011442803 : Int), 2499999999⟩, ⟨(2104324334501 : Int), 499999999999⟩, ⟨(4592153701053 : Int), 999999999999⟩] (vec6Nat 38305 18158 0 0 0 35181)) (
    .k2t 1346 [⟨(272907233623 : Int), 62499999999⟩, ⟨(4366515737969 : Int), 999999999999⟩, ⟨(2079792978663 : Int), 499999999999⟩, ⟨(912814637119 : Int), 199999999999⟩])
 theorem gamma3f_0090_m0_p0_ok99 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b99 gamma3f_0090_m0_p0_t99 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b100`. -/
 noncomputable def gamma3f_0090_m0_p0_b100 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b101`. -/
 noncomputable def gamma3f_0090_m0_p0_b101 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t101`. -/
 noncomputable def gamma3f_0090_m0_p0_t101 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(2110199874857 : Int), 499999999999⟩, ⟨(844079949943 : Int), 199999999999⟩, ⟨(1012013262377 : Int), 249999999999⟩, ⟨(35087834567 : Int), 7999999999⟩]) (
    .k2t 1346 [⟨(4194306728721 : Int), 999999999999⟩, ⟨(2097153364361 : Int), 499999999999⟩, ⟨(1003415060791 : Int), 249999999999⟩, ⟨(873497551723 : Int), 199999999999⟩])
 theorem gamma3f_0090_m0_p0_ok101 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b101 gamma3f_0090_m0_p0_t101 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b102`. -/
 noncomputable def gamma3f_0090_m0_p0_b102 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t102`. -/
 noncomputable def gamma3f_0090_m0_p0_t102 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(4182635173193 : Int), 999999999999⟩, ⟨(2091317586597 : Int), 499999999999⟩, ⟨(4001588316627 : Int), 999999999999⟩, ⟨(2178082007657 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(4151733063041 : Int), 999999999999⟩, ⟨(2075866531521 : Int), 499999999999⟩, ⟨(79235465491 : Int), 19999999999⟩, ⟨(1083343417809 : Int), 249999999999⟩])
 theorem gamma3f_0090_m0_p0_ok102 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b102 gamma3f_0090_m0_p0_t102 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t100`. -/
 noncomputable def gamma3f_0090_m0_p0_t100 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ gamma3f_0090_m0_p0_t101 gamma3f_0090_m0_p0_t102
 theorem gamma3f_0090_m0_p0_ok100 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b100 gamma3f_0090_m0_p0_t100 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b101 gamma3f_0090_m0_p0_b102 (by decide +kernel) gamma3f_0090_m0_p0_ok101 gamma3f_0090_m0_p0_ok102
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t98`. -/
 noncomputable def gamma3f_0090_m0_p0_t98 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t99 gamma3f_0090_m0_p0_t100
 theorem gamma3f_0090_m0_p0_ok98 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b98 gamma3f_0090_m0_p0_t98 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b99 gamma3f_0090_m0_p0_b100 (by decide +kernel) gamma3f_0090_m0_p0_ok99 gamma3f_0090_m0_p0_ok100
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b103`. -/
 noncomputable def gamma3f_0090_m0_p0_b103 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b104`. -/
 noncomputable def gamma3f_0090_m0_p0_b104 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t104`. -/
 noncomputable def gamma3f_0090_m0_p0_t104 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ (
    .k2t 1346 [⟨(2171566081017 : Int), 499999999999⟩, ⟨(868626432407 : Int), 199999999999⟩, ⟨(1030493756091 : Int), 249999999999⟩, ⟨(2276780394127 : Int), 499999999999⟩]) (
    .k2t 1346 [⟨(134254491903 : Int), 31249999999⟩, ⟨(4296143740897 : Int), 999999999999⟩, ⟨(253905937423 : Int), 62499999999⟩, ⟨(225886235027 : Int), 49999999999⟩])
 theorem gamma3f_0090_m0_p0_ok104 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b104 gamma3f_0090_m0_p0_t104 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b105`. -/
 noncomputable def gamma3f_0090_m0_p0_b105 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b106`. -/
 noncomputable def gamma3f_0090_m0_p0_b106 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t106`. -/
 noncomputable def gamma3f_0090_m0_p0_t106 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1346 [⟨(416089404157 : Int), 99999999999⟩, ⟨(4160894041571 : Int), 999999999999⟩, ⟨(3971275990509 : Int), 999999999999⟩, ⟨(1085559920547 : Int), 249999999999⟩]) (
    .k2t 1346 [⟨(4119692126287 : Int), 999999999999⟩, ⟨(257480757893 : Int), 62499999999⟩, ⟨(3920332666881 : Int), 999999999999⟩, ⟨(4309839696761 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok106 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b106 gamma3f_0090_m0_p0_t106 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b107`. -/
 noncomputable def gamma3f_0090_m0_p0_b107 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t107`. -/
 noncomputable def gamma3f_0090_m0_p0_t107 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1346 [⟨(2056647205767 : Int), 499999999999⟩, ⟨(822658882307 : Int), 199999999999⟩, ⟨(782734984703 : Int), 199999999999⟩, ⟨(1075916191699 : Int), 249999999999⟩]) (
    .k2t 1346 [⟨(2033405134001 : Int), 499999999999⟩, ⟨(4066810268003 : Int), 999999999999⟩, ⟨(192833491849 : Int), 49999999999⟩, ⟨(1066653331699 : Int), 249999999999⟩])
 theorem gamma3f_0090_m0_p0_ok107 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b107 gamma3f_0090_m0_p0_t107 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t105`. -/
 noncomputable def gamma3f_0090_m0_p0_t105 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ gamma3f_0090_m0_p0_t106 gamma3f_0090_m0_p0_t107
 theorem gamma3f_0090_m0_p0_ok105 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b105 gamma3f_0090_m0_p0_t105 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b106 gamma3f_0090_m0_p0_b107 (by decide +kernel) gamma3f_0090_m0_p0_ok106 gamma3f_0090_m0_p0_ok107
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t103`. -/
 noncomputable def gamma3f_0090_m0_p0_t103 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t104 gamma3f_0090_m0_p0_t105
 theorem gamma3f_0090_m0_p0_ok103 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b103 gamma3f_0090_m0_p0_t103 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b104 gamma3f_0090_m0_p0_b105 (by decide +kernel) gamma3f_0090_m0_p0_ok104 gamma3f_0090_m0_p0_ok105
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t97`. -/
 noncomputable def gamma3f_0090_m0_p0_t97 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m0_p0_t98 gamma3f_0090_m0_p0_t103
 theorem gamma3f_0090_m0_p0_ok97 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b97 gamma3f_0090_m0_p0_t97 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b98 gamma3f_0090_m0_p0_b103 (by decide +kernel) gamma3f_0090_m0_p0_ok98 gamma3f_0090_m0_p0_ok103
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b108`. -/
 noncomputable def gamma3f_0090_m0_p0_b108 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b109`. -/
 noncomputable def gamma3f_0090_m0_p0_b109 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b110`. -/
 noncomputable def gamma3f_0090_m0_p0_b110 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t110`. -/
 noncomputable def gamma3f_0090_m0_p0_t110 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .k2t 1346 [⟨(2160155013969 : Int), 499999999999⟩, ⟨(4320310027939 : Int), 999999999999⟩, ⟨(2050746266743 : Int), 499999999999⟩, ⟨(905713342571 : Int), 199999999999⟩]) (
    .k2t 1346 [⟨(2132698983607 : Int), 499999999999⟩, ⟨(853079593443 : Int), 199999999999⟩, ⟨(4033661707609 : Int), 999999999999⟩, ⟨(4485177016129 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok110 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b110 gamma3f_0090_m0_p0_t110 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b111`. -/
 noncomputable def gamma3f_0090_m0_p0_b111 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b112`. -/
 noncomputable def gamma3f_0090_m0_p0_b112 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t112`. -/
 noncomputable def gamma3f_0090_m0_p0_t112 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(517049650231 : Int), 124999999999⟩, ⟨(4136397201849 : Int), 999999999999⟩, ⟨(3945860694787 : Int), 999999999999⟩, ⟨(134954227629 : Int), 31249999999⟩]) (
    .k2t 1346 [⟨(2050227715787 : Int), 499999999999⟩, ⟨(164018217263 : Int), 39999999999⟩, ⟨(7617794643 : Int), 1953124999⟩, ⟨(2145637708803 : Int), 499999999999⟩])
 theorem gamma3f_0090_m0_p0_ok112 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b112 gamma3f_0090_m0_p0_t112 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b113`. -/
 noncomputable def gamma3f_0090_m0_p0_b113 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t113`. -/
 noncomputable def gamma3f_0090_m0_p0_t113 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(4081087056781 : Int), 999999999999⟩, ⟨(2040543528391 : Int), 499999999999⟩, ⟨(3880142052439 : Int), 999999999999⟩, ⟨(2136295905473 : Int), 499999999999⟩]) (
    .k2t 1378 [⟨(4039828455853 : Int), 999999999999⟩, ⟨(2019914227927 : Int), 499999999999⟩, ⟨(1914239184001 : Int), 499999999999⟩, ⟨(848131624011 : Int), 199999999999⟩])
 theorem gamma3f_0090_m0_p0_ok113 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b113 gamma3f_0090_m0_p0_t113 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t111`. -/
 noncomputable def gamma3f_0090_m0_p0_t111 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ gamma3f_0090_m0_p0_t112 gamma3f_0090_m0_p0_t113
 theorem gamma3f_0090_m0_p0_ok111 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b111 gamma3f_0090_m0_p0_t111 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b112 gamma3f_0090_m0_p0_b113 (by decide +kernel) gamma3f_0090_m0_p0_ok112 gamma3f_0090_m0_p0_ok113
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t109`. -/
 noncomputable def gamma3f_0090_m0_p0_t109 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t110 gamma3f_0090_m0_p0_t111
 theorem gamma3f_0090_m0_p0_ok109 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b109 gamma3f_0090_m0_p0_t109 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b110 gamma3f_0090_m0_p0_b111 (by decide +kernel) gamma3f_0090_m0_p0_ok110 gamma3f_0090_m0_p0_ok111
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b114`. -/
 noncomputable def gamma3f_0090_m0_p0_b114 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b115`. -/
 noncomputable def gamma3f_0090_m0_p0_b115 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t115`. -/
 noncomputable def gamma3f_0090_m0_p0_t115 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .k2t 1346 [⟨(1060141210017 : Int), 249999999999⟩, ⟨(4240564840069 : Int), 999999999999⟩, ⟨(499166259493 : Int), 124999999999⟩, ⟨(4474158605841 : Int), 999999999999⟩]) (
    .dualChol 1378 [⟨(167029948919 : Int), 39999999999⟩, ⟨(130492147593 : Int), 31249999999⟩, ⟨(3913640593809 : Int), 999999999999⟩, ⟨(2211174580249 : Int), 499999999999⟩] (vec6Nat 73192 29642 0 0 0 58560))
 theorem gamma3f_0090_m0_p0_ok115 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b115 gamma3f_0090_m0_p0_t115 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b116`. -/
 noncomputable def gamma3f_0090_m0_p0_b116 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b117`. -/
 noncomputable def gamma3f_0090_m0_p0_b117 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t117`. -/
 noncomputable def gamma3f_0090_m0_p0_t117 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1346 [⟨(4056721713581 : Int), 999999999999⟩, ⟨(2028360856791 : Int), 499999999999⟩, ⟨(1923065716503 : Int), 499999999999⟩, ⟨(2128453377627 : Int), 499999999999⟩]) (
    .k2t 1378 [⟨(250290058709 : Int), 62499999999⟩, ⟨(800928187869 : Int), 199999999999⟩, ⟨(1891315987973 : Int), 499999999999⟩, ⟨(1053743132857 : Int), 249999999999⟩])
 theorem gamma3f_0090_m0_p0_ok117 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b117 gamma3f_0090_m0_p0_t117 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b118`. -/
 noncomputable def gamma3f_0090_m0_p0_b118 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t118`. -/
 noncomputable def gamma3f_0090_m0_p0_t118 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1378 [⟨(1995238251501 : Int), 499999999999⟩, ⟨(3990476503003 : Int), 999999999999⟩, ⟨(47097150137 : Int), 12499999999⟩, ⟨(1050348142149 : Int), 249999999999⟩]) (
    .k2t 1386 [⟨(983105289573 : Int), 249999999999⟩, ⟨(3932421158293 : Int), 999999999999⟩, ⟨(924312639063 : Int), 249999999999⟩, ⟨(2077150130387 : Int), 499999999999⟩])
 theorem gamma3f_0090_m0_p0_ok118 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b118 gamma3f_0090_m0_p0_t118 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t116`. -/
 noncomputable def gamma3f_0090_m0_p0_t116 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ gamma3f_0090_m0_p0_t117 gamma3f_0090_m0_p0_t118
 theorem gamma3f_0090_m0_p0_ok116 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b116 gamma3f_0090_m0_p0_t116 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b117 gamma3f_0090_m0_p0_b118 (by decide +kernel) gamma3f_0090_m0_p0_ok117 gamma3f_0090_m0_p0_ok118
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t114`. -/
 noncomputable def gamma3f_0090_m0_p0_t114 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t115 gamma3f_0090_m0_p0_t116
 theorem gamma3f_0090_m0_p0_ok114 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b114 gamma3f_0090_m0_p0_t114 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b115 gamma3f_0090_m0_p0_b116 (by decide +kernel) gamma3f_0090_m0_p0_ok115 gamma3f_0090_m0_p0_ok116
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t108`. -/
 noncomputable def gamma3f_0090_m0_p0_t108 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m0_p0_t109 gamma3f_0090_m0_p0_t114
 theorem gamma3f_0090_m0_p0_ok108 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b108 gamma3f_0090_m0_p0_t108 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b109 gamma3f_0090_m0_p0_b114 (by decide +kernel) gamma3f_0090_m0_p0_ok109 gamma3f_0090_m0_p0_ok114
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t96`. -/
 noncomputable def gamma3f_0090_m0_p0_t96 : RestTree :=
   .bisect 5 ⟨(108691 : Int), 49999⟩ gamma3f_0090_m0_p0_t97 gamma3f_0090_m0_p0_t108
 theorem gamma3f_0090_m0_p0_ok96 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b96 gamma3f_0090_m0_p0_t96 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b97 gamma3f_0090_m0_p0_b108 (by decide +kernel) gamma3f_0090_m0_p0_ok97 gamma3f_0090_m0_p0_ok108
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b119`. -/
 noncomputable def gamma3f_0090_m0_p0_b119 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b120`. -/
 noncomputable def gamma3f_0090_m0_p0_b120 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b121`. -/
 noncomputable def gamma3f_0090_m0_p0_b121 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b122`. -/
 noncomputable def gamma3f_0090_m0_p0_b122 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b123`. -/
 noncomputable def gamma3f_0090_m0_p0_b123 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t123`. -/
 noncomputable def gamma3f_0090_m0_p0_t123 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(499856267729 : Int), 124999999999⟩, ⟨(3998850141833 : Int), 999999999999⟩, ⟨(1903065720137 : Int), 499999999999⟩, ⟨(4182698694983 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(992488484101 : Int), 249999999999⟩, ⟨(793990787281 : Int), 199999999999⟩, ⟨(3767922585803 : Int), 999999999999⟩, ⟨(166487611079 : Int), 39999999999⟩])
 theorem gamma3f_0090_m0_p0_ok123 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b123 gamma3f_0090_m0_p0_t123 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b124`. -/
 noncomputable def gamma3f_0090_m0_p0_b124 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t124`. -/
 noncomputable def gamma3f_0090_m0_p0_t124 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(3958818449933 : Int), 999999999999⟩, ⟨(1979409224967 : Int), 499999999999⟩, ⟨(751268055183 : Int), 199999999999⟩, ⟨(4151432857533 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(61319954971 : Int), 15624999999⟩, ⟨(784895423629 : Int), 199999999999⟩, ⟨(371192387821 : Int), 99999999999⟩, ⟨(4126095299923 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok124 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b124 gamma3f_0090_m0_p0_t124 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t122`. -/
 noncomputable def gamma3f_0090_m0_p0_t122 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ gamma3f_0090_m0_p0_t123 gamma3f_0090_m0_p0_t124
 theorem gamma3f_0090_m0_p0_ok122 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b122 gamma3f_0090_m0_p0_t122 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b123 gamma3f_0090_m0_p0_b124 (by decide +kernel) gamma3f_0090_m0_p0_ok123 gamma3f_0090_m0_p0_ok124
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b125`. -/
 noncomputable def gamma3f_0090_m0_p0_b125 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b126`. -/
 noncomputable def gamma3f_0090_m0_p0_b126 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t126`. -/
 noncomputable def gamma3f_0090_m0_p0_t126 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1346 [⟨(245828546707 : Int), 62499999999⟩, ⟨(3933256747313 : Int), 999999999999⟩, ⟨(3721088876803 : Int), 999999999999⟩, ⟨(4134551348271 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(3888228890177 : Int), 999999999999⟩, ⟨(1944114445089 : Int), 499999999999⟩, ⟨(229060610341 : Int), 62499999999⟩, ⟨(102483670721 : Int), 24999999999⟩])
 theorem gamma3f_0090_m0_p0_ok126 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b126 gamma3f_0090_m0_p0_t126 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b127`. -/
 noncomputable def gamma3f_0090_m0_p0_b127 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t127`. -/
 noncomputable def gamma3f_0090_m0_p0_t127 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1346 [⟨(194103469481 : Int), 49999999999⟩, ⟨(3882069389621 : Int), 999999999999⟩, ⟨(365851385297 : Int), 99999999999⟩, ⟨(4093433995961 : Int), 999999999999⟩]) (
    .k2t 1378 [⟨(76620279563 : Int), 19999999999⟩, ⟨(3831013978151 : Int), 999999999999⟩, ⟨(719074623787 : Int), 199999999999⟩, ⟨(4052977712401 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok127 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b127 gamma3f_0090_m0_p0_t127 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t125`. -/
 noncomputable def gamma3f_0090_m0_p0_t125 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ gamma3f_0090_m0_p0_t126 gamma3f_0090_m0_p0_t127
 theorem gamma3f_0090_m0_p0_ok125 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b125 gamma3f_0090_m0_p0_t125 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b126 gamma3f_0090_m0_p0_b127 (by decide +kernel) gamma3f_0090_m0_p0_ok126 gamma3f_0090_m0_p0_ok127
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t121`. -/
 noncomputable def gamma3f_0090_m0_p0_t121 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m0_p0_t122 gamma3f_0090_m0_p0_t125
 theorem gamma3f_0090_m0_p0_ok121 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b121 gamma3f_0090_m0_p0_t121 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b122 gamma3f_0090_m0_p0_b125 (by decide +kernel) gamma3f_0090_m0_p0_ok122 gamma3f_0090_m0_p0_ok125
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b128`. -/
 noncomputable def gamma3f_0090_m0_p0_b128 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b129`. -/
 noncomputable def gamma3f_0090_m0_p0_b129 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b130`. -/
 noncomputable def gamma3f_0090_m0_p0_b130 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t130`. -/
 noncomputable def gamma3f_0090_m0_p0_t130 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1346 [⟨(195488810123 : Int), 49999999999⟩, ⟨(3909776202461 : Int), 999999999999⟩, ⟨(739314452667 : Int), 199999999999⟩, ⟨(513992543243 : Int), 124999999999⟩]) (
    .k2t 1346 [⟨(1934853095431 : Int), 499999999999⟩, ⟨(3869706190863 : Int), 999999999999⟩, ⟨(3645551837157 : Int), 999999999999⟩, ⟨(1020392198183 : Int), 249999999999⟩])
 theorem gamma3f_0090_m0_p0_ok130 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b130 gamma3f_0090_m0_p0_t130 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b131`. -/
 noncomputable def gamma3f_0090_m0_p0_b131 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t131`. -/
 noncomputable def gamma3f_0090_m0_p0_t131 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1378 [⟨(1925524916587 : Int), 499999999999⟩, ⟨(154041993327 : Int), 39999999999⟩, ⟨(72519639779 : Int), 19999999999⟩, ⟨(1015917819357 : Int), 249999999999⟩]) (
    .k2t 1378 [⟨(1902453243501 : Int), 499999999999⟩, ⟨(3804906487003 : Int), 999999999999⟩, ⟨(445983721793 : Int), 124999999999⟩, ⟨(4028018374213 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok131 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b131 gamma3f_0090_m0_p0_t131 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t129`. -/
 noncomputable def gamma3f_0090_m0_p0_t129 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ gamma3f_0090_m0_p0_t130 gamma3f_0090_m0_p0_t131
 theorem gamma3f_0090_m0_p0_ok129 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b129 gamma3f_0090_m0_p0_t129 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b130 gamma3f_0090_m0_p0_b131 (by decide +kernel) gamma3f_0090_m0_p0_ok130 gamma3f_0090_m0_p0_ok131
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b132`. -/
 noncomputable def gamma3f_0090_m0_p0_b132 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(26181 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t132`. -/
 noncomputable def gamma3f_0090_m0_p0_t132 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ (
    .bisect 1 ⟨(208691 : Int), 99999⟩ (
@@ -1477,41 +2005,60 @@ noncomputable def gamma3f_0090_m0_p0_t132 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok132 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b132 gamma3f_0090_m0_p0_t132 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t128`. -/
 noncomputable def gamma3f_0090_m0_p0_t128 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m0_p0_t129 gamma3f_0090_m0_p0_t132
 theorem gamma3f_0090_m0_p0_ok128 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b128 gamma3f_0090_m0_p0_t128 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b129 gamma3f_0090_m0_p0_b132 (by decide +kernel) gamma3f_0090_m0_p0_ok129 gamma3f_0090_m0_p0_ok132
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t120`. -/
 noncomputable def gamma3f_0090_m0_p0_t120 : RestTree :=
   .bisect 5 ⟨(108691 : Int), 49999⟩ gamma3f_0090_m0_p0_t121 gamma3f_0090_m0_p0_t128
 theorem gamma3f_0090_m0_p0_ok120 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b120 gamma3f_0090_m0_p0_t120 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b121 gamma3f_0090_m0_p0_b128 (by decide +kernel) gamma3f_0090_m0_p0_ok121 gamma3f_0090_m0_p0_ok128
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b133`. -/
 noncomputable def gamma3f_0090_m0_p0_b133 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b134`. -/
 noncomputable def gamma3f_0090_m0_p0_b134 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b135`. -/
 noncomputable def gamma3f_0090_m0_p0_b135 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b136`. -/
 noncomputable def gamma3f_0090_m0_p0_b136 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b137`. -/
 noncomputable def gamma3f_0090_m0_p0_b137 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t137`. -/
 noncomputable def gamma3f_0090_m0_p0_t137 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(1906155860641 : Int), 499999999999⟩, ⟨(3812311721283 : Int), 999999999999⟩, ⟨(921323997803 : Int), 249999999999⟩, ⟨(3935229952317 : Int), 999999999999⟩]) (
    .k2t 1346 [⟨(919164180947 : Int), 249999999999⟩, ⟨(3676656723789 : Int), 999999999999⟩, ⟨(1770815857807 : Int), 499999999999⟩, ⟨(3806895601421 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok137 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b137 gamma3f_0090_m0_p0_t137 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b138`. -/
 noncomputable def gamma3f_0090_m0_p0_b138 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(202897 : Int), 99999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t138`. -/
 noncomputable def gamma3f_0090_m0_p0_t138 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .k2t 1346 [⟨(3780917389669 : Int), 999999999999⟩, ⟨(378091738967 : Int), 99999999999⟩, ⟨(911276979187 : Int), 249999999999⟩, ⟨(1956007469967 : Int), 499999999999⟩]) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok138 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b138 gamma3f_0090_m0_p0_t138 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t136`. -/
 noncomputable def gamma3f_0090_m0_p0_t136 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ gamma3f_0090_m0_p0_t137 gamma3f_0090_m0_p0_t138
 theorem gamma3f_0090_m0_p0_ok136 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b136 gamma3f_0090_m0_p0_t136 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b137 gamma3f_0090_m0_p0_b138 (by decide +kernel) gamma3f_0090_m0_p0_ok137 gamma3f_0090_m0_p0_ok138
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b139`. -/
 noncomputable def gamma3f_0090_m0_p0_b139 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t139`. -/
 noncomputable def gamma3f_0090_m0_p0_t139 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .bisect 1 ⟨(202897 : Int), 99999⟩ (
@@ -1519,13 +2066,18 @@ noncomputable def gamma3f_0090_m0_p0_t139 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok139 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b139 gamma3f_0090_m0_p0_t139 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t135`. -/
 noncomputable def gamma3f_0090_m0_p0_t135 : RestTree :=
   .bisect 5 ⟨(42897 : Int), 19999⟩ gamma3f_0090_m0_p0_t136 gamma3f_0090_m0_p0_t139
 theorem gamma3f_0090_m0_p0_ok135 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b135 gamma3f_0090_m0_p0_t135 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b136 gamma3f_0090_m0_p0_b139 (by decide +kernel) gamma3f_0090_m0_p0_ok136 gamma3f_0090_m0_p0_ok139
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b140`. -/
 noncomputable def gamma3f_0090_m0_p0_b140 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t140`. -/
 noncomputable def gamma3f_0090_m0_p0_t140 : RestTree :=
   .bisect 0 ⟨(52689 : Int), 19999⟩ (
    .bisect 5 ⟨(42897 : Int), 19999⟩ (
@@ -1535,127 +2087,190 @@ noncomputable def gamma3f_0090_m0_p0_t140 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok140 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b140 gamma3f_0090_m0_p0_t140 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t134`. -/
 noncomputable def gamma3f_0090_m0_p0_t134 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m0_p0_t135 gamma3f_0090_m0_p0_t140
 theorem gamma3f_0090_m0_p0_ok134 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b134 gamma3f_0090_m0_p0_t134 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b135 gamma3f_0090_m0_p0_b140 (by decide +kernel) gamma3f_0090_m0_p0_ok135 gamma3f_0090_m0_p0_ok140
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b141`. -/
 noncomputable def gamma3f_0090_m0_p0_b141 : CBox6 := ⟨vec6 ⟨(26181 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t141`. -/
 noncomputable def gamma3f_0090_m0_p0_t141 : RestTree :=
   .corner .eta126Gt
 theorem gamma3f_0090_m0_p0_ok141 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b141 gamma3f_0090_m0_p0_t141 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t133`. -/
 noncomputable def gamma3f_0090_m0_p0_t133 : RestTree :=
   .bisect 5 ⟨(108691 : Int), 49999⟩ gamma3f_0090_m0_p0_t134 gamma3f_0090_m0_p0_t141
 theorem gamma3f_0090_m0_p0_ok133 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b133 gamma3f_0090_m0_p0_t133 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b134 gamma3f_0090_m0_p0_b141 (by decide +kernel) gamma3f_0090_m0_p0_ok134 gamma3f_0090_m0_p0_ok141
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t119`. -/
 noncomputable def gamma3f_0090_m0_p0_t119 : RestTree :=
   .bisect 0 ⟨(26181 : Int), 9999⟩ gamma3f_0090_m0_p0_t120 gamma3f_0090_m0_p0_t133
 theorem gamma3f_0090_m0_p0_ok119 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b119 gamma3f_0090_m0_p0_t119 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b120 gamma3f_0090_m0_p0_b133 (by decide +kernel) gamma3f_0090_m0_p0_ok120 gamma3f_0090_m0_p0_ok133
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t95`. -/
 noncomputable def gamma3f_0090_m0_p0_t95 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ gamma3f_0090_m0_p0_t96 gamma3f_0090_m0_p0_t119
 theorem gamma3f_0090_m0_p0_ok95 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b95 gamma3f_0090_m0_p0_t95 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b96 gamma3f_0090_m0_p0_b119 (by decide +kernel) gamma3f_0090_m0_p0_ok96 gamma3f_0090_m0_p0_ok119
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b142`. -/
 noncomputable def gamma3f_0090_m0_p0_b142 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b143`. -/
 noncomputable def gamma3f_0090_m0_p0_b143 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b144`. -/
 noncomputable def gamma3f_0090_m0_p0_b144 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b145`. -/
 noncomputable def gamma3f_0090_m0_p0_b145 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b146`. -/
 noncomputable def gamma3f_0090_m0_p0_b146 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(42897 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t146`. -/
 noncomputable def gamma3f_0090_m0_p0_t146 : RestTree :=
   .k2t 1346 [⟨(534660565779 : Int), 124999999999⟩, ⟨(4277284526233 : Int), 999999999999⟩, ⟨(511011253153 : Int), 124999999999⟩, ⟨(1114614445177 : Int), 249999999999⟩]
 theorem gamma3f_0090_m0_p0_ok146 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b146 gamma3f_0090_m0_p0_t146 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b147`. -/
 noncomputable def gamma3f_0090_m0_p0_b147 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(42897 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t147`. -/
 noncomputable def gamma3f_0090_m0_p0_t147 : RestTree :=
   .k2t 1346 [⟨(844601805007 : Int), 199999999999⟩, ⟨(1055752256259 : Int), 249999999999⟩, ⟨(502937349127 : Int), 124999999999⟩, ⟨(4413509704719 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok147 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b147 gamma3f_0090_m0_p0_t147 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b148`. -/
 noncomputable def gamma3f_0090_m0_p0_b148 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(42897 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t148`. -/
 noncomputable def gamma3f_0090_m0_p0_t148 : RestTree :=
   .k2t 1386 [⟨(2081758388629 : Int), 499999999999⟩, ⟨(4163516777259 : Int), 999999999999⟩, ⟨(3952870240851 : Int), 999999999999⟩, ⟨(436400742071 : Int), 99999999999⟩]
 theorem gamma3f_0090_m0_p0_ok148 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b148 gamma3f_0090_m0_p0_t148 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t145`. -/
 noncomputable def gamma3f_0090_m0_p0_t145 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t146 gamma3f_0090_m0_p0_t147 gamma3f_0090_m0_p0_t148
 theorem gamma3f_0090_m0_p0_ok145 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b145 gamma3f_0090_m0_p0_t145 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b146 gamma3f_0090_m0_p0_b147 gamma3f_0090_m0_p0_b148 (by decide +kernel) gamma3f_0090_m0_p0_ok146 gamma3f_0090_m0_p0_ok147 gamma3f_0090_m0_p0_ok148
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b149`. -/
 noncomputable def gamma3f_0090_m0_p0_b149 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b150`. -/
 noncomputable def gamma3f_0090_m0_p0_b150 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(42897 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t150`. -/
 noncomputable def gamma3f_0090_m0_p0_t150 : RestTree :=
   .k2t 1346 [⟨(4070165278253 : Int), 999999999999⟩, ⟨(2035082639127 : Int), 499999999999⟩, ⟨(3860173805499 : Int), 999999999999⟩, ⟨(1067460449383 : Int), 249999999999⟩]
 theorem gamma3f_0090_m0_p0_ok150 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b150 gamma3f_0090_m0_p0_t150 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b151`. -/
 noncomputable def gamma3f_0090_m0_p0_b151 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(42897 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t151`. -/
 noncomputable def gamma3f_0090_m0_p0_t151 : RestTree :=
   .k2t 1378 [⟨(2005848725211 : Int), 499999999999⟩, ⟨(4011697450423 : Int), 999999999999⟩, ⟨(3790032656183 : Int), 999999999999⟩, ⟨(1055434902437 : Int), 249999999999⟩]
 theorem gamma3f_0090_m0_p0_ok151 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b151 gamma3f_0090_m0_p0_t151 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b152`. -/
 noncomputable def gamma3f_0090_m0_p0_b152 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(42897 : Int), 19999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(42897 : Int), 19999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t152`. -/
 noncomputable def gamma3f_0090_m0_p0_t152 : RestTree :=
   .k2t 1386 [⟨(3947281802349 : Int), 999999999999⟩, ⟨(78945636047 : Int), 19999999999⟩, ⟨(3712910056889 : Int), 999999999999⟩, ⟨(4168496871029 : Int), 999999999999⟩]
 theorem gamma3f_0090_m0_p0_ok152 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b152 gamma3f_0090_m0_p0_t152 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t149`. -/
 noncomputable def gamma3f_0090_m0_p0_t149 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t150 gamma3f_0090_m0_p0_t151 gamma3f_0090_m0_p0_t152
 theorem gamma3f_0090_m0_p0_ok149 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b149 gamma3f_0090_m0_p0_t149 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b150 gamma3f_0090_m0_p0_b151 gamma3f_0090_m0_p0_b152 (by decide +kernel) gamma3f_0090_m0_p0_ok150 gamma3f_0090_m0_p0_ok151 gamma3f_0090_m0_p0_ok152
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t144`. -/
 noncomputable def gamma3f_0090_m0_p0_t144 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t145 gamma3f_0090_m0_p0_t149
 theorem gamma3f_0090_m0_p0_ok144 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b144 gamma3f_0090_m0_p0_t144 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b145 gamma3f_0090_m0_p0_b149 (by decide +kernel) gamma3f_0090_m0_p0_ok145 gamma3f_0090_m0_p0_ok149
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b153`. -/
 noncomputable def gamma3f_0090_m0_p0_b153 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b154`. -/
 noncomputable def gamma3f_0090_m0_p0_b154 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b155`. -/
 noncomputable def gamma3f_0090_m0_p0_b155 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t155`. -/
 noncomputable def gamma3f_0090_m0_p0_t155 : RestTree :=
   .bisect 1 ⟨(42897 : Int), 19999⟩ (
    .k2t 1378 [⟨(4159709623707 : Int), 999999999999⟩, ⟨(1039927405927 : Int), 249999999999⟩, ⟨(197444464407 : Int), 49999999999⟩, ⟨(272521800283 : Int), 62499999999⟩]) (
    .k2t 1386 [⟨(163786044727 : Int), 39999999999⟩, ⟨(127957847443 : Int), 31249999999⟩, ⟨(774349190869 : Int), 199999999999⟩, ⟨(2153016420291 : Int), 499999999999⟩])
 theorem gamma3f_0090_m0_p0_ok155 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b155 gamma3f_0090_m0_p0_t155 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b156`. -/
 noncomputable def gamma3f_0090_m0_p0_b156 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t156`. -/
 noncomputable def gamma3f_0090_m0_p0_t156 : RestTree :=
   .bisect 1 ⟨(42897 : Int), 19999⟩ (
    .k2t 1386 [⟨(204332833643 : Int), 49999999999⟩, ⟨(4086656672861 : Int), 999999999999⟩, ⟨(3863350673553 : Int), 999999999999⟩, ⟨(4298377263203 : Int), 999999999999⟩]) (
    .k2t 1386 [⟨(2007806997703 : Int), 499999999999⟩, ⟨(4015613995407 : Int), 999999999999⟩, ⟨(3779112260057 : Int), 999999999999⟩, ⟨(529867643351 : Int), 124999999999⟩])
 theorem gamma3f_0090_m0_p0_ok156 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b156 gamma3f_0090_m0_p0_t156 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t154`. -/
 noncomputable def gamma3f_0090_m0_p0_t154 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ gamma3f_0090_m0_p0_t155 gamma3f_0090_m0_p0_t156
 theorem gamma3f_0090_m0_p0_ok154 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b154 gamma3f_0090_m0_p0_t154 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b155 gamma3f_0090_m0_p0_b156 (by decide +kernel) gamma3f_0090_m0_p0_ok155 gamma3f_0090_m0_p0_ok156
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b157`. -/
 noncomputable def gamma3f_0090_m0_p0_b157 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b158`. -/
 noncomputable def gamma3f_0090_m0_p0_b158 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t158`. -/
 noncomputable def gamma3f_0090_m0_p0_t158 : RestTree :=
   .bisect 1 ⟨(42897 : Int), 19999⟩ (
    .k2t 1386 [⟨(788714731909 : Int), 199999999999⟩, ⟨(1971786829773 : Int), 499999999999⟩, ⟨(3709003284149 : Int), 999999999999⟩, ⟨(130154809621 : Int), 31249999999⟩]) (
    .k2t 1386 [⟨(774555206679 : Int), 199999999999⟩, ⟨(968194008349 : Int), 249999999999⟩, ⟨(3624285151903 : Int), 999999999999⟩, ⟨(410625687791 : Int), 99999999999⟩])
 theorem gamma3f_0090_m0_p0_ok158 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b158 gamma3f_0090_m0_p0_t158 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b159`. -/
 noncomputable def gamma3f_0090_m0_p0_b159 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(220279 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t159`. -/
 noncomputable def gamma3f_0090_m0_p0_t159 : RestTree :=
   .bisect 1 ⟨(42897 : Int), 19999⟩ (
    .k2t 1386 [⟨(3864955209997 : Int), 999999999999⟩, ⟨(1932477604999 : Int), 499999999999⟩, ⟨(3616000752779 : Int), 999999999999⟩, ⟨(1024704106879 : Int), 249999999999⟩]) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok159 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b159 gamma3f_0090_m0_p0_t159 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t157`. -/
 noncomputable def gamma3f_0090_m0_p0_t157 : RestTree :=
   .bisect 5 ⟨(220279 : Int), 99999⟩ gamma3f_0090_m0_p0_t158 gamma3f_0090_m0_p0_t159
 theorem gamma3f_0090_m0_p0_ok157 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b157 gamma3f_0090_m0_p0_t157 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b158 gamma3f_0090_m0_p0_b159 (by decide +kernel) gamma3f_0090_m0_p0_ok158 gamma3f_0090_m0_p0_ok159
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t153`. -/
 noncomputable def gamma3f_0090_m0_p0_t153 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t154 gamma3f_0090_m0_p0_t157
 theorem gamma3f_0090_m0_p0_ok153 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b153 gamma3f_0090_m0_p0_t153 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b154 gamma3f_0090_m0_p0_b157 (by decide +kernel) gamma3f_0090_m0_p0_ok154 gamma3f_0090_m0_p0_ok157
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b160`. -/
 noncomputable def gamma3f_0090_m0_p0_b160 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(108691 : Int), 49999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t160`. -/
 noncomputable def gamma3f_0090_m0_p0_t160 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ (
    .z2Split .p15 (
@@ -1664,13 +2279,18 @@ noncomputable def gamma3f_0090_m0_p0_t160 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok160 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b160 gamma3f_0090_m0_p0_t160 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t143`. -/
 noncomputable def gamma3f_0090_m0_p0_t143 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t144 gamma3f_0090_m0_p0_t153 gamma3f_0090_m0_p0_t160
 theorem gamma3f_0090_m0_p0_ok143 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b143 gamma3f_0090_m0_p0_t143 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b144 gamma3f_0090_m0_p0_b153 gamma3f_0090_m0_p0_b160 (by decide +kernel) gamma3f_0090_m0_p0_ok144 gamma3f_0090_m0_p0_ok153 gamma3f_0090_m0_p0_ok160
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b161`. -/
 noncomputable def gamma3f_0090_m0_p0_b161 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(52897 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t161`. -/
 noncomputable def gamma3f_0090_m0_p0_t161 : RestTree :=
   .z2Split .p15 (
    .bisect 0 ⟨(26181 : Int), 9999⟩ (
@@ -1682,141 +2302,207 @@ noncomputable def gamma3f_0090_m0_p0_t161 : RestTree :=
    .corner .eta126Gt) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok161 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b161 gamma3f_0090_m0_p0_t161 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t142`. -/
 noncomputable def gamma3f_0090_m0_p0_t142 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ gamma3f_0090_m0_p0_t143 gamma3f_0090_m0_p0_t161
 theorem gamma3f_0090_m0_p0_ok142 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b142 gamma3f_0090_m0_p0_t142 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b143 gamma3f_0090_m0_p0_b161 (by decide +kernel) gamma3f_0090_m0_p0_ok143 gamma3f_0090_m0_p0_ok161
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t1`. -/
 noncomputable def gamma3f_0090_m0_p0_t1 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t2 gamma3f_0090_m0_p0_t95 gamma3f_0090_m0_p0_t142
 theorem gamma3f_0090_m0_p0_ok1 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m0_p0_b1 gamma3f_0090_m0_p0_t1 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b2 gamma3f_0090_m0_p0_b95 gamma3f_0090_m0_p0_b142 (by decide +kernel) gamma3f_0090_m0_p0_ok2 gamma3f_0090_m0_p0_ok95 gamma3f_0090_m0_p0_ok142
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b162`. -/
 noncomputable def gamma3f_0090_m0_p0_b162 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b163`. -/
 noncomputable def gamma3f_0090_m0_p0_b163 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b164`. -/
 noncomputable def gamma3f_0090_m0_p0_b164 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b165`. -/
 noncomputable def gamma3f_0090_m0_p0_b165 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b166`. -/
 noncomputable def gamma3f_0090_m0_p0_b166 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b167`. -/
 noncomputable def gamma3f_0090_m0_p0_b167 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b168`. -/
 noncomputable def gamma3f_0090_m0_p0_b168 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b169`. -/
 noncomputable def gamma3f_0090_m0_p0_b169 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t169`. -/
 noncomputable def gamma3f_0090_m0_p0_t169 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1378 [⟨(211062788783 : Int), 49999999999⟩, ⟨(4221255775661 : Int), 999999999999⟩, ⟨(4029880513293 : Int), 999999999999⟩, ⟨(4404323295999 : Int), 999999999999⟩]) (
    .k2t 1378 [⟨(1044776901453 : Int), 249999999999⟩, ⟨(4179107605813 : Int), 999999999999⟩, ⟨(1988870247583 : Int), 499999999999⟩, ⟨(4371208221423 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok169 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b169 gamma3f_0090_m0_p0_t169 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b170`. -/
 noncomputable def gamma3f_0090_m0_p0_b170 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t170`. -/
 noncomputable def gamma3f_0090_m0_p0_t170 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1378 [⟨(518686825883 : Int), 124999999999⟩, ⟨(829898921413 : Int), 199999999999⟩, ⟨(789369444273 : Int), 199999999999⟩, ⟨(217134796839 : Int), 49999999999⟩]) (
    .k2t 1378 [⟨(512755723603 : Int), 124999999999⟩, ⟨(164081831553 : Int), 39999999999⟩, ⟨(3888544335357 : Int), 999999999999⟩, ⟨(860994361403 : Int), 199999999999⟩])
 theorem gamma3f_0090_m0_p0_ok170 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b170 gamma3f_0090_m0_p0_t170 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t168`. -/
 noncomputable def gamma3f_0090_m0_p0_t168 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ gamma3f_0090_m0_p0_t169 gamma3f_0090_m0_p0_t170
 theorem gamma3f_0090_m0_p0_ok168 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b168 gamma3f_0090_m0_p0_t168 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b169 gamma3f_0090_m0_p0_b170 (by decide +kernel) gamma3f_0090_m0_p0_ok169 gamma3f_0090_m0_p0_ok170
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b171`. -/
 noncomputable def gamma3f_0090_m0_p0_b171 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b172`. -/
 noncomputable def gamma3f_0090_m0_p0_b172 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t172`. -/
 noncomputable def gamma3f_0090_m0_p0_t172 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1378 [⟨(4016009898257 : Int), 999999999999⟩, ⟨(2008004949129 : Int), 499999999999⟩, ⟨(3803574447097 : Int), 999999999999⟩, ⟨(2108879585893 : Int), 499999999999⟩]) (
    .k2t 1378 [⟨(1984549967629 : Int), 499999999999⟩, ⟨(3969099935259 : Int), 999999999999⟩, ⟨(3745333806017 : Int), 999999999999⟩, ⟨(4180906991747 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok172 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b172 gamma3f_0090_m0_p0_t172 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b173`. -/
 noncomputable def gamma3f_0090_m0_p0_b173 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t173`. -/
 noncomputable def gamma3f_0090_m0_p0_t173 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1378 [⟨(3940351388643 : Int), 999999999999⟩, ⟨(985087847161 : Int), 249999999999⟩, ⟨(928783607787 : Int), 249999999999⟩, ⟨(830674768859 : Int), 199999999999⟩]) (
    .k2t 1378 [⟨(485922949417 : Int), 124999999999⟩, ⟨(3887383595337 : Int), 999999999999⟩, ⟨(912436279691 : Int), 249999999999⟩, ⟨(822261831843 : Int), 199999999999⟩])
 theorem gamma3f_0090_m0_p0_ok173 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b173 gamma3f_0090_m0_p0_t173 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t171`. -/
 noncomputable def gamma3f_0090_m0_p0_t171 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ gamma3f_0090_m0_p0_t172 gamma3f_0090_m0_p0_t173
 theorem gamma3f_0090_m0_p0_ok171 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b171 gamma3f_0090_m0_p0_t171 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b172 gamma3f_0090_m0_p0_b173 (by decide +kernel) gamma3f_0090_m0_p0_ok172 gamma3f_0090_m0_p0_ok173
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t167`. -/
 noncomputable def gamma3f_0090_m0_p0_t167 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t168 gamma3f_0090_m0_p0_t171
 theorem gamma3f_0090_m0_p0_ok167 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b167 gamma3f_0090_m0_p0_t167 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b168 gamma3f_0090_m0_p0_b171 (by decide +kernel) gamma3f_0090_m0_p0_ok168 gamma3f_0090_m0_p0_ok171
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b174`. -/
 noncomputable def gamma3f_0090_m0_p0_b174 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b175`. -/
 noncomputable def gamma3f_0090_m0_p0_b175 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b176`. -/
 noncomputable def gamma3f_0090_m0_p0_b176 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t176`. -/
 noncomputable def gamma3f_0090_m0_p0_t176 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1378 [⟨(4129086521287 : Int), 999999999999⟩, ⟨(516135815161 : Int), 124999999999⟩, ⟨(3916853824541 : Int), 999999999999⟩, ⟨(2165465718831 : Int), 499999999999⟩]) (
    .k2t 1386 [⟨(4070607322963 : Int), 999999999999⟩, ⟨(1017651830741 : Int), 249999999999⟩, ⟨(384649082293 : Int), 99999999999⟩, ⟨(428301252679 : Int), 99999999999⟩])
 theorem gamma3f_0090_m0_p0_ok176 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b176 gamma3f_0090_m0_p0_t176 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b177`. -/
 noncomputable def gamma3f_0090_m0_p0_b177 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t177`. -/
 noncomputable def gamma3f_0090_m0_p0_t177 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1386 [⟨(4046380349177 : Int), 999999999999⟩, ⟨(2023190174589 : Int), 499999999999⟩, ⟨(955256382071 : Int), 249999999999⟩, ⟨(4259830016871 : Int), 999999999999⟩]) (
    .k2t 1386 [⟨(1990926079751 : Int), 499999999999⟩, ⟨(3981852159503 : Int), 999999999999⟩, ⟨(3743469179751 : Int), 999999999999⟩, ⟨(4206748357167 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok177 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b177 gamma3f_0090_m0_p0_t177 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t175`. -/
 noncomputable def gamma3f_0090_m0_p0_t175 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ gamma3f_0090_m0_p0_t176 gamma3f_0090_m0_p0_t177
 theorem gamma3f_0090_m0_p0_ok175 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b175 gamma3f_0090_m0_p0_t175 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b176 gamma3f_0090_m0_p0_b177 (by decide +kernel) gamma3f_0090_m0_p0_ok176 gamma3f_0090_m0_p0_ok177
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b178`. -/
 noncomputable def gamma3f_0090_m0_p0_b178 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b179`. -/
 noncomputable def gamma3f_0090_m0_p0_b179 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t179`. -/
 noncomputable def gamma3f_0090_m0_p0_t179 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1386 [⟨(1956869639553 : Int), 499999999999⟩, ⟨(3913739279107 : Int), 999999999999⟩, ⟨(3677553606997 : Int), 999999999999⟩, ⟨(1034115254617 : Int), 249999999999⟩]) (
    .k2t 1386 [⟨(3849251400653 : Int), 999999999999⟩, ⟨(1924625700327 : Int), 499999999999⟩, ⟨(112479970473 : Int), 31249999999⟩, ⟨(816776274951 : Int), 199999999999⟩])
 theorem gamma3f_0090_m0_p0_ok179 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b179 gamma3f_0090_m0_p0_t179 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b180`. -/
 noncomputable def gamma3f_0090_m0_p0_b180 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t180`. -/
 noncomputable def gamma3f_0090_m0_p0_t180 : RestTree :=
   .bisect 1 ⟨(208691 : Int), 99999⟩ (
    .k2t 1386 [⟨(1912769181957 : Int), 499999999999⟩, ⟨(765107672783 : Int), 199999999999⟩, ⟨(3574211710791 : Int), 999999999999⟩, ⟨(126916935011 : Int), 31249999999⟩]) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok180 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b180 gamma3f_0090_m0_p0_t180 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t178`. -/
 noncomputable def gamma3f_0090_m0_p0_t178 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ gamma3f_0090_m0_p0_t179 gamma3f_0090_m0_p0_t180
 theorem gamma3f_0090_m0_p0_ok178 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b178 gamma3f_0090_m0_p0_t178 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b179 gamma3f_0090_m0_p0_b180 (by decide +kernel) gamma3f_0090_m0_p0_ok179 gamma3f_0090_m0_p0_ok180
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t174`. -/
 noncomputable def gamma3f_0090_m0_p0_t174 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t175 gamma3f_0090_m0_p0_t178
 theorem gamma3f_0090_m0_p0_ok174 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b174 gamma3f_0090_m0_p0_t174 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b175 gamma3f_0090_m0_p0_b178 (by decide +kernel) gamma3f_0090_m0_p0_ok175 gamma3f_0090_m0_p0_ok178
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t166`. -/
 noncomputable def gamma3f_0090_m0_p0_t166 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m0_p0_t167 gamma3f_0090_m0_p0_t174
 theorem gamma3f_0090_m0_p0_ok166 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b166 gamma3f_0090_m0_p0_t166 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b167 gamma3f_0090_m0_p0_b174 (by decide +kernel) gamma3f_0090_m0_p0_ok167 gamma3f_0090_m0_p0_ok174
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b181`. -/
 noncomputable def gamma3f_0090_m0_p0_b181 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b182`. -/
 noncomputable def gamma3f_0090_m0_p0_b182 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b183`. -/
 noncomputable def gamma3f_0090_m0_p0_b183 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b184`. -/
 noncomputable def gamma3f_0090_m0_p0_b184 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(231867 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t184`. -/
 noncomputable def gamma3f_0090_m0_p0_t184 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1378 [⟨(4066934744551 : Int), 999999999999⟩, ⟨(508366843069 : Int), 124999999999⟩, ⟨(1925877454169 : Int), 499999999999⟩, ⟨(170851517097 : Int), 39999999999⟩]) (
    .k2t 1378 [⟨(125430844887 : Int), 31249999999⟩, ⟨(802757407277 : Int), 199999999999⟩, ⟨(473342193519 : Int), 124999999999⟩, ⟨(4228663085221 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok184 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b184 gamma3f_0090_m0_p0_t184 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b185`. -/
 noncomputable def gamma3f_0090_m0_p0_b185 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(231867 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t185`. -/
 noncomputable def gamma3f_0090_m0_p0_t185 : RestTree :=
   .bisect 1 ⟨(202897 : Int), 99999⟩ (
    .k2t 1378 [⟨(3972566716009 : Int), 999999999999⟩, ⟨(397256671601 : Int), 99999999999⟩, ⟨(3743325596927 : Int), 999999999999⟩, ⟨(130915071549 : Int), 31249999999⟩]) (
    .k2t 1386 [⟨(391323246983 : Int), 99999999999⟩, ⟨(3913232469831 : Int), 999999999999⟩, ⟨(229431558051 : Int), 62499999999⟩, ⟨(4141404801449 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok185 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b185 gamma3f_0090_m0_p0_t185 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t183`. -/
 noncomputable def gamma3f_0090_m0_p0_t183 : RestTree :=
   .bisect 5 ⟨(231867 : Int), 99999⟩ gamma3f_0090_m0_p0_t184 gamma3f_0090_m0_p0_t185
 theorem gamma3f_0090_m0_p0_ok183 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b183 gamma3f_0090_m0_p0_t183 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b184 gamma3f_0090_m0_p0_b185 (by decide +kernel) gamma3f_0090_m0_p0_ok184 gamma3f_0090_m0_p0_ok185
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b186`. -/
 noncomputable def gamma3f_0090_m0_p0_b186 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t186`. -/
 noncomputable def gamma3f_0090_m0_p0_t186 : RestTree :=
   .bisect 5 ⟨(231867 : Int), 99999⟩ (
    .bisect 1 ⟨(202897 : Int), 99999⟩ (
@@ -1824,13 +2510,18 @@ noncomputable def gamma3f_0090_m0_p0_t186 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok186 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b186 gamma3f_0090_m0_p0_t186 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t182`. -/
 noncomputable def gamma3f_0090_m0_p0_t182 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t183 gamma3f_0090_m0_p0_t186
 theorem gamma3f_0090_m0_p0_ok182 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b182 gamma3f_0090_m0_p0_t182 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b183 gamma3f_0090_m0_p0_b186 (by decide +kernel) gamma3f_0090_m0_p0_ok183 gamma3f_0090_m0_p0_ok186
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b187`. -/
 noncomputable def gamma3f_0090_m0_p0_b187 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(102897 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t187`. -/
 noncomputable def gamma3f_0090_m0_p0_t187 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ (
    .bisect 5 ⟨(231867 : Int), 99999⟩ (
@@ -1840,19 +2531,26 @@ noncomputable def gamma3f_0090_m0_p0_t187 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok187 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b187 gamma3f_0090_m0_p0_t187 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t181`. -/
 noncomputable def gamma3f_0090_m0_p0_t181 : RestTree :=
   .bisect 1 ⟨(102897 : Int), 49999⟩ gamma3f_0090_m0_p0_t182 gamma3f_0090_m0_p0_t187
 theorem gamma3f_0090_m0_p0_ok181 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b181 gamma3f_0090_m0_p0_t181 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b182 gamma3f_0090_m0_p0_b187 (by decide +kernel) gamma3f_0090_m0_p0_ok182 gamma3f_0090_m0_p0_ok187
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t165`. -/
 noncomputable def gamma3f_0090_m0_p0_t165 : RestTree :=
   .bisect 5 ⟨(22897 : Int), 9999⟩ gamma3f_0090_m0_p0_t166 gamma3f_0090_m0_p0_t181
 theorem gamma3f_0090_m0_p0_ok165 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b165 gamma3f_0090_m0_p0_t165 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b166 gamma3f_0090_m0_p0_b181 (by decide +kernel) gamma3f_0090_m0_p0_ok166 gamma3f_0090_m0_p0_ok181
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b188`. -/
 noncomputable def gamma3f_0090_m0_p0_b188 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t188`. -/
 noncomputable def gamma3f_0090_m0_p0_t188 : RestTree :=
   .bisect 5 ⟨(22897 : Int), 9999⟩ (
    .bisect 0 ⟨(26181 : Int), 9999⟩ (
@@ -1866,13 +2564,18 @@ noncomputable def gamma3f_0090_m0_p0_t188 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok188 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b188 gamma3f_0090_m0_p0_t188 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t164`. -/
 noncomputable def gamma3f_0090_m0_p0_t164 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ gamma3f_0090_m0_p0_t165 gamma3f_0090_m0_p0_t188
 theorem gamma3f_0090_m0_p0_ok164 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b164 gamma3f_0090_m0_p0_t164 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b165 gamma3f_0090_m0_p0_b188 (by decide +kernel) gamma3f_0090_m0_p0_ok165 gamma3f_0090_m0_p0_ok188
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b189`. -/
 noncomputable def gamma3f_0090_m0_p0_b189 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t189`. -/
 noncomputable def gamma3f_0090_m0_p0_t189 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ (
    .bisect 5 ⟨(120279 : Int), 49999⟩ (
@@ -1888,103 +2591,152 @@ noncomputable def gamma3f_0090_m0_p0_t189 : RestTree :=
     .corner .eta126Gt)) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok189 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b189 gamma3f_0090_m0_p0_t189 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t163`. -/
 noncomputable def gamma3f_0090_m0_p0_t163 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ gamma3f_0090_m0_p0_t164 gamma3f_0090_m0_p0_t189
 theorem gamma3f_0090_m0_p0_ok163 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b163 gamma3f_0090_m0_p0_t163 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b164 gamma3f_0090_m0_p0_b189 (by decide +kernel) gamma3f_0090_m0_p0_ok164 gamma3f_0090_m0_p0_ok189
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b190`. -/
 noncomputable def gamma3f_0090_m0_p0_b190 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b191`. -/
 noncomputable def gamma3f_0090_m0_p0_b191 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b192`. -/
 noncomputable def gamma3f_0090_m0_p0_b192 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b193`. -/
 noncomputable def gamma3f_0090_m0_p0_b193 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b194`. -/
 noncomputable def gamma3f_0090_m0_p0_b194 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b195`. -/
 noncomputable def gamma3f_0090_m0_p0_b195 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b196`. -/
 noncomputable def gamma3f_0090_m0_p0_b196 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t196`. -/
 noncomputable def gamma3f_0090_m0_p0_t196 : RestTree :=
   .bisect 1 ⟨(42897 : Int), 19999⟩ (
    .k2t 1386 [⟨(2001497583091 : Int), 499999999999⟩, ⟨(4002995166183 : Int), 999999999999⟩, ⟨(3765794781121 : Int), 999999999999⟩, ⟨(845381103821 : Int), 199999999999⟩]) (
    .k2t 1386 [⟨(981365921377 : Int), 249999999999⟩, ⟨(3925463685509 : Int), 999999999999⟩, ⟨(1836873274339 : Int), 499999999999⟩, ⟨(4161984693457 : Int), 999999999999⟩])
 theorem gamma3f_0090_m0_p0_ok196 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b196 gamma3f_0090_m0_p0_t196 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b197`. -/
 noncomputable def gamma3f_0090_m0_p0_b197 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(226073 : Int), 99999⟩, vec6 ⟨(25527 : Int), 9999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t197`. -/
 noncomputable def gamma3f_0090_m0_p0_t197 : RestTree :=
   .bisect 1 ⟨(42897 : Int), 19999⟩ (
    .k2t 1386 [⟨(1953855304931 : Int), 499999999999⟩, ⟨(3907710609863 : Int), 999999999999⟩, ⟨(1827450468981 : Int), 499999999999⟩, ⟨(51814126263 : Int), 12499999999⟩]) (
    .corner .eta126Gt)
 theorem gamma3f_0090_m0_p0_ok197 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b197 gamma3f_0090_m0_p0_t197 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t195`. -/
 noncomputable def gamma3f_0090_m0_p0_t195 : RestTree :=
   .bisect 5 ⟨(226073 : Int), 99999⟩ gamma3f_0090_m0_p0_t196 gamma3f_0090_m0_p0_t197
 theorem gamma3f_0090_m0_p0_ok195 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b195 gamma3f_0090_m0_p0_t195 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b196 gamma3f_0090_m0_p0_b197 (by decide +kernel) gamma3f_0090_m0_p0_ok196 gamma3f_0090_m0_p0_ok197
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b198`. -/
 noncomputable def gamma3f_0090_m0_p0_b198 : CBox6 := ⟨vec6 ⟨(25527 : Int), 9999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t198`. -/
 noncomputable def gamma3f_0090_m0_p0_t198 : RestTree :=
   .corner .eta126Gt
 theorem gamma3f_0090_m0_p0_ok198 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b198 gamma3f_0090_m0_p0_t198 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t194`. -/
 noncomputable def gamma3f_0090_m0_p0_t194 : RestTree :=
   .bisect 0 ⟨(25527 : Int), 9999⟩ gamma3f_0090_m0_p0_t195 gamma3f_0090_m0_p0_t198
 theorem gamma3f_0090_m0_p0_ok194 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b194 gamma3f_0090_m0_p0_t194 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b195 gamma3f_0090_m0_p0_b198 (by decide +kernel) gamma3f_0090_m0_p0_ok195 gamma3f_0090_m0_p0_ok198
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b199`. -/
 noncomputable def gamma3f_0090_m0_p0_b199 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(108691 : Int), 49999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t199`. -/
 noncomputable def gamma3f_0090_m0_p0_t199 : RestTree :=
   .corner .eta126Gt
 theorem gamma3f_0090_m0_p0_ok199 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b199 gamma3f_0090_m0_p0_t199 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t193`. -/
 noncomputable def gamma3f_0090_m0_p0_t193 : RestTree :=
   .bisect 1 ⟨(108691 : Int), 49999⟩ gamma3f_0090_m0_p0_t194 gamma3f_0090_m0_p0_t199
 theorem gamma3f_0090_m0_p0_ok193 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b193 gamma3f_0090_m0_p0_t193 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b194 gamma3f_0090_m0_p0_b199 (by decide +kernel) gamma3f_0090_m0_p0_ok194 gamma3f_0090_m0_p0_ok199
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b200`. -/
 noncomputable def gamma3f_0090_m0_p0_b200 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(22897 : Int), 9999⟩, vec6 ⟨(12927 : Int), 4999⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t200`. -/
 noncomputable def gamma3f_0090_m0_p0_t200 : RestTree :=
   .corner .eta126Gt
 theorem gamma3f_0090_m0_p0_ok200 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b200 gamma3f_0090_m0_p0_t200 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t192`. -/
 noncomputable def gamma3f_0090_m0_p0_t192 : RestTree :=
   .bisect 5 ⟨(22897 : Int), 9999⟩ gamma3f_0090_m0_p0_t193 gamma3f_0090_m0_p0_t200
 theorem gamma3f_0090_m0_p0_ok192 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b192 gamma3f_0090_m0_p0_t192 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b193 gamma3f_0090_m0_p0_b200 (by decide +kernel) gamma3f_0090_m0_p0_ok193 gamma3f_0090_m0_p0_ok200
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b201`. -/
 noncomputable def gamma3f_0090_m0_p0_b201 : CBox6 := ⟨vec6 ⟨(12927 : Int), 4999⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t201`. -/
 noncomputable def gamma3f_0090_m0_p0_t201 : RestTree :=
   .corner .eta126Gt
 theorem gamma3f_0090_m0_p0_ok201 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b201 gamma3f_0090_m0_p0_t201 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t191`. -/
 noncomputable def gamma3f_0090_m0_p0_t191 : RestTree :=
   .bisect 0 ⟨(12927 : Int), 4999⟩ gamma3f_0090_m0_p0_t192 gamma3f_0090_m0_p0_t201
 theorem gamma3f_0090_m0_p0_ok191 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b191 gamma3f_0090_m0_p0_t191 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b192 gamma3f_0090_m0_p0_b201 (by decide +kernel) gamma3f_0090_m0_p0_ok192 gamma3f_0090_m0_p0_ok201
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b202`. -/
 noncomputable def gamma3f_0090_m0_p0_b202 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(52897 : Int), 24999⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(58691 : Int), 24999⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t202`. -/
 noncomputable def gamma3f_0090_m0_p0_t202 : RestTree :=
   .corner .eta126Gt
 theorem gamma3f_0090_m0_p0_ok202 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b202 gamma3f_0090_m0_p0_t202 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t190`. -/
 noncomputable def gamma3f_0090_m0_p0_t190 : RestTree :=
   .bisect 5 ⟨(58691 : Int), 24999⟩ gamma3f_0090_m0_p0_t191 gamma3f_0090_m0_p0_t202
 theorem gamma3f_0090_m0_p0_ok190 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b190 gamma3f_0090_m0_p0_t190 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b191 gamma3f_0090_m0_p0_b202 (by decide +kernel) gamma3f_0090_m0_p0_ok191 gamma3f_0090_m0_p0_ok202
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t162`. -/
 noncomputable def gamma3f_0090_m0_p0_t162 : RestTree :=
   .bisect 1 ⟨(52897 : Int), 24999⟩ gamma3f_0090_m0_p0_t163 gamma3f_0090_m0_p0_t190
 theorem gamma3f_0090_m0_p0_ok162 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩
     [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b162 gamma3f_0090_m0_p0_t162 = true :=
 
   checkGamma3fTree_bisect_eq gamma3f_0090_m0_p0_b163 gamma3f_0090_m0_p0_b190 (by decide +kernel) gamma3f_0090_m0_p0_ok163 gamma3f_0090_m0_p0_ok190
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_p0_b203`. -/
 noncomputable def gamma3f_0090_m0_p0_b203 : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(27897 : Int), 12499⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(27897 : Int), 12499⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry
+`gamma3f_0090_m0_p0_t203`. -/
 noncomputable def gamma3f_0090_m0_p0_t203 : RestTree :=
   .corner .eta126Gt
 theorem gamma3f_0090_m0_p0_ok203 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] [] .z2_15_24 gamma3f_0090_m0_p0_b203 gamma3f_0090_m0_p0_t203 = true := by decide +kernel
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_p0_t0`. -/
 noncomputable def gamma3f_0090_m0_p0_t0 : RestTree :=
   .z2Split .p15 gamma3f_0090_m0_p0_t1 gamma3f_0090_m0_p0_t162 gamma3f_0090_m0_p0_t203
 theorem gamma3f_0090_m0_p0_ok0 : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt]
     [] .z2_15_24 gamma3f_0090_m0_p0_b0 gamma3f_0090_m0_p0_t0 = true :=
 
   checkGamma3fTree_z2Split_eq gamma3f_0090_m0_p0_b1 gamma3f_0090_m0_p0_b162 gamma3f_0090_m0_p0_b203 (by decide +kernel) gamma3f_0090_m0_p0_ok1 gamma3f_0090_m0_p0_ok162 gamma3f_0090_m0_p0_ok203
+/-- Six-coordinate rational domain for upstream entry `gamma3f_0090_m0_box`. -/
 noncomputable def gamma3f_0090_m0_box : CBox6 := ⟨vec6 ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(6627 : Int), 2499⟩ ⟨(15397 : Int), 6249⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(15397 : Int), 6249⟩⟩
+/-- Interval proof tree for the residual inequality for upstream entry `gamma3f_0090_m0_tree`. -/
 noncomputable abbrev gamma3f_0090_m0_tree : RestTree := gamma3f_0090_m0_p0_t0
 theorem gamma3f_0090_m0_ok : checkGamma3fTree false ⟨(0 : Int), 0⟩ ⟨(-9 : Int), 999⟩ [.eta126Gt] []
     .z2_15_24 gamma3f_0090_m0_box gamma3f_0090_m0_tree = true :=

@@ -58,6 +58,7 @@ theorem mono_azim_sigmaFan (hfan : FAN x V E) (hu : {v, u} ∈ E)
 
 /-! ## Affine Complements and `ifAzimsFan` (`topology.hl:239-285`) -/
 
+/-- Points outside the affine line through the two axis points. -/
 def complementSet (x v : V3) : Set V3 := {y | y ∉ (affineSpan ℝ ({x, v} : Set V3) : Set V3)}
 
 theorem subset_aff (x v : V3) :
@@ -67,6 +68,7 @@ theorem union_aff (x v : V3) :
     (Set.univ : Set V3) = (affineSpan ℝ ({x, v} : Set V3) : Set V3) ∪ complementSet x v :=
   (Set.eq_univ_of_forall fun y => em (y ∈ (affineSpan ℝ ({x, v} : Set V3) : Set V3))).symm
 
+/-- Azimuth from the initial edge to the indexed successor, using 2π at the full turn. -/
 noncomputable def ifAzimsFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3) (i : ℕ) : ℝ :=
   if i = (setOfEdge v V E).ncard then 2 * Real.pi else azim x v u ((sigmaFan x V E v)^[i] u)
 
@@ -76,9 +78,11 @@ theorem ifAzimsFan_mem (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3) (i : 
   · exact ⟨by positivity, le_rfl⟩
   · exact ⟨azim_nonneg x v u _, (azim_lt_two_pi x v u _).le⟩
 
+/-- Points reached by iterating the fan successor around the designated vertex. -/
 def setOfOrbitsPointsFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3) : Set V3 :=
   {y | ∃ i : ℕ, (sigmaFan x V E v)^[i] u = y}
 
+/-- Cardinality of the successor orbit through the given neighbor. -/
 noncomputable def numberOfOrbitsFan (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3) : ℕ :=
   (setOfOrbitsPointsFan x V E v u).ncard
 
@@ -141,6 +145,7 @@ theorem card_orbits_le_period (x : V3) (V : Set V3) (E : Set (Set V3))
     rw [orbits_eq_series x V E v u i h hi]; ext y; simp
   rw [himg]; exact (Set.ncard_image_le (Set.finite_Iio i)).trans (Set.ncard_Iio_nat i).le
 
+/-- The complement of the oriented azimuth in a full turn. -/
 noncomputable def azim1 (x v u w : V3) : ℝ := 2 * Real.pi - azim x v u w
 
 theorem exists_inverse_in_orbits (hfan : FAN x V E) (hvu : {v, u} ∈ E)
@@ -302,6 +307,7 @@ theorem iterates_mem_sigmaFan (hfan : FAN x V E) {v u : V3} (hvu : {v, u} ∈ E)
 
 /-! ## Winding-Angle Sum (`topology.hl:793-850`) -/
 
+/-- Azimuth increment between two successive neighbors in the orbit. -/
 noncomputable def azimIfan (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3) (i : ℕ) : ℝ :=
   azim x v ((sigmaFan x V E v)^[i] u) ((sigmaFan x V E v)^[i + 1] u)
 
@@ -428,6 +434,7 @@ theorem ulekuub (hfan : FAN x V E) (hvu : {v, u} ∈ E)
 
 /-! ## Wedge Decomposition (`topology.hl:996-1234`) -/
 
+/-- Points off the axis whose azimuth equals the indexed fan boundary angle. -/
 noncomputable def wedge2Fan (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3) (i : ℕ) : Set V3 :=
   {y | ifAzimsFan x V E v u i = azim x v u y ∧ y ∈ complementSet x v}
 
@@ -631,6 +638,7 @@ theorem sum3_azim_fan (hxv : v ≠ x) (hncu : ¬ Collinear3 x v u)
   have := azim_nonneg x v u w2; have := azim_lt_two_pi x v u w2
   exact eq_of_add_int_two_pi hn (by linarith) (by linarith)
 
+/-- Open sector off the axis between two successive fan boundary angles. -/
 noncomputable def wedge3Fan (x : V3) (V : Set V3) (E : Set (Set V3)) (v u : V3)
     (i : ℕ) : Set V3 :=
   {y | ifAzimsFan x V E v u i < azim x v u y ∧

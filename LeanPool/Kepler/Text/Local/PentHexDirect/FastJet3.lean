@@ -28,41 +28,57 @@ open Kepler.Nli.Engines.LpCompact
 
 /-- Flat zero-`Option` 3D second-order jet (`dims 0, 1, 2`). -/
 structure J3 where
+  /-- Midpoint value enclosure. -/
   v : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 0. -/
   g0 : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 1. -/
   g1 : SI
+  /-- First partial derivative enclosure at the midpoint in coordinate 2. -/
   g2 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (0, 0). -/
   e00 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (1, 0). -/
   e10 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (1, 1). -/
   e11 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (2, 0). -/
   e20 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (2, 1). -/
   e21 : SI
+  /-- Second-derivative interval used in the remainder for coordinates (2, 2). -/
   e22 : SI
 
+/-- Constant jet with zero derivatives. -/
 @[inline] def j3Const (v : SI) : J3 :=
   ⟨v, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero⟩
 
+/-- Affine jet with the supplied first derivatives and zero second derivatives. -/
 @[inline] def j3Lin (v g0 g1 g2 : SI) : J3 :=
   ⟨v, g0, g1, g2, .zero, .zero, .zero, .zero, .zero, .zero⟩
 
+/-- Componentwise addition of value and derivative enclosures. -/
 @[inline] def j3Add (a b : J3) : J3 :=
   ⟨siAddK a.v b.v,
    siAddK a.g0 b.g0, siAddK a.g1 b.g1, siAddK a.g2 b.g2,
    siAddK a.e00 b.e00, siAddK a.e10 b.e10, siAddK a.e11 b.e11,
    siAddK a.e20 b.e20, siAddK a.e21 b.e21, siAddK a.e22 b.e22⟩
 
+/-- Componentwise subtraction of value and derivative enclosures. -/
 @[inline] def j3Sub (a b : J3) : J3 :=
   ⟨siSubK a.v b.v,
    siSubK a.g0 b.g0, siSubK a.g1 b.g1, siSubK a.g2 b.g2,
    siSubK a.e00 b.e00, siSubK a.e10 b.e10, siSubK a.e11 b.e11,
    siSubK a.e20 b.e20, siSubK a.e21 b.e21, siSubK a.e22 b.e22⟩
 
+/-- Negate the value and derivative enclosures. -/
 @[inline] def j3Neg (a : J3) : J3 :=
   ⟨siNegK a.v,
    siNegK a.g0, siNegK a.g1, siNegK a.g2,
    siNegK a.e00, siNegK a.e10, siNegK a.e11,
    siNegK a.e20, siNegK a.e21, siNegK a.e22⟩
 
+/-- Kernel-oriented product of two jets. -/
 @[inline] def j3MulK (a : J3) (c : SI) : J3 :=
   SI.casesOn c (j3Const .zero)
     (fun _ _ => ⟨siMul56K a.v c,
@@ -78,34 +94,46 @@ structure J3 where
       siMul56K a.e00 c, siMul56K a.e10 c, siMul56K a.e11 c,
       siMul56K a.e20 c, siMul56K a.e21 c, siMul56K a.e22 c⟩)
 
+/-- Kernel-oriented addition of two jets. -/
 @[inline] def j3AddK (a : J3) (c : SI) : J3 :=
   ⟨siAddK a.v c, a.g0, a.g1, a.g2, a.e00, a.e10, a.e11, a.e20, a.e21, a.e22⟩
 
+/-- Add an affine function using its midpoint value and constant gradient. -/
 @[inline] def j3AddLin (a : J3) (c0 g0 g1 g2 : SI) : J3 :=
   ⟨siAddK a.v c0, siAddK a.g0 g0, siAddK a.g1 g1, siAddK a.g2 g2,
    a.e00, a.e10, a.e11, a.e20, a.e21, a.e22⟩
 
+/-- Build the jet of the square of coordinate 0 directly from its center. -/
 @[inline] def j3SqrY0 (c : SI) : J3 :=
   ⟨siMul56K c c, siDblK c, .zero, .zero, phSiTwo, .zero, .zero, .zero, .zero, .zero⟩
 
+/-- Build the jet of the square of coordinate 1 directly from its center. -/
 @[inline] def j3SqrY1 (c : SI) : J3 :=
   ⟨siMul56K c c, .zero, siDblK c, .zero, .zero, .zero, phSiTwo, .zero, .zero, .zero⟩
 
+/-- Build the jet of the square of coordinate 2 directly from its center. -/
 @[inline] def j3SqrY2 (c : SI) : J3 :=
   ⟨siMul56K c c, .zero, .zero, siDblK c, .zero, .zero, .zero, .zero, .zero, phSiTwo⟩
 
+/-- Build the value, gradient and Hessian of the square of an affine form in three variables. -/
 @[inline] def j3SqrLin (v g0 g1 g2 : SI) : J3 :=
   ⟨siMul56K v v,
    siDblK (siMul56K g0 v), siDblK (siMul56K g1 v), siDblK (siMul56K g2 v),
    siDblK (siMul56K g0 g0), siDblK (siMul56K g1 g0), siDblK (siMul56K g1 g1),
    siDblK (siMul56K g2 g0), siDblK (siMul56K g2 g1), siDblK (siMul56K g2 g2)⟩
 
+/-- Value and first-derivative interval bounds over a box with 3 active coordinates. -/
 structure J3VBPB where
+  /-- Value enclosure across the entire input box. -/
   vb : SI
+  /-- First derivative enclosure across the box in coordinate 0. -/
   p0 : SI
+  /-- First derivative enclosure across the box in coordinate 1. -/
   p1 : SI
+  /-- First derivative enclosure across the box in coordinate 2. -/
   p2 : SI
 
+/-- Enclose the value and first derivatives over the whole box using the midpoint jet. -/
 @[inline] def j3VBPB (w : SBoxW) (x : J3) : J3VBPB :=
   let r0 := natCeilShift56K (Nat.add (Nat.add (wAbsK w.w0 x.e00) (wAbsK w.w1 x.e10)) (wAbsK w.w2 x.e20))
   let r1 := natCeilShift56K (Nat.add (Nat.add (wAbsK w.w0 x.e10) (wAbsK w.w1 x.e11)) (wAbsK w.w2 x.e21))
@@ -114,12 +142,14 @@ structure J3VBPB where
   let gsum := natCeilShift56K (Nat.add (Nat.add (wAbsK w.w0 x.g0) (wAbsK w.w1 x.g1)) (wAbsK w.w2 x.g2))
   ⟨siInflateK x.v (Nat.add gsum herr), siInflateK x.g0 r0, siInflateK x.g1 r1, siInflateK x.g2 r2⟩
 
+/-- First derivative enclosure over the full box. -/
 @[inline] def j3PB (w : SBoxW) (x : J3) : SI × SI × SI :=
   let r0 := natCeilShift56K (Nat.add (Nat.add (wAbsK w.w0 x.e00) (wAbsK w.w1 x.e10)) (wAbsK w.w2 x.e20))
   let r1 := natCeilShift56K (Nat.add (Nat.add (wAbsK w.w0 x.e10) (wAbsK w.w1 x.e11)) (wAbsK w.w2 x.e21))
   let r2 := natCeilShift56K (Nat.add (Nat.add (wAbsK w.w0 x.e20) (wAbsK w.w1 x.e21)) (wAbsK w.w2 x.e22))
   (siInflateK x.g0 r0, siInflateK x.g1 r1, siInflateK x.g2 r2)
 
+/-- Square a three-coordinate jet using the inflated value and derivative intervals. -/
 @[inline] def j3Sqr (w : SBoxW) (x : J3) : J3 :=
   let pb := j3VBPB w x
   let va := pb.vb
@@ -129,6 +159,7 @@ structure J3VBPB where
    sSqE56K va x.e10 pb.p1 pb.p0, sSqE56K va x.e11 pb.p1 pb.p1,
    sSqE56K va x.e20 pb.p2 pb.p0, sSqE56K va x.e21 pb.p2 pb.p1, sSqE56K va x.e22 pb.p2 pb.p2⟩
 
+/-- Enclose a product by the first- and second-order product rules. -/
 @[inline] def j3Mul (w : SBoxW) (a b : J3) : J3 :=
   let pa := j3VBPB w a
   let pb := j3VBPB w b
@@ -186,6 +217,7 @@ structure J3VBPB where
    siAddK (siMul56K b.e21 va) (siMul56K s p1),
    siAddK (siAddK (siMul56K b.e22 va) sp2) sp2⟩
 
+/-- Apply the second-order chain rule using enclosures of the outer derivatives. -/
 @[inline] def j3Unary (x : J3) (p0 p1 p2 uV uFv uFb uSb : SI) : J3 :=
   let s0 := siMul56K p0 uSb; let s1 := siMul56K p1 uSb; let s2 := siMul56K p2 uSb
   ⟨uV,
@@ -194,6 +226,7 @@ structure J3VBPB where
    sUEH56K uFb x.e10 p1 s0, sUEH56K uFb x.e11 p1 s1,
    sUEH56K uFb x.e20 p2 s0, sUEH56K uFb x.e21 p2 s1, sUEH56K uFb x.e22 p2 s2⟩
 
+/-- Enclose the reciprocal jet on a strictly positive input range. -/
 @[inline] def j3InvPos (w : SBoxW) (x : J3) : Option J3 :=
   let pb := j3VBPB w x
   Option.casesOn (siInvPos56K x.v) none fun invV =>
@@ -202,6 +235,7 @@ structure J3VBPB where
       some (j3Unary x pb.p0 pb.p1 pb.p2 invV
         (siNegK (siMul56K invV invV)) (siNegK invB2) (siDblK (siMul56K invB2 invB)))
 
+/-- Enclose the square-root jet when the input and derivative denominators are positive. -/
 @[inline] def j3Sqrt (w : SBoxW) (p0 p1 p2 p3 : QR) (x : J3) : Option J3 :=
   let pb := j3VBPB w x
   Option.casesOn (siSqrtBr56K x.v p0 p1) none fun uV =>
@@ -211,6 +245,7 @@ structure J3VBPB where
           Option.casesOn (siInvPos56K (siDblK pb.vb)) none fun inv2VB =>
             some (j3Unary x pb.p0 pb.p1 pb.p2 uV uFv uFb (siNegK (siMul56K uFb inv2VB)))
 
+/-- Enclose the arctangent jet using bounded first and second derivatives. -/
 @[inline] def j3Atan (w : SBoxW) (x : J3) : J3 :=
   let pb := j3VBPB w x
   j3Unary x pb.p0 pb.p1 pb.p2 (siAtanValue56K x.v) (siAtanFirst56K x.v)
@@ -228,6 +263,7 @@ structure J3VBPB where
   let ta123 := j3Mul w (j3Mul w a1 a2) a3
   (j3Sub (j3Add t4x ta123) (j3Add (j3Add xa1 xa2) xa3), a1, a2, a3)
 
+/-- Evaluate the solid angle jet from the three incident edge lengths and the discriminant root. -/
 @[inline] def j3Sol (box : SBox56) (a1 a2 a3 sqrtD : J3) : Option J3 :=
   let y2 : J3 := j3Lin box.c.c2 .zero .zero siOne56
   let y012 := j3MulAff0 box.w box.c.c0 siOne56 (j3MulAff1 box.w box.c.c1 siOne56 y2)
@@ -237,6 +273,7 @@ structure J3VBPB where
   Option.casesOn (j3InvPos box.w eA2) none fun invEA2 =>
     some (j3MulK (j3Atan box.w (j3Mul box.w sqrtD invEA2)) phSiTwo)
 
+/-- Compute the dihedral angle jet with the angular branch selected by the certificate tag. -/
 noncomputable def j3Dih (w : SBoxW) (tag : Nat) (S yTwoSqrtD xk xb xc xd xe xf : J3) : Option J3 :=
   let d4 := j3Add (j3Mul w (j3Sub xe xc) (j3Sub xb xf))
     (j3Mul w xk (j3Sub (j3Sub S (j3MulK xk phSiTwo)) (j3MulK xd phSiThree)))
@@ -252,32 +289,58 @@ noncomputable def j3Dih (w : SBoxW) (tag : Nat) (S yTwoSqrtD xk xb xc xd xe xf :
 
 /-- Closed-form 3D `delta` + `d4_0..2` + `twoEulerAY` for pinned `(d3, d4, d5)` (`1BQCutPP_pin`). -/
 structure J3Pre where
+  /-- Interval jet of the tetrahedral Cayley–Menger polynomial. -/
   delta : J3
+  /-- Midpoint enclosure of edge coordinate 0. -/
   c0 : SI
+  /-- Midpoint enclosure of edge coordinate 1. -/
   c1 : SI
+  /-- Midpoint enclosure of edge coordinate 2. -/
   c2 : SI
+  /-- Squared edge coordinate 0 at the midpoint. -/
   cx0 : SI
+  /-- Squared edge coordinate 1 at the midpoint. -/
   cx1 : SI
+  /-- Squared edge coordinate 2 at the midpoint. -/
   cx2 : SI
+  /-- Squared edge coordinate 3 at the midpoint. -/
   cx3 : SI
+  /-- Squared edge coordinate 4 at the midpoint. -/
   cx4 : SI
+  /-- Squared edge coordinate 5 at the midpoint. -/
   cx5 : SI
+  /-- Enclosure of edge coordinate 0 across the box. -/
   by0 : SI
+  /-- Enclosure of edge coordinate 1 across the box. -/
   by1 : SI
+  /-- Enclosure of edge coordinate 2 across the box. -/
   by2 : SI
+  /-- Enclosure of squared edge coordinate 0 across the box. -/
   bx0 : SI
+  /-- Enclosure of squared edge coordinate 1 across the box. -/
   bx1 : SI
+  /-- Enclosure of squared edge coordinate 2 across the box. -/
   bx2 : SI
+  /-- Law-of-cosines numerator for face slot 1 at the midpoint. -/
   a1c : SI
+  /-- Law-of-cosines numerator for face slot 2 at the midpoint. -/
   a2c : SI
+  /-- Law-of-cosines numerator for face slot 3 at the midpoint. -/
   a3c : SI
+  /-- Midpoint partial derivative of the determinant in squared coordinate 3. -/
   dx3c : SI
+  /-- Midpoint partial derivative of the determinant in squared coordinate 4. -/
   dx4c : SI
+  /-- Midpoint partial derivative of the determinant in squared coordinate 5. -/
   dx5c : SI
+  /-- Edge-square combination used in the determinant derivative at slot 0. -/
   u0b : SI
+  /-- Edge-square combination used in the determinant derivative at slot 1. -/
   u1b : SI
+  /-- Edge-square combination used in the determinant derivative at slot 2. -/
   u2b : SI
 
+/-- Precompute tetrahedral geometry and its jet on the box with 3 free coordinates. -/
 @[inline] def mkJ3Pre (box : SBox56) (d3 d4 d5 : SI) : J3Pre :=
   let c0 := box.c.c0; let c1 := box.c.c1; let c2 := box.c.c2
   let cx0 := siMul56K c0 c0; let cx1 := siMul56K c1 c1; let cx2 := siMul56K c2 c2
@@ -317,6 +380,7 @@ structure J3Pre where
    c0, c1, c2, cx0, cx1, cx2, cx3, cx4, cx5, by0, by1, by2, bx0, bx1, bx2,
    a1c, a2c, a3c, dx3c, dx4c, dx5c, u0b, u1b, u2b⟩
 
+/-- Build the doubled Euler denominator jet from the precomputed incident-edge data. -/
 @[inline] def mkJ3EulerA2 (p : J3Pre) : J3 :=
   let v := siAddK (siDblK (siMul56K (siMul56K p.c0 p.c1) p.c2))
              (siAddK (siAddK (siMul56K p.c0 p.a1c) (siMul56K p.c1 p.a2c)) (siMul56K p.c2 p.a3c))
@@ -327,6 +391,7 @@ structure J3Pre where
   ⟨v, g0, g1, g2, siDblK (siAddK p.by1 p.by2), s012, siDblK (siAddK p.by0 p.by2),
    s012, s012, siDblK (siAddK p.by0 p.by1)⟩
 
+/-- Construct the determinant partial-derivative jet for slot 0 on a 3-coordinate face. -/
 @[inline] def mkJ3D4_0 (p : J3Pre) : J3 :=
   ⟨p.dx3c,
    siDblK (siMul56K p.c0 (siSubK (siSubK (siAddK (siAddK p.cx1 p.cx2) (siAddK p.cx4 p.cx5)) (siDblK p.cx0)) (siDblK p.cx3))),
@@ -339,6 +404,7 @@ structure J3Pre where
    siNegK (siQuadK (siMul56K p.by2 p.by1)),
    siDblK (siAddK (siSubK p.bx0 p.bx1) p.cx5)⟩
 
+/-- Construct the determinant partial-derivative jet for slot 1 on a 3-coordinate face. -/
 @[inline] def mkJ3D4_1 (p : J3Pre) : J3 :=
   ⟨p.dx4c,
    siDblK (siMul56K p.c0 (siAddK (siSubK p.cx1 p.cx2) p.cx3)),
@@ -351,6 +417,7 @@ structure J3Pre where
    siQuadK (siMul56K p.by2 p.by1),
    siDblK (siAddK (siSubK p.bx1 p.bx0) p.cx5)⟩
 
+/-- Construct the determinant partial-derivative jet for slot 2 on a 3-coordinate face. -/
 @[inline] def mkJ3D4_2 (p : J3Pre) : J3 :=
   ⟨p.dx5c,
    siDblK (siMul56K p.c0 (siAddK (siSubK p.cx2 p.cx1) p.cx3)),
@@ -363,6 +430,7 @@ structure J3Pre where
    siQuadK (siMul56K p.by2 p.by1),
    siSubK (siDblK (siSubK (siSubK p.u2b p.bx2) p.cx5)) (siQuadK (siDblK p.bx2))⟩
 
+/-- Evaluate the selected dihedral-angle jet from the precomputed tetrahedral data. -/
 noncomputable def j3DihAnalytic (w : SBoxW) (tag : Nat) (d4 yTwoSqrtD : J3) : Option J3 :=
   Option.casesOn (j3InvPos w yTwoSqrtD) none fun invDen =>
     let t := j3Mul w (j3Neg d4) invDen
@@ -500,6 +568,7 @@ noncomputable def evPh3Linear (c0 c1 c2 c3 : SI)
 
 /-! ## Pure-`Nat` 3D Leaf Checkers & Tree Checker -/
 
+/-- Check the slack conditions for the quadratic interval certificate. -/
 def j3SlackOk (box : SBox56) (root : J3) : Bool :=
   SI.casesOn root.v false
     (fun lo _ =>
@@ -512,6 +581,7 @@ def j3SlackOk (box : SBox56) (root : J3) : Bool :=
       Nat.ble (Nat.add (Nat.add gsum herr) (Nat.succ Nat.zero)) lo)
     (fun _ _ => false) (fun _ _ => false)
 
+/-- Check the quadratic enclosure supplied for this leaf. -/
 def j3CheckQuadCert (box : SBox56) (root : J3) : Bool :=
   SI.casesOn root.v false
     (fun vLo _ =>
@@ -531,6 +601,7 @@ def j3CheckQuadCert (box : SBox56) (root : J3) : Bool :=
         (fun tot => Bool.casesOn (Nat.beq tot Nat.zero) true (Nat.ble (Nat.succ Nat.zero) vLo)))
     (fun _ _ => false) (fun _ _ => false)
 
+/-- Check the dual and Cholesky data that witness the quadratic bound. -/
 def j3CheckDualChol (box : SBox56) (root : J3) (lam1024 : Fin 6 → Nat) : Bool :=
   SI.casesOn root.v false
     (fun vLo _ =>
@@ -593,6 +664,7 @@ def j3CheckDualChol (box : SBox56) (root : J3) (lam1024 : Fin 6 → Nat) : Bool 
               false)
     (fun _ _ => false) (fun _ _ => false)
 
+/-- Check the derivative sign in the proposed monotone coordinate. -/
 def j3CheckMonoDir (box : SBox56) (root : J3) (dim : Fin 6) (toHi : Bool) : Bool :=
   let d := dim.val
   let act := Bool.casesOn (Nat.beq d 0) (Bool.casesOn (Nat.beq d 1) (Bool.casesOn (Nat.beq d 2) false box.a.a2) box.a.a1) box.a.a0
@@ -603,6 +675,7 @@ def j3CheckMonoDir (box : SBox56) (root : J3) (dim : Fin 6) (toHi : Bool) : Bool
        (SI.casesOn p true (fun _ _ => true) (fun a _ => Nat.beq a Nat.zero) (fun a _ => Nat.beq a Nat.zero))
        (SI.casesOn p true (fun _ b => Nat.beq b Nat.zero) (fun _ _ => true) (fun _ b => Nat.beq b Nat.zero)))
 
+/-- Check the coordinate concavity condition used for a boundary reduction. -/
 def j3CheckConcave (box : SBox56) (root : J3) (dim : Fin 6) : Bool :=
   let d := dim.val
   let act := Bool.casesOn (Nat.beq d 0) (Bool.casesOn (Nat.beq d 1) (Bool.casesOn (Nat.beq d 2) false box.a.a2) box.a.a1) box.a.a0
@@ -610,6 +683,7 @@ def j3CheckConcave (box : SBox56) (root : J3) (dim : Fin 6) : Bool :=
     (let diag := Bool.casesOn (Nat.beq d 0) (Bool.casesOn (Nat.beq d 1) root.e22 root.e11) root.e00
      siNonPosK diag)
 
+/-- Check a terminal interval certificate on its assigned box. -/
 noncomputable def checkPhLeaf3 (evs : List (SBox56 → Nat → List QR → Option J3))
     (cur : CBox6) (idx : Nat) : LpTreeL2Plus → Bool
   | .k2t tags sqrts =>
@@ -641,6 +715,7 @@ noncomputable def checkPhLeaf3 (evs : List (SBox56 → Nat → List QR → Optio
          | none => false)
   | _ => false
 
+/-- Recursively verify subdivisions and reductions in the proof tree. -/
 noncomputable def checkPhTree3 (evs : List (SBox56 → Nat → List QR → Option J3))
     (symPairs : List (Fin 6 × Fin 6)) : CBox6 → LpTreeL2Plus → Bool
   | cur, .k2t t s => checkPhLeaf3 evs cur 0 (.k2t t s)
@@ -723,30 +798,38 @@ theorem checkPhTree3_concaveSplit_eq
 
 /-! ## QR-Parameterized Shards Aliases -/
 
+/-- Evaluate the three-variable ear solid-angle expression with rational coefficients and root
+witnesses. -/
 noncomputable def evPh3EarSolQR (d3_0 s3_0 s3_1 c0 cy0 cy1 cy2 c3 : QR) :
     SBox56 → Nat → List QR → Option J3 :=
   evPh3EarSol (siPackQR56K d3_0) (siPackQR56K s3_0) (siPackQR56K s3_1)
     (siSubK (siPackQR56K c0) phSiSol0)
     (siPackQR56K cy0) (siPackQR56K cy1) (siPackQR56K cy2) (siPackQR56K c3)
 
+/-- Evaluate the affine three-variable target with rational coefficients. -/
 noncomputable def evPh3LinearQR (c0 c1 c2 c3 : QR) :
     SBox56 → Nat → List QR → Option J3 :=
   evPh3Linear (siPackQR56K c0) (siPackQR56K c1) (siPackQR56K c2) (siPackQR56K c3)
 
+/-- Evaluate the cut Lagrange target with the two fixed peripheral edges both at 2.52. -/
 noncomputable def evPh3_1BQCutPP : SBox56 → Nat → List QR → Option J3 :=
   evPh3Lagrange (siPackQR56 (mkQ 301 100)) (siPackQR56 (mkQ 63 25)) (siPackQR56 (mkQ 63 25))
     cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
 
+/-- Evaluate the cut Lagrange target on the three-variable slice with a peripheral edge at two. -/
 noncomputable def evPh3_1BQCutSP3D : SBox56 → Nat → List QR → Option J3 :=
   evPh3Lagrange (siPackQR56 (mkQ 301 100)) (siPackQR56 (mkQ 2 1)) (siPackQR56 (mkQ 301 100))
     cHalfSubPhLag cTwoDihPhLag cR1PhLag c0EffPh1BQCut
 
+/-- Evaluate the Euler midpoint target on the slice with fixed edges two, 2.52 and 2.52. -/
 noncomputable def evPh3_1AMid : SBox56 → Nat → List QR → Option J3 :=
   evPh3Euler (siPackQR56 (mkQ 2 1)) (siPackQR56 (mkQ 63 25)) (siPackQR56 (mkQ 63 25)) c0EffPh1AMid
 
+/-- Evaluate the Euler midpoint target with its two fixed edges at the diagonal threshold. -/
 noncomputable def evPh3_1AMidDiag : SBox56 → Nat → List QR → Option J3 :=
   evPh3Euler (siPackQR56 (mkQ 2 1)) (siPackQR56 (mkQ 7071 2500)) (siPackQR56 (mkQ 7071 2500)) c0EffPh1AMidDiag
 
+/-- Evaluate the Euler midpoint target with all three fixed edges at 2.52. -/
 noncomputable def evPh3_1AMidPro : SBox56 → Nat → List QR → Option J3 :=
   evPh3Euler (siPackQR56 (mkQ 63 25)) (siPackQR56 (mkQ 63 25)) (siPackQR56 (mkQ 63 25)) c0EffPh1AMidPro
 

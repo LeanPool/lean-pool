@@ -1226,6 +1226,7 @@ theorem evalD1AlgQuadAJ_encl (aDih c0 c1 c2 cSlope : QR)
 
 /-! ## 4. Tree Soundness for `checkLpTreeExt` and `checkSimTreeExt` -/
 
+/-- A real interpretation of an extended analytic formula with sound interval evaluation. -/
 def ExtSpecSound (sp : ExtAnalyticSpec) (root : CBox6) (F : (Fin 6 → ℝ) → ℝ) : Prop :=
   ∀ tags sqrts cur out, (∀ x, (tBox cur).mem x → (tBox root).mem x) →
     boxValidB cur.lo cur.hi = true → sp.eval tags sqrts (mkSBox56 cur) = some out →

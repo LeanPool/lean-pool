@@ -41,6 +41,7 @@ open Kepler.Nli.Tier1Diet.W64b5b (SimTreeL2Plus)
 
 /-! ## 1. `Ox4M` Wing Concavity (`d2`) `Flat56` Batch Checker -/
 
+/-- Check one wing second-derivative bound with the flat fixed-point evaluator. -/
 def checkD2WingLeafFlat56 (cfg : OxDebtCfg) (root : CBox6) (lf : LeafD2) : Bool :=
   let b : CBox6 := ⟨lf.lo, lf.hi⟩
   boxSubB b root &&
@@ -50,6 +51,7 @@ def checkD2WingLeafFlat56 (cfg : OxDebtCfg) (root : CBox6) (lf : LeafD2) : Bool 
   | some r => sSlackOk56 sb r
   | none => false
 
+/-- Check the wing second-derivative bounds for every box in the batch. -/
 def checkD2WingBatchFlat56 (cfg : OxDebtCfg) (root : CBox6) (leaves : List LeafD2) : Bool :=
   leaves.all (checkD2WingLeafFlat56 cfg root)
 
@@ -61,6 +63,7 @@ theorem checkD2WingBatchFlat56_append {cfg : OxDebtCfg} {root : CBox6} {l1 l2 : 
 
 /-! ## 2. `Ox4M` Derivative (`d4Alg`, `d4Full`, `d1`, `d2`) `Flat56` Batch Checker -/
 
+/-- Check the requested first-derivative bound on a terminal box. -/
 def checkDerivLeafFlat56 (mode : OxDerivMode) (cfg : OxDebtCfg) (root : CBox6)
     (lf : CompactLeaf) : Bool :=
   let b : CBox6 := ⟨lf.lo, lf.hi⟩
@@ -71,6 +74,7 @@ def checkDerivLeafFlat56 (mode : OxDerivMode) (cfg : OxDebtCfg) (root : CBox6)
   | some r => sSlackOk56 sb r
   | none => false
 
+/-- Check the requested first-derivative bounds for the supplied batch of boxes. -/
 def checkDerivBatchFlat56 (mode : OxDerivMode) (cfg : OxDebtCfg) (root : CBox6)
     (leaves : List CompactLeaf) : Bool :=
   leaves.all (checkDerivLeafFlat56 mode cfg root)
@@ -84,6 +88,7 @@ theorem checkDerivBatchFlat56_append {mode : OxDerivMode} {cfg : OxDebtCfg} {roo
 
 /-! ## 3. `SimTreeL2Plus` (`W5b`) `Flat56` Checker & Micro-Batching Lemmas -/
 
+/-- Check a common derivative sign for the compiled formulas on the current box. -/
 def checkSimMonoAllFlat56 :
     List (Nat → List QR → List (NNode 6)) → List Nat → List (List QR) →
     CBox6 → Fin 6 → Bool → Bool
@@ -93,6 +98,7 @@ def checkSimMonoAllFlat56 :
       checkSimMonoAllFlat56 mks ts sqs cur dim toHi
   | _, _, _, _, _, _ => false
 
+/-- Verify the simultaneous interval certificate with the flat fixed-point evaluator. -/
 def checkSimTreeFlat56
     (mkDags : List (Nat → List QR → List (NNode 6)))
     (guard : Option LpGuard)

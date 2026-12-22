@@ -42,6 +42,7 @@ open Kepler.Nli.Engines.LpCompact
 
 /-! ## 1. Ear Infeasibility Bound (`d ≤ 7/4 + 11/25 * (y1 + y2)`) & Bucket Specs -/
 
+/-- Affine upper bound on the diagonal used in the hexagon ear estimate. -/
 noncomputable def ear6Hi (a b : ℝ) : ℝ := (7 / 4 : ℝ) + (11 / 25) * (a + b)
 
 private abbrev Box6Pent (box : CBox6) (y0_hi : OxI.QR) : Prop :=
@@ -531,6 +532,7 @@ theorem ph_6T1_mid_collapse3 {y0 y1 y2 d4_lo d4 d5_lo d5 d6_lo d6 : ℝ}
 
 /-! ## 4. 5-Bucket Ear Lower Bounds (`ph_6T1_ear_bucket`) -/
 
+/-- Lower bound on the diagonal in the indexed back-edge case of the hexagon estimate. -/
 noncomputable def bk6Lo (b : Fin 5) (a c : ℝ) : ℝ :=
   match b with
   | 0 => 301 / 100
@@ -539,6 +541,7 @@ noncomputable def bk6Lo (b : Fin 5) (a c : ℝ) : ℝ :=
   | 3 => 33 / 20 + 21 / 50 * (a + c)
   | 4 => 173 / 100 + 21 / 50 * (a + c)
 
+/-- Lower score bound in the indexed back-edge case of the hexagon estimate. -/
 noncomputable def bk6Lb (b : Fin 5) : ℝ :=
   match b with | 0 => 1 / 25 | 1 => -(7 / 40) | 2 => -(69 / 200) | 3 => -(59 / 125) | 4 => -(69 /
     125)

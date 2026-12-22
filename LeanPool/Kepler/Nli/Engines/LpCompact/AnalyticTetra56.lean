@@ -38,42 +38,79 @@ abbrev siQuadK := AnalyticBase56.siQuadK
 
 /-- Precomputed exact center & box-inflated `SI` quantities for analytic tetrahedron jets. -/
 structure TetraPre56 where
+  /-- Interval jet of the tetrahedral Cayley–Menger polynomial. -/
   delta : SJet56
+  /-- Midpoint enclosure of edge coordinate 0. -/
   c0 : SI
+  /-- Midpoint enclosure of edge coordinate 1. -/
   c1 : SI
+  /-- Midpoint enclosure of edge coordinate 2. -/
   c2 : SI
+  /-- Midpoint enclosure of edge coordinate 3. -/
   c3 : SI
+  /-- Midpoint enclosure of edge coordinate 4. -/
   c4 : SI
+  /-- Midpoint enclosure of edge coordinate 5. -/
   c5 : SI
+  /-- Squared edge coordinate 0 at the midpoint. -/
   cx0 : SI
+  /-- Squared edge coordinate 1 at the midpoint. -/
   cx1 : SI
+  /-- Squared edge coordinate 2 at the midpoint. -/
   cx2 : SI
+  /-- Squared edge coordinate 3 at the midpoint. -/
   cx3 : SI
+  /-- Squared edge coordinate 4 at the midpoint. -/
   cx4 : SI
+  /-- Squared edge coordinate 5 at the midpoint. -/
   cx5 : SI
+  /-- Enclosure of edge coordinate 0 across the box. -/
   by0 : SI
+  /-- Enclosure of edge coordinate 1 across the box. -/
   by1 : SI
+  /-- Enclosure of edge coordinate 2 across the box. -/
   by2 : SI
+  /-- Enclosure of edge coordinate 3 across the box. -/
   by3 : SI
+  /-- Enclosure of edge coordinate 4 across the box. -/
   by4 : SI
+  /-- Enclosure of edge coordinate 5 across the box. -/
   by5 : SI
+  /-- Enclosure of squared edge coordinate 0 across the box. -/
   bx0 : SI
+  /-- Enclosure of squared edge coordinate 1 across the box. -/
   bx1 : SI
+  /-- Enclosure of squared edge coordinate 2 across the box. -/
   bx2 : SI
+  /-- Enclosure of squared edge coordinate 3 across the box. -/
   bx3 : SI
+  /-- Enclosure of squared edge coordinate 4 across the box. -/
   bx4 : SI
+  /-- Enclosure of squared edge coordinate 5 across the box. -/
   bx5 : SI
+  /-- Law-of-cosines numerator for face slot 1 at the midpoint. -/
   a1c : SI
+  /-- Law-of-cosines numerator for face slot 2 at the midpoint. -/
   a2c : SI
+  /-- Law-of-cosines numerator for face slot 3 at the midpoint. -/
   a3c : SI
+  /-- Midpoint partial derivative of the determinant in squared coordinate 3. -/
   dx3c : SI
+  /-- Midpoint partial derivative of the determinant in squared coordinate 4. -/
   dx4c : SI
+  /-- Midpoint partial derivative of the determinant in squared coordinate 5. -/
   dx5c : SI
+  /-- Edge-square combination used in the determinant derivative at slot 0. -/
   u0b : SI
+  /-- Edge-square combination used in the determinant derivative at slot 1. -/
   u1b : SI
+  /-- Edge-square combination used in the determinant derivative at slot 2. -/
   u2b : SI
+  /-- Law-of-cosines numerator for face slot 1 across the box. -/
   a1b : SI
+  /-- Law-of-cosines numerator for face slot 2 across the box. -/
   a2b : SI
+  /-- Law-of-cosines numerator for face slot 3 across the box. -/
   a3b : SI
 
 /-- Pure closed-form `SJet56` for `deltaY(y0..y5)` plus shared `TetraPre56` cache.

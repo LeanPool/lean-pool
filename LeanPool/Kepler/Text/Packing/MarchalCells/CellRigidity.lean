@@ -462,19 +462,24 @@ open Kepler.Geom Set MeasureTheory
 
 /-! ## Support kit and chapter definitions -/
 
+/-- Integer lattice points strictly within an open Euclidean ball. -/
 def intBall (c : V3) (r : ℝ) : Set V3 :=
   {x : V3 | (∀ i : Fin 3, ∃ n : ℤ, (x i : ℝ) = (n : ℝ)) ∧ x ∈ Metric.ball c r}
 
+/-- Intersection of a closed ball with the open cone sharing its center. -/
 noncomputable def conicCap (v0 v1 : V3) (r a : ℝ) : Set V3 :=
   Metric.closedBall v0 r ∩ rconeGt v0 v1 a
 
+/-- Open azimuthal sector between two rays around a directed axis. -/
 def wedge (v0 v1 w1 w2 : V3) : Set V3 :=
   {y : V3 | ¬Collinear3 v0 v1 y ∧ 0 < azim v0 v1 w1 y ∧
     azim v0 v1 w1 y < azim v0 v1 w1 w2}
 
+/-- Choice of a value of a binary function on a pair enumerating a two-point set. -/
 noncomputable def patternPair {β : Type*} [Nonempty β] (g : V3 → V3 → β) : Set V3 → β :=
   fun e => Classical.epsilon fun x : β => ∃ u v : V3, e = ({u, v} : Set V3) ∧ g u v = x
 
+/-- Choice of an ordered pair whose unordered set is the given edge. -/
 noncomputable def pairOf (e : Set V3) : V3 × V3 :=
   Classical.epsilon fun r : V3 × V3 => e = {r.1, r.2}
 
@@ -590,6 +595,7 @@ theorem FINITE_MCELL_SET_lemma1 (V : Set V3) (ul : List V3) (i : ℕ) (r : ℝ) 
   rw [Metric.mem_ball]
   linarith [dist_triangle u (hdV ul) 0]
 
+/-- Finiteness of the Marchal cells contained in a bounded ball of a saturated packing. -/
 def FINITE_MCELL_SET_LEMMA_concl : Prop :=
   ∀ (V : Set V3) (r : ℝ), Packing V → saturated V →
     {X : Set V3 | X ⊆ Metric.ball 0 r ∧ X ∈ mcellSet V}.Finite
@@ -913,6 +919,8 @@ open Kepler.Geom Set MeasureTheory
 
 /-! ## Finite index permutations -/
 
+/-- Equivalence that identifies `Fin n` with the initial segment of the natural numbers and
+shifts the tail by `n`. -/
 noncomputable def p15_natEquiv (n : ℕ) : Fin n ⊕ ℕ ≃ ℕ :=
   Equiv.ofBijective (Sum.elim (fun i : Fin n => (i : ℕ)) (fun k : ℕ => n + k)) <| by
     constructor
@@ -936,6 +944,7 @@ private theorem p15_natEquiv_symm_apply_ge (n : ℕ) {j : ℕ} (hj : n ≤ j) :
     simp [p15_natEquiv]; omega
   exact (congrArg (p15_natEquiv n).symm h.symm).trans ((p15_natEquiv n).symm_apply_apply _)
 
+/-- Extend a permutation of the initial natural-number segment by fixing its tail. -/
 noncomputable def p15_natPerm {n : ℕ} (σ : Equiv.Perm (Fin n)) : Equiv.Perm ℕ :=
   ((p15_natEquiv n).symm.trans (σ.sumCongr (Equiv.refl ℕ))).trans (p15_natEquiv n)
 

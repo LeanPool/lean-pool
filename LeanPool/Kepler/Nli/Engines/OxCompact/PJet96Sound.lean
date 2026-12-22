@@ -950,7 +950,10 @@ theorem inBox_seg {n : Nat} {c wR x : Fin n → ℝ} (hx : InBox c wR x)
 
 /-- Second-order `2^-96` jet enclosure along every affine line segment in `InBox c wR`. -/
 structure JetEncl96 {n : Nat} (c wR : Fin n → ℝ) (f : (Fin n → ℝ) → ℝ) (X : PJet n) : Type where
+  /-- Gradient field representing the first derivative along every segment in the input box. -/
   g : (Fin n → ℝ) → Fin n → ℝ
+  /-- Symmetric Hessian field representing derivatives of the gradient along segments in the
+  input box. -/
   h : (Fin n → ℝ) → Fin n → Fin n → ℝ
   hval : pqiMem X.v (f c)
   hgc : ∀ i, pqiMem (X.g i) (g c i)
@@ -1148,6 +1151,7 @@ theorem pSlackOk_pos {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
 
 /-! ## 4. Per-Rule Soundness (`tags {0..7, 11}`) -/
 
+/-- Enclose a constant function with zero gradient and Hessian. -/
 noncomputable def jetEncl_const {n : Nat} {c wR : Fin n → ℝ} {v : ℝ} {X : PJet n}
     (hv : pqiMem X.v v) (hg : ∀ i, pqiMem (X.g i) 0) (he : ∀ i j, pqiMem (X.eL i j) 0) :
     JetEncl96 c wR (fun _ => v) X :=
@@ -1160,6 +1164,7 @@ noncomputable def jetEncl_const {n : Nat} {c wR : Fin n → ℝ} {v : ℝ} {X : 
     hd1 := fun _ _ _ _ t _ => by simpa using hasDerivAt_const t v
     hd2 := fun _ _ _ _ t _ _ => by simpa using hasDerivAt_const t (0 : ℝ) }
 
+/-- Enclose the constant function taking the given exact rational value. -/
 noncomputable def jetEncl_dRat {n : Nat} {c wR : Fin n → ℝ} (q : QR) :
     JetEncl96 c wR (fun _ => (qrVal q : ℝ)) (packJet (dRat (n := n) q)) := by
   refine jetEncl_const ?_ ?_ ?_
@@ -1174,6 +1179,7 @@ noncomputable def jetEncl_dRat {n : Nat} {c wR : Fin n → ℝ} (q : QR) :
       pqiMem_packQI (qiMem_roundQI (by unfold qiMem dZeroI QI.const; rw [qrVal_dZero]; norm_num))
     unfold PJet.eL; split_ifs <;> exact h0
 
+/-- Enclose a coordinate projection with its unit gradient. -/
 noncomputable def jetEncl_coord {n : Nat} {c wR : Fin n → ℝ} (cq : QR) (a : Fin n)
     (hc : c a = (qrVal cq : ℝ)) :
     JetEncl96 c wR (fun x => x a)
@@ -1202,6 +1208,7 @@ noncomputable def jetEncl_coord {n : Nat} {c wR : Fin n → ℝ} (cq : QR) (a : 
         simpa using ((hasDerivAt_id t).mul_const (q a - p a)).const_add (p a)
       hd2 := fun _ _ _ _ t _ i => by simpa using hasDerivAt_const t (if i = a then (1 : ℝ) else 0) }
 
+/-- Lift the sum rule to the packed value and derivative enclosures. -/
 noncomputable def jetEncl_add {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
     (hA : JetEncl96 c wR fA A) (hB : JetEncl96 c wR fB B) :
     JetEncl96 c wR (fun x => fA x + fB x) (pAddJet A B) :=
@@ -1220,6 +1227,7 @@ noncomputable def jetEncl_add {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n �
       have h := (hA.hd2 a b ha hb t ht i).add (hB.hd2 a b ha hb t ht i)
       exact h.congr_deriv (by simp only [← Finset.sum_add_distrib, add_mul]) }
 
+/-- Lift the difference rule to the packed value and derivative enclosures. -/
 noncomputable def jetEncl_sub {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
     (hA : JetEncl96 c wR fA A) (hB : JetEncl96 c wR fB B) :
     JetEncl96 c wR (fun x => fA x - fB x) (pSubJet A B) :=
@@ -1291,6 +1299,7 @@ theorem const_of_pjConstB {n : Nat} {c wR : Fin n → ℝ} {f : (Fin n → ℝ) 
     rw [h1, h0] at hslope; linarith
   exact ⟨hg_all, hf_all⟩
 
+/-- Enclose the product when the second jet is a certified constant. -/
 noncomputable def jetEncl_mulK {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
     (hA : JetEncl96 c wR fA A) (hB : JetEncl96 c wR fB B) (hCB : pjConstB B = true) :
     JetEncl96 c wR (fun x => fA x * fB x) (pMulJetK A B) := by
@@ -1325,6 +1334,7 @@ noncomputable def jetEncl_mulK {n : Nat} {c wR : Fin n → ℝ} {fA fB : (Fin n 
         exact h.congr_deriv (by rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring)
           }
 
+/-- Enclose the product of two jets with the box widths bounded by fixed-point values. -/
 noncomputable def jetEncl_mulS {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))
     {fA fB : (Fin n → ℝ) → ℝ} {A B : PJet n}
@@ -1402,6 +1412,8 @@ noncomputable def jetEncl_comp_unary {n : Nat} {c wR : Fin n → ℝ}
       rw [Finset.mul_sum, Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun j _ => by ring }
 
+/-- Lift reciprocal differentiation to the packed enclosures when the argument is in its
+verified domain. -/
 noncomputable def jetEncl_inv {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))
     {f : (Fin n → ℝ) → ℝ} {A : PJet n} (hA : JetEncl96 c wR f A)
@@ -1436,6 +1448,7 @@ noncomputable def jetEncl_inv {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → P
       have hstep := pqiMem_add (pqiMem_pMulS (pqiMem_pMulS h2 hPAi) hPAj) (pqiMem_pMulS h1 hAe)
       convert hstep using 1; ring
 
+/-- Lift square-root differentiation to the packed enclosures using the verified root bound. -/
 noncomputable def jetEncl_sqrt {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))
     {f : (Fin n → ℝ) → ℝ} {A : PJet n} {V1 V2 : QI} (hA : JetEncl96 c wR f A)
@@ -1479,6 +1492,7 @@ noncomputable def jetEncl_sqrt {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → 
       have hstep := pqiMem_add (pqiMem_pMulS (pqiMem_pMulS h2 hPAi) hPAj) (pqiMem_pMulS h1 hAe)
       convert hstep using 1; ring
 
+/-- Enclose the arctangent of a function and its first two derivatives. -/
 noncomputable def jetEncl_atan {n : Nat} {c wR : Fin n → ℝ} {wp : Fin n → PInt}
     (hw0 : ∀ i, 0 ≤ wR i) (hwp : ∀ i, wR i ≤ pintR (wp i))
     {f : (Fin n → ℝ) → ℝ} {A : PJet n} (hA : JetEncl96 c wR f A) :

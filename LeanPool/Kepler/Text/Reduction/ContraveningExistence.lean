@@ -80,6 +80,8 @@ private theorem configScriptLContinuous (k : ℕ) : Continuous (configScriptL k)
   exact continuous_finsetSum _ fun i _ =>
     hlm.comp ((continuous_norm.comp (continuous_apply i)).div_const 2)
 
+/-- Finite configurations in the prescribed annulus with distinct centers at distance at least
+two. -/
 def packingConfig (k : ℕ) : Set (Fin k → V3) :=
   {f | (∀ i, f i ∈ ballAnnulus) ∧ ∀ i j, i ≠ j → 2 ≤ dist (f i) (f j)}
 

@@ -21,6 +21,7 @@ namespace Kepler.Nli.OxCompact.Masters.Shards.M2D_Q_L_Tree
 open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_0_0_p0`. -/
 noncomputable def b_lo_0_0_p0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(19821 : Int), 7999⟩, ⟨(802897 : Int), 399999⟩, 54,
       ⟨(37516080999 : Int), 3124999999⟩, ⟨(12005145919681 : Int), 999999999999⟩, ⟨(749787948957 :
@@ -112,6 +113,7 @@ noncomputable def b_lo_0_0_p0 : List Leaf2D := [
   ⟨⟨(20047 : Int), 7999⟩, ⟨(437661 : Int), 199999⟩, ⟨(63 : Int), 24⟩, ⟨(220279 : Int), 99999⟩, 54, ⟨(486758198271 : Int), 39999999999⟩, ⟨(1521119369597 : Int), 124999999999⟩, ⟨(6078775332287 : Int), 499999999999⟩, ⟨(121803485713 : Int), 9999999999⟩⟩
 ]
 private theorem ok_lo_0_0_p0 : checkLeaf2DBatchAnalytic56 cfgLo_Q_L_0 root2_Q_L b_lo_0_0_p0 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_0_0_p1`. -/
 noncomputable def b_lo_0_0_p1 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(220279 : Int), 99999⟩, ⟨(19821 : Int), 7999⟩, ⟨(884013 : Int), 399999⟩,
       54, ⟨(12223145462573 : Int), 999999999999⟩, ⟨(6111572731287 : Int), 499999999999⟩,
@@ -203,6 +205,7 @@ noncomputable def b_lo_0_0_p1 : List Leaf2D := [
   ⟨⟨(9967 : Int), 3999⟩, ⟨(455043 : Int), 199999⟩, ⟨(63 : Int), 24⟩, ⟨(22897 : Int), 9999⟩, 54, ⟨(12147795417563 : Int), 999999999999⟩, ⟨(3036948854391 : Int), 249999999999⟩, ⟨(6056363992837 : Int), 499999999999⟩, ⟨(2436552382027 : Int), 199999999999⟩⟩
 ]
 private theorem ok_lo_0_0_p1 : checkLeaf2DBatchAnalytic56 cfgLo_Q_L_0 root2_Q_L b_lo_0_0_p1 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_0_0_p2`. -/
 noncomputable def b_lo_0_0_p2 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(22897 : Int), 9999⟩, ⟨(9967 : Int), 3999⟩, ⟨(231867 : Int), 99999⟩, 54,
       ⟨(12180331142221 : Int), 999999999999⟩, ⟨(6090165571111 : Int), 499999999999⟩,
@@ -222,11 +225,13 @@ noncomputable def b_lo_0_0_p2 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(120279 : Int), 49999⟩, ⟨(63 : Int), 24⟩, ⟨(15397 : Int), 6249⟩, 54, ⟨(5962385592491 : Int), 499999999999⟩, ⟨(11924771184983 : Int), 999999999999⟩, ⟨(11746178708319 : Int), 999999999999⟩, ⟨(2420145626863 : Int), 199999999999⟩⟩
 ]
 private theorem ok_lo_0_0_p2 : checkLeaf2DBatchAnalytic56 cfgLo_Q_L_0 root2_Q_L b_lo_0_0_p2 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_0_0`. -/
 noncomputable def b_lo_0_0 : List Leaf2D := (b_lo_0_0_p0 ++ (b_lo_0_0_p1 ++ b_lo_0_0_p2))
 theorem ok_lo_0_0 : checkLeaf2DBatchAnalytic56 cfgLo_Q_L_0 root2_Q_L b_lo_0_0 = true :=
   checkLeaf2DBatchAnalytic56_append ok_lo_0_0_p0 (checkLeaf2DBatchAnalytic56_append ok_lo_0_0_p1
     (ok_lo_0_0_p2))
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_0_0`. -/
 noncomputable def b_hi_0_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(9967 : Int), 3999⟩, ⟨(402897 : Int), 199999⟩, 54,
       ⟨(12010394657941 : Int), 999999999999⟩, ⟨(6005197328971 : Int), 499999999999⟩, ⟨(599595409787
@@ -301,6 +306,7 @@ noncomputable def b_hi_0_0 : List Leaf2D := [
 ]
 theorem ok_hi_0_0 : checkLeaf2DBatchAnalytic56 cfgHi_Q_L_0 root2_Q_L b_hi_0_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_1_0`. -/
 noncomputable def b_lo_1_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(9967 : Int), 3999⟩, ⟨(202897 : Int), 99999⟩, 36,
       ⟨(13378527722499 : Int), 999999999999⟩, ⟨(5351411089 : Int), 399999999⟩, ⟨(13307060099977 :
@@ -330,6 +336,7 @@ noncomputable def b_lo_1_0 : List Leaf2D := [
 ]
 theorem ok_lo_1_0 : checkLeaf2DBatchAnalytic56 cfgLo_Q_L_1 root2_Q_L b_lo_1_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_1_0`. -/
 noncomputable def b_hi_1_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(9967 : Int), 3999⟩, ⟨(202897 : Int), 99999⟩, 36,
       ⟨(13378527722499 : Int), 999999999999⟩, ⟨(5351411089 : Int), 399999999⟩, ⟨(13307060099977 :
@@ -362,6 +369,7 @@ noncomputable def b_hi_1_0 : List Leaf2D := [
 ]
 theorem ok_hi_1_0 : checkLeaf2DBatchAnalytic56 cfgHi_Q_L_1 root2_Q_L b_hi_1_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_2_0`. -/
 noncomputable def b_lo_2_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(9967 : Int), 3999⟩, ⟨(802897 : Int), 399999⟩, 34,
       ⟨(14825068833667 : Int), 999999999999⟩, ⟨(3706267208417 : Int), 249999999999⟩, ⟨(1478003669243
@@ -394,6 +402,7 @@ noncomputable def b_lo_2_0 : List Leaf2D := [
 ]
 theorem ok_lo_2_0 : checkLeaf2DBatchAnalytic56 cfgLo_Q_L_2 root2_Q_L b_lo_2_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_2_0`. -/
 noncomputable def b_hi_2_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(63 : Int), 24⟩, ⟨(202897 : Int), 99999⟩, 34,
       ⟨(2980828393867 : Int), 199999999999⟩, ⟨(1863017746167 : Int), 124999999999⟩, ⟨(591173730681 :
@@ -414,6 +423,7 @@ noncomputable def b_hi_2_0 : List Leaf2D := [
 ]
 theorem ok_hi_2_0 : checkLeaf2DBatchAnalytic56 cfgHi_Q_L_2 root2_Q_L b_hi_2_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_3_0`. -/
 noncomputable def b_lo_3_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(63 : Int), 24⟩, ⟨(102897 : Int), 49999⟩, 0,
       ⟨(122162151157 : Int), 7999999999⟩, ⟨(7635134447313 : Int), 499999999999⟩, ⟨(15075163550969 :
@@ -434,6 +444,7 @@ noncomputable def b_lo_3_0 : List Leaf2D := [
 ]
 theorem ok_lo_3_0 : checkLeaf2DBatchAnalytic56 cfgLo_Q_L_3 root2_Q_L b_lo_3_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_3_0`. -/
 noncomputable def b_hi_3_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(63 : Int), 24⟩, ⟨(102897 : Int), 49999⟩, 0,
       ⟨(122162151157 : Int), 7999999999⟩, ⟨(7635134447313 : Int), 499999999999⟩, ⟨(15075163550969 :
@@ -451,6 +462,7 @@ noncomputable def b_hi_3_0 : List Leaf2D := [
 ]
 theorem ok_hi_3_0 : checkLeaf2DBatchAnalytic56 cfgHi_Q_L_3 root2_Q_L b_hi_3_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_4_0`. -/
 noncomputable def b_lo_4_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(63 : Int), 24⟩, ⟨(52897 : Int), 24999⟩, 37,
       ⟨(7304243298121 : Int), 499999999999⟩, ⟨(14608486596243 : Int), 999999999999⟩, ⟨(1773097725767
@@ -465,6 +477,7 @@ noncomputable def b_lo_4_0 : List Leaf2D := [
 ]
 theorem ok_lo_4_0 : checkLeaf2DBatchAnalytic56 cfgLo_Q_L_4 root2_Q_L b_lo_4_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_4_0`. -/
 noncomputable def b_hi_4_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(63 : Int), 24⟩, ⟨(102897 : Int), 49999⟩, 37,
       ⟨(14449955692213 : Int), 999999999999⟩, ⟨(7224977846107 : Int), 499999999999⟩, ⟨(1418757823737
@@ -482,6 +495,7 @@ noncomputable def b_hi_4_0 : List Leaf2D := [
 ]
 theorem ok_hi_4_0 : checkLeaf2DBatchAnalytic56 cfgHi_Q_L_4 root2_Q_L b_hi_4_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_5_0`. -/
 noncomputable def b_lo_5_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(63 : Int), 24⟩, ⟨(52897 : Int), 24999⟩, 5,
       ⟨(16832327975531 : Int), 999999999999⟩, ⟨(4208081993883 : Int), 249999999999⟩, ⟨(131079071131
@@ -496,6 +510,7 @@ noncomputable def b_lo_5_0 : List Leaf2D := [
 ]
 theorem ok_lo_5_0 : checkLeaf2DBatchAnalytic56 cfgLo_Q_L_5 root2_Q_L b_lo_5_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_5_0`. -/
 noncomputable def b_hi_5_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(63 : Int), 24⟩, ⟨(52897 : Int), 24999⟩, 5,
       ⟨(16832327975531 : Int), 999999999999⟩, ⟨(4208081993883 : Int), 249999999999⟩, ⟨(131079071131
@@ -510,6 +525,7 @@ noncomputable def b_hi_5_0 : List Leaf2D := [
 ]
 theorem ok_hi_5_0 : checkLeaf2DBatchAnalytic56 cfgHi_Q_L_5 root2_Q_L b_hi_5_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_6_0`. -/
 noncomputable def b_lo_6_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(63 : Int), 24⟩, ⟨(52897 : Int), 24999⟩, 1,
       ⟨(19071126125707 : Int), 999999999999⟩, ⟨(4767781531427 : Int), 249999999999⟩,
@@ -524,6 +540,7 @@ noncomputable def b_lo_6_0 : List Leaf2D := [
 ]
 theorem ok_lo_6_0 : checkLeaf2DBatchAnalytic56 cfgLo_Q_L_6 root2_Q_L b_lo_6_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_6_0`. -/
 noncomputable def b_hi_6_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(2 : Int), 0⟩, ⟨(63 : Int), 24⟩, ⟨(52897 : Int), 24999⟩, 1,
       ⟨(19071126125707 : Int), 999999999999⟩, ⟨(4767781531427 : Int), 249999999999⟩,
@@ -538,7 +555,10 @@ noncomputable def b_hi_6_0 : List Leaf2D := [
 ]
 theorem ok_hi_6_0 : checkLeaf2DBatchAnalytic56 cfgHi_Q_L_6 root2_Q_L b_hi_6_0 = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_0`. -/
 noncomputable def batches_lo_0 : List (List Leaf2D) := [b_lo_0_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_0`. -/
 noncomputable def tree_lo_0 : Tree2DS :=
   (.node 1 ⟨(402897 : Int), 199999⟩
       (.node 0 ⟨(19821 : Int), 7999⟩
@@ -569,7 +589,10 @@ theorem hbatches_lo_0 : ∀ b ∈ batches_lo_0, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_0 : checkTree2DStream batches_lo_0 root2_Q_L tree_lo_0 = true := by decide +kernel
 theorem hroot_lo_0 : checkCornerRoot2DB cfgLo_Q_L_0 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_0`. -/
 noncomputable def batches_hi_0 : List (List Leaf2D) := [b_hi_0_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_0`. -/
 noncomputable def tree_hi_0 : Tree2DS :=
   (.node 1 ⟨(402897 : Int), 199999⟩
       (.node 0 ⟨(9967 : Int), 3999⟩
@@ -588,7 +611,10 @@ theorem hbatches_hi_0 : ∀ b ∈ batches_hi_0, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_0 : checkTree2DStream batches_hi_0 root2_Q_L tree_hi_0 = true := by decide +kernel
 theorem hroot_hi_0 : checkCornerRoot2DB cfgHi_Q_L_0 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_1`. -/
 noncomputable def batches_lo_1 : List (List Leaf2D) := [b_lo_1_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_1`. -/
 noncomputable def tree_lo_1 : Tree2DS :=
   (.node 1 ⟨(202897 : Int), 99999⟩
       (.node 0 ⟨(9967 : Int), 3999⟩
@@ -607,7 +633,10 @@ theorem hbatches_lo_1 : ∀ b ∈ batches_lo_1, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_1 : checkTree2DStream batches_lo_1 root2_Q_L tree_lo_1 = true := by decide +kernel
 theorem hroot_lo_1 : checkCornerRoot2DB cfgLo_Q_L_1 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_1`. -/
 noncomputable def batches_hi_1 : List (List Leaf2D) := [b_hi_1_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_1`. -/
 noncomputable def tree_hi_1 : Tree2DS :=
   (.node 1 ⟨(202897 : Int), 99999⟩
       (.node 0 ⟨(9967 : Int), 3999⟩
@@ -626,7 +655,10 @@ theorem hbatches_hi_1 : ∀ b ∈ batches_hi_1, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_1 : checkTree2DStream batches_hi_1 root2_Q_L tree_hi_1 = true := by decide +kernel
 theorem hroot_hi_1 : checkCornerRoot2DB cfgHi_Q_L_1 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_2`. -/
 noncomputable def batches_lo_2 : List (List Leaf2D) := [b_lo_2_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_2`. -/
 noncomputable def tree_lo_2 : Tree2DS :=
   (.node 1 ⟨(802897 : Int), 399999⟩
       (.node 0 ⟨(9967 : Int), 3999⟩
@@ -645,7 +677,10 @@ theorem hbatches_lo_2 : ∀ b ∈ batches_lo_2, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_2 : checkTree2DStream batches_lo_2 root2_Q_L tree_lo_2 = true := by decide +kernel
 theorem hroot_lo_2 : checkCornerRoot2DB cfgLo_Q_L_2 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_2`. -/
 noncomputable def batches_hi_2 : List (List Leaf2D) := [b_hi_2_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_2`. -/
 noncomputable def tree_hi_2 : Tree2DS :=
   (.node 1 ⟨(202897 : Int), 99999⟩
       .cert
@@ -662,7 +697,10 @@ theorem hbatches_hi_2 : ∀ b ∈ batches_hi_2, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_2 : checkTree2DStream batches_hi_2 root2_Q_L tree_hi_2 = true := by decide +kernel
 theorem hroot_hi_2 : checkCornerRoot2DB cfgHi_Q_L_2 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_3`. -/
 noncomputable def batches_lo_3 : List (List Leaf2D) := [b_lo_3_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_3`. -/
 noncomputable def tree_lo_3 : Tree2DS :=
   (.node 1 ⟨(102897 : Int), 49999⟩
       .cert
@@ -679,7 +717,10 @@ theorem hbatches_lo_3 : ∀ b ∈ batches_lo_3, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_3 : checkTree2DStream batches_lo_3 root2_Q_L tree_lo_3 = true := by decide +kernel
 theorem hroot_lo_3 : checkCornerRoot2DB cfgLo_Q_L_3 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_3`. -/
 noncomputable def batches_hi_3 : List (List Leaf2D) := [b_hi_3_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_3`. -/
 noncomputable def tree_hi_3 : Tree2DS :=
   (.node 1 ⟨(102897 : Int), 49999⟩
       .cert
@@ -696,7 +737,10 @@ theorem hbatches_hi_3 : ∀ b ∈ batches_hi_3, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_3 : checkTree2DStream batches_hi_3 root2_Q_L tree_hi_3 = true := by decide +kernel
 theorem hroot_hi_3 : checkCornerRoot2DB cfgHi_Q_L_3 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_4`. -/
 noncomputable def batches_lo_4 : List (List Leaf2D) := [b_lo_4_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_4`. -/
 noncomputable def tree_lo_4 : Tree2DS :=
   (.node 1 ⟨(52897 : Int), 24999⟩
       .cert
@@ -711,7 +755,10 @@ theorem hbatches_lo_4 : ∀ b ∈ batches_lo_4, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_4 : checkTree2DStream batches_lo_4 root2_Q_L tree_lo_4 = true := by decide +kernel
 theorem hroot_lo_4 : checkCornerRoot2DB cfgLo_Q_L_4 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_4`. -/
 noncomputable def batches_hi_4 : List (List Leaf2D) := [b_hi_4_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_4`. -/
 noncomputable def tree_hi_4 : Tree2DS :=
   (.node 1 ⟨(102897 : Int), 49999⟩
       .cert
@@ -728,7 +775,10 @@ theorem hbatches_hi_4 : ∀ b ∈ batches_hi_4, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_4 : checkTree2DStream batches_hi_4 root2_Q_L tree_hi_4 = true := by decide +kernel
 theorem hroot_hi_4 : checkCornerRoot2DB cfgHi_Q_L_4 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_5`. -/
 noncomputable def batches_lo_5 : List (List Leaf2D) := [b_lo_5_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_5`. -/
 noncomputable def tree_lo_5 : Tree2DS :=
   (.node 1 ⟨(52897 : Int), 24999⟩
       .cert
@@ -743,7 +793,10 @@ theorem hbatches_lo_5 : ∀ b ∈ batches_lo_5, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_5 : checkTree2DStream batches_lo_5 root2_Q_L tree_lo_5 = true := by decide +kernel
 theorem hroot_lo_5 : checkCornerRoot2DB cfgLo_Q_L_5 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_5`. -/
 noncomputable def batches_hi_5 : List (List Leaf2D) := [b_hi_5_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_5`. -/
 noncomputable def tree_hi_5 : Tree2DS :=
   (.node 1 ⟨(52897 : Int), 24999⟩
       .cert
@@ -758,7 +811,10 @@ theorem hbatches_hi_5 : ∀ b ∈ batches_hi_5, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_5 : checkTree2DStream batches_hi_5 root2_Q_L tree_hi_5 = true := by decide +kernel
 theorem hroot_hi_5 : checkCornerRoot2DB cfgHi_Q_L_5 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_6`. -/
 noncomputable def batches_lo_6 : List (List Leaf2D) := [b_lo_6_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_6`. -/
 noncomputable def tree_lo_6 : Tree2DS :=
   (.node 1 ⟨(52897 : Int), 24999⟩
       .cert
@@ -773,7 +829,10 @@ theorem hbatches_lo_6 : ∀ b ∈ batches_lo_6, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_6 : checkTree2DStream batches_lo_6 root2_Q_L tree_lo_6 = true := by decide +kernel
 theorem hroot_lo_6 : checkCornerRoot2DB cfgLo_Q_L_6 root2_Q_L = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_6`. -/
 noncomputable def batches_hi_6 : List (List Leaf2D) := [b_hi_6_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_6`. -/
 noncomputable def tree_hi_6 : Tree2DS :=
   (.node 1 ⟨(52897 : Int), 24999⟩
       .cert
@@ -795,6 +854,7 @@ namespace Kepler.Nli.OxCompact.Masters.Shards.M2D_H_LL_Tree
 open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_0_0`. -/
 noncomputable def b_lo_0_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, 54,
       ⟨(592206288601 : Int), 49999999999⟩, ⟨(11844125772021 : Int), 999999999999⟩, ⟨(2937844274389 :
@@ -815,6 +875,7 @@ noncomputable def b_lo_0_0 : List Leaf2D := [
 ]
 theorem ok_lo_0_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_LL_0 root2_H_LL b_lo_0_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_0_0`. -/
 noncomputable def b_hi_0_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, 54,
       ⟨(592206288601 : Int), 49999999999⟩, ⟨(11844125772021 : Int), 999999999999⟩, ⟨(2937844274389 :
@@ -838,11 +899,13 @@ noncomputable def b_hi_0_0 : List Leaf2D := [
 ]
 theorem ok_hi_0_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_LL_0 root2_H_LL b_hi_0_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_1_0`. -/
 noncomputable def b_lo_1_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 38, ⟨(14168000668173 : Int), 999999999999⟩, ⟨(7084000334087 : Int), 499999999999⟩, ⟨(7059232943249 : Int), 499999999999⟩, ⟨(444292589579 : Int), 31249999999⟩⟩
 ]
 theorem ok_lo_1_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_LL_1 root2_H_LL b_lo_1_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_1_0`. -/
 noncomputable def b_hi_1_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(9967 : Int), 3999⟩, ⟨(9967 : Int), 3999⟩, 38,
       ⟨(1418183226367 : Int), 99999999999⟩, ⟨(14181832263671 : Int), 999999999999⟩, ⟨(14167867578739
@@ -857,57 +920,70 @@ noncomputable def b_hi_1_0 : List Leaf2D := [
 ]
 theorem ok_hi_1_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_LL_1 root2_H_LL b_hi_1_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_2_0`. -/
 noncomputable def b_lo_2_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 34, ⟨(3292619254409 : Int), 199999999999⟩, ⟨(8231548136023 : Int), 499999999999⟩, ⟨(2048730209189 : Int), 124999999999⟩, ⟨(3307205271177 : Int), 199999999999⟩⟩
 ]
 theorem ok_lo_2_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_LL_2 root2_H_LL b_lo_2_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_2_0`. -/
 noncomputable def b_hi_2_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 34, ⟨(3292619254409 : Int), 199999999999⟩, ⟨(8231548136023 : Int), 499999999999⟩, ⟨(2048730209189 : Int), 124999999999⟩, ⟨(3307205271177 : Int), 199999999999⟩⟩
 ]
 theorem ok_hi_2_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_LL_2 root2_H_LL b_hi_2_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_3_0`. -/
 noncomputable def b_lo_3_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 6, ⟨(3292619254409 : Int), 199999999999⟩, ⟨(8231548136023 : Int), 499999999999⟩, ⟨(3277934135083 : Int), 199999999999⟩, ⟨(8268097920271 : Int), 499999999999⟩⟩
 ]
 theorem ok_lo_3_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_LL_3 root2_H_LL b_lo_3_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_3_0`. -/
 noncomputable def b_hi_3_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 6, ⟨(3292619254409 : Int), 199999999999⟩, ⟨(8231548136023 : Int), 499999999999⟩, ⟨(3277934135083 : Int), 199999999999⟩, ⟨(8268097920271 : Int), 499999999999⟩⟩
 ]
 theorem ok_hi_3_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_LL_3 root2_H_LL b_hi_3_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_4_0`. -/
 noncomputable def b_lo_4_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 36, ⟨(4066355846163 : Int), 249999999999⟩, ⟨(16265423384653 : Int), 999999999999⟩, ⟨(16135667074879 : Int), 999999999999⟩, ⟨(8197076366191 : Int), 499999999999⟩⟩
 ]
 theorem ok_lo_4_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_LL_4 root2_H_LL b_lo_4_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_4_0`. -/
 noncomputable def b_hi_4_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 36, ⟨(4066355846163 : Int), 249999999999⟩, ⟨(16265423384653 : Int), 999999999999⟩, ⟨(16135667074879 : Int), 999999999999⟩, ⟨(8197076366191 : Int), 499999999999⟩⟩
 ]
 theorem ok_hi_4_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_LL_4 root2_H_LL b_hi_4_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_5_0`. -/
 noncomputable def b_lo_5_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 4, ⟨(18745356981287 : Int), 999999999999⟩, ⟨(2343169622661 : Int), 124999999999⟩, ⟨(4642352380517 : Int), 249999999999⟩, ⟨(945983412531 : Int), 49999999999⟩⟩
 ]
 theorem ok_lo_5_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_LL_5 root2_H_LL b_lo_5_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_5_0`. -/
 noncomputable def b_hi_5_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 4, ⟨(18745356981287 : Int), 999999999999⟩, ⟨(2343169622661 : Int), 124999999999⟩, ⟨(4642352380517 : Int), 249999999999⟩, ⟨(945983412531 : Int), 49999999999⟩⟩
 ]
 theorem ok_hi_5_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_LL_5 root2_H_LL b_hi_5_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_6_0`. -/
 noncomputable def b_lo_6_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 0, ⟨(1336276306633 : Int), 62499999999⟩, ⟨(21380420906129 : Int), 999999999999⟩, ⟨(5285611135071 : Int), 249999999999⟩, ⟨(21615777457853 : Int), 999999999999⟩⟩
 ]
 theorem ok_lo_6_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_LL_6 root2_H_LL b_lo_6_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_6_0`. -/
 noncomputable def b_hi_6_0 : List Leaf2D := [
   ⟨⟨(4927 : Int), 1999⟩, ⟨(4927 : Int), 1999⟩, ⟨(63 : Int), 24⟩, ⟨(63 : Int), 24⟩, 0, ⟨(1336276306633 : Int), 62499999999⟩, ⟨(21380420906129 : Int), 999999999999⟩, ⟨(5285611135071 : Int), 249999999999⟩, ⟨(21615777457853 : Int), 999999999999⟩⟩
 ]
 theorem ok_hi_6_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_LL_6 root2_H_LL b_hi_6_0 = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_0`. -/
 noncomputable def batches_lo_0 : List (List Leaf2D) := [b_lo_0_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_0`. -/
 noncomputable def tree_lo_0 : Tree2DS :=
   (.node 0 ⟨(9967 : Int), 3999⟩
       (.node 1 ⟨(9967 : Int), 3999⟩
@@ -926,7 +1002,10 @@ theorem hbatches_lo_0 : ∀ b ∈ batches_lo_0, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_0 : checkTree2DStream batches_lo_0 root2_H_LL tree_lo_0 = true := by decide +kernel
 theorem hroot_lo_0 : checkCornerRoot2DB cfgLo_H_LL_0 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_0`. -/
 noncomputable def batches_hi_0 : List (List Leaf2D) := [b_hi_0_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_0`. -/
 noncomputable def tree_hi_0 : Tree2DS :=
   (.node 0 ⟨(9967 : Int), 3999⟩
       (.node 1 ⟨(9967 : Int), 3999⟩
@@ -947,7 +1026,10 @@ theorem hbatches_hi_0 : ∀ b ∈ batches_hi_0, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_0 : checkTree2DStream batches_hi_0 root2_H_LL tree_hi_0 = true := by decide +kernel
 theorem hroot_hi_0 : checkCornerRoot2DB cfgHi_H_LL_0 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_1`. -/
 noncomputable def batches_lo_1 : List (List Leaf2D) := [b_lo_1_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_1`. -/
 noncomputable def tree_lo_1 : Tree2DS :=
   .cert
 theorem hbatches_lo_1 : ∀ b ∈ batches_lo_1, checkLeaf2DBatchAnalytic56 cfgLo_H_LL_1 root2_H_LL b =
@@ -956,7 +1038,10 @@ theorem hbatches_lo_1 : ∀ b ∈ batches_lo_1, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_1 : checkTree2DStream batches_lo_1 root2_H_LL tree_lo_1 = true := by decide +kernel
 theorem hroot_lo_1 : checkCornerRoot2DB cfgLo_H_LL_1 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_1`. -/
 noncomputable def batches_hi_1 : List (List Leaf2D) := [b_hi_1_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_1`. -/
 noncomputable def tree_hi_1 : Tree2DS :=
   (.node 0 ⟨(9967 : Int), 3999⟩
       (.node 1 ⟨(9967 : Int), 3999⟩
@@ -971,7 +1056,10 @@ theorem hbatches_hi_1 : ∀ b ∈ batches_hi_1, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_1 : checkTree2DStream batches_hi_1 root2_H_LL tree_hi_1 = true := by decide +kernel
 theorem hroot_hi_1 : checkCornerRoot2DB cfgHi_H_LL_1 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_2`. -/
 noncomputable def batches_lo_2 : List (List Leaf2D) := [b_lo_2_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_2`. -/
 noncomputable def tree_lo_2 : Tree2DS :=
   .cert
 theorem hbatches_lo_2 : ∀ b ∈ batches_lo_2, checkLeaf2DBatchAnalytic56 cfgLo_H_LL_2 root2_H_LL b =
@@ -980,7 +1068,10 @@ theorem hbatches_lo_2 : ∀ b ∈ batches_lo_2, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_2 : checkTree2DStream batches_lo_2 root2_H_LL tree_lo_2 = true := by decide +kernel
 theorem hroot_lo_2 : checkCornerRoot2DB cfgLo_H_LL_2 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_2`. -/
 noncomputable def batches_hi_2 : List (List Leaf2D) := [b_hi_2_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_2`. -/
 noncomputable def tree_hi_2 : Tree2DS :=
   .cert
 theorem hbatches_hi_2 : ∀ b ∈ batches_hi_2, checkLeaf2DBatchAnalytic56 cfgHi_H_LL_2 root2_H_LL b =
@@ -989,7 +1080,10 @@ theorem hbatches_hi_2 : ∀ b ∈ batches_hi_2, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_2 : checkTree2DStream batches_hi_2 root2_H_LL tree_hi_2 = true := by decide +kernel
 theorem hroot_hi_2 : checkCornerRoot2DB cfgHi_H_LL_2 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_3`. -/
 noncomputable def batches_lo_3 : List (List Leaf2D) := [b_lo_3_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_3`. -/
 noncomputable def tree_lo_3 : Tree2DS :=
   .cert
 theorem hbatches_lo_3 : ∀ b ∈ batches_lo_3, checkLeaf2DBatchAnalytic56 cfgLo_H_LL_3 root2_H_LL b =
@@ -998,7 +1092,10 @@ theorem hbatches_lo_3 : ∀ b ∈ batches_lo_3, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_3 : checkTree2DStream batches_lo_3 root2_H_LL tree_lo_3 = true := by decide +kernel
 theorem hroot_lo_3 : checkCornerRoot2DB cfgLo_H_LL_3 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_3`. -/
 noncomputable def batches_hi_3 : List (List Leaf2D) := [b_hi_3_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_3`. -/
 noncomputable def tree_hi_3 : Tree2DS :=
   .cert
 theorem hbatches_hi_3 : ∀ b ∈ batches_hi_3, checkLeaf2DBatchAnalytic56 cfgHi_H_LL_3 root2_H_LL b =
@@ -1007,7 +1104,10 @@ theorem hbatches_hi_3 : ∀ b ∈ batches_hi_3, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_3 : checkTree2DStream batches_hi_3 root2_H_LL tree_hi_3 = true := by decide +kernel
 theorem hroot_hi_3 : checkCornerRoot2DB cfgHi_H_LL_3 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_4`. -/
 noncomputable def batches_lo_4 : List (List Leaf2D) := [b_lo_4_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_4`. -/
 noncomputable def tree_lo_4 : Tree2DS :=
   .cert
 theorem hbatches_lo_4 : ∀ b ∈ batches_lo_4, checkLeaf2DBatchAnalytic56 cfgLo_H_LL_4 root2_H_LL b =
@@ -1016,7 +1116,10 @@ theorem hbatches_lo_4 : ∀ b ∈ batches_lo_4, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_4 : checkTree2DStream batches_lo_4 root2_H_LL tree_lo_4 = true := by decide +kernel
 theorem hroot_lo_4 : checkCornerRoot2DB cfgLo_H_LL_4 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_4`. -/
 noncomputable def batches_hi_4 : List (List Leaf2D) := [b_hi_4_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_4`. -/
 noncomputable def tree_hi_4 : Tree2DS :=
   .cert
 theorem hbatches_hi_4 : ∀ b ∈ batches_hi_4, checkLeaf2DBatchAnalytic56 cfgHi_H_LL_4 root2_H_LL b =
@@ -1025,7 +1128,10 @@ theorem hbatches_hi_4 : ∀ b ∈ batches_hi_4, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_4 : checkTree2DStream batches_hi_4 root2_H_LL tree_hi_4 = true := by decide +kernel
 theorem hroot_hi_4 : checkCornerRoot2DB cfgHi_H_LL_4 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_5`. -/
 noncomputable def batches_lo_5 : List (List Leaf2D) := [b_lo_5_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_5`. -/
 noncomputable def tree_lo_5 : Tree2DS :=
   .cert
 theorem hbatches_lo_5 : ∀ b ∈ batches_lo_5, checkLeaf2DBatchAnalytic56 cfgLo_H_LL_5 root2_H_LL b =
@@ -1034,7 +1140,10 @@ theorem hbatches_lo_5 : ∀ b ∈ batches_lo_5, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_5 : checkTree2DStream batches_lo_5 root2_H_LL tree_lo_5 = true := by decide +kernel
 theorem hroot_lo_5 : checkCornerRoot2DB cfgLo_H_LL_5 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_5`. -/
 noncomputable def batches_hi_5 : List (List Leaf2D) := [b_hi_5_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_5`. -/
 noncomputable def tree_hi_5 : Tree2DS :=
   .cert
 theorem hbatches_hi_5 : ∀ b ∈ batches_hi_5, checkLeaf2DBatchAnalytic56 cfgHi_H_LL_5 root2_H_LL b =
@@ -1043,7 +1152,10 @@ theorem hbatches_hi_5 : ∀ b ∈ batches_hi_5, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_5 : checkTree2DStream batches_hi_5 root2_H_LL tree_hi_5 = true := by decide +kernel
 theorem hroot_hi_5 : checkCornerRoot2DB cfgHi_H_LL_5 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_6`. -/
 noncomputable def batches_lo_6 : List (List Leaf2D) := [b_lo_6_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_6`. -/
 noncomputable def tree_lo_6 : Tree2DS :=
   .cert
 theorem hbatches_lo_6 : ∀ b ∈ batches_lo_6, checkLeaf2DBatchAnalytic56 cfgLo_H_LL_6 root2_H_LL b =
@@ -1052,7 +1164,10 @@ theorem hbatches_lo_6 : ∀ b ∈ batches_lo_6, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_6 : checkTree2DStream batches_lo_6 root2_H_LL tree_lo_6 = true := by decide +kernel
 theorem hroot_lo_6 : checkCornerRoot2DB cfgLo_H_LL_6 root2_H_LL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_6`. -/
 noncomputable def batches_hi_6 : List (List Leaf2D) := [b_hi_6_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_6`. -/
 noncomputable def tree_hi_6 : Tree2DS :=
   .cert
 theorem hbatches_hi_6 : ∀ b ∈ batches_hi_6, checkLeaf2DBatchAnalytic56 cfgHi_H_LL_6 root2_H_LL b =
@@ -1068,6 +1183,7 @@ namespace Kepler.Nli.OxCompact.Masters.Shards.M2D_H_HL_Tree
 open OxI Kepler.Nli.Engines.OxCompact Kepler.Nli.OxCompact.Masters
 open Kepler.Nli.OxCompact.Masters.Shards.M2DCfg
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_0_0`. -/
 noncomputable def b_lo_0_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(25527 : Int), 9999⟩, ⟨(9967 : Int), 3999⟩, 54,
       ⟨(5817740742501 : Int), 499999999999⟩, ⟨(11635481485003 : Int), 999999999999⟩, ⟨(5755281385841
@@ -1136,6 +1252,7 @@ noncomputable def b_lo_0_0 : List Leaf2D := [
 ]
 theorem ok_lo_0_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_HL_0 root2_H_HL b_lo_0_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_0_0_p0`. -/
 noncomputable def b_hi_0_0_p0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(50727 : Int), 19999⟩, ⟨(19821 : Int), 7999⟩, 54,
       ⟨(11692986120681 : Int), 999999999999⟩, ⟨(5846493060341 : Int), 499999999999⟩,
@@ -1227,6 +1344,7 @@ noncomputable def b_hi_0_0_p0 : List Leaf2D := [
   ⟨⟨(105051 : Int), 39999⟩, ⟨(19821 : Int), 7999⟩, ⟨(52689 : Int), 19999⟩, ⟨(9967 : Int), 3999⟩, 54, ⟨(11144198021347 : Int), 999999999999⟩, ⟨(2786049505337 : Int), 249999999999⟩, ⟨(1385452576351 : Int), 124999999999⟩, ⟨(11204447921861 : Int), 999999999999⟩⟩
 ]
 private theorem ok_hi_0_0_p0 : checkLeaf2DBatchAnalytic56 cfgHi_H_HL_0 root2_H_HL b_hi_0_0_p0 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_0_0_p1`. -/
 noncomputable def b_hi_0_0_p1 : List Leaf2D := [
   ⟨⟨(26181 : Int), 9999⟩, ⟨(9967 : Int), 3999⟩, ⟨(105051 : Int), 39999⟩, ⟨(20047 : Int), 7999⟩, 54,
       ⟨(88958782633 : Int), 7999999999⟩, ⟨(5559923914563 : Int), 499999999999⟩, ⟨(2211594299217 :
@@ -1273,10 +1391,12 @@ noncomputable def b_hi_0_0_p1 : List Leaf2D := [
   ⟨⟨(21141 : Int), 7999⟩, ⟨(20047 : Int), 7999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 54, ⟨(10888312010201 : Int), 999999999999⟩, ⟨(5444156005101 : Int), 499999999999⟩, ⟨(10818439711569 : Int), 999999999999⟩, ⟨(1095773877541 : Int), 99999999999⟩⟩
 ]
 private theorem ok_hi_0_0_p1 : checkLeaf2DBatchAnalytic56 cfgHi_H_HL_0 root2_H_HL b_hi_0_0_p1 = true := by decide +kernel
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_0_0`. -/
 noncomputable def b_hi_0_0 : List Leaf2D := (b_hi_0_0_p0 ++ b_hi_0_0_p1)
 theorem ok_hi_0_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_HL_0 root2_H_HL b_hi_0_0 = true :=
   checkLeaf2DBatchAnalytic56_append ok_hi_0_0_p0 (ok_hi_0_0_p1)
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_1_0`. -/
 noncomputable def b_lo_1_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(25527 : Int), 9999⟩, ⟨(63 : Int), 24⟩, 38,
       ⟨(14129534246031 : Int), 999999999999⟩, ⟨(883095890377 : Int), 62499999999⟩, ⟨(14076192816749
@@ -1291,6 +1411,7 @@ noncomputable def b_lo_1_0 : List Leaf2D := [
 ]
 theorem ok_lo_1_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_HL_1 root2_H_HL b_lo_1_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_1_0`. -/
 noncomputable def b_hi_1_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(25527 : Int), 9999⟩, ⟨(9967 : Int), 3999⟩, 38,
       ⟨(7070450054693 : Int), 499999999999⟩, ⟨(14140900109387 : Int), 999999999999⟩, ⟨(7054712509381
@@ -1323,6 +1444,7 @@ noncomputable def b_hi_1_0 : List Leaf2D := [
 ]
 theorem ok_hi_1_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_HL_1 root2_H_HL b_hi_1_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_2_0`. -/
 noncomputable def b_lo_2_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, 34,
       ⟨(8246450060701 : Int), 499999999999⟩, ⟨(16492900121403 : Int), 999999999999⟩, ⟨(256851339297
@@ -1331,6 +1453,7 @@ noncomputable def b_lo_2_0 : List Leaf2D := [
 ]
 theorem ok_lo_2_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_HL_2 root2_H_HL b_lo_2_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_2_0`. -/
 noncomputable def b_hi_2_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, 34,
       ⟨(8246450060701 : Int), 499999999999⟩, ⟨(16492900121403 : Int), 999999999999⟩, ⟨(256851339297
@@ -1339,6 +1462,7 @@ noncomputable def b_hi_2_0 : List Leaf2D := [
 ]
 theorem ok_hi_2_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_HL_2 root2_H_HL b_hi_2_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_3_0`. -/
 noncomputable def b_lo_3_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, 6,
       ⟨(8266375049457 : Int), 499999999999⟩, ⟨(3306550019783 : Int), 199999999999⟩, ⟨(3294971010743
@@ -1347,6 +1471,7 @@ noncomputable def b_lo_3_0 : List Leaf2D := [
 ]
 theorem ok_lo_3_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_HL_3 root2_H_HL b_lo_3_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_3_0`. -/
 noncomputable def b_hi_3_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, 6,
       ⟨(8266375049457 : Int), 499999999999⟩, ⟨(3306550019783 : Int), 199999999999⟩, ⟨(3294971010743
@@ -1355,6 +1480,7 @@ noncomputable def b_hi_3_0 : List Leaf2D := [
 ]
 theorem ok_hi_3_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_HL_3 root2_H_HL b_hi_3_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_4_0`. -/
 noncomputable def b_lo_4_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, 36,
       ⟨(3275230411871 : Int), 199999999999⟩, ⟨(4094038014839 : Int), 249999999999⟩, ⟨(16259370888319
@@ -1363,6 +1489,7 @@ noncomputable def b_lo_4_0 : List Leaf2D := [
 ]
 theorem ok_lo_4_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_HL_4 root2_H_HL b_lo_4_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_4_0`. -/
 noncomputable def b_hi_4_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, 36,
       ⟨(3275230411871 : Int), 199999999999⟩, ⟨(4094038014839 : Int), 249999999999⟩, ⟨(16259370888319
@@ -1371,6 +1498,7 @@ noncomputable def b_hi_4_0 : List Leaf2D := [
 ]
 theorem ok_hi_4_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_HL_4 root2_H_HL b_hi_4_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_5_0`. -/
 noncomputable def b_lo_5_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(12927 : Int), 4999⟩, ⟨(63 : Int), 24⟩, 4,
       ⟨(2363908965267 : Int), 124999999999⟩, ⟨(18911271722137 : Int), 999999999999⟩,
@@ -1379,22 +1507,28 @@ noncomputable def b_lo_5_0 : List Leaf2D := [
 ]
 theorem ok_lo_5_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_HL_5 root2_H_HL b_lo_5_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_5_0`. -/
 noncomputable def b_hi_5_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 4, ⟨(9494134950293 : Int), 499999999999⟩, ⟨(18988269900587 : Int), 999999999999⟩, ⟨(18732288660869 : Int), 999999999999⟩, ⟨(4810211463393 : Int), 249999999999⟩⟩
 ]
 theorem ok_hi_5_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_HL_5 root2_H_HL b_hi_5_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_lo_6_0`. -/
 noncomputable def b_lo_6_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 0, ⟨(21734676293047 : Int), 999999999999⟩, ⟨(2716834536631 : Int), 124999999999⟩, ⟨(10684327054069 : Int), 499999999999⟩, ⟨(2209463574567 : Int), 99999999999⟩⟩
 ]
 theorem ok_lo_6_0 : checkLeaf2DBatchAnalytic56 cfgLo_H_HL_6 root2_H_HL b_lo_6_0 = true := by decide +kernel
 
+/-- Batch of two-variable interval certificate leaves for upstream entry `b_hi_6_0`. -/
 noncomputable def b_hi_6_0 : List Leaf2D := [
   ⟨⟨(63 : Int), 24⟩, ⟨(4927 : Int), 1999⟩, ⟨(6627 : Int), 2499⟩, ⟨(63 : Int), 24⟩, 0, ⟨(21734676293047 : Int), 999999999999⟩, ⟨(2716834536631 : Int), 124999999999⟩, ⟨(10684327054069 : Int), 499999999999⟩, ⟨(2209463574567 : Int), 99999999999⟩⟩
 ]
 theorem ok_hi_6_0 : checkLeaf2DBatchAnalytic56 cfgHi_H_HL_6 root2_H_HL b_hi_6_0 = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_0`. -/
 noncomputable def batches_lo_0 : List (List Leaf2D) := [b_lo_0_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_0`. -/
 noncomputable def tree_lo_0 : Tree2DS :=
   (.node 0 ⟨(25527 : Int), 9999⟩
       (.node 1 ⟨(9967 : Int), 3999⟩
@@ -1423,7 +1557,10 @@ theorem hbatches_lo_0 : ∀ b ∈ batches_lo_0, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_0 : checkTree2DStream batches_lo_0 root2_H_HL tree_lo_0 = true := by decide +kernel
 theorem hroot_lo_0 : checkCornerRoot2DB cfgLo_H_HL_0 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_0`. -/
 noncomputable def batches_hi_0 : List (List Leaf2D) := [b_hi_0_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_0`. -/
 noncomputable def tree_hi_0 : Tree2DS :=
   (.node 0 ⟨(50727 : Int), 19999⟩
       (.node 1 ⟨(19821 : Int), 7999⟩
@@ -1450,7 +1587,10 @@ theorem hbatches_hi_0 : ∀ b ∈ batches_hi_0, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_0 : checkTree2DStream batches_hi_0 root2_H_HL tree_hi_0 = true := by decide +kernel
 theorem hroot_hi_0 : checkCornerRoot2DB cfgHi_H_HL_0 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_1`. -/
 noncomputable def batches_lo_1 : List (List Leaf2D) := [b_lo_1_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_1`. -/
 noncomputable def tree_lo_1 : Tree2DS :=
   (.node 0 ⟨(25527 : Int), 9999⟩
       .cert
@@ -1465,7 +1605,10 @@ theorem hbatches_lo_1 : ∀ b ∈ batches_lo_1, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_1 : checkTree2DStream batches_lo_1 root2_H_HL tree_lo_1 = true := by decide +kernel
 theorem hroot_lo_1 : checkCornerRoot2DB cfgLo_H_HL_1 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_1`. -/
 noncomputable def batches_hi_1 : List (List Leaf2D) := [b_hi_1_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_1`. -/
 noncomputable def tree_hi_1 : Tree2DS :=
   (.node 0 ⟨(25527 : Int), 9999⟩
       (.node 1 ⟨(9967 : Int), 3999⟩
@@ -1488,7 +1631,10 @@ theorem hbatches_hi_1 : ∀ b ∈ batches_hi_1, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_1 : checkTree2DStream batches_hi_1 root2_H_HL tree_hi_1 = true := by decide +kernel
 theorem hroot_hi_1 : checkCornerRoot2DB cfgHi_H_HL_1 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_2`. -/
 noncomputable def batches_lo_2 : List (List Leaf2D) := [b_lo_2_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_2`. -/
 noncomputable def tree_lo_2 : Tree2DS :=
   (.node 0 ⟨(12927 : Int), 4999⟩
       .cert
@@ -1499,7 +1645,10 @@ theorem hbatches_lo_2 : ∀ b ∈ batches_lo_2, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_2 : checkTree2DStream batches_lo_2 root2_H_HL tree_lo_2 = true := by decide +kernel
 theorem hroot_lo_2 : checkCornerRoot2DB cfgLo_H_HL_2 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_2`. -/
 noncomputable def batches_hi_2 : List (List Leaf2D) := [b_hi_2_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_2`. -/
 noncomputable def tree_hi_2 : Tree2DS :=
   (.node 0 ⟨(12927 : Int), 4999⟩
       .cert
@@ -1510,7 +1659,10 @@ theorem hbatches_hi_2 : ∀ b ∈ batches_hi_2, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_2 : checkTree2DStream batches_hi_2 root2_H_HL tree_hi_2 = true := by decide +kernel
 theorem hroot_hi_2 : checkCornerRoot2DB cfgHi_H_HL_2 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_3`. -/
 noncomputable def batches_lo_3 : List (List Leaf2D) := [b_lo_3_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_3`. -/
 noncomputable def tree_lo_3 : Tree2DS :=
   (.node 0 ⟨(12927 : Int), 4999⟩
       .cert
@@ -1521,7 +1673,10 @@ theorem hbatches_lo_3 : ∀ b ∈ batches_lo_3, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_3 : checkTree2DStream batches_lo_3 root2_H_HL tree_lo_3 = true := by decide +kernel
 theorem hroot_lo_3 : checkCornerRoot2DB cfgLo_H_HL_3 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_3`. -/
 noncomputable def batches_hi_3 : List (List Leaf2D) := [b_hi_3_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_3`. -/
 noncomputable def tree_hi_3 : Tree2DS :=
   (.node 0 ⟨(12927 : Int), 4999⟩
       .cert
@@ -1532,7 +1687,10 @@ theorem hbatches_hi_3 : ∀ b ∈ batches_hi_3, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_3 : checkTree2DStream batches_hi_3 root2_H_HL tree_hi_3 = true := by decide +kernel
 theorem hroot_hi_3 : checkCornerRoot2DB cfgHi_H_HL_3 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_4`. -/
 noncomputable def batches_lo_4 : List (List Leaf2D) := [b_lo_4_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_4`. -/
 noncomputable def tree_lo_4 : Tree2DS :=
   (.node 0 ⟨(12927 : Int), 4999⟩
       .cert
@@ -1543,7 +1701,10 @@ theorem hbatches_lo_4 : ∀ b ∈ batches_lo_4, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_4 : checkTree2DStream batches_lo_4 root2_H_HL tree_lo_4 = true := by decide +kernel
 theorem hroot_lo_4 : checkCornerRoot2DB cfgLo_H_HL_4 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_4`. -/
 noncomputable def batches_hi_4 : List (List Leaf2D) := [b_hi_4_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_4`. -/
 noncomputable def tree_hi_4 : Tree2DS :=
   (.node 0 ⟨(12927 : Int), 4999⟩
       .cert
@@ -1554,7 +1715,10 @@ theorem hbatches_hi_4 : ∀ b ∈ batches_hi_4, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_4 : checkTree2DStream batches_hi_4 root2_H_HL tree_hi_4 = true := by decide +kernel
 theorem hroot_hi_4 : checkCornerRoot2DB cfgHi_H_HL_4 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_5`. -/
 noncomputable def batches_lo_5 : List (List Leaf2D) := [b_lo_5_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_5`. -/
 noncomputable def tree_lo_5 : Tree2DS :=
   (.node 0 ⟨(12927 : Int), 4999⟩
       .cert
@@ -1565,7 +1729,10 @@ theorem hbatches_lo_5 : ∀ b ∈ batches_lo_5, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_5 : checkTree2DStream batches_lo_5 root2_H_HL tree_lo_5 = true := by decide +kernel
 theorem hroot_lo_5 : checkCornerRoot2DB cfgLo_H_HL_5 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_5`. -/
 noncomputable def batches_hi_5 : List (List Leaf2D) := [b_hi_5_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_5`. -/
 noncomputable def tree_hi_5 : Tree2DS :=
   .cert
 theorem hbatches_hi_5 : ∀ b ∈ batches_hi_5, checkLeaf2DBatchAnalytic56 cfgHi_H_HL_5 root2_H_HL b =
@@ -1574,7 +1741,10 @@ theorem hbatches_hi_5 : ∀ b ∈ batches_hi_5, checkLeaf2DBatchAnalytic56 cfgHi
 theorem htree_hi_5 : checkTree2DStream batches_hi_5 root2_H_HL tree_hi_5 = true := by decide +kernel
 theorem hroot_hi_5 : checkCornerRoot2DB cfgHi_H_HL_5 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_lo_6`. -/
 noncomputable def batches_lo_6 : List (List Leaf2D) := [b_lo_6_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_lo_6`. -/
 noncomputable def tree_lo_6 : Tree2DS :=
   .cert
 theorem hbatches_lo_6 : ∀ b ∈ batches_lo_6, checkLeaf2DBatchAnalytic56 cfgLo_H_HL_6 root2_H_HL b =
@@ -1583,7 +1753,10 @@ theorem hbatches_lo_6 : ∀ b ∈ batches_lo_6, checkLeaf2DBatchAnalytic56 cfgLo
 theorem htree_lo_6 : checkTree2DStream batches_lo_6 root2_H_HL tree_lo_6 = true := by decide +kernel
 theorem hroot_lo_6 : checkCornerRoot2DB cfgLo_H_HL_6 root2_H_HL = true := by decide +kernel
 
+/-- Batches of interval leaves in certificate order for upstream entry `batches_hi_6`. -/
 noncomputable def batches_hi_6 : List (List Leaf2D) := [b_hi_6_0]
+/-- Subdivision tree indexing batches of two-variable certificate leaves for upstream entry
+`tree_hi_6`. -/
 noncomputable def tree_hi_6 : Tree2DS :=
   .cert
 theorem hbatches_hi_6 : ∀ b ∈ batches_hi_6, checkLeaf2DBatchAnalytic56 cfgHi_H_HL_6 root2_H_HL b =

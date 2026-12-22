@@ -41,40 +41,69 @@ open Kepler.Nli.Engines.LpCompact (SBox56 SJet56 SHess6 SRow012 SRow3 SRow4 SRow
 
 /-! ## 1. Flat Zero-`Option` Jet Structures (`FG`, `FH`, `AJ`, `J3`) — Re-exported from `AnalyticBase56.Core` -/
 
+/-- Six midpoint first-derivative enclosures in edge-coordinate order. -/
 abbrev FG := AnalyticBase56.FG
+/-- Lower-triangular second-derivative enclosures for six coordinates. -/
 abbrev FH := AnalyticBase56.FH
+/-- Value, first derivatives and second derivatives of an analytic jet. -/
 abbrev AJ := AnalyticBase56.AJ
+/-- Value and derivatives for three active coordinates in the tetrahedral computation. -/
 abbrev J3 := AnalyticBase56.J3
 
+/-- Gradient with all six components zero. -/
 abbrev fgZero : FG := AnalyticBase56.fgZero
+/-- Hessian enclosure with every entry zero. -/
 abbrev fhZero : FH := AnalyticBase56.fhZero
+/-- Read a first derivative enclosure at the given edge-coordinate index. -/
 abbrev fgGet := AnalyticBase56.fgGet
+/-- Read a symmetric second-derivative enclosure by its two indices. -/
 abbrev fhGet := AnalyticBase56.fhGet
+/-- Reuse the shared analytic operation `AnalyticBase56.ajToSJet` in the certificate checker. -/
 abbrev ajToSJet := AnalyticBase56.ajToSJet
 
 /-! ## 2. Exact Zero-Skipping Inflation & Core `AJ` Combinators — Re-exported from `AnalyticBase56.Core` -/
 
+/-- Reuse the shared analytic operation `AnalyticBase56.ziAbs` in the certificate checker. -/
 abbrev ziAbsA := AnalyticBase56.ziAbs
+/-- Reuse the shared analytic operation `AnalyticBase56.ziInf` in the certificate checker. -/
 abbrev ziInfA := AnalyticBase56.ziInf
+/-- Reuse the shared analytic operation `AnalyticBase56.ztMul` in the certificate checker. -/
 abbrev ztMulA := AnalyticBase56.ztMul
+/-- Negate all entries in a gradient enclosure. -/
 abbrev fgNeg := AnalyticBase56.fgNeg
+/-- Double all entries in a gradient enclosure. -/
 abbrev fgDbl := AnalyticBase56.fgDbl
+/-- Negate all entries in a Hessian enclosure. -/
 abbrev fhNeg := AnalyticBase56.fhNeg
+/-- Negate an analytic jet componentwise. -/
 abbrev aNeg := AnalyticBase56.aNeg
+/-- Enclose the sum by adding value and derivative enclosures. -/
 abbrev aAdd := AnalyticBase56.aAdd
+/-- Enclose the difference by subtracting value and derivative enclosures. -/
 abbrev aSub := AnalyticBase56.aSub
+/-- Multiply each jet component by the fixed-point coefficient. -/
 abbrev aMulK := AnalyticBase56.aMulK
+/-- Double an analytic jet componentwise. -/
 abbrev aDbl := AnalyticBase56.aDbl
+/-- Enclose the value and gradient over the full box using midpoint derivatives. -/
 abbrev aCalcVBPB := AnalyticBase56.aCalcVBPB
+/-- Reuse the shared analytic operation `AnalyticBase56.meF` in the certificate checker. -/
 abbrev meFA := AnalyticBase56.meF
+/-- Enclose a product jet given whole-box input values and gradient bounds. -/
 abbrev aMulWith := AnalyticBase56.aMulWith
+/-- Compose a jet with a scalar function using its first and second derivative enclosures. -/
 abbrev aUnary := AnalyticBase56.aUnary
+/-- Enclose the reciprocal jet on a strictly positive input range. -/
 abbrev aInvPos := AnalyticBase56.aInvPos
+/-- Enclose the square-root jet if the required interval bounds are available. -/
 abbrev aSqrt := AnalyticBase56.aSqrt
+/-- Enclose the arctangent jet by the second-order chain rule. -/
 abbrev aAtan := AnalyticBase56.aAtan
 
 /-! ## 3. Exact 3-Var `invUps3` & Branch-Free `mulAJ3` / `mulAJ2` / `mulAJ1` -/
 
+/-- Enclose the reciprocal triangular discriminant and its first two derivatives in the three
+incident edge coordinates. -/
 noncomputable def invUps3 (wa wb wc : Nat) (ya yb yc Ya Yb Yc xa xb xc Xa Xb Xc : SI) :
     Option (J3 × SI × SI × SI × SI) :=
   let v := siSubK (siDblK (siDblK (siMul56K xa xb))) (let s := siSubK (siAddK xa xb) xc; siMul56K s s)
@@ -117,6 +146,7 @@ noncomputable def invUps3 (wa wb wc : Nat) (ya yb yc Ya Yb Yc xa xb xc Xa Xb Xc 
   some (j, ziInfA iv (Nat.add gl2 (Nat.shiftRight (Nat.add q2 1) 1)),
         ziInfA j.ga ria, ziInfA j.gb rib, ziInfA j.gc ric)
 
+/-- Multiply analytic jets using the product rule in active coordinates 0, 1, 5. -/
 noncomputable def mulAJ3_015 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
@@ -145,6 +175,7 @@ noncomputable def mulAJ3_015 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa
     siAddK (siMul56K ah.h54 VB) (siMul56K pc PA.g4),
     siAddK (siAddK (siMul56K ah.h55 VB) (siMul56K B.hcc VA)) (siDblK (siMul56K pc PA.g5))⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 0, 2, 4. -/
 noncomputable def mulAJ3_024 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
@@ -173,6 +204,7 @@ noncomputable def mulAJ3_024 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa
     siAddK (siMul56K ah.h54 VB) (siMul56K PA.g5 pc),
     siMul56K ah.h55 VB⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 1, 2, 3. -/
 noncomputable def mulAJ3_123 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
@@ -201,6 +233,7 @@ noncomputable def mulAJ3_123 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa
     siMul56K ah.h54 VB,
     siMul56K ah.h55 VB⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 3, 4, 5. -/
 noncomputable def mulAJ3_345 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa pb pc : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h; let bv := B.v
   ⟨siMul56K av bv,
@@ -229,6 +262,7 @@ noncomputable def mulAJ3_345 (A : AJ) (VA : SI) (PA : FG) (B : J3) (VB : SI) (pa
     siAddK (siAddK (siMul56K ah.h54 VB) (siMul56K B.hcb VA)) (siAddK (siMul56K pc PA.g4) (siMul56K PA.g5 pb)),
     siAddK (siAddK (siMul56K ah.h55 VB) (siMul56K B.hcc VA)) (siDblK (siMul56K pc PA.g5))⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 0, 1. -/
 noncomputable def mulAJ2_01 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siAddK (siMul56K bga av) (siMul56K ag.g0 bv), siAddK (siMul56K bgb av) (siMul56K
@@ -241,6 +275,7 @@ noncomputable def mulAJ2_01 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        siAddK (siMul56K ah.h31 bvb) (siMul56K PA.g3 bpb), siMul56K ah.h32 bvb, siMul56K ah.h33 bvb,
     siAddK (siMul56K ah.h40 bvb) (siMul56K PA.g4 bpa), siAddK (siMul56K ah.h41 bvb) (siMul56K PA.g4 bpb), siMul56K ah.h42 bvb, siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siAddK (siMul56K ah.h50 bvb) (siMul56K PA.g5 bpa), siAddK (siMul56K ah.h51 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h52 bvb, siMul56K ah.h53 bvb, siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 0, 2. -/
 noncomputable def mulAJ2_02 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siAddK (siMul56K bga av) (siMul56K ag.g0 bv), siMul56K ag.g1 bv, siAddK
@@ -254,6 +289,7 @@ noncomputable def mulAJ2_02 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        siMul56K ah.h31 bvb, siAddK (siMul56K ah.h32 bvb) (siMul56K PA.g3 bpb), siMul56K ah.h33 bvb,
     siAddK (siMul56K ah.h40 bvb) (siMul56K PA.g4 bpa), siMul56K ah.h41 bvb, siAddK (siMul56K ah.h42 bvb) (siMul56K PA.g4 bpb), siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siAddK (siMul56K ah.h50 bvb) (siMul56K PA.g5 bpa), siMul56K ah.h51 bvb, siAddK (siMul56K ah.h52 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h53 bvb, siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 0, 4. -/
 noncomputable def mulAJ2_04 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siAddK (siMul56K bga av) (siMul56K ag.g0 bv), siMul56K ag.g1 bv, siMul56K ag.g2
@@ -264,6 +300,7 @@ noncomputable def mulAJ2_04 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        (siMul56K PA.g3 bpa), siMul56K ah.h31 bvb, siMul56K ah.h32 bvb, siMul56K ah.h33 bvb,
     siAddK (siAddK (siMul56K ah.h40 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g0) (siMul56K PA.g4 bpa)), siAddK (siMul56K ah.h41 bvb) (siMul56K bpb PA.g1), siAddK (siMul56K ah.h42 bvb) (siMul56K bpb PA.g2), siAddK (siMul56K ah.h43 bvb) (siMul56K bpb PA.g3), siAddK (siAddK (siMul56K ah.h44 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g4)), siAddK (siMul56K ah.h50 bvb) (siMul56K PA.g5 bpa), siMul56K ah.h51 bvb, siMul56K ah.h52 bvb, siMul56K ah.h53 bvb, siAddK (siMul56K ah.h54 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 0, 5. -/
 noncomputable def mulAJ2_05 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siAddK (siMul56K bga av) (siMul56K ag.g0 bv), siMul56K ag.g1 bv, siMul56K ag.g2
@@ -274,6 +311,7 @@ noncomputable def mulAJ2_05 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        (siMul56K PA.g3 bpa), siMul56K ah.h31 bvb, siMul56K ah.h32 bvb, siMul56K ah.h33 bvb,
     siAddK (siMul56K ah.h40 bvb) (siMul56K PA.g4 bpa), siMul56K ah.h41 bvb, siMul56K ah.h42 bvb, siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siAddK (siAddK (siMul56K ah.h50 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g0) (siMul56K PA.g5 bpa)), siAddK (siMul56K ah.h51 bvb) (siMul56K bpb PA.g1), siAddK (siMul56K ah.h52 bvb) (siMul56K bpb PA.g2), siAddK (siMul56K ah.h53 bvb) (siMul56K bpb PA.g3), siAddK (siMul56K ah.h54 bvb) (siMul56K bpb PA.g4), siAddK (siAddK (siMul56K ah.h55 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g5))⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 1, 2. -/
 noncomputable def mulAJ2_12 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siAddK (siMul56K bga av) (siMul56K ag.g1 bv), siAddK
@@ -287,6 +325,7 @@ noncomputable def mulAJ2_12 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        (siMul56K PA.g3 bpa), siAddK (siMul56K ah.h32 bvb) (siMul56K PA.g3 bpb), siMul56K ah.h33 bvb,
     siMul56K ah.h40 bvb, siAddK (siMul56K ah.h41 bvb) (siMul56K PA.g4 bpa), siAddK (siMul56K ah.h42 bvb) (siMul56K PA.g4 bpb), siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siAddK (siMul56K ah.h51 bvb) (siMul56K PA.g5 bpa), siAddK (siMul56K ah.h52 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h53 bvb, siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 1, 3. -/
 noncomputable def mulAJ2_13 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siAddK (siMul56K bga av) (siMul56K ag.g1 bv), siMul56K ag.g2
@@ -300,6 +339,7 @@ noncomputable def mulAJ2_13 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        PA.g3)),
     siMul56K ah.h40 bvb, siAddK (siMul56K ah.h41 bvb) (siMul56K PA.g4 bpa), siMul56K ah.h42 bvb, siAddK (siMul56K ah.h43 bvb) (siMul56K PA.g4 bpb), siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siAddK (siMul56K ah.h51 bvb) (siMul56K PA.g5 bpa), siMul56K ah.h52 bvb, siAddK (siMul56K ah.h53 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 1, 5. -/
 noncomputable def mulAJ2_15 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siAddK (siMul56K bga av) (siMul56K ag.g1 bv), siMul56K ag.g2
@@ -310,6 +350,7 @@ noncomputable def mulAJ2_15 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        (siMul56K ah.h31 bvb) (siMul56K PA.g3 bpa), siMul56K ah.h32 bvb, siMul56K ah.h33 bvb,
     siMul56K ah.h40 bvb, siAddK (siMul56K ah.h41 bvb) (siMul56K PA.g4 bpa), siMul56K ah.h42 bvb, siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siAddK (siMul56K ah.h50 bvb) (siMul56K bpb PA.g0), siAddK (siAddK (siMul56K ah.h51 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g1) (siMul56K PA.g5 bpa)), siAddK (siMul56K ah.h52 bvb) (siMul56K bpb PA.g2), siAddK (siMul56K ah.h53 bvb) (siMul56K bpb PA.g3), siAddK (siMul56K ah.h54 bvb) (siMul56K bpb PA.g4), siAddK (siAddK (siMul56K ah.h55 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g5))⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 2, 3. -/
 noncomputable def mulAJ2_23 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siAddK (siMul56K bga av) (siMul56K ag.g2
@@ -323,6 +364,7 @@ noncomputable def mulAJ2_23 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        PA.g3)),
     siMul56K ah.h40 bvb, siMul56K ah.h41 bvb, siAddK (siMul56K ah.h42 bvb) (siMul56K PA.g4 bpa), siAddK (siMul56K ah.h43 bvb) (siMul56K PA.g4 bpb), siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siAddK (siMul56K ah.h52 bvb) (siMul56K PA.g5 bpa), siAddK (siMul56K ah.h53 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 2, 4. -/
 noncomputable def mulAJ2_24 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siAddK (siMul56K bga av) (siMul56K ag.g2
@@ -333,6 +375,7 @@ noncomputable def mulAJ2_24 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        siMul56K ah.h31 bvb, siAddK (siMul56K ah.h32 bvb) (siMul56K PA.g3 bpa), siMul56K ah.h33 bvb,
     siAddK (siMul56K ah.h40 bvb) (siMul56K bpb PA.g0), siAddK (siMul56K ah.h41 bvb) (siMul56K bpb PA.g1), siAddK (siAddK (siMul56K ah.h42 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g2) (siMul56K PA.g4 bpa)), siAddK (siMul56K ah.h43 bvb) (siMul56K bpb PA.g3), siAddK (siAddK (siMul56K ah.h44 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g4)), siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siAddK (siMul56K ah.h52 bvb) (siMul56K PA.g5 bpa), siMul56K ah.h53 bvb, siAddK (siMul56K ah.h54 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 3, 4. -/
 noncomputable def mulAJ2_34 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siAddK (siMul56K bga
@@ -344,6 +387,7 @@ noncomputable def mulAJ2_34 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        PA.g3)),
     siAddK (siMul56K ah.h40 bvb) (siMul56K bpb PA.g0), siAddK (siMul56K ah.h41 bvb) (siMul56K bpb PA.g1), siAddK (siMul56K ah.h42 bvb) (siMul56K bpb PA.g2), siAddK (siAddK (siMul56K ah.h43 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g3) (siMul56K PA.g4 bpa)), siAddK (siAddK (siMul56K ah.h44 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g4)), siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siMul56K ah.h52 bvb, siAddK (siMul56K ah.h53 bvb) (siMul56K PA.g5 bpa), siAddK (siMul56K ah.h54 bvb) (siMul56K PA.g5 bpb), siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 3, 5. -/
 noncomputable def mulAJ2_35 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siAddK (siMul56K bga
@@ -355,6 +399,7 @@ noncomputable def mulAJ2_35 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        PA.g3)),
     siMul56K ah.h40 bvb, siMul56K ah.h41 bvb, siMul56K ah.h42 bvb, siAddK (siMul56K ah.h43 bvb) (siMul56K PA.g4 bpa), siMul56K ah.h44 bvb, siAddK (siMul56K ah.h50 bvb) (siMul56K bpb PA.g0), siAddK (siMul56K ah.h51 bvb) (siMul56K bpb PA.g1), siAddK (siMul56K ah.h52 bvb) (siMul56K bpb PA.g2), siAddK (siAddK (siMul56K ah.h53 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g3) (siMul56K PA.g5 bpa)), siAddK (siMul56K ah.h54 bvb) (siMul56K bpb PA.g4), siAddK (siAddK (siMul56K ah.h55 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g5))⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 4, 5. -/
 noncomputable def mulAJ2_45 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb bhaa bhba bhbb : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siMul56K ag.g3 bv,
@@ -364,6 +409,7 @@ noncomputable def mulAJ2_45 (A : AJ) (VA : SI) (PA : FG) (bv bga bgb bvb bpa bpb
        bvb, siMul56K ah.h33 bvb,
     siAddK (siMul56K ah.h40 bvb) (siMul56K bpa PA.g0), siAddK (siMul56K ah.h41 bvb) (siMul56K bpa PA.g1), siAddK (siMul56K ah.h42 bvb) (siMul56K bpa PA.g2), siAddK (siMul56K ah.h43 bvb) (siMul56K bpa PA.g3), siAddK (siAddK (siMul56K ah.h44 bvb) (siMul56K bhaa VA)) (siDblK (siMul56K bpa PA.g4)), siAddK (siMul56K ah.h50 bvb) (siMul56K bpb PA.g0), siAddK (siMul56K ah.h51 bvb) (siMul56K bpb PA.g1), siAddK (siMul56K ah.h52 bvb) (siMul56K bpb PA.g2), siAddK (siMul56K ah.h53 bvb) (siMul56K bpb PA.g3), siAddK (siAddK (siMul56K ah.h54 bvb) (siMul56K bhba VA)) (siAddK (siMul56K bpb PA.g4) (siMul56K PA.g5 bpa)), siAddK (siAddK (siMul56K ah.h55 bvb) (siMul56K bhbb VA)) (siDblK (siMul56K bpb PA.g5))⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 0. -/
 noncomputable def mulAJ1_0 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siAddK (siMul56K bg av) (siMul56K ag.g0 bv), siMul56K ag.g1 bv, siMul56K ag.g2
@@ -374,6 +420,7 @@ noncomputable def mulAJ1_0 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) :
        (siMul56K PA.g3 bp), siMul56K ah.h31 bvb, siMul56K ah.h32 bvb, siMul56K ah.h33 bvb,
     siAddK (siMul56K ah.h40 bvb) (siMul56K PA.g4 bp), siMul56K ah.h41 bvb, siMul56K ah.h42 bvb, siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siAddK (siMul56K ah.h50 bvb) (siMul56K PA.g5 bp), siMul56K ah.h51 bvb, siMul56K ah.h52 bvb, siMul56K ah.h53 bvb, siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 1. -/
 noncomputable def mulAJ1_1 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siAddK (siMul56K bg av) (siMul56K ag.g1 bv), siMul56K ag.g2
@@ -384,6 +431,7 @@ noncomputable def mulAJ1_1 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) :
        (siMul56K ah.h31 bvb) (siMul56K PA.g3 bp), siMul56K ah.h32 bvb, siMul56K ah.h33 bvb,
     siMul56K ah.h40 bvb, siAddK (siMul56K ah.h41 bvb) (siMul56K PA.g4 bp), siMul56K ah.h42 bvb, siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siAddK (siMul56K ah.h51 bvb) (siMul56K PA.g5 bp), siMul56K ah.h52 bvb, siMul56K ah.h53 bvb, siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 2. -/
 noncomputable def mulAJ1_2 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siAddK (siMul56K bg av) (siMul56K ag.g2
@@ -394,6 +442,7 @@ noncomputable def mulAJ1_2 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) :
        siMul56K ah.h31 bvb, siAddK (siMul56K ah.h32 bvb) (siMul56K PA.g3 bp), siMul56K ah.h33 bvb,
     siMul56K ah.h40 bvb, siMul56K ah.h41 bvb, siAddK (siMul56K ah.h42 bvb) (siMul56K PA.g4 bp), siMul56K ah.h43 bvb, siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siAddK (siMul56K ah.h52 bvb) (siMul56K PA.g5 bp), siMul56K ah.h53 bvb, siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 3. -/
 noncomputable def mulAJ1_3 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siAddK (siMul56K bg av)
@@ -404,6 +453,7 @@ noncomputable def mulAJ1_3 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) :
        siAddK (siAddK (siMul56K ah.h33 bvb) (siMul56K bh VA)) (siDblK (siMul56K bp PA.g3)),
     siMul56K ah.h40 bvb, siMul56K ah.h41 bvb, siMul56K ah.h42 bvb, siAddK (siMul56K ah.h43 bvb) (siMul56K PA.g4 bp), siMul56K ah.h44 bvb, siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siMul56K ah.h52 bvb, siAddK (siMul56K ah.h53 bvb) (siMul56K PA.g5 bp), siMul56K ah.h54 bvb, siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 4. -/
 noncomputable def mulAJ1_4 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siMul56K ag.g3 bv,
@@ -413,6 +463,7 @@ noncomputable def mulAJ1_4 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) :
        bvb, siMul56K ah.h33 bvb,
     siAddK (siMul56K ah.h40 bvb) (siMul56K bp PA.g0), siAddK (siMul56K ah.h41 bvb) (siMul56K bp PA.g1), siAddK (siMul56K ah.h42 bvb) (siMul56K bp PA.g2), siAddK (siMul56K ah.h43 bvb) (siMul56K bp PA.g3), siAddK (siAddK (siMul56K ah.h44 bvb) (siMul56K bh VA)) (siDblK (siMul56K bp PA.g4)), siMul56K ah.h50 bvb, siMul56K ah.h51 bvb, siMul56K ah.h52 bvb, siMul56K ah.h53 bvb, siAddK (siMul56K ah.h54 bvb) (siMul56K PA.g5 bp), siMul56K ah.h55 bvb⟩⟩
 
+/-- Multiply analytic jets using the product rule in active coordinates 5. -/
 noncomputable def mulAJ1_5 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) : AJ :=
   let av := A.v; let ag := A.g; let ah := A.h
   ⟨siMul56K av bv, ⟨siMul56K ag.g0 bv, siMul56K ag.g1 bv, siMul56K ag.g2 bv, siMul56K ag.g3 bv,
@@ -424,10 +475,12 @@ noncomputable def mulAJ1_5 (A : AJ) (VA : SI) (PA : FG) (bv bg bvb bp bh : SI) :
 
 /-! ## 4. Analytic `dx_0..dx_5` and `Delta` -/
 
+/-- Enclose the discriminant partial derivative opposite the first squared edge. -/
 @[inline] noncomputable def mkDxV (x1 x2 x3 x4 x5 x6 S : SI) : SI :=
   siAddK (siMul56K (siSubK x5 x3) (siSubK x2 x6))
     (siMul56K x1 (siSubK (siSubK S (siDblK x1)) (siAddK (siDblK x4) x4)))
 
+/-- Enclose the determinant partial derivative in squared coordinate 0. -/
 noncomputable def mkDx0A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
     _y10 _y20 _y21 y30 y31 y32 _y40 y41 y42 y43 _y50 y51 y52 y53 _y54 : SI) : AJ :=
   let v := mkDxV x3 x2 x4 x0 x5 x1 S
@@ -450,6 +503,7 @@ noncomputable def mkDx0A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        .zero, y41, siNegK y42, y43, siDblK D4,
        .zero, siNegK y51, y52, y53, .zero, siDblK D5⟩⟩
 
+/-- Enclose the determinant partial derivative in squared coordinate 1. -/
 noncomputable def mkDx1A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
     _y10 _y20 _y21 y30 _y31 y32 y40 y41 y42 y43 y50 _y51 y52 _y53 y54 : SI) : AJ :=
   let v := mkDxV x4 x0 x5 x1 x3 x2 S
@@ -472,6 +526,7 @@ noncomputable def mkDx1A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        y40, siNegK (siDblK y41), y42, y43, siSubK (siDblK D4) (siDblK (siDblK (siDblK X4))),
        siNegK y50, .zero, y52, .zero, y54, siDblK D5⟩⟩
 
+/-- Enclose the determinant partial derivative in squared coordinate 2. -/
 noncomputable def mkDx2A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
     _y10 _y20 _y21 y30 y31 _y32 y40 y41 _y42 _y43 y50 y51 y52 y53 y54 : SI) : AJ :=
   let v := mkDxV x5 x0 x4 x2 x3 x1 S
@@ -494,6 +549,7 @@ noncomputable def mkDx2A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        siNegK y40, y41, .zero, .zero, siDblK D4,
        y50, y51, siNegK (siDblK y52), y53, y54, siSubK (siDblK D5) (siDblK (siDblK (siDblK X5)))⟩⟩
 
+/-- Enclose the determinant partial derivative in squared coordinate 3. -/
 noncomputable def mkDx3A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
     y10 y20 y21 y30 _y31 _y32 y40 y41 _y42 _y43 y50 _y51 y52 _y53 y54 : SI) : AJ :=
   let v := mkDxV x0 x1 x2 x3 x4 x5 S
@@ -516,6 +572,7 @@ noncomputable def mkDx3A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        y40, y41, .zero, .zero, siDblK D4,
        y50, .zero, y52, .zero, siNegK y54, siDblK D5⟩⟩
 
+/-- Enclose the determinant partial derivative in squared coordinate 4. -/
 noncomputable def mkDx4A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
     y10 y20 y21 y30 y31 _y32 _y40 y41 _y42 _y43 _y50 y51 y52 y53 _y54 : SI) : AJ :=
   let v := mkDxV x1 x2 x0 x4 x5 x3 S
@@ -538,6 +595,7 @@ noncomputable def mkDx4A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        .zero, siNegK (siDblK y41), .zero, .zero, siDblK D4,
        .zero, y51, y52, siNegK y53, .zero, siDblK D5⟩⟩
 
+/-- Enclose the determinant partial derivative in squared coordinate 5. -/
 noncomputable def mkDx5A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 S
     y10 y20 y21 y30 _y31 y32 _y40 y41 y42 y43 _y50 _y51 y52 _y53 _y54 : SI) : AJ :=
   let v := mkDxV x2 x0 x1 x5 x3 x4 S
@@ -560,6 +618,7 @@ noncomputable def mkDx5A (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5 
        .zero, y41, y42, siNegK y43, siDblK D4,
        .zero, .zero, siNegK (siDblK y52), .zero, .zero, siDblK D5⟩⟩
 
+/-- Assemble the tetrahedral discriminant jet from the edge intervals and derivative bounds. -/
 noncomputable def mkDeltaA (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X5
     dx0v dx1v dx2v dx3v dx4v dx5v
     y10 y20 y21 y30 y31 y32 y40 y41 y42 y43 y50 y51 y52 y53 y54 : SI) : AJ :=
@@ -595,20 +654,35 @@ noncomputable def mkDeltaA (y0 y1 y2 y3 y4 y5 x0 x1 x2 x3 x4 x5 X0 X1 X2 X3 X4 X
 
 /-! ## 5. Exact `oxLit7` Constants & Möbius-Cancelled Dihedral Helper -/
 
+/-- Fixed-point enclosure of half of π. -/
 abbrev aPi2 : SI := AnalyticBase56.siPi2
+/-- Fixed-point enclosure of a quarter of π. -/
 abbrev aPi4 : SI := AnalyticBase56.siPi4
+/-- Fixed-point enclosure of eight times the packing constant mm1. -/
 abbrev a8Mm1 : SI := AnalyticBase56.si8Mm1
+/-- Fixed-point enclosure of four times mm1 divided by π. -/
 abbrev a4Mm1Pi : SI := AnalyticBase56.si4Mm1Pi
+/-- Fixed-point enclosure of the constant coefficient in the cutoff function. -/
 abbrev aGchi0 : SI := AnalyticBase56.siGchi0
+/-- Fixed-point enclosure of the linear coefficient in the cutoff function. -/
 abbrev aGchi1 : SI := AnalyticBase56.siGchi1
+/-- Fixed-point interval containing exactly one. -/
 abbrev aOne : SI := AnalyticBase56.siOne
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `aC1_12`. -/
 noncomputable def aC1_12 : SI := siPackQR56K ⟨1, 11⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `aC63_25`. -/
 noncomputable def aC63_25 : SI := siPackQR56K ⟨63, 24⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `aCHalf`. -/
 noncomputable def aCHalf : SI := siPackQR56K ⟨1, 1⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `aC63_50`. -/
 noncomputable def aC63_50 : SI := siPackQR56K ⟨63, 49⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `aCBump`. -/
 noncomputable def aCBump : SI := siPackQR56K ⟨125000, 106928⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `aC2hP`. -/
 noncomputable def aC2hP : SI := siPackQR56K ⟨6627, 2499⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `aC2hMHi`. -/
 noncomputable def aC2hMHi : SI := siPackQR56K ⟨15397, 6249⟩
+/-- Fixed-point interval containing exactly two. -/
 abbrev aCTwo : SI := AnalyticBase56.siTwo
 
 /-- Möbius-cancelled dihedral jet `dihYPerm k` using `sD` (`sqrt Delta`), `sD_vb`, `sD_pb`, and `dx_opp`:
@@ -624,6 +698,8 @@ noncomputable def mulByYk (k : Nat) (Yk yk : SI) (A : AJ) (VA : SI) (PA : FG) : 
   | 4 => mulAJ1_4 A VA PA yk aOne Yk aOne .zero
   | _ => mulAJ1_5 A VA PA yk aOne Yk aOne .zero
 
+/-- Evaluate a dihedral jet using the scaled discriminant root and the certificate's Möbius
+branch. -/
 noncomputable def evalDihMobius (box : SBox56) (k : Nat) (yk Yk : SI) (sD : AJ) (sD_vb : SI) (sD_pb : FG)
     (dxOpp : AJ) (sm : Nat) : Option AJ :=
   let den0 := mulByYk k Yk yk (aDbl sD) (siDblK sD_vb) (fgDbl sD_pb)
@@ -1011,6 +1087,8 @@ noncomputable def evalRestDerivBallAJ (axis : Fin 6) (cfg : RestFormulaCfg) (cBa
 
 /-! ## 7. Spec Descriptor & Drop-In `checkRestTreeAnalytic56` -/
 
+/-- Select a gamma-four score, its derivative, or the corresponding score with a ball
+correction. -/
 inductive RestAnalyticSpec where
   | gamma4 (cfg : RestFormulaCfg)
   | deriv (axis : Fin 6) (cfg : RestFormulaCfg)
@@ -1018,6 +1096,7 @@ inductive RestAnalyticSpec where
   | derivBall (axis : Fin 6) (cfg : RestFormulaCfg) (cBall : QR)
   | dag (mk : Nat → List QR → List (NNode 6))
 
+/-- Evaluate the selected rest inequality as a fixed-point interval jet on the working box. -/
 noncomputable def RestAnalyticSpec.eval (sp : RestAnalyticSpec) (tags : Nat) (sqrts : List QR) (box : SBox56) :
     Option SJet56 :=
   match sp with
@@ -1027,6 +1106,7 @@ noncomputable def RestAnalyticSpec.eval (sp : RestAnalyticSpec) (tags : Nat) (sq
   | .derivBall axis cfg cBall => Option.map (ajToSJet box) (evalRestDerivBallAJ axis cfg cBall tags sqrts box)
   | .dag mk => sEvalRoot56 true oxLit7S56 box (mk tags sqrts)
 
+/-- Check the selected residual inequality on a terminal box. -/
 noncomputable def checkRestLeafAnalytic56 (sp : RestAnalyticSpec) (cur : CBox6) : RestTree → Bool
   | .k2t tags sqrts =>
       Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -1048,6 +1128,7 @@ noncomputable def checkRestLeafAnalytic56 (sp : RestAnalyticSpec) (cur : CBox6) 
          | none => false)
   | _ => false
 
+/-- Check reduction to a face by a sign bound on a partial derivative. -/
 noncomputable def checkRestMonoStepAnalytic56 (sp : RestAnalyticSpec)
     (cur : CBox6) (dim : Fin 6) (toHi : Bool) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -1056,6 +1137,7 @@ noncomputable def checkRestMonoStepAnalytic56 (sp : RestAnalyticSpec)
      | some root => sCheckMonoDir56 box root dim toHi
      | none => false)
 
+/-- Check reduction to both faces by coordinate concavity. -/
 noncomputable def checkRestConcaveStepAnalytic56 (sp : RestAnalyticSpec)
     (cur : CBox6) (dim : Fin 6) (tags : Nat) (sqrts : List QR) : Bool :=
   Bool.casesOn (boxValidB cur.lo cur.hi) false
@@ -1064,6 +1146,7 @@ noncomputable def checkRestConcaveStepAnalytic56 (sp : RestAnalyticSpec)
      | some root => sCheckConcave56 box root dim
      | none => false)
 
+/-- Replay the interval subdivision tree for the residual inequalities. -/
 noncomputable def checkRestTreeAnalytic56
     (specs : List RestAnalyticSpec)
     (cgs : List CornerGuardKind)

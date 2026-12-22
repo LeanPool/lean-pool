@@ -22,16 +22,23 @@ open Kepler.Nli.Engines.LpCompact
 open Kepler.Nli.Engines.RestCompact
 
 
+/-- Expression node with one active index in the IXPOTPA DAG. -/
 noncomputable def mk1 (k : Nat) : NNode 6 := mk2 1 k 0
 
 /-! ## Pure-`SI` 3-Var Analytic `SJet56` Evaluator for `etaY^2 > 1.34^2` on coords `(0, 1, 5)` -/
 
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `ixC2500`. -/
 noncomputable def ixC2500 : SI := siPackQR56K ⟨2500, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `ixC4489`. -/
 noncomputable def ixC4489 : SI := siPackQR56K ⟨4489, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `ixC8978`. -/
 noncomputable def ixC8978 : SI := siPackQR56K ⟨8978, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `ixC3`. -/
 noncomputable def ixC3 : SI := siPackQR56K ⟨3, 0⟩
+/-- Fixed-point interval used in exact bound arithmetic for upstream entry `ixC4`. -/
 noncomputable def ixC4 : SI := siPackQR56K ⟨4, 0⟩
 
+/-- Evaluate the squared circumradius comparison as a three-variable interval jet. -/
 noncomputable def evalIxEtaAJ (box : SBox56) : SJet56 :=
   let y0 := box.c.c0; let y1 := box.c.c1; let y2 := box.c.c5
   let Y0 := ziInfA y0 box.w.w0; let Y1 := ziInfA y1 box.w.w1; let Y2 := ziInfA y2 box.w.w5
@@ -54,6 +61,7 @@ noncomputable def evalIxEtaAJ (box : SBox56) : SJet56 :=
      .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero, .zero,
      hijOf Y2 Y0 X1, hijOf Y2 Y1 X0, .zero, .zero, .zero, hiiOf X2 X0 X1⟩⟩
 
+/-- Replay the IXPOTPA disjunctive certificate on a rational box. -/
 noncomputable def checkIxDisjTree (m1 : Bool) (cC : QR) (symPairs : List (Fin 6 × Fin 6)) :
     CBox6 → LpTreeL2Plus → Bool
   | cur, .disj 0 (.k2t _ sqrts) =>
@@ -82,6 +90,7 @@ theorem checkIx_bisect_eq {m1 : Bool} {cC : QR} {symPairs : List (Fin 6 × Fin 6
   simp only [checkIxDisjTree, Bool.and_eq_true]
   exact ⟨⟨(Bool.and_eq_true _ _).mp hc, hl⟩, hr⟩
 
+/-- Expression nodes for the squared circumradius comparison in the IXPOTPA certificate. -/
 noncomputable def mk_eta (_tags : Nat) (_sqrts : List QR) : List (NNode 6) := [
     mk1 0,
     mk2 4 0 0,

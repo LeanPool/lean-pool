@@ -18,6 +18,8 @@ namespace Kepler.Text.LP.DenseCore.Fleet.MxB04
 
 open Kepler.Text.LP.DenseCore.Core
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_G09_217482711620`. -/
 @[expose] noncomputable def L_G09_217482711620 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6, 7], [5, 4, 3], [1, 0, 7], [5, 3, 8], [8, 3, 2], [8, 2, 9], [9, 2, 10], [10, 2, 1], [10, 1, 7], [10, 7, 11], [11, 7, 6], [6, 5, 12], [12, 5, 8], [12, 8, 9], [9, 10, 11], [12, 9, 11], [11, 6, 12]]
 private noncomputable def lf_G09_217482711620_0 : DenseTreeCertC :=
   .leaf false 3 [.r20 0 924, .r19 0 18, .r22 0 5803, .r20 1 924, .r19 1 18, .r22 1 5803, .r20 2 924,
@@ -1971,10 +1973,14 @@ private theorem okC_G09_217482711620 : checkDenseTreeC L_G09_217482711620 certC_
     decide +kernel) sp_G09_217482711620_60 sp_G09_217482711620_61 sp_G09_217482711620_62
     sp_G09_217482711620_63 sp_G09_217482711620_64 sp_G09_217482711620_65 sp_G09_217482711620_66
     sp_G09_217482711620_67 sp_G09_217482711620_68 sp_G09_217482711620_69 sp_G09_217482711620_70))
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_G09_217482711620`. -/
 noncomputable def cert_G09_217482711620 : DenseTreeCert := certC_G09_217482711620.toDenseTreeCert
 theorem ok_G09_217482711620 : checkDenseTree L_G09_217482711620 cert_G09_217482711620 = true :=
   checkDenseTreeC_sound L_G09_217482711620 certC_G09_217482711620 okC_G09_217482711620
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_G10_215863975889`. -/
 @[expose] noncomputable def L_G10_215863975889 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5], [5, 4, 3], [5, 3, 6], [6, 3, 2], [6, 2, 7], [7, 2, 8], [8, 2, 1], [8, 1, 9], [9, 1, 0], [9, 0, 10], [10, 0, 5], [10, 5, 11], [11, 5, 6], [11, 6, 7], [11, 7, 12], [12, 7, 8], [12, 8, 9], [12, 9, 10], [10, 11, 12]]
 private noncomputable def lf_G10_215863975889_0 : DenseTreeCertC :=
   .leaf false 4 [.r20 0 6872, .r18 0 2423, .r22 0 43180, .r20 1 6872, .r18 1 2423, .r22 1 43180, .r2
@@ -2497,10 +2503,14 @@ private theorem qp_G10_215863975889_12 : checkDenseFace fsq_G10_215863975889_12
     fps_G10_215863975889_4 fps_G10_215863975889_5 fps_G10_215863975889_6 fps_G10_215863975889_7
     fps_G10_215863975889_8 fps_G10_215863975889_9 fps_G10_215863975889_10 fps_G10_215863975889_11
 private noncomputable def certC_G10_215863975889 : DenseTreeCertC := qc_G10_215863975889_12
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_G10_215863975889`. -/
 noncomputable def cert_G10_215863975889 : DenseTreeCert := certC_G10_215863975889.toDenseTreeCert
 theorem ok_G10_215863975889 : checkDenseTree L_G10_215863975889 cert_G10_215863975889 = true :=
   qp_G10_215863975889_12
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_G11_34970074286`. -/
 @[expose] noncomputable def L_G11_34970074286 : List (List Nat) := [[0, 1, 2, 3, 4], [0, 4, 5, 6], [5, 4, 3], [1, 0, 7], [7, 0, 6], [5, 3, 8], [8, 3, 2], [8, 2, 9], [9, 2, 10], [10, 2, 1], [10, 1, 7], [6, 5, 11], [11, 5, 8], [7, 6, 12], [12, 6, 11], [11, 8, 9], [10, 7, 12], [9, 10, 12], [12, 11, 9]]
 private noncomputable def lf_G11_34970074286_0 : DenseTreeCertC :=
   .leaf false 4 [.r20 0 7091, .r18 0 2182, .r22 0 44552, .r2 1 820, .r20 1 7442, .r18 1 1794, .r22 1
@@ -5614,10 +5624,13 @@ private theorem qp_G11_34970074286_82 : checkDenseFace fsq_G11_34970074286_82
     (by decide +kernel) qp_G11_34970074286_31 qp_G11_34970074286_43 qp_G11_34970074286_55
     qp_G11_34970074286_67 qp_G11_34970074286_81
 private noncomputable def certC_G11_34970074286 : DenseTreeCertC := qc_G11_34970074286_82
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_G11_34970074286`. -/
 noncomputable def cert_G11_34970074286 : DenseTreeCert := certC_G11_34970074286.toDenseTreeCert
 theorem ok_G11_34970074286 : checkDenseTree L_G11_34970074286 cert_G11_34970074286 = true :=
   qp_G11_34970074286_82
 
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry `graphs`. -/
 @[expose] noncomputable def graphs : List (List (List Nat)) := [L_G09_217482711620, L_G10_215863975889, L_G11_34970074286]
 
 end Kepler.Text.LP.DenseCore.Fleet.MxB04

@@ -18,6 +18,8 @@ namespace Kepler.Text.LP.DenseCore.Fleet.MxB02
 
 open Kepler.Text.LP.DenseCore.Core
 
+/-- Graph face cycles in the order used by the certificate for upstream entry
+`L_G04_50803004532`. -/
 @[expose] noncomputable def L_G04_50803004532 : List (List Nat) := [[0, 1, 2, 3], [0, 3, 4], [4, 3, 5], [5, 3, 2], [5, 2, 6], [6, 2, 7], [7, 2, 1], [7, 1, 8], [8, 1, 9], [9, 1, 0], [9, 0, 4, 10], [10, 4, 11], [11, 4, 5], [8, 9, 10], [11, 5, 6], [11, 6, 12], [12, 6, 7], [12, 7, 8], [12, 8, 10], [10, 11, 12]]
 private noncomputable def lf_G04_50803004532_0 : DenseTreeCertC :=
   .leaf false 6 [.r20 0 699679, .r18 0 228554, .r22 0 4396216, .r2 1 494283, .r20 1 781425, .r18 1
@@ -2951,10 +2953,13 @@ private theorem qp_G04_50803004532_57 : checkDenseFace fsq_G04_50803004532_57
     (by decide +kernel) fps_G04_50803004532_0 qp_G04_50803004532_41 fps_G04_50803004532_42
     fps_G04_50803004532_43 qp_G04_50803004532_56
 private noncomputable def certC_G04_50803004532 : DenseTreeCertC := qc_G04_50803004532_57
+/-- Exact linear-programming certificate for infeasibility for upstream entry
+`cert_G04_50803004532`. -/
 noncomputable def cert_G04_50803004532 : DenseTreeCert := certC_G04_50803004532.toDenseTreeCert
 theorem ok_G04_50803004532 : checkDenseTree L_G04_50803004532 cert_G04_50803004532 = true :=
   qp_G04_50803004532_57
 
+/-- Graphs in this certificate batch, each given by its face cycles for upstream entry `graphs`. -/
 @[expose] noncomputable def graphs : List (List (List Nat)) := [L_G04_50803004532]
 
 end Kepler.Text.LP.DenseCore.Fleet.MxB02

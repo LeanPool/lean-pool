@@ -51,11 +51,14 @@ open scoped Topology BigOperators
 
 /-! ## 1. Elementary `Nat` / `Int` / `ℝ` Fixed-Point Lemmas (`2^56`) -/
 
+/-- Interpret the encoded numerator and positive denominator as a rational number. -/
 def qrToQ (q : QR) : ℚ := (q.n : ℚ) / ((q.d : ℚ) + 1)
 
+/-- Every coordinate lies between its rational box endpoints interpreted as reals. -/
 def boxMemV2 (b : CBox6) (x : Fin 6 → ℝ) : Prop :=
   ∀ i : Fin 6, (qrToQ (b.lo i) : ℝ) ≤ x i ∧ x i ≤ (qrToQ (b.hi i) : ℝ)
 
+/-- Coordinatewise real midpoint of the rational certificate box. -/
 noncomputable def boxMidV2 (b : CBox6) : Fin 6 → ℝ :=
   fun i => (qrToQ (qrMid (b.lo i) (b.hi i)) : ℝ)
 
@@ -211,6 +214,7 @@ theorem qrRad_toQ_v2 (a b : QR) :
 
 /-! ## 2. Real Membership `siMem` & All `SI` Arithmetic Soundness Lemmas -/
 
+/-- Membership of a real value in the signed fixed-point interval. -/
 def siMem (I : SI) (v : ℝ) : Prop :=
   match I with
   | .zero    => v = 0

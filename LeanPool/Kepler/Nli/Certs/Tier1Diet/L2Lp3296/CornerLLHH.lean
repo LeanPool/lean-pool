@@ -23,9 +23,13 @@ open Kepler.Nli.Tier1Diet.AnalyticExt
 
 /-! ### Stage `CornerLL` (packed) -/
 
+/-- Ordered formulas for the extended analytic evaluator for upstream entry `CornerLL_dags`. -/
 abbrev CornerLL_dags : List ExtAnalyticSpec := [ExtAnalyticSpec.eulerTaum ⟨(313 : Int), 499⟩ ⟨(-77 : Int), 99⟩ (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)]
 
+/-- Six-coordinate rational domain for upstream entry `CornerLL_s0_x0`. -/
 noncomputable def CornerLL_s0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(53 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerLL_s0_t0`. -/
 noncomputable def CornerLL_s0_t0 : LpTreeL2Plus :=
   .bisect 1 ⟨(53 : Int), 24⟩ (
    .bisect 2 ⟨(53 : Int), 24⟩ (
@@ -50,7 +54,10 @@ noncomputable def CornerLL_s0_t0 : LpTreeL2Plus :=
     .monoPin 0 false 0 [⟨(12447445129021 : Int), 999999999999⟩, ⟨(6223722564511 : Int), 499999999999⟩, ⟨(5887545845311 : Int), 499999999999⟩, ⟨(817831059107 : Int), 62499999999⟩] (
      .k2t 0 [⟨(12239786638663 : Int), 999999999999⟩, ⟨(1529973329833 : Int), 124999999999⟩, ⟨(11898528185913 : Int), 999999999999⟩, ⟨(12571785113063 : Int), 999999999999⟩])))
 private theorem CornerLL_s0_h0 : checkLpTreeExt CornerLL_dags (none) [(1, 2)] CornerLL_s0_x0 CornerLL_s0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `CornerLL_s0_x1`. -/
 noncomputable def CornerLL_s0_x1 : CBox6 := ⟨vec6 ⟨(53 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerLL_s0_t1`. -/
 noncomputable def CornerLL_s0_t1 : LpTreeL2Plus :=
   .bisect 1 ⟨(53 : Int), 24⟩ (
    .bisect 2 ⟨(53 : Int), 24⟩ (
@@ -60,14 +67,20 @@ noncomputable def CornerLL_s0_t1 : LpTreeL2Plus :=
     .k2t 0 [⟨(12447445129021 : Int), 999999999999⟩, ⟨(6223722564511 : Int), 499999999999⟩, ⟨(11775084843831 : Int), 999999999999⟩, ⟨(102228930523 : Int), 7812499999⟩]) (
     .k2t 0 [⟨(12810745489627 : Int), 999999999999⟩, ⟨(3202686372407 : Int), 249999999999⟩, ⟨(12137250623223 : Int), 999999999999⟩, ⟨(840659960493 : Int), 62499999999⟩]))
 private theorem CornerLL_s0_h1 : checkLpTreeExt CornerLL_dags (none) [(1, 2)] CornerLL_s0_x1 CornerLL_s0_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `CornerLL_s0_x2`. -/
 noncomputable def CornerLL_s0_x2 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerLL_s0_t2`. -/
 noncomputable def CornerLL_s0_t2 : LpTreeL2Plus :=
   .bisect 0 ⟨(53 : Int), 24⟩ CornerLL_s0_t0 CornerLL_s0_t1
 private theorem CornerLL_s0_h2 : checkLpTreeExt CornerLL_dags (none) [(1, 2)] CornerLL_s0_x2
     CornerLL_s0_t2 = true :=
 
   checkLpTreeExt_bisect_eq CornerLL_s0_x0 CornerLL_s0_x1 (by decide +kernel) CornerLL_s0_h0 CornerLL_s0_h1
+/-- Six-coordinate rational domain for upstream entry `CornerLL_s0_x3`. -/
 noncomputable def CornerLL_s0_x3 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerLL_s0_t3`. -/
 noncomputable def CornerLL_s0_t3 : LpTreeL2Plus :=
   .bisect 2 ⟨(12 : Int), 4⟩ (
    .bisect 0 ⟨(53 : Int), 24⟩ (
@@ -94,14 +107,20 @@ noncomputable def CornerLL_s0_t3 : LpTreeL2Plus :=
      .k2t 0 [⟨(1612113693261 : Int), 124999999999⟩, ⟨(12896909546089 : Int), 999999999999⟩, ⟨(12225161343367 : Int), 999999999999⟩, ⟨(13535360424039 : Int), 999999999999⟩]) (
      .k2t 0 [⟨(6673655621921 : Int), 499999999999⟩, ⟨(13347311243843 : Int), 999999999999⟩, ⟨(12672730798563 : Int), 999999999999⟩, ⟨(13989400594277 : Int), 999999999999⟩])))
 private theorem CornerLL_s0_h3 : checkLpTreeExt CornerLL_dags (none) [(1, 2)] CornerLL_s0_x3 CornerLL_s0_t3 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `CornerLL_s0_x4`. -/
 noncomputable def CornerLL_s0_x4 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerLL_s0_t4`. -/
 noncomputable def CornerLL_s0_t4 : LpTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ CornerLL_s0_t2 CornerLL_s0_t3
 private theorem CornerLL_s0_h4 : checkLpTreeExt CornerLL_dags (none) [(1, 2)] CornerLL_s0_x4
     CornerLL_s0_t4 = true :=
 
   checkLpTreeExt_bisect_eq CornerLL_s0_x2 CornerLL_s0_x3 (by decide +kernel) CornerLL_s0_h2 CornerLL_s0_h3
+/-- Six-coordinate rational domain for upstream entry `CornerLL_s0_x5`. -/
 noncomputable def CornerLL_s0_x5 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerLL_s0_t5`. -/
 noncomputable def CornerLL_s0_t5 : LpTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ (
    .bisect 1 ⟨(12 : Int), 4⟩ (
@@ -136,14 +155,20 @@ noncomputable def CornerLL_s0_t5 : LpTreeL2Plus :=
       .k2t 0 [⟨(3445260344299 : Int), 249999999999⟩, ⟨(13781041377197 : Int), 999999999999⟩, ⟨(2596381086179 : Int), 199999999999⟩, ⟨(14536310889057 : Int), 999999999999⟩]) (
       .k2t 0 [⟨(14104535350021 : Int), 999999999999⟩, ⟨(7052267675011 : Int), 499999999999⟩, ⟨(335637062087 : Int), 24999999999⟩, ⟨(14752364385609 : Int), 999999999999⟩]))))
 private theorem CornerLL_s0_h5 : checkLpTreeExt CornerLL_dags (none) [(1, 2)] CornerLL_s0_x5 CornerLL_s0_t5 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `CornerLL_s0_x6`. -/
 noncomputable def CornerLL_s0_x6 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerLL_s0_t6`. -/
 noncomputable def CornerLL_s0_t6 : LpTreeL2Plus :=
   .bisect 1 ⟨(56 : Int), 24⟩ CornerLL_s0_t4 CornerLL_s0_t5
 private theorem CornerLL_s0_h6 : checkLpTreeExt CornerLL_dags (none) [(1, 2)] CornerLL_s0_x6
     CornerLL_s0_t6 = true :=
 
   checkLpTreeExt_bisect_eq CornerLL_s0_x4 CornerLL_s0_x5 (by decide +kernel) CornerLL_s0_h4 CornerLL_s0_h5
+/-- Six-coordinate rational domain for upstream entry `CornerLL_s0_x7`. -/
 noncomputable def CornerLL_s0_x7 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerLL_s0_t7`. -/
 noncomputable def CornerLL_s0_t7 : LpTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ (
    .bisect 0 ⟨(12 : Int), 4⟩ (
@@ -169,7 +194,10 @@ noncomputable def CornerLL_s0_t7 : LpTreeL2Plus :=
      .k2t 0 [⟨(13547394990919 : Int), 999999999999⟩, ⟨(338684874773 : Int), 24999999999⟩, ⟨(12221174248681 : Int), 999999999999⟩, ⟨(14754888073563 : Int), 999999999999⟩]) (
      .k2t 0 [⟨(1731428748173 : Int), 124999999999⟩, ⟨(2770285997077 : Int), 199999999999⟩, ⟨(6331508737471 : Int), 499999999999⟩, ⟨(7472820981887 : Int), 499999999999⟩])))
 private theorem CornerLL_s0_h7 : checkLpTreeExt CornerLL_dags (none) [(1, 2)] CornerLL_s0_x7 CornerLL_s0_t7 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `CornerLL_s0_x8`. -/
 noncomputable def CornerLL_s0_x8 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerLL_s0_t8`. -/
 noncomputable def CornerLL_s0_t8 : LpTreeL2Plus :=
   .bisect 2 ⟨(56 : Int), 24⟩ (
    .bisect 0 ⟨(12 : Int), 4⟩ (
@@ -195,17 +223,23 @@ noncomputable def CornerLL_s0_t8 : LpTreeL2Plus :=
       .k2t 0 [⟨(7313998315559 : Int), 499999999999⟩, ⟨(14627996631119 : Int), 999999999999⟩, ⟨(6902818958699 : Int), 499999999999⟩, ⟨(3081304480727 : Int), 199999999999⟩])) (
      .k2t 0 [⟨(7410835051463 : Int), 499999999999⟩, ⟨(14821670102927 : Int), 999999999999⟩, ⟨(13506707817007 : Int), 999999999999⟩, ⟨(3205823783217 : Int), 199999999999⟩])))
 private theorem CornerLL_s0_h8 : checkLpTreeExt CornerLL_dags (none) [(1, 2)] CornerLL_s0_x8 CornerLL_s0_t8 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `CornerLL_s0_x9`. -/
 noncomputable def CornerLL_s0_x9 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerLL_s0_t9`. -/
 noncomputable def CornerLL_s0_t9 : LpTreeL2Plus :=
   .bisect 1 ⟨(56 : Int), 24⟩ CornerLL_s0_t7 CornerLL_s0_t8
 private theorem CornerLL_s0_h9 : checkLpTreeExt CornerLL_dags (none) [(1, 2)] CornerLL_s0_x9
     CornerLL_s0_t9 = true :=
 
   checkLpTreeExt_bisect_eq CornerLL_s0_x7 CornerLL_s0_x8 (by decide +kernel) CornerLL_s0_h7 CornerLL_s0_h8
+/-- Six-coordinate rational domain for upstream entry `box_CornerLL`. -/
 noncomputable def box_CornerLL : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩,
     vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 :
     Int), 0⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_CornerLL`. -/
 noncomputable def tree_CornerLL : LpTreeL2Plus :=
   .bisect 0 ⟨(56 : Int), 24⟩ CornerLL_s0_t6 CornerLL_s0_t9
 theorem cert_CornerLL : checkLpTreeExt CornerLL_dags (none) [(1, 2)] box_CornerLL tree_CornerLL =
@@ -224,9 +258,13 @@ open Kepler.Nli.Tier1Diet.AnalyticExt
 
 /-! ### Stage `CornerHH` (packed) -/
 
+/-- Ordered formulas for the extended analytic evaluator for upstream entry `CornerHH_dags`. -/
 abbrev CornerHH_dags : List ExtAnalyticSpec := [ExtAnalyticSpec.eulerTaum ⟨(313 : Int), 499⟩ ⟨(-77 : Int), 99⟩ (vec6 ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩ ⟨(0 : Int), 0⟩)]
 
+/-- Six-coordinate rational domain for upstream entry `CornerHH_s0_x0`. -/
 noncomputable def CornerHH_s0_x0 : CBox6 := ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(56 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerHH_s0_t0`. -/
 noncomputable def CornerHH_s0_t0 : LpTreeL2Plus :=
   .bisect 1 ⟨(56 : Int), 24⟩ (
    .bisect 2 ⟨(56 : Int), 24⟩ (
@@ -262,7 +300,10 @@ noncomputable def CornerHH_s0_t0 : LpTreeL2Plus :=
       .k2t 0 [⟨(16789626342191 : Int), 999999999999⟩, ⟨(1049351646387 : Int), 62499999999⟩, ⟨(15195845145971 : Int), 999999999999⟩, ⟨(1824470870473 : Int), 99999999999⟩]) (
       .k2t 0 [⟨(3440941700677 : Int), 199999999999⟩, ⟨(8602354251693 : Int), 499999999999⟩, ⟨(15729814780671 : Int), 999999999999⟩, ⟨(9281391548937 : Int), 499999999999⟩]))))
 private theorem CornerHH_s0_h0 : checkLpTreeExt CornerHH_dags (none) [(1, 2)] CornerHH_s0_x0 CornerHH_s0_t0 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `CornerHH_s0_x1`. -/
 noncomputable def CornerHH_s0_x1 : CBox6 := ⟨vec6 ⟨(56 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`CornerHH_s0_t1`. -/
 noncomputable def CornerHH_s0_t1 : LpTreeL2Plus :=
   .bisect 1 ⟨(56 : Int), 24⟩ (
    .bisect 2 ⟨(56 : Int), 24⟩ (
@@ -298,10 +339,13 @@ noncomputable def CornerHH_s0_t1 : LpTreeL2Plus :=
       .k2t 0 [⟨(4530243186011 : Int), 249999999999⟩, ⟨(3624194548809 : Int), 199999999999⟩, ⟨(16487554536041 : Int), 999999999999⟩, ⟨(19618864691971 : Int), 999999999999⟩]) (
       .k2t 0 [⟨(18599940691477 : Int), 999999999999⟩, ⟨(9299970345739 : Int), 499999999999⟩, ⟨(17100243723467 : Int), 999999999999⟩, ⟨(9993713674743 : Int), 499999999999⟩]))))
 private theorem CornerHH_s0_h1 : checkLpTreeExt CornerHH_dags (none) [(1, 2)] CornerHH_s0_x1 CornerHH_s0_t1 = true := by decide +kernel
+/-- Six-coordinate rational domain for upstream entry `box_CornerHH`. -/
 noncomputable def box_CornerHH : CBox6 :=
   ⟨vec6 ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int),
     24⟩, vec6 ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(63 : Int), 24⟩ ⟨(2 : Int), 0⟩ ⟨(63 : Int), 24⟩
     ⟨(63 : Int), 24⟩⟩
+/-- Interval proof tree for the linear-programming inequality for upstream entry
+`tree_CornerHH`. -/
 noncomputable def tree_CornerHH : LpTreeL2Plus :=
   .bisect 0 ⟨(56 : Int), 24⟩ CornerHH_s0_t0 CornerHH_s0_t1
 theorem cert_CornerHH : checkLpTreeExt CornerHH_dags (none) [(1, 2)] box_CornerHH tree_CornerHH =

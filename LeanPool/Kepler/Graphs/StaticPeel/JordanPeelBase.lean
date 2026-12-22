@@ -52,6 +52,7 @@ section ListHypermapFacts
 
 variable {L : fgraph ℕ} (hL : GoodList L)
 
+/-- Hypermap associated with a well-formed list of faces in the static peeling argument. -/
 noncomputable abbrev HL (L : fgraph ℕ) (hL : GoodList L) : Hypermap (ℕ × ℕ) :=
   hypermapOfListStatic L hL
 

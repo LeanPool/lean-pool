@@ -78,10 +78,12 @@ private theorem foldI_nil_app {α : Type} {n : Nat} {step : List α → NNode n 
 
 /-! ## 1. Tag-Gating Adapter & `checkLpTreeFlat56_gate_eq` -/
 
+/-- Restrict a certificate-expression adapter to accepted tags. -/
 noncomputable def gatedAdapter (ok : Nat → Bool) (mk : Nat → List QR → List (NNode 6)) :
     Nat → List QR → List (NNode 6) :=
   fun tags sqrts => if ok tags then mk tags sqrts else []
 
+/-- Check that the tags attached to all analytic leaves are accepted. -/
 def treeTagsOk (ok : Nat → Bool) : LpTreeL2Plus → Bool
   | .k2t t _ | .quad t _ | .dualChol t _ _ => ok t
   | .disj _ c => treeTagsOk ok c
@@ -131,6 +133,7 @@ theorem checkLpTreeOK_gate_of (ok : Nat → Bool)
 
 /-! ## 2. Tag-Aware `LpDeltaTagCond` and `fold_lpDihBlock_tagged` -/
 
+/-- Domain positivity and shifted determinant conditions for accepted Taylor tags. -/
 structure LpDeltaTagCond (root : CBox6) (allowLo allowHi : Fin 3 → Prop) : Prop where
   coord_pos : ∀ x, (tBox root).mem x → ∀ i : Fin 6, 0 < x i
   delta_pos : ∀ x, (tBox root).mem x → 0 < deltaXY x

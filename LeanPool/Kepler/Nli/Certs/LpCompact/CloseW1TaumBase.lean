@@ -28,6 +28,7 @@ open scoped BigOperators Topology
 
 /-! ## 0. Shared Wide-Box `deltaY` / `upsX` / `twoEulerAY` / `t_k` & Monotonicity Wrappers -/
 
+/-- Tetrahedral score plus a multiple of the dihedral angle. -/
 noncomputable abbrev taumCombo (a y1 y2 y3 y4 y5 y6 : ℝ) : ℝ :=
   taum y1 y2 y3 y4 y5 y6 + a * dihY y1 y2 y3 y4 y5 y6
 
@@ -37,19 +38,24 @@ theorem fin6_val (x : Fin 6 → ℝ) :
     x ⟨3, by decide⟩ = x 3 ∧ x ⟨4, by decide⟩ = x 4 ∧ x ⟨5, by decide⟩ = x 5 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
+/-- Fourth partial derivative of the tetrahedral determinant evaluated at integer coordinates. -/
 def d4Int (u1 u2 u3 u4 u5 u6 : Int) : Int :=
   -u1 * u1 + u1 * u2 + u1 * u3 - 2 * u1 * u4 + u1 * u5 + u1 * u6 -
     u2 * u3 + u2 * u5 + u3 * u6 - u5 * u6
 
+/-- Integer form of the fourth determinant derivative with its concave quadratic term replaced
+by its tangent at `m`. -/
 def d4TanInt (m u1 u2 u3 u4 u5 u6 : Int) : Int :=
   -2 * m * u1 + m * m + u1 * u2 + u1 * u3 - 2 * u1 * u4 + u1 * u5 + u1 * u6 -
     u2 * u3 + u2 * u5 + u3 * u6 - u5 * u6
 
+/-- Check a strict lower bound on the fourth determinant derivative at all integer box corners. -/
 def d4CornersGt (c a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 : Int) : Bool :=
   [a1, b1].all fun u1 => [a2, b2].all fun u2 => [a3, b3].all fun u3 =>
   [a4, b4].all fun u4 => [a5, b5].all fun u5 => [a6, b6].all fun u6 =>
     decide (c < d4Int u1 u2 u3 u4 u5 u6)
 
+/-- Check a strict upper bound on the tangent polynomial at all integer box corners. -/
 def d4CornersLt (c m a1 b1 a2 b2 a3 b3 a4 b4 a5 b5 a6 b6 : Int) : Bool :=
   [a1, b1].all fun u1 => [a2, b2].all fun u2 => [a3, b3].all fun u3 =>
   [a4, b4].all fun u4 => [a5, b5].all fun u5 => [a6, b6].all fun u6 =>

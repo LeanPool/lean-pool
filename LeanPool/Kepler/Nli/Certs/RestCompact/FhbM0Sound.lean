@@ -246,11 +246,13 @@ private theorem boxSplitPair_sub' {cur : CBox6} (hv : boxValidB cur.lo cur.hi = 
 
 /-! ## 3. Universal `FhbM0Tree` Soundness & Evaluator -/
 
+/-- Optional circumradius bound on the substituted first length and the two current lengths. -/
 def fhbEtaProp (etaY1Hi : Option OxI.QR) (x : Fin 6 → ℝ) : Prop :=
   match etaY1Hi with
   | some q => eta_y (qrToQ q : ℝ) (x 1) (x 5) ^ 2 < 1.34 ^ 2
   | none => False
 
+/-- Optional upper cutoff on both inner coordinates. -/
 def fhbSkipProp (innerCut : Option OxI.QR) (x : Fin 6 → ℝ) : Prop :=
   match innerCut with
   | some c => x 1 ≤ (qrToQ c : ℝ) ∧ x 5 ≤ (qrToQ c : ℝ)

@@ -33,6 +33,7 @@ theorem fin6_val (x : Fin 6 → ℝ) :
     x ⟨3, by decide⟩ = x 3 ∧ x ⟨4, by decide⟩ = x 4 ∧ x ⟨5, by decide⟩ = x 5 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
+/-- Compare encoded rationals by cross multiplication of their positive denominators. -/
 def qrLeB (a b : QR) : Bool :=
   decide (a.n * ((b.d : Int) + 1) ≤ b.n * ((a.d : Int) + 1))
 
@@ -47,8 +48,11 @@ theorem qrLeB_sound (a b : QR) (h : qrLeB a b = true) :
     exact_mod_cast h
   push_cast at hr; linarith
 
+/-- Exact rational parameter for certificate replay for upstream entry `qr2`. -/
 def qr2 : QR := ⟨2, 0⟩
+/-- Exact rational parameter for certificate replay for upstream entry `qr252`. -/
 def qr252 : QR := ⟨63, 24⟩
+/-- Exact rational parameter for certificate replay for upstream entry `qrS8Hi`. -/
 def qrS8Hi : QR := ⟨2828427124747, 999999999999⟩
 
 theorem qr2_val : (qrToQ qr2 : ℝ) = 2 := by rw [qrToQ_eq_real]; norm_num [qr2]

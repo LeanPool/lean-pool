@@ -77,6 +77,7 @@ noncomputable def restGamma4Target (cfg : RestFormulaCfg) (x : Fin 6 → ℝ) : 
       else 0)
     + (qrToQ cfg.cC : ℝ)
 
+/-- Collect six values into a function indexed by the six edge coordinates. -/
 def fin6Of (k : Nat) : Fin 6 := ⟨k % 6, Nat.mod_lt k (by decide)⟩
 
 /-- Exact real target `sqrt(Delta) * ∂F/∂y_axis` of `mkRestDerivNodes axis cfg dihShift sqrts`
@@ -1546,11 +1547,13 @@ inductive RestDagSpec where
   | deriv (axis : Fin 6) (cfg : RestFormulaCfg)
   | cosDih (thr : OxI.QR) (isNeg : Bool)
 
+/-- Interpret a scalar coordinate formula on the six edge values of a certificate input. -/
 noncomputable def RestDagSpec.mkFn : RestDagSpec → Nat → List OxI.QR → List (OxI.NNode 6)
   | .gamma4 cfg => mkRestGamma4Nodes cfg
   | .deriv ax cfg => mkRestDerivNodes ax cfg
   | .cosDih thr isNeg => fun _ sqrts => mkCosDihCmpNodes thr isNeg sqrts
 
+/-- Interpret a residual certificate DAG as the real function it bounds. -/
 noncomputable def RestDagSpec.target : RestDagSpec → (Fin 6 → ℝ) → ℝ
   | .gamma4 cfg => restGamma4F cfg
   | .deriv ax cfg => restDerivTarget ax cfg

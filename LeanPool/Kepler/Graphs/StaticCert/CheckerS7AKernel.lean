@@ -29,12 +29,14 @@ namespace Kepler.Graphs.StaticCert
 
 /-! ## §1 Raw `List.rec` / `Bool.casesOn` Scans for `CheckerS7A` -/
 
+/-- Check that no listed boundary contains both vertices. -/
 noncomputable def noListContainsBothK (u v : Nat) (ls : List (List Nat)) : Bool :=
   List.rec (motive := fun _ => Bool)
     true
     (fun l _ ih =>
       Bool.casesOn (natContainsK u l) ih (Bool.casesOn (natContainsK v l) ih false)) ls
 
+/-- Accumulate closed-face data and adjacency information. -/
 noncomputable def scanFinalsGmpAdjAuxK (vcl : Nat) (fs : List (List Nat)) :
     Nat → Nat → Nat → Nat × Nat × Nat :=
   List.rec (motive := fun _ => Nat → Nat → Nat → Nat × Nat × Nat)
@@ -86,17 +88,20 @@ noncomputable def scanFinalsGmpAdjAuxK (vcl : Nat) (fs : List (List Nat)) :
          ih (Nat.add fsq 7120) (Nat.add acc (Nat.shiftLeft s 12)) adj')
       fun _ _ => fb) fs
 
+/-- Accumulate closed-face data and adjacency information. -/
 noncomputable def scanFinalsGmpAdjK (vcl : Nat) (fs : List (List Nat)) : Nat × Nat × Nat :=
   Bool.casesOn (Nat.ble 16 vcl)
     (scanFinalsGmpAdjAuxK vcl fs 0 0 0)
     (let sc := scanFinalsGmpK fs 0 0
      (sc.1, sc.2, 0))
 
+/-- Accumulate incidences along a single open face. -/
 noncomputable def scanHole1GmpK (vs : List Nat) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun acc => acc)
     (fun v _ ih acc => ih (Nat.add acc (Nat.shiftLeft 1 (Nat.mul 4 v)))) vs
 
+/-- Accumulate incident-open-face counts. -/
 noncomputable def scanHolesGmpK (hs : List (List Nat)) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun acc => acc)
@@ -128,18 +133,28 @@ noncomputable def scanHolesGmpK (hs : List (List Nat)) : Nat → Nat :=
 
 /-! ## §2 Unboxed Contact Info & Contact Pre-Pruner -/
 
+/-- Face incidence and weight information for a potential contact vertex. -/
 structure CVertInfoK where
+  /-- Whether the contact vertex is present in the current graph. -/
   ok : Bool
+  /-- Number of incident triangular faces already closed. -/
   t : Nat
+  /-- Number of incident quadrilateral faces already closed. -/
   q : Nat
+  /-- Number of incident pentagonal faces already closed. -/
   r5 : Nat
+  /-- Number of incident hexagonal faces already closed. -/
   r6 : Nat
+  /-- Number of other open faces incident to the contact vertex. -/
   hRest : Nat
+  /-- Additional vertex-weight lower bound from the checked classification. -/
   boost : Nat
 
+/-- Test whether the vertex is absent from the packed adjacency row. -/
 @[inline] def adjBitZeroK (adj v : Nat) : Bool :=
   Nat.beq (Nat.land (Nat.shiftRight adj v) 1) 0
 
+/-- Collect incidence counts and weight data for the listed contact vertices. -/
 noncomputable def buildCInfoListK (nv vc hRestGmp vclExc adjVcl : Nat) (vclOk : Bool)
     (vs : List Nat) : List CVertInfoK :=
   List.rec (motive := fun _ => List CVertInfoK)
@@ -155,11 +170,13 @@ noncomputable def buildCInfoListK (nv vc hRestGmp vclExc adjVcl : Nat) (vclOk : 
           ⟨false, 0, 0, 0, 0, 0, 0⟩
       info :: ih) vs
 
+/-- Retrieve the incidence record for a contact vertex. -/
 noncomputable def getCInfoK (xs : List CVertInfoK) : Nat → CVertInfoK :=
   List.rec (motive := fun _ => Nat → CVertInfoK)
     (fun _ => ⟨false, 0, 0, 0, 0, 0, 0⟩)
     (fun x _ ih n => Bool.casesOn (Nat.beq n 0) (ih (Nat.sub n 1)) x) xs
 
+/-- Check that all proposed contacts are ruled out by the weight bounds. -/
 noncomputable def checkContactsKilledS7AK (cInfos : List CVertInfoK) (m pClose k fsqk effk : Nat)
     (cs : List (Nat × Nat)) : Nat → Bool :=
   List.rec (motive := fun _ => Nat → Bool)
@@ -187,6 +204,7 @@ noncomputable def checkContactsKilledS7AK (cInfos : List CVertInfoK) (m pClose k
              (checkPruneKnownS7K effk fsqB (Nat.add info.t 1) info.q info.r5 info.r6 newH)
          Bool.casesOn killed (ih ci) true)) cs
 
+/-- Add peeling options after discarding the contacts already ruled out. -/
 noncomputable def pushSpecsPrePrunedS7AK (maxFace : Nat) (P : PeelState) (C : List Nat) (m : Nat)
     (holesRest : List (List Nat)) (c0 c1 fsqP : Nat) (cInfos : List CVertInfoK)
     (k3_0c k3_0o k3_1c k3_1o k4_0c k4_0o k4_1c k4_1o
@@ -228,6 +246,7 @@ noncomputable def pushSpecsPrePrunedS7AK (maxFace : Nat) (P : PeelState) (C : Li
 
 /-! ## §3 Specialized Split Engine & Main Loop (`CheckerS7AKernel`) -/
 
+/-- Test whether the proposed split meets a precomputed score obstruction. -/
 noncomputable def outKillS7AK (maxFace fsqP : Nat) (vclOk : Bool) (vclExc : Nat)
     (veffOk : Bool) (veffT veffQ veffR5 veffR6 veffH veffPl : Nat)
     (pairOk : Bool) (v2T v2Q v2R5 v2R6 v2H v2Pl : Nat) (k : Nat) : Bool :=
@@ -382,6 +401,7 @@ noncomputable def runSplitS7AKBody (maxFace : Nat) (P : PeelState) (C : List Nat
        k5_0c k5_0o k5_1c k5_1o k6_0c k6_0o k6_1c k6_1o specs tailFrames))
     (some tailFrames)
 
+/-- Replay the proposed split of an open face and update the certificate state. -/
 noncomputable def runSplitS7AK (maxFace : Nat) (P : PeelState) (holeIdx rot vcl veff veff2 : Nat)
     (tailFrames : List StaticDagFrame) : Option (List StaticDagFrame) :=
   Bool.casesOn (Nat.ble (listLenK P.holes 0) holeIdx)
@@ -424,12 +444,16 @@ noncomputable def runSplitS7AK (maxFace : Nat) (P : PeelState) (holeIdx rot vcl 
 
 /- `tblLeg16S7A`, `tblExactRS7A`, `sqV0FastS7A`, `sqExactRFastS7A`, `squanderVertexS7ExactFastK`
    are defined in `CheckerS7AzimFast.lean` and shared here with zero duplication. -/
+/-- Packed sixteen-bit open vertex bounds indexed by quadrilateral count and minimum degree. -/
 noncomputable def tblTq16S7A : Nat := nat_lit 3152732435987044179476019573922517270582066759923884594456157121786336965765707371153568031427851536544114166061537857520215469391483048148678053552914827
+/-- Packed score bounds for open vertices with pentagonal or hexagonal incidences. -/
 noncomputable def tblOpenE4S7A : Nat := nat_lit 1366079627506691901253756527629869398829423780693556353047280103864283352325710972436291271019384369508551706584332795816157687663872161839396125249231741348896083625053425621228149968776093470285431782117746461112425183140638917454781706952501247555127584150226289830581721352472476787291605741511734229771037511580761479687045386665702747523450985500612473717859643129597373887946166505274886513378198011233745772369786782591461057257915472287142578263305336560034800340851737610520542402935979302396942311713875981416575957256939383691926989262278889214343456252883593778664384494859854510931554211768688137788059665578639246443608064733432249528771769927918302792841645394266097655986059241429859232001681871603744706938977794693727383313707231455058517543270885527009410577156729071211329969226035774641893010531775413610735189671589907766561855718579867052244872145532757461394036745615142666793007886213915429053807666
+/-- Read the open vertex lower bound for triangle and quadrilateral incidences. -/
 @[inline] noncomputable def tqOpenFastS7A (q md : Nat) : Nat :=
   Bool.rec (motive := fun _ => Nat) (nat_lit 15410) (Bool.rec (motive := fun _ => Nat) (nat_lit 15410)
     (Nat.land (Nat.shiftRight tblTq16S7A (Nat.shiftLeft (Nat.add (Nat.shiftLeft q (nat_lit 3)) md) (nat_lit 4))) (nat_lit 65535))
     (Nat.ble md (nat_lit 7))) (Nat.ble q (nat_lit 3))
+/-- Evaluate the open vertex score bound in the presence of larger faces. -/
 @[inline] noncomputable def minVOpenRFastS7A (eff t q r5 r6 r md : Nat) : Nat :=
   Bool.rec (motive := fun _ => Nat) (nat_lit 15410)
     (let mdc := Bool.rec (motive := fun _ => Nat) md (nat_lit 3) (Nat.ble md (nat_lit 3))
@@ -449,6 +473,7 @@ noncomputable def tblOpenE4S7A : Nat := nat_lit 13660796275066919012537565276298
          (Nat.beq md (nat_lit 5)))
        (Nat.ble (nat_lit 4) eff))
     (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.ble r6 (nat_lit 2)) (Nat.ble r (nat_lit 3))) (Nat.ble q (nat_lit 3)))
+/-- Lower bound on the weight forced by the vertex's present incidences. -/
 noncomputable def minVertexWeightS7FastK (eff t q r5 r6 hOcc : Nat) : Nat :=
   let r := Nat.add r5 r6; let md := Nat.add (Nat.add (Nat.add t q) r) hOcc
   Bool.rec (motive := fun _ => Nat) (nat_lit 15410)
@@ -465,20 +490,29 @@ noncomputable def minVertexWeightS7FastK (eff t q r5 r6 hOcc : Nat) : Nat :=
         (sqV0FastS7A t q) (Nat.beq hOcc (nat_lit 0)))
       (Nat.beq r (nat_lit 0)))
     (Nat.ble md (nat_lit 7))
+/-- Check the score obstruction with the placed-face contribution supplied. -/
 @[inline] noncomputable def checkPruneKnownPfsqS7FastK (eff fsq t q r5 r6 hOcc pfsq : Nat) : Bool :=
   Nat.ble (Nat.add (nat_lit 15410) pfsq) (Nat.add fsq (minVertexWeightS7FastK eff t q r5 r6 hOcc))
+/-- Quaternary trie for peeling states at low certificate keys. -/
 inductive Map4S7A where
   | empty | leaf (v : PeelState) | node (c0 c1 c2 c3 : Map4S7A)
+/-- Peeling-state table with a separate root entry and two key ranges. -/
 structure TblS7A where
+  /-- Peeling state associated with certificate key zero. -/
   s0 : Option PeelState
+  /-- Quaternary trie used for the low certificate keys. -/
   low : Map4S7A
+  /-- General map used for the remaining certificate keys. -/
   high : StaticCertMap
+/-- Select the branch corresponding to one base-four digit of the key. -/
 @[inline] noncomputable def m4Step (m : Map4S7A) (d : Nat) : Map4S7A :=
   Map4S7A.rec (motive := fun _ => Map4S7A) .empty (fun _ => .empty)
     (fun c0 c1 c2 c3 _ _ _ _ => Bool.rec (motive := fun _ => Map4S7A) (Bool.rec (motive := fun _ => Map4S7A) (Bool.rec (motive := fun _ => Map4S7A) c3 c2 (Nat.beq d (nat_lit 2))) c1 (Nat.beq d (nat_lit 1))) c0 (Nat.beq d (nat_lit 0))) m
+/-- Look up a small key using four successive trie steps. -/
 @[inline] noncomputable def m4Get (m : Map4S7A) (s : Nat) : Option PeelState :=
   Map4S7A.rec (motive := fun _ => Option PeelState) none (fun v => some v) (fun _ _ _ _ _ _ _ _ => none)
     (m4Step (m4Step (m4Step (m4Step m (Nat.shiftRight s (nat_lit 6))) (Nat.land (Nat.shiftRight s (nat_lit 4)) (nat_lit 3))) (Nat.land (Nat.shiftRight s (nat_lit 2)) (nat_lit 3))) (Nat.land s (nat_lit 3)))
+/-- Update a low-key trie entry at the indicated recursion depth. -/
 noncomputable def m4SetAux : Nat → Map4S7A → Nat → PeelState → Map4S7A :=
   Nat.rec (motive := fun _ => Map4S7A → Nat → PeelState → Map4S7A) (fun _ _ v => .leaf v) fun k ih m s v =>
     let d := Nat.land (Nat.shiftRight s (Nat.shiftLeft k (nat_lit 1))) (nat_lit 3)
@@ -488,63 +522,78 @@ noncomputable def m4SetAux : Nat → Map4S7A → Nat → PeelState → Map4S7A :
       (fun _ => e)
       (fun c0 c1 c2 c3 _ _ _ _ =>
         Bool.rec (motive := fun _ => Map4S7A) (Bool.rec (motive := fun _ => Map4S7A) (Bool.rec (motive := fun _ => Map4S7A) (.node c0 c1 c2 (ih c3 s v)) (.node c0 c1 (ih c2 s v) c3) (Nat.beq d (nat_lit 2))) (.node c0 (ih c1 s v) c2 c3) (Nat.beq d (nat_lit 1))) (.node (ih c0 s v) c1 c2 c3) (Nat.beq d (nat_lit 0))) m
+/-- Read a peeling state from the table entry for its key. -/
 @[inline] noncomputable def tblS7AGet (t : TblS7A) (s : Nat) : Option PeelState :=
   Bool.rec (motive := fun _ => Option PeelState) (Bool.rec (motive := fun _ => Option PeelState) (mapGetAuxK (nat_lit 20) t.high s) (m4Get t.low s) (Nat.ble s (nat_lit 255))) t.s0 (Nat.beq s (nat_lit 0))
+/-- Insert a peeling state in the table entry for its key. -/
 @[inline] noncomputable def tblS7ASet (t : TblS7A) (s : Nat) (v : PeelState) : TblS7A :=
   Bool.rec (motive := fun _ => TblS7A) (Bool.rec (motive := fun _ => TblS7A) ⟨t.s0, t.low, mapSetAuxK (nat_lit 20) t.high s v⟩ ⟨t.s0, m4SetAux (nat_lit 4) t.low s v, t.high⟩ (Nat.ble s (nat_lit 255))) ⟨some v, t.low, t.high⟩ (Nat.beq s (nat_lit 0))
+/-- Construct a peeling-state table from the listed key-state pairs. -/
 noncomputable def tblS7AOfList (es : List (Nat × PeelState)) : TblS7A :=
   List.rec (motive := fun _ => TblS7A) ⟨none, .empty, .empty⟩ (fun e _ ih => tblS7ASet ih e.1 e.2) es
 /-! ## §4 Fast Incremental State Engine (`CheckerS7AKernel`) -/
 
+/-- Compute the length of the list from the supplied accumulator. -/
 noncomputable def listLenS7AK {α : Type} (xs : List α) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun acc => acc)
     (fun _ _ ih acc => ih (Nat.add acc (nat_lit 1))) xs
 
+/-- Read a list entry using zero outside the list bounds. -/
 noncomputable def natGetS7AK (xs : List Nat) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun _ => nat_lit 0)
     (fun x _ ih n => Bool.rec (motive := fun _ => Nat) (ih (Nat.sub n (nat_lit 1))) x (Nat.beq n (nat_lit 0))) xs
 
+/-- Return the indexed entry if present. -/
 noncomputable def listGetOptS7AK {α : Type} (xs : List α) : Nat → Option α :=
   List.rec (motive := fun _ => Nat → Option α)
     (fun _ => none)
     (fun x _ ih n => Bool.rec (motive := fun _ => Option α) (ih (Nat.sub n (nat_lit 1))) (some x) (Nat.beq n (nat_lit 0))) xs
 
+/-- Test whether the list contains the natural number. -/
 noncomputable def natContainsS7AK (x : Nat) (xs : List Nat) : Bool :=
   List.rec (motive := fun _ => Bool)
     false
     (fun y _ ih => Bool.rec (motive := fun _ => Bool) ih true (Nat.beq x y)) xs
 
+/-- Concatenate the two lists preserving the order of each. -/
 noncomputable def appendS7AK {α : Type} (xs ys : List α) : List α :=
   List.rec (motive := fun _ => List α) ys (fun x _ ih => x :: ih) xs
 
+/-- Discard the specified number of leading entries. -/
 noncomputable def dropS7AK {α : Type} (n : Nat) : List α → List α :=
   Nat.rec (motive := fun _ => List α → List α)
     (fun xs => xs)
     (fun _ ih xs => List.rec (motive := fun _ => List α) [] (fun _ xs' _ => ih xs') xs) n
 
+/-- Retain the specified number of leading entries. -/
 noncomputable def takeS7AK {α : Type} (n : Nat) : List α → List α :=
   Nat.rec (motive := fun _ => List α → List α)
     (fun _ => [])
     (fun _ ih xs => List.rec (motive := fun _ => List α) [] (fun x xs' _ => x :: ih xs') xs) n
 
+/-- Remove the indexed entry from the list. -/
 noncomputable def eraseIdxS7AK {α : Type} (xs : List α) : Nat → List α :=
   List.rec (motive := fun _ => Nat → List α)
     (fun _ => [])
     (fun x xs' ih n => Bool.rec (motive := fun _ => List α) (x :: ih (Nat.sub n (nat_lit 1))) xs' (Nat.beq n (nat_lit 0))) xs
 
+/-- Rotate the active cycle by the supplied offset. -/
 noncomputable def rotateFastS7AK (l : List Nat) (r : Nat) : List Nat :=
   List.rec (motive := fun _ => List Nat) [] (fun _ _ _ =>
     let k := Nat.mod r (listLenS7AK l (nat_lit 0))
     Bool.rec (motive := fun _ => List Nat) (appendS7AK (dropS7AK k l) (takeS7AK k l)) l (Nat.beq k (nat_lit 0))) l
 
+/-- Smaller of two natural numbers. -/
 noncomputable def natMinS7AK (a b : Nat) : Nat :=
   Bool.rec (motive := fun _ => Nat) b a (Nat.ble a b)
 
+/-- Read the four-bit image of a vertex in the packed permutation. -/
 noncomputable def permBitsGetS7AK (permBits v : Nat) : Nat :=
   Nat.land (Nat.shiftRight permBits (Nat.shiftLeft v (nat_lit 2))) (nat_lit 15)
 
+/-- Look up the lower bound for a face of the given size. -/
 noncomputable def squanderFaceFastS7AK (k : Nat) : Nat :=
   Bool.rec (motive := fun _ => Nat)
     (Bool.rec (motive := fun _ => Nat)
@@ -554,14 +603,17 @@ noncomputable def squanderFaceFastS7AK (k : Nat) : Nat :=
       (nat_lit 2058) (Nat.beq k (nat_lit 4)))
     (nat_lit 0) (Nat.beq k (nat_lit 3))
 
+/-- Check for an edge in the packed adjacency relation. -/
 noncomputable def hasEdgeGmpS7AK (adj u v : Nat) : Bool :=
   Nat.beq (Nat.land (Nat.shiftRight adj (Nat.add (Nat.shiftLeft u (nat_lit 4)) v)) (nat_lit 1)) (nat_lit 1)
 
+/-- Accumulate incidences along a single open face. -/
 noncomputable def scanHole1GmpS7AK (vs : List Nat) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun acc => acc)
     (fun v _ ih acc => ih (Nat.add acc (Nat.shiftLeft (nat_lit 1) (Nat.shiftLeft v (nat_lit 2))))) vs
 
+/-- Accumulate incident-open-face counts. -/
 noncomputable def scanHolesGmpS7AK (hs : List (List Nat)) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun acc => acc)
@@ -591,11 +643,13 @@ noncomputable def scanHolesGmpS7AK (hs : List (List Nat)) : Nat → Nat :=
                 (Nat.shiftLeft (nat_lit 1) (Nat.shiftLeft g (nat_lit 2)))))
               (fun _ _ _ => fb) r6) r5) r4) r3) r2) r1) h) hs
 
+/-- Pending and committed frames of the packed peeling certificate replay. -/
 inductive DagFrameS7A where
   | todo (P : PeelState) (nf fsq vc adj fmask : Nat)
   | todoSlow (P : PeelState)
   | commit (slot : Nat) (P : PeelState)
 
+/-- Convert the replay stack to frames evaluated by the general implementation. -/
 noncomputable def mapTodoSlowS7A (fs : List StaticDagFrame) : List DagFrameS7A :=
   List.rec (motive := fun _ => List DagFrameS7A)
     []
@@ -604,10 +658,12 @@ noncomputable def mapTodoSlowS7A (fs : List StaticDagFrame) : List DagFrameS7A :
         (fun P => .todoSlow P :: ih)
         (fun slot P => .commit slot P :: ih) fr) fs
 
+/-- Set both directed bits for the unordered edge in the adjacency table. -/
 noncomputable def addEdgeAdjS7A (adj u v : Nat) : Nat :=
   Nat.lor adj (Nat.lor (Nat.shiftLeft (nat_lit 1) (Nat.add (Nat.shiftLeft u (nat_lit 4)) v))
     (Nat.shiftLeft (nat_lit 1) (Nat.add (Nat.shiftLeft v (nat_lit 4)) u)))
 
+/-- Validate a closed face and accumulate its packed incidence and score data. -/
 noncomputable def checkFaceAndAddS7A {α : Type} (f : List Nat) (nf fsq vc adj fmask : Nat)
     (onOk : Nat → Nat → Nat → Nat → Nat → α) (onBad : α) : α :=
   Bool.rec (motive := fun _ => α)
@@ -743,6 +799,7 @@ noncomputable def checkFaceAndAddS7A {α : Type} (f : List Nat) (nf fsq vc adj f
     onBad
     (Nat.ble (nat_lit 31) nf)
 
+/-- Scan the root faces to initialize the packed replay frame. -/
 noncomputable def initRootAuxS7A (fs : List (List Nat)) (P : PeelState) :
     Nat → Nat → Nat → Nat → Nat → DagFrameS7A :=
   List.rec (motive := fun _ => Nat → Nat → Nat → Nat → Nat → DagFrameS7A)
@@ -750,17 +807,20 @@ noncomputable def initRootAuxS7A (fs : List (List Nat)) (P : PeelState) :
     (fun f _ ih nf fsq vc adj fmask =>
       checkFaceAndAddS7A f nf fsq vc adj fmask ih (.todoSlow P)) fs
 
+/-- Choose the packed or general initial replay frame for the root graph. -/
 noncomputable def initRootFrameS7A (root : PeelState) : DagFrameS7A :=
   Bool.rec (motive := fun _ => DagFrameS7A)
     (initRootAuxS7A root.finals root (nat_lit 0) (nat_lit 0) (nat_lit 0) (nat_lit 0) (nat_lit 0))
     (.todoSlow root)
     (Nat.ble (nat_lit 16) root.nv)
 
+/-- Check whether two vertices have disjoint closed-face incidence masks. -/
 noncomputable def fmaskDisjointS7A (fmask u v : Nat) : Bool :=
   let mu := Nat.land (Nat.shiftRight fmask (Nat.shiftLeft u (nat_lit 5))) (nat_lit 4294967295)
   let mv := Nat.land (Nat.shiftRight fmask (Nat.shiftLeft v (nat_lit 5))) (nat_lit 4294967295)
   Nat.beq (Nat.land mu mv) (nat_lit 0)
 
+/-- Pack vertex labels into four-bit entries, rejecting labels above fifteen. -/
 noncomputable def packC4CheckedS7A (vs : List Nat) : Nat → Nat → Option Nat :=
   List.rec (motive := fun _ => Nat → Nat → Option Nat)
     (fun _ acc => some acc)
@@ -770,12 +830,15 @@ noncomputable def packC4CheckedS7A (vs : List Nat) : Nat → Nat → Option Nat 
         none
         (Nat.ble (nat_lit 16) v)) vs
 
+/-- Retrieve the four-bit vertex entry at a contact position. -/
 noncomputable def cGet4S7A (cBits i : Nat) : Nat :=
   Nat.land (Nat.shiftRight cBits (Nat.shiftLeft i (nat_lit 2))) (nat_lit 15)
 
+/-- Extract the boundary arc between two contact positions. -/
 noncomputable def arcSliceExtS7A (Cext : List Nat) (iStart iEnd : Nat) : List Nat :=
   takeS7AK (Nat.add (Nat.sub iEnd iStart) (nat_lit 1)) (dropS7AK iStart Cext)
 
+/-- Compute the boundary cycles obtained from the ordered contacts. -/
 noncomputable def applyContactsExtS7A (Cext : List Nat) (cBits : Nat) (cs : List (Nat × Nat)) :
     Nat → Nat → List Nat → List (List Nat) → (Nat × Nat × List Nat × List (List Nat)) :=
   List.rec (motive := fun _ => Nat → Nat → List Nat → List (List Nat) → (Nat × Nat × List Nat × List (List Nat)))
@@ -797,6 +860,7 @@ noncomputable def applyContactsExtS7A (Cext : List Nat) (cBits : Nat) (cs : List
         (Nat.beq p (nat_lit 0))
       ih nextCi (Nat.add nextV p) faceAcc' holesAcc') cs
 
+/-- Apply the peeling option using the extended active cycle. -/
 noncomputable def applyPeelSpecExtS7A (P : PeelState) (Cext : List Nat) (cBits m : Nat)
     (holesRest : List (List Nat)) (c0 c1 : Nat) (contacts : List (Nat × Nat)) (pClose : Nat) : PeelState :=
   List.rec (motive := fun _ => PeelState)
@@ -832,26 +896,46 @@ noncomputable def applyPeelSpecExtS7A (P : PeelState) (Cext : List Nat) (cBits m
       ⟨Nat.add nextV pClose, newFace :: P.finals, appendS7AK holesRest subHoles⟩)
     contacts
 
+/-- Peeling state and cached incidences used to enumerate a face split. -/
 structure SplitCtxS7A where
+  /-- Maximum permitted face size for the split. -/
   maxFace : Nat
+  /-- Peeling state before splitting the chosen open face. -/
   P : PeelState
+  /-- Number of faces. -/
   nf : Nat
+  /-- Sum of squared face sizes before splitting. -/
   fsq : Nat
+  /-- Packed incident-face counts indexed by vertex. -/
   vc : Nat
+  /-- Packed adjacency relation on the current vertices. -/
   adj : Nat
+  /-- Bit mask of vertices on the active face cycle. -/
   fmask : Nat
+  /-- Face cycle extended for cyclic indexing during the split. -/
   Cext : List Nat
+  /-- Packed vertices of the face being split. -/
   cBits : Nat
+  /-- Length of the active open face cycle. -/
   m : Nat
+  /-- Other open face cycles carried forward unchanged. -/
   holesRest : List (List Nat)
+  /-- First contact in the active face boundary order. -/
   c0 : Nat
+  /-- Second contact in the active face boundary order. -/
   c1 : Nat
+  /-- Packed incident-open-face counts outside the active face. -/
   hRestGmp : Nat
+  /-- Additional weight bound from the checked vertex classification. -/
   vclExc : Nat
+  /-- Vertex selected by the classification test. -/
   vcl : Nat
+  /-- Result of checking the vertex classification. -/
   vclOk : Bool
+  /-- Mask of allowed face sizes for the current split. -/
   kMask : Nat
 
+/-- Test whether reversed contact choices yield a score obstruction. -/
 noncomputable def checkContactsKilledRevS7A (ctx : SplitCtxS7A) (fsqk effk k : Nat)
     (contactsRev : List (Nat × Nat)) : Nat → Bool → Bool :=
   List.rec (motive := fun _ => Nat → Bool → Bool)
@@ -888,6 +972,7 @@ noncomputable def checkContactsKilledRevS7A (ctx : SplitCtxS7A) (fsqk effk k : N
         (Nat.ble ctx.P.nv v)) contactsRev
 
 
+/-- Apply the peeling option using the extended active cycle. -/
 noncomputable def applyPeelSpecExtFastS7A (P : PeelState) (Cext : List Nat) (cBits m : Nat)
     (holesRest : List (List Nat)) (c0 c1 : Nat) (contactsRev : List (Nat × Nat)) (pClose : Nat) : PeelState :=
   List.rec (motive := fun _ => PeelState)
@@ -934,6 +1019,7 @@ noncomputable def applyPeelSpecExtFastS7A (P : PeelState) (Cext : List Nat) (cBi
         rest1)
     contactsRev
 
+/-- Enumerate closing choices at the current contact of the active face. -/
 noncomputable def closeLoopS7A (ctx : SplitCtxS7A) (contactsRev : List (Nat × Nat))
     (isTop c1Open : Bool) (lastCi curLen count : Nat) : Nat → List DagFrameS7A → List DagFrameS7A :=
   Nat.rec (motive := fun _ => Nat → List DagFrameS7A → List DagFrameS7A)
@@ -987,6 +1073,7 @@ noncomputable def closeLoopS7A (ctx : SplitCtxS7A) (contactsRev : List (Nat × N
         tail
         edgeSkip) count
 
+/-- Enumerate fresh-vertex counts for the next specified contact. -/
 noncomputable def contPLoopS7A (ctx : SplitCtxS7A) (lastCi nextCi curLen curFresh : Nat)
     (contactsRev : List (Nat × Nat)) (isTop c1Open : Bool)
     (rec : Nat → Nat → Nat → List (Nat × Nat) → Bool → Bool → List DagFrameS7A → List DagFrameS7A)
@@ -1009,6 +1096,7 @@ noncomputable def contPLoopS7A (ctx : SplitCtxS7A) (lastCi nextCi curLen curFres
         tail1
         edgeSkip) count
 
+/-- Enumerate the admissible next contact positions along the cycle. -/
 noncomputable def contCiLoopS7A (ctx : SplitCtxS7A) (lastCi curLen curFresh maxP2 : Nat)
     (contactsRev : List (Nat × Nat)) (isTop c1Open : Bool)
     (rec : Nat → Nat → Nat → List (Nat × Nat) → Bool → Bool → List DagFrameS7A → List DagFrameS7A)
@@ -1019,6 +1107,7 @@ noncomputable def contCiLoopS7A (ctx : SplitCtxS7A) (lastCi curLen curFresh maxP
       let tail1 := ih (Nat.add nextCi (nat_lit 1)) tail
       contPLoopS7A ctx lastCi nextCi curLen curFresh contactsRev isTop c1Open rec (Nat.add maxP2 (nat_lit 1)) (nat_lit 0) tail1) count
 
+/-- Enumerate legal peeling options with a bound on the search. -/
 noncomputable def validSpecsS7A (eff3 : Nat) (ctx : SplitCtxS7A) (fuel : Nat) :
     Nat → Nat → Nat → List (Nat × Nat) → Bool → Bool → List DagFrameS7A → List DagFrameS7A :=
   Nat.rec (motive := fun _ => Nat → Nat → Nat → List (Nat × Nat) → Bool → Bool → List DagFrameS7A → List DagFrameS7A)
@@ -1050,6 +1139,7 @@ noncomputable def validSpecsS7A (eff3 : Nat) (ctx : SplitCtxS7A) (fuel : Nat) :
           (Nat.ble (Nat.add ctx.P.nv curFresh) (nat_lit 15)))
         (Nat.ble curLen eff3)) fuel
 
+/-- Evaluate the single- and two-vertex score obstructions for a split. -/
 noncomputable def outKillFastS7A (maxFace fsqk vc hRestGmp veff veff2 : Nat)
     (vclOk veffOk pairOk : Bool) (vclExc : Nat) : Bool :=
   Bool.rec (motive := fun _ => Bool)
@@ -1082,6 +1172,7 @@ noncomputable def outKillFastS7A (maxFace fsqk vc hRestGmp veff veff2 : Nat)
     true
     (Bool.rec (motive := fun _ => Bool) false (Nat.ble (nat_lit 15410) (Nat.add fsqk vclExc)) vclOk)
 
+/-- Evaluate the weighted row indicated by the coefficient and column masks. -/
 noncomputable def evalKMaskRowS7A (effk fsqk_0 fsqk_1 : Nat) (c0Ok c1Ok : Bool)
     (t0 q0 r50 r60 h0 p0 t1 q1 r51 r61 h1 p1 : Nat) : Nat :=
   let a0c := Bool.rec (motive := fun _ => Bool) false (checkPruneKnownPfsqS7K effk fsqk_0 t0 q0 r50 r60 h0 p0) c0Ok
@@ -1098,6 +1189,7 @@ noncomputable def evalKMaskRowS7A (effk fsqk_0 fsqk_1 : Nat) (c0Ok c1Ok : Bool)
     (Bool.rec (motive := fun _ => Bool) false a0o a0c)
 
 
+/-- Remove the indexed open face and count vertex incidences of its complement. -/
 noncomputable def extractHoleScanS7A (hs : List (List Nat)) :
     Nat → Option (List Nat × List (List Nat) × Nat) :=
   List.rec (motive := fun _ => Nat → Option (List Nat × List (List Nat) × Nat))
@@ -1110,6 +1202,7 @@ noncomputable def extractHoleScanS7A (hs : List (List Nat)) :
         (some (h, rest, scanHolesGmpS7AK rest (nat_lit 0)))
         (Nat.beq idx (nat_lit 0))) hs
 
+/-- Pack the active cycle, its vertex mask, and its length in one traversal. -/
 noncomputable def packC4MaskLenS7A (vs : List Nat) : Nat → Nat → Nat → Nat → Option (Nat × Nat × Nat) :=
   List.rec (motive := fun _ => Nat → Nat → Nat → Nat → Option (Nat × Nat × Nat))
     (fun _ acc cm len => some (acc, cm, len))
@@ -1119,9 +1212,11 @@ noncomputable def packC4MaskLenS7A (vs : List Nat) : Nat → Nat → Nat → Nat
         none
         (Nat.ble (nat_lit 16) v)) vs
 
+/-- Read whether the selected vertex bit belongs to the mask. -/
 noncomputable def bitMemS7A (mask v : Nat) : Bool :=
   Nat.beq (Nat.land (Nat.shiftRight mask v) (nat_lit 1)) (nat_lit 1)
 
+/-- Check score obstructions using the cached vertex counts and placed weights. -/
 noncomputable def outKillHoistedS7A (maxFace fsqk : Nat)
     (vclOk : Bool) (vclExc : Nat)
     (veffOk : Bool) (te qe r5e r6e he ple : Nat)
@@ -1141,6 +1236,7 @@ noncomputable def outKillHoistedS7A (maxFace fsqk : Nat)
     true
     (Bool.rec (motive := fun _ => Bool) false (Nat.ble (nat_lit 15410) (Nat.add fsqk vclExc)) vclOk)
 
+/-- Evaluate the weighted row indicated by the coefficient and column masks. -/
 noncomputable def evalKMaskRowFastS7A (effk fsqk_0 fsqk_1 : Nat) (c0Ok c1Ok : Bool)
     (t0 q0 r50 r60 h0 p0 t1 q1 r51 r61 h1 p1 : Nat) : Nat :=
   let a0c := Bool.rec (motive := fun _ => Bool) false (checkPruneKnownPfsqS7FastK effk fsqk_0 t0 q0 r50 r60 h0 p0) c0Ok
@@ -1170,6 +1266,7 @@ noncomputable def evalKMaskRowFastS7A (effk fsqk_0 fsqk_1 : Nat) (c0Ok c1Ok : Bo
     (nat_lit 15)
     (Bool.rec (motive := fun _ => Bool) false a0o a0c)
 
+/-- Replay the proposed split of an open face and update the certificate state. -/
 noncomputable def runSplitS7AFast (maxFace : Nat) (P : PeelState) (nf fsqP vc adj fmask holeIdx rot vcl veff veff2 : Nat)
     (tailFrames : List DagFrameS7A) : Option (List DagFrameS7A) :=
   Option.rec (motive := fun _ => Option (List DagFrameS7A)) none (fun ex =>
@@ -1293,6 +1390,7 @@ noncomputable def runSplitS7AFast (maxFace : Nat) (P : PeelState) (nf fsqP vc ad
       (packC4MaskLenS7A C (nat_lit 0) (nat_lit 0) (nat_lit 0) (nat_lit 0)))
     (extractHoleScanS7A P.holes holeIdx)
 
+/-- Check the exact dual contradiction for the linear constraints. -/
 noncomputable def farkasPassS7A (effMaxF : Nat) (P : PeelState) (vc : Nat) (ds : List (Nat × Nat × Nat)) :
     Nat → Nat → Nat → Nat → Nat → Nat → Option (Nat × Nat × Nat × Nat × Nat × Nat) :=
   List.rec (motive := fun _ => Nat → Nat → Nat → Nat → Nat → Nat → Option (Nat × Nat × Nat × Nat × Nat × Nat))
@@ -1324,11 +1422,13 @@ noncomputable def farkasPassS7A (effMaxF : Nat) (P : PeelState) (vc : Nat) (ds :
         none
         (Nat.ble P.nv v)) ds
 
+/-- Sum the packed dual weights of vertices on one open face. -/
 noncomputable def holeSumY0S7A (y0 : Nat) (vs : List Nat) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat)
     (fun acc => acc)
     (fun v _ ih acc => ih (Nat.add acc (getDual16K y0 v))) vs
 
+/-- Verify dual certificates for bounds on the remaining unfilled faces. -/
 noncomputable def checkHolesDualY0S7A (D y0 : Nat) (hs : List (List Nat)) : Bool :=
   List.rec (motive := fun _ => Bool)
     true
@@ -1347,10 +1447,12 @@ noncomputable def checkHolesDualY0S7A (D y0 : Nat) (hs : List (List Nat)) : Bool
               (fun _ _ _ => holeSumY0S7A y0 h (nat_lit 0)) r5) r4) r3) r2) r1) h
       Bool.rec (motive := fun _ => Bool) false ih (Nat.ble cs D)) hs
 
+/-- Encode the vertices of an open boundary as a membership mask. -/
 noncomputable def holeMaskS7AK (vs : List Nat) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat) (fun acc => acc)
     (fun v _ ih acc => ih (Nat.lor acc (Nat.shiftLeft (nat_lit 1) v))) vs
 
+/-- Check the selected vertex mask against all open boundary masks. -/
 noncomputable def checkHolesMaskS7AK (mask : Nat) (hs : List (List Nat)) : Bool :=
   List.rec (motive := fun _ => Bool) true
     (fun h _ ih =>
@@ -1372,6 +1474,7 @@ noncomputable def checkHolesMaskS7AK (mask : Nat) (hs : List (List Nat)) : Bool 
       let bm := Nat.land hm mask
       Bool.rec (motive := fun _ => Bool) false ih (Nat.beq (Nat.land bm (Nat.sub bm (nat_lit 1))) (nat_lit 0))) hs
 
+/-- Accumulate score bounds for selected vertices with disjoint face incidences. -/
 noncomputable def maskLoopS7AK (effMaxF nv vc fmask hGmp : Nat) (fuel : Nat) :
     Nat → Nat → Nat → Nat → Nat → Bool :=
   Nat.rec (motive := fun _ => Nat → Nat → Nat → Nat → Nat → Bool)
@@ -1398,6 +1501,7 @@ noncomputable def maskLoopS7AK (effMaxF nv vc fmask hGmp : Nat) (fuel : Nat) :
         (Nat.ble (Nat.add (nat_lit 15410) pfsq) rhs)
         (Nat.beq mask (nat_lit 0))) fuel
 
+/-- Prune a peeling state by the combined bounds from the selected vertices. -/
 noncomputable def pruneMaskS7AK (maxFace : Nat) (P : PeelState) (fsq vc fmask mask : Nat) : Bool :=
   Bool.rec (motive := fun _ => Bool) false
     (let effMaxF := effSplitMaxFaceS7K maxFace fsq
@@ -1405,6 +1509,7 @@ noncomputable def pruneMaskS7AK (maxFace : Nat) (P : PeelState) (fsq vc fmask ma
      maskLoopS7AK effMaxF P.nv vc fmask hGmp (nat_lit 16) (nat_lit 0) mask (nat_lit 0) fsq (nat_lit 0))
     (checkHolesMaskS7AK mask P.holes)
 
+/-- Check dual bounds associated with the closed faces. -/
 noncomputable def checkFinalsDualGmpS7AK (D y3 y4 yA : Nat) (fs : List (List Nat)) : Nat → Option Nat :=
   List.rec (motive := fun _ => Nat → Option Nat)
     (fun acc => some acc)
@@ -1444,6 +1549,7 @@ noncomputable def checkFinalsDualGmpS7AK (D y3 y4 yA : Nat) (fs : List (List Nat
          Bool.rec (motive := fun _ => Option Nat) none (ih (Nat.add acc (Nat.mul (Nat.sub D cs) (nat_lit 7120)))) (Nat.ble cs D))
       (fun _ _ _ => fb) r6) r5) r4) r3) r2) r1) f) fs
 
+/-- Check the exact dual contradiction for the linear constraints. -/
 noncomputable def farkasPassSmallS7AK (effMaxF nv vc hGmp : Nat) (fuel : Nat) :
     Nat → Nat → Nat → Nat → Nat → Nat → Option (Nat × Nat × Nat × Nat × Nat) :=
   Nat.rec (motive := fun _ => Nat → Nat → Nat → Nat → Nat → Nat → Option (Nat × Nat × Nat × Nat × Nat))
@@ -1483,6 +1589,7 @@ noncomputable def farkasPassSmallS7AK (effMaxF nv vc hGmp : Nat) (fuel : Nat) :
         (Nat.beq code (nat_lit 0))) fuel
 
 -- Also D=1 fast path in checkFinalsDualGmpS7AK1 (skip Nat.mul D and Nat.mul (D-cs) when cs=1 vs 0!)
+/-- Check dual bounds associated with the closed faces. -/
 noncomputable def checkFinalsDualGmpD1S7AK (y3 y4 yA : Nat) (fs : List (List Nat)) : Nat → Option Nat :=
   List.rec (motive := fun _ => Nat → Option Nat)
     (fun acc => some acc)
@@ -1528,6 +1635,7 @@ noncomputable def checkFinalsDualGmpD1S7AK (y3 y4 yA : Nat) (fs : List (List Nat
            (Nat.ble cs (nat_lit 1)))
       (fun _ _ _ => fb) r6) r5) r4) r3) r2) r1) f) fs
 
+/-- Use a verified dual contradiction to discard the current graph case. -/
 noncomputable def pruneFarkasSmallS7AK (maxFace : Nat) (P : PeelState) (fsq vc D code : Nat) : Bool :=
   Bool.rec (motive := fun _ => Bool)
     (let effMaxF := effSplitMaxFaceS7K maxFace fsq
@@ -1545,6 +1653,7 @@ noncomputable def pruneFarkasSmallS7AK (maxFace : Nat) (P : PeelState) (fsq vc D
     false
     (Nat.beq D (nat_lit 0))
 
+/-- Check the packed Farkas multipliers for a strict score obstruction. -/
 noncomputable def pruneFarkasGmpS7AFast (maxFace : Nat) (P : PeelState) (fsq vc D : Nat)
     (duals : List (Nat × Nat × Nat)) : Bool :=
   Bool.rec (motive := fun _ => Bool)
@@ -1561,6 +1670,7 @@ noncomputable def pruneFarkasGmpS7AFast (maxFace : Nat) (P : PeelState) (fsq vc 
     false
     (Nat.beq D (nat_lit 0))
 
+/-- Check the two-vertex score obstruction with packed face incidences. -/
 noncomputable def prunePairVS7AFast (maxFace : Nat) (P : PeelState) (fsq vc fmask u v : Nat) : Bool :=
   Bool.rec (motive := fun _ => Bool)
     (Bool.rec (motive := fun _ => Bool)
@@ -1589,6 +1699,7 @@ noncomputable def prunePairVS7AFast (maxFace : Nat) (P : PeelState) (fsq vc fmas
     false
     (Nat.ble P.nv u)
 
+/-- Check equality of face cycles up to cyclic rotation. -/
 noncomputable def isRotEq3S7A (a b c x y z : Nat) : Bool :=
   Bool.rec (motive := fun _ => Bool)
     (Bool.rec (motive := fun _ => Bool)
@@ -1604,12 +1715,14 @@ noncomputable def isRotEq3S7A (a b c x y z : Nat) : Bool :=
       (Bool.rec (motive := fun _ => Bool) false (Nat.beq c z) (Nat.beq b y))
       (Nat.beq a x))
 
+/-- Check equality of face cycles up to cyclic rotation. -/
 @[inline] noncomputable def isRotEq4S7A (a b c d x y z w : Nat) : Bool :=
   Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool)
     (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq d z) (Nat.beq c y)) (Nat.beq b x)) (Nat.beq a w))
     true (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq d y) (Nat.beq c x)) (Nat.beq b w)) (Nat.beq a z)))
     true (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq d x) (Nat.beq c w)) (Nat.beq b z)) (Nat.beq a y)))
     true (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq d w) (Nat.beq c z)) (Nat.beq b y)) (Nat.beq a x))
+/-- Check equality of face cycles up to cyclic rotation. -/
 @[inline] noncomputable def isRotEq5S7A (a b c d e x y z w u : Nat) : Bool :=
   Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool)
     (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq e w) (Nat.beq d z)) (Nat.beq c y)) (Nat.beq b x)) (Nat.beq a u))
@@ -1617,6 +1730,7 @@ noncomputable def isRotEq3S7A (a b c x y z : Nat) : Bool :=
     true (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq e y) (Nat.beq d x)) (Nat.beq c u)) (Nat.beq b w)) (Nat.beq a z)))
     true (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq e x) (Nat.beq d u)) (Nat.beq c w)) (Nat.beq b z)) (Nat.beq a y)))
     true (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq e u) (Nat.beq d w)) (Nat.beq c z)) (Nat.beq b y)) (Nat.beq a x))
+/-- Check equality of face cycles up to cyclic rotation. -/
 @[inline] noncomputable def isRotEq6S7A (a b c d e f x y z w u v : Nat) : Bool :=
   Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool)
     (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq f u) (Nat.beq e w)) (Nat.beq d z)) (Nat.beq c y)) (Nat.beq b x)) (Nat.beq a v))
@@ -1625,6 +1739,7 @@ noncomputable def isRotEq3S7A (a b c x y z : Nat) : Bool :=
     true (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq f y) (Nat.beq e x)) (Nat.beq d v)) (Nat.beq c u)) (Nat.beq b w)) (Nat.beq a z)))
     true (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq f x) (Nat.beq e v)) (Nat.beq d u)) (Nat.beq c w)) (Nat.beq b z)) (Nat.beq a y)))
     true (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq f v) (Nat.beq e u)) (Nat.beq d w)) (Nat.beq c z)) (Nat.beq b y)) (Nat.beq a x))
+/-- Check that the vertex map sends the source face cycles to the target cycles. -/
 noncomputable def checkFacesMapBitsS7A (permBits : Nat) (fs2 : List (List Nat)) (mir : Bool) (fs1 : List (List Nat)) : List Nat → Bool :=
   List.rec (motive := fun _ => List Nat → Bool) (fun idxs => List.rec (motive := fun _ => Bool) true (fun _ _ _ => false) idxs)
     (fun f1 _ ih idxs => List.rec (motive := fun _ => Bool) false (fun idx restIdx _ =>
@@ -1645,6 +1760,7 @@ noncomputable def checkFacesMapBitsS7A (permBits : Nat) (fs2 : List (List Nat)) 
                   (fun _ _ _ => isRotEqFastK (mapPermBitsK permBits f1) (Bool.rec (motive := fun _ => List Nat) f2 (revFastK f2) mir)) r6) r5) r4) r3) r2) r1) f1
         Bool.rec (motive := fun _ => Bool) false (ih restIdx) ok) (listGetOptS7AK fs2 idx)) idxs) fs1
 
+/-- Use a seen mask to test distinctness of the packed four-bit labels. -/
 noncomputable def isNodupNibbles4S7A (n : Nat) : Nat → Nat → Bool :=
   Nat.rec (motive := fun _ => Nat → Nat → Bool)
     (fun _ _ => true)
@@ -1655,6 +1771,7 @@ noncomputable def isNodupNibbles4S7A (n : Nat) : Nat → Nat → Bool :=
         (ih (Nat.add mask b) (Nat.shiftRight code (nat_lit 4)))
         (Nat.beq (Nat.land mask b) (nat_lit 0))) n
 
+/-- Check that the terminal face list matches the indexed archive graph. -/
 noncomputable def checkArchLeafS7AFast (arch : ArchTree) (archDepth : Nat) (P : PeelState)
     (archIdx permBits : Nat) (fmF : List Nat) (mir : Bool) : Bool :=
   List.rec (motive := fun _ => Bool)
@@ -1670,6 +1787,7 @@ noncomputable def checkArchLeafS7AFast (arch : ArchTree) (archDepth : Nat) (P : 
       (archGetAtK archDepth arch archIdx))
     (fun _ _ _ => false) P.holes
 
+/-- Verify the recorded isomorphism from the current peeling state. -/
 noncomputable def checkPeelIsoBitsS7AFast (P1 P2 : PeelState) (permBits : Nat) (fmF fmH : List Nat) (mir : Bool) : Bool :=
   Bool.rec (motive := fun _ => Bool) false
     (Bool.rec (motive := fun _ => Bool) false
@@ -1689,10 +1807,12 @@ noncomputable def checkPeelIsoBitsS7AFast (P1 P2 : PeelState) (permBits : Nat) (
       (isPermBitsK P1.nv P1.nv (nat_lit 0) permBits))
     (Nat.beq P1.nv P2.nv)
 
+/-- Commit completed branches and resume the remaining pending branches. -/
 noncomputable def drainCommitsS7A (frames : List DagFrameS7A) : TblS7A → List DagFrameS7A × TblS7A :=
   List.rec (motive := fun _ => TblS7A → List DagFrameS7A × TblS7A) (fun tbl => ([], tbl))
     (fun fr rest ih tbl => DagFrameS7A.rec (motive := fun _ => List DagFrameS7A × TblS7A)
       (fun _ _ _ _ _ _ => (fr :: rest, tbl)) (fun _ => (fr :: rest, tbl)) (fun slot P => ih (tblS7ASet tbl slot P)) fr) frames
+/-- Check one packed peeling instruction and advance the current state. -/
 noncomputable def checkPackedStaticStepS7AFast (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     (w : Nat) (P : PeelState) (nf fsq vc adj fmask : Nat) (rest : List DagFrameS7A) (tbl : TblS7A) (cont : List DagFrameS7A → TblS7A → Bool) : Bool :=
   let tag := Nat.land w (nat_lit 7); let body := Nat.shiftRight w (nat_lit 3)
@@ -1741,6 +1861,7 @@ noncomputable def checkPackedStaticStepS7AFast (maxFace : Nat) (arch : ArchTree)
        (Option.rec (motive := fun _ => Bool) false (fun st' => cont st' tbl) (runSplitS7AFast maxFace P nf fsq vc adj fmask holeIdx rot vcl veff (Nat.land (Nat.shiftRight body (nat_lit 18)) (nat_lit 31)) (.commit (Nat.shiftRight body (nat_lit 23)) P :: rest)))
        (Option.rec (motive := fun _ => Bool) false (fun st' => cont st' tbl) (runSplitS7AFast maxFace P nf fsq vc adj fmask holeIdx rot vcl veff (Nat.shiftRight body (nat_lit 18)) rest))
        (Nat.beq tag (nat_lit 0))) (Nat.ble tag (nat_lit 1))
+/-- Replay a bounded sequence of packed peeling instructions. -/
 noncomputable def checkPackedStaticLoopS7AK (maxFace : Nat) (arch : ArchTree) (archDepth : Nat) (ps : List Nat) : List DagFrameS7A → TblS7A → Bool :=
   List.rec (motive := fun _ => List DagFrameS7A → TblS7A → Bool)
     (fun frames tbl => List.rec (motive := fun _ => Bool) true (fun _ _ _ => false) (drainCommitsS7A frames tbl).1)
@@ -1751,6 +1872,7 @@ noncomputable def checkPackedStaticLoopS7AK (maxFace : Nat) (arch : ArchTree) (a
         List.rec (motive := fun _ => Bool) false (fun fr' rest' _ => DagFrameS7A.rec (motive := fun _ => Bool)
           (fun Q nf fsq vc adj fmask => checkPackedStaticStepS7AFast maxFace arch archDepth w Q nf fsq vc adj fmask rest' dr.2 ih)
           (fun _ => false) (fun _ _ => false) fr') dr.1) fr) frames) ps
+/-- Replay the packed peeling certificate from the supplied root state. -/
 noncomputable def checkPackedStaticDagS7AK (maxFace : Nat) (arch : ArchTree) (archDepth : Nat)
     (seedEntries : List (Nat × PeelState)) (root : PeelState) (ps : List Nat) : Bool :=
   checkPackedStaticLoopS7AK maxFace arch archDepth ps [initRootFrameS7A root] (tblS7AOfList seedEntries)

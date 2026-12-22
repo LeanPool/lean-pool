@@ -517,21 +517,27 @@ namespace Kepler.Text
 For an argument tuple `a₁…a₆`, `g4dDDihYₖ a` is `2·aₖ·g4dDihXₖ` at the
 squared arguments. -/
 
+/-- Derivative of `dihY` with respect to length 1 by the square-map chain rule. -/
 noncomputable def g4dDDihY1 (a1 a2 a3 a4 a5 a6 : ℝ) : ℝ :=
   2 * a1 * g4dDihX1 (a1 * a1) (a2 * a2) (a3 * a3) (a4 * a4) (a5 * a5) (a6 * a6)
 
+/-- Derivative of `dihY` with respect to length 2 by the square-map chain rule. -/
 noncomputable def g4dDDihY2 (a1 a2 a3 a4 a5 a6 : ℝ) : ℝ :=
   2 * a2 * g4dDihX2 (a1 * a1) (a2 * a2) (a3 * a3) (a4 * a4) (a5 * a5) (a6 * a6)
 
+/-- Derivative of `dihY` with respect to length 3 by the square-map chain rule. -/
 noncomputable def g4dDDihY3 (a1 a2 a3 a4 a5 a6 : ℝ) : ℝ :=
   2 * a3 * g4dDihX3 (a1 * a1) (a2 * a2) (a3 * a3) (a4 * a4) (a5 * a5) (a6 * a6)
 
+/-- Derivative of `dihY` with respect to length 4 by the square-map chain rule. -/
 noncomputable def g4dDDihY4 (a1 a2 a3 a4 a5 a6 : ℝ) : ℝ :=
   2 * a4 * g4dDihX4 (a1 * a1) (a2 * a2) (a3 * a3) (a4 * a4) (a5 * a5) (a6 * a6)
 
+/-- Derivative of `dihY` with respect to length 5 by the square-map chain rule. -/
 noncomputable def g4dDDihY5 (a1 a2 a3 a4 a5 a6 : ℝ) : ℝ :=
   2 * a5 * g4dDihX5 (a1 * a1) (a2 * a2) (a3 * a3) (a4 * a4) (a5 * a5) (a6 * a6)
 
+/-- Derivative of `dihY` with respect to length 6 by the square-map chain rule. -/
 noncomputable def g4dDDihY6 (a1 a2 a3 a4 a5 a6 : ℝ) : ℝ :=
   2 * a6 * g4dDihX6 (a1 * a1) (a2 * a2) (a3 * a3) (a4 * a4) (a5 * a5) (a6 * a6)
 

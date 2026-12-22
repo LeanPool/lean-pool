@@ -15,633 +15,1261 @@ public import LeanPool.Kepler.Graphs.StaticCert.Defs
 
 namespace Kepler.Graphs.StaticCert.PentRoots
 
+/-- Peeling state at root 2400 of this graph certificate shard. -/
 noncomputable def r2400 : PeelState := { nv := 12, finals := [[1, 0, 11], [0, 4, 9, 8, 10], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 9], [0, 10, 8, 7, 1, 11]] }
+/-- Peeling state at root 2401 of this graph certificate shard. -/
 noncomputable def r2401 : PeelState := { nv := 11, finals := [[1, 0, 10], [0, 4, 9, 8, 10], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 9], [10, 8, 7, 1]] }
+/-- Peeling state at root 2402 of this graph certificate shard. -/
 noncomputable def r2402 : PeelState := { nv := 11, finals := [[1, 0, 7], [0, 4, 9, 8, 10], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 9], [0, 10, 8, 7]] }
+/-- Peeling state at root 2403 of this graph certificate shard. -/
 noncomputable def r2403 : PeelState := { nv := 11, finals := [[0, 4, 9, 8, 10], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 9], [8, 7, 1, 0, 10]] }
+/-- Peeling state at root 2404 of this graph certificate shard. -/
 noncomputable def r2404 : PeelState := { nv := 11, finals := [[1, 0, 10], [0, 4, 9, 8, 7], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 9], [0, 7, 1, 10]] }
+/-- Peeling state at root 2405 of this graph certificate shard. -/
 noncomputable def r2405 : PeelState := { nv := 10, finals := [[1, 0, 7], [0, 4, 9, 8, 7], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 9]] }
+/-- Peeling state at root 2406 of this graph certificate shard. -/
 noncomputable def r2406 : PeelState := { nv := 10, finals := [[0, 4, 9, 8, 7], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 9], [7, 1, 0]] }
+/-- Peeling state at root 2407 of this graph certificate shard. -/
 noncomputable def r2407 : PeelState := { nv := 12, finals := [[1, 0, 11], [0, 4, 9, 10, 8], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 10, 9], [0, 8, 7, 1, 11]] }
+/-- Peeling state at root 2408 of this graph certificate shard. -/
 noncomputable def r2408 : PeelState := { nv := 12, finals := [[1, 0, 11], [0, 4, 7, 9, 10], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 7], [0, 10, 9, 7, 1, 11]] }
+/-- Peeling state at root 2409 of this graph certificate shard. -/
 noncomputable def r2409 : PeelState := { nv := 11, finals := [[1, 0, 10], [0, 4, 7, 9, 10], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 7], [10, 9, 7, 1]] }
+/-- Peeling state at root 2410 of this graph certificate shard. -/
 noncomputable def r2410 : PeelState := { nv := 11, finals := [[0, 4, 7, 9, 10], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 7], [7, 1, 0, 10, 9]] }
+/-- Peeling state at root 2411 of this graph certificate shard. -/
 noncomputable def r2411 : PeelState := { nv := 11, finals := [[9, 4, 5], [6, 2, 10], [2, 8, 10], [1, 0, 7], [0, 4, 9, 7], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 10, 8, 7, 9]] }
+/-- Peeling state at root 2412 of this graph certificate shard. -/
 noncomputable def r2412 : PeelState := { nv := 12, finals := [[9, 4, 5, 11], [6, 2, 10], [2, 8, 10], [1, 0, 7], [0, 4, 9, 7], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 10, 8, 7, 9, 11]] }
+/-- Peeling state at root 2413 of this graph certificate shard. -/
 noncomputable def r2413 : PeelState := { nv := 11, finals := [[2, 8, 10], [1, 0, 7], [0, 4, 9, 7], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 7, 9, 4, 5, 3, 6, 2, 10]] }
+/-- Peeling state at root 2414 of this graph certificate shard. -/
 noncomputable def r2414 : PeelState := { nv := 10, finals := [[1, 0, 7], [0, 4, 9, 7], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 7, 9]] }
+/-- Peeling state at root 2415 of this graph certificate shard. -/
 noncomputable def r2415 : PeelState := { nv := 10, finals := [[0, 4, 9, 7], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 7, 9], [7, 1, 0]] }
+/-- Peeling state at root 2416 of this graph certificate shard. -/
 noncomputable def r2416 : PeelState := { nv := 12, finals := [[1, 0, 11], [0, 4, 9, 7, 10], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 7, 9], [0, 10, 7, 1, 11]] }
+/-- Peeling state at root 2417 of this graph certificate shard. -/
 noncomputable def r2417 : PeelState := { nv := 11, finals := [[1, 0, 10], [0, 4, 9, 7, 10], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 7, 9], [10, 7, 1]] }
+/-- Peeling state at root 2418 of this graph certificate shard. -/
 noncomputable def r2418 : PeelState := { nv := 11, finals := [[0, 4, 9, 7, 10], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 7, 9], [7, 1, 0, 10]] }
+/-- Peeling state at root 2419 of this graph certificate shard. -/
 noncomputable def r2419 : PeelState := { nv := 11, finals := [[1, 0, 7], [0, 4, 9, 10, 7], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 7, 10, 9]] }
+/-- Peeling state at root 2420 of this graph certificate shard. -/
 noncomputable def r2420 : PeelState := { nv := 11, finals := [[0, 4, 9, 10, 7], [2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8, 7, 10, 9], [7, 1, 0]] }
+/-- Peeling state at root 2421 of this graph certificate shard. -/
 noncomputable def r2421 : PeelState := { nv := 9, finals := [[2, 1, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 3, 6, 2, 8, 7]] }
+/-- Peeling state at root 2422 of this graph certificate shard. -/
 noncomputable def r2422 : PeelState := { nv := 12, finals := [[7, 1, 10], [6, 2, 11], [2, 9, 11], [0, 4, 5], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[10, 0, 5, 3, 6, 11, 9, 8, 7]] }
+/-- Peeling state at root 2423 of this graph certificate shard. -/
 noncomputable def r2423 : PeelState := { nv := 12, finals := [[7, 1, 10, 11], [2, 9, 6], [0, 4, 5], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[10, 0, 5, 3, 6, 9, 8, 7, 11]] }
+/-- Peeling state at root 2424 of this graph certificate shard. -/
 noncomputable def r2424 : PeelState := { nv := 11, finals := [[2, 9, 6], [0, 4, 5], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 7, 1, 10, 0, 5, 3, 6]] }
+/-- Peeling state at root 2425 of this graph certificate shard. -/
 noncomputable def r2425 : PeelState := { nv := 11, finals := [[0, 4, 5], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 1, 10, 0]] }
+/-- Peeling state at root 2426 of this graph certificate shard. -/
 noncomputable def r2426 : PeelState := { nv := 12, finals := [[0, 4, 5, 11], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 1, 10, 0, 11]] }
+/-- Peeling state at root 2427 of this graph certificate shard. -/
 noncomputable def r2427 : PeelState := { nv := 11, finals := [[0, 4, 5, 9], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9], [9, 8, 7, 1, 10, 0]] }
+/-- Peeling state at root 2428 of this graph certificate shard. -/
 noncomputable def r2428 : PeelState := { nv := 11, finals := [[0, 4, 5, 8], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8], [8, 7, 1, 10, 0]] }
+/-- Peeling state at root 2429 of this graph certificate shard. -/
 noncomputable def r2429 : PeelState := { nv := 11, finals := [[0, 4, 5, 10], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 1, 10]] }
+/-- Peeling state at root 2430 of this graph certificate shard. -/
 noncomputable def r2430 : PeelState := { nv := 11, finals := [[0, 2, 9], [0, 4, 6, 2], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [9, 8, 7, 1, 10, 0]] }
+/-- Peeling state at root 2431 of this graph certificate shard. -/
 noncomputable def r2431 : PeelState := { nv := 11, finals := [[0, 4, 6, 2], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [2, 9, 8, 7, 1, 10, 0]] }
+/-- Peeling state at root 2432 of this graph certificate shard. -/
 noncomputable def r2432 : PeelState := { nv := 12, finals := [[0, 4, 11, 6], [1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 11], [6, 2, 9, 8, 7, 1, 10, 0]] }
+/-- Peeling state at root 2433 of this graph certificate shard. -/
 noncomputable def r2433 : PeelState := { nv := 11, finals := [[1, 0, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9, 8, 7, 1, 10]] }
+/-- Peeling state at root 2434 of this graph certificate shard. -/
 noncomputable def r2434 : PeelState := { nv := 12, finals := [[0, 4, 5], [1, 0, 10, 11], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 1, 11, 10, 0]] }
+/-- Peeling state at root 2435 of this graph certificate shard. -/
 noncomputable def r2435 : PeelState := { nv := 13, finals := [[0, 4, 5, 12], [1, 0, 10, 11], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 1, 11, 10, 0, 12]] }
+/-- Peeling state at root 2436 of this graph certificate shard. -/
 noncomputable def r2436 : PeelState := { nv := 12, finals := [[0, 4, 5, 10], [1, 0, 10, 11], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 1, 11, 10]] }
+/-- Peeling state at root 2437 of this graph certificate shard. -/
 noncomputable def r2437 : PeelState := { nv := 12, finals := [[1, 0, 10, 11], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9, 8, 7, 1, 11, 10]] }
+/-- Peeling state at root 2438 of this graph certificate shard. -/
 noncomputable def r2438 : PeelState := { nv := 13, finals := [[6, 2, 9], [7, 1, 12], [5, 3, 6], [1, 0, 10, 11, 12], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 7, 12, 11, 10, 0, 4, 5, 6]] }
+/-- Peeling state at root 2439 of this graph certificate shard. -/
 noncomputable def r2439 : PeelState := { nv := 10, finals := [[0, 4, 5], [1, 0, 5], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 1]] }
+/-- Peeling state at root 2440 of this graph certificate shard. -/
 noncomputable def r2440 : PeelState := { nv := 10, finals := [[1, 0, 5], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [5, 3, 6, 2, 9, 8, 7, 1]] }
+/-- Peeling state at root 2441 of this graph certificate shard. -/
 noncomputable def r2441 : PeelState := { nv := 11, finals := [[0, 4, 5], [1, 0, 5, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 1, 10]] }
+/-- Peeling state at root 2442 of this graph certificate shard. -/
 noncomputable def r2442 : PeelState := { nv := 10, finals := [[1, 0, 5, 3, 6], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [6, 2, 9, 8, 7, 1]] }
+/-- Peeling state at root 2443 of this graph certificate shard. -/
 noncomputable def r2443 : PeelState := { nv := 10, finals := [[1, 0, 5, 8], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [5, 3, 6, 2, 9, 8], [8, 7, 1]] }
+/-- Peeling state at root 2444 of this graph certificate shard. -/
 noncomputable def r2444 : PeelState := { nv := 10, finals := [[0, 4, 5], [1, 0, 5, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7]] }
+/-- Peeling state at root 2445 of this graph certificate shard. -/
 noncomputable def r2445 : PeelState := { nv := 10, finals := [[0, 4, 5], [1, 0, 6], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 9, 8, 7, 1], [5, 3, 6, 0]] }
+/-- Peeling state at root 2446 of this graph certificate shard. -/
 noncomputable def r2446 : PeelState := { nv := 10, finals := [[1, 0, 6, 8], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6], [6, 2, 9, 8], [8, 7, 1]] }
+/-- Peeling state at root 2447 of this graph certificate shard. -/
 noncomputable def r2447 : PeelState := { nv := 10, finals := [[1, 0, 6, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6], [6, 2, 9, 8, 7]] }
+/-- Peeling state at root 2448 of this graph certificate shard. -/
 noncomputable def r2448 : PeelState := { nv := 11, finals := [[0, 4, 5], [1, 0, 10, 6], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 9, 8, 7, 1], [5, 3, 6, 10, 0]] }
+/-- Peeling state at root 2449 of this graph certificate shard. -/
 noncomputable def r2449 : PeelState := { nv := 10, finals := [[0, 4, 5], [1, 0, 9], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 7, 1], [5, 3, 6, 2, 9, 0]] }
+/-- Peeling state at root 2450 of this graph certificate shard. -/
 noncomputable def r2450 : PeelState := { nv := 11, finals := [[8, 7, 10], [0, 2, 9], [0, 4, 6, 2], [1, 0, 9], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [7, 1, 9, 8, 10]] }
+/-- Peeling state at root 2451 of this graph certificate shard. -/
 noncomputable def r2451 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9], [9, 8, 7, 1]] }
+/-- Peeling state at root 2452 of this graph certificate shard. -/
 noncomputable def r2452 : PeelState := { nv := 11, finals := [[1, 0, 9, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9], [9, 8, 7, 1, 10]] }
+/-- Peeling state at root 2453 of this graph certificate shard. -/
 noncomputable def r2453 : PeelState := { nv := 10, finals := [[1, 0, 9, 8], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9], [8, 7, 1]] }
+/-- Peeling state at root 2454 of this graph certificate shard. -/
 noncomputable def r2454 : PeelState := { nv := 10, finals := [[1, 0, 9, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9], [9, 8, 7]] }
+/-- Peeling state at root 2455 of this graph certificate shard. -/
 noncomputable def r2455 : PeelState := { nv := 10, finals := [[1, 0, 8], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9, 8], [8, 7, 1]] }
+/-- Peeling state at root 2456 of this graph certificate shard. -/
 noncomputable def r2456 : PeelState := { nv := 11, finals := [[1, 0, 8, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9, 8], [8, 7, 1, 10]] }
+/-- Peeling state at root 2457 of this graph certificate shard. -/
 noncomputable def r2457 : PeelState := { nv := 11, finals := [[1, 0, 10, 8], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9, 8, 10], [8, 7, 1]] }
+/-- Peeling state at root 2458 of this graph certificate shard. -/
 noncomputable def r2458 : PeelState := { nv := 10, finals := [[2, 9, 6], [0, 4, 5], [1, 0, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 7, 0, 5, 3, 6]] }
+/-- Peeling state at root 2459 of this graph certificate shard. -/
 noncomputable def r2459 : PeelState := { nv := 10, finals := [[0, 4, 5], [1, 0, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 0]] }
+/-- Peeling state at root 2460 of this graph certificate shard. -/
 noncomputable def r2460 : PeelState := { nv := 11, finals := [[0, 4, 5, 10], [1, 0, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 0, 10]] }
+/-- Peeling state at root 2461 of this graph certificate shard. -/
 noncomputable def r2461 : PeelState := { nv := 10, finals := [[0, 4, 5, 9], [1, 0, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9], [9, 8, 7, 0]] }
+/-- Peeling state at root 2462 of this graph certificate shard. -/
 noncomputable def r2462 : PeelState := { nv := 10, finals := [[0, 4, 5, 8], [1, 0, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8], [8, 7, 0]] }
+/-- Peeling state at root 2463 of this graph certificate shard. -/
 noncomputable def r2463 : PeelState := { nv := 10, finals := [[0, 4, 5, 7], [1, 0, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7]] }
+/-- Peeling state at root 2464 of this graph certificate shard. -/
 noncomputable def r2464 : PeelState := { nv := 11, finals := [[0, 4, 10, 6], [1, 0, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 10], [6, 2, 9, 8, 7, 0]] }
+/-- Peeling state at root 2465 of this graph certificate shard. -/
 noncomputable def r2465 : PeelState := { nv := 10, finals := [[0, 4, 9, 7], [1, 0, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 9], [9, 8, 7]] }
+/-- Peeling state at root 2466 of this graph certificate shard. -/
 noncomputable def r2466 : PeelState := { nv := 10, finals := [[1, 0, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9, 8, 7]] }
+/-- Peeling state at root 2467 of this graph certificate shard. -/
 noncomputable def r2467 : PeelState := { nv := 11, finals := [[1, 0, 7, 10], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9, 8, 7], [7, 1, 10]] }
+/-- Peeling state at root 2468 of this graph certificate shard. -/
 noncomputable def r2468 : PeelState := { nv := 11, finals := [[0, 4, 5], [1, 0, 10, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 10, 0]] }
+/-- Peeling state at root 2469 of this graph certificate shard. -/
 noncomputable def r2469 : PeelState := { nv := 11, finals := [[0, 4, 5, 10], [1, 0, 10, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 9, 8, 7, 10]] }
+/-- Peeling state at root 2470 of this graph certificate shard. -/
 noncomputable def r2470 : PeelState := { nv := 11, finals := [[1, 0, 10, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 6, 2, 9, 8, 7, 10]] }
+/-- Peeling state at root 2471 of this graph certificate shard. -/
 noncomputable def r2471 : PeelState := { nv := 12, finals := [[6, 2, 9], [5, 3, 6], [1, 0, 10, 11, 7], [2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 7, 11, 10, 0, 4, 5, 6]] }
+/-- Peeling state at root 2472 of this graph certificate shard. -/
 noncomputable def r2472 : PeelState := { nv := 10, finals := [[2, 1, 7, 8, 9], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 3, 6, 2, 9, 8, 7]] }
+/-- Peeling state at root 2473 of this graph certificate shard. -/
 noncomputable def r2473 : PeelState := { nv := 9, finals := [[1, 0, 8], [2, 4, 6], [2, 0, 4], [2, 1, 7, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [0, 7, 1, 8]] }
+/-- Peeling state at root 2474 of this graph certificate shard. -/
 noncomputable def r2474 : PeelState := { nv := 8, finals := [[2, 4, 6], [2, 0, 4], [2, 1, 7, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7], [4, 5, 3, 6]] }
+/-- Peeling state at root 2475 of this graph certificate shard. -/
 noncomputable def r2475 : PeelState := { nv := 8, finals := [[2, 0, 4], [2, 1, 7, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7], [4, 5, 3, 6, 2]] }
+/-- Peeling state at root 2476 of this graph certificate shard. -/
 noncomputable def r2476 : PeelState := { nv := 8, finals := [[2, 0, 4, 5, 6], [2, 1, 7, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7], [5, 3, 6]] }
+/-- Peeling state at root 2477 of this graph certificate shard. -/
 noncomputable def r2477 : PeelState := { nv := 8, finals := [[2, 0, 4, 6], [2, 1, 7, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7], [4, 5, 3, 6]] }
+/-- Peeling state at root 2478 of this graph certificate shard. -/
 noncomputable def r2478 : PeelState := { nv := 9, finals := [[2, 0, 4, 8, 6], [2, 1, 7, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7], [4, 5, 3, 6, 8]] }
+/-- Peeling state at root 2479 of this graph certificate shard. -/
 noncomputable def r2479 : PeelState := { nv := 8, finals := [[2, 1, 7, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7], [0, 4, 5, 3, 6, 2]] }
+/-- Peeling state at root 2480 of this graph certificate shard. -/
 noncomputable def r2480 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 4, 8], [2, 1, 7, 0, 4], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 8], [0, 7, 1, 9]] }
+/-- Peeling state at root 2481 of this graph certificate shard. -/
 noncomputable def r2481 : PeelState := { nv := 9, finals := [[2, 4, 8], [2, 1, 7, 0, 4], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7], [4, 5, 3, 6, 2, 8]] }
+/-- Peeling state at root 2482 of this graph certificate shard. -/
 noncomputable def r2482 : PeelState := { nv := 11, finals := [[1, 0, 10], [2, 4, 8, 9], [2, 1, 7, 0, 4], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6, 2, 9, 8], [0, 7, 1, 10]] }
+/-- Peeling state at root 2483 of this graph certificate shard. -/
 noncomputable def r2483 : PeelState := { nv := 9, finals := [[1, 0, 8], [2, 4, 5], [2, 1, 7, 0, 4], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 7, 1, 8]] }
+/-- Peeling state at root 2484 of this graph certificate shard. -/
 noncomputable def r2484 : PeelState := { nv := 8, finals := [[2, 4, 5], [2, 1, 7, 0, 4], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7], [5, 3, 6, 2]] }
+/-- Peeling state at root 2485 of this graph certificate shard. -/
 noncomputable def r2485 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 4, 5, 8], [2, 1, 7, 0, 4], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 8], [0, 7, 1, 9]] }
+/-- Peeling state at root 2486 of this graph certificate shard. -/
 noncomputable def r2486 : PeelState := { nv := 9, finals := [[2, 4, 5, 8], [2, 1, 7, 0, 4], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7], [5, 3, 6, 2, 8]] }
+/-- Peeling state at root 2487 of this graph certificate shard. -/
 noncomputable def r2487 : PeelState := { nv := 8, finals := [[2, 1, 7, 0, 4], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7], [4, 5, 3, 6, 2]] }
+/-- Peeling state at root 2488 of this graph certificate shard. -/
 noncomputable def r2488 : PeelState := { nv := 9, finals := [[0, 4, 5], [1, 0, 8], [2, 1, 7, 0, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 7, 1, 8]] }
+/-- Peeling state at root 2489 of this graph certificate shard. -/
 noncomputable def r2489 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 4, 6], [2, 0, 4], [2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [0, 8, 7, 1, 9]] }
+/-- Peeling state at root 2490 of this graph certificate shard. -/
 noncomputable def r2490 : PeelState := { nv := 9, finals := [[1, 0, 8], [2, 4, 6], [2, 0, 4], [2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [8, 7, 1]] }
+/-- Peeling state at root 2491 of this graph certificate shard. -/
 noncomputable def r2491 : PeelState := { nv := 9, finals := [[2, 4, 6], [2, 0, 4], [2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8, 7], [4, 5, 3, 6]] }
+/-- Peeling state at root 2492 of this graph certificate shard. -/
 noncomputable def r2492 : PeelState := { nv := 12, finals := [[8, 7, 11], [6, 9, 10], [4, 5, 9], [2, 4, 9, 6], [2, 0, 4], [2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 5, 3, 6, 10], [7, 1, 0, 8, 11]] }
+/-- Peeling state at root 2493 of this graph certificate shard. -/
 noncomputable def r2493 : PeelState := { nv := 10, finals := [[4, 5, 9], [2, 4, 9, 6], [2, 0, 4], [2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8, 7], [5, 3, 6, 9]] }
+/-- Peeling state at root 2494 of this graph certificate shard. -/
 noncomputable def r2494 : PeelState := { nv := 9, finals := [[2, 0, 4], [2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8, 7], [4, 5, 3, 6, 2]] }
+/-- Peeling state at root 2495 of this graph certificate shard. -/
 noncomputable def r2495 : PeelState := { nv := 10, finals := [[2, 0, 4, 9], [2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8, 7], [4, 5, 3, 6, 2, 9]] }
+/-- Peeling state at root 2496 of this graph certificate shard. -/
 noncomputable def r2496 : PeelState := { nv := 9, finals := [[2, 0, 4, 5], [2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8, 7], [5, 3, 6, 2]] }
+/-- Peeling state at root 2497 of this graph certificate shard. -/
 noncomputable def r2497 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 0, 4, 6], [2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [0, 8, 7, 1, 9]] }
+/-- Peeling state at root 2498 of this graph certificate shard. -/
 noncomputable def r2498 : PeelState := { nv := 9, finals := [[2, 0, 4, 6], [2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8, 7], [4, 5, 3, 6]] }
+/-- Peeling state at root 2499 of this graph certificate shard. -/
 noncomputable def r2499 : PeelState := { nv := 9, finals := [[2, 1, 7, 8, 0], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8, 7], [0, 4, 5, 3, 6, 2]] }
+/-- Peeling state at root 2500 of this graph certificate shard. -/
 noncomputable def r2500 : PeelState := { nv := 8, finals := [[2, 1, 7, 4, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 7], [4, 5, 3, 6]] }
+/-- Peeling state at root 2501 of this graph certificate shard. -/
 noncomputable def r2501 : PeelState := { nv := 7, finals := [[0, 4, 5], [1, 0, 5], [2, 1, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2]] }
+/-- Peeling state at root 2502 of this graph certificate shard. -/
 noncomputable def r2502 : PeelState := { nv := 7, finals := [[1, 0, 5], [2, 1, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 4, 5]] }
+/-- Peeling state at root 2503 of this graph certificate shard. -/
 noncomputable def r2503 : PeelState := { nv := 8, finals := [[1, 0, 7, 5], [2, 1, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 4, 5, 7]] }
+/-- Peeling state at root 2504 of this graph certificate shard. -/
 noncomputable def r2504 : PeelState := { nv := 7, finals := [[2, 1, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5], [5, 3, 6, 2]] }
+/-- Peeling state at root 2505 of this graph certificate shard. -/
 noncomputable def r2505 : PeelState := { nv := 8, finals := [[0, 4, 5], [1, 0, 5], [2, 1, 5, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 7]] }
+/-- Peeling state at root 2506 of this graph certificate shard. -/
 noncomputable def r2506 : PeelState := { nv := 8, finals := [[1, 0, 5], [2, 1, 5, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 7], [0, 4, 5]] }
+/-- Peeling state at root 2507 of this graph certificate shard. -/
 noncomputable def r2507 : PeelState := { nv := 8, finals := [[2, 1, 5, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5], [5, 3, 6, 2, 7]] }
+/-- Peeling state at root 2508 of this graph certificate shard. -/
 noncomputable def r2508 : PeelState := { nv := 9, finals := [[0, 4, 5], [1, 0, 5], [2, 1, 5, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 8, 7]] }
+/-- Peeling state at root 2509 of this graph certificate shard. -/
 noncomputable def r2509 : PeelState := { nv := 9, finals := [[1, 0, 5], [2, 1, 5, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 8, 7], [0, 4, 5]] }
+/-- Peeling state at root 2510 of this graph certificate shard. -/
 noncomputable def r2510 : PeelState := { nv := 9, finals := [[2, 1, 5, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5], [5, 3, 6, 2, 8, 7]] }
+/-- Peeling state at root 2511 of this graph certificate shard. -/
 noncomputable def r2511 : PeelState := { nv := 9, finals := [[1, 0, 8], [2, 1, 5, 3, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[3, 6, 2, 7], [0, 4, 5, 1, 8]] }
+/-- Peeling state at root 2512 of this graph certificate shard. -/
 noncomputable def r2512 : PeelState := { nv := 8, finals := [[0, 4, 5], [1, 0, 5], [2, 1, 5, 3, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[3, 6, 2, 7]] }
+/-- Peeling state at root 2513 of this graph certificate shard. -/
 noncomputable def r2513 : PeelState := { nv := 8, finals := [[1, 0, 5], [2, 1, 5, 3, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[3, 6, 2, 7], [0, 4, 5]] }
+/-- Peeling state at root 2514 of this graph certificate shard. -/
 noncomputable def r2514 : PeelState := { nv := 9, finals := [[1, 0, 8, 5], [2, 1, 5, 3, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[3, 6, 2, 7], [0, 4, 5, 8]] }
+/-- Peeling state at root 2515 of this graph certificate shard. -/
 noncomputable def r2515 : PeelState := { nv := 8, finals := [[2, 1, 5, 3, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5], [3, 6, 2, 7]] }
+/-- Peeling state at root 2516 of this graph certificate shard. -/
 noncomputable def r2516 : PeelState := { nv := 7, finals := [[1, 0, 5], [2, 1, 5, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6], [0, 4, 5]] }
+/-- Peeling state at root 2517 of this graph certificate shard. -/
 noncomputable def r2517 : PeelState := { nv := 7, finals := [[2, 1, 5, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5], [5, 3, 6]] }
+/-- Peeling state at root 2518 of this graph certificate shard. -/
 noncomputable def r2518 : PeelState := { nv := 8, finals := [[1, 0, 5], [2, 1, 5, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 7], [0, 4, 5]] }
+/-- Peeling state at root 2519 of this graph certificate shard. -/
 noncomputable def r2519 : PeelState := { nv := 8, finals := [[2, 1, 5, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5], [5, 3, 6, 7]] }
+/-- Peeling state at root 2520 of this graph certificate shard. -/
 noncomputable def r2520 : PeelState := { nv := 8, finals := [[1, 0, 7], [2, 1, 7, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 4, 5, 7]] }
+/-- Peeling state at root 2521 of this graph certificate shard. -/
 noncomputable def r2521 : PeelState := { nv := 9, finals := [[1, 0, 7, 8], [2, 1, 7, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 4, 5, 7], [7, 1, 8]] }
+/-- Peeling state at root 2522 of this graph certificate shard. -/
 noncomputable def r2522 : PeelState := { nv := 10, finals := [[1, 0, 7, 8, 9], [2, 1, 7, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 4, 5, 7], [7, 1, 9, 8]] }
+/-- Peeling state at root 2523 of this graph certificate shard. -/
 noncomputable def r2523 : PeelState := { nv := 8, finals := [[2, 1, 7, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 7], [5, 3, 6, 2]] }
+/-- Peeling state at root 2524 of this graph certificate shard. -/
 noncomputable def r2524 : PeelState := { nv := 10, finals := [[0, 4, 5], [1, 0, 9], [2, 1, 7, 5, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 8], [5, 7, 1, 9, 0]] }
+/-- Peeling state at root 2525 of this graph certificate shard. -/
 noncomputable def r2525 : PeelState := { nv := 10, finals := [[0, 4, 5, 7], [1, 0, 9], [2, 1, 7, 5, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 8], [7, 1, 9, 0]] }
+/-- Peeling state at root 2526 of this graph certificate shard. -/
 noncomputable def r2526 : PeelState := { nv := 9, finals := [[0, 4, 5], [1, 0, 7], [2, 1, 7, 5, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 8], [5, 7, 0]] }
+/-- Peeling state at root 2527 of this graph certificate shard. -/
 noncomputable def r2527 : PeelState := { nv := 9, finals := [[0, 4, 5, 7], [1, 0, 7], [2, 1, 7, 5, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 8]] }
+/-- Peeling state at root 2528 of this graph certificate shard. -/
 noncomputable def r2528 : PeelState := { nv := 9, finals := [[1, 0, 7], [2, 1, 7, 5, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 8], [0, 4, 5, 7]] }
+/-- Peeling state at root 2529 of this graph certificate shard. -/
 noncomputable def r2529 : PeelState := { nv := 10, finals := [[1, 0, 7, 9], [2, 1, 7, 5, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2, 8], [0, 4, 5, 7], [7, 1, 9]] }
+/-- Peeling state at root 2530 of this graph certificate shard. -/
 noncomputable def r2530 : PeelState := { nv := 9, finals := [[2, 1, 7, 5, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 7], [5, 3, 6, 2, 8]] }
+/-- Peeling state at root 2531 of this graph certificate shard. -/
 noncomputable def r2531 : PeelState := { nv := 8, finals := [[1, 0, 7], [2, 1, 7, 5, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6], [0, 4, 5, 7]] }
+/-- Peeling state at root 2532 of this graph certificate shard. -/
 noncomputable def r2532 : PeelState := { nv := 9, finals := [[1, 0, 7, 8], [2, 1, 7, 5, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6], [0, 4, 5, 7], [7, 1, 8]] }
+/-- Peeling state at root 2533 of this graph certificate shard. -/
 noncomputable def r2533 : PeelState := { nv := 8, finals := [[2, 1, 7, 5, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 7], [5, 3, 6]] }
+/-- Peeling state at root 2534 of this graph certificate shard. -/
 noncomputable def r2534 : PeelState := { nv := 9, finals := [[1, 0, 8], [2, 1, 7, 8, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 4, 5, 8], [8, 7, 1]] }
+/-- Peeling state at root 2535 of this graph certificate shard. -/
 noncomputable def r2535 : PeelState := { nv := 10, finals := [[1, 0, 8, 9], [2, 1, 7, 8, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 4, 5, 8], [8, 7, 1, 9]] }
+/-- Peeling state at root 2536 of this graph certificate shard. -/
 noncomputable def r2536 : PeelState := { nv := 10, finals := [[1, 0, 9, 8], [2, 1, 7, 8, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 4, 5, 8, 9], [8, 7, 1]] }
+/-- Peeling state at root 2537 of this graph certificate shard. -/
 noncomputable def r2537 : PeelState := { nv := 9, finals := [[1, 0, 7], [2, 1, 7, 8, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 4, 5, 8, 7]] }
+/-- Peeling state at root 2538 of this graph certificate shard. -/
 noncomputable def r2538 : PeelState := { nv := 10, finals := [[1, 0, 7, 9], [2, 1, 7, 8, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 2], [0, 4, 5, 8, 7], [7, 1, 9]] }
+/-- Peeling state at root 2539 of this graph certificate shard. -/
 noncomputable def r2539 : PeelState := { nv := 9, finals := [[2, 1, 7, 8, 5], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 8, 7], [5, 3, 6, 2]] }
+/-- Peeling state at root 2540 of this graph certificate shard. -/
 noncomputable def r2540 : PeelState := { nv := 9, finals := [[1, 0, 8], [3, 1, 5], [2, 1, 3, 6, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 7], [0, 4, 5, 1, 8]] }
+/-- Peeling state at root 2541 of this graph certificate shard. -/
 noncomputable def r2541 : PeelState := { nv := 8, finals := [[1, 0, 5], [3, 1, 5], [2, 1, 3, 6, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 7], [0, 4, 5]] }
+/-- Peeling state at root 2542 of this graph certificate shard. -/
 noncomputable def r2542 : PeelState := { nv := 8, finals := [[2, 1, 3, 6, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 3], [6, 2, 7]] }
+/-- Peeling state at root 2543 of this graph certificate shard. -/
 noncomputable def r2543 : PeelState := { nv := 11, finals := [[1, 8, 10], [0, 5, 9], [7, 0, 9], [1, 0, 7, 8], [0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 7, 9, 5, 3, 6, 1, 10]] }
+/-- Peeling state at root 2544 of this graph certificate shard. -/
 noncomputable def r2544 : PeelState := { nv := 10, finals := [[1, 8, 6], [0, 5, 9], [7, 0, 9], [1, 0, 7, 8], [0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 7, 9, 5, 3, 6]] }
+/-- Peeling state at root 2545 of this graph certificate shard. -/
 noncomputable def r2545 : PeelState := { nv := 11, finals := [[1, 8, 10, 6], [0, 5, 9], [7, 0, 9], [1, 0, 7, 8], [0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 7, 9, 5, 3, 6, 10]] }
+/-- Peeling state at root 2546 of this graph certificate shard. -/
 noncomputable def r2546 : PeelState := { nv := 10, finals := [[7, 0, 9], [1, 0, 7, 8], [0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 6, 1, 8, 7, 9]] }
+/-- Peeling state at root 2547 of this graph certificate shard. -/
 noncomputable def r2547 : PeelState := { nv := 9, finals := [[1, 0, 7, 8], [0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 6, 1, 8, 7]] }
+/-- Peeling state at root 2548 of this graph certificate shard. -/
 noncomputable def r2548 : PeelState := { nv := 10, finals := [[1, 0, 7, 8, 9], [0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 6, 1, 9, 8, 7]] }
+/-- Peeling state at root 2549 of this graph certificate shard. -/
 noncomputable def r2549 : PeelState := { nv := 7, finals := [[1, 0, 5], [0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 1]] }
+/-- Peeling state at root 2550 of this graph certificate shard. -/
 noncomputable def r2550 : PeelState := { nv := 8, finals := [[1, 0, 5, 7], [0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 1, 7]] }
+/-- Peeling state at root 2551 of this graph certificate shard. -/
 noncomputable def r2551 : PeelState := { nv := 9, finals := [[1, 0, 5, 7, 8], [0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 1, 8, 7]] }
+/-- Peeling state at root 2552 of this graph certificate shard. -/
 noncomputable def r2552 : PeelState := { nv := 7, finals := [[1, 0, 5, 6], [0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6]] }
+/-- Peeling state at root 2553 of this graph certificate shard. -/
 noncomputable def r2553 : PeelState := { nv := 7, finals := [[0, 4, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 1, 0]] }
+/-- Peeling state at root 2554 of this graph certificate shard. -/
 noncomputable def r2554 : PeelState := { nv := 10, finals := [[1, 0, 8, 9], [0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 7, 5, 3, 6, 1, 9, 8]] }
+/-- Peeling state at root 2555 of this graph certificate shard. -/
 noncomputable def r2555 : PeelState := { nv := 11, finals := [[1, 0, 8, 9, 10], [0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 7, 5, 3, 6, 1, 10, 9, 8]] }
+/-- Peeling state at root 2556 of this graph certificate shard. -/
 noncomputable def r2556 : PeelState := { nv := 8, finals := [[1, 0, 7], [0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 5, 3, 6, 1]] }
+/-- Peeling state at root 2557 of this graph certificate shard. -/
 noncomputable def r2557 : PeelState := { nv := 9, finals := [[1, 0, 7, 8], [0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 5, 3, 6, 1, 8]] }
+/-- Peeling state at root 2558 of this graph certificate shard. -/
 noncomputable def r2558 : PeelState := { nv := 10, finals := [[1, 0, 7, 8, 9], [0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 5, 3, 6, 1, 9, 8]] }
+/-- Peeling state at root 2559 of this graph certificate shard. -/
 noncomputable def r2559 : PeelState := { nv := 8, finals := [[1, 0, 7, 6], [0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 5, 3, 6]] }
+/-- Peeling state at root 2560 of this graph certificate shard. -/
 noncomputable def r2560 : PeelState := { nv := 9, finals := [[1, 0, 7, 8, 6], [0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 5, 3, 6, 8]] }
+/-- Peeling state at root 2561 of this graph certificate shard. -/
 noncomputable def r2561 : PeelState := { nv := 8, finals := [[1, 0, 6], [0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 7, 5, 3, 6]] }
+/-- Peeling state at root 2562 of this graph certificate shard. -/
 noncomputable def r2562 : PeelState := { nv := 9, finals := [[1, 0, 8, 6], [0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 7, 5, 3, 6, 8]] }
+/-- Peeling state at root 2563 of this graph certificate shard. -/
 noncomputable def r2563 : PeelState := { nv := 10, finals := [[1, 0, 8, 9, 6], [0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 7, 5, 3, 6, 9, 8]] }
+/-- Peeling state at root 2564 of this graph certificate shard. -/
 noncomputable def r2564 : PeelState := { nv := 8, finals := [[0, 4, 5, 7], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 1, 0, 7]] }
+/-- Peeling state at root 2565 of this graph certificate shard. -/
 noncomputable def r2565 : PeelState := { nv := 11, finals := [[1, 0, 9, 10], [0, 4, 5, 7, 8], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 7, 5, 3, 6, 1, 10, 9]] }
+/-- Peeling state at root 2566 of this graph certificate shard. -/
 noncomputable def r2566 : PeelState := { nv := 9, finals := [[1, 0, 8], [0, 4, 5, 7, 8], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 7, 5, 3, 6, 1]] }
+/-- Peeling state at root 2567 of this graph certificate shard. -/
 noncomputable def r2567 : PeelState := { nv := 10, finals := [[1, 0, 8, 9], [0, 4, 5, 7, 8], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 7, 5, 3, 6, 1, 9]] }
+/-- Peeling state at root 2568 of this graph certificate shard. -/
 noncomputable def r2568 : PeelState := { nv := 9, finals := [[1, 0, 6], [0, 4, 5, 7, 8], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 7, 5, 3, 6]] }
+/-- Peeling state at root 2569 of this graph certificate shard. -/
 noncomputable def r2569 : PeelState := { nv := 10, finals := [[1, 0, 9, 6], [0, 4, 5, 7, 8], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 7, 5, 3, 6, 9]] }
+/-- Peeling state at root 2570 of this graph certificate shard. -/
 noncomputable def r2570 : PeelState := { nv := 9, finals := [[0, 4, 5, 7, 8], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 1, 0, 8, 7]] }
+/-- Peeling state at root 2571 of this graph certificate shard. -/
 noncomputable def r2571 : PeelState := { nv := 8, finals := [[1, 0, 6], [0, 4, 7, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 7], [0, 5, 3, 6]] }
+/-- Peeling state at root 2572 of this graph certificate shard. -/
 noncomputable def r2572 : PeelState := { nv := 8, finals := [[0, 4, 7, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 7], [5, 3, 6, 1, 0]] }
+/-- Peeling state at root 2573 of this graph certificate shard. -/
 noncomputable def r2573 : PeelState := { nv := 9, finals := [[0, 4, 7, 5, 8], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 7], [5, 3, 6, 1, 0, 8]] }
+/-- Peeling state at root 2574 of this graph certificate shard. -/
 noncomputable def r2574 : PeelState := { nv := 9, finals := [[1, 0, 6], [0, 4, 7, 8, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 8, 7], [0, 5, 3, 6]] }
+/-- Peeling state at root 2575 of this graph certificate shard. -/
 noncomputable def r2575 : PeelState := { nv := 9, finals := [[0, 4, 7, 8, 5], [2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 8, 7], [5, 3, 6, 1, 0]] }
+/-- Peeling state at root 2576 of this graph certificate shard. -/
 noncomputable def r2576 : PeelState := { nv := 7, finals := [[2, 1, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 3, 6]] }
+/-- Peeling state at root 2577 of this graph certificate shard. -/
 noncomputable def r2577 : PeelState := { nv := 9, finals := [[0, 4, 5, 8], [2, 1, 6, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 7], [5, 3, 6, 1, 0, 8]] }
+/-- Peeling state at root 2578 of this graph certificate shard. -/
 noncomputable def r2578 : PeelState := { nv := 8, finals := [[2, 1, 6, 7], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 3, 6], [6, 2, 7]] }
+/-- Peeling state at root 2579 of this graph certificate shard. -/
 noncomputable def r2579 : PeelState := { nv := 10, finals := [[0, 4, 5, 9], [2, 1, 6, 7, 8], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 8, 7], [5, 3, 6, 1, 0, 9]] }
+/-- Peeling state at root 2580 of this graph certificate shard. -/
 noncomputable def r2580 : PeelState := { nv := 11, finals := [[7, 1, 9], [9, 0, 10], [0, 8, 10], [1, 0, 9], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 10, 8, 5, 3, 6, 7]] }
+/-- Peeling state at root 2581 of this graph certificate shard. -/
 noncomputable def r2581 : PeelState := { nv := 11, finals := [[7, 1, 9, 10], [0, 8, 9], [1, 0, 9], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 6, 7, 10]] }
+/-- Peeling state at root 2582 of this graph certificate shard. -/
 noncomputable def r2582 : PeelState := { nv := 12, finals := [[7, 1, 9, 10, 11], [0, 8, 9], [1, 0, 9], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 6, 7, 11, 10]] }
+/-- Peeling state at root 2583 of this graph certificate shard. -/
 noncomputable def r2583 : PeelState := { nv := 10, finals := [[0, 8, 9], [1, 0, 9], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 6, 7, 1, 9]] }
+/-- Peeling state at root 2584 of this graph certificate shard. -/
 noncomputable def r2584 : PeelState := { nv := 10, finals := [[1, 0, 9], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 5, 3, 6, 7, 1, 9]] }
+/-- Peeling state at root 2585 of this graph certificate shard. -/
 noncomputable def r2585 : PeelState := { nv := 11, finals := [[1, 0, 9, 10], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 5, 3, 6, 7, 1, 10, 9]] }
+/-- Peeling state at root 2586 of this graph certificate shard. -/
 noncomputable def r2586 : PeelState := { nv := 12, finals := [[7, 1, 11], [0, 8, 9], [1, 0, 9, 10, 11], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[11, 10, 9, 8, 5, 3, 6, 7]] }
+/-- Peeling state at root 2587 of this graph certificate shard. -/
 noncomputable def r2587 : PeelState := { nv := 9, finals := [[1, 0, 8], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 6, 7, 1]] }
+/-- Peeling state at root 2588 of this graph certificate shard. -/
 noncomputable def r2588 : PeelState := { nv := 10, finals := [[1, 0, 8, 9], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 6, 7, 1, 9]] }
+/-- Peeling state at root 2589 of this graph certificate shard. -/
 noncomputable def r2589 : PeelState := { nv := 11, finals := [[7, 1, 10], [1, 0, 8, 9, 10], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[10, 9, 8, 5, 3, 6, 7]] }
+/-- Peeling state at root 2590 of this graph certificate shard. -/
 noncomputable def r2590 : PeelState := { nv := 9, finals := [[1, 0, 8, 7], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 6, 7]] }
+/-- Peeling state at root 2591 of this graph certificate shard. -/
 noncomputable def r2591 : PeelState := { nv := 10, finals := [[1, 0, 8, 9, 7], [0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 6, 7, 9]] }
+/-- Peeling state at root 2592 of this graph certificate shard. -/
 noncomputable def r2592 : PeelState := { nv := 9, finals := [[0, 4, 5, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 7, 1, 0, 8]] }
+/-- Peeling state at root 2593 of this graph certificate shard. -/
 noncomputable def r2593 : PeelState := { nv := 11, finals := [[1, 0, 10], [0, 4, 5, 8, 9], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 5, 3, 6, 7, 1, 10]] }
+/-- Peeling state at root 2594 of this graph certificate shard. -/
 noncomputable def r2594 : PeelState := { nv := 12, finals := [[7, 1, 11], [0, 9, 10], [1, 0, 10, 11], [0, 4, 5, 8, 9], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[11, 10, 9, 8, 5, 3, 6, 7]] }
+/-- Peeling state at root 2595 of this graph certificate shard. -/
 noncomputable def r2595 : PeelState := { nv := 10, finals := [[1, 0, 9], [0, 4, 5, 8, 9], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 6, 7, 1]] }
+/-- Peeling state at root 2596 of this graph certificate shard. -/
 noncomputable def r2596 : PeelState := { nv := 10, finals := [[1, 0, 9, 7], [0, 4, 5, 8, 9], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 6, 7]] }
+/-- Peeling state at root 2597 of this graph certificate shard. -/
 noncomputable def r2597 : PeelState := { nv := 10, finals := [[1, 0, 7], [0, 4, 5, 8, 9], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 5, 3, 6, 7]] }
+/-- Peeling state at root 2598 of this graph certificate shard. -/
 noncomputable def r2598 : PeelState := { nv := 11, finals := [[0, 9, 10], [1, 0, 10, 7], [0, 4, 5, 8, 9], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 6, 7, 10]] }
+/-- Peeling state at root 2599 of this graph certificate shard. -/
 noncomputable def r2599 : PeelState := { nv := 10, finals := [[0, 4, 5, 8, 9], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 7, 1, 0, 9, 8]] }
+/-- Peeling state at root 2600 of this graph certificate shard. -/
 noncomputable def r2600 : PeelState := { nv := 10, finals := [[1, 0, 9], [6, 7, 8], [3, 6, 5], [0, 4, 5, 6, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 7, 1, 9]] }
+/-- Peeling state at root 2601 of this graph certificate shard. -/
 noncomputable def r2601 : PeelState := { nv := 10, finals := [[1, 0, 8, 9], [0, 4, 5, 7], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 7], [0, 7, 1, 9, 8]] }
+/-- Peeling state at root 2602 of this graph certificate shard. -/
 noncomputable def r2602 : PeelState := { nv := 8, finals := [[1, 0, 7], [0, 4, 5, 7], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 7]] }
+/-- Peeling state at root 2603 of this graph certificate shard. -/
 noncomputable def r2603 : PeelState := { nv := 10, finals := [[1, 0, 9], [0, 4, 5, 7, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 7], [0, 8, 7, 1, 9]] }
+/-- Peeling state at root 2604 of this graph certificate shard. -/
 noncomputable def r2604 : PeelState := { nv := 9, finals := [[1, 0, 8], [0, 4, 5, 7, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 7], [8, 7, 1]] }
+/-- Peeling state at root 2605 of this graph certificate shard. -/
 noncomputable def r2605 : PeelState := { nv := 9, finals := [[0, 4, 5, 7, 8], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 7], [7, 1, 0, 8]] }
+/-- Peeling state at root 2606 of this graph certificate shard. -/
 noncomputable def r2606 : PeelState := { nv := 9, finals := [[1, 0, 7], [0, 4, 5, 8, 7], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 7, 8]] }
+/-- Peeling state at root 2607 of this graph certificate shard. -/
 noncomputable def r2607 : PeelState := { nv := 9, finals := [[0, 4, 5, 8, 7], [2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6, 7, 8], [7, 1, 0]] }
+/-- Peeling state at root 2608 of this graph certificate shard. -/
 noncomputable def r2608 : PeelState := { nv := 8, finals := [[2, 1, 7, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 3, 6, 7]] }
+/-- Peeling state at root 2609 of this graph certificate shard. -/
 noncomputable def r2609 : PeelState := { nv := 9, finals := [[2, 1, 7, 8, 6], [3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 3, 6, 8, 7]] }
+/-- Peeling state at root 2610 of this graph certificate shard. -/
 noncomputable def r2610 : PeelState := { nv := 7, finals := [[3, 2, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 5, 3, 6]] }
+/-- Peeling state at root 2611 of this graph certificate shard. -/
 noncomputable def r2611 : PeelState := { nv := 13, finals := [[1, 0, 11, 12], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7, 6, 2, 10, 1, 12, 11]] }
+/-- Peeling state at root 2612 of this graph certificate shard. -/
 noncomputable def r2612 : PeelState := { nv := 12, finals := [[1, 0, 9, 11], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 2, 10, 1, 11]] }
+/-- Peeling state at root 2613 of this graph certificate shard. -/
 noncomputable def r2613 : PeelState := { nv := 11, finals := [[1, 0, 9, 7], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7], [7, 6, 2, 10, 1]] }
+/-- Peeling state at root 2614 of this graph certificate shard. -/
 noncomputable def r2614 : PeelState := { nv := 11, finals := [[1, 0, 9, 10], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 2, 10]] }
+/-- Peeling state at root 2615 of this graph certificate shard. -/
 noncomputable def r2615 : PeelState := { nv := 12, finals := [[1, 0, 9, 11, 10], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 2, 10, 11]] }
+/-- Peeling state at root 2616 of this graph certificate shard. -/
 noncomputable def r2616 : PeelState := { nv := 12, finals := [[1, 0, 11, 8], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 11], [8, 4, 5, 3, 7, 6, 2, 10, 1]] }
+/-- Peeling state at root 2617 of this graph certificate shard. -/
 noncomputable def r2617 : PeelState := { nv := 12, finals := [[1, 0, 11, 5], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 11], [5, 3, 7, 6, 2, 10, 1]] }
+/-- Peeling state at root 2618 of this graph certificate shard. -/
 noncomputable def r2618 : PeelState := { nv := 11, finals := [[1, 0, 7, 6], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7], [6, 2, 10, 1]] }
+/-- Peeling state at root 2619 of this graph certificate shard. -/
 noncomputable def r2619 : PeelState := { nv := 12, finals := [[1, 0, 11, 7], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7, 11], [7, 6, 2, 10, 1]] }
+/-- Peeling state at root 2620 of this graph certificate shard. -/
 noncomputable def r2620 : PeelState := { nv := 12, finals := [[1, 0, 6, 11], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7, 6], [6, 2, 10, 1, 11]] }
+/-- Peeling state at root 2621 of this graph certificate shard. -/
 noncomputable def r2621 : PeelState := { nv := 12, finals := [[5, 3, 7], [4, 5, 11], [8, 4, 11], [1, 0, 10], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 6, 2, 10, 0, 9, 8, 11, 5]] }
+/-- Peeling state at root 2622 of this graph certificate shard. -/
 noncomputable def r2622 : PeelState := { nv := 12, finals := [[8, 4, 11], [1, 0, 10], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 2, 10, 0, 9, 8, 11]] }
+/-- Peeling state at root 2623 of this graph certificate shard. -/
 noncomputable def r2623 : PeelState := { nv := 11, finals := [[1, 0, 10], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7, 6, 2, 10]] }
+/-- Peeling state at root 2624 of this graph certificate shard. -/
 noncomputable def r2624 : PeelState := { nv := 12, finals := [[1, 0, 11, 10], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7, 6, 2, 10, 11]] }
+/-- Peeling state at root 2625 of this graph certificate shard. -/
 noncomputable def r2625 : PeelState := { nv := 13, finals := [[1, 0, 11, 12, 10], [2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7, 6, 2, 10, 12, 11]] }
+/-- Peeling state at root 2626 of this graph certificate shard. -/
 noncomputable def r2626 : PeelState := { nv := 11, finals := [[2, 1, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 8, 4, 5, 3, 7, 6, 2, 10]] }
+/-- Peeling state at root 2627 of this graph certificate shard. -/
 noncomputable def r2627 : PeelState := { nv := 14, finals := [[10, 1, 13], [6, 2, 11], [0, 9, 12], [1, 0, 12, 13], [2, 1, 10, 11], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[13, 12, 9, 8, 4, 5, 3, 7, 6, 11, 10]] }
+/-- Peeling state at root 2628 of this graph certificate shard. -/
 noncomputable def r2628 : PeelState := { nv := 14, finals := [[1, 0, 12, 13], [2, 1, 10, 11], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7, 6, 2, 11, 10, 1, 13, 12]] }
+/-- Peeling state at root 2629 of this graph certificate shard. -/
 noncomputable def r2629 : PeelState := { nv := 12, finals := [[1, 0, 9], [2, 1, 10, 11], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 2, 11, 10, 1]] }
+/-- Peeling state at root 2630 of this graph certificate shard. -/
 noncomputable def r2630 : PeelState := { nv := 13, finals := [[10, 1, 12], [6, 2, 11], [1, 0, 9, 12], [2, 1, 10, 11], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[12, 9, 8, 4, 5, 3, 7, 6, 11, 10]] }
+/-- Peeling state at root 2631 of this graph certificate shard. -/
 noncomputable def r2631 : PeelState := { nv := 13, finals := [[1, 0, 9, 12], [2, 1, 10, 11], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 2, 11, 10, 1, 12]] }
+/-- Peeling state at root 2632 of this graph certificate shard. -/
 noncomputable def r2632 : PeelState := { nv := 12, finals := [[6, 2, 11], [1, 0, 9, 10], [2, 1, 10, 11], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[11, 10, 9, 8, 4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2633 of this graph certificate shard. -/
 noncomputable def r2633 : PeelState := { nv := 12, finals := [[1, 0, 9, 10], [2, 1, 10, 11], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 2, 11, 10]] }
+/-- Peeling state at root 2634 of this graph certificate shard. -/
 noncomputable def r2634 : PeelState := { nv := 13, finals := [[1, 0, 12, 10], [2, 1, 10, 11], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7, 6, 2, 11, 10, 12]] }
+/-- Peeling state at root 2635 of this graph certificate shard. -/
 noncomputable def r2635 : PeelState := { nv := 12, finals := [[2, 1, 10, 11], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 8, 4, 5, 3, 7, 6, 2, 11, 10]] }
+/-- Peeling state at root 2636 of this graph certificate shard. -/
 noncomputable def r2636 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 1, 9], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 2]] }
+/-- Peeling state at root 2637 of this graph certificate shard. -/
 noncomputable def r2637 : PeelState := { nv := 10, finals := [[2, 1, 9], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9], [9, 8, 4, 5, 3, 7, 6, 2]] }
+/-- Peeling state at root 2638 of this graph certificate shard. -/
 noncomputable def r2638 : PeelState := { nv := 11, finals := [[1, 0, 9], [2, 1, 9, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 2, 10]] }
+/-- Peeling state at root 2639 of this graph certificate shard. -/
 noncomputable def r2639 : PeelState := { nv := 11, finals := [[2, 1, 9, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9], [9, 8, 4, 5, 3, 7, 6, 2, 10]] }
+/-- Peeling state at root 2640 of this graph certificate shard. -/
 noncomputable def r2640 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 1, 9, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2641 of this graph certificate shard. -/
 noncomputable def r2641 : PeelState := { nv := 10, finals := [[2, 1, 9, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9], [9, 8, 4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2642 of this graph certificate shard. -/
 noncomputable def r2642 : PeelState := { nv := 11, finals := [[2, 1, 5, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 8, 4, 5], [5, 3, 7, 6, 2, 10]] }
+/-- Peeling state at root 2643 of this graph certificate shard. -/
 noncomputable def r2643 : PeelState := { nv := 10, finals := [[2, 1, 5, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 8, 4, 5], [5, 3, 7, 6]] }
+/-- Peeling state at root 2644 of this graph certificate shard. -/
 noncomputable def r2644 : PeelState := { nv := 10, finals := [[2, 1, 7], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 8, 4, 5, 3, 7], [7, 6, 2]] }
+/-- Peeling state at root 2645 of this graph certificate shard. -/
 noncomputable def r2645 : PeelState := { nv := 11, finals := [[1, 0, 9], [2, 1, 7, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 6, 2, 10], [9, 8, 4, 5, 3, 7, 1]] }
+/-- Peeling state at root 2646 of this graph certificate shard. -/
 noncomputable def r2646 : PeelState := { nv := 11, finals := [[2, 1, 7, 10], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 8, 4, 5, 3, 7], [7, 6, 2, 10]] }
+/-- Peeling state at root 2647 of this graph certificate shard. -/
 noncomputable def r2647 : PeelState := { nv := 13, finals := [[1, 0, 10, 11, 12], [2, 1, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7, 6, 1, 12, 11, 10]] }
+/-- Peeling state at root 2648 of this graph certificate shard. -/
 noncomputable def r2648 : PeelState := { nv := 11, finals := [[1, 0, 9, 10], [2, 1, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 1, 10]] }
+/-- Peeling state at root 2649 of this graph certificate shard. -/
 noncomputable def r2649 : PeelState := { nv := 10, finals := [[1, 0, 5, 7, 6], [2, 1, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5], [5, 3, 7]] }
+/-- Peeling state at root 2650 of this graph certificate shard. -/
 noncomputable def r2650 : PeelState := { nv := 11, finals := [[1, 0, 10, 7, 6], [2, 1, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 4, 5, 3, 7, 10]] }
+/-- Peeling state at root 2651 of this graph certificate shard. -/
 noncomputable def r2651 : PeelState := { nv := 10, finals := [[2, 1, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 8, 4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2652 of this graph certificate shard. -/
 noncomputable def r2652 : PeelState := { nv := 12, finals := [[10, 1, 11], [1, 0, 9, 11], [2, 1, 10, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[11, 9, 8, 4, 5, 3, 7, 6, 10]] }
+/-- Peeling state at root 2653 of this graph certificate shard. -/
 noncomputable def r2653 : PeelState := { nv := 12, finals := [[1, 0, 9, 11], [2, 1, 10, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 10, 1, 11]] }
+/-- Peeling state at root 2654 of this graph certificate shard. -/
 noncomputable def r2654 : PeelState := { nv := 11, finals := [[1, 0, 9, 10], [2, 1, 10, 6], [0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 4, 5, 3, 7, 6, 10]] }
+/-- Peeling state at root 2655 of this graph certificate shard. -/
 noncomputable def r2655 : PeelState := { nv := 10, finals := [[0, 4, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 2, 1, 0, 9, 8]] }
+/-- Peeling state at root 2656 of this graph certificate shard. -/
 noncomputable def r2656 : PeelState := { nv := 12, finals := [[1, 0, 11], [2, 1, 11], [0, 4, 8, 9, 10], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 10, 9, 8, 4, 5, 3, 7, 6, 2, 11]] }
+/-- Peeling state at root 2657 of this graph certificate shard. -/
 noncomputable def r2657 : PeelState := { nv := 11, finals := [[1, 0, 10], [2, 1, 10], [0, 4, 8, 9, 10], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[10, 9, 8, 4, 5, 3, 7, 6, 2]] }
+/-- Peeling state at root 2658 of this graph certificate shard. -/
 noncomputable def r2658 : PeelState := { nv := 11, finals := [[1, 0, 6], [2, 1, 6], [0, 4, 8, 9, 10], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 10, 9, 8, 4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2659 of this graph certificate shard. -/
 noncomputable def r2659 : PeelState := { nv := 11, finals := [[2, 1, 6], [0, 4, 8, 9, 10], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 10, 9, 8, 4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2660 of this graph certificate shard. -/
 noncomputable def r2660 : PeelState := { nv := 11, finals := [[0, 4, 8, 9, 10], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 2, 1, 0, 10, 9, 8]] }
+/-- Peeling state at root 2661 of this graph certificate shard. -/
 noncomputable def r2661 : PeelState := { nv := 10, finals := [[3, 7, 9], [1, 0, 5, 3, 9], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 6, 2, 8, 1, 9]] }
+/-- Peeling state at root 2662 of this graph certificate shard. -/
 noncomputable def r2662 : PeelState := { nv := 10, finals := [[1, 0, 5, 3, 9], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[3, 7, 6, 2, 8, 1, 9]] }
+/-- Peeling state at root 2663 of this graph certificate shard. -/
 noncomputable def r2663 : PeelState := { nv := 9, finals := [[1, 0, 5, 3, 8], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[3, 7, 6, 2, 8]] }
+/-- Peeling state at root 2664 of this graph certificate shard. -/
 noncomputable def r2664 : PeelState := { nv := 9, finals := [[1, 0, 5, 7], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7], [7, 6, 2, 8, 1]] }
+/-- Peeling state at root 2665 of this graph certificate shard. -/
 noncomputable def r2665 : PeelState := { nv := 9, finals := [[1, 0, 5, 8], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2, 8]] }
+/-- Peeling state at root 2666 of this graph certificate shard. -/
 noncomputable def r2666 : PeelState := { nv := 10, finals := [[1, 0, 5, 9, 8], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2, 8, 9]] }
+/-- Peeling state at root 2667 of this graph certificate shard. -/
 noncomputable def r2667 : PeelState := { nv := 10, finals := [[1, 0, 7, 9], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7], [7, 6, 2, 8, 1, 9]] }
+/-- Peeling state at root 2668 of this graph certificate shard. -/
 noncomputable def r2668 : PeelState := { nv := 9, finals := [[1, 0, 7, 6], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7], [6, 2, 8, 1]] }
+/-- Peeling state at root 2669 of this graph certificate shard. -/
 noncomputable def r2669 : PeelState := { nv := 10, finals := [[1, 0, 9, 7], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7, 9], [7, 6, 2, 8, 1]] }
+/-- Peeling state at root 2670 of this graph certificate shard. -/
 noncomputable def r2670 : PeelState := { nv := 11, finals := [[3, 7, 10], [1, 0, 9, 8], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 6, 2, 8, 9, 0, 5, 3, 10]] }
+/-- Peeling state at root 2671 of this graph certificate shard. -/
 noncomputable def r2671 : PeelState := { nv := 10, finals := [[1, 0, 9, 8], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7, 6, 2, 8, 9]] }
+/-- Peeling state at root 2672 of this graph certificate shard. -/
 noncomputable def r2672 : PeelState := { nv := 11, finals := [[1, 0, 9, 10, 8], [2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7, 6, 2, 8, 10, 9]] }
+/-- Peeling state at root 2673 of this graph certificate shard. -/
 noncomputable def r2673 : PeelState := { nv := 9, finals := [[2, 1, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 5, 3, 7, 6, 2, 8]] }
+/-- Peeling state at root 2674 of this graph certificate shard. -/
 noncomputable def r2674 : PeelState := { nv := 12, finals := [[1, 0, 10, 11], [2, 1, 8, 9], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7, 6, 2, 9, 8, 1, 11, 10]] }
+/-- Peeling state at root 2675 of this graph certificate shard. -/
 noncomputable def r2675 : PeelState := { nv := 10, finals := [[1, 0, 5], [2, 1, 8, 9], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2, 9, 8, 1]] }
+/-- Peeling state at root 2676 of this graph certificate shard. -/
 noncomputable def r2676 : PeelState := { nv := 11, finals := [[1, 0, 5, 10], [2, 1, 8, 9], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2, 9, 8, 1, 10]] }
+/-- Peeling state at root 2677 of this graph certificate shard. -/
 noncomputable def r2677 : PeelState := { nv := 10, finals := [[1, 0, 5, 8], [2, 1, 8, 9], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2, 9, 8]] }
+/-- Peeling state at root 2678 of this graph certificate shard. -/
 noncomputable def r2678 : PeelState := { nv := 11, finals := [[1, 0, 10, 8], [2, 1, 8, 9], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7, 6, 2, 9, 8, 10]] }
+/-- Peeling state at root 2679 of this graph certificate shard. -/
 noncomputable def r2679 : PeelState := { nv := 10, finals := [[2, 1, 8, 9], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 5, 3, 7, 6, 2, 9, 8]] }
+/-- Peeling state at root 2680 of this graph certificate shard. -/
 noncomputable def r2680 : PeelState := { nv := 11, finals := [[1, 0, 5], [2, 1, 8, 9, 10], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2, 10, 9, 8, 1]] }
+/-- Peeling state at root 2681 of this graph certificate shard. -/
 noncomputable def r2681 : PeelState := { nv := 8, finals := [[1, 0, 5], [2, 1, 5], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2]] }
+/-- Peeling state at root 2682 of this graph certificate shard. -/
 noncomputable def r2682 : PeelState := { nv := 9, finals := [[1, 0, 5], [2, 1, 5, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2, 8]] }
+/-- Peeling state at root 2683 of this graph certificate shard. -/
 noncomputable def r2683 : PeelState := { nv := 9, finals := [[2, 1, 5, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 5], [5, 3, 7, 6, 2, 8]] }
+/-- Peeling state at root 2684 of this graph certificate shard. -/
 noncomputable def r2684 : PeelState := { nv := 8, finals := [[2, 1, 7], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 5, 3, 7], [7, 6, 2]] }
+/-- Peeling state at root 2685 of this graph certificate shard. -/
 noncomputable def r2685 : PeelState := { nv := 9, finals := [[1, 0, 5], [2, 1, 7, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 6, 2, 8], [5, 3, 7, 1]] }
+/-- Peeling state at root 2686 of this graph certificate shard. -/
 noncomputable def r2686 : PeelState := { nv := 9, finals := [[2, 1, 7, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 5, 3, 7], [7, 6, 2, 8]] }
+/-- Peeling state at root 2687 of this graph certificate shard. -/
 noncomputable def r2687 : PeelState := { nv := 11, finals := [[1, 0, 8, 9, 10], [2, 1, 6], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7, 6, 1, 10, 9, 8]] }
+/-- Peeling state at root 2688 of this graph certificate shard. -/
 noncomputable def r2688 : PeelState := { nv := 9, finals := [[1, 0, 5, 8], [2, 1, 6], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 1, 8]] }
+/-- Peeling state at root 2689 of this graph certificate shard. -/
 noncomputable def r2689 : PeelState := { nv := 10, finals := [[1, 0, 5, 8, 9], [2, 1, 6], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 1, 9, 8]] }
+/-- Peeling state at root 2690 of this graph certificate shard. -/
 noncomputable def r2690 : PeelState := { nv := 9, finals := [[1, 0, 8, 7, 6], [2, 1, 6], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7, 8]] }
+/-- Peeling state at root 2691 of this graph certificate shard. -/
 noncomputable def r2691 : PeelState := { nv := 10, finals := [[1, 0, 8, 9, 6], [2, 1, 6], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7, 6, 9, 8]] }
+/-- Peeling state at root 2692 of this graph certificate shard. -/
 noncomputable def r2692 : PeelState := { nv := 8, finals := [[2, 1, 6], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 5, 3, 7, 6]] }
+/-- Peeling state at root 2693 of this graph certificate shard. -/
 noncomputable def r2693 : PeelState := { nv := 9, finals := [[2, 1, 6, 8], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 5, 3, 7, 6], [6, 2, 8]] }
+/-- Peeling state at root 2694 of this graph certificate shard. -/
 noncomputable def r2694 : PeelState := { nv := 9, finals := [[1, 0, 5], [2, 1, 8, 6], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 8, 1]] }
+/-- Peeling state at root 2695 of this graph certificate shard. -/
 noncomputable def r2695 : PeelState := { nv := 10, finals := [[1, 0, 5, 9], [2, 1, 8, 6], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 8, 1, 9]] }
+/-- Peeling state at root 2696 of this graph certificate shard. -/
 noncomputable def r2696 : PeelState := { nv := 10, finals := [[1, 0, 9, 8], [2, 1, 8, 6], [0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 5, 3, 7, 6, 8, 9]] }
+/-- Peeling state at root 2697 of this graph certificate shard. -/
 noncomputable def r2697 : PeelState := { nv := 8, finals := [[0, 4, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2, 1, 0]] }
+/-- Peeling state at root 2698 of this graph certificate shard. -/
 noncomputable def r2698 : PeelState := { nv := 11, finals := [[2, 1, 9, 10], [1, 0, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 0, 8, 5, 3, 7, 6, 2, 10]] }
+/-- Peeling state at root 2699 of this graph certificate shard. -/
 noncomputable def r2699 : PeelState := { nv := 10, finals := [[2, 1, 9, 6], [1, 0, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 0, 8, 5, 3, 7, 6]] }
+/-- Peeling state at root 2700 of this graph certificate shard. -/
 noncomputable def r2700 : PeelState := { nv := 11, finals := [[2, 1, 9, 10, 6], [1, 0, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 0, 8, 5, 3, 7, 6, 10]] }
+/-- Peeling state at root 2701 of this graph certificate shard. -/
 noncomputable def r2701 : PeelState := { nv := 11, finals := [[2, 1, 10, 8], [1, 0, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 9, 0, 8, 10], [8, 5, 3, 7, 6, 2]] }
+/-- Peeling state at root 2702 of this graph certificate shard. -/
 noncomputable def r2702 : PeelState := { nv := 10, finals := [[1, 0, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 5, 3, 7, 6, 2, 1, 9]] }
+/-- Peeling state at root 2703 of this graph certificate shard. -/
 noncomputable def r2703 : PeelState := { nv := 13, finals := [[9, 0, 8], [6, 2, 12], [1, 10, 11], [2, 1, 11, 12], [1, 0, 9, 10], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 7, 6, 12, 11, 10, 9]] }
+/-- Peeling state at root 2704 of this graph certificate shard. -/
 noncomputable def r2704 : PeelState := { nv := 13, finals := [[2, 1, 11, 12], [1, 0, 9, 10], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 10, 9, 0, 8, 5, 3, 7, 6, 2, 12, 11]] }
+/-- Peeling state at root 2705 of this graph certificate shard. -/
 noncomputable def r2705 : PeelState := { nv := 11, finals := [[2, 1, 10], [1, 0, 9, 10], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[10, 9, 0, 8, 5, 3, 7, 6, 2]] }
+/-- Peeling state at root 2706 of this graph certificate shard. -/
 noncomputable def r2706 : PeelState := { nv := 12, finals := [[2, 1, 10, 11], [1, 0, 9, 10], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[10, 9, 0, 8, 5, 3, 7, 6, 2, 11]] }
+/-- Peeling state at root 2707 of this graph certificate shard. -/
 noncomputable def r2707 : PeelState := { nv := 11, finals := [[9, 0, 8], [2, 1, 10, 6], [1, 0, 9, 10], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 7, 6, 10, 9]] }
+/-- Peeling state at root 2708 of this graph certificate shard. -/
 noncomputable def r2708 : PeelState := { nv := 11, finals := [[2, 1, 10, 6], [1, 0, 9, 10], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[10, 9, 0, 8, 5, 3, 7, 6]] }
+/-- Peeling state at root 2709 of this graph certificate shard. -/
 noncomputable def r2709 : PeelState := { nv := 12, finals := [[9, 0, 8], [1, 10, 11], [2, 1, 11, 6], [1, 0, 9, 10], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 7, 6, 11, 10, 9]] }
+/-- Peeling state at root 2710 of this graph certificate shard. -/
 noncomputable def r2710 : PeelState := { nv := 12, finals := [[2, 1, 11, 6], [1, 0, 9, 10], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 10, 9, 0, 8, 5, 3, 7, 6, 11]] }
+/-- Peeling state at root 2711 of this graph certificate shard. -/
 noncomputable def r2711 : PeelState := { nv := 11, finals := [[1, 0, 9, 10], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 5, 3, 7, 6, 2, 1, 10, 9]] }
+/-- Peeling state at root 2712 of this graph certificate shard. -/
 noncomputable def r2712 : PeelState := { nv := 11, finals := [[2, 1, 9, 10], [1, 0, 8], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 8, 5, 3, 7, 6, 2, 10, 9]] }
+/-- Peeling state at root 2713 of this graph certificate shard. -/
 noncomputable def r2713 : PeelState := { nv := 10, finals := [[2, 1, 8, 9], [1, 0, 8], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 7, 6, 2, 9]] }
+/-- Peeling state at root 2714 of this graph certificate shard. -/
 noncomputable def r2714 : PeelState := { nv := 9, finals := [[2, 1, 8, 6], [1, 0, 8], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 7, 6]] }
+/-- Peeling state at root 2715 of this graph certificate shard. -/
 noncomputable def r2715 : PeelState := { nv := 10, finals := [[2, 1, 9, 6], [1, 0, 8], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 8, 5, 3, 7, 6, 9]] }
+/-- Peeling state at root 2716 of this graph certificate shard. -/
 noncomputable def r2716 : PeelState := { nv := 9, finals := [[1, 0, 8], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 7, 6, 2, 1]] }
+/-- Peeling state at root 2717 of this graph certificate shard. -/
 noncomputable def r2717 : PeelState := { nv := 12, finals := [[10, 1, 9], [6, 2, 11], [2, 1, 10, 11], [1, 0, 8, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 7, 6, 11, 10]] }
+/-- Peeling state at root 2718 of this graph certificate shard. -/
 noncomputable def r2718 : PeelState := { nv := 12, finals := [[2, 1, 10, 11], [1, 0, 8, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 9, 8, 5, 3, 7, 6, 2, 11, 10]] }
+/-- Peeling state at root 2719 of this graph certificate shard. -/
 noncomputable def r2719 : PeelState := { nv := 10, finals := [[2, 1, 9], [1, 0, 8, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 7, 6, 2]] }
+/-- Peeling state at root 2720 of this graph certificate shard. -/
 noncomputable def r2720 : PeelState := { nv := 11, finals := [[6, 2, 10], [2, 1, 9, 10], [1, 0, 8, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[10, 9, 8, 5, 3, 7, 6]] }
+/-- Peeling state at root 2721 of this graph certificate shard. -/
 noncomputable def r2721 : PeelState := { nv := 11, finals := [[2, 1, 9, 10], [1, 0, 8, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 7, 6, 2, 10]] }
+/-- Peeling state at root 2722 of this graph certificate shard. -/
 noncomputable def r2722 : PeelState := { nv := 10, finals := [[2, 1, 9, 6], [1, 0, 8, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 7, 6]] }
+/-- Peeling state at root 2723 of this graph certificate shard. -/
 noncomputable def r2723 : PeelState := { nv := 11, finals := [[1, 9, 10], [2, 1, 10, 6], [1, 0, 8, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 7, 6, 10]] }
+/-- Peeling state at root 2724 of this graph certificate shard. -/
 noncomputable def r2724 : PeelState := { nv := 11, finals := [[2, 1, 10, 6], [1, 0, 8, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 9, 8, 5, 3, 7, 6, 10]] }
+/-- Peeling state at root 2725 of this graph certificate shard. -/
 noncomputable def r2725 : PeelState := { nv := 10, finals := [[1, 0, 8, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 7, 6, 2, 1, 9]] }
+/-- Peeling state at root 2726 of this graph certificate shard. -/
 noncomputable def r2726 : PeelState := { nv := 9, finals := [[2, 1, 6], [1, 0, 8, 6], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 5, 3, 7, 6]] }
+/-- Peeling state at root 2727 of this graph certificate shard. -/
 noncomputable def r2727 : PeelState := { nv := 10, finals := [[2, 1, 9], [1, 0, 7, 6], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 5, 3, 7], [1, 6, 2, 9]] }
+/-- Peeling state at root 2728 of this graph certificate shard. -/
 noncomputable def r2728 : PeelState := { nv := 11, finals := [[2, 1, 10], [1, 0, 9, 7], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 5, 3, 7, 9], [1, 7, 6, 2, 10]] }
+/-- Peeling state at root 2729 of this graph certificate shard. -/
 noncomputable def r2729 : PeelState := { nv := 11, finals := [[2, 1, 10], [1, 0, 6, 9], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 5, 3, 7, 6], [1, 9, 6, 2, 10]] }
+/-- Peeling state at root 2730 of this graph certificate shard. -/
 noncomputable def r2730 : PeelState := { nv := 10, finals := [[2, 1, 6], [1, 0, 9, 6], [0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 8, 5, 3, 7, 6, 9]] }
+/-- Peeling state at root 2731 of this graph certificate shard. -/
 noncomputable def r2731 : PeelState := { nv := 9, finals := [[0, 4, 5, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2, 1, 0, 8]] }
+/-- Peeling state at root 2732 of this graph certificate shard. -/
 noncomputable def r2732 : PeelState := { nv := 11, finals := [[1, 0, 9, 10], [2, 1, 10], [0, 4, 5, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 3, 7, 6, 2, 10]] }
+/-- Peeling state at root 2733 of this graph certificate shard. -/
 noncomputable def r2733 : PeelState := { nv := 12, finals := [[1, 0, 11, 10], [2, 1, 10], [0, 4, 5, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 5, 3, 7, 6, 2, 10, 11]] }
+/-- Peeling state at root 2734 of this graph certificate shard. -/
 noncomputable def r2734 : PeelState := { nv := 12, finals := [[1, 0, 9], [5, 3, 7], [6, 2, 11], [2, 1, 10, 11], [0, 4, 5, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 5, 7, 6, 11, 10, 1]] }
+/-- Peeling state at root 2735 of this graph certificate shard. -/
 noncomputable def r2735 : PeelState := { nv := 10, finals := [[1, 0, 6], [2, 1, 6], [0, 4, 5, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 8, 5, 3, 7, 6]] }
+/-- Peeling state at root 2736 of this graph certificate shard. -/
 noncomputable def r2736 : PeelState := { nv := 10, finals := [[2, 1, 6], [0, 4, 5, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 8, 5, 3, 7, 6]] }
+/-- Peeling state at root 2737 of this graph certificate shard. -/
 noncomputable def r2737 : PeelState := { nv := 10, finals := [[0, 4, 5, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2, 1, 0, 9, 8]] }
+/-- Peeling state at root 2738 of this graph certificate shard. -/
 noncomputable def r2738 : PeelState := { nv := 8, finals := [[2, 1, 6], [0, 4, 5, 7], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7], [1, 0, 7, 6]] }
+/-- Peeling state at root 2739 of this graph certificate shard. -/
 noncomputable def r2739 : PeelState := { nv := 8, finals := [[0, 4, 5, 7], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7], [7, 6, 2, 1, 0]] }
+/-- Peeling state at root 2740 of this graph certificate shard. -/
 noncomputable def r2740 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 5, 7, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7], [1, 0, 8, 7, 6]] }
+/-- Peeling state at root 2741 of this graph certificate shard. -/
 noncomputable def r2741 : PeelState := { nv := 9, finals := [[0, 4, 5, 7, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7], [7, 6, 2, 1, 0, 8]] }
+/-- Peeling state at root 2742 of this graph certificate shard. -/
 noncomputable def r2742 : PeelState := { nv := 8, finals := [[2, 1, 6], [0, 4, 5, 7, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7], [1, 0, 6]] }
+/-- Peeling state at root 2743 of this graph certificate shard. -/
 noncomputable def r2743 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 5, 8, 7], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 8], [1, 0, 7, 6]] }
+/-- Peeling state at root 2744 of this graph certificate shard. -/
 noncomputable def r2744 : PeelState := { nv := 8, finals := [[0, 4, 5, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6], [6, 2, 1, 0]] }
+/-- Peeling state at root 2745 of this graph certificate shard. -/
 noncomputable def r2745 : PeelState := { nv := 9, finals := [[1, 0, 8], [0, 4, 5, 6, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6], [8, 6, 2, 1]] }
+/-- Peeling state at root 2746 of this graph certificate shard. -/
 noncomputable def r2746 : PeelState := { nv := 9, finals := [[0, 4, 5, 2, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6, 2], [2, 1, 0, 8]] }
+/-- Peeling state at root 2747 of this graph certificate shard. -/
 noncomputable def r2747 : PeelState := { nv := 9, finals := [[2, 1, 7], [0, 4, 8, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 8], [1, 0, 5, 3, 7], [7, 6, 2]] }
+/-- Peeling state at root 2748 of this graph certificate shard. -/
 noncomputable def r2748 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 8, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 8], [1, 0, 5, 3, 7, 6]] }
+/-- Peeling state at root 2749 of this graph certificate shard. -/
 noncomputable def r2749 : PeelState := { nv := 9, finals := [[0, 4, 8, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 8], [5, 3, 7, 6, 2, 1, 0]] }
+/-- Peeling state at root 2750 of this graph certificate shard. -/
 noncomputable def r2750 : PeelState := { nv := 9, finals := [[0, 4, 8, 5, 3], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 8], [3, 7, 6, 2, 1, 0]] }
+/-- Peeling state at root 2751 of this graph certificate shard. -/
 noncomputable def r2751 : PeelState := { nv := 10, finals := [[2, 1, 6], [0, 4, 8, 9, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 9, 8], [1, 0, 5, 3, 7, 6]] }
+/-- Peeling state at root 2752 of this graph certificate shard. -/
 noncomputable def r2752 : PeelState := { nv := 10, finals := [[0, 4, 8, 9, 5], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 9, 8], [5, 3, 7, 6, 2, 1, 0]] }
+/-- Peeling state at root 2753 of this graph certificate shard. -/
 noncomputable def r2753 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 8, 3, 7], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 8], [1, 0, 7, 6]] }
+/-- Peeling state at root 2754 of this graph certificate shard. -/
 noncomputable def r2754 : PeelState := { nv := 9, finals := [[0, 4, 8, 3, 7], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 8], [7, 6, 2, 1, 0]] }
+/-- Peeling state at root 2755 of this graph certificate shard. -/
 noncomputable def r2755 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 7, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7], [1, 0, 8, 7, 6]] }
+/-- Peeling state at root 2756 of this graph certificate shard. -/
 noncomputable def r2756 : PeelState := { nv := 9, finals := [[0, 4, 7, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7], [7, 6, 2, 1, 0, 8]] }
+/-- Peeling state at root 2757 of this graph certificate shard. -/
 noncomputable def r2757 : PeelState := { nv := 10, finals := [[1, 0, 9], [0, 4, 7, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7], [9, 8, 7, 6, 2, 1]] }
+/-- Peeling state at root 2758 of this graph certificate shard. -/
 noncomputable def r2758 : PeelState := { nv := 10, finals := [[0, 4, 7, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7], [7, 6, 2, 1, 0, 9, 8]] }
+/-- Peeling state at root 2759 of this graph certificate shard. -/
 noncomputable def r2759 : PeelState := { nv := 8, finals := [[1, 0, 6], [2, 1, 6], [0, 4, 7, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7]] }
+/-- Peeling state at root 2760 of this graph certificate shard. -/
 noncomputable def r2760 : PeelState := { nv := 8, finals := [[2, 1, 6], [0, 4, 7, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7], [1, 0, 6]] }
+/-- Peeling state at root 2761 of this graph certificate shard. -/
 noncomputable def r2761 : PeelState := { nv := 8, finals := [[0, 4, 7, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7], [6, 2, 1, 0]] }
+/-- Peeling state at root 2762 of this graph certificate shard. -/
 noncomputable def r2762 : PeelState := { nv := 9, finals := [[1, 0, 8], [0, 4, 7, 6, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7], [8, 6, 2, 1]] }
+/-- Peeling state at root 2763 of this graph certificate shard. -/
 noncomputable def r2763 : PeelState := { nv := 9, finals := [[0, 4, 7, 6, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7], [6, 2, 1, 0, 8]] }
+/-- Peeling state at root 2764 of this graph certificate shard. -/
 noncomputable def r2764 : PeelState := { nv := 11, finals := [[1, 0, 6, 10], [2, 1, 9], [0, 4, 8, 7], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 8], [0, 7, 6], [6, 2, 9, 1, 10]] }
+/-- Peeling state at root 2765 of this graph certificate shard. -/
 noncomputable def r2765 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 8, 7], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 8], [1, 0, 7, 6]] }
+/-- Peeling state at root 2766 of this graph certificate shard. -/
 noncomputable def r2766 : PeelState := { nv := 9, finals := [[0, 4, 8, 7], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 8], [7, 6, 2, 1, 0]] }
+/-- Peeling state at root 2767 of this graph certificate shard. -/
 noncomputable def r2767 : PeelState := { nv := 10, finals := [[2, 1, 6], [0, 4, 8, 7, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 8], [1, 0, 9, 7, 6]] }
+/-- Peeling state at root 2768 of this graph certificate shard. -/
 noncomputable def r2768 : PeelState := { nv := 10, finals := [[0, 4, 8, 7, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 8], [7, 6, 2, 1, 0, 9]] }
+/-- Peeling state at root 2769 of this graph certificate shard. -/
 noncomputable def r2769 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 8, 7, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 8], [1, 0, 6]] }
+/-- Peeling state at root 2770 of this graph certificate shard. -/
 noncomputable def r2770 : PeelState := { nv := 9, finals := [[0, 4, 8, 7, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 8], [6, 2, 1, 0]] }
+/-- Peeling state at root 2771 of this graph certificate shard. -/
 noncomputable def r2771 : PeelState := { nv := 10, finals := [[2, 1, 6], [0, 4, 8, 9, 7], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 9, 8], [1, 0, 7, 6]] }
+/-- Peeling state at root 2772 of this graph certificate shard. -/
 noncomputable def r2772 : PeelState := { nv := 10, finals := [[0, 4, 8, 9, 7], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 9, 8], [7, 6, 2, 1, 0]] }
+/-- Peeling state at root 2773 of this graph certificate shard. -/
 noncomputable def r2773 : PeelState := { nv := 10, finals := [[1, 0, 9], [0, 4, 6, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6], [9, 8, 6, 2, 1]] }
+/-- Peeling state at root 2774 of this graph certificate shard. -/
 noncomputable def r2774 : PeelState := { nv := 10, finals := [[0, 4, 6, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6], [6, 2, 1, 0, 9, 8]] }
+/-- Peeling state at root 2775 of this graph certificate shard. -/
 noncomputable def r2775 : PeelState := { nv := 10, finals := [[2, 1, 9], [0, 4, 6, 2, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6], [1, 0, 8, 2, 9]] }
+/-- Peeling state at root 2776 of this graph certificate shard. -/
 noncomputable def r2776 : PeelState := { nv := 9, finals := [[2, 1, 8], [0, 4, 6, 2, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6], [1, 0, 8]] }
+/-- Peeling state at root 2777 of this graph certificate shard. -/
 noncomputable def r2777 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 6, 1, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6], [1, 0, 8]] }
+/-- Peeling state at root 2778 of this graph certificate shard. -/
 noncomputable def r2778 : PeelState := { nv := 9, finals := [[0, 6, 1], [2, 1, 6], [0, 4, 8, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 8]] }
+/-- Peeling state at root 2779 of this graph certificate shard. -/
 noncomputable def r2779 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 8, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 8], [1, 0, 6]] }
+/-- Peeling state at root 2780 of this graph certificate shard. -/
 noncomputable def r2780 : PeelState := { nv := 9, finals := [[0, 4, 8, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 8], [6, 2, 1, 0]] }
+/-- Peeling state at root 2781 of this graph certificate shard. -/
 noncomputable def r2781 : PeelState := { nv := 10, finals := [[1, 0, 9], [0, 4, 8, 6, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 8], [9, 6, 2, 1]] }
+/-- Peeling state at root 2782 of this graph certificate shard. -/
 noncomputable def r2782 : PeelState := { nv := 10, finals := [[0, 4, 8, 6, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 8], [6, 2, 1, 0, 9]] }
+/-- Peeling state at root 2783 of this graph certificate shard. -/
 noncomputable def r2783 : PeelState := { nv := 10, finals := [[0, 6, 1], [2, 1, 6], [0, 4, 8, 9, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 9, 8]] }
+/-- Peeling state at root 2784 of this graph certificate shard. -/
 noncomputable def r2784 : PeelState := { nv := 10, finals := [[2, 1, 6], [0, 4, 8, 9, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 9, 8], [1, 0, 6]] }
+/-- Peeling state at root 2785 of this graph certificate shard. -/
 noncomputable def r2785 : PeelState := { nv := 10, finals := [[0, 4, 8, 9, 6], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 9, 8], [6, 2, 1, 0]] }
+/-- Peeling state at root 2786 of this graph certificate shard. -/
 noncomputable def r2786 : PeelState := { nv := 11, finals := [[4, 5, 6], [2, 4, 6], [9, 8, 10], [2, 1, 8, 9, 0], [0, 4, 2], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[8, 1, 0, 9, 10], [5, 3, 7, 6]] }
+/-- Peeling state at root 2787 of this graph certificate shard. -/
 noncomputable def r2787 : PeelState := { nv := 9, finals := [[2, 4, 6], [2, 1, 8], [0, 4, 2, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8], [4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2788 of this graph certificate shard. -/
 noncomputable def r2788 : PeelState := { nv := 10, finals := [[2, 4, 6], [2, 1, 8], [0, 4, 2, 8, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 8], [4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2789 of this graph certificate shard. -/
 noncomputable def r2789 : PeelState := { nv := 11, finals := [[1, 0, 10], [2, 4, 9], [0, 4, 2, 1, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 2, 9], [0, 8, 1, 10]] }
+/-- Peeling state at root 2790 of this graph certificate shard. -/
 noncomputable def r2790 : PeelState := { nv := 10, finals := [[2, 4, 9], [0, 4, 2, 1, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8], [4, 5, 3, 7, 6, 2, 9]] }
+/-- Peeling state at root 2791 of this graph certificate shard. -/
 noncomputable def r2791 : PeelState := { nv := 9, finals := [[2, 4, 5], [0, 4, 2, 1, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8], [5, 3, 7, 6, 2]] }
+/-- Peeling state at root 2792 of this graph certificate shard. -/
 noncomputable def r2792 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 4, 6], [0, 4, 2, 1, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6], [0, 8, 1, 9]] }
+/-- Peeling state at root 2793 of this graph certificate shard. -/
 noncomputable def r2793 : PeelState := { nv := 9, finals := [[2, 4, 6], [0, 4, 2, 1, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8], [4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2794 of this graph certificate shard. -/
 noncomputable def r2794 : PeelState := { nv := 9, finals := [[0, 4, 2, 1, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 2], [1, 0, 8]] }
+/-- Peeling state at root 2795 of this graph certificate shard. -/
 noncomputable def r2795 : PeelState := { nv := 10, finals := [[2, 1, 9], [0, 4, 8, 2, 9], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 2, 8], [1, 0, 9]] }
+/-- Peeling state at root 2796 of this graph certificate shard. -/
 noncomputable def r2796 : PeelState := { nv := 10, finals := [[8, 1, 9], [1, 0, 9], [6, 2, 5], [2, 4, 5], [1, 4, 2], [0, 4, 1, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6], [9, 0, 8]] }
+/-- Peeling state at root 2797 of this graph certificate shard. -/
 noncomputable def r2797 : PeelState := { nv := 9, finals := [[2, 4, 5], [1, 4, 2], [0, 4, 1, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 8], [5, 3, 7, 6, 2]] }
+/-- Peeling state at root 2798 of this graph certificate shard. -/
 noncomputable def r2798 : PeelState := { nv := 9, finals := [[0, 4, 1, 8], [3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 7, 6, 2, 1], [1, 0, 8]] }
+/-- Peeling state at root 2799 of this graph certificate shard. -/
 noncomputable def r2799 : PeelState := { nv := 8, finals := [[3, 2, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2800 of this graph certificate shard. -/
 noncomputable def r2800 : PeelState := { nv := 12, finals := [[2, 1, 6], [5, 3, 8], [4, 5, 9], [0, 4, 9, 10, 11], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 11, 10, 9, 5, 8, 7, 6]] }
+/-- Peeling state at root 2801 of this graph certificate shard. -/
 noncomputable def r2801 : PeelState := { nv := 10, finals := [[1, 0, 5, 9], [2, 1, 9], [0, 4, 5], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 8, 7, 6, 2, 9]] }
+/-- Peeling state at root 2802 of this graph certificate shard. -/
 noncomputable def r2802 : PeelState := { nv := 9, finals := [[2, 1, 8], [0, 4, 5], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 5, 3, 8], [8, 7, 6, 2]] }
+/-- Peeling state at root 2803 of this graph certificate shard. -/
 noncomputable def r2803 : PeelState := { nv := 9, finals := [[2, 1, 7], [0, 4, 5], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 5, 3, 8, 7], [7, 6, 2]] }
+/-- Peeling state at root 2804 of this graph certificate shard. -/
 noncomputable def r2804 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 5], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 5, 3, 8, 7, 6]] }
+/-- Peeling state at root 2805 of this graph certificate shard. -/
 noncomputable def r2805 : PeelState := { nv := 9, finals := [[0, 4, 5], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 8, 7, 6, 2, 1, 0]] }
+/-- Peeling state at root 2806 of this graph certificate shard. -/
 noncomputable def r2806 : PeelState := { nv := 13, finals := [[1, 0, 11, 12], [2, 1, 10], [0, 4, 5, 9], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 5, 3, 8, 7, 6, 2, 10, 1, 12, 11]] }
+/-- Peeling state at root 2807 of this graph certificate shard. -/
 noncomputable def r2807 : PeelState := { nv := 12, finals := [[1, 0, 9, 11], [2, 1, 10], [0, 4, 5, 9], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 5, 3, 8, 7, 6, 2, 10, 1, 11]] }
+/-- Peeling state at root 2808 of this graph certificate shard. -/
 noncomputable def r2808 : PeelState := { nv := 10, finals := [[2, 1, 8], [0, 4, 5, 9], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 5, 3, 8], [8, 7, 6, 2]] }
+/-- Peeling state at root 2809 of this graph certificate shard. -/
 noncomputable def r2809 : PeelState := { nv := 12, finals := [[1, 0, 10, 11], [2, 1, 6], [0, 4, 5, 9], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 5, 3, 8, 7, 6, 1, 11, 10]] }
+/-- Peeling state at root 2810 of this graph certificate shard. -/
 noncomputable def r2810 : PeelState := { nv := 11, finals := [[1, 0, 9, 10], [2, 1, 6], [0, 4, 5, 9], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 5, 3, 8, 7, 6, 1, 10]] }
+/-- Peeling state at root 2811 of this graph certificate shard. -/
 noncomputable def r2811 : PeelState := { nv := 10, finals := [[2, 1, 6], [0, 4, 5, 9], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 9, 5, 3, 8, 7, 6]] }
+/-- Peeling state at root 2812 of this graph certificate shard. -/
 noncomputable def r2812 : PeelState := { nv := 11, finals := [[1, 0, 10], [5, 3, 8], [2, 1, 10, 6], [0, 4, 5, 9], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 9, 5, 8, 7, 6, 10]] }
+/-- Peeling state at root 2813 of this graph certificate shard. -/
 noncomputable def r2813 : PeelState := { nv := 9, finals := [[2, 1, 6], [0, 4, 5, 7], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 8, 7], [1, 0, 7, 6]] }
+/-- Peeling state at root 2814 of this graph certificate shard. -/
 noncomputable def r2814 : PeelState := { nv := 10, finals := [[2, 1, 9], [0, 4, 6, 2, 9], [3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 8, 7, 6], [1, 0, 9]] }
+/-- Peeling state at root 2815 of this graph certificate shard. -/
 noncomputable def r2815 : PeelState := { nv := 9, finals := [[3, 2, 6, 7, 8], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 5, 3, 8, 7, 6]] }
+/-- Peeling state at root 2816 of this graph certificate shard. -/
 noncomputable def r2816 : PeelState := { nv := 11, finals := [[9, 8, 10], [1, 0, 7], [5, 3, 7], [2, 1, 6, 8, 9], [3, 1, 7], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 7], [8, 6, 2, 9, 10]] }
+/-- Peeling state at root 2817 of this graph certificate shard. -/
 noncomputable def r2817 : PeelState := { nv := 8, finals := [[2, 1, 7], [3, 0, 5], [3, 1, 0], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [1, 6, 2, 7]] }
+/-- Peeling state at root 2818 of this graph certificate shard. -/
 noncomputable def r2818 : PeelState := { nv := 9, finals := [[2, 1, 7, 8], [3, 0, 5], [3, 1, 0], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [1, 6, 2, 8, 7]] }
+/-- Peeling state at root 2819 of this graph certificate shard. -/
 noncomputable def r2819 : PeelState := { nv := 10, finals := [[2, 1, 7, 8, 9], [3, 0, 5], [3, 1, 0], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [1, 6, 2, 9, 8, 7]] }
+/-- Peeling state at root 2820 of this graph certificate shard. -/
 noncomputable def r2820 : PeelState := { nv := 8, finals := [[2, 1, 6, 7], [3, 0, 5], [3, 1, 0], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [6, 2, 7]] }
+/-- Peeling state at root 2821 of this graph certificate shard. -/
 noncomputable def r2821 : PeelState := { nv := 9, finals := [[2, 1, 6, 7, 8], [3, 0, 5], [3, 1, 0], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [6, 2, 8, 7]] }
+/-- Peeling state at root 2822 of this graph certificate shard. -/
 noncomputable def r2822 : PeelState := { nv := 9, finals := [[2, 1, 7, 8, 6], [3, 0, 5], [3, 1, 0], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [1, 6, 8, 7]] }
+/-- Peeling state at root 2823 of this graph certificate shard. -/
 noncomputable def r2823 : PeelState := { nv := 8, finals := [[2, 1, 7], [3, 1, 0, 5], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [1, 6, 2, 7]] }
+/-- Peeling state at root 2824 of this graph certificate shard. -/
 noncomputable def r2824 : PeelState := { nv := 10, finals := [[7, 1, 6, 9], [2, 1, 7, 8], [3, 1, 0, 5], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [6, 2, 8, 7, 9]] }
+/-- Peeling state at root 2825 of this graph certificate shard. -/
 noncomputable def r2825 : PeelState := { nv := 8, finals := [[2, 1, 6, 7], [3, 1, 0, 5], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [6, 2, 7]] }
+/-- Peeling state at root 2826 of this graph certificate shard. -/
 noncomputable def r2826 : PeelState := { nv := 9, finals := [[2, 1, 6, 7, 8], [3, 1, 0, 5], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [6, 2, 8, 7]] }
+/-- Peeling state at root 2827 of this graph certificate shard. -/
 noncomputable def r2827 : PeelState := { nv := 9, finals := [[2, 1, 7, 8, 6], [3, 1, 0, 5], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [1, 6, 8, 7]] }
+/-- Peeling state at root 2828 of this graph certificate shard. -/
 noncomputable def r2828 : PeelState := { nv := 9, finals := [[2, 1, 8], [3, 1, 0, 7, 5], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 7], [1, 6, 2, 8]] }
+/-- Peeling state at root 2829 of this graph certificate shard. -/
 noncomputable def r2829 : PeelState := { nv := 8, finals := [[3, 1, 0, 7, 5], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 6], [0, 4, 5, 7]] }
+/-- Peeling state at root 2830 of this graph certificate shard. -/
 noncomputable def r2830 : PeelState := { nv := 10, finals := [[1, 0, 5], [8, 7, 9], [2, 1, 6, 7, 8], [3, 1, 5], [3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 6, 2, 8, 9], [0, 4, 5]] }
+/-- Peeling state at root 2831 of this graph certificate shard. -/
 noncomputable def r2831 : PeelState := { nv := 7, finals := [[3, 2, 6, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 6], [1, 0, 4, 5, 3]] }
+/-- Peeling state at root 2832 of this graph certificate shard. -/
 noncomputable def r2832 : PeelState := { nv := 10, finals := [[1, 0, 7], [2, 1, 8, 9], [3, 2, 6, 1, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 6, 2, 9, 8], [0, 4, 5, 3, 7]] }
+/-- Peeling state at root 2833 of this graph certificate shard. -/
 noncomputable def r2833 : PeelState := { nv := 10, finals := [[2, 1, 9], [3, 0, 7, 8], [3, 2, 6, 1, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 3, 8, 7], [1, 6, 2, 9]] }
+/-- Peeling state at root 2834 of this graph certificate shard. -/
 noncomputable def r2834 : PeelState := { nv := 10, finals := [[2, 1, 9], [3, 0, 7, 8, 5], [3, 2, 6, 1, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 8, 7], [1, 6, 2, 9]] }
+/-- Peeling state at root 2835 of this graph certificate shard. -/
 noncomputable def r2835 : PeelState := { nv := 7, finals := [[3, 2, 6, 1, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 6], [0, 4, 5, 3]] }
+/-- Peeling state at root 2836 of this graph certificate shard. -/
 noncomputable def r2836 : PeelState := { nv := 9, finals := [[1, 0, 5], [2, 1, 7, 8], [3, 2, 6, 1, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 6, 2, 8, 7], [0, 4, 5]] }
+/-- Peeling state at root 2837 of this graph certificate shard. -/
 noncomputable def r2837 : PeelState := { nv := 10, finals := [[1, 0, 8], [5, 3, 8], [2, 1, 7, 9], [3, 1, 8], [3, 2, 6, 7, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 6, 2, 9], [0, 4, 5, 8]] }
+/-- Peeling state at root 2838 of this graph certificate shard. -/
 noncomputable def r2838 : PeelState := { nv := 9, finals := [[2, 1, 8], [3, 1, 0, 5], [3, 2, 6, 7, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [1, 7, 6, 2, 8]] }
+/-- Peeling state at root 2839 of this graph certificate shard. -/
 noncomputable def r2839 : PeelState := { nv := 8, finals := [[2, 1, 7], [3, 1, 0, 5], [3, 2, 6, 7, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [7, 6, 2]] }
+/-- Peeling state at root 2840 of this graph certificate shard. -/
 noncomputable def r2840 : PeelState := { nv := 9, finals := [[1, 0, 5], [2, 1, 7, 8], [3, 1, 5], [3, 2, 6, 7, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 6, 2, 8], [0, 4, 5]] }
+/-- Peeling state at root 2841 of this graph certificate shard. -/
 noncomputable def r2841 : PeelState := { nv := 8, finals := [[3, 2, 6, 7, 1], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 7, 6], [1, 0, 4, 5, 3]] }
+/-- Peeling state at root 2842 of this graph certificate shard. -/
 noncomputable def r2842 : PeelState := { nv := 7, finals := [[3, 0, 4, 6], [3, 2, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [4, 5, 3, 6]] }
+/-- Peeling state at root 2843 of this graph certificate shard. -/
 noncomputable def r2843 : PeelState := { nv := 8, finals := [[3, 0, 4, 6, 7], [3, 2, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [4, 5, 3, 7, 6]] }
+/-- Peeling state at root 2844 of this graph certificate shard. -/
 noncomputable def r2844 : PeelState := { nv := 7, finals := [[3, 0, 4, 6, 5], [3, 2, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [4, 5, 6]] }
+/-- Peeling state at root 2845 of this graph certificate shard. -/
 noncomputable def r2845 : PeelState := { nv := 6, finals := [[3, 2, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [0, 4, 5, 3]] }
+/-- Peeling state at root 2846 of this graph certificate shard. -/
 noncomputable def r2846 : PeelState := { nv := 11, finals := [[0, 4, 6], [0, 2, 8, 9, 10], [2, 1, 7], [3, 2, 0, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 7, 1, 0, 10, 9, 8], [4, 5, 3, 6]] }
+/-- Peeling state at root 2847 of this graph certificate shard. -/
 noncomputable def r2847 : PeelState := { nv := 10, finals := [[0, 4, 6], [0, 2, 7, 8, 9], [2, 1, 7], [3, 2, 0, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[7, 1, 0, 9, 8], [4, 5, 3, 6]] }
+/-- Peeling state at root 2848 of this graph certificate shard. -/
 noncomputable def r2848 : PeelState := { nv := 11, finals := [[0, 4, 6], [0, 2, 10], [2, 1, 7, 8, 9], [3, 2, 0, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 9, 8, 7, 1, 0, 10], [4, 5, 3, 6]] }
+/-- Peeling state at root 2849 of this graph certificate shard. -/
 noncomputable def r2849 : PeelState := { nv := 10, finals := [[0, 4, 6], [0, 2, 9], [2, 1, 7, 8, 9], [3, 2, 0, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 7, 1, 0], [4, 5, 3, 6]] }
+/-- Peeling state at root 2850 of this graph certificate shard. -/
 noncomputable def r2850 : PeelState := { nv := 7, finals := [[3, 2, 0, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [0, 4, 5, 3, 6]] }
+/-- Peeling state at root 2851 of this graph certificate shard. -/
 noncomputable def r2851 : PeelState := { nv := 10, finals := [[0, 2, 9], [2, 1, 7, 8], [3, 2, 0, 4, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [2, 8, 7, 1, 0, 9]] }
+/-- Peeling state at root 2852 of this graph certificate shard. -/
 noncomputable def r2852 : PeelState := { nv := 11, finals := [[0, 2, 9, 10], [2, 1, 7, 8], [3, 2, 0, 4, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [2, 8, 7, 1, 0, 10, 9]] }
+/-- Peeling state at root 2853 of this graph certificate shard. -/
 noncomputable def r2853 : PeelState := { nv := 10, finals := [[0, 2, 8, 9], [2, 1, 7, 8], [3, 2, 0, 4, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [8, 7, 1, 0, 9]] }
+/-- Peeling state at root 2854 of this graph certificate shard. -/
 noncomputable def r2854 : PeelState := { nv := 10, finals := [[2, 1, 7, 8, 9], [3, 2, 0, 4, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 3, 6], [1, 0, 2, 9, 8, 7]] }
+/-- Peeling state at root 2855 of this graph certificate shard. -/
 noncomputable def r2855 : PeelState := { nv := 7, finals := [[3, 2, 0, 4, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [4, 5, 3, 6]] }
+/-- Peeling state at root 2856 of this graph certificate shard. -/
 noncomputable def r2856 : PeelState := { nv := 6, finals := [[3, 2, 0, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [0, 4, 5]] }
+/-- Peeling state at root 2857 of this graph certificate shard. -/
 noncomputable def r2857 : PeelState := { nv := 8, finals := [[3, 0, 4, 7], [3, 2, 6, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 6], [4, 5, 3, 7]] }
+/-- Peeling state at root 2858 of this graph certificate shard. -/
 noncomputable def r2858 : PeelState := { nv := 9, finals := [[3, 0, 4, 7, 8], [3, 2, 6, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 6], [4, 5, 3, 8, 7]] }
+/-- Peeling state at root 2859 of this graph certificate shard. -/
 noncomputable def r2859 : PeelState := { nv := 8, finals := [[3, 0, 4, 7, 5], [3, 2, 6, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 6], [4, 5, 7]] }
+/-- Peeling state at root 2860 of this graph certificate shard. -/
 noncomputable def r2860 : PeelState := { nv := 9, finals := [[0, 4, 5], [3, 0, 5, 7, 8], [3, 2, 6, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 6], [5, 3, 8, 7]] }
+/-- Peeling state at root 2861 of this graph certificate shard. -/
 noncomputable def r2861 : PeelState := { nv := 7, finals := [[3, 2, 6, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 6], [0, 4, 5, 3]] }
+/-- Peeling state at root 2862 of this graph certificate shard. -/
 noncomputable def r2862 : PeelState := { nv := 8, finals := [[0, 4, 5], [1, 0, 6], [3, 2, 6, 0, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 1], [5, 3, 7, 0]] }
+/-- Peeling state at root 2863 of this graph certificate shard. -/
 noncomputable def r2863 : PeelState := { nv := 9, finals := [[0, 4, 5], [1, 0, 6, 8], [3, 2, 6, 0, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 1, 8], [5, 3, 7, 0]] }
+/-- Peeling state at root 2864 of this graph certificate shard. -/
 noncomputable def r2864 : PeelState := { nv := 8, finals := [[1, 0, 7], [0, 4, 5], [3, 2, 6, 0, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 6, 2, 1, 7]] }
+/-- Peeling state at root 2865 of this graph certificate shard. -/
 noncomputable def r2865 : PeelState := { nv := 9, finals := [[1, 0, 7, 8], [0, 4, 5], [3, 2, 6, 0, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 6, 2, 1, 8, 7]] }
+/-- Peeling state at root 2866 of this graph certificate shard. -/
 noncomputable def r2866 : PeelState := { nv := 7, finals := [[1, 0, 6], [0, 4, 5], [3, 2, 6, 0, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 1]] }
+/-- Peeling state at root 2867 of this graph certificate shard. -/
 noncomputable def r2867 : PeelState := { nv := 8, finals := [[1, 0, 6, 7], [0, 4, 5], [3, 2, 6, 0, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 1, 7]] }
+/-- Peeling state at root 2868 of this graph certificate shard. -/
 noncomputable def r2868 : PeelState := { nv := 7, finals := [[0, 4, 5], [3, 2, 6, 0, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 6]] }
+/-- Peeling state at root 2869 of this graph certificate shard. -/
 noncomputable def r2869 : PeelState := { nv := 9, finals := [[3, 0, 4, 8], [3, 2, 6, 7, 0], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 7, 6], [4, 5, 3, 8]] }
+/-- Peeling state at root 2870 of this graph certificate shard. -/
 noncomputable def r2870 : PeelState := { nv := 7, finals := [[3, 2, 4, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4], [4, 5, 3, 6]] }
+/-- Peeling state at root 2871 of this graph certificate shard. -/
 noncomputable def r2871 : PeelState := { nv := 7, finals := [[3, 2, 4, 5, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4], [5, 3, 6]] }
+/-- Peeling state at root 2872 of this graph certificate shard. -/
 noncomputable def r2872 : PeelState := { nv := 9, finals := [[5, 6, 8], [4, 5, 7, 6], [3, 2, 4, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4], [6, 7, 5, 8]] }
+/-- Peeling state at root 2873 of this graph certificate shard. -/
 noncomputable def r2873 : PeelState := { nv := 7, finals := [[3, 2, 4, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4], [4, 5, 6]] }
+/-- Peeling state at root 2874 of this graph certificate shard. -/
 noncomputable def r2874 : PeelState := { nv := 8, finals := [[3, 2, 6, 4, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6], [4, 5, 3, 7]] }
+/-- Peeling state at root 2875 of this graph certificate shard. -/
 noncomputable def r2875 : PeelState := { nv := 8, finals := [[0, 4, 5], [2, 0, 5], [2, 1, 6, 7, 0], [3, 2, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 7, 6]] }
+/-- Peeling state at root 2876 of this graph certificate shard. -/
 noncomputable def r2876 : PeelState := { nv := 8, finals := [[0, 4, 5, 7], [1, 0, 6, 7], [2, 1, 5], [3, 2, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 1, 7], [7, 6, 0]] }
+/-- Peeling state at root 2877 of this graph certificate shard. -/
 noncomputable def r2877 : PeelState := { nv := 6, finals := [[2, 1, 5], [3, 2, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5]] }
+/-- Peeling state at root 2878 of this graph certificate shard. -/
 noncomputable def r2878 : PeelState := { nv := 7, finals := [[1, 0, 6], [2, 1, 6, 5], [3, 2, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6]] }
+/-- Peeling state at root 2879 of this graph certificate shard. -/
 noncomputable def r2879 : PeelState := { nv := 8, finals := [[1, 0, 6, 7], [2, 1, 6, 5], [3, 2, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6], [6, 1, 7]] }
+/-- Peeling state at root 2880 of this graph certificate shard. -/
 noncomputable def r2880 : PeelState := { nv := 7, finals := [[2, 1, 6, 5], [3, 2, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 6]] }
+/-- Peeling state at root 2881 of this graph certificate shard. -/
 noncomputable def r2881 : PeelState := { nv := 8, finals := [[1, 0, 7], [2, 1, 6, 7, 5], [3, 2, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 7], [7, 6, 1]] }
+/-- Peeling state at root 2882 of this graph certificate shard. -/
 noncomputable def r2882 : PeelState := { nv := 9, finals := [[1, 0, 7, 8], [2, 1, 6, 7, 5], [3, 2, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 7], [7, 6, 1, 8]] }
+/-- Peeling state at root 2883 of this graph certificate shard. -/
 noncomputable def r2883 : PeelState := { nv := 8, finals := [[1, 0, 6], [2, 1, 6, 7, 5], [3, 2, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 7, 6]] }
+/-- Peeling state at root 2884 of this graph certificate shard. -/
 noncomputable def r2884 : PeelState := { nv := 6, finals := [[3, 2, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 5]] }
+/-- Peeling state at root 2885 of this graph certificate shard. -/
 noncomputable def r2885 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 1, 7, 8], [3, 2, 5, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6], [0, 4, 5, 2, 8, 7, 1, 9]] }
+/-- Peeling state at root 2886 of this graph certificate shard. -/
 noncomputable def r2886 : PeelState := { nv := 9, finals := [[1, 0, 7], [2, 1, 7, 8], [3, 2, 5, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6], [0, 4, 5, 2, 8, 7]] }
+/-- Peeling state at root 2887 of this graph certificate shard. -/
 noncomputable def r2887 : PeelState := { nv := 9, finals := [[2, 1, 7, 8], [3, 2, 5, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6], [1, 0, 4, 5, 2, 8, 7]] }
+/-- Peeling state at root 2888 of this graph certificate shard. -/
 noncomputable def r2888 : PeelState := { nv := 8, finals := [[2, 4, 5], [0, 4, 1, 7], [2, 1, 4], [3, 2, 5, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6], [1, 0, 7]] }
+/-- Peeling state at root 2889 of this graph certificate shard. -/
 noncomputable def r2889 : PeelState := { nv := 8, finals := [[0, 4, 7], [2, 4, 5], [2, 1, 7, 4], [3, 2, 5, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6], [7, 1, 0]] }
+/-- Peeling state at root 2890 of this graph certificate shard. -/
 noncomputable def r2890 : PeelState := { nv := 7, finals := [[2, 1, 5], [3, 2, 5, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 6], [1, 0, 4, 5]] }
+/-- Peeling state at root 2891 of this graph certificate shard. -/
 noncomputable def r2891 : PeelState := { nv := 7, finals := [[3, 2, 5, 6], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 5], [5, 3, 6]] }
+/-- Peeling state at root 2892 of this graph certificate shard. -/
 noncomputable def r2892 : PeelState := { nv := 11, finals := [[1, 0, 10], [2, 1, 8, 9], [3, 2, 5, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6], [0, 4, 5, 2, 9, 8, 1, 10]] }
+/-- Peeling state at root 2893 of this graph certificate shard. -/
 noncomputable def r2893 : PeelState := { nv := 10, finals := [[1, 0, 8], [2, 1, 8, 9], [3, 2, 5, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6], [0, 4, 5, 2, 9, 8]] }
+/-- Peeling state at root 2894 of this graph certificate shard. -/
 noncomputable def r2894 : PeelState := { nv := 8, finals := [[2, 1, 5], [3, 2, 5, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7, 6], [1, 0, 4, 5]] }
+/-- Peeling state at root 2895 of this graph certificate shard. -/
 noncomputable def r2895 : PeelState := { nv := 8, finals := [[3, 2, 5, 6, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 5], [5, 3, 7, 6]] }
+/-- Peeling state at root 2896 of this graph certificate shard. -/
 noncomputable def r2896 : PeelState := { nv := 9, finals := [[1, 0, 8], [2, 1, 7], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 2, 7, 1, 8]] }
+/-- Peeling state at root 2897 of this graph certificate shard. -/
 noncomputable def r2897 : PeelState := { nv := 11, finals := [[0, 4, 9, 10, 8], [1, 0, 8, 7], [2, 1, 7], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 6, 2, 7, 8, 10, 9]] }
+/-- Peeling state at root 2898 of this graph certificate shard. -/
 noncomputable def r2898 : PeelState := { nv := 8, finals := [[2, 1, 7], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 6, 2, 7]] }
+/-- Peeling state at root 2899 of this graph certificate shard. -/
 noncomputable def r2899 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 2, 8, 7, 1, 9]] }
+/-- Peeling state at root 2900 of this graph certificate shard. -/
 noncomputable def r2900 : PeelState := { nv := 12, finals := [[0, 4, 5, 11], [1, 0, 9, 10], [2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 6, 2, 8, 7, 1, 10, 9, 0, 11]] }
+/-- Peeling state at root 2901 of this graph certificate shard. -/
 noncomputable def r2901 : PeelState := { nv := 11, finals := [[1, 0, 9, 10], [2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 2, 8, 7, 1, 10, 9]] }
+/-- Peeling state at root 2902 of this graph certificate shard. -/
 noncomputable def r2902 : PeelState := { nv := 9, finals := [[1, 0, 5, 6], [2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [6, 2, 8, 7, 1]] }
+/-- Peeling state at root 2903 of this graph certificate shard. -/
 noncomputable def r2903 : PeelState := { nv := 9, finals := [[1, 0, 6], [2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6], [6, 2, 8, 7, 1]] }
+/-- Peeling state at root 2904 of this graph certificate shard. -/
 noncomputable def r2904 : PeelState := { nv := 10, finals := [[1, 0, 6, 9], [2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6], [6, 2, 8, 7, 1, 9]] }
+/-- Peeling state at root 2905 of this graph certificate shard. -/
 noncomputable def r2905 : PeelState := { nv := 9, finals := [[1, 0, 6, 7], [2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6], [6, 2, 8, 7]] }
+/-- Peeling state at root 2906 of this graph certificate shard. -/
 noncomputable def r2906 : PeelState := { nv := 10, finals := [[1, 0, 9, 6], [2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 9], [6, 2, 8, 7, 1]] }
+/-- Peeling state at root 2907 of this graph certificate shard. -/
 noncomputable def r2907 : PeelState := { nv := 10, finals := [[1, 0, 8, 9], [2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 2, 8], [8, 7, 1, 9]] }
+/-- Peeling state at root 2908 of this graph certificate shard. -/
 noncomputable def r2908 : PeelState := { nv := 10, finals := [[1, 0, 9, 7], [2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 2, 8, 7, 9]] }
+/-- Peeling state at root 2909 of this graph certificate shard. -/
 noncomputable def r2909 : PeelState := { nv := 9, finals := [[2, 1, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 6, 2, 8, 7]] }
+/-- Peeling state at root 2910 of this graph certificate shard. -/
 noncomputable def r2910 : PeelState := { nv := 10, finals := [[1, 0, 7], [2, 1, 7, 8, 9], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 2, 9, 8, 7]] }
+/-- Peeling state at root 2911 of this graph certificate shard. -/
 noncomputable def r2911 : PeelState := { nv := 11, finals := [[6, 2, 9], [1, 0, 10, 7], [2, 1, 7, 8, 9], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 7, 10, 0, 4, 5, 6]] }
+/-- Peeling state at root 2912 of this graph certificate shard. -/
 noncomputable def r2912 : PeelState := { nv := 10, finals := [[2, 1, 7, 8, 9], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 6, 2, 9, 8, 7]] }
+/-- Peeling state at root 2913 of this graph certificate shard. -/
 noncomputable def r2913 : PeelState := { nv := 7, finals := [[2, 1, 4, 5], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4], [5, 6, 2]] }
+/-- Peeling state at root 2914 of this graph certificate shard. -/
 noncomputable def r2914 : PeelState := { nv := 9, finals := [[0, 4, 7], [2, 1, 7, 4, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 6, 2, 8], [7, 1, 0]] }
+/-- Peeling state at root 2915 of this graph certificate shard. -/
 noncomputable def r2915 : PeelState := { nv := 8, finals := [[0, 4, 7], [2, 1, 7, 4, 5], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 6, 2], [7, 1, 0]] }
+/-- Peeling state at root 2916 of this graph certificate shard. -/
 noncomputable def r2916 : PeelState := { nv := 8, finals := [[2, 1, 7, 4, 5], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 7], [5, 6, 2]] }
+/-- Peeling state at root 2917 of this graph certificate shard. -/
 noncomputable def r2917 : PeelState := { nv := 8, finals := [[1, 0, 5], [2, 1, 5, 6, 7], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 7], [0, 4, 5]] }
+/-- Peeling state at root 2918 of this graph certificate shard. -/
 noncomputable def r2918 : PeelState := { nv := 7, finals := [[2, 1, 6], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 6]] }
+/-- Peeling state at root 2919 of this graph certificate shard. -/
 noncomputable def r2919 : PeelState := { nv := 8, finals := [[2, 1, 6, 7], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 6], [6, 2, 7]] }
+/-- Peeling state at root 2920 of this graph certificate shard. -/
 noncomputable def r2920 : PeelState := { nv := 9, finals := [[2, 1, 6, 7, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 6], [6, 2, 8, 7]] }
+/-- Peeling state at root 2921 of this graph certificate shard. -/
 noncomputable def r2921 : PeelState := { nv := 9, finals := [[1, 0, 8], [2, 1, 7, 6], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 7, 1, 8]] }
+/-- Peeling state at root 2922 of this graph certificate shard. -/
 noncomputable def r2922 : PeelState := { nv := 8, finals := [[1, 0, 5, 7], [2, 1, 7, 6], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [5, 6, 7]] }
+/-- Peeling state at root 2923 of this graph certificate shard. -/
 noncomputable def r2923 : PeelState := { nv := 9, finals := [[1, 0, 8, 7], [2, 1, 7, 6], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 7, 8]] }
+/-- Peeling state at root 2924 of this graph certificate shard. -/
 noncomputable def r2924 : PeelState := { nv := 8, finals := [[2, 1, 7, 6], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 6, 7]] }
+/-- Peeling state at root 2925 of this graph certificate shard. -/
 noncomputable def r2925 : PeelState := { nv := 9, finals := [[1, 0, 7], [2, 1, 7, 6, 8], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[6, 2, 8], [0, 4, 5, 6, 7]] }
+/-- Peeling state at root 2926 of this graph certificate shard. -/
 noncomputable def r2926 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 1, 7, 8, 6], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 8, 7, 1, 9]] }
+/-- Peeling state at root 2927 of this graph certificate shard. -/
 noncomputable def r2927 : PeelState := { nv := 9, finals := [[1, 0, 7], [2, 1, 7, 8, 6], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 8, 7]] }
+/-- Peeling state at root 2928 of this graph certificate shard. -/
 noncomputable def r2928 : PeelState := { nv := 10, finals := [[1, 0, 9, 7], [2, 1, 7, 8, 6], [3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 6, 8, 7, 9]] }
+/-- Peeling state at root 2929 of this graph certificate shard. -/
 noncomputable def r2929 : PeelState := { nv := 7, finals := [[3, 2, 6, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 5, 6]] }
+/-- Peeling state at root 2930 of this graph certificate shard. -/
 noncomputable def r2930 : PeelState := { nv := 8, finals := [[2, 1, 6], [3, 2, 6, 5, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[5, 3, 7], [1, 0, 4, 5, 6]] }
+/-- Peeling state at root 2931 of this graph certificate shard. -/
 noncomputable def r2931 : PeelState := { nv := 8, finals := [[3, 2, 6, 5, 7], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 5, 6], [5, 3, 7]] }
+/-- Peeling state at root 2932 of this graph certificate shard. -/
 noncomputable def r2932 : PeelState := { nv := 13, finals := [[0, 4, 11, 12], [1, 0, 9, 10], [2, 1, 8], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 7, 6, 2, 8, 1, 10, 9, 0, 12, 11]] }
+/-- Peeling state at root 2933 of this graph certificate shard. -/
 noncomputable def r2933 : PeelState := { nv := 12, finals := [[0, 4, 11, 9], [1, 0, 9, 10], [2, 1, 8], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 7, 6, 2, 8, 1, 10, 9, 11]] }
+/-- Peeling state at root 2934 of this graph certificate shard. -/
 noncomputable def r2934 : PeelState := { nv := 11, finals := [[1, 0, 10], [2, 1, 8, 9], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 7, 6, 2, 9, 8, 1, 10]] }
+/-- Peeling state at root 2935 of this graph certificate shard. -/
 noncomputable def r2935 : PeelState := { nv := 12, finals := [[6, 2, 9], [8, 1, 11], [1, 0, 10, 11], [2, 1, 8, 9], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 11, 10, 0, 4, 5, 7, 6]] }
+/-- Peeling state at root 2936 of this graph certificate shard. -/
 noncomputable def r2936 : PeelState := { nv := 10, finals := [[1, 0, 5], [2, 1, 8, 9], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5], [5, 7, 6, 2, 9, 8, 1]] }
+/-- Peeling state at root 2937 of this graph certificate shard. -/
 noncomputable def r2937 : PeelState := { nv := 10, finals := [[1, 0, 7], [2, 1, 8, 9], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 7], [7, 6, 2, 9, 8, 1]] }
+/-- Peeling state at root 2938 of this graph certificate shard. -/
 noncomputable def r2938 : PeelState := { nv := 10, finals := [[1, 0, 6], [2, 1, 8, 9], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 7, 6], [6, 2, 9, 8, 1]] }
+/-- Peeling state at root 2939 of this graph certificate shard. -/
 noncomputable def r2939 : PeelState := { nv := 11, finals := [[6, 2, 9], [1, 0, 10, 8], [2, 1, 8, 9], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[9, 8, 10, 0, 4, 5, 7, 6]] }
+/-- Peeling state at root 2940 of this graph certificate shard. -/
 noncomputable def r2940 : PeelState := { nv := 11, finals := [[6, 2, 10], [2, 1, 8, 9, 10], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[10, 9, 8, 1, 0, 4, 5, 7, 6]] }
+/-- Peeling state at root 2941 of this graph certificate shard. -/
 noncomputable def r2941 : PeelState := { nv := 8, finals := [[2, 1, 5, 7], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5], [7, 6, 2]] }
+/-- Peeling state at root 2942 of this graph certificate shard. -/
 noncomputable def r2942 : PeelState := { nv := 9, finals := [[2, 1, 7, 8], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 7], [7, 6, 2, 8]] }
+/-- Peeling state at root 2943 of this graph certificate shard. -/
 noncomputable def r2943 : PeelState := { nv := 9, finals := [[2, 1, 8, 7], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 7, 8], [7, 6, 2]] }
+/-- Peeling state at root 2944 of this graph certificate shard. -/
 noncomputable def r2944 : PeelState := { nv := 12, finals := [[0, 4, 10, 11], [1, 0, 8, 9], [2, 1, 6], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 7, 6, 1, 9, 8, 0, 11, 10]] }
+/-- Peeling state at root 2945 of this graph certificate shard. -/
 noncomputable def r2945 : PeelState := { nv := 11, finals := [[0, 4, 10, 8], [1, 0, 8, 9], [2, 1, 6], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[4, 5, 7, 6, 1, 9, 8, 10]] }
+/-- Peeling state at root 2946 of this graph certificate shard. -/
 noncomputable def r2946 : PeelState := { nv := 8, finals := [[2, 1, 6], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 7, 6]] }
+/-- Peeling state at root 2947 of this graph certificate shard. -/
 noncomputable def r2947 : PeelState := { nv := 9, finals := [[2, 1, 6, 8], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 7, 6], [6, 2, 8]] }
+/-- Peeling state at root 2948 of this graph certificate shard. -/
 noncomputable def r2948 : PeelState := { nv := 11, finals := [[8, 1, 10], [1, 0, 9, 10], [2, 1, 8, 6], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[10, 9, 0, 4, 5, 7, 6, 8]] }
+/-- Peeling state at root 2949 of this graph certificate shard. -/
 noncomputable def r2949 : PeelState := { nv := 10, finals := [[1, 0, 9, 8], [2, 1, 8, 6], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[0, 4, 5, 7, 6, 8, 9]] }
+/-- Peeling state at root 2950 of this graph certificate shard. -/
 noncomputable def r2950 : PeelState := { nv := 9, finals := [[2, 1, 8, 6], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 7, 6, 8]] }
+/-- Peeling state at root 2951 of this graph certificate shard. -/
 noncomputable def r2951 : PeelState := { nv := 10, finals := [[2, 1, 8, 9, 6], [3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 5, 7, 6, 9, 8]] }
+/-- Peeling state at root 2952 of this graph certificate shard. -/
 noncomputable def r2952 : PeelState := { nv := 8, finals := [[3, 2, 6, 7, 5], [4, 3, 5], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 5, 7, 6]] }
+/-- Peeling state at root 2953 of this graph certificate shard. -/
 noncomputable def r2953 : PeelState := { nv := 6, finals := [[4, 3, 5], [0, 1, 2, 3, 4]], holes := [[3, 2, 1, 0, 4, 5]] }
+/-- Peeling state at root 2954 of this graph certificate shard. -/
 noncomputable def r2954 : PeelState := { nv := 11, finals := [[0, 4, 10], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8, 7, 2, 9, 1, 0, 10]] }
+/-- Peeling state at root 2955 of this graph certificate shard. -/
 noncomputable def r2955 : PeelState := { nv := 12, finals := [[0, 4, 10, 11], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8, 7, 2, 9, 1, 0, 11, 10]] }
+/-- Peeling state at root 2956 of this graph certificate shard. -/
 noncomputable def r2956 : PeelState := { nv := 11, finals := [[0, 4, 6, 10], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[6, 5, 3, 8, 7, 2, 9, 1, 0, 10]] }
+/-- Peeling state at root 2957 of this graph certificate shard. -/
 noncomputable def r2957 : PeelState := { nv := 10, finals := [[0, 4, 6, 8], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[6, 5, 3, 8], [8, 7, 2, 9, 1, 0]] }
+/-- Peeling state at root 2958 of this graph certificate shard. -/
 noncomputable def r2958 : PeelState := { nv := 10, finals := [[0, 4, 6, 9], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[6, 5, 3, 8, 7, 2, 9], [9, 1, 0]] }
+/-- Peeling state at root 2959 of this graph certificate shard. -/
 noncomputable def r2959 : PeelState := { nv := 11, finals := [[0, 4, 10, 5], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 10], [5, 3, 8, 7, 2, 9, 1, 0]] }
+/-- Peeling state at root 2960 of this graph certificate shard. -/
 noncomputable def r2960 : PeelState := { nv := 10, finals := [[0, 4, 8], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8], [8, 7, 2, 9, 1, 0]] }
+/-- Peeling state at root 2961 of this graph certificate shard. -/
 noncomputable def r2961 : PeelState := { nv := 11, finals := [[0, 4, 8, 10], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8], [8, 7, 2, 9, 1, 0, 10]] }
+/-- Peeling state at root 2962 of this graph certificate shard. -/
 noncomputable def r2962 : PeelState := { nv := 10, finals := [[0, 4, 8, 7], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8], [7, 2, 9, 1, 0]] }
+/-- Peeling state at root 2963 of this graph certificate shard. -/
 noncomputable def r2963 : PeelState := { nv := 10, finals := [[0, 4, 8, 9], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8], [8, 7, 2, 9], [9, 1, 0]] }
+/-- Peeling state at root 2964 of this graph certificate shard. -/
 noncomputable def r2964 : PeelState := { nv := 11, finals := [[0, 4, 10, 8], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8, 10], [8, 7, 2, 9, 1, 0]] }
+/-- Peeling state at root 2965 of this graph certificate shard. -/
 noncomputable def r2965 : PeelState := { nv := 10, finals := [[0, 4, 7, 2, 9], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8, 7], [9, 1, 0]] }
+/-- Peeling state at root 2966 of this graph certificate shard. -/
 noncomputable def r2966 : PeelState := { nv := 11, finals := [[0, 4, 10, 7], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8, 7, 10], [7, 2, 9, 1, 0]] }
+/-- Peeling state at root 2967 of this graph certificate shard. -/
 noncomputable def r2967 : PeelState := { nv := 11, finals := [[0, 4, 9, 10], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8, 7, 2, 9], [9, 1, 0, 10]] }
+/-- Peeling state at root 2968 of this graph certificate shard. -/
 noncomputable def r2968 : PeelState := { nv := 11, finals := [[0, 4, 10, 9], [2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[4, 6, 5, 3, 8, 7, 2, 9, 10], [9, 1, 0]] }
+/-- Peeling state at root 2969 of this graph certificate shard. -/
 noncomputable def r2969 : PeelState := { nv := 10, finals := [[2, 1, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 6, 5, 3, 8, 7, 2, 9]] }
+/-- Peeling state at root 2970 of this graph certificate shard. -/
 noncomputable def r2970 : PeelState := { nv := 11, finals := [[1, 0, 6, 9], [2, 1, 9, 10], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[0, 4, 6], [6, 5, 3, 8, 7, 2, 10, 9]] }
+/-- Peeling state at root 2971 of this graph certificate shard. -/
 noncomputable def r2971 : PeelState := { nv := 12, finals := [[1, 0, 11, 9], [2, 1, 9, 10], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[0, 4, 6, 5, 3, 8, 7, 2, 10, 9, 11]] }
+/-- Peeling state at root 2972 of this graph certificate shard. -/
 noncomputable def r2972 : PeelState := { nv := 12, finals := [[2, 1, 9, 10, 11], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 6, 5, 3, 8, 7, 2, 11, 10, 9]] }
+/-- Peeling state at root 2973 of this graph certificate shard. -/
 noncomputable def r2973 : PeelState := { nv := 10, finals := [[1, 0, 9], [2, 1, 6, 7], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[6, 5, 3, 8, 7], [0, 4, 6, 1, 9]] }
+/-- Peeling state at root 2974 of this graph certificate shard. -/
 noncomputable def r2974 : PeelState := { nv := 9, finals := [[2, 1, 6, 7], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 6], [6, 5, 3, 8, 7]] }
+/-- Peeling state at root 2975 of this graph certificate shard. -/
 noncomputable def r2975 : PeelState := { nv := 10, finals := [[0, 4, 6, 9], [2, 1, 5], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[5, 3, 8, 7, 2], [6, 5, 1, 0, 9]] }
+/-- Peeling state at root 2976 of this graph certificate shard. -/
 noncomputable def r2976 : PeelState := { nv := 9, finals := [[2, 1, 5, 7], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 6, 5], [5, 3, 8, 7]] }
+/-- Peeling state at root 2977 of this graph certificate shard. -/
 noncomputable def r2977 : PeelState := { nv := 10, finals := [[2, 1, 8, 9], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 6, 5, 3, 8], [8, 7, 2, 9]] }
+/-- Peeling state at root 2978 of this graph certificate shard. -/
 noncomputable def r2978 : PeelState := { nv := 10, finals := [[2, 1, 9, 7], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 6, 5, 3, 8, 7, 9]] }
+/-- Peeling state at root 2979 of this graph certificate shard. -/
 noncomputable def r2979 : PeelState := { nv := 12, finals := [[1, 0, 11], [5, 3, 8], [2, 1, 9, 10, 7], [3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[0, 4, 6, 5, 8, 7, 10, 9, 1, 11]] }
+/-- Peeling state at root 2980 of this graph certificate shard. -/
 noncomputable def r2980 : PeelState := { nv := 9, finals := [[3, 2, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6, 5, 3, 8, 7]] }
+/-- Peeling state at root 2981 of this graph certificate shard. -/
 noncomputable def r2981 : PeelState := { nv := 12, finals := [[5, 3, 9], [10, 4, 6], [2, 1, 11, 7], [0, 4, 10], [3, 2, 7, 8, 9], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[9, 8, 7, 11, 1, 0, 10, 6, 5]] }
+/-- Peeling state at root 2982 of this graph certificate shard. -/
 noncomputable def r2982 : PeelState := { nv := 11, finals := [[0, 4, 6, 10], [3, 2, 7, 8, 9], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[6, 5, 3, 9, 8, 7, 2, 1, 0, 10]] }
+/-- Peeling state at root 2983 of this graph certificate shard. -/
 noncomputable def r2983 : PeelState := { nv := 10, finals := [[3, 2, 7, 8, 9], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6, 5, 3, 9, 8, 7]] }
+/-- Peeling state at root 2984 of this graph certificate shard. -/
 noncomputable def r2984 : PeelState := { nv := 9, finals := [[3, 0, 4, 8], [3, 2, 7, 1, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 7], [4, 6, 5, 3, 8]] }
+/-- Peeling state at root 2985 of this graph certificate shard. -/
 noncomputable def r2985 : PeelState := { nv := 9, finals := [[0, 4, 8, 5], [3, 0, 5], [3, 2, 7, 1, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 7], [4, 6, 5, 8]] }
+/-- Peeling state at root 2986 of this graph certificate shard. -/
 noncomputable def r2986 : PeelState := { nv := 8, finals := [[3, 2, 7, 1, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 7], [0, 4, 6, 5, 3]] }
+/-- Peeling state at root 2987 of this graph certificate shard. -/
 noncomputable def r2987 : PeelState := { nv := 9, finals := [[3, 2, 7, 8, 1], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 8, 7], [1, 0, 4, 6, 5, 3]] }
+/-- Peeling state at root 2988 of this graph certificate shard. -/
 noncomputable def r2988 : PeelState := { nv := 8, finals := [[3, 0, 4, 7], [3, 2, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [4, 6, 5, 3, 7]] }
+/-- Peeling state at root 2989 of this graph certificate shard. -/
 noncomputable def r2989 : PeelState := { nv := 9, finals := [[3, 0, 4, 7, 8], [3, 2, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [4, 6, 5, 3, 8, 7]] }
+/-- Peeling state at root 2990 of this graph certificate shard. -/
 noncomputable def r2990 : PeelState := { nv := 8, finals := [[3, 0, 4, 6, 7], [3, 2, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [6, 5, 3, 7]] }
+/-- Peeling state at root 2991 of this graph certificate shard. -/
 noncomputable def r2991 : PeelState := { nv := 7, finals := [[3, 0, 4, 5], [3, 2, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [4, 6, 5]] }
+/-- Peeling state at root 2992 of this graph certificate shard. -/
 noncomputable def r2992 : PeelState := { nv := 7, finals := [[3, 2, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [0, 4, 6, 5, 3]] }
+/-- Peeling state at root 2993 of this graph certificate shard. -/
 noncomputable def r2993 : PeelState := { nv := 7, finals := [[3, 2, 0, 4, 6], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0], [6, 5, 3]] }
+/-- Peeling state at root 2994 of this graph certificate shard. -/
 noncomputable def r2994 : PeelState := { nv := 8, finals := [[3, 0, 4, 5], [3, 2, 7, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 7], [4, 6, 5]] }
+/-- Peeling state at root 2995 of this graph certificate shard. -/
 noncomputable def r2995 : PeelState := { nv := 8, finals := [[3, 2, 7, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 7], [0, 4, 6, 5, 3]] }
+/-- Peeling state at root 2996 of this graph certificate shard. -/
 noncomputable def r2996 : PeelState := { nv := 10, finals := [[0, 4, 8], [1, 0, 9], [3, 2, 7, 0, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[0, 7, 2, 1, 9], [4, 6, 5, 3, 8]] }
+/-- Peeling state at root 2997 of this graph certificate shard. -/
 noncomputable def r2997 : PeelState := { nv := 9, finals := [[0, 4, 6, 8], [1, 0, 7], [3, 2, 7, 0, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[7, 2, 1], [6, 5, 3, 8]] }
+/-- Peeling state at root 2998 of this graph certificate shard. -/
 noncomputable def r2998 : PeelState := { nv := 9, finals := [[0, 4, 8], [1, 0, 7], [3, 2, 7, 0, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[7, 2, 1], [4, 6, 5, 3, 8]] }
+/-- Peeling state at root 2999 of this graph certificate shard. -/
 noncomputable def r2999 : PeelState := { nv := 9, finals := [[0, 4, 8, 5], [1, 0, 7], [3, 2, 7, 0, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[7, 2, 1], [4, 6, 5, 8]] }
+/-- Peeling state at root 3000 of this graph certificate shard. -/
 noncomputable def r3000 : PeelState := { nv := 10, finals := [[3, 0, 4, 9], [3, 2, 7, 8, 0], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 8, 7], [4, 6, 5, 3, 9]] }
+/-- Peeling state at root 3001 of this graph certificate shard. -/
 noncomputable def r3001 : PeelState := { nv := 8, finals := [[3, 2, 4, 7], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4], [4, 6, 5, 3, 7]] }
+/-- Peeling state at root 3002 of this graph certificate shard. -/
 noncomputable def r3002 : PeelState := { nv := 7, finals := [[3, 2, 4, 6], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4], [6, 5, 3]] }
+/-- Peeling state at root 3003 of this graph certificate shard. -/
 noncomputable def r3003 : PeelState := { nv := 9, finals := [[0, 4, 8], [3, 2, 4, 6, 7], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[6, 5, 3, 7], [4, 2, 1, 0, 8]] }
+/-- Peeling state at root 3004 of this graph certificate shard. -/
 noncomputable def r3004 : PeelState := { nv := 8, finals := [[3, 2, 4, 6, 7], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4], [6, 5, 3, 7]] }
+/-- Peeling state at root 3005 of this graph certificate shard. -/
 noncomputable def r3005 : PeelState := { nv := 7, finals := [[3, 2, 4, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4], [4, 6, 5]] }
+/-- Peeling state at root 3006 of this graph certificate shard. -/
 noncomputable def r3006 : PeelState := { nv := 8, finals := [[3, 2, 4, 7, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4], [4, 6, 5, 7]] }
+/-- Peeling state at root 3007 of this graph certificate shard. -/
 noncomputable def r3007 : PeelState := { nv := 9, finals := [[3, 2, 7, 4, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 7], [4, 6, 5, 3, 8]] }
+/-- Peeling state at root 3008 of this graph certificate shard. -/
 noncomputable def r3008 : PeelState := { nv := 8, finals := [[3, 2, 7, 4, 6], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 7], [6, 5, 3]] }
+/-- Peeling state at root 3009 of this graph certificate shard. -/
 noncomputable def r3009 : PeelState := { nv := 8, finals := [[3, 2, 6, 7], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6], [6, 5, 3, 7]] }
+/-- Peeling state at root 3010 of this graph certificate shard. -/
 noncomputable def r3010 : PeelState := { nv := 9, finals := [[3, 2, 6, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6], [6, 5, 3, 8, 7]] }
+/-- Peeling state at root 3011 of this graph certificate shard. -/
 noncomputable def r3011 : PeelState := { nv := 8, finals := [[3, 2, 6, 5, 7], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6], [5, 3, 7]] }
+/-- Peeling state at root 3012 of this graph certificate shard. -/
 noncomputable def r3012 : PeelState := { nv := 8, finals := [[3, 2, 6, 7, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6], [6, 5, 7]] }
+/-- Peeling state at root 3013 of this graph certificate shard. -/
 noncomputable def r3013 : PeelState := { nv := 8, finals := [[3, 2, 7, 6], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6, 7], [6, 5, 3]] }
+/-- Peeling state at root 3014 of this graph certificate shard. -/
 noncomputable def r3014 : PeelState := { nv := 9, finals := [[3, 2, 7, 6, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6, 7], [6, 5, 3, 8]] }
+/-- Peeling state at root 3015 of this graph certificate shard. -/
 noncomputable def r3015 : PeelState := { nv := 9, finals := [[3, 2, 7, 8, 6], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6, 8, 7], [6, 5, 3]] }
+/-- Peeling state at root 3016 of this graph certificate shard. -/
 noncomputable def r3016 : PeelState := { nv := 9, finals := [[3, 2, 5, 7, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6, 5], [5, 3, 8, 7]] }
+/-- Peeling state at root 3017 of this graph certificate shard. -/
 noncomputable def r3017 : PeelState := { nv := 10, finals := [[0, 4, 6, 9], [2, 1, 8], [3, 2, 7, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[6, 5, 7, 2, 8, 1, 0, 9]] }
+/-- Peeling state at root 3018 of this graph certificate shard. -/
 noncomputable def r3018 : PeelState := { nv := 9, finals := [[0, 4, 6, 7], [2, 1, 8], [3, 2, 7, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[6, 5, 7], [7, 2, 8, 1, 0]] }
+/-- Peeling state at root 3019 of this graph certificate shard. -/
 noncomputable def r3019 : PeelState := { nv := 9, finals := [[0, 4, 6, 8], [2, 1, 8], [3, 2, 7, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[6, 5, 7, 2, 8], [8, 1, 0]] }
+/-- Peeling state at root 3020 of this graph certificate shard. -/
 noncomputable def r3020 : PeelState := { nv := 9, finals := [[2, 1, 8], [3, 2, 7, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[1, 0, 4, 6, 5, 7, 2, 8]] }
+/-- Peeling state at root 3021 of this graph certificate shard. -/
 noncomputable def r3021 : PeelState := { nv := 11, finals := [[1, 0, 10], [2, 1, 8, 9, 7], [3, 2, 7, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[0, 4, 6, 5, 7, 9, 8, 1, 10]] }
+/-- Peeling state at root 3022 of this graph certificate shard. -/
 noncomputable def r3022 : PeelState := { nv := 10, finals := [[1, 0, 6], [2, 1, 8, 9, 7], [3, 2, 7, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[0, 4, 6], [6, 5, 7, 9, 8, 1]] }
+/-- Peeling state at root 3023 of this graph certificate shard. -/
 noncomputable def r3023 : PeelState := { nv := 8, finals := [[3, 2, 7, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6, 5, 7]] }
+/-- Peeling state at root 3024 of this graph certificate shard. -/
 noncomputable def r3024 : PeelState := { nv := 9, finals := [[3, 2, 7, 5, 8], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6, 5, 7], [5, 3, 8]] }
+/-- Peeling state at root 3025 of this graph certificate shard. -/
 noncomputable def r3025 : PeelState := { nv := 9, finals := [[3, 2, 7, 8, 5], [4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[2, 1, 0, 4, 6, 5, 8, 7]] }
+/-- Peeling state at root 3026 of this graph certificate shard. -/
 noncomputable def r3026 : PeelState := { nv := 7, finals := [[4, 3, 5, 6], [0, 1, 2, 3, 4]], holes := [[3, 2, 1, 0, 4, 6, 5]] }
+/-- Peeling state at root 3027 of this graph certificate shard. -/
 noncomputable def r3027 : PeelState := { nv := 5, finals := [[0, 1, 2, 3, 4]], holes := [[4, 3, 2, 1, 0]] }
 
 end Kepler.Graphs.StaticCert.PentRoots

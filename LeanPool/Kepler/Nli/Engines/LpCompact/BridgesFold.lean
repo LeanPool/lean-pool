@@ -28,6 +28,7 @@ open Kepler.Nli.Engines.OxCompact (mk2 mkc mks mk7)
 
 /-! ### DAG 2: `mkDirtyDerivNodes` (1-`atan`, 1-`sqrt` dirty `y1/y2/y3`) -/
 
+/-- Signed value of the uneliminated derivative expression in the selected edge slot. -/
 noncomputable def dirtyDerivTarget (kDirty : Fin 3) (negate : Bool) (a : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   let raw := dirtyDerivSlot kDirty a (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
   if negate then -raw else raw

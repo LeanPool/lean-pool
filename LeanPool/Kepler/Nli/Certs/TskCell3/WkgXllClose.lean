@@ -281,6 +281,7 @@ private theorem sqrt_mul_dihYPerm1_le_pade {x : Fin 6 → ℝ}
 
 /-! ## 2. Exact Target & Fold Soundness of `mkQPadeCFNodes` -/
 
+/-- Padé bound target for the corner-flattening derivative comparison. -/
 noncomputable def qPadeCFTarget (x : Fin 6 → ℝ) : ℝ :=
   let diffC (k : Fin 6) : ℝ := restDerivCoef cfgXll k x * x 1 - restDerivCoef cfgXll 1 x * x k
   let upsA := upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5)

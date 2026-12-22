@@ -311,9 +311,11 @@ theorem checkPruneKnownPfsqS7FastK_eq (eff fsq t q r5 r6 hOcc pfsq : Nat) :
   unfold checkPruneKnownPfsqS7FastK checkPruneKnownPfsqS7K
   rw [minVertexWeightS7FastK_eq]
 
+/-- Relate the optimized S7A table to the certificate specification's state map. -/
 def TblInvS7A (t : TblS7A) (m : StaticCertMap) : Prop :=
   ∀ s, tblS7AGet t s = m.get s
 
+/-- Depth-indexed well-formedness for the four-way certificate map. -/
 def Map4Wf : Nat → Map4S7A → Prop
   | 0, .leaf _ => True
   | 0, .empty => True
@@ -957,6 +959,7 @@ theorem checkContactsKilledRevS7A_eq (ctx : SplitCtxS7A) (C : List Nat) (fsqk ef
     · have hlt : Nat.blt (natGet C ci) ctx.P.nv = false := by cases hb : Nat.blt (natGet C ci) ctx.P.nv; rfl; exfalso; have := Nat.blt_eq.mp hb; have := Nat.ble_eq.mp hble; omega
       simp only [hlt, Bool.false_eq_true, ↓reduceIte, hnil, Bool.or_false]
 
+/-- Build the four-bit mask for the two closed and two open child cases. -/
 noncomputable def kMask4Bits (a0c a0o a1c a1o : Bool) : Nat :=
   Bool.rec (Bool.rec (Nat.lor (Nat.lor (Bool.rec 0 3 a0c) (Bool.rec 0 12 a0o))
     (Nat.lor (Bool.rec 0 10 a1c) (Bool.rec 0 5 a1o))) 15 (Bool.rec false a1o a1c)) 15 (Bool.rec false a0o a0c)

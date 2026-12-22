@@ -26,17 +26,25 @@ M25CheckCore) -/
 
 namespace Kepler.Text.LP.M3.Core
 
+/-- Rotate the face cycle by one position. -/
 def rot1 : List Nat → List Nat
   | [] => []
   | x :: t => t ++ [x]
 
+/-- List the oriented darts joining consecutive vertices of a face cycle. -/
 def listPairs (f : List Nat) : List (Nat × Nat) := f.zip (rot1 f)
 
+/-- An oriented edge, its face and its neighbors in the face cycle. -/
 structure DartInfo where
+  /-- Oriented dart at the current face position. -/
   d : Nat × Nat
+  /-- Index of the incident face. -/
   fi : Nat
+  /-- Length of the face boundary cycle. -/
   flen : Nat
+  /-- Next oriented dart in the face cycle. -/
   nextD : Nat × Nat
+  /-- Previous oriented dart in the face cycle. -/
   prevD : Nat × Nat
 
 end Kepler.Text.LP.M3.Core
@@ -59,41 +67,52 @@ namespace Kepler.Text.LP.M25.Fleet.Core
 
 open Kepler.Text.LP.M3.Core
 
+/-- Compare labeled darts with their direction preserved. -/
 @[inline] def pairEq (a b : Nat × Nat) : Bool :=
   Nat.beq a.1 b.1 && Nat.beq a.2 b.2
 
+/-- Compare endpoint pairs in either orientation. -/
 @[inline] def upairEq (a b : Nat × Nat) : Bool :=
   (Nat.beq a.1 b.1 && Nat.beq a.2 b.2) || (Nat.beq a.1 b.2 && Nat.beq a.2 b.1)
 
+/-- Test membership in a list of undirected endpoint pairs. -/
 def inPairs (ps : List (Nat × Nat)) (d : Nat × Nat) : Bool :=
   ps.any (fun p => upairEq p d)
 
+/-- Test membership in a list of oriented darts. -/
 def inDarts (ds : List (Nat × Nat)) (d : Nat × Nat) : Bool :=
   ds.any (fun x => pairEq x d)
 
+/-- Concatenate the oriented darts of all faces. -/
 def listOfDartsCore (L : List (List Nat)) : List (Nat × Nat) :=
   (L.map listPairs).flatten
 
+/-- Read the oriented dart cycle of the face containing the given dart. -/
 def findFaceDartsCore (L : List (List Nat)) (d : Nat × Nat) : List (Nat × Nat) :=
   listPairs ((L.find? fun l => inDarts (listPairs l) d).getD [])
 
+/-- Search for the dart from the supplied offset in the cycle. -/
 def idxOfDartAux (d : Nat × Nat) : Nat → List (Nat × Nat) → Nat
   | i, [] => i
   | i, x :: xs => if pairEq x d then i else idxOfDartAux d (Nat.add i 1) xs
 
+/-- Find the preceding dart in cyclic order. -/
 def prevElCore (s : List (Nat × Nat)) (x : Nat × Nat) : Nat × Nat :=
   if !inDarts s x then x
   else
     let i := idxOfDartAux x 0 s
     if Nat.beq i 0 then s.getLastD x else s.getD (Nat.sub i 1) x
 
+/-- Find the succeeding dart in cyclic order. -/
 def nextElCore (s : List (Nat × Nat)) (x : Nat × Nat) : Nat × Nat :=
   let i := idxOfDartAux x 0 s
   if Nat.beq i (Nat.sub s.length 1) then s.headD x else s.getD (Nat.add i 1) x
 
+/-- Find a dart's successor in its face. -/
 def fListCore (L : List (List Nat)) (d : Nat × Nat) : Nat × Nat :=
   nextElCore (findFaceDartsCore L d) d
 
+/-- Rotate a list to start at the specified offset. -/
 def u2rotLCore (l : List Nat) (k : Nat) : List Nat :=
   match l with
   | [] => []
@@ -101,6 +120,7 @@ def u2rotLCore (l : List Nat) (k : Nat) : List Nat :=
       let m := Nat.mod k l.length
       l.drop m ++ l.take m
 
+/-- Replace the face at a dart by the two cycles cut off by its diagonal. -/
 def u2splitFacesAtCore : List (List Nat) → Nat × Nat → List (List Nat)
   | [], _ => []
   | f :: rest, d =>
@@ -112,6 +132,7 @@ def u2splitFacesAtCore : List (List Nat) → Nat × Nat → List (List Nat)
         else rf.take 3 :: (rf.headD 0 :: rf.drop 2) :: rest
       else f :: u2splitFacesAtCore rest d
 
+/-- Update the face flags when a split introduces two new faces. -/
 def splitOldFlagsCore : List (List Nat) → List Bool → Nat × Nat → List Bool
   | [], _, _ => []
   | f :: rest, b :: bs, d =>
@@ -122,38 +143,54 @@ def splitOldFlagsCore : List (List Nat) → List Bool → Nat × Nat → List Bo
       else b :: splitOldFlagsCore rest bs d
   | _, [], _ => []
 
+/-- Face cycles and constraints accumulated along a graph splitting path. -/
 structure PathState where
+  /-- Face cycles at the current certificate branch. -/
   faces : List (List Nat)
+  /-- Flags recording the old faces in face-list order. -/
   oldFlags : List Bool
+  /-- Pairs of vertices carrying a flat edge constraint. -/
   flatEdges : List (Nat × Nat)
+  /-- Pairs of vertices carrying a superflat edge constraint. -/
   supEdges : List (Nat × Nat)
+  /-- Pairs with a distance lower bound of three. -/
   ge3Pairs : List (Nat × Nat)
+  /-- Pairs with a distance lower bound of the square root of eight. -/
   geS8Pairs : List (Nat × Nat)
+  /-- Quadrilateral configurations retained for diagonal and apex guards. -/
   quad23s : List (Nat × Nat × Nat × Nat)
 
+/-- Initialize the branch state from the original face list. -/
 def PathState.root (faces : List (List Nat)) : PathState :=
   ⟨faces, faces.map (fun _ => true), [], [], [], [], []⟩
 
+/-- Return the superflat, flat, or standard class code of an edge. -/
 @[inline] def edgeClass (ps : PathState) (d : Nat × Nat) : Nat :=
   if inPairs ps.supEdges d then 2
   else if inPairs ps.flatEdges d then 1
   else 0
 
+/-- Check that the dart belongs to a face left unchanged by splits. -/
 def isOldFaceAtDart (ps : PathState) (d : Nat × Nat) : Bool :=
-  let rec go : List (List Nat) → List Bool → Bool
+  let rec
+    /-- Read the old-face flag at the first face containing the specified dart. -/
+    go : List (List Nat) → List Bool → Bool
     | [], _ => false
     | f :: fs, b :: bs => if inDarts (listPairs f) d then b else go fs bs
     | _, [] => false
   go ps.faces ps.oldFlags
 
+/-- Check whether a dart's edge is a recorded quadrilateral diagonal. -/
 def isQuad23Diag (ps : PathState) (d : Nat × Nat) : Bool :=
   ps.quad23s.any (fun q => upairEq (q.1, q.2.2.1) d)
 
+/-- Check the two successive darts for a recorded quadrilateral apex. -/
 def isQuad23Apex (ps : PathState) (d nextD : Nat × Nat) : Bool :=
   ps.quad23s.any (fun q =>
     (pairEq d (q.2.1, q.2.2.1) && pairEq nextD (q.2.2.1, q.1)) ||
     (pairEq d (q.2.2.2, q.1) && pairEq nextD (q.1, q.2.2.1)))
 
+/-- Check standard edges and the lower length bound of three on both diagonals. -/
 def isQuad4Face (ps : PathState) (f : List Nat) : Bool :=
   match f with
   | [a, b, c, e] =>
@@ -165,6 +202,7 @@ def isQuad4Face (ps : PathState) (f : List Nat) : Bool :=
       inPairs ps.ge3Pairs (b, e)
   | _ => false
 
+/-- Check the quadrilateral length and edge-class guards from the pentagon split. -/
 def isPent1Face (ps : PathState) (d : Nat × Nat) (dinfo : DartInfo) (f : List Nat) : Bool :=
   match f with
   | [a, b, c, e] =>
@@ -176,6 +214,8 @@ def isPent1Face (ps : PathState) (d : Nat × Nat) (dinfo : DartInfo) (f : List N
       Nat.beq (edgeClass ps (dinfo.nextD.2, dinfo.prevD.1)) 0
   | _ => false
 
+/-- Check a pentagon with standard edges and all diagonals bounded below by square root of
+eight. -/
 def isPent0Face (ps : PathState) (f : List Nat) : Bool :=
   match f with
   | [a, b, c, e, g] =>
@@ -191,6 +231,7 @@ def isPent0Face (ps : PathState) (f : List Nat) : Bool :=
       inPairs ps.geS8Pairs (g, b)
   | _ => false
 
+/-- Update the face cycles and edge information for the selected quadrilateral child. -/
 def PathState.stepQuad (ps : PathState) (v0 v1 v2 v3 kid : Nat) : PathState :=
   match kid with
   | 0 => { ps with
@@ -217,6 +258,7 @@ def PathState.stepQuad (ps : PathState) (v0 v1 v2 v3 kid : Nat) : PathState :=
       ge3Pairs := (v0, v2) :: (v1, v3) :: ps.ge3Pairs
       geS8Pairs := (v0, v2) :: (v1, v3) :: ps.geS8Pairs }
 
+/-- Update the face cycles and edge information for the selected pentagonal child. -/
 def PathState.stepPent (ps : PathState) (v0 v1 v2 v3 v4 kid : Nat) : PathState :=
   match kid with
   | 0 => { ps with
@@ -282,6 +324,7 @@ def PathState.stepPent (ps : PathState) (v0 v1 v2 v3 v4 kid : Nat) : PathState :
         oldFlags := splitOldFlagsCore f1 o1 (v2, v3)
         flatEdges := (v4, v1) :: (v1, v3) :: ps.flatEdges }
 
+/-- Check the vertex order, incidence data, and guards of a quadrilateral split. -/
 def checkQuadNode (ps : PathState) (v0 v1 v2 v3 : Nat) : Bool :=
   let L := ps.faces
   let ds := listOfDartsCore L
@@ -300,6 +343,7 @@ def checkQuadNode (ps : PathState) (v0 v1 v2 v3 : Nat) : Bool :=
   isOldFaceAtDart ps (v2, v3) &&
   isOldFaceAtDart ps (v3, v0)
 
+/-- Check the second cut in a pentagonal split against the first cut's face list. -/
 def checkPentCut2 (L : List (List Nat)) (d1 d2 p1 p2 p3 : Nat × Nat) : Bool :=
   let L1 := u2splitFacesAtCore L d1
   let f2 := findFaceDartsCore L1 d2
@@ -311,6 +355,7 @@ def checkPentCut2 (L : List (List Nat)) (d1 d2 p1 p2 p3 : Nat × Nat) : Bool :=
   pairEq (prevElCore fp1 p1) p2 &&
   pairEq (prevElCore fp2 p2) p3
 
+/-- Check the face cycle and all cut data needed by a pentagonal split. -/
 def checkPentNode (ps : PathState) (v0 v1 v2 v3 v4 : Nat) : Bool :=
   let L := ps.faces
   let ds := listOfDartsCore L
@@ -529,6 +574,7 @@ private theorem root_dart_mem_estd {st : LpGeoState} (hstd : st.std = true)
   rw [st.ctx.hgdec, st.hE_std hstd] at hd1
   exact hd1
 
+/-- Relate an unchanged face, its edges, and its geometric coordinates to the root state. -/
 def UntouchedFaceInv (st0 st : LpGeoState) (fL : List Nat) : Prop :=
   fL ∈ st0.ctx.L ∧
   (∀ d ∈ Kepler.Assembly.listPairs fL,

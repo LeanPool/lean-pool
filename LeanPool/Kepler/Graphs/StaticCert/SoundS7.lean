@@ -840,9 +840,11 @@ theorem staticPeel_step_effS7 {maxFace : ℕ} {P : PeelState}
 
 /-! ## §6 Stack Machine Invariant & `checkPackedStaticDagS7_sound` -/
 
+/-- Every state stored in the certificate table is backed by the S7 soundness predicate. -/
 def AllCertTableS7 (maxFace : ℕ) (arch : List (List (List ℕ))) (tbl : StaticCertMap) : Prop :=
   ∀ slot Q, tbl.get slot = some Q → CertifiedS7 maxFace arch Q
 
+/-- Each frame on the S7 replay stack satisfies the completion invariant. -/
 def StackAllDoneS7 (maxFace : ℕ) (arch : List (List (List ℕ))) : List StaticDagFrame → Prop
   | [] => True
   | .todo P :: rest => CertifiedS7 maxFace arch P ∧ StackAllDoneS7 maxFace arch rest

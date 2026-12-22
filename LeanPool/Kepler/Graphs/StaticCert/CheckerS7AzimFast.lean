@@ -37,10 +37,12 @@ namespace Kepler.Graphs.StaticCert
 
 /-! ## §1 Shared Closed-Form Multiplier & Open-Hole Fast Helpers -/
 
+/-- Packed word with one in the lowest bit of each of the requested 64-bit slots. -/
 noncomputable def azRep64 : Nat → Nat
   | 0 => 0
   | n + 1 => Nat.add 1 (Nat.shiftLeft (azRep64 n) 64)
 
+/-- Eliminate one column, skipping the multiplication when both coefficients vanish. -/
 noncomputable def azCloseOneFast (lo hi : Nat) (hasHi : Bool) (dShift : Nat)
     (aP aN gp gn : Nat) (cont : Nat → Nat → Nat → Nat → Bool) : Bool :=
   let pos := Nat.land aP azMask64
@@ -57,6 +59,7 @@ noncomputable def azCloseOneFast (lo hi : Nat) (hasHi : Bool) (dShift : Nat)
     (cont aP' aN' gp gn)
     (Nat.beq pos 0 && Nat.beq neg 0)
 
+/-- Eliminate a block with common variable bounds, skipping an all-zero remainder. -/
 noncomputable def azCloseConstFast (n lo hi : Nat) (hasHi : Bool) (dShift : Nat) :
     Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Bool
   | aP, aN, gp, gn, cont =>
@@ -69,6 +72,7 @@ noncomputable def azCloseConstFast (n lo hi : Nat) (hasHi : Bool) (dShift : Nat)
         (cont 0 0 gp gn)
         (Nat.beq dShift 0 && Nat.beq aP 0 && Nat.beq aN 0)
 
+/-- Eliminate closed-face score coefficients using their face-size bounds. -/
 noncomputable def azCloseTauFFast (dShift : Nat) :
     List (List Nat) → Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Bool
   | [], aP, aN, gp, gn, cont => cont aP aN gp gn
@@ -76,6 +80,7 @@ noncomputable def azCloseTauFFast (dShift : Nat) :
     azCloseOneFast (azFaceLoSC (listLenAux f 0)) azTgtSC true dShift aP aN gp gn fun aP' aN' gp' gn' =>
       azCloseTauFFast dShift fs aP' aN' gp' gn' cont
 
+/-- Eliminate closed-face dart coefficients with bounds matched to face size. -/
 noncomputable def azCloseFaceDartsFast (isR : Bool) :
     List (List Nat) → Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Bool
   | [], aP, aN, gp, gn, cont => cont aP aN gp gn
@@ -89,6 +94,7 @@ noncomputable def azCloseFaceDartsFast (isR : Bool) :
     azCloseConstFast k lo hi true 0 aP aN gp gn fun aP' aN' gp' gn' =>
       azCloseFaceDartsFast isR fs aP' aN' gp' gn' cont
 
+/-- Check coefficient totals and close the open-hole tableau by variable blocks. -/
 noncomputable def azFinishFast (P : PeelState) (m : AzMeta) (D aP aN tP tN gp gn : Nat) : Bool :=
   Bool.rec false
     (let dShift := Nat.mul D azSC
@@ -107,12 +113,15 @@ noncomputable def azFinishFast (P : PeelState) (m : AzMeta) (D aP aN tP tN gp gn
 
 /-! ## §2 Single-`Nat` Bit-Packed Vertex Masks & Counters (Open Path) -/
 
+/-- Read a vertex-specific slot of the packed incidence mask. -/
 @[inline] noncomputable def azGetSlice (p v s mask : Nat) : Nat :=
   Nat.land (Nat.shiftRight p (Nat.mul v s)) mask
 
+/-- Read the nine-bit incidence count for a vertex. -/
 @[inline] noncomputable def azGetCnt (p v : Nat) : Nat :=
   Nat.land (Nat.shiftRight p (Nat.mul v 9)) 511
 
+/-- Add dart slots to the incidence masks and increment the vertex counts. -/
 noncomputable def azPackDarts (col sM : Nat) :
     List Nat → Nat → Nat → (Nat → Nat → Bool) → Bool
   | [], dM, aC, cont => cont dM aC
@@ -122,6 +131,7 @@ noncomputable def azPackDarts (col sM : Nat) :
       (Nat.add aC (Nat.shiftLeft 1 (Nat.mul u 9)))
       cont
 
+/-- Pack each distinct face vertex once into the score mask and counters. -/
 noncomputable def azPackTauDedup (col sT sTF : Nat) (isTri isTQ : Bool) :
     List Nat → List Nat → Nat → Nat → Nat → Nat → Nat → Nat →
     (Nat → Nat → Nat → Nat → Nat → Nat → Bool) → Bool
@@ -140,6 +150,7 @@ noncomputable def azPackTauDedup (col sT sTF : Nat) (isTri isTQ : Bool) :
       (azPackTauDedup col sT sTF isTri isTQ us seen tM tC triM triC tqM tqC cont)
       (natContains u seen)
 
+/-- Pack each distinct open-boundary vertex once into the score mask. -/
 noncomputable def azPackHoleTauDedup (col sT : Nat) :
     List Nat → List Nat → Nat → Nat → (Nat → Nat → Bool) → Bool
   | [], _, tM, tC, cont => cont tM tC
@@ -152,6 +163,7 @@ noncomputable def azPackHoleTauDedup (col sT : Nat) :
       (azPackHoleTauDedup col sT us seen tM tC cont)
       (natContains u seen)
 
+/-- Build the vertex masks and incidence counts for the closed-face columns. -/
 noncomputable def azPackFinals (sF sT sTF : Nat) :
     List (List Nat) → List Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat →
     (Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool) → Bool
@@ -167,6 +179,7 @@ noncomputable def azPackFinals (sF sT sTF : Nat) :
       azPackTauDedup fi sT sTF isTri isTQ f [] tM tC triM triC tqM tqC fun tM tC triM triC tqM tqC =>
         azPackFinals sF sT sTF fs offs (Nat.add fi 1) fM aC tM tC triM triC tqM tqC cont
 
+/-- Build the vertex masks and incidence counts for the open-face columns. -/
 noncomputable def azPackHoles (nf sH sT : Nat) :
     List (List Nat) → List Nat → Nat → Nat → Nat → Nat → Nat →
     (Nat → Nat → Nat → Nat → Bool) → Bool
@@ -179,14 +192,17 @@ noncomputable def azPackHoles (nf sH sT : Nat) :
 
 /-! ## §3 True Closed-Only Fast Kernel (`P.holes = []`, Flat Args + Zero-`AzCS` CPS Closers) -/
 
+/-- Packed bit offset of an unordered vertex pair in the edge columns. -/
 @[inline] noncomputable def azEIdx64 (u v : Nat) : Nat :=
   Bool.casesOn (Nat.ble u v)
     (Nat.add (Nat.shiftLeft (Nat.mul u (Nat.sub u 1)) 5) (Nat.shiftLeft v 6))
     (Nat.add (Nat.shiftLeft (Nat.mul v (Nat.sub v 1)) 5) (Nat.shiftLeft u 6))
 
+/-- Increment one of the four face-size counters in the packed vertex word. -/
 noncomputable def azVCAdd (vcPack v shift : Nat) : Nat :=
   Nat.add vcPack (Nat.shiftLeft 1 (Nat.add (Nat.shiftLeft v 5) shift))
 
+/-- Read the four eight-bit incident-face counts for the vertex. -/
 noncomputable def azGetVCC (vcPack v : Nat) : VCountP :=
   let b := Nat.shiftRight vcPack (Nat.shiftLeft v 5)
   ⟨Nat.land b 255,
@@ -194,9 +210,11 @@ noncomputable def azGetVCC (vcPack v : Nat) : VCountP :=
    Nat.land (Nat.shiftRight b 16) 255,
    Nat.land (Nat.shiftRight b 24) 255⟩
 
+/-- Increment an incident-face count only for a previously unseen vertex in the cycle. -/
 @[inline] noncomputable def azVCAddIf (dup : Bool) (vcPack v shift : Nat) : Nat :=
   Bool.casesOn dup (azVCAdd vcPack v shift) vcPack
 
+/-- Pack the closed face table and accumulate dart, score and vertex counts. -/
 noncomputable def azScanFinalsC : List (List Nat) → Nat → Nat → Nat → Nat → Nat → Nat × Nat × Nat × Nat × Nat
   | [], fi, nd, fsq, fTbl, vcPack => (fi, nd, fsq, fTbl, vcPack)
   | f :: fs, fi, nd, fsq, fTbl, vcPack =>
@@ -239,10 +257,12 @@ noncomputable def azScanFinalsC : List (List Nat) → Nat → Nat → Nat → Na
        azScanFinalsC fs (Nat.add fi 1) (Nat.add nd 6) (Nat.add fsq 7120) (Nat.add fTbl (Nat.shiftLeft fe fi64)) vc1)
     fun _ _ => fb
 
+/-- Add a single oriented dart to the packed vertex mask and count. -/
 @[inline] noncomputable def azAddDartC (sF : Nat) (u col64 fM aC : Nat) : Nat × Nat :=
   (Nat.add fM (Nat.shiftLeft 1 (Nat.add (Nat.mul u sF) col64)),
    Nat.add aC (Nat.shiftLeft 1 (Nat.mul u 9)))
 
+/-- Add the face score column once per vertex using a packed seen mask. -/
 @[inline] noncomputable def azAddTau1C (sT : Nat) (u fi64 seen tM tC : Nat) : Nat × Nat × Nat :=
   let bit := Nat.shiftLeft 1 u
   Bool.casesOn (Nat.beq (Nat.land seen bit) 0)
@@ -251,6 +271,7 @@ noncomputable def azScanFinalsC : List (List Nat) → Nat → Nat → Nat → Na
      Nat.add tM (Nat.shiftLeft 1 (Nat.add (Nat.mul u sT) fi64)),
      Nat.add tC (Nat.shiftLeft 1 (Nat.mul u 9)))
 
+/-- Construct packed dart and score incidence masks for a closed map. -/
 noncomputable def azPackMasksC (sF sT : Nat) :
     List (List Nat) → Nat → Nat → Nat → Nat → Nat → Nat → Nat × Nat × Nat × Nat
   | [], _, _, fM, aC, tM, tC => (fM, aC, tM, tC)
@@ -313,12 +334,16 @@ noncomputable def azPackMasksC (sF sT : Nat) :
 
 /-! ## §3b Shared Exact Closed-Vertex Weight Tables & Zero-Tuple CPS Closed Checker -/
 
+/-- Packed sixteen-bit score bounds for vertices incident only to triangles and quadrilaterals. -/
 noncomputable def tblLeg16S7A : Nat := nat_lit 150177580443695892808547322916375825249392334408628712626465504460106997189609246406776011784877990365473310242819856083954965423397541688437630767630663576026613423829715028453539900248142664605513344585524246447928733763795008395225185487249545614637280106458212736018937782982224367710256178
+/-- Packed score entries for supported closed vertex types meeting larger faces. -/
 noncomputable def tblExactRS7A : Nat := nat_lit 24268870533478439653816241239385502114210725565661378694213384155536999933809272707387627641040206382992443854138020921136799912125518871264347811740929663030407771960329758073398217377418161221412061877913750252356991592935759730264267856083967810710517393593655626221218453968187742698562531810958138269805784677340496721882469009037295195582416308125197957854547366424423101688714296403835003685371558958994715395442034744829172310479597379663792429209624200118485585122013829549421535840658548036556556094138160198042677558162626285841251669293270430986441311058622529465046706086854530685811172393397657201841156789733038224375210780353285146062185394205227476893662725784733750975804135935613868538254610735029377715899110604668928
+/-- Read the closed vertex score bound when there are no pentagonal or hexagonal faces. -/
 @[inline] noncomputable def sqV0FastS7A (t q : Nat) : Nat :=
   Bool.rec (motive := fun _ => Nat) (nat_lit 15410) (Bool.rec (motive := fun _ => Nat) (nat_lit 15410)
     (Nat.land (Nat.shiftRight tblLeg16S7A (Nat.shiftLeft (Nat.add (Nat.shiftLeft t (nat_lit 3)) q) (nat_lit 4))) (nat_lit 65535))
     (Nat.ble q (nat_lit 4))) (Nat.ble t (nat_lit 7))
+/-- Evaluate the closed vertex score bound with pentagonal or hexagonal incidences. -/
 @[inline] noncomputable def sqExactRFastS7A (t q r5 r6 r deg : Nat) : Nat :=
   Bool.rec (motive := fun _ => Nat) (nat_lit 15410) (Bool.rec (motive := fun _ => Nat)
     (Bool.rec (motive := fun _ => Nat) (Nat.add (Nat.add (Nat.mul (nat_lit 2058) q) (Nat.mul (nat_lit 4819) r5)) (Nat.mul (nat_lit 7120) r6))
@@ -334,15 +359,21 @@ noncomputable def tblExactRS7A : Nat := nat_lit 24268870533478439653816241239385
     (Bool.rec (motive := fun _ => Nat) (nat_lit 15410) (Bool.rec (motive := fun _ => Nat) (nat_lit 13415) (nat_lit 12160) (Nat.beq r6 (nat_lit 0)))
       (Bool.rec (motive := fun _ => Bool) false (Bool.rec (motive := fun _ => Bool) false (Nat.beq r (nat_lit 1)) (Nat.beq q (nat_lit 0))) (Nat.beq t (nat_lit 5))))
     (Nat.beq deg (nat_lit 6))) (Bool.rec (motive := fun _ => Bool) false (Nat.ble deg (nat_lit 6)) (Nat.ble (nat_lit 3) deg))
+/-- Evaluate the exact closed vertex score bound from its four face counts. -/
 @[inline] noncomputable def squanderVertexS7ExactFastK (t q r5 r6 : Nat) : Nat :=
   let r := Nat.add r5 r6
   Bool.rec (motive := fun _ => Nat) (sqExactRFastS7A t q r5 r6 r (Nat.add (Nat.add t q) r)) (sqV0FastS7A t q) (Nat.beq r (nat_lit 0))
 
+/-- Mask selecting the low 192 bits of a packed accumulator. -/
 def azMask192 : Nat := 6277101735386680763835789423207666416102355444464034512895
+/-- Mask selecting the low 256 bits of a packed accumulator. -/
 def azMask256 : Nat := 115792089237316195423570985008687907853269984665640564039457584007913129639935
+/-- Mask selecting the low 320 bits of a packed accumulator. -/
 def azMask320 : Nat := 2135987035920910082395021706169552114602704522356652769947041607822219725780640550022962086936575
+/-- Mask selecting the low 384 bits of a packed accumulator. -/
 def azMask384 : Nat := 39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306815
 
+/-- Pass the packed closed face table and incidence counts to the continuation. -/
 noncomputable def azScanFinalsU (fs : List (List Nat)) :
     Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Bool :=
   List.rec (motive := fun _ => Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Bool)
@@ -379,6 +410,7 @@ noncomputable def azScanFinalsU (fs : List (List Nat)) :
          ih (Nat.add fi 1) (Nat.add nd 6) (Nat.add fTbl (Nat.shiftLeft fe fi64)) vc1 k)
       fun _ _ => fb) fs
 
+/-- Pass the closed face dart and score masks and counters to the continuation. -/
 noncomputable def azPackMasksU (sF sT : Nat) (fs : List (List Nat)) :
     Nat → Nat → Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Bool :=
   List.rec (motive := fun _ => Nat → Nat → Nat → Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Bool)
@@ -446,6 +478,7 @@ noncomputable def azPackMasksU (sF sT : Nat) (fs : List (List Nat)) :
          ih (Nat.add fi64 64) (Nat.add off64 384) fM' aC' s6.2.1 s6.2.2 k)
       fun _ _ => fb) fs
 
+/-- Add one slot's signed coefficient difference to the appropriate magnitude accumulator. -/
 @[inline] noncomputable def azD1C (pos neg sp sn : Nat) (k : Nat → Nat → Bool) : Bool :=
   Bool.casesOn (Nat.beq pos neg)
     (Bool.casesOn (Nat.ble neg pos)
@@ -453,6 +486,7 @@ noncomputable def azPackMasksU (sF sT : Nat) (fs : List (List Nat)) :
       (k sp (Nat.add sn (Nat.sub pos neg))))
     (k sp sn)
 
+/-- Accumulate signed coefficient differences for a block of 3 columns. -/
 @[inline] noncomputable def azCl3C (aP aN sp sn : Nat) (k : Nat → Nat → Bool) : Bool :=
   azD1C (Nat.land aP azMask64) (Nat.land aN azMask64) sp sn fun sp sn =>
   let p1 := Nat.shiftRight aP 64; let n1 := Nat.shiftRight aN 64
@@ -461,6 +495,7 @@ noncomputable def azPackMasksU (sF sT : Nat) (fs : List (List Nat)) :
      azD1C (Nat.shiftRight p1 64) (Nat.shiftRight n1 64) sp sn k)
     (k sp sn)
 
+/-- Accumulate signed coefficient differences for a block of 4 columns. -/
 @[inline] noncomputable def azCl4C (aP aN sp sn : Nat) (k : Nat → Nat → Bool) : Bool :=
   Bool.casesOn (Nat.beq aP aN)
     (azD1C (Nat.land aP azMask64) (Nat.land aN azMask64) sp sn fun sp sn =>
@@ -475,16 +510,19 @@ noncomputable def azPackMasksU (sF sT : Nat) (fs : List (List Nat)) :
        (k sp sn))
     (k sp sn)
 
+/-- Accumulate signed coefficient differences for a block of 5 columns. -/
 @[inline] noncomputable def azCl5C (aP aN sp sn : Nat) (k : Nat → Nat → Bool) : Bool :=
   azCl4C (Nat.land aP azMask256) (Nat.land aN azMask256) sp sn fun sp sn =>
   azD1C (Nat.shiftRight aP 256) (Nat.shiftRight aN 256) sp sn k
 
+/-- Accumulate signed coefficient differences for a block of 6 columns. -/
 @[inline] noncomputable def azCl6C (aP aN sp sn : Nat) (k : Nat → Nat → Bool) : Bool :=
   azCl4C (Nat.land aP azMask256) (Nat.land aN azMask256) sp sn fun sp sn =>
   let p := Nat.shiftRight aP 256; let n := Nat.shiftRight aN 256
   azD1C (Nat.land p azMask64) (Nat.land n azMask64) sp sn fun sp sn =>
   azD1C (Nat.shiftRight p 64) (Nat.shiftRight n 64) sp sn k
 
+/-- Sum signed coefficient differences in blocks of four equally bounded columns. -/
 @[inline] noncomputable def azCloseConstSumD4 (n aP aN : Nat) (k : Nat → Nat → Bool) : Bool :=
   Nat.rec (motive := fun _ => Nat → Nat → Nat → Nat → Bool)
     (fun p nv sp sn =>
@@ -503,6 +541,7 @@ noncomputable def azPackMasksU (sF sT : Nat) (fs : List (List Nat)) :
         (k sp sn))
     (Nat.shiftRight n 2) aP aN 0 0
 
+/-- Close the score columns using the face table and collect the common upper-bound terms. -/
 @[inline] noncomputable def azCloseTauFD4 (dSh nf fTbl aP aN gp gn : Nat) (k : Nat → Nat → Bool) : Bool :=
   Nat.rec (motive := fun _ => Nat → Nat → Nat → Nat → Nat → Bool)
     (fun _ _ _ gp sPos => k gp (Nat.add gn (Nat.mul sPos azTgtSC)))
@@ -516,6 +555,7 @@ noncomputable def azPackMasksU (sF sT : Nat) (fs : List (List Nat)) :
         (ih (Nat.shiftRight ft 64) (Nat.shiftRight p 64) (Nat.shiftRight nv 64) gp sPos))
     nf fTbl aP aN gp 0
 
+/-- Close dart columns and aggregate signed coefficients by face-size class. -/
 @[inline] noncomputable def azCloseDartsD4 (isR : Bool) (nf fTbl aP aN gp gn : Nat) (k : Nat → Nat → Bool) : Bool :=
   let hi3 := Bool.casesOn isR 1893000 2226000
   let hiN := Bool.casesOn isR 3141593 3693000
@@ -550,6 +590,7 @@ noncomputable def azPackMasksU (sF sT : Nat) (fs : List (List Nat)) :
            (Nat.add (Nat.add gn (Nat.mul sP3 hi3)) (Nat.mul sPN hiN))))
     nf fTbl aP aN 0 0 0 0
 
+/-- Close the fully placed tableau using packed column blocks and check the contradiction. -/
 noncomputable def azFinishClosed (D dSh nf nv ne fTbl aP aN tP tN gp gn : Nat) : Bool :=
   Bool.casesOn (Nat.ble (Nat.succ tP) azLim64 && Nat.ble (Nat.succ tN) azLim64) false
     (let bT := Nat.shiftLeft nf 6; let mT := Nat.sub (Nat.shiftLeft 1 bT) 1
@@ -568,6 +609,7 @@ noncomputable def azFinishClosed (D dSh nf nv ne fTbl aP aN tP tN gp gn : Nat) :
         azCloseDartsD4 true nf fTbl rP3 rN3 gp3 gn3 fun gp4 gn4 =>
         Nat.ble (Nat.add gn4 (Nat.mul (Nat.mul azTgtSC D) azSC)) gp4))
 
+/-- Accumulate the score columns of incident faces selected by the face-type test. -/
 noncomputable def azSumFaceMatchC (nf fTbl targetV : Nat) (isTQ : Bool) (c : Nat)
     (k : Nat → Nat → Bool) : Bool :=
   Nat.rec (motive := fun _ => Nat → Nat → Nat → Nat → Bool)
@@ -596,6 +638,7 @@ noncomputable def azSumFaceMatchC (nf fTbl targetV : Nat) (isTQ : Bool) (c : Nat
         (ih (Nat.add fi 1) (Nat.shiftRight ft 64) (Nat.add acc (Nat.shiftLeft c (Nat.shiftLeft fi 6))) (Nat.add cnt 1)))
     nf 0 fTbl 0 0
 
+/-- Apply a vertex row in the packed tableau of a fully placed graph. -/
 noncomputable def azStepVertC (nf nv sF maskF sT maskT fTbl vcPack : Nat)
     (afB64 rfB64 yB64 fM aC tM tC kind arg mult c aP aN tP tN gp gn : Nat)
     (k : Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
@@ -635,6 +678,7 @@ noncomputable def azStepVertC (nf nv sF maskF sT maskT fTbl vcPack : Nat)
                (k (Nat.add aP (Nat.shiftLeft (Nat.mul mult 2120330) (Nat.add yB64 (Nat.shiftLeft arg 6)))) (Nat.add aN rm)
                   (Nat.add tP (Nat.mul mult 2120330)) (Nat.add tN (Nat.mul c cnt)) gp (Nat.add gn (Nat.mul mult 2042526000000)))))))
 
+/-- Apply face row seven or eight using the scaled pi-plus-s₀ bounds. -/
 noncomputable def azStepFace78C (nf fTbl rfB64 kind arg mult c aP aN tP tN gp gn : Nat)
     (k : Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
   Bool.casesOn (Nat.blt arg nf) false
@@ -647,6 +691,7 @@ noncomputable def azStepFace78C (nf fTbl rfB64 kind arg mult c aP aN tP tN gp gn
        (k (Nat.add aP (Nat.shiftLeft c (Nat.shiftLeft arg 6))) (Nat.add aN rng) (Nat.add tP c) (Nat.add tN tr) gp (Nat.add gn (Nat.mul mult (Nat.mul (Nat.sub fk 2) 3692879000000))))
        (k (Nat.add aP rng) (Nat.add aN (Nat.shiftLeft c (Nat.shiftLeft arg 6))) (Nat.add tP tr) (Nat.add tN c) (Nat.add gp (Nat.mul mult (Nat.mul (Nat.sub fk 2) 3692878000000))) gn))
 
+/-- Apply a face-dart certificate row with kind between nine and fifteen. -/
 noncomputable def azStepDart9_15C (fTbl afB64 rfB64 yB64 eB64 kind arg mult c aP aN tP tN gp gn : Nat)
     (k : Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
   let fi := Nat.shiftRight arg 3; let j := Nat.land arg 7
@@ -694,6 +739,7 @@ noncomputable def azStepDart9_15C (fTbl afB64 rfB64 yB64 eB64 kind arg mult c aP
           k (Nat.add aP (Nat.shiftLeft c rc64)) (Nat.add (Nat.add aN (Nat.shiftLeft c ac64)) (Nat.shiftLeft cclo (Nat.add yB64 (Nat.shiftLeft v 6)))) (Nat.add tP c) (Nat.add tN (Nat.add c cclo)) gp (Nat.add gn (Nat.mul mult rhs))))
        (Bool.casesOn (Nat.beq fk 3) false (k (Nat.add (Nat.add aP (Nat.shiftLeft c (Nat.shiftLeft fi 6))) (Nat.shiftLeft (Nat.mul mult 626000) ac64)) aN (Nat.add tP (Nat.mul mult 1626000)) tN (Nat.add gp (Nat.mul mult 770000000000)) gn)))
 
+/-- Apply a face-dart certificate row with kind between sixteen and eighteen. -/
 noncomputable def azStepDart16_18C (fTbl afB64 yB64 eB64 kind arg mult c aP aN tP tN gp gn : Nat)
     (k : Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
   let fi := Nat.shiftRight arg 3; let j := Nat.land arg 7
@@ -745,6 +791,7 @@ noncomputable def azRunStreamClosed (nf nv : Nat)
         (azFinishClosed D dSh nf nv ne fTbl aP aN tP tN gp gn))
     fuel st0 0 0 0 0 0 0
 
+/-- Verify an azimuth and score pruning certificate for a graph with all faces placed. -/
 noncomputable def pruneAzimTauS7AClosed (_maxFace : Nat) (P : PeelState) (D mb stream : Nat) : Bool :=
   azScanFinalsU P.finals 0 0 0 0 fun nf nd fTbl vcPack =>
   let nv := P.nv
@@ -764,6 +811,7 @@ noncomputable def pruneAzimTauS7AClosed (_maxFace : Nat) (P : PeelState) (D mb s
 
 /-! ## §4 Open-Hole Fallback Runner (`P.holes ≠ []`) -/
 
+/-- Replay packed certificate rows using precomputed vertex incidence masks. -/
 noncomputable def azRunStreamFast (fuel : Nat) (P : PeelState) (m : AzMeta)
     (sF maskF sH maskH sT maskT sTF maskTF : Nat)
     (fM hM aC tM tC triM triC tqM tqC : Nat)
@@ -1069,6 +1117,7 @@ noncomputable def azRunStreamFast (fuel : Nat) (P : PeelState) (m : AzMeta)
     (azFinishFast P m D aP aN tP tN gp gn)
     (Nat.beq stream 0)
 
+/-- Verify an azimuth and score pruning certificate using the open-face column layout. -/
 noncomputable def pruneAzimTauS7AOpen (maxFace : Nat) (P : PeelState) (D mb stream : Nat) : Bool :=
   let m := azBuildMeta maxFace P
   let sF := Nat.shiftLeft m.nd 6

@@ -27,8 +27,10 @@ open Kepler.Geom Kepler.Text.Fan Set
 noncomputable instance (priority := 0) dartDecEq3 : DecidableEq (V3 × V3) :=
   fun a b => instDecidableEqProd a b
 
+/-- Forward orbit of a point under iteration of the map. -/
 def orbitF_p3 {α : Type*} (f : α → α) (x : α) : Set α := {y | ∃ n : ℕ, f^[n] x = y}
 
+/-- Select the next point by azimuth, breaking ties by projected distance. -/
 noncomputable def azimCycle_p3 (W : Set V3) (v w p : V3) : V3 := by
   classical
   exact if W ⊆ {p} then p
@@ -38,12 +40,15 @@ noncomputable def azimCycle_p3 (W : Set V3) (v w p : V3) : V3 := by
           azim v w p u = azim v w p q ∧
             ‖projection (u - v) (w - v)‖ ≤ ‖projection (q - v) (w - v)‖
 
+/-- Assert that the given positive iterate is the first identity iterate. -/
 def hasOrders_p3 {α : Type*} (f : α → α) (k : ℕ) : Prop :=
   (∀ i, 0 < i → i < k → ¬(f^[i] = id)) ∧ f^[k] = id
 
+/-- Assert that the forward orbit of every point of the set is the whole set. -/
 def cyclicOn_p3 {α : Type*} (f : α → α) (S : Set α) : Prop :=
   ∀ x ∈ S, S = {z | ∃ n : ℕ, z = f^[n] x}
 
+/-- Dihedral hypermap condition with two k-element face sides and involutory edge and node maps. -/
 def dih2k_p3 {α : Type*} [DecidableEq α] (H : Hypermap α) (k : ℕ) : Prop :=
   H.darts.card = 2 * k ∧
     (∀ x ∈ H.darts, (↑H.darts : Set α) = H.face x ∪ (H.nodeMap : α → α) '' H.face x) ∧
@@ -51,41 +56,51 @@ def dih2k_p3 {α : Type*} [DecidableEq α] (H : Hypermap α) (k : ℕ) : Prop :=
     hasOrders_p3 (H.edgeMap : α → α) 2 ∧
     hasOrders_p3 (H.nodeMap : α → α) 2
 
+/-- Set of neighbors of the given vertex in the unordered edge set. -/
 def EE_p3 {α : Type*} (v : α) (S : Set (Set α)) : Set α := {w | {v, w} ∈ S}
 
+/-- Ordered pairs of endpoints representing the edges. -/
 def ordPairs_p3 {α : Type*} (E : Set (Set α)) : Set (α × α) := {p | {p.1, p.2} ∈ E}
 
+/-- Degenerate darts used to represent isolated vertices. -/
 def selfPairs_p3 {α : Type*} (E : Set (Set α)) (V : Set α) : Set (α × α) :=
   {p | p.1 = p.2 ∧ p.1 ∈ V ∧ EE_p3 p.1 E = ∅}
 
+/-- Darts of the graph, with both orientations of each edge and one dart per isolated vertex. -/
 def dartsOfHyp_p3 {α : Type*} (E : Set (Set α)) (V : Set α) : Set (α × α) :=
   ordPairs_p3 E ∪ selfPairs_p3 E V
 
+/-- Edge map reversing the two vertices of a dart. -/
 noncomputable def eeOfHyp_p3 (_x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     V3 × V3 := by
   classical
   exact if d ∈ dartsOfHyp_p3 E V then (d.2, d.1) else d
 
 
+/-- Node map advancing to the next neighbor of the first vertex in azimuth order. -/
 noncomputable def nnOfHyp_p3 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     V3 × V3 := by
   classical
   exact if d ∈ dartsOfHyp_p3 E V then (d.1, azimCycle_p3 (EE_p3 d.1 E) x d.1 d.2) else d
 
 
+/-- Select a predecessor in the azimuth cycle, fixing the point for an empty neighbor set. -/
 noncomputable def ivsAzimCycle_p3 (W : Set V3) (v0 v w : V3) : V3 :=
   if W = ∅ then w else Classical.epsilon fun x => x ∈ W ∧ azimCycle_p3 W v0 v x = w
 
+/-- Face map obtained by reversing the dart and taking the inverse azimuth successor. -/
 noncomputable def ffOfHyp_p3 (x : V3) (V : Set V3) (E : Set (Set V3)) (d : V3 × V3) :
     V3 × V3 := by
   classical
   exact if d ∈ dartsOfHyp_p3 E V then (d.2, ivsAzimCycle_p3 (EE_p3 d.2 E) x d.2 d.1) else d
 
 
+/-- Tuple of fan darts and their edge, node and face maps. -/
 noncomputable def HYP_p3 (x : V3) (V : Set V3) (E : Set (Set V3)) :
     Set (V3 × V3) × ((V3 × V3 → V3 × V3) × ((V3 × V3 → V3 × V3) × (V3 × V3 → V3 × V3))) :=
   (dartsOfHyp_p3 E V, (eeOfHyp_p3 x V E, (nnOfHyp_p3 x V E, ffOfHyp_p3 x V E)))
 
+/-- A fan with a distinguished hypermap face satisfying the dihedral local structure. -/
 def localFan_p3 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) : Prop :=
   ∃ H : Hypermap (V3 × V3),
     (↑H.darts : Set (V3 × V3)) = dartsOfHyp_p3 E V ∧
@@ -96,10 +111,12 @@ def localFan_p3 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) : Prop :=
     (∃ x ∈ H.darts, FF = H.face x) ∧
     dih2k_p3 H FF.ncard
 
+/-- Angle from a dart to its azimuth successor, with a full turn for degree at most one. -/
 noncomputable def azimInFan_p3 (d : V3 × V3) (E : Set (Set V3)) : ℝ :=
   let dd := azimCycle_p3 (EE_p3 d.1 E) 0 d.1 d.2
   if 1 < (EE_p3 d.1 E).ncard then azim 0 d.1 d.2 dd else 2 * Real.pi
 
+/-- Open angular region between the dart and its azimuth successor. -/
 noncomputable def wedgeInFanGt_p3 (d : V3 × V3) (E : Set (Set V3)) : Set V3 :=
   if 1 < (EE_p3 d.1 E).ncard then
     Kepler.Geom.wedge 0 d.1 d.2 (azimCycle_p3 (EE_p3 d.1 E) 0 d.1 d.2)
@@ -108,41 +125,53 @@ noncomputable def wedgeInFanGt_p3 (d : V3 × V3) (E : Set (Set V3)) : Set V3 :=
   else
     {x | x ∉ affineSpan ℝ ({0, d.1} : Set V3)}
 
+/-- Closed angular interval measured about the oriented axis. -/
 def wedgeGe_p3 (v0 v1 w1 w2 : V3) : Set V3 :=
   {z | 0 ≤ azim v0 v1 w1 z ∧ azim v0 v1 w1 z ≤ azim v0 v1 w1 w2}
 
+/-- Closed angular region at the dart, with the entire space for degree at most one. -/
 noncomputable def wedgeInFanGe_p3 (d : V3 × V3) (E : Set (Set V3)) : Set V3 :=
   if 1 < (EE_p3 d.1 E).ncard then
     wedgeGe_p3 0 d.1 d.2 (azimCycle_p3 (EE_p3 d.1 E) 0 d.1 d.2)
   else univ
 
+/-- Local fan whose distinguished face has angles at most pi and contains every vertex in its
+wedges. -/
 def convexLocalFan_p3 (V : Set V3) (E : Set (Set V3)) (FF : Set (V3 × V3)) : Prop :=
   localFan_p3 V E FF ∧
     ∀ x ∈ FF, azimInFan_p3 x E ≤ Real.pi ∧ V ⊆ wedgeInFanGe_p3 x E
 
+/-- Finite point set away from the axis with distinct projections transverse to it. -/
 def cyclicSet_p3 (W : Set V3) (v w : V3) : Prop :=
   v ≠ w ∧ W.Finite ∧
     (∀ p ∈ W, ∀ q ∈ W, ∀ h : ℝ, p - q = h • (v - w) → p = q) ∧
     W ∩ affineSpan ℝ ({v, w} : Set V3) = ∅
 
+/-- Preservation and injectivity on the selected set with every external point fixed. -/
 def permutesF_p3 {α : Type*} (g : α → α) (D : Set α) : Prop :=
   (∀ d ∈ D, g d ∈ D) ∧ (∀ d ∉ D, g d = d) ∧ ∀ a ∈ D, ∀ b ∈ D, g a = g b → a = b
 
+/-- Iterate the point map with the origin, vertices and edges held fixed. -/
 def powerMapPoints_p3 (f : V3 → Set V3 → Set (Set V3) → V3 → V3 → V3) (x : V3)
     (V : Set V3) (E : Set (Set V3)) (v w : V3) (n : ℕ) : V3 :=
   (f x V E v)^[n] w
 
+/-- Vertices that occur first in a dart of the distinguished face. -/
 def vPrime_p3 (V : Set V3) (FF : Set (V3 × V3)) : Set V3 := {v | v ∈ V ∧ ∃ w, (v, w) ∈ FF}
 
+/-- Edges represented by darts of the distinguished face. -/
 def ePrime_p3 (E : Set (Set V3)) (FF : Set (V3 × V3)) : Set (Set V3) :=
   {e | ∃ v w, e = {v, w} ∧ {v, w} ∈ E ∧ (v, w) ∈ FF}
 
+/-- Nonintersection of each closed edge cone with the opposite ray through any vertex. -/
 def generic_p3 (V : Set V3) (E : Set (Set V3)) : Prop :=
   ∀ v w u, {v, w} ∈ E → u ∈ V → affGe {0} {v, w} ∩ affLt {0} {u} = ∅
 
+/-- Existence of an edge whose open cone contains an opposite vertex ray. -/
 def circular_p3 (V : Set V3) (E : Set (Set V3)) : Prop :=
   ∃ v w u, {v, w} ∈ E ∧ u ∈ V ∧ ¬(affGt {0} {v, w} ∩ affLt {0} {u} = ∅)
 
+/-- Collinear distinct vertices in a fan satisfying the noncircularity condition. -/
 def lunar_p3 (d : V3 × V3) (V : Set V3) (E : Set (Set V3)) : Prop :=
   ¬circular_p3 V E ∧ {d.1, d.2} ⊆ V ∧ d.1 ≠ d.2 ∧ Collinear3 0 d.1 d.2
 
@@ -253,6 +282,7 @@ theorem IN_V_OF_FAN_EXISTS_DART {E : Set (Set V3)} {V : Set V3} (hsub : ⋃₀ E
   · obtain ⟨w, hw⟩ := hex; exact ⟨w, hsub ⟨_, hw, by simp⟩, Or.inl hw⟩
   · exact ⟨u, hu, Or.inr ⟨rfl, hu, Set.eq_empty_iff_forall_notMem.mpr fun w hw => hex ⟨w, hw⟩⟩⟩
 
+/-- Choose the second endpoint of an outgoing dart of a specified vertex. -/
 noncomputable def chooseNdPoint_p3 (u : V3) (E : Set (Set V3)) (V : Set V3) : V3 := by
   classical
   exact if h : ⋃₀ E ⊆ V ∧ u ∈ V then Classical.choose (IN_V_OF_FAN_EXISTS_DART h.1 h.2) else u

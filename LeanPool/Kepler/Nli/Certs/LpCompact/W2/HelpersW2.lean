@@ -159,9 +159,11 @@ private theorem min_affine (f : ℝ → ℝ) {a b x : ℝ} (h1 : a ≤ x) (h2 : 
   set K := f 1 - f 0; set C := f 0
   rw [hf] at ha hb ⊢; by_cases hK : 0 ≤ K <;> nlinarith
 
+/-- Integer polynomial for the fourth determinant derivative at one box corner. -/
 def d4CornerZ (x1 x2 x3 x4 x5 x6 : Int) : Int :=
   x1 * (-x1 + x2 + x3 - 2 * x4 + x5 + x6) + x2 * x5 + x3 * x6 - x2 * x3 - x5 * x6
 
+/-- Check that the fourth determinant derivative is positive at every integer box corner. -/
 def allCornersD4PosZ (l1 u1 l2 u2 l3 u3 l4 u4 l5 u5 l6 u6 : Int) : Bool :=
   ([l1, u1].all fun x1 =>
    [l2, u2].all fun x2 =>
@@ -588,10 +590,12 @@ theorem solY_of_solTan_box {y1 y2 y3 y4 y5 y6 uc0 rem U_up : ℝ} {uy : Fin 6 �
 
 /-! ## 5. Tag-Gated `eulerTaum` Soundness & Reusable Adapter Specs -/
 
+/-- Restrict a certificate-expression adapter to accepted tags. -/
 noncomputable def gatedAdapter (ok : Nat → Bool) (mk : Nat → List QR → List (NNode 6)) :
     Nat → List QR → List (NNode 6) :=
   fun tags sqrts => if ok tags then mk tags sqrts else []
 
+/-- Check analytic leaf tags in the selected branch of a disjunctive tree. -/
 def treeTagsOkAt (targetDag : Nat) (ok : Nat → Bool) : LpTreeL2Plus → Bool
   | .k2t t _ | .quad t _ | .dualChol t _ _ => if targetDag = 0 then ok t else true
   | .disj d c =>
@@ -698,6 +702,7 @@ theorem checkLpTreeOK_gate_list_of (targetDag : Nat) (ok : Nat → Bool)
       symPairs cur tree :=
   (checkLpTreeFlat56_gate_list_eq targetDag ok mkDags guard tree symPairs cur ht).trans hchk
 
+/-- Domain positivity and shifted determinant conditions for accepted Taylor tags. -/
 structure LpDeltaTagCond (root : CBox6) (allowLo allowHi : Fin 3 → Prop) : Prop where
   coord_pos : ∀ x, (tBox root).mem x → ∀ i : Fin 6, 0 < x i
   delta_pos : ∀ x, (tBox root).mem x → 0 < deltaXY x

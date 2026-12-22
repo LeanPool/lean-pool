@@ -24,16 +24,19 @@ namespace Kepler.Nli.Tier1Diet.BernPolyHelpersCore
 
 open Kepler.Nli.T11Direct.BernBoxCore
 
+/-- Polynomial expression for the fourth partial derivative of the tetrahedral determinant. -/
 def pDeltaX4 {n : Nat} (x1 x2 x3 x4 x5 x6 : Poly n) : Poly n :=
   let s1 := pSub (pAdd (pAdd (pSub (pAdd x2 x3) x1) x5) x6) x4
   pAdd (pSub (pAdd (pAdd (pSub (pMul (pNeg x2) x3) (pMul x1 x4)) (pMul x2 x5)) (pMul x3 x6)) (pMul x5 x6))
     (pMul x1 s1)
 
+/-- Polynomial expression for the triangle discriminant from squared side lengths. -/
 def pUpsX {n : Nat} (x1 x2 x6 : Poly n) : Poly n :=
   let p2 := pConst (n := n) 2
   pAdd (pAdd (pAdd (pSub (pSub (pNeg (pMul x1 x1)) (pMul x2 x2)) (pMul x6 x6))
     (pMul p2 (pMul x1 x6))) (pMul p2 (pMul x1 x2))) (pMul p2 (pMul x2 x6))
 
+/-- Polynomial expression for the truncated Cayley determinant with the last argument zero. -/
 def pCayleytr0 {n : Nat} (x12 x13 x14 x15 x23 x24 x25 x34 x35 : Poly n) : Poly n :=
   let c2 := pConst (n := n) 2
   let c4 := pConst (n := n) 4
@@ -70,15 +73,18 @@ def pEuler2Y {n : Nat} (y1 y2 y3 y4 y5 y6 : Poly n) : Poly n :=
       (pAdd (pMul y2 (pSub (pAdd s1 s3) (pSq y5)))
         (pMul y3 (pSub (pAdd s1 s2) (pSq y6)))))
 
+/-- Vector with 2 entries in the given order. -/
 def fin2 {α : Type} (a0 a1 : α) : Fin 2 → α
   | ⟨0, _⟩ => a0
   | ⟨1, _⟩ => a1
 
+/-- Vector with 3 entries in the given order. -/
 def fin3 {α : Type} (a0 a1 a2 : α) : Fin 3 → α
   | ⟨0, _⟩ => a0
   | ⟨1, _⟩ => a1
   | ⟨2, _⟩ => a2
 
+/-- Vector with 5 entries in the given order. -/
 def fin5 {α : Type} (a0 a1 a2 a3 a4 : α) : Fin 5 → α
   | ⟨0, _⟩ => a0
   | ⟨1, _⟩ => a1
@@ -86,6 +92,7 @@ def fin5 {α : Type} (a0 a1 a2 a3 a4 : α) : Fin 5 → α
   | ⟨3, _⟩ => a3
   | ⟨4, _⟩ => a4
 
+/-- Vector with 6 entries in the given order. -/
 def fin6 {α : Type} (a0 a1 a2 a3 a4 a5 : α) : Fin 6 → α
   | ⟨0, _⟩ => a0
   | ⟨1, _⟩ => a1

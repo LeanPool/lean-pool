@@ -27,6 +27,7 @@ def faceTriplesLoop (first second : Nat) : Nat → List Nat → List (Nat × Nat
   | prev, [last] => [(last, first, prev), (first, second, last)]
   | prev, cur :: next :: rest => (cur, next, prev) :: faceTriplesLoop first second cur (next :: rest)
 
+/-- List each face vertex with its next and previous neighbors in cyclic order. -/
 def faceTriples : List Nat → List (Nat × Nat × Nat)
   | [] => []
   | [a] => [(a, a, a)]
@@ -41,6 +42,7 @@ def popEdge (cur : Nat) : List (Nat × Nat) → Option (Nat × List (Nat × Nat)
       | none => none
       | some (w', rest') => some (w', (v, w) :: rest')
 
+/-- Consume exactly the specified number of steps and check return to the starting vertex. -/
 def walkCycle (target : Nat) : Nat → Nat → List (Nat × Nat) → Bool
   | 0, cur, [] => Nat.beq cur target
   | 0, _, _ :: _ => false
@@ -49,6 +51,7 @@ def walkCycle (target : Nat) : Nat → Nat → List (Nat × Nat) → Bool
       | none => false
       | some (nxt, rem') => walkCycle target k nxt rem'
 
+/-- Check that the neighboring pairs around one vertex form a single cycle. -/
 def checkVertWheel (edges : List (Nat × Nat)) : Bool :=
   match edges with
   | [] => true
@@ -61,6 +64,7 @@ inductive Buckets4 where
   | fail
   | node (here : List (Nat × Nat)) (c0 c1 c2 c3 : Buckets4)
 
+/-- Add a neighbor pair to the vertex's radix-trie bucket with bounded search depth. -/
 def insert4 : Nat → Nat → Nat × Nat → Buckets4 → Buckets4
   | _, _, _, .fail => .fail
   | _, 0, e, .empty => .node [e] .empty .empty .empty .empty
@@ -81,6 +85,7 @@ def insert4 : Nat → Nat → Nat × Nat → Buckets4 → Buckets4
       else if Nat.beq r 2 then .node h c0 c1 (insert4 fuel q e c2) c3
       else .node h c0 c1 c2 (insert4 fuel q e c3)
 
+/-- Retrieve a vertex's neighbor pairs within the given radix-trie depth. -/
 def lookup4 : Nat → Nat → Buckets4 → List (Nat × Nat)
   | _, _, .empty => []
   | _, _, .fail => []
@@ -94,6 +99,7 @@ def lookup4 : Nat → Nat → Buckets4 → List (Nat × Nat)
       else if Nat.beq r 2 then lookup4 fuel q c2
       else lookup4 fuel q c3
 
+/-- Insert the remaining cyclic neighbor pairs of a face into its per-vertex buckets. -/
 def addFaceLoop4 (first second : Nat) : Nat → List Nat → Buckets4 → Buckets4
   | _, [], bk => bk
   | prev, [last], bk =>
@@ -101,21 +107,25 @@ def addFaceLoop4 (first second : Nat) : Nat → List Nat → Buckets4 → Bucket
   | prev, cur :: next :: rest, bk =>
       addFaceLoop4 first second cur (next :: rest) (insert4 8 cur (next, prev) bk)
 
+/-- Insert the cyclic neighbor pairs of one face into the radix trie. -/
 def addFace4 : List Nat → Buckets4 → Buckets4
   | [], bk => bk
   | [a], bk => insert4 8 a (a, a) bk
   | a :: b :: rest, bk => addFaceLoop4 a b a (b :: rest) bk
 
+/-- Collect the cyclic neighbor pairs of all faces by vertex. -/
 def buildBuckets4 : List (List Nat) → Buckets4 → Buckets4
   | [], bk => bk
   | f :: fs, bk => buildBuckets4 fs (addFace4 f bk)
 
+/-- Verify that every vertex bucket forms a cycle and that no bucket construction failed. -/
 def checkBuckets4 : Buckets4 → Bool
   | .empty => true
   | .fail => false
   | .node h c0 c1 c2 c3 =>
       checkVertWheel h && checkBuckets4 c0 && checkBuckets4 c1 && checkBuckets4 c2 && checkBuckets4 c3
 
+/-- Check the single-cycle condition at each vertex of the listed faces. -/
 def nodesWheelB (L : List (List Nat)) : Bool :=
   checkBuckets4 (buildBuckets4 L .empty)
 

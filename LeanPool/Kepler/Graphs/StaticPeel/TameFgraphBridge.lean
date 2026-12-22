@@ -46,15 +46,19 @@ noncomputable def staticNsum {α : Type*} (s : Set α) (f : α → ℕ) : ℕ :=
   classical
   exact if h : s.Finite then ∑ x ∈ h.toFinset, f x else 0
 
+/-- Total face-weight threshold used in the static tameness conditions. -/
 def staticTgt : ℝ := 1.541
+/-- Minimum triangular face-weight sum at a vertex with five triangles and one exceptional face. -/
 def staticATame : ℝ := 0.63
 
+/-- Minimum admissible weight of a single face as a function of its size. -/
 def staticDTame (n : ℕ) : ℝ :=
   if n = 3 then 0 else
     if n = 4 then 0.206 else
       if n = 5 then 0.4819 else
         if n = 6 then 0.712 else staticTgt
 
+/-- Minimum incident weight at a vertex with specified triangle and quadrilateral counts. -/
 def staticBTame (p q : ℕ) : ℝ :=
   if p = 0 ∧ q = 3 then 0.618 else if p = 0 ∧ q = 4 then 0.97 else
     if p = 1 ∧ q = 2 then 0.656 else if p = 1 ∧ q = 3 then 0.618 else
@@ -65,52 +69,66 @@ def staticBTame (p q : ℕ) : ℝ :=
               if p = 5 ∧ q = 1 then 1.136 else if p = 6 ∧ q = 0 then 0.686 else
                 if p = 7 ∧ q = 0 then 1.450 else staticTgt
 
+/-- A dart's edge and its node share only that dart. -/
 def StaticNoLoops {α : Type*} [DecidableEq α] (H : Hypermap α) : Prop :=
   ∀ x y, x ∈ H.edge y → x ∈ H.node y → x = y
 
+/-- Faces incident to the node of the given dart whose sizes satisfy the predicate. -/
 def StaticMeetingNodeSet {α : Type*} [DecidableEq α]
     (H : Hypermap α) (P : ℕ → Prop) (x : α) : Set (Set α) :=
   {F | ∃ y ∈ H.darts, F = H.face y ∧ P (H.face y).ncard ∧ y ∈ H.node x}
 
+/-- All faces incident to the node of the given dart. -/
 def StaticFaceMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set α) :=
   StaticMeetingNodeSet H (fun _ => True) x
 
+/-- Triangular faces incident to the node of the given dart. -/
 def StaticTriMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set α) :=
   StaticMeetingNodeSet H (fun n => n = 3) x
 
+/-- Quadrilateral faces incident to the node of the given dart. -/
 def StaticQuadMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set α) :=
   StaticMeetingNodeSet H (fun n => n = 4) x
 
+/-- Pentagonal faces incident to the node of the given dart. -/
 def StaticPentMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set α) :=
   StaticMeetingNodeSet H (fun n => n = 5) x
 
+/-- Hexagonal faces incident to the node of the given dart. -/
 def StaticHexMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set α) :=
   StaticMeetingNodeSet H (fun n => n = 6) x
 
+/-- Incident faces with at most four darts. -/
 def StaticTQMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set α) :=
   StaticMeetingNodeSet H (fun n => n ≤ 4) x
 
+/-- Incident faces with at least five darts. -/
 def StaticExceptMeetingNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) : Set (Set α) :=
   StaticMeetingNodeSet H (fun n => 5 ≤ n) x
 
+/-- Counts of triangular, quadrilateral and exceptional faces incident to a node. -/
 noncomputable def staticTypeOfNode {α : Type*} [DecidableEq α] (H : Hypermap α) (x : α) :
     ℕ × ℕ × ℕ :=
   ((StaticTriMeetingNode H x).ncard,
    (StaticQuadMeetingNode H x).ncard,
    (StaticExceptMeetingNode H x).ncard)
 
+/-- Every face weight meets the lower bound for its size. -/
 def StaticAdm1 {α : Type*} [DecidableEq α] (H : Hypermap α) (w : Set α → ℝ) : Prop :=
   ∀ x ∈ H.darts, staticDTame (H.face x).ncard ≤ w (H.face x)
 
+/-- Each node with only triangle and quadrilateral incidences meets its profile weight bound. -/
 def StaticAdm2 {α : Type*} [DecidableEq α] (H : Hypermap α) (w : Set α → ℝ) : Prop :=
   ∀ x ∈ H.darts, (StaticExceptMeetingNode H x).ncard = 0 →
     staticBTame (StaticTriMeetingNode H x).ncard (StaticQuadMeetingNode H x).ncard ≤
       staticSetSum (StaticFaceMeetingNode H x) w
 
+/-- The triangle weights at a node of profile (5, 0, 1) meet the exceptional profile bound. -/
 def StaticAdm3 {α : Type*} [DecidableEq α] (H : Hypermap α) (w : Set α → ℝ) : Prop :=
   ∀ x ∈ H.darts, staticTypeOfNode H x = (5, 0, 1) →
     staticATame ≤ staticSetSum (StaticTriMeetingNode H x) w
 
+/-- All three face and node weight conditions for static tameness. -/
 def StaticAdmissibleWeight {α : Type*} [DecidableEq α] (H : Hypermap α) (w : Set α → ℝ) : Prop :=
   StaticAdm1 H w ∧ StaticAdm2 H w ∧ StaticAdm3 H w
 

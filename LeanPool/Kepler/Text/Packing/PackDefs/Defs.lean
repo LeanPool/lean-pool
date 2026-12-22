@@ -37,6 +37,7 @@ open Set Metric MeasureTheory Filter Topology
 
 noncomputable section
 
+/-- Classical equality decision procedure on Euclidean three-space. -/
 local instance : DecidableEq Space3 := Classical.decEq Space3
 
 /-! ### Private environment: cells, saturation, finiteness -/

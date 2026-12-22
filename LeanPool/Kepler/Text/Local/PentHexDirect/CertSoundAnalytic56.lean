@@ -35,12 +35,14 @@ open Kepler.Nli.Engines.LpCompact
 
 /-! ## 1. 64-Corner Concavity / Convexity Checkers & Elementary Box Preconditions -/
 
+/-- Tetrahedral discriminant evaluated on squared-edge integer inputs. -/
 def deltaXZ5 (x1 x2 x3 x4 x5 x6 : ℤ) : ℤ :=
   x1 * x4 * (-x1 + x2 + x3 - x4 + x5 + x6) +
     x2 * x5 * (x1 - x2 + x3 + x4 - x5 + x6) +
     x3 * x6 * (x1 + x2 - x3 + x4 + x5 - x6) -
     x2 * x3 * x4 - x1 * x3 * x5 - x1 * x2 * x6 - x4 * x5 * x6
 
+/-- The fourth discriminant partial derivative on squared-edge integer inputs. -/
 def deltaX4Z5 (x1 x2 x3 x4 x5 x6 : ℤ) : ℤ :=
   -x2 * x3 - x1 * x4 + x2 * x5 + x3 * x6 - x5 * x6 +
     x1 * (-x1 + x2 + x3 - x4 + x5 + x6)
@@ -50,6 +52,7 @@ def deltaX4Z5 (x1 x2 x3 x4 x5 x6 : ℤ) : ℤ :=
 def d4TanZ5 (m x1 x2 x3 x4 x5 x6 : ℤ) : ℤ :=
   (-2 * m * x1 + m * m) + x1 * (x2 + x3 - 2 * x4 + x5 + x6) + (x5 - x3) * (x2 - x6)
 
+/-- Check the integer polynomial guard on every corner of the six-coordinate box. -/
 def allCorners6_5 (p : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → Bool) (l1 h1 l2 h2 l3 h3 l4 h4 l5 h5 l6 h6 : ℤ) :
   Bool :=
   [false, true].all fun b1 => [false, true].all fun b2 => [false, true].all fun b3 =>
@@ -1239,19 +1242,26 @@ noncomputable def dihRatioPolyTarget56 (rSq : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   deltaX4 (x 0 * x 0) (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) (x 4 * x 4) (x 5 * x 5) ^ 2 -
     4 * rSq * (x 0 * x 0) * deltaY (x 0) (x 1) (x 2) (x 3) (x 4) (x 5)
 
+/-- Affine expression assigning the fourth edge from the three free coordinates. -/
 noncomputable def lin3Dd3 (d3_0 s3_0 s3_1 : ℝ) (x : Fin 6 → ℝ) : ℝ := d3_0 + s3_0 * x 0 + s3_1 * (x
   1 + x 2)
+/-- Affine expression assigning the fifth edge from the first and third free coordinates. -/
 noncomputable def lin3Dd4 (d4_0 s4 : ℝ) (x : Fin 6 → ℝ) : ℝ := d4_0 + s4 * (x 0 + x 2)
+/-- Affine expression assigning the sixth edge from the first and second free coordinates. -/
 noncomputable def lin3Dd5 (d5_0 s5 : ℝ) (x : Fin 6 → ℝ) : ℝ := d5_0 + s5 * (x 0 + x 1)
 
+/-- Tetrahedral discriminant after the three dependent edges are replaced by their affine
+expressions. -/
 noncomputable def lin3DDeltaVal (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   deltaY (x 0) (x 1) (x 2) (lin3Dd3 d3_0 s3_0 s3_1 x) (lin3Dd4 d4_0 s4 x) (lin3Dd5 d5_0 s5 x)
 
+/-- Signed difference of the affine-slice discriminant from its threshold. -/
 noncomputable def lin3DDeltaTarget (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 cThr : ℝ) (neg : Bool)
     (x : Fin 6 → ℝ) : ℝ :=
   if neg then cThr - lin3DDeltaVal d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 x
   else lin3DDeltaVal d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 x - cThr
 
+/-- Real tau score target on the three-variable affine slice. -/
 noncomputable def lin3DDirectTaumTarget
     (d3_0 s3_0 s3_1 d4_0 s4 d5_0 s5 c0 cy0 cy1 cy2 c3 : ℝ) (x : Fin 6 → ℝ) : ℝ :=
   let d3 := lin3Dd3 d3_0 s3_0 s3_1 x

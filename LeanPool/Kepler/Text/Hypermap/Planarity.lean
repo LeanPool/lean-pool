@@ -25,7 +25,9 @@ namespace Hypermap
 
 variable {α : Type*} [DecidableEq α] {x y z : α}
 
+/-- A nondegenerate dart whose node successor lies outside its edge orbit. -/
 def IsEdgeMerge (H : Hypermap α) (x : α) : Prop := H.DartNondegenerate x ∧ H.nodeMap x ∉ H.edge x
+/-- A nondegenerate dart whose node successor lies inside its edge orbit. -/
 def IsEdgeSplit (H : Hypermap α) (x : α) : Prop := H.DartNondegenerate x ∧ H.nodeMap x ∈ H.edge x
 
 theorem edge_eq_of_mem (H : Hypermap α) (hy : y ∈ H.edge x) : H.edge x = H.edge y :=
@@ -37,6 +39,7 @@ theorem node_eq_of_mem (H : Hypermap α) (hy : y ∈ H.node x) : H.node x = H.no
 theorem face_eq_of_mem (H : Hypermap α) (hy : y ∈ H.face x) : H.face x = H.face y :=
   (orbitMap_eq_of_mem H.faceMap_permutes hy).symm
 
+/-- Euler characteristic of the hypermap minus twice its number of connected components. -/
 noncomputable def planarIndex (H : Hypermap α) : ℤ :=
   H.numberOfEdges + H.numberOfNodes + H.numberOfFaces - H.darts.card - 2 * H.numberOfComponents
 
