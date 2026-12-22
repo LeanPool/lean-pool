@@ -1,0 +1,43 @@
+slug: grothendieck-elementary-expansion
+title: Elementary expansions of Grothendieck coherator models
+summary: >-
+  For a Grothendieck coherator in the Ara–Henry convention and a boundary-cellular
+  model X, attaching an (n+1)-disk to X along its source n-face gives a weak
+  equivalence. Weak equivalence here means bijections on components and the
+  based homotopy quotients. The development includes globular sets and theories,
+  their presheaf models, dimension cutoffs, boundary lifting, cylinder
+  constructions and the induced homotopy-group isomorphisms.
+branch: algebraic topology
+entry_module: LeanPool.GrothendieckElementaryExpansion
+authors:
+- OpenAI
+source:
+  title: The Grothendieck homotopy hypothesis via elementary expansions
+  url: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  github_repo: openai/math
+  commit: 25d68c071b4859f800ddbe07a3d51f37830104d2
+  announcement_url: https://github.com/openai/math/commit/25d68c071b4859f800ddbe07a3d51f37830104d2
+  announcement_date: '2026-12-20T01:19:35Z'
+  scope_url: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/312.md
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: >-
+  The pinned repository documents the formalizations as outputs of OpenAI
+  internal models. Michel Hua proposed the comparator scope in issue 1462.
+main_declarations:
+- OAI.Grothendieck.elementary_expansion
+main_results:
+- declaration: OAI.Grothendieck.elementary_expansion
+  informal: >-
+    In the category of models of a Grothendieck coherator, any pushout of the
+    source-face map from the n-disk to the (n+1)-disk along a map to a
+    boundary-cellular model gives a weak equivalence from that model.
+  source_ref: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/GrothendieckElementaryExpansion.lean#L465
+tags:
+- coherators
+- globular-sets
+- weak-equivalence
+msc:
+- 55Q05
+- 18N20
