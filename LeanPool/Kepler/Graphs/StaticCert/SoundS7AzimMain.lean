@@ -813,8 +813,8 @@ private theorem az_mul_step_pos {mult : ℕ} {a b rhs : ℝ} (hs : rhs ≤ a * b
   rw [← hm]; exact mul_le_mul_of_nonneg_left hs (by positivity)
 
 private structure AzRowCtx (maxFace : ℕ) {L : fgraph ℕ} (hL : GoodList L) (W : AzimTauWitness L)
-    (P : PeelState) (φ : ℕ → ℕ) (H_faces : List (List (List ℕ))) (H_int : List (List ℕ)) where
-  m : AzMeta
+    (P : PeelState) (φ : ℕ → ℕ) (H_faces : List (List (List ℕ))) (H_int : List (List ℕ))
+    (m : AzMeta) : Prop where
   hm_def : m = azBuildMeta maxFace P
   h_nv : m.nv = P.nv
   h_nf : m.nf = P.finals.length
@@ -879,12 +879,18 @@ private structure AzRowCtx (maxFace : ℕ) {L : fgraph ℕ} (hL : GoodList L) (W
     f.length), f[j]'hj ≠ f[(j + 1) % f.length]'(Nat.mod_lt _ (by omega)))
   hvh_s : ∀ h ∈ P.holes, 2 ≤ h.length ∧ h.length ≤ 15 ∧ (∀ v ∈ h, v < P.nv)
 
-attribute [-simp] AzRowCtx.mk.injEq
+/-- The metadata indexing a checked row context. -/
+private abbrev AzRowCtx.m {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
+    {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
+    {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)} {metadata : AzMeta}
+    (_ : AzRowCtx maxFace hL W P φ H_faces H_int metadata) : AzMeta :=
+  metadata
 
 private theorem azRow_vertex_column_ranges {maxFace : ℕ} {L : fgraph ℕ}
     {hL : GoodList L} {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
     {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
-    (C : AzRowCtx maxFace hL W P φ H_faces H_int) (mode : ℕ) (hm : mode ≤ 3) :
+    {metadata : AzMeta}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata) (mode : ℕ) (hm : mode ≤ 3) :
     let m := C.m
     let N := m.rhBase + m.nhv
     ((mode = 0 ∨ mode = 1 → ∀ i (hi : i < P.finals.length) (hi' : i < m.fOff.length), m.afBase +
@@ -926,7 +932,8 @@ private theorem azRow_k0_1 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
     (hemb : Embeds P L hL φ) (hH_len : H_faces.length = P.holes.length)
     (hH_own : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (F : List ℕ),
       F ∈ H_faces[j]'hj' → ∀ v < P.nv, φ v ∈ F → v ∈ P.holes[j]'hj)
-    (C : AzRowCtx maxFace hL W P φ H_faces H_int)
+    {metadata : AzMeta}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata)
     {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
     (hk : kind ≤ 1) (hm0 : Nat.beq mult 0 = false)
     (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
@@ -1055,7 +1062,8 @@ private theorem azRow_k2_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
     (hemb : Embeds P L hL φ) (hH_len : H_faces.length = P.holes.length)
     (hH_own : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (F : List ℕ),
       F ∈ H_faces[j]'hj' → ∀ v < P.nv, φ v ∈ F → v ∈ P.holes[j]'hj)
-    (C : AzRowCtx maxFace hL W P φ H_faces H_int)
+    {metadata : AzMeta}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata)
     {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
     (hklo : 2 ≤ kind) (hk : kind ≤ 3) (hm0 : Nat.beq mult 0 = false)
     (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
@@ -1223,7 +1231,8 @@ private theorem azRow_k0_3 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L} {W
     (hemb : Embeds P L hL φ) (hH_len : H_faces.length = P.holes.length)
     (hH_own : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (F : List ℕ),
       F ∈ H_faces[j]'hj' → ∀ v < P.nv, φ v ∈ F → v ∈ P.holes[j]'hj)
-    (C : AzRowCtx maxFace hL W P φ H_faces H_int)
+    {metadata : AzMeta}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata)
     {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
     (hk : kind ≤ 3) (hm0 : Nat.beq mult 0 = false)
     (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
@@ -1246,7 +1255,8 @@ private theorem azRow_k4 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (hH_perm : (unplacedFaces P φ L).Perm H_faces.flatten)
     (hH_own : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (F : List ℕ),
       F ∈ H_faces[j]'hj' → ∀ v < P.nv, φ v ∈ F → v ∈ P.holes[j]'hj)
-    (C : AzRowCtx maxFace hL W P φ H_faces H_int)
+    {metadata : AzMeta}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata)
     {arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
     (hm0 : Nat.beq mult 0 = false)
     (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
@@ -1446,7 +1456,8 @@ private theorem azRow_k5_6 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (ht : tameTightS7Fgraph L) (hmaxF : ∀ F ∈ L, F.length ≤ maxFace)
     {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ} {H_faces : List (List (List ℕ))} {H_int :
       List (List ℕ)}
-    (hemb : Embeds P L hL φ) (C : AzRowCtx maxFace hL W P φ H_faces H_int)
+    (hemb : Embeds P L hL φ) {metadata : AzMeta}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata)
     {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
     (hk : kind = 5 ∨ kind = 6) (hm0 : Nat.beq mult 0 = false)
     (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
@@ -1634,7 +1645,8 @@ private theorem azRow_k5_6 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
 private theorem azRow_k7_8 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (ht : tameTightS7Fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
     {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
-    (hemb : Embeds P L hL φ) (C : AzRowCtx maxFace hL W P φ H_faces H_int)
+    (hemb : Embeds P L hL φ) {metadata : AzMeta}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata)
     {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
     (hk : kind = 7 ∨ kind = 8) (hm0 : Nat.beq mult 0 = false)
     (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
@@ -2034,7 +2046,8 @@ private theorem azRemainingFaceRow {L : fgraph ℕ} {W : AzimTauWitness L} {φ :
 private theorem azRow_k9_18 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (ht : tameTightS7Fgraph L) {W : AzimTauWitness L} {P : PeelState} {φ : ℕ → ℕ}
     {H_faces : List (List (List ℕ))} {H_int : List (List ℕ)}
-    (hemb : Embeds P L hL φ) (C : AzRowCtx maxFace hL W P φ H_faces H_int)
+    (hemb : Embeds P L hL φ) {metadata : AzMeta}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata)
     {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
     (hk1 : 9 ≤ kind) (hk2 : kind ≤ 18) (hm0 : Nat.beq mult 0 = false)
     (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
@@ -2195,7 +2208,8 @@ private theorem azRow_k19_22 {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList L}
     (hH_vert : ∀ (j : ℕ) (hj : j < P.holes.length) (hj' : j < H_faces.length) (hj'' : j <
       H_int.length)
       (F : List ℕ), F ∈ H_faces[j]'hj' → ∀ x ∈ F, x ∈ (P.holes[j]'hj).map φ ∨ x ∈ H_int[j]'hj'')
-    (C : AzRowCtx maxFace hL W P φ H_faces H_int)
+    {metadata : AzMeta}
+    (C : AzRowCtx maxFace hL W P φ H_faces H_int metadata)
     {kind arg mult aP aN tP tN gp gn : ℕ} {cont : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
     (hk1 : 19 ≤ kind) (hm0 : Nat.beq mult 0 = false)
     (hinv : AzInv (C.m.rhBase + C.m.nhv) (azColVal P C.m H_faces H_int W φ) aP aN tP tN gp gn)
@@ -2471,8 +2485,8 @@ private theorem azApplyRow_sound {maxFace : ℕ} {L : fgraph ℕ} {hL : GoodList
     conv_rhs => rw [← List.take_append_drop i P.holes, List.drop_eq_getElem_cons hi,
       List.map_append, List.sum_append, List.map_cons, List.sum_cons]
     omega
-  let C : AzRowCtx maxFace hL W P φ H_faces H_int := {
-    m := m, hm_def := rfl, h_nv := h_nv, h_nf := h_nf, h_nh := h_nh, h_ne := h_ne, h_nd := h_nd,
+  have C : AzRowCtx maxFace hL W P φ H_faces H_int m := {
+    hm_def := rfl, h_nv := h_nv, h_nf := h_nf, h_nh := h_nh, h_ne := h_ne, h_nd := h_nd,
       h_nhv := h_nhv,
     h_khB := h_khB, h_yB := h_yB, h_eB := h_eB, h_afB := h_afB, h_rfB := h_rfB, h_ahB := h_ahB,
       h_rhB := h_rhB,
