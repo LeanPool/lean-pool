@@ -89,8 +89,9 @@ theorem reflectedCylinder_joint_cells (Y : CutoffModels C q) (k : ℕ) (hk : n �
         hkq).surjective t
     have hu' ε : (underlyingMap (fullCylinderEndpoint hC q n hnq H Y ε)).app k t' =
         Y.obj.underlying.source k (u ε) := by
-      rw [← reflectedCylinderEndpoint_app, ht']
-      exact hu ε
+      let p := underlyingMap (reflectedCylinderEndpoint hC q n hnq H Y ε).hom
+      exact (reflectedCylinderEndpoint_app hC q n hnq H Y ε k t').symm.trans
+        ((congrArg (p.app k) ht').trans (hu ε))
     obtain ⟨l, hl, hpl⟩ := fullCylinder_joint hC q n hnq H Y k hk t' u hu'
     refine ⟨η.app (k + 1) l, ?_, ?_⟩
     · exact (η.source_app k l).symm.trans ((congrArg (η.app k) hl).trans ht')
@@ -100,9 +101,9 @@ theorem reflectedCylinder_joint_cells (Y : CutoffModels C q) (k : ℕ) (hk : n �
     refine ⟨R.obj.unitCell hC k t, R.obj.unitCell_source hC k t, ?_⟩
     intro ε
     apply (Y.obj.underlying.source_bijective_of_coskeletal q k Y.property (by omega)).injective
-    rw [← (underlyingMap (reflectedCylinderEndpoint hC q n hnq H Y ε).hom).source_app,
-      R.obj.unitCell_source]
-    exact hu ε
+    let p := underlyingMap (reflectedCylinderEndpoint hC q n hnq H Y ε).hom
+    exact (p.source_app k (R.obj.unitCell hC k t)).symm.trans
+      ((congrArg (p.app k) (R.obj.unitCell_source hC k t)).trans (hu ε))
 
 /-- The reflected expression of a cylinder cell and its two endpoints used in the path lifting
 argument. -/
@@ -118,25 +119,37 @@ noncomputable def cylinderPathData (Y : CutoffModels C q) : CutoffPathData hC q 
       if ε then cutoffCellEquiv hC q Y (k + 1) u₁ else cutoffCellEquiv hC q Y (k + 1) u₀
     have hu ε : (underlyingMap (reflectedCylinderEndpoint hC q n hnq H Y ε).hom).app k
         (cutoffCellEquiv hC q R k t) = Y.obj.underlying.source k (u ε) := by
+      have compareSource (endpoint : R ⟶ Y) (a : cutoffDisk hC q (k + 1) ⟶ Y)
+          (square : t ≫ endpoint = cutoffJ hC q k ≫ a) :
+          (underlyingMap endpoint.hom).app k (cutoffCellEquiv hC q R k t) =
+            Y.obj.underlying.source k (cutoffCellEquiv hC q Y (k + 1) a) :=
+        (cutoffCellEquiv_comp hC q k t endpoint).symm.trans
+          ((congrArg (cutoffCellEquiv hC q Y k) square).trans
+            ((congrArg (fun f => cutoffCellEquiv hC q Y k (f ≫ a))
+              (cutoffDiskFrame_source hC q k).symm).trans (cutoffCellEquiv_source hC q k a)))
       cases ε
-      · have h := congrArg (cutoffCellEquiv hC q Y k) h₀
-        erw [cutoffCellEquiv_comp, ← cutoffDiskFrame_source, cutoffCellEquiv_source] at h
-        exact h
-      · have h := congrArg (cutoffCellEquiv hC q Y k) h₁
-        erw [cutoffCellEquiv_comp, ← cutoffDiskFrame_source, cutoffCellEquiv_source] at h
-        exact h
+      · exact compareSource _ u₀ h₀
+      · exact compareSource _ u₁ h₁
     obtain ⟨l, hl, he⟩ := reflectedCylinder_joint_cells hC q n hnq H Y k hk
       (cutoffCellEquiv hC q R k t) u hu
-    refine ⟨(cutoffCellEquiv hC q R (k + 1)).symm l, ?_, ?_, ?_⟩
+    let a := (cutoffCellEquiv hC q R (k + 1)).symm l
+    have ha : cutoffCellEquiv hC q R (k + 1) a = l :=
+      (cutoffCellEquiv hC q R (k + 1)).apply_symm_apply l
+    have atEndpoint (ε : Bool) :
+        (underlyingMap (reflectedCylinderEndpoint hC q n hnq H Y ε).hom).app (k + 1)
+          (cutoffCellEquiv hC q R (k + 1) a) = u ε :=
+      (congrArg ((underlyingMap (reflectedCylinderEndpoint hC q n hnq H Y ε).hom).app
+        (k + 1)) ha).trans (he ε)
+    refine ⟨a, ?_, ?_, ?_⟩
     · apply (cutoffCellEquiv hC q R k).injective
-      erw [← cutoffDiskFrame_source, cutoffCellEquiv_source, Equiv.apply_symm_apply]
-      exact hl
+      exact (congrArg (fun f => cutoffCellEquiv hC q R k (f ≫ a))
+        (cutoffDiskFrame_source hC q k).symm).trans
+        ((cutoffCellEquiv_source hC q k a).trans
+          ((congrArg (R.obj.underlying.source k) ha).trans hl))
     · apply (cutoffCellEquiv hC q Y (k + 1)).injective
-      erw [cutoffCellEquiv_comp, Equiv.apply_symm_apply]
-      exact he false
+      exact (cutoffCellEquiv_comp hC q (k + 1) a _).trans (atEndpoint false)
     · apply (cutoffCellEquiv hC q Y (k + 1)).injective
-      erw [cutoffCellEquiv_comp, Equiv.apply_symm_apply]
-      exact he true
+      exact (cutoffCellEquiv_comp hC q (k + 1) a _).trans (atEndpoint true)
 
 end GlobularTheory.Model
 end Grothendieck
