@@ -1,7 +1,8 @@
 slug: c19-heisenberg
 title: Sharp long-wave uncertainty on the C19 lattice
-summary: A local phase-current identity and invariance under constant field offsets identify a unique
-  complex momentum operator on the infinite C19 lattice. A centered commutator estimate gives a state-dependent
+summary: The native phase-current identity, invariance under constant field offsets, and unit-ramp
+  calibration determine the complex momentum operator and fix the current gain at 12 on the infinite
+  C19 lattice. A centered commutator estimate gives a state-dependent
   uncertainty inequality for four-component fields. Weighted binomial envelopes applied to the spectral
   rest spinor give actual spread products converging to one half. The result concerns a spatial observable
   at one instant and assumes no probability postulate.

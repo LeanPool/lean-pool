@@ -6,7 +6,7 @@ Authors: G. D. Partin
 
 module
 
-public import LeanPool.LatticeDiracDerivation.Core.Incident
+public import LeanPool.LatticeDiracDerivation.Core.OrbitTools
 public import LeanPool.LatticeDiracDerivation.Core.C19Fourier
 public import LeanPool.LatticeDiracDerivation.Core.SubstrateActionVariation
 
@@ -111,6 +111,18 @@ theorem unit_slope_iff (a : Axis) (x : Site) (s : ℂ) :
 /-- Proposed momentum in lattice units. The factor -i is the complex wave convention. -/
 def momentum (a : Axis) (f : Field) : Field := fun x => -I * response a f x / 12
 
+/-- The position and momentum observables commute with complex scalar multiplication. -/
+theorem operator_mul (a : Axis) (A : Field → Field) (hA : A = position a ∨ A = momentum a)
+    (f : Field) (z : ℂ) (x : Site) : A (fun y => z * f y) x = z * A f x := by
+  rcases hA with rfl | rfl
+  · simp only [position]
+    ring
+  · have h : response a (fun y => z * f y) x = z * response a f x := by
+      rw [response_formula, response_formula, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    simp only [momentum, h]
+    ring
+
 /-- Position and momentum sample translated values. -/
 def overlap (a b : Axis) (f : Field) : Field := fun x =>
   (∑ d : C19Neighbor, (c19Weight d : ℂ) * (c19Coord a d : ℂ) * (c19Coord b d : ℂ) *
@@ -170,6 +182,26 @@ def shift (d : Dir) : Site ≃ Site where
 def reverseDir : Dir ≃ Dir :=
   ⟨c19Reverse, c19Reverse, c19_reverse_involutive, c19_reverse_involutive⟩
 
+/-- Total squared amplitude of a scalar channel on the window. -/
+def massSq (s : Finset Site) (f : Field) : ℝ := ∑ x ∈ s, Complex.normSq (f x)
+
+/-- Operator output measured about a specified common center. -/
+def dev (A : Field → Field) (c : ℝ) (f : Field) : Field :=
+  fun x => A f x - (c : ℂ) * f x
+
+theorem mass_scale (s : Finset Site) (f : Field) (z : ℂ) :
+    massSq s (fun x => z * f x) = Complex.normSq z * massSq s f := by
+  simp only [massSq, map_mul, Finset.mul_sum]
+
+theorem dev_scale (s : Finset Site) (a : Axis) (A : Field → Field)
+    (hA : A = position a ∨ A = momentum a) (c : ℝ) (f : Field) (z : ℂ) :
+    massSq s (dev A c (fun x => z * f x)) = Complex.normSq z * massSq s (dev A c f) := by
+  rw [← mass_scale]
+  congr 1
+  funext x
+  simp only [dev, operator_mul a A hA]
+  ring
+
 /-- Normalized field with a finite window covering its support and halo. -/
 structure Packet where
   /-- Complex amplitude on the entire lattice. -/
@@ -196,6 +228,15 @@ def packetOf (f : Field) (t : Finset Site) (off : ∀ x ∉ t, f x = 0)
     symm
     exact Finset.sum_subset sub (fun x _ hx => by simp [off x hx])
 
+/-- Shift a weighted square without dropping a boundary contribution. -/
+theorem translate_sq (p : Packet) (d : Dir) (g : Site → ℝ) :
+    (∑ x ∈ p.s, g (shift d x) * Complex.normSq (p.f (shift d x))) =
+      ∑ x ∈ p.s, g x * Complex.normSq (p.f x) := by
+  have h := (shift d).tsum_eq (fun x => g x * Complex.normSq (p.f x))
+  rw [tsum_eq_sum (s := p.s) (fun x hx => by simp [p.halo x hx d]),
+    tsum_eq_sum (s := p.s) (fun x hx => by simp [p.off x hx])] at h
+  exact h
+
 namespace Packet
 variable (p : Packet)
 
@@ -203,13 +244,13 @@ variable (p : Packet)
 def dot (u v : Field) : ℂ := ∑ x ∈ p.s, conj (u x) * v x
 
 /-- Euclidean norm of the samples inside the window. -/
-def size (u : Field) : ℝ := Real.sqrt (∑ x ∈ p.s, ‖u x‖ ^ 2)
+def size (u : Field) : ℝ := Real.sqrt (massSq p.s u)
 
 /-- Real expectation of an operator in the given packet. -/
 def mean (A : Field → Field) : ℝ := (p.dot p.f (A p.f)).re
 
 /-- Operator output with its mean times the input subtracted. -/
-def centered (A : Field → Field) : Field := fun x => A p.f x - (p.mean A : ℂ) * p.f x
+def centered (A : Field → Field) : Field := dev A (p.mean A) p.f
 
 /-- Norm of the centered operator output. -/
 def spread (A : Field → Field) : ℝ := p.size (p.centered A)
@@ -220,7 +261,7 @@ def product (a : Axis) : ℝ := p.spread (position a) * p.spread (momentum a)
 theorem dot_bound (u v : Field) : ‖p.dot u v‖ ≤ p.size u * p.size v := by
   unfold dot size
   refine (norm_sum_le _ _).trans ?_
-  simpa only [norm_mul, Complex.norm_conj] using
+  simpa only [norm_mul, Complex.norm_conj, massSq, Complex.sq_norm] using
     Real.sum_mul_le_sqrt_mul_sqrt p.s (fun x => ‖u x‖) (fun x => ‖v x‖)
 
 /-- Only the first factor needs to vanish off the window and its halo. -/
@@ -281,7 +322,7 @@ theorem mean_position_real (a : Axis) :
 /-- The full centered sums have no omitted contribution outside the window. -/
 theorem full_spreads (a : Axis) (x : Site) (hx : x ∉ p.s) :
     p.centered (position a) x = 0 ∧ p.centered (momentum a) x = 0 := by
-  simp [centered, position, p.off x hx, momentum_sum, p.halo x hx]
+  simp [centered, dev, position, p.off x hx, momentum_sum, p.halo x hx]
 
 theorem centered_identity (a : Axis) :
     p.dot (p.centered (position a)) (p.centered (momentum a)) -
@@ -293,7 +334,7 @@ theorem centered_identity (a : Axis) :
     _ = p.dot p.f (position a (momentum a p.f)) - p.dot (momentum a p.f) (position a p.f)
         - (p.mean (position a) : ℂ) * (p.dot p.f (momentum a p.f) -
           p.dot (momentum a p.f) p.f) := by
-      simp only [dot, centered, ← Finset.sum_sub_distrib, Finset.mul_sum]
+      simp only [dot, centered, dev, ← Finset.sum_sub_distrib, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro x _
       simp only [position, map_sub, map_mul, Complex.conj_ofReal, map_intCast]
@@ -344,18 +385,26 @@ theorem weight_sum (a : Axis) : ∑ d : Dir, weight a d = 12 := by
   simp only [weight, sq, ← mul_assoc]
   exact_mod_cast h
 
+/-- Unnormalized axial difference energy of one scalar channel. -/
+def rough (s : Finset Site) (a : Axis) (f : Field) : ℝ :=
+  ∑ d, weight a d * massSq s (fun x => f (shift d x) - f x)
+
+theorem rough_scale (s : Finset Site) (a : Axis) (f : Field) (z : ℂ) :
+    rough s a (fun x => z * f x) = Complex.normSq z * rough s a f := by
+  simp only [rough, ← mul_sub, mass_scale, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
 namespace Packet
 variable (p : Packet)
 
 /-- Squared norm of the field change along one shift. -/
-def changeSq (d : Dir) : ℝ :=
-  ∑ x ∈ p.s, Complex.normSq (p.f (shift d x) - p.f x)
+def changeSq (d : Dir) : ℝ := massSq p.s (fun x => p.f (shift d x) - p.f x)
 
 /-- Directed bond differences, without a kinetic or potential prefactor. -/
 def energy : ℝ := ∑ d : Dir, c19Weight d * p.changeSq d
 
 /-- Sum of squared neighbor differences with axial weights. -/
-def directional (a : Axis) : ℝ := ∑ d : Dir, weight a d * p.changeSq d
+def directional (a : Axis) : ℝ := rough p.s a p.f
 
 /-- Real overlap with a shifted copy of the packet. -/
 def correlation (d : Dir) : ℝ :=
@@ -364,21 +413,20 @@ def correlation (d : Dir) : ℝ :=
 theorem change_nonneg (d : Dir) : 0 ≤ p.changeSq d :=
   Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _
 
-theorem directional_bounds (a : Axis) : 0 ≤ p.directional a ∧ p.directional a ≤ p.energy :=
-  ⟨Finset.sum_nonneg fun d _ => mul_nonneg (weight_bounds a d).1 (p.change_nonneg d),
-   Finset.sum_le_sum fun d _ => mul_le_mul_of_nonneg_right (weight_bounds a d).2
-     (p.change_nonneg d)⟩
+theorem directional_bounds (a : Axis) : 0 ≤ p.directional a ∧ p.directional a ≤ p.energy := by
+  change 0 ≤ (∑ d : Dir, weight a d * p.changeSq d) ∧
+    (∑ d : Dir, weight a d * p.changeSq d) ≤ p.energy
+  exact ⟨Finset.sum_nonneg fun d _ => mul_nonneg (weight_bounds a d).1 (p.change_nonneg d),
+    Finset.sum_le_sum fun d _ => mul_le_mul_of_nonneg_right (weight_bounds a d).2
+      (p.change_nonneg d)⟩
 
 theorem shift_unit (d : Dir) :
     ∑ x ∈ p.s, Complex.normSq (p.f (shift d x)) = 1 := by
-  have h := (shift d).tsum_eq (fun x => Complex.normSq (p.f x))
-  rw [tsum_eq_sum (s := p.s) (fun x hx => by simp [p.halo x hx d]),
-      tsum_eq_sum (s := p.s) (fun x hx => by simp [p.off x hx])] at h
-  exact h.trans p.unit
+  simpa only [one_mul, p.unit] using translate_sq p d (fun _ => 1)
 
 theorem change_eq (d : Dir) : p.changeSq d = 2 - 2 * p.correlation d := by
-  simp only [changeSq, Complex.normSq_sub, Finset.sum_sub_distrib, Finset.sum_add_distrib,
-    ← Finset.mul_sum, shift_unit, unit, correlation]
+  simp only [changeSq, massSq, Complex.normSq_sub, Finset.sum_sub_distrib,
+    Finset.sum_add_distrib, ← Finset.mul_sum, shift_unit, unit, correlation]
   ring
 
 theorem weighted_overlap (a : Axis) :
@@ -412,7 +460,8 @@ theorem exact_overlap (a : Axis) :
   · rw [Complex.ofReal_re]
     have h : p.directional a = 2 * (∑ d : Dir, weight a d) -
         2 * ∑ d : Dir, weight a d * p.correlation d := by
-      simp only [directional, change_eq, Finset.mul_sum, ← Finset.sum_sub_distrib]
+      change (∑ d : Dir, weight a d * p.changeSq d) = _
+      simp only [change_eq, Finset.mul_sum, ← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun _ _ => by ring
     rw [weight_sum, ← p.weighted_overlap] at h
     linarith
@@ -619,7 +668,7 @@ theorem response_off (q : State Site) (j : Axis) (x : Site) (hx : x ∉ p.s) (d 
   simp [bond_response, p.halo x hx d, p.off x hx]
 
 theorem spring_eq (q : State Site) (j : Axis) : p.springResponse q j = p.energy := by
-  simp only [springResponse, bond_response, energy, changeSq, Finset.mul_sum]
+  simp only [springResponse, bond_response, energy, changeSq, massSq, Finset.mul_sum]
   rw [Finset.sum_comm]
 
 theorem native_bound (q : State Site) (j a : Axis) :
@@ -653,14 +702,14 @@ open LeanDirac
 
 /-- Squared deviation from an arbitrary real center. -/
 def moment (p : Packet) (A : Field → Field) (b : ℝ) : ℝ :=
-  ∑ x ∈ p.s, Complex.normSq (A p.f x - (b : ℂ) * p.f x)
+  massSq p.s (dev A b p.f)
 
 theorem moment_eq (p : Packet) (A : Field → Field) (b : ℝ) :
     p.moment A b = p.moment A 0 + b ^ 2 - 2 * b * p.mean A := by
   have h : b ^ 2 = ∑ x ∈ p.s, b ^ 2 * Complex.normSq (p.f x) := by
     rw [← Finset.mul_sum, p.unit, mul_one]
   rw [h]
-  simp only [moment, mean, dot, Complex.re_sum, Finset.mul_sum,
+  simp only [moment, massSq, dev, mean, dot, Complex.re_sum, Finset.mul_sum,
     ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun x _ => ?_
   simp [Complex.normSq_apply, Complex.mul_re, Complex.mul_im]
@@ -669,8 +718,7 @@ theorem moment_eq (p : Packet) (A : Field → Field) (b : ℝ) :
 theorem spread_sq (p : Packet) (A : Field → Field) :
     p.spread A ^ 2 = p.moment A (p.mean A) := by
   unfold spread size moment centered
-  rw [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
-  simp only [Complex.sq_norm]
+  exact Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _)
 
 theorem min_moment (p : Packet) (A : Field → Field) (b : ℝ) :
     p.spread A ^ 2 ≤ p.moment A b := by
@@ -680,9 +728,9 @@ theorem min_moment (p : Packet) (A : Field → Field) (b : ℝ) :
 theorem bell_position (p : Packet) (a : Axis) (b : ℝ) :
     p.moment (position a) b =
       ∑ x ∈ p.s, ((x a : ℝ) - b)^2 * Complex.normSq (p.f x) := by
-  unfold moment
+  unfold moment massSq
   refine Finset.sum_congr rfl fun x _ => ?_
-  rw [position, ← sub_mul, map_mul, ← Complex.ofReal_intCast, ← Complex.ofReal_sub,
+  rw [dev, position, ← sub_mul, map_mul, ← Complex.ofReal_intCast, ← Complex.ofReal_sub,
     Complex.normSq_ofReal, sq]
 
 end C19Heisenberg.Packet

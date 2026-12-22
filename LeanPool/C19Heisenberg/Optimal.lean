@@ -96,15 +96,6 @@ theorem bell_step (n : ℕ) (a : Axis) (x : Site) :
     ← Complex.ofReal_add, ← Complex.ofReal_sub, ← Complex.ofReal_mul, ← Complex.ofReal_mul,
     ← mul_div_assoc, ← mul_div_assoc, h]
 
-/-- Shift a weighted square without dropping a boundary contribution. -/
-theorem translate_sq (p : Packet) (d : Dir) (g : Site → ℝ) :
-    (∑ x ∈ p.s, g (shift d x) * Complex.normSq (p.f (shift d x))) =
-      ∑ x ∈ p.s, g x * Complex.normSq (p.f x) := by
-  have h := (shift d).tsum_eq (fun x => g x * Complex.normSq (p.f x))
-  rw [tsum_eq_sum (s := p.s) (fun x hx => by simp [p.halo x hx d]),
-    tsum_eq_sum (s := p.s) (fun x hx => by simp [p.off x hx])] at h
-  exact h
-
 theorem forward_value (a : Axis) (x : Site) :
     (shift (forward a) x a : ℝ) = x a + (1 : ℝ) := by
   simp [shift, infiniteC19Neighbor, fwd_coord]
@@ -328,7 +319,7 @@ theorem square_response (f : Field) (x : Site) (a : Axis) :
 theorem axial_bound (p : Packet) (a : Axis) :
     p.spread (momentum a) ^ 2 ≤ p.changeSq (forward a) := by
   refine (p.min_moment (momentum a) 0).trans ?_
-  simp only [Packet.moment, Complex.ofReal_zero, zero_mul, sub_zero]
+  simp only [Packet.moment, massSq, dev, Complex.ofReal_zero, zero_mul, sub_zero]
   apply le_of_mul_le_mul_left _ (show (0:ℝ) < 12 by norm_num)
   rw [Finset.mul_sum]
   refine (Finset.sum_le_sum fun x _ => square_response p.f x a).trans ?_

@@ -84,12 +84,15 @@ namespace C19Heisenberg
 open LeanDirac Filter Topology
 open Complex (I)
 
+/-- Directed moment of the transverse phase current with bond counting. -/
+def flux (a : Axis) (f : Field) (x : Site) : ℝ :=
+  -1 / 2 * ∑ d : Dir, (c19Coord a d : ℝ) *
+    uniformNativeOutwardBondCurrent (c19Weight d) (f x) (f (infiniteC19Neighbor x d))
+
 /-- Pointwise, before any frequency decomposition, including interference. -/
 theorem local_bond_identity (a : Axis) (f : Field) (x : Site) :
-    -1 / 2 * ∑ d : Dir, (c19Coord a d : ℝ) *
-      uniformNativeOutwardBondCurrent (c19Weight d) (f x) (f (infiniteC19Neighbor x d)) =
-    12 * (star (f x) * momentum a f x).re := by
-  rw [momentum, response_formula]
+    flux a f x = 12 * (star (f x) * momentum a f x).re := by
+  rw [flux, momentum, response_formula]
   simp only [div_eq_mul_inv, Finset.mul_sum, Finset.sum_mul, Complex.re_sum]
   refine Finset.sum_congr rfl fun d _ => ?_
   simp [uniformNativeOutwardBondCurrent, uniformScalarPhasePair, Complex.mul_re,
@@ -154,18 +157,15 @@ open LeanDirac Filter Topology
 open Complex (I)
 
 /-- Positive free energy at the native reference mass. -/
-def shellEnergy (k : LatticeMomentum) : ℝ :=
-  Real.sqrt (chi0 ^ 2 + (c19ContinuumSpeed * k 0) ^ 2 +
-    (c19ContinuumSpeed * k 1) ^ 2 + (c19ContinuumSpeed * k 2) ^ 2)
+def shellEnergy (k : LatticeMomentum) : ℝ := tangentEnergy k
 
 theorem shell_square (k : LatticeMomentum) :
     shellEnergy k ^ 2 = chi0 ^ 2 + (c19ContinuumSpeed * k 0) ^ 2 +
       (c19ContinuumSpeed * k 1) ^ 2 + (c19ContinuumSpeed * k 2) ^ 2 :=
-  Real.sq_sqrt (by positivity)
+  tangent_square_continuum k
 
-theorem shell_pos (k : LatticeMomentum) : 0 < shellEnergy k := by
-  unfold shellEnergy chi0
-  positivity
+theorem shell_pos (k : LatticeMomentum) : 0 < shellEnergy k :=
+  lt_of_lt_of_le (by norm_num) (tangent_lower k)
 
 /-- Four-component positive-frequency readout of a polarization. -/
 def spinor (k : LatticeMomentum) (q : UniformCell2) : CubicalCell4 :=
@@ -297,11 +297,6 @@ end C19Heisenberg
 namespace C19Heisenberg
 open LeanDirac
 open Complex (I)
-
-/-- Directed moment of the transverse phase current with bond counting. -/
-def flux (a : Axis) (f : Field) (x : Site) : ℝ :=
-  -1 / 2 * ∑ d : Dir, (c19Coord a d : ℝ) *
-    uniformNativeOutwardBondCurrent (c19Weight d) (f x) (f (infiniteC19Neighbor x d))
 
 /-- Offset invariance and agreement with the normalized local flux. -/
 def represents (a : Axis) (P : Field → Field) : Prop :=
