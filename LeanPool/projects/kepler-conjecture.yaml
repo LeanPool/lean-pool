@@ -1,0 +1,60 @@
+slug: kepler-conjecture
+title: The Kepler conjecture
+summary: >-
+  Proves the sharp density bound for congruent sphere packings in three dimensions
+  and realizes the bound with a face-centered cubic packing. The development
+  proves Flyspeck's finite-radius counting bound and derives two formulations of
+  the optimal asymptotic density. The proof checks the graph enumeration, linear
+  programming, and nonlinear inequality certificates in the Lean kernel.
+branch: discrete geometry
+entry_module: LeanPool.Kepler
+authors:
+  - Zhang Zhuo
+source:
+  title: A Single-Kernel Lean 4 Formalization of the Kepler Conjecture
+  authors:
+    - Zhang Zhuo
+  url: https://github.com/lispc/kepler-lean4/tree/a39b1d6fab61e38b9704a11701a5c4b9d022b3b2
+  paper_url: https://github.com/lispc/kepler-lean4/blob/a39b1d6fab61e38b9704a11701a5c4b9d022b3b2/paper/kepler_lean4.pdf
+  github_repo: lispc/kepler-lean4
+  commit: a39b1d6fab61e38b9704a11701a5c4b9d022b3b2
+  announcement_url: https://github.com/lispc/kepler-lean4/releases/tag/v2.0.0
+  announcement_date: '2026-12-16T10:53:32Z'
+license: MIT
+status: verified
+provenance: AI
+provenance_note: >-
+  Zhang Zhuo directed the development. The upstream decision log records LLM
+  workers filling Phase 5 Lean proofs. The December 9 handoff identifies
+  coding-agent lanes that delivered Lean proofs and mathematical bridges,
+  including the WKGUESB two-dimensional proof. Section 7.4 of the release
+  paper separately credits AI help with refactoring, porting, and certificate
+  emitter scripting. See the
+  [decision log](https://github.com/lispc/kepler-lean4/blob/a39b1d6fab61e38b9704a11701a5c4b9d022b3b2/DECISIONS.md#L489-L498)
+  and the
+  [handoff](https://github.com/lispc/kepler-conjecture-lean4/blob/2bd5253bc6b0c06231a623e41f1a3e42101ded0c/docs/handoff-2026-12-09.md#L17-L35).
+main_declarations:
+  - Kepler.Spec.the_kepler_conjecture_e2e
+  - Kepler.Spec.spherePackingConstant_three_eq
+  - Kepler.Spec.leanEval_delta_three_eq
+main_results:
+  - declaration: Kepler.Spec.the_kepler_conjecture_e2e
+    informal: >-
+      For each set of points in Euclidean three-space at pairwise distance at least
+      two, some constant c bounds the number in a ball of radius r by pi r^3 / sqrt 18
+      plus c r^2 for every r at least one.
+  - declaration: Kepler.Spec.spherePackingConstant_three_eq
+    informal: >-
+      The supremum over congruent packings of the limiting upper volume fraction in
+      expanding balls is pi / sqrt 18, as an extended nonnegative real.
+  - declaration: Kepler.Spec.leanEval_delta_three_eq
+    informal: >-
+      For pairwise disjoint open unit balls, the optimal limiting upper volume
+      fraction in expanding balls is pi / sqrt 18, as a real.
+tags:
+  - sphere-packing
+  - discrete-geometry
+  - exact-certificates
+msc:
+  - 52C17
+  - 68V20
