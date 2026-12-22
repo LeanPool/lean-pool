@@ -1,0 +1,53 @@
+slug: c19-pauli
+title: Sharp spin uncertainty for cubical Dirac packets
+summary: Sharp spin uncertainty bounds for the cubical Dirac readout. Both eight-corner embeddings
+  preserve the normalized readings. On a positive-frequency periodic packet the two spin
+  weights sum to a phase pairing of the original action. An exact covariance identity
+  gives arbitrary-direction bounds, and both rest polarizations attain the minimum three-
+  axis variance sum of one half.
+branch: mathematical physics
+entry_module: LeanPool.C19Pauli
+authors:
+- G. D. Partin
+source:
+  title: LeanPauliDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanPauliDerivation/tree/4c0db710ca5829745667ab531051e2e2903c5713
+  github_repo: gpartin/LeanPauliDerivation
+  commit: 4c0db710ca5829745667ab531051e2e2903c5713
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local port.
+main_declarations:
+- C19Pauli.optimal_factor
+- C19Pauli.corner_action
+- C19Pauli.action_gap
+- C19Pauli.action_uncertainty
+- C19Pauli.corner_sum
+- C19Pauli.action_sharp
+main_results:
+- declaration: C19Pauli.optimal_factor
+  informal: The best universal coefficient in the three cyclic product inequalities is one half.
+- declaration: C19Pauli.corner_action
+  informal: Each corner embedding gives the same normalized two-channel weights. The two fractions
+    are nonnegative and sum to one.
+- declaration: C19Pauli.action_gap
+  informal: For arbitrary unit axes the covariance inequality has an exact gap determined by the
+    total polarization.
+- declaration: C19Pauli.action_uncertainty
+  informal: The two directional spreads bound half the absolute spin mean along the cross product.
+- declaration: C19Pauli.corner_sum
+  informal: In either eight-corner representation the three coordinate variances sum to at least one
+    half.
+- declaration: C19Pauli.action_sharp
+  informal: Both rest polarizations attain the three-axis minimum on every nonempty periodic
+    lattice.
+tags:
+- mathematical-physics
+- uncertainty-principle
+- spin
+msc:
+- 81P15
+- 81R05
