@@ -66,6 +66,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/BeyondBethe               https://github.com/nimaanari/formalization-beyond-bethe
   LeanPool/BicausalOT                https://github.com/maxwellapexlab/bicausalot-palomar
   LeanPool/BicyclicCores             https://github.com/skoll43/lean-pool
+  LeanPool/BinaryMovieApproximation  https://github.com/VanGogh7777/c195-lean
   LeanPool/BlaschkeLebesgue          https://github.com/lowrank/3d-blaschke-lebesgue
   LeanPool/BlockSpectralSensitivity  https://github.com/Timeroot/BS_Lam
   LeanPool/BolMoufangDistance        https://github.com/TaifengYi/Bol-loops-are-not-quadratic
@@ -288,6 +289,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/HuangJafari               https://github.com/linh-math-proofs/huang-jafari-semigroup-algebras
   LeanPool/HubbardMoments            https://github.com/zhineos/hubbard-spectral-moments
   LeanPool/HuiskenMonotonicity       https://github.com/kashif/huisken-monotonicity
+  LeanPool/HypercubeSubdivisions     https://github.com/linh-math-proofs/kim-liu-2401-15403-pfdba8942
   LeanPool/HyperellipticCurves       https://github.com/MichaelStollBayreuth/HyperellipticCurves
   LeanPool/Incompleteness            https://github.com/FormalizedFormalLogic/Incompleteness
   LeanPool/IndependentDominationCKKO https://github.com/yooeonwoo/independent-domination-ckko-lean
@@ -305,6 +307,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/JohnsonLindenstraussLean  https://github.com/claytomode/johnson-lindenstrauss-lean
   LeanPool/KLRandomness              https://github.com/bjoernkjoshanssen/klr
   LeanPool/KLS                       https://github.com/human-ai-mathematics/kls-lean
+  LeanPool/KPZDirectedLandscape      https://github.com/scottnarmstrong/KPZ-directed-landscape
   LeanPool/KahnKalai                 https://github.com/dcposch/kahn-kalai-lean
   LeanPool/KasamiCyclicAdditive      https://github.com/dsm054/kasami_cyclic_additive
   LeanPool/KloostermanWeil           https://github.com/charliedorsey/weil-bounds-toolkit
@@ -395,6 +398,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/NoncommutativeAMGM        https://github.com/lowrank/noncommutative-amgm-lean
   LeanPool/NonpluripolarProducts     https://github.com/MingchenXia/SGPT-lean
   LeanPool/NumberTheoryToolkit       https://github.com/Commutator-IO/EulerArchivesProofs
+  LeanPool/OQP34                     https://github.com/zblore/oqp34-lean
   LeanPool/OSforGFF                  https://github.com/mrdouglasny/OSforGFF
   LeanPool/OddPrimeValuationDistribution
                                      https://github.com/lyfar/gkp-carry-lean
@@ -451,6 +455,7 @@ Apache License, Version 2.0, and are redistributed here under the same license.
   LeanPool/QuillenSuslin             https://github.com/mycaule/lean-pool
   LeanPool/Rado                      https://github.com/rkirov/jordan_pick
   LeanPool/RadoNumbersLastException  https://github.com/mathdiscoveries/rado-numbers-last-exception
+  LeanPool/RainbowTournaments        https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected
   LeanPool/RamanujanNagell           https://github.com/BarinderBanwait/ramanujan_nagell
   LeanPool/RamseyReservoir           https://github.com/Egly443/lean-ramsey-reservoir
   LeanPool/RareDistances             https://github.com/dwijm12/erdos-132
