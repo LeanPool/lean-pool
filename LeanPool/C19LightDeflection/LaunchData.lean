@@ -26,7 +26,17 @@ abbrev Q := Stage1.InfiniteDynamics.Field
 /-- Site reached by one of the eighteen noncentral stencil directions. -/
 abbrev nb := infiniteGeometry.neighbor
 
-export LeanEinstein.Stage1.InfiniteDynamics (lap W adj evolve)
+/-- Componentwise weighted C19 spatial difference on the infinite lattice. -/
+abbrev lap (f : CubicSite → C3) (i : CubicSite) : C3 := Stage1.InfiniteDynamics.lap f i
+
+/-- Oriented area formed by χ and Ψ at a site. -/
+abbrev W (q : Q) (i : CubicSite) : C3 := Stage1.InfiniteDynamics.W q i
+
+/-- Adjoint of the wedge map with its first vector held fixed. -/
+abbrev adj (a g : C3) : C3 := Stage1.InfiniteDynamics.adj a g
+
+/-- History determined recursively by two initial layers and a fixed time step. -/
+abbrev evolve (h : ℝ) (x y : Q) : ℕ → Q := Stage1.InfiniteDynamics.evolve h x y
 
 theorem adj_formula (a g : C3) : adj a g =
     ![-star (a 1)*g 0-star (a 2)*g 1, star (a 0)*g 0-star (a 2)*g 2,
@@ -138,14 +148,15 @@ theorem localLap {x y : CubicSite → C3} {i : CubicSite}
     (hi : x i = y i) (hn : ∀ d, x (nb i d) = y (nb i d)) :
     lap x i = lap y i := by
   funext k
-  unfold lap scalarC19Laplacian
+  unfold lap Stage1.InfiniteDynamics.lap scalarC19Laplacian
   exact Finset.sum_congr rfl fun d _ => by
       simp only [hi,show x (infiniteGeometry.neighbor i d) = _ from hn d]
 
 theorem locality {a b x y : Q} {i : CubicSite} (h : ℝ) (old : same a b i)
     (now : same x y i) (around : ∀ d, same x y (nb i d)) :
     same (advance h a x) (advance h b y) i := by
-  have w {j} (e : same x y j) : W x j = W y j := by rw [W,W,e.1,e.2]
+  have w {j} (e : same x y j) : W x j = W y j := by rw [W, Stage1.InfiniteDynamics.W,W,
+    Stage1.InfiniteDynamics.W,e.1,e.2]
   have hw := localLap (w now) (fun d => w (around d))
   have hc := localLap now.2 (fun d => (around d).2)
   simp only [same,advance_formula,hw,hc,old.1,old.2,now.1,now.2,and_self]
@@ -168,8 +179,8 @@ theorem cone {cut : ℤ} {a b : ℕ → Q}
       (depth j ≤ cut-2*((m-1:ℕ):ℤ) → same (cross cut a b m) (a m) j) ∧
       (cut+2*((m-1:ℕ):ℤ) < depth j → same (cross cut a b m) (b m) j) := by
     induction m using Nat.twoStepInduction generalizing j with
-    | zero => simp [cross,evolve,same,join]; grind
-    | one => simp [cross,evolve,same,join]; grind
+    | zero => simp [cross,Stage1.InfiniteDynamics.evolve,same,join]; grind
+    | one => simp [cross,Stage1.InfiniteDynamics.evolve,same,join]; grind
     | more t h0 h1 =>
       have hc : Stage1.FreelyEvolves Wave.tick (cross cut a b) := free _ _ _
       rw [forced hc,forced ha,forced hb]
@@ -222,14 +233,14 @@ theorem gravityAxial (s : ℝ) (n : ℕ) (i : CubicSite) : axial (Stage2.history
 theorem axialArea {q : Q} {i : CubicSite} (h : axial q i) : W q i = 0 := by
   obtain ⟨a,b,c,d⟩ := h
   funext j
-  fin_cases j <;> simp [W,wedge,a,b,c,d]
+  fin_cases j <;> simp [wedge,a,b,c,d]
 
 theorem oneBond {x y : CubicSite → C3} {i : CubicSite}
     (hi : x i = y i) (hn : ∀ d, d ≠ 14 → x (nb i d) = y (nb i d)) (k : Fin 3) :
     lap x i k = lap y i k - (x (back i) k-y (back i) k) := by
   suffices h : lap x i k - lap y i k = - (x (back i) k-y (back i) k) by
     linear_combination h
-  unfold lap scalarC19Laplacian
+  unfold lap Stage1.InfiniteDynamics.lap scalarC19Laplacian
   rw [← Finset.sum_sub_distrib,Finset.sum_eq_single (14 : C19Neighbor)]
   · simp [hi,back, nb, c19Weight, LeanDirac.c19Weight]
   · intro d _ hd
@@ -262,7 +273,7 @@ theorem incoming {a b : ℕ → Q} {cut : ℤ}
     cases n with
     | zero =>
       have h : ¬ depth i ≤ cut := by omega
-      simp [q,cross,evolve,same,join,h]
+      simp [q,cross,Stage1.InfiniteDynamics.evolve,same,join,h]
     | succ n => exact (cone ha hb n i).2 (by omega)
   have now : same (q (n+1)) (b (n+1)) i := (cone ha hb n i).2 (by omega)
   have other (d : C19Neighbor) (h : d ≠ 14) :
@@ -271,7 +282,8 @@ theorem incoming {a b : ℕ → Q} {cut : ℤ}
     rw [stepDepth]
     have := (bounds d).2.2 h
     omega
-  have eq {x y : Q} {j} (h : same x y j) : W x j = W y j := by rw [W,W,h.1,h.2]
+  have eq {x y : Q} {j} (h : same x y j) : W x j = W y j := by rw [W, Stage1.InfiniteDynamics.W,W,
+    Stage1.InfiniteDynamics.W,h.1,h.2]
   have dw := oneBond (eq now) (fun d h => eq (other d h)) 1
   rw [axialArea (axis _ _),Pi.zero_apply,sub_zero] at dw
   have dr := oneBond now.2 (fun d h => (other d h).2)
@@ -355,7 +367,7 @@ theorem launchData (a : Launch) (e : ℝ) (i : CubicSite) :
     linear_combination a.amp^2 * Real.sin_sq_add_cos_sq θ
   refine ⟨aux _,?_,?_⟩
   · apply Complex.ext <;> simp [beam,Wave.history,Wave.carrier,Wave.profile,Wave.tangent,mode]
-  · simp [W,wedge,beam,Wave.history,c3Zero,
+  · simp [wedge,beam,Wave.history,c3Zero,
       LeanDirac.c3Zero]
 
 /-- Free axial background satisfying the bounds needed for transmission. -/
@@ -472,7 +484,7 @@ theorem transfer {q b : ℕ → Q} {n : ℕ} {i : CubicSite}
     rw [t.chi,zero] at u
     have c : (q (n+1)).chi (back i) 0 = 0 := by simpa [gainNe] using u
     have p := h.signal.resolve_left (not_not.mpr c)
-    simp [W,wedge,c,h.reg,p] at zero
+    simp [wedge,c,h.reg,p] at zero
   · intro he
     rw [he,zero_sub,norm_neg] at d
     linarith [r'.1]
@@ -503,14 +515,15 @@ theorem seed (a : Launch) (e : ℝ) (cut : ℤ) (b : ℕ → Q) (i : CubicSite)
   have hb : |a.bias| ≤ 19 := by nlinarith [sq_abs a.bias,a.radius,sq_nonneg a.amp]
   have hp : (beam a e 1).psi i 0 = 0 := rfl
   have hp' : (beam a e 1).psi i 2 = 0 := rfl
-  have eq : same (cross cut (beam a e) b 1) (beam a e 1) i := by simp [same,cross,evolve,join,hi]
+  have eq : same (cross cut (beam a e) b 1) (beam a e 1) i := by simp [same,cross,
+    Stage1.InfiniteDynamics.evolve,join,hi]
   refine ⟨⟨Or.inl ?_,?_,?_,?_⟩,?_,?_⟩
   · rwa [eq.2]
   · simp [eq.2,r,a.offset]
   · simpa [eq.2,r] using hb
   · simp [eq.1,hp']
   · simp [size,eq.1,eq.2,en,hp]
-  · rwa [W,eq.1,eq.2]
+  · rwa [W, Stage1.InfiniteDynamics.W,eq.1,eq.2]
 
 theorem front (a : Launch) (e : ℝ) (cut : ℤ) {b : ℕ → Q} (hb : Bath b)
     (n : ℕ) (i : CubicSite) (hi : depth i = cut + 2 * (n : ℤ)) :
@@ -553,14 +566,14 @@ theorem first (hb : Bath b) (i : CubicSite) (hi : depth i = cut + 2) :
   have t : Arrival q b 0 i :=
     incoming (Wave.native_wave (mode a) e) hb.free hb.axis 0 i (by omega)
   have orig : same (q 1) (beam a e 1) (back i) := by
-    simp [same,q,run,cross,evolve,join,retreat,hi]
+    simp [same,q,run,cross,Stage1.InfiniteDynamics.evolve,join,retreat,hi]
   have hw : W (q 1) (back i) 1 = 0 :=
     (seed a e cut b (back i) (by rw [retreat]; omega)).2.2
   have v : (q 2).psi i 0 = 0 := by simpa [hw] using t.psi
   have h := (front a e cut hb 1 i (by omega)).1.signal
   refine ⟨?_,v,h.resolve_right (not_not.mpr v),?_⟩
   · simpa [hw,orig.2] using t.chi
-  · simp [W,wedge,v,show (q 2).psi i 2 = _ from t.matter]
+  · simp [wedge,v,show (q 2).psi i 2 = _ from t.matter]
 
 /-- The new matter component comes from the previous site's area and
 the receiving regulator. Both phases are retained. -/
@@ -685,18 +698,18 @@ theorem compact (a : Launch) (e : ℝ) (A : Patch) (c : ℤ) (s : ℝ)
     same (x n) (y n) i ∧ same (x (n+1)) (y (n+1)) i := by
   apply footprint (launched _ _ _ _ _) (launched _ _ _ _ _) _ n i h
   intro j hj
-  simp [same,packet,cross,join,source,evolve,prepared,hj]
+  simp [same,packet,cross,join,source,Stage1.InfiniteDynamics.evolve,prepared,hj]
 
 theorem axialStep {x y : Q} (hx : ∀ i, axial x i) (hy : ∀ i, axial y i)
     (i : CubicSite) : axial (advance Wave.tick x y) i := by
   have hz : W y = 0 := funext fun j => axialArea (hy j)
   have dz : lap (0 : CubicSite → C3) i = 0 := by
     funext k
-    simp [lap,scalarC19Laplacian]
+    simp [Stage1.InfiniteDynamics.lap,scalarC19Laplacian]
   have u : lap y.chi i 0 = 0 := by
-    simp [lap,scalarC19Laplacian,fun j => (hy j).1]
+    simp [Stage1.InfiniteDynamics.lap,scalarC19Laplacian,fun j => (hy j).1]
   have v : lap y.chi i 1 = 0 := by
-    simp [lap,scalarC19Laplacian,fun j => (hy j).2.1]
+    simp [Stage1.InfiniteDynamics.lap,scalarC19Laplacian,fun j => (hy j).2.1]
   obtain ⟨a,b,c,d⟩ := hx i
   obtain ⟨f,g,h,k⟩ := hy i
   simp [axial,advance_formula,advanceRow_formula,kickC_formula,kickP_formula,c3Add,c3ScaleReal,
@@ -709,8 +722,9 @@ theorem dark (a : Launch) (e : ℝ) (c : ℤ) (s : ℝ) (n : ℕ) :
   | zero | one =>
     intro i
     by_cases hi : depth i ≤ c
-    · simp [axial,packet,cross,join,source,evolve,prepared,vacuum,hi]
-    · simpa [packet,cross,join,source,evolve,hi,axial] using gravityAxial s _ i
+    · simp [axial,packet,cross,join,source,Stage1.InfiniteDynamics.evolve,prepared,vacuum,hi]
+    · simpa [packet,cross,join,source,Stage1.InfiniteDynamics.evolve,hi,
+      axial] using gravityAxial s _ i
   | more n h0 h1 =>
     rw [forced (launched a e ∅ c s) n]
     exact axialStep h0 h1
@@ -764,7 +778,7 @@ def viewed (b : ℤ) (x : Q) : Q := ⟨x.psi ∘ mirror b,x.chi ∘ mirror b⟩
 theorem mirrorLap (b : ℤ) (f : CubicSite → C3) (i : CubicSite) :
     lap (f ∘ mirror b) i = lap f (mirror b i) := by
   funext k
-  unfold lap scalarC19Laplacian
+  unfold lap Stage1.InfiniteDynamics.lap scalarC19Laplacian
   apply Fintype.sum_equiv flipDir
   intro d
   simp only [Function.comp_apply,keepWeight,← show nb = infiniteGeometry.neighbor from rfl,
@@ -1027,7 +1041,7 @@ theorem spot (hb : Bath (Stage2.history s)) (n : ℕ) (i : CubicSite)
     have l : i ∈ A := lit
     obtain ⟨live,u,_⟩ := seed a e c (Stage2.history s) i hc
     have t : same (packet a e A c s 1) (run a e c (Stage2.history s) 1) i := by
-      simp [same,packet,cross,run,source,evolve,join,hc,prepared,l]
+      simp [same,packet,cross,run,source,Stage1.InfiniteDynamics.evolve,join,hc,prepared,l]
       rfl
     rw [pow_zero,one_mul]
     exact copySeed t live u
@@ -1045,7 +1059,7 @@ theorem oldAxial (hb : Bath (Stage2.history s)) (n : ℕ) (i : CubicSite)
   cases n with
   | zero =>
     have h : ¬ depth i ≤ c := by omega
-    simpa [axial,packet,cross,evolve,join,h] using gravityAxial s 0 i
+    simpa [axial,packet,cross,Stage1.InfiniteDynamics.evolve,join,h] using gravityAxial s 0 i
   | succ n => exact packetCone a e A c hb n i (by omega)
 
 end LightDeflection.Dynamic

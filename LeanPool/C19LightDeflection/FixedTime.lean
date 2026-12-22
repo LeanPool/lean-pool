@@ -27,12 +27,12 @@ def nextValue (a b : ℝ) := 2*b-a-b^3/361
 
 theorem oscillatorArea (p : CubicSite) (a : ℝ) : W (oscillator p a) = 0 := by
   funext i k
-  fin_cases k <;> simp [W,wedge,oscillator]
+  fin_cases k <;> simp [wedge,oscillator]
 
 theorem scalarStep (p : CubicSite) (a b : ℝ) :
     advance Wave.tick (oscillator p a) (oscillator p b) = oscillator p (nextValue a b) := by
   have zero (i : CubicSite) : lap (0 : CubicSite → C3) i = 0 := by
-    funext k; simp [lap,scalarC19Laplacian]
+    funext k; simp [Stage1.InfiniteDynamics.lap,scalarC19Laplacian]
   have spring (i) : lap (oscillator p b).chi i = 0 := zero i
   rw [advance_formula]
   apply congrArg₂ (fun x y => (⟨x,y⟩ : Q)) <;> funext i k

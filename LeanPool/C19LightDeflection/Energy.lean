@@ -41,7 +41,8 @@ theorem adjLap (a : C3) (x : CubicSite → C3) (i : CubicSite) (k : Fin 3) :
     adj a (lap x i) k = -bonds i (fun j => adj a (x j) k) := by
   have hk : k = 0 ∨ k = 1 ∨ k = 2 := by revert k; decide
   rcases hk with rfl | rfl | rfl <;>
-    simp only [adj_formula, lap, scalarC19Laplacian, bonds, nb, Finset.mul_sum,
+    simp only [adj_formula, Stage1.InfiniteDynamics.lap, scalarC19Laplacian, bonds, nb,
+      Finset.mul_sum,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons,
       ← Finset.sum_add_distrib,← Finset.sum_sub_distrib,← Finset.sum_neg_distrib] <;>
@@ -54,7 +55,7 @@ theorem decompose (x : Q) (i : CubicSite) (k : Fin 3) :
       onP x i k + 2*bonds i (fun j => pullP x i j k) := by
   constructor
   · simp only [kickC_formula,c3Add,c3ScaleReal,onC,adjLap,pullC,add_right_inj,bonds,
-      lap,scalarC19Laplacian,nb,LeanDirac.c3Add,LeanDirac.c3ScaleReal]
+      Stage1.InfiniteDynamics.lap,scalarC19Laplacian,nb,LeanDirac.c3Add,LeanDirac.c3ScaleReal]
     rw [mul_neg,← neg_mul,Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro d _
@@ -459,11 +460,11 @@ theorem areaSmooth {x : ℝ → Q} (h : regular x) (i : CubicSite) (k : Fin 3) :
     DifferentiableAt ℝ (fun s => W (x s) i k) 0 := by
   obtain ⟨a,b⟩ := h
   fin_cases k
-  · simp only [W, wedge, Fin.zero_eta, Fin.isValue]
+  · simp only [wedge, Fin.zero_eta, Fin.isValue]
     fun_prop
-  · simp only [W, wedge, Fin.mk_one, Fin.isValue]
+  · simp only [wedge, Fin.mk_one, Fin.isValue]
     fun_prop
-  · simp only [W, wedge, Fin.reduceFinMk, Fin.isValue]
+  · simp only [wedge, Fin.reduceFinMk, Fin.isValue]
     fun_prop
 
 theorem adjSmooth {x y : ℝ → C3}
@@ -483,7 +484,7 @@ theorem adjSmooth {x y : ℝ → C3}
 theorem lapSmooth {x : ℝ → CubicSite → C3}
     (a : ∀ i k, DifferentiableAt ℝ (fun s => x s i k) 0) (i : CubicSite) (k : Fin 3) :
     DifferentiableAt ℝ (fun s => lap (x s) i k) 0 := by
-  unfold lap scalarC19Laplacian
+  unfold lap Stage1.InfiniteDynamics.lap scalarC19Laplacian
   fun_prop
 
 theorem densitySmooth {x : ℝ → C3}
@@ -775,21 +776,23 @@ theorem initial (a : Launch) (e : ℝ) {A : Patch} {j : CubicSite} (h : isolated
     Starting (packet a e A (depth j) s) j s ((beam a e 1).chi j 0) := by
   refine ⟨launched _ _ _ _ _,?_,?_,?_,?_⟩
   · intro i hi
-    simp [same,packet,cross,evolve,join,not_le.mpr hi]
+    simp [same,packet,cross,Stage1.InfiniteDynamics.evolve,join,not_le.mpr hi]
   · intro i hi
-    simp [same,packet,cross,evolve,join,not_le.mpr hi]
+    simp [same,packet,cross,Stage1.InfiniteDynamics.evolve,join,not_le.mpr hi]
   · funext i
     by_cases hi : depth i ≤ depth j
-    · funext k; fin_cases k <;> simp [W,wedge,packet,cross,source,evolve,join,prepared,hi]
-    · simpa [W,packet,cross,evolve,join,hi] using axialArea (gravityAxial s 1 i)
+    · funext k; fin_cases k <;> simp [wedge,packet,cross,source,
+      Stage1.InfiniteDynamics.evolve,join,prepared,hi]
+    · simpa [W, Stage1.InfiniteDynamics.W,packet,cross,Stage1.InfiniteDynamics.evolve,join,
+      hi] using axialArea (gravityAxial s 1 i)
   · intro i hi
     by_cases ij : i = j
     · subst i
-      simp [packet,cross,evolve,join,source,prepared,h.1]
+      simp [packet,cross,Stage1.InfiniteDynamics.evolve,join,source,prepared,h.1]
     · have na : i ∉ A := fun h' => by have := h.2 i h' ij; omega
       by_cases l : depth i ≤ depth j
-      · simp [packet,cross,evolve,join,l,source,prepared,na,ij,vacuum]
-      · simpa [packet,cross,evolve,join,l,ij] using (gravityAxial s 1 i).1
+      · simp [packet,cross,Stage1.InfiniteDynamics.evolve,join,l,source,prepared,na,ij,vacuum]
+      · simpa [packet,cross,Stage1.InfiniteDynamics.evolve,join,l,ij] using (gravityAxial s 1 i).1
 
 variable {q : History} {j : CubicSite} {s : ℝ} {u : ℂ}
 

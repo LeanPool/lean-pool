@@ -260,9 +260,10 @@ theorem MatchedFront.two (h : MatchedFront q r j) (i : CubicSite) (hi : depth j 
 theorem MatchedFront.area (h : MatchedFront q r j) : W (q 2) = W (r 2) := by
   funext i
   by_cases hi : depth j < depth i
-  · rw [W,W,(h.two i hi).1,(h.two i hi).2]
+  · rw [W, Stage1.InfiniteDynamics.W,W, Stage1.InfiniteDynamics.W,(h.two i hi).1,(h.two i hi).2]
   · funext k
-    fin_cases k <;> simp [W,wedge,h.emptyQ i (le_of_not_gt hi),h.emptyR i (le_of_not_gt hi)]
+    fin_cases k <;> simp [wedge,h.emptyQ i (le_of_not_gt hi),
+      h.emptyR i (le_of_not_gt hi)]
 
 theorem MatchedFront.matter (h : MatchedFront q r j) (i : CubicSite) (hi : depth j < depth i) :
     (q 3).psi i = (r 3).psi i := by
@@ -281,7 +282,8 @@ theorem MatchedFront.three (h : MatchedFront q r j) (i : CubicSite) (hi : depth 
 
 private theorem vacant {s : ℝ} {u : ℂ} (h : Starting q j s u) (i : CubicSite)
     (a : (q 0).psi i = 0) (b : (q 1).psi i = 0) : (q 2).psi i = 0 := by
-  have l : lap (0 : CubicSite → C3) i = 0 := by funext k; simp [lap,scalarC19Laplacian]
+  have l : lap (0 : CubicSite → C3) i = 0 := by funext k; simp [Stage1.InfiniteDynamics.lap,
+    scalarC19Laplacian]
   rw [forced h.free 0]
   funext k
   fin_cases k <;> simp [advance_formula,advanceRow_formula,a,b,kickP_formula,c3Add,c3ScaleReal,
@@ -301,19 +303,23 @@ theorem rearDelay (a : Launch) (e : ℝ) (j : CubicSite) (s : ℝ) :
     rw [eq]
   refine ⟨x.free,y.free,?_,?_,?_,?_⟩
   · intro i hi
-    simp [along,runHead,packet,against,oppositeRun,releaseWave,same,cross,join,evolve,not_le.mpr hi]
+    simp [along,runHead,packet,against,oppositeRun,releaseWave,same,cross,join,
+      Stage1.InfiniteDynamics.evolve,not_le.mpr hi]
   · intro i hi
     have ne : i ≠ back j := fun h => by rw [h,retreat] at hi; omega
     by_cases hit : i = j
     · subst i
-      simp [along,runHead,packet,against,oppositeRun,releaseWave,same,cross,join,source,evolve,
+      simp [along,runHead,packet,against,oppositeRun,releaseWave,same,cross,join,source,
+        Stage1.InfiniteDynamics.evolve,
         truncateWave,prepared,tandem,head]
-    · simp [along,runHead,packet,against,oppositeRun,releaseWave,same,cross,join,source,evolve,
+    · simp [along,runHead,packet,against,oppositeRun,releaseWave,same,cross,join,source,
+      Stage1.InfiniteDynamics.evolve,
         truncateWave,prepared,tandem,ne,hit]
   · intro i hi
-    apply vacant x <;> simp [packet,cross,evolve,join,source,prepared,hi]
+    apply vacant x <;> simp [packet,cross,Stage1.InfiniteDynamics.evolve,join,source,prepared,hi]
   · intro i hi
-    apply vacant y <;> simp [against,oppositeRun,releaseWave,cross,evolve,join,truncateWave,hi]
+    apply vacant y <;> simp [against,oppositeRun,releaseWave,cross,Stage1.InfiniteDynamics.evolve,
+      join,truncateWave,hi]
 
 end LightDeflection.Dynamic
 
@@ -339,10 +345,10 @@ private theorem unchangedPair {x y z w : Q} (a : axial x i)
     pump x y i = pump z w i := by
   have az := toAxial (x:=z) (y:=x) ⟨b.1.symm,b.2.symm⟩ a
   have left (v) : linkPair x y i (nb i v) = linkPair z w i (nb i v) := by
-    simp only [linkPair,pullC,pullP,W,b.1,b.2,c.1,c.2,(d v).1,(d v).2]
+    simp only [linkPair,pullC,pullP,W, Stage1.InfiniteDynamics.W,b.1,b.2,c.1,c.2,(d v).1,(d v).2]
   have right (v) : linkPair y x (nb i v) i = linkPair w z (nb i v) i := by
     have z0 : z.psi (nb i v) 0 = 0 := by rw [← (d v).1,f]
-    simp [linkPair,pullC,W,f,z0,e,c.1,c.2,(d v).2,dotR]
+    simp [linkPair,pullC,W, Stage1.InfiniteDynamics.W,f,z0,e,c.1,c.2,(d v).2,dotR]
   rw [← driftChanges,← driftChanges,driftEq,driftEq]
   have p : polarization x y i = polarization z w i := by
     simp only [polarization,left,fun l => (silentPair (y:=y) a l).1,
