@@ -386,7 +386,8 @@ private theorem countable_lower_approximation (p : Exponent)
     exact hv d
   · intro b hb hbB
     let g := (r • a - b)⁺ ⊓ ((1 - r) • a)
-    have hg : 0 ≤ g := le_inf (posPart_nonneg _) (smul_nonneg (by linarith) ha)
+    have h1r : 0 < 1 - r := sub_pos.mpr hr1
+    have hg : 0 ≤ g := le_inf (posPart_nonneg _) (smul_nonneg h1r.le ha)
     have hgd (d : D) : g ⊓ d.1 = 0 := by
       rw [← hveq d]
       apply le_antisymm _ (le_inf hg (posPart_nonneg _))
@@ -399,11 +400,11 @@ private theorem countable_lower_approximation (p : Exponent)
       hdet g hg (fun d hd => hgd ⟨d, hd⟩) _ ⟨u, hu, rfl⟩
     have hupper : a - g ∈ upperBounds A := by
       intro u hu
-      apply (free_le_iff p _ _).mpr
+      apply (free_le_iff p (E := E) _ _).mpr
       intro φ
-      have hua := (free_le_iff p _ _).mp (hA.1 hu) φ
-      have hgφ := (free_le_iff p _ _).mp hg φ
-      have hgbound := (free_le_iff p _ _).mp (show g ≤ (1 - r) • a from inf_le_right) φ
+      have hua := (free_le_iff p (E := E) _ _).mp (hA.1 hu) φ
+      have hgφ := (free_le_iff p (E := E) _ _).mp hg φ
+      have hgbound := (free_le_iff p (E := E) _ _).mp (show g ≤ (1 - r) • a from inf_le_right) φ
       have hz := congrArg (fun f : Free p E => f φ) (hgu u hu)
       change min (g φ) (max (u φ - r * a φ) 0) = 0 at hz
       change g φ ≤ (1 - r) * a φ at hgbound
@@ -413,23 +414,22 @@ private theorem countable_lower_approximation (p : Exponent)
       have hgp : 0 < g φ := lt_of_le_of_ne hgφ (Ne.symm hzero)
       have hur : u φ ≤ r * a φ := by
         by_contra! hlt
-        exact (lt_min hgp (lt_max_of_lt_left (by linarith))).ne' hz
-      nlinarith
-    have hgzero : g ≤ 0 := by
-      have h := hA.2 hupper
-      exact sub_nonpos.mp (by simpa using sub_le_sub_left h a)
-    apply (free_le_iff p _ _).mpr
+        exact (lt_min hgp (lt_max_of_lt_left (sub_pos.mpr hlt))).ne' hz
+      calc
+        u φ ≤ r * a φ := hur
+        _ = a φ - (1 - r) * a φ := by rw [sub_mul, one_mul, sub_sub_cancel]
+        _ ≤ a φ - g φ := sub_le_sub_left hgbound _
+    have hgzero : g ≤ 0 := (le_sub_self_iff _).mp (hA.2 hupper)
+    apply (free_le_iff p (E := E) _ _).mpr
     intro φ
-    have hgz := (free_le_iff p _ _).mp hgzero φ
-    have haφ := (free_le_iff p _ _).mp ha φ
-    have hbφ := (free_le_iff p _ _).mp hb φ
-    change 0 ≤ a φ at haφ
+    have hgz := (free_le_iff p (E := E) _ _).mp hgzero φ
+    have hbφ := (free_le_iff p (E := E) _ _).mp hb φ
     change 0 ≤ b φ at hbφ
     change r * a φ ≤ b φ
     change min (max (r * a φ - b φ) 0) ((1 - r) * a φ) ≤ 0 at hgz
     by_contra! hlt
-    have hap : 0 < a φ := by nlinarith
-    exact (lt_min (lt_max_of_lt_left (by linarith)) (mul_pos (by linarith) hap)).not_ge hgz
+    have hap : 0 < a φ := pos_of_mul_pos_right (hbφ.trans_lt hlt) hr
+    exact (lt_min (lt_max_of_lt_left (sub_pos.mpr hlt)) (mul_pos h1r hap)).not_ge hgz
 
 private theorem countable_lub_positive (p : Exponent)
     (A : Set (Free p E)) (a : Free p E) (hA : IsLUB A a) (hne : A.Nonempty)
@@ -501,8 +501,10 @@ theorem csp (p : Exponent) : CountableSupProperty (Free p E) := by
       have hbase : a₀ ≤ b := hb (Set.mem_insert _ _)
       have hDupper : b - a₀ ∈ upperBounds D := by
         intro d hd
-        exact (hveq ⟨d, hd⟩).symm.trans_le (sub_le_sub_right
-          (sup_le (hb (Set.mem_insert_of_mem _ (Set.mem_range_self ⟨d, hd⟩))) hbase) a₀)
+        let index : D := ⟨d, hd⟩
+        have hvb : v index ≤ b := hb (Set.mem_insert_of_mem _ (Set.mem_range_self index))
+        have hvab : v index ⊔ a₀ ≤ b := sup_le hvb hbase
+        exact (hveq index).symm.trans_le (sub_le_sub_right hvab a₀)
       exact (sub_le_sub_iff_right a₀).mp (hDlub.2 hDupper)
   · exact ⟨A, Set.Subset.rfl, (Set.not_nonempty_iff_eq_empty.mp hne) ▸ Set.countable_empty, hA⟩
 
@@ -516,11 +518,15 @@ theorem sigma_order_continuity (p : Exponent)
 
 private theorem positive_fvl_approximation (p : Exponent) (f : Free p F) (hf : 0 ≤ f)
     {ε : ℝ} (hε : 0 < ε) : ∃ g : FVL F, 0 ≤ g ∧ ‖ofFVL p (E := F) g - f‖ < ε := by
-  obtain ⟨g, hg⟩ := (denseRange_ofFVL p).exists_dist_lt f hε
+  obtain ⟨g, hg⟩ := denseRange_exists_norm_sub_lt (denseRange_ofFVL p (E := F)) f hε
   refine ⟨g ⊔ 0, le_sup_right, ?_⟩
-  rw [SupHomClass.map_sup, map_zero, ← sup_eq_left.mpr hf]
-  exact (norm_sup_sub_sup_le_norm _ _ _).trans_lt
-    (by simpa only [dist_eq_norm, norm_sub_rev] using hg)
+  let e := ofFVL p (E := F)
+  have he : e (g ⊔ 0) = e g ⊔ 0 := (e.map_sup' g 0).trans (congrArg (e g ⊔ ·) (map_zero e))
+  calc
+    ‖e (g ⊔ 0) - f‖ = ‖(e g ⊔ 0) - (f ⊔ 0)‖ :=
+      congrArg₂ (fun x y : Free p F => ‖x - y‖) he (sup_eq_left.mpr hf).symm
+    _ ≤ ‖e g - f‖ := norm_sup_sub_sup_le_norm _ _ _
+    _ < ε := hg
 
 private theorem fvl_minima_decreases (p : Exponent) (h : ℕ → Free p F)
     (hh : DecreasesToZero h) (g : ℕ → FVL F) (hgpos : ∀ n, 0 ≤ g n)
@@ -569,8 +575,9 @@ private theorem sigma_test_of_fvl (p : Exponent) (S : LatticeOperator (Free p F)
     let C := ‖S.toContinuousLinearMap‖
     have hC : 0 ≤ C := norm_nonneg _
     let c (n : ℕ) : ℝ := ‖v‖ / (4 * (1 + C)) * (1 / 2 : ℝ) ^ n
+    have hC1 : 0 < 1 + C := add_pos_of_pos_of_nonneg zero_lt_one hC
     have hc (n : ℕ) : 0 < c n :=
-      mul_pos (div_pos hvnorm (mul_pos (by norm_num) (by linarith))) (pow_pos (by norm_num) n)
+      mul_pos (div_pos hvnorm (mul_pos (by norm_num) hC1)) (pow_pos one_half_pos n)
     choose g hgpos hgerr using (fun n => positive_fvl_approximation p (h n)
       (hh.2.1 ⟨n, rfl⟩) (hc n))
     have hcsum : Summable c := summable_geometric_two.mul_left _
@@ -597,8 +604,11 @@ private theorem sigma_test_of_fvl (p : Exponent) (S : LatticeOperator (Free p F)
         ring
       exact (heq ▸ summable_geometric_two.hasSum.mul_left (‖v‖ / (4 * (1 + C)))).mul_left C
     have henorm : ‖e‖ < ‖v‖ := (tsum_of_norm_bounded hsum hzc).trans_lt (by
-      rw [← mul_div_assoc, div_lt_iff₀ (by positivity)]
-      nlinarith)
+      rw [← mul_div_assoc, div_lt_iff₀ (mul_pos zero_lt_two hC1)]
+      rw [mul_comm ‖v‖]
+      exact mul_lt_mul_of_pos_right
+        ((lt_add_of_pos_left C zero_lt_one).trans_le (le_mul_of_one_le_left hC1.le one_le_two))
+        hvnorm)
     have hvg (n : ℕ) : v - e ≤ S (embed (g n)) := by
       have hz : S (h n) - S (embed (g n)) ≤ z n := by
         simpa only [z, map_sub, neg_sub] using neg_le_abs (S (embed (g n) - h n))
@@ -790,7 +800,7 @@ def idealBidualEval (M : Submodule ℝ E) : M →ₗ[ℝ] WeakDual ℝ (Dual M) 
 
 private theorem idealBidualEval_norm (M : Submodule ℝ E) (x : M) :
     ‖(idealBidualEval M x).toStrongDual‖ = ‖x‖ :=
-  (NormedSpace.inclusionInDoubleDualLi ℝ).norm_map x
+  (NormedSpace.inclusionInDoubleDualLi ℝ (E := M)).norm_map x
 
 private theorem HasNormWitnesses.finite_model {B : Set E} (hB : HasNormWitnesses B)
     (M : Submodule ℝ E) (hBM : B ⊆ M)
@@ -869,8 +879,8 @@ private theorem HasNormWitnesses.bidual_model {B : Set E} (hB : HasNormWitnesses
     have hc : Continuous (fun R : E → WeakDual ℝ (Dual M) =>
         i.1.1.sum (fun x q => (q : ℝ) • R x) - idealBidualEval M ⟨i.1.2, hBM i.1.2.2⟩) := by
       exact (continuous_finsetSum i.1.1.support
-        (fun x _ => (show Continuous (fun R : E → WeakDual ℝ (Dual M) => R x)
-          from continuous_apply x).const_smul (i.1.1 x : ℝ))).sub continuous_const
+        (fun x _ => (continuous_apply (A := fun _ : E => WeakDual ℝ (Dual M)) x).const_smul
+          (i.1.1 x : ℝ))).sub continuous_const
     convert (WeakDual.isClosed_closedBall (0 : Dual (Dual M))
       (‖i.1.1.sum (fun x q => (q : ℝ) • x) - i.1.2.1‖ + i.2.1)).preimage hc using 1
     ext R
@@ -1065,7 +1075,7 @@ theorem fvl_finite_generators (p : Exponent) (f : FVL E) :
 private theorem free_countable_generators (p : Exponent) (f : Free p E) :
     ∃ A : Set E, A.Countable ∧ ∀ M : Submodule ℝ E, IsBanachSpaceIdeal M → A ⊆ M →
       f ∈ Set.range (induced p M.subtypeL) := by
-  obtain ⟨w, hw, hlim⟩ := mem_closure_iff_seq_limit.mp (denseRange_ofFVL p f)
+  obtain ⟨w, hw, hlim⟩ := mem_closure_iff_seq_limit.mp (denseRange_ofFVL p (E := E) f)
   choose v hv using hw
   have hvlim : Tendsto (fun n => ofFVL p (E := E) (v n)) atTop (𝓝 f) := by
     simpa only [hv] using hlim
@@ -2088,18 +2098,12 @@ theorem algebraic_normed_identification :
     change L f = L g at h
     exact Subtype.ext (ContinuousMap.ext fun φ => by rw [← heval f φ, ← heval g φ, h])
   let H := (algebraicFreeSublattice E).subtype.comp L
-  let C : VectorSublattice ((E →ₗ[ℝ] ℝ) → ℝ) :=
-    { toSubmodule := H.toLinearMap.range
-      sup_mem' := by
-        rintro _ _ ⟨f, rfl⟩ ⟨g, rfl⟩
-        exact ⟨f ⊔ g, map_sup H f g⟩ }
   have hsurj : Function.Surjective L := by
-    intro v
-    have hv : v.1 ∈ C := by
-      apply VectorSublattice.generated_le (Y := C) _ v.2
+    have hgen : Set.range (fun x : E => fun φ : E →ₗ[ℝ] ℝ => φ x) ⊆ Set.range H := by
       rintro _ ⟨x, rfl⟩
       exact ⟨FVLv.of x, congrArg Subtype.val (FVLv.lift_of (algebraicDelta E) x)⟩
-    obtain ⟨f, hf⟩ := hv
+    intro v
+    obtain ⟨f, hf⟩ := VectorSublattice.generated_subset_range H hgen v.2
     exact ⟨f, Subtype.ext hf⟩
   let U : VecLatEquiv (FVL E) (AlgebraicFVL E) :=
     { LinearEquiv.ofBijective L.toLinearMap ⟨hinj, hsurj⟩ with

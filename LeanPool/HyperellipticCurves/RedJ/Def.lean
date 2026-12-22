@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Curve.BaseChange
 public import LeanPool.HyperellipticCurves.RedJ.RedIdealPrincipal
@@ -107,10 +108,10 @@ theorem isPrincipal_redIdealBar_span (hf : f.Monic) (hdeg : 0 < f.natDegree)
       rw [hre, him, ← map_algebraMap_integralClosure_eq f L] at h0
       obtain ⟨b, hb⟩ := hsq x (isIntegral_trans x hx) h0
       exact ⟨b, by rwa [← map_algebraMap_integralClosure_eq f L]⟩
-  obtain ⟨a, ha⟩ := hprin.principal
-  refine ⟨fromClosureResidue f L a, ?_⟩
-  rw [redIdealBar, Ideal.map_span, Set.image_singleton, ← hw'def, ha,
-    Ideal.submodule_span_eq, Ideal.map_span, Set.image_singleton]
+  have spanMap : (Ideal.span {w}).map (toClosureIndex f L) = Ideal.span {w'} := by
+    rw [Ideal.map_span, Set.image_singleton, hw'def]
+  rw [redIdealBar, spanMap]
+  exact hprin.map_ringHom (fromClosureResidue f L)
 
 open nonZeroDivisors in
 /-- The graph of the reduction map on the Jacobian: `r` is a reduction of `c` if some

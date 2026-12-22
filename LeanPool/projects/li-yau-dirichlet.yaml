@@ -1,0 +1,75 @@
+slug: li-yau-dirichlet
+title: Li–Yau inequalities on Dirichlet spaces
+summary: The general Li–Yau theorems assume a regular strongly local symmetric Dirichlet
+  form on a complete, locally compact, second-countable intrinsic metric space with a
+  full-support, energy-dominant, sigma-finite Radon measure. They take a specified
+  symmetric heat kernel of the form semigroup that is strictly positive and jointly
+  continuous in the spatial variables at each positive time. The kernel inequality
+  gives conservation, volume growth, Gaussian bounds, Poincaré inequalities, and
+  gradient estimates. Local criteria are uniform across families of spaces with
+  these data. The Lie-group application gives time-uniform gradient
+  estimates for bracket-generating sub-Laplacians on connected groups of polynomial
+  volume growth and bounds depending only on homogeneous dimension for Carnot groups.
+branch: analysis of PDEs
+entry_module: LeanPool.LiYau
+authors:
+- Fabrice Baudoin
+source:
+  title: Li–Yau inequalities on Dirichlet spaces
+  doi: 10.5281/zenodo.25274134
+  arxiv: '2612.09973'
+  url: https://github.com/fbaudoin/li-yau-lean/tree/e780995c60101e9290ed83f9fd6253e7fdc8e753
+  github_repo: fbaudoin/li-yau-lean
+  commit: e780995c60101e9290ed83f9fd6253e7fdc8e753
+  announcement_url: https://github.com/fbaudoin/li-yau-lean/releases/tag/v1.0.0
+  announcement_date: '2026-12-15T17:35:19Z'
+status: verified
+license: Apache-2.0
+provenance: AI
+provenance_evidence: Fabrice Baudoin supervised the Lean formalization produced by
+  Fable 5.2 and Astra 6.3. The resolvent and normal-contraction adapter uses Yuka
+  Ota's Apache-2.0 DirichletForms at 1af15f2b531d92aedd656300658bf097bbc2c473.
+main_declarations:
+- LiYau.Main.A_gaussian
+- LiYau.Main.B_semigroup_with_domain
+- LiYau.Main.C
+- LiYau.Main.D
+- LiYau.Main.CD_family
+- LiYau.Main.E
+- LiYau.Main.E_carnot
+main_results:
+- declaration: LiYau.Main.A_gaussian
+  informal: Derives two-sided Gaussian bounds from a Li–Yau inequality for the intrinsic
+    heat kernel of the Dirichlet form.
+- declaration: LiYau.Main.B_semigroup_with_domain
+  informal: Under the kernel Li–Yau inequality, proves an almost-everywhere gradient
+    bound for the heat average of a form-domain datum and shows both are locally in
+    the form domain.
+- declaration: LiYau.Main.C
+  informal: For a supplied heat kernel under the standing Dirichlet-space hypotheses,
+    characterizes the uniform kernel inequality by elliptic, smoothing, and gradient
+    conditions, each paired with volume doubling at the relevant scales.
+- declaration: LiYau.Main.D
+  informal: For a supplied heat kernel under the standing Dirichlet-space hypotheses,
+    characterizes the uniform kernel inequality by three local criteria, namely Harnack
+    with Poisson estimates, Harnack with gradient estimates, and local Li–Yau inequalities.
+- declaration: LiYau.Main.CD_family
+  informal: Proves the kernel, elliptic, gradient, and local equivalences with common
+    constants across a family of spaces and scales. Each space has the standing
+    Dirichlet-form data and a specified heat kernel. The elliptic and gradient
+    conditions include volume doubling.
+- declaration: LiYau.Main.E
+  informal: Gives time-uniform heat-semigroup gradient domination for left-invariant
+    bracket-generating fields on a connected Lie group of polynomial volume growth
+    with Haar measure.
+- declaration: LiYau.Main.E_carnot
+  informal: Bounds Carnot-group gradient costs in terms of homogeneous dimension.
+tags:
+- Dirichlet forms
+- heat kernels
+- Li–Yau inequalities
+- Lie groups
+msc:
+- 35K08
+- 31C25
+- 58J35
