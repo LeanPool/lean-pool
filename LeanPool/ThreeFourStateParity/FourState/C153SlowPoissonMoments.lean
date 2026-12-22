@@ -207,7 +207,7 @@ theorem integer_time_poisson_moments (n : ℕ) :
   have hr' : (r : ℝ) = Real.pi * n := hr.trans (mul_comm _ _)
   have hpar : Real.exp (-(r : ℝ)) * Real.cos r = (-Real.exp (-Real.pi)) ^ n := by
     rw [hr, Real.cos_nat_mul_pi, show -((n : ℝ) * Real.pi) = (n : ℝ) * (-Real.pi) by ring,
-      Real.exp_nat_mul]
+      Real.exp_natCast_mul]
     rw [← mul_pow]
     congr 1
     ring
