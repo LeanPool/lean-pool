@@ -89,7 +89,7 @@ theorem Packing.finite_inter_ball {V : Set Space3} (hV : Packing V) (r : ℝ) :
       simp only [Function.onFun]
       rw [disjoint_iff_inter_eq_empty]
       by_contra hne'
-      obtain ⟨w, hwu, hwv⟩ := Set.nonempty_iff_ne_empty.mpr hne'
+      obtain ⟨w, hwu, hwv⟩ := Set.ne_empty_iff_nonempty.mpr hne'
       have : dist u v ≤ dist u w + dist w v := dist_triangle u w v
       rw [Metric.mem_ball] at hwu hwv
       linarith [dist_comm u w ▸ hwu]
