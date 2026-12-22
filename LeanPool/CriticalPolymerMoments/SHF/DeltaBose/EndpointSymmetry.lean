@@ -54,12 +54,12 @@ theorem diagramKernel_reverse {n : ℕ} (θ : ℝ) (w : List (CollisionPair n))
 
 /-- List and collision-word reversal are the same ordered-label operation. -/
 theorem CollisionWord.ofFn_reverse {n m : ℕ} (w : CollisionWord n m) :
-    List.ofFn w.reverse.1 = (List.ofFn w.1).reverse := by
+    List.ofFn w.reverse.val = (List.ofFn w.val).reverse := by
   apply List.ext_getElem
   · simp only [List.length_ofFn, List.length_reverse]
   · intro i hi hi'
     simp only [List.getElem_ofFn, List.getElem_reverse, List.length_ofFn, CollisionWord.reverse]
-    apply congrArg w.1
+    apply congrArg w.val
     apply Fin.ext
     simp only [Fin.val_rev]
     omega
@@ -72,13 +72,13 @@ theorem momentKernel_symm (n : ℕ) (θ t : ℝ) (x y : Configuration n) :
   congr 1
   apply tsum_congr
   intro m
-  calc (∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.1) t x y)
-      = ∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.reverse.1) t y x := by
+  calc (∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.val) t x y)
+      = ∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.reverse.val) t y x := by
         apply Finset.sum_congr rfl
         intro w _
         rw [CollisionWord.ofFn_reverse]
         exact diagramKernel_reverse θ _ t x y
-    _ = ∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.1) t y x :=
-      (reverseWordEquiv n (m + 1)).sum_comp (fun w => diagramKernel θ (List.ofFn w.1) t y x)
+    _ = ∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.val) t y x :=
+      (reverseWordEquiv n (m + 1)).sum_comp (fun w => diagramKernel θ (List.ofFn w.val) t y x)
 
 end Critical2DKPZ.DeltaBose

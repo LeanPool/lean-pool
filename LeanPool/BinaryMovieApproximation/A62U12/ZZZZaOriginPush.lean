@@ -24,11 +24,11 @@ theorem fraction_residual (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t) :
     ENNReal.ofReal t*uniformFraction {θ : Fraction | s<(1-(θ:ℝ))*t}=ENNReal.ofReal (t-s) := by
   by_cases h : s<t
   · have pt : 0<t := hs.trans_lt h
-    let emb := MeasurableEmbedding.subtype_coe (measurableSet_Icc (a:=(0:ℝ)) (b:=1))
+    let emb := MeasurableEmbedding.subtypeVal (measurableSet_Icc (a:=(0:ℝ)) (b:=1))
     have img : Subtype.val '' {θ : Fraction | s<(1-(θ:ℝ))*t}=Ico 0 (1-s/t) := by
       ext z
       constructor
-      · rintro ⟨θ,hθ,rfl⟩; refine ⟨θ.2.1,?_⟩
+      · rintro ⟨θ,hθ,rfl⟩; refine ⟨θ.property.1,?_⟩
         have lt := (div_lt_iff₀ pt).mpr hθ;linarith
       · rintro ⟨l,r⟩
         refine ⟨⟨z,l,by linarith [div_nonneg hs ht]⟩,?_,rfl⟩
@@ -37,7 +37,7 @@ theorem fraction_residual (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t) :
     congr 1;field_simp
   · have e : {θ : Fraction | s<(1-(θ:ℝ))*t}=∅ := by
       apply eq_empty_iff_forall_notMem.mpr;intro θ hh
-      have le := mul_le_of_le_one_left ht (show 1-(θ:ℝ)≤1 by linarith [θ.2.1])
+      have le := mul_le_of_le_one_left ht (show 1-(θ:ℝ)≤1 by linarith [θ.property.1])
       exact h (hh.trans_le le)
     simp [e,ENNReal.ofReal_of_nonpos (sub_nonpos.mpr (le_of_not_gt h))]
 theorem tail_tonelli (f : ℝ → ℝ≥0∞) (mf : Measurable f) (s : ℝ) :
@@ -55,7 +55,7 @@ theorem length_bias_tail (f : ℝ → ℝ≥0∞) (mf : Measurable f) (s : ℝ) 
     (∫⁻ t : ℝ≥0, f t*((t:ℝ≥0∞)*uniformFraction {θ : Fraction | s<(1-(θ:ℝ))*(t:ℝ)}) ∂clockVol)=
       ∫⁻ x in Ioi s,∫⁻ y in Ioi x,f y := by
   simp_rw [show ∀ t : ℝ≥0,(t:ℝ≥0∞)*uniformFraction {θ : Fraction | s<(1-(θ:ℝ))*(t:ℝ)}=ENNReal.ofReal
-    ((t:ℝ)-s) from fun t => by simpa using fraction_residual s t hs t.2]
+    ((t:ℝ)-s) from fun t => by simpa using fraction_residual s t hs t.val_nonneg]
   have meas : Measurable (fun t : ℝ≥0 => f t*ENNReal.ofReal
     ((t:ℝ)-s)) := (mf.comp measurable_coe_nnreal_real).mul (by fun_prop)
   rw [tail_tonelli f mf,clockVol,lintegral_map meas (by fun_prop)]

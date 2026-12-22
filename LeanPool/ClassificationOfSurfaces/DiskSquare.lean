@@ -1946,55 +1946,55 @@ theorem firstOldArcLocal_mem_boundary
   exact
     (firstSideBoundaryHomeomorph r hr
       (Circle.exp
-        (2 * Real.pi * (1 + s.1) / (r + 1)))).property
+        (2 * Real.pi * (1 + s.val) / (r + 1)))).property
 
 theorem leftPlacement_mem_boundary_of_mem_boundary
-    (z : square) (hz : z.1 ∈ boundary)
-    (hseam : z.1.re = 1 → |z.1.im| = 1) :
-    (leftPlacement z).1 ∈ boundary := by
-  change maxAbs (leftPlacement z).1 = 1
-  apply le_antisymm (leftPlacement z).2
-  change 1 ≤ max |(z.1.re - 1) / 2| |z.1.im|
-  change max |z.1.re| |z.1.im| = 1 at hz
-  rcases le_total |z.1.re| |z.1.im| with hle | hle
-  · have him : |z.1.im| = 1 := by
+    (z : square) (hz : z.val ∈ boundary)
+    (hseam : z.val.re = 1 → |z.val.im| = 1) :
+    (leftPlacement z).val ∈ boundary := by
+  change maxAbs (leftPlacement z).val = 1
+  apply le_antisymm (leftPlacement z).property
+  change 1 ≤ max |(z.val.re - 1) / 2| |z.val.im|
+  change max |z.val.re| |z.val.im| = 1 at hz
+  rcases le_total |z.val.re| |z.val.im| with hle | hle
+  · have him : |z.val.im| = 1 := by
       rw [max_eq_right hle] at hz
       exact hz
     rw [him]
     exact le_max_right _ _
-  · have hreAbs : |z.1.re| = 1 := by
+  · have hreAbs : |z.val.re| = 1 := by
       rw [max_eq_left hle] at hz
       exact hz
     rcases eq_or_eq_neg_of_abs_eq (by simpa using hreAbs) with hre | hre
     · have him := hseam hre
       rw [him]
       exact le_max_right _ _
-    · have hre' : z.1.re = -1 := by simpa using hre
+    · have hre' : z.val.re = -1 := by simpa using hre
       rw [hre']
       norm_num
 
 theorem rightPlacement_mem_boundary_of_mem_boundary
-    (z : square) (hz : z.1 ∈ boundary)
-    (hseam : z.1.re = 1 → |z.1.im| = 1) :
-    (rightPlacement z).1 ∈ boundary := by
-  change maxAbs (rightPlacement z).1 = 1
-  apply le_antisymm (rightPlacement z).2
-  change 1 ≤ max |(1 - z.1.re) / 2| |z.1.im|
-  change max |z.1.re| |z.1.im| = 1 at hz
-  rcases le_total |z.1.re| |z.1.im| with hle | hle
-  · have him : |z.1.im| = 1 := by
+    (z : square) (hz : z.val ∈ boundary)
+    (hseam : z.val.re = 1 → |z.val.im| = 1) :
+    (rightPlacement z).val ∈ boundary := by
+  change maxAbs (rightPlacement z).val = 1
+  apply le_antisymm (rightPlacement z).property
+  change 1 ≤ max |(1 - z.val.re) / 2| |z.val.im|
+  change max |z.val.re| |z.val.im| = 1 at hz
+  rcases le_total |z.val.re| |z.val.im| with hle | hle
+  · have him : |z.val.im| = 1 := by
       rw [max_eq_right hle] at hz
       exact hz
     rw [him]
     exact le_max_right _ _
-  · have hreAbs : |z.1.re| = 1 := by
+  · have hreAbs : |z.val.re| = 1 := by
       rw [max_eq_left hle] at hz
       exact hz
     rcases eq_or_eq_neg_of_abs_eq (by simpa using hreAbs) with hre | hre
     · have him := hseam hre
       rw [him]
       exact le_max_right _ _
-    · have hre' : z.1.re = -1 := by simpa using hre
+    · have hre' : z.val.re = -1 := by simpa using hre
       rw [hre']
       norm_num
 
@@ -2002,7 +2002,7 @@ theorem rightPlacement_mem_boundary_of_mem_boundary
 noncomputable def finalOldArc
     (l : ℕ) (hl : 0 < l) : C(Set.Icc (0 : ℝ) l, boundary) where
   toFun s :=
-    ⟨(leftPlacement (finalOldArcLocal l hl s)).1,
+    ⟨(leftPlacement (finalOldArcLocal l hl s)).val,
       leftPlacement_mem_boundary_of_mem_boundary
         (finalOldArcLocal l hl s)
         (finalOldArcLocal_mem_boundary l hl s)
@@ -2010,8 +2010,8 @@ noncomputable def finalOldArc
   continuous_toFun := by
     apply continuous_induced_rng.2
     change Continuous (fun s : Set.Icc (0 : ℝ) l ↦
-      (leftPlacement (finalOldArcLocal l hl s)).1)
-    exact continuous_subtype_val.comp
+      (leftPlacement (finalOldArcLocal l hl s)).val)
+    exact continuous_subtypeVal.comp
       (leftPlacement.continuous.comp
         (finalOldArcLocal l hl).continuous)
 
@@ -2019,7 +2019,7 @@ noncomputable def finalOldArc
 noncomputable def firstOldArc
     (r : ℕ) (hr : 0 < r) : C(Set.Icc (0 : ℝ) r, boundary) where
   toFun s :=
-    ⟨(rightPlacement (firstOldArcLocal r hr s)).1,
+    ⟨(rightPlacement (firstOldArcLocal r hr s)).val,
       rightPlacement_mem_boundary_of_mem_boundary
         (firstOldArcLocal r hr s)
         (firstOldArcLocal_mem_boundary r hr s)
@@ -2027,79 +2027,79 @@ noncomputable def firstOldArc
   continuous_toFun := by
     apply continuous_induced_rng.2
     change Continuous (fun s : Set.Icc (0 : ℝ) r ↦
-      (rightPlacement (firstOldArcLocal r hr s)).1)
-    exact continuous_subtype_val.comp
+      (rightPlacement (firstOldArcLocal r hr s)).val)
+    exact continuous_subtypeVal.comp
       (rightPlacement.continuous.comp
         (firstOldArcLocal r hr).continuous)
 
 @[simp]
 theorem finalOldArc_val
     (l : ℕ) (hl : 0 < l) (s : Set.Icc (0 : ℝ) l) :
-    (finalOldArc l hl s).1 =
-      (leftPlacement (finalOldArcLocal l hl s)).1 :=
+    (finalOldArc l hl s).val =
+      (leftPlacement (finalOldArcLocal l hl s)).val :=
   rfl
 
 theorem firstOldArc_val
     (r : ℕ) (hr : 0 < r) (s : Set.Icc (0 : ℝ) r) :
-    (firstOldArc r hr s).1 =
-      (rightPlacement (firstOldArcLocal r hr s)).1 :=
+    (firstOldArc r hr s).val =
+      (rightPlacement (firstOldArcLocal r hr s)).val :=
   rfl
 
 theorem finalOldArc_zero_re (l : ℕ) (hl : 0 < l) :
-    (finalOldArc l hl ⟨0, by constructor <;> positivity⟩).1.re = 0 := by
+    (finalOldArc l hl ⟨0, by constructor <;> positivity⟩).val.re = 0 := by
   rw [finalOldArc_val, leftPlacement_re]
   rw [(finalOldArcLocal_re_eq_one_iff_endpoint l hl _).2 (Or.inl rfl)]
   norm_num
 
 theorem finalOldArc_zero_im (l : ℕ) (hl : 0 < l) :
-    (finalOldArc l hl ⟨0, by constructor <;> positivity⟩).1.im = 1 := by
+    (finalOldArc l hl ⟨0, by constructor <;> positivity⟩).val.im = 1 := by
   exact finalOldArcLocal_zero_im l hl
 
 theorem finalOldArc_last_re (l : ℕ) (hl : 0 < l) :
-    (finalOldArc l hl ⟨l, by simp⟩).1.re = 0 := by
+    (finalOldArc l hl ⟨l, by simp⟩).val.re = 0 := by
   rw [finalOldArc_val, leftPlacement_re]
   rw [(finalOldArcLocal_re_eq_one_iff_endpoint l hl _).2 (Or.inr rfl)]
   norm_num
 
 theorem finalOldArc_last_im (l : ℕ) (hl : 0 < l) :
-    (finalOldArc l hl ⟨l, by simp⟩).1.im = -1 := by
+    (finalOldArc l hl ⟨l, by simp⟩).val.im = -1 := by
   exact finalOldArcLocal_last_im l hl
 
 theorem firstOldArc_zero_re (r : ℕ) (hr : 0 < r) :
-    (firstOldArc r hr ⟨0, by constructor <;> positivity⟩).1.re = 0 := by
+    (firstOldArc r hr ⟨0, by constructor <;> positivity⟩).val.re = 0 := by
   rw [firstOldArc_val, rightPlacement_re]
   rw [(firstOldArcLocal_re_eq_one_iff_endpoint r hr _).2 (Or.inl rfl)]
   norm_num
 
 theorem firstOldArc_zero_im (r : ℕ) (hr : 0 < r) :
-    (firstOldArc r hr ⟨0, by constructor <;> positivity⟩).1.im = -1 := by
+    (firstOldArc r hr ⟨0, by constructor <;> positivity⟩).val.im = -1 := by
   exact firstOldArcLocal_zero_im r hr
 
 theorem firstOldArc_last_re (r : ℕ) (hr : 0 < r) :
-    (firstOldArc r hr ⟨r, by simp⟩).1.re = 0 := by
+    (firstOldArc r hr ⟨r, by simp⟩).val.re = 0 := by
   rw [firstOldArc_val, rightPlacement_re]
   rw [(firstOldArcLocal_re_eq_one_iff_endpoint r hr _).2 (Or.inr rfl)]
   norm_num
 
 @[simp]
 theorem firstOldArc_last_im (r : ℕ) (hr : 0 < r) :
-    (firstOldArc r hr ⟨r, by simp⟩).1.im = 1 := by
+    (firstOldArc r hr ⟨r, by simp⟩).val.im = 1 := by
   exact firstOldArcLocal_last_im r hr
 
 theorem finalOldArc_re_nonpos
     (l : ℕ) (hl : 0 < l) (s : Set.Icc (0 : ℝ) l) :
-    (finalOldArc l hl s).1.re ≤ 0 :=
+    (finalOldArc l hl s).val.re ≤ 0 :=
   leftPlacement_re_nonpos (finalOldArcLocal l hl s)
 
 theorem firstOldArc_re_nonneg
     (r : ℕ) (hr : 0 < r) (s : Set.Icc (0 : ℝ) r) :
-    0 ≤ (firstOldArc r hr s).1.re :=
+    0 ≤ (firstOldArc r hr s).val.re :=
   rightPlacement_re_nonneg (firstOldArcLocal r hr s)
 
 theorem finalOldArc_re_eq_zero_iff_endpoint
     (l : ℕ) (hl : 0 < l) (s : Set.Icc (0 : ℝ) l) :
-    (finalOldArc l hl s).1.re = 0 ↔
-      s.1 = 0 ∨ s.1 = l := by
+    (finalOldArc l hl s).val.re = 0 ↔
+      s.val = 0 ∨ s.val = l := by
   rw [finalOldArc_val, leftPlacement_re]
   constructor
   · intro h
@@ -2111,8 +2111,8 @@ theorem finalOldArc_re_eq_zero_iff_endpoint
 
 theorem firstOldArc_re_eq_zero_iff_endpoint
     (r : ℕ) (hr : 0 < r) (s : Set.Icc (0 : ℝ) r) :
-    (firstOldArc r hr s).1.re = 0 ↔
-      s.1 = 0 ∨ s.1 = r := by
+    (firstOldArc r hr s).val.re = 0 ↔
+      s.val = 0 ∨ s.val = r := by
   rw [firstOldArc_val, rightPlacement_re]
   constructor
   · intro h
@@ -2130,20 +2130,20 @@ theorem finalOldArc_injective
       leftPlacement (finalOldArcLocal l hl s) =
         leftPlacement (finalOldArcLocal l hl t) := by
     apply Subtype.ext
-    exact congrArg (fun q : boundary ↦ q.1) hst
+    exact congrArg (fun q : boundary ↦ q.val) hst
   have hlocal :
       finalOldArcLocal l hl s = finalOldArcLocal l hl t :=
     leftPlacement_injective hplacement
   have hcell :
       PolygonCell.ofCircle (l + 1)
-          (Circle.exp (2 * Real.pi * s.1 / (l + 1))) =
+          (Circle.exp (2 * Real.pi * s.val / (l + 1))) =
         PolygonCell.ofCircle (l + 1)
-          (Circle.exp (2 * Real.pi * t.1 / (l + 1))) := by
+          (Circle.exp (2 * Real.pi * t.val / (l + 1))) := by
     apply (finalSideCellHomeomorph l hl).injective
     simpa only [finalOldArcLocal_apply] using hlocal
   have hexp :
-      Circle.exp (2 * Real.pi * s.1 / (l + 1)) =
-        Circle.exp (2 * Real.pi * t.1 / (l + 1)) := by
+      Circle.exp (2 * Real.pi * s.val / (l + 1)) =
+        Circle.exp (2 * Real.pi * t.val / (l + 1)) := by
     apply Circle.ext
     exact congrArg PolygonCell.val hcell
   let b : ℝ := 2 * Real.pi * l / (l + 1)
@@ -2152,34 +2152,34 @@ theorem finalOldArc_injective
     rw [div_lt_iff₀ (by positivity : (0 : ℝ) < l + 1)]
     nlinarith [Real.pi_pos]
   have hsMem :
-      2 * Real.pi * s.1 / (l + 1) ∈ Set.Icc (0 : ℝ) b := by
+      2 * Real.pi * s.val / (l + 1) ∈ Set.Icc (0 : ℝ) b := by
     dsimp [b]
     constructor
     · exact div_nonneg
-        (mul_nonneg (mul_nonneg (by positivity) Real.pi_pos.le) s.2.1)
+        (mul_nonneg (mul_nonneg (by positivity) Real.pi_pos.le) s.property.1)
         (by positivity)
     · apply div_le_div_of_nonneg_right _ (by positivity)
-      nlinarith [s.2.2, Real.pi_pos]
+      nlinarith [s.property.2, Real.pi_pos]
   have htMem :
-      2 * Real.pi * t.1 / (l + 1) ∈ Set.Icc (0 : ℝ) b := by
+      2 * Real.pi * t.val / (l + 1) ∈ Set.Icc (0 : ℝ) b := by
     dsimp [b]
     constructor
     · exact div_nonneg
-        (mul_nonneg (mul_nonneg (by positivity) Real.pi_pos.le) t.2.1)
+        (mul_nonneg (mul_nonneg (by positivity) Real.pi_pos.le) t.property.1)
         (by positivity)
     · apply div_le_div_of_nonneg_right _ (by positivity)
-      nlinarith [t.2.2, Real.pi_pos]
+      nlinarith [t.property.2, Real.pi_pos]
   have hangle :=
     Circle.exp_injOn_Icc (a := 0) (b := b) (by simpa using hb)
       hsMem htMem hexp
   apply Subtype.ext
   have hfactor : 0 < 2 * Real.pi / (l + 1 : ℝ) := by positivity
   have hsform :
-      2 * Real.pi * s.1 / (l + 1) =
-        (2 * Real.pi / (l + 1)) * s.1 := by ring
+      2 * Real.pi * s.val / (l + 1) =
+        (2 * Real.pi / (l + 1)) * s.val := by ring
   have htform :
-      2 * Real.pi * t.1 / (l + 1) =
-        (2 * Real.pi / (l + 1)) * t.1 := by ring
+      2 * Real.pi * t.val / (l + 1) =
+        (2 * Real.pi / (l + 1)) * t.val := by ring
   rw [hsform, htform] at hangle
   exact (mul_left_cancel₀ hfactor.ne' hangle)
 
@@ -2191,24 +2191,24 @@ theorem firstOldArc_injective
       rightPlacement (firstOldArcLocal r hr s) =
         rightPlacement (firstOldArcLocal r hr t) := by
     apply Subtype.ext
-    exact congrArg (fun q : boundary ↦ q.1) hst
+    exact congrArg (fun q : boundary ↦ q.val) hst
   have hlocal :
       firstOldArcLocal r hr s = firstOldArcLocal r hr t :=
     rightPlacement_injective hplacement
   have hcell :
       PolygonCell.ofCircle (r + 1)
           (Circle.exp
-            (2 * Real.pi * (1 + s.1) / (r + 1))) =
+            (2 * Real.pi * (1 + s.val) / (r + 1))) =
         PolygonCell.ofCircle (r + 1)
           (Circle.exp
-            (2 * Real.pi * (1 + t.1) / (r + 1))) := by
+            (2 * Real.pi * (1 + t.val) / (r + 1))) := by
     apply (firstSideCellHomeomorph r hr).injective
     simpa only [firstOldArcLocal_apply] using hlocal
   have hexp :
       Circle.exp
-          (2 * Real.pi * (1 + s.1) / (r + 1)) =
+          (2 * Real.pi * (1 + s.val) / (r + 1)) =
         Circle.exp
-          (2 * Real.pi * (1 + t.1) / (r + 1)) := by
+          (2 * Real.pi * (1 + t.val) / (r + 1)) := by
     apply Circle.ext
     exact congrArg PolygonCell.val hcell
   let a : ℝ := 2 * Real.pi / (r + 1)
@@ -2217,37 +2217,37 @@ theorem firstOldArc_injective
     have : 0 < 2 * Real.pi / (r + 1 : ℝ) := by positivity
     linarith
   have hsMem :
-      2 * Real.pi * (1 + s.1) / (r + 1) ∈
+      2 * Real.pi * (1 + s.val) / (r + 1) ∈
         Set.Icc a (2 * Real.pi) := by
     dsimp [a]
     constructor
     · apply div_le_div_of_nonneg_right _ (by positivity)
-      nlinarith [s.2.1, Real.pi_pos]
+      nlinarith [s.property.1, Real.pi_pos]
     · rw [div_le_iff₀ (by positivity : (0 : ℝ) < r + 1)]
-      nlinarith [s.2.2, Real.pi_pos]
+      nlinarith [s.property.2, Real.pi_pos]
   have htMem :
-      2 * Real.pi * (1 + t.1) / (r + 1) ∈
+      2 * Real.pi * (1 + t.val) / (r + 1) ∈
         Set.Icc a (2 * Real.pi) := by
     dsimp [a]
     constructor
     · apply div_le_div_of_nonneg_right _ (by positivity)
-      nlinarith [t.2.1, Real.pi_pos]
+      nlinarith [t.property.1, Real.pi_pos]
     · rw [div_le_iff₀ (by positivity : (0 : ℝ) < r + 1)]
-      nlinarith [t.2.2, Real.pi_pos]
+      nlinarith [t.property.2, Real.pi_pos]
   have hangle :=
     Circle.exp_injOn_Icc (a := a) (b := 2 * Real.pi) hab
       hsMem htMem hexp
   apply Subtype.ext
   have hfactor : 0 < 2 * Real.pi / (r + 1 : ℝ) := by positivity
   have hsform :
-      2 * Real.pi * (1 + s.1) / (r + 1) =
-        (2 * Real.pi / (r + 1)) * (1 + s.1) := by ring
+      2 * Real.pi * (1 + s.val) / (r + 1) =
+        (2 * Real.pi / (r + 1)) * (1 + s.val) := by ring
   have htform :
-      2 * Real.pi * (1 + t.1) / (r + 1) =
-        (2 * Real.pi / (r + 1)) * (1 + t.1) := by ring
+      2 * Real.pi * (1 + t.val) / (r + 1) =
+        (2 * Real.pi / (r + 1)) * (1 + t.val) := by ring
   rw [hsform, htform] at hangle
   have hsum :
-      (1 : ℝ) + s.1 = 1 + t.1 :=
+      (1 : ℝ) + s.val = 1 + t.val :=
     mul_left_cancel₀ hfactor.ne' hangle
   linarith
 
@@ -2257,16 +2257,16 @@ theorem firstOldArc_injective
 It starts at the midpoint of the top edge, passes the two left corners, and ends at the
 midpoint of the bottom edge. -/
 noncomputable def leftPerimeter (z : boundary) : ℝ :=
-  -z.1.re + (1 - z.1.im) / 2 + (1 - z.1.im) * (1 + z.1.re)
+  -z.val.re + (1 - z.val.im) / 2 + (1 - z.val.im) * (1 + z.val.re)
 
 theorem continuous_leftPerimeter : Continuous leftPerimeter := by
   unfold leftPerimeter
   fun_prop
 
-theorem boundary_left_cases (z : boundary) (hz : z.1.re ≤ 0) :
-    z.1.re = -1 ∨ z.1.im = 1 ∨ z.1.im = -1 := by
+theorem boundary_left_cases (z : boundary) (hz : z.val.re ≤ 0) :
+    z.val.re = -1 ∨ z.val.im = 1 ∨ z.val.im = -1 := by
   have hzBoundary := z.property
-  change max |z.1.re| |z.1.im| = 1 at hzBoundary
+  change max |z.val.re| |z.val.im| = 1 at hzBoundary
   rcases (max_eq_iff.mp hzBoundary) with hre | him
   · rcases eq_or_eq_neg_of_abs_eq hre.1 with hrePos | hreNeg
     · exfalso
@@ -2276,7 +2276,7 @@ theorem boundary_left_cases (z : boundary) (hz : z.1.re ≤ 0) :
     · exact Or.inr (Or.inl himPos)
     · exact Or.inr (Or.inr himNeg)
 
-theorem boundary_right_cases (z : boundary) (hz : 0 ≤ z.1.re) :
+theorem boundary_right_cases (z : boundary) (hz : 0 ≤ z.val.re) :
     z.1.re = 1 ∨ z.1.im = 1 ∨ z.1.im = -1 := by
   have hzBoundary := z.property
   change max |z.1.re| |z.1.im| = 1 at hzBoundary

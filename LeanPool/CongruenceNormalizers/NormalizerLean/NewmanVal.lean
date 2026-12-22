@@ -145,7 +145,7 @@ theorem factorization_24 (p : ℕ) :
     (24 : ℕ).factorization p = if p = 2 then 3 else if p = 3 then 1 else 0 := by
   rw [show (24 : ℕ) = 2 ^ 3 * 3 by norm_num, Nat.factorization_mul (by norm_num) (by norm_num),
     Nat.prime_two.factorization_pow, Nat.prime_three.factorization]
-  simp only [Finsupp.add_apply, Finsupp.single_apply]
+  simp only [add_apply, Finsupp.single_apply]
   split_ifs <;> omega
 
 theorem factorization_two (p : ℕ) : (2 : ℕ).factorization p = if p = 2 then 1 else 0 := by
@@ -158,7 +158,7 @@ theorem factorization_hPart (N p : ℕ) :
   unfold hPart
   rw [Nat.factorization_mul (by positivity) (by positivity), Nat.prime_two.factorization_pow,
     Nat.prime_three.factorization_pow]
-  simp only [Finsupp.add_apply, Finsupp.single_apply]
+  simp only [add_apply, Finsupp.single_apply]
   split_ifs <;> omega
 
 theorem factorization_epsPart {N : ℕ} (hN : N ≠ 0) (p : ℕ) :
@@ -188,7 +188,7 @@ theorem factorization_nPart {N p : ℕ} (hN : N ≠ 0) :
   have hn : nPart N ≠ 0 := by rintro h0; rw [h0, zero_mul] at h; exact hN h.symm
   have := congrArg (fun m => m.factorization p) h
   rw [Nat.factorization_mul hn (by have := hPart_pos N; positivity), Nat.factorization_pow] at this
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul] at this
+  simp only [add_apply, smul_apply, smul_eq_mul] at this
   omega
 
 end CongruenceNormalizers

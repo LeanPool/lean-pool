@@ -432,14 +432,14 @@ lemma _root_.BruhatTits.IsStandardNeighbour.exists_unipotent_smul_eq_ntwist₂
     intro heq
     apply hne
     have : (b.ntwist₂ hϖ (n + 1) 1).toLattice = M := by
-      refine L.mapIntermediate_inj_of _ _ ?_ ?_ (le_of_lt h.1) ?_ heq.symm
+      refine L.mapIntermediate_inj_of _ _ ?_ ?_ (le_of_lt h.lt) ?_ heq.symm
       · simp only [Basis.toLattice_module, L]
         exact b.ntwist₂_toSubmodule_le_ntwist₂_toSubmodule _ le_rfl zero_le_one
       · simp only [maximalIdeal_smul_eq_uniformizer_smul _ hϖ, Basis.toLattice_module, L,
           b.smul_ntwist₂]
         exact b.ntwist₂_toSubmodule_le_ntwist₂_toSubmodule _ (Nat.le_succ _) le_rfl
       · rw [maximalIdeal_smul_eq_uniformizer_smul _ hϖ]
-        exact le_of_lt (h.2 _ hϖ)
+        exact le_of_lt (h.ϖlt _ hϖ)
     simp only [← this, Basis.toLattice_module, b.smul_ntwist₂]
   have hT : L.mapIntermediate ((b.ntwist₂ hϖ (n + 2) 0).toLattice (R := R)) =
       Submodule.span κ { (b.ntwist₂ hϖ (n + 1) 0).toQuotient' (R := R) 1 } := by
@@ -450,7 +450,7 @@ lemma _root_.BruhatTits.IsStandardNeighbour.exists_unipotent_smul_eq_ntwist₂
   have ha : ∃ (α : R),
       M' = Submodule.span κ { α • (b.ntwist₂ hϖ (n + 1) 0).toQuotient' (R := R) 0 +
         (b.ntwist₂ hϖ (n + 1) 0).toQuotient' (R := R) 1 } := by
-    refine Lattice.mapIntermediate_eq_span'' _ _ hϖ h.1 (h.2 _ hϖ) fun heq ↦ hne ?_
+    refine Lattice.mapIntermediate_eq_span'' _ _ hϖ h.lt (h.ϖlt _ hϖ) fun heq ↦ hne ?_
     rw [b.smul_ntwist₂]
     rw [b.ntwist₂_ntwist₂] at heq
     exact heq.symm
@@ -462,12 +462,12 @@ lemma _root_.BruhatTits.IsStandardNeighbour.exists_unipotent_smul_eq_ntwist₂
     simp
   apply L.mapIntermediate_inj_of
   · rw [← huniL]
-    exact smul_GL_mono _ (le_of_lt h.1)
+    exact smul_GL_mono _ (le_of_lt h.lt)
   · rw [Lattice.smul_M, ← huniL, maximalIdeal_smul_eq_uniformizer_smul _ hϖ]
     change (ϖ.val : K) • (b.unipotent (ϖ ^ (n + 1) * (-α)) • L.M) ≤
       b.unipotent (ϖ ^ (n + 1) * (-α)) • M.M
     rw [scalar_smul_GL_smul]
-    exact smul_GL_mono _ (le_of_lt <| h.2 _ hϖ)
+    exact smul_GL_mono _ (le_of_lt <| h.ϖlt _ hϖ)
   · simp only [Basis.toLattice_module]
     apply b.ntwist₂_toSubmodule_le_ntwist₂_toSubmodule _ (by simp) le_rfl
   · rw [maximalIdeal_smul_eq_uniformizer_smul _ hϖ]
@@ -477,7 +477,7 @@ lemma _root_.BruhatTits.IsStandardNeighbour.exists_unipotent_smul_eq_ntwist₂
     change Submodule.map _ M' = _
     rw [ha, LinearMap.map_span, Set.image_singleton, map_add]
     erw [LinearMap.CompatibleSMul.map_smul]
-    simp only [LinearEquiv.coe_coe]
+    simp only [LinearEquiv.coe_toLinearMap]
     rw [Basis.unipotentResidue_apply₀]
     rw [Basis.unipotentResidue_apply₁]
     simp

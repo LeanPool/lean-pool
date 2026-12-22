@@ -84,7 +84,7 @@ theorem exists_openIsotopy_of_rescaling
       _ < 1 := (div_lt_one hden).mpr (by linarith)
   let C := bundleRadialCompressionCylinder q hq hquad
   let D := rescaleBundleOpenPartialHomeomorph (fun t : I ↦ (t : ℝ))
-    continuous_subtype_val e hefix hezero hR hRi
+    continuous_subtypeVal e hefix hezero hR hRi
   have hRsource (a : ℝ) (ha : 0 ≤ a) (z : NB) : (a, z) ∈ C.source := by
     change 0 < 1 + a * q z
     exact add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg ha (hqnonneg z))
@@ -108,7 +108,7 @@ theorem exists_openIsotopy_of_rescaling
   let U (p : I × NB) : D.source := ⟨(p.1, R ((p.1 : ℝ) ^ 2, p.2)), hscaled p.1 p.2⟩
   have hU : IsOpenEmbedding U :=
     IsOpenEmbedding.of_comp U D.open_source.isOpenEmbedding_subtypeVal
-      (hRopen (fun t ↦ (t : ℝ) ^ 2) (continuous_subtype_val.pow 2) (fun t ↦ sq_nonneg _))
+      (hRopen (fun t ↦ (t : ℝ) ^ 2) (continuous_subtypeVal.pow 2) (fun t ↦ sq_nonneg _))
   have hK : IsOpenEmbedding (fun p : I × NB ↦
       (p.1, τ₀
         (rescaleBundleMap e (p.1, R ((p.1 : ℝ) ^ 2, p.2))))) :=
@@ -138,7 +138,7 @@ theorem exists_openIsotopy_of_rescaling
   have hL : IsOpenEmbedding (fun p : I × NB ↦
       (p.1, τ₁ (R (1 - p.1, p.2)))) :=
     (IsOpenEmbedding.id.prodMap h₁).comp
-      (hRopen (fun t ↦ 1 - t) (continuous_const.sub continuous_subtype_val)
+      (hRopen (fun t ↦ 1 - t) (continuous_const.sub continuous_subtypeVal)
         (fun t ↦ sub_nonneg.mpr t.property.2))
   let H₁ : ContinuousMap.Homotopy c τ₁ :=
     { toFun := fun p ↦ τ₁ (R (1 - p.1, p.2))

@@ -37,7 +37,7 @@ lemma minOther_nonneg (x : DomainSimplex (n + 1)) : 0 ≤ minOtherCoordinate i x
     Finset.le_inf' _ _ fun _j _ => simplexSet.zero_le x _
 lemma continuous_minOther : Continuous (minOtherCoordinate i) :=
     Continuous.finset_inf'_apply _ (fun j _ => (continuous_apply (i.succAbove j)).comp
-      continuous_subtype_val)
+      continuous_subtypeVal)
 lemma minOther_eq_zero (x : DomainSimplex (n + 1)) (w : x ∈ horn i) :
     minOtherCoordinate i x = 0 := by
   obtain ⟨j, hj, hz⟩ := w
@@ -83,9 +83,9 @@ lemma exists_horn_retraction :
     change Continuous (fun x : DomainSimplex (n + 1) => hornCoordinate i x j)
     unfold hornCoordinate
     split_ifs
-    · exact ((continuous_apply j).comp continuous_subtype_val).add
+    · exact ((continuous_apply j).comp continuous_subtypeVal).add
         (continuous_const.mul (continuous_minOther i))
-    · exact ((continuous_apply j).comp continuous_subtype_val).sub (continuous_minOther i)
+    · exact ((continuous_apply j).comp continuous_subtypeVal).sub (continuous_minOther i)
   refine ⟨⟨fun x => ⟨retractHorn i x, H x⟩, k.subtype_mk H⟩, ?_⟩
   intro x
   apply Subtype.ext

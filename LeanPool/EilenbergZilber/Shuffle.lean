@@ -2716,7 +2716,7 @@ lemma swapDiagonalSteps_val_r {p q : ℕ}
             · exact Fin.ext ( by simp +decide [ h_rm1, Nat.sub_add_cancel ( show 1 ≤ ( r : ℕ ) from
                                   Nat.pos_of_ne_zero ( by aesop_cat ) ) ] );
             · exact Fin.ext h_rm1⟩, ⟨(μ.val r).2.val - 1, by
-          exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.1 r |>.2 ) ]
+          exact Nat.lt_succ_of_le ( Nat.sub_le_of_le_add <| by linarith [ Fin.is_lt ( μ.val r |>.2 ) ]
                                                                 )⟩) := by
           -- By definition of swapDiagonalSteps, applying it twice returns the original shuffle.
           simp only [swapDiagonalSteps, OrderHom.coe_mk, swapDiagonalStepsFun, ↓reduceIte] at *; (
@@ -2750,8 +2750,8 @@ lemma swapDiagonalSteps_isLeftStep_toggle {p q : ℕ}
           · rcases r with ⟨ _ | r, hr ⟩ <;> norm_num at *;
             · simp_all +decide [ Shuffle.apply_zero ];
             · simp_all +decide only [forall_const];
-              exact Nat.sub_le_of_le_add <| by linarith! [ show ( μ.1 ⟨ r + 1,
-                                                by linarith ⟩ |>.1 : ℕ ) ≤ ( μ.1 ⟨ r,
+              exact Nat.sub_le_of_le_add <| by linarith! [ show ( μ.val ⟨ r + 1,
+                                                by linarith ⟩ |>.1 : ℕ ) ≤ ( μ.val ⟨ r,
                                                 by linarith ⟩ |>.1 : ℕ ) + 1 from by
                                                             have := shuffle_step μ ⟨ r,
                                                                 by linarith ⟩; aesop; ];
@@ -2767,7 +2767,7 @@ lemma swapDiagonalSteps_isLeftStep_toggle {p q : ℕ}
         · exact absurd (isDiagonalVertex_bounds hr).1 (lt_irrefl _)
         · unfold Shuffle.isLeftStep at *; simp_all +decide only [Fin.castSucc_mk, Fin.succ_mk,
               Fin.val_fin_lt, not_lt, isEmpty_Prop, IsEmpty.forall_iff, iff_true, gt_iff_lt];
-          exact Nat.lt_succ_of_le ( by exact le_trans ( by aesop ) ( μ.1.monotone ( Nat.le_succ _ )
+          exact Nat.lt_succ_of_le ( by exact le_trans ( by aesop ) ( μ.val.monotone ( Nat.le_succ _ )
                                         |>.1 ) )
 
 end
@@ -2777,12 +2777,12 @@ lemma swapDiagonalSteps_involutive {p q : ℕ}
     (hr : isDiagonalVertex μ r) :
     swapDiagonalSteps (swapDiagonalSteps μ r hr) r
       (swapDiagonalSteps_vertex μ r hr) = μ := by
-  refine ExistsUnique.unique (p := fun x => x.1 = μ.1) ?_ ?_ ?_
+  refine ExistsUnique.unique (p := fun x => x.val = μ.val) ?_ ?_ ?_
   · use μ; aesop;
   · -- By definition of swapDiagonalSteps, we know that applying it twice returns the original
     -- shuffle.
     have h_swap : ∀ i : Index ((p) + (q)), (swapDiagonalSteps (swapDiagonalSteps μ r hr) r
-        (swapDiagonalSteps_vertex μ r hr)).1 i = μ.1 i := by
+        (swapDiagonalSteps_vertex μ r hr)).val i = μ.val i := by
       intro i; by_cases hi : i = r <;> simp +decide only [hi, ne_eq, not_false_eq_true,
           swapDiagonalSteps_apply_ne_r];
       let rm1 : Fin ((p) + (q)) := ⟨r.val - 1, by
@@ -2838,11 +2838,11 @@ private lemma swapDiagonalSteps_invCount_sum_odd {p q : ℕ}
   rw [← Finset.sum_sdiff (s₁ := {rm1, r'}) (Finset.subset_univ _),
       Finset.sum_pair hne]
   have h_eq : ∀ x ∈ Finset.univ \ ({rm1, r'} : Finset _),
-      ((μ.swapDiagonalSteps r hr).1 x.castSucc).2.val *
-          (((μ.swapDiagonalSteps r hr).1 x.succ).1.val -
-            ((μ.swapDiagonalSteps r hr).1 x.castSucc).1.val) +
-        (μ.1 x.castSucc).2.val * ((μ.1 x.succ).1.val - (μ.1 x.castSucc).1.val) =
-      2 * ((μ.1 x.castSucc).2.val * ((μ.1 x.succ).1.val - (μ.1 x.castSucc).1.val)) := by
+      ((μ.swapDiagonalSteps r hr).val x.castSucc).2.val *
+          (((μ.swapDiagonalSteps r hr).val x.succ).1.val -
+            ((μ.swapDiagonalSteps r hr).val x.castSucc).1.val) +
+        (μ.val x.castSucc).2.val * ((μ.val x.succ).1.val - (μ.val x.castSucc).1.val) =
+      2 * ((μ.val x.castSucc).2.val * ((μ.val x.succ).1.val - (μ.val x.castSucc).1.val)) := by
     intro x hx
     simp only [Finset.mem_sdiff, Finset.mem_univ, Finset.mem_insert,
       Finset.mem_singleton, true_and, not_or] at hx
@@ -2878,11 +2878,11 @@ private lemma swapDiagonalSteps_invCount_sum_odd {p q : ℕ}
         Fin ((p) + (q))).succ = r := by
       ext; simp; have := isDiagonalVertex_bounds hr; omega
     rw [hcs_rm1, hsucc_rm1] at hstep_rm1
-    have hfst : (μ.1 rm1.castSucc).1.val + 1 = (μ.1 r).1.val := by
+    have hfst : (μ.val rm1.castSucc).1.val + 1 = (μ.val r).1.val := by
       rcases hstep_rm1 with ⟨h1, _⟩ | ⟨h1, h2⟩
       · exact h1
       · exfalso; unfold isLeftStep at hL; rw [hcs_rm1, hsucc_rm1] at hL; omega
-    have hsnd : (μ.1 rm1.castSucc).2.val = (μ.1 r).2.val := by
+    have hsnd : (μ.val rm1.castSucc).2.val = (μ.val r).2.val := by
       rcases hstep_rm1 with ⟨_, h2⟩ | ⟨h1, _⟩
       · exact h2
       · exfalso; unfold isLeftStep at hL; rw [hcs_rm1, hsucc_rm1] at hL; omega
@@ -2898,22 +2898,22 @@ private lemma swapDiagonalSteps_invCount_sum_odd {p q : ℕ}
       unfold isDiagonalVertex at hr
       simp [(isDiagonalVertex_bounds hr).1, (isDiagonalVertex_bounds hr).2] at hr
       tauto
-    have hfst_r : (μ.1 r'.succ).1.val = (μ.1 r).1.val := by
+    have hfst_r : (μ.val r'.succ).1.val = (μ.val r).1.val := by
       rcases hstep_r with ⟨h1, _⟩ | ⟨h1, _⟩
       · exfalso; unfold isLeftStep at hnotL_r; rw [hcs_r, hsucc_r] at hnotL_r
         exact hnotL_r (by omega)
       · omega
     simp only at *
     -- Substitute: fst diff at rm1 is 0 and 1; fst diff at r' is 1 and 0
-    have h1 : (μ.1 r).1.val - 1 - (μ.1 rm1.castSucc).1.val = 0 := by omega
-    have h2 : (μ.1 r).1.val - (μ.1 rm1.castSucc).1.val = 1 := by omega
-    have h3 : (μ.1 r'.succ).1.val - ((μ.1 r).1.val - 1) = 1 := by
+    have h1 : (μ.val r).1.val - 1 - (μ.val rm1.castSucc).1.val = 0 := by omega
+    have h2 : (μ.val r).1.val - (μ.val rm1.castSucc).1.val = 1 := by omega
+    have h3 : (μ.val r'.succ).1.val - ((μ.val r).1.val - 1) = 1 := by
       have := diagonal_left_fst_pos hr hL; omega
-    have h4 : (μ.1 r'.succ).1.val - (μ.1 r).1.val = 0 := by omega
+    have h4 : (μ.val r'.succ).1.val - (μ.val r).1.val = 0 := by omega
     rw [h1, h2, h3, h4]
     simp only [Nat.mul_zero, Nat.mul_one, Nat.zero_add, Nat.add_zero]
     rw [← hsnd]
-    exact ⟨(μ.1 rm1.castSucc).2.val, by omega⟩
+    exact ⟨(μ.val rm1.castSucc).2.val, by omega⟩
   · have hrm1_succ : rm1.succ = r := Fin.ext (by
       simp [rm1]; have := isDiagonalVertex_bounds hr; omega)
     have hr'_castSucc : r'.castSucc = r := Fin.ext (by simp [r'])
@@ -2927,12 +2927,12 @@ private lemma swapDiagonalSteps_invCount_sum_odd {p q : ℕ}
         Fin ((p) + (q))).succ = r := by
       ext; simp; have := isDiagonalVertex_bounds hr; omega
     rw [hcs_rm1, hsucc_rm1] at hstep_rm1
-    have hfst : (μ.1 rm1.castSucc).1.val = (μ.1 r).1.val := by
+    have hfst : (μ.val rm1.castSucc).1.val = (μ.val r).1.val := by
       rcases hstep_rm1 with ⟨h1, _⟩ | ⟨h1, _⟩
       · exfalso; unfold isLeftStep at hL; rw [hcs_rm1, hsucc_rm1] at hL
         exact hL (by omega)
       · exact h1
-    have hsnd : (μ.1 rm1.castSucc).2.val + 1 = (μ.1 r).2.val := by
+    have hsnd : (μ.val rm1.castSucc).2.val + 1 = (μ.val r).2.val := by
       rcases hstep_rm1 with ⟨h1, _⟩ | ⟨_, h2⟩
       · exfalso; unfold isLeftStep at hL; rw [hcs_rm1, hsucc_rm1] at hL
         exact hL (by omega)
@@ -2947,7 +2947,7 @@ private lemma swapDiagonalSteps_invCount_sum_odd {p q : ℕ}
     have hisL_r : isLeftStep μ ⟨r.val, (isDiagonalVertex_bounds hr).2⟩ := by
       unfold isDiagonalVertex at hr
       grind
-    have hfst_r : (μ.1 r'.succ).1.val = (μ.1 r).1.val + 1 := by
+    have hfst_r : (μ.val r'.succ).1.val = (μ.val r).1.val + 1 := by
       rcases hstep_r with ⟨h1, _⟩ | ⟨h1, _⟩
       · omega
       · unfold isLeftStep at hisL_r; rw [hcs_r, hsucc_r] at hisL_r; omega

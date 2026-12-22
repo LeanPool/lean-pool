@@ -788,21 +788,21 @@ lemma exists_binTree_of_isCompleteCode :
       have hB_cons : ∀ i : Fin B.length,
           B[i.val]'i.isLt = (if P₀ i then false else true) :: (B[i.val]'i.isLt).tail := by
         intro i
-        rcases hBi : B[i.1]'i.2 with _ | ⟨b, tl⟩
+        rcases hBi : B[i.val]'i.isLt with _ | ⟨b, tl⟩
         · exact False.elim (h_has_nil i hBi)
         · cases b <;> simp [P₀, hBi]
       have hM₀ : ∀ u ∈ B₀, u.length ≤ m := by
         intro u hu
         obtain ⟨i, _, rfl⟩ := List.mem_map.mp hu
-        have hlen := hM (B[i.1]'i.2) (List.getElem_mem i.2)
-        rcases hBi : B[i.1]'i.2 with _ | ⟨b, tl⟩
+        have hlen := hM (B[i.val]'i.isLt) (List.getElem_mem i.isLt)
+        rcases hBi : B[i.val]'i.isLt with _ | ⟨b, tl⟩
         · exact False.elim (h_has_nil i hBi)
         · simp [hBi] at hlen ⊢; omega
       have hM₁ : ∀ u ∈ B₁, u.length ≤ m := by
         intro u hu
         obtain ⟨i, _, rfl⟩ := List.mem_map.mp hu
-        have hlen := hM (B[i.1]'i.2) (List.getElem_mem i.2)
-        rcases hBi : B[i.1]'i.2 with _ | ⟨b, tl⟩
+        have hlen := hM (B[i.val]'i.isLt) (List.getElem_mem i.isLt)
+        rcases hBi : B[i.val]'i.isLt with _ | ⟨b, tl⟩
         · exact False.elim (h_has_nil i hBi)
         · simp [hBi] at hlen ⊢; omega
       have hL₀_nodup : L₀.Nodup := (List.nodup_finRange _).filter _
@@ -817,23 +817,23 @@ lemma exists_binTree_of_isCompleteCode :
         have hi_mem : i ∈ L₀ := List.mem_filter.mpr ⟨List.mem_finRange i, hP₀i⟩
         obtain ⟨k₀, hk₀_lt, hk₀_eq⟩ := List.getElem_of_mem hi_mem
         let idx₀ : Fin B₀.length := ⟨k₀, by simp [B₀, hk₀_lt]⟩
-        have hget₀ : B₀[idx₀.1]'idx₀.2 = (B[i.1]'i.2).tail := by simp [B₀, idx₀, hk₀_eq]
-        have hi_tail : matchPrefix (B[i.1]'i.2).tail η ≠ none := by
+        have hget₀ : B₀[idx₀.val]'idx₀.isLt = (B[i.val]'i.isLt).tail := by simp [B₀, idx₀, hk₀_eq]
+        have hi_tail : matchPrefix (B[i.val]'i.isLt).tail η ≠ none := by
           rw [hB_cons i, hP₀i] at hi; simpa [matchPrefix] using hi
         refine ⟨idx₀, ?_, ?_⟩
-        · change matchPrefix (B₀[idx₀.1]'idx₀.2) η ≠ none
+        · change matchPrefix (B₀[idx₀.val]'idx₀.isLt) η ≠ none
           rwa [hget₀]
         · intro k hk
-          change matchPrefix (B₀[k.1]'k.2) η ≠ none at hk
-          have hk_lt : k.1 < L₀.length := by simpa [B₀] using k.2
-          let j := L₀[k.1]'hk_lt
+          change matchPrefix (B₀[k.val]'k.isLt) η ≠ none at hk
+          have hk_lt : k.val < L₀.length := by simpa [B₀] using k.isLt
+          let j := L₀[k.val]'hk_lt
           have hP₀j : P₀ j = true := (List.mem_filter.mp (List.getElem_mem hk_lt)).2
-          have hget_k : B₀[k.1]'k.2 = (B[j.1]'j.2).tail := by simp [B₀, j]
+          have hget_k : B₀[k.val]'k.isLt = (B[j.val]'j.isLt).tail := by simp [B₀, j]
           rw [hget_k] at hk
-          have hj_match : matchPrefix (B[j.1]'j.2) (bcons false η) ≠ none := by
+          have hj_match : matchPrefix (B[j.val]'j.isLt) (bcons false η) ≠ none := by
             rw [hB_cons j, hP₀j]; simpa [matchPrefix] using hk
           have hji : j = i := huniq j hj_match
-          have hk_eq : k.1 = k₀ :=
+          have hk_eq : k.val = k₀ :=
             (List.Nodup.getElem_inj_iff hL₀_nodup).mp (hji.trans hk₀_eq.symm)
           exact Fin.ext hk_eq
       have hB₁_code : IsCompleteCode B₁ := by
@@ -847,16 +847,16 @@ lemma exists_binTree_of_isCompleteCode :
         have hi_mem : i ∈ L₁ := List.mem_filter.mpr ⟨List.mem_finRange i, hP₁i⟩
         obtain ⟨k₁, hk₁_lt, hk₁_eq⟩ := List.getElem_of_mem hi_mem
         let idx₁ : Fin B₁.length := ⟨k₁, by simp [B₁, hk₁_lt]⟩
-        have hget₁ : B₁[idx₁.1]'idx₁.2 = (B[i.1]'i.2).tail := by simp [B₁, idx₁, hk₁_eq]
-        have hi_tail : matchPrefix (B[i.1]'i.2).tail η ≠ none := by
+        have hget₁ : B₁[idx₁.val]'idx₁.isLt = (B[i.val]'i.isLt).tail := by simp [B₁, idx₁, hk₁_eq]
+        have hi_tail : matchPrefix (B[i.val]'i.isLt).tail η ≠ none := by
           rw [hB_cons i, hP₀i] at hi; simpa [matchPrefix] using hi
         refine ⟨idx₁, ?_, ?_⟩
-        · change matchPrefix (B₁[idx₁.1]'idx₁.2) η ≠ none
+        · change matchPrefix (B₁[idx₁.val]'idx₁.isLt) η ≠ none
           rwa [hget₁]
         · intro k hk
-          change matchPrefix (B₁[k.1]'k.2) η ≠ none at hk
-          have hk_lt : k.1 < L₁.length := by simpa [B₁] using k.2
-          let j := L₁[k.1]'hk_lt
+          change matchPrefix (B₁[k.val]'k.isLt) η ≠ none at hk
+          have hk_lt : k.val < L₁.length := by simpa [B₁] using k.isLt
+          let j := L₁[k.val]'hk_lt
           have hP₁j : P₁ j = true := (List.mem_filter.mp (List.getElem_mem hk_lt)).2
           have hP₀j : P₀ j = false := by
             cases hb : P₀ j
@@ -864,12 +864,12 @@ lemma exists_binTree_of_isCompleteCode :
             · have hpj := hP_part j
               rw [hP₁j, hb] at hpj
               cases hpj
-          have hget_k : B₁[k.1]'k.2 = (B[j.1]'j.2).tail := by simp [B₁, j]
+          have hget_k : B₁[k.val]'k.isLt = (B[j.val]'j.isLt).tail := by simp [B₁, j]
           rw [hget_k] at hk
-          have hj_match : matchPrefix (B[j.1]'j.2) (bcons true η) ≠ none := by
+          have hj_match : matchPrefix (B[j.val]'j.isLt) (bcons true η) ≠ none := by
             rw [hB_cons j, hP₀j]; simpa [matchPrefix] using hk
           have hji : j = i := huniq j hj_match
-          have hk_eq : k.1 = k₁ :=
+          have hk_eq : k.val = k₁ :=
             (List.Nodup.getElem_inj_iff hL₁_nodup).mp (hji.trans hk₁_eq.symm)
           exact Fin.ext hk_eq
       obtain ⟨t₀, e₀, ht₀⟩ := ih B₀ hM₀ hB₀_code
@@ -885,60 +885,60 @@ lemma exists_binTree_of_isCompleteCode :
           by simp [B₁, (Classical.choose_spec (List.getElem_of_mem hmem)).1]⟩
       let f : Fin B.length → Fin (BinTree.node t₀ t₁).leaves.length := fun i =>
         if h : P₀ i = true then
-          ⟨(e₀ (f₀ i h)).1, by simp [BinTree.leaves]; omega⟩
+          ⟨(e₀ (f₀ i h)).val, by simp [BinTree.leaves]; omega⟩
         else
           have hP₀_f : P₀ i = false := Bool.eq_false_iff.mpr h
           have h1 : P₁ i = true := by rw [hP_part, hP₀_f]; rfl
-          ⟨t₀.leaves.length + (e₁ (f₁ i h1)).1, by simp [BinTree.leaves]⟩
+          ⟨t₀.leaves.length + (e₁ (f₁ i h1)).val, by simp [BinTree.leaves]⟩
       have hf_eq : ∀ i : Fin B.length,
-          B[i.1]'i.2 = (BinTree.node t₀ t₁).leaves[(f i).1]'(f i).2 := by
+          B[i.val]'i.isLt = (BinTree.node t₀ t₁).leaves[(f i).val]'(f i).isLt := by
         intro i
         by_cases h : P₀ i = true
-        · have hfi : (f i).1 = (e₀ (f₀ i h)).1 := by
-            change (if h' : P₀ i = true then (⟨(e₀ (f₀ i h')).1, _⟩ : Fin _) else _).1 = _
+        · have hfi : (f i).val = (e₀ (f₀ i h)).val := by
+            change (if h' : P₀ i = true then (⟨(e₀ (f₀ i h')).val, _⟩ : Fin _) else _).val = _
             rw [dite_eq_left h]
-          have hrhs : (BinTree.node t₀ t₁).leaves[(f i).1]'(f i).2 =
-              false :: (t₀.leaves[(e₀ (f₀ i h)).1]'(e₀ (f₀ i h)).2) := by
-            have hlt : (e₀ (f₀ i h)).1 < (BinTree.node t₀ t₁).leaves.length := by
+          have hrhs : (BinTree.node t₀ t₁).leaves[(f i).val]'(f i).isLt =
+              false :: (t₀.leaves[(e₀ (f₀ i h)).val]'(e₀ (f₀ i h)).isLt) := by
+            have hlt : (e₀ (f₀ i h)).val < (BinTree.node t₀ t₁).leaves.length := by
               simp [BinTree.leaves]; omega
-            rw [getElem_congr_idx _ hfi (f i).2 hlt,
-              BinTree.getElem_leaves_node_left t₀ t₁ (e₀ (f₀ i h)).2 hlt]
+            rw [getElem_congr_idx _ hfi (f i).isLt hlt,
+              BinTree.getElem_leaves_node_left t₀ t₁ (e₀ (f₀ i h)).isLt hlt]
           have hmem₀ : i ∈ L₀ := List.mem_filter.mpr ⟨List.mem_finRange i, h⟩
           have hk := Classical.choose_spec (List.getElem_of_mem hmem₀)
-          have hB₀_val : B₀[(f₀ i h).1]'(f₀ i h).2 = (B[i.1]'i.2).tail := by
+          have hB₀_val : B₀[(f₀ i h).val]'(f₀ i h).isLt = (B[i.val]'i.isLt).tail := by
             dsimp only [B₀, f₀]
             rw [List.getElem_map, hk.2]
           rw [hrhs, ← ht₀ (f₀ i h), hB₀_val, hB_cons i, h]
           rfl
         · have hP₀_f : P₀ i = false := Bool.eq_false_iff.mpr h
           have h1 : P₁ i = true := by rw [hP_part, hP₀_f]; rfl
-          have hfi : (f i).1 = t₀.leaves.length + (e₁ (f₁ i h1)).1 := by
+          have hfi : (f i).val = t₀.leaves.length + (e₁ (f₁ i h1)).val := by
             dsimp only [f]
             rw [dite_eq_right h]
-          have hrhs : (BinTree.node t₀ t₁).leaves[(f i).1]'(f i).2 =
-              true :: (t₁.leaves[(e₁ (f₁ i h1)).1]'(e₁ (f₁ i h1)).2) := by
+          have hrhs : (BinTree.node t₀ t₁).leaves[(f i).val]'(f i).isLt =
+              true :: (t₁.leaves[(e₁ (f₁ i h1)).val]'(e₁ (f₁ i h1)).isLt) := by
             have hlt :
-                t₀.leaves.length + (e₁ (f₁ i h1)).1 < (BinTree.node t₀ t₁).leaves.length := by
+                t₀.leaves.length + (e₁ (f₁ i h1)).val < (BinTree.node t₀ t₁).leaves.length := by
               simp [BinTree.leaves]
-            rw [getElem_congr_idx _ hfi (f i).2 hlt,
+            rw [getElem_congr_idx _ hfi (f i).isLt hlt,
               BinTree.getElem_leaves_node_right t₀ t₁ (Nat.le_add_right _ _) hlt]
             congr 1
             exact getElem_congr_idx t₁.leaves (Nat.add_sub_cancel_left _ _) _ _
           have hmem₁ : i ∈ L₁ := List.mem_filter.mpr ⟨List.mem_finRange i, h1⟩
           have hk := Classical.choose_spec (List.getElem_of_mem hmem₁)
-          have hB₁_val : B₁[(f₁ i h1).1]'(f₁ i h1).2 = (B[i.1]'i.2).tail := by
+          have hB₁_val : B₁[(f₁ i h1).val]'(f₁ i h1).isLt = (B[i.val]'i.isLt).tail := by
             dsimp only [B₁, f₁]
             rw [List.getElem_map, hk.2]
           rw [hrhs, ← ht₁ (f₁ i h1), hB₁_val, hB_cons i, hP₀_f]
           rfl
       have hf_inj : Function.Injective f := by
         intro i₁ i₂ hfeq
-        have hBi_eq : B[i₁.1]'i₁.2 = B[i₂.1]'i₂.2 := by
+        have hBi_eq : B[i₁.val]'i₁.isLt = B[i₂.val]'i₂.isLt := by
           rw [hf_eq i₁, hf_eq i₂]
           exact getElem_congr_idx _ (congrArg Fin.val hfeq) _ _
-        let ξ := prepend (B[i₁.1]'i₁.2) (fun _ => false)
-        have hm₁ : matchPrefix (B[i₁.1]'i₁.2) ξ ≠ none := by simp [ξ]
-        have hm₂ : matchPrefix (B[i₂.1]'i₂.2) ξ ≠ none := by rw [← hBi_eq]; exact hm₁
+        let ξ := prepend (B[i₁.val]'i₁.isLt) (fun _ => false)
+        have hm₁ : matchPrefix (B[i₁.val]'i₁.isLt) ξ ≠ none := by simp [ξ]
+        have hm₂ : matchPrefix (B[i₂.val]'i₂.isLt) ξ ≠ none := by rw [← hBi_eq]; exact hm₁
         exact (hB ξ).unique hm₁ hm₂
       obtain ⟨e, he⟩ := equiv_of_completeCode_inj hB (isCompleteCode_leaves (.node t₀ t₁))
         f hf_inj hf_eq

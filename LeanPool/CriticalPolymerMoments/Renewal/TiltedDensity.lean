@@ -61,11 +61,11 @@ def scalarRenewalLaw (θ : ℝ) (a : {a : ℝ // 0 < a}) (hθ : θ < Real.log a)
   ⟨(volume.restrict (Ioi 0)).withDensity (fun t => ENNReal.ofReal (tiltedScalarDensity θ a t)),
     ⟨by
       rw [withDensity_apply _ MeasurableSet.univ, setLIntegral_univ,
-        ← ofReal_integral_eq_lintegral_ofReal (integrableOn_tiltedScalarDensity θ a.2 hθ)
+        ← ofReal_integral_eq_lintegral_ofReal (integrableOn_tiltedScalarDensity θ a.property hθ)
           (by
             filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
             exact (tiltedScalarDensity_pos hθ ht).le),
-        integral_tiltedScalarDensity θ a.2 hθ, ENNReal.ofReal_one]⟩⟩
+        integral_tiltedScalarDensity θ a.property hθ, ENNReal.ofReal_one]⟩⟩
 
 /-- The density defining the scalar renewal law is measurable. -/
 theorem measurable_scalarRenewalLaw_density (θ : ℝ) (a : {a : ℝ // 0 < a}) :
@@ -119,9 +119,9 @@ theorem integral_pow_compactScalarRenewalLaw (θ : ℝ) (a : {a : ℝ // 0 < a})
   rw [compactScalarRenewalLaw, ProbabilityMeasure.toMeasure_map,
     integral_map continuous_compactifyTime.measurable.aemeasurable (by fun_prop),
     integral_scalarRenewalLaw]
-  have ha' : 0 < (a : ℝ) + k := add_pos_of_pos_of_nonneg a.2 (Nat.cast_nonneg _)
+  have ha' : 0 < (a : ℝ) + k := add_pos_of_pos_of_nonneg a.property (Nat.cast_nonneg _)
   have hθ' : θ < Real.log ((a : ℝ) + k) :=
-    hθ.trans_le (Real.log_le_log a.2 (le_add_of_nonneg_right (Nat.cast_nonneg _)))
+    hθ.trans_le (Real.log_le_log a.property (le_add_of_nonneg_right (Nat.cast_nonneg _)))
   calc
     _ = (Real.log a - θ) * ∫ t in Ioi 0,
         Real.exp (-(((a : ℝ) + k) * t)) * DeltaBose.scalarDensity θ t := by
@@ -130,7 +130,7 @@ theorem integral_pow_compactScalarRenewalLaw (θ : ℝ) (a : {a : ℝ // 0 < a})
       intro t ht
       change tiltedScalarDensity θ a t * (compactifyTime t : ℝ) ^ k =
         (Real.log a - θ) * (Real.exp (-(((a : ℝ) + k) * t)) * DeltaBose.scalarDensity θ t)
-      rw [compactifyTime_coe ht.le, ← Real.exp_nat_mul]
+      rw [compactifyTime_coe ht.le, ← Real.exp_natCast_mul]
       unfold tiltedScalarDensity
       have he : Real.exp (-(a * t)) * Real.exp ((k : ℝ) * -t) =
           Real.exp (-(((a : ℝ) + k) * t)) := by

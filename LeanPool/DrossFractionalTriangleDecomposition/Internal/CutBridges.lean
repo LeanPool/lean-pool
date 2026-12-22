@@ -121,7 +121,7 @@ public theorem triThrough_edge (G : SimpleGraph V) [DecidableRel G.Adj]
     have hwv : w ≠ v := fun h => hwnuv (by simp [h])
     refine ⟨w, ?_, ?_⟩
     · rw [Finset.mem_inter, mem_neighborFinset, mem_neighborFinset]
-      exact ⟨(hclique.1 hut hwt (Ne.symm hwu)), (hclique.1 hvt hwt (Ne.symm hwv))⟩
+      exact ⟨(hclique.isClique hut hwt (Ne.symm hwu)), (hclique.isClique hvt hwt (Ne.symm hwv))⟩
     · -- {u,v,w} = t
       have : t = insert u (insert v {w}) := by
         apply Finset.eq_of_subset_of_card_le

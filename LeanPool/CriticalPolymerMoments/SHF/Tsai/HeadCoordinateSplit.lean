@@ -308,15 +308,15 @@ membership in the original pair. -/
 theorem omittedCollisionPair_endpoint_mem_iff (i : Fin 4) (α : CollisionPair 4)
     (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) (j : Fin 3) :
     j = (omittedCollisionPair i α hi₁ hi₂).val.1 ∨
-        j = (omittedCollisionPair i α hi₁ hi₂).1.2 ↔
-      ((omittedLabelsEquiv i j).1 = α.1.1 ∨ (omittedLabelsEquiv i j).1 = α.1.2) := by
+        j = (omittedCollisionPair i α hi₁ hi₂).val.2 ↔
+      ((omittedLabelsEquiv i j).val = α.val.1 ∨ (omittedLabelsEquiv i j).val = α.val.2) := by
   classical
   let e := omittedLabelsEquiv i
   let γ := omittedCollisionPair i α hi₁ hi₂
   have hs := omittedCollisionPair_endpoint_set i α hi₁ hi₂
   have hred :
-      (j = γ.1.1 ∨ j = γ.1.2) ↔
-        ((e j).1 = (e γ.1.1).1 ∨ (e j).1 = (e γ.1.2).1) := by
+      (j = γ.val.1 ∨ j = γ.val.2) ↔
+        ((e j).val = (e γ.val.1).val ∨ (e j).val = (e γ.val.2).val) := by
     constructor
     · rintro (hj | hj)
       · left
@@ -328,35 +328,35 @@ theorem omittedCollisionPair_endpoint_mem_iff (i : Fin 4) (α : CollisionPair 4)
         exact e.injective (Subtype.ext hj)
       · right
         exact e.injective (Subtype.ext hj)
-  have hpair : ({(e γ.1.1).1, (e γ.1.2).1} : Finset (Fin 4)) =
-      {α.1.1, α.1.2} := hs
+  have hpair : ({(e γ.val.1).val, (e γ.val.2).val} : Finset (Fin 4)) =
+      {α.val.1, α.val.2} := hs
   have horig :
-      ((e j).1 = (e γ.1.1).1 ∨ (e j).1 = (e γ.1.2).1) ↔
-        ((e j).1 = α.1.1 ∨ (e j).1 = α.1.2) := by
+      ((e j).val = (e γ.val.1).val ∨ (e j).val = (e γ.val.2).val) ↔
+        ((e j).val = α.val.1 ∨ (e j).val = α.val.2) := by
     simpa only [Finset.mem_insert, Finset.mem_singleton] using
-      (show (e j).1 ∈ ({(e γ.1.1).1, (e γ.1.2).1} : Finset (Fin 4)) ↔
-          (e j).1 ∈ ({α.1.1, α.1.2} : Finset (Fin 4)) by rw [hpair])
+      (show (e j).val ∈ ({(e γ.val.1).val, (e γ.val.2).val} : Finset (Fin 4)) ↔
+          (e j).val ∈ ({α.val.1, α.val.2} : Finset (Fin 4)) by rw [hpair])
   exact hred.trans horig
 
 /-- The spectator labels of the reduced collision space are exactly the
 original spectator labels other than the deleted one. -/
 abbrev OmittedSpectators (i : Fin 4) (α : CollisionPair 4) :=
-  {j : OmittedLabels i // j.1 ≠ α.1.1 ∧ j.1 ≠ α.1.2}
+  {j : OmittedLabels i // j.val ≠ α.val.1 ∧ j.val ≠ α.val.2}
 
 /-- The spectators of the reduced pair correspond to the remaining labels outside `α`. -/
 noncomputable def omittedSpectatorsEquiv (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) :
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) :
     Spectator (omittedCollisionPair i α hi₁ hi₂) ≃ OmittedSpectators i α := by
   classical
   let e := omittedLabelsEquiv i
   let γ := omittedCollisionPair i α hi₁ hi₂
   have hmem := omittedCollisionPair_endpoint_mem_iff i α hi₁ hi₂
   let f : Spectator γ → OmittedSpectators i α := fun j =>
-    ⟨e j.1, by
-      have hj : ¬ (j.1 = γ.1.1 ∨ j.1 = γ.1.2) := by
-        simpa only [not_or] using j.2
-      have hnot : ¬ ((e j.1).1 = α.1.1 ∨ (e j.1).1 = α.1.2) :=
-        fun h => hj (hmem j.1 |>.2 h)
+    ⟨e j.val, by
+      have hj : ¬ (j.val = γ.val.1 ∨ j.val = γ.val.2) := by
+        simpa only [not_or] using j.property
+      have hnot : ¬ ((e j.val).val = α.val.1 ∨ (e j.val).val = α.val.2) :=
+        fun h => hj (hmem j.val |>.2 h)
       exact not_or.mp hnot⟩
   have hf : Function.Bijective f := by
     constructor
@@ -365,55 +365,55 @@ noncomputable def omittedSpectatorsEquiv (i : Fin 4) (α : CollisionPair 4)
       apply e.injective
       exact congrArg Subtype.val h
     · intro j
-      let k := e.symm j.1
-      have hnot : ¬ (k = γ.1.1 ∨ k = γ.1.2) := by
+      let k := e.symm j.val
+      have hnot : ¬ (k = γ.val.1 ∨ k = γ.val.2) := by
         intro hk
         have hbad := (hmem k).mp hk
-        have heval : (e k).1 = j.1.1 := by
+        have heval : (e k).val = j.val.val := by
           dsimp [k]
-          exact congrArg Subtype.val (Equiv.apply_symm_apply e j.1)
+          exact congrArg Subtype.val (Equiv.apply_symm_apply e j.val)
         rcases hbad with hbad | hbad
-        · exact j.2.1 (heval.symm.trans hbad)
-        · exact j.2.2 (heval.symm.trans hbad)
-      have hk : k ≠ γ.1.1 ∧ k ≠ γ.1.2 := by
+        · exact j.property.1 (heval.symm.trans hbad)
+        · exact j.property.2 (heval.symm.trans hbad)
+      have hk : k ≠ γ.val.1 ∧ k ≠ γ.val.2 := by
         simpa only [not_or] using hnot
       refine ⟨⟨k, hk⟩, ?_⟩
       apply Subtype.ext
-      exact Equiv.apply_symm_apply e j.1
+      exact Equiv.apply_symm_apply e j.val
   exact Equiv.ofBijective f hf
 
 /-- Original spectators of `α` other than the deleted free label. -/
 abbrev OmittedAlphaSpectators (i : Fin 4) (α : CollisionPair 4) :=
-  {s : Spectator α // s.1 ≠ i}
+  {s : Spectator α // s.val ≠ i}
 
 /-- Reinterpret the remaining labels outside `α` as its original spectator
 indices, retaining the condition that they avoid `i`. -/
 noncomputable def omittedSpectatorsToAlpha (i : Fin 4) (α : CollisionPair 4) :
     OmittedSpectators i α ≃ OmittedAlphaSpectators i α where
-  toFun q := ⟨⟨q.1.1, ⟨q.2.1, q.2.2⟩⟩, q.1.2⟩
-  invFun s := ⟨⟨s.1.1, s.2⟩, ⟨s.1.2.1, s.1.2.2⟩⟩
+  toFun q := ⟨⟨q.val.val, ⟨q.property.1, q.property.2⟩⟩, q.val.property⟩
+  invFun s := ⟨⟨s.val.val, s.property⟩, ⟨s.val.property.1, s.val.property.2⟩⟩
   left_inv q := by cases q; rfl
   right_inv s := by cases s with | mk s hs => cases s; rfl
 
 /-- Put the deleted free label back among the original spectator labels. -/
 noncomputable def omittedAlphaSpectatorOptionEquiv (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) :
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) :
     Option (Spectator (omittedCollisionPair i α hi₁ hi₂)) ≃ Spectator α := by
   let e₁ := omittedSpectatorsEquiv i α hi₁ hi₂
   let e₂ := omittedSpectatorsToAlpha i α
   let e₃ : Option (OmittedAlphaSpectators i α) ≃ Spectator α :=
     { toFun := fun o => match o with
         | none => ⟨i, hi₁.symm, hi₂.symm⟩
-        | some s => s.1
-      invFun := fun s => if h : s.1 = i then none else some ⟨s, h⟩
+        | some s => s.val
+      invFun := fun s => if h : s.val = i then none else some ⟨s, h⟩
       left_inv := by
         intro o
         cases o with
         | none => simp
-        | some s => simp [s.2]
+        | some s => simp [s.property]
       right_inv := by
         intro s
-        by_cases h : s.1 = i
+        by_cases h : s.val = i
         · apply Subtype.ext
           simp [h]
         · simp [h] }
@@ -421,7 +421,7 @@ noncomputable def omittedAlphaSpectatorOptionEquiv (i : Fin 4) (α : CollisionPa
 
 /-- Split the deleted free spectator coordinate off an `α`-fused space. -/
 noncomputable def omittedAlphaFusedEquiv (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) :
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) :
     FusedConfiguration α ≃ᵐ
       (FusedConfiguration (omittedCollisionPair i α hi₁ hi₂) × Plane) :=
   (MeasurableEquiv.prodCongr (MeasurableEquiv.refl Plane)
@@ -434,20 +434,20 @@ noncomputable def omittedAlphaFusedEquiv (i : Fin 4) (α : CollisionPair 4)
 
 /-- The center coordinate is unchanged by `omittedAlphaFusedEquiv`. -/
 theorem omittedAlphaFusedEquiv_apply_center (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) (z : FusedConfiguration α) :
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) (z : FusedConfiguration α) :
     (omittedAlphaFusedEquiv i α hi₁ hi₂ z).1.1 = z.1 := by
   rfl
 
 /-- The deleted coordinate of `omittedAlphaFusedEquiv` is the value at the free label `i`. -/
 theorem omittedAlphaFusedEquiv_apply_deleted (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) (z : FusedConfiguration α) :
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) (z : FusedConfiguration α) :
     (omittedAlphaFusedEquiv i α hi₁ hi₂ z).2 =
       z.2 ⟨i, hi₁.symm, hi₂.symm⟩ := by
   rfl
 
 /-- The remaining spectator coordinates of `omittedAlphaFusedEquiv` are the original ones. -/
 theorem omittedAlphaFusedEquiv_apply_spectator (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i)
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i)
     (k : Spectator (omittedCollisionPair i α hi₁ hi₂)) (z : FusedConfiguration α) :
     (omittedAlphaFusedEquiv i α hi₁ hi₂ z).1.2 k =
       z.2 (omittedAlphaSpectatorOptionEquiv i α hi₁ hi₂ (some k)) := by
@@ -455,7 +455,7 @@ theorem omittedAlphaFusedEquiv_apply_spectator (i : Fin 4) (α : CollisionPair 4
 
 /-- The split of the `α`-fused space preserves product Lebesgue measure. -/
 theorem measurePreserving_omittedAlphaFusedEquiv (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) :
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i) :
     MeasurePreserving (omittedAlphaFusedEquiv i α hi₁ hi₂) volume volume := by
   let γ := omittedCollisionPair i α hi₁ hi₂
   let e := omittedAlphaSpectatorOptionEquiv i α hi₁ hi₂
@@ -505,13 +505,13 @@ noncomputable def omittedFullPart (i : Fin 4) (x : Configuration 4) : Configurat
 
 /-- The `k`-th retained coordinate is the coordinate at label `omittedLabelsEquiv i k`. -/
 theorem omittedFullPart_apply (i : Fin 4) (x : Configuration 4) (k : Fin 3) :
-    omittedFullPart i x k = x ((omittedLabelsEquiv i k).1) := by
+    omittedFullPart i x k = x ((omittedLabelsEquiv i k).val) := by
   rfl
 
 /-- Removing a free spectator coordinate from an `α`-collision embedding
 gives the reduced collision embedding. -/
 theorem omittedFullPart_collisionEmbedding_alpha (i : Fin 4) (α : CollisionPair 4)
-    (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i) (z : FusedConfiguration α) :
+    (hi₁ : α.val.1 ≠ i) (hi₂ : α.1.2 ≠ i) (z : FusedConfiguration α) :
     omittedFullPart i (collisionEmbedding α z) =
       collisionEmbedding (omittedCollisionPair i α hi₁ hi₂)
         ((omittedAlphaFusedEquiv i α hi₁ hi₂ z).1) := by

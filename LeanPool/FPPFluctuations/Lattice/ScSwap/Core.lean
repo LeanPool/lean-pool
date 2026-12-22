@@ -69,8 +69,8 @@ private theorem scSwap_reciprocal_displacement {t v : ℝ} (ht : 0 < t) (hv : 0 
 
 /-- Subtracting the transported support from `g(v)` on the positive half-line. -/
 private theorem scSwap_reciprocal_remainder (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {t v : ℝ} (ht : 0 < t) (hv : 0 < v) (b : ℝ) :
     slopeCost μ v - slopeCost μ t⁻¹ - (slopeCost μ t - b * t) * (v - t⁻¹) =
       v * scSwap_remainder μ t b (v⁻¹ - t) := by
@@ -90,8 +90,8 @@ private theorem scSwap_inv_mem {t : ℝ} (ht : t ∈ Icc (1 / 4 : ℝ) 4) :
     exact (div_le_iff₀ ht₀).2 (by linarith only [ht.1])
 
 private theorem scSwap_secondDiff_small (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {t u : ℝ} (ht : t ∈ Icc (1 / 4 : ℝ) 4) (hu : 0 < u) (hu' : u ≤ 1 / 8) :
     (1 / 8 : ℝ) * secondDiff μ t ((1 / 20) * u) ≤ secondDiff μ t⁻¹ u := by
   have ht₀ : 0 < t := lt_of_lt_of_le (by norm_num) ht.1
@@ -150,13 +150,13 @@ private theorem scSwap_secondDiff_large (μ : PtNorm 1) {c : ℝ}
 
 /-- The reciprocal chart controls the second difference at a fixed smaller radius. -/
 theorem scSwap_secondDiff_inv (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) :
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) :
     ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ t ∈ Icc (1 / 4 : ℝ) 4, ∀ u : ℝ, 0 < u →
       c₂ * secondDiff μ t (c₁ * u) ≤ secondDiff μ t⁻¹ u := by
   obtain ⟨c, hc, hgap⟩ := exists_le_secondDiff_of_strictConvex μ hS 4 (1 / 8) (by norm_num)
-  let M := μ.1 (pt2 0 1)
+  let M := μ.val (pt2 0 1)
   have hM : 0 ≤ M := apply_nonneg _ _
   have hM' : 0 < 1 + M := by linarith only [hM]
   refine ⟨1 / 20, min (1 / 8) (8 * c / (1 + M)), by norm_num,

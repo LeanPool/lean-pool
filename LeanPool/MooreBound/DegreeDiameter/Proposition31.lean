@@ -108,12 +108,12 @@ theorem proposition_3_1_for_prime_power (q : PrimePowerIndex)
     (∀ P : Proposition31Vertex (PrimePowerField q) k,
         Nat.card ((Proposition31Graph (PrimePowerField q) k).neighborSet P) =
           proposition31Degree (PrimePowerField q) k) ∧
-    Nat.card (Proposition31Vertex (PrimePowerField q) k) * (q.1 + 1) ^ k =
-      qFactorial q.1 (2 * k + 1) ∧
+    Nat.card (Proposition31Vertex (PrimePowerField q) k) * (q.val + 1) ^ k =
+      qFactorial q.val (2 * k + 1) ∧
     Nat.card (Proposition31Vertex (PrimePowerField q) k) =
-      qFactorial q.1 (2 * k + 1) / (q.1 + 1) ^ k ∧
+      qFactorial q.val (2 * k + 1) / (q.val + 1) ^ k ∧
     proposition31Degree (PrimePowerField q) k ≤
-      (q.1 + 1) ^ k * ((q.1 + 1) ^ k - 1) ∧
+      (q.val + 1) ^ k * ((q.val + 1) ^ k - 1) ∧
     (Proposition31Graph (PrimePowerField q) k).ediam = (k : ℕ∞) := by
   simpa only [natCard_primePowerField] using
     (proposition_3_1_over_finite_field (PrimePowerField q) k hk)

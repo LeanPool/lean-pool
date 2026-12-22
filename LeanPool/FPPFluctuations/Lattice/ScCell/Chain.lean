@@ -101,7 +101,7 @@ theorem scCell_measure_trials {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
       _ ≤ (scCellTrialBase : ℝ) ^ (j + 1) * Real.exp (-(v + scCellTrialRate * (j + 1))) :=
         mul_le_mul_of_nonneg_right hcard (Real.exp_nonneg _)
       _ = Real.exp (-v) * ((scCellTrialBase : ℝ) * Real.exp (-scCellTrialRate)) ^ (j + 1) := by
-        rw [mul_pow, ← Real.exp_nat_mul, mul_left_comm (Real.exp (-v)), ← Real.exp_add]
+        rw [mul_pow, ← Real.exp_natCast_mul, mul_left_comm (Real.exp (-v)), ← Real.exp_add]
         push_cast
         congr 2
         ring

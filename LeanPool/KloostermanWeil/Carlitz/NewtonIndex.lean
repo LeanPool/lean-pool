@@ -257,15 +257,15 @@ theorem pointed_primePower_left
   have hpPred :
       ∀ Q : Polynomial (ZMod p),
         (Q.Monic ∧ Irreducible Q ∧ Q.natDegree ∣ out.1.val + 1) ↔
-        (Q.Monic ∧ Irreducible Q ∧ Q.natDegree ∣ j.1 + 1) := by
+        (Q.Monic ∧ Irreducible Q ∧ Q.natDegree ∣ j.val + 1) := by
     intro Q
     rw [hjval]
   have huPred :
       ∀ sm : Multiset (Polynomial (ZMod p)),
         ((∀ q ∈ sm, Irreducible q ∧ q.Monic) ∧
-          (sm.map Polynomial.natDegree).sum = n - (out.1.1 + 1)) ↔
+          (sm.map Polynomial.natDegree).sum = n - (out.1.val + 1)) ↔
         ((∀ q ∈ sm, Irreducible q ∧ q.Monic) ∧
-          (sm.map Polynomial.natDegree).sum = n - (j.1 + 1)) := by
+          (sm.map Polynomial.natDegree).sum = n - (j.val + 1)) := by
     intro sm
     rw [hjval]
   have hP : out.2.1 ≍ P := by
@@ -284,38 +284,38 @@ theorem primePower_pointed_left
   let out :=
     primePowerToPointed p n
       (pointedToPrimePower p n ⟨s, ⟨q, k⟩⟩)
-  have hqmem : q.1 ∈ s.1 :=
-    Multiset.mem_toFinset.mp q.2
-  have hdpos : 0 < q.1.natDegree :=
-    (s.2.1 q.1 hqmem).1.natDegree_pos
-  have hrcount : k.1 + 1 ≤ s.1.count q.1 :=
-    Nat.succ_le_of_lt k.2
-  have hrep : Multiset.replicate (k.1 + 1) q.1 ≤ s.1 :=
+  have hqmem : q.val ∈ s.val :=
+    Multiset.mem_toFinset.mp q.property
+  have hdpos : 0 < q.val.natDegree :=
+    (s.property.1 q.val hqmem).1.natDegree_pos
+  have hrcount : k.val + 1 ≤ s.val.count q.val :=
+    Nat.succ_le_of_lt k.isLt
+  have hrep : Multiset.replicate (k.val + 1) q.val ≤ s.val :=
     Multiset.le_count_iff_replicate_le.mp hrcount
   have hcancel :
-      Multiset.replicate (k.1 + 1) q.1 +
-          (s.1 - Multiset.replicate (k.1 + 1) q.1) = s.1 :=
+      Multiset.replicate (k.val + 1) q.val +
+          (s.val - Multiset.replicate (k.val + 1) q.val) = s.val :=
     add_tsub_cancel_of_le hrep
-  have hprodpos : 0 < (k.1 + 1) * q.1.natDegree :=
+  have hprodpos : 0 < (k.val + 1) * q.val.natDegree :=
     Nat.mul_pos (by omega) hdpos
   have hsubadd :
-      (k.1 + 1) * q.1.natDegree - 1 + 1 =
-        (k.1 + 1) * q.1.natDegree :=
+      (k.val + 1) * q.val.natDegree - 1 + 1 =
+        (k.val + 1) * q.val.natDegree :=
     Nat.sub_add_cancel (by omega)
   have hdiv :
-      ((k.1 + 1) * q.1.natDegree) / q.1.natDegree =
-        k.1 + 1 := by
-    simpa [Nat.mul_comm] using Nat.mul_div_right (k.1 + 1) hdpos
+      ((k.val + 1) * q.val.natDegree) / q.val.natDegree =
+        k.val + 1 := by
+    simpa [Nat.mul_comm] using Nat.mul_div_right (k.val + 1) hdpos
   have hidx :
-      (((k.1 + 1) * q.1.natDegree - 1 + 1) /
-          q.1.natDegree) - 1 = k.1 := by
+      (((k.val + 1) * q.val.natDegree - 1 + 1) /
+          q.val.natDegree) - 1 = k.val := by
     rw [hsubadd, hdiv]
     omega
   have hsval :
       Multiset.replicate
-          (((k.1 + 1) * q.1.natDegree - 1 + 1) /
-            q.1.natDegree) q.1 +
-        (s.1 - q.1 ::ₘ Multiset.replicate k.1 q.1) = s.1 := by
+          (((k.val + 1) * q.val.natDegree - 1 + 1) /
+            q.val.natDegree) q.val +
+        (s.val - q.val ::ₘ Multiset.replicate k.val q.val) = s.val := by
     rw [hsubadd, hdiv]
     simpa [Multiset.replicate_succ] using hcancel
   have hs : out.1 = s := by
@@ -323,39 +323,39 @@ theorem primePower_pointed_left
     dsimp [out]
     simpa [primePowerToPointed, pointedToPrimePower,
       hsubadd, hdiv, hidx] using hsval
-  have hqval : out.2.1.1 = q.1 := by
+  have hqval : out.2.1.val = q.val := by
     dsimp [out]
     simp [primePowerToPointed, pointedToPrimePower, hsubadd, hdiv]
-  have hkval : out.2.2.1 = k.1 := by
+  have hkval : out.2.2.val = k.val := by
     dsimp [out]
     simp [primePowerToPointed, pointedToPrimePower, hsubadd, hdiv]
-  have hsvalFD : out.1.1 = s.1 := congrArg Subtype.val hs
+  have hsvalFD : out.1.val = s.val := congrArg Subtype.val hs
   have hqPred :
       ∀ a : Polynomial (ZMod p),
-        a ∈ out.1.1.toFinset ↔ a ∈ s.1.toFinset := by
+        a ∈ out.1.val.toFinset ↔ a ∈ s.val.toFinset := by
     intro a
     rw [hsvalFD]
   have hQ : out.2.1 ≍ q := by
     exact (Subtype.heq_iff_coe_eq hqPred).2 hqval
   have hcount :
-      out.1.1.count out.2.1.1 = s.1.count q.1 := by
+      out.1.val.count out.2.1.val = s.val.count q.val := by
     rw [hqval, hsvalFD]
   have hkPred :
       ∀ i : ℕ,
-        i < out.1.1.count out.2.1.1 ↔
-          i < s.1.count q.1 := by
+        i < out.1.val.count out.2.1.val ↔
+          i < s.val.count q.val := by
     intro i
     rw [hcount]
   have hK : out.2.2 ≍ k := by
     exact (Fin.heq_ext_iff hcount).2 hkval
   have hsnd : out.2 ≍
       (⟨q, k⟩ :
-        Σ q' : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-          Fin (s.1.count q'.1)) :=
+        Σ q' : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+          Fin (s.val.count q'.val)) :=
     @nested_sigma_heq
       (FactorData p n)
-      (fun ss => {a : Polynomial (ZMod p) // a ∈ ss.1.toFinset})
-      (fun ss qq => Fin (ss.1.count qq.1))
+      (fun ss => {a : Polynomial (ZMod p) // a ∈ ss.val.toFinset})
+      (fun ss qq => Fin (ss.val.count qq.val))
       out.1 s hs
       out.2.1 q hQ
       out.2.2 k hK

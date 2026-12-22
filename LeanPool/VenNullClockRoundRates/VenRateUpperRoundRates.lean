@@ -32,7 +32,7 @@ theorem smooth_round_common_profile_error {a b θ : ℝ}
   intro M hM
   obtain ⟨W, hW, rangeW, hclose⟩ := existsProfile M hM
   have hw : Continuous (fun y : UnitSphere => W y.val) :=
-    hW.continuous.comp continuous_subtype_val
+    hW.continuous.comp continuous_subtypeVal
   have hint : Integrable (fun y : UnitSphere => W y.val) roundArea :=
     hw.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   exact ⟨W, hW, rangeW, (dataDistance_le_iff_dataClose ha.le hb.le hint hint).mpr hclose⟩

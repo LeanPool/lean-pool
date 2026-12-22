@@ -403,10 +403,10 @@ saturated chains `μ = ν₀ ⋖ ν₁ ⋖ ⋯ ⋖ ν_m = ν` in Young's lattice
 noncomputable def skewSYTCount (ν μ : YoungDiagram) : ℕ :=
   if μ ≤ ν then
     if μ = ν then 1 else
-      ∑ ν' ∈ ((removableSubdiagrams ν).filter (μ ≤ ·)).attach, skewSYTCount ν'.1 μ
+      ∑ ν' ∈ ((removableSubdiagrams ν).filter (μ ≤ ·)).attach, skewSYTCount ν'.val μ
   else 0
 termination_by ν.card
-decreasing_by exact card_lt_of_mem_removableSubdiagrams (mem_filter.1 ν'.2).1
+decreasing_by exact card_lt_of_mem_removableSubdiagrams (mem_filter.1 ν'.property).1
 
 /-- The number `f^ν` of standard Young tableaux of shape `ν`. -/
 noncomputable def sytCount (ν : YoungDiagram) : ℕ :=
@@ -563,7 +563,7 @@ theorem hookDim_eq_sum_removable {ν : YoungDiagram} (hν : ν ≠ ⊥) :
       have hr' : ν.rowLen (r + 1) = ν.rowLen r :=
         le_antisymm (ν.rowLen_anti _ _ (Nat.le_succ _)) (not_lt.1 hr)
       have hpos : 0 < ν.rowLen r := by
-        have := ν.mem_iff_lt_colLen.2 r.2
+        have := ν.mem_iff_lt_colLen.2 r.isLt
         exact ν.mem_iff_lt_rowLen.1 (ν.up_left_mem le_rfl (Nat.zero_le 0) this)
       have hr1 : (r : ℕ) + 1 < d := by
         by_contra hc
@@ -1111,7 +1111,7 @@ theorem card_excitedDiagrams_le {ν μ : YoungDiagram} (hμ : μ ≤ ν) {δ : �
     gcongr
   have h6 : ((k : ℝ) * (1 + 2 * δ / Real.sqrt k)) ^ k / (k.factorial : ℝ) ≤
       (Real.exp 1 * (1 + 2 * δ / Real.sqrt k)) ^ k := by
-    rw [mul_pow, mul_pow, mul_div_right_comm, ← Real.exp_nat_mul, mul_one]
+    rw [mul_pow, mul_pow, mul_div_right_comm, ← Real.exp_natCast_mul, mul_one]
     gcongr
     exact Real.pow_div_factorial_le_exp _ hk0.le k
   exact h1.trans (h2.trans (h3.trans (h5.trans h6)))

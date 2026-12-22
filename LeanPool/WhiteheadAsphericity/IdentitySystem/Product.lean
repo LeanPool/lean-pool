@@ -128,15 +128,15 @@ theorem hits_of_basis (b : Basis (Fin (n + 1)) ℝ (Tangents K R)) (hb : GoodFra
     (f₀ := fun p : unitary (Frames K R) => inc F (0, p.val))
     (f₁ := fun p : unitary (Frames K R) => inc F (1, p.val))
     (j₀ := fun p => jac 0 p.val) (j₁ := fun p => jac 1 p.val)
-    (hI.continuous.comp (continuous_const.prodMk continuous_subtype_val))
-    (hI.continuous.comp (continuous_const.prodMk continuous_subtype_val))
-    (hj.comp continuous_subtype_val) 1 ⟨p₀, (he p₀).trans hp₀⟩ hpos' ?_
+    (hI.continuous.comp (continuous_const.prodMk continuous_subtypeVal))
+    (hI.continuous.comp (continuous_const.prodMk continuous_subtypeVal))
+    (hj.comp continuous_subtypeVal) 1 ⟨p₀, (he p₀).trans hp₀⟩ hpos' ?_
   intro φ hφ _
   have hi := KervaireHorizontalCurrent.integral_pullback_constant (μ := μ)
     (fun i => dirs (b i)) hI (inc_unitary hu) (target_dimension b)
     (fun t p i j _ => product_bracket b hb hF t p i j)
     (fun y => φ y • form) (hφ.smul contDiff_const) 0 1
-  simpa only [ContinuousAlternatingMap.smul_apply, smul_eq_mul, jac] using hi
+  simpa only [smul_apply, smul_eq_mul, jac] using hi
 
 theorem hits_identity [Nonempty ι] [∀ i, Nonempty (K i)] : HitsIdentity K R := by
   obtain ⟨n, b, hb⟩ := exists_frame_basis (K := K) (R := R)

@@ -94,9 +94,9 @@ private theorem sc_pen_signed_chord_gap (μ : PtNorm 1) {r k t u e : ℝ}
   linarith only [hmul]
 
 private theorem sc_pen_uniform_chord_gap (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {z : Pt 1 | μ.1 z ≤ 1}) {r : ℝ} (hr : 0 < r) :
+    (hS : StrictConvex ℝ {z : Pt 1 | μ.val z ≤ 1}) {r : ℝ} (hr : 0 < r) :
     ∃ k : ℝ, 0 < k ∧ ∀ t u e : ℝ, |t| ≤ 2 → 0 < u → u ≤ r → (e = 1 ∨ e = -1) →
-      e * symmSecant μ t u + k ≤ μ.1 (pt2 0 1) ∧
+      e * symmSecant μ t u + k ≤ μ.val (pt2 0 1) ∧
       ∀ x : ℝ, 2 * r ≤ x →
         slopeCost μ t + (e * symmSecant μ t u + k) * x ≤ slopeCost μ (t + e * x) := by
   obtain ⟨d, hd, hmin⟩ := exists_le_secondDiff_of_strictConvex μ hS (2 + r) r hr
@@ -113,9 +113,9 @@ private theorem sc_pen_uniform_chord_gap (μ : PtNorm 1)
   rwa [add_sub_cancel_left, abs_mul, heabs, one_mul,
     abs_of_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hr)] at h
 
-theorem sc_exists_secant_gap (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | μ.1 z ≤ 1}) :
+theorem sc_exists_secant_gap (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | μ.val z ≤ 1}) :
     ∃ κ u₀ : ℝ, 0 < κ ∧ 0 < u₀ ∧ ∀ t u : ℝ, |t| ≤ 2 → 0 < u → u ≤ u₀ →
-      |symmSecant μ t u| ≤ μ.1 (pt2 0 1) - κ := by
+      |symmSecant μ t u| ≤ μ.val (pt2 0 1) - κ := by
   obtain ⟨k, hk, h⟩ := sc_pen_uniform_chord_gap μ hS zero_lt_one
   refine ⟨k, 1, hk, zero_lt_one, fun t u ht hu hur => abs_le.mpr ⟨?_, ?_⟩⟩
   · have hm := (h t u (-1) ht hu hur (Or.inr rfl)).1
@@ -134,11 +134,11 @@ private theorem sc_pen_pt2_smul (a x y : ℝ) : a • pt2 x y = pt2 (a * x) (a *
     fin_cases i
     rfl
 
-theorem sc_exists_shape_gap (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | μ.1 z ≤ 1})
+theorem sc_exists_shape_gap (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | μ.val z ≤ 1})
     (ε : ℝ) (hε : 0 < ε) :
     ∃ κ u₀ : ℝ, 0 < κ ∧ 0 < u₀ ∧ ∀ t u a b : ℝ,
       |t| ≤ 2 → 0 < u → u ≤ u₀ → 0 ≤ a → ε * (|a| + |b|) ≤ |b - t * a| →
-      a * slopeCost μ t + symmSecant μ t u * (b - t * a) + κ * (|a| + |b|) ≤ μ.1 (pt2 a b) := by
+      a * slopeCost μ t + symmSecant μ t u * (b - t * a) + κ * (|a| + |b|) ≤ μ.val (pt2 a b) := by
   let r := ε / 2
   have hr : 0 < r := half_pos hε
   obtain ⟨k, hk, h⟩ := sc_pen_uniform_chord_gap μ hS hr
@@ -165,7 +165,7 @@ theorem sc_exists_shape_gap (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | �
         calc
           _ = symmSecant μ t u * (e * |b|) + k * |b| := by rw [hev]
           _ = _ := by ring
-      _ ≤ _ := by rwa [mul_comm (μ.1 (pt2 0 1))] at hm
+      _ ≤ _ := by rwa [mul_comm (μ.val (pt2 0 1))] at hm
   · have hscale : ε * a ≤ |v| := calc
       _ ≤ ε * (|a| + |b|) := by
         rw [abs_of_pos ha]
@@ -179,7 +179,7 @@ theorem sc_exists_shape_gap (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | �
       dsimp only [v]
       field_simp
       ring
-    have hcost : μ.1 (pt2 a b) = a * slopeCost μ (b / a) := by
+    have hcost : μ.val (pt2 a b) = a * slopeCost μ (b / a) := by
       have hpt : a • pt2 1 (b / a) = pt2 a b := by
         rw [sc_pen_pt2_smul, mul_one, mul_div_cancel₀ _ ha.ne']
       rw [← hpt, map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos ha, slopeCost]

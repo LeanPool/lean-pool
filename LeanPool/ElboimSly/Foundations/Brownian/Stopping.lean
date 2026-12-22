@@ -42,12 +42,12 @@ theorem _root_.ElboimSly.IsStandardBrownianMotion.lintegral_discrete_stopping
       ∫⁻ ω, (E ∩ {ω | τ ω < ∞}).indicator
         (fun ω => ∫⁻ w, Φ (B (τ ω).toNNReal ω) w ∂(wienerMeasure d)) ω ∂P := by
   have : Countable T := hT.to_subtype
-  let S : T → Set Ω := fun a => E ∩ {ω | τ ω = ((a.1 : ℝ≥0) : ℝ≥0∞)}
-  have hSm : ∀ a, MeasurableSet (S a) := fun a => bmFiltration_le hB.measurable a.1 _ (hE a.1 a.2)
+  let S : T → Set Ω := fun a => E ∩ {ω | τ ω = ((a.val : ℝ≥0) : ℝ≥0∞)}
+  have hSm : ∀ a, MeasurableSet (S a) := fun a => bmFiltration_le hB.measurable a.val _ (hE a.val a.property)
   have hSd : Pairwise (Function.onFun Disjoint S) := by
     intro a b hab
     refine Set.disjoint_left.2 fun ω ha hb => hab ?_
-    have : ((a.1 : ℝ≥0) : ℝ≥0∞) = ((b.1 : ℝ≥0) : ℝ≥0∞) := ha.2.symm.trans hb.2
+    have : ((a.val : ℝ≥0) : ℝ≥0∞) = ((b.val : ℝ≥0) : ℝ≥0∞) := ha.2.symm.trans hb.2
     exact Subtype.ext (by exact_mod_cast this)
   have hU : (E ∩ {ω | τ ω < ∞}) = ⋃ a, S a := by
     ext ω
@@ -60,18 +60,18 @@ theorem _root_.ElboimSly.IsStandardBrownianMotion.lintegral_discrete_stopping
       exact ⟨hE', by rw [ha]; exact ENNReal.coe_lt_top⟩
   have hUm : MeasurableSet (E ∩ {ω | τ ω < ∞}) := hU ▸ MeasurableSet.iUnion hSm
   have key : ∀ f : ℝ≥0 → Ω → ℝ≥0∞, ∫⁻ ω, (E ∩ {ω | τ ω < ∞}).indicator
-      (fun ω => f (τ ω).toNNReal ω) ω ∂P = ∑' a : T, ∫⁻ ω, (S a).indicator (f a.1) ω ∂P := by
+      (fun ω => f (τ ω).toNNReal ω) ω ∂P = ∑' a : T, ∫⁻ ω, (S a).indicator (f a.val) ω ∂P := by
     intro f
     rw [lintegral_indicator hUm, hU, lintegral_iUnion hSm hSd]
     refine tsum_congr fun a => ?_
     rw [lintegral_indicator (hSm a)]
     refine setLIntegral_congr_fun (hSm a) fun ω hω => ?_
-    have h2 : τ ω = ((a.1 : ℝ≥0) : ℝ≥0∞) := hω.2
+    have h2 : τ ω = ((a.val : ℝ≥0) : ℝ≥0∞) := hω.2
     rw [h2, ENNReal.toNNReal_coe]
   rw [key (fun a ω => Φ (B a ω) (shiftPath B a ω)),
     key (fun a ω => ∫⁻ w, Φ (B a ω) w ∂(wienerMeasure d))]
   refine tsum_congr fun a => ?_
-  exact hB.lintegral_indicator_shift a.1 (measurable_bmFiltration le_rfl) (hE a.1 a.2) hΦ
+  exact hB.lintegral_indicator_shift a.val (measurable_bmFiltration le_rfl) (hE a.val a.property) hΦ
 
 /-- Random times with countably many values, the bound. If in addition `Ψ ≤ c` on a measurable set
 `A`, and `B(τ) ∈ A` on `E ∩ {τ < ∞}`, then the left side is at most `c P(E ∩ {τ<∞})`. -/
@@ -90,7 +90,7 @@ theorem _root_.ElboimSly.IsStandardBrownianMotion.lintegral_discrete_stopping_le
   have : Countable T := hT.to_subtype
   rw [hB.lintegral_discrete_stopping hT hτT hτ hE hΦ]
   have hUm : MeasurableSet (E ∩ {ω | τ ω < ∞}) := by
-    have : (E ∩ {ω | τ ω < ∞}) = ⋃ a : T, E ∩ {ω | τ ω = ((a.1 : ℝ≥0) : ℝ≥0∞)} := by
+    have : (E ∩ {ω | τ ω < ∞}) = ⋃ a : T, E ∩ {ω | τ ω = ((a.val : ℝ≥0) : ℝ≥0∞)} := by
       ext ω
       simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_iUnion]
       constructor
@@ -100,7 +100,7 @@ theorem _root_.ElboimSly.IsStandardBrownianMotion.lintegral_discrete_stopping_le
       · rintro ⟨a, hE', ha⟩
         exact ⟨hE', by rw [ha]; exact ENNReal.coe_lt_top⟩
     rw [this]
-    exact MeasurableSet.iUnion fun a => bmFiltration_le hB.measurable a.1 _ (hE a.1 a.2)
+    exact MeasurableSet.iUnion fun a => bmFiltration_le hB.measurable a.val _ (hE a.val a.property)
   calc _ ≤ ∫⁻ ω, (E ∩ {ω | τ ω < ∞}).indicator (fun _ => c) ω ∂P := by
         refine lintegral_mono fun ω => ?_
         by_cases h : ω ∈ E ∩ {ω | τ ω < ∞}

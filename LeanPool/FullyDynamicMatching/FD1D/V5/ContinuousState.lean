@@ -101,7 +101,7 @@ theorem spatialState_eval_measurable (j : Fin m) :
 
 theorem spatialCoordinate_measurable (j : Fin m) :
     Measurable (fun s : SpatialState m => (s j : ℝ)) :=
-  measurable_subtype_coe.comp (spatialState_eval_measurable j)
+  measurable_subtypeVal.comp (spatialState_eval_measurable j)
 
 theorem spatialLeaf_measurable (L : ℕ) (j : Fin m) :
     Measurable (fun s : SpatialState m => spatialLeaves L s j) := by
@@ -177,7 +177,7 @@ private theorem selectedSupplyLabel_measurable_demand
     (measurable_of_finite
       (fun i : DyadicNode L => C.representative fallback i)).comp
       ((Dynamics.stateDyadicMass a C.countState).selectedIndex_measurable.comp
-        measurable_subtype_coe)
+        measurable_subtypeVal)
 
 private theorem selectedSupplyLabel_configurationOfLeaves_measurable
     (L : ℕ) (a : ℝ) (fallback : Fin m) :

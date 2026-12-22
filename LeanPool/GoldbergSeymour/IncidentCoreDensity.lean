@@ -34,7 +34,7 @@ theorem IncidentCoreDensity {V E : Type*} [Fintype V] [Fintype E]
   · exact Finset.le_max' _ _ (Finset.mem_insert_self _ _)
   · rcases Finset.mem_image.mp hq with ⟨U, hU, rfl⟩
     let image : Finset V := U.map
-      ⟨(fun x : IncidentVertex G => x.1), Subtype.coe_injective⟩
+      ⟨(fun x : IncidentVertex G => x.val), Subtype.coe_injective⟩
     have hdata := IncidentCoreInternalEdges G U
     have hcard : image.card = U.card := hdata.1
     have hodd : Odd image.card := by

@@ -63,7 +63,7 @@ theorem effective_clock (L d m : ℕ) {T η : ℝ} (hT : 0 < T) (hη : 0 < η) :
     rw [show
         -(costSlope T) * (L : ℝ) = -((L : ℝ) * Real.log 15872) + (-(225 * (L : ℝ)) / (2 * T))
         by unfold costSlope; ring,
-      Real.exp_add, Real.exp_neg, Real.exp_nat_mul, Real.exp_log (by norm_num)]
+      Real.exp_add, Real.exp_neg, Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   rw [ex]
   change 2 * B * ((4 * H * 15872 ^ L)⁻¹ * (η / B * 2⁻¹ * _)) = _ / (4 * H)
   field_simp [hb.ne', hh.ne']

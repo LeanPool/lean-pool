@@ -52,22 +52,22 @@ theorem concatRule_clock (m : ℕ) (hm : 1 ≤ m) (z : ℤ × ℤ) (hz : z ≠ 0
     (hrule : ∀ ω : Config, ∃ S : ℤ → ℤ, S 0 = 0 ∧
       (∀ k : ℤ, S (k + 1) = S k + ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℤ)) ∧
       (∀ (k : ℤ) (j : ℕ), j ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length →
-        (rule ω).1.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
+        (rule ω).val.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
       (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-        (rule ω).1.2 u =
+        (rule ω).val.2 u =
           ((k : ℝ) + (u - S k) / ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℝ)) / m)) :
-    ∀ ω : Config, StrictMono (rule ω).1.2 ∧ ∀ t : ℝ,
-      (rule ω).1.2 (cutParameter (rule ω) t) = t ∧
-        sSup {u : ℝ | (rule ω).1.2 u ≤ t} = cutParameter (rule ω) t := by
+    ∀ ω : Config, StrictMono (rule ω).val.2 ∧ ∀ t : ℝ,
+      (rule ω).val.2 (cutParameter (rule ω) t) = t ∧
+        sSup {u : ℝ | (rule ω).val.2 u ≤ t} = cutParameter (rule ω) t := by
   intro ω
   obtain ⟨S, -, hSL, -, hc⟩ := hrule ω
   have hL : ∀ k : ℤ, 1 ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length := fun k =>
     ConcatRuleClockAux.one_le_length hz _
-  have hsm : StrictMono (rule ω).1.2 :=
+  have hsm : StrictMono (rule ω).val.2 :=
     ConcatRuleClockAux.strictMono_of_piecewise (m := m) (L := fun k : ℤ =>
       (γ (ω ∘ Bridge.edgeShift (k • z))).length) hm hL hSL hc
   refine ⟨hsm, fun t => ?_⟩
-  exact ConcatRuleClockAux.clock_cut_eq (rule ω).1.2.continuous hsm (rule ω).2.2.2.1
-    (rule ω).2.2.2.2.1 t
+  exact ConcatRuleClockAux.clock_cut_eq (rule ω).val.2.continuous hsm (rule ω).property.2.2.1
+    (rule ω).property.2.2.2.1 t
 
 end AhlbergHoffman.Strict.Improvement

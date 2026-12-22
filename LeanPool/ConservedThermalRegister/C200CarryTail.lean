@@ -97,10 +97,10 @@ theorem raw_exp_tail {R : ℕ} (u T : Fin R → ℝ) (hT : ∀ j, 0 < T j) :
   calc _ ≤ ∑' x,t*(q x*ee (rawTotal x)) := tsum_le_tsum pt
        _ = t * (∏ j, ∑' z : ℤ, thermalSite (u j) (T j) z * ee |(z : ℝ)|) ^ n := by
          rw [ENNReal.tsum_mul_left, abs_grid_moment]
-       _ ≤ t*(ee (Real.log C))^n := mul_le_mul_right (pow_le_pow_left' (m.trans hM) n) _
+       _ ≤ t*(ee (Real.log C))^n := mul_le_mul_right (pow_le_pow_left (m.trans hM) n) _
        _ = _ := by
          have powexp : ee ((n:ℝ)*Real.log C)=ee (Real.log C)^n := by
-           simp [ee,Real.exp_nat_mul,ENNReal.ofReal_pow (Real.exp_pos _).le]
+           simp [ee,Real.exp_natCast_mul,ENNReal.ofReal_pow (Real.exp_pos _).le]
          rw [←powexp,←ee_add];congr 1;dsimp [B];ring
 
 /-- A command and shared blank read at any selected coordinate positions. -/

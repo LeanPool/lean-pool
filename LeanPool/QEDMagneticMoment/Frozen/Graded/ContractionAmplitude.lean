@@ -46,9 +46,9 @@ noncomputable def contractionAmplitude (P : Params) {F : Type} (Φ : Lepton.Flav
     (k : Line C → Fin 4 → ℝ) (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) : ℂ :=
   ∑ α : Wick.FermionVertex κ → Fin 4, ∑ β : Wick.FermionVertex κ → Fin 4,
     ∑ lor : Wick.PhotonSlot κ → Fin 4,
-      (if (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-          (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-          (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
+      (if (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+          (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+          (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
         ((∏ t, (let lv : ℕ := if h : κ t = .gauge then 0 else g ⟨t, h⟩
             let fl : F := if h : κ t = .photonCt then Φ.openLine else φ ⟨t, h⟩
             let c : ℝ := P.e ^ (2 * (lv + 1))
@@ -56,10 +56,10 @@ noncomputable def contractionAmplitude (P : Params) {F : Type} (Φ : Lepton.Flav
               (c * D.d₃ lv) (Φ.mass fl) α β lor (psiMomentum₂ C pIn k)
               (photonMomentum₂ C kIn k) t)) *
           (∏ f : FermionLine C, (1 / I) *
-            QED.OneLoop.electronPropagator (Φ.mass (φ f.1)) P.ε (k (.inl f))
-              (β f.1) (α f.tail)) *
+            QED.OneLoop.electronPropagator (Φ.mass (φ f.val)) P.ε (k (.inl f))
+              (β f.val) (α f.tail)) *
           ∏ g' : PhotonLine C, (1 / I) *
-            QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k (.inr g')) (lor g'.1) (lor g'.head))
+            QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k (.inr g')) (lor g'.val) (lor g'.head))
 
 end QED.Graded
 

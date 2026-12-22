@@ -47,7 +47,7 @@ theorem rootOfHalf (a : Cell → ℝ) (D : Cell ⊕ Cell → B)
     rw [← h]
     change (((Real.cosh (a k/2) : ℝ):ℂ) + ((Real.sinh (a k/2) : ℝ):ℂ))^2 = _
     exact_mod_cast (show (Real.cosh (a k/2)+Real.sinh (a k/2))^2 = Real.exp (a k) by
-      rw [Real.cosh_add_sinh, ←Real.exp_nat_mul]; congr 1; push_cast; ring)
+      rw [Real.cosh_add_sinh, ←Real.exp_natCast_mul]; congr 1; push_cast; ring)
   · intro p hp hd
     have e := ((Nat.dvd_prime Nat.prime_two).mp (hp.dvd_of_dvd_pow hd)).resolve_left hp.ne_one
     exact e ▸ cls

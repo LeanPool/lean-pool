@@ -253,14 +253,14 @@ omit [CompleteSpace E] in
 continuous_subtype_val).smul P.continuous⟩`. -/
 def trialFrame : C(Icc (0 : ℝ) T, U →L[ℝ] E) :=
   ⟨fun t => ramp T L t • P t,
-    ((ramp_continuous T L).comp continuous_subtype_val).smul (X := U →L[ℝ] E) P.continuous⟩
+    ((ramp_continuous T L).comp continuous_subtypeVal).smul (X := U →L[ℝ] E) P.continuous⟩
 
 /-- Trial frame derivative as an element of `C(Icc (0 : ℝ) T, U →L[ℝ] E)`. -/
 def trialFrameDerivative : C(Icc (0 : ℝ) T, U →L[ℝ] E) :=
   ⟨fun t => rampDerivative T L t • P t + ramp T L t • P₁ t,
-    (((rampDerivative_continuous T L).comp continuous_subtype_val).smul (X := U →L[ℝ] E)
+    (((rampDerivative_continuous T L).comp continuous_subtypeVal).smul (X := U →L[ℝ] E)
       P.continuous).add
-      (((ramp_continuous T L).comp continuous_subtype_val).smul (X := U →L[ℝ] E) P₁.continuous)⟩
+      (((ramp_continuous T L).comp continuous_subtypeVal).smul (X := U →L[ℝ] E) P₁.continuous)⟩
 
 /-- Trial derivative, given by `(pathLpOperator T hT).comp (operatorEvaluation T
 (trialFrameDerivative T L P P₁))`. -/

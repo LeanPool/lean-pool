@@ -720,15 +720,15 @@ theorem summable_kernelK_summand {w d : ℕ} (L γ δ : ℝ) (F : ℕ → Mom d 
   -- the dominating summable family
   let f : ι → (Fin d → ℤ) → ℝ := fun ℓ n => |F (LG.layer ℓ.val.toNode) (k₀ + latticePoint L n)|
   have hf : Summable fun z : ι → (Fin d → ℤ) => ∏ ℓ, f ℓ (z ℓ) :=
-    summable_pi_prod f (fun _ _ => abs_nonneg _) fun ℓ => hF ℓ.val ℓ.2
+    summable_pi_prod f (fun _ _ => abs_nonneg _) fun ℓ => hF ℓ.val ℓ.property
   set C := (volume : Measure (LG.garden.FreeBranch → ℝ)).real
-    (Set.pi Set.univ fun b => Icc (LG.layer b.1.toNode : ℝ) (LG.layer b.1.toNode + 1))
+    (Set.pi Set.univ fun b => Icc (LG.layer b.val.toNode : ℝ) (LG.layer b.val.toNode + 1))
   refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun κ => ?_)
     ((hf.comp_injective hΦ).mul_left C)
   rw [norm_mul, norm_mul, norm_prod]
   simp only [Complex.norm_real, Real.norm_eq_abs, Function.comp_apply]
   have hprod : ∏ ℓ ∈ inputLeaves LG.garden, |F (LG.layer ℓ.toNode) (cosetDecoration LG.garden L k₀
-    κ.1 ℓ.toNode)| =
+    κ.val ℓ.toNode)| =
       ∏ ℓ : ι, f ℓ (Φ κ ℓ) := by
     rw [← Finset.prod_coe_sort]
     rfl
@@ -737,14 +737,14 @@ theorem summable_kernelK_summand {w d : ℕ} (L γ δ : ℝ) (F : ℕ → Mom d 
   have hP : 0 ≤ ∏ ℓ : ι, f ℓ (Φ κ ℓ) := Finset.prod_nonneg fun _ _ => abs_nonneg _
   calc _ ≤ 1 * C * ∏ ℓ : ι, f ℓ (Φ κ ℓ) := by
         gcongr
-        · exact abs_epsDec_le_one LG.garden κ.1
+        · exact abs_epsDec_le_one LG.garden κ.val
         · exact norm_phaseIntegral_le L γ δ LG up s _
     _ = C * ∏ ℓ : ι, f ℓ (Φ κ ℓ) := by ring
 
 /-- At most one lone leaf per tree, from pairwise uniqueness of the lone leaves. -/
 theorem card_lone_le_one {w : ℕ} {G : Garden w}
     (h : ∀ ℓ ℓ' : GLeaf G.tree, G.IsLone ℓ → G.IsLone ℓ' → ℓ = ℓ') (j : Fin w) :
-    (Finset.univ.filter fun ℓ : GLeaf G.tree => ℓ.1.1 = j ∧ G.IsLone ℓ).card ≤ 1 :=
+    (Finset.univ.filter fun ℓ : GLeaf G.tree => ℓ.val.1 = j ∧ G.IsLone ℓ).card ≤ 1 :=
   Finset.card_le_one.2 fun ℓ hℓ ℓ' hℓ' =>
     h ℓ ℓ' (Finset.mem_filter.1 hℓ).2.2 (Finset.mem_filter.1 hℓ').2.2
 

@@ -81,7 +81,7 @@ theorem forms_identity (τ : K →+* ℂ) (b : 𝔅 → K) (c : Fin n → 𝔅 �
     refine Finset.sum_comm.trans ?_
     apply Finset.sum_congr rfl
     intro β _
-    rw [Finset.sum_eq_single (⟨b β + (w : K), hΩ _ w.2 β⟩ : Γ)]
+    rw [Finset.sum_eq_single (⟨b β + (w : K), hΩ _ w.property β⟩ : Γ)]
     · exact ite_eq_left rfl
     · intro A _ hne
       exact ite_eq_right (fun h => hne (Subtype.ext h.symm))

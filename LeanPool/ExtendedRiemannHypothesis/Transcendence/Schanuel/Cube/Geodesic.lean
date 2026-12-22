@@ -171,7 +171,7 @@ lemma space_of_segments [MetricSpace S] (p : Price K S) (e : p.d = dist)
       ⟨p.pull f, by rw [dist_pull, e]; rfl⟩
     rw [dist_comm z c, dist_comm z a, dist_comm z b,
       mul_comm (1 - (t : ℝ)) (t : ℝ)]
-    exact (family K).cat (x := 0) (y := 1) (o := 2) g t.2 hc 3
+    exact (family K).cat (x := 0) (y := 1) (o := 2) g t.property hc 3
 
 /-! ### Compactness construction of geodesic hulls
 Variation of the construction in WireGeometry.Realize, keeping prices.
@@ -214,14 +214,14 @@ private lemma extension [Finite S] [Nonempty S] (p : Price K S) (a b : S) (t : I
       q.pull some = p ∧ Between q.d (some a) (some b) none t := by
   let f (x : Option S) := x.getD a
   let g (x : Option S) := x.getD b
-  obtain ⟨q, eq, h, h'⟩ := stretch p some f g (fun _ => rfl) (fun _ => rfl) t.2
+  obtain ⟨q, eq, h, h'⟩ := stretch p some f g (fun _ => rfl) (fun _ => rfl) t.property
   refine ⟨q, fun x y => ?_, eq, h' none⟩
   calc
     _ ≤ (1-(t:ℝ)) * (p.pull f).d x y + t * (p.pull g).d x y := h _
     _ ≤ (1-(t:ℝ)) * M + t * M := by
       rw [Price.d_pull, Price.d_pull]
-      exact add_le_add (mul_le_mul_of_nonneg_left (hd ..) (sub_nonneg.mpr t.2.2))
-        (mul_le_mul_of_nonneg_left (hd ..) t.2.1)
+      exact add_le_add (mul_le_mul_of_nonneg_left (hd ..) (sub_nonneg.mpr t.property.2))
+        (mul_le_mul_of_nonneg_left (hd ..) t.property.1)
     _ = M := by ring
 
 open scoped Classical in
@@ -360,7 +360,7 @@ theorem chord [MetricSpace T] [CAT.Space T] (p : Price K T) (e : p.d = dist)
     (a b : S → T) (t : I) (x : Obj K S) :
     p.pull (fun i => CAT.chord (a i) (b i) t) x ≤
       (1-(t:ℝ))*p.pull a x + t*p.pull b x := by
-  refine joint p a b _ t.2 (fun i => ?_) x
+  refine joint p a b _ t.property (fun i => ?_) x
   rw [e]
   exact ⟨(dist_comm ..).trans (CAT.dist_chord_left ..), CAT.dist_chord_right ..⟩
 

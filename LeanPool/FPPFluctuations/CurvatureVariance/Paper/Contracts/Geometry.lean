@@ -70,7 +70,7 @@ def ChartStatement (m : ℕ) : Prop :=
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∃ r₀ : ℝ, 0 < r₀ ∧ ∃ C : ℝ, 0 ≤ C ∧
     ∃ (p₀ : EuclideanSpace ℝ (Fin m)) (q₀ : QuadraticForm ℝ (EuclideanSpace ℝ (Fin m))),
       q₀.PosDef ∧ ∀ h : EuclideanSpace ℝ (Fin m), ‖h‖ ≤ r₀ →
-        |μ.1 (slopeVec ((ξ.ofLp.1)⁻¹ • ξ.ofLp.2 + h)) - μ.1 (slopeVec ((ξ.ofLp.1)⁻¹ • ξ.ofLp.2)) -
+        |μ.val (slopeVec ((ξ.ofLp.1)⁻¹ • ξ.ofLp.2 + h)) - μ.val (slopeVec ((ξ.ofLp.1)⁻¹ • ξ.ofLp.2)) -
           inner ℝ p₀ h - q₀ h| ≤ C * ‖h‖ ^ (2 + δ)
 
 /-- **Lemma `lem:chart` with explicit constants** (equation `eq:curvature`), at a unit direction
@@ -87,13 +87,13 @@ transversal functional is `x ↦ ⟨x, ζ⟩` and the projection onto `ζ^⊥` i
 norm at most `1`, and `q` is bounded by `Λ` through (Curv) at `h` and `−h` and
 `μ(ζ ± h) ≤ μ(ζ) + hi |h|`. -/
 def ChartUniformStatement (m : ℕ) : Prop :=
-  ∀ (μ : PtNorm m) (hi : ℝ), 0 < hi → (∀ x : Pt m, μ.1 x ≤ hi * ‖x‖) →
+  ∀ (μ : PtNorm m) (hi : ℝ), 0 < hi → (∀ x : Pt m, μ.val x ≤ hi * ‖x‖) →
   ∀ ζ : Pt m, ‖ζ‖ = 1 → 0 < ζ.ofLp.1 → (∀ j : Fin m, |ζ.ofLp.2 j| ≤ ζ.ofLp.1) →
   ∀ δ r M c : ℝ, 0 < δ → δ ≤ 1 → 0 < r → 0 ≤ M → 0 < c → AssumptionCWith μ ζ δ r M c →
     ∃ (p₀ : EuclideanSpace ℝ (Fin m)) (q₀ : QuadraticForm ℝ (EuclideanSpace ℝ (Fin m))),
       (∀ h, c * ζ.ofLp.1 ^ 3 * ‖h‖ ^ 2 ≤ q₀ h) ∧ (∀ h, q₀ h ≤ chartLam hi r M δ * ‖h‖ ^ 2) ∧
       ∀ h : EuclideanSpace ℝ (Fin m), ‖h‖ ≤ min 1 r / 4 →
-        |μ.1 (slopeVec ((ζ.ofLp.1)⁻¹ • ζ.ofLp.2 + h)) - μ.1 (slopeVec ((ζ.ofLp.1)⁻¹ • ζ.ofLp.2)) -
+        |μ.val (slopeVec ((ζ.ofLp.1)⁻¹ • ζ.ofLp.2 + h)) - μ.val (slopeVec ((ζ.ofLp.1)⁻¹ • ζ.ofLp.2)) -
           inner ℝ p₀ h - q₀ h| ≤ (12 * M + 2 * chartLam hi r M δ) * ‖h‖ ^ (2 + δ)
 
 /-- **Equation `eq:rounding`**: for `x, x' ∈ ℝ^{d-1}` and `R ≥ 2√(d−1)` with `|x − x'| ≤ R`, there
@@ -113,8 +113,8 @@ def ClassicalStatement (m : ℕ) : Prop :=
     Integrable (fun ω => passageTimeReal ω 0 x) M.P ∧
     IsAbsOs M.P 1 (C * Real.sqrt (oneNorm x))
       (fun ω => passageTimeReal ω 0 x - ∫ ω', passageTimeReal ω' 0 x ∂M.P) ∧
-    0 ≤ (∫ ω, passageTimeReal ω 0 x ∂M.P) - M.μ.1 (point x) ∧
-    (∫ ω, passageTimeReal ω 0 x ∂M.P) - M.μ.1 (point x) ≤
+    0 ≤ (∫ ω, passageTimeReal ω 0 x ∂M.P) - M.μ.val (point x) ∧
+    (∫ ω, passageTimeReal ω 0 x ∂M.P) - M.μ.val (point x) ≤
       C * Real.sqrt (oneNorm x * Real.log (2 + oneNorm x))
 
 /-- **The edge count of geodesics** (the text after equation `eq:classical`): for all vertices
@@ -149,13 +149,13 @@ def SupportStatement (m : ℕ) : Prop :=
     (∀ t h : EuclideanSpace ℝ (Fin m), ‖t - M.t₀‖ ≤ r₁ → ‖h‖ ≤ r₁ →
       ∀ p : Pt m, IsSubgradient M.μ (slopeVec t) p →
         c * ‖h‖ ^ 2 - C * ‖t - M.t₀‖ ^ (2 + M.δ) ≤
-            M.μ.1 (slopeVec (t + h)) - inner ℝ p (slopeVec (t + h)) ∧
-          M.μ.1 (slopeVec (t + h)) - inner ℝ p (slopeVec (t + h)) ≤
+            M.μ.val (slopeVec (t + h)) - inner ℝ p (slopeVec (t + h)) ∧
+          M.μ.val (slopeVec (t + h)) - inner ℝ p (slopeVec (t + h)) ≤
             C * ‖h‖ ^ 2 + C * ‖t - M.t₀‖ ^ (2 + M.δ)) ∧
     (∀ t : EuclideanSpace ℝ (Fin m), ‖t - M.t₀‖ ≤ r₁ →
       ∀ p : Pt m, IsSubgradient M.μ (slopeVec t) p → ∀ z : Pt m, z ≠ 0 →
         c * ‖z‖ * angle z (slopeVec t) ^ 2 - C * ‖z‖ * ‖t - M.t₀‖ ^ (2 + M.δ) ≤
-          M.μ.1 z - inner ℝ p z)
+          M.μ.val z - inner ℝ p z)
 
 /-- **Lemma `lem:good`**: for every sufficiently large integer `N` there are events `𝒢_N(S)`,
 `S ≥ log N`, increasing in `S`, with `1_{𝒢_N(S)ᶜ} ≤ O₂(C/S)`, on which the properties (1)–(3) of the

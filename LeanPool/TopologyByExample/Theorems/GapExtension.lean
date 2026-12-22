@@ -95,7 +95,7 @@ theorem exists_continuous_gap_extension [TopologicalSpace L] [OrderTopology L]
   let D := gapTriples K
   let : CompactSpace D := isCompact_iff_compactSpace.mp (isClosed_gapTriples hK).isCompact
   let π : D → L := fun z ↦ z.val.2.2
-  have hπ : Continuous π := continuous_subtype_val.snd.snd
+  have hπ : Continuous π := continuous_subtypeVal.snd.snd
   have hsurj : Function.Surjective π := by
     intro t
     exact ⟨⟨(a t, b t, t), hspan t, hat t, htb t⟩, rfl⟩
@@ -107,7 +107,7 @@ theorem exists_continuous_gap_extension [TopologicalSpace L] [OrderTopology L]
       exact hvalue z.val.1 z.val.2.1 z.val.2.2 z.property.1
         z.property.2.1 z.property.2.2
     rw [he]
-    exact hf.comp continuous_subtype_val.fst
+    exact hf.comp continuous_subtypeVal.fst
   refine ⟨g, hg, ?_, ?_, hvalue⟩
   · intro t ht
     exact hvalue t t t ⟨ht, ht, fun s _ ↦ le_total s t⟩ le_rfl le_rfl

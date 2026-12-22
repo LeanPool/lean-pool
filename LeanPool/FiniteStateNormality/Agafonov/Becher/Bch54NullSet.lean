@@ -94,7 +94,7 @@ private theorem next_pos_bounds {b ℓ : ℕ} (M : Transducer b ℓ)
     (h : M.next x c = some d) (j : Fin ℓ) :
     c.pos j ≤ d.pos j ∧ d.pos j ≤ c.pos j + 1 := by
   unfold Transducer.next at h
-  cases hs : M.step c.state (fun i => x i.1 (c.pos i.1)) with
+  cases hs : M.step c.state (fun i => x i.val (c.pos i.val)) with
   | none =>
       simp [hs] at h
   | some r =>
@@ -111,7 +111,7 @@ private theorem next_out_length {b ℓ : ℕ} (M : Transducer b ℓ)
     {x : Fin ℓ → ℕ → Fin b} {c d : Config M}
     (h : M.next x c = some d) : c.out.length ≤ d.out.length := by
   unfold Transducer.next at h
-  cases hs : M.step c.state (fun i => x i.1 (c.pos i.1)) with
+  cases hs : M.step c.state (fun i => x i.val (c.pos i.val)) with
   | none =>
       simp [hs] at h
   | some r =>

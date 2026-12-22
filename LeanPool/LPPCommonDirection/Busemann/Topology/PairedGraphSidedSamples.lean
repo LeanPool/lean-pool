@@ -39,10 +39,10 @@ private def sampledPairs {S : Set ℝ} {J : Type*}
 private theorem sampledState_mem_traceGraph
     {S : Set ℝ} {J : Type*} (D : Set {u : ℝ // u ∈ S})
     (f : PairedSkorokhodPath S J) {p : SqueezedState J}
-    (hp : p ∈ sampledState D f) : p ∈ pairedTraceGraph S f.1 := by
+    (hp : p ∈ sampledState D f) : p ∈ pairedTraceGraph S f.val := by
   change p = .bottom ∨ p = .top ∨
     ∃ t : {u : ℝ // u ∈ S},
-      p = .finite (f.1.1 t) t.val ∨ p = .finite (f.1.2 t) t.val
+      p = .finite (f.val.1 t) t.val ∨ p = .finite (f.val.2 t) t.val
   rcases hp with hbot | htop | ⟨t, _, hm | hp⟩
   · exact Or.inl hbot
   · exact Or.inr (Or.inl htop)
@@ -73,12 +73,12 @@ private theorem exists_trace_approach
     refine ⟨l, inferInstance, ?_, ?_, ?_⟩
     · have hmem : ∀ᶠ s in l, s ∈ D ∩ side := self_mem_nhdsWithin
       exact hmem.mono (fun s hs => hs.1)
-    · exact (continuous_subtype_val.tendsto t).mono_left nhdsWithin_le_nhds
+    · exact (continuous_subtypeVal.tendsto t).mono_left nhdsWithin_le_nhds
     · have hg : Tendsto g l (nhds (g t)) :=
         hlim.mono_left (nhdsWithin_mono t Set.inter_subset_right)
       have htime : Tendsto (fun s : {u : ℝ // u ∈ S} => s.val)
           l (nhds t.val) :=
-        (continuous_subtype_val.tendsto t).mono_left nhdsWithin_le_nhds
+        (continuous_subtypeVal.tendsto t).mono_left nhdsWithin_le_nhds
       have hpair : Tendsto (fun s => (g s, s.val)) l
           (nhds (g t, t.val)) := hg.prodMk_nhds htime
       simpa only [Function.comp_def] using
@@ -131,7 +131,7 @@ private theorem exists_sampled_state_filter
       t ∈ closure (D ∩ Set.Iio t) ∧
       t ∈ closure (D ∩ Set.Ioi t))
     (f : PairedSkorokhodPath S J) (p : SqueezedState J)
-    (hp : p ∈ pairedTraceGraph S f.1) :
+    (hp : p ∈ pairedTraceGraph S f.val) :
     ∃ l : Filter (SqueezedState J), NeBot l ∧
       l ≤ nhds p ∧ (∀ᶠ a in l, a ∈ sampledState D f) := by
   rcases hp with hbot | htop | ⟨t, hm | hp⟩
@@ -236,7 +236,7 @@ private theorem pair_mem_closure_of_strict_approaches
 private theorem trace_witness_of_finite
     {S : Set ℝ} {J : Type*} (f : PairedSkorokhodPath S J)
     {p : SqueezedState J} {x : J → ℝ} {u : ℝ}
-    (hp : p ∈ pairedTraceGraph S f.1)
+    (hp : p ∈ pairedTraceGraph S f.val)
     (hfinite : p = .finite x u) :
     ∃ t : {v : ℝ // v ∈ S},
       p = .finite (evalMinus f t) t.val ∨
@@ -276,10 +276,10 @@ theorem pairedPathOrderGraph_eq_closure_sidedSamples
       (squeezedStateTopology J) inferInstance (squeezedStateEmbedding J)
     exact Topology.IsEmbedding.induced (squeezedStateEmbedding_injective J)
   have : T2Space (SqueezedState J) := hemb.t2Space
-  have hclosed : IsClosed (pairedPathOrderGraph S J f) := f.2.isClosed
+  have hclosed : IsClosed (pairedPathOrderGraph S J f) := f.property.isClosed
   apply Set.Subset.antisymm
   · intro z hz
-    change z ∈ pairedOrderGraph S f.1 at hz
+    change z ∈ pairedOrderGraph S f.val at hz
     obtain ⟨hp, hq, hrel⟩ := hz
     rcases hrel with heq | hbot | htop |
       ⟨x, y, u, v, hpfinite, hqfinite, huv⟩ | ⟨t, hpminus, hqplus⟩
@@ -376,10 +376,10 @@ theorem pairedPathOrderGraph_eq_closure_sidedSamples
             (nhdsWithin_mono t Set.inter_subset_right)
         have htimeL : Tendsto (fun s : {u : ℝ // u ∈ S} => s.val)
             l (nhds t.val) :=
-          (continuous_subtype_val.tendsto t).mono_left nhdsWithin_le_nhds
+          (continuous_subtypeVal.tendsto t).mono_left nhdsWithin_le_nhds
         have htimeM : Tendsto (fun s : {u : ℝ // u ∈ S} => s.val)
             m (nhds t.val) :=
-          (continuous_subtype_val.tendsto t).mono_left nhdsWithin_le_nhds
+          (continuous_subtypeVal.tendsto t).mono_left nhdsWithin_le_nhds
         have hfirst : Tendsto (fun s =>
             (SqueezedState.finite (evalMinus f s) s.val : SqueezedState J))
             l (nhds z.1) := by
