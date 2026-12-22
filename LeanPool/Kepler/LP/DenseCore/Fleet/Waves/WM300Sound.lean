@@ -13,6 +13,12 @@ public import LeanPool.Kepler.LP.DenseCore.SoundGeo
 public import LeanPool.Kepler.LP.DenseCore.Fleet.S7Partition
 public import LeanPool.Kepler.LP.DenseCore.Fleet.M3B00
 
+/-!
+# Soundness of the M3 certificate wave
+
+The M3 batch proves the linear-program conclusion at its checked terminal graphs.
+-/
+
 @[expose] public section
 
 

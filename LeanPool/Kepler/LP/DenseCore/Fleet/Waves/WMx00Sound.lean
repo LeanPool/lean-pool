@@ -23,6 +23,12 @@ public import LeanPool.Kepler.LP.DenseCore.Fleet.MxB05
 public import LeanPool.Kepler.LP.DenseCore.Fleet.MxGG1475641658977
 public import LeanPool.Kepler.LP.DenseCore.Fleet.MxB06
 
+/-!
+# Soundness of the mixed dense certificate wave
+
+The mixed certificate batches provide checked dense trees for their archive graphs.
+-/
+
 @[expose] public section
 
 

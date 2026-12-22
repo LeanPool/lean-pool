@@ -145,8 +145,8 @@ theorem findTriFace_sound {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGr
               have h01_in : (v0, v1) ∈ Core.listPairs [a, b, c] := by
                 have hfo := hfi_eq
                 unfold GraphData.faceOf at hfo
-                have hfi_pl : fi < st.ctx.gdata.pairLists.length := by simp [GraphData.pairLists];
-                  exact hfi_L
+                have hfi_pl : fi < st.ctx.gdata.pairLists.length := by
+                  simpa only [GraphData.pairLists, List.length_map] using (hcv.nF_eq ▸ hfi_lt)
                 have hidx : st.ctx.gdata.pairLists.findIdx? (fun f => f.contains (v0, v1)) = some fi
                   := by
                   have hex : ∃ ps ∈ st.ctx.gdata.pairLists, ps.contains (v0, v1) = true := by
@@ -411,6 +411,9 @@ private theorem autoCloseBounds_node_bounds {st : LpGeoState} {fs : DenseFaceSta
       + j)) ∧
       S * denseVal st dgc (dgc.baseRho + (0 + j)) ≤ ((selP p 1176 11755 117548 1175480 11754797 :
         Nat) : ℝ)) := by
+  have hbaseLn_eq := hcv.baseLn_eq
+  have hbaseRho_eq := hcv.baseRho_eq
+  have hbaseYe_eq := hcv.baseYe_eq
   have hsc := selP_scale_bounds p hp
   set S : ℝ := (10 : ℝ) ^ p
   have hSpos : (0 : ℝ) < S := by positivity
@@ -428,15 +431,14 @@ private theorem autoCloseBounds_node_bounds {st : LpGeoState} {fs : DenseFaceSta
     unfold denseVal; rw [Nat.zero_add, ite_eq_left hjE, hveq]; rfl
   have hln_dv : denseVal st dgc (dgc.baseLn + (0 + j)) = st.ctx.P (.inl (.ln (el st.ctx.gdata j)))
     := by
-    unfold denseVal; rw [Nat.zero_add, ite_eq_right (by have := hcv.baseLn_eq; omega),
-      ite_eq_left (by have := hcv.baseLn_eq; have := hcv.baseRho_eq; omega),
+    unfold denseVal; rw [Nat.zero_add, ite_eq_right (by omega),
+      ite_eq_left (by omega),
       show dgc.baseLn + j - dgc.baseLn = j by omega, hveq, hel_eq]
   have hrho_dv : denseVal st dgc (dgc.baseRho + (0 + j)) = st.ctx.P (.inl (.rho (el st.ctx.gdata
     j))) := by
-    unfold denseVal; rw [Nat.zero_add, ite_eq_right (by have := hcv.baseLn_eq; have :=
-      hcv.baseRho_eq; omega),
-      ite_eq_right (by have := hcv.baseLn_eq; have := hcv.baseRho_eq; omega),
-      ite_eq_left (by have := hcv.baseLn_eq; have := hcv.baseRho_eq; have := hcv.baseYe_eq; omega),
+    unfold denseVal; rw [Nat.zero_add, ite_eq_right (by omega),
+      ite_eq_right (by omega),
+      ite_eq_left (by omega),
       show dgc.baseRho + j - dgc.baseRho = j by omega, hveq, hel_eq]
   have hyn_lo := mSatRX_uncondHead st.ctx (f := .inl .yn_lo) (by decide) hjm
   have hyn_hi := mSatRX_uncondHead st.ctx (f := .inl .yn_hi) (by decide) hjm
@@ -446,15 +448,24 @@ private theorem autoCloseBounds_node_bounds {st : LpGeoState} {fs : DenseFaceSta
   have hrho_hi := mSatRX_uncondHead st.ctx (f := .inl .rho_hi) (by decide) hjm
   simp only [mSatRX, modelOfReal, modelOfXR, modelOfX, castModelXR, liftModel, modelOf, lsumR,
     List.map_cons, List.map_nil, add_zero, neg_mul, one_mul,
-    Rat.cast_neg, Rat.cast_one, Rat.cast_zero, Rat.cast_ofNat] at hyn_lo hyn_hi hln_lo hln_hi
-      hrho_lo hrho_hi
+    Rat.cast_neg, Rat.cast_one, Rat.cast_zero, Rat.cast_ofNat]
+    at hyn_lo hyn_hi hln_lo hln_hi hrho_lo hrho_hi
   norm_num at hyn_lo hyn_hi hln_lo hln_hi hrho_lo hrho_hi
   rw [hel_eq] at hyn_lo hyn_hi
   change (2 : ℝ) ≤ ‖st.ctx.h dgc.elems[j]‖ at hyn_lo
   change ‖st.ctx.h dgc.elems[j]‖ ≤ (63 / 25 : ℝ) at hyn_hi
+  have hynUpper : ‖st.ctx.h dgc.elems[j]‖ ≤ (2.52 : ℝ) := by
+    simpa only [show (2.52 : ℝ) = 63 / 25 by norm_num] using hyn_hi
   rw [hyn_dv, hln_dv, hrho_dv]
-  refine ⟨⟨?_, ?_⟩, ⟨by nlinarith, by nlinarith [hS_eq]⟩, ⟨by nlinarith [hS_eq], by nlinarith
-    [hsc.2.2.2.2.2.2.2.2.2.1]⟩⟩
+  have hSnonnegative := le_of_lt hSpos
+  have hlnNonnegative : 0 ≤ st.ctx.P (.inl (.ln (el st.ctx.gdata j))) := by
+    linarith only [hln_lo]
+  have hrhoLower : 1 ≤ st.ctx.P (.inl (.rho (el st.ctx.gdata j))) := by
+    linarith only [hrho_lo]
+  have hlnUpper := mul_le_mul_of_nonneg_left hln_hi hSnonnegative
+  have hrhoLowerScaled := mul_le_mul_of_nonneg_left hrhoLower hSnonnegative
+  have hrhoUpperScaled := mul_le_mul_of_nonneg_left hrho_hi hSnonnegative
+  refine ⟨⟨?_, ?_⟩, ⟨mul_nonneg hSnonnegative hlnNonnegative, ?_⟩, ⟨?_, ?_⟩⟩
   · by_cases h236 : bitTest dps.ynGe236 dgc.elems[j] = true
     · rw [ite_eq_left h236, hsc.2.2.2.2.1]
       exact mul_le_mul_of_nonneg_left (hdv.ynGe236_spec _ hv32 h236) (le_of_lt hSpos)
@@ -462,7 +473,8 @@ private theorem autoCloseBounds_node_bounds {st : LpGeoState} {fs : DenseFaceSta
       by_cases h218 : bitTest dps.ynGe218 dgc.elems[j] = true
       · rw [ite_eq_left h218, hsc.2.2.1]
         exact mul_le_mul_of_nonneg_left (hdv.ynGe218_spec _ hv32 h218) (le_of_lt hSpos)
-      · rw [ite_eq_right h218, hsc.2.1]; nlinarith
+      · rw [ite_eq_right h218, hsc.2.1]
+        exact mul_le_mul_of_nonneg_left hyn_lo hSnonnegative
   · by_cases h218 : bitTest dps.ynLe218 dgc.elems[j] = true
     · rw [ite_eq_left h218, hsc.2.2.1]
       exact mul_le_mul_of_nonneg_left (hdv.ynLe218_spec _ hv32 h218) (le_of_lt hSpos)
@@ -470,7 +482,11 @@ private theorem autoCloseBounds_node_bounds {st : LpGeoState} {fs : DenseFaceSta
       by_cases h236 : bitTest dps.ynLe236 dgc.elems[j] = true
       · rw [ite_eq_left h236, hsc.2.2.2.2.1]
         exact mul_le_mul_of_nonneg_left (hdv.ynLe236_spec _ hv32 h236) (le_of_lt hSpos)
-      · rw [ite_eq_right h236, hsc.2.2.2.2.2.1]; nlinarith
+      · rw [ite_eq_right h236, hsc.2.2.2.2.2.1]
+        exact mul_le_mul_of_nonneg_left hynUpper hSnonnegative
+  · simpa only [hS_eq, mul_one] using hlnUpper
+  · simpa only [hS_eq, mul_one] using hrhoLowerScaled
+  · exact hrhoUpperScaled.trans hsc.2.2.2.2.2.2.2.2.2.1
 
 private theorem autoCloseBounds_edge_bounds {st0 : LpGeoState} {fs : DenseFaceState} {st :
   LpGeoState}
@@ -491,6 +507,10 @@ private theorem autoCloseBounds_edge_bounds {st0 : LpGeoState} {fs : DenseFaceSt
             else selP p 2520 25200 252000 2520000 25200000)
     (lh.1 : ℝ) ≤ S * denseVal st dgc (dgc.baseYe + (0 + j)) ∧
     S * denseVal st dgc (dgc.baseYe + (0 + j)) ≤ (lh.2 : ℝ) := by
+  have hbaseLn_eq := hcv.baseLn_eq
+  have hbaseRho_eq := hcv.baseRho_eq
+  have hbaseSol_eq := hcv.baseSol_eq
+  have hbaseYe_eq := hcv.baseYe_eq
   have hsc := selP_scale_bounds p hp
   set S : ℝ := (10 : ℝ) ^ p
   have hSpos : (0 : ℝ) < S := by positivity
@@ -502,10 +522,10 @@ private theorem autoCloseBounds_edge_bounds {st0 : LpGeoState} {fs : DenseFaceSt
   have hye_dv : denseVal st dgc (dgc.baseYe + (0 + j)) =
       dist (st.ctx.h (dgc.edges.getD j (0, 0)).1) (st.ctx.h (dgc.edges.getD j (0, 0)).2) := by
     unfold denseVal; rw [Nat.zero_add,
-      ite_eq_right (by have := hcv.baseLn_eq; have := hcv.baseRho_eq; have := hcv.baseYe_eq; omega),
-      ite_eq_right (by have := hcv.baseLn_eq; have := hcv.baseRho_eq; have := hcv.baseYe_eq; omega),
-      ite_eq_right (by have := hcv.baseLn_eq; have := hcv.baseRho_eq; have := hcv.baseYe_eq; omega),
-      ite_eq_left (by have := hcv.baseSol_eq; omega),
+      ite_eq_right (by omega),
+      ite_eq_right (by omega),
+      ite_eq_right (by omega),
+      ite_eq_left (by omega),
       show dgc.baseYe + j - dgc.baseYe = j by omega]
   obtain ⟨d, hd_mem, hde⟩ := hcv.edges_mem j hjEd
   have hdarts_eq_L : st.ctx.gdata.darts = listOfDarts st.ctx.L := by
@@ -595,6 +615,14 @@ private theorem autoCloseBounds_face_dart_bounds {st : LpGeoState} {fs : DenseFa
       ((0 : Nat) : ℝ) ≤ S * denseVal st dgc (dgc.baseRh + i) ∧
       S * denseVal st dgc (dgc.baseRh + i) ≤ ((selP p 3693 36929 369288 3692879 36928783 : Nat) :
         ℝ)) := by
+  have hbaseAz_eq := hcv.baseAz_eq
+  have hbaseLn_eq := hcv.baseLn_eq
+  have hbaseRh_eq := hcv.baseRh_eq
+  have hbaseRho_eq := hcv.baseRho_eq
+  have hbaseSol_eq := hcv.baseSol_eq
+  have hbaseTau_eq := hcv.baseTau_eq
+  have hbaseYe_eq := hcv.baseYe_eq
+  have hnVars_eq := hcv.nVars_eq
   have hsc := selP_scale_bounds p hp
   set S : ℝ := (10 : ℝ) ^ p
   have hSpos : (0 : ℝ) < S := by positivity
@@ -605,12 +633,10 @@ private theorem autoCloseBounds_face_dart_bounds {st : LpGeoState} {fs : DenseFa
   · intro i hi
     have hdv : denseVal st dgc (dgc.baseSol + i) = st.ctx.P (.inl (.sol i)) := by
       unfold denseVal
-      rw [ite_eq_right (by have := hcv.baseLn_eq; have := hcv.baseRho_eq; have := hcv.baseYe_eq;
-        have := hcv.baseSol_eq; omega),
-        ite_eq_right (by have := hcv.baseRho_eq; have := hcv.baseYe_eq; have := hcv.baseSol_eq;
-          omega),
-        ite_eq_right (by have := hcv.baseYe_eq; have := hcv.baseSol_eq; omega),
-        ite_eq_right (by omega), ite_eq_left (by have := hcv.baseTau_eq; omega),
+      rw [ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega), ite_eq_left (by omega),
         show dgc.baseSol + i - dgc.baseSol = i by omega]
     have him : i ∈ faceIdx st.ctx.gdata := List.mem_range.mpr (hcv.nF_eq ▸ hi)
     have hlo := mSatRX_uncondHead st.ctx (f := .sol_lo) (by decide) him
@@ -619,19 +645,15 @@ private theorem autoCloseBounds_face_dart_bounds {st : LpGeoState} {fs : DenseFa
       List.map_cons, List.map_nil, add_zero, neg_mul, one_mul,
       Rat.cast_neg, Rat.cast_one, Rat.cast_zero] at hlo hhi
     rw [hdv, Nat.cast_zero]
-    exact ⟨by nlinarith, by linarith [hsc.2.2.2.2.2.2.2.2.2.2.2.1, mul_le_mul_of_nonneg_left hhi
-      (le_of_lt hSpos)]⟩
+    have hscaled := mul_le_mul_of_nonneg_left hhi (le_of_lt hSpos)
+    exact ⟨by nlinarith, by linarith [hsc.2.2.2.2.2.2.2.2.2.2.2.1, hscaled]⟩
   · intro i hi
     have hdv : denseVal st dgc (dgc.baseTau + i) = st.ctx.P (.inl (.tau i)) := by
       unfold denseVal
-      rw [ite_eq_right (by have := hcv.baseLn_eq; have := hcv.baseRho_eq; have := hcv.baseYe_eq;
-        have := hcv.baseSol_eq; have := hcv.baseTau_eq; omega),
-        ite_eq_right (by have := hcv.baseRho_eq; have := hcv.baseYe_eq; have := hcv.baseSol_eq; have
-          := hcv.baseTau_eq; omega),
-        ite_eq_right (by have := hcv.baseYe_eq; have := hcv.baseSol_eq; have := hcv.baseTau_eq;
-          omega),
-        ite_eq_right (by have := hcv.baseTau_eq; omega), ite_eq_right (by omega), ite_eq_left (by
-          have := hcv.baseAz_eq; omega),
+      rw [ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega),
         show dgc.baseTau + i - dgc.baseTau = i by omega]
     have him : i ∈ faceIdx st.ctx.gdata := List.mem_range.mpr (hcv.nF_eq ▸ hi)
     have hlo := mSatRX_uncondHead st.ctx (f := .inl .tau_lo) (by decide) him
@@ -641,20 +663,16 @@ private theorem autoCloseBounds_face_dart_bounds {st : LpGeoState} {fs : DenseFa
       Rat.cast_neg, Rat.cast_one, Rat.cast_zero] at hlo hhi
     norm_num [tgtM] at hhi
     rw [hdv, Nat.cast_zero]
-    exact ⟨by nlinarith, by linarith [hsc.2.2.2.2.2.2.2.2.2.2.2.2.2, mul_le_mul_of_nonneg_left hhi
-      (le_of_lt hSpos)]⟩
+    have hscaled := mul_le_mul_of_nonneg_left hhi (le_of_lt hSpos)
+    exact ⟨by nlinarith, by linarith [hsc.2.2.2.2.2.2.2.2.2.2.2.2.2, hscaled]⟩
   · intro i hi
     have hdv : denseVal st dgc (dgc.baseAz + i) = st.ctx.P (.inl (.azim (dr st.ctx.gdata i))) := by
       unfold denseVal
-      rw [ite_eq_right (by have := hcv.baseLn_eq; have := hcv.baseRho_eq; have := hcv.baseYe_eq;
-        have := hcv.baseSol_eq; have := hcv.baseTau_eq; have := hcv.baseAz_eq; omega),
-        ite_eq_right (by have := hcv.baseRho_eq; have := hcv.baseYe_eq; have := hcv.baseSol_eq; have
-          := hcv.baseTau_eq; have := hcv.baseAz_eq; omega),
-        ite_eq_right (by have := hcv.baseYe_eq; have := hcv.baseSol_eq; have := hcv.baseTau_eq; have
-          := hcv.baseAz_eq; omega),
-        ite_eq_right (by have := hcv.baseTau_eq; have := hcv.baseAz_eq; omega),
-        ite_eq_right (by have := hcv.baseAz_eq; omega), ite_eq_right (by omega), ite_eq_left (by
-          have := hcv.baseRh_eq; omega),
+      rw [ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega),
         show dgc.baseAz + i - dgc.baseAz = i by omega]
     have him : i ∈ dartIdx st.ctx.gdata := List.mem_range.mpr (hcv.nD_eq ▸ hi)
     have hlo := mSatRX_uncondHead st.ctx (f := .inl .azim_lo) (by decide) him
@@ -663,24 +681,18 @@ private theorem autoCloseBounds_face_dart_bounds {st : LpGeoState} {fs : DenseFa
       List.map_cons, List.map_nil, add_zero, neg_mul, one_mul,
       Rat.cast_neg, Rat.cast_one, Rat.cast_zero] at hlo hhi
     rw [hdv, Nat.cast_zero]
-    exact ⟨by nlinarith, by linarith [hsc.2.2.2.2.2.2.2.2.2.2.1, mul_le_mul_of_nonneg_left hhi
-      (le_of_lt hSpos)]⟩
+    have hscaled := mul_le_mul_of_nonneg_left hhi (le_of_lt hSpos)
+    exact ⟨by nlinarith, by linarith [hsc.2.2.2.2.2.2.2.2.2.2.1, hscaled]⟩
   · intro i hi
     have hdv : denseVal st dgc (dgc.baseRh + i) = st.ctx.P (.inl (.rhazim (dr st.ctx.gdata i))) :=
       by
       unfold denseVal
-      rw [ite_eq_right (by have := hcv.baseLn_eq; have := hcv.baseRho_eq; have := hcv.baseYe_eq;
-        have := hcv.baseSol_eq; have := hcv.baseTau_eq; have := hcv.baseAz_eq; have :=
-        hcv.baseRh_eq; omega),
-        ite_eq_right (by have := hcv.baseRho_eq; have := hcv.baseYe_eq; have := hcv.baseSol_eq; have
-          := hcv.baseTau_eq; have := hcv.baseAz_eq; have := hcv.baseRh_eq; omega),
-        ite_eq_right (by have := hcv.baseYe_eq; have := hcv.baseSol_eq; have := hcv.baseTau_eq; have
-          := hcv.baseAz_eq; have := hcv.baseRh_eq; omega),
-        ite_eq_right (by have := hcv.baseTau_eq; have := hcv.baseAz_eq; have := hcv.baseRh_eq;
-          omega),
-        ite_eq_right (by have := hcv.baseAz_eq; have := hcv.baseRh_eq; omega),
-        ite_eq_right (by have := hcv.baseRh_eq; omega), ite_eq_right (by omega), ite_eq_left (by
-          have := hcv.nVars_eq; omega),
+      rw [ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega),
+        ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega),
         show dgc.baseRh + i - dgc.baseRh = i by omega]
     have him : i ∈ dartIdx st.ctx.gdata := List.mem_range.mpr (hcv.nD_eq ▸ hi)
     have hlo := mSatRX_uncondHead st.ctx (f := .inl .rhazim_lo) (by decide) him
@@ -689,8 +701,8 @@ private theorem autoCloseBounds_face_dart_bounds {st : LpGeoState} {fs : DenseFa
       List.map_cons, List.map_nil, add_zero, neg_mul, one_mul,
       Rat.cast_neg, Rat.cast_one, Rat.cast_zero] at hlo hhi
     rw [hdv, Nat.cast_zero]
-    exact ⟨by nlinarith, by linarith [hsc.2.2.2.2.2.2.2.2.2.2.2.2.1, mul_le_mul_of_nonneg_left hhi
-      (le_of_lt hSpos)]⟩
+    have hscaled := mul_le_mul_of_nonneg_left hhi (le_of_lt hSpos)
+    exact ⟨by nlinarith, by linarith [hsc.2.2.2.2.2.2.2.2.2.2.2.2.1, hscaled]⟩
 
 /-- Full geometric soundness of `autoCloseBounds`:
 for ANY `t : PNTree8`, `autoCloseBounds dgc dps p t gp gn` closes every variable residual

@@ -69,13 +69,13 @@ theorem rhsMode_diff (p mult gp gn : Nat) (rm : RhsMode) :
   if isPos then (c : Int) else -(c : Int)
 
 structure AlignTermSpec (V : Type) where
-  var   : V
+  var : V
   isPos : Bool
-  c3    : Nat
-  c4    : Nat
-  c5    : Nat
-  c6    : Nat
-  c7    : Nat
+  c3 : Nat
+  c4 : Nat
+  c5 : Nat
+  c6 : Nat
+  c7 : Nat
 
 noncomputable def applySpec {V : Type} (idOf : V → Nat) (p mult : Nat) (t : PNTree8) :
     List (AlignTermSpec V) → PNTree8
@@ -357,8 +357,10 @@ theorem align_dart_unguarded {st : LpGeoState} {fs : DenseFaceState} {dgc : Dens
     (by simpa only [↓reduceIte] using hstep) (fun hi _ => hreal hi)
 
 inductive NodeVar where | yn | ln | rho
-@[inline] def nodeId (ni : DenseNodeInfo) : NodeVar → Nat | .yn => ni.ynId | .ln => ni.lnId | .rho
-  => ni.rhoId
+@[inline] def nodeId (ni : DenseNodeInfo) : NodeVar → Nat
+  | .yn => ni.ynId
+  | .ln => ni.lnId
+  | .rho => ni.rhoId
 @[inline] def nodeVar (g : GraphData) (i : Nat) : NodeVar → LpVarX
   | .yn => .inl (.yn (el g i)) | .ln => .inl (.ln (el g i)) | .rho => .inl (.rho (el g i))
 
@@ -453,16 +455,21 @@ private theorem lsumR_map_eq_sum {α : Type} (l : List α) (f : α → ℝ) :
 
 private theorem list_map_neg_sum {α : Type} (l : List α) (f : α → ℝ) :
     (l.map (fun x => -f x)).sum = -(l.map f).sum := by
-  induction l with | nil => simp | cons x xs ih => simp only [List.map_cons, List.sum_cons, ih];
+  induction l with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons, ih]
     ring
 
 theorem align_azim_sum {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGraphCache}
     (hcv : DenseCacheValid st fs dgc) (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7)
     (i mult : Nat) (t : PNTree8) (gp gn : Nat) (t' : PNTree8) (gp' gn' : Nat)
-    (hstep : (if Nat.blt i dgc.nE then let ni := dgc.nodeInfoTree.getD 2 i defaultNodeInfo; let t'
-      := addPList ni.azimIds (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t; some (t',
-      Nat.add gp (Nat.mul mult (selP p 6283186 628318531 62831853072 6283185307180
-      628318530717959)), gn) else none) = some (t', gp', gn'))
+    (hstep : (if Nat.blt i dgc.nE then
+        let ni := dgc.nodeInfoTree.getD 2 i defaultNodeInfo
+        let next := addPList ni.azimIds (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t
+        some (next, Nat.add gp (Nat.mul mult (selP p 6283186 628318531 62831853072
+          6283185307180 628318530717959)), gn)
+      else none) = some (t', gp', gn'))
     (hreal : ∀ (_hi : i < dgc.nE), mSatRX st.ctx.P (modelOfReal st.ctx.gdata (.inl .azim_sum) i)) :
     PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   by_cases hi : i < dgc.nE
@@ -488,10 +495,12 @@ theorem align_azim_sum {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGraph
 theorem align_azim_sum_neg {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGraphCache}
     (hcv : DenseCacheValid st fs dgc) (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7)
     (i mult : Nat) (t : PNTree8) (gp gn : Nat) (t' : PNTree8) (gp' gn' : Nat)
-    (hstep : (if Nat.blt i dgc.nE then let ni := dgc.nodeInfoTree.getD 2 i defaultNodeInfo; let t'
-      := addNList ni.azimIds (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t; some (t',
-      gp, Nat.add gn (Nat.mul mult (selP p 6283185 628318530 62831853071 6283185307179
-      628318530717958))) else none) = some (t', gp', gn'))
+    (hstep : (if Nat.blt i dgc.nE then
+        let ni := dgc.nodeInfoTree.getD 2 i defaultNodeInfo
+        let next := addNList ni.azimIds (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t
+        some (next, gp, Nat.add gn (Nat.mul mult (selP p 6283185 628318530 62831853071
+          6283185307179 628318530717958)))
+      else none) = some (t', gp', gn'))
     (hreal : ∀ (_hi : i < dgc.nE), mSatRX st.ctx.P (modelOfReal st.ctx.gdata (.inl .azim_sum_neg)
       i)) :
     PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
@@ -518,10 +527,13 @@ theorem align_azim_sum_neg {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseG
 theorem align_rhazim_sum {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGraphCache}
     (hcv : DenseCacheValid st fs dgc) (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7)
     (i mult : Nat) (t : PNTree8) (gp gn : Nat) (t' : PNTree8) (gp' gn' : Nat)
-    (hstep : (if Nat.blt i dgc.nE then let ni := dgc.nodeInfoTree.getD 2 i defaultNodeInfo; let t1
-      := PNTree8.addN ni.rhoId (Nat.mul mult (selP p 6284 62832 628319 6283186 62831854)) t; let t'
-      := addPList ni.rhazimIds (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t1; some
-      (t', gp, gn) else none) = some (t', gp', gn'))
+    (hstep : (if Nat.blt i dgc.nE then
+        let ni := dgc.nodeInfoTree.getD 2 i defaultNodeInfo
+        let t1 := PNTree8.addN ni.rhoId (Nat.mul mult (selP p 6284 62832 628319 6283186 62831854)) t
+        let next :=
+          addPList ni.rhazimIds (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t1
+        some (next, gp, gn)
+      else none) = some (t', gp', gn'))
     (hreal : ∀ (_hi : i < dgc.nE), mSatRX st.ctx.P (modelOfReal st.ctx.gdata (.inl .rhazim_sum) i))
       :
     PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
@@ -542,9 +554,11 @@ theorem align_rhazim_sum {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGra
       have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
       rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP]; norm_num)
     simp only [nat_mul_eq, Nat.cast_mul, hc2]
-    have h1 := mul_le_mul_of_nonneg_left hc1 (show (0 : ℝ) ≤ (mult : ℝ) * (10 : ℝ) ^ p * st.ctx.P
-      (.inl (.rho (el st.ctx.gdata i))) by have := st.ctx.nonnegP (.inl (.rho (el st.ctx.gdata i)));
-      positivity)
+    have hrhoNonnegative := st.ctx.nonnegP (.inl (.rho (el st.ctx.gdata i)))
+    have hproduct :
+        (0 : ℝ) ≤ (mult : ℝ) * (10 : ℝ) ^ p * st.ctx.P (.inl (.rho (el st.ctx.gdata i))) := by
+      positivity
+    have h1 := mul_le_mul_of_nonneg_left hc1 hproduct
     have h2 := mul_le_mul_of_nonneg_left hs (show (0 : ℝ) ≤ (mult : ℝ) * (10 : ℝ) ^ p * (10 : ℝ) ^ p
       by positivity)
     rw [add_zero]; ring_nf at h1 h2 ⊢; linarith
@@ -553,10 +567,13 @@ theorem align_rhazim_sum {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGra
 theorem align_rhazim_sum_neg {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGraphCache}
     (hcv : DenseCacheValid st fs dgc) (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7)
     (i mult : Nat) (t : PNTree8) (gp gn : Nat) (t' : PNTree8) (gp' gn' : Nat)
-    (hstep : (if Nat.blt i dgc.nE then let ni := dgc.nodeInfoTree.getD 2 i defaultNodeInfo; let t1
-      := PNTree8.addP ni.rhoId (Nat.mul mult (selP p 6283 62831 628318 6283185 62831853)) t; let t'
-      := addNList ni.rhazimIds (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t1; some
-      (t', gp, gn) else none) = some (t', gp', gn'))
+    (hstep : (if Nat.blt i dgc.nE then
+        let ni := dgc.nodeInfoTree.getD 2 i defaultNodeInfo
+        let t1 := PNTree8.addP ni.rhoId (Nat.mul mult (selP p 6283 62831 628318 6283185 62831853)) t
+        let next :=
+          addNList ni.rhazimIds (Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)) t1
+        some (next, gp, gn)
+      else none) = some (t', gp', gn'))
     (hreal : ∀ (_hi : i < dgc.nE), mSatRX st.ctx.P (modelOfReal st.ctx.gdata (.inl .rhazim_sum_neg)
       i)) :
     PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
@@ -577,9 +594,11 @@ theorem align_rhazim_sum_neg {st : LpGeoState} {fs : DenseFaceState} {dgc : Dens
       have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
       rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP]; norm_num)
     simp only [nat_mul_eq, Nat.cast_mul, hc2]
-    have h1 := mul_le_mul_of_nonneg_left hc1 (show (0 : ℝ) ≤ (mult : ℝ) * (10 : ℝ) ^ p * st.ctx.P
-      (.inl (.rho (el st.ctx.gdata i))) by have := st.ctx.nonnegP (.inl (.rho (el st.ctx.gdata i)));
-      positivity)
+    have hrhoNonnegative := st.ctx.nonnegP (.inl (.rho (el st.ctx.gdata i)))
+    have hproduct :
+        (0 : ℝ) ≤ (mult : ℝ) * (10 : ℝ) ^ p * st.ctx.P (.inl (.rho (el st.ctx.gdata i))) := by
+      positivity
+    have h1 := mul_le_mul_of_nonneg_left hc1 hproduct
     have h2 := mul_le_mul_of_nonneg_left hs (show (0 : ℝ) ≤ (mult : ℝ) * (10 : ℝ) ^ p * (10 : ℝ) ^ p
       by positivity)
     rw [add_zero]; ring_nf at h1 h2 ⊢; linarith
@@ -588,12 +607,16 @@ theorem align_rhazim_sum_neg {st : LpGeoState} {fs : DenseFaceState} {dgc : Dens
 theorem align_sol_sum3_neg {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGraphCache}
     (hcv : DenseCacheValid st fs dgc) (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7)
     (i mult : Nat) (t : PNTree8) (gp gn : Nat) (t' : PNTree8) (gp' gn' : Nat)
-    (hstep : (if Nat.blt i dgc.nF then let fi := dgc.faceInfoTree.getD 2 i defaultFaceInfo; if
-      Nat.beq fi.flen 3 then let t1 := PNTree8.addP fi.solId (Nat.mul mult (selP p 1000 10000 100000
-      1000000 10000000)) t; let _c0 := Nat.mul mult (selP p 1000 10000 100000 1000000 10000000); let
-      t' := addNList fi.azimIds _c0 t1; some (t', gp, Nat.add gn (Nat.mul mult (selP p 3141592
-      314159265 31415926535 3141592653589 314159265358979))) else none else none) = some (t', gp',
-      gn'))
+    (hstep : (if Nat.blt i dgc.nF then
+        let fi := dgc.faceInfoTree.getD 2 i defaultFaceInfo
+        if Nat.beq fi.flen 3 then
+          let coefficient := Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)
+          let t1 := PNTree8.addP fi.solId coefficient t
+          let next := addNList fi.azimIds coefficient t1
+          some (next, gp, Nat.add gn (Nat.mul mult (selP p 3141592 314159265 31415926535
+            3141592653589 314159265358979)))
+        else none
+      else none) = some (t', gp', gn'))
     (hreal : ∀ (_hi : i < dgc.nF), Nat.beq (dgc.faceInfoTree.getD 2 i defaultFaceInfo).flen 3 = true
       → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (.inl .sol_sum3_neg) i)) :
     PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
@@ -629,15 +652,20 @@ theorem align_tau_sum_neg {st : LpGeoState} {fs : DenseFaceState} {dgc : DenseGr
     (hcv : DenseCacheValid st fs dgc) (p : Nat) (hp : 3 ≤ p ∧ p ≤ 7)
     (i mult : Nat) (t : PNTree8) (gp gn : Nat) (t' : PNTree8) (gp' gn' : Nat)
     (fam : Fam) (k : Nat) (v3 v4 v5 v6 v7 : Nat)
-    (hstep : (if Nat.blt i dgc.nF then let fi := dgc.faceInfoTree.getD 2 i defaultFaceInfo; if
-      Nat.beq fi.flen k then let t1 := PNTree8.addP fi.tauId (Nat.mul mult (selP p 1000 10000 100000
-      1000000 10000000)) t; let _c0 := Nat.mul mult (selP p 1000 10000 100000 1000000 10000000); let
-      t' := addNList fi.rhazimIds _c0 t1; some (t', gp, Nat.add gn (Nat.mul mult (selP p v3 v4 v5 v6
-      v7))) else none else none) = some (t', gp', gn'))
+    (hstep : (if Nat.blt i dgc.nF then
+        let fi := dgc.faceInfoTree.getD 2 i defaultFaceInfo
+        if Nat.beq fi.flen k then
+          let coefficient := Nat.mul mult (selP p 1000 10000 100000 1000000 10000000)
+          let t1 := PNTree8.addP fi.tauId coefficient t
+          let next := addNList fi.rhazimIds coefficient t1
+          some (next, gp, Nat.add gn (Nat.mul mult (selP p v3 v4 v5 v6 v7)))
+        else none
+      else none) = some (t', gp', gn'))
     (hreal : ∀ (_hi : i < dgc.nF), Nat.beq (dgc.faceInfoTree.getD 2 i defaultFaceInfo).flen k = true
       → mSatRX st.ctx.P (modelOfReal st.ctx.gdata (.inl fam) i))
-    (hmod : ∀ g i, modelOfReal g (.inl fam) i = { lc := (.inl (.tau i), (1 : ℝ)) :: (pk g i).map
-      (fun d => (.inl (.rhazim d), (-1 : ℝ))), rhs := -((k - 2 : Nat) * (Real.pi + sol0)) })
+    (hmod : ∀ g i, modelOfReal g (.inl fam) i =
+      { lc := (.inl (.tau i), (1 : ℝ)) :: (pk g i).map (fun d => (.inl (.rhazim d), (-1 : ℝ)))
+        rhs := -((k - 2 : Nat) * (Real.pi + sol0)) })
     (hrhs : ∀ p, 3 ≤ p → p ≤ 7 → (selP p v3 v4 v5 v6 v7 : ℝ) ≤ (10 : ℝ) ^ p * (10 : ℝ) ^ p * ((k - 2
       : Nat) * (Real.pi + sol0))) :
     PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
@@ -689,32 +717,44 @@ theorem tau_sum3_neg_rhs : ∀ p, 3 ≤ p → p ≤ 7 →
     (selP p 3692878 369287825 36928782520 3692878252022 369287825202232 : ℝ) ≤ (10 : ℝ) ^ p * (10 :
       ℝ) ^ p * ((3 - 2 : Nat) * (Real.pi + sol0)) := by
   intro p h3 h7; have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
-  have hpi := pi_bounds_d20.1; have hs0 := sol0_bounds_d18.1; unfold piLoQ at hpi; unfold sol0LoQ at
-    hs0; norm_num at hpi hs0
+  have hpi := pi_bounds_d20.1
+  have hs0 := sol0_bounds_d18.1
+  unfold piLoQ at hpi
+  unfold sol0LoQ at hs0
+  norm_num at hpi hs0
   rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP]; norm_num; linarith)
 
 theorem tau_sum4_neg_rhs : ∀ p, 3 ≤ p → p ≤ 7 →
     (selP p 7385756 738575650 73857565040 7385756504044 738575650404464 : ℝ) ≤ (10 : ℝ) ^ p * (10 :
       ℝ) ^ p * ((4 - 2 : Nat) * (Real.pi + sol0)) := by
   intro p h3 h7; have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
-  have hpi := pi_bounds_d20.1; have hs0 := sol0_bounds_d18.1; unfold piLoQ at hpi; unfold sol0LoQ at
-    hs0; norm_num at hpi hs0
+  have hpi := pi_bounds_d20.1
+  have hs0 := sol0_bounds_d18.1
+  unfold piLoQ at hpi
+  unfold sol0LoQ at hs0
+  norm_num at hpi hs0
   rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP]; norm_num; linarith)
 
 theorem tau_sum5_neg_rhs : ∀ p, 3 ≤ p → p ≤ 7 →
     (selP p 11078634 1107863475 110786347560 11078634756066 1107863475606697 : ℝ) ≤ (10 : ℝ) ^ p *
       (10 : ℝ) ^ p * ((5 - 2 : Nat) * (Real.pi + sol0)) := by
   intro p h3 h7; have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
-  have hpi := pi_bounds_d20.1; have hs0 := sol0_bounds_d18.1; unfold piLoQ at hpi; unfold sol0LoQ at
-    hs0; norm_num at hpi hs0
+  have hpi := pi_bounds_d20.1
+  have hs0 := sol0_bounds_d18.1
+  unfold piLoQ at hpi
+  unfold sol0LoQ at hs0
+  norm_num at hpi hs0
   rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP]; norm_num; linarith)
 
 theorem tau_sum6_neg_rhs : ∀ p, 3 ≤ p → p ≤ 7 →
     (selP p 14771513 1477151300 147715130080 14771513008089 1477151300808929 : ℝ) ≤ (10 : ℝ) ^ p *
       (10 : ℝ) ^ p * ((6 - 2 : Nat) * (Real.pi + sol0)) := by
   intro p h3 h7; have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
-  have hpi := pi_bounds_d20.1; have hs0 := sol0_bounds_d18.1; unfold piLoQ at hpi; unfold sol0LoQ at
-    hs0; norm_num at hpi hs0
+  have hpi := pi_bounds_d20.1
+  have hs0 := sol0_bounds_d18.1
+  unfold piLoQ at hpi
+  unfold sol0LoQ at hs0
+  norm_num at hpi hs0
   rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP]; norm_num; linarith)
 
 theorem rowOk_RHA : RowAlignOk dartVar (FamX.inl Fam.RHA) [ ⟨.az, true, 1000, 10000, 100000,
@@ -727,8 +767,8 @@ theorem rowOk_RHB : RowAlignOk dartVar (FamX.inl Fam.RHB) [ ⟨.rh, true, 1000, 
   have h := lpConst1_bounds_d18.2; unfold spiHiQ at h; norm_num at h
   refine ⟨List.Forall₂.cons ⟨rfl, ?_⟩ (List.Forall₂.cons ⟨rfl, ?_⟩ List.Forall₂.nil), ?_⟩
   · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP, signedInt]; norm_num)
-  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP, signedInt]; norm_num;
-    linarith)
+  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;>
+      (simp only [selP, signedInt]; norm_num; linarith)
   · simp [RhsMode.intRhs]
 theorem rowOk_RHBHI : RowAlignOk dartVar (FamX.RHBHI) [ ⟨.az, true, 1060, 10607, 106074, 1060742,
   10607429⟩, ⟨.rh, false, 1000, 10000, 100000, 1000000, 10000000⟩ ] .zero := by
@@ -736,8 +776,8 @@ theorem rowOk_RHBHI : RowAlignOk dartVar (FamX.RHBHI) [ ⟨.az, true, 1060, 1060
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
   have h := lpRho218_bounds_d18.1; unfold r218LoQ at h; norm_num at h
   refine ⟨List.Forall₂.cons ⟨rfl, ?_⟩ (List.Forall₂.cons ⟨rfl, ?_⟩ List.Forall₂.nil), ?_⟩
-  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP, signedInt]; norm_num;
-    linarith)
+  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;>
+      (simp only [selP, signedInt]; norm_num; linarith)
   · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP, signedInt]; norm_num)
   · simp [RhsMode.intRhs]
 theorem rowOk_RHBLO : RowAlignOk dartVar (FamX.RHBLO) [ ⟨.rh, true, 1000, 10000, 100000, 1000000,
@@ -747,8 +787,8 @@ theorem rowOk_RHBLO : RowAlignOk dartVar (FamX.RHBLO) [ ⟨.rh, true, 1000, 1000
   have h := lpRho218_bounds_d18.2; unfold r218HiQ at h; norm_num at h
   refine ⟨List.Forall₂.cons ⟨rfl, ?_⟩ (List.Forall₂.cons ⟨rfl, ?_⟩ List.Forall₂.nil), ?_⟩
   · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP, signedInt]; norm_num)
-  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP, signedInt]; norm_num;
-    linarith)
+  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;>
+      (simp only [selP, signedInt]; norm_num; linarith)
   · simp [RhsMode.intRhs]
 theorem rowOk_crossdiag : RowAlignOk dk3Var (FamX.crossdiag) [ ⟨.az1, false, 1000, 10000, 100000,
   1000000, 10000000⟩, ⟨.oppNextAz, false, 1000, 10000, 100000, 1000000, 10000000⟩, ⟨.y1, true, 400,
@@ -1144,32 +1184,34 @@ theorem rowOk_perimZ : RowAlignOk dk4Var (FamX.perimZ) [ ⟨.y5Prev, false, 1000
   ] (.neg 8472000 847200000 84720000000 8472000000000 847200000000000) := by prove_rat_row_ok
 theorem rowOk_rho_def : RowAlignOk nodeVar (FamX.inl Fam.rho_def) [ ⟨.rho, true, 1000, 10000,
     100000, 1000000, 10000000⟩, ⟨.ln, true, 175, 1754, 17547, 175479, 1754796⟩ ] (.pos 1175480
-    117547966 11754796561 1175479656092 117547965609183) :=
-  by
+    117547966 11754796561 1175479656092 117547965609183) := by
   intro p h3 h7 g i; dsimp only [modelOfReal]
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
-  obtain ⟨h1, h2⟩ := lpConst1_bounds_d18; unfold spiLoQ at h1; unfold spiHiQ at h2; norm_num at h1
-    h2
+  obtain ⟨h1, h2⟩ := lpConst1_bounds_d18
+  unfold spiLoQ at h1
+  unfold spiHiQ at h2
+  norm_num at h1 h2
   refine ⟨List.Forall₂.cons ⟨rfl, ?_⟩ (List.Forall₂.cons ⟨rfl, ?_⟩ List.Forall₂.nil), ?_⟩
   · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP, signedInt]; norm_num)
-  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP, signedInt]; norm_num;
-    linarith)
-  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [RhsMode.intRhs, selP]; norm_num;
-    linarith)
+  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;>
+      (simp only [selP, signedInt]; norm_num; linarith)
+  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;>
+      (simp only [RhsMode.intRhs, selP]; norm_num; linarith)
 theorem rowOk_rho_def_neg : RowAlignOk nodeVar (FamX.rho_def_neg) [ ⟨.rho, false, 1000, 10000,
     100000, 1000000, 10000000⟩, ⟨.ln, false, 176, 1755, 17548, 175480, 1754797⟩ ] (.neg 1175479
-    117547965 11754796560 1175479656091 117547965609182) :=
-  by
+    117547965 11754796560 1175479656091 117547965609182) := by
   intro p h3 h7 g i; dsimp only [modelOfReal]
   have hp5 : p = 3 ∨ p = 4 ∨ p = 5 ∨ p = 6 ∨ p = 7 := by omega
-  obtain ⟨h1, h2⟩ := lpConst1_bounds_d18; unfold spiLoQ at h1; unfold spiHiQ at h2; norm_num at h1
-    h2
+  obtain ⟨h1, h2⟩ := lpConst1_bounds_d18
+  unfold spiLoQ at h1
+  unfold spiHiQ at h2
+  norm_num at h1 h2
   refine ⟨List.Forall₂.cons ⟨rfl, ?_⟩ (List.Forall₂.cons ⟨rfl, ?_⟩ List.Forall₂.nil), ?_⟩
   · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP, signedInt]; norm_num)
-  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [selP, signedInt]; norm_num;
-    linarith)
-  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;> (simp only [RhsMode.intRhs, selP]; norm_num;
-    linarith)
+  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;>
+      (simp only [selP, signedInt]; norm_num; linarith)
+  · rcases hp5 with rfl | rfl | rfl | rfl | rfl <;>
+      (simp only [RhsMode.intRhs, selP]; norm_num; linarith)
 theorem rowOk_tau4 : RowAlignOk dk4Var (FamX.inl Fam.tau4) [ ⟨.tau, false, 1000, 10000, 100000,
   1000000, 10000000⟩ ] (.neg 206000 20600000 2060000000 206000000000 20600000000000) := by
   prove_rat_row_ok

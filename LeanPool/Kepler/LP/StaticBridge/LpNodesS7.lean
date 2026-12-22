@@ -568,7 +568,7 @@ private theorem orbitMap_eq_class_of_nodesWheelB {L : fgraph ℕ} (hL : GoodList
     obtain ⟨hend, hcov⟩ := walkCycle_spec L d.1 v0 rest.length w0 rest hcw hstep_rest
     let M := rest.length + 1
     have hcyc : iterNList L M (d.1, v0) = (d.1, v0) := by
-      show iterNList L (rest.length + 1) (d.1, v0) = (d.1, v0)
+      change iterNList L (rest.length + 1) (d.1, v0) = (d.1, v0)
       rw [iterNList_succ_left, hstep0, hend]
     have hreach : ∀ e : ℕ × ℕ, e ∈ listOfDarts L → e.1 = d.1 →
         ∃ j < M, iterNList L j (d.1, v0) = e := by
@@ -609,7 +609,7 @@ private theorem orbitMap_eq_class_of_nodesWheelB {L : fgraph ℕ} (hL : GoodList
 theorem goodListNodesTl_of_nodesWheelB {L : fgraph ℕ} (hL : GoodList L)
     (hB : nodesWheelB L = true) :
     GoodListNodesTl L hL := by
-  show (hypermapOfList L hL).nodeSet = Kepler.Text.TameLp.nodesOfListSet L
+  change (hypermapOfList L hL).nodeSet = Kepler.Text.TameLp.nodesOfListSet L
   apply Set.Subset.antisymm
   · intro O hO
     have hO' : O ∈ Kepler.Text.setOfOrbits (hypermapOfList L hL).darts
@@ -621,14 +621,14 @@ theorem goodListNodesTl_of_nodesWheelB {L : fgraph ℕ} (hL : GoodList L)
       rwa [darts_hypermapOfList] at h1
     have horb := orbitMap_eq_class_of_nodesWheelB hL hB hdL
     refine ⟨d.1, fst_mem_listOfElements hdL, ?_⟩
-    show ({d' | d' ∈ listOfDarts L ∧ d'.1 = d.1} : Set (ℕ × ℕ)) = O
+    change ({d' | d' ∈ listOfDarts L ∧ d'.1 = d.1} : Set (ℕ × ℕ)) = O
     rw [← hOeq, ← horb]
   · intro O hO
     obtain ⟨x, hx, rfl⟩ := hO
     obtain ⟨d, hdL, hd1⟩ := Kepler.Text.LP.GeoCore.Cond.lpElementsCoverage hx
     have horb := orbitMap_eq_class_of_nodesWheelB hL hB hdL
     refine ⟨d, Finset.mem_coe.mpr (List.mem_toFinset.mpr hdL), ?_⟩
-    show orbitMap (hypermapOfList L hL).nodeMap d
+    change orbitMap (hypermapOfList L hL).nodeMap d
       = ({d' | d' ∈ listOfDarts L ∧ d'.1 = x} : Set (ℕ × ℕ))
     rw [horb, hd1]
 
@@ -655,7 +655,7 @@ private theorem ok_goodAndNodes_hex :
 
 private theorem ok_goodAndNodes_all :
     tameArchiveListsS7.all goodAndNodesB = true := by
-  show (Kepler.Graphs.StaticCert.TriArchTree.triArchTree.toListAux [] ++
+  change (Kepler.Graphs.StaticCert.TriArchTree.triArchTree.toListAux [] ++
         Kepler.Graphs.StaticCert.QuadArchTree.quadArchTree.toListAux [] ++
         Kepler.Graphs.StaticCert.PentArchTree.pentArchTree.toListAux [] ++
         Kepler.Graphs.StaticCert.HexArchTree.hexArchTree.toListAux []).all goodAndNodesB = true

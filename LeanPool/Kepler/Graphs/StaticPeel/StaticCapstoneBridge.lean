@@ -37,7 +37,6 @@ attribute [-instance] Kepler.Text.dartDecEq2 Kepler.Text.dartDecEq3
 
 namespace Kepler.Graphs.StaticPeel
 
-open Classical
 open Kepler.Geom Kepler.Text Kepler.Text.Fan
 open Kepler.Assembly (ESTD Contravening LpIneqs
   HypermapIso IsHypermapOfList StaticTameClassification)

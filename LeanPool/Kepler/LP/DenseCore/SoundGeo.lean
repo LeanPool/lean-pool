@@ -19,6 +19,13 @@ public import LeanPool.Kepler.LP.M25.Fleet.M25CheckSoundM3Geo
 public import LeanPool.Kepler.LP.M25.Fleet.M25CheckSoundM2Geo
 public import LeanPool.Kepler.LP.M25.Fleet.M25CheckSoundM2d3
 
+/-!
+# Soundness of the geometric dense checker
+
+An accepted linear-program row is valid at the associated geometric state. An accepted
+certificate tree covers every guarded child or closes its branch with a checked contradiction.
+-/
+
 @[expose] public section
 
 namespace Kepler.Text.LP.DenseCore
@@ -122,10 +129,10 @@ private theorem mSatRX_m3_std_ineq106 (hlpineq : LpIneqs) (hmain : lp_main_estim
   have hlen0 : 3 < (st0.ctx.gdata.faces.getD (st0.ctx.gdata.faceOf (dr st0.ctx.gdata i0)) []).length
     := by
     rw [hdr0, hfi0_d]
-    show 3 < (st0.ctx.L.getD fi0 []).length
+    change 3 < (st0.ctx.L.getD fi0 []).length
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hfi0, Option.getD_some, hL0_eq]
     have hget1 : st.ctx.gdata.faces.getD fi [] = (toM25PS fs).faces[fi] := by
-      show st.ctx.L.getD fi [] = _; rw [hpv.faces_eq, List.getD_eq_getElem?_getD,
+      change st.ctx.L.getD fi [] = _; rw [hpv.faces_eq, List.getD_eq_getElem?_getD,
         List.getElem?_eq_getElem hfi_lt, Option.getD_some]
     rw [hget1] at hflen_eq; omega
   have h0 := hM0 (.inl .ineq106) i0 hi0 (by
@@ -173,42 +180,38 @@ private theorem mSatRX_m3_std_dk3 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
   have hflen3 : (toM25PS fs).faces[fi].length = 3 := by
     have hcard := (st.ctx.g_dk_mem_dartsK (k := 3) (List.mem_range.mpr (hcv.nD3_eq ▸ hi))).2
     rw [ctx_face_ncard_eq st.ctx hdL] at hcard
-    have hfL_st : (toM25PS fs).faces[fi] ∈ st.ctx.L := by rw [hpv.faces_eq]; exact List.getElem_mem
-      hfi_lt
+    have hfL_st : (toM25PS fs).faces[fi] ∈ st.ctx.L := by
+      rw [hpv.faces_eq]
+      exact List.getElem_mem hfi_lt
     have hff := Kepler.Text.TameLp.findFaceDarts_eq_of_mem st.ctx.hL.1 hfL_st hd_in_f
     rw [hff, listPairs_length] at hcard; exact hcard
   obtain ⟨fi0, hfi0, hL0_eq, htau_eq, hpt⟩ := untouchedFace_point_eq hpv hfi_lt hold
+  have hfi_ctx : fi < st.ctx.L.length := by
+    rw [hpv.faces_eq]
+    exact hfi_lt
   have hsol_eq : st.ctx.P (.inl (.sol fi)) = st0.ctx.P (.inl (.sol fi0)) := by
     have hfi_k : fi ∈ faceKIdx st.ctx.gdata 3 :=
-      (mem_faceKIdx_iff _ 3 fi).mpr ⟨by show fi < st.ctx.L.length; rw [hpv.faces_eq]; exact hfi_lt,
-        by
-        show (st.ctx.L.getD fi []).length = 3
+      (mem_faceKIdx_iff _ 3 fi).mpr ⟨hfi_ctx, by
+        change (st.ctx.L.getD fi []).length = 3
         rw [hpv.faces_eq, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hfi_lt,
           Option.getD_some]; exact hflen3⟩
     have hfi0_k : fi0 ∈ faceKIdx st0.ctx.gdata 3 :=
       (mem_faceKIdx_iff _ 3 fi0).mpr ⟨hfi0, by
-        show (st0.ctx.L.getD fi0 []).length = 3
+        change (st0.ctx.L.getD fi0 []).length = 3
         rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hfi0, Option.getD_some, hL0_eq];
           exact hflen3⟩
     have hs1 := mSatRX_uncondOrbit st.ctx (f := .inl .sol_sum3) (by decide) hfi_k
     have hs2 := mSatRX_uncondOrbit st.ctx (f := .inl .sol_sum3_neg) (by decide) hfi_k
     have hs10 := mSatRX_uncondOrbit st0.ctx (f := .inl .sol_sum3) (by decide) hfi0_k
     have hs20 := mSatRX_uncondOrbit st0.ctx (f := .inl .sol_sum3_neg) (by decide) hfi0_k
-    simp only [mSatRX, modelOfReal, List.map_cons, List.map_map, Function.comp_def, lsumR] at hs1
-      hs2 hs10 hs20
+    simp only [mSatRX, modelOfReal, List.map_cons, List.map_map, Function.comp_def, lsumR]
+      at hs1 hs2 hs10 hs20
     have hpk_eq : pk st.ctx.gdata fi = Kepler.Assembly.listPairs (toM25PS fs).faces[fi] := by
       unfold pk GraphData.pairLists
-      have hlt : fi < st.ctx.gdata.faces.length := by show fi < st.ctx.L.length; rw [hpv.faces_eq];
-        exact hfi_lt
-      rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem hlt]
+      rw [List.getD_eq_getElem?_getD, List.getElem?_map]
+      change (Option.map GraphData.listPairs st.ctx.L[fi]?).getD [] = _
+      rw [hpv.faces_eq, List.getElem?_eq_getElem hfi_lt]
       simp only [Option.map_some, Option.getD_some, graphData_listPairs_eq]
-      congr 1; show st.ctx.L[fi] = (toM25PS fs).faces[fi]
-      have hltL : fi < st.ctx.L.length := hlt
-      have hget : st.ctx.L.getD fi [] = (toM25PS fs).faces.getD fi [] :=
-        congrArg (fun L => L.getD fi []) hpv.faces_eq
-      rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD,
-          List.getElem?_eq_getElem hltL, List.getElem?_eq_getElem hfi_lt] at hget
-      exact hget
     have hpk0_eq : pk st0.ctx.gdata fi0 = Kepler.Assembly.listPairs (toM25PS fs).faces[fi] := by
       unfold pk GraphData.pairLists
       rw [List.getD_eq_getElem?_getD, List.getElem?_map]
@@ -225,8 +228,12 @@ private theorem mSatRX_m3_std_dk3 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     have hneg : ∀ (l : List (Nat × Nat)),
         lsumR (l.map (fun x => (-1 : ℝ) * st0.ctx.P (.inl (.azim x)))) =
         - lsumR (l.map (fun x => (1 : ℝ) * st0.ctx.P (.inl (.azim x)))) := by
-      intro l; induction l with | nil => simp [lsumR] | cons x xs ih => simp only [List.map_cons,
-        lsumR, ih]; ring
+      intro l
+      induction l with
+      | nil => simp [lsumR]
+      | cons x xs ih =>
+        simp only [List.map_cons, lsumR, ih]
+        ring
     rw [hneg] at hs2 hs20; linarith
   obtain ⟨_, _, hfi_d, hfi0_d, haz, haz2, haz3, hrh, hrh2, hrh3, _, hy1, hy2, hy3, hy4, hy5, hy6, _,
     _⟩ := hpt _ hd_in_f
@@ -333,8 +340,9 @@ private theorem mSatRX_m3_std_dk4 (hlpineq : LpIneqs) (hmain : lp_main_estimate)
   have hflen4 : (toM25PS fs).faces[fi].length = 4 := by
     have hcard := (st.ctx.g_dk_mem_dartsK (k := 4) (List.mem_range.mpr (hcv.nD4_eq ▸ hi))).2
     rw [ctx_face_ncard_eq st.ctx hdL] at hcard
-    have hfL_st : (toM25PS fs).faces[fi] ∈ st.ctx.L := by rw [hpv.faces_eq]; exact List.getElem_mem
-      hfi_lt
+    have hfL_st : (toM25PS fs).faces[fi] ∈ st.ctx.L := by
+      rw [hpv.faces_eq]
+      exact List.getElem_mem hfi_lt
     have hff := Kepler.Text.TameLp.findFaceDarts_eq_of_mem st.ctx.hL.1 hfL_st hd_in_f
     rw [hff, listPairs_length] at hcard; exact hcard
   obtain ⟨fi0, hfi0, hL0_eq, htau_eq, hpt⟩ := untouchedFace_point_eq hpv hfi_lt hold
@@ -388,8 +396,9 @@ private theorem mSatRX_m3_std_tau5 (hlpineq : LpIneqs) (hmain : lp_main_estimate
   have hflen5 : (toM25PS fs).faces[fi].length = 5 := by
     have hcard := (st.ctx.g_dk_mem_dartsK (k := 5) (List.mem_range.mpr (hcv.nD5_eq ▸ hi))).2
     rw [ctx_face_ncard_eq st.ctx hdL] at hcard
-    have hfL_st : (toM25PS fs).faces[fi] ∈ st.ctx.L := by rw [hpv.faces_eq]; exact List.getElem_mem
-      hfi_lt
+    have hfL_st : (toM25PS fs).faces[fi] ∈ st.ctx.L := by
+      rw [hpv.faces_eq]
+      exact List.getElem_mem hfi_lt
     have hff := Kepler.Text.TameLp.findFaceDarts_eq_of_mem st.ctx.hL.1 hfL_st hd_in_f
     rw [hff, listPairs_length] at hcard; exact hcard
   obtain ⟨fi0, hfi0, hL0_eq, htau_eq, hpt⟩ := untouchedFace_point_eq hpv hfi_lt hold
@@ -428,8 +437,9 @@ private theorem mSatRX_m3_std_tau6 (hlpineq : LpIneqs) (hmain : lp_main_estimate
   have hflen6 : (toM25PS fs).faces[fi].length = 6 := by
     have hcard := (st.ctx.g_dk_mem_dartsK (k := 6) (List.mem_range.mpr (hcv.nD6_eq ▸ hi))).2
     rw [ctx_face_ncard_eq st.ctx hdL] at hcard
-    have hfL_st : (toM25PS fs).faces[fi] ∈ st.ctx.L := by rw [hpv.faces_eq]; exact List.getElem_mem
-      hfi_lt
+    have hfL_st : (toM25PS fs).faces[fi] ∈ st.ctx.L := by
+      rw [hpv.faces_eq]
+      exact List.getElem_mem hfi_lt
     have hff := Kepler.Text.TameLp.findFaceDarts_eq_of_mem st.ctx.hL.1 hfL_st hd_in_f
     rw [hff, listPairs_length] at hcard; exact hcard
   obtain ⟨fi0, hfi0, hL0_eq, htau_eq, hpt⟩ := untouchedFace_point_eq hpv hfi_lt hold
@@ -455,8 +465,10 @@ def activeDenseFam : DenseFam → Bool
   | .mx f => activeDenseMX f
 
 private theorem all_decode_active :
-    (List.range 156).all (fun c => match decodeDenseFam c with | none => true | some f =>
-      activeDenseFam f) = true := by
+    (List.range 156).all (fun c =>
+      match decodeDenseFam c with
+      | none => true
+      | some f => activeDenseFam f) = true := by
   decide
 
 private theorem activeDenseFam_of_decode (c : Nat) (fam : DenseFam)
@@ -568,32 +580,48 @@ theorem denseRowStepM3_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     exact mSatRX_m3_std_tau6 hlpineq hmain hpv hcv hi hc
   | tau_sum3_neg =>
     refine align_tau_sum_neg hcv p hp i mult t gp gn t' gp' gn' .tau_sum3_neg 3 3692878 369287825
-      36928782520 3692878252022 369287825202232 hstep (fun hi hc => ?_) (fun g i => by simp
-      [modelOfReal]) tau_sum3_neg_rhs
+      36928782520 3692878252022 369287825202232 hstep (fun hi hc => ?_)
+      (fun g i => by simp [modelOfReal]) tau_sum3_neg_rhs
     rw [Nat.beq_eq] at hc; have hsp := hcv.faceInfo_spec i hi; rw [hsp.1] at hc
     exact mSatRX_tauSums st.ctx st.hlptau (by decide) ((mem_faceKIdx_iff _ 3 i).mpr ⟨hcv.nF_eq ▸ hi,
       hc⟩)
   | tau_sum4_neg =>
     refine align_tau_sum_neg hcv p hp i mult t gp gn t' gp' gn' .tau_sum4_neg 4 7385756 738575650
-      73857565040 7385756504044 738575650404464 hstep (fun hi hc => ?_) (fun g i => by simp
-      [modelOfReal]) tau_sum4_neg_rhs
+      73857565040 7385756504044 738575650404464 hstep (fun hi hc => ?_)
+      (fun g i => by simp [modelOfReal]) tau_sum4_neg_rhs
     rw [Nat.beq_eq] at hc; have hsp := hcv.faceInfo_spec i hi; rw [hsp.1] at hc
     exact mSatRX_tauSums st.ctx st.hlptau (by decide) ((mem_faceKIdx_iff _ 4 i).mpr ⟨hcv.nF_eq ▸ hi,
       hc⟩)
   | tau_sum5_neg =>
     refine align_tau_sum_neg hcv p hp i mult t gp gn t' gp' gn' .tau_sum5_neg 5 11078634 1107863475
-      110786347560 11078634756066 1107863475606697 hstep (fun hi hc => ?_) (fun g i => by simp
-      [modelOfReal]) tau_sum5_neg_rhs
+      110786347560 11078634756066 1107863475606697 hstep (fun hi hc => ?_)
+      (fun g i => by simp [modelOfReal]) tau_sum5_neg_rhs
     rw [Nat.beq_eq] at hc; have hsp := hcv.faceInfo_spec i hi; rw [hsp.1] at hc
     exact mSatRX_tauSums st.ctx st.hlptau (by decide) ((mem_faceKIdx_iff _ 5 i).mpr ⟨hcv.nF_eq ▸ hi,
       hc⟩)
   | tau_sum6_neg =>
     refine align_tau_sum_neg hcv p hp i mult t gp gn t' gp' gn' .tau_sum6_neg 6 14771513 1477151300
-      147715130080 14771513008089 1477151300808929 hstep (fun hi hc => ?_) (fun g i => by simp
-      [modelOfReal]) tau_sum6_neg_rhs
+      147715130080 14771513008089 1477151300808929 hstep (fun hi hc => ?_)
+      (fun g i => by simp [modelOfReal]) tau_sum6_neg_rhs
     rw [Nat.beq_eq] at hc; have hsp := hcv.faceInfo_spec i hi; rw [hsp.1] at hc
     exact mSatRX_tauSums st.ctx st.hlptau (by decide) ((mem_faceKIdx_iff _ 6 i).mpr ⟨hcv.nF_eq ▸ hi,
       hc⟩)
+
+private theorem triangleEdgeClasses {st : LpGeoState} {fs : DenseFaceState}
+    {dgc : DenseGraphCache} (hcv : DenseCacheValid st fs dgc)
+    {i c4 c5 c6 : ℕ} (hi : i < dgc.nD3)
+    (hc : let info := dgc.dk3Tree.getD 3 i defaultD3Info
+      (info.e4Cls = c4 ∧ info.e5Cls = c5) ∧ info.e6Cls = c6) :
+    let d := dk st.ctx.gdata 3 i
+    i ∈ dartKIdx st.ctx.gdata 3 ∧
+      Kepler.Text.LP.M25.Fleet.Core.edgeClass (toM25PS fs) (st.ctx.gdata.nextDart d) = c4 ∧
+      Kepler.Text.LP.M25.Fleet.Core.edgeClass (toM25PS fs) (st.ctx.gdata.prevDart d) = c5 ∧
+      Kepler.Text.LP.M25.Fleet.Core.edgeClass (toM25PS fs) d = c6 := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
+  exact ⟨List.mem_range.mpr (hcv.nD3_eq ▸ hi),
+    (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1),
+    (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2),
+    (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)⟩
 
 theorem denseRowStepM2_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     {st0 : LpGeoState} {fs : DenseFaceState} {st : LpGeoState}
@@ -617,39 +645,23 @@ theorem denseRowStepM2_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
   | ineq100 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq100 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq100_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | ineq101 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq101 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq101_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | ineq102 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq102 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq102_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6) (st.hlptau _
       ⟨st.ctx.g (dk st.ctx.gdata 3 i), (st.ctx.g_dk_mem_dartsK (k := 3) him).1, rfl⟩)
   | ineq103 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq103 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq103_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6) (st.hlptau _
       ⟨st.ctx.g (dk st.ctx.gdata 3 i), (st.ctx.g_dk_mem_dartsK (k := 3) him).1, rfl⟩)
   | ineq104 =>
@@ -657,8 +669,8 @@ theorem denseRowStepM2_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
     obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h5c, h6c,
       hge3, _, _, _⟩ := hcv.dk4_spec i hi
-    rw [h5c, edgeClass_eq_m25] at hc; rw [h6c, edgeClass_eq_m25] at hc; rw [hge3, inPairs_eq_m25] at
-      hc
+    rw [h5c, edgeClass_eq_m25] at hc; rw [h6c, edgeClass_eq_m25] at hc
+    rw [hge3, inPairs_eq_m25] at hc
     exact mSatRX_ineq104_gen hlpineq hpv (List.mem_range.mpr (hcv.nD4_eq ▸ hi)) hc.1.1 hc.1.2 hc.2
   | ineq105 =>
     refine align_dart hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq105 hstep (fun hi hc => ?_)
@@ -677,83 +689,47 @@ theorem denseRowStepM2_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
   | ineq17 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq17 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq17_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | ineq21 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq21 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq21_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | ineq3 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq3 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq3_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | ineq31 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq31 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq31_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | ineq35 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq35 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq35_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | ineq38 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq38 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq38_gen st.ctx hlpineq him (dart3BoxSat_apexSupFlat hpv him h4 h5 h6)
   | ineq49 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq49 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq49_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | ineq53 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq53 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq53_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | ineq6 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq6 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq6_gen st.ctx hlpineq him (dart3BoxSat_apexSupFlat hpv him h4 h5 h6)
   | ineq73 =>
     refine align_dk4 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq73 hstep (fun hi hc => ?_)
@@ -774,86 +750,50 @@ theorem denseRowStepM2_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
   | ineq75 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq75 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq75_gen st.ctx hlpineq him (dart3BoxSat_apexfA hpv him h4 h5 h6)
   | ineq76 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq76 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq76_gen st.ctx hlpineq him (dart3BoxSat_apexffA hpv him h4 h5 h6)
   | ineq82 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq82 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq82_gen st.ctx hlpineq him (dart3BoxSat_apexSupFlat hpv him h4 h5 h6)
   | ineq85 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq85 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq85_gen st.ctx hlpineq him (dart3BoxSat_apexSupFlat hpv him h4 h5 h6) (st.hlptau
       _ ⟨st.ctx.g (dk st.ctx.gdata 3 i), (st.ctx.g_dk_mem_dartsK (k := 3) him).1, rfl⟩)
   | ineq86 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq86 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq86_gen st.ctx hlpineq him (dart3BoxSat_apexSupFlat hpv him h4 h5 h6) (st.hlptau
       _ ⟨st.ctx.g (dk st.ctx.gdata 3 i), (st.ctx.g_dk_mem_dartsK (k := 3) him).1, rfl⟩)
   | ineq95 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq95 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq95_gen st.ctx hlpineq him (dart3BoxSat_apexA hpv him h4 h5 h6)
   | ineq96 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq96 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq96_gen st.ctx hlpineq him (dart3BoxSat_apexA hpv him h4 h5 h6) (st.hlptau _
       ⟨st.ctx.g (dk st.ctx.gdata 3 i), (st.ctx.g_dk_mem_dartsK (k := 3) him).1, rfl⟩)
   | ineq98 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq98 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq98_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | ineq99 =>
     refine align_dk3 hcv p hp i mult t gp gn t' gp' gn' rowOk_ineq99 hstep (fun hi hc => ?_)
     simp only [Bool.and_eq_true, Nat.beq_eq] at hc
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h4c, h5c, h6c, _⟩ := hcv.dk3_spec i hi
-    have h4 := (edgeClass_eq_m25 fs _).symm.trans (h4c.symm.trans hc.1.1)
-    have h5 := (edgeClass_eq_m25 fs _).symm.trans (h5c.symm.trans hc.1.2)
-    have h6 := (edgeClass_eq_m25 fs _).symm.trans (h6c.symm.trans hc.2)
-    have him : i ∈ dartKIdx st.ctx.gdata 3 := List.mem_range.mpr (hcv.nD3_eq ▸ hi)
+    obtain ⟨him, h4, h5, h6⟩ := triangleEdgeClasses hcv hi hc
     exact mSatRX_ineq99_gen st.ctx hlpineq him (dart3BoxSat_apexFlat hpv him h4 h5 h6)
   | perimZ =>
     refine align_dk4 hcv p hp i mult t gp gn t' gp' gn' rowOk_perimZ hstep (fun hi hc => ?_)
@@ -887,12 +827,14 @@ theorem denseRowStep_sound (hlpineq : LpIneqs) (hmain : lp_main_estimate)
     (hstep : denseRowStep dgc dps p fam i mult t gp gn = some (t', gp', gn')) :
     PNTree8.StepBound dgc.nVars (denseVal st dgc) t t' p gp gn gp' gn' := by
   cases fam with
-  | m3 f => exact denseRowStepM3_sound (dps := dps) hlpineq hmain hpv hcv p hp f hact i mult t gp gn
-    t' gp' gn' hstep
-  | m2 f => exact denseRowStepM2_sound (dps := dps) hlpineq hmain hpv hcv p hp f hact i mult t gp gn
-    t' gp' gn' hstep
-  | mx f => exact denseRowStepMX_sound hlpineq hpv hcv hdv p hp f hact i mult t gp gn t' gp' gn'
-    hstep
+  | m3 f =>
+    exact denseRowStepM3_sound (dps := dps) hlpineq hmain hpv hcv p hp f hact i mult t gp gn
+      t' gp' gn' hstep
+  | m2 f =>
+    exact denseRowStepM2_sound (dps := dps) hlpineq hmain hpv hcv p hp f hact i mult t gp gn
+      t' gp' gn' hstep
+  | mx f =>
+    exact denseRowStepMX_sound hlpineq hpv hcv hdv p hp f hact i mult t gp gn t' gp' gn' hstep
 
 /-! ## §3 `runDenseRows_sound` & `checkDenseLeaf_sound` -/
 
@@ -1136,6 +1078,195 @@ private theorem edge_dist_eq' {st : LpGeoState} {dgc : DenseGraphCache}
   · rw [h1, h2]
   · rw [h1, h2, dist_comm]
 
+private abbrev DenseCertificateSound (cert : DenseTreeCert) : Prop :=
+  ∀ (fs : DenseFaceState) (dgc : DenseGraphCache) (dps : DenseDynState) (st0 st : LpGeoState),
+    PathStateValid st0 (toM25PS fs) st →
+    DenseCacheValid st fs dgc →
+    DenseDynValid st dgc dps →
+    checkDenseTreeAux fs dgc dps cert = true →
+    False
+
+private theorem checkedDenseFaceFalse {cert : DenseTreeCert}
+    (hsound : DenseCertificateSound cert) {fs : DenseFaceState} {st0 st : LpGeoState}
+    (hpv : PathStateValid st0 (toM25PS fs) st)
+    (hcheck : checkDenseFace fs cert = true) : False := by
+  unfold checkDenseFace at hcheck
+  cases hcache : buildDenseCache fs with
+  | none => rw [hcache] at hcheck; cases hcheck
+  | some dgc =>
+    rw [hcache] at hcheck
+    exact hsound _ dgc DenseDynState.empty st0 st hpv
+      (buildDenseCache_sound hpv hcache) (denseDynValid_empty st dgc) hcheck
+
+private theorem checkDenseQuadCertificateFalse (hlpineq : LpIneqs)
+    (v0 v1 v2 v3 : ℕ) (k0 k1 k2 k3 k4 : DenseTreeCert)
+    (ih0 : DenseCertificateSound k0) (ih1 : DenseCertificateSound k1) (ih2 : DenseCertificateSound
+    k2) (ih3 : DenseCertificateSound k3) (ih4 : DenseCertificateSound k4) :
+    DenseCertificateSound (.quad v0 v1 v2 v3 k0 k1 k2 k3 k4) := by
+  intro fs dgc dps st0 st hpv hcv _ hchk
+  simp only [checkDenseTreeAux, Bool.and_eq_true] at hchk
+  obtain ⟨⟨⟨⟨⟨⟨_, hqn⟩, hc0⟩, hc1⟩, hc2⟩, hc3⟩, hc4⟩ := hchk
+  have hqn_m25 : Kepler.Text.LP.M25.Fleet.Core.checkQuadNode (toM25PS fs) v0 v1 v2 v3 = true :=
+    checkQuadNode_eq_m25 fs v0 v1 v2 v3 ▸ hqn
+  obtain ⟨h01, h12, h23, h30, h4_12, h4_01, hp12, hp01, hp30, hf12, hf01, ho12, ho01, ho23, ho30⟩
+    :=
+    checkQuadNode_unpack' hqn_m25
+  have hL : st.ctx.L = fs.faces := hcv.faces_eq
+  have hgd : st.ctx.gdata = ⟨fs.faces⟩ := by
+    change ({ faces := st.ctx.L } : GraphData) = ⟨fs.faces⟩
+    rw [hL]
+  have hstep_faces : ∀ j < 5,
+      cgU2 (quadSplitNode v0 v1 v2 v3) j ⟨fs.faces⟩ = ⟨(fs.stepQuad v0 v1 v2 v3 j).faces⟩ := by
+    intro j hj
+    have hfm : (fs.stepQuad v0 v1 v2 v3 j).faces = ((toM25PS fs).stepQuad v0 v1 v2 v3 j).faces :=
+      congrArg Kepler.Text.LP.M25.Fleet.Core.PathState.faces (toM25PS_stepQuad fs v0 v1 v2 v3 j)
+    rw [hfm]
+    rcases j with _ | _ | _ | _ | _ | k
+    · simp [cgU2, u2quadKids, u2splitAt, Kepler.Text.LP.M25.Fleet.Core.PathState.stepQuad,
+      u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2quadKids, u2splitAt, Kepler.Text.LP.M25.Fleet.Core.PathState.stepQuad,
+      u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2quadKids, u2splitAt, Kepler.Text.LP.M25.Fleet.Core.PathState.stepQuad,
+      u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2quadKids, u2splitAt, Kepler.Text.LP.M25.Fleet.Core.PathState.stepQuad,
+      u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2quadKids, u2splitAt, Kepler.Text.LP.M25.Fleet.Core.PathState.stepQuad,
+      toM25PS]
+    · omega
+  have hrunKid : ∀ (j : Nat) (hj : j < 5) (c' : DenseTreeCert),
+      checkDenseFace (fs.stepQuad v0 v1 v2 v3 j) c' = true →
+      DenseCertificateSound c' →
+      TreeOKGeo mixedSplitStep cgU2 (cgU2 (quadSplitNode v0 v1 v2 v3) j ⟨fs.faces⟩)
+        (fun st' => ∃ s, s.ctx.gdata = ⟨fs.faces⟩ ∧ PathStateValid st0 (toM25PS fs) s ∧
+          faceSplitStep (quadSplitNode v0 v1 v2 v3) j s st') (.terminal dummyTC) := by
+    intro j hj c' hcf ih_j
+    refine TreeOKGeo.terminal (fun st' hgd' ⟨s, _, hpv_s, hfst⟩ => ?_)
+    have hgd_kid : st'.ctx.gdata = ⟨(fs.stepQuad v0 v1 v2 v3 j).faces⟩ := by
+      rw [hgd', hstep_faces j hj]
+    have hpv' : PathStateValid st0 (toM25PS (fs.stepQuad v0 v1 v2 v3 j)) st' := by
+      rw [toM25PS_stepQuad]
+      exact pathStateValid_stepQuad hpv_s hqn_m25 j hj hgd' hfst
+    exact checkedDenseFaceFalse ih_j hpv' hcf
+  have htree := TreeOKGeo.splitQuad_mixed hlpineq h12 h01 h4_12 h4_01 hp12 hp01
+    (acc := fun s => PathStateValid st0 (toM25PS fs) s)
+    (fun s _ hpv_s => quad_y5689_le252' hpv_s h01 h12 h23 h30 hp12 hp01 hf12 ho01 ho12 ho23 ho30)
+    (fun s _ hpv_s => quad_y5689_le252' hpv_s h30 h01 h12 h23 hp01 hp30 hf01 ho30 ho01 ho12 ho23)
+    (hrunKid 0 (by omega) k0 hc0 ih0)
+    (hrunKid 1 (by omega) k1 hc1 ih1)
+    (hrunKid 2 (by omega) k2 hc2 ih2)
+    (hrunKid 3 (by omega) k3 hc3 ih3)
+    (hrunKid 4 (by omega) k4 hc4 ih4)
+  exact treeWalkGeo mixedSplitStep cgU2 htree st hgd hpv
+
+private theorem checkDensePentCertificateFalse (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (v0 v1 v2 v3 v4 : ℕ) (k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10 : DenseTreeCert)
+    (ih0 : DenseCertificateSound k0) (ih1 : DenseCertificateSound k1)
+    (ih2 : DenseCertificateSound k2) (ih3 : DenseCertificateSound k3)
+    (ih4 : DenseCertificateSound k4) (ih5 : DenseCertificateSound k5)
+    (ih6 : DenseCertificateSound k6) (ih7 : DenseCertificateSound k7)
+    (ih8 : DenseCertificateSound k8) (ih9 : DenseCertificateSound k9)
+    (ih10 : DenseCertificateSound k10) :
+    DenseCertificateSound (.pent v0 v1 v2 v3 v4 k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10) := by
+  intro fs dgc dps st0 st hpv hcv _ hchk
+  simp only [checkDenseTreeAux, Bool.and_eq_true] at hchk
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨_, hpn⟩, hc0⟩, hc1⟩, hc2⟩, hc3⟩, hc4⟩, hc5⟩, hc6⟩, hc7⟩, hc8⟩, hc9⟩, hc10⟩ :=
+    hchk
+  have hpn_m25 : Kepler.Text.LP.M25.Fleet.Core.checkPentNode (toM25PS fs) v0 v1 v2 v3 v4 = true :=
+    checkPentNode_eq_m25 fs v0 v1 v2 v3 v4 ▸ hpn
+  have hpn' := hpn_m25
+  unfold Kepler.Text.LP.M25.Fleet.Core.checkPentNode at hpn'
+  simp only [toM25PS, Bool.and_eq_true, Nat.beq_eq, pairEq_iff, inDarts_iff,
+    listOfDartsCore_eq, findFaceDartsCore_eq, prevElCore_eq] at hpn'
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h01, h12⟩, h23⟩, h34⟩, h40⟩,
+    h5_0⟩, h5_1⟩, h5_2⟩, h5_3⟩, h5_4⟩,
+    hp12⟩, hp01⟩, hp40⟩, hp34⟩, hp23⟩,
+    hcut0⟩, hcut1⟩, hcut2⟩, hcut3⟩, hcut4⟩,
+    ho01⟩, ho12⟩, ho23⟩, ho34⟩, ho40⟩ := hpn'
+  obtain ⟨hd02, h4_02, hp02_a, hp02_b, hp02_c⟩ := checkPentCut2_unpack' hcut0
+  obtain ⟨hd13, h4_13, hp13_a, hp13_b, hp13_c⟩ := checkPentCut2_unpack' hcut1
+  obtain ⟨hd24, h4_24, hp24_a, hp24_b, hp24_c⟩ := checkPentCut2_unpack' hcut2
+  obtain ⟨hd30, h4_30, hp30_a, hp30_b, hp30_c⟩ := checkPentCut2_unpack' hcut3
+  obtain ⟨hd41, h4_41, hp41_a, hp41_b, hp41_c⟩ := checkPentCut2_unpack' hcut4
+  have hL : st.ctx.L = fs.faces := hcv.faces_eq
+  have hgd : st.ctx.gdata = ⟨fs.faces⟩ := by
+    change ({ faces := st.ctx.L } : GraphData) = ⟨fs.faces⟩
+    rw [hL]
+  have hstep_faces : ∀ j < 11,
+      cgU2 (pentSplitNode v0 v1 v2 v3 v4) j ⟨fs.faces⟩ = ⟨(fs.stepPent v0 v1 v2 v3 v4 j).faces⟩ :=
+        by
+    intro j hj
+    have hfm : (fs.stepPent v0 v1 v2 v3 v4 j).faces = ((toM25PS fs).stepPent v0 v1 v2 v3 v4
+      j).faces :=
+      congrArg Kepler.Text.LP.M25.Fleet.Core.PathState.faces (toM25PS_stepPent fs v0 v1 v2 v3 v4
+        j)
+    rw [hfm]
+    rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, toM25PS]
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
+    · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
+      Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
+    · omega
+  have hrunKid : ∀ (j : Nat) (hj : j < 11) (c' : DenseTreeCert),
+      checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 j) c' = true →
+      DenseCertificateSound c' →
+      TreeOKGeo mixedSplitStep cgU2 (cgU2 (pentSplitNode v0 v1 v2 v3 v4) j ⟨fs.faces⟩)
+        (fun st' => ∃ s, s.ctx.gdata = ⟨fs.faces⟩ ∧ PathStateValid st0 (toM25PS fs) s ∧
+          faceSplitStep (pentSplitNode v0 v1 v2 v3 v4) j s st') (.terminal dummyTC) := by
+    intro j hj c' hcf ih_j
+    refine TreeOKGeo.terminal (fun st' hgd' ⟨s, _, hpv_s, hfst⟩ => ?_)
+    have hgd_kid : st'.ctx.gdata = ⟨(fs.stepPent v0 v1 v2 v3 v4 j).faces⟩ := by
+      rw [hgd', hstep_faces j hj]
+    have hpv' : PathStateValid st0 (toM25PS (fs.stepPent v0 v1 v2 v3 v4 j)) st' := by
+      rw [toM25PS_stepPent]
+      exact pathStateValid_stepPent hpv_s hpn_m25 j hj hgd' hfst
+    exact checkedDenseFaceFalse ih_j hpv' hcf
+  have htree := TreeOKGeo.splitPentUncond_mixed hlpineq hmain
+    (g := ⟨fs.faces⟩)
+    (acc := fun s => PathStateValid st0 (toM25PS fs) s)
+    (cs := List.replicate 11 (.terminal dummyTC)) (by rfl)
+    h01 h12 h23 h34 h40 h5_0 h5_1 h5_2 h5_3 h5_4 hp12 hp01 hp40 hp34 hp23
+    hd02 h4_02 hp02_a hp02_b hp02_c
+    hd13 h4_13 hp13_a hp13_b hp13_c
+    hd24 h4_24 hp24_a hp24_b hp24_c
+    hd30 h4_30 hp30_a hp30_b hp30_c
+    hd41 h4_41 hp41_a hp41_b hp41_c
+    (fun s _ hpv_s => ⟨hpv_s.oldFace_at_dart ho01, hpv_s.oldFace_at_dart ho12,
+      hpv_s.oldFace_at_dart ho23, hpv_s.oldFace_at_dart ho34, hpv_s.oldFace_at_dart ho40⟩)
+    (fun j hj => by
+      rw [List.get_eq_getElem, List.getElem_replicate]
+      rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k
+      · exact hrunKid 0 (by omega) k0 hc0 ih0
+      · exact hrunKid 1 (by omega) k1 hc1 ih1
+      · exact hrunKid 2 (by omega) k2 hc2 ih2
+      · exact hrunKid 3 (by omega) k3 hc3 ih3
+      · exact hrunKid 4 (by omega) k4 hc4 ih4
+      · exact hrunKid 5 (by omega) k5 hc5 ih5
+      · exact hrunKid 6 (by omega) k6 hc6 ih6
+      · exact hrunKid 7 (by omega) k7 hc7 ih7
+      · exact hrunKid 8 (by omega) k8 hc8 ih8
+      · exact hrunKid 9 (by omega) k9 hc9 ih9
+      · exact hrunKid 10 (by omega) k10 hc10 ih10
+      · simp at hj; omega)
+  exact treeWalkGeo mixedSplitStep cgU2 htree st hgd hpv
+
 theorem checkDenseTreeAux_false (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
     ∀ (cert : DenseTreeCert) (fs : DenseFaceState) (dgc : DenseGraphCache) (dps : DenseDynState)
       (st0 st : LpGeoState),
@@ -1150,177 +1281,11 @@ theorem checkDenseTreeAux_false (hlpineq : LpIneqs) (hmain : lp_main_estimate) :
     intro fs dgc dps st0 st hpv hcv hdv hchk
     exact checkDenseLeaf_sound hlpineq hmain hpv hcv hdv infeas p rows hchk
   | quad v0 v1 v2 v3 k0 k1 k2 k3 k4 ih0 ih1 ih2 ih3 ih4 =>
-    intro fs dgc dps st0 st hpv hcv _ hchk
-    simp only [checkDenseTreeAux, Bool.and_eq_true] at hchk
-    obtain ⟨⟨⟨⟨⟨⟨_, hqn⟩, hc0⟩, hc1⟩, hc2⟩, hc3⟩, hc4⟩ := hchk
-    have hqn_m25 : Kepler.Text.LP.M25.Fleet.Core.checkQuadNode (toM25PS fs) v0 v1 v2 v3 = true :=
-      checkQuadNode_eq_m25 fs v0 v1 v2 v3 ▸ hqn
-    obtain ⟨h01, h12, h23, h30, h4_12, h4_01, hp12, hp01, hp30, hf12, hf01, ho12, ho01, ho23, ho30⟩
-      :=
-      checkQuadNode_unpack' hqn_m25
-    have hL : st.ctx.L = fs.faces := hcv.faces_eq
-    have hgd : st.ctx.gdata = ⟨fs.faces⟩ := by show ({ faces := st.ctx.L } : GraphData) =
-      ⟨fs.faces⟩; rw [hL]
-    have hstep_faces : ∀ j < 5,
-        cgU2 (quadSplitNode v0 v1 v2 v3) j ⟨fs.faces⟩ = ⟨(fs.stepQuad v0 v1 v2 v3 j).faces⟩ := by
-      intro j hj
-      have hfm : (fs.stepQuad v0 v1 v2 v3 j).faces = ((toM25PS fs).stepQuad v0 v1 v2 v3 j).faces :=
-        congrArg Kepler.Text.LP.M25.Fleet.Core.PathState.faces (toM25PS_stepQuad fs v0 v1 v2 v3 j)
-      rw [hfm]
-      rcases j with _ | _ | _ | _ | _ | k
-      · simp [cgU2, u2quadKids, u2splitAt, Kepler.Text.LP.M25.Fleet.Core.PathState.stepQuad,
-        u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2quadKids, u2splitAt, Kepler.Text.LP.M25.Fleet.Core.PathState.stepQuad,
-        u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2quadKids, u2splitAt, Kepler.Text.LP.M25.Fleet.Core.PathState.stepQuad,
-        u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2quadKids, u2splitAt, Kepler.Text.LP.M25.Fleet.Core.PathState.stepQuad,
-        u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2quadKids, u2splitAt, Kepler.Text.LP.M25.Fleet.Core.PathState.stepQuad,
-        toM25PS]
-      · omega
-    have hrunKid : ∀ (j : Nat) (hj : j < 5) (c' : DenseTreeCert),
-        checkDenseFace (fs.stepQuad v0 v1 v2 v3 j) c' = true →
-        (∀ fs' dgc' dps' st0' st', PathStateValid st0' (toM25PS fs') st' →
-          DenseCacheValid st' fs' dgc' → DenseDynValid st' dgc' dps' →
-          checkDenseTreeAux fs' dgc' dps' c' = true → False) →
-        TreeOKGeo mixedSplitStep cgU2 (cgU2 (quadSplitNode v0 v1 v2 v3) j ⟨fs.faces⟩)
-          (fun st' => ∃ s, s.ctx.gdata = ⟨fs.faces⟩ ∧ PathStateValid st0 (toM25PS fs) s ∧
-            faceSplitStep (quadSplitNode v0 v1 v2 v3) j s st') (.terminal dummyTC) := by
-      intro j hj c' hcf ih_j
-      refine TreeOKGeo.terminal (fun st' hgd' ⟨s, _, hpv_s, hfst⟩ => ?_)
-      have hgd_kid : st'.ctx.gdata = ⟨(fs.stepQuad v0 v1 v2 v3 j).faces⟩ := by
-        rw [hgd', hstep_faces j hj]
-      have hpv' : PathStateValid st0 (toM25PS (fs.stepQuad v0 v1 v2 v3 j)) st' := by
-        rw [toM25PS_stepQuad]
-        exact pathStateValid_stepQuad hpv_s hqn_m25 j hj hgd' hfst
-      unfold checkDenseFace at hcf
-      cases hbc : buildDenseCache (fs.stepQuad v0 v1 v2 v3 j) with
-      | none => rw [hbc] at hcf; cases hcf
-      | some dgc' =>
-        rw [hbc] at hcf
-        exact ih_j _ dgc' DenseDynState.empty st0 st' hpv'
-          (buildDenseCache_sound hpv' hbc)
-          (denseDynValid_empty st' dgc') hcf
-    have htree := TreeOKGeo.splitQuad_mixed hlpineq h12 h01 h4_12 h4_01 hp12 hp01
-      (acc := fun s => PathStateValid st0 (toM25PS fs) s)
-      (fun s _ hpv_s => quad_y5689_le252' hpv_s h01 h12 h23 h30 hp12 hp01 hf12 ho01 ho12 ho23 ho30)
-      (fun s _ hpv_s => quad_y5689_le252' hpv_s h30 h01 h12 h23 hp01 hp30 hf01 ho30 ho01 ho12 ho23)
-      (hrunKid 0 (by omega) k0 hc0 ih0)
-      (hrunKid 1 (by omega) k1 hc1 ih1)
-      (hrunKid 2 (by omega) k2 hc2 ih2)
-      (hrunKid 3 (by omega) k3 hc3 ih3)
-      (hrunKid 4 (by omega) k4 hc4 ih4)
-    exact treeWalkGeo mixedSplitStep cgU2 htree st hgd hpv
+    exact checkDenseQuadCertificateFalse hlpineq v0 v1 v2 v3 k0 k1 k2 k3 k4 ih0 ih1 ih2 ih3 ih4
   | pent v0 v1 v2 v3 v4 k0 k1 k2 k3 k4 k5 k6 k7 k8 k9 k10 ih0 ih1 ih2 ih3 ih4 ih5 ih6 ih7 ih8 ih9
     ih10 =>
-    intro fs dgc dps st0 st hpv hcv _ hchk
-    simp only [checkDenseTreeAux, Bool.and_eq_true] at hchk
-    obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨_, hpn⟩, hc0⟩, hc1⟩, hc2⟩, hc3⟩, hc4⟩, hc5⟩, hc6⟩, hc7⟩, hc8⟩, hc9⟩, hc10⟩ :=
-      hchk
-    have hpn_m25 : Kepler.Text.LP.M25.Fleet.Core.checkPentNode (toM25PS fs) v0 v1 v2 v3 v4 = true :=
-      checkPentNode_eq_m25 fs v0 v1 v2 v3 v4 ▸ hpn
-    have hpn' := hpn_m25
-    unfold Kepler.Text.LP.M25.Fleet.Core.checkPentNode at hpn'
-    simp only [toM25PS, Bool.and_eq_true, Nat.beq_eq, pairEq_iff, inDarts_iff,
-      listOfDartsCore_eq, findFaceDartsCore_eq, prevElCore_eq] at hpn'
-    obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h01, h12⟩, h23⟩, h34⟩, h40⟩,
-      h5_0⟩, h5_1⟩, h5_2⟩, h5_3⟩, h5_4⟩,
-      hp12⟩, hp01⟩, hp40⟩, hp34⟩, hp23⟩,
-      hcut0⟩, hcut1⟩, hcut2⟩, hcut3⟩, hcut4⟩,
-      ho01⟩, ho12⟩, ho23⟩, ho34⟩, ho40⟩ := hpn'
-    obtain ⟨hd02, h4_02, hp02_a, hp02_b, hp02_c⟩ := checkPentCut2_unpack' hcut0
-    obtain ⟨hd13, h4_13, hp13_a, hp13_b, hp13_c⟩ := checkPentCut2_unpack' hcut1
-    obtain ⟨hd24, h4_24, hp24_a, hp24_b, hp24_c⟩ := checkPentCut2_unpack' hcut2
-    obtain ⟨hd30, h4_30, hp30_a, hp30_b, hp30_c⟩ := checkPentCut2_unpack' hcut3
-    obtain ⟨hd41, h4_41, hp41_a, hp41_b, hp41_c⟩ := checkPentCut2_unpack' hcut4
-    have hL : st.ctx.L = fs.faces := hcv.faces_eq
-    have hgd : st.ctx.gdata = ⟨fs.faces⟩ := by show ({ faces := st.ctx.L } : GraphData) =
-      ⟨fs.faces⟩; rw [hL]
-    have hstep_faces : ∀ j < 11,
-        cgU2 (pentSplitNode v0 v1 v2 v3 v4) j ⟨fs.faces⟩ = ⟨(fs.stepPent v0 v1 v2 v3 v4 j).faces⟩ :=
-          by
-      intro j hj
-      have hfm : (fs.stepPent v0 v1 v2 v3 v4 j).faces = ((toM25PS fs).stepPent v0 v1 v2 v3 v4
-        j).faces :=
-        congrArg Kepler.Text.LP.M25.Fleet.Core.PathState.faces (toM25PS_stepPent fs v0 v1 v2 v3 v4
-          j)
-      rw [hfm]
-      rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, toM25PS]
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
-      · simp [cgU2, u2pentKids, u2splitDarts, u2rotL, u2splitAt,
-        Kepler.Text.LP.M25.Fleet.Core.PathState.stepPent, u2splitFacesAtCore_eq, toM25PS]
-      · omega
-    have hrunKid : ∀ (j : Nat) (hj : j < 11) (c' : DenseTreeCert),
-        checkDenseFace (fs.stepPent v0 v1 v2 v3 v4 j) c' = true →
-        (∀ fs' dgc' dps' st0' st', PathStateValid st0' (toM25PS fs') st' →
-          DenseCacheValid st' fs' dgc' → DenseDynValid st' dgc' dps' →
-          checkDenseTreeAux fs' dgc' dps' c' = true → False) →
-        TreeOKGeo mixedSplitStep cgU2 (cgU2 (pentSplitNode v0 v1 v2 v3 v4) j ⟨fs.faces⟩)
-          (fun st' => ∃ s, s.ctx.gdata = ⟨fs.faces⟩ ∧ PathStateValid st0 (toM25PS fs) s ∧
-            faceSplitStep (pentSplitNode v0 v1 v2 v3 v4) j s st') (.terminal dummyTC) := by
-      intro j hj c' hcf ih_j
-      refine TreeOKGeo.terminal (fun st' hgd' ⟨s, _, hpv_s, hfst⟩ => ?_)
-      have hgd_kid : st'.ctx.gdata = ⟨(fs.stepPent v0 v1 v2 v3 v4 j).faces⟩ := by
-        rw [hgd', hstep_faces j hj]
-      have hpv' : PathStateValid st0 (toM25PS (fs.stepPent v0 v1 v2 v3 v4 j)) st' := by
-        rw [toM25PS_stepPent]
-        exact pathStateValid_stepPent hpv_s hpn_m25 j hj hgd' hfst
-      unfold checkDenseFace at hcf
-      cases hbc : buildDenseCache (fs.stepPent v0 v1 v2 v3 v4 j) with
-      | none => rw [hbc] at hcf; cases hcf
-      | some dgc' =>
-        rw [hbc] at hcf
-        exact ih_j _ dgc' DenseDynState.empty st0 st' hpv'
-          (buildDenseCache_sound hpv' hbc)
-          (denseDynValid_empty st' dgc') hcf
-    have htree := TreeOKGeo.splitPentUncond_mixed hlpineq hmain
-      (g := ⟨fs.faces⟩)
-      (acc := fun s => PathStateValid st0 (toM25PS fs) s)
-      (cs := List.replicate 11 (.terminal dummyTC)) (by rfl)
-      h01 h12 h23 h34 h40 h5_0 h5_1 h5_2 h5_3 h5_4 hp12 hp01 hp40 hp34 hp23
-      hd02 h4_02 hp02_a hp02_b hp02_c
-      hd13 h4_13 hp13_a hp13_b hp13_c
-      hd24 h4_24 hp24_a hp24_b hp24_c
-      hd30 h4_30 hp30_a hp30_b hp30_c
-      hd41 h4_41 hp41_a hp41_b hp41_c
-      (fun s _ hpv_s => ⟨hpv_s.oldFace_at_dart ho01, hpv_s.oldFace_at_dart ho12,
-        hpv_s.oldFace_at_dart ho23, hpv_s.oldFace_at_dart ho34, hpv_s.oldFace_at_dart ho40⟩)
-      (fun j hj => by
-        rw [List.get_eq_getElem, List.getElem_replicate]
-        rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k
-        · exact hrunKid 0 (by omega) k0 hc0 ih0
-        · exact hrunKid 1 (by omega) k1 hc1 ih1
-        · exact hrunKid 2 (by omega) k2 hc2 ih2
-        · exact hrunKid 3 (by omega) k3 hc3 ih3
-        · exact hrunKid 4 (by omega) k4 hc4 ih4
-        · exact hrunKid 5 (by omega) k5 hc5 ih5
-        · exact hrunKid 6 (by omega) k6 hc6 ih6
-        · exact hrunKid 7 (by omega) k7 hc7 ih7
-        · exact hrunKid 8 (by omega) k8 hc8 ih8
-        · exact hrunKid 9 (by omega) k9 hc9 ih9
-        · exact hrunKid 10 (by omega) k10 hc10 ih10
-        · simp at hj; omega)
-    exact treeWalkGeo mixedSplitStep cgU2 htree st hgd hpv
+    exact checkDensePentCertificateFalse hlpineq hmain v0 v1 v2 v3 v4 k0 k1 k2 k3 k4 k5 k6 k7 k8
+      k9 k10 ih0 ih1 ih2 ih3 ih4 ih5 ih6 ih7 ih8 ih9 ih10
   | tri v0 v1 v2 k0 k1 ih0 ih1 =>
     intro fs dgc dps st0 st hpv hcv hdv hchk
     unfold checkDenseTreeAux at hchk
