@@ -100,7 +100,8 @@ theorem along_adjoint (u : Direction) (z w : CubicalCell4) :
   intro j _
   ring
 
-private theorem block_product (u v : Direction) (z : UniformCell2) :
+/-- Product of two spin blocks in the cubical coordinate convention. -/
+theorem block_product (u v : Direction) (z : UniformCell2) :
     block u (block v z) = fun j =>
       (u.dot v : ℂ) / 4 * z j + I / 2 * block (u.cross v) z j := by
   funext j

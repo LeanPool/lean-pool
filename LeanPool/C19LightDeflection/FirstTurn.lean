@@ -29,7 +29,8 @@ theorem pullLaw (t : Starting q j s u) (hb : Bath (Stage2.history s)) (hd : rise
   have eq : same (q 2) (Stage2.history s 2) i := endpointQuiet t hb hd
   have left := firstMatter t hb l hl
   have zero := (hb.axis 2 l).2.2.1
-  simp [pullC,pullP,W,adj,wedge,eq.1,eq.2,left,zero,yc,yp,matter2,reg2,
+  simp [pullC,pullP,adj_formula,wedge,eq.1,eq.2,left,zero,yc,yp,matter2,
+    reg2,
     (hb.axis 2 l).2.2.2]
   ring_nf
   trivial
@@ -854,7 +855,7 @@ theorem restOfPlane (a : Launch) (e : ℝ) {A : Patch} {j : CubicSite} (h : isol
         (hb.axis 1 (nb i d))
       rw [current,quiet (q:=q) (n:=0) m,quiet (q:=q) (n:=0) l]; ring
     · rw [current,quiet (q:=q) (n:=1) now]
-      simp [feed,pullC,pullP,adj,W,wedge,(no d).1,(no d).2,dotR]
+      simp [feed,pullC,pullP,adj_formula,wedge,(no d).1,(no d).2,dotR]
   rw [transverseOnly,window]
   apply Finset.sum_eq_zero
   intro n hn
