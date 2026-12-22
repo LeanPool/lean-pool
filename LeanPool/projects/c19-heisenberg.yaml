@@ -1,0 +1,48 @@
+slug: c19-heisenberg
+title: Sharp long-wave uncertainty on the C19 lattice
+summary: A local phase-current identity and invariance under constant field offsets identify a unique
+  complex momentum operator on the infinite C19 lattice. A centered commutator estimate gives a state-dependent
+  uncertainty inequality for four-component fields. Weighted binomial envelopes applied to the spectral
+  rest spinor give actual spread products converging to one half. The result concerns a spatial observable
+  at one instant and assumes no probability postulate.
+branch: mathematical physics
+entry_module: LeanPool.C19Heisenberg
+authors:
+- G. D. Partin
+source:
+  title: LeanHeisenbergDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/leanheisenbergderivation/tree/2a47943df4a08d96b7f576be3936fb00bf2bd116
+  github_repo: gpartin/leanheisenbergderivation
+  commit: 2a47943df4a08d96b7f576be3936fb00bf2bd116
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local
+  port.
+main_declarations:
+- C19Heisenberg.unique_gain
+- C19Heisenberg.four_component
+- C19Heisenberg.optimal
+- C19Heisenberg.dirac_sharp
+main_results:
+- declaration: C19Heisenberg.unique_gain
+  informal: A unit phase ramp, invariance under constant offsets and the native current law determine
+    both the conversion factor and the readout.
+- declaration: C19Heisenberg.four_component
+  informal: A nonzero four-component field with finite support, including its halo in the window,
+    obeys the corrected uncertainty bound with one common normalization.
+- declaration: C19Heisenberg.optimal
+  informal: One half is the greatest asymptotic lower bound for normalized scalar packets whose squared
+    neighbor differences tend to zero.
+- declaration: C19Heisenberg.dirac_sharp
+  informal: For any nonzero polarization of the free rest mode, the finite bound and actual product
+    both tend to one half on widening binomial envelopes.
+tags:
+- mathematical-physics
+- uncertainty-principle
+- lattice-waves
+msc:
+- 81P15
+- 39A14
