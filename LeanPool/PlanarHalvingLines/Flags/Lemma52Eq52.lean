@@ -249,26 +249,26 @@ theorem prob_le {p : ℝ} (h4 : Prop_eq2_1 p) {q : ℝ} (hq : p < q) (hq0 : 0 < 
     have h2N : (0 : ℝ) ≤ 2 * N := by positivity
     nlinarith
   have h7 : (Big.card : ℝ) * ((F.c : ℝ) / 2) ^ q ≤ C * (N * F.r I U) ^ q := by
-    have hJI : ∀ t : {t // t ∈ Big}, F.itv t.1 ⊆ I := fun t => by
-      have := (Finset.mem_filter.mp (Finset.mem_filter.mp t.2).1).2
+    have hJI : ∀ t : {t // t ∈ Big}, F.itv t.val ⊆ I := fun t => by
+      have := (Finset.mem_filter.mp (Finset.mem_filter.mp t.property).1).2
       exact Set.Ioo_subset_Icc_self.trans this
-    have htm : ∀ t : {t // t ∈ Big}, t.1 < F.m := fun t =>
-      Finset.mem_range.mp (Finset.mem_filter.mp (Finset.mem_filter.mp t.2).1).1
-    have hdisj : Pairwise fun (t t' : {t // t ∈ Big}) => Disjoint (F.itv t.1) (F.itv t'.1) :=
+    have htm : ∀ t : {t // t ∈ Big}, t.val < F.m := fun t =>
+      Finset.mem_range.mp (Finset.mem_filter.mp (Finset.mem_filter.mp t.property).1).1
+    have hdisj : Pairwise fun (t t' : {t // t ∈ Big}) => Disjoint (F.itv t.val) (F.itv t'.val) :=
       fun t t' h => F.itv_disjoint (htm t) (htm t') (fun e => h (Subtype.ext e))
-    have hX := hC F.toStepSys U I hI {t // t ∈ Big} (fun t => F.itv t.1)
+    have hX := hC F.toStepSys U I hI {t // t ∈ Big} (fun t => F.itv t.val)
       (fun _ => Set.ordConnected_Ioo) hJI hdisj
-    have hlow : ∀ t : {t // t ∈ Big}, (F.c : ℝ) / 2 ≤ F.Xc (F.itv t.1) U := by
+    have hlow : ∀ t : {t // t ∈ Big}, (F.c : ℝ) / 2 ≤ F.Xc (F.itv t.val) U := by
       intro t
-      have hb := (Finset.mem_filter.mp t.2).2.1
+      have hb := (Finset.mem_filter.mp t.property).2.1
       have hsub := Finset.card_le_card (F.L_inter_sub_active (htm t) U)
-      have : (F.c : ℝ) ≤ 2 * (F.L t.1 ∩ U).card := by exact_mod_cast hb
-      have : ((F.L t.1 ∩ U).card : ℝ) ≤ (F.active (F.itv t.1) ∩ U).card := by exact_mod_cast hsub
+      have : (F.c : ℝ) ≤ 2 * (F.L t.val ∩ U).card := by exact_mod_cast hb
+      have : ((F.L t.val ∩ U).card : ℝ) ≤ (F.active (F.itv t.val) ∩ U).card := by exact_mod_cast hsub
       unfold StepSys.Xc
-      have : (0 : ℝ) ≤ (F.crossSteps (F.itv t.1) U).card := Nat.cast_nonneg _
+      have : (0 : ℝ) ≤ (F.crossSteps (F.itv t.val) U).card := Nat.cast_nonneg _
       linarith
     have hsum : (Big.card : ℝ) * ((F.c : ℝ) / 2) ^ q ≤ ∑ t : {t // t ∈ Big},
-        F.Xc (F.itv t.1) U ^ q := by
+        F.Xc (F.itv t.val) U ^ q := by
       calc (Big.card : ℝ) * ((F.c : ℝ) / 2) ^ q = ∑ _t : {t // t ∈ Big}, ((F.c : ℝ) / 2) ^ q := by
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul]
         _ ≤ _ := Finset.sum_le_sum fun t _ =>
