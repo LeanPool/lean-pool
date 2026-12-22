@@ -196,7 +196,7 @@ private theorem thirty_le_natCard_edges {X : Set E}
 symmetric polytope in a four-dimensional space with twelve vertices and twelve facets has more
 than `81` nonempty faces. -/
 theorem CentralAt.eighty_one_lt_faceCount_of_ncard_eq_twelve_of_natCard_facets_eq_twelve
-    [FiniteDimensional ℝ E] {X : Set E}
+    {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h4 : finrank ℝ E = 4)
     (hn : (extremePoints ℝ X).ncard = 12) (hm : Nat.card {G : Face X // G.rank = 4} = 12) :
     81 < faceCount X := by

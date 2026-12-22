@@ -424,6 +424,7 @@ section Polar
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {P : Set E}
 
+omit [FiniteDimensional ℝ E] in
 /-- A centred full-dimensional five-polytope and its polar both have dimension `5`, the polar is a
 polytope centred at `0`, and `0` is a core point of `P`. -/
 private theorem setup (hP : PolytopeSet P) (hfull : FullDim P) (hc : CentralAt 0 P)

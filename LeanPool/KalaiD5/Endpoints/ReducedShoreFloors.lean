@@ -44,7 +44,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 namespace CentralAt
 
 /-- A facet of rank `5` of an eighteen-vertex shore with nine vertices is full. -/
-private theorem isFullFacet_of_ncard_eq_nine [FiniteDimensional ℝ E] {X : Set E}
+private theorem isFullFacet_of_ncard_eq_nine {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (h9 : (extremePoints ℝ (F : Set E)).ncard = 9) : IsFullFacet F :=
@@ -53,7 +53,7 @@ private theorem isFullFacet_of_ncard_eq_nine [FiniteDimensional ℝ E] {X : Set 
 /-- **Reduced type floors (a)**: on a full-dimensional polytope centred at `0`
 in a five-dimensional space with `18` vertices, a facet of type `D = Δ₂ × Δ₂` forces `f₁ ≥ 72`.
 The facet has nine vertices (`CombEquiv.signature_typeD`), hence is full. -/
-theorem seventy_two_le_fv_two_of_typeD_of_eighteen [FiniteDimensional ℝ E] {X : Set E}
+theorem seventy_two_le_fv_two_of_typeD_of_eighteen {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hD : CombEquiv (F : Set E) (simplexModel 2 ×ˢ simplexModel 2)) : 72 ≤ fv X 2 := by

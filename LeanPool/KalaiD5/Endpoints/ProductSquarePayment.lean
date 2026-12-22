@@ -127,6 +127,7 @@ private theorem not_isTypeDPair_of_isSourcePair (hX : PolytopeSet X) {π : Antip
 
 variable [FiniteDimensional ℝ E]
 
+omit [FiniteDimensional ℝ E] in
 /-- **D square payment (a)**: let `X` be a full-dimensional polytope in a five-dimensional
 space, centred at `0` and centrally symmetric, with at most `20` vertices. If two different facets
 `F` and `G` of type `D = Δ₂ × Δ₂` contain a common square `C` (a face of rank `3` with four
@@ -169,6 +170,7 @@ theorem exists_ridge_eq_inter_of_combEquiv_D_of_square
   rw [ncard_union_eq hdisj (hfin R) (hfin C), h6 R hR hRF, hC4, h9] at hle
   omega
 
+omit [FiniteDimensional ℝ E] in
 /-- **D square payment (b)**: with `X` as in (a), a nontriangular square `C` (a face of rank
 `3` with four vertices, not in exactly three facets) lies in at most two facets of type `D`.
 
@@ -220,6 +222,7 @@ theorem natCard_typeD_facets_le_two
 
 /-! ### (c): the payment -/
 
+omit [FiniteDimensional ℝ E] in
 /-- D square payment (b), the orbit form: a nontriangular square orbit `σ` is contained in at
 most two pairs of a set `𝒟` of `D` nodes. Each such pair has a facet containing the lift
 `Quotient.out σ` (the facet or its negative), of type `D`, and the pair is the pair of that facet;
@@ -323,6 +326,7 @@ theorem sum_simpleRidgeCount_div_two_le_polygonDefect
 
 /-! ### (d) and (e) -/
 
+omit [FiniteDimensional ℝ E] in
 /-- D square payment (d), the ridge of a prism neighbour: for a facet `F` of type `D` and a
 facet `G ∉ {F, -F}` with at least nine vertices or of type `A`, some ridge `R ≤ F` has its
 neighbour in `{G, -G}`. `F ∩ G` or `F ∩ -G` is a ridge
@@ -349,6 +353,7 @@ private theorem exists_ridge_of_prism_neighbour (hX : PolytopeSet X) (hfull : Fu
       (hF.trans h5.symm) (by rw [hR, h5]) hRF (hG.trans h5.symm) (hN.trans h5.symm) hRN hNF hGF'
       hRe.symm, neg_neg]
 
+omit [FiniteDimensional ℝ E] in
 /-- D square payment (d), `t(F) ≥ (d - 1) + A` for a facet `F` of type `D`. Every `D` node
 other than `{F, -F}` and every `A` node `π'` has a representative `G ∉ {F, -F}`; the ridge `R` of
 `exists_ridge_of_prism_neighbour` has its neighbour in `π'`, simple by

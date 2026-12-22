@@ -57,6 +57,7 @@ section Polar
 
 variable [FiniteDimensional ℝ E]
 
+omit [FiniteDimensional ℝ E] in
 /-- The translate `X - c` of a polytope has the polytope polar `Q`, whose span has the dimension of
 the dual space. -/
 private theorem polytopeSet_polar_sub (hX : PolytopeSet X) {c : E}

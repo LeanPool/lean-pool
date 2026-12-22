@@ -113,7 +113,7 @@ private theorem finrank_vectorSpan_eq_five {X : Set E} (hfull : FullDim X)
 /-- **No antipodal pair in the support** (triangle support (b)). If exactly three
 facets of a centred five-polytope contain a face `C` of rank `3`, the vertices `W` of any three
 ridges `R₁, R₂, R₃ ⊇ C` contain no antipodal pair: `W` and `-W` are disjoint. -/
-theorem disjoint_neg_of_natCard_facets_eq_three [FiniteDimensional ℝ E] {X : Set E}
+theorem disjoint_neg_of_natCard_facets_eq_three {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     {C : Face X} (hC : C.rank = 3) (hq : Nat.card {H : Face X // C ≤ H ∧ H.rank = 5} = 3)
     {R₁ R₂ R₃ : Face X} (h₁ : C ≤ R₁) (h₂ : C ≤ R₂) (h₃ : C ≤ R₃) (r₁ : R₁.rank = 4)
@@ -150,7 +150,7 @@ theorem disjoint_neg_of_natCard_facets_eq_three [FiniteDimensional ℝ E] {X : S
 /-- **The support bound** (triangle support (c)). In the situation of
 `disjoint_neg_of_natCard_facets_eq_three`, for three distinct ridges `R₁, R₂, R₃` above `C`,
 `2 (f₀ R₁ + f₀ R₂ + f₀ R₃ - 2 f₀ C) ≤ f₀ X`. -/
-theorem two_mul_sum_ncard_ridges_sub_le [FiniteDimensional ℝ E] {X : Set E}
+theorem two_mul_sum_ncard_ridges_sub_le {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     {C : Face X} (hC : C.rank = 3) (hq : Nat.card {H : Face X // C ≤ H ∧ H.rank = 5} = 3)
     {R₁ R₂ R₃ : Face X} (h₁ : C ≤ R₁) (h₂ : C ≤ R₂) (h₃ : C ≤ R₃) (r₁ : R₁.rank = 4)
@@ -197,7 +197,7 @@ private theorem ncard_extremePoints_lt_of_lt {X : Set E} (hX : PolytopeSet X) {C
 /-- **Two five-vertex ridges** (triangle support (d)). In the situation of
 `two_mul_sum_ncard_ridges_sub_le`, if `X` has sixteen vertices and `C` is a square, then two of the
 three distinct ridges `R₁, R₂, R₃` above `C` have exactly five vertices. -/
-theorem ncard_extremePoints_ridges_eq_five_of_square [FiniteDimensional ℝ E] {X : Set E}
+theorem ncard_extremePoints_ridges_eq_five_of_square {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     {C : Face X} (hC : C.rank = 3) (hq : Nat.card {H : Face X // C ≤ H ∧ H.rank = 5} = 3)
     {R₁ R₂ R₃ : Face X} (h₁ : C ≤ R₁) (h₂ : C ≤ R₂) (h₃ : C ≤ R₃) (r₁ : R₁.rank = 4)
@@ -234,7 +234,7 @@ private theorem natCard_rank_three_eq_five_of_ridge {X : Set E} (hX : PolytopeSe
 /-- **A QQ square at a triangular link** (triangle support (e)). If exactly three
 facets of a centred five-polytope `X` with sixteen vertices contain a square `C`, then `C` is a QQ
 square of some facet `H` of `X`. -/
-theorem exists_isQQSquare_of_natCard_facets_eq_three [FiniteDimensional ℝ E] {X : Set E}
+theorem exists_isQQSquare_of_natCard_facets_eq_three {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     {C : Face X} (hC : C.rank = 3) (hq : Nat.card {H : Face X // C ≤ H ∧ H.rank = 5} = 3)
     (h16 : (extremePoints ℝ X).ncard = 16) (hC4 : (extremePoints ℝ (C : Set E)).ncard = 4) :

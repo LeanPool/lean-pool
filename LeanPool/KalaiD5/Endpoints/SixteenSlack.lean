@@ -144,7 +144,7 @@ five-dimensional polytope `X` with sixteen vertices and no full facet of type `�
 `F` of charge `u ≤ 1` has square cost `3` if `v = 0` and `0` otherwise. Indeed `0 ≤ u`, `v ≤ 3`
 (`two_mul_ncard_extremePoints_le_of_isFaceOf`) and `v ≤ 2u`
 (`vertexSurplus_le_or_isFullFacet_of_ncard_eq_sixteen`), so `u = 0 ↔ v = 0`. -/
-private theorem squareCost_eq_of_charge_lt_two [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem squareCost_eq_of_charge_lt_two (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h16 : (extremePoints ℝ X).ncard = 16)
     (hA : ∀ F : Face X, IsFullFacet F → ¬ CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1))
@@ -181,7 +181,7 @@ private theorem squareCost_eq_of_charge_lt_two [FiniteDimensional ℝ E] (hX : P
 vertices and no full facet of type `Δ₃ × Δ₁`, then `Σ_{X/±} κ = 3 σ + K_high`, where `σ` is the
 number of nodes `{F, -F}` with `v = 0` (the simplex nodes) and `K_high` is the sum of `κ` over the
 nodes of charge `u ≥ 2`. -/
-theorem finsum_pairLift_squareCost_eq_of_ncard_eq_sixteen [FiniteDimensional ℝ E]
+theorem finsum_pairLift_squareCost_eq_of_ncard_eq_sixteen
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h16 : (extremePoints ℝ X).ncard = 16)
     (hA : ∀ F : Face X, IsFullFacet F → ¬ CombEquiv (F : Set E) (simplexModel 3 ×ˢ
@@ -256,7 +256,7 @@ theorem sixteen_slack [FiniteDimensional ℝ E]
 five-dimensional polytope `X` with sixteen vertices and no full pyramid facet, a facet `F` of
 charge `u ≥ 2` has square cost `κ ≥ 0`. A facet has `f₀(F) ≤ 8`, so `v ≤ 3`; if `v = 3` then
 `2 f₀(F) = 16 = f₀(X)` and `F` is full, hence not a pyramid. -/
-theorem squareCost_nonneg_of_ncard_eq_sixteen [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem squareCost_nonneg_of_ncard_eq_sixteen (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h16 : (extremePoints ℝ X).ncard = 16)
     (hpyr : ∀ F : Face X, IsFullFacet F → ∀ (R : Set E) (a : E), ¬ IsPyramid (F : Set E) R a)
@@ -281,7 +281,7 @@ theorem squareCost_nonneg_of_ncard_eq_sixteen [FiniteDimensional ℝ E] (hX : Po
 
 /-- The square cost is nonnegative at every high node of a sixteen-vertex shore without full
 pyramid facets. -/
-private theorem pairLift_squareCost_nonneg [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem pairLift_squareCost_nonneg (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h16 : (extremePoints ℝ X).ncard = 16)
     (hpyr : ∀ F : Face X, IsFullFacet F → ∀ (R : Set E) (a : E), ¬ IsPyramid (F : Set E) R a)
@@ -291,7 +291,7 @@ private theorem pairLift_squareCost_nonneg [FiniteDimensional ℝ E] (hX : Polyt
   | h G => exact squareCost_nonneg_of_ncard_eq_sixteen hX hfull hc h5 h16 hpyr G.2 hπ
 
 /-- `K_high ≥ 0` for a sixteen-vertex shore without full pyramid facets. -/
-private theorem K_high_nonneg [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem K_high_nonneg (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h16 : (extremePoints ℝ X).ncard = 16)
     (hpyr : ∀ F : Face X, IsFullFacet F → ∀ (R : Set E) (a : E), ¬ IsPyramid (F : Set E) R a) :

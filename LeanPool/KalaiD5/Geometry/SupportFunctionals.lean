@@ -311,7 +311,7 @@ private theorem PolytopeSet.span_extremePoints_eq_top (hP : PolytopeSet P)
 
 /-- A centrally symmetric full-dimensional polytope in a space of dimension `d` has at least `2 d`
 vertices (the vertices are symmetric and span). -/
-theorem CentralAt.two_mul_finrank_le_ncard_extremePoints [FiniteDimensional ℝ E]
+theorem CentralAt.two_mul_finrank_le_ncard_extremePoints
     (hP : PolytopeSet P) (hfull : FullDim P) (hc : CentralAt 0 P) :
     2 * finrank ℝ E ≤ (Set.extremePoints ℝ P).ncard := by
   have h0 := hc.core_zero hP hfull

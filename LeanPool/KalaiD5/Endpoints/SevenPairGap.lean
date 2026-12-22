@@ -189,6 +189,7 @@ private theorem toricG2_eq_zero_of_facetSurplus_eq_one {F : Set E} (hFP : Polyto
   exact hpyr.toricG2_eq_zero h4
 
 include hX hfull hc h5 h14 hF hpyr in
+omit [FiniteDimensional ℝ E] in
 /-- **Seven local gap (c)**, equality form: `v + g ≤ e` for a facet `F` of `X`, assuming
 that no full facet of `X` is a pyramid. This is the sibling of
 `vertexSurplus_add_toricG2_le_facetSurplus_of_ncard_eq_fourteen` with `s(X) ≤ 239` replaced by
@@ -253,6 +254,7 @@ theorem ncard_extremePoints_ridge_le_five_of_isFullFacet (hfF : IsFullFacet F)
     (noFullPyramid_of_faceCount_le_239 hX hfull hc h5 h239) hfF hG
 
 include hX hfull hc h5 h14 hF hpyr in
+omit [FiniteDimensional ℝ E] in
 /-- **Seven local gap (d)**, third clause, equality form: a full facet `F` of `X` has exactly
 `4 - (e - v - g)` omitted pairs, assuming that no full facet of `X` is a pyramid. Sibling of
 `ncard_omittedPairs_of_isFullFacet` with `s(X) ≤ 239` replaced by `hpyr`
@@ -275,6 +277,7 @@ theorem ncard_omittedPairs_of_isFullFacet (hfF : IsFullFacet F) :
     (noFullPyramid_of_faceCount_le_239 hX hfull hc h5 h239) hfF
 
 include hX hfull hc h5 h14 hF hpyr in
+omit [FiniteDimensional ℝ E] in
 /-- **Seven local gap (e)**, equality form: for a full facet `F` of `X` with `e = v + g`,
 assuming that no full facet of `X` is a pyramid, `F` has four omitted pairs by (d), and its
 omitted-pair graph is `P₃ ⊔ K₂ ⊔ K₂` or `P₃ ⊔ P₃ ⊔ K₁` (two omission count (e)): the vertices

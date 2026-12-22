@@ -163,7 +163,7 @@ theorem exists_source_of_twenty_eighteen [FiniteDimensional ℝ E] {X : Set E}
 /-- **Receivers off star**: if every facet has charge at most `3` and `F₀` is a source that
 selects a `K₄`, no node of the star of `F₀` receives a nontetrahedral ridge of a facet `F` whose
 node lies off that star. -/
-theorem ridgeReceivers_subset_compl_star [FiniteDimensional ℝ E] {X : Set E}
+theorem ridgeReceivers_subset_compl_star {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F₀ : Face X} (hF₀ : F₀.rank = 5)
     (hA : CombEquiv (F₀ : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F₀)

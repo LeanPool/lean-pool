@@ -145,6 +145,7 @@ private theorem polytopeSet_sub (hP : PolytopeSet P) (c : E) :
     PolytopeSet ((fun y ↦ y - c) '' P) :=
   hP.image (AffineEquiv.vaddConst ℝ c).symm.toAffineMap
 
+omit [FiniteDimensional ℝ E] in
 /-- `Q = (P - c)°` is a polytope. -/
 private theorem polytopeSet_polar_sub (hP : PolytopeSet P) {c : E}
     (hc : ∀ x : E, ∃ t : ℝ, 0 < t ∧ c + t • x ∈ P) :

@@ -45,7 +45,7 @@ graph with `S` the set of source pairs: (`hdeg`) a source pair has four prism ne
 four vertices (`CombEquiv.typeA_tetrahedra` (a)), and the tetrahedral neighbour across `T`
 (`existsUnique_ridge_neighbour`) is a new, non-adjacent node with no common prism neighbour if it is
 a source (`mk_ne_and_not_isPrismAdjacent_of_tetraRidge`, `not_isPrismAdjacent_of_tetraRidge`). -/
-theorem source_capacity [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull : FullDim X)
+theorem source_capacity (hX : PolytopeSet X) (hfull : FullDim X)
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (h18 : (extremePoints ℝ X).ncard = 18)
     (ht : Nat.card (AntipodalPairs X 5) ≤ 10) (hA : ∃ π : AntipodalPairs X 5, IsSourcePair π) :
     (Nat.card {π : AntipodalPairs X 5 // IsSourcePair π} : ℤ) ≤

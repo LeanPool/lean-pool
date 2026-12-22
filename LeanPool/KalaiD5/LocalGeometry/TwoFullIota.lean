@@ -109,7 +109,7 @@ private theorem ncard_extremePoints_inter_sub_self_le_two {T D : Set E} (hT : Po
 preimage of `D` under the inclusion of `W = vectorSpan ℝ D` is a full-dimensional polytope in `W`,
 centred at `0`, with as many vertices as `D` (`CentralAt.two_mul_finrank_le_ncard_extremePoints`
 in `W`). -/
-theorem CentralAt.two_mul_finrank_vectorSpan_le_ncard_extremePoints [FiniteDimensional ℝ E]
+theorem CentralAt.two_mul_finrank_vectorSpan_le_ncard_extremePoints
     {D : Set E} (hD : PolytopeSet D) (hc : CentralAt 0 D) (h0 : (0 : E) ∈ D) :
     2 * finrank ℝ (vectorSpan ℝ D) ≤ (extremePoints ℝ D).ncard := by
   set W := vectorSpan ℝ D

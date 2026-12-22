@@ -153,7 +153,7 @@ theorem polytopeSet_setOf_le_one {V : Set E} (hV : V.Finite)
   exact Subset.antisymm hsub (convexHull_min (fun ℓ hℓ ↦ hℓ.1) (convex_polar V))
 
 /-- The polar of a polytope with core point `0` is a polytope. -/
-theorem PolytopeSet.polytopeSet_polar [FiniteDimensional ℝ E] {X : Set E} (hX : PolytopeSet X)
+theorem PolytopeSet.polytopeSet_polar {X : Set E} (hX : PolytopeSet X)
     (h0 : ∀ x : E, ∃ t : ℝ, 0 < t ∧ t • x ∈ X) : PolytopeSet (polar X) := by
   have hQ : polar X = {ℓ : Module.Dual ℝ E | ∀ v ∈ Set.extremePoints ℝ X, ℓ v ≤ 1} :=
     hX.polar_eq

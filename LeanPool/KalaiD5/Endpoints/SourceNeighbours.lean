@@ -121,6 +121,7 @@ private theorem natCard_ofFace (F : Face X) {p : Face X → Prop} {q : Face (F :
   obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq F K.1 (hp K.1 K.2)
   exact ⟨⟨K', (hpq K').2 (hK' ▸ K.2)⟩, Subtype.ext hK'⟩
 
+omit [FiniteDimensional ℝ E] in
 /-- **Source supports (c)**: for two distinct ridges `R ≠ R'` of the source `F` with six
 vertices and their targets `G, G'`, each of `G ∩ G'`, `G ∩ -G'`, `-G ∩ G'`, `-G ∩ -G'` has at most
 five vertices, by `ncard_extremePoints_inter_ridgeNeighbours` and its signed version. -/
@@ -154,6 +155,7 @@ private theorem ncard_extremePoints_le_five (hX : PolytopeSet X) (hfull : FullDi
       extremePoints_neg, Set.ncard_neg]
     omega
 
+omit [FiniteDimensional ℝ E] in
 /-- **Source supports (c)**: a source `{F, -F}` has exactly four prism neighbours, and no two
 of them are prism-adjacent. The neighbours are the nodes of the targets `G` of the four ridges of
 `F` with six vertices (`CombEquiv.typeA_ridges`, `existsUnique_ridge_neighbour`); two distinct such
@@ -238,6 +240,7 @@ theorem prismNeighbours_of_source (hX : PolytopeSet X) (hfull : FullDim X) (hc :
 
 /-! ### (d): no prism triangle through a source pair -/
 
+omit [FiniteDimensional ℝ E] in
 /-- **Source supports (d)(i)**: two prism neighbours of a source pair `π` are not
 prism-adjacent. -/
 theorem not_isPrismAdjacent_of_isSourcePair (hX : PolytopeSet X) (hfull : FullDim X)
@@ -247,6 +250,7 @@ theorem not_isPrismAdjacent_of_isSourcePair (hX : PolytopeSet X) (hfull : FullDi
   obtain ⟨F, rfl, hA⟩ := hπ
   exact (prismNeighbours_of_source hX hfull hc h5 h18 F.2 hA).2 π' π'' h' h''
 
+omit [FiniteDimensional ℝ E] in
 /-- **Source supports (d)(ii)**: if `π` is a source pair and `ν` is a prism neighbour of both
 `π` and `π'`, then `π` and `π'` are not prism-adjacent. -/
 theorem not_isPrismAdjacent_of_common (hX : PolytopeSet X) (hfull : FullDim X)

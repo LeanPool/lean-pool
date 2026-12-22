@@ -175,7 +175,7 @@ Neither is `F`; if neither has rank `4`, both have rank at most `3`, so at most 
 and not both `4` (`CombEquiv.typeD_faces`). This contradicts `f₀(G) ≥ 9`; for `G` of type `A`
 (`8` vertices) it forces a quadrilateral `I₁` or `-I₂` of `G` disjoint from a triangle, against
 the quadrilateral clause of `CombEquiv.typeA_faces`. -/
-theorem CentralAt.exists_ridge_eq_inter_of_combEquiv_D [FiniteDimensional ℝ E]
+theorem CentralAt.exists_ridge_eq_inter_of_combEquiv_D
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h20 : (extremePoints ℝ X).ncard ≤ 20) {F : Face X} (hF : F.rank = 5)
     (hD : CombEquiv (F : Set E) (simplexModel 2 ×ˢ simplexModel 2)) {G : Face X}
@@ -365,7 +365,7 @@ at `0` and centrally symmetric, with at most `20` vertices, and `F` a facet of t
 seven nodes `{G, -G}` have a facet `G` with at least nine vertices or of type `A = Δ₃ × Δ₁`:
 besides `{F, -F}`, each is prism-adjacent to `F` (`CentralAt.exists_ridge_eq_inter_of_combEquiv_D`)
 and so one of the six nodes of `CentralAt.natCard_prismAdjacent_nodes_of_combEquiv_D`. -/
-theorem CentralAt.natCard_nodes_le_seven_of_combEquiv_D [FiniteDimensional ℝ E]
+theorem CentralAt.natCard_nodes_le_seven_of_combEquiv_D
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h20 : (extremePoints ℝ X).ncard ≤ 20) {F : Face X} (hF : F.rank = 5)
     (hD : CombEquiv (F : Set E) (simplexModel 2 ×ˢ simplexModel 2)) :

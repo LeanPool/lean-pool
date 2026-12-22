@@ -116,8 +116,7 @@ private theorem finrank_eq_five_of_stackedPrism {F : Face Q} (hF : F.rank = finr
 
 /-- `dim E = 5` for a facet `F` of type `F_h°`. -/
 private theorem finrank_eq_five_of_combEquiv_polar_stackedPrism (hQ : PolytopeSet Q)
-    {F : Face Q} (hF : F.rank = finrank ℝ E) {V : Type*} [AddCommGroup V] [Module ℝ
-      V] [FiniteDimensional ℝ V]
+    {F : Face Q} (hF : F.rank = finrank ℝ E) {V : Type*} [AddCommGroup V] [Module ℝ V]
     {X : Set V} (hX : PolytopeSet X) (h0 : ∀ x : V, ∃ t : ℝ, 0 < t ∧ t • x ∈ X) {h : ℕ}
     (hh : h ≤ 2)
     (hT : ∃ (Y G : Set V) (w : V), IsStacking X Y G w ∧
@@ -142,7 +141,7 @@ private theorem finrank_eq_five_of_combEquiv_polar_stackedPrism (hQ : PolytopeSe
 `Q` is a realization of `F_h`, `h ≤ 2`, then `dim E = 5` and `f₄(Q) ≥ 18 + 2 [h = 2]`. `F` need not
 be full: the `8` facets `R_t, S_t` of `F` (and `T` at `h = 2`) pairwise meet, and are ridges of
 `Q`. -/
-theorem CentralAt.le_fv_five_of_stackedPrism [FiniteDimensional ℝ E] (hQ : PolytopeSet Q)
+theorem CentralAt.le_fv_five_of_stackedPrism (hQ : PolytopeSet Q)
     (hc : CentralAt 0 Q) (hfull : FullDim Q) {F : Face Q} (hF : F.rank = finrank ℝ E) {h : ℕ}
     (hh : h ≤ 2)
     (hT : ∃ (Y G : Set E) (w : E), IsStacking (F : Set E) Y G w ∧
@@ -164,7 +163,7 @@ theorem CentralAt.le_fv_five_of_stackedPrism [FiniteDimensional ℝ E] (hQ : Pol
 `Q` has type `F_h°` (combinatorially equivalent to the polar of a realization `X` of `F_h` with core
 point `0`, `h ≤ 2`), then `dim E = 5` and `f₄(Q) ≥ 18 - 2 h`. `F` need not be full: for the order
 isomorphism `Ψ : Face F ≃o Face X°`, the facets `F_u = Ψ⁻¹ {u}^◇`, `u ≠ w`, pairwise meet. -/
-theorem CentralAt.le_fv_five_of_combEquiv_polar_stackedPrism [FiniteDimensional ℝ E]
+theorem CentralAt.le_fv_five_of_combEquiv_polar_stackedPrism
     (hQ : PolytopeSet Q) (hc : CentralAt 0 Q) (hfull : FullDim Q) {F : Face Q}
     (hF : F.rank = finrank ℝ E) {h : ℕ} (hh : h ≤ 2) {V : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] {X : Set V} (hX : PolytopeSet X)

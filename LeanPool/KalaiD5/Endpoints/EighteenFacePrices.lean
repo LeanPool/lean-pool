@@ -55,6 +55,7 @@ private theorem finsum_toricG2_nonneg' {X : Set E} (hX : PolytopeSet X) :
     obtain ⟨hG, h4⟩ := polytopeSet_facet hX G
     exact hG.toricG2_nonneg (by rw [h4]; norm_num)
 
+omit [FiniteDimensional ℝ E] in
 /-- The polar setup: `polar P` is a full-dimensional polytope centred at `0` in a five-dimensional
 space. -/
 private theorem polar_shore' {P : Set E} (hP : PolytopeSet P) (hfull : FullDim P)

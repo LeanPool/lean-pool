@@ -55,6 +55,7 @@ namespace KalaiD5
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
 
+omit [FiniteDimensional ℝ E] in
 /-- **Full cost gap (a)**: in a centrally symmetric five-polytope `X` with centre `0` and
 sixteen vertices, a full facet `F` not of type `Δ₃ × Δ₁` has charge `u(F) ≥ 2`. -/
 theorem CentralAt.two_le_charge_of_isFullFacet {X : Set E} (hX : PolytopeSet X)

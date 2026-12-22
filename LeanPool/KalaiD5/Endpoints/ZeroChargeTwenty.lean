@@ -88,6 +88,7 @@ namespace CentralAt
 
 variable [FiniteDimensional ℝ F]
 
+omit [FiniteDimensional ℝ F] in
 /-- **The shore facts** for a full-dimensional polytope `X` centred at `0` in dimension five with
 `20` vertices, `20` facets and charge sum `0`: with `Σ e` and `Σ g` the sums of `pairLift
 facetSurplus` and `pairLift toricG2` over the ten nodes, `Σ e ≤ 10`; if `Σ g > 0` (a facet of

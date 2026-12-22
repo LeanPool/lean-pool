@@ -269,7 +269,7 @@ theorem twenty_twenty_budgets [FiniteDimensional ℝ E] {X : Set E} (hX : Polyto
 
 /-- **Twenty twenty budgets (f)**: if `f₀(X) ≤ 20` and `X` has a `D` node, then
 `A + d + j ≤ 7` (the product lemma (d)). -/
-theorem ncard_large_nodes_le_seven [FiniteDimensional ℝ E] {X : Set E} (hX : PolytopeSet X)
+theorem ncard_large_nodes_le_seven {X : Set E} (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h20 : (extremePoints ℝ X).ncard ≤ 20)
     (hd : 0 < {π : AntipodalPairs X 5 | IsTypeDPair π}.ncard) :

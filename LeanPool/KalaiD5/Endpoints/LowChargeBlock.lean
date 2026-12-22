@@ -122,7 +122,7 @@ private theorem exists_square_le_of_ncard_eq_six (hX : PolytopeSet X) {F P : Fac
 /-- The target `G` of a ridge `R ≤ F` with six vertices of a source `F` that selects a `K₄`: the
 hypotheses of `PolytopeSet.signature_of_prismPacket` for `(G : Set E)`, with `R` as a face of
 `G`. -/
-private theorem prismPacket_of_target [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem prismPacket_of_target (hX : PolytopeSet X)
     (hfull : FullDim X)
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (h18 : (extremePoints ℝ X).ncard = 18)
     {F : Face X} (hF : F.rank = 5) (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1))
@@ -157,7 +157,7 @@ private theorem prismPacket_of_target [FiniteDimensional ℝ E] (hX : PolytopeSe
 six vertices and `G ≠ F` a facet through `R` with charge at most `3`. Then the signature
 `(v, u, z, e, g)` of `G` is `(2, 1, 0, 1, 0)` (seven vertices, type `L`) or `C₈ = (3, 3, 6, 4, 0)`
 (eight vertices). -/
-theorem CentralAt.signature_of_target_of_selectsK4 [FiniteDimensional ℝ E]
+theorem CentralAt.signature_of_target_of_selectsK4
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)
@@ -207,7 +207,7 @@ private theorem CentralAt.mk_mem_star_of_square_le (hX : PolytopeSet X) (hfull :
 /-- Let `F` be a source that selects a `K₄` and `H` be `F` or a target of `F`, under charge at most
 `3` everywhere. A ridge `R ≤ H` with at least five vertices contains a square `Q ≤ F`: if `H = F`,
 `R` has six vertices; if `H` is a target, `R` is the prism of its packet or one of its mates. -/
-private theorem CentralAt.exists_square_le_of_le [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem CentralAt.exists_square_le_of_le (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18)
     {F : Face X} (hF : F.rank = 5) (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1))
@@ -239,7 +239,7 @@ private theorem CentralAt.exists_square_le_of_le [FiniteDimensional ℝ E] (hX :
 /-- **Low-charge block (b)**: let `F` be a source that selects a `K₄`, and let every facet
 have charge at most `3`. If two facets `H, H'` contain a common ridge `R` with at least five
 vertices and the node of `H` lies in the star of `mk F`, then so does the node of `H'`. -/
-theorem CentralAt.mem_star_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem CentralAt.mem_star_of_selectsK4 (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)
@@ -286,7 +286,7 @@ theorem CentralAt.mem_star_of_selectsK4 [FiniteDimensional ℝ E] (hX : Polytope
 
 /-- The signature of a prism neighbour of a source that selects a `K₄` (low-charge block (a)), on
 nodes. -/
-private theorem CentralAt.pairSignature_of_isPrismAdjacent [FiniteDimensional ℝ E]
+private theorem CentralAt.pairSignature_of_isPrismAdjacent
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18)
     {F : Face X} (hF : F.rank = 5) (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1))
@@ -306,7 +306,7 @@ private theorem CentralAt.pairSignature_of_isPrismAdjacent [FiniteDimensional �
 have charge at most `3`. With `h` the number of prism neighbours of `mk F` with `v = 3` (the targets
 with eight vertices), the sums of `v, u, z, e, g` over the star of `mk F` are `11 + h`, `4 + 2h`,
 `6h`, `5 + 3h` and `0`. -/
-theorem CentralAt.low_charge_block_sums [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem CentralAt.low_charge_block_sums (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)
@@ -379,7 +379,7 @@ theorem CentralAt.low_charge_block_sums [FiniteDimensional ℝ E] (hX : Polytope
 a set of source pairs with `t = 5A`. With `h` the number of nodes that are not source pairs and have
 `v = 3`, the sums of `v, u, z, e, g` over all nodes are `11A + h`, `S = 4A + 2h`, `6h`, `5A + 3h`
 and `0`. -/
-theorem CentralAt.low_charge_block_totals [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem CentralAt.low_charge_block_totals (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18)
     (hu : ∀ G : Face X, G.rank = 5 → charge (G : Set E) ≤ 3) (hV : polygonDefect X < 6)

@@ -120,7 +120,7 @@ private theorem not_isPrismAdjacent_of_tetraRidge_of_prismRidge
     omega
 
 /-- A nonempty selection `𝒜` on `t ≤ 10` nodes has `A + 5 ≤ t` (source capacity). -/
-private theorem ncard_add_five_le_or_eq_zero [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem ncard_add_five_le_or_eq_zero (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) (ht : Nat.card (AntipodalPairs X 5) ≤ 10)
     {𝒜 : Set (AntipodalPairs X 5)} (h𝒜 : ∀ π ∈ 𝒜, IsSourcePair π) :
@@ -143,7 +143,7 @@ private theorem ncard_add_five_le_or_eq_zero [FiniteDimensional ℝ E] (hX : Pol
 /-- **Adjacent sources nine**: two prism-adjacent source pairs need nine nodes. The
 eight prism neighbours of the two pairs and the node of a tetrahedral neighbour of a facet are
 nine distinct nodes. -/
-theorem nine_le_natCard_of_isPrismAdjacent [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem nine_le_natCard_of_isPrismAdjacent (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {π π' : AntipodalPairs X 5} (hπ : IsSourcePair π)
     (hπ' : IsSourcePair π') (h : IsPrismAdjacent π π') : 9 ≤ Nat.card (AntipodalPairs X 5) := by

@@ -164,6 +164,7 @@ variable [FiniteDimensional ℝ E]
 
 /-! ### (a): three source pairs along a prism path -/
 
+omit [FiniteDimensional ℝ E] in
 /-- **Source propagation (a)**: let `π, π', π''` be source pairs with `π ≠ π''` such that
 `π'` is prism-adjacent to `π` and to `π''`. Then some vertex pair `±w` of `X` is omitted by all
 three: `w` lies in no facet of `π`, `π'` or `π''`.
@@ -242,6 +243,7 @@ theorem exists_omittedPair_of_isPrismAdjacent (hX : PolytopeSet X) (hfull : Full
 
 /-! ### (b): connected sets of source pairs -/
 
+omit [FiniteDimensional ℝ E] in
 /-- **Source propagation (b)**: all members of a connected set `K` of source pairs with at
 least three members omit a common vertex pair `±w`: `w` lies in no facet of a member of `K`.
 

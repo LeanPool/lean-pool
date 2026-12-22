@@ -54,7 +54,7 @@ private theorem facet_finrank_eq_four (hX : PolytopeSet X)
 
 /-- A facet of a sixteen-vertex shore has `v ≤ 3`
 (`two_mul_ncard_extremePoints_le_of_isFaceOf`). -/
-private theorem vertexSurplus_le_three_of_ncard_eq_sixteen [FiniteDimensional ℝ E]
+private theorem vertexSurplus_le_three_of_ncard_eq_sixteen
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h16 : (extremePoints ℝ X).ncard = 16) {F : Face X} (hF : F.rank = 5) :
     vertexSurplus (F : Set E) ≤ 3 := by
@@ -86,7 +86,7 @@ theorem toricTau_nonneg [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull : 
 /-- **Low nodes** (sixteen slack second (b)): on a sixteen-vertex shore, a facet of charge
 `u ≤ 1` has `g = 0`. Indeed `4 g ≤ 2 u + v (v - 3) ≤ 2` since `0 ≤ v ≤ 3`
 (`four_mul_toricG2_le_of_finrank_eq_four`, `vertexSurplus_nonneg`), and `g ≥ 0`. -/
-theorem toricG2_eq_zero_of_charge_le_one_of_ncard_eq_sixteen [FiniteDimensional ℝ E]
+theorem toricG2_eq_zero_of_charge_le_one_of_ncard_eq_sixteen
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h16 : (extremePoints ℝ X).ncard = 16) {F : Face X} (hF : F.rank = 5)
     (hu : charge (F : Set E) ≤ 1) : toricG2 (F : Set E) = 0 := by
@@ -101,7 +101,7 @@ theorem toricG2_eq_zero_of_charge_le_one_of_ncard_eq_sixteen [FiniteDimensional 
 /-- **High nodes** (sixteen slack second (b)): on a sixteen-vertex shore with no full pyramid
 facet, a facet of charge `u ≥ 2` has `3 g ≤ κ` (`three_mul_toricG2_le_squareCost`; if `v = 3` the
 facet is full, `isFullFacet_of_two_mul_ncard_extremePoints_eq`, hence not a pyramid). -/
-theorem three_mul_toricG2_le_squareCost_of_ncard_eq_sixteen [FiniteDimensional ℝ E]
+theorem three_mul_toricG2_le_squareCost_of_ncard_eq_sixteen
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h16 : (extremePoints ℝ X).ncard = 16)
     (hpyr : ∀ F : Face X, IsFullFacet F → ∀ (R : Set E) (a : E), ¬ IsPyramid (F : Set E) R a)

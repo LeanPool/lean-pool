@@ -173,7 +173,7 @@ namespace CentralAt
 /-- A `D` node `{F, -F}` of a centrally symmetric shore with a facet `G` of at least nine vertices,
 `G ∉ {F, -F}`, has a facet `F'` among `F, -F` with `F' ∩ G` a face of rank `4`, and `F'` is of
 type `D`. -/
-private theorem exists_rep_ridge_of_typeD [FiniteDimensional ℝ E] {X : Set E} (hX : PolytopeSet X)
+private theorem exists_rep_ridge_of_typeD {X : Set E} (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h20 : (extremePoints ℝ X).ncard ≤ 20) {G : Face X} (hG : G.rank = 5)
     (hG9 : 9 ≤ (extremePoints ℝ (G : Set E)).ncard) (hu : charge (G : Set E) = 1)
@@ -204,7 +204,7 @@ private theorem exists_rep_ridge_of_typeD [FiniteDimensional ℝ E] {X : Set E} 
 
 /-- **Twenty twenty E2 D (b)**: if `f₀(X) ≤ 20` and some facet has `(v, u) = (4, 1)`, then
 `X` has at most two `D` nodes. -/
-theorem ncard_typeD_le_two_of_E2 [FiniteDimensional ℝ E] {X : Set E} (hX : PolytopeSet X)
+theorem ncard_typeD_le_two_of_E2 {X : Set E} (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h20 : (extremePoints ℝ X).ncard ≤ 20) {G : Face X} (hG : G.rank = 5)
     (hv : vertexSurplus (G : Set E) = 4) (hu : charge (G : Set E) = 1) :

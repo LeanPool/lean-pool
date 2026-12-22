@@ -42,6 +42,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] {
 /-- `f[X, k]` is the number of faces of rank `k` of `X`. -/
 local notation "f[" X "," k "]" => Nat.card {K : Face X // Face.rank K = k}
 
+omit [FiniteDimensional ℝ E] in
 /-- The translate `P - c` is a polytope with core point `0` when `c` is a core point of `P`; its
 polar `Q` is a polytope whose affine span is the whole dual. -/
 private theorem polytopeSet_polar_sub (hP : PolytopeSet P) {c : E}

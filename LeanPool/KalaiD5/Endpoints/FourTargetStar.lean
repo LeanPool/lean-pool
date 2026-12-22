@@ -116,7 +116,7 @@ theorem CentralAt.eq_of_combEquiv_prism_of_selectsK4 (hX : PolytopeSet X)
 /-- **Four-target star (c), first sentence**: let `F` be a facet of type `A` that selects a
 `K₄`, `π ≠ mk F` a source pair and `ν` a node of the star of `F` (`ν = mk F` or a prism neighbour
 of `mk F`). Then `π` is not prism-adjacent to `ν`. -/
-theorem CentralAt.not_isPrismAdjacent_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem CentralAt.not_isPrismAdjacent_of_selectsK4 (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)

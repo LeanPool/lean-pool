@@ -441,7 +441,7 @@ theorem inter_eq_empty_of_mem_omittedPairs (hX : PolytopeSet X)
 /-- **Part (b)**: `3 |𝒟| ≤ 2 n`, that is `|𝒢| ≤ ⌊2n/3⌋`. Every omitted pair
 is a two-element set of vertices and none meets two others (a); the bound is the double count of
 incidences between vertices and omitted pairs. -/
-theorem three_mul_ncard_omittedPairs_le [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem three_mul_ncard_omittedPairs_le (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) (h7 : 7 ≤ (extremePoints ℝ X).ncard) :
     3 * (omittedPairs X).ncard ≤ 2 * (extremePoints ℝ X).ncard :=
   three_mul_ncard_le hX.extremePoints_finite
@@ -484,7 +484,7 @@ whose facets have at most five vertices, the number `N₅ = |𝒢|` of facets wi
 `4 - (e - v - g)`. Under the cap, `∑ (f₀(R) - 4)` over the facets `R` is `N₅`; it is
 `4v - 4e + u + z` (`finsum_ncard_extremePoints_ridges`), and `u + z = g - v + 3e`
 (`toricG2_eq_of_finrank_eq_four`), with `v = 2`. -/
-theorem ncard_omittedPairs_eq_of_seven [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem ncard_omittedPairs_eq_of_seven (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) (h7 : (extremePoints ℝ X).ncard = 7)
     (hcap : ∀ G : Face X, G.rank = 4 → (extremePoints ℝ (G : Set E)).ncard ≤ 5) :
     ((omittedPairs X).ncard : ℤ) = 4 - (facetSurplus X - vertexSurplus X - toricG2 X) := by
@@ -499,7 +499,7 @@ theorem ncard_omittedPairs_eq_of_seven [FiniteDimensional ℝ E] (hX : PolytopeS
 
 /-- **Part (d)**, the gap: for a four-polytope with seven vertices whose facets
 have at most five vertices, `e - v - g ≥ 0`, since `N₅ ≤ ⌊14/3⌋ = 4` by (b). -/
-theorem vertexSurplus_add_toricG2_le_facetSurplus_of_seven [FiniteDimensional ℝ E]
+theorem vertexSurplus_add_toricG2_le_facetSurplus_of_seven
     (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4)
     (h7 : (extremePoints ℝ X).ncard = 7)
     (hcap : ∀ G : Face X, G.rank = 4 → (extremePoints ℝ (G : Set E)).ncard ≤ 5) :
@@ -515,7 +515,7 @@ pairs, the vertices are seven distinct points `a, b, c, d₁, d₂, d₃, d₄` 
 `{ac, bc, d₁d₂, d₃d₄}` (`Γ = P₃ ⊔ K₂ ⊔ K₂`) or `{ac, bc, d₁d₃, d₂d₃}` (`Γ = P₃ ⊔ P₃ ⊔ K₁`, with
 `d₄` isolated). By (a) the omitted pairs are two-element sets of vertices, none meeting two
 others; the rest is finite combinatorics. No cap is needed. -/
-theorem exists_labels_of_ncard_omittedPairs_eq_four [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem exists_labels_of_ncard_omittedPairs_eq_four (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) (h7 : (extremePoints ℝ X).ncard = 7)
     (hN : (omittedPairs X).ncard = 4) :
     ∃ a b c d1 d2 d3 d4 : E, [a, b, c, d1, d2, d3, d4].Nodup ∧

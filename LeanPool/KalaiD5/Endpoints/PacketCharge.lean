@@ -79,7 +79,7 @@ theorem CentralAt.pairLift_toricG2_le_pairCharge (hX : PolytopeSet X)
 a five-dimensional space with `18` vertices, let `F` be a facet of type `Δ₃ × Δ₁` that selects a
 `K₄`. Every prism neighbour `ν` of `{F, -F}` has `1 + g ≤ u`: a facet of `ν` has at most nine
 vertices and a ridge with five vertices through a square, so clause (b) applies to it. -/
-theorem CentralAt.pairLift_toricG2_add_one_le_pairCharge_of_selectsK4 [FiniteDimensional ℝ E]
+theorem CentralAt.pairLift_toricG2_add_one_le_pairCharge_of_selectsK4
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)
@@ -111,7 +111,7 @@ full-dimensional polytope `X` centred at `0` in a five-dimensional space with `1
 facet of type `Δ₂ × Δ₂` and `V < 6`, a selection `𝒜` of source pairs has
 `4 |𝒜| + ∑_π g(π) ≤ ∑_π u(π)`. The prism neighbours of the members of `𝒜` are `4 |𝒜|` distinct
 nodes with `1 + g ≤ u`, and every other node has `g ≤ u`. -/
-theorem CentralAt.packet_stress_budget [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem CentralAt.packet_stress_budget (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18)
     (hD : ∀ G : Face X, G.rank = 5 → ¬ CombEquiv (G : Set E) (simplexModel 2 ×ˢ simplexModel 2))

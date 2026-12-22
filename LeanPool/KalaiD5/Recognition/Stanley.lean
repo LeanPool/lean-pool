@@ -83,6 +83,7 @@ private theorem CentralAt.finrank_vectorSpan_eq_five (hP : PolytopeSet P) (hfull
 
 variable [FiniteDimensional ℝ E]
 
+omit [FiniteDimensional ℝ E] in
 /-- The bound and the vertex count together: for simplicial `P`,
 `243 ≤ s(P)`, and `s(P) = 243` forces `f₀ = 10`. -/
 private theorem CentralAt.le_faceCount_and_ncard_of_isSimplicial (hP : PolytopeSet P)
@@ -106,6 +107,7 @@ private theorem CentralAt.le_faceCount_and_ncard_of_isSimplicial (hP : PolytopeS
     have : ((extremePoints ℝ P).ncard : ℤ) ≤ 10 := by linarith
     omega
 
+omit [FiniteDimensional ℝ E] in
 /-- **Bound**: a simplicial full-dimensional polytope centred
 at `0` in a five-dimensional space has at least `243` nonempty faces. -/
 theorem CentralAt.two_hundred_forty_three_le_faceCount_of_isSimplicial (hP : PolytopeSet P)
@@ -113,6 +115,7 @@ theorem CentralAt.two_hundred_forty_three_le_faceCount_of_isSimplicial (hP : Pol
     243 ≤ faceCount P :=
   (CentralAt.le_faceCount_and_ncard_of_isSimplicial hP hfull hc h5 hs).1
 
+omit [FiniteDimensional ℝ E] in
 /-- **Vertex count**: a simplicial full-dimensional polytope
 centred at `0` in a five-dimensional space with exactly `243` nonempty faces has ten vertices. -/
 theorem CentralAt.ncard_extremePoints_eq_ten_of_isSimplicial (hP : PolytopeSet P)
@@ -120,6 +123,7 @@ theorem CentralAt.ncard_extremePoints_eq_ten_of_isSimplicial (hP : PolytopeSet P
     (h243 : faceCount P = 243) : (extremePoints ℝ P).ncard = 10 :=
   (CentralAt.le_faceCount_and_ncard_of_isSimplicial hP hfull hc h5 hs).2 h243
 
+omit [FiniteDimensional ℝ E] in
 /-- **Recognition**: a simplicial full-dimensional polytope
 centred at `0` in a five-dimensional space with exactly `243` nonempty faces is a geometric Hanner
 polytope (a cross-polytope). -/

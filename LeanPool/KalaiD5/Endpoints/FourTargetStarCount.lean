@@ -53,7 +53,7 @@ private theorem finite_antipodalPairs (hX : PolytopeSet X) : Finite (AntipodalPa
 
 /-- **Four-target star (c)**: the star of a source pair has five
 elements, the pair and its four prism neighbours (`CentralAt.prismNeighbours_of_source`). -/
-theorem ncard_star [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull : FullDim X)
+theorem ncard_star (hX : PolytopeSet X) (hfull : FullDim X)
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (h18 : (extremePoints ℝ X).ncard = 18)
     {π : AntipodalPairs X 5} (hπ : IsSourcePair π) : (star π).ncard = 5 := by
   have := finite_antipodalPairs hX
@@ -70,7 +70,7 @@ theorem ncard_star [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull : FullD
 /-- **Four-target star (c)**: let `F` be a facet of type `A` that selects a `K₄`. Then the
 stars of `mk F` and of a source pair `π ≠ mk F` are disjoint
 (`CentralAt.not_isPrismAdjacent_of_selectsK4`). -/
-theorem disjoint_star_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull : FullDim X)
+theorem disjoint_star_of_selectsK4 (hX : PolytopeSet X) (hfull : FullDim X)
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (h18 : (extremePoints ℝ X).ncard = 18)
     {F : Face X} (hF : F.rank = 5) (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1))
     (hK4 : SelectsK4 F) {π : AntipodalPairs X 5} (hπ : IsSourcePair π)
@@ -89,7 +89,7 @@ theorem disjoint_star_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X
 /-- **Four-target star (c), counting**: if `X` has a source pair `π` other than that of the
 source `F` that selects a `K₄`, then `X` has at least ten antipodal pairs of facets: the stars of
 `mk F` and `π` are disjoint sets of five. -/
-theorem ten_le_natCard_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem ten_le_natCard_of_selectsK4 (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)
@@ -108,7 +108,7 @@ theorem ten_le_natCard_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet 
 
 /-- **Four-target star (c), counting**: if `X` has at most nine antipodal pairs of facets,
 then the only source pair is that of the source `F` that selects a `K₄`. -/
-theorem eq_mk_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull : FullDim X)
+theorem eq_mk_of_selectsK4 (hX : PolytopeSet X) (hfull : FullDim X)
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (h18 : (extremePoints ℝ X).ncard = 18)
     {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)
@@ -120,7 +120,7 @@ theorem eq_mk_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull
 
 /-- **Four-target star (c), counting**: if `X` has at most ten antipodal pairs of facets, then
 it has at most two source pairs. -/
-theorem natCard_sourcePairs_le_two_of_selectsK4 [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem natCard_sourcePairs_le_two_of_selectsK4 (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : SelectsK4 F)

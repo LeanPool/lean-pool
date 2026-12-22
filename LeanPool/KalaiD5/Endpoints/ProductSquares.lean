@@ -93,7 +93,7 @@ private theorem IsAntipodalReps.fintypeCard_le_ten {ι : Type*} [Fintype ι] {v 
 
 /-- Step 1 of D squares: for faces `F, K ≠ X` of a polytope with at most `20` vertices,
 `f₀(F) + f₀(K) ≤ f₀(F ∩ K) + f₀(F ∩ -K) + 10` (signed intersections (c)). -/
-private theorem vertex_budget [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull : FullDim X)
+private theorem vertex_budget (hX : PolytopeSet X) (hfull : FullDim X)
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (h20 : (extremePoints ℝ X).ncard ≤ 20)
     {F K : Face X} (hFX : (F : Set E) ≠ X) (hKX : (K : Set E) ≠ X) :
     (extremePoints ℝ (F : Set E)).ncard + (extremePoints ℝ (K : Set E)).ncard ≤
@@ -151,7 +151,7 @@ private theorem simple_neighbour (hX : PolytopeSet X)
 type `D`, `R ≤ G` with `G ≠ F` a facet whose ridges through `C` have at least six vertices. Then
 the second ridge `R'` of `F` through `C` satisfies `R ∩ R' = C`, and `G` contains a vertex `z`
 with `-z ∈ F \ R'` and a vertex `x` with `x, -x ∉ F`. -/
-private theorem exists_of_triangular [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem exists_of_triangular (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h20 : (extremePoints ℝ X).ncard ≤ 20) {F : Face X} (hF : F.rank = 5)
     (hD : CombEquiv (F : Set E) (simplexModel 2 ×ˢ simplexModel 2))
@@ -329,7 +329,7 @@ does not lie in exactly three facets.
 Otherwise the three squares of `R` (type D squares (a)) give, by the triangle test, three
 different vertices `z₁, z₂, z₃` of `G` in `-F` and a vertex `x₁` of `G` outside `F ∪ -F`; with the
 six vertices of `R`, `G` would have ten, while a simple facet has at most nine. -/
-theorem CentralAt.exists_nontriangular_square_of_simple_neighbour [FiniteDimensional ℝ E]
+theorem CentralAt.exists_nontriangular_square_of_simple_neighbour
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h20 : (extremePoints ℝ X).ncard ≤ 20) {F : Face X} (hF : F.rank = 5)
     (hD : CombEquiv (F : Set E) (simplexModel 2 ×ˢ simplexModel 2))
@@ -434,7 +434,7 @@ number `N(F)` of nontriangular squares of `F`.
 Choose for every ridge `R` counted by `t(F)` a nontriangular square `C_R ≤ R` by (a); a square of
 `F` lies in exactly two ridges of `F` (`Face.ncard_Ioo_eq_two`), so each square is chosen at most
 twice. -/
-theorem CentralAt.simpleRidgeCount_le_two_mul_natCard_nontriangular [FiniteDimensional ℝ E]
+theorem CentralAt.simpleRidgeCount_le_two_mul_natCard_nontriangular
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h20 : (extremePoints ℝ X).ncard ≤ 20) {F : Face X} (hF : F.rank = 5)
     (hD : CombEquiv (F : Set E) (simplexModel 2 ×ˢ simplexModel 2)) :

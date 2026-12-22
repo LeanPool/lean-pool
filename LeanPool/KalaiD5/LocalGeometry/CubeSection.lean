@@ -125,7 +125,7 @@ theorem finrank_depSpace_add (hv : Submodule.span ℝ (Set.range v) = ⊤) :
   omega
 
 /-- Part (a): if `v` spans `E`, then `dim E ≤ |ι|`. -/
-theorem finrank_le_card [FiniteDimensional ℝ E] (hv : Submodule.span ℝ (Set.range v) = ⊤) :
+theorem finrank_le_card (hv : Submodule.span ℝ (Set.range v) = ⊤) :
     finrank ℝ E ≤ Fintype.card ι := by
   have := finrank_depSpace_add hv
   omega
@@ -182,7 +182,7 @@ theorem ker_dualMap_comp_dotProductEquiv [DecidableEq ι] :
 
 /-- Part (c), the certificate: a matrix whose rows are dependencies of `v`
 and whose rank is `|ι| - dim E` is a Gale map for a spanning `v`. -/
-theorem ker_mulVecLin_eq_rowSpace [FiniteDimensional ℝ E] {κ : Type*} [Finite κ]
+theorem ker_mulVecLin_eq_rowSpace {κ : Type*} [Finite κ]
     (Γ : Matrix κ ι ℝ) (hv : Submodule.span ℝ (Set.range v) = ⊤)
     (hrows : ∀ k, Fintype.linearCombination ℝ v (Γ k) = 0)
     (hrank : Γ.rank + finrank ℝ E = Fintype.card ι) :

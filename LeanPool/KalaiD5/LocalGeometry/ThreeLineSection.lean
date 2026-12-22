@@ -53,7 +53,7 @@ for `D = {0, 2}, {1, 2}, {3, 5}, {4, 5}` (that is `ac, bc, d₁d₃, d₂d₃`),
 linearly independent (coordinates `6, 0, 1, 3, 4`), so they span `L_v`, of dimension `5`
 (`CubeSection.finrank_rowSpace`); each satisfies the two relations, and every solution is an
 explicit combination of them. -/
-theorem coe_rowSpace_eq_of_flips [FiniteDimensional ℝ E] {v : Fin 7 → E}
+theorem coe_rowSpace_eq_of_flips {v : Fin 7 → E}
     (hv : Submodule.span ℝ (Set.range v) = ⊤) (h5 : finrank ℝ E = 5)
     {φ ψ₁ ψ₂ ψ₃ ψ₄ : Module.Dual ℝ E} (hφ : CubeSection.evalMap v φ = 1)
     (hψ₁ : CubeSection.evalMap v ψ₁ = ![-1, 1, -1, 1, 1, 1, 1])

@@ -94,6 +94,7 @@ namespace CentralAt
 
 variable [FiniteDimensional ℝ E]
 
+omit [FiniteDimensional ℝ E] in
 /-- **Source path** (a), at one end of the path: let `R` be a ridge with six vertices of the
 source `F`, `G ≠ F` the source across it, and `C ≤ R` a square lying in a source `H ≠ G` such that
 neither `G ∩ H` nor `G ∩ -H` is a ridge with six vertices. Then `G` has at least five

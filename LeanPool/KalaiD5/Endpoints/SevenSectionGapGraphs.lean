@@ -97,7 +97,7 @@ private theorem injective_labels {α : Type*} {a b c d1 d2 d3 d4 : α}
   fin_cases i <;> fin_cases j <;> simp_all [eq_comm]
 
 /-- `f₀(X°)` is even (cnt even for the centred centrally symmetric polytope `X°`). -/
-private theorem even_ncard_extremePoints_polar [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem even_ncard_extremePoints_polar (hX : PolytopeSet X)
     (hc : CentralAt 0 X) (hfull : FullDim X) (h5 : finrank ℝ E = 5) :
     Even (V (polar X)).ncard := by
   have h0 := hc.core_zero hX hfull

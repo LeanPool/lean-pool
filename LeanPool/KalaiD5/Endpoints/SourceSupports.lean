@@ -230,7 +230,7 @@ theorem mem_extremePoints_ridgeNeighbour (hX : PolytopeSet X)
 
 /-- **Source supports (a)**, count: `f₀ G = f₀ R + |D(R, G)| + |{w, -w} ∩ G|`, and the target
 `G` contains at most one of `w, -w`. -/
-theorem ncard_extremePoints_ridgeNeighbour [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem ncard_extremePoints_ridgeNeighbour (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) {w : E}
@@ -399,7 +399,7 @@ theorem ncard_extremePoints_inter_neg_ridgeNeighbours
 their targets `G, G'`, the square `R ∩ R'` has a triangular link (lies in exactly three facets) iff
 `G` and `G'` contain a common point of the omitted pair `{w, -w}`, i.e. iff the two signs are equal
 and nonzero. By the triangle test, `q = 3` iff `G ∩ G' ≠ R ∩ R'`. -/
-theorem facetMult_inter_eq_three_iff [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem facetMult_inter_eq_three_iff (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) {w : E}
@@ -440,7 +440,7 @@ theorem facetMult_inter_eq_three_iff [FiniteDimensional ℝ E] (hX : PolytopeSet
 source `F` with six vertices, if the squares `R₁ ∩ R₂` and `R₂ ∩ R₃` have triangular links, so has
 `R₁ ∩ R₃`. The omitted pair and the targets are obtained inside: the target of `R₂` contains at
 most one of `w, -w`, which then lies in all three targets. -/
-theorem facetMult_inter_eq_three_trans [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem facetMult_inter_eq_three_trans (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) {R₁ R₂ R₃ : Face X}

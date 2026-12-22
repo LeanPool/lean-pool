@@ -83,7 +83,7 @@ theorem IsAntipodalReps.exists_forall_mem_of_isFullFacet (h : IsAntipodalReps Q 
 
 /-- Part (a): if every `v i` lies in a full facet `F`, then the vertices of
 `F` are exactly the `v i`. -/
-theorem IsAntipodalReps.extremePoints_eq_range_of_forall_mem [FiniteDimensional ℝ E]
+theorem IsAntipodalReps.extremePoints_eq_range_of_forall_mem
     (h : IsAntipodalReps Q v) (hc : CentralAt 0 Q) (hfull : FullDim Q)
     (hF : F.rank = finrank ℝ E) (hvF : ∀ i, v i ∈ (F : Set E)) :
     extremePoints ℝ (F : Set E) = Set.range v := by
@@ -681,7 +681,7 @@ theorem IsAntipodalReps.image_evalMap_polarFace [FiniteDimensional ℝ E] [Nonem
   simp only [map_add, map_sum, map_smul, hφ']
 
 /-- A full-dimensional set with a full facet is not `{0}`. -/
-private theorem ne_singleton_zero_of_isFullFacet [FiniteDimensional ℝ E] (hfull : FullDim Q)
+private theorem ne_singleton_zero_of_isFullFacet (hfull : FullDim Q)
     (hF : IsFullFacet F) : Q ≠ {0} := by
   rintro rfl
   refine coe_ne_of_rank_eq hfull hF.1 (Subset.antisymm F.isFaceOf.isExtreme.subset ?_)

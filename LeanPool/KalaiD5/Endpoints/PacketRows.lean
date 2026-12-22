@@ -87,7 +87,7 @@ private theorem ncard_biUnion_eq_mul {α β : Type*} [Finite β] {s : Set α} (h
 
 /-- The set of prism neighbours of a source pair has four elements
 (`CentralAt.prismNeighbours_of_source`). -/
-private theorem ncard_prismNeighbours [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+private theorem ncard_prismNeighbours (hX : PolytopeSet X)
     (hfull : FullDim X)
     (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (h18 : (extremePoints ℝ X).ncard = 18)
     {π : AntipodalPairs X 5} (hπ : IsSourcePair π) : {ν | IsPrismAdjacent π ν}.ncard = 4 := by
@@ -173,7 +173,7 @@ theorem CentralAt.mem_qpTargets_of_selectsK4 (hX : PolytopeSet X)
 
 /-- **Packet rows (b)**: at `V < 6` the stars of two different source pairs are
 disjoint. -/
-theorem CentralAt.disjoint_star_of_polygonDefect_lt_six [FiniteDimensional ℝ E]
+theorem CentralAt.disjoint_star_of_polygonDefect_lt_six
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) (hV : polygonDefect X < 6)
     {π π' : AntipodalPairs X 5} (hπ : IsSourcePair π) (hπ' : IsSourcePair π') (hne : π ≠ π') :
@@ -185,7 +185,7 @@ theorem CentralAt.disjoint_star_of_polygonDefect_lt_six [FiniteDimensional ℝ E
 /-- **Packet rows (b)**, `K ≥ 4A`: at `V < 6` a selection `𝒜` has at least `4 * |𝒜|` target
 nodes, as the prism neighbours of its members are pairwise disjoint sets of four target nodes. -/
 theorem CentralAt.four_mul_ncard_le_ncard_qpTargets_of_polygonDefect_lt_six
-    [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X)
+    (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X)
     (h5 : finrank ℝ E = 5) (h18 : (extremePoints ℝ X).ncard = 18) (hV : polygonDefect X < 6)
     {𝒜 : Set (AntipodalPairs X 5)} (h𝒜 : ∀ π ∈ 𝒜, IsSourcePair π) :
     4 * 𝒜.ncard ≤ (qpTargets 𝒜).ncard := by
@@ -202,7 +202,7 @@ theorem CentralAt.four_mul_ncard_le_ncard_qpTargets_of_polygonDefect_lt_six
 
 /-- **Packet rows (b)**, `5A ≤ t`: at `V < 6` a selection `𝒜` and its pairwise disjoint
 stars of five nodes give at least `5 * |𝒜|` antipodal pairs of facets. -/
-theorem CentralAt.five_mul_ncard_le_natCard_of_polygonDefect_lt_six [FiniteDimensional ℝ E]
+theorem CentralAt.five_mul_ncard_le_natCard_of_polygonDefect_lt_six
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) (hV : polygonDefect X < 6)
     {𝒜 : Set (AntipodalPairs X 5)} (h𝒜 : ∀ π ∈ 𝒜, IsSourcePair π) :
@@ -219,7 +219,7 @@ theorem CentralAt.five_mul_ncard_le_natCard_of_polygonDefect_lt_six [FiniteDimen
 
 /-- **Packet rows (c)**, first sentence: at `t ≤ 9` and `V < 6` there is at most one source
 pair. -/
-theorem CentralAt.natCard_sourcePairs_le_one [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem CentralAt.natCard_sourcePairs_le_one (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) (ht : Nat.card (AntipodalPairs X 5) ≤ 9)
     (hV : polygonDefect X < 6) : Nat.card {π : AntipodalPairs X 5 // IsSourcePair π} ≤ 1 := by
@@ -246,7 +246,7 @@ theorem CentralAt.isPrismAdjacent_of_natCard_le_nine [FiniteDimensional ℝ E]
 
 /-- **Packet rows (d)**: if the source pairs `π` and `π'` are prism-adjacent, the residual
 neighbours of `π` and those of `π'` are six distinct nodes. -/
-theorem CentralAt.ncard_union_residualNeighbours_eq_six [FiniteDimensional ℝ E]
+theorem CentralAt.ncard_union_residualNeighbours_eq_six
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {π π' : AntipodalPairs X 5} (hπ : IsSourcePair π)
     (hπ' : IsSourcePair π') (h : IsPrismAdjacent π π') :

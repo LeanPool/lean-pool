@@ -135,7 +135,7 @@ theorem hanner_of_eighty_one_le_faceCount_polar_facet [FiniteDimensional ℝ E] 
 
 /-- **Facets have at most seventy-nine faces, polytope side**: if `P` is not Hanner, every facet `F`
 of `P` has `s(F) ≤ 79`. -/
-theorem faceCount_facet_le_seventy_nine [FiniteDimensional ℝ E] (hP : PolytopeSet P)
+theorem faceCount_facet_le_seventy_nine (hP : PolytopeSet P)
     (hfull : FullDim P) (hc : CentralAt 0 P) (h5 : finrank ℝ E = 5) (h243 : faceCount P ≤ 243)
     (hnot : ¬ Hanner P) {F : Face P} (hF5 : F.rank = 5) : faceCount (F : Set E) ≤ 79 := by
   have h80 : faceCount (F : Set E) < 81 := by

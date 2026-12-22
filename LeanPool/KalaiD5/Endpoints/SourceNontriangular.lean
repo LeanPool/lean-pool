@@ -156,7 +156,7 @@ namespace CentralAt
 
 /-- **Source nontriangular (b)**: if the source `F` does not select a `K₄`, it has at least
 three nontriangular squares. -/
-theorem three_le_natCard_nontriangular [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem three_le_natCard_nontriangular (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) (hK4 : ¬ SelectsK4 F) :
@@ -201,7 +201,7 @@ theorem three_le_natCard_nontriangular [FiniteDimensional ℝ E] (hX : PolytopeS
 
 /-- **Source nontriangular (c)**: if two disjoint squares of the source `F` are
 nontriangular, then `F` has at least four nontriangular squares. -/
-theorem four_le_natCard_nontriangular [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem four_le_natCard_nontriangular (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) {C C' : Face X}
@@ -268,7 +268,7 @@ theorem four_le_natCard_nontriangular [FiniteDimensional ℝ E] (hX : PolytopeSe
 /-- **Source nontriangular (d)**: if the three squares of a ridge `R ≤ F` with six vertices
 are nontriangular, and some square of `F` not contained in `R` is nontriangular, then `F` has at
 least five nontriangular squares. -/
-theorem five_le_natCard_nontriangular [FiniteDimensional ℝ E] (hX : PolytopeSet X)
+theorem five_le_natCard_nontriangular (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h18 : (extremePoints ℝ X).ncard = 18) {F : Face X} (hF : F.rank = 5)
     (hA : CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) {R : Face X}

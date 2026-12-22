@@ -98,7 +98,7 @@ namespace CentralAt
 /-- **Facets of a sixteen-vertex shore** (sixteen facets (b), with (a) as a step): for a
 full-dimensional polytope `X` centred at `0` in a five-dimensional space with `16` vertices and a
 facet `F` of `X`, either `v ≤ 2u` and `v ≤ 2e`, or `F` is a full facet of type `Δ₃ × Δ₁`. -/
-theorem vertexSurplus_le_or_isFullFacet_of_ncard_eq_sixteen [FiniteDimensional ℝ E] {X : Set E}
+theorem vertexSurplus_le_or_isFullFacet_of_ncard_eq_sixteen {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h16 : (extremePoints ℝ X).ncard = 16) {F : Face X} (hF : F.rank = 5) :
     (vertexSurplus (F : Set E) ≤ 2 * charge (F : Set E) ∧
@@ -158,7 +158,7 @@ theorem vertexSurplus_le_or_isFullFacet_of_ncard_eq_sixteen [FiniteDimensional �
 `vertexSurplus_le_of_ncard_eq_sixteen` in which `h239 : faceCount X ≤ 239` is replaced by the only
 fact it supplies, namely that no full facet of `X` is combinatorially equivalent to `Δ₃ × Δ₁`.
 The non-equality form is derived from this one. -/
-theorem vertexSurplus_le_of_ncard_eq_sixteen_of_noFullA [FiniteDimensional ℝ E] {X : Set E}
+theorem vertexSurplus_le_of_ncard_eq_sixteen_of_noFullA {X : Set E}
     (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5)
     (h16 : (extremePoints ℝ X).ncard = 16) {F : Face X} (hF : F.rank = 5)
     (hA : ∀ G : Face X, IsFullFacet G →
@@ -241,7 +241,7 @@ theorem three_mul_excess_sub_eq [FiniteDimensional ℝ E] {P : Set E} (hP : Poly
 `finsum_pairLift_vertexSurplus_le_of_ncard_eq_sixteen` in which `h239 : faceCount X ≤ 239` is
 replaced by the only fact it supplies, namely that no full facet of `X` is combinatorially
 equivalent to `Δ₃ × Δ₁`. The conclusion is the same: `B_X ≤ 2 S_X` and `B_X ≤ G_X + 2 U_X`. -/
-theorem finsum_pairLift_vertexSurplus_le_of_ncard_eq_sixteen_of_noFullA [FiniteDimensional ℝ E]
+theorem finsum_pairLift_vertexSurplus_le_of_ncard_eq_sixteen_of_noFullA
     {X : Set E} (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X)
     (h5 : finrank ℝ E = 5) (h16 : (extremePoints ℝ X).ncard = 16)
     (hA : ∀ G : Face X, IsFullFacet G →
