@@ -3,6 +3,9 @@ Copyright (c) 2026 Richard Sutton. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Richard Sutton
 -/
+
+-- Modified by Lean Pool contributors to streamline the Klein geometry proofs.
+
 module
 public import LeanPool.ParallelPostulate.Geometry
 public import LeanPool.ParallelPostulate.Hilbert
@@ -1068,12 +1071,10 @@ theorem shift_cross (κ a w : K) {A B C : K × K} (hA : 1 - κ * a * A.1 ≠ 0)
       = w * (1 + κ * a ^ 2) * cross (B.1 - A.1, B.2 - A.2) (C.1 - A.1, C.2 - A.2)
           / ((1 - κ * a * A.1) * (1 - κ * a * B.1) * (1 - κ * a * C.1)) := by
   rw [eq_div_iff (mul_ne_zero (mul_ne_zero hA hB) hC)]
-  have h := cross_aux κ a w A.1 A.2 B.1 B.2 C.1 C.2 _ _ _ _ _ _
+  exact cross_aux κ a w A.1 A.2 B.1 B.2 C.1 C.2 _ _ _ _ _ _
     (div_mul_cancel₀ (A.1 + a) hA) (div_mul_cancel₀ (w * A.2) hA)
     (div_mul_cancel₀ (B.1 + a) hB) (div_mul_cancel₀ (w * B.2) hB)
     (div_mul_cancel₀ (C.1 + a) hC) (div_mul_cancel₀ (w * C.2) hC)
-  simp only [shift, cross]
-  linear_combination h
 
 /-- **How far apart two pairs are**, under the bound `κ`. -/
 @[expose] def apart (κ : K) (P Q : K × K) : K :=
@@ -1560,22 +1561,18 @@ theorem kleinInner_aux (κ a w xP yP xA yA xB yB XP YP XA YA XB YB : K)
       = w * ((xP + a) * yB - yP * (xB + a)) := by
     linear_combination (YB * (1 - κ * a * xB)) * hXP + (xP + a) * hYB
       - (XB * (1 - κ * a * xB)) * hYP - (w * yP) * hXB
-  have e : ((XA - XP) * (XB - XP) + (YA - YP) * (YB - YP)
-        + κ * (XP * YA - YP * XA) * (XP * YB - YP * XB))
-        * ((1 - κ * a * xP) ^ 2 * (1 - κ * a * xA) * (1 - κ * a * xB))
-      = (XA - XP) * ((1 - κ * a * xA) * (1 - κ * a * xP))
-          * ((XB - XP) * ((1 - κ * a * xB) * (1 - κ * a * xP)))
-        + (YA - YP) * ((1 - κ * a * xA) * (1 - κ * a * xP))
-          * ((YB - YP) * ((1 - κ * a * xB) * (1 - κ * a * xP)))
-        + κ * ((XP * YA - YP * XA) * ((1 - κ * a * xP) * (1 - κ * a * xA)))
-          * ((XP * YB - YP * XB) * ((1 - κ * a * xP) * (1 - κ * a * xB))) := by ring
-  rw [e, e1, e2, e3, e4, e5, e6]
-  linear_combination
-    ((yA * (1 - κ * a * xP) - yP * (1 - κ * a * xA))
-        * (yB * (1 - κ * a * xP) - yP * (1 - κ * a * xB))
-      + κ * ((xP + a) * yA - yP * (xA + a)) * ((xP + a) * yB - yP * (xB + a))
-      - (w ^ 2 + 1 + κ * a ^ 2) * ((xA - xP) * (xB - xP) + (yA - yP) * (yB - yP)
-        + κ * (xP * yA - yP * xA) * (xP * yB - yP * xB))) * hw
+  have regroup (dxA dxB dyA dyB crossA crossB dP dA dB : K) :
+      (dxA * dxB + dyA * dyB + κ * crossA * crossB) * (dP ^ 2 * dA * dB)
+        = dxA * (dA * dP) * (dxB * (dB * dP)) + dyA * (dA * dP) * (dyB * (dB * dP))
+          + κ * (crossA * (dP * dA)) * (crossB * (dP * dB)) := by ring
+  have scaleProduct (u v : K) : (w * u) * (w * v) = (1 + κ * a ^ 2) * (u * v) := by
+    rw [mul_mul_mul_comm, ← pow_two, hw]
+  have scaleCrossProduct (u v : K) :
+      κ * (w * u) * (w * v) = κ * ((1 + κ * a ^ 2) * (u * v)) := by
+    rw [mul_assoc, scaleProduct]
+  rw [regroup, e1, e2, e3, e4, e5, e6, scaleProduct, scaleCrossProduct,
+    show w ^ 4 = (w ^ 2) ^ 2 from pow_mul w 2 2, hw]
+  ring
 
 /-- **The motion along the first axis keeps the inner product at a pair**, up to a factor. The
 factor is the same for every direction from the pair once each direction is divided by its
@@ -1586,12 +1583,10 @@ theorem shift_kleinInner {κ a w : K} (hw : w ^ 2 = 1 + κ * a ^ 2) {P A B : K �
       = w ^ 4 * kleinInner κ P A B
           / ((1 - κ * a * P.1) ^ 2 * (1 - κ * a * A.1) * (1 - κ * a * B.1)) := by
   rw [eq_div_iff (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hP) hA) hB)]
-  have h := kleinInner_aux κ a w P.1 P.2 A.1 A.2 B.1 B.2 _ _ _ _ _ _ hw
+  exact kleinInner_aux κ a w P.1 P.2 A.1 A.2 B.1 B.2 _ _ _ _ _ _ hw
     (div_mul_cancel₀ (P.1 + a) hP) (div_mul_cancel₀ (w * P.2) hP)
     (div_mul_cancel₀ (A.1 + a) hA) (div_mul_cancel₀ (w * A.2) hA)
     (div_mul_cancel₀ (B.1 + a) hB) (div_mul_cancel₀ (w * B.2) hB)
-  simp only [kleinInner, shift, cross]
-  linear_combination h
 
 /-- **Turning keeps the inner product at a pair.** -/
 theorem rot_kleinInner {c s : K} (h : c ^ 2 + s ^ 2 = 1) (κ : K) (P A B : K × K) :
@@ -2172,42 +2167,42 @@ theorem kleinMetric_curvature {κ : ℝ} {P : ℝ × ℝ} (hP : P ∈ plane κ) 
     unfold partialX kleinE
     refine ((hasDerivAt_div_sq (f := fun _ => 1 + κ * y ^ 2)
       (hasDerivAt_cubic (1 + κ * y ^ 2) 0 0 0 (fun s => by ring) x) (bX y x) hB).deriv).trans ?_
-    field_simp
+    congr 1
     ring
   have hEy : partialY (kleinE κ) (x, y)
       = 2 * κ * y * (κ * x ^ 2 - κ * y ^ 2 - 1) / (1 + κ * (x ^ 2 + y ^ 2)) ^ 3 := by
     unfold partialY kleinE
     refine ((hasDerivAt_div_sq (f := fun s => 1 + κ * s ^ 2)
       (hasDerivAt_cubic 1 0 κ 0 (fun s => by ring) y) (bY x y) hB).deriv).trans ?_
-    field_simp
+    congr 1
     ring
   have hFx : partialX (kleinF κ) (x, y)
       = κ * y * (3 * κ * x ^ 2 - κ * y ^ 2 - 1) / (1 + κ * (x ^ 2 + y ^ 2)) ^ 3 := by
     unfold partialX kleinF
     refine ((hasDerivAt_div_sq (f := fun s => -κ * s * y)
       (hasDerivAt_cubic 0 (-κ * y) 0 0 (fun s => by ring) x) (bX y x) hB).deriv).trans ?_
-    field_simp
+    congr 1
     ring
   have hFy : partialY (kleinF κ) (x, y)
       = κ * x * (3 * κ * y ^ 2 - κ * x ^ 2 - 1) / (1 + κ * (x ^ 2 + y ^ 2)) ^ 3 := by
     unfold partialY kleinF
     refine ((hasDerivAt_div_sq (f := fun s => -κ * x * s)
       (hasDerivAt_cubic 0 (-κ * x) 0 0 (fun s => by ring) y) (bY x y) hB).deriv).trans ?_
-    field_simp
+    congr 1
     ring
   have hGx : partialX (kleinG κ) (x, y)
       = 2 * κ * x * (κ * y ^ 2 - κ * x ^ 2 - 1) / (1 + κ * (x ^ 2 + y ^ 2)) ^ 3 := by
     unfold partialX kleinG
     refine ((hasDerivAt_div_sq (f := fun s => 1 + κ * s ^ 2)
       (hasDerivAt_cubic 1 0 κ 0 (fun s => by ring) x) (bX y x) hB).deriv).trans ?_
-    field_simp
+    congr 1
     ring
   have hGy : partialY (kleinG κ) (x, y)
       = -4 * κ * y * (1 + κ * x ^ 2) / (1 + κ * (x ^ 2 + y ^ 2)) ^ 3 := by
     unfold partialY kleinG
     refine ((hasDerivAt_div_sq (f := fun _ => 1 + κ * x ^ 2)
       (hasDerivAt_cubic (1 + κ * x ^ 2) 0 0 0 (fun s => by ring) y) (bY x y) hB).deriv).trans ?_
-    field_simp
+    congr 1
     ring
   have nX : ∀ᶠ t in 𝓝 x, 1 + κ * (t ^ 2 + y ^ 2) ≠ 0 :=
     (show Continuous fun t : ℝ => 1 + κ * (t ^ 2 + y ^ 2) by fun_prop).continuousAt.eventually_ne hB
@@ -2224,12 +2219,14 @@ theorem kleinMetric_curvature {κ : ℝ} {P : ℝ × ℝ} (hP : P ∈ plane κ) 
       unfold partialY kleinE
       refine ((hasDerivAt_div_sq (f := fun s => 1 + κ * s ^ 2)
         (hasDerivAt_cubic 1 0 κ 0 (fun s => by ring) t) (bY x t) ht).deriv).trans ?_
+      congr 1
       ring
     unfold partialY at e ⊢
     rw [e.deriv_eq]
     refine ((hasDerivAt_div_cube
       (hasDerivAt_cubic 0 (2 * κ ^ 2 * x ^ 2 - 2 * κ) 0 (-2 * κ ^ 2) (fun s => by ring) y)
       (bY x y) hB).deriv).trans ?_
+    congr 1
     ring
   have hGxx : partialX (partialX (kleinG κ)) (x, y)
       = ((2 * κ ^ 2 * y ^ 2 - 2 * κ - 6 * κ ^ 2 * x ^ 2) * (1 + κ * (x ^ 2 + y ^ 2))
@@ -2242,12 +2239,14 @@ theorem kleinMetric_curvature {κ : ℝ} {P : ℝ × ℝ} (hP : P ∈ plane κ) 
       unfold partialX kleinG
       refine ((hasDerivAt_div_sq (f := fun s => 1 + κ * s ^ 2)
         (hasDerivAt_cubic 1 0 κ 0 (fun s => by ring) t) (bX y t) ht).deriv).trans ?_
+      congr 1
       ring
     unfold partialX at e ⊢
     rw [e.deriv_eq]
     refine ((hasDerivAt_div_cube
       (hasDerivAt_cubic 0 (2 * κ ^ 2 * y ^ 2 - 2 * κ) 0 (-2 * κ ^ 2) (fun s => by ring) x)
       (bX y x) hB).deriv).trans ?_
+    congr 1
     ring
   have hFxy : partialX (partialY (kleinF κ)) (x, y)
       = ((3 * κ ^ 2 * y ^ 2 - κ - 3 * κ ^ 2 * x ^ 2) * (1 + κ * (x ^ 2 + y ^ 2))
@@ -2260,12 +2259,14 @@ theorem kleinMetric_curvature {κ : ℝ} {P : ℝ × ℝ} (hP : P ∈ plane κ) 
       unfold partialY kleinF
       refine ((hasDerivAt_div_sq (f := fun s => -κ * t * s)
         (hasDerivAt_cubic 0 (-κ * t) 0 0 (fun s => by ring) y) (bY t y) ht).deriv).trans ?_
+      congr 1
       ring
     unfold partialX
     rw [e.deriv_eq]
     refine ((hasDerivAt_div_cube
       (hasDerivAt_cubic 0 (3 * κ ^ 2 * y ^ 2 - κ) 0 (-κ ^ 2) (fun s => by ring) x)
       (bX y x) hB).deriv).trans ?_
+    congr 1
     ring
   have hdet : kleinE κ (x, y) * kleinG κ (x, y) - kleinF κ (x, y) ^ 2
       = 1 / (1 + κ * (x ^ 2 + y ^ 2)) ^ 3 := by
@@ -2275,7 +2276,9 @@ theorem kleinMetric_curvature {κ : ℝ} {P : ℝ × ℝ} (hP : P ∈ plane κ) 
   unfold gaussCurvature
   rw [hdet, hEx, hEy, hFx, hFy, hGx, hGy, hEyy, hGxx, hFxy, det_three, det_three]
   simp only [kleinE, kleinF, kleinG]
-  field_simp
+  generalize hdenominator : 1 + κ * (x ^ 2 + y ^ 2) = denominator at hB ⊢
+  field_simp [hB]
+  rw [← hdenominator]
   ring
 
 /-- **A check of `gaussCurvature`: the upper half plane of Poincaré has the curvature `-1`.**
@@ -2404,11 +2407,13 @@ theorem kleinLength_integrand_continuousOn {κ : ℝ} {γ : ℝ → ℝ × ℝ} 
     h.1.continuousOn_derivWithin uniqueDiffOn_Icc_zero_one le_rfl
   have hB : ∀ t ∈ Icc (0 : ℝ) 1, (1 + κ * ((γ t).1 ^ 2 + (γ t).2 ^ 2)) ^ 2 ≠ 0 :=
     fun t ht => pow_ne_zero 2 (mem_plane.mp (h.2.1 ht)).ne'
-  unfold kleinMetric cross
-  apply ContinuousOn.sqrt
-  apply ContinuousOn.div _ _ hB
-  · fun_prop
-  · fun_prop
+  have hκ : ContinuousOn (fun _ : ℝ => κ) (Icc 0 1) := continuousOn_const
+  have hone : ContinuousOn (fun _ : ℝ => (1 : ℝ)) (Icc 0 1) := continuousOn_const
+  have hcross := (hγ.fst.mul hv.snd).sub (hγ.snd.mul hv.fst)
+  have hvelocity := (hv.fst.mul hv.fst).add (hv.snd.mul hv.snd)
+  have hnumerator := hvelocity.add ((hκ.mul hcross).mul hcross)
+  have hdenominator := (hone.add (hκ.mul ((hγ.fst.pow 2).add (hγ.snd.pow 2)))).pow 2
+  exact (hnumerator.div hdenominator hB).sqrt
 
 /-- **A motion that keeps the plane and Klein's metric keeps paths and their lengths.** -/
 theorem isKleinPath_map {κ : ℝ} {M : ℝ × ℝ → ℝ × ℝ} (hM : ContDiffOn ℝ 1 M (plane κ))
@@ -2629,7 +2634,11 @@ theorem axis_kleinLength {κ r : ℝ} (hκ : κ < 0) (hr0 : 0 ≤ r) (hr : (r, (
   · apply ContinuousOn.intervalIntegrable
     rw [uIcc_of_le zero_le_one]
     apply ContinuousOn.mul _ continuousOn_const
-    exact ContinuousOn.div continuousOn_const (by fun_prop) (fun t ht => (hpos t ht).ne')
+    have hlinear : ContinuousOn (fun t : ℝ => t * r) (Icc 0 1) :=
+      continuous_id.continuousOn.mul continuousOn_const
+    have hdenominator : ContinuousOn (fun t : ℝ => 1 + κ * (t * r) ^ 2) (Icc 0 1) :=
+      continuousOn_const.add (continuousOn_const.mul (hlinear.pow 2))
+    exact ContinuousOn.div continuousOn_const hdenominator (fun t ht => (hpos t ht).ne')
 
 /-- **Klein's distance from `(0, 0)` to `(r, 0)` is `axisDist`.** -/
 theorem kleinDist_axis {κ r : ℝ} (hκ : κ < 0) (hr0 : 0 ≤ r) (hr : (r, (0 : ℝ)) ∈ plane κ) :

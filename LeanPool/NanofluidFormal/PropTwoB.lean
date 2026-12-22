@@ -144,13 +144,16 @@ lemma eq_zero_of_zero_at {H H' H'' p : ℝ → ℝ} {q P x₀ : ℝ} (hP : ∀ x
   have hbound : ∀ x ∈ Ioi (0 : ℝ), |N' x| ≤ K * N x := fun x hx => by
     have hp := hP x hx
     have e1 : |2 * H x * H' x| ≤ N x := by
-      rw [abs_le]; constructor <;> nlinarith [sq_nonneg (H x + H' x), sq_nonneg (H x - H' x)]
+      rw [abs_mul, abs_mul, abs_two]
+      change _ ≤ H x * H x + H' x * H' x
+      rw [← sq (H x), ← sq (H' x), ← sq_abs (H x), ← sq_abs (H' x)]
+      exact two_mul_le_add_sq |H x| |H' x|
     have e2 : |2 * q * H x * H' x| ≤ |q| * N x := by
       rw [show 2 * q * H x * H' x = q * (2 * H x * H' x) by ring, abs_mul]
       exact mul_le_mul_of_nonneg_left e1 (abs_nonneg q)
     have e3 : |2 * p x * (H' x * H' x)| ≤ 2 * P * N x := by
       rw [abs_mul, abs_mul, abs_of_nonneg (mul_self_nonneg (H' x)), abs_two]
-      have : H' x * H' x ≤ N x := by simp only [hN]; nlinarith [mul_self_nonneg (H x)]
+      have : H' x * H' x ≤ N x := le_add_of_nonneg_left (mul_self_nonneg (H x))
       calc 2 * |p x| * (H' x * H' x) ≤ 2 * P * (H' x * H' x) := by
             gcongr; exact mul_self_nonneg _
         _ ≤ 2 * P * N x := by gcongr
@@ -172,31 +175,27 @@ lemma eq_zero_of_zero_at {H H' H'' p : ℝ → ℝ} {q P x₀ : ℝ} (hP : ∀ x
       (g' := fun x => -(N' x * exp (-(K * x)) + N x * (exp (-(K * x)) * -(K * 1))))
       (fun x hx => ((hNd x hx).fun_mul (((hasDerivAt_id x).const_mul K).fun_neg.exp)).fun_neg)
       (fun x hx => ?_)
-    have := (le_abs_self (N' x)).trans (hbound x hx)
-    have he := exp_pos (-(K * x))
-    nlinarith
+    have hN'le := (le_abs_self (N' x)).trans (hbound x hx)
+    linarith only [mul_le_mul_of_nonneg_right hN'le (exp_pos (-(K * x))).le]
   have hinc : MonotoneOn (fun x => N x * exp (K * x)) (Ioi 0) := by
     refine monotoneOn_Ioi_of_hasDerivAt
       (g' := fun x => N' x * exp (K * x) + N x * (exp (K * x) * (K * 1)))
       (fun x hx => (hNd x hx).fun_mul (((hasDerivAt_id x).const_mul K).exp))
       (fun x hx => ?_)
-    have := neg_abs_le (N' x) |>.trans' (by linarith [hbound x hx] : -(K * N x) ≤ -|N' x|)
-    have he := exp_pos (K * x)
-    nlinarith
+    have hN'ge := (neg_le_neg (hbound x hx)).trans (neg_abs_le (N' x))
+    linarith only [mul_le_mul_of_nonneg_right hN'ge (exp_pos (K * x)).le]
   intro x hx
   have hNx : N x = 0 := by
     rcases le_total x₀ x with h | h
-    · have := hdec (mem_Ioi.mpr hx₀) hx h
-      simp only [hNx₀, zero_mul, neg_zero] at this
-      have he := exp_pos (-(K * x))
-      nlinarith [hNnn x]
-    · have := hinc hx (mem_Ioi.mpr hx₀) h
-      simp only [hNx₀, zero_mul] at this
-      have he := exp_pos (K * x)
-      nlinarith [hNnn x]
-  have : H x * H x = 0 := by
-    have := hNnn x; simp only [hN] at hNx; nlinarith [mul_self_nonneg (H' x), mul_self_nonneg (H x)]
-  exact mul_self_eq_zero.mp this
+    · have hdec' := hdec (mem_Ioi.mpr hx₀) hx h
+      simp only [hNx₀, zero_mul, neg_zero, neg_nonneg] at hdec'
+      exact le_antisymm (nonpos_of_mul_nonpos_left hdec' (exp_pos _)) (hNnn x)
+    · have hinc' := hinc hx (mem_Ioi.mpr hx₀) h
+      simp only [hNx₀, zero_mul] at hinc'
+      exact le_antisymm (nonpos_of_mul_nonpos_left hinc' (exp_pos _)) (hNnn x)
+  exact mul_self_eq_zero.mp
+    (le_antisymm ((le_add_of_nonneg_right (mul_self_nonneg (H' x))).trans_eq hNx)
+      (mul_self_nonneg (H x)))
 
 /-- Pointwise bound behind the integrable majorant of `|Q'|` in Proposition 2(b): with
 `p' = (εκF' - p)/R`, `p'' = (εκF'' - 2p')/R` and `Q' = -pp'/2 - p''/2`. -/
@@ -212,9 +211,11 @@ private lemma qprime_bound {ε κ A x a b P : ℝ} (hε : 0 < ε) (hκ : 0 < κ)
   set p'' := (ε * κ * b - 2 * p') / (x + κ) with hp''def
   have h1 : |p'| ≤ ε * a + A / (x + κ) ^ 2 := by
     have ha' : |ε * κ * a - P| ≤ ε * κ * a + P := by
-      rw [abs_le]; constructor <;> nlinarith [mul_nonneg hεκ.le ha]
+      simpa only [abs_of_nonneg (mul_nonneg hεκ.le ha), abs_of_nonneg hP] using
+        abs_sub (ε * κ * a) P
     have hb : ε * κ * a / (x + κ) ≤ ε * a := by
-      rw [div_le_iff₀ hR]; nlinarith [mul_nonneg (mul_nonneg hε.le ha) hx.le]
+      rw [div_le_iff₀ hR]
+      linarith only [mul_nonneg (mul_nonneg hε.le ha) hx.le]
     have hc : P / (x + κ) ≤ A / (x + κ) ^ 2 := by
       rw [sq, ← div_div]; exact div_le_div_of_nonneg_right hPA hR.le
     calc |p'| = |ε * κ * a - P| / (x + κ) := by rw [hp'def, abs_div, abs_of_pos hR]
@@ -246,7 +247,7 @@ private lemma qprime_bound {ε κ A x a b P : ℝ} (hε : 0 < ε) (hκ : 0 < κ)
   have h6 : 0 ≤ 2 / κ * |p'| := by positivity
   have h7 : 0 ≤ ε * |b| := mul_nonneg hε.le (abs_nonneg _)
   have h8 : (1 + 2 / κ) * |p'| = |p'| + 2 / κ * |p'| := by ring
-  linarith
+  linarith only [h2, h3, h4, h5, h6, h7, h8]
 
 /-- Comparison of `w² + (w' - pw/2)²/q` with the energy `w'² + Qw²` when `p² ≤ q` and
 `q/2 ≤ Q ≤ 2q` (Proposition 2(b)). -/
@@ -260,7 +261,8 @@ private lemma T_bounds {q w w' P Q : ℝ} (hq : 0 < q) (hpq : P * P ≤ 1 * q)
   · have e1 : (w' - P * w / 2) ^ 2 =
         2 * (w' * w') + P * P * (w * w) / 2 - (w' + P * w / 2) ^ 2 := by ring
     have hsq : (w' - P * w / 2) ^ 2 ≤ 2 * (w' * w') + q / 2 * (w * w) := by
-      rw [e1]; linarith [sq_nonneg (w' + P * w / 2)]
+      rw [e1]
+      linarith only [e2, sq_nonneg (w' + P * w / 2)]
     have h4 : (w' - P * w / 2) ^ 2 / q ≤ (2 * (w' * w') + q / 2 * (w * w)) / q :=
       div_le_div_of_nonneg_right hsq hq.le
     have h5 : (2 * (w' * w') + q / 2 * (w * w)) / q = 2 * (w' * w' / q) + w * w / 2 := by
@@ -269,12 +271,13 @@ private lemma T_bounds {q w w' P Q : ℝ} (hq : 0 < q) (hpq : P * P ≤ 1 * q)
       ring
     have h7 : 3 / 2 * (w * w) ≤ 3 * (Q * (w * w)) / q := by
       rw [le_div_iff₀ hq]
-      nlinarith [mul_le_mul_of_nonneg_right hQ1 (mul_self_nonneg w)]
-    linarith [mul_self_nonneg w]
+      linarith only [mul_le_mul_of_nonneg_right hQ1 (mul_self_nonneg w)]
+    linarith only [h4, h5, h6, h7, hA1]
   · have e1 : (w' - P * w / 2) ^ 2 =
         w' * w' / 2 - P * P * (w * w) / 4 + (w' - P * w) ^ 2 / 2 := by ring
     have hsq : w' * w' / 2 - q / 4 * (w * w) ≤ (w' - P * w / 2) ^ 2 := by
-      rw [e1]; linarith [sq_nonneg (w' - P * w)]
+      rw [e1]
+      linarith only [e2, sq_nonneg (w' - P * w)]
     have h4 : (w' * w' / 2 - q / 4 * (w * w)) / q ≤ (w' - P * w / 2) ^ 2 / q :=
       div_le_div_of_nonneg_right hsq hq.le
     have h5 : (w' * w' / 2 - q / 4 * (w * w)) / q = (w' * w' / q) / 2 - (w * w) / 4 := by
@@ -283,8 +286,8 @@ private lemma T_bounds {q w w' P Q : ℝ} (hq : 0 < q) (hpq : P * P ≤ 1 * q)
       ring
     have h9b : Q * (w * w) / (4 * q) ≤ w * w / 2 := by
       rw [div_le_iff₀ (by positivity)]
-      nlinarith [mul_le_mul_of_nonneg_right hQ2 (mul_self_nonneg w)]
-    linarith [mul_self_nonneg w]
+      linarith only [mul_le_mul_of_nonneg_right hQ2 (mul_self_nonneg w)]
+    linarith only [h4, h5, h9a, h9b, hA1, mul_self_nonneg w]
 
 /-- Two-sided Grönwall bound: if `|𝓕'| ≤ c g 𝓕` with `G' = g` and `G(x) - G(ξ₀) ≤ M` on
 `[ξ₀, ∞)`, then `𝓕(ξ₀) e^{-cM} ≤ 𝓕 ≤ 𝓕(ξ₀) e^{cM}` there. -/
@@ -390,9 +393,11 @@ private lemma majorant_primitive (hF : SheetFlow F F' F'' Finf) {ε κ ξ₀ A :
     have h3 : 0 ≤ A / (x + κ) := div_nonneg (by linarith) (by linarith)
     have hI0 : I2 ξ₀ = 0 := by simp [hI2]
     simp only [hGdef, hMdef, hI0]
-    have := mul_le_mul_of_nonneg_left (show ε * F x - A / (x + κ) - (ε * F ξ₀ - A / (ξ₀ + κ)) ≤
-      ε * (Finf - F ξ₀) + A / (ξ₀ + κ) by nlinarith) (show (0 : ℝ) ≤ 1 + 2 / κ by positivity)
-    nlinarith
+    have hfirst : ε * F x - A / (x + κ) - (ε * F ξ₀ - A / (ξ₀ + κ)) ≤
+        ε * (Finf - F ξ₀) + A / (ξ₀ + κ) := by
+      linarith only [mul_le_mul_of_nonneg_left h1 hε.le, h3]
+    linarith only [mul_le_mul_of_nonneg_left hfirst (show (0 : ℝ) ≤ 1 + 2 / κ by positivity),
+      mul_le_mul_of_nonneg_left h2 hε.le]
   exact ⟨G, M, hGd, hGM⟩
 
 /-- **Proposition 2(b), envelope.** For every solution there are `ξ₀ > 0` and `c₂ > 0` with
@@ -436,9 +441,10 @@ theorem prop2b_envelope (hF : SheetFlow F F' F'' Finf) {ε κ q : ℝ} (hε : 0 
   have hp0 : ∀ x ∈ Ioi (0 : ℝ), 0 ≤ p x := fun x hx => by
     have := hFx0 x hx; have := hRpos x hx
     exact div_nonneg (by positivity) this.le
-  have hpA : ∀ x ∈ Ioi (0 : ℝ), p x ≤ A / (x + κ) := fun x hx => by
-    have := hF.le_Finf (le_of_lt hx)
-    exact div_le_div_of_nonneg_right (by nlinarith) (hRpos x hx).le
+  have hpA : ∀ x ∈ Ioi (0 : ℝ), p x ≤ A / (x + κ) := fun x hx =>
+    div_le_div_of_nonneg_right
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left (hF.le_Finf (le_of_lt hx)) hεκ.le))
+      (hRpos x hx).le
   -- limits
   have hinvR : Tendsto (fun x : ℝ => (x + κ)⁻¹) atTop (𝓝 0) :=
     tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_right _ κ tendsto_id)
@@ -465,6 +471,10 @@ theorem prop2b_envelope (hF : SheetFlow F F' F'' Finf) {ε κ q : ℝ} (hε : 0 
   have hpt : ∀ x, ξ₀ ≤ x → p x < δ ∧ |p' x| ≤ q / 2 := fun x hx => by
     obtain ⟨h1, h2⟩ := hX₁ x ((le_max_left _ _).trans hx)
     exact ⟨h1, by simpa [Real.dist_eq] using h2⟩
+  have hpq' : ∀ x, ξ₀ ≤ x → p x * p x ≤ 1 * q := fun x hx => by
+    have h1 := (hpt x hx).1
+    exact mul_le_mul (h1.le.trans (min_le_left _ _)) (h1.le.trans (min_le_right _ _))
+      (hp0 x (hin x hx)) zero_le_one
   -- `Q = q - p²/4 - p'/2` and its derivative
   set Q : ℝ → ℝ := fun x => q - p x * p x / 4 - p' x / 2 with hQdef
   set Q' : ℝ → ℝ := fun x => -(p x * p' x) / 2 - p'' x / 2 with hQ'def
@@ -474,15 +484,11 @@ theorem prop2b_envelope (hF : SheetFlow F F' F'' Finf) {ε κ q : ℝ} (hε : 0 
     refine h.congr_deriv ?_
     simp only [hQ'def]; ring
   have hQb : ∀ x, ξ₀ ≤ x → q / 2 ≤ Q x ∧ Q x ≤ 2 * q := fun x hx => by
-    obtain ⟨h1, h2⟩ := hpt x hx
-    have h0 := hp0 x (hin x hx)
-    have hp1 : p x ≤ 1 := h1.le.trans (min_le_left _ _)
-    have hpq : p x ≤ q := h1.le.trans (min_le_right _ _)
-    have hpp : p x * p x ≤ 1 * q := mul_le_mul hp1 hpq h0 zero_le_one
-    have := abs_le.mp h2
-    have := mul_self_nonneg (p x)
+    obtain ⟨hlo, hhi⟩ := abs_le.mp (hpt x hx).2
     simp only [hQdef]
-    constructor <;> linarith
+    constructor
+    · linarith only [hpq' x hx, hhi]
+    · linarith only [hq, mul_self_nonneg (p x), hlo]
   -- integrable majorant of `|Q'|`
   set g : ℝ → ℝ := fun x => (1 + 2 / κ) * (ε * F' x + A / (x + κ) ^ 2) + ε * |F'' x| with hgdef
   have hQ'g : ∀ x, ξ₀ ≤ x → |Q' x| ≤ g x := fun x hx =>
@@ -505,9 +511,8 @@ theorem prop2b_envelope (hF : SheetFlow F F' F'' Finf) {ε κ q : ℝ} (hε : 0 
     have h := ((hΨd x hx).exp).fun_mul h1
     refine h.congr_deriv ?_
     have hH'' : H'' x = -(p x * H' x) - q * H x := by
-      have := hode x hx
       simp only [hpdef]
-      linarith
+      linarith only [hode x hx]
     rw [hH'']
     simp only [hQdef, hwdef, hpdef]
     ring
@@ -518,13 +523,14 @@ theorem prop2b_envelope (hF : SheetFlow F F' F'' Finf) {ε κ q : ℝ} (hε : 0 
     refine h.congr_deriv ?_
     ring
   have hww : ∀ x, ξ₀ ≤ x → w x * w x ≤ 2 / q * 𝓕 x := fun x hx => by
-    have := (hQb x hx).1
-    have h1 : q / 2 * (w x * w x) ≤ 𝓕 x := by
-      simp only [h𝓕def]; nlinarith [mul_self_nonneg (w' x), mul_self_nonneg (w x)]
-    rw [div_mul_eq_mul_div, le_div_iff₀ hq]; nlinarith
-  have h𝓕0 : ∀ x, ξ₀ ≤ x → 0 ≤ 𝓕 x := fun x hx => by
-    have := (hQb x hx).1
-    simp only [h𝓕def]; nlinarith [mul_self_nonneg (w' x), mul_self_nonneg (w x)]
+    have h1 : q / 2 * (w x * w x) ≤ 𝓕 x :=
+      (mul_le_mul_of_nonneg_right (hQb x hx).1 (mul_self_nonneg _)).trans
+        (le_add_of_nonneg_left (mul_self_nonneg (w' x)))
+    rw [div_mul_eq_mul_div, le_div_iff₀ hq]
+    linarith only [h1]
+  have h𝓕0 : ∀ x, ξ₀ ≤ x → 0 ≤ 𝓕 x := fun x hx =>
+    add_nonneg (mul_self_nonneg _)
+      (mul_nonneg ((half_pos hq).le.trans (hQb x hx).1) (mul_self_nonneg _))
   have hg0 : ∀ x, ξ₀ ≤ x → 0 ≤ g x := fun x hx => (abs_nonneg _).trans (hQ'g x hx)
   set c := 2 / q with hcdef
   have hc0 : 0 ≤ c := by positivity
@@ -548,10 +554,6 @@ theorem prop2b_envelope (hF : SheetFlow F F' F'' Finf) {ε κ q : ℝ} (hε : 0 
     have : H x ^ 2 + H' x ^ 2 / q = exp (-Ψ x) ^ 2 * T x := by
       rw [hHw x, hH'w x]; simp only [hTdef]; ring
     rw [this, sqrt_mul (sq_nonneg _), sqrt_sq (exp_pos _).le]
-  have hpq' : ∀ x, ξ₀ ≤ x → p x * p x ≤ 1 * q := fun x hx => by
-    have h1 := (hpt x hx).1
-    exact mul_le_mul (h1.le.trans (min_le_left _ _)) (h1.le.trans (min_le_right _ _))
-      (hp0 x (hin x hx)) zero_le_one
   have hTB : ∀ x, ξ₀ ≤ x → T x ≤ 3 / q * 𝓕 x ∧ 𝓕 x / (4 * q) ≤ T x := fun x hx =>
     T_bounds hq (hpq' x hx) (hQb x hx).1 (hQb x hx).2
   -- conclusion
@@ -570,18 +572,15 @@ theorem prop2b_envelope (hF : SheetFlow F F' F'' Finf) {ε κ q : ℝ} (hε : 0 
       rcases (h𝓕0 ξ₀ le_rfl).lt_or_eq with h | h
       · exact h
       · exfalso
-        have hQ1 := (hQb ξ₀ le_rfl).1
         have hw0 : w ξ₀ = 0 := by
-          have : w ξ₀ * w ξ₀ = 0 := by
-            have := hww ξ₀ le_rfl; rw [← h, mul_zero] at this
-            nlinarith [mul_self_nonneg (w ξ₀)]
-          exact mul_self_eq_zero.mp this
+          have hwle := hww ξ₀ le_rfl
+          rw [← h, mul_zero] at hwle
+          exact mul_self_eq_zero.mp (le_antisymm hwle (mul_self_nonneg _))
         have hw'0 : w' ξ₀ = 0 := by
-          have : w' ξ₀ * w' ξ₀ = 0 := by
-            simp only [h𝓕def] at h; rw [hw0] at h; linarith [mul_self_nonneg (w' ξ₀)]
-          exact mul_self_eq_zero.mp this
+          apply mul_self_eq_zero.mp
+          simpa only [h𝓕def, hw0, mul_zero, add_zero] using h.symm
         have hH0 : H ξ₀ = 0 := by rw [hHw ξ₀, hw0, mul_zero]
-        have hH'0 : H' ξ₀ = 0 := by rw [hH'w ξ₀, hw0, hw'0]; ring
+        have hH'0 : H' ξ₀ = 0 := by simp only [hH'w ξ₀, hw0, hw'0, mul_zero, zero_div, sub_zero]
         have hzero := eq_zero_of_zero_at (p := p) (P := A / κ)
           (fun x hx => by
             rw [abs_of_nonneg (hp0 x hx)]
@@ -597,17 +596,20 @@ theorem prop2b_envelope (hF : SheetFlow F F' F'' Finf) {ε κ q : ℝ} (hε : 0 
           div_le_div_of_nonneg_right ((h𝓕b x hx).2) (by positivity)
       _ ≤ T x := (hTB x hx).2
 
+private lemma hasDerivAt_log_shift_div {κ x : ℝ} (hκ : 0 < κ) (hR : 0 < x + κ) :
+    HasDerivAt (fun y => log ((y + κ) / κ)) (1 / (x + κ)) x := by
+  have h := (((hasDerivAt_id x).add_const κ).div_const κ).log (div_pos hR hκ).ne'
+  refine h.congr_deriv ?_
+  simp only [id]
+  field_simp
+
 /-- **Proposition 2(b), bound on the envelope.** `e^{-Ψ(ξ)} ≤ (κ/R)^{a₀/2}`, `a₀ = 1 + εκF(0)`. -/
 theorem prop2b_psi_bound (hF : SheetFlow F F' F'' Finf) {ε κ : ℝ} (hε : 0 < ε) (hκ : 0 < κ) :
     ∀ x, 0 ≤ x → exp (-Psi F ε κ x) ≤ (κ / (x + κ)) ^ ((1 + ε * κ * F 0) / 2) := by
   obtain ⟨hΨc, hΨd⟩ := psi_props (ε := ε) hF.cont hκ
   set a₀ := 1 + ε * κ * F 0
-  have hlogd : ∀ x ∈ Ioi (-κ), HasDerivAt (fun x => log ((x + κ) / κ)) (1 / (x + κ)) x := by
-    intro x hx
-    have hR : 0 < x + κ := by have := mem_Ioi.mp hx; linarith
-    have h := (((hasDerivAt_id x).add_const κ).div_const κ).log (div_pos hR hκ).ne'
-    refine h.congr_deriv ?_
-    simp only [id]; field_simp
+  have hlogd : ∀ x ∈ Ioi (-κ), HasDerivAt (fun x => log ((x + κ) / κ)) (1 / (x + κ)) x :=
+    fun x hx => hasDerivAt_log_shift_div hκ (by linarith only [mem_Ioi.mp hx])
   have hmono : MonotoneOn (fun x => Psi F ε κ x - a₀ / 2 * log ((x + κ) / κ)) (Ici 0) := by
     refine monotoneOn_Ici_of_hasDerivAt
       (g' := fun x => (1 + ε * κ * F x) / (x + κ) / 2 - a₀ / 2 * (1 / (x + κ)))
@@ -619,8 +621,8 @@ theorem prop2b_psi_bound (hF : SheetFlow F F' F'' Finf) {ε κ : ℝ} (hε : 0 <
     have hx0 := mem_Ioi.mp hx
     have hR : 0 < x + κ := by linarith
     have hF0 := hF.ge_F0 hx0.le
-    have : a₀ ≤ 1 + ε * κ * F x := by
-      simp only [a₀]; nlinarith [mul_pos hε hκ]
+    have : a₀ ≤ 1 + ε * κ * F x :=
+      add_le_add le_rfl (mul_le_mul_of_nonneg_left hF0 (mul_pos hε hκ).le)
     rw [sub_nonneg, div_div, mul_one_div, div_div, mul_comm (x + κ) 2]
     exact div_le_div_of_nonneg_right this (by positivity)
   intro x hx
@@ -631,7 +633,7 @@ theorem prop2b_psi_bound (hF : SheetFlow F F' F'' Finf) {ε κ : ℝ} (hε : 0 <
   apply exp_le_exp.mpr
   rw [log_div hκ.ne' hR.ne']
   rw [log_div hR.ne' hκ.ne'] at h
-  linarith
+  linarith only [h]
 
 /-- **Proposition 2(b), algebraic decay.** If moreover `F∞ - F = O(R^{-γ})` with `γ > 0`, then
 `e^{-Ψ} ≍ R^{-a∞/2}` with `a∞ = 1 + εκF∞`. -/
@@ -641,12 +643,8 @@ theorem prop2b_algebraic (hF : SheetFlow F F' F'' Finf) {ε κ γ : ℝ} (hε : 
   obtain ⟨hΨc, hΨd⟩ := psi_props (ε := ε) hF.cont hκ
   have hεκ : 0 < ε * κ := mul_pos hε hκ
   set a := 1 + ε * κ * Finf with ha
-  have hlogd : ∀ x ∈ Ioi (-κ), HasDerivAt (fun x => log ((x + κ) / κ)) (1 / (x + κ)) x := by
-    intro x hx
-    have hR : 0 < x + κ := by have := mem_Ioi.mp hx; linarith
-    have h := (((hasDerivAt_id x).add_const κ).div_const κ).log (div_pos hR hκ).ne'
-    refine h.congr_deriv ?_
-    simp only [id]; field_simp
+  have hlogd : ∀ x ∈ Ioi (-κ), HasDerivAt (fun x => log ((x + κ) / κ)) (1 / (x + κ)) x :=
+    fun x hx => hasDerivAt_log_shift_div hκ (by linarith only [mem_Ioi.mp hx])
   set D : ℝ → ℝ := fun x => Psi F ε κ x - a / 2 * log ((x + κ) / κ) with hD
   -- `D ≤ 0` (since `F ≤ F∞`)
   have hanti : MonotoneOn (fun x => -D x) (Ici 0) := by
@@ -660,13 +658,16 @@ theorem prop2b_algebraic (hF : SheetFlow F F' F'' Finf) {ε κ γ : ℝ} (hε : 
     have hx0 := mem_Ioi.mp hx
     have hR : 0 < x + κ := by linarith
     have hFl := hF.le_Finf hx0.le
-    have : 1 + ε * κ * F x ≤ a := by simp only [ha]; nlinarith
+    have : 1 + ε * κ * F x ≤ a :=
+      add_le_add le_rfl (mul_le_mul_of_nonneg_left hFl hεκ.le)
     rw [neg_nonneg, sub_nonpos, div_div, mul_one_div, div_div, mul_comm (x + κ) 2]
     exact div_le_div_of_nonneg_right this (by positivity)
   have hD0 : ∀ x, 0 ≤ x → D x ≤ 0 := fun x hx => by
-    have := hanti (mem_Ici.mpr le_rfl) (mem_Ici.mpr hx) hx
-    simp only [hD, Psi_zero, zero_add, div_self hκ.ne', log_one, mul_zero, sub_zero] at this
-    simp only [hD]; linarith
+    have h := hanti (mem_Ici.mpr le_rfl) (mem_Ici.mpr hx) hx
+    have horigin : D 0 = 0 := by
+      simp only [hD, Psi_zero, zero_add, div_self hκ.ne', log_one, mul_zero, sub_zero]
+    change -D 0 ≤ -D x at h
+    rwa [horigin, neg_zero, neg_nonneg] at h
   -- lower bound for `D` from `F∞ - F ≤ C R^{-γ}`
   obtain ⟨C, hCpos, hC⟩ := hO.exists_pos
   obtain ⟨X₁, hX₁⟩ := eventually_atTop.mp hC.bound
@@ -705,14 +706,13 @@ theorem prop2b_algebraic (hF : SheetFlow F F' F'' Finf) {ε κ γ : ℝ} (hε : 
           ε * κ * (C * (x + κ) ^ (-γ) - (Finf - F x)) / (2 * (x + κ)) := by
         simp only [ha]; field_simp; ring
       rw [e]
-      exact div_nonneg (mul_nonneg hεκ.le (by linarith)) (by positivity)
+      exact div_nonneg (mul_nonneg hεκ.le (sub_nonneg.mpr hd)) (by positivity)
   have hDlow : ∀ x, X ≤ x → E X ≤ D x := fun x hx => by
     have h := hEmono (mem_Ici.mpr le_rfl) (mem_Ici.mpr hx) hx
     have hR : 0 < x + κ := by linarith
     have : 0 ≤ ε * κ * C / (2 * γ) * (x + κ) ^ (-γ) := by
       have := rpow_pos_of_pos hR (-γ); positivity
-    simp only [hE] at h
-    linarith
+    exact h.trans (sub_le_self _ this)
   -- `e^{-Ψ} = e^{-D} κ^{a/2} R^{-a/2}`
   have hrep : ∀ x, 0 ≤ x → exp (-Psi F ε κ x) =
       exp (-D x) * κ ^ (a / 2) * (x + κ) ^ (-(a / 2)) := fun x hx => by
@@ -730,18 +730,17 @@ theorem prop2b_algebraic (hF : SheetFlow F F' F'' Finf) {ε κ γ : ℝ} (hε : 
     have hR : 0 < x + κ := by linarith
     have hrp := rpow_pos_of_pos hR (-(a / 2))
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (exp_pos _), abs_of_pos hrp, hrep x hx0]
-    have : exp (-D x) ≤ exp (-E X) := exp_le_exp.mpr (by linarith [hDlow x hx])
-    have := mul_le_mul_of_nonneg_right this (mul_pos hka hrp).le
-    nlinarith
+    have hexp := exp_le_exp.mpr (neg_le_neg (hDlow x hx))
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hexp (mul_pos hka hrp).le
   · filter_upwards [eventually_ge_atTop X] with x hx
     have hx0 : 0 ≤ x := by linarith
     have hR : 0 < x + κ := by linarith
     have hrp := rpow_pos_of_pos hR (-(a / 2))
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (exp_pos _), abs_of_pos hrp, hrep x hx0]
-    have h1 : 1 ≤ exp (-D x) := one_le_exp (by linarith [hD0 x hx0])
+    have h1 : 1 ≤ exp (-D x) := one_le_exp (neg_nonneg.mpr (hD0 x hx0))
     rw [show (κ ^ (a / 2))⁻¹ * (exp (-D x) * κ ^ (a / 2) * (x + κ) ^ (-(a / 2))) =
       exp (-D x) * (x + κ) ^ (-(a / 2)) by field_simp]
-    nlinarith
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right h1 hrp.le
 
 /-- **Proposition 2(b), decay.** Every solution tends to zero (so `H(∞) = 0` imposes nothing). -/
 theorem prop2b_tendsto (hF : SheetFlow F F' F'' Finf) {ε κ q : ℝ} (hε : 0 < ε) (hκ : 0 < κ)

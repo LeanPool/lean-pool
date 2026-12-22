@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
+-- Lean Pool also streamlined proof elaboration in this file.
 
 public import LeanPool.HyperellipticCurves.Log.Cantor.CantorPipeline
 public import LeanPool.HyperellipticCurves.RedJ.Hom
@@ -13,7 +14,6 @@ public import LeanPool.HyperellipticCurves.RedJ.Stability
 
 import LeanPool.HyperellipticCurves.ForMathlib.LocalRing
 import LeanPool.HyperellipticCurves.ForMathlib.Polynomial
-import Mathlib.Algebra.Polynomial.Lifts
 
 /-!
 # Reduction commutes with reduced representatives (blueprint `lem:reduce-commutes`)
@@ -430,9 +430,7 @@ theorem redJ_mk0_mumfordIdeal_of_splits (hf : f.Monic) (hdeg : 0 < f.natDegree)
     ⟨_, mem_nonZeroDivisors_of_ne_zero hM0⟩,
     splitSupported_mumfordIdeal huL0 hdvdL hsplit, ?_, rfl⟩
   rw [HypJac.map_mk0]
-  congr 1
-  ext : 1
-  exact mumfordIdeal_map (f.map (algebraMap O K)) u v
+  exact congrArg ClassGroup.mk0 (Subtype.ext (mumfordIdeal_map (f.map (algebraMap O K)) u v))
 
 open nonZeroDivisors in
 /-- **Reduction commutes with reduced representatives, point stage**: the split Mumford
@@ -534,7 +532,7 @@ theorem red_reducedRep_points (hf : f.Monic) (hdeg : 0 < f.natDegree)
   have hsIntall : sInt = sF.attach := by
     rw [hsIntdef]
     exact Finset.filter_true_of_mem hallint
-  rw [hsIntall] at hAred hyred hsumred
+  rw [hsIntall] at hAred hyred
   -- multiplicity one and distinct reductions, from squarefreeness
   obtain ⟨hk1, hxinj'⟩ := eq_one_and_inj_of_squarefree_prod_X_sub_C_pow
     (fun w _ ↦ hk0 w) (hAred ▸ hsq₀)

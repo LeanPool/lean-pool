@@ -85,7 +85,9 @@ private theorem separate_neighbors : ∀ index, RawNeighborsSeparate index := by
     |>.append separate_neighbors_176)
 
 /-- The fixed raw brackets have common exponent −82 and strictly ordered
-positive mantissas. The kernel checks each span against the original table. -/
+positive mantissas. The block proofs use the shared whole-table row and neighbor
+checks in `Replay/RawOrder/Specification.lean`, which also documents how to locate
+a failing entry. -/
 theorem raw_bracket_order :
     (∀ k : Fin 183,
       (WitnessData.bracketRaw k).1.2 = -82 ∧

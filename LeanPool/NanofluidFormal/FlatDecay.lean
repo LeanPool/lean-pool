@@ -90,14 +90,13 @@ lemma decay_forced {Z Z' a a' f : ℝ → ℝ} {X C : ℝ} (hX : 0 < X) (hC : 0 
     have ha1x := ha1 x hx
     have hc' : 4 * x * a x + 2 * x ^ 2 * a' x ≤ x ^ 2 * a x ^ 2 := by
       have e : 4 * a x / x * x ^ 2 = 4 * x * a x := by field_simp
-      have := mul_le_mul_of_nonneg_right hc (sq_nonneg x)
-      nlinarith
+      linarith only [mul_le_mul_of_nonneg_right hc (sq_nonneg x), e]
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     have hNC : 0 ≤ N x * C := mul_nonneg hNx.le hC
     have key : x ^ 2 * (x ^ 2 * a x ^ 2) ≤
-        2 * x ^ 2 * a x ^ 2 * x ^ 2 - 2 * x ^ 2 * (2 * x * a x + x ^ 2 * a' x) := by nlinarith
-    have := mul_le_mul_of_nonneg_left key hNC
-    nlinarith
+        2 * x ^ 2 * a x ^ 2 * x ^ 2 - 2 * x ^ 2 * (2 * x * a x + x ^ 2 * a' x) := by
+      linarith only [mul_le_mul_of_nonneg_right hc' (sq_nonneg x)]
+    linarith only [mul_le_mul_of_nonneg_left key hNC]
   have hΦ0 : ∀ x ∈ Ici X, 0 ≤ Φ x := fun x hx => by
     simp only [hΦ]; exact div_nonneg (by have := hNpos x; positivity) (hden x hx).le
   have hm1 : MonotoneOn (fun x => Φ x - W x) (Ici X) :=
@@ -209,36 +208,35 @@ private lemma flat_coeff_bounds {ε q x Fx F'x : ℝ} (hε : 0 < ε) (hq : 0 < q
         4 * q ^ 2 / ε ^ 2 / x ^ 2 + 8 * q / ε / x ^ 2 := by
   have hF0 : 0 < Fx := by linarith
   have hF'0 : 0 < F'x := by linarith
+  have hεx := mul_le_mul_of_nonneg_left h1.le hε.le
+  have hF2 : x ^ 2 ≤ 4 * Fx ^ 2 := by
+    linarith only [pow_le_pow_left₀ (half_pos hx0).le h1.le 2]
+  have hlarge := (div_le_iff₀ (pow_pos hε 2)).mp g1
   -- `q/(εF) ≤ 2q/(εx) ≤ εx/4`
   have hqF : q / (ε * Fx) ≤ 2 * q / (ε * x) := by
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    nlinarith [mul_pos (mul_pos hq hε) (by linarith : 0 < 2 * Fx - x)]
+    linarith only [mul_le_mul_of_nonneg_left hεx hq.le]
   have hqx : 2 * q / (ε * x) ≤ ε * x / 4 := by
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-    have := (div_le_iff₀ (by positivity : (0 : ℝ) < ε ^ 2)).mp g1
-    nlinarith
-  have ha1 : ε * x / 4 ≤ ε * Fx - q / (ε * Fx) := by nlinarith
+    linarith only [hlarge]
+  have ha1 : ε * x / 4 ≤ ε * Fx - q / (ε * Fx) := by linarith only [hεx, hqF, hqx]
   refine ⟨ha1, ?_, ?_, by positivity, ?_⟩
   · -- `a' ≤ 2ε + 8q/(εx²) ≤ 3ε`
-    have hF2 : (x / 2) ^ 2 ≤ Fx ^ 2 := by nlinarith
     have e : q * (ε * F'x) / (ε * Fx) ^ 2 = q * F'x / (ε * Fx ^ 2) := by
       field_simp
     rw [e]
     have hb1 : q * F'x / (ε * Fx ^ 2) ≤ ε := by
       rw [div_le_iff₀ (by positivity)]
-      have := (div_le_iff₀ (by positivity : (0 : ℝ) < ε ^ 2)).mp g1
-      nlinarith
-    nlinarith
-  · have := (div_le_iff₀ hε).mp g3; nlinarith
-  · have hF2 : x ^ 2 / 4 ≤ Fx ^ 2 := by nlinarith
-    have hb1 : q ^ 2 / (ε ^ 2 * Fx ^ 2) ≤ 4 * q ^ 2 / ε ^ 2 / x ^ 2 := by
+      linarith only [hlarge, mul_le_mul_of_nonneg_left hF2 (sq_nonneg ε),
+        mul_le_mul_of_nonneg_left h4.le hq.le]
+    linarith only [hb1, mul_le_mul_of_nonneg_left h4.le hε.le]
+  · linarith only [ha1, (div_le_iff₀ hε).mp g3]
+  · have hb1 : q ^ 2 / (ε ^ 2 * Fx ^ 2) ≤ 4 * q ^ 2 / ε ^ 2 / x ^ 2 := by
       rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
-      have hF2' : x ^ 2 ≤ 4 * Fx ^ 2 := by linarith
-      nlinarith [mul_le_mul_of_nonneg_left hF2' (by positivity : (0 : ℝ) ≤ q ^ 2 * ε ^ 2)]
+      linarith only [mul_le_mul_of_nonneg_left hF2 (by positivity : (0 : ℝ) ≤ q ^ 2 * ε ^ 2)]
     have hb2 : q * F'x / (ε * Fx ^ 2) ≤ 8 * q / ε / x ^ 2 := by
       rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
-      have hF2' : x ^ 2 ≤ 4 * Fx ^ 2 := by linarith
-      nlinarith [mul_le_mul_of_nonneg_left hF2' (by positivity : (0 : ℝ) ≤ q * ε),
+      linarith only [mul_le_mul_of_nonneg_left hF2 (by positivity : (0 : ℝ) ≤ q * ε),
         mul_le_mul_of_nonneg_right h4.le (by positivity : (0 : ℝ) ≤ q * ε * x ^ 2)]
     exact add_le_add hb1 hb2
 
@@ -278,7 +276,7 @@ theorem prop2a_tendsto {F F' H H' H'' : ℝ → ℝ} {ε q : ℝ} (hε : 0 < ε)
     have hx := mem_Ici.mp hx
     have hxXc : Xc ≤ x := hXXc.trans hx
     have h1 : 1 ≤ x := hXc1.trans hxXc
-    have hxx : x ≤ x ^ 2 := by nlinarith
+    have hxx : x ≤ x ^ 2 := le_self_pow₀ h1 (Nat.succ_ne_zero 1)
     have h8 : 0 ≤ 8 * q / ε ^ 2 := by positivity
     have h200 : 0 ≤ 200 / ε := by positivity
     have h4 : 0 ≤ 4 / ε := by positivity
@@ -354,18 +352,19 @@ theorem prop2a_tendsto {F F' H H' H'' : ℝ → ℝ} {ε q : ℝ} (hε : 0 < ε)
       obtain ⟨h1, h2, h3, -⟩ := habnd x hx
       obtain ⟨-, g2, -⟩ := hbig x hx
       have hx0 : 0 < x := hin x hx
+      have hlarge : 200 ≤ x ^ 2 * ε := (div_le_iff₀ hε).mp g2
+      have ha0 : 0 ≤ a x := zero_le_one.trans h3
       have e : 4 * a x / x ≤ a x * (ε * x / 4) / 2 := by
         rw [div_le_iff₀ hx0]
-        have := (div_le_iff₀ hε).mp g2
-        nlinarith
+        linarith only [mul_le_mul_of_nonneg_left hlarge ha0, ha0]
       have e2 : 6 * ε ≤ a x * (ε * x / 4) / 2 := by
-        have h5 : ε * x / 4 * (ε * x / 4) ≤ a x * (ε * x / 4) :=
-          mul_le_mul_of_nonneg_right h1 (by positivity)
-        have := (div_le_iff₀ hε).mp g2
-        nlinarith
+        have h5 := mul_le_mul_of_nonneg_right h1
+          (show 0 ≤ ε * x / 4 from div_nonneg (mul_nonneg hε.le hx0.le) (by norm_num))
+        linarith only [h5, mul_le_mul_of_nonneg_left hlarge hε.le, hε]
       have e3 : a x * (ε * x / 4) ≤ a x ^ 2 := by
-        rw [sq]; exact mul_le_mul_of_nonneg_left h1 (by linarith)
-      linarith)
+        rw [sq]
+        exact mul_le_mul_of_nonneg_left h1 ha0
+      linarith only [e, e2, e3, h2])
     (fun x hx => by rw [abs_neg]; exact (habnd x hx).2.2.2)
   -- `|Z| ≤ K/x³` eventually
   set K := 8 * C / ε + 1 with hKdef
@@ -381,10 +380,10 @@ theorem prop2a_tendsto {F F' H H' H'' : ℝ → ℝ} {ε q : ℝ} (hε : 0 < ε)
       rw [le_div_iff₀ (by positivity)]
       have : |Z X| * exp (-(x - X)) * x ^ 3 = |Z X| * exp X * (x ^ 3 * exp (-x)) := by
         rw [show -(x - X) = X + -x by ring, exp_add]; ring
-      linarith
+      linarith only [this, hx1]
     have e2 : 2 * C / (x ^ 2 * a x) ≤ 8 * C / ε / x ^ 3 := by
       rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith [mul_nonneg hC0 (pow_pos hx0 3).le]
+      linarith only [mul_le_mul_of_nonneg_left h1 (mul_nonneg hC0 (sq_nonneg x))]
     calc |Z x| ≤ |Z X| * exp (-(x - X)) + 2 * C / (x ^ 2 * a x) := h
       _ ≤ 1 / x ^ 3 + 8 * C / ε / x ^ 3 := add_le_add e1 e2
       _ = K / x ^ 3 := by rw [hKdef]; ring
@@ -404,7 +403,7 @@ theorem prop2a_tendsto {F F' H H' H'' : ℝ → ℝ} {ε q : ℝ} (hε : 0 < ε)
     (fun x hx => by
       have hxX := hinY x hx
       have hx0 : 0 < x := hin x hxX
-      obtain ⟨h1, h2, -, -⟩ := hpt x hxX
+      have h2 := (hpt x hxX).2.1
       have hZx := hX₂ x ((le_max_left _ _).trans hx)
       have hHx := hHM x hxX
       have hF0 := hFpos x hxX
@@ -415,21 +414,19 @@ theorem prop2a_tendsto {F F' H H' H'' : ℝ → ℝ} {ε q : ℝ} (hε : 0 < ε)
       have hcx : μ₀ / x ≤ c x := by
         simp only [hc]
         rw [div_le_div_iff₀ hx0 (by positivity)]
-        have := min_le_left (q / (2 * ε)) (1 / 2)
-        rw [le_div_iff₀ (by positivity)] at this
-        nlinarith
+        have hμq : μ₀ * (2 * ε) ≤ q :=
+          (le_div_iff₀ (by positivity)).mp (min_le_left _ _)
+        have hFx := mul_le_mul_of_nonneg_left h2.le (mul_nonneg hμ₀pos.le hε.le)
+        linarith only [hFx, mul_le_mul_of_nonneg_right hμq hx0.le]
       have hHZ : 2 * (H x * Z x) ≤ 2 * M * K / x ^ 3 := by
         have : |H x * Z x| ≤ M * (K / x ^ 3) := by
           rw [abs_mul]; exact mul_le_mul hHx hZx (abs_nonneg _) hM0
-        have := (le_abs_self (H x * Z x)).trans this
-        rw [mul_div_assoc]; linarith
-      have hHH := mul_self_nonneg (H x)
-      have : -(2 * c x) * (H x * H x) ≤ -(μ₀ / x) * (H x * H x) := by
-        have h2c : μ₀ / x ≤ 2 * c x := by
-          have : 0 ≤ c x := by simp only [hc]; positivity
-          linarith
-        nlinarith
-      linarith)
+        have hproduct := (le_abs_self (H x * Z x)).trans this
+        rw [mul_div_assoc]
+        linarith only [hproduct]
+      have hc0 : 0 ≤ c x := div_nonneg hq.le (mul_nonneg hε.le hF0.le)
+      have h2c : μ₀ / x ≤ 2 * c x := hcx.trans (by rw [two_mul]; exact le_add_of_nonneg_right hc0)
+      exact add_le_add (mul_le_mul_of_nonneg_right (neg_le_neg h2c) (mul_self_nonneg _)) hHZ)
   -- conclude `H → 0`
   have habs : Tendsto (fun x => |H x|) atTop (𝓝 0) := by
     have := (continuous_sqrt.tendsto 0).comp hu

@@ -38,6 +38,7 @@ public import LeanPool.FBLOrderContinuity.HilbertComparison
 public import LeanPool.FBLOrderContinuity.LpExtension
 public import LeanPool.FBLOrderContinuity.Model
 public import LeanPool.FBLOrderContinuity.Order
+public import LeanPool.FBLOrderContinuity.PSum
 public import LeanPool.FBLOrderContinuity.ParameterWitness
 public import LeanPool.FBLOrderContinuity.Parameters
 public import LeanPool.FBLOrderContinuity.Submission

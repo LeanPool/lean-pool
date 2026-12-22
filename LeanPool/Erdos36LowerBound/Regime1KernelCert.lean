@@ -120,9 +120,6 @@ theorem h_snap25 : clenshawAdvance 15 10 (snap15A, snap15B) = (snap25A, snap25B)
   decide +kernel
 theorem h_snap40 : clenshawAdvance 25 15 (snap25A, snap25B) = (snap40A, snap40B) := by
   decide +kernel
-theorem h_snap50 : clenshawAdvance 40 10 (snap40A, snap40B) = (snap50A, snap50B) := by
-  decide +kernel
-theorem h_snap58 : clenshawAdvance 50 8 (snap50A, snap50B) = (snap58A, snap58B) := by decide +kernel
 
 private def takeCheckpointRows (count : Nat) (state : CheckpointState) : CheckpointState :=
   (state.1.take count, state.2.take count)
@@ -142,8 +139,32 @@ private theorem checkpoint_eq_of_rows {left right : CheckpointState} {count : Na
     (list_eq_of_take_drop (congrArg Prod.fst prefixEquality) (congrArg Prod.fst suffixEquality))
     (list_eq_of_take_drop (congrArg Prod.snd prefixEquality) (congrArg Prod.snd suffixEquality))
 
--- The later matrices have more entries in their first rows. Check a shorter prefix and
--- the remaining rows in separate kernel reductions to bound the live reduction cache.
+-- The triangular checkpoints have more entries in the first rows. Check a shorter prefix
+-- and the remaining rows separately to bound the kernel's reduction cache.
+private theorem snap50_rows_prefix :
+    takeCheckpointRows 15 (clenshawAdvance 40 10 (snap40A, snap40B)) =
+      takeCheckpointRows 15 (snap50A, snap50B) := by decide +kernel
+
+private theorem snap50_rows_suffix :
+    dropCheckpointRows 15 (clenshawAdvance 40 10 (snap40A, snap40B)) =
+      dropCheckpointRows 15 (snap50A, snap50B) := by decide +kernel
+
+theorem h_snap50 : clenshawAdvance 40 10 (snap40A, snap40B) = (snap50A, snap50B) := by
+  as_aux_lemma =>
+    exact checkpoint_eq_of_rows snap50_rows_prefix snap50_rows_suffix
+
+private theorem snap58_rows_prefix :
+    takeCheckpointRows 17 (clenshawAdvance 50 8 (snap50A, snap50B)) =
+      takeCheckpointRows 17 (snap58A, snap58B) := by decide +kernel
+
+private theorem snap58_rows_suffix :
+    dropCheckpointRows 17 (clenshawAdvance 50 8 (snap50A, snap50B)) =
+      dropCheckpointRows 17 (snap58A, snap58B) := by decide +kernel
+
+theorem h_snap58 : clenshawAdvance 50 8 (snap50A, snap50B) = (snap58A, snap58B) := by
+  as_aux_lemma =>
+    exact checkpoint_eq_of_rows snap58_rows_prefix snap58_rows_suffix
+
 private theorem snap65_rows_prefix :
     takeCheckpointRows 21 (clenshawAdvance 58 7 (snap58A, snap58B)) =
       takeCheckpointRows 21 (snap65A, snap65B) := by decide +kernel
@@ -247,7 +268,39 @@ def checkMatSymm (n : Nat) (M : List (List Int)) : Bool :=
     let ri := M.getD i []
     (List.range n).all fun j => ri.getD j 0 == (M.getD j []).getD i 0
 
+/-- Compare each off-diagonal pair once, using its entry below the diagonal. -/
+private def checkLowerTriangle (size : Nat) (matrix : List (List Int)) : Bool :=
+  (List.range size).all fun rowIndex =>
+    let row := matrix.getD rowIndex []
+    (List.range rowIndex).all fun columnIndex =>
+      row.getD columnIndex 0 == (matrix.getD columnIndex []).getD rowIndex 0
+
+private theorem checkLowerTriangle_iff (size : Nat) (matrix : List (List Int)) :
+    checkLowerTriangle size matrix = true ↔ checkMatSymm size matrix = true := by
+  delta checkLowerTriangle checkMatSymm
+  simp only [List.all_eq_true, List.mem_range, beq_iff_eq]
+  constructor
+  · intro lower row hrow column hcolumn
+    rcases Nat.lt_trichotomy row column with less | equal | greater
+    · exact (lower column hcolumn row less).symm
+    · subst column
+      rfl
+    · exact lower row hrow column greater
+  · intro symmetric row hrow column hcolumn
+    exact symmetric row hrow column (Nat.lt_trans hcolumn hrow)
+
+section MatrixSymmetry
+
+@[instance_reducible]
+private def symmetryDecidable (size : Nat) (matrix : List (List Int)) :
+    Decidable (checkMatSymm size matrix = true) :=
+  decidable_of_iff _ (checkLowerTriangle_iff size matrix)
+
+attribute [local instance] symmetryDecidable
+
 theorem h_de_symm : checkMatSymm 40 deApprox = true := by decide +kernel
 theorem h_do_symm : checkMatSymm 40 doApprox = true := by decide +kernel
+
+end MatrixSymmetry
 
 end Erdos36.Regime1Cert
