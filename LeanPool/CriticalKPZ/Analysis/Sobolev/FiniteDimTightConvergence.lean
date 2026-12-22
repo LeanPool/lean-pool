@@ -110,8 +110,8 @@ private theorem measure_eq_of_finite_readout_laws
         (MeasurableSpace.pi : MeasurableSpace (ι → ℝ)))
     (μ ν : Measure E) [IsFiniteMeasure μ]
     (h : ∀ s : Finset ι,
-      Measure.map (fun x : E => fun i : s => F x i.1) μ =
-        Measure.map (fun x : E => fun i : s => F x i.1) ν) :
+      Measure.map (fun x : E => fun i : s => F x i.val) μ =
+        Measure.map (fun x : E => fun i : s => F x i.val) ν) :
     μ = ν := by
   classical
   let C : Set (Set E) :=
@@ -137,14 +137,14 @@ private theorem measure_eq_of_finite_readout_laws
     change ∃ s : Finset ι, ∃ U : ι → Set ℝ,
       (∀ i ∈ s, MeasurableSet (U i)) ∧ B = Set.pi (s : Set ι) U at hB
     obtain ⟨s, U, hU, rfl⟩ := hB
-    let π : E → s → ℝ := fun x i => F x i.1
+    let π : E → s → ℝ := fun x i => F x i.val
     have hπ : Measurable π := by
       apply measurable_pi_iff.mpr
       intro i
-      exact (measurable_pi_iff.mp hmeas) i.1
-    let B' : Set (s → ℝ) := Set.pi Set.univ fun i => U i.1
+      exact (measurable_pi_iff.mp hmeas) i.val
+    let B' : Set (s → ℝ) := Set.pi Set.univ fun i => U i.val
     have hB'meas : MeasurableSet B' :=
-      MeasurableSet.univ_pi fun i => hU i.1 i.2
+      MeasurableSet.univ_pi fun i => hU i.val i.property
     have hfinite := congrArg (fun m : Measure (s → ℝ) => m B') (h s)
     rw [Measure.map_apply hπ hB'meas, Measure.map_apply hπ hB'meas] at hfinite
     have hpre : π ⁻¹' B' = F ⁻¹' Set.pi (s : Set ι) U := by
@@ -173,8 +173,8 @@ theorem tendsto_probabilityMeasure_of_tight_finiteReadoutLaws
     (P : ℕ → ProbabilityMeasure E) (Q : ProbabilityMeasure E)
     (hP : IsTightMeasureSet (Set.range fun n : ℕ => (P n : Measure E)))
     (hread : ∀ s : Finset ι,
-      Tendsto (fun n => (P n).map (fun x : E => fun i : s => F x i.1)) atTop
-        (𝓝 (Q.map (fun x : E => fun i : s => F x i.1)))) :
+      Tendsto (fun n => (P n).map (fun x : E => fun i : s => F x i.val)) atTop
+        (𝓝 (Q.map (fun x : E => fun i : s => F x i.val)))) :
     Tendsto P atTop (𝓝 Q) := by
   classical
   have hTight : IsTightMeasureSet
@@ -195,14 +195,14 @@ theorem tendsto_probabilityMeasure_of_tight_finiteReadoutLaws
   intro R hR hcluster
   obtain ⟨φ, hφ, hlim⟩ := hcluster.tendsto_subseq
   have hfinite : ∀ s : Finset ι,
-      Measure.map (fun x : E => fun i : s => F x i.1) (R : Measure E) =
-        Measure.map (fun x : E => fun i : s => F x i.1) (Q : Measure E) := by
+      Measure.map (fun x : E => fun i : s => F x i.val) (R : Measure E) =
+        Measure.map (fun x : E => fun i : s => F x i.val) (Q : Measure E) := by
     intro s
-    let G : E → s → ℝ := fun x i => F x i.1
-    have hproj : Continuous (fun f : ι → ℝ => fun i : s => f i.1) := by
+    let G : E → s → ℝ := fun x i => F x i.val
+    have hproj : Continuous (fun f : ι → ℝ => fun i : s => f i.val) := by
       apply continuous_pi_iff.mpr
       intro i
-      exact continuous_apply i.1
+      exact continuous_apply i.val
     have hG : Continuous G := hproj.comp hF
     have hclusterMap : Tendsto (fun n => (P (φ n)).map G) atTop
         (𝓝 (R.map G)) :=

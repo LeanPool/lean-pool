@@ -85,12 +85,12 @@ instance pinnedPathSecondCountableTopology : SecondCountableTopology PinnedPath 
 /-- H, `QPDpRp`: the continuous unnormalized exponential weight. -/
 theorem continuous_queueWeight (β : PositiveTemperature) (B Y : PinnedPath) :
     Continuous (queueWeight β B Y) :=
-  Real.continuous_exp.comp (continuous_const.mul (Y.1.continuous.sub B.1.continuous))
+  Real.continuous_exp.comp (continuous_const.mul (Y.val.continuous.sub B.val.continuous))
 
 /-- H, `Did2`: separate the endpoint from the integration variable. -/
 theorem queueKernel_eq_weight (β : PositiveTemperature) (B Y : PinnedPath) (y x : ℝ) :
     queueKernel β B Y y x =
-      Real.exp (β.1 * (B y - Y y)) * queueWeight β B Y x := by
+      Real.exp (β.val * (B y - Y y)) * queueWeight β B Y x := by
   unfold queueKernel queueWeight increment
   rw [← Real.exp_add]
   congr 1
@@ -103,19 +103,19 @@ theorem queue_integrals_of_domain_provider (β : PositiveTemperature) (B Y : Pin
   -- A positive liminf supplies one positive lower bound for the slope ratio.
   obtain ⟨c, hc, hclim⟩ := EReal.exists_between_coe_real h
   have hcpos : 0 < c := EReal.coe_lt_coe_iff.mp hc
-  have htail : ∀ᶠ x in atBot, ‖queueWeight β B Y x‖ ≤ Real.exp ((β.1 * c) * x) := by
+  have htail : ∀ᶠ x in atBot, ‖queueWeight β B Y x‖ ≤ Real.exp ((β.val * c) * x) := by
     filter_upwards [eventually_lt_of_lt_liminf hclim, eventually_lt_atBot (0 : ℝ)] with x hx hx0
     have hxratio : c < (Y x - B x) / x := EReal.coe_lt_coe_iff.mp hx
     have hbound : Y x - B x ≤ c * x := ((lt_div_iff_of_neg hx0).mp hxratio).le
     rw [queueWeight, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
     apply Real.exp_le_exp.mpr
     calc
-      β.1 * (Y x - B x) ≤ β.1 * (c * x) := mul_le_mul_of_nonneg_left hbound β.2.le
-      _ = (β.1 * c) * x := (mul_assoc _ _ _).symm
+      β.val * (Y x - B x) ≤ β.val * (c * x) := mul_le_mul_of_nonneg_left hbound β.property.le
+      _ = (β.val * c) * x := (mul_assoc _ _ _).symm
   -- Integrate the exponential bound and then the compact remainder.
   have hweight (y : ℝ) : IntegrableOn (queueWeight β B Y) (Set.Iic y) :=
     integrableOn_Iic_of_exponential_tail (continuous_queueWeight β B Y)
-      (mul_pos β.2 hcpos) htail y
+      (mul_pos β.property hcpos) htail y
   intro y
   have hkernel : IntegrableOn (queueKernel β B Y y) (Set.Iic y) := by
     change IntegrableOn (fun x => queueKernel β B Y y x) _
@@ -138,7 +138,7 @@ theorem queue_integrands_measurable_provider (β : PositiveTemperature) (B Y : P
 
 /-- H, `Did2`: pull the endpoint factor outside the integral. -/
 theorem queueIntegral_eq_weightIntegral (β : PositiveTemperature) (p : QueueInput β) (y : ℝ) :
-    queueIntegral β p y = Real.exp (β.1 * (p.1.1 y - p.1.2 y)) *
+    queueIntegral β p y = Real.exp (β.val * (p.val.1 y - p.val.2 y)) *
       queueWeightIntegral β p y := by
   unfold queueIntegral queueWeightIntegral
   simp_rw [queueKernel_eq_weight]
@@ -146,11 +146,11 @@ theorem queueIntegral_eq_weightIntegral (β : PositiveTemperature) (p : QueueInp
 
 /-- H, `Did2`: rewrite the workload as an endpoint difference plus a log integral. -/
 theorem q_eq_log_weightIntegral (β : PositiveTemperature) (p : QueueInput β) (y : ℝ) :
-    q β p y = p.1.1 y - p.1.2 y + β.1⁻¹ * Real.log (queueWeightIntegral β p y) := by
-  have hwpos : 0 < queueWeightIntegral β p y := (p.2.2 y).2.2
+    q β p y = p.val.1 y - p.val.2 y + β.val⁻¹ * Real.log (queueWeightIntegral β p y) := by
+  have hwpos : 0 < queueWeightIntegral β p y := (p.property.2 y).2.2
   unfold q
   rw [queueIntegral_eq_weightIntegral, Real.log_mul (Real.exp_ne_zero _) hwpos.ne', Real.log_exp]
-  have hb : β.1 ≠ 0 := β.2.ne'
+  have hb : β.val ≠ 0 := β.property.ne'
   field_simp [hb]
 
 /-- H, `QPDpRp`: all three guarded output functions are continuous, and `D,R` are pinned. -/
@@ -160,30 +160,30 @@ theorem queue_outputs_continuous_provider (β : PositiveTemperature) (p : QueueI
       d β p 0 = 0 ∧ r β p 0 = 0 := by
   -- The half-line primitive is continuous and positive, so its logarithm is continuous.
   have hI : Continuous (queueWeightIntegral β p) :=
-    continuous_integral_Iic (continuous_queueWeight β p.1.1 p.1.2) (fun y => (p.2.2 y).2.1)
+    continuous_integral_Iic (continuous_queueWeight β p.val.1 p.val.2) (fun y => (p.property.2 y).2.1)
   have hlog : Continuous (fun y => Real.log (queueWeightIntegral β p y)) :=
-    hI.log (fun y => (p.2.2 y).2.2.ne')
+    hI.log (fun y => (p.property.2 y).2.2.ne')
   have hq : Continuous (q β p) := by
     change Continuous (fun y => q β p y)
     simp_rw [q_eq_log_weightIntegral]
-    exact (p.1.1.1.continuous.sub p.1.2.1.continuous).add (continuous_const.mul hlog)
+    exact (p.val.1.val.continuous.sub p.val.2.val.continuous).add (continuous_const.mul hlog)
   -- Add the original paths and subtract the fixed normalization at zero.
-  refine ⟨hq, (p.1.2.1.continuous.add hq).sub continuous_const,
-    (p.1.1.1.continuous.add continuous_const).sub hq, ?_, ?_⟩
-  · simp only [d, p.1.2.2, zero_add, sub_self]
-  · simp only [r, p.1.1.2, zero_add, sub_self]
+  refine ⟨hq, (p.val.2.val.continuous.add hq).sub continuous_const,
+    (p.val.1.val.continuous.add continuous_const).sub hq, ?_, ?_⟩
+  · simp only [d, p.val.2.property, zero_add, sub_self]
+  · simp only [r, p.val.1.property, zero_add, sub_self]
 
 /-- H, `lem:pQalt`, `Rid`: the residual's complementary integral ratio. -/
 theorem r_exponential_formula_provider (β : PositiveTemperature) (p : QueueInput β) (y : ℝ) :
-    Real.exp (β.1 * r β p y) = Real.exp (β.1 * p.1.2 y) *
+    Real.exp (β.val * r β p y) = Real.exp (β.val * p.val.2 y) *
       queueWeightIntegral β p 0 / queueWeightIntegral β p y := by
-  have hb : β.1 ≠ 0 := β.2.ne'
-  have h0 : 0 < queueWeightIntegral β p 0 := (p.2.2 0).2.2
-  have hy : 0 < queueWeightIntegral β p y := (p.2.2 y).2.2
+  have hb : β.val ≠ 0 := β.property.ne'
+  have h0 : 0 < queueWeightIntegral β p 0 := (p.property.2 0).2.2
+  have hy : 0 < queueWeightIntegral β p y := (p.property.2 y).2.2
   -- Substitute the separated workload formula and cancel the pinned endpoints.
-  have hr : β.1 * r β p y = β.1 * p.1.2 y +
+  have hr : β.val * r β p y = β.val * p.val.2 y +
       Real.log (queueWeightIntegral β p 0) - Real.log (queueWeightIntegral β p y) := by
-    rw [r, q_eq_log_weightIntegral, q_eq_log_weightIntegral, p.1.1.2, p.1.2.2]
+    rw [r, q_eq_log_weightIntegral, q_eq_log_weightIntegral, p.val.1.property, p.val.2.property]
     field_simp [hb]
     ring
   rw [hr, Real.exp_sub, Real.exp_add, Real.exp_log h0, Real.exp_log hy]
@@ -194,21 +194,21 @@ theorem measurableSet_increment_le_provider :
     MeasurableSet {p : PinnedPath × PinnedPath | incrementLe p.1 p.2} := by
   have heq (B Y : PinnedPath) : incrementLe B Y ↔
       ∀ u v : ℚ, u < v → increment B u v ≤ increment Y u v :=
-    continuous_increment_le_iff_rational B.1.continuous Y.1.continuous
+    continuous_increment_le_iff_rational B.val.continuous Y.val.continuous
   simp only [heq, Set.ofPred_forall]
   refine .iInter (fun u => .iInter (fun v => .iInter (fun _ => ?_)))
   exact (isClosed_le
-    (((continuous_eval_const (v : ℝ)).comp (continuous_subtype_val.comp continuous_fst)).sub
-      ((continuous_eval_const (u : ℝ)).comp (continuous_subtype_val.comp continuous_fst)))
-    (((continuous_eval_const (v : ℝ)).comp (continuous_subtype_val.comp continuous_snd)).sub
-      ((continuous_eval_const (u : ℝ)).comp (continuous_subtype_val.comp
+    (((continuous_eval_const (v : ℝ)).comp (continuous_subtypeVal.comp continuous_fst)).sub
+      ((continuous_eval_const (u : ℝ)).comp (continuous_subtypeVal.comp continuous_fst)))
+    (((continuous_eval_const (v : ℝ)).comp (continuous_subtypeVal.comp continuous_snd)).sub
+      ((continuous_eval_const (u : ℝ)).comp (continuous_subtypeVal.comp
         continuous_snd)))).measurableSet
 
 /-- H, `Xndef`: strict order is weak order plus strict tests on rational interior intervals. -/
 theorem increment_lt_iff_rational (B Y : PinnedPath) :
     incrementLt B Y ↔ incrementLe B Y ∧
       ∀ u v : ℚ, u < v → increment B u v < increment Y u v := by
-  have hstrict := continuous_increment_lt_iff_rational B.1.continuous Y.1.continuous
+  have hstrict := continuous_increment_lt_iff_rational B.val.continuous Y.val.continuous
   constructor
   · intro h
     exact ⟨fun x y hxy => (h x y hxy).le, hstrict.mp h⟩
@@ -223,10 +223,10 @@ theorem measurableSet_increment_lt_provider :
   refine measurableSet_increment_le_provider.inter
     (.iInter (fun u => .iInter (fun v => .iInter (fun _ => ?_))))
   exact (isOpen_lt
-    (((continuous_eval_const (v : ℝ)).comp (continuous_subtype_val.comp continuous_fst)).sub
-      ((continuous_eval_const (u : ℝ)).comp (continuous_subtype_val.comp continuous_fst)))
-    (((continuous_eval_const (v : ℝ)).comp (continuous_subtype_val.comp continuous_snd)).sub
-      ((continuous_eval_const (u : ℝ)).comp (continuous_subtype_val.comp
+    (((continuous_eval_const (v : ℝ)).comp (continuous_subtypeVal.comp continuous_fst)).sub
+      ((continuous_eval_const (u : ℝ)).comp (continuous_subtypeVal.comp continuous_fst)))
+    (((continuous_eval_const (v : ℝ)).comp (continuous_subtypeVal.comp continuous_snd)).sub
+      ((continuous_eval_const (u : ℝ)).comp (continuous_subtypeVal.comp
         continuous_snd)))).measurableSet
 
 /-- H, `QPDpRp`: existence and uniqueness of the continuous-path queue outputs. -/
@@ -268,7 +268,7 @@ theorem measurableSet_has_left_slope_provider :
       simpa only [sub_add_cancel, zero_add] using hp.add_const p.2
   rw [heq]
   exact measurableSet_tendsto_zero_atBot _ (fun x =>
-    (((continuous_eval_const x).comp (continuous_subtype_val.comp continuous_fst)).div_const x).sub
+    (((continuous_eval_const x).comp (continuous_subtypeVal.comp continuous_fst)).div_const x).sub
       continuous_snd)
 
 /-- H, `Q400`: the minimal corrected queue domain is Borel. -/
@@ -276,31 +276,31 @@ theorem measurableSet_has_left_slope_provider :
 theorem measurableSet_queue_domain_provider :
     MeasurableSet {p : PinnedPath × PinnedPath | queueDomain p.1 p.2} := by
   exact measurableSet_positive_liminf _ (fun x =>
-    ((continuous_eval_const x).comp (continuous_subtype_val.comp continuous_snd)).sub
-      ((continuous_eval_const x).comp (continuous_subtype_val.comp continuous_fst)))
+    ((continuous_eval_const x).comp (continuous_subtypeVal.comp continuous_snd)).sub
+      ((continuous_eval_const x).comp (continuous_subtypeVal.comp continuous_fst)))
 
 /-- H, `QPDpRp`: Borel continuous-path realizations on the entire minimal domain. -/
 -- ERRATUM KH-E16: truncated integrals yield Borel maps on the corrected domain.
 theorem queue_maps_measurable_provider (β : PositiveTemperature) :
     ∃ (Q : QueueDomain → C(ℝ, ℝ)) (D R : QueueDomain → PinnedPath),
-      (∀ p : QueueDomain, isQ β p.1.1 p.1.2 (Q p) ∧
-        isD β p.1.1 p.1.2 (D p) ∧ isR β p.1.1 p.1.2 (R p)) ∧
+      (∀ p : QueueDomain, isQ β p.val.1 p.val.2 (Q p) ∧
+        isD β p.val.1 p.val.2 (D p) ∧ isR β p.val.1 p.val.2 (R p)) ∧
       Measurable Q ∧ Measurable D ∧ Measurable R := by
   let input : QueueDomain → QueueInput β := fun p =>
-    ⟨p.1, p.2, queue_integrals_of_domain_provider β p.1.1 p.1.2 p.2⟩
+    ⟨p.val, p.property, queue_integrals_of_domain_provider β p.val.1 p.val.2 p.property⟩
   -- The jointly continuous weight has measurable half-line integrals.
-  have hw : Continuous (fun z : QueueDomain × ℝ => queueWeight β z.1.1.1 z.1.1.2 z.2) := by
+  have hw : Continuous (fun z : QueueDomain × ℝ => queueWeight β z.1.val.1 z.1.val.2 z.2) := by
     unfold queueWeight
     fun_prop
   have hI (y : ℝ) : Measurable (fun p : QueueDomain => queueWeightIntegral β (input p) y) :=
     (hw.measurable.stronglyMeasurable.integral_prod_right'
       (ν := volume.restrict (Set.Iic y))).measurable
-  have hB (y : ℝ) : Measurable (fun p : QueueDomain => p.1.1 y) :=
+  have hB (y : ℝ) : Measurable (fun p : QueueDomain => p.val.1 y) :=
     (ContinuousMap.measurable_eval y).comp
-      (measurable_subtype_coe.comp (measurable_fst.comp measurable_subtype_coe))
-  have hY (y : ℝ) : Measurable (fun p : QueueDomain => p.1.2 y) :=
+      (measurable_subtypeVal.comp (measurable_fst.comp measurable_subtypeVal))
+  have hY (y : ℝ) : Measurable (fun p : QueueDomain => p.val.2 y) :=
     (ContinuousMap.measurable_eval y).comp
-      (measurable_subtype_coe.comp (measurable_snd.comp measurable_subtype_coe))
+      (measurable_subtypeVal.comp (measurable_snd.comp measurable_subtypeVal))
   have hq (y : ℝ) : Measurable (fun p : QueueDomain => q β (input p) y) := by
     simp_rw [q_eq_log_weightIntegral]
     exact ((hB y).sub (hY y)).add (measurable_const.mul (hI y).log)
@@ -345,7 +345,7 @@ are preserved by its residual and departure, respectively. -/
 -- ERRATUM KH-E18: the eventual exponential squeeze chooses 0 < 2ε < b-a.
 theorem queue_preserves_left_slopes_provider (β : PositiveTemperature) (B Y : PinnedPath)
     (a b : ℝ) (hB : hasLeftSlope B a) (hY : hasLeftSlope Y b) (hab : a < b) :
-    queueDomain B Y ∧ ∃ p : QueueInput β, p.1 = (B, Y) ∧
+    queueDomain B Y ∧ ∃ p : QueueInput β, p.val = (B, Y) ∧
       hasLeftSlope (r β p) a ∧ hasLeftSlope (d β p) b := by
   have hgap : Tendsto (fun x : ℝ => (Y x - B x) / x) atBot (𝓝 (b - a)) := by
     simpa only [sub_div] using hY.sub hB
@@ -355,15 +355,15 @@ theorem queue_preserves_left_slopes_provider (β : PositiveTemperature) (B Y : P
     exact EReal.coe_lt_coe_iff.mpr (sub_pos.mpr hab)
   let p : QueueInput β := ⟨(B, Y), hdom, queue_integrals_of_domain_provider β B Y hdom⟩
   -- The source's exponential squeeze identifies the logarithmic integral's slope.
-  have hexp : Tendsto (fun x : ℝ => β.1 * (Y x - B x) / x) atBot (𝓝 (β.1 * (b - a))) := by
-    simpa only [mul_div_assoc] using hgap.const_mul β.1
-  have hlog := tendsto_log_integral_Iic_div (mul_pos β.2 (sub_pos.mpr hab)) hexp
-    (fun y => (p.2.2 y).2.1)
+  have hexp : Tendsto (fun x : ℝ => β.val * (Y x - B x) / x) atBot (𝓝 (β.val * (b - a))) := by
+    simpa only [mul_div_assoc] using hgap.const_mul β.val
+  have hlog := tendsto_log_integral_Iic_div (mul_pos β.property (sub_pos.mpr hab)) hexp
+    (fun y => (p.property.2 y).2.1)
   have hq : hasLeftSlope (q β p) 0 := by
     change Tendsto (fun x : ℝ => q β p x / x) atBot (𝓝 0)
-    have hsum := (hB.sub hY).add (hlog.const_mul β.1⁻¹)
-    have hc : a - b + β.1⁻¹ * (β.1 * (b - a)) = 0 := by
-      rw [← mul_assoc, inv_mul_cancel₀ β.2.ne', one_mul]
+    have hsum := (hB.sub hY).add (hlog.const_mul β.val⁻¹)
+    have hc : a - b + β.val⁻¹ * (β.val * (b - a)) = 0 := by
+      rw [← mul_assoc, inv_mul_cancel₀ β.property.ne', one_mul]
       ring
     rw [hc] at hsum
     convert hsum using 1
@@ -447,10 +447,10 @@ theorem simplex_integrals_of_left_slopes_provider (β : PositiveTemperature) (n 
 
 /-- H, `Did2`: departure increments are driver increments plus a log integral ratio. -/
 theorem d_increment_eq_log_ratio (β : PositiveTemperature) (p : QueueInput β) (x y : ℝ) :
-    increment (d β p) x y = increment p.1.1 x y +
-      β.1⁻¹ * Real.log (queueWeightIntegral β p y / queueWeightIntegral β p x) := by
-  have hy : queueWeightIntegral β p y ≠ 0 := (p.2.2 y).2.2.ne'
-  have hx : queueWeightIntegral β p x ≠ 0 := (p.2.2 x).2.2.ne'
+    increment (d β p) x y = increment p.val.1 x y +
+      β.val⁻¹ * Real.log (queueWeightIntegral β p y / queueWeightIntegral β p x) := by
+  have hy : queueWeightIntegral β p y ≠ 0 := (p.property.2 y).2.2.ne'
+  have hx : queueWeightIntegral β p x ≠ 0 := (p.property.2 x).2.2.ne'
   rw [Real.log_div hy hx]
   unfold increment d
   simp_rw [q_eq_log_weightIntegral]
@@ -462,7 +462,7 @@ theorem d_preserves_increment_order_provider (β : PositiveTemperature) (B Y Y' 
     (a b b' : ℝ) (hB : hasLeftSlope B a) (hY : hasLeftSlope Y b)
     (hY' : hasLeftSlope Y' b') (hab : a < b) (hab' : a < b')
     (hYY' : incrementLe Y Y') :
-    ∃ p p' : QueueInput β, p.1 = (B, Y) ∧ p'.1 = (B, Y') ∧
+    ∃ p p' : QueueInput β, p.val = (B, Y) ∧ p'.val = (B, Y') ∧
       incrementLt B (d β p) ∧ incrementLe (d β p) (d β p') ∧
       (incrementLt Y Y' → incrementLt (d β p) (d β p')) := by
   have hdom := (queue_preserves_left_slopes_provider β B Y a b hB hY hab).1
@@ -475,13 +475,13 @@ theorem d_preserves_increment_order_provider (β : PositiveTemperature) (B Y Y' 
     unfold queueWeight
     rw [← Real.exp_sub, ← Real.exp_sub]
     apply Real.exp_le_exp.mpr
-    have h := mul_le_mul_of_nonneg_left (hYY' u v huv) β.2.le
+    have h := mul_le_mul_of_nonneg_left (hYY' u v huv) β.property.le
     unfold increment at h
     nlinarith only [h]
   have hcompare (x y : ℝ) (hxy : x < y) := cumulative_ratio_order
     (continuous_queueWeight β B Y) (continuous_queueWeight β B Y')
     (fun _ => Real.exp_pos _) (fun _ => Real.exp_pos _)
-    (fun z => (p.2.2 z).2.1) (fun z => (p'.2.2 z).2.1)
+    (fun z => (p.property.2 z).2.1) (fun z => (p'.2.2 z).2.1)
     (fun z => (p.2.2 z).2.2) (fun z => (p'.2.2 z).2.2) hratio hxy
   refine ⟨p, p', rfl, rfl, ?_, ?_, ?_⟩
   · intro x y hxy

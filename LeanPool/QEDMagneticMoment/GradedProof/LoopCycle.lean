@@ -67,7 +67,7 @@ theorem outsideGraph_reachable {C : Contraction nf nA κ} {S : Set (Line C)}
 
 theorem exists_line_of_mem_edgeSet {C : Contraction nf nA κ} {S : Set (Line C)}
     (e : (outsideGraph C S).edgeSet) :
-    ∃ g : {g : Line C // g ∉ S}, s(g.1.ends.1, g.1.ends.2) = e.1 := by
+    ∃ g : {g : Line C // g ∉ S}, s(g.val.ends.1, g.val.ends.2) = e.val := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
   | _ u w =>
@@ -117,25 +117,25 @@ theorem sameCycle_of_apply_eq' {α : Type} {σ : Equiv.Perm α} {a b : α} (h : 
   h ▸ Equiv.Perm.sameCycle_apply_right.mpr (Equiv.Perm.SameCycle.refl σ a)
 
 /-- On a cycle without external field, the `Ψ` of every vertex is contracted with a vertex. -/
-theorem isRight_of_sameCycle (hZ : ∀ i, ¬ C.1.1.SameCycle (.inl i) (.inr t))
-    {a : Wick.FermionVertex κ} (ha : C.1.1.SameCycle (.inr a) (.inr t)) :
-    (C.1.1 (.inr a)).isRight := by
-  rcases h : C.1.1 (.inr a) with i | b
+theorem isRight_of_sameCycle (hZ : ∀ i, ¬ C.val.1.SameCycle (.inl i) (.inr t))
+    {a : Wick.FermionVertex κ} (ha : C.val.1.SameCycle (.inr a) (.inr t)) :
+    (C.val.1 (.inr a)).isRight := by
+  rcases h : C.val.1 (.inr a) with i | b
   · exact absurd ((sameCycle_of_apply_eq' h).symm.trans ha) (hZ i)
   · rfl
 
-theorem apply_eq_inr_getRight {a : Wick.FermionVertex κ} (ha : (C.1.1 (.inr a)).isRight) :
-    C.1.1 (.inr a) = .inr ((C.1.1 (.inr a)).getRight ha) :=
+theorem apply_eq_inr_getRight {a : Wick.FermionVertex κ} (ha : (C.val.1 (.inr a)).isRight) :
+    C.val.1 (.inr a) = .inr ((C.val.1 (.inr a)).getRight ha) :=
   (Sum.inr_getRight _ ha).symm
 
 /-- **The lines of a closed cycle join its vertices.** Following the cycle from `x` to `t`,
 every step is a fermion line of the cycle starting at a vertex other than `t`. -/
-theorem reflTransGen_of_cycle (hZ : ∀ i, ¬ C.1.1.SameCycle (.inl i) (.inr t))
+theorem reflTransGen_of_cycle (hZ : ∀ i, ¬ C.val.1.SameCycle (.inl i) (.inr t))
     {T : Set (Line C)}
-    (hT : ∀ (a : Wick.FermionVertex κ) (ha : (C.1.1 (.inr a)).isRight),
-      C.1.1.SameCycle (.inr a) (.inr t) → a ≠ t → (.inl ⟨a, ha⟩ : Line C) ∉ T) :
-    ∀ (n : ℕ) (x : Wick.FermionVertex κ), C.1.1.SameCycle (.inr x) (.inr t) →
-      (C.1.1 ^ n) (.inr x) = .inr t → ReflTransGen (Joined C T) x.1 t.1 := by
+    (hT : ∀ (a : Wick.FermionVertex κ) (ha : (C.val.1 (.inr a)).isRight),
+      C.val.1.SameCycle (.inr a) (.inr t) → a ≠ t → (.inl ⟨a, ha⟩ : Line C) ∉ T) :
+    ∀ (n : ℕ) (x : Wick.FermionVertex κ), C.val.1.SameCycle (.inr x) (.inr t) →
+      (C.val.1 ^ n) (.inr x) = .inr t → ReflTransGen (Joined C T) x.val t.val := by
   intro n
   induction n with
   | zero =>
@@ -148,39 +148,39 @@ theorem reflTransGen_of_cycle (hZ : ∀ i, ¬ C.1.1.SameCycle (.inl i) (.inr t))
     · rw [hxt]
     have hr := isRight_of_sameCycle hZ hx
     have hy := apply_eq_inr_getRight hr
-    set y := (C.1.1 (.inr x)).getRight hr
-    have hyc : C.1.1.SameCycle (.inr y) (.inr t) := (sameCycle_of_apply_eq' hy).symm.trans hx
-    have h' : (C.1.1 ^ n) (.inr y) = .inr t := by
+    set y := (C.val.1 (.inr x)).getRight hr
+    have hyc : C.val.1.SameCycle (.inr y) (.inr t) := (sameCycle_of_apply_eq' hy).symm.trans hx
+    have h' : (C.val.1 ^ n) (.inr y) = .inr t := by
       rw [pow_succ, Equiv.Perm.mul_apply, hy] at h
       exact h
-    have hj : Joined C T x.1 y.1 := ⟨.inl ⟨x, hr⟩, hT x hr hx hxt, Or.inr rfl⟩
+    have hj : Joined C T x.val y.val := ⟨.inl ⟨x, hr⟩, hT x hr hx hxt, Or.inr rfl⟩
     exact ReflTransGen.head hj (ih y hyc h')
 
 /-- The fermion line at `t`, on a cycle without external field. -/
-def fline (hZ : ∀ i, ¬ C.1.1.SameCycle (.inl i) (.inr t)) : Line C :=
+def fline (hZ : ∀ i, ¬ C.val.1.SameCycle (.inl i) (.inr t)) : Line C :=
   .inl ⟨t, isRight_of_sameCycle hZ (Equiv.Perm.SameCycle.refl _ _)⟩
 
 /-- **A fermion line of a closed cycle is not needed for connectivity.** -/
-theorem reflTransGen_ends_fline (hZ : ∀ i, ¬ C.1.1.SameCycle (.inl i) (.inr t))
+theorem reflTransGen_ends_fline (hZ : ∀ i, ¬ C.val.1.SameCycle (.inl i) (.inr t))
     {T : Set (Line C)}
-    (hT : ∀ (a : Wick.FermionVertex κ) (ha : (C.1.1 (.inr a)).isRight),
-      C.1.1.SameCycle (.inr a) (.inr t) → a ≠ t → (.inl ⟨a, ha⟩ : Line C) ∉ T) :
+    (hT : ∀ (a : Wick.FermionVertex κ) (ha : (C.val.1 (.inr a)).isRight),
+      C.val.1.SameCycle (.inr a) (.inr t) → a ≠ t → (.inl ⟨a, ha⟩ : Line C) ∉ T) :
     ReflTransGen (Joined C T) (fline hZ).ends.1 (fline hZ).ends.2 := by
-  have hr := isRight_of_sameCycle hZ (Equiv.Perm.SameCycle.refl C.1.1 (.inr t))
+  have hr := isRight_of_sameCycle hZ (Equiv.Perm.SameCycle.refl C.val.1 (.inr t))
   have hy := apply_eq_inr_getRight hr
-  set s := (C.1.1 (.inr t)).getRight hr
-  have hs : C.1.1.SameCycle (.inr s) (.inr t) :=
+  set s := (C.val.1 (.inr t)).getRight hr
+  have hs : C.val.1.SameCycle (.inr s) (.inr t) :=
     (sameCycle_of_apply_eq' hy).symm
   obtain ⟨n, hn⟩ := hs.exists_nat_pow_eq
   exact reflTransGen_of_cycle hZ hT n s hs hn
 
-theorem ne_fline {hZ : ∀ i, ¬ C.1.1.SameCycle (.inl i) (.inr t)} {a : Wick.FermionVertex κ}
-    (ha : (C.1.1 (.inr a)).isRight) (hat : a ≠ t) : (.inl ⟨a, ha⟩ : Line C) ≠ fline hZ :=
-  fun h => hat (congrArg (fun x : FermionLine C => x.1) (Sum.inl_injective h))
+theorem ne_fline {hZ : ∀ i, ¬ C.val.1.SameCycle (.inl i) (.inr t)} {a : Wick.FermionVertex κ}
+    (ha : (C.val.1 (.inr a)).isRight) (hat : a ≠ t) : (.inl ⟨a, ha⟩ : Line C) ≠ fline hZ :=
+  fun h => hat (congrArg (fun x : FermionLine C => x.val) (Sum.inl_injective h))
 
 /-- **With connected vertices, a closed fermion cycle gives a loop.** -/
 theorem one_le_loopCount (hV : VerticesConnected C)
-    (hZ : ∀ i, ¬ C.1.1.SameCycle (.inl i) (.inr t)) : 1 ≤ loopCount C := by
+    (hZ : ∀ i, ¬ C.val.1.SameCycle (.inl i) (.inr t)) : 1 ≤ loopCount C := by
   have hconn : ∀ u w, ReflTransGen (Joined C {fline hZ}) u w := fun u w =>
     QED.TwoLoop.LoopBound.reflTransGen_joined_of_ends (fun g _ => by
       by_cases hg : g = fline hZ
@@ -190,12 +190,12 @@ theorem one_le_loopCount (hV : VerticesConnected C)
   have h1 := card_le_card_add_one hconn
   have h2 := card_compl_add C {fline hZ}
   rw [Set.ncard_singleton] at h2
-  have h3 := QED.TwoLoop.LoopBoundTwo.loopCount_add_eq hV (Fin.pos t.1)
+  have h3 := QED.TwoLoop.LoopBoundTwo.loopCount_add_eq hV (Fin.pos t.val)
   omega
 
 /-- The vertices of the fermion fields on the cycle of `t`. -/
 def CycleVertex (C : Contraction nf nA κ) (t : Wick.FermionVertex κ) (v : Fin N) : Prop :=
-  ∃ a : Wick.FermionVertex κ, a.1 = v ∧ C.1.1.SameCycle (.inr a) (.inr t)
+  ∃ a : Wick.FermionVertex κ, a.val = v ∧ C.val.1.SameCycle (.inr a) (.inr t)
 
 theorem exists_cross {α : Type} {r : α → α → Prop} {p : α → Prop} {a b : α}
     (h : ReflTransGen r a b) (ha : p a) (hb : ¬ p b) : ∃ x y, r x y ∧ p x ∧ ¬ p y := by
@@ -207,33 +207,33 @@ theorem exists_cross {α : Type} {r : α → α → Prop} {p : α → Prop} {a b
     · exact ih hpb
 
 /-- Both ends of a fermion line of the cycle are vertices of the cycle. -/
-theorem cycleVertex_ends {a : Wick.FermionVertex κ} (ha : (C.1.1 (.inr a)).isRight)
-    (hac : C.1.1.SameCycle (.inr a) (.inr t)) :
+theorem cycleVertex_ends {a : Wick.FermionVertex κ} (ha : (C.val.1 (.inr a)).isRight)
+    (hac : C.val.1.SameCycle (.inr a) (.inr t)) :
     CycleVertex C t (Line.ends (.inl ⟨a, ha⟩ : Line C)).1 ∧
       CycleVertex C t (Line.ends (.inl ⟨a, ha⟩ : Line C)).2 := by
   have hy := apply_eq_inr_getRight ha
-  refine ⟨⟨(C.1.1 (.inr a)).getRight ha, rfl, (sameCycle_of_apply_eq' hy).symm.trans hac⟩,
+  refine ⟨⟨(C.val.1 (.inr a)).getRight ha, rfl, (sameCycle_of_apply_eq' hy).symm.trans hac⟩,
     ⟨a, rfl, hac⟩⟩
 
 /-- **For a 1PI contraction with an external fermion, a closed fermion cycle gives two loops.** -/
 theorem two_le_loopCount (hC : IsOnePI C) (i₀ : Fin nf)
-    (hZ : ∀ i, ¬ C.1.1.SameCycle (.inl i) (.inr t)) : 2 ≤ loopCount C := by
+    (hZ : ∀ i, ¬ C.val.1.SameCycle (.inl i) (.inr t)) : 2 ≤ loopCount C := by
   classical
   have hA := hC.1
-  obtain ⟨s₀, hs₀⟩ : ∃ s₀, C.1.1 (.inl i₀) = .inr s₀ := by
-    rcases h : C.1.1 (.inl i₀) with j | s
+  obtain ⟨s₀, hs₀⟩ : ∃ s₀, C.val.1 (.inl i₀) = .inr s₀ := by
+    rcases h : C.val.1 (.inl i₀) with j | s
     · exact absurd h (hA.1 i₀ j)
     · exact ⟨s, rfl⟩
-  have hout : ¬ CycleVertex C t s₀.1 := by
+  have hout : ¬ CycleVertex C t s₀.val := by
     rintro ⟨a, ha, hac⟩
     have has : a = s₀ := Subtype.ext ha
     subst has
     exact hZ i₀ ((sameCycle_of_apply_eq' hs₀).trans hac)
-  have hin : CycleVertex C t t.1 := ⟨t, rfl, Equiv.Perm.SameCycle.refl _ _⟩
-  obtain ⟨x, y, ⟨g, -, hends⟩, hx, hy⟩ := exists_cross (hC.2.1 t.1 s₀.1) hin hout
+  have hin : CycleVertex C t t.val := ⟨t, rfl, Equiv.Perm.SameCycle.refl _ _⟩
+  obtain ⟨x, y, ⟨g, -, hends⟩, hx, hy⟩ := exists_cross (hC.2.1 t.val s₀.val) hin hout
   -- `g` leaves the cycle's vertices, so it is not a fermion line of the cycle
-  have hgne : ∀ (a : Wick.FermionVertex κ) (ha : (C.1.1 (.inr a)).isRight),
-      C.1.1.SameCycle (.inr a) (.inr t) → (.inl ⟨a, ha⟩ : Line C) ≠ g := by
+  have hgne : ∀ (a : Wick.FermionVertex κ) (ha : (C.val.1 (.inr a)).isRight),
+      C.val.1.SameCycle (.inr a) (.inr t) → (.inl ⟨a, ha⟩ : Line C) ≠ g := by
     intro a ha hac hag
     have := cycleVertex_ends ha hac
     rw [hag] at this
@@ -267,7 +267,7 @@ theorem two_le_loopCount (hC : IsOnePI C) (i₀ : Fin nf)
   have h1 := card_le_card_add_one hconn
   have h2 := card_compl_add C {fline hZ, g}
   rw [Set.ncard_pair hfg] at h2
-  have h3 := QED.TwoLoop.LoopBoundTwo.loopCount_add_eq hC.2.1 (Fin.pos t.1)
+  have h3 := QED.TwoLoop.LoopBoundTwo.loopCount_add_eq hC.2.1 (Fin.pos t.val)
   omega
 
 end Cycle
@@ -301,7 +301,7 @@ theorem ctReaches_of_connected {C : Contraction nf nA κ} (hA : ExternalsAttache
   by_contra hne
   push Not at hne
   have h1 := one_le_loopCount hV hne
-  have h2 := two_mul_loopCount_add_le_sum_order hA hV t.1 ht
+  have h2 := two_mul_loopCount_add_le_sum_order hA hV t.val ht
   omega
 
 /-- **Below order `2 nf + nA + 4`, a 1PI contraction with an external fermion has its
@@ -312,7 +312,7 @@ theorem ctReaches_of_isOnePI {C : Contraction nf nA κ} (hC : IsOnePI C) (hnf : 
   by_contra hne
   push Not at hne
   have h1 := two_le_loopCount hC ⟨0, hnf⟩ hne
-  have h2 := two_mul_loopCount_add_le_sum_order hC.1 hC.2.1 t.1 ht
+  have h2 := two_mul_loopCount_add_le_sum_order hC.1 hC.2.1 t.val ht
   omega
 
 end QED.GradedProof

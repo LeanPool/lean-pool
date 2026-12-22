@@ -393,10 +393,10 @@ theorem Internal.coverEdge_pair_eq_of_map_data_eq_costar {ι : Type v}
   have hk1 : (k : CoverSource G H) = 1 := by
     calc
       (k : CoverSource G H) = treeKuroshVertexInclusion G H d.val.2.2.1 kk := hkk.symm
-      _ = treeKuroshVertexInclusion G H d.1.2.2.1 1 := by rw [hkk1]
+      _ = treeKuroshVertexInclusion G H d.val.2.2.1 1 := by rw [hkk1]
       _ = 1 := by simp
-  have hp : d.1.1 = e.1.1 := by
-    have hpeq : d.1.1 * L⁻¹ = e.1.1 * L⁻¹ := by
+  have hp : d.val.1 = e.val.1 := by
+    have hpeq : d.val.1 * L⁻¹ = e.val.1 * L⁻¹ := by
       simpa [L, hk1] using hpk'
     exact mul_right_cancel hpeq
   exact Prod.ext hp hce
@@ -406,11 +406,11 @@ theorem Internal.coverCostar_eq_of_pair_eq {ι : Type v}
     {x y z : CoverVertex G H}
     (d : @Quiver.Hom (CoverVertex G H) (coverQuiver G H) y x)
     (e : @Quiver.Hom (CoverVertex G H) (coverQuiver G H) z x)
-    (hp : d.1 = e.1) :
+    (hp : d.val = e.val) :
     (⟨y, d⟩ : Quiver.Costar x) = ⟨z, e⟩ := by
-  have hyz : y = z := d.2.1.symm.trans
+  have hyz : y = z := d.property.1.symm.trans
       ((congrArg (fun pe : CoverSource G H × CoverEdge G H =>
-        coverEdgeSource G H pe) hp).trans e.2.1)
+        coverEdgeSource G H pe) hp).trans e.property.1)
   apply Sigma.ext hyz
   cases hyz
   exact heq_of_eq (Subtype.ext hp)

@@ -289,11 +289,11 @@ def chartHalfDiamondRightVertex : chartHalfDiamondComplex.Vertex := by
 theorem chartHalfDiamond_baryEval_coordZero
     (x : GeometricRealization chartHalfDiamondComplex.Vertex
       chartHalfDiamondComplex.cells) :
-    chartHalfDiamondComplex.baryEval x.1 0 =
-      (3 / 4 : ℝ) * x.1 chartHalfDiamondRightVertex := by
-  obtain ⟨t, ht, hsupport⟩ := x.2.2
+    chartHalfDiamondComplex.baryEval x.val 0 =
+      (3 / 4 : ℝ) * x.val chartHalfDiamondRightVertex := by
+  obtain ⟨t, ht, hsupport⟩ := x.property.2
   change Finset (Fin 5) at t
-  have hzero : x.1 (0 : Fin 5) = 0 := by
+  have hzero : x.val (0 : Fin 5) = 0 := by
     apply hsupport
     intro h0
     have ht' : t = {1, 2, 4} ∨ t = {1, 4, 3} := by
@@ -313,8 +313,8 @@ theorem chartHalfDiamond_baryEval_coordZero
     · exact (by decide : (0 : Fin 5) ∉ ({1, 2, 4} : Finset (Fin 5))) h0
     · exact (by decide : (0 : Fin 5) ∉ ({1, 4, 3} : Finset (Fin 5))) h0
   change
-    (∑ v : Fin 5, x.1 v • chartDiamondAffineEquiv (diamondFanPosition 0 v)) 0 =
-      (3 / 4 : ℝ) * x.1 (1 : Fin 5)
+    (∑ v : Fin 5, x.val v • chartDiamondAffineEquiv (diamondFanPosition 0 v)) 0 =
+      (3 / 4 : ℝ) * x.val (1 : Fin 5)
   simp [chartDiamondAffineEquiv, chartDiamondLinearEquiv, diamondFanPosition, planePoint,
     Fin.sum_univ_succ, hzero]
   ring
@@ -322,8 +322,8 @@ theorem chartHalfDiamond_baryEval_coordZero
 theorem chartHalfDiamond_baryEval_coordZero_eq_zero_iff
     (x : GeometricRealization chartHalfDiamondComplex.Vertex
       chartHalfDiamondComplex.cells) :
-    chartHalfDiamondComplex.baryEval x.1 0 = 0 ↔
-      x.1 chartHalfDiamondRightVertex = 0 := by
+    chartHalfDiamondComplex.baryEval x.val 0 = 0 ↔
+      x.val chartHalfDiamondRightVertex = 0 := by
   rw [chartHalfDiamond_baryEval_coordZero]
   constructor
   · intro h
@@ -346,11 +346,11 @@ def chartHalfDiamondLowerBoundaryEdge :
 theorem chartHalfDiamond_coordZero_iff_boundaryEdgeCarrier
     (x : GeometricRealization chartHalfDiamondComplex.Vertex
       chartHalfDiamondComplex.cells) :
-    chartHalfDiamondComplex.baryEval x.1 0 = 0 ↔
-      (∀ v ∉ chartHalfDiamondUpperBoundaryEdge, x.1 v = 0) ∨
-      (∀ v ∉ chartHalfDiamondLowerBoundaryEdge, x.1 v = 0) := by
+    chartHalfDiamondComplex.baryEval x.val 0 = 0 ↔
+      (∀ v ∉ chartHalfDiamondUpperBoundaryEdge, x.val v = 0) ∨
+      (∀ v ∉ chartHalfDiamondLowerBoundaryEdge, x.val v = 0) := by
   rw [chartHalfDiamond_baryEval_coordZero_eq_zero_iff]
-  obtain ⟨t, ht, hsupport⟩ := x.2.2
+  obtain ⟨t, ht, hsupport⟩ := x.property.2
   change Finset (Fin 5) at t
   have ht' : t = {1, 2, 4} ∨ t = {1, 4, 3} := by
     rw [show chartHalfDiamondComplex.cells = chartHalfDiamondMesh.triangles by
@@ -413,16 +413,16 @@ noncomputable def ChartKind.patchBoundaryEdges :
 `patchBoundaryEdges`. -/
 theorem ChartKind.patchComplex_isModelBoundary_iff (k : ChartKind)
     (x : GeometricRealization k.patchComplex.Vertex k.patchComplex.cells) :
-    k.IsModelBoundary (k.patchComplex.baryEval x.1) ↔
-      ∃ e ∈ k.patchBoundaryEdges, ∀ v ∉ e, x.1 v = 0 := by
+    k.IsModelBoundary (k.patchComplex.baryEval x.val) ↔
+      ∃ e ∈ k.patchBoundaryEdges, ∀ v ∉ e, x.val v = 0 := by
   cases k with
   | disk => simp [ChartKind.IsModelBoundary, ChartKind.patchBoundaryEdges]
   | halfDisk =>
-      change chartHalfDiamondComplex.baryEval x.1 0 = 0 ↔
+      change chartHalfDiamondComplex.baryEval x.val 0 = 0 ↔
         ∃ e ∈
           ({chartHalfDiamondUpperBoundaryEdge, chartHalfDiamondLowerBoundaryEdge} :
             Finset (Finset chartHalfDiamondComplex.Vertex)),
-          ∀ v ∉ e, x.1 v = 0
+          ∀ v ∉ e, x.val v = 0
       rw [chartHalfDiamond_coordZero_iff_boundaryEdgeCarrier]
       simp only [Finset.mem_insert, Finset.mem_singleton]
       constructor
@@ -441,9 +441,9 @@ theorem ChartKind.patchComplex_isModelBoundary_facewise (k : ChartKind) :
     ∀ t ∈ k.patchComplex.cells, ∃ b : Finset k.patchComplex.Vertex,
       b ⊆ t ∧ b.card ≤ 2 ∧
         ∀ x : GeometricRealization k.patchComplex.Vertex k.patchComplex.cells,
-          (∀ v ∉ t, x.1 v = 0) →
-            (k.IsModelBoundary (k.patchComplex.baryEval x.1) ↔
-              ∀ v ∉ b, x.1 v = 0) := by
+          (∀ v ∉ t, x.val v = 0) →
+            (k.IsModelBoundary (k.patchComplex.baryEval x.val) ↔
+              ∀ v ∉ b, x.val v = 0) := by
   classical
   cases k with
   | disk =>
@@ -453,11 +453,11 @@ theorem ChartKind.patchComplex_isModelBoundary_facewise (k : ChartKind) :
       constructor
       · simp [ChartKind.IsModelBoundary]
       · intro hxEmpty
-        have hxzero : ∀ v, x.1 v = 0 := by
+        have hxzero : ∀ v, x.val v = 0 := by
           intro v
           exact hxEmpty v (by simp)
-        have hsum : ∑ v, x.1 v = 0 := by simp [hxzero]
-        linarith [x.2.1.2, hsum]
+        have hsum : ∑ v, x.val v = 0 := by simp [hxzero]
+        linarith [x.property.1.2, hsum]
   | halfDisk =>
       intro t ht
       let r : ChartKind.halfDisk.patchComplex.Vertex := by
@@ -475,8 +475,8 @@ theorem ChartKind.patchComplex_isModelBoundary_facewise (k : ChartKind) :
           ChartKind.halfDisk.patchComplex.card_of_mem_cells ht
         omega
       · intro x hxt
-        change chartHalfDiamondComplex.baryEval x.1 0 = 0 ↔
-          ∀ v ∉ t.erase r, x.1 v = 0
+        change chartHalfDiamondComplex.baryEval x.val 0 = 0 ↔
+          ∀ v ∉ t.erase r, x.val v = 0
         rw [chartHalfDiamond_baryEval_coordZero_eq_zero_iff,
           show chartHalfDiamondRightVertex = r by rfl]
         constructor
@@ -596,7 +596,7 @@ theorem ChartKind.modelCore_subset_interior_patchInRegion (k : ChartKind) :
       let O : Set (ChartKind.disk.modelRegion) :=
         Subtype.val ⁻¹' interior chartDiamondComplex.support
       have hOopen : IsOpen O :=
-        isOpen_interior.preimage continuous_subtype_val
+        isOpen_interior.preimage continuous_subtypeVal
       have hOsub : O ⊆ {p : ChartKind.disk.modelRegion |
           (p : Plane) ∈ chartDiamondComplex.support} :=
         fun p hp => by
@@ -610,14 +610,14 @@ theorem ChartKind.modelCore_subset_interior_patchInRegion (k : ChartKind) :
       let O : Set (ChartKind.halfDisk.modelRegion) :=
         Subtype.val ⁻¹' interior chartDiamondComplex.support
       have hOopen : IsOpen O :=
-        isOpen_interior.preimage continuous_subtype_val
+        isOpen_interior.preimage continuous_subtypeVal
       have hOsub : O ⊆ {p : ChartKind.halfDisk.modelRegion |
           (p : Plane) ∈ chartHalfDiamondComplex.support} := by
         intro p hp
         change (p : Plane) ∈ interior chartDiamondComplex.support at hp
         rw [chartHalfDiamond_support_eq_inter_halfPlane]
         exact ⟨(show interior chartDiamondComplex.support ⊆
-          chartDiamondComplex.support from interior_subset) hp, p.2.2⟩
+          chartDiamondComplex.support from interior_subset) hp, p.property.2⟩
       exact interior_maximal hOsub hOopen hxint
 
 /-- Finite valence check for the four-triangle diamond fan. -/

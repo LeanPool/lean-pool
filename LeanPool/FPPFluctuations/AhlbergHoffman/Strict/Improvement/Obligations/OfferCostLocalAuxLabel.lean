@@ -108,10 +108,10 @@ theorem link_le_of_label (h1 : w'.1 = w.1) (h2 : w'.2 (true, j) = w.2 (true, j))
   have e0 := copyWalk_eq_of_label π (gridRoad g n φ (true, j)) h1 (by rw [hc0]; exact h2)
   have e1 := copyWalk_eq_of_label π (gridRoad g n φ (true, j + 1)) h1 (by rw [hc1]; exact h3)
   refine le_iInf fun a => le_iInf fun a' => le_iInf fun γ => le_iInf fun hγ => ?_
-  have ha : (copyWalk π (gridRoad g n φ (true, j)) w).1.1 a =
-      (copyWalk π (gridRoad g n φ (true, j)) w').1.1 a := by rw [e0]
-  have ha' : (copyWalk π (gridRoad g n φ (true, j + 1)) w).1.1 a' =
-      (copyWalk π (gridRoad g n φ (true, j + 1)) w').1.1 a' := by rw [e1]
+  have ha : (copyWalk π (gridRoad g n φ (true, j)) w).val.1 a =
+      (copyWalk π (gridRoad g n φ (true, j)) w').val.1 a := by rw [e0]
+  have ha' : (copyWalk π (gridRoad g n φ (true, j + 1)) w).val.1 a' =
+      (copyWalk π (gridRoad g n φ (true, j + 1)) w').val.1 a' := by rw [e1]
   have hγ' : IsAdmissibleCrossing g n φ j k (γ.copy ha ha') :=
     (isAdmissibleCrossing_copy' g n φ j k γ ha ha').2 hγ
   refine (link_le_linkCost π φ j k w' a a' _ hγ').trans (le_of_eq (congrArg (fun r : ℝ =>

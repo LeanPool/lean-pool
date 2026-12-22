@@ -8729,11 +8729,11 @@ private lemma symplecticLine_char_two_disjoint_of_two_common_center_pairs
         p.val ≤ Y.val ∧ p.val ≤ (C' i).val)
     (hC'Z : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
-        p.val ≤ Z.val ∧ p.val ≤ (C' i).1)
+        p.val ≤ Z.val ∧ p.val ≤ (C' i).val)
     (hC'X : ∀ i : Fin 2,
       ∃ p : SymplecticPoint K,
-        p.1 ≤ X'.1 ∧ p.1 ≤ (C' i).1) :
-    Disjoint X.1 X'.1 := by
+        p.val ≤ X'.val ∧ p.val ≤ (C' i).val) :
+    Disjoint X.val X'.val := by
   classical
   let e : SymplecticAutomorphism K :=
     symplecticLineNormalizer K Y Z hYZ
@@ -8743,24 +8743,24 @@ private lemma symplecticLine_char_two_disjoint_of_two_common_center_pairs
     fun i => symplecticAutomorphismLine K e (C i)
   let C'n : Fin 2 → SymplecticLine K :=
     fun i => symplecticAutomorphismLine K e (C' i)
-  have hXH : Disjoint Xn.1 (symmetricGraphLine K 0 0 0).1 := by
-    change Disjoint (symplecticAutomorphismLine K e X).1
-      (symmetricGraphLine K 0 0 0).1
+  have hXH : Disjoint Xn.val (symmetricGraphLine K 0 0 0).val := by
+    change Disjoint (symplecticAutomorphismLine K e X).val
+      (symmetricGraphLine K 0 0 0).val
     rw [← symplecticLineNormalizer_map_left K Y Z hYZ]
     exact (symplecticAutomorphism_disjoint_iff K e X Y).mpr hXY
-  have hXV : Disjoint Xn.1 (symplecticVerticalLine K).1 := by
-    change Disjoint (symplecticAutomorphismLine K e X).1
-      (symplecticVerticalLine K).1
+  have hXV : Disjoint Xn.val (symplecticVerticalLine K).val := by
+    change Disjoint (symplecticAutomorphismLine K e X).val
+      (symplecticVerticalLine K).val
     rw [← symplecticLineNormalizer_map_right K Y Z hYZ]
     exact (symplecticAutomorphism_disjoint_iff K e X Z).mpr hXZ
-  have hX'H : Disjoint X'n.1 (symmetricGraphLine K 0 0 0).1 := by
-    change Disjoint (symplecticAutomorphismLine K e X').1
-      (symmetricGraphLine K 0 0 0).1
+  have hX'H : Disjoint X'n.val (symmetricGraphLine K 0 0 0).val := by
+    change Disjoint (symplecticAutomorphismLine K e X').val
+      (symmetricGraphLine K 0 0 0).val
     rw [← symplecticLineNormalizer_map_left K Y Z hYZ]
     exact (symplecticAutomorphism_disjoint_iff K e X' Y).mpr hX'Y
-  have hX'V : Disjoint X'n.1 (symplecticVerticalLine K).1 := by
-    change Disjoint (symplecticAutomorphismLine K e X').1
-      (symplecticVerticalLine K).1
+  have hX'V : Disjoint X'n.val (symplecticVerticalLine K).val := by
+    change Disjoint (symplecticAutomorphismLine K e X').val
+      (symplecticVerticalLine K).val
     rw [← symplecticLineNormalizer_map_right K Y Z hYZ]
     exact (symplecticAutomorphism_disjoint_iff K e X' Z).mpr hX'Z
   have hCn : Function.Injective Cn := by
@@ -8775,8 +8775,8 @@ private lemma symplecticLine_char_two_disjoint_of_two_common_center_pairs
     simpa only [symplecticAutomorphismLineEquiv_apply] using hij
   have hCnH (i : Fin 2) :
       ∃ p : SymplecticPoint K,
-        p.1 ≤ (symmetricGraphLine K 0 0 0).1 ∧
-          p.1 ≤ (Cn i).1 := by
+        p.val ≤ (symmetricGraphLine K 0 0 0).val ∧
+          p.val ≤ (Cn i).val := by
     obtain ⟨p, hpY, hpC⟩ := hCY i
     refine ⟨symplecticAutomorphismPoint K e p, ?_, ?_⟩
     · rw [← symplecticLineNormalizer_map_left K Y Z hYZ]
@@ -8785,8 +8785,8 @@ private lemma symplecticLine_char_two_disjoint_of_two_common_center_pairs
         K e p (C i)).mpr hpC
   have hCnV (i : Fin 2) :
       ∃ p : SymplecticPoint K,
-        p.1 ≤ (symplecticVerticalLine K).1 ∧
-          p.1 ≤ (Cn i).1 := by
+        p.val ≤ (symplecticVerticalLine K).val ∧
+          p.val ≤ (Cn i).val := by
     obtain ⟨p, hpZ, hpC⟩ := hCZ i
     refine ⟨symplecticAutomorphismPoint K e p, ?_, ?_⟩
     · rw [← symplecticLineNormalizer_map_right K Y Z hYZ]
@@ -8795,12 +8795,12 @@ private lemma symplecticLine_char_two_disjoint_of_two_common_center_pairs
         K e p (C i)).mpr hpC
   have hCnX (i : Fin 2) :
       ∃ p : SymplecticPoint K,
-        p.1 ≤ Xn.1 ∧ p.1 ≤ (Cn i).1 := by
+        p.val ≤ Xn.val ∧ p.val ≤ (Cn i).val := by
     exact symplecticAutomorphism_commonPoint K e X (C i) (hCX i)
   have hC'nH (i : Fin 2) :
       ∃ p : SymplecticPoint K,
-        p.1 ≤ (symmetricGraphLine K 0 0 0).1 ∧
-          p.1 ≤ (C'n i).1 := by
+        p.val ≤ (symmetricGraphLine K 0 0 0).val ∧
+          p.val ≤ (C'n i).val := by
     obtain ⟨p, hpY, hpC⟩ := hC'Y i
     refine ⟨symplecticAutomorphismPoint K e p, ?_, ?_⟩
     · rw [← symplecticLineNormalizer_map_left K Y Z hYZ]
@@ -8809,8 +8809,8 @@ private lemma symplecticLine_char_two_disjoint_of_two_common_center_pairs
         K e p (C' i)).mpr hpC
   have hC'nV (i : Fin 2) :
       ∃ p : SymplecticPoint K,
-        p.1 ≤ (symplecticVerticalLine K).1 ∧
-          p.1 ≤ (C'n i).1 := by
+        p.val ≤ (symplecticVerticalLine K).val ∧
+          p.val ≤ (C'n i).val := by
     obtain ⟨p, hpZ, hpC⟩ := hC'Z i
     refine ⟨symplecticAutomorphismPoint K e p, ?_, ?_⟩
     · rw [← symplecticLineNormalizer_map_right K Y Z hYZ]
@@ -8819,7 +8819,7 @@ private lemma symplecticLine_char_two_disjoint_of_two_common_center_pairs
         K e p (C' i)).mpr hpC
   have hC'nX (i : Fin 2) :
       ∃ p : SymplecticPoint K,
-        p.1 ≤ X'n.1 ∧ p.1 ≤ (C'n i).1 := by
+        p.val ≤ X'n.val ∧ p.val ≤ (C'n i).val := by
     exact symplecticAutomorphism_commonPoint K e X' (C' i) (hC'X i)
   obtain ⟨b, hb⟩ := symplecticLine_char_two_canonical_zero_diagonal
     K Xn hXH hXV Cn hCn hCnH hCnV hCnX
@@ -8833,7 +8833,7 @@ private lemma symplecticLine_char_two_disjoint_of_two_common_center_pairs
     change Xn = X'n
     rw [hb, hb', heq]
   apply (symplecticAutomorphism_disjoint_iff K e X X').mp
-  change Disjoint Xn.1 X'n.1
+  change Disjoint Xn.val X'n.val
   rw [hb, hb']
   exact symmetricGraphLine_zero_diagonal_disjoint K hbb
 

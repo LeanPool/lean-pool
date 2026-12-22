@@ -245,12 +245,12 @@ theorem uy_unit {e e' : Plane} {K ρ ε η σ : ℝ} (hK : 1 ≤ K)
 
 /-- The two endpoints of a flat face lie on the line `h = 1`. -/
 theorem h_a (μ : PlaneNorm) (f : FlatFace μ) : f.h f.a = 1 := by
-  have : f.a ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+  have : f.a ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
     rw [f.contact_eq]; exact left_mem_segment ℝ f.a f.b
   exact this.2
 
 theorem h_b (μ : PlaneNorm) (f : FlatFace μ) : f.h f.b = 1 := by
-  have : f.b ∈ {x : Plane | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+  have : f.b ∈ {x : Plane | μ.val x ≤ 1 ∧ f.h x = 1} := by
     rw [f.contact_eq]; exact right_mem_segment ℝ f.a f.b
   exact this.2
 
@@ -259,15 +259,15 @@ theorem main (μ : PlaneNorm) (f : FlatFace μ) (e e' : Plane)
     (hee : (e = f.a ∧ e' = f.b) ∨ (e = f.b ∧ e' = f.a)) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ q_s : ℕ, q_s % 8000 = 1 → ∀ η : ℝ, 0 < η →
       ∃ (ε_f δ_dir : ℝ) (U : Set Plane), 0 < ε_f ∧ ε_f ≤ 1 / 4 ∧ 0 < δ_dir ∧ δ_dir ≤ δ₀ ∧
-        (∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.1 z = 1}) ∧ e ∈ U ∧
+        (∃ V : Set Plane, IsOpen V ∧ U = V ∩ {z : Plane | μ.val z = 1}) ∧ e ∈ U ∧
         ∀ g : RoadGeometry f, (g.s : ℝ) = 8000 / (q_s : ℝ) → ‖frameV g - e‖ ≤ δ_dir →
           ‖frameW g - e'‖ ≤ δ_dir →
-          ∀ z : Plane, z ≠ 0 → (μ.1 z)⁻¹ • z ∈ U →
+          ∀ z : Plane, z ≠ 0 → (μ.val z)⁻¹ • z ∈ U →
             0 ≤ uyCoord g z 0 ∧ |uyCoord g z 1| ≤ ε_f * uyCoord g z 0 ∧
-            ε_f * uyCoord g z 0 ≤ (1 / 2) * η * rowSpacing g * μ.1 z ∧
+            ε_f * uyCoord g z 0 ≤ (1 / 2) * η * rowSpacing g * μ.val z ∧
             0 ≤ abCoord g z 0 ∧
             |abCoord g z 1| ≤ ((g.s : ℝ) + (1 - (g.s : ℝ) ^ 2) * ε_f) * abCoord g z 0 := by
-  obtain ⟨hne, he, he', hμe⟩ : e ≠ e' ∧ f.h e = 1 ∧ f.h e' = 1 ∧ μ.1 e = 1 := by
+  obtain ⟨hne, he, he', hμe⟩ : e ≠ e' ∧ f.h e = 1 ∧ f.h e' = 1 ∧ μ.val e = 1 := by
     rcases hee with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · exact ⟨f.a_ne_b, h_a μ f, h_b μ f, f.norm_a⟩
     · exact ⟨f.a_ne_b.symm, h_b μ f, h_a μ f, f.norm_b⟩
@@ -287,24 +287,24 @@ theorem main (μ : PlaneNorm) (f : FlatFace μ) (e e' : Plane)
   have hρ0 : 0 < ρ := by positivity
   have hρ1 : ρ ≤ 1 := by
     rw [hρ, div_le_one (by positivity)]; linarith
-  refine ⟨ε, ρ, Metric.ball e ρ ∩ {z : Plane | μ.1 z = 1}, hε0, hε1, hρ0, hρ1,
+  refine ⟨ε, ρ, Metric.ball e ρ ∩ {z : Plane | μ.val z = 1}, hε0, hε1, hρ0, hρ1,
     ⟨Metric.ball e ρ, Metric.isOpen_ball, rfl⟩, ⟨Metric.mem_ball_self hρ0, hμe⟩, ?_⟩
   intro g hgs hv hw z hz0 hzU
   have hσg : rowSpacing g = σ := by
     unfold rowSpacing; rw [hgs, hσ]; field_simp
-  have hμz : 0 < μ.1 z := lt_of_le_of_ne (apply_nonneg _ _) (fun h => hz0 (μ.2 z h.symm))
-  have hzb : ‖(μ.1 z)⁻¹ • z - e‖ ≤ ρ := by
+  have hμz : 0 < μ.val z := lt_of_le_of_ne (apply_nonneg _ _) (fun h => hz0 (μ.property z h.symm))
+  have hzb : ‖(μ.val z)⁻¹ • z - e‖ ≤ ρ := by
     have := hzU.1
     rw [Metric.mem_ball, dist_eq_norm] at this
     exact this.le
   obtain ⟨h1, h2, h3⟩ := uy_unit hK hKb hε0 hε1 hεσ hρ g hv hw _ hzb
-  have key : ∀ i, uyCoord g z i = μ.1 z * uyCoord g ((μ.1 z)⁻¹ • z) i := fun i => by
+  have key : ∀ i, uyCoord g z i = μ.val z * uyCoord g ((μ.val z)⁻¹ • z) i := fun i => by
     rw [← uyCoord_smul, smul_inv_smul₀ hμz.ne']
   have hu0 : 0 ≤ uyCoord g z 0 := by rw [key]; exact mul_nonneg hμz.le h1
   have hy : |uyCoord g z 1| ≤ ε * uyCoord g z 0 := by
     rw [key, key, abs_mul, abs_of_pos hμz]
     nlinarith [mul_le_mul_of_nonneg_left h2 hμz.le]
-  have hfin : ε * uyCoord g z 0 ≤ (1 / 2) * η * rowSpacing g * μ.1 z := by
+  have hfin : ε * uyCoord g z 0 ≤ (1 / 2) * η * rowSpacing g * μ.val z := by
     rw [key, hσg]
     nlinarith [mul_le_mul_of_nonneg_left h3 hμz.le]
   obtain ⟨hab1, hab2⟩ := ab_of_uy g ε z hu0 hy

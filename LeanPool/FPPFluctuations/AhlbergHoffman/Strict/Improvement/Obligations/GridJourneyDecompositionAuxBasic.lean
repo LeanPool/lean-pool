@@ -159,21 +159,21 @@ theorem param_B (hd : IntegralScale g n) (i j : ℤ) :
 /-! ### Potential at an integer occurrence and cuts -/
 
 theorem occurrencePotential_intCast (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p : ParametrizedWalk)
-    (k : ℤ) : occurrencePotential h n ω p (k : ℝ) = potential h n ω (p.1.1 k) := by
+    (k : ℤ) : occurrencePotential h n ω p (k : ℝ) = potential h n ω (p.val.1 k) := by
   simp [occurrencePotential]
 
-theorem le_cutParameter_of_clock_lt (p : ParametrizedWalk) (k t : ℝ) (h : p.1.2 k < t) :
+theorem le_cutParameter_of_clock_lt (p : ParametrizedWalk) (k t : ℝ) (h : p.val.2 k < t) :
     k ≤ cutParameter p t := by
   by_contra hcon
-  have hm := p.2.2.1 (not_le.1 hcon).le
+  have hm := p.property.2.1 (not_le.1 hcon).le
   rw [Roads.clock_cutParameter] at hm
   linarith
 
-theorem le_of_clock_gap (p : ParametrizedWalk) {a b : ℤ} {s t ρ : ℝ} (ha : |p.1.2 a - s| ≤ ρ)
-    (hb : |p.1.2 b - t| ≤ ρ) (hgap : s + 2 * ρ < t) : a ≤ b := by
+theorem le_of_clock_gap (p : ParametrizedWalk) {a b : ℤ} {s t ρ : ℝ} (ha : |p.val.2 a - s| ≤ ρ)
+    (hb : |p.val.2 b - t| ≤ ρ) (hgap : s + 2 * ρ < t) : a ≤ b := by
   by_contra hcon
   have hm : (b : ℝ) ≤ (a : ℝ) := by exact_mod_cast (not_le.1 hcon).le
-  have := p.2.2.1 hm
+  have := p.property.2.1 hm
   linarith [(abs_le.1 ha).2, (abs_le.1 hb).1]
 
 end AhlbergHoffman.Strict.Improvement.GridJourneyDecompositionAux

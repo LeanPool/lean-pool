@@ -105,7 +105,7 @@ theorem lintegral_step_renew_count (hW : IsPPPLaw μ W) (hP : IsProbe μ R h) (h
         by_cases hm : renewAt (probeRegion R (gridCeil h (2 ^ n) (probeRho μ R h p.1))) p ∈ F
         · simp [Set.indicator, hm]
         · simp [Set.indicator, hm]
-      exact mul_le_one' (hg1 _) h1)
+      exact mul_le_one (hg1 _) h1)
     (by simp) hlim
   have hconst : Tendsto (fun n => ∫⁻ p, fn n p ∂(W.prod W)) atTop
       (𝓝 ((∫⁻ ν, g (probeStep μ R h ν) ∂W) * W F)) := by
