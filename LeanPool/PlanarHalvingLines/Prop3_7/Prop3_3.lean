@@ -52,7 +52,7 @@ theorem mass_atom_A33 (π : Proc N Φ C) (l : ℕ) (T : Segments.FlagTree Φ) (d
     by_cases hf : f.1 ∈ s
     · rw [Set.indicator_of_mem
         (show f ∈ {f : (sdOf π l T dep lam0).Om (π.hist l g) | f.1 ∈ s} from hf), ite_eq_left hf]
-      show π.μ f.1 / (sdOf π l T dep lam0).hm (π.hist l g) = π.μ f.1 / hm π l g
+      change π.μ f.1 / (sdOf π l T dep lam0).hm (π.hist l g) = π.μ f.1 / hm π l g
       rw [hm_sdOf]
     · rw [Set.indicator_of_notMem
         (show f ∉ {f : (sdOf π l T dep lam0).Om (π.hist l g) | f.1 ∈ s} from hf), ite_eq_right hf]
@@ -120,7 +120,7 @@ theorem hist_eq_A33 (π : Proc M.N M.Φ (ℕ × ℤ)) (hI : π.toInput = treeInp
       (dpt M σ l g) g := M.flagTree.key_eq_of_le hD hk
   have hd : dpt M σ l g' = dpt M σ l g := dpt_congr hk hD
   have hc : cF M σ l g' = cF M σ l g := by
-    show (dpt M σ l g', M.flagTree.key (dpt M σ l g') g') = (dpt M σ l g, M.flagTree.key
+    change (dpt M σ l g', M.flagTree.key (dpt M σ l g') g') = (dpt M σ l g, M.flagTree.key
         (dpt M σ l g) g)
     rw [hd, hk0]
   have hcell : π.cell l (π.S g') = π.cell l (π.S g) := by
@@ -142,7 +142,7 @@ theorem scell_A33 (π : Proc M.N M.Φ (ℕ × ℤ)) (hI : π.toInput = treeInput
     Prop71.scell ((sdOf π l M.flagTree Prod.fst σ.lam0).Sf (π.hist l g)) t f =
       M.flagTree.key (dpt M σ l g + t) f.1 - 2 ^ t * (cF M σ l g).2 := by
   have e : π.hist l f.1 = π.hist l g := f.2
-  show Covariance.dcell t (sN π l f.1 f.1) = _
+  change Covariance.dcell t (sN π l f.1 f.1) = _
   rw [sN_hist e, dcell_sN_A33 π hI]
 
 open Classical in
@@ -193,9 +193,8 @@ theorem good_A33 (π : Proc M.N M.Φ (ℕ × ℤ)) (hI : π.toInput = treeInput 
       ((sdOf π l M.flagTree Prod.fst σ.lam0).Pf (π.hist l g) f' =
           (sdOf π l M.flagTree Prod.fst σ.lam0).Pf (π.hist l g) ⟨g, rfl⟩ ↔ M.pt f'.1 = M.pt g) := by
     intro f'
-    show π.P f'.1 = π.P g ↔ _
+    change π.P f'.1 = π.P g ↔ _
     rw [hP]
-
   have hcellH : ∀ x ∈ M.flagTree.cellP M.pt (dpt M σ l g + i) g, π.hist l x = π.hist l g := by
     intro x hx
     rw [Segments.FlagTree.mem_cellP] at hx
@@ -243,7 +242,7 @@ theorem good_A33 (π : Proc M.N M.Φ (ℕ × ℤ)) (hI : π.toInput = treeInput 
       ((sdOf π l M.flagTree Prod.fst σ.lam0).Sf (π.hist l g)) i ⟨g, rfl⟩) := by
     unfold SD.balanced
     refine ⟨⟨g, rfl⟩, rfl, ?_⟩
-    show i < nE π l g Prod.fst ∧ σ.lam0 ≤ M.flagTree.sb (d0 π l g Prod.fst + i) g
+    change i < nE π l g Prod.fst ∧ σ.lam0 ≤ M.flagTree.sb (d0 π l g Prod.fst + i) g
     rw [d0_A33 π hI]
     exact ⟨hi, hlam⟩
   unfold Prop71.good

@@ -109,7 +109,6 @@ open Classical in
 theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : RposStmt)
     (hnearS : NearStmt)
     (M : TreeModel) (σ : SegPar) (Pa : Params) (κx : ℝ) (Jt n : ℕ) [NeZero n]
-
     (hm2 : 2 ≤ M.F.m) (hNup : M.N ≤ 2 * M.F.m ^ 10) (hL2 : 0 < M.L2)
     (hpt0 : (1 / (M.F.c : ℝ)) * (2 : ℝ) ^ ((1 - (1 - (1 + dExp) / 2) / 2) * M.L2) ≤
       (2 : ℝ) ^ (-Pa.δK))
@@ -122,23 +121,19 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
     {g0 : ℝ}
     (hnM : ∀ g, (pth M σ g).nM < bM σ.o σ.K n)
     {Cs : ℝ} (hCs : 0 ≤ Cs) (hnCs : (n : ℝ) ≤ Cs * (M.L2 / σ.K))
-
     (hA : 4 ≤ Pa.A) (hb0 : 4 * Pa.A ≤ 2 ^ Pa.b0) (hb1 : 1 ≤ Pa.b0) (hC : 7 ≤ Pa.Cc)
     {δ : ℝ} (hδ : 0 < δ) (hδK : Pa.δK = δ * σ.K) (hR : 1 ≤ Pa.nR) (hJt : Jt ≤ Pa.J)
     (hκ0 : 0 < Pa.κ) (hκ1 : Pa.κ ≤ 1 / 2) (hκx0 : 0 < κx) (hκx1 : κx ≤ 1 / 2)
     (hdep : ∀ ω (hH : (fam M σ Pa n ω).Hyp) l g, Proc.leafDepth hH l g ≤ Jt)
-
     {q Cq Cv C8 : ℝ} (hq : 1 / dExp < q) (hCq : 0 < Cq) (hCv : 0 < Cv) (hC8 : 0 < C8)
     (hRd : ∀ ω, (fam M σ Pa n ω).Hyp →
       ∃ R : (fam M σ Pa n ω).model.RData q Cq Cv C8, R.rr = (fam M σ Pa n ω).rr)
     {C12 : ℝ} (hC12 : 1 ≤ C12)
     (hch : ∀ ω, Lemma61.pathsEq53 (fam M σ Pa n ω).x (fam M σ Pa n ω).y
       (fam M σ Pa n ω).r C12)
-
     {c2 c3 c5 αE : ℝ} (hc2p : 0 < c2) (hc3 : 0 < c3) (hc5 : 0 ≤ c5) (hαE : 0 < αE)
     (hL62 : ∀ ω, (fam M σ Pa n ω).Hyp → Lemma63.HypL62 (fam M σ Pa n ω) q c2 c3 c5 αE)
     (hDisp : ∀ ω (hH : (fam M σ Pa n ω).Hyp), Lemma63.HypDisp (fam M σ Pa n ω) hH αE)
-
     {Λ ε71 CB : ℝ} (hoK : σ.o < σ.K) (hα0 : 0 < σ.α) (hα1 : σ.α < 1) (hg10 : 0 < σ.g1)
     (hLam : 0 ≤ σ.Lam) (hδν : Pa.δK ≤ Prop71.nu σ.α σ.g1 * σ.K) (hΛ₀Λ : σ.Lam ≤ Λ)
     (hΛ : σ.Lam * σ.K + Prop71.nu σ.α σ.g1 * σ.K + (Pa.Cc + 1) * Pa.δK ≤ Λ * σ.K)
@@ -186,7 +181,6 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
     let W := D * (M.L2 / σ.K)
     let Sel := M.flagTree.E (M.nsel σ.lam0 σ.α σ.γ σ.r0 σ.K σ.B σ.g1 σ.Lam σ.o)
     0 < W ∧ (1 - dExp) * (D * Sel) - (1 - dExp) * g0 / 2 * W ≤ ζ * W := by
-
   have hd12 : 1 / 2 ≤ dExp := half_le_dExp
   have hd0 : 0 < dExp := lt_of_lt_of_le (by norm_num) hd12
   have hK0 : 0 < σ.K := Nat.zero_lt_of_lt hoK
@@ -206,7 +200,6 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
     have := one_div_lt_one_div_of_lt (one_div_pos.mpr hd0) hq
     rw [one_div_one_div] at this
     exact this.le
-
   let w : Choices.Draw n Pa.nR Pa.J → ℝ := Choices.wθ n Pa.δK
   have hw : ∀ ω : Choices.Draw n Pa.nR Pa.J, 0 ≤ w ω := Choices.wθ_nonneg hδK0 hR
   have hw1 : ∑ ω : Choices.Draw n Pa.nR Pa.J, w ω = 1 := Choices.sum_wθ hδK0 hR
@@ -223,7 +216,6 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
     unfold Real.logb
     rw [div_le_iff₀ (Real.log_pos one_lt_two)]
     simpa only [mul_assoc] using h1
-
   have H : HypEq5_7 (fam M σ Pa n) Pa q Cq Cv C8 n dExp M.L2 (ε52 * M.L2) ((1 + dExp) / 2)
       (η * M.L2) (12 * M.L2) s x :=
     { hH := hH
@@ -256,7 +248,6 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
   have hRd' : ∀ ω, ∃ R : (fam M σ Pa n ω).model.RData q Cq Cv C8,
       R.rr = (fam M σ Pa n ω).rr := fun ω => hRd ω (hH ω)
   choose Rd hRr using hRd'
-
   have hDselEq := avgDsel_fam M σ Pa n hδK0 hR
   have hNsel0 := Nsel_le n (fam M σ Pa n (Choices.origin n Pa.J hR))
   have hDselCs : avg w (fun ω => Dsel (fam M σ Pa n ω) n) ≤ Cs * W := by
@@ -271,7 +262,6 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
     rw [hDselEq]
     exact mul_le_mul_of_nonneg_left
       (Nsel_ge (fam M σ Pa n (Choices.origin n Pa.J hR)) rfl hK0 n hnM) hD0.le
-
   set Cv' := (1 + 2 / (1 - dExp)) * (1 + 2 * Cs) * (Pa.Cc + 1) with hCv'
   have hC11 : 0 ≤ (1 + 2 / (1 - dExp)) * (1 + 2 * Cs) := by
     have : 0 < 1 - dExp := sub_pos.mpr hd
@@ -293,13 +283,11 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
       _ ≤ (1 + 2 / (1 - dExp)) * (1 + 2 * Cs) * ((Pa.Cc + 1) * W) :=
           mul_le_mul_of_nonneg_left hin hC11
       _ = Cv' * W := by rw [hCv']; ring
-
   have hbd := Choices.hbd_L61 (treeInput M σ) Pa (ks Pa κx) Jt n hδK0 hR hCc0 hJt hA 0
       (ks_zero Pa κx)
     (nd := Jt) (n := n) le_rfl le_rfl hH
   have hL61 := Lemma61.hL61 hw H (fun ω => hrposS M σ _ rfl) hC12 hch hb0 Jt
     (fun ω l _ g _ => hdep ω (H.hH ω) l g) _ hbd
-
   let ctK := -Real.logb 2 (1 - σ.lam0) * σ.K
   have hnext : ∀ ω g, ∑ l ∈ range n, (if (fam M σ Pa n ω).selected l g ∧
       (fam M σ Pa n ω).model.al (l + 1) g < ctK / 3 then (1 : ℝ) else 0) ≤ 1 := by
@@ -317,7 +305,6 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
   have hEq6_3' := Lemma63.h_eq6_3_family' hw H Rd hRr c2 c3 c5 αE ctK hc5 hc3.le hαE hc2p.le hct
     hthr (fun ω => hL62 ω (hH ω)) (fun ω => hDisp ω (H.hH ω)) hnext eNear (fun _ => 4 * n)
     (fun ω => le_rfl) (fun ω => Lemma63.small_classes_le (H.hH ω) hδK0.le n)
-
   have hnearAvg : avg w eNear ≤ (3 * Choices.Kgrid Pa.κ Pa.Cc Jt Pa.J / (Pa.Cc - 1)) *
       (Cs * W) := by
     have hCc' : 1 < Pa.Cc := lt_of_lt_of_le (by norm_num) hC
@@ -332,7 +319,6 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
   have he6_3 := average_segment_error_bound hw1 n hW0.le hc3.le hCc0 hδK0.le hαE hct
     eNear (fun ω => Ev (fam M σ Pa n ω) n) (fun ω => Ez (fam M σ Pa n ω) n)
     hnearAvg hEvz he4a he4b he4c he4d
-
   have herr : errorEq57 dExp (ε52 * M.L2) (12 * M.L2) s x (η * M.L2) + dExp * errorEq56 Pa.b0 n +
       (((3 : ℕ) : ℝ) * Choices.Kgrid (ks Pa κx 0) Pa.Cc Jt Pa.J *
           avg w (fun ω => Dsel (fam M σ Pa n ω) n) +
@@ -377,13 +363,11 @@ theorem horizontal_bounds_inst (hd : dExp < 1) (hnextS : NextSegStmt) (hrposS : 
     exact (mul_le_mul_of_nonneg_right h1 h2).trans hpt0
   have hlow := prop3_6 hw hw1 H Rd hRr (c3 / 2) (D * Sel) W _ _ η1 η2 hL61 hEq6_3' hsel hpt hCbig
     hq' herr
-
   have hup := Prop37.prop3_7_final M σ Pa (ks Pa κx) Jt n hA1 hδK0 hR
     hCc1 (n := n) (J := Jt) le_rfl le_rfl hJt
     (fun ω l g => hdep ω _ l g) 2 hκx0 hκx1 hoK hα0 hα1 hg10 hLam hδν hΛ₀Λ hΛ hP hCB H Rd hRr hCs
     hDselCs hrest (W := W) (Ncal := M.L2 / σ.K) rfl hNcal0 hnCs
     (by rw [ks_two]; push_cast; exact hu1) hu2 hu3 hu4 hu5 hu6
-
   exact ⟨hW0, ((sub_le_sub_left hsmall _).trans hlow).trans hup⟩
 
 end Prop38

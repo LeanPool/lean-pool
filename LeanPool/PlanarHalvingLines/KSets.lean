@@ -123,7 +123,7 @@ theorem card_transpositionSlopes_le (ε : ℝ) (hε : 0 < ε) :
   let idx : ∀ z ∈ Q, Fin n' := fun z hz => e.symm ⟨z, hz⟩
   have hsidx : ∀ z (hz : z ∈ Q), s (idx z hz) = z := by
     intro z hz
-    show (e (e.symm ⟨z, hz⟩)).1 = z
+    change (e (e.symm ⟨z, hz⟩)).1 = z
     rw [e.apply_symm_apply]
   choose θ hθ using fun t => exists_threshold C (a + 1) (s t)
   let T : TSys (Fin N) n' := ⟨C.x, C.y, fun _ => 1, s, θ⟩
@@ -135,10 +135,10 @@ theorem card_transpositionSlopes_le (ε : ℝ) (hε : 0 < ε) :
     exact hMk t i
   have hmass : ∀ U : Finset (Fin N), T.mass U = U.card := by
     intro U
-    show ∑ i ∈ U, (1 : ℝ) = U.card
+    change ∑ i ∈ U, (1 : ℝ) = U.card
     simp
   have hv : T.Valid := ⟨C.hx, hs, fun _ => zero_le_one⟩
-  have hrat : T.Rat := fun _ => ⟨1, by show (1 : ℝ) = ((1 : ℚ) : ℝ); simp⟩
+  have hrat : T.Rat := fun _ => ⟨1, by change (1 : ℝ) = ((1 : ℚ) : ℝ); simp⟩
   have hcardM : ∀ t, (C.marked (a + 1) (s t)).card = a + 1 := fun t => by
     rw [C.card_marked (hsgen t), Fintype.card_fin]
     exact min_eq_left haN
@@ -243,11 +243,11 @@ theorem card_transpositionSlopes_le (ε : ℝ) (hε : 0 < ε) :
   let t₀ : Fin n' := ⟨0, hn'pos⟩
   let t₁ : Fin n' := ⟨n' - 1, by omega⟩
   have h01 : t₀ ≤ t₁ := by
-    show 0 ≤ n' - 1
+    change 0 ≤ n' - 1
     omega
   have hin : TSys.Inside I t₀ t₁ := fun j =>
-    ⟨by show 0 ≤ ((lo j : Fin n') : ℕ); omega,
-      by show ((hi j : Fin n') : ℕ) ≤ n' - 1; have := (hi j).2; omega⟩
+    ⟨by change 0 ≤ ((lo j : Fin n') : ℕ); omega,
+      by change ((hi j : Fin n') : ℕ) ≤ n' - 1; have := (hi j).2; omega⟩
   have hbig := hsh T hv hrat hrank I h01 hin (2 * (r : ℝ)) hact_le
   have hlow : (m : ℝ) ≤ ∑ j, T.act (I.t₀ j) (I.t₁ j) ^ (1 + ε) := by
     calc (m : ℝ) = ∑ _j : Fin m, (1 : ℝ) := by simp
