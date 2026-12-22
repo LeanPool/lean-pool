@@ -1,0 +1,45 @@
+slug: c19-born
+title: Exact spin fractions from discrete charge and face intensities
+summary: A spatially uniform solution of the nonlinear C19 lattice equations conserves its per-site
+  phase charge and spin fractions at all steps. The two fractions agree with periodic rest charges
+  and with a reconstruction from four phase references and a blank face in a separate free history.
+  The proof concerns analog weights and does not assert probabilities for individual events.
+branch: mathematical physics
+entry_module: LeanPool.C19Born
+authors:
+- G. D. Partin
+source:
+  title: LeanBornRuleDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanBornRuleDerivation/tree/08d5120fe813f947bc132ff80fb23327c572aada
+  github_repo: gpartin/LeanBornRuleDerivation
+  commit: 08d5120fe813f947bc132ff80fb23327c572aada
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local
+  port.
+main_declarations:
+- C19Born.Angles.unique_split
+- C19Born.Angles.weights_from_action
+- C19Born.Live.all_steps
+- C19Born.Optics.combined
+main_results:
+- declaration: C19Born.Angles.unique_split
+  informal: Reconstruction and the two opposite eigenvalues uniquely determine the components.
+- declaration: C19Born.Angles.weights_from_action
+  informal: The two rest component charges add to the input charge and obey the half-angle formulas.
+- declaration: C19Born.Live.all_steps
+  informal: Uniform Cauchy data preserve positive phase charge and both angular fractions at every
+    step.
+- declaration: C19Born.Optics.combined
+  informal: A fixed analyzer recovers both fractions from unfiltered face intensities for every nonzero
+    input.
+tags:
+- mathematical-physics
+- polarization
+- spin
+msc:
+- 81P15
+- 81R05
