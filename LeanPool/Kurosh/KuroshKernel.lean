@@ -35,15 +35,15 @@ theorem Internal.treeKuroshRootStabilizer_subsingleton {ι : Type v}
     ∀ x : treeVertexStabilizer G H (rawBassSerreOrbitRoot G H), x = 1 := by
   intro x
   apply Subtype.ext
-  have hx : (x.1 : FreeProduct G) • rawTreeRepresentative G H
+  have hx : (x.val : FreeProduct G) • rawTreeRepresentative G H
       (rawBassSerreOrbitRoot G H) =
       rawTreeRepresentative G H (rawBassSerreOrbitRoot G H) := x.property
   rw [Internal.rawTreeRepresentative_root G H] at hx
-  have hx' : (x.1 : FreeProduct G) = 1 :=
-    (rawBassSerre_central_fixed_iff G 1 (x.1 : FreeProduct G)).mp hx
-  have hxH : x.1 = (1 : H) := Subtype.ext hx'
-  change x.1 = (1 : treeVertexStabilizer G H
-    (rawBassSerreOrbitRoot G H)).1
+  have hx' : (x.val : FreeProduct G) = 1 :=
+    (rawBassSerre_central_fixed_iff G 1 (x.val : FreeProduct G)).mp hx
+  have hxH : x.val = (1 : H) := Subtype.ext hx'
+  change x.val = (1 : treeVertexStabilizer G H
+    (rawBassSerreOrbitRoot G H)).val
   exact hxH
 
 theorem Internal.treeKuroshProductToH_kernel {ι : Type v}
@@ -76,40 +76,40 @@ theorem Internal.treeDataGenerated_eq_top_for_kernel {ι : Type v}
   apply le_antisymm le_top
   intro h _
   let p := Internal.rawSpanningTreePath G
-    (h.1 • RawBassSerreVertex.central (G := G) 1)
+    (h.val • RawBassSerreVertex.central (G := G) 1)
   let a := Internal.rawPathAlignmentGenerated G H p
   have horbit :
       actionOrbitMk H (RawBassSerreVertex G)
-          (h.1 • RawBassSerreVertex.central (G := G) 1) =
+          (h.val • RawBassSerreVertex.central (G := G) 1) =
         rawBassSerreOrbitRoot G H := by
     change actionOrbitMk H (RawBassSerreVertex G)
-        (h.1 • RawBassSerreVertex.central (G := G) 1) =
+        (h.val • RawBassSerreVertex.central (G := G) 1) =
       actionOrbitMk H (RawBassSerreVertex G)
         (RawBassSerreVertex.central (G := G) 1)
     exact actionOrbitMk_smul H (RawBassSerreVertex G) h
       (RawBassSerreVertex.central (G := G) 1)
   have hrep : rawTreeRepresentative G H
       (actionOrbitMk H (RawBassSerreVertex G)
-        (h.1 • RawBassSerreVertex.central (G := G) 1)) =
+        (h.val • RawBassSerreVertex.central (G := G) 1)) =
       RawBassSerreVertex.central (G := G) 1 := by
     rw [horbit]
     exact Internal.rawTreeRepresentative_root G H
-  have hpath : h.1 • RawBassSerreVertex.central (G := G) 1 =
-      a.1 • RawBassSerreVertex.central (G := G) 1 := by
+  have hpath : h.val • RawBassSerreVertex.central (G := G) 1 =
+      a.val • RawBassSerreVertex.central (G := G) 1 := by
     calc
-      h.1 • RawBassSerreVertex.central (G := G) 1 = a.1 •
+      h.val • RawBassSerreVertex.central (G := G) 1 = a.val •
           rawTreeRepresentative G H
             (actionOrbitMk H (RawBassSerreVertex G)
-              (h.1 • RawBassSerreVertex.central (G := G) 1)) := a.2.1
-      _ = a.1 • RawBassSerreVertex.central (G := G) 1 :=
-        congrArg (fun z => (a.1 : FreeProduct G) • z) hrep
-  have hval : h.1 = a.1 := by
-    change RawBassSerreVertex.central (G := G) ((h.1 : FreeProduct G) * 1) =
-      RawBassSerreVertex.central (G := G) ((a.1 : FreeProduct G) * 1) at hpath
+              (h.val • RawBassSerreVertex.central (G := G) 1)) := a.property.1
+      _ = a.val • RawBassSerreVertex.central (G := G) 1 :=
+        congrArg (fun z => (a.val : FreeProduct G) • z) hrep
+  have hval : h.val = a.val := by
+    change RawBassSerreVertex.central (G := G) ((h.val : FreeProduct G) * 1) =
+      RawBassSerreVertex.central (G := G) ((a.val : FreeProduct G) * 1) at hpath
     injection hpath with hmul
     simpa only [mul_one] using hmul
-  have heq : h = a.1 := Subtype.ext hval
-  exact heq ▸ a.2.2
+  have heq : h = a.val := Subtype.ext hval
+  exact heq ▸ a.property.2
 
 theorem Internal.treeKuroshProductToH_surjective_for_kernel {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)] (H : Subgroup (FreeProduct G)) :
@@ -183,13 +183,13 @@ theorem Internal.treeVertexStabilizer_central_or_factor {ι : Type v}
       refine ⟨g, hr, ?_⟩
       apply (Subgroup.eq_bot_iff_forall _).2
       intro x hx
-      have hfix : (x.1 : FreeProduct G) • RawBassSerreVertex.central g =
+      have hfix : (x.val : FreeProduct G) • RawBassSerreVertex.central g =
           RawBassSerreVertex.central g := by
-        change (x.1 : FreeProduct G) • r = r at hx
+        change (x.val : FreeProduct G) • r = r at hx
         rw [hr] at hx
         exact hx
-      have hx' : (x.1 : FreeProduct G) = 1 :=
-        (rawBassSerre_central_fixed_iff G g (x.1 : FreeProduct G)).mp hfix
+      have hx' : (x.val : FreeProduct G) = 1 :=
+        (rawBassSerre_central_fixed_iff G g (x.val : FreeProduct G)).mp hfix
       exact Subtype.ext hx'
   | factor i c =>
       right
@@ -204,14 +204,14 @@ theorem Internal.treeVertexStabilizer_central_or_factor {ι : Type v}
       intro x
       constructor
       · intro hx
-        change (x.1 : FreeProduct G) ∈ intersectionFactor H i
+        change (x.val : FreeProduct G) ∈ intersectionFactor H i
             (Quotient.out c)
         apply (rawBassSerre_factor_fixed_iff G H i (Quotient.out c) x).1
-        change (x.1 : FreeProduct G) •
+        change (x.val : FreeProduct G) •
             rawTreeRepresentative G H a = rawTreeRepresentative G H a at hx
         simpa [hrep] using hx
       · intro hx
-        change (x.1 : FreeProduct G) •
+        change (x.val : FreeProduct G) •
             rawTreeRepresentative G H a = rawTreeRepresentative G H a
         rw [hrep]
         apply (rawBassSerre_factor_fixed_iff G H i (Quotient.out c) x).2

@@ -105,7 +105,7 @@ theorem occ_spec (π : RoadPair P g n) (ap : AccessParams) {s₀ s₁ : ℤ × �
   c : ℕ)
     (ℓ : Bool × ℤ) (x : World π.U (Bool × ℤ)) (u : ℤ) (h : markCutOccurrence π ap γ t c ℓ x =
       some u) :
-    (copyWalk π (gridRoad g n 0 ℓ) x).1.1 u = γ.support.getD c s₀ ∧
+    (copyWalk π (gridRoad g n 0 ℓ) x).val.1 u = γ.support.getD c s₀ ∧
       (u : ℝ) ∈ occurrenceWindow π ap.H (cellOf g n (γ.support.getD t s₀)) ℓ x := by
   classical
   unfold markCutOccurrence at h

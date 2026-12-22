@@ -351,7 +351,7 @@ theorem supTimeKernel_freeTimeKernel_le_exp {n : ℕ} {X Y : Type}
   unfold supTimeKernel
   apply iSup_le
   intro t
-  exact laplace_freeTimeKernel_le_exp hn hτ₀ t.2 hdecay x y
+  exact laplace_freeTimeKernel_le_exp hn hτ₀ t.property hdecay x y
 
 /-- The full-configuration exponential tail is integrable in either endpoint. -/
 theorem integrable_configurationExpDecayKernel_right {n : ℕ} {a : ℝ} (ha : 0 < a)
@@ -454,15 +454,15 @@ theorem fusedFusedExpDecayKernel_eq {n : ℕ} (α β : CollisionPair n) (a : ℝ
 /-- A product majorant for the exponential tail on fused coordinates. -/
 noncomputable def fusedConfigurationExpDecayMajorant {n : ℕ} (α : CollisionPair n) (a : ℝ)
     (x : Configuration n) (z : FusedConfiguration α) : ℝ :=
-  Real.exp (-a * planeOneNorm (z.1 - x α.1.1)) *
-    ∏ i : Spectator α, Real.exp (-a * planeOneNorm (z.2 i - x i.1))
+  Real.exp (-a * planeOneNorm (z.1 - x α.val.1)) *
+    ∏ i : Spectator α, Real.exp (-a * planeOneNorm (z.2 i - x i.val))
 
 /-- The fused displacement norm splits into its two center strands and spectators. -/
 theorem configurationOneNorm_collisionEmbedding_sub {n : ℕ} (α : CollisionPair n)
     (x : Configuration n) (z : FusedConfiguration α) :
     configurationOneNorm (fun i => collisionEmbedding α z i - x i) =
-      planeOneNorm (z.1 - x α.1.1) + planeOneNorm (z.1 - x α.1.2) +
-        ∑ i : Spectator α, planeOneNorm (z.2 i - x i.1) := by
+      planeOneNorm (z.1 - x α.val.1) + planeOneNorm (z.1 - x α.val.2) +
+        ∑ i : Spectator α, planeOneNorm (z.2 i - x i.val) := by
   have hsum := sum_collision_labels α
     (fun i => planeOneNorm (collisionEmbedding α z i - x i))
   rw [configurationOneNorm]
@@ -471,7 +471,7 @@ theorem configurationOneNorm_collisionEmbedding_sub {n : ℕ} (α : CollisionPai
   congr 1
   apply Finset.sum_congr rfl
   intro i hi
-  simp only [i.2.1, i.2.2, or_self, dite_false]
+  simp only [i.property.1, i.property.2, or_self, dite_false]
 
 /-- Damping the center and spectator heat strands gives the full embedded
 configuration exponential tail. -/
@@ -518,7 +518,7 @@ theorem collisionHeatProduct_damped_exp_le {n : ℕ} (α : CollisionPair n)
     congr 1
     apply Finset.sum_congr rfl
     intro i hi
-    simp only [i.2.1, i.2.2, or_self, dite_false]
+    simp only [i.property.1, i.property.2, or_self, dite_false]
   have hExp : Real.exp (-2 * a * planeOneNorm (z.1 - y.1)) *
       Real.exp (-a * ∑ i : Spectator α, planeOneNorm (z.2 i - y.2 i)) =
         Real.exp (-a * configurationOneNorm
@@ -577,7 +577,7 @@ theorem exp_damping_split_fused {n : ℕ} (α : CollisionPair n) {b q t : ℝ}
   have hprod (v : ℝ) :
       (∏ i : Spectator α, Real.exp v) =
         Real.exp (v * (Fintype.card (Spectator α) : ℝ)) := by
-    rw [Finset.prod_const, Finset.card_univ, ← Real.exp_nat_mul]
+    rw [Finset.prod_const, Finset.card_univ, ← Real.exp_natCast_mul]
     congr 1
     ring
   rw [hprod, ← Real.exp_add]
@@ -640,13 +640,13 @@ theorem fusedConfigurationExpDecayKernel_le_majorant {n : ℕ} (α : CollisionPa
     Real.exp (-a * configurationOneNorm (fun i => collisionEmbedding α z i - x i)) ≤
       fusedConfigurationExpDecayMajorant α a x z := by
   rw [configurationOneNorm_collisionEmbedding_sub]
-  have h₂ : 0 ≤ planeOneNorm (z.1 - x α.1.2) := planeOneNorm_nonneg _
+  have h₂ : 0 ≤ planeOneNorm (z.1 - x α.val.2) := planeOneNorm_nonneg _
   have hprod : fusedConfigurationExpDecayMajorant α a x z =
-      Real.exp (-a * (planeOneNorm (z.1 - x α.1.1) +
-        ∑ i : Spectator α, planeOneNorm (z.2 i - x i.1))) := by
+      Real.exp (-a * (planeOneNorm (z.1 - x α.val.1) +
+        ∑ i : Spectator α, planeOneNorm (z.2 i - x i.val))) := by
     unfold fusedConfigurationExpDecayMajorant
-    have hs : (∏ i : Spectator α, Real.exp (-a * planeOneNorm (z.2 i - x i.1))) =
-        Real.exp (-a * ∑ i : Spectator α, planeOneNorm (z.2 i - x i.1)) := by
+    have hs : (∏ i : Spectator α, Real.exp (-a * planeOneNorm (z.2 i - x i.val))) =
+        Real.exp (-a * ∑ i : Spectator α, planeOneNorm (z.2 i - x i.val)) := by
       rw [← Real.exp_sum]
       congr 1
       rw [← Finset.mul_sum]
@@ -663,11 +663,11 @@ theorem integrable_fusedConfigurationExpDecayMajorant {n : ℕ}
     Integrable (fun z : FusedConfiguration α => fusedConfigurationExpDecayMajorant α a x z) := by
   unfold fusedConfigurationExpDecayMajorant
   have hs : Integrable (fun z : Spectator α → Plane =>
-      ∏ i : Spectator α, Real.exp (-a * planeOneNorm (z i - x i.1))) :=
+      ∏ i : Spectator α, Real.exp (-a * planeOneNorm (z i - x i.val))) :=
     Integrable.fintype_prod
       (μ := fun _ : Spectator α => (volume : Measure Plane))
-      (fun i : Spectator α => integrable_exp_neg_planeOneNorm_sub ha (x i.1))
-  exact (integrable_exp_neg_planeOneNorm_sub ha (x α.1.1)).mul_prod
+      (fun i : Spectator α => integrable_exp_neg_planeOneNorm_sub ha (x i.val))
+  exact (integrable_exp_neg_planeOneNorm_sub ha (x α.val.1)).mul_prod
     hs
 
 /-- The fused-coordinate exponential majorant has exact mass. -/
@@ -679,15 +679,15 @@ theorem integral_fusedConfigurationExpDecayMajorant {n : ℕ}
   rw [Measure.volume_eq_prod]
   rw [integral_prod_mul (μ := (volume : Measure Plane))
     (ν := (volume : Measure (Spectator α → Plane)))
-    (fun z : Plane => Real.exp (-a * planeOneNorm (z - x α.1.1)))
+    (fun z : Plane => Real.exp (-a * planeOneNorm (z - x α.val.1)))
     (fun z : Spectator α → Plane =>
-      ∏ i : Spectator α, Real.exp (-a * planeOneNorm (z i - x i.1)))]
+      ∏ i : Spectator α, Real.exp (-a * planeOneNorm (z i - x i.val)))]
   rw [integral_exp_neg_planeOneNorm_sub ha]
   rw [integral_fintype_prod_volume_eq_prod
-    (fun (i : Spectator α) (z : Plane) => Real.exp (-a * planeOneNorm (z - x i.1)))]
+    (fun (i : Spectator α) (z : Plane) => Real.exp (-a * planeOneNorm (z - x i.val)))]
   have hm (i : Spectator α) :
-      (∫ z : Plane, Real.exp (-a * planeOneNorm (z - x i.1))) = (2 / a) ^ 2 :=
-    integral_exp_neg_planeOneNorm_sub ha (x i.1)
+      (∫ z : Plane, Real.exp (-a * planeOneNorm (z - x i.val))) = (2 / a) ^ 2 :=
+    integral_exp_neg_planeOneNorm_sub ha (x i.val)
   simp_rw [hm]
   rw [Finset.prod_const]
   simp only [Finset.card_univ]
@@ -837,9 +837,9 @@ theorem lintegral_fusedConfigurationExpDecayKernel_le_pow {n : ℕ} (α : Collis
     (∫⁻ z : FusedConfiguration α, fusedConfigurationExpDecayKernel α a x z) ≤
       ENNReal.ofReal (M ^ n) := by
   have hn : 2 ≤ n := by
-    have hlt := α.2
-    have hi := α.1.1.isLt
-    have hj := α.1.2.isLt
+    have hlt := α.property
+    have hi := α.val.1.isLt
+    have hj := α.val.2.isLt
     omega
   have hcard : Fintype.card (Spectator α) + 1 ≤ n := by
     rw [card_spectator]
@@ -1179,7 +1179,7 @@ theorem exists_formBound_sup_collision (n : ℕ) (A : ℝ) :
     have hm_succ : m + 1 = n := by dsimp [m]; omega
     refine ⟨C, rate₀, hCpos, ?_⟩
     intro θ hθ rate hrate τ₀ hτ₀ _hτ₀le α
-    have htmin (t : {t : ℝ // τ₀ ≤ t}) : 0 < t.1 := lt_of_lt_of_le hτ₀ t.2
+    have htmin (t : {t : ℝ // τ₀ ≤ t}) : 0 < t.val := lt_of_lt_of_le hτ₀ t.property
     have hb : 1 ≤ rate - (cscalar + 1) := by
       dsimp [rate₀] at hrate
       nlinarith [hcscalar]
@@ -1310,7 +1310,7 @@ theorem exists_formBound_sup_collision (n : ℕ) (A : ℝ) :
       unfold supTimeKernel
       apply iSup_le
       intro t
-      have hpoint := hcollision (lt_of_lt_of_le hτ₀ t.2) t.2 y z
+      have hpoint := hcollision (lt_of_lt_of_le hτ₀ t.property) t.property y z
       simp only [laplaceTimeWeight, collisionTimeKernel]
       rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), fusedFusedExpDecayKernel_eq,
         configurationExpDecayKernel_apply]
