@@ -903,7 +903,7 @@ public theorem problem_integral_apply_path_of_ae_finite :
             f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal q.1, ω))) *
               lam ((ENNReal.ofReal q.1, ω), q.2)
           ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P :=
-  _root_.ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite
+  MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite
 
 public theorem problem_apply_eq_add_sum_jump_add_integral :
     ∀ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {f : V → ℝ}
