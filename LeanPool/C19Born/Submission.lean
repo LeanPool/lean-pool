@@ -101,10 +101,3 @@ public theorem problem_equal_weights_no_wins :
         (∀ n, Memory.stronger sample f n = none) ∧
         ∀ side N, Memory.counts (Memory.stronger sample) f side N = 0 :=
   _root_.C19Born.Memory.equal_weights_no_wins
-
-public theorem problem_no_universal_half :
-    ∀ (h : ℝ) (p q : ℂ → C19Born.Field) (read : (ℕ → C19Born.Field) → Bool),
-      ∃ z : ℕ → ℂ, Function.Injective z ∧ (∀ n, Complex.normSq (z n) = 1) ∧
-        (∀ n, FreelyEvolves h (run h (p (z n)) (q (z n)))) ∧
-        ¬ Tendsto (C19Born.rate fun n => read (run h (p (z n)) (q (z n)))) atTop (nhds (1 / 2)) :=
-  _root_.C19Born.no_universal_half

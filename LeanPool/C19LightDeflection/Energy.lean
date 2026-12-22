@@ -41,7 +41,7 @@ theorem adjLap (a : C3) (x : CubicSite → C3) (i : CubicSite) (k : Fin 3) :
     adj a (lap x i) k = -bonds i (fun j => adj a (x j) k) := by
   have hk : k = 0 ∨ k = 1 ∨ k = 2 := by revert k; decide
   rcases hk with rfl | rfl | rfl <;>
-    simp only [adj, lap, scalarC19Laplacian, bonds, nb, Finset.mul_sum,
+    simp only [adj_formula, lap, scalarC19Laplacian, bonds, nb, Finset.mul_sum,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons,
       ← Finset.sum_add_distrib,← Finset.sum_sub_distrib,← Finset.sum_neg_distrib] <;>
@@ -53,14 +53,14 @@ theorem decompose (x : Q) (i : CubicSite) (k : Fin 3) :
     kickP (x.psi i) (x.chi i) (lap (W x) i) k =
       onP x i k + 2*bonds i (fun j => pullP x i j k) := by
   constructor
-  · simp only [kickC,c3Add,c3ScaleReal,onC,adjLap,pullC,add_right_inj,bonds,
+  · simp only [kickC_formula,c3Add,c3ScaleReal,onC,adjLap,pullC,add_right_inj,bonds,
       lap,scalarC19Laplacian,nb,LeanDirac.c3Add,LeanDirac.c3ScaleReal]
     rw [mul_neg,← neg_mul,Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro d _
     push_cast
     ring
-  · simp only [kickP,c3Add,c3ScaleReal,onP,adjLap,pullP,add_right_inj,bonds,
+  · simp only [kickP_formula,c3Add,c3ScaleReal,onP,adjLap,pullP,add_right_inj,bonds,
       LeanDirac.c3Add, LeanDirac.c3ScaleReal]
     rw [mul_neg,← neg_mul,Finset.mul_sum,Finset.mul_sum]
     apply Finset.sum_congr rfl
@@ -151,7 +151,8 @@ theorem ledger {q : History} (h : Stage1.FreelyEvolves Wave.tick q)
   have step : motion q (n+1) k i - motion q n k i =
       dotR c (dc q n i k)/2 + dotR p (dp q n i k)/2 := by
     unfold motion dc dp
-    rw [show n+1+1=n+2 by rfl,forced h n]
+    rw [show n+1+1=n+2 by rfl,forced h n,advance_formula]
+    simp only [advanceRow_formula]
     rw [add_sub_add_comm]
     exact congrArg₂ (· + ·) (tickWork _ _ c) (tickWork _ _ p)
   rw [step,show c = _ from (decompose x i k).1,show p = _ from (decompose x i k).2,
@@ -195,7 +196,7 @@ def contrast (a : Launch) (e : ℝ) (A : Patch) (c : ℤ) (s : ℝ)
 
 theorem quiet {q : History} {n : ℕ} {j : CubicSite}
     (h : axial (q (n + 1)) j) (i : CubicSite) : feed q n 0 i j = 0 := by
-  simp [feed,pullC,pullP,axialArea h,h.1,adj,dotR]
+  simp [feed,pullC,pullP,axialArea h,h.1,adj_formula,dotR]
 
 theorem darkReading (a : Launch) (e : ℝ) (c : ℤ) (s : ℝ)
     (n : ℕ) (i : CubicSite) (axis : C19Neighbor → ℝ) :
@@ -470,12 +471,13 @@ theorem adjSmooth {x y : ℝ → C3}
     (b : ∀ k, DifferentiableAt ℝ (fun s => y s k) 0) (k : Fin 3) :
     DifferentiableAt ℝ (fun s => adj (x s) (y s) k) 0 := by
   fin_cases k
-  · simp only [adj, Fin.isValue, RCLike.star_def, neg_mul, Fin.zero_eta, Matrix.cons_val_zero]
+  · simp only [adj_formula, Fin.isValue, RCLike.star_def, neg_mul, Fin.zero_eta,
+    Matrix.cons_val_zero]
     fun_prop
-  · simp only [adj, Fin.isValue, RCLike.star_def, neg_mul, Fin.mk_one, Matrix.cons_val_one,
+  · simp only [adj_formula, Fin.isValue, RCLike.star_def, neg_mul, Fin.mk_one, Matrix.cons_val_one,
       Matrix.cons_val_zero]
     fun_prop
-  · simp only [adj, Fin.isValue, RCLike.star_def, neg_mul, Fin.reduceFinMk, Matrix.cons_val]
+  · simp only [adj_formula, Fin.isValue, RCLike.star_def, neg_mul, Fin.reduceFinMk, Matrix.cons_val]
     fun_prop
 
 theorem lapSmooth {x : ℝ → CubicSite → C3}
@@ -501,11 +503,11 @@ theorem nextSmooth {x y : ℝ → Q} (h : regular x) (g : regular y) :
     have c := densitySmooth (x:=fun s => (y s).chi i) (bc i)
     have p := densitySmooth (x:=fun s => (y s).psi i) (bp i)
   · have z := adjSmooth (x:=fun s => (y s).psi i) (y:=fun s => lap (W (y s)) i) (bp i) (w i) k
-    simp only [advance,advanceRow,kickC,c3Add,c3ScaleReal,
+    simp only [advance_formula,advanceRow_formula,kickC_formula,c3Add,c3ScaleReal,
       LeanDirac.c3Add, LeanDirac.c3ScaleReal]
     fun_prop
   · have z := adjSmooth (x:=fun s => (y s).chi i) (y:=fun s => lap (W (y s)) i) (bc i) (w i) k
-    simp only [advance,advanceRow,kickP,c3Add,c3ScaleReal,
+    simp only [advance_formula,advanceRow_formula,kickP_formula,c3Add,c3ScaleReal,
       LeanDirac.c3Add, LeanDirac.c3ScaleReal]
     fun_prop
 
@@ -728,11 +730,12 @@ theorem forceAtRest {q : History} (h : Stage1.FreelyEvolves Wave.tick q)
     (n : ℕ) (i : CubicSite) (old : axial (q n) i) (now : axial (q (n + 1)) i) :
     dc q n i 0 = gain * ∑ d : C19Neighbor, (c19Weight d:ℂ)*pullC (q (n+1)) i (nb i d) 0 ∧
     dp q n i 0 = gain * ∑ d : C19Neighbor, (c19Weight d:ℂ)*pullP (q (n+1)) i (nb i d) 0 := by
-  have hc : pullC (q (n+1)) i i 0 = 0 := by simp [pullC,axialArea now,adj,now.1]
-  have hp : pullP (q (n+1)) i i 0 = 0 := by simp [pullP,axialArea now,adj]
+  have hc : pullC (q (n+1)) i i 0 = 0 := by simp [pullC,axialArea now,adj_formula,now.1]
+  have hp : pullP (q (n+1)) i i 0 = 0 := by simp [pullP,axialArea now,adj_formula]
   obtain ⟨c,p⟩ := decompose (q (n+1)) i 0
   rw [dc,dp,forced h n]
-  simp only [advance,advanceRow,c,p,onC,onP,bonds,hc,hp,now.1,now.2.2.1,old.1,old.2.2.1,
+  simp only [advance_formula,advanceRow_formula,c,p,onC,onP,bonds,hc,hp,now.1,now.2.2.1,old.1,
+    old.2.2.1,
     gain,sub_zero,mul_zero,zero_add]
   constructor <;> ring
 
@@ -798,7 +801,7 @@ theorem firstMatter (t : Starting q j s u) (hb : Bath (Stage2.history s))
     (q 2).psi l = (Stage2.history s 2).psi l := by
   have z : W (Stage2.history s 1) = 0 := funext fun i => axialArea (hb.axis 1 i)
   rw [forced t.free 0,forced hb.free 0]
-  simp only [advance,t.flat,z,(t.prev l hl).1,(t.now l hl).1,(t.now l hl).2]
+  simp only [advance_formula,t.flat,z,(t.prev l hl).1,(t.now l hl).1,(t.now l hl).2]
 
 theorem firstField (t : Starting q j s u) (l : CubicSite) (hl : depth j < depth l) :
     (q 2).chi l 0 = gain * ∑ v : C19Neighbor, (c19Weight v:ℂ)*
@@ -813,7 +816,9 @@ theorem firstField (t : Starting q j s u) (l : CubicSite) (hl : depth j < depth 
   apply Finset.sum_congr rfl
   intro d _
   have b : depth j - 1 ≤ depth (nb l d) := by rw [stepDepth]; have := (bounds d).1; omega
-  simp [pullC,t.flat,adj,t.spot _ b]
+  have flat : W (q 1) (nb l d) = 0 := congrFun t.flat _
+  rw [pullC, flat]
+  simp [adj_formula,t.spot _ b]
 
 theorem atNeighbor (t : Starting q j s u) (d : C19Neighbor) (hd : 0 < rise d) :
     (q 2).chi (nb j d) 0 = (c19Weight d:ℂ)*(gain*u) := by

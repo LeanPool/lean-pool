@@ -34,17 +34,20 @@ theorem scalarStep (p : CubicSite) (a b : ℝ) :
   have zero (i : CubicSite) : lap (0 : CubicSite → C3) i = 0 := by
     funext k; simp [lap,scalarC19Laplacian]
   have spring (i) : lap (oscillator p b).chi i = 0 := zero i
+  rw [advance_formula]
   apply congrArg₂ (fun x y => (⟨x,y⟩ : Q)) <;> funext i k
   · simp only [oscillatorArea,zero]
     by_cases h : i = p
     · subst i
-      fin_cases k <;> simp [advanceRow,oscillator,kickP,c3Add,c3ScaleReal,adj,density,
+      fin_cases k <;> simp [advanceRow_formula,oscillator,kickP_formula,c3Add,c3ScaleReal,
+        adj_formula,density,
         LeanDirac.c3Add, LeanDirac.c3ScaleReal,
         Fin.sum_univ_three,Wave.tick,ApprovedLight.step,nextValue,Complex.normSq_apply]; ring
-    · fin_cases k <;> simp [advanceRow,oscillator,kickP,c3Add,c3ScaleReal,adj,h,
+    · fin_cases k <;> simp [advanceRow_formula,oscillator,kickP_formula,c3Add,c3ScaleReal,
+      adj_formula,h,
       LeanDirac.c3Add, LeanDirac.c3ScaleReal]
   · simp only [oscillatorArea,zero,spring]
-    fin_cases k <;> simp [oscillator,advanceRow,kickC,c3Add,c3ScaleReal,adj,
+    fin_cases k <;> simp [oscillator,advanceRow_formula,kickC_formula,c3Add,c3ScaleReal,adj_formula,
       LeanDirac.c3Add, LeanDirac.c3ScaleReal]
 
 theorem amplitudes : ∃ a b : ℝ, 0 < a ∧ b < -a ∧ nextValue a a = b ∧
@@ -99,7 +102,8 @@ theorem pumpSame (x : Q) (i : CubicSite) : pump x x i = 0 := by
 theorem oscillatorWork (p i : CubicSite) (a b : ℝ) :
     pump (oscillator p a) (oscillator p b) i =
       if i = p then (b^2-a^2)*(a*b)/2 else 0 := by
-  have z (t) : W (oscillator p t) = 0 := oscillatorArea p t
+  have z (t : ℝ) (site : CubicSite) (k : Fin 3) : W (oscillator p t) site k = 0 :=
+    congrFun (congrFun (oscillatorArea p t) site) k
   unfold pump vary changeLink
   simp only [z]
   by_cases h : i = p
@@ -111,9 +115,11 @@ theorem oscillatorWork (p i : CubicSite) (a b : ℝ) :
 
 theorem noCurrent (p : CubicSite) (a b : ℝ) (n : ℕ) (i : CubicSite) (d : C19Neighbor) :
     current (triple p a b) n 0 i d = 0 := by
-  have z : W (triple p a b (n+1)) = 0 := oscillatorArea _ _
-  simp only [current,feed,pullC,pullP,z]
-  simp [triple,oscillator,adj,dotR]
+  have z (site : CubicSite) : W (triple p a b (n+1)) site = 0 :=
+    congrFun (oscillatorArea _ _) site
+  simp only [current,feed,pullC,pullP]
+  rw [z i, z (nb i d)]
+  simp [triple,oscillator,adj_formula,dotR]
 
 theorem returnSum {p j : CubicSite} (hp : p ∈ screen j) (a b : ℝ) (N : ℕ) :
     changeSum (triple p a b) j (3*N) = 0 ∧

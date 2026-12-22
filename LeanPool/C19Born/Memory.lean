@@ -31,21 +31,15 @@ theorem roll_sum (f : CubicSite → ℂ) (x : CubicSite) :
     scalarC19Laplacian infiniteGeometry (fun y => f (roll y)) x =
     scalarC19Laplacian infiniteGeometry f (roll x) := by
   have inv : ∀ n, dir (dir n) = n := by decide
+  let permutation : Equiv.Perm C19Neighbor := ⟨dir, dir, inv, inv⟩
   have hw (n : C19Neighbor) : c19Weight (dir n) = c19Weight n := by fin_cases n <;> rfl
   have hc : ∀ (j : Fin 3) (n : C19Neighbor),
       c19Coord j (dir n) = if j = 0 then c19Coord j n else -c19Coord j n := by decide
-  have site (n : C19Neighbor) :
-      roll (infiniteGeometry.neighbor x n) = infiniteGeometry.neighbor (roll x) (dir n) := by
-    funext j
-    by_cases e : j = 0 <;> simp [roll, infiniteGeometry, hc, e, add_comm]
-  unfold scalarC19Laplacian
-  apply Finset.sum_bij (fun n _ => dir n)
-  · exact fun _ _ => Finset.mem_univ _
-  · intro a _ b _ eq
-    simpa only [inv] using congrArg dir eq
-  · exact fun n _ => ⟨dir n, Finset.mem_univ _, inv n⟩
-  · intro n _
-    simp only [hw, site]
+  refine scalarC19Laplacian_equivariant infiniteGeometry roll permutation hw ?_ f x
+  intro y n
+  change roll (infiniteGeometry.neighbor y n) = infiniteGeometry.neighbor (roll y) (dir n)
+  funext j
+  by_cases e : j = 0 <;> simp [roll, infiniteGeometry, hc, e, add_comm]
 
 /-- Rotate the two fields by precomposing with the half-turn. -/
 def rotate (q : Field) : Field := ⟨q.psi ∘ roll, q.chi ∘ roll⟩
@@ -257,7 +251,7 @@ private theorem edge (q : Field) (t : ℂ) (j : Fin 3) :
     areaLap (mark q t) arm j - areaLap q arm j =
     wedge (q.chi beam) (q.psi beam) j - wedge (q.chi beam) ((mark q t).psi beam) j := by
   have near : ∀ n : C19Neighbor, infiniteGeometry.neighbor arm n = beam ↔ n = 7 := by decide
-  unfold areaLap lap scalarC19Laplacian
+  unfold areaLap InfiniteDynamics.W lap scalarC19Laplacian
   rw [← Finset.sum_sub_distrib, Finset.sum_eq_single (7 : C19Neighbor)]
   · dsimp only
     rw [(near 7).mpr rfl, off_arm]
@@ -295,7 +289,7 @@ theorem edge_response (h : ℝ) (p q : Field) (t : ℂ) (hs : swap q = q) :
     rw [b]
     simp [mark]
     ring
-  simp only [next, advance, gradP, c3Add, LeanDirac.c3Add,
+  simp only [next, advance, gradP, InfiniteDynamics.matterGradient, c3Add, LeanDirac.c3Add,
     c3ScaleReal, LeanDirac.c3ScaleReal, off_arm, d, k, adj,
     show (mark q t).chi = q.chi from rfl]
   push_cast

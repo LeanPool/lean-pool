@@ -71,7 +71,8 @@ theorem no_half {out : ℕ → Bool} {bit : Bool} (e : ∀ n, out n = bit) :
 
 /-- The readout may see an entire free history and the detector may be
 asymmetric. Only the preparation and readout protocols are held fixed.
-This excludes a guarantee for every sequence of independent resets. -/
+This corollary of `Finite.exists_infinite_fiber` excludes a guarantee for every
+sequence of independent resets. -/
 theorem no_universal_half (h : ℝ) (p q : ℂ → Field)
     (read : (ℕ → Field) → Bool) :
     ∃ z : ℕ → ℂ, Function.Injective z ∧ (∀ n, Complex.normSq (z n) = 1) ∧

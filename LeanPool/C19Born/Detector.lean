@@ -48,20 +48,15 @@ theorem adj_flip (c w : C3) : adj (flipV c) (flipW w) = flipV (adj c w) := by
 theorem reverse_sum (f : CubicSite → ℂ) (x : CubicSite) :
     scalarC19Laplacian infiniteGeometry (fun y => f (-y)) x =
     scalarC19Laplacian infiniteGeometry f (-x) := by
-  have inv (n : C19Neighbor) : c19Reverse (c19Reverse n) = n := by fin_cases n <;> rfl
-  have hw (n : C19Neighbor) : c19Weight (c19Reverse n) = c19Weight n := by fin_cases n <;> rfl
-  have site (n : C19Neighbor) :
-      -(infiniteGeometry.neighbor x n) = infiniteGeometry.neighbor (-x) (c19Reverse n) := by
-    funext j
-    simp [infiniteGeometry, c19_reverse_coord, neg_add_rev, add_comm]
-  unfold scalarC19Laplacian
-  apply Finset.sum_bij (fun n _ => c19Reverse n)
-  · exact fun _ _ => Finset.mem_univ _
-  · intro a _ b _ eq
-    simpa only [inv] using congrArg c19Reverse eq
-  · exact fun n _ => ⟨c19Reverse n, Finset.mem_univ _, inv n⟩
-  · intro n _
-    simp only [hw, site]
+  let permutation : Equiv.Perm C19Neighbor :=
+    ⟨c19Reverse, c19Reverse, LeanDirac.c19_reverse_involutive,
+      LeanDirac.c19_reverse_involutive⟩
+  refine scalarC19Laplacian_equivariant infiniteGeometry (fun y => -y) permutation
+    LeanDirac.c19_reverse_weight ?_ f x
+  intro y n
+  change -(infiniteGeometry.neighbor y n) = infiniteGeometry.neighbor (-y) (c19Reverse n)
+  funext j
+  simp [infiniteGeometry, c19_reverse_coord, neg_add_rev, add_comm]
 
 theorem neg_sum (f : CubicSite → ℂ) (x : CubicSite) :
     scalarC19Laplacian infiniteGeometry (fun y => -f y) x =
@@ -77,8 +72,8 @@ theorem mirror_area (q : Field) (x : CubicSite) :
     areaLap (mirror q) x = flipW (areaLap q (-x)) := by
   funext j
   by_cases e : j = 1 <;>
-    simp only [areaLap, lap, mirror, wedge_flip, flipW, e, ite_true, ite_false,
-      neg_sum]
+    simp only [areaLap, InfiniteDynamics.W, lap, mirror, wedge_flip, flipW, e, ite_true,
+      ite_false, neg_sum]
   · exact reverse_sum (fun y => wedge (q.chi y) (q.psi y) 1) x
   · exact congrArg Neg.neg (reverse_sum (fun y => wedge (q.chi y) (q.psi y) j) x)
 
@@ -104,13 +99,13 @@ theorem mirror_gradP (q : Field) (x : CubicSite) :
     gradP (mirror q) x = flipV (gradP q (-x)) := by
   unfold gradP
   rw [mirror_area]
-  simp only [mirror, density_flip, adj_flip, scaleV, addV]
+  simp only [InfiniteDynamics.matterGradient, mirror, density_flip, adj_flip, scaleV, addV]
 
 theorem mirror_gradC (q : Field) (x : CubicSite) :
     gradC (mirror q) x = flipV (gradC q (-x)) := by
   unfold gradC
   rw [mirror_area, mirror_spring]
-  simp only [mirror, density_flip, adj_flip, scaleV, addV]
+  simp only [InfiniteDynamics.regulatorGradient, mirror, density_flip, adj_flip, scaleV, addV]
 
 theorem mirror_next (h : ℝ) (p q : Field) :
     next h (mirror p) (mirror q) = mirror (next h p q) := by
@@ -219,7 +214,7 @@ private theorem field_off (a : ℝ) (b z : ℂ) (x : CubicSite) (hx : x ≠ 0) :
 
 private theorem lap_delta (a : ℝ) (b z : ℂ) :
     areaLap (lab a b z) arm 1 - areaLap (lab a b 0) arm 1 = 38 * z := by
-  unfold areaLap lap scalarC19Laplacian
+  unfold areaLap InfiniteDynamics.W lap scalarC19Laplacian
   rw [← Finset.sum_sub_distrib, Finset.sum_eq_single (1 : C19Neighbor)]
   · dsimp only
     rw [(near_origin 1).mpr rfl, field_off a b z arm arm_ne]
@@ -238,7 +233,7 @@ theorem response (h a : ℝ) (b z : ℂ) (p : Field) :
   have e := lap_delta a b z
   have hk : (lab a b z).chi arm = C19Pauli.Receiver.axial := rfl
   have hk' : (lab a b 0).chi arm = C19Pauli.Receiver.axial := rfl
-  simp only [next, advance, gradP, c3Add, LeanDirac.c3Add,
+  simp only [next, advance, gradP, InfiniteDynamics.matterGradient, c3Add, LeanDirac.c3Add,
     c3ScaleReal, LeanDirac.c3ScaleReal, field_off a b z arm arm_ne,
     hk, hk', adj]
   rw [sub_eq_iff_eq_add.mp e]

@@ -129,7 +129,7 @@ theorem planeFeed (a : Launch) (e : ℝ) (n : ℕ) (i j : CubicSite) :
   have z : feed (beam a e) n 0 i j =
       dotR ((beam a e (n+1)).chi j 0) ((beam a e (n+2)).chi i 0) -
       dotR ((beam a e (n+1)).chi j 0) ((beam a e n).chi i 0) := by
-    simp [feed,pullC,pullP,w,adj,dc,dotR,mul_sub]
+    simp [feed,pullC,pullP,w,adj_formula,dc,dotR,mul_sub]
   have eq (m : ℕ) (p : CubicSite) : (beam a e m).chi p 0 =
       Wave.carrier (mode a) (waveAngle e m p) 0 := rfl
   have t : waveAngle e (n+1) j - waveAngle e (n+2) i =
@@ -265,6 +265,7 @@ theorem reversedFree (c : ℤ) {q : History} (h : Stage1.FreelyEvolves Wave.tick
     have hw (i) : lap (W (inversion c y)) i = lap (W y) (invertAt c i) :=
       invertedLap c (W y) i
     have hc (i) : lap (inversion c y).chi i = lap y.chi (invertAt c i) := invertedLap _ _ _
+    rw [advance_formula, advance_formula]
     apply congrArg₂ (fun p r => (⟨p,r⟩ : Q)) <;> funext i
     · rw [hw]; rfl
     · rw [hw,hc]; rfl
@@ -695,7 +696,7 @@ variable {q : History} {j : CubicSite} {s : ℝ} {u : ℂ}
 
 theorem polarQuiet {x y : Q} {i : CubicSite} (a : axial x i) (b : axial y i) :
     polarization x y i = 0 := by
-  simp [polarization,linkPair,dotR,pullC,pullP,adj,axialArea a,a.1,b.1,b.2.2.1]
+  simp [polarization,linkPair,dotR,pullC,pullP,adj_formula,axialArea a,a.1,b.1,b.2.2.1]
 
 theorem initialBalance (t : Starting q j s u) (hb : Bath (Stage2.history s)) :
     2 * balanceMoment q (lateral j) (screen j) 2 = moment q (lateral j) (screen j) 2 := by
