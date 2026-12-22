@@ -24,7 +24,8 @@ open scoped lp NNReal
 
 namespace C153.IntegerSmoothing
 
-private theorem hasSum_norm_mass (f : Mass) : HasSum (fun x ↦ ‖f x‖) ‖f‖ := by
+/-- The ℓ¹ norm is the sum of the coordinate norms. -/
+theorem hasSum_norm_mass (f : Mass) : HasSum (fun x ↦ ‖f x‖) ‖f‖ := by
   simpa using lp.hasSum_norm (by simp : 0 < (1 : ENNReal).toReal) f
 
 /-- The variation formula written as an ordinary real series. -/
@@ -33,14 +34,20 @@ theorem tv_eq_tsum_abs (f g : Mass) :
   rw [tv, ← (hasSum_norm_mass (f - g)).tsum_eq]
   simp only [lp.coeFn_sub, Pi.sub_apply, Real.norm_eq_abs]
 
-private def shiftCLM (a : ℤ) : Mass →L[ℝ] Mass :=
+/-- Integer translation as a continuous linear map on ℓ¹ masses. -/
+def shiftCLM (a : ℤ) : Mass →L[ℝ] Mass :=
   LinearMap.mkContinuous
     { toFun := shift a
       map_add' f g := by ext x; rfl
       map_smul' c f := by ext x; rfl }
     1 (fun f ↦ by change ‖shift a f‖ ≤ 1 * ‖f‖; rw [norm_shift, one_mul])
 
-private def diffCLM : Mass →L[ℝ] Mass := shiftCLM 1 - ContinuousLinearMap.id ℝ Mass
+@[simp] theorem shiftCLM_apply (a : ℤ) (f : Mass) : shiftCLM a f = shift a f := rfl
+
+/-- The unit forward difference as a continuous linear map on ℓ¹ masses. -/
+def diffCLM : Mass →L[ℝ] Mass := shiftCLM 1 - ContinuousLinearMap.id ℝ Mass
+
+@[simp] theorem diffCLM_apply (f : Mass) : diffCLM f = diff f := rfl
 
 private theorem diff_shift (a : ℤ) (f : Mass) :
     diff (shift a f) = shift a (diff f) := by
@@ -139,14 +146,16 @@ theorem poissonNat_nonneg (t : ℝ≥0) (n : ℕ) : 0 ≤ poissonNat t n := by
 theorem poissonNat_hasSum (t : ℝ≥0) : HasSum (poissonNat t) 1 :=
   ProbabilityTheory.hasSum_one_poissonMeasure t
 
-private theorem poissonNat_succ (t : ℝ≥0) (n : ℕ) :
+/-- The recurrence for the Poisson mass at successive nonnegative integers. -/
+theorem poissonNat_succ (t : ℝ≥0) (n : ℕ) :
     ((n : ℝ) + 1) * poissonNat t (n + 1) = (t : ℝ) * poissonNat t n := by
   rw [poissonNat, poissonNat, pow_succ, Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ]
   have hn : (n : ℝ) + 1 ≠ 0 := by positivity
   have hf : (n.factorial : ℝ) ≠ 0 := by positivity
   field_simp
 
-private theorem poissonNat_first (t : ℝ≥0) :
+/-- The mean of the Poisson law equals its rate. -/
+theorem poissonNat_first (t : ℝ≥0) :
     HasSum (fun n : ℕ ↦ (n : ℝ) * poissonNat t n) (t : ℝ) := by
   rw [← hasSum_nat_add_iff' 1]
   simp only [Finset.sum_range_one, Nat.cast_zero, zero_mul, sub_zero]

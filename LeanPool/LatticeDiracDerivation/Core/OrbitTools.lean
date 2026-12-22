@@ -70,6 +70,21 @@ def scalarC19Laplacian (geometry : C19Lattice Site)
     (c19Weight direction : ℂ) *
       (field site - field (geometry.neighbor site direction))
 
+/-- Pulling a field back by a map of sites that permutes the weighted neighbor stencil
+commutes with the scalar C19 Laplacian. -/
+theorem scalarC19Laplacian_equivariant (geometry : C19Lattice Site) (siteMap : Site → Site)
+    (permutation : Equiv.Perm C19Neighbor)
+    (weight : ∀ direction, c19Weight (permutation direction) = c19Weight direction)
+    (neighbor : ∀ site direction, siteMap (geometry.neighbor site direction) =
+      geometry.neighbor (siteMap site) (permutation direction))
+    (field : Site → ℂ) (site : Site) :
+    scalarC19Laplacian geometry (fun y => field (siteMap y)) site =
+      scalarC19Laplacian geometry field (siteMap site) := by
+  unfold scalarC19Laplacian
+  apply Fintype.sum_equiv permutation
+  intro direction
+  simp only [weight, neighbor]
+
 /-- Third coordinate vector in the internal triplet. -/
 def haloDirection : C3 := basis 2
 

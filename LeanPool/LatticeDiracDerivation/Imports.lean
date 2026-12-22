@@ -35,6 +35,7 @@ public import LeanPool.LatticeDiracDerivation.Core.Dynamics
 public import LeanPool.LatticeDiracDerivation.Core.ExteriorArea
 public import LeanPool.LatticeDiracDerivation.Core.Foundation
 public import LeanPool.LatticeDiracDerivation.Core.Incident
+public import LeanPool.LatticeDiracDerivation.Core.InfiniteDynamics
 public import LeanPool.LatticeDiracDerivation.Core.OrbitTools
 public import LeanPool.LatticeDiracDerivation.Core.Reversal
 public import LeanPool.LatticeDiracDerivation.Core.Stationarity

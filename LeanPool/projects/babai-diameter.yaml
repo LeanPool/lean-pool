@@ -1,0 +1,47 @@
+slug: babai-diameter
+title: Polynomial diameter of alternating and symmetric groups
+summary: A single polynomial in the permutation degree bounds the undirected Cayley graph diameter of
+  every alternating or symmetric group of degree at least three, uniformly over generating sets. The
+  development also gives signed-word and polylogarithmic group-order bounds.
+branch: permutation groups and algebraic graph theory
+entry_module: LeanPool.BabaiDiameter
+authors:
+- Matija Bucić
+source:
+  title: Polynomial diameter bounds for alternating and symmetric groups
+  url: https://github.com/mbucic4/polynomial-diameter-palomar/tree/9834e442632fb44b1041533d8567e115e70bf31a
+  paper_url: https://hexagonmath.org/2612.04299v2
+  github_repo: mbucic4/polynomial-diameter-palomar
+  commit: 9834e442632fb44b1041533d8567e115e70bf31a
+  announcement_url: https://hexagonmath.org/2612.04299v2
+  announcement_date: '2026-12-19'
+license: Apache-2.0
+status: verified
+provenance: AI
+provenance_evidence: Matija Bucić directed the work and OpenAI Codex wrote and revised the Lean development.
+main_declarations:
+- Babai.polynomial_diameter
+- Babai.signed_words
+- Babai.diameter_in_group_order
+main_results:
+- declaration: Babai.polynomial_diameter
+  informal: One exponent bounds the undirected Cayley diameter by the degree raised to that power for
+    every generating set in both families, at degree at least three.
+  source_ref: Main theorem and symmetric-group extension
+- declaration: Babai.signed_words
+  informal: A single positive integer exponent bounds the length of a word in the generators and their
+    inverses representing any element in either family.
+  source_ref: Signed-word consequence of the main theorem proved in Solution.lean
+- declaration: Babai.diameter_in_group_order
+  informal: A single positive exponent bounds the undirected Cayley diameter by that power of the natural
+    logarithm of the group order, for both families.
+  source_ref: Group-order consequence of the main theorem proved in Solution.lean
+tags:
+- permutation-groups
+- alternating-groups
+- cayley-graphs
+- diameter
+msc:
+- 20B30
+- 05C25
+- 05C12

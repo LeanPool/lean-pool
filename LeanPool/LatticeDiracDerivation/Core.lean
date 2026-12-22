@@ -66,6 +66,7 @@ module
 
 public import LeanPool.LatticeDiracDerivation.Core.Dynamics
 public import LeanPool.LatticeDiracDerivation.Core.Incident
+public import LeanPool.LatticeDiracDerivation.Core.InfiniteDynamics
 public import LeanPool.LatticeDiracDerivation.Core.C19Fourier
 public import LeanPool.LatticeDiracDerivation.Core.V37Substrate
 public import LeanPool.LatticeDiracDerivation.Core.Reversal
