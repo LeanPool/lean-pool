@@ -54,10 +54,8 @@ theorem spin_fraction (hn : 0 < power s F) (u : Direction) (hu : u.dot u = 1)
   unfold mean
   field_simp
 
-theorem fraction_nonneg (hn : 0 < power s F) (u : Direction) (r : ℝ) :
-    0 ≤ fraction s F u r := by
-  exact div_nonneg (Finset.sum_nonneg fun _ _ =>
-    Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _) hn.le
+theorem fraction_nonneg (u : Direction) (r : ℝ) : 0 ≤ fraction s F u r :=
+  div_nonneg (power_nonneg s _) (power_nonneg s F)
 
 theorem spin_weights (hn : 0 < power s F) (u : Direction) (hu : u.dot u = 1) :
     fraction s F u 1 + fraction s F u (-1) = 1 ∧

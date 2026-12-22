@@ -18,10 +18,6 @@ open LeanDirac C19Heisenberg
 open Complex (I)
 open scoped ComplexConjugate
 
-/-- The two embeddings into the eight corners, with true selecting the positive copy. -/
-def embed (b : Bool) : CubicalCell4 → CubicalCell8 :=
-  if b then cubicalDiracEmbedPlus else cubicalDiracEmbedMinus
-
 /-- Hermitian pairing of corner amplitudes, conjugate linear in its first argument. -/
 def inner8 (z w : CubicalCell8) : ℂ := ∑ j, star (z j) * w j
 
@@ -38,13 +34,6 @@ theorem copies_orthogonal (z w : CubicalCell4) :
     cubicalEmbedMinus, cubicalEmbedPlus, standardToCubicalMinus, standardToCubicalPlus]
   ring_nf
   simp [Complex.I_sq]
-
-theorem embed_linear (b : Bool) (c d : ℂ) (z w : CubicalCell4) :
-    embed b (fun j => c*z j + d*w j) = fun j => c*embed b z j + d*embed b w j := by
-  funext j
-  cases b <;> fin_cases j <;>
-    simp [embed, cubicalDiracEmbedMinus, cubicalDiracEmbedPlus, cubicalEmbedMinus,
-      cubicalEmbedPlus, standardToCubicalMinus, standardToCubicalPlus] <;> ring
 
 /-- Linear combination of the three signed corner generators in direction u. -/
 def along8 (u : Direction) (z : CubicalCell8) : CubicalCell8 := fun j =>
@@ -129,6 +118,22 @@ theorem embed_project (b : Bool) (u : Direction) (r : ℝ) (z : CubicalCell4) :
   unfold project8 projectSpin
   rw [embed_spin, embed_linear]
 
+private theorem embed_intensity {ι : Type*} (b : Bool) (s : Finset ι) (F : ι → CubicalCell4) :
+    (∑ k ∈ s, inner8 (embed b (F k)) (embed b (F k))).re =
+      2 * ∑ k ∈ s, cubicalCell4Density (F k) := by
+  simp only [embed_pair, inner_self, ← Finset.mul_sum, ← Complex.ofReal_sum,
+    Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.ofReal_re, zero_mul, sub_zero]
+
+/-- Corner embeddings preserve the projected intensity fraction of any finite family. -/
+theorem embed_weight {ι : Type*} (b : Bool) (s : Finset ι) (F : ι → CubicalCell4)
+    (u : Direction) (r : ℝ) :
+    (∑ k ∈ s, inner8 (project8 u r (embed b (F k))) (project8 u r (embed b (F k)))).re /
+        (∑ k ∈ s, inner8 (embed b (F k)) (embed b (F k))).re =
+      (∑ k ∈ s, cubicalCell4Density (projectSpin u r (F k))) /
+        (∑ k ∈ s, cubicalCell4Density (F k)) := by
+  simp_rw [embed_project]
+  rw [embed_intensity, embed_intensity, mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)]
+
 /-- Total squared norm over the eight corners in the packet window. -/
 def mass8 (p : Packet) (G : Site → CubicalCell8) : ℝ :=
   (∑ x ∈ p.s, inner8 (G x) (G x)).re
@@ -143,10 +148,7 @@ def spread8 (p : Packet) (G : Site → CubicalCell8) (u : Direction) : ℝ :=
 
 theorem mass8_embed (b : Bool) (p : Packet) (F : SpinField) :
     mass8 p (fun x => embed b (F x)) = 2 * intensity p.s F := by
-  simp only [mass8, embed_pair, ← Finset.mul_sum]
-  change (2 * pairing p F F).re = _
-  rw [self]
-  simp
+  simpa only [mass8, intensity_eq] using embed_intensity b p.s F
 
 theorem mean8_embed (b : Bool) (p : Packet) (F : SpinField) (u : Direction) :
     mean8 p (fun x => embed b (F x)) u =
@@ -178,7 +180,6 @@ theorem spread8_embed (b : Bool) (p : Packet) (F : SpinField) (a : Axis) :
 theorem weight8_embed (b : Bool) (p : Packet) (F : SpinField) (u : Direction) (r : ℝ) :
     mass8 p (fun x => project8 u r (embed b (F x))) / mass8 p (fun x => embed b (F x)) =
       intensity p.s (fun x => projectSpin u r (F x)) / intensity p.s F := by
-  simp_rw [embed_project]
-  rw [mass8_embed, mass8_embed, mul_div_mul_left _ _ (by norm_num : (2:ℝ) ≠ 0)]
+  simpa only [mass8, intensity_eq] using embed_weight b p.s F u r
 
 end C19Pauli

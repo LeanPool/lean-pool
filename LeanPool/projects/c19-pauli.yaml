@@ -1,10 +1,11 @@
 slug: c19-pauli
 title: Sharp spin uncertainty for cubical Dirac packets
-summary: Sharp spin uncertainty bounds for the cubical Dirac readout. Both eight-corner embeddings
-  preserve the normalized readings. On a positive-frequency periodic packet the two spin
-  weights sum to a phase pairing of the original action. An exact covariance identity
-  gives arbitrary-direction bounds, and both rest polarizations attain the minimum three-
-  axis variance sum of one half.
+summary: Sharp spin uncertainty bounds for the cubical Dirac readout. On a periodic cubic C19 lattice
+  of positive side length, the two spatially averaged spin weights along a unit axis sum to the
+  V3.7 action phase pairing for a nonzero preparation on the quadratic mass-19 positive-frequency
+  shell. Both eight-corner embeddings preserve the normalized readings. An exact covariance
+  identity gives bounds for pairs of unit axes, and both rest polarizations attain the minimum
+  three-axis variance sum of one half.
 branch: mathematical physics
 entry_module: LeanPool.C19Pauli
 authors:
@@ -29,21 +30,23 @@ main_declarations:
 - C19Pauli.action_sharp
 main_results:
 - declaration: C19Pauli.optimal_factor
-  informal: The best universal coefficient in the three cyclic product inequalities is one half.
+  informal: The best universal coefficient in the three cyclic product inequalities for finite
+    spinor windows of positive total intensity is one half.
 - declaration: C19Pauli.corner_action
-  informal: Each corner embedding gives the same normalized two-channel weights. The two fractions
-    are nonnegative and sum to one.
+  informal: For a nonzero periodic preparation and a unit axis, each corner embedding gives the
+    same normalized two-channel weights. The two fractions are nonnegative and sum to one.
 - declaration: C19Pauli.action_gap
-  informal: For arbitrary unit axes the covariance inequality has an exact gap determined by the
-    total polarization.
+  informal: For a nonzero periodic preparation and any pair of unit axes, the covariance inequality
+    has an exact gap determined by the total polarization.
 - declaration: C19Pauli.action_uncertainty
-  informal: The two directional spreads bound half the absolute spin mean along the cross product.
+  informal: For a nonzero periodic preparation, the product of the spreads along two unit axes
+    bounds half the absolute spin mean along their cross product.
 - declaration: C19Pauli.corner_sum
-  informal: In either eight-corner representation the three coordinate variances sum to at least one
-    half.
+  informal: For a nonzero periodic preparation, the three coordinate variances sum to at least one
+    half in either eight-corner representation.
 - declaration: C19Pauli.action_sharp
-  informal: Both rest polarizations attain the three-axis minimum on every nonempty periodic
-    lattice.
+  informal: Both rest polarizations attain the three-axis minimum on every periodic cubic C19
+    lattice of positive side length.
 tags:
 - mathematical-physics
 - uncertainty-principle

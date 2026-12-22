@@ -6,8 +6,8 @@ Authors: G. D. Partin
 
 module
 
-public import LeanPool.LatticeDiracDerivation.LorentzSpin
-public import LeanPool.C19Heisenberg.Spin
+public import LeanPool.C19Pauli.DirectionalMoments
+import LeanPool.LatticeDiracDerivation.NativeCubicalCompression
 
 /-! # Spin uncertainty for the cubical Dirac readout -/
 
@@ -31,6 +31,23 @@ theorem Cyclic.rotate {a b c : Axis} (h : Cyclic a b c) : Cyclic b c a := by
   · exact .zxy
   · exact .xyz
 
+/-- The two embeddings into the eight corners, with true selecting the positive copy. -/
+def embed (b : Bool) : CubicalCell4 → CubicalCell8 :=
+  if b then cubicalDiracEmbedPlus else cubicalDiracEmbedMinus
+
+theorem embed_linear (b : Bool) (c d : ℂ) (z w : CubicalCell4) :
+    embed b (fun j => c*z j + d*w j) = fun j => c*embed b z j + d*embed b w j := by
+  have embed_add (z w : CubicalCell4) :
+      embed b (fun j => z j + w j) = fun j => embed b z j + embed b w j := by
+    funext j
+    cases b <;> fin_cases j <;>
+      simp [embed, cubicalDiracEmbedMinus, cubicalDiracEmbedPlus, cubicalEmbedMinus,
+        cubicalEmbedPlus, standardToCubicalMinus, standardToCubicalPlus] <;> ring
+  rw [embed_add]
+  cases b
+  · simp [embed, cubical_dirac_embed_minus_scale]
+  · simp [embed, cubical_dirac_embed_plus_scale]
+
 /-- The readout comes from the same rotation on either corner sector. -/
 theorem both_copies (a : Axis) (z : CubicalCell4) :
     cubicalSpin a (cubicalDiracEmbedMinus z) = cubicalDiracEmbedMinus (standardCubicalSpin a z) ∧
@@ -48,14 +65,7 @@ private theorem cornerRule {a b c : Axis} (h : Cyclic a b c) (u : CubicalCell8) 
 private theorem embed_sub (u v : CubicalCell4) :
     cubicalDiracEmbedMinus (fun j => u j - v j) =
       fun j => cubicalDiracEmbedMinus u j - cubicalDiracEmbedMinus v j := by
-  funext k
-  fin_cases k <;> simp [cubicalDiracEmbedMinus, cubicalEmbedMinus, standardToCubicalMinus] <;> ring
-
-private theorem embed_scale (r : ℂ) (u : CubicalCell4) :
-    cubicalDiracEmbedMinus (fun j => r * u j) =
-      fun j => r * cubicalDiracEmbedMinus u j := by
-  funext k
-  fin_cases k <;> simp [cubicalDiracEmbedMinus, cubicalEmbedMinus, standardToCubicalMinus] <;> ring
+  simpa [embed, sub_eq_add_neg] using embed_linear false (1 : ℂ) (-1) u v
 
 /-- Transport the signed corner commutator through an injective intertwiner. -/
 theorem commutator {a b c : Axis} (h : Cyclic a b c) (z : CubicalCell4) :
@@ -63,17 +73,13 @@ theorem commutator {a b c : Axis} (h : Cyclic a b c) (z : CubicalCell4) :
       standardCubicalSpin b (standardCubicalSpin a z) j) =
       fun j => I * standardCubicalSpin c z j := by
   apply cubical_dirac_embed_minus_injective
-  rw [embed_sub, embed_scale]
+  rw [embed_sub, cubical_dirac_embed_minus_scale]
   simpa only [cubical_spin_intertwines_minus] using cornerRule h (cubicalDiracEmbedMinus z)
 
-/-- The other embedding independently gives the same component square. -/
+/-- The square of the standard spin component is one quarter of the identity. -/
 theorem component_square (a : Axis) (z : CubicalCell4) :
-    standardCubicalSpin a (standardCubicalSpin a z) = fun j => (1/4 : ℂ) * z j := by
-  apply cubical_dirac_embed_plus_injective
-  rw [← cubical_spin_intertwines_plus, ← cubical_spin_intertwines_plus,
-    cubical_spin_component_square]
-  funext k
-  fin_cases k <;> simp [cubicalDiracEmbedPlus, cubicalEmbedPlus, standardToCubicalPlus] <;> ring
+    standardCubicalSpin a (standardCubicalSpin a z) = fun j => (1/4 : ℂ) * z j :=
+  standard_spin_component_square a z
 
 /-- Total inner product in the same finite window as the scalar packet. -/
 def pairing (p : Packet) (F G : SpinField) : ℂ :=
@@ -96,9 +102,7 @@ def sigma (p : Packet) (F : SpinField) (a : Axis) : ℝ :=
 
 theorem self (p : Packet) (F : SpinField) :
     pairing p F F = (intensity p.s F : ℂ) := by
-  rw [intensity_eq]
-  simp only [pairing, cubicalCell4Inner, cubicalCell4Density, Complex.ofReal_sum,
-    Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.sq_norm]
+  simp only [pairing, inner_self, intensity_eq, Complex.ofReal_sum]
 
 theorem adjoint (p : Packet) (F G : SpinField) (a : Axis) :
     pairing p (act a F) G = pairing p F (act a G) := by
@@ -141,8 +145,12 @@ theorem mean_real (p : Packet) (F : SpinField) (a : Axis) :
   rw [Complex.conj_im] at hi
   linarith
 
-theorem intensity_nonneg (p : Packet) (F : SpinField) : 0 ≤ intensity p.s F :=
-  Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => Complex.normSq_nonneg _
+theorem power_window (p : Packet) (G : SpinField) :
+    power p.s G = intensity p.s G := (intensity_eq p.s G).symm
+
+theorem intensity_nonneg (p : Packet) (F : SpinField) : 0 ≤ intensity p.s F := by
+  rw [← power_window p F]
+  exact power_nonneg p.s F
 
 /-- Four-channel Cauchy bound from the scalar Heisenberg packet lemma. -/
 theorem pair_bound (p : Packet) (F G : SpinField) :
@@ -184,35 +192,39 @@ theorem imaginary_part (p : Packet) (F : SpinField) {a b c : Axis} (h : Cyclic a
   rw [centered_overlap]
   linarith
 
+theorem mean_window (p : Packet) (G : SpinField) (a : Axis) :
+    mean p.s G (axisDir a) = avg p G a := by
+  simp only [mean, moment, entry, along_axis, power_window, avg, pairing, act, Complex.re_sum]
+
+theorem var_window (p : Packet) (G : SpinField) (hn : 0 < intensity p.s G) (a : Axis) :
+    varSpin p.s G (axisDir a) = sigma p G a ^ 2 := by
+  have h (k : Site) : devSpin (axisDir a) (mean p.s G (axisDir a)) (G k) = fluct p G a k := by
+    funext j
+    simp only [devSpin, mean_window, along_axis, fluct, act, one_mul, neg_mul, sub_eq_add_neg]
+  rw [varSpin, cov, sigma, div_pow, Real.sq_sqrt (intensity_nonneg p _),
+    Real.sq_sqrt hn.le, power_window]
+  simp only [h, inner_self, Complex.ofReal_re, ← intensity_eq]
+
 theorem variance (p : Packet) (F : SpinField) (hn : 0 < intensity p.s F) (a : Axis) :
     sigma p F a ^ 2 = 1 / 4 - avg p F a ^ 2 := by
-  have h := self p (fluct p F a)
-  unfold fluct at h
-  rw [pair_first, pair_difference, pair_difference, second_moment, self p F,
-    adjoint p F F a] at h
-  have hr := congrArg Complex.re h
-  simp only [Complex.sub_re, Complex.re_ofReal_mul, Complex.ofReal_re,
-    show (1/4 : ℂ) = ((1/4 : ℝ) : ℂ) by norm_num] at hr
-  unfold sigma
-  rw [div_pow, Real.sq_sqrt (intensity_nonneg _ _), Real.sq_sqrt hn.le]
-  unfold fluct avg
-  unfold avg at hr
-  rw [← hr]
-  field_simp
-  ring
+  have hp : 0 < power p.s F := by rwa [power_window]
+  have h : (axisDir a).dot (axisDir a) = 1 := by
+    fin_cases a <;> norm_num [axisDir, Direction.dot]
+  rw [← var_window p F hn a, varSpin, cov_formula _ _ hp, mean_window, h, pow_two]
+
+theorem sigma_nonneg (p : Packet) (F : SpinField) (a : Axis) : 0 ≤ sigma p F a :=
+  div_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
 
 /-- The Pauli spin uncertainty relation, with no long-wave approximation. -/
 theorem uncertainty (p : Packet) (F : SpinField) (hn : 0 < intensity p.s F)
     {a b c : Axis} (h : Cyclic a b c) :
     |avg p F c| / 2 ≤ sigma p F a * sigma p F b := by
-  have hb := (Complex.abs_im_le_norm _).trans (pair_bound p (fluct p F a) (fluct p F b))
-  rw [imaginary_part p F h, abs_div, abs_of_pos (by norm_num : (0:ℝ) < 2)] at hb
-  unfold avg sigma
-  rw [abs_div, abs_of_pos hn, div_right_comm, div_mul_div_comm, ← sq, Real.sq_sqrt hn.le]
-  exact div_le_div_of_nonneg_right hb hn.le
-
-theorem sigma_nonneg (p : Packet) (F : SpinField) (a : Axis) : 0 ≤ sigma p F a :=
-  div_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  have hp : 0 < power p.s F := by rwa [power_window]
+  have hcross : (axisDir a).cross (axisDir b) = axisDir c := by
+    cases h <;> norm_num [axisDir, Direction.cross]
+  simpa only [hcross, mean_window, var_window p F hn,
+    Real.sqrt_sq (sigma_nonneg p F a), Real.sqrt_sq (sigma_nonneg p F b)]
+    using directional_product p.s F hp (axisDir a) (axisDir b)
 
 theorem half_of_zero (p : Packet) (F : SpinField) (hn : 0 < intensity p.s F)
     (a : Axis) (hz : avg p F a = 0) : sigma p F a = 1/2 := by
@@ -258,18 +270,43 @@ theorem basis_live (p : Packet) (i : Fin 2) : 0 < intensity p.s (restPacket p (b
   apply rest_nonzero
   fin_cases i <;> norm_num [uniformCell2Density, basis, Fin.sum_univ_two]
 
+private theorem spin_zero_scale (r : ℂ) (z : CubicalCell4) :
+    standardCubicalSpin 0 (fun j => r * z j) = fun j => r * standardCubicalSpin 0 z j := by
+  simpa only [along_axis, zero_mul, add_zero] using along_linear (axisDir 0) r 0 z z
+
+/-- The zero-momentum polarization inherits the standard basis spin eigenvalue. -/
+theorem zero_momentum_basis_eigen (i : Fin 2) :
+    standardCubicalSpin 0 (spinor 0 (basis i)) =
+      fun j => ((if i = 0 then -1/2 else 1/2 : ℝ) : ℂ) * spinor 0 (basis i) j := by
+  have hspinor : spinor 0 (basis i) =
+      fun j => (positiveFrequencyScale chi0 (shellEnergy 0) : ℂ) *
+        standardCell4Basis (Fin.castLE (by decide) i) j := by
+    unfold spinor canonicalSpectralMomentumReadout
+    rw [canonical_spectral_readout_positive_phase _ _ _ _ _ (shell_pos 0).ne']
+    funext j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [normalizedPositiveFrequencyEmbedding, positivePauliSpatial, basis,
+        standardCell4Basis, Fin.castLE]
+  have hspectrum : standardCubicalSpin 0 (standardCell4Basis (Fin.castLE (by decide) i)) =
+      fun j => ((if i = 0 then -1/2 else 1/2 : ℝ) : ℂ) *
+        standardCell4Basis (Fin.castLE (by decide) i) j := by
+    fin_cases i
+    · simpa [Fin.castLE] using standard_spin0_basis_spectrum.1
+    · simpa [Fin.castLE] using standard_spin0_basis_spectrum.2.1
+  rw [hspinor, spin_zero_scale, hspectrum]
+  funext j
+  ring
+
 theorem rest_axis (p : Packet) (i : Fin 2) :
     act 0 (restPacket p (basis i)) =
       fun x j => ((if i = 0 then -1/2 else 1/2 : ℝ) : ℂ) * restPacket p (basis i) x j := by
   rw [rest_eq]
-  have he := (shell_pos 0).ne'
   funext x j
-  unfold act polarized spinor canonicalSpectralMomentumReadout
-  rw [canonical_spectral_readout_positive_phase _ _ _ _ _ he]
-  fin_cases i <;> fin_cases j <;>
-    norm_num [standardCubicalSpin, standardCubicalPlaneBivector, standardCubicalGamma,
-      cubicalStandardAlphaX, cubicalStandardAlphaY, normalizedPositiveFrequencyEmbedding,
-      positivePauliSpatial, basis] <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+  change standardCubicalSpin 0 (polarized p (spinor 0 (basis i)) x) j = _
+  have h : polarized p (spinor 0 (basis i)) x = fun k => p.f x * spinor 0 (basis i) k :=
+    funext fun _ => mul_comm _ _
+  rw [h, spin_zero_scale, zero_momentum_basis_eigen]
+  ring
 
 /-- Both signs saturate the transverse bound for every normalized finite envelope. -/
 theorem both_spins (p : Packet) (i : Fin 2) :

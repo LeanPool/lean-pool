@@ -2,10 +2,11 @@
 version: v0.4
 project:
   name: Sharp spin uncertainty for cubical Dirac packets
-  description: Sharp spin uncertainty bounds for the cubical Dirac readout. Both eight-corner
-    embeddings preserve the normalized readings. On a positive-frequency periodic
-    packet the two spin weights sum to a phase pairing of the original action. An exact
-    covariance identity gives arbitrary-direction bounds, and both rest polarizations
+  description: Sharp spin uncertainty bounds for the cubical Dirac readout. On a periodic cubic
+    C19 lattice of positive side length, the two spatially averaged spin weights along a unit axis
+    sum to the V3.7 action phase pairing for a nonzero preparation on the quadratic mass-19
+    positive-frequency shell. Both eight-corner embeddings preserve the normalized readings.
+    An exact covariance identity gives bounds for pairs of unit axes, and both rest polarizations
     attain the minimum three-axis variance sum of one half.
   authors:
   - G. D. Partin
@@ -40,4 +41,5 @@ automation:
   notes: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local port.
 review:
   status: Local verification
-  notes: The action comparison uses periodic totals on the free positive-frequency shell.
+  notes: The action comparison uses periodic totals for nonzero preparations on the quadratic
+    mass-19 positive-frequency shell of the cubic C19 lattice. Directional results use unit axes.

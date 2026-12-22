@@ -10,6 +10,7 @@ public import LeanPool.C19Pauli
 public import LeanPool.C19Pauli.Action
 public import LeanPool.C19Pauli.Basic
 public import LeanPool.C19Pauli.Corners
+public import LeanPool.C19Pauli.DirectionalMoments
 public import LeanPool.C19Pauli.Directions
 public import LeanPool.C19Pauli.Measured
 public import LeanPool.C19Pauli.Moments

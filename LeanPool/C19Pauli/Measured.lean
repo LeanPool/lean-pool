@@ -76,13 +76,7 @@ theorem prepared_eigen (L : ℕ) (i : Fin 2) (k : PeriodicCubicMomentum L) :
     have hz : periodicQuantizedMomentum L 0 = 0 := by
       funext j
       simp [periodicQuantizedMomentum]
-    simp only [modes, hz, prepared, ↓reduceIte, spinor, canonicalSpectralMomentumReadout]
-    rw [canonical_spectral_readout_positive_phase _ _ _ _ _ (shell_pos 0).ne']
-    funext j
-    fin_cases i <;> fin_cases j <;>
-      norm_num [standardCubicalSpin, standardCubicalPlaneBivector, standardCubicalGamma,
-        cubicalStandardAlphaX, cubicalStandardAlphaY, normalizedPositiveFrequencyEmbedding,
-        positivePauliSpatial, basis] <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+    simpa only [modes, hz, prepared, ↓reduceIte] using zero_momentum_basis_eigen i
   · simp only [modes, prepared, ite_eq_right hk, spinor, canonicalSpectralMomentumReadout]
     rw [canonical_spectral_readout_positive_phase _ _ _ _ _ (shell_pos _).ne']
     funext j
@@ -145,10 +139,8 @@ def cornerShare (b : Bool) (u : Direction) (r : ℝ) : ℝ :=
 theorem corner_share_eq (b : Bool) (u : Direction) (r : ℝ) :
     cornerShare q b u r = share q u r := by
   rw [share_eq]
-  simp only [cornerShare, embed_project, embed_pair, inner_self, ← Finset.mul_sum,
-    ← Complex.ofReal_sum, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat,
-    Complex.ofReal_re, zero_mul, sub_zero, fraction, power]
-  rw [mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0)]
+  simpa only [cornerShare, fraction, power] using
+    embed_weight b Finset.univ (modes q) u r
 
 /-- Either eight-corner sector gives the same action-normalized pair. -/
 theorem corner_action (hq : ∃ k, q k ≠ 0) (b : Bool) (u : Direction) (hu : u.dot u = 1) :
@@ -163,7 +155,7 @@ theorem corner_action (hq : ∃ k, q k ≠ 0) (b : Bool) (u : Direction) (hu : u
     rw [corner_share_eq, share_eq, spin_fraction _ _ hp u hu r hr]
   have hpos (r : ℝ) : 0 ≤ cornerShare q b u r := by
     rw [corner_share_eq, share_eq]
-    exact fraction_nonneg _ _ hp _ _
+    exact fraction_nonneg Finset.univ (modes q) u r
   refine ⟨?_, ?_, ?_⟩
   · intro r hr
     refine ⟨?_, hpos r, ?_⟩
