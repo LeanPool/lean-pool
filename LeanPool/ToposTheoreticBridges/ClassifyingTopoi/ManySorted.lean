@@ -413,7 +413,7 @@ theorem Structure.Hom.ext {φ ψ : M.Hom N} (h : ∀ s a, φ.toFun s a = ψ.toFu
   exact funext fun s => funext (h s)
 
 /-- The homomorphism of the encodings of a homomorphism of many-sorted structures. -/
-noncomputable def Structure.Hom.enc (φ : M.Hom N) : M.Enc →[S.language] N.Enc where
+def Structure.Hom.enc (φ : M.Hom N) : M.Enc →[S.language] N.Enc where
   toFun p := ⟨p.1, φ.toFun p.1 p.2⟩
   map_fun' := by
     rintro n ⟨dom, cod, f⟩ x
@@ -442,31 +442,31 @@ theorem fst_hom (g : M.Enc →[S.language] N.Enc) (p : M.Enc) : (g p).1 = p.1 :=
   g.map_rel (EncRel.is p.1 : S.language.Relations 1) (fun _ => p) rfl
 
 /-- The homomorphisms of many-sorted structures are those of their encodings. -/
-noncomputable def homEncEquiv : M.Hom N ≃ (M.Enc →[S.language] N.Enc) where
-  toFun := Structure.Hom.enc
-  invFun g :=
-    { toFun s a := castSort N.carrier (fst_hom g ⟨s, a⟩) (g ⟨s, a⟩).2
-      map_fun {n dom cod} f y := by
-        have hg (i : Fin n) : g ⟨dom i, y i⟩ =
-            ⟨dom i, castSort N.carrier (fst_hom g ⟨dom i, y i⟩) (g ⟨dom i, y i⟩).2⟩ :=
-          (mk_castSort N.carrier _ _).symm
-        have h := g.map_fun (EncFunc.mk dom cod f : S.language.Functions n)
-          fun i => (⟨dom i, y i⟩ : M.Enc)
-        change g (M.encFunMap (.mk dom cod f) _) =
-          N.encFunMap (.mk dom cod f) (fun i => g ⟨dom i, y i⟩) at h
-        rw [Structure.encFunMap_mk, funext hg, Structure.encFunMap_mk] at h
-        exact eq_of_heq (Sigma.mk.inj ((mk_castSort N.carrier _ _).trans h)).2
-      map_rel {n dom} R y hR := by
-        have hg (i : Fin n) : g ⟨dom i, y i⟩ =
-            ⟨dom i, castSort N.carrier (fst_hom g ⟨dom i, y i⟩) (g ⟨dom i, y i⟩).2⟩ :=
-          (mk_castSort N.carrier _ _).symm
-        have h : N.encRelMap (.rel dom R) (fun i => g ⟨dom i, y i⟩) :=
-          g.map_rel (EncRel.rel dom R : S.language.Relations n)
-            (fun i => (⟨dom i, y i⟩ : M.Enc)) ((Structure.encRelMap_mk R y).2 hR)
-        rw [funext hg] at h
-        exact (Structure.encRelMap_mk R _).1 h }
-  left_inv _ := rfl
-  right_inv g := FirstOrder.Language.Hom.ext fun p => mk_castSort N.carrier (g p) (fst_hom g p)
+def homEncEquiv : M.Hom N ≃ (M.Enc →[S.language] N.Enc) :=
+  let sortedImage (g : M.Enc →[S.language] N.Enc) (p : M.Enc) : N.carrier p.1 :=
+    castSort N.carrier (fst_hom g p) (g p).2
+  have reencode (g : M.Enc →[S.language] N.Enc) (p : M.Enc) :
+      (⟨p.1, sortedImage g p⟩ : N.Enc) = g p :=
+    mk_castSort N.carrier (g p) (fst_hom g p)
+  { toFun := Structure.Hom.enc
+    invFun g :=
+      { toFun s a := sortedImage g ⟨s, a⟩
+        map_fun {n dom cod} f y := by
+          have h := g.map_fun (EncFunc.mk dom cod f : S.language.Functions n)
+            fun i => (⟨dom i, y i⟩ : M.Enc)
+          change g (M.encFunMap (.mk dom cod f) _) =
+            N.encFunMap (.mk dom cod f) (fun i => g ⟨dom i, y i⟩) at h
+          rw [Structure.encFunMap_mk, funext fun i => (reencode g ⟨dom i, y i⟩).symm,
+            Structure.encFunMap_mk] at h
+          exact eq_of_heq (Sigma.mk.inj ((reencode g ⟨cod, M.funMap f y⟩).trans h)).2
+        map_rel {n dom} R y hR := by
+          have h : N.encRelMap (.rel dom R) (fun i => g ⟨dom i, y i⟩) :=
+            g.map_rel (EncRel.rel dom R : S.language.Relations n)
+              (fun i => (⟨dom i, y i⟩ : M.Enc)) ((Structure.encRelMap_mk R y).2 hR)
+          rw [funext fun i => (reencode g ⟨dom i, y i⟩).symm] at h
+          exact (Structure.encRelMap_mk R _).1 h }
+    left_inv _ := rfl
+    right_inv g := FirstOrder.Language.Hom.ext (reencode g) }
 
 end Hom
 
