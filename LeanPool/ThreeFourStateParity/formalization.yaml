@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Three-state negative-parity floor and stationary four-state boundary
+  description: Original v0.11 Theorems 5 and 6 only, including the actual range-one
+    rate models, full-circle Fourier floor, exact stationary four-state winding, parity
+    limit and closing gap, and the upper and lower total-variation estimates of the
+    same process.
+  authors:
+  - Mark Gladden
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 60J27
+  - 60E10
+  - 60E15
+sources:
+- title: 'Finite hidden memory in autonomous Markov simulation: topological obstructions
+    and approximation bounds'
+  relationship: formalizes
+  id: https://github.com/VanGogh7777/c153-lean/blob/7a195afa1fa9840493b433cc5f1a84776993ab9d/targets/paper/c153_manuscript_v0_11_finaldraft.pdf
+related_formalizations:
+- name: VanGogh7777/c153-lean
+  id: https://github.com/VanGogh7777/c153-lean/tree/cdcb959121450835868f13a864d6088c8fc7905c/original-theorems-5-6
+  relationship: adapts
+  note: 'Source revision recorded on import: cdcb959121450835868f13a864d6088c8fc7905c.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C153.JointVenue.theorem_five
+  - declaration: C153.JointVenue.theorem_six
+automation:
+  methods:
+  - method: other
+  notes: Lean Pool records the proofs as predominantly AI-generated.
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
