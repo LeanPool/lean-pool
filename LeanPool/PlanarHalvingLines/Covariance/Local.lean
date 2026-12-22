@@ -5,7 +5,7 @@ Authors: Qiyuan (Alex) Gu
 -/
 module
 
-public import LeanPool.PlanarHalvingLines.Covariance.Lemma7_2
+public import LeanPool.PlanarHalvingLines.Covariance.Lemma72
 public import LeanPool.PlanarHalvingLines.Covariance.Nested
 
 /-! # Local covariance after restricting to grid events -/

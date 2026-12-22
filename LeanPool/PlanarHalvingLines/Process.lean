@@ -5,8 +5,8 @@ Authors: Qiyuan (Alex) Gu
 -/
 module
 
-public import LeanPool.PlanarHalvingLines.Chains.Lemma5_3
-public import LeanPool.PlanarHalvingLines.Rectangles.Lemma5_4
+public import LeanPool.PlanarHalvingLines.Chains.Lemma53
+public import LeanPool.PlanarHalvingLines.Rectangles.Lemma54
 public import LeanPool.PlanarHalvingLines.Rectangles.Grid
 public import LeanPool.PlanarHalvingLines.Rectangles.Rules
 

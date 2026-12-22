@@ -6,7 +6,7 @@ Authors: Qiyuan (Alex) Gu
 module
 
 public import LeanPool.PlanarHalvingLines.SlopeTree
-public import LeanPool.PlanarHalvingLines.SlopeTree.Lemma4_1Intervals
+public import LeanPool.PlanarHalvingLines.SlopeTree.Lemma41Intervals
 
 /-! # Geometric hypotheses of the slope tree -/
 

@@ -5,7 +5,7 @@ Authors: Qiyuan (Alex) Gu
 -/
 module
 
-public import LeanPool.PlanarHalvingLines.Prop3_8.Hyp
+public import LeanPool.PlanarHalvingLines.Prop38.Hyp
 
 /-! # Good points and local mass in the segment process -/
 

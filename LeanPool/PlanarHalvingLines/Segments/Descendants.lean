@@ -5,7 +5,7 @@ Authors: Qiyuan (Alex) Gu
 -/
 module
 
-public import LeanPool.PlanarHalvingLines.Segments.Lemma4_4
+public import LeanPool.PlanarHalvingLines.Segments.Lemma44
 
 /-! # Depth and sums over descendants -/
 

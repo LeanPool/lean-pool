@@ -5,9 +5,9 @@ Authors: Qiyuan (Alex) Gu
 -/
 module
 
-public import LeanPool.PlanarHalvingLines.Chains.Lemma5_3
-public import LeanPool.PlanarHalvingLines.Chains.Lemma6_2
-public import LeanPool.PlanarHalvingLines.Core.Lemma4_1
+public import LeanPool.PlanarHalvingLines.Chains.Lemma53
+public import LeanPool.PlanarHalvingLines.Chains.Lemma62
+public import LeanPool.PlanarHalvingLines.Core.Lemma41
 
 /-! # The sweep estimate for weighted chains -/
 

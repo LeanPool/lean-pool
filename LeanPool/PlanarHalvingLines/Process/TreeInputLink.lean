@@ -6,7 +6,7 @@ Authors: Qiyuan (Alex) Gu
 module
 
 public import LeanPool.PlanarHalvingLines.Process.TreeInput
-public import LeanPool.PlanarHalvingLines.Prop3_7.Averages
+public import LeanPool.PlanarHalvingLines.Prop37.Averages
 
 /-! # The connection between process segments and tree cells -/
 

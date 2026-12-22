@@ -6,7 +6,7 @@ Authors: Qiyuan (Alex) Gu
 module
 
 public import LeanPool.PlanarHalvingLines.LowerBound.Info
-public import LeanPool.PlanarHalvingLines.LowerBound.Lemma6_1
+public import LeanPool.PlanarHalvingLines.LowerBound.Lemma61
 public import LeanPool.PlanarHalvingLines.LowerBound.Leaves
 
 /-! # The telescoping lower bound on entropy -/

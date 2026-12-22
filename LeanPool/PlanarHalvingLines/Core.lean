@@ -5,10 +5,10 @@ Authors: Qiyuan (Alex) Gu
 -/
 module
 
-public import LeanPool.PlanarHalvingLines.Flags.Lemma3_2
-public import LeanPool.PlanarHalvingLines.Prop3_8.Choice
-public import LeanPool.PlanarHalvingLines.Prop3_8.Segments
-public import LeanPool.PlanarHalvingLines.Prop3_8.Family
+public import LeanPool.PlanarHalvingLines.Flags.Lemma32
+public import LeanPool.PlanarHalvingLines.Prop38.Choice
+public import LeanPool.PlanarHalvingLines.Prop38.Segments
+public import LeanPool.PlanarHalvingLines.Prop38.Family
 public import LeanPool.PlanarHalvingLines.Process.TreeInputGood
 
 /-! # The core bound on activity exponents -/

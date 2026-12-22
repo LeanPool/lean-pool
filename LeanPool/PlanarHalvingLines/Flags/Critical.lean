@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Data.Fin.Tuple.Sort
-public import LeanPool.PlanarHalvingLines.Core.Lemma2_2
-public import LeanPool.PlanarHalvingLines.Core.Lemma4_1
+public import LeanPool.PlanarHalvingLines.Core.Lemma22
+public import LeanPool.PlanarHalvingLines.Core.Lemma41
 public import LeanPool.PlanarHalvingLines.Flags.Intervals
 
 /-! # Critical thresholds in a weighted sweep -/

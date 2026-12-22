@@ -5,7 +5,7 @@ Authors: Qiyuan (Alex) Gu
 -/
 module
 
-public import LeanPool.PlanarHalvingLines.Flags.Lemma5_2
+public import LeanPool.PlanarHalvingLines.Flags.Lemma52
 public import LeanPool.PlanarHalvingLines.Process
 
 /-! # Local mass and bounds along a sampled path -/

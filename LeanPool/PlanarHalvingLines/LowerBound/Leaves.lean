@@ -5,7 +5,7 @@ Authors: Qiyuan (Alex) Gu
 -/
 module
 
-public import LeanPool.PlanarHalvingLines.LowerBound.Lemma6_1
+public import LeanPool.PlanarHalvingLines.LowerBound.Lemma61
 
 /-! # Dispersed leaves and their dyadic slope ranges -/
 

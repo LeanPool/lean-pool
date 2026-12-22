@@ -5,9 +5,9 @@ Authors: Qiyuan (Alex) Gu
 -/
 module
 
-public import LeanPool.PlanarHalvingLines.Forks.Cor4_3
+public import LeanPool.PlanarHalvingLines.Forks.Cor43
 public import LeanPool.PlanarHalvingLines.Segments.Base
-public import LeanPool.PlanarHalvingLines.Segments.Lemma4_4
+public import LeanPool.PlanarHalvingLines.Segments.Lemma44
 public import LeanPool.PlanarHalvingLines.Segments.Path
 public import LeanPool.PlanarHalvingLines.Segments.Descendants
 public import LeanPool.PlanarHalvingLines.Segments.Selection

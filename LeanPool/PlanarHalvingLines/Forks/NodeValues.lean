@@ -5,7 +5,7 @@ Authors: Qiyuan (Alex) Gu
 -/
 module
 
-public import LeanPool.PlanarHalvingLines.Forks.Cor4_3
+public import LeanPool.PlanarHalvingLines.Forks.Cor43
 
 /-! # Activity and representative values at nodes -/
 
