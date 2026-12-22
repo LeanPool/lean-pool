@@ -79,7 +79,7 @@ private lemma poissonMeasure_real_singleton_succ_mul_Iic_le (m : ℕ) :
     have := Finset.mem_range.1 hk
     exact_mod_cast (by omega : k + 1 ≤ m + 1)
   rw [poissonMeasure_real_singleton_succ, poissonMeasure_real_singleton_succ]
-  have hr : (0 : ℝ) ≤ r := r.2
+  have hr : (0 : ℝ) ≤ r := r.val_nonneg
   have hpk : 0 ≤ Po(r).real {k} := measureReal_nonneg
   have hpm : 0 ≤ Po(r).real {m} := measureReal_nonneg
   have : (r : ℝ) / (m + 1) ≤ r / (k + 1) :=
@@ -99,7 +99,7 @@ private lemma poissonMeasure_real_singleton_mul_compl_Iic_succ_le (m : ℕ) :
   refine Summable.tsum_le_tsum (fun i ↦ ?_)
     (((summable_nat_add_iff (m + 1 + 1)).2 hs).mul_left _)
     (((summable_nat_add_iff (m + 1)).2 hs).mul_left _)
-  have hr : (0 : ℝ) ≤ r := r.2
+  have hr : (0 : ℝ) ≤ r := r.val_nonneg
   have hpi : 0 ≤ Po(r).real {i + (m + 1)} := measureReal_nonneg
   have hpm : 0 ≤ Po(r).real {m} := measureReal_nonneg
   have hle : (r : ℝ) / ((i + (m + 1) : ℕ) + 1) ≤ r / (m + 1) :=
@@ -122,7 +122,7 @@ private lemma div_mul_poissonMeasure_real_Iic_le (m : ℕ) :
     have := Finset.mem_range.1 hk
     exact_mod_cast (by omega : k + 1 ≤ m + 1)
   rw [poissonMeasure_real_singleton_succ]
-  have hr : (0 : ℝ) ≤ r := r.2
+  have hr : (0 : ℝ) ≤ r := r.val_nonneg
   have hpk : 0 ≤ Po(r).real {k} := measureReal_nonneg
   have : (r : ℝ) / (m + 1) ≤ r / (k + 1) :=
     div_le_div_of_nonneg_left hr (by positivity) hk
