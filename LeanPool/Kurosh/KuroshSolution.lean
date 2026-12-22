@@ -114,7 +114,7 @@ def ComponentHom {ι : Type v} (G : ι → Type u)
   | Sum.inl j => by
       change ULift.{max (u + 1) (v + 1)} (A j) →* H
       exact
-        { toFun := fun x => x.down.1
+        { toFun := fun x => x.down.val
           map_one' := by simp
           map_mul' := by intro x y; simp }
   | Sum.inr _ => freePartMap
@@ -142,7 +142,7 @@ theorem kurosh_decomposition_with_inclusions {ι : Type v}
   let J := GraphCoveringTheory.Kurosh.KuroshActiveVertexIndex G H
   let X := IsFreeGroup.Generators (GraphCoveringTheory.Kurosh.KuroshFreePart G H)
   let A : J → Subgroup H := fun j =>
-    GraphCoveringTheory.Kurosh.treeVertexStabilizer G H j.1
+    GraphCoveringTheory.Kurosh.treeVertexStabilizer G H j.val
   have hfactor : ∀ j, ∃ i : ι, ∃ g : FreeProduct G,
       A j = intersectionFactorInH G H i g := by
     intro j
@@ -169,7 +169,7 @@ theorem kurosh_decomposition_with_inclusions {ι : Type v}
     | Sum.inl j => by
         change ULift.{max (u + 1) (v + 1)} (A j) ≃*
           ULift.{max (u + 1) (v + 1)}
-            (GraphCoveringTheory.Kurosh.treeVertexStabilizer G H j.1)
+            (GraphCoveringTheory.Kurosh.treeVertexStabilizer G H j.val)
         exact MulEquiv.refl _
     | Sum.inr q => by
         change ULift.{max (u + 1) (v + 1)} (FreeGroup X) ≃*
@@ -202,33 +202,33 @@ theorem kurosh_decomposition_with_inclusions {ι : Type v}
               @GraphCoveringTheory.Kurosh.KuroshActiveComponent.{u, v, 0} ι G _ H
                   (Sum.inl j) →*
                 GraphCoveringTheory.Kurosh.KuroshActiveProduct G H)
-              ((componentEquiv (Sum.inl j)) x)) = x.down.1
+              ((componentEquiv (Sum.inl j)) x)) = x.down.val
         change activeEquiv
             (Monoid.CoprodI.of
               (show @GraphCoveringTheory.Kurosh.KuroshActiveComponent.{u, v, 0}
                   ι G _ H
-                  (Sum.inl j) from ULift.up x.down)) = x.down.1
+                  (Sum.inl j) from ULift.up x.down)) = x.down.val
         change GraphCoveringTheory.Kurosh.treeKuroshProductMulEquivH G H
             (GraphCoveringTheory.Kurosh.activeProductToTree G H
               (Monoid.CoprodI.of
                 (show @GraphCoveringTheory.Kurosh.KuroshActiveComponent.{u, v, 0}
                     ι G _ H
-                    (Sum.inl j) from ULift.up x.down))) = x.down.1
+                    (Sum.inl j) from ULift.up x.down))) = x.down.val
         change GraphCoveringTheory.Kurosh.treeKuroshProductMulEquivH G H
             ((Monoid.CoprodI.lift
               (GraphCoveringTheory.Kurosh.activeComponentToTree G H))
               (Monoid.CoprodI.of
                 (show @GraphCoveringTheory.Kurosh.KuroshActiveComponent.{u, v, 0}
                     ι G _ H
-                    (Sum.inl j) from ULift.up x.down))) = x.down.1
+                    (Sum.inl j) from ULift.up x.down))) = x.down.val
         rw [Monoid.CoprodI.lift_of]
         change GraphCoveringTheory.Kurosh.treeKuroshProductMulEquivH G H
             (Monoid.CoprodI.of
               (show @GraphCoveringTheory.Kurosh.TreeKuroshComponent.{u, v, 0}
                   ι G _ H
-                  (Sum.inl j.1) from ULift.up x.down)) = x.down.1
+                  (Sum.inl j.val) from ULift.up x.down)) = x.down.val
         exact @GraphCoveringTheory.Kurosh.treeKuroshProductToH_vertex.{u, v, 0}
-          ι G _ H j.1 x.down
+          ι G _ H j.val x.down
     | inr q =>
         change activeEquiv
             ((Monoid.CoprodI.of :
