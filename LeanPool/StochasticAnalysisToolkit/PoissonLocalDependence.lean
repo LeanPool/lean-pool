@@ -20,7 +20,7 @@ Let `W = ∑ i, X i` be a finite sum of `{0, 1}`-valued random variables with me
 This is the Stein–Chen method (L. H. Y. Chen, *Poisson approximation for dependent trials*,
 Ann. Probab. 3 (1975), 534–545, doi:10.1214/aop/1176996359) in the form of R. Arratia,
 L. Goldstein and L. Gordon, *Two moments suffice for Poisson approximations: the Chen-Stein
-method*, Ann. Probab. 17 (1989), 9–25, doi:10.1214/aop/1176991491, Theorem 1 with `b₃ = 0`, with
+method*, Ann. Probab. 17 (1989), 9–25, doi:10.1214/aop/1176991491, Theorem 1 with `b₃′ = 0`, with
 the constant `min 1 (1 / r)` of A. D. Barbour and G. K. Eagleson (1983),
 doi:10.2307/1426620. The independence hypothesis used here, that `X i` is independent of the
 single variable `∑ j ∉ N i, X j`, is weaker than the usual one (independence from the family
@@ -28,7 +28,8 @@ single variable `∑ j ∉ N i, X j`, is weaker than the usual one (independence
 
 The pool's `PoissonDeclumping.ChenStein.abs_map_sub_poissonMeasure_le` is the bound
 `2 b₁ + 2 b₂ + b₃` for events, with the general term `b₃` and without the factor `min 1 (1 / r)`;
-here the dependence outside `N i` is assumed away and the factor is the sharper one.
+here independence from the outside sum makes the corresponding error term vanish, and the
+bound includes the sharper factor.
 
 ## Main results
 
@@ -177,7 +178,7 @@ private lemma abs_integral_term_le {X : ι → Ω → ℕ} (hXm : ∀ i, Measura
   exact (abs_add_le _ _).trans (add_le_add h₁ h₂)
 
 /-- **Poisson approximation under local dependence** (Chen 1975; Arratia–Goldstein–Gordon 1989,
-Theorem 1 with `b₃ = 0`, with the Barbour–Eagleson constant `min 1 (1 / r)`). Let `X i` be
+Theorem 1 with `b₃′ = 0`, with the Barbour–Eagleson constant `min 1 (1 / r)`). Let `X i` be
 `{0, 1}`-valued random variables, `N i ∋ i` such that `X i` is independent of
 `∑ j ∉ N i, X j`, and `r = ∑ i, E[X i] > 0`. Then for every `A ⊆ ℕ`,
 `|P(∑ i, X i ∈ A) - Po(r)(A)| ≤ min 1 (1 / r) * (b₁ + b₂)`. -/
@@ -217,7 +218,7 @@ theorem abs_measureReal_sum_mem_sub_poissonMeasure_le {X : ι → Ω → ℕ}
 
 omit [DecidableEq ι] in
 /-- **Poisson approximation for independent Bernoulli variables** (Le Cam's inequality, with
-the constant `min 1 (1 / r)` of Barbour and Hall 1984): if the `X i` are independent and
+the bound of Barbour and Hall 1984 relaxed to `min 1 (1 / r)`): if the `X i` are independent and
 `{0, 1}`-valued with `r = ∑ i, E[X i] > 0`, then
 `|P(∑ i, X i ∈ A) - Po(r)(A)| ≤ min 1 (1 / r) * ∑ i, E[X i] ^ 2` for every `A ⊆ ℕ`. -/
 theorem abs_measureReal_sum_mem_sub_poissonMeasure_le_of_iIndepFun {X : ι → Ω → ℕ}

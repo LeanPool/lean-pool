@@ -40,17 +40,13 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι → Type*} [∀ i, 
 `condKeep μ A F = condOn μ Aᶜ F`. -/
 theorem condKeep_eq_condOn_compl (A : Finset ι) (F : (∀ i, Ω i) → ℝ) :
     condKeep μ A F = condOn μ Aᶜ F := by
-  funext x
-  have h : ∀ y : ∀ i, Ω i, Aᶜ.piecewise y x = A.piecewise x y := fun y => by
-    ext i
-    by_cases hi : i ∈ A <;> simp [hi]
-  simp only [condKeep, condOn, h, Measure.infinitePi_eq_pi]
+  simpa only [compl_compl] using (condOn_eq_condKeep_compl (μ := μ) Aᶜ F).symm
 
 /-- **Comparison of the two settings**: on a finite index set, the Hoeffding components of
 `HoeffdingDecompositionL2` (built on `Measure.infinitePi`) are those of
 `HoeffdingDecompositionPi` (built on `Measure.pi`), for every functional `F`. -/
 theorem hoeffdingKeep_eq_hoeffding (S : Finset ι) (F : (∀ i, Ω i) → ℝ) :
     hoeffdingKeep μ S F = hoeffding μ S F := by
-  simp only [hoeffdingKeep, hoeffding, condKeep_eq_condOn_compl]
+  exact (hoeffding_eq_hoeffdingKeep (μ := μ) S F).symm
 
 end ProbabilityTheory.ProductMalliavin

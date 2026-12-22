@@ -21,8 +21,9 @@ Two classical facts about weak convergence of probability measures on `ℝ`.
   continuous function `G` with `G(-∞) = 0` and `G(+∞) = 1`, the convergence is uniform. Hence weak
   convergence to a law without atoms gives uniform convergence of the distribution functions,
   both `x ↦ P(X ≤ x)` and `x ↦ P(X < x)`.
-* **First absolute moments.** If `μₙ → μ` weakly and `∫ x² dμₙ ≤ M` for all `n`, then
-  `∫ |x| dμₙ → ∫ |x| dμ`: the second moments make `|x|` uniformly integrable.
+* **First absolute moments.** If `μₙ → μ` weakly, `x²` is integrable under every `μₙ` and
+  under `μ`, and `∫ x² dμₙ ≤ M` for all `n`, then `∫ |x| dμₙ → ∫ |x| dμ`. The second-moment bound
+  makes `|x|` uniformly integrable.
 
 ## Main results
 
@@ -175,7 +176,8 @@ theorem tendstoUniformly_measureReal_Iio_of_tendsto [NullSingletonClass (μ : Me
   exact (ENNReal.tendsto_toReal (measure_ne_top (μ : Measure ℝ) (Iio x))).comp hmeas
 
 /-- **First absolute moments under weak convergence**: if `μᵢ → μ` weakly, the second moments
-`∫ x² dμᵢ` are bounded by `M` and `x²` is `μ`-integrable, then `∫ |x| dμᵢ → ∫ |x| dμ`. -/
+`∫ x² dμᵢ` are bounded by `M`, and `x²` is integrable under every `μᵢ` and under `μ`, then
+`∫ |x| dμᵢ → ∫ |x| dμ`. -/
 theorem tendsto_integral_abs_of_tendsto_of_integral_sq_le (h : Tendsto μs l (𝓝 μ)) {M : ℝ}
     (hint : ∀ i, Integrable (fun x => x ^ 2) (μs i : Measure ℝ))
     (hM : ∀ i, ∫ x, x ^ 2 ∂(μs i : Measure ℝ) ≤ M)

@@ -25,13 +25,14 @@ changes it by at most one: `|F (ξ + δₓ) - F ξ| ≤ 1` for every measure `ξ
 `log E exp (t (F(N) - E F(N))) ≤ Λ(X) (eᵗ - t - 1)`
 
 (`IsPoissonRandomMeasure.cgf_sub_integral_le`). No boundedness or integrability of `F` is assumed,
-and the state space is an arbitrary measurable space. Consequences: Bennett's tail bound
-`P(F(N) - E F(N) ≥ x) ≤ exp (-((R + x) log (1 + x / R) - x))` with `R = Λ(X)`
-(`IsPoissonRandomMeasure.measureReal_le_sub_integral_le`), the transport inequality
-`R m(|∫ F dν - ∫ F dπ_Λ| / R) ≤ KL(ν ‖ π_Λ)`, `m(u) = (1 + u) log (1 + u) - u`
-(`mul_klFun_le_toReal_klDiv_poissonLaw_of_abs_sub_le_one`), and, for an intensity that may be
-infinite, the same bound with `Λ(S)` for functionals of the restriction of `N` to a set `S` of
-finite intensity (`IsPoissonRandomMeasure.mgf_sub_integral_restrict_le`).
+and the state space is an arbitrary measurable space. With `R = Λ(X) > 0` and `x ≥ 0`,
+Bennett's tail bound gives `P(F(N) - E F(N) ≥ x) ≤ exp (-((R + x) log (1 + x / R) - x))`
+(`IsPoissonRandomMeasure.measureReal_le_sub_integral_le`). For a probability measure `ν` with
+finite `KL(ν ‖ π_Λ)` and `R > 0`, the transport bound is
+`R m(|∫ F dν - ∫ F dπ_Λ| / R) ≤ KL(ν ‖ π_Λ)`, where `m(u) = (1 + u) log (1 + u) - u`
+(`mul_klFun_le_toReal_klDiv_poissonLaw_of_abs_sub_le_one`). For possibly infinite intensity,
+the MGF bound for `F(N|_S)` has constant `Λ(S)` when `S` is measurable and has finite intensity
+(`IsPoissonRandomMeasure.mgf_sub_integral_restrict_le`).
 
 The proof uses neither conditional expectations nor martingales. Write `π_μ` for the law of a
 Poisson random measure with intensity `μ` (Tau Ceti's `Measure.poissonLaw`).
@@ -48,7 +49,7 @@ Poisson random measure with intensity `μ` (Tau Ceti's `Measure.poissonLaw`).
   `G ρ = ∫ F (ρ + ζ) dπ_μ(ζ)`. Bounds with constants `b` for `π_μ` and `b'` for `π_ν` therefore
   give the bound with `b + b'` for `π_{μ + ν}` (`bennett_add`), as in the tensorisation of
   Bennett's inequality for product measures.
-* Splitting. With `Λ = M • (Λ / M)` the constant is
+* Splitting. For `M ≥ max(1, R(eᵗ - 1))`, split `Λ = M • (Λ / M)`. The constant satisfies
   `M (e^{R(eᵗ - 1)/M} - 1 - Rt/M) ≤ R (eᵗ - t - 1) + R² (eᵗ - 1)² / M`, which tends to
   `R (eᵗ - t - 1)` as `M → ∞` (`integral_exp_mul_poissonLaw_le`).
 
