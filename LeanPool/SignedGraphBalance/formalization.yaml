@@ -2,11 +2,12 @@
 version: v0.4
 project:
   name: Structural balance of signed graphs
-  description: Formalizes Harary's balance theorem for signed undirected graphs. All
-    closed walks have positive sign product exactly when every edge is positive within
-    a part of a two-label partition and negative across parts. There is also a criterion
-    using simple cycles and positive self-loops. Balanced labelings differ exactly
-    by a flip on each connected component.
+  description: Generalizes Harary's balance theorem to signed undirected graphs on
+    arbitrary vertex types, including graphs with self-loops. All closed walks
+    have positive sign product exactly when every edge is positive within a part
+    of a two-label partition and negative across parts. There is also a criterion
+    using simple cycles and positive self-loops. Balanced labelings differ by an
+    independent flip on each connected component.
   authors:
   - Takuya Nemoto
   license: MIT
@@ -15,7 +16,7 @@ classification:
   - 05C22
 sources:
 - title: On the notion of balance of a signed graph
-  relationship: formalizes
+  relationship: background
   id: https://doi.org/10.1307/mmj/1028989917
   authors:
   - Frank Harary

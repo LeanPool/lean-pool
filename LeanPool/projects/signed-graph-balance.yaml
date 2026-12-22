@@ -1,11 +1,12 @@
 slug: signed-graph-balance
 title: Structural balance of signed graphs
 summary: >-
-  Formalizes Harary's balance theorem for signed undirected graphs. All closed
-  walks have positive sign product exactly when every edge is positive within
-  a part of a two-label partition and negative across parts. There is also a
-  criterion using simple cycles and positive self-loops. Balanced labelings
-  differ exactly by a flip on each connected component.
+  Generalizes Harary's balance theorem to signed undirected graphs on arbitrary
+  vertex types, including graphs with self-loops. All closed walks have positive
+  sign product exactly when every edge is positive within a part of a two-label
+  partition and negative across parts. There is also a criterion using simple
+  cycles and positive self-loops. Balanced labelings differ by an independent
+  flip on each connected component.
 branch: graph theory
 entry_module: LeanPool.SignedGraphBalance
 authors:
@@ -34,14 +35,15 @@ main_declarations:
 main_results:
 - declaration: SignedGraphBalance.balancedIffPartition
   informal: >-
-    A signed undirected graph is balanced if and only if its vertices admit a
-    Boolean labeling with positive edges within labels and negative edges
-    across labels.
-  source_ref: Harary, On the notion of balance of a signed graph, theorem on pp. 143–144.
+    In a signed undirected graph on any vertex type, allowing self-loops, every
+    closed walk has positive sign product if and only if the vertices admit a
+    Boolean labeling with positive edges within labels and negative edges across
+    labels.
+  source_ref: https://github.com/cpsbvbng26-dotcom/lean-all-papers/blob/078b8df12a93d07c38c15a04c83d1de4e530a8d8/LeanAllPapers/StructuralBalance.lean#L289
 - declaration: SignedGraphBalance.simpleCycleBalanced_and_selfLoopPos_iff_partition
   informal: >-
-    A balanced partition exists if and only if every simple cycle and
-    every self-loop has positive sign product.
+    A balanced partition exists if and only if every simple cycle of length
+    at least three and every self-loop have positive sign product.
   source_ref: https://github.com/cpsbvbng26-dotcom/lean-all-papers/blob/078b8df12a93d07c38c15a04c83d1de4e530a8d8/LeanAllPapers/StructuralBalanceExt.lean#L576
 - declaration: SignedGraphBalance.isBalancedPartition_iff_exists_componentwise_flip
   informal: >-

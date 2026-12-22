@@ -291,15 +291,8 @@ theorem chainAdjFrom_append_cons (G : SignedGraph V) (prev : V)
     (B : List V) (x : V) (C : List V) :
     chainAdjFrom G prev (B ++ x :: C)
       ↔ chainAdjFrom G prev B ∧ G.adj (lastOr prev B) x
-          ∧ chainAdjFrom G x C := by
-  rw [chainAdjFrom_append]
-  constructor
-  · intro h
-    obtain ⟨h1, h2, h3⟩ := h
-    exact ⟨h1, h2, h3⟩
-  · intro h
-    obtain ⟨h1, h2, h3⟩ := h
-    exact ⟨h1, h2, h3⟩
+          ∧ chainAdjFrom G x C :=
+  chainAdjFrom_append G B (x :: C) prev
 
 /-- Split a list at the occurrence of a member. -/
 theorem exists_append_cons_of_mem {x : V} {L : List V} (h : x ∈ L) :
@@ -481,6 +474,12 @@ theorem walkParity_of_chainAdjFrom (G : SignedGraph V) {prev : V}
   | cons a rest ih =>
       obtain ⟨hadj1, hadjRest⟩ := hadj
       exact SignedGraph.WalkParity.cons hadj1 (ih (prev := a) hadjRest)
+
+/-- A nonempty open list walk has the endpoints and parity of its list presentation. -/
+theorem walkParity_of_chainAdj (G : SignedGraph V) {a : V} {rest : List V}
+    (hadj : chainAdj G (a :: rest)) :
+    SignedGraph.WalkParity G a (lastOr a rest) (chainParity G (a :: rest)) :=
+  walkParity_of_chainAdjFrom G hadj
 
 /-- Convert a closed list walk to the parity relation. -/
 theorem walkParity_of_cyclicAdj (G : SignedGraph V) {a : V} {rest : List V}

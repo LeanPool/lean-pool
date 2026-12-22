@@ -12,7 +12,8 @@ public import Mathlib.Init
 /-!
 # Structural balance of signed graphs
 
-Harary's theorem equates two conditions for a signed undirected graph.
+This development generalizes Harary's balance theorem for finite loopless
+signed graphs. It equates two conditions for a signed undirected graph.
 
 1. Every closed walk has positive sign product.
 2. A Boolean labeling of the vertices places every positive edge within a part
@@ -22,6 +23,10 @@ The vertex type is arbitrary and may be empty or infinite. The graph can be
 disconnected and can have loops. A part may be empty. The adjacency relation is
 symmetric, and the sign is symmetric on adjacent pairs. The values assigned
 to nonedges play no role.
+
+The [upstream Lean theorem][upstream-balance] states this generalization.
+
+[upstream-balance]: https://github.com/cpsbvbng26-dotcom/lean-all-papers/blob/078b8df12a93d07c38c15a04c83d1de4e530a8d8/LeanAllPapers/StructuralBalance.lean#L289
 
 A walk may repeat vertices and edges, and it may have length zero.
 `WalkParity G u v p` records the parity of the number of negative edges along
