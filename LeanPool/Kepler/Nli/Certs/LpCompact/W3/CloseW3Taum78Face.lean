@@ -464,32 +464,32 @@ theorem F78s8_pos_at_sqrt8 {y1 y2 y3 y5 y6 : ℝ}
       · right; left
         rcases hd1 with h | h | h | h
         · left; convert h using 1; unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4 upsX;
-          simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
+          simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring_nf
         · right; left; convert h using 1
           unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4
             upsX
           simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
-          ring
+          ring_nf
         · right; right; left; convert h using 1
           unfold muCore mPolyCore mpPolyCore deltaY deltaX
             deltaX4
           simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
-          ring
+          ring_nf
         · right; right; right; rwa [← uy2Core_swap2356]
       · left
         rcases hd2 with h | h | h | h
         · left; convert h using 1; unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4 upsX;
-          simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring
+          simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]; ring_nf
         · right; left; convert h using 1
           unfold cleanDerivLinCore mPolyCore deltaY deltaX deltaX4
             upsX
           simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
-          ring
+          ring_nf
         · right; right; left; convert h using 1
           unfold muCore mPolyCore mpPolyCore deltaY deltaX
             deltaX4
           simp only [show (-(381 / 1000 : ℝ)) ≠ 0 by norm_num, ↓reduceIte]
-          ring
+          ring_nf
         · right; right; right; rwa [← uy2Core_swap2356]
       · right; right; rwa [F78s8_sym] at hF
 
