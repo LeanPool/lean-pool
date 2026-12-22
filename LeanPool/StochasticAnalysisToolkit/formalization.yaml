@@ -107,6 +107,18 @@ project:
     analogue of the transport inequality of Ma, Shen, Wang and Wu. A generalization of Pólya's theorem
     to monotone functions along arbitrary filters gives uniform convergence of distribution functions
     under weak convergence to a law without atoms.
+    Files on point processes with a stochastic intensity define the predictable intensity λ of a
+    marked point process for a filtration that may be larger than the natural one. For a nonempty
+    standard Borel mark space and an s-finite reference measure ν, a finite-horizon adapter specializes
+    the existing Jacod compensation identity when the compensator has density λ with respect to
+    dt ν(dz). The existence result constructs processes whose intensity depends on the whole past
+    through measurable factors bounded above and away from zero, for a finite measure ν on the marks.
+    For C¹ functions, the extension proves the change of variables formula along a Banach-space path
+    with integrable velocity and finitely many jumps. It also proves Dynkin's formula for predictable
+    jumps and drift in a separable Banach space when the finite event times are positive and strictly
+    increasing and there are almost surely finitely many events by the horizon. Rio's inequality
+    bounds the square of the L^p norm of a real martingale, p ≥ 2, by that of its initial value plus
+    p - 1 times the sum of the squares of the L^p norms of its increments.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -447,6 +459,38 @@ sources:
     continuous pointwise limit. Lean generalizes the approximating functions to bounded monotone
     functions along arbitrary filters and derives distribution-function corollaries under weak
     convergence to an atomless law.
+- title: Moment inequalities for sums of dependent random variables under projective conditions
+  id: https://doi.org/10.1007/s10959-008-0155-9
+  relationship: formalizes
+  authors:
+  - Emmanuel Rio
+  note: The martingale inequality with constant p - 1, for real p ≥ 2.
+- title: Optimum bounds for the distributions of martingales in Banach spaces
+  id: https://doi.org/10.1214/aop/1176988477
+  relationship: background
+  authors:
+  - Iosif Pinelis
+  note: Proposition 2.1 and inequality (2.3) give the curvature estimate for squared Lp norms.
+- title: Markov Processes
+  id: https://doi.org/10.1007/978-3-662-00031-1
+  relationship: background
+  authors:
+  - E. B. Dynkin
+  note: Dynkin's formula, proved in Lean for jump processes with predictable intensity, jump sizes
+    and drift.
+- title: 'Point Processes and Queues: Martingale Dynamics'
+  id: https://doi.org/10.1007/978-1-4684-9477-8
+  relationship: background
+  authors:
+  - Pierre Brémaud
+  note: Predictable intensities of point processes and marked point processes.
+- title: Stochastic Integration and Differential Equations
+  id: https://doi.org/10.1007/978-3-662-10061-5
+  relationship: background
+  authors:
+  - Philip E. Protter
+  note: The change of variables formula for finite variation processes, in Chapter II. Lean treats
+    paths in a Banach space with finitely many jumps and an integrable velocity.
 related_formalizations:
 - name: Contributed Lean sources
   id: https://github.com/mycaule/lean-pool/blob/219e43ad2b98502f45a87ec78f1ca3f6f1aabb1f/LeanPool/StochasticAnalysisToolkit.lean
@@ -530,6 +574,10 @@ status:
   - declaration: ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le
   - declaration: ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le
   - declaration: MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
+  - declaration: ProbabilityTheory.MarkedPointProcess.exists_hasPredictableIntensity
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite
+  - declaration: MeasureTheory.apply_eq_add_sum_jump_add_integral
+  - declaration: ProbabilityTheory.eLpNorm_martingale_sq_le
 automation:
   methods:
   - method: other
