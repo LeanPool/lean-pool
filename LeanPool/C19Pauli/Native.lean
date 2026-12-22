@@ -100,12 +100,8 @@ theorem project_synthesis (A : PeriodicCubicMomentum L → CubicalCell4)
 
 theorem parseval_power (A : PeriodicCubicMomentum L → CubicalCell4) :
     periodicAveragedDiracDensity (periodicCell4Synthesis L A) = power Finset.univ A := by
-  have h := periodic_cell4_synthesis_real_pair L A A
-  have hs (z : CubicalCell4) : cubicalCell4RealPair z z = cubicalCell4Density z := by
-    simpa only [cubicalCell4Inner, Complex.re_sum, Complex.ofReal_re, cubicalCell4RealPair]
-      using congrArg Complex.re (inner_self z)
-  simp_rw [hs] at h
-  exact h
+  simpa only [periodicAveragedDiracDensity, power, cubical_cell4_real_pair_self] using
+    periodic_cell4_synthesis_real_pair L A A
 
 /-- Positive mass-shell energy at the quantized momentum of this mode. -/
 def energy (k : PeriodicCubicMomentum L) := shellEnergy (periodicQuantizedMomentum L k)

@@ -101,7 +101,9 @@ theorem share_eq (u : Direction) (r : ℝ) :
     share q u r = fraction Finset.univ (modes q) u r := by
   rw [share, measured_weight, action_charge_eq, fraction, native_power, native_filter]
 
-/-- Variance of the two spin readings with their common action normalization. -/
+/-- Product of the two spin shares with their common action normalization.
+By `measured_eq`, it equals the spin variance for a nonzero periodic preparation
+and a unit direction. -/
 def measuredVariance (u : Direction) := share q u 1 * share q u (-1)
 
 theorem measured_eq (hq : ∃ k, q k ≠ 0) (u : Direction) (hu : u.dot u = 1) :
