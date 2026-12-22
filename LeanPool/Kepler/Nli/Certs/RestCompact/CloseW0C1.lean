@@ -255,11 +255,14 @@ private theorem close_ztg_branch (y1 y2 y3 y4 y5 y6 : ℝ) (b0 b2 b3 : Bool)
     · exact ⟨by linarith [nb17_two_hminus_bounds.1], by
         rw [h0e]
         exact le_trans h1h two_hplus_le_sqrt8⟩
-    · have h := hx 1; simp at h; exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
+    · have h : 2 ≤ x 1 ∧ x 1 ≤ 2 * hminus := hx 1
+      exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
     · exact ⟨by linarith [nb17_two_hminus_bounds.1], by rw [h2e]; exact h3h⟩
     · exact ⟨by linarith [nb17_two_hminus_bounds.1], by rw [h3e]; exact h4h⟩
-    · have h := hx 4; simp at h; exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
-    · have h := hx 5; simp at h; exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
+    · have h : 2 ≤ x 4 ∧ x 4 ≤ 2 * hminus := hx 4
+      exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
+    · have h : 2 ≤ x 5 ∧ x 5 ≤ 2 * hminus := hx 5
+      exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
   have hlm_all : ∀ x : Fin 6 → ℝ, (∀ i : Fin 6, (if i = (1 : Fin 6) ∨ i = 4 ∨ i = 5 then 2 else vec6
     y1 2 y3 y4 2 2 i) ≤ x i ∧
       x i ≤ (if i = (1 : Fin 6) ∨ i = 4 ∨ i = 5 then 2 * hminus else vec6 y1 2 y3 y4 2 2 i)) →
@@ -362,7 +365,7 @@ theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := by
           [5, 1] b101_pnone_f256_box b101_pnone_f256_tree b101_pnone_f256_ok
           (by decide)
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 true false false h1l h1h h2l h2h h3l h3h h4l h4h
-        h5l h5h h6l h6h hy1 (le_of_not_ge hy3) (le_of_not_ge hy4)
+          h5l h5h h6l h6h hy1 (le_of_not_ge hy3) (le_of_not_ge hy4)
           b100_p256_fbase_box b100_p256_fbase_tree b100_p256_fbase_ok
           [1] b100_p56_f2_box b100_p56_f2_tree b100_p56_f2_ok
           [4] b100_p26_f5_box b100_p26_f5_tree b100_p26_f5_ok
@@ -386,7 +389,7 @@ theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := by
           [1, 5] b011_pnone_f256_box b011_pnone_f256_tree b011_pnone_f256_ok
           (by decide)
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 false true false h1l h1h h2l h2h h3l h3h h4l h4h
-        h5l h5h h6l h6h (le_of_not_ge hy1) hy3 (le_of_not_ge hy4)
+          h5l h5h h6l h6h (le_of_not_ge hy1) hy3 (le_of_not_ge hy4)
           b010_p256_fbase_box b010_p256_fbase_tree b010_p256_fbase_ok
           [1] b010_p56_f2_box b010_p56_f2_tree b010_p56_f2_ok
           [4] b010_p26_f5_box b010_p26_f5_tree b010_p26_f5_ok
@@ -398,7 +401,7 @@ theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := by
           (by decide)
     · by_cases hy4 : y4 ≤ 2 * h0
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 false false true h1l h1h h2l h2h h3l h3h h4l h4h
-        h5l h5h h6l h6h (le_of_not_ge hy1) (le_of_not_ge hy3) hy4
+          h5l h5h h6l h6h (le_of_not_ge hy1) (le_of_not_ge hy3) hy4
           b001_p256_fbase_box b001_p256_fbase_tree b001_p256_fbase_ok
           [1] b001_p56_f2_box b001_p56_f2_tree b001_p56_f2_ok
           [4] b001_p26_f5_box b001_p26_f5_tree b001_p26_f5_ok
@@ -409,7 +412,7 @@ theorem nliRestZTGIJCF4_1_1_0_0 : bank_ZTGIJCF4_1_1_0_0 := by
           [5, 1] b001_pnone_f256_box b001_pnone_f256_tree b001_pnone_f256_ok
           (by decide)
       · exact close_ztg_branch y1 y2 y3 y4 y5 y6 false false false h1l h1h h2l h2h h3l h3h h4l h4h
-        h5l h5h h6l h6h (le_of_not_ge hy1) (le_of_not_ge hy3) (le_of_not_ge hy4)
+          h5l h5h h6l h6h (le_of_not_ge hy1) (le_of_not_ge hy3) (le_of_not_ge hy4)
           b000_p256_fbase_box b000_p256_fbase_tree b000_p256_fbase_ok
           [1] b000_p56_f2_box b000_p56_f2_tree b000_p56_f2_ok
           [4] b000_p26_f5_box b000_p26_f5_tree b000_p26_f5_ok
@@ -428,10 +431,10 @@ theorem nliRestZTGIJCF4_0_0_0_1 : bank_ZTGIJCF4_0_0_0_1 := by
   simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
   have hr := nliRestZTGIJCF4_1_0_0_0 y1 y5 y6 y4 y2 y3 h1l h1h h5l h5h
-    (by simp [bank_ZTGIJCF4lo]; exact h6l) (by simp [bank_ZTGIJCF4hi]; exact h6h)
-    (by simp [bank_ZTGIJCF4lo]; exact h4l) (by simp [bank_ZTGIJCF4hi]; exact h4h)
-    (by simp [bank_ZTGIJCF4lo]; exact h2l) (by simp [bank_ZTGIJCF4hi]; exact h2h)
-    (by simp [bank_ZTGIJCF4lo]; exact h3l) (by simp [bank_ZTGIJCF4hi]; exact h3h)
+    (by simpa [bank_ZTGIJCF4lo] using h6l) (by simpa [bank_ZTGIJCF4hi] using h6h)
+    (by simpa [bank_ZTGIJCF4lo] using h4l) (by simpa [bank_ZTGIJCF4hi] using h4h)
+    (by simpa [bank_ZTGIJCF4lo] using h2l) (by simpa [bank_ZTGIJCF4hi] using h2h)
+    (by simpa [bank_ZTGIJCF4lo] using h3l) (by simpa [bank_ZTGIJCF4hi] using h3h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 y4 y5 y6)
   have hp : permAct cOxIdx2 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y5 y6 y4 y2 y3 := by
@@ -449,10 +452,10 @@ theorem nliRestZTGIJCF4_0_0_1_0 : bank_ZTGIJCF4_0_0_1_0 := by
   simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
   have hr := nliRestZTGIJCF4_1_0_0_0 y1 y6 y5 y4 y3 y2 h1l h1h h6l h6h
-    (by simp [bank_ZTGIJCF4lo]; exact h5l) (by simp [bank_ZTGIJCF4hi]; exact h5h)
-    (by simp [bank_ZTGIJCF4lo]; exact h4l) (by simp [bank_ZTGIJCF4hi]; exact h4h)
-    (by simp [bank_ZTGIJCF4lo]; exact h3l) (by simp [bank_ZTGIJCF4hi]; exact h3h)
-    (by simp [bank_ZTGIJCF4lo]; exact h2l) (by simp [bank_ZTGIJCF4hi]; exact h2h)
+    (by simpa [bank_ZTGIJCF4lo] using h5l) (by simpa [bank_ZTGIJCF4hi] using h5h)
+    (by simpa [bank_ZTGIJCF4lo] using h4l) (by simpa [bank_ZTGIJCF4hi] using h4h)
+    (by simpa [bank_ZTGIJCF4lo] using h3l) (by simpa [bank_ZTGIJCF4hi] using h3h)
+    (by simpa [bank_ZTGIJCF4lo] using h2l) (by simpa [bank_ZTGIJCF4hi] using h2h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 y2 y3 y4 y5 y6)
   have hp : permAct cOxIdx3 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y6 y5 y4 y3 y2 := by
@@ -470,10 +473,10 @@ theorem nliRestZTGIJCF4_0_1_0_1 : bank_ZTGIJCF4_0_1_0_1 := by
   simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
   have hr := nliRestZTGIJCF4_1_1_0_0 y1 y5 y6 y4 y2 y3 h1l h1h h5l h5h
-    (by simp [bank_ZTGIJCF4lo]; exact h6l) (by simp [bank_ZTGIJCF4hi]; exact h6h)
-    (by simp [bank_ZTGIJCF4lo]; exact h4l) (by simp [bank_ZTGIJCF4hi]; exact h4h)
-    (by simp [bank_ZTGIJCF4lo]; exact h2l) (by simp [bank_ZTGIJCF4hi]; exact h2h)
-    (by simp [bank_ZTGIJCF4lo]; exact h3l) (by simp [bank_ZTGIJCF4hi]; exact h3h)
+    (by simpa [bank_ZTGIJCF4lo] using h6l) (by simpa [bank_ZTGIJCF4hi] using h6h)
+    (by simpa [bank_ZTGIJCF4lo] using h4l) (by simpa [bank_ZTGIJCF4hi] using h4h)
+    (by simpa [bank_ZTGIJCF4lo] using h2l) (by simpa [bank_ZTGIJCF4hi] using h2h)
+    (by simpa [bank_ZTGIJCF4lo] using h3l) (by simpa [bank_ZTGIJCF4hi] using h3h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 y4 y5 y6)
   have hp : permAct cOxIdx2 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y5 y6 y4 y2 y3 := by
@@ -491,10 +494,10 @@ theorem nliRestZTGIJCF4_0_1_1_0 : bank_ZTGIJCF4_0_1_1_0 := by
   simp only [bank_ZTGIJCF4lo, bank_ZTGIJCF4hi, bankGenMid, ↓reduceIte,
     show (1 : Nat) ≠ 0 by decide, show (0 : Nat) ≠ 1 by decide] at h3l h3h h4l h4h h5l h5h h6l h6h ⊢
   have hr := nliRestZTGIJCF4_1_1_0_0 y1 y6 y5 y4 y3 y2 h1l h1h h6l h6h
-    (by simp [bank_ZTGIJCF4lo]; exact h5l) (by simp [bank_ZTGIJCF4hi]; exact h5h)
-    (by simp [bank_ZTGIJCF4lo]; exact h4l) (by simp [bank_ZTGIJCF4hi]; exact h4h)
-    (by simp [bank_ZTGIJCF4lo]; exact h3l) (by simp [bank_ZTGIJCF4hi]; exact h3h)
-    (by simp [bank_ZTGIJCF4lo]; exact h2l) (by simp [bank_ZTGIJCF4hi]; exact h2h)
+    (by simpa [bank_ZTGIJCF4lo] using h5l) (by simpa [bank_ZTGIJCF4hi] using h5h)
+    (by simpa [bank_ZTGIJCF4lo] using h4l) (by simpa [bank_ZTGIJCF4hi] using h4h)
+    (by simpa [bank_ZTGIJCF4lo] using h3l) (by simpa [bank_ZTGIJCF4hi] using h3h)
+    (by simpa [bank_ZTGIJCF4lo] using h2l) (by simpa [bank_ZTGIJCF4hi] using h2h)
   simp only [bankGenMid, ↓reduceIte, show (0 : Nat) ≠ 1 by decide] at hr
   have hinv := v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 y2 y3 y4 y5 y6)
   have hp : permAct cOxIdx3 (vec6 y1 y2 y3 y4 y5 y6) = vec6 y1 y6 y5 y4 y3 y2 := by

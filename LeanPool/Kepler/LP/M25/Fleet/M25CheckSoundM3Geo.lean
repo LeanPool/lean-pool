@@ -93,8 +93,8 @@ private theorem faceOf_eq_of_nodup (g : GraphData) (hnd : g.darts.Nodup)
           | succ a' =>
             cases b with
             | zero => omega
-            | succ b' => exact ih hnd'.2.1 (by simpa using ha) (by simpa using hb') (by omega) hda
-              hdb
+            | succ b' =>
+              exact ih hnd'.2.1 (by simpa using ha) (by simpa using hb') (by omega) hda hdb
       exact hsub g.pairLists hnd (lt_trans hkj hj) hj hkj hdk hd
   unfold GraphData.faceOf; rw [hfind, Option.getD_some]
 
@@ -135,7 +135,7 @@ theorem mSatRX_tau_hi_gen (st : LpGeoState) {i : Nat} (hi : i ∈ faceIdx st.ctx
     st.hc.2.2.1)
   have htgt_eq : tgt = ((tgtM : ℚ) : ℝ) := by unfold tgt tgtM; norm_num
   unpack_row
-  show |tauVEF_p2 st.ctx.V st.ctx.E (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata
+  change |tauVEF_p2 st.ctx.V st.ctx.E (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata
     i)| ≤ _
   rw [abs_of_nonneg (st.hlptau _ hf_mem)]
   linarith [four_pi_sub_20_sol0_lt_tgt]
@@ -158,8 +158,9 @@ theorem mSatRX_edges_le3_gen {st0 : LpGeoState} {ps : PathState} {st : LpGeoStat
     obtain ⟨ps', hps', hdm⟩ := List.mem_flatten.mp hd'
     obtain ⟨fL, hfL, rfl⟩ := List.mem_map.mp hps'
     have hff := Kepler.Text.TameLp.findFaceDarts_eq_of_mem st.ctx.hL.1 hfL hdm
-    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by rw [fList, hff]; exact
-      nextEl_mem_of_mem hdm⟩
+    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by
+      rw [fList, hff]
+      exact nextEl_mem_of_mem hdm⟩
   have hpr : st.ctx.gdata.prevDart (dr st.ctx.gdata i) ∈ listOfDarts st.ctx.L := by
     have hd' : dr { faces := st.ctx.L } i ∈ listOfDarts st.ctx.L := hd
     change ({ faces := st.ctx.L } : GraphData).prevDart (dr { faces := st.ctx.L } i) ∈ listOfDarts
@@ -168,8 +169,9 @@ theorem mSatRX_edges_le3_gen {st0 : LpGeoState} {ps : PathState} {st : LpGeoStat
     obtain ⟨ps', hps', hdm⟩ := List.mem_flatten.mp hd'
     obtain ⟨fL, hfL, rfl⟩ := List.mem_map.mp hps'
     have hff := Kepler.Text.TameLp.findFaceDarts_eq_of_mem st.ctx.hL.1 hfL hdm
-    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by rw [hff]; exact prevEl_mem_of_mem
-      hdm⟩
+    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by
+      rw [hff]
+      exact prevEl_mem_of_mem hdm⟩
   refine ⟨?_, ?_, ?_, ?_⟩
   · unpack_row; unfold lpyeFan; rw [st.ctx.hgdec]; exact hpv.all_edges_le3 _ hd
   · unpack_row; unfold y4Fan
@@ -221,23 +223,23 @@ theorem untouchedFace_point_eq {st0 : LpGeoState} {ps : PathState} {st : LpGeoSt
     have hrep_eq : repDart st.ctx.gdata fi = repDart st0.ctx.gdata fi0 := by
       unfold repDart
       have hg1 : st.ctx.gdata.faces.getD fi [] = ps.faces[fi] := by
-        show st.ctx.L.getD fi [] = _; rw [hpv.faces_eq, List.getD_eq_getElem?_getD,
+        change st.ctx.L.getD fi [] = _; rw [hpv.faces_eq, List.getD_eq_getElem?_getD,
           List.getElem?_eq_getElem hfi, Option.getD_some]
       have hg0 : st0.ctx.gdata.faces.getD fi0 [] = ps.faces[fi] := by
-        show st0.ctx.L.getD fi0 [] = _; rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem
+        change st0.ctx.L.getD fi0 [] = _; rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem
           hfi0, Option.getD_some, hL0_eq]
       rw [hg1, hg0]
     have hrep_mem : repDart st.ctx.gdata fi ∈ Kepler.Assembly.listPairs ps.faces[fi] := by
       unfold repDart
       have hg1 : st.ctx.gdata.faces.getD fi [] = ps.faces[fi] := by
-        show st.ctx.L.getD fi [] = _; rw [hpv.faces_eq, List.getD_eq_getElem?_getD,
+        change st.ctx.L.getD fi [] = _; rw [hpv.faces_eq, List.getD_eq_getElem?_getD,
           List.getElem?_eq_getElem hfi, Option.getD_some]
       rw [hg1, graphData_listPairs_eq, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hpos,
         Option.getD_some]
       exact List.getElem_mem hpos
     have htau := (hu.2 _ hrep_mem).2.2.2
-    show |tauVEF_p2 st.ctx.V st.ctx.E (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata
-      fi)| =
+    change |tauVEF_p2 st.ctx.V st.ctx.E
+      (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi)| =
       |tauVEF_p2 st0.ctx.V st0.ctx.E (lpFanFace st0.ctx.V st0.ctx.E st0.ctx.hfan st0.ctx.g
         st0.ctx.gdata fi0)|
     unfold lpFanFace; rw [← hrep_eq, htau]
@@ -299,50 +301,50 @@ theorem untouchedFace_point_eq {st0 : LpGeoState} {ps : PathState} {st : LpGeoSt
     refine ⟨hdL, hdL0, hfi_eq, hfi0_eq, haz_all d hd, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
       ?_, ?_, ?_⟩
     · -- azim2
-      show azimDart _ _ (fFanPairExt _ _ _ (st.ctx.g d)) = azimDart _ _ (fFanPairExt _ _ _
+      change azimDart _ _ (fFanPairExt _ _ _ (st.ctx.g d)) = azimDart _ _ (fFanPairExt _ _ _
         (st0.ctx.g d))
       rw [← st.ctx.g_nextDart hdL, ← st0.ctx.g_nextDart hdL0, ← hnx_eq]; exact haz_all _ hnx_mem
     · -- azim3
-      show azimDart _ _ (Function.invFun (fFanPairExt _ _ _) (st.ctx.g d)) =
+      change azimDart _ _ (Function.invFun (fFanPairExt _ _ _) (st.ctx.g d)) =
         azimDart _ _ (Function.invFun (fFanPairExt _ _ _) (st0.ctx.g d))
       rw [← st.ctx.g_prevDart hdL, ← st0.ctx.g_prevDart hdL0, ← hpr_eq]; exact haz_all _ hpr_mem
     · -- rhazim
-      show lprhoFan (st.ctx.g d).1 * azimDart _ _ (st.ctx.g d) =
+      change lprhoFan (st.ctx.g d).1 * azimDart _ _ (st.ctx.g d) =
         lprhoFan (st0.ctx.g d).1 * azimDart _ _ (st0.ctx.g d)
       rw [haz_all d hd, hg_d]
     · -- rhazim2
-      show lprhazimFan _ _ (fFanPairExt _ _ _ (st.ctx.g d)) = lprhazimFan _ _ (fFanPairExt _ _ _
+      change lprhazimFan _ _ (fFanPairExt _ _ _ (st.ctx.g d)) = lprhazimFan _ _ (fFanPairExt _ _ _
         (st0.ctx.g d))
       rw [← st.ctx.g_nextDart hdL, ← st0.ctx.g_nextDart hdL0, ← hnx_eq]
-      show lprhoFan (st.ctx.g _).1 * azimDart _ _ (st.ctx.g _) = lprhoFan (st0.ctx.g _).1 * azimDart
-        _ _ (st0.ctx.g _)
+      change lprhoFan (st.ctx.g _).1 * azimDart _ _ (st.ctx.g _) =
+        lprhoFan (st0.ctx.g _).1 * azimDart _ _ (st0.ctx.g _)
       rw [haz_all _ hnx_mem, hg_d]
     · -- rhazim3
-      show lprhazimFan _ _ (Function.invFun (fFanPairExt _ _ _) (st.ctx.g d)) =
+      change lprhazimFan _ _ (Function.invFun (fFanPairExt _ _ _) (st.ctx.g d)) =
         lprhazimFan _ _ (Function.invFun (fFanPairExt _ _ _) (st0.ctx.g d))
       rw [← st.ctx.g_prevDart hdL, ← st0.ctx.g_prevDart hdL0, ← hpr_eq]
-      show lprhoFan (st.ctx.g _).1 * azimDart _ _ (st.ctx.g _) = lprhoFan (st0.ctx.g _).1 * azimDart
-        _ _ (st0.ctx.g _)
+      change lprhoFan (st.ctx.g _).1 * azimDart _ _ (st.ctx.g _) =
+        lprhoFan (st0.ctx.g _).1 * azimDart _ _ (st0.ctx.g _)
       rw [haz_all _ hpr_mem, hg_d]
     · -- ye
-      show lpyeFan (st.ctx.g d) = lpyeFan (st0.ctx.g d); rw [hg_d]
+      change lpyeFan (st.ctx.g d) = lpyeFan (st0.ctx.g d); rw [hg_d]
     · -- y1
-      show y1Fan (st.ctx.g d) = y1Fan (st0.ctx.g d); rw [hg_d]
+      change y1Fan (st.ctx.g d) = y1Fan (st0.ctx.g d); rw [hg_d]
     · -- y2
-      show y2Fan (st.ctx.g d) = y2Fan (st0.ctx.g d); rw [hg_d]
+      change y2Fan (st.ctx.g d) = y2Fan (st0.ctx.g d); rw [hg_d]
     · -- y3
-      show y3Fan _ _ (st.ctx.g d) = y3Fan _ _ (st0.ctx.g d)
+      change y3Fan _ _ (st.ctx.g d) = y3Fan _ _ (st0.ctx.g d)
       unfold y3Fan; rw [hinv_d]
     · -- y4
-      show y4Fan _ _ (st.ctx.g d) = y4Fan _ _ (st0.ctx.g d)
+      change y4Fan _ _ (st.ctx.g d) = y4Fan _ _ (st0.ctx.g d)
       unfold y4Fan; rw [hf_d]
     · -- y5
-      show y5Fan _ _ (st.ctx.g d) = y5Fan _ _ (st0.ctx.g d)
+      change y5Fan _ _ (st.ctx.g d) = y5Fan _ _ (st0.ctx.g d)
       unfold y5Fan; rw [hinv_d]
     · -- y6
-      show y6Fan (st.ctx.g d) = y6Fan (st0.ctx.g d); rw [hg_d]
+      change y6Fan (st.ctx.g d) = y6Fan (st0.ctx.g d); rw [hg_d]
     · -- y8
-      show y5Fan _ _ (Function.invFun (fFanPairExt _ _ _) (st.ctx.g d)) =
+      change y5Fan _ _ (Function.invFun (fFanPairExt _ _ _) (st.ctx.g d)) =
         y5Fan _ _ (Function.invFun (fFanPairExt _ _ _) (st0.ctx.g d))
       rw [← st.ctx.g_prevDart hdL, ← st0.ctx.g_prevDart hdL0, ← hpr_eq]
       have hprL : st.ctx.gdata.prevDart d ∈ listOfDarts st.ctx.L :=
@@ -364,7 +366,7 @@ theorem untouchedFace_point_eq {st0 : LpGeoState} {ps : PathState} {st : LpGeoSt
       unfold y5Fan
       rw [← st.ctx.g_prevDart hprL, ← st0.ctx.g_prevDart hprL0, hpp_eq, hg_d]
     · -- y9
-      show y6Fan (fFanPairExt _ _ _ (st.ctx.g d)) = y6Fan (fFanPairExt _ _ _ (st0.ctx.g d))
+      change y6Fan (fFanPairExt _ _ _ (st.ctx.g d)) = y6Fan (fFanPairExt _ _ _ (st0.ctx.g d))
       rw [hf_d]
 
 

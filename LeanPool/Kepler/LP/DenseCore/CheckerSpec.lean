@@ -893,6 +893,127 @@ noncomputable def buildNodeInfosAux (rawDarts : List RawDart) (baseLn baseRho ba
       ⟨v, ni, Nat.add baseLn ni, Nat.add baseRho ni, pr.1, pr.2⟩ ::
         buildNodeInfosAux rawDarts baseLn baseRho baseAz baseRh (Nat.add ni 1) vs
 
+/-- Pack the accepted face state, darts, vertices, and undirected-edge index into the
+lookup tables used by the dense LP checker. -/
+noncomputable abbrev assembleDenseCache (fs : DenseFaceState) (rawDarts : List RawDart)
+    (elems : List Nat) (edRes : List (Nat × Nat) × Nat × Nat) : DenseGraphCache :=
+  let edges := edRes.1
+  let nEd := edRes.2.1
+  let edgeIdxNat := edRes.2.2
+  let nE := elems.length
+  let nF := fs.faces.length
+  let nD := rawDarts.length
+  let baseLn := nE
+  let baseRho := Nat.add baseLn nE
+  let baseYe := Nat.add baseRho nE
+  let baseSol := Nat.add baseYe nEd
+  let baseTau := Nat.add baseSol nF
+  let baseAz := Nat.add baseTau nF
+  let baseRh := Nat.add baseAz nD
+  let nVars := Nat.add baseRh nD
+  let nmRes := buildNodeIdxAndMask 0 elems 0 0
+  let nodeIdxNat := nmRes.1
+  let elemMask := nmRes.2
+  let rawPairNat := buildRawPairNat rawDarts 0
+  let oldMask := buildBoolMask 0 fs.oldFlags 0
+  let supMask := buildPairListMask fs.supEdges 0
+  let flatMask := buildPairListMask fs.flatEdges 0
+  let ge3Mask := buildPairListMask fs.ge3Pairs 0
+  let geS8Mask := buildPairListMask fs.geS8Pairs 0
+  let hasEdgeCls := !Nat.beq supMask 0 || !Nat.beq flatMask 0
+  let hasGeS8 := !Nat.beq geS8Mask 0
+  let hasGe3 := !Nat.beq ge3Mask 0
+  let hasQuad23 := !fs.quad23s.isEmpty
+  let faceTree := L8.ofList 2 fs.faces
+  let ynOf (v : Nat) : Nat := Nat.land (Nat.shiftRight nodeIdxNat (Nat.shiftLeft v 3)) 255
+  let eiOf (d : Nat × Nat) : Nat :=
+    Nat.sub (Nat.land (Nat.shiftRight edgeIdxNat (Nat.shiftLeft (pairKey d.1 d.2) 3)) 255) 1
+  let yeOf (d : Nat × Nat) : Nat := Nat.add baseYe (eiOf d)
+  let eClsOf (d : Nat × Nat) : Nat :=
+    if !hasEdgeCls then 0
+    else
+      let k := pairKey d.1 d.2
+      if bitTest supMask k then 2
+      else if bitTest flatMask k then 1
+      else 0
+  let edgeClasses :=
+    if !hasEdgeCls then edges.map (fun _ => 0)
+    else edges.map eClsOf
+  let nodeInfos : List DenseNodeInfo :=
+    buildNodeInfosAux rawDarts baseLn baseRho baseAz baseRh 0 elems
+  let faceInfos : List DenseFaceInfo :=
+    buildFaceInfosAux oldMask baseSol baseTau baseAz baseRh 0 0 fs.faces
+  let dartInfos : List DenseDartInfo :=
+    rawDarts.map (fun rd =>
+      ⟨rd.d, rd.fi, rd.flen, bitTest oldMask rd.fi, rd.d.1,
+       ynOf rd.d.1, ynOf rd.d.2, ynOf rd.prevD.1,
+       yeOf rd.prevD, yeOf rd.d,
+       eClsOf rd.prevD, eClsOf rd.d,
+       Nat.add baseAz rd.di, Nat.add baseRh rd.di,
+       if hasGeS8 then bitTest geS8Mask (pairKey rd.d.2 rd.prevD.1) else false⟩)
+  let d3Raws := rawDarts.filter (fun rd => Nat.beq rd.flen 3)
+  let d4Raws := rawDarts.filter (fun rd => Nat.beq rd.flen 4)
+  let d5Raws := rawDarts.filter (fun rd => Nat.beq rd.flen 5)
+  let d6Raws := rawDarts.filter (fun rd => Nat.beq rd.flen 6)
+  let d3Infos : List DenseD3Info :=
+    d3Raws.map (fun rd =>
+      let e4i := eiOf rd.nextD
+      let e5i := eiOf rd.prevD
+      let e6i := eiOf rd.d
+      let oppW := getRawPairWord rawPairNat rd.d.2 rd.d.1
+      let oppNextV2 := Nat.land (Nat.shiftRight oppW 20) 31
+      let oppNextD := (rd.d.1, oppNextV2)
+      let oppNextW := getRawPairWord rawPairNat oppNextD.1 oppNextD.2
+      let oppNextDi := Nat.land (Nat.shiftRight oppNextW 1) 127
+      let oppNxtW := getRawPairWord rawPairNat rd.nextD.2 rd.nextD.1
+      let yapexV1 := Nat.land (Nat.shiftRight oppNxtW 25) 31
+      let yapexD2 := (yapexV1, rd.nextD.2)
+      let yapexW := getRawPairWord rawPairNat yapexD2.1 yapexD2.2
+      let yapexPrevV1 := Nat.land (Nat.shiftRight yapexW 25) 31
+      ⟨rd.fi, bitTest oldMask rd.fi,
+       rd.d.1, rd.d.2, rd.prevD.1,
+       ynOf rd.d.1, ynOf rd.d.2, ynOf rd.prevD.1,
+       Nat.add baseYe e4i, Nat.add baseYe e5i, Nat.add baseYe e6i,
+       e4i, e5i, e6i,
+       eClsOf rd.nextD, eClsOf rd.prevD, eClsOf rd.d,
+       Nat.add baseAz rd.di, Nat.add baseAz rd.nextDi, Nat.add baseAz rd.prevDi,
+       Nat.add baseRh rd.di, Nat.add baseRh rd.nextDi, Nat.add baseRh rd.prevDi,
+       Nat.add baseSol rd.fi, Nat.add baseTau rd.fi,
+       ynOf oppNextV2, yeOf oppNextD, Nat.add baseAz oppNextDi,
+       yeOf (yapexPrevV1, yapexV1), yeOf yapexD2,
+       if hasQuad23 then isQuad23Diag fs rd.d else false,
+       if hasQuad23 then isQuad23Apex fs rd.d rd.nextD else false⟩)
+  let d4Infos : List DenseD4Info :=
+    d4Raws.map (fun rd =>
+      let prevW := getRawPairWord rawPairNat rd.prevD.1 rd.prevD.2
+      let prevPrevV1 := Nat.land (Nat.shiftRight prevW 25) 31
+      let nextW := getRawPairWord rawPairNat rd.nextD.1 rd.nextD.2
+      let nextPrevV1 := Nat.land (Nat.shiftRight nextW 25) 31
+      let f := faceTree.getD 2 rd.fi []
+      ⟨rd.fi, bitTest oldMask rd.fi,
+       ynOf rd.d.1, ynOf rd.d.2, ynOf rd.prevD.1,
+       yeOf rd.prevD, yeOf rd.d,
+       yeOf (prevPrevV1, rd.prevD.1), yeOf rd.prevD,
+       yeOf (nextPrevV1, rd.nextD.1), yeOf rd.nextD,
+       Nat.add baseAz rd.di, Nat.add baseTau rd.fi,
+       eClsOf rd.prevD, eClsOf rd.d,
+       if hasGe3 then bitTest ge3Mask (pairKey rd.d.2 rd.prevD.1) else false,
+       if hasGeS8 then bitTest geS8Mask (pairKey rd.d.2 rd.prevD.1) else false,
+       isQuad4Face fs f,
+       isPent1Face fs rd.d rd.prevD rd.nextD f⟩)
+  let d5Infos : List DenseD5Info :=
+    d5Raws.map (fun rd =>
+      ⟨rd.fi, bitTest oldMask rd.fi, Nat.add baseTau rd.fi,
+       isPent0Face fs (faceTree.getD 2 rd.fi [])⟩)
+  let d6Infos : List DenseD6Info :=
+    d6Raws.map (fun rd =>
+      ⟨rd.fi, bitTest oldMask rd.fi, Nat.add baseTau rd.fi⟩)
+  ⟨nE, nEd, nF, nD, d3Infos.length, d4Infos.length, d5Infos.length, d6Infos.length,
+        nVars, baseLn, baseRho, baseYe, baseSol, baseTau, baseAz, baseRh,
+        elemMask, elems, edges, edgeClasses, rawPairNat, edgeIdxNat,
+        L8.ofList 2 nodeInfos, L8.ofList 2 faceInfos, L8.ofList 3 dartInfos,
+        L8.ofList 3 d3Infos, L8.ofList 3 d4Infos, L8.ofList 3 d5Infos, L8.ofList 3 d6Infos⟩
+
 noncomputable def buildDenseCacheSpec (fs : DenseFaceState) : Option DenseGraphCache :=
   if !facesBoundOk fs.faces then none
   else
@@ -901,9 +1022,7 @@ noncomputable def buildDenseCacheSpec (fs : DenseFaceState) : Option DenseGraphC
     else
       let elems := elementsOfFacesFast fs.faces
       let edRes := dedupEdgesAndIdx rawDarts 0 0 0
-      let edges := edRes.1
       let nEd := edRes.2.1
-      let edgeIdxNat := edRes.2.2
       let nE := elems.length
       let nF := fs.faces.length
       let nD := rawDarts.length
@@ -917,108 +1036,7 @@ noncomputable def buildDenseCacheSpec (fs : DenseFaceState) : Option DenseGraphC
       let nVars := Nat.add baseRh nD
       if Nat.blt 31 nE || Nat.blt 63 nEd || Nat.blt 127 nD || Nat.blt 512 nVars then none
       else
-        let nmRes := buildNodeIdxAndMask 0 elems 0 0
-        let nodeIdxNat := nmRes.1
-        let elemMask := nmRes.2
-        let rawPairNat := buildRawPairNat rawDarts 0
-        let oldMask := buildBoolMask 0 fs.oldFlags 0
-        let supMask := buildPairListMask fs.supEdges 0
-        let flatMask := buildPairListMask fs.flatEdges 0
-        let ge3Mask := buildPairListMask fs.ge3Pairs 0
-        let geS8Mask := buildPairListMask fs.geS8Pairs 0
-        let hasEdgeCls := !Nat.beq supMask 0 || !Nat.beq flatMask 0
-        let hasGeS8 := !Nat.beq geS8Mask 0
-        let hasGe3 := !Nat.beq ge3Mask 0
-        let hasQuad23 := !fs.quad23s.isEmpty
-        let faceTree := L8.ofList 2 fs.faces
-        let ynOf (v : Nat) : Nat := Nat.land (Nat.shiftRight nodeIdxNat (Nat.shiftLeft v 3)) 255
-        let eiOf (d : Nat × Nat) : Nat :=
-          Nat.sub (Nat.land (Nat.shiftRight edgeIdxNat (Nat.shiftLeft (pairKey d.1 d.2) 3)) 255) 1
-        let yeOf (d : Nat × Nat) : Nat := Nat.add baseYe (eiOf d)
-        let eClsOf (d : Nat × Nat) : Nat :=
-          if !hasEdgeCls then 0
-          else
-            let k := pairKey d.1 d.2
-            if bitTest supMask k then 2
-            else if bitTest flatMask k then 1
-            else 0
-        let edgeClasses :=
-          if !hasEdgeCls then edges.map (fun _ => 0)
-          else edges.map eClsOf
-        let nodeInfos : List DenseNodeInfo :=
-          buildNodeInfosAux rawDarts baseLn baseRho baseAz baseRh 0 elems
-        let faceInfos : List DenseFaceInfo :=
-          buildFaceInfosAux oldMask baseSol baseTau baseAz baseRh 0 0 fs.faces
-        let dartInfos : List DenseDartInfo :=
-          rawDarts.map (fun rd =>
-            ⟨rd.d, rd.fi, rd.flen, bitTest oldMask rd.fi, rd.d.1,
-             ynOf rd.d.1, ynOf rd.d.2, ynOf rd.prevD.1,
-             yeOf rd.prevD, yeOf rd.d,
-             eClsOf rd.prevD, eClsOf rd.d,
-             Nat.add baseAz rd.di, Nat.add baseRh rd.di,
-             if hasGeS8 then bitTest geS8Mask (pairKey rd.d.2 rd.prevD.1) else false⟩)
-        let d3Raws := rawDarts.filter (fun rd => Nat.beq rd.flen 3)
-        let d4Raws := rawDarts.filter (fun rd => Nat.beq rd.flen 4)
-        let d5Raws := rawDarts.filter (fun rd => Nat.beq rd.flen 5)
-        let d6Raws := rawDarts.filter (fun rd => Nat.beq rd.flen 6)
-        let d3Infos : List DenseD3Info :=
-          d3Raws.map (fun rd =>
-            let e4i := eiOf rd.nextD
-            let e5i := eiOf rd.prevD
-            let e6i := eiOf rd.d
-            let oppW := getRawPairWord rawPairNat rd.d.2 rd.d.1
-            let oppNextV2 := Nat.land (Nat.shiftRight oppW 20) 31
-            let oppNextD := (rd.d.1, oppNextV2)
-            let oppNextW := getRawPairWord rawPairNat oppNextD.1 oppNextD.2
-            let oppNextDi := Nat.land (Nat.shiftRight oppNextW 1) 127
-            let oppNxtW := getRawPairWord rawPairNat rd.nextD.2 rd.nextD.1
-            let yapexV1 := Nat.land (Nat.shiftRight oppNxtW 25) 31
-            let yapexD2 := (yapexV1, rd.nextD.2)
-            let yapexW := getRawPairWord rawPairNat yapexD2.1 yapexD2.2
-            let yapexPrevV1 := Nat.land (Nat.shiftRight yapexW 25) 31
-            ⟨rd.fi, bitTest oldMask rd.fi,
-             rd.d.1, rd.d.2, rd.prevD.1,
-             ynOf rd.d.1, ynOf rd.d.2, ynOf rd.prevD.1,
-             Nat.add baseYe e4i, Nat.add baseYe e5i, Nat.add baseYe e6i,
-             e4i, e5i, e6i,
-             eClsOf rd.nextD, eClsOf rd.prevD, eClsOf rd.d,
-             Nat.add baseAz rd.di, Nat.add baseAz rd.nextDi, Nat.add baseAz rd.prevDi,
-             Nat.add baseRh rd.di, Nat.add baseRh rd.nextDi, Nat.add baseRh rd.prevDi,
-             Nat.add baseSol rd.fi, Nat.add baseTau rd.fi,
-             ynOf oppNextV2, yeOf oppNextD, Nat.add baseAz oppNextDi,
-             yeOf (yapexPrevV1, yapexV1), yeOf yapexD2,
-             if hasQuad23 then isQuad23Diag fs rd.d else false,
-             if hasQuad23 then isQuad23Apex fs rd.d rd.nextD else false⟩)
-        let d4Infos : List DenseD4Info :=
-          d4Raws.map (fun rd =>
-            let prevW := getRawPairWord rawPairNat rd.prevD.1 rd.prevD.2
-            let prevPrevV1 := Nat.land (Nat.shiftRight prevW 25) 31
-            let nextW := getRawPairWord rawPairNat rd.nextD.1 rd.nextD.2
-            let nextPrevV1 := Nat.land (Nat.shiftRight nextW 25) 31
-            let f := faceTree.getD 2 rd.fi []
-            ⟨rd.fi, bitTest oldMask rd.fi,
-             ynOf rd.d.1, ynOf rd.d.2, ynOf rd.prevD.1,
-             yeOf rd.prevD, yeOf rd.d,
-             yeOf (prevPrevV1, rd.prevD.1), yeOf rd.prevD,
-             yeOf (nextPrevV1, rd.nextD.1), yeOf rd.nextD,
-             Nat.add baseAz rd.di, Nat.add baseTau rd.fi,
-             eClsOf rd.prevD, eClsOf rd.d,
-             if hasGe3 then bitTest ge3Mask (pairKey rd.d.2 rd.prevD.1) else false,
-             if hasGeS8 then bitTest geS8Mask (pairKey rd.d.2 rd.prevD.1) else false,
-             isQuad4Face fs f,
-             isPent1Face fs rd.d rd.prevD rd.nextD f⟩)
-        let d5Infos : List DenseD5Info :=
-          d5Raws.map (fun rd =>
-            ⟨rd.fi, bitTest oldMask rd.fi, Nat.add baseTau rd.fi,
-             isPent0Face fs (faceTree.getD 2 rd.fi [])⟩)
-        let d6Infos : List DenseD6Info :=
-          d6Raws.map (fun rd =>
-            ⟨rd.fi, bitTest oldMask rd.fi, Nat.add baseTau rd.fi⟩)
-        some ⟨nE, nEd, nF, nD, d3Infos.length, d4Infos.length, d5Infos.length, d6Infos.length,
-              nVars, baseLn, baseRho, baseYe, baseSol, baseTau, baseAz, baseRh,
-              elemMask, elems, edges, edgeClasses, rawPairNat, edgeIdxNat,
-              L8.ofList 2 nodeInfos, L8.ofList 2 faceInfos, L8.ofList 3 dartInfos,
-              L8.ofList 3 d3Infos, L8.ofList 3 d4Infos, L8.ofList 3 d5Infos, L8.ofList 3 d6Infos⟩
+        some (assembleDenseCache fs rawDarts elems edRes)
 
 /-! ## §7 The 156 Kept Non-Alias Non-Bound Families & Direct-Accumulate Row Dispatch -/
 

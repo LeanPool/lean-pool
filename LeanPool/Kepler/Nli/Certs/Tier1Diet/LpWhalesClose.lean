@@ -37,10 +37,10 @@ theorem LP3287695934_proved : lpIneqStatement_122 := LpPolyClose.LP3287695934_pr
 theorem LP2570626711_proved : lpIneqStatement_123 := LpPolyClose.LP2570626711_proved
 
 -- 6 LpCompact L2+ taum whales
-theorem LP1611600345x_proved  : lpIneqStatement_109 := LpTaumClose.LP1611600345x_proved
-theorem LP3296257235_proved   : lpIneqStatement_088 := LpTaumClose.LP3296257235_proved
-theorem LP5429228381_proved   : lpIneqStatement_112 := LpTaumClose.LP5429228381_proved
-theorem LP8519146937_proved   : lpIneqStatement_087 := LpTaumClose.LP8519146937_proved
+theorem LP1611600345x_proved : lpIneqStatement_109 := LpTaumClose.LP1611600345x_proved
+theorem LP3296257235_proved : lpIneqStatement_088 := LpTaumClose.LP3296257235_proved
+theorem LP5429228381_proved : lpIneqStatement_112 := LpTaumClose.LP5429228381_proved
+theorem LP8519146937_proved : lpIneqStatement_087 := LpTaumClose.LP8519146937_proved
 theorem LP4652969746_1_proved : lpIneqStatement_125 := LpTaumClose.LP4652969746_1_proved
 theorem LP4652969746_2_proved : lpIneqStatement_124 := LpTaumClose.LP4652969746_2_proved
 

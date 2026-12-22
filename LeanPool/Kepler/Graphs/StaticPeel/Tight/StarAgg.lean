@@ -16,7 +16,6 @@ section
 
 namespace Kepler.Text.Tame.Tight
 
-open Classical
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Text.TameLp
 open Kepler.Assembly (LpIneqs idsLpIneqs lpIneqProp)
 open Kepler.Text.LP.GeoCore.Point (lprhazimFan lprhoFan lplnFan lpynFan lptauFan lpConst1
@@ -155,6 +154,7 @@ theorem StarData.rotate_sum_t {k : ℕ} (S : StarData k) (s : ℕ) :
     ∑ i : Fin k, (S.rotate s).t i = ∑ i : Fin k, S.t i :=
   Equiv.sum_comp (finShift S.hk s) S.t
 
+open Classical in
 theorem StarData.rotate_sum_t_filter {k : ℕ} (S : StarData k) (s : ℕ) (P : ℕ → Prop) :
     ∑ i ∈ Finset.univ.filter (fun i => P ((S.rotate s).flen i)), (S.rotate s).t i =
       ∑ i ∈ Finset.univ.filter (fun i => P (S.flen i)), S.t i := by
@@ -348,85 +348,39 @@ private theorem two_pi_rho_bounds {v : V3} (hv : 2 ≤ ‖v‖ ∧ ‖v‖ ≤ 2
 
 /-! ## §4 Master Node-Star Extraction Theorem (`starData_of_node`) -/
 
-/-- Extract a `StarData k` record (`k = ((kcH V hfan).node d).ncard`) at any dart `d`
-of a contravening fan `(V, ESTD V)`, linked identically to `setSum` and face-class
-cardinalities on `kcH V hfan`. -/
-theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
-    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
-    (d : V3 × V3) (hd : d ∈ dartOfFan V (ESTD V)) :
-    ∃ S : StarData ((kcH V hfan).node d).ncard,
-      (∑ i, S.t i = setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f))
-        ∧
-      (∑ i ∈ Finset.univ.filter (fun i => S.flen i = 3), S.t i =
-        setSum (setOfTrianglesMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f)) ∧
-      (∑ i ∈ Finset.univ.filter (fun i => S.flen i ≤ 4), S.t i =
-        setSum (setOfTQMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f)) ∧
-      ((Finset.univ.filter (fun i => S.flen i = 3)).card =
-        (setOfTrianglesMeetingNode (kcH V hfan) d).ncard) ∧
-      ((Finset.univ.filter (fun i => S.flen i = 4)).card =
-        (setOfQuadrilateralsMeetingNode (kcH V hfan) d).ncard) ∧
-      ((Finset.univ.filter (fun i => S.flen i = 5)).card =
-        (setOfPentMeetingNode (kcH V hfan) d).ncard) ∧
-      ((Finset.univ.filter (fun i => S.flen i = 6)).card =
-        (setOfHexMeetingNode (kcH V hfan) d).ncard) := by
-  have hlpfan : LpFan V (ESTD V) := contravening_lp_fan_of_fan V hfan hc
-  have hfs : FullySurrounded V (ESTD V) := hlpfan.2.1
-  have hsub : V ⊆ ballAnnulus := hlpfan.2.2.2.1
-  have hpack : Packing V := hlpfan.2.2.2.2
-  have h9 : Tame9a (kcH V hfan) := kcTame9a V hfan hc
-  have hsimple : (kcH V hfan).Simple := JGTDEBU4 V hc hfan
-  have hHd : d ∈ (kcH V hfan).darts := dartOfFan_mem_darts V hfan hc hd
-  set H := kcH V hfan
+private theorem nodeOrbitStep {α : Type*} (f : Equiv.Perm α) (d : α) {k : ℕ}
+    (hcycle : (f ^ k) d = d) (i : Fin k) :
+    f ((f ^ i.1) d) = (f ^ ((i.1 + 1) % k)) d := by
+  rw [← Equiv.Perm.mul_apply, ← pow_succ']
+  by_cases hlt : i.1 + 1 < k
+  · rw [Nat.mod_eq_of_lt hlt]
+  · have heq : i.1 + 1 = k := by omega
+    rw [heq, Nat.mod_self, hcycle]
+    rfl
+
+private theorem nodeOrbit_first_of_dart {V : Set V3} (hfan : FAN 0 V (ESTD V))
+    (d : V3 × V3) (hd : d ∈ (kcH V hfan).darts) (n : ℕ) :
+    (((kcH V hfan).nodeMap ^ n) d).1 = d.1 ∧
+      ((kcH V hfan).nodeMap ^ n) d ∈ dart1OfFan V (ESTD V) := by
+  induction n with
+  | zero => exact ⟨rfl, dartsTl_mem hd⟩
+  | succ n ih =>
+    rw [pow_succ', Equiv.Perm.mul_apply, nodeMapTl_apply ih.2]
+    refine ⟨ih.1, ?_⟩
+    exact Kepler.Text.LP.GeoCore.YBridge.sigmaFan_mem_dart1_clean hfan ih.2
+
+private theorem starAzimuthSums (V : Set V3) (hfan : FAN 0 V (ESTD V))
+    (hfs : FullySurrounded V (ESTD V)) {d : V3 × V3} (hHd : d ∈ (kcH V hfan).darts)
+    {k : ℕ} (ds : Fin k → V3 × V3)
+    (hds_node : ∀ i, ds i ∈ (kcH V hfan).node d)
+    (hds_inj : Function.Injective ds)
+    (hds_iff : ∀ y, y ∈ (kcH V hfan).node d ↔ ∃ i, ds i = y)
+    (hds_fst : ∀ i, (ds i).1 = d.1) :
+    (6.283185 : ℝ) ≤ (∑ i, azimDart V (ESTD V) (ds i)) ∧
+    (∑ i, azimDart V (ESTD V) (ds i)) ≤ (6.283186 : ℝ) ∧
+    (∑ i, lprhazimFan V (ESTD V) (ds i)) = lprhoFan d.1 * (2 * Real.pi) := by
+  let H := kcH V hfan
   have hfinN : (H.node d).Finite := orbitMap_finite H.nodeMap_permutes d
-  obtain ⟨hk1, hds_inj, hds_iff, hfk⟩ := orbit_fin_spec H.nodeMap d hfinN
-  set k := (H.node d).ncard
-  change 1 ≤ k at hk1
-  change (H.nodeMap ^ k) d = d at hfk
-  let ds : Fin k → V3 × V3 := fun i => (H.nodeMap ^ i.1) d
-  have hds_node : ∀ i : Fin k, ds i ∈ H.node d := fun i => ⟨i.1, rfl⟩
-  have hds_darts : ∀ i : Fin k, ds i ∈ H.darts := fun i => node_mem_darts H hHd (hds_node i)
-  have hds_dart1 : ∀ i : Fin k, ds i ∈ dart1OfFan V (ESTD V) := fun i => dartsTl_mem (hds_darts i)
-  have hds_dartOf : ∀ i : Fin k, ds i ∈ dartOfFan V (ESTD V) := fun i => Or.inr (hds_dart1 i)
-  have hds_step : ∀ i : Fin k, H.nodeMap (ds i) = ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩ := by
-    intro i
-    change H.nodeMap ((H.nodeMap ^ i.1) d) = (H.nodeMap ^ ((i.1 + 1) % k)) d
-    have hpow : H.nodeMap ((H.nodeMap ^ i.1) d) = (H.nodeMap ^ (i.1 + 1)) d := by
-      rw [pow_succ', Equiv.Perm.mul_apply]
-    rw [hpow]
-    by_cases hlt : i.1 + 1 < k
-    · rw [Nat.mod_eq_of_lt hlt]
-    · have heq : i.1 + 1 = k := by omega
-      rw [heq, Nat.mod_self, hfk]; rfl
-  have hds_fst : ∀ i : Fin k, (ds i).1 = d.1 := by
-    intro i
-    suffices ∀ n : ℕ, ((H.nodeMap ^ n) d).1 = d.1 ∧ (H.nodeMap ^ n) d ∈ dart1OfFan V (ESTD V) from
-      (this i.1).1
-    intro n
-    induction n with
-    | zero => exact ⟨rfl, dartsTl_mem hHd⟩
-    | succ n ih =>
-      rw [pow_succ', Equiv.Perm.mul_apply, nodeMapTl_apply ih.2]
-      refine ⟨ih.1, ?_⟩
-      exact Kepler.Text.LP.GeoCore.YBridge.sigmaFan_mem_dart1_clean hfan ih.2
-  have hds_sigma : ∀ i : Fin k,
-      sigmaFan 0 V (ESTD V) (ds i).1 (ds i).2 = (ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩).2 :=
-        by
-    intro i
-    have h1 := hds_step i
-    rw [nodeMapTl_apply (hds_dart1 i)] at h1
-    exact congrArg Prod.snd h1
-  -- Coordinate identities for `ds i`
-  have hy1_eq : ∀ i : Fin k, y1Fan (ds i) = ‖d.1‖ := fun i => by
-    unfold y1Fan; rw [hds_fst i]
-  have hy2_eq : ∀ i : Fin k, y2Fan (ds i) = ‖(ds i).2‖ := fun _ => rfl
-  have hy3_eq : ∀ i : Fin k, y3Fan V (ESTD V) (ds i) =
-      ‖(ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩).2‖ := fun i => by
-    rw [(ys_eq_alt hfan (hds_dart1 i)).2.2.1, hds_sigma i]
-  have hy6_eq : ∀ i : Fin k, y6Fan (ds i) = dist d.1 (ds i).2 := fun i => by
-    rw [(ys_eq_alt hfan (hds_dart1 i)).2.2.2.2.2, hds_fst i]
-  have hy5_eq : ∀ i : Fin k, y5Fan V (ESTD V) (ds i) =
-      dist d.1 (ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩).2 := fun i => by
-    rw [(ys_eq_alt hfan (hds_dart1 i)).2.2.2.2.1, hds_sigma i, hds_fst i]
   -- Sum over `Fin k` ↔ `setSum (H.node d)`
   have hsum_node : ∀ g : V3 × V3 → ℝ, ∑ i : Fin k, g (ds i) = setSum (H.node d) g := by
     intro g
@@ -455,72 +409,144 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
   have hsum_r_eq : ∑ i : Fin k, lprhazimFan V (ESTD V) (ds i) = lprhoFan d.1 * (2 * Real.pi) := by
     have hpt : ∀ i : Fin k, lprhazimFan V (ESTD V) (ds i) = lprhoFan d.1 * azimDart V (ESTD V) (ds
       i) := by
-      intro i; show lprhoFan (ds i).1 * azimDart V (ESTD V) (ds i) = _; rw [hds_fst i]
+      intro i
+      change lprhoFan (ds i).1 * azimDart V (ESTD V) (ds i) = _
+      rw [hds_fst i]
     simp_rw [hpt, ← Finset.mul_sum, hsum_az]
-  have hy1_b : 2 ≤ ‖d.1‖ ∧ ‖d.1‖ ≤ 2.52 := by
-    have h := (ybox6_ns hlpfan (dartsTl_mem hHd)).1; simpa [y1Fan] using h
-  obtain ⟨hsum_r_lo', hsum_r_hi'⟩ := two_pi_rho_bounds hy1_b
-  -- Face-class sum & card bijections via `H.Simple`
-  have hface_inj : ∀ i j : Fin k, H.face (ds i) = H.face (ds j) → i = j := by
-    intro i j hfeq
-    apply hds_inj
-    have h1 : ds j ∈ H.node (ds i) ∩ H.face (ds i) := by
-      refine ⟨?_, ?_⟩
-      · refine ⟨j.1 + k - i.1, ?_⟩
-        change (H.nodeMap ^ (j.1 + k - i.1)) ((H.nodeMap ^ i.1) d) = (H.nodeMap ^ j.1) d
-        rw [← Equiv.Perm.mul_apply, ← pow_add, show j.1 + k - i.1 + i.1 = j.1 + k by omega,
-            pow_add, Equiv.Perm.mul_apply, hfk]
-      · rw [hfeq]; exact ⟨0, rfl⟩
-    have hsing := hsimple (ds i) (hds_darts i)
-    rw [hsing, Set.mem_singleton_iff] at h1
-    exact h1.symm
-  have hclass_bij : ∀ (P : ℕ → Prop),
+  exact ⟨hsum_a_lo, hsum_a_hi, hsum_r_eq⟩
+
+open Classical in
+private theorem starFaceClasses {V : Set V3} {E : Set (Set V3)} (H : Hypermap (V3 × V3))
+    (hsimple : H.Simple) (d : V3 × V3) {k : ℕ} (ds : Fin k → V3 × V3)
+    (hds_node : ∀ i, ds i ∈ H.node d) (hds_darts : ∀ i, ds i ∈ H.darts)
+    (hds_inj : Function.Injective ds) (hds_iff : ∀ y, y ∈ H.node d ↔ ∃ i, ds i = y) :
+    ∀ (P : ℕ → Prop),
       (Finset.univ.filter (fun i : Fin k => P (H.face (ds i)).ncard)).card =
         ({f | f ∈ setOfFaceMeetingNode H d ∧ P f.ncard}).ncard ∧
       ∑ i ∈ Finset.univ.filter (fun i : Fin k => P (H.face (ds i)).ncard),
-          tauVEF_p2 V (ESTD V) (H.face (ds i)) =
-        setSum {f | f ∈ setOfFaceMeetingNode H d ∧ P f.ncard} (fun f => tauVEF_p2 V (ESTD V) f) :=
-          by
-    intro P
-    set Sset : Set (Set (V3 × V3)) := {f | f ∈ setOfFaceMeetingNode H d ∧ P f.ncard}
-    have hfinS : Sset.Finite := (finiteSetOfFaceMeetingNode H d).subset fun _ hf => hf.1
-    have hcard_eq : (Finset.univ.filter (fun i : Fin k => P (H.face (ds i)).ncard)).card =
-        hfinS.toFinset.card := by
-      refine Finset.card_bij (fun i _ => H.face (ds i)) ?_ ?_ ?_
-      · intro i hi
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
-        exact hfinS.mem_toFinset.mpr ⟨⟨ds i, hds_darts i, rfl, hds_node i⟩, hi⟩
-      · intro a _ b _ hab; exact hface_inj a b hab
-      · intro f hf
-        obtain ⟨⟨y, _, rfl, hny⟩, hP⟩ := hfinS.mem_toFinset.mp hf
-        obtain ⟨i, hi⟩ := (hds_iff y).mp hny
-        change ds i = y at hi
-        refine ⟨i, ?_, by rw [hi]⟩
-        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rw [hi]; exact hP⟩
-    have hsum_eq : ∑ i ∈ Finset.univ.filter (fun i : Fin k => P (H.face (ds i)).ncard),
-          tauVEF_p2 V (ESTD V) (H.face (ds i)) =
-        ∑ f ∈ hfinS.toFinset, tauVEF_p2 V (ESTD V) f := by
-      refine Finset.sum_bij (fun i _ => H.face (ds i)) ?_ ?_ ?_ ?_
-      · intro i hi
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
-        exact hfinS.mem_toFinset.mpr ⟨⟨ds i, hds_darts i, rfl, hds_node i⟩, hi⟩
-      · intro a _ b _ hab; exact hface_inj a b hab
-      · intro f hf
-        obtain ⟨⟨y, _, rfl, hny⟩, hP⟩ := hfinS.mem_toFinset.mp hf
-        obtain ⟨i, hi⟩ := (hds_iff y).mp hny
-        change ds i = y at hi
-        refine ⟨i, ?_, by rw [hi]⟩
-        exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rw [hi]; exact hP⟩
-      · intro _ _; rfl
-    refine ⟨?_, ?_⟩
-    · rw [hcard_eq, ← Set.ncard_eq_toFinset_card Sset hfinS]
-    · simp only [setSum, hfinS, ↓reduceDIte]; exact hsum_eq
-  have hall := hclass_bij (fun _ => True)
+          tauVEF_p2 V E (H.face (ds i)) =
+        setSum {f | f ∈ setOfFaceMeetingNode H d ∧ P f.ncard} (fun f => tauVEF_p2 V E f) := by
+  have hface_inj : ∀ i j : Fin k, H.face (ds i) = H.face (ds j) → i = j := by
+    intro i j hfeq
+    apply hds_inj
+    have hcycle : H.node (ds i) = H.node d :=
+      orbit_eq_of_mem H.nodeMap (orbitMap_finite H.nodeMap_permutes d) (hds_node i)
+    have hmem : ds j ∈ H.node (ds i) ∩ H.face (ds i) := by
+      refine ⟨hcycle.symm ▸ hds_node j, ?_⟩
+      rw [hfeq]
+      exact ⟨0, rfl⟩
+    rw [hsimple (ds i) (hds_darts i), Set.mem_singleton_iff] at hmem
+    exact hmem.symm
+  intro P
+  set Sset : Set (Set (V3 × V3)) := {f | f ∈ setOfFaceMeetingNode H d ∧ P f.ncard}
+  have hfinS : Sset.Finite := (finiteSetOfFaceMeetingNode H d).subset fun _ hf => hf.1
+  have hcard_eq : (Finset.univ.filter (fun i : Fin k => P (H.face (ds i)).ncard)).card =
+      hfinS.toFinset.card := by
+    refine Finset.card_bij (fun i _ => H.face (ds i)) ?_ ?_ ?_
+    · intro i hi
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
+      exact hfinS.mem_toFinset.mpr ⟨⟨ds i, hds_darts i, rfl, hds_node i⟩, hi⟩
+    · intro a _ b _ hab; exact hface_inj a b hab
+    · intro f hf
+      obtain ⟨⟨y, _, rfl, hny⟩, hP⟩ := hfinS.mem_toFinset.mp hf
+      obtain ⟨i, hi⟩ := (hds_iff y).mp hny
+      change ds i = y at hi
+      refine ⟨i, ?_, by rw [hi]⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rw [hi]; exact hP⟩
+  have hsum_eq : ∑ i ∈ Finset.univ.filter (fun i : Fin k => P (H.face (ds i)).ncard),
+        tauVEF_p2 V E (H.face (ds i)) =
+      ∑ f ∈ hfinS.toFinset, tauVEF_p2 V E f := by
+    refine Finset.sum_bij (fun i _ => H.face (ds i)) ?_ ?_ ?_ ?_
+    · intro i hi
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
+      exact hfinS.mem_toFinset.mpr ⟨⟨ds i, hds_darts i, rfl, hds_node i⟩, hi⟩
+    · intro a _ b _ hab; exact hface_inj a b hab
+    · intro f hf
+      obtain ⟨⟨y, _, rfl, hny⟩, hP⟩ := hfinS.mem_toFinset.mp hf
+      obtain ⟨i, hi⟩ := (hds_iff y).mp hny
+      change ds i = y at hi
+      refine ⟨i, ?_, by rw [hi]⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rw [hi]; exact hP⟩
+    · intro _ _; rfl
+  refine ⟨?_, ?_⟩
+  · rw [hcard_eq, ← Set.ncard_eq_toFinset_card Sset hfinS]
+  · simp only [setSum, hfinS, ↓reduceDIte]; exact hsum_eq
+
+/-- Extract a `StarData k` record (`k = ((kcH V hfan).node d).ncard`) at any dart `d`
+of a contravening fan `(V, ESTD V)`, linked identically to `setSum` and face-class
+cardinalities on `kcH V hfan`. -/
+theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V)
+    (hlpineq : LpIneqs) (hmain : lp_main_estimate)
+    (d : V3 × V3) (hd : d ∈ dartOfFan V (ESTD V)) :
+    ∃ S : StarData ((kcH V hfan).node d).ncard,
+      (∑ i, S.t i = setSum (setOfFaceMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f))
+        ∧
+      (∑ i ∈ Finset.univ.filter (fun i => S.flen i = 3), S.t i =
+        setSum (setOfTrianglesMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f)) ∧
+      (∑ i ∈ Finset.univ.filter (fun i => S.flen i ≤ 4), S.t i =
+        setSum (setOfTQMeetingNode (kcH V hfan) d) (fun f => tauVEF_p2 V (ESTD V) f)) ∧
+      ((Finset.univ.filter (fun i => S.flen i = 3)).card =
+        (setOfTrianglesMeetingNode (kcH V hfan) d).ncard) ∧
+      ((Finset.univ.filter (fun i => S.flen i = 4)).card =
+        (setOfQuadrilateralsMeetingNode (kcH V hfan) d).ncard) ∧
+      ((Finset.univ.filter (fun i => S.flen i = 5)).card =
+        (setOfPentMeetingNode (kcH V hfan) d).ncard) ∧
+      ((Finset.univ.filter (fun i => S.flen i = 6)).card =
+        (setOfHexMeetingNode (kcH V hfan) d).ncard) := by
+  classical
+  have hlpfan : LpFan V (ESTD V) := contravening_lp_fan_of_fan V hfan hc
+  have hfs : FullySurrounded V (ESTD V) := hlpfan.2.1
+  have hsub : V ⊆ ballAnnulus := hlpfan.2.2.2.1
+  have hpack : Packing V := hlpfan.2.2.2.2
+  have h9 : Tame9a (kcH V hfan) := kcTame9a V hfan hc
+  have hsimple : (kcH V hfan).Simple := JGTDEBU4 V hc hfan
+  have hHd : d ∈ (kcH V hfan).darts := dartOfFan_mem_darts V hfan hc hd
+  set H := kcH V hfan
+  have hfinN : (H.node d).Finite := orbitMap_finite H.nodeMap_permutes d
+  obtain ⟨hk1, hds_inj, hds_iff, hfk⟩ := orbit_fin_spec H.nodeMap d hfinN
+  set k := (H.node d).ncard
+  change 1 ≤ k at hk1
+  change (H.nodeMap ^ k) d = d at hfk
+  let ds : Fin k → V3 × V3 := fun i => (H.nodeMap ^ i.1) d
+  have hds_node : ∀ i : Fin k, ds i ∈ H.node d := fun i => ⟨i.1, rfl⟩
+  have hds_darts : ∀ i : Fin k, ds i ∈ H.darts := fun i => node_mem_darts H hHd (hds_node i)
+  have hds_dart1 : ∀ i : Fin k, ds i ∈ dart1OfFan V (ESTD V) := fun i => dartsTl_mem (hds_darts i)
+  have hds_dartOf : ∀ i : Fin k, ds i ∈ dartOfFan V (ESTD V) := fun i => Or.inr (hds_dart1 i)
+  have hds_step : ∀ i : Fin k, H.nodeMap (ds i) = ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩ :=
+    nodeOrbitStep H.nodeMap d hfk
+  have hds_fst : ∀ i : Fin k, (ds i).1 = d.1 :=
+    fun i => (nodeOrbit_first_of_dart hfan d hHd i.1).1
+  have hds_sigma : ∀ i : Fin k,
+      sigmaFan 0 V (ESTD V) (ds i).1 (ds i).2 = (ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩).2 :=
+        by
+    intro i
+    have h1 := hds_step i
+    rw [nodeMapTl_apply (hds_dart1 i)] at h1
+    exact congrArg Prod.snd h1
+  -- Coordinate identities for `ds i`
+  have hy1_eq : ∀ i : Fin k, y1Fan (ds i) = ‖d.1‖ := fun i => by
+    unfold y1Fan; rw [hds_fst i]
+  have hy2_eq : ∀ i : Fin k, y2Fan (ds i) = ‖(ds i).2‖ := fun _ => rfl
+  have hy3_eq : ∀ i : Fin k, y3Fan V (ESTD V) (ds i) =
+      ‖(ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩).2‖ := fun i => by
+    rw [(ys_eq_alt hfan (hds_dart1 i)).2.2.1, hds_sigma i]
+  have hy6_eq : ∀ i : Fin k, y6Fan (ds i) = dist d.1 (ds i).2 := fun i => by
+    rw [(ys_eq_alt hfan (hds_dart1 i)).2.2.2.2.2, hds_fst i]
+  have hy5_eq : ∀ i : Fin k, y5Fan V (ESTD V) (ds i) =
+      dist d.1 (ds ⟨(i.1 + 1) % k, Nat.mod_lt _ (by omega)⟩).2 := fun i => by
+    rw [(ys_eq_alt hfan (hds_dart1 i)).2.2.2.2.1, hds_sigma i, hds_fst i]
+  obtain ⟨hsum_a_lo, hsum_a_hi, hsum_r_eq⟩ :=
+    starAzimuthSums V hfan hfs hHd ds hds_node hds_inj hds_iff hds_fst
+  have hy1_b : 2 ≤ ‖d.1‖ ∧ ‖d.1‖ ≤ 2.52 := by
+    have h := (ybox6_ns hlpfan (dartsTl_mem hHd)).1; simpa [y1Fan] using h
+  obtain ⟨hsum_r_lo', hsum_r_hi'⟩ := two_pi_rho_bounds hy1_b
+  have hclass_bij := starFaceClasses (V := V) (E := ESTD V) H hsimple d ds
+    hds_node hds_darts hds_inj hds_iff
   have hsum_t_all : ∑ i : Fin k, tauVEF_p2 V (ESTD V) (H.face (ds i)) =
       setSum (setOfFaceMeetingNode H d) (fun f => tauVEF_p2 V (ESTD V) f) := by
-    have h1 := hall.2
-    simp only [Finset.filter_true, and_true] at h1
-    exact h1
+    have hall := (hclass_bij (fun _ => True)).2
+    simp only [Finset.filter_true, and_true] at hall
+    exact hall
   refine ⟨{
     hk := hk1
     y1 := ‖d.1‖
@@ -553,7 +579,7 @@ theorem starData_of_node (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contraveni
         rw [hds_fst i]; exact ⟨hy1_b.1, by linarith [hy1_b.2, two_mul_h0_eq_ns]⟩
       have hrho1 : 1 ≤ lprhoFan (ds i).1 := (lprhoFan_bounds hb).1
       have hann := azimDart_nonneg V (ESTD V) (ds i)
-      show azimDart V (ESTD V) (ds i) ≤ lprhoFan (ds i).1 * azimDart V (ESTD V) (ds i)
+      change azimDart V (ESTD V) (ds i) ≤ lprhoFan (ds i).1 * azimDart V (ESTD V) (ds i)
       nlinarith
     hsum_a_lo := hsum_a_lo
     hsum_a_hi := hsum_a_hi
@@ -668,7 +694,6 @@ section
 
 namespace Kepler.Text.Tame.Tight
 
-open Classical
 
 /-- Exact `b_tame` table (matches `StaticTamePlanarHypermap.staticBTame` verbatim). -/
 def starBTame (p q : ℕ) : ℝ :=

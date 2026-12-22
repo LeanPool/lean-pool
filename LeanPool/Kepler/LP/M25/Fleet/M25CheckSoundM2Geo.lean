@@ -266,8 +266,9 @@ private theorem dart_y_bounds_of_edgeClass {st0 : LpGeoState} {ps : PathState} {
     obtain ⟨ps', hps', hdm⟩ := List.mem_flatten.mp hd'
     obtain ⟨fL, hfL, rfl⟩ := List.mem_map.mp hps'
     have hff := Kepler.Text.TameLp.findFaceDarts_eq_of_mem st.ctx.hL.1 hfL hdm
-    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by rw [fList, hff]; exact
-      nextEl_mem_of_mem hdm⟩
+    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by
+      rw [fList, hff]
+      exact nextEl_mem_of_mem hdm⟩
   have hpr : st.ctx.gdata.prevDart d ∈ listOfDarts st.ctx.L := by
     have hd' : d ∈ listOfDarts st.ctx.L := hd
     change ({ faces := st.ctx.L } : GraphData).prevDart d ∈ listOfDarts st.ctx.L
@@ -275,8 +276,9 @@ private theorem dart_y_bounds_of_edgeClass {st0 : LpGeoState} {ps : PathState} {
     obtain ⟨ps', hps', hdm⟩ := List.mem_flatten.mp hd'
     obtain ⟨fL, hfL, rfl⟩ := List.mem_map.mp hps'
     have hff := Kepler.Text.TameLp.findFaceDarts_eq_of_mem st.ctx.hL.1 hfL hdm
-    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by rw [hff]; exact prevEl_mem_of_mem
-      hdm⟩
+    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by
+      rw [hff]
+      exact prevEl_mem_of_mem hdm⟩
   have hy4_eq : y4Fan st.ctx.V st.ctx.E (st.ctx.g d) =
       dist (st.ctx.h (st.ctx.gdata.nextDart d).1) (st.ctx.h (st.ctx.gdata.nextDart d).2) := by
     unfold y4Fan; rw [← st.ctx.g_nextDart hd, st.ctx.hgdec]
@@ -579,8 +581,8 @@ private theorem fan_face_of_faceIdx (st : LpGeoState) {d : Nat × Nat} {fi : Nat
             | succ a' =>
               cases b with
               | zero => omega
-              | succ b' => exact ih hnd'.2.1 (by simpa using ha) (by simpa using hb') (by omega) hda
-                hdb
+              | succ b' =>
+                exact ih hnd'.2.1 (by simpa using ha) (by simpa using hb') (by omega) hda hdb
         exact hsub st.ctx.gdata.pairLists hnd (lt_trans hkj hj_pl) hj_pl hkj hdk hdm_pl
     unfold GraphData.faceOf; rw [hfind, Option.getD_some]
   have hfij : fi = j := hfi_eq.trans hjeq
@@ -747,11 +749,12 @@ theorem mSatRX_ineq118_gen (hmain : lp_main_estimate)
     · exact absurd rfl hne
   have htau := ineq_tau4_diag3_tauVEF_gen st.ctx.hlpfan hmain.2.2.2.2.2
     (st.ctx.g_dk_mem_dartsK (k := 4) hi) hstd hnonedge
-  have hnn := st.hlptau (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi) (by rw
-    [hlp]; exact ⟨st.ctx.g d, (st.ctx.g_dk_mem_dartsK (k := 4) hi).1, rfl⟩)
+  have hnn := st.hlptau (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi) (by
+    rw [hlp]
+    exact ⟨st.ctx.g d, (st.ctx.g_dk_mem_dartsK (k := 4) hi).1, rfl⟩)
   unpack_row
-  show -|tauVEF_p2 st.ctx.V st.ctx.E (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata
-    fi)| ≤ _
+  change -|tauVEF_p2 st.ctx.V st.ctx.E
+    (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi)| ≤ _
   rw [hlp, abs_of_nonneg (by rw [← hlp]; exact hnn)]
   norm_num; linarith
 
@@ -954,11 +957,12 @@ theorem mSatRX_tauB4h_gen (hmain : lp_main_estimate)
     · exact absurd rfl hne
   have htau := ineq_tau4_pro_tauVEF_gen st.ctx.hlpfan hmain.2.2.2.2.1 hd_ex_dk4 hex hstd hnonedge
   rw [hface_eq] at htau
-  have hnn := st.hlptau (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi) (by rw
-    [hlp]; exact ⟨st.ctx.g d, (st.ctx.g_dk_mem_dartsK (k := 4) hi).1, rfl⟩)
+  have hnn := st.hlptau (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi) (by
+    rw [hlp]
+    exact ⟨st.ctx.g d, (st.ctx.g_dk_mem_dartsK (k := 4) hi).1, rfl⟩)
   unpack_row
-  show -|tauVEF_p2 st.ctx.V st.ctx.E (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata
-    fi)| ≤ _
+  change -|tauVEF_p2 st.ctx.V st.ctx.E
+    (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi)| ≤ _
   rw [hlp, abs_of_nonneg (by rw [← hlp]; exact hnn)]
   norm_num; linarith
 
@@ -1060,11 +1064,12 @@ theorem mSatRX_tau5h_gen (hmain : lp_main_estimate)
     · exact absurd rfl hne
   have htau := ineq_tau5_diags_tauVEF_gen st.ctx.hlpfan hmain.2.2.1
     (st.ctx.g_dk_mem_dartsK (k := 5) hi) hstd hnonedge
-  have hnn := st.hlptau (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi) (by rw
-    [hlp]; exact ⟨st.ctx.g d, (st.ctx.g_dk_mem_dartsK (k := 5) hi).1, rfl⟩)
+  have hnn := st.hlptau (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi) (by
+    rw [hlp]
+    exact ⟨st.ctx.g d, (st.ctx.g_dk_mem_dartsK (k := 5) hi).1, rfl⟩)
   unpack_row
-  show -|tauVEF_p2 st.ctx.V st.ctx.E (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata
-    fi)| ≤ _
+  change -|tauVEF_p2 st.ctx.V st.ctx.E
+    (lpFanFace st.ctx.V st.ctx.E st.ctx.hfan st.ctx.g st.ctx.gdata fi)| ≤ _
   rw [hlp, abs_of_nonneg (by rw [← hlp]; exact hnn)]
   norm_num; linarith
 
@@ -1191,8 +1196,9 @@ theorem mSatRX_perimZ_gen
         exact (Set.ncard_le_ncard hsub (by simp)).trans (by
           calc ({d, (d.2, u), (w', d.1)} : Set (V3 × V3)).ncard
               ≤ ({(d.2, u), (w', d.1)} : Set (V3 × V3)).ncard + 1 := Set.ncard_insert_le _ _
-            _ ≤ ({(w', d.1)} : Set (V3 × V3)).ncard + 1 + 1 := by linarith [Set.ncard_insert_le
-              (d.2, u) {(w', d.1)}]
+            _ ≤ ({(w', d.1)} : Set (V3 × V3)).ncard + 1 + 1 := by
+              have hcard := Set.ncard_insert_le (d.2, u) ({(w', d.1)} : Set (V3 × V3))
+              omega
             _ = 3 := by simp)
       omega
     have hne_w2 : (d.2, u) ≠ (w', d.1) := by
@@ -1204,8 +1210,9 @@ theorem mSatRX_perimZ_gen
         (Set.ncard_le_ncard hsub (by simp)).trans (by
           calc ({d, (u, w'), (w', d.1)} : Set (V3 × V3)).ncard
               ≤ ({(u, w'), (w', d.1)} : Set (V3 × V3)).ncard + 1 := Set.ncard_insert_le _ _
-            _ ≤ ({(w', d.1)} : Set (V3 × V3)).ncard + 1 + 1 := by linarith [Set.ncard_insert_le (u,
-              w') {(w', d.1)}]
+            _ ≤ ({(w', d.1)} : Set (V3 × V3)).ncard + 1 + 1 := by
+              have hcard := Set.ncard_insert_le (u, w') ({(w', d.1)} : Set (V3 × V3))
+              omega
             _ = 3 := by simp)
       omega
     have hne_v_w : d.1 ≠ d.2 := edge_ne_of_fan st.ctx.hfan hd1
@@ -1247,13 +1254,13 @@ theorem mSatRX_perimZ_gen
     have e2 : y6Fan (Function.invFun (fFanPairExt 0 st.ctx.V st.ctx.E) d) = dist w' d.1 := by
       rw [hinv]; rfl
     have e3 : y5Fan st.ctx.V st.ctx.E (fFanPairExt 0 st.ctx.V st.ctx.E d) = dist d.1 d.2 := by
-      show dist (Function.invFun (fFanPairExt 0 st.ctx.V st.ctx.E) (fFanPairExt 0 st.ctx.V st.ctx.E
-        d)).1
+      change dist
+        (Function.invFun (fFanPairExt 0 st.ctx.V st.ctx.E) (fFanPairExt 0 st.ctx.V st.ctx.E d)).1
         (Function.invFun (fFanPairExt 0 st.ctx.V st.ctx.E) (fFanPairExt 0 st.ctx.V st.ctx.E d)).2 =
           dist d.1 d.2
       rw [hf1, hinvfd]
     have e4 : y6Fan (fFanPairExt 0 st.ctx.V st.ctx.E d) = dist d.2 u := by
-      show dist (fFanPairExt 0 st.ctx.V st.ctx.E d).1 (fFanPairExt 0 st.ctx.V st.ctx.E d).2 = dist
+      change dist (fFanPairExt 0 st.ctx.V st.ctx.E d).1 (fFanPairExt 0 st.ctx.V st.ctx.E d).2 = dist
         d.2 u
       rw [hf1]
     rw [e1, e2, e3, e4]
@@ -1366,17 +1373,21 @@ theorem mSatRX_crossdiag_gen (hlpineq : LpIneqs)
       have hu30_1 : (st.ctx.h u3, st.ctx.h u0) ∈ dart1OfFan st.ctx.V st.ctx.E := by
         have := st.ctx.g_mem_dart1 hu30; rwa [st.ctx.hgdec] at this
       have hu03_1 : (st.ctx.h u0, st.ctx.h u3) ∈ dart1OfFan st.ctx.V st.ctx.E := by
-        show ({st.ctx.h u0, st.ctx.h u3} : Set V3) ∈ st.ctx.E; rw [Set.pair_comm]; exact hu30_1
+        change ({st.ctx.h u0, st.ctx.h u3} : Set V3) ∈ st.ctx.E
+        rw [Set.pair_comm]
+        exact hu30_1
       have hm1 : st.ctx.h u1 ∈ setOfEdge (st.ctx.h u0) st.ctx.V st.ctx.E :=
         (properties_of_setOfEdge_fan 0 _ _ _ _ st.ctx.hfan).mp hu01_1
       have hm2 : st.ctx.h u2 ∈ setOfEdge (st.ctx.h u0) st.ctx.V st.ctx.E :=
         (properties_of_setOfEdge_fan 0 _ _ _ _ st.ctx.hfan).mp hu02_1
       have hm3 : st.ctx.h u3 ∈ setOfEdge (st.ctx.h u0) st.ctx.V st.ctx.E :=
         (properties_of_setOfEdge_fan 0 _ _ _ _ st.ctx.hfan).mp hu03_1
-      have hne12 : st.ctx.h u1 ≠ st.ctx.h u2 := edge_ne_of_fan st.ctx.hfan (by have :=
-        st.ctx.g_mem_dart1 hu12; rwa [st.ctx.hgdec] at this)
-      have hne23 : st.ctx.h u2 ≠ st.ctx.h u3 := edge_ne_of_fan st.ctx.hfan (by have :=
-        st.ctx.g_mem_dart1 hu23; rwa [st.ctx.hgdec] at this)
+      have hne12 : st.ctx.h u1 ≠ st.ctx.h u2 := edge_ne_of_fan st.ctx.hfan (by
+        have hdart := st.ctx.g_mem_dart1 hu12
+        rwa [st.ctx.hgdec] at hdart)
+      have hne23 : st.ctx.h u2 ≠ st.ctx.h u3 := edge_ne_of_fan st.ctx.hfan (by
+        have hdart := st.ctx.g_mem_dart1 hu23
+        rwa [st.ctx.hgdec] at hdart)
       have hne13 : st.ctx.h u1 ≠ st.ctx.h u3 := by
         intro heq; rw [heq, dist_self] at hule
         have hpos : (0 : ℝ) < sqrt8 := by unfold sqrt8; exact Real.sqrt_pos.mpr (by norm_num)
@@ -1394,9 +1405,9 @@ theorem mSatRX_crossdiag_gen (hlpineq : LpIneqs)
             Set.ncard_insert_of_notMem (by simp [hne23]), Set.ncard_singleton]
       have hle_c := Set.ncard_le_ncard hsub3 hfin
       omega
-    have hE2_eq : E2 = st.ctx.E \ {{st.ctx.h u0, sigmaFan 0 st.ctx.V st.ctx.E (st.ctx.h u0)
-      (st.ctx.h u1)}} := by
-      show st.ctx.E \ {{(st.ctx.g d).1, (st.ctx.g d).2}} = _
+    have hE2_eq : E2 = st.ctx.E \
+        {{st.ctx.h u0, sigmaFan 0 st.ctx.V st.ctx.E (st.ctx.h u0) (st.ctx.h u1)}} := by
+      change st.ctx.E \ {{(st.ctx.g d).1, (st.ctx.g d).2}} = _
       rw [hdeq, st.ctx.hgdec, hσ_u0_u1]
     have hfan2 : FAN 0 st.ctx.V E2 := by
       rw [hE2_eq]; exact fanDeleteEdge_pair st.ctx.hfan (st.ctx.h u0) (sigmaFan 0 st.ctx.V st.ctx.E
@@ -1408,17 +1419,19 @@ theorem mSatRX_crossdiag_gen (hlpineq : LpIneqs)
       refine ⟨hu01_1, ?_⟩
       simp only [Set.mem_singleton_iff, hdeq, st.ctx.hgdec]
       intro hp
-      have hne12 : st.ctx.h u1 ≠ st.ctx.h u2 := edge_ne_of_fan st.ctx.hfan (by have :=
-        st.ctx.g_mem_dart1 hu12; rwa [st.ctx.hgdec] at this)
-      have hne02 : st.ctx.h u0 ≠ st.ctx.h u2 := edge_ne_of_fan st.ctx.hfan (by have :=
-        st.ctx.g_mem_dart1 hu02; rwa [st.ctx.hgdec] at this)
+      have hne12 : st.ctx.h u1 ≠ st.ctx.h u2 := edge_ne_of_fan st.ctx.hfan (by
+        have hdart := st.ctx.g_mem_dart1 hu12
+        rwa [st.ctx.hgdec] at hdart)
+      have hne02 : st.ctx.h u0 ≠ st.ctx.h u2 := edge_ne_of_fan st.ctx.hfan (by
+        have hdart := st.ctx.g_mem_dart1 hu02
+        rwa [st.ctx.hgdec] at hdart)
       rcases Set.pair_eq_pair_iff.mp hp with ⟨_, h2⟩ | ⟨h1, _⟩
       · exact hne12 h2
       · exact hne02 h1
     have hσE2 : sigmaFan 0 st.ctx.V E2 (st.ctx.h u0) (st.ctx.h u1) = st.ctx.h u3 := by
       rw [hE2_eq]
       have hu10_1 : (st.ctx.h u1, st.ctx.h u0) ∈ dart1OfFan st.ctx.V st.ctx.E := by
-        show ({st.ctx.h u1, st.ctx.h u0} : Set V3) ∈ st.ctx.E
+        change ({st.ctx.h u1, st.ctx.h u0} : Set V3) ∈ st.ctx.E
         rw [Set.pair_comm]; have := st.ctx.g_mem_dart1 hu01; rwa [st.ctx.hgdec] at this
       have h1 := (sigmaFanDelete1 st.ctx.hfan (v := st.ctx.h u1) (w := st.ctx.h u0) hu10_1 (by
         omega)).1
@@ -1440,7 +1453,7 @@ theorem mSatRX_crossdiag_gen (hlpineq : LpIneqs)
   have hG : CrossdiagGuard st.ctx i := by
     rcases hd_eq with h1 | h2
     · exact mk_guard h1 h8 h3 hle he01 he12 he23 he30 hd02 hd20 hd30 hd01 hd12 hd23 hp02 hp20 hp12
-      hp01 hp23
+        hp01 hp23
     · exact mk_guard h2 (by rw [dist_comm]; exact h8) (by rw [dist_comm]; exact h3)
         (by rw [dist_comm (st.ctx.h v2), dist_comm (st.ctx.h v3)]; exact hle)
         he23 he30 he01 he12 hd20 hd02 hd12 hd23 hd30 hd01 hp20 hp02 hp30 hp23 hp01

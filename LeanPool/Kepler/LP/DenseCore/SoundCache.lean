@@ -247,26 +247,32 @@ theorem dart_alias_eqs (st : LpGeoState) {d : Nat × Nat} (hd : d ∈ listOfDart
     st.ctx.P (.rhazim2 d) = st.ctx.P (.inl (.rhazim (st.ctx.gdata.nextDart d))) ∧
     st.ctx.P (.rhazim3 d) = st.ctx.P (.inl (.rhazim (st.ctx.gdata.prevDart d))) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · show y1Fan (st.ctx.g d) = lpynFan (st.ctx.h d.1); unfold y1Fan lpynFan; rw [st.ctx.hgdec]
-  · show y2Fan (st.ctx.g d) = lpynFan (st.ctx.h d.2); unfold y2Fan lpynFan; rw [st.ctx.hgdec]
-  · show y3Fan st.ctx.V st.ctx.E (st.ctx.g d) = lpynFan (st.ctx.h (st.ctx.gdata.prevDart d).1)
+  · change y1Fan (st.ctx.g d) = lpynFan (st.ctx.h d.1)
+    unfold y1Fan lpynFan
+    rw [st.ctx.hgdec]
+  · change y2Fan (st.ctx.g d) = lpynFan (st.ctx.h d.2)
+    unfold y2Fan lpynFan
+    rw [st.ctx.hgdec]
+  · change y3Fan st.ctx.V st.ctx.E (st.ctx.g d) = lpynFan (st.ctx.h (st.ctx.gdata.prevDart d).1)
     unfold y3Fan lpynFan; rw [← st.ctx.g_prevDart hd, st.ctx.hgdec]
-  · show y4Fan st.ctx.V st.ctx.E (st.ctx.g d) = _
+  · change y4Fan st.ctx.V st.ctx.E (st.ctx.g d) = _
     unfold y4Fan; rw [← st.ctx.g_nextDart hd, st.ctx.hgdec]
-  · show y5Fan st.ctx.V st.ctx.E (st.ctx.g d) = _
+  · change y5Fan st.ctx.V st.ctx.E (st.ctx.g d) = _
     unfold y5Fan; rw [← st.ctx.g_prevDart hd, st.ctx.hgdec]
-  · show y6Fan (st.ctx.g d) = _; unfold y6Fan; rw [st.ctx.hgdec]
-  · show lpazim2Fan st.ctx.V st.ctx.E (st.ctx.g d) = azimDart st.ctx.V st.ctx.E (st.ctx.g
-    (st.ctx.gdata.nextDart d))
+  · change y6Fan (st.ctx.g d) = _
+    unfold y6Fan
+    rw [st.ctx.hgdec]
+  · change lpazim2Fan st.ctx.V st.ctx.E (st.ctx.g d) =
+    azimDart st.ctx.V st.ctx.E (st.ctx.g (st.ctx.gdata.nextDart d))
     unfold lpazim2Fan; rw [← st.ctx.g_nextDart hd]
-  · show lpazim3Fan st.ctx.V st.ctx.E (st.ctx.g d) = azimDart st.ctx.V st.ctx.E (st.ctx.g
-    (st.ctx.gdata.prevDart d))
+  · change lpazim3Fan st.ctx.V st.ctx.E (st.ctx.g d) =
+    azimDart st.ctx.V st.ctx.E (st.ctx.g (st.ctx.gdata.prevDart d))
     unfold lpazim3Fan; rw [← st.ctx.g_prevDart hd]
-  · show lprhazim2Fan st.ctx.V st.ctx.E (st.ctx.g d) = lprhazimFan st.ctx.V st.ctx.E (st.ctx.g
-    (st.ctx.gdata.nextDart d))
+  · change lprhazim2Fan st.ctx.V st.ctx.E (st.ctx.g d) =
+    lprhazimFan st.ctx.V st.ctx.E (st.ctx.g (st.ctx.gdata.nextDart d))
     unfold lprhazim2Fan; rw [← st.ctx.g_nextDart hd]
-  · show lprhazim3Fan st.ctx.V st.ctx.E (st.ctx.g d) = lprhazimFan st.ctx.V st.ctx.E (st.ctx.g
-    (st.ctx.gdata.prevDart d))
+  · change lprhazim3Fan st.ctx.V st.ctx.E (st.ctx.g d) =
+    lprhazimFan st.ctx.V st.ctx.E (st.ctx.g (st.ctx.gdata.prevDart d))
     unfold lprhazim3Fan; rw [← st.ctx.g_prevDart hd]
 
 theorem dart_next_prev_mem' (st : LpGeoState) {d : Nat × Nat} (hd : d ∈ listOfDarts st.ctx.L) :
@@ -278,12 +284,14 @@ theorem dart_next_prev_mem' (st : LpGeoState) {d : Nat × Nat} (hd : d ∈ listO
   constructor
   · change ({ faces := st.ctx.L } : GraphData).nextDart d ∈ listOfDarts st.ctx.L
     rw [graphData_nextDart_eq_fList hd]
-    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by rw [fList, hff]; exact
-      nextEl_mem_of_mem hdm⟩
+    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by
+      rw [fList, hff]
+      exact nextEl_mem_of_mem hdm⟩
   · change ({ faces := st.ctx.L } : GraphData).prevDart d ∈ listOfDarts st.ctx.L
     rw [graphData_prevDart_eq_prevEl hd]
-    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by rw [hff]; exact prevEl_mem_of_mem
-      hdm⟩
+    exact List.mem_flatten.mpr ⟨_, List.mem_map_of_mem hfL, by
+      rw [hff]
+      exact prevEl_mem_of_mem hdm⟩
 
 theorem dart_opp_mem' (st : LpGeoState) {d : Nat × Nat} (hd : d ∈ listOfDarts st.ctx.L) :
     oppDart d ∈ listOfDarts st.ctx.L :=
@@ -326,8 +334,8 @@ theorem nextDart_prevDart_eq (g : GraphData) (hnd : g.darts.Nodup) {d : Nat × N
     exact List.Nodup.idxOf_getElem hnd_pl prevPos hprev_lt
   unfold GraphData.nextDart; dsimp only; rw [hfo _ hprev_mem, hgetD, hpos_prev]
   have hwrap : (prevPos + 1) % g.pairLists[fi].length = pos := by
-    show ((pos + g.pairLists[fi].length - 1) % g.pairLists[fi].length + 1) % g.pairLists[fi].length
-      = pos
+    change ((pos + g.pairLists[fi].length - 1) % g.pairLists[fi].length + 1) %
+      g.pairLists[fi].length = pos
     rw [Nat.mod_add_mod]
     have : pos + g.pairLists[fi].length - 1 + 1 = pos + g.pairLists[fi].length := by omega
     rw [this, Nat.add_mod_right, Nat.mod_eq_of_lt hpos]
@@ -602,24 +610,29 @@ private theorem flatten_map_listPairs_getElem (fs : List (List Nat)) :
       rw [List.getElem_append_right (by rw [hlen]; omega)]
       exact (getElem_eq_of_eq _ _ hlt (by rw [hlen]; omega)).trans heq
 
+private abbrev RawDartIndexSpec (g : GraphData) (fi0 di0 : Nat)
+    (fs : List (List Nat)) : Prop :=
+  let rds := buildRawDartsAll fi0 di0 fs
+  rds.length = (fs.map Core.listPairs).flatten.length ∧
+  ∀ (k : Nat) (hk : k < rds.length),
+    let rd := rds[k]
+    let d := (fs.map Core.listPairs).flatten[k]'(by
+      rw [← buildRawDartsAll_length fi0 di0 fs]
+      exact hk)
+    rd.d = d ∧ rd.di = di0 + k ∧ rd.fi = g.faceOf d ∧ rd.fi < g.faces.length ∧
+    rd.flen = (g.faces.getD rd.fi []).length ∧
+    rd.nextD = g.nextDart d ∧ rd.prevD = g.prevDart d ∧
+    rd.nextD.1 = d.2 ∧ rd.prevD.2 = d.1 ∧
+    di0 ≤ rd.nextDi ∧ rd.nextDi < di0 + rds.length ∧
+    (fs.map Core.listPairs).flatten.getD (rd.nextDi - di0) (0, 0) = rd.nextD ∧
+    di0 ≤ rd.prevDi ∧ rd.prevDi < di0 + rds.length ∧
+    (fs.map Core.listPairs).flatten.getD (rd.prevDi - di0) (0, 0) = rd.prevD
+
 private theorem buildRawDartsAll_spec (g : GraphData) (hnd : g.darts.Nodup) :
     ∀ (fi0 di0 : Nat) (fs : List (List Nat)),
       (∀ j (hj : j < fs.length), ∃ hlt : fi0 + j < g.faces.length, fs[j] = g.faces[fi0 + j]'hlt) →
       (∀ j (hj : j < fs.length), 0 < fs[j].length) →
-      let rds := buildRawDartsAll fi0 di0 fs
-      rds.length = (fs.map Core.listPairs).flatten.length ∧
-      ∀ (k : Nat) (hk : k < rds.length),
-        let rd := rds[k]
-        let d := (fs.map Core.listPairs).flatten[k]'(by rw [← buildRawDartsAll_length fi0 di0 fs];
-          exact hk)
-        rd.d = d ∧ rd.di = di0 + k ∧ rd.fi = g.faceOf d ∧ rd.fi < g.faces.length ∧
-        rd.flen = (g.faces.getD rd.fi []).length ∧
-        rd.nextD = g.nextDart d ∧ rd.prevD = g.prevDart d ∧
-        rd.nextD.1 = d.2 ∧ rd.prevD.2 = d.1 ∧
-        di0 ≤ rd.nextDi ∧ rd.nextDi < di0 + rds.length ∧
-        (fs.map Core.listPairs).flatten.getD (rd.nextDi - di0) (0, 0) = rd.nextD ∧
-        di0 ≤ rd.prevDi ∧ rd.prevDi < di0 + rds.length ∧
-        (fs.map Core.listPairs).flatten.getD (rd.prevDi - di0) (0, 0) = rd.prevD := by
+      RawDartIndexSpec g fi0 di0 fs := by
   intro fi0 di0 fs
   induction fs generalizing fi0 di0 with
   | nil => intro _ _; exact ⟨rfl, fun _ hk => by cases hk⟩
@@ -636,8 +649,8 @@ private theorem buildRawDartsAll_spec (g : GraphData) (hnd : g.darts.Nodup) :
       g.faces[fi0 + 1 + j]'hlt := by
       intro j hj; obtain ⟨hlt, heq⟩ := halign (j + 1) (by simp; omega)
       exact ⟨by omega, by simpa [Nat.add_assoc, Nat.add_comm 1 j] using heq⟩
-    have hne' : ∀ j (hj : j < rest.length), 0 < rest[j].length := fun j hj => hne (j + 1) (by simp;
-      omega)
+    have hne' : ∀ j (hj : j < rest.length), 0 < rest[j].length := fun j hj =>
+      hne (j + 1) (by simp; omega)
     obtain ⟨hlen_r, hspec_r⟩ := ih (fi0 + 1) (di0 + (Core.listPairs f).length) halign' hne'
     refine ⟨buildRawDartsAll_length fi0 di0 (f :: rest), fun k hk => ?_⟩
     set rds1 := buildRawDartsFace fi0 f.length (Core.listPairs f) di0
@@ -648,13 +661,15 @@ private theorem buildRawDartsAll_spec (g : GraphData) (hnd : g.darts.Nodup) :
     by_cases hk1 : k < (Core.listPairs f).length
     · have hrd_eq : (buildRawDartsAll fi0 di0 (f :: rest))[k]'hk = rds1[k]'(by omega) := by
         simp only [hcons]; exact List.getElem_append_left (by omega)
-      have hd_eq : ((f :: rest).map Core.listPairs).flatten[k]'(by rw [← buildRawDartsAll_length fi0
-        di0]; exact hk) =
+      have hd_eq : ((f :: rest).map Core.listPairs).flatten[k]'(by
+          rw [← buildRawDartsAll_length fi0 di0]
+          exact hk) =
           (Core.listPairs f)[k]'hk1 := by
         simp only [List.map_cons, List.flatten_cons]; exact List.getElem_append_left hk1
       have hs := hface.2 k hk1
-      have hdm : (Core.listPairs f)[k] ∈ g.pairLists[fi0] := by rw [← hpl_eq]; exact
-        List.getElem_mem hk1
+      have hdm : (Core.listPairs f)[k] ∈ g.pairLists[fi0] := by
+        rw [← hpl_eq]
+        exact List.getElem_mem hk1
       have hfo : g.faceOf (Core.listPairs f)[k] = fi0 := by
         unfold GraphData.faceOf
         have hfind : g.pairLists.findIdx? (fun l => l.contains (Core.listPairs f)[k]) = some fi0 :=
@@ -705,15 +720,17 @@ private theorem buildRawDartsAll_spec (g : GraphData) (hnd : g.darts.Nodup) :
         ?_⟩
       · rw [hs.2.2.2.2.2.2.1]; simp only [List.map_cons, List.flatten_cons, Nat.add_sub_cancel_left]
         rw [List.getD_eq_getElem?_getD,
-            List.getElem?_eq_getElem (by rw [List.length_append]; exact Nat.lt_of_lt_of_le hlt_nxt
-              (Nat.le_add_right _ _)),
+            List.getElem?_eq_getElem (by
+              rw [List.length_append]
+              exact Nat.lt_of_lt_of_le hlt_nxt (Nat.le_add_right _ _)),
             Option.getD_some,
             List.getElem_append_left hlt_nxt, hs.2.2.2.2.1, List.getD_eq_getElem?_getD,
             List.getElem?_eq_getElem hlt_nxt, Option.getD_some]
       · rw [hs.2.2.2.2.2.2.2]; simp only [List.map_cons, List.flatten_cons, Nat.add_sub_cancel_left]
         rw [List.getD_eq_getElem?_getD,
-            List.getElem?_eq_getElem (by rw [List.length_append]; exact Nat.lt_of_lt_of_le hlt_prv
-              (Nat.le_add_right _ _)),
+            List.getElem?_eq_getElem (by
+              rw [List.length_append]
+              exact Nat.lt_of_lt_of_le hlt_prv (Nat.le_add_right _ _)),
             Option.getD_some,
             List.getElem_append_left hlt_prv, hs.2.2.2.2.2.1, List.getD_eq_getElem?_getD,
             List.getElem?_eq_getElem hlt_prv, Option.getD_some]
@@ -726,8 +743,9 @@ private theorem buildRawDartsAll_spec (g : GraphData) (hnd : g.darts.Nodup) :
         simp only [hcons]
         rw [List.getElem_append_right (by omega)]
         simp [hlen1]
-      have hd_eq : ((f :: rest).map Core.listPairs).flatten[k]'(by rw [← buildRawDartsAll_length fi0
-        di0]; exact hk) =
+      have hd_eq : ((f :: rest).map Core.listPairs).flatten[k]'(by
+          rw [← buildRawDartsAll_length fi0 di0]
+          exact hk) =
           (rest.map Core.listPairs).flatten[k - (Core.listPairs f).length]'(by rw [←
             buildRawDartsAll_length (fi0 + 1) (di0 + (Core.listPairs f).length)]; exact hk2) := by
         simp only [List.map_cons, List.flatten_cons]
@@ -735,12 +753,12 @@ private theorem buildRawDartsAll_spec (g : GraphData) (hnd : g.darts.Nodup) :
       obtain ⟨hs_d, hs_di, hs_fi, hs_filt, hs_fl, hs_nxt, hs_prv, hs_n1, hs_p2,
               hs_ndi_lo, hs_ndi_hi, hs_ndi_eq, hs_pdi_lo, hs_pdi_hi, hs_pdi_eq⟩ :=
         hspec_r (k - (Core.listPairs f).length) hk2
-      change di0 + (Core.listPairs f).length ≤ rds2[k - (Core.listPairs f).length].nextDi at
-        hs_ndi_lo
+      change di0 + (Core.listPairs f).length ≤ rds2[k - (Core.listPairs f).length].nextDi
+        at hs_ndi_lo
       change rds2[k - (Core.listPairs f).length].nextDi < di0 + (Core.listPairs f).length +
         rds2.length at hs_ndi_hi
-      change di0 + (Core.listPairs f).length ≤ rds2[k - (Core.listPairs f).length].prevDi at
-        hs_pdi_lo
+      change di0 + (Core.listPairs f).length ≤ rds2[k - (Core.listPairs f).length].prevDi
+        at hs_pdi_lo
       change rds2[k - (Core.listPairs f).length].prevDi < di0 + (Core.listPairs f).length +
         rds2.length at hs_pdi_hi
       rw [hrd_eq, hd_eq]
@@ -753,8 +771,8 @@ private theorem buildRawDartsAll_spec (g : GraphData) (hnd : g.darts.Nodup) :
         rw [List.getD_eq_getElem?_getD,
             List.getElem?_eq_getElem (by simp only [List.length_append]; omega), Option.getD_some,
             List.getElem_append_right (by omega)]
-        rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hlt_r, Option.getD_some] at
-          hs_ndi_eq
+        rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hlt_r,
+          Option.getD_some] at hs_ndi_eq
         exact (getElem_eq_of_eq _ _ hlt_r (by omega)).trans hs_ndi_eq
       · have hlt_r : rds2[k - (Core.listPairs f).length].prevDi - (di0 + (Core.listPairs f).length)
         <
@@ -763,9 +781,61 @@ private theorem buildRawDartsAll_spec (g : GraphData) (hnd : g.darts.Nodup) :
         rw [List.getD_eq_getElem?_getD,
             List.getElem?_eq_getElem (by simp only [List.length_append]; omega), Option.getD_some,
             List.getElem_append_right (by omega)]
-        rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hlt_r, Option.getD_some] at
-          hs_pdi_eq
+        rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hlt_r,
+          Option.getD_some] at hs_pdi_eq
         exact (getElem_eq_of_eq _ _ hlt_r (by omega)).trans hs_pdi_eq
+
+private theorem rawDartsAll_darts (fi di : Nat) (faces : List (List Nat)) :
+    (buildRawDartsAll fi di faces).map (fun rd => rd.d) =
+      (faces.map Core.listPairs).flatten := by
+  induction faces generalizing fi di with
+  | nil => rfl
+  | cons f rest ih =>
+    rw [buildRawDartsAll_cons]
+    simp only [List.map_append, List.map_cons, List.flatten_cons, ih]
+    congr 1
+    have hs := buildRawDartsFace_spec fi f.length (Core.listPairs f) di (listPairs_length_eq
+      f).symm
+    apply List.ext_getElem (by rw [List.length_map]; exact hs.1)
+    intro j hj1 hj2; simp only [List.getElem_map]; exact (hs.2 j hj2).1
+
+private theorem graphDartVertexBounds {g : GraphData} {fs : DenseFaceState}
+    (hgdata : g = { faces := fs.faces })
+    (hverts : ∀ f ∈ fs.faces, 0 < f.length ∧ ∀ x ∈ f, x < 32) :
+    ∀ d ∈ g.darts, d.1 < 32 ∧ d.2 < 32 := by
+  intro d hd
+  obtain ⟨ps, hps, hdm⟩ := List.mem_flatten.mp hd
+  obtain ⟨f, hf, rfl⟩ := List.mem_map.mp hps
+  have hff : f ∈ fs.faces := by rw [hgdata] at hf; exact hf
+  have hfl := (hverts f hff).2
+  unfold GraphData.listPairs at hdm
+  have hp := List.of_mem_zip hdm
+  refine ⟨hfl d.1 hp.1, hfl d.2 ?_⟩
+  cases f with
+  | nil => simp [GraphData.rot1] at hp
+  | cons a t =>
+    simp only [GraphData.rot1, List.mem_append, List.mem_singleton] at hp
+    rcases hp.2 with ht | rfl
+    · exact List.mem_cons_of_mem _ ht
+    · exact List.mem_cons_self ..
+
+private theorem elementsGo_spec (l : List Nat) :
+    (Core.elementsGo l).Nodup ∧ ∀ x, x ∈ Core.elementsGo l ↔ x ∈ l := by
+  induction l with
+  | nil => exact ⟨List.nodup_nil, fun _ => Iff.rfl⟩
+  | cons a tl ih =>
+    unfold Core.elementsGo
+    by_cases hc : tl.contains a = true
+    · rw [ite_eq_left hc]; refine ⟨ih.1, fun x => ?_⟩
+      rw [ih.2, List.mem_cons]; constructor
+      · exact Or.inr
+      · rintro (rfl | h)
+        · exact List.contains_iff_mem.mp hc
+        · exact h
+    · rw [ite_eq_right hc]
+      have hna : a ∉ tl := fun h => hc (List.contains_iff_mem.mpr h)
+      refine ⟨List.nodup_cons.mpr ⟨fun h => hna ((ih.2 a).mp h), ih.1⟩, fun x => ?_⟩
+      rw [List.mem_cons, List.mem_cons, ih.2]
 
 /-- Master cache validity theorem: `buildDenseCache fs = some dgc` establishes ALL
 lookup, alias-equality, and guard-alignment specs in `DenseCacheValid st fs dgc`! -/
@@ -775,7 +845,7 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
     DenseCacheValid st fs dgc := by
   have hfaces : st.ctx.L = fs.faces := hpv.faces_eq
   have hgdata : st.ctx.gdata = ⟨fs.faces⟩ := by
-    show ({ faces := st.ctx.L } : GraphData) = ⟨fs.faces⟩; rw [hfaces]
+    change ({ faces := st.ctx.L } : GraphData) = ⟨fs.faces⟩; rw [hfaces]
   set g := st.ctx.gdata
   rw [buildDenseCache_eq_spec] at hgc
   unfold buildDenseCacheSpec at hgc
@@ -823,44 +893,17 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
     simp only [Bool.or_eq_true, Nat.blt_eq, not_or, not_lt] at hsz
     exact ⟨hsz.1.1.1, hsz.1.1.2, hsz.1.2, hsz.2⟩
   simp only [Option.some.injEq] at hgc
-  let dgc0 := dgc
-  subst hgc
+  let dgc0 := assembleDenseCache fs rawDarts elems edRes
+  change dgc0 = dgc at hgc
+  subst dgc
   -- Show `allDarts = g.darts` and `g.darts.Nodup`
   set allDarts := rawDarts.map (fun rd => rd.d)
   have hallDarts_eq : allDarts = g.darts := by
-    have hgo : ∀ (fi0 di0 : Nat) (fs' : List (List Nat)),
-        (buildRawDartsAll fi0 di0 fs').map (fun rd => rd.d) = (fs'.map Core.listPairs).flatten := by
-      intro fi0 di0 fs'
-      induction fs' generalizing fi0 di0 with
-      | nil => rfl
-      | cons f rest ih =>
-        rw [buildRawDartsAll_cons]
-        simp only [List.map_append, List.map_cons, List.flatten_cons, ih]
-        congr 1
-        have hs := buildRawDartsFace_spec fi0 f.length (Core.listPairs f) di0 (listPairs_length_eq
-          f).symm
-        apply List.ext_getElem (by rw [List.length_map]; exact hs.1)
-        intro j hj1 hj2; simp only [List.getElem_map]; exact (hs.2 j hj2).1
-    have hg_darts : g.darts = (fs.faces.map Core.listPairs).flatten := by
-      show (g.faces.map GraphData.listPairs).flatten = _; rw [hgdata]; rfl
-    rw [hg_darts]; exact hgo 0 0 fs.faces
+    rw [hgdata]
+    exact rawDartsAll_darts 0 0 fs.faces
   have hd_lt32 : ∀ d ∈ allDarts, d.1 < 32 ∧ d.2 < 32 := by
-    intro d hd
-    rw [hallDarts_eq] at hd
-    obtain ⟨ps, hps, hdm⟩ := List.mem_flatten.mp hd
-    obtain ⟨f, hf, rfl⟩ := List.mem_map.mp hps
-    have hff : f ∈ fs.faces := by rw [hgdata] at hf; exact hf
-    have hfl := (hfb_parts.2 f hff).2
-    unfold GraphData.listPairs at hdm
-    have hp := List.of_mem_zip hdm
-    refine ⟨hfl d.1 hp.1, hfl d.2 ?_⟩
-    cases f with
-    | nil => simp [GraphData.rot1] at hp
-    | cons a t =>
-      simp only [GraphData.rot1, List.mem_append, List.mem_singleton] at hp
-      rcases hp.2 with ht | rfl
-      · exact List.mem_cons_of_mem _ ht
-      · exact List.mem_cons_self ..
+    rw [hallDarts_eq]
+    exact graphDartVertexBounds hgdata hfb_parts.2
   have hrd_lt32 : ∀ rd ∈ rawDarts, rd.d.1 < 32 ∧ rd.d.2 < 32 := fun rd hrd =>
     hd_lt32 rd.d (List.mem_map.mpr ⟨rd, hrd, rfl⟩)
   have hnd_darts : g.darts.Nodup := by
@@ -869,46 +912,24 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
     (fun j hj => ⟨by rw [hgdata]; simpa using hj, by simp [hgdata]⟩)
     (fun j hj => (hfb_parts.2 fs.faces[j] (List.getElem_mem hj)).1)
   have helems_fast : elems = Core.elementsOfFaces fs.faces := elementsOfFacesFast_eq fs.faces
-  have helems_eq : elems = g.elements := by rw [helems_fast, hgdata]; exact elementsOfFaces_eq
-    fs.faces
+  have helems_eq : elems = g.elements := by
+    rw [helems_fast, hgdata]
+    exact elementsOfFaces_eq fs.faces
   have helems_lt : ∀ v ∈ elems, v < 32 := by
     intro v hv
     rw [helems_fast] at hv
-    have hm : v ∈ fs.faces.flatten := by
-      have : ∀ l : List Nat, ∀ x ∈ Core.elementsGo l, x ∈ l := by
-        intro l; induction l with
-        | nil => intro x h; cases h
-        | cons a tl ih =>
-          intro x hx; unfold Core.elementsGo at hx
-          split at hx
-          · exact List.mem_cons_of_mem _ (ih x hx)
-          · rcases List.mem_cons.mp hx with rfl | htl
-            · exact List.mem_cons_self ..
-            · exact List.mem_cons_of_mem _ (ih x htl)
-      exact this _ v hv
+    have hm : v ∈ fs.faces.flatten := ((elementsGo_spec fs.faces.flatten).2 v).mp hv
     obtain ⟨f, hf, hvf⟩ := List.mem_flatten.mp hm
     exact (hfb_parts.2 f hf).2 v hvf
   have helems_nd : elems.Nodup := by
     rw [helems_fast]
-    have hgo : ∀ l : List Nat, (Core.elementsGo l).Nodup ∧ ∀ x, x ∈ Core.elementsGo l ↔ x ∈ l := by
-      intro l; induction l with
-      | nil => exact ⟨List.nodup_nil, fun _ => Iff.rfl⟩
-      | cons a tl ih =>
-        unfold Core.elementsGo
-        by_cases hc : tl.contains a = true
-        · rw [ite_eq_left hc]; refine ⟨ih.1, fun x => ?_⟩
-          rw [ih.2, List.mem_cons]; constructor
-          · exact Or.inr
-          · rintro (rfl | h); exact List.contains_iff_mem.mp hc; exact h
-        · rw [ite_eq_right hc]
-          have hna : a ∉ tl := fun h => hc (List.contains_iff_mem.mpr h)
-          refine ⟨List.nodup_cons.mpr ⟨fun h => hna ((ih.2 a).mp h), ih.1⟩, fun x => ?_⟩
-          rw [List.mem_cons, List.mem_cons, ih.2]
-    exact (hgo _).1
+    exact (elementsGo_spec fs.faces.flatten).1
   have hedges_spec := dedupEdgesAndIdx_spec rawDarts 0 0 0 hrd_lt32 (fun _ _ _ _ _ => getByte_zero
     _)
-  have hedges_len : edges.length = nEd := by have := hedges_spec.1; dsimp only [edges, nEd, edRes]
-    at this ⊢; omega
+  have hedges_len : edges.length = nEd := by
+    have hlen := hedges_spec.1
+    dsimp only [edges, nEd, edRes] at hlen ⊢
+    omega
   have hedges_getByte : ∀ u v, u < 32 → v < 32 →
       getByte edgeIdxNat (pairKey u v) =
         if canonPair (u, v) ∈ edges then edges.idxOf (canonPair (u, v)) + 1 else 0 := by
@@ -939,7 +960,7 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
         at hfl
       rw [hallDarts_eq]
       have hg_d : g.darts = (fs.faces.map Core.listPairs).flatten := by
-        show (g.faces.map GraphData.listPairs).flatten = _; rw [hgdata]; rfl
+        change (g.faces.map GraphData.listPairs).flatten = _; rw [hgdata]; rfl
       rw [hg_d, ← hfl]; exact List.getElem_mem hm2
     have hprv_m : rawDarts[m].prevD ∈ allDarts := by
       have hm2 : rawDarts[m].prevDi < (fs.faces.map Core.listPairs).flatten.length := by
@@ -950,7 +971,7 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
         at hfl
       rw [hallDarts_eq]
       have hg_d : g.darts = (fs.faces.map Core.listPairs).flatten := by
-        show (g.faces.map GraphData.listPairs).flatten = _; rw [hgdata]; rfl
+        change (g.faces.map GraphData.listPairs).flatten = _; rw [hgdata]; rfl
       rw [hg_d, ← hfl]; exact List.getElem_mem hm2
     have hfl_le : rawDarts[m].flen ≤ nD := by
       rw [hr.2.2.2.2.1]
@@ -975,9 +996,13 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
       have h1 : rawDarts[m].fi < fs.faces.length := by rw [hgdata] at hr; exact hr.2.2.2.1
       have h2 : fs.faces.length < 32 := hfb_parts.1
       omega
-    refine ⟨hd32.1, hd32.2, by rw [hr.2.1]; have := hsz_ok.2.2.1; have hnD_len : nD =
-      rawDarts.length := rfl; omega,
-      hfi_lt32, by have := hsz_ok.2.2.1; omega, (hd_lt32 _ hnxt_m).2, (hd_lt32 _ hprv_m).1⟩
+    refine ⟨hd32.1, hd32.2, ?_, hfi_lt32, ?_, (hd_lt32 _ hnxt_m).2, (hd_lt32 _ hprv_m).1⟩
+    · rw [hr.2.1]
+      have hsize := hsz_ok.2.2.1
+      have hnD_len : nD = rawDarts.length := rfl
+      omega
+    · have hsize := hsz_ok.2.2.1
+      omega
   have hrawPair := buildRawPairNat_spec rawDarts 0 (by rw [← hallDarts_eq] at hnd_darts; exact
     hnd_darts)
     hrd_pack_bounds (fun _ _ => getWord32_zero _)
@@ -1027,8 +1052,9 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
     have hb := hrd_pack_bounds rawDarts[k] (List.getElem_mem hk_raw)
     have hunp := packRawDart_unpack rawDarts[k] hb.2.2.1 hb.2.2.2.1 hb.2.2.2.2.1 hb.2.2.2.2.2.1
       hb.2.2.2.2.2.2
-    have hd_flat : (fs.faces.map Core.listPairs).flatten[k]'(by rw [← buildRawDartsAll_length 0 0];
-      exact hk_raw) = d :=
+    have hd_flat : (fs.faces.map Core.listPairs).flatten[k]'(by
+        rw [← buildRawDartsAll_length 0 0]
+        exact hk_raw) = d :=
       hrk.1.symm.trans hdk_eq
     rw [hd_flat] at hrk
     exact ⟨k, hk_raw, hget, hget ▸ hunp.1, hget ▸ hunp.2.1, hget ▸ hunp.2.2.1, hget ▸ hunp.2.2.2.1,
@@ -1066,14 +1092,16 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
           hsupMask_eq hd1 hd2, hflatMask_eq hd1 hd2]
     · have h0 : supMask = 0 ∧ flatMask = 0 := by
         simp only [Bool.or_eq_true, Bool.not_eq_true', not_or] at hhas
-        exact ⟨by cases h : Nat.beq supMask 0; exact absurd h hhas.1; exact Nat.eq_of_beq_eq_true h,
-               by cases h : Nat.beq flatMask 0; exact absurd h hhas.2; exact Nat.eq_of_beq_eq_true
-                 h⟩
+        constructor
+        · exact Nat.eq_of_beq_eq_true (Bool.eq_true_of_not_eq_false hhas.1)
+        · exact Nat.eq_of_beq_eq_true (Bool.eq_true_of_not_eq_false hhas.2)
       rw [h0.1] at hsupMask_eq; rw [h0.2] at hflatMask_eq
-      have hs0 : inPairs fs.supEdges (d.1, d.2) = false := by rw [← hsupMask_eq hd1 hd2]; exact
-        bitTest_zero _
-      have hf0 : inPairs fs.flatEdges (d.1, d.2) = false := by rw [← hflatMask_eq hd1 hd2]; exact
-        bitTest_zero _
+      have hs0 : inPairs fs.supEdges (d.1, d.2) = false := by
+        rw [← hsupMask_eq hd1 hd2]
+        exact bitTest_zero _
+      have hf0 : inPairs fs.flatEdges (d.1, d.2) = false := by
+        rw [← hflatMask_eq hd1 hd2]
+        exact bitTest_zero _
       simp only [Bool.eq_false_iff.mpr hhas, Bool.not_false, ↓reduceIte]
       rw [show d = (d.1, d.2) from rfl, hs0, hf0]; rfl
   have hgeS8_fast : ∀ {u v}, u < 32 → v < 32 →
@@ -1120,7 +1148,7 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
     have hni_lt : elems.idxOf v < nE := List.idxOf_lt_length_iff.mpr hv
     dsimp only; rw [hni_eq]
     refine ⟨by omega, ?_⟩
-    unfold denseVal; dsimp only [dgc0]; rw [ite_eq_left hni_lt]
+    unfold denseVal; dsimp only [dgc0, assembleDenseCache]; rw [ite_eq_left hni_lt]
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hni_lt, Option.getD_some,
       List.getElem_idxOf]
   have hdv_ye : ∀ {d : Nat × Nat}, d ∈ g.darts →
@@ -1149,7 +1177,7 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
         List.getElem_idxOf]
     dsimp only; rw [hei_eq]
     refine ⟨hei_lt, by simp only [nat_add_eq]; omega, by rw [he_eq]; exact canonPair_spec d, ?_⟩
-    unfold denseVal; dsimp only [dgc0]; simp only [nat_add_eq]
+    unfold denseVal; dsimp only [dgc0, assembleDenseCache]; simp only [nat_add_eq]
     rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by
       omega)]
     have hsub : baseYe + edges.idxOf (canonPair d) - baseYe = edges.idxOf (canonPair d) := by omega
@@ -1162,7 +1190,7 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
         := by
     intro fi hfi
     refine ⟨by simp only [nat_add_eq]; omega, ?_⟩
-    unfold denseVal; dsimp only [dgc0]; simp only [nat_add_eq]
+    unfold denseVal; dsimp only [dgc0, assembleDenseCache]; simp only [nat_add_eq]
     rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by
       omega), ite_eq_left (by omega)]
     rw [show baseSol + fi - baseSol = fi by omega]
@@ -1171,7 +1199,7 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
         := by
     intro fi hfi
     refine ⟨by simp only [nat_add_eq]; omega, ?_⟩
-    unfold denseVal; dsimp only [dgc0]; simp only [nat_add_eq]
+    unfold denseVal; dsimp only [dgc0, assembleDenseCache]; simp only [nat_add_eq]
     rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by
       omega), ite_eq_right (by omega), ite_eq_left (by omega)]
     rw [show baseTau + fi - baseTau = fi by omega]
@@ -1180,7 +1208,7 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
         di))) := by
     intro di hdi
     refine ⟨by simp only [nat_add_eq]; omega, ?_⟩
-    unfold denseVal; dsimp only [dgc0]; simp only [nat_add_eq]
+    unfold denseVal; dsimp only [dgc0, assembleDenseCache]; simp only [nat_add_eq]
     rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by
       omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega)]
     rw [show baseAz + di - baseAz = di by omega]
@@ -1189,7 +1217,7 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
         g di))) := by
     intro di hdi
     refine ⟨by simp only [nat_add_eq]; omega, ?_⟩
-    unfold denseVal; dsimp only [dgc0]; simp only [nat_add_eq]
+    unfold denseVal; dsimp only [dgc0, assembleDenseCache]; simp only [nat_add_eq]
     rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by
       omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left
       (by omega)]
@@ -1291,8 +1319,9 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
       (List.mem_filter.mp (List.getElem_mem hi)).1
     obtain ⟨m, hm, hmeq⟩ := List.getElem_of_mem hmem_f
     have hr := hraw_spec.2 m hm
-    have hd_flat : (fs.faces.map Core.listPairs).flatten[m]'(by rw [← buildRawDartsAll_length 0 0];
-      exact hm) = rawDarts[m].d :=
+    have hd_flat : (fs.faces.map Core.listPairs).flatten[m]'(by
+        rw [← buildRawDartsAll_length 0 0]
+        exact hm) = rawDarts[m].d :=
       hr.1.symm
     rw [hd_flat] at hr
     have hd_eq : (rawDarts.filter (fun rd => Nat.beq rd.flen k))[i].d = dk g k i := by
@@ -1317,11 +1346,11 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
       omega
     have hnxt_dr : dr g rawDarts[m].nextDi = rawDarts[m].nextD := by
       have hg_d : g.darts = (fs.faces.map Core.listPairs).flatten := by
-        show (g.faces.map GraphData.listPairs).flatten = _; rw [hgdata]; rfl
+        change (g.faces.map GraphData.listPairs).flatten = _; rw [hgdata]; rfl
       unfold dr; rw [hg_d]; simpa [Nat.sub_zero] using hr.2.2.2.2.2.2.2.2.2.2.2.1
     have hprv_dr : dr g rawDarts[m].prevDi = rawDarts[m].prevD := by
       have hg_d : g.darts = (fs.faces.map Core.listPairs).flatten := by
-        show (g.faces.map GraphData.listPairs).flatten = _; rw [hgdata]; rfl
+        change (g.faces.map GraphData.listPairs).flatten = _; rw [hgdata]; rfl
       unfold dr; rw [hg_d]; simpa [Nat.sub_zero] using hr.2.2.2.2.2.2.2.2.2.2.2.2.2.2
     dsimp only at hr ⊢
     rw [hmeq] at hr hda hdr_m hnxt_di_lt hprv_di_lt hnxt_dr hprv_dr
@@ -1332,13 +1361,13 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
   -- Assemble ALL fields of `DenseCacheValid`!
   refine
     { faces_eq := hfaces
-      nE_eq := by show elems.length = g.elements.length; rw [helems_eq]
-      nF_eq := by show fs.faces.length = g.faces.length; rw [hgdata]
+      nE_eq := by change elems.length = g.elements.length; rw [helems_eq]
+      nF_eq := by change fs.faces.length = g.faces.length; rw [hgdata]
       nD_eq := by rw [← hallDarts_eq]; simp [allDarts, nD]
-      nD3_eq := by show (List.map _ _).length = _; rw [List.length_map, hdk_len 3]
-      nD4_eq := by show (List.map _ _).length = _; rw [List.length_map, hdk_len 4]
-      nD5_eq := by show (List.map _ _).length = _; rw [List.length_map, hdk_len 5]
-      nD6_eq := by show (List.map _ _).length = _; rw [List.length_map, hdk_len 6]
+      nD3_eq := by change (List.map _ _).length = _; rw [List.length_map, hdk_len 3]
+      nD4_eq := by change (List.map _ _).length = _; rw [List.length_map, hdk_len 4]
+      nD5_eq := by change (List.map _ _).length = _; rw [List.length_map, hdk_len 5]
+      nD6_eq := by change (List.map _ _).length = _; rw [List.length_map, hdk_len 6]
       nE_lt := hsz_ok.1
       nEd_lt := hsz_ok.2.1
       nF_lt := hfb_parts.1
@@ -1355,11 +1384,11 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
       elems_eq := helems_eq
       elems_lt := helems_lt
       elemMask_iff := fun v => by
-        show bitTest nmRes.2 v = true ↔ v ∈ g.elements
+        change bitTest nmRes.2 v = true ↔ v ∈ g.elements
         rw [hnm.1, bitTest_zero, Bool.false_eq_true, false_or, helems_eq]
       edges_len := hedges_len
       edgeClasses_eq := by
-        show (if !(!Nat.beq supMask 0 || !Nat.beq flatMask 0) then edges.map (fun _ => 0) else _) =
+        change (if !(!Nat.beq supMask 0 || !Nat.beq flatMask 0) then edges.map (fun _ => 0) else _) =
           _
         by_cases hhas : (!Nat.beq supMask 0 || !Nat.beq flatMask 0) = true
         · simp only [hhas, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
@@ -1394,9 +1423,8 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
         rw [hgb] at hfind
         by_cases hcm : canonPair (u, v) ∈ edges
         · rw [ite_eq_left hcm] at hfind
-          have hne0 : Nat.beq (edges.idxOf (canonPair (u, v)) + 1) 0 = false := by
-            cases h : Nat.beq (edges.idxOf (canonPair (u, v)) + 1) 0; rfl; have :=
-              Nat.eq_of_beq_eq_true h; omega
+          have hne0 : Nat.beq (edges.idxOf (canonPair (u, v)) + 1) 0 = false :=
+            beq_false_of_ne (Nat.succ_ne_zero _)
           simp only [hne0, Bool.false_eq_true, ↓reduceIte, Option.some.injEq, nat_sub_eq] at hfind
           have hei_eq : ei = edges.idxOf (canonPair (u, v)) := by omega
           subst hei_eq
@@ -1420,8 +1448,9 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
           obtain ⟨m, hm, hmeq⟩ := List.getElem_of_mem (List.mem_of_find?_eq_some hf)
           subst hmeq
           have hr := hraw_spec.2 m hm
-          have hd_flat : (fs.faces.map Core.listPairs).flatten[m]'(by rw [← buildRawDartsAll_length
-            0 0]; exact hm) = rawDarts[m].d :=
+          have hd_flat : (fs.faces.map Core.listPairs).flatten[m]'(by
+              rw [← buildRawDartsAll_length 0 0]
+              exact hm) = rawDarts[m].d :=
             hr.1.symm
           rw [hd_flat] at hr
           have hda : (u, v) ∈ g.darts := by
@@ -1438,26 +1467,27 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
             by rw [← hdeq, ← hr.2.2.2.2.2.1]; simpa [hdeq] using hr.2.2.2.2.2.2.2.1,
             by rw [← hdeq, ← hr.2.2.2.2.2.2.1]; simpa [hdeq] using hr.2.2.2.2.2.2.2.2.1⟩
       nodeInfo_spec := fun i hi => by
-        dsimp only [dgc0] at hi
-        rw [L8.ofList_getD2 _ _ (by rw [buildNodeInfosAux_length]; omega) (by rw
-          [buildNodeInfosAux_length]; exact hi)]
+        dsimp only [dgc0, assembleDenseCache] at hi
+        rw [L8.ofList_getD2 _ _ (by rw [buildNodeInfosAux_length]; omega) (by
+          rw [buildNodeInfosAux_length]
+          exact hi)]
         rw [buildNodeInfosAux_getElem rawDarts baseLn baseRho baseAz baseRh 0 elems i hi]
         simp only [Nat.zero_add]
         have hv_eq : elems[i] = el g i := by
           unfold el; rw [← helems_eq, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi,
             Option.getD_some]
         have hln_ev : denseVal st dgc0 (Nat.add baseLn i) = st.ctx.P (.inl (.ln (el g i))) := by
-          unfold denseVal; dsimp only [dgc0]; simp only [nat_add_eq]
+          unfold denseVal; dsimp only [dgc0, assembleDenseCache]; simp only [nat_add_eq]
           rw [ite_eq_right (by omega), ite_eq_left (by omega), show baseLn + i - baseLn = i by
             omega,
               List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some, hv_eq]
         have hrho_ev : denseVal st dgc0 (Nat.add baseRho i) = st.ctx.P (.inl (.rho (el g i))) := by
-          unfold denseVal; dsimp only [dgc0]; simp only [nat_add_eq]
+          unfold denseVal; dsimp only [dgc0, assembleDenseCache]; simp only [nat_add_eq]
           rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega), show baseRho
             + i - baseRho = i by omega,
               List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some, hv_eq]
         have hyn_ev : denseVal st dgc0 i = st.ctx.P (.inl (.yn (el g i))) := by
-          unfold denseVal; dsimp only [dgc0]
+          unfold denseVal; dsimp only [dgc0, assembleDenseCache]
           rw [ite_eq_left hi, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi,
             Option.getD_some, hv_eq]
         have hnds_map : ((rawDarts.filter (fun rd => Nat.beq rd.d.1 elems[i])).map (fun rd => rd.d))
@@ -1502,8 +1532,9 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
           have hdi : rawDarts[m].di = m := by simpa [rawDarts] using hr.2.1
           simp only [nat_add_eq, hdi]; omega
       faceInfo_spec := fun i hi => by
-        rw [L8.ofList_getD2 _ _ (by rw [buildFaceInfosAux_length]; omega) (by rw
-          [buildFaceInfosAux_length]; exact hi)]
+        rw [L8.ofList_getD2 _ _ (by rw [buildFaceInfosAux_length]; omega) (by
+          rw [buildFaceInfosAux_length]
+          exact hi)]
         rw [buildFaceInfosAux_getElem oldMask baseSol baseTau baseAz baseRh 0 0 fs.faces i hi]
         simp only [Nat.zero_add, holdMask_eq]
         have hf_eq : fs.faces[i] = g.faces.getD i [] := by
@@ -1518,8 +1549,9 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
         have hoff_get : ∀ (j : Nat) (hj : j < fs.faces[i].length),
             off + j < nD ∧ dr g (off + j) = (pk g i)[j]'(by rw [← hpk_eq, hfl_eq]; exact hj) := by
           intro j hj
-          obtain ⟨hlt, heq⟩ := flatten_map_listPairs_getElem fs.faces i hi j (by rw [hfl_eq]; exact
-            hj)
+          obtain ⟨hlt, heq⟩ := flatten_map_listPairs_getElem fs.faces i hi j (by
+            rw [hfl_eq]
+            exact hj)
           have hltD : off + j < nD := by rw [← buildRawDartsAll_length 0 0] at hlt; exact hlt
           refine ⟨hltD, ?_⟩
           rw [hdr_eq (off + j) hltD]
@@ -1547,8 +1579,9 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
           have hjlt : j < fs.faces[i].length := by simpa using hj1
           obtain ⟨hlt, hdr⟩ := hoff_get j hjlt
           simp only [List.getElem_map, List.getElem_range, Function.comp_apply]
-          have hadd : Nat.add (Nat.add baseAz off) j = Nat.add baseAz (off + j) := by simp only
-            [nat_add_eq]; omega
+          have hadd : Nat.add (Nat.add baseAz off) j = Nat.add baseAz (off + j) := by
+            simp only [nat_add_eq]
+            omega
           change denseVal st dgc0 (Nat.add (Nat.add baseAz off) j) = _
           rw [hadd, (hdv_az hlt).2, hdr]
         · congr 1
@@ -1559,8 +1592,9 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
           have hjlt : j < fs.faces[i].length := by simpa using hj1
           obtain ⟨hlt, hdr⟩ := hoff_get j hjlt
           simp only [List.getElem_map, List.getElem_range, Function.comp_apply]
-          have hadd : Nat.add (Nat.add baseRh off) j = Nat.add baseRh (off + j) := by simp only
-            [nat_add_eq]; omega
+          have hadd : Nat.add (Nat.add baseRh off) j = Nat.add baseRh (off + j) := by
+            simp only [nat_add_eq]
+            omega
           change denseVal st dgc0 (Nat.add (Nat.add baseRh off) j) = _
           rw [hadd, (hdv_rh hlt).2, hdr]
       dartInfo_spec := fun i hi => by
@@ -1568,8 +1602,10 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
         simp only [List.getElem_map]
         have hr := hraw_spec.2 i hi
         have hdi_d : rawDarts[i].d = dr g i := (hdr_eq i hi).symm
-        have hd_flat : (fs.faces.map Core.listPairs).flatten[i]'(by rw [← buildRawDartsAll_length 0
-          0]; exact hi) = dr g i :=
+        have hfIndex : i < (fs.faces.map Core.listPairs).flatten.length := by
+          rw [← buildRawDartsAll_length 0 0]
+          exact hi
+        have hd_flat : (fs.faces.map Core.listPairs).flatten[i] = dr g i :=
           hr.1.symm.trans hdi_d
         rw [hd_flat] at hr
         have hd_mem : dr g i ∈ g.darts := by
@@ -1589,8 +1625,8 @@ theorem buildDenseCache_sound {st0 : LpGeoState} {fs : DenseFaceState} {st : LpG
           by rw [hdi_d]; exact (hdv_yn hv12.1).1, by rw [hdi_d]; exact (hdv_yn hv12.2).1,
           by rw [hprv_eq]; exact (hdv_yn hv3).1,
           by rw [hprv_eq]; exact (hdv_ye hprv_mem).2.1, by rw [hdi_d]; exact (hdv_ye hd_mem).2.1,
-          by rw [hr.2.1, Nat.zero_add]; exact (hdv_az hi).1, by rw [hr.2.1, Nat.zero_add]; exact
-            (hdv_rh hi).1,
+          by rw [hr.2.1, Nat.zero_add]; exact (hdv_az hi).1,
+          by rw [hr.2.1, Nat.zero_add]; exact (hdv_rh hi).1,
           by rw [hdi_d, (hdv_yn hv12.1).2, hal.1],
           by rw [hdi_d, (hdv_yn hv12.2).2, hal.2.1],
           by rw [hprv_eq, (hdv_yn hv3).2, hal.2.2.1],

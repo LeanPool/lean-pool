@@ -1498,7 +1498,8 @@ theorem pathStateValid_stepQuad {st0 : LpGeoState} {ps : PathState} {st st' : Lp
     have htri := quad_split_tri_facts st.ctx.hL (hL_eq ▸ h30) (hL_eq ▸ h01) (hL_eq ▸ h12) (hL_eq ▸
       h23)
       (hL_eq ▸ h4_01) (hL_eq ▸ hp01) (hL_eq ▸ hp30) hp23 (hL'_st ▸ st'.ctx.hL.1)
-    exact pathStateValid_quadCut hpv h01 h4_01 (by rw [hp01]) rfl hV hh hE hL' (by rw [dist_comm]; exact hb3)
+    exact pathStateValid_quadCut hpv h01 h4_01 (by rw [hp01]) rfl hV hh hE hL'
+      (by rw [dist_comm]; exact hb3)
       [] [(v1, v3)] [(v1, v3), (v0, v2)] [(v3, v0, v1, v2)]
       (fun _ h => by cases h)
       (fun p hp => by

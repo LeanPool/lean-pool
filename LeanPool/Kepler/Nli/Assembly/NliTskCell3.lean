@@ -28,7 +28,7 @@ its `bank_*` definition in `PackingAuto21` in exact conjunction order (`cell3_hy
 
 @[expose] public section
 
-open Classical Metric Set
+open Metric Set
 open Kepler.Geom Kepler.Text Kepler.Text.Fan
 
 namespace Kepler.Assembly
@@ -67,37 +67,37 @@ sqrt 8]` -/
 
 /-- Rational lower and upper bounds on the square root of two. -/
 private theorem w2bsqrt2 :
-    (1.4142:ℝ) ≤ Real.sqrt 2 ∧ Real.sqrt 2 ≤ (1.4143:ℝ) := by
+    (1.4142 : ℝ) ≤ Real.sqrt 2 ∧ Real.sqrt 2 ≤ (1.4143 : ℝ) := by
   refine ⟨?_, ?_⟩
   · exact (Real.le_sqrt (by norm_num) (by norm_num)).mpr (by norm_num)
-  · have h1 : Real.sqrt 2 ≤ Real.sqrt ((1.4143:ℝ)^2) := Real.sqrt_le_sqrt (by norm_num)
-    have h2 : Real.sqrt ((1.4143:ℝ)^2) = (1.4143:ℝ) := Real.sqrt_sq (by norm_num)
+  · have h1 : Real.sqrt 2 ≤ Real.sqrt ((1.4143 : ℝ)^2) := Real.sqrt_le_sqrt (by norm_num)
+    have h2 : Real.sqrt ((1.4143 : ℝ)^2) = (1.4143 : ℝ) := Real.sqrt_sq (by norm_num)
     linarith
 
 /-- On the interval `[1.2, 1.225]`, the Marchal quartic lies below `lfun`. -/
-private theorem w2bMqLtLfun (x : ℝ) (hlo : (1.2:ℝ) ≤ x) (hhi : x ≤ (1.225:ℝ)) :
-    marchalQuartic x < (1.26 - x) / (0.26:ℝ) := by
+private theorem w2bMqLtLfun (x : ℝ) (hlo : (1.2 : ℝ) ≤ x) (hhi : x ≤ (1.225 : ℝ)) :
+    marchalQuartic x < (1.26 - x) / (0.26 : ℝ) := by
   obtain ⟨hsq2lb, hsq2ub⟩ := w2bsqrt2
   -- P(x) = (1.3254-x) (17x-9x2-3)
-  have hp1 : (0.1004:ℝ) ≤ 1.3254 - x := by linarith only [hhi]
-  have hp1n : (0:ℝ) ≤ 1.3254 - x := by linarith only [hp1]
+  have hp1 : (0.1004 : ℝ) ≤ 1.3254 - x := by linarith only [hhi]
+  have hp1n : (0 : ℝ) ≤ 1.3254 - x := by linarith only [hp1]
   have hx2 : x ^ 2 ≤ 1.225 * x := by nlinarith only [hlo, hhi]
-  have hp2 : (4.17:ℝ) ≤ 17 * x - 9 * x ^ 2 - 3 := by linarith only [hx2, hlo]
-  have hp2n : (0:ℝ) ≤ 17 * x - 9 * x ^ 2 - 3 := by linarith only [hp2]
+  have hp2 : (4.17 : ℝ) ≤ 17 * x - 9 * x ^ 2 - 3 := by linarith only [hx2, hlo]
+  have hp2n : (0 : ℝ) ≤ 17 * x - 9 * x ^ 2 - 3 := by linarith only [hp2]
   -- K(x) = 1.627(1.26−x) − 0.26·P(x) ≤ 0
-  have hPlo : (0.1004 * 4.17:ℝ) ≤ (1.3254 - x) * (17 * x - 9 * x ^ 2 - 3) :=
+  have hPlo : (0.1004 * 4.17 : ℝ) ≤ (1.3254 - x) * (17 * x - 9 * x ^ 2 - 3) :=
     mul_le_mul hp1 hp2 (by norm_num) hp1n
-  have h126x : (1.627:ℝ) * (1.26 - x) ≤ 1.627 * 0.06 :=
-    mul_le_mul_of_nonneg_left (by linarith only [hlo] : (1.26:ℝ) - x ≤ 0.06) (by norm_num)
-  have hP26 : (0.26:ℝ) * (0.1004 * 4.17) ≤ 0.26 * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3)) :=
+  have h126x : (1.627 : ℝ) * (1.26 - x) ≤ 1.627 * 0.06 :=
+    mul_le_mul_of_nonneg_left (by linarith only [hlo] : (1.26 : ℝ) - x ≤ 0.06) (by norm_num)
+  have hP26 : (0.26 : ℝ) * (0.1004 * 4.17) ≤ 0.26 * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3)) :=
     mul_le_mul_of_nonneg_left hPlo (by norm_num)
-  have hKle : (0:ℝ) ≥ 1.627 * (1.26 - x)
+  have hKle : (0 : ℝ) ≥ 1.627 * (1.26 - x)
       - 0.26 * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3)) := by linarith only [h126x, hP26]
   -- Target expand + denominator constant merge
   unfold marchalQuartic hplus
   rw [show ((Real.sqrt 2 - x) * (x - 1.3254)) * (9 * x ^ 2 - 17 * x + 3)
         = (Real.sqrt 2 - x) * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3)) by ring,
-      show ((Real.sqrt 2 - 1) * 5 * ((1.3254:ℝ) - 1)) = (Real.sqrt 2 - 1) * 1.627
+      show ((Real.sqrt 2 - 1) * 5 * ((1.3254 : ℝ) - 1)) = (Real.sqrt 2 - 1) * 1.627
         by rw [mul_assoc]; norm_num]
   -- Q Expand d-certificate at an angle x = 1.225 – d (coefficient accuracy, Python Fracing review)
   have hQexp : (1.26 - x) * 0.6740661
@@ -105,7 +105,7 @@ private theorem w2bMqLtLfun (x : ℝ) (hlo : (1.2:ℝ) ≤ x) (hhi : x ≤ (1.22
       = 0.0022481772255 + 0.32376762589 * (1.225 - x)
         - 1.4589402152 * (1.225 - x)^2 - 0.635102 * (1.225 - x)^3
         + 2.34 * (1.225 - x)^4 := by ring
-  have hd0 : (0:ℝ) ≤ 1.225 - x := by linarith only [hhi]
+  have hd0 : (0 : ℝ) ≤ 1.225 - x := by linarith only [hhi]
   have hd1 : 1.225 - x ≤ 0.025 := by linarith only [hlo]
   have hdsq : (1.225 - x)^2 ≤ 0.000625 := by nlinarith only [hd0, hd1]
   have hdcu : (1.225 - x)^3 ≤ 0.000015625 := by
@@ -113,13 +113,13 @@ private theorem w2bMqLtLfun (x : ℝ) (hlo : (1.2:ℝ) ≤ x) (hhi : x ≤ (1.22
       mul_le_mul_of_nonneg_right hdsq hd0
     rw [pow_succ]
     linarith only [hstep, hd1]
-  have t1 : (0:ℝ) ≤ 0.32376762589 * (1.225 - x) := mul_nonneg (by norm_num) hd0
-  have t2 : (0:ℝ) ≤ 2.34 * (1.225 - x)^4 := by positivity
-  have t3 : (0:ℝ) ≤ -1.4589402152 * (1.225 - x)^2 + 0.0009118376345 := by
+  have t1 : (0 : ℝ) ≤ 0.32376762589 * (1.225 - x) := mul_nonneg (by norm_num) hd0
+  have t2 : (0 : ℝ) ≤ 2.34 * (1.225 - x)^4 := by positivity
+  have t3 : (0 : ℝ) ≤ -1.4589402152 * (1.225 - x)^2 + 0.0009118376345 := by
     linarith only [hdsq]
-  have t4 : (0:ℝ) ≤ -0.635102 * (1.225 - x)^3 + 0.00000992346875 := by
+  have t4 : (0 : ℝ) ≤ -0.635102 * (1.225 - x)^3 + 0.00000992346875 := by
     linarith only [hdcu]
-  have hQ0 : (0:ℝ) < (1.26 - x) * 0.6740661
+  have hQ0 : (0 : ℝ) < (1.26 - x) * 0.6740661
         - 0.26 * ((1.4143 - x) * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3))) := by
     linarith only [hQexp, t1, t2, t3, t4]
   -- Use the rational upper bound on the square root of two in the linear term.
@@ -129,16 +129,16 @@ private theorem w2bMqLtLfun (x : ℝ) (hlo : (1.2:ℝ) ≤ x) (hhi : x ≤ (1.22
         - 0.26 * ((1.4143 - x) * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3)))
         + (Real.sqrt 2 - 1.4143) * (1.627 * (1.26 - x)
             - 0.26 * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3))) := by ring
-  have hprod : (0:ℝ) ≤ (Real.sqrt 2 - 1.4143) * (1.627 * (1.26 - x)
+  have hprod : (0 : ℝ) ≤ (Real.sqrt 2 - 1.4143) * (1.627 * (1.26 - x)
       - 0.26 * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3))) :=
     mul_nonneg_of_nonpos_of_nonpos (by linarith only [hsq2ub]) hKle
-  have hmain : (0:ℝ) < (1.26 - x) * ((Real.sqrt 2 - 1) * 1.627)
+  have hmain : (0 : ℝ) < (1.26 - x) * ((Real.sqrt 2 - 1) * 1.627)
       - 0.26 * ((Real.sqrt 2 - x) * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3))) := by
     linarith only [hsplit, hQ0, hprod]
   -- Go to the denominator and finish it.
-  have hDpos : (0:ℝ) < (Real.sqrt 2 - 1) * 1.627 :=
+  have hDpos : (0 : ℝ) < (Real.sqrt 2 - 1) * 1.627 :=
     mul_pos (by linarith only [hsq2lb]) (by norm_num)
-  rw [div_lt_iff₀ hDpos, div_mul_eq_mul_div, lt_div_iff₀ (by norm_num : (0:ℝ) < 0.26)]
+  rw [div_lt_iff₀ hDpos, div_mul_eq_mul_div, lt_div_iff₀ (by norm_num : (0 : ℝ) < 0.26)]
   have hcomm : (Real.sqrt 2 - x) * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3)) * 0.26
       = 0.26 * ((Real.sqrt 2 - x) * ((1.3254 - x) * (17 * x - 9 * x ^ 2 - 3))) := by ring
   linarith only [hcomm, hmain]
@@ -146,16 +146,16 @@ private theorem w2bMqLtLfun (x : ℝ) (hlo : (1.2:ℝ) ≤ x) (hhi : x ≤ (1.22
 /--
 w2b service: `hminus > 49/40` (spec equation + sign counter).
 -/
-private theorem w2bHminusGt : (49:ℝ)/40 < hminus := by
+private theorem w2bHminusGt : (49 : ℝ)/40 < hminus := by
   obtain ⟨h12, h13, hspec⟩ := mi_hminus_prop
   by_contra hcon
   push Not at hcon
-  have h40 : ((49:ℝ)/40 : ℝ) = 1.225 := by norm_num
-  have hbran : lmfun hminus = (1.26 - hminus) / (0.26:ℝ) := by
-    have h0e : h0 = (1.26:ℝ) := rfl
+  have h40 : ((49 : ℝ)/40 : ℝ) = 1.225 := by norm_num
+  have hbran : lmfun hminus = (1.26 - hminus) / (0.26 : ℝ) := by
+    have h0e : h0 = (1.26 : ℝ) := rfl
     unfold lmfun
     rw [h0e, ite_eq_left (show hminus ≤ 1.26 by linarith),
-        show ((1.26:ℝ) - 1) = (0.26:ℝ) by norm_num]
+        show ((1.26 : ℝ) - 1) = (0.26 : ℝ) by norm_num]
   rw [hbran] at hspec
   have hgap := w2bMqLtLfun hminus h12 (by linarith [hcon, h40])
   linarith
@@ -164,10 +164,10 @@ private theorem w2bHminusGt : (49:ℝ)/40 < hminus := by
 W2b Service line: `3/2 < hminus²`((49/40)2 = 2401/1600 = 3/2 + 1/1600).
 It can later be elevated to a public point of reference.
 -/
-private theorem w2bHminusSq : (3:ℝ)/2 < hminus ^ 2 := by
-  have h1 : (49:ℝ)/40 * hminus < hminus * hminus :=
+private theorem w2bHminusSq : (3 : ℝ)/2 < hminus ^ 2 := by
+  have h1 : (49 : ℝ)/40 * hminus < hminus * hminus :=
     mul_lt_mul_of_pos_right w2bHminusGt (by linarith [mi_hminus_prop.1])
-  have h2 : ((49:ℝ)/40) * ((49:ℝ)/40) < (49:ℝ)/40 * hminus :=
+  have h2 : ((49 : ℝ)/40) * ((49 : ℝ)/40) < (49 : ℝ)/40 * hminus :=
     mul_lt_mul_of_pos_left w2bHminusGt (by norm_num)
   rw [pow_two]
   linarith [h1, h2]
@@ -226,8 +226,8 @@ private theorem w2betaStep3 (a b c1 c2 : ℝ) (hab : 0 ≤ a * b) (hu1 : 0 < ups
 /--
 W2b Service: upsX in [6,8] 2x [4,8] slot constant (downline 72 - 16 = 56 > 0].
 -/
-private theorem w2bupsPos : ∀ x y z : ℝ, (6:ℝ) ≤ x → x ≤ 8 →
-    (6:ℝ) ≤ y → y ≤ 8 → (4:ℝ) ≤ z → z ≤ 8 → 0 < upsX x y z := by
+private theorem w2bupsPos : ∀ x y z : ℝ, (6 : ℝ) ≤ x → x ≤ 8 →
+    (6 : ℝ) ≤ y → y ≤ 8 → (4 : ℝ) ≤ z → z ≤ 8 → 0 < upsX x y z := by
   intro x y z hx hxu hy hyu hz hzu
   have hform : upsX x y z = x * (2 * (y + z) - x) - (y - z) ^ 2 := by
     unfold upsX; ring
@@ -235,11 +235,11 @@ private theorem w2bupsPos : ∀ x y z : ℝ, (6:ℝ) ≤ x → x ≤ 8 →
     have t1 : y - z ≤ 4 := by linarith only [hyu, hz]
     have t2 : z - y ≤ 4 := by linarith only [hy, hzu]
     nlinarith only [t1, t2]
-  have hmin : (12:ℝ) ≤ 2 * (y + z) - x := by linarith only [hxu, hy, hz]
-  have hxn : (0:ℝ) ≤ x := by linarith only [hx]
-  have hm : (6:ℝ) * 12 ≤ x * (2 * (y + z) - x) :=
+  have hmin : (12 : ℝ) ≤ 2 * (y + z) - x := by linarith only [hxu, hy, hz]
+  have hxn : (0 : ℝ) ≤ x := by linarith only [hx]
+  have hm : (6 : ℝ) * 12 ≤ x * (2 * (y + z) - x) :=
     mul_le_mul hx hmin (by norm_num) hxn
-  have h72 : (72:ℝ) ≤ (6:ℝ) * 12 := by norm_num
+  have h72 : (72 : ℝ) ≤ (6 : ℝ) * 12 := by norm_num
   linarith only [hform, hyz, hm, h72]
 
 /--
@@ -249,15 +249,15 @@ lower bound on `hminus`.
 theorem nliCell3CIHTIUM : bank_CIHTIUM := by
   intro y1 y2 y3 y4 y5 y6 _ _ _ _ _ _ h4l h4h h5l h5h h6l h6h
   obtain ⟨h12, h13, _⟩ := mi_hminus_prop
-  have hmn : (0:ℝ) ≤ hminus := by linarith only [h12]
-  have hH : (3:ℝ)/2 < hminus ^ 2 := w2bHminusSq
-  have hA6 : (6:ℝ) < 4 * hminus ^ 2 := by linarith only [hH]
+  have hmn : (0 : ℝ) ≤ hminus := by linarith only [h12]
+  have hH : (3 : ℝ)/2 < hminus ^ 2 := w2bHminusSq
+  have hA6 : (6 : ℝ) < 4 * hminus ^ 2 := by linarith only [hH]
   have hA8 : 4 * hminus ^ 2 ≤ 8 := by
-    have hsq : hminus ^ 2 < (1.3:ℝ) ^ 2 := by nlinarith only [h13, hmn]
+    have hsq : hminus ^ 2 < (1.3 : ℝ) ^ 2 := by nlinarith only [h13, hmn]
     linarith only [hsq]
   -- Each squared edge lies between `4 * hminus ^ 2` and `8`.
   have hs8 : Real.sqrt 8 * Real.sqrt 8 = 8 := Real.mul_self_sqrt (by norm_num)
-  have hs8n : (0:ℝ) ≤ Real.sqrt 8 := Real.sqrt_nonneg 8
+  have hs8n : (0 : ℝ) ≤ Real.sqrt 8 := Real.sqrt_nonneg 8
   have hsq2m : (2 * hminus) * (2 * hminus) = 4 * hminus ^ 2 := by ring
   have b4 : 4 * hminus ^ 2 ≤ y4 * y4 :=
     hsq2m ▸ mul_le_mul h4l h4l (by linarith only [hmn]) (by linarith only [hmn, h4l])
@@ -271,16 +271,16 @@ theorem nliCell3CIHTIUM : bank_CIHTIUM := by
     hsq2m ▸ mul_le_mul h6l h6l (by linarith only [hmn]) (by linarith only [hmn, h6l])
   have b6u : y6 * y6 ≤ 8 :=
     (mul_le_mul h6h h6h (by linarith only [hmn, h6l]) hs8n).trans_eq hs8
-  have h4n : (0:ℝ) ≤ y4 * y4 := mul_self_nonneg y4
-  have h5n : (0:ℝ) ≤ y5 * y5 := mul_self_nonneg y5
-  have h6n : (0:ℝ) ≤ y6 * y6 := mul_self_nonneg y6
+  have h4n : (0 : ℝ) ≤ y4 * y4 := mul_self_nonneg y4
+  have h5n : (0 : ℝ) ≤ y5 * y5 := mul_self_nonneg y5
+  have h6n : (0 : ℝ) ≤ y6 * y6 := mul_self_nonneg y6
   -- 6 - Down bounds (Hello w2bupsPos)
-  have g4 : (6:ℝ) ≤ y4 * y4 := hA6.le.trans b4
-  have g5 : (6:ℝ) ≤ y5 * y5 := hA6.le.trans b5
-  have g6 : (6:ℝ) ≤ y6 * y6 := hA6.le.trans b6
+  have g4 : (6 : ℝ) ≤ y4 * y4 := hA6.le.trans b4
+  have g5 : (6 : ℝ) ≤ y5 * y5 := hA6.le.trans b5
+  have g6 : (6 : ℝ) ≤ y6 * y6 := hA6.le.trans b6
   -- Ups positive (four examples)
-  have hA4 : (4:ℝ) ≤ 4 * hminus ^ 2 := by linarith only [hA6]
-  have hA0 : (0:ℝ) ≤ 4 * hminus ^ 2 := by linarith only [hA6]
+  have hA4 : (4 : ℝ) ≤ 4 * hminus ^ 2 := by linarith only [hA6]
+  have hA0 : (0 : ℝ) ≤ 4 * hminus ^ 2 := by linarith only [hA6]
   have huabc : 0 < upsX (y4*y4) (y5*y5) (y6*y6) :=
     w2bupsPos _ _ _ g4 b4u g5 b5u (by linarith only [g6]) b6u
   have huabA : 0 < upsX (y4*y4) (y5*y5) (4*hminus^2) :=
@@ -318,15 +318,15 @@ theorem nliCell3CIHTIUM : bank_CIHTIUM := by
           / upsX (4*hminus^2) (y5*y5) (4*hminus^2) := by
       rw [w2bhsymP (y5*y5) (4*hminus^2) (4*hminus^2)]; ring
     linarith only [s1pre, c1]
-  have hcorner : (2:ℝ) < (4*hminus^2)*(4*hminus^2)*(4*hminus^2)
+  have hcorner : (2 : ℝ) < (4*hminus^2)*(4*hminus^2)*(4*hminus^2)
       / upsX (4*hminus^2) (4*hminus^2) (4*hminus^2) := by
     have hups : upsX (4*hminus^2) (4*hminus^2) (4*hminus^2)
         = 3*((4*hminus^2)*(4*hminus^2)) := by unfold upsX; ring
-    have hApos : (0:ℝ) < 4*hminus^2 := by linarith only [hA6]
-    have hAne : (0:ℝ) < (4*hminus^2)*(4*hminus^2) := mul_pos hApos hApos
-    have hDne : (0:ℝ) < 3*((4*hminus^2)*(4*hminus^2)) :=
+    have hApos : (0 : ℝ) < 4*hminus^2 := by linarith only [hA6]
+    have hAne : (0 : ℝ) < (4*hminus^2)*(4*hminus^2) := mul_pos hApos hApos
+    have hDne : (0 : ℝ) < 3*((4*hminus^2)*(4*hminus^2)) :=
       mul_pos (by norm_num) hAne
-    have hkey : (6:ℝ)*((4*hminus^2)*(4*hminus^2))
+    have hkey : (6 : ℝ)*((4*hminus^2)*(4*hminus^2))
         < (4*hminus^2)*(4*hminus^2)*(4*hminus^2) := by
       have h := mul_lt_mul_of_pos_right hA6 hAne
       linarith only [h]

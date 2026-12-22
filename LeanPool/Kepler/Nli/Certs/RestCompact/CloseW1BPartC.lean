@@ -498,32 +498,40 @@ private theorem close_cube3_id_band_analytic (cfg : RestFormulaCfg) (ax1 ax2 ax3
     (fun x hfix h1l h1h h2 h3 => h1s <| hev {ax1} s100 b100 t100 ok100 hs100 hb100 hlm100 x
       (hsub100 x hfix h1l.le h1h h2 h3) (cube3_dom_pt_c hdom_all hfix h1l.le h1h (by linarith) (by
         linarith [two_le_two_hminus]) (by linarith) (by linarith [two_le_two_hminus]))
-      (fun k hk => by simp at hk; subst hk; exact h1l))
+      (fun k hk => by simp only [Finset.mem_singleton] at hk; subst hk; exact h1l))
     (fun x hfix h1 h2l h2h h3 => h1s <| hev {ax2} s010 b010 t010 ok010 hs010 hb010 hlm010 x
       (hsub010 x hfix h1 h2l.le h2h h3) (cube3_dom_pt_c hdom_all hfix (by linarith) (by linarith
         [two_le_two_hminus]) h2l.le h2h (by linarith) (by linarith [two_le_two_hminus]))
-      (fun k hk => by simp at hk; subst hk; exact h2l))
+      (fun k hk => by simp only [Finset.mem_singleton] at hk; subst hk; exact h2l))
     (fun x hfix h1 h2 h3l h3h => h1s <| hev {ax3} s001 b001 t001 ok001 hs001 hb001 hlm001 x
       (hsub001 x hfix h1 h2 h3l.le h3h) (cube3_dom_pt_c hdom_all hfix (by linarith) (by linarith
         [two_le_two_hminus]) (by linarith) (by linarith [two_le_two_hminus]) h3l.le h3h)
-      (fun k hk => by simp at hk; subst hk; exact h3l))
+      (fun k hk => by simp only [Finset.mem_singleton] at hk; subst hk; exact h3l))
     (fun x hfix h1l h1h h2l h2h h3 => hev {ax1, ax2} s110 b110 t110 ok110 hs110 hb110 hlm110 x
       (hsub110 x hfix h1l.le h1h h2l.le h2h h3) (cube3_dom_pt_c hdom_all hfix h1l.le h1h h2l.le h2h
         (by linarith) (by linarith [two_le_two_hminus]))
-      (fun k hk => by simp at hk; rcases hk with rfl | rfl <;> assumption))
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1l h1h h2 h3l h3h => hev {ax1, ax3} s101 b101 t101 ok101 hs101 hb101 hlm101 x
       (hsub101 x hfix h1l.le h1h h2 h3l.le h3h) (cube3_dom_pt_c hdom_all hfix h1l.le h1h (by
         linarith) (by linarith [two_le_two_hminus]) h3l.le h3h)
-      (fun k hk => by simp at hk; rcases hk with rfl | rfl <;> assumption))
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1 h2l h2h h3l h3h => hev {ax2, ax3} s011 b011 t011 ok011 hs011 hb011 hlm011 x
       (hsub011 x hfix h1 h2l.le h2h h3l.le h3h) (cube3_dom_pt_c hdom_all hfix (by linarith) (by
         linarith [two_le_two_hminus]) h2l.le h2h h3l.le h3h)
-      (fun k hk => by simp at hk; rcases hk with rfl | rfl <;> assumption))
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1l h1h h2l h2h h3l h3h => hev {ax1, ax2, ax3} s111 b111 t111 ok111 hs111 hb111
       hlm111 x
       (hsub111 x hfix h1l.le h1h h2l.le h2h h3l.le h3h) (cube3_dom_pt_c hdom_all hfix h1l.le h1h
         h2l.le h2h h3l.le h3h)
-      (fun k hk => by simp at hk; rcases hk with rfl | rfl | rfl <;> assumption))
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl <;> assumption))
 
 
 private theorem close_cube3_z2_band_analytic (cfg : RestFormulaCfg)
@@ -592,7 +600,9 @@ private theorem close_cube3_z2_band_analytic (cfg : RestFormulaCfg)
       2 ≤ x ax3 → x ax3 ≤ 2 * hminus →
       0 < restGamma4F cfg x ∨ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2 := by
   have hp_v4 : p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3 := by
-    rcases hp_sym with ⟨_, rfl⟩ | ⟨_, rfl⟩; exact Or.inl rfl; exact Or.inr (Or.inl rfl)
+    rcases hp_sym with ⟨_, rfl⟩ | ⟨_, rfl⟩
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
   have hp_invol : ∀ i : Fin 6, p (p i) = i := fun i => by rcases hp_sym with ⟨_, rfl⟩ | ⟨_, rfl⟩ <;>
     fin_cases i <;> rfl
   have hp_ne_ax : ∀ i : Fin 6, i ≠ ax1 → i ≠ ax2 → i ≠ ax3 → p i ≠ ax1 ∧ p i ≠ ax2 ∧ p i ≠ ax3 :=
@@ -625,10 +635,13 @@ private theorem close_cube3_z2_band_analytic (cfg : RestFormulaCfg)
       (cube3_dom_pt_c hdom_all hfix (by linarith) (by linarith [two_le_two_hminus]) (by linarith)
         (by linarith [two_le_two_hminus]) (by linarith) (by linarith [two_le_two_hminus])))
     (fun x hfix h1l h1h h2 h3 => by
-      have hr := hev {ax2} s010 b010 t010 ok010 (fun k hk _ => by simp at hk; subst hk; rwa
-        [hp_ax.2.1]) hs010 hb010 hlm010
+      have hr := hev {ax2} s010 b010 t010 ok010 (fun k hk _ => by
+          simp only [Finset.mem_singleton] at hk
+          subst hk
+          rwa [hp_ax.2.1]) hs010 hb010 hlm010
         (permAct p x)
-        (hsub010 (permAct p x) (fun i hi1 hi2 hi3 => Or.inr (by have hn := hp_ne_ax i hi1 hi2 hi3;
+        (hsub010 (permAct p x) (fun i hi1 hi2 hi3 => Or.inr (by
+          have hn := hp_ne_ax i hi1 hi2 hi3
           exact hfix (p i) hn.1 hn.2.1 hn.2.2))
           (by unfold permAct; rw [hp_ax.1]; exact h2) (by unfold permAct; rw [hp_ax.2.1]; exact
             h1l.le)
@@ -636,38 +649,65 @@ private theorem close_cube3_z2_band_analytic (cfg : RestFormulaCfg)
             h3))
         (v4_dom_perm_c hp_v4 (cube3_dom_pt_c hdom_all hfix h1l.le h1h (by linarith) (by linarith
           [two_le_two_hminus]) (by linarith) (by linarith [two_le_two_hminus])))
-        (fun k hk => by simp at hk; subst hk; unfold permAct; rw [hp_ax.2.1]; exact h1l)
+        (fun k hk => by
+          simp only [Finset.mem_singleton] at hk
+          subst hk
+          unfold permAct
+          rw [hp_ax.2.1]
+          exact h1l)
       rcases hr with hF | ⟨k, hk, hD⟩ | hR
       · rw [restGamma4F_perm_V4 cfg p hp_v4 x] at hF; exact Or.inl hF
-      · simp at hk; subst k; rw [restDerivTarget_perm_V4_all ax2 cfg p hp_v4 hlm_p x, hp_ax.2.1] at
-        hD; exact Or.inr (Or.inl hD)
+      · simp only [Finset.mem_singleton] at hk
+        subst k
+        rw [restDerivTarget_perm_V4_all ax2 cfg p hp_v4 hlm_p x, hp_ax.2.1] at hD
+        exact Or.inr (Or.inl hD)
       · rw [(v4_perm_invariants p hp_v4 x).2.1] at hR; exact Or.inr (Or.inr hR))
     (fun x hfix h1 h2l h2h h3 => h1s <| hev {ax2} s010 b010 t010 ok010
-      (fun k hk _ => by simp at hk; subst hk; rwa [hp_ax.2.1]) hs010 hb010 hlm010 x
+      (fun k hk _ => by
+        simp only [Finset.mem_singleton] at hk
+        subst k
+        rwa [hp_ax.2.1])
+      hs010 hb010 hlm010 x
       (hsub010 x (fun i hi1 hi2 hi3 => Or.inl (hfix i hi1 hi2 hi3)) h1 h2l.le h2h h3)
       (cube3_dom_pt_c hdom_all hfix (by linarith) (by linarith [two_le_two_hminus]) h2l.le h2h (by
         linarith) (by linarith [two_le_two_hminus]))
-      (fun k hk => by simp at hk; subst hk; exact h2l))
+      (fun k hk => by simp only [Finset.mem_singleton] at hk; subst hk; exact h2l))
     (fun x hfix h1 h2 h3l h3h => h1s <| hev {ax3} s001 b001 t001 ok001
-      (fun k hk hnk => by simp at hk; subst hk; rw [hp_ax.2.2] at hnk; exact absurd (by simp) hnk)
-        hs001 hb001 hlm001 x
+      (fun k hk hnk => by
+        simp only [Finset.mem_singleton] at hk
+        subst k
+        rw [hp_ax.2.2] at hnk
+        exact absurd (by simp) hnk)
+      hs001 hb001 hlm001 x
       (hsub001 x hfix h1 h2 h3l.le h3h)
       (cube3_dom_pt_c hdom_all hfix (by linarith) (by linarith [two_le_two_hminus]) (by linarith)
         (by linarith [two_le_two_hminus]) h3l.le h3h)
-      (fun k hk => by simp at hk; subst hk; exact h3l))
+      (fun k hk => by simp only [Finset.mem_singleton] at hk; subst hk; exact h3l))
     (fun x hfix h1l h1h h2l h2h h3 => hev {ax1, ax2} s110 b110 t110 ok110
-      (fun k hk hnk => by simp at hk; rcases hk with rfl | rfl; rw [hp_ax.1] at hnk; exact absurd
-        (by simp) hnk; rw [hp_ax.2.1] at hnk; exact absurd (by simp) hnk)
+      (fun k hk hnk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl
+        · rw [hp_ax.1] at hnk
+          exact absurd (by simp) hnk
+        · rw [hp_ax.2.1] at hnk
+          exact absurd (by simp) hnk)
       hs110 hb110 hlm110 x (hsub110 x hfix h1l.le h1h h2l.le h2h h3)
       (cube3_dom_pt_c hdom_all hfix h1l.le h1h h2l.le h2h (by linarith) (by linarith
         [two_le_two_hminus]))
-      (fun k hk => by simp at hk; rcases hk with rfl | rfl <;> assumption))
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1l h1h h2 h3l h3h => by
       have hr := hev {ax2, ax3} s011 b011 t011 ok011
-        (fun k hk hnk => by simp at hk; rcases hk with rfl | rfl; rwa [hp_ax.2.1]; rw [hp_ax.2.2] at
-          hnk; exact absurd (by simp) hnk)
+        (fun k hk hnk => by
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+          rcases hk with rfl | rfl
+          · rwa [hp_ax.2.1]
+          · rw [hp_ax.2.2] at hnk
+            exact absurd (by simp) hnk)
         hs011 hb011 hlm011 (permAct p x)
-        (hsub011 (permAct p x) (fun i hi1 hi2 hi3 => Or.inr (by have hn := hp_ne_ax i hi1 hi2 hi3;
+        (hsub011 (permAct p x) (fun i hi1 hi2 hi3 => Or.inr (by
+          have hn := hp_ne_ax i hi1 hi2 hi3
           exact hfix (p i) hn.1 hn.2.1 hn.2.2))
           (by unfold permAct; rw [hp_ax.1]; exact h2) (by unfold permAct; rw [hp_ax.2.1]; exact
             h1l.le)
@@ -676,8 +716,15 @@ private theorem close_cube3_z2_band_analytic (cfg : RestFormulaCfg)
           (by unfold permAct; rw [hp_ax.2.2]; exact h3h))
         (v4_dom_perm_c hp_v4 (cube3_dom_pt_c hdom_all hfix h1l.le h1h (by linarith) (by linarith
           [two_le_two_hminus]) h3l.le h3h))
-        (fun k hk => by simp at hk; rcases hk with rfl | rfl; unfold permAct; rw [hp_ax.2.1]; exact
-          h1l; unfold permAct; rw [hp_ax.2.2]; exact h3l)
+        (fun k hk => by
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+          rcases hk with rfl | rfl
+          · unfold permAct
+            rw [hp_ax.2.1]
+            exact h1l
+          · unfold permAct
+            rw [hp_ax.2.2]
+            exact h3l)
       rcases hr with hF | ⟨k, hk, hD⟩ | hR
       · rw [restGamma4F_perm_V4 cfg p hp_v4 x] at hF; exact Or.inl hF
       · simp only [Finset.mem_insert, Finset.mem_singleton] at hk; rcases hk with hk | hk
@@ -687,21 +734,34 @@ private theorem close_cube3_z2_band_analytic (cfg : RestFormulaCfg)
           exact Or.inr (Or.inl ⟨ax3, by simp, hD⟩)
       · rw [(v4_perm_invariants p hp_v4 x).2.1] at hR; exact Or.inr (Or.inr hR))
     (fun x hfix h1 h2l h2h h3l h3h => hev {ax2, ax3} s011 b011 t011 ok011
-      (fun k hk hnk => by simp at hk; rcases hk with rfl | rfl; rwa [hp_ax.2.1]; rw [hp_ax.2.2] at
-        hnk; exact absurd (by simp) hnk)
+      (fun k hk hnk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl
+        · rwa [hp_ax.2.1]
+        · rw [hp_ax.2.2] at hnk
+          exact absurd (by simp) hnk)
       hs011 hb011 hlm011 x (hsub011 x (fun i hi1 hi2 hi3 => Or.inl (hfix i hi1 hi2 hi3)) h1 h2l.le
         h2h h3l.le h3h)
       (cube3_dom_pt_c hdom_all hfix (by linarith) (by linarith [two_le_two_hminus]) h2l.le h2h
         h3l.le h3h)
-      (fun k hk => by simp at hk; rcases hk with rfl | rfl <;> assumption))
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl <;> assumption))
     (fun x hfix h1l h1h h2l h2h h3l h3h => hev {ax1, ax2, ax3} s111 b111 t111 ok111
-      (fun k hk hnk => by simp at hk; rcases hk with rfl | rfl | rfl
-                          · rw [hp_ax.1] at hnk; exact absurd (by simp) hnk
-                          · rw [hp_ax.2.1] at hnk; exact absurd (by simp) hnk
-                          · rw [hp_ax.2.2] at hnk; exact absurd (by simp) hnk)
+      (fun k hk hnk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl
+        · rw [hp_ax.1] at hnk
+          exact absurd (by simp) hnk
+        · rw [hp_ax.2.1] at hnk
+          exact absurd (by simp) hnk
+        · rw [hp_ax.2.2] at hnk
+          exact absurd (by simp) hnk)
       hs111 hb111 hlm111 x (hsub111 x hfix h1l.le h1h h2l.le h2h h3l.le h3h)
       (cube3_dom_pt_c hdom_all hfix h1l.le h1h h2l.le h2h h3l.le h3h)
-      (fun k hk => by simp at hk; rcases hk with rfl | rfl | rfl <;> assumption))
+      (fun k hk => by
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+        rcases hk with rfl | rfl | rfl <;> assumption))
 
 
 private theorem close_partC_z2 (cfg : RestFormulaCfg) (sym : SymGroupKind) (p : Fin 6 → Fin 6)
@@ -772,10 +832,16 @@ private theorem close_partC_z2 (cfg : RestFormulaCfg) (sym : SymGroupKind) (p : 
       rw [hbk_ax.1, hbk_ax.2.1, hbk_ax.2.2]
       exact ⟨rfl, rfl, rfl⟩) base
     (fun x hx => restCornerDom_of_bounds
-      (by have hb0 := hcube_bnd x hx 0; rcases hbk0 with h | h <;> rw [h] at hb0 <;> simp only
-        [bandLo] at hb0; linarith [nb17_two_hminus_bounds.1]; linarith [two_h0_eq])
-      (by have hb0 := hcube_bnd x hx 0; rcases hbk0 with h | h <;> rw [h] at hb0 <;> simp only
-        [bandHi] at hb0; linarith [two_h0_eq, two_hplus_eq]; linarith [two_hplus_eq])
+      (by
+        have hb0 := hcube_bnd x hx 0
+        rcases hbk0 with h | h <;> rw [h] at hb0 <;> simp only [bandLo] at hb0
+        · linarith [nb17_two_hminus_bounds.1]
+        · linarith [two_h0_eq])
+      (by
+        have hb0 := hcube_bnd x hx 0
+        rcases hbk0 with h | h <;> rw [h] at hb0 <;> simp only [bandHi] at hb0
+        · linarith [two_h0_eq, two_hplus_eq]
+        · linarith [two_hplus_eq])
       (fun i => let hb := hcube_bnd x hx i; (band_props (bk i) hb.1 hb.2).2.1))
     (fun x hx i => by simp only [hcfg]; exact (band_props (bk i) (hcube_bnd x hx i).1 (hcube_bnd x
       hx i).2).2.2)
@@ -812,8 +878,10 @@ private theorem close_partC_z2 (cfg : RestFormulaCfg) (sym : SymGroupKind) (p : 
           or_self, ↓reduceIte, beq_self_eq_true]
         exact ⟨h2l, h2h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h3e, h2e, or_self, ↓reduceIte]
-      rcases hfix i h1e h2e h3e with h | h <;> rw [h]; exact hbase i; rw [← hbk_p i]; exact hbase (p
-        i))
+      rcases hfix i h1e h2e h3e with h | h <;> rw [h]
+      · exact hbase i
+      · rw [← hbk_p i]
+        exact hbase (p i))
     s001 b001 t001 ok001 hs001 (checkFaceBox_ok hc001) (checkFaceBox_lm hc001)
     (fun x hfix h1 h2 h3l h3h => hmem hc001 fun i => by
       by_cases h1e : i = ax1
@@ -865,8 +933,10 @@ private theorem close_partC_z2 (cfg : RestFormulaCfg) (sym : SymGroupKind) (p : 
           Bool.or_true]
         exact ⟨h3l, h3h⟩
       simp only [Bool.or_eq_true, beq_iff_eq, h1e, h2e, h3e, or_self, ↓reduceIte]
-      rcases hfix i h1e h2e h3e with h | h <;> rw [h]; exact hbase i; rw [← hbk_p i]; exact hbase (p
-        i))
+      rcases hfix i h1e h2e h3e with h | h <;> rw [h]
+      · exact hbase i
+      · rw [← hbk_p i]
+        exact hbase (p i))
     s111 b111 t111 ok111 hs111 (checkFaceBox_ok hc111) (checkFaceBox_lm hc111)
     (fun x hfix h1l h1h h2l h2h h3l h3h => hmem hc111 fun i => by
       by_cases h1e : i = ax1
@@ -968,10 +1038,16 @@ private theorem close_partC_id (cfg : RestFormulaCfg)
   have hres := close_cube3_id_band_analytic cfg ax1 ax2 ax3 h12 h13 h23
     (by rw [hcfg]; dsimp only; rw [hbk_ax.1, hbk_ax.2.1, hbk_ax.2.2]; exact ⟨rfl, rfl, rfl⟩) base
     (fun x hx => restCornerDom_of_bounds
-      (by have hb0 := hcube_bnd x hx 0; rcases hbk0 with h | h <;> rw [h] at hb0 <;> simp only
-        [bandLo] at hb0; linarith [nb17_two_hminus_bounds.1]; linarith [two_h0_eq])
-      (by have hb0 := hcube_bnd x hx 0; rcases hbk0 with h | h <;> rw [h] at hb0 <;> simp only
-        [bandHi] at hb0; linarith [two_h0_eq, two_hplus_eq]; linarith [two_hplus_eq])
+      (by
+        have hb0 := hcube_bnd x hx 0
+        rcases hbk0 with h | h <;> rw [h] at hb0 <;> simp only [bandLo] at hb0
+        · linarith [nb17_two_hminus_bounds.1]
+        · linarith [two_h0_eq])
+      (by
+        have hb0 := hcube_bnd x hx 0
+        rcases hbk0 with h | h <;> rw [h] at hb0 <;> simp only [bandHi] at hb0
+        · linarith [two_h0_eq, two_hplus_eq]
+        · linarith [two_hplus_eq])
       (fun i => let hb := hcube_bnd x hx i; (band_props (bk i) hb.1 hb.2).2.1))
     (fun x hx i => by simp only [hcfg]; exact (band_props (bk i) (hcube_bnd x hx i).1 (hcube_bnd x
       hx i).2).2.2)
@@ -1324,13 +1400,13 @@ theorem partC_0011 (y1 y2 y3 y4 y5 y6 : ℝ)
           simpa [permAct, cOxIdx1, vec6] using partC_0011_m1_1 y1 y3 y2 y4 y6 y5 h1l h1m h3l h3m
             (le_of_not_ge h2m) h2h h4l h4h h6l h6h h5l h5h)
       · exact partC_0011_m1_2 y1 y2 y3 y4 y5 y6 h1l h1m (le_of_not_ge h2m) h2h (le_of_not_ge h3m)
-        h3h h4l h4h h5l h5h h6l h6h
+          h3h h4l h4h h5l h5h h6l h6h
   · have h1g : 2 * h0 ≤ y1 := le_of_not_ge h1m
     by_cases h2m : y2 ≤ 2 * h0
     · by_cases h3m : y3 ≤ 2 * h0
       · exact partC_0011_m0_0 y1 y2 y3 y4 y5 y6 h1g h1h h2l h2m h3l h3m h4l h4h h5l h5h h6l h6h
       · exact partC_0011_m0_1 y1 y2 y3 y4 y5 y6 h1g h1h h2l h2m (le_of_not_ge h3m) h3h h4l h4h h5l
-        h5h h6l h6h
+          h5h h6l h6h
     · by_cases h3m : y3 ≤ 2 * h0
       · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 y2 y3 y4 y5 y6) (by
           simpa [permAct, cOxIdx1, vec6] using partC_0011_m0_1 y1 y3 y2 y4 y6 y5 h1g h1h h3l h3m
@@ -1599,25 +1675,25 @@ theorem partC_0110 (y1 y2 y3 y4 y5 y6 : ℝ)
     · by_cases h5m : y5 ≤ 2 * h0
       · exact partC_0110_m1_0 y1 y2 y3 y4 y5 y6 h1l h1m h2l h2m h3l h3h h4l h4h h5l h5m h6l h6h
       · exact partC_0110_m1_1 y1 y2 y3 y4 y5 y6 h1l h1m h2l h2m h3l h3h h4l h4h (le_of_not_ge h5m)
-        h5h h6l h6h
+          h5h h6l h6h
     · by_cases h5m : y5 ≤ 2 * h0
       · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 y4 y5 y6) (by
           simpa [permAct, cOxIdx2, vec6] using partC_0110_m1_1 y1 y5 y6 y4 y2 y3 h1l h1m h5l h5m h6l
             h6h h4l h4h (le_of_not_ge h2m) h2h h3l h3h)
       · exact partC_0110_m1_2 y1 y2 y3 y4 y5 y6 h1l h1m (le_of_not_ge h2m) h2h h3l h3h h4l h4h
-        (le_of_not_ge h5m) h5h h6l h6h
+          (le_of_not_ge h5m) h5h h6l h6h
   · have h1g : 2 * h0 ≤ y1 := le_of_not_ge h1m
     by_cases h2m : y2 ≤ 2 * h0
     · by_cases h5m : y5 ≤ 2 * h0
       · exact partC_0110_m0_0 y1 y2 y3 y4 y5 y6 h1g h1h h2l h2m h3l h3h h4l h4h h5l h5m h6l h6h
       · exact partC_0110_m0_1 y1 y2 y3 y4 y5 y6 h1g h1h h2l h2m h3l h3h h4l h4h (le_of_not_ge h5m)
-        h5h h6l h6h
+          h5h h6l h6h
     · by_cases h5m : y5 ≤ 2 * h0
       · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 y4 y5 y6) (by
           simpa [permAct, cOxIdx2, vec6] using partC_0110_m0_1 y1 y5 y6 y4 y2 y3 h1g h1h h5l h5m h6l
             h6h h4l h4h (le_of_not_ge h2m) h2h h3l h3h)
       · exact partC_0110_m0_2 y1 y2 y3 y4 y5 y6 h1g h1h (le_of_not_ge h2m) h2h h3l h3h h4l h4h
-        (le_of_not_ge h5m) h5h h6l h6h
+          (le_of_not_ge h5m) h5h h6l h6h
 
 
 end Kepler.Nli.RestCompact.CloseW1BPartC

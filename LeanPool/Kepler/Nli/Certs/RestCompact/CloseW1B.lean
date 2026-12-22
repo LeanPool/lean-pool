@@ -73,7 +73,7 @@ private theorem rad2X_p426153 (y1 y2 y3 y4 y5 y6 : ℝ) :
 
 private theorem dihY_sym26_loc (a b c d e g : ℝ) :
     dihY a b c d e g = dihY a g e d c b := by
-  show dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g) =
+  change dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g) =
        dihXf (a * a) (g * g) (e * e) (d * d) (c * c) (b * b)
   unfold dihXf
   have h1 : deltaX (a * a) (b * b) (c * c) (d * d) (e * e) (g * g) =
@@ -84,7 +84,7 @@ private theorem dihY_sym26_loc (a b c d e g : ℝ) :
 
 private theorem dihY_sym23_loc (a b c d e g : ℝ) :
     dihY a b c d e g = dihY a c b d g e := by
-  show dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g) =
+  change dihXf (a * a) (b * b) (c * c) (d * d) (e * e) (g * g) =
        dihXf (a * a) (c * c) (b * b) (d * d) (g * g) (e * e)
   unfold dihXf
   have h1 : deltaX (a * a) (b * b) (c * c) (d * d) (e * e) (g * g) =
@@ -151,8 +151,13 @@ private theorem eval_partA_rad2 (b : CBox6) (t : RestTree)
     (fun _ => restBoxDom_of_rat hb.1 hb.2.2.1) (tBox_pos_of_ge2 hb.2.2.1)
     (tBox_del_of_wide8001 hb.1 hb.2.1 hb.2.2.1 hb.2.2.2)
     (fun _ hs => by cases hs)
-    (fun _ _ htg => by rcases htg with ⟨_, hF, _⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩; cases hF; simp
-      only [List.mem_singleton] at hcg; subst hcg; exact hcgp; cases ho)
+    (fun _ _ htg => by
+      rcases htg with ⟨_, hF, _⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
+      · cases hF
+      · simp only [List.mem_singleton] at hcg
+        subst cg
+        exact hcgp
+      · cases ho)
     trivial (fun _ _ _ hFs => by cases hFs) x hx (fun _ => hdom)
   exact h
 
@@ -176,17 +181,21 @@ private theorem glfv_i4_0_wt1 (y1 y2 y3 y4 y5 y6 : ℝ)
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun > 0 ∨ yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 := by
   by_cases h3m : y3 ≤ 2 * hplus
   · have hq := Kepler.Nli.Masters.RM3b_MQ1Sub.nliRestQITNPEA1_1_0_proved y1 y2 y3 y4 y5 y6 h1l h1h
-    h2l h2h
-      (by simp [bank_QITNPEA1lo]; exact h3l) (by simp [bank_QITNPEA1hi]; exact h3m)
-      (by simp [bank_QITNPEA1lo]; exact h4l) (by simp [bank_QITNPEA1hi]; exact h4h) h5l h5h h6l h6h
+      h2l h2h
+      (by simpa [bank_QITNPEA1lo] using h3l)
+      (by simpa [bank_QITNPEA1hi] using h3m)
+      (by simpa [bank_QITNPEA1lo] using h4l)
+      (by simpa [bank_QITNPEA1hi] using h4h) h5l h5h h6l h6h
     simp only [bankGenMid, ↓reduceIte, show (0 : ℕ) ≠ 1 from by decide] at hq
     rcases hq with hF | hR
     · exact Or.inl (by linarith)
     · exact Or.inr hR
   · have hq := Kepler.Nli.Masters.RM3b_MQ1Sub.nliRestQITNPEA1_2_0_proved y1 y2 y3 y4 y5 y6 h1l h1h
-    h2l h2h
-      (by simp [bank_QITNPEA1lo]; exact le_of_not_ge h3m) (by simp [bank_QITNPEA1hi]; exact h3h)
-      (by simp [bank_QITNPEA1lo]; exact h4l) (by simp [bank_QITNPEA1hi]; exact h4h) h5l h5h h6l h6h
+      h2l h2h
+      (by simpa [bank_QITNPEA1lo] using le_of_not_ge h3m)
+      (by simpa [bank_QITNPEA1hi] using h3h)
+      (by simpa [bank_QITNPEA1lo] using h4l)
+      (by simpa [bank_QITNPEA1hi] using h4h) h5l h5h h6l h6h
     simp only [bankGenMid, show (2 : ℕ) ≠ 1 from by decide, show (0 : ℕ) ≠ 1 from by decide,
       ↓reduceIte] at hq
     rcases hq with hF | hR
@@ -201,7 +210,7 @@ private theorem glfv_i4_1_wt0 (y1 y2 y3 y4 y5 y6 : ℝ)
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun > 0 ∨ yOfX rad2X y1 y2 y3 y4 y5 y6 > 2 := by
   by_cases h4m : y4 ≤ 2 * hplus
   · have ha := Kepler.Nli.Masters.RM2_RestHQB0.nliRestGLFVCVK4a8328676778_proved y1 y2 y3 y4 y5 y6
-    h1l h1h h2l h2h h3l h3h h4l h4m h5l h5h h6l h6h
+      h1l h1h h2l h2h h3l h3h h4l h4m h5l h5h h6l h6h
     have hb := Kepler.Nli.Masters.RM2_RestHQB0.nliRestGLFVCVK4a8328676778_proved y4 y2 y6 y1 y5 y3
       h4l h4m h2l h2h h6l h6h h1l h1h h5l h5h h3l h3h
     rw [gamma4fgcy_p426153, rad2X_p426153] at hb
@@ -212,7 +221,7 @@ private theorem glfv_i4_1_wt0 (y1 y2 y3 y4 y5 y6 : ℝ)
       · exact Or.inr hbR
     · exact Or.inr haR
   · have hq := CloseW0A1.nliRestQITNPEA9939613598 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h h3l h3h
-    (le_of_not_ge h4m) h4h h5l h5h h6l h6h
+      (le_of_not_ge h4m) h4h h5l h5h h6l h6h
     have hd := Kepler.NliBanks8.nliRestGCKBQEA y1 y2 y3 y4 y5 y6 h1l h1h h2l (le_trans h2h
       two_hminus_le_sqrt8)
       h3l (le_trans h3h two_hminus_le_sqrt8) (le_trans two_le_two_hminus h4l) h4h
@@ -230,30 +239,46 @@ private theorem glfv_i4_1_wt1 (y1 y2 y3 y4 y5 y6 : ℝ)
   by_cases h3m : y3 ≤ 2 * hplus
   · by_cases h4m : y4 ≤ 2 * hplus
     · have hq := CloseW0B.nliRestQITNPEA1_1_1 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
-        (by simp [bank_QITNPEA1lo]; exact h3l) (by simp [bank_QITNPEA1hi]; exact h3m)
-        (by simp [bank_QITNPEA1lo]; exact h4l) (by simp [bank_QITNPEA1hi]; exact h4m) h5l h5h h6l
-          h6h
+        (by simpa [bank_QITNPEA1lo] using h3l)
+        (by simpa [bank_QITNPEA1hi] using h3m)
+        (by simpa [bank_QITNPEA1lo] using h4l)
+        (by simpa [bank_QITNPEA1hi] using h4m) h5l h5h h6l
+        h6h
       simp only [bankGenMid, ↓reduceIte] at hq
-      rcases hq with hF | hR; exact Or.inl (by linarith); exact Or.inr hR
+      rcases hq with hF | hR
+      · exact Or.inl (by linarith)
+      · exact Or.inr hR
     · have hq := Kepler.Nli.Tier1Diet.W64b5b.nliRestQITNPEA1_1_2 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
-        (by simp [bank_QITNPEA1lo]; exact h3l) (by simp [bank_QITNPEA1hi]; exact h3m)
-        (by simp [bank_QITNPEA1lo]; exact le_of_not_ge h4m) (by simp [bank_QITNPEA1hi]; exact h4h)
-          h5l h5h h6l h6h
+        (by simpa [bank_QITNPEA1lo] using h3l)
+        (by simpa [bank_QITNPEA1hi] using h3m)
+        (by simpa [bank_QITNPEA1lo] using le_of_not_ge h4m)
+        (by simpa [bank_QITNPEA1hi] using h4h)
+        h5l h5h h6l h6h
       simp only [bankGenMid, show (2 : ℕ) ≠ 1 from by decide, ↓reduceIte] at hq
-      rcases hq with hF | hR; exact Or.inl (by linarith); exact Or.inr hR
+      rcases hq with hF | hR
+      · exact Or.inl (by linarith)
+      · exact Or.inr hR
   · by_cases h4m : y4 ≤ 2 * hplus
     · have hq := Kepler.NliBanks3.nliRestQITNPEA1_2_1 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
-        (by simp [bank_QITNPEA1lo]; exact le_of_not_ge h3m) (by simp [bank_QITNPEA1hi]; exact h3h)
-        (by simp [bank_QITNPEA1lo]; exact h4l) (by simp [bank_QITNPEA1hi]; exact h4m) h5l h5h h6l
-          h6h
+        (by simpa [bank_QITNPEA1lo] using le_of_not_ge h3m)
+        (by simpa [bank_QITNPEA1hi] using h3h)
+        (by simpa [bank_QITNPEA1lo] using h4l)
+        (by simpa [bank_QITNPEA1hi] using h4m) h5l h5h h6l
+        h6h
       simp only [bankGenMid, show (2 : ℕ) ≠ 1 from by decide, ↓reduceIte] at hq
-      rcases hq with hF | hR; exact Or.inl (by linarith); exact Or.inr hR
+      rcases hq with hF | hR
+      · exact Or.inl (by linarith)
+      · exact Or.inr hR
     · have hq := Kepler.NliBanks3.nliRestQITNPEA1_2_2 y1 y2 y3 y4 y5 y6 h1l h1h h2l h2h
-        (by simp [bank_QITNPEA1lo]; exact le_of_not_ge h3m) (by simp [bank_QITNPEA1hi]; exact h3h)
-        (by simp [bank_QITNPEA1lo]; exact le_of_not_ge h4m) (by simp [bank_QITNPEA1hi]; exact h4h)
-          h5l h5h h6l h6h
+        (by simpa [bank_QITNPEA1lo] using le_of_not_ge h3m)
+        (by simpa [bank_QITNPEA1hi] using h3h)
+        (by simpa [bank_QITNPEA1lo] using le_of_not_ge h4m)
+        (by simpa [bank_QITNPEA1hi] using h4h)
+        h5l h5h h6l h6h
       simp only [bankGenMid, show (2 : ℕ) ≠ 1 from by decide, ↓reduceIte] at hq
-      rcases hq with hF | hR; exact Or.inl (by linarith); exact Or.inr hR
+      rcases hq with hF | hR
+      · exact Or.inl (by linarith)
+      · exact Or.inr hR
 
 private def qrLeRat (q : OxI.QR) (num : Int) (den : Nat) : Bool := decide (q.n * den ≤ num * (q.d +
   1))
@@ -280,8 +305,10 @@ private theorem boxOK_of_check {b : CBox6} (h : checkBoxOK b = true) : BoxOK b :
   simp only [checkBoxOK, Bool.and_eq_true, List.all_eq_true] at h
   refine ⟨by have := ratLeQr_sound (by norm_num) h.1.1; norm_num at this; linarith,
           by have := qrLeRat_sound (by norm_num) h.1.2; norm_num at this; linarith,
-          fun i => by have := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1; norm_num
-            at this; linarith,
+          fun i => by
+            have hi := ratLeQr_sound (by norm_num) (h.2 i (List.mem_finRange i)).1
+            norm_num at hi
+            linarith,
           fun i => by exact qrLeRat_sound (by norm_num) (h.2 i (List.mem_finRange i)).2⟩
 
 private def checkPartABox (b : CBox6) (s2 s3 s4 s5 s6 : Bool) : Bool :=
@@ -419,7 +446,7 @@ theorem nliRestGLFVCVK4 : bank_GLFVCVK4 := by
     · -- 0000: M × S^5 (Part E1 inner + Part E2 outer)
       by_cases hin : y2 ≤ 103 / 50 ∧ y3 ≤ 103 / 50 ∧ y4 ≤ 103 / 50 ∧ y5 ≤ 103 / 50 ∧ y6 ≤ 103 / 50
       · rcases CloseW1BPartE.partE1_inner y1 y2 y3 y4 y5 y6 h1l h1h h2l hin.1 h3l hin.2.1 h4l
-        hin.2.2.1 h5l hin.2.2.2.1 h6l hin.2.2.2.2 with hF | hN
+          hin.2.2.1 h5l hin.2.2.2.1 h6l hin.2.2.2.2 with hF | hN
         · exact Or.inl hF
         · exact Or.inr (Or.inl hN)
       · have hout : 103 / 50 ≤ y2 ∨ 103 / 50 ≤ y3 ∨ 103 / 50 ≤ y4 ∨ 103 / 50 ≤ y5 ∨ 103 / 50 ≤ y6 :=

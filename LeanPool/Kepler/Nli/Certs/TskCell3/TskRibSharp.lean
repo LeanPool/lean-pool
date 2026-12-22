@@ -142,8 +142,9 @@ private theorem ribSharp_mono_axis (k : Fin 6) (x : Fin 6 → ℝ) (v : ℝ)
       have heq : z = x := by
         funext i; by_cases hik : i = k
         · subst hik; exact hzk
-        · have := hz i; simp only [b, Function.update_of_ne hik] at this; exact le_antisymm this.2
-          this.1
+        · have hzi := hz i
+          simp only [b, Function.update_of_ne hik] at hzi
+          exact le_antisymm hzi.2 hzi.1
       rw [heq]; linarith)
     (fun z hz _ => Or.inr (Or.inr (ribSharp_deriv_pos k z (hbox_z z hz))))
     b (fun i => by
@@ -172,28 +173,28 @@ theorem nliTskRIBCYXUsharp : bank_TSKAJXYRIBCYXUsharp := by
   let p6 := vec6 y1' y2' y3' y4' y5' y6'
   have s1 : restGamma4F cfgRibSharp p0 ≤ restGamma4F cfgRibSharp p1 := by
     have heq : Function.update p0 0 y1' = p1 := by funext i; fin_cases i <;> rfl
-    rw [← heq]; exact ribSharp_mono_axis 0 p0 y1' (fun i => by fin_cases i <;> simp [p0, vec6] <;>
-      constructor <;> assumption) h1 c1h
+    rw [← heq]; exact ribSharp_mono_axis 0 p0 y1' (fun i => by
+      fin_cases i <;> dsimp only [p0, vec6] <;> constructor <;> assumption) h1 c1h
   have s2 : restGamma4F cfgRibSharp p1 ≤ restGamma4F cfgRibSharp p2 := by
     have heq : Function.update p1 1 y2' = p2 := by funext i; fin_cases i <;> rfl
-    rw [← heq]; exact ribSharp_mono_axis 1 p1 y2' (fun i => by fin_cases i <;> simp [p1, vec6] <;>
-      constructor <;> assumption) h2 c2h
+    rw [← heq]; exact ribSharp_mono_axis 1 p1 y2' (fun i => by
+      fin_cases i <;> dsimp only [p1, vec6] <;> constructor <;> assumption) h2 c2h
   have s3 : restGamma4F cfgRibSharp p2 ≤ restGamma4F cfgRibSharp p3 := by
     have heq : Function.update p2 2 y3' = p3 := by funext i; fin_cases i <;> rfl
-    rw [← heq]; exact ribSharp_mono_axis 2 p2 y3' (fun i => by fin_cases i <;> simp [p2, vec6] <;>
-      constructor <;> assumption) h3 c3h
+    rw [← heq]; exact ribSharp_mono_axis 2 p2 y3' (fun i => by
+      fin_cases i <;> dsimp only [p2, vec6] <;> constructor <;> assumption) h3 c3h
   have s4 : restGamma4F cfgRibSharp p3 ≤ restGamma4F cfgRibSharp p4 := by
     have heq : Function.update p3 3 y4' = p4 := by funext i; fin_cases i <;> rfl
-    rw [← heq]; exact ribSharp_mono_axis 3 p3 y4' (fun i => by fin_cases i <;> simp [p3, vec6] <;>
-      constructor <;> assumption) h4 c4h
+    rw [← heq]; exact ribSharp_mono_axis 3 p3 y4' (fun i => by
+      fin_cases i <;> dsimp only [p3, vec6] <;> constructor <;> assumption) h4 c4h
   have s5 : restGamma4F cfgRibSharp p4 ≤ restGamma4F cfgRibSharp p5 := by
     have heq : Function.update p4 4 y5' = p5 := by funext i; fin_cases i <;> rfl
-    rw [← heq]; exact ribSharp_mono_axis 4 p4 y5' (fun i => by fin_cases i <;> simp [p4, vec6] <;>
-      constructor <;> assumption) h5 c5h
+    rw [← heq]; exact ribSharp_mono_axis 4 p4 y5' (fun i => by
+      fin_cases i <;> dsimp only [p4, vec6] <;> constructor <;> assumption) h5 c5h
   have s6 : restGamma4F cfgRibSharp p5 ≤ restGamma4F cfgRibSharp p6 := by
     have heq : Function.update p5 5 y6' = p6 := by funext i; fin_cases i <;> rfl
-    rw [← heq]; exact ribSharp_mono_axis 5 p5 y6' (fun i => by fin_cases i <;> simp [p5, vec6] <;>
-      constructor <;> assumption) h6 c6h
+    rw [← heq]; exact ribSharp_mono_axis 5 p5 y6' (fun i => by
+      fin_cases i <;> dsimp only [p5, vec6] <;> constructor <;> assumption) h6 c6h
   have hle := le_trans s1 (le_trans s2 (le_trans s3 (le_trans s4 (le_trans s5 s6))))
   simpa only [cfgRibSharp_eq, p0, p6, vec6] using hle
 

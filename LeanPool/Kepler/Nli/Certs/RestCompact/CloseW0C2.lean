@@ -162,9 +162,12 @@ private theorem hdom_123 {a1 a5 a6 : ℝ}
   · exact ⟨by linarith [nb17_two_hminus_bounds.1], by
       rw [h0e]
       exact le_trans ha1h two_hplus_le_sqrt8⟩
-  · have h := hx 1; simp at h; exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
-  · have h := hx 2; simp at h; exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
-  · have h := hx 3; simp at h; exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
+  · have h : 2 ≤ x 1 ∧ x 1 ≤ 2 * hminus := hx 1
+    exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
+  · have h : 2 ≤ x 2 ∧ x 2 ≤ 2 * hminus := hx 2
+    exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
+  · have h : 2 ≤ x 3 ∧ x 3 ≤ 2 * hminus := hx 3
+    exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
   · exact ⟨by linarith [nb17_two_hminus_bounds.1], by rw [h4e]; exact ha5h⟩
   · exact ⟨by linarith [nb17_two_hminus_bounds.1], by rw [h5e]; exact ha6h⟩
 
@@ -213,10 +216,13 @@ private theorem hdom_143 {a1 a3 a6 : ℝ}
   · exact ⟨by linarith [nb17_two_hminus_bounds.1], by
       rw [h0e]
       exact le_trans ha1h two_hplus_le_sqrt8⟩
-  · have h := hx 1; simp at h; exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
+  · have h : 2 ≤ x 1 ∧ x 1 ≤ 2 * hminus := hx 1
+    exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
   · exact ⟨by linarith [nb17_two_hminus_bounds.1], by rw [h2e]; exact ha3h⟩
-  · have h := hx 3; simp at h; exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
-  · have h := hx 4; simp at h; exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
+  · have h : 2 ≤ x 3 ∧ x 3 ≤ 2 * hminus := hx 3
+    exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
+  · have h : 2 ≤ x 4 ∧ x 4 ≤ 2 * hminus := hx 4
+    exact ⟨h.1, le_trans h.2 two_hminus_le_sqrt8⟩
   · exact ⟨by linarith [nb17_two_hminus_bounds.1], by rw [h5e]; exact ha6h⟩
 
 private theorem hlm_143 {b0 b2 b5 : Bool} {a1 a3 a6 : ℝ}
@@ -281,13 +287,19 @@ private theorem band_0011_b1_0 {a1 a2 a3 a4 a5 a6 : ℝ}
       b1_0_p24_f3_box (by decide +kernel)) (boxLmOK_of_bool _ b1_0_p24_f3_box (by decide +kernel))
       (qr_pin2 (b := b1_0_p24_f3_box) (k := 1) (by decide +kernel)) (fun x hfix he1 hl2 hh2 he3 =>
       tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2 qHmLo qHmLo) (hi := vec6 qH0 q2 qHmHi q2 qH0 qH0)
-      (sup := b1_0_p24_f3_box) (by decide +kernel) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 0
-      (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3)
+      (sup := b1_0_p24_f3_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3)
       (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 4 (by decide) (by decide) (by decide)) hb4
       hb5) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 5 (by decide) (by decide) (by decide))
       hb5 hb4))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true true))] b1_0_p23_f4_box b1_0_p23_f4_tree
-      b1_0_p23_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_0_p23_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_0_p23_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b1_0_p23_f4_box
       (by decide +kernel)) (fun x hfix he1 he2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2
       qHmLo qHmLo) (hi := vec6 qH0 q2 q2 qHmHi qH0 qH0) (sup := b1_0_p23_f4_box) (by decide +kernel)
@@ -295,12 +307,17 @@ private theorem band_0011_b1_0 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_2_hm hl3 hh3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide)) hb4) (bnd_of_eq
       (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 true true true true true true))] b1_0_p4_f23_box b1_0_p4_f23_tree
-      b1_0_p4_f23_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b1_0_p4_f23_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b1_0_p4_f23_box (by decide +kernel)) (boxLmOK_of_bool _ b1_0_p4_f23_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl2 hh2 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2
       q2 q2 qHmLo qHmLo) (hi := vec6 qH0 qHmHi qHmHi q2 qH0 qH0) (sup := b1_0_p4_f23_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3)
+      (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
       hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true true)), .deriv 2 (cfgZ 2 (vec6 true true true
       true true true))] b1_0_p2_f34_box b1_0_p2_f34_tree b1_0_p2_f34_ok (by
@@ -312,15 +329,23 @@ private theorem band_0011_b1_0 {a1 a2 a3 a4 a5 a6 : ℝ}
       (boxOK_of_bool b1_0_p2_f34_box (by decide +kernel)) (boxLmOK_of_bool _ b1_0_p2_f34_box
       (by decide +kernel)) (qr_pin2 (b := b1_0_p2_f34_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl2 hh2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2 qHmLo qHmLo) (hi := vec6 qH0
-      q2 qHmHi qHmHi qH0 qH0) (sup := b1_0_p2_f34_box) (by decide +kernel) (bnd_of_or (by simpa
-      [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1)
-      (bnd_2_hm hl2 hh2) (bnd_2_hm hl3 hh3) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 4 (by
-      decide) (by decide) (by decide)) hb4 hb5) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 5
-      (by decide) (by decide) (by decide)) hb5 hb4))
+      q2 qHmHi qHmHi qH0 qH0) (sup := b1_0_p2_f34_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
+      (bnd_2_hm hl2 hh2) (bnd_2_hm hl3 hh3)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 4 (by decide) (by decide) (by decide)) hb4 hb5)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb4))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true true)), .deriv 1 (cfgZ 2 (vec6 true true true
-      true true true))] b1_0_pnone_f234_box b1_0_pnone_f234_tree b1_0_pnone_f234_ok (by intro s hs;
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hs; rcases hs with rfl | rfl; exact Or.inl ⟨3, by decide, rfl⟩; exact Or.inl ⟨1, by
-      decide, rfl⟩) (boxOK_of_bool b1_0_pnone_f234_box (by decide +kernel)) (boxLmOK_of_bool _
+      true true true))] b1_0_pnone_f234_box b1_0_pnone_f234_tree b1_0_pnone_f234_ok (by
+      intro s hs
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
+      rcases hs with rfl | rfl
+      · exact Or.inl ⟨3, by decide, rfl⟩
+      · exact Or.inl ⟨1, by decide, rfl⟩) (boxOK_of_bool b1_0_pnone_f234_box (by decide +kernel))
+      (boxLmOK_of_bool _
       b1_0_pnone_f234_box (by decide +kernel)) (fun x hfix hl1 hh1 hl2 hh2 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2 qHmLo qHmLo) (hi := vec6 qH0 qHmHi qHmHi qHmHi qH0
       qH0) (sup := b1_0_pnone_f234_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by
@@ -355,7 +380,11 @@ private theorem band_0011_b1_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       decide) (by decide) (by decide)) hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide))
       hb5))
     [.deriv 1 (cfgZ 2 (vec6 true true true true true false))] b1_1_p34_f2_box b1_1_p34_f2_tree
-      b1_1_p34_f2_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b1_1_p34_f2_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p34_f2_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p34_f2_box
       (by decide +kernel)) (fun x hfix hl1 hh1 he2 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2
       qHmLo qH0) (hi := vec6 qH0 qHmHi q2 q2 qH0 qS8) (sup := b1_1_p34_f2_box) (by decide +kernel)
@@ -363,7 +392,11 @@ private theorem band_0011_b1_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_eq2 he3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide)) hb4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 2 (cfgZ 2 (vec6 true true true true true false))] b1_1_p24_f3_box b1_1_p24_f3_tree
-      b1_1_p24_f3_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨2, by decide, rfl⟩)
+      b1_1_p24_f3_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨2, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p24_f3_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p24_f3_box
       (by decide +kernel)) (fun x hfix he1 hl2 hh2 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2
       qHmLo qH0) (hi := vec6 qH0 q2 qHmHi q2 qH0 qS8) (sup := b1_1_p24_f3_box) (by decide +kernel)
@@ -371,7 +404,11 @@ private theorem band_0011_b1_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_eq2 he3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide)) hb4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true false))] b1_1_p23_f4_box b1_1_p23_f4_tree
-      b1_1_p23_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_1_p23_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p23_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p23_f4_box
       (by decide +kernel)) (fun x hfix he1 he2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2
       qHmLo qH0) (hi := vec6 qH0 q2 q2 qHmHi qH0 qS8) (sup := b1_1_p23_f4_box) (by decide +kernel)
@@ -379,23 +416,37 @@ private theorem band_0011_b1_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_2_hm hl3 hh3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide)) hb4) (bnd_of_eq
       (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 true true true true true false))] b1_1_p4_f23_box b1_1_p4_f23_tree
-      b1_1_p4_f23_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b1_1_p4_f23_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p4_f23_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p4_f23_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl2 hh2 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2
       q2 q2 qHmLo qH0) (hi := vec6 qH0 qHmHi qHmHi q2 qH0 qS8) (sup := b1_1_p4_f23_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3)
+      (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
       hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true false))] b1_1_p3_f24_box b1_1_p3_f24_tree
-      b1_1_p3_f24_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_1_p3_f24_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p3_f24_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p3_f24_box
       (by decide +kernel)) (fun x hfix hl1 hh1 he2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2
       q2 q2 qHmLo qH0) (hi := vec6 qH0 qHmHi q2 qHmHi qH0 qS8) (sup := b1_1_p3_f24_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_eq2 he2) (bnd_2_hm hl3 hh3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_eq2 he2) (bnd_2_hm hl3 hh3)
+      (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
       hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true false))] b1_1_p2_f34_box b1_1_p2_f34_tree
-      b1_1_p2_f34_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_1_p2_f34_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p2_f34_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p2_f34_box
       (by decide +kernel)) (fun x hfix he1 hl2 hh2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2
       q2 q2 qHmLo qH0) (hi := vec6 qH0 q2 qHmHi qHmHi qH0 qS8) (sup := b1_1_p2_f34_box)
@@ -403,8 +454,12 @@ private theorem band_0011_b1_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_2_hm hl2 hh2) (bnd_2_hm hl3 hh3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
       hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true false))] b1_1_pnone_f234_box
-      b1_1_pnone_f234_tree b1_1_pnone_f234_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3,
-      by decide, rfl⟩) (boxOK_of_bool b1_1_pnone_f234_box (by decide +kernel)) (boxLmOK_of_bool _
+      b1_1_pnone_f234_tree b1_1_pnone_f234_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩) (boxOK_of_bool b1_1_pnone_f234_box (by decide +kernel))
+        (boxLmOK_of_bool _
       b1_1_pnone_f234_box (by decide +kernel)) (fun x hfix hl1 hh1 hl2 hh2 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2 qHmLo qH0) (hi := vec6 qH0 qHmHi qHmHi qHmHi qH0
       qS8) (sup := b1_1_pnone_f234_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by
@@ -440,17 +495,28 @@ private theorem band_0011_b1_2 {a1 a2 a3 a4 a5 a6 : ℝ}
       decide) (by decide) (by decide)) hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide))
       hb5))
     [.deriv 2 (cfgZ 2 (vec6 true true true true false false))] b1_2_p24_f3_box b1_2_p24_f3_tree
-      b1_2_p24_f3_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨2, by decide, rfl⟩)
+      b1_2_p24_f3_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨2, by decide, rfl⟩)
       (boxOK_of_bool b1_2_p24_f3_box (by decide +kernel)) (boxLmOK_of_bool _ b1_2_p24_f3_box
       (by decide +kernel)) (qr_pin2 (b := b1_2_p24_f3_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl2 hh2 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2 qH0 qH0) (hi := vec6 qH0 q2
-      qHmHi q2 qS8 qS8) (sup := b1_2_p24_f3_box) (by decide +kernel) (bnd_of_or (by
-        simpa [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1) (bnd_2_hm hl2
-      hh2) (bnd_eq2 he3) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 4 (by decide) (by decide)
-      (by decide)) hb4 hb5) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 5 (by decide) (by
-      decide) (by decide)) hb5 hb4))
+      qHmHi q2 qS8 qS8) (sup := b1_2_p24_f3_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 4 (by decide) (by decide) (by decide)) hb4 hb5)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb4))
     [.deriv 3 (cfgZ 2 (vec6 true true true true false false))] b1_2_p23_f4_box b1_2_p23_f4_tree
-      b1_2_p23_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_2_p23_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_2_p23_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b1_2_p23_f4_box
       (by decide +kernel)) (fun x hfix he1 he2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2
       qH0 qH0) (hi := vec6 qH0 q2 q2 qHmHi qS8 qS8) (sup := b1_2_p23_f4_box) (by decide +kernel)
@@ -458,26 +524,43 @@ private theorem band_0011_b1_2 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_2_hm hl3 hh3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide)) hb4) (bnd_of_eq
       (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 true true true true false false))] b1_2_p4_f23_box b1_2_p4_f23_tree
-      b1_2_p4_f23_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b1_2_p4_f23_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b1_2_p4_f23_box (by decide +kernel)) (boxLmOK_of_bool _ b1_2_p4_f23_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl2 hh2 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2
       q2 q2 qH0 qH0) (hi := vec6 qH0 qHmHi qHmHi q2 qS8 qS8) (sup := b1_2_p4_f23_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3)
+      (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
       hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 2 (cfgZ 2 (vec6 true true true true false false))] b1_2_p2_f34_box b1_2_p2_f34_tree
-      b1_2_p2_f34_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨2, by decide, rfl⟩)
+      b1_2_p2_f34_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨2, by decide, rfl⟩)
       (boxOK_of_bool b1_2_p2_f34_box (by decide +kernel)) (boxLmOK_of_bool _ b1_2_p2_f34_box
       (by decide +kernel)) (qr_pin2 (b := b1_2_p2_f34_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl2 hh2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2 qH0 qH0) (hi := vec6 qH0 q2
-      qHmHi qHmHi qS8 qS8) (sup := b1_2_p2_f34_box) (by decide +kernel) (bnd_of_or (by simpa
-      [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1)
-      (bnd_2_hm hl2 hh2) (bnd_2_hm hl3 hh3) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 4 (by
-      decide) (by decide) (by decide)) hb4 hb5) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 5
-      (by decide) (by decide) (by decide)) hb5 hb4))
+      qHmHi qHmHi qS8 qS8) (sup := b1_2_p2_f34_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
+      (bnd_2_hm hl2 hh2) (bnd_2_hm hl3 hh3)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 4 (by decide) (by decide) (by decide)) hb4 hb5)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb4))
     [.deriv 1 (cfgZ 2 (vec6 true true true true false false))] b1_2_pnone_f234_box
-      b1_2_pnone_f234_tree b1_2_pnone_f234_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1,
-      by decide, rfl⟩) (boxOK_of_bool b1_2_pnone_f234_box (by decide +kernel)) (boxLmOK_of_bool _
+      b1_2_pnone_f234_tree b1_2_pnone_f234_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩) (boxOK_of_bool b1_2_pnone_f234_box (by decide +kernel))
+        (boxLmOK_of_bool _
       b1_2_pnone_f234_box (by decide +kernel)) (fun x hfix hl1 hh1 hl2 hh2 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qHmLo q2 q2 q2 qH0 qH0) (hi := vec6 qH0 qHmHi qHmHi qHmHi qS8 qS8)
       (sup := b1_2_pnone_f234_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide)
@@ -513,17 +596,28 @@ private theorem band_0011_b0_0 {a1 a2 a3 a4 a5 a6 : ℝ}
       decide) (by decide) (by decide)) hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide))
       hb5))
     [.deriv 2 (cfgZ 2 (vec6 false true true true true true))] b0_0_p24_f3_box b0_0_p24_f3_tree
-      b0_0_p24_f3_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨2, by decide, rfl⟩)
+      b0_0_p24_f3_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨2, by decide, rfl⟩)
       (boxOK_of_bool b0_0_p24_f3_box (by decide +kernel)) (boxLmOK_of_bool _ b0_0_p24_f3_box
       (by decide +kernel)) (qr_pin2 (b := b0_0_p24_f3_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl2 hh2 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2 q2 q2 qHmLo qHmLo) (hi := vec6 qHp q2
-      qHmHi q2 qH0 qH0) (sup := b0_0_p24_f3_box) (by decide +kernel) (bnd_of_or (by
-        simpa [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1) (bnd_2_hm hl2
-      hh2) (bnd_eq2 he3) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 4 (by decide) (by decide)
-      (by decide)) hb4 hb5) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 5 (by decide) (by
-      decide) (by decide)) hb5 hb4))
+      qHmHi q2 qH0 qH0) (sup := b0_0_p24_f3_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 4 (by decide) (by decide) (by decide)) hb4 hb5)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb4))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true true))] b0_0_p23_f4_box b0_0_p23_f4_tree
-      b0_0_p23_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_0_p23_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_0_p23_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b0_0_p23_f4_box
       (by decide +kernel)) (fun x hfix he1 he2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2 q2 q2
       qHmLo qHmLo) (hi := vec6 qHp q2 q2 qHmHi qH0 qH0) (sup := b0_0_p23_f4_box) (by decide +kernel)
@@ -531,26 +625,43 @@ private theorem band_0011_b0_0 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_2_hm hl3 hh3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide)) hb4) (bnd_of_eq
       (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 false true true true true true))] b0_0_p4_f23_box b0_0_p4_f23_tree
-      b0_0_p4_f23_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b0_0_p4_f23_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b0_0_p4_f23_box (by decide +kernel)) (boxLmOK_of_bool _ b0_0_p4_f23_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl2 hh2 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2 q2
       q2 qHmLo qHmLo) (hi := vec6 qHp qHmHi qHmHi q2 qH0 qH0) (sup := b0_0_p4_f23_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3)
+      (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
       hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 2 (cfgZ 2 (vec6 false true true true true true))] b0_0_p2_f34_box b0_0_p2_f34_tree
-      b0_0_p2_f34_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨2, by decide, rfl⟩)
+      b0_0_p2_f34_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨2, by decide, rfl⟩)
       (boxOK_of_bool b0_0_p2_f34_box (by decide +kernel)) (boxLmOK_of_bool _ b0_0_p2_f34_box
       (by decide +kernel)) (qr_pin2 (b := b0_0_p2_f34_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl2 hh2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2 q2 q2 qHmLo qHmLo) (hi := vec6 qHp
-      q2 qHmHi qHmHi qH0 qH0) (sup := b0_0_p2_f34_box) (by decide +kernel) (bnd_of_or (by simpa
-      [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1)
-      (bnd_2_hm hl2 hh2) (bnd_2_hm hl3 hh3) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 4 (by
-      decide) (by decide) (by decide)) hb4 hb5) (bnd_of_or (by simpa [cOxIdx1, vec6] using hfix 5
-      (by decide) (by decide) (by decide)) hb5 hb4))
+      q2 qHmHi qHmHi qH0 qH0) (sup := b0_0_p2_f34_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
+      (bnd_2_hm hl2 hh2) (bnd_2_hm hl3 hh3)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 4 (by decide) (by decide) (by decide)) hb4 hb5)
+        (bnd_of_or (by
+          simpa [cOxIdx1, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb4))
     [.deriv 1 (cfgZ 2 (vec6 false true true true true true))] b0_0_pnone_f234_box
-      b0_0_pnone_f234_tree b0_0_pnone_f234_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1,
-      by decide, rfl⟩) (boxOK_of_bool b0_0_pnone_f234_box (by decide +kernel)) (boxLmOK_of_bool _
+      b0_0_pnone_f234_tree b0_0_pnone_f234_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩) (boxOK_of_bool b0_0_pnone_f234_box (by decide +kernel))
+        (boxLmOK_of_bool _
       b0_0_pnone_f234_box (by decide +kernel)) (fun x hfix hl1 hh1 hl2 hh2 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qH0 q2 q2 q2 qHmLo qHmLo) (hi := vec6 qHp qHmHi qHmHi qHmHi qH0
       qH0) (sup := b0_0_pnone_f234_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by
@@ -585,7 +696,11 @@ private theorem band_0011_b0_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       decide) (by decide) (by decide)) hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide))
       hb5))
     [.deriv 1 (cfgZ 2 (vec6 false true true true true false))] b0_1_p34_f2_box b0_1_p34_f2_tree
-      b0_1_p34_f2_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b0_1_p34_f2_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p34_f2_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p34_f2_box
       (by decide +kernel)) (fun x hfix hl1 hh1 he2 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2 q2 q2
       qHmLo qH0) (hi := vec6 qHp qHmHi q2 q2 qH0 qS8) (sup := b0_1_p34_f2_box) (by decide +kernel)
@@ -593,7 +708,11 @@ private theorem band_0011_b0_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_eq2 he3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide)) hb4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 2 (cfgZ 2 (vec6 false true true true true false))] b0_1_p24_f3_box b0_1_p24_f3_tree
-      b0_1_p24_f3_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨2, by decide, rfl⟩)
+      b0_1_p24_f3_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨2, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p24_f3_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p24_f3_box
       (by decide +kernel)) (fun x hfix he1 hl2 hh2 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2 q2 q2
       qHmLo qH0) (hi := vec6 qHp q2 qHmHi q2 qH0 qS8) (sup := b0_1_p24_f3_box) (by decide +kernel)
@@ -601,7 +720,11 @@ private theorem band_0011_b0_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_eq2 he3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide)) hb4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true false))] b0_1_p23_f4_box b0_1_p23_f4_tree
-      b0_1_p23_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_1_p23_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p23_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p23_f4_box
       (by decide +kernel)) (fun x hfix he1 he2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2 q2 q2
       qHmLo qH0) (hi := vec6 qHp q2 q2 qHmHi qH0 qS8) (sup := b0_1_p23_f4_box) (by decide +kernel)
@@ -609,23 +732,37 @@ private theorem band_0011_b0_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_2_hm hl3 hh3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide)) hb4) (bnd_of_eq
       (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 2 (cfgZ 2 (vec6 false true true true true false))] b0_1_p4_f23_box b0_1_p4_f23_tree
-      b0_1_p4_f23_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨2, by decide, rfl⟩)
+      b0_1_p4_f23_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨2, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p4_f23_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p4_f23_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl2 hh2 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2 q2
       q2 qHmLo qH0) (hi := vec6 qHp qHmHi qHmHi q2 qH0 qS8) (sup := b0_1_p4_f23_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_2_hm hl2 hh2) (bnd_eq2 he3)
+      (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
       hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true false))] b0_1_p3_f24_box b0_1_p3_f24_tree
-      b0_1_p3_f24_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_1_p3_f24_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p3_f24_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p3_f24_box
       (by decide +kernel)) (fun x hfix hl1 hh1 he2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2 q2
       q2 qHmLo qH0) (hi := vec6 qHp qHmHi q2 qHmHi qH0 qS8) (sup := b0_1_p3_f24_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_eq2 he2) (bnd_2_hm hl3 hh3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_eq2 he2) (bnd_2_hm hl3 hh3)
+      (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
       hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true false))] b0_1_p2_f34_box b0_1_p2_f34_tree
-      b0_1_p2_f34_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_1_p2_f34_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p2_f34_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p2_f34_box
       (by decide +kernel)) (fun x hfix he1 hl2 hh2 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2 q2
       q2 qHmLo qH0) (hi := vec6 qHp q2 qHmHi qHmHi qH0 qS8) (sup := b0_1_p2_f34_box)
@@ -633,8 +770,12 @@ private theorem band_0011_b0_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (bnd_2_hm hl2 hh2) (bnd_2_hm hl3 hh3) (bnd_of_eq (hfix 4 (by decide) (by decide) (by decide))
       hb4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 2 (cfgZ 2 (vec6 false true true true true false))] b0_1_pnone_f234_box
-      b0_1_pnone_f234_tree b0_1_pnone_f234_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨2,
-      by decide, rfl⟩) (boxOK_of_bool b0_1_pnone_f234_box (by decide +kernel)) (boxLmOK_of_bool _
+      b0_1_pnone_f234_tree b0_1_pnone_f234_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨2, by decide, rfl⟩) (boxOK_of_bool b0_1_pnone_f234_box (by decide +kernel))
+        (boxLmOK_of_bool _
       b0_1_pnone_f234_box (by decide +kernel)) (fun x hfix hl1 hh1 hl2 hh2 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qH0 q2 q2 q2 qHmLo qH0) (hi := vec6 qHp qHmHi qHmHi qHmHi qH0 qS8)
       (sup := b0_1_pnone_f234_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide)
@@ -702,7 +843,7 @@ theorem nliRestZTGIJCF4_0_0_1_1 : bank_ZTGIJCF4_0_0_1_1 := by
           ha5h ha6l ha6h ha1 ha5 ha6)
         · exact hdone true true false (band_0011_b1_1 ha1l ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l
           ha5h ha6l ha6h ha1 ha5 (le_of_not_ge ha6))
-      · have ha6 : 2 * h0 ≤ a6 := by rcases hord with h | h; exact absurd h ha5; exact h
+      · have ha6 : 2 * h0 ≤ a6 := hord.elim (fun h => absurd h ha5) id
         exact hdone true false false (band_0011_b1_2 ha1l ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l
           ha5h ha6l ha6h ha1 (le_of_not_ge ha5) ha6)
     · by_cases ha5 : a5 ≤ 2 * h0
@@ -711,7 +852,7 @@ theorem nliRestZTGIJCF4_0_0_1_1 : bank_ZTGIJCF4_0_0_1_1 := by
           ha5h ha6l ha6h (le_of_not_ge ha1) ha5 ha6)
         · exact hdone false true false (band_0011_b0_1 ha1l ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l
           ha5h ha6l ha6h (le_of_not_ge ha1) ha5 (le_of_not_ge ha6))
-      · have ha6 : 2 * h0 ≤ a6 := by rcases hord with h | h; exact absurd h ha5; exact h
+      · have ha6 : 2 * h0 ≤ a6 := hord.elim (fun h => absurd h ha5) id
         exact Or.inr (band_0011_b0_2 ha1l ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l ha5h ha6l ha6h
           (le_of_not_ge ha1) (le_of_not_ge ha5) ha6)
   by_cases hord : y5 ≤ 2 * h0 ∨ 2 * h0 ≤ y6
@@ -754,17 +895,30 @@ private theorem band_1001_b1_0 {a1 a2 a3 a4 a5 a6 : ℝ}
       decide)) hb2) (bnd_eq2 he3) (bnd_eq2 he4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by
       decide)) hb5))
     [.deriv 4 (cfgZ 2 (vec6 true true true true true true))] b1_0_p24_f5_box b1_0_p24_f5_tree
-      b1_0_p24_f5_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨4, by decide, rfl⟩)
+      b1_0_p24_f5_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨4, by decide, rfl⟩)
       (boxOK_of_bool b1_0_p24_f5_box (by decide +kernel)) (boxLmOK_of_bool _ b1_0_p24_f5_box
       (by decide +kernel)) (qr_pin2 (b := b1_0_p24_f5_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 qHmLo q2 q2 qHmLo) (hi := vec6 qH0 q2
-      qH0 q2 qHmHi qH0) (sup := b1_0_p24_f5_box) (by decide +kernel) (bnd_of_or (by
-        simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1) (bnd_of_or (by
-        simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2 hb5) (bnd_eq2 he3)
-      (bnd_2_hm hl4 hh4) (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide)
-      (by decide)) hb5 hb2))
+      qH0 q2 qHmHi qH0) (sup := b1_0_p24_f5_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2 hb5)
+          (bnd_eq2 he3)
+      (bnd_2_hm hl4 hh4)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb2))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true true))] b1_0_p25_f4_box b1_0_p25_f4_tree
-      b1_0_p25_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_0_p25_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_0_p25_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b1_0_p25_f4_box
       (by decide +kernel)) (fun x hfix he1 he4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 qHmLo
       q2 q2 qHmLo) (hi := vec6 qH0 q2 qH0 qHmHi q2 qH0) (sup := b1_0_p25_f4_box) (by decide +kernel)
@@ -772,27 +926,42 @@ private theorem band_1001_b1_0 {a1 a2 a3 a4 a5 a6 : ℝ}
       (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3) (bnd_eq2 he4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 true true true true true true))] b1_0_p4_f25_box b1_0_p4_f25_tree
-      b1_0_p4_f25_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b1_0_p4_f25_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b1_0_p4_f25_box (by decide +kernel)) (boxLmOK_of_bool _ b1_0_p4_f25_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2
       qHmLo q2 q2 qHmLo) (hi := vec6 qH0 qHmHi qH0 q2 qHmHi qH0) (sup := b1_0_p4_f25_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3) (bnd_2_hm hl4
-      hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3)
+      (bnd_2_hm hl4 hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true true))] b1_0_p2_f45_box b1_0_p2_f45_tree
-      b1_0_p2_f45_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_0_p2_f45_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_0_p2_f45_box (by decide +kernel)) (boxLmOK_of_bool _ b1_0_p2_f45_box
       (by decide +kernel)) (qr_pin2 (b := b1_0_p2_f45_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl4 hh4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 qHmLo q2 q2 qHmLo) (hi := vec6 qH0
-      q2 qH0 qHmHi qHmHi qH0) (sup := b1_0_p2_f45_box) (by decide +kernel) (bnd_of_or (by simpa
-      [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1)
+      q2 qH0 qHmHi qHmHi qH0) (sup := b1_0_p2_f45_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
       (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2
-      hb5) (bnd_2_hm hl3 hh3) (bnd_2_hm hl4 hh4) (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 5
-      (by decide) (by decide) (by decide)) hb5 hb2))
+      hb5) (bnd_2_hm hl3 hh3) (bnd_2_hm hl4 hh4)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb2))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true true)), .deriv 1 (cfgZ 2 (vec6 true true true
-      true true true))] b1_0_pnone_f245_box b1_0_pnone_f245_tree b1_0_pnone_f245_ok (by intro s hs;
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hs; rcases hs with rfl | rfl; exact Or.inl ⟨3, by decide, rfl⟩; exact Or.inl ⟨1, by
-      decide, rfl⟩) (boxOK_of_bool b1_0_pnone_f245_box (by decide +kernel)) (boxLmOK_of_bool _
+      true true true))] b1_0_pnone_f245_box b1_0_pnone_f245_tree b1_0_pnone_f245_ok (by
+      intro s hs
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
+      rcases hs with rfl | rfl
+      · exact Or.inl ⟨3, by decide, rfl⟩
+      · exact Or.inl ⟨1, by decide, rfl⟩) (boxOK_of_bool b1_0_pnone_f245_box (by decide +kernel))
+      (boxLmOK_of_bool _
       b1_0_pnone_f245_box (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qHmLo q2 qHmLo q2 q2 qHmLo) (hi := vec6 qH0 qHmHi qH0 qHmHi qHmHi
       qH0) (sup := b1_0_pnone_f245_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by
@@ -827,7 +996,11 @@ private theorem band_1001_b1_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       decide)) hb2) (bnd_eq2 he3) (bnd_eq2 he4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by
       decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 true true true true true false))] b1_1_p45_f2_box b1_1_p45_f2_tree
-      b1_1_p45_f2_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b1_1_p45_f2_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p45_f2_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p45_f2_box
       (by decide +kernel)) (fun x hfix hl1 hh1 he4 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 qHmLo
       q2 q2 qH0) (hi := vec6 qH0 qHmHi qH0 q2 q2 qS8) (sup := b1_1_p45_f2_box) (by decide +kernel)
@@ -835,7 +1008,11 @@ private theorem band_1001_b1_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3) (bnd_eq2 he4) (bnd_of_eq (hfix
       5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 4 (cfgZ 2 (vec6 true true true true true false))] b1_1_p24_f5_box b1_1_p24_f5_tree
-      b1_1_p24_f5_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨4, by decide, rfl⟩)
+      b1_1_p24_f5_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨4, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p24_f5_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p24_f5_box
       (by decide +kernel)) (fun x hfix he1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 qHmLo
       q2 q2 qH0) (hi := vec6 qH0 q2 qH0 q2 qHmHi qS8) (sup := b1_1_p24_f5_box) (by decide +kernel)
@@ -843,7 +1020,11 @@ private theorem band_1001_b1_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3) (bnd_2_hm hl4 hh4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true false))] b1_1_p25_f4_box b1_1_p25_f4_tree
-      b1_1_p25_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_1_p25_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p25_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p25_f4_box
       (by decide +kernel)) (fun x hfix he1 he4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 qHmLo
       q2 q2 qH0) (hi := vec6 qH0 q2 qH0 qHmHi q2 qS8) (sup := b1_1_p25_f4_box) (by decide +kernel)
@@ -851,13 +1032,17 @@ private theorem band_1001_b1_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3) (bnd_eq2 he4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 true true true true true false))] b1_1_p4_f25_box b1_1_p4_f25_tree
-      b1_1_p4_f25_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b1_1_p4_f25_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p4_f25_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p4_f25_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2
       qHmLo q2 q2 qH0) (hi := vec6 qH0 qHmHi qH0 q2 qHmHi qS8) (sup := b1_1_p4_f25_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3) (bnd_2_hm hl4
-      hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3)
+      (bnd_2_hm hl4 hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 true true true true true false)), .deriv 3 (cfgZ 2 (vec6 true true true
       true true false))] b1_1_p5_f24_box b1_1_p5_f24_tree b1_1_p5_f24_ok (by
       intro s hs
@@ -868,21 +1053,30 @@ private theorem band_1001_b1_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (boxOK_of_bool b1_1_p5_f24_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p5_f24_box
       (by decide +kernel)) (fun x hfix hl1 hh1 he4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2
       qHmLo q2 q2 qH0) (hi := vec6 qH0 qHmHi qH0 qHmHi q2 qS8) (sup := b1_1_p5_f24_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3) (bnd_eq2
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2)
+      (bnd_2_hm hl3 hh3) (bnd_eq2
       he4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 true true true true true false))] b1_1_p2_f45_box b1_1_p2_f45_tree
-      b1_1_p2_f45_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_1_p2_f45_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_1_p2_f45_box (by decide +kernel)) (boxLmOK_of_bool _ b1_1_p2_f45_box
       (by decide +kernel)) (fun x hfix he1 hl4 hh4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2
       qHmLo q2 q2 qH0) (hi := vec6 qH0 q2 qH0 qHmHi qHmHi qS8) (sup := b1_1_p2_f45_box)
       (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_eq2 he1)
-      (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3) (bnd_2_hm hl4
-      hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
+      (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3)
+      (bnd_2_hm hl4 hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 true true true true true false)), .deriv 3 (cfgZ 2 (vec6 true true true
-      true true false))] b1_1_pnone_f245_box b1_1_pnone_f245_tree b1_1_pnone_f245_ok (by intro s hs;
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hs; rcases hs with rfl | rfl; exact Or.inl ⟨1, by decide, rfl⟩; exact Or.inl ⟨3, by
-      decide, rfl⟩) (boxOK_of_bool b1_1_pnone_f245_box (by decide +kernel)) (boxLmOK_of_bool _
+      true true false))] b1_1_pnone_f245_box b1_1_pnone_f245_tree b1_1_pnone_f245_ok (by
+      intro s hs
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
+      rcases hs with rfl | rfl
+      · exact Or.inl ⟨1, by decide, rfl⟩
+      · exact Or.inl ⟨3, by decide, rfl⟩) (boxOK_of_bool b1_1_pnone_f245_box (by decide +kernel))
+      (boxLmOK_of_bool _
       b1_1_pnone_f245_box (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qHmLo q2 qHmLo q2 q2 qH0) (hi := vec6 qH0 qHmHi qH0 qHmHi qHmHi
       qS8) (sup := b1_1_pnone_f245_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by
@@ -918,17 +1112,30 @@ private theorem band_1001_b1_2 {a1 a2 a3 a4 a5 a6 : ℝ}
       decide)) hb2) (bnd_eq2 he3) (bnd_eq2 he4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by
       decide)) hb5))
     [.deriv 4 (cfgZ 2 (vec6 true true false true true false))] b1_2_p24_f5_box b1_2_p24_f5_tree
-      b1_2_p24_f5_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨4, by decide, rfl⟩)
+      b1_2_p24_f5_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨4, by decide, rfl⟩)
       (boxOK_of_bool b1_2_p24_f5_box (by decide +kernel)) (boxLmOK_of_bool _ b1_2_p24_f5_box
       (by decide +kernel)) (qr_pin2 (b := b1_2_p24_f5_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 qH0 q2 q2 qH0) (hi := vec6 qH0 q2 qS8
-      q2 qHmHi qS8) (sup := b1_2_p24_f5_box) (by decide +kernel) (bnd_of_or (by
-        simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1) (bnd_of_or (by
-        simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2 hb5) (bnd_eq2 he3)
-      (bnd_2_hm hl4 hh4) (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide)
-      (by decide)) hb5 hb2))
+      q2 qHmHi qS8) (sup := b1_2_p24_f5_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2 hb5)
+          (bnd_eq2 he3)
+      (bnd_2_hm hl4 hh4)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb2))
     [.deriv 3 (cfgZ 2 (vec6 true true false true true false))] b1_2_p25_f4_box b1_2_p25_f4_tree
-      b1_2_p25_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_2_p25_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_2_p25_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b1_2_p25_f4_box
       (by decide +kernel)) (fun x hfix he1 he4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 qH0
       q2 q2 qH0) (hi := vec6 qH0 q2 qS8 qHmHi q2 qS8) (sup := b1_2_p25_f4_box) (by decide +kernel)
@@ -936,26 +1143,41 @@ private theorem band_1001_b1_2 {a1 a2 a3 a4 a5 a6 : ℝ}
       (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3) (bnd_eq2 he4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 true true false true true false))] b1_2_p4_f25_box b1_2_p4_f25_tree
-      b1_2_p4_f25_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b1_2_p4_f25_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b1_2_p4_f25_box (by decide +kernel)) (boxLmOK_of_bool _ b1_2_p4_f25_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qHmLo q2
       qH0 q2 q2 qH0) (hi := vec6 qH0 qHmHi qS8 q2 qHmHi qS8) (sup := b1_2_p4_f25_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3) (bnd_2_hm hl4
-      hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3)
+      (bnd_2_hm hl4 hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 true true false true true false))] b1_2_p2_f45_box b1_2_p2_f45_tree
-      b1_2_p2_f45_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b1_2_p2_f45_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b1_2_p2_f45_box (by decide +kernel)) (boxLmOK_of_bool _ b1_2_p2_f45_box
       (by decide +kernel)) (qr_pin2 (b := b1_2_p2_f45_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl4 hh4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qHmLo q2 qH0 q2 q2 qH0) (hi := vec6 qH0 q2
-      qS8 qHmHi qHmHi qS8) (sup := b1_2_p2_f45_box) (by decide +kernel) (bnd_of_or (by simpa
-      [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1)
+      qS8 qHmHi qHmHi qS8) (sup := b1_2_p2_f45_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
       (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2
-      hb5) (bnd_2_hm hl3 hh3) (bnd_2_hm hl4 hh4) (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 5
-      (by decide) (by decide) (by decide)) hb5 hb2))
+      hb5) (bnd_2_hm hl3 hh3) (bnd_2_hm hl4 hh4)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb2))
     [.deriv 1 (cfgZ 2 (vec6 true true false true true false))] b1_2_pnone_f245_box
-      b1_2_pnone_f245_tree b1_2_pnone_f245_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1,
-      by decide, rfl⟩) (boxOK_of_bool b1_2_pnone_f245_box (by decide +kernel)) (boxLmOK_of_bool _
+      b1_2_pnone_f245_tree b1_2_pnone_f245_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩) (boxOK_of_bool b1_2_pnone_f245_box (by decide +kernel))
+        (boxLmOK_of_bool _
       b1_2_pnone_f245_box (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qHmLo q2 qH0 q2 q2 qH0) (hi := vec6 qH0 qHmHi qS8 qHmHi qHmHi qS8)
       (sup := b1_2_pnone_f245_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide)
@@ -991,17 +1213,30 @@ private theorem band_1001_b0_0 {a1 a2 a3 a4 a5 a6 : ℝ}
       decide)) hb2) (bnd_eq2 he3) (bnd_eq2 he4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by
       decide)) hb5))
     [.deriv 4 (cfgZ 2 (vec6 false true true true true true))] b0_0_p24_f5_box b0_0_p24_f5_tree
-      b0_0_p24_f5_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨4, by decide, rfl⟩)
+      b0_0_p24_f5_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨4, by decide, rfl⟩)
       (boxOK_of_bool b0_0_p24_f5_box (by decide +kernel)) (boxLmOK_of_bool _ b0_0_p24_f5_box
       (by decide +kernel)) (qr_pin2 (b := b0_0_p24_f5_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2 qHmLo q2 q2 qHmLo) (hi := vec6 qHp q2
-      qH0 q2 qHmHi qH0) (sup := b0_0_p24_f5_box) (by decide +kernel) (bnd_of_or (by
-        simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1) (bnd_of_or (by
-        simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2 hb5) (bnd_eq2 he3)
-      (bnd_2_hm hl4 hh4) (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide)
-      (by decide)) hb5 hb2))
+      qH0 q2 qHmHi qH0) (sup := b0_0_p24_f5_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2 hb5)
+          (bnd_eq2 he3)
+      (bnd_2_hm hl4 hh4)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb2))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true true))] b0_0_p25_f4_box b0_0_p25_f4_tree
-      b0_0_p25_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_0_p25_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_0_p25_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b0_0_p25_f4_box
       (by decide +kernel)) (fun x hfix he1 he4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2 qHmLo
       q2 q2 qHmLo) (hi := vec6 qHp q2 qH0 qHmHi q2 qH0) (sup := b0_0_p25_f4_box) (by decide +kernel)
@@ -1009,26 +1244,41 @@ private theorem band_1001_b0_0 {a1 a2 a3 a4 a5 a6 : ℝ}
       (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3) (bnd_eq2 he4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 false true true true true true))] b0_0_p4_f25_box b0_0_p4_f25_tree
-      b0_0_p4_f25_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b0_0_p4_f25_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b0_0_p4_f25_box (by decide +kernel)) (boxLmOK_of_bool _ b0_0_p4_f25_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2
       qHmLo q2 q2 qHmLo) (hi := vec6 qHp qHmHi qH0 q2 qHmHi qH0) (sup := b0_0_p4_f25_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3) (bnd_2_hm hl4
-      hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3)
+      (bnd_2_hm hl4 hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true true))] b0_0_p2_f45_box b0_0_p2_f45_tree
-      b0_0_p2_f45_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_0_p2_f45_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_0_p2_f45_box (by decide +kernel)) (boxLmOK_of_bool _ b0_0_p2_f45_box
       (by decide +kernel)) (qr_pin2 (b := b0_0_p2_f45_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl4 hh4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2 qHmLo q2 q2 qHmLo) (hi := vec6 qHp
-      q2 qH0 qHmHi qHmHi qH0) (sup := b0_0_p2_f45_box) (by decide +kernel) (bnd_of_or (by simpa
-      [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1)
+      q2 qH0 qHmHi qHmHi qH0) (sup := b0_0_p2_f45_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
       (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2
-      hb5) (bnd_2_hm hl3 hh3) (bnd_2_hm hl4 hh4) (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 5
-      (by decide) (by decide) (by decide)) hb5 hb2))
+      hb5) (bnd_2_hm hl3 hh3) (bnd_2_hm hl4 hh4)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb2))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true true))] b0_0_pnone_f245_box
-      b0_0_pnone_f245_tree b0_0_pnone_f245_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3,
-      by decide, rfl⟩) (boxOK_of_bool b0_0_pnone_f245_box (by decide +kernel)) (boxLmOK_of_bool _
+      b0_0_pnone_f245_tree b0_0_pnone_f245_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩) (boxOK_of_bool b0_0_pnone_f245_box (by decide +kernel))
+        (boxLmOK_of_bool _
       b0_0_pnone_f245_box (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qH0 q2 qHmLo q2 q2 qHmLo) (hi := vec6 qHp qHmHi qH0 qHmHi qHmHi
       qH0) (sup := b0_0_pnone_f245_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by
@@ -1063,7 +1313,11 @@ private theorem band_1001_b0_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       decide)) hb2) (bnd_eq2 he3) (bnd_eq2 he4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by
       decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 false true true true true false))] b0_1_p45_f2_box b0_1_p45_f2_tree
-      b0_1_p45_f2_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b0_1_p45_f2_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p45_f2_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p45_f2_box
       (by decide +kernel)) (fun x hfix hl1 hh1 he4 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2 qHmLo
       q2 q2 qH0) (hi := vec6 qHp qHmHi qH0 q2 q2 qS8) (sup := b0_1_p45_f2_box) (by decide +kernel)
@@ -1071,7 +1325,11 @@ private theorem band_1001_b0_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3) (bnd_eq2 he4) (bnd_of_eq (hfix
       5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 4 (cfgZ 2 (vec6 false true true true true false))] b0_1_p24_f5_box b0_1_p24_f5_tree
-      b0_1_p24_f5_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨4, by decide, rfl⟩)
+      b0_1_p24_f5_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨4, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p24_f5_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p24_f5_box
       (by decide +kernel)) (fun x hfix he1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2 qHmLo
       q2 q2 qH0) (hi := vec6 qHp q2 qH0 q2 qHmHi qS8) (sup := b0_1_p24_f5_box) (by decide +kernel)
@@ -1079,7 +1337,11 @@ private theorem band_1001_b0_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3) (bnd_2_hm hl4 hh4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true false))] b0_1_p25_f4_box b0_1_p25_f4_tree
-      b0_1_p25_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_1_p25_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p25_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p25_f4_box
       (by decide +kernel)) (fun x hfix he1 he4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2 qHmLo
       q2 q2 qH0) (hi := vec6 qHp q2 qH0 qHmHi q2 qS8) (sup := b0_1_p25_f4_box) (by decide +kernel)
@@ -1087,32 +1349,49 @@ private theorem band_1001_b0_1 {a1 a2 a3 a4 a5 a6 : ℝ}
       (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3) (bnd_eq2 he4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 false true true true true false))] b0_1_p4_f25_box b0_1_p4_f25_tree
-      b0_1_p4_f25_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b0_1_p4_f25_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p4_f25_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p4_f25_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2
       qHmLo q2 q2 qH0) (hi := vec6 qHp qHmHi qH0 q2 qHmHi qS8) (sup := b0_1_p4_f25_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3) (bnd_2_hm hl4
-      hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3)
+      (bnd_2_hm hl4 hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true false))] b0_1_p5_f24_box b0_1_p5_f24_tree
-      b0_1_p5_f24_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_1_p5_f24_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p5_f24_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p5_f24_box
       (by decide +kernel)) (fun x hfix hl1 hh1 he4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2
       qHmLo q2 q2 qH0) (hi := vec6 qHp qHmHi qH0 qHmHi q2 qS8) (sup := b0_1_p5_f24_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3) (bnd_eq2
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2)
+      (bnd_2_hm hl3 hh3) (bnd_eq2
       he4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true false))] b0_1_p2_f45_box b0_1_p2_f45_tree
-      b0_1_p2_f45_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_1_p2_f45_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_1_p2_f45_box (by decide +kernel)) (boxLmOK_of_bool _ b0_1_p2_f45_box
       (by decide +kernel)) (fun x hfix he1 hl4 hh4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2
       qHmLo q2 q2 qH0) (hi := vec6 qHp q2 qH0 qHmHi qHmHi qS8) (sup := b0_1_p2_f45_box)
       (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_eq2 he1)
-      (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3) (bnd_2_hm hl4
-      hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
+      (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3)
+      (bnd_2_hm hl4 hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 false true true true true false))] b0_1_pnone_f245_box
-      b0_1_pnone_f245_tree b0_1_pnone_f245_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3,
-      by decide, rfl⟩) (boxOK_of_bool b0_1_pnone_f245_box (by decide +kernel)) (boxLmOK_of_bool _
+      b0_1_pnone_f245_tree b0_1_pnone_f245_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩) (boxOK_of_bool b0_1_pnone_f245_box (by decide +kernel))
+        (boxLmOK_of_bool _
       b0_1_pnone_f245_box (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qH0 q2 qHmLo q2 q2 qH0) (hi := vec6 qHp qHmHi qH0 qHmHi qHmHi qS8)
       (sup := b0_1_pnone_f245_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide)
@@ -1148,17 +1427,30 @@ private theorem band_1001_b0_2 {a1 a2 a3 a4 a5 a6 : ℝ}
       decide)) hb2) (bnd_eq2 he3) (bnd_eq2 he4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by
       decide)) hb5))
     [.deriv 4 (cfgZ 2 (vec6 false true false true true false))] b0_2_p24_f5_box b0_2_p24_f5_tree
-      b0_2_p24_f5_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨4, by decide, rfl⟩)
+      b0_2_p24_f5_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨4, by decide, rfl⟩)
       (boxOK_of_bool b0_2_p24_f5_box (by decide +kernel)) (boxLmOK_of_bool _ b0_2_p24_f5_box
       (by decide +kernel)) (qr_pin2 (b := b0_2_p24_f5_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2 qH0 q2 q2 qH0) (hi := vec6 qHp q2 qS8 q2
-      qHmHi qS8) (sup := b0_2_p24_f5_box) (by decide +kernel) (bnd_of_or (by
-        simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1) (bnd_of_or (by simpa
-      [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2 hb5) (bnd_eq2 he3)
-      (bnd_2_hm hl4 hh4) (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide)
-      (by decide)) hb5 hb2))
+      qHmHi qS8) (sup := b0_2_p24_f5_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2 hb5)
+          (bnd_eq2 he3)
+      (bnd_2_hm hl4 hh4)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb2))
     [.deriv 3 (cfgZ 2 (vec6 false true false true true false))] b0_2_p25_f4_box b0_2_p25_f4_tree
-      b0_2_p25_f4_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_2_p25_f4_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_2_p25_f4_box (by decide +kernel)) (boxLmOK_of_bool _ b0_2_p25_f4_box
       (by decide +kernel)) (fun x hfix he1 he4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2 qH0 q2
       q2 qH0) (hi := vec6 qHp q2 qS8 qHmHi q2 qS8) (sup := b0_2_p25_f4_box) (by decide +kernel)
@@ -1166,27 +1458,42 @@ private theorem band_1001_b0_2 {a1 a2 a3 a4 a5 a6 : ℝ}
       (by decide) (by decide) (by decide)) hb2) (bnd_2_hm hl3 hh3) (bnd_eq2 he4) (bnd_of_eq (hfix 5
       (by decide) (by decide) (by decide)) hb5))
     [.deriv 1 (cfgZ 2 (vec6 false true false true true false))] b0_2_p4_f25_box b0_2_p4_f25_tree
-      b0_2_p4_f25_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨1, by decide, rfl⟩)
+      b0_2_p4_f25_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨1, by decide, rfl⟩)
       (boxOK_of_bool b0_2_p4_f25_box (by decide +kernel)) (boxLmOK_of_bool _ b0_2_p4_f25_box
       (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 he3 => tBox_mem_of_sub (lo := vec6 qH0 q2 qH0
       q2 q2 qH0) (hi := vec6 qHp qHmHi qS8 q2 qHmHi qS8) (sup := b0_2_p4_f25_box)
-      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0) (bnd_2_hm hl1
-      hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3) (bnd_2_hm hl4
-      hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
+      (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide) (by decide)) hb0)
+      (bnd_2_hm hl1 hh1) (bnd_of_eq (hfix 2 (by decide) (by decide) (by decide)) hb2) (bnd_eq2 he3)
+      (bnd_2_hm hl4 hh4) (bnd_of_eq (hfix 5 (by decide) (by decide) (by decide)) hb5))
     [.deriv 3 (cfgZ 2 (vec6 false true false true true false))] b0_2_p2_f45_box b0_2_p2_f45_tree
-      b0_2_p2_f45_ok (by intro s hs; simp at hs; subst hs; exact Or.inl ⟨3, by decide, rfl⟩)
+      b0_2_p2_f45_ok (by
+        intro s hs
+        simp only [List.mem_singleton] at hs
+        subst hs
+        exact Or.inl ⟨3, by decide, rfl⟩)
       (boxOK_of_bool b0_2_p2_f45_box (by decide +kernel)) (boxLmOK_of_bool _ b0_2_p2_f45_box
       (by decide +kernel)) (qr_pin2 (b := b0_2_p2_f45_box) (k := 1) (by decide +kernel)) (fun x hfix
       he1 hl4 hh4 hl3 hh3 => tBox_mem_of_sub (lo := vec6 qH0 q2 qH0 q2 q2 qH0) (hi := vec6 qHp q2
-      qS8 qHmHi qHmHi qS8) (sup := b0_2_p2_f45_box) (by decide +kernel) (bnd_of_or (by simpa
-      [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0) (bnd_eq2 he1)
+      qS8 qHmHi qHmHi qS8) (sup := b0_2_p2_f45_box) (by decide +kernel)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 0 (by decide) (by decide) (by decide)) hb0 hb0)
+          (bnd_eq2 he1)
       (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 2 (by decide) (by decide) (by decide)) hb2
-      hb5) (bnd_2_hm hl3 hh3) (bnd_2_hm hl4 hh4) (bnd_of_or (by simpa [cOxIdx2, vec6] using hfix 5
-      (by decide) (by decide) (by decide)) hb5 hb2))
+      hb5) (bnd_2_hm hl3 hh3) (bnd_2_hm hl4 hh4)
+        (bnd_of_or (by
+          simpa [cOxIdx2, vec6] using hfix 5 (by decide) (by decide) (by decide)) hb5 hb2))
     [.deriv 1 (cfgZ 2 (vec6 false true false true true false)), .deriv 3 (cfgZ 2 (vec6 false true
-      false true true false))] b0_2_pnone_f245_box b0_2_pnone_f245_tree b0_2_pnone_f245_ok (by intro
-      s hs; simp only [List.mem_cons, List.not_mem_nil, or_false] at hs; rcases hs with rfl | rfl; exact Or.inl ⟨1, by decide, rfl⟩; exact Or.inl ⟨3,
-      by decide, rfl⟩) (boxOK_of_bool b0_2_pnone_f245_box (by decide +kernel)) (boxLmOK_of_bool _
+      false true true false))] b0_2_pnone_f245_box b0_2_pnone_f245_tree b0_2_pnone_f245_ok (by
+      intro s hs
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hs
+      rcases hs with rfl | rfl
+      · exact Or.inl ⟨1, by decide, rfl⟩
+      · exact Or.inl ⟨3, by decide, rfl⟩) (boxOK_of_bool b0_2_pnone_f245_box (by decide +kernel))
+      (boxLmOK_of_bool _
       b0_2_pnone_f245_box (by decide +kernel)) (fun x hfix hl1 hh1 hl4 hh4 hl3 hh3 =>
       tBox_mem_of_sub (lo := vec6 qH0 q2 qH0 q2 q2 qH0) (hi := vec6 qHp qHmHi qS8 qHmHi qHmHi qS8)
       (sup := b0_2_pnone_f245_box) (by decide +kernel) (bnd_of_eq (hfix 0 (by decide) (by decide)
@@ -1226,7 +1533,7 @@ theorem nliRestZTGIJCF4_1_0_0_1 : bank_ZTGIJCF4_1_0_0_1 := by
           ha5h ha6l ha6h ha1 ha3 ha6)
         · exact hdone true true false (band_1001_b1_1 ha1l ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l
           ha5h ha6l ha6h ha1 ha3 (le_of_not_ge ha6))
-      · have ha6 : 2 * h0 ≤ a6 := by rcases hord with h | h; exact absurd h ha3; exact h
+      · have ha6 : 2 * h0 ≤ a6 := hord.elim (fun h => absurd h ha3) id
         exact hdone true false false (band_1001_b1_2 ha1l ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l
           ha5h ha6l ha6h ha1 (le_of_not_ge ha3) ha6)
     · by_cases ha3 : a3 ≤ 2 * h0
@@ -1235,7 +1542,7 @@ theorem nliRestZTGIJCF4_1_0_0_1 : bank_ZTGIJCF4_1_0_0_1 := by
           ha5h ha6l ha6h (le_of_not_ge ha1) ha3 ha6)
         · exact hdone false true false (band_1001_b0_1 ha1l ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l
           ha5h ha6l ha6h (le_of_not_ge ha1) ha3 (le_of_not_ge ha6))
-      · have ha6 : 2 * h0 ≤ a6 := by rcases hord with h | h; exact absurd h ha3; exact h
+      · have ha6 : 2 * h0 ≤ a6 := hord.elim (fun h => absurd h ha3) id
         exact hdone false false false (band_1001_b0_2 ha1l ha1h ha2l ha2h ha3l ha3h ha4l ha4h ha5l
           ha5h ha6l ha6h (le_of_not_ge ha1) (le_of_not_ge ha3) ha6)
   by_cases hord : y3 ≤ 2 * h0 ∨ 2 * h0 ≤ y6

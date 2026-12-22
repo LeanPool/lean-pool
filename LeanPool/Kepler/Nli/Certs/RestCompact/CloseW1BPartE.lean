@@ -335,9 +335,13 @@ private theorem partE1_inner_band (b0 : Bool)
     hb1D.2.2.1) (tBox_del_of_wide8001 hb1D.1 hb1D.2.1 hb1D.2.2.1 hb1D.2.2.2) hlm1D
   have hmem_H2 : ∀ z : Fin 6 → ℝ, z 0 = y1 → (∀ i : Fin 6, i ≠ 0 → 2 ≤ z i ∧ z i ≤ 103 / 50) → (tBox
     (e1Box b0 true true true true true)).mem z := fun z hz0 hzw i => by
-    fin_cases i <;>
-      first | simpa [tBox, e1Box, vec6, hz0] using hy1_b | simpa [tBox, e1Box, vec6, h2, h206] using
-        hzw _ (by decide)
+    rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl
+    · simpa [tBox, e1Box, vec6, hz0] using hy1_b
+    · simpa [tBox, e1Box, vec6, h2, h206] using hzw 1 (by decide)
+    · simpa [tBox, e1Box, vec6, h2, h206] using hzw 2 (by decide)
+    · simpa [tBox, e1Box, vec6, h2, h206] using hzw 3 (by decide)
+    · simpa [tBox, e1Box, vec6, h2, h206] using hzw 4 (by decide)
+    · simpa [tBox, e1Box, vec6, h2, h206] using hzw 5 (by decide)
   have hlm_p : ∀ p, (p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) → ∀ i, cfg.lmMask (p i) = cfg.lmMask i
     := fun p hp i => by rcases hp with rfl | rfl | rfl <;> fin_cases i <;> rfl
   have hd_perm : ∀ p (hp : p = cOxIdx1 ∨ p = cOxIdx2 ∨ p = cOxIdx3) (z : Fin 6 → ℝ), z 0 = y1 → (∀
@@ -346,10 +350,9 @@ private theorem partE1_inner_band (b0 : Bool)
     have h := hdH2_box (permAct p z) (hmem_H2 _ (by rcases hp with rfl | rfl | rfl <;> simpa
       [permAct, cOxIdx1, cOxIdx2, cOxIdx3, vec6] using hz0)
       (fun i hi => by
-        rcases hp with rfl | rfl | rfl <;> fin_cases i <;>
-          first
-          | exact absurd rfl hi
-          | simpa [permAct, cOxIdx1, cOxIdx2, cOxIdx3, vec6] using hzw _ (by decide)))
+        have hpi : p i ≠ 0 := by
+          rcases hp with rfl | rfl | rfl <;> fin_cases i <;> first | contradiction | decide
+        exact hzw (p i) hpi))
     rwa [restDerivBallTarget_perm_V4 cfg _ p hp (hlm_p p hp) z] at h
   have hpos_mk : ∀ z : Fin 6 → ℝ, z 0 = y1 → (∀ i, i ≠ 0 → 2 ≤ z i ∧ z i ≤ 103 / 50) → ∀ i, 0 < z i
     := fun z hz0 hzw i =>
@@ -365,8 +368,11 @@ private theorem partE1_inner_band (b0 : Bool)
   have hlm_mk : ∀ z : Fin 6 → ℝ, z 0 = y1 → (∀ i, i ≠ 0 → 2 ≤ z i ∧ z i ≤ 103 / 50) → ∀ i, if
     cfg.lmMask i then z i ≤ 2 * h0 else 2 * h0 ≤ z i := fun z hz0 hzw i => by
     by_cases hi : i = 0; · subst hi; simpa [cfg, cfgG, vec6, hz0] using h1_lm
-    · have hzi := (hzw i hi).2; fin_cases i <;> first | exact absurd rfl hi | (simp only [cfg, cfgG,
-      vec6, ↓reduceIte]; linarith [two_h0_eq])
+    · have hzi := (hzw i hi).2
+      fin_cases i <;>
+        first
+        | exact absurd rfl hi
+        | simp only [cfg, cfgG, vec6, ↓reduceIte]; linarith [two_h0_eq]
   have hstep : ∀ (k : Fin 6), (k = 1 ∨ k = 2 ∨ k = 4 ∨ k = 5) → ∀ z : Fin 6 → ℝ, z 0 = y1 → (∀ i, i
     ≠ 0 → 2 ≤ z i ∧ z i ≤ 103 / 50) →
       restGamma4BallTarget cfg (qrToQ ⟨17, 19⟩ : ℝ) (Function.update z k 2) ≤ restGamma4BallTarget
@@ -390,30 +396,47 @@ private theorem partE1_inner_band (b0 : Bool)
         · exact hd_perm cOxIdx3 (Or.inr (Or.inr rfl)) _ (by simp [hz0]) (hzw_t t htl hth))
   have hs6 := hstep 5 (Or.inr (Or.inr (Or.inr rfl))) (vec6 y1 y2 y3 y4 y5 y6) rfl (fun i hi => by
     fin_cases i <;> first | exact absurd rfl hi | exact ⟨by assumption, by assumption⟩)
-  rw [show Function.update (vec6 y1 y2 y3 y4 y5 y6) 5 2 = vec6 y1 y2 y3 y4 y5 2 by funext i;
-    fin_cases i <;> simp [vec6, Function.update]] at hs6
+  have hupdate6 : Function.update (vec6 y1 y2 y3 y4 y5 y6) 5 2 = vec6 y1 y2 y3 y4 y5 2 := by
+    funext i
+    fin_cases i <;> simp [vec6, Function.update]
+  rw [hupdate6] at hs6
   have hs5 := hstep 4 (Or.inr (Or.inr (Or.inl rfl))) (vec6 y1 y2 y3 y4 y5 2) rfl (fun i hi => by
     fin_cases i <;> first | exact absurd rfl hi | (simp only [vec6]; exact ⟨by linarith, by
     linarith⟩))
-  rw [show Function.update (vec6 y1 y2 y3 y4 y5 2) 4 2 = vec6 y1 y2 y3 y4 2 2 by funext i; fin_cases
-    i <;> simp [vec6, Function.update]] at hs5
+  have hupdate5 : Function.update (vec6 y1 y2 y3 y4 y5 2) 4 2 = vec6 y1 y2 y3 y4 2 2 := by
+    funext i
+    fin_cases i <;> simp [vec6, Function.update]
+  rw [hupdate5] at hs5
   have hs3 := hstep 2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 y4 2 2) rfl (fun i hi => by fin_cases i
     <;> first | exact absurd rfl hi | (simp only [vec6]; exact ⟨by linarith, by linarith⟩))
-  rw [show Function.update (vec6 y1 y2 y3 y4 2 2) 2 2 = vec6 y1 y2 2 y4 2 2 by funext i; fin_cases i
-    <;> simp [vec6, Function.update]] at hs3
-  have hs2 := hstep 1 (Or.inl rfl) (vec6 y1 y2 2 y4 2 2) rfl (fun i hi => by fin_cases i <;> first |
-    exact absurd rfl hi | (simp only [vec6]; exact ⟨by linarith, by linarith⟩))
-  rw [show Function.update (vec6 y1 y2 2 y4 2 2) 1 2 = vec6 y1 2 2 y4 2 2 by funext i; fin_cases i
-    <;> simp [vec6, Function.update]] at hs2
+  have hupdate3 : Function.update (vec6 y1 y2 y3 y4 2 2) 2 2 = vec6 y1 y2 2 y4 2 2 := by
+    funext i
+    fin_cases i <;> simp [vec6, Function.update]
+  rw [hupdate3] at hs3
+  have hs2 := hstep 1 (Or.inl rfl) (vec6 y1 y2 2 y4 2 2) rfl (fun i hi => by
+    fin_cases i <;> first
+      | exact absurd rfl hi
+      | simp only [vec6]
+        exact ⟨by linarith, by linarith⟩)
+  have hupdate2 : Function.update (vec6 y1 y2 2 y4 2 2) 1 2 = vec6 y1 2 2 y4 2 2 := by
+    funext i
+    fin_cases i <;> simp [vec6, Function.update]
+  rw [hupdate2] at hs2
   have hs4 : restGamma4BallTarget cfg (qrToQ ⟨17, 19⟩ : ℝ) (vec6 y1 2 2 2 2 2) ≤
     restGamma4BallTarget cfg (qrToQ ⟨17, 19⟩ : ℝ) (vec6 y1 2 2 y4 2 2) := by
     rw [show vec6 y1 2 2 2 2 2 = Function.update (vec6 y1 2 2 y4 2 2) 3 2 by funext i; fin_cases i
       <;> simp [vec6, Function.update]]
     have hzw_t : ∀ t, 2 ≤ t → t ≤ y4 → ∀ i, i ≠ 0 → 2 ≤ Function.update (vec6 y1 2 2 y4 2 2) 3 t i ∧
       Function.update (vec6 y1 2 2 y4 2 2) 3 t i ≤ 103 / 50 :=
-      fun t htl hth i hi => by rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> simp
-        [vec6, Function.update] <;> first | exact absurd rfl hi | (norm_num; done) | exact ⟨htl, by
-        linarith⟩
+      fun t htl hth i hi => by
+        rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
+          simp only [Fin.isValue, ne_eq, Fin.reduceEq, not_false_eq_true,
+            Function.update_of_ne, Function.update_self] <;>
+          first
+          | exact absurd rfl hi
+          | norm_num [vec6]
+            done
+          | exact ⟨htl, by linarith⟩
     exact ball_step_mono 3 (by decide) cfg _ rfl (vec6 y1 2 2 y4 2 2) 2 y4 h4l rfl
       (fun t htl hth => hpos_mk _ rfl (hzw_t t htl hth)) (fun t htl hth => hdel_mk _ rfl (hzw_t t
         htl hth))
@@ -422,8 +445,8 @@ private theorem partE1_inner_band (b0 : Bool)
         rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> first
           | (simp [tBox, e1Box, vec6, Function.update, hy1_b]; done)
           | (simp [tBox, e1Box, vec6, Function.update, h2]; done)
-          | (simp only [tBox, e1Box, vec6, Function.update, h2, h206, ↓reduceIte, ↓reduceDIte];
-            exact ⟨htl, by linarith⟩))
+          | simp only [tBox, e1Box, vec6, Function.update, h2, h206, ↓reduceIte, ↓reduceDIte]
+            exact ⟨htl, by linarith⟩)
   have h1d_pos : 0 < restGamma4BallTarget cfg (qrToQ ⟨17, 19⟩ : ℝ) (vec6 y1 2 2 2 2 2) :=
     h1D_box _ fun i => by rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [tBox,
       e1Box, vec6, hy1_b]
@@ -453,13 +476,13 @@ theorem partE1_inner (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus ≤ y1) (h1h : 
     gamma4fgcy y1 y2 y3 y4 y5 y6 lmfun > 0 ∨ norm2hh y1 y2 y3 y4 y5 y6 < (hplus - hminus) ^ 2 := by
   by_cases h1m : y1 ≤ 2 * h0
   · exact partE1_inner_band true _ Shards.nliRestGLFVCVK4.partE1_m1_dH2_ok
-      _ Shards.nliRestGLFVCVK4.partE1_m1_dH4_ok _ Shards.nliRestGLFVCVK4.partE1_m1_1D_ok y1 y2 y3 y4 y5 y6 h1l h1h (by simpa using h1m) h2l
-        h2h h3l h3h h4l h4h h5l h5h h6l h6h
+      _ Shards.nliRestGLFVCVK4.partE1_m1_dH4_ok _ Shards.nliRestGLFVCVK4.partE1_m1_1D_ok
+      y1 y2 y3 y4 y5 y6 h1l h1h (by simpa using h1m) h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
   · push Not at h1m
     exact partE1_inner_band false _ Shards.nliRestGLFVCVK4.partE1_m0_dH2_ok _
       Shards.nliRestGLFVCVK4.partE1_m0_dH4_ok
-      _ Shards.nliRestGLFVCVK4.partE1_m0_1D_ok y1 y2 y3 y4 y5 y6 h1l h1h (by simpa using le_of_lt
-        h1m) h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
+      _ Shards.nliRestGLFVCVK4.partE1_m0_1D_ok y1 y2 y3 y4 y5 y6 h1l h1h
+      (by simpa using le_of_lt h1m) h2l h2h h3l h3h h4l h4h h5l h5h h6l h6h
 
 /-! ### 2B. Part E2: Outer `M × S^5 \ M × [2, 2.06]^5` -/
 
@@ -517,13 +540,18 @@ private theorem fermat_v4_rad2_face_eval5 (cfg : RestFormulaCfg) (S : Finset (Fi
         · exact Or.inr (Or.inr (Or.inr rfl))
       have hpx_pk := (hpx (p k)).2; rw [show permAct p x (p k) = x k by unfold permAct; rw [hp_invol
         k]] at hpx_pk
-      exact Or.inl ⟨k, hkS, by simp [hk_ne3]; exact le_trans hpx_pk (hpin (p k) (hp_wing k hk_wing)
-        hpk_not)⟩
+      exact Or.inl ⟨k, hkS, by
+        simpa only [hk_ne3, ↓reduceIte] using le_trans hpx_pk (hpin (p k) (hp_wing k hk_wing)
+          hpk_not)⟩
   have hmain := restSpec_tree_sound_goal_analytic specs [.rad2Gt2] [] .v4 root tree Goal hchk
     (fun _ => restBoxDom_of_rat hb.1 hb.2.2.1) (tBox_pos_of_ge2 hb.2.2.1) (tBox_del_of_wide8001 hb.1
       hb.2.1 hb.2.2.1 hb.2.2.2)
-    (fun s hs => by have := hlm_root s hs; cases s with | gamma4 _ => exact this | deriv _ _ =>
-      trivial | _ => rcases hspecs_ok _ hs with ⟨_, _, h⟩ | h <;> cases h)
+    (fun s hs => by
+      have hroot := hlm_root s hs
+      cases s with
+      | gamma4 _ => exact hroot
+      | deriv _ _ => trivial
+      | _ => rcases hspecs_ok _ hs with ⟨_, _, h⟩ | h <;> cases h)
     (fun x _ htg => by
       rcases htg with ⟨F, hFmem, hFpos⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, hp, _⟩
       · obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hFmem; rcases hspecs_ok s hs with ⟨k, hkS, rfl⟩ | rfl
@@ -584,10 +612,14 @@ private theorem v4_to_canon (S : Finset (Fin 6)) (hS : ∀ k ∈ S, k ≠ 0) :
                 rw [himg _ (Or.inl rfl), hW]
                 unfold isCanonWing
                 decide⟩
-            | exact Or.inr ⟨cOxIdx2, Or.inr (Or.inl rfl), by rw [himg _ (Or.inr (Or.inl rfl)), hW];
-              unfold isCanonWing; decide⟩
-            | exact Or.inr ⟨cOxIdx3, Or.inr (Or.inr rfl), by rw [himg _ (Or.inr (Or.inr rfl)), hW];
-              unfold isCanonWing; decide⟩ )
+            | exact Or.inr ⟨cOxIdx2, Or.inr (Or.inl rfl), by
+                rw [himg _ (Or.inr (Or.inl rfl)), hW]
+                unfold isCanonWing
+                decide⟩
+            | exact Or.inr ⟨cOxIdx3, Or.inr (Or.inr rfl), by
+                rw [himg _ (Or.inr (Or.inr rfl)), hW]
+                unfold isCanonWing
+                decide⟩ )
 
 private theorem v4_fermat_cascade_5_rad2_y4 (cfg : RestFormulaCfg) (y1 : ℝ) (h1l : 2 * hminus ≤ y1)
   (h1h : y1 ≤ 2 * h0)
@@ -622,8 +654,10 @@ private theorem v4_fermat_cascade_5_rad2_y4 (cfg : RestFormulaCfg) (y1 : ℝ) (h
       by_cases hi : i = 0; · subst hi; rw [hz.1]; exact ⟨by linarith [two_le_two_hminus], by
         linarith [two_h0_le_sqrt8]⟩
       · have hzi := hz.2 i hi; have hli := hlo_le i hi
-        refine ⟨le_trans hli.1 hzi.1, le_trans hzi.2 (by split_ifs; exact two_hminus_le_sqrt8; exact
-          le_trans hli.2 two_hminus_le_sqrt8)⟩
+        refine ⟨le_trans hli.1 hzi.1, le_trans hzi.2 (by
+          split_ifs
+          · exact two_hminus_le_sqrt8
+          · exact le_trans hli.2 two_hminus_le_sqrt8)⟩
   have hstep_S : ∀ (S : Finset (Fin 6)), (∀ k ∈ S, k ≠ 0) →
       (∀ k ∈ S, ∀ z, inBoxE2 y1 (S.erase k) z → 0 < restGamma4F cfg z ∨ G z) →
       (∀ z, inBoxE2 y1 S z → (∀ k ∈ S, loE2 y1 k < z k) → 0 < restGamma4F cfg z ∨ (∃ k ∈ S, 0 <
@@ -655,14 +689,20 @@ private theorem v4_fermat_cascade_5_rad2_y4 (cfg : RestFormulaCfg) (y1 : ℝ) (h
           have hlm_z : ∀ i, if cfg.lmMask i then z i ≤ 2 * h0 else 2 * h0 ≤ z i := fun i => by
             simp only [hlm_all i, ↓reduceIte]; by_cases hi : i = 0; · subst hi; rw [hzin.1]; exact
               h1h
-            · have := le_trans (hzin.2 i hi).2 (by split_ifs; exact le_rfl; exact (hlo_le i hi).2);
-              linarith [two_hminus_lt_two_h0]
+            · have hu := le_trans (hzin.2 i hi).2 (by
+                split_ifs
+                · exact le_rfl
+                · exact (hlo_le i hi).2)
+              exact le_trans hu two_hminus_lt_two_h0.le
           exact ⟨k, hk, _, restGamma4F_hasDerivWithinAt_axis k cfg z (fun i => by linarith
             [(hd.2.2.1 i).1]) hd.2.2.2 hlm_z (by simp [hlm_all k]), div_pos hD (Real.sqrt_pos.mpr
             hd.2.2.2)⟩
         · exact Or.inr (Or.inl hR))
-      x (fun i => if hi : i = 0 then by subst hi; simp [a, b, loE2, hx.1] else by simpa [a, b, hi]
-        using hx.2 i hi)
+      x (fun i => by
+        by_cases hi : i = 0
+        · subst hi
+          simp [a, b, loE2, hx.1]
+        · simpa [a, b, hi] using hx.2 i hi)
   have hAll : ∀ n : Nat, ∀ S : Finset (Fin 6), (∀ k ∈ S, k ≠ 0) → S.card = n → ∀ x, inBoxE2 y1 S x →
     0 < restGamma4F cfg x ∨ G x := by
     intro n; induction n with
@@ -681,20 +721,29 @@ private theorem v4_fermat_cascade_5_rad2_y4 (cfg : RestFormulaCfg) (y1 : ℝ) (h
           <;> rfl
         have hlo_p : ∀ i, loE2 y1 (p i) = loE2 y1 i := fun i => by rcases hp with rfl | rfl | rfl
           <;> fin_cases i <;> rfl
-        have hS' : ∀ k ∈ S.image p, k ≠ 0 := fun k hk h0 => by obtain ⟨j, hjS, rfl⟩ :=
-          Finset.mem_image.mp hk; exact hS j hjS (by rw [← hpinv j, h0, hp0])
-        have hpx : inBoxE2 y1 (S.image p) (permAct p x) := ⟨by simp [permAct, hp0, hx.1], fun i hi
-          => by
-          have hmem : i ∈ S.image p ↔ p i ∈ S := ⟨fun h => by obtain ⟨j, hj, he⟩ :=
-            Finset.mem_image.mp h; rw [← he, hpinv j]; exact hj, fun h => Finset.mem_image.mpr ⟨p i,
-            h, hpinv i⟩⟩
-          simpa [permAct, hlo_p i, hmem] using hx.2 (p i) (fun h => hi (by rw [← hpinv i, h, hp0]))⟩
+        have hS' : ∀ k ∈ S.image p, k ≠ 0 := by
+          intro k hk h0
+          obtain ⟨j, hjS, rfl⟩ := Finset.mem_image.mp hk
+          exact hS j hjS (by rw [← hpinv j, h0, hp0])
+        have hpx : inBoxE2 y1 (S.image p) (permAct p x) := by
+          refine ⟨by simp [permAct, hp0, hx.1], ?_⟩
+          intro i hi
+          have hmem : i ∈ S.image p ↔ p i ∈ S := by
+            constructor
+            · intro h
+              obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp h
+              rwa [hpinv]
+            · intro h
+              exact Finset.mem_image.mpr ⟨p i, h, hpinv i⟩
+          simpa [permAct, hlo_p i, hmem] using hx.2 (p i) (fun h => hi (by rw [← hpinv i, h, hp0]))
         exact (hC (S.image p) hS' (by rw [Finset.card_image_of_injective S
           (Function.LeftInverse.injective hpinv), hcard]) hpc (permAct p x) hpx).elim
           (fun hF => Or.inl (by rwa [restGamma4F_perm_V4 cfg p hp x] at hF)) (fun hR => Or.inr (by
             dsimp only [G] at hR ⊢; rwa [(v4_perm_invariants p hp x).2.1] at hR))
-  exact hAll 5 {1, 2, 3, 4, 5} (by intro k hk; simp at hk; rcases hk with rfl | rfl | rfl | rfl |
-    rfl <;> decide) rfl
+  exact hAll 5 {1, 2, 3, 4, 5} (by
+    intro k hk
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+    rcases hk with rfl | rfl | rfl | rfl | rfl <;> decide) rfl
 
 private noncomputable def e2FaceBox (s1 s2 s3 s4 s5 : Bool) : CBox6 :=
   ⟨vec6 ⟨4927, 1999⟩ ⟨2, 0⟩ ⟨2, 0⟩ ⟨103, 49⟩ ⟨2, 0⟩ ⟨2, 0⟩,
@@ -722,15 +771,30 @@ private theorem partE2_m1_y4ge206 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus �
       rcases fin6_cases i with rfl | rfl | rfl | rfl | rfl | rfl
       · exact absurd rfl hi
       · dsimp only [loE2] at hxi; rw [ite_eq_right (by decide), ite_eq_right (by decide)] at hxi;
-        exact ⟨hxi.1, le_trans hxi.2 (by split_ifs; exact le_rfl; exact two_le_two_hminus)⟩
+        exact ⟨hxi.1, le_trans hxi.2 (by
+          split_ifs
+          · exact le_rfl
+          · exact two_le_two_hminus)⟩
       · dsimp only [loE2] at hxi; rw [ite_eq_right (by decide), ite_eq_right (by decide)] at hxi;
-        exact ⟨hxi.1, le_trans hxi.2 (by split_ifs; exact le_rfl; exact two_le_two_hminus)⟩
+        exact ⟨hxi.1, le_trans hxi.2 (by
+          split_ifs
+          · exact le_rfl
+          · exact two_le_two_hminus)⟩
       · dsimp only [loE2] at hxi; rw [ite_eq_right (by decide), ite_eq_left rfl] at hxi; exact ⟨by
-        linarith, le_trans hxi.2 (by split_ifs; exact le_rfl; linarith [nb17_two_hminus_bounds.1])⟩
+        linarith, le_trans hxi.2 (by
+          split_ifs
+          · exact le_rfl
+          · linarith [nb17_two_hminus_bounds.1])⟩
       · dsimp only [loE2] at hxi; rw [ite_eq_right (by decide), ite_eq_right (by decide)] at hxi;
-        exact ⟨hxi.1, le_trans hxi.2 (by split_ifs; exact le_rfl; exact two_le_two_hminus)⟩
+        exact ⟨hxi.1, le_trans hxi.2 (by
+          split_ifs
+          · exact le_rfl
+          · exact two_le_two_hminus)⟩
       · dsimp only [loE2] at hxi; rw [ite_eq_right (by decide), ite_eq_right (by decide)] at hxi;
-        exact ⟨hxi.1, le_trans hxi.2 (by split_ifs; exact le_rfl; exact two_le_two_hminus)⟩
+        exact ⟨hxi.1, le_trans hxi.2 (by
+          split_ifs
+          · exact le_rfl
+          · exact two_le_two_hminus)⟩
     rw [show x = vec6 y1 (x 1) (x 2) (x 3) (x 4) (x 5) by funext i; fin_cases i <;> simp [vec6,
       hx.1]]
     exact restCornerDom_m1 h1l h1h (hxb 1 (by decide)).1 (hxb 1 (by decide)).2 (hxb 2 (by decide)).1
@@ -751,17 +815,20 @@ private theorem partE2_m1_y4ge206 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus �
           simp only [tBox, e2FaceBox, vec6, h2, hhmh, Bool.false_eq_true, ↓reduceIte] at hxi ⊢ <;>
           exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
       · have hxi := hx.2 2 (by decide); simp only [loE2, Fin.reduceEq, ↓reduceIte, hm2] at hxi
-        cases s2 <;> simp only [tBox, e2FaceBox, vec6, h2, hhmh, Bool.false_eq_true, ↓reduceIte] at
-          hxi ⊢ <;> exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
+        cases s2 <;>
+          simp only [tBox, e2FaceBox, vec6, h2, hhmh, Bool.false_eq_true, ↓reduceIte] at hxi ⊢ <;>
+          exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
       · have hxi := hx.2 3 (by decide); simp only [loE2, Fin.reduceEq, ↓reduceIte, hm3] at hxi
         cases s3 <;> simp only [tBox, e2FaceBox, vec6, h206, hhmh, Bool.false_eq_true, ↓reduceIte]
           at hxi ⊢ <;> exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
       · have hxi := hx.2 4 (by decide); simp only [loE2, Fin.reduceEq, ↓reduceIte, hm4] at hxi
-        cases s4 <;> simp only [tBox, e2FaceBox, vec6, h2, hhmh, Bool.false_eq_true, ↓reduceIte] at
-          hxi ⊢ <;> exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
+        cases s4 <;>
+          simp only [tBox, e2FaceBox, vec6, h2, hhmh, Bool.false_eq_true, ↓reduceIte] at hxi ⊢ <;>
+          exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
       · have hxi := hx.2 5 (by decide); simp only [loE2, Fin.reduceEq, ↓reduceIte, hm5] at hxi
-        cases s5 <;> simp only [tBox, e2FaceBox, vec6, h2, hhmh, Bool.false_eq_true, ↓reduceIte] at
-          hxi ⊢ <;> exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
+        cases s5 <;>
+          simp only [tBox, e2FaceBox, vec6, h2, hhmh, Bool.false_eq_true, ↓reduceIte] at hxi ⊢ <;>
+          exact ⟨hxi.1, by linarith [two_hminus_hi_rat]⟩
   let runFace (S : Finset (Fin 6)) (s1 s2 s3 s4 s5 : Bool) (ks : List (Fin 6)) (useG : Bool) {t :
     RestTree}
       (hchk : checkRestTreeAnalytic56 ((ks.map (RestDagSpec.deriv · cfg) ++ if useG then
@@ -780,7 +847,9 @@ private theorem partE2_m1_y4ge206 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus �
         ∈ S, s = .deriv k cfg) ∨ s = .gamma4 cfg := fun s hs => by
         rcases List.mem_append.mp hs with h1 | h2
         · obtain ⟨k, hk, rfl⟩ := List.mem_map.mp h1; exact Or.inl ⟨k, hks k hk, rfl⟩
-        · cases useG <;> simp at h2; subst h2; exact Or.inr rfl
+        · cases useG
+          · exact False.elim (List.not_mem_nil h2)
+          · exact Or.inr (List.mem_singleton.mp h2)
       fermat_v4_rad2_face_eval5 cfg S _ (e2FaceBox s1 s2 s3 s4 s5) t hchk hS
         (fun i hi hni => by
           rcases hi with rfl | rfl | rfl | rfl
@@ -789,8 +858,14 @@ private theorem partE2_m1_y4ge206 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus �
           · simp [e2FaceBox, vec6, Bool.eq_false_iff.mpr fun h => hni (hm.2.2.2.1.mpr h), h2]
           · simp [e2FaceBox, vec6, Bool.eq_false_iff.mpr fun h => hni (hm.2.2.2.2.mpr h), h2])
         ⟨rfl, rfl, rfl, rfl⟩ hsp (e2FaceBox_ok s1 s2 s3 s4 s5).1
-        (fun s hs => by cases s with | gamma4 _ => rcases hsp _ hs with ⟨_, _, h⟩ | h; cases h;
-          cases h; exact (e2FaceBox_ok s1 s2 s3 s4 s5).2 | _ => trivial)
+        (fun s hs => by
+          cases s with
+          | gamma4 _ =>
+            rcases hsp _ hs with ⟨_, _, h⟩ | h
+            · cases h
+            · cases h
+              exact (e2FaceBox_ok s1 s2 s3 s4 s5).2
+          | _ => trivial)
         x (hmem_face hx hm.1 hm.2.1 hm.2.2.1 hm.2.2.2.1 hm.2.2.2.2) (hdom_in hx) (fun k hk => by
           have hk0 := hS k hk; simpa [loE2, hk0] using hgt k hk)
   have hres := v4_fermat_cascade_5_rad2_y4 cfg y1 h1l h1h (fun i => by fin_cases i <;> rfl)
@@ -804,34 +879,38 @@ private theorem partE2_m1_y4ge206 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus �
       by_cases h3 : (3 : Fin 6) ∈ S <;> simp only [h3, ↓reduceIte] at hS_eq <;>
         rcases hc with hW | hW | hW | hW | hW | hW | hW <;> rw [hW] at hS_eq <;> subst hS_eq
       · exact runFace {3} false false true false false [3] true
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p2356_f4_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p2356_f4_ok hS
       · exact runFace {3, 5} false false true false true [3, 5] true
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p235_f46_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p235_f46_ok hS
       · exact runFace {3, 4, 5} false false true true true [3, 4] false
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p23_f456_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p23_f456_ok hS
       · exact runFace {3, 2, 5} false true true false true [2, 3] false
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p25_f346_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p25_f346_ok hS
       · exact runFace {3, 2, 4} false true true true false [2, 3] false
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p26_f345_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p26_f345_ok hS
       · exact runFace {3, 2, 4, 5} false true true true true [3, 2, 4, 5] false
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p2_f3456_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p2_f3456_ok hS
       · exact runFace {3, 1, 2, 4, 5} true true true true true [1, 2, 3, 5] false
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_pnone_f23456_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_pnone_f23456_ok hS
       · exact absurd hne (by simp)
       · exact runFace {5} false false false false true [5] true
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p2345_f6_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p2345_f6_ok hS
       · exact runFace {4, 5} false false false true true [4] false
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p234_f56_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p234_f56_ok hS
       · exact runFace {2, 5} false true false false true [2] true
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p245_f36_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p245_f36_ok hS
       · exact runFace {2, 4} false true false true false [2] true
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p246_f35_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p246_f35_ok hS
       · exact runFace {2, 4, 5} false true false true true [4, 2, 5] false
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p24_f356_ok hS
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p24_f356_ok hS
       · exact runFace {1, 2, 4, 5} true true false true true [1, 2, 5] false
-        Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p4_f2356_ok hS)
-    (vec6 y1 y2 y3 y4 y5 y6) ⟨rfl, fun i hi => by fin_cases i <;> first | exact absurd rfl hi |
-      (simp [loE2, vec6]; exact ⟨by assumption, by assumption⟩)⟩
+          Shards.nliRestGLFVCVK4.partE2_m1_y4ge206_p4_f2356_ok hS)
+    (vec6 y1 y2 y3 y4 y5 y6) ⟨rfl, fun i hi => by
+      fin_cases i <;> first
+        | exact absurd rfl hi
+        | simp only [loE2, vec6, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Finset.mem_insert,
+            Fin.reduceEq, Finset.mem_singleton, or_self, or_false, or_true, ↓reduceIte]
+          exact ⟨by assumption, by assumption⟩⟩
   rw [cfgG_eq] at hres; simpa [vec6] using hres
 
 private theorem pin_axis_rad2 (k : Fin 6) (x : Fin 6 → ℝ) (lo : ℝ) (hlo : lo ≤ x k) (h1h : x 0 ≤ 2 *
@@ -870,19 +949,28 @@ private theorem pin_axis_rad2 (k : Fin 6) (x : Fin 6 → ℝ) (lo : ℝ) (hlo : 
       let ⟨hzE, hz1, hz2⟩ := hEq z fun i => ⟨(hyz i).1, le_trans (hyz i).2 (hyb i)⟩
       rad2Gt2_downward (hyE ▸ hdom (y k) hy1 hy2) (hzE ▸ hdom (z k) hz1 hz2) (fun i => (hyz i).2)
         hGz)
-    (fun j hj z hz hzj => by simp at hj; subst j; obtain ⟨heq, _, _⟩ := hEq z hz; rw [cfgG_eq, heq,
-      show z k = lo by simpa [a] using hzj]; exact hface)
+    (fun j hj z hz hzj => by
+      simp only [Finset.mem_singleton] at hj
+      subst j
+      obtain ⟨heq, _, _⟩ := hEq z hz
+      rw [cfgG_eq, heq, show z k = lo by simpa [a] using hzj]
+      exact hface)
     (fun z hz _ => by
       obtain ⟨heq, hzl, hzh⟩ := hEq z hz; rcases hd (z k) hzl hzh with hD | hR
       · rw [← heq] at hD; have hdm : RestCornerDom z := heq ▸ hdom (z k) hzl hzh
         have hlm_z : ∀ i, if cfg.lmMask i then z i ≤ 2 * h0 else 2 * h0 ≤ z i := fun i => by
           have hm : cfg.lmMask i = true := by fin_cases i <;> rfl
-          simp only [hm, ↓reduceIte]; by_cases hi : i = 0; · subst hi; rw [heq,
-            Function.update_of_ne hk0.symm]; exact h1h
+          simp only [hm, ↓reduceIte]
+          by_cases hi : i = 0
+          · subst hi
+            rw [heq, Function.update_of_ne hk0.symm]
+            exact h1h
           · have hu := hupper (z k) hzl hzh i hi; rw [← heq] at hu; linarith [two_hminus_lt_two_h0]
         exact Or.inr (Or.inr ⟨k, by simp, _, restGamma4F_hasDerivWithinAt_axis k cfg z (fun i => by
           linarith [(hdm.2.2.1 i).1]) hdm.2.2.2 hlm_z
-          (fun h => by have hk : cfg.lmMask k = true := (by fin_cases k <;> rfl); rw [hk] at h;
+          (fun h => by
+            have hk : cfg.lmMask k = true := by fin_cases k <;> rfl
+            rw [hk] at h
             cases h), div_pos hD (Real.sqrt_pos.mpr hdm.2.2.2)⟩)
       · rw [← heq] at hR; exact Or.inr (Or.inl hR))
     x (fun i => if h : i = k then by subst h; simp [a, hlo] else by simp [a, Function.update_of_ne
@@ -902,8 +990,8 @@ private theorem deriv_rad2_of_box (k : Fin 6) (sym : SymGroupKind) (box : CBox6)
     (fun _ => restBoxDom_of_rat hb.1 hb.2.2.1) (tBox_pos_of_ge2 hb.2.2.1) (tBox_del_of_wide8001 hb.1
       hb.2.1 hb.2.2.1 hb.2.2.2) hsym z hz (fun _ => hdom)
   rcases h with ⟨F, hFm, hFp⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
-  · simp only [List.mem_cons, List.not_mem_nil] at hFm; subst hFm; exact Or.inl hFp
-  · simp at hcg; subst hcg; exact Or.inr hcgp
+  · simp only [List.mem_singleton] at hFm; subst hFm; exact Or.inl hFp
+  · simp only [List.mem_singleton] at hcg; subst hcg; exact Or.inr hcgp
   · cases ho
 
 private theorem partE2_m1_pin_y4_to_2 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus ≤ y1) (h1h : y1 ≤ 2
@@ -921,7 +1009,9 @@ private theorem partE2_m1_pin_y4_to_2 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminu
       have hlm_p : ∀ i, cfg.lmMask (p i) = cfg.lmMask i := fun i => by rcases hp with rfl | rfl |
         rfl <;> fin_cases i <;> rfl
       rcases hz with ⟨F, hFm, hFp⟩ | ⟨cg, hcg, hcgp⟩ | ⟨_, ho, _⟩
-      · simp only [List.mem_cons, List.not_mem_nil] at hFm; subst hFm; rw [restDerivTarget_perm_V4_all 3 cfg p hp hlm_p z, hp3] at hFp;
+      · simp only [List.mem_singleton] at hFm
+        subst hFm
+        rw [restDerivTarget_perm_V4_all 3 cfg p hp hlm_p z, hp3] at hFp
         exact Or.inl ⟨_, List.mem_singleton.mpr rfl, hFp⟩
       · simp only [List.mem_singleton] at hcg
         subst hcg
@@ -935,8 +1025,11 @@ private theorem partE2_m1_pin_y4_to_2 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminu
     funext fun i => by fin_cases i <;> simp [vec6, Function.update]
   have hb : BoxOK Shards.nliRestGLFVCVK4.partE2_m1_d4_206_box := boxOK_of_check _ (by decide)
   simpa [vec6] using pin_axis_rad2 3 (vec6 y1 y2 y3 y4 y5 y6) 2 h4l h1h (by decide)
-    (fun t htl hth => by simp only [vec6] at hth; rw [hupd t]; exact restCornerDom_m1 h1l h1h h2l
-      h2h h3l h3h htl (by linarith [nb17_two_hminus_bounds.1]) h5l h5h h6l h6h)
+    (fun t htl hth => by
+      simp only [vec6] at hth
+      rw [hupd t]
+      exact restCornerDom_m1 h1l h1h h2l h2h h3l h3h htl
+        (by linarith [nb17_two_hminus_bounds.1]) h5l h5h h6l h6h)
     (fun t _ hth i hi => by
       simp only [vec6] at hth
       rw [hupd t]
@@ -1070,7 +1163,7 @@ private theorem partE2_m1_y4eq2_all_le_228 (y1 y2 y3 y5 y6 : ℝ) (h1l : 2 * hmi
         norm_num; norm_num])
     (fun hc => absurd rfl hc)
   rcases h with ⟨F, hFm, hFp⟩ | ⟨_, hc, _⟩ | ⟨_, ho, _⟩
-  · simp only [List.mem_cons, List.not_mem_nil] at hFm; subst hFm; rw [cfgG_eq] at hFp; simpa [vec6] using hFp
+  · simp only [List.mem_singleton] at hFm; subst hFm; rw [cfgG_eq] at hFp; simpa [vec6] using hFp
   · cases hc
   · cases ho
 
@@ -1113,8 +1206,11 @@ private theorem eval_e2ShardBox (s1 s2 s4 s5 : Bool) (sym : SymGroupKind) (t : R
   have hbnd : ∀ {s : Bool} {a : ℝ}, (if s then 57 / 25 ≤ a ∧ a ≤ 2 * hminus else a = 2) → 2 ≤ a ∧ a
     ≤ 2 * hminus := fun {s} {a} h => by
     cases s
-    · simp only [List.mem_singleton] at h; subst h; exact ⟨le_rfl, two_le_two_hminus⟩
-    · simp at h; exact ⟨by linarith, h.2⟩
+    · change a = 2 at h
+      subst a
+      exact ⟨le_rfl, two_le_two_hminus⟩
+    · change 57 / 25 ≤ a ∧ a ≤ 2 * hminus at h
+      exact ⟨by linarith, h.2⟩
   have h := eval_gamma4_sym_rad2_analytic (cfgG true true true true true true) sym (e2ShardBox s1 s2
     s4 s5) t hok hokB hlmB
     (vec6 y1 a2 a3 2 a5 a6) hmem (restCornerDom_m1 h1l h1h (hbnd ha2).1 (hbnd ha2).2 (hbnd ha3).1
@@ -1139,27 +1235,46 @@ private theorem partE2_m1_y4eq2_any_ge_228 (y1 y2 y3 y5 y6 : ℝ) (h1l : 2 * hmi
       · push Not at h6
         exact partE2_m1_5D_pin_y6 y1 a2 a3 a5 y6 h1l h1h (hbnd ha2).1 (hbnd ha2).2
           (hbnd ha3).1 (hbnd ha3).2 (hbnd ha5).1 (hbnd ha5).2 h6l (le_of_lt h6)
-          (hred a2 a3 a5 2 ha2 ha3 ha5 (Or.inl rfl) (by rcases hb with h | h | h | h; exact Or.inl
-            h; exact Or.inr (Or.inl h); exact Or.inr (Or.inr (Or.inl h)); linarith))
+          (hred a2 a3 a5 2 ha2 ha3 ha5 (Or.inl rfl) (by
+            rcases hb with h | h | h | h
+            · exact Or.inl h
+            · exact Or.inr (Or.inl h)
+            · exact Or.inr (Or.inr (Or.inl h))
+            · linarith))
     have step5 : ∀ a2 a3, okA a2 → okA a3 → (57 / 25 ≤ a2 ∨ 57 / 25 ≤ a3 ∨ 57 / 25 ≤ y5 ∨ 57 / 25 ≤
       y6) → GoalE2 y1 a2 a3 2 y5 y6 := fun a2 a3 ha2 ha3 hb => by
       by_cases h5 : 57 / 25 ≤ y5; · exact step6 a2 a3 y5 ha2 ha3 (Or.inr ⟨h5, h5h⟩) hb
-      · push Not at h5; exact partE2_m1_5D_pin_y5 y1 a2 a3 y5 y6 h1l h1h (hbnd ha2).1 (hbnd ha2).2
-        (hbnd ha3).1 (hbnd ha3).2 h5l (le_of_lt h5) h6l h6h
-          (step6 a2 a3 2 ha2 ha3 (Or.inl rfl) (by rcases hb with h | h | h | h; exact Or.inl h;
-            exact Or.inr (Or.inl h); linarith; exact Or.inr (Or.inr (Or.inr h))))
+      · push Not at h5
+        exact partE2_m1_5D_pin_y5 y1 a2 a3 y5 y6 h1l h1h (hbnd ha2).1 (hbnd ha2).2
+          (hbnd ha3).1 (hbnd ha3).2 h5l (le_of_lt h5) h6l h6h
+          (step6 a2 a3 2 ha2 ha3 (Or.inl rfl) (by
+            rcases hb with h | h | h | h
+            · exact Or.inl h
+            · exact Or.inr (Or.inl h)
+            · linarith
+            · exact Or.inr (Or.inr (Or.inr h))))
     have step3 : ∀ a2, okA a2 → (57 / 25 ≤ a2 ∨ 57 / 25 ≤ y3 ∨ 57 / 25 ≤ y5 ∨ 57 / 25 ≤ y6) → GoalE2
       y1 a2 y3 2 y5 y6 := fun a2 ha2 hb => by
       by_cases h3 : 57 / 25 ≤ y3; · exact step5 a2 y3 ha2 (Or.inr ⟨h3, h3h⟩) hb
-      · push Not at h3; exact partE2_m1_5D_pin_y3 y1 a2 y3 y5 y6 h1l h1h (hbnd ha2).1 (hbnd ha2).2
-        h3l (le_of_lt h3) h5l h5h h6l h6h
-          (step5 a2 2 ha2 (Or.inl rfl) (by rcases hb with h | h | h | h; exact Or.inl h; linarith;
-            exact Or.inr (Or.inr (Or.inl h)); exact Or.inr (Or.inr (Or.inr h))))
+      · push Not at h3
+        exact partE2_m1_5D_pin_y3 y1 a2 y3 y5 y6 h1l h1h (hbnd ha2).1 (hbnd ha2).2
+          h3l (le_of_lt h3) h5l h5h h6l h6h
+          (step5 a2 2 ha2 (Or.inl rfl) (by
+            rcases hb with h | h | h | h
+            · exact Or.inl h
+            · linarith
+            · exact Or.inr (Or.inr (Or.inl h))
+            · exact Or.inr (Or.inr (Or.inr h))))
     by_cases h2 : 57 / 25 ≤ y2; · exact step3 y2 (Or.inr ⟨h2, h2h⟩) hbig
-    · push Not at h2; exact partE2_m1_5D_pin_y2 y1 2 y2 y3 y5 y6 h1l h1h le_rfl h2l (le_of_lt h2)
-      h3l h3h h5l h5h h6l h6h
-        (step3 2 (Or.inl rfl) (by rcases hbig with h | h | h | h; linarith; exact Or.inr (Or.inl h);
-          exact Or.inr (Or.inr (Or.inl h)); exact Or.inr (Or.inr (Or.inr h))))
+    · push Not at h2
+      exact partE2_m1_5D_pin_y2 y1 2 y2 y3 y5 y6 h1l h1h le_rfl h2l (le_of_lt h2)
+        h3l h3h h5l h5h h6l h6h
+        (step3 2 (Or.inl rfl) (by
+          rcases hbig with h | h | h | h
+          · linarith
+          · exact Or.inr (Or.inl h)
+          · exact Or.inr (Or.inr (Or.inl h))
+          · exact Or.inr (Or.inr (Or.inr h))))
   let hf0001 a6 h6 := eval_e2ShardBox false false false true .id _
     Shards.nliRestGLFVCVK4.partE2_m1_5D_f0001_ok h1l h1h rfl rfl rfl h6 (a6 := a6)
   let hf0011 a5 a6 h5 h6 := eval_e2ShardBox false false true true .z2_12_45 _
@@ -1176,30 +1291,30 @@ private theorem partE2_m1_y4eq2_any_ge_228 (y1 y2 y3 y5 y6 : ℝ) (h1l : 2 * hmi
     with rfl | h6
   · rcases hne with h | h | h | h <;> linarith
   · exact hf0001 a6 h6
-  · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 2 2 2 a5 2) (by simpa [permAct, cOxIdx1,
-    vec6] using hf0001 a5 h5)
+  · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 2 2 2 a5 2) (by
+      simpa [permAct, cOxIdx1, vec6] using hf0001 a5 h5)
   · exact hf0011 a5 a6 h5 h6
-  · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 2 a3 2 2 2) (by simpa [permAct,
-    cOxIdx2, vec6] using hf0001 a3 h3)
+  · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 2 a3 2 2 2) (by
+      simpa [permAct, cOxIdx2, vec6] using hf0001 a3 h3)
   · exact hf0101 a3 a6 h3 h6
   · exact hf0110 a3 a5 h3 h5
   · exact hf0111 a3 a5 a6 h3 h5 h6
-  · exact gamma4_rad2_V4_goal cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 a2 2 2 2 2) (by simpa [permAct,
-    cOxIdx3, vec6] using hf0001 a2 h2)
-  · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 a2 2 2 2 a6) (by simpa [permAct,
-    cOxIdx1, vec6] using hf0110 a2 a6 h2 h6)
-  · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 a2 2 2 a5 2) (by simpa [permAct,
-    cOxIdx1, vec6] using hf0101 a2 a5 h2 h5)
-  · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 a2 2 2 a5 a6) (by simpa [permAct,
-    cOxIdx1, vec6] using hf0111 a2 a6 a5 h2 h6 h5)
-  · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 a2 a3 2 2 2) (by simpa
-    [permAct, cOxIdx2, vec6] using hf0011 a2 a3 h2 h3)
-  · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 a2 a3 2 2 a6) (by simpa
-    [permAct, cOxIdx2, vec6] using hf0111 a6 a2 a3 h6 h2 h3)
-  · exact gamma4_rad2_V4_goal cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 a2 a3 2 a5 2) (by simpa
-    [permAct, cOxIdx3, vec6] using hf0111 a5 a3 a2 h5 h3 h2)
+  · exact gamma4_rad2_V4_goal cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 a2 2 2 2 2) (by
+      simpa [permAct, cOxIdx3, vec6] using hf0001 a2 h2)
+  · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 a2 2 2 2 a6) (by
+      simpa [permAct, cOxIdx1, vec6] using hf0110 a2 a6 h2 h6)
+  · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 a2 2 2 a5 2) (by
+      simpa [permAct, cOxIdx1, vec6] using hf0101 a2 a5 h2 h5)
+  · exact gamma4_rad2_V4_goal cOxIdx1 (Or.inl rfl) (vec6 y1 a2 2 2 a5 a6) (by
+      simpa [permAct, cOxIdx1, vec6] using hf0111 a2 a6 a5 h2 h6 h5)
+  · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 a2 a3 2 2 2) (by
+      simpa [permAct, cOxIdx2, vec6] using hf0011 a2 a3 h2 h3)
+  · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 a2 a3 2 2 a6) (by
+      simpa [permAct, cOxIdx2, vec6] using hf0111 a6 a2 a3 h6 h2 h3)
+  · exact gamma4_rad2_V4_goal cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 a2 a3 2 a5 2) (by
+      simpa [permAct, cOxIdx3, vec6] using hf0111 a5 a3 a2 h5 h3 h2)
   · exact eval_e2ShardBox true true true true .v4 _ Shards.nliRestGLFVCVK4.partE2_m1_5D_f1111_ok h1l
-    h1h h2 h3 h5 h6
+      h1h h2 h3 h5 h6
 
 private theorem partE2_outer_m1 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus ≤ y1) (h1h : y1 ≤ 2 * h0)
     (h2l : 2 ≤ y2) (h2h : y2 ≤ 2 * hminus) (h3l : 2 ≤ y3) (h3h : y3 ≤ 2 * hminus)
@@ -1223,14 +1338,16 @@ private theorem partE2_outer_m1 (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus ≤ 
             partE2_m1_y4eq2_all_le_228 y1 y3 y2 y6 y5 h1l h1h h3g (le_of_lt hbig.2.1)
               h2l (le_of_lt hbig.1) h6l (le_of_lt hbig.2.2.2) h5l (le_of_lt hbig.2.2.1))
       · linarith
-      · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 2 y5 y6) (by simpa
-        [permAct, cOxIdx2, vec6] using partE2_m1_y4eq2_all_le_228 y1 y5 y6 y2 y3 h1l h1h h5g
-        (le_of_lt hbig.2.2.1) h6l (le_of_lt hbig.2.2.2) h2l (le_of_lt hbig.1) h3l (le_of_lt
-        hbig.2.1))
-      · exact gamma4_rad2_V4_goal cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 y2 y3 2 y5 y6) (by simpa
-        [permAct, cOxIdx3, vec6] using partE2_m1_y4eq2_all_le_228 y1 y6 y5 y3 y2 h1l h1h h6g
-        (le_of_lt hbig.2.2.2) h5l (le_of_lt hbig.2.2.1) h3l (le_of_lt hbig.2.1) h2l (le_of_lt
-        hbig.1))
+      · exact gamma4_rad2_V4_goal cOxIdx2 (Or.inr (Or.inl rfl)) (vec6 y1 y2 y3 2 y5 y6) (by
+          simpa [permAct, cOxIdx2, vec6] using
+            partE2_m1_y4eq2_all_le_228 y1 y5 y6 y2 y3 h1l h1h h5g
+              (le_of_lt hbig.2.2.1) h6l (le_of_lt hbig.2.2.2) h2l (le_of_lt hbig.1) h3l (le_of_lt
+              hbig.2.1))
+      · exact gamma4_rad2_V4_goal cOxIdx3 (Or.inr (Or.inr rfl)) (vec6 y1 y2 y3 2 y5 y6) (by
+          simpa [permAct, cOxIdx3, vec6] using
+            partE2_m1_y4eq2_all_le_228 y1 y6 y5 y3 y2 h1l h1h h6g
+              (le_of_lt hbig.2.2.2) h5l (le_of_lt hbig.2.2.1) h3l (le_of_lt hbig.2.1) h2l (le_of_lt
+              hbig.1))
 
 theorem partE2_outer (y1 y2 y3 y4 y5 y6 : ℝ) (h1l : 2 * hminus ≤ y1) (h1h : y1 ≤ 2 * hplus)
     (h2l : 2 ≤ y2) (h2h : y2 ≤ 2 * hminus) (h3l : 2 ≤ y3) (h3h : y3 ≤ 2 * hminus)

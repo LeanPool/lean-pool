@@ -259,8 +259,47 @@ def fhbSkipProp (innerCut : Option OxI.QR) (x : Fin 6 → ℝ) : Prop :=
 private theorem checkRestLeafAnalytic56_as_tree (sp : RestAnalyticSpec)
     (cur : CBox6) (cert : RestTree) (h : checkRestLeafAnalytic56 sp cur cert = true) :
     checkRestTreeAnalytic56 [sp] [] [] .id cur cert = true ∧ restTreeNoMonoConcave cert = true := by
-  cases cert <;>
-    simp [checkRestTreeAnalytic56, restTreeNoMonoConcave] at h ⊢ <;> exact h
+  cases cert <;> first
+    | exact ⟨h, rfl⟩
+    | exact False.elim (Bool.noConfusion h)
+
+private def fhbLeafGoal (cfg : RestFormulaCfg) (S : Finset (Fin 6)) (useRad2 : Bool)
+    (etaY1Hi innerCut : Option OxI.QR) (z : Fin 6 → ℝ) : Prop :=
+  0 < restGamma4F cfg z ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg z) ∨
+  (useRad2 = true ∧ yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2) ∨
+  fhbEtaProp etaY1Hi z ∨ fhbSkipProp innerCut z
+
+private theorem fhbLeafGoal_perm (cfg : RestFormulaCfg) (S : Finset (Fin 6))
+    (useRad2 : Bool) (etaY1Hi innerCut : Option OxI.QR)
+    (hS_inv : ∀ k ∈ S, cOxIdx3 k ∈ S)
+    (hlm_z2 : ∀ i : Fin 6, cfg.lmMask (cOxIdx3 i) = cfg.lmMask i)
+    (z : Fin 6 → ℝ)
+    (hGp : fhbLeafGoal cfg S useRad2 etaY1Hi innerCut (permAct cOxIdx3 z)) :
+    fhbLeafGoal cfg S useRad2 etaY1Hi innerCut z := by
+  rcases hGp with hF | ⟨k, hkS, hD⟩ | ⟨hr, hR⟩ | hE | hI
+  · exact Or.inl (by rwa [restGamma4F_perm_V4 cfg cOxIdx3 (Or.inr (Or.inr rfl)) z] at hF)
+  · exact Or.inr (Or.inl ⟨cOxIdx3 k, hS_inv k hkS, by
+      rwa [restDerivTarget_perm_V4_all k cfg cOxIdx3 (Or.inr (Or.inr rfl)) hlm_z2 z] at
+        hD⟩)
+  · exact Or.inr (Or.inr (Or.inl ⟨hr, by rwa [(v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl))
+    z).2.1] at hR⟩))
+  · refine Or.inr (Or.inr (Or.inr (Or.inl ?_)))
+    unfold fhbEtaProp at hE ⊢
+    cases hq : etaY1Hi with
+    | none => rw [hq] at hE; exact hE
+    | some q =>
+      rw [hq] at hE
+      have heq : eta_y (qrToQ q : ℝ) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
+          eta_y (qrToQ q : ℝ) (z 1) (z 5) ^ 2 := by
+        unfold permAct cOxIdx3 vec6; exact eta_symm_fhb _ _ _
+      linarith
+  · refine Or.inr (Or.inr (Or.inr (Or.inr ?_)))
+    unfold fhbSkipProp at hI ⊢
+    cases hc : innerCut with
+    | none => rw [hc] at hI; exact hI
+    | some c =>
+      rw [hc] at hI
+      exact ⟨hI.2, hI.1⟩
 
 /-- Universal soundness of `checkFhbM0TreeAnalytic56` reusing
 `restSpec_tree_sound_goal_noMC_analytic` on leaves! -/
@@ -279,40 +318,13 @@ theorem eval_fhbM0_tree_analytic (cfg : RestFormulaCfg) (S : Finset (Fin 6))
       0 < restGamma4F cfg x ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg x) ∨
       (useRad2 = true ∧ yOfX rad2X (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) > 2) ∨
       fhbEtaProp etaY1Hi x ∨ fhbSkipProp innerCut x := by
-  let Goal : (Fin 6 → ℝ) → Prop := fun z =>
-    0 < restGamma4F cfg z ∨ (∃ k ∈ S, 0 < restDerivTarget k cfg z) ∨
-    (useRad2 = true ∧ yOfX rad2X (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) > 2) ∨
-    fhbEtaProp etaY1Hi z ∨ fhbSkipProp innerCut z
+  let Goal := fhbLeafGoal cfg S useRad2 etaY1Hi innerCut
   have hpos_root : ∀ z, (tBox root).mem z → ∀ i : Fin 6, 0 < z i := tBox_pos_of_ge2 hb.2.2.1
   have hdel_root : ∀ z, (tBox root).mem z → 0 < deltaXY z :=
     tBox_del_of_wide8001 hb.1 hb.2.1 hb.2.2.1 hb.2.2.2
   have hbdom_root : RestBoxDom root := restBoxDom_of_rat hb.1 hb.2.2.1
-  have hGoal_perm : sym = .z2_15_24 → ∀ z, Goal (permAct cOxIdx3 z) → Goal z := by
-    intro hsymz z hGp
-    rcases hGp with hF | ⟨k, hkS, hD⟩ | ⟨hr, hR⟩ | hE | hI
-    · exact Or.inl (by rwa [restGamma4F_perm_V4 cfg cOxIdx3 (Or.inr (Or.inr rfl)) z] at hF)
-    · exact Or.inr (Or.inl ⟨cOxIdx3 k, hS_inv hsymz k hkS, by
-        rwa [restDerivTarget_perm_V4_all k cfg cOxIdx3 (Or.inr (Or.inr rfl)) (hlm_z2 hsymz) z] at
-          hD⟩)
-    · exact Or.inr (Or.inr (Or.inl ⟨hr, by rwa [(v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl))
-      z).2.1] at hR⟩))
-    · refine Or.inr (Or.inr (Or.inr (Or.inl ?_)))
-      unfold fhbEtaProp at hE ⊢
-      cases hq : etaY1Hi with
-      | none => rw [hq] at hE; exact hE
-      | some q =>
-        rw [hq] at hE
-        have heq : eta_y (qrToQ q : ℝ) (permAct cOxIdx3 z 1) (permAct cOxIdx3 z 5) ^ 2 =
-            eta_y (qrToQ q : ℝ) (z 1) (z 5) ^ 2 := by
-          unfold permAct cOxIdx3 vec6; exact eta_symm_fhb _ _ _
-        linarith
-    · refine Or.inr (Or.inr (Or.inr (Or.inr ?_)))
-      unfold fhbSkipProp at hI ⊢
-      cases hc : innerCut with
-      | none => rw [hc] at hI; exact hI
-      | some c =>
-        rw [hc] at hI
-        exact ⟨hI.2, hI.1⟩
+  have hGoal_perm : sym = .z2_15_24 → ∀ z, Goal (permAct cOxIdx3 z) → Goal z :=
+    fun hsymz => fhbLeafGoal_perm cfg S useRad2 etaY1Hi innerCut (hS_inv hsymz) (hlm_z2 hsymz)
   have hdom_perm : ∀ z, RestCornerDom (permAct cOxIdx3 z) → RestCornerDom z := by
     intro z hdp
     have hinv := v4_perm_invariants cOxIdx3 (Or.inr (Or.inr rfl)) z
@@ -551,7 +563,6 @@ theorem pin_y1_m0_down (cfg : RestFormulaCfg)
         rw [hEqz z hz]; linarith [((hdom_t (z 0) (hz 0).1 (hz 0).2).2.2.1 i).1])
       (fun z hz => by rw [hEqz z hz]; exact (hdom_t (z 0) (hz 0).1 (hz 0).2).2.2.2)
       (fun z hz i => by
-        change (if cfg.lmMask i then z i ≤ 2 * h0 else 2 * h0 ≤ z i)
         rw [hEqz z hz]
         by_cases h0i : i = 0
         · subst h0i; simp [hlm0, vec6]; have hz0 := (hz 0).1; simp [vec6] at hz0; linarith
@@ -565,10 +576,12 @@ theorem pin_y1_m0_down (cfg : RestFormulaCfg)
       (fun z hz hlt _ => by have hz0 := (hz 0).1; simp [vec6] at hz0 hlt; linarith)
       (fun y z hzy hyb _ hGz =>
         rad2Gt2_downward
-          (by rw [hEqz y (fun i => ⟨le_trans (hzy i).1 (hzy i).2, hyb i⟩)]; exact hdom_t (y 0)
-            (le_trans (hzy 0).1 (hzy 0).2) (hyb 0))
-          (by rw [hEqz z (fun i => ⟨(hzy i).1, le_trans (hzy i).2 (hyb i)⟩)]; exact hdom_t (z 0)
-            (hzy 0).1 (le_trans (hzy 0).2 (hyb 0)))
+          (by
+            rw [hEqz y (fun i => ⟨le_trans (hzy i).1 (hzy i).2, hyb i⟩)]
+            exact hdom_t (y 0) (le_trans (hzy 0).1 (hzy 0).2) (hyb 0))
+          (by
+            rw [hEqz z (fun i => ⟨(hzy i).1, le_trans (hzy i).2 (hyb i)⟩)]
+            exact hdom_t (z 0) (hzy 0).1 (le_trans (hzy 0).2 (hyb 0)))
           (fun i => (hzy i).2) hGz)
       (fun z hz hz0 => by rw [hEqz z hz, hz0]; exact Or.inl (by simpa [vec6] using hF0))
       (fun z hz hlt => by
@@ -781,7 +794,9 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
       · simp only [lo, vec6] at hzk
         rw [hzk]
         exact hB y2 (z 4) y6 h2l h2h (hz 4).1 (le_trans (hz 4).2 h5h) h6l h6h hPy
-      · simp [lo, vec6] at hzk; rw [hzk]; exact hB' (z 2) (hz 2).1 (le_trans (hz 2).2 h3h))
+      · dsimp only [lo, vec6] at hzk
+        rw [hzk]
+        exact hB' (z 2) (hz 2).1 (le_trans (hz 2).2 h3h))
     (fun z hz hgt => by
       rw [hEqz z hz]
       have hdomz := hdom_mk y2 (z 2) y4 (z 4) y6 h2l h2h (hz 2).1 (le_trans (hz 2).2 h3h)
@@ -797,8 +812,8 @@ theorem close_z2_35_4_fhbM0 (cfg : RestFormulaCfg) (y1Hi : ℝ) (P : ℝ → ℝ
           · exact hlm4
         refine ⟨k, hk, restDerivTarget k cfg (vec6 y1c y2 (z 2) y4 (z 4) y6) / Real.sqrt (deltaXY
           (vec6 y1c y2 (z 2) y4 (z 4) y6)), ?_, ?_⟩
-        · exact restGamma4F_hasDerivWithinAt_axis k cfg _ (fun i => by linarith [(hdomz.2.2.1 i).1])
-          hdomz.2.2.2
+        · exact restGamma4F_hasDerivWithinAt_axis k cfg _
+            (fun i => by linarith [(hdomz.2.2.1 i).1]) hdomz.2.2.2
             (hlm_pt y2 (z 2) y4 (z 4) y6 h2l h2h (hz 2).1 (le_trans (hz 2).2 h3h)
               h4l le_rfl (hz 4).1 (le_trans (hz 4).2 h5h) h6l h6h)
             (fun h => by rw [hlmk] at h; cases h)

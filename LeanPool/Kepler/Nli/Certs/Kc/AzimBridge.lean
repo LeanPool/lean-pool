@@ -68,7 +68,7 @@ private theorem azimDart_eq_dihV {V : Set V3} {E : Set (Set V3)}
   have hπ : azimDart V E (v, w) < Real.pi := hfs (v, w) (Set.mem_union_right _ hd)
   by_cases hnc : (setOfEdge v V E).ncard > 1
   · have hbr : azimDart V E (v, w) = azim 0 v w (sigmaFan 0 V E v w) := by
-      show (if (v : V3) = w then (2 : ℝ) * Real.pi
+      change (if (v : V3) = w then (2 : ℝ) * Real.pi
         else if (setOfEdge v V E).ncard > 1
           then azim 0 v w (sigmaFan 0 V E v w) else 2 * Real.pi)
         = azim 0 v w (sigmaFan 0 V E v w)
@@ -80,7 +80,7 @@ private theorem azimDart_eq_dihV {V : Set V3} {E : Set (Set V3)}
       hfan.2.2.2.2.1 {v, sigmaFan 0 V E v w} hd'
     rw [hbr, azim_dihv_same hncol1 hncol2 hπ]
   · have h2pi : azimDart V E (v, w) = 2 * Real.pi := by
-      show (if (v : V3) = w then (2 : ℝ) * Real.pi
+      change (if (v : V3) = w then (2 : ℝ) * Real.pi
         else if (setOfEdge v V E).ncard > 1
           then azim 0 v w (sigmaFan 0 V E v w) else 2 * Real.pi)
         = (2 : ℝ) * Real.pi
@@ -151,7 +151,7 @@ private theorem faceMap_of_sigma {V : Set V3} {E : Set (Set V3)}
     (hσ : sigmaFan 0 V E b c = a) :
     (hypermapOfFanTl V E hfan).faceMap (a, b) = (b, c) := by
   rw [faceMapTl_apply hab]
-  show (b, inverseSigmaFan 0 V E b a) = (b, c)
+  change (b, inverseSigmaFan 0 V E b a) = (b, c)
   have ha : a ∈ setOfEdge b V E := (FAN_in_setOfEdge 0 V E a b hfan hab).2.2.2
   have hc : c ∈ setOfEdge b V E := (FAN_in_setOfEdge 0 V E b c hfan hbc).2.2.1
   rw [inverseSigmaFan_of_sigma hfan hc ha hσ]
@@ -167,7 +167,7 @@ theorem tri_face_sigma_edge {V : Set V3} {E : Set (Set V3)}
   set u := sigmaFan 0 V E v w
   have hvu : (v, u) ∈ dart1OfFan V E := sigma_mem_dart1 hfan hd
   have huv : (u, v) ∈ dart1OfFan V E := by
-    show {u, v} ∈ E
+    change {u, v} ∈ E
     rw [Set.pair_comm]
     exact hvu
   have hfuv : H.faceMap (u, v) = (v, w) := faceMap_of_sigma hfan huv hd rfl
@@ -295,7 +295,7 @@ private theorem contravening_fan80 (V : Set V3)
     hsurr v hvV (v, u) (Set.mem_union_right _ hd1) rfl
   have hne : v ≠ u := edge_ne_of_fan hfan he
   have heq : azimDart V (ESTD V) (v, u) = azim 0 v u (sigmaFan 0 V (ESTD V) v u) := by
-    show (if (v, u).1 = (v, u).2 then 2 * Real.pi else
+    change (if (v, u).1 = (v, u).2 then 2 * Real.pi else
       if (setOfEdge (v, u).1 V (ESTD V)).ncard > 1 then
         azim 0 (v, u).1 (v, u).2 (sigmaFan 0 V (ESTD V) (v, u).1 (v, u).2)
       else 2 * Real.pi) = _
@@ -442,7 +442,7 @@ theorem kcAzimNontri :
     Kepler.Nli.Slim.C549Bridge.deltaX_ge_128
       _ _ _ _ _ _ hx1.1 hx1.2 hx2.1 hx2.2 hx3.1 hx3.2 hx4.1 hx4.2 hx5.1 hx5.2 hx6.1 hx6.2
   have hdy_pos : 0 < deltaY ‖v‖ ‖w‖ ‖u‖ (2 * h0) (dist v u) (dist v w) := by
-    show 0 < deltaX (‖v‖ * ‖v‖) (‖w‖ * ‖w‖) (‖u‖ * ‖u‖)
+    change 0 < deltaX (‖v‖ * ‖v‖) (‖w‖ * ‖w‖) (‖u‖ * ‖u‖)
       ((2 * h0) * (2 * h0)) (dist v u * dist v u) (dist v w * dist v w)
     linarith
   -- Step 3: 0 ≤ deltaY at actual y4' = dist w u (Cayley-Menger on 4 points 0, v, w, u)

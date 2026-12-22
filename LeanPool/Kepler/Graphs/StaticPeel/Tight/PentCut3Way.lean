@@ -160,33 +160,42 @@ private theorem pent5_of_dart5 {V : Set V3} (hlpfan : LpFan V (ESTD V))
   obtain ⟨v5, hv5_def⟩ : ∃ x, x = inverse1SigmaFan 0 V (ESTD V) v4 v3 := ⟨_, rfl⟩
   have hd0 : (v0, v1) ∈ dart1OfFan V (ESTD V) := hd
   have h01E : ({v0, v1} : Set V3) ∈ ESTD V := hd0
-  have h12E : ({v1, v2} : Set V3) ∈ ESTD V := by rw [hv2_def]; exact (INVERSE1_SIGMA_FAN hfan).1 v0
-    (by rwa [Set.pair_comm])
-  have h23E : ({v2, v3} : Set V3) ∈ ESTD V := by rw [hv3_def]; exact (INVERSE1_SIGMA_FAN hfan).1 v1
-    (by rwa [Set.pair_comm])
-  have h34E : ({v3, v4} : Set V3) ∈ ESTD V := by rw [hv4_def]; exact (INVERSE1_SIGMA_FAN hfan).1 v2
-    (by rwa [Set.pair_comm])
-  have h45E : ({v4, v5} : Set V3) ∈ ESTD V := by rw [hv5_def]; exact (INVERSE1_SIGMA_FAN hfan).1 v3
-    (by rwa [Set.pair_comm])
+  have h12E : ({v1, v2} : Set V3) ∈ ESTD V := by
+    rw [hv2_def]
+    exact (INVERSE1_SIGMA_FAN hfan).1 v0 (by rwa [Set.pair_comm])
+  have h23E : ({v2, v3} : Set V3) ∈ ESTD V := by
+    rw [hv3_def]
+    exact (INVERSE1_SIGMA_FAN hfan).1 v1 (by rwa [Set.pair_comm])
+  have h34E : ({v3, v4} : Set V3) ∈ ESTD V := by
+    rw [hv4_def]
+    exact (INVERSE1_SIGMA_FAN hfan).1 v2 (by rwa [Set.pair_comm])
+  have h45E : ({v4, v5} : Set V3) ∈ ESTD V := by
+    rw [hv5_def]
+    exact (INVERSE1_SIGMA_FAN hfan).1 v3 (by rwa [Set.pair_comm])
   have hd1 : (v1, v2) ∈ dart1OfFan V (ESTD V) := h12E
   have hd2 : (v2, v3) ∈ dart1OfFan V (ESTD V) := h23E
   have hd3 : (v3, v4) ∈ dart1OfFan V (ESTD V) := h34E
   have hd4' : (v4, v5) ∈ dart1OfFan V (ESTD V) := h45E
   obtain ⟨v6, hv6_def⟩ : ∃ x, x = inverse1SigmaFan 0 V (ESTD V) v5 v4 := ⟨_, rfl⟩
   have hx0 : H.faceMap (v0, v1) = (v1, v2) := by
-    rw [faceMapTl_apply hd0]; show (v1, inverseSigmaFan 0 V (ESTD V) v1 v0) = (v1, v2)
+    rw [faceMapTl_apply hd0]
+    change (v1, inverseSigmaFan 0 V (ESTD V) v1 v0) = (v1, v2)
     rw [hv2_def, inverse_sigma_fan_eq_inverse1 hfan (by rwa [Set.pair_comm])]
   have hx1 : H.faceMap (v1, v2) = (v2, v3) := by
-    rw [faceMapTl_apply hd1]; show (v2, inverseSigmaFan 0 V (ESTD V) v2 v1) = (v2, v3)
+    rw [faceMapTl_apply hd1]
+    change (v2, inverseSigmaFan 0 V (ESTD V) v2 v1) = (v2, v3)
     rw [hv3_def, inverse_sigma_fan_eq_inverse1 hfan (by rwa [Set.pair_comm])]
   have hx2 : H.faceMap (v2, v3) = (v3, v4) := by
-    rw [faceMapTl_apply hd2]; show (v3, inverseSigmaFan 0 V (ESTD V) v3 v2) = (v3, v4)
+    rw [faceMapTl_apply hd2]
+    change (v3, inverseSigmaFan 0 V (ESTD V) v3 v2) = (v3, v4)
     rw [hv4_def, inverse_sigma_fan_eq_inverse1 hfan (by rwa [Set.pair_comm])]
   have hx3 : H.faceMap (v3, v4) = (v4, v5) := by
-    rw [faceMapTl_apply hd3]; show (v4, inverseSigmaFan 0 V (ESTD V) v4 v3) = (v4, v5)
+    rw [faceMapTl_apply hd3]
+    change (v4, inverseSigmaFan 0 V (ESTD V) v4 v3) = (v4, v5)
     rw [hv5_def, inverse_sigma_fan_eq_inverse1 hfan (by rwa [Set.pair_comm])]
   have hx4 : H.faceMap (v4, v5) = (v5, v6) := by
-    rw [faceMapTl_apply hd4']; show (v5, inverseSigmaFan 0 V (ESTD V) v5 v4) = (v5, v6)
+    rw [faceMapTl_apply hd4']
+    change (v5, inverseSigmaFan 0 V (ESTD V) v5 v4) = (v5, v6)
     rw [hv6_def, inverse_sigma_fan_eq_inverse1 hfan (by rwa [Set.pair_comm])]
   obtain ⟨hface5, hx5eq, hne01, hne02, hne03, hne04, hne12, hne13, hne14, hne23, hne24, hne34⟩ :=
     orbit5_cycle H.faceMap (v0, v1) (v1, v2) (v2, v3) (v3, v4) (v4, v5) (v5, v6)
@@ -358,10 +367,10 @@ private theorem pent5_split1 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 
   dsimp only at htau_add; rw [P.hσ0] at htau_add
   have hd01_1 : (v0, v1) ∈ dart1OfFan V E1 := dart1_subset_splitFanEdge v0 v1 P.hd0
   have hd41_1 : (v4, v1) ∈ dart1OfFan V E1 := by
-    show ({v4, v1} : Set V3) ∈ splitFanEdge V (ESTD V) v0 v1
+    change ({v4, v1} : Set V3) ∈ splitFanEdge V (ESTD V) v0 v1
     rw [Set.pair_comm, ← P.hσ0]; exact Set.mem_insert _ _
   have hd14_1 : (v1, v4) ∈ dart1OfFan V E1 := by
-    show ({v1, v4} : Set V3) ∈ splitFanEdge V (ESTD V) v0 v1
+    change ({v1, v4} : Set V3) ∈ splitFanEdge V (ESTD V) v0 v1
     rw [← P.hσ0]; exact Set.mem_insert _ _
   have hd12_1 : (v1, v2) ∈ dart1OfFan V E1 := dart1_subset_splitFanEdge v0 v1 P.hd1
   have hd40_1 : (v4, v0) ∈ dart1OfFan V E1 := dart1_subset_splitFanEdge v0 v1 P.hd4
@@ -432,7 +441,8 @@ private theorem pent5_split1 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 
     obtain ⟨e1, e2, e3, e4, e5, e6⟩ := ys_eq_alt hfan1 hd14_1
     rw [e1, e2, e3, e4, e5, e6, hσ14_1] at haz; dsimp only at haz
     rw [dist_comm v1 v4, dist_comm v1 v0] at haz
-    rw [haz]; show dihY ‖v1‖ ‖v4‖ ‖v0‖ (dist v4 v0) (dist v0 v1) (dist v4 v1) =
+    rw [haz]
+    change dihY ‖v1‖ ‖v4‖ ‖v0‖ (dist v4 v0) (dist v0 v1) (dist v4 v1) =
       dihY ‖v1‖ ‖v0‖ ‖v4‖ (dist v4 v0) (dist v4 v1) (dist v0 v1)
     exact dihY_sym23_local _ _ _ _ _ _
   have haz_12_ineq : (0 : ℝ) ≤ azimDart V E1 (v1, v2) - 1.448 - 0.266 * (‖v1‖ - 2) +
@@ -508,9 +518,9 @@ private theorem pent5_split2 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 
   have hd34_1 : (v3, v4) ∈ dart1OfFan V E1 := dart1_subset_splitFanEdge v0 v1 P.hd3
   have hd40_1 : (v4, v0) ∈ dart1OfFan V E1 := dart1_subset_splitFanEdge v0 v1 P.hd4
   have hd41_1 : (v4, v1) ∈ dart1OfFan V E1 := by
-    show ({v4, v1} : Set V3) ∈ E1; rw [Set.pair_comm, ← P.hσ0]; exact Set.mem_insert _ _
+    change ({v4, v1} : Set V3) ∈ E1; rw [Set.pair_comm, ← P.hσ0]; exact Set.mem_insert _ _
   have hd14_1 : (v1, v4) ∈ dart1OfFan V E1 := by
-    show ({v1, v4} : Set V3) ∈ E1; rw [← P.hσ0]; exact Set.mem_insert _ _
+    change ({v1, v4} : Set V3) ∈ E1; rw [← P.hσ0]; exact Set.mem_insert _ _
   -- Check `face (v2, v3)` in `E1` equals `face (v4, v1)` (ncard = 4)
   have h23_in_Q : (v2, v3) ∈ (hypermapOfFanTl V E1 hfan1).face (v4, v1) := by
     rw [hexpl1.2.1, P.hface]
@@ -559,9 +569,9 @@ private theorem pent5_split2 {V : Set V3} {hlpfan : LpFan V (ESTD V)} {v0 v1 v2 
   dsimp only at hn2; rw [hσ23_1, hf23_1] at hn2
   have hd23_2 : (v2, v3) ∈ dart1OfFan V E2 := dart1_subset_splitFanEdge v2 v3 hd23_1
   have hd13_2 : (v1, v3) ∈ dart1OfFan V E2 := by
-    show ({v1, v3} : Set V3) ∈ E2; rw [Set.pair_comm, ← hσ23_1]; exact Set.mem_insert _ _
+    change ({v1, v3} : Set V3) ∈ E2; rw [Set.pair_comm, ← hσ23_1]; exact Set.mem_insert _ _
   have hd31_2 : (v3, v1) ∈ dart1OfFan V E2 := by
-    show ({v3, v1} : Set V3) ∈ E2; rw [← hσ23_1]; exact Set.mem_insert _ _
+    change ({v3, v1} : Set V3) ∈ E2; rw [← hσ23_1]; exact Set.mem_insert _ _
   have hd34_2 : (v3, v4) ∈ dart1OfFan V E2 := dart1_subset_splitFanEdge v2 v3 hd34_1
   have hd12_2 : (v1, v2) ∈ dart1OfFan V E2 := dart1_subset_splitFanEdge v2 v3 hd12_1
   have hd41_2 : (v4, v1) ∈ dart1OfFan V E2 := dart1_subset_splitFanEdge v2 v3 hd41_1
@@ -854,7 +864,6 @@ section
 
 namespace Kepler.Text.Tame.Tight
 
-open Classical
 open Kepler.Text (Hypermap setSum dTame tgt)
 open Kepler.Text.TameLp
 open Kepler.Graphs (squanderFace squanderVertex squanderTarget excessTCount)
@@ -862,8 +871,9 @@ open Kepler.Graphs (squanderFace squanderVertex squanderTarget excessTCount)
 /-! ## §1 Basic Integer Sum, Floor, and Meeting-Node Finiteness -/
 
 /-- Finite-support natural set sum (matches `StaticPeel.staticNsum` verbatim). -/
-noncomputable def nsum {α : Type*} (s : Set α) (f : α → ℕ) : ℕ :=
-  if h : s.Finite then ∑ x ∈ h.toFinset, f x else 0
+noncomputable def nsum {α : Type*} (s : Set α) (f : α → ℕ) : ℕ := by
+  classical
+  exact if h : s.Finite then ∑ x ∈ h.toFinset, f x else 0
 
 /-- Scaled natural floor `⌊x * d⌋₊`. -/
 noncomputable def nfloor (d : ℕ) (x : ℝ) : ℕ := ⌊x * (d : ℝ)⌋₊
@@ -1160,7 +1170,6 @@ section
 
 namespace Kepler.Text.Tame.Tight
 
-open Classical
 open Kepler.Geom Kepler.Text Kepler.Text.Fan Kepler.Text.TameLp
 open Kepler.Assembly (LpIneqs idsLpIneqs lpIneqProp)
 open Kepler.Text.LP.GeoCore.HeadSupply (contravening_tame9a)
@@ -1394,6 +1403,7 @@ theorem kcCase50_sum (V : Set V3) (hfan : FAN 0 V (ESTD V)) (hc : Contravening V
       rw [htau_eq y hyn, haz_eq y hyn]; linarith
     have hsum_le := Finset.sum_le_sum hpt
     have hsum_az : ∑ y ∈ hfinN.toFinset, azimDart V (ESTD V) y = 2 * Real.pi := by
+      classical
       have h1 := SUM_AZIM_DART_NODE_TL hfan (dartsTl_mem hd) (fun y hy _ => hfs y hy)
       rw [setSum] at h1
       change (if h : (H.node d).Finite then ∑ w ∈ h.toFinset, azimDart V (ESTD V) w else 0) = 2 *

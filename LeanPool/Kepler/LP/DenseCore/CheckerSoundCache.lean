@@ -440,7 +440,7 @@ private theorem nf_isEmpty {β : Type} (q : List β) :
 public theorem buildDenseCache_eq_spec (fs : DenseFaceState) :
     buildDenseCache fs = buildDenseCacheSpec fs := by
   show buildDenseCacheK fs = _
-  unfold buildDenseCacheK buildDenseCacheSpec elementsOfFacesFast
+  unfold buildDenseCacheK buildDenseCacheSpec assembleDenseCache elementsOfFacesFast
   simp only [nf_ite]
   simp only [facesBoundOkK_eq, buildRawDartsAllK_eq, checkNodupDartsNatK_eq, flattenRevK_eq,
     elementsGoFastK_eq, dedupEdgesAndIdxK_eq, listLenK_eq, buildNodeIdxAndMaskK_eq,
