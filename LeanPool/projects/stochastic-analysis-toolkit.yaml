@@ -87,6 +87,13 @@ summary: Malliavin calculus for functionals of finitely many independent finite 
   transforms on the full canonical path space, a variational formula of Donsker–Varadhan type
   with random predictable factors, the Donsker–Varadhan formula for functions unbounded below,
   and the convergence of relative entropies along increasing observations.
+  On the Poisson side there are also the Barbour–Eagleson bound (1 - e^{-r}) / r on the increments of
+  the Stein–Chen solution and the resulting Poisson approximation of sums of locally dependent
+  indicators. A finite-intensity extension of Wu's centered exponential bound applies on arbitrary
+  measurable spaces with a pointwise absolute add-one bound of one, and yields a single-observable
+  analogue of the transport inequality of Ma, Shen, Wang and Wu. A generalization of Pólya's theorem
+  to monotone functions along arbitrary filters gives uniform convergence of distribution functions
+  under weak convergence to a law without atoms.
 branch: probability theory
 entry_module: LeanPool.StochasticAnalysisToolkit
 authors:
@@ -173,6 +180,10 @@ main_declarations:
 - ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_equivalent_iff
 - ProbabilityTheory.MarkedPointProcess.girsanovKernel_poissonMPPKernel_eq_setLIntegral_of_subset
 - InformationTheory.isLUB_integral_sub_toReal_klDiv
+- ProbabilityTheory.abs_steinSolution_succ_sub_le
+- ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le
+- ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le
+- MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
 main_results:
 - declaration: ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal_le
   informal: On a finite product of finite probability spaces, for a centred functional F with G =
@@ -720,6 +731,41 @@ main_results:
     doi:10.1137/1.9781611970241.ch10, for the entropy variational characterization with bounded
     test functions. This formalization uses Tau Ceti's Gibbs inequality for the upper bound
     and approaches the supremum by tilting with min f m.
+- declaration: ProbabilityTheory.abs_steinSolution_succ_sub_le
+  informal: 'Let r > 0 and A ⊆ ℕ, and let g be the solution of the Stein–Chen equation
+    r g(j + 1) - j g(j) = 1_A(j) - Po(r)(A) with g(0) = 0. Then
+    |g(m + 2) - g(m + 1)| ≤ (1 - e^{-r}) / r for every m, uniformly in A.'
+  source_ref: 'A. D. Barbour and G. K. Eagleson, Poisson approximation for some statistics based on
+    exchangeable trials, Adv. Appl. Probab. 15 (1983), 585–600, doi:10.2307/1426620.'
+- declaration: ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le
+  informal: 'Let X_i be finitely many {0, 1}-valued random variables with means p_i and r = ∑ p_i > 0,
+    and let N_i ∋ i be such that X_i is independent of ∑_{j ∉ N_i} X_j. Then for every A ⊆ ℕ,
+    |P(∑ X_i ∈ A) - Po(r)(A)| ≤ min(1, 1/r) (∑_i ∑_{j ∈ N_i} p_i p_j
+    + ∑_i ∑_{j ∈ N_i, j ≠ i} E[X_i X_j]).'
+  source_ref: 'R. Arratia, L. Goldstein and L. Gordon, Two moments suffice for Poisson
+    approximations: the Chen-Stein method, Ann. Probab. 17 (1989), 9–25,
+    doi:10.1214/aop/1176991491, Theorem 1 with the sum-conditioned term b₃′ = 0.
+    The factor min(1, 1/r) follows from the increment bound of Barbour and Eagleson (1983).'
+- declaration: ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le
+  informal: 'Let N be a Poisson random measure with finite intensity Λ on a measurable space X, and
+    F a measurable functional of measures with |F(ξ + δ_x) - F(ξ)| ≤ 1 for all ξ and x. Then for
+    t ≥ 0, log E exp(t (F(N) - E F(N))) ≤ Λ(X) (e^t - t - 1). Neither boundedness nor integrability
+    of F is assumed.'
+  source_ref: 'L. Wu, A new modified logarithmic Sobolev inequality for Poisson point processes and
+    several applications, Probab. Theory Related Fields 118 (2000), 427–438,
+    doi:10.1007/PL00008749, Proposition 3.1, equation (3.5), gives the bounded-functional estimate
+    with absolute add-one increments. Proposition 3.2, equation (3.7), treats possibly unbounded
+    functionals with an increment of fixed sign at each point. Wu assumes a countably generated
+    σ-algebra. Lean extends the absolute unit add-one bound to possibly unbounded functionals of
+    a finite-intensity Poisson random measure on an arbitrary measurable space, using superposition
+    and splitting of the intensity.'
+- declaration: MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
+  informal: If probability measures on ℝ converge weakly to a probability measure without atoms, then
+    their distribution functions converge uniformly on ℝ.
+  source_ref: 'G. Pólya, Über den zentralen Grenzwertsatz der Wahrscheinlichkeitsrechnung und das
+    Momentenproblem, Math. Z. 8 (1920), Satz I, p. 173, doi:10.1007/BF01206525.
+    The Lean result is a weak-convergence corollary of the generalization to bounded monotone
+    functions along arbitrary filters.'
 tags:
 - malliavin-calculus
 - steins-method
