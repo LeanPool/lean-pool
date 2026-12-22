@@ -22,7 +22,7 @@ eigenspace is the space `evenLoads` of even loads. The stress sectors `S^±(B)` 
 framework, by the conditions on pairs `e, -e ∈ B`. For an antipodal framework the involution
 `α`, `(α ω)_e = ω_{-e}`, is `IsAntipodal.weightNeg`, and `δ_B ∘ α = J ∘ δ_B`
 (`IsAntipodal.equilibriumMap_weightNeg`), which splits `S(B) = S^+(B) ⊕ S^-(B)`.
-The signed extension `ω ↦ ext(ω) - α ext(ω)` (`IsAntipodal.signedExt`) embeds the stresses of a framework
+The signed extension `ω ↦ ext(ω) - α ext(ω)` (`IsAntipodal.signedExt`) embeds the stresses of
 `H ⊆ B` with `H ∩ -H = ∅` into `S^-(B)` (`IsAntipodal.exists_signedExt`).
 
 Everything here is general linear algebra over an arbitrary real vector space.
