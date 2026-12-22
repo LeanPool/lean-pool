@@ -196,8 +196,8 @@ noncomputable def succ {n : ℕ} (a : LiftStage p f n) (hp : LiftsBoundaries p) 
     exact Prod.ext ((f.source_app n x).symm.trans (a.fac n le_rfl _).symm)
       ((f.target_app n x).symm.trans (a.fac n le_rfl _).symm)
   choose z hz hzp using h
-  have hs x := (congrArg (fun b => b.1.1) (hz x)).symm
-  have ht x := (congrArg (fun b => b.1.2) (hz x)).symm
+  have hs x := (congrArg (fun b => b.val.1) (hz x)).symm
+  have ht x := (congrArg (fun b => b.val.2) (hz x)).symm
   exact
     { app := fun k hk x => if h : k ≤ n then a.app k h x else by
         have e : k = n + 1 := by omega

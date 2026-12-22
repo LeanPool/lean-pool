@@ -92,12 +92,12 @@ theorem Hom.map_parallel {X Y : GlobularSet.{u}} (f : Hom X Y) {n : ℕ}
 /-- Map boundary data by applying a globular map to its faces. -/
 def Hom.boundaryMap {X Y : GlobularSet.{u}} (f : Hom X Y) : ∀ n, X.Boundary n → Y.Boundary n
   | 0, _ => PUnit.unit
-  | n + 1, b => ⟨(f.app n b.1.1, f.app n b.1.2), by
+  | n + 1, b => ⟨(f.app n b.val.1, f.app n b.val.2), by
       cases n with
       | zero => trivial
       | succ n =>
-        exact ⟨by rw [← f.source_app, ← f.source_app, b.2.1],
-          by rw [← f.target_app, ← f.target_app, b.2.2]⟩⟩
+        exact ⟨by rw [← f.source_app, ← f.source_app, b.property.1],
+          by rw [← f.target_app, ← f.target_app, b.property.2]⟩⟩
 
 end GlobularSet
 
@@ -596,7 +596,7 @@ def Components {C : GlobularTheory.{v}} (X : C.Model) : Type v :=
 /-- The quotient of based loops by the relation of being joined by a higher cell. -/
 def HomotopyGroup {C : GlobularTheory.{v}} (X : C.Model) (hC : C.IsCoherator)
     (x : X.underlying.Cell 0) (n : ℕ) : Type v :=
-  Quot (fun a b : X.Loops hC x n => X.underlying.Joined (n + 1) a.1 b.1)
+  Quot (fun a b : X.Loops hC x n => X.underlying.Joined (n + 1) a.val b.val)
 
 /-- The map on based loops induced by a model morphism. -/
 noncomputable def loopsMap {C : GlobularTheory.{v}} {X Y : C.Model} (f : X ⟶ Y)
@@ -614,9 +614,9 @@ noncomputable def loopsMap {C : GlobularTheory.{v}} {X Y : C.Model} (f : X ⟶ Y
       change (underlyingMap f).app (k + 1) (X.unitCell hC k (X.baseCell hC x k)) =
         Y.unitCell hC k ((underlyingMap f).app k (X.baseCell hC x k)) at h
       simpa only [baseCell, ih] using h
-  exact fun z => ⟨(underlyingMap f).app (n + 1) z.1,
-    by rw [← (underlyingMap f).source_app, z.2.1, hb],
-    by rw [← (underlyingMap f).target_app, z.2.2, hb]⟩
+  exact fun z => ⟨(underlyingMap f).app (n + 1) z.val,
+    by rw [← (underlyingMap f).source_app, z.property.1, hb],
+    by rw [← (underlyingMap f).target_app, z.property.2, hb]⟩
 
 /-- The induced map on components. -/
 noncomputable def componentsMap {C : GlobularTheory.{v}} {X Y : C.Model} (f : X ⟶ Y) :

@@ -56,8 +56,8 @@ theorem cutoffLow_face (X : GlobularSet.{u}) {q n : ℕ} (h : n + 1 ≤ q)
 theorem cutoff_seam_face (X : GlobularSet.{u}) (q : ℕ) (side : Bool)
     (x : (X.cutoff q).Cell (q + 1)) :
     X.cutoffLow (q := q) le_rfl (X.cutoffFace q q side x) =
-      (if side then (X.cutoffHigh (Nat.lt_succ_self q) x).1.2
-        else (X.cutoffHigh (Nat.lt_succ_self q) x).1.1) :=
+      (if side then (X.cutoffHigh (Nat.lt_succ_self q) x).val.2
+        else (X.cutoffHigh (Nat.lt_succ_self q) x).val.1) :=
   coord_face _ _ (fun _ => cast_heq _ _) (fun _ => cast_heq _ _)
     _ _ (X.cutoffFace_seam q side) x
 
@@ -94,21 +94,21 @@ theorem cutoff_boundary_seam_bijective (X : GlobularSet.{u}) (q : ℕ) :
     apply Subtype.ext
     apply Prod.ext
     · have hs := congrArg (fun b : (X.cutoff q).Boundary (q + 1) =>
-        X.cutoffLow (q := q) le_rfl b.1.1) h
+        X.cutoffLow (q := q) le_rfl b.val.1) h
       change X.cutoffLow _ (X.cutoffFace q q false x) =
         X.cutoffLow _ (X.cutoffFace q q false y) at hs
       rw [X.cutoff_seam_face q false x, X.cutoff_seam_face q false y] at hs
       exact hs
     · have ht := congrArg (fun b : (X.cutoff q).Boundary (q + 1) =>
-        X.cutoffLow (q := q) le_rfl b.1.2) h
+        X.cutoffLow (q := q) le_rfl b.val.2) h
       change X.cutoffLow _ (X.cutoffFace q q true x) =
         X.cutoffLow _ (X.cutoffFace q q true y) at ht
       rw [X.cutoff_seam_face q true x, X.cutoff_seam_face q true y] at ht
       exact ht
   · intro b
     let c : X.Boundary (q + 1) :=
-      ⟨(X.cutoffLow le_rfl b.1.1, X.cutoffLow le_rfl b.1.2),
-        (X.cutoffLow_parallel le_rfl _ _).mp b.2⟩
+      ⟨(X.cutoffLow le_rfl b.val.1, X.cutoffLow le_rfl b.val.2),
+        (X.cutoffLow_parallel le_rfl _ _).mp b.property⟩
     refine ⟨(X.cutoffHigh (Nat.lt_succ_self q)).symm c, ?_⟩
     apply Subtype.ext
     apply Prod.ext
@@ -116,15 +116,15 @@ theorem cutoff_boundary_seam_bijective (X : GlobularSet.{u}) (q : ℕ) :
       change X.cutoffLow _ (X.cutoffFace q q false _) = _
       rw [X.cutoff_seam_face]
       change (X.cutoffHigh (Nat.lt_succ_self q)
-        ((X.cutoffHigh (Nat.lt_succ_self q)).symm c)).1.1 = c.1.1
-      exact congrArg (fun b : X.Boundary (q + 1) => b.1.1)
+        ((X.cutoffHigh (Nat.lt_succ_self q)).symm c)).val.1 = c.val.1
+      exact congrArg (fun b : X.Boundary (q + 1) => b.val.1)
         ((X.cutoffHigh (Nat.lt_succ_self q)).apply_symm_apply c)
     · apply (X.cutoffLow (q := q) le_rfl).injective
       change X.cutoffLow _ (X.cutoffFace q q true _) = _
       rw [X.cutoff_seam_face]
       change (X.cutoffHigh (Nat.lt_succ_self q)
-        ((X.cutoffHigh (Nat.lt_succ_self q)).symm c)).1.2 = c.1.2
-      exact congrArg (fun b : X.Boundary (q + 1) => b.1.2)
+        ((X.cutoffHigh (Nat.lt_succ_self q)).symm c)).val.2 = c.val.2
+      exact congrArg (fun b : X.Boundary (q + 1) => b.val.2)
         ((X.cutoffHigh (Nat.lt_succ_self q)).apply_symm_apply c)
 
 theorem cutoff_boundary_bijective (X : GlobularSet.{u}) (q j : ℕ) (hj : q < j) :
@@ -148,12 +148,12 @@ theorem cutoff_boundary_bijective (X : GlobularSet.{u}) (q j : ℕ) (hj : q < j)
       apply (X.cutoffHigh (Nat.lt_trans hq (Nat.lt_succ_self j))).injective
       rw [← hs, ← hs]
       exact congrArg (fun c : (X.cutoff q).Boundary (j + 1) =>
-        X.cutoffHigh hq c.1.1) hab
+        X.cutoffHigh hq c.val.1) hab
     · intro b
-      have w : b.1.1 = b.1.2 := (ih hq).1
-        (((X.cutoff q).parallel_iff_boundary_eq j _ _).mp b.2)
+      have w : b.val.1 = b.val.2 := (ih hq).1
+        (((X.cutoff q).parallel_iff_boundary_eq j _ _).mp b.property)
       let z := (X.cutoffHigh (Nat.lt_trans hq (Nat.lt_succ_self j))).symm
-        (X.cutoffHigh hq b.1.1)
+        (X.cutoffHigh hq b.val.1)
       refine ⟨z, Subtype.ext (Prod.ext ?_ ?_)⟩
       · apply (X.cutoffHigh hq).injective
         exact (hs z).trans (Equiv.apply_symm_apply _ _)

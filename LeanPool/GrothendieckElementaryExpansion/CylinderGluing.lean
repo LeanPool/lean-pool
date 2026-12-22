@@ -128,16 +128,16 @@ noncomputable def succ (a : RelativeStage e p f b k hk) (hk' : k + 1 ≤ m)
       · exact (a.stage.fac k le_rfl (S.target k x)).trans (f.target_app k x)
   choose l hlb hlg using fun x => H (a.stage.nextBoundary x) (z x) (hz x).symm
   let s := a.stage.extendTop l
-    (fun x => congrArg (fun t => t.1.1) (hlb x))
-    (fun x => congrArg (fun t => t.1.2) (hlb x))
-    (fun x => congrArg (fun t => t.1.2) (hlg x))
+    (fun x => congrArg (fun t => t.val.1) (hlb x))
+    (fun x => congrArg (fun t => t.val.2) (hlb x))
+    (fun x => congrArg (fun t => t.val.2) (hlg x))
   refine ⟨s, ?_⟩
   intro j hj x
   by_cases h : j ≤ k
   · simpa only [s, GlobularSet.LiftStage.extendTop, dite_eq_left h] using a.fac_right j h x
   · have hj' : j = k + 1 := by omega
     subst j
-    have hx : l x ≫ p = b.app (k + 1) hk' x := congrArg (fun t => t.1.1) (hlg x)
+    have hx : l x ≫ p = b.app (k + 1) hk' x := congrArg (fun t => t.val.1) (hlg x)
     simpa only [s, GlobularSet.LiftStage.extendTop, dite_eq_right (by omega : ¬ k + 1 ≤ k)] using hx
 
 theorem succ_old (a : RelativeStage e p f b k hk) (hk' : k + 1 ≤ m)

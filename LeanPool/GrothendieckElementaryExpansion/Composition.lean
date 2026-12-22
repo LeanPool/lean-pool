@@ -168,7 +168,7 @@ theorem Hom.boundaryMap_id (X : GlobularSet.{u}) (n : ℕ) (b : X.Boundary n) :
 theorem HasFillers.joined {X : GlobularSet.{u}} (hX : X.HasFillers)
     {n : ℕ} {a b : X.Cell n} (hp : X.Parallel n a b) : X.Joined n a b := by
   obtain ⟨z, hz⟩ := hX (n + 1) ⟨(a, b), hp⟩
-  exact ⟨z, congrArg (fun x => x.1.1) hz, congrArg (fun x => x.1.2) hz⟩
+  exact ⟨z, congrArg (fun x => x.val.1) hz, congrArg (fun x => x.val.2) hz⟩
 
 theorem HasFillers.retract {X Y : GlobularSet.{u}} (hY : Y.HasFillers)
     (i : Hom X Y) (r : Hom Y X) (hir : i.comp r = Hom.id X) : X.HasFillers := by

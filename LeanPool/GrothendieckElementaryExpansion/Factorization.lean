@@ -123,9 +123,9 @@ theorem exists_extend {n q : ℕ} (a : FactorStage η f n)
     let z (x : R.Cell (n + 1)) := e.symm (a.nextBoundary x)
     have hb x : Y.boundary (n + 1) (z x) = a.nextBoundary x := e.apply_symm_apply _
     have hs x : a.app n le_rfl (R.source n x) = Y.source n (z x) :=
-      (congrArg (fun b => b.1.1) (hb x)).symm
+      (congrArg (fun b => b.val.1) (hb x)).symm
     have ht x : a.app n le_rfl (R.target n x) = Y.target n (z x) :=
-      (congrArg (fun b => b.1.2) (hb x)).symm
+      (congrArg (fun b => b.val.2) (hb x)).symm
     have hf x : z (η.app (n + 1) x) = f.app (n + 1) x := by
       apply e.injective
       change Y.boundary (n + 1) (z _) = Y.boundary (n + 1) _

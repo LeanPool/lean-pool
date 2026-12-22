@@ -33,11 +33,11 @@ noncomputable def boundaryDesc : B.bd (j + 1) ⟶ Y :=
 @[reassoc] theorem boundaryDesc_left :
     B.left j ≫ boundaryDesc f a = a.app j le_rfl ⟨Globe.source j⟩ := by
   have h := ((B.boundaryEquiv (j + 1)).equiv Y).apply_symm_apply (a.nextBoundary ⟨𝟙 _⟩)
-  exact congrArg (fun b => b.1.1) h
+  exact congrArg (fun b => b.val.1) h
 @[reassoc] theorem boundaryDesc_right :
     B.right j ≫ boundaryDesc f a = a.app j le_rfl ⟨Globe.target j⟩ := by
   have h := ((B.boundaryEquiv (j + 1)).equiv Y).apply_symm_apply (a.nextBoundary ⟨𝟙 _⟩)
-  exact congrArg (fun b => b.1.2) h
+  exact congrArg (fun b => b.val.2) h
 
 @[reassoc] theorem boundaryApp_desc (k : ℕ) (hk : k ≤ j)
     (x : (GlobularPresheaf.disk.{v} (j + 1)).underlying.Cell k) :

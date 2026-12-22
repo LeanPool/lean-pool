@@ -37,7 +37,7 @@ theorem source_bijective_of_coskeletal (X : GlobularSet.{u}) (q n : ℕ)
   · intro x
     have hp : X.Parallel n x x := by cases n <;> simp [Parallel]
     obtain ⟨z, hz⟩ := (hX (n + 1) (by omega)).2 ⟨(x, x), hp⟩
-    exact ⟨z, congrArg (fun b => b.1.1) hz⟩
+    exact ⟨z, congrArg (fun b => b.val.1) hz⟩
 
 end GlobularSet
 
@@ -143,7 +143,7 @@ theorem exactBoundaryTest_split_into_coskeletal {X Y : GlobularSet.{u}}
       apply (Y.parallel_iff_boundary_eq d _ _).2
       rw [← i.boundary_app, hb, hy]
     obtain ⟨z, hz⟩ := hhi (d + 1) (by omega) ⟨(_, _), hp⟩
-    exact ⟨z, congrArg (fun z => z.1.1) hz, congrArg (fun z => z.1.2) hz⟩
+    exact ⟨z, congrArg (fun z => z.val.1) hz, congrArg (fun z => z.val.2) hz⟩
 
 end GlobularSet
 
