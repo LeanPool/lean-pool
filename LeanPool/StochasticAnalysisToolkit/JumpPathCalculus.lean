@@ -21,6 +21,8 @@ Let `V` be a Banach space and `x` a path with an integrable velocity `b` and fin
 
 `x(s-) = x₀ + ∑_{t_i < s} j_i + ∫_0^s b`.
 
+The terminal value `x(τ) = x₀ + ∑_{t_i ≤ τ} j_i + ∫_0^τ b` includes a jump at `τ`.
+
 For `f : V → ℝ` of class `C¹` on an open set that contains the path,
 
 `f(x(τ)) = f(x₀) + ∑_i [f(x(t_i-) + j_i) - f(x(t_i-))] + ∫_0^τ f'(x(s-)) b(s) ds`.
@@ -127,10 +129,12 @@ theorem sub_eq_integral_fderiv_comp_primitive (hU : IsOpen U)
   exact ((hf _ (hxu s hs')).comp_hasDerivAt s
     ((h (hsub hs') 0 (by simp)).const_add x₀)).deriv
 
-/-- **Change of variables along a path with finitely many jumps.** The path has left limits
-`x s = x₀ + ∑_{t_i < s} j_i + ∫_0^s b` and jumps by `j_i` at `t_i`. If `f` is of class `C¹` on an
-open set `U` that contains the left limits and the values after the jumps, then
-`f(x(τ)) = f(x₀) + ∑_i [f(x(t_i-) + j_i) - f(x(t_i-))] + ∫_0^τ f'(x(s-)) b(s) ds`. -/
+/-- **Change of variables along a path with finitely many jumps.** The argument `x s`
+represents the left-limit expression `x₀ + ∑_{t_i < s} j_i + ∫_0^s b`. The terminal value
+`x₀ + ∑_{t_i ≤ τ} j_i + ∫_0^τ b` includes any jump at `τ`. If `f` is of class `C¹` on
+an open set `U` containing the left limits and the values after the jumps, the change in
+`f` up to that terminal value is the sum of its jump differences plus the integral of
+`f'(x s) b(s)`. -/
 theorem apply_eq_add_sum_jump_add_integral (hU : IsOpen U)
     (hf : ∀ x ∈ U, HasFDerivAt f (f' x) x) (hf' : ContinuousOn f' U) {b : ℝ → V} {τ : ℝ}
     (hb : IntervalIntegrable b volume 0 τ) (h0τ : 0 ≤ τ) (x₀ : V) (t : ℕ → ℝ) (j : ℕ → V) (N : ℕ)

@@ -16,12 +16,13 @@ import Mathlib.Analysis.Calculus.MeanValue
 
 Let the points `Tₙ` with marks `Zₙ` have the predictable intensity `λ` on `[0, τ]` with respect to
 `ν` (`HasPredictableIntensity`). Let `V` be a separable Banach space, `c(t, z)` a predictable jump
-size and `β(t)` a predictable drift, both with values in `V`. The process
+size and `β(t)` a predictable drift, both with values in `V`. Define the process by
 
-`X_t = x₀ + ∑_{Tₙ ≤ t} c(Tₙ, Zₙ) + ∫_0^t β(s) ds`
+`X_t = x₀ + ∑_{Tₙ ≤ t} c(Tₙ, Zₙ) + ∫_0^t β(s) ds`.
 
-has left limits `X_{t-}` that are predictable. For `f : V → ℝ` of class `C¹` with a bounded
-derivative,
+The predictable expression `leftPath` sums only jumps with `Tₙ < t`. On paths with
+finitely many jumps and integrable drift on `[0, τ]`, this expression gives the left limit
+`X_{t-}` for `0 < t ≤ τ`. For `f : V → ℝ` of class `C¹` with a bounded derivative,
 
 `E f(X_τ) = f(x₀) + E ∫_0^τ f'(X_{s-}) β(s) ds
   + E ∫_0^τ ∫ [f(X_{s-} + c(s, z)) - f(X_{s-})] λ(s, z) ν(dz) ds`.
@@ -33,7 +34,8 @@ drift `1`.
 
 ## Main results
 
-* `HasPredictableIntensity.measurable_leftPath`: the left limits are predictable.
+* `HasPredictableIntensity.measurable_leftPath` proves predictability of the expression
+  `leftPath` by summing the predictable jump contributions and adding the drift integral.
 * `HasPredictableIntensity.integral_apply_path`: Dynkin's formula.
 
 ## References
@@ -54,7 +56,8 @@ namespace ProbabilityTheory.MarkedPointProcess
 variable {Ω E V : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] [NormedAddCommGroup V]
   [NormedSpace ℝ V]
 
-/-- The left limit `x₀ + ∑_{Tₙ < t} c(Tₙ, Zₙ) + ∫_0^t β` at `(t, ω)`. -/
+/-- The expression `x₀ + ∑_{Tₙ < t} c(Tₙ, Zₙ) + ∫_0^t β` at `(t, ω)`, which gives the
+left limit at positive times for paths with finitely many jumps and integrable drift. -/
 noncomputable def leftPath (T : ℕ → Ω → ℝ≥0∞) (Z : ℕ → Ω → E) (c : (ℝ≥0∞ × Ω) × E → V)
     (β : ℝ≥0∞ × Ω → V) (x₀ : V) (p : ℝ≥0∞ × Ω) : V :=
   x₀ + ∑' n, (if T n p.2 < p.1 then c ((T n p.2, p.2), Z n p.2) else 0) +
@@ -104,7 +107,7 @@ variable [CompleteSpace V] [MeasurableSpace V] [BorelSpace V] [SecondCountableTo
 
 include H hc hβ
 
-/-- **The left limits are predictable.** -/
+/-- The strict-before-time jump sum plus the accumulated drift and initial value is predictable. -/
 theorem measurable_leftPath (x₀ : V) : Measurable[𝓕.predictable] (leftPath T Z c β x₀) := by
   have h1 : Measurable[predictableMark (E := Unit) 𝓕] fun x => β x.1 := by
     let mp : MeasurableSpace (ℝ≥0∞ × Ω) := 𝓕.predictable

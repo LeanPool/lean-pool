@@ -20,7 +20,8 @@ For `p ≥ 2` and a real martingale `M` in `L^p`,
 `‖M_n‖_p² ≤ ‖M_0‖_p² + (p - 1) ∑_{i < n} ‖M_{i+1} - M_i‖_p²`.
 
 This is a Marcinkiewicz–Zygmund type inequality in which the sum of the squares is outside the
-norm. The constant `p - 1` is due to E. Rio.
+norm. The martingale bound appears in Rio (2009). Pinelis (1994, Proposition 2.1 and
+inequality (2.3)) gives the earlier curvature estimate underlying the factor `p - 1`.
 
 ## Main results
 
@@ -39,6 +40,8 @@ at most `2 (p - 1) t ‖Y‖_p²`.
 
 * E. Rio, *Moment inequalities for sums of dependent random variables under projective
   conditions*, J. Theoret. Probab. 22 (2009), 146–163, doi:10.1007/s10959-008-0155-9.
+* I. Pinelis, *Optimum bounds for the distributions of martingales in Banach spaces*,
+  Ann. Probab. 22 (1994), 1679–1706, doi:10.1214/aop/1176988477.
 -/
 
 public section

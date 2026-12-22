@@ -462,6 +462,12 @@ sources:
   authors:
   - Emmanuel Rio
   note: The martingale inequality with constant p - 1, for real p ≥ 2.
+- title: Optimum bounds for the distributions of martingales in Banach spaces
+  id: https://doi.org/10.1214/aop/1176988477
+  relationship: background
+  authors:
+  - Iosif Pinelis
+  note: Proposition 2.1 and inequality (2.3) give the curvature estimate for squared Lp norms.
 - title: Markov Processes
   id: https://doi.org/10.1007/978-3-662-00031-1
   relationship: background

@@ -810,7 +810,8 @@ main_results:
   informal: 'Let a path in a Banach space have integrable velocity b on [0, τ] and jumps j_i at finitely
     many times t_i, with left limits x(s-). If f is C¹ on an open set containing the left limits
     and the values x(t_i-) + j_i, then s ↦ f''(x(s-)) b(s) is integrable and
-    f(x(τ)) = f(x(0)) + ∑_i (f(x(t_i-) + j_i) - f(x(t_i-))) + ∫_0^τ f''(x(s-)) b(s) ds.'
+    f(x(τ)) = f(x₀) + ∑_i (f(x(t_i-) + j_i) - f(x(t_i-))) + ∫_0^τ f''(x(s-)) b(s) ds,
+    where x₀ is the initial value before any jump at 0 and x(τ) includes any jump at τ.'
   source_ref: 'P. Protter, Stochastic Integration and Differential Equations, 2nd ed., Springer
     2005, Chapter II, Theorem 31, doi:10.1007/978-3-662-10061-5, for real processes of finite
     variation. The Lean statement treats finitely many jumps and an absolutely continuous part, in a
