@@ -753,10 +753,12 @@ main_results:
     of F is assumed.'
   source_ref: 'L. Wu, A new modified logarithmic Sobolev inequality for Poisson point processes and
     several applications, Probab. Theory Related Fields 118 (2000), 427–438,
-    doi:10.1007/PL00008749, Proposition 3.2, equation (3.7), gives the centered exponential
-    comparison for possibly unbounded functionals on a countably generated measurable space.
-    The Lean extension uses finite intensity, a pointwise absolute unit add-one bound, and
-    an arbitrary measurable space. The proof uses superposition and splitting of the intensity.'
+    doi:10.1007/PL00008749, Proposition 3.1, equation (3.5), gives the bounded-functional estimate
+    with absolute add-one increments. Proposition 3.2, equation (3.7), treats possibly unbounded
+    functionals with an increment of fixed sign at each point. Wu assumes a countably generated
+    σ-algebra. Lean extends the absolute unit add-one bound to possibly unbounded functionals of
+    a finite-intensity Poisson random measure on an arbitrary measurable space, using superposition
+    and splitting of the intensity.'
 - declaration: MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
   informal: If probability measures on ℝ converge weakly to a probability measure without atoms, then
     their distribution functions converge uniformly on ℝ.

@@ -293,10 +293,12 @@ sources:
   relationship: formalizes
   authors:
   - Liming Wu
-  note: Proposition 3.2, equation (3.7), gives a centered exponential comparison for possibly
-    unbounded functionals. Wu assumes a countably generated σ-algebra in §1.1. The Lean extension
-    to an arbitrary measurable space uses finite intensity and a pointwise absolute add-one bound
-    of one, with a proof by superposition and splitting.
+  note: Proposition 3.1, equation (3.5), gives the bounded-functional estimate with absolute
+    add-one increments. Proposition 3.2, equation (3.7), treats possibly unbounded functionals with
+    an increment of fixed sign at each point. Wu assumes a countably generated σ-algebra in §1.1.
+    Lean extends the absolute unit add-one bound to possibly unbounded functionals of a
+    finite-intensity Poisson random measure on an arbitrary measurable space, using superposition
+    and splitting.
 - title: "Transportation inequalities: From Poisson to Gibbs measures"
   id: https://doi.org/10.3150/00-BEJ268
   relationship: formalizes
