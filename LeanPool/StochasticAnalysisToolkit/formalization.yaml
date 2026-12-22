@@ -108,14 +108,17 @@ project:
     to monotone functions along arbitrary filters gives uniform convergence of distribution functions
     under weak convergence to a law without atoms.
     Files on point processes with a stochastic intensity define the predictable intensity λ of a
-    marked point process for a filtration that may be larger than the natural one, derive it from the
-    compensator λ dt ν(dz), and construct processes whose intensity depends on the whole past
-    through measurable factors bounded above and away from zero, for a finite measure ν on the
-    marks. For C¹ functions they prove the change of variables formula along a path in a Banach space
-    with integrable velocity and finitely many jumps, and Dynkin's formula for processes with
-    predictable jumps and drift in a separable Banach space. Rio's inequality bounds the square of the
-    L^p norm of a real martingale, p ≥ 2, by that of its initial value plus p - 1 times the sum of the
-    squares of the L^p norms of its increments.
+    marked point process for a filtration that may be larger than the natural one. For a nonempty
+    standard Borel mark space and an s-finite reference measure ν, a finite-horizon adapter specializes
+    the existing Jacod compensation identity when the compensator has density λ with respect to
+    dt ν(dz). The existence result constructs processes whose intensity depends on the whole past
+    through measurable factors bounded above and away from zero, for a finite measure ν on the marks.
+    For C¹ functions, the extension proves the change of variables formula along a Banach-space path
+    with integrable velocity and finitely many jumps. It also proves Dynkin's formula for predictable
+    jumps and drift in a separable Banach space when the finite event times are positive and strictly
+    increasing and there are almost surely finitely many events by the horizon. Rio's inequality
+    bounds the square of the L^p norm of a real martingale, p ≥ 2, by that of its initial value plus
+    p - 1 times the sum of the squares of the L^p norms of its increments.
   authors:
   - Michel Hua
   license: Apache-2.0
@@ -571,9 +574,8 @@ status:
   - declaration: ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le
   - declaration: ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le
   - declaration: MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
-  - declaration: ProbabilityTheory.MarkedPointProcess.hasPredictableIntensity_of_mppCompensator
   - declaration: ProbabilityTheory.MarkedPointProcess.exists_hasPredictableIntensity
-  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path
+  - declaration: ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite
   - declaration: MeasureTheory.apply_eq_add_sum_jump_add_integral
   - declaration: ProbabilityTheory.eLpNorm_martingale_sq_le
 automation:

@@ -5,6 +5,7 @@ Authors: Michel Hua
 -/
 module
 
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessTrace
 public import Mathlib.Probability.Process.Predictable
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Integral.Prod
@@ -78,35 +79,24 @@ structure HasPredictableIntensity (P : Measure Ω) (𝓕 : Filtration ℝ≥0∞
 /-! ### Trace σ-algebras -/
 
 /-- The sets whose trace on `D` is measurable for `m`. -/
-@[instance_reducible]
-def traceOn {α : Type*} (m : MeasurableSpace α) (D : Set α) (hD : MeasurableSet[m] D) :
-    MeasurableSpace α where
-  MeasurableSet' B := MeasurableSet[m] (D ∩ B)
-  measurableSet_empty := by simp
-  measurableSet_compl B hB := by
-    have : D ∩ Bᶜ = D \ (D ∩ B) := by ext; simp
-    rw [this]
-    exact hD.diff hB
-  measurableSet_iUnion f hf := by
-    rw [inter_iUnion]
-    exact MeasurableSet.iUnion hf
+abbrev traceOn {α : Type*} (m : MeasurableSpace α) (D : Set α) (_hD : MeasurableSet[m] D) :
+    MeasurableSpace α :=
+  @comapOn α α m id D
 
 theorem measurableSet_traceOn {α : Type*} {m : MeasurableSpace α} {D : Set α}
     {hD : MeasurableSet[m] D} {B : Set α} :
-    MeasurableSet[traceOn m D hD] B ↔ MeasurableSet[m] (D ∩ B) := Iff.rfl
+    MeasurableSet[traceOn m D hD] B ↔ MeasurableSet[m] (D ∩ B) :=
+  measurableSet_comapOn_id_iff hD
 
 theorem le_traceOn {α : Type*} (m : MeasurableSpace α) (D : Set α) (hD : MeasurableSet[m] D) :
-    m ≤ traceOn m D hD := fun _ hB => hD.inter hB
+    m ≤ traceOn m D hD :=
+  le_comapOn_id m D
 
 /-- A function measurable for the trace, cut off outside `D`, is measurable. -/
 theorem measurable_indicator_of_traceOn {α β : Type*} {m : MeasurableSpace α} {D : Set α}
     {hD : MeasurableSet[m] D} [MeasurableSpace β] [Zero β] {f : α → β}
-    (hf : Measurable[traceOn m D hD] f) : Measurable[m] (D.indicator f) := by
-  intro A hA
-  rw [indicator_preimage]
-  have h : MeasurableSet[m] (D ∩ f ⁻¹' A) := hf hA
-  rw [Set.ite, inter_comm]
-  exact h.union (((@measurable_const _ _ _ m (0 : β)) hA).diff hD)
+    (hf : Measurable[traceOn m D hD] f) : Measurable[m] (D.indicator f) :=
+  measurable_indicator_of_comapOn_id hD hf
 
 /-! ### Predictable processes -/
 
@@ -138,15 +128,16 @@ theorem measurable_indicator_lt_predictable {β : Type*} [MeasurableSpace β] [Z
       ({q : (ℝ≥0∞ × (ℝ≥0∞ × Ω)) × E | q.1.1 < q.1.2.1}.indicator
         fun q => g ((q.1.1, q.1.2.2), q.2)) := by
   let mp : MeasurableSpace (ℝ≥0∞ × Ω) := 𝓕.predictable
-  have hD : MeasurableSet {q : (ℝ≥0∞ × (ℝ≥0∞ × Ω)) × E | q.1.1 < q.1.2.1} :=
+  let D := {q : (ℝ≥0∞ × (ℝ≥0∞ × Ω)) × E | q.1.1 < q.1.2.1}
+  have hD : MeasurableSet D :=
     measurableSet_lt measurable_fst.fst ((measurable_fst_predictable 𝓕).comp measurable_fst.snd)
-  refine measurable_indicator_of_traceOn (hD := hD) (hg.comp ?_)
-  have h2 : Measurable[traceOn _ _ hD] fun q : (ℝ≥0∞ × (ℝ≥0∞ × Ω)) × E => q.2 :=
-    fun A hA => le_traceOn _ _ hD _ (measurable_snd hA)
-  refine Measurable.prodMk (m := traceOn _ _ hD) ?_ h2
-  refine @measurable_generateFrom _ _ (traceOn _ _ hD) _ _ ?_
+  refine measurable_indicator_of_comapOn_id hD (hg.comp ?_)
+  have h2 : Measurable[comapOn id D] fun q : (ℝ≥0∞ × (ℝ≥0∞ × Ω)) × E => q.2 :=
+    fun A hA => le_comapOn_id _ D _ (measurable_snd hA)
+  refine Measurable.prodMk (m := comapOn id D) ?_ h2
+  refine @measurable_generateFrom _ _ (comapOn id D) _ _ ?_
   rintro - (⟨A, hA, rfl⟩ | ⟨i, A, hA, rfl⟩)
-  · rw [measurableSet_traceOn]
+  · rw [measurableSet_comapOn_id_iff hD]
     have e : {q : (ℝ≥0∞ × (ℝ≥0∞ × Ω)) × E | q.1.1 < q.1.2.1} ∩
         (fun q : (ℝ≥0∞ × (ℝ≥0∞ × Ω)) × E => (q.1.1, q.1.2.2)) ⁻¹' ({⊥} ×ˢ A) =
         (fun q => q.1.1) ⁻¹' {⊥} ∩ (fun q => q.1.2) ⁻¹' (Ioi ⊥ ×ˢ A) := by
@@ -160,7 +151,7 @@ theorem measurable_indicator_lt_predictable {β : Type*} [MeasurableSpace β] [Z
     rw [e]
     exact (measurable_fst.fst (measurableSet_singleton _)).inter
       (measurable_fst.snd (measurableSet_predictable_Ioi_prod hA))
-  · rw [measurableSet_traceOn]
+  · rw [measurableSet_comapOn_id_iff hD]
     have e : {q : (ℝ≥0∞ × (ℝ≥0∞ × Ω)) × E | q.1.1 < q.1.2.1} ∩
         (fun q : (ℝ≥0∞ × (ℝ≥0∞ × Ω)) × E => (q.1.1, q.1.2.2)) ⁻¹' (Ioi i ×ˢ A) =
         {q | q.1.1 < q.1.2.1} ∩
@@ -202,61 +193,69 @@ theorem measurable_integral_predictable {V : Type*} [NormedAddCommGroup V] [Norm
   rw [e]
   exact h3.measurable
 
-namespace HasPredictableIntensity
+section MarkedPointMeasurability
 
-variable {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
-  {ν : Measure E} {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
-  (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+variable {𝓕 : Filtration ℝ≥0∞ mΩ} {T : Ω → ℝ≥0∞} {Z : Ω → E}
 
-include H
+/-- A point time whose events `{T ≤ t}` are observable at time `t` is measurable. -/
+theorem measurable_markedTime (hT : ∀ t, MeasurableSet[𝓕 t] {ω | T ω ≤ t}) : Measurable T :=
+  measurable_of_Iic fun t => 𝓕.le t _ (hT t)
 
-theorem measurable_time (n : ℕ) : Measurable (T n) :=
-  measurable_of_Iic fun t => 𝓕.le t _ (H.measurableSet_le n t)
+/-- The mark is measurable on the event that the point has occurred. -/
+theorem measurable_markOn {t : ℝ≥0∞} (hT : MeasurableSet[𝓕 t] {ω | T ω ≤ t})
+    (hZ : ∀ A, MeasurableSet A → MeasurableSet[𝓕 t] {ω | T ω ≤ t ∧ Z ω ∈ A}) :
+    Measurable[@comapOn Ω Ω (𝓕 t) id {ω | T ω ≤ t}] Z := by
+  intro A hA
+  exact (measurableSet_comapOn_id_iff hT).2 (hZ A hA)
 
-/-- On `{Tₙ ≤ t}`, the point `(Tₙ, ω, Zₙ)` is known at time `t`. -/
-theorem measurable_point (n : ℕ) {t : ℝ≥0∞} (ht : t ≠ ⊤) :
-    Measurable[traceOn (𝓕 t) _ (H.measurableSet_le n t), predictableMark 𝓕]
-      fun ω => ((T n ω, ω), Z n ω) := by
+variable (hpos : ∀ ω, 0 < T ω)
+  (hT : ∀ t, MeasurableSet[𝓕 t] {ω | T ω ≤ t})
+  (hZ : ∀ t A, t ≠ ⊤ → MeasurableSet A → MeasurableSet[𝓕 t] {ω | T ω ≤ t ∧ Z ω ∈ A})
+
+include hpos hT hZ
+
+/-- On `{T ≤ t}`, the point `(T, ω, Z)` is known at time `t`. -/
+theorem measurable_markedPoint {t : ℝ≥0∞} (ht : t ≠ ⊤) :
+    Measurable[@comapOn Ω Ω (𝓕 t) id {ω | T ω ≤ t}, predictableMark 𝓕]
+      fun ω => ((T ω, ω), Z ω) := by
   let mp : MeasurableSpace (ℝ≥0∞ × Ω) := 𝓕.predictable
-  refine Measurable.prodMk (m := traceOn _ _ (H.measurableSet_le n t)) ?_
-    fun A hA => ?_
-  · refine @measurable_generateFrom _ _ (traceOn _ _ (H.measurableSet_le n t)) _ _ ?_
-    rintro - (⟨A, hA, rfl⟩ | ⟨i, A, hA, rfl⟩)
-    · rw [measurableSet_traceOn]
-      have e : {ω | T n ω ≤ t} ∩ (fun ω => (T n ω, ω)) ⁻¹' ({⊥} ×ˢ A) = ∅ := by
+  refine Measurable.prodMk ?_ (measurable_markOn (hT t) (fun A => hZ t A ht))
+  refine @measurable_generateFrom _ _ (@comapOn Ω Ω (𝓕 t) id {ω | T ω ≤ t}) _ _ ?_
+  rintro - (⟨A, hA, rfl⟩ | ⟨i, A, hA, rfl⟩)
+  · rw [measurableSet_comapOn_id_iff (hT t)]
+    have e : {ω | T ω ≤ t} ∩ (fun ω => (T ω, ω)) ⁻¹' ({⊥} ×ˢ A) = ∅ := by
+      ext ω
+      simp [(hpos ω).ne']
+    rw [e]
+    exact @MeasurableSet.empty _ (𝓕 t)
+  · rw [measurableSet_comapOn_id_iff (hT t)]
+    have e : {ω | T ω ≤ t} ∩ (fun ω => (T ω, ω)) ⁻¹' (Ioi i ×ˢ A) =
+        {ω | T ω ≤ t} ∩ ({ω | T ω ≤ i}ᶜ ∩ A) := by
+      ext ω
+      simp [not_le]
+    rw [e]
+    rcases le_total i t with hi | hi
+    · exact (hT t).inter
+        ((𝓕.mono hi _ (hT i)).compl.inter (𝓕.mono hi _ hA))
+    · have : {ω | T ω ≤ t} ∩ ({ω | T ω ≤ i}ᶜ ∩ A) = ∅ := by
         ext ω
-        simp [(H.pos n ω).ne']
-      rw [e]
+        simp only [mem_inter_iff, mem_ofPred_eq, mem_compl_iff, mem_empty_iff_false, iff_false]
+        rintro ⟨h1, h2, -⟩
+        exact h2 (h1.trans hi)
+      rw [this]
       exact @MeasurableSet.empty _ (𝓕 t)
-    · rw [measurableSet_traceOn]
-      have e : {ω | T n ω ≤ t} ∩ (fun ω => (T n ω, ω)) ⁻¹' (Ioi i ×ˢ A) =
-          {ω | T n ω ≤ t} ∩ ({ω | T n ω ≤ i}ᶜ ∩ A) := by
-        ext ω
-        simp [not_le]
-      rw [e]
-      rcases le_total i t with hi | hi
-      · exact (H.measurableSet_le n t).inter
-          ((𝓕.mono hi _ (H.measurableSet_le n i)).compl.inter (𝓕.mono hi _ hA))
-      · have : {ω | T n ω ≤ t} ∩ ({ω | T n ω ≤ i}ᶜ ∩ A) = ∅ := by
-          ext ω
-          simp only [mem_inter_iff, mem_ofPred_eq, mem_compl_iff, mem_empty_iff_false, iff_false]
-          rintro ⟨h1, h2, -⟩
-          exact h2 (h1.trans hi)
-        rw [this]
-        exact @MeasurableSet.empty _ (𝓕 t)
-  · exact H.measurableSet_mark n t A ht hA
 
-/-- The contribution of the `n`th jump strictly before the current time is predictable. -/
-theorem measurable_jump {β : Type*} [MeasurableSpace β] [Zero β] {j : (ℝ≥0∞ × Ω) × E → β}
-    (hj : Measurable[predictableMark 𝓕] j) (n : ℕ) :
+/-- The contribution of a marked point strictly before the current time is predictable. -/
+theorem measurable_markedJump {β : Type*} [MeasurableSpace β] [Zero β] {j : (ℝ≥0∞ × Ω) × E → β}
+    (hj : Measurable[predictableMark 𝓕] j) :
     Measurable[𝓕.predictable]
-      fun p : ℝ≥0∞ × Ω => if T n p.2 < p.1 then j ((T n p.2, p.2), Z n p.2) else 0 := by
+      fun p : ℝ≥0∞ × Ω => if T p.2 < p.1 then j ((T p.2, p.2), Z p.2) else 0 := by
   have key : ∀ A, MeasurableSet A → MeasurableSet[𝓕.predictable]
-      {p : ℝ≥0∞ × Ω | T n p.2 < p.1 ∧ j ((T n p.2, p.2), Z n p.2) ∈ A} := by
+      {p : ℝ≥0∞ × Ω | T p.2 < p.1 ∧ j ((T p.2, p.2), Z p.2) ∈ A} := by
     intro A hA
-    have e : {p : ℝ≥0∞ × Ω | T n p.2 < p.1 ∧ j ((T n p.2, p.2), Z n p.2) ∈ A} =
+    have e : {p : ℝ≥0∞ × Ω | T p.2 < p.1 ∧ j ((T p.2, p.2), Z p.2) ∈ A} =
         ⋃ r : ℚ, Ioi (Real.toNNReal r : ℝ≥0∞) ×ˢ
-          ({ω | T n ω ≤ (Real.toNNReal r : ℝ≥0∞)} ∩ (fun ω => j ((T n ω, ω), Z n ω)) ⁻¹' A) := by
+          ({ω | T ω ≤ (Real.toNNReal r : ℝ≥0∞)} ∩ (fun ω => j ((T ω, ω), Z ω)) ⁻¹' A) := by
       ext p
       simp only [mem_ofPred_eq, mem_iUnion, mem_prod, mem_Ioi, mem_inter_iff, mem_preimage]
       constructor
@@ -267,24 +266,59 @@ theorem measurable_jump {β : Type*} [MeasurableSpace β] [Zero β] {j : (ℝ≥
         exact ⟨h2.trans_lt h1, h3⟩
     rw [e]
     exact MeasurableSet.iUnion fun r => measurableSet_predictable_Ioi_prod
-      ((hj.comp (H.measurable_point n ENNReal.coe_ne_top)) hA)
-  have hD : MeasurableSet[𝓕.predictable] {p : ℝ≥0∞ × Ω | T n p.2 < p.1} := by
+      ((measurableSet_comapOn_id_iff (hT (Real.toNNReal r : ℝ≥0∞))).1
+        ((hj.comp (measurable_markedPoint hpos hT hZ ENNReal.coe_ne_top)) hA))
+  have hD : MeasurableSet[𝓕.predictable] {p : ℝ≥0∞ × Ω | T p.2 < p.1} := by
     simpa using key univ MeasurableSet.univ
-  have h := measurable_indicator_of_traceOn (hD := hD)
-    (f := fun p => j ((T n p.2, p.2), Z n p.2)) fun A hA => key A hA
-  rwa [show (fun p : ℝ≥0∞ × Ω => if T n p.2 < p.1 then j ((T n p.2, p.2), Z n p.2) else 0) =
-    {p : ℝ≥0∞ × Ω | T n p.2 < p.1}.indicator fun p => j ((T n p.2, p.2), Z n p.2) from
+  have h := measurable_indicator_of_comapOn_id hD
+    (f := fun p => j ((T p.2, p.2), Z p.2))
+    fun A hA => (measurableSet_comapOn_id_iff hD).2 (key A hA)
+  rwa [show (fun p : ℝ≥0∞ × Ω => if T p.2 < p.1 then j ((T p.2, p.2), Z p.2) else 0) =
+    {p : ℝ≥0∞ × Ω | T p.2 < p.1}.indicator fun p => j ((T p.2, p.2), Z p.2) from
       funext fun p => by simp [indicator]]
 
-/-- A predictable function at the point `n`, cut off after `τ`, is a random variable. -/
+/-- A predictable function evaluated at a marked point, cut off after `t`, is measurable. -/
+theorem measurable_markedTerm {β : Type*} [MeasurableSpace β] [Zero β] {j : (ℝ≥0∞ × Ω) × E → β}
+    (hj : Measurable[predictableMark 𝓕] j) {t : ℝ≥0∞} (ht : t ≠ ⊤) :
+    Measurable fun ω => if T ω ≤ t then j ((T ω, ω), Z ω) else 0 := by
+  have h := measurable_indicator_of_comapOn_id (hT t)
+    (hj.comp (measurable_markedPoint hpos hT hZ ht))
+  have h := h.mono (𝓕.le t) le_rfl
+  rwa [show (fun ω => if T ω ≤ t then j ((T ω, ω), Z ω) else 0) =
+    {ω | T ω ≤ t}.indicator (j ∘ fun ω => ((T ω, ω), Z ω)) from
+      funext fun ω => by simp [indicator]]
+
+end MarkedPointMeasurability
+
+namespace HasPredictableIntensity
+
+variable {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
+  {ν : Measure E} {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0} {τ : ℝ}
+  (H : HasPredictableIntensity P 𝓕 T Z ν lam τ)
+
+include H
+
+theorem measurable_time (n : ℕ) : Measurable (T n) :=
+  measurable_markedTime (H.measurableSet_le n)
+
+/-- On `{Tₙ ≤ t}`, the point `(Tₙ, ω, Zₙ)` is known at time `t`. -/
+theorem measurable_point (n : ℕ) {t : ℝ≥0∞} (ht : t ≠ ⊤) :
+    Measurable[traceOn (𝓕 t) _ (H.measurableSet_le n t), predictableMark 𝓕]
+      fun ω => ((T n ω, ω), Z n ω) :=
+  measurable_markedPoint (H.pos n) (H.measurableSet_le n) (H.measurableSet_mark n) ht
+
+/-- The contribution of the `n`th jump strictly before the current time is predictable. -/
+theorem measurable_jump {β : Type*} [MeasurableSpace β] [Zero β] {j : (ℝ≥0∞ × Ω) × E → β}
+    (hj : Measurable[predictableMark 𝓕] j) (n : ℕ) :
+    Measurable[𝓕.predictable]
+      fun p : ℝ≥0∞ × Ω => if T n p.2 < p.1 then j ((T n p.2, p.2), Z n p.2) else 0 :=
+  measurable_markedJump (H.pos n) (H.measurableSet_le n) (H.measurableSet_mark n) hj
+
+/-- A predictable function at the point `n`, cut off after `t`, is a random variable. -/
 theorem measurable_term {β : Type*} [MeasurableSpace β] [Zero β] {j : (ℝ≥0∞ × Ω) × E → β}
     (hj : Measurable[predictableMark 𝓕] j) (n : ℕ) {t : ℝ≥0∞} (ht : t ≠ ⊤) :
-    Measurable fun ω => if T n ω ≤ t then j ((T n ω, ω), Z n ω) else 0 := by
-  have h := (measurable_indicator_of_traceOn (hj.comp (H.measurable_point n ht))).mono (𝓕.le t)
-    le_rfl
-  rwa [show (fun ω => if T n ω ≤ t then j ((T n ω, ω), Z n ω) else 0) =
-    {ω | T n ω ≤ t}.indicator (j ∘ fun ω => ((T n ω, ω), Z n ω)) from
-      funext fun ω => by simp [indicator]]
+    Measurable fun ω => if T n ω ≤ t then j ((T n ω, ω), Z n ω) else 0 :=
+  measurable_markedTerm (H.pos n) (H.measurableSet_le n) (H.measurableSet_mark n) hj ht
 
 /-- The points are monotone in `n`. -/
 theorem monotone_time (ω : Ω) : Monotone fun n => T n ω :=

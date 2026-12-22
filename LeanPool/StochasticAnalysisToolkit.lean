@@ -80,6 +80,7 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentatio
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentationLocal
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentationOneJump
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessRepresentationSquare
+public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessTrace
 public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessUniqueness
 public import LeanPool.StochasticAnalysisToolkit.PoissonBennett
 public import LeanPool.StochasticAnalysisToolkit.PoissonCampbellFiniteness
@@ -182,9 +183,8 @@ Main declarations: `ProbabilityTheory.DiscreteMalliavin.wasserstein_gaussianReal
   `ProbabilityTheory.abs_measureReal_sum_mem_sub_poissonMeasure_le`,
   `ProbabilityTheory.IsPoissonRandomMeasure.cgf_sub_integral_le`,
   `MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto`,
-  `ProbabilityTheory.MarkedPointProcess.hasPredictableIntensity_of_mppCompensator`,
   `ProbabilityTheory.MarkedPointProcess.exists_hasPredictableIntensity`,
-  `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path`,
+  `ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite`,
   `MeasureTheory.apply_eq_add_sum_jump_add_integral`, `ProbabilityTheory.eLpNorm_martingale_sq_le`
 Tags: malliavin-calculus, steins-method, poisson-distribution, kullback-leibler, probability-metrics
 MSC: 60E05, 60H07, 60G55, 94A17, 60F05, 60E15, 60G44, 60G57

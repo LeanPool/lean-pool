@@ -864,23 +864,6 @@ public theorem problem_tendstoUniformly_cdf_of_tendsto :
       TendstoUniformly (fun i => cdf (μs i : Measure ℝ)) (cdf (μ : Measure ℝ)) l :=
   _root_.MeasureTheory.ProbabilityMeasure.tendstoUniformly_cdf_of_tendsto
 
-public theorem problem_hasPredictableIntensity_of_mppCompensator :
-    ∀ {E : Type*} [MeasurableSpace E] {ν : Measure E} [StandardBorelSpace E] [Nonempty E]
-      {Ω : Type*} {_mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsFiniteMeasure P]
-      {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} [SFinite ν] (hT : ∀ n, Measurable (T n))
-      (hZ : ∀ n, Measurable (Z n)) (_hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤) {τ : ℝ}
-      (_hτ : 0 ≤ τ) {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0}
-      (_hlam : Measurable[MarkedPointProcess.predictableMark
-        (MarkedPointProcess.mppFiltration hT hZ)] lam)
-      (_hcomp : ∀ᵐ ω ∂P, ∀ g : ℝ≥0∞ × E → ℝ≥0∞, Measurable g →
-        ∫⁻ q in Set.Iic (ENNReal.ofReal τ) ×ˢ Set.univ, g q
-            ∂(MarkedPointProcess.mppCompensator T Z P ω) =
-          ∫⁻ q in Set.Ioc 0 (ENNReal.ofReal τ) ×ˢ Set.univ, g q * lam ((q.1, ω), q.2)
-            ∂(MarkedPointProcess.ennvolume.prod ν)),
-      MarkedPointProcess.HasPredictableIntensity P (MarkedPointProcess.mppFiltration hT hZ)
-        (fun n => T (n + 1)) (fun n => Z (n + 1)) ν lam τ :=
-  _root_.ProbabilityTheory.MarkedPointProcess.hasPredictableIntensity_of_mppCompensator
-
 public theorem problem_exists_hasPredictableIntensity :
     ∀ {E : Type*} [MeasurableSpace E] [StandardBorelSpace E] [Nonempty E] (ν : Measure E)
       [IsFiniteMeasure ν] {y : ∀ n, (Fin (n + 1) → ℝ≥0∞ × E) × (ℝ≥0∞ × E) → ℝ≥0}
@@ -896,7 +879,7 @@ public theorem problem_exists_hasPredictableIntensity :
           lam ((t, ω), z) = y n (MarkedPointProcess.mppHist T Z n ω, (t, z)) :=
   _root_.ProbabilityTheory.MarkedPointProcess.exists_hasPredictableIntensity
 
-public theorem problem_integral_apply_path :
+public theorem problem_integral_apply_path_of_ae_finite :
     ∀ {Ω E V : Type*} {mΩ : MeasurableSpace Ω} [MeasurableSpace E] [NormedAddCommGroup V]
       [NormedSpace ℝ V] [CompleteSpace V] [MeasurableSpace V] [BorelSpace V]
       [SecondCountableTopology V] {P : Measure Ω} {𝓕 : Filtration ℝ≥0∞ mΩ} {T : ℕ → Ω → ℝ≥0∞}
@@ -905,8 +888,7 @@ public theorem problem_integral_apply_path :
       {c : (ℝ≥0∞ × Ω) × E → V} (_hc : Measurable[MarkedPointProcess.predictableMark 𝓕] c)
       {β : ℝ≥0∞ × Ω → V} (_hβ : Measurable[𝓕.predictable] β) [IsProbabilityMeasure P] [SFinite ν]
       (_hτ : 0 ≤ τ)
-      (_hfin : ∫⁻ ω, ∫⁻ q, lam ((ENNReal.ofReal q.1, ω), q.2)
-        ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P ≠ ⊤)
+      (_hcount : ∀ᵐ ω ∂P, ∃ N : ℕ, ∀ n, T n ω ≤ ENNReal.ofReal τ ↔ n < N)
       (_hcfin : ∫⁻ ω, ∫⁻ q, ‖c ((ENNReal.ofReal q.1, ω), q.2)‖ₑ *
         lam ((ENNReal.ofReal q.1, ω), q.2) ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P ≠ ⊤)
       (_hβfin : ∫⁻ ω, (∫⁻ s in Set.Ioc 0 τ, ‖β (ENNReal.ofReal s, ω)‖ₑ) ∂P ≠ ⊤) (x₀ : V)
@@ -921,7 +903,7 @@ public theorem problem_integral_apply_path :
             f (MarkedPointProcess.leftPath T Z c β x₀ (ENNReal.ofReal q.1, ω))) *
               lam ((ENNReal.ofReal q.1, ω), q.2)
           ∂((volume.restrict (Set.Ioc 0 τ)).prod ν) ∂P :=
-  _root_.ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path
+  _root_.ProbabilityTheory.MarkedPointProcess.HasPredictableIntensity.integral_apply_path_of_ae_finite
 
 public theorem problem_apply_eq_add_sum_jump_add_integral :
     ∀ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {f : V → ℝ}
@@ -929,7 +911,7 @@ public theorem problem_apply_eq_add_sum_jump_add_integral :
       (_hf' : ContinuousOn f' U) {b : ℝ → V} {τ : ℝ} (_hb : IntervalIntegrable b volume 0 τ)
       (_h0τ : 0 ≤ τ) (x₀ : V) (t : ℕ → ℝ) (j : ℕ → V) (N : ℕ) (_ht0 : ∀ i < N, 0 ≤ t i)
       (_htτ : ∀ i < N, t i ≤ τ) (_hmono : ∀ i k, i < k → k < N → t i < t k) {x : ℝ → V}
-      (_hx : ∀ s, x s = x₀ + ∑ i ∈ Finset.range N, (if t i < s then j i else 0) +
+      (_hx : ∀ s ∈ Set.Icc 0 τ, x s = x₀ + ∑ i ∈ Finset.range N, (if t i < s then j i else 0) +
         ∫ r in 0..s, b r)
       (_hxU : ∀ s ∈ Set.Icc 0 τ, x s ∈ U) (_hjU : ∀ i < N, x (t i) + j i ∈ U),
       IntervalIntegrable (fun s => f' (x s) (b s)) volume 0 τ ∧

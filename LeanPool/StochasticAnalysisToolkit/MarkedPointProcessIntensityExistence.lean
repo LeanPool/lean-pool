@@ -12,13 +12,14 @@ public import LeanPool.StochasticAnalysisToolkit.MarkedPointProcessUniqueness
 /-!
 # Existence of point processes with a given predictable intensity
 
-This file links the predictable intensity `HasPredictableIntensity` with the compensator of Jacod,
-and constructs marked point processes whose intensity depends on the whole past.
+This file constructs marked point processes whose intensity depends on the whole past.
+For a nonempty standard Borel mark space and an s-finite reference measure, the adapter
+`hasPredictableIntensity_of_mppCompensator` applies the existing Jacod compensation identity
+on a finite horizon to turn an almost-sure compensator density into a predictable intensity
+for the natural filtration.
 
 ## Main results
 
-* `hasPredictableIntensity_of_mppCompensator`: a marked point process whose Jacod compensator is
-  `λ dt ν(dz)` on `(0, τ]` has predictable intensity `λ` for its natural filtration.
 * `exists_hasPredictableIntensity`: for measurable factors `ε ≤ yₙ ≤ C` of the first `n` points
   and of `(t, z)`, there is a marked point process with intensity `yₙ(past, t, z)` between the
   points `n` and `n + 1`.
@@ -70,9 +71,11 @@ section Compensator
 variable [StandardBorelSpace E] [Nonempty E] {Ω : Type*} {mΩ : MeasurableSpace Ω}
   {P : Measure Ω} [IsFiniteMeasure P] {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E}
 
-/-- **From the compensator to the intensity.** If the Jacod compensator of the marked point process
-`(Tₙ, Zₙ)_{n ≥ 1}` is `λ(t, z) dt ν(dz)` on `(0, τ]`, then `λ` is its predictable intensity for the
-natural filtration. -/
+/-- With marks in a nonempty standard Borel space and an s-finite reference measure `ν`,
+an almost-sure density `λ(t, z) dt ν(dz)` for the Jacod compensator on `(0, τ]` gives
+the predictably measurable `λ` as the intensity of `(Tₙ, Zₙ)_{n ≥ 1}` for its natural
+filtration. The proof specializes
+`lintegral_mppCounting_eq_lintegral_mppCompensator_of_predictable` to the horizon. -/
 theorem hasPredictableIntensity_of_mppCompensator [SFinite ν] (hT : ∀ n, Measurable (T n))
     (hZ : ∀ n, Measurable (Z n)) (hinc : ∀ ω n, T n ω < T (n + 1) ω ∨ T (n + 1) ω = ⊤) {τ : ℝ}
     (hτ : 0 ≤ τ) {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0}

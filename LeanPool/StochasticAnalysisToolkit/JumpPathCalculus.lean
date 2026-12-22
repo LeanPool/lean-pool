@@ -129,7 +129,7 @@ theorem sub_eq_integral_fderiv_comp_primitive (hU : IsOpen U)
   exact ((hf _ (hxu s hs')).comp_hasDerivAt s
     ((h (hsub hs') 0 (by simp)).const_add x₀)).deriv
 
-/-- **Change of variables along a path with finitely many jumps.** The argument `x s`
+/-- **Change of variables along a path with finitely many jumps.** On `[0, τ]`, the argument `x s`
 represents the left-limit expression `x₀ + ∑_{t_i < s} j_i + ∫_0^s b`. The terminal value
 `x₀ + ∑_{t_i ≤ τ} j_i + ∫_0^τ b` includes any jump at `τ`. If `f` is of class `C¹` on
 an open set `U` containing the left limits and the values after the jumps, the change in
@@ -140,7 +140,8 @@ theorem apply_eq_add_sum_jump_add_integral (hU : IsOpen U)
     (hb : IntervalIntegrable b volume 0 τ) (h0τ : 0 ≤ τ) (x₀ : V) (t : ℕ → ℝ) (j : ℕ → V) (N : ℕ)
     (ht0 : ∀ i < N, 0 ≤ t i) (htτ : ∀ i < N, t i ≤ τ) (hmono : ∀ i k, i < k → k < N → t i < t k)
     {x : ℝ → V}
-    (hx : ∀ s, x s = x₀ + ∑ i ∈ Finset.range N, (if t i < s then j i else 0) + ∫ r in 0..s, b r)
+    (hx : ∀ s ∈ Icc 0 τ,
+      x s = x₀ + ∑ i ∈ Finset.range N, (if t i < s then j i else 0) + ∫ r in 0..s, b r)
     (hxU : ∀ s ∈ Icc 0 τ, x s ∈ U) (hjU : ∀ i < N, x (t i) + j i ∈ U) :
     IntervalIntegrable (fun s => f' (x s) (b s)) volume 0 τ ∧
     f (x₀ + ∑ i ∈ Finset.range N, j i + ∫ r in 0..τ, b r) =
@@ -148,9 +149,9 @@ theorem apply_eq_add_sum_jump_add_integral (hU : IsOpen U)
         ∫ s in 0..τ, f' (x s) (b s) := by
   -- after the jump `M - 1` and up to the next one, the path is `S M + ∫ b`
   set S : ℕ → V := fun M => x₀ + ∑ i ∈ Finset.range M, j i with hS
-  have xeq : ∀ M ≤ N, ∀ s, (∀ i < M, t i < s) → (∀ i, M ≤ i → i < N → s ≤ t i) →
-      x s = S M + ∫ r in 0..s, b r := fun M hM s h1 h2 => by
-    rw [hx, hS]
+  have xeq : ∀ M ≤ N, ∀ s ∈ Icc 0 τ, (∀ i < M, t i < s) →
+      (∀ i, M ≤ i → i < N → s ≤ t i) → x s = S M + ∫ r in 0..s, b r := fun M hM s hs h1 h2 => by
+    rw [hx s hs, hS]
     congr 2
     rw [← Finset.sum_subset (Finset.range_subset_range.2 hM) fun i hi hi' => ite_eq_right
       (not_lt.2 (h2 i (by simpa using hi') (by simpa using hi)))]
@@ -165,7 +166,8 @@ theorem apply_eq_add_sum_jump_add_integral (hU : IsOpen U)
     | zero =>
       intro _ u h0 hu _ hu'
       have e : ∀ s ∈ Icc 0 u, x s = S 0 + ∫ r in 0..s, b r := fun s hs =>
-        xeq 0 (Nat.zero_le _) s (by simp) fun i h hi => hs.2.trans (hu' i h hi)
+        xeq 0 (Nat.zero_le _) s ⟨hs.1, hs.2.trans hu⟩ (by simp) fun i h hi =>
+          hs.2.trans (hu' i h hi)
       have hq : ∀ s ∈ Icc 0 u, S 0 + ∫ r in 0..s, b r ∈ U := fun s hs =>
         e s hs ▸ hxU s ⟨hs.1, hs.2.trans hu⟩
       have hE : EqOn (fun s => f' (S 0 + ∫ r in 0..s, b r) (b s)) (fun s => f' (x s) (b s))
@@ -190,13 +192,13 @@ theorem apply_eq_add_sum_jump_add_integral (hU : IsOpen U)
         · exact le_rfl
         · exact (hmono M i h hiN).le
       obtain ⟨i1, e1⟩ := ih hMN.le (t M) hr0 (hru.trans hu) (fun i hi => (hlt i hi).le) hge
-      have xM : x (t M) = S M + ∫ r in 0..t M, b r := xeq M hMN.le _ hlt hge
+      have xM : x (t M) = S M + ∫ r in 0..t M, b r := xeq M hMN.le _ ⟨hr0, hru.trans hu⟩ hlt hge
       have hSM : S (M + 1) = S M + j M := by simp [hS, Finset.sum_range_succ, add_assoc]
       have eM : x (t M) + j M = S (M + 1) + ∫ r in 0..t M, b r := by
         rw [xM, hSM]
         abel
       have e : ∀ s, t M < s → s ≤ u → x s = S (M + 1) + ∫ r in 0..s, b r := fun s h1 h2 =>
-        xeq (M + 1) hM s (fun i hi => by
+        xeq (M + 1) hM s ⟨hr0.trans h1.le, h2.trans hu⟩ (fun i hi => by
           rcases (Nat.lt_succ_iff.1 hi).eq_or_lt with rfl | h
           · exact h1
           · exact (hlt i h).trans h1) fun i h hi => h2.trans (hu' i h hi)

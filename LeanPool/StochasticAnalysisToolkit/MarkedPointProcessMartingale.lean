@@ -84,38 +84,6 @@ theorem two_le_tsum_of_ne {f : ℕ → ℝ≥0∞} {i j : ℕ} (hij : i ≠ j) (
         rw [Finset.sum_pair hij, hi, hj, one_add_one_eq_two]
     _ ≤ ∑' k, f k := sum_le_tsum _
 
-/-! ### Trace σ-algebras -/
-
-section Trace
-
-variable {Ω : Type*}
-
-theorem le_comapOn_id (m : MeasurableSpace Ω) (D : Set Ω) : m ≤ @comapOn Ω Ω m id D :=
-  fun F hF => ⟨F, hF, rfl⟩
-
-theorem comapOn_mono {β : Type*} [MeasurableSpace β] (Y : Ω → β) {D D' : Set Ω}
-    (h : D' ⊆ D) : comapOn Y D ≤ comapOn Y D' := by
-  rintro F ⟨C, hC, hFC⟩
-  refine ⟨C, hC, ?_⟩
-  rw [← inter_eq_right.2 h, ← inter_assoc, hFC, inter_assoc]
-
-theorem measurableSet_inter_of_comapOn_id {m : MeasurableSpace Ω} {D F : Set Ω}
-    (hD : MeasurableSet[m] D) (hF : MeasurableSet[@comapOn Ω Ω m id D] F) :
-    MeasurableSet[m] (F ∩ D) := by
-  obtain ⟨C, hC, h⟩ := hF
-  rw [h, preimage_id]
-  exact hC.inter hD
-
-theorem measurable_indicator_of_comapOn_id {m : MeasurableSpace Ω} {D : Set Ω}
-    (hD : MeasurableSet[m] D) {f : Ω → ℝ≥0∞} (hf : Measurable[@comapOn Ω Ω m id D] f) :
-    Measurable[m] (D.indicator f) := by
-  intro U hU
-  rw [indicator_preimage]
-  refine (measurableSet_inter_of_comapOn_id hD (hf hU)).union ?_
-  exact ((@measurable_const ℝ≥0∞ Ω _ m 0) hU).diff hD
-
-end Trace
-
 /-! ### Adaptedness -/
 
 section MPP

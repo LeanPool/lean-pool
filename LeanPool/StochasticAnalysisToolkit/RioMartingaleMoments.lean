@@ -96,6 +96,19 @@ private theorem abs_rpow_mul_sq {p : ℝ} (hp : 2 ≤ p) {u : ℝ} (hu : 0 ≤ u
     push_cast
     ring
 
+private theorem abs_rpow_mul_abs_mul_abs_le {p x y z b : ℝ} (hp : 2 ≤ p)
+    (hx : |x| ≤ b) (hy : |y| ≤ b) (hz : |z| ≤ b) :
+    |x| ^ (p - 2) * (|y| * |z|) ≤ b ^ p := by
+  have hb : 0 ≤ b := (abs_nonneg x).trans hx
+  rw [← abs_rpow_mul_sq hp hb, sq]
+  exact mul_le_mul (Real.rpow_le_rpow (abs_nonneg x) hx (sub_nonneg.mpr hp))
+    (mul_le_mul hy hz (abs_nonneg z) hb) (by positivity) (Real.rpow_nonneg hb _)
+
+private theorem norm_abs_rpow_mul_mul_le {p x y b : ℝ} (hp : 2 ≤ p) (hx : |x| ≤ b)
+    (hy : |y| ≤ b) : ‖|x| ^ (p - 2) * x * y‖ ≤ b ^ p := by
+  rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg (by positivity), mul_assoc]
+  exact abs_rpow_mul_abs_mul_abs_le hp hx hx hy
+
 /-! ### Two functions -/
 
 section Two
@@ -115,14 +128,20 @@ private theorem integrable_dom (hp : 2 ≤ p) (hX : MemLp X (ENNReal.ofReal p) �
       rw [Real.norm_eq_abs, Real.norm_eq_abs]
       exact Real.abs_rpow_le_abs_rpow _ _
 
-private theorem abs_add_mul_le {x y t t₀ : ℝ} (ht : t ∈ Metric.ball t₀ 1) :
-    |x + t * y| ≤ |x| + (|t₀| + 1) * |y| := by
-  have h1 : |t| ≤ |t₀| + 1 := by
+private theorem moment_envelope {x y t t₀ : ℝ} (ht : t ∈ Metric.ball t₀ 1) :
+    |x + t * y| ≤ |x| + (|t₀| + 2) * |y| ∧ |y| ≤ |x| + (|t₀| + 2) * |y| := by
+  have htBound : |t| ≤ |t₀| + 2 := by
     have := abs_sub_abs_le_abs_sub t t₀
     rw [Metric.mem_ball, Real.dist_eq] at ht
     linarith
-  calc |x + t * y| ≤ |x| + |t| * |y| := (abs_add_le _ _).trans_eq (by rw [abs_mul])
-    _ ≤ _ := by gcongr
+  refine ⟨(abs_add_le _ _).trans ?_, ?_⟩
+  · rw [abs_mul]
+    gcongr
+  · calc
+      |y| = 1 * |y| := (one_mul _).symm
+      _ ≤ (|t₀| + 2) * |y| := mul_le_mul_of_nonneg_right (by linarith [abs_nonneg t₀])
+        (abs_nonneg y)
+      _ ≤ _ := le_add_of_nonneg_left (abs_nonneg x)
 
 private theorem aesm_add (hX : AEStronglyMeasurable X μ) (hY : AEStronglyMeasurable Y μ) (t : ℝ) :
     AEStronglyMeasurable (fun ω => X ω + t * Y ω) μ := hX.add (hY.const_mul t)
@@ -139,11 +158,11 @@ private theorem hasDerivAt_moment (hp : 2 ≤ p) (hX : MemLp X (ENNReal.ofReal p
   have mX := hX.aestronglyMeasurable
   have mY := hY.aestronglyMeasurable
   have hi : Integrable (fun ω => |X ω + t₀ * Y ω| ^ p) μ :=
-    (integrable_dom hp hX hY (|t₀| + 1)).mono' (aesm_rpow (aesm_add mX mY t₀) p)
+    (integrable_dom hp hX hY (|t₀| + 2)).mono' (aesm_rpow (aesm_add mX mY t₀) p)
       (.of_forall fun ω => by
         rw [Real.norm_of_nonneg (by positivity)]
-        exact Real.rpow_le_rpow (abs_nonneg _) (abs_add_mul_le (Metric.mem_ball_self one_pos))
-          (by linarith))
+        exact Real.rpow_le_rpow (abs_nonneg _)
+          (moment_envelope (Metric.mem_ball_self one_pos)).1 (zero_le_two.trans hp))
   have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ) (Metric.ball_mem_nhds t₀
     one_pos) (F := fun t ω => |X ω + t * Y ω| ^ p)
     (F' := fun t ω => p * (|X ω + t * Y ω| ^ (p - 2) * (X ω + t * Y ω) * Y ω))
@@ -154,17 +173,9 @@ private theorem hasDerivAt_moment (hp : 2 ≤ p) (hX : MemLp X (ENNReal.ofReal p
     (.of_forall fun ω t _ => ?_)
   · rw [← integral_const_mul]
     exact h.2
-  · have h0 : 0 ≤ |X ω| + (|t₀| + 2) * |Y ω| := by positivity
-    have h1 : |X ω + t * Y ω| ≤ |X ω| + (|t₀| + 2) * |Y ω| :=
-      (abs_add_mul_le ht).trans (by gcongr; norm_num)
-    have h2 : |Y ω| ≤ |X ω| + (|t₀| + 2) * |Y ω| := by
-      nlinarith [abs_nonneg (X ω), abs_nonneg (Y ω), abs_nonneg t₀,
-        mul_nonneg (abs_nonneg t₀) (abs_nonneg (Y ω))]
-    have h3 : 0 ≤ p - 2 := by linarith
-    rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_mul, abs_of_nonneg (by linarith : 0 ≤ p),
-      abs_of_nonneg (by positivity : 0 ≤ |X ω + t * Y ω| ^ (p - 2)), ← abs_rpow_mul_sq hp h0, sq,
-      ← mul_assoc (_ ^ (p - 2))]
-    gcongr
+  · obtain ⟨hx, hy⟩ := moment_envelope (x := X ω) (y := Y ω) ht
+    rw [norm_mul, Real.norm_of_nonneg (zero_le_two.trans hp)]
+    exact mul_le_mul_of_nonneg_left (norm_abs_rpow_mul_mul_le hp hx hy) (zero_le_two.trans hp)
   · have h1 : HasDerivAt (fun t => X ω + t * Y ω) (Y ω) t := by
       simpa using ((hasDerivAt_id' t).mul_const (Y ω)).const_add (X ω)
     refine ((hasDerivAt_abs_rpow (X ω + t * Y ω) (by linarith : 1 < p)).comp t h1).congr_deriv ?_
@@ -177,22 +188,13 @@ private theorem hasDerivAt_moment_deriv (hp : 2 ≤ p) (hX : MemLp X (ENNReal.of
       ((p - 1) * ∫ ω, |X ω + t₀ * Y ω| ^ (p - 2) * |Y ω| ^ 2 ∂μ) t₀ := by
   have mX := hX.aestronglyMeasurable
   have mY := hY.aestronglyMeasurable
-  have h3 : 0 ≤ p - 2 := by linarith
-  have hb : ∀ ω, ∀ t ∈ Metric.ball t₀ 1, |X ω + t * Y ω| ≤ |X ω| + (|t₀| + 2) * |Y ω| ∧
-      |Y ω| ≤ |X ω| + (|t₀| + 2) * |Y ω| := fun ω t ht =>
-    ⟨(abs_add_mul_le ht).trans (by gcongr; norm_num), by
-      nlinarith [abs_nonneg (X ω), abs_nonneg (Y ω), abs_nonneg t₀,
-        mul_nonneg (abs_nonneg t₀) (abs_nonneg (Y ω))]⟩
   have hm : ∀ t, AEStronglyMeasurable
       (fun ω => |X ω + t * Y ω| ^ (p - 2) * (X ω + t * Y ω) * Y ω) μ := fun t =>
     ((aesm_rpow (aesm_add mX mY t) (p - 2)).mul (aesm_add mX mY t)).mul mY
   have hi : Integrable (fun ω => |X ω + t₀ * Y ω| ^ (p - 2) * (X ω + t₀ * Y ω) * Y ω) μ := by
     refine (integrable_dom hp hX hY (|t₀| + 2)).mono' (hm t₀) (.of_forall fun ω => ?_)
-    obtain ⟨h1, h2⟩ := hb ω t₀ (Metric.mem_ball_self one_pos)
-    rw [Real.norm_eq_abs, abs_mul, abs_mul,
-      abs_of_nonneg (by positivity : 0 ≤ |X ω + t₀ * Y ω| ^ (p - 2)),
-      ← abs_rpow_mul_sq hp (by positivity), sq, ← mul_assoc]
-    gcongr
+    obtain ⟨hx, hy⟩ := moment_envelope (x := X ω) (y := Y ω) (Metric.mem_ball_self one_pos)
+    exact norm_abs_rpow_mul_mul_le hp hx hy
   have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ) (Metric.ball_mem_nhds t₀
     one_pos) (F := fun t ω => |X ω + t * Y ω| ^ (p - 2) * (X ω + t * Y ω) * Y ω)
     (F' := fun t ω => (p - 1) * (|X ω + t * Y ω| ^ (p - 2) * |Y ω| ^ 2))
@@ -204,10 +206,10 @@ private theorem hasDerivAt_moment_deriv (hp : 2 ≤ p) (hX : MemLp X (ENNReal.of
     (.of_forall fun ω t _ => ?_)
   · rw [← integral_const_mul]
     exact h.2
-  · obtain ⟨h1, h2⟩ := hb ω t ht
-    have h4 : 0 ≤ p - 1 := by linarith
-    rw [Real.norm_of_nonneg (by positivity), ← abs_rpow_mul_sq hp (by positivity)]
-    gcongr
+  · obtain ⟨hx, hy⟩ := moment_envelope (x := X ω) (y := Y ω) ht
+    have hp1 : 0 ≤ p - 1 := by linarith
+    rw [Real.norm_of_nonneg (by positivity), sq]
+    exact mul_le_mul_of_nonneg_left (abs_rpow_mul_abs_mul_abs_le hp hx hy hy) hp1
   · have h1 : HasDerivAt (fun t => X ω + t * Y ω) (Y ω) t := by
       simpa using ((hasDerivAt_id' t).mul_const (Y ω)).const_add (X ω)
     refine (((hasDerivAt_abs_rpow_mul hp (X ω + t * Y ω)).comp t h1).mul_const
@@ -222,26 +224,21 @@ private theorem integral_rpow_mul_sq_le (hp : 2 ≤ p) {V : Ω → ℝ}
       (∫ ω, |V ω| ^ p ∂μ) ^ (1 - 2 / p) * (∫ ω, |Y ω| ^ p ∂μ) ^ (2 / p) := by
   rcases hp.eq_or_lt with rfl | hp'
   · norm_num
-  have hp0 : 0 < p := by linarith
   have hp2 : 0 < p - 2 := by linarith
   have hc : (p / (p - 2)).HolderConjugate (p / 2) := by
     refine Real.holderConjugate_iff.2 ⟨(one_lt_div hp2).2 (by linarith), ?_⟩
     field_simp
     ring
-  have mem : ∀ {g : Ω → ℝ} {q r : ℝ}, MemLp g (ENNReal.ofReal p) μ → 0 < q → 0 < r → q * r = p →
-      MemLp (fun ω => |g ω| ^ q) (ENNReal.ofReal r) μ := fun {g q r} hg hq hr e => by
-    refine (integrable_norm_rpow_iff (aesm_rpow hg.aestronglyMeasurable q) (by simpa using hr)
-      ENNReal.ofReal_ne_top).1 ?_
-    have := hg.integrable_norm_rpow (by simpa using hp0) ENNReal.ofReal_ne_top
-    refine this.congr (.of_forall fun ω => ?_)
-    simp only [Real.norm_eq_abs, ENNReal.toReal_ofReal hr.le, ENNReal.toReal_ofReal hp0.le]
-    rw [abs_of_nonneg (by positivity : 0 ≤ |g ω| ^ q), ← Real.rpow_mul (abs_nonneg _), e]
+  have mem : ∀ {g : Ω → ℝ} {q r : ℝ}, MemLp g (ENNReal.ofReal p) μ → 0 < q → q * r = p →
+      MemLp (fun ω => |g ω| ^ q) (ENNReal.ofReal r) μ := fun {g q r} hg hq e => by
+    have hr : p / q = r := (div_eq_iff hq.ne').2 (by simpa only [mul_comm] using e.symm)
+    simpa only [Real.norm_eq_abs, ENNReal.toReal_ofReal hq.le, ← ENNReal.ofReal_div_of_pos hq, hr]
+      using hg.norm_rpow_div (ENNReal.ofReal q)
   have e1 : (p - 2) * (p / (p - 2)) = p := by field_simp
   have e2 : (2 : ℝ) * (p / 2) = p := by ring
   have h := integral_mul_le_Lp_mul_Lq_of_nonneg hc (μ := μ) (f := fun ω => |V ω| ^ (p - 2))
     (g := fun ω => |Y ω| ^ (2 : ℝ)) (.of_forall fun ω => by positivity)
-    (.of_forall fun ω => by positivity) (mem hV hp2 (by positivity) e1)
-    (mem hY two_pos (by positivity) e2)
+    (.of_forall fun ω => by positivity) (mem hV hp2 e1) (mem hY two_pos e2)
   have e3 : 1 / (p / (p - 2)) = 1 - 2 / p := by field_simp
   have e4 : 1 / (p / 2) = 2 / p := by field_simp
   simp only [← Real.rpow_mul (abs_nonneg _), e1, e2, e3, e4] at h
@@ -377,16 +374,9 @@ theorem eLpNorm_martingale_sq_le {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : M
       refine (integrable_dom hp (hLp n) hD 1).mono'
         ((hG.mono (ℱ.le n)).aestronglyMeasurable.mul hD.aestronglyMeasurable)
         (.of_forall fun ω => ?_)
-      have h1 : |M n ω| ≤ |M n ω| + 1 * |(M (n + 1) - M n) ω| :=
-        le_add_of_nonneg_right (by positivity)
-      have h2 : |(M (n + 1) - M n) ω| ≤ |M n ω| + 1 * |(M (n + 1) - M n) ω| := by
-        rw [one_mul]
-        exact le_add_of_nonneg_left (abs_nonneg _)
-      have h3 : 0 ≤ p - 2 := by linarith
-      rw [Real.norm_eq_abs, abs_mul, abs_mul,
-        abs_of_nonneg (by positivity : 0 ≤ |M n ω| ^ (p - 2)),
-        ← abs_rpow_mul_sq hp (by positivity), sq, ← mul_assoc]
-      gcongr
+      simpa only [one_mul] using
+        norm_abs_rpow_mul_mul_le hp (le_add_of_nonneg_right (abs_nonneg ((M (n + 1) - M n) ω)))
+          (le_add_of_nonneg_left (abs_nonneg (M n ω)))
     have h0 : ∫ ω, |M n ω| ^ (p - 2) * M n ω * (M (n + 1) - M n) ω ∂μ = 0 := by
       have hDi := (hM.integrable (n + 1)).sub (hM.integrable n)
       have h1 := condExp_mul_of_stronglyMeasurable_left hG hi hDi
