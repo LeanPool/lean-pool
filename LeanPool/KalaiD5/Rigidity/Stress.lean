@@ -58,7 +58,7 @@ theorem barRow_mem_eqLoads {X : Set E} {x y : E} (hx : x ∈ X) (hy : y ∈ X) :
       split_ifs at h with h'
       · exact h' ▸ hy
       · exact absurd rfl h
-  · rw [Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
+  · rw [add_apply, Finsupp.single_apply, Finsupp.single_apply]
     split_ifs
     · exact add_mem hxy hyx
     · simpa using hxy
@@ -104,12 +104,12 @@ private theorem barRow_apply_point {ι : Type*} [DecidableEq ι] {x : ι → E}
     barRow s(x a, x b) (x i) =
       (if i = a then x a - x b else 0) + (if i = b then x b - x a else 0) := by
   classical
-  rw [barRow_mk, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
+  rw [barRow_mk, add_apply, Finsupp.single_apply, Finsupp.single_apply]
   simp only [hx.eq_iff, eq_comm]
 
 /-- The coefficient of the bar `{i, j}` in a combination of the rows of the pairs `p.1 < p.2`. -/
 private theorem sum_ite_pairs {n : ℕ} (g : {p : Fin n × Fin n // p.1 < p.2} → ℝ) (i j : Fin n) :
-    (∑ p, if (p.1.1 = i ∧ p.1.2 = j) ∨ (p.1.1 = j ∧ p.1.2 = i) then g p else 0) =
+    (∑ p, if (p.val.1 = i ∧ p.val.2 = j) ∨ (p.val.1 = j ∧ p.val.2 = i) then g p else 0) =
       if h : i < j then g ⟨(i, j), h⟩ else if h : j < i then g ⟨(j, i), h⟩ else 0 := by
   split_ifs with h1 h2
   · rw [Finset.sum_eq_single ⟨(i, j), h1⟩]
@@ -133,14 +133,14 @@ private theorem sum_ite_pairs {n : ℕ} (g : {p : Fin n × Fin n // p.1 < p.2} �
   · refine Finset.sum_eq_zero fun p _ => ?_
     refine ite_eq_right_iff.2 ?_
     rintro (⟨h3, h4⟩ | ⟨h3, h4⟩)
-    · exact absurd (h3 ▸ h4 ▸ p.2) h1
-    · exact absurd (h3 ▸ h4 ▸ p.2) h2
+    · exact absurd (h3 ▸ h4 ▸ p.property) h1
+    · exact absurd (h3 ▸ h4 ▸ p.property) h2
 
 /-- The rows of the edges of an affinely independent family are linearly independent. -/
 theorem linearIndependent_barRow_of_affineIndependent {k : ℕ} {x : Fin (k + 1) → E}
     (hx : AffineIndependent ℝ x) :
     LinearIndependent ℝ
-      (fun p : {p : Fin (k + 1) × Fin (k + 1) // p.1 < p.2} => barRow s(x p.1.1, x p.1.2)) := by
+      (fun p : {p : Fin (k + 1) × Fin (k + 1) // p.1 < p.2} => barRow s(x p.val.1, x p.val.2)) := by
   classical
   have hinj : Function.Injective x := hx.injective
   rw [Fintype.linearIndependent_iff]
@@ -148,9 +148,9 @@ theorem linearIndependent_barRow_of_affineIndependent {k : ℕ} {x : Fin (k + 1)
   let c : Fin (k + 1) → Fin (k + 1) → ℝ := fun i j =>
     if h : i < j then g ⟨(i, j), h⟩ else if h : j < i then g ⟨(j, i), h⟩ else 0
   have hterm : ∀ (i : Fin (k + 1)) (p : {p : Fin (k + 1) × Fin (k + 1) // p.1 < p.2}),
-      g p • ((if i = p.1.1 then x p.1.1 - x p.1.2 else 0) +
-        (if i = p.1.2 then x p.1.2 - x p.1.1 else 0)) =
-      ∑ j, (if (p.1.1 = i ∧ p.1.2 = j) ∨ (p.1.1 = j ∧ p.1.2 = i) then g p else 0) •
+      g p • ((if i = p.val.1 then x p.val.1 - x p.val.2 else 0) +
+        (if i = p.val.2 then x p.val.2 - x p.val.1 else 0)) =
+      ∑ j, (if (p.val.1 = i ∧ p.val.2 = j) ∨ (p.val.1 = j ∧ p.val.2 = i) then g p else 0) •
         (x i - x j) := by
     rintro i ⟨⟨a, b⟩, hab⟩
     simp only
@@ -184,7 +184,7 @@ theorem linearIndependent_barRow_of_affineIndependent {k : ℕ} {x : Fin (k + 1)
   have hsum : ∀ i, ∑ j, c i j • (x i - x j) = 0 := by
     intro i
     have h1 := congrArg (fun f : E →₀ E => f (x i)) hg
-    simp only [Finsupp.finsetSum_apply, Finsupp.smul_apply, Finsupp.coe_zero, Pi.zero_apply,
+    simp only [sum_apply, smul_apply, FunLike.coe_zero, Pi.zero_apply,
       barRow_apply_point hinj, hterm] at h1
     rw [Finset.sum_comm] at h1
     rw [← h1]
