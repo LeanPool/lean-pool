@@ -25,7 +25,7 @@ namespace Critical2DKPZ.DeltaBose
 /-- The pointwise supremum over times `τ ≥ τ₀` of the damped kernel. -/
 noncomputable def supTimeKernel {X Y : Type*} (rate τ₀ : ℝ) (K : TimeKernel X Y)
     (x : X) (y : Y) : ℝ≥0∞ :=
-  ⨆ τ : {t : ℝ // τ₀ ≤ t}, laplaceTimeWeight rate τ.1 * K (τ.1, x, y)
+  ⨆ τ : {t : ℝ // τ₀ ≤ t}, laplaceTimeWeight rate τ.val * K (τ.val, x, y)
 
 /-- Every time in the tail is bounded by its supremum kernel. -/
 theorem le_supTimeKernel {X Y : Type*} (rate : ℝ) (K : TimeKernel X Y)
@@ -62,39 +62,39 @@ theorem measurable_supTimeKernel {X Y : Type*}
     · intro t ht
       exact Or.inr (hWeightTop t)
   have hRMeas (q : R) : Measurable (fun p : X × Y =>
-      laplaceTimeWeight rate (q.1 : ℝ) * K (q.1, p.1, p.2)) := by
+      laplaceTimeWeight rate (q.val : ℝ) * K (q.val, p.1, p.2)) := by
     exact measurable_const.mul (hK.comp (by fun_prop))
   have hRatSup : Measurable (fun p : X × Y =>
-      ⨆ q : R, laplaceTimeWeight rate (q.1 : ℝ) * K (q.1, p.1, p.2)) :=
+      ⨆ q : R, laplaceTimeWeight rate (q.val : ℝ) * K (q.val, p.1, p.2)) :=
     Measurable.iSup hRMeas
   have hSupEq (x : X) (y : Y) :
       supTimeKernel rate τ₀ K x y =
-        ⨆ q : R, laplaceTimeWeight rate (q.1 : ℝ) * K (q.1, x, y) := by
+        ⨆ q : R, laplaceTimeWeight rate (q.val : ℝ) * K (q.val, x, y) := by
     apply le_antisymm
     · let H : ℝ → ℝ≥0∞ := fun t => laplaceTimeWeight rate t * K (t, x, y)
-      change (⨆ t : {t : ℝ // τ₀ ≤ t}, H t.1) ≤
-        ⨆ q : R, laplaceTimeWeight rate (q.1 : ℝ) * K (q.1, x, y)
+      change (⨆ t : {t : ℝ // τ₀ ≤ t}, H t.val) ≤
+        ⨆ q : R, laplaceTimeWeight rate (q.val : ℝ) * K (q.val, x, y)
       apply iSup_le
       intro t
-      have hAt : 0 < t.1 := lt_of_lt_of_le hτ₀ t.2
+      have hAt : 0 < t.val := lt_of_lt_of_le hτ₀ t.property
       obtain ⟨u, huAnti, hAbove, hu⟩ :=
-        Real.exists_seq_rat_strictAnti_tendsto t.1
-      have hContAt : ContinuousAt H t.1 :=
+        Real.exists_seq_rat_strictAnti_tendsto t.val
+      have hContAt : ContinuousAt H t.val :=
         (hTimeCont x y).continuousAt (isOpen_Ioi.mem_nhds hAt)
-      have hLimit : Tendsto (fun n => H (u n : ℝ)) atTop (nhds (H t.1)) :=
+      have hLimit : Tendsto (fun n => H (u n : ℝ)) atTop (nhds (H t.val)) :=
         hContAt.tendsto.comp hu
       have hBound (n : ℕ) : H (u n : ℝ) ≤
-          ⨆ r : R, laplaceTimeWeight rate (r.1 : ℝ) * K (r.1, x, y) := by
-        have hTail : τ₀ ≤ (u n : ℝ) := le_trans t.2 (le_of_lt (hAbove n))
+          ⨆ r : R, laplaceTimeWeight rate (r.val : ℝ) * K (r.val, x, y) := by
+        have hTail : τ₀ ≤ (u n : ℝ) := le_trans t.property (le_of_lt (hAbove n))
         exact le_iSup_of_le ⟨u n, hTail⟩ le_rfl
       exact le_of_tendsto hLimit (Filter.Eventually.of_forall hBound)
-    · change (⨆ q : R, laplaceTimeWeight rate (q.1 : ℝ) * K (q.1, x, y)) ≤
-        ⨆ t : {t : ℝ // τ₀ ≤ t}, laplaceTimeWeight rate t.1 * K (t.1, x, y)
+    · change (⨆ q : R, laplaceTimeWeight rate (q.val : ℝ) * K (q.val, x, y)) ≤
+        ⨆ t : {t : ℝ // τ₀ ≤ t}, laplaceTimeWeight rate t.val * K (t.val, x, y)
       apply iSup_le
       intro q
-      exact le_iSup_of_le ⟨(q.1 : ℝ), q.2⟩ le_rfl
+      exact le_iSup_of_le ⟨(q.val : ℝ), q.property⟩ le_rfl
   have hEq : supTimeKernel rate τ₀ K = fun x y =>
-      ⨆ q : R, laplaceTimeWeight rate (q.1 : ℝ) * K (q.1, x, y) := by
+      ⨆ q : R, laplaceTimeWeight rate (q.val : ℝ) * K (q.val, x, y) := by
     funext x y
     exact hSupEq x y
   rw [hEq]

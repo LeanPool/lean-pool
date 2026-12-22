@@ -50,13 +50,13 @@ theorem oneCollisionSpatialSlice_weighted_l2_majorant {n : ℕ} (α : CollisionP
           ∫⁻ y : Configuration n, f y ^ 2 := by
   let W : ℝ≥0∞ := ENNReal.ofReal (weightGrowth n a T)
   have hwr : ENNReal.ofReal (weightGrowth n a r) ^ 2 ≤ W ^ 2 :=
-    pow_le_pow_left' (ENNReal.ofReal_le_ofReal (weightGrowth_mono n a hrT)) 2
+    pow_le_pow_left (ENNReal.ofReal_le_ofReal (weightGrowth_mono n a hrT)) 2
   have hwq : ENNReal.ofReal (weightGrowth n a q) ^ 2 ≤ W ^ 2 :=
-    pow_le_pow_left' (ENNReal.ofReal_le_ofReal (weightGrowth_mono n a hqT)) 2
+    pow_le_pow_left (ENNReal.ofReal_le_ofReal (weightGrowth_mono n a hqT)) 2
   have hwc : ENNReal.ofReal (weightGrowth n a s * (4 * Real.pi * scalarDensity θ s)) ^ 2 ≤
       W ^ 2 * ENNReal.ofReal (4 * Real.pi * scalarDensity θ s) ^ 2 := by
     rw [ENNReal.ofReal_mul (weightGrowth_pos n a s).le, mul_pow]
-    exact mul_le_mul' (pow_le_pow_left'
+    exact mul_le_mul' (pow_le_pow_left
       (ENNReal.ofReal_le_ofReal (weightGrowth_mono n a hsT)) 2) le_rfl
   have hcoef := mul_le_mul'
     (mul_le_mul' hwr (doubled_trace_coefficient_le hr))

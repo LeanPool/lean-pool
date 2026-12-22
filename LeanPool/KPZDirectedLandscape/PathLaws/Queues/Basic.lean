@@ -481,29 +481,29 @@ theorem d_preserves_increment_order_provider (β : PositiveTemperature) (B Y Y' 
   have hcompare (x y : ℝ) (hxy : x < y) := cumulative_ratio_order
     (continuous_queueWeight β B Y) (continuous_queueWeight β B Y')
     (fun _ => Real.exp_pos _) (fun _ => Real.exp_pos _)
-    (fun z => (p.property.2 z).2.1) (fun z => (p'.2.2 z).2.1)
-    (fun z => (p.2.2 z).2.2) (fun z => (p'.2.2 z).2.2) hratio hxy
+    (fun z => (p.property.2 z).2.1) (fun z => (p'.property.2 z).2.1)
+    (fun z => (p.property.2 z).2.2) (fun z => (p'.property.2 z).2.2) hratio hxy
   refine ⟨p, p', rfl, rfl, ?_, ?_, ?_⟩
   · intro x y hxy
     rw [d_increment_eq_log_ratio]
-    exact lt_add_of_pos_right _ (mul_pos (inv_pos.mpr β.2) (Real.log_pos (hcompare x y hxy).1))
+    exact lt_add_of_pos_right _ (mul_pos (inv_pos.mpr β.property) (Real.log_pos (hcompare x y hxy).1))
   · intro x y hxy
     rw [d_increment_eq_log_ratio, d_increment_eq_log_ratio]
     exact add_le_add_right (mul_le_mul_of_nonneg_left
-      (Real.log_le_log (div_pos (p.2.2 y).2.2 (p.2.2 x).2.2) (hcompare x y hxy).2.1)
-      (inv_pos.mpr β.2).le) _
+      (Real.log_le_log (div_pos (p.property.2 y).2.2 (p.property.2 x).2.2) (hcompare x y hxy).2.1)
+      (inv_pos.mpr β.property).le) _
   · intro hstrict x y hxy
     have hrstrict (u v : ℝ) (huv : u < v) : queueWeight β B Y v / queueWeight β B Y u <
         queueWeight β B Y' v / queueWeight β B Y' u := by
       unfold queueWeight
       rw [← Real.exp_sub, ← Real.exp_sub]
       apply Real.exp_lt_exp.mpr
-      have h := mul_lt_mul_of_pos_left (hstrict u v huv) β.2
+      have h := mul_lt_mul_of_pos_left (hstrict u v huv) β.property
       unfold increment at h
       nlinarith only [h]
     rw [d_increment_eq_log_ratio, d_increment_eq_log_ratio]
     exact add_lt_add_right (mul_lt_mul_of_pos_left
-      (Real.log_lt_log (div_pos (p.2.2 y).2.2 (p.2.2 x).2.2) ((hcompare x y hxy).2.2 hrstrict))
-      (inv_pos.mpr β.2)) _
+      (Real.log_lt_log (div_pos (p.property.2 y).2.2 (p.property.2 x).2.2) ((hcompare x y hxy).2.2 hrstrict))
+      (inv_pos.mpr β.property)) _
 
 end PathLaws.Queues

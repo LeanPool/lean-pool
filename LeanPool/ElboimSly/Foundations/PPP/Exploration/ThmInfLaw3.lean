@@ -95,7 +95,7 @@ theorem lintegral_inf_rect {k0 : ℕ} {A0 : Set (Hist U S k0)} (hA0 : Measurable
         by_cases hm : run.Hinf ω ∈ truncHist k0 ⁻¹' A0 <;> simp [hg, Set.indicator, hm]
       have h2 : F.indicator (1 : Measure S → ℝ≥0∞) (run.Ntil k ω) ≤ 1 := by
         by_cases hm : run.Ntil k ω ∈ F <;> simp [Set.indicator, hm]
-      exact mul_le_one' h1 h2
+      exact mul_le_one h1 h2
     · filter_upwards [run.ae_eventually_mem hB hfin (C0 := C0)] with ω hω
       refine tendsto_const_nhds.congr' (hω.mono fun k hk => ?_)
       congr 1

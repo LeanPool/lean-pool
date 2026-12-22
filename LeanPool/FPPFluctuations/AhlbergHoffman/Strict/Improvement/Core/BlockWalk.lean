@@ -98,18 +98,18 @@ def edges (w : AnyWalk) : List (Sym2 (ℤ × ℤ)) := w.2.2.edges
 end AnyWalk
 
 /-- The walk of `p` from the occurrence index `a` along `k` steps. -/
-noncomputable def occWalk (p : ParametrizedWalk) (a : ℤ) : (k : ℕ) → grid.Walk (p.1.1 a) (p.1.1 (a
+noncomputable def occWalk (p : ParametrizedWalk) (a : ℤ) : (k : ℕ) → grid.Walk (p.val.1 a) (p.val.1 (a
   + (k : ℤ)))
-  | 0 => (SimpleGraph.Walk.nil : grid.Walk (p.1.1 a) (p.1.1 a)).copy rfl (by simp)
-  | k + 1 => ((occWalk p a k).concat (p.2.1 (a + (k : ℤ)))).copy rfl
-      (congrArg p.1.1 (by push_cast; ring))
+  | 0 => (SimpleGraph.Walk.nil : grid.Walk (p.val.1 a) (p.val.1 a)).copy rfl (by simp)
+  | k + 1 => ((occWalk p a k).concat (p.property.1 (a + (k : ℤ)))).copy rfl
+      (congrArg p.val.1 (by push_cast; ring))
 
 /-- The segment of the parametrized walk `p` between the integer occurrence indices `a ≤ b`; `none`
 if `b < a` (the paper's
 forward journeys are in order by the nominal gaps, Part V, Sections 9.1 and 9.3; a null event). -/
 noncomputable def occSegment (p : ParametrizedWalk) (a b : ℤ) : Option AnyWalk :=
   if h : a ≤ b then
-    some ⟨p.1.1 a, p.1.1 b, (occWalk p a (b - a).toNat).copy rfl (congrArg p.1.1 (by omega))⟩
+    some ⟨p.val.1 a, p.val.1 b, (occWalk p a (b - a).toNat).copy rfl (congrArg p.val.1 (by omega))⟩
   else none
 
 /-- Concatenation of the nonempty list obtained by `f t, f (t + 1), …, f (t + k - 1)`; `none` for `k
@@ -135,8 +135,8 @@ def concatList : List AnyWalk → Option AnyWalk
 `a'` on `W_{j+1}` and a walk
 between them. -/
 abbrev CrossingTriple (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (x : World π.U (Bool × ℤ)) : Type :=
-  Σ a a' : ℤ, grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).1.1 a)
-    ((copyWalk π (gridRoad g n φ (true, j + 1)) x).1.1 a')
+  Σ a a' : ℤ, grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) x).val.1 a)
+    ((copyWalk π (gridRoad g n φ (true, j + 1)) x).val.1 a')
 
 open Classical in
 /-- The first minimizing admissible crossing of the link `X_{j,k}` (Part V, Section 4.3 and (8.2):
@@ -308,8 +308,8 @@ none := by
 
 /-- A segment in order is a walk between the corresponding vertices. -/
 theorem occSegment_eq_some (p : ParametrizedWalk) {a b : ℤ} (h : a ≤ b) :
-    ∃ w : grid.Walk (p.1.1 a) (p.1.1 b), occSegment p a b = some ⟨p.1.1 a, p.1.1 b, w⟩ := by
-  exact ⟨(occWalk p a (b - a).toNat).copy rfl (congrArg p.1.1 (by omega)), by simp [occSegment, h]⟩
+    ∃ w : grid.Walk (p.val.1 a) (p.val.1 b), occSegment p a b = some ⟨p.val.1 a, p.val.1 b, w⟩ := by
+  exact ⟨(occWalk p a (b - a).toNat).copy rfl (congrArg p.val.1 (by omega)), by simp [occSegment, h]⟩
 
 /-- The walk of `occWalk` has `k` edges. -/
 theorem occWalk_length (p : ParametrizedWalk) (a : ℤ) (k : ℕ) : (occWalk p a k).length = k := by
