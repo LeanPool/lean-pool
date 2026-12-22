@@ -107,6 +107,8 @@ def AllGoodList (a : List (fgraph ℕ)) : Prop := ∀ L ∈ a, GoodList L
 HOL `tame_archive_lists`(`archive = set_of_list tame_archive_lists`,
 the_kepler_conjecture.hl:40) side data form for Lean: pure kernel `StaticPeel` via `S2b`
 Flyspeck references: `576`, `Tri=1, Quad=273, Pent=290, Hex=12`.
+The face lists come from the
+[Bauer–Nipkow Flyspeck-Tame archive](https://isa-afp.org/entries/Flyspeck-Tame.html).
 4 Zero-Mathlib `ArchTree` (zero `ArchiveData` dependent).
 -/
 noncomputable def tameArchiveLists : List (fgraph ℕ) :=
