@@ -175,7 +175,6 @@ theorem incompatible_bounds (hd : dExp < 1) (hgood : HGood)
   have hβ2 : (1 - dExp) ^ 2 ≤ (1 - dExp) / 2 := by nlinarith only [hβ0, hβ1]
   have hp : 1 < 1 / dExp := by rw [lt_div_iff₀ hd0]; linarith only [hd]
   have hp1 : (1 : ℝ) ≤ 1 / dExp := hp.le
-
   have hg0 := F.g0_pos
   have hφ := F.increasing.tendsto_atTop
   have hlam0 := F.lam_pos
@@ -187,13 +186,9 @@ theorem incompatible_bounds (hd : dExp < 1) (hgood : HGood)
   have hg1 := F.g_pos
   have hg11 := F.g_lt
   have hΛ₀1 := F.lambda_le
-
   have h52ev := eventually_flag_probability_bound F hp
-
   have hJev := eventually_flag_tree_bound F hp
-
   have hLev := eventually_model_log_bound F
-
   set! ct := -Real.logb 2 (1 - F.lam0) with hct
   have hct0 : 0 < ct :=
     neg_pos.2 (Real.logb_neg one_lt_two (by linarith only [hlam01]) (by linarith only [hlam0]))
@@ -212,7 +207,6 @@ theorem incompatible_bounds (hd : dExp < 1) (hgood : HGood)
   have hτ0 : 0 < τ := by positivity
   set! ν := Prop71.nu F.α F.g with hν_def
   have hν : 0 < ν := Prop37.nu_pos hα (by linarith only [hα12]) hg1
-
   let C := max 7 (2 * (1 + dExp) / c3 + 1)
   have hC7 : 7 ≤ C := le_max_left _ _
   have hCc0 : 0 < C := by linarith only [hC7]
@@ -244,7 +238,6 @@ theorem incompatible_bounds (hd : dExp < 1) (hgood : HGood)
   let b0 : ℕ := ⌈Real.logb 2 A⌉₊ + 2
   have hb0 : 4 * A ≤ (2 : ℝ) ^ b0 := four_mul_le_two_pow_jA hA1
   have hb1 : 1 ≤ b0 := one_le_jA A
-
   obtain ⟨κ, hκ0, hκlt, hκ_spec⟩ := exists_kappa_small hθκ0
   have hκ1 := hκlt.le
   have hkκ := hκ_spec κ hκ0 le_rfl
@@ -257,30 +250,23 @@ theorem incompatible_bounds (hd : dExp < 1) (hgood : HGood)
     hα hα12 hγ hγ1 hg1 hg11 hκx0 (by linarith only [hκx1]) hA1 hΛ1 hε710
   obtain ⟨D0, hD0⟩ := Lemma63.hypDisp_of_scale (A := A) (κ := κ) (γ := γE) (Cc := C)
     hγE hκ0 (by linarith only [hC7])
-
   obtain ⟨B, hselK, hB⟩ := (F.selection.and (eventually_ge_atTop B071)).exists
   obtain ⟨CB0, K071, hK71⟩ := hB71 B hB
   let CB := max CB0 0
   have hCB : 0 ≤ CB := le_max_right _ _
-
   obtain ⟨δ, hδ0, hδ1, hδν, hδb, hδc, hδd, hCsCcδ⟩ :=
     choose_error_tolerance hν hCs0 hCc0 hct0 hc2 hτ0 hαE hc3 hCv'0 hζ0 hβ0
-
   obtain ⟨R, ρD, hR1, hu5, hρD, hρD0, hρDδ⟩ := choose_covering_scale
     (C := C) (CB := CB) (Cs := Cs) hζ0 hδ0
-
   obtain ⟨q, ϑ, hq1, hq2, hϑ0, hϑ1, hϑ2, hq1q⟩ := choose_nearby_exponent hη10 hρD0 hβ0
-
   obtain ⟨Cq, Cv, C8, hCq, hCv, hC8, hRd⟩ := exists_rdata_A hp1 prop_eq2_1_dExp hq1
   obtain ⟨c5, hc5, hL62⟩ := hl62q q hq1 hq2
-
   obtain ⟨kS, hks⟩ := rpow_neg_small
     (show 0 < min (F.g0 * ρD / (48 * (1 + Cs) * δ)) (τ * ρD / 144) by positivity)
   let s : ℝ := kS
   have hs0 : 0 ≤ s := Nat.cast_nonneg kS
   have hs1 : (2 : ℝ) ^ (-s) ≤ F.g0 * ρD / (48 * (1 + Cs) * δ) := hks.trans (min_le_left _ _)
   have hs2 : (2 : ℝ) ^ (-s) ≤ τ * ρD / 144 := hks.trans (min_le_right _ _)
-
   set! Lc := Real.logb 2 Cq / q + Real.logb 2 Cv + Real.logb 2 C8 with hLc
   set! EB := |Real.logb 2 Cq| / q + |Real.logb 2 Cv| + |Real.logb 2 C8| with hEB
   set! Q1 := (1 / q) * Real.logb 2 (max Cq 1) + c5 with hQ1
@@ -316,7 +302,6 @@ theorem incompatible_bounds (hd : dExp < 1) (hgood : HGood)
   have hDb : Rectangles.Dbar (δ * K) R = ρD * K := by
     rw [hρD]
     exact Dbar_eq hδK0 hR1
-
   let ε52 := min ((1 - dExp) ^ 2 / 48) (τ * ρD / 3)
   have hε520 : 0 < ε52 := by positivity
   have hε52a : ε52 ≤ (1 - dExp) ^ 2 / 48 := min_le_left _ _
@@ -335,7 +320,6 @@ theorem incompatible_bounds (hd : dExp < 1) (hgood : HGood)
     m hm2 hbm1 h52m hJm hselm hL1 hLK hLs1 hLs2 hLc3 hLδ
   have hNup : (F.models m).N ≤ 2 * (F.models m).F.m ^ 10 := by have := F.size m; omega
   have hNlow := (F.size m).ge
-
   let S := fun o => (F.models m).flagTree.E
     ((F.models m).nsel F.lam0 F.α F.γ F.r0 K B F.g F.Λ0 o)
   obtain ⟨o, ho, hmax⟩ := (range K).exists_max_image S ⟨0, mem_range.mpr hK1'⟩
